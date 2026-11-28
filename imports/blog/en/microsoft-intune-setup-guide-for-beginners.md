@@ -1,10 +1,10 @@
 ---
 title: "Microsoft Intune Setup Guide for Beginners: Steps in the Right Order"
 summary: "A beginner's Intune setup guide following Microsoft's five-step sequence: set up the tenant, protect apps, plan compliance, configure devices and enroll them, with prerequisites and pilot advice."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-06
+date: 2026-11-29
 topics: [intune, entra-id, device-compliance, windows-autopilot]
 keypoints:
   - "Microsoft's deployment sequence has five steps: set up Intune, add and protect apps, create compliance policies, configure device features, then enroll devices."

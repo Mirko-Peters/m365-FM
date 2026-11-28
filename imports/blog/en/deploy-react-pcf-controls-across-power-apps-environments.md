@@ -1,10 +1,10 @@
 ---
 title: "Deploy React PCF Controls Across Power Apps Environments Without Breaking Solutions"
 summary: "How to package and deploy React code components (PCF) across environments: virtual controls and platform libraries, managed release builds, versioning, canvas app updates and dependency pitfalls."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-29
 topics: [power-apps, power-apps-component-framework, power-platform-alm]
 keypoints:
   - "React controls use the platform's React and Fluent libraries. The manifest sets control-type to virtual and lists platform-library entries."

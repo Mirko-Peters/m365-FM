@@ -1,10 +1,10 @@
 ---
 title: "Azure Virtual Desktop and Microsoft Entra Domain Services"
 summary: "Session hosts can be joined to a Microsoft Entra Domain Services managed domain, but then single sign-on with Microsoft Entra authentication and Intune management are not available. This guide compares the join options, lists the setup steps and the limits that matter for Azure Virtual Desktop."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-29
 render: v2
 topics: [entra-domain-services, azure-virtual-desktop]
 keypoints:

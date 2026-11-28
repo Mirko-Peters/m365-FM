@@ -1,10 +1,10 @@
 ---
 title: "Copilot in Excel Python Analysis Failures: Troubleshooting Guide"
 summary: "What to check when Copilot in Excel fails on advanced analysis with Python: data format, file state, calculation mode, Python in Excel errors such as #CALC! and #BUSY!, the 100 MB limit and unsupported platforms."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-29
 topics: [copilot, excel, python-in-excel]
 keypoints:
   - "Copilot's Python analysis works with single tables or table-like ranges. Microsoft says unstructured data is not supported."

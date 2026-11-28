@@ -1,10 +1,10 @@
 ---
 title: "How to run a validation host pool before changes reach production"
 summary: "Run the validation host pool as a routine: a small pool mirroring production, a weekly check against release notes, a check after each new agent or stack version, and a rule for failures."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-29
 render: v2
 topics: [avd-validation-environment, avd-host-pool]
 keypoints:

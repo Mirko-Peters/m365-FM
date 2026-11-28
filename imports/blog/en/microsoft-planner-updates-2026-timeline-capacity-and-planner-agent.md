@@ -1,10 +1,10 @@
 ---
 title: "Microsoft Planner Updates 2026: Timeline, Capacity View, Connected Plans and Planner Agent"
 summary: "What changed in Microsoft Planner from February to October 2026 according to Microsoft Support: refreshed interface, Planner Agent, Planner MCP Server, custom templates, Timeline, Capacity view and admin usage reports."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-06
+date: 2026-11-29
 topics: [microsoft-planner, copilot, mcp]
 keypoints:
   - "Microsoft's what's new page (dated November 4, 2026) lists Planner changes month by month from February to October 2026."

@@ -1,10 +1,10 @@
 ---
 title: "Azure Policy governance for Azure Virtual Desktop"
 summary: "Azure Policy governs the resources around Azure Virtual Desktop, such as host pools, workspaces and private endpoints, with audit, deny, modify and deploy-if-not-exists effects. This guide compares them and sets out a staged rollout."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-29
 render: v2
 topics: [azure-virtual-desktop, azure-policy]
 keypoints:

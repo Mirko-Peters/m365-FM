@@ -1,10 +1,10 @@
 ---
 title: "A tagging strategy for AVD cost allocation"
 summary: "Tag every cost-bearing Azure Virtual Desktop resource with a small fixed schema and enforce it, because Azure does not copy resource group tags to resources. Compared here: creation-time tags, Azure Policy and tag inheritance."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-29
 render: v2
 topics: [azure-virtual-desktop, showback, chargeback]
 keypoints:

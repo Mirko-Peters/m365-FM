@@ -1,10 +1,10 @@
 ---
 title: "Scheduled agent updates in Azure Virtual Desktop explained"
 summary: "Scheduled agent updates is a host pool setting that confines non-critical updates of the AVD agent, side-by-side stack and Geneva agent to maintenance windows. Off by default; hosts must be running."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-29
 render: v2
 topics: [avd-scheduled-agent-updates, avd-agent]
 keypoints:

@@ -1,10 +1,10 @@
 ---
 title: "Dataverse Service Protection Limits in Logic Apps Standard: Handling 429 and Concurrency"
 summary: "How Dataverse service protection limits (6,000 requests, 20 minutes execution time, 52 concurrent requests) interact with Logic Apps Standard retry policies, loop concurrency and host settings."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-29
 topics: [dataverse, azure-logic-apps, throttling]
 keypoints:
   - "Dataverse limits are evaluated per user over a five-minute sliding window: 6,000 requests, 20 minutes of combined execution time, and 52 or more concurrent requests per web server."

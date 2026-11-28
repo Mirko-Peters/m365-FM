@@ -1,10 +1,10 @@
 ---
 title: "Windows 365 and Windows App: The New Remote Desktop Client Explained"
 summary: "How to connect to Windows 365 Cloud PCs with Windows App, the web client and what happened to the old Remote Desktop clients, with retirement dates, supported platforms and setup steps from Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-06
+date: 2026-11-29
 topics: [windows-365, windows-app, azure-virtual-desktop]
 keypoints:
   - "Microsoft Learn calls Windows App the recommended application to connect to Windows 365 Cloud PCs. It runs on Windows, macOS, iOS, Android, ChromeOS and in a browser."

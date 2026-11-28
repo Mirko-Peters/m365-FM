@@ -1,10 +1,10 @@
 ---
 title: "Windows Autopilot with Intune: Requirements, Setup Steps and Which Mode to Use"
 summary: "How to set up Windows Autopilot with Intune: requirements, the eight-step user-driven Entra join workflow, device preparation versus classic Autopilot, hybrid join caveats and network needs."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-06
+date: 2026-11-29
 topics: [windows-autopilot, intune, windows-autopilot-device-preparation, enrollment-status-page]
 keypoints:
   - "Autopilot transforms the OEM-installed Windows into a business-ready state, so IT does not maintain custom images and drivers per model."

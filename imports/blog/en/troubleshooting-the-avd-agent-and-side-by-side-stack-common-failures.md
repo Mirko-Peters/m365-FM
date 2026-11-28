@@ -1,10 +1,10 @@
 ---
 title: "Troubleshooting the AVD agent and side-by-side stack: common failures"
 summary: "Learn's agent troubleshooting page starts with the session host's Application log, and its stack sections use the qwinsta output. This article maps those signs to the narrow fix Learn documents and notes the cases where Learn goes straight to a full reset."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-29
 render: v2
 topics: [avd-agent, avd-session-host]
 keypoints:

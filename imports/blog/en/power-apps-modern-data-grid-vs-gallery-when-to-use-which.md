@@ -1,10 +1,10 @@
 ---
 title: "Power Apps Modern Data Grid vs Gallery: When to Use Which Control"
 summary: "Power Apps modern Data grid versus Gallery in canvas apps: what each control is, documented properties and limits, row virtualization, delegation, and a decision guide based on Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-06
+date: 2026-11-29
 topics: [power-apps, canvas-app, dataverse]
 keypoints:
   - "Microsoft Learn recommends the Data grid, not the Table control, for tabular data in canvas apps. The page does not compare it with Gallery."

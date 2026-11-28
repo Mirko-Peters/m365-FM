@@ -1,10 +1,10 @@
 ---
 title: "Validation host pools in Azure Virtual Desktop: getting service updates early"
 summary: "A validation host pool is a host pool with the validation environment setting turned on, so it receives Azure Virtual Desktop service updates before your other host pools. It gives an early look at agent and stack changes, but it only helps if it mirrors production and someone watches it."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-29
 render: v2
 topics: [avd-validation-environment, avd-host-pool]
 keypoints:

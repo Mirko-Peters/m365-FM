@@ -1,10 +1,10 @@
 ---
 title: "Automate SharePoint Inactive Site Archival with PowerShell and Graph"
 summary: "How to find inactive SharePoint sites with the Graph usage report and archive them with Set-SPOSiteArchiveState or the Graph archive call, plus the limits, states and built-in policy alternative."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-29
 topics: [sharepoint, sharepoint-site-lifecycle, powershell]
 keypoints:
   - "Archiving needs Microsoft 365 Archive enabled. Set-SPOSiteArchiveState sets a site to Archived or Active and supports -WhatIf."

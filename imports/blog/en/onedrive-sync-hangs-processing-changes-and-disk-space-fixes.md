@@ -1,10 +1,10 @@
 ---
 title: "OneDrive Sync Hangs, Processing Changes and Disk Space: What to Check"
 summary: "A practical checklist for OneDrive sync that hangs on Processing changes, files that stay locked or open, and desktops running low on disk space, using Microsoft Support guidance."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-29
 topics: [onedrive, onedrive-sync-engine, onedrive-files-on-demand]
 keypoints:
   - "Microsoft lists open files, many files, very large files, signed-out state and a recent update as causes of a long Processing changes status."

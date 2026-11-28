@@ -1,10 +1,10 @@
 ---
 title: "Copilot Studio Custom Connector On-Behalf-Of Authentication: Setup Guide"
 summary: "How to configure OAuth on-behalf-of (OBO) sign-in for a custom connector that an agent in Copilot Studio uses: two app registrations, the Azure API Connections client ID, security tab values and sharing."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-29
 topics: [copilot-studio, custom-connectors, on-behalf-of-flow]
 keypoints:
   - "OBO lets an agent call a service as the signed-in user. The agent asks the user for consent, then accesses the service transparently."

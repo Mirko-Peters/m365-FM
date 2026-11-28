@@ -1,10 +1,10 @@
 ---
 title: "Foundry Agent Managed Identity Authentication Failures: Fixing 401 Errors in Custom Tools"
 summary: "Why a Microsoft Foundry agent tool returns 401 with managed identity: project identity versus account identity, missing role on the target, wrong audience, and how MCP and OpenAPI tools differ."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-29
 topics: [microsoft-foundry, managed-identity, ai-agent]
 keypoints:
   - "For OpenAPI tools, the managed identity method uses the Foundry project's managed identity, not the account's, and only works if the target accepts Microsoft Entra tokens."

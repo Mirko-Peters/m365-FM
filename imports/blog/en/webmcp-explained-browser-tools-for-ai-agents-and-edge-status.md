@@ -1,10 +1,10 @@
 ---
 title: "WebMCP Explained: Browser Tools for AI Agents and Where Edge Stands"
 summary: "What WebMCP is: a proposed browser API that lets web pages register tools for AI agents, how it relates to MCP, its documented API and limits, and Microsoft Edge's testing and origin trial status."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-06
+date: 2026-11-29
 topics: [mcp, microsoft-edge]
 keypoints:
   - "WebMCP is a proposed browser API that lets a web page register tools that AI agents can call. The browser mediates access."

@@ -1,10 +1,10 @@
 ---
 title: "Excel Power Query Web Connector: Fixing Authentication and Paging Errors"
 summary: "How to fix Web connector credential errors, timeouts and incomplete API results in Excel Power Query and dataflows: authentication kinds, changing credentials, Web.Contents options, paging with List.Generate and the privacy firewall."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-29
 topics: [excel, power-query, power-platform-dataflows]
 keypoints:
   - "Web.Contents supports Anonymous, Windows, Basic, Web API, Organizational Account and Service Principal. POST requests can only be made anonymously."

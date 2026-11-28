@@ -1,10 +1,10 @@
 ---
 title: "Azure Virtual Desktop Insights: monitoring users, hosts and connection quality"
 summary: "Azure Virtual Desktop Insights is a dashboard on Azure Monitor Workbooks that turns diagnostics, performance counters and event logs into views for connections, hosts, clients, utilization and autoscale."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-29
 render: v2
 topics: [avd-insights, azure-virtual-desktop]
 keypoints:

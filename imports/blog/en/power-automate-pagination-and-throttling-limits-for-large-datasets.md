@@ -1,10 +1,10 @@
 ---
 title: "Power Automate Pagination and Throttling Limits for Large Datasets"
 summary: "How to get past the 100-item default and the 5,000-row traps in Power Automate cloud flows, and how daily request limits, 429 errors and retries work, based on Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-29
 topics: [power-automate, throttling, sharepoint]
 keypoints:
   - "SharePoint Get items returns 100 items by default. Top Count can raise this up to the 5,000 list view threshold. Learn says going beyond 5,000 makes Power Automate fail with an error."

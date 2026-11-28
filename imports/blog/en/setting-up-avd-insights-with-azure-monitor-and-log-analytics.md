@@ -1,10 +1,10 @@
 ---
 title: "Setting up AVD Insights with Azure Monitor and Log Analytics"
 summary: "Azure Virtual Desktop Insights needs diagnostics from the environment plus recommended performance counters and Windows event logs from the hosts, collected by the Azure Monitor Agent. Covers setup order and checks."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-29
 render: v2
 topics: [avd-insights, azure-virtual-desktop]
 keypoints:

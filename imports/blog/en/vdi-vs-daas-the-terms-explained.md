@@ -1,10 +1,10 @@
 ---
 title: "VDI vs DaaS: the terms explained"
 summary: "VDI and DaaS are industry terms, not Microsoft product names. This guide maps them to Azure Virtual Desktop, Windows 365 and Windows 365 Flex by asking who runs which layer."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-29
 render: v2
 topics: [virtual-desktop-infrastructure, azure-virtual-desktop]
 keypoints:
