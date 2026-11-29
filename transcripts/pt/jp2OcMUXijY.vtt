@@ -1,0 +1,1189 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:05.990
+Bem-vindo ao podcast M3C5FM, onde exploramos as pessoas, ideias e tecnologias que moldam o futuro do trabalho.
+
+00:00:06.890 --> 00:00:09.690
+Docker é a ferramenta mais usada no desenvolvimento em nuvem, nem chega a ser uma competição.
+
+00:00:09.990 --> 00:00:13.530
+Você provavelmente já ouviu essa palavra sendo usada como se fosse um conhecimento básico que todos já possuíram.
+
+00:00:13.990 --> 00:00:17.590
+Docker resolve um problema específico e doloroso, e assim que você entende, tudo faz sentido.
+
+00:00:18.130 --> 00:00:21.810
+É o motivo pelo qual um aplicativo roda perfeitamente no seu laptop e depois fale na máquina de outra pessoa.
+
+00:00:22.330 --> 00:00:26.390
+Ao final você entenderá containers, imagens e Dockerfiles sem escrever uma única linha de código.
+
+00:00:26.390 --> 00:00:31.190
+Também resolveremos a comparação que confunde quase todo iniciante com tênis versus máquinas virtuais.
+
+00:00:32.010 --> 00:00:33.150
+O problema é que o Docker realmente resolve.
+
+00:00:33.730 --> 00:00:36.030
+Imagine um momento em que você baixa um projeto que alguém compartilhou com você.
+
+00:00:36.430 --> 00:00:42.170
+Você segue as notas de configuração, linha por linha e instala tudo o que as instruções pedem, e o app ainda se recusa a iniciar.
+
+00:00:42.970 --> 00:00:48.270
+Uma biblioteca está na versão errada, ou uma configuração falta, ou tudo só funcionava na máquina de quem o criou.
+
+00:00:49.270 --> 00:00:51.430
+Os desenvolvedores deram essa experiência ao apelido que pegou.
+
+00:00:51.850 --> 00:00:52.590
+Funcionou na minha máquina.
+
+00:00:53.190 --> 00:00:55.510
+Esse apelido é a piada de um problema antigo e caro.
+
+00:00:55.510 --> 00:00:57.330
+Um programa não quer apenas código.
+
+00:00:57.970 --> 00:01:04.030
+Ele depende de uma versão específica de uma ferramenta, uma biblioteca de outra, e uma pilha de configurações que precisam estar alinhadas.
+
+00:01:04.690 --> 00:01:07.310
+Altere uma única peça em outro computador e todo o aplicativo entra em colapso.
+
+00:01:07.770 --> 00:01:09.450
+Os detalhes são sempre pequenos e sempre irritantes.
+
+00:01:10.150 --> 00:01:12.810
+Talvez o app queira uma versão mais antiga de uma linguagem do que a que você tem instalado.
+
+00:01:13.390 --> 00:01:18.470
+Talvez ele espere um banco de dados já rodando, ou uma configuração oculta que as instruções jamais mencionaram.
+
+00:01:18.970 --> 00:01:22.790
+Nada disso é exótico e tudo pode quebrar um projeto que funcionava bem 5 minutos antes em outro lugar.
+
+00:01:22.790 --> 00:01:25.810
+Se algo disso soa familiar é porque quase todo mundo passa por isso.
+
+00:01:26.610 --> 00:01:31.470
+Quando o mesmo software se comporta de forma diferente em cada máquina, as equipes perdem horas configurando em vez de construir.
+
+00:01:32.150 --> 00:01:36.450
+Um novo desenvolvedor gasta seus primeiros dias lutando com o ambiente em vez de fazer o trabalho para o qual foi contratado.
+
+00:01:36.710 --> 00:01:40.630
+Código que roda perfeitamente nos testes ainda pode agir de forma diferente quando chega a um servidor real.
+
+00:01:40.630 --> 00:01:46.950
+Agora multiplique isso por uma equipe inteira, 10 desenvolvedores, cada um em uma máquina levemente diferente com suas próprias versões e configurações.
+
+00:01:47.630 --> 00:01:49.490
+O número de formas como as coisas podem quebrar crescem agora.
+
+00:01:49.950 --> 00:01:55.410
+Adicione um servidor de testes e um de produção e o mesmo app precisa rodar em doses e lugares ao mesmo tempo, todos eles um pouco diferentes.
+
+00:01:56.990 --> 00:02:01.630
+A própria equipe do Docker resumiu o problema quando eles lançaram a ferramenta em 2013 e a descrição foi direta.
+
+00:02:02.570 --> 00:02:04.130
+Enviar código para o servidor é difícil.
+
+00:02:04.690 --> 00:02:06.810
+Essa frustração é que os containers foram criados para eliminar.
+
+00:02:07.370 --> 00:02:09.990
+A solução não é ter instruções melhores ou notas de configuração mais curadoras.
+
+00:02:09.990 --> 00:02:13.350
+É uma forma de empacotar um aplicativo para que a máquina por baixo dele deixe de importar.
+
+00:02:14.230 --> 00:02:15.250
+O que um container realmente é.
+
+00:02:15.690 --> 00:02:18.990
+Um container é um pacote que mantém seu aplicativo junto com tudo que ele precisa para rodar.
+
+00:02:19.610 --> 00:02:20.810
+Pense nele como uma lancheira lacrada.
+
+00:02:21.130 --> 00:02:25.650
+A refeição está dentro, os talheres estão dentro e não importa que tipo de cozinha a pessoa quer abrir, tenha.
+
+00:02:26.550 --> 00:02:30.650
+Essa ideia parece simples demais e é exatamente por isso que a palavra container confunde as pessoas.
+
+00:02:31.190 --> 00:02:38.150
+O nome faz você imaginar algo pesado e técnico quando um container é apenas seu app e suas dependências selados em uma unidade fácil de transportar.
+
+00:02:38.150 --> 00:02:41.830
+Um container não é um computador e não carrega seu próprio sistema operacional.
+
+00:02:42.630 --> 00:02:48.590
+Em vez disso, ele pega emprestado o sistema operacional da máquina onde roda, empacotando apenas o app e os componentes dos quais ele depende.
+
+00:02:49.390 --> 00:02:51.550
+É isso que mantém cada container pequeno e rápido de iniciar.
+
+00:02:51.910 --> 00:02:55.290
+Você pode rodar um conjunto inteiro desde um único laptop sem que a máquina fique extremamente lenta.
+
+00:02:55.730 --> 00:02:59.150
+O que impede um container de interferir em tudo que há na máquina é o isolamento.
+
+00:02:59.150 --> 00:03:03.490
+Dentro do aplicativo vem um pequeno mundo que parece ter o computador inteiro só para ele.
+
+00:03:04.230 --> 00:03:06.870
+Esse computador é na verdade compartilhado com outros containers e outros softwares.
+
+00:03:07.770 --> 00:03:12.550
+Esse isolamento é o que permite rodar muitos containers lado a lado em uma máquina sem que eles entrem em conflito.
+
+00:03:13.170 --> 00:03:15.810
+Também significa que uma imagem pode gerar quantos containers você precisa.
+
+00:03:16.170 --> 00:03:23.030
+Você cria um modelo uma vez e a partir dele pode iniciar 5 cópias para 5 clientes ou 100 cópias em picos de tráfego, sem construir nada duas vezes.
+
+00:03:23.030 --> 00:03:25.150
+A recompensa é a parte que mais importa.
+
+00:03:25.690 --> 00:03:30.790
+O mesmo container se comporta da mesma forma no seu laptop, na máquina de um colega e em um servidor, no data center.
+
+00:03:31.450 --> 00:03:33.750
+Se eu empacoto uma vez ele deixa de se importar com o lugar onde vai rodar.
+
+00:03:34.310 --> 00:03:37.530
+Dois termos aparecem constantemente em tudo isso e os iniciantes costumam confundi-los.
+
+00:03:37.950 --> 00:03:40.750
+Uma imagem é um modelo e um container é a cópia em execução desse modelo.
+
+00:03:41.270 --> 00:03:46.990
+Se um container é a cópia, a próxima pergunta óbvia é de onde exatamente ele está copiando e a resposta é mais interessante do que parece.
+
+00:03:48.270 --> 00:03:49.950
+Imagens Dockerfiles e o poder das camadas.
+
+00:03:50.450 --> 00:03:51.630
+Uma imagem é uma receita congelada.
+
+00:03:51.630 --> 00:03:54.810
+Ela é somente leitura, o que significa que nada dentro dela muda depois de criado.
+
+00:03:55.150 --> 00:03:58.810
+Ele contém seu aplicativo, os arquivos de que ele precisa e as instruções de como iniciá-lo.
+
+00:03:59.230 --> 00:04:02.350
+Essa qualidade de somente leitura é o que torna uma imagem segura para compartilhar,
+
+00:04:02.430 --> 00:04:04.550
+porque mil pessoas podem executar a mesma imagem e obter esse time de semana.
+
+00:04:04.870 --> 00:04:07.270
+A parte inteligente é que as imagens são criadas em camadas,
+
+00:04:07.530 --> 00:04:10.490
+e cada camada é um conjunto de alterações empilhadas sobre a anterior.
+
+00:04:11.050 --> 00:04:13.750
+Imagine uma pilha de folhas transparentes onde cada folha adiciona algo não.
+
+00:04:14.110 --> 00:04:16.310
+Uma folha traz as partes do sistema operacional base,
+
+00:04:16.510 --> 00:04:19.810
+a próxima adiciona o código do seu aplicativo e a seguinte adiciona suas configurações.
+
+00:04:19.810 --> 00:04:21.890
+Empire todas elas e você terá uma imagem completa.
+
+00:04:22.450 --> 00:04:26.310
+O motivo pelo qual as imagens usam camadas em vez de um arquivo gigante resume-se à reconstrução.
+
+00:04:26.670 --> 00:04:30.590
+Quando você altera algo, o Docker reconstrói apenas a camada que você mudou e a que está sobre ela,
+
+00:04:30.690 --> 00:04:33.090
+enquanto tudo abaixo permanece exatamente como estava.
+
+00:04:33.730 --> 00:04:36.270
+É por isso que uma reconstrução pode terminar em segundos em vez de minutos,
+
+00:04:36.370 --> 00:04:39.130
+e é por isso que as imagens permanecem em pequenas comparadas alternativas.
+
+00:04:39.690 --> 00:04:41.310
+As imagens também são construídas uma sobre as duas.
+
+00:04:41.310 --> 00:04:44.470
+Uma imagem base que já contém um sistema Linux e um servidor web
+
+00:04:44.470 --> 00:04:48.730
+pode servir de suporte para 100 projetos diferentes e cada projeto apenas adiciona suas próprias camadas.
+
+00:04:49.510 --> 00:04:53.230
+Essa base compartilhada é uma grande razão pela qual as imagens permanecem surpreendente pequenas.
+
+00:04:53.850 --> 00:04:55.730
+Essas camadas vêm de um arquivo chamado Dockerfile.
+
+00:04:56.110 --> 00:05:00.050
+Um Dockerfile é um texto simples que lista os passos para construir uma imagem e uma instrução por linha.
+
+00:05:01.050 --> 00:05:02.990
+Uma instrução pode começar a partir de uma imagem base,
+
+00:05:03.170 --> 00:05:04.690
+a próxima pode copiar seu código,
+
+00:05:05.070 --> 00:05:08.310
+outra pode instalar uma dependência e a última diz como iniciar o aplicativo.
+
+00:05:08.310 --> 00:05:11.850
+Leia do início ao fim e você estará lendo a receita de tudo.
+
+00:05:12.690 --> 00:05:14.890
+A ordem dessas linhas importa mais do que os iniciantes imaginarem.
+
+00:05:15.150 --> 00:05:18.410
+Se você editar o código do seu app, o Docker reutiliza as camadas anteriores
+
+00:05:18.410 --> 00:05:20.430
+e refaz apenas as últimas etapas, o que é rápido.
+
+00:05:20.930 --> 00:05:22.150
+Se você editar a primeira linha,
+
+00:05:22.550 --> 00:05:25.990
+tudo que estiver empilhado acima terá que ser reconstruído do zero, o que é lento.
+
+00:05:26.930 --> 00:05:30.330
+É por isso que pessoas experientes colocam as partes que raramente mudam perto do topo
+
+00:05:30.330 --> 00:05:32.190
+e as que editam constantemente perto da base.
+
+00:05:32.850 --> 00:05:35.190
+Se você se lembrar de uma coisa desta sessão inteira, que seja esta,
+
+00:05:35.190 --> 00:05:38.610
+a imagem é a receita e o container é a refeição que você serve a partir dela.
+
+00:05:39.190 --> 00:05:40.510
+Todo o resto decorre dessa separação.
+
+00:05:40.950 --> 00:05:42.830
+É também aqui que a promessa de portabilidade é cumprida.
+
+00:05:43.350 --> 00:05:44.650
+Docker file a fonte da verdade,
+
+00:05:44.790 --> 00:05:48.150
+e qualquer um com esse arquivo e o código ao qual ele aponta pode reconstruir a mesma imagem.
+
+00:05:48.650 --> 00:05:50.870
+Não há suposições nem mistérios sobre qual versão alguém usou.
+
+00:05:51.470 --> 00:05:52.970
+Há mais uma camada que vale a pena conhecer,
+
+00:05:53.150 --> 00:05:54.490
+e é a que costuma pegar as pessoas de surpresa.
+
+00:05:55.010 --> 00:05:56.870
+Quando você inicia um container a partir de uma imagem,
+
+00:05:56.950 --> 00:05:58.950
+o Docker adiciona uma camada fina gravável no topo,
+
+00:05:58.950 --> 00:06:01.350
+e é lá que o container em execução pode gravar novos arquivos.
+
+00:06:01.950 --> 00:06:03.170
+Essa camada é temporária, então,
+
+00:06:03.170 --> 00:06:06.150
+quando você remove o container, tudo o que está nela desaparece junto.
+
+00:06:06.870 --> 00:06:09.270
+Essa única regra explica um número surpreendente de problemas de iniciantes,
+
+00:06:09.330 --> 00:06:10.430
+e voltaremos a falar dela mais tarde.
+
+00:06:10.890 --> 00:06:12.390
+Primeiro, as imagens precisam residir em um lugar.
+
+00:06:13.210 --> 00:06:14.310
+E esse lugar é chamado de registry.
+
+00:06:15.530 --> 00:06:17.410
+Registries são onde as imagens vivem e viajam.
+
+00:06:18.130 --> 00:06:21.390
+Um registry é um local que armazena imagens para que possam ser compartilhadas e baixadas.
+
+00:06:21.870 --> 00:06:22.930
+Se uma imagem é uma receita,
+
+00:06:23.170 --> 00:06:25.390
+um registry é a prateleira de livros de culinária publicados,
+
+00:06:25.430 --> 00:06:26.990
+e qualquer pessoa com acesso pode baixar uma cópia.
+
+00:06:26.990 --> 00:06:29.990
+O padrão é o Docker Hub, um registry público que qualquer um pode usar.
+
+00:06:30.610 --> 00:06:32.610
+E, Docker, olha lá primeiro quando você solicita uma imagem,
+
+00:06:32.610 --> 00:06:35.210
+e é por isso que muitos comandos simplesmente funcionam sem que você precise indicar nada.
+
+00:06:36.070 --> 00:06:37.770
+Se você preferir manter suas imagens privadas,
+
+00:06:37.870 --> 00:06:39.970
+pode executar seu próprio registry atrás de seus próprios muros,
+
+00:06:40.050 --> 00:06:41.390
+e muitas empresas fazem exatamente isso.
+
+00:06:42.110 --> 00:06:44.410
+As imagens vêm com tags, que são apenas rótulos para versões.
+
+00:06:44.990 --> 00:06:47.110
+A mesma imagem pode conter uma tag para a versão 3,
+
+00:06:47.270 --> 00:06:49.050
+outra para a versão 4 e uma terceira chamada latest,
+
+00:06:49.170 --> 00:06:50.330
+que aponta para o que há de mais novo.
+
+00:06:51.050 --> 00:06:53.050
+Essa tag latest é conveniente, mas também é uma armadilha,
+
+00:06:53.190 --> 00:06:54.310
+algo a que voltaremos mais tarde.
+
+00:06:54.850 --> 00:06:56.350
+Dois comandos fazem a maior parte do trabalho aqui.
+
+00:06:56.730 --> 00:06:59.110
+O pull baixa uma imagem de um registry para a sua máquina,
+
+00:06:59.110 --> 00:07:02.370
+e o push envia uma imagem que você criou para um registry para que outros possam usá-la.
+
+00:07:02.670 --> 00:07:03.330
+Esse é todo o ciclo.
+
+00:07:03.770 --> 00:07:06.130
+Se queira uma imagem, faz o push dela e outra pessoa baixa com o pull.
+
+00:07:06.710 --> 00:07:07.970
+Na primeira vez que você baixa uma imagem,
+
+00:07:08.050 --> 00:07:10.070
+o Docker a transfere e mantém uma cópia em sua máquina.
+
+00:07:10.550 --> 00:07:12.550
+A próxima vez que você solicitar a mesma imagem, ela já estará.
+
+00:07:12.810 --> 00:07:14.510
+Portanto, iniciar um container leva apenas um instante,
+
+00:07:14.570 --> 00:07:15.330
+em vez de um download completo.
+
+00:07:15.650 --> 00:07:17.370
+É aqui que a promessa de portabilidade se torna real.
+
+00:07:17.810 --> 00:07:20.410
+Um colega de equipe não precisa do seu laptop ou da sua configuração exata,
+
+00:07:20.470 --> 00:07:22.690
+porque ele baixa a mesma imagem e obtém o mesmo aplicativo.
+
+00:07:22.690 --> 00:07:24.870
+Algumas dessas imagens são oficiais,
+
+00:07:24.950 --> 00:07:26.570
+mantidas pelas empresas por trás do software,
+
+00:07:26.650 --> 00:07:28.070
+por isso baixar uma imagem bem conhecida
+
+00:07:28.070 --> 00:07:30.530
+geralmente é mais segura do que construir cada parte de você mesmo.
+
+00:07:31.270 --> 00:07:33.110
+Vale também a pena saber o quanto essa prateleira cresceu.
+
+00:07:33.750 --> 00:07:35.070
+Segundo a contagem do próprio Docker,
+
+00:07:35.170 --> 00:07:37.450
+o Docker Hub atende bilhões de downloads de imagens por mês,
+
+00:07:37.510 --> 00:07:39.590
+e a plataforma conta com milhões de desenvolvedores registrados.
+
+00:07:40.130 --> 00:07:41.870
+Quando as pessoas dizem que containers estão em toda parte,
+
+00:07:41.950 --> 00:07:42.670
+é dessa escala que estão falando.
+
+00:07:43.130 --> 00:07:44.730
+Com cada peça básica agora no lugar,
+
+00:07:44.890 --> 00:07:46.310
+uma pergunta ainda permanece na mesa,
+
+00:07:46.370 --> 00:07:47.930
+e é a que confunde quase todo iniciante,
+
+00:07:47.930 --> 00:07:48.890
+e é a coisa em si.
+
+00:07:49.690 --> 00:07:51.030
+Containers vs máquinas virtuais.
+
+00:07:51.030 --> 00:07:53.750
+Essa questão é containers vs máquinas virtuais,
+
+00:07:53.850 --> 00:07:55.210
+e merece uma resposta cuidadosa.
+
+00:07:55.410 --> 00:07:56.250
+Antes dos containers,
+
+00:07:56.350 --> 00:07:57.930
+se você quisesse executar um software isolado,
+
+00:07:58.010 --> 00:07:59.050
+você usava uma máquina virtual.
+
+00:07:59.590 --> 00:08:00.790
+A confusão é compreensível,
+
+00:08:00.970 --> 00:08:04.050
+pois ambas as ferramentas existem para manter o software separado de tudo ao seu reto.
+
+00:08:04.330 --> 00:08:05.830
+Elas apenas traçam a linha e o ler diferente.
+
+00:08:06.390 --> 00:08:09.450
+Uma máquina virtual ou um computador completo simulado dentro do seu computador.
+
+00:08:10.310 --> 00:08:11.750
+Ela tem seu próprio sistema operacional,
+
+00:08:11.910 --> 00:08:13.510
+sua própria memória e seu próprio armazenamento,
+
+00:08:13.610 --> 00:08:16.030
+comportando-se como uma máquina separada que vive dentro de uma maior.
+
+00:08:16.030 --> 00:08:18.150
+O nome já revela o tamanho da coisa.
+
+00:08:18.150 --> 00:08:21.130
+Uma máquina virtual carrega um sistema operacional completo,
+
+00:08:21.250 --> 00:08:23.330
+que é uma carga pesada para copiar a cada instância.
+
+00:08:23.730 --> 00:08:25.450
+Os containers adotam uma abordagem oposta,
+
+00:08:25.550 --> 00:08:27.170
+pegando emprestado o sistema operacional da máquina
+
+00:08:27.170 --> 00:08:29.450
+onde já estão sendo executados sem precisar carregar o seu próprio.
+
+00:08:30.310 --> 00:08:32.970
+Essa única diferença explica quase toda a lacuna prática entre eles.
+
+00:08:33.810 --> 00:08:35.110
+Containers são medidos em megabytes,
+
+00:08:35.210 --> 00:08:37.030
+enquanto máquinas virtuais são medidas em gigabytes.
+
+00:08:38.030 --> 00:08:39.130
+Um container inicia em segundos,
+
+00:08:39.250 --> 00:08:41.050
+enquanto uma máquina virtual pode levar minutos para inicializar.
+
+00:08:41.210 --> 00:08:42.170
+No mesmo hardware,
+
+00:08:42.290 --> 00:08:44.750
+você pode executar muito mais containers do que máquinas virtuais,
+
+00:08:44.970 --> 00:08:47.390
+pois cada container faz muito menos trabalho em segundo plano.
+
+00:08:47.390 --> 00:08:49.790
+A troca se torna óbvia no momento em que você os compara.
+
+00:08:50.370 --> 00:08:52.270
+Uma máquina virtual oferece uma separação mais forte
+
+00:08:52.270 --> 00:08:53.630
+e paga por isso com tamanho e velocidade.
+
+00:08:54.610 --> 00:08:56.950
+Um container oferece velocidade e uma pegada pequena,
+
+00:08:57.070 --> 00:08:59.310
+pagando por isso ao compartilhar mais com a máquina subjacente.
+
+00:08:59.910 --> 00:09:01.050
+Nenhum dos lados está trapaceando,
+
+00:09:01.150 --> 00:09:03.190
+pois eles resolvem o mesmo problema de duas maneiras diferentes.
+
+00:09:03.710 --> 00:09:05.350
+Antes de descartar as máquinas virtuais,
+
+00:09:05.470 --> 00:09:07.290
+porém, elas ainda vencem alguns aspectos importantes.
+
+00:09:07.810 --> 00:09:09.370
+Elas oferecem um isolamento mais forte,
+
+00:09:09.450 --> 00:09:11.170
+porque cada uma é selada no nível do hardware,
+
+00:09:11.210 --> 00:09:12.490
+em vez do nível de processo.
+
+00:09:12.490 --> 00:09:15.090
+Elas também podem executar um sistema operacional
+
+00:09:15.090 --> 00:09:16.830
+completamente diferente da máquina que as hospedam
+
+00:09:16.830 --> 00:09:18.150
+e que os containers não conseguem fazer.
+
+00:09:18.670 --> 00:09:19.710
+Os dois também não são rivais.
+
+00:09:20.150 --> 00:09:21.290
+Uma configuração muito comum
+
+00:09:21.290 --> 00:09:23.390
+executa containers dentro de máquinas virtuais,
+
+00:09:23.510 --> 00:09:24.990
+aproveitando a portabilidade dos containers
+
+00:09:24.990 --> 00:09:27.050
+e envolvendo-a no isolamento mais forte de uma máquina virtual.
+
+00:09:27.470 --> 00:09:28.930
+Se você já usou uma máquina virtual,
+
+00:09:29.070 --> 00:09:30.990
+você já entende a forma básica da ideia.
+
+00:09:31.810 --> 00:09:33.650
+Um container é simplesmente o primo mais leve,
+
+00:09:33.850 --> 00:09:34.810
+você não precisa escolher um lado,
+
+00:09:34.890 --> 00:09:36.730
+pois a maioria dos sistemas modernos usa ambos.
+
+00:09:36.850 --> 00:09:37.290
+Usa ambos.
+
+00:09:38.410 --> 00:09:39.630
+Um dia as pessoas realmente usam o Docker,
+
+00:09:39.750 --> 00:09:40.150
+essa é a teoria.
+
+00:09:40.150 --> 00:09:42.550
+No mundo real, essa ferramenta aparece
+
+00:09:42.550 --> 00:09:44.390
+em quase todas as equipes de software modernas,
+
+00:09:44.430 --> 00:09:46.210
+e as razões são práticas, não acadêmicas.
+
+00:09:47.070 --> 00:09:49.410
+A primeira razão é um ambiente de desenvolvimento consistente.
+
+00:09:50.510 --> 00:09:52.370
+Quando um novo desenvolvedor entra em uma equipe,
+
+00:09:52.470 --> 00:09:54.770
+ele não perde três dias instalando as versões corretas de tudo.
+
+00:09:55.170 --> 00:09:56.330
+Ele baixa o container do projeto,
+
+00:09:56.570 --> 00:09:58.330
+executa-o e começa a trabalhar no primeiro dia,
+
+00:09:58.530 --> 00:10:00.810
+o que significa que a integração deixa de ser um teste de paciência.
+
+00:10:01.350 --> 00:10:03.450
+Testes automatizados e entregas são o próximo grande fator.
+
+00:10:04.210 --> 00:10:06.730
+Equipes modernas constroem e testam seu código automaticamente
+
+00:10:06.730 --> 00:10:07.890
+toda vez que alguém faz uma alteração.
+
+00:10:08.570 --> 00:10:09.710
+Containers tornam isso confiável,
+
+00:10:09.710 --> 00:10:11.930
+porque o teste roda exatamente no mesmo ambiente
+
+00:10:11.930 --> 00:10:13.190
+na máquina de qualquer desenvolvedor
+
+00:10:13.190 --> 00:10:15.010
+e no servidor de build, build.
+
+00:10:15.530 --> 00:10:17.470
+Se passa em uma máquina, passa em todas as outras.
+
+00:10:18.190 --> 00:10:21.190
+Outro padrão comum é dividir grandes aplicações em partes menores.
+
+00:10:22.170 --> 00:10:23.350
+Em vez de um programa enorme,
+
+00:10:23.610 --> 00:10:25.350
+as equipes dividem em pequenos serviços
+
+00:10:25.350 --> 00:10:26.610
+que fazem uma tarefa a cada.
+
+00:10:27.690 --> 00:10:29.510
+Cada serviço recebe seu próprio container
+
+00:10:29.510 --> 00:10:30.930
+para ser atualizado ou escalado
+
+00:10:30.930 --> 00:10:32.310
+sem afetar o resto do sistema.
+
+00:10:32.310 --> 00:10:34.990
+Imagine uma loja online onde o checkout,
+
+00:10:34.990 --> 00:10:37.450
+a busca e os perfis de usuário vivem em seus próprios containers.
+
+00:10:38.330 --> 00:10:39.930
+Quando o checkout precisa de um ajuste,
+
+00:10:39.990 --> 00:10:41.450
+a equipe atualiza apenas aquele container
+
+00:10:41.450 --> 00:10:42.570
+e deixa o restante intocado.
+
+00:10:42.910 --> 00:10:44.690
+A portabilidade entre locais completa o quadro.
+
+00:10:45.410 --> 00:10:46.870
+O mesmo container roda em um laptop,
+
+00:10:46.970 --> 00:10:49.030
+em um servidor de um data center ou na nuvem.
+
+00:10:49.730 --> 00:10:50.810
+A equipe pode mudar ou crescer,
+
+00:10:50.910 --> 00:10:52.370
+sempre se reescreve com um app empacotado.
+
+00:10:52.990 --> 00:10:54.210
+Existe também um uso diário menor.
+
+00:10:54.210 --> 00:10:56.570
+Desenvolvedores rodam bancos de dados,
+
+00:10:56.690 --> 00:10:58.270
+filas de mensagens e outras ferramentas
+
+00:10:58.270 --> 00:10:59.670
+como containers em seus laptops
+
+00:10:59.670 --> 00:11:01.710
+para nunca terem que instalar ou configurar manualmente.
+
+00:11:02.770 --> 00:11:04.250
+Quando terminam, excluem o container
+
+00:11:04.250 --> 00:11:05.650
+e a máquina volta a ficar limpa.
+
+00:11:06.270 --> 00:11:07.550
+Nada disso é um caso de uso específico.
+
+00:11:08.250 --> 00:11:10.210
+Na pesquisa de desenvolvedores do Stack Overflow,
+
+00:11:10.330 --> 00:11:12.170
+o Docker aparece como a ferramenta mais usada
+
+00:11:12.170 --> 00:11:13.170
+em desenvolvimento na nuvem,
+
+00:11:13.270 --> 00:11:15.530
+à frente do Kubernetes e de todos os provedores de nuvem.
+
+00:11:16.350 --> 00:11:18.490
+Milhões de desenvolvedores dependem dele todos os dias,
+
+00:11:18.490 --> 00:11:20.290
+o que é um forte sinal de que a habilidade é transferível
+
+00:11:20.290 --> 00:11:21.290
+entre empregos e projetos.
+
+00:11:22.750 --> 00:11:24.030
+Os erros que os iniciantes comem.
+
+00:11:24.490 --> 00:11:25.610
+Antes de sair construindo,
+
+00:11:25.710 --> 00:11:26.730
+vale a pena conhecer os erros
+
+00:11:26.730 --> 00:11:28.470
+que pegam quase todos na primeira semana.
+
+00:11:29.550 --> 00:11:30.550
+Nenhum deles é difícil de evitar
+
+00:11:30.550 --> 00:11:31.790
+quando você sabe que podem acontecer.
+
+00:11:32.330 --> 00:11:34.570
+O mais comum é pegar qualquer versão marcada como latest.
+
+00:11:35.150 --> 00:11:36.690
+É tentador porque latest é só o campo atual.
+
+00:11:37.290 --> 00:11:38.750
+O problema é que latest muda com o tempo,
+
+00:11:38.850 --> 00:11:40.210
+então a mesma configuração pode resultar
+
+00:11:40.210 --> 00:11:41.410
+em builds diferentes no próximo mês.
+
+00:11:41.510 --> 00:11:42.430
+Fixar uma versão específica
+
+00:11:42.430 --> 00:11:43.550
+mantém seus builds previsíveis.
+
+00:11:44.510 --> 00:11:45.310
+Depois tem os dados,
+
+00:11:45.390 --> 00:11:46.330
+e isso surpreende as pessoas.
+
+00:11:46.950 --> 00:11:49.070
+Um container não é um lugar para armazenar arquivos,
+
+00:11:49.150 --> 00:11:50.150
+porque aquela camada gravável
+
+00:11:50.150 --> 00:11:51.630
+desaparece em que o container é removido.
+
+00:11:52.650 --> 00:11:53.590
+Tudo o que você precisa manter
+
+00:11:53.590 --> 00:11:54.590
+deve viver em um volume,
+
+00:11:54.710 --> 00:11:56.730
+que é um armazenamento fora da curta vida do container.
+
+00:11:57.770 --> 00:11:58.530
+Se esquecer disso,
+
+00:11:58.590 --> 00:11:59.610
+você verá dados importantes
+
+00:11:59.610 --> 00:12:01.270
+sumirem na primeira vez que fizer uma limpeza.
+
+00:12:01.770 --> 00:12:02.670
+Tamanha outra armadilha.
+
+00:12:03.450 --> 00:12:05.070
+É fácil copiar arquivos desnecessários
+
+00:12:05.070 --> 00:12:06.310
+e começar com uma base inchada,
+
+00:12:06.750 --> 00:12:07.710
+e cada uma dessas escolhas
+
+00:12:07.710 --> 00:12:09.930
+torna a imaginenta para mover e iniciar.
+
+00:12:10.730 --> 00:12:11.670
+Hábito de segurança também bom.
+
+00:12:12.310 --> 00:12:13.410
+Rodar tudo como usuário root
+
+00:12:13.410 --> 00:12:14.250
+é um atalho comum.
+
+00:12:14.930 --> 00:12:16.270
+O root pode fazer qualquer coisa na máquina,
+
+00:12:16.370 --> 00:12:17.550
+então o problema é que dentro de um container root
+
+00:12:17.550 --> 00:12:18.870
+tem muito mais potencial de causar danos.
+
+00:12:18.870 --> 00:12:20.830
+Um usuário limitado dentro do container
+
+00:12:20.830 --> 00:12:22.230
+mantém o raio de impacto pequeno.
+
+00:12:22.890 --> 00:12:23.270
+E finalmente,
+
+00:12:23.470 --> 00:12:24.810
+existe o hábito de consertar um container
+
+00:12:24.810 --> 00:12:25.770
+em execução manualmente
+
+00:12:25.770 --> 00:12:26.530
+ao invés de corrigir a imagem.
+
+00:12:27.050 --> 00:12:28.470
+Qualquer alteração feita em um container
+
+00:12:28.470 --> 00:12:29.890
+em execução desaparece na próxima vez
+
+00:12:29.890 --> 00:12:30.430
+que você inicia,
+
+00:12:30.610 --> 00:12:31.590
+e a imagem é a fonte da verdade,
+
+00:12:31.710 --> 00:12:32.690
+então a correção pertence a ela.
+
+00:12:33.750 --> 00:12:34.670
+Um erro mais comum
+
+00:12:34.670 --> 00:12:36.090
+é confundir a imagem com o container.
+
+00:12:36.590 --> 00:12:37.830
+A imagem é o projeto congelado
+
+00:12:37.830 --> 00:12:38.930
+que você cria e compartilha,
+
+00:12:39.010 --> 00:12:40.530
+e o container é a instância e execução
+
+00:12:40.530 --> 00:12:41.290
+que você descarta.
+
+00:12:42.050 --> 00:12:42.770
+Confundir os dois
+
+00:12:42.770 --> 00:12:43.770
+leva as pessoas a tratar
+
+00:12:43.770 --> 00:12:44.830
+um container descartável
+
+00:12:44.830 --> 00:12:45.770
+como se fosse permanente,
+
+00:12:45.870 --> 00:12:46.590
+e essa confusão causa
+
+00:12:46.590 --> 00:12:47.410
+muita perda de trabalho.
+
+00:12:47.890 --> 00:12:48.650
+Mas um pequeno hábito
+
+00:12:48.650 --> 00:12:49.430
+economiza muito tempo.
+
+00:12:49.710 --> 00:12:50.510
+Um arquivo curto
+
+00:12:50.510 --> 00:12:51.770
+diz ao build quais passas
+
+00:12:51.770 --> 00:12:52.230
+e ignorar
+
+00:12:52.230 --> 00:12:53.150
+para que arquivos grandes
+
+00:12:53.150 --> 00:12:54.070
+que você não queria incluir
+
+00:12:54.070 --> 00:12:55.070
+fiquem fora da imagem
+
+00:12:55.070 --> 00:12:56.290
+e seus builds sejam rápidos.
+
+00:12:57.270 --> 00:12:58.530
+Nenhum desses erros é fatal,
+
+00:12:58.750 --> 00:12:59.750
+e todos são mais fáceis
+
+00:12:59.750 --> 00:13:00.450
+de evitar do que
+
+00:13:00.450 --> 00:13:01.530
+de resolver mais tarde,
+
+00:13:02.330 --> 00:13:02.930
+quando você não deve
+
+00:13:02.930 --> 00:13:03.590
+recorrer a containers.
+
+00:13:04.190 --> 00:13:05.290
+Containers são poderosos,
+
+00:13:05.610 --> 00:13:06.350
+é exatamente por isso
+
+00:13:06.350 --> 00:13:07.210
+que vale a pena ser honesto
+
+00:13:07.210 --> 00:13:07.750
+sobre quando eles são
+
+00:13:07.750 --> 00:13:08.390
+a ferramenta errada.
+
+00:13:09.450 --> 00:13:10.370
+Se sua carga de trabalho
+
+00:13:10.370 --> 00:13:11.490
+precisa de forte isolamento
+
+00:13:11.490 --> 00:13:12.130
+e nível de hardware,
+
+00:13:12.230 --> 00:13:12.830
+uma máquina virtual
+
+00:13:12.830 --> 00:13:13.650
+é a escolha mais segura.
+
+00:13:14.450 --> 00:13:15.670
+O mesmo vale para softwares
+
+00:13:15.670 --> 00:13:16.590
+que precisam de um sistema
+
+00:13:16.590 --> 00:13:17.530
+operacional completamente
+
+00:13:17.530 --> 00:13:18.450
+diferente da máquina
+
+00:13:18.450 --> 00:13:18.930
+onde rodam,
+
+00:13:19.030 --> 00:13:19.650
+já que containers
+
+00:13:19.650 --> 00:13:20.490
+compartilham um sistema
+
+00:13:20.490 --> 00:13:21.270
+operacional base.
+
+00:13:22.050 --> 00:13:22.830
+Se você tem uma tarefa
+
+00:13:22.830 --> 00:13:23.550
+única e pequena,
+
+00:13:24.070 --> 00:13:24.890
+um container pode dar
+
+00:13:24.890 --> 00:13:26.010
+mais trabalho do que vale a pena
+
+00:13:26.010 --> 00:13:27.030
+e às vezes rodar um script
+
+00:13:27.030 --> 00:13:27.730
+ou um app normal
+
+00:13:27.730 --> 00:13:28.730
+é simplesmente mais rápido.
+
+00:13:29.610 --> 00:13:30.710
+Você poderia gastar uma tarde
+
+00:13:30.710 --> 00:13:31.510
+aprendendo a ferramenta
+
+00:13:31.510 --> 00:13:31.990
+para um trabalho
+
+00:13:31.990 --> 00:13:33.110
+que levaria 10 minutos sem ela.
+
+00:13:33.710 --> 00:13:34.730
+Cargas de trabalho pesadas
+
+00:13:34.730 --> 00:13:35.630
+que mantêm muitos dados
+
+00:13:35.630 --> 00:13:36.510
+geralmente funcionam melhor
+
+00:13:36.510 --> 00:13:37.370
+com outras abordagens,
+
+00:13:37.670 --> 00:13:38.630
+porque containers são feitos
+
+00:13:38.630 --> 00:13:39.570
+para serem descartáveis,
+
+00:13:39.670 --> 00:13:40.450
+não para brigar estados
+
+00:13:40.450 --> 00:13:41.070
+a longo prazo.
+
+00:13:41.710 --> 00:13:42.310
+Também há uma curva
+
+00:13:42.310 --> 00:13:43.350
+de aprendizadas que você...
+
+00:13:43.350 --> 00:13:44.610
+Containers recompensam você
+
+00:13:44.610 --> 00:13:45.110
+quando você está rodando
+
+00:13:45.110 --> 00:13:46.090
+muito deles em muitas máquinas.
+
+00:13:46.770 --> 00:13:47.490
+Para um único projeto
+
+00:13:47.490 --> 00:13:48.290
+pequeno em um computador,
+
+00:13:48.390 --> 00:13:49.230
+essa recompensa pode ser
+
+00:13:49.230 --> 00:13:50.410
+difícil de sentir a princípio.
+
+00:13:50.830 --> 00:13:51.710
+Nada disso tira o mérito
+
+00:13:51.710 --> 00:13:52.450
+do que os containers fazem.
+
+00:13:52.830 --> 00:13:53.570
+Apenas significa
+
+00:13:53.570 --> 00:13:54.510
+que a verdadeira habilidade
+
+00:13:54.510 --> 00:13:55.350
+é saber quando usar um
+
+00:13:55.350 --> 00:13:56.330
+e quando deixá-lo de lado.
+
+00:13:57.130 --> 00:13:58.110
+Quando você remove o jargão,
+
+00:13:58.210 --> 00:13:58.950
+um container é apenas
+
+00:13:58.950 --> 00:13:59.910
+seu app empacotado
+
+00:13:59.910 --> 00:14:00.710
+com tudo o que precisa
+
+00:14:00.710 --> 00:14:01.690
+para que rode da mesma maneira
+
+00:14:01.690 --> 00:14:02.330
+onde quer que vá.
+
+00:14:03.090 --> 00:14:04.210
+É o motivo deles aparecerem
+
+00:14:04.210 --> 00:14:04.730
+em grande parte
+
+00:14:04.730 --> 00:14:05.610
+do software moderno.
+
+00:14:06.010 --> 00:14:07.070
+Se isso finalmente fez você
+
+00:14:07.070 --> 00:14:07.750
+entender containers,
+
+00:14:07.890 --> 00:14:08.590
+clique em inscrever-se
+
+00:14:08.590 --> 00:14:09.230
+e continuarei pegando
+
+00:14:09.230 --> 00:14:09.990
+as partes assustadoras
+
+00:14:09.990 --> 00:14:10.410
+da tecnologia
+
+00:14:10.410 --> 00:14:11.390
+e explicando-as de forma simples.

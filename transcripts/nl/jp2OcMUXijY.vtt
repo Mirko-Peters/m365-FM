@@ -1,0 +1,589 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:06.380
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.600 --> 00:00:09.940
+Dagger is de meest gebruikte tool in cloudontwikkeling en het verschil met de rest is enorm.
+
+00:00:10.120 --> 00:00:13.880
+Je hebt de term waarschijnlijk al vaak voorbij horen komen, alsof het basiskennis is die iedereen al bezit.
+
+00:00:14.060 --> 00:00:18.020
+Dagger lost één specifiek en vervelend probleem op, en zodra je dat ziet, valt alles op zijn plek.
+
+00:00:18.160 --> 00:00:22.220
+Het is de reden waarom een app perfect werkt op jouw laptop, maar volledig faalt op de machine van iemand anders.
+
+00:00:22.440 --> 00:00:26.720
+Aan het einde begrijp je containers, images en Dagger bestanden zonder ook maar één regel code te schrijven.
+
+00:00:26.720 --> 00:00:31.500
+We zullen ook de vergelijking bespreken die bijna elke beginner in verwarring brengt, containers versus virtuele machines.
+
+00:00:31.740 --> 00:00:33.640
+Het probleem dat Dagger daadwerkelijk oplost.
+
+00:00:33.900 --> 00:00:36.580
+Stel je voor dat je een project download dat iemand met je heeft gedeeld.
+
+00:00:36.740 --> 00:00:42.720
+Je volgt de installatie-instructies regel voor regel, installeert alles wat wordt gevraagd en de app wil nog steeds niet opstarten.
+
+00:00:42.900 --> 00:00:48.680
+Een bibliotheek heeft de verkeerde versie en instelling ontbreekt, of het geheel werkte alleen op de computer van de maker.
+
+00:00:49.100 --> 00:00:51.800
+Ontwikkelaars gaven deze ervaring een bijnaam die is blijven hangen.
+
+00:00:51.900 --> 00:00:55.900
+Het werkt op mijn machine. Die bijnaam is de kern van een oud en kostbaar probleem.
+
+00:00:55.900 --> 00:00:57.820
+Een programma is nooit alleen maar code.
+
+00:00:58.020 --> 00:01:04.160
+Het leunt op een specifieke versie van een tool, een bibliotheek van een andere en een reeks instellingen die allemaal perfect moeten samenvallen.
+
+00:01:04.360 --> 00:01:07.620
+Verander één klein onderdeel op een andere computer en de hele app stort in.
+
+00:01:07.780 --> 00:01:09.920
+De details zijn altijd klein en altijd irritant.
+
+00:01:10.120 --> 00:01:13.540
+Misschien wil de app een oudere versie van een programmeertaal dan die jij hebt geïnstalleerd.
+
+00:01:13.720 --> 00:01:18.520
+Misschien verwacht het een database die al draait of een verborgen instelling in een bestand die nooit in de instructies stond.
+
+00:01:18.740 --> 00:01:23.160
+Niets hiervan is vreemd en alles kan een project dat vijf minuten eerder ergens anders prima werkte kapot maken.
+
+00:01:23.160 --> 00:01:26.560
+Als dit je bekend in de oren klinkt, komt dat omdat bijna iedereen dit tegenkomt.
+
+00:01:26.700 --> 00:01:31.980
+Wanneer dezelfde software zich op elke machine anders gedraagt, verspillen teams uren aan de configuratie in plaats van aan het bouwen.
+
+00:01:32.120 --> 00:01:36.620
+Een nieuwe ontwikkelaar besteedt de eerste dagen aan het vechten met zijn omgeving in plaats van het werk waarvoor hij is aangenomen.
+
+00:01:36.780 --> 00:01:41.120
+Code die perfect werkt tijdens het testen kan zich heel anders gedragen zodra deze op een echte server staat.
+
+00:01:41.120 --> 00:01:47.160
+Het vermenigvuldigt dat nu met een heel team, tien ontwikkelaars, elk op een iets andere machine met hun eigen mix van versies en instellingen.
+
+00:01:47.280 --> 00:01:49.980
+Het aantal manieren waarop dingen kapot kunnen gaan, groeit snel.
+
+00:01:50.220 --> 00:01:56.740
+Voeg daar een testserver en een productieserver aan toe en plotseling moet dezelfde app op een dozijn plaatsen tegelijk draaien die allemaal net even anders zijn.
+
+00:01:56.920 --> 00:02:02.220
+Het team van Darker vatte het probleem samen bij de lancering in 2013 en hun omschrijving was bot.
+
+00:02:02.400 --> 00:02:04.320
+Code naar de server brengen is moeilijk.
+
+00:02:04.460 --> 00:02:06.980
+Die frustratie is precies wat containers moesten wegnemen.
+
+00:02:06.980 --> 00:02:10.320
+De oplossing is niet betere instructies of zorgvuldigere installatienotices.
+
+00:02:10.540 --> 00:02:13.940
+Het is een manier om een app zo te verpakken dat de machine eronder niet langer uitmaakt.
+
+00:02:14.120 --> 00:02:15.400
+Wat een container echt is.
+
+00:02:15.560 --> 00:02:19.420
+Een container is een pakket dat je app bevat, samen met alles wat die app nodig heeft om te draaien.
+
+00:02:19.620 --> 00:02:21.260
+Zie het als een afgesloten lunchbox.
+
+00:02:21.480 --> 00:02:26.460
+De maaltijd zit erin, het bestek zit erin en het maakt niet uit wat voor keuken de persoon heeft die hem opent.
+
+00:02:26.700 --> 00:02:31.260
+Dat idee klinkt bijna te simpel, wat precies de reden is dat het woord container mensen in de war brengt.
+
+00:02:31.260 --> 00:02:38.600
+De naam doet je denken aan iets zwaars en technisch, terwijl een container eigenlijk gewoon je app plus zijn afhankelijkheden is, verzegeld in één eenheid die makkelijk verplaatst.
+
+00:02:38.740 --> 00:02:42.300
+Een container is geen computer en sleept niet zijn eigen besturingssysteem mee.
+
+00:02:42.500 --> 00:02:48.960
+In plaats daarvan leent hij het besturingssysteem van de machine waarop hij draait en hij verpakt alleen de app en de onderdelen waarvan die app afhankelijk is.
+
+00:02:49.180 --> 00:02:51.880
+Dat is wat elke container klein en snel opstartbaar houdt.
+
+00:02:51.960 --> 00:02:55.700
+Je kunt een hele set ervan op één laptop draaien zonder dat de machine extreem traag wordt.
+
+00:02:55.920 --> 00:02:59.680
+Wat voorkomt dat een container alles op de machine in de weg zit, is isolatie.
+
+00:02:59.680 --> 00:03:03.800
+Van binnen ziet de app een kleine wereld die lijkt alsof hij de hele computer voor zichzelf heeft.
+
+00:03:04.000 --> 00:03:07.520
+Die computer wordt in werkelijkheid gedeeld met andere containers en andere software.
+
+00:03:07.800 --> 00:03:12.860
+Die isolatie zorgt ervoor dat je veel containers naast elkaar op één machine kunt draaien zonder dat ze met elkaar in conflict komen.
+
+00:03:13.040 --> 00:03:16.420
+Het betekent ook dat één image zoveel containers kan voortbrengen als je nodig hebt.
+
+00:03:16.580 --> 00:03:23.340
+Je bouwt het blauwdruk ontwerp één keer en daarvan kun je vijf kopieën starten voor vijf klanten of honderd kopieën bij verkeerspieken zonder iets dubbel te bouwen.
+
+00:03:23.520 --> 00:03:25.620
+De uitbetaling is het deel dat er het meest toe doet.
+
+00:03:25.620 --> 00:03:31.240
+Dezelfde container gedraagt zich op dezelfde manier op jouw laptop, op de machine van een collega en op een server in een datacenter.
+
+00:03:31.440 --> 00:03:33.620
+Je verpakt het één keer en het maakt niet meer uit waar het terechtkomt.
+
+00:03:34.280 --> 00:03:37.660
+Twee woorden komen hierin constant terug en beginners halen ze door elkaar.
+
+00:03:37.860 --> 00:03:41.280
+Een image is de blauwdruk en een container is de draaiende kopie van die blauwdruk.
+
+00:03:41.460 --> 00:03:47.800
+Als een container de kopie is, is de logische volgende vraag waar hij precies van kopieert en het antwoord is interessanter dan het klinkt.
+
+00:03:47.940 --> 00:03:50.080
+Images, Dockerfiles en de kracht van lagen.
+
+00:03:50.080 --> 00:03:55.280
+Een image is een bevroren recept. Het is alleen lezen, wat betekent dat er binnenin niets verandert zodra het gebouwd is.
+
+00:03:55.440 --> 00:03:59.200
+Het bevat je app, de benodigde bestanden voor je app en de instructies om deze op te starten.
+
+00:03:59.380 --> 00:04:04.780
+Die alleen lezen eigenschap maakt een image veilig om te delen, omdat duizend mensen dezelfde image kunnen draaien met identieke resultaten.
+
+00:04:04.980 --> 00:04:10.700
+Het slimme is dat images uit lagen zijn opgebouwd, waarbij elke laag een set wijzigingen is die bovenop de voorrigger wordt gestapeld.
+
+00:04:10.940 --> 00:04:14.180
+Stel je een stapel transparante vellen voor waarbij elk vel iets nieuws toevoegt.
+
+00:04:14.180 --> 00:04:19.780
+Een vel brengt de basisonderdelen van het besturingssysteem, het volgende voegt je appcode toe en weer een ander je instellingen.
+
+00:04:19.940 --> 00:04:22.180
+Stapel ze allemaal op en je hebt een complete image.
+
+00:04:22.380 --> 00:04:26.940
+De reden dat images lagen gebruiken in plaats van één gigantisch bestand, heeft te maken met het opnieuw opbouwen.
+
+00:04:27.140 --> 00:04:33.560
+Wanneer je iets wijzigt, herbouwt Docker alleen de gewijzigde laag en de lagen daarbovenop, terwijl alles daaronder ongewijzigd blijft.
+
+00:04:33.780 --> 00:04:39.480
+Daarom kan een rebuild in seconden klaar zijn in plaats van minuten en blijven images klein vergeleken met de alternatieven.
+
+00:04:39.480 --> 00:04:49.140
+Images bouwen ook op elkaar voort. Een basis image met een Linux systeem en een webserver kan onder honderd verschillende projecten liggen, waarbij elk project zijn eigen lagen toevoegt.
+
+00:04:49.380 --> 00:04:53.380
+Dat gedeelde fundament is een belangrijke reden waarom images verrassend klein blijven.
+
+00:04:53.600 --> 00:04:56.120
+Die lagen komen voort uit een bestand genaamd een dockerfile.
+
+00:04:56.300 --> 00:05:00.760
+Een dockerfile is platte tekst die de stappen voor het bouwen van een image opzomt, één instructie per regel.
+
+00:05:00.980 --> 00:05:08.940
+Eén instructie kan een basis image starten, de volgende je code kopiëren, een andere een dependency installeren en de laatste vertelt hoe de app opstart.
+
+00:05:08.940 --> 00:05:12.180
+Lees het van boven naar beneden en je leest het recept voor het geheel.
+
+00:05:12.360 --> 00:05:15.200
+De volgorde van die regels is belangrijker dan beginners verwachten.
+
+00:05:15.440 --> 00:05:20.820
+Als je de code van je app bewerkt, hergebruikt Dakker de eerdere lagen en doet het alleen de laatste stappen opnieuw, wat snel is.
+
+00:05:21.020 --> 00:05:26.620
+Als je de allereerste regel bewerkt, moet alles wat daarop is gestapeld vanaf nul worden herbouwd, wat traag is.
+
+00:05:26.880 --> 00:05:32.440
+Daarom plaatsen en ervaren mensen de onderdelen die zelden veranderen bovenaan en de delen die ze constant bewerken onderaan.
+
+00:05:32.440 --> 00:05:35.420
+Als je één ding onthoudt van dit hele gedeelte, laat het dan dit zijn.
+
+00:05:35.620 --> 00:05:38.840
+De images, het recept en de container is de maaltijd die je ervan serveert.
+
+00:05:39.000 --> 00:05:40.820
+Al het andere vloeit voort uit die splitsing.
+
+00:05:41.020 --> 00:05:43.400
+Dit is ook waar de belofte van overdraagbaarheid wordt waargemaakt.
+
+00:05:43.560 --> 00:05:48.360
+Het Dockerfile is de bron van waarheid en iedereen met dat bestand en de bijbehorende code kan exact dezelfde image herbouwen.
+
+00:05:48.520 --> 00:05:51.420
+Er is geen gegis en geen mysterie over welke versie iemand heeft gebruikt.
+
+00:05:51.580 --> 00:05:55.180
+Er is nog één laag die de moeite waard is om te kennen en dat is de laag die mensen vaak verrast.
+
+00:05:55.180 --> 00:06:01.680
+Wanneer je een container start vanuit een image, voegt Docker een dunne beschrijfbare laag toe waar de actieve container nieuwe bestanden kan schrijven.
+
+00:06:01.900 --> 00:06:06.600
+Die laag is echter tijdelijk, dus als je de container verwijdert, verdwijnt alles wat daarin staat ook.
+
+00:06:06.780 --> 00:06:10.680
+Die ene regel verklaart een verrassend aantal beginnersproblemen en komt later nog terug.
+
+00:06:10.880 --> 00:06:14.900
+Eerst moeten images ergens worden opgeslagen en dat ergens noemen we een registry.
+
+00:06:14.900 --> 00:06:17.780
+Registries zijn de plekken waar images wonen en reizen.
+
+00:06:17.980 --> 00:06:21.780
+Een registry is een plaats die images opslaat, zodat ze gedeeld en gedownload kunnen worden.
+
+00:06:21.980 --> 00:06:27.040
+Als een image een recept is, dan is een registry de plank met kookboeken, waar iedereen met toegang een kopie van kan ophalen.
+
+00:06:27.220 --> 00:06:30.580
+De standaard is Docker Hub, een publieke registry die iedereen kan gebruiken.
+
+00:06:30.800 --> 00:06:35.820
+Docker kijkt daar als eerste wanneer je om een image vraagt en daarom werken zoveel opdrachten zonder dat je iets specificeert.
+
+00:06:35.820 --> 00:06:41.760
+Als je je images liever privé houdt, kun je je eigen registry achter je eigen muren draaien en veel bedrijven doen precies dat.
+
+00:06:41.940 --> 00:06:44.660
+Images hebben tags, wat simpelweg labels zijn voor versies.
+
+00:06:44.900 --> 00:06:50.820
+Hetzelfde image kan een tag voor versie 3 hebben, een andere voor versie 4 en een derde genaamd, latest, die naar de nieuwste versie wijst.
+
+00:06:51.000 --> 00:06:54.740
+Die latest tag is handig, maar ook een valstrik en daar komen we later op terug.
+
+00:06:54.920 --> 00:06:56.620
+Twee commando's doen hier het meeste werk.
+
+00:06:56.800 --> 00:07:02.380
+Pull, download een image van een registry naar je machine en push, stuurt een image die je hebt gebouwd naar een registry zodat anderen het kunnen gebruiken.
+
+00:07:02.380 --> 00:07:06.700
+Dat is de hele cirkel. Je bouwt een image, push het omhoog en iemand anders haalt het weer op.
+
+00:07:06.780 --> 00:07:10.140
+De eerste keer dat je een image ophaalt, download Docker het en bewaart een kopie op je machine.
+
+00:07:10.340 --> 00:07:12.720
+De volgende keer dat je om datzelfde image vraagt, staat het er al.
+
+00:07:12.720 --> 00:07:15.600
+Dus het starten van een container duurt slechts een ogenblik in plaats van een volledige download.
+
+00:07:15.800 --> 00:07:18.000
+Dit is waar de belofte van portabiliteit werkelijkheid wordt.
+
+00:07:18.180 --> 00:07:23.380
+Een teamgenoot heeft jouw laptop of jouw exacte setup niet nodig, want zij halen hetzelfde image op en krijgen dezelfde app.
+
+00:07:23.560 --> 00:07:30.800
+Sommige images zijn officieel en worden onderhouden door de bedrijven achter de software, daarom is het meestal veiliger om een bekend image te gebruiken dan alles zelf te bouwen.
+
+00:07:30.960 --> 00:07:33.700
+Het is ook goed om te weten hoe groot deze plank is geworden.
+
+00:07:33.700 --> 00:07:39.660
+Volgens Docker zelf verwerkt Docker Hub miljarden downloads per maand en telt het platform miljoenen geregistreerde ontwikkelaars.
+
+00:07:39.860 --> 00:07:43.260
+Wanneer mensen zeggen dat containers overal zijn, dan doelen ze op deze schaal.
+
+00:07:43.480 --> 00:07:49.080
+Nu alle bouwstenen op hun plek liggen, blijft er nog één vraag op tafel liggen waar bijna elke beginner over struikelt.
+
+00:07:49.320 --> 00:07:51.200
+Containers versus virtuele machines.
+
+00:07:51.540 --> 00:07:55.260
+Die vraag is containers versus virtuele machines en dat verdient een zorgvuldig antwoord.
+
+00:07:55.460 --> 00:07:59.640
+Voordat er containers waren, gebruikte je een virtuele machine als je software geïsoleerd wilde draaien.
+
+00:07:59.640 --> 00:08:04.060
+De verwarring is begrijpelijk, want beide tools bestaan om software gescheiden te houden van alles eromheen.
+
+00:08:04.260 --> 00:08:06.240
+Ze trekken de grens alleen op verschillende plekken.
+
+00:08:06.420 --> 00:08:10.080
+Een virtuele machine is een complete computer die in jouw computer wordt gesimuleerd.
+
+00:08:10.260 --> 00:08:16.560
+Hij heeft zijn eigen besturingssysteem, eigen geheugen en eigen opslag en gedraagt zich als een aparte machine die toevallig in een grotere leeft.
+
+00:08:16.760 --> 00:08:18.540
+De naam verraadt al de omvang van het ding.
+
+00:08:18.720 --> 00:08:23.780
+Een virtuele machine bevat een volledig besturingssysteem, wat een zware last is om voor elk exemplaar te kopiëren.
+
+00:08:24.060 --> 00:08:25.740
+Containers pakken het tegenovergesteld aan.
+
+00:08:25.740 --> 00:08:30.060
+Ze lenen het besturingssysteem van de machine waarop ze draaien, dus ze hoeven er zelf geen mee te dragen.
+
+00:08:30.280 --> 00:08:33.260
+Dat ene verschil verklaart bijna elk praktisch gat tussen beide.
+
+00:08:33.520 --> 00:08:37.620
+Containers worden gemeten in megabytes, terwijl virtuele machines in gigabytes worden gemeten.
+
+00:08:37.800 --> 00:08:41.620
+Een container start in seconden, terwijl een virtuele machine minuten nodig kan hebben om op te starten.
+
+00:08:41.760 --> 00:08:47.640
+Op dezelfde hardware kun je veel meer containers draaien dan virtuele machines, omdat elke container veel minder achtergrondwerk verricht.
+
+00:08:47.840 --> 00:08:50.300
+De afweging wordt duidelijk zodra je ze naast elkaar zet.
+
+00:08:50.440 --> 00:08:54.480
+Een virtuele machine biedt sterkere scheiding, maar je betaalt daarvoor met omvang en snelheid.
+
+00:08:54.480 --> 00:08:59.420
+Een container biedt snelheid en een kleine voetafdruk, maar je betaalt daarvoor door meer te delen met de machine eronder.
+
+00:08:59.660 --> 00:09:03.780
+Geen van beide partijen vals speelt, want ze lossen hetzelfde probleem op twee verschillende manieren op.
+
+00:09:03.880 --> 00:09:07.800
+Voordat je virtuele machines afschrijft, ze winnen nog steeds op een paar belangrijke punten.
+
+00:09:08.000 --> 00:09:13.160
+Ze bieden sterkere isolatie omdat ze elk op hardware niveau zijn afgeschermd in plaats van op procesniveau.
+
+00:09:13.340 --> 00:09:18.360
+Ze kunnen ook een compleet ander besturingssysteem draaien dan de hostmachine, wat containers niet kunnen.
+
+00:09:18.540 --> 00:09:20.020
+De twee zijn ook geen rivalen.
+
+00:09:20.020 --> 00:09:27.400
+Een veel voorkomende opzet is het draaien van containers binnen virtuele machines, waarbij de draagbaarheid van containers wordt gecombineerd met de sterkere isolatie van een virtuele machine.
+
+00:09:27.560 --> 00:09:31.760
+Als je ooit een virtuele machine hebt gebruikt, begrijp je de basisvorm van dit concept al.
+
+00:09:31.900 --> 00:09:37.780
+Een container is simpelweg het lichtere neefje en je hoeft geen kant te kiezen omdat de meeste moderne systemen beide gebruiken.
+
+00:09:38.020 --> 00:09:40.840
+Dat is de theorie achter waar mensen dakker daadwerkelijk gebruiken.
+
+00:09:41.040 --> 00:09:46.940
+In de echte wereld duikt deze tool op bij bijna elk modern software team en de redenen zijn praktisch in plaats van academisch.
+
+00:09:46.940 --> 00:09:49.780
+De eerste reden is een consistente ontwikkelomgeving.
+
+00:09:49.980 --> 00:09:55.080
+Wanneer een nieuwe ontwikkelaar bij een team komt, hoeven ze geen drie dagen te besteden aan het installeren van de juiste versies van alles.
+
+00:09:55.280 --> 00:10:00.960
+Ze halen de container van het project op, starten hem en kunnen op dag één beginnen met werken, wat betekent dat onboarding geen geduldproef meer is.
+
+00:10:01.620 --> 00:10:04.180
+Geautomatiseerd testen en opleveren is het volgende belangrijke punt.
+
+00:10:04.400 --> 00:10:08.540
+Moderne teams bouwen en testen hun code automatisch telkens wanneer iemand een wijziging aanbrengt.
+
+00:10:08.760 --> 00:10:14.980
+Containers maken dat betrouwbaar omdat de test elke keer in exact dezelfde omgeving draait op de machine van elke ontwikkelaar en op de beeldserver.
+
+00:10:14.980 --> 00:10:18.020
+Als het op de ene machine slaagt, slaagt het op alle machines.
+
+00:10:18.200 --> 00:10:22.140
+Een ander veelvoorkomend patroon is het opdelen van grote applicaties in kleinere stukken.
+
+00:10:22.280 --> 00:10:27.100
+In plaats van één enorm programma, splitsen teams het op in kleine services die elk één taak uitvoeren.
+
+00:10:27.300 --> 00:10:32.920
+Elke service krijgt zijn eigen container, zodat deze kan worden bijgewerkt of geschaald zonder de rest van het systeem te beïnvloeden.
+
+00:10:33.180 --> 00:10:38.120
+Stel je een online winkel voor waar het afrekenen, de zoekfunctie en de gebruikersprofielen elk in hun eigen container leven.
+
+00:10:38.380 --> 00:10:42.740
+Wanneer het afrekenen een reparatie nodig heeft, werkt het team alleen die container bij en blijft de rest ongewijzigd.
+
+00:10:42.740 --> 00:10:45.400
+De portabiliteit tussen verschillende locaties maakt het compleet.
+
+00:10:45.580 --> 00:10:49.360
+Dezelfde container draait op een laptop, op een server in een datacenter of in de cloud.
+
+00:10:49.540 --> 00:10:52.920
+Het team kan verhuizen of groeien zonder de verpakking van de app opnieuw te hoeven schrijven.
+
+00:10:53.100 --> 00:10:54.880
+Er is ook een kleiner alledaags gebruik.
+
+00:10:55.180 --> 00:11:02.340
+Ontwikkelaars draaien databases, message queues en andere tools als containers op hun eigen laptops, zodat ze die tools nooit handmatig hoeven te installeren en configureren.
+
+00:11:02.540 --> 00:11:05.940
+Wanneer ze klaar zijn, verwijderen ze de container en is de machine weer schoon.
+
+00:11:05.940 --> 00:11:16.100
+Dit is zeker geen niche gebruikssituatie. In de ontwikkelaars enquête van Stack Overflow komt Dakker naar voren als de meest gebruikte tool in de categorie cloudontwikkeling voor Kubernetes en elke cloudprovider op de lijst.
+
+00:11:16.260 --> 00:11:22.200
+Miljoenen ontwikkelaars vertrouwen er elke dag op, wat een sterk signaal is dat de vaardigheid bruikbaar is in verschillende banen en projecten.
+
+00:11:22.660 --> 00:11:24.080
+De fouten die beginners maken.
+
+00:11:24.340 --> 00:11:29.140
+Voordat je haastig begint met bouwen, is het de moeite waard om de fouten te kennen die bijna iedereen in de eerste week maakt.
+
+00:11:29.360 --> 00:11:31.900
+Geen van deze is moeilijk te vermijden zodra je ze ziet aankomen.
+
+00:11:31.900 --> 00:11:37.600
+De meest voorkomende is het pakken van elke versie die als latest is gelabeld. Het is verleidelijk omdat latest actueel klinkt.
+
+00:11:37.660 --> 00:11:42.000
+Het probleem is dat latest in de loop van de tijd verandert, waardoor dezelfde setup volgende maand anders kan bouwen.
+
+00:11:42.100 --> 00:11:44.360
+Het vastzetten van een specifieke versie houdt je beelds voorspelbaar.
+
+00:11:44.560 --> 00:11:46.780
+Dan is er nog data, en dit verrast mensen vaak.
+
+00:11:46.940 --> 00:11:52.160
+Een container is geen plek om bestanden op te slaan, omdat die beschrijfbare laag verdwijnt zodra de container wordt verwijderd.
+
+00:11:52.300 --> 00:11:57.400
+Alles wat je wilt bewaren, moet in een volume staan, wat opslag is die buiten de korte levensduur van de container valt.
+
+00:11:57.480 --> 00:12:01.520
+Verlies je dat uit het oog, dan zie je belangrijke data verdwijnen zodra je voor het eerst opschoont.
+
+00:12:01.520 --> 00:12:03.100
+Groot is een andere valkuil.
+
+00:12:03.280 --> 00:12:06.860
+Het is makkelijk om bestanden te kopiëren die je niet nodig hebt en te beginnen vanaf een opgeblazen basis.
+
+00:12:07.180 --> 00:12:10.380
+En elke keuze daarvan maakt de image trager om te verplaatsen en langzamer om te starten.
+
+00:12:11.140 --> 00:12:12.100
+Beveiligingsgewoonte doen er ook toe.
+
+00:12:12.280 --> 00:12:15.020
+Alles uitvoeren als rootgebruiker is een veelgebruikte sluiproute.
+
+00:12:15.220 --> 00:12:19.280
+Root kan alles op de machine, dus een probleem in een rootcontainer kan veel meer schade aanrichten.
+
+00:12:19.480 --> 00:12:22.440
+Een beperkte gebruiker in de container houdt de schade beperkt.
+
+00:12:22.440 --> 00:12:27.000
+En als laatste is er de gewoonte om een draaiende container handmatig aan te passen in plaats van de image te herstellen.
+
+00:12:27.000 --> 00:12:33.320
+Elke wijziging aan een draaiende container verdwijnt zodra je hem opnieuw start, de image is de bron van waarheid, dus daar hoort de aanpassing thuis.
+
+00:12:33.500 --> 00:12:36.460
+Een minder opvallende fout is het verwarren van de image met de container.
+
+00:12:36.700 --> 00:12:41.820
+De image is het bevroren blauwdrukontwerp dat je bouwt en deelt, en de container is de draaiende instantie die je weer weggooit.
+
+00:12:42.040 --> 00:12:47.580
+Door de twee te verwarren behandelen mensen een wegwerpcontainer alsof deze permanent is en die verwarring leidt tot veel verloren werk.
+
+00:12:47.580 --> 00:12:49.780
+Nog een kleine gewoonte die veel tijd bespaart.
+
+00:12:49.940 --> 00:12:56.920
+Een kort bestand vertelt het beeldproces welke mappen moeten worden overgeslagen, zodat grote bestanden die er niet in horen buiten de image blijven en je beeld snel blijven.
+
+00:12:57.120 --> 00:13:01.880
+Geen van deze fouten is fataal en ze zijn stuk voor stuk makkelijker te voorkomen dan ze later op te lossen.
+
+00:13:02.080 --> 00:13:04.180
+Wanneer je containers beter niet kunt gebruiken.
+
+00:13:04.480 --> 00:13:08.880
+Containers zijn krachtig en daarom is het goed om eerlijk te zijn over wanneer ze de verkeerde tool zijn.
+
+00:13:09.100 --> 00:13:14.260
+Als je workload sterke isolatie op hardware niveau vereist, is een virtuele machine een veiligere keuze.
+
+00:13:14.260 --> 00:13:21.960
+Hetzelfde geldt voor software die een compleet ander besturingssysteem nodig heeft dan de machine waarop het draait, aangezien containers het onderliggende besturingssysteem delen.
+
+00:13:22.120 --> 00:13:29.000
+Voor een kleine eenmalige taak is een container vaak te veel gedoe en soms is het simpelweg sneller om een script of een normale app uit te voeren.
+
+00:13:29.000 --> 00:13:33.600
+Je zou een middag kunnen besteden aan het leren van de tool voor een klus die anders in 10 minuten klaar was geweest.
+
+00:13:33.760 --> 00:13:41.120
+Zware workloads die veel data vasthouden, werken vaak beter met andere methoden, omdat containers zijn ontworpen als wegwerpbaar en niet als langdurige opslag voor status.
+
+00:13:41.360 --> 00:13:43.440
+Er is ook de leerkurve om rekening mee te houden.
+
+00:13:43.440 --> 00:13:46.500
+Containers zijn nuttig zodra je er veel draait op verschillende machines.
+
+00:13:46.800 --> 00:13:50.460
+Bij een enkel klein project op één computer is dat voordeel in het begin lastig te merken.
+
+00:13:50.700 --> 00:13:52.820
+Niets daarvan doet af aan waar containers goed in zijn.
+
+00:13:53.000 --> 00:13:57.000
+Het betekent alleen dat de echte vaardigheid is om te weten wanneer je er een gebruikt en wanneer je hem laat staan.
+
+00:13:57.000 --> 00:14:02.900
+Als je alle jargon wegstreept, is een container gewoon je app verpakt met alles wat hij nodig heeft, zodat hij overal hetzelfde draait.
+
+00:14:03.100 --> 00:14:06.020
+Dat idee is waarom het in zoveel moderne software wordt gebruikt.
+
+00:14:06.200 --> 00:14:11.820
+Als dit containers eindelijk duidelijk maakte, klik op abonneren en ik blijf de enge kanten van technologie op een simpele manier uitleggen.
