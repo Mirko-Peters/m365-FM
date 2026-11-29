@@ -1,10 +1,10 @@
 ---
 title: "Power Automate approvals beyond the 30-day limit: patterns for long-running flows"
 summary: "A flow run waits at most about 30 days, so slow multi-stage approvals need a different design. Learn what Microsoft documents, how to split approvals across flows and how to avoid stuck or abandoned requests."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-11-30
 topics: [power-automate, multistage-approvals, power-automate-run-history]
 keypoints:
   - "Learn lists a run duration limit of 30 days, including pending steps such as approvals. Another Learn page states 28 days, so design for the shorter value."

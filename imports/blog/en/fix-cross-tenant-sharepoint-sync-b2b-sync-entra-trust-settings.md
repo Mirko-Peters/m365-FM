@@ -1,10 +1,10 @@
 ---
 title: "Fix cross-tenant SharePoint sync problems: B2B Sync and Entra trust settings"
 summary: "When a guest cannot sync a SharePoint library from another tenant, check external sharing, Anyone links, Conditional Access, the BlockExternalSync policy and the Entra cross-tenant access settings, in that order."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-11-30
 topics: [sharepoint, entra-external-id, cross-tenant-access-settings, onedrive]
 keypoints:
   - "B2B Sync lets users sync libraries shared by another organization. It relies on a guest account in the sharing tenant that links to the user's home account."

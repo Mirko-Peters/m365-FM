@@ -1,10 +1,10 @@
 ---
 title: "Teams Auto Attendant and Call Queue Routing Failures: A Troubleshooting Checklist"
 summary: "Calls not reaching an auto attendant or call queue in Microsoft Teams Phone? Check resource account licensing, phone numbers, business hours, dial keys, agent settings, overflow and timeout rules in Microsoft's order."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-30
 topics: [teams, teams-auto-attendant, teams-call-queues]
 keypoints:
   - "Each resource account needs a Microsoft Teams Phone Resource Account license. External callers also need a service, Operator Connect or Direct Routing number on it."

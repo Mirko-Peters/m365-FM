@@ -1,10 +1,10 @@
 ---
 title: "Reduce False Positive Alert Storms in Microsoft Defender XDR and Microsoft Sentinel"
 summary: "Which tools Microsoft documents for taming noisy alerts: Defender XDR alert tuning rules and classification, Sentinel automation rules, analytics rule exceptions with watchlists, and alert grouping settings."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-30
 topics: [defender, microsoft-sentinel]
 keypoints:
   - "Defender XDR alert tuning can hide, resolve or convert alerts to behaviors. Hide applies only to Defender for Endpoint alerts. Use it only for known, expected activity."

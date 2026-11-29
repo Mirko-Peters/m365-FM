@@ -1,10 +1,10 @@
 ---
 title: "DAX visual calculations in Power BI: replace complex matrix measures"
 summary: "Learn how visual calculations work in Power BI, how to create one on a matrix, which templates and functions replace running totals and percent-of-parent measures, and what limits to check first."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-11-30
 topics: [power-bi, dax, power-bi-desktop, semantic-model]
 keypoints:
   - "A visual calculation is a DAX calculation that runs on the visual instead of in the semantic model, so it uses the data the visual shows."

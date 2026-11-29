@@ -1,10 +1,10 @@
 ---
 title: "Windows 365 Azure Network Connection Health Check Failures and Join Errors"
 summary: "How to fix Windows 365 Enterprise provisioning that fails on the Azure network connection: health check by health check, hybrid join and domain join errors, IP exhaustion, permissions and Entra sync timing."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-30
 topics: [windows-365, intune, hybrid-entra-join]
 keypoints:
   - "Open Devices > Provision Cloud PCs > Azure network connection in the Intune admin center. Learn says error messages for a failed check appear there."

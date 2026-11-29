@@ -1,10 +1,10 @@
 ---
 title: "Sensitivity Label Coauthoring Failures and File Lockouts: A Checklist for Office Files"
 summary: "Why labeled and encrypted Office files open in exclusive mode or block coauthoring and AutoSave, and what to check: tenant settings, app versions, label options, old clients and file limits."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-30
 topics: [sensitivity-labels, purview, microsoft-365]
 keypoints:
   - "Without the co-authoring setting, desktop apps open labeled and encrypted files in exclusive editing mode and users must check them out."

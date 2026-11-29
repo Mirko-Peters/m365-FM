@@ -1,10 +1,10 @@
 ---
 title: "How to schedule AVD agent updates to avoid disruption"
 summary: "To keep non-critical Azure Virtual Desktop agent updates out of working hours, enable Scheduled Agent Updates per host pool, set windows when hosts are on and check the first run in Log Analytics."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-30
 render: v2
 topics: [avd-scheduled-agent-updates, avd-agent]
 keypoints:

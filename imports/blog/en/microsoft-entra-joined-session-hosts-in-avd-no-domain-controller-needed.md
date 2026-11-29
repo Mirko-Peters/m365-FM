@@ -1,10 +1,10 @@
 ---
 title: "Microsoft Entra joined session hosts in AVD: no domain controller needed"
 summary: "A Microsoft Entra joined session host needs no line of sight to a domain controller and no Entra Domain Services, and it can enroll in Intune automatically. This article lists what replaces the domain controller."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-30
 render: v2
 topics: [avd-entra-join, azure-virtual-desktop]
 keypoints:

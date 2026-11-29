@@ -1,10 +1,10 @@
 ---
 title: "Connect Azure Logic Apps Standard to Dataverse with VNet integration and private endpoints"
 summary: "What Microsoft documents for private networking between Logic Apps Standard and Dataverse: VNet integration, private endpoints, managed connector limits, push trigger caveats and where the documentation stops."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-11-30
 topics: [azure-logic-apps, dataverse, azure-private-link, azure-virtual-network]
 keypoints:
   - "VNet integration affects outbound traffic only. Private endpoints secure inbound traffic. Configure both under Settings > Networking in the logic app."

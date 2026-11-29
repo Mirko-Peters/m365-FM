@@ -1,10 +1,10 @@
 ---
 title: "Configure Purview Endpoint DLP without high false-positive blocks"
 summary: "Reduce false positives in Microsoft Purview Endpoint DLP: design before building, test in simulation mode, scope by user and device, tune exclusions and allow lists, and use override and audit actions first."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-11-30
 topics: [endpoint-dlp, dlp, dlp-simulation-mode, purview]
 keypoints:
   - "Move a policy through states: Keep it off, simulation mode, simulation with policy tips for a pilot group, then Turn it on right away."

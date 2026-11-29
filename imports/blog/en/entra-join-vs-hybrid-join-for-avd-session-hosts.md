@@ -1,10 +1,10 @@
 ---
 title: "Entra join vs hybrid join for AVD session hosts"
 summary: "Join session hosts to Microsoft Entra ID when users are cloud or hybrid identities and nothing in the session needs Group Policy or machine authentication. Use Microsoft Entra hybrid join when session hosts must stay in Active Directory, and plan line of sight to a domain controller."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-30
 render: v2
 topics: [avd-entra-join, azure-virtual-desktop]
 keypoints:

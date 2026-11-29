@@ -1,10 +1,10 @@
 ---
 title: "Single sign-on for Azure Virtual Desktop with Microsoft Entra authentication"
 summary: "With single sign-on, Windows on an Azure Virtual Desktop session host signs the user in with an Entra ID token instead of a second prompt. It needs Entra joined or hybrid joined hosts and a review of Windows Cloud Login."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-30
 render: v2
 topics: [avd-single-sign-on, azure-virtual-desktop]
 keypoints:

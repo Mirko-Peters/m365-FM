@@ -1,10 +1,10 @@
 ---
 title: "Power Apps delegation warnings on large Dataverse tables: how to fix them"
 summary: "A delegation warning means Power Apps cannot send part of your formula to Dataverse. Learn what triggers it, how to test for it, and how to rewrite formulas so large tables return complete results."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-11-30
 topics: [power-apps-delegation, dataverse, power-apps]
 keypoints:
   - "A yellow triangle and a blue wavy underline mark the part of a formula that Dataverse cannot process. Power Apps then works on a local subset only."

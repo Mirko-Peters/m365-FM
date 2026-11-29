@@ -1,10 +1,10 @@
 ---
 title: "Setting idle, disconnected and active session limits with policy"
 summary: "Set the three session limits as policies on the session hosts, through Group Policy or an Intune profile, then restart the hosts. This guide covers the four policies, which values Learn gives, how to apply them, and the mistakes that make a limit appear not to work."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-30
 render: v2
 topics: [azure-virtual-desktop]
 keypoints:

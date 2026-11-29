@@ -1,10 +1,10 @@
 ---
 title: "Azure Spot VMs for AVD: where they work and where they don't"
 summary: "Azure Spot VMs can be evicted at any time with 30 seconds' notice and carry no SLA, so they fit disposable, interruption-tolerant session hosts, not ordinary user desktops. Covers eviction, host pools and autoscale."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-30
 render: v2
 topics: [azure-spot-virtual-machines, azure-virtual-desktop]
 keypoints:

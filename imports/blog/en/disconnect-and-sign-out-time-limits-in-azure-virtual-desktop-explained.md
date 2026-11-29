@@ -1,10 +1,10 @@
 ---
 title: "Disconnect and sign-out time limits in Azure Virtual Desktop explained"
 summary: "In Azure Virtual Desktop a session can end for several unrelated reasons: Windows session time limits, autoscale timers, session lock and Conditional Access. This article explains what each clock measures and what it does to the session, so you can choose the right one before you configure anything."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-30
 render: v2
 topics: [azure-virtual-desktop]
 keypoints:

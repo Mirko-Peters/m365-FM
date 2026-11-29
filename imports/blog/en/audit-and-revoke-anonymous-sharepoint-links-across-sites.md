@@ -1,10 +1,10 @@
 ---
 title: "Audit and revoke anonymous SharePoint sharing links across site collections"
 summary: "Find where Anyone links are created with SharePoint Advanced Management reports and PowerShell, then reduce the risk with site sharing settings, link expiration, access reviews and the change history report."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-11-30
 topics: [sharepoint-sharing-links, sharepoint-advanced-management, sharepoint, oversharing]
 keypoints:
   - "The Sharing links activity report lists the sites with the most new Anyone links, People in the organization links and externally shared Specific people links in the last 28 days."

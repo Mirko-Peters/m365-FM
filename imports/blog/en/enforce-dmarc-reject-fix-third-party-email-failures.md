@@ -1,10 +1,10 @@
 ---
 title: "Enforce a DMARC reject policy and fix third-party email delivery failures"
 summary: "Move a Microsoft 365 domain from p=none to p=reject without blocking legitimate mail. Covers SPF and DKIM prerequisites, third-party senders, alignment failures, ARC and reading the headers."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-11-30
 topics: [dmarc, spf, dkim, exchange-online-protection]
 keypoints:
   - "Microsoft recommends going from p=none to p=quarantine to p=reject, using pct values such as 10, 25, 50, 75 and 100 to raise the share of affected mail gradually."

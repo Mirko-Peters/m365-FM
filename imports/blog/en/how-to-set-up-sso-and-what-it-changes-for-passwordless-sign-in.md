@@ -1,10 +1,10 @@
 ---
 title: "How to set up SSO and what it changes for passwordless sign-in"
 summary: "Setting up Microsoft Entra single sign-on for Azure Virtual Desktop takes five tasks. Afterwards, passwordless methods used at cloud sign-in carry into the session; in-session passkeys depend on WebAuthn redirection."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-30
 render: v2
 topics: [avd-single-sign-on, azure-virtual-desktop]
 keypoints:

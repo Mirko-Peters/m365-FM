@@ -1,10 +1,10 @@
 ---
 title: "SharePoint Just-in-Time Access with Entra PIM: What Works and What Delays"
 summary: "How to use Microsoft Entra Privileged Identity Management for just-in-time SharePoint access: PIM for Groups for site membership, PIM for roles for SharePoint Administrator, settings, and the 24-hour delay trap."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-30
 topics: [sharepoint, privileged-identity-management, microsoft-entra]
 keypoints:
   - "Two different jobs exist: just-in-time site access through PIM for Groups, and just-in-time admin rights through the SharePoint Administrator role."

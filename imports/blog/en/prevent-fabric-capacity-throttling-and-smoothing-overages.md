@@ -1,10 +1,10 @@
 ---
 title: "Prevent Fabric capacity throttling and smoothing overages in workspaces"
 summary: "How Microsoft Fabric smoothing and throttling stages work, how to read the Capacity Metrics app, and which steps reduce overages: optimize heavy items, consider surge protection, and scale out or scale up."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-11-30
 topics: [fabric-capacity, fabric, fabric-workspace]
 keypoints:
   - "Throttling is based on future capacity use. Fabric smooths background work over 24 hours and interactive work over 5 to 64 minutes before it decides to delay or reject requests."

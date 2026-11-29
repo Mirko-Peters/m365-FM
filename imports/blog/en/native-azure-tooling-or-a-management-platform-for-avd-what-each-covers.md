@@ -1,10 +1,10 @@
 ---
 title: "Native Azure tooling or a management platform for AVD: what each covers"
 summary: "Azure Virtual Desktop has native features for host pools, autoscale, session host updates, images and monitoring. Nerdio Manager for Enterprise adds scaling triggers and image staging, at the cost of another app and a licence."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-30
 render: v2
 topics: [azure-virtual-desktop, nerdio-manager-for-enterprise]
 keypoints:

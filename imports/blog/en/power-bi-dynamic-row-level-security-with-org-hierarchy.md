@@ -1,10 +1,10 @@
 ---
 title: "Power BI Dynamic Row-Level Security with an Organizational Hierarchy"
 summary: "How to build dynamic RLS for manager hierarchies in Power BI with USERPRINCIPALNAME, PATH and PATHCONTAINS, plus testing, role assignment and the documented limits such as DirectQuery and workspace roles."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-07
+date: 2026-11-30
 topics: [power-bi, row-level-security, dax]
 keypoints:
   - "Dynamic RLS uses USERPRINCIPALNAME() or USERNAME() with a user-mapping table, so one role filters differently for each user."

@@ -1,10 +1,10 @@
 ---
 title: "Reservations or savings plans for AVD: which to buy"
 summary: "Buy a reservation for session host compute that stays in one VM family and region every hour, and a savings plan where size, family or region may change. Both lose unused hours, so size to always-on hosts."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-11-30
 render: v2
 topics: [azure-reservations, azure-savings-plans]
 keypoints:
