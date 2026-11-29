@@ -1,8 +1,8 @@
 ---
 title: "Sensitivity labels or permission cleanup: what comes first"
 summary: "Should you roll out sensitivity labels first or clean up permissions first? A practical look at how the two work together, where each falls short, and a sensible order for Copilot readiness."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-11-29
 topics: [sensitivity-labels, oversharing, copilot-governance]
