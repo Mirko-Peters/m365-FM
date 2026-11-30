@@ -1,8 +1,8 @@
 ---
 title: "Site access reviews: how to run one"
 summary: "Site access reviews let admins hand overshared SharePoint sites to their owners for review. Learn what to prepare, how the flow works, and where it differs from Entra access reviews."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-11-30
 topics: [site-access-reviews, access-reviews, sharepoint-site-owner]
