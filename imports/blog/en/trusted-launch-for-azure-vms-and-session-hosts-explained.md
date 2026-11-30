@@ -1,10 +1,10 @@
 ---
 title: "Trusted launch for Azure VMs and session hosts explained"
 summary: "Trusted launch protects the boot chain of Generation 2 Azure VMs with Secure Boot, a virtual TPM and boot integrity monitoring. For Azure Virtual Desktop it is the default security type in the Azure portal and a Windows 11 requirement on Azure."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-01
 render: v2
 topics: [trusted-launch, azure-virtual-desktop]
 keypoints:

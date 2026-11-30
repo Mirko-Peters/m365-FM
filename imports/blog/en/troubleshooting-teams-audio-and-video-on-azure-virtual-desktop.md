@@ -1,10 +1,10 @@
 ---
 title: "Troubleshooting Teams audio and video on Azure Virtual Desktop"
 summary: "Start with the status Teams shows under Settings and About, because it tells you which state a session is in and which checks apply. This article walks through those states, the SlimCore error codes Learn documents, missing audio devices, and the known video and sharing issues."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-01
 render: v2
 topics: [avd-teams-media-optimization, azure-virtual-desktop]
 keypoints:

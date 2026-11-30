@@ -1,10 +1,10 @@
 ---
 title: "When ephemeral OS disks are the right choice for pooled hosts"
 summary: "Ephemeral OS disks fit pooled Azure Virtual Desktop hosts that hold no user state and are created and deleted rather than deallocated. They are wrong when hosts must be deallocated, keep local data or need Azure Backup."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-01
 render: v2
 topics: [avd-ephemeral-os-disks, avd-session-host]
 keypoints:

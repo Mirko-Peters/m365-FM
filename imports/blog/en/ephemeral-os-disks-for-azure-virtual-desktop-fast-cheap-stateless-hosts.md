@@ -1,10 +1,10 @@
 ---
 title: "Ephemeral OS disks for Azure Virtual Desktop: what they are and when to use them"
 summary: "An ephemeral OS disk keeps the session host's OS on the VM's local storage, so the host is reimaged or deleted rather than stopped. In Azure Virtual Desktop it works only in pooled host pools with a session host configuration."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-01
 render: v2
 topics: [avd-ephemeral-os-disks, avd-session-host]
 keypoints:

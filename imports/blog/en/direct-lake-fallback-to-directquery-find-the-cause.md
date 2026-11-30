@@ -1,10 +1,10 @@
 ---
 title: "Power BI Direct Lake Falls Back to DirectQuery: How to Find the Cause in Fabric"
 summary: "Direct Lake on SQL endpoints can silently switch to DirectQuery. See which conditions trigger it, how to read the fallback reason with TABLETRAITS, and how to confirm it in Performance Analyzer or Profiler."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [direct-lake, directquery, semantic-model, fabric]
 keypoints:
   - "Only Direct Lake on SQL analytics endpoints can fall back to DirectQuery. Direct Lake on OneLake runs in DirectLakeOnly mode and does not fall back."

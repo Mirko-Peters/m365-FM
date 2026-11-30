@@ -1,10 +1,10 @@
 ---
 title: "Copilot Studio ALM: Move Agents Between Dev, Test and Production Environments Step by Step"
 summary: "Automate Copilot Studio application lifecycle management with solutions, managed exports, environment variables, connection references and Power Platform pipelines. Includes post-import steps and known limits, per Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [copilot-studio, application-lifecycle-management, power-platform-alm, power-platform-pipelines]
 keypoints:
   - "Learn recommends at least three environments: development, test and production. Production should be a production type, the others sandbox type."

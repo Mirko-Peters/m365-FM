@@ -1,10 +1,10 @@
 ---
 title: "Prevent prompt injection and data leakage in Copilot Studio agents"
 summary: "Which Copilot Studio controls Microsoft documents against prompt injection and data leakage: built-in protection, external threat detection, data policies, authentication defaults, the security scan and auditing."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-12-01
 topics: [copilot-studio, prompt-injection, dlp]
 keypoints:
   - "Microsoft says custom agents have built-in protection against user prompt injection (UPIA) and cross-domain prompt injection (XPIA). The pages I read do not list tuning options for it."

@@ -1,10 +1,10 @@
 ---
 title: "Outlook Delegate and Shared Calendar Sync Problems Between New and Classic Outlook: Fixes"
 summary: "Delegate calendars that look different or sync badly in new and classic Outlook often trace back to the MAPI versus REST sharing model. Check the calendar type, the shared calendar improvements setting, permissions and known issues."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [outlook, exchange-online]
 keypoints:
   - "Shared calendars are moving from the legacy MAPI model to REST. New Outlook uses REST, while classic Outlook follows the Turn on shared calendar improvements setting."

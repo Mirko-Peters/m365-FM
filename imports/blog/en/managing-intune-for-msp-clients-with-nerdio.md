@@ -1,10 +1,10 @@
 ---
 title: "Managing Intune for MSP clients with Nerdio"
 summary: "Nerdio Manager for MSP keeps Intune policies at the MSP level, publishes them to customer accounts and compares each customer against the source. This article walks through that workflow and its documented limits."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-01
 render: v2
 topics: [nerdio-manager-for-msp, intune]
 keypoints:

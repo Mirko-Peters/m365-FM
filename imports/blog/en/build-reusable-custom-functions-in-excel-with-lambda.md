@@ -1,10 +1,10 @@
 ---
 title: "Excel LAMBDA: Build Reusable Custom Functions With Dynamic Arrays Step by Step"
 summary: "Create reusable Excel functions with LAMBDA: test the formula, call it in a cell, save it in Name Manager, then combine it with MAP, BYROW, REDUCE and LET. Includes the errors Microsoft documents and how to avoid #SPILL!."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [excel]
 keypoints:
   - "A LAMBDA function takes up to 253 parameters, and its last argument is the calculation. It needs no VBA, macros or JavaScript."

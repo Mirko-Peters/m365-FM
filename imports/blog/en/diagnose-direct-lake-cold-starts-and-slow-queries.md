@@ -1,10 +1,10 @@
 ---
 title: "Direct Lake Cold Starts and Slow First Queries in Fabric: How to Diagnose and Reduce Them"
 summary: "A slow first query in a Direct Lake semantic model is usually a cold start. Learn what cold, warm and hot mean, what forces a cold reload, and which Delta table habits keep models warm, per Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [direct-lake, cold-start, semantic-model, delta-lake]
 keypoints:
   - "Learn defines four memory states: cold, semiwarm, warm and hot. Direct Lake performs best warm or hot, and cold states are slower."

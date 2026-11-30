@@ -1,10 +1,10 @@
 ---
 title: "Foundry Provisioned Throughput (PTU) vs Pay-As-You-Go: How to Choose, Size and Tune"
 summary: "Compare Microsoft Foundry provisioned throughput units with pay-per-token deployments. Learn when each fits, how to size PTUs, how spillover handles 429 errors, and how to monitor utilization, based on Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [microsoft-foundry, provisioned-throughput-units, azure-openai]
 keypoints:
   - "Provisioned deployments hold fixed capacity and bill per PTU per hour. Standard and Global Standard deployments bill per token and share capacity."

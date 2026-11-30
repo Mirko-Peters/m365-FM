@@ -1,10 +1,10 @@
 ---
 title: "Troubleshoot Dynamics 365 Finance data export to Fabric, Synapse Link and Direct Lake"
 summary: "A checklist for missing tables, stuck sync status, unauthorized errors and slow Direct Lake reports when you export Dynamics 365 finance and operations data with Fabric link or Azure Synapse Link."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-12-01
 topics: [dynamics-365, azure-synapse-analytics, fabric, power-bi]
 keypoints:
   - "Finance and operations tables are not auto-selected when you create a Fabric link. Open Manage tables on the Microsoft OneLake profile and add them."

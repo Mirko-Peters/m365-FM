@@ -1,10 +1,10 @@
 ---
 title: "Offline Canvas Apps in Power Apps: Dataverse Offline, Sync Conflicts and Error Handling"
 summary: "Build an offline canvas app on Dataverse: enable tables and the app, pick an offline profile, and handle sync errors. Learn what Microsoft documents about conflicts, and what the LoadData and SaveData route leaves to you."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [power-apps, canvas-app, dataverse]
 keypoints:
   - "Canvas apps only run offline in the native Power Apps Mobile players on iOS, Android and Windows, not in a browser."

@@ -1,10 +1,10 @@
 ---
 title: "Rolling out Windows App to users: settings and tips"
 summary: "To roll out Windows App on Windows PCs, install it from the Microsoft Store or as a standalone MSIX, then set the five Windows App policies in Intune or Group Policy. Covers updates, rings and the old client."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-01
 render: v2
 topics: [windows-app, azure-virtual-desktop]
 keypoints:

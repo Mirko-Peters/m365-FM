@@ -1,10 +1,10 @@
 ---
 title: "Business Central and Dataverse Sync Errors and Record Conflicts: How to Resolve Them"
 summary: "Fix failed or conflicting synchronization between Business Central and Dataverse: read the sync errors, set conflict rules on table mappings, check couplings, privileges and job queues. Also clarifies where dual-write fits, per Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [dynamics-365-business-central, dataverse, dual-write]
 keypoints:
   - "Microsoft Learn describes dual-write as bidirectional integration between finance and operations apps and Dataverse. The page read does not mention Business Central."

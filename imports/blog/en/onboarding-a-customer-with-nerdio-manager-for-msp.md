@@ -1,10 +1,10 @@
 ---
 title: "Onboarding a customer with Nerdio Manager for MSP"
 summary: "In Nerdio Manager for MSP you onboard a customer under Accounts > Add account after a Global Administrator and Subscription Owner of the customer tenant consents. Covers the wizard, choices and billing."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-01
 render: v2
 topics: [nerdio-manager-for-msp]
 keypoints:

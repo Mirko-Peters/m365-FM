@@ -1,10 +1,10 @@
 ---
 title: "FSLogix Profile Container Corruption and Cloud Cache Sync Problems: Troubleshooting in AVD"
 summary: "Start with the FSLogix logs, then check antivirus exclusions, redirections.xml, container size, storage and Cloud Cache sizing. A checklist for corrupted profile containers and Cloud Cache failures in Azure Virtual Desktop, based on Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [fslogix, azure-virtual-desktop, windows-365]
 keypoints:
   - "Read C:\\ProgramData\\FSLogix\\Logs\\Profile\\Profile_%date%.log first. Search for LoadProfile and the user's name, then follow the process id."

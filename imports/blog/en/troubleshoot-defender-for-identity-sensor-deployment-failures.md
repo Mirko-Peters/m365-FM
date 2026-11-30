@@ -1,10 +1,10 @@
 ---
 title: "Troubleshoot Defender for Identity sensor deployment and domain controller connection failures"
 summary: "A checklist for Microsoft Defender for Identity sensors that fail to install, start or report: gMSA permissions, proxy and certificates, event log access, directory service credentials and health alerts."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-08
+date: 2026-12-01
 topics: [defender-for-identity, defender]
 keypoints:
   - "Start with prerequisites: outbound TCP 443 to the workspace sensor API under atp.azure.com, two cores, 6 GB RAM, High Performance power plan and clocks within five minutes."

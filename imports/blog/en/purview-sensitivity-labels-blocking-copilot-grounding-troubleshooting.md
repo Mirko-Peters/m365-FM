@@ -1,10 +1,10 @@
 ---
 title: "Sensitivity Labels Blocking Microsoft 365 Copilot From Using Content: Troubleshooting Checklist"
 summary: "Copilot skips a labeled file when encryption withholds the EXTRACT right or a DLP policy blocks processing. Check usage rights, unopened encrypted files, DKE, labels on containers and Copilot DLP policies, per Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [copilot, sensitivity-labels, purview, dlp]
 keypoints:
   - "For encrypted content, the EXTRACT usage right (shown as Copy and extract content) decides whether Copilot can show text from it."

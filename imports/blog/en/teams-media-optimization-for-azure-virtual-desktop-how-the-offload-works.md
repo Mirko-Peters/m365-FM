@@ -1,10 +1,10 @@
 ---
 title: "Teams media optimization for Azure Virtual Desktop: how the offload works"
 summary: "With media optimization, Teams runs on the session host while call and meeting audio and video are processed on the local device. Microsoft offers SlimCore and the older WebRTC Redirector Service, which has end dates."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-01
 render: v2
 topics: [avd-teams-media-optimization, azure-virtual-desktop]
 keypoints:

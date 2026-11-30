@@ -1,10 +1,10 @@
 ---
 title: "Migrate Power Automate Flows From Personal Connections to a Service Principal: Step by Step"
 summary: "Move business-critical Power Automate flows off personal accounts: put them in solutions, create an application user, share connections, change the owner and sort out licensing. Covers connection references and limits, per Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [power-automate, service-principal, connection-references]
 keypoints:
   - "Only solution-aware flows can have their owner changed. Non-solution flows must be added to a solution first, which needs Dataverse."

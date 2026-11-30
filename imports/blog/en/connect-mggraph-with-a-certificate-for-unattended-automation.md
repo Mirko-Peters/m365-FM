@@ -1,10 +1,10 @@
 ---
 title: "Connect-MgGraph With a Certificate: App-Only Authentication for Automation, Step by Step"
 summary: "Authenticate Microsoft Graph PowerShell unattended with a certificate and an Entra app registration: create the app, grant admin consent, call Connect-MgGraph, verify AppOnly, and avoid the common certificate store and tenant ID errors."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-01
 topics: [microsoft-graph-powershell, service-principal, app-registration, powershell]
 keypoints:
   - "App-only access needs an Entra app registration with application permissions, a service principal and admin consent. The certificate public key is uploaded to the app."

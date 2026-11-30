@@ -1,10 +1,10 @@
 ---
 title: "Windows App: the single client for Azure Virtual Desktop and Windows 365"
 summary: "Windows App is Microsoft's client for Azure Virtual Desktop, Windows 365 and Dev Box across Windows, macOS, mobile, web and Meta Quest. This article explains what it replaces and which behavior comes from the client."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-01
 render: v2
 topics: [windows-app, azure-virtual-desktop]
 keypoints:

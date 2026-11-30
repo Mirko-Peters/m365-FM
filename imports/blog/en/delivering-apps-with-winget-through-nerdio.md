@@ -1,10 +1,10 @@
 ---
 title: "Delivering apps with Winget through Nerdio"
 summary: "Nerdio Manager's Unified Application Management uses Winget packages from the public repository or a private one in your Azure subscription and installs them through deployment policies. Covers setup, policies and limits."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-01
 render: v2
 topics: [nerdio-unified-app-catalog]
 keypoints:
