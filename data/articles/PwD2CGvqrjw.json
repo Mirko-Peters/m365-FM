@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>Many organizations move to Microsoft 365 with a quiet assumption: Microsoft runs it, so Microsoft must back it up. That assumption is wrong, and the gap only becomes visible when you actually need to recover something. Availability and recoverability are two different promises, and only one of them is included in your subscription.</p>\n<p>This article walks through what the native tools really cover, where they stop, what Microsoft 365 Backup adds, and why ransomware and everyday mistakes expose the difference so painfully.</p>\n\n<h2>Microsoft 365 Data Protection: The Shared Responsibility Gap</h2>\n<p>Start with what Microsoft actually commits to. The service agreement is about the service: uptime and availability. Microsoft publishes uptime targets and works hard to meet them. What the same agreement says about your data is just as clear. It belongs to you, you are responsible for it, and Microsoft recommends that you back up your content and data regularly. It is written in plain language, yet most administrators click past it.</p>\n<p>That is shared responsibility in practice: Microsoft keeps the platform running, and you keep your content safe. Most people only hear the first half. They hear \"cloud\" and imagine a vault, or they hear \"Microsoft data center\" and assume someone else carries the risk. That picture is accurate for infrastructure and terrible for your data.</p>\n<p>The infrastructure really is resilient. Content is stored in more than one place, disks fail and servers crash without anyone noticing, and entire buildings can go offline. But hardware failure is only one way to lose data.</p>\n\n<h3>Why replication is not a backup</h3>\n<p>Replication watches your content and copies every change quickly, reliably and permanently to another location. So what does it copy when you delete a file? The deletion. When a script overwrites thousands of documents? The overwrite. When ransomware encrypts a library? The encrypted files.</p>\n<p>This is not a flaw; it is the design. Replication exists to keep every copy identical, so if one copy is wrong, all of them are wrong within moments. Neither availability nor replication gives you a path back to a point in time before the damage.</p>\n<p>Executives often object: surely Microsoft can restore our tenant if something goes wrong? Not the way you imagine. Microsoft can restore the service and recover from a failed data center. It does not keep a private backup of your tenant that it can restore on request. If an administrator deletes a site or an attacker empties a mailbox, Microsoft's position is that you used the service as intended.</p>\n\n<h2>Availability, Durability, Recoverability: Three Different Promises</h2>\n<p>These three terms sound alike but are not interchangeable:</p>\n<ul>\n<li><strong>Availability</strong> means you can reach your data right now.</li>\n<li><strong>Durability</strong> means your data does not disappear when hardware fails.</li>\n<li><strong>Recoverability</strong> means you can return to a known good state after an error, such as a specific point in time or version.</li>\n</ul>\n<p>Microsoft is strong on the first two. Uptime targets are public, and the chance of losing content to a hardware defect is very small. At tenant level, recoverability is thin, because it depends on having a copy from before the problem, and a tenant keeps none by default. What it keeps are short windows: a recycle bin that empties, a retention period that expires, a version history that stops at a set count.</p>\n<p>This is where boardroom confusion arises. An executive asks whether our data is safe in Microsoft 365. The administrator hears a durability question and answers yes. The executive meant something bigger: if something goes wrong, can we get it back? Nobody lied, but the gap between the two questions sits unwritten in the risk register until an incident gives it a name.</p>\n<p>A mirror is a useful picture here. It shows a perfect, immediate copy of whatever is in front of it, including a stain on your shirt. It stores no image of how the shirt looked this morning. Replication and high availability work like that mirror. A backup is a photo, taken at a specific time, stored elsewhere and kept unchanged. When something goes wrong, you do not look in the mirror; you pull out the photo.</p>\n\n<h2>Native Recycle Bins and Exchange Recoverable Items</h2>\n<h3>SharePoint and OneDrive: two stages, one clock</h3>\n<p>SharePoint and OneDrive handle deletion in two stages. A deleted file goes to the first-stage recycle bin, which belongs to the user who deleted it. If the user empties it, the item moves to the second-stage bin, which belongs to the site collection and is visible only to a site collection administrator.</p>\n<p>Items stay for 93 days in total across both stages. That is one shared window starting on the day of deletion, not 93 days per stage. Delete a file on day one and empty your bin on day ten, and 83 days remain in the second stage. On day 94 the item is permanently deleted. There is no third bin, and no option to ask Microsoft for expired content.</p>\n<p>It all happens silently: no warning email, no report of items about to expire. For rarely opened content, such as annual reports or a contract archive, a deletion in February might not be noticed until a review in June, long after the window has closed.</p>\n<p>There is also a security angle. A compromised user account gives an attacker access to that user's recycle bin. A compromised administrator account is worse, because an administrator can empty the second stage as well. The recycle bin protects against honest mistakes, not against someone who holds the keys.</p>\n\n<h3>Exchange Online: shorter windows, hidden folders</h3>\n<p>Exchange works with stacked folders. A deleted email lands in Deleted Items. When the user empties that folder, the message moves to a hidden Recoverable Items folder, reachable in Outlook through the option to recover deleted items from the server. Inside it are subfolders for deleted items, purges and versions.</p>\n<p>The default retention there is only 14 days, not 93. An administrator can raise it to 30 days, the maximum for this setting, with a single PowerShell command per mailbox or a tenant-wide policy. Many tenants never do. When the period ends, a background process removes the content permanently, without notification.</p>\n<p>Single item recovery prevents items from being purged from Recoverable Items before the retention period ends. It is enabled by default for new mailboxes in Exchange Online, but not guaranteed for older, migrated or tool-created mailboxes. Check it rather than assume it. Even with it enabled, an administrator-level account or script can change the retention settings, disable the protection and delete everything. The system does not stop this, because the account has the permission.</p>\n\n<h2>Retention, Litigation Hold and eDiscovery Are Not Backup</h2>\n<p>Retention policies answer a legal question, not an operational one. A compliance team sets rules such as keeping contracts for seven years or deleting chats after two. That is governance, and the tools do it well. But it is not designed to restore an environment to how it once was.</p>\n<p>On SharePoint, when a retention policy applies and someone edits or deletes a file, a copy goes to a hidden Preservation Hold Library, accessible only to site collection administrators. It captures individual items, one file at a time. It does not capture the site as a whole, and permissions may be missing. Restoring from it is manual work, file by file, and the copies count against storage quota.</p>\n<p>The key distinction is between a copy and a state. A copy is a single item. A state covers everything at once as it was at a specific moment: files, folders, permissions and metadata that fit together. Imagine a library of 400 files that a script partly renamed and a sync error partly overwrote, while someone also changed permissions. Retention can give you older copies of some files. It cannot tell you which folder each one lived in, restore the permissions or show which versions belong together. Retention answers whether you can prove something existed. Backup answers whether you can restore it.</p>\n\n<h3>Litigation hold and eDiscovery</h3>\n<p>A litigation hold tells Exchange to prevent deletion. Everything in the mailbox stays, including deleted items and earlier copies of edited ones. Many legal teams make holds indefinite, and then nobody lifts them when a case closes. Held items sit in Recoverable Items, which has a default limit of 100 GB, raisable to 110 GB under hold. When that folder fills up, users see errors and cleanup stops working, often months after the hold was set, so nobody connects the symptom to the cause.</p>\n<p>Because a hold keeps everything, people treat it as a safety net. But finding data and restoring it are different jobs. Getting content out of a hold means eDiscovery: open a case, define a search, run it, review and export. The result is individual items, not a restored mailbox. Folder structure is only partly preserved, and the work is slow and manual. On top of that, these tools usually belong to legal or compliance teams, not the people running the tenant day to day, and that separation of duties is correct but unhelpful in a crisis.</p>\n\n<h2>Versioning, Restore OneDrive and Restore This Library</h2>\n<p>Every document library keeps older file versions. For a single file, version history works well: pick Tuesday's copy and restore it in seconds. But the limit is a count, not a timeline. New SharePoint Online libraries default to 500 major versions, and the oldest drops when the 501st arrives. A file saved constantly by an app with frequent autosave burns through versions fast, while an untouched file keeps its history indefinitely. Whether you can restore last Tuesday's version depends on how often the file is edited.</p>\n<p>Versions consume storage, so administrators often lower the limit to 50 or 10 or enable automatic trimming. Each choice saves space and shortens the way back.</p>\n<p>Restore OneDrive rolls an entire OneDrive back to an earlier point in time. You choose a date, review the activity chart, and Microsoft reverses changes after that moment. The window is a rolling 30 days. It works per OneDrive, covers only that OneDrive's content, cannot recover a deleted OneDrive, and rewinds legitimate work done after the chosen point. Restore this library on SharePoint follows the same principle for one library at a time, within the same 30 days, and does not cover pages, lists or permission changes elsewhere on the site.</p>\n<p>The real problem is detection. These features only help if you notice the damage in time. A user deletes a folder and nobody opens it for six weeks, or a sync error overwrites files and it surfaces in a quarterly review. By then the 30-day window is often nearly gone.</p>\n\n<h2>The Teams Recovery Problem Nobody Plans For</h2>\n<p>A team is not a single object. It is a bundle: a Microsoft 365 group providing identity and membership, a SharePoint site for files, an Exchange mailbox for the calendar and some conversation copies, Planner if used, and OneNote if a notebook exists. Channel messages live in hidden mailbox areas tied to the group, while one-to-one and group chats live in participants' mailboxes. That makes six or seven storage locations, each with its own recovery rules.</p>\n<p>When someone says the team is broken, the first question is which part. Files, messages, membership or plan each have their own tool, window and owner. The one recovery path for the whole package is group restore: a deleted team's group enters a soft-deleted state and can be restored for 30 days via the Entra admin center or PowerShell, bringing back the associated site, mailbox and membership. That helps with a clean deletion of the whole team, not with a deleted channel, deleted files or content that was altered inside a team that still exists, which is the more common case.</p>\n<p>Chat and channel messages can be retained and exported through compliance tools, but every path moves content out of Teams, into search results or export files. There is no native button to push messages back into a live conversation. You can show what was said; you cannot restore it as it was.</p>\n\n<h2>Common Causes of Data Loss in Microsoft 365</h2>\n<p>Most data loss does not look like an attack. The typical scenarios are:</p>\n<ul>\n<li><strong>Accidental deletion and overwriting:</strong> by far the most common, and the one native tools were built for, provided you notice in time.</li>\n<li><strong>Malicious insiders:</strong> someone with legitimate access destroys what they can reach, and the logs show an authorized user doing authorized things.</li>\n<li><strong>Compromised admin or service accounts:</strong> these can empty second-stage bins, shorten retention, remove holds and delete entire sites, so the safety nets fall together because they sit behind the same permissions.</li>\n<li><strong>Sync client errors:</strong> a corrupted file on one device can overwrite a healthy cloud copy and spread to every other device.</li>\n<li><strong>Third-party apps and automation errors:</strong> a flawed Power Automate flow or a wrong-target migration script can delete thousands of files within hours.</li>\n<li><strong>Offboarding and the license trap:</strong> removing a license and deleting a departed employee's account starts a countdown for their OneDrive and mailbox. Months later, when someone asks for those files, the recovery window may have closed unnoticed.</li>\n</ul>\n<p>What these share is that none is a security breach. Each stems from a normal action with normal permissions at normal speed, which is why they are so hard to prevent without blocking the work itself.</p>\n\n<h2>Ransomware in Microsoft 365: How It Works and What You Can Recover</h2>\n<p>Ransomware in Microsoft 365 begins with identity: a phished password, a leaked credential or an approved sign-in prompt the user never triggered. No virus is needed, only a valid session. The attacker then moves quietly, reading mail, looking for accounts with broad access and checking which settings might get in the way, such as retention and holds.</p>\n<p>File encryption often runs through the OneDrive sync client. Malicious code encrypts files in the local OneDrive folder, and the client dutifully uploads the changed versions. Shared libraries and synced devices then spread the encrypted copies. Attackers who know the version limit can overwrite files repeatedly until every clean version has been pushed out of the history. Or they delete content in bulk, empty the recycle bin and wait out the clock.</p>\n<p>The claim that SharePoint cannot get ransomware is half true. Ransomware code cannot execute inside SharePoint Online. But content arrives through people and devices, so the platform stays clean while the data in it does not.</p>\n\n<h3>What native recovery looks like</h3>\n<p>OneDrive can raise a ransomware warning and guide the user through restoring to a point before the damage, using the same 30-day rollback. It works well when detection triggers early, but slow encryption, small batches or browser-based overwrites may stay under the threshold, and the user must actually read and act on the prompt. SharePoint library restore resets one library at a time, and someone has to choose the point in time. Choose too late and you restore encrypted files; choose too early and you discard days of real work.</p>\n<p>At scale, the picture is demanding. With hundreds of affected users, every OneDrive needs its own restore, plus shared libraries across many sites. There is no single button, and you cannot safely start while the attacker is still in the tenant. For a mid-sized company that means days; for a large one, weeks. Exchange has no rewind for mailboxes, Teams chats cannot be pushed back, and the native restore tools do not align with one another, so each part of a team can come back at a different point in time.</p>\n\n<h2>Microsoft 365 Backup: What It Adds</h2>\n<p>Microsoft 365 Backup is the first backup and restore offering from Microsoft for its own service. It covers SharePoint, OneDrive and Exchange, the areas where native recovery hits its limits. Rather than per-user licensing, an administrator links the tenant to an Azure subscription, enables the service in the Microsoft 365 admin center and pays for the volume of protected data, measured in gigabytes per month.</p>\n<p>That model means you choose what to protect: which sites, accounts and mailboxes go into a backup policy. It also means someone has to decide. If nobody does, nothing is protected and the service sits switched on but idle.</p>\n<p>Backups are stored as restore points. Instead of hunting for individual files, you pick a point in time, say Tuesday at 9 a.m., and restore the item as it was then. There are two modes: granular restore for a single site, OneDrive, mailbox or specific items, and bulk restore for many items at once to the same point in time. The latter is the answer to the ransomware scenario with hundreds of accounts. Microsoft also argues that restores run much faster than with external tools, because the service operates inside the platform, close to the data, rather than pulling content through a public interface under throttling limits. As a first-party service, it also means no additional vendor to vet, no extra connector in your tenant and restoration of permissions, structure and metadata as part of the item.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Treat availability and recoverability as separate questions and ask both in every risk discussion.</li>\n<li>Remember that replication copies mistakes as fast as good data; it is not a backup.</li>\n<li>Know your native windows: 93 days across both SharePoint and OneDrive recycle bin stages, 14 days by default in Exchange (30 at most), and 30 days for Restore OneDrive, Restore this library and group restore.</li>\n<li>Raise the Exchange retention for deleted items and check single item recovery on older and migrated mailboxes.</li>\n<li>Do not confuse retention, litigation hold or eDiscovery with backup; they prove, they do not restore.</li>\n<li>Check version limits, because trimming them saves storage but shortens the way back.</li>\n<li>Build offboarding checklists that ask whether anyone still needs a departed user's mailbox and OneDrive before licenses are removed.</li>\n<li>Protect administrator and service accounts as the keys to every safety net.</li>\n<li>Decide deliberately what Microsoft 365 Backup should protect, and include recovery in the plan for any migration, merger or tenant move.</li>\n<li>Test a restore before you need one, including how long it takes at scale.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Microsoft 365 keeps your services available and your data durable, but it does not promise that you can return to an earlier, known good state. Native tools such as recycle bins, retention, versioning and rollback features are useful safety nets for small, recent errors, yet they were never designed to restore a whole environment after ransomware, a compromised administrator or a silent automation failure. Close the gap between shared responsibility and real recoverability by deciding what must be protected, understanding the limits of what you have, and verifying that you can actually restore it before an incident forces the question.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Microsoft 365: Available Is Not Recoverable",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Know the split",
+     "text": "Microsoft runs the platform; you are responsible for your content and its recovery."
+    },
+    {
+     "kopf": "Separate three promises",
+     "text": "Availability, durability and recoverability are different; only recoverability brings back a past state."
+    },
+    {
+     "kopf": "Learn native limits",
+     "text": "Recycle bins, retention and versioning only cover short windows and small errors."
+    },
+    {
+     "kopf": "Plan for real threats",
+     "text": "Admin compromise, sync errors, offboarding and ransomware bypass the native safety nets."
+    },
+    {
+     "kopf": "Add true backup",
+     "text": "Microsoft 365 Backup offers restore points for SharePoint, OneDrive and Exchange."
+    },
+    {
+     "kopf": "Test restores",
+     "text": "Verify recovery, including speed at scale, before an incident forces the question."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Does Microsoft back up my Microsoft 365 data?",
+    "a": "No. Microsoft's service agreement covers uptime and availability, while your data remains your responsibility, and Microsoft recommends you back it up regularly. Microsoft keeps no private tenant backup it can restore on request, so recovery after deletion or ransomware depends on your own copies."
+   },
+   {
+    "q": "Why is replication not the same as a backup?",
+    "a": "Replication copies every change to other locations, including deletions, overwrites and ransomware-encrypted files, so all copies become wrong within moments. A backup is a point-in-time copy stored elsewhere and kept unchanged, letting you return to a state before the damage."
+   },
+   {
+    "q": "How long can I recover deleted files in SharePoint and OneDrive?",
+    "a": "Deleted items stay in the recycle bins for 93 days in total, covering both stages as one shared window starting at deletion. After day 93 they are permanently deleted, with no warning and no way to request expired content from Microsoft."
+   },
+   {
+    "q": "How long are deleted emails recoverable in Exchange Online?",
+    "a": "Deleted emails emptied from Deleted Items go to the hidden Recoverable Items folder, where the default retention is only 14 days. Administrators can raise it to a maximum of 30 days. After that, content is removed permanently without notification."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Native Recovery Windows in Microsoft 365",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "93 days",
+      "text": "SharePoint and OneDrive recycle bins combined, one shared window across both stages."
+     },
+     {
+      "wert": "14 days",
+      "text": "Default Exchange Online Recoverable Items retention, raisable to a maximum of 30 days."
+     },
+     {
+      "wert": "30 days",
+      "text": "Rolling window for Restore OneDrive and Restore this library."
+     },
+     {
+      "wert": "500 versions",
+      "text": "Default major version limit in new SharePoint Online libraries; the oldest version drops first."
+     },
+     {
+      "wert": "30 days",
+      "text": "Soft-deleted Microsoft 365 group can be restored, bringing back its site, mailbox and membership."
+     }
+    ]
+   },
+   {
+    "titel": "Replication vs. Backup",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Replication (the mirror)",
+     "punkte": [
+      "Copies every change quickly to another location",
+      "Also copies deletions, overwrites and encrypted files",
+      "Keeps all copies identical, so errors spread within moments",
+      "Provides availability and durability, not a path back in time"
+     ]
+    },
+    "rechts": {
+     "titel": "Backup (the photo)",
+     "punkte": [
+      "Taken at a specific point in time",
+      "Stored elsewhere and kept unchanged",
+      "Lets you return to a known good state",
+      "Provides recoverability after errors, attacks or mistakes"
+     ]
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How long do deleted items stay across both SharePoint and OneDrive recycle bin stages combined?",
+    "opts": [
+     "30 days per stage",
+     "93 days in total",
+     "14 days in total",
+     "93 days per stage"
+    ],
+    "a": 1,
+    "why": "The two stages share one 93-day window starting at deletion, not 93 days each. After day 93, the item is permanently deleted."
+   },
+   {
+    "q": "Why does replication fail to protect against ransomware or accidental deletion?",
+    "opts": [
+     "It copies every change, including deletions and encrypted files, to all copies",
+     "It only runs once per week",
+     "It stores data in a single location only",
+     "It cannot copy files larger than a set size"
+    ],
+    "a": 0,
+    "why": "Replication keeps copies identical, so a deletion, overwrite or encryption spreads to every copy within moments. It offers no earlier point in time."
+   },
+   {
+    "q": "What is the default retention period for deleted items in Exchange Online's Recoverable Items folder?",
+    "opts": [
+     "93 days",
+     "7 days",
+     "14 days",
+     "30 days"
+    ],
+    "a": 2,
+    "why": "The default is only 14 days. An administrator can raise it to a maximum of 30 days, but many tenants never do."
+   },
+   {
+    "q": "What best describes how Restore OneDrive works?",
+    "opts": [
+     "It recovers a permanently deleted OneDrive within 93 days",
+     "It rolls one OneDrive back to a point within a rolling 30 days",
+     "It restores a whole tenant from a Microsoft-held backup",
+     "It restores only permissions and metadata for a single library"
+    ],
+    "a": 1,
+    "why": "Restore OneDrive rewinds a single OneDrive to an earlier date within a rolling 30-day window. It cannot recover a deleted OneDrive."
+   }
+  ],
+  "h": "739faf7f133656ae"
+ }
+}

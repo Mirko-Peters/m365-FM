@@ -1,0 +1,141 @@
+{
+ "en": {
+  "html": "<h2></h2>\n<p>Microsoft Copilot now ships inside the apps you already use every day, and the price tag reads \"included.\" That sounds like a pure win, but it deserves a closer look. Copilot is not new magic arriving from the cloud. It is existing intelligence, built on Microsoft Graph data, redistributed and made conversational.</p>\n<p>The practical consequence is simple: when the feature is free, your responsibilities for privacy, compliance and auditing do not shrink. If anything, they grow. This article walks through what Copilot actually does in Outlook, Word, Excel, PowerPoint and OneNote, how it works behind the scenes, and which governance controls you need to put in place.</p>\n\n<h2>How Copilot Works: Microsoft Graph and Your Permissions</h2>\n<p>The integration does not make your apps smarter. It makes your context visible. Word, Excel, PowerPoint, Outlook and OneNote are now connected through Microsoft Graph, which tracks files, chats and meetings, all feeding the same AI layer.</p>\n<p>Microsoft Graph is the central hub of Microsoft 365. Copilot retrieves messages, metadata and meeting invitations, but only the ones you already have permission to see. It then builds a contextual snapshot: who said what, which deadlines shifted, which attachment was ignored. There is no sorcery here, just structured access with impressive formatting.</p>\n<p>This also explains the security model. Copilot cannot exceed your license boundaries or open mailboxes it has not been delegated access to. If an employee loses access to a document, the AI loses it immediately too. In theory that is bulletproof; in practice it depends on synchronized policies between Entra ID and Purview. If those lag behind, you can end up with phantom access where none should exist.</p>\n\n<h2>Copilot in Outlook: Faster Triage, Not Better Judgment</h2>\n<p>Outlook is where Copilot feels most at home. Open a thread with 30 messages about launch schedules, ask for a summary, and it extracts the key updates and drafts a polite reply. Theoretically that saves about ten minutes per thread. The catch is that you are delegating part of your professionalism to an algorithm, so every suggestion still needs a human read-through.</p>\n\n<h3>Privacy and data leakage</h3>\n<p>Despite the paranoia, Copilot does not secretly browse the CEO's mailbox. It is bound by the same restrictions as Outlook itself. The real risk is human: when users share blind summaries, confidential content can spread faster than gossip in a Teams chat. Vigilance is needed not because Copilot discloses data on its own, but because people do.</p>\n\n<h3>DLP, sensitivity labels and audit logging</h3>\n<ul>\n<li><strong>Data loss prevention:</strong> If your tenant's DLP configuration flags sensitive terms, such as a project codename, Copilot must respect those boundaries and refuse to summarize or rewrite restricted content. Microsoft Purview provides this safeguard only if it is actually configured.</li>\n<li><strong>Sensitivity labels:</strong> When an email is marked highly confidential, the generated summary inherits that label automatically. That protection breaks, of course, if someone takes a screenshot.</li>\n<li><strong>Activity logging:</strong> Administrators should enable activity logging in Purview to track where AI-generated content ends up.</li>\n</ul>\n<p>The Copilot control system in the admin center lets you restrict which mailboxes or categories Copilot may access. Think of enabling Copilot as keeping a tiger as a pet that, according to Microsoft, is probably tame: you want audit logs, change management that verifies label inheritance, and a clear policy on when users may share AI-generated text outside the tenant.</p>\n\n<h2>Copilot in Word: Context-Aware Drafting</h2>\n<p>In Word, Copilot behaves like an overconfident editor armed with your digital history. It interprets not just the text in front of it but your wider working context: earlier drafts stored in OneDrive, linked reference files and even earlier versions you thought you had deleted.</p>\n<p>It does not invent content out of thin air; it triangulates. It reads your open file to judge tone, syntax and structure, then references nearby documents that put your text in context. Ask it to summarize an executive briefing and it checks the current document's hierarchy and markup, compares it against related project notes, and produces a bullet list that suspiciously resembles your manager's preferred format. The magic is not creativity; it is pattern recognition with flawless recall.</p>\n<p>You can refine tone on the fly, asking for a more formal register or fewer technical terms, and Copilot restructures existing paragraphs while preserving your document's metadata and formatting. It can also restructure a technical document into a summary, turn minutes into a press release, or smooth out tone inconsistencies between co-authors.</p>\n\n<h3>Governance in Word</h3>\n<p>The same awareness that makes it efficient creates friction. If the AI pulls references from a confidential planning file, residues of that material can surface in a document it was never meant for. Sensitivity labels applied to a source file carry over to generated text unless administrators have disabled inheritance. But users can copy, paste and bypass safeguards faster than policies can be adjusted.</p>\n<ul>\n<li>Make sure audit logs capture not only user edits but also Copilot-generated suggestions. The Copilot activity events list prompt text, response length and correlated file IDs, which helps you determine whether a summary included content from a restricted library.</li>\n<li>Enable policy tips for generated content. A tip such as \"this content originates from a file labeled confidential\" works like a spelling indicator for confidentiality. Most users will ignore it, but at least there is proof they were warned.</li>\n<li>Consider Copilot-specific acceptable-use policies that define what can be delegated to the AI, lock prompt histories and add binding disclaimers for pasting output.</li>\n</ul>\n<p>Be aware that enabling these logs means more storage and more governance effort. Free Copilot does not mean free compliance.</p>\n\n<h2>Copilot in Excel: Data Whisperer or Liability Amplifier?</h2>\n<p>In Excel, Copilot acts as an analyst that never sleeps. Type a request for a bar chart showing satisfaction, and it picks the calculation, chooses a color palette and inserts the visualization without you specifying column ranges. It infers structures and relationships via Microsoft Graph, reads headers, recognizes numeric fields and applies context from earlier workbooks tied to your identity.</p>\n<p>You can ask natural-language questions such as which trends stand out in the fourth quarter and receive summaries with formulas and pivot recommendations right away. Behind the interface, headers become entities, cell types inform relationships, and previous calculations hint at dependencies. When you ask for a trend, Copilot scans formulas, annotations and even Teams comment threads on that dataset.</p>\n\n<h3>The risk of misplaced confidence</h3>\n<p>Copilot may guess your intent correctly 80 percent of the time and convince you it was right 100 percent of the time. Trusting without verification is the statistical equivalent of workplace sarcasm. An outdated dataset can be misinterpreted with total confidence, and weak data can be made to look reliable.</p>\n<p>The right workflow is to let Copilot draft and then have humans review formulas and sample results. Governance should enforce that review by policy, perhaps requiring peer validation before Copilot-built workbooks are distributed externally. Think of it as a modern code review for your spreadsheets.</p>\n\n<h3>Permissions and data exposure</h3>\n<p>Copilot can pull values from linked workbooks stored on shared drives. If those files contain confidential finance or HR metrics, the numbers might appear in a generated summary and then resurface somewhere entirely different. Excel does not expose anything beyond your access scope, but it widens your potential to pass data along unnoticed.</p>\n<ul>\n<li>Use role-based access control and dataset authorization; Copilot respects Purview and Entra ID configurations.</li>\n<li>Before enabling Copilot broadly, verify that drive and SharePoint permissions reflect real need-to-know boundaries. Misconfigured sharing links turn theory into audit findings.</li>\n<li>Apply watermark policies to generated visualizations and automatically enforce label inheritance through Purview. A chart embedded in a presentation can reveal derived data from sources users never meant to share.</li>\n<li>Include at least one trained data steward in every Copilot rollout to monitor activity logs and review prompt histories.</li>\n</ul>\n\n<h2>Copilot in PowerPoint: Generative Design Meets Enterprise Reality</h2>\n<p>PowerPoint is where messy material gets polished. Open a blank presentation, ask Copilot to summarize your product update report into slides, and within seconds it pulls text from Word, charts from Excel and images from OneDrive, stitching them together as if it understood the narrative flow. It does not; it understands files, metadata and recurring slide titles, which is enough for enterprise work.</p>\n<p>Through Microsoft Graph, Copilot searches your connected workspace for relevant assets, documents, data sources and chat exchanges and proposes entire slide structures. Importing a summary from Word converts headings into slide titles while keeping style and bullet hierarchies. It can also generate imagery, and suddenly a deck looks like the work of a design agency. You can feed it several inputs, such as a quarterly report in Word and an Excel sheet, and ask for a ten-slide executive deck. It arranges the slides, writes captions and suggests talking points, saving hours.</p>\n\n<h3>Traceability cuts both ways</h3>\n<p>Copilot treats content as atomized building blocks, and Graph assigns object identifiers to every referenced file. A slide built from a Word section remembers which document and version it came from. That internal linking appears in metadata, making the AI-generated deck part of a cross-document transparency chain. Great for traceability, fatal for anyone who thought they could quietly launder confidential material. Even your font changes are now part of the compliance history.</p>\n\n<h3>Labeling and admin controls</h3>\n<ul>\n<li>Generated images and charts inherit your tenant's data-handling duties. If your security policies exclude generated images from content classification, you have built in an unlabeled gap.</li>\n<li>Enforce labeling at generation, not retroactively, so that AI-created slides carry embedded sensitivity markings and watermarks.</li>\n<li>Use the Copilot control system in the Microsoft 365 admin center to enable AI features per app, require approval for image generation and standardize tenant-wide compliance templates.</li>\n<li>The AI administrator role lets you manage Copilot without handing out global administrator rights.</li>\n</ul>\n\n<h2>Copilot in OneNote: Structured Recall and Meeting Intelligence</h2>\n<p>OneNote has always been the drawer for corporate odds and ends: idea scraps, screenshots and barely legible meeting notes. Copilot can now summarize those notes into coherent highlights, identify action items and even suggest follow-up tasks derived from detected task phrases. It does not just organize your thoughts; it orders them.</p>\n<p>Technically it runs on the same Graph foundation as its siblings but is tuned to temporal relationships. It recognizes that notes taken during a meeting correlate with that meeting's transcript, attendee list and attached documents. Ask for key points from Monday's project discussion and it compares team meeting notes, relevant Outlook emails and related files, merging them into a tidy summary. Each page becomes a queryable node in the graph, with a timestamp and a permission scope.</p>\n<p>It also removes context switching: it can generate task lists, create links to relevant documents and pre-draft emails with summaries directly from your notes.</p>\n\n<h3>Governance for notebooks</h3>\n<ul>\n<li>If a source meeting is labeled confidential, the derived OneNote summary must inherit that label. Purview handles this through sensitivity propagation, but administrators must verify that notebooks follow the same retention policies as emails and documents. Otherwise your summary becomes an untracked, long-lived derivative of protected data.</li>\n<li>Without disciplined access controls, an intern's shared notebook could suddenly contain auto-generated summaries of board meetings. Set up retention labels for notebooks and control the scope of sharing.</li>\n<li>For shared notebooks synced to public Teams channels, disable AI summarization unless content classification is mandatory. Keep evaluation reports and client briefings in restricted notebooks accessible only to the relevant roles.</li>\n<li>Use the Copilot usage analytics and dashboard in the Microsoft 365 admin center to monitor prompt frequency, summary-creation patterns and shared notebook activity, and to spot misuse or anomalies.</li>\n</ul>\n<p>Meeting summaries combined with project documentation essentially reconstruct internal decision flows. An AI-generated highlight shared externally is a gift to auditors or, worse, competitors.</p>\n\n<h2>Governance Controls: Purview, eDiscovery and the AI Administrator Role</h2>\n<p>Behind the apps sits a set of controls that decides whether Copilot is an asset or a liability. Microsoft Purview acts as the immune system: it examines prompts, checks outputs and enforces boundaries when users push requests into inappropriate territory. A manager asking Copilot to summarize last quarter's confidential planning meeting can be intercepted and reminded that confidential content must not be passed on. If that rule is not configured, Copilot helpfully answers anyway.</p>\n<p>Every exchange with Copilot also leaves forensic breadcrumbs. Prompts, outputs and timestamps are visible in the Microsoft 365 audit portal, and these records show who asked what and how the system responded. In regulated industries, such audit trails are legally equivalent to communication records. Forget to enable them and you generate undocumented data at scale.</p>\n<p>The AI administrator role exists so organizations can delegate Copilot control without global administrator rights. It manages Copilot settings, feature toggles and model behavior. Through the control system in the admin center, administrators can enable or block Copilot per app, connect custom data sources and enforce tenant-wide governance rules. Usage metrics, prompt frequency, failed summaries and the departments generating the most AI content show whether Copilot is a productivity multiplier or an ongoing compliance burden.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Treat free Copilot as an unbudgeted compliance project: configuration, monitoring and policy synchronization are the real price of entry.</li>\n<li>Run a tenant audit before celebrating the announcement: check your DLP triggers, confirm that sensitivity labels propagate, and make sure someone actually owns the AI administrator role.</li>\n<li>Verify permission inheritance and Entra ID scopes, and review drive and SharePoint permissions against genuine need-to-know boundaries.</li>\n<li>Enable Copilot audit logging and monitor governance metrics, including prompt histories and activity events.</li>\n<li>Enable policy tips for generated content and define acceptable-use policies for what may be delegated to the AI.</li>\n<li>Require human review of Copilot-generated formulas and analyses, ideally with peer validation before external distribution.</li>\n<li>Enforce sensitivity labels and watermarks at generation time, for charts, images and slides alike.</li>\n<li>Restrict AI summarization in shared notebooks that sync to public Teams channels, and keep sensitive material in restricted notebooks.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Copilot's inclusion changes accessibility, not accountability. Word writes more cleanly, Excel explains trends, PowerPoint builds elegant decks, Outlook replies faster and OneNote actually remembers things, but none of that excuses carelessness. Microsoft made it universal; it did not make it harmless. AI cannot repair a broken workflow, it only reveals that you were operating without one. Whether the result is a productivity gain or a polished compliance failure comes down to configuration, and that responsibility stays with you.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Rolling Out Free Copilot Safely",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Audit your tenant",
+     "text": "Check DLP triggers, label propagation and who owns the AI administrator role before celebrating."
+    },
+    {
+     "kopf": "Verify permissions",
+     "text": "Review drive, SharePoint and Entra ID access against real need-to-know boundaries."
+    },
+    {
+     "kopf": "Enable audit logging",
+     "text": "Capture Copilot prompts, outputs and activity events in Purview and the audit portal."
+    },
+    {
+     "kopf": "Enforce labels early",
+     "text": "Apply sensitivity labels and watermarks at generation, not retroactively."
+    },
+    {
+     "kopf": "Set usage policies",
+     "text": "Define acceptable use, enable policy tips and require human review of AI output."
+    },
+    {
+     "kopf": "Monitor continuously",
+     "text": "Track usage analytics and governance metrics to spot misuse or anomalies."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Can Microsoft Copilot access emails or files I don't have permission to see?",
+    "a": "No. Copilot retrieves data through Microsoft Graph, but only content the user already has permission to access. It cannot exceed license boundaries or open mailboxes without delegated access. If a user loses access to a document, Copilot loses it too, provided Entra ID and Purview policies are synchronized."
+   },
+   {
+    "q": "Does Copilot being included in Microsoft 365 reduce my privacy and compliance responsibilities?",
+    "a": "No. Even though Copilot is included at no extra cost, privacy, compliance and auditing duties do not shrink and may actually grow. Organizations still need to configure DLP, sensitivity labels, audit logging and acceptable-use policies, which require additional storage and governance effort."
+   },
+   {
+    "q": "How do sensitivity labels and DLP work with Copilot-generated content?",
+    "a": "If a source email or file carries a sensitivity label, Copilot-generated summaries inherit it automatically, unless administrators disable inheritance. DLP rules in Microsoft Purview can make Copilot refuse to summarize restricted content, but only if they are actually configured. Screenshots and copy-paste can still bypass protections."
+   },
+   {
+    "q": "What governance controls should administrators set up before rolling out Copilot?",
+    "a": "Enable Purview activity logging and audit trails, enforce label inheritance, verify SharePoint and drive permissions, and use the Copilot control system in the admin center. Also assign the AI administrator role, define acceptable-use policies, require human review of outputs, and include a trained data steward."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Copilot Governance Checklist",
+    "typ": "checkliste",
+    "punkte": [
+     "Enable activity logging in Purview to track where AI-generated content ends up",
+     "Configure DLP so Copilot refuses to summarize restricted content",
+     "Verify label inheritance for generated summaries, slides and notebook content",
+     "Check that Entra ID and Purview policies are synchronized to avoid phantom access",
+     "Review drive and SharePoint permissions against real need-to-know boundaries",
+     "Define acceptable-use policies for sharing AI-generated text outside the tenant",
+     "Assign a trained data steward to every Copilot rollout"
+    ]
+   },
+   {
+    "titel": "Copilot Benefits vs. Governance Risks",
+    "typ": "vergleich",
+    "links": {
+     "titel": "What Copilot Delivers",
+     "punkte": [
+      "Summarizes 30-message Outlook threads and drafts replies, saving about ten minutes",
+      "Restructures Word drafts and adjusts tone while preserving formatting",
+      "Builds Excel charts and pivot recommendations from plain-language questions",
+      "Assembles ten-slide PowerPoint decks from Word reports and Excel sheets",
+      "Turns OneNote meeting notes into action items and follow-up tasks"
+     ]
+    },
+    "rechts": {
+     "titel": "What Still Needs Control",
+     "punkte": [
+      "Users share blind summaries, so confidential content spreads faster than gossip",
+      "Confident but wrong Excel output needs human review of formulas",
+      "Confidential source material can resurface in documents never meant for it",
+      "Unlabeled generated images create gaps in content classification",
+      "Logging and compliance mean more storage and governance effort"
+     ]
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which Microsoft service lets Copilot retrieve messages, files and meeting invitations across apps?",
+    "opts": [
+     "Microsoft Graph",
+     "Microsoft Defender",
+     "Azure DevOps",
+     "Microsoft Intune"
+    ],
+    "a": 0,
+    "why": "Microsoft Graph is the central hub of Microsoft 365 that connects files, chats and meetings and feeds the shared AI layer."
+   },
+   {
+    "q": "What happens to a Copilot summary of an email marked highly confidential?",
+    "opts": [
+     "It is automatically deleted after twenty-four hours",
+     "It inherits the sensitivity label of the source email",
+     "It becomes public inside the tenant",
+     "It is stored only on the user's device"
+    ],
+    "a": 1,
+    "why": "The article states that generated summaries inherit the sensitivity label automatically, though screenshots can still break that protection."
+   },
+   {
+    "q": "According to the article, what is the main risk when Copilot works in Excel?",
+    "opts": [
+     "Copilot opens workbooks beyond the user's permissions",
+     "Copilot cannot read column headers",
+     "Copilot deletes pivot tables without warning",
+     "Users trust confidently presented results without verifying formulas and data"
+    ],
+    "a": 3,
+    "why": "Copilot may guess intent correctly most of the time yet appear certain always, so human review of formulas and results is essential."
+   },
+   {
+    "q": "What is the purpose of the AI administrator role?",
+    "opts": [
+     "Granting users unlimited access to all mailboxes",
+     "Replacing Purview audit logging entirely",
+     "Managing Copilot without handing out global administrator rights",
+     "Training the Copilot language model on tenant data"
+    ],
+    "a": 2,
+    "why": "The role lets organizations delegate Copilot control without giving out global administrator privileges."
+   }
+  ],
+  "h": "624676bf6071e9e4"
+ }
+}

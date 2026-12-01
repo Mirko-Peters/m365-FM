@@ -1,0 +1,149 @@
+{
+ "en": {
+  "html": "<p>\"AI agent\" is one of the most overused terms in the Microsoft ecosystem right now, and also one of the most misunderstood. Many people describe an agent as simply a smarter chatbot. That description misses the point entirely. An agent is closer to a digital colleague than a conversation partner.</p>\n\n<p>This article explains what an AI agent really is, how it differs from a chatbot, and the three ways to build one in Microsoft 365: Agent Builder, Copilot Studio, and Azure AI Foundry. You will also see how identity, data access, and governance keep agents under control.</p>\n\n<h2>What Is an AI Agent? Chatbot vs. Agent Explained</h2>\n\n<p>The simplest way to picture the difference: a chatbot is like a receptionist at the front desk. You ask a question, you get an answer, and that is the end of it. An agent is more like a personal assistant who takes initiative. You give it a goal, such as \"book the meeting with the supplier,\" and it works out the steps on its own. It checks your calendar, sends emails, updates files, and reports back when everything is done.</p>\n\n<h3>How a chatbot works</h3>\n\n<p>A chatbot is reactive. Someone types a question and the chatbot replies. It relies on short-term memory, which means it only knows what was said in the current conversation. Once the chat ends, that context is gone. A chatbot is also limited to conversation: it cannot do anything outside the chat window. Think of a help desk employee with a printed FAQ who flips to the right page and reads out the answer.</p>\n\n<h3>How an agent works</h3>\n\n<p>An agent is proactive. Instead of waiting for you to ask, it can act on its own, for example by sending a reminder or updating a status. It can access other systems such as your email, your calendar, and your company's SharePoint. It even has its own identity in Microsoft Entra ID, which means it can have its own mailbox, its own OneDrive, and its own Teams account. And it works autonomously: you hand it a task, and it completes it without you checking in.</p>\n\n<p>The key difference is that a chatbot lives inside the conversation, while an agent can trigger workflows in the background. It can change data in a database or create an order in SharePoint while you are in a meeting, and let you know when it is finished. Think of it as a project manager who can access files, send emails, schedule meetings, track tasks, and report back without you dictating every step.</p>\n\n<h2>Three Ways to Build AI Agents in Microsoft 365</h2>\n\n<p>Microsoft offers three paths for creating agents, each requiring a different level of technical skill. Which one you choose depends on your abilities and what the agent needs to do.</p>\n\n<ol>\n<li><strong>Agent Builder</strong> is the no-code option, built directly into Microsoft 365 Copilot. Anyone can create an agent by describing what they want in natural language, without writing a single line of code.</li>\n<li><strong>Copilot Studio</strong> is a separate web app and a low-code platform. You still describe your agent in natural language, but you can add connectors to other services, define custom conversation flows, and set up automated triggers. It offers more power but requires a bit more setup.</li>\n<li><strong>Azure AI Foundry</strong> is Microsoft's professional platform for developers. It gives you full control over the AI model, the orchestration, and the infrastructure, and is intended for pro-code teams building enterprise-scale agents for production.</li>\n</ol>\n\n<p>The boundaries between these paths are fluid. You can start an agent in Agent Builder and later export it to Copilot Studio when you need more functionality. You can start in Copilot Studio and move to Foundry later. They are not isolated islands but a spectrum, designed to work together.</p>\n\n<h2>Agent Builder: No-Code Agents for Everyone</h2>\n\n<p>If you already have a Microsoft 365 Copilot license, you have access to Agent Builder. In practice it is a simple form inside Microsoft 365 Copilot. You open Copilot, click the Agents section on the left, and choose to create one. There is no separate website and no configuration to set up.</p>\n\n<h3>Creating an agent from a description</h3>\n\n<p>You start by describing what you want, for example: \"Create an agent that answers questions about our HR policies.\" Copilot takes that description and automatically generates a name, a set of instructions, and even suggested starter prompts for users. You can refine the instructions by adding rules such as \"only use the sources I provide\" or \"if you don't know the answer, refer the user to HR.\"</p>\n\n<h3>Knowledge sources and the \"only use specified sources\" switch</h3>\n\n<p>Next, you assign knowledge sources. This is where the real strength lies. You can point the agent to files in your OneDrive, SharePoint sites, Teams chats and channels, specific websites, or even your company's org chart.</p>\n\n<p>One setting deserves special attention: a switch labeled \"only use specified sources.\" When it is on, the agent cannot draw on the general knowledge of the AI model. It can only answer based on the documents and websites you have given it. This is how you prevent hallucinations, because the agent is tied to your data and cannot invent answers.</p>\n\n<h3>Capabilities and sharing</h3>\n\n<p>You can also give the agent optional capabilities, each with its own toggle: creating Word documents, generating images, or writing code snippets. When you are done, you share the agent with colleagues, choosing whether specific people or everyone in your organization can use it. It then appears in the Copilot sidebar.</p>\n\n<h3>A practical example</h3>\n\n<p>Imagine you work in HR and have a 50-page employee handbook. You create an agent called \"HR Helper,\" upload the handbook as a knowledge source, turn on \"only use specified sources,\" and write instructions telling it to answer politely and always cite the handbook section it refers to. Now anyone in the company can ask about vacation rules, sick notes, or dress code and get precise answers without calling HR each time.</p>\n\n<h3>Limits of Agent Builder</h3>\n\n<p>Agent Builder has clear boundaries. The agent cannot trigger actions automatically, it cannot connect to external systems such as Salesforce or your accounting software, and it cannot be published on a public website. It is designed for simple Q&amp;A agents running inside Microsoft 365 Copilot.</p>\n\n<h2>Copilot Studio: Low-Code Power for Business Processes</h2>\n\n<p>When your agent needs to act automatically, for instance when a customer email arrives, Copilot Studio comes into play. It is available at copilotstudio.microsoft.com and is a full platform for building agents, not just a simple form. If you already have a Microsoft 365 Copilot license, you probably already have access, and there is also a pay-as-you-go billing option.</p>\n\n<h3>Triggers and connectors</h3>\n\n<p>You still begin by describing your agent in natural language, but now you can add automated triggers. For example, the agent can activate when a new item is created in SharePoint or when an email arrives in a specific mailbox. It does not wait for someone to ask it something; it starts working as soon as an event occurs.</p>\n\n<p>Connectors are another major upgrade. Copilot Studio offers over 1,000 prebuilt connectors to services such as Salesforce, Dynamics 365, Excel, Outlook, and Teams. An agent can read data from Salesforce, create records in Dynamics, send emails through Outlook, and post updates in Teams, all within one conversation.</p>\n\n<h3>Richer knowledge sources</h3>\n\n<p>Knowledge sources are broader as well. You can connect to Dataverse, Microsoft's data platform, along with SharePoint, public websites, and uploaded files. With more context, the agent's answers become more precise and useful.</p>\n\n<h3>Topics: playbooks for specific situations</h3>\n\n<p>You can also define topics, which are custom conversation flows for specific scenarios. Suppose a user reports a conflict at work. You can create a topic that says: if the user mentions a conflict, do not try to resolve it yourself. Instead, capture the name and department and escalate to HR with a summary. The agent follows that flow every single time. It is like giving the agent a playbook for each situation.</p>\n\n<h3>Testing, publishing, and pricing</h3>\n\n<p>Before publishing, you can test the agent in a preview window: ask questions, watch the responses, and check the source citations. Once you are satisfied, you can publish it to Teams, Microsoft 365 Copilot, or even a demo website for external users.</p>\n\n<p>One important point about pricing: Copilot Studio requires consumption credits when external users interact with your agent or when the agent performs autonomous actions. If you are the only user, or you share the agent with colleagues who also have Copilot licenses, no credits are required. If you build an agent for customers or partners, your organization pays per interaction.</p>\n\n<h2>Azure AI Foundry: Pro-Code Control for Custom Agents</h2>\n\n<p>For developers who want complete control, there is Azure AI Foundry, Microsoft's professional platform for building and running AI agents at scale. It is designed for developers, data scientists, and AI engineers who want to work with the Microsoft agent framework.</p>\n\n<p>A recent development matters here: Microsoft merged two important frameworks, Semantic Kernel, the enterprise-friendly option, and AutoGen, which was aimed more at research and multi-agent experiments. They now form a single framework, so you no longer have to choose between them.</p>\n\n<h3>Models, orchestration, and tooling</h3>\n\n<p>Foundry gives you access to a model catalog with hundreds of options: OpenAI models, of course, but also Claude from Anthropic, Llama from Meta, and many others. You choose the model that fits your use case, not the other way around. You also get full control over orchestration, meaning you decide how the agent reasons, which tools it uses, and in what order. Foundry provides Prompt Flow for designing these reasoning steps, an agent service for running agents at scale, and built-in evaluation tools to test your agent's quality before going live.</p>\n\n<h3>Cost-efficient infrastructure</h3>\n\n<p>Foundry-based agents run on infrastructure with near-instant startup, under 100 milliseconds, and there is no cost while idle. When the agent is not actively processing anything, you do not pay for compute. That is a significant point for cost-conscious teams. When you are ready to publish, you can deploy your agent to Microsoft 365 Copilot and Teams through a single pipeline, with no rebuilding: one build, two destinations.</p>\n\n<h3>When Foundry is the right choice</h3>\n\n<p>Foundry is best for complex scenarios: multi-agent systems where agents communicate with each other, custom memory that persists across sessions, advanced security requirements, and high-volume production workloads. If your agent has to process thousands of requests per minute across multiple systems under strict compliance requirements, Foundry is the right choice.</p>\n\n<h2>Identity, Data, and Governance: How Agents Really Work</h2>\n\n<p>Behind the scenes, there is more to an agent than AI. Every agent has a digital identity in Microsoft Entra, the same system that manages your sign-in. An agent receives its own Entra agent ID, just as you have a user account. That ID gives the agent its own mailbox, OneDrive, and Teams account, along with defined permissions.</p>\n\n<p>Agents can therefore access the same systems humans do. They can read SharePoint documents, send emails, and join Teams channels, but only within their permissions. If an agent has no permission for a file, it cannot read it. The same applies to human employees.</p>\n\n<h3>WorkIQ grounds answers in your data</h3>\n\n<p>How does the agent know which data to use? This is where WorkIQ comes in. WorkIQ grounds the agent's answers in your company data. When an agent has to answer a question, it searches your emails, documents, meetings, and chats, while respecting permissions. If you cannot see a document, the agent will not use it. Access boundaries stay intact.</p>\n\n<h3>Agent 365 as the control plane</h3>\n\n<p>Identity and permission management run through the Agent 365 control plane, a dashboard in the Microsoft 365 admin center. Administrators can see every agent in the organization, who created it, what it can access, and what it has done. Think of it as an employee directory for digital workers.</p>\n\n<p>Governance is what makes agents enterprise-ready. They follow the same compliance policies as people. Conditional access rules apply: if someone tries to reach an agent from an untrusted device, access is blocked. Data loss prevention stops sensitive data from being sent outside the organization. This matters because agents can take real actions, such as creating orders, emailing customers, and updating database records. Without guardrails, that would be risky.</p>\n\n<h3>Security services working together</h3>\n\n<p>Three security services watch over everything:</p>\n\n<ul>\n<li><strong>Microsoft Purview</strong> handles data loss prevention. If an agent tries to send sensitive information outside, Purview stops it immediately.</li>\n<li><strong>Microsoft Entra</strong> manages access control through conditional access.</li>\n<li><strong>Microsoft Defender</strong> monitors agents for suspicious activity. If an agent suddenly signs in dozens of times per hour when it normally does so twice a day, Defender raises an alarm.</li>\n</ul>\n\n<p>In practice, an agent showing an unusual sign-in frequency is automatically blocked from accessing resources by Entra conditional access. The administrator receives an alert in Agent 365, sees the risk, and can block the agent entirely with one click. It is deactivated immediately for current users and no longer appears for new ones.</p>\n\n<p>Administrators can also apply policy templates, which are prebuilt rule sets that enforce things like no external sharing or required approval for actions that change data. An agent map visualizes all your agents, their connections to each other, and their links to workflows and data sources. If one agent causes errors in a chain, you can see it on the map, drill down, and act. It turns agent management from guesswork into something you can actually see and understand.</p>\n\n<h2>A Real-World Example: The Procurement Agent</h2>\n\n<p>A procurement agent shows the full lifecycle in action. A colleague creates the agent and submits it to IT for approval. Once IT approves, it is published in the company's agent store, which works like an app store for agents inside your organization.</p>\n\n<p>A purchasing manager discovers the agent in the store and sets it up in a few clicks. The agent introduces itself in Teams and asks for what it needs: supplier policies, lists of approved suppliers, and a procurement playbook. The manager provides these by typing something like \"use this policy guide for your actions\" and pointing to a file in OneDrive. That is all. The agent now has everything it needs.</p>\n\n<p>Because the agent has its own identity, with its own mailbox, OneDrive, and Teams account, it can work like a real team member. When a request for new laptops comes in, it looks up prices from recent orders and pulls in context from across Microsoft 365 through WorkIQ. Based on delivery time, it recommends a supplier and asks the manager whether to proceed. The manager confirms, and the agent creates a purchase order for the laptops. It then logs the order in a procurement tracker spreadsheet stored in SharePoint. All of it happens autonomously.</p>\n\n<p>The manager can later contact the agent in Teams with an @mention, just like any other colleague, and ask for a status update. The agent replies with what it is working on, what has been completed, and what is still outstanding.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Think of an agent as an autonomous digital colleague, not a smarter chatbot: it acts proactively, accesses systems, and works in the background.</li>\n<li>Choose your build path by skill and need: Agent Builder for no-code Q&amp;A, Copilot Studio for connectors, triggers, and custom flows, Azure AI Foundry for full developer control.</li>\n<li>You are not locked in: agents can move from Agent Builder to Copilot Studio and from Copilot Studio to Foundry.</li>\n<li>Turn on \"only use specified sources\" in Agent Builder to ground answers in your own documents and prevent hallucinations.</li>\n<li>In Copilot Studio, use topics to give the agent a fixed playbook for sensitive situations, and plan for consumption credits when external users interact with it.</li>\n<li>Rely on the governance layer: Agent 365, Entra ID, Purview, and Defender make sure agents follow the same rules as human employees.</li>\n<li>Start small: open Microsoft 365 Copilot, go to the Agents section, click create, describe an agent for a project you are working on, give it a knowledge source, and enable \"only use specified sources.\"</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>AI agents are far more than smarter chatbots. They are autonomous workers with their own digital identity that can access systems, carry out actions, and report back without needing every step spelled out. Microsoft gives you three ways to build them: Agent Builder for instant no-code agents, Copilot Studio for business workflows with connectors and triggers, and Azure AI Foundry for complete developer control. A robust governance layer keeps them enterprise-ready. The best way to learn is to build a small agent yourself in Microsoft 365 Copilot and see what it can do.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Three Ways to Build AI Agents in Microsoft 365",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Understand agents",
+     "text": "Agents act autonomously with their own identity, unlike chatbots that only answer questions in a conversation."
+    },
+    {
+     "kopf": "Agent Builder",
+     "text": "No-code agents in Microsoft 365 Copilot, built from a natural-language description and your own knowledge sources."
+    },
+    {
+     "kopf": "Copilot Studio",
+     "text": "Low-code platform with connectors, automated triggers and custom conversation flows for business processes."
+    },
+    {
+     "kopf": "Azure AI Foundry",
+     "text": "Pro-code platform with full control over models, orchestration and infrastructure for enterprise-scale agents."
+    },
+    {
+     "kopf": "Govern with Agent 365",
+     "text": "Entra ID, Purview and Defender apply the same rules to agents as to human employees."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between an AI agent and a chatbot?",
+    "a": "A chatbot is reactive: it answers questions within a conversation and only remembers the current chat. An agent is proactive and autonomous. It has its own identity, accesses systems like email, calendars, and SharePoint, and can complete tasks and trigger workflows in the background."
+   },
+   {
+    "q": "What are the three ways to build AI agents in Microsoft 365?",
+    "a": "Microsoft offers Agent Builder, a no-code option inside Microsoft 365 Copilot; Copilot Studio, a low-code platform with connectors, topics, and triggers; and Azure AI Foundry, a pro-code platform for developers who need full control over models, orchestration, and infrastructure."
+   },
+   {
+    "q": "How do you stop a Microsoft 365 agent from hallucinating?",
+    "a": "In Agent Builder, turn on the \"only use specified sources\" switch. The agent can then answer only from the documents, sites, and websites you assigned and cannot draw on the AI model's general knowledge, which prevents it from inventing answers."
+   },
+   {
+    "q": "How are AI agents kept secure and governed in Microsoft 365?",
+    "a": "Each agent has its own Microsoft Entra identity with defined permissions. Agent 365 lets administrators see and block agents. Purview prevents data loss, Entra applies conditional access, and Defender monitors suspicious activity, so agents follow the same compliance policies as people."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Chatbot vs. AI Agent",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Chatbot",
+     "punkte": [
+      "Reactive: only replies when someone asks a question",
+      "Short-term memory: context is gone once the chat ends",
+      "Limited to the conversation, cannot act outside the chat window",
+      "Like a receptionist or help desk employee with a printed FAQ"
+     ]
+    },
+    "rechts": {
+     "titel": "AI Agent",
+     "punkte": [
+      "Proactive: acts on its own, e.g. sends reminders or updates statuses",
+      "Accesses systems like email, calendar and SharePoint",
+      "Has its own Microsoft Entra identity, mailbox, OneDrive and Teams account",
+      "Works autonomously and triggers background workflows",
+      "Like a personal assistant or project manager"
+     ]
+    }
+   },
+   {
+    "titel": "Three Ways to Build Agents in Microsoft 365",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "No-code",
+      "text": "Agent Builder: simple Q&A agents created inside Microsoft 365 Copilot"
+     },
+     {
+      "wert": "Low-code",
+      "text": "Copilot Studio: triggers, topics and over 1,000 prebuilt connectors"
+     },
+     {
+      "wert": "Pro-code",
+      "text": "Azure AI Foundry: full control over models, orchestration and infrastructure"
+     },
+     {
+      "wert": "1,000+",
+      "text": "Prebuilt connectors in Copilot Studio, including Salesforce, Dynamics 365 and Outlook"
+     },
+     {
+      "wert": "< 100 ms",
+      "text": "Near-instant startup for Foundry agents, with no cost while idle"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the main difference between a chatbot and an AI agent?",
+    "opts": [
+     "A chatbot stays within the conversation, while an agent can trigger background workflows",
+     "A chatbot uses long-term memory, while an agent forgets everything after each chat",
+     "A chatbot needs developers to run it, while an agent works without any setup",
+     "A chatbot acts autonomously, while an agent only responds when asked a question"
+    ],
+    "a": 0,
+    "why": "A chatbot is reactive and limited to the chat window, whereas an agent is proactive and can act autonomously in other systems."
+   },
+   {
+    "q": "What does the \"only use specified sources\" switch in Agent Builder do?",
+    "opts": [
+     "It lets the agent publish answers on a public website",
+     "It blocks the agent from using general model knowledge, reducing hallucinations",
+     "It allows the agent to connect to Salesforce and accounting software",
+     "It gives the agent its own mailbox and OneDrive in Entra"
+    ],
+    "a": 1,
+    "why": "With the switch on, the agent answers only from the provided documents and websites, so it cannot invent answers."
+   },
+   {
+    "q": "In Copilot Studio, when are consumption credits required?",
+    "opts": [
+     "Whenever any Copilot-licensed colleague uses a shared agent",
+     "Only when the agent is tested in the preview window",
+     "When external users interact with the agent or it performs autonomous actions",
+     "Only when the agent is published to Microsoft Teams"
+    ],
+    "a": 2,
+    "why": "Credits apply to external users and autonomous actions; you alone or licensed colleagues using the agent require no credits."
+   },
+   {
+    "q": "How does Microsoft's Agent 365 control plane help administrators manage agents?",
+    "opts": [
+     "It trains the AI models used by each agent in Foundry",
+     "It automatically writes instructions and starter prompts for new agents",
+     "It replaces Entra ID by storing all user passwords centrally",
+     "It shows every agent, its creator, access, and activity, and allows blocking it"
+    ],
+    "a": 3,
+    "why": "Agent 365 acts like an employee directory for digital workers, letting admins view agents and block one with a single click."
+   }
+  ],
+  "h": "857e73e4fe83907f"
+ }
+}

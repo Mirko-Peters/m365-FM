@@ -1,0 +1,135 @@
+{
+ "en": {
+  "html": "<h2>Why Microsoft Copilot Needs Your Own Business Data</h2>\n<p>Many organizations assume that Copilot in Dynamics 365 already understands how their sales team tracks renewals or how their supply chain copes with seasonal peaks. It doesn't. Out of the box, Copilot works from a broad, general knowledge base, which means it handles standard tasks impressively well but draws on patterns from a wide range of companies rather than from yours.</p>\n<p>This guide explains how to connect your own data to Microsoft Copilot: how to map the data flow, secure the connection, stay compliant, and structure datasets so the AI can actually use them.</p>\n\n<h2>The Gap Between General Knowledge and Your Business Reality</h2>\n<p>Think of the default Copilot as a smart generalist who has never worked in your industry. Give it a customer record and it summarizes the history cleanly. Ask for a follow-up email and it drafts something sensible. The trouble starts when you ask for assessments or predictions. The AI fills gaps with what it considers normal, and without your business data as the primary reference, \"normal\" is simply the average, not your individual situation.</p>\n<h3>Example: Pipeline Forecasts That Miss the Mark</h3>\n<p>A CRM manager noticed that her pipeline forecasts were consistently a little off. The deals were real and the opportunities correctly tagged, yet Copilot assigned closing probabilities that made little sense. Nothing was broken. The AI was guessing based on general sales trends rather than on how her company had historically moved prospects through the funnel. What looked like a confident forecast was really a comparison against other companies' sales cycles.</p>\n<h3>Example: A Supplier Detail That Never Reached the AI</h3>\n<p>A manufacturer asked Copilot to suggest adjustments to a raw-material order based on lead times. The suggestion was technically reasonable: spread the order across several deliveries to reduce storage costs. But it ignored the fact that the main supplier actually penalized small orders with longer lead times. That critical detail had never been stored in the internal system. Without making it accessible to the AI, the recommendation stayed superficial, and implementing it would have slowed production.</p>\n<p>The standard models are designed for broad applicability so anyone can start without custom setup. That works well for routine daily tasks. When you are steering important business decisions, however, the lack of local context can make advice feel shallow or ill-fitting. Internal service metrics, long-term customer data, supplier contracts and region-specific market data are all invisible to Copilot until you connect them.</p>\n\n<h2>Mapping the Data Flow From Your Systems to Copilot</h2>\n<p>Ask most teams to draw the path of their external datasets into Copilot's reasoning space and you will likely get a few arrows ending in a big question mark. That is a problem, because without knowing the path you cannot say where context might get lost or where security controls should be tightened.</p>\n<p>Copilot does not automatically have free access to every database or application you own. You need to design a proper integration pipeline, deliberately deciding how data leaves your systems, which route it takes and what form it arrives in. Think of it as handing a trusted assistant the key to one filing cabinet rather than a pass for every door in the building.</p>\n<h3>The Main Routes Into Dynamics 365</h3>\n<ul>\n<li><strong>APIs</strong> let you create very specific data flows from an existing application into Dynamics.</li>\n<li><strong>Dataverse connectors</strong> sit within the Microsoft ecosystem and can map external data sources directly onto the Dataverse tables that Dynamics uses.</li>\n<li><strong>Azure Data Lake</strong> is another common route, especially for larger or more complex datasets, where you can stage and pre-process data before it reaches Dataverse.</li>\n</ul>\n<p>Whichever you choose, the goal is the same: get the right data to the right place while keeping control.</p>\n<h3>What the Pipeline Looks Like</h3>\n<p>Sketched as a diagram, it starts with your source system, perhaps an older ERP or a custom inventory tool. A secure connector or API entry point acts as a gatekeeper. The data flows into Dataverse, where Dynamics stores it in an organized way that Copilot can access. During a user interaction, the relevant parts of that dataset are loaded into Copilot's context. Every step along this chain is a point where data could be altered, filtered or mismapped.</p>\n\n<h2>Ingestion Filters and Timing: The Controls Teams Forget</h2>\n<p>Ingestion filters are the rules applied to incoming data before it lands in Dataverse. They can remove sensitive fields, standardize formats or reject entries that fail your validation logic. They may seem like an afterthought, but they are your first line of defense against feeding wrong information into the AI layer.</p>\n<p>Another early decision is timing. Does the external data need to flow in real time so Copilot always uses the latest figures, or is a scheduled synchronization enough for your use case? Real-time integration sounds ideal but is more resource-intensive and can add unnecessary complexity if you don't need minute-by-minute updates. Scheduled transfers are easier to manage but can create a small delay between reality and what Copilot knows.</p>\n<p>Mapping this architecture in detail is not just an IT exercise. Once you know the start and end points and every gate and filter in between, it becomes much easier to understand why a Copilot result looks incomplete and how to supply more useful context without exposing everything.</p>\n\n<h2>Building a Secure, Compliant Data Bridge</h2>\n<p>Opening the door to your data raises an obvious question: do the locks still work? Every organization holds regulated or sensitive information, such as customer data, financial results and contract terms, and the rules for sharing it don't disappear because you integrate Copilot. If anything, the risk of data ending up in the wrong context grows once you stream it into an AI-driven workflow.</p>\n<h3>Common Pitfalls and Mistakes</h3>\n<p>Connector misconfiguration is one of the easiest ways to go wrong. You might assume that setting up a connection to Dataverse transfers only the data you want. But if mapping and filters aren't designed specifically, a field with sensitive content, such as employee salaries, could travel along with the permitted fields. Once it is part of the dataset available to Copilot, it could surface in a summary or report where it doesn't belong.</p>\n<p>The most common errors come from doing too much rather than too little:</p>\n<ul>\n<li>Pulling entire tables when only three columns are needed.</li>\n<li>Bypassing approval workflows because the integration has to go live today.</li>\n<li>Leaving test environments with the same data permissions as production because it's faster.</li>\n</ul>\n<p>Every shortcut enlarges the attack surface where compliance can fail.</p>\n<h3>Essential Security Controls</h3>\n<ul>\n<li><strong>Role-based access control:</strong> Rather than just connecting the data source, define which users in Dynamics may access which fields. Finance managers might see revenue figures, while sales sees only totals. Copilot respects these permissions, so the AI cannot answer with data outside a user's role.</li>\n<li><strong>Conditional access policies:</strong> Situational rules, such as allowing access to sensitive reports only from a company device on a trusted network. On a private laptop at home, the connector does not expose that data to Copilot.</li>\n<li><strong>Encryption:</strong> Data moving from your source system to Dataverse must be encrypted in transit, and data at rest, including Dataverse and staging layers such as Azure Data Lake, must be encrypted too.</li>\n<li><strong>Audit logging:</strong> Every data retrieval or transfer in Dynamics should leave a recorded entry with timestamp, user attribution and the fields involved. If a regulator or internal auditor asks who saw what, you have proof.</li>\n</ul>\n<p>Consider a finance team that wants to feed monthly revenue figures into Copilot for real-time performance overviews. That sounds harmless, but such figures can fall under SOC compliance, meaning they must be protected from unauthorized access and traceable for audit purposes. Connecting them without additional safeguards could cause a failed audit before anyone even uses the AI output.</p>\n<p>Configured correctly, the connector is not a simple data pipe. It is an intelligent filter that decides not only what reaches Copilot but also which questions Copilot can answer at all. If a sensitive revenue column is out of a user's scope, the AI has no information to draw on, however direct the request.</p>\n\n<h2>Structuring External Datasets So AI Can Understand Them</h2>\n<p>Even fully compliant, well-secured data can remain ineffective if Copilot cannot interpret it properly. AI doesn't understand information the way a human does. It looks for structure, labels and patterns it can match. If these are missing or inconsistent, you get answers that feel vague, incomplete or simply wrong, even though the raw data technically exists.</p>\n<h3>Why Cryptic Labels Break AI Understanding</h3>\n<p>One sales team's CRM export had well over 50 columns, with headings made up mostly of two- or three-letter abbreviations that half the team no longer remembered the meaning of. A longtime account manager knows without thinking that a label like PR-STS means project status. To Copilot, it is just another opaque string. Without an explicit definition the system can map to a known concept, the AI lacks context and treats it like any arbitrary label.</p>\n<h3>Metadata, Taxonomies and Semantic Labeling</h3>\n<p>That is why metadata matters as much as the numbers or text themselves. Metadata defines what a field represents, how it is measured and how it relates to other parts of the system. The same applies to taxonomies and semantic labeling: data organized around a shared vocabulary that is readable by humans and usable by machines. When you integrate external fields into the Dataverse schema, you give Copilot clear instructions on how to interpret and retrieve them when building an answer.</p>\n<p>Without this mapping, you may spend hours on prompt engineering, carefully crafting queries to get exactly what you want, only to find that Copilot still cannot give a meaningful answer. Often the problem isn't the prompt at all. The underlying data simply doesn't match how the AI analyzes the question: the field exists but isn't stored, named or linked in a way the model can use in its reasoning.</p>\n<h3>Designing for Humans and AI</h3>\n<p>There is a constant balancing act between storing data for humans and storing it for AI. Human-oriented storage may prioritize readability, groupings or individual naming conventions, while AI-oriented storage values consistency, clarity and relational mapping. Sometimes both can be reconciled. Otherwise you may need parallel structures or additional metadata layers so each type of user gets the format that suits it best.</p>\n<p>Designing for AI readability also reduces mistakes. If the schema defines only one status field, the AI won't accidentally pull a similarly named field from another table. That cuts down on moments when a summary sounds convincing but doesn't match reality.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Remember that Copilot only knows what you give it; the default is a general knowledge base, not your business.</li>\n<li>Identify which internal data, such as service metrics, customer history, supplier contracts or regional market data, would make recommendations genuinely relevant.</li>\n<li>Draw the full data path from source system to Copilot, and review every step where data could be changed, filtered or mismapped.</li>\n<li>Choose the right route: APIs for targeted flows, Dataverse connectors within the Microsoft ecosystem, Azure Data Lake for larger or more complex datasets.</li>\n<li>Apply ingestion filters to remove sensitive fields, standardize formats and reject invalid entries before data reaches Dataverse.</li>\n<li>Decide deliberately between real-time integration and scheduled synchronization based on what your use case actually needs.</li>\n<li>Import only the fields you need, keep approval workflows intact and don't give test environments production permissions.</li>\n<li>Combine role-based access control, conditional access policies, encryption in transit and at rest, and audit logging.</li>\n<li>Replace cryptic abbreviations with precise labels, and add metadata, taxonomies and clear schema mapping so Copilot knows what each field means.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Copilot's intelligence is only as sharp as the library you equip it with. Every missing dataset is a missing chapter, and every integration adds pages to its reference book. Connecting your own data is not a single click but a chain of deliberate decisions: a mapped data path, a secure and compliant bridge, and datasets structured so the AI can read them. Get those three right and Copilot starts to sound like an experienced insider rather than a well-meaning outside consultant.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Connecting Your Own Data to Copilot",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Spot the gap",
+     "text": "Default Copilot relies on general knowledge, so identify which internal data it cannot see yet."
+    },
+    {
+     "kopf": "Map the data flow",
+     "text": "Chart the path from source system through connector or API into Dataverse and Copilot."
+    },
+    {
+     "kopf": "Filter on ingestion",
+     "text": "Remove sensitive fields, standardize formats and reject invalid entries before data reaches Dataverse."
+    },
+    {
+     "kopf": "Secure and comply",
+     "text": "Use role-based access, conditional access, encryption and audit logging to protect sensitive information."
+    },
+    {
+     "kopf": "Structure for AI",
+     "text": "Use precise labels, metadata and schema mapping so Copilot can interpret every field correctly."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Why doesn't Microsoft Copilot in Dynamics 365 understand my business out of the box?",
+    "a": "Out of the box, Copilot relies on a broad, general knowledge base built from patterns across many companies. It has no access to your internal service metrics, customer history, supplier contracts or regional market data until you deliberately connect them."
+   },
+   {
+    "q": "How can I connect my own data to Copilot in Dynamics 365?",
+    "a": "There are three main routes: APIs for targeted data flows, Dataverse connectors that map external sources onto Dynamics tables, and Azure Data Lake for larger or complex datasets. Data is staged, filtered, loaded into Dataverse, then made available to Copilot."
+   },
+   {
+    "q": "How do I keep external data secure and compliant when integrating it with Copilot?",
+    "a": "Combine role-based access control, conditional access policies, encryption in transit and at rest, and audit logging. Import only needed fields, keep approval workflows intact, and don't give test environments production permissions. Copilot respects user permissions, so restricted data stays out of answers."
+   },
+   {
+    "q": "How should I structure datasets so Copilot can understand them?",
+    "a": "Replace cryptic abbreviations with precise labels and add metadata, taxonomies and semantic labeling during Dataverse schema mapping. Clear, consistent, well-linked fields let Copilot interpret data correctly, reducing vague or wrong answers that no amount of prompt engineering can fix."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Default Copilot vs. Copilot with Your Data",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Default Copilot",
+     "punkte": [
+      "Works from a broad, general knowledge base",
+      "Fills gaps with what is considered normal",
+      "Pipeline forecasts compare against other companies' sales cycles",
+      "Recommendations can stay superficial or ill-fitting"
+     ]
+    },
+    "rechts": {
+     "titel": "Copilot with Connected Business Data",
+     "punkte": [
+      "Uses your service metrics, customer history and supplier contracts",
+      "Reflects how your company actually moves prospects through the funnel",
+      "Recommendations account for details like supplier penalties",
+      "Sounds like an experienced insider, not an outside consultant"
+     ]
+    }
+   },
+   {
+    "titel": "Security Controls for the Data Bridge",
+    "typ": "checkliste",
+    "punkte": [
+     "Import only the fields you need, not entire tables",
+     "Keep approval workflows intact, even when going live is urgent",
+     "Never give test environments the same permissions as production",
+     "Define role-based access control for fields in Dynamics",
+     "Apply conditional access policies for devices and networks",
+     "Encrypt data in transit and at rest, including staging layers",
+     "Enable audit logging with timestamp, user and fields involved"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why did the CRM manager's pipeline forecasts from Copilot miss the mark?",
+    "opts": [
+     "Copilot relied on general sales trends instead of her company's historical funnel behavior",
+     "The opportunities in her CRM were tagged incorrectly by the sales team",
+     "Her Dataverse tables were corrupted during a recent software update",
+     "Copilot refused to calculate probabilities without a real-time data connection"
+    ],
+    "a": 0,
+    "why": "Nothing was broken; Copilot guessed from general sales patterns rather than the company's own history of moving prospects through the funnel."
+   },
+   {
+    "q": "What is the main purpose of ingestion filters in the data pipeline?",
+    "opts": [
+     "They speed up Copilot's responses by caching frequently used prompts",
+     "They apply rules to incoming data before it reaches Dataverse, such as removing sensitive fields",
+     "They translate user questions into API calls for the source system",
+     "They automatically grant test environments the same permissions as production"
+    ],
+    "a": 1,
+    "why": "Ingestion filters remove sensitive fields, standardize formats and reject invalid entries, forming the first line of defense before data enters the AI layer."
+   },
+   {
+    "q": "How does role-based access control affect what Copilot can answer?",
+    "opts": [
+     "Copilot ignores roles and answers from all connected data",
+     "Roles only apply to data stored in Azure Data Lake",
+     "Copilot respects field-level permissions, so it cannot answer with data outside a user's role",
+     "Roles restrict which prompts a user may type into Copilot"
+    ],
+    "a": 2,
+    "why": "Copilot respects Dynamics permissions; if a column is outside a user's scope, the AI has no information to draw on for that user."
+   },
+   {
+    "q": "Why can a column labeled PR-STS cause problems for Copilot?",
+    "opts": [
+     "Abbreviated labels are blocked by Dataverse encryption rules",
+     "Copilot only reads columns with numeric headings",
+     "Short labels cause audit logging to fail",
+     "Without a defined meaning, Copilot treats the cryptic label as an opaque string"
+    ],
+    "a": 3,
+    "why": "Humans may know PR-STS means project status, but without metadata or clear labeling the AI lacks context to interpret the field."
+   }
+  ],
+  "h": "7a6207ba7743618b"
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Imagine describing an automation the way you would ask a colleague for a favor, and having a working draft appear a few moments later. That is the promise of Copilot in Power Automate, and it is closer to reality than most beginners expect. You do not need to build flows by hand or write code before it can help you.</p>\n<p>This guide explains what Copilot in Power Automate actually is, where you will find it, how to write prompts that work, and where its limits lie. Knowing those limits up front can save you an afternoon of frustration.</p>\n\n<h2>What Is Copilot in Power Automate?</h2>\n<p>Copilot in Power Automate is the AI helper built into Microsoft's automation tool. Its one job is to turn your words into automation. You do not buy it separately and you do not install anything new. It sits in a chat pane inside Power Automate and waits for you to describe what should happen.</p>\n<p>A flow, put simply, is a series of steps that run on their own when something happens, such as a new email arriving or a file being uploaded. You can still build flows manually if you prefer. Copilot is there for the moments when you would rather describe the result and let it create the first draft. Nothing forces you to use it.</p>\n<p>The engine behind it is the Azure Open AI Service, Microsoft's AI service in the Azure cloud. The same foundation powers other Microsoft Copilot experiences, so this is not a side experiment but part of one technology family.</p>\n<p>One thing to know in advance: Copilot was designed primarily for English. Support for other languages is still limited, so parts of it may answer in English even if you write in another language.</p>\n\n<h2>Where to Find Copilot in Power Automate</h2>\n<p>Copilot appears in four places in the product, and knowing them spares you confusion later:</p>\n<ul>\n<li><strong>Cloud flows:</strong> for automations that run online.</li>\n<li><strong>Desktop flows:</strong> for automations that operate apps on your own computer.</li>\n<li><strong>Process mining:</strong> helps you understand business processes better.</li>\n<li><strong>Automation center:</strong> answers questions about your existing automations.</li>\n</ul>\n<p>Most beginners meet the cloud flow designer first, and that is where this guide spends most of its time. When you open a flow, Copilot appears as a chat pane on the right side of the screen. From there it can create a brand-new flow from scratch, edit an existing one on request, answer questions about the flow in front of you, and even write a description of what the flow does.</p>\n<p>Think of it less as a robot that replaces you and more as a colleague who has already read the manual. It produces the first draft while you watch, and you stay in control of whether that draft is right and what happens next.</p>\n\n<h2>How to Write Prompts That Work</h2>\n<p>How you talk to Copilot matters almost more than anything else. Microsoft's guidance points to a pattern that works best: say what should happen, then say what it should do. When this happens, do that. That is essentially the structure of a good prompt.</p>\n<h3>Weak versus strong prompts</h3>\n<p>A weak prompt sounds like this: \"I want to process an email.\" Copilot cannot do much with that, because it does not know what \"process\" means to you.</p>\n<p>A strong prompt sounds like this: \"When an email arrives, post the email subject in the Contoso Teams channel.\" Now Copilot knows the trigger, the action and the destination in one go.</p>\n<h3>What happens after you type it</h3>\n<p>You start on the Power Automate home page, choose the option to create with Copilot, and describe your flow in the box. Copilot reads your sentence and proposes a structure made of a trigger and one or more actions. A trigger is the event that starts the flow; actions are the steps that run afterwards.</p>\n<p>If the draft looks good, you keep it and continue. If not, you add more detail in plain words and it rebuilds the flow based on your input. Copilot then checks the connections for you. A green checkmark means a connection is ready, and a red exclamation mark means it needs your attention before the flow can run. Copilot may even set up these connections automatically, so you often get a working automation faster than expected.</p>\n<p>When you select Create, the designer opens with the chat pane right beside you. From there you can keep talking to it: ask it to send the email subject to Teams instead, to explain what the flow does, or to delete an action.</p>\n<p>The explain function is quietly powerful. It walks you step by step through a flow that someone else built and left behind, in words you can follow. Copilot also answers product questions, such as how to read a child flow or where a certain setting lives, so you can keep working without leaving the screen. If you would rather not write a prompt from scratch, Microsoft offers a library of ready-made templates you can adopt and adapt.</p>\n\n<h2>A Beginner Example: From Blank Page to Working Flow</h2>\n<p>Let's walk through a real task. Suppose you handle onboarding, and every Monday a group of new employees should receive a welcome email. Their names and email addresses already sit in a SharePoint list, a shared data table within Microsoft 365.</p>\n<p>You open Copilot and enter something like: send an email every week for each entry in a SharePoint list. Copilot drafts the flow. The trigger is a weekly schedule, say Monday at nine in the morning. The first action reads the entries from your SharePoint list. The second action sends a personalized email to each person on that list.</p>\n<p>You then specify your actual SharePoint site, select the right list, and adjust the email text. Save the flow and test it once before you trust it. If a step does not fit, you correct just that one step, and if needed you can switch the whole flow off with one click.</p>\n<h3>A second example: new file notifications</h3>\n<p>The pattern repeats. Say you want your team notified whenever someone adds a new file to a project folder in OneDrive. You enter: send the team an email whenever a new file is added to the project documents folder in OneDrive, including the file name and link. Copilot builds it, and you refine it with one small addition: instead of an email, post a message in Teams with the file link. The flow updates, and your team now gets a notification in the channel where it already works, without you changing a single setting manually. That took two sentences.</p>\n<p>Notice what you did not do. You did not describe the whole process in one giant paragraph, and you did not try to make it perfect on the first attempt. You gave one clear step, checked the result, and then added the next. That habit makes the difference between a flow that runs smoothly and a mess you untangle later.</p>\n\n<h2>Asking Questions About Your Automations</h2>\n<p>Building flows is only half of what the assistant does. In the automation center, Copilot stops helping you build and starts helping you understand. You ask questions in natural language and it answers.</p>\n<p>It can handle four kinds of questions: your cloud flow runs, your desktop flow runs, your queues (lists of tasks waiting to be processed), and general questions about how Power Automate works. You might ask how many flows failed yesterday, or request the most common run errors of the past month, or ask which machines had the most errors today. Instead of clicking through reports and filters, you simply ask and get a number or a chart.</p>\n<p>Behind the scenes, Copilot turns your question into a database query and then picks the best way to show the result, such as a table, a bar chart or a pie chart. You can open that query, edit it and run it again if you want to adjust what is being searched. If you already know how you want to read the answer, just ask for it, for example by requesting the result as a bar chart.</p>\n<h3>Honest limitations of this feature</h3>\n<ul>\n<li>It currently requires a work or school account with a Power Automate environment in the US, and only works in environments located there.</li>\n<li>In chat, it remembers only the last ten questions you asked, so a long conversation slowly drifts away from where you started.</li>\n<li>It can return data that is incomplete or simply wrong. If a number really matters, open the query it used and verify it yourself.</li>\n</ul>\n<p>Still, for anyone who has ever stared at a wall of run histories feeling lost, being able to ask in one sentence what went wrong last month is a real change.</p>\n\n<h2>What Copilot Cannot Do Yet</h2>\n<p>Most explanations skip this part, yet it decides whether you waste an afternoon. Microsoft itself says that being open about the limits saves time, so here they are plainly.</p>\n<ul>\n<li><strong>It cannot debug runtime errors.</strong> It has no access to your run history, your error logs or the context of what happened during a flow run, so it cannot tell you why a particular run failed. This is a hard limit, not a small hurdle.</li>\n<li><strong>It cannot read your data.</strong> It does not see into your SharePoint lists, Dataverse tables or SQL databases, so it cannot confirm that a column name exists or that a value is correct.</li>\n<li><strong>It cannot repair your connections.</strong> Expired passwords, permission problems and gateway issues are outside its reach and must be solved by a person or sometimes an administrator.</li>\n<li><strong>It struggles with deeply nested logic,</strong> such as a condition inside a condition inside another condition.</li>\n<li><strong>It cannot see across flows.</strong> If your flow calls a child flow, it treats each as if the other did not exist.</li>\n<li><strong>It cannot reliably write complex expressions,</strong> especially ones that stack several functions or reach back to data from many steps earlier.</li>\n<li><strong>It works with only a subset of the connectors</strong> Power Automate supports.</li>\n</ul>\n<p>Copilot also stays on topic. It filters out questions unrelated to Power Automate or the flow you are editing, and it warns you if you ask for a change it cannot safely make. One more practical point: Copilot is available only in the new designer, not in the older classic editor. If your screen looks different from a tutorial, that is usually why.</p>\n<p>Some of this is already changing. Microsoft itself suggests that for certain tasks, such as reading a confusing error message or building complex expressions, you can paste them into a general AI tool today and carry the answer back into Power Automate. That is no criticism of Copilot's quality; it is about scope. Copilot is built for editing the current flow, while general tools are built for broad knowledge. These limits are also considered temporary: Microsoft says the team is working on giving Copilot access to run history and error details, which would close the biggest gap on this list.</p>\n\n<h2>Common Mistakes: Prompts That Waste Your Time</h2>\n<p>Most frustration comes from how people ask, not from what the tool can do. These are the prompts that only cost time:</p>\n<ol>\n<li><strong>\"Fix my flow.\"</strong> It sounds natural, but Copilot does not see the error and does not know what \"fix\" means to you. It will guess, and usually guess wrong.</li>\n<li><strong>\"Why did my flow fail yesterday at 3 p.m.?\"</strong> This needs the run history, which Copilot does not have in the designer.</li>\n<li><strong>Long, chained instructions.</strong> Writing out a trigger, item details, approval check, manager email, waiting, updating and a Teams post in one go sounds efficient, but Copilot handles single steps well and loses accuracy on long chains. Break the task up and results improve noticeably.</li>\n<li><strong>Questions about your own data,</strong> such as which columns your SharePoint list has. It cannot look there. Check the list yourself, then give Copilot the exact field names and it will build on them.</li>\n</ol>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Describe one clear task at a time, and start with the smallest task you repeat every week.</li>\n<li>Use the pattern \"when this happens, do that\" so Copilot knows the trigger, action and destination.</li>\n<li>Begin sentences with a verb such as add, change, remove, explain or move.</li>\n<li>Name the fields and values so Copilot does not have to guess what you mean.</li>\n<li>Verify the result before saving, especially parts that pull data from earlier steps.</li>\n<li>Save your flow before Copilot makes big changes, so you always have a version to return to.</li>\n<li>Use the feedback buttons under its answers; the feedback goes straight to the team.</li>\n<li>Check which Power Automate plan your organization already has before assuming you need something new, since the Copilot experience builds on the Power Automate license you already own.</li>\n<li>If you are unsure, start with a free trial or the developer plan and build something small before spending money.</li>\n</ul>\n\n<h2>Where Copilot Fits in Microsoft 365 and Azure</h2>\n<p>The AI in Copilot for Power Automate runs on the same Azure Open AI Service as Microsoft's other Copilot tools, hosted on Azure, Microsoft's cloud platform. Power Automate itself belongs to the Power Platform, a product family that also includes Power Apps, Power BI and Copilot Studio.</p>\n<p>A common mix-up is worth clearing early, because these are two different assistants. Microsoft 365 Copilot is built into Word, Outlook and Teams, where it helps with writing and summarizing. The version in Power Automate exists to create and understand flows. They share the same Azure foundation but work in different areas. They are connected, though: in preview, flows can be used as plugins inside Microsoft 365 Copilot, so an automation you built can appear in the assistant you already use every day.</p>\n<h3>Licensing and cost</h3>\n<p>Power Automate Premium costs 15 dollars per user per month and includes cloud flows, attended desktop flows and the basics of process mining. Power Apps Premium costs 20 dollars per user per month. Premium connectors and unattended bots cost extra, and that is where unexpected bills usually arise.</p>\n<p>One time-limited change is worth planning for: the AI Builder credits that were previously included in Premium licenses end on November 1, 2026. After that, AI-heavy automation moves to Copilot credits, which you purchase separately. If your automation relies on AI features, keep an eye on that cost.</p>\n\n<h2>Conclusion</h2>\n<p>Copilot in Power Automate turns plain sentences into working automations. It appears in four places in the product, and most people start in the cloud flow designer, where it can build a flow from a description, explain a flow you did not write, and, in the automation center, answer questions about your runs. The honest advice is simple: it cannot see your data or your errors, and it cannot analyze your flows across each other, so you remain the builder and Copilot is the helper for the first draft. That is not a weakness to fear but the boundary of the system, and knowing where it lies keeps you from blaming yourself when a prompt misfires. So ask yourself: which task do you repeat manually every week, and what would it look like if you simply had to describe it out loud?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Copilot in Power Automate: From Sentence to Flow",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Describe the task",
+     "text": "Say what should happen, then what to do: when this happens, do that."
+    },
+    {
+     "kopf": "Review the draft",
+     "text": "Copilot proposes a trigger and actions; add plain-language detail if needed."
+    },
+    {
+     "kopf": "Check connections",
+     "text": "A green checkmark means ready; a red exclamation mark needs your attention."
+    },
+    {
+     "kopf": "Refine step by step",
+     "text": "Chat with Copilot to change, explain or delete actions, one request at a time."
+    },
+    {
+     "kopf": "Save and test",
+     "text": "Save before big changes, then test the flow once before trusting it."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Copilot in Power Automate and how does it work?",
+    "a": "Copilot in Power Automate is an AI helper built into Microsoft's automation tool. It sits in a chat pane and turns your plain-language description into a draft flow made of a trigger and actions. It runs on the Azure Open AI Service and needs no separate installation."
+   },
+   {
+    "q": "How do I write a good prompt for Copilot in Power Automate?",
+    "a": "Use the pattern \"when this happens, do that.\" Name the trigger, the action and the destination, for example: \"When an email arrives, post the email subject in the Contoso Teams channel.\" Describe one clear step at a time rather than long, chained instructions."
+   },
+   {
+    "q": "What can Copilot in Power Automate not do?",
+    "a": "It cannot debug runtime errors because it has no access to run history or error logs. It also cannot read your data, repair broken connections, handle deeply nested logic, see across flows, reliably write complex expressions, or work with all connectors."
+   },
+   {
+    "q": "Do I need a separate license to use Copilot in Power Automate?",
+    "a": "No, Copilot builds on the Power Automate license you already own. Power Automate Premium costs 15 dollars per user per month. Premium connectors and unattended bots cost extra, and AI Builder credits in Premium licenses end on November 1, 2026."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Weak vs. Strong Prompts",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Weak prompts",
+     "punkte": [
+      "\"I want to process an email\" leaves Copilot guessing",
+      "\"Fix my flow\" gives no error context",
+      "Long chained instructions lose accuracy",
+      "Questions about your own data cannot be answered"
+     ]
+    },
+    "rechts": {
+     "titel": "Strong prompts",
+     "punkte": [
+      "Follow the pattern: when this happens, do that",
+      "Name trigger, action and destination in one sentence",
+      "Give one clear step at a time",
+      "Name the exact fields and values"
+     ]
+    }
+   },
+   {
+    "titel": "Copilot Limits at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "No run history",
+      "text": "Cannot debug runtime errors or explain why a run failed."
+     },
+     {
+      "wert": "No data access",
+      "text": "Cannot see SharePoint lists, Dataverse tables or SQL databases."
+     },
+     {
+      "wert": "10 questions",
+      "text": "In the automation center, chat remembers only your last ten questions."
+     },
+     {
+      "wert": "US only",
+      "text": "Automation center questions require an environment located in the US."
+     },
+     {
+      "wert": "New designer",
+      "text": "Copilot is not available in the older classic editor."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which prompt pattern does the article recommend for getting good results from Copilot?",
+    "opts": [
+     "Describe the whole process in one long paragraph",
+     "Say when something happens, then what it should do",
+     "Ask Copilot to fix your flow without details",
+     "Start with the destination and leave out the trigger"
+    ],
+    "a": 1,
+    "why": "The article recommends 'when this happens, do that', giving Copilot the trigger, action and destination in a single clear sentence."
+   },
+   {
+    "q": "What is one thing Copilot in Power Automate cannot do yet?",
+    "opts": [
+     "Explain what an existing flow does",
+     "Delete an action from a flow",
+     "Create a flow from a plain-language description",
+     "Debug runtime errors using your run history"
+    ],
+    "a": 3,
+    "why": "Copilot has no access to run history or error logs, so it cannot explain why a particular flow run failed."
+   },
+   {
+    "q": "In the automation center, what does Copilot do with your natural-language question?",
+    "opts": [
+     "Turns it into a database query and picks a display format",
+     "Forwards it to an administrator who answers manually",
+     "Searches only your last ten emails for matching answers",
+     "Rebuilds your flows automatically to avoid future errors"
+    ],
+    "a": 0,
+    "why": "Copilot converts the question into a database query, then chooses a table, bar chart or pie chart to show the result."
+   },
+   {
+    "q": "What happens to AI Builder credits included in Premium licenses on November 1, 2026?",
+    "opts": [
+     "They double and become available for all Power Platform products",
+     "They are converted into free Copilot credits",
+     "They end, and AI-heavy automation moves to purchased Copilot credits",
+     "They remain unchanged for all existing license holders"
+    ],
+    "a": 2,
+    "why": "The article states these credits end on that date, after which AI-heavy automation relies on separately purchased Copilot credits."
+   }
+  ],
+  "h": "fb0007061705525b"
+ }
+}
