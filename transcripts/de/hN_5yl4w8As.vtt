@@ -1,0 +1,772 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.180
+Willkommen beim M365FM-Podcast, wo wir die Menschen Ideen und Technologien erkunden, die die Zukunft der Arbeit gestalten.
+
+00:00:06.400 --> 00:00:07.700
+Was in Compliance-Richtlinie eigentlich prüft?
+
+00:00:08.500 --> 00:00:11.420
+Es ist Montagmorgen und Intune hat deinen Laptop für die Arbeit gesperrt.
+
+00:00:11.840 --> 00:00:14.340
+Du erhältst keine Warnung, nur ein Anmeldefenster, das dir den Zugriff verweilt.
+
+00:00:14.740 --> 00:00:17.080
+Dieser Wächter ist eine Microsoft Intune Compliance-Richtlinie.
+
+00:00:17.460 --> 00:00:20.780
+Es ist die Checkliste, die dein Gerät bestehen muss, bevor dein Unternehmen ihm Daten anvertraut.
+
+00:00:21.720 --> 00:00:25.360
+Die Checkliste selbst blockiert dich nie, denn eine separate Ebene übernimmt die Sperrung.
+
+00:00:25.360 --> 00:00:32.040
+Am Ende wirst du wissen, was eine Compliance-Richtlinie prüft, was passiert, wenn ein Gerät durchfällt und wo das System Fehler macht und wo das System Fehler macht.
+
+00:00:32.140 --> 00:00:34.960
+Dies ist die einfache Version, ohne Fachjargon und ohne Rundgang durch die Admin-Konsult.
+
+00:00:35.540 --> 00:00:38.540
+Eine Compliance-Richtlinie ist eine Reihe von Regeln, die ein Gerät erfüllen muss.
+
+00:00:38.800 --> 00:00:40.660
+Und Intune ist der Dienst, der diese Fragen stellt.
+
+00:00:41.260 --> 00:00:48.740
+Es stellt sie nur bei Geräten, die es verwaltet, das heißt Geräte, die registriert oder angemeldet und beim Unternehmen hinterlegt wurden und beim Unternehmen hinterlegt wurden.
+
+00:00:48.740 --> 00:00:54.840
+Für dich bedeutet das meist, dich einmal in der Unternehmensportal-App anzumelden oder eine Aufforderung beim ersten Öffnen von Outlook auf einem neuen Telefon zu bestätigen.
+
+00:00:54.840 --> 00:00:57.760
+Danach steht das Gerät auf der Liste und Intune kann mit der Prüfung beginnen.
+
+00:00:58.220 --> 00:01:07.780
+Intune prüft, ob das Betriebssystem die neuesten Updates hat, ob das Laufwerk verschlüsselt ist, ob eine PIN oder ein Passwort existiert und ob jemand das Gerät manipulierte, wie vom Hersteller nie vorgesehen.
+
+00:01:08.820 --> 00:01:13.240
+Jede Antwort fließt in ein einzelnes Urteil ein und dieses Urteil lautet entweder konform oder nicht konform.
+
+00:01:13.580 --> 00:01:18.400
+Dieses Urteil entscheidet darüber, ob dein Laptop oder Telefon in die Nähe von Firmen, E-Mails, Teams und Dateien darf.
+
+00:01:18.900 --> 00:01:21.920
+Wenn dein Gerät also die Anforderungen nicht erfüllt, bemerkst du zuerst keine Liste von Regeln.
+
+00:01:21.920 --> 00:01:25.560
+Du bemerkst, dass dein Posteingang nicht lädt und Teams dich ständig zur erneuten Anmeldung erfordert.
+
+00:01:25.780 --> 00:01:27.740
+Die Regel bleibt unsichtbar, die Konsequenz jedoch nicht.
+
+00:01:28.240 --> 00:01:29.760
+Unternehmen tun dies nicht, um schwierig zu sein.
+
+00:01:30.160 --> 00:01:34.040
+Ein einzelner verlorener Laptop mit unverschlüsseltem Laufwerk kann Kundendaten offenlegen
+
+00:01:34.040 --> 00:01:38.760
+und eine Compliance-Richtlinie ist der günstigste Weg, um sicherzustellen, dass das Gerät geschützt war, bevor es das Büro verließ.
+
+00:01:39.400 --> 00:01:44.360
+Es gibt eine Einstellung in Intune, die Geräten vertraut, für die niemand eine Richtlinie erstellt hat und sie ist standardmäßig aktiviert.
+
+00:01:44.820 --> 00:01:48.120
+Wir kommen später darauf zurück, da sie viel Verwirrung erklärt, auf die Anfänger stoßen.
+
+00:01:48.120 --> 00:01:50.480
+Die zwei Hälften der Intune Compliance
+
+00:01:50.480 --> 00:01:57.220
+Die erste Überraschung ist, dass Intune Compliance keine einzelne Liste ist, sondern zwei Listen mit demselben Namen sie zu verwechseln, führt am schnellsten zu Missverständnissen.
+
+00:01:58.100 --> 00:01:59.440
+Die erste Liste gilt für den gesamten Mann an.
+
+00:01:59.740 --> 00:02:04.380
+Man kann sie sich wie eine Hausregel vorstellen, die für jeden Gast gilt und abhängig davon, ob man ihm ein gedrucktes Exemplar ausgehändigt hat.
+
+00:02:04.600 --> 00:02:06.020
+Dort gibt es zwei Einstellungen und beide sind wichtig.
+
+00:02:06.400 --> 00:02:09.720
+Eine legt fest, wie lange ein Gerät offline sein kann, bevor Intune ihm nicht mehr vertraut.
+
+00:02:09.820 --> 00:02:11.920
+Der Standardwert sind 30 Tage, 30 Tage.
+
+00:02:11.920 --> 00:02:15.920
+Die andere entscheidet, was mit einem Gerät geschieht, dem überhaupt keine Richtlinie zugewiesen ist.
+
+00:02:16.600 --> 00:02:21.980
+Dieser Standardwert von vorhin befindet sich genau hier in dieser ersten Liste und er ist die Ursache für die meiste Verwirrung.
+
+00:02:22.660 --> 00:02:24.300
+Die zweite Liste ist diejenige, die sie selbst erstellt.
+
+00:02:24.540 --> 00:02:28.100
+Dies sind die plattformspezifischen Richtlinien, die sie Personengruppen oder Geräten zuweisen.
+
+00:02:28.440 --> 00:02:29.780
+Windows erhält eine eigene Richtlinie.
+
+00:02:30.100 --> 00:02:31.360
+iPhones und iPads erhalten ihre eigene.
+
+00:02:31.860 --> 00:02:34.760
+Android bekommt seine eigene und macOS sowie Linux erhalten jeweils sie.
+
+00:02:35.100 --> 00:02:40.200
+Dort befinden sich die eigentlichen Regeln, wie etwa die Anforderung einer Verschlüsselung oder die Festlegung einer Mindestversion des Betriebssystems.
+
+00:02:40.200 --> 00:02:45.820
+Es gibt auch eine integrierte Richtlinie, die jedes registrierte Gerät erhält und die nie in ihrer Liste der benutzerdefinierten Richtlinien erscheint.
+
+00:02:45.940 --> 00:02:47.000
+Sie überprüft im Hintergrund Rating.
+
+00:02:47.460 --> 00:02:49.740
+Erstens, ob dem Gerät eine Konformitätsrichtlinie zugewiesen ist.
+
+00:02:50.120 --> 00:02:52.440
+Dann muss das Gerät aktiv sein und mit Intune in Verbindung stehen.
+
+00:02:52.880 --> 00:02:56.040
+Schließlich muss der registrierte Benutzer existieren und über eine gültige Lizenz verbunden.
+
+00:02:56.040 --> 00:02:58.680
+Diese Basislinie existiert, damit ein Gerät nicht völlig unsichtbar sein kann.
+
+00:02:59.260 --> 00:03:02.400
+Selbst wenn niemand eine benutzerdefinierte Richtlinie für ein brandneues Tablet erstellt,
+
+00:03:02.500 --> 00:03:06.300
+prüft die integrierte Kontrolle dennoch, ob es online ist und ob die Person, die es verwendet, eine gültige Lizenz hat.
+
+00:03:07.040 --> 00:03:11.200
+Ein Gerät muss diese integrierte Prüfung sowie jede ihnen zugewiesene benutzerdefinierte Richtlinie bestehen.
+
+00:03:11.280 --> 00:03:13.300
+Das Fehlen einer dieser Bedingungen führt zum Status nicht konform.
+
+00:03:13.800 --> 00:03:16.760
+Das sind zwei Listen plus eine Basislinie, die niemand sieht, die alle zum einzigen Urteil führen.
+
+00:03:17.520 --> 00:03:19.040
+Was eine Richtlinie tatsächlich überprüfen kann.
+
+00:03:19.420 --> 00:03:22.180
+Nun zu den Regeln selbst und die meisten von ihnen klingen technischer als sie sind.
+
+00:03:22.240 --> 00:03:23.620
+Nehmen wir die Regel für das Betriebssystem.
+
+00:03:23.980 --> 00:03:26.000
+Sie teilen Intune die älteste Version mit, die sie akzeptieren,
+
+00:03:26.080 --> 00:03:28.680
+sodass ein Telefon, das monatelang keine Sicherheitsupdates erhalten hat, markiert wird.
+
+00:03:28.680 --> 00:03:32.140
+Es gibt auch eine Jailbreak-Regel, die Telefone und Tablets erkennt, die jemand entsperrt hat,
+
+00:03:32.200 --> 00:03:34.120
+um vom Hersteller blockierte Software zu installieren.
+
+00:03:34.720 --> 00:03:36.240
+Bei Android nennt man das gleiche Konzept Routing.
+
+00:03:36.720 --> 00:03:39.860
+Dann gibt es die Verschlüsselungsregel, die prüft, ob die Daten auf dem Gerät verschlüsselt sind,
+
+00:03:39.960 --> 00:03:42.640
+damit ein verlorener oder gestohlener Laptop nicht alle Daten preisgibt.
+
+00:03:43.300 --> 00:03:46.460
+Eine Passcode-Regel stellt sicher, dass ein Gerät nicht entsperrt und ohne PIN herumliegt.
+
+00:03:47.240 --> 00:03:49.340
+Wenn ihr Unternehmenssoftware zur Bedrohungserkennung einsetzt,
+
+00:03:49.420 --> 00:03:52.200
+kann eine Richtlinie auch das vom Telefon gemeldete Risikoniveau prüfen,
+
+00:03:52.200 --> 00:03:54.520
+wobei eine separate Sicherheits-App auf dem Gerät die Meldung übernimmt.
+
+00:03:54.520 --> 00:03:57.500
+Wenn diese App Malware findet, kann der Bericht das Urteil eigenständig ändern.
+
+00:03:58.140 --> 00:04:01.400
+Windows-Geräte haben eine längere Liste und es lohnt sich, die Namen zu kennen,
+
+00:04:01.540 --> 00:04:02.660
+da sie in Fehlermeldungen erscheinen.
+
+00:04:03.340 --> 00:04:06.740
+BitLocker ist die Laufwerksverschlüsselung von Microsoft und eine Richtlinie kann diese vorschreiben.
+
+00:04:07.320 --> 00:04:10.580
+Secure Boot stellt sicher, dass das Gerät in einem vertrauenswürdigen Zustand startet,
+
+00:04:10.700 --> 00:04:12.500
+sodass ein manipulierter Startvorgang erkannt wird.
+
+00:04:13.240 --> 00:04:16.480
+Die Code-Integrität bestätigt, dass die in den Arbeitsspeicher geladenen Treiber- und Systemdateien
+
+00:04:16.480 --> 00:04:17.660
+die echten signierten Dateien sind.
+
+00:04:18.040 --> 00:04:19.840
+Dann gibt es noch das Trusted-Plattform-Module,
+
+00:04:20.080 --> 00:04:22.400
+einen kleinen Chip, der die Schlüssel zum Schutz des Geräts speichert,
+
+00:04:22.400 --> 00:04:27.780
+sowie Prüfungen für Firewall, Antivirus und den Risikoscore des Geräts aus Microsoft Defender for Endpoint.
+
+00:04:28.680 --> 00:04:31.100
+Das Erstellen einer solchen Richtlinie fühlt sich weniger wie Programmieren an,
+
+00:04:31.160 --> 00:04:32.260
+sondern eher wie das Ausfüllen erzwungen.
+
+00:04:32.420 --> 00:04:35.100
+Sie wählen eine Plattform aus, erweitern eine Kategorie und legen per Schalter fest,
+
+00:04:35.140 --> 00:04:36.620
+ob eine Einstellung erforderlich ist oder zu ignorieren.
+
+00:04:36.740 --> 00:04:38.220
+Nichts verbirgt sich hinter einer Befehlszeile.
+
+00:04:38.460 --> 00:04:40.660
+Man sollte sich merken, dass dies kein riesiger Hauptschalter ist.
+
+00:04:41.060 --> 00:04:44.260
+Jede Plattform erhält ihre eigene Richtlinie und sie wählen die Optionen aus, die zu ihrem Unternehmen passen.
+
+00:04:44.820 --> 00:04:46.860
+Ein Tablet am Empfang, das das Gebäude nie verlässt,
+
+00:04:46.940 --> 00:04:50.500
+benötigt möglicherweise weniger Regeln als ein Laptop im Vertrieb, der jede Woche durch das Land reist.
+
+00:04:50.500 --> 00:04:53.780
+Wenn eine dieser Prüfungen fehlschlägt, bleibt es nicht einfach folgenlos.
+
+00:04:54.100 --> 00:04:56.800
+Sie löst eine Reaktion aus und diese Reaktion ist das, was die Benutzer tatsächlich spüren.
+
+00:04:57.640 --> 00:04:59.240
+Was passiert, wenn ein Gerät die Prüfung nicht besteht?
+
+00:04:59.740 --> 00:05:03.260
+Jede Compliance-Richtlinie enthält eine integrierte Aktion, die nicht entfernt werden kann.
+
+00:05:03.780 --> 00:05:06.320
+In dem Moment, in dem Intune feststellt, dass ein Gerät nicht konform ist,
+
+00:05:06.380 --> 00:05:07.720
+wird es als nicht konform markiert.
+
+00:05:08.160 --> 00:05:10.660
+Das ist die Standardeinstellung, die sofort nach 0 Tagen greift.
+
+00:05:11.220 --> 00:05:13.960
+Alles andere ist optional und hier können Sie entscheiden, ob Sie nachsichtig oder streng vorgehen.
+
+00:05:14.300 --> 00:05:17.120
+Sie können dem Benutzer eine E-Mail mit der Erklärung des Problems senden
+
+00:05:17.120 --> 00:05:19.740
+und Intune kann diese nach einem Zeitplan wiederholen, bis alles behoben ist.
+
+00:05:19.740 --> 00:05:22.780
+Sie können eine Benachrichtigung über die Unternehmensportal-App an das Gerät senden.
+
+00:05:23.240 --> 00:05:26.660
+Sie können das Gerät sogar remote sperren, was die Eingabe einer PIN oder eines Passcodes erzwingt,
+
+00:05:26.700 --> 00:05:27.640
+bevor es wieder genutzt werden kann.
+
+00:05:27.900 --> 00:05:29.060
+Diese E-Mail ist wichtiger, als es klingt.
+
+00:05:29.620 --> 00:05:32.180
+Benutzer, die ohne Erklärung gesperrt werden, vermuten das Schlimmste.
+
+00:05:32.680 --> 00:05:36.280
+Eine kurze Nachricht mit dem genauen Problem macht aus einem Support-Ticket eine Minutensache.
+
+00:05:37.100 --> 00:05:39.720
+Dann gibt es noch das schärfste Werkzeug, das eine sorgfältige Erklärung verdient.
+
+00:05:40.140 --> 00:05:41.740
+Eine Richtlinie kann ein Gerät zu einer Stilllegungsliste hinzudenken.
+
+00:05:42.300 --> 00:05:46.100
+Der Legen klingt dramatisch und das ist es auch, da es alle Unternehmensdaten vom Gerät entfernt
+
+00:05:46.100 --> 00:05:48.260
+und die Intune-Verwaltung für das Gerät vollständig beendet.
+
+00:05:48.940 --> 00:05:51.100
+Der rettende Aspekt ist, dass dies niemals von selbst geschieht.
+
+00:05:51.540 --> 00:05:54.380
+Ein Administrator muss diese Liste öffnen und die Stilllegung vereinen
+
+00:05:54.380 --> 00:05:56.620
+oder alle Geräte bestätigen, bevor Daten gelöscht werden.
+
+00:05:57.220 --> 00:05:58.580
+Der freundlichste Teil ist die Nachfrist.
+
+00:05:58.580 --> 00:06:08.740
+Wenn Sie die E-Mail auf Tag 2 und die Sperrung auf Tag 7 festlegen,
+
+00:06:08.820 --> 00:06:11.580
+erhalten die Leute eine echte Chance, das Problem zu beheben, bevor Konsequenzen folgen.
+
+00:06:12.300 --> 00:06:16.020
+Die Checkliste stellt also die Frage und diese Aktion bestimmen, wie drastisch die Antwort ausfällt.
+
+00:06:17.140 --> 00:06:18.900
+Die Richtlinie blockiert niemanden.
+
+00:06:18.900 --> 00:06:21.300
+Nun zu dem Kniff, der fast jeden Anfänger stolpern lässt.
+
+00:06:21.940 --> 00:06:24.300
+Eine Compliance-Richtlinie blockiert den Zugriff niemals von sich aus.
+
+00:06:24.840 --> 00:06:27.500
+Sie erstellt ein Urteil und etwas anderes handelt auf Grundlage dieses Urteils.
+
+00:06:27.500 --> 00:06:29.660
+Dieses Etwas nennt sich bedingter Zugriff Conditional Access.
+
+00:06:30.180 --> 00:06:32.660
+Stellen Sie sich ein Gebäude mit einer Checkliste am Empfang und an der Tür vor.
+
+00:06:33.360 --> 00:06:35.020
+Intune erstellt und prüft die Checkliste.
+
+00:06:35.300 --> 00:06:36.580
+Und der bedingte Zugriff ist der Wachmann.
+
+00:06:36.920 --> 00:06:38.740
+Der Wachmann sieht sich das Urteil an und entscheidet,
+
+00:06:38.840 --> 00:06:42.320
+ob das Gerät auf E-Mail, Teams, SharePoint und die übrigen Unternehmensressourcen zugreifen darf.
+
+00:06:42.680 --> 00:06:42.960
+Darf.
+
+00:06:43.360 --> 00:06:45.000
+Die Checkliste allein kann niemanden aussperren.
+
+00:06:45.000 --> 00:06:48.180
+Und der Wachmann allein hat nichts zu prüfen, also braucht man beides, damit das System funktioniert.
+
+00:06:48.640 --> 00:06:51.560
+Es gibt einen Lizenzdetail, das man kennen sollte, weil es oft für Verwirrung sorgt.
+
+00:06:52.100 --> 00:06:54.420
+Der bedingte Zugriff ist ein Feature von Microsoft Entra-ID,
+
+00:06:54.420 --> 00:06:59.920
+die Microsofts Cloud-Dienst für Identitäten, und er erfordert eine Entra-ID P1 oder P2-Lizenz oder P2-Lizenz.
+
+00:07:00.440 --> 00:07:03.160
+Die Intune Compliance allein erfordert kein Entra-ID.
+
+00:07:04.060 --> 00:07:06.980
+Das bedeutet, es ist absolut möglich, sorgfältig Compliance-Richtlinien zu erstellen,
+
+00:07:07.040 --> 00:07:09.080
+die niemand durchsetzt, weil kein Wachmann eingestellt wurde.
+
+00:07:09.940 --> 00:07:13.300
+Ohne bedingten Zugriff ist eine Compliance-Richtlinie eigentlich nur ein Zeugnis.
+
+00:07:14.060 --> 00:07:16.260
+Sie sagt Ihnen, welche Geräte fehlerfrei sind und welche nicht,
+
+00:07:16.420 --> 00:07:18.380
+und kann E-Mails an Personen senden, die etwas beheben müssen,
+
+00:07:18.460 --> 00:07:20.820
+aber sie kann nicht verhindern, dass ein krankes Gerät ihren Posteingang öffnet.
+
+00:07:20.820 --> 00:07:25.740
+Deshalb können zwei Teams fast identische Richtlinien erstellen und völlig unterschiedliche Ergebnisse erzielen.
+
+00:07:26.420 --> 00:07:28.760
+Eines hat den Wachmann eingestellt, das andere hat nur die Checkliste geschrieben.
+
+00:07:29.320 --> 00:07:31.680
+Es gibt eine zweite Art des bedingten Zugriffs, die man kennen sollte.
+
+00:07:32.220 --> 00:07:35.120
+Geräte-basierte Prüfungen setzen voraus, dass das gesamte Gerät verwaltet wird,
+
+00:07:35.180 --> 00:07:36.200
+was gut für Firmenlaptops umzieht.
+
+00:07:36.760 --> 00:07:38.460
+App-basierte Prüfungen schützen nur die App.
+
+00:07:38.780 --> 00:07:42.040
+So gehen Unternehmen mit privaten Handys um, die die Nutzer nicht vollständig verwalten lassen wollen.
+
+00:07:42.460 --> 00:07:44.360
+Es ist derselbe Wachmann, der nur an einer anderen Tür steht.
+
+00:07:44.820 --> 00:07:46.600
+Wenn beide zusammenarbeiten, ist der Ablauf einfach.
+
+00:07:46.600 --> 00:07:51.040
+Das Gerät meldet seinen Status an Intune und Intune leitet diesen Status an EntraID weiter.
+
+00:07:51.720 --> 00:07:55.020
+Wenn die Richtlinie für bedingten Zugriff festlegt, dass ein Gerät als konform markiert sein muss,
+
+00:07:55.100 --> 00:07:57.440
+kommt ein fehlerfreies Gerät rein und ein fehlerhaftes wird gestoppt.
+
+00:07:57.940 --> 00:08:00.340
+Es ist dasselbe Gerät, dieselbe Person und derselbe Posteingang.
+
+00:08:00.460 --> 00:08:01.920
+Und das Einzige, was sich geändert hat, war das Urteil.
+
+00:08:02.580 --> 00:08:06.280
+Das ist der eigentliche Kontrollpunkt und er legt einen Schritt neben der Richtlinie, von der alle sprechen.
+
+00:08:06.280 --> 00:08:10.100
+Ein ganz gewöhnlicher Morgen für einen nicht-konformen Laptop.
+
+00:08:10.460 --> 00:08:13.780
+Lassen Sie uns das konkret machen, denn bei der abstrakten Version verlieren die Leute den Faden.
+
+00:08:14.140 --> 00:08:15.860
+Stellen Sie sich eine Marketingmanagerin namens Dana vor.
+
+00:08:16.300 --> 00:08:19.480
+Dana öffnet an einem Dienstag ihren Arbeitslaptop und Outlook verweigert die Anmeldung.
+
+00:08:19.780 --> 00:08:20.900
+Teams stößt auf dieselbe Hürde.
+
+00:08:21.400 --> 00:08:23.000
+Der Laptop funktioniert sonst einwandfrei.
+
+00:08:23.440 --> 00:08:24.960
+Was die Sache noch verwirrender macht?
+
+00:08:25.840 --> 00:08:28.500
+Dana vermutet, dass das Netzwerk ausgefallen ist, aber das Netzwerk ist in Ordnung.
+
+00:08:28.980 --> 00:08:32.800
+Was tatsächlich passiert ist, über Nacht wurde ein Sicherheitsupdate für die Compliance-Richtlinie eingespielt.
+
+00:08:32.800 --> 00:08:37.180
+Ihr Laptop lief noch mit einer älteren Windows-Version und erfüllt nur nicht mehr die Mindestanforderungen.
+
+00:08:38.060 --> 00:08:41.320
+Der Status sprang auf nicht-konform und der bedingte Zugriff tat seine Arbeit.
+
+00:08:42.020 --> 00:08:44.500
+Keine E-Mails, kein Teams, keine Dateien, bis das Gerät wieder gesund ist.
+
+00:08:44.560 --> 00:08:46.000
+Die Lösung ist unauffälliger als das Problem.
+
+00:08:47.080 --> 00:08:51.060
+Dana öffnet die Unternehmensportal-App, das kleine Hilfsprogramm, das ihr Gerät mit dem Unternehmen verbindet.
+
+00:08:51.680 --> 00:08:54.620
+Dort wird ihr verständlich erklärt, warum sie blockiert ist und sie wird auf das Update hingewiesen.
+
+00:08:55.180 --> 00:08:58.380
+Sie installiert es, der Laptop meldet sich bei Intune zurück und der Zugriff wird wieder freigegeben.
+
+00:08:59.240 --> 00:09:02.660
+Der Haken dabei ist, dass die Anmeldung nicht in der Sekunde erfolgt, in der sie auf Update tickt.
+
+00:09:03.220 --> 00:09:08.180
+Intune erfährt den Gerätestatus bei der Anmeldung und der Bericht für den Administrator spiegelt den letzten Abgleich wieder, nicht den aktuellen Moment.
+
+00:09:08.920 --> 00:09:13.360
+Microsoft weist darauf hin, dass es bei einem Online-Gerät bis zu 24 Stunden dauern kann, bis es in einem richtigen Bericht erscheint.
+
+00:09:13.800 --> 00:09:16.200
+In der Praxis geht es oft schneller, aber das Grundproblem bleibt bestehen.
+
+00:09:16.540 --> 00:09:18.440
+Compliance ist eine Momentaufnahme, kein Livestream.
+
+00:09:18.560 --> 00:09:20.180
+Ein zweiter Haken betrifft gemeinsam genutzte Geräte.
+
+00:09:20.520 --> 00:09:23.720
+Ein Bericht zeigt den Compliance-Status des letzten Benutzers an, der sich angemeldet hat.
+
+00:09:23.900 --> 00:09:27.300
+Ein gemeinsamer Laptop kann also den Status einer Person anzeigen, während jemand anderes davor sitzt.
+
+00:09:27.560 --> 00:09:31.780
+Wenn Sie schon einmal ein Gerät gesehen haben, das für Sie in Ordnung aussah, aber für die IT nicht, ist das meist der Grund.
+
+00:09:32.800 --> 00:09:33.920
+Die Fehler, die zuerst passieren.
+
+00:09:34.560 --> 00:09:39.320
+Fast jeder macht bei der Intune-Compliance die gleichen paar Fehler, daher lohnt es sich, sie zu nennen, bevor man darüber stolpert.
+
+00:09:40.120 --> 00:09:42.400
+Der erste ist die Standardeinstellung, die wir vorhin erwähnt haben.
+
+00:09:43.100 --> 00:09:46.460
+Standardmäßig markiert Intune-Geräte ohne zugewiesene Compliance-Richtlinie als konform.
+
+00:09:46.900 --> 00:09:49.620
+Das widerspricht der Annahme der meisten Leute, daher sollte man es zweimal lesen.
+
+00:09:50.220 --> 00:09:52.920
+Ein Gerät, für das niemand eine einzige Regel festgelegt hat, wird als einwandfrei wahr.
+
+00:09:52.920 --> 00:09:59.420
+Microsoft empfiehlt, diese Einstellung bei Verwendung von bedingtem Zugriff auf nicht-konform zu ändern, damit nicht verwaltete Geräte nicht einfach durchgelassen werden.
+
+00:10:00.020 --> 00:10:03.500
+Der zweite Fehler ist, ein bestandenergebnis als Beweis für die Sicherheit eines Geräts zu betrachten.
+
+00:10:04.020 --> 00:10:07.480
+Eine Compliance-Richtlinie ist eine Checkliste und eine Checkliste kennt nur die Fragen, die man ihr gestellte.
+
+00:10:07.940 --> 00:10:12.040
+Ein Gerät kann alle Anforderungen erfüllen und dennoch auf eine Weise kompromittiert sein, die von der Richtlinie nicht abgedeckt wird.
+
+00:10:12.500 --> 00:10:16.100
+Compliance senkt das Risiko, sie beseitigt es nicht und wer etwas anderes glaubt, erlebt böse Überraschungen.
+
+00:10:16.540 --> 00:10:18.800
+Der dritte Fehler ist, in die eine oder andere Richtung zu weit zu gehen.
+
+00:10:18.800 --> 00:10:22.800
+Wenn man die Regeln zu locker ansetzt, baut man eine Sicherheitsfassade auf, die nichts bewirkt.
+
+00:10:23.420 --> 00:10:28.820
+Setzt man sie zu streng an, sperrt man montags die halbe Firma aus, was das Vertrauen, das man eigentlich schützen will, schnell, verspielt.
+
+00:10:29.820 --> 00:10:31.160
+Gute Richtlinien fangen klein an und wachsen.
+
+00:10:31.800 --> 00:10:33.720
+Der letzte Punkt ist eine stille Falle mit langweiligem Namen.
+
+00:10:34.360 --> 00:10:40.120
+Wenn der Compliance-Richtlinie und eine Gerätekonfigurationsrichtlinie sich widersprechen, gewinnt die Compliance-Richtlinie, selbst wenn die andere strenger ist.
+
+00:10:40.860 --> 00:10:45.200
+So kann eine alte Regel in ihrer Compliance-Richtlinie im Stillen eine neuere, strengere Einstellung an anderer Stelle überschreiten.
+
+00:10:45.200 --> 00:10:49.640
+Wenn sich etwas nicht so verhält, wie sie es konfiguriert haben, ist dieser Konflikt ein guter erster Anlaufpunkt für die Fehlersucht.
+
+00:10:50.040 --> 00:10:52.680
+Es gibt noch einen weiteren Fehler, der zum denkbar schlechtesten Zeitpunkt zuschlägt.
+
+00:10:53.220 --> 00:10:58.520
+Wenn jedes Administratorkonto von der strengsten Richtlinie erfasst wird und mit der Richtlinie selbst etwas schief geht, kann niemand mehr eingreifen, um es zu beheben.
+
+00:10:59.200 --> 00:11:02.660
+Die meisten Teams halten ein Notfallkonto außerhalb der Regeln bereit und testen es regelmäßig.
+
+00:11:03.640 --> 00:11:04.540
+Die Grenzen, die man erwähnt.
+
+00:11:04.900 --> 00:11:07.800
+Compliance-Richtlinien leisten viel und es ist nur fair, ehrlich darüber zu sprechen, wo sind ihre Grenzen.
+
+00:11:08.100 --> 00:11:09.240
+Die größte Einschränkung ist das Time.
+
+00:11:09.580 --> 00:11:10.440
+Nichts geschieht in Echtzeit.
+
+00:11:10.440 --> 00:11:15.380
+Der Status eines Geräts entspricht dem, was Intune zuletzt gemeldet hat, und ein Bericht kann der Realität um Stunden hinterherhinken.
+
+00:11:16.080 --> 00:11:22.560
+Diese Lücke ist der Grund, warum ein Benutzer seinen Laptop reparieren kann und trotzdem blockiert bleibt und warum ein Admin ein Gerät als in Ordnung sieht, obwohl es das längst nicht mehr ist.
+
+00:11:23.540 --> 00:11:26.440
+Wenn Sie Echtzeit erwarten, werden Sie viel Energie mit Frust verschwenden.
+
+00:11:27.000 --> 00:11:29.600
+Die zweite Grenze ist ein Sicherheitsventil, das Sie in einen blinden Fleck verwandt.
+
+00:11:29.780 --> 00:11:36.820
+Wenn eine Einstellung nicht ausgewertet werden kann und einen Fehler meldet, behält Intune den vorherigen Compliance-Status des Geräts für bis zu sieben Tage bei, bevor es auf nicht konform schaltet.
+
+00:11:37.260 --> 00:11:39.500
+Das soll die Benutzer bei technischen Störungen vor Fehlalarm schützen.
+
+00:11:39.500 --> 00:11:43.040
+Das bedeutet jedoch auch, dass ein Gerät eine veraltete In-Ordnung-Gewertung für ein Woche beibringt.
+
+00:11:43.640 --> 00:11:47.300
+Die dritte Grenze zeigt sich in dem Moment, in dem Sie etwas prüfen wollen, das Intune nicht standardmäßig anbietet.
+
+00:11:48.120 --> 00:11:55.040
+Sie können eigene Regeln schreiben, aber das erfordert eine Regeldatei und ein Erkennungsskript, dessen Ausgabe auf 2048 Zeichen begrenzt ist.
+
+00:11:56.540 --> 00:12:00.920
+Wenn Sie zu viele benutzerdefinierte Regeln anhäufen, wird die Ausgabe abgeschnitten, was die gesamte Auswertung unterbricht.
+
+00:12:01.320 --> 00:12:02.700
+Die letzte Grenze ist ein Sichtbewindesziel.
+
+00:12:02.700 --> 00:12:09.700
+Eine der älteren Android-Verwaltungsoptionen namens Geräte-Administrator ist veraltet und auf Geräten mit Zugriff auf Google-Mobile-Services nicht mehr verfügbar.
+
+00:12:10.420 --> 00:12:12.580
+Es gibt noch viele ältere Anleitungen, die anfangen durch diesen Prozess.
+
+00:12:13.140 --> 00:12:16.720
+Wenn Sie einer davon folgen, verschwenden Sie einen Nachmittag mit der Suche nach etwas, das es nicht mehr gibt.
+
+00:12:17.060 --> 00:12:18.460
+Es gibt noch eine weitere Lücke, die es wert ist, erwähnt.
+
+00:12:18.740 --> 00:12:20.800
+Compliance gilt nur für Geräte, die von Intune verwaltet werden.
+
+00:12:20.800 --> 00:12:26.800
+Ein privates Telefon, das jemand zum Abrufen von geschäftlichen E-Mails über den Browser nutzt, ohne es jemals zu registrieren, steht völlig außerhalb dieses Systems.
+
+00:12:27.540 --> 00:12:30.320
+Genau deshalb gibt es App-basierte Schutzmaßnahmen als zweite Verteidigungslinie.
+
+00:12:30.620 --> 00:12:32.600
+Das macht Compliance-Richtlinien keineswegs zu einer schlechten Idee.
+
+00:12:32.860 --> 00:12:36.660
+Es bedeutet lediglich, dass das System ein Werkzeug mit Grenzen ist, und diese Grenzen zu kennen ist der Schlüssel richtigen Nutzung.
+
+00:12:37.220 --> 00:12:44.200
+Wo das Ganze in Microsoft 365 und Azure angesiedelt ist, es existiert in ihrer Microsoft-Welt in einer einfacheren Form, als es die Abkürzungen vermuten lassen.
+
+00:12:45.100 --> 00:12:47.860
+Intune ist der Baustein für die Geräteverwaltung in Microsoft 3 berichtet.
+
+00:12:47.860 --> 00:12:52.520
+Es verwaltet Laptops, Telefone und Tablets und ist meist Teil eines Pakets, statt separat erworben zu werden.
+
+00:12:53.240 --> 00:13:01.880
+Der Basisplan Intune Plan 1 ist in Microsoft 365 E3, E5F1 und F3, in Business Premium, sowie in den Enterprise Mobility and Security Paketen enthalten.
+
+00:13:02.600 --> 00:13:05.420
+Es gibt auch höhere Stufen, aber für Einsteiger ist das Wichtigste einfach.
+
+00:13:05.980 --> 00:13:08.020
+Viele Unternehmen besitzen Intune bereits, ohne es zu wissen.
+
+00:13:09.000 --> 00:13:14.380
+Die Identitätsseite der Geschichte liegt bei Microsoft Enter ID, dem Microsoft-Dienst, der verwaltet, wer Benutzer sind und worauf sie zugreifen können.
+
+00:13:14.380 --> 00:13:18.580
+Dort ist der bedingte Zugriff angesiedelt und dort fällt die eigentliche Entscheidung über Ja oder Nein.
+
+00:13:19.440 --> 00:13:24.240
+Intune berichtet über das Gerät, Enter ID entscheidet über den Zugriff und zusammen erzielen sie ein Ergebnis.
+
+00:13:24.820 --> 00:13:26.140
+Es gibt einen Spezialfall, der erwähnenswert ist.
+
+00:13:26.480 --> 00:13:31.600
+Für gemeinsam genutzte Geräte wie Kiosksysteme oder Tablets am Empfang, die keiner Einzelperson gehören, gibt es eine reine Gerätelizenz.
+
+00:13:31.960 --> 00:13:33.560
+Sie kostet weniger, ist aber mit Kompromissen verbunden.
+
+00:13:33.840 --> 00:13:38.640
+Diese Geräte unterstützen keinen bedingten Zugriff, keine App-Schutzrichtlinien und keine benutzerbasierten Funktionen.
+
+00:13:38.640 --> 00:13:44.580
+Sie können zwar ein Tablet am Empfang oder einen gemeinsam genutzten Scanner verwalten, aber Sie können diese nicht denselben Zugriffsprüfungen unterziehen wie alle anderen.
+
+00:13:45.240 --> 00:13:47.280
+Das Ganze findet nicht so innerhalb von Azure statt, wie man vielleicht denkt.
+
+00:13:48.020 --> 00:13:53.200
+Die Geräte melden sich an Intune, die Identitätsentscheidungen fallen in Entra ID und in Azure laufen die zugrunde liegenden Cloud-Dienste.
+
+00:13:54.100 --> 00:13:56.780
+Für einen Anfänger ist es nützlich, einfach zu wissen, welcher Dienst welche Aufgabe übernimmt.
+
+00:13:57.600 --> 00:14:04.820
+Diese Standardeinstellung vom Anfang dieser Folge, die Geräten ohne Richtlinie vertraut, ist der Grund, warum das Gesamtbild geschützter aussehen kann, als es tatsächlich ist.
+
+00:14:05.560 --> 00:14:07.780
+NCDs auf nicht-konform umstellen wird die Lücke geschlossen.
+
+00:14:08.780 --> 00:14:10.560
+Die Kurzfassung und eine Frage an Sie.
+
+00:14:11.060 --> 00:14:11.840
+Fassen wir alles zusammen.
+
+00:14:12.280 --> 00:14:15.480
+Eine Microsoft Intune Compliance-Richtlinie ist eine Checkliste, die Ihr Gerät bestehen muss.
+
+00:14:15.780 --> 00:14:19.520
+Und sie besteht aus zwei Teilen, den mandantenweiten Regeln und den von Ihnen erstellten Plattformrichtlinien.
+
+00:14:20.120 --> 00:14:24.280
+Wenn ein Gerät ausfällt, entscheidet eine Reihe von Aktionen, was geschieht, und eine Kulanzfuhr ist entscheidet, wann.
+
+00:14:24.940 --> 00:14:31.160
+Die Checkliste blockiert niemanden von sich aus, denn der bedingte Zugriff ist der Wächter, der das Urteil vollstreckt, und das gesamte System ist eine Momentaufnahme, kein Live-Feed.
+
+00:14:31.520 --> 00:14:32.680
+Meine Frage an Sie ist einfach.
+
+00:14:33.320 --> 00:14:36.160
+Welches Gerät in Ihrem Leben enthält die Arbeit, die Sie am wenigsten verlieren möchten?
+
+00:14:36.380 --> 00:14:37.920
+Und würde es diese Checkliste heute bestehen?
+
+00:14:37.920 --> 00:14:40.080
+Schreiben Sie es mir in die Kommentare, denn ich lese jeden Einzelnen.
+
+00:14:40.340 --> 00:14:46.000
+Wenn das Thema dadurch weniger abschreckend wirkt, abonnieren Sie M345FM, um die Tools und die Denkweise zu meistern, die die Zukunft der Arbeit prägen.
+
+00:14:46.000 --> 00:14:46.820
+resetten Sie mir im Leben auf.
+
+00:14:46.840 --> 00:14:47.120
+...
+
+00:14:47.120 --> 00:14:47.420
+Brust...
+
+00:14:47.420 --> 00:14:47.520
+...
+
+00:14:47.520 --> 00:14:47.900
+...
+
+00:14:47.900 --> 00:14:48.520
+...

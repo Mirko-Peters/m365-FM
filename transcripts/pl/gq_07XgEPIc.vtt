@@ -1,0 +1,610 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Witamy w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:06.240 --> 00:00:07.900
+Dlaczego przepływy psują się po cichu?
+
+00:00:08.080 --> 00:00:11.920
+Przepływ, który stworzyłeś w zeszłym miesiącu przestał działać, a nic Cię o tym nie poinformowało.
+
+00:00:12.040 --> 00:00:16.140
+To dziwna cecha Power Automate, kiedy przepływ ulega awarii, zazwyczaj dzieje się to po cichu.
+
+00:00:16.340 --> 00:00:21.600
+Raport przestaje być wysyłany, folder przestaje się zapełniać, a pierwszą osobą, która to zauważa, jest ta, która na niego czeka.
+
+00:00:21.800 --> 00:00:27.180
+Obsługa błędów pozwala sprawić, by przepływ informował o problemach i zapobiega sytuacji, w której jeden nieudany krok psuje resztę.
+
+00:00:27.180 --> 00:00:33.420
+Witamy w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:33.600 --> 00:00:38.060
+Pod koniec dowiesz się, jak skonfigurować to samodzielnie, nie pisząc ani jednej linijki kodu.
+
+00:00:38.320 --> 00:00:40.580
+Co tak naprawdę oznacza obsługa błędów?
+
+00:00:40.700 --> 00:00:46.400
+Obsługa błędów brzmi jak coś, czym martwią się programiści, ale w Power Automate to tylko zestaw wyborów w projektancie.
+
+00:00:46.580 --> 00:00:50.820
+Te wybory decydują o tym, co zrobi przepływ, gdy jeden krok zawiedzie, zamiast po prostu się zatrzymać.
+
+00:00:50.980 --> 00:00:52.220
+Na tym polega cały pomysł.
+
+00:00:52.300 --> 00:00:57.000
+Wyobraź sobie przepływ, który obserwuje formularz Microsoft i kopiuje każdą nową odpowiedź do listy SharePoint.
+
+00:00:57.180 --> 00:01:02.000
+Zbudowałeś go w 10 minut, działał, a pewnego dnia jedna kolumna przyszła pusta i przepływ stanął w miejscu.
+
+00:01:02.180 --> 00:01:06.940
+Nikt nie otrzymał wiadomości e-mail, a ty dowiadujesz się o tym dopiero, gdy ktoś pyta, dlaczego jego wpis się nie pojawił.
+
+00:01:07.200 --> 00:01:10.100
+Sama idea wywodzi się wprost z programowania i ma swoją nazwę.
+
+00:01:10.260 --> 00:01:16.460
+Programiści umieszczają ryzykowne kroki w bloku Try, a jeśli wystąpi błąd, uruchamia się blok Catch, zamiast zamykać cały program.
+
+00:01:16.680 --> 00:01:21.460
+Power Automate kopiuje ten wzorzec za pomocą wizualnych bloków, więc zyskujesz ochronę bez pisania kodu.
+
+00:01:21.460 --> 00:01:27.560
+Zatem obsługa błędów to plan na wypadek awarii. Nie powstrzyma ona błędów, ani nie sprawi, że twój przepływ będzie bezbłędny.
+
+00:01:27.780 --> 00:01:33.540
+Decyduje ona o kolejnym ruchu po awarii, a ta jedna zmiana odróżnia automatyzację, która znika od tej, która zgłasza problem.
+
+00:01:33.800 --> 00:01:37.400
+Warto wyjaśnić kilka słów, zanim przejdziemy dalej, bo pojawiają się one nieustannie.
+
+00:01:37.640 --> 00:01:42.040
+Wyzwalacz Trigger to zdarzenie uruchamiające przepływ, na przykład pojawienie się nowego pliku w folderze.
+
+00:01:42.220 --> 00:01:45.980
+Akcja to każdy pojedynczy krok po wyzwalaczu, jak wysłanie e-maila lub aktualizacja wiersza.
+
+00:01:45.980 --> 00:01:49.900
+Zakres scope to kontener grupujący akcje, za chwilę zobaczysz, dlaczego to ważne.
+
+00:01:50.180 --> 00:01:52.320
+Warto też jasno podkreślić jeszcze jedną rzecz.
+
+00:01:52.480 --> 00:01:54.780
+Obsługa błędów to nie to samo, co naprawa błędu.
+
+00:01:54.940 --> 00:02:01.320
+Przepływ nie naprawi sam nazwy arkusza, ani nie wypełni pustej kolumny, a oczekiwanie tego to częsty powód frustracji początkujących.
+
+00:02:01.520 --> 00:02:07.440
+Może on wykryć problem, powiadomić odpowiednią osobę i zapobiec pogorszeniu sytuacji w czasie, gdy problem czeka na rozwiązanie.
+
+00:02:07.600 --> 00:02:09.100
+Co się dzieje, gdy krok zawiedzie?
+
+00:02:09.340 --> 00:02:11.980
+Domyślnie przepływ zatrzymuje się w momencie, gdy akcja kończy się niepowodzeniem.
+
+00:02:11.980 --> 00:02:15.980
+Każda akcja w łańcuchu uruchamia się tylko wtedy, gdy poprzedni krok zakończył się sukcesem.
+
+00:02:16.100 --> 00:02:18.300
+Więc jeden uszkodzony krok kończy uruchomienie w tym miejscu.
+
+00:02:18.440 --> 00:02:20.620
+Nic nie jest kontynuowane i nic nie informuje o tym użytkownika.
+
+00:02:21.020 --> 00:02:22.880
+Przeanalizujmy, co faktycznie dzieje się w tym momencie.
+
+00:02:23.100 --> 00:02:29.480
+Łącznik nawiązuje kontakt z inną usługą, a żądanie przekracza limit czasu, wartość przychodzi pusta lub usługa odrzuca połączenie, bo wpłynęło zbyt wiele żądań naraz.
+
+00:02:29.620 --> 00:02:32.260
+Każda z tych sytuacji liczy się jako awaria i uruchomienie zostaje przerwane.
+
+00:02:32.460 --> 00:02:34.220
+Weźmy pod uwagę przepływ raportu tygodniowego.
+
+00:02:34.220 --> 00:02:38.540
+Pobiera on nowe wiersze z arkusza kalkulacyjnego, tworzy podsumowanie i wysyła je mailem do zespołu w poniedziałek rano.
+
+00:02:38.700 --> 00:02:46.360
+Krok pobierający wiersze kończy się niepowodzeniem, ponieważ ktoś zmienił nazwę arkusza, więc e-mail nigdy nie zostaje wysłany, a zespół zakłada, że liczby są w porządku, bo nikt nie stwierdził inaczej.
+
+00:02:46.580 --> 00:02:50.100
+Zanim w ogóle zobaczysz błąd, uruchamia się jedna warstwa, a jest nią ponowna próba.
+
+00:02:50.300 --> 00:02:54.880
+Power Automate sam próbuje ponownie wykonać nieudaną akcję, dlatego niektóre awarie pokazują się z opóźnieniem.
+
+00:02:54.880 --> 00:02:58.900
+Wrócimy do tego, ile dokładnie prób jest wykonywanych, ponieważ ich liczba zależy od twojego planu.
+
+00:02:59.020 --> 00:03:02.240
+Ponowne próby nie są jednak naprawą błędnej wartości i to często myli ludzi.
+
+00:03:02.480 --> 00:03:05.960
+Jeśli kolumna jest pusta, ponowienie próby 10 minut później jej nie wypełni.
+
+00:03:06.100 --> 00:03:11.240
+Ponowne próby pomagają tylko w tymczasowych problemach, takich jak krótkie zakłócenia sieci lub chwilowo zajęta usługa.
+
+00:03:11.440 --> 00:03:15.340
+Więc jeśli masz do czynienia z rzeczywistym błędem, ponowna próba tylko odwleka złe wieści.
+
+00:03:15.560 --> 00:03:19.800
+Historia uruchomień to miejsce, w którym wszystko to staje się widoczne i warto wiedzieć, jak ją czytać.
+
+00:03:19.800 --> 00:03:25.700
+Każde uruchomienie przechowuje zapis każdej akcji, a czerwony znacznik obok niej wskazuje dokładnie, gdzie przepływ się poddał.
+
+00:03:25.900 --> 00:03:29.900
+Dla początkującego ten jeden widok zmienia stwierdzenie, mój przepływ jest zepsuty.
+
+00:03:30.060 --> 00:03:32.560
+Na ten krok nie powiódł się o tej godzinie z tego powodu.
+
+00:03:33.020 --> 00:03:36.040
+Awarie mają kilka rodzajów i warto umieć je rozpoznać.
+
+00:03:36.160 --> 00:03:39.100
+Przekroczenie limitu czasu oznacza, że usługa zbyt długo odpowiadała.
+
+00:03:39.280 --> 00:03:41.580
+Błędna wartość oznacza, że same dane były niepoprawne.
+
+00:03:41.740 --> 00:03:44.380
+Ograniczenie przepustowości oznacza, że zażądano zbyt wiele w zbyt krótkim czasie.
+
+00:03:44.380 --> 00:03:47.000
+Problem z uprawnieniami oznacza, że połączenie utraciło dostęp.
+
+00:03:47.180 --> 00:03:51.480
+Przepływ reaguje na wszystkie cztery tak samo, zatrzymując się, ale naprawa jest w każdym przypadku inna.
+
+00:03:51.680 --> 00:03:52.740
+Ustawienie uruchom po.
+
+00:03:52.920 --> 00:03:57.160
+Jeśli domyślnym działaniem jest zatrzymanie i cisza, to właśnie ustawienie uruchom po pozwala to zmienić.
+
+00:03:57.360 --> 00:04:04.080
+Każda akcja ma małe menu pod trzema kropkami, które pozwala określić, co musi być spełnione w poprzednim kroku, aby ta akcja mogła się uruchomić.
+
+00:04:04.220 --> 00:04:06.520
+Otrzymujesz cztery wyniki, na które możesz zareagować.
+
+00:04:06.680 --> 00:04:10.160
+Poprzedni krok zakończył się sukcesem, niepowodzeniem, został pominięty lub przekroczył limit czasu.
+
+00:04:10.160 --> 00:04:12.480
+Sukces to domyślny stan, od którego każdy zaczyna.
+
+00:04:12.620 --> 00:04:16.400
+Niepowodzenie to opcja, której będziesz używać najczęściej, ponieważ pozwala wysłać wiadomość, gdy tylko coś się zepsuje.
+
+00:04:16.620 --> 00:04:18.560
+Weźmy mały przykład, który łatwo sobie wyobrazić.
+
+00:04:18.760 --> 00:04:22.620
+Twój przepływ aktualizuje wiersz w tabeli Dataverse, a zaraz po tym dodajesz akcję wysłania e-maila.
+
+00:04:22.760 --> 00:04:25.700
+Otwierasz ustawienia uruchom po dla e-maila i zaznaczasz tylko pole niepowodzenia.
+
+00:04:25.920 --> 00:04:29.220
+Teraz e-mail wysyła się tylko wtedy, gdy aktualizacja zawiedzie, a jego treść może być prosta, na przykład.
+
+00:04:29.660 --> 00:04:30.700
+Aktualizacja nie powiodła się.
+
+00:04:30.860 --> 00:04:32.460
+Proszę sprawdź uruchomienie przepływu.
+
+00:04:32.460 --> 00:04:34.320
+Ten obraz warto zachować w pamięci.
+
+00:04:34.320 --> 00:04:39.040
+Zamiast jednej linii kroków, tworzysz drugą ścieżkę, która otwiera się tylko wtedy, gdy coś pójdzie nie tak.
+
+00:04:39.240 --> 00:04:42.580
+Główna ścieżka wykonuje swoje zadanie, a ścieżka boczna zajmuje się problemami.
+
+00:04:42.760 --> 00:04:46.480
+Pominięcie to wynik, który początkujący najczęściej przeoczają, więc warto go wyjaśnić.
+
+00:04:46.620 --> 00:04:51.480
+Krok zostaje pominięty, gdy przepływ zdecyduje się go nie uruchamiać, zazwyczaj dlatego, że warunek powyżej nie został spełniony.
+
+00:04:51.660 --> 00:04:55.240
+To nie jest błąd, ale może Cię zaskoczyć, jeśli zakładasz, że krok zawsze się wykona.
+
+00:04:55.440 --> 00:04:58.740
+Uruchom po działa dla każdej akcji z osobna i to jest jego główna słabość.
+
+00:04:58.740 --> 00:05:04.520
+W przepływie z 30 akcjami ręczne konfigurowanie ścieżki awaryjnej dla każdej z nich jest żmudny i łatwo obłąd.
+
+00:05:04.580 --> 00:05:07.520
+To właśnie problem, który rozwiązują bloki zakresów Scopes.
+
+00:05:07.720 --> 00:05:10.200
+Znalezienie tego ustawienia jest łatwiejsze niż się wydaje.
+
+00:05:10.420 --> 00:05:15.560
+Otwórz przepływ w projektancie, najedź na akcję, którą chcesz zabezpieczyć, kliknij trzy kropki i wybierz Konfiguruj uruchomienie po.
+
+00:05:15.720 --> 00:05:20.040
+Otworzy się mały panel z czterema polami wyboru, gdzie pole sukcesu jest już domyślnie zaznaczone.
+
+00:05:20.200 --> 00:05:23.160
+Tam decydujesz, jakie dodatkowe wyniki mają aktywować te akcje.
+
+00:05:23.420 --> 00:05:25.420
+Zakresy Scopes i koncepcja Try Catch.
+
+00:05:25.420 --> 00:05:30.440
+Zakres grupuje akcje razem, a jego ukrytą mocą jest to, że uruchom po można ustawić dla całego bloku naraz.
+
+00:05:30.580 --> 00:05:33.680
+Oznacza to, że możesz traktować tuzin kroków jako jedną jednostkę.
+
+00:05:33.900 --> 00:05:37.360
+Budowanie wzorca Try Catch w Power Automate zajmuje około trzech kroków.
+
+00:05:37.520 --> 00:05:40.420
+Umieść swoją główną pracę wewnątrz zakresu i nazwij go Try.
+
+00:05:40.620 --> 00:05:42.760
+Dodaj drugi zakres poniżej i nazwij go Catch.
+
+00:05:42.920 --> 00:05:47.320
+Następnie ustaw uruchom po dla zakresu Catch i zaznacz pole niepowodzenia, aby uruchamiał się tylko wtedy, gdy Try zawiedzie.
+
+00:05:47.460 --> 00:05:48.860
+Teraz przepływ ma siatkę bezpieczeństwa.
+
+00:05:48.860 --> 00:05:54.100
+Zakres Try pobiera wiersze i buduje raport, a jeśli cokolwiek wewnątrz zawiedzie, zakres Catch aktywuje się i przejmuje kontrolę.
+
+00:05:54.240 --> 00:05:55.760
+Nic z tego nie wymaga pisania kodu.
+
+00:05:56.020 --> 00:06:00.440
+Zakres Catch jest miejscem, gdzie dzieje się użyteczna praca, a dwie funkcje wykonują większość zadań.
+
+00:06:00.640 --> 00:06:06.380
+Funkcja Result pyta zakres o to, co się w nim wydarzyło, zwracając historię uruchomień każdego elementu w tym bloku.
+
+00:06:06.640 --> 00:06:12.680
+Akcja Filter Array wybiera tylko błędy, więc zamiast szumu informacyjnego otrzymujesz nazwę kroku i komunikat o błędzie.
+
+00:06:12.680 --> 00:06:25.940
+Funkcja Workflow odpowiada na inne pytanie. Zwraca szczegóły bieżącego uruchomienia, w tym identyfikator, co pozwala stworzyć bezpośredni link do nieudanego procesu, wstawić go do powiadomienia i umożliwić użytkownikowi przejście do niego jednym kliknięciem.
+
+00:06:26.120 --> 00:06:29.960
+Microsoft dodaje tu ostrzeżenie, które warto powtórzyć, bo łatwo z tym przesadzić.
+
+00:06:30.160 --> 00:06:36.720
+Każda dodana akcja logowania wydłuża i spowalnia przepływ, więc proces powiadamiający o każdym drobnym zdarzeniu sam staje się problemem.
+
+00:06:36.940 --> 00:06:39.240
+Loguj tylko istotne błędy, a resztę pomiń.
+
+00:06:39.240 --> 00:06:42.300
+Możesz dodać trzeci zakres, jeśli chcesz, nazywa się on Finally.
+
+00:06:42.300 --> 00:06:48.660
+Zakres Finally zawiera kroki porządkowe, które powinny wykonać się niezależnie od wyniku zakresu Try, jak zamknięcie rekordu czy wyczyszczenie pliku tymczasowego.
+
+00:06:48.820 --> 00:06:53.100
+To ta sama idea, co Catch, tyle że służy do sprzątania zamiast do zgłaszania problemów.
+
+00:06:53.220 --> 00:06:56.240
+Ten wzorzec warto zbudować raz, a potem używać ponownie.
+
+00:06:56.480 --> 00:07:01.860
+Zapisz parę Try i Catch jako szablon, a każdy nowy przepływ rozpocznie się z gotową siatką bezpieczeństwa.
+
+00:07:02.040 --> 00:07:07.380
+Ten drobny nawyk procentuje, gdy przepływ zawiedzie w piątkowe popołudnie, a Ty dowiesz się o tym przed użytkownikami.
+
+00:07:07.380 --> 00:07:12.200
+Jeden szczegół decyduje, czy to wszystko faktycznie pomaga, a jest to element, który początkujący często pomijają.
+
+00:07:12.380 --> 00:07:17.740
+Pojawia się on dopiero po przechwyceniu błędu, więc miej to na uwadze, omawiając ustawienia ponownych prób i limitów czasu.
+
+00:07:18.040 --> 00:07:20.020
+Zakańczanie, ponowne próby i limity czasu.
+
+00:07:20.240 --> 00:07:24.460
+Przechwycenie błędu to tylko połowa sukcesu, ponieważ wciąż musisz zdecydować, co przepływ zrobi dalej.
+
+00:07:24.700 --> 00:07:28.340
+Czasami najuczciwszą odpowiedzią jest celowe zatrzymanie, do czego służy akcja Terminate.
+
+00:07:28.500 --> 00:07:32.820
+Terminate kończy przepływ i nadaje mu wybrany status, na przykład failed, wraz z napisaną przez Ciebie wiadomością.
+
+00:07:32.960 --> 00:07:35.300
+Wyobraź sobie przepływ, który wystawia rachunek klientowi.
+
+00:07:35.300 --> 00:07:40.500
+Jeśli krok płatności zawiedzie, nie chcesz, aby reszta procesu trwała dalej i wysłała potwierdzenie dla pieniędzy, które nigdy nie dotarły.
+
+00:07:40.660 --> 00:07:44.920
+Terminate czysto zatrzymuje działanie i pozostawia status, który precyzyjnie opisuje, co się stało.
+
+00:07:45.080 --> 00:07:48.360
+Ponowne próby to druga połowa, którą możesz dostosować dla każdej akcji.
+
+00:07:48.600 --> 00:07:54.300
+Stała zasada ponownych prób czeka tyle samo czasu między podejściami, podczas gdy wykładnicza czeka coraz dłużej po każdym z nich.
+
+00:07:54.300 --> 00:07:59.940
+Microsoft zaleca podejście wykładnicze, ponieważ zapobiega przeciążaniu usługi, która już ma problemy i daje jej czas na powrót do sprawności.
+
+00:08:00.180 --> 00:08:03.020
+Warto znać domyślne liczby, ponieważ zależą one od Twojego planu.
+
+00:08:03.160 --> 00:08:08.260
+W typowym planie Microsoft 365 domyślne zasady oferują do dwóch ponownych prób w rosnących odstępach czasu.
+
+00:08:08.500 --> 00:08:10.800
+W wyższych planach liczba ta wzrasta nawet do 12.
+
+00:08:11.200 --> 00:08:17.020
+Jeśli ustalisz własne zasady, limity wynoszą 90 prób, minimalne opóźnienie 5 sekund i maksymalne opóźnienie 1 dzień.
+
+00:08:17.220 --> 00:08:21.220
+Limity czasu to ostatni element, który tłumaczy wiele moich zawieszonych przepływów.
+
+00:08:21.220 --> 00:08:26.720
+Gdy krok wysyła żądanie i czeka na odpowiedź, poddaje się po 120 sekundach, czyli 2 minutach.
+
+00:08:26.900 --> 00:08:31.240
+Żądania działające w tle można skonfigurować tak, aby czekały znacznie dłużej, nawet do 30 dni.
+
+00:08:31.420 --> 00:08:36.760
+Połącz liczbę prób z limitem czasu, a zrozumiesz, dlaczego zepsuty przepływ czasem czeka, zanim przyzna się do porażki.
+
+00:08:36.980 --> 00:08:41.700
+Nie jest zawieszony, tylko próbuje ponownie, a każda próba musi przekroczyć limit czasu, zanim rozpocznie się kolejna.
+
+00:08:41.920 --> 00:08:47.320
+Zasady ponawiania ustawiasz w ustawieniach samego działania, więc możesz być wyrozumiały dla jednego kroku, a surowy dla innego.
+
+00:08:47.320 --> 00:08:54.280
+Krok wywołujący zajętą usługę może wymagać cierpliwej polityki, a ten zapisujący rekord powinien zawieść szybko, by człowiek mógł to sprawdzić.
+
+00:08:54.440 --> 00:08:57.600
+Ostrzeżenie dotyczące ponownych prób mogą one ukryć prawdziwy problem.
+
+00:08:57.840 --> 00:09:03.580
+Jeśli krok kończy się sukcesem tylko po ponownej próbie, to sygnał, że usługa jest niestabilna, a ponowienie ją maskuje.
+
+00:09:03.760 --> 00:09:08.240
+Obserwuj takie wzorce, bo zazwyczaj objawiają się z powolnieniem przepływu, zanim jeszcze dojdzie do awarii.
+
+00:09:08.240 --> 00:09:10.660
+Rejestrowanie błędów, zanim użytkownicy je znajdą.
+
+00:09:10.840 --> 00:09:13.660
+Wszystko, co dotąd omówiliśmy, sprawia, że przepływ zauważa błąd.
+
+00:09:13.720 --> 00:09:17.080
+Rejestrowanie sprawia, że zauważa go człowiek, a to zmienia cały twój tydzień.
+
+00:09:17.260 --> 00:09:21.560
+Najprostsza konfiguracja zapisuje szczegóły na liście SharePoint, a następnie powiadamia właściciela.
+
+00:09:21.700 --> 00:09:27.580
+Każde nieudane uruchomienie dodaje wiersz z nazwą przepływu, błędnym krokiem, komunikatem o błędzie i linkiem do uruchomienia.
+
+00:09:27.860 --> 00:09:30.400
+Gdy coś się zepsuje, masz zapis zamiast zagadki.
+
+00:09:30.640 --> 00:09:32.420
+Dostajesz tu trochę pomocy za darmo.
+
+00:09:32.420 --> 00:09:38.780
+Power Automate wysyła e-maile do właścicieli przy typowych awariach, jak zerwane połączenie czy ograniczenie przepływu.
+
+00:09:38.940 --> 00:09:44.740
+Te e-maile to sieć bezpieczeństwa, niepełny plan, bo nie poinformują, że krok po cichu zwrócił błędne dane.
+
+00:09:45.020 --> 00:09:48.300
+Gdy uruchamiasz wiele przepływów w Application Insights, to krok naprzód.
+
+00:09:48.500 --> 00:09:53.760
+Możesz połączyć to ze swoimi przepływami w chmurze i otrzymywać powiadomienia o błędach, zamiast sprawdzać historię po kolei.
+
+00:09:53.980 --> 00:09:58.000
+Szczegół, który początkujący często pomijają, decyduje o tym, czy obsługa błędów naprawdę pomaga.
+
+00:09:58.000 --> 00:10:02.460
+Początkujący często rejestrują sam fakt wystąpienia błędu, pomijając informacje, które pomogłyby go rozwiązać.
+
+00:10:02.640 --> 00:10:05.860
+Wiersz informujący o błędzie przepływu nie mówi ci nic, z czym mógłbyś coś zrobić.
+
+00:10:06.080 --> 00:10:11.000
+Wiersz zawierający nazwę kroku, treść błędu i link do uruchomienia skraca dwa godzinne poszukiwania do pięciu minut naprawy.
+
+00:10:11.160 --> 00:10:13.660
+Jedno ostrzeżenie, zanim zaczniesz wysyłać powiadomienia o wszystkim.
+
+00:10:13.900 --> 00:10:18.540
+Jeśli każdy przepływ wysyła e-mail przy każdym drobiazgu, ludzie przestają je czytać i te ważne zostają przeoczone.
+
+00:10:18.800 --> 00:10:22.540
+Wybierz awarie, które faktycznie wymagają interwencji człowieka, a o reszcie nie informuj.
+
+00:10:22.540 --> 00:10:26.980
+Dobre powiadomienie jest krótkie, bo celem jest szybka decyzja, a niedługi raport.
+
+00:10:27.140 --> 00:10:32.780
+Teams jest naturalnym miejscem, bo wiadomość na kanale łatwiej zauważyć niż e-mail w przepełnionej skrzynce.
+
+00:10:33.040 --> 00:10:34.980
+Błędy popełniane przez początkujących.
+
+00:10:35.200 --> 00:10:38.360
+Nawet z dobrym planem początkujący wpadają w tę samą garść pułapek.
+
+00:10:38.580 --> 00:10:41.280
+Znajomość ich z wyprzedzeniem oszczędzi ci zmarnowanego popołudnia.
+
+00:10:41.500 --> 00:10:44.460
+Jednym z błędów jest pozostawienie krytycznej ścieżki bez zabezpieczenia.
+
+00:10:44.700 --> 00:10:50.660
+Jeśli kluczowy krok nie ma obsługi błędów, awaria nie zostanie wykryta, a przepływ zatrzyma się tak samo jak przed nauką tych metod.
+
+00:10:50.660 --> 00:10:53.600
+Wykrycie błędu i zrobienie z nim niczego to kolejny błąd.
+
+00:10:53.760 --> 00:11:00.540
+Blok wychwytujący, który nic nie robi lub kończy się po cichu, ukrywa awarię zamiast ją ujawnić, co jest gorsze niż brak planu.
+
+00:11:00.700 --> 00:11:02.600
+Głębokie zagnieżdżenie to trzeci błąd.
+
+00:11:02.740 --> 00:11:09.320
+Microsoft ogranicza zagnieżdżanie do ośmiu poziomów, a przepływ z wieloma warstwami staje się trudny do odczytania i debugowania.
+
+00:11:09.520 --> 00:11:12.180
+Prostota i przejrzystość zawsze wygrywają z przesadną złożonością.
+
+00:11:12.400 --> 00:11:14.940
+Czwartym błędem jest ufanie, że ponowne próby naprawią wszystko.
+
+00:11:14.940 --> 00:11:20.840
+Pomagają one tylko przy chwilowych problemach, więc gdy zła wartość powoduje ponowny błąd, wina spada na narzędzie, a nie na dane.
+
+00:11:21.040 --> 00:11:24.600
+Powiadamianie o wszystkim to piąty błąd, który uczy ludzi ignorowania alertów.
+
+00:11:24.780 --> 00:11:27.040
+Szósty jest mniej widoczny, ale kosztowny.
+
+00:11:28.140 --> 00:11:35.820
+Nieudane akcje wliczają się do limitów zapytań, więc przepływ pętli zużywa limit i po 14 dniach ciągłych awarii zostaje wyłączony.
+
+00:11:35.820 --> 00:11:39.600
+To ostatnie to prawdziwy koszt cichej awarii.
+
+00:11:39.780 --> 00:11:42.160
+Nieobsłużony błąd nie psuje tylko jednego uruchomienia.
+
+00:11:42.380 --> 00:11:45.300
+Pozostawiony sam sobie może po cichu wyłączyć całą automatyzację.
+
+00:11:45.520 --> 00:11:48.280
+Siódma pułapka dotyczy podejścia i najłatwiej w nią wpaść.
+
+00:11:48.460 --> 00:11:52.880
+Początkujący często dodają obsługę błędów na samym końcu, gdy przepływ jest już zbudowany i używany.
+
+00:11:53.020 --> 00:11:54.520
+To działanie od niewłaściwej strony.
+
+00:11:54.820 --> 00:12:00.160
+Najlepiej dodać ścieżkę obsługi błędów już podczas tworzenia kroku, ponieważ wtedy wciąż pamiętasz, co może pójść nie tak.
+
+00:12:00.160 --> 00:12:03.120
+Jak to się wpisuje w Microsoft 365 i Azure?
+
+00:12:03.340 --> 00:12:07.800
+Spójrzmy na to szerzej, ponieważ miejsce, które zajmuje Power Automate, wiele mówi o jego możliwościach i ograniczeniach.
+
+00:12:07.900 --> 00:12:13.800
+Power Automate działa w ramach Microsoft 365 i Power Platform, a zbudowany jest w oparciu o usługę Azure o nazwie Logic Apps.
+
+00:12:13.960 --> 00:12:16.760
+Ta sama koncepcja wewnątrz, inna grupa odbiorców na zewnątrz.
+
+00:12:16.900 --> 00:12:24.220
+Power Automate jest stworzony dla twórców i zwykłych użytkowników Microsoft 365, podczas gdy Logic Apps przeznaczony jest dla informatyków i programistów pracujących w Azure.
+
+00:12:24.400 --> 00:12:28.300
+Oba łączą się z setkami usług, więc wybór rzadko zależy od samych łączników.
+
+00:12:28.300 --> 00:12:32.020
+W kwestii obsługi błędów Logic Apps oferuje znacznie więcej.
+
+00:12:32.320 --> 00:12:40.920
+Zapewnia lepszą kontrolę ponownych prób, bardziej zaawansowaną obsługę i monitorowanie klasy korporacyjnej za pomocą narzędzi Azure, dlatego zespoły przenoszą tam swoje krytyczne integracje zaplecza.
+
+00:12:41.160 --> 00:12:43.760
+Warto wspomnieć o aspekcie praktycznym dla początkujących.
+
+00:12:43.900 --> 00:12:50.300
+Power Automate jest dołączony do wielu licencji Microsoft 365, co jest głównym powodem, dla którego jest to naturalne miejsce na start.
+
+00:12:50.500 --> 00:12:55.600
+Logic Apps zazwyczaj działa w ramach osobnej subskrypcji Azure z własnym rozliczeniem, co wiąże się z innym rodzajem zaangażowania.
+
+00:12:55.600 --> 00:12:58.420
+Druga różnica dotyczy tego, kto utrzymuje dane rozwiązanie.
+
+00:12:58.560 --> 00:13:03.720
+Przepływ w Power Automate może być własnością i być edytowany przez osobę, która go używa, co pozwala utrzymać pracę blisko zespołu.
+
+00:13:03.920 --> 00:13:09.140
+Logic Apps zazwyczaj podlega zespołowi programistów lub platformy, co dodaje formalności i może spowolnić wprowadzenie małych zmian.
+
+00:13:09.340 --> 00:13:11.400
+Oto wskazówki dla Twojej obecnej sytuacji.
+
+00:13:11.640 --> 00:13:15.180
+Pozostań w Power Automate, dopóki się uczysz i dopóki przepływ wspiera Twój zespół.
+
+00:13:15.400 --> 00:13:21.360
+Gdy przepływ staje się fundamentem procesu biznesowego, a w razie awarii realni ludzie ponoszą konsekwencje, to sygnał, by zainteresować się Logic Apps.
+
+00:13:21.360 --> 00:13:32.820
+Jedna uczciwa uwaga na temat tego porównania. Granica między tymi rozwiązaniami nie jest sztywną regułą Microsoftu, a przewodnik społeczności, który ją wyznacza, jest typu open source, więc traktuj go jako pomocną sugestię, a nie twarde ograniczenie.
+
+00:13:33.040 --> 00:13:34.760
+Jeden nawyk, który warto wyrobić.
+
+00:13:34.880 --> 00:13:36.980
+Oto krótka wersja, którą warto zapamiętać.
+
+00:13:37.140 --> 00:13:41.200
+Obsługa błędów sprowadza się do planu na moment awarii kroku, który budujesz z kilku elementów.
+
+00:13:41.360 --> 00:13:43.780
+Funkcja runafter określa, co przepływ ma zrobić w następnej kolejności.
+
+00:13:44.020 --> 00:13:46.080
+Zakres scope daje możliwość obsługi wyjątków typu try catch.
+
+00:13:46.080 --> 00:13:48.140
+Akcja Terminate celowo kończy działanie przepływu.
+
+00:13:48.260 --> 00:13:52.940
+Polityka ponawiania prób decyduje o cierpliwości przepływu, a logowanie zapewnia, że odpowiednia osoba dowie się o awarii.
+
+00:13:53.080 --> 00:13:55.320
+Celem nigdy nie był przepływ, który nie może zawieść.
+
+00:13:55.460 --> 00:14:00.560
+Celem jest przepływ, który zgłasza awarię wyraźnie, abyś mógł ją naprawić na własnych warunkach, zamiast dowiadywać się o niej od kogoś, kto na nią czekał.
+
+00:14:00.680 --> 00:14:02.660
+Zanim odejdziesz, zastanów się nad jednym pytaniem.
+
+00:14:02.860 --> 00:14:06.480
+Gdybyś przejrzał teraz swoje przepływy pracy, który z nich zawiódłby, nie dając Ci o tym znać.
+
+00:14:06.480 --> 00:14:13.880
+Jeśli dzięki temu temat wydaje się mniej przytłaczający, zasubskrybuj M365FM, aby opanować narzędzia i sposób myślenia kształtujący przyszłość pracy.

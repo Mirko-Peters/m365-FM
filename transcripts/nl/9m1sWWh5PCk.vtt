@@ -1,0 +1,982 @@
+WEBVTT
+
+00:00:00.190 --> 00:00:07.450
+Klaar voor 13 dagen vol Microsoft 365, Copilot, AI, Azure en de mensen die de toekomst van werk vormgeven.
+
+00:00:07.910 --> 00:00:12.230
+In januari is M365, kom terug en we pakken het groter aan.
+
+00:00:12.630 --> 00:00:18.650
+Doe mee aan live-sessies, praktijkdemonstraties en praktische kennis van MVP's en experts uit de hele wereld.
+
+00:00:18.850 --> 00:00:21.590
+Geen generieke slides, geen eindeloze modewoorden.
+
+00:00:21.810 --> 00:00:23.610
+We pakken de echte uitdagingen aan.
+
+00:00:23.790 --> 00:00:29.010
+Copilot Studio, AI Agents, Fabric, Beveiliging, Governance en Automatisering.
+
+00:00:29.010 --> 00:00:34.970
+Of je nu een IT-professional, ontwikkelaar of bedrijfsleider bent, er zijn sessies speciaal voor jou.
+
+00:00:35.190 --> 00:00:40.610
+Gedurende 10 volle dagen kun je verschillende technologieën verkennen en in contact komen met een wereldwijde community.
+
+00:00:40.870 --> 00:00:44.490
+Kijk live mee en neem praktische inzichten mee terug naar je organisatie.
+
+00:00:44.910 --> 00:00:49.150
+Januari 2027, 10 dagen, 1 Microsoft Community.
+
+00:00:49.690 --> 00:00:51.190
+Registratie is nu geopend.
+
+00:00:51.890 --> 00:00:55.750
+Ga naar M365.com.net en verzeker je plek vandaag nog.
+
+00:00:56.170 --> 00:00:58.910
+Dat is M365.com.net.
+
+00:01:00.010 --> 00:01:04.630
+Meld je nu aan op M365.com.net en we zien je live in januari.
+
+00:01:04.890 --> 00:01:07.630
+Wachtwoorden falen niet omdat gebruikers onzorgvuldig zijn.
+
+00:01:07.850 --> 00:01:09.990
+Ze falen omdat het systeem zelf defect is.
+
+00:01:10.210 --> 00:01:15.210
+Phishing, credential stuffing en constante resets bewijzen dat we al decennia op een zwakke basis leunen.
+
+00:01:15.370 --> 00:01:19.410
+De oplossing bestaat al, maar de meeste mensen beseffen niet dat deze direct beschikbaar is.
+
+00:01:19.410 --> 00:01:25.030
+In deze sessie laat ik je zien hoe paskies en webauthenticatie je bestaande apparaten tot je veiligste inlogmethode maken.
+
+00:01:25.030 --> 00:01:33.710
+Je krijgt een duidelijk overzicht van hoe paskies werken, een praktische ASP.net core checklist voor implementatie en de redenen waarom bedrijfsleiders hier aandacht aan zouden moeten besteden.
+
+00:01:33.930 --> 00:01:40.270
+Voordat we beginnen, beslis in de volgende vijf seconden ben jij de engineer die dit gaat opzetten of de leider die de implementatie moet stimuleren.
+
+00:01:40.510 --> 00:01:43.510
+Blijf kijken, want beide rollen zullen hier waardevolle inzichten op doen.
+
+00:01:43.510 --> 00:01:48.410
+En om te zien waarom dit zo belangrijk is, kijken we naar de werkelijke kosten van het vertrouwen op wachtwoorden.
+
+00:01:48.410 --> 00:01:50.630
+De kosten van gebroken wachtwoorden.
+
+00:01:50.870 --> 00:01:55.170
+Waarom beginnen zoveel datalekken nog steeds met niets meer dan een week oud of gestolen wachtwoord?
+
+00:01:55.370 --> 00:01:58.750
+Zelfs nadat organisaties miljoenen in beveiligingstoels hebben geïnvesteerd?
+
+00:01:59.050 --> 00:02:02.910
+Firewalls worden sterker, monitoring wordt slimmer en de hoeveelheid dreigingsfiets neemt toe.
+
+00:02:03.090 --> 00:02:05.670
+Toch hebben aanvallers vaak geen geavanceerde exploits nodig.
+
+00:02:05.930 --> 00:02:08.790
+Ze lopen via het gemakkelijkste toegangspunt naar binnen, het wachtwoord.
+
+00:02:08.950 --> 00:02:11.490
+Eenmaal binnen is alles wat daarop volgt plotseling kwetsbaar.
+
+00:02:11.690 --> 00:02:17.650
+De meeste bedrijven investeren in gelaagde beveiliging, een po-in beveiliging, e-mail filtering en platforms voor het opsporen van bedreigingen.
+
+00:02:17.650 --> 00:02:22.590
+Dat is allemaal waardevol, maar het helpt niet als een medewerker een wachtwoord hergebruikt of in allerijl toegang deelt.
+
+00:02:22.750 --> 00:02:26.650
+Eén hergebruikte inloggegevens kunnen stilletjes investeringen teniel doen die maanden hebben gekost.
+
+00:02:26.830 --> 00:02:31.010
+Het menselijk geheugen is er nooit op gemaakt om tientallen complexe, unieke inloggegevens op grote schaal te onthouden.
+
+00:02:31.130 --> 00:02:34.070
+Het is niet realistisch om in deze omgeving discipline van gebruikers te verwachten.
+
+00:02:34.290 --> 00:02:37.350
+Het is een bewijs van een fundament dat niet langer past bij de omvang van het probleem.
+
+00:02:37.510 --> 00:02:39.590
+Hier is een veelvoorkomend scenario uit de praktijk.
+
+00:02:39.770 --> 00:02:44.310
+Een overwerkte Microsoft 365 beheerder trapt in een slim opgezette phishing-inlogpagina.
+
+00:02:44.310 --> 00:02:48.750
+De aanvaller hoefde geen zero-day-vulnerabiliteit te exploiteren of dure beveiligingsmaatregelen te omzeilen.
+
+00:02:48.950 --> 00:02:51.030
+Ze hebben gewoon de inloggegevens bemachtigd.
+
+00:02:51.110 --> 00:02:55.390
+Binnen enkele uren lekker gevoelige bestanden uit teamskanalen worden gedeelde mailboxen blootgesteld
+
+00:02:55.390 --> 00:02:58.710
+en worden IT-medewerkers geconfronteerd met langdurige herstelwerkzaamheden,
+
+00:02:58.850 --> 00:03:00.870
+allemaal veroorzaakt door één gecompromitteerd wachtwoord.
+
+00:03:01.110 --> 00:03:04.790
+Dat ene zwakke punt laat zien hoe snel het vertrouwen in een platform kan afnemen.
+
+00:03:04.990 --> 00:03:07.970
+Als je uitzoomt naar hele sectoren, wordt de trend nog duidelijker.
+
+00:03:08.250 --> 00:03:11.970
+Veel ransomware-aanvallen beginnen nog steeds met niets meer dan gestolen inloggegevens.
+
+00:03:11.970 --> 00:03:14.990
+Aanvallers hebben geen voorkennis of middelen van een staat nodig.
+
+00:03:15.210 --> 00:03:19.690
+Ze hebben alleen een groep gebruikers nodig die gewend is om wachtwoorden in te voeren wanneer daarom wordt gevraagd.
+
+00:03:19.810 --> 00:03:24.510
+Eenmaal geauthenticeerd, zijn laterale verplaatsing en privilege-escalatie niet bijzonder moeilijk.
+
+00:03:24.650 --> 00:03:30.230
+In veel gevallen is een gehackt account voldoende om deuren te openen die veel verder rijken dan wat die ene gebruiker ooit zou mogen controleren.
+
+00:03:30.350 --> 00:03:33.710
+Om dit te compenseren, grijpen organisaties vaak naar strengere regels,
+
+00:03:33.970 --> 00:03:37.970
+langere wachtwoordverijsten, speciale tekens en verplichte wachtwoordwijzigingen om de paar maanden.
+
+00:03:37.970 --> 00:03:45.730
+Op papier lijkt het vooruitgang, maar in de praktijk volgen gebruikers patronen, wisselen ze steeds dezelfde voorspelbare varianten af of schrijven ze dingen op om het overzicht te bewaren.
+
+00:03:45.890 --> 00:03:48.450
+Deze cyclus verkleint het aanvalsoppervlak niet wezenlijk.
+
+00:03:48.590 --> 00:03:51.450
+Het verspreidt alleen maar vermoeidheid en irritatie onder het personeel.
+
+00:03:51.610 --> 00:03:54.870
+En die regels genereren nog een verborgen kostenpost, wachtwoord resets.
+
+00:03:55.090 --> 00:03:56.430
+Elke helpdesk kent het wel.
+
+00:03:56.670 --> 00:04:02.470
+Werknemers sluiten zichzelf buiten, resetprocessen lopen vast, identiteiten moeten telefonisch worden geverifieerd en accounts moeten opnieuw worden geactiveerd.
+
+00:04:02.470 --> 00:04:08.390
+Elke aanvraag kost medewerkers tijd en belemmert hun productiviteit, zelfs voor degene die alleen maar een app wilden openen.
+
+00:04:08.510 --> 00:04:17.110
+De kosten van een enkele reset bedragen misschien maar een paar tientjes, maar uitgesplitst naar honderdduizenden medewerkers leiden deze onderbrekingen tot verloren uren en aanzienlijke kosten.
+
+00:04:17.330 --> 00:04:19.290
+De impact beperkt zich niet tot de IT-afdeling.
+
+00:04:19.530 --> 00:04:23.490
+Voor leidinggevende leiden aanhoudende problemen met inloggegevens tot productiviteitsverlies en een laag moreel.
+
+00:04:23.650 --> 00:04:26.110
+Projecten lopen vertraging op terwijl accounts worden ontgrendeld.
+
+00:04:26.450 --> 00:04:29.670
+Phishingpogingen leiden tot compliance-risico's en mogelijke reputatieschade.
+
+00:04:29.670 --> 00:04:37.050
+Verplichte resets voelen aan als obstakels die het dagelijkse werk bemoeilijken, waardoor medewerkers gefrustreerd raken door de beveiligingsmaatregelen in plaats van erdoor gesteund te worden.
+
+00:04:37.350 --> 00:04:42.330
+Beveiliging zou waarde moeten creëren, maar in de praktijk ondermijnen wachtwoordgerichte benaderingen die waarden juist te vaak.
+
+00:04:42.490 --> 00:04:46.590
+Het is belangrijk om te benadrukken dat het hier niet gaat om laksheid of onzorgvuldigheid van gebruikers.
+
+00:04:46.770 --> 00:04:48.170
+Het probleem zit hem in het model.
+
+00:04:48.450 --> 00:04:52.830
+Wachtwoorden zijn decennia geleden ontworpen in een tijdperk van lokale systemen en kleine netwerken.
+
+00:04:52.830 --> 00:04:58.730
+Het internet van vandaag de dag opereert op een schaal die afhankelijk is van wereldwijde connectiviteit, gedistribueerde apps en miljoenenidentiteiten.
+
+00:04:58.910 --> 00:05:02.070
+Het oorspronkelijke idee kan de druk van die omgeving simpelweg niet aan.
+
+00:05:02.230 --> 00:05:07.550
+We hebben jarenlang complexiteit toegevoegd, gebruikers intensiever getraind en nieuwe beveiligingsmaatregelen geïmplementeerd.
+
+00:05:07.730 --> 00:05:09.850
+Maar in de kern blijft het ontwerp verouderd.
+
+00:05:10.050 --> 00:05:14.290
+Later laten we zien hoe het vervangen van wachtwoordopslag die ene zwakke plek elimineert.
+
+00:05:14.530 --> 00:05:17.830
+Waar het nu om gaat, is begrijpen waarom inbreuken zich blijven herhalen.
+
+00:05:18.130 --> 00:05:20.070
+Wachtwoorden zijn niet ontworpen voor deze schaal.
+
+00:05:20.250 --> 00:05:25.710
+Als de basis zelf gebrekkig is, zal geen enkele hoeveelheid extra monitoring, scans of rotatie de zwakte verhelpen.
+
+00:05:25.890 --> 00:05:29.670
+Herhaling van dezelfde oplossingen versterkt alleen maar de cyclus van inbreuken en herstel.
+
+00:05:29.850 --> 00:05:35.890
+De echte oplossing ligt in een model dat het wachtwoord volledig elimineert en het aanvalsoppervlak afdicht dat steeds weer problemen veroorzaakt.
+
+00:05:36.050 --> 00:05:41.770
+En verrassend genoeg is die technologie al beschikbaar, wordt al ondersteund en zit al in de apparaten die u vandaag de dag gebruikt.
+
+00:05:41.810 --> 00:05:46.550
+Stelt u zich voor dat u inlogt op een bedrijfsaccount met niets meer dan een vingerafdruk of een blik op uw telefoon,
+
+00:05:46.550 --> 00:05:53.090
+sterker dan het strengste wachtwoordbeleid dat u ooit hebt gehanteerd en zonder de frustrerende resets die zowel gebruikers als IT-teams belasten.
+
+00:05:53.350 --> 00:05:55.210
+Maak kennis met Peskies en WebAlton
+
+00:05:55.210 --> 00:06:01.850
+Maak kennis met Peskies en WebAlton de combinatie die de manier waarop authenticatie werkt hervormt zonder het leven voor gebruikers of beheerders moeilijker te maken.
+
+00:06:01.850 --> 00:06:05.610
+In plaats van te vertrouwen op lange tekenreeksen die mensen in de praktijk niet kunnen verwerken,
+
+00:06:05.790 --> 00:06:10.670
+verschuift authenticatie naar de cryptografische sleutels die zijn ingebouwd in de apparaten en tools die mensen al gebruiken.
+
+00:06:10.670 --> 00:06:14.610
+Het gaat hier niet om het toevoegen van een extra stap aan een proces dat toch al onslachtig is.
+
+00:06:14.790 --> 00:06:17.990
+Het is een structurele verandering in hoe identiteit wordt bevestigd.
+
+00:06:18.090 --> 00:06:21.030
+Peskies komen niet bovenop wachtwoorden te liggen, ze vervangen ze.
+
+00:06:21.190 --> 00:06:26.670
+In plaats van een sterker geheim achter de schermen te verbergen, maken Peskies gebruik van publieke sleutelcryptografie.
+
+00:06:26.830 --> 00:06:30.890
+De privé-sleutel blijft op het apparaat van de gebruiker, terwijl de server alleen de publieke sleutel bewaart.
+
+00:06:31.030 --> 00:06:35.070
+Dat betekent dat er nooit gevoelige informatie over het netwerk wordt verzonden of in een database hoeft te worden opgeslagen,
+
+00:06:35.290 --> 00:06:36.230
+wachtend om gestolen te worden.
+
+00:06:36.230 --> 00:06:40.950
+Vanuit het perspectief van de gebruiker voelt het alsof je een telefoon ontgrendelt met VCD of een laptop met Windows Hello.
+
+00:06:41.170 --> 00:06:47.450
+Maar aan de achterkant maakt deze eenvoudige ervaring hele categorieën aanvallen, zoals phishing en hergebruik van inloggegevens, onmogelijk.
+
+00:06:47.650 --> 00:06:51.190
+Veel mensen gaan ervan uit dat sterkere authenticatie ingewikkelder moet zijn.
+
+00:06:51.430 --> 00:06:53.650
+Meer codes, meer apparaten, meer frictie.
+
+00:06:53.810 --> 00:06:55.250
+Peskies draaien die aanname om.
+
+00:06:55.450 --> 00:07:00.250
+De beveiligingselementen die in moderne telefoons en laptops zijn ingebouwd, fungeren al als Pesky-providers.
+
+00:07:00.250 --> 00:07:07.990
+De vingerafdruksensor op een Windows-apparaat, de gezichtsherkenningsmodule op een telefoon, zelfs kleine fysieke beveiligingssleutels werken allemaal binnen dit model.
+
+00:07:08.250 --> 00:07:16.910
+Veel besturingssystemen en sommige wachtwoordmanagers kunnen ook als Pesky-providers fungeren, maar controleer de platformondersteuning voordat u specifieke voorbeelden gebruikt.
+
+00:07:17.070 --> 00:07:20.190
+Het punt is dat Peskies niet exotisch of experimenteel zijn.
+
+00:07:20.430 --> 00:07:22.770
+Ze bestaan nu al in gangbare hardware en software.
+
+00:07:23.050 --> 00:07:25.190
+Een snelle analogie vat het kernidee samen.
+
+00:07:25.470 --> 00:07:29.030
+Zie de publieke sleutel als een afgesloten brievenbus waar iedereen brieven in kan gooien.
+
+00:07:29.030 --> 00:07:32.110
+De privé-sleutel is de fysieke sleutel die u in uw zak bewaart.
+
+00:07:32.250 --> 00:07:33.470
+Die verlaat nooit uw bezit.
+
+00:07:33.670 --> 00:07:38.170
+Wanneer een systeem uw identiteit wil controleren, is het alsof u een verzegelde envelop in die brievenbus stopt.
+
+00:07:38.350 --> 00:07:42.330
+Alleen uw privé-sleutel kan die openen, bewijzen dat u hem hebt gezien en een geldig antwoord teruggeven.
+
+00:07:42.510 --> 00:07:45.330
+Het belangrijkste is dat uw privé-sleutel nooit ergens naartoe reist.
+
+00:07:45.510 --> 00:07:47.410
+Hij blijft lokaal, veilig voor onderschepping.
+
+00:07:47.610 --> 00:07:50.830
+WebAlton is de standaard die ervoor zorgt dat dit consistent werkt op verschillende platforms.
+
+00:07:51.070 --> 00:07:53.550
+Het is geen eigen systeem dat aan één leverancier is gebonden.
+
+00:07:53.790 --> 00:07:57.230
+WebAlton is een industriestandaard die wordt ondersteund door gangbare browsers en platforms.
+
+00:07:59.030 --> 00:08:03.990
+Via Chrome, Safari of Edge dezelfde veilige procedure kan gebruiken, zonder dat u per omgeving aparte logica hoeft te ontwikkelen.
+
+00:08:04.150 --> 00:08:09.890
+Door u aan te sluiten bij een erkende standaard, voorkomt uw vendor, lock-in en de bijbehorende onderhoudslast voor uw team op de lange termijn.
+
+00:08:10.790 --> 00:08:11.870
+Interoperabiliteit is belangrijk.
+
+00:08:12.110 --> 00:08:19.990
+Met passkeys wordt elk ecosysteem, zoals Windows Hello, iOS Face ID en YubiKeys, een client-side sleutelpaar dat dezelfde standaard al spreekt.
+
+00:08:19.990 --> 00:08:26.130
+In tegenstelling tot SMS-codes of app-gebaseerde tokens, is er geen herbruikbare authenticatiegegevens die aanvallers kunnen bemachtigen.
+
+00:08:26.130 --> 00:08:30.750
+Zelfs als iemand een gebruiker misleidt om op een neplink te klikken, geeft de passkey niets prijs.
+
+00:08:30.930 --> 00:08:34.930
+De lock-in zal simpelweg niet lukken buiten de legitieme combinatie van website en apparaat.
+
+00:08:35.090 --> 00:08:38.490
+Een andere cruciale verandering is wat uw infrastructuur niet langer hoeft te beschermen.
+
+00:08:38.650 --> 00:08:42.770
+Bij een wachtwoordsysteem zijn hashes of tokens die in een database zijn opgeslagen, belangrijke doelwitten.
+
+00:08:43.010 --> 00:08:45.290
+Aanvallers stelen en verkopen deze voortdurend door.
+
+00:08:45.290 --> 00:08:48.530
+Met passkeys onthult een gecompromitteerde database niets van waarde.
+
+00:08:48.710 --> 00:08:53.170
+Surfers bewaren alleen publieke sleutels en die kunnen op zichzelf niet worden omgezet in geldige inloggegevens.
+
+00:08:53.170 --> 00:08:59.610
+De markt voor diefstal van inloggegevens verliest zijn grondstof, waardoor de cyclus van hergebruik en wederverkoop die tegenwoordig zo vaak tot datalekken leidt, wordt doorbroken.
+
+00:08:59.810 --> 00:09:01.950
+De voordelen werken dus op twee sporen tegelijk.
+
+00:09:02.150 --> 00:09:04.350
+Voor gebruikers wordt het inlogproces eenvoudiger.
+
+00:09:04.570 --> 00:09:08.170
+Niemand hoeft tientallen complexe combinaties te onthouden of ze op een kalender te zetten.
+
+00:09:08.170 --> 00:09:15.790
+Voor organisaties verdwijnt een van de grootste en duurste aanvalsoppervlakken, waardoor het resetten van wachtwoorden door de helpdesk afneemt en opgeslagen wachtwoordgeheimen overbodig worden.
+
+00:09:15.990 --> 00:09:20.130
+Dit bespaart tijd, verlaagt het risico en voorkomt talloze incidentmeldingen buiten kantooruren.
+
+00:09:20.130 --> 00:09:26.370
+De authenticatie methode sluit aan bij de manier waarop mensen daadwerkelijk werken, in plaats van te proberen menselijk gedrag te forceren in een onmogelijke consistentie.
+
+00:09:26.550 --> 00:09:28.250
+Dit is geen hypothetische situatie.
+
+00:09:28.430 --> 00:09:33.810
+Peskies en WebAlton zijn nu actief op de apparaten die medewerkers bij zich dragen en in de browsers die ze dagelijks gebruiken.
+
+00:09:33.810 --> 00:09:41.550
+Er bestaan al standaarden, implementaties worden steeds volwassener en het ecosysteem is stabiel genoeg voor teams om te implementeren zonder te hoeven vertrouwen op beperkte ondersteuning.
+
+00:09:41.550 --> 00:09:50.730
+En hier komt het deel dat de meeste ontwikkelaars niet verwachten, het integreren van deze functionaliteit in een ASP.NET Core applicatie betekent niet dat je je hele stack opnieuw moet uitvinden of cryptografie helemaal opnieuw moet schrijven.
+
+00:09:50.950 --> 00:09:53.530
+Sterker nog, het is vaak veel eenvoudiger dan het klinkt.
+
+00:09:53.610 --> 00:10:01.470
+In het volgende gedeelte zullen we zien hoe dit zich vertaalt naar een ASP.NET Core app, hoe weinig code er doorgaans nodig is en hoe je paskies in ASP.NET Core kunt inbouwen.
+
+00:10:01.470 --> 00:10:08.150
+Je hoeft de identiteitsverificatie niet opnieuw op te bouwen. Je voegt nieuwe eindpunten toe en vervangt wachtwoordverificatie door controles met publieke sleutels.
+
+00:10:08.310 --> 00:10:15.390
+Het integreren van paskies in ASP.NET Core is minder een kwestie van afbreken wat al werkt en meer een kwestie van een sterker slot op dezelfde deur plaatsen.
+
+00:10:15.530 --> 00:10:20.650
+In een eenvoudig demoproject kan een ervaren ontwikkelaar een basis paskieflow in korte tijd werkend krijgen.
+
+00:10:20.970 --> 00:10:24.810
+Let op, beloof geen exacte tijdsbestekken tenzij je het zelf hebt getest.
+
+00:10:24.810 --> 00:10:34.150
+Wat vaak een enorme sprong voorwaarts in beveiliging lijkt, is in werkelijkheid slechts een kwestie van de juiste bibliotheken toevoegen en flows koppelen aan de tools die ASP.NET Core al biedt.
+
+00:10:34.230 --> 00:10:39.710
+Veel ontwikkelaars gaan ervan uit dat WebAlt een aangepaste cryptografische code of een volledig nieuwe beveiligingsimplementatie vereist.
+
+00:10:39.870 --> 00:10:45.730
+In de praktijk is het vergelijkbaar met het upgraden van een slotenset. Je verandert het mechanisme zonder het hele huis opnieuw te hoeven bouwen.
+
+00:10:45.950 --> 00:10:51.650
+ASP.NET Core maakt dit toegankelijk omdat het identiteitsframework al het grootste deel van de authenticatiecyclus afhandelt.
+
+00:10:51.650 --> 00:10:55.210
+Je hoeft geen expert te zijn in elliptische curve cryptografie om hier succes te hebben.
+
+00:10:55.390 --> 00:10:59.170
+Wat je wel nodig hebt, is een duidelijk beeld van de workflow en de juiste pakketten in je project.
+
+00:10:59.430 --> 00:11:03.090
+Zodra die onderdelen aanwezig zijn, wordt de configuratie minder intimiderend.
+
+00:11:03.290 --> 00:11:08.630
+Zelfs een ontwikkelaar van gemiddeld niveau die werkt met een moderne ASP.NET Core applicatie kan met deze aanpak goede vooruitgang boeken.
+
+00:11:08.830 --> 00:11:12.770
+De eerste stap is het inschakelen van WebAlt een via een pesky-compatibele bibliotheek.
+
+00:11:12.930 --> 00:11:20.490
+Er bestaan al goed ondersteunde open-source pakketten voor ASP.NET Core die eindpunten beschikbaar stellen die het challenge- en response-protocol van WebAlt een voor je afhandelen.
+
+00:11:20.490 --> 00:11:22.670
+Je registreert de service en programma's.
+
+00:11:22.830 --> 00:11:30.670
+CS of Startup levert configuratie zoals de naam van je relying party en het oorspronkelijke domein, waarna de applicatie de taal van paskies kan spreken zonder directe cryptografische aanroepen.
+
+00:11:30.850 --> 00:11:36.530
+Deze details op laag niveau worden geabstraheerd in beheersbare serviceafhankelijkheden die je via configuratie aanpast, niet via aangepaste code.
+
+00:11:36.750 --> 00:11:39.610
+Zodra de basis is gelegd, bedenk dan hoe de registratie werkt.
+
+00:11:39.770 --> 00:11:43.010
+Een gebruiker moet zijn of haar apparaat of accountmanager koppelen aan uw applicatie.
+
+00:11:43.190 --> 00:11:45.490
+U voegt een knop, wachtwoord registreren, toe aan de gebruikersinterface.
+
+00:11:46.270 --> 00:11:49.270
+Wanneer hierop wordt getikt, stuurt de server een willekeurige cryptografische uitdaging.
+
+00:11:49.270 --> 00:11:53.190
+Het apparaat van de gebruiker, Windows Hello, Touch ID of Face ID ontvangt het verzoek.
+
+00:11:53.310 --> 00:11:58.370
+Nadat de gebruiker toestemming heeft gegeven met een vingerafdruk of blik, genereert het apparaat een uniek sleutelpaar voor uw site.
+
+00:11:58.550 --> 00:12:02.290
+Het publieke gedeelte wordt teruggestuurd naar uw server en opgeslagen in het gebruikersprofiel.
+
+00:12:02.470 --> 00:12:05.110
+Vanuit het perspectief van de gebruiker heeft hij of zij slechts één keer geklikt.
+
+00:12:05.290 --> 00:12:09.210
+Vanuit het perspectief van uw server heeft u een duurzame publieke sleutel aangemaakt, klaar voor veilige aanmeldingen.
+
+00:12:09.350 --> 00:12:12.310
+Het aanmeldingsproces volgt dezelfde uitdaging en antwoordsequentie.
+
+00:12:12.310 --> 00:12:16.190
+In plaats van een wachtwoord in te typen, selecteert de gebruiker aanmelden met wachtwoord.
+
+00:12:16.330 --> 00:12:17.770
+De server stuurt een uitdaging.
+
+00:12:17.990 --> 00:12:20.470
+Het apparaat reageert met een handtekening met behulp van de privé sleutel,
+
+00:12:20.570 --> 00:12:23.290
+waarmee wordt bewezen dat het de inloggegevens beheert zonder deze ooit openbaar te maken.
+
+00:12:23.450 --> 00:12:26.250
+U verifieert de handtekening aan de hand van de opgeslagen publieke sleutel.
+
+00:12:26.410 --> 00:12:30.870
+De authenticatie is binnen milliseconden voltooid, zonder dat er codes hoeven te worden getypt, gedraaid of geplakt.
+
+00:12:31.030 --> 00:12:34.310
+Het is snel voor de gebruiker, maar waterdicht vanuit een beveiligingsperspectief.
+
+00:12:34.450 --> 00:12:38.530
+Als u al ASP.net Core Identity gebruikt, is deze integratie niet storend.
+
+00:12:38.530 --> 00:12:42.030
+U blijft vertrouwen op claims gebaseerde identiteiten en cookie-authenticatie.
+
+00:12:42.170 --> 00:12:44.310
+Het verschil zit hem in de bron van de inloggegevens.
+
+00:12:44.510 --> 00:12:48.170
+In plaats van wachtwoord hash's in een database op te slaan, slaat u openbare sleutels per gebruiker op.
+
+00:12:48.250 --> 00:12:52.690
+Hash kraakaanvallen verdwijnen en gelekte inloggegevens leveren geen bruikbare data op voor aanvallers.
+
+00:12:52.910 --> 00:12:57.130
+Sterker nog, wachtwoorden kunnen tijdens de uithol naast uw bestaande inloggegevens blijven bestaan.
+
+00:12:57.630 --> 00:13:03.830
+Tip voor ontwikkelaars, zie het als het uitbreiden van uw gebruikersrecord met een nieuw type inloggegevens in plaats van het hele systeem in één keer te vervangen.
+
+00:13:03.830 --> 00:13:06.050
+Hier is een checklist die u kunt volgen voor een demo.
+
+00:13:06.250 --> 00:13:10.130
+Voeg een web-authenticatie of wachtwoordbibliotheek toe aan uw ASP.net Core project.
+
+00:13:10.510 --> 00:13:12.670
+Registreer de service in het programma of bij het opstarten.
+
+00:13:12.890 --> 00:13:16.470
+Maak een registratie-eindpunt dat een uitdaging verstuurt en de openbare sleutel opslaat.
+
+00:13:16.670 --> 00:13:21.810
+Maak een authenticatie-eindpunt dat een uitdaging verstuurt en handtekeningen verifieert via de front-end met navigator.
+
+00:13:22.310 --> 00:13:24.370
+Inloggegevens voor zowel registratie als inloggen.
+
+00:13:24.610 --> 00:13:27.130
+Controleer of uw origin- en core-instellingen correct zijn.
+
+00:13:27.390 --> 00:13:30.590
+Deze volgorde biedt een werkbare structuur zonder te verzanden in details.
+
+00:13:30.590 --> 00:13:32.870
+Een korte opmerking over omgevingsvereisten.
+
+00:13:33.130 --> 00:13:38.110
+Raadpleeg de platform documentatie voor specifieke details, maar browsers vereisen doorgaans een beveiligde context.
+
+00:13:38.330 --> 00:13:44.290
+Dat betekent HTTPS met correct geconfigureerde origins als u wilt dat testen en aanmelden succesvol verlopen.
+
+00:13:44.470 --> 00:13:45.530
+Opmerking van de redactie.
+
+00:13:45.650 --> 00:13:50.030
+Voeg officiële links toe als u van plan bent bezoekers door te verwijzen naar gedetailleerde compatibiliteitsinformatie.
+
+00:13:50.170 --> 00:13:54.810
+De meest voorkomende reactie van teams die dit hebben geïmplementeerd is verbazing over hoe soepel het proces verloopt.
+
+00:13:54.970 --> 00:13:57.170
+Het werk wordt snel teruggebracht tot een checklist.
+
+00:13:57.170 --> 00:14:02.730
+Importeer de bibliotheek, registreer de service, configureer uw eindpunten en koppel de browser API.
+
+00:14:02.950 --> 00:14:06.390
+Elke stap is gedocumenteerd omdat u voortbouwt op een erkende standaard.
+
+00:14:06.590 --> 00:14:11.370
+Die consistentie zorgt ervoor dat Chrome, Safari en Edge gebruikers allemaal dezelfde workflow doorlopen.
+
+00:14:11.550 --> 00:14:14.810
+Eenmaal geïmplementeerd ziet de winst er voor verschillende belanghebbenden anders uit.
+
+00:14:15.010 --> 00:14:20.110
+Voor ontwikkelteams vervangt u complete risicocategorieën door een eenvoudiger, overzichtelijker referentiemodel.
+
+00:14:20.370 --> 00:14:23.170
+Voor IT-personeel neemt de overhead van wachtwoordherstel af.
+
+00:14:23.170 --> 00:14:28.590
+Voor bedrijfsleiders voorkomt u diefstal van referenties en biedt u eindgebruikers een snellere, intuïtieveren aanmeldervaring.
+
+00:14:28.790 --> 00:14:34.250
+Het hele proces integreert naadloos met het framework dat je al gebruikt, in plaats van dat je pijnlijke herschrijvingen moet doorvoeren.
+
+00:14:34.430 --> 00:14:40.390
+En dit alles leidt tot de hamvraag hoe voelt het inloggen voor de mensen die het dagelijks gebruiken, zodra Peskies live zijn.
+
+00:14:40.750 --> 00:14:42.430
+De gebruikerservaring verandert.
+
+00:14:42.710 --> 00:14:47.830
+Wanneer mensen het over betere beveiliging hebben, denken ze vaak aan extra stappen, extra codes of extra wrijving.
+
+00:14:47.830 --> 00:14:51.730
+Peskies draait die verwachting om door het inlogproces bijna onzichtbaar te maken.
+
+00:14:51.950 --> 00:15:00.210
+In plaats van reekse tekens te onthouden of te worstelen met resetschermen, plaatst een gebruiker een vinger op een sensor of kijkt in een camera en is hij of zij geauthenticeerd.
+
+00:15:00.410 --> 00:15:05.390
+Vanuit hun perspectief voelt het hetzelfde als het ontgrendelen van een telefoon, snel, intuïtief en nauwelijks merkbaar.
+
+00:15:05.570 --> 00:15:09.890
+De beveiliging draait op de achtergrond, terwijl de ervaring aanvoelt als onderdeel van de natuurlijke workflow.
+
+00:15:10.150 --> 00:15:13.990
+De eerste interactie die een gebruiker heeft, is de registratie, en zelfs dat is eenvoudig.
+
+00:15:13.990 --> 00:15:20.930
+Ze klikken op een knop om een pesky te registreren, bevestigen via bijvoorbeeld Windows Hello of Face ID, en er wordt een sleutelpaar voor hun account aangemaakt.
+
+00:15:21.150 --> 00:15:23.210
+Dat hele proces duurt slechts enkele seconden.
+
+00:15:23.390 --> 00:15:27.870
+Vanaf dat moment is het niet nodig om wachtwoorden te herhalen of regels te beheren met betrekking tot rotatie en complexiteit.
+
+00:15:28.090 --> 00:15:30.930
+Een snelle bevestiging tijdens de installatie en het account is klaar.
+
+00:15:31.070 --> 00:15:34.230
+Na de registratie verloopt het dagelijkse inloggen vrijwel moeiteloos.
+
+00:15:34.390 --> 00:15:40.530
+Een serveruitdaging wordt geverifieerd aan de hand van de privésleutel van het apparaat, en de gebruiker ziet niets van die technische communicatie.
+
+00:15:40.530 --> 00:15:43.950
+Voor hen wordt inloggen één stap, een vingerafdruk of een snelle blik.
+
+00:15:43.990 --> 00:15:49.990
+Vergelijk dat eens met het typen van een e-mailadres, het raden van het juiste wachtwoord, het oplossen van een captcha en het ophalen van een tweede code op verschillende apparaten.
+
+00:15:50.210 --> 00:15:53.830
+Zou u liever 10 minuten besteden aan het resetten van accounts of 10 seconden aan inloggen.
+
+00:15:54.010 --> 00:15:58.510
+Het is dat contrast, minder stappen met betere beveiliging, dat het verschil zo overtuigend maakt.
+
+00:15:58.970 --> 00:16:01.430
+Continuïteit tussen apparaten is een ander belangrijk aspect.
+
+00:16:01.690 --> 00:16:03.450
+Wachtwoorden zijn niet gebonden aan één machine.
+
+00:16:03.750 --> 00:16:07.250
+Sommige wachtwoordmanagers ondersteunen nu het synchroniseren van wachtwoorden tussen apparaten.
+
+00:16:07.250 --> 00:16:11.370
+Deze ondersteuning verschilt per omgeving en moet voor de implementatie in elk omgeving worden gecontroleerd.
+
+00:16:11.510 --> 00:16:17.190
+Dit betekent dat medewerkers die wisselen tussen een werklaptop, een tablet thuis en een persoonlijke telefoon zich niet overal opnieuw hoeven te registreren.
+
+00:16:17.370 --> 00:16:22.590
+Voor hybride gebruikers die meerdere platforms gebruiken, vermindert deze flexibiliteit de wrijving en verwarring nog verder.
+
+00:16:22.790 --> 00:16:25.250
+Terugval en herstelmogelijkheden verdienen ook aandacht.
+
+00:16:25.250 --> 00:16:27.690
+Beveiliging gaat niet alleen over de dagelijkse aanmelding.
+
+00:16:27.910 --> 00:16:32.010
+Het gaat er ook om wat er gebeurt als iemand zijn telefoon kwijtraakt of vergeet een apparaat te registreren.
+
+00:16:32.190 --> 00:16:36.930
+Het is raadzaam om elke gebruiker te adviseren minstens één secundaire toegangscode te registreren,
+
+00:16:37.150 --> 00:16:40.090
+bijvoorbeeld voor een ander apparaat of een hardware beveiligingssleutel,
+
+00:16:40.090 --> 00:16:46.730
+en ervoor te zorgen dat die T een herstelprocedure publiceert die kan bestaan uit accountherstel door een beheerder of een door IT beheerd resetproces.
+
+00:16:46.930 --> 00:16:51.490
+De sleutel is om het herstelproces duidelijk te plannen en te testen voordat toegangscodes op grote schaal worden uitgerold,
+
+00:16:51.690 --> 00:16:53.930
+zodat gebruikers niet in de problemen komen als er iets misgaat.
+
+00:16:53.930 --> 00:16:57.510
+Hardware beveiligingssleutels blijven ook waardevol voor functies met een hoog risico.
+
+00:16:57.670 --> 00:17:00.810
+Een YubiKey of een vergelijkbaar apparaat fungeert als een robuuste backup die werkt,
+
+00:17:00.970 --> 00:17:03.370
+zelfs als de telefoon van de gebruiker verloren of beschadigd raakt.
+
+00:17:03.550 --> 00:17:07.890
+Voor IT-teams betekent dit een eenvoudig herstel zonder de algehele beveiliging te verzwakken.
+
+00:17:07.890 --> 00:17:12.510
+Voor gebruikers is het een klein backupkaartje dat aan een sleutelbos past en weinig uitleg vereist.
+
+00:17:12.670 --> 00:17:16.570
+Opties zoals deze zorgen ervoor dat toegangscodes niet alleen de meest voor de hand liggende situaties afdekken,
+
+00:17:16.670 --> 00:17:18.250
+maar ook de minder voorkomende uitzonderingen.
+
+00:17:18.250 --> 00:17:21.350
+Wat verdwijnt uit de dagelijkse ervaring is de cognitieve belasting.
+
+00:17:21.710 --> 00:17:24.090
+Medewerkers hoeven niet langer tientallen wachtwoorden te onthouden,
+
+00:17:24.290 --> 00:17:28.010
+kleine variaties tussen systemen door te voeren of te onthouden wanneer elk wachtwoord verloopt.
+
+00:17:28.210 --> 00:17:30.950
+Ze verspillen geen mentale energie meer aan het oplossen van inlogproblemen
+
+00:17:30.950 --> 00:17:32.830
+of aan het zich zorgen maken over geblokkeerde accounts.
+
+00:17:33.270 --> 00:17:36.230
+Eenvoudigere, apparaatgebaseerde aanmoedingen elimineren de menselijke fouten
+
+00:17:36.230 --> 00:17:39.010
+waar aanvallers misbruik van maken en geven mensen minder reden om zich te ergeren
+
+00:17:39.010 --> 00:17:40.510
+aan de beveiligingsverrijsten van het bedrijf.
+
+00:17:40.590 --> 00:17:45.410
+Het proces is helemaal geen vervelende klus meer, maar gewoon een onderdeel van hoe het apparaat zelf al werkt.
+
+00:17:45.410 --> 00:17:49.050
+De bredere impact is cultureel. Wanneer inlogprocessen zo eenvoudig zijn,
+
+00:17:49.230 --> 00:17:52.170
+beschouwen medewerkers beveiliging niet langer als een blokkade die hen vertraagt.
+
+00:17:52.310 --> 00:17:55.230
+Het gaat op in de achtergrond en doet zijn werk zonder opdringerig te zijn.
+
+00:17:55.470 --> 00:17:57.950
+Sterkere bescherming voelt sneller aan in plaats van langzamer,
+
+00:17:58.150 --> 00:18:01.350
+een ongebruikelijke afweging bij de meeste technologische uitrolprocessen.
+
+00:18:01.510 --> 00:18:05.310
+Die verborgen verschuiving, waarbij gebruiksgemak en beveiliging elkaar versterken
+
+00:18:05.310 --> 00:18:09.670
+in plaats van elkaar tegen te werken, maakt pas keys anders dan andere zogenaamde upgrades.
+
+00:18:09.890 --> 00:18:13.270
+En die verschuiving gaat niet alleen over hoe soepel het aan de oppervlakte aanvoelt.
+
+00:18:13.270 --> 00:18:17.530
+De minder vaak opnieuw opstarten, de continuïteit tussen apparaten en de terugvalstrategieën
+
+00:18:17.530 --> 00:18:20.150
+leiden allemaal tot minder onderbrekingen en minder verspeelde tijd.
+
+00:18:20.350 --> 00:18:23.570
+Voor individuen draait het om gemak, maar voor organisaties is het direct gekoppeld
+
+00:18:23.570 --> 00:18:26.970
+aan lagere kosten en productiviteitswinst, wat leidt tot het grotere geheel.
+
+00:18:27.170 --> 00:18:31.390
+Wat betekenen deze dagelijkse voordelen als je ze optelt voor duizenden gebruikers binnen een bedrijf?
+
+00:18:31.510 --> 00:18:34.150
+De concrete voordelen voor professionals in het bedrijfsleven.
+
+00:18:34.370 --> 00:18:37.130
+Voor bedrijfsleiders is de echte test van elke beveiligingsupgrade
+
+00:18:37.130 --> 00:18:40.290
+of deze meetbare resultaten oplevert in de dagelijkse bedrijfsvoering.
+
+00:18:40.290 --> 00:18:43.390
+Het is niet voldoende om te zeggen dat de authenticatie sterker is.
+
+00:18:43.930 --> 00:18:46.250
+Leidinggevende willen zien waar de kosten worden verlaagd,
+
+00:18:46.290 --> 00:18:49.550
+waar de efficiëntie verbetert en hoeveel afleiding er voor hun teams verdwijnt.
+
+00:18:49.750 --> 00:18:52.910
+Dat is waar de overstap van wachtwoorden naar toegangscodes interessant wordt.
+
+00:18:53.090 --> 00:18:57.590
+Het hervormt zowel het beveiligingsprofiel als de workflow op manieren die de hele organisatie raken.
+
+00:18:57.790 --> 00:19:01.130
+Een van de duidelijkste operationele voordelen is te zien bij de helpdesk.
+
+00:19:01.310 --> 00:19:04.050
+In de meeste middelgrote of grote bedrijven nemen wachtwoordresets
+
+00:19:04.050 --> 00:19:06.330
+een aanzienlijk deel van het dagelijkse ticketvolume in beslag.
+
+00:19:06.330 --> 00:19:08.830
+Medewerkers besteden veel tijd aan het verifiëren van identiteiten,
+
+00:19:08.970 --> 00:19:10.830
+het begeleiden van medewerkers bij het resetten van wachtwoorden
+
+00:19:10.830 --> 00:19:12.470
+en het registreren van elke actie voor compliance.
+
+00:19:12.690 --> 00:19:14.750
+Dit zijn repetitieve taken met weinig toegevoegde waarde
+
+00:19:14.750 --> 00:19:17.350
+die beheerders ervan weerhouden zich te concentreren op grotere projecten.
+
+00:19:17.510 --> 00:19:19.950
+Met wachtwoorden hoeft er niets te worden geroteerd of te verlopen,
+
+00:19:20.210 --> 00:19:22.750
+waardoor die resetverzoeken simpelweg uit de wachtrij verdwijnen.
+
+00:19:22.950 --> 00:19:26.530
+Apparaten zelf verzorgen de validatie via biometrie of beveiligde hardware
+
+00:19:26.530 --> 00:19:29.310
+en IT-medewerkers besparen wekelijks waardevolle uren.
+
+00:19:29.310 --> 00:19:31.090
+De impact beperkt zich niet tot IT.
+
+00:19:31.370 --> 00:19:33.770
+Elke reset betekent ook verloren tijd voor de medewerker
+
+00:19:33.770 --> 00:19:35.790
+die niet kan inloggen totdat het verzoek is afgehandeld.
+
+00:19:36.010 --> 00:19:39.210
+Zelfs een korte wachttijd vertraagt e-mail, vergaderingen en projectwerk.
+
+00:19:39.390 --> 00:19:41.410
+Wanneer dit zich over een hele afdeling uitstrekt,
+
+00:19:41.630 --> 00:19:44.210
+loopt de productiviteitsvertraging op tot aanzienlijke kosten.
+
+00:19:44.530 --> 00:19:47.030
+Veel onderzoeken noemen een bedrag per resetverzoek.
+
+00:19:47.210 --> 00:19:50.670
+Hier is het veiliger om te zeggen dat de kosten per reset aanzienlijk en meetbaar zijn.
+
+00:19:50.930 --> 00:19:53.550
+Nood van de redactie als u toegang heeft tot betrouwbaar onderzoek,
+
+00:19:53.550 --> 00:19:56.510
+voeg dan geverifieerde cijfers toe in plaats van deze algemene formulering.
+
+00:19:56.510 --> 00:20:02.110
+Het belangrijkste punt is dat het verwijderen van wachtwoorden die terugkerende last voor zowel IT-afdelingen als eindgebruikers wegneemt.
+
+00:20:02.230 --> 00:20:05.850
+Weerstand tegen phishing is een ander voordeel dat direct in operationele termen merkbaar is.
+
+00:20:06.090 --> 00:20:10.570
+Traditionele inloggegevens blijven kwetsbaar voor zorgvuldig opgezette spearphishing- en nepinlogpagina's.
+
+00:20:10.750 --> 00:20:14.210
+Zelfs goed opgeleide medewerkers kunnen onder druk of door afleiding in de problemen komen.
+
+00:20:14.390 --> 00:20:19.170
+Peskies dichten die maas in de wet omdat het privégedeelte van de inloggegevens het apparaat van de gebruiker nooit verlaat.
+
+00:20:19.170 --> 00:20:21.550
+Een vervalste inlogpagina heeft niets te stelen.
+
+00:20:21.770 --> 00:20:27.990
+Dat betekent minder onderzoek naar inloggegevens, minder uren besteed aan het doorspitten van logboeken en minder verstoring door gecompromitteerde accounts.
+
+00:20:28.210 --> 00:20:33.330
+Het verbetert niet alleen de beveiligingsstatistieken, maar voorkomt ook daadwerkelijke incidenten die tijd en budget van medewerkers opslokken.
+
+00:20:33.490 --> 00:20:38.010
+De implementatie is vaak een belangrijk onderwerp in directievergaderingen wanneer nieuwe beveiligingsmodellen worden besproken.
+
+00:20:38.250 --> 00:20:41.570
+Leiders willen garanties dat de uitholde werkprocessen niet zal lam leggen.
+
+00:20:41.570 --> 00:20:43.150
+De realiteit is geruststellend.
+
+00:20:43.330 --> 00:20:51.250
+De biometrische sensoren en beveiligde modules die nodig zijn voor Peskies zijn al aanwezig in de meeste huidige laptops, mobiele apparaten en hardware tokens die medewerkers dagelijks gebruiken.
+
+00:20:51.450 --> 00:20:56.410
+Windows Hello, Face ID en veel Android vingerafdruksensoren zijn direct geschikt als Peskey providers.
+
+00:20:56.630 --> 00:21:04.210
+Opmerking van de redactie, hoewel veel organisaties geen nieuwe apparatuur nodig hebben, is het altijd raadzaam om uw eigen apparaatinventaris te controleren voordat u beweert dat er geen hardware kosten zijn.
+
+00:21:04.370 --> 00:21:07.330
+Beschouw dit als een zorgvuldigheidsmaatregel om verrassingen te voorkomen.
+
+00:21:07.330 --> 00:21:15.050
+Voor hybride medewerkers en beheerders die in verschillende omgevingen werken, zoals Microsoft 365, Teams en Power Platform, vereenvoudige pas kiest de wildgroei aan inloggegevens.
+
+00:21:15.230 --> 00:21:20.990
+In plaats van te jongleren met verschillende wachtwoorden voor elke tenant of connector, worden aanmeldingen geconsolideerd tot één snelle handeling.
+
+00:21:21.170 --> 00:21:24.110
+Een sensor aanraken, naar een camera kijken of op een toets tikken.
+
+00:21:24.310 --> 00:21:27.490
+Dit bespaart tijd, vermindert fouten en bevordert de projectvoortgang.
+
+00:21:27.750 --> 00:21:36.830
+Medewerkers besteden minder tijd aan het authenticeren van services en meer tijd aan het effectief gebruiken ervan op teamniveau, wat leidt tot een hogere productiviteit en minder frustratie bij technisch georiënteerde functies.
+
+00:21:36.830 --> 00:21:42.550
+Als u als besluitnemer zich afvraagt hoe u dit in uw omgeving kunt testen, is een gerichte pilot de meest directe manier.
+
+00:21:42.790 --> 00:21:46.510
+Kies een groep van 50 tot 200 gebruikers of een set belangrijke beheerders.
+
+00:21:46.850 --> 00:21:52.410
+Registreer basisgegevens over het aantal helpdesk tickets, wachtwoordresets en incidentonderzoeken met betrekking tot inloggegevens.
+
+00:21:52.650 --> 00:21:56.470
+Rol vervolgens pas kies uit naar deze pilotgroep en meet na 30 tot 90 dagen opnieuw.
+
+00:21:56.670 --> 00:22:01.870
+Deze aanpak genereert concrete gegevens van voor en na de implementatie, gekoppeld aan de kosten en processen van uw eigen organisatie.
+
+00:22:01.870 --> 00:22:07.530
+In plaats van abstracte argumenten, krijgt u concrete cijfers over veilige tickets, minder onderzoeken en soepelere aanmeldingen.
+
+00:22:07.690 --> 00:22:12.290
+Vanuit het perspectief van de leiding herdefiniëert dit de uitgaven aan beveiliging als operationele verbetering.
+
+00:22:12.470 --> 00:22:15.590
+Te veel controles vertragen medewerkers en worden gezien als overhead.
+
+00:22:15.730 --> 00:22:20.970
+Peskies zijn anders. Ze nemen een pijnpunt weg, verlagen het risico en verbeteren tegelijkertijd de gebruikerservaring.
+
+00:22:21.170 --> 00:22:28.590
+Het resultaat is niet alleen veiligere accounts, maar ook minder verstoring tijdens de werkdag, minder onderbrekingen in IT-wachtrijen en meetbare besparingen in personeelstijd.
+
+00:22:28.590 --> 00:22:33.610
+Die combinatie is zeldzaam in beveiligingsoplossingen en verklaart waarom deze verschuiving de aandacht trekt.
+
+00:22:33.770 --> 00:22:39.350
+Al deze voordelen samen zorgen voor een rewa die leiders daadwerkelijk kunnen traceren naar de impact op de kostenpost.
+
+00:22:39.570 --> 00:22:47.730
+Minder reset tickets, minder onderzoeken naar inloggegevens, soepelere workflows tussen verschillende platforms en een verbeterde output van zowel gebruikers als medewerkers.

@@ -1,0 +1,748 @@
+WEBVTT
+
+00:00:00.430 --> 00:00:05.410
+Benvenuti al podcast M365FM, in cui esploriamo le persone, le idee e le tecnologie che stanno
+
+00:00:05.410 --> 00:00:09.170
+plasmando il futuro del lavoro. Apertura è il costo della copia dei dati, ma c'è in questa
+
+00:00:09.170 --> 00:00:12.770
+situazione. Una tabella delle vendite si trova in un magazzino, una casa sul lago, un modello
+
+00:00:12.770 --> 00:00:16.510
+di importazione di Power BI e tre cartelle del team. La prima copia è nata per comodità,
+
+00:00:16.610 --> 00:00:21.070
+ma ben presto i numeri non concordano, i report diventano obsoleti e qualcuno eredita un altro
+
+00:00:21.070 --> 00:00:26.970
+lavoro aggiornato. Il problema non è l'archiviazione, ma la fiducia. Benvenuti al podcast M365FM,
+
+00:00:26.970 --> 00:00:30.830
+in cui esploriamo le persone, le idee e le tecnologie che stanno plasmando il futuro
+
+00:00:30.830 --> 00:00:34.530
+del lavoro. Stiamo esaminando un unico lago e queste idee di dati condivisi, perché una
+
+00:00:34.530 --> 00:00:37.750
+copia archiviata può comunque supportare il modo preferito di lavorare di ogni team senza
+
+00:00:37.750 --> 00:00:40.890
+creare confusione. La confusione è che un lago è stato creato proprio fino a questa
+
+00:00:40.890 --> 00:00:43.870
+seconda. La maggior parte delle organizzazioni non ha mai pianificato di creare quel labirinto
+
+00:00:43.870 --> 00:00:46.810
+di copie. Tutto inizia in modo abbastanza innocente, un team che cerca di risolvere
+
+00:00:46.810 --> 00:00:50.790
+rapidamente un problema reale. Il reparto finanziario ha bisogno di un report sulle vendite, quindi
+
+00:00:50.790 --> 00:00:54.030
+inserisce i dati nel proprio spazio di raw. Il reparto operativo ha bisogno di una visualizzazione
+
+00:00:54.030 --> 00:00:57.650
+giornaliera e quindi crea un'altra pipeline. Il prodotto vuole studiare il comportamento
+
+00:00:57.650 --> 00:01:01.590
+dei clienti e il suo team crea un bacino per tale scopo. Ognuna di queste decisioni
+
+00:01:01.590 --> 00:01:05.090
+sembra ragionevole di per sé, ma quando fai un passo indietro ottieni bacini separati,
+
+00:01:05.230 --> 00:01:09.090
+pipeline separate, autorizzazioni separate e versioni separate dello stesso dato aziendale.
+
+00:01:09.450 --> 00:01:13.050
+Prendi una domanda semplice. Quanto abbiamo venduto il mese scorso? Il team SQL potrebbe
+
+00:01:13.050 --> 00:01:16.790
+prendere il numero da magazzino. Un ingegnere dei dati lo estrae da una tabella Spark dopo
+
+00:01:16.790 --> 00:01:20.270
+un processo di trasformazione. Un analista apre un report di Power BI che è stato aggiornato
+
+00:01:20.270 --> 00:01:24.670
+durante la notte. Un'app aziendale legge dal proprio set di dati estratto. Quelle risposte
+
+00:01:24.670 --> 00:01:29.710
+dovrebbero corrispondere, ma a volte non lo fanno. Una pipeline viene eseguita alle 6
+
+00:01:29.710 --> 00:01:33.510
+del mattino, un'altra non riesce a ripro a mezzogiorno. Il magazzino esclude gli ordini
+
+00:01:33.510 --> 00:01:37.730
+annullati, ma il report utilizza una regola precedente. Il team di vendita corregge il record
+
+00:01:37.730 --> 00:01:42.410
+nel sistema di origine, ma solo una copia downstream su 5 vede la modifica A. Improvvisamente
+
+00:01:42.410 --> 00:01:45.910
+la riunione non riguarda più le vendite. Diventa un dibattito su quale numero di cui ci si
+
+00:01:45.910 --> 00:01:49.850
+può fidare. Quel dibattito costa più dello spazio di archiviazione. Le persone perdono
+
+00:01:49.850 --> 00:01:53.550
+ora a tracciare colonna attraverso pipeline, a confrontare timestamp di aggiornamento e
+
+00:01:53.550 --> 00:01:56.570
+a dare la caccia alla persona che possiede una tabella che nessuno ricorda di aver creato.
+
+00:01:56.890 --> 00:02:00.450
+Nel frattempo ogni copia extra richiede controlli di accesso, monitoraggio, piani di backup,
+
+00:02:00.590 --> 00:02:03.970
+qualcuno reperibile quando il carico si interrompe. Il debito tecnico si accumula
+
+00:02:03.970 --> 00:02:07.490
+silenziosamente. Una pipeline dipende da una tabella. Quella tabella dipende da un'altra
+
+00:02:07.490 --> 00:02:11.470
+copia. Qualcuno cambia il nome di una colonna a monte e un report interrompe due sistemi.
+
+00:02:11.870 --> 00:02:15.410
+La correzione richiede 10 minuti. Trovare la persona responsabile può richiedere giorni.
+
+00:02:15.990 --> 00:02:19.390
+Potresti pensare che la soluzione sia obbligare tutti a usare un unico strumento, bloccare ogni
+
+00:02:19.390 --> 00:02:24.050
+team in SQL, imporre a Spark a ogni ingegnere o imporre un modello per tutti i report. Ma
+
+00:02:24.050 --> 00:02:28.010
+ecco la finzione. Ciò non risolve il vero problema. Sposta semplicemente la frustrazione
+
+00:02:28.010 --> 00:02:31.770
+dello spostamento dei dati. Uno sviluppatore SQL ha bisogno di esperienze SQL perché è
+
+00:02:31.770 --> 00:02:34.970
+così che crea ed esegue quelli sui dati. Un ingegnere dei dati ha bisogno di Spark per
+
+00:02:34.970 --> 00:02:38.730
+elaborazione su larga scala per i notebook. Gli analisti hanno bisogno di report che rispondano
+
+00:02:38.730 --> 00:02:42.390
+a domande aziendali senza ispezionare file o scrivere codice. Le applicazioni hanno bisogno
+
+00:02:42.390 --> 00:02:46.090
+di un accesso affidabile nel formato che si aspettano. L'esperienza può variare senza creare
+
+00:02:46.090 --> 00:02:49.910
+un'altra copia fisica. Questa separazione è importante? L'archiviazione risponde alla
+
+00:02:49.910 --> 00:02:54.090
+domanda. Dove si trovano i dati? Lo strumento risponde alla domanda. Come lo utilizza questa
+
+00:02:54.090 --> 00:02:57.930
+persona? Una volta separate queste due domande, il pasticcio inizia a sembrare risolvibile.
+
+00:02:58.410 --> 00:03:02.210
+Ma l'unico luogo condiviso può sembrare un disastro in attesa di accadere. Una cartella
+
+00:03:02.210 --> 00:03:05.350
+gigante, una proprietà poco chiara, tutti che calpestano il lavoro di tutti gli altri.
+
+00:03:05.770 --> 00:03:09.330
+Fabrica affronta questo problema con la struttura, in modo che i team possano condividere una
+
+00:03:09.330 --> 00:03:14.950
+base senza rinunciare ai propri confini. Data Lake, un data lake logico, molti team. Potresti pensare
+
+00:03:14.950 --> 00:03:17.750
+che la parte più difficile dell'archiviazione dei dati sia semplicemente trovare un posto da
+
+00:03:17.750 --> 00:03:21.530
+mettere tu. Ma la vera tensione è che ogni team ha bisogno del proprio spazio pur condividendo gli
+
+00:03:21.530 --> 00:03:25.750
+stessi numeri. One Lake risolve questo problema fornendo all'intera organizzazione un data lake
+
+00:03:25.750 --> 00:03:30.330
+logico all'interno di Microsoft Fabric. La parola logico è importante qui. Non stai guardando un
+
+00:03:30.330 --> 00:03:34.170
+singolo disco rigido fisico posizionato in una singola sala serva. Al contrario, ottieni una
+
+00:03:34.170 --> 00:03:38.170
+visualizzazione connessa di tutti i dati aziendali all'interno di Fabric distribuiti tra account e reparti,
+
+00:03:38.230 --> 00:03:42.970
+ma che sembrano un unico data lake. Ed ecco la parte che coglie le persone di sorpresa. Quando Fabric è
+
+00:03:42.970 --> 00:03:46.890
+disponibile nel tenant, un lake è già presente. Non si segue i provisioning in un cliente architetto.
+
+00:03:47.310 --> 00:03:50.510
+Non si crea un lake, non si sceglie la sua infrastruttura o non si chiede a qualcuno di
+
+00:03:50.510 --> 00:03:55.030
+gestire la piattaforma di base. Ogni tenant Fabric ha esattamente un lake. Questa semplice regola
+
+00:03:55.030 --> 00:03:58.310
+elimina una quantità sorprendente di dibatti iniziali sull'architetto. Team trascorrono meno
+
+00:03:58.310 --> 00:04:01.490
+tempo a chiedersi dove dovrebbe essere posizionato il lake successivo perché il livello di archiviazione
+
+00:04:01.490 --> 00:04:06.430
+condiviso esiste già. La domanda si sposta da dove lo mettiamo a come organizziamo e gestiamo i dati
+
+00:04:06.430 --> 00:04:11.410
+che vi entrano. Microsoft spesso confronta One Lake con OneDrive per i dati e confronto è utile se lo
+
+00:04:11.410 --> 00:04:17.110
+si prende la lettera. OneDrive non forza ogni reparto in un documento o una cartella. Fornisce
+
+00:04:17.110 --> 00:04:20.350
+all'organizzazione un servizio comune mentre le persone continuano a lavorare in spazi che
+
+00:04:20.350 --> 00:04:25.990
+possano comprendere e controllare. One Lake segue lo stesso modello di file e cartelle. Sotto il
+
+00:04:25.990 --> 00:04:29.550
+confine del tenant si organizzano i dati tramite domini, quindi aree di lavoro, quindi elementi
+
+00:04:29.550 --> 00:04:33.510
+fabbri, quindi file, tabelle e tabelle all'interno del tenere. Ogni livello offre alle persone un posto
+
+00:04:33.510 --> 00:04:37.990
+più chiaro in cui cercare e un confine più chiaro per le responsabilità. Un gruppo di dominio
+
+00:04:37.990 --> 00:04:42.050
+lavora attorno a un'area aziendale come finanza, operazione o prodotto. All'interno di tale
+
+00:04:42.050 --> 00:04:45.010
+dominio gli spazi di lavoro consentono ai team di creare e gestire gli elementi del fabbric
+
+00:04:45.010 --> 00:04:48.450
+di cui hanno bisogno. Tali elementi potrebbero includere una casa sul lago o magazzino e al
+
+00:04:48.450 --> 00:04:52.590
+di sotto di essi si trovano i file .ft. Pensa cosa cambia per un team finanziario. Il reparto
+
+00:04:52.590 --> 00:04:56.250
+finanziario proprietario del spazio di lavoro gestisce chi può accedervi se assume la responsabilità
+
+00:04:56.250 --> 00:05:00.030
+dei prodotti di dati. Il reparto operativo non deve occuparsi di tale spazio di lavoro solo per
+
+00:05:00.030 --> 00:05:03.510
+utilizzare la stessa base di archiviazione complessa. Anche il reparto operativo mantiene il proprio
+
+00:05:03.510 --> 00:05:07.230
+spazio di lavoro le proprie regole. Quindi non si tratta di un controllo centralizzato che finge di
+
+00:05:07.230 --> 00:05:09.990
+essere una collaborazione. Si tratta di una proprietà distribuita all'interno di un confine
+
+00:05:09.990 --> 00:05:14.590
+organizzativo condiviso. L'amministratore del tenant controlla il confine esterno ma ogni team non deve
+
+00:05:14.590 --> 00:05:19.550
+attendere che un gruppo di dati centrale crea ogni cartella, tabella o elemento. Ciò è importante
+
+00:05:19.550 --> 00:05:22.770
+perché la proprietà dei dati funziona meglio se è vicina alle persone che comprendono il processo
+
+00:05:22.770 --> 00:05:26.990
+aziendale alla base. Il reparto finanziario sa cosa significa un numero di entrate a prova. Il reparto
+
+00:05:26.990 --> 00:05:30.830
+operativo sa come cambia lo stato dell'inventario durante il giorno. Il reparto operativo sa quali
+
+00:05:30.830 --> 00:05:35.050
+20 clienti appartengono a una tabella di utilizzo. Un lake offre a quei team lo spazio per possedere
+
+00:05:35.050 --> 00:05:39.790
+la propria parte senza isolarla da tutti gli altri. All'interno di uno spazio di lavoro gli elementi
+
+00:05:39.790 --> 00:05:43.590
+fabric forniscono l'esperienza adatta al lavoro. Una lake house offre gli ingegneri un posto in cui
+
+00:05:43.590 --> 00:05:48.030
+lavorare con file e tabelle. Un warehouse offre ai team incentrati su SQL Scheme e tabelle in un
+
+00:05:48.030 --> 00:05:53.870
+ambiente familiare. Sono diversi perché il lavoro è diverso. Ma ecco il trucco. Sotto entrambi si collegano
+
+00:05:53.870 --> 00:05:57.410
+a un lake. Non stai scegliendo tra una lake house in un mondo di archiviazione e un warehouse da qualche
+
+00:05:57.410 --> 00:06:00.690
+altra parte. Stai scegliendo il modo in cui le persone interagiscono con i dati archiviati
+
+00:06:00.690 --> 00:06:04.030
+nello stesso lake. Questa è la parte di molte persone trascolti. Un lake non richiede che ogni
+
+00:06:04.030 --> 00:06:08.110
+persona lavori nello stesso modo. Crea un livello di archiviazione comune mentre Fabric offre a
+
+00:06:08.110 --> 00:06:11.730
+ciascun team un'interfaccia che soddisfa le sue competenze ed esigenze. Tuttavia l'archiviazione
+
+00:06:11.730 --> 00:06:15.150
+condivisa da sola non risolverà molto se ogni motore necessita della propria versione convertita
+
+00:06:15.150 --> 00:06:19.470
+prima di poter leggere i dati. La domanda successiva è come un set di dati archiviato possa funzionare
+
+00:06:19.470 --> 00:06:26.730
+per SQL, Spark e Power BI senza avviare un altro ciclo di copia. Una copia e più modi di lavorare. Una copia di dati
+
+00:06:26.730 --> 00:06:30.530
+può sembrare restrittiva all'inizio. Potresti sentirlo e pensare che un team sia il proprietario
+
+00:06:30.530 --> 00:06:33.650
+della tabella, uno strumento alla legge e tutti gli altri debbano fare la fila. Questo non è il
+
+00:06:33.650 --> 00:06:37.890
+modello. Una copia significa che un set di dati archiviato può supportare molti tipi di lavoro
+
+00:06:37.890 --> 00:06:41.570
+mentre i team che lo utilizzano mantengono gli strumenti adatti ai loro lavori. La tabella
+
+00:06:41.570 --> 00:06:45.890
+condivisa si trova sotto gli elementi Fabric in un formato aperto chiamato Delta Park. Delta Park
+
+00:06:45.890 --> 00:06:49.610
+consente a diversi motori di riconoscere la stessa tabella senza che ogni team debba esportarla,
+
+00:06:49.690 --> 00:06:54.430
+convertirla e archiviarne un'altra versione altrove. I dati rimangono al loro posto ma il modo in cui le
+
+00:06:54.430 --> 00:06:58.670
+persone ci lavorano può cambiare. Per un ingegnere SQL ciò significa che un magazzino può comunque sembrare un
+
+00:06:58.670 --> 00:07:02.910
+magazzino. Utilizzano TSQL, lavorano con schemi e tabelle, caricano dati ed eseguono le query che
+
+00:07:02.910 --> 00:07:08.490
+già conoscono. Dietro questa esperienza familiare la tabella risiede in un unico lag. Il team SQL non
+
+00:07:08.490 --> 00:07:11.670
+ha bisogno di trasformarsi in un team Spark solo per prendere parte a un modello di dati condiviso.
+
+00:07:12.130 --> 00:07:16.710
+Allo stesso tempo un ingegnere dei dati apre quegli stessi dati tramite Apache Spark. Spark fornisce a
+
+00:07:16.710 --> 00:07:19.930
+ingegneri e scienziati dei dati gli strumenti di cui hanno bisogno per trasformazioni più ampie,
+
+00:07:20.010 --> 00:07:24.210
+notebook e librerie open source. Leggono la tabella Delta, riscrivono le modifiche nello stesso
+
+00:07:24.210 --> 00:07:27.990
+formato e passano il risultato alla persona successiva senza un altro processo di esportazione in mezzo.
+
+00:07:28.670 --> 00:07:32.050
+Sembra poca cosa finché non si considera la solita tendenza. Un processo Spark crea una
+
+00:07:32.050 --> 00:07:35.930
+tabella trasformata. Qualcuno la copia in un archivio SQL, quindi un analista la importa in
+
+00:07:35.930 --> 00:07:40.190
+Power BI. Ogni passaggio crea un ritardo a un nuovo punto in cui i dati possano altenarsi dalla
+
+00:07:40.190 --> 00:07:45.950
+fonda. Con un lake cambia anche il lato Power BI. Un modello semantico utilizza Direct Lake per
+
+00:07:45.950 --> 00:07:50.150
+accedere ai dati in un lake senza creare una copia di importazione separata. Per l'utente
+
+00:07:50.150 --> 00:07:54.610
+aziendale il rapporto risulta comunque rapido e familiare. Aprono un dashboard, filtrano le vendite per
+
+00:07:54.610 --> 00:07:58.270
+regione e chiedono perché un numero è cambiato. Non hanno bisogno di sapere se la tabella è stata
+
+00:07:58.270 --> 00:08:02.370
+preparata a Spark. La vera tensione qui è che i team spesso confondono la flessibilità con la
+
+00:08:02.370 --> 00:08:06.770
+duplicazione. Presumono che ogni motore abbia bisogno della propria versione archiviata dei
+
+00:08:06.770 --> 00:08:10.390
+dati perché era spesso così che funzionavano le piattaforme in passato. Fabric separa il motore
+
+00:08:10.390 --> 00:08:14.450
+dalla tabella archiviata. Si sceglie il motore per l'attività preservando una fonte approvata.
+
+00:08:14.830 --> 00:08:18.170
+Immagina un set di dati sulle vendite che arriva da un sistema di origini. Arriva una volta in un lake.
+
+00:08:18.570 --> 00:08:22.870
+Un tecnico dei dati utilizza Spark per pulire gli di cliente, gestire i valori mancanti e preparare la
+
+00:08:22.870 --> 00:08:26.970
+tabella per l'analisi. Il team del magazzino esegue quindi query sulla stessa tabella preparata
+
+00:08:26.970 --> 00:08:30.770
+con TSQL per rispondere alle domande di italiano. Power BI la legge tramite un modello semantico
+
+00:08:30.770 --> 00:08:35.250
+utilizzando Direct Lake e la dirigenza visualizza i risultati in un report. Un set di dati, un lavoro
+
+00:08:35.250 --> 00:08:39.230
+diverso, nessuna catena di copie che passa da un team all'altro. Ciò non significa che ogni persona
+
+00:08:39.230 --> 00:08:43.890
+possa modificare la tabella quando vuole. Una copia non rimuove la proprietà, non rimuove i controlli di
+
+00:08:43.890 --> 00:08:47.890
+qualità dei dati, i passaggi di approvazione o le regole di acce. In effetti questi aspetti diventano più
+
+00:08:47.890 --> 00:08:51.710
+importanti quando più persone dipendono dalla stessa fonte. Qualcuno deve comunque definire cosa
+
+00:08:51.710 --> 00:08:55.930
+significa un record di vendita. Qualcuno deve decidere come vengono visualizzati le ordine. Qualcuno deve
+
+00:08:55.930 --> 00:08:59.170
+verificare se il caricamento è stato completato e se la tabella è adatta per la creazione di
+
+00:08:59.170 --> 00:09:03.330
+report. L'accesso deve comunque corrispondere al lavoro, quindi una persona che può visualizzare
+
+00:09:03.330 --> 00:09:07.690
+un report non ottiene automaticamente l'autorizzazione a modificare i dati alla base. Un lake riduce la
+
+00:09:07.690 --> 00:09:12.350
+duplicazione, non rimuove la responsabilità e c'è un altro limite che vale la pena tenere a meno. Una
+
+00:09:12.350 --> 00:09:15.450
+copia archiviata all'interno di fabbrica è di grande aiuto, ma la maggior parte dell'organizzazione
+
+00:09:15.450 --> 00:09:19.070
+conserva già i dati in altri sistemi cloud, in altri sistemi cloud e piattaforme aziendali. Copiare tutti
+
+00:09:19.070 --> 00:09:22.850
+quei dati in fabbrica solo per renderli visibili creerebbe lo stesso problema in un posto nuovo.
+
+00:09:22.850 --> 00:09:28.350
+Collegamenti, dati dove si trovano. Un collegamento risolve il problema dei dati che non dovrebbero
+
+00:09:28.350 --> 00:09:32.370
+essere spostati a farlo. Pensaci, i dati che appartengono alle vendite dovrebbero rimanere
+
+00:09:32.370 --> 00:09:36.450
+di proprietà delle vendite, ma anche la finanza ne ha bisogno. L'istinto dice di copiarli creando
+
+00:09:36.450 --> 00:09:40.790
+un'altra copia o un altro programma di aggiornamento. Ma ecco la finta, non hai bisogno di uno. Un
+
+00:09:40.790 --> 00:09:44.850
+collegamento, riferimento virtuale a un file, una cartella o una tabella in un'altra posizione
+
+00:09:44.850 --> 00:09:48.650
+appare proprio dove il tuo team deve lavorare mentre i dati rimangono alla loro origine.
+
+00:09:48.970 --> 00:09:51.710
+Fabrica ti fornisce solo un percorso per arrivare. Prendiamo ad esempio la finanza.
+
+00:09:51.710 --> 00:09:55.150
+Il team di vendita possiede una tabella di vendita approvata nel proprio spazio di lavoro,
+
+00:09:55.350 --> 00:09:59.590
+con tutte le regole e controlli che trasformano gli ordini grezzi in numeri accettati. La finanza
+
+00:09:59.590 --> 00:10:02.970
+ha bisogno di quella tabella per le previsioni, ma ricostruire la pipeline di vendita all'interno
+
+00:10:02.970 --> 00:10:05.830
+di uno spazio di lavoro finanziario significa un'altra copia, un'altra copia, un'altra
+
+00:10:05.830 --> 00:10:09.150
+programma di gestione. Invece la finanza crea un collegamento a quella tabella approvata.
+
+00:10:09.810 --> 00:10:13.550
+Dal loro punto di vista la tabella viene visualizzata nell'area di lavoro, pronta per essere combinata
+
+00:10:13.550 --> 00:10:17.530
+con budget e previsioni. Il reparto vendita è ancora proprietario della tabella di origine e nessuno
+
+00:10:17.530 --> 00:10:20.390
+deve creare una seconda pipeline solo per spostare i dati di vendita oltre un confine
+
+00:10:20.390 --> 00:10:23.790
+interno. Questa è una scorciatoia interna, consente ad un'area di lavoro di riutilizzare
+
+00:10:23.790 --> 00:10:26.850
+una tabella o una cartella da un'altra area di lavoro, anche quando i team si trovano
+
+00:10:26.850 --> 00:10:30.590
+in domini aziendali diversi. I dati rimangono le proprietà del team che li comprende, mentre
+
+00:10:30.590 --> 00:10:32.990
+altri team li utilizzano dove si adattano al loro lavoro.
+
+00:10:33.830 --> 00:10:37.430
+Le scorciatoie vanno anche oltre Fabric. Un team può creare riferimenti ai dati in Azure
+
+00:10:37.430 --> 00:10:42.010
+Data Lake Storage, Amazon S3 o Dataverse. Quindi se i dati dei clienti si trovano già
+
+00:10:42.010 --> 00:10:45.810
+in Dataverse o una piattaforma data esistente, archivi e file in ADLS o S3, non è automaticamente
+
+00:10:45.810 --> 00:10:49.470
+necessaria una copia in un lake prima che le persone possano utilizzarli. Potrebbe pensare
+
+00:10:49.470 --> 00:10:52.770
+che ciò significhi che un lake trascina tutti i sistemi esterni in fabbrica. L'origine
+
+00:10:52.770 --> 00:10:56.790
+rimane dove si trova. La scorciatoia rende tale origine visibile tramite un lake, il che
+
+00:10:56.790 --> 00:11:00.690
+riduce la pressione per spostare i dati semplicemente perché un altro team ne ha bisogno. Ciò cambia
+
+00:11:00.690 --> 00:11:04.530
+il discorso. Invece di chiedersi quando possiamo copiare questa tabella, la domanda diventa
+
+00:11:04.530 --> 00:11:09.670
+possiamo utilizzare in sicurezza la fonte approvata dove si trova già? Meno copie significano
+
+00:11:09.670 --> 00:11:13.610
+meno caricamenti pianificati, meno catene di aggiornamento non riuscite e meno momenti in cui due team
+
+00:11:13.610 --> 00:11:17.010
+esaminano due versioni dello stesso numero di vendita. Ma è qui che entra in gioco il colpo
+
+00:11:17.010 --> 00:11:21.110
+di scena. Una scorciatoia non è un permesso magico. Crearne non fornisce a qualcuno un
+
+00:11:21.110 --> 00:11:24.810
+accesso generale a tutto ciò che c'è dietro. Le regole di accesso sono comunque importanti,
+
+00:11:24.870 --> 00:11:28.390
+le persone vedono o usano i dati solo dove le loro autorizzazioni lo consentono. Tale
+
+00:11:28.390 --> 00:11:31.950
+limite è importante perché l'accesso condiviso dovrebbe espandere l'uso di dati attendibili,
+
+00:11:32.070 --> 00:11:36.330
+non aprire silenziosamente dati sensibili all'intera organizzazione. La scorciatoia dipende
+
+00:11:36.330 --> 00:11:40.350
+anche dalla fonte. Se i dati di origine arrivano in ritardo, cambiano struttura senza preavviso
+
+00:11:40.350 --> 00:11:43.710
+o contengono record di scarsa qualità, la scorciatoia non risolverà nulla di tutto ciò.
+
+00:11:43.950 --> 00:11:47.890
+Rimuove gli spostamenti non necessari, ma non può sostituire un proprietario che definisce la tabella
+
+00:11:47.890 --> 00:11:51.490
+né monitora l'aggiornamento e comunica ai consumatori di cosa possono fidarsi. Quindi usa
+
+00:11:51.490 --> 00:11:55.190
+le scorciatoie per evitare di creare copie per impostazioni predefinite. Quindi conferma chi è
+
+00:11:55.190 --> 00:11:59.190
+il proprietario della fonte, chi può accedervi, cosa succede quando cambia e come i consumatori sanno
+
+00:11:59.190 --> 00:12:03.970
+se i dati sono aggiornati. Una scorciatoia fornisce un percorso più chiaro verso i dati, ma non elimina
+
+00:12:03.970 --> 00:12:08.150
+la necessità di gestirlo. L'accesso condiviso è utile solo quando le persone riescono a trovare i dati
+
+00:12:08.150 --> 00:12:10.750
+giusti, a capirne il significato e a capirne il significato e a controllare i chipotili.
+
+00:12:11.150 --> 00:12:14.990
+In che modo Fabric rende utilizzabile il data lake? Un data lake condiviso funziona solo se le persone
+
+00:12:14.990 --> 00:12:18.970
+possono effettivamente lavorarci. La cosa importante è che Fabric gestisce questa situazione offrendo
+
+00:12:18.970 --> 00:12:22.490
+a diversi team modi familiari per interagire con lo stesso livello di archiviazione anziché
+
+00:12:22.490 --> 00:12:27.130
+chiedere a tutti di diventare ingegneri dei dati. Per il lavoro di ingegneria un lake house offre
+
+00:12:27.130 --> 00:12:32.490
+due aree, file per materie prime come CSV, JSON, immagini o registri e tabelle per tabelle delta
+
+00:12:32.490 --> 00:12:37.710
+che Spark può leggere e scrivere. Un ingegnere può acquisire dati grezzi, pulirli e trasformarli
+
+00:12:37.710 --> 00:12:41.690
+in tabelle senza abbandonare l'esperienza del lake house. I team SQL hanno una visione
+
+00:12:41.690 --> 00:12:45.770
+diversa. Un data warehouse di Fabric fornisce i loro schemi, tabelle, T e SQL in modo che
+
+00:12:45.770 --> 00:12:49.570
+possano interrogare e gestire i dati nel modo che già conoscono. Data warehouse risulta
+
+00:12:49.570 --> 00:12:53.030
+familiare ma i suoi dati si trovano ancora in un lake sottostante. Non è necessario un
+
+00:12:53.030 --> 00:12:56.810
+piano di archiviazione separato solo perché un team parla a SQL e un altro lavora in Spark.
+
+00:12:58.290 --> 00:13:02.150
+Ecco la finta. Una lake house è un magazzino, non sono isole di archiviazione in competizione.
+
+00:13:02.990 --> 00:13:06.930
+Sono superfici di lavoro diverse sugli stessi dati. Scegli la superficie adatta al lavoro.
+
+00:13:06.930 --> 00:13:11.190
+Alcune persone non si fermeranno affatto a Fabric. One lake file explorer consente agli utenti
+
+00:13:11.190 --> 00:13:15.030
+autorizzati di esplorare aree di lavoro e file di dati da esplora file di Windows. Possono
+
+00:13:15.030 --> 00:13:18.230
+spostarsi tra le cartelle a cui hanno accesso e lavorare con i file in un'interfaccia familiare.
+
+00:13:19.050 --> 00:13:22.290
+Ciò riduce la barriera per gli utenti che comprendono i dati aziendali ma non vogliono
+
+00:13:22.290 --> 00:13:26.510
+iniziare con un notebook o una riga di comando. Fabric rimane inoltre aperto a strumenti esterni
+
+00:13:26.510 --> 00:13:30.930
+alla propria interfalla. One lake supporta le stesse API, ADLS, Gen2 e gli stessi percorsi
+
+00:13:30.930 --> 00:13:35.670
+BFS utilizzati dagli strumenti compatibili, tra cui Azure Databricks. Se il tuo team ha già un processo
+
+00:13:35.670 --> 00:13:39.610
+in grado di leggere e scrivere tramite tali percorsi può connettersi a un lake anziché
+
+00:13:39.610 --> 00:13:43.990
+forzare un'altra esportazione in una posizione di archiviazione separata. L'accesso non significa
+
+00:13:43.990 --> 00:13:47.110
+che tutti debbano vedere tutto. Trovare il set di dati giusto inizia con l'astrutto.
+
+00:13:47.670 --> 00:13:50.750
+L'area di lavoro raggruppa un team. I domini raggruppano il lavoro in base alle aziende.
+
+00:13:51.210 --> 00:13:53.910
+Le autorizzazioni degli elementi limitano l'accesso allo specifico prodotto o strumento
+
+00:13:53.910 --> 00:13:57.970
+di dati di cui una persona bisogna. Le visualizzazioni del catalogo dati aiutano le persone a cercare
+
+00:13:57.970 --> 00:14:01.770
+tra gli elementi disponibili e a comprendere cosa stanno osservando prima di creare qualcosa
+
+00:14:01.770 --> 00:14:07.500
+di nuovo. Se un analista ha bisogno solo di una tabella approvata concedi l'accesso a quella
+
+00:14:07.500 --> 00:14:12.860
+tabella o elemento anziché cedere un accesso ampio all'area di lavoro. Un ruolo ampio può sembrare
+
+00:14:12.860 --> 00:14:16.800
+più rapido al momento ma spesso crea lavoro di pulizia in seguito e rende più difficile vedere
+
+00:14:16.800 --> 00:14:21.760
+chi può accedere ai dati sensibili. Un'ulteriore separazione è utile. Un lake contiene i dati.
+
+00:14:22.340 --> 00:14:26.200
+Le capacità del Fabric forniscono il calcolo che esegue i carichi di lavoro su DS. Una capacità
+
+00:14:26.200 --> 00:14:31.140
+alimenta i lavori di Spark, l'attività di SQL, i report e altre elaborazioni. Archiviazione ed elaborazione
+
+00:14:31.140 --> 00:14:35.000
+si connettono ma non sono la stessa decisione. Puoi gestire la potenza del carico di lavoro senza
+
+00:14:35.000 --> 00:14:38.800
+trattare ogni archivio dati come un progetto di infrastruttura separato. La tecnologia può
+
+00:14:38.800 --> 00:14:42.920
+eliminare molte copie non necessarie. Le persone devono comunque cambiare l'abitudine che ha
+
+00:14:42.920 --> 00:14:47.600
+creato quelle copie in primo luogo. Ma è qui che risiede la vera opportunità. Quando smetti di
+
+00:14:47.600 --> 00:14:51.480
+trattare ogni esigenza di dati come un nuovo progetto di copia, liberi il tuo team di concentrarsi
+
+00:14:51.480 --> 00:14:56.780
+sul significato effettivo dei dati. Mettere in pratica una copia? La vera tensione qui non riguarda
+
+00:14:56.780 --> 00:15:01.260
+la migrazione di tutto in una volta. Si tratta di un set di dati ad alto utilizzo in cui le pipeline
+
+00:15:01.260 --> 00:15:05.280
+duplicate stanno già causando ritardi, aggiornamenti non riusciti e discussioni su quali sia il report
+
+00:15:05.280 --> 00:15:10.040
+corretto. I dati di vendita, clienti, inventari o finanza spesso espongono rapidamente il problema
+
+00:15:10.040 --> 00:15:14.940
+perché più team litigano per stabilire quale versione sia quella corrente. Potresti pensare che
+
+00:15:14.940 --> 00:15:19.220
+la soluzione sia un massiccio piano di migrazione, ma questa è una bufala. La prima mossa effettiva è molto
+
+00:15:19.220 --> 00:15:23.440
+più semplice. Scegli un singolo set di dati e inizia da lì, ma prima di creare una scorciatoia hai bisogno di un
+
+00:15:23.440 --> 00:15:27.320
+proprietario. Tale proprietario deve pubblicare la fonte approvata, definire cosa significa e
+
+00:15:27.320 --> 00:15:31.140
+comunicare ai consumatori quando possono fidarsi. Senza questa decisione una tabella condivisa
+
+00:15:31.140 --> 00:15:35.080
+diventa solo una fonte di confusione meglio connessa. Ora è qui che diventa interessante.
+
+00:15:35.660 --> 00:15:39.080
+Ogni team può mantenere lo strumento più adatto al proprio lavoro mentre le tabelle condivise si
+
+00:15:39.080 --> 00:15:42.260
+spostano verso delta perché è in un unico livello. L'obiettivo non è standardizzare il flusso di
+
+00:15:42.260 --> 00:15:46.000
+lavoro di tu. L'obiettivo è smettere di creare versioni archiviate separate solo perché un team
+
+00:15:46.000 --> 00:15:50.760
+diverso ha bisogno di interfaccia diversa. Quindi prima che venga visualizzata una nuova pipeline chiedi se una
+
+00:15:50.760 --> 00:15:54.400
+scorciatoia può connettere il team alla fonte approvata. Controlla le regole di accesso chi
+
+00:15:54.400 --> 00:15:57.820
+possiede la fonte e come viene monitorata la freschezza. Se queste risposte non sono chiare
+
+00:15:57.820 --> 00:16:02.560
+non nascondere il problema dietro un'altra copia. Tieni traccia dei risultati pratici, conta le pipeline
+
+00:16:02.560 --> 00:16:06.500
+duplicate che scompaiono, le copie archiviate che non necessitano più di aggiornamenti e quanto tempo
+
+00:16:06.500 --> 00:16:11.080
+impiega un team per raggiungere i dati approvati. Ascolta se ci sono meno rinoni trascorse a difendere
+
+00:16:11.080 --> 00:16:16.140
+numeri concorrenti. Copiare i dati può sembrare sicuro perché ogni team controlla la propria versione ma una
+
+00:16:16.140 --> 00:16:20.120
+nuova versione diventa un'altra cosa che qualcuno deve aggiornare, proteggere, spiegare e infine
+
+00:16:20.120 --> 00:16:27.080
+correggere. Conclusione smetti di creare copia. Ecco a cosa si riduce tutto. One Lake cambia la
+
+00:16:27.080 --> 00:16:31.200
+domanda da dove questo team dovrebbe copiare i dati a chi possiede la fonte attendibile che ogni team
+
+00:16:31.200 --> 00:16:37.360
+può utilizzare. Ma ecco il punto. Questo cambiamento è la chiave per interrompere il ciclo del debito
+
+00:16:37.360 --> 00:16:42.400
+tecnico ed è esattamente per questo che dovresti abbonarti a M365FM per modi pratici per utilizzare
+
+00:16:42.400 --> 00:16:46.260
+Fabric Power Platform, l'intelligenza artificiale senza creare ulteriore debito tecnico nel lavoro da cui
+
+00:16:46.260 --> 00:16:47.000
+dipendono i tuoi team.

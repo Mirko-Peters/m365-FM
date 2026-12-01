@@ -1,0 +1,853 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:06.420
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.640 --> 00:00:08.760
+Waarom één AI-agent tegen een muur loopt.
+
+00:00:08.960 --> 00:00:12.140
+Multi-agent klinkt als een zwerm robots die taken aan elkaar doorschuiven.
+
+00:00:12.320 --> 00:00:16.780
+In Copilot Studio is het meer alsof één agent de rol van manager op zich neemt en taken toewijst aan een paar specialisten.
+
+00:00:16.960 --> 00:00:21.040
+Je hoeft geen ontwikkelaar te zijn, want Copilot Studio bouwt het op basis van eenvoudige beschrijvingen,
+
+00:00:21.180 --> 00:00:24.520
+maar het toevoegen van meer agents kan de boel trager, duurder en minder nauwkeurig maken.
+
+00:00:24.700 --> 00:00:26.860
+Aan het einde weet je wanneer één agent voldoende is.
+
+00:00:27.100 --> 00:00:29.440
+Laten we beginnen met het beeld dat bijna iedereen voor ogen heeft.
+
+00:00:29.440 --> 00:00:34.640
+Eén briljante assistent die je ouder beleid kent, IT-tickets beantwoordt, prijzen controleert en vergaderingen inplant,
+
+00:00:34.800 --> 00:00:36.040
+allemaal vanuit dezelfde chatbox.
+
+00:00:36.280 --> 00:00:38.440
+Dat is de droom, en daar beginnen de problemen ook.
+
+00:00:38.620 --> 00:00:40.920
+Dit is wat er daadwerkelijk gebeurt als je het op die manier bouwt.
+
+00:00:41.020 --> 00:00:45.320
+Je blijft taken op één agent stapelen, en elke taak komt binnen met bijbehorende tools en instructies.
+
+00:00:45.500 --> 00:00:50.540
+De agent moet nu de juiste actie kiezen uit een groeiende stapel, en die keuze wordt minder betrouwbaar naarmate de stapel groeit.
+
+00:00:50.780 --> 00:00:52.280
+Microsoft geeft daar een getal aan.
+
+00:00:52.440 --> 00:00:55.300
+Hun eigen richtlijnen wijzen op het punt waar de routering begint te haperen.
+
+00:00:55.300 --> 00:01:01.740
+Zodra een enkele agent moet kiezen tussen meer dan 30 tot 40 acties, inclusief tools, onderwerpen en andere agents, worden de antwoorden minder betrouwbaar.
+
+00:01:01.880 --> 00:01:06.240
+Voorbij die grens maakt de agent vaker een verkeerde keuze, en een verkeerde keuze is moeilijk te ontdekken totdat iemand klaagt.
+
+00:01:06.380 --> 00:01:11.300
+Er is één fout die in bijna elke mislukte uithol terugkomt, en daar kom ik op terug als je hebt gezien hoe de onderdelen in elkaar passen.
+
+00:01:11.440 --> 00:01:13.980
+Onthoud dat goed, want dat is het onderdeel dat niemand demonstreert.
+
+00:01:14.140 --> 00:01:19.140
+De echte oplossing is dus een kleiner team met een duidelijke manager, en dat idee loopt als een rode draad door alles wat hier verder gebeurt.
+
+00:01:19.140 --> 00:01:23.680
+Eén agent blijft aan de hoofdingang, terwijl een paar andere specifieke taken afhandelen en rapporteren.
+
+00:01:23.860 --> 00:01:27.880
+Dat is wat mensen bedoelen met multi-agent, en het is veel rustiger dan de naam doet vermoeden.
+
+00:01:28.120 --> 00:01:29.900
+Dit is nu belangrijker dan een jaar geleden.
+
+00:01:30.140 --> 00:01:35.020
+Multi-agent-orchestratie werd in mei 2025 geïntroduceerd in Copilot Studio tijdens Microsoft Build,
+
+00:01:35.180 --> 00:01:38.340
+en Microsoft heeft de multi-agent-functionaliteit sindsdien algemeen beschikbaar gemaakt.
+
+00:01:38.520 --> 00:01:40.180
+Het is geen demonstratietruc meer.
+
+00:01:40.360 --> 00:01:45.360
+Het is iets waar je team om gevraagd wordt, en de juiste eerste beslissing voorkomt een pijnlijke heropbouw later.
+
+00:01:45.360 --> 00:01:49.380
+Het helpt ook om te benoemen waarom één grote agent in de eerste plaats zo aantrekkelijk is.
+
+00:01:49.560 --> 00:01:52.320
+Het is één ding om te bouwen, te testen en aan je baas uit te leggen.
+
+00:01:52.440 --> 00:01:55.320
+Dus het opsplitsen lijkt extra werk zonder zichtbaar voordeel.
+
+00:01:55.520 --> 00:01:57.860
+Dat instinct klopt vaker dan de hype doet vermoeden.
+
+00:01:58.100 --> 00:01:59.920
+Wat Copilot Studio eigenlijk is
+
+00:01:59.920 --> 00:02:04.280
+Copilot is Microsoft's low-code studio voor het bouwen van AI-agents en workflows.
+
+00:02:04.560 --> 00:02:08.020
+Low-code betekent dat je je tijd besteedt aan het beschrijven van de taak die je wilt laten uitvoeren,
+
+00:02:08.200 --> 00:02:10.460
+in plaats van programmeercode te schrijven om het te realiseren.
+
+00:02:10.660 --> 00:02:13.520
+Je koppelt het aan je data en je publiceert het waar mensen al werken.
+
+00:02:13.520 --> 00:02:16.900
+Een agent is het onderdeel dat met een persoon communiceert en dingen voor elkaar krijgt.
+
+00:02:17.080 --> 00:02:20.140
+Drie dingen zorgen ervoor dat het werkt, instructies die het vertellen hoe het zich moet gedragen,
+
+00:02:20.400 --> 00:02:22.120
+kennisbronnen die het feiten geven om op te baseren,
+
+00:02:22.320 --> 00:02:24.720
+en tools die het in staat stellen actie te ondernemen in andere systemen.
+
+00:02:24.820 --> 00:02:27.020
+Een interne hour helper is het klassieke voorbeeld,
+
+00:02:27.220 --> 00:02:28.740
+omdat deze beleidsvragen beantwoordt,
+
+00:02:28.800 --> 00:02:30.640
+een verlofsaldo opzoekt en een aanvraag indient,
+
+00:02:30.840 --> 00:02:32.040
+allemaal binnen één chatvenster.
+
+00:02:32.200 --> 00:02:34.180
+Je kunt workflows op dezelfde plek bouwen.
+
+00:02:34.360 --> 00:02:37.180
+Een workflow is een automatisering die je stap voor stap samenstelt,
+
+00:02:37.420 --> 00:02:39.280
+waarbij elke stap kan redeneren en handelen.
+
+00:02:39.520 --> 00:02:41.360
+Veel bedrijfsprocessen zijn saai en herhaalbaar,
+
+00:02:41.360 --> 00:02:43.980
+dus een stap kan gegevens ophalen, een controle uitvoeren
+
+00:02:43.980 --> 00:02:46.560
+of een beslissing aan een collega overlaten en vervolgens verder gaan.
+
+00:02:46.700 --> 00:02:49.640
+Dat is later belangrijk, omdat een workflow een agent kan aanroepen
+
+00:02:49.640 --> 00:02:51.340
+en een agent een workflow kan aanroepen.
+
+00:02:51.500 --> 00:02:54.040
+De kanalen zijn het onderdeel dat de meeste mensen onderschatten.
+
+00:02:54.200 --> 00:02:56.260
+Dezelfde agent kan verschijnen in Microsoft Teams,
+
+00:02:56.420 --> 00:02:59.020
+binnen Microsoft Copilot, op een website of in een mobiele app.
+
+00:02:59.100 --> 00:03:00.580
+Het kan ook in meerdere talen werken,
+
+00:03:00.780 --> 00:03:03.220
+dus je bouwt het één keer en het bereikt mensen waar ze zich al bevinden.
+
+00:03:03.420 --> 00:03:05.960
+Het is belangrijk om een veelvoorkomende verwarring te verduidelijken.
+
+00:03:06.140 --> 00:03:08.200
+Copilot Studio is de plek waar je agents bouwt en beheert,
+
+00:03:08.200 --> 00:03:10.920
+en Microsoft Copilot is een van de plekken waar die agents kunnen verschijnen.
+
+00:03:10.920 --> 00:03:13.160
+Ze zijn verwant, maar het zijn niet dezelfde producten.
+
+00:03:13.260 --> 00:03:16.240
+Er is nog een laag die van belang is, en dat is de laag die mensen vaak in de war brengt.
+
+00:03:16.340 --> 00:03:19.840
+Alles wat je bouwt, draait op een engine, en Microsoft noemt die engine een harness.
+
+00:03:20.100 --> 00:03:22.700
+De configuratie bepaalt hoe diep de agent kan redeneren,
+
+00:03:22.900 --> 00:03:25.500
+hoe complex een taak kan zijn en hoe uw gebruik wordt opgebouwd.
+
+00:03:25.660 --> 00:03:28.220
+U hoeft de lijst met configuraties niet uit uw hoofd te leren.
+
+00:03:28.400 --> 00:03:31.920
+U hoeft alleen te weten dat de engine zowel de mogelijkheden als de kosten beïnvloedt,
+
+00:03:31.960 --> 00:03:33.940
+dus het is een echte beslissing in plaats van een vinkje.
+
+00:03:34.080 --> 00:03:37.140
+En er zit een valkuil in low-code waar niemand u voor waarschuwt.
+
+00:03:37.140 --> 00:03:40.420
+Omdat het low-code is, kunt u in een middag een werkende agent hebben.
+
+00:03:40.720 --> 00:03:43.860
+Datzelfde gemak betekent dat u iets kunt bouwen dat er afgewerkt uitziet,
+
+00:03:44.100 --> 00:03:47.120
+maar slecht functioneert, en dat is waar de meeste problemen ontstaan.
+
+00:03:47.560 --> 00:03:49.220
+Wat maakt een agent een multi-agent?
+
+00:03:49.400 --> 00:03:53.000
+Multi-agent-orchestratie betekent dat één agent andere agenten aanroept.
+
+00:03:53.220 --> 00:03:56.220
+Dat is de volledige definitie, en het is belangrijk om dat duidelijk te zeggen,
+
+00:03:56.400 --> 00:03:58.260
+want de naam doet het veel groter klinken dan het is.
+
+00:03:58.420 --> 00:04:01.260
+Er is geen apart product dat u koopt en geen nieuw platform om te leren.
+
+00:04:01.420 --> 00:04:04.060
+U laat gewoon één agent werk doorgeven aan andere agenten.
+
+00:04:04.060 --> 00:04:07.760
+Microsoft zelf stelt dat het opsplitsen van een probleem in gespecialiseerde agenten
+
+00:04:07.760 --> 00:04:10.800
+een applicatie modulairder, schaalbaarder en beter beheersbaar maakt.
+
+00:04:11.000 --> 00:04:13.400
+Simpel gezegd krijgt elke agent een kleinere taak,
+
+00:04:13.480 --> 00:04:17.460
+waardoor elke agent makkelijker goed te bouwen en makkelijker te repareren is als er iets misgaat.
+
+00:04:17.580 --> 00:04:20.480
+Er bestaan twee varianten, en de namen zijn het verwarrende deel.
+
+00:04:20.660 --> 00:04:23.680
+Kindagenten bevinden zich binnen één agent en zijn klein en lichtgewicht,
+
+00:04:23.920 --> 00:04:26.240
+bijna als kleine routines die de hoofdagent kan uitvoeren.
+
+00:04:26.440 --> 00:04:30.320
+Verbonden agenten zijn volwaardige agenten met hun eigen tools en kennis,
+
+00:04:30.320 --> 00:04:33.660
+en uw hoofdagent communiceert ermee via een grens.
+
+00:04:34.060 --> 00:04:36.300
+Het verschil zit hem in hoe ze context delen.
+
+00:04:36.440 --> 00:04:39.000
+Een kindagent erft de conversatie van de hoofdagent,
+
+00:04:39.220 --> 00:04:41.460
+waardoor het uitwisselen van informatie eenvoudig is.
+
+00:04:41.620 --> 00:04:45.120
+Een verbonden agent krijgt die geschiedenis alleen als de contextinstelling dat aangeeft,
+
+00:04:45.300 --> 00:04:47.400
+een instelling die u controleert in plaats van aan te nemen.
+
+00:04:47.560 --> 00:04:51.260
+Het mentale model dat dit uiteindelijk duidelijk maakt, is dat van een manager en een team.
+
+00:04:51.440 --> 00:04:54.200
+Uw hoofdagent staat bij de voordeur, begroet de persoon,
+
+00:04:54.420 --> 00:04:57.500
+achterhaalt wat die nodig heeft en stuurt het werk door naar de juiste specialist.
+
+00:04:57.500 --> 00:05:00.780
+Die specialisten voeren specifieke taken uit en leveren hun bevindingen terug,
+
+00:05:00.900 --> 00:05:02.540
+zodat niemand overal in hoeft uit te blinken.
+
+00:05:02.540 --> 00:05:04.340
+Een eenvoudig voorbeeld maakt dit concreet.
+
+00:05:04.580 --> 00:05:06.420
+Stel je de eerste week van een nieuwe medewerker voor.
+
+00:05:06.600 --> 00:05:08.420
+Een agent kan vragen over arbeidsvoorwaarden beantwoorden,
+
+00:05:08.580 --> 00:05:10.000
+een andere kan apparatuur aanvragen afhandelen
+
+00:05:10.000 --> 00:05:12.360
+en een derde kan de nieuwe medewerker wegwijs maken in de benodigde systemen.
+
+00:05:12.460 --> 00:05:14.300
+Iedereen kent zijn eigen expertisegebied door en door
+
+00:05:14.300 --> 00:05:17.380
+en de hoofdagent bepaalt welke agent de nieuwe medewerker op dat moment nodig heeft.
+
+00:05:17.620 --> 00:05:19.220
+Daarom klopt het beeld van een zwerm niet.
+
+00:05:19.400 --> 00:05:20.440
+Een zwerm heeft geen manager,
+
+00:05:20.680 --> 00:05:23.560
+terwijl een multi-agent configuratie in Copilot Studio dat wel heeft.
+
+00:05:23.680 --> 00:05:25.540
+Bijna alle problemen die mensen tegenkomen,
+
+00:05:25.680 --> 00:05:28.260
+komen voort uit een verkeerde omschrijving van de functie van die manager.
+
+00:05:28.260 --> 00:05:31.440
+Er is één keuze die bepaalt of dit je helpt of je stiekem geld kost,
+
+00:05:31.660 --> 00:05:33.400
+en dat is de keuze tussen die twee opties.
+
+00:05:33.640 --> 00:05:34.960
+Daar komen we zo op terug.
+
+00:05:35.140 --> 00:05:37.000
+Kind agents versus verbonden agents.
+
+00:05:37.220 --> 00:05:39.560
+Dit is de beslissing die een schaalbare configuratie onderscheidt
+
+00:05:39.560 --> 00:05:41.020
+van een configuratie die een puinhoop wordt,
+
+00:05:41.180 --> 00:05:42.320
+dus laten we het rustig aanpakken.
+
+00:05:42.420 --> 00:05:44.100
+Kind agents zijn de eenvoudige optie
+
+00:05:44.100 --> 00:05:46.160
+en eenvoudig is meestal het juiste beginpunt.
+
+00:05:46.340 --> 00:05:47.600
+Je bouwt ze binnen de hoofdagent,
+
+00:05:47.840 --> 00:05:48.940
+ze delen de instellingen ervan
+
+00:05:48.940 --> 00:05:51.120
+en je hoeft ze niet apart te publiceren of te implementeren.
+
+00:05:51.280 --> 00:05:54.080
+De richtlijnen van Microsoft geven duidelijk aan welke optie het beste bij je past.
+
+00:05:54.080 --> 00:05:55.900
+Gebruik een child agent voor één specifieke taak,
+
+00:05:56.040 --> 00:05:56.920
+zoals het aanmaken van een ticket,
+
+00:05:57.080 --> 00:05:58.680
+het controleren van een status of het boeken van een vlucht.
+
+00:05:58.840 --> 00:06:01.280
+Gebruik er een wanneer een klein team de volledige oplossing beheert
+
+00:06:01.280 --> 00:06:03.580
+en niemand dat onderdeel ergens anders hoeft te hergebruiken.
+
+00:06:03.740 --> 00:06:05.300
+Connected agents zijn de krachtige optie,
+
+00:06:05.460 --> 00:06:06.840
+maar daar hangt wel een prijskaartje aan.
+
+00:06:07.000 --> 00:06:08.920
+Een connected agent staat volledig op zichzelf.
+
+00:06:09.100 --> 00:06:11.140
+Het beschikt over eigen orchestratie, tools en kennis,
+
+00:06:11.400 --> 00:06:13.860
+en de hoofdagent delegeert een deel van een verzoek aan de child agent.
+
+00:06:14.100 --> 00:06:15.840
+Microsoft geeft als voorbeeld een IT-agent
+
+00:06:15.840 --> 00:06:18.180
+die een sales-agent belt om prijsinformatie op te vragen.
+
+00:06:18.340 --> 00:06:19.980
+Je kiest hiervoor in drie situaties.
+
+00:06:19.980 --> 00:06:22.500
+Misschien beheren verschillende teams verschillende onderdelen.
+
+00:06:22.660 --> 00:06:25.700
+Misschien heeft een agent zijn eigen instellingen of release-cyclus nodig,
+
+00:06:25.920 --> 00:06:29.000
+of misschien wil je één functionaliteit hergebruiken voor meerdere frontends.
+
+00:06:29.200 --> 00:06:32.520
+Nog een voordeel van connected agents is dat ze onafhankelijk functioneren.
+
+00:06:32.740 --> 00:06:35.560
+Verschillende frontend agents kunnen dezelfde specialist aanroepen.
+
+00:06:35.680 --> 00:06:37.120
+Een sales-agent ontwikkeld door het ene team
+
+00:06:37.120 --> 00:06:39.140
+kan een onboarding-agent, ontwikkeld door een ander team, bedienen.
+
+00:06:39.300 --> 00:06:40.740
+En wanneer die specialist zich verder ontwikkelt,
+
+00:06:40.900 --> 00:06:42.340
+verbeteren alle frontends tegelijkertijd.
+
+00:06:42.540 --> 00:06:43.940
+Dat hergebruik is de echte winst.
+
+00:06:44.080 --> 00:06:46.360
+Er is ook een tussenweg, en de meeste oplossingen gebruiken die.
+
+00:06:46.360 --> 00:06:48.440
+Je kunt beide typen in één oplossing combineren.
+
+00:06:48.440 --> 00:06:51.240
+Splits een onderdeel op als een aparte agent, zodat mensen er direct toegang toe hebben.
+
+00:06:51.420 --> 00:06:54.400
+Geeft die agent vervolgens zijn eigen sub-agents voor de specifieke taken binnen dat onderdeel.
+
+00:06:54.580 --> 00:06:57.320
+Microsoft benadrukt dat dit ervoor zorgt dat elke laag gefocust blijft.
+
+00:06:57.480 --> 00:06:59.240
+De eerlijke afweging is echter als volgt.
+
+00:06:59.460 --> 00:07:01.900
+Microsoft meldt dat verbonden agents de latentie verhogen,
+
+00:07:02.160 --> 00:07:04.560
+omdat elke overdracht een extra orchestratiestap toevoegt.
+
+00:07:04.740 --> 00:07:07.840
+Het verzoek wordt verzonden, de specialist denkt na en het antwoord komt terug.
+
+00:07:08.020 --> 00:07:09.480
+Elk van deze stappen kost tijd.
+
+00:07:09.780 --> 00:07:13.820
+Microsoft bevestigt ook dat verbonden agents het test, beheer en governance oppervlak vergroten,
+
+00:07:13.820 --> 00:07:17.100
+wat in feite betekent dat er meer bewegende onderdelen zijn om in de gaten te houden.
+
+00:07:17.100 --> 00:07:19.720
+De regel die beginners dus het meeste ellende bespaart, is
+
+00:07:19.720 --> 00:07:23.160
+begin met één agent en splits alleen op wanneer je de grens duidelijk kunt aangeven.
+
+00:07:23.340 --> 00:07:26.320
+Als je niet in één zin kunt uitleggen waarom een onderdeel een eigen agent verdient,
+
+00:07:26.520 --> 00:07:27.700
+verdient het dat waarschijnlijk ook niet.
+
+00:07:28.040 --> 00:07:30.040
+Microsoft's eigen richtlijnen zijn hierover heel duidelijk
+
+00:07:30.040 --> 00:07:32.840
+en waarschuwen ontwikkelaars om niet voor elke sub-taak een aparte agent te maken.
+
+00:07:33.040 --> 00:07:35.580
+De redenen om op te splitsen zijn minder specifiek dan ze lijken.
+
+00:07:35.740 --> 00:07:37.640
+Een sub-taak verdient in drie gevallen een eigen agent,
+
+00:07:37.780 --> 00:07:40.240
+als deze complex genoeg is om eigen tools of kennis te vereisen.
+
+00:07:40.240 --> 00:07:42.760
+Het heeft andere toegangsregels nodig dan de hoofdagent,
+
+00:07:42.880 --> 00:07:44.980
+anders zullen meerdere andere agenten het hergebruiken.
+
+00:07:44.980 --> 00:07:48.820
+Buiten die gevallen kan een sub-agent de taak met veel minder over het uitvoeren.
+
+00:07:49.140 --> 00:07:50.840
+Hoe verloopt een verzoek door het systeem?
+
+00:07:51.000 --> 00:07:55.160
+De twee vormen kennen is niet hetzelfde als weten wat er gebeurt wanneer iemand een vraag typt.
+
+00:07:55.380 --> 00:07:57.820
+Laten we daarom een verzoek van begin tot eind volgen.
+
+00:07:58.340 --> 00:08:01.260
+Iemand stelt een vraag in gewone taal, bijvoorbeeld in Teams.
+
+00:08:01.480 --> 00:08:05.100
+De hoofdagent leest het verzoek en bepaalt welke specialist erbij betrokken is.
+
+00:08:05.340 --> 00:08:09.440
+Deze geeft de specialist een taak, wacht op het antwoord en combineert de resultaten tot één antwoord.
+
+00:08:09.620 --> 00:08:12.080
+Vervolgens stuurt de hoofdagent dat ene antwoord naar de persoon.
+
+00:08:12.080 --> 00:08:15.560
+Microsoft is specifiek over dit patroon en de reden daarvoor is het waard om te begrijpen.
+
+00:08:15.720 --> 00:08:18.400
+De richtlijnen geven de hoofdagent de opdracht om de specialisten aan te roepen,
+
+00:08:18.500 --> 00:08:21.200
+op hen te wachten, de bevindingen te combineren en precies één antwoord te versturen.
+
+00:08:21.340 --> 00:08:23.500
+De formulering van het bedrijf zelf is hier memorabel.
+
+00:08:23.740 --> 00:08:25.880
+Sub-agents zijn onderzoekers, geen antwoordgevers.
+
+00:08:26.040 --> 00:08:28.980
+Er is nog een tweede voordeel aan deze regel en dat is een subtiel voordeel.
+
+00:08:29.180 --> 00:08:32.080
+Wanneer alleen de manager spreekt, gaat elk antwoord via één stem.
+
+00:08:32.240 --> 00:08:36.160
+De toon blijft consistent en de gebruiker hoeft nooit uit te zoeken welke agent wat heeft gezegd.
+
+00:08:36.160 --> 00:08:38.720
+Het maakt het ook makkelijker om de uitwisseling later te controleren,
+
+00:08:38.720 --> 00:08:41.280
+omdat er één vastlegging is van wat de persoon daadwerkelijk heeft gezien.
+
+00:08:41.480 --> 00:08:44.520
+Sla die instructie over en je krijgt een specifieke, vervelende foutmelding.
+
+00:08:44.700 --> 00:08:46.920
+De specialisten beginnen rechtstreeks op de persoon te reageren,
+
+00:08:47.060 --> 00:08:50.240
+waardoor de gebruiker twee of drie gedeeltelijke antwoorden ziet in plaats van één duidelijk antwoord.
+
+00:08:50.400 --> 00:08:54.180
+De oplossing is om elke sub-agent in zijn eigen instructies te laten weten dat het een sub-agent is.
+
+00:08:54.380 --> 00:08:57.440
+Vraag hem om bevindingen te rapporteren in plaats van met de gebruiker te praten.
+
+00:08:58.000 --> 00:08:59.900
+Beschrijvingen wegen zwaarder dan beginners denken.
+
+00:08:59.900 --> 00:09:03.640
+De hoofdagent kiest een specialist door de naam en beschrijving te lezen.
+
+00:09:03.880 --> 00:09:06.900
+Vage of identieke beschrijvingen leiden dus tot verkeerde routering.
+
+00:09:06.900 --> 00:09:10.580
+Als twee specialisten allebei zeggen dat ze helpen met vragen, moet de manager gokken.
+
+00:09:10.760 --> 00:09:13.880
+Schrijf elke beschrijving zodat het exacte gebied wordt genoemd dat de specialist bestrijkt,
+
+00:09:14.000 --> 00:09:15.720
+want één detail kan mensen op het verkeerde been zetten.
+
+00:09:15.880 --> 00:09:19.620
+De onderliggende agent heeft het hele gesprek al, dus die hoeft de gebruiker nooit iets te herhalen.
+
+00:09:19.760 --> 00:09:23.500
+De verbonden agent ziet die geschiedenis alleen als je de contextinstelling hebt ingeschakeld.
+
+00:09:23.680 --> 00:09:28.320
+Laat je die per ongeluk uitgeschakeld, dan vraagt je specialist de gebruiker om iets te herhalen wat hij net heeft gezegd.
+
+00:09:28.520 --> 00:09:29.920
+Zie je wat dit hele plaatje is?
+
+00:09:30.100 --> 00:09:32.400
+Het is een routeringsprobleem vermond als AI.
+
+00:09:32.400 --> 00:09:38.100
+De intelligentie is echt, maar het gedrag dat je het vaakst zult debuggen, komt neer op duidelijke instructies en heldere beschrijvingen.
+
+00:09:38.260 --> 00:09:43.820
+Zorg dat die kloppen en het systeem voelt rustig en voorspelbaar aan, terwijl vage beschrijvingen het laten lijken alsof het een team zonder manager is.
+
+00:09:43.980 --> 00:09:46.720
+Waar dit past binnen Microsoft 365 en Azure?
+
+00:09:46.940 --> 00:09:51.040
+Nu de twee vragen die bepalen of dit allemaal relevant voor je is, waar het zich bevindt en wat het kost.
+
+00:09:51.260 --> 00:09:55.820
+Copilot Studio is een eigen webstudio, maar wat je bouwt, verschijnt binnen Microsoft 365.
+
+00:09:55.820 --> 00:10:03.600
+Agents kunnen verschijnen in Teams, in Microsoft Copilot en in SharePoint en ze kunnen ook worden gepubliceerd naar externe kanalen zoals websites, apps en sociale platforms.
+
+00:10:03.840 --> 00:10:07.120
+De studio is dus apart, maar de agents bevinden zich waar je medewerkers zich al bevinden.
+
+00:10:07.320 --> 00:10:09.680
+Je hebt twee betaalopties en het verschil is belangrijk.
+
+00:10:09.680 --> 00:10:19.480
+Een Microsoft 365 Copilot licentie kost 30 dollar per gebruiker per maand en omvat Copilot Chat plus de standaard engine in Copilot Studio voor het bouwen van interne agents.
+
+00:10:19.480 --> 00:10:27.420
+Als je agents wilt publiceren naar externe kanalen of als je mensen zonder die licentie ze wilt laten gebruiken, moet je overstappen op de standalone Copilot Studio licentie.
+
+00:10:27.620 --> 00:10:29.400
+Onder de licentie wordt het gebruik gemeten.
+
+00:10:29.680 --> 00:10:35.000
+Microsoft verkoopt capaciteitspakketten van 25.000 Copilot credits voor 200 dollar per pakket per maand.
+
+00:10:35.000 --> 00:10:39.140
+Er is ook een optie voor betaling per gebruik, waarbij de facturering via een Azure abonnement verloopt.
+
+00:10:39.280 --> 00:10:43.880
+U hebt dat Azure abonnement nodig om agents te gebruiken en Microsoft bevestigt dat de functionaliteit in beide gevallen hetzelfde is.
+
+00:10:44.060 --> 00:10:45.420
+Alleen de betaalmethode verschilt.
+
+00:10:45.420 --> 00:10:50.180
+Multi-agent configuraties kunnen duurder uitvallen dan men begroot en dat komt door de manier waarop credits worden berekend.
+
+00:10:50.380 --> 00:10:52.620
+Credits worden per actie geteld, niet per gesprek.
+
+00:10:52.800 --> 00:10:57.220
+Een klassiek antwoord kost 1 credit, een generatief antwoord 2 en een agent actie 5.
+
+00:10:57.220 --> 00:11:02.620
+Het koppelen van tenant grafieken, waarmee de gegevens van uw organisatie worden gebruikt voor betere antwoorden, kost 10 credits.
+
+00:11:02.800 --> 00:11:07.580
+Elke extra overdracht tussen agents voegt dus redeneringen en acties toe en die verschijnen allemaal op de factuur.
+
+00:11:07.740 --> 00:11:09.820
+Er is hier een handige truc voor intern gebruik.
+
+00:11:09.820 --> 00:11:17.800
+Wanneer iemand met een Microsoft 365 Copilot licentie een agent binnen Microsoft 365 gebruikt, is een groot deel van dat dagelijkse gebruik inbegrepen zonder extra kosten.
+
+00:11:18.000 --> 00:11:19.760
+De fair use limieten blijven van kracht.
+
+00:11:19.960 --> 00:11:25.960
+Interne helpers kosten vaak veel minder dan de prijs op het prijskaartje doet vermoeden en de kosten lopen pas echt op bij klantgerichte agents.
+
+00:11:26.200 --> 00:11:29.000
+Twee andere zaken zijn belangrijk om te weten voordat u een beslissing neemt.
+
+00:11:29.000 --> 00:11:32.480
+Ongebruikte credits worden niet overgedragen naar de volgende maand, dus u kunt ze niet sparen.
+
+00:11:32.700 --> 00:11:39.540
+Microsoft hanteert een capaciteitslimiet van 125%, waarna aangepaste agents worden uitgeschakeld en gebruikers een bericht zien dat de agent niet beschikbaar is.
+
+00:11:39.700 --> 00:11:46.340
+Er is een gebruiksestimeter om dit te voorspellen en u kunt een maandelijkse limiet per agent instellen, zodat u verrassingen kunt voorkomen als u er rekening mee houdt.
+
+00:11:46.420 --> 00:11:48.280
+Azure speelt nog een rol, naast de kosten.
+
+00:11:48.580 --> 00:11:54.220
+Wanneer u antwoorden en gegevens wilt raadplegen die zich buiten Microsoft 365 bevinden, maakt u vaak gebruik van services in Azure.
+
+00:11:54.440 --> 00:11:56.900
+Daarom worden deze twee werelden meestal samen genoemd.
+
+00:11:56.900 --> 00:11:59.760
+Voor een beginner is de praktische conclusie echter eenvoudiger.
+
+00:12:00.020 --> 00:12:06.560
+Microsoft 365 is de plek waar de agent mensen ontmoet en Azure is de plek waar het gebruik wordt betaald en de externe verbindingen tot stand worden gebracht.
+
+00:12:06.740 --> 00:12:09.240
+De veelgemaakte fouten bij multi-agent configuraties.
+
+00:12:09.420 --> 00:12:11.820
+Je hebt de mechanica, het platform en de kosten gezien.
+
+00:12:12.040 --> 00:12:15.960
+Laten we nu de fouten benoemen, want dit zijn de fouten die een vlekkeloze demo in een stille mislukking veranderen.
+
+00:12:16.080 --> 00:12:17.760
+De eerste fout is te vroeg splitsen.
+
+00:12:17.920 --> 00:12:22.560
+Een demo met twee agents ziet er perfect uit, dus teams voegen meer agents toe en de configuratie begint te wankelen.
+
+00:12:22.560 --> 00:12:27.500
+Microsoft zelf adviseert om te beginnen met één agent en pas te splitsen als je een duidelijke grens kunt aangeven.
+
+00:12:27.680 --> 00:12:31.000
+Als je die grens niet duidelijk aangeeft, voeg je onnodig extra overhead toe.
+
+00:12:31.140 --> 00:12:33.840
+De tweede fout is twee specialisten dezelfde kennis geven.
+
+00:12:34.060 --> 00:12:37.940
+Als twee subagents dezelfde documentbibliotheek doorzoeken, vindt de ene het antwoord als eerste.
+
+00:12:38.180 --> 00:12:41.000
+De tweede dupliceert het antwoord of slaat de zoekopdracht helemaal over.
+
+00:12:41.180 --> 00:12:43.820
+In beide gevallen betaal je voor een specialist die niets toevoegt.
+
+00:12:44.060 --> 00:12:47.800
+Geef elke subagent een aparte bron en als je maar één bron hebt, splits dan helemaal niet.
+
+00:12:47.800 --> 00:12:50.600
+De derde fout is subagents niet bewust maken van hun rol.
+
+00:12:50.760 --> 00:12:56.220
+Als je een subagent niet vertelt dat het een subagent is, gedraagt deze zich als een zelfstandige agent en beantwoordt de gebruiker direct.
+
+00:12:56.400 --> 00:12:58.720
+De gebruiker krijgt dan twee antwoorden op één vraag.
+
+00:12:58.980 --> 00:13:03.120
+Volgens de richtlijnen van Microsoft moet de rol in de instructies van elke subagent duidelijk worden omschreven.
+
+00:13:03.340 --> 00:13:07.800
+Gebruik duidelijke taal zoals het moet en nooit, want vage formuleringen werken niet als instructies elkaar tegenspreken.
+
+00:13:08.540 --> 00:13:10.840
+De vierde fout is het gebruik van vage beschrijvingen.
+
+00:13:10.960 --> 00:13:15.820
+De hoofdagent routeert op basis van de beschrijving, dus twee agenten die worden omschreven als behulpzaam bij vragen, zullen verkeerd worden doorgestuurd.
+
+00:13:15.820 --> 00:13:21.740
+Benoem het exacte gebied in elke beschrijving, zoals zoeken in oude beleidsdocumenten of zoeken in de IT-kennisbank.
+
+00:13:21.860 --> 00:13:24.360
+De vijfde fout is het testen van alleen de makkelijkste route.
+
+00:13:24.740 --> 00:13:30.920
+Microsoft raadt aan om vragen te stellen die helemaal niet overeen komen met een specialist, om te zien of het systeem netjes faalt of een antwoord verzint.
+
+00:13:31.100 --> 00:13:35.300
+Het testen van alleen de vragen waarvan je weet dat ze werken, leert je niets over de dag waarop het er echt toe doet.
+
+00:13:35.500 --> 00:13:40.840
+Dan is er nog het eerlijke deel, en ik noem het de mening, omdat het afkomstig is van een consultancybureau dat dit soort systemen voor klanten bouwt.
+
+00:13:40.840 --> 00:13:45.380
+Hun beoordeling stelt dat multi-agentorchestratie werkt in een gecontroleerde demo met twee agenten.
+
+00:13:45.500 --> 00:13:50.380
+In een echte implementatie met vijf of zes agenten verspreid over verschillende bedrijfsdomijnen, zeggen ze dat het misgaat.
+
+00:13:50.500 --> 00:13:55.980
+Hun specifieke klachten zijn haperende overdrachten, context die niet soepel wordt overgedragen en een manageragent die de verkeerde specialist selecteert.
+
+00:13:56.120 --> 00:13:59.720
+Ze voegen eraan toe dat het oplossen van de routering betekent dat je je eigen orchestratie erbovenop moet bouwen.
+
+00:13:59.920 --> 00:14:02.340
+Denk hier goed over na voordat je het als een voldongen feit aanneemt.
+
+00:14:02.440 --> 00:14:06.760
+Het is de mening van één expert en ze verkopen een concurrerende aanpak, dus het is niet het laatste woord.
+
+00:14:06.760 --> 00:14:15.240
+Maar de eigen documentatie van Microsoft ondersteunt twee aspecten ervan, aangezien Microsoft zelf meldt dat verbonden agents latentie toevoegen en meer testbeheer en governance oppervlak creëren.
+
+00:14:15.380 --> 00:14:21.740
+Dezelfde review stelt ook dat de kosten moeilijk te voorspellen zijn voordat er daadwerkelijk verkeer binnenkomt, waarbij één schatting veel hoger uitvalt dan de initiële projectie.
+
+00:14:21.880 --> 00:14:26.240
+Er is hier een positieve kant, want dit zijn oplosbare problemen in plaats van redenen om ermee te stoppen.
+
+00:14:26.460 --> 00:14:32.440
+Duidelijke instructies, verschillende kennisbronnen, nauwkeurige beschrijvingen en eerlijke tests lossen de meeste van de bovengenoemde problemen op.
+
+00:14:32.440 --> 00:14:38.740
+Teams die de manager-agent als een roteringsprobleem beschouwen en de instructies ervan als een functiebeschrijving schrijven, behalen voorspelbare resultaten.
+
+00:14:38.900 --> 00:14:41.360
+Teams die het als een magische doos beschouwen, behalen dat niet.
+
+00:14:41.560 --> 00:14:46.760
+Dit alles vereist geen nieuwe tools of een groter budget, en het komt er grotendeels op neer dat je dingen duidelijk opschrijft voordat je gaat bouwen.
+
+00:14:46.900 --> 00:14:48.840
+Een korte samenvatting en een vraag voor jou.
+
+00:14:49.080 --> 00:14:50.240
+Laten we het dus samenvatten.
+
+00:14:50.400 --> 00:14:51.700
+Multi-agent is geen swarm.
+
+00:14:51.900 --> 00:14:55.440
+Het is één agent die de managerrol vervult, met een paar andere agenten die specifieke taken uitvoeren.
+
+00:14:55.440 --> 00:15:00.900
+Kind-agents houden die taakverdeling eenvoudig, terwijl verbonden agenten het bereik vergroten, maar ook extra latentie en kosten met zich meebrengen.
+
+00:15:01.000 --> 00:15:05.600
+De vuistregel is, begin met één agent en splits pas op zodra je de grenzen duidelijk kunt bepalen.
+
+00:15:05.840 --> 00:15:12.980
+Die ene regel bespaart je meer geld en frustratie dan welke slimme architectuur dan ook, omdat het je eerlijk houdt over het bestaansrecht van elke agent.
+
+00:15:13.200 --> 00:15:15.840
+Voordat je weggaat, wil ik je nog één vraag meegeven.
+
+00:15:16.020 --> 00:15:19.440
+Als je morgen één taak aan een agent zou moeten toewijzen, wat zou dat dan zijn?
+
+00:15:19.660 --> 00:15:25.020
+Denk aan de taak die je week in beslag neemt en die elke keer dezelfde stappen volgt, want dat is bijna altijd het juiste eerste antwoord.
+
+00:15:25.020 --> 00:15:32.620
+Als dit onderwerp je minder intimiderend lijkt, abonneer je dan op M365FM om de tools en de mindset die de toekomst van werk vormgeven onder de knie te krijgen.

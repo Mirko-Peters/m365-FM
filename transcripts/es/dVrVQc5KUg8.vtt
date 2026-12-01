@@ -1,0 +1,679 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:05.860
+Bienvenidos al podcast M365FM, donde exploramos las personas, ideas y tecnologías que dan forma al futuro de trabajo.
+
+00:00:06.800 --> 00:00:08.360
+¿Qué hace realmente la seguridad a nivel de fila?
+
+00:00:08.880 --> 00:00:12.100
+Imaginen abrir un informe de Power BI y ver números que nunca fueron destinados para ustedes.
+
+00:00:12.620 --> 00:00:15.960
+Nadie hackeó nada, porque el propio informe les entregó la porción incorrecta de datos.
+
+00:00:16.660 --> 00:00:21.680
+Uno asumiría que la solución es restringir los permisos, pero la verdadera respuesta es un ajuste fácil de pasar por alto hasta que algo sale mal.
+
+00:00:22.080 --> 00:00:26.220
+Se llama seguridad a nivel de fila, y funciona menos como una puerta cerrada y más como un par de lentes.
+
+00:00:27.700 --> 00:00:29.720
+Bienvenidos al podcast M365FM.
+
+00:00:30.000 --> 00:00:33.400
+Donde exploramos las personas y tecnologías que dan forma al futuro del trabajo.
+
+00:00:34.340 --> 00:00:39.500
+Al final de esto, sabrán cómo Power BI decide lo que cada persona ve y los lugares donde esa protección deja de funcionar.
+
+00:00:40.100 --> 00:00:42.540
+El problema aparece en el momento en que un informe debe servir a una multitud.
+
+00:00:43.600 --> 00:00:48.760
+Ventas quiere sus propios números, finanzas quiere los totales, y un gerente regional solo debería ver la región que dirige.
+
+00:00:48.980 --> 00:00:52.740
+Dar a todos la misma vista sin filtrar es como las cifras privadas terminan en la pantalla equivocada.
+
+00:00:53.060 --> 00:00:58.280
+La seguridad a nivel de fila, a menudo abreviada como RLS, es como Power BI resuelve eso dentro de un solo informe.
+
+00:00:58.280 --> 00:01:03.740
+En lugar de crear una copia separada para cada audiencia, mantienen un modelo y dejan que decida fila por fila lo que cada persona puede ver.
+
+00:01:04.320 --> 00:01:05.680
+Ayuda a imaginar esos lentes en...
+
+00:01:05.680 --> 00:01:09.800
+Todos abren el mismo informe, y los lentes deciden qué filas llegan a la página.
+
+00:01:10.480 --> 00:01:15.360
+Los gráficos, los botones y el diseño permanecen idénticos, mientras que los datos subyacentes cambian de una persona a otra.
+
+00:01:15.360 --> 00:01:17.380
+Tres partes simples en que funciona.
+
+00:01:17.780 --> 00:01:20.340
+Un rol es un nombre para un grupo de personas que deberían ver lo mismo.
+
+00:01:20.700 --> 00:01:24.380
+El filtro es la regla que define esa cosa, como mostrar solo filas donde la región sea el oeste.
+
+00:01:24.900 --> 00:01:27.300
+La membresía es la lista de personas que colocan dentro de ese rol.
+
+00:01:27.980 --> 00:01:32.180
+Así que un rol, llamado Ventas Oeste, contiene una regla y dice que la región debe ser el oeste.
+
+00:01:33.020 --> 00:01:37.360
+Cuando añaden a alguien de esa región el rol Power BI, mantiene a todas las demás regiones fuera de su vista.
+
+00:01:38.080 --> 00:01:40.560
+Aún así abren el informe exacto que todos los demás abren.
+
+00:01:40.560 --> 00:01:44.160
+Vale la pena repetir ese último punto, porque los principiantes suelen esperar lo contrario.
+
+00:01:44.720 --> 00:01:47.660
+RS no oculta columnas si no excluye a nadie del informe.
+
+00:01:48.160 --> 00:01:51.440
+Filtra filas, y todo lo demás en el informe permanece exactamente donde estaba.
+
+00:01:52.840 --> 00:01:54.340
+¿Cómo decide Power BI lo que ven?
+
+00:01:54.900 --> 00:01:58.920
+Cuando escriben una regla, en realidad están escribiendo una prueba que Power BI ejecuta contra cada fila.
+
+00:01:59.620 --> 00:02:03.560
+Para cada una, la prueba responde una pregunta simple, y la respuesta es verdadera o falsa.
+
+00:02:04.160 --> 00:02:04.940
+Si es verdadero aparece.
+
+00:02:05.440 --> 00:02:06.840
+Si es falso, la fila desaparece.
+
+00:02:07.020 --> 00:02:09.560
+Eliminada por completo en lugar de aparecer en gris o escondida tras un clic.
+
+00:02:09.560 --> 00:02:14.180
+Ese detalle importa más de lo que parece, porque una fila filtrada no está ahí esperando a ser revelada.
+
+00:02:14.680 --> 00:02:16.980
+Simplemente no es parte de los datos que Power BI le entrega a esa persona.
+
+00:02:17.280 --> 00:02:18.180
+Permítan hacerlo concreto.
+
+00:02:18.520 --> 00:02:20.160
+Imaginen una tabla de ventas con cinco filas.
+
+00:02:20.220 --> 00:02:21.940
+Dos del oeste, dos del este y una del sur.
+
+00:02:22.520 --> 00:02:26.820
+Una regla que indique que la región es oeste, convierte esas cinco filas en dos para cualquiera en ese grupo.
+
+00:02:27.620 --> 00:02:32.720
+Las filas del este y del sur nunca llegan a su pantalla, así que los totales, gráficos y desgloses suman una imagen más pequeña y segura.
+
+00:02:33.420 --> 00:02:36.240
+Se construye todo esto en Power BI de esto, antes de compartir nada con nadie.
+
+00:02:36.240 --> 00:02:41.580
+Abre el modelo, crea un rol y asígnele una regla y cuando publica esos roles viajan con el modelo.
+
+00:02:42.000 --> 00:02:44.100
+La seguridad ya está activa en el momento en que llega al servicio.
+
+00:02:45.040 --> 00:02:46.160
+Ahora aquí es donde se pone interesante.
+
+00:02:46.980 --> 00:02:51.980
+Power BI tiene dos conceptos muy distintos que usan la palabra rol y confundirlos causa problemas reales.
+
+00:02:52.440 --> 00:02:54.420
+El rol que usted construye para seguridad dentro del modelo.
+
+00:02:54.940 --> 00:02:59.100
+El rol que alguien tiene en un área de trabajo trata sobre quién puede editar y ese segundo invalida sus reglas.
+
+00:02:59.100 --> 00:03:05.620
+Cualquiera con el rol de administrador, miembro o colaborador en un área de trabajo puede ver cada fila, sin importar qué filtros haya escrito.
+
+00:03:05.820 --> 00:03:07.520
+Solo las personas con el rol de visor son filtradas.
+
+00:03:07.880 --> 00:03:11.280
+Sí que en el momento en que le da un gerente acceso de colaborador, le ha entregado la tabla completa.
+
+00:03:11.720 --> 00:03:14.060
+Ese único detalle explica muchas conversaciones confusas.
+
+00:03:14.780 --> 00:03:19.600
+Alguien crea reglas cuidadosas, comparte el informe y luego ve a un colega navegar ignorándolas.
+
+00:03:20.060 --> 00:03:21.080
+Las reglas no están rotas.
+
+00:03:21.340 --> 00:03:23.900
+El colega simplemente tiene un rol en el área de trabajo que está por encima de él.
+
+00:03:24.300 --> 00:03:25.860
+La misma lógica explica el informe en blanco.
+
+00:03:26.260 --> 00:03:32.260
+Si alguien no tiene ningún rol asignado, Power BI sigue aplicando seguridad, pero no hay regla que coincida con ellos, así que no ven nada.
+
+00:03:32.720 --> 00:03:37.460
+Una pantalla en blanco suele significar una asignación faltante o incorrecta en lugar de un informe roto.
+
+00:03:37.500 --> 00:03:38.580
+Y una peculiaridad más que vale la pena.
+
+00:03:38.880 --> 00:03:44.280
+Cuando una fila es filtrada, Power BI muestra el mismo tipo de mensaje que muestra para un campo eliminado o que nunca existió.
+
+00:03:44.940 --> 00:03:49.340
+Para la persona que lo mira, el informe parece roto y es una forma difícil de descubrir que su acceso ha cambiado.
+
+00:03:50.040 --> 00:03:53.480
+La buena noticia es que no tiene que escribir una nueva regla para cada persona que se una al equipo.
+
+00:03:54.280 --> 00:03:58.280
+Existe una forma de crear una regla que se actualiza sola y, una vez que la veas, no querrás volver atrás.
+
+00:03:59.780 --> 00:04:00.780
+Configurar sin escribir código.
+
+00:04:01.500 --> 00:04:05.140
+Si la frase reglas de seguridad te hace imaginar código, relájate porque casi todo es hacer clic clic.
+
+00:04:05.640 --> 00:04:09.040
+Power BI Desktop tiene un editor de apuntar y hacer clic para los casos comunes.
+
+00:04:09.380 --> 00:04:12.240
+Y solo recurres a una fórmula cuando quieres un comportamiento más complejo.
+
+00:04:12.660 --> 00:04:13.360
+Proceso es el siguiente.
+
+00:04:13.660 --> 00:04:16.580
+Abre tu modelo, busca administrar roles en la cinta de opciones y crea un nuevo rol.
+
+00:04:16.580 --> 00:04:20.580
+Dale un nombre que signifique algo, como ventas o este, porque dentro de una semana te alegras de haberlo hecho.
+
+00:04:20.940 --> 00:04:23.980
+Luego selecciona la tabla que quieres proteger y escribe la regla con el editor de play.
+
+00:04:24.300 --> 00:04:25.300
+Guárdale, el rol existirá.
+
+00:04:25.780 --> 00:04:28.140
+Hay algo que confunde a la gente aquí y merece una respuesta clara.
+
+00:04:28.460 --> 00:04:32.500
+No puedes agregar personas a un rol dentro de Desktop porque esa parte del trabajo pertenece al servicio.
+
+00:04:32.980 --> 00:04:36.460
+Desktop es donde se escriben las reglas y el servicio es donde se asignan las personas a ellas.
+
+00:04:36.980 --> 00:04:38.640
+Ahora bien, aparte que los principiantes suelen pasar por acá.
+
+00:04:38.640 --> 00:04:40.580
+Publica el informe en el servicio de Power BI.
+
+00:04:40.980 --> 00:04:44.320
+Los roles viajan con el modelo, así que las reglas que creaste ya están activas en la nube.
+
+00:04:44.940 --> 00:04:46.060
+Paso final ocurre en el servicio.
+
+00:04:46.820 --> 00:04:51.280
+Abre el conjunto de datos, busca la página de seguridad y agrega personas o grupos al rol que creaste.
+
+00:04:52.100 --> 00:04:57.020
+Puedes escribir la dirección de correo electrónico de una persona directamente o señalar un grupo y gestionar la memoria en un solo lugar a partir de todo.
+
+00:04:57.560 --> 00:05:00.940
+Esa última opción merece un examen más detallado porque no todos los tipos de grupos funcionan.
+
+00:05:00.940 --> 00:05:05.540
+Los grupos de distribución, los grupos habilitados para correo y los grupos de seguridad de Microsoft Entra funcionan bien.
+
+00:05:06.100 --> 00:05:09.720
+Los grupos de Microsoft 365 no funcionan, lo que sorprende a casi todos la primera vez que lo intenten.
+
+00:05:10.080 --> 00:05:11.200
+Antes de confiar en todo esto, prueba.
+
+00:05:11.800 --> 00:05:14.600
+En Desktop, usa Ver como para observar el informe a través de los ojos de un rol.
+
+00:05:15.060 --> 00:05:18.900
+En el servicio, abre el rol y usa Probar como rol para verificar lo que esa persona vería.
+
+00:05:19.480 --> 00:05:21.360
+Solo ten cuidado de no confiar demasiado en esa prueba.
+
+00:05:21.640 --> 00:05:25.900
+Probar como rol no funciona en modelos con conexión en vivo, inicio de sesión único y siempre se ejecuta como tú,
+
+00:05:25.940 --> 00:05:27.920
+por lo que no puede mostrarte completamente lo que ve otra persona.
+
+00:05:27.920 --> 00:05:32.120
+Cuando un informe es realmente importante, inicia sesión con una cuenta de prueba real.
+
+00:05:32.220 --> 00:05:34.620
+Y míralo tú mismo, hay dos tipos de reglas que puedes crear.
+
+00:05:35.300 --> 00:05:36.500
+Volviendo a ese rol que se actualiza solo.
+
+00:05:37.000 --> 00:05:40.040
+Las reglas vienen en dos versiones y la diferencia es de dónde proviene el valor.
+
+00:05:40.780 --> 00:05:45.620
+En la versión simple, codificas el valor de forma fija porque la regla dice que la región debe ser igual a oeste y nunca cambia.
+
+00:05:46.040 --> 00:05:48.860
+Crea una de esas para cada audiencia, agregar las personas adecuadas y habrás terminado.
+
+00:05:49.140 --> 00:05:52.360
+Es rápido, fácil de leer y una excelente opción cuando tienes unos pocos grupos fijos.
+
+00:05:52.760 --> 00:05:53.720
+El inconveniente y el mantenimiento.
+
+00:05:53.720 --> 00:06:00.140
+Cada región nueva, cada reorganización y cada equipo nuevo significa otro rol que crear y otra lista de personas que mantener actualizada.
+
+00:06:00.680 --> 00:06:03.020
+Haz eso para 100 vendedores y el trabajo empieza a consumirte.
+
+00:06:03.380 --> 00:06:05.700
+La segunda variante soluciona esto preguntando quién ha iniciado sesión.
+
+00:06:06.340 --> 00:06:11.740
+En lugar de fijar oeste, la regla consulta el correo de quien inició sesión en una pequeña tabla que asigna a cada persona a su región.
+
+00:06:12.340 --> 00:06:17.720
+Esa tabla es tu lista de seguridad y puede estar en una hoja de cálculo o una base de datos donde sea que guardes ese tipo de cosas.
+
+00:06:18.300 --> 00:06:18.920
+¿Para recompensa?
+
+00:06:18.920 --> 00:06:24.720
+Cuando entra un nuevo vendedor, añades una fila a esa tabla y la regla filtra sus datos correctamente en cuanto inicia sesión.
+
+00:06:25.560 --> 00:06:27.420
+Sin nuevo rol, sin nueva asignación, solo una fila.
+
+00:06:27.800 --> 00:06:31.060
+Esa es la versión que la mayoría de los equipos terminan usando porque escala sin convertirse en una terapeza.
+
+00:06:31.740 --> 00:06:34.160
+Para que funcione Power BI necesitas saber quién está mirando.
+
+00:06:34.860 --> 00:06:39.700
+Lee la identidad de quien inició sesión, que suele parecerse a una dirección de correo, y la compara con el valor en tu tabla.
+
+00:06:39.700 --> 00:06:45.600
+Si no coinciden exactamente, la persona no ve nada, un espacio perdido o una dirección vieja pueden causar un informe vacío.
+
+00:06:46.360 --> 00:06:49.720
+Hay una trampa menor escondida en esa identidad que atrapa a la gente durante las pruebas.
+
+00:06:50.560 --> 00:06:56.320
+El valor que lee Power BI puede variar ligeramente dependiendo de si lo compruebas en el escritorio o ves el informe en el servicio.
+
+00:06:57.460 --> 00:07:00.460
+Una regla que funciona perfecto en tu laptop puede fallar para los demás.
+
+00:07:00.980 --> 00:07:04.620
+Así que compara el valor exacto que obtienen tus usuarios antes de confiar en ella.
+
+00:07:05.320 --> 00:07:06.680
+No hay cosa más que saber antes de construir.
+
+00:07:07.240 --> 00:07:08.800
+Los errores se suman y eso sorprende a la gente.
+
+00:07:08.800 --> 00:07:14.100
+Si alguien pertenece a dos roles, ve las filas combinadas de ambos en lugar de solo las del más restrictivo.
+
+00:07:14.700 --> 00:07:16.020
+El ejemplo más claro viene de la nómina.
+
+00:07:16.620 --> 00:07:19.580
+Imagina un rol que no muestra filas de nómina y otro que las muestra todas.
+
+00:07:20.380 --> 00:07:25.160
+Dale a una persona ambos roles y verá todo porque las reglas se suman en lugar de pesarse una contra otra.
+
+00:07:25.860 --> 00:07:29.140
+La idea conocida es que una denegación prevalece sobre un permiso simplemente no se aplica aquí.
+
+00:07:29.660 --> 00:07:32.240
+Sí que estas reglas son poderosas y un poco peligrosas a la vez.
+
+00:07:32.240 --> 00:07:37.240
+La mejor forma de confiar en ellas es ver dónde los equipos ya las ponen a trabajar, donde realmente las usan.
+
+00:07:37.700 --> 00:07:42.520
+Estas reglas justifican su existencia a diario porque los equipos confían en ellas en situaciones que reconocerás de tu propio trabajo.
+
+00:07:42.780 --> 00:07:44.960
+Una vez que conoces el patrón, empiezas a notarlo en todas partes.
+
+00:07:45.520 --> 00:07:46.420
+Toma las ventas como ejemplo.
+
+00:07:46.960 --> 00:07:50.900
+Un gerente regional abre el panel compartido y solo ve las cifras de su territorio,
+
+00:07:51.040 --> 00:07:53.680
+mientras que el jefe de ventas abre el mismo panel y ve todo el país.
+
+00:07:54.220 --> 00:07:56.460
+Mismo informe, mismos gráficos, dos imágenes muy diferentes.
+
+00:07:56.580 --> 00:07:58.300
+Sin ninguna persona tuvo que pedir una versión especial.
+
+00:07:58.300 --> 00:07:59.880
+El sector de la salud depende de Toma.
+
+00:08:00.300 --> 00:08:05.620
+Un médico necesita los registros de sus pacientes y no debería poder navegar por el resto del hospital solo porque tiene un inicio de sesión.
+
+00:08:06.620 --> 00:08:10.280
+La seguridad a nivel de fila mantiene ese límite dentro del sistema que todos ya utilizan.
+
+00:08:10.860 --> 00:08:13.540
+Las empresas de software lo usan para atender a muchos clientes de un solo producto.
+
+00:08:14.160 --> 00:08:18.920
+Cada cliente abre la misma aplicación y el mismo panel y las reglas aseguran que solo vean sus propios datos.
+
+00:08:19.800 --> 00:08:22.120
+Nunca ven al cliente que está junto a ellos en la misma base de datos.
+
+00:08:22.120 --> 00:08:27.740
+La presión sobre esas empresas es real porque un error en la tabla de asignación puede borrar la línea entre dos clientes
+
+00:08:27.740 --> 00:08:29.680
+y ese es el tipo de error que termina con tratos.
+
+00:08:30.360 --> 00:08:33.780
+Luego está la versión de oficina cotidiana que a menudo es el primer lugar donde un principiante se encuentra con esto.
+
+00:08:34.300 --> 00:08:36.900
+El equipo de finanzas comparte un informe de costos con cada departamento.
+
+00:08:37.860 --> 00:08:42.600
+Cada jefe de departamento ve su propia línea de presupuesto y solo el jefe de finanzas ve el total de toda la empresa.
+
+00:08:43.120 --> 00:08:44.960
+Lo que esto reemplaza es la vieja costumbre de copiar.
+
+00:08:45.600 --> 00:08:50.620
+Antes de reglas como estas, mantener a las personas separadas suele significar crear un segundo informe y luego un tercero o un tercero
+
+00:08:50.620 --> 00:08:52.440
+luego una carpeta llena de versiones casi idénticas.
+
+00:08:53.020 --> 00:08:56.160
+Cada copia era una cosa más que actualizar y otro lugar donde un error podía esconderse.
+
+00:08:56.580 --> 00:09:01.780
+Un modelo filtrado elimina la mayor parte de este trabajo pesado y elimina el momento en que la copia incorrecta se entrega al grupo equivocado.
+
+00:09:02.220 --> 00:09:05.440
+La razón por la que todo esto funciona tan limpiamente se reduce a cómo se comporta el filtro.
+
+00:09:05.740 --> 00:09:10.720
+Como elimina filas en origen, un segmentador no puede revelarlas y una exploración en profundidad no puede recuperarlas.
+
+00:09:10.780 --> 00:09:16.720
+Si una fila nunca llega a alguien, desaparece de los totales de cada gráfico y de cada vista detallada construida sobre ella.
+
+00:09:17.600 --> 00:09:19.820
+Eso suena hermético y para los datos en sí lo es.
+
+00:09:19.820 --> 00:09:24.320
+El problema rara vez proviene de las reglas. Casi siempre proviene de los pasos habituales que le rodean.
+
+00:09:25.060 --> 00:09:26.420
+Los errores que atrapan a los principiantes.
+
+00:09:27.020 --> 00:09:30.700
+La mayor parte de los problemas con la seguridad a nivel de fila se remonta a una corta lista de errores.
+
+00:09:31.120 --> 00:09:33.320
+Y cada uno parece un error técnico hasta que aprendes la causa.
+
+00:09:34.580 --> 00:09:36.740
+En primer lugar es el que ya vimos y es el más común de todos.
+
+00:09:37.880 --> 00:09:42.460
+Alguien recibe un rol de espacio de trabajo como administrador, miembro o colaborador en lugar de visor y ve todo.
+
+00:09:42.920 --> 00:09:47.420
+Si un informe se filtra y sus reglas parecen perfectas, verifique ese rol de espacio de trabajo antes de tocar cualquier otra cosa.
+
+00:09:47.420 --> 00:09:49.440
+El segundo error es olvidarse de publicar de nuevo.
+
+00:09:49.940 --> 00:09:54.040
+Las reglas residen en el modelo, por lo que cualquier cambio en el escritorio permanece en tu equipo hasta que lo publicas.
+
+00:09:54.580 --> 00:09:56.780
+Mientras tanto, el servicio sigue usando la versión anterior.
+
+00:09:57.080 --> 00:09:59.480
+Pierdes una hora depurando a regla que nunca estuvo ahí.
+
+00:10:00.120 --> 00:10:01.340
+La tercera se esconde a plena vista.
+
+00:10:02.080 --> 00:10:07.980
+Tu regla compara la identidad del usuario con un valor en tu tabla y, si no coinciden, la persona ve un informe vacío.
+
+00:10:08.600 --> 00:10:11.980
+Un apodo, una dirección antigua o un espacio adicional son suficientes para romper la coincidencia.
+
+00:10:12.280 --> 00:10:17.060
+Cuando alguien reporte una pantalla vacía, compara su valor exacto de inicio de sesión con la tabla antes de reconstruir nada.
+
+00:10:17.480 --> 00:10:19.580
+El cuarto error es crear un rol para cada persona.
+
+00:10:20.460 --> 00:10:24.900
+Funciona al principio, pero el equipo crece y cada nueva contratación se convierte en un pequeño proyecto manual.
+
+00:10:25.400 --> 00:10:28.100
+Existen los grupos y las tablas de asignación para que nunca tengas que trabajar así.
+
+00:10:28.500 --> 00:10:31.480
+El quinto error es asumir que las reglas protegen más de lo que realmente hacen.
+
+00:10:31.820 --> 00:10:34.120
+Protegen las filas en el modelo y nada más allá de eso.
+
+00:10:34.120 --> 00:10:40.040
+No protegen el archivo fuente en la laptop de alguien, ni una hoja de cálculo que exportas y distribuyes por error.
+
+00:10:40.720 --> 00:10:43.380
+Existe una imagen especular del cuarto error y aparece mucho después.
+
+00:10:44.000 --> 00:10:47.800
+El equipo crea esa tabla de asignación, la llena cuidadosamente y nunca vuelve a mirarla.
+
+00:10:48.340 --> 00:10:52.620
+La gente cambia de rol o deja la empresa y las direcciones antiguas permanecen en la tabla mucho después de que se fueron.
+
+00:10:53.060 --> 00:10:56.080
+Mantén la lista actualizada o la seguridad dejará de estar alineada con la realidad.
+
+00:10:56.620 --> 00:10:57.920
+El sexto es saltarse la prueba real.
+
+00:10:58.000 --> 00:11:03.040
+Las pruebas como rol son útiles, pero se ejecutan como tú, por lo que pueden ocultar la discrepancia exacta que buscas.
+
+00:11:03.040 --> 00:11:07.480
+Un inicio de sesión rápido como usuario de prueba real detecta problemas que las herramientas integradas nunca muestran.
+
+00:11:07.780 --> 00:11:11.580
+Esas herramientas tienen su lugar y son rápidas para una primera revisión, así que sigue usando las alas.
+
+00:11:11.960 --> 00:11:17.780
+Solo no dejes que sean tu única prueba de que la seguridad funciona, porque el vacío que dejan es donde el problema real suele esconderse, suele esconderse e esconderse.
+
+00:11:18.200 --> 00:11:19.500
+Ninguno de estos errores es extraño.
+
+00:11:19.840 --> 00:11:24.840
+Son descuidos comunes que ocurren al hacer todo bien excepto el último paso, lo que la seguridad a nivel de fila hace.
+
+00:11:25.300 --> 00:11:31.200
+Ahora la parte honesta, porque saber dónde una herramienta deja de funcionar es lo que separa un despliegue tranquilo de una sorpresa desagradable.
+
+00:11:31.880 --> 00:11:34.140
+Seguridad a nivel de fila filtra filas y ese es todo su trabajo.
+
+00:11:34.660 --> 00:11:35.320
+No puede una columna.
+
+00:11:35.840 --> 00:11:40.880
+Si alguien puede ver una fila, puede ver todos los campos dentro de ella, incluyendo el salario o el margen que preferirías mantener privado.
+
+00:11:42.020 --> 00:11:46.080
+Ocultar columnas es una función distinta a llamada seguridad a nivel de objeto, así que no confundas ambas.
+
+00:11:46.660 --> 00:11:49.460
+Tampoco puede mostrar un resumen seguro mientras oculta los detalles subyacentes.
+
+00:11:49.560 --> 00:11:56.020
+Si una persona puede acceder al total, puede acceder a las filas que lo conforman, así que no puedes darle un número agradable a alguien mientras mantienes los recibos bajo llave.
+
+00:11:56.020 --> 00:11:59.340
+El filtro solo viaja a través de las relaciones activas en tu modelo.
+
+00:11:59.900 --> 00:12:05.020
+Si una tabla no está conectada a la regla, no está protegida, por lo que un modelo bien construido es tan importante como las reglas mismas.
+
+00:12:05.700 --> 00:12:08.180
+Haz el modelo correctamente y el filtro fluirá hacia donde esperas.
+
+00:12:08.600 --> 00:12:10.640
+También vale la pena saber dónde estas reglas no aplican en absoluto.
+
+00:12:10.640 --> 00:12:18.180
+Cuando Power BI se conecta en tiempo real a un modelo que reside en otro lugar, como un modelo de análisis service alojado, ese modelo externo gestiona su propia seguridad.
+
+00:12:18.680 --> 00:12:23.260
+Aquí no hay nada que configurar y la opción de seguridad ni siquiera aparecerá, lo que confunde a quienes la buscan.
+
+00:12:23.760 --> 00:12:24.800
+También hay un costo en el rendimiento.
+
+00:12:25.180 --> 00:12:28.760
+Cada consulta ahora conlleva ese filtrado adicional, por lo que un informe pesado puede ralentizarse.
+
+00:12:29.240 --> 00:12:32.580
+Puede medir la diferencia comparando los tiempos de consulta con las reglas activadas y desactivadas.
+
+00:12:32.980 --> 00:12:35.580
+Rara vez es drástico, pero es real, así que compruébalo antes de escalar.
+
+00:12:35.580 --> 00:12:37.460
+Algunas puertas permanecen abiertas, dice.
+
+00:12:37.700 --> 00:12:40.740
+Los administradores, miembros y colaboradores del área de trabajo siempre ven todo,
+
+00:12:40.920 --> 00:12:44.100
+y un informe al que se accede mediante una cuenta de servicio automatizado tampoco se filtra.
+
+00:12:44.720 --> 00:12:49.080
+Funciones como publicar en la web, elimina la seguridad por completo así que nunca las dirijas a datos protegidos.
+
+00:12:49.840 --> 00:12:51.520
+Y a veces la respuesta honesta es omitirlo.
+
+00:12:52.340 --> 00:12:56.680
+Si tu reglas son pocas y fijas, publicar un modelo separado para cada audiencia es más sencillo y a menudo más rápido,
+
+00:12:56.840 --> 00:12:59.060
+siempre y cuando aceptes tener más informes que mantener.
+
+00:12:59.520 --> 00:13:03.220
+La seguridad a nivel de fila RS justifica cuando un mismo modelo debe servir a muchos ojos.
+
+00:13:03.220 --> 00:13:07.400
+Sobre cómo encaja esto en Microsoft 365 y Fabric, da un paso atrás,
+
+00:13:07.520 --> 00:13:10.820
+y verás que esto ya no parece un truco de Power BI, sino una capa más en un sistema mayor.
+
+00:13:11.880 --> 00:13:16.120
+La seguridad a nivel de fila se sitúa junto a la seguridad a nivel de objeto que oculta columnas y tablas,
+
+00:13:16.260 --> 00:13:18.940
+y a los permisos del área de trabajo que deciden quién puede entrar.
+
+00:13:20.200 --> 00:13:20.560
+Puntos.
+
+00:13:20.880 --> 00:13:22.260
+Definen cómo se protegen tus datos.
+
+00:13:22.840 --> 00:13:25.120
+En Microsoft Fabric, la misma idea se traslada directamente.
+
+00:13:25.860 --> 00:13:29.140
+Funcionan modelos semáticos de Fabric, incluidos los más recientes, tipo Direct Lake,
+
+00:13:29.140 --> 00:13:32.040
+pero lo que aprendes aquí sigue aplicando cuando tus datos se mueven a Fabric.
+
+00:13:32.660 --> 00:13:35.080
+Y como las reglas dependen del mismo inicio de sesión de Microsoft,
+
+00:13:35.220 --> 00:13:37.860
+dentro de que usan Teams, SharePoint y el resto de Microsoft 365,
+
+00:13:38.480 --> 00:13:40.700
+una sola identidad sigue a tus usuarios en todas las plataformas.
+
+00:13:41.120 --> 00:13:42.360
+Y tienes la versión corta.
+
+00:13:42.680 --> 00:13:46.100
+La seguridad a nivel de fila es el mismo informe, mostrando una parte diferente a cada persona,
+
+00:13:46.180 --> 00:13:49.060
+y filtras las filas mediante roles que creas en el escritorio y signas en el servicio.
+
+00:13:49.740 --> 00:13:51.500
+La verdadera tensión aquí nunca es la configuración,
+
+00:13:51.660 --> 00:13:53.100
+sino recordar a quién dejan fuera tus reglas.
+
+00:13:53.620 --> 00:13:54.620
+Eso me lleva a hacer una pregunta.
+
+00:13:54.620 --> 00:14:02.200
+Si esto le ayudó a ver el tema menos intimidante,
+
+00:14:02.300 --> 00:14:06.520
+suscríbase a M365FM para dominar las herramientas y la mentalidad que dan forma al futuro del trabajo.

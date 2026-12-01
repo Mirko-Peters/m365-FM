@@ -1,0 +1,1084 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.040
+Witamy w podcaście M365FM, w którym odkrywamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:06.240 --> 00:00:08.480
+Czym właściwie jest zabezpieczanie na poziomie wierszy?
+
+00:00:08.680 --> 00:00:12.540
+Wyobraź sobie, że otwierasz raport Power BI i widzisz liczby, które nigdy nie były przeznaczone dla Ciebie.
+
+00:00:12.760 --> 00:00:16.260
+Nikt niczego nie schakował, ponieważ sam raport dostarczył Ci niewłaściwy wycinek danych.
+
+00:00:16.520 --> 00:00:18.860
+Można by założyć, że rozwiązaniem są bardziej rygorystyczne uprawnienia,
+
+00:00:18.980 --> 00:00:22.100
+ale prawdziwą odpowiedzią jest ustawienie, które łatwo przeoczyć, dopóki coś nie pójdzie nie tak.
+
+00:00:22.300 --> 00:00:27.080
+Nazywa się to zabezpieczaniem na poziomie wierszy RLS i działa bardziej jak okulary niż jak zamknięte drzwi.
+
+00:00:27.080 --> 00:00:33.880
+Witamy w podcaście M365FM, w którym odkrywamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:34.080 --> 00:00:39.760
+Pod koniec tego odcinka dowiesz się, jak Power BI decyduje, co widzi każda osoba oraz gdzie ta ochrona przestaje działać.
+
+00:00:39.880 --> 00:00:43.220
+Problem pojawia się w momencie, gdy jeden raport musi obsłużyć wiele osób.
+
+00:00:43.460 --> 00:00:48.340
+Dział sprzedaży chce własnych liczb, dział finansowy chce sum, a kierownik regionalny powinien widzieć tylko region, którym zarządza.
+
+00:00:48.440 --> 00:00:52.720
+Udostępnienie wszystkim tego samego, nieprzefiltrowanego widoku sprawia, że prywatne dane trafiają na niewłaściwe ekrany.
+
+00:00:52.720 --> 00:00:58.180
+Zabezpieczanie na poziomie wierszy, często skracane do RLS, to sposób, w jaki Power BI rozwiązuje ten problem wewnątrz jednego raportu.
+
+00:00:58.360 --> 00:01:04.120
+Zamiast tworzyć oddzielną kopię dla każdego odbiorcy, zachowujesz jeden model i pozwalasz mu decydować wiersz po wierszu, co dana osoba może zobaczyć.
+
+00:01:04.280 --> 00:01:06.040
+Warto znów przywołać obraz okularów.
+
+00:01:06.260 --> 00:01:10.240
+Wszyscy otwierają ten sam raport, a okulary decydują, które wiersze trafią na stronę.
+
+00:01:10.440 --> 00:01:15.400
+Wykresy, przyciski i układ pozostają identyczne, podczas gdy dane pod nimi zmieniają się w zależności od osoby.
+
+00:01:15.640 --> 00:01:17.640
+Trzy proste elementy sprawiają, że to działa.
+
+00:01:17.640 --> 00:01:20.220
+Rola to nazwa grupy osób, które powinny widzieć to samo.
+
+00:01:20.420 --> 00:01:25.020
+Filtr to reguła, która definiuje tę zawartość, na przykład pokazywanie tylko wierszy, gdzie region to zachód.
+
+00:01:25.220 --> 00:01:27.800
+Członkostwo to lista osób, które przypisujesz do danej roli.
+
+00:01:28.020 --> 00:01:32.880
+Zatem rola o nazwie sprzedaż zachód zawiera jedną regułę, a reguła mówi, że region musi być zachodni.
+
+00:01:33.060 --> 00:01:37.560
+Gdy dodasz kogoś z tego regionu do roli, Power BI ukryje przed nim wszystkie pozostałe regiony.
+
+00:01:37.800 --> 00:01:40.640
+Nadal otwierają oni dokładnie ten sam raport, co wszyscy inni.
+
+00:01:40.780 --> 00:01:44.660
+Ten ostatni punkt warto powtórzyć, ponieważ początkujący zazwyczaj oczekują czegoś przeciwnego.
+
+00:01:44.660 --> 00:01:48.120
+RLS nie ukrywa kolumn i nie blokuje nikomu dostępu do raportu.
+
+00:01:48.300 --> 00:01:52.160
+Filtruje wiersze, a wszystko inne w raporcie pozostaje dokładnie tam, gdzie było.
+
+00:01:52.600 --> 00:01:54.520
+Jak Power BI decyduje, co widzisz?
+
+00:01:54.680 --> 00:01:59.120
+Kiedy tworzysz regułę, w rzeczywistości piszesz test, który Power BI przeprowadza dla każdego wiersza.
+
+00:01:59.340 --> 00:02:03.520
+Dla każdego z nich test odpowiada na jedno proste pytanie, a odpowiedź brzmi albo prawda, albo fałsz.
+
+00:02:03.680 --> 00:02:05.600
+Jeśli warunek jest prawdziwy, wiersz się pojawia.
+
+00:02:05.820 --> 00:02:10.160
+Jeśli jest fałszywy, wiersz znika, zostaje całkowicie usunięty, zamiast zostać wyszarzonym lub ukrytym zakliknięciem.
+
+00:02:10.160 --> 00:02:14.040
+Ten szczegół jest ważniejszy niż się wydaje, ponieważ przefiltrowany wiersz nie czeka na odkrycie.
+
+00:02:14.220 --> 00:02:17.040
+Po prostu nie stanowi on części danych, które Power BI przekazuje danej osobie.
+
+00:02:17.240 --> 00:02:18.640
+Wyjaśnię to na konkretnym przykładzie.
+
+00:02:18.840 --> 00:02:20.580
+Wyobraź sobie tabelę sprzedaży z pięcioma wierszami.
+
+00:02:20.700 --> 00:02:22.560
+Dwa to zachód, dwa to wschód i jeden to południe.
+
+00:02:22.780 --> 00:02:27.300
+Reguła określająca region jako zachodni zamienia te pięć wierszy w dwa dla każdego, kto jest przypisany do tej grupy.
+
+00:02:27.500 --> 00:02:33.060
+Wiersze dla wschodu i południa nigdy nie trafiają na ich ekran, więc sumy, wykresy i szczegółowe dane tworzą mniejszy i bezpieczniejszy obraz.
+
+00:02:33.060 --> 00:02:36.620
+Budujesz to wszystko w Power BI Desktop, zanim udostępnisz cokolwiek komukolwiek.
+
+00:02:36.760 --> 00:02:41.980
+Otwórz model, utwórz rolę i przypisz do niej regułę, a gdy opublikujesz raport, te role zostaną przeniesione razem z modelem.
+
+00:02:42.320 --> 00:02:45.140
+Zabezpieczenia działają już w momencie, gdy raport trafi do usługi.
+
+00:02:45.320 --> 00:02:46.480
+Teraz robi się ciekawie.
+
+00:02:46.660 --> 00:02:51.820
+Power BI ma dwie zupełnie różne koncepcje, które używają słowa rola, a ich pomylenie sprawia spore kłopoty.
+
+00:02:52.080 --> 00:02:54.960
+Rola, którą tworzysz dla bezpieczeństwa, znajduje się wewnątrz modelu.
+
+00:02:55.140 --> 00:02:59.580
+Rola, jaką ktoś posiada w obszarze roboczym, dotyczy uprawnień do edycji, a ta druga nadpisuje Twoje reguły.
+
+00:02:59.580 --> 00:03:03.900
+Każdy z rolą administratora, członka lub współautora w obszarze roboczym widzi każdy wiersz.
+
+00:03:04.020 --> 00:03:07.760
+Niezależnie od napisanych filtrów, filtrowanie dotyczy tylko osób z rolą przeglądającego.
+
+00:03:07.920 --> 00:03:11.820
+Więc w momencie, gdy dajesz menedżerowi dostęp współautora, udostępniasz mu całą tabelę.
+
+00:03:11.960 --> 00:03:14.340
+Ten jeden szczegół wyjaśnia wiele nieporozumień.
+
+00:03:14.500 --> 00:03:19.640
+Ktoś tworzy precyzyjne reguły, udostępnia raport, a potem patrzy, jak kolega przegląda dane, ignorując je.
+
+00:03:19.860 --> 00:03:20.980
+Reguły nie są zepsute.
+
+00:03:21.200 --> 00:03:24.260
+Kolega po prostu posiada rolę w obszarze roboczym, która stoi wyżej w hierarchii.
+
+00:03:24.260 --> 00:03:26.300
+Ta sama logika wyjaśnia pusty raport.
+
+00:03:26.300 --> 00:03:32.580
+Jeśli ktoś nie ma przypisanej żadnej roli, Power B nadal stosuje zabezpieczenia, ale ponieważ żadna reguła do niego nie pasuje, nie widzi on niczego.
+
+00:03:32.780 --> 00:03:36.820
+Pusty ekran zazwyczaj oznacza brak przypisania lub niedopasowanie, a nie zepsuty raport.
+
+00:03:37.020 --> 00:03:39.300
+Jest jeszcze jedna osobliwość, o której warto wiedzieć.
+
+00:03:39.560 --> 00:03:44.620
+Gdy wiersz jest odfiltrowany, Power B pokazuje ten sam komunikat, co dla pola usuniętego lub nieistniejącego.
+
+00:03:44.840 --> 00:03:49.680
+Dla osoby patrzącej na to, raport wygląda na zepsuty, a to nieprzyjemny sposób na odkrycie, że dostęp się zmienił.
+
+00:03:49.680 --> 00:03:54.100
+Dobra wiadomość jest taka, że nie musisz pisać nowej reguły dla każdej osoby, która dołącza do zespołu.
+
+00:03:54.260 --> 00:03:59.120
+Istnieje sposób na stworzenie reguły, która aktualizuje się sama, a gdy go poznasz, nie będziesz chciał już robić inaczej.
+
+00:03:59.620 --> 00:04:01.040
+Skonfigurujesz to bez pisania kodu.
+
+00:04:01.280 --> 00:04:05.520
+Jeśli hasło reguły zabezpieczeń kojarzy Ci się z kodem odetchnij, bo w większości to po prostu klikanie.
+
+00:04:05.700 --> 00:04:12.040
+Power B desktop posiada edytor typu wskaż i kliknij do typowych zastosowań, a po formuły sięgasz tylko wtedy, gdy potrzebujesz czegoś bardziej zaawansowanego.
+
+00:04:12.040 --> 00:04:13.720
+Ścieżka wygląda następująco.
+
+00:04:13.860 --> 00:04:16.980
+Otwórz swój model, znajdź na wstążce opcję zarządzania rolami i utwórz nową rolę.
+
+00:04:17.160 --> 00:04:20.600
+Nadaj jej sensowną nazwę, np. sprzedaż zachód, bo za tydzień będziesz sobie za to wdzięczny.
+
+00:04:20.800 --> 00:04:24.040
+Następnie wybierz tabelę, którą chcesz chronić i napisz regułę za pomocą edytora rozwijanego.
+
+00:04:24.260 --> 00:04:25.740
+Zapisz, a rola zacznie istnieć.
+
+00:04:25.940 --> 00:04:28.720
+Jedna rzecz często zaskakuje użytkowników i wymaga jasnego wyjaśnienia.
+
+00:04:28.720 --> 00:04:32.780
+W aplikacji desktop nie możesz przypisywać osób do roli, ponieważ to zadanie należy do usługi.
+
+00:04:33.000 --> 00:04:36.200
+W programie desktop tworzy się reguły, a w usłudze przypisuje się do nich ludzi.
+
+00:04:36.440 --> 00:04:38.960
+Teraz pora na część, którą początkujący często pomijają.
+
+00:04:39.160 --> 00:04:40.900
+Opublikuj raport w usłudze PowerBee.
+
+00:04:41.100 --> 00:04:44.880
+Role są przenoszone wraz z modelem, więc stworzone przez Ciebie reguły działają już w chmurze.
+
+00:04:45.080 --> 00:04:46.720
+Ostatni krok odbywa się w usłudze.
+
+00:04:46.920 --> 00:04:51.660
+Otwórz zestaw danych, znajdź stronę zabezpieczeń i dodaj osoby lub grupy do utworzonej roli.
+
+00:04:51.660 --> 00:04:57.140
+Możesz wpisać adres e-mail bezpośrednio lub wskazać grupę i odtąd zarządzać członkostwem w jednym miejscu.
+
+00:04:57.260 --> 00:05:01.080
+Ta ostatnia opcja wymaga bliższego przyjrzenia się, ponieważ nie każdy typ grupy tutaj działa.
+
+00:05:01.080 --> 00:05:05.720
+Grupy dystrybucyjne, grupy z obsługą poczty e-mail i grupy zabezpieczeń Microsoft Entra działają bez problemu.
+
+00:05:05.880 --> 00:05:09.540
+Grupy Microsoft 365 nie działają, co zaskakuje niemal każdego przy pierwszej próbie.
+
+00:05:09.780 --> 00:05:11.760
+Zanim w pełni zaufasz temu rozwiązaniu, przetestuj je.
+
+00:05:11.920 --> 00:05:15.140
+W wersji desktop użyj funkcji wyświetlania jako roli, aby zobaczyć raport z perspektywy danej roli.
+
+00:05:15.140 --> 00:05:19.200
+W usłudze otwórz rolę i użyj funkcji testowania jako roli, aby sprawdzić, co zobaczyłaby dana osoba.
+
+00:05:19.360 --> 00:05:21.640
+Uważaj jednak, by nie ufać temu testowi bezkrytycznie.
+
+00:05:21.860 --> 00:05:25.160
+Testowanie jako rola nie działa w modelach z połączeniem na żywo i logowaniem jednokrotnym.
+
+00:05:25.280 --> 00:05:28.480
+Zawsze działa z twoimi uprawnieniami, więc nie pokażę dokładnie tego, co widzi ktoś inny.
+
+00:05:28.660 --> 00:05:31.580
+Gdy raport jest naprawdę ważny, zaloguj się jako prawdziwe konto testowe
+
+00:05:31.580 --> 00:05:34.660
+i sprawdź to osobiście istnieją dwa rodzaje reguł, które możesz zbudować.
+
+00:05:34.880 --> 00:05:36.980
+Wróćmy do tej samoczynnie aktualizującej się roli.
+
+00:05:37.180 --> 00:05:40.640
+Reguły występują w dwóch odmianach, a różnica polega na tym, skąd pochodzi wartość.
+
+00:05:40.640 --> 00:05:45.640
+W wersji prostej wartość wpisujesz na sztywno, więc reguła mówi, że region musi równać się, zachód i nigdy się nie zmienia.
+
+00:05:45.860 --> 00:05:49.100
+Stwórz taką regułę dla każdej grupy odbiorców, dodaj odpowiednie osoby i gotowe.
+
+00:05:49.320 --> 00:05:52.660
+Jest szybkie, łatwe w odczycie i stanowi dobry wybór, gdy masz kilka stałych grup.
+
+00:05:52.860 --> 00:05:54.040
+Haczykiem jest utrzymanie.
+
+00:05:54.240 --> 00:05:58.380
+Każdy nowy region, każda reorganizacja i każdy nowy zespół oznacza kolejną rolę do stworzenia
+
+00:05:58.380 --> 00:06:00.200
+i kolejną listę osób do aktualizacji.
+
+00:06:00.480 --> 00:06:03.060
+Zrób to dla stu sprzedawców, a praca zacznie cię przytłaczać.
+
+00:06:03.060 --> 00:06:06.200
+Drugi wariant rozwiązuje ten problem, sprawdzając, kto jest zalogowany.
+
+00:06:06.380 --> 00:06:10.100
+Zamiast przypisywać region zachód na sztywno, reguła sprawdza adres e-mail zalogowanej osoby
+
+00:06:10.100 --> 00:06:12.180
+w małej tabeli przypisującej każdego do jego regionu.
+
+00:06:12.280 --> 00:06:16.540
+Ta tabela, to twoja lista zabezpieczeń, może znajdować się w arkuszu kalkulacyjnym lub bazie danych tam,
+
+00:06:19.100 --> 00:06:22.060
+Gdy dołącza nowy sprzedawca, dodajesz jeden wiersz do tabeli,
+
+00:06:22.160 --> 00:06:24.800
+a reguła filtruje jego dane poprawnie w momencie zalogowania.
+
+00:06:25.060 --> 00:06:27.700
+Żadnej nowej roli, żadnego nowego przypisania, tylko jeden wiersz.
+
+00:06:27.800 --> 00:06:31.620
+To wersja, którą wybiera większość zespołów, ponieważ rozwija się bez stawania się przykrym obowiązkiem.
+
+00:06:31.620 --> 00:06:34.480
+Aby to działało, Power B musi wiedzieć, kto patrzy na raport.
+
+00:06:34.640 --> 00:06:38.200
+Odczytuje tożsamość zalogowanej osoby, która zazwyczaj wygląda jak adres e-mail
+
+00:06:38.200 --> 00:06:40.100
+i porównuje ją z wartością w twojej tabeli.
+
+00:06:40.300 --> 00:06:43.060
+Jeśli te dwie wartości nie pasują dokładnie, osoba nic nie zobaczy,
+
+00:06:43.200 --> 00:06:46.220
+więc zbędna spacja lub stary adres mogą spowodować pusty raport.
+
+00:06:46.220 --> 00:06:50.260
+W tej tożsamości kryje się mniejsza pułapka, która często łapie ludzi podczas testów.
+
+00:06:50.440 --> 00:06:53.940
+Wartość odczytywana przez Power B może mieć nieco inną postać w zależności od tego,
+
+00:06:54.040 --> 00:06:56.940
+czy sprawdzasz to w wersji desktopowej, czy przeglądasz raport w usłudze.
+
+00:06:57.040 --> 00:07:00.700
+Reguła, która działa idealnie na twoim laptopie, może zawieść u wszystkich innych,
+
+00:07:00.800 --> 00:07:04.460
+więc sprawdź dokładną wartość, jaką otrzymują użytkownicy, zanim jej zaufasz.
+
+00:07:04.640 --> 00:07:07.160
+Jeszcze jedna rzecz, którą warto wiedzieć przed przystąpieniem do pracy.
+
+00:07:07.400 --> 00:07:08.940
+Role sumują się, co bywa dla ludzi zaskoczeniem.
+
+00:07:09.700 --> 00:07:14.260
+Jeśli ktoś należy do dwóch ról, widzi połączone wiersze z obu, a nie tylko te z węższego zakresu.
+
+00:07:14.260 --> 00:07:16.220
+Najlepszym przykładem są listy płac.
+
+00:07:16.380 --> 00:07:19.040
+Wyobraź sobie jedną rolę, która nie pokazuje żadnych wierszy płacowych,
+
+00:07:19.140 --> 00:07:20.360
+i drugą, która pokazuje wszystkie.
+
+00:07:20.560 --> 00:07:22.800
+Przypisz jednej osobie obie role, a zobaczysz wszystko,
+
+00:07:22.920 --> 00:07:25.300
+ponieważ reguły są sumowane, a nie ważone względem siebie.
+
+00:07:25.600 --> 00:07:29.400
+Znana zasada, że odmowa ma pierwszeństwo przed zezwoleniem, tutaj po prostu nie obowiązuje.
+
+00:07:29.560 --> 00:07:32.340
+Te reguły są więc jednocześnie potężne i nieco niebezpieczne.
+
+00:07:32.600 --> 00:07:36.160
+Najlepszym sposobem, by do nich przekonać, jest zobaczenie, gdzie zespoły już je wdrożyły
+
+00:07:36.160 --> 00:07:37.420
+i faktycznie z nich korzystają.
+
+00:07:37.600 --> 00:07:40.720
+Te reguły sprawdzają się każdego dnia, bo zespoły polegają na nich w sytuacjach,
+
+00:07:40.720 --> 00:07:42.440
+które rozpoznasz ze swojej własnej pracy.
+
+00:07:42.700 --> 00:07:45.320
+Gdy już poznasz ten wzorzec, zaczniesz go dostrzegać wszędzie.
+
+00:07:45.560 --> 00:07:46.840
+Weźmy na przykład sprzedaż.
+
+00:07:46.960 --> 00:07:50.920
+Kierownik regionalny otwiera wspólny pulpit nawigacyjny i widzi tylko liczby dla swojego terytorium,
+
+00:07:51.020 --> 00:07:53.840
+podczas gdy szef sprzedaży otwiera ten sam pulpit i widzi cały kraj.
+
+00:07:53.940 --> 00:07:56.440
+Ten sam raport, te same wykresy, dwa zupełnie różne obrazy,
+
+00:07:56.520 --> 00:07:58.280
+a nikt nie musiał prosić o specjalną wersję.
+
+00:07:58.440 --> 00:08:00.380
+Opieka zdrowotna polega na tym jeszcze bardziej.
+
+00:08:00.660 --> 00:08:02.540
+Lekarz potrzebuje kartotek swoich pacjentów
+
+00:08:02.540 --> 00:08:05.820
+i nie powinien móc przeglądać reszty szpitala tylko dlatego, że ma login.
+
+00:08:05.820 --> 00:08:09.160
+Zabezpieczenia na poziomie wierszy utrzymują te granice wewnątrz jednego systemu,
+
+00:08:09.200 --> 00:08:10.460
+z którego wszyscy już korzystają.
+
+00:08:10.680 --> 00:08:14.220
+Firmy programistyczne używają go, by obsługiwać wielu klientów z poziomu jednego produktu.
+
+00:08:14.380 --> 00:08:16.920
+Każdy klient otwiera tę samą aplikację i ten sam pulpit,
+
+00:08:17.040 --> 00:08:19.340
+a zasady dbają o to, by widzieli tylko własne dane.
+
+00:08:19.600 --> 00:08:22.700
+Nigdy nie widzą klienta znajdującego się obok nich w tej samej bazie danych.
+
+00:08:22.900 --> 00:08:26.120
+Presja na te firmy jest realna, ponieważ jeden błąd w tabeli mapowania
+
+00:08:26.120 --> 00:08:29.720
+może zatrzeć granicę między dwoma klientami, a to błąd, który kończy umowy.
+
+00:08:29.720 --> 00:08:32.860
+Jest też codzienna wersja biurowa, która często jest pierwszym miejscem,
+
+00:08:32.860 --> 00:08:34.280
+gdzie początkujący się z tym spotyka.
+
+00:08:34.480 --> 00:08:37.580
+Dział finansów udostępnia jeden raport kosztów każdemu działowi.
+
+00:08:37.800 --> 00:08:39.860
+Każdy szef działu widzi swój wiersz budżetu,
+
+00:08:39.980 --> 00:08:42.720
+a tylko szef finansów widzi sumę dla całej firmy.
+
+00:08:42.900 --> 00:08:45.360
+To rozwiązanie zastępuje stary nawyk kopiowania.
+
+00:08:45.680 --> 00:08:46.980
+Zanim pojawiły się takie zasady,
+
+00:08:47.080 --> 00:08:49.580
+izolowanie ludzi oznaczało zazwyczaj tworzenie drugiego raportu,
+
+00:08:49.640 --> 00:08:52.400
+potem trzeciego, aż po folder pełen niemal identycznych wersji.
+
+00:08:52.600 --> 00:08:54.540
+Każda kopia była kolejną rzeczą do aktualizacji
+
+00:08:54.540 --> 00:08:56.760
+i kolejnym miejscem, w którym mógł ukryć się błąd.
+
+00:08:56.760 --> 00:08:59.900
+Jeden przefiltrowany model eliminuje większość tej żmudnej pracy i moment,
+
+00:08:59.900 --> 00:09:02.340
+w którym niewłaściwa kopia trafia do niewłaściwej grupy.
+
+00:09:02.480 --> 00:09:04.160
+Powód, dla którego to działa tak czysto,
+
+00:09:04.300 --> 00:09:07.040
+sprowadza się do zachowania filtra, usuwa on wiersze u źródła,
+
+00:09:07.140 --> 00:09:09.900
+więc slicer ich nie ujawni, a drill down nie może ich przywrócić.
+
+00:09:10.640 --> 00:09:12.480
+Jeśli wiersz nigdy do kogoś nie dociera,
+
+00:09:12.640 --> 00:09:14.260
+znika z sum, z każdego wykresu
+
+00:09:14.260 --> 00:09:17.200
+i z każdego szczegółowego widoku zbudowanego na jego podstawie.
+
+00:09:17.420 --> 00:09:20.180
+Brzmi to szczelnie i w przypadku samych danych tak właśnie jest.
+
+00:09:20.360 --> 00:09:22.200
+Problemy rzadko wynikają z samych zasad,
+
+00:09:22.360 --> 00:09:24.680
+niemal zawsze biorą się ze zwykłych kroków wokół nich.
+
+00:09:24.900 --> 00:09:26.780
+Błędy, które łapią początkujących.
+
+00:09:26.780 --> 00:09:29.220
+Większość problemów z zabezpieczeniami na poziomie wierszy
+
+00:09:29.220 --> 00:09:30.780
+sprowadza się do krótkiej listy błędów,
+
+00:09:30.860 --> 00:09:32.740
+z których każdy wygląda jak błąd w programie,
+
+00:09:32.820 --> 00:09:33.940
+dopóki nie poznasz przyczyny.
+
+00:09:34.080 --> 00:09:35.920
+Pierwszy jest tym, który już poznaliśmy
+
+00:09:35.920 --> 00:09:37.380
+i jest najczęstszym ze wszystkich.
+
+00:09:37.620 --> 00:09:38.960
+Ktoś otrzymuje rolę w obszarze roboczym,
+
+00:09:39.100 --> 00:09:41.040
+taką jak administrator, członek lub współautor,
+
+00:09:41.120 --> 00:09:42.640
+zamiast przeglądającego i widzi wszystko.
+
+00:09:42.860 --> 00:09:44.980
+Jeśli raport wycieka, a twoje zasady wyglądają idealnie,
+
+00:09:45.100 --> 00:09:46.100
+sprawdź rolę w obszarze roboczym,
+
+00:09:46.200 --> 00:09:47.280
+zanim zmienisz cokolwiek innego.
+
+00:09:47.520 --> 00:09:49.720
+Drugim błędem jest zapomnienie o ponownej publikacji.
+
+00:09:49.960 --> 00:09:50.960
+Reguły znajdują się w modelu,
+
+00:09:50.960 --> 00:09:52.460
+więc zmiany wprowadzone w wersji desktopowej
+
+00:09:52.460 --> 00:09:53.560
+pozostają na twoim komputerze,
+
+00:09:53.620 --> 00:09:54.580
+dopóki ich nie opublikujesz.
+
+00:09:54.700 --> 00:09:56.820
+W międzyczasie usługa nadal serwuje starą wersję,
+
+00:09:56.920 --> 00:09:58.660
+a ty tracisz godzinę na debugowanie reguły,
+
+00:09:58.760 --> 00:09:59.960
+która nigdy nie została wdrożona.
+
+00:10:00.160 --> 00:10:01.800
+Trzeci błąd ukrywa się na widoku.
+
+00:10:02.040 --> 00:10:04.220
+Twoja reguła porównuje zalogowaną tożsamość
+
+00:10:04.220 --> 00:10:05.220
+z wartością w tabeli
+
+00:10:05.220 --> 00:10:06.380
+i jeśli się nie zgadzają,
+
+00:10:06.500 --> 00:10:07.980
+użytkownik widzi pusty raport.
+
+00:10:08.180 --> 00:10:10.340
+Pseudonim, stary adres e-mail lub zbędna spacja
+
+00:10:10.340 --> 00:10:12.220
+wystarczą, aby dopasowanie przestało działać.
+
+00:10:12.380 --> 00:10:13.540
+Gdy ktoś zgłasza pusty ekran,
+
+00:10:13.540 --> 00:10:15.600
+porównaj jego dokładną wartość logowania z tabelą,
+
+00:10:15.680 --> 00:10:17.180
+zanim zaczniesz cokolwiek przebudowywać.
+
+00:10:17.340 --> 00:10:19.160
+Czwartym błędem jest tworzenie osobnej roli
+
+00:10:19.160 --> 00:10:20.400
+dla każdej osoby z osobna.
+
+00:10:20.560 --> 00:10:21.420
+Na początku to działa,
+
+00:10:21.580 --> 00:10:23.380
+ale zespół rośnie i każdy nowy pracownik
+
+00:10:23.380 --> 00:10:25.000
+zamienia się w mały projekt manualny.
+
+00:10:25.220 --> 00:10:26.660
+Istnieją grupy i tabele mapowania,
+
+00:10:26.800 --> 00:10:28.160
+więc nigdy nie musisz tak pracować.
+
+00:10:28.320 --> 00:10:29.620
+Piątym błędem jest zakładanie,
+
+00:10:29.760 --> 00:10:30.680
+że reguły chronią więcej,
+
+00:10:30.800 --> 00:10:31.900
+niż robią w rzeczywistości.
+
+00:10:32.100 --> 00:10:33.720
+Chronią one tylko wiersze w modelu
+
+00:10:33.720 --> 00:10:34.520
+i nic poza nim.
+
+00:10:34.700 --> 00:10:36.740
+Nie chronią pliku źródłowego na czyimś laptopie
+
+00:10:36.740 --> 00:10:38.000
+ani arkusza kalkulacyjnego,
+
+00:10:38.160 --> 00:10:39.020
+który wyeksportujesz
+
+00:10:39.020 --> 00:10:40.340
+i przez pomyłkę prześlesz dalej.
+
+00:10:40.560 --> 00:10:42.360
+Istnieje lustrzane odbicie czwartego błędu,
+
+00:10:42.480 --> 00:10:43.740
+które ujawnia się znacznie później.
+
+00:10:44.040 --> 00:10:45.520
+Zespół tworzy taką tabelę mapowania,
+
+00:10:45.680 --> 00:10:46.560
+starannie ją wypełnia,
+
+00:10:46.620 --> 00:10:48.180
+a potem nigdy więcej do niej nie zagląda.
+
+00:10:48.400 --> 00:10:50.060
+Ludzie zmieniają rolę i odchodzą z firmy,
+
+00:10:50.120 --> 00:10:51.620
+a stare adresy pozostają w tabeli
+
+00:10:51.620 --> 00:10:52.600
+długo po ich odejściu.
+
+00:10:52.800 --> 00:10:53.640
+Aktualizuj tę listę,
+
+00:10:53.720 --> 00:10:54.820
+w przeciwnym razie zabezpieczenia
+
+00:10:54.820 --> 00:10:56.300
+przestaną odpowiadać rzeczywistości.
+
+00:10:56.480 --> 00:10:58.420
+Szósty błąd to pomijanie prawdziwych testów.
+
+00:10:58.540 --> 00:11:00.020
+Testy, widok jako rola, są przydatne,
+
+00:11:00.120 --> 00:11:01.240
+ale działają w Twoim kontekście,
+
+00:11:01.320 --> 00:11:02.680
+więc mogą ukryć dokładnie ten błąd,
+
+00:11:02.680 --> 00:11:03.300
+którego szukasz.
+
+00:11:03.480 --> 00:11:04.660
+Szybkie zalogowanie się jako rzeczywisty
+
+00:11:04.660 --> 00:11:06.140
+użytkownik testowy pozwala wykryć problemy,
+
+00:11:06.200 --> 00:11:07.620
+których wbudowane narzędzia nigdy nie pokazują.
+
+00:11:07.800 --> 00:11:09.140
+Te narzędzia nadal mają swoje miejsce
+
+00:11:09.140 --> 00:11:11.100
+i są wystarczająco szybkie do wstępnej weryfikacji,
+
+00:11:11.200 --> 00:11:11.880
+więc korzystaj z nich.
+
+00:11:12.040 --> 00:11:13.820
+Po prostu niech nie będą one Twoim jedynym dowodem
+
+00:11:13.820 --> 00:11:14.660
+na działanie zabezpieczeń,
+
+00:11:14.740 --> 00:11:15.720
+bo luka, którą zostawiają,
+
+00:11:15.800 --> 00:11:16.500
+jest dokładnie tam,
+
+00:11:16.620 --> 00:11:17.540
+gdzie lubi ukrywać się problem.
+
+00:11:17.760 --> 00:11:19.740
+Żaden z tych błędów nie jest niczym egzotycznym.
+
+00:11:19.900 --> 00:11:21.060
+To zwykłe pomyłki wynikające
+
+00:11:21.060 --> 00:11:22.000
+z robienia wszystkiego dobrze
+
+00:11:22.000 --> 00:11:23.160
+poza samym ostatnim krokiem.
+
+00:11:23.160 --> 00:11:25.520
+Czego zabezpieczenia na poziomie wiersza nie potrafią?
+
+00:11:25.700 --> 00:11:26.420
+Czas na szczerość,
+
+00:11:26.500 --> 00:11:27.360
+ponieważ wiedza o tym,
+
+00:11:27.480 --> 00:11:28.720
+gdzie narzędzie przestaje działać,
+
+00:11:28.780 --> 00:11:29.920
+odróżnia spokojne wdrożenie
+
+00:11:29.920 --> 00:11:31.060
+od przykrej niespodzianki.
+
+00:11:31.340 --> 00:11:32.520
+Zabezpieczenia na poziomie wiersza
+
+00:11:32.520 --> 00:11:33.320
+filtrują wiersze
+
+00:11:33.320 --> 00:11:34.500
+i to jest całe ich zadanie.
+
+00:11:34.680 --> 00:11:35.920
+Nie potrafią ukryć kolumny.
+
+00:11:36.140 --> 00:11:37.180
+Jeśli ktoś widzi wiersz,
+
+00:11:37.280 --> 00:11:38.600
+widzi wszystkie pola wewnątrz niego,
+
+00:11:38.780 --> 00:11:39.760
+w tym pensje czy marże,
+
+00:11:39.860 --> 00:11:41.380
+które wolałbyś zachować w tajemnicy.
+
+00:11:41.620 --> 00:11:42.280
+Ukrywanie kolumn
+
+00:11:42.280 --> 00:11:43.200
+to oddzielna funkcja
+
+00:11:43.200 --> 00:11:44.900
+zwana zabezpieczeniem na poziomie obiektu,
+
+00:11:44.980 --> 00:11:46.040
+więc nie myl tych dwóch rzeczy.
+
+00:11:46.300 --> 00:11:47.280
+Nie potrafią również pokazać
+
+00:11:47.280 --> 00:11:48.200
+bezpiecznego podsumowania,
+
+00:11:48.320 --> 00:11:49.900
+ukrywając jednocześnie szczegóły pod spodem.
+
+00:11:50.060 --> 00:11:51.600
+Jeśli ktoś ma dostęp do sumy końcowej,
+
+00:11:51.680 --> 00:11:52.640
+ma też dostęp do wierszy,
+
+00:11:52.720 --> 00:11:53.380
+z których powstała,
+
+00:11:53.460 --> 00:11:55.060
+więc nie można pokazać komuś gotowej liczby,
+
+00:11:55.160 --> 00:11:56.600
+ukrywając jednocześnie dane źródłowe.
+
+00:11:56.800 --> 00:11:57.920
+Filtr przemieszcza się tylko
+
+00:11:57.920 --> 00:11:59.560
+wzdłuż aktywnych relacji w modelu.
+
+00:11:59.740 --> 00:12:01.500
+Jeśli tabela nie jest połączona z regułą,
+
+00:12:01.580 --> 00:12:02.260
+nie jest chroniona,
+
+00:12:02.380 --> 00:12:03.520
+dlatego dobrze zbudowany model
+
+00:12:03.520 --> 00:12:04.340
+jest równie ważny,
+
+00:12:04.420 --> 00:12:05.080
+co same reguły.
+
+00:12:05.300 --> 00:12:06.380
+Zadbaj o poprawność modelu,
+
+00:12:06.380 --> 00:12:07.720
+a filtr zadziała dokładnie tam,
+
+00:12:07.860 --> 00:12:08.440
+gdzie oczekujesz.
+
+00:12:08.640 --> 00:12:09.280
+Warto też wiedzieć,
+
+00:12:09.440 --> 00:12:11.040
+gdzie te reguły w ogóle nie mają zastosowania.
+
+00:12:11.280 --> 00:12:12.540
+Gdy Power BI łączy się na żywo
+
+00:12:12.540 --> 00:12:13.440
+z modelem zewnętrznym,
+
+00:12:13.560 --> 00:12:15.880
+na przykład hostowaną usługą Analysis Services,
+
+00:12:16.060 --> 00:12:16.880
+ten model zewnętrzny
+
+00:12:16.880 --> 00:12:18.420
+sam zarządza swoim bezpieczeństwem.
+
+00:12:18.600 --> 00:12:19.600
+Nie ma tu nic do konfigurowania,
+
+00:12:19.700 --> 00:12:21.240
+a opcja zabezpieczeń nawet się nie pojawi,
+
+00:12:21.300 --> 00:12:22.380
+co dezorientuje użytkowników,
+
+00:12:22.480 --> 00:12:23.420
+którzy próbują ją znaleźć.
+
+00:12:23.560 --> 00:12:25.180
+Istnieje również koszt wydajnościowy.
+
+00:12:25.380 --> 00:12:26.540
+Każde zapytanie zawiera teraz
+
+00:12:26.540 --> 00:12:27.400
+dodatkowe filtrowanie,
+
+00:12:27.500 --> 00:12:28.940
+więc złożony raport może zwolnić.
+
+00:12:29.120 --> 00:12:29.920
+Różnicę można zmierzyć,
+
+00:12:29.920 --> 00:12:31.260
+porównując czas wykonywania zapytań
+
+00:12:31.260 --> 00:12:32.620
+przy włączonych i wyłączonych regułach.
+
+00:12:32.740 --> 00:12:33.920
+Rzadko jest to drastyczna różnica,
+
+00:12:41.040 --> 00:12:43.380
+a raport dostępny przez zautomatyzowane konto serwisowe
+
+00:12:43.380 --> 00:12:44.400
+również nie jest filtrowany.
+
+00:12:44.600 --> 00:12:46.080
+Funkcje takie jak opublikuj w sieci
+
+00:12:46.080 --> 00:12:47.560
+całkowicie usuwają zabezpieczenia,
+
+00:12:47.680 --> 00:12:49.380
+więc nigdy nie używaj ich do chronionych danych.
+
+00:12:49.600 --> 00:12:50.700
+Czasami uczciwą odpowiedzią
+
+00:12:50.700 --> 00:12:52.280
+jest po prostu rezygnacja z tej opcji.
+
+00:12:52.540 --> 00:12:53.860
+Jeśli reguł jest niewiele i są stałe,
+
+00:12:53.960 --> 00:12:54.980
+opublikowanie osobnego modelu
+
+00:12:54.980 --> 00:12:55.740
+dla każdego odbiorcy
+
+00:12:55.740 --> 00:12:56.920
+jest prostsze i często szybsze
+
+00:12:56.920 --> 00:12:58.040
+pod warunkiem, że zaakceptujesz
+
+00:12:58.040 --> 00:12:58.880
+konieczność utrzymywania
+
+00:12:58.880 --> 00:12:59.740
+większej liczby raportów.
+
+00:12:59.880 --> 00:13:01.340
+RLS sprawdza się najlepiej,
+
+00:13:01.340 --> 00:13:02.720
+gdy jeden model musi służyć
+
+00:13:02.720 --> 00:13:03.800
+wielu różnym odbiorcom.
+
+00:13:04.020 --> 00:13:04.840
+Gdy spojrzysz na to,
+
+00:13:04.840 --> 00:13:07.620
+jak to pasuje do Microsoft 365 i Fabric,
+
+00:13:07.740 --> 00:13:09.580
+przestaje to wyglądać jak sztuczka Power BI,
+
+00:13:09.700 --> 00:13:11.400
+a staje się warstwą większego systemu.
+
+00:13:11.580 --> 00:13:12.780
+Zabezpieczenia na poziomie wiersza
+
+00:13:12.780 --> 00:13:14.100
+współistnieją z zabezpieczeniami
+
+00:13:14.100 --> 00:13:14.940
+na poziomie obiektów,
+
+00:13:15.040 --> 00:13:16.340
+które ukrywają kolumny i tabele
+
+00:13:16.340 --> 00:13:17.820
+oraz uprawnieniami obszaru roboczego,
+
+00:13:18.000 --> 00:13:19.820
+które decydują o dostępie do samego raportu.
+
+00:13:19.980 --> 00:13:22.320
+Razem tworzą one system ochrony Twoich danych.
+
+00:13:22.540 --> 00:13:23.500
+W Microsoft Fabric
+
+00:13:23.500 --> 00:13:25.600
+ta sama koncepcja przenosi się bezpośrednio.
+
+00:13:25.600 --> 00:13:27.480
+Działa to w modelach semantycznych Fabric,
+
+00:13:27.600 --> 00:13:29.160
+w tym w nowszych modelach Direct Lake,
+
+00:13:29.300 --> 00:13:31.240
+więc wiedza zdobyta tutaj pozostaje aktualna
+
+00:13:31.240 --> 00:13:32.540
+po przeniesieniu danych do Fabric.
+
+00:13:32.540 --> 00:13:33.960
+A ponieważ reguły opierają się
+
+00:13:33.960 --> 00:13:35.660
+na tym samym logowaniu Microsoft Entra,
+
+00:13:35.780 --> 00:13:38.360
+co Teams SharePoint i reszta Microsoft 365,
+
+00:13:38.760 --> 00:13:40.320
+jedna tożsamość śledzi użytkowników
+
+00:13:40.320 --> 00:13:41.080
+w każdym obszarze.
+
+00:13:41.220 --> 00:13:42.340
+Oto wersja skrócona.
+
+00:13:42.540 --> 00:13:43.720
+Zabezpieczenia na poziomie wiersza
+
+00:13:43.720 --> 00:13:44.420
+to ten sam raport
+
+00:13:44.420 --> 00:13:46.080
+pokazujący każdemu inny wycinek danych,
+
+00:13:46.220 --> 00:13:48.220
+filtrowany przez role stworzone w wersji desktopowej
+
+00:13:48.220 --> 00:13:49.200
+i przypisane w usłudze.
+
+00:13:49.360 --> 00:13:50.880
+Prawdziwym wyzwaniem nie jest konfiguracja,
+
+00:13:51.000 --> 00:13:51.700
+lecz pamiętanie o tym,
+
+00:13:51.700 --> 00:13:53.440
+kogo Twoje reguły pozostawiają bez dostępu.
+
+00:13:53.560 --> 00:13:55.040
+To prowadzi mnie do pytania do Ciebie.
+
+00:13:55.200 --> 00:13:56.380
+Który raport w Twoim środowisku
+
+00:13:56.380 --> 00:13:58.020
+chciałbyś zabezpieczyć w pierwszej kolejności
+
+00:13:58.020 --> 00:13:59.260
+i kto ma obecnie do niego dostęp,
+
+00:13:59.420 --> 00:14:00.240
+którego nie powinien mieć?
+
+00:14:00.420 --> 00:14:01.380
+Jeśli dzięki temu temat
+
+00:14:01.380 --> 00:14:02.520
+stał się mniej onieśmielający,
+
+00:14:02.620 --> 00:14:04.540
+zasubskrybuj M365FM,
+
+00:14:04.660 --> 00:14:05.580
+aby opanować narzędzia
+
+00:14:05.580 --> 00:14:06.400
+i sposób myślenia
+
+00:14:06.400 --> 00:14:07.620
+kształtujące przyszłość pracy.

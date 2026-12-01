@@ -1,0 +1,3034 @@
+WEBVTT
+
+00:00:00.430 --> 00:00:06.770
+Listo para 13 días de Microsoft 365, Copilot y Azure y las personas que dan forman futuro del trabajo.
+
+00:00:07.650 --> 00:00:11.910
+Este enero, M365 con regresa y lo hace a lo grande.
+
+00:00:12.910 --> 00:00:18.270
+Una hacia nosotros para sesiones en vivo, demostraciones del mundo real y conocimientos prácticos de MVP y expertos del sector de todo el mundo.
+
+00:00:18.790 --> 00:00:21.270
+Sin diapositivas genéricas ni palabras de moda interminable.
+
+00:00:21.910 --> 00:00:23.190
+Estamos abordando los desafíos real.
+
+00:00:23.750 --> 00:00:28.790
+Copilot Studio, agentes de IA, estructura, seguridad, gobernanza y automatización.
+
+00:00:28.790 --> 00:00:34.390
+Ya sea un profesional de TI, un desarrollador o un líder empresarial, hay sesiones diseñadas para usted.
+
+00:00:35.590 --> 00:00:40.010
+Con 10 días completos, puede explorar múltiples tecnologías y conectarse con una comunidad global.
+
+00:00:40.910 --> 00:00:44.230
+Mírelo en vivo y aplique conocimientos prácticos a su organización.
+
+00:00:45.230 --> 00:00:48.850
+Enero de 2027. 10 días. Una comunidad de Microsoft.
+
+00:00:49.510 --> 00:00:50.570
+La inscripción ya está abierta.
+
+00:00:51.890 --> 00:00:55.570
+Vaya a M365.com.net y asegure su lugar hoy mismo.
+
+00:00:56.070 --> 00:00:58.570
+Eso es M365.com.net.
+
+00:00:58.790 --> 00:01:04.610
+Únese ahora en M365.com.net y nos vemos en vivo en enero.
+
+00:01:04.710 --> 00:01:07.030
+Las contraseñas no fallan porque los usuarios han de cuidado.
+
+00:01:07.830 --> 00:01:09.590
+Fallan porque el propio sistema está roto.
+
+00:01:10.310 --> 00:01:14.850
+El phishing, el relleno de credenciales y los reinicios constantes demuestran que nos hemos apoyado en una base débil durante décadas.
+
+00:01:15.510 --> 00:01:18.650
+La solución ya existe y la mayoría de las personas no se dan cuenta de que está lista para usar ARM.
+
+00:01:18.650 --> 00:01:25.330
+En esta sesión te mostraré cómo las claves de acceso y la autenticación web y los dispositivos que ya tienes se convierten en tu método de inicio de sesión más seguro.
+
+00:01:25.790 --> 00:01:28.550
+Obtendrás una descripción general clara de cómo funcionan las claves de acceso.
+
+00:01:28.670 --> 00:01:33.490
+Una lista de verificación práctica de ESP.net Core para la implementación y las razones por las que los usuarios empresariales empiezan a preocuparse.
+
+00:01:34.150 --> 00:01:40.030
+Antes de comenzar, decide en los próximos 5 segundos si eres el ingeniero que configurará esto o el líder que debe impulsar la adopción.
+
+00:01:40.950 --> 00:01:43.050
+Quédate porque ambos roles encontrarán conclusiones aquí.
+
+00:01:43.050 --> 00:01:47.610
+Y para ver por qué esto es tan importante, veamos el costo real de confiar en las contraseñas.
+
+00:01:48.890 --> 00:01:50.290
+El costo de las contraseñas rotas.
+
+00:01:50.730 --> 00:01:58.510
+Entonces, ¿por qué tantas filtraciones siguen comenzando con tan solo una semana o con una contraseña robada incluso después de que las organizaciones inviertan millones en herramientas de seguridad?
+
+00:01:59.230 --> 00:02:02.950
+Los firewalls se fortalecen, la supervisión se vuelve más inteligente y la gente y las fuentes de amenaza se acumulan.
+
+00:02:03.370 --> 00:02:05.850
+Sin embargo, los atacantes a menudo no necesitan exploits avanzados.
+
+00:02:05.990 --> 00:02:11.110
+Traviesen el punto de entrada más fácil la contraseña y una vez dentro, todo lo que hay debajo se vuelve vulnerable de repente.
+
+00:02:11.110 --> 00:02:17.270
+La mayoría de las empresas centran sus recursos en defensas por capas, protección de puntos finales, filtrado de correo electrónico y plataformas de búsqueda de amenaza.
+
+00:02:17.910 --> 00:02:22.550
+Todo ello es valioso, pero nada de ello ayuda cuando un empleado recicla una contraseña o comparte el acceso a toda prisa.
+
+00:02:22.870 --> 00:02:26.690
+Una sola credencial reutilizada puede deshacer silenciosamente inversiones que traer un mes y se implementa.
+
+00:02:27.230 --> 00:02:30.650
+¿La memoria humana nunca fue concebida para almacenar docenas de inicios de sesión únicos y gran isca?
+
+00:02:31.190 --> 00:02:33.910
+Espera, disciplina por parte de los usuarios en este entorno no es realista.
+
+00:02:34.210 --> 00:02:37.010
+¿Es una prueba de una base que ya no está a la altura del tamaño del problema?
+
+00:02:37.730 --> 00:02:39.150
+Este es un escenario habitual del mundo real.
+
+00:02:39.150 --> 00:02:44.310
+Un administrador de Microsoft 365 con exceso de trabajo cae en una página de inicio de sesión de phishing bien diseñado.
+
+00:02:44.870 --> 00:02:48.330
+El atacante no necesitaba explotar un ataque de día cero ni eludir costosos controles.
+
+00:02:49.050 --> 00:02:50.210
+Simplemente capturas es credencial.
+
+00:02:50.750 --> 00:02:55.450
+En cuestión de horas, se filtran archivos confidenciales de los canales de Teams, los buzones compartidos quedan expuestos
+
+00:02:55.450 --> 00:03:00.310
+y el personal de TI se ve arrastrado a largos esfuerzos de recuperación, todo ello provocado por una contraseña comprometida.
+
+00:03:00.310 --> 00:03:04.570
+Ese único punto de fallo demuestra lo rápido que puede racionarse la confianza en una plataforma.
+
+00:03:05.050 --> 00:03:07.690
+Cuando nos alejamos a sectores enteros, la tendencia se vuelve aún más clara.
+
+00:03:08.550 --> 00:03:11.410
+Muchas campañas de ransomware siguen empezando con nada más que credenciales robadas.
+
+00:03:12.030 --> 00:03:14.950
+Los atacantes no necesitan conocimientos internos ni recursos de ningún estado nacional.
+
+00:03:15.690 --> 00:03:19.170
+Solo necesitan una población de usuarios condicionada a escribir contraseñas siempre que se les solicite.
+
+00:03:19.810 --> 00:03:24.210
+Una vez autenticados, el movimiento lateral y la escala de privilegios no son especialmente difíciles.
+
+00:03:24.210 --> 00:03:29.850
+En muchos casos, una cuenta vulnerada es suficiente para abrir puertas que van mucho más allá de lo que ese único usuario debería haber controlado.
+
+00:03:30.390 --> 00:03:34.590
+Para compensar, las organizaciones suelen recurrir a políticas más estrictas, requisitos de contraseñas más largos,
+
+00:03:34.690 --> 00:03:36.970
+caracteres especiales y rotaciones obligatorias cada pocos meses.
+
+00:03:38.370 --> 00:03:42.330
+Sobre el papel parece un avance, pero en realidad los usuarios siguen patrones,
+
+00:03:42.570 --> 00:03:45.370
+revisan variaciones predecibles o anotan cosas para llevar un registro.
+
+00:03:46.050 --> 00:03:48.290
+Este ciclo no reduce significativamente la superficie de ataque,
+
+00:03:48.690 --> 00:03:51.050
+solo propaga la fatiga y la irritación entre la plantilla.
+
+00:03:51.050 --> 00:03:54.390
+Y esas políticas generan otro coste oculto del restablecimiento de contraseñas.
+
+00:03:54.830 --> 00:03:56.450
+Todos servicios de asistencia técnica conocen arte.
+
+00:03:56.830 --> 00:03:59.230
+Los empleados se bloquean, flujos de restablecimiento se estancan,
+
+00:03:59.310 --> 00:04:02.090
+las identidades deben verificarse por teléfono y las cuentas deben volaritarse.
+
+00:04:02.370 --> 00:04:05.790
+Cada solicitud resta tiempo al personal y detiene la productividad del trabajador
+
+00:04:05.790 --> 00:04:07.910
+que solo quería abrir una aplicación.
+
+00:04:08.590 --> 00:04:11.570
+El coste de un solo restablecimiento puede medirse solo en decenas de dólares,
+
+00:04:11.830 --> 00:04:13.490
+pero si se aplica a cientos de miles de empleados,
+
+00:04:13.590 --> 00:04:16.670
+las interrupciones se convierten en horas perdidas y en gastos importantes.
+
+00:04:17.930 --> 00:04:18.950
+El impacto no se detiene en ti.
+
+00:04:18.950 --> 00:04:22.450
+Para los líderes empresariales, los persistentes dolores de cabeza por las credenciales
+
+00:04:22.450 --> 00:04:23.490
+agotan la productividad del mundo.
+
+00:04:23.630 --> 00:04:25.770
+Los proyectos se ralentizan mientras se desbloquean las cuentas.
+
+00:04:26.230 --> 00:04:28.450
+Los intentos de phishing conllevan riesgos de cumplimiento normativo
+
+00:04:28.450 --> 00:04:29.470
+y posibles danos de la adaptación.
+
+00:04:29.830 --> 00:04:32.290
+Los restablecimientos obligatorios parecen barreras diseñadas
+
+00:04:32.290 --> 00:04:33.470
+para dificultar el trabajo diario,
+
+00:04:33.590 --> 00:04:35.070
+lo que hace que los empleados se sientan frustrados
+
+00:04:35.070 --> 00:04:36.530
+por las medidas de seguridad es por ellas.
+
+00:04:37.330 --> 00:04:38.690
+La seguridad debería generar valor,
+
+00:04:38.850 --> 00:04:41.510
+pero la práctica, los enfoques que utilizan muchas contraseñas,
+
+00:04:41.590 --> 00:04:42.310
+a menudo lo eliminan.
+
+00:04:42.810 --> 00:04:44.790
+Es importante subrayar que no se trata de que los usuarios
+
+00:04:44.790 --> 00:04:46.070
+sean inteligentes o descuidados.
+
+00:04:46.070 --> 00:04:47.790
+El programa radica en el modelo.
+
+00:04:48.570 --> 00:04:50.210
+Las contraseñas se diseñaron hace décadas,
+
+00:04:50.330 --> 00:04:52.230
+en una era de sistemas locales y redes pequeñas.
+
+00:04:53.310 --> 00:04:55.970
+Internet actual funciona a una escala que depende de la conectividad global,
+
+00:04:56.170 --> 00:04:58.110
+las aplicaciones distribuidas y millones de identidades.
+
+00:04:59.050 --> 00:05:01.830
+La idea original simplemente no puede soportar el peso de ese entorno.
+
+00:05:02.310 --> 00:05:04.070
+Hemos dedicado años a añadir complejidad,
+
+00:05:04.470 --> 00:05:06.950
+a formar más a los usuarios y a implementar nuevos controles.
+
+00:05:07.450 --> 00:05:09.130
+Pero en fondo el diseño sigue estando desfasado.
+
+00:05:09.750 --> 00:05:12.750
+Más adelante mostraremos cómo la sustitución del almacenamiento de contraseñas
+
+00:05:12.750 --> 00:05:13.950
+elimina ese único punto de fallo.
+
+00:05:13.950 --> 00:05:17.530
+Lo que importa ahora es reconocer por qué los riesgos se siguen repitiendo.
+
+00:05:18.310 --> 00:05:19.930
+Las contraseñas no se crearon para esta escala.
+
+00:05:20.370 --> 00:05:21.730
+Si la base en sí misma es defectuosa,
+
+00:05:21.990 --> 00:05:25.210
+ninguna cantidad adicional de supervisión, escaneo, rotación resolverá la debilidad.
+
+00:05:26.090 --> 00:05:27.430
+La repetición de las mismas correcciones
+
+00:05:27.430 --> 00:05:29.210
+solo profundiza el ciclo de vulneración y recuperación.
+
+00:05:29.950 --> 00:05:31.710
+La verdadera respuesta radica en utilizar un modelo
+
+00:05:31.710 --> 00:05:33.150
+que elimine la contraseña por completo
+
+00:05:33.150 --> 00:05:35.350
+y cierre la superficie de ataque que sigue causando problemas.
+
+00:05:35.350 --> 00:05:38.470
+Y sorprendentemente, esa tecnología ya está disponible,
+
+00:05:38.550 --> 00:05:40.990
+ya es compatible, ya está dentro de los dispositivos que llevas hoy en día.
+
+00:05:41.930 --> 00:05:43.970
+Imagina iniciar sesión en una cuenta corporativa
+
+00:05:43.970 --> 00:05:46.110
+con tan solo una huella digital o un vistazo a tu teléfono
+
+00:05:46.110 --> 00:05:48.850
+con una seguridad superior a la de la política de contraseñas más estricta
+
+00:05:48.850 --> 00:05:49.630
+que hayas aplicado nunca
+
+00:05:49.630 --> 00:05:52.090
+y sin lo frustrante restablecimientos que tanto afectan a los usuarios
+
+00:05:52.090 --> 00:05:52.890
+como a los equipos de ti.
+
+00:05:52.890 --> 00:06:03.930
+En lugar de depender de largas cadenas de caracteres
+
+00:06:03.930 --> 00:06:05.670
+que los humanos no pueden gestionar de forma realista,
+
+00:06:05.730 --> 00:06:07.390
+la autenticación se basa en claves criptográficas
+
+00:06:07.390 --> 00:06:08.790
+integradas en los dispositivos y herramientas
+
+00:06:08.790 --> 00:06:10.030
+en los que las personas ya confían.
+
+00:06:11.470 --> 00:06:14.090
+No se trata de añadir un paso más a un proceso que ya es tedioso.
+
+00:06:15.210 --> 00:06:17.530
+Es un cambio estructural en la forma en que se confirma la identidad.
+
+00:06:18.010 --> 00:06:19.870
+Las claves de acceso no se superponen a las contraseñas,
+
+00:06:19.970 --> 00:06:20.590
+sino que las sustituen.
+
+00:06:21.450 --> 00:06:23.770
+En lugar de ocultar un secreto más sólido tras bambalinas,
+
+00:06:23.870 --> 00:06:26.230
+las claves de acceso funcionan con criptografía de clave pública.
+
+00:06:27.190 --> 00:06:28.990
+La clave privada permanece en el dispositivo del usuario,
+
+00:06:29.090 --> 00:06:30.570
+mientras que el servidor solo conserva la clave pública.
+
+00:06:31.090 --> 00:06:33.430
+Esto significa que nada confidencial viaja por la red
+
+00:06:33.430 --> 00:06:35.970
+ni tiene que permanecer en una base de datos esperando a ser robado.
+
+00:06:36.350 --> 00:06:37.430
+Desde la perspectiva del usuario,
+
+00:06:37.550 --> 00:06:39.010
+es como desbloquear un teléfono con Face ID
+
+00:06:39.010 --> 00:06:40.450
+o un ordenador portátil como Windows Hello.
+
+00:06:41.130 --> 00:06:43.670
+Pero en el backend, esta sencilla experiencia desactiva
+
+00:06:43.670 --> 00:06:45.250
+categorías enteras de ataques como el phishing
+
+00:06:45.250 --> 00:06:46.650
+y la reutilización de credenciales.
+
+00:06:47.530 --> 00:06:49.790
+Mucha gente supone que una autenticación más sólida
+
+00:06:49.790 --> 00:06:51.130
+debe ser más complicada,
+
+00:06:51.650 --> 00:06:53.190
+más código, más dispositivo, más fricción.
+
+00:06:53.690 --> 00:06:55.070
+Las claves de acceso dan la vuelta a su posición.
+
+00:06:55.490 --> 00:06:57.330
+Los elementos seguros integrados en los teléfonos
+
+00:06:57.330 --> 00:06:58.550
+y ordenadores portátiles modernos
+
+00:06:58.550 --> 00:06:59.610
+ya son proveedores de claves de acceso.
+
+00:07:00.250 --> 00:07:02.550
+El sensor de huellas dactilares de un dispositivo Windows,
+
+00:07:02.690 --> 00:07:04.390
+el módulo de reconocimiento facial de un teléfono,
+
+00:07:04.510 --> 00:07:06.110
+incluso pequeñas llaves de seguridad físicas,
+
+00:07:06.250 --> 00:07:07.290
+funcionan con este modelo.
+
+00:07:08.130 --> 00:07:10.310
+Muchos sistemas operativos y algunos gestores de contraseñas
+
+00:07:10.310 --> 00:07:12.350
+también pueden actuar como proveedores de claves de acceso,
+
+00:07:12.430 --> 00:07:14.210
+aunque asegúrate de revisar los detalles de compatibilidad
+
+00:07:14.210 --> 00:07:15.870
+de la plataforma si quieres ser compatibilidad de la plataforma,
+
+00:07:15.970 --> 00:07:16.650
+si quieres implementarlo.
+
+00:07:16.650 --> 00:07:18.430
+La cuestión es que las claves de acceso
+
+00:07:18.430 --> 00:07:19.950
+no son algo exótico ni experimental.
+
+00:07:20.630 --> 00:07:22.710
+Ya existen el hardware y el software convencionales.
+
+00:07:23.250 --> 00:07:24.850
+Una analogía rápida capta la idea central.
+
+00:07:25.570 --> 00:07:27.430
+Piensa en la clave pública como un buzón cerrado
+
+00:07:27.430 --> 00:07:28.710
+en el que cualquiera puede dejar cartas.
+
+00:07:29.370 --> 00:07:31.770
+La clave privada es la clave física que guardas en el bolsillo.
+
+00:07:32.370 --> 00:07:33.250
+Nunca abandona tu posesión.
+
+00:07:33.690 --> 00:07:35.450
+Cuando un sistema quiere comprobar tu identidad,
+
+00:07:35.590 --> 00:07:37.910
+es como colocar un sobre sellado en ese buzón.
+
+00:07:38.470 --> 00:07:39.770
+Solo tu clave privada puede abrirlo,
+
+00:07:39.890 --> 00:07:42.210
+demostrar que lo has visto y devolver una respuesta válida.
+
+00:07:42.210 --> 00:07:45.070
+Lo importante es que tu clave privada nunca viaja a ninguna parte.
+
+00:07:45.630 --> 00:07:47.170
+Permanece local a salvo interceptaciones.
+
+00:07:47.690 --> 00:07:49.370
+WebOden es el estándar que hace que esto funcione
+
+00:07:49.370 --> 00:07:50.850
+de forma coherente en todas las plataformas.
+
+00:07:51.210 --> 00:07:52.970
+No es un sistema propietario vinculado a un solo proveedor.
+
+00:07:53.730 --> 00:07:55.550
+WebOden es un estándar del sector compatible
+
+00:07:55.550 --> 00:07:57.050
+con los principales navegadores y plataformas.
+
+00:07:57.570 --> 00:07:59.690
+Esto significa que un empleado que inicie sesión en Chrome,
+
+00:07:59.790 --> 00:08:01.770
+Safari o Edge puede utilizar el mismo flujo seguro
+
+00:08:01.770 --> 00:08:03.530
+sin que tengas que crear una lógica independiente para el entorno.
+
+00:08:04.170 --> 00:08:05.950
+Al alinearte con un estándar reconocido,
+
+00:08:06.070 --> 00:08:07.330
+evitas la dependencia de un proveedor
+
+00:08:07.330 --> 00:08:09.490
+y la carga de mantenimiento a largo plazo para tu equipo.
+
+00:08:10.290 --> 00:08:11.190
+Entre operabilidades y muro.
+
+00:08:11.190 --> 00:08:12.810
+Con la clave de acceso.
+
+00:08:13.230 --> 00:08:15.410
+Cada ecosistema, Windows Hello, iOS Face ID,
+
+00:08:15.750 --> 00:08:17.410
+YubiKey se convierte en un par de claves
+
+00:08:17.410 --> 00:08:19.630
+del lado del cliente que sigue hablando el mismo idioma estándar.
+
+00:08:20.490 --> 00:08:23.290
+Diferencia de los códigos SMS o los tokens basados en aplicaciones,
+
+00:08:23.410 --> 00:08:25.650
+no hay credenciales reutilizables que los atacantes puedan utilizar.
+
+00:08:26.290 --> 00:08:27.550
+Incluso si alguien engaña a un usuario
+
+00:08:27.550 --> 00:08:28.850
+para que haga clic en un enlace falso,
+
+00:08:28.910 --> 00:08:30.310
+la clave de acceso no proporciona nada.
+
+00:08:31.310 --> 00:08:33.170
+El inicio de sesión simplemente no se realizará
+
+00:08:33.170 --> 00:08:34.830
+fuera de la combinación original del sitio y dispositivo.
+
+00:08:35.430 --> 00:08:37.110
+Otro cambio fundamental es lo que tu infraestructura
+
+00:08:37.110 --> 00:08:38.010
+ya no tiene que proteger.
+
+00:08:38.650 --> 00:08:39.690
+Con un sistema de contraseñas,
+
+00:08:39.690 --> 00:08:41.670
+los hashes o tokens almacenados en una base de datos
+
+00:08:41.670 --> 00:08:42.550
+son los objetivos principales.
+
+00:08:43.150 --> 00:08:45.030
+Los atacantes los roban y los revenden constantemente.
+
+00:08:45.510 --> 00:08:46.310
+Con las claves de acceso,
+
+00:08:46.450 --> 00:08:48.410
+una base de datos comprometida no revela nada de valor.
+
+00:08:48.790 --> 00:08:50.390
+Los servidores solo conservan claves públicas
+
+00:08:50.390 --> 00:08:52.630
+y estas por sí solas no pueden revertirse en credenciales válidas.
+
+00:08:53.410 --> 00:08:55.870
+El mercado del robo de credenciales pierde su materia prima,
+
+00:08:55.990 --> 00:08:57.350
+lo que rompe el ciclo de reutilización
+
+00:08:57.350 --> 00:08:59.490
+y reventa que impulsa tantas filtraciones en la actualidad.
+
+00:08:59.850 --> 00:09:01.470
+Por lo tanto, las ventajas se dan en dos vías.
+
+00:09:01.470 --> 00:09:04.110
+Para los usuarios, el proceso de inicio de sesión se vuelve a hacer.
+
+00:09:04.330 --> 00:09:06.530
+Nadie necesita recordar docenas de combinaciones complejas
+
+00:09:06.530 --> 00:09:07.690
+ni alternarlas en un calendario.
+
+00:09:08.430 --> 00:09:09.230
+Para las organizaciones,
+
+00:09:09.330 --> 00:09:11.610
+desaparece una de las superficies de ataque más grandes y costosas,
+
+00:09:11.750 --> 00:09:14.550
+lo que reduce los restablecimientos del servicio de asistencia técnica
+
+00:09:14.550 --> 00:09:16.290
+y elimina los secretos de contraseñas almacenados,
+
+00:09:16.390 --> 00:09:17.610
+libera tiempo, reduce el riesgo
+
+00:09:17.610 --> 00:09:19.910
+y evita innumerables llamadas por incidentes fuera de la hora laboral.
+
+00:09:20.330 --> 00:09:22.650
+El enfoque de autenticación se adapta a la forma en que las personas
+
+00:09:22.650 --> 00:09:25.070
+trabajan realmente en lugar de intentar forzar el comportamiento humano
+
+00:09:25.070 --> 00:09:25.950
+a una coherencia imposible.
+
+00:09:26.830 --> 00:09:27.550
+Esto no es hipotético.
+
+00:09:28.110 --> 00:09:30.090
+Las claves de acceso y webout ahora están activas
+
+00:09:30.090 --> 00:09:31.910
+dentro de los dispositivos que llevan los empleados
+
+00:09:31.910 --> 00:09:33.330
+y los navegadores que usan todos los días.
+
+00:09:33.930 --> 00:09:34.870
+Ya existen estándares,
+
+00:09:35.270 --> 00:09:36.650
+las implementaciones están madurando
+
+00:09:36.650 --> 00:09:38.710
+y el ecosistema es lo suficientemente estable
+
+00:09:38.710 --> 00:09:39.890
+como para que los equipos lo adopten
+
+00:09:39.890 --> 00:09:41.330
+sin tener que apostar por un software limitado.
+
+00:09:42.210 --> 00:09:44.030
+Y aquí está la parte que la mayoría de los desarrolladores
+
+00:09:44.030 --> 00:09:45.770
+no esperan incorporar esto a una aplicación.
+
+00:09:46.190 --> 00:09:48.770
+ASP.NET Core no significa reinventar tu pila
+
+00:09:48.770 --> 00:09:50.170
+ni escribir criptografía desde cero.
+
+00:09:50.970 --> 00:09:52.870
+De hecho, suele ser mucho más sencillo de lo que parece.
+
+00:09:53.650 --> 00:09:55.550
+En la siguiente sección veremos cómo se aplica esto
+
+00:09:55.550 --> 00:09:57.430
+realmente a una aplicación ASP.NET Core
+
+00:09:57.430 --> 00:09:58.970
+y lo poco que suele requerirse código,
+
+00:09:59.230 --> 00:10:01.470
+así como la creación de claves de acceso en ASP.NET Core.
+
+00:10:02.410 --> 00:10:03.350
+No reconstruirás la entidad.
+
+00:10:04.010 --> 00:10:05.290
+Añadirás nuevos puntos de conexión
+
+00:10:05.290 --> 00:10:06.810
+y reemplazarás la verificación de contraseñas
+
+00:10:06.810 --> 00:10:07.750
+con comprobaciones de clave.
+
+00:10:07.970 --> 00:10:10.510
+La creación de claves de acceso en ASP.NET Core
+
+00:10:10.510 --> 00:10:12.390
+no consiste tanto en derribar lo que ya funciona
+
+00:10:12.390 --> 00:10:14.950
+como en añadir una cerradura más segura a la misma puerta.
+
+00:10:15.450 --> 00:10:16.690
+En un proyecto de demostración sencillo,
+
+00:10:16.750 --> 00:10:18.090
+un desarrollador experimentado puede conseguir
+
+00:10:18.090 --> 00:10:19.410
+que un flujo de clave de acceso básico
+
+00:10:19.410 --> 00:10:20.290
+funcione en una sesión corta.
+
+00:10:20.730 --> 00:10:21.370
+Nota del editor.
+
+00:10:21.710 --> 00:10:23.110
+Evita prometer plazos exactos
+
+00:10:23.110 --> 00:10:24.410
+a menos que lo hayas probado tú mismo.
+
+00:10:24.410 --> 00:10:27.030
+Lo que a menudo parece un gran salto en seguridad
+
+00:10:27.030 --> 00:10:28.890
+es en realidad solo una cuestión
+
+00:10:28.890 --> 00:10:30.290
+de añadir las bibliotecas adecuadas
+
+00:10:30.290 --> 00:10:31.770
+y conectar los flujos a las herramientas
+
+00:10:31.770 --> 00:10:33.910
+que ASP.NET Core ya proporciona.
+
+00:10:34.770 --> 00:10:35.710
+Muchos desarrolladores asumen
+
+00:10:35.710 --> 00:10:37.610
+que WebAuth requiere una codificación criptográfica
+
+00:10:37.610 --> 00:10:38.550
+personalizada desde cero
+
+00:10:38.550 --> 00:10:39.750
+o una reescritura desde cero.
+
+00:10:40.050 --> 00:10:41.010
+En la práctica se trata más
+
+00:10:41.010 --> 00:10:42.310
+como si se actualizara un conjunto de desarrollo.
+
+00:10:42.750 --> 00:10:43.530
+Se cambia el mecanismo
+
+00:10:43.530 --> 00:10:44.970
+sin reconstruir toda la casa.
+
+00:10:46.010 --> 00:10:48.150
+ASP.NET Core hace que esto sea accesible
+
+00:10:48.150 --> 00:10:49.130
+porque su marco de identidad
+
+00:10:49.130 --> 00:10:50.270
+ya gestiona la mayor parte
+
+00:10:50.270 --> 00:10:51.710
+del ciclo de vida de la autenticación.
+
+00:10:52.230 --> 00:10:52.950
+No es necesario dominar
+
+00:10:52.950 --> 00:10:54.050
+la criptografía de curva elíptica
+
+00:10:54.050 --> 00:10:54.850
+para tener éxito en esto.
+
+00:10:55.370 --> 00:10:56.210
+Lo que sí se necesita
+
+00:10:56.210 --> 00:10:57.370
+es una imagen clara del flujo
+
+00:10:57.370 --> 00:10:58.910
+y los paquetes adecuados en el proyecto.
+
+00:10:59.610 --> 00:11:00.950
+Una vez que esas piezas están en su lugar,
+
+00:11:01.230 --> 00:11:02.730
+la configuración se vuelve menos intimidante.
+
+00:11:03.350 --> 00:11:04.650
+Incluso un desarrollador de nivel medio
+
+00:11:04.650 --> 00:11:05.790
+que trabaje dentro de una aplicación
+
+00:11:05.790 --> 00:11:07.010
+ASP.NET Core moderna
+
+00:11:07.010 --> 00:11:07.950
+puede hacer un progreso sólido
+
+00:11:07.950 --> 00:11:08.470
+con este enfoque.
+
+00:11:08.850 --> 00:11:09.570
+El primer paso es habilitar WebAuth
+
+00:11:09.570 --> 00:11:11.070
+a través de una biblioteca
+
+00:11:11.070 --> 00:11:12.110
+que reconoce claves de acceso.
+
+00:11:13.190 --> 00:11:14.770
+Ya existen paquetes de código abierto
+
+00:11:14.770 --> 00:11:16.490
+bien compatibles para ASP.NET Core
+
+00:11:16.490 --> 00:11:17.450
+que exponen puntos finales
+
+00:11:17.450 --> 00:11:18.330
+que gestionan el protocolo
+
+00:11:18.330 --> 00:11:19.510
+desafío-respuesta de WebAuth
+
+00:11:19.510 --> 00:11:20.090
+por usted.
+
+00:11:20.910 --> 00:11:22.190
+Pues registra el servicio y los programas.
+
+00:11:22.610 --> 00:11:23.590
+CS o la startup
+
+00:11:23.590 --> 00:11:24.730
+proporciona la configuración
+
+00:11:24.730 --> 00:11:25.930
+como el nombre de usuario de confianza
+
+00:11:25.930 --> 00:11:26.650
+y el dominio de origen
+
+00:11:26.650 --> 00:11:27.570
+y la aplicación puede entonces
+
+00:11:27.570 --> 00:11:28.830
+hablar el idioma de las claves de acceso
+
+00:11:28.830 --> 00:11:29.390
+sin llamada de acceso
+
+00:11:29.390 --> 00:11:30.690
+sin llamadas criptográficas directas.
+
+00:11:31.290 --> 00:11:32.290
+Esos detalles de bajo nivel
+
+00:11:32.290 --> 00:11:33.230
+se resumen en dependencias
+
+00:11:33.230 --> 00:11:34.070
+de servicio manejables
+
+00:11:34.070 --> 00:11:34.910
+que modificas a través
+
+00:11:34.910 --> 00:11:35.630
+de la configuración
+
+00:11:35.630 --> 00:11:36.530
+no de código personalizado.
+
+00:11:36.850 --> 00:11:37.930
+Una vez que la base esté en su lugar,
+
+00:11:38.070 --> 00:11:39.330
+piensa en cómo funciona el registro.
+
+00:11:39.750 --> 00:11:40.810
+Un usuario necesita vincular
+
+00:11:40.810 --> 00:11:41.970
+su dispositivo administrador
+
+00:11:41.970 --> 00:11:42.870
+de cuentas a tu aplicación.
+
+00:11:43.690 --> 00:11:44.210
+Añades un botón
+
+00:11:44.210 --> 00:11:45.190
+para registrar la clave de acceso
+
+00:11:45.190 --> 00:11:45.770
+en la interfaz de su.
+
+00:11:46.190 --> 00:11:46.750
+Al pulsarlo,
+
+00:11:46.750 --> 00:11:47.470
+el servidor emite
+
+00:11:47.470 --> 00:11:48.790
+un desafío criptográfico aleatorio.
+
+00:11:49.230 --> 00:11:50.050
+El dispositivo del usuario
+
+00:11:50.050 --> 00:11:50.910
+Windows Hello Touch ID
+
+00:11:50.910 --> 00:11:51.410
+o Face ID
+
+00:11:51.410 --> 00:11:51.890
+o Face ID
+
+00:11:51.890 --> 00:11:52.630
+recibe la solicitud.
+
+00:11:53.230 --> 00:11:54.010
+Después de que el usuario
+
+00:11:54.010 --> 00:11:54.910
+otorga el consentimiento
+
+00:11:54.910 --> 00:11:56.090
+mediante huella digital o mirada,
+
+00:11:56.190 --> 00:11:56.930
+el dispositivo genera
+
+00:11:56.930 --> 00:11:58.190
+un par de claves único para tu sitio.
+
+00:11:58.830 --> 00:11:59.530
+La parte pública
+
+00:11:59.530 --> 00:12:00.670
+se envía de vuelta a tu servidor
+
+00:12:00.670 --> 00:12:01.290
+y se almacena
+
+00:12:01.290 --> 00:12:02.190
+en el registro de su usuario.
+
+00:12:02.930 --> 00:12:03.510
+Desde el punto de vista
+
+00:12:03.510 --> 00:12:04.550
+del usuario hizo clic una vez.
+
+00:12:05.110 --> 00:12:05.750
+Desde el punto de vista
+
+00:12:05.750 --> 00:12:06.250
+de tus servidores
+
+00:12:06.250 --> 00:12:07.310
+crea una clave pública
+
+00:12:07.310 --> 00:12:07.890
+duradera lista
+
+00:12:07.890 --> 00:12:08.990
+para inicios de sesión seguros.
+
+00:12:09.350 --> 00:12:10.210
+El flujo de inicio de sesión
+
+00:12:10.210 --> 00:12:11.010
+sigue la misma secuencia
+
+00:12:11.010 --> 00:12:11.710
+de desafío y respuesta.
+
+00:12:12.570 --> 00:12:13.090
+En lugar de escribir
+
+00:12:13.090 --> 00:12:13.770
+una contraseña,
+
+00:12:13.870 --> 00:12:14.430
+el usuario selecciona
+
+00:12:14.430 --> 00:12:15.490
+Iniciar sesión clave de acceso.
+
+00:12:16.750 --> 00:12:17.770
+Servidor envía un desafío.
+
+00:12:18.090 --> 00:12:18.990
+El dispositivo responde
+
+00:12:18.990 --> 00:12:19.470
+con una firma
+
+00:12:19.470 --> 00:12:20.610
+utilizando la clave privada,
+
+00:12:20.850 --> 00:12:21.310
+lo que demuestra
+
+00:12:21.310 --> 00:12:22.190
+que controla la credencial
+
+00:12:22.190 --> 00:12:23.010
+sin exponerla nunca.
+
+00:12:23.630 --> 00:12:24.310
+Verificas la firma
+
+00:12:24.310 --> 00:12:25.590
+con la clave pública almacenada.
+
+00:12:26.550 --> 00:12:27.210
+La autenticación
+
+00:12:27.210 --> 00:12:28.450
+se completa en milisegundos,
+
+00:12:28.550 --> 00:12:29.110
+todo sin escribir,
+
+00:12:29.190 --> 00:12:30.170
+rotar ni pegar códigos.
+
+00:12:31.070 --> 00:12:31.910
+Es rápida para el usuario,
+
+00:12:32.030 --> 00:12:32.470
+pero hermética
+
+00:12:32.470 --> 00:12:33.690
+desde una perspectiva de seguridad.
+
+00:12:34.650 --> 00:12:35.190
+Si utilizas
+
+00:12:35.190 --> 00:12:36.470
+ASP.NET Core Identity,
+
+00:12:36.590 --> 00:12:37.190
+esta integración
+
+00:12:37.190 --> 00:12:38.050
+no es disruptiva.
+
+00:12:39.090 --> 00:12:39.570
+Sigues dependiendo
+
+00:12:39.570 --> 00:12:40.070
+de las identidades
+
+00:12:40.070 --> 00:12:41.010
+basadas en notificaciones
+
+00:12:41.010 --> 00:12:41.630
+y la autenticación
+
+00:12:41.630 --> 00:12:42.190
+mediante cookies.
+
+00:12:42.430 --> 00:12:42.850
+La diferencia
+
+00:12:42.850 --> 00:12:43.310
+es el origen
+
+00:12:43.310 --> 00:12:43.950
+de las credenciales.
+
+00:12:44.350 --> 00:12:44.970
+En lugar de mantener
+
+00:12:44.970 --> 00:12:45.850
+los hashes de contraseña
+
+00:12:45.850 --> 00:12:46.370
+no hace datos,
+
+00:12:46.470 --> 00:12:47.370
+almacena las claves públicas
+
+00:12:47.370 --> 00:12:47.690
+por usuario.
+
+00:12:47.890 --> 00:12:48.330
+Los ataques
+
+00:12:48.330 --> 00:12:49.210
+de descifrado de hash
+
+00:12:49.210 --> 00:12:49.790
+desaparecen
+
+00:12:49.790 --> 00:12:50.770
+y los volcados de credenciales
+
+00:12:50.770 --> 00:12:51.310
+no se traducen
+
+00:12:51.310 --> 00:12:51.970
+en datos utilizables
+
+00:12:51.970 --> 00:12:52.510
+para los atacantes.
+
+00:12:52.910 --> 00:12:53.310
+Mejor aún,
+
+00:12:53.510 --> 00:12:54.130
+las claves de acceso
+
+00:12:54.130 --> 00:12:54.850
+pueden coexistir
+
+00:12:54.850 --> 00:12:55.510
+con tus credenciales
+
+00:12:55.510 --> 00:12:55.950
+existentes
+
+00:12:55.950 --> 00:12:56.790
+durante la implementación.
+
+00:12:58.230 --> 00:12:59.310
+Consejo para desarrolladores,
+
+00:12:59.430 --> 00:12:59.790
+piensa en ello,
+
+00:12:59.870 --> 00:13:00.350
+cómo en ampliar
+
+00:13:00.350 --> 00:13:01.150
+tu registro de usuario
+
+00:13:01.150 --> 00:13:02.270
+con un nuevo tipo de credencial
+
+00:13:02.270 --> 00:13:03.010
+en lugar de reemplazar
+
+00:13:03.010 --> 00:13:03.710
+todo el sistema a una vez.
+
+00:13:03.950 --> 00:13:04.510
+Esta es una lista
+
+00:13:04.510 --> 00:13:04.950
+de verificación
+
+00:13:04.950 --> 00:13:05.470
+que puedes seguir
+
+00:13:05.470 --> 00:13:06.090
+para una demostración.
+
+00:13:06.650 --> 00:13:07.270
+Añade una biblioteca
+
+00:13:07.270 --> 00:13:07.870
+de claves de acceso
+
+00:13:07.870 --> 00:13:08.630
+a autenticación web
+
+00:13:08.630 --> 00:13:09.150
+a tu proyecto
+
+00:13:09.150 --> 00:13:10.130
+de S.NET Core.
+
+00:13:10.570 --> 00:13:11.170
+Registre el servicio
+
+00:13:11.170 --> 00:13:11.950
+en el programa o inicio.
+
+00:13:12.790 --> 00:13:13.210
+Crea un punto
+
+00:13:13.210 --> 00:13:14.110
+de conexión de registro
+
+00:13:14.110 --> 00:13:14.830
+que emite un desafío
+
+00:13:14.830 --> 00:13:15.810
+y almacene la clave pública.
+
+00:13:16.670 --> 00:13:17.370
+Crea un punto final
+
+00:13:17.370 --> 00:13:18.010
+de autenticación
+
+00:13:18.010 --> 00:13:18.810
+que envíe un desafío
+
+00:13:18.810 --> 00:13:19.710
+y verifique las firmas
+
+00:13:19.710 --> 00:13:20.690
+a través del frontend
+
+00:13:20.690 --> 00:13:21.790
+con el navegador.
+
+00:13:22.250 --> 00:13:22.830
+Credenciales tanto
+
+00:13:22.830 --> 00:13:23.330
+para el registro
+
+00:13:23.330 --> 00:13:23.970
+como para el inicio de S.
+
+00:13:24.370 --> 00:13:25.210
+Confirme que su origen
+
+00:13:25.210 --> 00:13:25.990
+y configuración principal
+
+00:13:25.990 --> 00:13:26.650
+sean correctos.
+
+00:13:27.610 --> 00:13:28.110
+Esta secuencia
+
+00:13:28.110 --> 00:13:28.990
+proporciona una estructura
+
+00:13:28.990 --> 00:13:29.390
+de trabajo
+
+00:13:29.390 --> 00:13:30.350
+sin ahogarse en detalles.
+
+00:13:30.990 --> 00:13:31.630
+Una nota rápida
+
+00:13:31.630 --> 00:13:32.490
+sobre el requisito de Lento.
+
+00:13:33.250 --> 00:13:34.110
+Confirme la documentación
+
+00:13:34.110 --> 00:13:34.710
+de la plataforma
+
+00:13:34.710 --> 00:13:35.610
+para obtener detalles
+
+00:13:35.610 --> 00:13:36.370
+pero los navegadores
+
+00:13:36.370 --> 00:13:37.610
+suelen exigir contextos seguros.
+
+00:13:38.110 --> 00:13:39.250
+Eso significa HTTPS
+
+00:13:39.250 --> 00:13:40.190
+con orígenes configurados
+
+00:13:40.190 --> 00:13:40.790
+correctamente
+
+00:13:40.790 --> 00:13:41.790
+si desea que las pruebas
+
+00:13:41.790 --> 00:13:42.770
+y los inicios de sesión
+
+00:13:42.770 --> 00:13:43.990
+se realicen correctamente.
+
+00:13:44.930 --> 00:13:45.630
+Nota del editor
+
+00:13:45.630 --> 00:13:46.830
+Agregue enlaces oficiales
+
+00:13:46.830 --> 00:13:47.470
+y planea dirigir
+
+00:13:47.470 --> 00:13:48.050
+a los espectadores
+
+00:13:48.050 --> 00:13:49.010
+a notas de compatibilidad
+
+00:13:49.010 --> 00:13:49.650
+de detalladas.
+
+00:13:50.330 --> 00:13:50.910
+La reacción común
+
+00:13:50.910 --> 00:13:51.430
+de los equipos
+
+00:13:51.430 --> 00:13:52.230
+que han implementado esto
+
+00:13:52.230 --> 00:13:52.730
+es sorpresa
+
+00:13:52.730 --> 00:13:53.250
+por lo fluido
+
+00:13:53.250 --> 00:13:54.110
+que parece el proceso.
+
+00:13:55.090 --> 00:13:55.670
+Trabajo se reduce
+
+00:13:55.670 --> 00:13:56.430
+rápidamente a una lista
+
+00:13:56.430 --> 00:13:56.850
+de verificación.
+
+00:13:57.330 --> 00:13:58.310
+Importe la biblioteca,
+
+00:13:58.710 --> 00:13:59.430
+registre el servicio,
+
+00:13:59.990 --> 00:14:01.170
+configure sus puntos finales
+
+00:14:01.170 --> 00:14:01.950
+y conecte la API
+
+00:14:01.950 --> 00:14:02.510
+del navegador.
+
+00:14:03.190 --> 00:14:04.110
+Cada paso está documentado
+
+00:14:04.110 --> 00:14:04.810
+porque está construyendo
+
+00:14:04.810 --> 00:14:05.870
+solo un estándar reconocido.
+
+00:14:06.750 --> 00:14:07.370
+Esa coherencia
+
+00:14:07.370 --> 00:14:08.030
+es lo que permite
+
+00:14:08.030 --> 00:14:08.650
+que los usuarios
+
+00:14:08.650 --> 00:14:09.910
+de Chrome, Safari y Edge
+
+00:14:09.910 --> 00:14:11.870
+sigan el mismo flujo.
+
+00:14:11.950 --> 00:14:12.710
+Una vez implementado
+
+00:14:12.710 --> 00:14:13.570
+la recompensa es diferente
+
+00:14:13.570 --> 00:14:14.270
+para diferentes partes.
+
+00:14:14.810 --> 00:14:15.410
+Para los equipos
+
+00:14:15.410 --> 00:14:15.890
+de desarrollo
+
+00:14:15.890 --> 00:14:17.030
+reemplaza clases enteras
+
+00:14:17.030 --> 00:14:17.410
+de riesgo
+
+00:14:17.410 --> 00:14:17.950
+con un modelo
+
+00:14:17.950 --> 00:14:18.550
+de credenciales
+
+00:14:18.550 --> 00:14:19.350
+más simple y claro.
+
+00:14:20.510 --> 00:14:21.270
+Para el personal de TI
+
+00:14:21.270 --> 00:14:22.150
+disminuye la sobrecarga
+
+00:14:22.150 --> 00:14:22.690
+de restablecimiento
+
+00:14:22.690 --> 00:14:23.050
+de contras.
+
+00:14:23.490 --> 00:14:24.610
+Para los líderes empresariales
+
+00:14:24.610 --> 00:14:25.610
+evita el robo de credenciales
+
+00:14:25.610 --> 00:14:26.290
+al tiempo que se ofrece
+
+00:14:26.290 --> 00:14:27.010
+a los usuarios finales
+
+00:14:27.010 --> 00:14:27.430
+una experiencia
+
+00:14:27.430 --> 00:14:28.390
+de inicio de sesión más rápida.
+
+00:14:28.390 --> 00:14:29.390
+Todo el esfuerzo
+
+00:14:29.390 --> 00:14:30.310
+se integra estrechamente
+
+00:14:30.310 --> 00:14:30.810
+con el marco
+
+00:14:30.810 --> 00:14:31.470
+que ya se utiliza
+
+00:14:31.470 --> 00:14:32.150
+en lugar de forzar
+
+00:14:32.150 --> 00:14:33.490
+dolorosas reescrituras.
+
+00:14:34.330 --> 00:14:34.810
+Y todo esto
+
+00:14:34.810 --> 00:14:35.550
+lleva a la pregunta real.
+
+00:14:35.930 --> 00:14:36.490
+Una vez que las claves
+
+00:14:36.490 --> 00:14:37.330
+de acceso están activas
+
+00:14:37.330 --> 00:14:37.830
+¿cómo se siente
+
+00:14:37.830 --> 00:14:38.570
+el inicio de sesión real
+
+00:14:38.570 --> 00:14:39.070
+para las personas
+
+00:14:39.070 --> 00:14:39.570
+que las utilizan
+
+00:14:39.570 --> 00:14:39.970
+todos los días?
+
+00:14:41.050 --> 00:14:41.430
+El cambio
+
+00:14:41.430 --> 00:14:42.230
+de la experiencia de usuario.
+
+00:14:42.670 --> 00:14:43.050
+Cuando la gente
+
+00:14:43.050 --> 00:14:43.930
+habla de una mayor seguridad
+
+00:14:43.930 --> 00:14:44.630
+a menudo se imagina
+
+00:14:44.630 --> 00:14:45.490
+pasos adicionales,
+
+00:14:45.570 --> 00:14:46.210
+códigos adicionales
+
+00:14:46.210 --> 00:14:47.110
+o fricción adicionales
+
+00:14:47.110 --> 00:14:47.670
+o fricción adicional.
+
+00:14:47.790 --> 00:14:48.470
+Las claves de acceso
+
+00:14:48.470 --> 00:14:49.490
+invierten esa expectativa
+
+00:14:49.490 --> 00:14:50.150
+al hacer que el proceso
+
+00:14:50.150 --> 00:14:50.770
+de inicio de sesión
+
+00:14:50.770 --> 00:14:51.510
+parezca casi invisible.
+
+00:14:52.510 --> 00:14:53.370
+En lugar de memorizar
+
+00:14:53.370 --> 00:14:54.330
+cadenas de caracteres
+
+00:14:54.330 --> 00:14:55.270
+o lidiar con pantallas
+
+00:14:55.270 --> 00:14:55.890
+de reinicio,
+
+00:14:56.190 --> 00:14:57.190
+el usuario coloca un dedo
+
+00:14:57.190 --> 00:14:57.730
+en un sensor
+
+00:14:57.730 --> 00:14:58.690
+o mira una cámara
+
+00:14:58.690 --> 00:14:59.570
+y se autentica.
+
+00:15:00.670 --> 00:15:01.510
+Desde su perspectiva
+
+00:15:01.510 --> 00:15:02.070
+se siente igual
+
+00:15:02.070 --> 00:15:02.530
+que desbloquear
+
+00:15:02.530 --> 00:15:03.270
+un teléfono rápido
+
+00:15:03.270 --> 00:15:03.790
+intuitivo
+
+00:15:03.790 --> 00:15:04.730
+y apenas perceptible.
+
+00:15:05.790 --> 00:15:06.170
+La seguridad
+
+00:15:06.170 --> 00:15:07.190
+se ejecuta en segundo plano
+
+00:15:07.190 --> 00:15:08.010
+mientras que la experiencia
+
+00:15:08.010 --> 00:15:08.770
+se siente como parte
+
+00:15:08.770 --> 00:15:09.690
+del flujo de trabajo natural.
+
+00:15:10.390 --> 00:15:11.050
+La primera interacción
+
+00:15:11.050 --> 00:15:11.790
+que tiene un usuario
+
+00:15:11.790 --> 00:15:12.470
+es el registro
+
+00:15:12.470 --> 00:15:13.450
+e incluso eso es sencillo.
+
+00:15:14.430 --> 00:15:15.290
+Hace clic en un botón
+
+00:15:15.290 --> 00:15:16.430
+para registrar la clave de acceso
+
+00:15:16.430 --> 00:15:17.350
+o confirma mediante algo
+
+00:15:17.350 --> 00:15:18.090
+como Windows Hello
+
+00:15:18.090 --> 00:15:18.650
+o Face ID
+
+00:15:18.650 --> 00:15:19.630
+y se crea un par de claves
+
+00:15:19.630 --> 00:15:20.250
+para su cuenta.
+
+00:15:21.370 --> 00:15:21.970
+Todo ese proceso
+
+00:15:21.970 --> 00:15:22.690
+lleva unos segundos.
+
+00:15:22.690 --> 00:15:24.350
+A partir de ese momento
+
+00:15:24.350 --> 00:15:24.890
+no es necesario
+
+00:15:24.890 --> 00:15:25.750
+repetir contraseñas
+
+00:15:25.750 --> 00:15:26.390
+ni gestionar reglas
+
+00:15:26.390 --> 00:15:26.930
+sobre rotaciones
+
+00:15:26.930 --> 00:15:27.470
+y complejidad.
+
+00:15:28.190 --> 00:15:29.150
+Una rápida confirmación
+
+00:15:29.150 --> 00:15:29.750
+en la configuración
+
+00:15:29.750 --> 00:15:30.490
+y la cuenta estará lista.
+
+00:15:31.050 --> 00:15:31.590
+Tras el registro
+
+00:15:31.590 --> 00:15:32.670
+los inicios de sesión cotidiana
+
+00:15:32.670 --> 00:15:33.770
+no se vuelven casi sin esfuerzo.
+
+00:15:34.570 --> 00:15:35.430
+Se verifica un desafío
+
+00:15:35.430 --> 00:15:35.890
+del servidor
+
+00:15:35.890 --> 00:15:36.690
+con la clave privada
+
+00:15:36.690 --> 00:15:37.390
+del dispositivo
+
+00:15:37.390 --> 00:15:38.610
+y el usuario no ve
+
+00:15:38.610 --> 00:15:40.090
+ningún intercambio técnico.
+
+00:15:40.810 --> 00:15:41.430
+Para ello se iniciar
+
+00:15:41.430 --> 00:15:42.070
+sesión se convierte
+
+00:15:42.070 --> 00:15:42.550
+en un solo paso
+
+00:15:42.550 --> 00:15:43.190
+una huella digital
+
+00:15:43.190 --> 00:15:43.850
+o un vistazo rápido.
+
+00:15:44.350 --> 00:15:44.770
+Compare eso
+
+00:15:44.770 --> 00:15:45.950
+con escribir un correo electrónico
+
+00:15:45.950 --> 00:15:47.170
+adivinar la contraseña correcta
+
+00:15:47.170 --> 00:15:47.810
+resolver un CAPTCHA
+
+00:15:47.810 --> 00:15:48.770
+y obtener un segundo código
+
+00:15:48.770 --> 00:15:49.630
+en todos los dispositivos.
+
+00:15:49.630 --> 00:15:50.970
+¿Prefieres pasar 10 minutos
+
+00:15:50.970 --> 00:15:51.890
+restableciendo cuentas
+
+00:15:51.890 --> 00:15:53.250
+o 10 segundos iniciando sesión?
+
+00:15:53.950 --> 00:15:54.790
+Es ese contraste.
+
+00:15:54.910 --> 00:15:55.310
+Menos pasos
+
+00:15:55.310 --> 00:15:56.370
+con una protección más sólida
+
+00:15:56.370 --> 00:15:57.170
+lo que hace que la diferencia
+
+00:15:57.170 --> 00:15:58.270
+sea tan convincente.
+
+00:15:59.030 --> 00:15:59.530
+La continuidad
+
+00:15:59.530 --> 00:16:00.170
+entre dispositivos
+
+00:16:00.170 --> 00:16:00.670
+es otro elemento.
+
+00:16:01.290 --> 00:16:02.150
+Las claves de acceso
+
+00:16:02.150 --> 00:16:02.810
+no están encadenadas
+
+00:16:02.810 --> 00:16:03.190
+a una máquina.
+
+00:16:03.570 --> 00:16:04.330
+Algunos administradores
+
+00:16:04.330 --> 00:16:04.890
+de contraseñas
+
+00:16:04.890 --> 00:16:05.730
+ahora emiten la sincronización
+
+00:16:05.730 --> 00:16:06.310
+de claves de acceso
+
+00:16:06.310 --> 00:16:06.910
+entre claves de acceso
+
+00:16:06.910 --> 00:16:07.590
+entre los dispositivos.
+
+00:16:07.750 --> 00:16:08.690
+Esta compatibilidad varía
+
+00:16:08.690 --> 00:16:09.650
+y debe verificarse
+
+00:16:09.650 --> 00:16:10.130
+en cada entorno
+
+00:16:10.130 --> 00:16:10.950
+antes de la implementación.
+
+00:16:11.350 --> 00:16:11.770
+Esto significa
+
+00:16:11.770 --> 00:16:12.350
+que los empleados
+
+00:16:12.350 --> 00:16:12.730
+que cambian
+
+00:16:12.730 --> 00:16:13.610
+de un portátil de trabajo
+
+00:16:13.610 --> 00:16:14.510
+a una tableta doméstica
+
+00:16:14.510 --> 00:16:15.270
+y a un teléfono personal
+
+00:16:15.270 --> 00:16:15.870
+no tienen que volver
+
+00:16:19.630 --> 00:16:20.350
+Esta flexibilidad
+
+00:16:20.350 --> 00:16:21.110
+produce aún más
+
+00:16:21.110 --> 00:16:21.890
+la fricción repetitiva
+
+00:16:21.890 --> 00:16:22.550
+y la confusión.
+
+00:16:23.230 --> 00:16:24.150
+La reserva y la recuperación
+
+00:16:24.150 --> 00:16:24.930
+también merecen atención.
+
+00:16:25.550 --> 00:16:26.330
+Seguridad no se trata
+
+00:16:26.330 --> 00:16:26.890
+solo del inicio
+
+00:16:26.890 --> 00:16:27.470
+de sesión diaria.
+
+00:16:27.890 --> 00:16:28.810
+Se trata de lo que ocurre
+
+00:16:28.810 --> 00:16:29.890
+cuando alguien pierde un teléfono
+
+00:16:29.890 --> 00:16:31.230
+o olvida que registra un dispositivo.
+
+00:16:31.830 --> 00:16:32.770
+La práctica recomendada
+
+00:16:32.770 --> 00:16:33.290
+es recomendar
+
+00:16:33.290 --> 00:16:33.970
+a todos los usuarios
+
+00:16:33.970 --> 00:16:34.550
+que registren
+
+00:16:34.550 --> 00:16:35.290
+al menos una clave
+
+00:16:35.290 --> 00:16:36.130
+de acceso secundaria
+
+00:16:36.130 --> 00:16:37.450
+como otro dispositivo
+
+00:16:37.450 --> 00:16:38.410
+o una clave de seguridad
+
+00:16:38.410 --> 00:16:38.870
+de hardware
+
+00:16:38.870 --> 00:16:39.630
+y asegurarse
+
+00:16:39.630 --> 00:16:40.690
+de que el departamento de TI
+
+00:16:40.690 --> 00:16:41.870
+publique un flujo de recuperación
+
+00:16:41.870 --> 00:16:42.470
+que podría implicar
+
+00:16:42.470 --> 00:16:43.030
+una recuperación
+
+00:16:43.030 --> 00:16:43.690
+de la cuenta iniciada
+
+00:16:43.690 --> 00:16:44.370
+por el administrador
+
+00:16:44.370 --> 00:16:45.510
+o un proceso de restablecimiento
+
+00:16:45.510 --> 00:16:45.910
+gestionado
+
+00:16:45.910 --> 00:16:46.750
+por el departamento de TI.
+
+00:16:47.290 --> 00:16:47.990
+La clave es tener
+
+00:16:47.990 --> 00:16:48.630
+la recuperación
+
+00:16:48.630 --> 00:16:49.590
+claramente planificada
+
+00:16:49.590 --> 00:16:49.930
+y probada
+
+00:16:49.930 --> 00:16:50.610
+antes de implementar
+
+00:16:50.610 --> 00:16:51.250
+las claves de acceso
+
+00:16:51.250 --> 00:16:51.710
+a gran escala
+
+00:16:51.710 --> 00:16:52.290
+para que los usuarios
+
+00:16:52.290 --> 00:16:52.890
+no se queden tirados
+
+00:16:52.890 --> 00:16:53.530
+cuando algo salgamos.
+
+00:16:54.490 --> 00:16:55.110
+Las claves de seguridad
+
+00:16:55.110 --> 00:16:55.490
+de hardware
+
+00:16:55.490 --> 00:16:56.410
+también siguen siendo valiosas
+
+00:16:56.410 --> 00:16:57.310
+para funciones de alto riesgo.
+
+00:16:57.890 --> 00:16:58.410
+Una YubiKey
+
+00:16:58.410 --> 00:16:59.310
+o un dispositivo similar
+
+00:16:59.310 --> 00:17:00.010
+sirve como una copia
+
+00:17:00.010 --> 00:17:00.750
+de seguridad resistente
+
+00:17:00.750 --> 00:17:01.350
+que funcione incluso
+
+00:17:01.350 --> 00:17:02.110
+si el teléfono del usuario
+
+00:17:02.110 --> 00:17:02.810
+se pierde o se daña.
+
+00:17:03.370 --> 00:17:04.190
+Para los equipos de TI
+
+00:17:04.190 --> 00:17:04.790
+eso significa
+
+00:17:04.790 --> 00:17:05.830
+una recuperación sencilla
+
+00:17:05.830 --> 00:17:06.470
+sin debilitar
+
+00:17:06.470 --> 00:17:07.190
+la seguridad general.
+
+00:17:08.250 --> 00:17:08.850
+Para los usuarios
+
+00:17:08.850 --> 00:17:09.730
+es una pequeña credencial
+
+00:17:09.730 --> 00:17:10.350
+de copia de seguridad
+
+00:17:10.350 --> 00:17:11.250
+que se coloca en un llavero
+
+00:17:11.250 --> 00:17:12.330
+requiere poca explicación.
+
+00:17:13.070 --> 00:17:13.770
+Opciones como esta
+
+00:17:13.770 --> 00:17:14.710
+garantizan que las claves
+
+00:17:14.710 --> 00:17:15.070
+de acceso
+
+00:17:15.070 --> 00:17:15.630
+no solo cubran
+
+00:17:15.630 --> 00:17:16.210
+el camino fácil
+
+00:17:16.210 --> 00:17:16.610
+sino también
+
+00:17:16.610 --> 00:17:17.350
+los casos extremos
+
+00:17:17.350 --> 00:17:17.750
+menos común.
+
+00:17:18.530 --> 00:17:19.170
+Lo que desaparece
+
+00:17:19.170 --> 00:17:19.850
+de la experiencia diaria
+
+00:17:19.850 --> 00:17:20.750
+es la carga cognitiva.
+
+00:17:21.770 --> 00:17:22.270
+Los empleados
+
+00:17:22.270 --> 00:17:23.050
+ya no hacen malabares
+
+00:17:23.050 --> 00:17:24.170
+con docenas de contraseñas,
+
+00:17:24.450 --> 00:17:25.490
+realizan pequeñas variaciones
+
+00:17:25.490 --> 00:17:26.150
+entre sistemas
+
+00:17:26.150 --> 00:17:26.750
+o recuerdan
+
+00:17:26.750 --> 00:17:27.790
+cuándo caduca cada una.
+
+00:17:28.590 --> 00:17:29.110
+No desperdician
+
+00:17:29.110 --> 00:17:29.750
+capacidad mental
+
+00:17:29.750 --> 00:17:30.450
+resolviendo problemas
+
+00:17:30.450 --> 00:17:31.070
+de inicio de sesión
+
+00:17:31.070 --> 00:17:31.630
+o preocupándose
+
+00:17:31.630 --> 00:17:32.370
+por cuentas bloqueadas.
+
+00:17:32.730 --> 00:17:33.430
+Los inicios de sesión
+
+00:17:33.430 --> 00:17:33.950
+más sencillos
+
+00:17:33.950 --> 00:17:34.770
+y basados en dispositivos
+
+00:17:34.770 --> 00:17:35.630
+eliminan los errores humanos
+
+00:17:35.630 --> 00:17:36.250
+de los que se aprovechan
+
+00:17:36.250 --> 00:17:36.670
+los atacantes
+
+00:17:36.670 --> 00:17:37.190
+y al mismo tiempo
+
+00:17:40.350 --> 00:17:41.570
+el proceso deja de ser
+
+00:17:41.570 --> 00:17:42.230
+una tarea ardua
+
+00:17:42.230 --> 00:17:43.150
+y se convierte simplemente
+
+00:17:43.150 --> 00:17:43.790
+en otra parte
+
+00:17:43.790 --> 00:17:44.430
+del funcionamiento
+
+00:17:44.430 --> 00:17:45.450
+del propio dispositivo.
+
+00:17:45.810 --> 00:17:46.510
+El impacto más amplio
+
+00:17:46.510 --> 00:17:46.850
+es cultural.
+
+00:17:47.330 --> 00:17:47.830
+Cuando los flujos
+
+00:17:47.830 --> 00:17:48.430
+de inicio de sesión
+
+00:17:48.430 --> 00:17:49.150
+son tan sencillos
+
+00:17:49.150 --> 00:17:49.650
+los empleados
+
+00:17:49.650 --> 00:17:50.190
+dejan de pensar
+
+00:17:50.190 --> 00:17:50.670
+en la seguridad
+
+00:17:50.670 --> 00:17:51.210
+como un bloqueo
+
+00:17:51.210 --> 00:17:51.890
+que los ralentiza.
+
+00:17:52.410 --> 00:17:53.470
+Se mimetiza con el trasfondo
+
+00:17:53.470 --> 00:17:54.090
+y hace su trabajo
+
+00:17:54.090 --> 00:17:54.850
+sin entrometerse.
+
+00:17:55.530 --> 00:17:56.510
+Una protección más sólida
+
+00:17:56.510 --> 00:17:57.210
+parece más rápida
+
+00:17:57.210 --> 00:17:57.990
+en lugar de más lenta.
+
+00:17:58.270 --> 00:17:59.310
+Una compensación inusual
+
+00:17:59.310 --> 00:17:59.650
+en la mayoría
+
+00:17:59.650 --> 00:18:00.730
+de los despliegues tecnológicos.
+
+00:18:01.330 --> 00:18:02.170
+Ese cambio oculto
+
+00:18:02.170 --> 00:18:02.570
+en el que
+
+00:18:02.570 --> 00:18:03.410
+la usabilidad
+
+00:18:03.410 --> 00:18:03.950
+y la seguridad
+
+00:18:03.950 --> 00:18:04.990
+se refuerzan mutuamente
+
+00:18:04.990 --> 00:18:05.530
+en lugar de ir
+
+00:18:05.530 --> 00:18:06.350
+en direcciones opuestas
+
+00:18:10.350 --> 00:18:10.830
+y ese cambio
+
+00:18:10.830 --> 00:18:11.450
+no se trata sólo
+
+00:18:11.450 --> 00:18:11.850
+de lo fluido
+
+00:18:11.850 --> 00:18:12.750
+que parezca a simple vista.
+
+00:18:13.810 --> 00:18:14.810
+La reducción de los reinicios,
+
+00:18:14.910 --> 00:18:15.330
+la continuidad
+
+00:18:15.330 --> 00:18:16.050
+entre dispositivos
+
+00:18:16.050 --> 00:18:17.130
+y las estrategias de respaldo
+
+00:18:17.130 --> 00:18:17.610
+se traducen
+
+00:18:17.610 --> 00:18:18.410
+en menos interrupciones
+
+00:18:18.410 --> 00:18:19.590
+y menos tiempo perdido.
+
+00:18:20.210 --> 00:18:20.790
+Para las personas
+
+00:18:20.790 --> 00:18:21.650
+se trata de comodidad
+
+00:18:21.650 --> 00:18:22.610
+pero para las organizaciones
+
+00:18:22.610 --> 00:18:23.650
+está directamente relacionado
+
+00:18:23.650 --> 00:18:24.450
+con la reducción de costes
+
+00:18:24.450 --> 00:18:25.310
+y el aumento de la productividad
+
+00:18:25.310 --> 00:18:26.290
+lo que nos lleva a productividad
+
+00:18:26.290 --> 00:18:26.970
+lo que nos lleva a amplio.
+
+00:18:27.230 --> 00:18:27.910
+Lo que significan
+
+00:18:27.910 --> 00:18:29.110
+estos beneficios cotidianos
+
+00:18:29.110 --> 00:18:29.750
+cuando los sumamos
+
+00:18:29.750 --> 00:18:30.490
+a miles de usuarios
+
+00:18:30.490 --> 00:18:31.250
+dentro de una empresa.
+
+00:18:31.970 --> 00:18:32.610
+Beneficios reales
+
+00:18:32.610 --> 00:18:33.310
+para los profesionales
+
+00:18:33.310 --> 00:18:33.750
+del negocio.
+
+00:18:34.250 --> 00:18:35.410
+Para los líderes empresariales
+
+00:18:35.410 --> 00:18:36.030
+la verdadera prueba
+
+00:18:36.030 --> 00:18:37.170
+de cualquier mejora de seguridad
+
+00:18:37.170 --> 00:18:38.630
+es si muestra un retorno medible
+
+00:18:38.630 --> 00:18:39.350
+en el funcionamiento
+
+00:18:39.350 --> 00:18:39.850
+de la empresa.
+
+00:18:40.750 --> 00:18:41.410
+No basta con decir
+
+00:18:41.410 --> 00:18:41.950
+que la autenticación
+
+00:18:41.950 --> 00:18:42.370
+es más sólida.
+
+00:18:43.770 --> 00:18:44.450
+Los ejecutivos
+
+00:18:44.450 --> 00:18:44.830
+quieren ver
+
+00:18:44.830 --> 00:18:45.930
+dónde se reducen los costes,
+
+00:18:46.130 --> 00:18:47.050
+dónde mejora la eficiencia
+
+00:18:47.050 --> 00:18:48.190
+y cuánta distracción
+
+00:18:48.190 --> 00:18:49.330
+se elimina de sus equipos.
+
+00:18:49.970 --> 00:18:50.270
+Ahí es donde
+
+00:18:50.270 --> 00:18:51.110
+el cambio de contraseñas
+
+00:18:51.110 --> 00:18:51.830
+a claves de acceso
+
+00:18:51.830 --> 00:18:52.590
+se vuelve interesante.
+
+00:18:53.150 --> 00:18:53.510
+Reconfigura
+
+00:18:53.510 --> 00:18:54.550
+tanto el perfil de seguridad
+
+00:18:54.550 --> 00:18:55.470
+como el flujo de trabajo
+
+00:18:55.470 --> 00:18:56.330
+de formas que afectan
+
+00:18:56.330 --> 00:18:57.210
+a toda la organización.
+
+00:18:58.070 --> 00:18:58.630
+Una de las ganancias
+
+00:18:58.630 --> 00:18:59.470
+operativas más claras
+
+00:18:59.470 --> 00:18:59.770
+se encuentra
+
+00:18:59.770 --> 00:19:00.790
+en el servicio de asistencia técnica.
+
+00:19:01.370 --> 00:19:01.750
+En la mayoría
+
+00:19:01.750 --> 00:19:02.630
+de las empresas medianas
+
+00:19:02.630 --> 00:19:02.950
+o grandes
+
+00:19:02.950 --> 00:19:03.650
+los restablecimientos
+
+00:19:03.650 --> 00:19:04.230
+de contraseñas
+
+00:19:04.230 --> 00:19:05.350
+suponen una parte sustancial
+
+00:19:05.350 --> 00:19:06.190
+del volumen diario de TIC.
+
+00:19:06.490 --> 00:19:07.470
+El personal verificando
+
+00:19:07.470 --> 00:19:08.270
+identidades guiando
+
+00:19:08.270 --> 00:19:08.750
+a los empleados
+
+00:19:08.750 --> 00:19:09.470
+a través de los flujos
+
+00:19:09.470 --> 00:19:10.110
+de restablecimiento
+
+00:19:10.110 --> 00:19:10.950
+y registro de restablecimiento
+
+00:19:10.950 --> 00:19:11.810
+y registrando cada acción
+
+00:19:11.810 --> 00:19:12.350
+para el cumplimiento.
+
+00:19:12.750 --> 00:19:13.890
+Estas son tareas repetitivas
+
+00:19:13.890 --> 00:19:14.490
+y de poco valor
+
+00:19:14.490 --> 00:19:15.570
+que impiden que los administradores
+
+00:19:15.570 --> 00:19:17.090
+se centren en proyectos más amplios.
+
+00:19:17.370 --> 00:19:18.230
+Con la clave de acceso
+
+00:19:18.230 --> 00:19:18.990
+no hay nada que rotar
+
+00:19:18.990 --> 00:19:19.530
+ni que caduque
+
+00:19:19.530 --> 00:19:20.110
+lo que significa
+
+00:19:20.110 --> 00:19:21.350
+que sus chiques de restablecimiento
+
+00:19:21.350 --> 00:19:22.550
+simplemente desaparecen de la cola.
+
+00:19:23.170 --> 00:19:24.050
+Los propios dispositivos
+
+00:19:24.050 --> 00:19:25.110
+gestian el paso de validación
+
+00:19:25.110 --> 00:19:25.910
+mediante biometría
+
+00:19:25.910 --> 00:19:26.630
+o hardware seguro
+
+00:19:26.630 --> 00:19:27.530
+y el personal de TI
+
+00:19:27.530 --> 00:19:28.490
+recupera horas valiosas
+
+00:19:28.490 --> 00:19:28.950
+cada semana.
+
+00:19:29.650 --> 00:19:30.790
+El impacto no se limita a TI.
+
+00:19:31.430 --> 00:19:32.130
+Cada restablecimiento
+
+00:19:32.130 --> 00:19:32.610
+también supone
+
+00:19:32.610 --> 00:19:33.270
+una pérdida de tiempo
+
+00:19:33.270 --> 00:19:33.770
+para el empleado
+
+00:19:33.770 --> 00:19:34.570
+que no puede iniciar sesión
+
+00:19:34.570 --> 00:19:35.530
+hasta que se solucione el ticket.
+
+00:19:36.230 --> 00:19:36.990
+Incluso una breve espera
+
+00:19:36.990 --> 00:19:37.850
+de retraso electrónico
+
+00:19:37.850 --> 00:19:38.510
+le rompió en el cielo.
+
+00:19:39.270 --> 00:19:39.970
+Cuando se multiplica
+
+00:19:39.970 --> 00:19:40.870
+en todo un departamento
+
+00:19:40.870 --> 00:19:42.290
+la productividad estancada
+
+00:19:42.290 --> 00:19:42.690
+se convierte
+
+00:19:42.690 --> 00:19:43.650
+en un coste significativo.
+
+00:19:44.450 --> 00:19:44.950
+Muchos estudios
+
+00:19:44.950 --> 00:19:45.910
+asignan una cifra en dólares
+
+00:19:45.910 --> 00:19:46.590
+a cada solicitud
+
+00:19:46.590 --> 00:19:47.230
+de restablecimiento.
+
+00:19:47.590 --> 00:19:47.970
+En este caso
+
+00:19:47.970 --> 00:19:48.530
+es más seguro decir
+
+00:19:48.530 --> 00:19:49.450
+que el coste por restablecimiento
+
+00:19:49.450 --> 00:19:50.230
+es significativo y medible.
+
+00:19:50.990 --> 00:19:51.610
+Nota del editor.
+
+00:19:51.790 --> 00:19:52.450
+Si tienes acceso
+
+00:19:52.450 --> 00:19:53.530
+a investigaciones fiables
+
+00:19:53.530 --> 00:19:54.910
+añade métricas verificadas
+
+00:19:54.910 --> 00:19:56.170
+en lugar de este lenguaje general.
+
+00:19:58.950 --> 00:20:03.290
+La resistencia al phishing
+
+00:20:03.290 --> 00:20:03.850
+es otra ventaja
+
+00:20:03.850 --> 00:20:04.850
+que repercute directamente
+
+00:20:04.850 --> 00:20:05.570
+en términos operativos.
+
+00:20:06.110 --> 00:20:07.130
+Las credenciales tradicionales
+
+00:20:07.130 --> 00:20:07.870
+siguen siendo vulnerables
+
+00:20:07.870 --> 00:20:08.450
+al spear phishing
+
+00:20:08.450 --> 00:20:09.390
+cuidadosamente diseñado
+
+00:20:09.390 --> 00:20:10.130
+y a las páginas de inicio
+
+00:20:10.130 --> 00:20:10.490
+de sesión fa.
+
+00:20:10.710 --> 00:20:11.510
+Incluso los empleados
+
+00:20:11.510 --> 00:20:12.050
+bien formados
+
+00:20:12.050 --> 00:20:12.750
+pueden quedar atrapados
+
+00:20:12.750 --> 00:20:13.710
+bajo presión o distracción.
+
+00:20:14.470 --> 00:20:15.150
+Las claves de acceso
+
+00:20:15.150 --> 00:20:15.870
+cierran esa brecha
+
+00:20:15.870 --> 00:20:16.710
+porque la parte privada
+
+00:20:16.710 --> 00:20:17.170
+de la credencial
+
+00:20:17.170 --> 00:20:18.310
+nunca sale del dispositivo
+
+00:20:18.310 --> 00:20:18.790
+del usuario.
+
+00:20:19.290 --> 00:20:19.910
+Una página de inicio
+
+00:20:19.910 --> 00:20:20.670
+de sesión falsificada
+
+00:20:20.670 --> 00:20:21.090
+no tiene nada.
+
+00:20:21.830 --> 00:20:22.430
+Esto significa
+
+00:20:22.430 --> 00:20:23.210
+menos investigaciones
+
+00:20:23.210 --> 00:20:24.190
+basadas en credenciales,
+
+00:20:24.270 --> 00:20:24.950
+menos horas dedicadas
+
+00:20:24.950 --> 00:20:25.690
+a revisar registros
+
+00:20:25.690 --> 00:20:26.450
+y menos interrupciones
+
+00:20:26.450 --> 00:20:27.490
+por compromisos de cuentas.
+
+00:20:28.950 --> 00:20:29.930
+No solo mejora las métricas
+
+00:20:29.930 --> 00:20:30.290
+de seguridad
+
+00:20:30.290 --> 00:20:31.290
+sino que evita incidentes
+
+00:20:31.290 --> 00:20:31.930
+reales que consumen
+
+00:20:31.930 --> 00:20:32.570
+tiempo y presupuesto
+
+00:20:32.570 --> 00:20:33.030
+del personal.
+
+00:20:33.730 --> 00:20:34.370
+La adopción suele ser
+
+00:20:34.370 --> 00:20:34.970
+un tema candente
+
+00:20:34.970 --> 00:20:35.710
+en las salas de juntas
+
+00:20:35.710 --> 00:20:36.210
+cuando se debaten
+
+00:20:36.210 --> 00:20:37.230
+nuevos modelos de seguridad.
+
+00:20:38.190 --> 00:20:39.310
+Los líderes quieren garantías
+
+00:20:39.310 --> 00:20:40.070
+de que la implementación
+
+00:20:40.070 --> 00:20:41.190
+no paralizara los flujos de tránsito.
+
+00:20:41.770 --> 00:20:42.790
+La realidad aquí está en risada.
+
+00:20:43.330 --> 00:20:44.210
+Los sensores biométricos
+
+00:20:44.210 --> 00:20:44.890
+y los módulos seguros
+
+00:20:44.890 --> 00:20:46.090
+necesarios para la clave de acceso
+
+00:20:46.090 --> 00:20:46.930
+ya existen en la mayoría
+
+00:20:46.930 --> 00:20:47.970
+de los ordenadores portátiles,
+
+00:20:48.110 --> 00:20:48.750
+dispositivos móviles
+
+00:20:48.750 --> 00:20:49.750
+y tokens de hardware actuales
+
+00:20:49.750 --> 00:20:50.250
+que los empleados
+
+00:20:50.250 --> 00:20:50.930
+utilizan a diario.
+
+00:20:51.370 --> 00:20:52.310
+Windows Hello, Face ID
+
+00:20:52.310 --> 00:20:52.950
+y muchos sensores
+
+00:20:52.950 --> 00:20:53.730
+de huellas dactilares
+
+00:20:53.730 --> 00:20:54.110
+de Android
+
+00:20:54.110 --> 00:20:55.290
+son inmediatamente adecuados
+
+00:20:55.290 --> 00:20:55.890
+como proveedores
+
+00:20:55.890 --> 00:20:56.470
+de claves de acceso.
+
+00:20:56.950 --> 00:20:57.570
+Nota el editor.
+
+00:20:57.710 --> 00:20:58.630
+Si bien muchas organizaciones
+
+00:20:58.630 --> 00:20:59.770
+no necesitarán equipos nuevos,
+
+00:20:59.930 --> 00:21:00.470
+verifique siempre
+
+00:21:00.470 --> 00:21:01.170
+su propio inventario
+
+00:21:01.170 --> 00:21:01.730
+de dispositivos
+
+00:21:01.730 --> 00:21:02.350
+antes de firmar
+
+00:21:02.350 --> 00:21:03.350
+que no hay costos de hardware.
+
+00:21:04.590 --> 00:21:05.070
+Considera esto
+
+00:21:05.070 --> 00:21:05.990
+como un paso de diligencia
+
+00:21:05.990 --> 00:21:06.950
+de vida para evitar sorpresa.
+
+00:21:07.650 --> 00:21:08.710
+Para los trabajadores híbridos
+
+00:21:08.710 --> 00:21:09.450
+y los administradores
+
+00:21:09.450 --> 00:21:10.230
+que viven en entornos
+
+00:21:10.230 --> 00:21:11.270
+como Microsoft 365,
+
+00:21:11.570 --> 00:21:12.410
+Teams y Power Platform,
+
+00:21:12.510 --> 00:21:13.110
+las claves de acceso
+
+00:21:13.110 --> 00:21:13.690
+también reducen
+
+00:21:13.690 --> 00:21:14.810
+la proliferación de credenciales.
+
+00:21:15.270 --> 00:21:16.150
+En lugar de hacer malabares
+
+00:21:16.150 --> 00:21:17.130
+con diferentes contraseñas
+
+00:21:17.130 --> 00:21:18.290
+para cada inquilino o conector,
+
+00:21:18.670 --> 00:21:19.370
+los inicios de sesión
+
+00:21:19.370 --> 00:21:19.930
+se consolidan
+
+00:21:19.930 --> 00:21:20.930
+en un solo movimiento rápido.
+
+00:21:21.590 --> 00:21:22.070
+Toque un sensor,
+
+00:21:22.070 --> 00:21:22.610
+mira una cámara,
+
+00:21:22.730 --> 00:21:23.350
+toque una tecla.
+
+00:21:24.070 --> 00:21:24.830
+Esto ahorra tiempo,
+
+00:21:25.030 --> 00:21:25.770
+reduce los errores
+
+00:21:25.770 --> 00:21:27.130
+y respalda el impulso del proyecto.
+
+00:21:27.690 --> 00:21:28.510
+Los empleados pasan
+
+00:21:28.510 --> 00:21:29.150
+menos tiempo del día
+
+00:21:29.150 --> 00:21:30.130
+autenticando servicios
+
+00:21:30.130 --> 00:21:31.230
+y más tiempo usándolos
+
+00:21:31.230 --> 00:21:31.930
+de manera efectiva
+
+00:21:31.930 --> 00:21:32.810
+a nivel de equipo,
+
+00:21:32.930 --> 00:21:33.650
+lo que produce ganancias
+
+00:21:33.650 --> 00:21:34.570
+de rendimientos reales
+
+00:21:34.570 --> 00:21:35.310
+y menos frustración
+
+00:21:35.310 --> 00:21:36.390
+en los roles con mucha tecnología.
+
+00:21:37.050 --> 00:21:37.990
+Si usted es un responsable
+
+00:21:37.990 --> 00:21:38.810
+de la toma de decisiones
+
+00:21:38.810 --> 00:21:39.250
+y se pregunta
+
+00:21:39.250 --> 00:21:39.990
+cómo probar esto
+
+00:21:39.990 --> 00:21:40.670
+dentro de su entorno,
+
+00:21:40.790 --> 00:21:41.470
+la ruta más directa
+
+00:21:41.470 --> 00:21:42.490
+es un piloto específico.
+
+00:21:42.850 --> 00:21:43.270
+Elige un grupo
+
+00:21:43.270 --> 00:21:44.410
+de 50 a 200 usuarios
+
+00:21:44.410 --> 00:21:45.490
+o un conjunto de administradores
+
+00:21:45.490 --> 00:21:46.030
+de alto valor.
+
+00:21:46.830 --> 00:21:47.830
+Registre datos de referencia
+
+00:21:47.830 --> 00:21:48.610
+sobre el volumen de ticket
+
+00:21:48.610 --> 00:21:49.510
+del servicio de asistencia,
+
+00:21:49.510 --> 00:21:50.130
+los reestablecimientos
+
+00:21:50.130 --> 00:21:50.690
+de contraseñas
+
+00:21:50.690 --> 00:21:51.350
+y las investigaciones
+
+00:21:51.350 --> 00:21:52.010
+de incidentes relacionados
+
+00:21:52.010 --> 00:21:52.630
+con las credenciales.
+
+00:21:52.810 --> 00:21:54.030
+Luego implemente claves de acceso
+
+00:21:54.030 --> 00:21:54.790
+para ese grupo piloto
+
+00:21:54.790 --> 00:21:55.490
+y guarda medir después
+
+00:21:55.490 --> 00:21:56.290
+de 30 a 90 días.
+
+00:21:56.670 --> 00:21:57.530
+Este enfoque genera
+
+00:21:57.530 --> 00:21:58.450
+datos tangibles de antes
+
+00:21:58.450 --> 00:21:59.310
+y después vinculados
+
+00:21:59.310 --> 00:22:00.250
+a los costos y procesos
+
+00:22:00.250 --> 00:22:01.150
+de su propia organización.
+
+00:22:01.970 --> 00:22:03.090
+En lugar de argumentos abstractos,
+
+00:22:03.170 --> 00:22:04.150
+tendrá números específicos
+
+00:22:04.150 --> 00:22:04.850
+sobre tickets seguros,
+
+00:22:05.030 --> 00:22:05.850
+investigaciones reducidas
+
+00:22:05.850 --> 00:22:06.570
+e inicios de sesión
+
+00:22:06.570 --> 00:22:07.030
+más fluidos.
+
+00:22:08.130 --> 00:22:08.770
+Desde el punto de vista
+
+00:22:08.770 --> 00:22:09.350
+del liderazgo,
+
+00:22:09.530 --> 00:22:10.070
+esto replantea
+
+00:22:10.070 --> 00:22:10.670
+el gasto en seguridad
+
+00:22:10.670 --> 00:22:11.790
+como una mejor operativa.
+
+00:22:12.650 --> 00:22:13.290
+Demasiados controles
+
+00:22:13.290 --> 00:22:14.250
+ralentizan a los empleados
+
+00:22:14.250 --> 00:22:15.310
+si se consideran una sobrecarga.
+
+00:22:15.770 --> 00:22:16.330
+Esa clave de acceso
+
+00:22:19.510 --> 00:22:19.850
+de usuario
+
+00:22:19.850 --> 00:22:20.570
+todo al mismo tiempo.
+
+00:22:20.950 --> 00:22:21.750
+El resultado no son
+
+00:22:21.750 --> 00:22:22.730
+solo cuentas más seguras,
+
+00:22:22.890 --> 00:22:24.010
+sino también menos interrupciones
+
+00:22:24.010 --> 00:22:25.070
+durante la jornada laboral,
+
+00:22:25.210 --> 00:22:25.830
+menos interrupciones
+
+00:22:25.830 --> 00:22:26.630
+en las colas de TI
+
+00:22:26.630 --> 00:22:27.470
+y ahorros mensurables
+
+00:22:27.470 --> 00:22:28.190
+en el tiempo de personal.
+
+00:22:28.890 --> 00:22:29.530
+Esa combinación
+
+00:22:29.530 --> 00:22:30.170
+es poco común
+
+00:22:30.170 --> 00:22:31.210
+en las soluciones de seguridad
+
+00:22:31.210 --> 00:22:32.250
+y explica por qué este cambio
+
+00:22:32.250 --> 00:22:32.970
+está llamando la atención.
+
+00:22:33.910 --> 00:22:34.490
+En conjunto,
+
+00:22:34.810 --> 00:22:35.810
+estos beneficios presentan
+
+00:22:35.810 --> 00:22:36.670
+un retorno a la inversión
+
+00:22:36.670 --> 00:22:37.750
+que los líderes pueden rastrear
+
+00:22:37.750 --> 00:22:38.230
+hasta el impacto
+
+00:22:38.230 --> 00:22:38.950
+de la partida individual.
+
+00:22:39.690 --> 00:22:41.030
+Menos tickets de restablecimiento,
+
+00:22:41.250 --> 00:22:41.970
+menos investigaciones
+
+00:22:41.970 --> 00:22:43.170
+relacionadas con credenciales,
+
+00:22:43.410 --> 00:22:43.950
+flujos de trabajo
+
+00:22:43.950 --> 00:22:45.190
+multiplataforma más fluidos
+
+00:22:45.190 --> 00:22:46.150
+y mejores resultados
+
+00:22:46.150 --> 00:22:46.850
+tanto a los usuarios
+
+00:22:46.850 --> 00:22:47.510
+como a los proveedores.

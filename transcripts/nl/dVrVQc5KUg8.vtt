@@ -1,0 +1,619 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:06.440
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.620 --> 00:00:08.400
+Wat doet beveiliging op rijniveau eigenlijk?
+
+00:00:08.720 --> 00:00:12.520
+Stel je voor dat je een Power BI rapport opent en cijfers ziet die nooit voor jou bedoeld waren.
+
+00:00:12.740 --> 00:00:16.220
+Niemand heeft iets gehackt, want het rapport zelf gaf je het verkeerde deel van de gegevens.
+
+00:00:16.420 --> 00:00:22.160
+Je zou denken dat de oplossing strengere machtigingen zijn, maar het echte antwoord is een instelling die makkelijk over het hoofd wordt gezien totdat er iets misgaat.
+
+00:00:22.300 --> 00:00:26.880
+Het heet beveiliging op rijniveau en het werkt minder als een afgesloten deur en meer als een bril.
+
+00:00:26.880 --> 00:00:34.300
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:34.460 --> 00:00:39.660
+Aan het einde hiervan weet je hoe Power BI bepaalt wat ieder persoon ziet en waar die bescherming niet meer werkt.
+
+00:00:39.820 --> 00:00:43.160
+Het probleem ontstaat op het moment dat één rapport een hele groep moet bedienen.
+
+00:00:43.420 --> 00:00:48.740
+Sales wil hun eigen cijfers, finance wil de totalen en een regiomanager zou alleen de regio moeten zien die ze beheren.
+
+00:00:48.740 --> 00:00:52.800
+Iedereen hetzelfde ongefilterde beeld geven is hoe privé cijfers op het verkeerde scherm belanden.
+
+00:00:53.120 --> 00:00:58.160
+Beveiliging op rijniveau, vaak afgekort tot RLS, is hoe Power BI dat binnen één enkel rapport oplost.
+
+00:00:58.340 --> 00:01:03.960
+In plaats van een aparte kopie voor elk publiek te bouwen, hou je één model en laat je dit per rij bepalen wat elk persoon mag zien.
+
+00:01:04.120 --> 00:01:06.100
+Het helpt om die bril weer voor de geest te halen.
+
+00:01:06.280 --> 00:01:10.340
+Iedereen opent hetzelfde rapport en de bril bepaalt welke rijen op de pagina verschijnen.
+
+00:01:10.500 --> 00:01:15.560
+De grafieken, de knoppen en de layout blijven identiek, terwijl de onderliggende data per persoon verandert.
+
+00:01:15.560 --> 00:01:17.760
+Drie eenvoudige onderdelen laten het werken.
+
+00:01:17.920 --> 00:01:20.540
+Een rol is een naam voor een groep mensen die hetzelfde zouden moeten zien.
+
+00:01:20.540 --> 00:01:24.940
+Het filter is de regel die dat definieert, zoals alleen rijen tonen waar de regio West is.
+
+00:01:25.300 --> 00:01:27.740
+Lidmaatschap is de lijst met mensen die je in die rol plaatst.
+
+00:01:27.920 --> 00:01:32.740
+Dus een rol genaamd West Sales bevat één regel en de regel zegt dat de regio West moet zijn.
+
+00:01:32.980 --> 00:01:37.720
+Wanneer je iemand uit die regio aan de rol toevoegt, houdt Power BI elke andere regio buiten hun zicht.
+
+00:01:37.960 --> 00:01:40.600
+Ze openen nog steeds exact hetzelfde rapport als iedereen.
+
+00:01:40.860 --> 00:01:44.760
+Dat laatste punt is de moeite waard om te herhalen, omdat beginners meestal het tegenovergestelde verwachten.
+
+00:01:44.760 --> 00:01:48.040
+RLS verbergt geen kolommen en sluit niemand buiten van het rapport.
+
+00:01:48.040 --> 00:01:52.100
+Het filtert rijen en al het andere aan het rapport blijft precies waar het was.
+
+00:01:52.760 --> 00:01:54.460
+Hoe bepaalt Power BI wat jij ziet?
+
+00:01:54.700 --> 00:01:59.340
+Wanneer je een regel schrijft, schrijf je eigenlijk een test die Power BI op elke individuele rij uitvoert.
+
+00:01:59.540 --> 00:02:03.740
+Voor elke rij beantwoordt de test één simpele vraag en het antwoord is of waar of onwaar.
+
+00:02:03.920 --> 00:02:05.340
+Als het waar is, verschijnt de rij.
+
+00:02:05.560 --> 00:02:10.060
+Als het onwaar is, is de rij weg, volledig verwijderd in plaats van grijs gemaakt of achter een klik verstopt.
+
+00:02:10.280 --> 00:02:14.040
+Dat detail is belangrijker dan het lijkt, want een gefilterde rij staat niet klaar om onthuld te worden.
+
+00:02:14.040 --> 00:02:17.260
+Het maakt simpelweg geen deel uit van de data die Power BI aan die persoon verstrekt.
+
+00:02:17.400 --> 00:02:18.500
+Laat ik het concreet maken.
+
+00:02:18.740 --> 00:02:22.600
+Stel je een verkooptabel voor met vijf rijen, waarvan twee west, twee oost en één zuid.
+
+00:02:22.740 --> 00:02:27.200
+Een regel die zegt, regio is west, verandert die vijf rijen in twee voor iedereen in die categorie.
+
+00:02:27.400 --> 00:02:33.140
+De rijen oost en zuid bereiken hun scherm nooit, dus de totale, grafieken en drilldowns vormen samen een kleiner en veiliger beeld.
+
+00:02:33.300 --> 00:02:36.560
+Je bouwt dit alles in Power BI Desktop voordat je ook maar iets met iemand deelt.
+
+00:02:36.720 --> 00:02:39.260
+Open het model, maak een rol aan en koppel er een regel aan.
+
+00:02:39.400 --> 00:02:41.940
+En wanneer je publiceert, rij ze die rollen mee met het model.
+
+00:02:41.940 --> 00:02:45.180
+De beveiliging is al actief zodra het in de service terechtkomt.
+
+00:02:45.320 --> 00:02:46.320
+Nu wordt het interessant.
+
+00:02:46.560 --> 00:02:52.180
+Power BI heeft twee heel verschillende concepten die beide de term rol gebruiken en ze verwarren veroorzaakt echte problemen.
+
+00:02:52.340 --> 00:02:54.680
+De rol die je bouwt voor beveiliging leeft binnen het model.
+
+00:02:54.920 --> 00:02:59.680
+De rol die iemand in een werkruimte heeft, gaat over wie dingen kan bewerken en die tweede overschrijft jouw regels.
+
+00:02:59.920 --> 00:03:03.720
+Iedereen met de rol beheerder, lid of bijdrager in een werkruimte kan elke rij zien.
+
+00:03:03.720 --> 00:03:07.780
+Ongeacht welke filters je hebt geschreven, alleen mensen met de rol, kijker, worden gefilterd.
+
+00:03:07.900 --> 00:03:11.780
+Dus op het moment dat je een manager toegang als bijdrager geeft, heb je hen de hele tabel gegeven.
+
+00:03:12.020 --> 00:03:14.500
+Dat ene detail verklaart veel verwarrende gesprekken.
+
+00:03:14.700 --> 00:03:19.640
+Iemand bouwt zorgvuldige regels, deelt het rapport en ziet vervolgens een collega er dwars doorheen bladeren.
+
+00:03:19.800 --> 00:03:21.040
+De regels zijn niet kapot.
+
+00:03:21.040 --> 00:03:24.200
+De collega heeft simpelweg een werkruimterol die boven die regels staat.
+
+00:03:24.420 --> 00:03:26.360
+Hetzelfde logica verklaart een leeg rapport.
+
+00:03:26.580 --> 00:03:31.700
+Als iemand helemaal geen rol heeft toegewezen, dwingt Power BI nog steeds beveiliging af, maar er is geen regel die bij hen past.
+
+00:03:31.700 --> 00:03:36.940
+Dus zien ze niets. Een leeg scherm betekent meestal een ontbrekende of verkeerde toewijzing in plaats van een kapot rapport.
+
+00:03:37.140 --> 00:03:39.280
+Er is nog één eigenaardigheid die het weten waard is.
+
+00:03:39.480 --> 00:03:44.660
+Wanneer een rij wordt weggefilterd, toont Power BI hetzelfde soort bericht als voor een veld dat is verwijderd of nooit heeft bestaan.
+
+00:03:44.860 --> 00:03:50.060
+Voor degene die ernaar kijkt, lijkt het rapport kapot en dat is een vervelende manier om te ontdekken dat je toegang is veranderd.
+
+00:03:50.180 --> 00:03:53.860
+Het goede nieuws is dat je niet voor elk nieuw teamlid een nieuwe regel hoeft te schrijven.
+
+00:03:54.040 --> 00:03:58.920
+Er is een manier om een regel te maken die zichzelf bijwerkt en als je die eenmaal ziet, wil je niet meer anders.
+
+00:03:58.920 --> 00:04:01.280
+Het instellen ervan zonder code te schrijven.
+
+00:04:01.280 --> 00:04:05.700
+Als je bij de term beveiligingsregels aan code denkt, ontspan dan, want het meeste is klikken.
+
+00:04:05.840 --> 00:04:12.000
+Power BI Desktop heeft een point-and-click editor voor veel voorkomende gevallen en je gebruikt alleen een formule voor geavanceerder gedrag.
+
+00:04:12.160 --> 00:04:13.660
+Het proces ziet er als volgt uit.
+
+00:04:13.840 --> 00:04:16.940
+Open je model, zoek naar rollen beheren, in het lint en maak een nieuwe rol aan.
+
+00:04:17.140 --> 00:04:20.720
+Geef het een naam die iets betekent, zoals Westsales, want over een week zul je blij zijn dat je dat deed.
+
+00:04:20.900 --> 00:04:24.020
+Kies vervolgens de tabel die je wilt beveiligen en schrijf de regel met de drop-down editor.
+
+00:04:24.280 --> 00:04:25.840
+Sla het op en de rol is aangemaakt.
+
+00:04:25.840 --> 00:04:28.840
+Eén ding brengt mensen hier in verwarring en dat verdient een duidelijk antwoord.
+
+00:04:28.840 --> 00:04:32.680
+Je kunt in desktop geen mensen aan een rol toevoegen, want dat hoort bij de service.
+
+00:04:33.000 --> 00:04:36.420
+In desktop schrijf je de regels en in de service voeg je mensen eraan toe.
+
+00:04:36.620 --> 00:04:38.680
+Dan volgt het deel dat beginners vaak overslaan.
+
+00:04:38.900 --> 00:04:40.840
+Publiceer het rapport naar de Power BI Service.
+
+00:04:41.120 --> 00:04:44.680
+De rollen gaan mee met het model, dus de regels die je hebt gemaakt zijn nu live in de cloud.
+
+00:04:44.860 --> 00:04:46.680
+De laatste stap vindt plaats in de service.
+
+00:04:46.960 --> 00:04:51.860
+Open de gegevensset, zoek de beveiligingspagina en voeg mensen of groepen toe aan de rol die je hebt gemaakt.
+
+00:04:51.860 --> 00:04:57.480
+Je kunt het e-mailadres van een persoon direct typen of een groep selecteren en het lidmaatschap vanaf dat moment op één plek beheren.
+
+00:04:57.640 --> 00:05:00.940
+Die laatste optie verdient meer aandacht, omdat niet elk type groep hier werkt.
+
+00:05:01.620 --> 00:05:05.540
+Distributiegroepen, e-mail-enabled groepen en Microsoft-entra-beveiligingsgroepen werken allemaal prima.
+
+00:05:05.840 --> 00:05:09.760
+Microsoft 365 groepen doen dat niet, wat bijna iedereen verrast de eerste keer dat ze het proberen.
+
+00:05:09.920 --> 00:05:11.920
+Voordat je dit volledig vertrouwt, moet je het testen.
+
+00:05:12.080 --> 00:05:15.100
+Gebruik in desktop weergeven als om het rapport door de ogen van een rol te zien.
+
+00:05:15.280 --> 00:05:19.120
+Open in de service de rol en gebruik testen als rol om te zien wat die persoon zou zien.
+
+00:05:19.120 --> 00:05:21.800
+Wees echter voorzichtig met het blindelingsvertrouwen van die test.
+
+00:05:21.960 --> 00:05:26.300
+Testen als rol werkt niet op modellen die live verbinding maken met single sign-on en het draait altijd als jij,
+
+00:05:26.460 --> 00:05:28.600
+dus het kan niet volledig laten zien wat iemand anders ziet.
+
+00:05:28.800 --> 00:05:32.660
+Wanneer een rapport echt belangrijk is, log dan in als een echt testaccount en bekijk het zelf.
+
+00:05:32.820 --> 00:05:34.900
+En er zijn twee soorten regels die je kunt bouwen.
+
+00:05:35.080 --> 00:05:36.820
+Terug naar die zelf bijwerkende rol.
+
+00:05:37.080 --> 00:05:40.460
+Regels komen in twee varianten en het verschil zit in waar de waarde vandaan komt.
+
+00:05:40.680 --> 00:05:45.800
+Bij de eenvoudige variant, hardcode, je de waarde, dus zegt de regel dat de regio gelijk moet zijn aan West en dat verandert nooit.
+
+00:05:45.800 --> 00:05:49.040
+Maak er een voor elke doelgroep, voeg de juiste mensen toe en je bent klaar.
+
+00:05:49.120 --> 00:05:52.340
+Het is snel, makkelijk te lezen en een prima keuze als je een paar vaste groepen hebt.
+
+00:05:52.520 --> 00:05:54.360
+Het addertje onder het gras is het onderhoud.
+
+00:05:54.560 --> 00:06:00.380
+Elke nieuwe regio, elke reorganisatie en elk nieuw team betekent een nieuwe rol om op te bouwen en een nieuwe lijst met mensen die je moet bijhouden.
+
+00:06:00.600 --> 00:06:03.240
+Doe dat voor honderd verkopers en het werk begint je te domineren.
+
+00:06:03.380 --> 00:06:06.080
+De tweede variant lost dat op door te vragen wie er is aangemeld.
+
+00:06:06.260 --> 00:06:12.480
+In plaats van West te hard coderen, kijkt de regel naar het e-mailadres van de aangemelde persoon in een kleine tabel die elke persoon aan hun regio koppelt.
+
+00:06:12.480 --> 00:06:18.120
+Die tabel is je beveiligingslijst en die kan in een spreadsheet of database staan waar je dat soort dingen al bijhoudt.
+
+00:06:18.120 --> 00:06:24.960
+Nu het voordeel, wanneer er een nieuwe verkoper bij komt, voeg je één rij toe aan die tabel en filtert de regel hun gegevens correct zodra ze inloggen.
+
+00:06:25.140 --> 00:06:27.680
+Geen nieuwe rol, geen nieuwe toewijzing, slechts één rij.
+
+00:06:27.900 --> 00:06:31.680
+Dat is de versie die de meeste teams uiteindelijk gebruiken omdat het meegroeit zonder een last te worden.
+
+00:06:31.860 --> 00:06:34.560
+Om het te laten werken, moet Power B weten wie er kijkt.
+
+00:06:34.720 --> 00:06:40.120
+Het leest de aangemelde identiteit die er meestal uitziet als een e-mailadres en vergelijkt die met de waarde in je tabel.
+
+00:06:40.120 --> 00:06:46.200
+Als die twee niet exact overeen komen, ziet de persoon niets en extra spatie of een oud adres kan dus een leeg rapport veroorzaken.
+
+00:06:46.380 --> 00:06:50.240
+Er schuilt een kleinere valstrik in die identiteit die mensen tijdens het testen parten speelt.
+
+00:06:50.440 --> 00:06:57.140
+De waarde die Power B leest, kan in een iets andere vorm terugkomen, afhankelijk van of je het in desktop controleert of het rapport in de service bekijkt.
+
+00:06:57.280 --> 00:07:04.940
+Een regel die perfect werkt op je laptop kan voor anderen falen, dus vergelijk de exacte waarde die je gebruikers daadwerkelijk krijgen voordat je de regel vertrouwt.
+
+00:07:04.940 --> 00:07:09.180
+Nog één ding om te weten voordat je bouwt. Rollen tellen bij elkaar op en dat verrast mensen.
+
+00:07:09.380 --> 00:07:14.160
+Als iemand bij twee rollen hoort, zien ze de gecombineerde rijen van beide in plaats van alleen de beperkteren.
+
+00:07:14.280 --> 00:07:16.640
+Het duidelijkste voorbeeld komt uit de loonadministratie.
+
+00:07:16.860 --> 00:07:20.200
+Stel je een rol voor die geen loongegevens toont en een andere die ze allemaal laat zien.
+
+00:07:20.420 --> 00:07:25.420
+Geef één persoon beide rollen en ze zien alles omdat de regels worden opgeteld in plaats van tegen elkaar afgewogen.
+
+00:07:25.600 --> 00:07:29.520
+Het vertrouwde idee dat een weigering zwaarder weegt dan een toestemming, gaat hier simpelweg niet op.
+
+00:07:29.660 --> 00:07:32.500
+Deze regels zijn dus krachtig en tegelijkertijd een beetje gevaarlijk.
+
+00:07:32.500 --> 00:07:37.460
+De beste manier om ze te vertrouwen is door te kijken waar teams ze al inzetten, waar teams ze daadwerkelijk gebruiken.
+
+00:07:37.660 --> 00:07:42.560
+Deze regels bewijzen elke dag hun waarde omdat teams erop leunen in situaties die je zult herkennen uit je eigen werk.
+
+00:07:42.740 --> 00:07:45.360
+Als je het patroon eenmaal kent, begin je het overal te zien.
+
+00:07:45.600 --> 00:07:46.740
+Neem verkoop als voorbeeld.
+
+00:07:46.960 --> 00:07:50.520
+De regiomanager opent het gedeelde dashboard en ziet alleen de cijfers voor hun eigen regio,
+
+00:07:50.660 --> 00:07:53.800
+terwijl de verkoopdirecteur precies datzelfde dashboard opent en het hele land ziet.
+
+00:07:53.980 --> 00:07:58.460
+Hetzelfde rapport, dezelfde grafieken, twee totaal verschillende beelden en niemand hoeft om een speciale versie te vragen.
+
+00:07:58.460 --> 00:08:00.320
+In de zorg leunt men hier nog sterker op.
+
+00:08:00.440 --> 00:08:06.260
+Een arts heeft gegevens van eigen patiënten nodig en moet niet in de rest van het ziekenhuis kunnen rondkijken alleen omdat diegene een inlog heeft.
+
+00:08:06.480 --> 00:08:10.420
+Raw Level Security bewaakt die grens binnen het ene systeem dat iedereen al gebruikt.
+
+00:08:11.020 --> 00:08:14.040
+Softwarebedrijven gebruiken het om veel klanten vanuit één enkel product te bedienen.
+
+00:08:14.260 --> 00:08:19.520
+Elke klant opent dezelfde app en hetzelfde dashboard en de regels zorgen ervoor dat ze alleen hun eigen data zien.
+
+00:08:19.760 --> 00:08:22.520
+Ze zien nooit de klant die in dezelfde database naast hen staat.
+
+00:08:22.520 --> 00:08:29.900
+De druk op die bedrijven is groot want één fout in de toewijzingstabel kan de grens tussen twee klanten doen vervagen en dat is het soort fout dat contracten beëindigt.
+
+00:08:30.120 --> 00:08:34.200
+Dan is er nog de alledaagse kantoorversie waar een beginner hier vaak voor het eerst mee in aanraking komt.
+
+00:08:34.400 --> 00:08:37.380
+Het financiële team deelt één kostenrapport met elke afdeling.
+
+00:08:37.640 --> 00:08:43.000
+Elk afdelingshoofd ziet hun eigen budgetregel en alleen de financieel directeur ziet het totaal van het hele bedrijf.
+
+00:08:43.140 --> 00:08:45.620
+Wat dit vervangt is de oude gewoonte van kopiëren.
+
+00:08:45.620 --> 00:08:52.560
+Voor regels als deze betekende mensen gescheiden houden meestal een tweede rapport maken, dan een derde en dan een map vol bijna identieke versies.
+
+00:08:52.760 --> 00:08:56.540
+Elke kopie was weer iets om bij te werken en een nieuwe plek waar fouten zich konden verschuilen.
+
+00:08:56.720 --> 00:09:02.240
+Een gefilterd model neemt het meeste van dat werk uit handen en voorkomt het moment waarop de verkeerde kopie naar de verkeerde groep gaat.
+
+00:09:02.440 --> 00:09:05.820
+De reden dat dit alles zo netjes werkt komt door hoe het filter zich gedraagt.
+
+00:09:05.980 --> 00:09:10.620
+Omdat het rijen bij de bron verwijderd kan een slicer ze niet onthullen en een drilldown ze niet tevoorschijn halen.
+
+00:09:10.620 --> 00:09:17.200
+Als een rij iemand nooit bereikt, is deze weg uit het totale, uit elke grafiek en uit elk gedetailleerd overzicht dat daarop gebouwd is.
+
+00:09:17.400 --> 00:09:20.280
+Dat klinkt waterdicht en voor de data zelf is het dat ook.
+
+00:09:20.400 --> 00:09:24.880
+De problemen komen zelden door de regels zelf, maar bijna altijd door de gewone stappen eromheen.
+
+00:09:25.080 --> 00:09:26.660
+De fouten waar beginners in trappen.
+
+00:09:26.900 --> 00:09:31.500
+De meeste problemen rond raw level security zijn terug te voeren op een korte lijst met fouten...
+
+00:09:31.500 --> 00:09:33.920
+...en elk daarvan lijkt op een bak totdat je de oorzaak leert kennen.
+
+00:09:34.100 --> 00:09:37.380
+De eerste is degene die we al zagen en het is de meest voorkomende van allemaal.
+
+00:09:37.380 --> 00:09:42.620
+Iemand krijgt een werkruimterol zoals beheerder, lid of bijdrager in plaats van lezer en ziet daardoor alles.
+
+00:09:42.820 --> 00:09:47.400
+Als een rapport lekt en je regels er perfect uitzien, controleer dan die werkruimterol voordat je ergens anders aansleutelt.
+
+00:09:47.540 --> 00:09:49.840
+De tweede fout is vergeten om opnieuw te publiceren.
+
+00:09:50.100 --> 00:09:54.420
+Regels staan in het model, dus een wijziging in desktop blijft op je machine staan totdat je deze push.
+
+00:09:54.640 --> 00:09:59.820
+Ondertussen blijft de service de oude versie draaien en ben je een uur bezig met het debuggen van een regel die er nooit echt was.
+
+00:10:00.020 --> 00:10:01.900
+De derde zit verborgen in het volle zicht.
+
+00:10:01.900 --> 00:10:08.140
+Je regel vergelijkt de ingelogde identiteit met een waarde in je tabel en als ze niet overeen komen, ziet de persoon een leeg rapport.
+
+00:10:08.380 --> 00:10:12.180
+Een bijnaam, een oud adres of een spaatsie aan het einde is genoeg om de match te verbreken.
+
+00:10:12.420 --> 00:10:17.180
+Wanneer iemand een leeg scherm meldt, vergelijk dan een exacte inlogwaarde met de tabel voordat je iets opnieuw bouwt.
+
+00:10:17.340 --> 00:10:19.900
+De vierde fout is het bouwen van een rol voor ieder persoon afzonderlijk.
+
+00:10:20.620 --> 00:10:25.120
+Het werkt in het begin, maar dan groeit het team en wordt elke nieuwe medewerker een klein handmatig project.
+
+00:10:25.360 --> 00:10:28.380
+Groepen en een koppeltabel bestaan, dus zo hoef je nooit te werken.
+
+00:10:28.380 --> 00:10:31.740
+De vijfde fout is aannemen dat de regels meer beschermen dan ze doen.
+
+00:10:31.980 --> 00:10:34.540
+Ze beschermen de rijen in het model en niets daarbuiten.
+
+00:10:34.800 --> 00:10:40.320
+Ze beschermen niet het brombestand op iemands laptop en niet een spreadsheet die je exporteert en per ongeluk rondstuurt.
+
+00:10:40.500 --> 00:10:43.820
+Er is een spiegelbeeld van de vierde fout en die komt veel later aan het licht.
+
+00:10:44.020 --> 00:10:48.000
+Het team bouwt die koppeltabel, vult deze zorgvuldig in en kijkt er daarna nooit meer naar om.
+
+00:10:48.180 --> 00:10:52.940
+Mensen veranderen van rol en verlaten het bedrijf en oude adressen blijven in de tabel staan lang nadat de persoon is vertrokken.
+
+00:10:53.100 --> 00:10:56.280
+Hou de lijst actueel, anders loopt de beveiliging uit de pas met de werkelijkheid.
+
+00:10:56.280 --> 00:10:58.360
+De zesde is het overslaan van de echte test.
+
+00:10:58.540 --> 00:11:03.500
+De test-as-roll, functies van de cent zijn handig, maar ze draaien als jij, dus ze kunnen de exacte fout die je zoekt verbergen.
+
+00:11:03.640 --> 00:11:07.680
+Even inloggen als een echte testgebruiker vangt problemen op die de ingebouwde tools nooit laten zien.
+
+00:11:07.900 --> 00:11:11.800
+Die tools hebben hun waarde en zijn snel genoeg voor een eerste controle, dus blijf ze gebruiken.
+
+00:11:12.020 --> 00:11:17.700
+Laat ze alleen niet je enige bewijs zijn dat de beveiliging werkt, want het gat dat ze achterlaten is precies waar het echte probleem zich graag verstopt.
+
+00:11:17.920 --> 00:11:19.620
+Geen van deze fouten zijn exotisch.
+
+00:11:19.800 --> 00:11:23.560
+Het zijn de alledaagse missers die ontstaan als je alles goed doet, behalve de allerlaatste stap.
+
+00:11:23.560 --> 00:11:25.540
+Wat beveiliging op rijniveau niet kan.
+
+00:11:25.740 --> 00:11:30.940
+Nu het eerlijke deel, want weten waar een tool ophoudt te werken is wat een rustige uithol scheidt van een nare verrassing.
+
+00:11:31.320 --> 00:11:34.400
+Beveiliging op rijniveau filtert rijen, en dat is het enige wat het doet.
+
+00:11:34.580 --> 00:11:36.020
+Het kan geen kolom verbergen.
+
+00:11:36.240 --> 00:11:41.400
+Als iemand een rij kan zien, kunnen ze elk veld daarin zien, inclusief het salaris of de marge die je liever geheim houdt.
+
+00:11:41.500 --> 00:11:46.280
+Het verbergen van kolommen is een aparte functie genaamd objectniveau beveiliging, dus haal de twee niet door elkaar.
+
+00:11:46.460 --> 00:11:49.900
+Het kan ook geen veilige samenvatting tonen terwijl de details eronder verborgen blijven.
+
+00:11:49.900 --> 00:11:56.660
+Als iemand het totaal kan zien, kan diegene ook de rijen zien die het totaal vormen, dus je kunt niet iemand een mooi getal geven en de onderliggende gegevens verborgen houden.
+
+00:11:56.820 --> 00:11:59.380
+Het filter reist alleen langs actieve relaties in je model.
+
+00:11:59.620 --> 00:12:05.300
+Als een tabel niet verbonden is met de regel, is deze niet beveiligd, en daarom is een goed gebouwd model net zo belangrijk als de regels zelf.
+
+00:12:05.520 --> 00:12:08.320
+Zorg dat het model klopt en het filter stroomt precies waar je het verwacht.
+
+00:12:08.500 --> 00:12:11.300
+Het is ook goed om te weten waar deze regels helemaal niet van toepassing zijn.
+
+00:12:11.300 --> 00:12:18.400
+Wanneer Power Be Life verbinding maakt met een model dat elders staat, zoals een gehoste Nellese services model, regelt dat externe model zijn eigen beveiliging.
+
+00:12:18.560 --> 00:12:23.460
+Er valt hier niets in te stellen en de beveiligingsoptie verschijnt niet eens wat voor verwarring zorgt bij mensen die ernaar zoeken.
+
+00:12:23.640 --> 00:12:25.080
+Er zijn ook prestatiekosten.
+
+00:12:25.320 --> 00:12:29.000
+Elke query bevat nu die extra filtering, waardoor een zwaar rapport trager kan worden.
+
+00:12:29.200 --> 00:12:32.500
+Je kunt het verschil meten door querytijden te vergelijken met de regels aan en uit.
+
+00:12:32.680 --> 00:12:35.940
+Het is zelden dramatisch, maar het is wel echt, dus controleer het voordat je opschaalt.
+
+00:12:35.940 --> 00:12:44.420
+Sommige deuren blijven bewust openstaan, workspace-beheerders, leden en bijdragers zien altijd alles en een rapport dat via een geautomatiseerd service-account wordt benaderd, wordt ook niet gefilterd.
+
+00:12:44.540 --> 00:12:49.700
+Functies zoals publiceren op internet verwijderen de beveiliging volledig, dus gebruik ze nooit voor beveiligde gegevens.
+
+00:12:49.920 --> 00:12:52.160
+En soms is het eerlijke antwoord om het over te slaan.
+
+00:12:52.320 --> 00:12:59.860
+Als je regels beperkt en vast zijn, is het publiceren van een apart model voor elke doelgroep eenvoudiger en vaak sneller, mits je accepteert dat je meer rapporten moet onderhouden.
+
+00:13:00.060 --> 00:13:03.620
+RLS is nuttig wanneer één model voor veel verschillende ogen moet dienen.
+
+00:13:03.620 --> 00:13:11.520
+Kijk naar hoe dit in Microsoft 365 en Fabric past, en het ziet er niet meer uit als een powerbeat-truppje, maar als een laag in een groter systeem.
+
+00:13:11.780 --> 00:13:19.660
+Beveiliging op rijniveau staat naast beveiliging op objectniveau, die kolommen en tabellen verbergt, en werkruimtemachtigingen, die bepalen wie überhaupt toegang krijgt.
+
+00:13:20.100 --> 00:13:22.480
+Samen bepalen ze hoe je gegevens worden beschermd.
+
+00:13:22.600 --> 00:13:25.380
+In Microsoft Fabric geldt precies hetzelfde principe.
+
+00:13:25.660 --> 00:13:32.620
+Het werkt op Fabric-semantische modellen, inclusief de nieuwere direct-leek-variant, dus wat je hier leert, blijft van toepassing als je gegevens naar Fabric verhuizen.
+
+00:13:32.620 --> 00:13:41.040
+En omdat de regels steunen op dezelfde Microsoft-entra-aanmelding als Teams, SharePoint en de rest van Microsoft 365, volgt één identiteit je gebruikers overal.
+
+00:13:41.200 --> 00:13:42.500
+Dus hier is de korte versie.
+
+00:13:42.780 --> 00:13:49.200
+Beveiliging op rijniveau betekent dat hetzelfde rapport aan elk persoon een ander deel toont, gefilterd via rollen die je in desktop maakt en toewijst in de service.
+
+00:13:49.420 --> 00:13:53.460
+De echte uitdaging is nooit de configuratie, maar onthouden wie er door jouw regels worden buitengesloten.
+
+00:13:53.660 --> 00:13:55.240
+Dat brengt mij bij een vraag voor jou.
+
+00:13:55.460 --> 00:13:59.860
+Welk rapport in jouw wereld zou je als eerste willen beveiligen en wie ziet er momenteel meer van dan zou moeten?
+
+00:13:59.860 --> 00:14:07.720
+Als dit het onderwerp minder intimiderend maakte, abonneer je dan op M365FM om de tools en de mindset die de toekomst van werk vormgeven, onder de knie te krijgen.

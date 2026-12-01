@@ -1,0 +1,736 @@
+WEBVTT
+
+00:00:00.390 --> 00:00:05.730
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:06.750 --> 00:00:09.130
+Pourquoi un agent y a fini par atteindre ses limites ?
+
+00:00:09.130 --> 00:00:11.790
+Le multi-agent évoque un essaim de robots se passant le travail.
+
+00:00:12.350 --> 00:00:16.470
+Dans Copilot Studio, cela ressemble davantage à un agent jouant le manager et distribuant les tâches à quelques spécialistes.
+
+00:00:16.710 --> 00:00:21.210
+Pas besoin d'être développeur, car Copilot Studio construit tout à partir de descriptions simples, mais ajouter trop d'agents,
+
+00:00:21.550 --> 00:00:23.570
+peut rendre le système plus lent, plus coûteux et moins précis.
+
+00:00:24.530 --> 00:00:26.770
+A la fin, vous saurez quand un seul agent suffit.
+
+00:00:27.270 --> 00:00:28.810
+Commençons par l'image que presque tout le monde a en tête.
+
+00:00:28.810 --> 00:00:33.870
+Un assistant brillant qui connaît votre politique RH répond aux tiques informatiques, vérifie les tarifs et planifie une réunion,
+
+00:00:34.030 --> 00:00:35.770
+le tout depuis la même fenêtre de tchaaaah.
+
+00:00:36.470 --> 00:00:38.350
+C'est le rêve, et c'est aussi là que les ennuis commencent.
+
+00:00:38.790 --> 00:00:40.370
+Voici ce qui se passe réellement lorsque vous construisez un site.
+
+00:00:40.770 --> 00:00:44.610
+Vous continuez à accumuler des tâches sur un seul agent, et chaque tâche arrive avec ses outils et instructions.
+
+00:00:45.550 --> 00:00:50.430
+L'agent doit alors choisir la bonne action dans une pile croissante, et ce choix devient moins fiable à mesure que la pile grandit.
+
+00:00:50.950 --> 00:00:51.930
+Microsoft met un chiffre là-dessus.
+
+00:00:52.390 --> 00:00:54.550
+Leur propre directive indique où le routage commence à vaciller.
+
+00:00:54.550 --> 00:00:59.770
+Dès qu'un agent doit choisir parmi plus de 30 à 40 actions en comptant les outils, les sujets et les autres agents,
+
+00:00:59.990 --> 00:01:01.410
+les réponses deviennent moins fiables.
+
+00:01:02.150 --> 00:01:05.910
+Au-delà de cette limite, l'agent se trompe plus souvent, et une erreur est difficile à repérer avant qu'on ne s'en plaigne.
+
+00:01:06.310 --> 00:01:10.630
+Il y a une erreur qui apparaît dans presque tous les déploiements ratés, et j'y viendrai une fois que vous aurez vu comment les pièces s'assemblent.
+
+00:01:11.570 --> 00:01:13.550
+Gardez cela en tête, car c'est la partie que personne ne montre en des mondes.
+
+00:01:13.550 --> 00:01:18.450
+La vraie solution est une équipe plus petite avec un manager clair, et cette idée traverse tout le reste ici.
+
+00:01:19.410 --> 00:01:23.090
+Un agent reste à l'accueil tandis que quelques autres gèrent des tâches précises et font leur rapport.
+
+00:01:23.790 --> 00:01:27.230
+C'est ce que les gens entendent par multi-agents, et c'est bien plus calme que ce que le nom suggère.
+
+00:01:28.030 --> 00:01:30.690
+C'est plus important aujourd'hui qu'il y a un an ?
+
+00:01:30.690 --> 00:01:34.790
+L'orchestration multi-agents est arrivée dans Copilot Studio lors de Microsoft Build en mai 2025,
+
+00:01:34.890 --> 00:01:37.390
+et Microsoft a depuis rendu cette fonctionnalité disponible pour tous.
+
+00:01:37.390 --> 00:01:39.810
+Ce n'est plus juste une astuce des démonstrations.
+
+00:01:40.170 --> 00:01:41.770
+C'est quelque chose que votre équipe devra concevoir,
+
+00:01:42.210 --> 00:01:45.070
+et prendre la bonne décision dès le début évite une reconstruction douloureuse plus tard.
+
+00:01:45.830 --> 00:01:49.070
+Il est aussi utile d'identifier pourquoi le grand agent unique semble si séduisant au départ.
+
+00:01:49.730 --> 00:01:51.950
+C'est une seule chose à construire, à tester, à expliquer à votre patron.
+
+00:01:52.250 --> 00:01:54.610
+Donc le diviser ressemble à un travail supplémentaire sanguin visible.
+
+00:01:55.130 --> 00:01:57.410
+Cet instinct est plus souvent justifié que ne le suggère le bâtage médiatique.
+
+00:01:58.450 --> 00:02:00.270
+Ce qu'est réellement Copilot Studio ?
+
+00:02:00.270 --> 00:02:04.010
+Copilot est le studio low-code de Microsoft pour créer des agents IA et des flux de travail.
+
+00:02:04.010 --> 00:02:07.690
+Le cas low-code droit signifie que vous passez votre temps à décrire la tâche souhaitée
+
+00:02:07.690 --> 00:02:09.950
+plutôt qu'à écrire du code informatique pour la réaliser.
+
+00:02:10.530 --> 00:02:13.430
+Vous le connectez à vos données et le déployez là où les utilisateurs travaillent déjà.
+
+00:02:13.970 --> 00:02:16.290
+Un agent élément qui communique avec une personne et accomplit des tâches.
+
+00:02:16.850 --> 00:02:17.750
+Trois éléments le font fonctionner.
+
+00:02:18.150 --> 00:02:19.670
+Les instructions définissent son comportement.
+
+00:02:20.030 --> 00:02:23.910
+Les sources de connaissances lui fournissent des faits et les outils lui permettent d'agir dans d'autres systèmes.
+
+00:02:24.850 --> 00:02:26.810
+Un assistant RH interne en est l'exemple classique.
+
+00:02:26.930 --> 00:02:29.890
+Il répond aux questions sur les politiques, consulte un seul de congé et soumet une demande,
+
+00:02:30.030 --> 00:02:31.530
+le tout dans une seule fenêtre de discussion.
+
+00:02:32.330 --> 00:02:33.550
+Vous pouvez créer des workflows au même endroit.
+
+00:02:34.570 --> 00:02:38.890
+Workflow est une automatisation que vous assemblez étape par étape, chaque étape pouvant raisonner et agir.
+
+00:02:39.530 --> 00:02:41.830
+De nombreux processus métiers sont répétitifs et fastidieux.
+
+00:02:41.930 --> 00:02:46.070
+Une étape peut donc extraire des données, effectuer une vérification ou transmettre une décision à un collègue avant de continuer.
+
+00:02:46.870 --> 00:02:51.090
+Tête important par la suite, car un workflow peut appeler un agent et un agent peut appeler un workflow.
+
+00:02:51.810 --> 00:02:53.650
+Les canaux sont l'aspect que la plupart des gens sous-estiment.
+
+00:02:54.230 --> 00:02:58.290
+Le même agent peut apparaître dans Microsoft Teams au sein de Microsoft Copilot sur un site web ou dans une application mobile.
+
+00:02:58.930 --> 00:03:00.370
+Il peut également fonctionner dans plusieurs langues.
+
+00:03:00.370 --> 00:03:03.250
+Vous le créez une fois et il rejoint les utilisateurs là où il se trouve déjà.
+
+00:03:03.250 --> 00:03:05.350
+Il est utile de clarifier une confusion courante.
+
+00:03:05.870 --> 00:03:10.830
+Copilot Studio est l'endroit où vous créez et gérez vos agents, tandis que Microsoft Copilot est l'un des lieux où ces agents peuvent apparaître.
+
+00:03:11.290 --> 00:03:12.850
+Ils sont liés, mais ce ne sont pas les mêmes produits.
+
+00:03:13.230 --> 00:03:15.550
+Une couche supplémentaire compte, et c'est celle qui piège les utilisateurs.
+
+00:03:15.550 --> 00:03:19.190
+Tout ce que vous construisez repose sur un moteur, que Microsoft appelle à Arnesco Bay.
+
+00:03:19.830 --> 00:03:25.890
+Ce Arnesc détermine la profondeur de raisonnement de l'agent, la complexité des tâches qu'il peut gérer et la manière dont votre utilisation est facturée et la manière dont votre utilisation est facturée.
+
+00:03:26.070 --> 00:03:27.730
+Vous n'avez pas besoin de mémoriser la liste de ces moteurs.
+
+00:03:28.290 --> 00:03:33.130
+Il suffit de savoir que ce moteur influe à la fois sur les capacités et sur les coûts, ce qui en fait un vrai choix stratégique plutôt qu'une simple case à cocher.
+
+00:03:33.950 --> 00:03:36.990
+Il existe un piège inhérent au low-code Ecke, dont personne ne vous parle.
+
+00:03:37.430 --> 00:03:40.030
+Comme c'est du low-code Ecke, vous pouvez rendre un agent opérationnel en un après-midi.
+
+00:03:40.030 --> 00:03:46.830
+Cette même facilité permet de créer quelque chose qui semble fini mais fonctionne mal, et c'est dans cet écart que réside la plupart des difficultés, que réside la plupart des difficultés.
+
+00:03:47.830 --> 00:03:49.030
+Qu'est-ce qui rend un agent multi-agent ?
+
+00:03:49.750 --> 00:03:52.550
+L'orchestration multi-agent signifie simplement qu'un agent en appelle d'autres.
+
+00:03:53.090 --> 00:03:58.210
+C'est toute la définition, et cela mérite d'être dit simplement, car le nom donne l'impression que c'est beaucoup plus complexe que ça n'est en réalité.
+
+00:03:58.630 --> 00:04:01.110
+Il n'y a aucun produit distinct à acheter ni aucune nouvelle plateforme à apprendre.
+
+00:04:01.510 --> 00:04:03.310
+Vous permettez simplement à un agent de déléguer du travail à d'autres.
+
+00:04:04.010 --> 00:04:10.010
+Selon Microsoft, diviser un problème en agent spécialisé rend une application plus modulaire, évolutive et facile à gérer.
+
+00:04:10.990 --> 00:04:16.930
+En clair, chaque agent reçoit une tâche plus restreinte, ce qui facilite sa conception et sa correction en cas de dysfonctionnement.
+
+00:04:17.650 --> 00:04:20.070
+Il existe deux types d'agents, et c'est là que les noms portent à confusion.
+
+00:04:20.490 --> 00:04:26.090
+Les agents enfants vivent au sein d'un agent principal, ils sont petits et légers, semblables de petites routines que l'agent principal peut exécuter, une que l'agent principal peut exécuter.
+
+00:04:26.790 --> 00:04:32.790
+Les agents connectés sont des agents à part entière, dotés de leurs propres outils et connaissances que l'agent principal sollicite au-delà d'une limite.
+
+00:04:32.790 --> 00:04:36.250
+La différence réside dans la manière dont ils partagent le contexte.
+
+00:04:36.750 --> 00:04:40.830
+Un agent enfant hérite de la conversation de l'agent principal, rendant l'échange d'informations très simple.
+
+00:04:41.630 --> 00:04:46.990
+Un agent connecté ne reçoit cette historique que si ses paramètres de contexte autorisent un réglage à vérifier plutôt qu'à supposer, plutôt qu'à supposer.
+
+00:04:46.990 --> 00:04:50.670
+Le modèle mental qui permet enfin de comprendre est celui d'un manager et de son équipe.
+
+00:04:51.710 --> 00:04:57.150
+Votre agent principal accueille l'utilisateur, identifie ses besoins et dirige la tâche vers le spécialiste approprié.
+
+00:04:58.230 --> 00:05:02.510
+Ces spécialistes effectuent des tâches précises et renvoient leurs résultats, évitant ainsi à chacun d'être expert en tout.
+
+00:05:02.930 --> 00:05:04.110
+Un exemple simple rend cela concret.
+
+00:05:04.610 --> 00:05:05.990
+Imaginez la première semaine d'un nouvel employé.
+
+00:05:06.330 --> 00:05:11.470
+Un agent pourrait répondre aux questions sur les avantages, un autre gérer les demandes d'équipement et un troisième guider l'utilisateur dans les systèmes requis.
+
+00:05:11.470 --> 00:05:16.970
+Chacun maîtrise parfaitement son domaine, et l'agent d'accueil décide duquel le nouvel employé a besoin à chaque instant.
+
+00:05:17.570 --> 00:05:18.870
+C'est pourquoi l'image de l'essai n'est pas adaptée.
+
+00:05:19.350 --> 00:05:23.130
+Un essai n'a pas de manager, contrairement à une configuration multi-agent dans Copilot Studio.
+
+00:05:23.830 --> 00:05:27.290
+Presque tous les problèmes rencontrés découlent d'une mauvaise définition de la mission de ce manager.
+
+00:05:28.290 --> 00:05:33.090
+Un choix ici détermine si cette solution vous aide ou vous coûte de l'argent, le choix, entre ces deux types d'agents.
+
+00:05:33.670 --> 00:05:34.610
+Nous allons l'aborder maintenant.
+
+00:05:35.370 --> 00:05:36.730
+Agent enfant contre agent connecté.
+
+00:05:37.270 --> 00:05:40.550
+C'est la décision qui distingue une configuration évolutive d'une configuration chaotique,
+
+00:05:40.550 --> 00:05:41.550
+alors prenons le temps de l'analyser.
+
+00:05:42.390 --> 00:05:45.550
+Les agents enfants sont l'option simple et la simplicité est généralement le bon point de départ.
+
+00:05:46.490 --> 00:05:51.210
+Vous les créez au sein de l'agent principal, ils partagent ces paramètres et vous n'avez pas à les publier ou à les déployer séparément.
+
+00:05:51.690 --> 00:05:53.470
+Les conseils de Microsoft définissent clairement leur usage.
+
+00:05:54.050 --> 00:05:58.130
+Utilisez un agent enfant pour une tâche unique et précise, comme créer un ticket, vérifier un statut, réserver un vol.
+
+00:05:58.710 --> 00:06:03.190
+Utilisez-le lorsqu'une petite équipe gère toute la solution et que personne n'a besoin de réutiliser cet élément ailleurs.
+
+00:06:04.270 --> 00:06:06.590
+Les agents connectés sont l'option puissante, mais ils ont un prix.
+
+00:06:07.110 --> 00:06:08.170
+Un agent connecté est autonome.
+
+00:06:08.170 --> 00:06:13.090
+Ils disposent de ses propres outils d'orchestration et connaissances, et l'agent principal lui délègue une partie de la requête.
+
+00:06:14.050 --> 00:06:18.310
+L'exemple fourni par Microsoft est un agent informatique qui fait appel à un agent commercial pour obtenir des informations tarifaires.
+
+00:06:18.730 --> 00:06:19.770
+Vous y avez recours dans trois situations.
+
+00:06:20.150 --> 00:06:21.630
+Peut-être que différentes équipes gèrent différentes parties.
+
+00:06:22.250 --> 00:06:25.030
+Peut-être qu'un agent nécessite ses propres paramètres ou cycles de publication,
+
+00:06:25.230 --> 00:06:28.090
+ou peut-être souhaitez-vous réutiliser une capacité pour plusieurs points d'entrée.
+
+00:06:29.290 --> 00:06:32.510
+Une autre raison rend les agents connectés utiles et ils fonctionnent de manière indépendante.
+
+00:06:33.170 --> 00:06:35.470
+Plusieurs agents d'accueil différents peuvent faire appel aux mêmes spécialistes.
+
+00:06:35.470 --> 00:06:38.850
+Un agent commercial créé par une équipe peut servir un agent d'intégration créé par une autre.
+
+00:06:39.290 --> 00:06:42.090
+Et lorsque ce spécialiste s'améliore, chaque point d'entrée s'améliore simultanément.
+
+00:06:42.470 --> 00:06:43.710
+Cette réutilisation est le véritable atout.
+
+00:06:43.890 --> 00:06:46.590
+Il existe également une voie intermédiaire utilisée par la plupart des solutions réelles.
+
+00:06:46.750 --> 00:06:48.290
+Vous pouvez combiner les deux types au sein d'une même solution.
+
+00:06:48.670 --> 00:06:51.250
+Isoler une partie en tant qu'agent distinct pour qu'elle soit directement accessible,
+
+00:06:51.410 --> 00:06:54.130
+puis attribuer à cet agent ses propres agents subordonnés pour les tâches spécifiques.
+
+00:06:54.510 --> 00:06:56.990
+Microsoft souligne que cela permet à chaque couche de rester focalisé.
+
+00:06:57.450 --> 00:06:58.290
+Le compromis est honnête.
+
+00:06:58.290 --> 00:07:04.210
+Microsoft signale que les agents connectés augmentent la latence car chaque transfert ajoute une étape d'orchestration supplémentaire.
+
+00:07:05.090 --> 00:07:09.030
+La requête est envoyée, le spécialiste réfléchit, la réponse revient et chacune de ces étapes prend du temps.
+
+00:07:09.590 --> 00:07:13.790
+Microsoft confirme également que les agents connectés élargissent la surface de tests, de gestion et de gouvernance,
+
+00:07:13.890 --> 00:07:16.630
+ce qui signifie en termes simples plus d'éléments à surveiller, skates.
+
+00:07:17.290 --> 00:07:19.570
+La règle qui épargne le plus de difficultés aux débutants est donc la suivante.
+
+00:07:19.970 --> 00:07:22.950
+Commencez avec un seul agent et ne divisez que lorsque vous pouvez clairement définir la nuit.
+
+00:07:22.950 --> 00:07:27.350
+Si vous ne pouvez pas expliquer en une phrase pourquoi une partie mérite son propre agent, c'est probablement qu'elle ne le mérite pas.
+
+00:07:27.950 --> 00:07:32.570
+Les conseils de Microsoft sont directs à ce sujet, avertissant les créateurs de ne pas créer un agent distinct pour chaque sous-tâche.
+
+00:07:33.310 --> 00:07:34.890
+Les raisons de dédiviser sont plus limitées qu'il n'y pas.
+
+00:07:35.410 --> 00:07:37.170
+Une sous-tâche justifie son propre agent dans trois cas.
+
+00:07:37.930 --> 00:07:40.070
+Elle est suffisamment complexe pour nécessiter ses propres outils de connaissance.
+
+00:07:40.470 --> 00:07:44.230
+Elle nécessite des règles d'accès différentes de celles de l'agent principal où plusieurs autres agents vont la réutiliser.
+
+00:07:44.730 --> 00:07:48.230
+En dehors de ces cas, un agent subordonné accomplit le travail avec beaucoup moins de frais généraux.
+
+00:07:49.210 --> 00:07:51.430
+Comment une requête se déplace-t-elle dans le système ?
+
+00:07:51.430 --> 00:07:54.450
+Connaître les deux structures ne revient pas à savoir ce qui se passe lorsqu'une personne pose une question.
+
+00:07:55.430 --> 00:07:57.190
+Suivons donc une requête du début à la fin.
+
+00:07:58.790 --> 00:08:01.050
+Quelqu'un demande quelque chose en langage courant, peut-être dans Teams.
+
+00:08:01.830 --> 00:08:04.650
+L'agent d'accueil lit la requête et décide quel spécialiste est le plus adapté.
+
+00:08:05.390 --> 00:08:09.310
+Il confie une tâche à ce spécialiste, attend la réponse et combine le tout en une seule réponse.
+
+00:08:09.850 --> 00:08:11.570
+Ensuite, il transmet cette réponse unique à la personne.
+
+00:08:12.190 --> 00:08:14.990
+Microsoft est très précis sur ce modèle et il vaut la peine de comprendre pourquoi.
+
+00:08:14.990 --> 00:08:21.110
+Les instructions indiquent à l'agent parent d'appeler les spécialistes, d'attendre leurs résultats, de les combiner et d'envoyer une seule réponse.
+
+00:08:21.550 --> 00:08:23.330
+La formulation utilisée par l'entreprise est mémorable ici.
+
+00:08:23.750 --> 00:08:25.630
+Les agents secondaires sont des chercheurs, pas des répondants.
+
+00:08:26.010 --> 00:08:28.010
+Il y a un deuxième avantage à cette règle et il est discret.
+
+00:08:29.050 --> 00:08:31.550
+Quand seul le gestionnaire s'exprime, chaque réponse passe par une seule voix.
+
+00:08:32.370 --> 00:08:35.450
+Le ton reste constant et l'utilisateur n'a jamais à deviner quel agent a dit quoi.
+
+00:08:35.450 --> 00:08:41.010
+Cela facilite aussi la relecture ultérieure de l'échange car il existe un enregistrement unique de ce que la personne a réellement vu.
+
+00:08:41.650 --> 00:08:44.050
+Si vous ignorez cette instruction, vous rencontrez une erreur particulièrement agaçante.
+
+00:08:44.770 --> 00:08:49.770
+Les spécialistes commencent à répondre directement à la personne, si bien que l'utilisateur voit deux ou trois réponses partielles au lieu d'une seule.
+
+00:08:50.430 --> 00:08:54.070
+La solution consiste à indiquer à chaque agent secondaire, dans ses propres instructions, qu'il s'agit d'un agent secondaire.
+
+00:08:54.430 --> 00:08:56.550
+Demandez-lui de renvoyer des résultats plutôt que de parler à l'utilisateur.
+
+00:08:57.210 --> 00:08:59.450
+Les descriptions ont plus d'importance que les débutants ne l'imaginent.
+
+00:08:59.950 --> 00:09:03.890
+L'agent d'accueil choisit un spécialiste en lisant son nom et sa description et sa description.
+
+00:09:03.890 --> 00:09:06.610
+C'est pourquoi des descriptions vagues ou identiques entraînent un mauvais routage.
+
+00:09:07.270 --> 00:09:10.070
+Si deux spécialistes disent tous deux et dès que les questions, le gestionnaire est contraint de deviner.
+
+00:09:10.750 --> 00:09:15.230
+Rédigez chaque description en nommant le domaine précis couvert par le spécialiste, et un détail supplémentaire piège souvent les utilisateurs.
+
+00:09:15.730 --> 00:09:19.330
+L'agent secondaire dispose déjà de toute la conversation, il ne demande donc jamais à l'utilisateur de se répéter.
+
+00:09:19.930 --> 00:09:22.890
+L'agent connecté ne voit cette historique que si vous avez activé le paramètre de contexte.
+
+00:09:23.810 --> 00:09:27.690
+Si vous le laissez désactiver par erreur, votre spécialiste demandera à l'utilisateur de répéter ce qu'il vient de dire.
+
+00:09:28.470 --> 00:09:29.690
+Remarquez ce que représente l'ensemble.
+
+00:09:30.050 --> 00:09:32.230
+Il s'agit d'un problème de routage déguisé en intelligence artificielle.
+
+00:09:32.230 --> 00:09:37.230
+L'intelligence est réelle, mais le comportement que vous déboiguerez le plus souvent dépend d'instructions claires et de descriptions distinctes.
+
+00:09:38.310 --> 00:09:43.430
+Si vous les maîtrisez, le système semble calme et prévisible, alors que des instructions vagues donnent l'impression d'une équipe sans responsable.
+
+00:09:44.230 --> 00:09:46.650
+Où cela s'intègre-t-il dans Microsoft 365 et Azure ?
+
+00:09:46.650 --> 00:09:49.290
+Abordons maintenant les deux questions qui détermineront si tout cela est pertinent pour vous.
+
+00:09:49.390 --> 00:09:51.070
+Cela réside-t-il et combien cela coûte-t-il ?
+
+00:09:51.070 --> 00:09:55.590
+Copilot Studio est un studio web à part entière, mais ce que vous créez apparaît au sein de Microsoft 365.
+
+00:09:55.590 --> 00:10:03.630
+Les agents peuvent apparaître dans Teams, dans Microsoft Copilot et dans SharePoint et peuvent également être publiés sur des canaux externes comme des sites web, des applications et des réseaux sociaux.
+
+00:10:04.270 --> 00:10:07.070
+Le studio est donc séparé, mais les agents vivent là où se trouvent déjà vos collaborateurs.
+
+00:10:07.270 --> 00:10:09.070
+Il existe deux manières de payer et la différence est importante.
+
+00:10:09.070 --> 00:10:19.750
+Une licence Microsoft 365 Copilot coûte 30 dollars rares par utilisateur et par mois et inclut le chat Copilot ainsi que le moteur standard de Copilot Studio pour créer des agents internes.
+
+00:10:19.750 --> 00:10:26.650
+Si vous devez publier des agents sur des canaux externes ou permettre à des personnes sans cette licence de les utiliser, vous devez passer à la licence autonome Copilot Studio.
+
+00:10:27.650 --> 00:10:29.250
+Au-delà de la licence est facturée à la consommation.
+
+00:10:29.730 --> 00:10:34.270
+Microsoft vend des packs de capacité de 25 000 crédits Copilot pour 200 dollars par pack et par mois.
+
+00:10:34.970 --> 00:10:38.710
+Il existe également une option de paiement à l'usage qui est facturée via un abonnement Azure.
+
+00:10:39.430 --> 00:10:43.670
+Cet abonnement Azure est nécessaire pour exécuter les agents et Microsoft confirme que les capacités sont identiques dans les deux cas.
+
+00:10:44.230 --> 00:10:45.090
+Seul mode de paiement change.
+
+00:10:45.530 --> 00:10:49.610
+Configurations multi-agents peuvent coûter plus cher que prévu et la raison réside dans le mode de facturation des crédits.
+
+00:10:49.870 --> 00:10:52.190
+Les crédits sont comptabilisés par action et non par conversation.
+
+00:10:52.590 --> 00:10:56.950
+Une réponse classique coûte un crédit, une réponse générative 2 et une action d'agent en coûte 5.
+
+00:10:57.810 --> 00:11:02.070
+Le cas tenant Graph Grounding est gueux qui utilise les données de votre organisation pour de meilleures réponses, en coûte 10.
+
+00:11:02.650 --> 00:11:07.130
+Ainsi, chaque transfert supplémentaire entre agents ajoute du raisonnement et des actions qui apparaissent tous sur la facture.
+
+00:11:07.130 --> 00:11:09.490
+Il existe un avantage intéressant pour l'utilisation interne.
+
+00:11:09.970 --> 00:11:17.410
+Lorsqu'une personne disposant d'une licence Microsoft 365 Copilot utilise un agent au sein de Microsoft 365, une grande partie de cet usage quotidien est incluse sans frais supplémentaires.
+
+00:11:17.990 --> 00:11:19.370
+Les limites d'utilisation équitable s'appliquent tout de même.
+
+00:11:19.370 --> 00:11:23.210
+Par conséquent, les assistants internes coûtent souvent beaucoup moins cher que ce que le calcul théorique suggère.
+
+00:11:23.310 --> 00:11:25.950
+Et ce sont les agents destinés aux clients qui font réellement grimper la facture.
+
+00:11:26.810 --> 00:11:28.430
+Deux autres points méritent d'être connus avant de vous engager.
+
+00:11:28.910 --> 00:11:31.770
+Les crédits inutilisés ne sont pas reportés au mois suivant, vous ne pouvez donc pas les cumuler.
+
+00:11:32.470 --> 00:11:34.470
+Microsoft limite la capacité à 125%.
+
+00:11:34.470 --> 00:11:39.110
+A ce stade, les agents personnalisés sont désactivés et les utilisateurs voient un message indiquant que l'agent est indisponible.
+
+00:11:39.750 --> 00:11:45.710
+Il existe un estimateur d'utilisation pour anticiper cela et vous pouvez définir une limite mensuelle par agent afin d'éviter toute surprise si vous planifiez bien.
+
+00:11:46.350 --> 00:11:48.290
+Azure intervient à un autre niveau au-delà de la facturation.
+
+00:11:48.290 --> 00:11:53.830
+Lorsque vous souhaitez fonder vos réponses sur des données situées en dehors de Microsoft 365, vous avez souvent recours au service Azure.
+
+00:11:54.290 --> 00:11:56.230
+C'est pourquoi ces deux mondes sont généralement mentionnées ensemble.
+
+00:11:56.990 --> 00:11:59.230
+Pour un débutant, la conclusion pratique est plus simple.
+
+00:12:00.070 --> 00:12:06.370
+Microsoft 365 est l'endroit où l'agent interagit avec les utilisateurs et Azure est le lieu où l'utilisation est facturée et les connexions externes configurées.
+
+00:12:07.270 --> 00:12:08.970
+Les erreurs qui compromettent les configurations multi-agents
+
+00:12:08.970 --> 00:12:11.390
+Vous avez découvert le fonctionnement, la plateforme et les comptes.
+
+00:12:11.830 --> 00:12:15.550
+Identifions maintenant les erreurs, car ce sont elles qui transforment une démonstration réussie en un échec silencieux.
+
+00:12:15.970 --> 00:12:17.490
+La première erreur est de diviser trop tôt.
+
+00:12:17.490 --> 00:12:22.070
+Une démonstration à deux agents semble parfaite, alors les équipes ajoutent d'autres agents et la configuration commence à devenir instable.
+
+00:12:22.790 --> 00:12:27.270
+Le conseil de Microsoft est de commencer avec un seul agent et de ne diviser qu'une fois qu'une limite réelle peut être définie.
+
+00:12:27.750 --> 00:12:30.650
+Si vous ne parvenez pas à définir cette limite, vous ajoutez inutilement de la complexité.
+
+00:12:31.250 --> 00:12:33.650
+La deuxième erreur consiste à donner les mêmes connaissances à deux spécialistes.
+
+00:12:34.130 --> 00:12:37.730
+Si deux sous-agents recherchent dans la même bibliothèque de documents, l'un d'eux trouvera la réponse en premier.
+
+00:12:38.150 --> 00:12:40.510
+Le second va soit la dupliquer, soit abandonner complètement sa recherche.
+
+00:12:41.170 --> 00:12:43.470
+Dans les deux cas, vous avez payé pour un spécialiste qui n'apporte rien.
+
+00:12:43.470 --> 00:12:47.270
+Donnez à chacun une source distincte et si vous n'avez qu'une seule source, ne divisez rien du tout.
+
+00:12:47.790 --> 00:12:50.250
+La troisième erreur est de laisser les sous-agents ignorer leur rôle.
+
+00:12:50.890 --> 00:12:55.870
+Si vous ne dites pas à un sous-agent qu'il est un sous-agent et se comporte comme un agent autonome et répond directement à l'utilisateur,
+
+00:12:56.430 --> 00:12:58.290
+la personne reçoit alors deux réponses à une seule question.
+
+00:12:59.390 --> 00:13:02.430
+Les conseils de Microsoft sont d'indiquer le rôle dans les instructions de chaque sous-agent.
+
+00:13:02.430 --> 00:13:07.810
+Utilisez un langage ferme comme cacon et carré, ne jamais carré, car les formulations souples perdent en cas de conflit d'instructions.
+
+00:13:09.090 --> 00:13:10.670
+La quatrième erreur concerne les descriptions vagues.
+
+00:13:11.070 --> 00:13:15.030
+L'agent d'accueil achemine les requêtes selon la description, donc deux agents décrits comme utiles pour répondre aux questions seront mal orientés.
+
+00:13:15.830 --> 00:13:21.150
+Nommer le domaine exact dans chaque description, comme recherche dans les documents RHQ ou encore recherche dans la base de connaissances ITQ.
+
+00:13:21.770 --> 00:13:23.770
+La cinquième erreur est de ne tester que le chemin facile.
+
+00:13:24.430 --> 00:13:30.770
+Microsoft recommande de poser des questions qui ne correspondent à aucun spécialiste pour voir si le système échoue élégamment ou invente une réponse ou invente une réponse.
+
+00:13:30.770 --> 00:13:34.810
+Ne tester que les questions dont vous savez qu'elles fonctionneront, ne vous apprend rien sur le jour où cela comptera.
+
+00:13:35.430 --> 00:13:40.350
+Vient ensuite la partie honnête, que je qualifierais d'opinion, car elle provient d'un cabinet de conseil qui développe ses solutions pour des clients.
+
+00:13:40.970 --> 00:13:44.590
+Leur analyse soutient que l'orchestration multi-agents fonctionne dans une démo contrôlée avec deux agents.
+
+00:13:45.670 --> 00:13:49.790
+Dans un déploiement réel, avec cinq ou six agents couvrant différents domaines d'activité, ils affirment que tout s'effondre.
+
+00:13:50.530 --> 00:13:55.950
+Leur critique porte sur les transferts fragiles, le contexte qui ne se transfère pas proprement, et l'agent manager qui choisit le mauvais spécialiste.
+
+00:13:56.350 --> 00:13:59.270
+Ils ajoutent que corriger le routage signifie construire votre propre orchestration par-dessus.
+
+00:13:59.270 --> 00:14:01.830
+Évaluer cela attentivement avant de le prendre pour une vérité absolue.
+
+00:14:02.210 --> 00:14:06.330
+C'est le point de vue d'un praticien qui vend une approche concurrente, ce n'est donc pas le dernier mot.
+
+00:14:06.870 --> 00:14:14.870
+Mais la documentation même de Microsoft confirme deux aspects de ce point, car Microsoft signale que les agents connectés ajoutent de la latence et créent plus de surface à tester, gérer et gouverner.
+
+00:14:14.870 --> 00:14:21.490
+La même analyse prévient également que les coûts sont difficiles à prévoir avant l'arrivée du trafic réel, avec une estimation ayant largement dépassé la projection initiale.
+
+00:14:21.890 --> 00:14:25.850
+Il existe un aspect positif, car ce sont des problèmes résolubles plutôt que des raisons d'abandonner.
+
+00:14:26.290 --> 00:14:32.130
+Des instructions claires, des sources de connaissances distinctes, des descriptions précises et des tests honnêtes résolvent la plupart, des échecs mentionnés résolvent la plupart.
+
+00:14:32.130 --> 00:14:38.490
+Les équipes qui traitent l'agent manager comme un problème de routage et rédigent ces instructions comme une fiche de poste obtiennent des résultats prévisibles.
+
+00:14:39.190 --> 00:14:40.930
+Les équipes qui le traitent comme une boîte magique n'y parviennent.
+
+00:14:41.470 --> 00:14:46.430
+Rien de tout cela ne nécessite de nouveaux outils ou un budget plus important, et tout repose surtout sur le fait de clarifier les choses par écrit avant de construire.
+
+00:14:47.590 --> 00:14:48.830
+Récapitulatif rapide et une question pour vous.
+
+00:14:49.230 --> 00:14:49.850
+Alors faisons le point.
+
+00:14:50.310 --> 00:14:51.450
+Le multi-agent n'est pas un essaim.
+
+00:14:52.130 --> 00:14:55.210
+C'est un agent qui joue le rôle de manager avec quelques autres effectuant des tâches précises.
+
+00:14:55.310 --> 00:15:00.050
+Les agents enfants simplifient cette répartition, tandis que les agents connectés élargissent la portée mais ajoutent de la latence et des coûts.
+
+00:15:00.050 --> 00:15:01.790
+Voici la règle à retenir.
+
+00:15:02.230 --> 00:15:05.190
+Commencez par un seul agent et ne divisez que lorsque vous pouvez définir une limite claire.
+
+00:15:05.890 --> 00:15:12.630
+Cette simple règle vous évitera plus d'argent et de frustration que n'importe quelle architecture complexe car elle vous s'oblige à rester honnête sur la raison d'être de chaque agent.
+
+00:15:13.490 --> 00:15:15.190
+Avant de partir, je souhaite vous laisser avec une question.
+
+00:15:16.210 --> 00:15:19.810
+Si vous deviez confier une tâche à un agent demain, laquelle serait-ce ?
+
+00:15:19.810 --> 00:15:24.590
+Pensez à la tâche qui vous prend votre semaine et suit les mêmes étapes à chaque fois car c'est presque toujours la bonne première réponse.
+
+00:15:24.590 --> 00:15:31.810
+Si ce sujet vous semble désormais moins intimidant, abonnez-vous à M365FM pour maîtriser les outils et l'état d'esprit qui façonnent l'avenir du travail.

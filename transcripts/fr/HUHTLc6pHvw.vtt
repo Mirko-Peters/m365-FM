@@ -1,0 +1,1123 @@
+WEBVTT
+
+00:00:00.440 --> 00:00:06.340
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:07.020 --> 00:00:09.460
+Ouverture, le coût de la copie des données. Imaginez ceci.
+
+00:00:10.040 --> 00:00:14.320
+Une table de vente existe dans un entrepôt, un lake house, un modèle d'importation Power BI et trois dossiers d'équipe.
+
+00:00:15.260 --> 00:00:21.640
+Cette première copie était pratique, mais très vite les chiffres divergent, les rapports deviennent obsolètes et quelqu'un hérite d'un nouveau travail de rafraîchissement.
+
+00:00:22.260 --> 00:00:23.940
+Le problème n'est pas le stockage, c'est la confiance.
+
+00:00:23.940 --> 00:00:31.100
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:31.640 --> 00:00:38.400
+Nous nous penchons sur le concept d'un lac de données unique et partagé, car une seule copie stockée peut servir la méthode de travail de chaque équipe sans le désordre.
+
+00:00:39.400 --> 00:00:40.980
+Ce désordre que One Lake a été conçu pour éliminer.
+
+00:00:41.320 --> 00:00:44.060
+La plupart des organisations n'ont jamais prévu de bâtir ce labyrinthe de copies de données.
+
+00:00:44.400 --> 00:00:47.740
+Cela commence de manière innocente. Une équipe essaye de résoudre un vrai problème rapidement.
+
+00:00:48.220 --> 00:00:51.820
+La finance a besoin d'un rapport de vente, alors ils extraient les données vers leur propre espace.
+
+00:00:51.820 --> 00:00:55.300
+Les opérations ont besoin d'une vue quotidienne, alors ils créent un autre pipeline.
+
+00:00:56.000 --> 00:00:59.720
+Le produit veut étudier le comportement client, et l'équipe construit un lac pour cela.
+
+00:01:01.160 --> 00:01:08.660
+Chacune de ces décisions semble logique isolément, mais avec du recul vous obtenez des lacs, des pipelines, des permissions et des versions distinctes d'un même fait métier.
+
+00:01:09.560 --> 00:01:12.060
+Prenez une question simple. Combien avons-nous vendu le modèle ?
+
+00:01:12.060 --> 00:01:14.140
+L'équipe SQL peut récupérer le nombre depuis un entrepôt.
+
+00:01:14.700 --> 00:01:17.400
+Un ingénieur de données extrait depuis une table Spark après une transformation.
+
+00:01:18.080 --> 00:01:20.620
+Un analyste ouvre un rapport Power BI rafraîchi dans la nuit.
+
+00:01:20.620 --> 00:01:23.580
+Une application métier lit ses propres données extraites.
+
+00:01:24.220 --> 00:01:26.180
+Ces réponses devraient concorder, mais parfois ce n'est pas le cas.
+
+00:01:27.420 --> 00:01:27.940
+Imaginez ceci.
+
+00:01:28.520 --> 00:01:31.520
+Un pipeline s'exécute à 6h du matin, un autre échoue et réessaye à midi.
+
+00:01:32.400 --> 00:01:35.620
+L'entrepôt exclut les commandes annulées, mais le rapport utilise une règle plus ancienne.
+
+00:01:36.340 --> 00:01:38.320
+L'équipe commerciale corrige l'enregistrement à la source.
+
+00:01:38.440 --> 00:01:41.080
+Pourtant seule une des cinq copies avale, voile, le changement.
+
+00:01:41.880 --> 00:01:43.600
+Soudain, la réunion ne porte plus sur les ventes.
+
+00:01:44.220 --> 00:01:46.360
+Cela devient un débat sur le chiffre auquel on peut se fier.
+
+00:01:47.080 --> 00:01:48.860
+Ce débat coûte plus cher que l'espace de stockage.
+
+00:01:48.860 --> 00:01:52.620
+Les gens perdent des heures à suivre des colonnes, comparer les dates de rafraîchissement
+
+00:01:52.620 --> 00:01:55.560
+et chercher le responsable d'une table dont personne ne se souvient.
+
+00:01:57.340 --> 00:02:00.560
+Pendant ce temps, chaque copie exige des contrôles d'accès, une surveillance, des sauvegardes
+
+00:02:00.560 --> 00:02:01.860
+et quelqu'un en astreinte en cas de panne.
+
+00:02:02.980 --> 00:02:04.480
+La dette technique s'accumule silencieusement.
+
+00:02:04.940 --> 00:02:06.020
+Un pipeline dépend d'une table.
+
+00:02:06.600 --> 00:02:07.720
+Cette table dépend d'une autre copie.
+
+00:02:08.500 --> 00:02:11.420
+Quelqu'un change le nom d'une colonne en amont et un rapport casse deux systèmes plus loin.
+
+00:02:11.900 --> 00:02:12.840
+La correction prend 10 minutes.
+
+00:02:13.480 --> 00:02:15.360
+Trouver la personne responsable peut prendre des jours.
+
+00:02:15.360 --> 00:02:18.800
+On pourrait croire que la solution consiste à imposer un seul outil, à forcer chaque
+
+00:02:18.800 --> 00:02:21.960
+équipe à utiliser SQL, à exiger Spark pour chaque ingénieur ou à imposer un modèle
+
+00:02:21.960 --> 00:02:23.260
+unique pour tous les rapports.
+
+00:02:24.000 --> 00:02:24.700
+Mais c'est là qu'elle piège.
+
+00:02:25.240 --> 00:02:26.220
+Cela ne résout pas le vrai problème.
+
+00:02:26.680 --> 00:02:28.820
+Cela ne fait que déplacer la frustration du transfert de données valaisanne.
+
+00:02:29.560 --> 00:02:32.320
+Développeur SQL a besoin d'une expérience SQL car c'est ainsi qu'il construit et
+
+00:02:32.320 --> 00:02:32.920
+interroge les données.
+
+00:02:33.440 --> 00:02:35.980
+Un ingénieur de données a besoin de Spark pour le traitement à grande échelle et les
+
+00:02:35.980 --> 00:02:36.260
+notes bouts.
+
+00:02:37.200 --> 00:02:39.800
+Les analystes ont besoin de rapports qui répondent aux questions métiers, sans inspecter
+
+00:02:39.800 --> 00:02:40.800
+de fichiers ni écrire de code.
+
+00:02:41.520 --> 00:02:44.000
+Les applications ont besoin d'un accès fiable dans le format qu'elles attendent.
+
+00:02:44.000 --> 00:02:47.320
+L'expérience peut différer sans créer une nouvelle copie physique et cette séparation
+
+00:02:47.320 --> 00:02:47.960
+est importante.
+
+00:02:48.500 --> 00:02:52.120
+Le stockage répond à la question « Où vivent les données ? »
+
+00:02:52.120 --> 00:02:55.320
+L'outil répond à la question « Comment cette personne travaille-t-elle avec ? »
+
+00:02:55.320 --> 00:02:57.780
+Une fois ces deux questions séparées, le désordre semble plus facile à gérer.
+
+00:02:58.400 --> 00:03:00.800
+Mais un espace partagé unique peut ressembler à un désastre en devenir.
+
+00:03:01.760 --> 00:03:04.800
+Un dossier géant, une propriété floue et tout le monde qui empiète sur le travail
+
+00:03:04.800 --> 00:03:05.200
+des autres.
+
+00:03:05.900 --> 00:03:08.980
+Fabrique résout ce problème avec une structure permettant aux équipes de partager une
+
+00:03:08.980 --> 00:03:10.320
+base sans renoncer à leurs limites.
+
+00:03:10.320 --> 00:03:13.660
+Un lac, un lac logique de nombreuses équipes.
+
+00:03:14.520 --> 00:03:16.920
+On pourrait penser que le plus dur dans le stockage de données est simplement de trouver
+
+00:03:16.920 --> 00:03:17.720
+un endroit où tout mettre.
+
+00:03:18.320 --> 00:03:20.700
+Mais la vraie tension réside dans le fait que chaque équipe a besoin de son propre
+
+00:03:20.700 --> 00:03:22.040
+espace tout en partageant les mêmes chiffres.
+
+00:03:22.680 --> 00:03:25.780
+One Lake résout cela en offrant à toute votre organisation un lac de données logique
+
+00:03:25.780 --> 00:03:26.860
+au sein de Microsoft Fabric.
+
+00:03:27.460 --> 00:03:28.940
+Le terme Galogica Cup est ici important.
+
+00:03:29.680 --> 00:03:32.680
+Vous ne regardez pas un disque dur physique situé dans une seule salle de serveur.
+
+00:03:33.320 --> 00:03:36.020
+Au lieu de cela, vous obtenez une vue connectée de toutes vos données organisationnelles
+
+00:03:36.020 --> 00:03:38.560
+dans Fabric réparties entre les comptes et les départements mais apparaissant comme
+
+00:03:38.560 --> 00:03:40.560
+un lac unique.
+
+00:03:40.560 --> 00:03:41.820
+Et voici ce qui surprend les gens.
+
+00:03:42.400 --> 00:03:45.060
+Lorsque Fabrique est disponible dans votre locataire, One Lake y est déjà.
+
+00:03:45.520 --> 00:03:46.720
+Vous ne provisionnez pas de compte de stockage.
+
+00:03:47.200 --> 00:03:50.140
+Vous ne créez pas de lac, ne choisissez pas son infrastructure et ne demandez pas à
+
+00:03:50.140 --> 00:03:51.460
+quelqu'un de maintenir la plateforme de base.
+
+00:03:52.160 --> 00:03:53.920
+Chaque locataire Fabrique possède exactement One Lake.
+
+00:03:54.300 --> 00:03:57.100
+Cette règle simple élimine une quantité surprenante de débats d'architecture initiaux.
+
+00:03:57.640 --> 00:03:59.540
+Les équipes passent moins de temps à se demander où devrait se trouver le prochain
+
+00:03:59.540 --> 00:04:02.220
+lac car la couche de stockage partagée existe déjà, existe déjà.
+
+00:04:02.220 --> 00:04:06.260
+La question passe de hacker ou mettre que qu'est, comment organiser et gouverner
+
+00:04:06.260 --> 00:04:07.120
+les données qui entrent que.
+
+00:04:07.900 --> 00:04:10.720
+Microsoft compare souvent One Lake à One Drive pour les données, cette comparaison
+
+00:04:10.720 --> 00:04:12.180
+est utile si on la prend au pied de la lettre.
+
+00:04:13.140 --> 00:04:15.860
+One Drive n'impose pas à chaque département un document ou un dossier unique.
+
+00:04:16.800 --> 00:04:19.200
+Il offre à l'organisation un service commun tout en permettant aux gens de travailler
+
+00:04:19.200 --> 00:04:21.620
+dans des espaces qu'ils comprennent et contrôlent, et contrôlent.
+
+00:04:23.120 --> 00:04:25.000
+One Lake suit ce même modèle de fichiers et de dossiers.
+
+00:04:25.960 --> 00:04:28.900
+Sous la limite du tenant, vous organisez vos données par domaine, puis par espace de travail,
+
+00:04:28.900 --> 00:04:31.220
+éléments fabriqués enfin par fichiers et tables au sein de ces éléments.
+
+00:04:32.080 --> 00:04:35.960
+Chaque niveau offre une meilleure visibilité et définit plus clairement les zones de responsabilité.
+
+00:04:37.260 --> 00:04:40.100
+Un domaine regroupe le travail autour d'un secteur métier, comme la finance, les opérations
+
+00:04:40.100 --> 00:04:40.520
+ou le produit.
+
+00:04:41.500 --> 00:04:43.940
+Au sein de ce domaine, les espaces de travail permettent aux équipes de créer des éléments
+
+00:04:43.940 --> 00:04:44.880
+fabriques dont elles ont besoin.
+
+00:04:45.820 --> 00:04:48.560
+Ces éléments peuvent inclure un lake house ou un entrepôt sous lesquels se trouvent
+
+00:04:48.560 --> 00:04:49.680
+les fichiers et tables réelles.
+
+00:04:50.100 --> 00:04:51.720
+Considérez-ce que cela change pour une équipe financière.
+
+00:04:52.200 --> 00:04:55.560
+La finance possède son espace de travail, gère ses accès et assume la responsabilité
+
+00:04:55.560 --> 00:04:56.700
+des produits de données qu'elle publie.
+
+00:04:56.700 --> 00:05:00.340
+Les opérations n'ont pas besoin de reprendre cet espace de travail pour utiliser la même
+
+00:05:00.340 --> 00:05:01.380
+base de stockage globale.
+
+00:05:02.060 --> 00:05:04.700
+Le produit conserve également son propre espace de travail, ses règles et son travail
+
+00:05:04.700 --> 00:05:05.200
+quotidien.
+
+00:05:05.280 --> 00:05:07.700
+Il ne s'agit donc pas d'un contrôle centralisé se faisant passer pour d'agroir.
+
+00:05:08.000 --> 00:05:10.860
+C'est une appropriation distribuée au sein d'une limite organisationnelle partagée.
+
+00:05:11.760 --> 00:05:14.560
+L'administrateur du tenant contrôle la limite extérieure, mais chaque équipe n'a
+
+00:05:14.560 --> 00:05:17.620
+pas à attendre un groupe de données centrales pour créer chaque dossier, table ou élément.
+
+00:05:19.000 --> 00:05:21.720
+Là est crucial, car la propriété des données fonctionne mieux près des personnes qui
+
+00:05:21.720 --> 00:05:23.400
+comprennent les processus métiers sous-jacents.
+
+00:05:23.720 --> 00:05:25.980
+La finance sait ce que signifie un chiffre de revenus approuvé.
+
+00:05:26.700 --> 00:05:29.200
+Les opérations savent comment l'état des stocks évolue au cours de la journée.
+
+00:05:29.880 --> 00:05:32.360
+Le produit sait quels événements clients doivent figurer dans une table d'utilisation.
+
+00:05:33.300 --> 00:05:36.720
+One Lake donne à ses équipes la liberté de posséder leur partie sans l'isoler des
+
+00:05:36.720 --> 00:05:37.040
+autres.
+
+00:05:38.060 --> 00:05:40.760
+Dans un espace de travail, les éléments fabriques offrent l'expérience adaptée
+
+00:05:40.760 --> 00:05:41.280
+à chaque tâche.
+
+00:05:42.060 --> 00:05:44.480
+Un lake house offre aux ingénieurs un espace pour travailler avec des fichiers et des
+
+00:05:44.480 --> 00:05:44.660
+tables.
+
+00:05:45.440 --> 00:05:48.960
+Un entrepôt offre aux équipes SQL des schémas et des tables dans un environnement familier.
+
+00:05:49.720 --> 00:05:51.140
+Semple différent car le travail est différent.
+
+00:05:51.140 --> 00:05:52.540
+Mais voici l'astuce.
+
+00:05:52.860 --> 00:05:54.160
+En arrière-plan, les deux sont connectés à One Lake.
+
+00:05:54.500 --> 00:05:57.140
+Vous ne choisissez pas entre un lake house dans un monde de stockage et un entrepôt
+
+00:05:57.140 --> 00:05:57.420
+ailleurs.
+
+00:05:58.100 --> 00:06:00.600
+Vous choisissez la manière dont les utilisateurs interagissent avec les données stockées
+
+00:06:00.600 --> 00:06:01.500
+dans le même lac organisationnel.
+
+00:06:01.720 --> 00:06:02.680
+C'est ce qui échappe à beaucoup de monde.
+
+00:06:03.180 --> 00:06:05.040
+One Lake n'impose pas à tout le monde de travailler de la même manière.
+
+00:06:05.740 --> 00:06:08.520
+Il crée une couche de stockage commune, tandis que Fabrique offre à chaque équipe
+
+00:06:08.520 --> 00:06:10.320
+une interface adaptée à ses compétences et besoins.
+
+00:06:10.320 --> 00:06:14.100
+Mais le stockage partagé seul ne résout pas tout si chaque moteur nécessite sa propre
+
+00:06:14.100 --> 00:06:15.720
+version convertie pour lire les données.
+
+00:06:17.100 --> 00:06:19.920
+La question suivante est de savoir comment un jeu de données unique peut fonctionner
+
+00:06:19.920 --> 00:06:22.680
+pour SQL, Spark et Power BI sans lancer un nouveau cycle de copies.
+
+00:06:23.980 --> 00:06:25.560
+Une seule copie de multiples façons de travail.
+
+00:06:26.040 --> 00:06:28.160
+L'idée d'une copie unique des données peut sembler restrictive au premier arbre.
+
+00:06:28.400 --> 00:06:31.060
+On pourrait penser qu'une équipe possède la table, qu'un seul outil allie et que
+
+00:06:31.060 --> 00:06:32.640
+tout le monde doit attendre son tour.
+
+00:06:33.160 --> 00:06:33.920
+Ce n'est pas ce modèle-là.
+
+00:06:34.680 --> 00:06:37.600
+Une copie signifie qu'un ensemble de données stockées peut prendre en charge de nombreuses
+
+00:06:37.600 --> 00:06:40.560
+tâches tout en permettant aux équipes d'utiliser les outils adaptés à leurs besoins.
+
+00:06:41.360 --> 00:06:44.140
+La table partagée repose sous les éléments fabriques dans un format ouvert appelé
+
+00:06:44.140 --> 00:06:44.640
+Delta Parquet.
+
+00:06:45.460 --> 00:06:48.520
+Delta Parquet permet à différents moteurs de reconnaître la même table sans que chaque
+
+00:06:48.520 --> 00:06:52.100
+équipe ait à l'exporter, la convertir ou stocker une autre version ailleurs.
+
+00:06:52.780 --> 00:06:55.400
+Les données restent en place, mais la façon dont on travaille avec elles peut changer.
+
+00:06:56.000 --> 00:06:58.380
+Pour un ingénieur SQL, cela signifie qu'un entrepôt peut toujours ressembler à un
+
+00:06:58.380 --> 00:06:58.700
+entrepôt.
+
+00:06:59.060 --> 00:07:02.340
+Il utilise TSQL, travaille avec des schémas et des tables, charge des données et exécute
+
+00:07:02.340 --> 00:07:03.440
+les requêtes qu'il connaît déjà.
+
+00:07:04.400 --> 00:07:07.080
+Derrière cette expérience familière, la table réside dans un lacuni.
+
+00:07:07.600 --> 00:07:10.540
+L'équipe SQL n'a pas besoin de devenir une équipe Spark juste pour participer à
+
+00:07:10.540 --> 00:07:11.480
+un modèle de données partagé.
+
+00:07:12.240 --> 00:07:15.020
+Parallèlement, un ingénieur de données accède à ces mêmes données via Apache Spark.
+
+00:07:16.020 --> 00:07:19.040
+Spark fournit aux ingénieurs et aux data-scientistes les outils nécessaires pour les transformations
+
+00:07:19.040 --> 00:07:21.340
+complexes, les notebooks et les bibliothèques open-source.
+
+00:07:21.820 --> 00:07:25.360
+Ils lisent la table Delta et enregistrent les modifications dans le même format et transmettent
+
+00:07:25.360 --> 00:07:27.560
+le résultat au suivant sans tâche d'exportation intermédiaire.
+
+00:07:28.560 --> 00:07:30.680
+Cela semble mineur jusqu'à ce qu'on examine l'alternative habituelle.
+
+00:07:31.100 --> 00:07:32.700
+Un processus Spark crée une table transformée.
+
+00:07:33.160 --> 00:07:34.400
+Quelqu'un la copie dans un magasin SQL.
+
+00:07:34.860 --> 00:07:36.300
+Ensuite, un analyste l'importe dans Power BI.
+
+00:07:36.300 --> 00:07:39.780
+Chaque transfert crée un délai et un nouvel endroit où les données peuvent diverger
+
+00:07:39.780 --> 00:07:40.200
+de la source.
+
+00:07:40.900 --> 00:07:43.420
+Avec un lac unique, le côté Power BI change également.
+
+00:07:44.300 --> 00:07:47.640
+Un modèle sémantique utilise DirectLake pour accéder aux données du lac sans créer
+
+00:07:47.640 --> 00:07:49.020
+de copies d'importations distinctes.
+
+00:07:49.800 --> 00:07:52.100
+Pour l'utilisateur métier, le rapport reste rapide et familier.
+
+00:07:52.880 --> 00:07:55.920
+Il ouvre un tableau de bord, filtre les ventes par région et analyse l'évolution d'un
+
+00:07:55.920 --> 00:07:56.240
+chiffre.
+
+00:07:56.820 --> 00:07:58.940
+Il n'a pas besoin de savoir si c'est Spark ou SQL qui a préparé la table.
+
+00:07:58.940 --> 00:08:02.600
+La tension réelle ici réside dans le fait que les équipes confondent souvent flexibilité
+
+00:08:02.600 --> 00:08:03.180
+et duplication.
+
+00:08:04.000 --> 00:08:06.620
+Elle suppose que chaque moteur a besoin de sa propre version stockée, car c'était
+
+00:08:06.620 --> 00:08:08.800
+souvent, ainsi que les plateformes fonctionnaient par le passé.
+
+00:08:09.540 --> 00:08:11.200
+Fabrique sépare le moteur de la table stockée.
+
+00:08:11.800 --> 00:08:14.220
+Vous choisissez le moteur adapté à la tâche tout en préservant une source unique
+
+00:08:14.220 --> 00:08:14.560
+à prouver.
+
+00:08:14.920 --> 00:08:16.900
+Imaginez un ensemble de données de vente provenant d'un système source.
+
+00:08:17.160 --> 00:08:18.060
+Il est déposé une seule fois dans le lac.
+
+00:08:18.060 --> 00:08:21.740
+Un ingénieur de données utilise Spark pour nettoyer les ID clients, traiter les valeurs
+
+00:08:21.740 --> 00:08:23.500
+manquantes et préparer la table pour l'analyse.
+
+00:08:24.320 --> 00:08:27.340
+L'équipe entrepôt interroge ensuite cette même table préparée avec TSQL pour répondre
+
+00:08:27.340 --> 00:08:28.440
+aux questions détaillées sur les ventes.
+
+00:08:29.060 --> 00:08:32.740
+Pour Work BI, l'allivia, un modèle sémantique utilisant DirectLake, et la direction visualise
+
+00:08:32.740 --> 00:08:33.720
+les résultats dans un rapport.
+
+00:08:34.240 --> 00:08:37.040
+Un seul ensemble de données, des tâches différentes, s'enchaînent de copies transmises
+
+00:08:37.040 --> 00:08:37.720
+d'équipe en équipe.
+
+00:08:38.160 --> 00:08:40.420
+Cela ne signifie pas que tout le monde peut modifier la table à sa guise.
+
+00:08:40.900 --> 00:08:42.720
+Une copie unique ne supprime pas la propriété des données.
+
+00:08:43.060 --> 00:08:45.900
+Elle ne supprime pas les contrôles de qualité, les étapes de validation ou les règles d'accès.
+
+00:08:45.900 --> 00:08:49.100
+En réalité, ces éléments deviennent cruciaux quand davantage de personnes dépendent
+
+00:08:49.100 --> 00:08:49.840
+d'une source commune.
+
+00:08:50.560 --> 00:08:52.760
+Quelqu'un doit toujours définir ce qu'est un enregistrement de vente.
+
+00:08:53.160 --> 00:08:55.060
+Quelqu'un doit décider comment les commandes annulées apparaissent.
+
+00:08:55.580 --> 00:08:58.660
+Quelqu'un doit vérifier si le chargement est terminé et si la table est prête pour
+
+00:08:58.660 --> 00:08:59.120
+le reporting.
+
+00:09:00.440 --> 00:09:04.600
+L'accès doit rester adapté au poste, voire un rapport n'autorise pas automatiquement
+
+00:09:04.600 --> 00:09:06.320
+à modifier les données sous-jacentes.
+
+00:09:06.920 --> 00:09:08.380
+Un lac de données unique réduit la duplication.
+
+00:09:08.680 --> 00:09:09.800
+Il ne supprime pas la responsabilité.
+
+00:09:10.320 --> 00:09:11.840
+Et il existe une autre limite à garder en vue.
+
+00:09:12.800 --> 00:09:15.840
+Une copie stockée dans Fabrique aide beaucoup, mais la plupart des entreprises conservent
+
+00:09:15.840 --> 00:09:17.580
+déjà des données dans d'autres systèmes, cloud et plateformes.
+
+00:09:18.560 --> 00:09:22.000
+Copier toutes ces données dans Fabrique, juste pour les rendre visibles, recréerait
+
+00:09:22.000 --> 00:09:23.000
+le même problème ailleurs.
+
+00:09:23.800 --> 00:09:25.700
+Les raccourcis, les données restent là où elles se trouvent.
+
+00:09:26.540 --> 00:09:29.000
+Un raccourci résout le problème des données qui ne doivent absolument pas bouger.
+
+00:09:29.580 --> 00:09:30.100
+Réfléchissez-y.
+
+00:09:30.600 --> 00:09:33.320
+Données des ventes doivent rester la propriété de l'équipe commerciale, mais la finance
+
+00:09:33.320 --> 00:09:34.020
+en a aussi besoin.
+
+00:09:34.900 --> 00:09:37.940
+L'instinct pousse à les copier, créant ainsi une copie de plus et un calendrier de rafraîchissement
+
+00:09:37.940 --> 00:09:38.340
+supplémentaire.
+
+00:09:38.340 --> 00:09:40.340
+Et c'est là que le babless n'avait pas besoin de copie.
+
+00:09:40.720 --> 00:09:44.580
+Un raccourci est une référence virtuelle vers un fichier, un dossier ou une table située ailleurs.
+
+00:09:44.580 --> 00:09:48.540
+Il apparaît là où votre équipe en a besoin, tandis que les données restent à leur source.
+
+00:09:49.000 --> 00:09:50.400
+Fabrique vous fournit simplement un chemin d'accès.
+
+00:09:50.740 --> 00:09:51.620
+Prenons la finance comme exemple.
+
+00:09:52.460 --> 00:09:55.320
+L'équipe commerciale possède une table de vente approuvée dans son espace de travail,
+
+00:09:55.620 --> 00:09:57.960
+avec toutes les règles transformant les commandes brutes en chiffres validés.
+
+00:09:59.840 --> 00:10:02.880
+La finance a besoin de cette table pour les prévisions, mais reconstruire le pipeline
+
+00:10:02.880 --> 00:10:05.460
+de vente dans un espace finance implique une copie et un planning à gérer.
+
+00:10:06.200 --> 00:10:09.060
+Au lieu de cela, la finance crée un raccourci vers cette table approuvée.
+
+00:10:09.940 --> 00:10:12.840
+De leur point de vue, la table apparaît dans leur espace, prête à être combinée
+
+00:10:12.840 --> 00:10:14.220
+avec les budgets et les prévisions.
+
+00:10:15.040 --> 00:10:17.780
+L'équipe commerciale reste propriétaire de la table source et personne ne doit créer
+
+00:10:17.780 --> 00:10:20.360
+un second pipeline pour déplacer les données au-delà des limites internes.
+
+00:10:20.840 --> 00:10:22.080
+C'est ce qu'on appelle un raccourci interne.
+
+00:10:22.460 --> 00:10:25.780
+Il permet à un espace de travail de réutiliser une table ou un dossier d'un autre espace,
+
+00:10:25.880 --> 00:10:27.400
+même entre différents domaines métiers.
+
+00:10:28.480 --> 00:10:30.700
+Les données restent sous la responsabilité de l'équipe qui les maîtrise,
+
+00:10:30.780 --> 00:10:33.160
+tandis que d'autres équipes les consomment selon leurs besoins.
+
+00:10:33.740 --> 00:10:35.160
+Les raccourcis s'étendent aussi au-delà de fabrique.
+
+00:10:35.160 --> 00:10:38.680
+Une équipe peut créer des références vers des données dans Azure Data Lake Storage,
+
+00:10:38.800 --> 00:10:40.000
+Amazon S3 ou Dataverse.
+
+00:10:40.460 --> 00:10:43.000
+Si les données clients se trouvent déjà dans Dataverse ou si une plateforme de données
+
+00:10:43.000 --> 00:10:45.820
+existantes stockent des fichiers dans ADLS ou S3, vous n'avez pas forcément besoin
+
+00:10:45.820 --> 00:10:47.620
+d'une copie dans One Lake pour que les équipes puissent les utiliser.
+
+00:10:48.900 --> 00:10:51.420
+Vous pourriez penser que cela signifie que One Lake importe tous les systèmes externes
+
+00:10:51.420 --> 00:10:51.800
+dans fabrique.
+
+00:10:52.540 --> 00:10:53.600
+La source reste là où elle se trouve.
+
+00:10:54.140 --> 00:10:56.620
+Le raccourci rend cette source visible via One Lake ce qui est réduit.
+
+00:10:56.760 --> 00:10:59.600
+La nécessité de déplacer des données simplement parce qu'une autre équipe en a besoin.
+
+00:11:00.400 --> 00:11:01.240
+Cela change la donne.
+
+00:11:01.240 --> 00:11:04.440
+Au lieu de se demander quand copier cette table, la question devient « Peut-on utiliser
+
+00:11:04.440 --> 00:11:08.780
+en toute sécurité la source approuvée, là où elle réside ? »
+
+00:11:08.780 --> 00:11:11.940
+Moins de copies signifie moins de chargements planifiés, moins d'échecs de rafraîchissement
+
+00:11:11.940 --> 00:11:14.760
+et moins de situations où deux équipes utilisent deux versions différentes d'un même chiffre
+
+00:11:14.760 --> 00:11:15.140
+de vente.
+
+00:11:16.200 --> 00:11:17.160
+Mais voici où les choses se compliquent.
+
+00:11:17.580 --> 00:11:18.980
+Un raccourci n'est pas un laisser-passer magique.
+
+00:11:20.000 --> 00:11:22.440
+En créer un ne donne pas à quelqu'un un accès illimité à tout ce qu'il contient.
+
+00:11:23.160 --> 00:11:25.880
+Les règles d'accès restent valides et les utilisateurs ne voient ou n'utilisent que
+
+00:11:25.880 --> 00:11:27.300
+les données autorisées par leur permission.
+
+00:11:28.220 --> 00:11:31.100
+Tête limite est importante car l'accès partagé doit étendre l'utilisation
+
+00:11:31.100 --> 00:11:34.880
+de données fiables et n'ont exposé discrètement des données sensibles à toute l'organisation.
+
+00:11:35.520 --> 00:11:36.800
+Le raccourci dépend également de la source.
+
+00:11:37.480 --> 00:11:40.620
+Si les données sources arrivent en retard, changent de structure sans préavis ou contiennent
+
+00:11:40.620 --> 00:11:43.420
+des enregistrements de mauvaise qualité, le raccourci ne résoudra rien.
+
+00:11:43.880 --> 00:11:46.740
+Il élimine les déplacements inutiles mais ne remplace pas un responsable qui définit
+
+00:11:46.740 --> 00:11:49.460
+la table, surveille sa fraîcheur et indique aux utilisateurs ce qu'ils peuvent utiliser
+
+00:11:49.460 --> 00:11:50.900
+en toute confiance.
+
+00:11:51.380 --> 00:11:53.720
+Utilisez donc les raccourcis pour éviter de créer des copies par défaut.
+
+00:11:54.480 --> 00:11:57.300
+Vérifiez ensuite qui possède la source, qui peut y accéder, ce qui se passe en cas
+
+00:11:57.300 --> 00:12:00.120
+de modification et comment les utilisateurs savent si les données sont à jour.
+
+00:12:00.120 --> 00:12:04.160
+Un raccourci offre un chemin plus direct vers les données, mais il ne vous dispense
+
+00:12:04.160 --> 00:12:04.940
+pas de gérer ce chemin.
+
+00:12:05.760 --> 00:12:08.240
+L'accès partagé n'est utile que si les utilisateurs peuvent trouver les bonnes données,
+
+00:12:08.420 --> 00:12:10.380
+comprendre leur signification et contrôler qui peut les utiliser.
+
+00:12:11.180 --> 00:12:13.160
+Comment fabriqueront-ils le lac de données utilisable ?
+
+00:12:13.160 --> 00:12:15.700
+Un lac de données partagé n'est efficace que si les gens peuvent réellement travailler
+
+00:12:15.700 --> 00:12:15.900
+avec.
+
+00:12:16.300 --> 00:12:19.200
+L'avantage majeur de Fabrique est de permettre aux différentes équipes d'interagir
+
+00:12:19.200 --> 00:12:22.640
+avec la même couche de stockage via des outils familiers, sans demander à chacun
+
+00:12:22.640 --> 00:12:24.060
+de devenir ingénieur de données.
+
+00:12:24.060 --> 00:12:27.600
+Pour le travail d'ingénierie, un lake house propose deux zones.
+
+00:12:28.160 --> 00:12:32.280
+Les fichiers pour les données brutes, CSV, JSON, images, journaux et les tables pour
+
+00:12:32.280 --> 00:12:34.220
+les tables Delta que Spark peut lire et écrire.
+
+00:12:35.340 --> 00:12:38.300
+Un ingénieur peut déposer des données brutes, les nettoyer et les transformer en
+
+00:12:38.300 --> 00:12:39.760
+tables sans quitter l'environnement du lake house.
+
+00:12:40.460 --> 00:12:41.900
+Les équipes SQL bénéficient d'une vue différente.
+
+00:12:42.340 --> 00:12:45.340
+Un entrepôt de données Fabrique leur propose des schémas, des tables et du TSQL pour qu'ils
+
+00:12:45.340 --> 00:12:48.080
+puissent interroger et gérer les données de la manière dont ils ont l'habitude de travailler.
+
+00:12:48.080 --> 00:12:51.740
+L'entrepôt semble familier, mais ces données reposent toujours dans un seul lac sous-jacent.
+
+00:12:52.200 --> 00:12:54.840
+Vous n'avez pas besoin d'un plan de stockage séparé, simplement parce qu'une équipe
+
+00:12:54.840 --> 00:12:56.740
+utilise SQL et une autre Spark.
+
+00:12:58.160 --> 00:12:58.880
+Voici l'astuce.
+
+00:12:59.480 --> 00:13:02.080
+Un lake house et un entrepôt ne sont pas des îlots de stockage concurrents.
+
+00:13:02.980 --> 00:13:04.960
+Ce sont des surfaces de travail différentes pour les mêmes données.
+
+00:13:05.560 --> 00:13:07.000
+Choisissez la surface adaptée à la tâche.
+
+00:13:07.380 --> 00:13:08.680
+Certaines personnes ne passeront même pas par Fabrique.
+
+00:13:09.320 --> 00:13:12.200
+L'explorateur de fichiers One Lake permet aux utilisateurs autorisés de parcourir
+
+00:13:12.200 --> 00:13:14.400
+les espaces de travail et les données depuis l'explorateur de fichiers Windows.
+
+00:13:14.800 --> 00:13:17.260
+Ils peuvent naviguer dans les dossiers auxquels ils ont accès et manipuler les fichiers
+
+00:13:17.260 --> 00:13:18.180
+via une interface familière.
+
+00:13:19.060 --> 00:13:22.080
+Cela abaisse la barrière pour les utilisateurs qui comprennent les données métiers, mais
+
+00:13:22.080 --> 00:13:24.260
+ne veulent pas commencer par un notebook ou une ligne de commande.
+
+00:13:24.800 --> 00:13:27.200
+Fabrique reste également ouvert aux outils situés en dehors de sa propre interface.
+
+00:13:27.780 --> 00:13:31.720
+One Lake prend en charge les mêmes API ADLS Gen 2 et chemin ABFS utilisés par les outils
+
+00:13:31.720 --> 00:13:34.000
+compatibles, dont Azure Databricks.
+
+00:13:34.680 --> 00:13:37.940
+Si votre équipe possède déjà un processus capable de lire et d'écrire via ces chemins,
+
+00:13:38.380 --> 00:13:41.540
+il peut se connecter à One Lake, plutôt que de forcer une nouvelle exportation vers un
+
+00:13:41.540 --> 00:13:42.420
+stockage séparé.
+
+00:13:43.040 --> 00:13:44.900
+L'accès ne signifie pas que tout le monde doit tout voir.
+
+00:13:45.460 --> 00:13:47.140
+Trouver le bon jeu de données commence par la structure.
+
+00:13:47.580 --> 00:13:48.980
+Les espaces de travail regroupent le travail d'unique.
+
+00:13:49.260 --> 00:13:50.800
+Les domaines regroupent le travail par secteur d'activité.
+
+00:13:51.380 --> 00:13:53.500
+Autorisation sur les éléments restreigne l'accès au produit de données ou à l'outil
+
+00:13:53.500 --> 00:13:54.720
+spécifique dont une personne a besoin.
+
+00:13:55.720 --> 00:13:58.620
+Les vues du catalogue de données aident les utilisateurs à rechercher parmi les éléments
+
+00:13:58.620 --> 00:14:01.580
+disponibles et à comprendre ce qu'ils consultent avant de créer quelque chose de nouveau.
+
+00:14:02.440 --> 00:14:03.380
+Restreigner l'accès par défaut.
+
+00:14:04.260 --> 00:14:07.300
+Si un analyste n'a besoin que d'une table approuvée, accordez-lui l'accès à cette
+
+00:14:07.300 --> 00:14:10.160
+table ou cet élément plutôt que de donner un accès large à l'espace de travail.
+
+00:14:10.160 --> 00:14:15.180
+Un rôle étendu peut sembler plus rapide sur le moment, mais il crée souvent du travail de
+
+00:14:15.180 --> 00:14:18.740
+nettoyage plus tard et complique la visibilité sur qui peut accéder aux données sensibles.
+
+00:14:19.200 --> 00:14:20.440
+Une séparation supplémentaire est utile.
+
+00:14:20.860 --> 00:14:21.840
+One Lake contient les données.
+
+00:14:22.280 --> 00:14:25.100
+Les capacités fabriques fournissent la puissance de calcul qui exécute les charges de travail
+
+00:14:25.100 --> 00:14:25.440
+sur ces données.
+
+00:14:25.700 --> 00:14:29.400
+Une capacité alimente les Jobs Park, l'activité SQL, les rapports et autres traitements.
+
+00:14:30.180 --> 00:14:32.760
+Le stockage et le calcul sont liés, mais ce ne sont pas les mêmes décisions.
+
+00:14:33.320 --> 00:14:35.880
+Vous pouvez gérer la puissance de charge de travail sans traiter chaque magasin de données
+
+00:14:35.880 --> 00:14:37.220
+comme un projet d'infrastructure distinct.
+
+00:14:37.220 --> 00:14:40.480
+La technologie peut éliminer de nombreuses copies inutiles.
+
+00:14:41.100 --> 00:14:43.980
+Les gens doivent encore changer les habitudes qui ont créé ces copies, mais c'est là
+
+00:14:43.980 --> 00:14:46.380
+que réside la véritable opportunité.
+
+00:14:47.100 --> 00:14:49.740
+Lorsque vous cessez de traiter chaque besoin en données comme un projet de copie, vous
+
+00:14:49.740 --> 00:14:52.200
+libérez votre équipe pour se concentrer sur le sens réel des données.
+
+00:14:53.400 --> 00:14:54.840
+Mettre en pratique la copie unique
+
+00:14:54.840 --> 00:14:58.040
+La vraie tension ici ne concerne pas la migration de tout en une seule fois.
+
+00:14:58.860 --> 00:15:02.000
+Il s'agit d'un jeu de données très utilisé, où les pipelines en double causent déjà
+
+00:15:02.000 --> 00:15:05.180
+des retards, des échecs de rafraîchissement et des débats sur le rapport qui fait foi
+
+00:15:05.180 --> 00:15:09.400
+Les données de vente, clients, stocks ou finances révèlent souvent le problème
+
+00:15:09.400 --> 00:15:13.260
+rapidement, car plusieurs équipes se disputent la version la plus récente.
+
+00:15:14.240 --> 00:15:16.860
+Vous pensez peut-être que la solution est un plan de migration massif ?
+
+00:15:16.860 --> 00:15:17.640
+Mais c'est une fausse piste.
+
+00:15:18.300 --> 00:15:19.540
+La première étape réelle est bien plus simple.
+
+00:15:20.040 --> 00:15:22.520
+Choisissez un seul ensemble de données pour commencer, mais avant de créer un raccourci,
+
+00:15:22.600 --> 00:15:23.480
+il vous faut un responsable.
+
+00:15:24.120 --> 00:15:27.080
+Ce responsable doit publier la source approuvée, définir ce qu'elle signifie et indiquer
+
+00:15:27.080 --> 00:15:28.680
+aux utilisateurs quand ils peuvent s'y fiers.
+
+00:15:29.340 --> 00:15:33.120
+Sans cette décision, une table partagée devient juste une source de confusion mieux connectée.
+
+00:15:33.860 --> 00:15:35.120
+C'est là que les choses deviennent intéressantes.
+
+00:15:35.720 --> 00:15:38.400
+Chaque équipe peut conserver ses outils de travail, tandis que les tables partagées
+
+00:15:38.400 --> 00:15:40.400
+migrent vers le format delta parquet dans un lac de données.
+
+00:15:40.780 --> 00:15:42.640
+L'objectif n'est pas de standardiser le flux de travail de tout le monde.
+
+00:15:43.060 --> 00:15:45.680
+L'objectif est d'arrêter de créer des versions stockées séparément juste parce
+
+00:15:45.680 --> 00:15:47.620
+qu'une équipe différente a besoin d'une interface différente.
+
+00:15:48.420 --> 00:15:51.580
+Avant qu'un nouveau pipeline n'apparaisse, demandez-vous si un raccourci permet de connecter
+
+00:15:51.580 --> 00:15:52.560
+l'équipe à la source approuvée.
+
+00:15:53.060 --> 00:15:55.640
+Vérifiez les règles d'accès, le propriétaire de la source et la façon dont la fraîcheur
+
+00:15:55.640 --> 00:15:56.260
+des données est contrôée.
+
+00:15:56.420 --> 00:15:59.760
+Si ces réponses ne sont pas claires, ne masquez pas le problème derrière une copie supplémentaire.
+
+00:16:00.620 --> 00:16:01.640
+Suivez les résultats concrets.
+
+00:16:01.640 --> 00:16:05.140
+Comptez les pipelines en double qui disparaissent, les copies stockées qui n'ont plus besoin
+
+00:16:05.140 --> 00:16:08.080
+d'actualisation et le temps nécessaire pour accéder aux données approuvées.
+
+00:16:09.080 --> 00:16:11.880
+Observez la diminution du nombre de réunions passées à défendre des chiffres contradictoires.
+
+00:16:12.600 --> 00:16:15.840
+Copier des données peut sembler rassurant car chaque équipe contrôle sa propre version,
+
+00:16:16.040 --> 00:16:19.600
+mais chaque nouvelle version devient une charge de plus à rafraîchir, sécuriser, expliquer
+
+00:16:19.600 --> 00:16:20.380
+et corriger.
+
+00:16:22.140 --> 00:16:23.700
+En conclusion, arrêtez de multiplier les copies.
+
+00:16:24.140 --> 00:16:25.280
+Voici ce à quoi tout cela se résume.
+
+00:16:25.980 --> 00:16:27.100
+One Lake transforme la question.
+
+00:16:27.100 --> 00:16:30.800
+où cette équipe doit-elle copier les données en qui détient la source fiable que toutes
+
+00:16:30.800 --> 00:16:31.760
+les équipes peuvent utiliser.
+
+00:16:32.380 --> 00:16:33.920
+Et voici l'essentiel à retenir.
+
+00:16:35.120 --> 00:16:37.640
+Ce changement est la clé pour briser le cycle de la dette technique.
+
+00:16:38.100 --> 00:16:41.800
+Et c'est exactement pourquoi vous devez vous abonner à M365FM pour découvrir des
+
+00:16:41.800 --> 00:16:45.040
+moyens pratiques d'utiliser Fabrique, Power Platform et lier à sans ajouter de dette
+
+00:16:45.040 --> 00:16:46.500
+technique au travail dont dépend de vos équipes.

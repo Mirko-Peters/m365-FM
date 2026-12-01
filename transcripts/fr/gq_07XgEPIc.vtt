@@ -1,0 +1,949 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:05.480
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:06.580 --> 00:00:08.240
+Pourquoi les flux échouent-ils en silence ?
+
+00:00:08.240 --> 00:00:11.200
+Un flux créé le mois dernier a cessé de fonctionner sans que rien ne vous en avertisse.
+
+00:00:11.840 --> 00:00:13.460
+C'est le côté étrange de Power Automate.
+
+00:00:13.580 --> 00:00:15.900
+Quand un flux tombe en panne, il le fait généralement en silence.
+
+00:00:16.460 --> 00:00:21.180
+Un rapport n'est plus envoyé, un dossier ne se remplit plus, et la première personne à le remarquer est celle qui l'attendait.
+
+00:00:21.680 --> 00:00:24.140
+La gestion des erreurs permet à un flux de vous prévenir en cas de problème
+
+00:00:24.140 --> 00:00:27.040
+et d'éviter qu'une étape défaillante ne bloque tout le reste, ne bloque tout le reste.
+
+00:00:27.040 --> 00:00:33.120
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:33.580 --> 00:00:37.400
+A la fin, vous saurez comment le configurer vous-même, sans écrire une seule ligne de code.
+
+00:00:38.640 --> 00:00:40.880
+Que signifie réellement la gestion des erreurs ?
+
+00:00:40.880 --> 00:00:43.140
+La gestion des erreurs semble être une préoccupation de développeur,
+
+00:00:43.260 --> 00:00:46.200
+mais non pas à Automate, il s'agit simplement de choix effectués dans le concepteur.
+
+00:00:46.880 --> 00:00:50.640
+Ces choix déterminent ce que fait votre flux lorsqu'une étape échoue au lieu de s'arrêter net.
+
+00:00:51.180 --> 00:00:51.780
+C'est là tout le concept.
+
+00:00:52.220 --> 00:00:56.280
+Imaginez un flux qui surveille un formulaire Microsoft et copie chaque nouvelle réponse dans une liste SharePoint.
+
+00:00:57.040 --> 00:01:01.600
+Vous l'avez créé, en 10 minutes il fonctionnait, puis un jour une colonne arrive vide et le flux s'arrête brusquement.
+
+00:01:02.300 --> 00:01:06.380
+Personne ne reçoit d'email à ce sujet, et vous ne l'apprenez que lorsque quelqu'un demande pourquoi son entrée n'apparaît pas.
+
+00:01:07.060 --> 00:01:09.500
+L'idée elle-même vient directement du développement informatique et à un nom.
+
+00:01:09.860 --> 00:01:11.920
+Les développeurs placent les étapes risquées dans un bloc try-em,
+
+00:01:12.340 --> 00:01:16.800
+et en cas d'erreur, un bloc catch acute au lieu que le programme ne plante s'exécute au lieu que le programme ne plante.
+
+00:01:16.900 --> 00:01:21.280
+Power Automate reproduit ce modèle avec des blocs visuels pour vous offrir cette protection sans taper de code.
+
+00:01:21.280 --> 00:01:23.620
+La gestion des erreurs est donc un plan de secours en cas de déchets.
+
+00:01:24.080 --> 00:01:26.940
+Elle n'empêchera pas les erreurs de survenir, et ne rendra pas votre flux parfait.
+
+00:01:27.640 --> 00:01:29.560
+Ce qu'elle fait, c'est décider de la marche à suivre après un problème,
+
+00:01:29.660 --> 00:01:33.240
+et cette simple différence sépare une automatisation silencieuse d'une automatisation qui communique.
+
+00:01:34.200 --> 00:01:37.300
+Quelques termes méritent d'être définis avant d'aller plus loin, car ils reviennent constamment.
+
+00:01:38.300 --> 00:01:41.340
+Déclencheur est l'événement qui lance un flux comme l'arrivée d'un nouveau fichier dans un dossier.
+
+00:01:41.980 --> 00:01:45.280
+Une action est chaque étape individuelle qui suit, comme envoyer un email ou mettre à jour une ligne.
+
+00:01:46.040 --> 00:01:49.900
+Une étendue est une boîte qui regroupe un ensemble d'actions, et vous comprendrez pourquoi c'est important dans un instant.
+
+00:01:50.540 --> 00:01:51.700
+Une autre chose mérite d'être clairement.
+
+00:01:52.200 --> 00:01:54.240
+La gestion des erreurs n'est pas la même chose que la correction de l'erreur.
+
+00:01:54.980 --> 00:01:58.020
+Le flux ne peut pas réparer une feuille renommée ou remplir une colonne vide tout seul,
+
+00:01:58.160 --> 00:02:00.360
+et c'est en attendant cela que les débutants se frustrent.
+
+00:02:01.520 --> 00:02:04.560
+Ce qu'il peut faire, c'est détecter le problème, prévenir la bonne personne,
+
+00:02:04.560 --> 00:02:06.640
+et éviter d'aggraver la situation en attendant.
+
+00:02:07.300 --> 00:02:09.860
+Que se passe-t-il lorsqu'une étape échoue ?
+
+00:02:09.860 --> 00:02:11.960
+Par défaut, un flux s'arrête dès qu'une action échoue.
+
+00:02:13.080 --> 00:02:15.840
+Chaque action de la chaîne ne s'exécute que si l'étape précédente a réussi.
+
+00:02:16.280 --> 00:02:18.340
+Si une seule étape défaillante met fin à l'exécution sur le choix,
+
+00:02:18.600 --> 00:02:19.980
+rien ne continue et personne n'est averti.
+
+00:02:20.580 --> 00:02:22.160
+Analysons ce qui se passe réellement à ce moment-là.
+
+00:02:22.860 --> 00:02:25.380
+Un connecteur contacte un autre service, mais la requête expire.
+
+00:02:25.540 --> 00:02:29.500
+Une valeur arrive vide où le service rejette la demande, car trop de requêtes sont arrivées en même temps.
+
+00:02:30.100 --> 00:02:32.160
+Tout cela est considéré comme un échec et l'exécution s'arrête.
+
+00:02:32.360 --> 00:02:33.740
+Prenons l'exemple du flux de rapports hebdomadaires.
+
+00:02:33.740 --> 00:02:37.880
+Il extrait les nouvelles lignes d'un tableur, crée un résumé et l'envoie par e-mail à l'équipe le lundi matin.
+
+00:02:38.420 --> 00:02:40.140
+L'étape qui récupère les lignes échoue car
+
+00:02:40.140 --> 00:02:42.580
+quelqu'un a renommé la feuille, l'e-mail n'est jamais envoyé
+
+00:02:42.580 --> 00:02:46.000
+et l'équipe suppose que tout est en ordre, personne n'ayant signalé le contraire.
+
+00:02:46.860 --> 00:02:49.660
+Une couche s'exécute avant que vous ne constatiez une erreur, la nouvelle tentative.
+
+00:02:50.460 --> 00:02:52.540
+Power Automate relance automatiquement une action ayant échoué,
+
+00:02:52.620 --> 00:02:54.340
+c'est pourquoi certains échecs mettent du temps à apparaître.
+
+00:02:55.240 --> 00:02:58.340
+Nous reviendrons sur le nombre exact de tentatives, car il varie selon votre forfait.
+
+00:02:59.120 --> 00:03:02.100
+Les nouvelles tentatives ne corrigent pas une valeur erronée, et c'est ce qui piège les utilisateurs.
+
+00:03:02.420 --> 00:03:05.240
+Si une colonne est vide, réessayer dix minutes plus tard ne la remplira pas.
+
+00:03:06.140 --> 00:03:08.320
+Les tentatives ne sont utiles que pour des problèmes temporaires,
+
+00:03:08.420 --> 00:03:10.860
+comme une micro-coupure réseau ou un service momentanément occupé.
+
+00:03:11.540 --> 00:03:14.780
+Ainsi, face à une erreur réelle, la nouvelle tentative ne fait que retarder la mauvaise nouvelle.
+
+00:03:15.960 --> 00:03:19.120
+L'historique d'exécution permet de voir tout cela, et il est utile de savoir comment le lire.
+
+00:03:19.800 --> 00:03:21.620
+Chaque exécution conserve une trace de chaque action,
+
+00:03:21.840 --> 00:03:24.900
+et une marque rouge à côté d'une action vous indique précisément où le flux s'est arrêté.
+
+00:03:24.900 --> 00:03:29.580
+Pour un débutant, cette vue permet de passer de gars, mon flux est cassé gueux,
+
+00:03:29.920 --> 00:03:32.000
+à des gars, cette étape a échoué à tel moment pour telle raison.
+
+00:03:33.360 --> 00:03:35.940
+Il existe plusieurs types d'échecs, et savoir, s'identifier est utile.
+
+00:03:36.800 --> 00:03:39.020
+Un délai d'expiration signifie que le service a mis trop de temps à répondre.
+
+00:03:39.340 --> 00:03:41.380
+Une valeur incorrecte signifie que la donnée elle-même était erronée.
+
+00:03:41.940 --> 00:03:43.960
+Une limitation signifie que vous avez demandé trop de choses trop rapidement.
+
+00:03:44.380 --> 00:03:46.320
+Un problème de permission signifie que la connexion a perdu ses axes.
+
+00:03:46.940 --> 00:03:49.120
+Le flux réagit de la même manière aux quatre cas en s'arrêtant,
+
+00:03:49.240 --> 00:03:50.660
+mais la correction diffère pour chacun.
+
+00:03:50.660 --> 00:03:55.180
+Si le comportement par défaut est de s'arrêter sans rien dire,
+
+00:03:55.260 --> 00:03:56.460
+ce paramètre vous permet de le modifier.
+
+00:03:57.000 --> 00:03:59.240
+Chaque action dispose d'un menu derrière ces trois points
+
+00:03:59.240 --> 00:04:01.820
+qui vous permet de définir la condition nécessaire
+
+00:04:01.820 --> 00:04:03.900
+pour que cette action puisse s'exécuter,
+
+00:04:04.300 --> 00:04:06.160
+ou vous obtenez quatre résultats auxquels réagir.
+
+00:04:06.600 --> 00:04:09.960
+L'étape précédente a réussi, a échoué, a été ignorée ou a expirée.
+
+00:04:10.480 --> 00:04:12.000
+La réussite est l'état par défaut pour tout le monde.
+
+00:04:12.600 --> 00:04:13.860
+L'échec est ce que vous utiliserez le plus,
+
+00:04:13.940 --> 00:04:15.940
+car il vous permet d'envoyer un message dès qu'un problème survient.
+
+00:04:16.600 --> 00:04:17.840
+Prenons un petit exemple concret.
+
+00:04:17.840 --> 00:04:20.520
+Votre flux met à jour une ligne dans une table Dataverse
+
+00:04:20.520 --> 00:04:22.260
+et juste après vous ajoutez une action d'envoi d'email.
+
+00:04:22.760 --> 00:04:24.520
+Vous ouvrez Configurer l'exécution après que sur l'email
+
+00:04:24.520 --> 00:04:25.520
+et cochez uniquement la case d'échec.
+
+00:04:26.400 --> 00:04:28.520
+Désormais, l'email n'est envoyé qu'en cas d'échec de la mise à jour,
+
+00:04:28.700 --> 00:04:30.120
+avec un message simple indiquant l'échec.
+
+00:04:30.720 --> 00:04:31.800
+Veuillez vérifier l'exécution du flux.
+
+00:04:32.280 --> 00:04:33.760
+C'est une image mentale qu'il faut garder en tête.
+
+00:04:34.300 --> 00:04:36.380
+Au lieu d'une ligne droite, vous créez un second chemin
+
+00:04:36.380 --> 00:04:37.840
+qui ne s'ouvre qu'en cas de problème.
+
+00:04:38.500 --> 00:04:38.940
+Ah...
+
+00:04:38.940 --> 00:04:40.740
+Le chemin principal garde son rôle
+
+00:04:40.740 --> 00:04:42.240
+et le chemin secondaire gère les erreurs.
+
+00:04:42.240 --> 00:04:44.860
+Ignorez, et le résultat que les débutants oublient le plus.
+
+00:04:45.000 --> 00:04:46.080
+Ils méritent donc une explication.
+
+00:04:46.600 --> 00:04:48.700
+Une étape est ignorée lorsque le flux décide de ne pas l'exécuter,
+
+00:04:49.080 --> 00:04:51.020
+généralement parce qu'une condition précédente n'a pas été remplie.
+
+00:04:51.660 --> 00:04:52.380
+Ce n'est pas une erreur,
+
+00:04:52.440 --> 00:04:54.740
+mais cela peut surprendre si vous supposez que l'étape s'exécute toujours.
+
+00:04:55.580 --> 00:04:57.060
+L'exécution après fonctionne action par action
+
+00:04:57.060 --> 00:04:58.140
+et c'est sa principale faiblesse.
+
+00:04:59.240 --> 00:05:00.920
+Dans un flux de 30 actions configurées,
+
+00:05:01.140 --> 00:05:03.580
+manuellement un chemin d'échec pour chacune élan est propice aux erreurs.
+
+00:05:03.580 --> 00:05:07.760
+C'est précisément le problème que les blocs de portée Scope sont conçus pour résoudre.
+
+00:05:08.120 --> 00:05:09.560
+Trouver le paramètre est plus simple qu'il n'y paraît.
+
+00:05:10.120 --> 00:05:11.160
+Ouvrez le flux dans le concepteur,
+
+00:05:11.440 --> 00:05:12.300
+survolez l'action concernée,
+
+00:05:12.380 --> 00:05:13.760
+cliquez sur les trois points et choisissez KK,
+
+00:05:13.960 --> 00:05:15.160
+configurez l'exécution après l'exécution.
+
+00:05:15.660 --> 00:05:17.280
+Un petit panneau s'ouvre avec quatre cases,
+
+00:05:17.520 --> 00:05:19.540
+celle de la réussite étant déjà cochée.
+
+00:05:20.580 --> 00:05:22.860
+A partir de là, vous décidez quels autres résultats doivent déclencher l'action.
+
+00:05:23.700 --> 00:05:24.880
+Les portées Scope est le concept de 4 choses.
+
+00:05:25.420 --> 00:05:27.320
+Une portée regroupe des actions et son super pouvoir
+
+00:05:27.320 --> 00:05:30.040
+et que l'exécution après peut être définie sur tout le bloc à la fois.
+
+00:05:30.040 --> 00:05:33.040
+Cela signifie que vous pouvez traiter une douzaine d'étapes comme une unité unie.
+
+00:05:33.720 --> 00:05:36.820
+Construire le modèle CryCatchGue dans Power Automate prend environ trois étapes.
+
+00:05:38.220 --> 00:05:40.240
+Placez votre travail principal dans une portée nommée Tray.
+
+00:05:40.660 --> 00:05:42.220
+Ajoutez une seconde portée en dessous nommée Kachuk.
+
+00:05:42.780 --> 00:05:44.400
+Configurez ensuite l'exécution après sur la portée
+
+00:05:44.400 --> 00:05:49.560
+Le flux dispose désormais d'un filet de sécurité.
+
+00:05:49.680 --> 00:05:51.320
+La portée Tray extrait les lignes et crée le rapport.
+
+00:05:51.460 --> 00:05:53.200
+Si une erreur survient, Kachuk prend le relais.
+
+00:05:54.340 --> 00:05:55.460
+Rien de tout cela nécessite de code.
+
+00:05:55.900 --> 00:05:57.700
+C'est dans la portée Kach que le travail utile est effectué
+
+00:05:57.700 --> 00:05:59.740
+grâce à deux fonctions qui portent l'essentiel de la charge.
+
+00:06:00.440 --> 00:06:02.820
+La fonction reçue t'interroge une étendue sur ce qui s'est produit
+
+00:06:02.820 --> 00:06:05.980
+en voyant l'historique d'exécution de chaque élément de ce bloc.
+
+00:06:06.680 --> 00:06:08.920
+Une action de filtrage de tableau isole ensuite les échecs
+
+00:06:08.920 --> 00:06:10.460
+ou laissant l'angle d'étape et le message d'erreur
+
+00:06:10.460 --> 00:06:12.060
+plutôt qu'un flot d'informations inutiles.
+
+00:06:12.060 --> 00:06:14.800
+La fonction Workflow répond à une question différente.
+
+00:06:15.600 --> 00:06:17.360
+Elle renvoie des détails sur l'exécution en cours
+
+00:06:17.360 --> 00:06:19.960
+dont l'ID d'exécution vous permettant de créer un lien direct
+
+00:06:19.960 --> 00:06:22.380
+vers l'exécution échouée, de l'inclure dans votre notification
+
+00:06:22.380 --> 00:06:25.600
+et de permettre au destinataire d'accéder directement à l'exécution en un clic.
+
+00:06:26.300 --> 00:06:28.260
+Microsoft ajoute une mise en garde qu'il convient de répéter
+
+00:06:28.260 --> 00:06:29.440
+car il est facile d'en faire trop.
+
+00:06:30.200 --> 00:06:32.540
+Chaque action de journalisation alourdit et ralentit le flux
+
+00:06:32.540 --> 00:06:34.860
+un flux qui compose et notifie chaque petit événement
+
+00:06:34.860 --> 00:06:36.000
+devient lui-même un problème.
+
+00:06:37.020 --> 00:06:39.000
+Journalisez les échecs importants et laissez le reste de côté.
+
+00:06:39.620 --> 00:06:41.300
+Vous pouvez ajouter une troisième étendue si vous le souhaitez
+
+00:06:41.300 --> 00:06:42.100
+appelée FinallyUg.
+
+00:06:42.560 --> 00:06:44.580
+Une étendue FinallyUg contient des étapes de nettoyage
+
+00:06:44.580 --> 00:06:46.280
+qui doivent s'exécuter peu importe la fin du bloc tric
+
+00:06:46.280 --> 00:06:48.240
+comme la fermeture d'un enregistrement ou la suppression d'un vichetement.
+
+00:06:48.580 --> 00:06:49.900
+C'est le même principe que le CatchUker
+
+00:06:49.900 --> 00:06:52.580
+destiné au rangement plutôt qu'au signalement du problème.
+
+00:06:53.300 --> 00:06:55.580
+Ce modèle mérite d'être créé une fois, puis réutilisé.
+
+00:06:56.580 --> 00:06:58.400
+Enregistrez la paire Tric et CatchUker
+
+00:06:58.400 --> 00:07:01.640
+comme modèle pour que chaque nouveau flux dispose d'un filet de sécurité dès le départ.
+
+00:07:02.440 --> 00:07:05.100
+Cette habitude est payante la première fois qu'un flux échoue un vendredi après-midi
+
+00:07:05.100 --> 00:07:07.240
+vous permettant d'être informé avant vos utilisateurs.
+
+00:07:07.900 --> 00:07:09.520
+Un détail détermine si tout cela vous aide réellement
+
+00:07:09.520 --> 00:07:11.540
+et c'est l'aimant que les débutants ont tendance à oublier.
+
+00:07:12.260 --> 00:07:13.840
+Il n'apparaît qu'après la détection d'une erreur.
+
+00:07:14.100 --> 00:07:17.080
+Gardez-le donc à l'esprit pendant que nous abordons les paramètres de tentative et de délai.
+
+00:07:18.620 --> 00:07:19.820
+Terminaison, tentative et délai d'attente.
+
+00:07:20.460 --> 00:07:21.840
+Détecter une erreur n'est que la moitié du travail
+
+00:07:21.840 --> 00:07:24.140
+car vous devez décider de la suite des opérations pour le flux.
+
+00:07:24.620 --> 00:07:26.440
+Parfois la meilleure solution est de s'arrêter volontairement
+
+00:07:26.440 --> 00:07:28.160
+et c'est là qu'intervient l'action de terminaison.
+
+00:07:28.620 --> 00:07:30.880
+La terminaison clôt le flux et lui attribue le statut de votre choix
+
+00:07:30.880 --> 00:07:32.900
+comme échec accompagné d'un message personnalisé.
+
+00:07:33.380 --> 00:07:34.600
+Imaginez un flux qui facture un client.
+
+00:07:35.040 --> 00:07:36.060
+Si l'étape de paiement échoue,
+
+00:07:36.260 --> 00:07:37.560
+vous ne voulez pas que le reste du flux continue
+
+00:07:37.560 --> 00:07:39.760
+et envoie un reçu pour un argent qui n'a jamais été transféré.
+
+00:07:40.680 --> 00:07:42.300
+La terminaison arrête l'exécution proprement
+
+00:07:42.300 --> 00:07:44.480
+et laisse un statut décrivant précisément ce qui s'est passé.
+
+00:07:45.220 --> 00:07:46.220
+Les tentatives sont l'autre aspect
+
+00:07:46.220 --> 00:07:47.620
+et vous pouvez les configurer pour chaque action.
+
+00:07:48.320 --> 00:07:51.100
+Une stratégie de tentative fixe attend le même laps de temps entre les essais
+
+00:07:51.100 --> 00:07:54.180
+tandis qu'une stratégie exponentielle augmente l'attente après chaque tentative.
+
+00:07:54.900 --> 00:07:56.560
+Microsoft recommande l'approche exponentielle
+
+00:07:56.560 --> 00:07:58.420
+car elle évite de surcharger un service en difficulté
+
+00:07:58.420 --> 00:07:59.660
+et lui laisse le temps de se rétablir.
+
+00:08:00.080 --> 00:08:01.520
+Il est utile de connaître les valeurs par défaut
+
+00:08:01.520 --> 00:08:02.320
+car elles dépendent de votre forfait.
+
+00:08:02.900 --> 00:08:05.200
+Avec un forfait Microsoft 365 classique,
+
+00:08:05.260 --> 00:08:07.840
+la stratégie par défaut autorise jusqu'à 2 tentatives avec des intervalles croissants.
+
+00:08:08.360 --> 00:08:10.840
+Sur les forfaits supérieurs, ce nombre peut atteindre 12.
+
+00:08:11.280 --> 00:08:12.780
+Si vous définissez votre propre stratégie,
+
+00:08:12.840 --> 00:08:14.140
+les plafonds sont de 90 tentatives
+
+00:08:14.140 --> 00:08:16.360
+avec un délai minimal de 5 secondes et maximal d'un jour.
+
+00:08:17.180 --> 00:08:18.600
+Les délais d'expiration sont le dernier élément
+
+00:08:18.600 --> 00:08:20.460
+et ils expliquent pourquoi mon flux semble souvent bloqué.
+
+00:08:21.680 --> 00:08:23.660
+Lorsqu'une étape fait une requête et attend une réponse,
+
+00:08:23.880 --> 00:08:26.220
+elle abandonne après 120 secondes, soit 2 minutes.
+
+00:08:27.200 --> 00:08:28.660
+Les requêtes conçues pour s'exécuter en arrière-plan
+
+00:08:28.660 --> 00:08:30.800
+peuvent être configurées pour attendre bien plus longtemps, jusqu'à 30 jours.
+
+00:08:30.800 --> 00:08:33.400
+Combinez les nombres de tentatives avec le délai d'expiration
+
+00:08:33.400 --> 00:08:35.580
+et vous comprendrez pourquoi un flux défectueur reste parfois figé
+
+00:08:35.580 --> 00:08:36.580
+avant d'admettre son échec.
+
+00:08:37.180 --> 00:08:38.660
+Il n'est pas gelé, il réessaye
+
+00:08:38.660 --> 00:08:41.460
+et chaque tentative doit expirer avant que la suivante ne commande.
+
+00:08:41.680 --> 00:08:44.360
+Vous définissez la stratégie de la tentative dans les paramètres de l'action elle-même.
+
+00:08:44.760 --> 00:08:46.700
+Vous pouvez donc être souple sur une étape et stricte sur une autre.
+
+00:08:46.700 --> 00:08:50.440
+Une étape appelant un service surchargé mérite peut-être une stratégie patiente,
+
+00:08:50.480 --> 00:08:53.080
+tandis qu'une étape écrivant dans un enregistrement important doit échouer rapidement
+
+00:08:53.080 --> 00:08:54.180
+pour qu'un humain puisse l'examiner.
+
+00:08:54.780 --> 00:08:57.120
+Méfiez-vous des nouvelles tentatives, car elles peuvent masquer un problème réel.
+
+00:08:57.700 --> 00:08:59.460
+Si une étape ne réussit qu'après une nouvelle tentative,
+
+00:08:59.600 --> 00:09:01.240
+c'est le signe que le service sous-jacent est instable
+
+00:09:01.240 --> 00:09:03.340
+et que la répétition compense cette défaillance.
+
+00:09:03.980 --> 00:09:06.700
+Surveillez ces modèles, car ils se manifestent généralement par un flux lent
+
+00:09:06.700 --> 00:09:08.140
+bien avant d'apparaître comme un échec.
+
+00:09:08.880 --> 00:09:10.640
+Enregistrez les erreurs avant que vos utilisateurs ne les découvrent.
+
+00:09:10.640 --> 00:09:12.880
+Jusqu'ici, tout permet au flux de détecter une erreur.
+
+00:09:13.380 --> 00:09:15.200
+La journalisation permet à une personne de la remarquer,
+
+00:09:15.340 --> 00:09:16.520
+et c'est ce qui change votre semaine.
+
+00:09:17.140 --> 00:09:19.720
+La configuration la plus simple consiste à écrire les détails dans une liste SharePoint,
+
+00:09:19.960 --> 00:09:21.020
+puis à en informer le propriétaire.
+
+00:09:21.560 --> 00:09:24.040
+Chaque exécution échouée ajoute une ligne contenant le nom du flux,
+
+00:09:24.140 --> 00:09:27.220
+l'étape en échec, le message d'erreur et un lien vers l'exécution.
+
+00:09:27.900 --> 00:09:29.920
+En cas de panne, vous avez un historique au lieu d'un mystère.
+
+00:09:30.740 --> 00:09:31.920
+Bénéficiez ici d'un peu d'être gratuite.
+
+00:09:32.500 --> 00:09:35.940
+Power Automate envoie déjà des emails aux propriétaires en cas d'échec courant et critique,
+
+00:09:35.940 --> 00:09:38.440
+comme une connexion rompue ou une limitation de débit.
+
+00:09:38.440 --> 00:09:41.580
+Ces emails constituent un filet de sécurité, pas un plan complet,
+
+00:09:42.040 --> 00:09:44.860
+car ils ne vous diront pas qu'une étape a silencieusement renvoyé des données erronées.
+
+00:09:45.420 --> 00:09:48.040
+Lorsque vous gérez de nombreux flux, Application Insights est la solution supérieure.
+
+00:09:48.660 --> 00:09:51.100
+Vous pouvez le connecter à vos flux cloud pour recevoir des alertes en cas d'échec,
+
+00:09:51.180 --> 00:09:53.260
+ce qui est bien plus efficace que de lire les historiques un par un.
+
+00:09:54.040 --> 00:09:57.860
+Le détail que les débutants oublient est celui qui détermine si la capture d'une erreur vous sera réellement utile.
+
+00:09:58.520 --> 00:10:01.940
+Débutants notent souvent qu'une erreur est survenue mais omettent les informations qui permettraient de la résoudre.
+
+00:10:02.360 --> 00:10:05.440
+Une ligne indiquant quel flux a échoué ne vous donne aucun élément exploitable.
+
+00:10:05.440 --> 00:10:08.560
+Une ligne précisant l'étape, citant l'erreur et renvoyant à l'exécution
+
+00:10:08.560 --> 00:10:10.940
+transforme deux heures de recherche en cinq minutes de réparation.
+
+00:10:11.480 --> 00:10:13.140
+Un avertissement avant que vous ne configurez des alertes pour tout.
+
+00:10:13.600 --> 00:10:15.100
+Si chaque flux envoie un email au moins de problèmes,
+
+00:10:15.480 --> 00:10:18.020
+les gens cessent de les lire et les alertes importantes finissent noyées dans la masse.
+
+00:10:19.020 --> 00:10:21.820
+Cibler les échecs qui nécessitent vraiment une intervention humaine, ignorez le reste.
+
+00:10:22.620 --> 00:10:26.480
+Bonne notification doit être courte, car l'objectif est une décision rapide, pas un long rapport.
+
+00:10:27.300 --> 00:10:30.100
+Teams est idéal pour cela car un message de canal est plus facile à repérer
+
+00:10:30.100 --> 00:10:32.400
+qu'un email perdu dans une boîte de réception encombrée.
+
+00:10:32.400 --> 00:10:34.640
+Les erreurs classiques des débutants
+
+00:10:34.640 --> 00:10:38.160
+Même avec un bon plan, les débutants tombent souvent dans les mêmes pièges.
+
+00:10:38.860 --> 00:10:40.920
+Les connaître à l'avance vous évitera bien des désagréments.
+
+00:10:41.620 --> 00:10:43.760
+Une erreur consiste à laisser le chemin critique sans surveillance.
+
+00:10:44.880 --> 00:10:46.580
+Si l'étape clé n'a pas de condition de suivi,
+
+00:10:46.740 --> 00:10:49.860
+une vraie défaillance n'est jamais capturée et le flux s'arrête comme avant.
+
+00:10:51.020 --> 00:10:53.040
+Capturer l'erreur pour ne rien en faire est une autre erreur fréquente.
+
+00:10:53.740 --> 00:10:57.580
+Un bloc de capture vide ou qui se termine silencieusement masque l'échec au lieu de le révéler.
+
+00:10:57.580 --> 00:11:02.140
+Ce qui est pire que l'absence de plan, l'imbrication excessive est un troisième piège.
+
+00:11:03.360 --> 00:11:05.400
+Microsoft limite l'imbrication à huit niveaux.
+
+00:11:05.600 --> 00:11:08.880
+Un flux en pilant les portées devient difficile à lire et encore plus à déboguer.
+
+00:11:10.200 --> 00:11:11.880
+Flux clair et simple sera toujours préférable à un système.
+
+00:11:12.140 --> 00:11:14.240
+Comptez sur les tentatives de non-exécution pour tout réparer, le quatrième.
+
+00:11:14.580 --> 00:11:16.280
+Elle ne règle que les problèmes temporaires.
+
+00:11:16.400 --> 00:11:20.620
+Si une valeur erronée échoue à nouveau, l'outil est blâmé pour un problème de données qu'il ne peut résoudre.
+
+00:11:21.320 --> 00:11:24.280
+Alerter sur tout est un cinquième piège car cela pousse les utilisateurs à ignorer les alerres.
+
+00:11:24.640 --> 00:11:25.860
+Le sixième est plus discret mais coûteux.
+
+00:11:25.860 --> 00:11:29.620
+Les actions échouées comptent dans vos limites de requête.
+
+00:11:29.920 --> 00:11:36.280
+Un flux en boucle épuise votre quota et finit par être désactivé après 14 jours d'échec.
+
+00:11:37.620 --> 00:11:39.660
+C'est là le véritable coup d'une erreur silencieuse.
+
+00:11:40.100 --> 00:11:42.020
+Une erreur non gérée ne perturbe pas qu'une seule exécution.
+
+00:11:42.400 --> 00:11:44.820
+Si on ne fait rien, elle peut finir par désactiver silencieusement votre automatisation.
+
+00:11:45.080 --> 00:11:48.020
+Un septième piège relève de l'état d'esprit et c'est le plus facile dans lequel tomber.
+
+00:11:48.760 --> 00:11:50.920
+Les débutants ajoutent souvent la gestion des erreurs à la toute fin.
+
+00:11:51.140 --> 00:11:52.700
+Une fois le flux construit et déjà en service.
+
+00:11:53.220 --> 00:11:53.860
+C'est prendre le problème à l'envers.
+
+00:11:53.860 --> 00:11:56.780
+Le meilleur moment pour ajouter un chemin d'erreur est lors de la création de l'état.
+
+00:11:56.920 --> 00:11:58.620
+Parce que c'est là que vous savez encore ce qui pourrait mal tourner.
+
+00:12:00.640 --> 00:12:03.480
+Où cela s'inscrit-il dans Microsoft 365 et Azure ?
+
+00:12:03.480 --> 00:12:07.260
+Prenons un peu de recul car savoir où se situe Power Automate explique beaucoup de ses capacités et limites.
+
+00:12:07.780 --> 00:12:10.840
+Power Automate fait partie de Microsoft 365 et de la Power Platform.
+
+00:12:10.840 --> 00:12:13.520
+et repose sur un service Azure appelé Logic Apps.
+
+00:12:14.260 --> 00:12:16.240
+Même concept sous le capot, public différent en surface.
+
+00:12:16.680 --> 00:12:20.400
+Power Automate est conçu pour les créateurs et utilisateurs quotidiens dans Microsoft 365
+
+00:12:20.400 --> 00:12:23.320
+tandis que Logic Apps s'adresse aux pros de l'IT et développeurs dans Azure.
+
+00:12:24.400 --> 00:12:27.820
+Les deux se connectent à des centaines de services donc le choix ne dépend rarement des connecteurs.
+
+00:12:29.220 --> 00:12:31.600
+En matière de gestion des erreurs, Logic Apps offre davantage.
+
+00:12:32.920 --> 00:12:38.060
+Il propose un contrôle des tentatives plus poussées, une gestion avancée et un suivi d'entreprise via les outils Azure.
+
+00:12:38.060 --> 00:12:40.200
+D'où le choix des équipes pour leurs intégrations critiques.
+
+00:12:41.360 --> 00:12:43.180
+Un aspect pratique mérite d'être mentionné pour un débutant.
+
+00:12:44.100 --> 00:12:47.360
+Power Automate est inclus dans de nombreuses licences Microsoft 365
+
+00:12:47.360 --> 00:12:49.640
+ce qui en fait le point de départ naturel.
+
+00:12:50.460 --> 00:12:53.920
+Logic Apps fonctionne généralement sur un abonnement Azure séparé avec sa propre facturation
+
+00:12:53.920 --> 00:12:57.680
+impliquant un engagement différent, impliquant une seconde différence concernant la maintenance.
+
+00:12:58.820 --> 00:13:01.800
+Flu Power Automate peut être possédé et modifié par son utilisateur
+
+00:13:01.800 --> 00:13:03.280
+ce qui garde le travail au sein de l'équipe.
+
+00:13:03.820 --> 00:13:06.520
+Une Logic App est généralement gérée par une équipe de développement ou de plateforme
+
+00:13:06.520 --> 00:13:09.000
+ce qui ajoute des processus et peut ralentir les petits changements.
+
+00:13:09.480 --> 00:13:11.180
+Voici quelques conseils pour votre situation actuelle.
+
+00:13:11.600 --> 00:13:14.820
+Restez sur Power Automate pendant votre apprentissage et tant que le flux soutient votre équipe.
+
+00:13:15.160 --> 00:13:17.280
+Quand un flux devient l'épine dorsale d'un processus métier
+
+00:13:17.280 --> 00:13:19.460
+et que des personnes réelles sont responsables en cas d'échec,
+
+00:13:19.620 --> 00:13:21.140
+il est temps d'envisager Logic Apps.
+
+00:13:21.640 --> 00:13:22.900
+Une remarque importante à ce sujet.
+
+00:13:23.680 --> 00:13:26.520
+La frontière entre les deux n'est pas une règle édictée par Microsoft.
+
+00:13:26.960 --> 00:13:29.000
+Ce guide communautaire est open source, voyez-le.
+
+00:13:29.460 --> 00:13:31.340
+Comme un conseil plutôt qu'une limite stricte.
+
+00:13:32.520 --> 00:13:32.880
+La...
+
+00:13:32.880 --> 00:13:34.540
+La seule habitude à adopter.
+
+00:13:34.540 --> 00:13:36.320
+Voici la version courte à retenir.
+
+00:13:37.180 --> 00:13:39.760
+La gestion des erreurs repose sur un plan en cas d'échec d'une étape
+
+00:13:39.760 --> 00:13:41.200
+construit à partir de quelques éléments.
+
+00:13:42.040 --> 00:13:43.760
+Exécuter après quoi indique au flux quoi faire ensuite.
+
+00:13:44.220 --> 00:13:45.480
+Une étendue scopie à Mjiri Salcacian.
+
+00:13:45.900 --> 00:13:47.440
+Terminerait qu'arrête une exécution volontaire.
+
+00:13:47.900 --> 00:13:50.000
+La stratégie de nouvelle tentative définit la patience du flux
+
+00:13:50.000 --> 00:13:52.140
+et la journalisation garantit que quelqu'un soit alerté.
+
+00:13:53.140 --> 00:13:55.020
+L'objectif n'a jamais été un flux infaillible.
+
+00:13:55.540 --> 00:13:57.160
+L'objectif est un flux qui signale ses erreurs
+
+00:13:57.160 --> 00:13:58.560
+pour que vous les corrigez selon vos termes
+
+00:13:58.560 --> 00:14:00.420
+au lieu de les découvrir par quelqu'un qui les attendait.
+
+00:14:00.840 --> 00:14:01.920
+Avant de partir, posez-vous cette question.
+
+00:14:01.920 --> 00:14:03.840
+Si vous examinez vos flux maintenant,
+
+00:14:04.020 --> 00:14:06.800
+lequel échouerait sans jamais vous avertir ?
+
+00:14:06.800 --> 00:14:08.400
+Si ce sujet vous semble moins intimidant,
+
+00:14:08.540 --> 00:14:10.940
+abonnez-vous à M365FM pour maîtriser les outils
+
+00:14:10.940 --> 00:14:12.720
+et l'état d'esprit qui façonnent le travail de demain.

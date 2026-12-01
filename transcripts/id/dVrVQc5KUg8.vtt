@@ -1,0 +1,1732 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:05.800
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:06.780 --> 00:00:08.460
+Apa sebenarnya yang dilakukan keamanan tingkat baris?
+
+00:00:08.800 --> 00:00:12.140
+Bayangkan membuka laporan Power BI dan melihat angka-angka yang seharusnya bukan untuk Anda.
+
+00:00:12.500 --> 00:00:16.260
+Tidak ada yang meretas apapun karena laporan itu sendiri memberikan potongan data yang salah kepada Anda.
+
+00:00:16.600 --> 00:00:21.820
+Anda mungkin berasumsi solusinya adalah izin yang lebih ketat, tetapi jawaban sebenarnya adalah pengaturan yang mudah terlewatkan sampai terjadi kesalahan.
+
+00:00:22.060 --> 00:00:26.160
+Ini disebut keamanan tingkat baris, dan cara kerjanya lebih mirip pecah mata daripada pintu terkunci.
+
+00:00:26.160 --> 00:00:33.660
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:34.300 --> 00:00:39.500
+Di akhir sesi ini, Anda akan tahu bagaimana Power BI memutuskan apa yang dilihat setiap orang dan tempat di mana perlindungan itu tidak berfungsi.
+
+00:00:40.160 --> 00:00:42.520
+Masalah muncul saat satu laporan harus melayani banyak orang.
+
+00:00:43.420 --> 00:00:48.720
+Penjualan menginginkan angka mereka sendiri, keuangan menginginkan totalnya, dan manajer regional hanya boleh melihat wilayah yang mereka kelola.
+
+00:00:49.060 --> 00:00:53.000
+Memberikan tampilan yang sama dan tidak difilter kepada semua orang adalah penyebab angka pribadi muncul di layar yang salah.
+
+00:00:53.000 --> 00:00:57.820
+Keamanan tingkat baris yang sering disingkat RLS adalah cara Power BI menyelesaikannya dalam satu laporan.
+
+00:00:58.320 --> 00:01:00.280
+Alih-alih membuat salinan terpisah untuk setiap audiens.
+
+00:01:00.380 --> 00:01:03.920
+Anda menyimpan satu model dan membiarkannya memutuskan baris demi baris apa yang boleh dilihat setiap orang.
+
+00:01:04.300 --> 00:01:05.660
+Pembali kacamata itu lagi akan sangat leman.
+
+00:01:06.180 --> 00:01:09.920
+Semua orang membuka laporan yang sama, dan kacamata itu memutuskan baris mana yang muncul di halaman.
+
+00:01:10.560 --> 00:01:15.200
+Grafit, tombol, dan tata letaknya tetap identik, sementara data di bawahnya berubah dari satu orang ke orang lain.
+
+00:01:16.080 --> 00:01:17.540
+Tiga bagian sederhana membuatnya berfungsi.
+
+00:01:17.540 --> 00:01:20.440
+Peran adalah nama untuk sekelompok orang yang seharusnya melihat hal yang sama.
+
+00:01:20.440 --> 00:01:24.680
+Filter adalah aturan yang mendefinisikan hal tersebut seperti hanya menampilkan baris di mana wilayahnya adalah barat.
+
+00:01:24.920 --> 00:01:27.320
+Keanggotaan adalah daftar orang yang Anda tempatkan dalam peran tersebut.
+
+00:01:27.960 --> 00:01:32.320
+Jadi, peran yang disebut penjualan barat memiliki satu aturan dan aturannya menyatakan wilayah harus barat.
+
+00:01:32.960 --> 00:01:37.580
+Saat Anda menambahkan seorang dari wilayah itu ke peran tersebut, Power BI menyembunyikan wilayah lain dari pandangan mereka.
+
+00:01:38.020 --> 00:01:40.700
+Mereka tetap membuka laporan yang persis sama dengan yang dibuka orang lain.
+
+00:01:41.040 --> 00:01:42.300
+Poin terakhir itu patut diulang.
+
+00:01:42.720 --> 00:01:44.260
+Karena pemula biasa mengharapkan kebalikan.
+
+00:01:44.660 --> 00:01:47.740
+RLS tidak menyembunyikan kolom dan tidak mengunci siapapun dari laporan tersebut.
+
+00:01:47.740 --> 00:01:51.680
+RLS memfilter baris dan semua hal lain tentang laporan itu tetap persis di tempat.
+
+00:01:52.800 --> 00:01:54.440
+Bagaimana Power BI memutuskan apa yang ada?
+
+00:01:54.980 --> 00:01:58.960
+Saat Anda menulis aturan, Anda sebenarnya menulis tes yang dijalankan Power BI untuk setiap baris.
+
+00:01:59.640 --> 00:02:03.580
+Untuk setiap baris, tes tersebut menjawab satu pertanyaan sederhana dan jawabannya adalah benar atau salah.
+
+00:02:04.080 --> 00:02:05.160
+Jika benar baris tersebut akan muncul.
+
+00:02:05.560 --> 00:02:07.000
+Jika salah, baris tersebut hilang.
+
+00:02:07.080 --> 00:02:09.500
+Dihapus sepenuhnya dan tidak sekadar digelapkan atau disembunyikan.
+
+00:02:10.260 --> 00:02:13.960
+Detail tersebut sangat penting karena baris yang difilter tidak tersedia untuk ditampilkan nantinya.
+
+00:02:14.200 --> 00:02:17.080
+Data itu memang bukan bagian dari data yang diberikan Power BI kepada orang.
+
+00:02:17.080 --> 00:02:18.160
+Beri saya buat contoh konkret.
+
+00:02:18.440 --> 00:02:21.980
+Bayangkan tabel penjualan dengan lima baris, dua di antaranya barat, dua timur, dan satu selatan.
+
+00:02:22.480 --> 00:02:27.040
+Aturan yang membaca wilayah sama dengan barat mengubah lima baris tersebut menjadi dua untuk siapapun dalam kategori itu.
+
+00:02:27.560 --> 00:02:29.760
+Baris timur dan selatan tidak akan pernah muncul di layar mereka,
+
+00:02:29.940 --> 00:02:32.780
+jadi total, grafik, dan perincian data akan menjadi lebih kecil dan aman.
+
+00:02:33.440 --> 00:02:36.300
+Anda membangun semua ini di Power BI Desktop sebelum bagikannya kepada siapapun.
+
+00:02:36.840 --> 00:02:39.020
+Buka model buat peran dan lampirkan aturan ke dalamnya.
+
+00:02:39.360 --> 00:02:41.780
+Dan saat Anda publikasikan, peran tersebut ikut serta dengan modelnya.
+
+00:02:42.020 --> 00:02:44.160
+Keamanan sudah aktif sejak saat model tersebut masuk ke layanan.
+
+00:02:44.160 --> 00:02:46.180
+Nah, disinilah bagian yang menarik.
+
+00:02:46.900 --> 00:02:49.920
+Power BI memiliki dua konsep berbeda yang sama-sama menggunakan istilah peran
+
+00:02:49.920 --> 00:02:51.960
+dan mencampur adukannya bisa menimbulkan masalah.
+
+00:02:52.440 --> 00:02:54.340
+Peran yang Anda buat untuk keamanan berada di dalam model.
+
+00:02:54.880 --> 00:02:57.200
+Peran seseorang di ruang kerja berkaitan dengan siapa yang bisa mengedit
+
+00:02:57.200 --> 00:02:59.280
+dan peran kedua ini akan mengesampingkan aturan Anda.
+
+00:02:59.760 --> 00:03:03.620
+Siapapun dengan peran admin, anggota, atau kontributor di ruang kerja dapat melihat setiap baris.
+
+00:03:04.260 --> 00:03:05.580
+Terlepas dari filter apa yang Anda buat,
+
+00:03:05.760 --> 00:03:07.400
+hanya orang dengan peran pelihat yang akan difilter.
+
+00:03:07.400 --> 00:03:09.920
+Jadi saat Anda memberikan akses kontributor kepada manajer,
+
+00:03:09.980 --> 00:03:11.480
+Anda telah memberikan seluruh tabel kepada mereka.
+
+00:03:11.740 --> 00:03:14.200
+Detail tunggal itulah yang menjelaskan banyak percakapan yang bingungkan.
+
+00:03:14.720 --> 00:03:16.080
+Seseorang membuat aturan dengan cermat,
+
+00:03:16.420 --> 00:03:17.180
+membagikan laporan,
+
+00:03:17.480 --> 00:03:19.640
+lalu melihat rekannya mengakses data yang seharusnya dibatasi.
+
+00:03:20.100 --> 00:03:20.980
+Aturannya tidak rusak.
+
+00:03:21.380 --> 00:03:23.720
+Rekan tersebut hanya memiliki peran ruang kerja yang kedudukannya repiti.
+
+00:03:24.260 --> 00:03:25.860
+Logika yang sama menjelaskan laporan yang kosong.
+
+00:03:26.240 --> 00:03:28.380
+Jika seseorang tidak memiliki peran yang ditetapkan sama sekali,
+
+00:03:28.500 --> 00:03:29.900
+POBI tetap menerapkan keamanan.
+
+00:03:30.160 --> 00:03:31.380
+Namun karena tidak ada aturan yang cocok,
+
+00:03:31.460 --> 00:03:32.420
+mereka tidak melihat apapun.
+
+00:03:32.420 --> 00:03:35.780
+Layar kosong biasanya berarti pendetapan yang hilang atau tidak cocok
+
+00:03:35.780 --> 00:03:36.880
+bukan laporan yang rusak.
+
+00:03:37.520 --> 00:03:38.840
+Ada satu kunikan lagi yang perlu diketahui.
+
+00:03:39.260 --> 00:03:40.340
+Saat sebuah baris difilter,
+
+00:03:40.560 --> 00:03:41.960
+POBI menampilkan pesan yang sama
+
+00:03:41.960 --> 00:03:44.100
+seperti untuk kolom yang dihapus atau tidak pernah ada.
+
+00:03:44.720 --> 00:03:45.720
+Bagi orang yang melihatnya,
+
+00:03:45.860 --> 00:03:46.920
+laporan tersebut tampak rusak.
+
+00:03:47.160 --> 00:03:48.140
+Dan itu cara yang tidak menyenangkan
+
+00:03:48.140 --> 00:03:49.780
+untuk mengetahui bahwa akses Anda telah diubah.
+
+00:03:49.960 --> 00:03:52.160
+Kabar baiknya adalah Anda tidak perlu membuat aturan baru
+
+00:03:52.160 --> 00:03:53.680
+untuk setiap orang yang baru bergabung dengan tim.
+
+00:03:54.060 --> 00:03:56.560
+Ada cara untuk membuat aturan yang diperbarui secara otomatis
+
+00:03:56.560 --> 00:03:57.280
+dan setelah melihatnya,
+
+00:03:57.400 --> 00:03:58.520
+Anda tidak akan ingin kembali ke jalan.
+
+00:03:58.520 --> 00:04:00.760
+Menyiapkannya tanpa menulis kode.
+
+00:04:01.400 --> 00:04:03.560
+Jika istilah aturan keamanan membuat Anda membayangkan kode,
+
+00:04:03.720 --> 00:04:05.420
+tenang saja karena sebagian besar ini hanya soal klik.
+
+00:04:05.700 --> 00:04:07.960
+POBI desktop memiliki editor tunjuk dan klik
+
+00:04:07.960 --> 00:04:09.200
+untuk kasus umum dan Anda
+
+00:04:09.200 --> 00:04:11.940
+hanya perlu menggunakan rumus untuk perilaku yang lebih canggih.
+
+00:04:12.640 --> 00:04:13.480
+Calurnya terlihat seperti ini.
+
+00:04:13.920 --> 00:04:14.520
+Buka model Anda,
+
+00:04:14.660 --> 00:04:15.720
+temukan kolor laporan di pita menu,
+
+00:04:15.920 --> 00:04:16.540
+lalu buat peran baru.
+
+00:04:17.020 --> 00:04:18.640
+Beri nama yang bermakna seperti penjualan barat
+
+00:04:18.640 --> 00:04:20.680
+karena seminggu dari sekarang Anda akan bersyukur telah melakukan.
+
+00:04:20.920 --> 00:04:22.660
+Kemudian pilih tabel yang ingin dilindungi
+
+00:04:22.660 --> 00:04:23.920
+dan tulis aturan editor drop-down.
+
+00:04:24.240 --> 00:04:25.300
+Simpan dan peran pun tercipta.
+
+00:04:25.300 --> 00:04:27.220
+Satu hal yang sering menjebak orang di sini
+
+00:04:27.220 --> 00:04:28.260
+dan layak mendapatkan jawabannya.
+
+00:04:28.540 --> 00:04:30.440
+Anda tidak bisa menambahkan orang ke peran di dalam desktop
+
+00:04:30.440 --> 00:04:32.540
+karena bagian pekerjaan itu adalah tugas layanan.
+
+00:04:33.000 --> 00:04:34.480
+Desktop adalah tempat aturan ditulis
+
+00:04:34.480 --> 00:04:36.380
+dan layanan adalah tempat orang ditempatkan ke dalam.
+
+00:04:36.880 --> 00:04:38.380
+Berikutnya adalah bagian yang sering dilewati pemula.
+
+00:04:38.920 --> 00:04:40.440
+Terbitkan laporan ke layanan Power BI.
+
+00:04:40.980 --> 00:04:42.400
+Peran tersebut ikut serta bersama model
+
+00:04:42.400 --> 00:04:44.400
+sehingga aturan yang Anda buat sekarang aktif di cloud.
+
+00:04:44.940 --> 00:04:46.160
+Langkah terakhir terjadi dalam layan.
+
+00:04:46.880 --> 00:04:47.680
+Buka kumpulan data,
+
+00:04:47.940 --> 00:04:49.060
+temukan halaman keamanan,
+
+00:04:49.060 --> 00:04:51.320
+lalu tambahkan orang atau grup ke peran yang Anda buat.
+
+00:04:52.080 --> 00:04:54.460
+Anda bisa mengetik alamat email seseorang secara langsung
+
+00:04:54.460 --> 00:04:56.180
+atau menunjuk ke grup dan mengelola keangkutan
+
+00:04:56.180 --> 00:04:57.140
+di satu tempat sejak saat itu.
+
+00:04:57.600 --> 00:04:59.120
+Opsi terakhir itu layak dilihat lebih dekat
+
+00:04:59.120 --> 00:05:00.920
+karena tidak semua jenis grup berfungsi di sini.
+
+00:05:01.400 --> 00:05:02.900
+Grup distribusi, grup dengan dukungan email,
+
+00:05:03.180 --> 00:05:04.340
+dan grup kamar Microsoft Entra
+
+00:05:04.340 --> 00:05:05.360
+semuanya berfungsi dengan baik.
+
+00:05:06.020 --> 00:05:07.800
+Grup Microsoft 365 tidak berfungsi
+
+00:05:07.800 --> 00:05:09.820
+yang mengejutkan hampir semua orang saat pertama kali mencoba.
+
+00:05:10.140 --> 00:05:11.360
+Sebelum Anda mempercayai semua ini, uji.
+
+00:05:11.700 --> 00:05:13.840
+Di desktop, gunakan tampilan sebagai untuk melihat laporan
+
+00:05:13.840 --> 00:05:14.700
+melalui sudut pandang peran.
+
+00:05:15.060 --> 00:05:16.240
+Di layanan, buka peran tersebut
+
+00:05:16.240 --> 00:05:17.380
+dan gunakan uji sebagai peran
+
+00:05:17.380 --> 00:05:19.060
+untuk meriksa apa yang akan dilihat orang itu.
+
+00:05:19.060 --> 00:05:21.300
+Hati-hatilah agar tidak terlalu mengandalkan pemeriksaan tersebut.
+
+00:05:21.680 --> 00:05:22.880
+Uji sebagai peran tidak berfungsi
+
+00:05:22.880 --> 00:05:24.600
+pada moda yang terhubung langsung dengan masuk tunggal
+
+00:05:24.600 --> 00:05:25.900
+dan selalu berjalan sebagai Anda
+
+00:05:25.900 --> 00:05:27.260
+sehingga tidak bisa sepenuhnya menunjukkan
+
+00:05:27.260 --> 00:05:28.080
+apa yang dilihat orang lain.
+
+00:05:28.760 --> 00:05:29.900
+Saat laporan benar-benar penting,
+
+00:05:30.360 --> 00:05:31.740
+masuklah sebagai akun uji asli
+
+00:05:31.740 --> 00:05:32.540
+dan lihat sendiri
+
+00:05:32.540 --> 00:05:33.660
+dan ada dua jenis aturan
+
+00:05:33.660 --> 00:05:34.660
+yang bisa Anda buat.
+
+00:05:35.260 --> 00:05:36.560
+Kembali ke peran yang diperbadiu otomatis.
+
+00:05:36.920 --> 00:05:38.180
+Aturan hadir dalam dua jenis
+
+00:05:38.180 --> 00:05:40.300
+dan perbedaannya terletak dari mana nilai itu berhasil.
+
+00:05:40.760 --> 00:05:41.580
+Dalam jenis sederhana,
+
+00:05:41.720 --> 00:05:43.120
+Anda menyematkan nilai secara permanen
+
+00:05:43.120 --> 00:05:44.100
+sehingga aturan menyatakan
+
+00:05:44.100 --> 00:05:45.100
+wilayah harus sama dengan barat
+
+00:05:45.100 --> 00:05:45.640
+dan tidak pernah beru.
+
+00:05:45.980 --> 00:05:47.180
+Buat salah satu dari aturan tersebut
+
+00:05:47.180 --> 00:05:47.840
+untuk setiap audiens,
+
+00:05:47.940 --> 00:05:49.600
+tambahkan Anda yang tepat dan Anda sepenuhnya cepat.
+
+00:05:49.700 --> 00:05:51.120
+Mudah dibaca dan merupakan pilihan yang baik
+
+00:05:51.120 --> 00:05:52.320
+jika Anda memiliki beberapa kompok.
+
+00:05:52.760 --> 00:05:53.660
+Asalannya pemeliharaan.
+
+00:05:54.240 --> 00:05:54.880
+Setiap wilayah baru,
+
+00:05:54.980 --> 00:05:55.760
+setiap reorganisasi,
+
+00:05:55.860 --> 00:05:57.160
+dan setiap tim baru berarti berarti
+
+00:05:57.160 --> 00:05:58.320
+peran lain untuk dibangun
+
+00:05:58.320 --> 00:05:59.960
+dan daftar orang lain untuk diperbarui.
+
+00:06:00.480 --> 00:06:02.140
+Lakukan itu untuk 100 orang staf penjualan
+
+00:06:02.140 --> 00:06:03.160
+dan pekerjaan itu mulai menguasai.
+
+00:06:03.420 --> 00:06:04.300
+Varian kedua merbaikinya
+
+00:06:04.300 --> 00:06:05.620
+dengan menanyakan siapa yang sedang masuk.
+
+00:06:05.620 --> 00:06:07.400
+Alih-alih menyimatkan barat,
+
+00:06:07.520 --> 00:06:08.080
+secara permanen,
+
+00:06:08.220 --> 00:06:09.400
+aturan tersebut melihat email orang
+
+00:06:09.400 --> 00:06:10.420
+yang masuk dalam tabel kecil
+
+00:06:10.420 --> 00:06:11.900
+yang mentahkan setiap orang ke wilayah mereka.
+
+00:06:12.440 --> 00:06:13.980
+Tabel itu adalah daftar keamanan Anda
+
+00:06:13.980 --> 00:06:15.320
+dan bisa berada di spreadsheet
+
+00:06:15.320 --> 00:06:16.000
+atau basis data
+
+00:06:16.000 --> 00:06:17.580
+dimanapun Anda menyimpan hal semacam itu.
+
+00:06:18.320 --> 00:06:18.740
+Tarang imbalan.
+
+00:06:19.240 --> 00:06:20.660
+Saat staf penjualan baru bergabung,
+
+00:06:20.780 --> 00:06:22.320
+Anda menambahkan satu baris ke tabel itu
+
+00:06:22.320 --> 00:06:23.960
+dan aturan tersebut menyaring data mereka
+
+00:06:23.960 --> 00:06:25.040
+dengan benar saat mereka masuk.
+
+00:06:25.440 --> 00:06:26.100
+Tidak ada peran baru,
+
+00:06:26.180 --> 00:06:26.940
+tidak ada penugasan baru,
+
+00:06:27.040 --> 00:06:27.580
+cukup satu baris.
+
+00:06:27.800 --> 00:06:29.180
+Itu adalah versi yang akhirnya digunakan
+
+00:06:29.180 --> 00:06:30.020
+oleh sebagian besar tim
+
+00:06:30.020 --> 00:06:31.060
+karena berkembang tanpa menjadi beberapa.
+
+00:06:31.060 --> 00:06:32.440
+Agar berfungsi,
+
+00:06:32.560 --> 00:06:34.120
+Power BI perlu tahu siapa yang melihatnya.
+
+00:06:34.660 --> 00:06:36.280
+Power BI membaca identitas yang masuk
+
+00:06:36.280 --> 00:06:37.920
+yang biasanya terlihat seperti alamat email
+
+00:06:37.920 --> 00:06:39.860
+dan membandingkannya dengan nilai di tabel Anda.
+
+00:06:40.340 --> 00:06:41.560
+Jika keduanya tidak sama persis,
+
+00:06:41.660 --> 00:06:42.960
+orang tersebut tidak melihat apa-apa,
+
+00:06:43.180 --> 00:06:44.640
+jadi spasi tambahan atau alamat lama
+
+00:06:44.640 --> 00:06:45.940
+bisa menyebabkan laporan kosong.
+
+00:06:46.380 --> 00:06:47.680
+Ada jebakan kecil yang tersembunyi
+
+00:06:47.680 --> 00:06:48.420
+dalam identitas itu
+
+00:06:48.420 --> 00:06:49.780
+dan ini sering menjebak orang saat menguji.
+
+00:06:50.540 --> 00:06:51.560
+Nilai yang dibaca Power BI
+
+00:06:51.560 --> 00:06:53.380
+bisa muncul dengan bentuk yang sedikit berbeda
+
+00:06:53.380 --> 00:06:54.220
+tergantung apakah Anda
+
+00:06:54.220 --> 00:06:55.120
+memeriksanya di desktop
+
+00:06:55.120 --> 00:06:56.340
+atau melihat laporan di layanan.
+
+00:06:57.560 --> 00:06:59.520
+Aturan yang berfungsi sempurna di laptop Anda
+
+00:06:59.520 --> 00:07:00.720
+bisa gagal untuk orang lain?
+
+00:07:01.060 --> 00:07:02.240
+Jadi, pendingkan nilai persis
+
+00:07:02.240 --> 00:07:03.180
+yang didapatkan pengguna Anda
+
+00:07:03.180 --> 00:07:04.300
+sebelum percaya aturan tersebut.
+
+00:07:05.280 --> 00:07:06.780
+Satu hal lagi yang perlu diketahui sebelum menambahnya.
+
+00:07:07.240 --> 00:07:08.040
+Peran akan terakumulasi
+
+00:07:08.040 --> 00:07:08.860
+dan itu mengejutkan banyak.
+
+00:07:09.380 --> 00:07:10.720
+Jika seseorang memiliki dua peran,
+
+00:07:11.040 --> 00:07:12.640
+mereka melihat baris gabungan dari keduanya
+
+00:07:12.640 --> 00:07:13.960
+bukan hanya yang lebih sempit.
+
+00:07:14.740 --> 00:07:16.040
+Contoh paling jelas datang dari penggajian.
+
+00:07:16.500 --> 00:07:17.880
+Bayangkan satu peran yang tidak menampilkan
+
+00:07:17.880 --> 00:07:18.980
+baris penggajian dan peran lain
+
+00:07:18.980 --> 00:07:19.780
+yang menampilkan semuanya.
+
+00:07:20.360 --> 00:07:21.640
+Berikan satu orang kedua peran tersebut
+
+00:07:21.640 --> 00:07:22.680
+dan mereka akan melihat semuanya
+
+00:07:22.680 --> 00:07:23.920
+karena aturan ditambahkan bersama
+
+00:07:23.920 --> 00:07:25.180
+bukan dipertimbangkan satu sama lain.
+
+00:07:26.000 --> 00:07:27.180
+Gagasan umum bahwa penolakan
+
+00:07:27.180 --> 00:07:28.740
+mengalahkan izin tidak berlaku di sini.
+
+00:07:29.580 --> 00:07:30.220
+Jadi, aturan ini
+
+00:07:30.220 --> 00:07:31.300
+kuatan sedikit berbahaya
+
+00:07:31.300 --> 00:07:32.100
+pada saat yang bersama.
+
+00:07:32.460 --> 00:07:33.680
+Cara terbaik untuk mempercayainya
+
+00:07:33.680 --> 00:07:34.440
+adalah dengan melihat
+
+00:07:34.440 --> 00:07:35.500
+di mana tim telah menerapkannya.
+
+00:07:36.080 --> 00:07:37.280
+Di mana tim benar-benar menggunakannya.
+
+00:07:37.760 --> 00:07:38.680
+Aturan-aturan ini terbukti
+
+00:07:38.680 --> 00:07:39.420
+bermanfaat setiap hari
+
+00:07:39.420 --> 00:07:40.480
+karena tim mengandalkannya
+
+00:07:40.480 --> 00:07:41.440
+dalam situasi yang Anda kenali
+
+00:07:41.440 --> 00:07:42.440
+dari pekerjaan Anda sendiri.
+
+00:07:42.800 --> 00:07:43.740
+Setelah Anda mengetahui polanya,
+
+00:07:43.840 --> 00:07:44.940
+Anda mulai menemukannya di mana-mana.
+
+00:07:45.520 --> 00:07:46.440
+Ambil contoh bagian penjualan.
+
+00:07:46.900 --> 00:07:48.980
+Manager regional membuka dashboard bersama
+
+00:07:48.980 --> 00:07:50.900
+dan hanya melihat angka untuk wilayahnya
+
+00:07:50.900 --> 00:07:52.020
+sementara kepala penjualan
+
+00:07:52.020 --> 00:07:52.940
+membuka dashboard yang sama
+
+00:07:52.940 --> 00:07:53.900
+dan melihat seluruh negara.
+
+00:07:54.140 --> 00:07:54.880
+Laporan yang sama,
+
+00:07:55.020 --> 00:07:55.660
+grafik yang sama,
+
+00:07:55.760 --> 00:07:56.760
+dua gambaran yang sangat berbeda
+
+00:07:56.760 --> 00:07:57.700
+dan tak satupun dari mereka
+
+00:07:57.700 --> 00:07:58.440
+seminta versi sesuai.
+
+00:07:58.520 --> 00:07:59.860
+Dunia kesehatan lebih mengandalkan hal ini.
+
+00:08:00.260 --> 00:08:01.260
+Seorang dokter membutuhkan
+
+00:08:01.260 --> 00:08:02.280
+catatan pasiennya sendiri
+
+00:08:02.280 --> 00:08:03.440
+dan mereka tidak seharusnya
+
+00:08:03.440 --> 00:08:04.680
+bisa melihat seluruh data rumah sakit
+
+00:08:04.680 --> 00:08:05.940
+hanya karena mereka memiliki akses masuk.
+
+00:08:06.560 --> 00:08:07.440
+Keamanan tingkat baris
+
+00:08:07.440 --> 00:08:08.440
+menjaga batasan tersebut
+
+00:08:08.440 --> 00:08:09.180
+di dalam satu sistem
+
+00:08:09.180 --> 00:08:10.300
+yang sudah digunakan semua orang.
+
+00:08:10.820 --> 00:08:11.680
+Perusahaan perangkat lunak
+
+00:08:11.680 --> 00:08:12.600
+menggunakannya untuk melayani
+
+00:08:12.600 --> 00:08:13.620
+banyak pelanggan dari satu perut.
+
+00:08:14.300 --> 00:08:15.520
+Setiap klien membuka aplikasi
+
+00:08:15.520 --> 00:08:16.380
+dan dashboard yang sama
+
+00:08:16.380 --> 00:08:17.600
+dan aturan memastikan mereka
+
+00:08:17.600 --> 00:08:18.920
+hanya melihat data mereka sendiri.
+
+00:08:19.740 --> 00:08:20.600
+Mereka tidak pernah melihat
+
+00:08:20.600 --> 00:08:21.420
+pelanggan lain yang berada
+
+00:08:21.420 --> 00:08:22.340
+di dalam basis data yang set.
+
+00:08:22.680 --> 00:08:24.220
+Tekanan pada perusahaan tersebut nyata
+
+00:08:24.220 --> 00:08:25.360
+karena satu kesalahan
+
+00:08:25.360 --> 00:08:26.060
+pada tabel pemetaan
+
+00:08:26.060 --> 00:08:27.180
+dapat mengaburkan batasan
+
+00:08:27.180 --> 00:08:27.720
+antar pelanggan
+
+00:08:27.720 --> 00:08:29.140
+dan itu adalah jenis kesalahan
+
+00:08:29.140 --> 00:08:29.840
+yang mengakhiri kontak.
+
+00:08:30.320 --> 00:08:31.640
+Lalu ada versi kantor sehari-hari
+
+00:08:31.640 --> 00:08:32.900
+yang seringkali menjadi tempat pertama
+
+00:08:32.900 --> 00:08:33.820
+bagi pemula untuk menemukan.
+
+00:08:34.320 --> 00:08:35.240
+Tim keuangan membagikan
+
+00:08:35.240 --> 00:08:36.040
+satu laporan biaya
+
+00:08:36.040 --> 00:08:36.900
+kepada setiap departemen.
+
+00:08:37.700 --> 00:08:38.540
+Tiap kepala departemen
+
+00:08:38.540 --> 00:08:39.880
+melihat lini anggaran mereka sendiri
+
+00:08:39.880 --> 00:08:41.180
+dan hanya pimpinan keuangan
+
+00:08:41.180 --> 00:08:41.720
+yang melihat total
+
+00:08:41.720 --> 00:08:42.740
+di seluruh perusahaan.
+
+00:08:43.160 --> 00:08:43.800
+Hal ini menggantikan
+
+00:08:43.800 --> 00:08:44.420
+kebiasaan lama
+
+00:08:44.420 --> 00:08:45.140
+melakukan penyalinan.
+
+00:08:45.720 --> 00:08:46.780
+Sebelum ada aturan seperti ini
+
+00:08:46.780 --> 00:08:47.720
+membatasi akses orang
+
+00:08:47.720 --> 00:08:48.520
+biasanya berarti membuat
+
+00:08:48.520 --> 00:08:49.120
+laporan kedua
+
+00:08:49.120 --> 00:08:49.720
+lalu ketiga
+
+00:08:49.720 --> 00:08:50.740
+kemudian folder yang penuh
+
+00:08:50.740 --> 00:08:52.040
+dengan versi yang hampir identik.
+
+00:08:52.780 --> 00:08:54.280
+Setiap salinan adalah hal lain
+
+00:08:54.280 --> 00:08:54.980
+untuk diperbarui
+
+00:08:54.980 --> 00:08:56.160
+dan tempat lain bagi kesalahan untuk.
+
+00:08:56.480 --> 00:08:57.280
+Satu model terfilter
+
+00:08:57.280 --> 00:08:58.740
+menghilangkan sebagian besar pekerjaan
+
+00:08:58.740 --> 00:08:59.100
+sibuk itu
+
+00:08:59.100 --> 00:08:59.880
+dan menghilangkan momen
+
+00:08:59.880 --> 00:09:00.820
+di mana salinan yang salah
+
+00:09:00.820 --> 00:09:02.040
+diberikan kepada kelompok yang salah.
+
+00:09:02.240 --> 00:09:03.060
+Alasan semua ini bekerja
+
+00:09:03.060 --> 00:09:04.080
+dengan sangat rapi terletak
+
+00:09:04.080 --> 00:09:04.920
+pada cara kerja filter
+
+00:09:04.920 --> 00:09:06.560
+karena filter menghapus baris di sumbernya
+
+00:09:06.560 --> 00:09:07.680
+pemotong tidak dapat mengungkapnya
+
+00:09:07.680 --> 00:09:09.100
+dan penelusuran tidak dapat mengungkapnya
+
+00:09:09.100 --> 00:09:09.920
+dan penelusuran tidak dapat
+
+00:09:09.920 --> 00:09:10.640
+memunculkannya kembali.
+
+00:09:10.860 --> 00:09:11.760
+Jika sebuah baris tidak pernah
+
+00:09:11.760 --> 00:09:12.540
+sampai ke seseorang
+
+00:09:12.540 --> 00:09:13.800
+baris itu hilang dari total
+
+00:09:13.800 --> 00:09:15.000
+dari setiap grafik
+
+00:09:15.000 --> 00:09:16.200
+dan dari setiap tampilan detail
+
+00:09:16.200 --> 00:09:17.100
+yang dibangun di atasnya.
+
+00:09:17.540 --> 00:09:18.440
+Itu terdengar sangat aman
+
+00:09:18.440 --> 00:09:19.360
+dan untuk datanya sendiri
+
+00:09:19.360 --> 00:09:19.920
+memang demikian.
+
+00:09:20.480 --> 00:09:21.220
+Masalah jarang datang
+
+00:09:21.220 --> 00:09:21.760
+dari aturannya
+
+00:09:21.760 --> 00:09:22.920
+dan hampir selalu datang
+
+00:09:22.920 --> 00:09:23.740
+dari langkah-langkah biasa
+
+00:09:23.740 --> 00:09:24.260
+di sekitarnya.
+
+00:09:25.160 --> 00:09:26.340
+Kesalahan yang sering menjebak pemula.
+
+00:09:27.240 --> 00:09:28.020
+Sebagian besar kendala
+
+00:09:28.020 --> 00:09:29.020
+seputar kamulan tingkat baris
+
+00:09:29.020 --> 00:09:30.400
+bersumber dari daftar pendek salahan
+
+00:09:30.400 --> 00:09:31.280
+dan masing-masing terlihat
+
+00:09:31.280 --> 00:09:31.800
+seperti bug
+
+00:09:31.800 --> 00:09:33.140
+sampai Anda mengetahui penyebabnya.
+
+00:09:34.020 --> 00:09:34.940
+Yang pertama adalah
+
+00:09:34.940 --> 00:09:35.720
+yang sudah kita temui
+
+00:09:35.720 --> 00:09:36.240
+dan ini adalah
+
+00:09:36.240 --> 00:09:37.220
+yang paling umum dari semuanya.
+
+00:09:37.820 --> 00:09:38.560
+Seseorang dapatkan
+
+00:09:38.560 --> 00:09:39.260
+peran ruang kerja
+
+00:09:39.260 --> 00:09:40.180
+seperti admin, anggota
+
+00:09:40.180 --> 00:09:40.840
+atau kontributor
+
+00:09:40.840 --> 00:09:41.640
+alih-alih penampil
+
+00:09:41.640 --> 00:09:42.740
+sehingga mereka melihat segalanya.
+
+00:09:43.020 --> 00:09:43.940
+Jika sebuah laporan bocor
+
+00:09:43.940 --> 00:09:45.240
+dan aturan Anda terlihat sempurna
+
+00:09:45.240 --> 00:09:46.360
+periksa peran ruang kerja itu
+
+00:09:46.360 --> 00:09:47.280
+sebelum Anda menyentuh harga.
+
+00:09:47.580 --> 00:09:48.240
+Kesalahan kedua adalah
+
+00:09:48.240 --> 00:09:49.800
+lupa untuk menerbitkannya kemarin.
+
+00:09:49.880 --> 00:09:51.020
+Aturan tersimpan di dalam model
+
+00:09:51.020 --> 00:09:52.180
+jadi perubahan yang Anda buat
+
+00:09:52.180 --> 00:09:53.460
+di desktop tetap ada di komputer Anda
+
+00:09:53.460 --> 00:09:54.140
+sampai Anda mengunggah.
+
+00:09:54.580 --> 00:09:55.220
+Sementara itu
+
+00:09:55.220 --> 00:09:56.720
+layanan tetap menyajikan versi lama
+
+00:09:56.720 --> 00:09:57.720
+dan Anda menghabiskan
+
+00:09:57.720 --> 00:09:58.500
+waktu berjam-jam mendebak
+
+00:09:58.500 --> 00:09:59.520
+aturan yang sebenarnya tidak ada.
+
+00:10:00.180 --> 00:10:01.320
+Kesalahan ketiga tersembunyi di depan.
+
+00:10:02.160 --> 00:10:02.640
+Aturan Anda
+
+00:10:02.640 --> 00:10:03.620
+membandingkan identitas
+
+00:10:03.620 --> 00:10:04.480
+yang masuk dengan nilai
+
+00:10:04.480 --> 00:10:05.120
+di tabel Anda
+
+00:10:05.120 --> 00:10:06.260
+dan jika tidak cocok
+
+00:10:06.260 --> 00:10:07.120
+pengguna akan melihat
+
+00:10:07.120 --> 00:10:07.920
+laporan kosong.
+
+00:10:08.640 --> 00:10:09.620
+Nama panggilan, alamat lama
+
+00:10:09.620 --> 00:10:10.420
+atau spasi tambahan
+
+00:10:10.420 --> 00:10:10.980
+sudah cukup untuk
+
+00:10:10.980 --> 00:10:11.980
+menggagalkan kecocokan tersebut.
+
+00:10:12.320 --> 00:10:13.240
+Saat seseorang melaporkan
+
+00:10:13.240 --> 00:10:13.720
+layar kosong
+
+00:10:13.720 --> 00:10:14.760
+bandingkan nilai masuk mereka
+
+00:10:14.760 --> 00:10:15.740
+yang sebenarnya dengan tabel
+
+00:10:15.740 --> 00:10:17.040
+sebelum Anda membangun ulang apapun.
+
+00:10:17.440 --> 00:10:18.340
+Kesalahan keempat adalah
+
+00:10:18.340 --> 00:10:19.140
+membuat satu peran
+
+00:10:19.140 --> 00:10:19.820
+untuk setiap orang.
+
+00:10:20.480 --> 00:10:21.260
+Awalnya berhasil
+
+00:10:21.260 --> 00:10:22.380
+namun saat tim berkembang
+
+00:10:22.380 --> 00:10:23.620
+setiap karyawan baru berubah
+
+00:10:23.620 --> 00:10:24.780
+menjadi proyek manual kecil.
+
+00:10:25.420 --> 00:10:26.080
+Grup dan tabel pemetaan
+
+00:10:26.080 --> 00:10:26.500
+sudah ada
+
+00:10:26.500 --> 00:10:27.180
+jadi Anda tidak perlu
+
+00:10:27.180 --> 00:10:27.960
+melakukannya dengan cara.
+
+00:10:28.440 --> 00:10:29.120
+Kesalahan kelima
+
+00:10:29.120 --> 00:10:30.140
+adalah berasumsi bahwa
+
+00:10:30.140 --> 00:10:30.860
+aturan melindungi
+
+00:10:30.860 --> 00:10:31.540
+lebih dari yang sebenarnya.
+
+00:10:31.840 --> 00:10:32.820
+Aturan tersebut melindungi
+
+00:10:32.820 --> 00:10:33.540
+baris dalam model
+
+00:10:33.540 --> 00:10:34.380
+dan tidak lebih dari itu.
+
+00:10:34.880 --> 00:10:35.440
+Aturan tersebut
+
+00:10:35.440 --> 00:10:36.540
+tidak melindungi file sumber
+
+00:10:36.540 --> 00:10:37.320
+di laptop seseorang
+
+00:10:37.320 --> 00:10:38.040
+dan tidak melindungi
+
+00:10:38.040 --> 00:10:38.860
+lembar kerja yang Anda ekspor
+
+00:10:38.860 --> 00:10:40.160
+lalu bagikan tanpa sengaja.
+
+00:10:40.780 --> 00:10:41.360
+Ada bayangan cermin
+
+00:10:41.360 --> 00:10:42.040
+dari kesalahan keempat
+
+00:10:42.040 --> 00:10:42.980
+dan itu muncul jauh
+
+00:10:42.980 --> 00:10:43.440
+di kemudian hari.
+
+00:10:43.960 --> 00:10:45.200
+Tim membuat tabel pemetaan itu
+
+00:10:45.200 --> 00:10:46.480
+mengisinya dengan hati-hati
+
+00:10:46.480 --> 00:10:47.760
+lalu tidak pernah melihatnya lagi.
+
+00:10:48.360 --> 00:10:49.080
+Orang berganti peran
+
+00:10:49.080 --> 00:10:50.200
+dan keluar dari perusahaan
+
+00:10:50.200 --> 00:10:51.060
+sementara alamat lama
+
+00:10:51.060 --> 00:10:51.880
+tetap ada di tabel
+
+00:10:51.880 --> 00:10:52.640
+setelah mereka pergi.
+
+00:10:53.020 --> 00:10:54.300
+Jaga agar daftar tetap terkini
+
+00:10:54.300 --> 00:10:55.040
+atau keamanan Anda
+
+00:10:55.040 --> 00:10:56.380
+tidak akan selaras dengan kenyataan.
+
+00:10:56.460 --> 00:10:56.920
+Kesalahan ke enam
+
+00:10:56.920 --> 00:10:57.480
+adalah melewatkan
+
+00:10:57.480 --> 00:10:58.400
+pengujian sebelumnya.
+
+00:10:58.480 --> 00:10:59.200
+Uji sebagai peran
+
+00:10:59.200 --> 00:10:59.940
+memang praktis
+
+00:10:59.940 --> 00:11:01.400
+tetapi dijalankan sebagai Anda
+
+00:11:01.400 --> 00:11:02.280
+sehingga bisa menutupi
+
+00:11:02.280 --> 00:11:03.440
+ketidakcocokan yang Anda cari.
+
+00:11:03.600 --> 00:11:03.940
+Masuk cepat
+
+00:11:03.940 --> 00:11:04.640
+sebagai pengguna uji
+
+00:11:04.640 --> 00:11:05.620
+yang sebenarnya dapat menangkap
+
+00:11:05.620 --> 00:11:06.380
+masalah yang tidak pernah
+
+00:11:06.380 --> 00:11:07.500
+ditunjukkan oleh alat bawaan.
+
+00:11:07.840 --> 00:11:08.360
+Alat-alat tersebut
+
+00:11:08.360 --> 00:11:08.820
+tetap berguna
+
+00:11:08.820 --> 00:11:10.020
+untuk pemeriksaan awal yang cepat
+
+00:11:10.020 --> 00:11:11.240
+jadi teruslah menggunakannya.
+
+00:11:11.960 --> 00:11:12.860
+Namun jangan jadikan itu
+
+00:11:12.860 --> 00:11:13.680
+satu-satunya bukti
+
+00:11:13.680 --> 00:11:14.780
+bahwa keamanan Anda berfungsi
+
+00:11:14.780 --> 00:11:15.780
+karena celah yang mereka tinggalkan
+
+00:11:15.780 --> 00:11:16.500
+adalah tempat masalah
+
+00:11:16.500 --> 00:11:17.460
+sebenarnya bersembunyi.
+
+00:11:18.240 --> 00:11:19.320
+Tidak ada kesalahan ini yang aneh.
+
+00:11:19.780 --> 00:11:20.720
+Ini adalah kekeliaan biasa
+
+00:11:20.720 --> 00:11:21.120
+yang terjadi
+
+00:11:21.120 --> 00:11:21.940
+karena melakukan segalanya
+
+00:11:21.940 --> 00:11:23.100
+dengan benar kecuali langkah terakhir.
+
+00:11:23.580 --> 00:11:24.400
+Apa yang tidak bisa dilakukan
+
+00:11:24.400 --> 00:11:25.100
+keamanan tingkat badan?
+
+00:11:25.380 --> 00:11:26.460
+Sekarang bagian jujurnya
+
+00:11:26.460 --> 00:11:27.420
+karena mengetahui
+
+00:11:27.420 --> 00:11:28.380
+batas fungsi alat adalah
+
+00:11:28.380 --> 00:11:29.840
+yang membedakan penerapan yang tenang
+
+00:11:29.840 --> 00:11:31.180
+dari kejutan yang tidak menyenangkan.
+
+00:11:31.760 --> 00:11:32.560
+Keamanan tingkat baris
+
+00:11:32.560 --> 00:11:33.220
+memfilter baris
+
+00:11:33.220 --> 00:11:34.240
+dan hanya itulah tugasnya.
+
+00:11:34.520 --> 00:11:35.480
+Keamanan ini tidak bisa menyembunyikan.
+
+00:11:35.860 --> 00:11:37.200
+Jika seseorang bisa melihat baris
+
+00:11:37.200 --> 00:11:38.460
+mereka bisa melihat setiap bidang
+
+00:11:38.460 --> 00:11:38.940
+di dalamnya
+
+00:11:38.940 --> 00:11:40.000
+termasuk gaji atau margin
+
+00:11:40.000 --> 00:11:40.880
+yang ingin Anda rahasiakan.
+
+00:11:41.920 --> 00:11:42.660
+Menyembunyikan kolom
+
+00:11:42.660 --> 00:11:43.640
+adalah fitur terpisah
+
+00:11:43.640 --> 00:11:44.820
+yang disebut keamanan tingkat objek
+
+00:11:44.820 --> 00:11:46.200
+jadi jangan mencampur redukan keduanya.
+
+00:11:46.700 --> 00:11:47.640
+Fitur ini juga tidak bisa
+
+00:11:47.640 --> 00:11:48.640
+menampilkan ringkasan yang aman
+
+00:11:48.640 --> 00:11:49.340
+sambil menyembunyikan detail.
+
+00:11:49.780 --> 00:11:51.280
+Jika seseorang dapat melihat totalnya
+
+00:11:51.280 --> 00:11:52.720
+mereka dapat melihat baris yang mentuknya
+
+00:11:52.720 --> 00:11:53.820
+jadi Anda tidak bisa memberikan
+
+00:11:53.820 --> 00:11:54.980
+angka yang bagus kepada seseorang
+
+00:11:54.980 --> 00:11:56.200
+sambil tetap menyembunyikan rincan.
+
+00:11:56.660 --> 00:11:57.640
+Filter hanya berjalan
+
+00:11:57.640 --> 00:11:58.680
+melalui hubungan aktif
+
+00:11:58.680 --> 00:11:59.280
+di model Anda.
+
+00:11:59.840 --> 00:12:01.260
+Jika tabel tidak terhubung ke aturan
+
+00:12:01.260 --> 00:12:02.680
+tabel tersebut tidak terlindungi
+
+00:12:02.680 --> 00:12:03.780
+itulah sebabnya model yang dibuat
+
+00:12:03.780 --> 00:12:04.600
+dengan baik sama pentingnya
+
+00:12:04.600 --> 00:12:05.080
+dengan atur sendiri.
+
+00:12:05.660 --> 00:12:06.380
+Buat model yang tepat
+
+00:12:06.380 --> 00:12:07.400
+maka filter akan mengalir
+
+00:12:07.400 --> 00:12:08.200
+ke tempat yang Anda harap.
+
+00:12:08.580 --> 00:12:09.400
+Penting juga untuk mengetahui
+
+00:12:09.400 --> 00:12:09.880
+di mana aturan ini
+
+00:12:09.880 --> 00:12:10.620
+sama sekali tidak berlaku.
+
+00:12:11.280 --> 00:12:12.640
+Saat power BI terhubung langsung
+
+00:12:12.640 --> 00:12:14.040
+ke model yang berada di tempat lain
+
+00:12:14.040 --> 00:12:15.560
+seperti model analisis layanan
+
+00:12:15.560 --> 00:12:16.180
+yang dihosting
+
+00:12:16.180 --> 00:12:17.180
+model luar tersebut
+
+00:12:17.180 --> 00:12:18.260
+menangani keamanannya sendiri.
+
+00:12:18.700 --> 00:12:19.820
+Tidak ada yang perlu diatur di sini
+
+00:12:19.820 --> 00:12:20.900
+dan opsi keamanan bahkan
+
+00:12:20.900 --> 00:12:21.540
+tidak akan muncul
+
+00:12:21.540 --> 00:12:22.520
+yang sering membingungkan
+
+00:12:22.520 --> 00:12:23.240
+orang yang mencarinya.
+
+00:12:23.800 --> 00:12:24.640
+Ada juga biaya kinerja.
+
+00:12:25.120 --> 00:12:25.740
+Setiap query kini
+
+00:12:25.740 --> 00:12:26.640
+menyertakan perfilteran
+
+00:12:26.640 --> 00:12:27.220
+tambahan tersebut
+
+00:12:27.220 --> 00:12:28.160
+sehingga laporan yang berat
+
+00:12:28.160 --> 00:12:28.820
+bisa menjadi lambat.
+
+00:12:29.200 --> 00:12:30.320
+Anda dapat mengukur perbedaannya
+
+00:12:30.320 --> 00:12:31.520
+dengan membandingkan waktu query
+
+00:12:31.520 --> 00:12:32.580
+saat aturan aktif dan online.
+
+00:12:32.980 --> 00:12:33.900
+Jarang ada perbedaan drastis
+
+00:12:33.900 --> 00:12:34.500
+tetapi nyata saja
+
+00:12:34.500 --> 00:12:35.620
+diperiksa sebelum Anda meningkatkan.
+
+00:12:35.880 --> 00:12:36.820
+Beberapa pintu sengaja
+
+00:12:36.820 --> 00:12:37.320
+diberikan terbuka.
+
+00:12:37.840 --> 00:12:38.680
+Admin, anggota,
+
+00:12:38.900 --> 00:12:39.860
+dan kontributor ruang kerja
+
+00:12:39.860 --> 00:12:40.880
+selalu melihat segalanya
+
+00:12:40.880 --> 00:12:41.980
+dan laporan yang diakses
+
+00:12:41.980 --> 00:12:43.040
+melalui akun layanan otomatis
+
+00:12:43.040 --> 00:12:43.820
+juga tidak difilter.
+
+00:12:44.720 --> 00:12:45.940
+Fitur seperti publikasikan ke web
+
+00:12:45.940 --> 00:12:47.080
+menghapus keamanan sepenuhnya
+
+00:12:52.520 --> 00:12:53.720
+Keaturan Anda sedikit dan tetap
+
+00:12:53.720 --> 00:12:54.960
+menerbitkan model terpisah
+
+00:12:54.960 --> 00:12:55.620
+untuk setiap audiens
+
+00:12:55.620 --> 00:12:56.720
+lebih sederhana dan seringkali
+
+00:12:56.720 --> 00:12:57.560
+lebih cepat selama Anda
+
+00:12:57.560 --> 00:12:58.380
+mau menerima lebih banyak
+
+00:12:58.380 --> 00:12:59.200
+laporan untuk dikelola.
+
+00:12:59.920 --> 00:13:01.180
+RLS membuktikan kegunaannya
+
+00:13:01.180 --> 00:13:02.340
+saat satu model harus melayani
+
+00:13:02.340 --> 00:13:03.360
+banyak pengguna yang berbeda.
+
+00:13:04.100 --> 00:13:04.940
+Di mana ini cocok dengan
+
+00:13:04.940 --> 00:13:06.280
+Microsoft 365 dan Fabric?
+
+00:13:06.680 --> 00:13:07.360
+Lihatlah secara luas
+
+00:13:07.360 --> 00:13:08.480
+dan ini tidak lagi terlihat
+
+00:13:08.480 --> 00:13:09.400
+seperti trik Power BI
+
+00:13:09.400 --> 00:13:10.380
+melainkan sebagai satu lapisan
+
+00:13:10.380 --> 00:13:11.240
+dalam sistem yang lebih besar.
+
+00:13:11.960 --> 00:13:12.900
+Keamanan tingkat baris
+
+00:13:12.900 --> 00:13:14.580
+bersanding dengan keamanan tingkat objek
+
+00:13:14.580 --> 00:13:16.060
+yang menyembunyikan kolom dan tabel
+
+00:13:16.060 --> 00:13:17.120
+serta izin ruang kerja
+
+00:13:17.120 --> 00:13:18.860
+yang menentukan siapa yang bisa masuk.
+
+00:13:18.860 --> 00:13:21.260
+Bersama-sama mereka membentuk
+
+00:13:21.260 --> 00:13:22.240
+bagaimana data Anda didung.
+
+00:13:22.800 --> 00:13:23.660
+Di Microsoft Fabric
+
+00:13:23.660 --> 00:13:25.160
+konsep yang sama langsung diterapkan.
+
+00:13:25.780 --> 00:13:26.640
+Ini berfungsi pada model
+
+00:13:26.640 --> 00:13:27.280
+semantik Fabric
+
+00:13:27.280 --> 00:13:28.360
+termasuk jenis direct lag
+
+00:13:28.360 --> 00:13:28.920
+yang lebih baru
+
+00:13:28.920 --> 00:13:29.980
+jadi apa yang Anda pelajari
+
+00:13:29.980 --> 00:13:30.840
+di sini tetap berlaku
+
+00:13:30.840 --> 00:13:32.140
+saat data Anda pindah ke Fabric.
+
+00:13:32.780 --> 00:13:33.740
+Dan karena aturan tersebut
+
+00:13:33.740 --> 00:13:34.560
+mengandalkan masuknya
+
+00:13:34.560 --> 00:13:35.780
+Microsoft Entra yang sama dengan
+
+00:13:35.780 --> 00:13:37.080
+yang menjalankan Teams SharePoint
+
+00:13:37.080 --> 00:13:38.280
+dan Microsoft digalankan Teams
+
+00:13:38.280 --> 00:13:39.280
+satu identitas mengikuti
+
+00:13:39.280 --> 00:13:40.520
+pengguna Anda di setiap platform.
+
+00:13:41.280 --> 00:13:42.340
+Jadi inilah versi singkatnya.
+
+00:13:42.680 --> 00:13:43.560
+Keamanan tingkat baris
+
+00:13:43.560 --> 00:13:44.520
+adalah laporan yang sama
+
+00:13:44.520 --> 00:13:45.540
+yang menampilkan bagian berbeda
+
+00:13:45.540 --> 00:13:46.240
+kepada setiap orang
+
+00:13:46.240 --> 00:13:46.980
+dan memfilter baris
+
+00:13:46.980 --> 00:13:48.240
+melalui peran yang Anda buat di desktop
+
+00:13:48.240 --> 00:13:49.140
+serta login di layanan.
+
+00:13:49.680 --> 00:13:50.520
+Ketegangan sebenarnya di sini
+
+00:13:50.520 --> 00:13:51.440
+bukanlah pada pengaturannya
+
+00:13:51.440 --> 00:13:52.400
+melainkan mengingat siapa saja
+
+00:13:52.400 --> 00:13:53.220
+yang tidak tercakap oleh aturan.
+
+00:13:53.440 --> 00:13:54.900
+Hal itu membawa saya pada satu pertanyaan.
+
+00:13:55.080 --> 00:13:55.960
+Laporan mana dunia Anda
+
+00:13:55.960 --> 00:13:57.340
+yang ingin Anda lindungi terlebih dahulu
+
+00:13:57.340 --> 00:13:58.280
+dan siapa yang saat ini
+
+00:13:58.280 --> 00:13:59.620
+melihatnya lebih dari yang seharusnya?
+
+00:14:00.320 --> 00:14:01.700
+Jika ini membuat topik tersebut
+
+00:14:01.700 --> 00:14:02.920
+terasa tidak terlalu mengintimidasi
+
+00:14:02.920 --> 00:14:04.320
+berlanggaranlah ke M365FM
+
+00:14:04.320 --> 00:14:05.200
+untuk menguasai perangkat
+
+00:14:05.200 --> 00:14:05.720
+dan pola pikir
+
+00:14:05.720 --> 00:14:06.660
+yang menuntung masa depan kerja.
