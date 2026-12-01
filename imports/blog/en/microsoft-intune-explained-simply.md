@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-23
 topics: [intune, device-compliance, conditional-access]
+video: eC7soZy8O_0
+video_title: "What is Microsoft Intune? A Complete Guide for Beginners"
+video_date: 2026-10-20
 keypoints:
   - "Intune is a cloud-based endpoint management service that enrolls, configures, secures and updates devices and protects apps. It runs entirely in the cloud."
   - "It supports Android, iOS and iPadOS, Linux, macOS, tvOS, visionOS and Windows, and you manage it in the Microsoft Intune admin center."
