@@ -65,9 +65,33 @@ def credits(token):
     except (TypeError, ValueError): return None
 
 
+def outline_flow(token, sid, wait_min=20):
+    """Outline-Flow (Mirko-Regel für lange Folgen): erst Outline (kostenlos), dann Skript (Credits einmal hier).
+    Agent Mode erlaubt mit den inkludierten Modellen nur bis 4.000 Wörter (422). Rückgabe (ok, info)."""
+    st, j = call("POST", f"/scripts/{sid}/outline/generate", token, {})
+    rid = j.get("run_id") or (j["data"].get("run_id") if isinstance(j.get("data"), dict) else None)
+    if st not in (200, 202) or not rid:
+        return False, f"outline {st} {str(j.get('error') or j.get('message') or '')[:160]}"
+    t0 = time.time(); state = ""
+    while time.time() - t0 < wait_min * 60:
+        time.sleep(20)
+        g, pj = call("GET", f"/scripts/{sid}/generate/poll?run_id={rid}", token)
+        dd = pj.get("data") if isinstance(pj.get("data"), dict) else pj
+        state = str(dd.get("status") or "")
+        if state in ("completed", "failed", "canceled"): break
+    if state != "completed":
+        return False, f"outline {state or 'zeitueberschreitung'}"
+    st, j = call("POST", f"/scripts/{sid}/script/generate", token, {})
+    dd = j.get("data") if isinstance(j.get("data"), dict) else j
+    if st in (200, 202) and dd.get("run_id"):
+        return True, str(dd.get("run_id"))
+    return False, f"script {st} {str(j.get('error') or j.get('message') or '')[:160]}"
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--diagnose", type=int, default=0, help="Generierung für ein vorhandenes Skript einmal starten und die Antwort zeigen (kostet Credits, wenn sie startet)")
+    ap.add_argument("--outline-flow", action="store_true", help="lange Skripte, deren Agent-Start mit 422 scheiterte, über Outline -> Skript erzeugen")
     ap.add_argument("--check", action="store_true", help="nur Zugang prüfen (Credits lesen, Skriptliste lesen), nichts anlegen")
     a = ap.parse_args()
     if a.diagnose:
@@ -112,6 +136,23 @@ def main():
     # wieder 6) – höchstens 2 Neustarts je Skript; fertige als "done" markieren. Abfragen mit Pause (Subscribr: ~20/min).
     # Jeder Zwischenstand wird sofort gespeichert und der Workflow sichert die Datei auch nach einem Fehler (always()), damit
     # ein späterer Lauf nichts doppelt anlegt oder doppelt bezahlt.
+    if a.outline_flow:
+        try:
+            for it in q["items"]:
+                if it.get("status") != "failed" or it.get("error") != "generate 422" or not it.get("script_id"): continue
+                c = credits(token)
+                if c is None or c < floor:
+                    print(f"Credits {c} unter {floor} – Lauf beendet"); break
+                ok, info = outline_flow(token, it["script_id"])
+                if ok:
+                    it.update(status="canvas_started", canvas_run_id=info); it.pop("error", None)
+                else:
+                    it["error"] = "outline-flow: " + info
+                print(f"{it['script_id']} {'Skript gestartet' if ok else 'FEHLER ' + info}: {it['title']}  (Credits davor {c})")
+                save(q); time.sleep(PAUSE)
+        finally:
+            save(q)
+        print("Credits nachher:", credits(token)); return
     made = 0
     try:
         for it in q["items"]:

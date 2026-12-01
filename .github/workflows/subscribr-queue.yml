@@ -10,6 +10,10 @@ on:
         description: "Nur anzeigen, nichts anlegen"
         type: boolean
         default: false
+      outline_flow:
+        description: "Lange Skripte mit Agent-Fehler 422 ueber Outline -> Skript erzeugen"
+        type: boolean
+        default: false
       diagnose:
         description: "Nur: Generierung fuer diese Skript-ID einmal starten und Antwort zeigen"
         type: string
@@ -20,17 +24,17 @@ concurrency: { group: subscribr-queue, cancel-in-progress: false }
 jobs:
   queue:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - name: Skripte anlegen
-        timeout-minutes: 30
+        timeout-minutes: 280
         env:
           SUBSCRIBR_API_TOKEN: ${{ secrets.SUBSCRIBR_API_TOKEN }}
           DIAG: ${{ inputs.diagnose }}
-        run: python tools/subscribr_queue.py ${{ inputs.dry_run && '--dry-run' || '' }} ${DIAG:+--diagnose "$DIAG"}
+        run: python tools/subscribr_queue.py ${{ inputs.dry_run && '--dry-run' || '' }} ${DIAG:+--diagnose "$DIAG"} ${{ inputs.outline_flow && '--outline-flow' || '' }}
       - name: Stand speichern
         # always(): auch nach einem Fehler oder Zeitlimit im Schritt davor sichern, sonst legt der naechste Lauf dieselben Skripte erneut an (Kosten)
         if: ${{ always() && !inputs.dry_run && !inputs.diagnose }}
