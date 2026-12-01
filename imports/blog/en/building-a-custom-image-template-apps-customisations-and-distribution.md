@@ -1,10 +1,10 @@
 ---
 title: "Building a custom image template: apps, customisations and distribution"
 summary: "A custom image template for Azure Virtual Desktop is built on seven portal tabs, then run with Start build. This walkthrough covers the decisions on each tab, how to order built-in and own scripts, where the image goes and what to check when a build fails."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-02
 render: v2
 topics: [avd-custom-image-templates, golden-image]
 keypoints:

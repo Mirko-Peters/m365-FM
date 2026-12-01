@@ -1,10 +1,10 @@
 ---
 title: "Connect Foundry agents to Azure AI Search with hybrid retrieval"
 summary: "How to connect a Microsoft Foundry agent to an Azure AI Search index: index prerequisites, the project connection, keyless roles, query types including hybrid, and the networking and single-index limits Microsoft documents."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-10
+date: 2026-12-02
 topics: [microsoft-foundry, azure-ai-search, ai-agent, hybrid-search]
 keypoints:
   - "The index needs searchable text fields, searchable vector fields, a retrievable content field to cite and a retrievable source URL field for links."

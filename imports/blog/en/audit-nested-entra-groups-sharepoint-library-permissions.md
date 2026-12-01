@@ -1,10 +1,10 @@
 ---
 title: "Audit nested Entra security groups behind SharePoint library permissions"
 summary: "How to check whether nested Microsoft Entra security groups and broken inheritance explain unexpected SharePoint access, what Microsoft documents about nesting limits, and where the documentation contradicts itself."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-10
+date: 2026-12-02
 topics: [sharepoint-permissions, microsoft-entra, sharepoint-document-libraries, microsoft-graph-powershell]
 keypoints:
   - "Microsoft's pages disagree: a Learn Q&A answer says nested security groups work for SharePoint permissions, while the Entra page says nested groups do not gain the parent's access."

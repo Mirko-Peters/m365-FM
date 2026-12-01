@@ -1,10 +1,10 @@
 ---
 title: "What Is Exchange Online? Mailboxes, Mail Flow and Limits Explained"
 summary: "Exchange Online explained simply: what it is, how mailboxes, shared mailboxes and mail flow work, why SPF, DKIM and DMARC matter, hybrid versus cloud only, and the official mailbox and sending limits from Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-01
+date: 2026-12-02
 render: v2
 topics: [exchange-online, outlook, shared-mailbox, spf, dkim, dmarc]
 video: mfe0z2Pk0Nw

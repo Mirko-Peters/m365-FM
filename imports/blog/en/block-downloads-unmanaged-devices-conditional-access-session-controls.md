@@ -1,10 +1,10 @@
 ---
 title: "Block file downloads on unmanaged devices with Conditional Access session controls"
 summary: "Three documented ways to stop downloads from SharePoint and OneDrive on unmanaged personal devices: limited web-only access, Defender for Cloud Apps session policies and the site-level block download policy, with the trade-offs Microsoft states."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-10
+date: 2026-12-02
 topics: [onedrive, sharepoint, conditional-access, microsoft-defender-for-cloud-apps]
 keypoints:
   - "The SharePoint admin center option Allow limited, web-only access gives browser-only access with no download, print or sync on unmanaged devices. It blocks Office desktop apps too."

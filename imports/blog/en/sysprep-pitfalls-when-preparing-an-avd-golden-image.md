@@ -1,10 +1,10 @@
 ---
 title: "Sysprep pitfalls when preparing an AVD golden image"
 summary: "Sysprep failures on an Azure Virtual Desktop golden image have documented causes: per-user apps, security software, BitLocker, pending updates and leftover state. This article maps each error to its cause and fix."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-02
 render: v2
 topics: [sysprep, golden-image]
 keypoints:

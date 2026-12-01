@@ -1,10 +1,10 @@
 ---
 title: "Sysprep explained: generalizing a Windows image for AVD"
 summary: "Sysprep with /generalize removes computer-specific information such as the SID from a Windows installation, so one captured image can create many session hosts. Covers options and the manual, Image Builder and Nerdio paths."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-02
 render: v2
 topics: [sysprep, golden-image]
 keypoints:

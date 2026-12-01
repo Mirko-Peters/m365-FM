@@ -1,10 +1,10 @@
 ---
 title: "Microsoft 365 Service Health Explained: Incidents, Advisories and Alerts"
 summary: "How to check Microsoft 365 service health: where to find it, who can see it, the difference between incidents and advisories, every status Microsoft uses, email alerts, issue history and when to use Message center instead."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-01
+date: 2026-12-02
 render: v2
 topics: [microsoft-365-admin-center, microsoft-365-message-center, microsoft-365, teams, exchange-online]
 video: 7ldV-pv6fIU

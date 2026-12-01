@@ -1,10 +1,10 @@
 ---
 title: "Microsoft Graph delta queries with PowerShell for user lifecycle sync"
 summary: "How to sync user changes with Microsoft Graph delta queries in PowerShell: the nextLink and deltaLink loop, token handling, removed users, the 7-day token limit and the limits that cause silent gaps."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-10
+date: 2026-12-02
 topics: [graph, powershell, microsoft-graph-powershell, microsoft-graph-permissions]
 keypoints:
   - "Delta query is a pull model. Call users/delta once for the full state, follow nextLink pages, save the deltaLink, and call it next time to get only changes."

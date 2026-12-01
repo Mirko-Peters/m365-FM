@@ -1,10 +1,10 @@
 ---
 title: "Teams Shared Channels With Several External Entra Tenants: Troubleshooting Guide"
 summary: "When a Teams shared channel works for one partner tenant but not another, check cross-tenant access settings on both sides, the channel policy, how the person was added, and host Conditional Access. A checklist based on Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-02
 topics: [shared-channels, cross-tenant-access-settings, b2b-collaboration, teams]
 keypoints:
   - "Shared channels with outside organizations use Entra B2B direct connect, which needs mutual trust. Both tenants must enable it in their own cross-tenant access settings."

@@ -1,10 +1,10 @@
 ---
 title: "eDiscovery Premium indexing and Teams conversation exports in Microsoft Purview"
 summary: "How indexing and Teams conversation threading work in the current Microsoft Purview eDiscovery experience, which options to set when adding results to a review set, and how to export conversations. Classic custodian steps no longer apply."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-10
+date: 2026-12-02
 topics: [ediscovery, purview, microsoft-purview-content-search, teams]
 keypoints:
   - "Microsoft retired classic eDiscovery on August 31, 2025. Learn describes advanced indexing in the new experience as automatic, so you no longer reindex data sources before searching."

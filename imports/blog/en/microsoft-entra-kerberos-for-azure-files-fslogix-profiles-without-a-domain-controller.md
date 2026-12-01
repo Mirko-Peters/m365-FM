@@ -1,10 +1,10 @@
 ---
 title: "Microsoft Entra Kerberos for Azure Files: FSLogix profiles without a domain controller"
 summary: "Microsoft Entra Kerberos lets Entra ID issue the Kerberos tickets session hosts use for Azure Files over SMB, so hosts need no line of sight to a domain controller. Covers the ticket flow, settings and limits for FSLogix."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-02
 render: v2
 topics: [entra-kerberos-azure-files, azure-files]
 keypoints:

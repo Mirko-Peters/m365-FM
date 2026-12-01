@@ -1,10 +1,10 @@
 ---
 title: "What Is Microsoft Forms? Features, Limits and How to Use It"
 summary: "What Microsoft Forms is, what you can build with it (surveys, quizzes, polls), how sharing and Excel responses work, and the official limits for forms, questions, responses and characters, per Microsoft Support."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-01
+date: 2026-12-02
 render: v2
 topics: [microsoft-forms, excel, power-automate, teams]
 video: 2IgsQFh7hJU

@@ -1,10 +1,10 @@
 ---
 title: "Intune app protection policies for the SharePoint app without device enrollment"
 summary: "How to protect SharePoint data on unenrolled phones with Intune app protection policies and Conditional Access, including the Company Portal and Authenticator broker requirements and what the policies cannot do."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-10
+date: 2026-12-02
 topics: [intune, sharepoint, conditional-access, microsoft-entra]
 keypoints:
   - "App protection policies protect data inside apps and work without MDM enrollment. The policy follows the user's Entra identity, not the device."

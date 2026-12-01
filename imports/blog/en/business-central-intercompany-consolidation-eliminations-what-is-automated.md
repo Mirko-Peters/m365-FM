@@ -1,10 +1,10 @@
 ---
 title: "Business Central intercompany consolidation eliminations: what you can automate"
 summary: "What Microsoft documents for consolidating multiple companies in Business Central, which parts are automated through intercompany posting and the consolidation API, and why eliminations stay a manual journal step."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-10
+date: 2026-12-02
 topics: [dynamics-365-business-central, dynamics-365, dynamics-365-financial-reporting]
 keypoints:
   - "Microsoft Learn calls eliminating repeated transactions across companies a manual process: enter general journal lines, preview with the G/L Consolidation Eliminations report, then post."

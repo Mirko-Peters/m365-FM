@@ -1,10 +1,10 @@
 ---
 title: "Enabling trusted launch for AVD session hosts"
 summary: "How you enable trusted launch depends on host pool management: with a session host configuration you change the security type in a session host update, otherwise you change or replace each VM. Covers prerequisites and checks."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-02
 render: v2
 topics: [trusted-launch, azure-virtual-desktop]
 keypoints:

@@ -1,10 +1,10 @@
 ---
 title: "Dataverse long-running work and webhook callbacks in Azure Logic Apps"
 summary: "How to combine Dataverse webhooks, the Dataverse asynchronous service and Logic Apps polling or webhook patterns for long-running work, with the documented 60-second webhook timeout, retry rules and Logic Apps limits."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-10
+date: 2026-12-02
 topics: [dataverse, azure-logic-apps, logic-apps-stateful-workflows]
 keypoints:
   - "A Dataverse webhook posts the execution context as JSON, waits 60 seconds, and reads only the HTTP status code. Any 2xx counts as success, so answer fast and do the long work afterwards."

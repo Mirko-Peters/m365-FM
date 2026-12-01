@@ -1,10 +1,10 @@
 ---
 title: "Managing Windows 365 alongside AVD with Nerdio"
 summary: "Nerdio Manager for Enterprise can manage Windows 365 Cloud PCs in the same console as Azure Virtual Desktop host pools. It builds on Intune and the Windows 365 service rather than replacing them, so the useful question is which tasks you want in one place."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-02
 render: v2
 topics: [windows-365, nerdio-manager-for-enterprise]
 keypoints:

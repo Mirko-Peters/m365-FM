@@ -1,10 +1,10 @@
 ---
 title: "Copilot Studio generative orchestration picks the wrong topic: debugging checklist"
 summary: "Why a Copilot Studio agent with generative orchestration calls the wrong topic or none, how trigger order and descriptions decide it, and how to use the activity map, Track between topics and snapshots to find the cause."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-10
+date: 2026-12-02
 topics: [copilot-studio, copilot-studio-topics, ai-agent]
 keypoints:
   - "With generative orchestration, the topic trigger is The agent chooses. Selection depends mainly on the descriptions of topics, tools, agents and knowledge sources, then on names and parameters."

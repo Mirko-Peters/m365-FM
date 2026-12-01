@@ -1,10 +1,10 @@
 ---
 title: "Custom image templates in Azure Virtual Desktop explained"
 summary: "A custom image template is a JSON definition of a session host image that Azure Virtual Desktop submits to Azure Image Builder, which builds, generalizes and stores it. Compared here with a hand-built golden image."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-02
 render: v2
 topics: [avd-custom-image-templates, golden-image]
 keypoints:

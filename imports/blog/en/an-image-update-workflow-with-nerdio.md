@@ -1,10 +1,10 @@
 ---
 title: "An image update workflow with Nerdio"
 summary: "In Nerdio Manager for Enterprise, an image update is three linked jobs: patch the desktop image VM, run Set as image to create a new version, then re-image the host pool. Covers the monthly cycle, staging and backup."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-02
 render: v2
 topics: [nerdio-desktop-image, golden-image]
 keypoints:

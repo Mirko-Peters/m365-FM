@@ -1,10 +1,10 @@
 ---
 title: "Custom RBAC roles in Nerdio Manager for Enterprise"
 summary: "Nerdio Manager for Enterprise has five built-in roles and lets you define custom roles from modules and access modes under System > RBAC > Definitions. Covers examples, Entra ID, cumulative RBAC and Azure RBAC."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-02
 render: v2
 topics: [nerdio-manager-for-enterprise]
 keypoints:

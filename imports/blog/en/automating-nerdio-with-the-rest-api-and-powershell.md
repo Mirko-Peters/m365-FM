@@ -1,10 +1,10 @@
 ---
 title: "Automating Nerdio with the REST API and PowerShell"
 summary: "Nerdio Manager for Enterprise can be automated through its REST API and the NerdioManagerPowerShell module, and from inside through scripted actions. This article compares the routes and lists documented pitfalls."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-11-18
+date: 2026-12-02
 render: v2
 topics: [nerdio-manager-for-enterprise, nerdio-scripted-actions]
 keypoints:

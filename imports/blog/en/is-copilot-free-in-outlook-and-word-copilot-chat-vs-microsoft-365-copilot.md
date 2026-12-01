@@ -1,10 +1,10 @@
 ---
 title: "Is Copilot Free in Outlook and Word? Copilot Chat vs Microsoft 365 Copilot"
 summary: "What you get without a Copilot license in Outlook, Word, Excel and Teams: Copilot Chat (Basic), Microsoft 365 Copilot (Basic) and the paid Premium experience compared, how data access works, and six things admins should check first."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-01
+date: 2026-12-02
 render: v2
 topics: [copilot-chat, copilot, copilot-governance, outlook, word, sensitivity-labels, enterprise-data-protection, work-iq]
 video: rXjldOuFVYc

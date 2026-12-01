@@ -1,10 +1,10 @@
 ---
 title: "Securing Microsoft Teams Town Halls and Webinars: Attendee Access and Registration Settings"
 summary: "Control who can attend Teams town halls and webinars: set attendee access in the Events policy, choose in-org or public events, manage registration, anonymous access, lobby, watermarks and presenter verification, per Microsoft Learn."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
-date: 2026-12-09
+date: 2026-12-02
 topics: [teams, teams-premium]
 keypoints:
   - "In the Teams admin center, open Meetings > Events policies. Who can attend webinars and Who can attend town halls control attendance for events up to 1,000 attendees and large-audience events."
