@@ -10,6 +10,10 @@ on:
         description: "Nur anzeigen, nichts anlegen"
         type: boolean
         default: false
+      diagnose:
+        description: "Nur: Generierung fuer diese Skript-ID einmal starten und Antwort zeigen"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency: { group: subscribr-queue, cancel-in-progress: false }
@@ -25,10 +29,11 @@ jobs:
         timeout-minutes: 30
         env:
           SUBSCRIBR_API_TOKEN: ${{ secrets.SUBSCRIBR_API_TOKEN }}
-        run: python tools/subscribr_queue.py ${{ inputs.dry_run && '--dry-run' || '' }}
+          DIAG: ${{ inputs.diagnose }}
+        run: python tools/subscribr_queue.py ${{ inputs.dry_run && '--dry-run' || '' }} ${DIAG:+--diagnose "$DIAG"}
       - name: Stand speichern
         # always(): auch nach einem Fehler oder Zeitlimit im Schritt davor sichern, sonst legt der naechste Lauf dieselben Skripte erneut an (Kosten)
-        if: ${{ always() && !inputs.dry_run }}
+        if: ${{ always() && !inputs.dry_run && !inputs.diagnose }}
         run: |
           git config user.name "m365-site-bot"; git config user.email "actions@users.noreply.github.com"
           git add data/subscribr_queue.json

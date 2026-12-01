@@ -67,8 +67,15 @@ def credits(token):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--diagnose", type=int, default=0, help="Generierung für ein vorhandenes Skript einmal starten und die Antwort zeigen (kostet Credits, wenn sie startet)")
     ap.add_argument("--check", action="store_true", help="nur Zugang prüfen (Credits lesen, Skriptliste lesen), nichts anlegen")
     a = ap.parse_args()
+    if a.diagnose:
+        token = os.environ.get("SUBSCRIBR_API_TOKEN", "").strip()
+        print("Credits vorher:", credits(token))
+        g, gj = call("POST", f"/scripts/{a.diagnose}/agent/generate", token, {"research": "auto", "visual_cues": "off"})
+        print("generate:", g, "run_id:", gj.get("run_id"), {k: v for k, v in gj.items() if k in ("message", "error", "errors", "code")}, (gj.get("_raw") or "")[:300].replace("\n", " "))
+        return 0
     if a.check:
         token = os.environ.get("SUBSCRIBR_API_TOKEN", "").strip()
         if not token:
@@ -142,7 +149,9 @@ def main():
             # "check" statt "failed", damit nichts doppelt gestartet wird; Mirko prüft das Skript in Subscribr.
             it.update(status="created" if ok else ("check" if g in (0, 200, 202) else "failed"), script_id=sid, run_id=gj.get("run_id"),
                       created=datetime.now(timezone.utc).strftime("%Y-%m-%d"))
-            if not ok: it["error"] = f"generate {g}"
+            if not ok:
+                it["error"] = f"generate {g}"
+                print("  Antwort generate:", {k: v for k, v in gj.items() if k in ("message", "error", "errors", "code")}, (gj.get("_raw") or "")[:200].replace("\n", " "))
             made += 1; print(f"angelegt {sid} ({g}): {it['title']}")
             save(q)   # Zwischenstand sichern
             c = credits(token)
