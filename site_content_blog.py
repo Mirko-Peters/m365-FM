@@ -5,7 +5,7 @@ Pakete mit status: review bleiben liegen. Geprueft wird: Titel, Kurzfassung, Lae
 Bilder nur von img.m365.fm (CLAUDE.md), keine Skripte. Fehler stehen im Bericht blog-content/report.json und im Build-Log; nichts wird geloescht.
 
 Kopf: title, summary, status (review|approved), publish (true|false), author (Profil-Handle, Standard mirko-p), date (JJJJ-MM-TT),
-topics (Entitaets-IDs), faq ([{q, a}]), keypoints (optional, 3-8 Zeilen je 10-200 Zeichen, Abschnitt Key points nach dem ersten Absatz). Text: Markdown mit ##-Ueberschriften, Absaetzen, Listen, **fett**, *kursiv*, `code`,
+topics (Entitaets-IDs), faq ([{q, a}]), video (optional YouTube-ID, Klick-Player nach dem ersten Absatz; dazu video_title, video_date), keypoints (optional, 3-8 Zeilen je 10-200 Zeichen, Abschnitt Key points nach dem ersten Absatz). Text: Markdown mit ##-Ueberschriften, Absaetzen, Listen, **fett**, *kursiv*, `code`,
 [Link](https://...) und Bildern ![Alt](https://img.m365.fm/...).
 Englische Pakete uebersetzt das Uebersetzer-Team (translate_blog.py, Schluessel content/<slug>) in die 14 Sprachen; translations() baut daraus
 die Sprachfassungen unter /<sprache>/community/u/<autor>/blog/<slug>/ wie bei den frueheren Beitraegen."""
@@ -16,6 +16,7 @@ from pathlib import Path
 import site_index_rule as IR   # Index-Regel "ab 2500 Zeichen eigener Text" (13.11.2026)
 import site_shownotes as SNS
 import site_milestones as MST
+import site_player as PL   # Video im Beitrag: derselbe Klick-Player wie auf den Folgenseiten (kein iframe im Paket)
 from site_i18n import T
 from site_learn import esc
 
@@ -25,6 +26,19 @@ LANGS = {"en", "de", "es", "fr", "it", "pt", "nl", "pl", "id", "ru", "uk", "ar",
 IMG = re.compile(r"!\[([^\]]*)\]\((https?://[^\s)]+)\)")
 HANDLE = re.compile(r"^[a-z0-9][a-z0-9-]{1,40}$")
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{1,100}$")
+YTID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+
+
+def video_box(m, title, lang):
+    """Kopf `video: <YouTube-ID>` (optional `video_title`, `video_date` JJJJ-MM-TT): Klick-Player (site_player) als HTML, sonst "".
+    data-up traegt das Upload-Datum fuer das VideoObject, das site_blog.py aus dem Player im Beitrag baut."""
+    vid = str((m or {}).get("video") or "").strip()
+    if not YTID.match(vid): return ""
+    vt = str(m.get("video_title") or title).strip()[:140]
+    box = PL.player("youtube", vid, vt, T(lang, "Watch the video", "Video ansehen"))
+    up = str(m.get("video_date") or "")[:10]
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", up): box = box.replace('data-mp="youtube"', f'data-mp="youtube" data-up="{up}"', 1)
+    return f'<figure class="bl-video">{box}</figure>'
 
 
 def _ts(d):
@@ -142,8 +156,13 @@ def check(rec, lang, slug, ents):
     faq = [{"q": str(x.get("q") or "")[:200], "a": str(x.get("a") or "")[:600]} for x in (m.get("faq") or []) if isinstance(x, dict) and x.get("q") and x.get("a")]
     kp = [str(x).strip() for x in (m.get("keypoints") or []) if str(x).strip()]   # Kernpunkte (3-8, je 10-200 Zeichen): Liste nach dem ersten Absatz, wird mit dem Text uebersetzt
     if kp and (not 3 <= len(kp) <= 8 or any(not 10 <= len(x) <= 200 for x in kp)): err.append("Kernpunkte: 3-8 Punkte mit je 10-200 Zeichen")
+    if m.get("video") and not YTID.match(str(m.get("video")).strip()): err.append("video: YouTube-ID mit 11 Zeichen erwartet")
     if err: return None, err
     html = render(body, rich=rich_of(m))
+    vb = video_box(m, title, lang)
+    if vb:   # Video direkt nach dem ersten Absatz (vor den Kernpunkten, die ebenfalls dort eingesetzt werden)
+        cut = html.find("</p>")
+        html = vb + "\n" + html if cut < 0 else html[:cut + 4] + "\n" + vb + html[cut + 4:]
     if kp:
         box = f"<h2>{esc(T(lang, 'Key points', 'Kernpunkte'))}</h2>\n<ul>" + "".join(f"<li>{SNS._inline(x)}</li>" for x in kp) + "</ul>"   # Ueberschrift in der Paketsprache (data/py_i18n.json); englische Pakete uebersetzt translate_blog samt h2
         cut = html.find("</p>")
