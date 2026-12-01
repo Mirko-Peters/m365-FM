@@ -1,0 +1,928 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.600
+Un'azienda esterna può gestire la configurazione di Azure senza mai conservare la password.
+
+00:00:04.040 --> 00:00:07.000
+Ecco cosa fa Azure Lighthouse, la soluzione di Microsoft a un grattacapo settimanale.
+
+00:00:07.880 --> 00:00:12.640
+Un'azienda che gestisce cloud per altre aziende in passato aveva bisogno di un accesso separato all'interno dell'account o di ogni cliente.
+
+00:00:12.900 --> 00:00:17.140
+Lighthouse sostituisce questo con una porta firmata che si apre solo in un modo e rimane sotto il controllo del cliente.
+
+00:00:17.680 --> 00:00:23.460
+Benvenuti al podcast M365FM in cui esploriamo le persone, le idee e le tecnologie che stanno plasmando il futuro del lavoro.
+
+00:00:23.800 --> 00:00:28.180
+Alla fine sarà in grado di spiegarlo la stretta di mano che c'è dietro e l'unico limite che i principianti non riescono a cogliere.
+
+00:00:28.180 --> 00:00:30.120
+Problema delle due case.
+
+00:00:30.740 --> 00:00:33.540
+Quando un'azienda si iscrive al cloud di Microsoft non ottiene una lobby condivisa.
+
+00:00:33.980 --> 00:00:36.740
+Ottiene il suo mondo privato e Microsoft chiama quel mondo un inquilino.
+
+00:00:37.340 --> 00:00:40.860
+Pensa a un inquilino come una casa con le sue serrature, le sue stanze, la sua lista di ospiti.
+
+00:00:41.140 --> 00:00:44.800
+Tutto ciò che l'azienda esegue in Azure o Microsoft 365 si trova all'interno di quelle mura
+
+00:00:44.800 --> 00:00:47.840
+e il punto centrale del progetto è che nessun'altra azienda possa intrufolarsi.
+
+00:00:48.900 --> 00:00:53.760
+Questa separazione è positiva per la sicurezza ma è deprimente per chiunque lavori nel cloud per conto di altre persone.
+
+00:00:54.680 --> 00:00:55.500
+Immagina la vecchia realtà.
+
+00:00:55.500 --> 00:00:59.720
+Supponiamo che tu gestisca un'azienda IT e ti occupi della configurazione di Azure per 40 piccole aziende.
+
+00:01:00.200 --> 00:01:02.820
+Per accedere alle loro risorse non potevi semplicemente usare il tuo account.
+
+00:01:03.360 --> 00:01:07.160
+Dovevi effettuare l'accesso con un account che in realtà si trovava all'interno del tena di ciascun cliente.
+
+00:01:07.840 --> 00:01:12.140
+Ciò significava che un amministratore in ognuna di quelle 40 aziende doveva creare un account per te
+
+00:01:12.140 --> 00:01:15.720
+assegnare le autorizzazioni corrette e ricordarsi di rimuoverlo in seguito.
+
+00:01:17.360 --> 00:01:21.360
+Moltiplica questo per ogni persona del tuo team che necessita di accesso e poi per ogni cliente
+
+00:01:21.360 --> 00:01:23.900
+e ti ritrovi con un foglio di calcolo che nessuno riesce a mantenere onesto.
+
+00:01:23.900 --> 00:01:27.600
+La vera tensione qui è che più Microsoft rendeva sicure quelle mura, più diventava difficile
+
+00:01:27.600 --> 00:01:31.460
+svolgere un lavoro legittimo attraverso DS e non era un fastidio da poco.
+
+00:01:31.960 --> 00:01:35.220
+Per un fornitore di servizi gestiti, ovvero la società esterna che un'azienda assume per
+
+00:01:35.220 --> 00:01:37.820
+gestire il proprio cloud, era ciò che rendeva difficoltosa la crescita.
+
+00:01:38.240 --> 00:01:41.800
+Non potevi acquisire un nuovo cliente in un pomeriggio perché prima dovevi rintracciare
+
+00:01:41.800 --> 00:01:44.320
+l'amministratore e aspettare che gli account venissero creati manualmente.
+
+00:01:45.360 --> 00:01:47.500
+Le grandi aziende si scontravano con lo stesso ostacolo da mille.
+
+00:01:47.500 --> 00:01:51.080
+Quando un'azienda ne acquista un'altra, spesso si ritrova con due o tre tenant separati
+
+00:01:51.080 --> 00:01:51.660
+anziché uno.
+
+00:01:52.880 --> 00:01:55.960
+Improvvisamente il suo team IT si ritrova a ripetere la stessa imbarazzante danza all'interno
+
+00:01:55.960 --> 00:01:56.800
+della sua organizzazione.
+
+00:01:57.080 --> 00:01:59.620
+Mentre definiamo le cose, continueranno a venire fuori altre due parole.
+
+00:01:59.920 --> 00:02:01.020
+Quindi mettiamoli in parole povere.
+
+00:02:01.540 --> 00:02:05.460
+Un abbonamento è il contenitore di fatturazione e gestione, che un'azienda utilizza per organizzare
+
+00:02:05.460 --> 00:02:06.860
+e pagare le proprie risorse di Azure.
+
+00:02:07.540 --> 00:02:10.740
+Un gruppo di risorse è semplicemente una cartella all'interno di tale contenitore che mantiene
+
+00:02:10.740 --> 00:02:11.840
+insieme le risorse correlate.
+
+00:02:11.840 --> 00:02:15.640
+Conserva queste due parole, perché diventano gli handle che il cliente utilizza in seguito
+
+00:02:15.640 --> 00:02:17.260
+per decidere esattamente cosa condividere.
+
+00:02:18.020 --> 00:02:19.440
+Quindi il problema è avere due facce.
+
+00:02:19.640 --> 00:02:23.020
+Una faccia era l'accesso troppo difficile da ottenere e l'altra era l'accesso che nessuno
+
+00:02:23.020 --> 00:02:24.200
+poteva rimuovere in modo pulito.
+
+00:02:24.600 --> 00:02:28.000
+Ogni accesso temporaneo creato per un cliente si è trasformato in un altro elemento da monitorare
+
+00:02:28.000 --> 00:02:31.240
+e in un altro elemento è rimasto inutilizzato nel sistema di qualcun altro, nel sistema di
+
+00:02:31.240 --> 00:02:32.980
+qualcun altro molto tempo dopo la conclusione del progetto.
+
+00:02:33.140 --> 00:02:34.880
+Questo è il problema per cui è stato creato Azure Lighthouse.
+
+00:02:35.780 --> 00:02:36.940
+Ecco cos'è in realtà Azure Lighthouse.
+
+00:02:37.600 --> 00:02:41.400
+Azure Lighthouse consente a un'organizzazione di gestire le risorse Azure di un'altra organizzazione
+
+00:02:41.400 --> 00:02:44.980
+dal proprio ambiente senza la necessità di un account all'interno dei directory dell'altra
+
+00:02:44.980 --> 00:02:45.620
+organizzazione.
+
+00:02:46.120 --> 00:02:47.020
+Questa è la versione semplice.
+
+00:02:47.500 --> 00:02:50.860
+La descrizione di Microsoft parla di gestione di più tenant contemporaneamente con maggiore
+
+00:02:50.860 --> 00:02:52.180
+automazione e governance più solida.
+
+00:02:52.600 --> 00:02:54.080
+Ma puoi mettere da parte questa frase per ora.
+
+00:02:54.620 --> 00:02:55.940
+Ciò di cui effettivamente bisogna rimanere.
+
+00:02:56.520 --> 00:02:57.480
+Tieni a mente le due case.
+
+00:02:58.080 --> 00:03:00.180
+Lighthouse non le unisce e non abbatte un muro.
+
+00:03:00.520 --> 00:03:03.400
+Costruisce una porta e quella porta è ciò che le persone intendono quando parlano di
+
+00:03:03.400 --> 00:03:04.460
+gestione delle risorse delegate.
+
+00:03:05.000 --> 00:03:08.660
+Una risorsa delegata è semplicemente una risorsa del cliente che il cliente ha accettato di cedere
+
+00:03:08.660 --> 00:03:10.020
+a qualcun altro per la gestione.
+
+00:03:10.020 --> 00:03:13.580
+La parte intelligente è quella che Microsoft chiama proiezione logica.
+
+00:03:14.020 --> 00:03:17.220
+Gli abbonamenti e i gruppi di risorse del cliente iniziano a comparire all'interno della
+
+00:03:17.220 --> 00:03:20.940
+visualizzazione del provider quasi come se appartenessero al provider anche se le risorse
+
+00:03:20.940 --> 00:03:22.600
+non lasciano mai la casa del cliente.
+
+00:03:23.700 --> 00:03:25.260
+Niente viene copiato e niente viene spostato.
+
+00:03:25.840 --> 00:03:27.980
+Stai guardando attraverso una porta non fissando un duplicato.
+
+00:03:28.400 --> 00:03:31.260
+Supponiamo che un provider si occupi delle macchine virtuali di un cliente.
+
+00:03:31.320 --> 00:03:34.820
+Con Lighthouse quelle macchine compaiono nel portale del provider proprio accanto alle proprie
+
+00:03:34.820 --> 00:03:38.820
+e il team del provider può applicarvi patch, eseguire il backup e verificarne lo stato senza
+
+00:03:38.820 --> 00:03:39.580
+mai uscire di casa.
+
+00:03:40.540 --> 00:03:44.140
+Nel frattempo il cliente continua a possedere ciascuna di quelle macchine, continua a pagare
+
+00:03:44.140 --> 00:03:46.480
+la bolletta e continua a decidere chi può accedere.
+
+00:03:47.380 --> 00:03:50.160
+La direzione è più importante di qualsiasi altra cosa in questo episodio quindi tienila
+
+00:03:50.160 --> 00:03:50.300
+a me.
+
+00:03:50.300 --> 00:03:54.860
+L'accesso viaggia sempre in una sola direzione dall'organizzazione di gestione a quella gestita.
+
+00:03:55.900 --> 00:03:59.140
+Il cliente non torna mai nell'ambiente del provider e non può passare silenziosamente
+
+00:03:59.140 --> 00:04:00.540
+quell'accesso a qualcun altro.
+
+00:04:01.700 --> 00:04:03.340
+Altri due fatti rendono tutto più semplice.
+
+00:04:03.840 --> 00:04:06.720
+Non ci sono costi aggiuntivi per l'utilizzo di Azure Lighthouse per gestire le risorse
+
+00:04:06.720 --> 00:04:08.920
+di Azure e qualsiasi cliente o partner di Azure può utilizzarla.
+
+00:04:09.520 --> 00:04:13.280
+Inoltre non è vincolato a una singola regione, il che significa che un provider in una parte
+
+00:04:13.280 --> 00:04:15.740
+del mondo può gestire risorse sparse in molte altre.
+
+00:04:16.460 --> 00:04:20.060
+Ciò che differenzia questa procedura dal semplice passaggio della password a qualcuno che la porta
+
+00:04:20.060 --> 00:04:20.500
+è scritta.
+
+00:04:21.300 --> 00:04:24.900
+Ha un nome, un ambito e un ruolo associati e tutti e tre questi elementi risiedono nel
+
+00:04:24.900 --> 00:04:26.140
+tuo account anziché nel suo.
+
+00:04:26.880 --> 00:04:30.700
+Non ti fidi il comportamento, ti fidi di un documento che puoi leggere e revocare in seguito.
+
+00:04:31.360 --> 00:04:35.700
+Quindi il concetto si riduce a una porta firmata tra due mondi separati, creata per la gestione
+
+00:04:35.700 --> 00:04:37.060
+e rivolta in un'unica direzione.
+
+00:04:37.520 --> 00:04:40.880
+C'è un limite onesto che fa inciampare quasi tutti, ci arriveremo, ma prima devi vedere
+
+00:04:40.880 --> 00:04:44.220
+come effettivamente è costruita la porta, alla stretta di mano, come viene costruita la
+
+00:04:44.220 --> 00:04:44.520
+porta.
+
+00:04:45.180 --> 00:04:48.420
+La porta non è magica e questa è una buona notizia perché è composta esattamente da due piccoli
+
+00:04:48.420 --> 00:04:49.620
+elementi a cui puoi dare un nome.
+
+00:04:50.060 --> 00:04:52.160
+Il primo elemento è chiamato definizione di registrazione.
+
+00:04:52.500 --> 00:04:55.500
+È un record che risiede all'interno dell'account del cliente e risponde a due domande.
+
+00:04:56.420 --> 00:05:00.960
+A quale organizzazione è affidata la gestione di queste risorse e cosa esattamente è autorizzata
+
+00:05:00.960 --> 00:05:01.320
+a fare?
+
+00:05:02.760 --> 00:05:05.440
+Secondo elemento ha un nome simile all'assegnazione di registrazione.
+
+00:05:05.960 --> 00:05:09.300
+Se la definizione è il contratto, l'assegnazione è l'indirizzo a cui si applica.
+
+00:05:09.820 --> 00:05:12.980
+Collega tale contratto a un luogo specifico che può essere un intero abbonamento o un singolo
+
+00:05:12.980 --> 00:05:14.320
+gruppo di risorse al suo interno.
+
+00:05:14.320 --> 00:05:19.360
+All'interno della definizione si trova ciò che conta davvero, ovvero un'autorizzazione.
+
+00:05:19.760 --> 00:05:24.160
+Un'autorizzazione è una persona o più spesso un team o un account di servizio utilizzato
+
+00:05:24.160 --> 00:05:27.360
+per l'automazione abbinato a un ruolo incorporato che imposta il limite.
+
+00:05:28.000 --> 00:05:30.740
+Un lettore può guardare ma non toccare, mentre un collaboratore può modificare le cose.
+
+00:05:31.200 --> 00:05:34.400
+Il ruolo è il guinzaglio e il cliente decide per quanto tempo rimane.
+
+00:05:34.400 --> 00:05:38.040
+In pratica, un fornitore raramente fornisce un singolo nome.
+
+00:05:38.680 --> 00:05:40.060
+Crea una piccola struttura di team.
+
+00:05:40.520 --> 00:05:43.300
+Un gruppo di supporto ottiene l'accesso in sua lettura, un gruppo di migrazione ottiene
+
+00:05:43.300 --> 00:05:46.940
+l'autorizzazione per apportare modifiche e un account di automazione ottiene esattamente
+
+00:05:46.940 --> 00:05:47.700
+ciò di cui mi sono scritto.
+
+00:05:48.360 --> 00:05:51.740
+Ognuno conta come una propria autorizzazione e che significa che il cliente può leggere
+
+00:05:51.740 --> 00:05:55.360
+l'elenco e vedere riga per riga chi sta entrando e quanto gli è consentito trasportare.
+
+00:05:55.940 --> 00:05:58.640
+La parte che sorprende le persone è ciò che accade in ogni singola richiesta.
+
+00:05:59.240 --> 00:06:02.360
+Microsoft non si affida al fatto che il cliente si ricordi di controllare nulla.
+
+00:06:02.360 --> 00:06:05.960
+Ogni volta che un utente del provider tenta di agire come gestore delle risorse, il livello
+
+00:06:05.960 --> 00:06:09.660
+che approva o rifiuta ogni richiesta in Azure si arresta e verifica che entrambi gli elementi
+
+00:06:09.660 --> 00:06:11.360
+siano presenti nell'account del cliente.
+
+00:06:12.180 --> 00:06:15.460
+Della definizione e l'assegnazione non sono entrambe presenti, la richiesta semplicemente
+
+00:06:15.460 --> 00:06:15.920
+non riesce.
+
+00:06:16.240 --> 00:06:19.160
+Ciò significa che l'accesso non avviene tramite un'unica stretta di mano che si spera venga
+
+00:06:19.160 --> 00:06:19.480
+eseguita.
+
+00:06:19.720 --> 00:06:22.940
+Viene verificato più e più volte per ogni azione finché esiste la porta.
+
+00:06:23.620 --> 00:06:26.220
+Esiste anche una traccia cartacea che si trova sul lato del cliente.
+
+00:06:26.740 --> 00:06:30.240
+Ogni azione intrapresa dal provider viene scritta nel registro delle attività del cliente
+
+00:06:30.240 --> 00:06:33.240
+in modo che il cliente possa aprirlo e vedere cosa è cambiato e chi l'ha modificato.
+
+00:06:33.680 --> 00:06:35.220
+Il cliente non è mai un passeggero in tutto questo.
+
+00:06:35.900 --> 00:06:39.160
+Il suo amministratore, la persona che detiene il livello massimo di autorizzazione per tale
+
+00:06:39.160 --> 00:06:42.820
+sottoscrizione e per tale sottoscrizione che crea la definizione e l'assegnazione e l'assegnazione.
+
+00:06:43.140 --> 00:06:44.920
+Se quella persona non agisce la porta non esiste.
+
+00:06:45.440 --> 00:06:47.860
+Un piccolo dettaglio evita le persone a molta confusione in seguito.
+
+00:06:48.320 --> 00:06:51.640
+Quando viene eseguito l'onboarding Microsoft attiva un componente di un meccanismo dietro le
+
+00:06:51.640 --> 00:06:53.800
+quinte denominato Managed Services Resource Provider.
+
+00:06:53.800 --> 00:06:57.480
+Possono essere necessari fino a 15 minuti prima che la modifica venga visualizzata nel portico.
+
+00:06:57.860 --> 00:07:00.940
+Se la distribuisce all'inizio non vedi nulla probabilmente sei solo in anticipo piuttosto
+
+00:07:00.940 --> 00:07:01.520
+che in errore.
+
+00:07:02.160 --> 00:07:03.640
+Un'altra scelta merita la tua attenzione.
+
+00:07:04.180 --> 00:07:07.980
+Quando un cliente delega non è costretto a consegnare l'intero account puoi indicare
+
+00:07:07.980 --> 00:07:11.240
+un singolo gruppo di risorse come potresti consegnare a qualcuno la chiave di una stanza
+
+00:07:11.240 --> 00:07:12.420
+anziché della porta principale.
+
+00:07:12.660 --> 00:07:14.100
+Quindi la stretta di mano ha una forma chiara.
+
+00:07:15.000 --> 00:07:18.560
+Il fornitore propone i termini, la definizione del registro, l'assegnazione e l'indirizzo a un punto
+
+00:07:18.560 --> 00:07:23.860
+e azzur controlla la documentazione a ogni mossa, chi lo utilizza e chi lo approva.
+
+00:07:24.500 --> 00:07:27.800
+Tre tipi di organizzazioni si affidano a questo e probabilmente ne è incontrata una senza
+
+00:07:27.800 --> 00:07:28.280
+saperlo.
+
+00:07:28.860 --> 00:07:32.520
+La prima è il Managed Service Provider, la società esterna che gestisce il cloud per
+
+00:07:32.520 --> 00:07:33.240
+molte altre aziende.
+
+00:07:33.740 --> 00:07:36.820
+Per loro Lighthouse trasforma 40 accessi separati in un'unica schermata.
+
+00:07:37.420 --> 00:07:40.340
+Seconda è la grande azienda che si è ritrovata con più di un mondo di account.
+
+00:07:41.060 --> 00:07:44.700
+Dopo una fusione e un'acquisizione, un'azienda spesso mantiene intenzionalmente di locatari
+
+00:07:44.700 --> 00:07:48.080
+separati, forse per via di norme legali o perché le due attività operano realmente in modo
+
+00:07:48.080 --> 00:07:48.740
+indipendente.
+
+00:07:49.640 --> 00:07:52.080
+Con Lighthouse uno di questi mondi può fungere da gestore per gli altri.
+
+00:07:52.760 --> 00:07:55.760
+Le stesse policy, gli stessi backup e lo stesso processo di sicurezza possono quindi essere
+
+00:07:55.760 --> 00:07:57.840
+applicati ovunque senza forzare una dolorosa fusione.
+
+00:07:58.640 --> 00:08:01.880
+Il terzo è il produttore di software che fornisce un servizio a più clienti contemporaneamente.
+
+00:08:02.260 --> 00:08:05.700
+Se hai mai utilizzato un prodotto cloud che si collega al tuo account Azure è molto
+
+00:08:05.700 --> 00:08:08.020
+probabile che Lighthouse faccia parte del modo in cui ti raggiunge.
+
+00:08:08.600 --> 00:08:11.420
+Immagina un fornitore con tre clienti per capire perché la flessibilità è importante.
+
+00:08:12.120 --> 00:08:15.880
+Uno desidera la gestione completa di una singola applicazione, un altro desidera solo il monitoraggio.
+
+00:08:15.880 --> 00:08:19.440
+E un terzo ha un'azienda regolamentata che non consentirà nulla oltre all'accesso e lettura
+
+00:08:19.440 --> 00:08:20.200
+a un gruppo di risorse.
+
+00:08:21.520 --> 00:08:25.120
+Con Lighthouse tutte e tre le relazioni convivono fianco a fianco nel portale del fornitore,
+
+00:08:25.320 --> 00:08:27.700
+ciascuna bloccata nel proprio ambito e nel proprio ruolo.
+
+00:08:28.320 --> 00:08:31.500
+Vale la pena esaminare più da vicino il modo in cui inizia una relazione perché ci sono
+
+00:08:31.500 --> 00:08:33.720
+due porte per l'iscrizione e si adattano a situazioni diverse.
+
+00:08:34.000 --> 00:08:37.180
+La prima porta è un modello che viene distribuito all'interno dell'account del cliente.
+
+00:08:37.640 --> 00:08:39.740
+Il fornitore prepara il file, quindi il cliente lo esegue.
+
+00:08:40.260 --> 00:08:43.400
+Questa soluzione funziona meglio per una relazione diretta e nota in cui le due aziende hanno
+
+00:08:43.400 --> 00:08:45.520
+già un contratto e devono solo collegare gli impianti idraulici.
+
+00:08:45.800 --> 00:08:48.860
+La seconda porta è un'offerta di servizi gestiti elencata nel marketplace Microsoft.
+
+00:08:49.360 --> 00:08:52.780
+Il cliente la seleziona, sceglie quali abbonamenti consegnare, la connessione viene creata come
+
+00:08:52.780 --> 00:08:53.700
+parte dell'acquisto.
+
+00:08:54.380 --> 00:08:57.460
+Questa soluzione è adatta a un fornitore che vende lo stesso servizio a un lungo elenco
+
+00:08:57.460 --> 00:09:00.240
+di clienti e desidera un modo ripetibile per integrarli.
+
+00:09:00.460 --> 00:09:01.940
+In entrambi i casi una regola non cambia mai.
+
+00:09:02.340 --> 00:09:05.360
+L'amministratore del cliente deve approvare la distribuzione e tale persona deve disporre
+
+00:09:05.360 --> 00:09:07.960
+dell'autorizzazione di livello superiore o superiore sull'abbonamento in questione.
+
+00:09:07.960 --> 00:09:11.560
+Non avviene nulla alle spalle del cliente perché è il cliente a tenerla a penna.
+
+00:09:12.500 --> 00:09:15.100
+C'è un'altra distinzione che vale la pena conoscere ed è relativa all'equità.
+
+00:09:15.920 --> 00:09:19.080
+Un'offerta pubblica fornisce ogni cliente che le acquista esattamente le stesse autorizzazioni,
+
+00:09:19.200 --> 00:09:20.020
+il che è semplice ma diretto.
+
+00:09:20.420 --> 00:09:22.900
+Un'offerta privata è creata per le esigenze esatte di un cliente.
+
+00:09:23.340 --> 00:09:26.980
+Se un fornitore desidera trattare due clienti in modo diverso, ha bisogno di offerte private
+
+00:09:26.980 --> 00:09:30.740
+o modelli personalizzati perché un piano pubblico non può essere personalizzato a posteriori.
+
+00:09:30.740 --> 00:09:33.320
+Una volta che tutto è connesso, entrambe le parti ottengono una base operativa.
+
+00:09:34.080 --> 00:09:37.120
+Il cliente esamina e gestisce i propri fornitori su una pagina del proprio portale
+
+00:09:37.120 --> 00:09:39.960
+e il fornitore vede ogni cliente su una propria pagina corrispondente.
+
+00:09:40.760 --> 00:09:43.200
+Tutti possono vedere la relazione che è esattamente come dovrebbe essere.
+
+00:09:44.040 --> 00:09:44.960
+La questione è della sicurezza.
+
+00:09:45.340 --> 00:09:46.360
+Chi detiene in mente le chiavi?
+
+00:09:46.960 --> 00:09:49.000
+Diamo un nome diretto alla paura perché è la paura giusta ad avere.
+
+00:09:49.620 --> 00:09:52.480
+Tutto questo accordo sembra un po' come dare uno sconosciuto alla possibilità di girare per casa.
+
+00:09:52.840 --> 00:09:54.480
+Il cliente mantiene il controllo per un semplice motivo.
+
+00:09:55.080 --> 00:09:57.960
+Sceglie l'ambito che stabilisce se si tratta di una stanza o dell'intero edificio.
+
+00:09:58.200 --> 00:10:01.940
+Sceglie il ruolo che stabilisce se il fornitore può visualizzare o modificare le cose.
+
+00:10:02.300 --> 00:10:03.900
+Tale controllo non si ferma alla configurazione.
+
+00:10:03.900 --> 00:10:07.200
+Può aprire il registro delle attività e verificare ogni azione mai intrapresa
+
+00:10:07.200 --> 00:10:11.180
+e può rimuovere completamente l'accesso in qualsiasi momento senza chiedere il permesso a nessuno.
+
+00:10:12.040 --> 00:10:15.520
+Le linee guido di Microsoft per i fornitori iniziano con il principio del privilegio minimo
+
+00:10:15.520 --> 00:10:18.800
+che è un modo semplice per dire dare alle persone solo ciò di cui il lavoro ha effettivamente bisogno.
+
+00:10:19.380 --> 00:10:22.640
+In pratica ciò significa assegnare autorizzazioni a team e account di servizio
+
+00:10:22.640 --> 00:10:25.500
+anziché a singoli individui in modo che l'accesso possa essere aggiunto o rimosso
+
+00:10:25.500 --> 00:10:27.340
+senza ricostruire l'intero accordo da zero.
+
+00:10:28.240 --> 00:10:31.060
+L'autenticazione ha più fattori fortemente consigliata da entrambe le parti
+
+00:10:31.060 --> 00:10:33.260
+e qui c'è un problema che i principianti dovrebbero capire bene.
+
+00:10:33.900 --> 00:10:37.280
+Le regole di accesso di un cliente, quelle che controllano dove e come le persone possono accedere,
+
+00:10:37.680 --> 00:10:38.700
+non si applicano ai teleprovider.
+
+00:10:39.400 --> 00:10:41.660
+Si applicano solo le regole dell'organizzazione di gestione.
+
+00:10:41.980 --> 00:10:44.960
+Questa è una vera lacuna ed è il motivo per cui Microsoft chiede entrambe le parti
+
+00:10:44.960 --> 00:10:46.800
+di attivare una protezione di accesso più efficace.
+
+00:10:47.500 --> 00:10:49.400
+Esiste un'opzione più intelligente per distribuire il potente.
+
+00:10:49.820 --> 00:10:53.580
+Invece di concedere un ruolo in modo permanente, un provider può pubblicizzarlo come idoneo,
+
+00:10:53.580 --> 00:10:56.680
+il che significa che la persona deve attivarlo deliberatamente per un periodo limitato
+
+00:10:56.680 --> 00:10:57.760
+prima che si disattivi di nuovo.
+
+00:10:58.560 --> 00:11:02.160
+Ciò si basa su una funzionalità Microsoft denominata gestione delle identità privilegiate
+
+00:11:02.160 --> 00:11:04.320
+a requisiti di licenza, quindi non è gratuita in tutti i piani.
+
+00:11:05.020 --> 00:11:08.600
+Laddove è disponibile, riduce il numero di persone che circolano con potere permanente.
+
+00:11:08.960 --> 00:11:12.440
+Ora, per quanto riguarda i limiti che proteggono il cliente, il ruolo di proprietario completo
+
+00:11:12.440 --> 00:11:15.940
+non è sopportato in una delega, quindi un fornitore non riceve mai le chiavi di tutto,
+
+00:11:16.760 --> 00:11:20.120
+nemmeno i ruoli che consentono l'accesso ai dati all'interno di un servizio sono supportati,
+
+00:11:20.120 --> 00:11:23.700
+i ruoli personalizzati sono esclusi, quindi sono consentiti solo quelli predefiniti da Microsoft.
+
+00:11:24.660 --> 00:11:26.160
+Vale la pena conoscere un'altra valvola di sicurezza.
+
+00:11:26.160 --> 00:11:29.820
+Se il fornitore include un ruolo di pulizia specifico quando imposta il contratto,
+
+00:11:29.900 --> 00:11:33.260
+può rimuovere il proprio accesso in un secondo momento, il che è utile quando un contratto termina.
+
+00:11:34.200 --> 00:11:36.300
+Senza tale ruolo, solo il cliente può rimuoverlo.
+
+00:11:36.620 --> 00:11:38.260
+La rimozione è semplice quanto la configurazione.
+
+00:11:38.560 --> 00:11:40.700
+Una delega può essere aggiornata quando un ruolo cambia
+
+00:11:40.700 --> 00:11:44.260
+o eliminata quando termina la relazione e una delle due opzioni spetta al cliente.
+
+00:11:44.760 --> 00:11:49.380
+Ciò è importante perché la parte complicata dell'accesso è raramente ottenerlo e quasi sempre eliminarlo.
+
+00:11:49.840 --> 00:11:52.300
+Anche l'auditing non è un ripensamento perché il registro delle attività
+
+00:11:52.300 --> 00:11:54.460
+registra le azioni del fornitore nel termine del cliente.
+
+00:11:54.460 --> 00:11:57.360
+Un cliente può rispondere alla domanda che tiene sveglia le persone di notte.
+
+00:11:57.760 --> 00:12:00.640
+Può vedere chi ha toccato qualcosa, quando l'ha toccato e cosa ha modificato.
+
+00:12:01.680 --> 00:12:02.880
+Quindi le chiave restano dove non sta.
+
+00:12:03.180 --> 00:12:05.660
+Il cliente, il proprietario della casa, scrive la lista degli invitati,
+
+00:12:05.760 --> 00:12:07.800
+sorveglia la porta e può cambiare le serrature quando vuole.
+
+00:12:08.720 --> 00:12:09.700
+Cosa non fa Azure Lighthouse?
+
+00:12:10.260 --> 00:12:12.140
+Dopo tutte queste rassicurazioni e l'onestà è importante.
+
+00:12:12.300 --> 00:12:13.520
+Ecco cosa non può fare questo strumento.
+
+00:12:13.720 --> 00:12:16.520
+La confusione più grande da chiarire è che Lighthouse è uno strumento di gestione
+
+00:12:16.520 --> 00:12:17.680
+piuttosto che uno strumento di dati.
+
+00:12:18.380 --> 00:12:21.440
+Gestisce le richieste che viaggiano tramite Azure Resource Manager,
+
+00:12:21.440 --> 00:12:25.880
+il servizio che crea e modifica le risorse e non accede ai dati contenuti in tali risorse.
+
+00:12:27.080 --> 00:12:30.040
+In parole povere, non è un percorso per leggere un segreto da un archivio di chiavi
+
+00:12:30.040 --> 00:12:31.780
+o aprire un file in un account di archiviazione.
+
+00:12:32.360 --> 00:12:35.260
+Tali richieste percorrono una strada diversa e Lighthouse non la percorre.
+
+00:12:35.720 --> 00:12:38.320
+La seconda cosa che vale la pena di dire è che nulla viene spostato o copiato.
+
+00:12:39.200 --> 00:12:41.280
+Abbiamo detto prima e vale la pena ripeterlo perché l'espressione
+
+00:12:41.280 --> 00:12:44.840
+gestione delegata delle risorse fa sì che alcune persone immagini un trasferimento di proprietà.
+
+00:12:45.420 --> 00:12:46.980
+Non c'è alcun trasferimento, solo un collegamento.
+
+00:12:46.980 --> 00:12:51.120
+Il terzo punto è il trucco onesto e vale la pena conoscerlo
+
+00:12:51.120 --> 00:12:53.380
+prima di dare per scontato che una rete di sicurezza sia un muro.
+
+00:12:53.840 --> 00:12:55.700
+Se un cliente imposta un blocco sulle proprie risorse
+
+00:12:55.700 --> 00:12:57.920
+per impedire che vengano modificate e eliminate delle cose,
+
+00:12:58.040 --> 00:13:00.180
+tale blocco non impedisce agli utenti di un provider di agire.
+
+00:13:00.520 --> 00:13:01.760
+Si tratta di una vera e propria lacuna
+
+00:13:01.760 --> 00:13:04.880
+e sorprende le persone che presumono che ogni barriera di sicurezza si applichi a tutti.
+
+00:13:05.460 --> 00:13:07.140
+Esiste anche una regola regionale che vale la pena rispettare.
+
+00:13:07.400 --> 00:13:09.160
+Lighthouse attraversa liberamente le regioni,
+
+00:13:09.160 --> 00:13:11.480
+ma non può collegare un cloud nazionale a un cloud pubblico
+
+00:13:11.480 --> 00:13:12.820
+o due cloud nazionali separati.
+
+00:13:13.340 --> 00:13:15.080
+Un cloud nazionale è una versione assistente di Azure
+
+00:13:15.080 --> 00:13:16.580
+gestita da un paese in base alle proprie regole,
+
+00:13:16.680 --> 00:13:18.760
+e questo è un confine che la porta semplicemente non può interpassare.
+
+00:13:19.300 --> 00:13:21.860
+Un ulteriore limite riguarda la visibilità ed è facile inciamparci.
+
+00:13:22.660 --> 00:13:24.060
+Per le persone dal lato del cliente,
+
+00:13:24.120 --> 00:13:25.680
+il consuete elenco di accesso nel portale
+
+00:13:25.680 --> 00:13:27.320
+e gli strumenti standard della riga di comando
+
+00:13:27.320 --> 00:13:29.320
+non mostrano i ruoli assegnati tramite Lighthouse.
+
+00:13:30.160 --> 00:13:32.940
+Tali assegnazioni si trovano invece nella sezione Lighthouse del portale.
+
+00:13:33.700 --> 00:13:35.100
+Non si tratta di una falla di sicurezza,
+
+00:13:35.100 --> 00:13:37.140
+ma significa che dovresti cercare nel posto giusto
+
+00:13:37.140 --> 00:13:38.720
+prima di concludere che nessun ha accesso.
+
+00:13:39.540 --> 00:13:40.540
+C'è una trappola di dominazione.
+
+00:13:41.060 --> 00:13:43.140
+Azure Lighthouse e Microsoft 365 Lighthouse
+
+00:13:43.140 --> 00:13:44.760
+sembrano lo stesso prodotto, ma non lo sono.
+
+00:13:45.780 --> 00:13:47.420
+Azure Lighthouse è ciò di cui abbiamo parlato
+
+00:13:47.420 --> 00:13:48.720
+e gestisce le risorse di Azure.
+
+00:13:49.420 --> 00:13:51.780
+Microsoft 365 Lighthouse è uno strumento separato
+
+00:13:51.780 --> 00:13:54.180
+che aiuta i provider a integrare, monitorare e gestire i clienti
+
+00:13:54.180 --> 00:13:56.260
+di Microsoft 365, condividono un nome,
+
+00:13:56.440 --> 00:13:57.580
+ma risolvono problemi diversi.
+
+00:13:58.740 --> 00:13:59.680
+Il riepilogo ha una domanda.
+
+00:14:00.300 --> 00:14:01.120
+Quindi uniamo i fili.
+
+00:14:01.920 --> 00:14:04.120
+Due organizzazioni gestiscono due mondi cloud separati
+
+00:14:04.120 --> 00:14:06.100
+e Lighthouse crea una porta firmata tra di loro.
+
+00:14:06.560 --> 00:14:08.220
+La connessione viene creata da una definizione
+
+00:14:08.220 --> 00:14:10.460
+e un'assegnazione mirata a un ambito scelto del cliente
+
+00:14:10.460 --> 00:14:11.940
+e verificato ogni singola azione.
+
+00:14:12.860 --> 00:14:13.740
+Cliente conserva le chiavi.
+
+00:14:13.740 --> 00:14:16.380
+Può controllare tutto tramite registro attività
+
+00:14:16.380 --> 00:14:18.560
+e può ottenere quell'accesso quando lo desidera
+
+00:14:18.560 --> 00:14:20.440
+e non costa nulla in più da utilizzare.
+
+00:14:20.800 --> 00:14:23.060
+Il valore reale qui è il controllo che viaggia con l'accesso.
+
+00:14:23.600 --> 00:14:24.520
+Ora rifletti su questa domanda.
+
+00:14:24.940 --> 00:14:26.620
+Immagina un provider esterno a cui viene data
+
+00:14:26.620 --> 00:14:28.280
+esattamente la giusta quantità di accesso
+
+00:14:28.280 --> 00:14:29.640
+che viene monitorato per tutto il tempo
+
+00:14:29.640 --> 00:14:30.820
+e rimosso quando il contratto scala.
+
+00:14:31.020 --> 00:14:32.140
+In quale altro punto del tuo lavoro
+
+00:14:32.140 --> 00:14:34.040
+l'accesso viene concesso una volta e mai più ritirato?
+
+00:14:34.040 --> 00:14:36.700
+Se questo ha fatto clic su Azure Lighthouse
+
+00:14:36.700 --> 00:14:38.300
+abbonati a M365FM
+
+00:14:38.300 --> 00:14:40.140
+perché la prossima volta analizzeremo un altro pezzo
+
+00:14:40.140 --> 00:14:41.580
+del cloud Microsoft allo stesso modo.
