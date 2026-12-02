@@ -159,7 +159,7 @@ def main():
     today = _utc_today()
     tomorrow = (today + datetime.timedelta(days=1)).isoformat()   # Tag des naechsten Seitenbaus (01:07 UTC)
     cutoff = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else ""
-    limit = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2] else 15
+    limit = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2] else 35   # Mirko 02.12.2026: 20 Videoartikel + 15 aus der Warteschlange pro Tag
     if len(sys.argv) > 3 and sys.argv[3]:
         tomorrow = sys.argv[3]  # Datum der Artikel von Hand setzen (z. B. heute fuer einen Start-Lauf)
     if not os.path.isdir(QUEUE):
