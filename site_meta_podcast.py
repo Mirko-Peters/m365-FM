@@ -269,6 +269,12 @@ def episode_desc(lang, text, *, prefer_answer=False, has_video=False, has_transc
             if L < 25: continue   # Wortreste ('.', 'Von') sind keine Aussage
             key = (L >= lo, (bool(_MARK.search(ss[j])), j == n - 1) if prefer_answer else (i == 0, False), L)
             if best is None or key > best[0]: best = (key, s)
+    if prefer_answer and best is not None and best[0][2] < lo:   # zu kurz (z. B. nur ein Schlusssatz 'Und was Sie dagegen tun koennen.'): ein zu langer markierter Satz ('Diese Folge zeigt ...') bis zum letzten ganzen Teilsatz zaehlt mit (ohne Kandidat greift unten der Sonderfall fuer den letzten Satz wie bisher)
+        for j in range(n):
+            if wlen(ss[j]) <= hi or not _MARK.search(ss[j]): continue
+            cs = _clause_cut(ss[j], lang, hi=hi)
+            key = (wlen(cs) >= lo, (True, j == n - 1), wlen(cs))
+            if not cs.endswith("…") and (best is None or key > best[0]): best = (key, cs)
     if prefer_answer and (best is None or not best[0][1][1]) and wlen(ss[-1]) > hi:   # die Antwort ist zu lang: bis zum letzten ganzen Teilsatz, nicht nur der Aufhaenger
         cs = _clause_cut(ss[-1], lang, hi=hi)
         if not cs.endswith("…") or best is None: best = ((True, True, wlen(cs)), cs)
