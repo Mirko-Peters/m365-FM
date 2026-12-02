@@ -1,0 +1,868 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:06.020
+Selamat datang di podcast M365FM, tempat kami menjelajahi orang, ide, dan teknologi yang membentuk masa depan pekerjaan.
+
+00:00:06.840 --> 00:00:08.700
+Mengapa router rumah Anda sudah melakukan subneting?
+
+00:00:09.020 --> 00:00:18.220
+Router wifi rumah Anda telah melakukan subneting selama ini dan tidak ada yang memberitahu Anda bahwa setiap rangka di jaringan Anda berada dalam satu blok berisi dua rangka di jaringan Anda berada dalam satu blok berisi dua rangka di jaringan Anda berada dalam satu blok berisi dua rancang menama alamat dan blok itulah yang dimaksud orang saat mereka menyebut subnet.
+
+00:00:18.340 --> 00:00:24.640
+Anda mungkin berpikir subneting tidak ada hubungannya dengan pekerjaan Anda, tetapi saat Anda membuat jaringan virtual Azure, Anda harus mengetik sendiri salah satu tentang ini.
+
+00:00:24.640 --> 00:00:27.280
+Ketegangan yang sebenarnya disini adalah idenya sederhana
+
+00:00:27.280 --> 00:00:29.480
+Namun notasinya adalah satu hal yang membuat orang takut
+
+00:00:29.480 --> 00:00:34.100
+Pada akhirnya, Anda akan membaca sesuatu seperti 10.0, T1, T1 kesalahan, 0.0 persis apartinya
+
+00:00:34.100 --> 00:00:36.180
+Serta mengetahui satu kesalahan yang merusak jaringan hibrid
+
+00:00:36.180 --> 00:00:39.420
+Jadi sebelum kita mendekati Azure, lihat kotak yang ada di lorong Anda
+
+00:00:39.420 --> 00:00:42.700
+Router rumah Anda memberikan alamat yang semuanya dimulai dengan angka yang sama
+
+00:00:42.700 --> 00:00:46.620
+Seperti 192.192.191 dan memberikan akhiran sendiri pada setiap rangka
+
+00:00:46.620 --> 00:00:50.560
+Laptop Anda mengambil satu, ponsel Anda mengambil satu, printer mengambil satu, dan televisi mengambil satu
+
+00:00:50.560 --> 00:00:53.680
+Cara bersamaan alamat-alamat tersebut membentuk satu blok berisi dua subnet
+
+00:00:53.680 --> 00:00:57.480
+Dan blok itu adalah sebuah subnetting adalah praktek mengambil blok alamat yang besar
+
+00:00:57.480 --> 00:01:00.120
+Dan membaginya menjadi blok yang lebih kecil untuk satu kelompok perangkat
+
+00:01:00.120 --> 00:01:01.400
+Dan itulah keseluruhan idenya
+
+00:01:01.400 --> 00:01:04.800
+Sebuah perusahaan mungkin memberikan satu blok untuk laptop, satu lagi untuk ponsel
+
+00:01:04.800 --> 00:01:07.100
+Ketiga untuk penyimpanan, dan keempat untuk kamera
+
+00:01:07.100 --> 00:01:08.920
+Sementara tamu di wifi mendapatkan perangkat sendiri
+
+00:01:08.920 --> 00:01:12.740
+Masing adalah subnet dan setiap bagian adalah potongan dari sesuatu yang lebih besar
+
+00:01:12.740 --> 00:01:16.360
+Yang penting untuk semua pembahasan selanjutnya adalah bahwa sebuah blok memiliki ukuran
+
+00:01:16.360 --> 00:01:18.000
+Dan ukuran itulah yang membuat orang mikir
+
+00:01:18.000 --> 00:01:20.740
+Anda tidak bisa begitu saja memilih alamat awal dan akhir yang Anda sukai
+
+00:01:20.740 --> 00:01:22.640
+Karena sebuah blok harus berbaris pada batas tertentu
+
+00:01:22.640 --> 00:01:25.780
+Dan notasi yang menjelaskan batas-batas tersebut akan kita dekode selanjutnya
+
+00:01:25.780 --> 00:01:28.640
+Begitu Anda melihatnya, itu tidak lagi tampak seperti kopi
+
+00:01:28.640 --> 00:01:30.620
+Terbuat dari apakah alamat IP itu?
+
+00:01:31.180 --> 00:01:34.000
+Alamat IPv4 terdiri dari 4 angka yang dipisahkan oleh titik
+
+00:01:34.000 --> 00:01:35.900
+Dan masing-masing angka tersebut disebut oktet
+
+00:01:35.900 --> 00:01:37.500
+Satu oktet berisi 8 bit
+
+00:01:37.500 --> 00:01:41.060
+Dan 8 bit dapat mengekspresikan nilai apapun dari 0 hingga 255
+
+00:01:41.060 --> 00:01:43.820
+Itulah sebabnya Anda tidak pernah melihat angka yang lebih besar di dalam sebuah alam
+
+00:01:43.820 --> 00:01:47.180
+Alasan mengapa 255 adalah batas maksimalnya adalah
+
+00:01:47.180 --> 00:01:54.520
+Karena 8 digit binar yang disetel ke 1 berjumlah 178 ditambah 4 ditambah 32 ditambah 16 ditambah 8 ditambah 8 ditambah 8 ditambah 4 ditambah 2 ditambah 1
+
+00:01:54.520 --> 00:01:59.200
+Bayangkan 8 saklar lampu berjajar di mana setiap saklar bernilai 2 kali lipat dari yang sebelumnya
+
+00:01:59.200 --> 00:02:02.380
+Dan menyalakan ke 8 saklar tersebut memberi Anda nilai terbesar yang dapat ditampung oktet
+
+00:02:02.380 --> 00:02:09.660
+4 oktet yang masing-masing terdiri dari 8 bit berjumlah 32 bit dan 32 bit kemungkinan menghasilkan sekitar 4,3 miliar alamat
+
+00:02:09.660 --> 00:02:13.580
+Itu adalah seluruh internet dan jumlahnya lebih kecil dari perkiraan kebanyakan orang
+
+00:02:13.580 --> 00:02:15.440
+Detail ini membuat subnetting jadi mudah dibat
+
+00:02:15.440 --> 00:02:20.840
+Satu alamat melakukan 2 tugas sekaligus karena sebagian darinya mename jaringan dan sebagian lagi mename perangkat di dalam jaringan itu
+
+00:02:20.840 --> 00:02:26.100
+Ambil contoh 192, 192, 1930, 30, 30, 30, 30, 32 yang digunakan Microsoft dalam dokumentasi pemelamik
+
+00:02:26.100 --> 00:02:32.840
+3 oktet pertama, 192, 193 menjelaskan jaringan dan oktet terakhir, 132 menjelaskan perangkatnya
+
+00:02:32.840 --> 00:02:38.100
+Angka kedua yang disebut subnet mask memberi tahu Anda di mana bagian jaringan berhenti dan bagian host dimulai
+
+00:02:38.100 --> 00:02:41.000
+Tanpa mask itu, alamat hanyalah 4 angka
+
+00:02:41.000 --> 00:02:44.820
+Dan Anda tidak akan tahu digit mana yang merupakan nama jalan dan mana nomor rumahnya
+
+00:02:44.820 --> 00:02:48.700
+Pembagian ini penting karena router tidak menghafal di mana setiap mesin berada
+
+00:02:48.700 --> 00:02:55.100
+Router hanya perlu tahu perangkat termasuk dalam jaringan mana dan ia menyimpan tabel rute untuk mengarahkan lalu lintas ke jaringan tersebut
+
+00:02:55.100 --> 00:02:58.400
+Setelah paket mencapai jaringan tepat, pengiriman tahap akhir menjadi mudah
+
+00:02:58.400 --> 00:03:01.200
+Itulah sebabnya bagian jaringan dari sebuah alamat sangat diperhatikan
+
+00:03:01.200 --> 00:03:03.340
+Hal itu juga menjelaskan mengapa mask bukanlah sesuai
+
+00:03:03.340 --> 00:03:07.560
+Mask adalah lembar instruksi yang menyatakan seberapa banyak alamat yang tetap dan seberapa banyak yang bebas
+
+00:03:07.560 --> 00:03:11.640
+Ubah masknya dan Anda mengubah berapa banyak perangkat yang bisa berbagi satu jaringan
+
+00:03:11.640 --> 00:03:16.180
+Ubah cukup drastis dan dua mesin yang bersebelahan bisa jadi menganggap mereka berada di jaringan yang berbeda
+
+00:03:16.180 --> 00:03:18.440
+Yang merupakan salah satu kegagalan yang akan kita bahas nanti
+
+00:03:18.440 --> 00:03:20.600
+Angka selas hanyalah sebuah ukuran
+
+00:03:20.600 --> 00:03:23.420
+Subnet mask terlihat seperti alamat
+
+00:03:23.420 --> 00:03:25.100
+Empat angka dengan titik diantaranya
+
+00:03:25.100 --> 00:03:28.820
+Dan yang paling umum adalah 295, 255, 0
+
+00:03:28.820 --> 00:03:31.900
+Untuk membacanya Anda membandingkannya dengan alamat di atas
+
+00:03:31.900 --> 00:03:36.060
+Dimanapun mas menunjukkan angka 255 bagian alamat yang cocok dikunci sebagai jaring
+
+00:03:36.060 --> 00:03:39.020
+Dimanapun mas menunjukkan angka 0 bagian yang cocok bebas digunakan untuk
+
+00:03:39.020 --> 00:03:42.440
+Sekarang 255 dalam binar adalah 8 angka 1
+
+00:03:42.440 --> 00:03:44.420
+Jadi 24 angka 1 diikuti
+
+00:03:44.420 --> 00:03:47.680
+24 angka 1 diikuti 8 angka 0
+
+00:03:47.680 --> 00:03:51.040
+Hitung angka 1 tersebut dan Anda mendapatkan jalan pintas yang digunakan semua orang
+
+00:03:51.040 --> 00:03:52.720
+Itu garis miring stres
+
+00:03:52.720 --> 00:03:55.440
+Itulah sebabnya 255, 255, 0
+
+00:03:55.440 --> 00:03:58.260
+Dan per 2, 4 adalah hal yang sama dalam 2 cara berbit
+
+00:03:58.260 --> 00:03:59.840
+Angka selas hanyalah ukuran
+
+00:03:59.840 --> 00:04:01.660
+Dan tidak ada yang lebih misteris dari itu
+
+00:04:01.660 --> 00:04:04.980
+Sebuah problem 4 bit untuk jaringan dan membebaskan 8 bit terakhir
+
+00:04:04.980 --> 00:04:07.260
+Jadi blok tersebut menampung 26 alamat
+
+00:04:07.260 --> 00:04:10.440
+Bia per 3 mengunci 23 bit dan membebaskan 9
+
+00:04:10.440 --> 00:04:11.920
+Yang memberi Anda 512 hal
+
+00:04:11.920 --> 00:04:14.640
+Sebuah peran bas mengunci 16 bit dan membebaskan 16
+
+00:04:14.640 --> 00:04:17.000
+Yang memberi Anda 65, 6, 6, 6, 6 alamat
+
+00:04:17.000 --> 00:04:22.300
+Di skala kecil, 29 memberi Anda 8 alamat dan 32 adalah 1 mesin
+
+00:04:22.300 --> 00:04:23.940
+Sementara 0 mencakup seluruh internet
+
+00:04:23.940 --> 00:04:26.640
+Satu hal tentang blok yang membuat hampir semua orang terjadi
+
+00:04:26.640 --> 00:04:29.260
+Alamat pertama adalah alamat jaringan
+
+00:04:29.260 --> 00:04:30.800
+Dan alamat terakhir adalah alamat siaran
+
+00:04:30.800 --> 00:04:32.660
+Dan keduanya tidak dapat diberikan ke perangkat
+
+00:04:32.660 --> 00:04:35.560
+Itu berarti 24 menampung 256 alamat
+
+00:04:35.560 --> 00:04:37.460
+Dan hanya 254 yang dapat digunakan
+
+00:04:37.460 --> 00:04:40.180
+Karena 2 alamat di setiap blok sudah terpakai sebelum Anda mulai
+
+00:04:40.180 --> 00:04:41.300
+Itulah titik pertama
+
+00:04:41.300 --> 00:04:42.800
+Di mana hitungan pemula menjadi salah
+
+00:04:42.800 --> 00:04:44.160
+Dan itu bukan yang terakhir
+
+00:04:44.160 --> 00:04:46.900
+Ada satu pengecualian yang jujur karena aturan seperti ini selalu memiliki
+
+00:04:46.900 --> 00:04:48.640
+Tautan titik ke titik modern
+
+00:04:48.640 --> 00:04:50.500
+Antara 2 router menggunakan 31
+
+00:04:50.500 --> 00:04:52.960
+Yang hanya 2 alamat dan reservasi lama dikesampingkan
+
+00:04:52.960 --> 00:04:54.480
+Agar keduanya bisa digunakan
+
+00:04:54.480 --> 00:04:56.740
+Untuk semua yang disentuh pemula
+
+00:04:56.740 --> 00:04:58.800
+Alamat pertama dan terakhir tetap dicadangkan
+
+00:04:58.800 --> 00:05:00.640
+Sebuah blok harus dimulai dari tempatnya
+
+00:05:00.640 --> 00:05:02.580
+Karena ukuran dan titik awalnya saling terkait
+
+00:05:02.580 --> 00:05:05.840
+Blok 256 hanya bisa dimulai pada kelipatan 256
+
+00:05:05.840 --> 00:05:08.520
+Blok 64 hanya bisa dimulai pada kelipatan 64
+
+00:05:08.520 --> 00:05:09.600
+Dan seterusnya
+
+00:05:09.600 --> 00:05:14.900
+Anda tidak bisa memiliki blok yang berjalan dari 192 di 152 persis 1 di 5
+
+00:05:14.900 --> 00:05:16.180
+Hingga 192 persis 1
+
+00:05:16.180 --> 00:05:17.760
+Karena batasannya tidak sejajar
+
+00:05:17.760 --> 00:05:20.660
+Ini adalah aturan yang membuat subnetting terasa sewenang-wenang
+
+00:05:20.660 --> 00:05:21.640
+Sampai polanya muncul
+
+00:05:21.640 --> 00:05:23.200
+Dan polanya penggandaan
+
+00:05:23.200 --> 00:05:24.940
+Ingat angkat duras 54 itu
+
+00:05:24.940 --> 00:05:26.280
+Karena akan segera menjadi lebih kecil
+
+00:05:26.280 --> 00:05:28.420
+Saat Anda membangun jaringan itu di cloud
+
+00:05:28.420 --> 00:05:30.060
+Platform mengambil beberapa alamat lagi
+
+00:05:30.060 --> 00:05:32.100
+Dan alasannya layak untuk dipahami
+
+00:05:32.100 --> 00:05:34.640
+Mengapa kita membagi jaringan sama sekali
+
+00:05:34.640 --> 00:05:37.160
+Sekarang kita sampai pada pertanyaan dibalik semua ini
+
+00:05:37.160 --> 00:05:38.600
+Yaitu mengapa ada orang yang repot-repot
+
+00:05:38.600 --> 00:05:40.380
+Jika satu blok alamat yang datar berfungsi
+
+00:05:40.380 --> 00:05:42.680
+Pasti ada alasan untuk membaginya menjadi potongan-potongan lebih kecil
+
+00:05:42.680 --> 00:05:43.720
+Mulai dengan kebisingan
+
+00:05:43.720 --> 00:05:45.440
+Ketika perangkat berbagi satu jaringan
+
+00:05:45.440 --> 00:05:46.260
+Mereka saling mendengar
+
+00:05:46.260 --> 00:05:48.300
+Jadi mesin yang terus menerus cerewet bersaing
+
+00:05:48.300 --> 00:05:51.020
+Untuk mendapatkan perhatian dengan setiap perangkat lain di blok itu
+
+00:05:51.020 --> 00:05:52.600
+Itu bisa berupa server cadangan
+
+00:05:52.600 --> 00:05:53.820
+Atau printer yang bermasalah
+
+00:05:53.820 --> 00:05:55.780
+Atau telepon yang menyinkronkan foto sepanjang sore
+
+00:05:55.780 --> 00:05:58.960
+Bagi jaringan dan obrolan itu tetap berada di dalam kelompoknya sendiri
+
+00:05:58.960 --> 00:06:00.060
+Lalu ada pemisahan
+
+00:06:00.060 --> 00:06:02.920
+Jika wifi tamu dan server file berada dalam satu blok
+
+00:06:02.920 --> 00:06:05.580
+Perangkat tamu dapat mencoba menjangkau server file secara langsung
+
+00:06:05.580 --> 00:06:08.980
+Letakkan mereka di blok terpisah dan menjangkau lintas blok menjadi tindakan
+
+00:06:08.980 --> 00:06:10.420
+Yang disengaja alih-alih kecelakaan
+
+00:06:10.420 --> 00:06:13.920
+Yang merupakan properti yang Anda inginkan di sekitar telepon, kamera, dan mesin yang menangani uang
+
+00:06:13.920 --> 00:06:16.440
+Dan ada masalah sederhana untuk menjaga agar segalanya tetap dapat
+
+00:06:16.440 --> 00:06:19.000
+Membagikan blok terpisah dan mencatatnya lebih mudah
+
+00:06:19.000 --> 00:06:21.060
+Daripada melacak satu tumpukan alamat yang sangat besar
+
+00:06:21.060 --> 00:06:22.680
+Dan ketika kantor baru dibuka
+
+00:06:22.680 --> 00:06:24.400
+Anda memberinya blok alih-alih merancang ulang semuanya
+
+00:06:24.400 --> 00:06:26.140
+Ada satu bagian lagi yang Anda perlukan
+
+00:06:26.140 --> 00:06:27.180
+Dan itu disebut gateway default
+
+00:06:27.180 --> 00:06:30.520
+Saat perangkat Anda ingin berbicara dengan sesuatu di luar bloknya sendiri
+
+00:06:30.520 --> 00:06:31.900
+Ia tidak berteriak ke dalam ruang hamat
+
+00:06:31.900 --> 00:06:34.820
+Perangkat menyerahkan lalu lintas ke router dan router meneruskannya
+
+00:06:34.820 --> 00:06:38.800
+Perangkat Anda menentukan apakah tujuannya lokal atau jarak jauh
+
+00:06:38.800 --> 00:06:40.540
+Dengan membandingkan alamat dan masknya sendiri
+
+00:06:40.540 --> 00:06:43.860
+Dengan tujuan yaitu mask yang sama dengan yang telah kita bicarakan selama ini
+
+00:06:43.860 --> 00:06:45.240
+Mask dan sekadar pembukuan
+
+00:06:45.240 --> 00:06:47.300
+Mask memutuskan ribuan kali dalam semenit
+
+00:06:47.300 --> 00:06:50.440
+Apakah suatu perangkat berbicara langsung dengan tetangganya atau melalui gateway
+
+00:06:50.440 --> 00:06:54.240
+Keputusan itulah alasan mengapa mask yang salah bisa membuat mesin menjangkau ujung dunia
+
+00:06:54.240 --> 00:06:56.180
+Tetapi gagal menjangkau printer di ruangan sebelah
+
+00:06:56.180 --> 00:06:59.060
+Sekarang setelah alasan bagiannya jelas
+
+00:06:59.060 --> 00:07:01.840
+Aritmatika dibaliknya ternyata lebih sederhana daripada kelihatannya
+
+00:07:01.840 --> 00:07:07.500
+Ini adalah bagian di mana kebanyakan penjelasan membuat orang bingung
+
+00:07:07.500 --> 00:07:10.640
+Jadi versi yang paling sederhana adalah yang paling sederhana adalah yang paling layak dilakukan
+
+00:07:10.640 --> 00:07:13.760
+Subnetting berarti meminjam bit dari bagian host suatu alamat
+
+00:07:13.760 --> 00:07:15.280
+Dan memberikannya ke bagian jaringan
+
+00:07:15.280 --> 00:07:18.400
+Dan setiap bit yang Anda pinjam menggandakan jumlah jaringan sekaligus
+
+00:07:18.400 --> 00:07:20.780
+Membagi dua jumlah perangkat yang bisa ditampung setiap jaringan
+
+00:07:20.780 --> 00:07:23.620
+Ambil contoh dari Microsoft sendiri karena contohnya rapi
+
+00:07:23.620 --> 00:07:28.760
+Mulailah dengan satu blok berisi 256 alamat dan terapkan mask 252
+
+00:07:28.760 --> 00:07:33.340
+Oktet terakhir itu adalah 100-100 ribu dalam binar jadi Anda meminjam dua bit
+
+00:07:33.340 --> 00:07:37.560
+Dua bit yang dipinjam memberi Anda empat jaringan dan enam bit yang tersisa memberi setiap jaringan
+
+00:07:37.560 --> 00:07:41.720
+Jaringan 62 alamat yang bisa digunakan karena alamat pertama dan terakhir di setiap jaringan dicadangkan
+
+00:07:41.720 --> 00:07:47.440
+Anda mengubah satu blok berisi 256 menjadi empat blok berisi 64 dan setiap blok dari keempatnya memberi Anda 62 perangkat
+
+00:07:47.440 --> 00:07:51.560
+Tidak ada yang ditambahkan dan tidak ada yang hilang karena Anda hanya menggambar pagar baru di dalam satu bidang
+
+00:07:51.560 --> 00:07:52.600
+Sekarang terapkan itu
+
+00:07:52.600 --> 00:07:55.340
+Bayangkan sebuah kantor kecil dengan 50 orang hari ini
+
+00:07:55.340 --> 00:07:57.440
+Dan rencana untuk membuka lokasi kedua tahun depan
+
+00:07:57.440 --> 00:08:00.680
+Anda bisa memilih blok yang muat untuk 50 perangkat dan melanjutkan harian
+
+00:08:00.680 --> 00:08:03.560
+Kelebihan kapasitas nantinya berarti harus memberi nomor ulang pada mesin
+
+00:08:03.560 --> 00:08:08.560
+Dan memberi nomor ulang pada mesin adalah hal yang merepotkan jadi pilihlah blok dengan ruang cadangan dan ditiris penuhnya
+
+00:08:08.560 --> 00:08:12.560
+Ada dua hal yang perlu diingat karena keduanya mencakup sebagian besar situasi nyata
+
+00:08:12.560 --> 00:08:18.560
+Jumlah yang dapat digunakan dalam satu blok adalah ukuran blok dikurangi dua dan ukuran blok itu sendiri selalu berlipat ganda
+
+00:08:18.560 --> 00:08:22.560
+Jadi 8, 16, 32, 64, 128, 29, dan seterusnya
+
+00:08:22.560 --> 00:08:25.560
+Jika Anda bisa mengandalkan angka dan menguranginya dengan dua Anda bisa menentukan ukuran jaring
+
+00:08:25.560 --> 00:08:27.560
+Seluruh triknya bisa dirangkum dalam satu kalimat
+
+00:08:27.560 --> 00:08:32.560
+Angka slash yang lebih besar berarti jaringan yang lebih kecil dan angka slash yang lebih kecil berarti jaringan yang lebih besar
+
+00:08:32.560 --> 00:08:35.560
+Angka 25 adalah separuh dari 24, angka 26 adalah separuh dari 25
+
+00:08:35.560 --> 00:08:38.560
+Dan setiap langkah turun dalam daftar itu melipat gandakan jumlah perangkat yang bisa Anda muat
+
+00:08:38.560 --> 00:08:41.560
+Itulah seluruh aritmatikanya dan tidak adalah lapisan tersembunyi dibaliknya
+
+00:08:42.560 --> 00:08:44.560
+Bagian yang membuat orang bingung adalah notasinya
+
+00:08:44.560 --> 00:08:48.560
+Bukan idenya, hal yang dipelajari oleh para arsitek awal internet dengan susah payah
+
+00:08:49.560 --> 00:08:52.560
+Kemana perginya kelas-kelas tersebut dan mengapa cuai daripada menang?
+
+00:08:52.560 --> 00:08:55.560
+Satu bagian sejarah menjelaskan mengapa notasi ini ada
+
+00:08:55.560 --> 00:09:01.560
+Rencana awal untuk alamat berasal dari dokumen tahun 1991 bernama RFJ 791 yang membagi alamat menjadi beberapa kelas
+
+00:09:01.560 --> 00:09:06.560
+Kelas A menggunakan oktet pertama untuk jaringan dan membagikan sekitar 16 juta alamat sekaligus
+
+00:09:07.560 --> 00:09:11.560
+Kelas B menggunakan 2 oktet pertama dan membagikan 6546 alamat
+
+00:09:11.560 --> 00:09:15.560
+Kelas C menggunakan 3 oktet pertama dan membagikan 256 alamat
+
+00:09:15.560 --> 00:09:18.560
+Baca kembali ketiga ukuran tersebut karena masalahnya terlihat jelas di depan mata
+
+00:09:18.560 --> 00:09:25.560
+Anda bisa mendapatkan 16 juta alamat 6555536 atau 256 dan tidak ada pilihan diantaranya
+
+00:09:25.560 --> 00:09:30.560
+Perusahaan yang membutuhkan beberapa ribu alamat harus menerima 60 justru menambuang sebagian besar
+
+00:09:30.560 --> 00:09:34.560
+Sementara perusahaan yang butuh 40 justru mendapat 20 justru mendapat 256
+
+00:09:35.560 --> 00:09:38.560
+Kalikan pemuresan itu di seluruh internet maka Anda akan menghabiskan persediaan dengan cepat
+
+00:09:38.560 --> 00:09:41.560
+Hanya ada sekitar 4,3 miliar alamat dan sistem kelas
+
+00:09:41.560 --> 00:09:44.560
+Menghabiskannya seolah sumurnya tidak akan pernah kering
+
+00:09:44.560 --> 00:09:46.560
+Dunia jaringan pun menghapus kelas-kelaster
+
+00:09:46.560 --> 00:09:51.560
+Spesifikasi bernama RFCS 2019 yang diterbitkan September 1993
+
+00:09:51.560 --> 00:09:56.560
+Memperkenalkan Classless Interdomain Routing yang sekarang disingkat menjadi CIDR
+
+00:09:56.560 --> 00:10:00.560
+CIDR menghilangkan ukuran tetap dan mengizinkan blok berukuran pangkat 2 apapun
+
+00:10:01.560 --> 00:10:06.560
+Jadi 8,16,32,128,200-nya adalah pilihan yang sah
+
+00:10:07.560 --> 00:10:12.560
+Perubahan tunggal itulah mengapa jaringan modern bisa disesuaikan ukurannya alih-alih dipaksa masuk ke kotak yang terlalu besar
+
+00:10:12.560 --> 00:10:16.560
+Itu juga alasan Anda bisa memesan blok alamat sesuai kebutuhan dan tidak lebih satupun
+
+00:10:16.560 --> 00:10:17.560
+Ada satu sisa nyata disini
+
+00:10:17.560 --> 00:10:20.560
+Beberapa organisasi masih memegang blok besar yang diberikan di bawah sistem lama
+
+00:10:21.560 --> 00:10:24.560
+Dan dokumentasi lama masih menyebut kelas C meskipun kelas tersebut sudah lama tidak ada
+
+00:10:25.560 --> 00:10:27.560
+Anda akan menemui keduanya dan sekarang Anda akan tahu alasannya
+
+00:10:28.560 --> 00:10:31.560
+Subnetting dalam kehidupan nyata, kantor Anda, rumah Anda, VPN Anda
+
+00:10:32.560 --> 00:10:35.560
+Cukup teorinya, karena disinilah Anda akan menemunya, mulai dari tempat Anda duduk sekarang
+
+00:10:36.560 --> 00:10:41.560
+Router rumah Anda mungkin memancarkan 2 jaringan, satu untuk Anda dan satu untuk tamu dan jaringan terpisah
+
+00:10:42.560 --> 00:10:47.560
+Itulah alasan pengunjung bisa daring tanpa bisa melihat printer, laptop, atau folder yang tidak sengaja Anda bagikan
+
+00:10:48.560 --> 00:10:50.560
+Sebuah kantor melakukan ini dalam sekali yang lebih besar
+
+00:10:50.560 --> 00:10:55.560
+Mesin staff berada di satu blok, ponsel di blok lain, kamera keamanan di blok tiga, dan akses tamu di tempat lain sama sekali
+
+00:10:56.560 --> 00:10:57.560
+Intinya mau kentang kerap ya?
+
+00:10:57.560 --> 00:11:02.560
+Intinya adalah kamera dengan kata sandi bahwa tidak bisa masuk ke server keuangan karena keduanya tidak berbagi jaringan yang sama
+
+00:11:03.560 --> 00:11:05.560
+Ada versi dari hal ini di kantor yang mengejutkan orang-orang
+
+00:11:05.560 --> 00:11:10.560
+Dua departemen bisa berbagi satu lantai dan terhubung ke satu switch namun tetap berada di blok yang berbeda
+
+00:11:10.560 --> 00:11:12.560
+Karena blok adalah keputusan logis, bukan visi
+
+00:11:13.560 --> 00:11:16.560
+Kabel tidak menentukan di mana perangkat berada alamat dan masknya lah yang menentukan
+
+00:11:17.560 --> 00:11:18.560
+Sekarang untuk detail yang mengatur segalanya tentang klot
+
+00:11:19.560 --> 00:11:22.560
+Ketika kantor Anda terhubung kembali ke pusat data melalui tautan pribadi
+
+00:11:23.560 --> 00:11:26.560
+Tautan tersebut memerlukan blok alamat yang tidak bertabrakan dengan apapun yang sudah Anda gunakan
+
+00:11:27.560 --> 00:11:30.560
+Dua jaringan dalam satu rentang ibarat dua keluarga berbagi satu alamat jalan
+
+00:11:31.560 --> 00:11:32.560
+Dan tukang pos tidak tahu pintuman yang harus diketuk
+
+00:11:33.560 --> 00:11:36.560
+Ini adalah aturan yang terdengar sepenglam menimbulkan sakit kepala luar biasa di kemudian hari dan kita akan mendana sekejap
+
+00:11:37.560 --> 00:11:39.560
+Batas jujurnya adalah di rumah Anda tidak perlu mengelola semua ini
+
+00:11:40.560 --> 00:11:44.560
+Router Anda dikirimkan dengan pengaturan bawaan yang masuk akal dan bagi kebanyakan orang itu adalah jawaban yang tepat
+
+00:11:45.560 --> 00:11:48.560
+Namun saat Anda membangun sesuatu di klot, pengaturan bawaan berhenti menjadi milik Anda
+
+00:11:49.560 --> 00:11:50.560
+Itulah perubahan yang patut diperhatikan
+
+00:11:51.560 --> 00:11:52.560
+Di rumah orang lain yang memutuskan untuk Anda
+
+00:11:53.560 --> 00:11:55.560
+Di klot Anda yang memutuskan dan kemudian Anda harus menangguh
+
+00:11:56.560 --> 00:12:01.560
+Sebagian besar masalah yang dirasakan orang dalam jaringan Azure berakar pada rentang yang dipilih seseorang dengan tergesa-gesa selama penyebaran pertama
+
+00:12:02.560 --> 00:12:04.560
+Subneting di Azure, Azure adalah tempat dimana hal ini tidak legap
+
+00:12:05.560 --> 00:12:09.560
+Jaringan virtual adalah jaringan yang Anda definisikan dalam perangkat lunak dan Anda memberinya tentang alamat pribadi satu
+
+00:12:10.560 --> 00:12:11.560
+Azure menggunakan rentang pribadi standar untuk ini
+
+00:12:12.560 --> 00:12:20.560
+Yaitu 10 Tinsit Insul perbelapan 172 di 16 dan 192 di nopo perwalas dan 190 Tinsitaros 62 di nopo perbelak
+
+00:12:21.560 --> 00:12:24.560
+Dan rentang tersebut disisikan untuk penggunaan pribadi agar tidak pernah berbenturan dengan internet publik
+
+00:12:24.560 --> 00:12:28.560
+Setelah Anda memiliki rentang tersebut Anda membagi subnet darinya seperti cara kita membagi blok
+
+00:12:29.560 --> 00:12:32.560
+Anda menggunakan mask dan angka slash yang sudah kita bahas dan aritmatikanya tidak berubah
+
+00:12:33.560 --> 00:12:37.560
+Satu-satunya hal yang berubah adalah dimana Anda mengetiknya karena sekarang itu masuk ke portal atau template bukan router
+
+00:12:38.560 --> 00:12:41.560
+Jumlah yang saya janjikan akan menjadi lebih kecil memang menjadi lebih kecil di Azure dan angka itu menjebak semua orang
+
+00:12:42.560 --> 00:12:44.560
+Azure mencadangkan 5 alamat di setiap subnet
+
+00:12:44.560 --> 00:12:52.560
+Yang pertama adalah pengenal jaringan, yang kedua adalah gateway default, yang ketiga dan keempat digunakan untuk DNS internal Azure dan yang terakhir adalah alamat broadcast
+
+00:12:53.560 --> 00:12:55.560
+Itu berarti 5 alamat hilang sebelum Anda menetapkan 1 perangkat
+
+00:12:56.560 --> 00:13:00.560
+Angka 24 yang memberi Anda 254 alamat yang dapat digunakan di rumah hanya memberi 250
+
+00:13:01.560 --> 00:13:03.560
+Itu adalah 1 blok berisi 2 tempat hanya selisih 3 perangkat
+
+00:13:03.560 --> 00:13:10.560
+Gunakan yang lebih kecil dan jumlahnya akan cepat menyusut karena subnet terkecil yang didukung Azure adalah 29 yang menyisakan 3 alamat yang bisa digunakan
+
+00:13:11.560 --> 00:13:13.560
+Contoh 3 tingkatan dari Microsoft sendiri yang membuatnya lebih konkret
+
+00:13:13.560 --> 00:13:43.560
+Server web berada di 10TGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGTGT
+
+00:13:43.560 --> 00:13:46.780
+dan melacaknya sulit karena tidak ada yang terlihat rusak secara jelas.
+
+00:13:47.680 --> 00:13:50.160
+Panduan Microsoft adalah merencanakan satu rentang besar
+
+00:13:50.160 --> 00:13:53.620
+dan membaginya menyisakan setidaknya 30% uang di setiap subnet
+
+00:13:53.620 --> 00:13:55.860
+untuk pertumbuhan dan mencegah tumpang tindih blok antar lingkungan.
+
+00:13:56.240 --> 00:13:58.480
+Beberapa layanan Azure juga memerlukan subnet sendiri
+
+00:13:58.480 --> 00:14:00.680
+dengan nama yang diharuskan dan ukuran minimum tetap.
+
+00:14:00.920 --> 00:14:03.080
+Itulah mengapa desainnya tak akan memiliki subnet gateway
+
+00:14:03.080 --> 00:14:05.280
+dan subnet firewall di samping subnet firewall
+
+00:14:05.280 --> 00:14:06.540
+di samping subnet beban kerja Anda.
+
+00:14:07.300 --> 00:14:09.100
+Apa artinya ini bagi Microsoft 365
+
+00:14:09.100 --> 00:14:10.800
+yang membawa kita ke Microsoft 365
+
+00:14:10.800 --> 00:14:12.520
+dan di sini saya akan berterus terang kepada Anda.
+
+00:14:12.520 --> 00:14:15.840
+Microsoft 365 adalah layanan yang Anda hubungkan melalui internet.
+
+00:14:16.240 --> 00:14:17.420
+Itu bukan jaringan yang Anda subnet
+
+00:14:17.420 --> 00:14:20.260
+dan semua ini tidak diperlukan untuk menggunakan Teams, Outlook, atau SharePoint.
+
+00:14:20.640 --> 00:14:22.100
+Dokumentasi Microsoft sendiri melangkah lebih jauh.
+
+00:14:22.680 --> 00:14:25.880
+Mereka tidak menyarankan ExpressRoute untuk Microsoft 365 dalam banyak kasus
+
+00:14:25.880 --> 00:14:29.040
+karena sirkuit pribadi bukanlah jalur yang lebih baik bagi sebagian besar pelanggan
+
+00:14:29.040 --> 00:14:31.080
+dan penggunaannya memerlukan otorisasi Microsoft.
+
+00:14:31.880 --> 00:14:34.180
+Bagi kebanyakan organisasi, internet adalah jalan yang tepat.
+
+00:14:34.700 --> 00:14:37.000
+Subneting muncul di jaringan Azure di belakang aplikasi Anda
+
+00:14:37.000 --> 00:14:38.420
+dan di jaringan kantor yang menjangkaunya.
+
+00:14:38.960 --> 00:14:40.420
+Itulah titik di mana kedua dunia ini bertemu
+
+00:14:40.420 --> 00:14:41.820
+dan bagian itulah yang untuk diketahui.
+
+00:14:41.820 --> 00:14:44.020
+Apa yang harus diingat dan satu pertanyaan untuk?
+
+00:14:44.500 --> 00:14:45.420
+Jadi inilah versi singkat.
+
+00:14:45.940 --> 00:14:47.040
+Angka setelah keris miring adalah ukur.
+
+00:14:47.420 --> 00:14:49.480
+Alamat pertama dan terakhir dalam sebuah blok tidak dapat digunakan.
+
+00:14:50.220 --> 00:14:51.640
+Lima alamat lagi dipotong di Azure
+
+00:14:51.640 --> 00:14:54.680
+itulah mengapa 24 memberi Anda 21 di sana, bukan 214.
+
+00:14:55.240 --> 00:14:57.140
+Dan rentang yang tumpang tindih adalah kesalahan
+
+00:14:57.140 --> 00:14:59.280
+yang memutus koneksi antara kantor Anda dan cloud Anda.
+
+00:14:59.920 --> 00:15:00.720
+Pertanyaan saya untuk Anda,
+
+00:15:00.820 --> 00:15:02.400
+jaringan mana di dunia Anda
+
+00:15:02.400 --> 00:15:04.340
+yang masih berupa satu blok latar besar
+
+00:15:04.340 --> 00:15:05.400
+dengan segalanya,
+
+00:15:05.600 --> 00:15:07.500
+mulai dari printer hingga kamera berbagi satu rentang yang sama?
+
+00:15:07.500 --> 00:15:10.300
+Jika ini membuat topik tersebut terasa tidak terlalu menakutkan,
+
+00:15:10.500 --> 00:15:12.020
+berlanggananlah ke M365 FM
+
+00:15:12.020 --> 00:15:13.760
+untuk menguasai berbagai alat dan pola pikir
+
+00:15:13.760 --> 00:15:15.180
+yang membentuk masa depan pekerjaan.
+
+00:15:15.180 --> 00:15:45.160
+Terima kasih telah menonton!

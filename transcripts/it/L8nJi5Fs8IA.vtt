@@ -1,0 +1,2755 @@
+WEBVTT
+
+00:00:00.530 --> 00:00:06.850
+Benvenuti al podcast M305FM, dove esploriamo le persone, le idee e le tecnologie che plasmano il futuro del lavoro.
+
+00:00:07.510 --> 00:00:09.710
+Introduzione, perché una sola macchina virtuale non basta.
+
+00:00:10.210 --> 00:00:15.150
+Immaginate che il vostro sito web riceva improvvisamente 10 volte più visitatori, ma una sola macchina virtuale gestisca ogni richiesta.
+
+00:00:15.550 --> 00:00:19.270
+Le pagine rallentano, le persone aspettano e alcuni potrebbero andarsene prima ancora che la vostra app risponde.
+
+00:00:19.510 --> 00:00:21.850
+Pensate a un edificio per uffici con un solo banco di ricezione.
+
+00:00:22.190 --> 00:00:25.790
+Quando arriva una folla, non chiedete a un solo receptionist di lavorare 10 volte più velocemente.
+
+00:00:26.010 --> 00:00:28.270
+Aprite più banchi identici e dividete la cuore.
+
+00:00:28.270 --> 00:00:33.530
+Alla fine di questo episodio capirete come gli Azure Virtual Machine Scale Sets facciano esattamente questo con le macchine virtuali,
+
+00:00:33.650 --> 00:00:35.810
+l'istradamento del traffico e la crescita automatica.
+
+00:00:37.270 --> 00:00:39.490
+Il problema è una singola VM ha un limite fisso.
+
+00:00:39.970 --> 00:00:43.550
+Benvenuti ad un altro episodio di Microsoft Knowledge Nuggets qui su M365FM.
+
+00:00:43.910 --> 00:00:44.750
+Sono Mirko Peters.
+
+00:00:45.250 --> 00:00:48.450
+Prima di parlare di Scale Sets, immaginiamo una normale macchina virtuale Azure.
+
+00:00:48.950 --> 00:00:51.710
+Una VM è semplicemente un computer che noleggiate nel cloud di Microsoft.
+
+00:00:52.130 --> 00:00:56.250
+Ne scegliete le dimensioni, installate un sistema operativo, ci mettete sopra la vostra app e lasciate che le persone si connettano.
+
+00:00:56.250 --> 00:00:57.890
+Per un piccolo strumento interno funziona bene.
+
+00:00:58.270 --> 00:00:58.850
+Ma ecco il punto.
+
+00:00:59.550 --> 00:01:01.110
+Quella singola VM ha un limite rigido.
+
+00:01:01.530 --> 00:01:04.990
+Ha solo una certa potenza di calcolo, memoria, velocità del disco e capacità di rete.
+
+00:01:05.370 --> 00:01:09.770
+La vostra app potrebbe funzionare perfettamente alle 9 del mattino con 20 persone e poi faticare a mezzogiorno
+
+00:01:09.770 --> 00:01:12.310
+quando ne arrivano migliaia dopo una campagna email o il lancio di un prodotto.
+
+00:01:13.030 --> 00:01:14.690
+La VM non cresce quando il traffico aumenta.
+
+00:01:15.090 --> 00:01:18.850
+Quando la domanda supera ciò che un computer può gestire, le richieste iniziano ad aspettare in coda.
+
+00:01:18.850 --> 00:01:25.030
+Le pagine web si caricano lentamente, le api restituiscono errori e le pagine di checkout vanno in timeout proprio quando i clienti vogliono pagare.
+
+00:01:25.450 --> 00:01:27.170
+L'applicazione non è rotta ma non riesce a stare al passo.
+
+00:01:27.810 --> 00:01:31.370
+Potreste scegliere fin dall'inizio una VM più grande che offre una macchina più CPU e memoria.
+
+00:01:31.590 --> 00:01:33.150
+Questo è il dimensionamento verticale o scanning app.
+
+00:01:33.510 --> 00:01:38.230
+È come sostituire un piccolo banco di ricezione con uno molto più grande e dare al receptionist un computer più veloce.
+
+00:01:38.710 --> 00:01:39.770
+Aiuta ma ha dei limiti.
+
+00:01:40.430 --> 00:01:45.270
+Una VM può essere grande solo quanto Azure offre e cambiare le dimensioni richiede un riavvio che interrompe l'app.
+
+00:01:45.270 --> 00:01:47.710
+Ancora più importante dipendete ancora da un solo computer.
+
+00:01:48.070 --> 00:01:50.190
+Se a quel computer fallisce la vostra app non ha dove andare.
+
+00:01:50.430 --> 00:01:51.310
+Poi c'è il problema economico.
+
+00:01:51.790 --> 00:01:56.610
+Se acquistate abbastanza potenza per l'ora di punta, quella VM più grande continua a funzionare anche durante le ore di calma.
+
+00:01:57.010 --> 00:02:00.570
+Alle due del mattino rimane quasi inattiva ma pagate comunque la capacità riservata.
+
+00:02:01.350 --> 00:02:04.710
+Quindi invece di ingrandire un computer aggiungete più computer che eseguono la stessa app.
+
+00:02:05.230 --> 00:02:06.930
+Questo è il dimensionamento orizzontale o scanning out.
+
+00:02:06.930 --> 00:02:10.170
+Una VM diventa due, poi quattro, poi ancora di più all'aumentare della domanda.
+
+00:02:10.370 --> 00:02:14.730
+Ogni VM si fa carico di una parte del lavoro mentre le copie già in esecuzione continuano a svolgere le proprie mesi.
+
+00:02:14.730 --> 00:02:16.870
+La configurazione ideale è un'applicazione senza status day.
+
+00:02:17.130 --> 00:02:18.330
+Non farti spaventare da questo tempo.
+
+00:02:18.750 --> 00:02:24.090
+Significa semplicemente che ogni copia della tua app può gestire la richiesta di qualsiasi visitatore senza dover ricordare dati localmente.
+
+00:02:24.710 --> 00:02:28.950
+La richiesta web successiva di un visitatore può raggiungere qualsiasi VM senza interrompere la sua esperienza.
+
+00:02:29.310 --> 00:02:34.090
+Ad esempio i tuoi server web possono archiviare file in uno storage condiviso e i dati dei clienti in un database esterno alla via.
+
+00:02:34.090 --> 00:02:36.370
+In questo modo ogni server può rispondere alla stessa richiesta.
+
+00:02:36.730 --> 00:02:38.530
+Se una copia scompare le altre continuano a funzionare.
+
+00:02:38.970 --> 00:02:41.950
+Gestire manualmente alcune VM separate diventa presto stancante.
+
+00:02:41.950 --> 00:02:46.010
+Ti serve un modo per creare ripetutamente la stessa macchina, mantenere la configurazione corrente
+
+00:02:46.010 --> 00:02:49.330
+e modificare il numero di macchine senza trattare ogni VM come un progetto a sé.
+
+00:02:50.570 --> 00:02:52.850
+Ecco cos'è in realtà un set di scalabilità di macchine virtuali.
+
+00:02:53.410 --> 00:02:58.170
+Quindi la pillola di conoscenza di oggi riguarda i set di scalabilità di macchine virtuali spesso abbreviati in WMSS.
+
+00:02:58.550 --> 00:02:59.470
+Cosa significa esattamente?
+
+00:02:59.690 --> 00:03:02.470
+Fornisce ad Azure un set condiviso di istruzioni per un gruppo di macchine virtuali.
+
+00:03:03.430 --> 00:03:07.170
+Invece di creare ogni macchina individualmente scegli la configurazione iniziale una sola volta
+
+00:03:07.170 --> 00:03:10.130
+e Azure crea le istanze VM da quella configurazione al bisogno.
+
+00:03:10.130 --> 00:03:12.730
+Ecco un modo semplice per immaginarlo, come un panificio.
+
+00:03:13.530 --> 00:03:17.450
+Un panificio ha una ricetta per il suo pane, una lista di ingredienti e diverse postazioni di lavoro.
+
+00:03:17.990 --> 00:03:19.590
+Ogni postazione segue la stessa ricetta?
+
+00:03:19.990 --> 00:03:23.030
+Così i clienti ottengono la stessa pagnotta indipendentemente da quale fornaio la prepara.
+
+00:03:23.150 --> 00:03:24.450
+Un set di scalabilità funziona allo stesso modo.
+
+00:03:24.730 --> 00:03:27.730
+La ricetta è la configurazione della tua VM e ogni postazione è un'istanza,
+
+00:03:27.810 --> 00:03:29.630
+ovvero una macchina virtuale all'interno di quel gruppo.
+
+00:03:29.630 --> 00:03:31.530
+Quella configurazione condivisa copre diverse cose.
+
+00:03:31.850 --> 00:03:34.490
+Scegli l'immagine del sistema operativo e la dimensione di ogni VM,
+
+00:03:34.590 --> 00:03:36.510
+inclusa la quantità di CPU e memoria assegnata.
+
+00:03:36.510 --> 00:03:39.570
+Definisci la rete, i dischi e qualsiasi software necessario alla tua app.
+
+00:03:39.930 --> 00:03:42.010
+Poi Azure usa quelle impostazioni ogni volta che aggiunge un'istanza,
+
+00:03:42.090 --> 00:03:45.190
+sia che tu l'attivi manualmente o che intervenga una regola di scalabilità automatica.
+
+00:03:45.890 --> 00:03:46.950
+Questo mantiene il gruppo coerente.
+
+00:03:47.410 --> 00:03:49.910
+Senza un set di scalabilità potresti creare tre VM separate,
+
+00:03:50.050 --> 00:03:51.110
+sperando che siano tutte identiche.
+
+00:03:51.350 --> 00:03:53.130
+Una potrebbe avere un'impostazione del disco diversa,
+
+00:03:53.190 --> 00:03:54.510
+un'altra potrebbe avere un'aggiornamento dell'auto.
+
+00:03:54.610 --> 00:03:57.150
+Qualcuno potrebbe modificare una regola di rete su una sola macchina
+
+00:03:57.150 --> 00:03:59.230
+senza accorgersene finché gli utenti non riscondano problemi.
+
+00:03:59.790 --> 00:04:03.170
+Con un set di scalabilità gestisci l'intero gruppo tramite un unico regolamento condiviso.
+
+00:04:03.170 --> 00:04:05.510
+Ora, questo non significa che tutto rimanga bloccato per sempre.
+
+00:04:05.970 --> 00:04:09.410
+Puoi aggiornare il modello del set di scalabilità a cambiare l'immagine o la configurazione
+
+00:04:09.410 --> 00:04:11.930
+e controllare come tali modifiche raggiungano le istanze VM.
+
+00:04:12.290 --> 00:04:13.630
+Ma il punto di partenza rimane chiaro.
+
+00:04:14.690 --> 00:04:17.630
+Ogni nuova macchina deve arrivare pronta a svolgere lo stesso lavoro delle altre.
+
+00:04:17.990 --> 00:04:19.210
+Puoi utilizzare Windows o Linux.
+
+00:04:19.670 --> 00:04:21.450
+Azure fornisce immagini dal Marketplace,
+
+00:04:21.610 --> 00:04:25.010
+che sono immagini di base già pronte come Windows Server o versioni comuni di Linux.
+
+00:04:25.170 --> 00:04:28.110
+Se la tua azienda richiede una configurazione specifica,
+
+00:04:28.170 --> 00:04:30.890
+puoi usare un'immagine personalizzata archiviata in Azure Compute Gallery
+
+00:04:30.890 --> 00:04:34.130
+che ti permette di preparare un'immagine con app, impostazioni e strumenti già inclusi,
+
+00:04:34.290 --> 00:04:36.030
+per usarla come base per l'intero scale set.
+
+00:04:36.590 --> 00:04:38.890
+Questo è importante quando una nuova VM deve apparire rapidamente.
+
+00:04:39.270 --> 00:04:41.510
+Non vuoi che arrivi un computer vuoto durante un periodo di picco,
+
+00:04:41.850 --> 00:04:44.270
+mentre qualcuno installa manualmente il software e i clienti attendono.
+
+00:04:44.810 --> 00:04:46.530
+La nuova istanza deve avere il sistema operativo,
+
+00:04:46.750 --> 00:04:49.710
+l'app e le impostazioni di connessione corretti fin dal momento in cui Azure la crea.
+
+00:04:50.150 --> 00:04:53.030
+Una scale set di per sé non aggiunge costi di servizio separati.
+
+00:04:53.370 --> 00:04:55.250
+Paghi comunque ciò che viene seguito al suo interno,
+
+00:04:55.250 --> 00:04:58.150
+inclusi il tempo di calcolo della VM, l'archiviazione e l'utilizzo della RAM.
+
+00:04:58.550 --> 00:05:00.210
+Se il set passa da 2 a 10 VM,
+
+00:05:00.430 --> 00:05:03.270
+pagherai per una maggiore capacità poiché ci sono più macchine in esecuzione.
+
+00:05:03.850 --> 00:05:04.830
+Quando il numero si riduce,
+
+00:05:04.910 --> 00:05:07.090
+i costi operativi diminuiscono insieme alle istanze rimosse.
+
+00:05:07.370 --> 00:05:09.010
+Il limite di dimensione dipende dal tipo di menu.
+
+00:05:09.250 --> 00:05:11.610
+Gli scale set possono supportare fino a 1000 istanze VM
+
+00:05:11.610 --> 00:05:13.110
+con un'immagine standard del marketplace
+
+00:05:13.110 --> 00:05:15.130
+o un'immagine personalizzata da Azure Compute Gallery.
+
+00:05:15.670 --> 00:05:17.550
+Se hai creato il set da un'immagine gestita,
+
+00:05:17.630 --> 00:05:18.950
+il limite è di 600 istanze.
+
+00:05:19.430 --> 00:05:21.170
+La maggior parte delle configurazioni iniziali
+
+00:05:21.170 --> 00:05:22.250
+non si avvicinerà a questi numeri,
+
+00:05:22.250 --> 00:05:24.610
+ma lo scale set può gestire molto più di qualche server web.
+
+00:05:24.610 --> 00:05:27.130
+Quindi un VM scale set fornisce ad Azure la ricetta
+
+00:05:27.130 --> 00:05:28.730
+e gli permette di creare i worker corrispondenti.
+
+00:05:29.150 --> 00:05:30.510
+Tuttavia, worker identici non servono
+
+00:05:30.510 --> 00:05:32.310
+se le richieste in arrivo finiscono su quello sbagliato
+
+00:05:32.310 --> 00:05:34.210
+e continuano ad arrivare su uno che ha smesso di funzionare.
+
+00:05:34.750 --> 00:05:36.430
+Come fanno le richieste a raggiungere istanze sane?
+
+00:05:36.910 --> 00:05:38.010
+Lo scale set crea i worker,
+
+00:05:38.130 --> 00:05:40.770
+ma serve comunque qualcosa che indirizzi i visitatori verso di essi.
+
+00:05:41.230 --> 00:05:43.230
+Pensa a un receptionist in un ufficio molto frequentato.
+
+00:05:43.690 --> 00:05:45.130
+Visitatori arrivano a un front desk
+
+00:05:45.130 --> 00:05:47.010
+e il receptionist invia ogni persona
+
+00:05:47.010 --> 00:05:47.970
+a un membro dello staff libero
+
+00:05:47.970 --> 00:05:49.690
+invece di mandare tutti nella stessa stanza.
+
+00:05:50.290 --> 00:05:52.810
+In Azure, quel front desk è solitamente un load balancer.
+
+00:05:52.810 --> 00:05:55.210
+Un load balancer riceve il traffico in entrata
+
+00:05:55.210 --> 00:05:56.690
+e invia ogni nuova connessione
+
+00:05:56.690 --> 00:05:58.590
+a una delle stanze VM nello scale set.
+
+00:05:58.950 --> 00:06:00.170
+Per il traffico di rete di base,
+
+00:06:00.590 --> 00:06:03.270
+il load balancer di Azure gestisce questo compito a livello di rete
+
+00:06:03.270 --> 00:06:05.530
+elaborando traffico come TCP o ODP
+
+00:06:05.530 --> 00:06:07.810
+senza analizzare nel dettaglio la richiesta del sito web.
+
+00:06:08.610 --> 00:06:10.990
+Per molte app è esattamente ciò di cui hai bisogno.
+
+00:06:11.550 --> 00:06:12.550
+Una richiesta arriva a Azure,
+
+00:06:12.690 --> 00:06:14.630
+sceglie una VM sana e la richiesta prosegue.
+
+00:06:15.230 --> 00:06:16.790
+Le app web a volte richiedono un maggiore controllo.
+
+00:06:16.790 --> 00:06:19.610
+Magari vuoi che il traffico per un indirizzo web raggiunga un'app
+
+00:06:19.610 --> 00:06:21.970
+mentre un altro indirizzo raggiunga un'app diversa.
+
+00:06:21.970 --> 00:06:25.390
+Oppure potresti aver bisogno che Azure gestisca la connessione HTTPS sicura
+
+00:06:25.390 --> 00:06:26.730
+prima che il traffico raggiunga le tue VM.
+
+00:06:27.190 --> 00:06:29.410
+Azure Application Gateway è adatto a questo compito
+
+00:06:29.410 --> 00:06:32.610
+perché comprende il traffico web inclusi HTTP e HTTPS.
+
+00:06:33.270 --> 00:06:35.950
+Quindi Azure Load Balancer agisce più come un vigile del traffico
+
+00:06:35.950 --> 00:06:36.850
+per le connessioni di rete
+
+00:06:36.850 --> 00:06:38.890
+mentre Application Gateway può leggere la richiesta web
+
+00:06:38.890 --> 00:06:40.370
+e applicare le regole del sito.
+
+00:06:40.450 --> 00:06:42.590
+Nessuno dei due strumenti dovrebbe inviare visitatore a una VM
+
+00:06:42.590 --> 00:06:43.190
+che non può rispondere.
+
+00:06:43.190 --> 00:06:44.630
+Questo ci porta ai prove di integrità.
+
+00:06:45.130 --> 00:06:46.730
+Un prove di integrità controlla regolarmente
+
+00:06:46.730 --> 00:06:48.270
+se un'istanza risponde nel modo previsto.
+
+00:06:48.730 --> 00:06:49.730
+Potrebbe testare una porta
+
+00:06:49.730 --> 00:06:51.790
+o richiamare una semplice pagina di stato nella tua applicazione.
+
+00:06:52.190 --> 00:06:53.830
+Quando un'istanza fallisce questo controllo
+
+00:06:53.830 --> 00:06:56.190
+il bilanciatore di carico smette di inviarle nuovo traffico.
+
+00:06:56.650 --> 00:06:58.290
+Immagina che un server abbia un problema con la sua app.
+
+00:06:58.670 --> 00:07:00.210
+La VM potrebbe essere ancora accesa
+
+00:07:00.210 --> 00:07:02.030
+ma il suo sito web potrebbe restituire un errore
+
+00:07:02.030 --> 00:07:02.870
+o smettere di rispondere.
+
+00:07:03.670 --> 00:07:04.810
+Senza controlli di integrità
+
+00:07:04.810 --> 00:07:07.170
+le richieste in arrivo potrebbero continuare a raggiungere quella macchina.
+
+00:07:07.430 --> 00:07:08.390
+Con un prove di integrità
+
+00:07:08.390 --> 00:07:10.290
+Azure identifica la risposta fallita
+
+00:07:10.290 --> 00:07:13.090
+e indirizza i nuovi visitatori verso le istanze integre.
+
+00:07:13.770 --> 00:07:14.990
+La VM non integra non scompare
+
+00:07:14.990 --> 00:07:16.650
+solo perché il traffico smette di raggiungerla.
+
+00:07:17.230 --> 00:07:18.590
+Puoi ancora esaminarla o ripararla
+
+00:07:18.590 --> 00:07:21.210
+ma i clienti la evitano finché non può svolgere il suo lavoro.
+
+00:07:21.670 --> 00:07:22.590
+Questa sperazione è importante.
+
+00:07:22.930 --> 00:07:24.990
+Una macchina può esistere senza ricevere traffico live
+
+00:07:24.990 --> 00:07:26.870
+finché non supera nuovamente il suo controllo di integrità.
+
+00:07:28.150 --> 00:07:28.910
+C'è un'altra domanda.
+
+00:07:29.290 --> 00:07:31.690
+Cosa succede se il problema colpisce più una VM contemporanea?
+
+00:07:31.830 --> 00:07:34.110
+Azure esegue hardware fisico all'interno delle aree geografiche
+
+00:07:34.110 --> 00:07:35.670
+e non tutte le VM dovrebbero risiedere
+
+00:07:35.670 --> 00:07:37.650
+sullo stesso gruppo hardware nella stessa posizione fisica.
+
+00:07:38.150 --> 00:07:39.650
+Un dominio di errore separa le istanze
+
+00:07:39.650 --> 00:07:42.770
+e quindi un guasto hardware o un evento di manutenzione pianificata
+
+00:07:42.770 --> 00:07:45.330
+ha meno probabilità di colpire tutte le copie insieme.
+
+00:07:45.950 --> 00:07:47.910
+Le zone di disponibilità portano questa idea oltre.
+
+00:07:48.710 --> 00:07:50.910
+Una zona di disponibilità è una posizione fisica
+
+00:07:50.910 --> 00:07:52.370
+separata all'interno di un'area Azure
+
+00:07:52.370 --> 00:07:54.630
+con alimentazione, raffreddamento e rete propri.
+
+00:07:55.330 --> 00:07:57.450
+Quando distribuisce le istanze del set di scalabilità
+
+00:07:57.450 --> 00:07:59.270
+tra le zone, una zona può avere problemi
+
+00:07:59.270 --> 00:08:01.270
+mentre le istanze non hanno a continuo gestire il traffico.
+
+00:08:01.630 --> 00:08:02.710
+Un set di scalabilità da solo
+
+00:08:02.710 --> 00:08:04.550
+non protegge un'app da ogni guasto del datacenter.
+
+00:08:04.930 --> 00:08:07.030
+La protezione deriva dal modo in cui posizioni le istanze.
+
+00:08:07.370 --> 00:08:09.230
+Se ogni copia si trova in una sola posizione
+
+00:08:09.230 --> 00:08:10.910
+condivide il rischio di quella posizione.
+
+00:08:10.910 --> 00:08:13.790
+Quando Azure le distribuisce tra le zone di disponibilità
+
+00:08:13.790 --> 00:08:15.830
+l'applicazione ha copie in luoghi separati.
+
+00:08:16.410 --> 00:08:17.950
+La modalità di orchestrazione flessibile
+
+00:08:17.950 --> 00:08:19.830
+può anche distribuire le VM tra domini di errore
+
+00:08:19.830 --> 00:08:21.450
+in un'area e il tutto all'interno di una zona disponibile.
+
+00:08:21.890 --> 00:08:23.630
+Non devi memorizzare ogni dettaglio di gestione
+
+00:08:23.630 --> 00:08:24.670
+e ricorda solo l'obiettivo.
+
+00:08:25.370 --> 00:08:27.550
+Non mettere tutte le tue copie di lavoro in un unico cesto
+
+00:08:27.550 --> 00:08:29.150
+sperando che non accada nulla a quel cesto.
+
+00:08:29.770 --> 00:08:31.530
+L'estradamento del traffico mantiene la porta aperta
+
+00:08:31.530 --> 00:08:33.030
+anche quando un'istanza non può servire il visitatore.
+
+00:08:33.630 --> 00:08:34.490
+La prossima domanda
+
+00:08:34.490 --> 00:08:37.190
+è come Azure decida quando l'edificio ha bisogno di più porte aperte
+
+00:08:37.190 --> 00:08:38.730
+e quando può chiuderne di nuovo alcune.
+
+00:08:38.730 --> 00:08:41.210
+L'autoscaling aggiunge e rimuove stanze VM
+
+00:08:41.210 --> 00:08:43.370
+affinché il traffico raggiunga una VM integra.
+
+00:08:44.090 --> 00:08:46.570
+Ma come fa Azure a sapere quando hai bisogno di più VM?
+
+00:08:47.210 --> 00:08:48.430
+È qui che entra in gioco l'autoscaling?
+
+00:08:48.970 --> 00:08:50.570
+Monitora la domanda sul tuo scale set
+
+00:08:50.570 --> 00:08:52.430
+e modifica il numero di stanze in esecuzione
+
+00:08:52.430 --> 00:08:53.370
+entro i limiti definiti.
+
+00:08:53.930 --> 00:08:55.050
+Tu decidi un numero minimo.
+
+00:08:55.130 --> 00:08:56.970
+È il numero minimo di VM che Azure mantiene attiva
+
+00:08:56.970 --> 00:08:57.870
+anche con traffico basso.
+
+00:08:58.370 --> 00:08:59.490
+Imposti anche un massimo
+
+00:08:59.490 --> 00:09:01.910
+un limite invalicabile che Azure non può superare
+
+00:09:01.910 --> 00:09:03.030
+a prescindere dalla domanda.
+
+00:09:03.850 --> 00:09:05.970
+Questi due numeri ti proteggono in direzioni opposte.
+
+00:09:06.350 --> 00:09:07.510
+Il minimo garantisce che la tua app
+
+00:09:07.510 --> 00:09:08.710
+abbia sempre capacità disponibile
+
+00:09:08.710 --> 00:09:09.530
+quando arriva una richiesta.
+
+00:09:09.990 --> 00:09:11.410
+Il massimo impedisce una regola errata
+
+00:09:11.410 --> 00:09:12.330
+o un picco di traffico
+
+00:09:12.330 --> 00:09:14.330
+di avviare più VM di quanto consenta il budget.
+
+00:09:15.270 --> 00:09:17.170
+Tra questi limiti, Azure segue delle regole.
+
+00:09:17.610 --> 00:09:19.350
+Una regola tipica analizza l'utilizzo medio
+
+00:09:19.350 --> 00:09:20.910
+della CPU nell'intero scale set.
+
+00:09:21.330 --> 00:09:22.770
+Potresti decidere che se la CPU resta
+
+00:09:22.770 --> 00:09:24.450
+sopra un certo livello per un tempo stabilito,
+
+00:09:24.450 --> 00:09:25.730
+Azure aggiunge altre VM.
+
+00:09:26.310 --> 00:09:28.230
+Immagina quattro VM che gestiscono un sito web mondo.
+
+00:09:28.690 --> 00:09:30.210
+Se girano vicino alla massima capacità
+
+00:09:30.210 --> 00:09:31.170
+per diversi minuti,
+
+00:09:31.590 --> 00:09:32.970
+aggiungere una quinta o sesta VM
+
+00:09:32.970 --> 00:09:33.970
+da respiro al carico,
+
+00:09:33.970 --> 00:09:35.910
+ogni macchina gestisce una quota minore
+
+00:09:35.910 --> 00:09:36.650
+del traffico in arrivo.
+
+00:09:37.290 --> 00:09:38.570
+Quando il periodo di punta termina,
+
+00:09:38.670 --> 00:09:40.250
+la regola inversa può rimuovere le istanze.
+
+00:09:40.750 --> 00:09:41.850
+Ad esempio, se la CPU media
+
+00:09:41.850 --> 00:09:43.090
+rimane bassa abbastanza lungo,
+
+00:09:43.270 --> 00:09:44.370
+Azure riduce le istanze.
+
+00:09:44.890 --> 00:09:46.290
+Rimuove le VM inutilizzate,
+
+00:09:46.390 --> 00:09:48.230
+mantenendo capacità per il traffico attuale
+
+00:09:48.230 --> 00:09:49.690
+senza pagare macchine inattive.
+
+00:09:50.130 --> 00:09:51.490
+La CPU è solo un segnale.
+
+00:09:51.930 --> 00:09:53.330
+L'autoscaling di Azure può usare
+
+00:09:53.330 --> 00:09:54.910
+metriche host come traffico di rete,
+
+00:09:55.010 --> 00:09:56.330
+lettere sbaglio e scritture su disco
+
+00:09:56.330 --> 00:09:58.490
+e crediti CPU per i tipi di VM supportati.
+
+00:09:59.050 --> 00:10:00.530
+Puoi anche estrarre dati più dettagliati
+
+00:10:00.530 --> 00:10:02.870
+dall'interno della VM o dall'applicazione stessa.
+
+00:10:03.330 --> 00:10:04.290
+Ciò significa che puoi scalare
+
+00:10:04.290 --> 00:10:05.170
+in base alla pressione reale
+
+00:10:05.170 --> 00:10:06.050
+percepita dai tuoi utenti.
+
+00:10:06.370 --> 00:10:08.110
+Una web potrebbe reagire a tempi di risposta.
+
+00:10:08.350 --> 00:10:09.970
+Un sistema che elabora messaggi
+
+00:10:09.970 --> 00:10:11.310
+potrebbe reagire al numero di elementi
+
+00:10:11.310 --> 00:10:12.030
+in attesa in una coda.
+
+00:10:12.510 --> 00:10:13.510
+Se il lavoro si accumula,
+
+00:10:13.750 --> 00:10:15.510
+aggiungere più worker svuota la coda
+
+00:10:15.510 --> 00:10:17.690
+prima che causi lunghi ritardi.
+
+00:10:18.970 --> 00:10:19.790
+Non tutti i periodi di punta
+
+00:10:19.790 --> 00:10:20.650
+arrivano all'improvviso.
+
+00:10:21.110 --> 00:10:22.810
+Molte aziende conoscono i propri schemi.
+
+00:10:23.750 --> 00:10:25.690
+Il personale che accede a inizio giornata,
+
+00:10:25.890 --> 00:10:27.530
+un report mensile che crea un picco,
+
+00:10:27.530 --> 00:10:30.430
+un negozio online che attende visitatori per una vendita.
+
+00:10:31.950 --> 00:10:33.750
+L'autoscaling basato su pianificazioni
+
+00:10:33.750 --> 00:10:34.650
+si prepara a questi momenti.
+
+00:10:34.790 --> 00:10:36.710
+Invece di aspettare che le VM attuali soffrano,
+
+00:10:37.090 --> 00:10:39.250
+dice ad Azure di aumentare le istanze prima del picco.
+
+00:10:39.930 --> 00:10:41.170
+Un seguito, quando il periodo intenso
+
+00:10:41.170 --> 00:10:42.250
+finisce un'altra pianificazione
+
+00:10:42.250 --> 00:10:42.870
+e poi ridurla di nuovo.
+
+00:10:43.130 --> 00:10:44.790
+Questo è importante perché le nuove VM non sono istantane.
+
+00:10:45.170 --> 00:10:47.070
+Azure ha bisogno di tempo per creare la VM,
+
+00:10:47.210 --> 00:10:48.850
+avviare il sistema operativo e l'applicazione.
+
+00:10:49.410 --> 00:10:50.670
+Se la tua app impiega qualche minuto
+
+00:10:50.670 --> 00:10:51.890
+prima di accettare richieste,
+
+00:10:52.030 --> 00:10:53.230
+una regola che reagisce solo dopo
+
+00:10:53.230 --> 00:10:54.450
+che la CPU raggiunge il limite
+
+00:10:54.450 --> 00:10:55.890
+potrebbe arrivare troppo tardi.
+
+00:10:55.890 --> 00:10:57.690
+Dai alle tue regole di scalabilità a un margine sufficiente.
+
+00:10:57.870 --> 00:10:59.650
+Per modelli noti, usa le pianificazioni.
+
+00:11:00.210 --> 00:11:01.190
+Per la domanda variabile,
+
+00:11:01.370 --> 00:11:02.950
+usa metriche che offrono un preavviso,
+
+00:11:03.010 --> 00:11:03.650
+quindi testa,
+
+00:11:03.710 --> 00:11:05.610
+perché una regola che sembra valida sulla carta
+
+00:11:05.610 --> 00:11:06.750
+potrebbe reagire lentamente
+
+00:11:06.750 --> 00:11:08.150
+e aggiungere più VM del necessario.
+
+00:11:08.290 --> 00:11:10.150
+Può anche utilizzare la scalabilità automatica predittiva.
+
+00:11:10.590 --> 00:11:11.870
+Studia i modelli di utilizzo passati
+
+00:11:11.870 --> 00:11:13.190
+e prepara la capacità in anticipo
+
+00:11:13.190 --> 00:11:14.310
+rispetto alla domanda prevista.
+
+00:11:14.650 --> 00:11:16.290
+Non sostituisci i tuoi limiti o il monitoraggio,
+
+00:11:16.370 --> 00:11:17.270
+ma aiuta quando il traffico
+
+00:11:17.270 --> 00:11:18.290
+segue i modelli ripetibili
+
+00:11:18.290 --> 00:11:19.330
+che Azure può riconoscere.
+
+00:11:19.950 --> 00:11:21.050
+La terminologia sulla scalabilità
+
+00:11:21.050 --> 00:11:21.850
+può creare confusione,
+
+00:11:21.850 --> 00:11:23.250
+quindi tieni ben distinti questi due tab.
+
+00:11:23.490 --> 00:11:24.530
+Scalabilità orizzontale e scale out
+
+00:11:24.530 --> 00:11:25.250
+significa aggiungere istanze.
+
+00:11:25.450 --> 00:11:26.230
+Scalabilità in ingresso,
+
+00:11:26.330 --> 00:11:27.530
+scale in significa rimuovere istanze.
+
+00:11:27.690 --> 00:11:28.690
+Nessuna delle due modifica
+
+00:11:28.690 --> 00:11:30.050
+le dimensioni di una VM esistente
+
+00:11:30.050 --> 00:11:30.470
+e solo il numero.
+
+00:11:30.770 --> 00:11:31.770
+Le nuove istanze partono
+
+00:11:31.770 --> 00:11:33.270
+dalla stessa configurazione definita,
+
+00:11:33.350 --> 00:11:34.350
+mantenendo tutto prevedibile.
+
+00:11:34.610 --> 00:11:35.830
+Puoi anche modificare autonomamente
+
+00:11:35.830 --> 00:11:36.610
+il numero di istanze.
+
+00:11:37.030 --> 00:11:38.050
+Magari un evento pianificato
+
+00:11:38.050 --> 00:11:38.650
+inizia tra un'ora
+
+00:11:38.650 --> 00:11:39.650
+e vuoi capacità extra ora.
+
+00:11:39.930 --> 00:11:40.690
+Puoi aumentare manualmente
+
+00:11:40.690 --> 00:11:41.710
+il numero del set di scalabilità.
+
+00:11:42.330 --> 00:11:43.490
+Per test o manutenzione
+
+00:11:43.490 --> 00:11:44.250
+puoi anche ridurlo
+
+00:11:44.250 --> 00:11:44.950
+purché tu comprenda
+
+00:11:44.950 --> 00:11:46.410
+cosa significhi per la tua applicazione.
+
+00:11:46.410 --> 00:11:48.170
+La scalabilità automatica
+
+00:11:48.170 --> 00:11:49.010
+non si attiva solo perché
+
+00:11:49.010 --> 00:11:50.370
+hai creato un set di scalabilità.
+
+00:11:51.010 --> 00:11:51.710
+Il tuo team sceglie
+
+00:11:51.710 --> 00:11:52.990
+se usare scalabilità manuale,
+
+00:11:53.150 --> 00:11:53.810
+regole pianificate,
+
+00:11:53.890 --> 00:11:54.790
+regole basate su metriche
+
+00:11:54.790 --> 00:11:55.850
+o scalabilità predittiva.
+
+00:11:56.770 --> 00:11:57.870
+Dopodiché monitori risultati.
+
+00:11:58.130 --> 00:11:59.190
+Azzurro ti fornisce gli strumenti.
+
+00:11:59.610 --> 00:12:00.670
+Le tue impostazioni definiscono
+
+00:12:00.670 --> 00:12:01.270
+cosa si intende
+
+00:12:01.270 --> 00:12:02.070
+per buone prestazioni
+
+00:12:02.070 --> 00:12:02.670
+e costi ragionivi.
+
+00:12:02.990 --> 00:12:03.830
+Un set di scalabilità
+
+00:12:03.830 --> 00:12:04.750
+può avere fino a 20 regoli
+
+00:12:04.750 --> 00:12:05.530
+di scalabilità automati.
+
+00:12:06.030 --> 00:12:06.630
+Sembrano tante
+
+00:12:06.630 --> 00:12:07.550
+e la situazione può diventare
+
+00:12:07.550 --> 00:12:08.250
+caotica in fretta.
+
+00:12:08.790 --> 00:12:09.770
+Inizia con regole semplici
+
+00:12:09.770 --> 00:12:10.430
+che rispondono a un problema
+
+00:12:10.430 --> 00:12:11.050
+reale che comprende.
+
+00:12:11.330 --> 00:12:12.130
+Monitor a CPU,
+
+00:12:16.410 --> 00:12:17.230
+indicano che sono necessari.
+
+00:12:17.510 --> 00:12:18.250
+L'obiettivo non è creare
+
+00:12:18.250 --> 00:12:18.990
+un labirinto di automati.
+
+00:12:19.250 --> 00:12:19.990
+Vuoi abbastanza VM
+
+00:12:19.990 --> 00:12:20.950
+per gestire la domanda?
+
+00:12:21.090 --> 00:12:21.970
+Non più del necessario.
+
+00:12:22.050 --> 00:12:22.870
+Regole che qualcun altro
+
+00:12:22.870 --> 00:12:24.230
+possa leggere anche tra 6 mesi.
+
+00:12:25.070 --> 00:12:26.010
+Uniforme e flessibile.
+
+00:12:26.270 --> 00:12:27.370
+Scegliere il modello di gestione.
+
+00:12:27.710 --> 00:12:28.730
+La scalabilità automatica
+
+00:12:28.730 --> 00:12:29.590
+gestisce l'aggiunta
+
+00:12:29.590 --> 00:12:30.750
+e la rimozione di macchine
+
+00:12:30.750 --> 00:12:31.650
+ma Azzurro deve sapere
+
+00:12:31.650 --> 00:12:32.550
+come gestire i membri
+
+00:12:32.550 --> 00:12:33.690
+del set di scalabilità.
+
+00:12:34.110 --> 00:12:34.810
+Questa scelta è chiamata
+
+00:12:34.810 --> 00:12:35.810
+modalità di orchestrazione.
+
+00:12:36.250 --> 00:12:37.030
+La selezioni quando crei
+
+00:12:37.030 --> 00:12:37.850
+il set di scalabilità
+
+00:12:37.850 --> 00:12:38.910
+e non puoi modificarla in seguito.
+
+00:12:39.190 --> 00:12:40.350
+Quindi non è una piccola casella
+
+00:12:40.350 --> 00:12:40.950
+da ignorare.
+
+00:12:41.810 --> 00:12:42.710
+Determina come Azzurro
+
+00:12:42.710 --> 00:12:43.910
+tratta ogni VM nel gruppo.
+
+00:12:44.110 --> 00:12:45.250
+Ci sono due scelte principali.
+
+00:12:45.350 --> 00:12:46.130
+Uniforme e flessibile.
+
+00:12:46.650 --> 00:12:47.690
+Uniforme è il modello classico
+
+00:12:47.690 --> 00:12:48.490
+di set di scalabilità.
+
+00:12:48.770 --> 00:12:49.670
+Nella modalità uniforme
+
+00:12:49.670 --> 00:12:50.750
+Azzurro tratta l'intero gruppo
+
+00:12:50.750 --> 00:12:51.490
+come un'unica flotta idea.
+
+00:12:51.770 --> 00:12:52.630
+Ogni istanza utilizza
+
+00:12:52.630 --> 00:12:53.710
+la stessa dimensione di VM,
+
+00:12:53.810 --> 00:12:54.370
+la stessa immagine,
+
+00:12:54.470 --> 00:12:55.450
+la stessa configurazione di rete
+
+00:12:55.450 --> 00:12:56.730
+e la stessa configurazione condivisa.
+
+00:12:57.010 --> 00:12:58.530
+Si pensa prima al set di scalabilità
+
+00:12:58.530 --> 00:12:59.550
+non alla singola VM
+
+00:12:59.550 --> 00:13:00.190
+e al suo interno.
+
+00:13:00.490 --> 00:13:01.210
+Questo si adatta a un lavoro
+
+00:13:01.210 --> 00:13:01.850
+in cui ogni macchina
+
+00:13:01.850 --> 00:13:02.970
+deve svolgere esattamente lo stesso.
+
+00:13:03.350 --> 00:13:04.450
+Immagina un sito web pubblico
+
+00:13:04.450 --> 00:13:05.930
+con diversi server web dietro di ESO.
+
+00:13:10.950 --> 00:13:11.990
+servizi dati condivisi.
+
+00:13:12.510 --> 00:13:13.830
+Quando Azzurro raggiunge una nuova istanza
+
+00:13:13.830 --> 00:13:14.770
+questa si unisce come un altro
+
+00:13:14.770 --> 00:13:15.490
+worker corrispondente.
+
+00:13:15.770 --> 00:13:16.450
+Modello uniforme
+
+00:13:16.450 --> 00:13:17.050
+mantiene semplice tale
+
+00:13:17.050 --> 00:13:18.430
+definisci il modello una volta
+
+00:13:18.430 --> 00:13:19.410
+e Azzur corrispondenti
+
+00:13:19.410 --> 00:13:20.250
+a partire da esso.
+
+00:13:21.190 --> 00:13:21.790
+Gli aggiornamenti
+
+00:13:21.790 --> 00:13:22.770
+e le variazioni di capacità
+
+00:13:22.770 --> 00:13:23.910
+si applicano al set di scalabilità
+
+00:13:23.910 --> 00:13:24.390
+come gruppo.
+
+00:13:24.590 --> 00:13:25.390
+Perfetto quando servono
+
+00:13:25.390 --> 00:13:26.590
+molte copie che rimangono identiche.
+
+00:13:27.050 --> 00:13:27.830
+Funziona diversamente.
+
+00:13:28.310 --> 00:13:29.490
+Con l'orchestrazione flessibile
+
+00:13:29.490 --> 00:13:30.490
+Azzurro offre più controllo
+
+00:13:30.490 --> 00:13:31.290
+sulle singole VM
+
+00:13:31.290 --> 00:13:32.070
+pur aggruppandole
+
+00:13:32.070 --> 00:13:33.170
+in un set di scalabilità
+
+00:13:33.170 --> 00:13:34.870
+per disponibilità e ridimensionamento.
+
+00:13:35.370 --> 00:13:36.070
+Gestisci le VM
+
+00:13:36.070 --> 00:13:36.750
+più come normali
+
+00:13:36.750 --> 00:13:37.630
+macchine virtuali Azzurro
+
+00:13:37.630 --> 00:13:38.530
+non come copie rigide
+
+00:13:38.530 --> 00:13:39.390
+con gli stessi limiti.
+
+00:13:40.070 --> 00:13:40.670
+Ciò offre spazio
+
+00:13:40.670 --> 00:13:41.370
+per carichi di lavoro
+
+00:13:41.370 --> 00:13:42.010
+in cui le macchine
+
+00:13:42.010 --> 00:13:43.290
+non devono essere tutte identiche.
+
+00:13:43.730 --> 00:13:44.070
+Ad esempio
+
+00:13:44.070 --> 00:13:45.070
+potresti dover combinare
+
+00:13:45.070 --> 00:13:45.950
+dimensioni di VM
+
+00:13:45.950 --> 00:13:47.050
+usare sia VM Azzurro
+
+00:13:47.050 --> 00:13:47.790
+normali che spot
+
+00:13:47.790 --> 00:13:48.570
+o mantenere un controllo
+
+00:13:48.570 --> 00:13:49.790
+più stretto su certe macchine.
+
+00:13:50.410 --> 00:13:51.550
+L'orchestrazione flessibile
+
+00:13:51.550 --> 00:13:52.630
+può distribuire le VM
+
+00:13:52.630 --> 00:13:53.510
+tra domini di errori
+
+00:13:53.510 --> 00:13:54.170
+in una regione
+
+00:13:54.170 --> 00:13:55.110
+o all'interno di una zona
+
+00:13:55.110 --> 00:13:55.810
+di disponibilità
+
+00:13:55.810 --> 00:13:56.510
+evitando di mettere
+
+00:13:56.510 --> 00:13:57.130
+tutte le copie
+
+00:13:57.130 --> 00:13:58.530
+sullo stesso hardware sottostante.
+
+00:13:58.970 --> 00:14:00.050
+Quindi quale dovresti scegliere?
+
+00:14:00.410 --> 00:14:01.150
+Per un principiante
+
+00:14:01.150 --> 00:14:02.610
+basta porsi una domanda semplice.
+
+00:14:03.130 --> 00:14:03.870
+Stai costruendo un pool
+
+00:14:03.870 --> 00:14:04.750
+ripetibile di macchine
+
+00:14:04.750 --> 00:14:05.250
+che svolgono
+
+00:14:05.250 --> 00:14:06.270
+tutte lo stesso lavoro?
+
+00:14:06.790 --> 00:14:07.550
+Se la risposta è sì
+
+00:14:07.550 --> 00:14:08.410
+un set di scalabilità
+
+00:14:08.410 --> 00:14:09.590
+spesso si adatta molto bene.
+
+00:14:10.830 --> 00:14:11.650
+Uniform può essere
+
+00:14:11.650 --> 00:14:12.470
+una scelta naturale
+
+00:14:12.470 --> 00:14:13.390
+per un front-end web
+
+00:14:13.390 --> 00:14:14.150
+un livello API
+
+00:14:14.150 --> 00:14:15.170
+o un gruppo di worker
+
+00:14:15.170 --> 00:14:15.670
+che elaborano
+
+00:14:15.670 --> 00:14:16.670
+lo stesso tipo di attività
+
+00:14:16.670 --> 00:14:17.090
+in background.
+
+00:14:17.810 --> 00:14:18.670
+Ogni stanza parte
+
+00:14:18.670 --> 00:14:19.510
+dalla stessa immagine
+
+00:14:19.510 --> 00:14:20.010
+approvata
+
+00:14:20.010 --> 00:14:20.890
+e si unisce allo stesso pool.
+
+00:14:21.230 --> 00:14:22.210
+Se un server necessita
+
+00:14:22.210 --> 00:14:23.010
+di software speciale
+
+00:14:23.010 --> 00:14:23.710
+una configurazione
+
+00:14:23.710 --> 00:14:24.650
+disco personalizzata
+
+00:14:24.650 --> 00:14:25.210
+ha un ruolo unico
+
+00:14:25.210 --> 00:14:26.390
+che nessun'altra macchina condivide
+
+00:14:26.390 --> 00:14:27.150
+una VM standardona
+
+00:14:27.150 --> 00:14:27.770
+ha spesso più senso.
+
+00:14:27.770 --> 00:14:29.330
+Non serve un set di scalabilità
+
+00:14:29.330 --> 00:14:29.790
+solo perché
+
+00:14:29.790 --> 00:14:30.770
+ha delle macchine virtuali.
+
+00:14:30.990 --> 00:14:31.810
+Un set di scalabilità
+
+00:14:31.810 --> 00:14:32.130
+è utile
+
+00:14:32.130 --> 00:14:32.650
+quando le copie
+
+00:14:32.650 --> 00:14:33.290
+devono aumentare
+
+00:14:33.290 --> 00:14:33.710
+e diminuire
+
+00:14:33.710 --> 00:14:34.070
+ed eseguire
+
+00:14:34.070 --> 00:14:34.810
+lo stesso carico di lavoro.
+
+00:14:34.990 --> 00:14:35.610
+Non trasformerà
+
+00:14:35.610 --> 00:14:36.130
+ogni server
+
+00:14:36.130 --> 00:14:36.710
+in un candidato
+
+00:14:36.710 --> 00:14:38.010
+per il ridimensionamento automatico.
+
+00:14:38.090 --> 00:14:38.890
+I carichi di lavoro stateless
+
+00:14:38.890 --> 00:14:39.810
+solitamente si adattano meglio
+
+00:14:39.810 --> 00:14:40.190
+a questo modo.
+
+00:14:40.450 --> 00:14:41.090
+Un front-end web
+
+00:14:41.090 --> 00:14:41.930
+può ricevere una richiesta
+
+00:14:41.930 --> 00:14:43.150
+su qualsiasi VM disponibile.
+
+00:14:43.210 --> 00:14:44.050
+Una più a essere eseguita
+
+00:14:44.050 --> 00:14:45.370
+su diverse istanze corrispondenti.
+
+00:14:45.890 --> 00:14:46.450
+I worker batch
+
+00:14:46.450 --> 00:14:47.110
+estraggono il lavoro
+
+00:14:47.110 --> 00:14:47.610
+da una coda
+
+00:14:47.610 --> 00:14:48.150
+lo elaborano
+
+00:14:48.150 --> 00:14:49.330
+e passano a un elemento successivo.
+
+00:14:49.930 --> 00:14:50.790
+Processi di elaborazione
+
+00:14:50.790 --> 00:14:51.210
+back-end
+
+00:14:51.210 --> 00:14:51.930
+aggiungono worker
+
+00:14:51.930 --> 00:14:52.930
+quando c'è più lavoro in attesa
+
+00:14:52.930 --> 00:14:53.390
+e li rimuovono
+
+00:14:53.390 --> 00:14:54.190
+quando la coda si sviluppa.
+
+00:14:54.210 --> 00:14:54.870
+Quei carichi di lavoro
+
+00:14:54.870 --> 00:14:55.430
+possono gestire
+
+00:14:55.430 --> 00:14:56.330
+la creazione di una VM.
+
+00:14:56.790 --> 00:14:57.250
+I carichi di lavoro
+
+00:14:57.250 --> 00:14:57.890
+stateful richiedono
+
+00:14:57.890 --> 00:14:58.430
+maggior riflessio.
+
+00:14:58.770 --> 00:14:59.730
+Se un'applicazione archivi
+
+00:14:59.730 --> 00:15:00.490
+ha dati importanti
+
+00:15:00.490 --> 00:15:01.270
+solo sul disco locale
+
+00:15:01.270 --> 00:15:01.830
+di una VM
+
+00:15:01.830 --> 00:15:03.050
+la rimozione di tale VM
+
+00:15:03.050 --> 00:15:04.110
+durante il ridimensionamento
+
+00:15:04.110 --> 00:15:04.610
+può eliminare
+
+00:15:04.610 --> 00:15:05.510
+l'accesso a quei dati.
+
+00:15:05.810 --> 00:15:06.230
+Un database
+
+00:15:06.230 --> 00:15:07.250
+un file server
+
+00:15:07.250 --> 00:15:07.710
+o un'app
+
+00:15:07.710 --> 00:15:08.170
+che dipende
+
+00:15:08.170 --> 00:15:08.970
+da una singola macchina
+
+00:15:08.970 --> 00:15:09.950
+richiedono un piano chiaro
+
+00:15:09.950 --> 00:15:10.450
+per la replica
+
+00:15:10.450 --> 00:15:11.590
+e il ripristino dei dati
+
+00:15:11.590 --> 00:15:12.570
+prima di essere inseriti
+
+00:15:12.570 --> 00:15:13.690
+in un set di scalabilità.
+
+00:15:13.690 --> 00:15:15.390
+L'orchestrazione flessibile
+
+00:15:15.390 --> 00:15:15.990
+può sopportare
+
+00:15:15.990 --> 00:15:16.630
+carichi di lavoro
+
+00:15:16.630 --> 00:15:17.070
+che richiedono
+
+00:15:17.070 --> 00:15:17.890
+un controllo individuale
+
+00:15:17.890 --> 00:15:18.710
+maggiore sulle VM
+
+00:15:18.710 --> 00:15:19.910
+inclusi le applicazioni stateful
+
+00:15:19.910 --> 00:15:20.770
+ma non elimina
+
+00:15:20.770 --> 00:15:21.790
+la necessità di pianificare
+
+00:15:21.790 --> 00:15:23.090
+dove risiedono i dati.
+
+00:15:23.170 --> 00:15:23.810
+Se il set di scalabilità
+
+00:15:23.810 --> 00:15:24.390
+gestisce computer
+
+00:15:24.390 --> 00:15:25.330
+la tua applicazione
+
+00:15:25.330 --> 00:15:26.130
+deve comunque gestire
+
+00:15:26.130 --> 00:15:26.590
+le informazioni
+
+00:15:26.590 --> 00:15:27.570
+che quel computer utilizza.
+
+00:15:27.930 --> 00:15:28.790
+Potresti già utilizzare
+
+00:15:28.790 --> 00:15:29.750
+i set di scalabilità
+
+00:15:29.750 --> 00:15:30.750
+senza accorgertene.
+
+00:15:31.150 --> 00:15:32.090
+Proprio come il tuo servizio
+
+00:15:32.090 --> 00:15:32.590
+Kubernetes
+
+00:15:32.590 --> 00:15:33.710
+spesso chiamato HS
+
+00:15:33.710 --> 00:15:35.050
+utilizza set di scalabilità
+
+00:15:35.050 --> 00:15:35.950
+di macchine virtuali
+
+00:15:35.950 --> 00:15:36.870
+per i suoi nodi di lavoro
+
+00:15:36.870 --> 00:15:37.470
+lo fa anche
+
+00:15:37.470 --> 00:15:38.650
+Azure Service Fabric
+
+00:15:38.650 --> 00:15:40.230
+In entrambi i casi
+
+00:15:40.230 --> 00:15:41.130
+la piattaforma più ampia
+
+00:15:41.130 --> 00:15:42.330
+necessità di un pool di macchine
+
+00:15:42.330 --> 00:15:43.290
+da gestire e far crescere
+
+00:15:43.290 --> 00:15:43.830
+quando è richiesta
+
+00:15:43.830 --> 00:15:45.010
+maggiore potenza di calcio.
+
+00:15:45.070 --> 00:15:45.850
+La stessa idea di base
+
+00:15:45.850 --> 00:15:47.350
+un set di scalabilità
+
+00:15:47.350 --> 00:15:48.090
+fornisce ad Azure
+
+00:15:48.090 --> 00:15:48.730
+un gruppo gestito
+
+00:15:48.730 --> 00:15:49.570
+di unità di calcolo
+
+00:15:49.570 --> 00:15:50.370
+mentre il servizio
+
+00:15:50.370 --> 00:15:51.230
+sovrastante decide
+
+00:15:51.230 --> 00:15:52.150
+quale lavoro deve svolgere
+
+00:15:52.150 --> 00:15:53.190
+ciascuna unità.
+
+00:15:53.230 --> 00:15:53.870
+Una volta scelto
+
+00:15:53.870 --> 00:15:55.010
+il modello di gestione corretto
+
+00:15:55.010 --> 00:15:56.190
+sorge subito un'altra domanda
+
+00:15:56.190 --> 00:15:57.470
+come si aggiorna l'app
+
+00:15:57.470 --> 00:15:58.810
+o si riparano le istanze guaste
+
+00:15:58.810 --> 00:16:00.070
+senza mettere fuori servizio
+
+00:16:00.070 --> 00:16:00.930
+l'intero gruppo?
+
+00:16:01.550 --> 00:16:02.430
+Mantenere la flotta in salute
+
+00:16:02.430 --> 00:16:03.570
+durante guasti e aggiornamenti
+
+00:16:03.570 --> 00:16:05.010
+Quindi come mantieni in salute
+
+00:16:05.010 --> 00:16:06.290
+la tua flotta di macchine virtuali
+
+00:16:06.290 --> 00:16:07.130
+quando qualcosa si rompe
+
+00:16:07.130 --> 00:16:07.970
+in eccessi di aggiornamenti?
+
+00:16:08.290 --> 00:16:09.170
+Analizziamo nel dettaglio
+
+00:16:09.170 --> 00:16:10.450
+Hai un set di scalabilità
+
+00:16:10.450 --> 00:16:11.410
+con diverse istanze VM
+
+00:16:11.410 --> 00:16:12.370
+ma queste eseguono
+
+00:16:12.370 --> 00:16:13.070
+sistemi operativi
+
+00:16:13.070 --> 00:16:14.090
+applicazioni e aggiornamenti
+
+00:16:14.090 --> 00:16:15.310
+e possono verificarsi dei guasti
+
+00:16:15.310 --> 00:16:16.630
+e possono verificarsi dei guasti
+
+00:16:16.630 --> 00:16:17.550
+È la realtà
+
+00:16:17.550 --> 00:16:18.910
+Qui è dove Azure aiuta
+
+00:16:18.910 --> 00:16:20.510
+Configuri controlli integrità
+
+00:16:20.510 --> 00:16:21.430
+che segnalano ad Azure
+
+00:16:21.430 --> 00:16:22.070
+quando un'istanza
+
+00:16:22.070 --> 00:16:23.390
+smette di funzionare correttamente
+
+00:16:23.390 --> 00:16:24.650
+Se il segnale di integrità
+
+00:16:24.650 --> 00:16:25.970
+indica che una VM non è sana
+
+00:16:25.970 --> 00:16:26.850
+Azure la sostituisce
+
+00:16:26.850 --> 00:16:27.590
+con una nuova basata
+
+00:16:27.590 --> 00:16:28.290
+sulla configurazione
+
+00:16:28.290 --> 00:16:29.070
+del set di scalabilità
+
+00:16:29.070 --> 00:16:30.130
+L'idea è semplice
+
+00:16:30.130 --> 00:16:31.150
+Invece di lasciare
+
+00:16:31.150 --> 00:16:32.330
+una macchina guasta nel gruppo
+
+00:16:32.330 --> 00:16:33.570
+affinché qualcuno non se ne accorge
+
+00:16:33.570 --> 00:16:35.030
+Azure rimuove la copia fallita
+
+00:16:35.030 --> 00:16:36.150
+e ne avvia una sostitutiva
+
+00:16:36.150 --> 00:16:37.850
+che parte dalla configurazione approvata
+
+00:16:37.850 --> 00:16:38.950
+Ma ecco il punto
+
+00:16:38.950 --> 00:16:39.890
+Funziona solo
+
+00:16:39.890 --> 00:16:40.910
+se il segnale di integrità
+
+00:16:40.910 --> 00:16:42.030
+ha un significato reale e utile
+
+00:16:42.030 --> 00:16:43.510
+Il fatto che una VM sia accesa
+
+00:16:43.510 --> 00:16:44.150
+non dimostra
+
+00:16:44.150 --> 00:16:45.150
+che l'applicazione funzioni
+
+00:16:45.150 --> 00:16:46.750
+Hai bisogno di un controllo di integrità
+
+00:16:46.750 --> 00:16:47.230
+che verifichi
+
+00:16:47.230 --> 00:16:48.030
+se il servizio risponde
+
+00:16:48.030 --> 00:16:48.990
+effettivamente come ti aspetta
+
+00:16:48.990 --> 00:16:49.770
+Per un sito web
+
+00:16:49.770 --> 00:16:50.430
+potrebbe significare
+
+00:16:50.430 --> 00:16:51.390
+controllare una pagina di stato
+
+00:16:51.390 --> 00:16:52.030
+Per un API
+
+00:16:52.030 --> 00:16:52.790
+potrebbe significare
+
+00:16:52.790 --> 00:16:54.010
+controllare un semplice end point
+
+00:16:54.010 --> 00:16:54.870
+che conferma che l'app
+
+00:16:54.870 --> 00:16:55.930
+può accettare richieste
+
+00:16:55.930 --> 00:16:57.410
+Considera il controllo di integrità
+
+00:16:57.410 --> 00:16:58.170
+come un test reale
+
+00:16:58.170 --> 00:17:00.290
+Ora, gli aggiornamenti
+
+00:17:00.290 --> 00:17:01.250
+presentano un problema simile
+
+00:17:01.250 --> 00:17:02.090
+Magari hai bisogno
+
+00:17:02.090 --> 00:17:02.830
+di una nuova versione
+
+00:17:02.830 --> 00:17:03.390
+dell'applicazione
+
+00:17:03.390 --> 00:17:04.450
+di un aggiornamento di sicurezza
+
+00:17:04.450 --> 00:17:04.950
+o di una immagine
+
+00:17:04.950 --> 00:17:06.430
+Se sostituisci ogni VM
+
+00:17:06.430 --> 00:17:07.750
+esattamente nello stesso momento
+
+00:17:07.750 --> 00:17:09.690
+elimini tutta la tua capacità disponibile
+
+00:17:09.690 --> 00:17:10.890
+Questo vanifica
+
+00:17:10.890 --> 00:17:11.490
+l'intero scopo
+
+00:17:11.490 --> 00:17:12.390
+di avere più istanze
+
+00:17:12.390 --> 00:17:13.590
+Gli aggiornamenti graduali
+
+00:17:13.590 --> 00:17:14.010
+lo evitano
+
+00:17:14.010 --> 00:17:14.890
+Azure aggiorna
+
+00:17:14.890 --> 00:17:16.330
+una parte del set di scalabilità
+
+00:17:16.330 --> 00:17:17.450
+mentre le istanze rimanenti
+
+00:17:17.450 --> 00:17:18.790
+continuano a gestire il traffico
+
+00:17:18.790 --> 00:17:20.170
+Una volta che il gruppo aggiornato
+
+00:17:20.170 --> 00:17:20.810
+risulta integro
+
+00:17:20.810 --> 00:17:22.110
+Azure passa alla parte successiva
+
+00:17:22.110 --> 00:17:23.650
+L'approccio esatto
+
+00:17:23.650 --> 00:17:24.910
+dipende dalla configurazione
+
+00:17:24.910 --> 00:17:25.910
+ma il concetto pratico
+
+00:17:25.910 --> 00:17:26.770
+rimane lo stesso
+
+00:17:26.770 --> 00:17:28.230
+Modifica il gruppo a tappe
+
+00:17:28.230 --> 00:17:29.090
+non tutto in una volta
+
+00:17:29.090 --> 00:17:30.090
+Anche l'immagine
+
+00:17:30.090 --> 00:17:30.830
+e la configurazione
+
+00:17:30.830 --> 00:17:31.810
+devono rimanere coerenti
+
+00:17:31.810 --> 00:17:32.910
+Quando Azure crea
+
+00:17:32.910 --> 00:17:33.850
+una VM sostitutiva
+
+00:17:33.850 --> 00:17:34.690
+o aggiunge capacità
+
+00:17:34.690 --> 00:17:35.350
+durante un picco
+
+00:17:35.350 --> 00:17:36.430
+deve partire con la versione
+
+00:17:36.430 --> 00:17:37.270
+e le impostazioni corrette
+
+00:17:37.270 --> 00:17:37.750
+dell'applicazione
+
+00:17:37.750 --> 00:17:38.910
+Se metà delle istanze
+
+00:17:38.910 --> 00:17:39.610
+esegue una versione
+
+00:17:39.610 --> 00:17:40.110
+e metà un'altra
+
+00:17:40.110 --> 00:17:40.990
+i clienti potrebbero vedere
+
+00:17:40.990 --> 00:17:41.750
+risultati diversi
+
+00:17:41.750 --> 00:17:42.430
+a seconda della VM
+
+00:17:42.430 --> 00:17:43.430
+che gestisce la loro richiesta
+
+00:17:43.430 --> 00:17:44.310
+Prendi la creazione
+
+00:17:44.310 --> 00:17:44.930
+della VM e ripeti
+
+00:17:44.930 --> 00:17:46.310
+Utilizza l'immagine nota
+
+00:17:46.310 --> 00:17:47.910
+e un processo di configurazione affidabile
+
+00:17:47.910 --> 00:17:48.690
+Quindi verifica
+
+00:17:48.690 --> 00:17:49.530
+che una nuova istanza
+
+00:17:49.530 --> 00:17:50.290
+possa avviarsi
+
+00:17:50.290 --> 00:17:51.070
+e unirsi alla rete
+
+00:17:51.070 --> 00:17:51.870
+superare il controllo
+
+00:17:51.870 --> 00:17:52.330
+di integrità
+
+00:17:52.330 --> 00:17:54.350
+e lavorare senza interventi manuali
+
+00:17:54.350 --> 00:17:55.230
+I guasti non avvengono
+
+00:17:55.230 --> 00:17:56.210
+solo all'interno di una VM
+
+00:17:56.210 --> 00:17:57.690
+Una zona di disponibilità
+
+00:17:57.690 --> 00:17:58.730
+ti offre una posizione fisica
+
+00:17:58.730 --> 00:17:59.410
+separata all'interno
+
+00:17:59.410 --> 00:18:00.210
+di una regione azzura
+
+00:18:00.210 --> 00:18:01.770
+Quando posizioni le istanze
+
+00:18:01.770 --> 00:18:02.510
+tra zone diverse
+
+00:18:02.510 --> 00:18:03.550
+un problema in una posizione
+
+00:18:03.550 --> 00:18:04.270
+non mette fuori uso
+
+00:18:04.270 --> 00:18:05.310
+tutti i server dell'applicazione
+
+00:18:05.310 --> 00:18:06.330
+Le altre istanze
+
+00:18:06.330 --> 00:18:06.950
+in un'altra zona
+
+00:18:06.950 --> 00:18:08.090
+possono continuare a funzionare
+
+00:18:08.090 --> 00:18:08.930
+se il resto del design
+
+00:18:08.930 --> 00:18:10.130
+supporta tale percorso
+
+00:18:10.130 --> 00:18:11.350
+Il posizionamento
+
+00:18:11.350 --> 00:18:12.410
+riduce il rischio condiviso
+
+00:18:12.410 --> 00:18:13.070
+ma non sostituisce
+
+00:18:13.070 --> 00:18:13.710
+il monitoraggio
+
+00:18:13.710 --> 00:18:15.010
+Devi comunque tenere d'occhio
+
+00:18:15.010 --> 00:18:15.830
+il livello della CPU
+
+00:18:15.830 --> 00:18:16.810
+i tempi di risposta
+
+00:18:16.810 --> 00:18:17.530
+dell'applicazione
+
+00:18:17.530 --> 00:18:18.390
+i tassi di errore
+
+00:18:18.390 --> 00:18:19.350
+e il numero di istanze attive
+
+00:18:19.350 --> 00:18:20.950
+Dopo un evento di scalabilità
+
+00:18:20.950 --> 00:18:22.130
+controlla se le nuove VM
+
+00:18:22.130 --> 00:18:22.730
+sono integre
+
+00:18:22.730 --> 00:18:23.550
+e se i tempi di risposta
+
+00:18:23.550 --> 00:18:24.190
+sono migliorati
+
+00:18:24.190 --> 00:18:25.430
+Dopo un aggiornamento
+
+00:18:25.430 --> 00:18:26.510
+controlla se gli errori
+
+00:18:26.510 --> 00:18:27.110
+sono aumentati
+
+00:18:27.110 --> 00:18:28.110
+e se le istanze aggiornate
+
+00:18:28.110 --> 00:18:28.710
+si comportano
+
+00:18:28.710 --> 00:18:29.590
+come quelle precedenti
+
+00:18:29.590 --> 00:18:30.750
+Un set di scalabilità
+
+00:18:30.750 --> 00:18:31.610
+può aggiungere capacità
+
+00:18:31.610 --> 00:18:32.290
+ma non può riparare
+
+00:18:32.290 --> 00:18:33.130
+un'applicazione lenta
+
+00:18:33.130 --> 00:18:34.210
+Se ogni VM
+
+00:18:34.210 --> 00:18:34.790
+passa il tempo
+
+00:18:34.790 --> 00:18:35.530
+ad attendere una query
+
+00:18:35.530 --> 00:18:36.070
+inefficiente
+
+00:18:36.070 --> 00:18:37.250
+o un servizio esterno bloccato
+
+00:18:37.250 --> 00:18:37.950
+aggiungere copie
+
+00:18:37.950 --> 00:18:39.010
+creerà solo più pressione
+
+00:18:39.010 --> 00:18:39.950
+sullo stesso problema
+
+00:18:39.950 --> 00:18:41.450
+Individua il collo di bottiglia
+
+00:18:41.450 --> 00:18:42.130
+prima di considerare
+
+00:18:42.130 --> 00:18:43.090
+la scalabilità orizzontale
+
+00:18:47.530 --> 00:18:48.170
+set di scalabilità
+
+00:18:48.170 --> 00:18:49.050
+solo perché desideri
+
+00:18:49.050 --> 00:18:49.930
+maggiore disponibilità
+
+00:18:49.930 --> 00:18:51.730
+Questi carichi di lavoro
+
+00:18:51.730 --> 00:18:52.850
+richiedono un piano accurato
+
+00:18:52.850 --> 00:18:53.830
+su dove risiedono i dati
+
+00:18:53.830 --> 00:18:54.710
+come rimangono coerenti
+
+00:18:54.710 --> 00:18:55.310
+cosa succede
+
+00:18:55.310 --> 00:18:55.930
+quando un'istanza
+
+00:18:55.930 --> 00:18:57.230
+viene rimossa o sostituita
+
+00:18:57.230 --> 00:18:58.950
+Azure può ricreare una VM
+
+00:18:58.950 --> 00:18:59.790
+ma non può indovinare
+
+00:18:59.790 --> 00:19:00.630
+quali file locali
+
+00:19:00.630 --> 00:19:01.150
+l'applicazione
+
+00:19:01.150 --> 00:19:02.150
+dovesse conservare
+
+00:19:02.150 --> 00:19:05.340
+Quando utilizzare
+
+00:19:05.340 --> 00:19:06.320
+un set di scalabilità?
+
+00:19:06.700 --> 00:19:07.380
+Quindi quando dovresti
+
+00:19:07.380 --> 00:19:08.160
+effettivamente scegliere
+
+00:19:08.160 --> 00:19:08.880
+un set di scalabilità
+
+00:19:08.880 --> 00:19:09.740
+di macchine virtuali?
+
+00:19:09.820 --> 00:19:10.880
+Analizziamolo nel dettaglio
+
+00:19:10.880 --> 00:19:11.420
+Usane 1
+
+00:19:11.420 --> 00:19:11.960
+quando hai bisogno
+
+00:19:11.960 --> 00:19:13.000
+di diverse macchine virtuali
+
+00:19:13.000 --> 00:19:13.760
+simili per gestire
+
+00:19:13.760 --> 00:19:14.500
+un carico di lavoro
+
+00:19:14.500 --> 00:19:15.340
+che cambia nel tempo
+
+00:19:15.340 --> 00:19:16.640
+Le macchine devono eseguire
+
+00:19:16.640 --> 00:19:17.520
+lo stesso tipo di app
+
+00:19:17.520 --> 00:19:18.620
+a partire da una configurazione
+
+00:19:18.620 --> 00:19:19.100
+ripetibile
+
+00:19:19.100 --> 00:19:19.820
+e apparire o scompare
+
+00:19:19.820 --> 00:19:20.260
+in sicurezza
+
+00:19:20.260 --> 00:19:20.820
+al variare domani
+
+00:19:20.820 --> 00:19:22.000
+Un sito web pubblico
+
+00:19:22.000 --> 00:19:22.740
+è un esempio comune
+
+00:19:22.740 --> 00:19:23.960
+I visitatori arrivano
+
+00:19:23.960 --> 00:19:24.660
+in orari diversi
+
+00:19:24.660 --> 00:19:25.120
+e il loro numero
+
+00:19:25.120 --> 00:19:25.960
+può cambiare rapidamente
+
+00:19:25.960 --> 00:19:27.080
+Un set di scalabilità
+
+00:19:27.080 --> 00:19:27.840
+ti consente di avviare
+
+00:19:27.840 --> 00:19:28.480
+più server web
+
+00:19:28.480 --> 00:19:29.320
+quando la domanda aumenta
+
+00:19:29.320 --> 00:19:30.360
+e di ridurli quando capi
+
+00:19:30.360 --> 00:19:31.480
+Anche un'app può essere adatta
+
+00:19:31.480 --> 00:19:32.820
+Forse la tua app mobile
+
+00:19:32.820 --> 00:19:33.740
+invia richieste a un API
+
+00:19:33.740 --> 00:19:34.460
+tutto il giorno
+
+00:19:34.460 --> 00:19:35.440
+ma l'utilizzo aumenta
+
+00:19:35.440 --> 00:19:36.420
+durante la pausa pranzo
+
+00:19:36.420 --> 00:19:37.000
+o dopo il lancio
+
+00:19:37.000 --> 00:19:37.680
+di una nuova funzione
+
+00:19:37.680 --> 00:19:39.040
+Se qualsiasi istanza integra
+
+00:19:39.040 --> 00:19:40.000
+può rispondere alla richiesta
+
+00:19:40.000 --> 00:19:40.880
+un set di scalabilità
+
+00:19:40.880 --> 00:19:41.400
+ti offre un pool
+
+00:19:41.400 --> 00:19:42.660
+di server API corrispondenti
+
+00:19:42.660 --> 00:19:43.760
+Anche i worker di coda
+
+00:19:43.760 --> 00:19:44.540
+sono un'ottima soluzione
+
+00:19:44.540 --> 00:19:45.500
+Immagina che un'app
+
+00:19:45.500 --> 00:19:46.940
+riceva ordini, file, messaggi
+
+00:19:46.940 --> 00:19:47.980
+e li inserisca in una coda
+
+00:19:47.980 --> 00:19:49.800
+Quando la coda aumenta
+
+00:19:49.800 --> 00:19:50.680
+più VM worker
+
+00:19:50.680 --> 00:19:52.080
+possono farsi carico del lavoro
+
+00:19:52.080 --> 00:19:53.560
+Quando la coda si svuota
+
+00:19:53.560 --> 00:19:54.540
+non è necessario
+
+00:19:54.540 --> 00:19:55.200
+avere lo stesso numero
+
+00:19:55.200 --> 00:19:56.060
+di worker in esecuzione
+
+00:19:56.060 --> 00:19:57.320
+I processi batch irripetibili
+
+00:19:57.320 --> 00:19:58.280
+seguono lo stesso schema
+
+00:19:58.280 --> 00:19:59.720
+Potresti dover elaborare
+
+00:19:59.720 --> 00:20:00.560
+un grande gruppo di file
+
+00:20:00.560 --> 00:20:01.160
+durante la notte
+
+00:20:01.160 --> 00:20:02.380
+generare report a fine mese
+
+00:20:02.380 --> 00:20:03.140
+o preparare dati
+
+00:20:03.140 --> 00:20:03.920
+per un altro sistema
+
+00:20:03.920 --> 00:20:05.260
+Più istanze VM
+
+00:20:05.260 --> 00:20:06.340
+possono elaborare più lavoro
+
+00:20:06.340 --> 00:20:07.140
+contemporaneamente
+
+00:20:07.140 --> 00:20:08.000
+a patto che ogni worker
+
+00:20:08.000 --> 00:20:09.120
+possa gestire separatamente
+
+00:20:09.120 --> 00:20:09.860
+una parte del carico
+
+00:20:09.860 --> 00:20:11.000
+Ma con una singola VM
+
+00:20:11.000 --> 00:20:11.500
+ha comunque suo
+
+00:20:11.500 --> 00:20:12.920
+Sceglila quando il server
+
+00:20:12.920 --> 00:20:14.540
+richiede una configurazione speciale
+
+00:20:14.540 --> 00:20:15.300
+quando esegue un carico
+
+00:20:15.300 --> 00:20:16.580
+di lavoro piccolo e costante
+
+00:20:16.580 --> 00:20:17.520
+o quando devi gestirlo
+
+00:20:17.520 --> 00:20:18.660
+separatamente dagli altri
+
+00:20:18.660 --> 00:20:20.140
+Un server di sviluppo
+
+00:20:20.140 --> 00:20:21.160
+una piccola app interna
+
+00:20:21.160 --> 00:20:22.240
+o un server con un ruolo unico
+
+00:20:22.240 --> 00:20:23.220
+potrebbero non necessitare
+
+00:20:23.220 --> 00:20:24.120
+di un set di scalabilità
+
+00:20:24.120 --> 00:20:25.380
+Ora, prima di scegliere
+
+00:20:25.380 --> 00:20:26.800
+poniti queste quattro domande
+
+00:20:26.800 --> 00:20:28.820
+Una richiesta o un elemento di lavoro
+
+00:20:28.820 --> 00:20:29.320
+può raggiungere
+
+00:20:29.320 --> 00:20:30.360
+qualsiasi istanza in gruppo
+
+00:20:30.360 --> 00:20:31.300
+Carico di lavoro aumenta
+
+00:20:31.300 --> 00:20:32.160
+e diminuisce a sufficienza
+
+00:20:32.160 --> 00:20:32.740
+da giustificare
+
+00:20:32.740 --> 00:20:34.040
+raggiunte la rimozione di VM
+
+00:20:34.040 --> 00:20:35.380
+Ogni nuova istanza
+
+00:20:35.380 --> 00:20:36.220
+può partire dalla stessa
+
+00:20:36.220 --> 00:20:37.520
+immagine standard e configurazione
+
+00:20:37.520 --> 00:20:38.480
+Tei dati importanti
+
+00:20:38.480 --> 00:20:39.300
+possono risiedere altrove
+
+00:20:39.300 --> 00:20:40.100
+rispetto al disco locale
+
+00:20:40.100 --> 00:20:40.880
+di una singola VM?
+
+00:20:41.700 --> 00:20:42.520
+Se puoi rispondere di sì
+
+00:20:42.520 --> 00:20:43.600
+probabilmente è un carico di lavoro
+
+00:20:43.600 --> 00:20:44.840
+adatto a un set di scalabilità
+
+00:20:44.840 --> 00:20:45.640
+La tua applicazione
+
+00:20:45.640 --> 00:20:46.660
+incestita anche di servizi
+
+00:20:46.660 --> 00:20:47.900
+condivisi attorno alle istanze VM
+
+00:20:47.900 --> 00:20:49.020
+Mantieni i dati aziendali
+
+00:20:49.020 --> 00:20:49.480
+in un database
+
+00:20:49.480 --> 00:20:50.900
+creato apposentemente per questo scopo
+
+00:20:50.900 --> 00:20:51.880
+Archivi e file condivisi
+
+00:20:51.880 --> 00:20:52.360
+in uno spazio
+
+00:20:52.360 --> 00:20:52.980
+a cui ogni istanza
+
+00:20:52.980 --> 00:20:54.100
+possa accedere quando necessario
+
+00:20:54.100 --> 00:20:55.340
+Conserva le impostazioni dell'app
+
+00:20:55.340 --> 00:20:55.780
+e i segreti
+
+00:20:55.780 --> 00:20:56.400
+dove la nuova VM
+
+00:20:56.400 --> 00:20:57.460
+possa recuperare in sicurezza
+
+00:20:57.460 --> 00:20:58.060
+In questo modo
+
+00:20:58.060 --> 00:20:59.040
+un'istanza può sparire
+
+00:20:59.040 --> 00:21:00.020
+senza portare con sé
+
+00:21:00.020 --> 00:21:00.600
+l'unica copia
+
+00:21:00.600 --> 00:21:01.560
+di qualcosa di importante
+
+00:21:01.560 --> 00:21:02.380
+Inizia in piccolo
+
+00:21:02.380 --> 00:21:03.240
+e usa dati reali
+
+00:21:03.240 --> 00:21:04.320
+Imposta un conteggio minimo
+
+00:21:04.320 --> 00:21:05.520
+che mantenga l'app disponibile
+
+00:21:05.520 --> 00:21:06.840
+Imposta un conteggio massimo
+
+00:21:06.840 --> 00:21:07.620
+che rientri nel tuo budget
+
+00:21:07.620 --> 00:21:08.800
+e ne carica prissi
+
+00:21:08.800 --> 00:21:09.680
+Osserva cosa succede
+
+00:21:09.680 --> 00:21:10.760
+durante il traffico normale
+
+00:21:10.760 --> 00:21:11.500
+i periodi intensi
+
+00:21:11.500 --> 00:21:12.300
+i test pianificati
+
+00:21:12.300 --> 00:21:13.340
+Quindi regola le regole
+
+00:21:13.340 --> 00:21:13.920
+in base a ciò di cui
+
+00:21:13.920 --> 00:21:14.260
+la tua app
+
+00:21:14.260 --> 00:21:15.080
+realmente bisogna
+
+00:21:15.080 --> 00:21:16.000
+Un set di scalabilità
+
+00:21:16.000 --> 00:21:16.840
+di macchine virtuali
+
+00:21:16.840 --> 00:21:18.000
+trasforma computer separati
+
+00:21:18.000 --> 00:21:18.700
+in un pool gestito
+
+00:21:18.700 --> 00:21:19.820
+dove Azure può aggiungere
+
+00:21:19.820 --> 00:21:20.780
+rimuovere e sostituire
+
+00:21:20.780 --> 00:21:22.040
+le istanze VM corrispondenti
+
+00:21:22.040 --> 00:21:22.600
+senza chiederti
+
+00:21:22.600 --> 00:21:24.100
+di ricostruire il gruppo manualmente
+
+00:21:24.100 --> 00:21:25.980
+Conclusione prossima
+
+00:21:25.980 --> 00:21:26.720
+pila di conoscenza
+
+00:21:26.720 --> 00:21:27.780
+Quindi qual è il concetto
+
+00:21:27.780 --> 00:21:28.220
+fondamentale
+
+00:21:28.220 --> 00:21:28.840
+dei set di scalabilità?
+
+00:21:29.180 --> 00:21:29.580
+Pertanto
+
+00:21:29.580 --> 00:21:30.340
+quando hai molti server
+
+00:21:30.340 --> 00:21:31.300
+applicativi identici
+
+00:21:31.300 --> 00:21:31.880
+e devi gestire
+
+00:21:31.880 --> 00:21:32.800
+una domanda fluttuante
+
+00:21:32.800 --> 00:21:33.860
+senza gestire ogni VM
+
+00:21:33.860 --> 00:21:34.580
+individualmente
+
+00:21:34.580 --> 00:21:35.260
+risparmi tempo
+
+00:21:35.260 --> 00:21:35.920
+e grattacapi
+
+00:21:35.920 --> 00:21:36.960
+iscriviti sulla tua
+
+00:21:36.960 --> 00:21:38.180
+piattaforma podcast preferita
+
+00:21:38.180 --> 00:21:39.000
+poi ascolta l'episodio
+
+00:21:39.000 --> 00:21:39.860
+su Azure Load Balance
+
+00:21:39.860 --> 00:21:41.080
+Vedrai come un unico
+
+00:21:41.080 --> 00:21:41.740
+indirizzo pubblico
+
+00:21:41.740 --> 00:21:42.360
+invia il traffico
+
+00:21:42.360 --> 00:21:42.980
+al server integro
