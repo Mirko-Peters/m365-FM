@@ -361,7 +361,8 @@ def encrypt_keys(doc, f):
 def decrypt_keys(blob, f):
     from cryptography.fernet import InvalidToken
     try:
-        return json.loads(f.decrypt(blob).decode("utf-8"))
+        # strip(): die Datei endet mit "\n"; cryptography >= 51 lehnt Tokens mit Zeilenende als InvalidToken ab (aeltere Fassungen nicht)
+        return json.loads(f.decrypt(blob.strip()).decode("utf-8"))
     except InvalidToken:
         raise SystemExit("data/pillar_quiz_keys.enc laesst sich mit diesem CRON_KEY nicht entschluesseln (anderer Schluessel?)") from None
 
