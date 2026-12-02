@@ -1,0 +1,637 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.900
+Platforma Apache Spark powstała jako projekt badawczy na Uniwersytecie w 2009 roku i rozwinęła się w silnik, na którym do dziś działa większość platform Big Data.
+
+00:00:07.160 --> 00:00:13.120
+Azure Databricks to sposób, w jaki Microsoft i twórcy platformy Spark przekształcili ten silnik w usługę, którą można uruchomić w Azure.
+
+00:00:13.340 --> 00:00:20.200
+Witamy w podcaście M365FM, w którym omawiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:20.420 --> 00:00:28.260
+Pod koniec tego odcinka zrozumiesz, czym tak naprawdę jest dom nad jeziorem, do czego służą notatniki i klastry oraz kiedy Databricks ma więcej sensu niż architektura czy synapsa.
+
+00:00:28.260 --> 00:00:34.720
+W środku tego odcinka jest szczegół, który zaskakuje niemal wszystkich i to właśnie dlatego można w ogóle temu wszystkiemu zaufać.
+
+00:00:35.680 --> 00:00:37.700
+Czym właściwie jest Azure Databricks?
+
+00:00:37.940 --> 00:00:39.520
+Zacznę od najprostszej wersji.
+
+00:00:39.720 --> 00:00:46.940
+Azure Databricks to zarządzana usługa w Azure, w której kierujesz kod na swoje dane i otrzymujesz odpowiedzi, raporty i modele uczenia maszynowego.
+
+00:00:47.140 --> 00:00:50.260
+Cała reszta tego odcinka to szczegóły wokół tego jednego zdania.
+
+00:00:50.520 --> 00:00:51.680
+Nazwa pochodzi od firmy.
+
+00:00:51.680 --> 00:00:58.080
+Platforma Databricks została założona w 2013 roku przez grupę badaczy, którzy stworzyli Apache Spark, silnik, o którym właśnie wspomnieliśmy.
+
+00:00:58.260 --> 00:01:07.680
+Spark powstał na Uniwersytecie Kalifornijskim w Berkeley, a zespół udostępnił go jako oprogramowanie open source w 2010 roku, dzięki czemu uniwersytecki projekt badawczy został uruchomiony na wielu platformach danych.
+
+00:01:07.900 --> 00:01:14.660
+Następnie Microsoft i Databricks przekształciły ten silnik w usługę własną na platformie Azure, a ogólna dostępność została ogłoszona w marcu 2018 roku.
+
+00:01:14.860 --> 00:01:18.640
+W praktyce usługi własne mają znaczenie, ponieważ są tworzone za pośrednictwem platformy Azure.
+
+00:01:18.640 --> 00:01:25.920
+Ich standardowa moc obliczeniowa działa w ramach Twojej własnej subskrypcji platformy Azure, a istniejące tożsamości Microsoft działają bez konieczności zarządzania drugim katalogiem.
+
+00:01:26.120 --> 00:01:28.420
+Jeden szczegół w tym miejscu zaskakuje większość osób.
+
+00:01:28.600 --> 00:01:32.200
+Azure Databricks nie jest bazą danych i nie przechowuje danych w swojej własnej skrzynce.
+
+00:01:32.400 --> 00:01:37.980
+Twoje pliki znajdują się na kontrolowanym przez Ciebie koncie magazynu, a Databricks dostarcza usługi, które je odczytują, przekształcają i chronią.
+
+00:01:38.160 --> 00:01:42.000
+Trzymaj się tej idei, ponieważ wyjaśnia ona niemal każdą decyzję projektową, którą omówimy.
+
+00:01:42.000 --> 00:01:47.060
+Platformę tworzy pięć części, zaczynając od domu nad jeziorem, który organizuje dane w otwartych plikach.
+
+00:01:47.240 --> 00:01:55.600
+Następnie pojawia się silnik przetwarzania o nazwie Spark, notatniki, w których pisze się kod, klastry zapewniające moc obliczeniową oraz warstwa zarządzania, która decyduje, kto co widzi.
+
+00:01:55.780 --> 00:02:04.180
+Nie ma powodu, dla którego inteligentny początkujący nie mógłby ogarnąć wszystkich pięciu elementów naraz, a ciekawe jest to, jak się one ze sobą łączą, co zaczyna się od problemu, który większość firm już ma.
+
+00:02:04.640 --> 00:02:06.500
+Skąd wziął się pomysł na jezioro?
+
+00:02:06.640 --> 00:02:10.100
+Hurtownie danych służą do raportowania biznesowego od około 30 lat.
+
+00:02:10.100 --> 00:02:14.760
+Cel projektu był prosty – zachować ustrukturyzowane liczby w formie, która przyspiesza generowanie raportów.
+
+00:02:14.880 --> 00:02:16.160
+To działało i nadal działa.
+
+00:02:16.420 --> 00:02:25.740
+Nie sprawdziło się jednak uczenie maszynowe, ponieważ dokumentacja Microsoftu wskazuje, że wiele hurtowni danych opiera się na zastrzeżonych formatach, które ograniczają możliwości innych narzędzi w zakresie przetwarzania danych.
+
+00:02:25.980 --> 00:02:27.700
+Jeziora danych poszły w innym kierunku.
+
+00:02:27.980 --> 00:02:31.800
+Zamiast kontrolowanego formatu umieszcza się pliki w taniej chmurze w dowolnej postaci.
+
+00:02:32.080 --> 00:02:39.800
+Dokumentacja Microsoftu również w tym przypadku jest jednoznaczna, opisując jezioro jako tanie miejsce na wszelkiego rodzaju dane, które nigdy nie zostały wystarczająco zweryfikowane pod kątem raportowania.
+
+00:02:39.800 --> 00:02:43.440
+Połącz te dwa elementy, a otrzymasz prawdziwy problem, który wcale nie jest techniczny.
+
+00:02:43.620 --> 00:02:48.560
+W rezultacie otrzymujemy te same dane skopiowane do dwóch miejsc, obsługiwane przez dwa zespoły, opisane na dwa nieco odmienne sposoby.
+
+00:02:48.780 --> 00:02:51.500
+Raporty finansowe mają numer, a raporty sprzedaży mają inny.
+
+00:02:51.700 --> 00:02:56.140
+Nikt nie kłamie i nikt nie może powiedzieć, który z nich jest poprawny, ponieważ kopie rozeszły się miesiące temu.
+
+00:02:56.400 --> 00:02:58.480
+Dom nad jeziorem to próba powstrzymania kopiowania.
+
+00:02:58.780 --> 00:03:03.080
+Chodzi o to, aby zachować jeden zestaw plików w otwartych formatach i nałożyć na niego warstwę metadanych.
+
+00:03:03.080 --> 00:03:11.580
+Microsoft opisuje wynik jako otwarty dostęp do danych w standardowych formatach struktury indeksów zbudowane dla uczenia maszynowego oraz niskie opóźnienie zapytań i wysoką niezawodność raportowania.
+
+00:03:11.820 --> 00:03:15.080
+Innymi słowy, doświadczenie magazynu danych bez drugiej kopii wszystkiego.
+
+00:03:15.260 --> 00:03:17.800
+Określenie otwarte formaty wykonuje tu dużą pracę.
+
+00:03:17.940 --> 00:03:22.860
+Pliki przechowywane w formacie parke, powszechnie czytelnym formacie kolumnowym, mogą być odczytywane przez wiele różnych silników,
+
+00:03:23.000 --> 00:03:28.880
+co pozwala na przesyłanie tych samych plików do pulpitu nawigacyjnego, modelu uczenia maszynowego i strumienia zdarzeń z życia bez eksportowania czegokolwiek.
+
+00:03:28.880 --> 00:03:33.240
+Dlatego też platformy te mogą udostępniać dane, co ma znaczenie w przypadku platform Fabric i Synaps.
+
+00:03:33.420 --> 00:03:36.280
+W domu nad jeziorem dane zazwyczaj przechodzą przez kolejne etapy.
+
+00:03:36.480 --> 00:03:40.880
+Dane są surowe, czasami z brakującymi wartościami i nietypowym formatowaniem, a drugi etap je oczyszcza i standaryzuje.
+
+00:03:41.600 --> 00:03:44.480
+Trzeci etap kształtuje je następnie pod kątem raportowania i modeli.
+
+00:03:44.660 --> 00:03:49.100
+Databricks nazywa ten wzorzec architekturą medalionu i nazywa warstwy brązem, srebrem i złotem.
+
+00:03:49.280 --> 00:03:50.960
+Nie potrzebujesz kolorów w swojej głowie.
+
+00:03:51.260 --> 00:03:54.680
+Ważne jest, aby surowe dane pozostały dostępne, podczas gdy czyste dane służą firmie.
+
+00:03:54.680 --> 00:03:56.880
+Należy tu poczynić jedno słuszne zastrzeżenie.
+
+00:03:58.880 --> 00:04:02.960
+W tym pierwszym roku, w którym argumentował, że dom nad jeziorem ostatecznie zastąpi magazyn, a autorzy prowadzą Databricks.
+
+00:04:03.060 --> 00:04:05.680
+Więc traktuj to jako dobrze uargumentowane stanowisko, a nie ustalony fakt.
+
+00:04:05.900 --> 00:04:09.460
+Wiele firm nadal z powodzeniem korzysta z magazynów, a niektóre z nich korzystają z obu.
+
+00:04:09.620 --> 00:04:14.200
+Apache Spark mówiąc wprost, Spark rozpoczął się jako projekt badawczy na Uniwersytecie Kalifornijskim w Berkeley w 2009 roku
+
+00:04:14.200 --> 00:04:17.400
+i został udostępniony jako oprogramowanie open source na początku 2010 roku.
+
+00:04:17.620 --> 00:04:21.460
+Przeniósł się do Apache Software Foundation w 2013 roku, która jest organizacją non-profit,
+
+00:04:21.460 --> 00:04:24.620
+która hostuje projekty open source i od tego czasu jest utrzymywana publicznie.
+
+00:04:24.800 --> 00:04:27.380
+Zadanie, jakie wykonuje Spark, jest łatwe do opisania.
+
+00:04:27.380 --> 00:04:32.720
+Gdy masz więcej danych niż jeden komputer może obsłużyć, dzielisz pracę na wiele komputerów, a następnie łączysz wyniki.
+
+00:04:33.020 --> 00:04:36.280
+Spark to oprogramowanie, które zarządza tym dzieleniem i łączeniem za Ciebie.
+
+00:04:36.500 --> 00:04:41.740
+Microsoft trafnie podsumowuje to w swojej dokumentacji, mówiąc, że Spark to technologia napędzająca klastry obliczeniowe
+
+00:04:41.740 --> 00:04:47.020
+i magazyny SQL w usłudze Azure Databricks, a silnik skaluje się, podczas gdy pamięć masowa pozostaje oddzielona.
+
+00:04:47.160 --> 00:04:49.240
+To oddzielenie jest ważniejsze niż się wydaje.
+
+00:04:49.240 --> 00:04:54.060
+Twoje pliki nie są przenoszone do silnika, więc możesz zmienić rozmiar mocy obliczeniowej bez ingerencji w dane.
+
+00:04:54.060 --> 00:04:58.320
+Gdy duże zadanie wymaga większej szybkości, dodajesz maszyny, a po zakończeniu zadania wyłączasz je.
+
+00:04:58.540 --> 00:05:00.320
+Dane znajdują się dokładnie tam, gdzie były.
+
+00:05:00.540 --> 00:05:02.460
+W działającym klastrze istnieją dwie role.
+
+00:05:02.740 --> 00:05:05.100
+Węzeł sterujący koordynuje plan i śledzi postęp.
+
+00:05:05.320 --> 00:05:07.300
+Węzły robocze wykonują faktyczne obliczenia.
+
+00:05:07.600 --> 00:05:13.120
+Dokumentacja Microsoftu opisuje klastry jako przydzielające węzły sterujące i robocze i to jest cały potrzebny model mentalny.
+
+00:05:13.320 --> 00:05:15.060
+Spark mówi również wieloma językami.
+
+00:05:15.060 --> 00:05:21.540
+Możesz pisać w Pythonie, R, Scali lub SQL dla tego samego silnika, a Python jest zazwyczaj punktem wyjścia, ponieważ czyta się go niemal jak zwykłe instrukcje.
+
+00:05:21.680 --> 00:05:26.720
+Ta elastyczność w dużej mierze wyjaśnia, dlaczego Spark rozpowszechnił się tak szeroko i dlaczego ogłoszenia o pracę wciąż go wymagają.
+
+00:05:26.940 --> 00:05:28.660
+Warto poznać jeszcze jedną kwestię.
+
+00:05:28.860 --> 00:05:35.720
+Photon to silnik Databricks, który przetwarza dane w kolumnowych partiach, a nie wiersz po wierszu i jest domyślnym rozwiązaniem dla hurtowni danych SQL.
+
+00:05:36.080 --> 00:05:43.840
+Microsoft twierdzi, że Photon oferuje do pięciu razy lepszy stosunek ceny do wydajności niż inne chmurowe hurtownie danych w branżowym benchmarku o nazwie TPC do spraw.
+
+00:05:45.060 --> 00:05:49.620
+Dostawcy w wybranym benchmarku, więc traktuj ją jako benchmark dostawcy, a nie neutralne badanie.
+
+00:05:49.820 --> 00:05:52.340
+Notatniki i miejsce, w którym faktycznie pracujesz.
+
+00:05:52.500 --> 00:05:57.820
+Notatnik to strona internetowa, na której piszesz kod w fragmentach, a wynik widzisz bezpośrednio pod każdym fragmentem.
+
+00:05:58.120 --> 00:06:06.280
+Dokumentacja Microsoftu nazywa go interfejsem do pracy z danymi i uczeniem maszynowym, który zawiera uruchamialne polecenia, wizualizacje i tekst narracyjny obok siebie.
+
+00:06:06.520 --> 00:06:08.300
+To połączenie jest sednem sprawy.
+
+00:06:08.460 --> 00:06:12.000
+Kod znajduje się obok wygenerowanego wykresu, a Twoje własne notatki obok obu.
+
+00:06:12.000 --> 00:06:18.400
+Sześć miesięcy później notatnik zapisuje zarówno to, co uruchomiłeś, jak i to, o czym myślałeś w danym momencie, a to więcej niż folder ze skryptami.
+
+00:06:18.540 --> 00:06:20.180
+Pytanie o język również zaskakuje.
+
+00:06:20.400 --> 00:06:25.060
+Ten sam notatnik może uruchamiać SQL, Pythona, R i zcale, każdy w swoim własnym kontekście wykonania.
+
+00:06:25.300 --> 00:06:31.360
+Można wykonać zapytanie do tabeli w SQL, przejść do Pythona, gdy SQL staje się niezręczny i wykreślić wynik wszystko bez otwierania innego narzędzia.
+
+00:06:31.560 --> 00:06:34.660
+Dla początkującego notatniki to najprostszy punkt wejścia na platformę.
+
+00:06:34.660 --> 00:06:38.560
+Nie ma potrzeby instalowania czegokolwiek na laptopie, ani zmagania się z lokalną bazą danych.
+
+00:06:38.740 --> 00:06:42.300
+Otwierasz więc przeglądarkę, podłączasz trochę mocy obliczeniowej i zaczynasz pisać.
+
+00:06:42.420 --> 00:06:44.700
+Kontrola wersji działa tak, jakbyś tego oczekiwał.
+
+00:06:44.920 --> 00:06:52.180
+Databricks obsługuje foldery Gita, które synchronizują folder notatników ze zdalnym repozytorium, dzięki czemu notatniki są traktowane tak samo jak reszta kodu.
+
+00:06:52.420 --> 00:06:54.440
+Warto jasno określić jedno ograniczenie.
+
+00:06:54.440 --> 00:06:59.520
+Notatniki są przeznaczone do pracy interaktywnej, takiej, w której coś się uruchamia, przegląda i dostosowuje.
+
+00:06:59.700 --> 00:07:09.400
+Powtarzalna praca, która musi być wykonywana każdej nocy bez twojej kontroli, jest planowana jako zadanie, a zadania mają własne zasoby obliczeniowe, co prowadzi nas do maszyn, ponieważ to właśnie tutaj w grę wchodzą pieniądze.
+
+00:07:09.600 --> 00:07:12.080
+Klastry – maszyny wykonujące najcięższe zadania.
+
+00:07:12.260 --> 00:07:17.940
+Klaster, według Microsoftu, to zestaw zasobów obliczeniowych i ustawień, na których uruchamia się notatniki i zadania.
+
+00:07:17.940 --> 00:07:25.400
+Warto zachować tę definicję, ponieważ klaster nie jest magazynem danych ani stałym domem, więc pomyśl o nim jak o wynajętej maszynie, która pojawia się, gdy jej potrzebujesz.
+
+00:07:25.600 --> 00:07:27.040
+Spotkasz dwa rodzaje klastrów.
+
+00:07:27.180 --> 00:07:33.620
+Klaster uniwersalny to klaster roboczy, który tworzysz, udostępniasz członkom zespołu do interaktywnej analizy oraz zatrzymujesz i restartujesz w dowolnym momencie.
+
+00:07:33.860 --> 00:07:40.620
+Klaster zadań jest tworzony automatycznie przez harmonogram dla jednego obciążenia i wyłącza się po jego zakończeniu, bez możliwości ponownego uruchomienia.
+
+00:07:40.860 --> 00:07:43.700
+Praktyczne konsekwencje tego podziału warto poznać już na początku.
+
+00:07:44.000 --> 00:07:46.900
+Klastry uniwersalne służą do eksploracji i zadawania pytań.
+
+00:07:46.900 --> 00:07:52.800
+Klastry zadań są przeznaczone do produkcji, czyli pracy, która jest uruchamiana o drugiej w nocy, gdy wszyscy śpią, a następnie znika przed śniadaniem.
+
+00:07:52.960 --> 00:07:54.860
+Czas uruchamiania ma swoją własną cechę.
+
+00:07:55.040 --> 00:08:00.820
+Pula to zestaw bezczynnych maszyn, które są już rozgrzane i czekają, aby klaster mógł je przejąć, zamiast czekać na utworzenie nowych.
+
+00:08:00.980 --> 00:08:05.980
+Jeśli kiedykolwiek obserwowałeś pasek postępu przez 6 minut, zanim wykonałeś choćby minutę pracy, rozumiesz, na czym polega jego atrakcyjność.
+
+00:08:06.160 --> 00:08:09.260
+Rozmiarowanie odbywa się zgodnie ze schematem, który prawdopodobnie już sobie wyobrażasz.
+
+00:08:09.260 --> 00:08:16.100
+Wybierasz typ maszyny, decydujesz, ile chcesz pracowników i opcjonalnie pozwalasz, aby automatyczne skalowanie dodawało i usuwało pracowników w miarę zmian w pracy.
+
+00:08:16.340 --> 00:08:22.260
+Databricks oferuje również przetwarzanie bezserwerowe, w którym platforma zarządza maszynami, a ty całkowicie pomijasz kwestię rozmiaru.
+
+00:08:22.440 --> 00:08:27.460
+Pytanie, które zadaje sobie każdy początkujący, dotyczy kosztów, a odpowiedź zaczyna się od jednostki rozliczeniowej.
+
+00:08:27.680 --> 00:08:32.180
+Databricks tworzy jednostki zwane DBU, mierzone na godzinę i oparte na wybranym typie maszyny.
+
+00:08:32.180 --> 00:08:40.660
+W przypadku klasycznego przetwarzania, same maszyny wirtualne działają w ramach subskrypcji platformy Azure, więc dwa koszty są ze sobą powiązane, infrastruktura platformy Azure i Databricks są dodatkowo obciążane.
+
+00:08:40.820 --> 00:08:48.040
+Przetwarzanie bezserwerowe działa w zarządzanym środowisku Databricks, które ma prostszą strukturę, co prowadzi do klasycznego błędu początkującego i nie jest to błąd techniczny.
+
+00:08:48.300 --> 00:08:51.800
+Interaktywny klaster pozostawiony włączony, gdy idziesz na lunch, nadal liczy godziny.
+
+00:08:52.000 --> 00:08:54.240
+Licznik nie przejmuje się tym, że przestajesz myśleć.
+
+00:08:54.240 --> 00:09:00.400
+Zamknięcie klastra, którego nie używasz, to najłatwiejszy sposób na utrzymanie porządku podczas pierwszej kompilacji, dzięki czemu mechanizm jest zabezpieczony i szybki.
+
+00:09:00.580 --> 00:09:06.760
+Jednak szybkość nałożona na zawodne pliki prowadzi jedynie do szybszego uzyskania błędnej odpowiedzi, a to właśnie jest problem, który rozwiązano w kolejnym fragmencie.
+
+00:09:06.980 --> 00:09:09.220
+Delta Lake. Dlaczego twoja tabela się nie rozpada?
+
+00:09:09.420 --> 00:09:13.300
+Problem, który rozwiązuje Delta Lake łatwo przeoczyć, ponieważ sformułowanie brzmi nieszkodliwie.
+
+00:09:13.500 --> 00:09:16.980
+Twoje pliki znajdują się w chmurze, która jest w zasadzie ogromnym systemem folderów.
+
+00:09:16.980 --> 00:09:23.000
+Jeśli dwa procesy zapisują dane w tym samym folderze w tym samym czasie lub jeśli jeden z nich przestanie działać w połowie zapisu, czytelnik może zobaczyć bałagan.
+
+00:09:23.180 --> 00:09:28.740
+Raport może pokazywać połowę partii zamówień, kolumnę pełną brakujących wartości lub wiersze, które wyglądają na prawdziwe, ale takie nie są.
+
+00:09:28.960 --> 00:09:37.880
+Delta Lake rozwiązuje ten problem, rozszerzając pliki parkę o dziennik transakcji, co w opisie Microsoftu czyni ją zoptymalizowaną warstwą pamięci masowej z transakcjami AC i skalowalną obsługą metadanych.
+
+00:09:38.120 --> 00:09:42.340
+Warto rozpakować ACID, ponieważ to właśnie ten termin sprawia, że wszystko inne staje się zrozumiałe.
+
+00:09:42.340 --> 00:09:47.580
+Oznacza to, że operacja albo kończy się całkowicie, albo wcale, więc czytelnicy nigdy nie widzą żadnych zmian w toku.
+
+00:09:47.740 --> 00:09:51.920
+Prawdziwą pracę wykonuje tutaj dziennik transakcji, a to właśnie te szczegóły obiecywano w otwarciu.
+
+00:09:52.160 --> 00:09:58.700
+Zamiast zgadywać stan folderu, format zapisuje każdą zmianę w kolejności, a bieżąca tabela to to, co otrzymujesz po przeczytaniu tej listy.
+
+00:09:58.880 --> 00:10:00.580
+Każdy zapis tworzy nową wersję.
+
+00:10:00.780 --> 00:10:01.960
+Korzyści są codzienne.
+
+00:10:02.280 --> 00:10:09.640
+Możesz sprawdzić, jak tabela wyglądała wczoraj, co nazywa się podróżą w czasie i odzyskać dane po złym załadowaniu, wskazując na wcześniejszą wersję zamiast przywracać kopię zapasową.
+
+00:10:12.340 --> 00:10:15.700
+Napływają strumieniowo, ponieważ raport widzi pełną wersję, a nigdy wersję niedokończoną.
+
+00:10:15.920 --> 00:10:18.140
+Delta sprawdza również dane w trakcie ich napływu.
+
+00:10:18.360 --> 00:10:24.520
+Wymusza schemat, co oznacza, że odrzuca wiersze, które nie pasują do oczekiwanego kształtu i obsługuje ewolucję schematu.
+
+00:10:24.720 --> 00:10:27.960
+Możesz więc dodać kolumnę bez przepisywania każdego kolejnego potoku.
+
+00:10:28.160 --> 00:10:35.800
+Microsoft zauważa, że Delta została stworzona równolegle z modelem strumieniowym Spark, dlatego te same dane mogą służyć zarówno do przetwarzania wsadowego, jak i do danych na żywo napływających w czasie rzeczywistym.
+
+00:10:36.000 --> 00:10:37.840
+Dwa kolejne fakty sprawiają, że to działa.
+
+00:10:37.840 --> 00:10:44.780
+Po pierwsze, Delta jest domyślna, więc o ile nie zaznaczysz inaczej, każda tabela utworzona w Databricks jest tabelą Delta i otrzymujesz te gwarancje bez konieczności wybierania czegokolwiek.
+
+00:10:44.920 --> 00:10:50.480
+Po drugie, i to jest niespodzianka, z którą się spotykamy, tabela Delta nie jest specjalnym obiektem zamkniętym w platformie.
+
+00:10:50.620 --> 00:10:55.020
+To katalog plików w Twojej własnej pamięci masowej plus metadany zarejestrowane w katalogu.
+
+00:10:55.280 --> 00:10:57.900
+Databricks zapewnia silnik, format i zabezpieczenia.
+
+00:10:58.140 --> 00:10:59.760
+Twoja pamięć masowa przechowuje dane.
+
+00:10:59.760 --> 00:11:06.780
+Ten ostatni punkt wyjaśnia również, dlaczego format jest open source i dlaczego inne silniki mogą go odczytywać, co oznacza, że te same pliki Delta mogą być udostępniane między systemami.
+
+00:11:06.980 --> 00:11:08.000
+Zatrzymaj się na chwilę.
+
+00:11:08.160 --> 00:11:10.160
+Obszary robocze, konta i katalog Unity.
+
+00:11:10.420 --> 00:11:12.760
+Pozostały trzy nazwy i to one brzmią najbardziej korporacyjnie.
+
+00:11:13.480 --> 00:11:15.880
+Uporządkuj je według wielkości, zaczynając od najmniejszej.
+
+00:11:16.040 --> 00:11:18.140
+Obszar roboczy to miejsce, w którym pracuje Twój zespół.
+
+00:11:18.340 --> 00:11:23.080
+Microsoft nazywa to wdrożeniem w chmurze i zawiera foldery notatników, pulpitów nawigacyjnych i eksperymentów.
+
+00:11:23.260 --> 00:11:26.060
+Jeśli myślisz o tym jako o wejściu do platformy, masz rację.
+
+00:11:26.060 --> 00:11:28.200
+Konto znajduje się nad obszarami roboczymi.
+
+00:11:28.400 --> 00:11:36.500
+Jedno konto może obsługiwać kilka obszarów roboczych i kilka kontenerów zarządzania, a to właśnie tam organizacja zarządza pracownikami, rozliczeniami i tworzeniem nowych obszarów roboczych w regionach.
+
+00:11:36.660 --> 00:11:42.000
+Mała firma może obsługiwać jeden obszar roboczy, duża może obsługiwać ich kilkanaście, jeden na region lub jeden na dział.
+
+00:11:42.200 --> 00:11:47.400
+Unity Catalog to warstwa zarządzania, która odpowiada na trzy pytania, które decydują o wiarygodności platformy danych.
+
+00:11:47.600 --> 00:11:51.480
+Kto może zobaczyć, która tabela, skąd pochodzą te dane i kto ich używał?
+
+00:11:51.480 --> 00:11:57.880
+Według Microsoftu zapewnia scentralizowaną kontrolę dostępu audyt, pochodzenie i wyszukiwanie w obszarach roboczych.
+
+00:11:58.120 --> 00:12:04.740
+Mówiąc prościej, oznacza to uprawnienia, historię zmian, mapę pochodzenia każdej tabeli i jedno miejsce do wyszukiwania istniejących danych.
+
+00:12:05.000 --> 00:12:07.660
+Nazewnictwo opiera się na prostym, trzypoziomowym schemacie.
+
+00:12:07.820 --> 00:12:10.640
+Najpierw katalog, potem schemat w środku, a na końcu obiekt.
+
+00:12:10.860 --> 00:12:14.380
+Wyobraź sobie szafkę na dokumenty, potem szufladę, a potem teczkę w szufladzie.
+
+00:12:14.380 --> 00:12:22.800
+Brzmi to biurokratycznie, dopóki nie przypomnisz sobie, że ta sama warstwa zarządzania może obsługiwać wiele obszarów roboczych w regionie, co sprawia, że tabela wygląda identycznie niezależnie od tego, który obszar roboczy otworzysz.
+
+00:12:22.980 --> 00:12:25.220
+Tożsamości również są obsługiwane w znany sposób.
+
+00:12:25.420 --> 00:12:31.420
+Użytkownicy otrzymują konta użytkowników, automatyzacja otrzymuje zasady świadczenia usług, a grupy przenoszą dostęp, więc nikt nie przyznaje uprawnień pojedynczo.
+
+00:12:31.540 --> 00:12:34.200
+Jedna uwaga dotycząca modernizacji bez owijania w bawełnę.
+
+00:12:34.200 --> 00:12:41.080
+Databricks dokumentuje starszy zwyczaj przechowywania danych w ścieżkach DBFS jako przestarzały wzorzec i zaleca zarządzanie dostępem za pośrednictwem Unity Catalog.
+
+00:12:41.200 --> 00:12:42.320
+Praktyczne tłumaczenie.
+
+00:12:42.520 --> 00:12:45.060
+Catalog to droga naprzód, więc warto się go nauczyć.
+
+00:12:45.220 --> 00:12:51.980
+To obejmuje wszystkie pięć ścieżek i pozostawia jedno pytanie, kiedy sięgnąć po tę platformę, a nie po dwie pozostałe opcje danych Microsoftu.
+
+00:12:52.660 --> 00:12:55.500
+Kiedy z niej korzystać? Databricks, Fabric czy Synapse?
+
+00:12:55.680 --> 00:12:58.640
+To pytanie zadaje sobie prawie każdy, więc bądźmy szczerzy.
+
+00:12:58.840 --> 00:13:02.560
+Microsoft sprzedaje trzy nakładające się platformy danych i nie ma jednego zwycięzcy.
+
+00:13:02.560 --> 00:13:09.180
+Można by się spodziewać, że ta część będzie dotyczyć funkcji i szybkości, ale tak naprawdę chodzi o to, gdzie odbywa się praca i co faktycznie tworzy Twój zespół.
+
+00:13:09.420 --> 00:13:10.880
+Zacznij od Microsoft Fabric.
+
+00:13:11.080 --> 00:13:18.200
+Microsoft opisuje ją jako platformę analityczną obejmującą cały proces od pozyskiwania i transformacji danych po analizę strumieniową w czasie rzeczywistym i raportowanie.
+
+00:13:18.380 --> 00:13:27.140
+To oprogramowanie jako usługa, software as a service, co oznacza brak infrastruktury do skalowania i zarządzania, a jedna współdzielona warstwa pamięci masowej o nazwie OneLake znajduje się pod każdym obciążeniem od inżynierii danych po PowerB.
+
+00:13:27.300 --> 00:13:30.420
+Praktyczny kształt platformy Fabric jest ważniejszy niż lista funkcji.
+
+00:13:30.420 --> 00:13:33.300
+OneLake znajduje się w usłudze Azure Data Lake Storage.
+
+00:13:33.480 --> 00:13:37.760
+Każdy obszar roboczy jest w nim folderem i nie potrzebujesz nawet konta Azure, aby z niego korzystać.
+
+00:13:37.860 --> 00:13:46.160
+Kupujesz pojemność, czyli pulę mocy obliczeniowej o rozmiarze odpowiadającym poziomowi, który Microsoft nazywa SKU, a platforma Azure rozlicza ją sekundowo za pomocą licencji na użytkownika dla osób wykonujących pracę.
+
+00:13:46.320 --> 00:13:48.240
+Jest też usługa Azure Synapse Analytics.
+
+00:13:48.240 --> 00:13:58.400
+Microsoft nazywa ją usługą Enterprise Analytics Service, która łączy SQL, Spark i potoki danych w jednym miejscu, umożliwiając pobieranie danych z ponad 90 źródeł przy użyciu tego samego silnika co Azure Data Factory.
+
+00:13:58.640 --> 00:14:01.120
+Jej strona SQL jest dostępna w dwóch wariantach.
+
+00:14:01.320 --> 00:14:09.000
+Dedykowana pula rezerwuje moc obliczeniową, dzięki czemu wydajność pozostaje przewidywalna, a bezserwerowy punkt końcowy pozostaje dostępny na wypadek nagłych wzrostów i jednorazowych zapytań.
+
+00:14:09.000 --> 00:14:11.860
+Databricks znajduje się na końcu inżynieryjnym tej grupy.
+
+00:14:12.020 --> 00:14:15.820
+Podczas gdy Fabrix zapewnia zarządzane środowiska, Databricks zapewnia mechanizmy.
+
+00:14:15.980 --> 00:14:26.360
+Otrzymujesz wyraźną kontrolę nad klastrami i typami maszyn, środowisko uruchomieniowe zbudowane z myślą o uczeniu maszynowym z dostępnymi procesorami graficznymi, obsługę strumieniowania danych oraz katalog Unity zarządzający danymi w obszarach roboczych.
+
+00:14:26.520 --> 00:14:30.240
+To poczucie własności jest atrakcyjne, ale wiąże się również z odpowiedzialnością.
+
+00:14:30.380 --> 00:14:31.600
+Oto jak dokonać wyboru.
+
+00:14:31.600 --> 00:14:37.640
+Jeśli produktem końcowym są pulpity nawigacyjne, a Twój zespół korzysta już z Power BI Fabric, to najkrótsza droga oddanych do raportu.
+
+00:14:37.780 --> 00:14:43.560
+Jeśli masz już magazyny SQL i potoki danych zbudowane w Synaps, utrzymanie ich działania i dodanie Fabric jest rozsądnym rozwiązaniem.
+
+00:14:43.760 --> 00:14:50.020
+Jeśli praca dotyczy inżynierii na dużą skalę uczenia maszynowego lub strumieniowania danych, Databricks zapewnia największą kontrolę nad silnikiem i obliczeniami.
+
+00:14:50.260 --> 00:14:53.400
+Bardziej użytecznym rozwiązaniem jest to, że często nie musisz w ogóle wybierać.
+
+00:14:53.400 --> 00:15:01.700
+Skróty dokumentów firmy Microsoft w takich przypadkach wskazują na dane przechowywane w innych miejscach, w tym w Azure Data Lake Storage, Amazon S3 i Google Cloud Storage bez kopiowania i migracji.
+
+00:15:01.920 --> 00:15:09.940
+Skrót może nawet wskazywać na zduplikowany katalog Azure Databricks, a jeśli pliki te są w formacie Delta, Lake House rozpoznaje je jako tabelę i samodzielnie synchronizuje schemat.
+
+00:15:10.160 --> 00:15:12.860
+Dlatego prawdziwa architektura często obsługuje oba te procesy.
+
+00:15:13.020 --> 00:15:20.120
+Inżynieria odbywa się w Databricks, gdzie realizowane są intensywne procesy przetwarzania i uczenia maszynowego, a raportowanie odbywa się w Fabrik, gdzie pracują już użytkownicy Power BI.
+
+00:15:20.120 --> 00:15:24.760
+Obie strony odczytują te same otwarte pliki, zarządzane z dwóch kierunków i nikt nie ponosi strat.
+
+00:15:24.920 --> 00:15:29.980
+Kształty kosztów podlegają tej samej logice, a stawki zmieniają się na tyle często, że liczby mogłyby wprowadzać w błąd.
+
+00:15:30.120 --> 00:15:39.360
+Databricks nalicza opłaty za zużycie za godzinę plus maszyny wirtualne, Fabrik nalicza opłaty za rozmiar pojemności plus liczbę użytkowników, a Synapse nalicza opłaty za zarezerwowaną moc puli plus zapytania bezserwerowe.
+
+00:15:39.540 --> 00:15:42.380
+Zatem kształt obciążenia decyduje, który licznik działa lepiej.
+
+00:15:42.580 --> 00:15:45.680
+Jeśli niczego więcej nie pamiętasz, zapamiętaj pytanie, które warto zadać.
+
+00:15:45.680 --> 00:15:49.180
+Zapytaj, gdzie wykonywana jest praca i gdzie generowane jest raportowanie.
+
+00:15:49.500 --> 00:15:51.340
+Podsumowanie i jedno pytanie dla Ciebie.
+
+00:15:51.500 --> 00:15:53.340
+Oto krótka wersja w jednym łańcuchu.
+
+00:15:53.500 --> 00:15:58.280
+Twoje pliki pozostają w Twojej własnej pamięci masowej, a Delta Lake przechowuje je w zaufanym dzienniku transakcji.
+
+00:15:58.500 --> 00:16:00.300
+Spark przetwarza je na wielu maszynach.
+
+00:16:00.460 --> 00:16:02.580
+Notatniki to miejsce, w którym piszesz swój kod.
+
+00:16:02.720 --> 00:16:06.960
+Klastry to moc obliczeniowa wynajmowana na godziny, a Unity Catalog decyduje, kto co widzi.
+
+00:16:06.960 --> 00:16:08.980
+Tym łańcuchem jest Azure Databricks.
+
+00:16:09.200 --> 00:16:10.760
+Zostawię Was więc z jednym pytaniem.
+
+00:16:10.980 --> 00:16:12.840
+Gdzie w Waszej pracy dane zatrzymują się dzisiaj?
+
+00:16:13.000 --> 00:16:17.160
+Czy na etapie przechwytywania, czyszczenia, w powiernictwie, czy w ogóle w miejscu, gdzie ktoś je znajduje?
+
+00:16:17.400 --> 00:16:21.200
+Odpowiedzcie szczerze, a zrozumiecie swój problem z danymi lepiej niż większość spotkań.
+
+00:16:21.380 --> 00:16:24.960
+Jeśli chcecie więcej takich wyjaśnień, zasubskrybujcie M365FM.

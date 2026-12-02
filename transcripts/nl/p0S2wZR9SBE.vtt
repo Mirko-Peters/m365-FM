@@ -1,0 +1,808 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:06.960
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:07.180 --> 00:00:10.220
+Wat de Microsoft Graph PowerShell SDK nu eigenlijk is.
+
+00:00:10.440 --> 00:00:15.460
+Microsoft heeft twee van de beheermodules die jarenlang door PowerShell Scripts werden gebruikt, buiten gebruik gesteld.
+
+00:00:15.680 --> 00:00:18.000
+En de vervanging is gebruiksvriendelijker dan het klinkt.
+
+00:00:18.680 --> 00:00:26.780
+Die vervanging is de Microsoft Graph PowerShell SDK, dezelfde Microsoft Graph laag die ten grondslag ligt aan veel van de beheertools die u al gebruikt.
+
+00:00:26.780 --> 00:00:33.080
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:33.220 --> 00:00:36.940
+U hoeft geen ontwikkelaar te zijn om het te gebruiken en u hoeft niets te onthouden voordat we beginnen.
+
+00:00:37.140 --> 00:00:42.740
+Aan het einde weet u wat het doet, waar het past binnen Microsoft 365 en Azure en welke fouten bijna iedereen maakt.
+
+00:00:42.940 --> 00:00:44.680
+Laten we beginnen met de eenvoudige uitleg.
+
+00:00:44.680 --> 00:00:52.460
+De Microsoft Graph PowerShell SDK is een grote set opdrachten die u in een PowerShell venster typt en die opdrachten doen daadwerkelijk Microsoft 365 werk voor u.
+
+00:00:52.620 --> 00:00:53.520
+Dat is het hele idee.
+
+00:00:53.520 --> 00:00:57.140
+Microsoft heeft het gebouwd als een wrapper rondom iets dat Microsoft Graph heet.
+
+00:00:57.300 --> 00:01:01.640
+De commando's vormen een gebruiksvriendelijke laag bovenop een interface die je nooit handmatig hoeft aan te raken.
+
+00:01:01.860 --> 00:01:03.960
+Eén detail maakt die wrapper minder mysterieus.
+
+00:01:04.160 --> 00:01:07.700
+De commando's worden rechtstreeks gegenereerd vanuit de Microsoft Graph interface.
+
+00:01:07.940 --> 00:01:12.240
+Wanneer Microsoft iets nieuws aan het platform toevoegt, verschijnt er doorgaans snel een bijbehorend commando.
+
+00:01:12.240 --> 00:01:16.380
+Je leert geen vaststaand hulpmiddel, maar een hulpmiddel dat gelijke tred houdt met de service erachter.
+
+00:01:16.540 --> 00:01:22.440
+Het beheerderscentrum is waarschijnlijk wat je voor ogen hebt voor het beheren van Microsoft 365 en voor een enkele kleine wijziging werkt het prima.
+
+00:01:22.440 --> 00:01:28.280
+De SDK bewijst zijn waarde wanneer dezelfde kleine wijziging duizend keer op dezelfde manier moet worden uitgevoerd zonder dat iemand een stap vergeet.
+
+00:01:28.460 --> 00:01:35.620
+Stel je voor dat je volgende maand 200 nieuwe medewerkers toevoegt en elke middag door menus klikt voor elk van hen, terwijl een kort script de klus klaart voordat je koffie koud is.
+
+00:01:35.800 --> 00:01:38.640
+De naam is het engste deel, dus die verdient het om uitgelegd te worden.
+
+00:01:38.960 --> 00:01:41.100
+SDK staat voor Software Development Kit.
+
+00:01:41.320 --> 00:01:47.560
+Dat klinkt alsof het voor programmeurs is, maar in dit geval bestaat de kit gewoon uit commando's met gewone werkwoorden zoals Get, New, Set and Remove.
+
+00:01:47.560 --> 00:01:51.160
+Als je ooit een commando in een terminal hebt getypt, heb je de benodigde vaardigheden al.
+
+00:01:51.280 --> 00:01:53.060
+Het werkt bovendien vrijwel overal.
+
+00:01:53.240 --> 00:02:00.960
+Dezelfde commando's werken op Windows, Mac en Linux en ze draaien zowel in de moderne PowerShell 7 als in de oudere Windows PowerShell 5.1 die op veel computers is geïnstalleerd.
+
+00:02:01.140 --> 00:02:05.940
+Dat brede scala is belangrijk omdat een script dat je op je laptop schrijft, later zonder herschrijven op een server kan worden uitgevoerd.
+
+00:02:06.120 --> 00:02:09.260
+Er is een praktische reden om je hierin te verdiepen, die verder gaat dan alleen nieuwsgierigheid.
+
+00:02:09.260 --> 00:02:14.480
+Microsoft heeft dit aangewezen als de officiële vervanging voor de oudere tools, dus het is de richting waarin het hele platform zich ontwikkelt.
+
+00:02:14.620 --> 00:02:20.900
+Het leren ervan betekent nu dat je de taal leert waarin Microsoft 365 en Azure steeds vaker worden geschreven en dat staat zeker op je cv.
+
+00:02:21.240 --> 00:02:25.540
+Microsoft Graph is de enige toegangspoort en onder de commando's bevindt zich Microsoft Graph.
+
+00:02:25.720 --> 00:02:27.940
+Als je het begrijpt, valt alles op zijn plaats.
+
+00:02:28.240 --> 00:02:30.820
+Microsoft Graph is één toegangspoort met één sleutel.
+
+00:02:30.820 --> 00:02:37.500
+In plaats van voor elke Microsoft Surface een ander adres en een andere lag in te leren, leer je één adres en één sleutel die het hele gebouw opent.
+
+00:02:37.500 --> 00:02:39.980
+Een paar van die woorden verdienen een duidelijke uitleg.
+
+00:02:40.140 --> 00:02:44.840
+Het adres wordt een eindpunt genoemd, wat simpelweg de weblocatie is waarnaar uw commando zijn verzoek stuurt.
+
+00:02:45.000 --> 00:02:48.940
+De sleutel wordt een token genoemd, een klein, kortstondig pad dat bewijst dat u toegang hebt.
+
+00:02:49.100 --> 00:02:51.940
+De SDK regelt beide voor u, dus u ziet ze zelden.
+
+00:02:52.100 --> 00:02:56.760
+De commando's zelf worden gegenereerd vanuit die interface, dus ze volgen een vast patroon dat u kunt voorspellen.
+
+00:02:56.760 --> 00:03:02.220
+GetMGUser leest gebruikers, NuMGUser maakt er een aan, ZMGUser wijzigt er een en RemoveMGUser verwijdert er een.
+
+00:03:02.340 --> 00:03:05.040
+De kleine MG in het midden is een afkorting voor Microsoft Graph.
+
+00:03:05.040 --> 00:03:09.120
+Zodra u één commando kunt lezen, kunt u honderden andere commando's redelijk goed raden.
+
+00:03:09.320 --> 00:03:11.160
+Wat Graph zo bijzonder maakt is het bereik.
+
+00:03:11.340 --> 00:03:17.620
+Datzelfde adres en diezelfde sleutel openen entra ID, de nieuwe naam voor Azure AD, plus SharePoint, Exchange, Outlook en Teams.
+
+00:03:17.860 --> 00:03:24.280
+Daarom kan één tool uw gebruikers weergeven, hun e-mail instellingen ophalen en berichten plaatsen in een Teams kanaal zonder dat u met vijf verschillende aanmeldingen hoeft te jongleren.
+
+00:03:24.280 --> 00:03:27.360
+Voor een beginner is het voordeel eenvoudiger dan het in eerste instantie lijkt.
+
+00:03:27.500 --> 00:03:30.100
+U hoeft niet langer door menus te zoeken naar antwoorden op basisvragen.
+
+00:03:30.300 --> 00:03:32.460
+Het account van elke gebruiker is één commando.
+
+00:03:32.680 --> 00:03:36.620
+Een lijst met accounts die 90 dagen niet hebben ingelogd, is één commando plus een filter.
+
+00:03:36.820 --> 00:03:41.120
+De gegevens zijn dezelfde als die u in de portal ziet, alleen kunt u ze nu opvragen door te typen.
+
+00:03:41.260 --> 00:03:43.660
+Er is een handige tip voor degene die veel tellen.
+
+00:03:43.800 --> 00:03:47.160
+U kunt Graph vragen om een bijna directe telling van een hele verzameling,
+
+00:03:47.460 --> 00:03:52.680
+waardoor de vraag hoeveel gebruikers we hebben direct beantwoord wordt in plaats van dat u langzaam door pagina's moet scrollen.
+
+00:03:52.680 --> 00:03:55.880
+Het is een kleine functie die uw kijk op grote lijsten verandert.
+
+00:03:56.040 --> 00:04:01.860
+Onthoud dit, want het verklaart later iets groters, namelijk waarom Microsoft de oude modules in eerste instantie moest uitschakelen.
+
+00:04:02.040 --> 00:04:04.400
+Hoe u inlogt en wat machtigingen werkelijk betekenen.
+
+00:04:04.600 --> 00:04:09.000
+Alles begint met één commando genaamd accent graven connect en graph accent graven dat twee dingen tegelijk doet.
+
+00:04:09.160 --> 00:04:12.980
+Het vraagt u welke machtigingen u wilt en opent vervolgens een inlogpagina waar u ze goedkeurt.
+
+00:04:13.180 --> 00:04:14.920
+Die goedkeuring stap heet toestemming.
+
+00:04:15.120 --> 00:04:17.640
+Het is het moment waarop u bepaalt waartoe de sessie toegang heeft.
+
+00:04:17.880 --> 00:04:21.640
+Machtigingen zijn het onderdeel waar mensen zich vaak aan haasten, maar het is ook het onderdeel dat er het meest toe doet.
+
+00:04:21.640 --> 00:04:24.100
+In de SDK wordt niets vooraf aangeleverd.
+
+00:04:24.180 --> 00:04:28.760
+Je vraagt precies aan wat je nodig hebt, wat betekent dat een script dat is gebouwd om gebruikersprofielen te lezen,
+
+00:04:28.960 --> 00:04:32.240
+niet stiekem mailboxen kan verwijderen omdat het daar nooit toestemming voor heeft gekregen.
+
+00:04:32.400 --> 00:04:34.260
+Een concreet voorbeeld maakt dit duidelijk.
+
+00:04:34.420 --> 00:04:39.640
+Als je enige doel een rapport is van wie er in de tenant zit, vraag je alleen leesrechten voor gebruikersprofielen en niets anders.
+
+00:04:39.880 --> 00:04:45.300
+Die ene beslissing betekent dat het script in het ergste geval alleen kan lezen, ongeacht wat er later in de code misgaat.
+
+00:04:45.400 --> 00:04:48.840
+Er zijn twee manieren om in te loggen en het verschil verdient je aandacht.
+
+00:04:48.840 --> 00:04:54.520
+Gedelegeerde toegang betekent dat je inlogt als jezelf, zodat de tool alleen kan doen wat je al handmatig zou kunnen doen.
+
+00:04:54.700 --> 00:04:57.760
+Toegang alleen voor de app betekent dat er geen mens achter het toetsenbord zit,
+
+00:04:57.920 --> 00:05:01.180
+wat precies is wat je wilt voor een taak die om twee uur draait terwijl iedereen slaapt.
+
+00:05:01.400 --> 00:05:04.140
+Grote machtigingen moeten meestal door een beheerder worden goedgekeurd.
+
+00:05:04.340 --> 00:05:09.040
+De eerste keer dat je een nieuwe machtiging aanvraagt, verschijnt het toestemmingsscherm en klikt iemand met de juiste rol op.
+
+00:05:09.160 --> 00:05:12.280
+Ja, in veel tenants betekent dit een beheerder met een bevoorrechte rol.
+
+00:05:12.280 --> 00:05:15.880
+Daarna onthoudt de tenant de goedkeuring, zodat je die niet elke sessie hoeft te herhalen.
+
+00:05:16.000 --> 00:05:17.500
+Een handige tool is het leren kennen.
+
+00:05:17.700 --> 00:05:21.200
+De opdracht, vindt MyGraph, neemt elke opdracht en vertelt je welke machtigingen nodig zijn.
+
+00:05:21.360 --> 00:05:24.580
+In plaats van te gissen tussen lees- en schrijftoegang, vraag je het gewoon aan de tool.
+
+00:05:24.760 --> 00:05:30.320
+Een verwante opdracht, vindt MyGraph permission, werkt precies andersom, beginnend bij een machtiging en laten zien wat die ontgrendelt.
+
+00:05:30.500 --> 00:05:34.380
+De andere helft van het verhaal is discipline, omdat je gedurende de hele sessie ingelogd blijft.
+
+00:05:34.380 --> 00:05:38.620
+Een krachtige sessie die open blijft staan op een gedeelde machine is een los eindje en het sluiten ervan kost maar één opdracht.
+
+00:05:39.180 --> 00:05:44.420
+Apostrof, disconnect MyGraph, beëindigt de sessie en verwijdert de token, iets wat je vanaf je allereerste script moet aanleren.
+
+00:05:44.560 --> 00:05:50.260
+Je eerste opdrachten, van het weergeven van gebruikers tot het berichten sturen naar Teams, lezen bijna als zinnen zodra je bent ingelogd.
+
+00:05:50.380 --> 00:05:54.640
+Elke opdracht begint met een bekend werkwoord, dan de letters EMG en dan hetgeen waarmee je werkt.
+
+00:05:54.840 --> 00:05:57.380
+Get reads, new creates, set changes and remove the leads.
+
+00:05:57.560 --> 00:06:00.400
+De structuur blijft dus consistent, ongeacht waar je de opdracht op richt.
+
+00:06:00.600 --> 00:06:02.980
+Begin met de eenvoudigste opdracht om het patroon te leren kennen.
+
+00:06:02.980 --> 00:06:06.440
+De functie accentgraven get emuser accentgraven geeft de personen in uw organisatie weer.
+
+00:06:06.560 --> 00:06:08.840
+Als die lijst lang is, kunt u deze verkleinen met een filter.
+
+00:06:09.000 --> 00:06:14.220
+Een filter is simpelweg een voorwaarde tussen aanhalingstekens, bijvoorbeeld dat de gebruikersnaam overeenkomt met een specifiek e-mailadres.
+
+00:06:14.400 --> 00:06:16.540
+De opdracht geeft vervolgens de overeenkomst terug.
+
+00:06:16.740 --> 00:06:21.160
+Van daaruit kunt u een keten van relaties doorlopen en dat is waar de echte kracht tot uiting komt.
+
+00:06:21.380 --> 00:06:28.100
+Vraag naar een gebruiker, vraag vervolgens tot welke Teams die gebruiker behoort, toon de kanalen binnen een van die Teams en plaats ten slotte een bericht in een kanaal.
+
+00:06:28.100 --> 00:06:32.900
+Elke stap hergebruikt de identificatiecode van de voorrige stap, waardoor de opdrachten op die manier met elkaar verbonden zijn.
+
+00:06:33.080 --> 00:06:34.960
+Dat laatste voorbeeld laat de mogelijkheden zien.
+
+00:06:35.160 --> 00:06:41.280
+In één korte reeks stappen gaat u van identiteit naar samenwerking naar communicatie, allemaal met dezelfde aanmelding en dezelfde stijl van opdrachten.
+
+00:06:41.480 --> 00:06:44.160
+De syntaxis is niet veranderd, ook al is het werk dat wel.
+
+00:06:44.360 --> 00:06:48.280
+Eén onderscheid voorkomt problemen, omdat lezen en schrijven verschillende risico's met zich meebrengen.
+
+00:06:48.420 --> 00:06:51.000
+Een leesbewerking haalt informatie op en vereist leesrechten.
+
+00:06:51.200 --> 00:06:56.620
+Een schrijfbewerking creëert of wijzigt iets en vereist schrijfrechten, wat meestal het moment is waarop het toestemmingsscherm weer verschijnt.
+
+00:06:56.620 --> 00:06:59.220
+U kunt het antwoord ook al beïnvloeden voordat het binnenkomt.
+
+00:06:59.220 --> 00:07:05.580
+Vraag alleen de kolommen op die je nodig hebt en de respons wordt kleiner en sneller, wat enorm belangrijk is zodra een lijst duizenden kolommen bevat.
+
+00:07:05.780 --> 00:07:09.960
+Wanneer het werk is voltooid, locht de verbinding automatisch uit en wordt de sessie netjes beëindigd.
+
+00:07:10.040 --> 00:07:11.500
+Er is hier wel een duidelijke grens.
+
+00:07:11.660 --> 00:07:18.740
+Query-opties variëren per commando en sommige filters werken alleen als je een extra instelling toevoegt die Graph vertelt om geduld te hebben met grote hoeveelheden data.
+
+00:07:19.000 --> 00:07:22.080
+Als een filter helemaal niets lijkt te doen, kan het zijn dat het stilletjes faalt.
+
+00:07:22.080 --> 00:07:24.500
+Kijk altijd even naar wat er daadwerkelijk is teruggestuurd.
+
+00:07:24.660 --> 00:07:27.340
+De dagelijkse administratieve taken die het stilletjes vervangt.
+
+00:07:27.460 --> 00:07:31.440
+Dit is het punt waarop de SDK geen curiositeit meer is, maar je je middagen teruggeeft.
+
+00:07:31.680 --> 00:07:33.840
+Laat me de taken bespreken die het het beste afhandelt.
+
+00:07:34.040 --> 00:07:35.540
+Onboarding is een klassiek voorbeeld.
+
+00:07:35.780 --> 00:07:42.360
+Iemand van ouder stuurt je een spreadsheet met nieuwe medewerkers en in plaats van elk account handmatig aan te maken, leest een script het bestand en maakt ze in een lus aan.
+
+00:07:42.520 --> 00:07:46.820
+Het verwerkt 200 accounts in één keer zonder typfouten door vermoeiend kopiëren en plakken.
+
+00:07:47.180 --> 00:07:49.560
+Licenties komen daarna en daar zit het geld verborgen.
+
+00:07:49.560 --> 00:07:55.760
+Elke Microsoft 365 licentie kost geld en de meeste organisaties hebben medewerkers die licenties hebben die ze niet meer gebruiken.
+
+00:07:55.920 --> 00:08:00.420
+Een kort script geeft een overzicht van wie welke licentie heeft en een bijbehorend script wijst licenties in bulk toe of verwijdert ze.
+
+00:08:00.560 --> 00:08:03.520
+Dat soort informatie komt vaak ter sprake tijdens een gesprek met de financiële afdeling.
+
+00:08:03.720 --> 00:08:06.600
+Opruimen is de derde taak en dat is de taak die iedereen liever vermijdt.
+
+00:08:06.700 --> 00:08:11.640
+De lijst bevat accounts van mensen die vertrokken zijn, gedeelde mailboxen van niemand en groepen zonder leden.
+
+00:08:11.820 --> 00:08:16.480
+De SDK vindt deze rommel snel omdat deze binnen enkele seconden duizenden objecten kan filteren en tellen.
+
+00:08:16.480 --> 00:08:19.420
+Het inrichten van Teams is ook een populaire, zei het stille favoriet.
+
+00:08:19.560 --> 00:08:24.400
+Wanneer een nieuw project start, moet iemand het team aanmaken, de juiste mensen toevoegen en een paar standaardkanalen instellen.
+
+00:08:24.560 --> 00:08:26.620
+Een script kan dit allemaal op dezelfde manier doen.
+
+00:08:26.820 --> 00:08:30.860
+Die consistentie is meer waard dan de bespaarde muis klikken, omdat niemand de checklist hoeft te onthouden.
+
+00:08:31.020 --> 00:08:33.400
+En dan is er nog de superkracht van het onbeheerd uitvoeren.
+
+00:08:33.580 --> 00:08:36.720
+Je kunt een script hosten in Azure Automation en een beheerde identiteit laten inloggen,
+
+00:08:36.880 --> 00:08:39.280
+wat betekent dat er geen wachtwoord in het bestand staat dat iemand kan vinden.
+
+00:08:39.440 --> 00:08:43.140
+Het draait volgens een schema, doet zijn werk en genereert een rapport op de plek waar je erom gevraagd hebt.
+
+00:08:43.440 --> 00:08:45.220
+Combineer die twee en er ontstaat een patroon.
+
+00:08:45.360 --> 00:08:48.860
+De SDK werkt het best wanneer een taak repetitief is, wanneer er veel records worden bewerkt
+
+00:08:48.860 --> 00:08:51.880
+of wanneer de taak volgens een schema moet worden uitgevoerd, ongeacht of er iemand wakker is.
+
+00:08:52.000 --> 00:08:53.240
+En dat is het echte voordeel.
+
+00:08:53.420 --> 00:08:57.120
+Het addertje onder het gras is dat een aantal gewoontes je parten spelen als je onzorgvuldig bent
+
+00:08:57.120 --> 00:08:59.280
+en dat zijn precies de gewoontes die ik je nu wil voorleggen.
+
+00:08:59.420 --> 00:09:01.880
+De fouten en beperkingen waar bijna iedereen in trapt.
+
+00:09:02.080 --> 00:09:04.880
+Nu het eerlijke gedeelte, want dit is waar beginners de mist in gaan.
+
+00:09:05.120 --> 00:09:07.440
+Geen van deze punten is een reden om de SDK te vermijden,
+
+00:09:07.600 --> 00:09:09.640
+maar het zijn wel allemaal redenen om in het begin rustig aan te doen.
+
+00:09:09.640 --> 00:09:13.040
+De eerste valkuil is dat machtigingen zich opstapelen zonder dat iemand het merkt.
+
+00:09:13.220 --> 00:09:18.120
+Wanneer je interactief inlogt, gebruikt de SDK een Microsoft app genaamd Microsoft Graph Command Line Tools
+
+00:09:18.120 --> 00:09:21.740
+en elke nieuwe machtiging die je goedkeurt, wordt aan die app toegevoegd voor je hele tenant.
+
+00:09:22.000 --> 00:09:26.420
+Niemand verwijdert ooit de machtigingen die ze niet meer nodig hebben, dus de stapel groeit maand na maand.
+
+00:09:26.660 --> 00:09:28.740
+Dan gaat het op een dag op een verwarrende manier mis.
+
+00:09:28.960 --> 00:09:33.660
+Bij zo'n 140 machtigingen kan het inloggen mislukken met een foutmelding dat de gebruiker de aanmelding heeft geannuleerd,
+
+00:09:33.880 --> 00:09:35.700
+terwijl de werkelijke oorzaak de lijst zelf is.
+
+00:09:35.860 --> 00:09:39.040
+De melding wijst naar de browser, maar het probleem ligt helemaal niet in de browser.
+
+00:09:39.040 --> 00:09:41.340
+Dat zorgt voor een behoorlijk verwarrende middag.
+
+00:09:41.480 --> 00:09:43.940
+De oplossing is om op te ruimen voordat je tegen een muur loopt.
+
+00:09:44.080 --> 00:09:45.880
+Je kunt machtigingen verwijderen die je niet meer nodig hebt,
+
+00:09:46.040 --> 00:09:49.360
+en het loont om die lijst met goedgekeurde machtigingen te behandelen als een kast in plaats van een vuilnisbelt.
+
+00:09:49.520 --> 00:09:53.940
+Een korte controle een paar keer per jaar houdt het inlogproces gezond en zorgt ervoor dat je huurder eerlijk blijft.
+
+00:09:54.080 --> 00:09:56.220
+De tweede valkuil is de beta-versie van de module.
+
+00:09:56.440 --> 00:09:59.760
+De SDK wordt geleverd in twee varianten, een die communiceert met een stabiele service
+
+00:09:59.760 --> 00:10:02.860
+en een die communiceert met een preview-service waar functies zonder waarschuwing kunnen veranderen.
+
+00:10:02.860 --> 00:10:07.860
+Het is verleidelijk om de preview-functie te gebruiken om een taak snel af te ronden, maar die afweging loont zelden.
+
+00:10:08.020 --> 00:10:11.680
+Preview-functies kunnen je script zomaar, zonder waarschuwing, laten crashen.
+
+00:10:11.840 --> 00:10:14.780
+Bewaar ze voor experimenten en hou het echte werk aan de stabiele kant.
+
+00:10:14.960 --> 00:10:18.540
+De derde valkuil is paginering, en die misleidt bijna iedereen de eerste keer.
+
+00:10:18.740 --> 00:10:20.960
+Een lijstopdracht geeft je niet alles in één keer.
+
+00:10:21.160 --> 00:10:26.920
+Het geeft je één pagina, vaak met zo'n 100 rijen, en stopt dan, waardoor mensen denken dat hun gegevens verdwenen zijn.
+
+00:10:26.920 --> 00:10:31.820
+Er is een schakelaar die de pagina's voor je volgt, en een andere instelling bepaalt hoe groot elke pagina is,
+
+00:10:32.040 --> 00:10:34.180
+zodat je de snelheid kunt afwegen tegen de belasting.
+
+00:10:34.400 --> 00:10:38.040
+De vierde valkuil is throttling, wat betekent dat de service zichzelf beschermt.
+
+00:10:38.180 --> 00:10:41.300
+Als je Microsoft Graph te veel aanroepen te snel achter elkaar uitvoert,
+
+00:10:41.440 --> 00:10:44.380
+geeft het een foutmelding die in feite zegt dat er te veel aanvragen zijn,
+
+00:10:44.520 --> 00:10:46.280
+plus een header die aangeeft hoe lang je moet wachten.
+
+00:10:46.560 --> 00:10:51.000
+Direct opnieuw proberen maakt het alleen maar erger, omdat elke nieuwe poging meetelt voor je limiet.
+
+00:10:51.160 --> 00:10:56.120
+Het goede nieuws is dat de SDK al weet hoe te wachten en opnieuw te proberen, dus meestal laat je het gewoon zo.
+
+00:10:56.120 --> 00:10:59.160
+Er is een mildere versie van dezelfde leef voor gigantische taken.
+
+00:10:59.380 --> 00:11:03.180
+Wanneer je enorme hoeveelheden data uit Microsoft 365 moet halen,
+
+00:11:03.340 --> 00:11:08.080
+bestaat er een aparte bulk service die daarvoor bedoeld is en die niet onderhevig is aan dezelfde limieten als de dagelijkse opdrachten.
+
+00:11:08.280 --> 00:11:12.020
+De meeste beginners zullen deze service nooit nodig hebben, maar het is goed om te weten dat er een grens is.
+
+00:11:12.200 --> 00:11:15.260
+De laatste valkuil is het opvragen van elke kolom terwijl je er maar twee nodig hebt.
+
+00:11:15.480 --> 00:11:19.100
+Wanneer je een grote lijst opvraagt, beperk het antwoord dan tot de eigenschappen die je daadwerkelijk gebruikt,
+
+00:11:19.240 --> 00:11:21.580
+want een korter antwoord wordt sneller verwerkt en is duidelijker leesbaar.
+
+00:11:21.580 --> 00:11:26.140
+Kleine gewoontes zoals deze maken het verschil tussen een script dat werkt en een script dat vandaag de dag op grote schaal werkt.
+
+00:11:26.340 --> 00:11:28.880
+Waarom de oude Azure AD modules definitief verdwenen zijn?
+
+00:11:29.080 --> 00:11:31.740
+Laten we teruggaan naar het begin, want nu is de uitfasering logisch.
+
+00:11:31.960 --> 00:11:35.040
+Die oude modules werden niet uitgefaseerd omdat Microsoft ze zat was.
+
+00:11:35.240 --> 00:11:38.820
+Ze werden uitgefaseerd omdat het hele platform werd geconsolideerd naar Microsoft Graph
+
+00:11:38.820 --> 00:11:40.860
+en de oude tools slechts een deel daarvan ondersteunde.
+
+00:11:41.020 --> 00:11:42.460
+De tijdlijn is al geschiedenis.
+
+00:11:42.680 --> 00:11:45.980
+Microsoft noemde aanvankelijk maart 2024 als uitfaseringsdatum,
+
+00:11:46.100 --> 00:11:48.280
+maar schoof die later op omdat de verandering zo ingrijpend was.
+
+00:11:48.280 --> 00:11:51.020
+De ondersteuning eindigde uiteindelijk op 30 maart 2025.
+
+00:11:51.800 --> 00:11:53.460
+Daarna verdwenen de twee modules één voor één.
+
+00:11:53.640 --> 00:11:56.700
+MS Online werkte eind mei 2025 niet meer voor alle tenants
+
+00:11:56.700 --> 00:12:00.260
+en Azure AD PowerShell werd kort na 1 juli 2025 uitgefaseerd.
+
+00:12:00.420 --> 00:12:03.900
+Tenants ontvingen geen persoonlijke waarschuwing, waardoor veel scripts stilletjes stopten.
+
+00:12:04.060 --> 00:12:05.840
+De namen veranderen samen met de tools.
+
+00:12:06.100 --> 00:12:09.320
+Alles wat voorheen Azure AD of MS Online heette, heet nu MG,
+
+00:12:09.580 --> 00:12:12.260
+dus Get Azure AD User wordt Get MG User.
+
+00:12:12.500 --> 00:12:14.900
+Microsoft publiceert een overzicht van de oude en nieuwe namen
+
+00:12:14.900 --> 00:12:18.460
+en dat is de snelste manier om een script dat je van iemand anders hebt overgenomen, te vertalen.
+
+00:12:18.600 --> 00:12:21.600
+Je zou kunnen denken dat dit een cosmetische naamswijziging was, maar dat is het niet.
+
+00:12:21.760 --> 00:12:24.900
+De herziening draait op moderne authenticatie, wat een beveiligingsupgrade is,
+
+00:12:25.080 --> 00:12:26.520
+en dat is de echte reden voor de verandering.
+
+00:12:26.720 --> 00:12:29.000
+De oude aanmeldpatronen werden steeds riskanter
+
+00:12:29.000 --> 00:12:31.520
+en de nieuwe basis sluitdeuren die open waren blijven staan.
+
+00:12:31.740 --> 00:12:34.500
+Nog iets om te vermelden, een nieuwere module genaamd Microsoft
+
+00:12:34.500 --> 00:12:37.320
+Entra PowerShell is speciaal ontwikkeld voor Entra ID-taken
+
+00:12:37.320 --> 00:12:41.160
+en is voor meer dan 98% compatibel met de oude Azure AD-opdrachten.
+
+00:12:41.160 --> 00:12:45.160
+Het bevat zelfs een optie waarmee veel oude scripts vrijwel ongewijzigd kunnen worden uitgevoerd,
+
+00:12:45.280 --> 00:12:48.440
+wat een makkelijkere oplossing kan zijn als je met een berg verouderde code te maken hebt.
+
+00:12:48.600 --> 00:12:50.240
+De praktische conclusie is simpel.
+
+00:12:50.440 --> 00:12:52.920
+Als je een script onderhoudt dat nog steeds de oude modules aanroept,
+
+00:12:53.140 --> 00:12:54.480
+is het eigenlijk al op geleende tijd
+
+00:12:54.480 --> 00:12:58.080
+en hoe eerder het overgaat naar de nieuwe namen, hoe minder pijnlijk de overgang zal zijn.
+
+00:12:58.240 --> 00:13:00.920
+De kaart maakt de vertaling voor de meeste commando's mechanisch
+
+00:13:00.920 --> 00:13:04.040
+en de lastige commando's kunnen sowieso beter handmatig worden herschreven.
+
+00:13:04.260 --> 00:13:07.540
+Laten we, om te zien hoe dit past in Azure, de Portal en Graph Explorer,
+
+00:13:07.840 --> 00:13:09.820
+even uitzoomen en het grotere plaatje bekijken.
+
+00:13:09.820 --> 00:13:14.040
+Dezelfde grafische interface die je leert, wordt ook door veel van Microsoft's eigen tools gebruikt,
+
+00:13:14.180 --> 00:13:16.620
+dus dit is geen vaardigheid die je even opbikt en vervolgens vergeet.
+
+00:13:16.780 --> 00:13:18.760
+Het is meer de gedeelde taal van het platform.
+
+00:13:19.000 --> 00:13:21.920
+Aan de Azure kant draai je deze scripts comfortabel in services
+
+00:13:21.920 --> 00:13:24.220
+zoals Azure Automation of een Azure functie,
+
+00:13:24.340 --> 00:13:26.380
+waar beheerde identiteit de aanmelding afhandelt.
+
+00:13:26.580 --> 00:13:29.360
+Die identiteit is een account dat Azure voor je aanmaakt en beheert,
+
+00:13:29.500 --> 00:13:33.020
+dus er is geen opgeslagen wachtwoord, niets om te roteren en niets dat kan lekken.
+
+00:13:33.220 --> 00:13:35.520
+Dat is de volwassen manier om automatisering uit te voeren
+
+00:13:35.520 --> 00:13:37.320
+en het is sneller binnenhand bereikt dan je denkt.
+
+00:13:37.320 --> 00:13:40.300
+Als je liever al experimentenrent leert, open dan Graph Explorer.
+
+00:13:40.540 --> 00:13:42.460
+Het is een gratis browser tool waar je een verzoek typt
+
+00:13:42.460 --> 00:13:44.360
+en de exacte uitvoering van de aanroep kunt bekijken.
+
+00:13:44.520 --> 00:13:46.140
+Het is een veilige plek om dingen uit te proberen
+
+00:13:46.140 --> 00:13:47.920
+voordat je een script op echte gebruikers loslaat.
+
+00:13:48.040 --> 00:13:50.580
+Je kunt kopiëren wat werkt en het terugbrengen naar PowerShell.
+
+00:13:50.720 --> 00:13:52.940
+Er is ook de onbewerkte interface onder de SDK
+
+00:13:52.940 --> 00:13:54.820
+en het is handig om te weten dat die bestaat.
+
+00:13:54.980 --> 00:13:57.360
+Het is dezelfde service, maar met meer handmatig werk
+
+00:13:57.360 --> 00:13:58.900
+omdat je het verzoek zelf samenstelt.
+
+00:13:59.080 --> 00:14:02.640
+De SDK biedt je in plaats daarvan benoemde commando's en overzichtelijke objecten
+
+00:14:02.640 --> 00:14:05.700
+en voor een beginner is dat verschil de belangrijkste reden om hiermee te beginnen.
+
+00:14:05.700 --> 00:14:08.660
+De keuze tussen klikken en scripten komt neer op herhaling.
+
+00:14:08.920 --> 00:14:11.020
+Voor een eenmalige wijziging is klikken handiger
+
+00:14:11.020 --> 00:14:13.660
+omdat het sneller is en er geen reden is om iets te schrijven.
+
+00:14:13.900 --> 00:14:17.000
+Wanneer een taak zich herhaalt of groter wordt dan een handvol mensen,
+
+00:14:17.300 --> 00:14:18.140
+wint een scripted.
+
+00:14:18.300 --> 00:14:20.940
+Het helpt om de SDK te zien als één manier om toegang te krijgen
+
+00:14:20.940 --> 00:14:22.200
+tot een veel grotere omgeving.
+
+00:14:22.400 --> 00:14:23.780
+De portal is een andere manier.
+
+00:14:24.200 --> 00:14:25.480
+Graph Explorer is een plek om te oefenen
+
+00:14:25.480 --> 00:14:27.260
+en de onbewerkte interface is hetzelfde,
+
+00:14:27.380 --> 00:14:28.920
+maar dan zonder de gebruiksvriendelijke handgrepen.
+
+00:14:29.080 --> 00:14:30.520
+Je hoeft er niet voor altijd één te kiezen
+
+00:14:30.520 --> 00:14:33.580
+en de meeste mensen wisselen ertussen afhankelijk van de taak die voor hen ligt.
+
+00:14:33.580 --> 00:14:35.940
+Wat je moet onthouden en waar je vervolgens naartoe moet.
+
+00:14:36.080 --> 00:14:37.600
+Laat me de draad even samenvatten.
+
+00:14:37.760 --> 00:14:40.420
+De Microsoft Graph PowerShell SDK is een set opdrachten
+
+00:14:40.420 --> 00:14:43.880
+die via Microsoft Graph met Microsoft 365 en Azure communiceren
+
+00:14:43.880 --> 00:14:47.180
+en deze heeft de oudere modules vervangen die in 2025 zijn uitgefaseerd.
+
+00:14:47.320 --> 00:14:48.440
+Je meldt je één keer aan.
+
+00:14:48.700 --> 00:14:50.700
+Je vraagt alleen de benodigde machtigingen aan
+
+00:14:50.700 --> 00:14:52.180
+en je gebruikt bekende werkwoorden.
+
+00:14:52.460 --> 00:14:54.540
+De valkuilen zijn de stapel machtigingen,
+
+00:14:54.800 --> 00:14:56.540
+de verleiding van previewfuncties,
+
+00:14:56.780 --> 00:14:58.800
+de paginering die je gegevens verbergt
+
+00:14:58.800 --> 00:15:00.680
+en de beperking die ongeduld afstraft.
+
+00:15:00.680 --> 00:15:03.540
+Hou deze vier in gedachten en je voorkomt de meeste problemen
+
+00:15:03.540 --> 00:15:05.040
+waar nieuwe gebruikers tegenaan lopen.
+
+00:15:05.240 --> 00:15:06.860
+Dus hier is de vraag waarmee ik je wil achterlaten
+
+00:15:06.860 --> 00:15:10.800
+als je morgen één repetitieve Microsoft 365 taak aan een script zou kunnen uitbesteden.
+
+00:15:10.960 --> 00:15:11.800
+Welke taak zou dat dan zijn?
+
+00:15:11.920 --> 00:15:14.400
+En wat weerhoud je er eigenlijk van om het deze week al te proberen?
+
+00:15:14.560 --> 00:15:16.500
+Als dit onderwerp je minder intimiderend lijkt,
+
+00:15:16.680 --> 00:15:18.720
+abonneer je dan op M365 FM
+
+00:15:18.720 --> 00:15:21.820
+om de tools en de mindset te leren kennen die de toekomst van werk vormgeven.
+
+00:15:21.820 --> 00:15:22.820
+***

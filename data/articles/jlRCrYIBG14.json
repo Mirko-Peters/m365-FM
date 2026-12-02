@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>The AI everyone says you need to learn is probably already inside the tools you open every morning. It's called AI Builder, and it's part of Power Apps and Power Automate, the low-code platforms many teams already use. You don't have to write code, and you don't need a data science team to put it to work.</p>\n<p>This article explains what AI Builder is, what it can do with your documents, where you can use it, and what it costs. Once the jargon is stripped away, the whole thing turns out to be much less complicated than it sounds.</p>\n\n<h2>What Is AI Builder?</h2>\n<p>AI Builder is a feature of the Microsoft Power Platform. It lets you create and use AI models to take over business tasks you would otherwise do by hand. The word \"model\" puts many people off, so it helps to bring it down to earth: a model is a pattern finder. You show it a set of examples, and it learns what usually belongs together. Then it applies that lesson to something new. That's the whole trick.</p>\n<p>What holds beginners back is rarely the model itself. It's the picture they have of what using AI requires: a team of engineers, a data warehouse and six months of setup before anything works. That picture makes AI feel out of reach, and AI Builder was designed to skip all of those steps.</p>\n<p>The recipe has four steps:</p>\n<ol>\n<li>Choose a model type.</li>\n<li>Connect your data.</li>\n<li>Training happens automatically.</li>\n<li>Use the result.</li>\n</ol>\n<p>There is no programming, no data science degree and no secret tricks. You also don't need to hunt for a separate tool, because AI Builder is built directly into Power Apps and Power Automate.</p>\n\n<h2>Why AI Builder Is Not Just Another Chatbot</h2>\n<p>When people hear \"AI\" today, they usually picture a chat window that answers questions, and they assume AI Builder is the same thing with a Microsoft label. That assumption is wrong, and the difference is exactly why it's so useful.</p>\n<p>A chatbot is general-purpose. It can talk about anything, which is impressive, but it's also vague, because it has no idea what your specific work looks like. AI Builder takes the opposite approach. It starts from a task, such as reading an invoice or scoring a record, and delivers a model focused on exactly that. You're not asking it to be clever about everything. You're asking it to be reliable at one thing, again and again.</p>\n<p>That focus is why the results are easier to trust. A focused model performs the same task the same way every time, which is exactly what you need when the output flows into a business process. It's also why AI Builder fits so naturally into Power Apps and Power Automate: those tools are already about doing a defined job well.</p>\n<p>One nuance: AI Builder also includes prompts, which cover the more conversational, generative side, so the line isn't perfectly sharp. But when people talk about AI Builder for beginners, they usually mean the focused pattern-recognition models, and that is where the value shows up fastest.</p>\n\n<h2>Prebuilt vs. Custom AI Models</h2>\n<p>Microsoft offers two paths, and the difference comes down to whose data is used for learning.</p>\n\n<h3>Prebuilt models</h3>\n<p>These are models Microsoft has already trained for problems that show up in almost every company, so you can use them right away. Point one at an invoice and it extracts the total and dates. Point one at a picture of a receipt and it reads the individual line items. Prebuilt models also exist to:</p>\n<ul>\n<li>read text in images,</li>\n<li>classify feedback as positive or negative,</li>\n<li>pull names and numbers out of unstructured text,</li>\n<li>read identity documents,</li>\n<li>capture key phrases from a paragraph,</li>\n<li>scan business cards,</li>\n<li>detect the language of a text.</li>\n</ul>\n\n<h3>Custom models</h3>\n<p>With custom models, your own data does the work. They are trained on your documents, texts, images and history, so they fit your business precisely. This includes document processing that reads your specific forms, and category classification that sorts text into groups you define. It also covers entity extraction for specific details, predictions based on your data, and object detection to identify your products in photos. If you've already built a model in Azure, you can even import it.</p>\n\n<h3>Which one should you choose?</h3>\n<p>The rule of thumb is simple. If the problem is general, like reading any receipt that lands in your inbox, a prebuilt model helps immediately. If the problem is unique, like reading invoices from one particular supplier, train a custom model with your own examples.</p>\n<p>Consider an invoice. A prebuilt model can read the total on a standard invoice from almost any vendor, because Microsoft trained it on thousands of them. But if your invoices have an unusual layout and the account number is hidden in a table, the prebuilt model will miss it. That's exactly the job for a custom model.</p>\n<p>Many beginners assume that custom always means better. It doesn't. Custom means more specific, and more specific is only better when your problem is specific too. One more thing to know before deciding: some models are still in preview, which means they aren't meant for production yet, and some aren't available in every region. If you're looking for a model and can't find it, that's usually why.</p>\n\n<h2>Document Processing: Reading Paperwork Automatically</h2>\n<p>Document processing is the topic people ask about most, because it targets a task that quietly eats up hours every week. In simple terms, it reads and captures information from standard documents. Invoices and tax forms are the classic examples. Instead of a person opening a PDF, hunting for a total and typing it into a system, the model does the reading.</p>\n<p>The path there has three steps, and none of them is scary:</p>\n<ol>\n<li><strong>Train</strong> the model by giving it examples and showing which information you want back.</li>\n<li><strong>Publish</strong> it, which makes it available to your apps and flows.</li>\n<li><strong>Use</strong> it. From then on, the reading happens by itself whenever a new document arrives.</li>\n</ol>\n<p>Here's the part that surprises almost everyone: you only need five documents to get started, not 5,000, and no labeled dataset that you'd have to hire someone to build. Microsoft designed it so a business user can point it at a handful of real documents and still get results tailored to their content. That one detail is often the moment the idea stops feeling like a big project and starts feeling like something you could try this afternoon.</p>\n<p>Document processing is a custom model because it learns the structure of your documents specifically. A general invoice reader can't know that your supplier hides the due date in the footer. Your model can, because you taught it.</p>\n<p>The benefit isn't only speed. When a machine reads the document, the data lands cleanly and consistently in the right fields of your system. Errors caused by tired eyes or copy and paste disappear, and the person who used to do this task gets their afternoon back.</p>\n\n<h2>How Predictions Work</h2>\n<p>If document processing is about reading what already exists, predictions are about anticipating what's coming. A prediction model studies patterns in your historical data, recognizes relationships, and applies them to new records as they arrive. This time you feed the model not documents but history.</p>\n<p>The answers come in three forms, which changes what you can ask:</p>\n<ul>\n<li><strong>Yes or no:</strong> does a transaction look fraudulent, or will a customer probably pay an invoice on time?</li>\n<li><strong>A choice among several outcomes:</strong> will a delivery arrive early, on time, late or very late?</li>\n<li><strong>A number:</strong> how many items should you keep in stock, or how many days will a delivery take?</li>\n</ul>\n<p>Notice how ordinary these questions are. None of them requires a research lab. They're exactly the questions a manager asks in a meeting anyway, and a prediction model gives a data-based answer instead of a guess.</p>\n<p>Keep one important caveat in mind: a prediction is pattern recognition, not a crystal ball. It is only as good as the data you feed it. If your historical data is patchy or inaccurate, so are the predictions. Before trusting a prediction, look at the history behind it, because that history does the real work. The model doesn't invent new wisdom; it reflects what has already happened and projects it forward. Used carefully, it's a real advantage. Used carelessly, it simply automates errors.</p>\n\n<h2>Where to Use AI Builder: Power Automate and Power Apps</h2>\n<p>The practical question is where you actually plug all this in. The answer lies in the two tools you already use, and each offers a slightly different way in.</p>\n<p>In <strong>Power Automate</strong>, you add an AI Builder action to a cloud flow. A flow is simply a series of instructions that run automatically. When a new invoice lands in a folder, for example, the flow hands it to the document processing model, and the extracted details are transferred into your system without human involvement. You're not building the AI itself here. You're embedding an already trained model into a process you create.</p>\n<p>In <strong>Power Apps</strong>, you access the same models through Power FX, the Excel-like formula language behind the app. That means a form can read a document while the user works, or score a record the moment it's saved. It isn't a separate screen you have to switch to; it's a step inside the app, which is why beginners can use it without learning a new discipline.</p>\n\n<h2>What Does AI Builder Cost? Credits Explained</h2>\n<p>Start with the reassuring part, which beginners rarely hear: creating, training and testing models in AI Builder costs nothing. You can design a model, train it, test it on examples and check whether it works, all without spending a cent. Costs only arise when you actually run a model in a live app or flow.</p>\n<p>A credit is a prepaid unit of AI usage that is consumed each time a model runs. Microsoft has previously sold an add-on of roughly one million credits for about 500 dollars per month, and some premium licenses include a few thousand credits to get you started. Treat these figures as a rough frame rather than a fixed price, since licensing and details can change over time.</p>\n<p>What consumes credits varies widely:</p>\n<ul>\n<li>Reading a page with simple text recognition costs a few credits.</li>\n<li>Reading a page of a receipt, an invoice or an ID costs somewhat more.</li>\n<li>Custom document processing, where the model is tuned to your own forms, costs the most at around 100 credits per page.</li>\n<li>Some tools are simply free, including predictions and the business card reader.</li>\n</ul>\n<p>The same system can therefore cost almost nothing or quite a lot, depending on which model you use and how often it runs.</p>\n<p>There is one more point that often causes confusion. Adding an AI Builder action turns a flow into a premium flow, and if that flow is used in an app, it turns the app into a premium app. Premium means a paid license, so this is not a free add-on for the cheapest plan. Know this before you start building. Also worth noting: Microsoft is moving AI Builder to Copilot credits, the same currency used for other AI tools, where a feature first uses your AI Builder credits and then falls back on Copilot credits. The concept stays the same even as the name of the currency changes.</p>\n<p>For anyone worried about a surprise bill: exceeding your monthly credits falls under a grace period and is not charged. Unused credits don't carry over into the next month. The goal is simply to buy roughly what you use. Because consumption resets each month, your planning horizon stays short, so you can adjust your purchases as your needs become clearer.</p>\n\n<h2>Real-World Use Cases for AI Builder</h2>\n<p>AI Builder isn't a single tool for a single job. It's a set of models, and each one matches a task that is probably already on someone's to-do list:</p>\n<ul>\n<li><strong>Expense reports:</strong> receipt processing reads the receipts, pulls out amounts and dates, and drops them into a report.</li>\n<li><strong>Contracts:</strong> contract processing extracts key clauses and data points, so no one has to search 40 pages for a single date.</li>\n<li><strong>Customer feedback:</strong> category classification sorts it by topic, and sentiment analysis tells you whether people are satisfied, so you don't have to read every message just to spot the trend.</li>\n<li><strong>Risk and payments:</strong> predictions can flag transactions that look fraudulent or customers who may pay late.</li>\n<li><strong>Inventory:</strong> object detection can support a shelf inventory by recognizing products.</li>\n<li><strong>Text capture:</strong> photographing text and saving it to a database is just one model away, and text recognition does exactly that.</li>\n</ul>\n<p>Each of these tasks has the same structure: repetitive, low on rules, and something a person could do but would rather not repeat a thousand times. That is where AI Builder proves its worth. It isn't there to think for you. It's there to take the boring part of a task off your plate so you can focus on the part that genuinely needs a human.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>AI Builder is built into Power Apps and Power Automate, so you add AI to tools you already know, without programming.</li>\n<li>Think of a model as a pattern finder: you show it examples, and it applies what it learned to new cases.</li>\n<li>Use prebuilt models for general problems and custom models for unique ones. Custom isn't automatically better, just more specific.</li>\n<li>Document processing needs only about five documents to start, and it works in three steps: train, publish, use.</li>\n<li>Predictions are only as reliable as the historical data behind them, so check that data first.</li>\n<li>Creating, training and testing models is free. Costs arise when a model runs in a live app or flow.</li>\n<li>Adding an AI Builder action makes a flow, and any app using it, premium, which requires a paid license.</li>\n<li>Pick a repetitive, rule-light task as your first project, since that's where AI Builder shines.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>AI Builder is the bridge that lets you use AI without becoming an AI expert. You keep working with the tools you already know, while the intelligence appears as one extra step in an app or flow you built yourself. Choose between prebuilt and custom models, let document processing read your paperwork, use predictions to anticipate what comes next, and pay for credits only once a model goes into production. A good way to start is to ask yourself which single repetitive task you would hand over to a model this month, and whether a prebuilt model would be enough or you would need to teach it your own way of working.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "AI Builder in Four Steps",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Choose a model type",
+     "text": "Pick a prebuilt model for general problems or a custom model for unique ones."
+    },
+    {
+     "kopf": "Connect your data",
+     "text": "Provide your documents, texts or history. Document processing needs only about five documents."
+    },
+    {
+     "kopf": "Train and publish",
+     "text": "Training happens automatically. Publishing makes the model available to your apps and flows."
+    },
+    {
+     "kopf": "Use it in your tools",
+     "text": "Add an AI Builder action in Power Automate or use Power FX in Power Apps."
+    },
+    {
+     "kopf": "Mind the credits",
+     "text": "Building and testing is free. Running a model in live use consumes credits and needs a premium license."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is AI Builder in Power Apps and Power Automate?",
+    "a": "AI Builder is a feature of the Microsoft Power Platform that lets you create and use AI models to automate business tasks without writing code. It is built directly into Power Apps and Power Automate, so no separate tool or data science team is needed."
+   },
+   {
+    "q": "What is the difference between prebuilt and custom AI models in AI Builder?",
+    "a": "Prebuilt models are already trained by Microsoft for common problems like reading invoices or receipts and work immediately. Custom models are trained on your own data, making them better for unique cases, such as invoices with unusual layouts. Custom is more specific, not automatically better."
+   },
+   {
+    "q": "How many documents do I need to train an AI Builder document processing model?",
+    "a": "You only need about five documents to get started, with no large labeled dataset required. The process has three steps: train the model with your examples, publish it to make it available to apps and flows, then use it so new documents are read automatically."
+   },
+   {
+    "q": "How much does AI Builder cost?",
+    "a": "Creating, training and testing models is free. Costs arise only when a model runs in a live app or flow, consuming credits. Custom document processing costs the most, around 100 credits per page. Adding an AI Builder action also makes a flow premium, requiring a paid license."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Prebuilt vs. Custom AI Models",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Prebuilt models",
+     "punkte": [
+      "Already trained by Microsoft for common business problems",
+      "Ready to use right away",
+      "Reads standard invoices, receipts and ID documents",
+      "Best for general problems like any receipt in your inbox"
+     ]
+    },
+    "rechts": {
+     "titel": "Custom models",
+     "punkte": [
+      "Trained on your own documents, texts, images and history",
+      "Fits your business precisely",
+      "Handles unusual layouts, like a hidden account number",
+      "Best for unique problems like one supplier's invoices"
+     ]
+    }
+   },
+   {
+    "titel": "What AI Builder Costs",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Free",
+      "text": "Creating, training and testing models costs nothing."
+     },
+     {
+      "wert": "~100 credits",
+      "text": "Custom document processing costs the most, per page."
+     },
+     {
+      "wert": "Free tools",
+      "text": "Predictions and the business card reader consume no credits."
+     },
+     {
+      "wert": "Premium",
+      "text": "An AI Builder action makes a flow and its app premium."
+     },
+     {
+      "wert": "Monthly reset",
+      "text": "Unused credits don't carry over; overage falls under a grace period."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How many documents do you need to start training a custom document processing model?",
+    "opts": [
+     "About 500 documents",
+     "About five documents",
+     "About 5,000 documents",
+     "About fifty documents"
+    ],
+    "a": 1,
+    "why": "The article states you only need five documents to get started, not 5,000, and no labeled dataset must be built."
+   },
+   {
+    "q": "When should you choose a custom model instead of a prebuilt model?",
+    "opts": [
+     "When your problem is unique, such as one supplier's unusual invoice layout",
+     "When you want to read any standard receipt arriving in your inbox",
+     "When you want to avoid training a model with your own examples",
+     "When you need a model that works in every region"
+    ],
+    "a": 0,
+    "why": "Custom models fit specific problems; prebuilt models handle general ones. Custom means more specific, not automatically better."
+   },
+   {
+    "q": "What part of working with AI Builder costs nothing?",
+    "opts": [
+     "Running a model inside a live Power Automate flow",
+     "Running a model inside a live Power Apps app",
+     "Creating, training and testing models",
+     "Processing custom documents at around 100 credits per page"
+    ],
+    "a": 2,
+    "why": "Building, training and testing cost nothing; costs only arise when a model runs in a live app or flow."
+   },
+   {
+    "q": "What happens when you add an AI Builder action to a flow?",
+    "opts": [
+     "The flow becomes a premium flow requiring a paid license",
+     "The flow stays free but is limited to ten runs monthly",
+     "The flow is converted into a chatbot-style conversation window",
+     "The flow requires a separate data science team to maintain it"
+    ],
+    "a": 0,
+    "why": "Adding an AI Builder action makes the flow premium, and any app using it becomes a premium app, needing a paid license."
+   }
+  ],
+  "h": "d728c84bdf5b346e"
+ }
+}

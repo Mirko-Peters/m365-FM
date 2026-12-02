@@ -1,0 +1,607 @@
+WEBVTT
+
+00:00:00.310 --> 00:00:05.730
+Willkommen beim M3 65 FM Podcast, wo wir die Menschen, Ideen und Technologien erkunden, die die Zukunft der Arbeit gestalten.
+
+00:00:06.270 --> 00:00:09.490
+Ihre Azure App hat wahrscheinlich genau jetzt ein Passwort in ihren Einstellungen gespeichert.
+
+00:00:10.310 --> 00:00:17.570
+Jeder Datenbank-Login, API-Schlüssel und jedes Geheimnis, das in eine Konfigurationsdatei kopiert wurde, ist ein offenliegender Schlüssel und Millionen davon gelangen jedes Jahr nach außen.
+
+00:00:18.210 --> 00:00:21.990
+Microsoft hat einen Weg entwickelt, wie die App ihre Identität ohne gespeicherte Anmeldedaten beweisen kann.
+
+00:00:22.310 --> 00:00:28.110
+Dies nennt man eine verwaltete Identität. Sie funktioniert mit virtuellen Maschinen, App-Services, Functions und einer langen Liste weiterer Azure-Dienste.
+
+00:00:28.110 --> 00:00:35.350
+Willkommen beim M3 65 FM Podcast, wo wir die Menschen, Ideen und Technologien erkunden, die die Zukunft der Arbeit gestalten.
+
+00:00:35.950 --> 00:00:38.010
+Heute beschäftigen wir uns mit verwalteten Azure-Identitäten.
+
+00:00:38.490 --> 00:00:43.570
+Am Ende werden Sie verstehen, wie Ihre App ein Token erhält, wie sich Keyword ohne Passwort öffnet und welche Fallenanfänger tappen lässt.
+
+00:00:44.810 --> 00:00:46.350
+Warum Geheimnisse im Code ein Problem sind.
+
+00:00:46.950 --> 00:00:49.230
+Fangen wir mit dem Setup an, das fast jeden in Schwierigkeiten bringt.
+
+00:00:49.590 --> 00:00:55.570
+Ihre App muss aus einer Datenbank lesen, eine Datei in einem Speicherkonto ablegen oder einen anderen Dienst aufrufen, also muss sie ihre Identität beweisen.
+
+00:00:56.570 --> 00:01:00.250
+Irgendwann wird ein Passwort, ein Schlüssel oder ein Verbindungsstring erstellt und der App übergeben.
+
+00:01:01.450 --> 00:01:05.630
+Dieses Geheimnis landet normalerweise in einer Konfigurationsdatei einer Umgebungsvariablen oder direkt im Code selbst.
+
+00:01:06.050 --> 00:01:08.850
+Es funktioniert und eine Weile denkt niemand darüber nach, bis es dann zum Problem wird.
+
+00:01:09.270 --> 00:01:10.950
+Ein Geheimnis in Ihrem Code bleibt nicht in Ihrem Code.
+
+00:01:11.310 --> 00:01:15.890
+Es wird in die Versionsverwaltung übertragen und selbst wenn Sie es im nächsten Commit löschen, bleibt es in der Historie verborgen.
+
+00:01:16.250 --> 00:01:16.910
+Git behält alles.
+
+00:01:17.570 --> 00:01:22.350
+Dasselbe Geheimnis landet versehentlich als Screenshot in einem Chat, wird in ein Ticket kopiert oder ein Container-Image eingebettet.
+
+00:01:22.350 --> 00:01:26.670
+Sicherheitsforscher scannen rund um die uröffentliche Code-Repository ist genau auf der Suche danach.
+
+00:01:27.110 --> 00:01:27.430
+Danach.
+
+00:01:27.870 --> 00:01:29.130
+Das Ausmaß ist kaum zu ignorieren.
+
+00:01:29.490 --> 00:01:35.910
+Der State-of-Secret-Sprall-Bericht von GitGuardian ergab, dass in einem einzigen Jahr fast 29 Millionen neue festcodierte Geheimnisse auf öffentlichem GitHub veröffentlicht wurden.
+
+00:01:36.230 --> 00:01:38.350
+Ein Anstieg von etwa 34 Prozent ging über dem Vorjahr.
+
+00:01:38.750 --> 00:01:39.350
+Denn über dem Vorjahr.
+
+00:01:39.350 --> 00:01:43.290
+Das Sicherheitsteam von GitHub zählte im Jahr 2024 Millionen Licks von Geheimnissen.
+
+00:01:43.710 --> 00:01:48.270
+Eine wissenschaftliche Studie, die mehr als 80 Millionen Dateien untersuchte, fand heraus, dass bis zu einem Drittel der Projekte gefährdet waren.
+
+00:01:48.710 --> 00:01:52.090
+Dies ist auch kein kleiner, peinlicher Fehler, den nur unachtsame Menschen machen.
+
+00:01:52.610 --> 00:01:57.710
+Der Capital One-Datendiebstahl betraf gestohlene Cloud-Zugangsdaten und endete in einem Vergleich über 190 Millionen Daten.
+
+00:01:58.070 --> 00:02:01.130
+Die ehrliche Version der Geschichte ist also, dass das Geheimnis selbst die Schwachstelle ist.
+
+00:02:01.130 --> 00:02:06.650
+Sie können es in einen Tresor verschieben, was besser ist, als es im Code zu belassen, aber Sie müssen den Schlüssel immer noch abrufen, speichern und rotieren.
+
+00:02:07.670 --> 00:02:10.970
+Stellen Sie sich eine App vor, die nie einen Schlüssel halten musste und nie einen verlieren konnte.
+
+00:02:11.550 --> 00:02:12.950
+Genau das ist eine verwaltete Identität.
+
+00:02:13.770 --> 00:02:17.690
+Eine verwaltete Identität ist für eine Ressource die Möglichkeit, sich ohne Passwort bei anderen Diensten anzumelden.
+
+00:02:18.330 --> 00:02:21.190
+Sie aktivieren sie für etwas wie einen virtuellen Computer oder eine Web-App.
+
+00:02:21.190 --> 00:02:26.650
+Und Azure erstellt dafür eine Identität in Microsoft Enter ID, demselben Verzeichnis, das Ihre Benutzerkonten enthält.
+
+00:02:26.650 --> 00:02:33.050
+Von diesem Zeitpunkt an ist diese Ressource eine echte Identität im Verzeichnis und Sie gewähren Zugriff, genauso wie Sie ihn einer Person gewähren würden.
+
+00:02:33.510 --> 00:02:35.210
+Microsoft beschreibt den Vorteil in einfachen Worten.
+
+00:02:35.690 --> 00:02:38.930
+Sie müssen keine Anmeldeinformationen verwalten und diese sind für Sie nicht einmal zugänglich.
+
+00:02:39.310 --> 00:02:43.670
+Dieser letzte Teil ist wichtig, denn ein Geheimnis, das Sie nicht sehen können, ist ein Geheimnis, das Sie nicht versehentlich in einen Chat kopieren können.
+
+00:02:43.990 --> 00:02:45.910
+Die Umstellung ist also leicht gesagt aber eine Praxisverdeutung.
+
+00:02:46.470 --> 00:02:50.130
+Anstatt dass Ihre App ein Geheimnis hält und beweist, dass es dazugehört, wird die App selbst zur Identität.
+
+00:02:50.670 --> 00:02:54.110
+Der Zugriff wird der Identität gewährt, nicht einem gemeinsamen Schlüssel, den jeder kopieren könnte.
+
+00:02:54.590 --> 00:02:55.490
+Ein paar Dinge sind sofort wichtig.
+
+00:02:55.490 --> 00:03:00.510
+Verwaltete Identitäten sind kostenlos und funktionieren mit allem, was die Microsoft Entra-Anmeldung unterstützt.
+
+00:03:01.110 --> 00:03:06.230
+Im Hintergrund kümmert sich Azure um die Anmeldeinformationen und rotiert sie nach Zeitplanen, sodass Sie sich nichts merken oder erneuern müssen.
+
+00:03:06.810 --> 00:03:12.250
+Dieselbe Identität, die ein Geheimnis liest, kann auch eine Datenbankzeile lesen oder eine Datei im Speicher ablegen, sofern Sie ihr die richtige Rolle zugewiesen haben.
+
+00:03:12.890 --> 00:03:16.550
+Eine Sache, die oft verwechselt wird, eine verwaltete Identität ist nicht dasselbe wie eine App-Registrierung.
+
+00:03:16.550 --> 00:03:24.970
+Eine App-Registrierung hat zwei Teile im Verzeichnis, ein Anwendungsobjekt und einen Dienstprinzipal, während eine verwaltete Identität nur den Dienstprinzipal hat, da es keine zu registrierende App gibt.
+
+00:03:24.970 --> 00:03:27.390
+Es ist einfach eine Identität, die Azure für Ihre Ressource erstellt hat.
+
+00:03:27.690 --> 00:03:28.430
+Das ist der Kern der Sache.
+
+00:03:28.850 --> 00:03:32.610
+Ihre App hat einen Namen im Verzeichnis und kann unter diesem Namen anstelle eines Passworts Zugriff anfordern.
+
+00:03:32.950 --> 00:03:36.810
+Die nächste Frage ist, welche Art von Identität Sie ihr geben, denn es gibt zwei und sie sind nicht austauschbar.
+
+00:03:37.530 --> 00:03:38.970
+Systemseitig zugewiesene, benutzerseitig zugewiesene.
+
+00:03:39.370 --> 00:03:43.170
+Azure bietet Ihnen zwei Arten von verwalteten Identitäten und die Namen verraten Ihnen das Wichtigste, was Sie wissen müssen.
+
+00:03:43.170 --> 00:03:46.510
+Eine systemseitig zugewiesene Identität wird als Teil der Ressource selbst erstellt.
+
+00:03:46.950 --> 00:03:51.490
+Sie aktivieren sie für einen virtuellen Computer oder eine App und die Identität entsteht mit ihr und stirbt mit ihr.
+
+00:03:51.890 --> 00:03:55.030
+Löschen Sie die Ressource und Azure löscht die Identität automatisch für Sie mit.
+
+00:03:55.590 --> 00:04:00.090
+Der Haken dabei ist, dass nur diese eine Ressource Sie verwenden kann und Ihr Name immer mit dem Namen der Ressource übereinstimmt.
+
+00:04:01.370 --> 00:04:03.350
+Eine benutzerseitig zugewiesene Identität funktioniert dann.
+
+00:04:03.430 --> 00:04:08.170
+Sie erstellen sie eigenständig als unabhängiges Objekt in Azure und verknüpfen sie dann mit einer oder mehreren Ressourcen.
+
+00:04:08.550 --> 00:04:12.930
+Sie hat eine eigene Lebensdauer, verschwindet also nicht, wenn eine Ressource gelöscht wird und Sie löschen sie selbst, wenn Sie sie nicht mehr benötigen.
+
+00:04:13.550 --> 00:04:17.330
+Das führt zu der Frage, welche Sie wählen sollten und Microsoft hat eine klare Empfehlung.
+
+00:04:17.870 --> 00:04:22.730
+Benutzerseitig zugewiesene Identitäten sind in mehr Situationen effizienter und der empfohlene Typ für Microsoft-Dienste.
+
+00:04:23.530 --> 00:04:25.430
+Der Grund dafür ist der geringere Verwaltungsaufwand.
+
+00:04:25.950 --> 00:04:29.010
+Stellen Sie sich vier virtuelle Maschinen vor, die alle auf zwei Speicherkonten zugreifen müssen.
+
+00:04:29.170 --> 00:04:33.950
+Wenn jede Maschine eine eigene systemseitig zugewiesene Identität hat, müssen Sie acht Rollenzuweisungen vornehmen.
+
+00:04:34.310 --> 00:04:35.690
+Eine pro Maschine für jedes Konto.
+
+00:04:36.190 --> 00:04:39.410
+Wenn sich alle vier eine benutzerseitig zugewiesene Identität teilen, nehmen Sie nur zwei von.
+
+00:04:39.410 --> 00:04:45.190
+Sie erhalten denselben Zugriff bei einem Viertel des Aufwands und müssen bei Personal wechseln oder dem Neuaufsetzen von Maschinen natürlich weniger nachverfolgen.
+
+00:04:45.430 --> 00:04:47.910
+Es gibt Situationen, in denen die benutzerseitige Zuweisung die offensichtliche war.
+
+00:04:48.410 --> 00:04:55.810
+Wenn Sie Ressourcen schnell erstellen und löschen, wie bei kurzlebigen Testumgebungen, können sich systemseitige Identitäten anhäufen, Ratenbegrenzungen erreichen und Azure beginnt, Anfragen abzulehnen.
+
+00:04:55.810 --> 00:04:58.530
+Eine gemeinsame genutzerseitige Identität vermeidet dies.
+
+00:04:58.950 --> 00:05:06.330
+Dasselbe gilt für identische Ressourcen, die dieselben Berechtigungen benötigen und für Fälle, in denen die Identität bereits vor der Ressource existieren muss, um Zugriffe vorab zu gewähren.
+
+00:05:07.610 --> 00:05:08.990
+Systemseitige Zuweisung punkte in zwei Bereichen.
+
+00:05:09.550 --> 00:05:15.710
+Wenn Ihre Protokolle zeigen müssen, welche spezifische Ressource eine Aktion ausgeführt hat, bietet Ihnen die systemseitige Zuweisung dies, da jede Ressource ihre eigene Identität trägt.
+
+00:05:15.710 --> 00:05:20.810
+Und wenn Berechtigungen in dem Moment verschwinden sollen, in dem die Ressource gelöscht wird, übernimmt das die systemseitige Zuweisung für Sie.
+
+00:05:21.450 --> 00:05:22.530
+Sie müssen sich ja nicht für immer entscheiden.
+
+00:05:22.990 --> 00:05:28.710
+Eine einzelne Ressource kann sowohl eine systemseitige als auch eine oder mehrere benutzerseitige Identitäten gleichzeitig tragen,
+
+00:05:28.870 --> 00:05:33.970
+was praktisch ist, wenn Sie eine gemeinsame Identität für Standardaufgaben und eine private für sensible Aufgaben benötigen.
+
+00:05:34.510 --> 00:05:41.490
+Die praktische Regel lautet also, beginnen Sie mit einer benutzerseitigen Identität, es sei denn, es gibt einen spezifischen Grund, warum die Identität untrennbar mit einer einzigen Ressource verbunden sein soll.
+
+00:05:42.350 --> 00:05:43.270
+Wie Ihre App ein Token hält.
+
+00:05:43.270 --> 00:05:48.790
+Eine Identität bewirkt nichts, bis Ihre App sie verwendet, und die Funktionsweise hat einen Dreh, der fast jeden überrascht.
+
+00:05:49.610 --> 00:05:51.930
+Es gibt vier Schritte, die es wert sind, laut ausgesprochen zu werden.
+
+00:05:52.570 --> 00:06:00.970
+Erstens erstellen Sie die Identität, entweder system- oder benutzerseitig, und zweitens verknüpfen Sie sie bei benutzerseitiger Zuweisung mit der benötigten Ressource, wie einer Web-App oder virtuellen Maschine.
+
+00:06:01.270 --> 00:06:02.070
+Dann folgen die letzten beiden Schritte.
+
+00:06:02.510 --> 00:06:06.210
+Drittens gewähren Sie dieser Identität Zugriffe auf alles, was Sie benötigt. Dazu kommen wir gleich.
+
+00:06:06.990 --> 00:06:12.810
+Viertens verwendet Ihre App die Identität aus dem Code, und dieser Schritt ist entscheidend, da nirgendwo ein Passwort vorkommt.
+
+00:06:13.810 --> 00:06:18.310
+Ihre App fordert bei einem lokalen Endpunkt ein Token an, und die Plattform antwortet basierend darauf, wo der Code ausgeführt wird.
+
+00:06:18.690 --> 00:06:23.450
+Auf einem virtuellen Computer ist dieser Endpunkt der Azure Instance Metadata Service, der unter einer speziellen Adresse erreichbar ist.
+
+00:06:23.630 --> 00:06:27.230
+100 nur speziell 69.2.54.2.4.9.2.55.
+
+00:06:28.430 --> 00:06:34.410
+Diese Adresse ist nur von innerhalb der Ressource erreichbar, und die Anfrage muss ein Metadaten-Header enthalten, um gefälschte Anfragen abzuwehren.
+
+00:06:35.350 --> 00:06:39.010
+Bei App Service und Azure Functions ist das Prinzip dasselbe, aber die Adresse ist eine andere.
+
+00:06:39.830 --> 00:06:45.870
+Azure stellt der App einen lokalen Token-Endpunkt über einige Umgebungsvariablen bereit, den die App stattdessen aufruft, den die App stattdessen aufruft.
+
+00:06:46.190 --> 00:06:49.430
+Die Adresse ändert sich, aber das Konzept bleibt gleich, und so oder so sieht die App niemals ein Passwort.
+
+00:06:49.950 --> 00:06:54.550
+In jedem Fall sendet die App eine Anfrage, in der sie den gewünschten Dienst nennt, und Azure antwortet mit einem Token.
+
+00:06:54.550 --> 00:07:00.090
+Dieses Token ist ein Bearer-Token, was einfach bedeutet, dass jeder Inhaber es verwenden kann, und es läuft nach etwa einer Stunde ab.
+
+00:07:00.750 --> 00:07:04.110
+Microsofts eigenes Beispiel zeigt eine Gültigkeitsdauer von etwa 3.000 Sekunden.
+
+00:07:04.730 --> 00:07:06.930
+Die meisten Entwickler kommen mit alledem nie manuell in Berührung.
+
+00:07:07.170 --> 00:07:14.350
+Sie verwenden eine Bibliothek wie die Azure Identity Bibliothek oder die Microsoft Authentication Bibliothek, die Anfrage, Token und Aktualisierung für sie übernimmt.
+
+00:07:14.570 --> 00:07:18.410
+Der Entwickler schreibt eine Codezeile, die die Identität verwendet, und die technische Infrastruktur wird ausgeblendet.
+
+00:07:19.070 --> 00:07:23.210
+Was viele überrascht, ist die Tatsache, dass hinter all dem Anwalt Informationen stecken, die man nie zu Gesicht bekommt.
+
+00:07:23.210 --> 00:07:28.150
+Azure verwaltet dies als Zertifikat, das alle 90 Tage abläuft und nach 45 Tagen erneuert wird.
+
+00:07:28.910 --> 00:07:31.190
+Sie speichern es nicht, kopieren es nicht und rotieren es nicht.
+
+00:07:31.630 --> 00:07:34.370
+Genau das ist der Sinn, der Zugriffsgewährung über Rollenzuweisungen.
+
+00:07:35.230 --> 00:07:38.830
+Der Erhalt eines Tokens beweist, wer Ihre App ist, bestimmt aber nicht, was die App tun darf.
+
+00:07:39.430 --> 00:07:42.730
+Das ist die Aufgabe einer Rollenzuweisung, und es ist der Schritt, den Anfänger am häufigsten überspringen.
+
+00:07:43.050 --> 00:07:43.910
+Denken Sie sich das in zwei Teilen.
+
+00:07:44.330 --> 00:07:47.170
+Das Token ist der Ausweis der App, und die Rollenzuweisung ist die Erlaubnisbescheinigung.
+
+00:07:47.330 --> 00:07:52.890
+Sie nehmen die Identität und weisen ihr eine Rolle für eine bestimmte Ressource zu, wie etwa Lese für ein Speicherkonto oder eine Secrets-Rolle für einen Key Vault.
+
+00:07:53.210 --> 00:07:58.670
+Sie wählen auch den Bereich, sodass die Rolle für eine einzelne Ressource, eine ganze Ressourcengruppe oder ein komplettes Abonnement gelten kann.
+
+00:07:59.550 --> 00:08:04.050
+Ohne diese Erlaubnisbescheinigung kann die App mit einem perfekten Ausweis auftauchen und wird dennoch an der Tür abgewiesen.
+
+00:08:04.430 --> 00:08:08.990
+Hier bleiben viele Leute hängen, weil sie die verwaltete Identität aktivieren, ihren Code ausführen und sehen, wie er fehlschlägt.
+
+00:08:09.510 --> 00:08:10.210
+Es ist nichts kaputt.
+
+00:08:10.570 --> 00:08:13.430
+Die Identität hat einfach noch keinen Zugriff, also lehnt Azure die Anfrage ab.
+
+00:08:13.830 --> 00:08:16.670
+Wenn Sie diesen Zugriff verteilen, wählen Sie die kleinstmögliche Rolle, die die Aufgabe erfüllt.
+
+00:08:16.910 --> 00:08:18.030
+Microsoft drückt das sehr direkt aus.
+
+00:08:18.030 --> 00:08:21.930
+Wenn Ihre App nur aus einem Speicherkonto lesen muss, geben Sie ihr keinen Schreibzugriff.
+
+00:08:22.430 --> 00:08:31.570
+Und was auch immer Sie tun, machen Sie die Identität nicht zum Mitwirkenden für ein ganzes Abonnement, denn jede zusätzliche Berechtigung vergrößert den Schaden, falls diese Identität jemals kompromittiert wird.
+
+00:08:32.250 --> 00:08:34.910
+Sicherheitsexperten nennen das den Explosionsradius und das Ziel ist es, ihn klein zu halten.
+
+00:08:35.190 --> 00:08:37.570
+Die gute Nachricht ist, dass dies größtenteils per Mausklick erledigt werden.
+
+00:08:38.230 --> 00:08:43.010
+Im Azure-Portal öffnen Sie die Zielressource, fügen eine Rollenzuweisung hinzu und wählen die erstellte Identität aus, ganz ohne Code.
+
+00:08:43.730 --> 00:08:44.870
+Das Muster bleibt also konsistent.
+
+00:08:45.410 --> 00:08:48.910
+Erstellen Sie die Identität, weisen Sie eine Rolle zu und lassen Sie erst dann Ihre App darauf zugreifen.
+
+00:08:49.350 --> 00:08:51.110
+Das Token kommt zuerst, die Berechtigung folgt als zweites.
+
+00:08:52.370 --> 00:08:53.670
+Zugriff auf Key Vault ohne Passwort.
+
+00:08:54.410 --> 00:08:57.110
+Das Beispiel, bei dem es bei den meisten Klick macht, ist Azure Key Vault.
+
+00:08:57.590 --> 00:09:00.470
+In Key Vault speichern Teams ihre Geheimnisse, Schlüssel und Zertifikate.
+
+00:09:00.470 --> 00:09:02.150
+Das übliche Muster sieht so aus.
+
+00:09:02.470 --> 00:09:07.170
+Sie speichern Ihr Datenbank-Passwort im Vault, was klug ist, aber dann benötigt Ihre App ein Passwort, um auf den Vault zuzugreifen.
+
+00:09:07.690 --> 00:09:11.970
+Sie haben ein Problem gelöst und eine kleinere Kopie davon erstellt und nun gibt es ein Geheimnis, das Ihre Geheimnisse schützt.
+
+00:09:12.250 --> 00:09:13.510
+Eine verwaltete Idee durch diesen Kreislauf.
+
+00:09:14.050 --> 00:09:15.870
+Ihre App fordert ein Token für den Key Vault an.
+
+00:09:16.290 --> 00:09:19.790
+Und da Sie der Identität eine Rolle für diesen Vault gegeben haben, kann Sie das Geheimnis direkt lesen.
+
+00:09:20.230 --> 00:09:23.390
+Es gibt kein Passwort, keine Verbindungszeichenfolge und nichts, was in den App-Einstellungen gespeichert.
+
+00:09:23.870 --> 00:09:26.750
+Ein Detail bringt die Leute hier oft ins Stolpern und es ist eine Wiederholung wert.
+
+00:09:27.330 --> 00:09:28.750
+Ein gültiges Token allein reicht nicht auf.
+
+00:09:28.750 --> 00:09:35.370
+Microsoft sagt ganz klar, dass Key Vault Ihre Aufrufe selbst mit einem gültigen Token ablehnt, wenn der Identität kein Zugriff auf diesen Vault gewährt wurde.
+
+00:09:36.370 --> 00:09:38.430
+Das Token und die Rollenzuweisung müssen also übereinstimmen.
+
+00:09:38.930 --> 00:09:41.330
+Und wenn Sie sich sonst nichts zum Thema Zugriff merken, dann zumindest das.
+
+00:09:41.830 --> 00:09:46.170
+Sobald Sie übereinstimmen, liest die App Ihr Geheimnis und arbeitet weiter, ohne dass Zugangsdaten durchsickern können.
+
+00:09:46.750 --> 00:09:51.790
+Ein neuer Entwickler in Ihrem Team erhält niemals das Datenbank-Passwort, das Passwort von Anfang an auf keinem Laptop gespeichert war.
+
+00:09:51.790 --> 00:09:56.090
+Das ist der Moment, in dem die abstrakte Idee greifbar wird und man versteht, wie verwaltete Identitäten funktionieren.
+
+00:09:56.730 --> 00:09:59.410
+Vielleicht fragen Sie sich jetzt, ob dies nur für bestimmte spezielle Setups funktioniert.
+
+00:09:59.930 --> 00:10:03.250
+Das tut es nicht, da die Liste der Dienste, die verwaltete Identitäten unterstützen, lang ist.
+
+00:10:03.790 --> 00:10:09.550
+Microsofts eigene Liste umfasst Azure App Service und Azure Functions, virtuelle Maschinen und deren Skalierungsgruppen sowie Azure Kubernetes Service.
+
+00:10:09.550 --> 00:10:19.190
+Sie deckt außerdem Container Apps und Container Instances, Logic Apps, Data Factory, Event Hubs, Service Bus, Azure SQL und Speicherkonten sowie viele weitere ab.
+
+00:10:19.790 --> 00:10:23.810
+Wenn Sie fast irgendetwas in Azure ausführen, stehen die Chancen gut, dass es eine verwaltete Identität tragen kann.
+
+00:10:24.350 --> 00:10:25.590
+Die Regel hinter dieser Liste ist einfach.
+
+00:10:26.070 --> 00:10:29.690
+Verwaltete Identitäten funktionieren mit Diensten, die die Microsoft-Entre-Anmeldung akzeptieren.
+
+00:10:29.950 --> 00:10:31.930
+Und da immer mehr Dienste Sie übernehmen, wächst die Liste weiter.
+
+00:10:32.450 --> 00:10:34.630
+Prüfen Sie also die aktuelle Dokumentation für das, was Sie gerade verwenden.
+
+00:10:34.630 --> 00:10:39.890
+Es gibt hier einen Bonus, den Anfänger oft übersehen, die Reichweite geht über Microsoft-Dienste hinaus.
+
+00:10:40.630 --> 00:10:44.330
+Ihre eigene Anwendung kann ebenfalls das Ziel sein, solange sie Microsoft-Entre-Token akzeptiert.
+
+00:10:44.930 --> 00:10:51.250
+Das bedeutet, dass Ihre internen API einer verwalteten Identität den also vertrauen kann wie einer Benutzeranmeldung, ohne dass Sie ein separates Passwortsystem dafür aufbauen müssen.
+
+00:10:52.130 --> 00:10:57.630
+Bedeutet auch, dass Sie keine geteilten Passwörter an andere Teams weitergeben müssen, was ein Geheimnis weniger in Ihrem Unternehmen macht.
+
+00:10:58.150 --> 00:10:58.970
+Die Reichweite ist also groß.
+
+00:10:58.970 --> 00:11:04.990
+Virtuelle Maschinen, Web-Apps, Functions, Container und die dahinterliegenden Datendienste können dies nutzen.
+
+00:11:05.270 --> 00:11:08.710
+Deshalb ist es zur Standardlösung für die Authentifizierung von Cloud-Apps geworden.
+
+00:11:10.130 --> 00:11:11.590
+Die Fallstricke, auf die man achten soll.
+
+00:11:12.110 --> 00:11:17.030
+Nichts ist ohne Kompromisse und verwaltete Identitäten haben einige Kanten, die man kennen sollte, bevor man sich auf sie verlässt.
+
+00:11:17.470 --> 00:11:20.290
+Der erste Punkt ist, dass die Sicherheitsgrenze die Ressource selbst darstellt.
+
+00:11:20.290 --> 00:11:26.110
+In Microsofts Worten, jeder Code, der auf einer virtuellen Maschine läuft, kann Token für jede verwaltete Identität auf dieser Maschine anfordern.
+
+00:11:26.550 --> 00:11:30.710
+Wenn also jemand eigenen Code auf ihrer Ressource ausführen kann, kann er als diese Identität mit all ihren Berechtigungen agieren.
+
+00:11:31.210 --> 00:11:32.690
+Das ist kein direkter Fehler, sondern das Design.
+
+00:11:32.810 --> 00:11:35.790
+Es bedeutet jedoch, dass die Identität nur so sicher ist wie die Ressource, auf der sie sich befindet.
+
+00:11:36.330 --> 00:11:38.530
+Das führt direkt zur zweiten Falle, dem Eskalationspfad.
+
+00:11:38.530 --> 00:11:45.310
+Wenn Sie jemandem erlauben, Code auf einer Ressource mit verwalteter Identität auszuführen, haben Sie ihm effektiv Zugriff auf alles gegeben, was diese Identität erreichen kann.
+
+00:11:45.750 --> 00:11:46.970
+Microsoft gibt ein klares Beispiel.
+
+00:11:47.570 --> 00:11:51.790
+Eine verwaltete Identität mit Lese- und Schreibzugriff auf ein Speicherkonto ist mit einer Logic-App verknüpft.
+
+00:11:52.050 --> 00:11:57.410
+Und nun kann jeder, der Code in dieser Logic-App ausführen kann, das Speicherkonto lesen und beschreiben, selbst wenn er nie direkten Zugriff darauf hatte.
+
+00:11:57.750 --> 00:11:58.950
+Seien Sie vorsichtig, wer wohl Code ausfinde.
+
+00:11:59.370 --> 00:12:01.370
+Der dritte Punkt ist, dass Berechtigungsänderungen Zeit brauchen.
+
+00:12:01.370 --> 00:12:03.870
+Genau das führt dazu, dass Leute nach Fehlern suchen, die gar nicht existieren.
+
+00:12:04.270 --> 00:12:05.750
+Azure Speichertoken für etwa 24 Stunden.
+
+00:12:05.750 --> 00:12:09.830
+Wenn Sie also eine Rollenzuweisung ändern, kann es Stunden dauern, bis diese Änderung tatsächlich wirksam wird.
+
+00:12:10.030 --> 00:12:11.630
+Sie können keine Aktualisierung erzwingen.
+
+00:12:11.750 --> 00:12:15.550
+Das bedeutet, dass eine Fehlerbehebung erst später sichtbar wird, was verwirrend sein kann, wenn man dies nicht weiß.
+
+00:12:16.090 --> 00:12:18.230
+Verwaltete Identitäten funktionieren nicht Mandantenübergreifend.
+
+00:12:18.290 --> 00:12:22.870
+Sie funktionieren nicht in verschiedenen Verzeichnissen, daher können Sie keine Identität nutzen, um auf Ressourcen in einem fremden Mandanten zu tun.
+
+00:12:23.030 --> 00:12:26.730
+Und wenn Sie ein Abonnement in ein neues Verzeichnis verschieben, werden die Identitäten nicht mit übertragen.
+
+00:12:27.110 --> 00:12:29.090
+Sie müssen diese neu erstellen und den Zugriff erneut gewähren.
+
+00:12:29.370 --> 00:12:30.430
+Achten Sie schließlich auf die Bereinigung.
+
+00:12:30.850 --> 00:12:33.350
+Das Löschen einer verwalteten Identität entfernt nicht deren Rollenzuweisung.
+
+00:12:33.350 --> 00:12:38.050
+Sie sehen also verwaiste Einträge, die besagen, dass die Identität nicht gefunden wurde und diese müssen manuell entfernt werden.
+
+00:12:38.590 --> 00:12:44.150
+Das Löschen einer Identität macht auch die bereits ausgegebenen Token nicht sofort ungültig, da diese bis zu ihrem Ablauf gültig bleiben.
+
+00:12:44.470 --> 00:12:47.370
+Dieses Zeitfenster beträgt normalerweise etwa eine Stunde, aber behalten Sie das im Hintergrund.
+
+00:12:47.650 --> 00:12:49.130
+Es gibt auch noch ein paar kleinere Fallstricke.
+
+00:12:49.710 --> 00:12:55.230
+Verwaltete Identitäten sind für Apps in Azure Arc nicht verfügbar und die alte Azure Cloud Services Classic Plattform unterstützt Sie überhaupt nicht.
+
+00:12:56.070 --> 00:13:00.230
+Nichts davon sollte Sie abschrecken, denn das sind Details, die Sie einmal lernen und dann in Ihre Bereitstellung einbauen.
+
+00:13:00.230 --> 00:13:02.150
+Das ist weitaus günstiger als ein geleakter Schlüssel.
+
+00:13:03.350 --> 00:13:04.770
+Eine kurze Zusammenfassung nun in Frage.
+
+00:13:05.090 --> 00:13:06.690
+Hier ist also alles in wenigen Sätzen zusammengefasst.
+
+00:13:07.210 --> 00:13:11.350
+Eine verwaltete Identität ersetzt ein gespeichertes Geheimnis durch eine Identität, die er schon für sie erstellt und verwaltet.
+
+00:13:11.690 --> 00:13:15.110
+Sie wählen systemseitig zugewiesen, wenn die Identität an eine Ressource gebunden sein soll
+
+00:13:15.110 --> 00:13:17.990
+und benutzerseitig zugewiesen, wenn Sie sie teilen und separat verwalten möchten.
+
+00:13:18.910 --> 00:13:24.730
+Sie gewähren Zugriff über eine Rollenzuweisung und erst dann fragt Ihre App einen lokalen Endpunkt nach einem kurzlebigen Token, das Sie niemals speichert.
+
+00:13:24.730 --> 00:13:28.990
+Der wichtigste Punkt ist, dass der eigentliche Gewinn darin besteht, das Geheimnis zu entfernen,
+
+00:13:29.150 --> 00:13:32.990
+statt es besser zu verstecken, sodass nichts geleakt, kein Screenshot gemacht und das Rotieren nicht vergessen werden kann.
+
+00:13:33.530 --> 00:13:34.450
+Nun zu meiner Frage an Sie.
+
+00:13:34.890 --> 00:13:38.610
+Wenn Ihre App nie wieder ein Passwort speichern müsste, worüber würden Sie sich als erstes keine Sorgen mehr machen?
+
+00:13:39.010 --> 00:13:44.210
+Wenn Sie mehr Microsoft-Themen ohne Fachjargon erklärt haben möchten, abonnieren Sie M3065FM und wir sehen uns beim nächsten Mal.
+
+00:13:44.210 --> 00:14:14.190
+Vielen Dank.

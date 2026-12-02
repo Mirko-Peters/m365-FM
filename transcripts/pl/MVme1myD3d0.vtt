@@ -1,0 +1,574 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+Usługa Azure, która najbardziej przeraża początkujących, okazuje się tą najprostszą.
+
+00:00:03.700 --> 00:00:07.240
+Nazywa się Azure VPN Gateway, a jej nazwa brzmi groźniej niż jest w rzeczywistości.
+
+00:00:07.440 --> 00:00:13.620
+Witajcie w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:13.880 --> 00:00:19.680
+Dziś rozplątujemy, czym właściwie jest Azure VPN Gateway i czym różnią się połączenia typu site-to-site oraz point-to-site.
+
+00:00:19.880 --> 00:00:25.360
+Pod koniec będziecie wiedzieć, która bramka pasuje do Waszej sytuacji i dlaczego wybrany rozmiar ma większe znaczenie niż myślicie.
+
+00:00:25.360 --> 00:00:31.200
+Czym właściwie jest Azure VPN Gateway? Zacznijmy od podstawowego założenia, ponieważ jest ono proste.
+
+00:00:31.360 --> 00:00:36.780
+Azure VPN Gateway tworzy zaszyfrowany tunel, który przesyła ruch między siecią Azure a inną siecią.
+
+00:00:37.040 --> 00:00:39.780
+W większości przypadków tą drugą siecią jest Wasze biuro.
+
+00:00:40.020 --> 00:00:46.140
+Ruch nadal przemieszcza się przez publiczny internet, ale jest owinięty szyfrowaniem, więc każdy, kto jest po drodze, widzi tylko szum zamiast Waszych danych.
+
+00:00:46.320 --> 00:00:49.100
+To szyfrowanie jest powodem, dla którego ta usługa istnieje.
+
+00:00:49.300 --> 00:00:54.480
+Bez niego przesyłanie prywatnego ruchu przez otwarty internet oznaczałoby zaufanie każdej sieci między Wami a Azure.
+
+00:00:54.480 --> 00:00:59.280
+Dzięki niemu zyskujecie prywatną ścieżkę na publicznej drodze, co jest sztuczką, na której opiera się ta usługa.
+
+00:00:59.500 --> 00:01:04.220
+Możecie się zastanawiać, dlaczego część związana z publicznym internetem w ogóle ma znaczenie, skoro szyfrowanie wykonuje najcięższą pracę.
+
+00:01:04.380 --> 00:01:06.800
+Szczera odpowiedź brzmi, internet jest nieprzewidywalny.
+
+00:01:06.980 --> 00:01:14.080
+Jest tani i powszechny, dlatego VPN Gateway to łatwy punkt wyjścia dla większości zespołów, mimo że nie jest to najszybsza ani najbardziej stabilna ścieżka, jaką można kupić.
+
+00:01:14.220 --> 00:01:16.960
+Teraz słowo Gateway jest tym, co wprowadza ludzi w zakłopotanie.
+
+00:01:16.960 --> 00:01:20.740
+Przywodzi na myśl fizyczne urządzenie, które trzeba zamówić, podłączyć i umieścić w szafie serwerowej.
+
+00:01:20.880 --> 00:01:29.340
+To nie jest to. Azure VPN Gateway to dwie lub więcej maszyn wirtualnych, które Azure wdraża i uruchamia dla Ciebie ukryte za usługą, której nigdy nie musisz ręcznie aktualizować ani restartować.
+
+00:01:29.480 --> 00:01:35.660
+Te maszyny wirtualne znajdują się w podsieci, którą tworzysz w swojej sieci wirtualnej, a podsieć ta musi nazywać się dokładnie Gateway Subnet.
+
+00:01:35.860 --> 00:01:42.640
+Jeśli jesteś nowy w Azure, sieć wirtualna to Twoja prywatna sieć w chmurze, a on-premises to skrót na określenie Twojego fizycznego biura lub centrum danych.
+
+00:01:42.640 --> 00:01:47.820
+Podsieć bramy jest zarezerwowana dla bramy, więc nie należy umieszczać w niej maszyn wirtualnych, baz danych ani niczego innego.
+
+00:01:48.020 --> 00:01:51.780
+Jest jeszcze jedna rzecz, którą warto wiedzieć przed jej utworzeniem, a dotyczy ona cierpliwości.
+
+00:01:52.000 --> 00:01:57.340
+Tworzenie bramy zajmuje 45 minut lub dłużej. To nie jest błąd ani znak, że coś się zepsuło.
+
+00:01:57.540 --> 00:02:02.740
+Azure stawia zarządzaną infrastrukturę dla Ciebie, a dobre rzeczy w sieciach rzadko dzieją się w kilka sekund.
+
+00:02:02.940 --> 00:02:09.620
+Więc jej kształt wygląda właśnie tak. Masz sieć w Azure, masz sieć gdzieś indziej, a brama jest bezpiecznym przejściem między nimi.
+
+00:02:09.620 --> 00:02:13.060
+To nie jest pokój, w którym pracujesz, ani maszyna, którą musisz niańczyć.
+
+00:02:13.280 --> 00:02:18.020
+Azure dba o naoliwienie zawiasów, a Ty otrzymujesz chronione łącze między dwoma miejscami, które wcześniej były dla siebie obce.
+
+00:02:18.260 --> 00:02:21.860
+Warto przemyśleć tę ostatnią kwestię, ponieważ właśnie dla niej ludzie uczą się tej usługi.
+
+00:02:22.060 --> 00:02:27.280
+Azure używa tej samej bramy, aby połączyć dwie sieci wirtualne Azure ze sobą poprzez własną sieć Microsoftu.
+
+00:02:27.480 --> 00:02:32.660
+Narzędzie to służy więc nie tylko do łączenia się z biurem, ale do docierania do wszystkiego, co posiadasz, gdziekolwiek się znajduje.
+
+00:02:32.880 --> 00:02:34.740
+Site to site, kontra point to site.
+
+00:02:34.740 --> 00:02:38.580
+Skoro wiesz już, że brama to przejście, kolejne pytanie brzmi, kto przez nie przechodzi?
+
+00:02:38.740 --> 00:02:44.700
+To pytanie dokładnie rozróżnia oba typy połączeń, a wybranie niewłaściwego na początku to błąd, który kosztuje początkujących konieczność przebudowy.
+
+00:02:44.940 --> 00:02:47.760
+Site to site to rozwiązanie, od którego zaczyna większość firm.
+
+00:02:47.920 --> 00:02:54.660
+Tworzysz jeden szyfrowany tunel między bramą Azure a urządzeniem VPN w swoim biurze, a gdy działa obie sieci zachowują się jak jedna.
+
+00:02:54.900 --> 00:02:59.300
+Serwer w Twoim budynku może połączyć się z maszyną wirtualną w Azure tak, jakby były na tym samym piętrze,
+
+00:02:59.300 --> 00:03:02.740
+a tego właśnie potrzebujesz, gdy całe biuro lub centrum danych musi korzystać z Azure.
+
+00:03:02.960 --> 00:03:04.800
+Zastanów się przez chwilę, co to oznacza.
+
+00:03:04.980 --> 00:03:07.600
+Nie łączysz jednego laptopa, lecz scalasz dwie całe sieci.
+
+00:03:07.860 --> 00:03:13.700
+W efekcie każde urządzenie w biurze może komunikować się ze wszystkim, na co zezwoliłeś w Azure, korzystając z zasad, które już masz.
+
+00:03:13.820 --> 00:03:15.760
+Oto prosty sposób, aby je rozróżnić.
+
+00:03:15.940 --> 00:03:18.920
+Site to site dotyczy lokalizacji, a point to site dotyczy logowania.
+
+00:03:19.180 --> 00:03:23.560
+Jeśli Twój dział finansowy potrzebuje, aby całe biuro było cały dzień połączone z Azure, to jest to site to site.
+
+00:03:23.560 --> 00:03:31.260
+Jeśli programiści muszą połączyć się z bazą danych z kawiarni, to jest to point to site, zwykle jest to szybsze do zorganizowania, bo nie czekasz na zespół sieciowy w biurze.
+
+00:03:31.420 --> 00:03:33.580
+Point to site to zupełnie inne zadanie.
+
+00:03:33.820 --> 00:03:36.420
+Zamiast łączyć dwie sieci, łączy jedną osobę.
+
+00:03:36.620 --> 00:03:41.680
+Ktoś otwiera laptopa w hotelu, loguje się i trafia do sieci Azure tak, jakby nigdy nie opuścił biura.
+
+00:03:41.960 --> 00:03:46.920
+Stworzono to dla pracowników zdalnych oraz w mniejszych przypadkach, gdy tylko garstka osób potrzebuje dostępu.
+
+00:03:47.080 --> 00:03:50.720
+Point to site przywiązuje też dużą wagę do tego, jak ludzie potwierdzają swoją tożsamość.
+
+00:03:50.720 --> 00:03:55.200
+Możesz to skonfigurować za pomocą certyfikatów Microsoft Entra, ID lub serwera Radies.
+
+00:03:55.340 --> 00:04:01.040
+Ten wybór decyduje, czy logowanie przypomina zwykłe wejście do pracy, czy coś bardziej technicznego, więc warto o tym pomyśleć wcześniej.
+
+00:04:01.260 --> 00:04:04.700
+Pod maską point to site działa w oparciu o jeden z trzech protokołów.
+
+00:04:04.880 --> 00:04:14.060
+Masz OpenVPN, który jest elastycznym rozwiązaniem wieloplatformowym, potem IK-EV2, czyli solidną opcję opartą na standardach, i wreszcie SSTP, czyli starszą metodę tylko dla Windows.
+
+00:04:14.060 --> 00:04:21.020
+Nie musisz ich zapamiętywać, ale warto wiedzieć, że istnieją, ponieważ Twój wybór decyduje o tym, które urządzenia mogą się łączyć i jak użytkownicy się logują.
+
+00:04:21.260 --> 00:04:22.840
+Jeden szczegół warto zapamiętać.
+
+00:04:23.040 --> 00:04:28.820
+Model punkt lokalizacja point to site wymaga bramy opartej na trasowaniu root-based, co powróci za kilka minut, ponieważ ogranicza to, co możesz zbudować.
+
+00:04:29.000 --> 00:04:30.320
+Istnieje również trzeci wzorzec.
+
+00:04:30.440 --> 00:04:39.460
+Gdy rozmawiasz z Azure, Winet to Winet łączy dwie sieci wirtualne za pomocą tego samego rodzaju szyfrowanego tunelu, więc możesz połączyć sieć w jednym regionie z siecią w innym bezręcznego konfigurowania każdej ścieżki.
+
+00:04:39.460 --> 00:04:46.740
+Więc decyzja sprowadza się do jednej rzeczy. Jeśli łączysz lokalizację, wybierasz site to site. Jeśli łączysz osobę, wybierasz point to site.
+
+00:04:46.900 --> 00:04:52.000
+A jeśli Azure rozmawia z Azure, wybierasz Winet to Winet. Jednostki SKU bramy i tunele.
+
+00:04:52.220 --> 00:04:55.960
+Więc wybrałeś typ połączenia, a teraz musisz zdecydować, jak duża powinna być brama.
+
+00:04:56.140 --> 00:05:01.520
+Podczas tworzenia Azure prosi o wybranie SKU, a SKU to tylko wymyślne słowo na rozmiar i poziom prędkości, który wynajmujesz.
+
+00:05:01.700 --> 00:05:05.260
+W tym miejscu początkujący czują niepokój, więc sprawmy, by stało się to konkretne, a nie straszne.
+
+00:05:05.260 --> 00:05:12.880
+SKU Basic jest najmniejszy. Działa z prędkością około 100 megabitów na sekundę, obsługuje do 10 tuneli site to site i nie obsługuje BGP, co wyjaśnimy wkrótce.
+
+00:05:13.100 --> 00:05:19.880
+Basic nie jest również odporny na awarię strefy Zone Redundant. Nadaje się do laboratorium lub dowodu koncepcji POC, ale słabo sprawdza się w przypadku systemów krytycznych.
+
+00:05:20.040 --> 00:05:23.540
+Powyżej Basic znajduje się rodzina VPNGW, która rośnie w jasnych krokach.
+
+00:05:23.740 --> 00:05:28.040
+VPNGW 1 AZ daje około 650 megabitów na sekundę i do 30 tuneli.
+
+00:05:28.280 --> 00:05:32.320
+VPNGW 2 AZ mniej więcej podwaja prędkość do 1,25 gigabita.
+
+00:05:32.320 --> 00:05:37.400
+Kontynuując wzrost VPNGW 5 AZ osiąga 10 gigabitów na sekundę przy maksymalnie 100 tunelach.
+
+00:05:37.520 --> 00:05:41.180
+Każdy kolejny poziom kosztuje więcej i zapewnia większą prędkość oraz zapas wydajności.
+
+00:05:41.440 --> 00:05:44.260
+Jeśli liczby wydają się przytłaczające, oto wersja skrócona.
+
+00:05:44.440 --> 00:05:51.120
+Basic służy do nauki VPNGW 1 AZ do małych konfiguracji, a wyższe poziomy VPNGW dla organizacji generujących duży ruch.
+
+00:05:51.320 --> 00:05:57.440
+Możesz też zacząć od małego rozmiaru i przejść wyżej później, ponieważ Azjur pozwala na aktualizację SKU bramy bez konieczności budowania wszystkiego od zera.
+
+00:05:57.440 --> 00:06:02.000
+Teraz słowo tunele. Tunel to jedno oddzielne szyfrowane połączenie, które brama może utrzymywać w tym samym czasie.
+
+00:06:02.320 --> 00:06:06.140
+Więc 30 tuneli oznacza, że 30 różnych lokalizacji lub sieci może być połączonych jednocześnie.
+
+00:06:06.360 --> 00:06:09.960
+Jeśli masz jedno biuro, wykorzystasz jedno z nich, a reszta pozostanie jako zapas na rozwój.
+
+00:06:10.100 --> 00:06:14.120
+A teraz część, o której nikt nie mówi początkującym i jest to najważniejsze zdanie w tej sekcji.
+
+00:06:14.340 --> 00:06:19.540
+Wszystkie te tunele współdzielą całkowitą przepustowość bramy, więc podana wartość nie jest gwarancją dla każdego połączenia z osobna.
+
+00:06:19.700 --> 00:06:26.420
+Jeśli przepuścisz 10 tuneli przez bramę o takiej przepustowości, podzielą one te pule między siebie i jedno połączenie często będzie działać znacznie poniżej reklamowanej prędkości.
+
+00:06:26.420 --> 00:06:29.960
+Dlatego pytanie o rozmiar jest tak naprawdę pytaniem o liczbę użytkowników i ruch.
+
+00:06:30.100 --> 00:06:39.740
+Policz ile lokalizacji będzie się łączyć, oszacuj ilość przesyłanych jednocześnie danych, a następnie wybierz jednostkę SKU, która zapewni pewien zapas, ponieważ późniejsza zmiana na większą jest możliwa, ale wymaga chwilowego wyłączenia bramy.
+
+00:06:39.740 --> 00:06:47.120
+Jeszcze jedna kwestia dotycząca nas. Niektóre SKU mają oznaczenie AZ jak VPN GW1 AZ, co oznacza strefę dostępności Availability Zone.
+
+00:06:47.340 --> 00:06:51.980
+Brama redundantna strefowo działa nadal, nawet jeśli cała strefa centrum danych w tym regionie przestanie działać.
+
+00:06:52.140 --> 00:07:00.620
+Do poważniejszych zastosowań wybieraj aktualne SKU typu AZ i pamiętaj, że Microsoft wycofuje starsze jednostki bez AZ, więc nowe bramy należy tworzyć w oparciu o tez AZ.
+
+00:07:00.820 --> 00:07:05.700
+Pod tym wszystkim kryje się ważniejsza decyzja, która decyduje o tym, czy w ogóle będziesz mógł korzystać z niektórych z tych funkcji.
+
+00:07:05.800 --> 00:07:07.160
+Przejdziemy do niej zaraz po tym.
+
+00:07:07.160 --> 00:07:09.900
+Oparte na trasowaniu root-based kontra oparte na zasadach policy-based.
+
+00:07:10.020 --> 00:07:13.520
+Tą ważniejszą decyzją jest sposób, w jaki brama obsługuje routing, a dostępne są dwa warianty.
+
+00:07:13.680 --> 00:07:17.060
+Oparte na trasowaniu to nowoczesny standard, a oparte na zasadach to starszy projekt.
+
+00:07:17.280 --> 00:07:20.540
+Gdy zobaczysz różnicę, rady powtarzane przez wszystkich w końcu nabiorą sensu.
+
+00:07:20.740 --> 00:07:25.020
+Brama oparta na trasowaniu prowadzi tablicę routingu i decyduje o kierunku ruchu na podstawie miejsca docelowego.
+
+00:07:25.300 --> 00:07:27.500
+Brzmi to technicznie, ale korzyści są praktyczne.
+
+00:07:27.700 --> 00:07:31.880
+Pozwala to bramie obsługiwać wiele tuneli, protokół BGP oraz połączenia typu punkt lokalizacja.
+
+00:07:31.880 --> 00:07:36.320
+Innymi słowy, bramy oparte na trasowaniu zapewniają prawie wszystko, czego oczekujesz od bramy.
+
+00:07:36.500 --> 00:07:38.460
+Brama oparta na zasadach działa inaczej.
+
+00:07:38.680 --> 00:07:43.060
+Dopasowuje ruch do jednego stałego zestawu reguł i ta pojedyncza zasada stanowi o całym połączeniu.
+
+00:07:43.300 --> 00:07:48.920
+Bramy oparte na zasadach działają tylko w wersji basic, obsługują tylko IKV1 i utrzymują pojedynczy tunel typu lokalizacja-lokalizacja.
+
+00:07:49.120 --> 00:07:52.320
+Nie ma tam miejsca na drugie połączenie ani na połączenia punkt lokalizacja.
+
+00:07:52.560 --> 00:07:55.080
+Nazwy mówią same za siebie, gdy spojrzysz na nie w ten sposób.
+
+00:07:55.080 --> 00:08:00.220
+Oparte na trasowaniu oznacza, że brama kieruje ruch patrząc na adres docelowy tak jak poczta odczytuje kod pocztowy.
+
+00:08:00.420 --> 00:08:05.780
+Oparte na zasadach oznacza, że brama kieruje ruch dopasowując go do jednej sztywnej reguły, tak jak ochroniarz sprawdza jedną listę przy jednych drzwiach.
+
+00:08:05.940 --> 00:08:07.800
+Jedno z tych rozwiązań się skaluje, a drugie nie.
+
+00:08:08.000 --> 00:08:10.700
+Dlatego standardową radą jest po prostu używanie bram opartych na trasowaniu.
+
+00:08:10.860 --> 00:08:12.000
+To nie kwestia preferencji.
+
+00:08:12.160 --> 00:08:16.140
+To różnica między bramą, która rośnie wraz z tobą, a taką, która jest ograniczona od samego początku.
+
+00:08:16.440 --> 00:08:18.060
+Jest tu też pewien istotny haczyk.
+
+00:08:18.060 --> 00:08:25.040
+Od końca 2023 roku nie można nawet utworzyć bramę opartej na zasadach policy-based przez portal Azure, ani przekonwertować jej później na bramę opartą na routingu root-based.
+
+00:08:25.200 --> 00:08:29.700
+Jeśli zacząłeś od bramy opartej na zasadach, a potrzebujesz funkcji routingu, musisz ją usunąć i stworzyć nową.
+
+00:08:30.060 --> 00:08:30.960
+Pocieszające jest to.
+
+00:08:31.180 --> 00:08:34.380
+Wielu początkujących nigdy nie musi korzystać z bramek opartych na zasadach.
+
+00:08:34.520 --> 00:08:41.480
+Istnieją one dla starego sprzętu obsługującego starszy protokół, a jeśli zaczynasz dziś od zera Azure, tworzy bramę opartą na routingu i możesz żyć dalej.
+
+00:08:41.740 --> 00:08:44.060
+Jeśli masz zapamiętać jedną rzecz z tej sekcji, to te.
+
+00:08:44.060 --> 00:08:47.500
+W razie wątpliwości wybierz bramę opartą na routingu, to zostawia otwarte wszystkie drzwi.
+
+00:08:47.700 --> 00:08:49.080
+BGP i Active Active.
+
+00:08:49.320 --> 00:08:56.840
+Skoro routing mamy załatwiony, dwa kolejne pojęcia do wyjaśnienia, to BGP oraz Active Active oba dotyczą jednego utrzymania połączenia, gdy coś pójdzie nie tak.
+
+00:08:57.040 --> 00:09:01.340
+BGP to sposób, w jaki obie strony tunelu automatycznie wymieniają informacje o trasach.
+
+00:09:01.520 --> 00:09:09.140
+Zamiast ręcznie wpisywać zakresy sieci po obu stronach, brama i urządzenie biurowe informują się wzajemnie, co mogą osiągnąć i aktualizują ten obraz, gdy coś się zmieni.
+
+00:09:09.140 --> 00:09:14.120
+Oznacza to, że gdy dodasz nową podsieć w Azure, strona biurowa dowie się o niej bez dotykania konfiguracji.
+
+00:09:14.340 --> 00:09:19.080
+BGP jest wspierane na każdej jednostce SKU poza BASIC, co jest kolejnym powodem, by BASIC zostawić w laboratorium.
+
+00:09:19.300 --> 00:09:23.340
+Jeśli chcesz, by routing działał samoczynnie, potrzebujesz BGP, a BGP nie działa na BASIC.
+
+00:09:23.540 --> 00:09:29.060
+Wyobraź sobie różnicę między książką telefoniczną, która aktualizuje się sama, a taką, którą przepisujesz ręcznie przy każdej zmianie numeru.
+
+00:09:29.200 --> 00:09:32.140
+W rozwijającej się sieci potrzebujesz tej, która aktualizuje się sama.
+
+00:09:32.320 --> 00:09:34.220
+A teraz o tym, jak utrzymać dostępność.
+
+00:09:34.220 --> 00:09:38.560
+Brama VPN składa się z dwóch instancji, które domyślnie działają w trybie Active Standby.
+
+00:09:38.800 --> 00:09:41.380
+Jedna instancja obsługuje ruch, podczas gdy druga czeka.
+
+00:09:41.620 --> 00:09:46.640
+Jeśli aktywna instancja ulegnie awarii lub konserwacji, przejmuje ją instancja zapasowa, co powoduje krótką przerwę.
+
+00:09:46.840 --> 00:09:50.580
+Dla użytkowników Point to Site oznacza to zerwanie połączenia i konieczność ponownego łączenia.
+
+00:09:50.780 --> 00:09:52.700
+Tryb Active Active zmienia tę sytuację.
+
+00:09:52.920 --> 00:09:55.300
+W takiej konfiguracji obie instancje pracują jednocześnie.
+
+00:09:55.460 --> 00:09:58.980
+Każda ma własny publiczny adres IP i ruch może korzystać z obu tuneli naraz.
+
+00:09:58.980 --> 00:10:03.480
+Gdy jedna instancja pada, druga już obsługuje ruch, więc przerwa jest znacznie krótsza.
+
+00:10:03.640 --> 00:10:06.320
+Przy konfiguracji Active Active obowiązuje kilka zasad.
+
+00:10:06.520 --> 00:10:09.960
+Potrzebujesz dwóch publicznych adresów IP, oba w standardzie SKU i statyczne.
+
+00:10:10.140 --> 00:10:13.340
+Brama musi być oparta na routingu i nie może być w wersji podstawowej Basic SKU.
+
+00:10:13.520 --> 00:10:17.140
+Zaletą jest to, że konfiguracja Active Active kosztuje tyle samo, co Active Standby, więc cena się nie zmienia.
+
+00:10:17.300 --> 00:10:19.300
+Potrzebujesz tylko dodatkowego publicznego adresu IP.
+
+00:10:19.540 --> 00:10:22.260
+Aby uzyskać najbardziej odporną konstrukcję, połącz oba rozwiązania.
+
+00:10:22.260 --> 00:10:27.880
+Uruchom tryb Active Active w Azur, dodaj dwa urządzenia VPN lokalnie, a otrzymasz cztery tunele tworzące pełną siatkę połączeń.
+
+00:10:27.940 --> 00:10:34.320
+To konfiguracja, która utrzymuje łączność w firmie, gdy sprzęt szwankuje i właśnie to odróżnia złe popołudnie od złego tygodnia.
+
+00:10:34.820 --> 00:10:36.680
+Brama VPN kontra ExpressRoute.
+
+00:10:36.900 --> 00:10:41.680
+Wszystko do tej pory prowadzi do jednego szczerego pytania, które każdy początkujący wcześniej czy później zadaje,
+
+00:10:41.760 --> 00:10:44.900
+czy to w ogóle właściwe narzędzie, czy może od razu przejść na ExpressRoute.
+
+00:10:45.120 --> 00:10:47.260
+Główną różnicę można zawrzeć w jednym zdaniu.
+
+00:10:47.260 --> 00:10:54.320
+Brama VPN tworzy tunel przez publiczny internet, a ExpressRoute buduje prywatne, dedykowane połączenie za pośrednictwem dostawcy usług.
+
+00:10:54.500 --> 00:10:58.260
+Twój ruch w ExpressRoute nigdy nie przechodzi przez otwarty internet i o to właśnie chodzi.
+
+00:10:58.440 --> 00:11:00.580
+Ta prywatna ścieżka daje wymierne korzyści.
+
+00:11:00.840 --> 00:11:10.440
+Większą niezawodność, szybsze i bardziej stabilne prędkości, wyższe bezpieczeństwo oraz opcje przepustowości od 50 Mbitów na sekundę do 10 Gbitów, a z ExpressRoute Direct nawet więcej.
+
+00:11:10.720 --> 00:11:15.260
+Jeśli Twój biznes zależy od przewidywalnej wydajności w Azur, ta spójność jest kluczowym atutem.
+
+00:11:15.260 --> 00:11:17.300
+Jeden szczegół zaskakuje tu wiele osób.
+
+00:11:17.520 --> 00:11:20.220
+ExpressRoute nie zastępuje zwykłego połączenia internetowego.
+
+00:11:20.480 --> 00:11:25.900
+Dodaje drugi, prywatny pas zarezerwowany dla chmury Microsoftu, podczas gdy reszta ruchu przepływa tak jak zawsze.
+
+00:11:26.120 --> 00:11:27.620
+Oczywiście nie ma nic za darmo.
+
+00:11:27.820 --> 00:11:33.180
+ExpressRoute kosztuje więcej i trwa dłużej, ponieważ wymaga zaangażowania zewnętrznego dostawcy i dodania partnera do planów.
+
+00:11:33.360 --> 00:11:36.220
+Dla początkującego z małym środowiskiem to zazwyczaj zbyt wiele.
+
+00:11:36.220 --> 00:11:38.420
+Moja szczera rekomendacja jest więc taka.
+
+00:11:38.660 --> 00:11:43.560
+Zacznij od bramy VPN, chyba że masz twardą potrzebę przewidywalnych, prywatnych łączy o dużej przepustowości.
+
+00:11:43.820 --> 00:11:47.960
+Jest tańsza, szybsza w konfiguracji i sprawdza się w zdecydowanej większości sytuacji.
+
+00:11:48.140 --> 00:11:50.840
+A najlepsze jest to, nie musisz wybierać raz na zawsze.
+
+00:11:51.100 --> 00:11:58.480
+ExpressRoute i brama VPN mogą współistnieć, co oznacza, że możesz uruchomić VPN site to site jako bezpieczną ścieżkę awaryjną za swoim łączem ExpressRoute.
+
+00:11:58.480 --> 00:12:00.980
+Gdy prywatne łącze zawiedzie, tunel przejmie ruch.
+
+00:12:01.120 --> 00:12:02.660
+Typowe rozwiązywanie problemów.
+
+00:12:02.820 --> 00:12:04.640
+Nawet najlepszy wybór może czasem zawieść.
+
+00:12:04.840 --> 00:12:07.740
+Porozmawiajmy więc o kilku rzeczach, które sprawiają najwięcej kłopotów.
+
+00:12:07.860 --> 00:12:11.220
+Pocieszające jest to, że zazwyczaj chodzi o jedno ustawienie, a nie o przebudowę całości.
+
+00:12:11.520 --> 00:12:14.340
+Najczęstszym błędem początkujących jest podsieć bramy Gateway Subnet.
+
+00:12:14.560 --> 00:12:20.420
+Musi ona nazywać się dokładnie Gateway Subnet i nie można do niej przypisywać tras zdefiniowanych przez użytkownika ani sieciowych grup zabezpieczeń.
+
+00:12:20.420 --> 00:12:24.860
+Kiedy tak zrobisz, brama może się nie uruchomić, a komunikat o błędzie rzadko wyjaśnia przyczynę.
+
+00:12:24.860 --> 00:12:27.900
+Następnie pozostaw włączoną propagację tras BGP w tej podsieci.
+
+00:12:28.120 --> 00:12:30.060
+Brzmi to jak opcjonalny dodatek, ale nim nie jest.
+
+00:12:30.240 --> 00:12:32.180
+Jeśli jest wyłączona, brama przestaje działać.
+
+00:12:32.300 --> 00:12:34.380
+Później pojawiają się klasyczne problemy blokujące tunel.
+
+00:12:34.560 --> 00:12:39.420
+Niezgodny klucz, współdzielony lub różnice w politykach IPSEC i IKEA po obu stronach uniemożliwią zestawienie tunelu.
+
+00:12:39.620 --> 00:12:41.580
+Obie strony muszą stosować te same zasady.
+
+00:12:41.800 --> 00:12:44.940
+Nakładające się przestrzenie adresowe są bardziej podchwytliwe i uciążliwe.
+
+00:12:44.940 --> 00:12:50.340
+Jeśli sieć Azure i sieć firmowa używają tego samego zakresu, routing zaczyna szwankować i ruch trafia donikąd.
+
+00:12:50.340 --> 00:12:55.120
+W przypadku połączeń Point to site najczęstszymi winowajcami są wygasłe certyfikaty i problemy z profilem klienta.
+
+00:12:55.320 --> 00:12:57.740
+Zazwyczaj wygenerowanie profilu klienta od nowa rozwiązuje problem.
+
+00:12:57.980 --> 00:13:00.120
+Dobrym nawykiem jest testowanie w odpowiedniej kolejności.
+
+00:13:00.380 --> 00:13:04.380
+Najpierw sprawdź podsieć, potem routing, następnie klucze i polityki, a na końcu zakresy adresów.
+
+00:13:04.540 --> 00:13:09.400
+Praca w tej kolejności oszczędza czas tracony na szukanie problemów z certyfikatem, gdy prawdziwą przyczyną była nazwa podsieci.
+
+00:13:09.400 --> 00:13:11.940
+Nic z tego nie jest straszne, gdy wiesz gdzie szukać.
+
+00:13:11.940 --> 00:13:18.600
+Sprawdź nazwę podsieci, propagację tras, klucze, polityki oraz zakresy adresów, a rozwiążesz większość problemów z tunelem jeszcze przed lunchem.
+
+00:13:18.800 --> 00:13:20.380
+Podsumowanie i pytanie otwarte.
+
+00:13:20.680 --> 00:13:22.020
+Złóżmy to teraz w całość.
+
+00:13:22.260 --> 00:13:30.020
+Brama VPN Azure to szyfrowany tunel między siecią Azure, a innym miejscem stworzony z zarządzanych maszyn wirtualnych działających w podsieci Gateway Subnet.
+
+00:13:30.020 --> 00:13:32.020
+Site to site łączy całą sieć.
+
+00:13:32.160 --> 00:13:36.700
+Point to site łączy jedną osobę, a wybrana jednostka SKU określa szybkość i liczbę tuneli.
+
+00:13:36.700 --> 00:13:44.080
+Tryb root-based jest domyślny, ponieważ obsługuje BGP, wiele tuneli i point to site, a tryb active-active zapewnia łączność w razie awarii instancji.
+
+00:13:44.280 --> 00:13:48.000
+Jeśli potrzebujesz prywatnego łącza o wysokiej przepustowości, wybierz ExpressRoot.
+
+00:13:48.180 --> 00:13:52.400
+Chcę zostawić Cię z jednym pytaniem, które jest najważniejsze dla Twojej własnej konfiguracji.
+
+00:13:52.640 --> 00:13:56.800
+Gdybyś musiał jutro połączyć swój świat z Azure, łączyłbyś miejsce czy osobę?

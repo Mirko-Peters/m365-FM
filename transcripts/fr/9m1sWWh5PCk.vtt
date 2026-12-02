@@ -1,0 +1,2359 @@
+WEBVTT
+
+00:00:00.430 --> 00:00:06.850
+Près pour 13 jours de Microsoft 365, Copilot, l'IA, Azure et les personnes qui façonnent l'avenir du travail.
+
+00:00:07.890 --> 00:00:12.090
+En janvier, la M365 Con est de retour et nous allons plus loin, ni loin.
+
+00:00:12.990 --> 00:00:18.210
+Rejoignez-nous pour des sessions en direct, des démonstrations concrètes et des connaissances pratiques de MVP et d'experts du secteur du monde entier.
+
+00:00:18.850 --> 00:00:21.190
+Pas de diapositives génériques, pas de mots à la mode sans fin.
+
+00:00:21.970 --> 00:00:23.130
+Nous nous attaquons aux vrais défis.
+
+00:00:23.830 --> 00:00:28.670
+Copilot Studio, agent d'IA, fabrique, sécurité, gouvernance et automatisation.
+
+00:00:28.670 --> 00:00:34.290
+Que vous soyez un professionnel de l'informatique, un développeur ou un chef d'entreprise, des sessions sont conçues pour vous.
+
+00:00:35.630 --> 00:00:39.990
+Avec 10 jours complets, vous pouvez explorer de multiples technologies et vous connecter à une communauté mondiale.
+
+00:00:40.950 --> 00:00:44.150
+Regardez en direct et rapportez des informations pratiques à votre organisation.
+
+00:00:45.230 --> 00:00:48.950
+Janvier 2027, 10 jours, une communauté Microsoft.
+
+00:00:49.530 --> 00:00:50.590
+Les inscriptions sont ouvertes et non.
+
+00:00:51.790 --> 00:00:55.550
+Rendez-vous sur m365con.net et réservez votre place dès aujourd'hui.
+
+00:00:55.550 --> 00:00:58.610
+C'est m365con.net.
+
+00:01:00.330 --> 00:01:04.710
+Rejoignez-nous dès maintenant sur m365con.net et nous vous retrouverons en direct en janvier.
+
+00:01:05.310 --> 00:01:07.130
+Le mot de passe ne tombe pas en panne parce que les acteurs sont négligents.
+
+00:01:07.830 --> 00:01:09.410
+Elles échouent parce que le système lui-même est défectueux.
+
+00:01:10.310 --> 00:01:14.790
+Le phishing, le credential stuffing et les réinitialisations constantes prouvent que nous nous appuyons sur des fondations fragiles depuis des décennies.
+
+00:01:15.570 --> 00:01:18.610
+La solution existe déjà et la plupart des gens ne savent pas qu'elle est prête à être utilisée dès maintenant.
+
+00:01:18.610 --> 00:01:25.430
+Dans cette session, je vais vous montrer comment les clés d'accès et l'authentification web permettent aux appareils que vous possédez déjà de devenir votre méthode de connexion la plus sécurisée.
+
+00:01:25.930 --> 00:01:33.010
+Vous obtiendrez un aperçu clair du fonctionnement des clés d'accès, une liste de contrôle pratique, ASP.net Core pour la mise en œuvre et les raisons pour lesquelles les dirigeants d'entreprise devraient s'y intéresser.
+
+00:01:34.150 --> 00:01:40.070
+Avant de commencer, décidez dans les cinq prochaines secondes si vous êtes l'ingénieur qui va configurer cela ou le dirigeant qui doit stimuler l'adoption.
+
+00:01:40.890 --> 00:01:43.170
+Restez dans les parages car les deux rôles trouveront des enseignements à tirer ici.
+
+00:01:43.170 --> 00:01:47.610
+Et pour comprendre pourquoi c'est si important, examinons le coût réel de la dépendance aux mots de passe.
+
+00:01:48.950 --> 00:01:50.150
+Le coût des mots de passe piratés.
+
+00:01:50.810 --> 00:01:59.410
+Alors pourquoi tant de violations commencent-elles toujours par rien de plus qu'une semaine ou un mot de passe volé, même après que les entreprises ont investi des millions dans des outils de sécurité ?
+
+00:01:59.410 --> 00:02:02.810
+Les pare-feux deviennent plus puissants, la surveillance devient plus intelligente et les flux de menaces s'accumulent.
+
+00:02:03.470 --> 00:02:05.610
+Pourtant, les attaquants n'ont souvent pas besoin d'exploits avancés.
+
+00:02:06.030 --> 00:02:10.990
+Ils passent par le point d'entrée le plus simple, le mot de passe, et une fois à l'intérieur, tout ce qui se trouve en aval est soudainement vulnérable.
+
+00:02:10.990 --> 00:02:16.950
+La plupart des entreprises concentrent leurs ressources sur les défenses multicouches, la protection des terminaux, le filtrage des e-mails et les plateformes de recherche de menaces.
+
+00:02:17.930 --> 00:02:22.410
+Tous ces éléments sont précieux, mais ils ne sont d'aucune utilité lorsqu'un employé recycle un mot de passe ou partage un accès à la hâte.
+
+00:02:22.990 --> 00:02:26.310
+Un seul identifiant réutilisé peut discrètement annuler des investissements qui ont pris des mois à mettre en œuvre.
+
+00:02:27.310 --> 00:02:30.650
+La mémoire humaine n'a jamais été conçue pour stocker des dizaines d'identifiants uniques complexes à grande échelle.
+
+00:02:31.290 --> 00:02:34.210
+Il n'est pas réaliste d'attendre de la discipline de la part des utilisateurs dans cet environnement.
+
+00:02:34.330 --> 00:02:36.950
+Cela prouve que les fondations ne correspondent plus à l'ampleur du problème.
+
+00:02:37.790 --> 00:02:38.950
+Voici un scénario courant du monde ray.
+
+00:02:38.950 --> 00:02:44.130
+Un administrateur Microsoft 365 surchargé de travail tombe dans le piège d'une page de connexion de phishing bien conçue.
+
+00:02:44.930 --> 00:02:48.230
+L'attaquant n'avait pas besoin d'exploiter une faille zéro-day ou de contourner des contrôles coûteux.
+
+00:02:48.810 --> 00:02:50.370
+Il s'est contenté de capturer ses identifiants.
+
+00:02:50.770 --> 00:02:54.990
+En quelques heures, des fichiers sensibles fuient des canotimes, des boîtes aux lettres partagées sont exposées
+
+00:02:54.990 --> 00:02:59.950
+et le personnel informatique est entraîné dans de longues opérations de récupération, le tout déclenché par un mot de passe compromis.
+
+00:03:01.310 --> 00:03:04.550
+Ce point de défaillance unique montre à quelle vitesse la confiance dans une plateforme peut s'éroder.
+
+00:03:04.550 --> 00:03:07.810
+Si l'on prend du recul et que l'on examine des secteurs entiers, la tendance devient encore plus claire.
+
+00:03:08.550 --> 00:03:11.490
+De nombreuses campagnes de renseignement du ciel commencent toujours par rien de plus que le vol d'identifié.
+
+00:03:12.110 --> 00:03:14.830
+Les attaquants n'ont pas besoin de connaissances internes ni de ressources nationales.
+
+00:03:15.550 --> 00:03:19.010
+Ils ont juste besoin d'une population d'utilisateurs conditionnés à saisir des mots de passe chaque fois qu'ils y sont invités.
+
+00:03:19.990 --> 00:03:24.190
+Une fois authentifiés, les mouvements latéraux et l'élévation des privilèges ne sont pas particulièrement difficiles.
+
+00:03:24.190 --> 00:03:29.310
+Dans de nombreux cas, un compte piraté suffit à ouvrir des portes bien au-delà de ce que cet utilisateur unique aurait pu contrôler.
+
+00:03:30.290 --> 00:03:34.310
+Pour compenser, les organisations s'appuient souvent sur des politiques plus strictes, des exigences de mots de passe plus longues,
+
+00:03:34.430 --> 00:03:37.090
+des caractères spéciaux et des rotations obligatoires tous les quelques mois.
+
+00:03:38.350 --> 00:03:40.030
+Sur le papier, cela ressemble à un progrès.
+
+00:03:40.630 --> 00:03:45.210
+Mais en réalité, les utilisateurs suivent des schémas, parcourent des variantes prévisibles ou notent des choses pour en assurer le suivi.
+
+00:03:46.130 --> 00:03:48.210
+Ce cycle ne réduit pas significativement la surface d'attaque.
+
+00:03:48.610 --> 00:03:50.830
+Il ne fait que propager la fatigue et l'irritation au sein du personnel.
+
+00:03:50.830 --> 00:03:54.430
+Ces politiques génèrent un autre coût caché, les réinitialisations de mots de passe.
+
+00:03:55.090 --> 00:03:56.350
+Chaque service d'assistance connaît la routine.
+
+00:03:56.750 --> 00:03:59.330
+Les employés se verrouillent eux-mêmes, les flux de réinitialisation sont bloqués,
+
+00:03:59.530 --> 00:04:01.850
+les identités doivent être vérifiées par téléphone, les comptes réactivés.
+
+00:04:02.410 --> 00:04:07.910
+Chaque demande fait perdre du temps au personnel effrène la productivité du travailleur qui voulait simplement ouvrir une application.
+
+00:04:08.550 --> 00:04:11.610
+Le coût d'une seule réinitialisation ne se mesure peut-être qu'en dizaines de dollars,
+
+00:04:11.890 --> 00:04:13.670
+mais si l'on considère des centaines de milliers d'employés,
+
+00:04:13.910 --> 00:04:17.030
+les interruptions se transforment en heures perdues et en dépenses importantes.
+
+00:04:17.890 --> 00:04:19.030
+L'impact ne s'imite pas à l'informatique.
+
+00:04:19.030 --> 00:04:23.110
+Pour les chefs d'entreprise, les problèmes persistants liés aux identifiants s'appellent la productivité et le moral.
+
+00:04:23.670 --> 00:04:25.470
+Les projets ralentissent tandis que les comptes sont déverrouillés.
+
+00:04:26.130 --> 00:04:29.350
+Les tentatives d'hameçonnage entraînent des risques de conformité et une atteinte potentielle à la réputation.
+
+00:04:29.810 --> 00:04:33.890
+Les réinitialisations obligatoires ressemblent à des obstacles conçus pour rendre le travail quotidien plus difficile,
+
+00:04:34.030 --> 00:04:36.590
+laissant les employés frustrés par les mesures de sécurité plutôt que soutenus par elles.
+
+00:04:37.450 --> 00:04:38.890
+La sécurité devrait créer de la valeur,
+
+00:04:39.350 --> 00:04:41.850
+mais dans la pratique, les approches lourdes en mots de passe la savent trop souvent.
+
+00:04:42.510 --> 00:04:46.070
+Il est important de souligner qu'il ne s'agit pas d'une question de laxisme ou de négligence de la part des utilisateurs.
+
+00:04:46.950 --> 00:04:47.910
+Le problème réside dans le modèle.
+
+00:04:47.910 --> 00:04:52.090
+Les mots de passe ont été conçus il y a des décennies, à l'époque des systèmes locaux et des petits réseaux.
+
+00:04:53.410 --> 00:04:56.150
+L'Internet d'aujourd'hui fonctionne à une échelle qui repose sur une connectivité mondiale,
+
+00:04:56.310 --> 00:04:58.130
+des applications distribuées et des millions d'identités.
+
+00:04:59.070 --> 00:05:01.870
+L'idée initiale ne peut tout simplement pas supporter le poids de cet environnement.
+
+00:05:02.250 --> 00:05:04.090
+Nous avons passé des années à ajouter de la complexité,
+
+00:05:04.390 --> 00:05:07.050
+à former davantage les utilisateurs et à mettre en place de nouveaux contrôles.
+
+00:05:07.470 --> 00:05:09.090
+Mais au fond, la conception reste obsolète.
+
+00:05:10.090 --> 00:05:13.730
+Nous montrerons plus tard comment le remplacement du stockage des mots de passe élimine ce point de défaillance unique.
+
+00:05:14.390 --> 00:05:17.630
+Ce qui importe maintenant, c'est de reconnaître pourquoi les compromissions se répètent sans cesse.
+
+00:05:18.350 --> 00:05:19.870
+Les mots de passe n'ont pas été conçus pour cette échelle.
+
+00:05:20.410 --> 00:05:25.030
+Si la fondation elle-même est défectueuse, aucune surveillance, analyse ou rotation supplémentaire ne résoudra la faiblesse.
+
+00:05:26.150 --> 00:05:29.110
+La répétition des mêmes correctifs ne fait qu'aggraver le cycle de violation et de récupération.
+
+00:05:30.110 --> 00:05:32.890
+La vraie réponse réside dans l'utilisation d'un modèle qui supprime entièrement le mot de passe
+
+00:05:32.890 --> 00:05:34.870
+et ferme la surface d'attaque qui continue de causer des problèmes.
+
+00:05:34.870 --> 00:05:41.050
+Étonnamment, cette technologie est déjà disponible, déjà prise en charge et déjà intégrée aux appareils que vous transportez aujourd'hui.
+
+00:05:41.890 --> 00:05:45.270
+Imaginez que vous puissiez vous connecter à un compte d'entreprise avec rien de plus qu'une empreinte digitale
+
+00:05:45.270 --> 00:05:48.930
+ou un coup d'œil à votre téléphone plus fort que la politique de mot de passe la plus stricte de mot de passe la plus stricte
+
+00:05:48.930 --> 00:05:53.050
+que vous ayez jamais appliqué sans les réinitialisations frustrantes imposées aux utilisations frustrantes imposées aux équipes informatiques.
+
+00:05:53.050 --> 00:05:54.990
+Découvrez Paskiz et WebOn
+
+00:05:54.990 --> 00:05:59.230
+Découvrez Paskiz et WebOn, la combinaison qui remodèle le fonctionnement de l'authentification
+
+00:05:59.230 --> 00:06:01.470
+sans compliquer la vie des utilisateurs ou des administrateurs,
+
+00:06:01.870 --> 00:06:05.170
+au lieu de dépendre de longues chaînes de caractères que les humains ne peuvent pas gérer de manière réaliste.
+
+00:06:05.730 --> 00:06:08.490
+L'authentification se déplace vers les clés cryptographiques intégrées aux appareils
+
+00:06:08.490 --> 00:06:10.070
+et aux outils sur lesquels les gens comptent déjà.
+
+00:06:11.170 --> 00:06:14.110
+Il ne s'agit pas d'ajouter une étape supplémentaire à un processus déjà fastidieux.
+
+00:06:14.930 --> 00:06:17.550
+Il s'agit d'un changement structurel dans la manière dont l'identité est confirmée.
+
+00:06:18.050 --> 00:06:20.390
+Les clés d'accès ne se superposent pas aux mots de passe, elles les remplacent.
+
+00:06:20.390 --> 00:06:23.250
+Plutôt que de cacher un secret plus fort en coulisses,
+
+00:06:23.430 --> 00:06:26.490
+les clés d'accès sont alimentées par la cryptographie à clé publique.
+
+00:06:27.290 --> 00:06:30.470
+La clé privée reste sur l'appareil de l'utilisateur tandis que le serveur ne détient que la clé publique.
+
+00:06:31.110 --> 00:06:33.630
+Cela signifie qu'aucune information sensible ne circule sur le réseau
+
+00:06:33.630 --> 00:06:35.970
+ou ne doit rester dans une base de données en attendant d'être volée.
+
+00:06:36.310 --> 00:06:39.110
+Du point de vue de l'utilisateur, cela ressemble au déverrouillage d'un téléphone avec Face ID
+
+00:06:39.110 --> 00:06:40.530
+ou d'un ordinateur portable avec Windows Hello.
+
+00:06:41.130 --> 00:06:44.330
+Mais en arrière-plan, cette expérience simple désactive des catégories entières d'attaque
+
+00:06:44.330 --> 00:06:47.010
+comme le phishing et la réutilisation des identifiants et l'identifiant.
+
+00:06:47.490 --> 00:06:49.910
+Beaucoup de gens partent du principe qu'une authentification plus forte
+
+00:06:49.910 --> 00:06:51.230
+doit être plus compliquée.
+
+00:06:51.650 --> 00:06:53.090
+Plus de code, plus d'appareil, plus de friction.
+
+00:06:53.650 --> 00:06:54.790
+Les clés d'accès renversent ces hypothèses.
+
+00:06:55.390 --> 00:06:58.350
+Les éléments sécurisés intégrés au téléphone et ordinateurs portables modernes
+
+00:06:58.350 --> 00:06:59.530
+sont déjà des fournisseurs de clés d'accès.
+
+00:07:00.310 --> 00:07:02.470
+Le capteur d'empreintes digitales sur un appareil Windows,
+
+00:07:02.630 --> 00:07:04.350
+le module de reconnaissance faciale sur un téléphone
+
+00:07:04.350 --> 00:07:07.350
+et même les petites clés de sécurité physique fonctionnent tous dans ce modèle.
+
+00:07:07.870 --> 00:07:09.950
+De nombreux systèmes d'exploitation et certains gestionnaires de mots de passe
+
+00:07:09.950 --> 00:07:11.610
+peuvent également agir en tant que fournisseurs de clés d'accès,
+
+00:07:11.810 --> 00:07:13.850
+mais assurez-vous de consulter les détails de la prise en charge de la plateforme
+
+00:07:13.850 --> 00:07:17.130
+si vous souhaitez citer des détails spécifiques avant de les déployer.
+
+00:07:17.130 --> 00:07:19.930
+Le fait est que les clés d'accès ne sont ni exotiques ni expérimentales.
+
+00:07:20.650 --> 00:07:22.730
+Elles existent déjà dans le matériel et les logiciels grand public.
+
+00:07:23.230 --> 00:07:24.910
+Une analogie rapide résume l'idée de base.
+
+00:07:25.550 --> 00:07:27.330
+Considérez la clé publique comme une boîte aux lettres verrouillée
+
+00:07:27.330 --> 00:07:28.830
+dans laquelle n'importe qui peut déposer des mots.
+
+00:07:29.330 --> 00:07:31.710
+La clé privée est la clé physique que vous gardez dans votre poche.
+
+00:07:32.230 --> 00:07:33.270
+Elle ne quitte jamais votre possession.
+
+00:07:33.730 --> 00:07:35.430
+Lorsqu'un système souhaite vérifier votre identité,
+
+00:07:35.570 --> 00:07:37.890
+c'est comme si vous déposiez une enveloppe scellée dans cette boîte aux lettres.
+
+00:07:38.470 --> 00:07:40.770
+Seule votre clé privée peut l'ouvrir, prouver que vous l'avez vue
+
+00:07:40.770 --> 00:07:42.250
+et renvoyer une réponse valide.
+
+00:07:42.250 --> 00:07:44.790
+L'important est que votre clé privée ne voyage jamais,
+
+00:07:45.570 --> 00:07:47.130
+ne reste locale à l'abri de toute interception.
+
+00:07:47.710 --> 00:07:49.910
+Webhot n'est la norme qui permet à cela de fonctionner de manière cohérente
+
+00:07:49.910 --> 00:07:50.670
+sur toutes les plateformes.
+
+00:07:50.990 --> 00:07:53.150
+Il ne s'agit pas d'un système propriétaire lié à un seul fournisseur.
+
+00:07:53.790 --> 00:07:55.410
+Webhot n'est une norme du secteur prise en charge
+
+00:07:55.410 --> 00:07:56.910
+par les principaux navigateurs et plateformes.
+
+00:07:57.610 --> 00:08:00.170
+Cela signifie qu'un employé se connectant sur Chrome, Safari ou Edge
+
+00:08:00.170 --> 00:08:01.510
+peut utiliser le même flux sécurisé
+
+00:08:01.510 --> 00:08:03.350
+sans que vous ayez à créer une logique distincte par environnement.
+
+00:08:04.250 --> 00:08:05.570
+En vous alignant sur une norme reconnue,
+
+00:08:05.690 --> 00:08:07.350
+vous évitez la dépendance vis-à-vis d'un fournisseur
+
+00:08:07.350 --> 00:08:09.250
+et la charge de maintenance à long terme pour votre équipe...
+
+00:08:09.250 --> 00:08:09.410
+...
+
+00:08:09.410 --> 00:08:10.250
+...
+
+00:08:10.250 --> 00:08:15.670
+Avec les clés d'accès, chaque écosystème, Windows Hello, iOS Face ID,
+
+00:08:16.030 --> 00:08:17.730
+YubiKey's devient une paire de clés côté client
+
+00:08:17.730 --> 00:08:19.310
+qui parlent toujours le même langage standard.
+
+00:08:20.530 --> 00:08:22.750
+Contrairement au code SMS ou aux jetons basés sur des applications,
+
+00:08:23.090 --> 00:08:25.530
+il n'existe aucun identifiant réutilisable que les attaquants pourraient récupérer.
+
+00:08:26.270 --> 00:08:28.490
+Même si quelqu'un incite un utilisateur à cliquer sur un faux lien,
+
+00:08:28.690 --> 00:08:30.310
+la clé d'accès ne lui transmet rien...
+
+00:08:30.310 --> 00:08:31.410
+Ah !
+
+00:08:31.410 --> 00:08:32.870
+La connexion ne réussira tout simplement pas
+
+00:08:32.870 --> 00:08:34.650
+en dehors de la combinaison authentique du site et de l'appareil.
+
+00:08:35.430 --> 00:08:36.310
+Autre changement essentiel,
+
+00:08:36.390 --> 00:08:37.950
+ce que votre infrastructure n'a plus à protéger.
+
+00:08:37.950 --> 00:08:41.530
+Avec un système de mot de passe, les hachages ou les jetons stockés dans une base de données
+
+00:08:41.530 --> 00:08:42.290
+sont des cibles de choix.
+
+00:08:43.290 --> 00:08:44.930
+Attaquant les vols et les revendent en permanence,
+
+00:08:45.570 --> 00:08:48.210
+avec les clés d'accès, une base de données compromise ne révèle rien de valeur.
+
+00:08:48.810 --> 00:08:50.230
+Les serveurs ne contiennent que des clés publiques,
+
+00:08:50.390 --> 00:08:52.550
+et celles-ci seules ne peuvent pas être inversées en identifiant valide.
+
+00:08:53.730 --> 00:08:55.650
+Le marché du vol d'identifiant perd sa matière première,
+
+00:08:55.790 --> 00:08:57.690
+brisant ainsi le cycle de réutilisation et de revente
+
+00:08:57.690 --> 00:08:59.350
+qui est à l'origine de tant de violations aujourd'hui.
+
+00:08:59.970 --> 00:09:01.470
+Les avantages sont donc doubles.
+
+00:09:02.270 --> 00:09:04.130
+Pour les utilisateurs, le processus de connexion est simplifié.
+
+00:09:04.490 --> 00:09:06.490
+Personne n'a besoin de se souvenir de dizaines de combinaisons complexes
+
+00:09:06.490 --> 00:09:07.530
+ni de les faire tourner sur un calendrier.
+
+00:09:08.470 --> 00:09:10.830
+Pour les entreprises, l'une des surfaces d'attaque les plus importantes
+
+00:09:10.830 --> 00:09:11.930
+et les plus coûteuses disparaît,
+
+00:09:12.390 --> 00:09:14.390
+ce qui réduit les réinitialisations du service d'assistance
+
+00:09:14.390 --> 00:09:15.830
+et élimine les secrets de mots de passe stockés,
+
+00:09:16.230 --> 00:09:17.570
+libère du temps, réduit les risques
+
+00:09:17.570 --> 00:09:19.650
+et évite d'innombrables appels pour des incidents dehors des heures du bureau.
+
+00:09:20.690 --> 00:09:23.430
+L'approche d'authentification correspond à la manière dont les gens travaillent réellement
+
+00:09:23.430 --> 00:09:25.790
+au lieu d'essayer de forcer le comportement humain à une cohérence impossible.
+
+00:09:25.790 --> 00:09:27.630
+Ce n'est pas hypothétique.
+
+00:09:28.110 --> 00:09:29.830
+Les clés de passe et webhaut sont désormais actives
+
+00:09:29.830 --> 00:09:31.310
+dans les appareils que les employés transportent
+
+00:09:31.310 --> 00:09:33.090
+et les navigateurs qu'ils utilisent au quotidien.
+
+00:09:33.850 --> 00:09:34.850
+Les normes existent déjà.
+
+00:09:35.350 --> 00:09:36.910
+Les implémentations arrivent à maturité
+
+00:09:36.910 --> 00:09:38.410
+et l'écosystème est suffisamment stable
+
+00:09:38.410 --> 00:09:40.870
+pour que les équipes puissent les adopter sans parier sur un support limité.
+
+00:09:42.130 --> 00:09:44.270
+Et voici la partie à laquelle la plupart des développeurs ne s'attendent pas.
+
+00:09:44.410 --> 00:09:45.470
+Intégrez cela dans une application.
+
+00:09:46.690 --> 00:09:48.710
+ASP3NetCore ne signifie pas réinventer votre pile
+
+00:09:48.710 --> 00:09:50.150
+ou écrire la cryptographie à partir de zéro.
+
+00:09:51.010 --> 00:09:52.790
+En fait, c'est souvent beaucoup plus simple qu'il n'y paraît.
+
+00:09:53.570 --> 00:09:55.770
+Dans la section suivante, nous verrons comment cela s'intègre réellement.
+
+00:09:55.790 --> 00:09:57.550
+dans une application ASP3NetCore
+
+00:09:57.550 --> 00:09:59.230
+et à quel point le code requis est généralement faible
+
+00:09:59.230 --> 00:10:01.550
+ainsi que la création de clé de passe dans ASP3NetCore.
+
+00:10:01.990 --> 00:10:03.390
+Vous ne reconstruirez pas l'identité.
+
+00:10:04.030 --> 00:10:05.330
+Vous ajouterez de nouveaux points de terminaison
+
+00:10:05.330 --> 00:10:07.730
+et remplacerez la vérification des mots de passe par des contrôles de clés publiques.
+
+00:10:08.450 --> 00:10:10.470
+La création de clé de passe dans ASP3NetCore
+
+00:10:10.470 --> 00:10:12.210
+revient moins à détruire ce qui fonctionne déjà
+
+00:10:12.210 --> 00:10:14.610
+qu'à ajouter un verrou plus solide à la même porte.
+
+00:10:15.530 --> 00:10:16.770
+Dans un projet de démonstration simple,
+
+00:10:16.850 --> 00:10:18.330
+un développeur expérimenté peut faire fonctionner
+
+00:10:18.330 --> 00:10:19.910
+un flux de clé de passe de base en une courte session.
+
+00:10:20.730 --> 00:10:21.610
+Remarque de l'éditeur.
+
+00:10:21.830 --> 00:10:23.410
+Évitez de promettre des délais exacts
+
+00:10:23.410 --> 00:10:24.410
+sauf si vous l'avez testé vous-même.
+
+00:10:25.210 --> 00:10:26.890
+Ce qui ressemble souvent à un énorme bon avant,
+
+00:10:26.990 --> 00:10:27.450
+en matière E.
+
+00:10:27.990 --> 00:10:29.610
+Sécurité n'est en réalité qu'une question d'ajout
+
+00:10:29.610 --> 00:10:31.150
+des bonnes bibliothèques et de câblage des flux
+
+00:10:31.150 --> 00:10:33.850
+dans les outils déjà fournis par ASP.NetCore.
+
+00:10:34.810 --> 00:10:36.150
+De nombreux développeurs supposent que Webhot
+
+00:10:36.150 --> 00:10:37.870
+nécessite un codage cryptographique personnalisé
+
+00:10:37.870 --> 00:10:39.390
+ou une réécriture de la sécurité de fond en comble.
+
+00:10:40.110 --> 00:10:41.230
+En pratique, vous le traitez davantage
+
+00:10:41.230 --> 00:10:42.450
+comme une mise à niveau d'un ensemble de verrou.
+
+00:10:42.750 --> 00:10:45.070
+Vous modifiez le mécanisme sans reconstruire toute la maison.
+
+00:10:46.230 --> 00:10:47.930
+ASP.NetCore rend cela accessible
+
+00:10:47.930 --> 00:10:49.090
+car son framework d'identité
+
+00:10:49.090 --> 00:10:51.430
+gère déjà la majeure partie du cycle de vie de l'authentification.
+
+00:10:52.190 --> 00:10:53.610
+Vous n'avez pas besoin de maîtriser la cryptographie
+
+00:10:53.610 --> 00:10:54.550
+à courbe elliptique pour réussir.
+
+00:10:55.390 --> 00:10:56.150
+Ce dont vous avez besoin,
+
+00:10:56.290 --> 00:10:57.250
+c'est d'une image claire, du flux
+
+00:10:57.250 --> 00:10:58.810
+et des bons packages dans votre projet.
+
+00:10:59.670 --> 00:11:00.570
+Une fois ces éléments en place,
+
+00:11:00.670 --> 00:11:02.470
+la configuration devient moins intimidante.
+
+00:11:03.450 --> 00:11:04.710
+Même un développeur de niveau intermédiaire
+
+00:11:04.710 --> 00:11:06.610
+travaillant dans une application ASP.NetCore moderne
+
+00:11:06.610 --> 00:11:08.070
+peut faire de solides progrès avec cette approche.
+
+00:11:08.570 --> 00:11:10.490
+La première étape consiste à activer Webhotom
+
+00:11:10.490 --> 00:11:12.130
+via une bibliothèque prenant en charge les clés de passe.
+
+00:11:13.230 --> 00:11:14.790
+Des packages open source bien pris en charge
+
+00:11:14.790 --> 00:11:16.310
+existent déjà pour ASP.NetCore
+
+00:11:16.310 --> 00:11:17.430
+exposant les points de terminaison
+
+00:11:17.430 --> 00:11:19.410
+qui gèrent le protocole de défis et de réponses de Webhotom
+
+00:11:19.410 --> 00:11:19.950
+pour vous.
+
+00:11:20.950 --> 00:11:22.150
+Vous enregistrez le service et les programmes.
+
+00:11:22.590 --> 00:11:23.190
+Le service client,
+
+00:11:23.310 --> 00:11:24.610
+où la startup fournit la configuration
+
+00:11:24.610 --> 00:11:25.870
+comme le nom de votre partie de confiance
+
+00:11:25.870 --> 00:11:26.550
+et le domaine d'origine.
+
+00:11:26.830 --> 00:11:27.890
+Et l'application peut alors parler
+
+00:11:27.890 --> 00:11:28.810
+le langage des clés d'accès
+
+00:11:28.810 --> 00:11:29.610
+sans appel clé d'accès
+
+00:11:29.610 --> 00:11:30.530
+sans appel clé d'accès direct.
+
+00:11:31.250 --> 00:11:32.110
+Ces détails de bas niveau
+
+00:11:32.110 --> 00:11:33.870
+sont résumés dans des dépendances de services gérables
+
+00:11:33.870 --> 00:11:35.150
+que vous modifiez via la configuration
+
+00:11:35.150 --> 00:11:36.390
+et non via du code personnalisé.
+
+00:11:36.930 --> 00:11:37.670
+Une fois la base en place,
+
+00:11:37.830 --> 00:11:39.330
+réfléchissez au fonctionnement de l'enregistrement.
+
+00:11:39.810 --> 00:11:41.210
+Un utilisateur doit lier son appareil
+
+00:11:41.210 --> 00:11:42.650
+ou son gestionnaire de compte à votre application.
+
+00:11:42.650 --> 00:11:44.710
+Vous ajoutez un bouton d'enregistrement
+
+00:11:44.710 --> 00:11:45.850
+de la clé d'accès dans l'interface UZ.
+
+00:11:46.250 --> 00:11:46.990
+Lorsque vous appuyez dessus,
+
+00:11:47.050 --> 00:11:48.730
+le serveur émet un défi cryptographique aléatoire.
+
+00:11:49.390 --> 00:11:50.810
+L'appareil de l'utilisateur Windows Hello,
+
+00:11:50.910 --> 00:11:52.310
+Touch ID ou Face ID reçoit la demande.
+
+00:11:53.330 --> 00:11:54.830
+Une fois que l'utilisateur a donné son consentement
+
+00:11:54.830 --> 00:11:56.130
+par empreinte digitale ou par un coup d'œil,
+
+00:11:56.210 --> 00:11:57.530
+l'appareil génère une paire de clés uniques
+
+00:11:57.530 --> 00:11:58.030
+pour votre site.
+
+00:11:58.890 --> 00:12:00.370
+La partie publique est renvoyée à votre serveur
+
+00:12:00.370 --> 00:12:02.150
+et stockée dans l'enregistrement de cet utilisateur.
+
+00:12:02.930 --> 00:12:03.750
+Du point de vue de l'utilisateur,
+
+00:12:03.830 --> 00:12:04.430
+il a cliqué une fois.
+
+00:12:05.150 --> 00:12:05.930
+Du point de vue de votre serveur,
+
+00:12:05.970 --> 00:12:07.150
+vous avez créé une clé publique durable
+
+00:12:07.150 --> 00:12:08.670
+prête pour les connexions, sécurisée.
+
+00:12:09.370 --> 00:12:10.710
+Le flux de connexion suit la même séquence
+
+00:12:10.710 --> 00:12:11.670
+de défis et de réponses.
+
+00:12:12.490 --> 00:12:13.510
+Au lieu de saisir un mot de passe,
+
+00:12:13.690 --> 00:12:14.910
+l'utilisateur sélectionne la connexion
+
+00:12:14.910 --> 00:12:15.590
+avec une clé d'accès.
+
+00:12:16.670 --> 00:12:17.570
+Le serveur envoie un défi.
+
+00:12:18.010 --> 00:12:19.210
+L'appareil répond avec une signature
+
+00:12:19.210 --> 00:12:19.970
+à l'aide de la clé privée
+
+00:12:19.970 --> 00:12:21.150
+prouvant qu'il contrôle les informations
+
+00:12:21.150 --> 00:12:22.650
+d'identification sans jamais les exposer.
+
+00:12:23.650 --> 00:12:24.890
+Vérifiez la signature par rapport
+
+00:12:24.890 --> 00:12:25.750
+à la clé publique stockée.
+
+00:12:26.490 --> 00:12:28.350
+L'authentification s'effectue en quelques millisecondes
+
+00:12:28.350 --> 00:12:30.290
+sans avoir à saisir, faire pivoter ou coller de code.
+
+00:12:31.150 --> 00:12:32.210
+C'est rapide pour l'utilisateur
+
+00:12:32.210 --> 00:12:33.730
+mais hermétique d'un point de vue sécurité.
+
+00:12:33.730 --> 00:12:36.670
+Si vous utilisez déjà ASP to Net Core Identity,
+
+00:12:36.790 --> 00:12:38.150
+cette intégration n'est pas perturbante.
+
+00:12:39.010 --> 00:12:40.390
+Vous appuyez toujours sur les identités basées
+
+00:12:40.390 --> 00:12:42.030
+sur les revendications et l'authentification par lui.
+
+00:12:42.350 --> 00:12:43.230
+La différence réside dans la source
+
+00:12:43.230 --> 00:12:44.070
+des informations d'identification.
+
+00:12:44.450 --> 00:12:45.650
+Au lieu de conserver les hachages de mots de passe
+
+00:12:45.650 --> 00:12:46.230
+dans une base de données,
+
+00:12:46.290 --> 00:12:47.490
+vous stockez les clés publiques par utilisateur.
+
+00:12:47.830 --> 00:12:49.430
+Les attaques par craquage de hachage disparaissent
+
+00:12:49.430 --> 00:12:50.750
+et les vidages d'informations d'identification
+
+00:12:50.750 --> 00:12:52.330
+ne se traduisent pas par des données utilisables par les autres.
+
+00:12:52.810 --> 00:12:54.390
+Mieux encore, les clés d'accès peuvent coexister
+
+00:12:54.390 --> 00:12:56.050
+avec vos informations d'identification existantes
+
+00:12:56.050 --> 00:12:56.610
+pendant le déploiement.
+
+00:12:58.230 --> 00:13:00.170
+Conseil aux développeurs, considérez cela comme une extension
+
+00:13:00.170 --> 00:13:01.310
+de votre enregistrement utilisateur
+
+00:13:01.310 --> 00:13:02.310
+avec un nouveau type d'identifiant
+
+00:13:02.310 --> 00:13:03.830
+plutôt que de remplacer l'ensemble du système en une seule fois.
+
+00:13:04.030 --> 00:13:05.330
+Voici une liste de contrôles que vous pouvez suivre
+
+00:13:05.330 --> 00:13:05.950
+pour une démonstration.
+
+00:13:06.590 --> 00:13:08.130
+Ajoutez une bibliothèque d'authentification web
+
+00:13:08.130 --> 00:13:10.130
+ou de clé d'accès à votre projet ASP to Net Core.
+
+00:13:10.590 --> 00:13:12.010
+Enregistrez le service dans le programme ou le démarrage.
+
+00:13:12.850 --> 00:13:14.290
+Créez un point de terminaison d'enregistrement
+
+00:13:14.290 --> 00:13:15.710
+qui émet un défi et stocke la clé publique.
+
+00:13:16.750 --> 00:13:18.310
+Créez un point de terminaison d'authentification
+
+00:13:18.310 --> 00:13:19.890
+qui envoie un défi et vérifie les signatures
+
+00:13:19.890 --> 00:13:21.630
+via le front-end avec le navigateur,
+
+00:13:22.350 --> 00:13:23.970
+identifiant pour l'enregistrement et la connexion.
+
+00:13:24.490 --> 00:13:26.630
+Confirmez que vos paramètres d'origine et de base sont corrects.
+
+00:13:27.650 --> 00:13:29.270
+Cette séquence fournit une structure de travail
+
+00:13:29.270 --> 00:13:30.310
+sans se noyer dans les détails.
+
+00:13:30.910 --> 00:13:32.550
+Une note rapide sur les exigences en matière d'environnement.
+
+00:13:33.310 --> 00:13:35.090
+Vérifiez la documentation de la plateforme pour les détails,
+
+00:13:35.210 --> 00:13:37.550
+mais les navigateurs exigent généralement des contextes sécurisés.
+
+00:13:38.130 --> 00:13:41.690
+Cela signifie HTTPS avec des origines correctement configurées
+
+00:13:41.690 --> 00:13:44.090
+si vous souhaitez que les tests et les connexions réussissent.
+
+00:13:44.910 --> 00:13:45.630
+Note de l'éditeur.
+
+00:13:45.830 --> 00:13:48.170
+Ajoutez des liens officiels si vous prévoyez de diriger les spectateurs
+
+00:13:48.170 --> 00:13:49.770
+vers des notes de compatibilité détaillées.
+
+00:13:50.370 --> 00:13:52.230
+La réaction courante des équipes qui ont mis en œuvre cela
+
+00:13:52.230 --> 00:13:54.110
+est la surprise de la fluidité du processus.
+
+00:13:55.130 --> 00:13:56.810
+Le travail se réduit rapidement à une liste de contrôle.
+
+00:13:57.310 --> 00:13:59.550
+Importer la bibliothèque, enregistrer le service,
+
+00:14:00.030 --> 00:14:01.070
+configurer vos points de terminaison
+
+00:14:01.070 --> 00:14:02.510
+et connecter l'API du navigateur.
+
+00:14:03.270 --> 00:14:04.250
+Chaque étape est documentée
+
+00:14:04.250 --> 00:14:05.830
+car vous vous basez sur une norme reconnue.
+
+00:14:06.790 --> 00:14:09.730
+Cette cohérence permet aux utilisateurs de Chrome, Safari et Edge
+
+00:14:09.730 --> 00:14:11.330
+de suivre le même flux.
+
+00:14:11.890 --> 00:14:12.750
+Une fois le déploiement effectué,
+
+00:14:12.810 --> 00:14:14.450
+les avantages sont différents pour les différentes parties prenantes.
+
+00:14:14.790 --> 00:14:15.570
+Pour les équipes de développement,
+
+00:14:15.730 --> 00:14:17.250
+vous remplacez des catégories entières de risque
+
+00:14:17.250 --> 00:14:19.350
+par un modèle d'identifiant plus simple et plus propre.
+
+00:14:20.590 --> 00:14:21.430
+Pour le personnel informatique,
+
+00:14:21.430 --> 00:14:22.990
+les frais de réinitialisation des mots de passe diminués.
+
+00:14:23.550 --> 00:14:24.410
+Pour les dirigeants d'entreprise,
+
+00:14:24.490 --> 00:14:25.590
+vous éliminez le voile d'identifiant
+
+00:14:25.590 --> 00:14:26.670
+tout en offrant aux utilisateurs finaux
+
+00:14:26.670 --> 00:14:28.210
+une expérience de connexion plus rapide et plus intuitive.
+
+00:14:28.790 --> 00:14:30.770
+L'ensemble de l'effort s'intègre étroitement au framework
+
+00:14:30.770 --> 00:14:31.690
+que vous utilisez déjà
+
+00:14:31.690 --> 00:14:33.470
+au lieu de vous forcer à des réécritures pénibles.
+
+00:14:34.370 --> 00:14:35.610
+Et tout cela nous amène à la vraie question,
+
+00:14:35.990 --> 00:14:36.930
+une fois les clés d'accès en ligne,
+
+00:14:37.390 --> 00:14:38.490
+à quoi ressemble la connexion réelle
+
+00:14:38.490 --> 00:14:40.430
+pour les personnes qui les utilisent tous les jours ?
+
+00:14:41.150 --> 00:14:42.250
+L'expérience utilisateur change.
+
+00:14:42.730 --> 00:14:44.150
+Lorsque les gens parlent d'une sécurité renforcée,
+
+00:14:44.210 --> 00:14:45.390
+ils imaginent souvent des étapes supplémentaires,
+
+00:14:45.390 --> 00:14:47.010
+des codes supplémentaires ou des frictions supplémentaires.
+
+00:14:47.650 --> 00:14:49.170
+Les clés d'accès inversent cette attente
+
+00:14:49.170 --> 00:14:51.170
+en rendant le processus de connexion presque invisible.
+
+00:14:52.230 --> 00:14:53.670
+Au lieu de mémoriser des chaînes de caractère
+
+00:14:53.670 --> 00:14:54.990
+ou de se débattre avec des écrans d'eau,
+
+00:14:55.070 --> 00:14:55.730
+réinitialisation,
+
+00:14:56.030 --> 00:14:57.810
+un utilisateur place un doigt sur un capteur
+
+00:14:57.810 --> 00:14:58.630
+au regard d'une caméra
+
+00:14:58.630 --> 00:15:00.010
+et il est authentifié.
+
+00:15:00.650 --> 00:15:01.190
+De son point de vue,
+
+00:15:01.390 --> 00:15:02.850
+cela ressemble au déverrouillage d'un téléphone,
+
+00:15:02.990 --> 00:15:04.630
+rapide, intuitif et à peine perceptible.
+
+00:15:05.790 --> 00:15:07.270
+La sécurité s'exécute en arrière-plan,
+
+00:15:07.410 --> 00:15:09.010
+tandis que l'expérience semble faire partie intégrante
+
+00:15:09.010 --> 00:15:09.590
+du flux de travail.
+
+00:15:10.430 --> 00:15:12.390
+La première interaction d'un utilisateur est l'enregistrement,
+
+00:15:12.630 --> 00:15:13.330
+et même cela est simple.
+
+00:15:13.330 --> 00:15:16.150
+Il clique sur un bouton d'enregistrement de clé d'accès,
+
+00:15:16.450 --> 00:15:18.570
+confirme bien quelque chose comme Windows Hello ou Face ID
+
+00:15:18.570 --> 00:15:20.190
+et une paire de clés est créée pour son compte.
+
+00:15:21.090 --> 00:15:23.190
+L'ensemble de ce processus ne prend que quelques secondes.
+
+00:15:23.570 --> 00:15:24.070
+A partir de là,
+
+00:15:24.110 --> 00:15:25.610
+il n'est plus nécessaire de répéter les mots de passe
+
+00:15:25.610 --> 00:15:27.350
+ni de gérer les règles de rotation et de complexité.
+
+00:15:28.170 --> 00:15:29.830
+Une confirmation rapide lors de la configuration
+
+00:15:29.830 --> 00:15:30.450
+et le compte est prêt.
+
+00:15:31.050 --> 00:15:31.750
+Après l'enregistrement,
+
+00:15:31.850 --> 00:15:33.530
+les connexions quotidiennes deviennent presque sans effort.
+
+00:15:34.510 --> 00:15:36.830
+Un défi serveur est vérifié par rapport à la clé privée de l'appareil
+
+00:15:36.830 --> 00:15:39.670
+et l'utilisateur ne voit aucun de ces échanges techniques.
+
+00:15:40.890 --> 00:15:42.090
+Pour lui, la connexion se résume à une étape,
+
+00:15:42.090 --> 00:15:43.430
+une empreinte digitale ou un rapide coup d'œil.
+
+00:15:44.410 --> 00:15:45.650
+Comparez cela à la saisie d'un email,
+
+00:15:45.750 --> 00:15:46.810
+à la devinette du mot de passe correct,
+
+00:15:46.910 --> 00:15:47.810
+à la résolution d'un captcha
+
+00:15:47.810 --> 00:15:49.690
+et à la récupération d'un deuxième code sur plusieurs appareils.
+
+00:15:50.190 --> 00:15:52.250
+Préférez-vous passer 10 minutes à réinitialiser vos comptes
+
+00:15:52.250 --> 00:15:54.270
+ou 10 secondes à vous connecter ?
+
+00:15:54.270 --> 00:15:55.270
+C'est ce contraste ?
+
+00:15:55.270 --> 00:15:56.670
+Moins d'étapes et une protection renforcée
+
+00:15:56.670 --> 00:15:58.090
+qui rend la différence si convaincante.
+
+00:15:59.030 --> 00:16:00.890
+La continuité entre les appareils est un autre élément essentiel.
+
+00:16:01.750 --> 00:16:03.190
+Les clés d'accès ne sont pas liées à une seule machine.
+
+00:16:03.190 --> 00:16:04.730
+Certains gestionnaires de mot de passe
+
+00:16:04.730 --> 00:16:07.090
+prennent désormais en charge la synchronisation des clés d'accès entre les appareils.
+
+00:16:07.710 --> 00:16:08.530
+Cette prise en charge varie
+
+00:16:08.530 --> 00:16:10.850
+et doit être vérifiée dans chaque environnement avant le déploiement.
+
+00:16:11.250 --> 00:16:12.450
+Cela signifie que les employés qui passent
+
+00:16:12.450 --> 00:16:13.810
+d'un ordinateur portable professionnel
+
+00:16:13.810 --> 00:16:14.650
+à une tablette personnelle
+
+00:16:14.650 --> 00:16:15.410
+et un téléphone personnel
+
+00:16:15.410 --> 00:16:16.170
+et un téléphone personnel
+
+00:16:16.170 --> 00:16:17.170
+n'ont pas besoin de s'enregistrer partout.
+
+00:16:17.370 --> 00:16:18.330
+Pour les utilisateurs hybrides
+
+00:16:18.330 --> 00:16:19.310
+qui utilisent plusieurs plateformes,
+
+00:16:19.390 --> 00:16:20.590
+cette flexibilité réduit encore plus
+
+00:16:20.590 --> 00:16:22.250
+les frictions et la confusion répétitive.
+
+00:16:23.110 --> 00:16:24.070
+Les sons de secours et de récupération
+
+00:16:24.070 --> 00:16:25.090
+méritent également une attention pas à tout.
+
+00:16:25.470 --> 00:16:27.370
+La sécurité ne concerne pas uniquement la connexion quotidienne.
+
+00:16:27.870 --> 00:16:28.710
+Elle concerne ce qui se passe
+
+00:16:28.710 --> 00:16:29.810
+lorsqu'une personne perd son téléphone
+
+00:16:29.810 --> 00:16:31.190
+ou oublie d'avoir enregistré un appareil.
+
+00:16:31.810 --> 00:16:33.270
+La meilleure pratique consiste à conseiller
+
+00:16:33.270 --> 00:16:34.110
+à chaque utilisateur
+
+00:16:34.110 --> 00:16:35.730
+d'enregistrer au moins une clé d'accès secondaire
+
+00:16:35.730 --> 00:16:36.490
+comme un autre appareil
+
+00:16:36.490 --> 00:16:37.930
+ou une clé de sécurité matérielle
+
+00:16:37.930 --> 00:16:39.010
+et à s'assurer
+
+00:16:39.010 --> 00:16:40.490
+que le service informatique
+
+00:16:40.490 --> 00:16:41.630
+publie un flux de récupération
+
+00:16:41.630 --> 00:16:42.250
+qui pourrait signifier
+
+00:16:42.250 --> 00:16:44.170
+une récupération de compte initié par l'administrateur
+
+00:16:44.170 --> 00:16:45.590
+ou un processus de réinitialisation
+
+00:16:45.590 --> 00:16:46.710
+géré par le service informatique.
+
+00:16:47.510 --> 00:16:48.410
+La clé est de planifier
+
+00:16:48.410 --> 00:16:49.790
+et de tester clairement la récupération
+
+00:16:49.790 --> 00:16:51.290
+avant le déploiement des clés d'accès à grande échelle
+
+00:16:51.290 --> 00:16:52.050
+afin que les utilisateurs
+
+00:16:52.050 --> 00:16:53.150
+ne soient pas bloqués en cas de problème.
+
+00:16:54.490 --> 00:16:55.490
+Les clés de sécurité matérielle
+
+00:16:55.490 --> 00:16:56.270
+restent également précieuses
+
+00:16:56.270 --> 00:16:57.090
+pour les postes à haut risque.
+
+00:16:57.930 --> 00:16:59.390
+Une clé UBK ou un appareil similaire
+
+00:16:59.390 --> 00:17:00.370
+sert de sauvegarde résiliente
+
+00:17:00.370 --> 00:17:00.950
+qui fonctionne même
+
+00:17:00.950 --> 00:17:01.910
+si le téléphone de l'utilisateur
+
+00:17:01.910 --> 00:17:02.770
+est perdu ou endommagé.
+
+00:17:03.410 --> 00:17:04.250
+Pour les équipes informatiques,
+
+00:17:04.330 --> 00:17:04.770
+cela signifie
+
+00:17:04.770 --> 00:17:05.890
+une récupération simple
+
+00:17:05.890 --> 00:17:07.270
+sans affaiblir la sécurité globale.
+
+00:17:08.310 --> 00:17:08.910
+Pour les utilisateurs,
+
+00:17:09.010 --> 00:17:10.410
+il s'agit d'un minuscule identifiant de sauvegarde
+
+00:17:10.410 --> 00:17:11.250
+qui se glisse sur un trousseau
+
+00:17:11.250 --> 00:17:12.270
+et nécessite peu d'explications.
+
+00:17:13.210 --> 00:17:13.970
+Des options comme celle-ci
+
+00:17:13.970 --> 00:17:14.870
+garantissent que les clés d'accès
+
+00:17:14.870 --> 00:17:16.030
+ne couvrent pas seulement les cas faciles
+
+00:17:16.030 --> 00:17:17.490
+mais aussi les cas extrêmes moins courants.
+
+00:17:18.530 --> 00:17:19.710
+Ce qui disparaît de l'expérience quotidienne,
+
+00:17:19.810 --> 00:17:20.530
+c'est la charge cognitive.
+
+00:17:21.530 --> 00:17:22.670
+Les employés ne jonglent plus
+
+00:17:22.670 --> 00:17:23.610
+avec des dizaines de mots de passe,
+
+00:17:23.690 --> 00:17:25.010
+ne font plus de variations mineures
+
+00:17:25.010 --> 00:17:25.570
+entre les systèmes
+
+00:17:25.570 --> 00:17:26.170
+ou ne se souviennent plus
+
+00:17:26.170 --> 00:17:27.310
+de la date d'expiration de chacun.
+
+00:17:28.350 --> 00:17:28.990
+Ils ne gaspillent plus
+
+00:17:28.990 --> 00:17:29.810
+leur capacité mentale
+
+00:17:29.810 --> 00:17:30.950
+à résoudre des problèmes de connexion
+
+00:17:30.950 --> 00:17:32.170
+ou à s'inquiéter des comptes verrouillés.
+
+00:17:33.190 --> 00:17:33.870
+Connexion plus simple
+
+00:17:33.870 --> 00:17:34.610
+basée sur l'appareil
+
+00:17:34.610 --> 00:17:35.630
+élimine les erreurs humaines
+
+00:17:35.630 --> 00:17:36.530
+dont les attaquants s'attaquent
+
+00:17:36.530 --> 00:17:37.130
+tout en donnant aux gens
+
+00:17:37.130 --> 00:17:37.570
+moindre raison
+
+00:17:37.570 --> 00:17:38.490
+de s'opposer aux exigences
+
+00:17:38.490 --> 00:17:39.610
+de sécurité de l'entreprise.
+
+00:17:40.570 --> 00:17:41.950
+Le processus cesse d'être une corvée
+
+00:17:41.950 --> 00:17:42.810
+et devient simplement
+
+00:17:42.810 --> 00:17:44.110
+une autre partie du fonctionnement
+
+00:17:44.110 --> 00:17:45.310
+de l'appareil lui-même.
+
+00:17:45.310 --> 00:17:46.890
+L'impact plus large est culturel.
+
+00:17:47.350 --> 00:17:48.210
+Lorsque les flux de connexion
+
+00:17:48.210 --> 00:17:48.870
+sont aussi simples,
+
+00:17:48.950 --> 00:17:49.990
+les employés cessent de considérer
+
+00:17:49.990 --> 00:17:51.070
+la sécurité comme un obstacle
+
+00:17:51.070 --> 00:17:51.710
+qui les ralentit.
+
+00:17:52.510 --> 00:17:53.330
+Elles se font dans le décor
+
+00:17:53.330 --> 00:17:54.550
+et font son travail sans s'immiscer.
+
+00:17:55.550 --> 00:17:56.450
+Une protection renforcée
+
+00:17:56.450 --> 00:17:57.370
+semble plus rapide que lente,
+
+00:17:57.450 --> 00:17:58.870
+un compromis inhabituel
+
+00:17:58.870 --> 00:17:59.310
+dans la plupart
+
+00:17:59.310 --> 00:18:00.490
+des déploiements technologiques.
+
+00:18:01.390 --> 00:18:02.090
+Ce changement caché
+
+00:18:02.090 --> 00:18:03.810
+où la convivialité et la sécurité
+
+00:18:03.810 --> 00:18:04.710
+se renforcent mutuellement
+
+00:18:04.710 --> 00:18:05.430
+au lieu de tirer
+
+00:18:05.430 --> 00:18:06.310
+dans des directions opposées
+
+00:18:06.310 --> 00:18:07.570
+ce qui fait que les clés d'accès
+
+00:18:07.570 --> 00:18:08.270
+se distinguent des autres
+
+00:18:08.270 --> 00:18:09.490
+soi-disant mises à niveau.
+
+00:18:10.430 --> 00:18:11.410
+Et ce changement ne concerne pas
+
+00:18:11.410 --> 00:18:12.530
+seulement la fluidité apparente.
+
+00:18:12.530 --> 00:18:15.230
+La réduction des réinitialisations,
+
+00:18:15.390 --> 00:18:16.570
+la continuité entre les appareils
+
+00:18:16.570 --> 00:18:17.470
+et les stratégies de secours
+
+00:18:17.470 --> 00:18:18.790
+se traduisent par moins d'interruptions
+
+00:18:18.790 --> 00:18:19.490
+et moins de temps perdu.
+
+00:18:20.150 --> 00:18:20.970
+Pour les particuliers,
+
+00:18:21.050 --> 00:18:21.910
+c'est une question de commodité,
+
+00:18:22.070 --> 00:18:22.750
+mais pour les entreprises,
+
+00:18:22.950 --> 00:18:23.690
+cela est directement lié
+
+00:18:23.690 --> 00:18:24.410
+à la réduction des coûts
+
+00:18:24.410 --> 00:18:25.330
+et aux gains de productivité,
+
+00:18:25.450 --> 00:18:25.890
+ce qui nous amène
+
+00:18:25.890 --> 00:18:26.570
+à une vue d'ensemble.
+
+00:18:27.250 --> 00:18:27.730
+Ce que signifient
+
+00:18:27.730 --> 00:18:28.670
+ces avantages quotidiens
+
+00:18:28.670 --> 00:18:29.470
+lorsqu'on les additionne
+
+00:18:29.470 --> 00:18:30.370
+pour des milliers d'utilisateurs
+
+00:18:30.370 --> 00:18:31.990
+au sein d'une entreprise ?
+
+00:18:31.990 --> 00:18:32.770
+Des avantages concrets
+
+00:18:32.770 --> 00:18:34.150
+pour les professionnels ?
+
+00:18:34.150 --> 00:18:35.010
+Pour les chefs d'entreprise,
+
+00:18:35.210 --> 00:18:35.970
+le véritable test
+
+00:18:35.970 --> 00:18:36.630
+de toute mise à niveau
+
+00:18:36.630 --> 00:18:37.130
+de la sécurité
+
+00:18:37.130 --> 00:18:37.930
+et de savoir si elle montre
+
+00:18:37.930 --> 00:18:38.630
+un retour mesurable
+
+00:18:38.630 --> 00:18:39.210
+dans le fonctionnement
+
+00:18:39.210 --> 00:18:39.970
+quotidien d'entreprise.
+
+00:18:40.570 --> 00:18:41.270
+Il ne suffit pas de dire
+
+00:18:41.270 --> 00:18:42.030
+que l'authentification
+
+00:18:42.030 --> 00:18:43.690
+est plus forte ?
+
+00:18:43.690 --> 00:18:44.470
+Les dirigeants veulent voir
+
+00:18:44.470 --> 00:18:45.370
+où les coûts sont réduits,
+
+00:18:45.650 --> 00:18:46.890
+où l'efficacité s'améliore
+
+00:18:46.890 --> 00:18:48.150
+et dans quelle mesure
+
+00:18:48.150 --> 00:18:49.430
+leurs équipes sont moins distraites.
+
+00:18:50.170 --> 00:18:50.770
+C'est là que le passage
+
+00:18:50.770 --> 00:18:51.190
+des mots de passe
+
+00:18:51.190 --> 00:18:51.670
+aux clés d'accès
+
+00:18:51.670 --> 00:18:52.350
+devient intéressant.
+
+00:18:53.070 --> 00:18:53.830
+Cela remodèle à la fois
+
+00:18:53.830 --> 00:18:54.690
+le profil de sécurité
+
+00:18:54.690 --> 00:18:55.370
+et le flux de travail
+
+00:18:55.370 --> 00:18:56.110
+d'une manière qui touche
+
+00:18:56.110 --> 00:18:57.070
+l'ensemble de l'organisation.
+
+00:18:58.090 --> 00:18:58.930
+L'un des gains opérationnels
+
+00:18:58.930 --> 00:18:59.430
+les plus évidents
+
+00:18:59.430 --> 00:18:59.950
+se situe au niveau
+
+00:18:59.950 --> 00:19:00.670
+du service d'assistance.
+
+00:19:01.370 --> 00:19:02.070
+Dans la plupart des moyennes
+
+00:19:02.070 --> 00:19:02.770
+et grandes entreprises,
+
+00:19:02.970 --> 00:19:03.610
+les réinitialisations
+
+00:19:03.610 --> 00:19:04.090
+de mots de passe
+
+00:19:04.090 --> 00:19:05.170
+représentent une part importante
+
+00:19:05.170 --> 00:19:06.170
+du volume quotidien des tickets.
+
+00:19:06.630 --> 00:19:07.530
+Le personnel consacre du temps
+
+00:19:07.530 --> 00:19:08.270
+à vérifier les identités
+
+00:19:08.270 --> 00:19:08.990
+et à guider les employés
+
+00:19:08.990 --> 00:19:09.790
+tout au long des processus
+
+00:19:09.790 --> 00:19:10.370
+de réinitialisation
+
+00:19:10.370 --> 00:19:11.150
+et à consigner chaque action
+
+00:19:11.150 --> 00:19:11.790
+pour la conformité.
+
+00:19:12.750 --> 00:19:13.730
+Il s'agit de tâches répétitives
+
+00:19:13.730 --> 00:19:14.650
+et de faibles valeurs ajoutées
+
+00:19:14.650 --> 00:19:15.430
+qui empêchent les administraires
+
+00:19:15.430 --> 00:19:15.890
+de se concentrer
+
+00:19:15.890 --> 00:19:16.670
+sur des projets plus vastes.
+
+00:19:17.450 --> 00:19:18.150
+Avec les clés d'accès,
+
+00:19:18.210 --> 00:19:18.850
+il n'y a rien à renouveler
+
+00:19:18.850 --> 00:19:19.290
+ou à expirer,
+
+00:19:19.350 --> 00:19:20.190
+ce qui signifie que ces tickets
+
+00:19:20.190 --> 00:19:20.850
+de réinitialisation
+
+00:19:20.850 --> 00:19:21.670
+disparaissent tout simplement
+
+00:19:21.670 --> 00:19:22.390
+de la file d'attente.
+
+00:19:23.030 --> 00:19:23.770
+Les appareils eux-mêmes
+
+00:19:23.770 --> 00:19:24.690
+gèrent l'étape de validation
+
+00:19:24.690 --> 00:19:25.610
+par le biais de la biométrie
+
+00:19:25.610 --> 00:19:26.490
+ou de matériel sécurisé
+
+00:19:26.490 --> 00:19:27.410
+ou de matériel sécurisé
+
+00:19:27.410 --> 00:19:28.250
+et le personnel informatique
+
+00:19:28.250 --> 00:19:28.990
+récupère de précieuses heures
+
+00:19:28.990 --> 00:19:29.350
+chaque semaine.
+
+00:19:29.570 --> 00:19:30.250
+L'impact n'est pas limité
+
+00:19:30.250 --> 00:19:30.930
+aux services informatiques.
+
+00:19:31.570 --> 00:19:32.290
+Chaque réinitialisation
+
+00:19:32.290 --> 00:19:32.870
+représente également
+
+00:19:32.870 --> 00:19:33.350
+une perte de temps
+
+00:19:33.350 --> 00:19:33.750
+pour l'employé
+
+00:19:33.750 --> 00:19:34.510
+qui ne peut pas se connecter
+
+00:19:34.510 --> 00:19:34.950
+tant que le ticket
+
+00:19:34.950 --> 00:19:35.430
+n'est pas résolu.
+
+00:19:36.230 --> 00:19:36.870
+Même une courte attente
+
+00:19:36.870 --> 00:19:37.550
+retarde les e-mails
+
+00:19:37.550 --> 00:19:37.870
+et les réunions
+
+00:19:37.870 --> 00:19:38.510
+à le travail sur le projet.
+
+00:19:39.730 --> 00:19:40.390
+Multipliée sur l'ensemble
+
+00:19:40.390 --> 00:19:40.850
+d'un service,
+
+00:19:40.990 --> 00:19:41.970
+la perte de productivité
+
+00:19:41.970 --> 00:19:43.550
+se traduit par un coût significatif.
+
+00:19:44.410 --> 00:19:45.050
+De nombreuses études
+
+00:19:45.050 --> 00:19:45.970
+attribuent un montant en dollars
+
+00:19:45.970 --> 00:19:47.210
+à chaque demande de réinitialisation.
+
+00:19:47.590 --> 00:19:48.230
+Ici, il est plus prudent
+
+00:19:48.230 --> 00:19:48.730
+de dire que le coût
+
+00:19:48.730 --> 00:19:49.370
+par réinitialisation
+
+00:19:49.370 --> 00:19:50.290
+est significatif et mesurable.
+
+00:19:50.910 --> 00:19:51.530
+Note de l'éditeur.
+
+00:19:51.930 --> 00:19:52.610
+Si vous avez accès
+
+00:19:52.610 --> 00:19:53.330
+à des recherches fiables,
+
+00:19:53.450 --> 00:19:54.730
+ajoutez des mesures vérifiées
+
+00:19:54.730 --> 00:19:56.170
+à la place de ce langage général.
+
+00:19:56.890 --> 00:19:57.490
+Le point important
+
+00:19:57.490 --> 00:19:58.070
+est que la suppression
+
+00:19:58.070 --> 00:19:58.570
+des mots de passe
+
+00:19:58.570 --> 00:19:59.630
+supprime ce frein récurrent
+
+00:19:59.630 --> 00:20:00.590
+pour les services informatiques
+
+00:20:00.590 --> 00:20:01.590
+et les utilisateurs finaux.
+
+00:20:02.470 --> 00:20:03.270
+La résistance au phishing
+
+00:20:03.270 --> 00:20:03.950
+est un autre avantage
+
+00:20:03.950 --> 00:20:04.830
+qui se répercute directement
+
+00:20:04.830 --> 00:20:05.470
+sur les opérations.
+
+00:20:06.210 --> 00:20:07.230
+Les identifiants traditionnels
+
+00:20:07.230 --> 00:20:07.930
+restent vulnérables
+
+00:20:07.930 --> 00:20:08.490
+au spear phishing
+
+00:20:08.490 --> 00:20:09.250
+soigneusement conçu
+
+00:20:09.250 --> 00:20:10.230
+et aux fausses pages de connexion.
+
+00:20:10.830 --> 00:20:11.910
+Même les employés bien formés
+
+00:20:11.910 --> 00:20:12.570
+peuvent se faire prendre
+
+00:20:12.570 --> 00:20:13.650
+une fois sous pression ou distrait.
+
+00:20:13.650 --> 00:20:15.010
+Les clés d'accès
+
+00:20:15.010 --> 00:20:15.770
+comblent cette lacune
+
+00:20:15.770 --> 00:20:16.530
+car la partie privée
+
+00:20:16.530 --> 00:20:17.010
+des identifiants
+
+00:20:17.010 --> 00:20:17.430
+ne quitte jamais
+
+00:20:17.430 --> 00:20:18.470
+l'appareil de l'utilisateur.
+
+00:20:19.350 --> 00:20:20.370
+Une page de connexion usurpée
+
+00:20:20.370 --> 00:20:20.890
+n'a rien à voler.
+
+00:20:21.950 --> 00:20:22.450
+Cela signifie
+
+00:20:22.450 --> 00:20:23.190
+moins d'enquête basée
+
+00:20:23.190 --> 00:20:23.950
+sur les identifiants,
+
+00:20:24.090 --> 00:20:24.590
+moins d'heures passées
+
+00:20:24.590 --> 00:20:25.250
+à éplucher les journaux
+
+00:20:25.250 --> 00:20:26.010
+et moins de perturbations
+
+00:20:26.010 --> 00:20:27.250
+dues à la compromission des comptes.
+
+00:20:28.950 --> 00:20:29.730
+Cela n'améliore pas seulement
+
+00:20:29.730 --> 00:20:30.430
+les mesures de sécurité,
+
+00:20:30.590 --> 00:20:31.510
+cela empêche les incidents réels
+
+00:20:31.510 --> 00:20:32.150
+qui consomment du temps
+
+00:20:32.150 --> 00:20:32.930
+et du budget du personnel.
+
+00:20:33.690 --> 00:20:34.230
+L'adoption est souvent
+
+00:20:34.230 --> 00:20:34.770
+un sujet brûlant
+
+00:20:34.770 --> 00:20:35.670
+dans les conseils d'administration
+
+00:20:35.670 --> 00:20:36.390
+lorsque de nouveaux modèles
+
+00:20:36.390 --> 00:20:37.350
+de sécurité sont évoqués.
+
+00:20:43.650 --> 00:20:44.070
+L'appareil biométrique
+
+00:20:44.070 --> 00:20:44.810
+et les modules sécurisés
+
+00:20:44.810 --> 00:20:45.710
+nécessaires aux clés d'accès
+
+00:20:45.710 --> 00:20:46.670
+existent déjà dans la plupart
+
+00:20:46.670 --> 00:20:47.570
+des ordinateurs portables,
+
+00:20:47.710 --> 00:20:48.170
+appareils mobiles
+
+00:20:48.170 --> 00:20:49.050
+et jetons matériels actuels
+
+00:20:49.050 --> 00:20:49.870
+que les employés utilisent
+
+00:20:49.870 --> 00:20:50.310
+au quotidien,
+
+00:20:50.410 --> 00:20:51.210
+que les employés utidient.
+
+00:20:51.390 --> 00:20:52.590
+Windows Hello, Face ID
+
+00:20:52.590 --> 00:20:53.430
+et de nombreux capteurs
+
+00:20:53.430 --> 00:20:54.410
+d'empreintes digitales Android
+
+00:20:54.410 --> 00:20:55.230
+conviennent immédiatement
+
+00:20:55.230 --> 00:20:55.750
+comme fournisseurs
+
+00:20:55.750 --> 00:20:56.270
+de clés d'accès.
+
+00:20:56.850 --> 00:20:57.650
+Remarque de l'éditeur,
+
+00:20:57.730 --> 00:20:58.890
+bien que de nombreuses organisations
+
+00:20:58.890 --> 00:20:59.410
+n'aient pas besoin
+
+00:20:59.410 --> 00:21:00.050
+de nouveaux équipements,
+
+00:21:00.190 --> 00:21:00.710
+vérifiez toujours
+
+00:21:00.710 --> 00:21:01.910
+votre propre inventaire d'appareils
+
+00:21:01.910 --> 00:21:02.410
+avant de prétendre
+
+00:21:02.410 --> 00:21:03.470
+qu'il n'y a pas de coût matériel.
+
+00:21:04.590 --> 00:21:05.070
+Considérez cela
+
+00:21:05.070 --> 00:21:05.530
+comme une étape
+
+00:21:05.530 --> 00:21:06.330
+de diligence raisonnable
+
+00:21:06.330 --> 00:21:06.950
+pour éviter les surprises.
+
+00:21:07.610 --> 00:21:08.490
+Pour les travailleurs hybrides
+
+00:21:08.490 --> 00:21:09.210
+et les administrateurs
+
+00:21:09.210 --> 00:21:10.130
+qui vivent dans des environnements
+
+00:21:10.130 --> 00:21:11.370
+tels que Microsoft 365,
+
+00:21:11.570 --> 00:21:12.390
+Teams et Power Platform,
+
+00:21:12.490 --> 00:21:12.990
+les clés d'accès
+
+00:21:12.990 --> 00:21:13.570
+réduisent également
+
+00:21:13.570 --> 00:21:14.750
+la prolifération des identifiants.
+
+00:21:15.350 --> 00:21:15.950
+Au lieu de jongler
+
+00:21:15.950 --> 00:21:16.890
+avec différents mots de passe
+
+00:21:16.890 --> 00:21:17.710
+pour chaque locataire
+
+00:21:17.710 --> 00:21:18.350
+ou connecteur,
+
+00:21:18.770 --> 00:21:19.810
+les connexions sont regroupées
+
+00:21:19.810 --> 00:21:20.910
+en un seul mouvement rapide.
+
+00:21:21.570 --> 00:21:22.070
+Toucher un capteur,
+
+00:21:22.150 --> 00:21:22.730
+regarder une caméra
+
+00:21:22.730 --> 00:21:23.510
+ou appuyer sur une touche,
+
+00:21:24.110 --> 00:21:25.150
+cela permet de gagner du temps,
+
+00:21:25.290 --> 00:21:26.010
+de réduire les erreurs
+
+00:21:26.010 --> 00:21:27.170
+et de soutenir la dynamique du projet.
+
+00:21:27.810 --> 00:21:28.850
+Les employés passent moins de temps
+
+00:21:28.850 --> 00:21:29.730
+à authentifier les services
+
+00:21:29.730 --> 00:21:30.290
+et plus de temps
+
+00:21:30.290 --> 00:21:31.250
+à les utiliser efficacement
+
+00:21:31.250 --> 00:21:31.910
+au niveau de l'équipe,
+
+00:21:32.310 --> 00:21:33.490
+ce qui génère de réels gains de débit
+
+00:21:33.490 --> 00:21:34.510
+et réduit la frustration
+
+00:21:34.510 --> 00:21:34.950
+dans les rôles
+
+00:21:34.950 --> 00:21:36.190
+à fortes composantes technologiques.
+
+00:21:37.070 --> 00:21:37.910
+Si vous êtes un décideur
+
+00:21:37.910 --> 00:21:38.470
+et que vous demandez
+
+00:21:38.470 --> 00:21:39.210
+comment tester cela
+
+00:21:39.210 --> 00:21:40.090
+au sein de votre environnement,
+
+00:21:40.590 --> 00:21:41.290
+la voie la plus directe
+
+00:21:41.290 --> 00:21:42.310
+est un projet pilote ciblé.
+
+00:21:42.870 --> 00:21:43.390
+Choisissez un groupe
+
+00:21:43.390 --> 00:21:44.590
+de 50 à 200 utilisateurs
+
+00:21:44.590 --> 00:21:45.550
+ou un ensemble d'administrateurs
+
+00:21:45.550 --> 00:21:46.090
+de grande valeur.
+
+00:21:47.130 --> 00:21:48.030
+Enregistrez les données de référence
+
+00:21:48.030 --> 00:21:48.730
+sur le volume de tickets
+
+00:21:48.730 --> 00:21:49.510
+du service d'assistance,
+
+00:21:49.630 --> 00:21:50.610
+les réinitialisations de mots de passe
+
+00:21:50.610 --> 00:21:51.070
+et les enquêtes
+
+00:21:51.070 --> 00:21:52.230
+sur les incidents liés aux identifiants.
+
+00:21:52.810 --> 00:21:53.330
+Déployez ensuite
+
+00:21:53.330 --> 00:21:53.810
+les clés d'accès
+
+00:21:53.810 --> 00:21:54.370
+à ce groupe pilote
+
+00:21:54.370 --> 00:21:55.210
+et effectuez une nouvelle mesure
+
+00:21:55.210 --> 00:21:56.210
+après 30 à 90 jours.
+
+00:21:56.630 --> 00:21:57.090
+Cette approche
+
+00:21:57.090 --> 00:21:58.030
+énerve des données tangibles
+
+00:21:58.030 --> 00:21:59.010
+avant et après liées au coût
+
+00:21:59.010 --> 00:21:59.650
+et au processus
+
+00:21:59.650 --> 00:22:00.770
+de votre propre organisatius
+
+00:22:00.770 --> 00:22:01.610
+de votre propre organisation.
+
+00:22:02.010 --> 00:22:02.810
+Au lieu d'arguments abstraits,
+
+00:22:02.890 --> 00:22:04.070
+vous obtiendrez des chiffres spécifiques
+
+00:22:04.070 --> 00:22:04.990
+sur les tickets sécurisés,
+
+00:22:05.190 --> 00:22:05.970
+la réduction des enquêtes
+
+00:22:05.970 --> 00:22:06.970
+et des connexions plus fluides.
+
+00:22:08.110 --> 00:22:08.910
+Du point de vue de la direction,
+
+00:22:09.090 --> 00:22:10.490
+cela redéfinit les dépenses de sécurité
+
+00:22:10.490 --> 00:22:11.990
+comme une amélioration opérationnelle.
+
+00:22:12.590 --> 00:22:13.450
+Trop de contrôle ralentissent,
+
+00:22:13.510 --> 00:22:14.450
+les employés sont considérés
+
+00:22:14.450 --> 00:22:15.170
+comme des frais généraux.
+
+00:22:15.870 --> 00:22:16.690
+Les clés d'accès sont différentes.
+
+00:22:17.010 --> 00:22:17.850
+Elles suppriment un point sensible,
+
+00:22:18.030 --> 00:22:18.570
+réduisent les risques
+
+00:22:18.570 --> 00:22:19.770
+et améliorent l'expérience utilisateur
+
+00:22:19.770 --> 00:22:20.430
+tout cela en même temps.
+
+00:22:20.430 --> 00:22:21.530
+Le résultat n'est pas seulement
+
+00:22:21.530 --> 00:22:22.250
+des comptes plus sûrs,
+
+00:22:22.350 --> 00:22:23.190
+c'est aussi moins de perturbations
+
+00:22:23.190 --> 00:22:23.930
+pendant la journée de travail,
+
+00:22:24.210 --> 00:22:24.750
+moins d'interruptions
+
+00:22:24.750 --> 00:22:25.790
+dans les files d'attente informatiques
+
+00:22:25.790 --> 00:22:26.730
+et des économies mesurables
+
+00:22:26.730 --> 00:22:27.370
+en termes de temps de travail
+
+00:22:27.370 --> 00:22:28.610
+pour le personnel.
+
+00:22:29.050 --> 00:22:30.010
+Cette combinaison est rare
+
+00:22:30.010 --> 00:22:30.950
+dans les solutions de sécurité
+
+00:22:30.950 --> 00:22:31.670
+et explique pourquoi
+
+00:22:31.670 --> 00:22:32.850
+ce changement attire l'attention.
+
+00:22:33.950 --> 00:22:34.450
+Prises ensemble,
+
+00:22:34.610 --> 00:22:35.370
+ces avantages présentent
+
+00:22:35.370 --> 00:22:36.250
+un retour sur investissement
+
+00:22:36.250 --> 00:22:36.810
+que les dirigeants
+
+00:22:36.810 --> 00:22:37.910
+peuvent réellement attribuer
+
+00:22:37.910 --> 00:22:38.990
+à l'impact sur les postes.
+
+00:22:39.830 --> 00:22:41.290
+Moins de tickets de réinitialisation,
+
+00:22:41.530 --> 00:22:42.770
+moins d'enquêtes liées aux identifiants
+
+00:22:42.770 --> 00:22:44.030
+des flux de travail multiplateformes,
+
+00:22:44.110 --> 00:22:45.390
+plus fluide et une amélioration
+
+00:22:45.390 --> 00:22:47.170
+des résultats des deux utilisateurs.

@@ -1,0 +1,1804 @@
+WEBVTT
+
+00:00:00.270 --> 00:00:06.430
+Benvenuti al podcast M365FM, dove esploriamo le persone, le idee e le tecnologie che plasmano il futuro del lavoro.
+
+00:00:06.850 --> 00:00:10.130
+Alcuni team rilasciano un nuovo codice agli utenti molte volte al giorno, senza perdere scopo.
+
+00:00:10.370 --> 00:00:13.550
+Altri passano settimane a prepararsi per un singolo rilascio, la differenza non è il talento.
+
+00:00:14.250 --> 00:00:19.570
+Benvenuti al podcast M365FM, dove esploriamo le persone, le idee e le tecnologie che plasmano il futuro del lavoro.
+
+00:00:20.130 --> 00:00:26.330
+L'argomento è CICD, un acronimo, che appare ovunque negli annunci di lavoro e che quasi nessuno spiega in parole semplici.
+
+00:00:26.330 --> 00:00:32.810
+Alla fine saprete cosa significa ogni lettera, cosa succede in una pipeline e perché lasciare spesso è più sicuro che farlo raramente.
+
+00:00:34.030 --> 00:00:35.530
+Cosa significano davvero Cilili?
+
+00:00:36.090 --> 00:00:38.550
+Cominciamo con la parola integrazione, perché racchiude l'intera idea.
+
+00:00:39.070 --> 00:00:42.130
+Quando le persone costruiscono software insieme, ognuno lavora sulla propria copia dei file.
+
+00:00:42.950 --> 00:00:45.010
+Prima o poi, tutte quelle copie devono tornare insieme.
+
+00:00:45.710 --> 00:00:50.610
+L'integrazione è questo ricongiungimento ed è qui che le cose si complicano, perché la mia copia e la tua raramente concordano su tutto.
+
+00:00:51.330 --> 00:00:53.510
+Più tempo si aspetta per unirle, più saranno in disaccordo.
+
+00:00:53.510 --> 00:00:59.610
+L'integrazione continua, o CI, è l'abitudine di effettuare questo ricongiungimento costantemente, invece di rimandare tutto alla fine.
+
+00:01:00.190 --> 00:01:03.770
+Ogni volta che qualcuno finisce una piccola parte di lavoro, la integra nella versione condivisa.
+
+00:01:04.470 --> 00:01:07.050
+La macchina quindi compila l'intero progetto ed esegue il testo di esso.
+
+00:01:07.450 --> 00:01:11.750
+Se qualcosa si rompe, lo scopri in pochi minuti, mentre la modifica è ancora fresca nella mente di tu.
+
+00:01:12.130 --> 00:01:15.350
+Quel breve intervallo tra il commettere un errore e venirne a conoscenza è l'intero valore.
+
+00:01:16.110 --> 00:01:18.810
+È il motivo per cui i team descrivono la CI più come un feedback rapido che come un feedback rapido.
+
+00:01:18.810 --> 00:01:24.250
+Poi c'è la parte CD, ed è qui che i principianti si confondono, perché quelle due lettere possono significare due cose diverse.
+
+00:01:24.730 --> 00:01:29.270
+La consegna continua, continuous delivery, significa che il software è sempre in uno stato pronto per il rilascio, anche se scegliete di attendere.
+
+00:01:29.850 --> 00:01:31.870
+Il deployment, continuous deployment, fa un passo avanti.
+
+00:01:31.970 --> 00:01:35.590
+Ogni modifica che supera i controlli va direttamente agli utenti reali senza che nessuno debba premere un pulso.
+
+00:01:36.030 --> 00:01:39.150
+Stessa pipeline, stessi test, una decisione diversa su chi deve dare il VA.
+
+00:01:39.390 --> 00:01:42.990
+Quella singola differenza è il motivo per cui i due acronymi creano così tanta confusione.
+
+00:01:43.610 --> 00:01:47.510
+Sotto entrambi risiede la pipeline e la parola spaventa le persone più di quanto dovrebbe.
+
+00:01:47.510 --> 00:01:49.530
+La pipeline è una catena di montaggio per il software.
+
+00:01:50.490 --> 00:01:54.270
+Codice sorgente grezzo, entra da un'estremità, esce una versione testata e pronta per il rilascio dall'alto.
+
+00:01:54.670 --> 00:01:59.370
+Non succede nulla di misterioso nel mezzo, perché è solo una sequenza di passaggi che un computer esegue lo stesso modo ogni singola volta.
+
+00:01:59.730 --> 00:02:02.550
+Il valore acquista è nella ripetizione senza fatica, non nell'ingegno.
+
+00:02:02.990 --> 00:02:04.370
+L'idea è più vecchia di quanto potreste pensare.
+
+00:02:04.910 --> 00:02:07.950
+Credi Butch usò per la prima volta l'espressione integrazione continua nel 1990.
+
+00:02:08.310 --> 00:02:13.710
+L'extreme programming l'adottò alla fine degli anni 90 e nel 2001 arrivò uno strumento open source chiamato Cruise Control.
+
+00:02:13.710 --> 00:02:21.650
+La pratica ha preso davvero forma nel 2010, quando Jazz Umball e David Farley scrissero il libro che trasformò la distribuzione continua in un manioperativo, che i team seguono ancora.
+
+00:02:22.250 --> 00:02:24.870
+Il vocabolario è limitato e la logica che ne sta alla base lo ha ancora di più.
+
+00:02:25.670 --> 00:02:30.510
+Semplice sulla carta eppure i team vi hanno resistito per anni, il che dimostra che il problema risolto era reale.
+
+00:02:31.270 --> 00:02:32.650
+Il giorno del rilascio che tutto ci ha risolto.
+
+00:02:32.650 --> 00:02:37.370
+Immaginate un team di otto persone che lavora lo stesso prodotto salvando tutto il lavoro alla fine del mese.
+
+00:02:37.870 --> 00:02:44.490
+Gli sviluppatori si isolavano nei propri branch per giorni o settimane, creando funzionalità separatamente, e nessuno vedeva il risultato combinato fino alla fine e nella fine.
+
+00:02:45.310 --> 00:02:50.410
+Ogni branch era una scommessa sul fatto che il resto del codice rimanesse invariato durante la loro assenza e di solito era una scommessa persa.
+
+00:02:50.630 --> 00:02:51.650
+Poi arrivava il giorno del rilascio.
+
+00:02:52.030 --> 00:02:56.590
+Qualcuno doveva prendere il lavoro separato di tutti e unirlo, ed avversi in assemblata non funzionava quasi mai al primo tentativo.
+
+00:02:56.590 --> 00:02:59.970
+Più quei branch si allontanavano, più il merge diventava complicato.
+
+00:03:00.630 --> 00:03:05.150
+Alla fine, il tempo speso per districare il caos poteva superare quello necessario per scrivere il codice fin dall'inizio.
+
+00:03:05.590 --> 00:03:08.310
+L'agente gli diede un nome, e il nome dice tutto, inferno del merge.
+
+00:03:09.270 --> 00:03:11.210
+Il resto del processo non era molto più clemento.
+
+00:03:11.550 --> 00:03:16.650
+Le build venivano eseguite manualmente sul laptop di qualcuno, usando una serie specifica di strumenti che nessuno aveva documentato.
+
+00:03:16.650 --> 00:03:21.890
+Così la build funzionava su quella macchina, ma falliva sul server perché il laptop e il server non erano mai esattamente identici.
+
+00:03:22.970 --> 00:03:26.570
+La frase sul mio computer funziona, divenne una battuta ricorrente, divertente solo perché faceva male.
+
+00:03:27.450 --> 00:03:28.670
+Raggruppare i cambiamenti e peggioravano.
+
+00:03:29.090 --> 00:03:32.510
+Accumulare un mese di modifiche e rilasciarle tutte insieme e vedere che qualcosa va storto in produzione.
+
+00:03:33.090 --> 00:03:35.970
+Ora fissi una miriade di possibilità senza avere idea di quale sia la causa.
+
+00:03:36.950 --> 00:03:39.750
+Ripristinare tutto significa annullare il lavoro buono insieme a quello cattivo,
+
+00:03:39.810 --> 00:03:42.290
+e il gioco dello scaricabarillo inizia prima ancora di aver trovato l'errore.
+
+00:03:42.610 --> 00:03:45.370
+Più grande è il pacchetto di modifiche e più posti è un singolo errore per nascosto.
+
+00:03:45.730 --> 00:03:47.230
+Così la notte del rilascio divenne un ritmo.
+
+00:03:48.190 --> 00:03:49.850
+Ordinare la cena, fare tardi, sperare.
+
+00:03:49.850 --> 00:03:53.130
+La paura era razionale perché un singolo rilascio sbagliato
+
+00:03:53.130 --> 00:03:55.670
+poteva mandare offline un prodotto funzionante e mettere l'intero team sotto.
+
+00:03:56.110 --> 00:03:57.850
+Nessuno in quel team era pigro o negligente.
+
+00:03:58.450 --> 00:04:01.510
+Il processo semplicemente non offriva alcun modo di individuare i problemi precocemente,
+
+00:04:01.610 --> 00:04:04.090
+perciò ogni problema arrivava tardi, costoso e tutto in una volta.
+
+00:04:04.090 --> 00:04:07.210
+Sulle tutto ciò sembrerà quasi troppo piccola per essere importante
+
+00:04:07.210 --> 00:04:08.910
+ed è questa la parte che vale la pena comprendere.
+
+00:04:09.670 --> 00:04:10.970
+Cosa succede all'interno della pipeline?
+
+00:04:11.610 --> 00:04:13.610
+Il modo più chiaro per vedere cosa fa una pipeline
+
+00:04:13.610 --> 00:04:15.450
+è seguire un piccolo cambiamento nel suo percorso,
+
+00:04:15.530 --> 00:04:16.870
+il viaggio è più breve di quanto si pensi.
+
+00:04:17.590 --> 00:04:18.530
+Tutto inizia con un trigger.
+
+00:04:19.050 --> 00:04:21.890
+Qualcuno completa una modifica e la invia al repository condiviso
+
+00:04:21.890 --> 00:04:24.650
+o apre una merge request e la pipeline si attiva da sola.
+
+00:04:25.370 --> 00:04:26.830
+Nessuno deve ricordarsi di avviarla,
+
+00:04:26.970 --> 00:04:29.310
+il che è importante perché gli umani dimenticano, ma le macchine no.
+
+00:04:29.970 --> 00:04:32.510
+Da quel momento in poi tutti possono vedere lo stato della modifica,
+
+00:04:32.510 --> 00:04:34.950
+quindi nessuno deve chiedere se sia sicuro a lavorarci sopra.
+
+00:04:35.430 --> 00:04:36.470
+La prima tappa è la build,
+
+00:04:36.890 --> 00:04:39.670
+dove il computer trasforma il codice sorgente in qualcosa di eseguibile.
+
+00:04:40.330 --> 00:04:42.230
+Questo è il passaggio che un tempo avveniva su un portatile.
+
+00:04:42.790 --> 00:04:44.470
+Ora avviene sempre allo stesso modo sulla macchina,
+
+00:04:44.570 --> 00:04:45.650
+costruita solo per questo scopo.
+
+00:04:46.330 --> 00:04:48.450
+Se la build fallisce, tutti lo vedono immediatamente
+
+00:04:48.450 --> 00:04:50.330
+e la modifica non prosegue oltre.
+
+00:04:51.130 --> 00:04:53.270
+Una build riuscita produce l'unica versione
+
+00:04:53.270 --> 00:04:56.070
+che porterai fino alla produzione, poi riunì test.
+
+00:04:56.690 --> 00:04:58.350
+Test automatizzati sono piccoli script
+
+00:04:58.350 --> 00:05:00.570
+che controllano se il software fa ciò che deve ed eseguono,
+
+00:05:00.670 --> 00:05:01.650
+senza che nessuno li guardi.
+
+00:05:02.510 --> 00:05:04.770
+Gli unit test analizzano un singolo componente,
+
+00:05:04.850 --> 00:05:06.670
+mentre i test integrazione confermano
+
+00:05:06.670 --> 00:05:08.290
+che tutti i pezzi funzionino bene insieme.
+
+00:05:08.950 --> 00:05:10.930
+Quando un test fallisce, la catena si ferma
+
+00:05:10.930 --> 00:05:12.730
+e la modifica errata non raggiunge mai nessuno.
+
+00:05:13.290 --> 00:05:14.810
+I test che scrivi dopo aver corretto un bug
+
+00:05:14.810 --> 00:05:15.590
+sono i più importanti,
+
+00:05:15.650 --> 00:05:17.790
+perché impediscono allo stesso bug di ripresentarsi mesi dopo.
+
+00:05:18.470 --> 00:05:20.830
+Se i test passano, la modifica procede verso gli ambienti
+
+00:05:20.830 --> 00:05:23.030
+ed è qui che i quattro nomi che sentirai spesso iniziano a contare.
+
+00:05:23.610 --> 00:05:25.110
+Development dove il lavoro viene costruito
+
+00:05:25.110 --> 00:05:26.990
+e test dove viene controllato più approfonditamente.
+
+00:05:27.630 --> 00:05:28.870
+Staging è uno spazio di prova
+
+00:05:28.870 --> 00:05:31.290
+che deve sembrare il più possibile simile alla realtà.
+
+00:05:31.290 --> 00:05:33.910
+Production è dove si trovano gli utenti reali
+
+00:05:33.910 --> 00:05:35.070
+ed è l'unica a cui tengono davvero.
+
+00:05:35.470 --> 00:05:37.610
+I branch e i trigger decidono quando tutto questo viene eseguito.
+
+00:05:38.110 --> 00:05:41.290
+Branch principale contiene la versione condivisa e concordata della verità
+
+00:05:41.290 --> 00:05:42.810
+e la maggior parte delle pipeline si attiva
+
+00:05:42.810 --> 00:05:43.890
+quando una modifica arriva lì
+
+00:05:43.890 --> 00:05:45.050
+o quando qualcuno ne propone una.
+
+00:05:45.530 --> 00:05:47.350
+Alcuni team programmano anche un'esecuzione notturna,
+
+00:05:47.430 --> 00:05:49.290
+così una lunga suite di test ha la possibilità di terminare
+
+00:05:49.290 --> 00:05:50.150
+senza bloccare nessuno.
+
+00:05:50.590 --> 00:05:52.150
+Un altro elemento merita il suo spazio qui
+
+00:05:52.150 --> 00:05:52.870
+ed è il feature flag.
+
+00:05:53.370 --> 00:05:55.310
+Un flag ti permette di inviare codice in produzione
+
+00:05:55.310 --> 00:05:56.690
+con la nuova funzionalità disattivata
+
+00:05:56.690 --> 00:05:58.830
+per poi accenderla per pochi o per tutti quando preferisci.
+
+00:05:59.450 --> 00:06:02.210
+Significa che rilasciare il codice e pubblicare la funzionalità
+
+00:06:02.210 --> 00:06:03.370
+non sono più lo stesso eventual
+
+00:06:03.370 --> 00:06:05.430
+che garantisce al team molta più serenità.
+
+00:06:06.250 --> 00:06:07.090
+Metti insieme questi pezzi
+
+00:06:07.090 --> 00:06:08.610
+e la pipeline smette di sembrare magia.
+
+00:06:09.310 --> 00:06:10.850
+Potreste pensare che il punto sia la velocità
+
+00:06:10.850 --> 00:06:11.870
+ma in realtà è la sicurezza
+
+00:06:11.870 --> 00:06:13.570
+perché l'intero team può vedere cosa è protetto
+
+00:06:13.570 --> 00:06:14.290
+e cosa non lo è.
+
+00:06:15.310 --> 00:06:16.470
+Control deployment
+
+00:06:16.470 --> 00:06:19.310
+Usano continuous delivery e continuous deployment
+
+00:06:19.310 --> 00:06:20.990
+come se significassero la stessa cosa
+
+00:06:20.990 --> 00:06:23.110
+ma il divario tra loro si riduce a una sola decisione
+
+00:06:23.110 --> 00:06:24.150
+chi preme il pulsante.
+
+00:06:24.150 --> 00:06:26.050
+Se sbagliate questo
+
+00:06:26.050 --> 00:06:27.990
+farà intenderete metà di ciò di cui parla il vostro team.
+
+00:06:28.690 --> 00:06:29.450
+Con la continuous delivery
+
+00:06:29.450 --> 00:06:31.810
+la pipeline mantiene il software pronto per la distribuzione
+
+00:06:31.810 --> 00:06:33.290
+in ogni momento per rilasciarlo.
+
+00:06:34.170 --> 00:06:35.070
+Il pulsante è ancora lì
+
+00:06:35.070 --> 00:06:36.010
+e un umano lo preme ancora
+
+00:06:36.010 --> 00:06:36.810
+di solito per un motivo
+
+00:06:36.810 --> 00:06:37.790
+come un lancio di marketing
+
+00:06:37.790 --> 00:06:39.150
+o un tranquillo venerdì pomeriggio.
+
+00:06:40.510 --> 00:06:42.090
+Lavoro di preparazione di un rilascio scompare
+
+00:06:42.090 --> 00:06:43.810
+ma il giudizio su quando rilasciare rimane.
+
+00:06:44.710 --> 00:06:46.390
+Con il continuous deployment il pulsante scompare.
+
+00:06:47.090 --> 00:06:48.330
+Ogni modifica che sopra i controlli
+
+00:06:48.330 --> 00:06:49.570
+va online automaticamente
+
+00:06:49.570 --> 00:06:51.510
+è l'unica cosa che può fermare un rilascio
+
+00:06:51.510 --> 00:06:52.250
+o un test fallito.
+
+00:06:52.250 --> 00:06:53.950
+Sembra avventato finché
+
+00:06:53.950 --> 00:06:55.050
+non ricordi che la pipeline
+
+00:06:55.050 --> 00:06:55.810
+ha già eseguito i test
+
+00:06:55.810 --> 00:06:57.670
+quindi un rilascio che romperebbe qualcosa
+
+00:06:57.670 --> 00:06:58.790
+non lascia mai l'edificio.
+
+00:06:59.750 --> 00:07:00.830
+Modo semplice per tenere a mente
+
+00:07:00.830 --> 00:07:01.590
+la differenza è questo.
+
+00:07:02.690 --> 00:07:04.150
+La delivery è un'auto che è sempre rifornita
+
+00:07:04.150 --> 00:07:05.570
+lavata e puntata verso la strada.
+
+00:07:06.070 --> 00:07:07.190
+Il deployment è la stessa auto
+
+00:07:07.190 --> 00:07:08.550
+solo che si guida anche da solo.
+
+00:07:08.910 --> 00:07:10.190
+Il problema è che andare oltre costa di più.
+
+00:07:10.790 --> 00:07:12.550
+Il deployment non lascia alcun umano al cancello
+
+00:07:12.550 --> 00:07:13.690
+quindi i test devono essere affidabili
+
+00:07:13.690 --> 00:07:14.930
+la documentazione deve stare al passo
+
+00:07:14.930 --> 00:07:15.950
+le funzioni devono stare al passo
+
+00:07:15.950 --> 00:07:17.130
+le funzionalità devono avere flag
+
+00:07:17.130 --> 00:07:17.910
+per rimanere controllate.
+
+00:07:18.030 --> 00:07:18.970
+Saltate questi passaggi
+
+00:07:18.970 --> 00:07:20.330
+avrete solo automatizzato il processo
+
+00:07:20.330 --> 00:07:21.670
+di rompere le cose più velocemente di prima.
+
+00:07:21.750 --> 00:07:22.550
+Ecco perché molti team
+
+00:07:22.550 --> 00:07:24.010
+si fermano alla delivery di proposito.
+
+00:07:24.650 --> 00:07:25.810
+Se il vostro software regolamentato
+
+00:07:25.810 --> 00:07:27.230
+viene distribuito tramite un app store
+
+00:07:27.230 --> 00:07:28.070
+o l'approvazione umana
+
+00:07:28.070 --> 00:07:28.850
+è parte dell'accordo
+
+00:07:28.850 --> 00:07:30.610
+la delivery è il limite sensato
+
+00:07:30.610 --> 00:07:31.810
+andare oltre
+
+00:07:31.810 --> 00:07:32.590
+in una medaglia al valore
+
+00:07:32.590 --> 00:07:33.210
+nell'obiettivo.
+
+00:07:33.850 --> 00:07:34.470
+È uno scambio che si fa
+
+00:07:34.470 --> 00:07:35.050
+quando i propri test
+
+00:07:35.050 --> 00:07:36.470
+sono abbastanza solidi da meritarlo.
+
+00:07:36.930 --> 00:07:38.110
+La domanda utile è pratica
+
+00:07:38.110 --> 00:07:39.110
+e si riduce a ciò
+
+00:07:39.110 --> 00:07:39.710
+che il vostro team
+
+00:07:39.710 --> 00:07:40.750
+può fare in sicurezza oggi.
+
+00:07:40.750 --> 00:07:42.790
+Come fanno i team
+
+00:07:42.790 --> 00:07:43.870
+a distribuire senza rompere le cose?
+
+00:07:44.230 --> 00:07:45.350
+Anche con una pipeline pulita
+
+00:07:45.350 --> 00:07:45.950
+dovete comunque
+
+00:07:45.950 --> 00:07:46.990
+far arrivare la nuova versione
+
+00:07:46.990 --> 00:07:47.730
+agli utenti reali
+
+00:07:47.730 --> 00:07:48.730
+senza mandare tutti offline.
+
+00:07:49.470 --> 00:07:50.170
+E ci sono tre schemi
+
+00:07:50.170 --> 00:07:50.990
+che vale appena conoscere.
+
+00:07:51.730 --> 00:07:52.490
+Avete quasi certamente
+
+00:07:52.490 --> 00:07:53.510
+usato software costruito
+
+00:07:53.510 --> 00:07:54.070
+con tutti e tre
+
+00:07:54.070 --> 00:07:55.050
+e non ve ne siete mai accorti
+
+00:07:55.050 --> 00:07:55.990
+il che ha proprio lo scopo.
+
+00:07:56.630 --> 00:07:57.670
+Una strategia di deployment
+
+00:07:57.670 --> 00:07:58.410
+è solo il piano
+
+00:07:58.410 --> 00:07:59.450
+su come avviene lo scambio.
+
+00:07:59.530 --> 00:08:00.210
+Ogni piano baratta
+
+00:08:00.210 --> 00:08:00.830
+un po' di costo
+
+00:08:00.830 --> 00:08:01.730
+per un po' di sicurezza.
+
+00:08:02.210 --> 00:08:02.650
+Più semplice
+
+00:08:02.650 --> 00:08:03.450
+è il rolling deployment.
+
+00:08:04.250 --> 00:08:04.950
+Sostituite le copie
+
+00:08:04.950 --> 00:08:06.170
+in esecuzione poche alla volta
+
+00:08:06.170 --> 00:08:07.770
+così l'app continua a funzionare
+
+00:08:07.770 --> 00:08:08.830
+mentre la nuova versione
+
+00:08:08.830 --> 00:08:09.770
+si affianca a quella vecchia.
+
+00:08:10.530 --> 00:08:11.290
+Nulla si interrompe
+
+00:08:11.290 --> 00:08:12.250
+anche se per un breve periodo
+
+00:08:12.250 --> 00:08:12.670
+due versioni
+
+00:08:12.670 --> 00:08:13.230
+sono in esecuzione
+
+00:08:13.230 --> 00:08:13.830
+contemporanea.
+
+00:08:14.510 --> 00:08:15.230
+Se la nuova versione
+
+00:08:15.230 --> 00:08:16.190
+non funziona correttamente
+
+00:08:16.190 --> 00:08:17.050
+fermi e rilasci le copie
+
+00:08:17.050 --> 00:08:17.490
+non toccate
+
+00:08:17.490 --> 00:08:18.350
+e continuano a funzionare.
+
+00:08:19.430 --> 00:08:20.210
+Il deployment blue green
+
+00:08:20.210 --> 00:08:21.310
+segue una strada diversa
+
+00:08:21.310 --> 00:08:22.070
+descritta chiaramente
+
+00:08:22.070 --> 00:08:22.870
+da Martin Fowler
+
+00:08:22.870 --> 00:08:23.650
+già nel 2010.
+
+00:08:24.150 --> 00:08:24.970
+Mantieni i due ambienti
+
+00:08:24.970 --> 00:08:25.570
+di produzione
+
+00:08:25.570 --> 00:08:26.710
+il più possibile identici
+
+00:08:26.710 --> 00:08:27.830
+e solo uno di essi
+
+00:08:27.830 --> 00:08:28.810
+è attivo alla volta.
+
+00:08:29.730 --> 00:08:30.470
+Distribuisci e testi
+
+00:08:30.470 --> 00:08:31.030
+la nuova versione
+
+00:08:31.030 --> 00:08:31.690
+in quello inattivo
+
+00:08:31.690 --> 00:08:32.670
+poi giri il router
+
+00:08:32.670 --> 00:08:33.510
+affinché tutto il traffico
+
+00:08:33.510 --> 00:08:34.070
+si sposti lì.
+
+00:08:34.070 --> 00:08:35.250
+Se qualcosa va storto
+
+00:08:35.250 --> 00:08:35.910
+giri l'interruttore
+
+00:08:35.910 --> 00:08:37.130
+e il rollback è quasi istantaneo.
+
+00:08:37.690 --> 00:08:38.330
+Il terzo schema
+
+00:08:38.330 --> 00:08:39.110
+è il canary release
+
+00:08:39.110 --> 00:08:39.830
+chiamato così come
+
+00:08:39.830 --> 00:08:40.290
+il canarino
+
+00:08:40.290 --> 00:08:41.470
+nella miniera di carbone.
+
+00:08:41.590 --> 00:08:42.150
+Invece di cambiare
+
+00:08:42.150 --> 00:08:42.850
+tutti in una volta
+
+00:08:42.850 --> 00:08:44.050
+invia una piccola parte
+
+00:08:44.050 --> 00:08:44.890
+del traffico reale
+
+00:08:44.890 --> 00:08:45.770
+alla nuova versione
+
+00:08:45.770 --> 00:08:46.630
+e osservi cosa succede.
+
+00:08:47.310 --> 00:08:48.110
+Se si comporta bene
+
+00:08:48.110 --> 00:08:49.150
+aumenti la fetta un po' alla volta
+
+00:08:49.150 --> 00:08:49.610
+finché tutti
+
+00:08:49.610 --> 00:08:50.870
+non sono sulla nuova versione.
+
+00:08:51.410 --> 00:08:52.250
+Il canario è il tuo preavviso
+
+00:08:52.250 --> 00:08:53.290
+e se qualcosa fallisce
+
+00:08:53.290 --> 00:08:54.050
+annuli il rilascio
+
+00:08:54.050 --> 00:08:54.770
+prima che la maggior parte
+
+00:08:54.770 --> 00:08:55.770
+degli utenti se ne accorga.
+
+00:08:56.610 --> 00:08:57.310
+Nota cosa hanno in comune
+
+00:08:57.310 --> 00:08:57.670
+tutti e tre
+
+00:08:57.670 --> 00:08:58.830
+perché questa è la vera lezione.
+
+00:08:58.830 --> 00:09:00.250
+Nessuno di essi promette
+
+00:09:00.250 --> 00:09:00.710
+che i rilasci
+
+00:09:00.710 --> 00:09:01.530
+non falliranno mai
+
+00:09:01.530 --> 00:09:02.870
+presuppongono che il fallimento
+
+00:09:02.870 --> 00:09:03.390
+sia normale
+
+00:09:03.390 --> 00:09:04.170
+rendono il ripristino
+
+00:09:04.170 --> 00:09:05.590
+così un rilascio andato male
+
+00:09:05.590 --> 00:09:06.170
+diventa una storia
+
+00:09:06.170 --> 00:09:06.790
+di 5 minuti
+
+00:09:06.790 --> 00:09:07.770
+invece di un'interruzione di 5.
+
+00:09:08.290 --> 00:09:09.110
+Il blue green presenta
+
+00:09:09.110 --> 00:09:10.310
+una complicazione degna di nota
+
+00:09:10.310 --> 00:09:10.950
+e colpevole
+
+00:09:10.950 --> 00:09:11.970
+è solitamente il database.
+
+00:09:12.790 --> 00:09:13.730
+Quando una nuova versione
+
+00:09:13.730 --> 00:09:14.690
+richiede una struttura diversa
+
+00:09:14.690 --> 00:09:15.170
+del database
+
+00:09:15.170 --> 00:09:16.050
+non puoi sempre cambiarla
+
+00:09:16.050 --> 00:09:16.630
+entrambi insieme.
+
+00:09:17.210 --> 00:09:18.050
+I team solitamente
+
+00:09:18.050 --> 00:09:18.750
+dividono il lavoro
+
+00:09:18.750 --> 00:09:19.330
+in due fasi.
+
+00:09:20.130 --> 00:09:21.230
+Prima rendi il database
+
+00:09:21.230 --> 00:09:22.690
+compatibile con entrambe le versioni
+
+00:09:22.690 --> 00:09:23.430
+poi aggiorni l'app.
+
+00:09:23.790 --> 00:09:24.710
+È più lavoro inizialmente
+
+00:09:24.710 --> 00:09:25.370
+ma è la differenza
+
+00:09:25.370 --> 00:09:26.170
+tra un rollback pulito
+
+00:09:26.170 --> 00:09:26.610
+e un disastro
+
+00:09:26.610 --> 00:09:27.530
+che nessuno vuole toccare.
+
+00:09:28.130 --> 00:09:28.790
+Inoltre paghi
+
+00:09:28.790 --> 00:09:29.890
+per due ambienti completi
+
+00:09:29.890 --> 00:09:30.590
+che è il costo onesto
+
+00:09:30.590 --> 00:09:31.970
+di quell'interruttore istantaneo.
+
+00:09:33.250 --> 00:09:33.710
+I 4 nu.
+
+00:09:34.090 --> 00:09:34.910
+Quindi le componenti
+
+00:09:34.910 --> 00:09:35.610
+ora ti serve un modo
+
+00:09:35.610 --> 00:09:36.790
+per sapere se stanno funzionando.
+
+00:09:37.130 --> 00:09:37.650
+Non puoi capirlo
+
+00:09:37.650 --> 00:09:38.170
+solo a intuito
+
+00:09:38.170 --> 00:09:39.230
+perciò un gruppo di ricerca
+
+00:09:39.230 --> 00:09:39.910
+chiamato Dora
+
+00:09:39.910 --> 00:09:40.650
+ha fornito ai team
+
+00:09:40.650 --> 00:09:41.850
+quattro numeri da monitorare.
+
+00:09:42.850 --> 00:09:43.430
+Dora gestisce
+
+00:09:43.430 --> 00:09:45.190
+l'Accelerate State of DevOps Report
+
+00:09:45.190 --> 00:09:46.450
+un sondaggio che ha coinvolto
+
+00:09:46.450 --> 00:09:47.890
+oltre 32.000 professionisti
+
+00:09:47.890 --> 00:09:48.710
+i suoi risultati
+
+00:09:48.710 --> 00:09:49.590
+sono stati confermati
+
+00:09:49.590 --> 00:09:50.490
+da anni di dati.
+
+00:09:51.050 --> 00:09:51.430
+Lo primo numero
+
+00:09:51.430 --> 00:09:52.330
+è la frequenza di deployment
+
+00:09:52.330 --> 00:09:53.110
+ovvero semplicemente
+
+00:09:53.110 --> 00:09:53.830
+quanto ha spesso effetto
+
+00:09:53.830 --> 00:09:54.230
+il rilascio.
+
+00:09:54.850 --> 00:09:56.130
+Il secondo è l'eat time
+
+00:09:56.130 --> 00:09:56.690
+per le modifiche
+
+00:09:56.690 --> 00:09:57.550
+il tempo che intercorre
+
+00:09:57.550 --> 00:09:57.990
+dalla scrittura
+
+00:09:57.990 --> 00:09:58.650
+di una riga di codice
+
+00:09:58.650 --> 00:09:58.990
+al suo arrivo.
+
+00:09:59.550 --> 00:10:00.730
+Questi due misurano la velocità
+
+00:10:00.730 --> 00:10:01.830
+gli altri due misurano la stabilità.
+
+00:10:02.130 --> 00:10:02.950
+Il tasso di fallimento
+
+00:10:02.950 --> 00:10:03.530
+delle modifiche
+
+00:10:03.530 --> 00:10:04.250
+è la quota di rilascio
+
+00:10:04.250 --> 00:10:04.870
+che causano un problema.
+
+00:10:05.070 --> 00:10:05.750
+Tempo di ripristina
+
+00:10:05.750 --> 00:10:06.730
+da un deployment fallito
+
+00:10:06.730 --> 00:10:07.530
+quanto tempo occorre
+
+00:10:07.530 --> 00:10:08.430
+per tornare alla normalità
+
+00:10:08.430 --> 00:10:09.390
+dopo che si è verificato un anno.
+
+00:10:09.810 --> 00:10:10.490
+E' qui che la situazione
+
+00:10:10.490 --> 00:10:11.190
+si fa interessante
+
+00:10:11.190 --> 00:10:12.190
+perché il divario
+
+00:10:12.190 --> 00:10:12.970
+tra i team migliori
+
+00:10:12.970 --> 00:10:13.830
+gli altri è ampio.
+
+00:10:14.390 --> 00:10:14.910
+Al vertice
+
+00:10:14.910 --> 00:10:15.790
+i team effettano
+
+00:10:15.790 --> 00:10:16.530
+il deploy su richieste
+
+00:10:16.530 --> 00:10:17.470
+e rilasciano più volte al giorno
+
+00:10:17.470 --> 00:10:18.570
+con circa il 5%
+
+00:10:18.570 --> 00:10:18.990
+di modifiche
+
+00:10:18.990 --> 00:10:19.710
+che causa errori.
+
+00:10:20.350 --> 00:10:21.190
+In fondo alla classifica
+
+00:10:21.190 --> 00:10:21.890
+i team rilasciano
+
+00:10:21.890 --> 00:10:22.550
+settimanalmente
+
+00:10:22.550 --> 00:10:23.150
+o mensilmente
+
+00:10:23.150 --> 00:10:23.970
+e falliscono in quasi
+
+00:10:23.970 --> 00:10:25.610
+il 64% delle loro modifiche.
+
+00:10:26.090 --> 00:10:26.870
+Il recupero racconta
+
+00:10:26.870 --> 00:10:27.590
+la stessa storia
+
+00:10:27.590 --> 00:10:28.410
+poiché i team migliori
+
+00:10:28.410 --> 00:10:29.490
+si riprendono in meno di un'ora
+
+00:10:29.490 --> 00:10:30.110
+mentre i più lenti
+
+00:10:30.110 --> 00:10:31.090
+possono impiegare mesi.
+
+00:10:31.930 --> 00:10:32.490
+Un avvertimento
+
+00:10:32.490 --> 00:10:33.470
+mantiene questi numeri onesti.
+
+00:10:34.090 --> 00:10:35.110
+Dora stessa mette in guardia
+
+00:10:35.110 --> 00:10:35.650
+ad allusarli
+
+00:10:35.650 --> 00:10:36.550
+per classificare i team
+
+00:10:36.550 --> 00:10:37.130
+perché nel momento
+
+00:10:37.130 --> 00:10:37.830
+in cui una metrica
+
+00:10:37.830 --> 00:10:38.610
+diventa un obiettivo
+
+00:10:38.610 --> 00:10:39.310
+le persone trovano
+
+00:10:39.310 --> 00:10:40.270
+il modo di manipolarla.
+
+00:10:40.270 --> 00:10:41.750
+I numeri sono uno specchio
+
+00:10:41.750 --> 00:10:42.330
+per il proprio team
+
+00:10:42.330 --> 00:10:42.830
+e nel tempo
+
+00:10:42.830 --> 00:10:43.990
+non una classifica
+
+00:10:43.990 --> 00:10:44.990
+per umiliare gli altri.
+
+00:10:45.470 --> 00:10:45.970
+La nostra pratica
+
+00:10:45.970 --> 00:10:46.990
+è più piccola di quanto sembri.
+
+00:10:47.370 --> 00:10:48.010
+Scegliete un numero
+
+00:10:48.010 --> 00:10:49.030
+misuratelo onestamente
+
+00:10:49.030 --> 00:10:49.450
+per un mese
+
+00:10:49.450 --> 00:10:50.210
+e cercate di migliorarlo.
+
+00:10:50.590 --> 00:10:51.350
+Velocità e costanza
+
+00:10:51.350 --> 00:10:52.590
+tendono ad andare di pari passo
+
+00:10:52.590 --> 00:10:53.110
+perché i team
+
+00:10:53.110 --> 00:10:53.890
+che rilasciano spesso
+
+00:10:53.890 --> 00:10:54.370
+sono anche quelli
+
+00:10:54.370 --> 00:10:55.590
+che recuperano più velocemente.
+
+00:10:56.530 --> 00:10:57.330
+Non servono tutti e quattro
+
+00:10:57.330 --> 00:10:58.330
+i numeri fin dal primo giorno
+
+00:10:58.330 --> 00:10:59.410
+e inseguire i tutti insieme
+
+00:10:59.410 --> 00:11:00.030
+porta i team
+
+00:11:00.030 --> 00:11:00.870
+a manipolare i dati
+
+00:11:00.870 --> 00:11:02.050
+invece di migliorare il lavoro.
+
+00:11:03.790 --> 00:11:05.030
+Dove il CI e CD sbaglia?
+
+00:11:05.750 --> 00:11:06.650
+Finora tutto fa sembrare
+
+00:11:06.650 --> 00:11:08.010
+il CCD un problema risolto
+
+00:11:08.010 --> 00:11:09.210
+ma non è così.
+
+00:11:10.010 --> 00:11:10.950
+Nulla diventa automatico
+
+00:11:10.950 --> 00:11:11.810
+solo perché avete acquistato
+
+00:11:11.810 --> 00:11:12.290
+uno strumento
+
+00:11:12.290 --> 00:11:13.170
+e gli stessi fallimenti
+
+00:11:13.170 --> 00:11:14.410
+si ripresentano continuamente.
+
+00:11:14.810 --> 00:11:15.810
+Iniziate dal test instabile
+
+00:11:15.810 --> 00:11:16.470
+un test che passa
+
+00:11:16.470 --> 00:11:17.630
+e fallisce sullo stesso codice
+
+00:11:17.630 --> 00:11:18.530
+senza una ragione chiara.
+
+00:11:19.290 --> 00:11:19.870
+Sembra innocuo
+
+00:11:19.870 --> 00:11:20.490
+finché le persone
+
+00:11:20.490 --> 00:11:21.090
+non imparano
+
+00:11:21.090 --> 00:11:21.870
+che una pipeline rossa
+
+00:11:21.870 --> 00:11:23.190
+significa solo riprova
+
+00:11:23.190 --> 00:11:23.810
+e da quel momento
+
+00:11:23.810 --> 00:11:24.810
+il vostro sistema di allerte
+
+00:11:24.810 --> 00:11:25.650
+diventa rumore di fuoco.
+
+00:11:26.210 --> 00:11:26.850
+Una pipeline di cui
+
+00:11:26.850 --> 00:11:27.410
+nessuno si fida
+
+00:11:27.410 --> 00:11:28.410
+è peggio di nessuna pipeline
+
+00:11:28.410 --> 00:11:29.090
+perché sembra sicura
+
+00:11:29.090 --> 00:11:29.630
+pur non offrendo
+
+00:11:29.630 --> 00:11:30.350
+alcuna garanzia.
+
+00:11:31.010 --> 00:11:31.650
+Poi c'è la velocità
+
+00:11:31.650 --> 00:11:32.350
+o la sua mancanza.
+
+00:11:32.710 --> 00:11:33.310
+Se l'esecuzione
+
+00:11:33.310 --> 00:11:33.950
+di una pipeline
+
+00:11:33.950 --> 00:11:34.710
+richiede un'ora
+
+00:11:34.710 --> 00:11:35.550
+le persone smettono
+
+00:11:35.550 --> 00:11:36.110
+di aspettare
+
+00:11:36.110 --> 00:11:37.210
+e iniziano a evitare i controlli
+
+00:11:37.210 --> 00:11:38.250
+vanificando silenziosamente
+
+00:11:38.250 --> 00:11:38.930
+lo scopo.
+
+00:11:38.990 --> 00:11:39.650
+Una build che richiede
+
+00:11:39.650 --> 00:11:40.630
+troppo tempo per terminare
+
+00:11:40.630 --> 00:11:41.270
+è quasi negativa
+
+00:11:41.270 --> 00:11:41.890
+a quanto non averne.
+
+00:11:42.230 --> 00:11:43.130
+Tendi inoltre a rallentare
+
+00:11:43.130 --> 00:11:44.190
+man mano che un progetto cresce
+
+00:11:44.190 --> 00:11:44.770
+a meno che qualcuno
+
+00:11:44.770 --> 00:11:45.270
+non la tenga sotto.
+
+00:11:45.530 --> 00:11:46.270
+Una terza trappola
+
+00:11:46.270 --> 00:11:46.990
+è l'ambiente che è meno.
+
+00:11:47.410 --> 00:11:48.530
+Se il vostro ambiente di test
+
+00:11:48.530 --> 00:11:49.570
+non rispecchia la produzione
+
+00:11:49.570 --> 00:11:50.290
+la prova riesce
+
+00:11:50.290 --> 00:11:51.430
+ma il sistema reale si rompe
+
+00:11:51.430 --> 00:11:52.070
+e avete pagato
+
+00:11:52.070 --> 00:11:52.710
+per una sicurezza
+
+00:11:52.710 --> 00:11:53.530
+che non avete ottenuto.
+
+00:11:54.030 --> 00:11:54.670
+Il problema è più grande
+
+00:11:54.670 --> 00:11:55.310
+è più sottile.
+
+00:11:55.890 --> 00:11:56.850
+Trattare il CI CD
+
+00:11:56.850 --> 00:11:58.050
+come qualcosa da installare
+
+00:11:58.050 --> 00:11:59.510
+anziché qualcosa da praticare.
+
+00:12:00.290 --> 00:12:00.790
+Potete acquistare
+
+00:12:00.790 --> 00:12:01.590
+una piattaforma perfetta
+
+00:12:01.590 --> 00:12:02.190
+e fallire comunque
+
+00:12:02.190 --> 00:12:02.790
+perché le abitudini
+
+00:12:02.790 --> 00:12:03.530
+contano più del software.
+
+00:12:04.070 --> 00:12:04.990
+Effettuare merch frequenti
+
+00:12:04.990 --> 00:12:05.950
+mantenere i test affidabili
+
+00:12:05.950 --> 00:12:06.990
+e apportare piccole modifiche
+
+00:12:06.990 --> 00:12:07.450
+sono scelte
+
+00:12:07.450 --> 00:12:08.390
+che il team compie ogni giorno
+
+00:12:08.390 --> 00:12:09.230
+e nessun prodotto
+
+00:12:09.230 --> 00:12:09.910
+sull'istino prezzi
+
+00:12:09.910 --> 00:12:10.910
+può fare al posto vostro.
+
+00:12:11.530 --> 00:12:12.070
+La pipeline stessa
+
+00:12:12.070 --> 00:12:12.870
+richiede manutenzione
+
+00:12:12.870 --> 00:12:13.490
+esattamente come
+
+00:12:13.490 --> 00:12:14.290
+qualsiasi altro strumento
+
+00:12:14.290 --> 00:12:14.610
+con noi.
+
+00:12:14.990 --> 00:12:15.510
+C'è un aspetto umano
+
+00:12:15.510 --> 00:12:16.330
+che nessun tool può coprire.
+
+00:12:16.790 --> 00:12:17.990
+Il report d'ora 2024
+
+00:12:17.990 --> 00:12:18.970
+ha rilevato che i team
+
+00:12:18.970 --> 00:12:19.630
+con basi deboli
+
+00:12:19.630 --> 00:12:20.710
+nell'integrazione continua
+
+00:12:20.710 --> 00:12:21.730
+e nei test automatizzati
+
+00:12:21.730 --> 00:12:22.530
+hanno ottenuto ben poco
+
+00:12:22.530 --> 00:12:23.570
+dei nuovi strumenti di codifica
+
+00:12:23.570 --> 00:12:24.190
+basati sulle A.
+
+00:12:24.770 --> 00:12:25.410
+Con basi solide
+
+00:12:25.410 --> 00:12:25.990
+hanno invece ottenuto
+
+00:12:25.990 --> 00:12:26.850
+un vantaggio ancora maggiore.
+
+00:12:27.410 --> 00:12:28.150
+La documentazione
+
+00:12:28.150 --> 00:12:28.970
+è una chiara titolarità
+
+00:12:28.970 --> 00:12:29.470
+e una cultura
+
+00:12:29.470 --> 00:12:29.990
+in cui le persone
+
+00:12:29.990 --> 00:12:30.770
+si sentono al sicuro
+
+00:12:30.770 --> 00:12:31.570
+nel segnalare i problemi
+
+00:12:31.570 --> 00:12:32.170
+che contano tanto
+
+00:12:32.170 --> 00:12:32.950
+quanto la tecnologia.
+
+00:12:33.570 --> 00:12:34.570
+L'automazione porterà avanti
+
+00:12:34.570 --> 00:12:35.150
+un buon processo
+
+00:12:35.150 --> 00:12:36.250
+ma sarà altrettanto felice
+
+00:12:36.250 --> 00:12:36.790
+di fare avanzare
+
+00:12:36.790 --> 00:12:37.670
+un processo difettoso.
+
+00:12:38.030 --> 00:12:38.730
+Niente di tutto ciò
+
+00:12:38.730 --> 00:12:39.510
+appare su un diagramma
+
+00:12:39.510 --> 00:12:40.290
+eppure è proprio questo
+
+00:12:40.290 --> 00:12:41.570
+a determinare se il diagramma funziona.
+
+00:12:42.330 --> 00:12:43.430
+Perché questo è importante per voi.
+
+00:12:43.690 --> 00:12:44.490
+Se non scrivete codice
+
+00:12:44.490 --> 00:12:45.130
+per professione
+
+00:12:45.130 --> 00:12:46.030
+è legittimo chiedersi
+
+00:12:46.030 --> 00:12:47.430
+perché tutto questo vi riguardi.
+
+00:12:47.510 --> 00:12:48.490
+Ci sono due risposte aneste?
+
+00:12:48.910 --> 00:12:49.870
+La prima è che siete più vicini
+
+00:12:49.870 --> 00:12:50.830
+a tutto ciò di quanto pensiate.
+
+00:12:51.230 --> 00:12:51.990
+Nel mondo Microsoft
+
+00:12:51.990 --> 00:12:52.490
+questo lavoro
+
+00:12:52.490 --> 00:12:53.250
+solitamente risiede
+
+00:12:53.250 --> 00:12:53.930
+in Azure Pipelines
+
+00:12:53.930 --> 00:12:54.750
+o GitHub Actions.
+
+00:12:55.710 --> 00:12:56.490
+Se create power-ups
+
+00:12:56.490 --> 00:12:57.610
+o flussi di Power Automate
+
+00:12:57.610 --> 00:12:58.390
+la Power Platform
+
+00:12:58.390 --> 00:12:59.070
+ha le sue pipeline
+
+00:12:59.070 --> 00:12:59.970
+per spostare una soluzione
+
+00:12:59.970 --> 00:13:00.730
+dallo sviluppo al test
+
+00:13:00.730 --> 00:13:01.630
+fino alla produzione.
+
+00:13:02.510 --> 00:13:03.010
+È la stessa idea
+
+00:13:03.010 --> 00:13:03.750
+con vesti diverse
+
+00:13:03.750 --> 00:13:04.310
+e riconoscerla
+
+00:13:04.310 --> 00:13:05.570
+significa non sentirsi smarriti
+
+00:13:05.570 --> 00:13:06.170
+la prossima volta
+
+00:13:06.170 --> 00:13:06.970
+che qualcuno menzionerà
+
+00:13:06.970 --> 00:13:07.370
+un deployment.
+
+00:13:08.090 --> 00:13:08.850
+La seconda risposta
+
+00:13:08.850 --> 00:13:09.890
+riguarda la natura stessa
+
+00:13:09.890 --> 00:13:10.310
+dell'idea
+
+00:13:10.310 --> 00:13:10.790
+poiché va bene
+
+00:13:10.790 --> 00:13:11.410
+oltre il software.
+
+00:13:11.890 --> 00:13:12.730
+Piccoli cambiamenti
+
+00:13:12.730 --> 00:13:13.510
+controllati spesso
+
+00:13:13.510 --> 00:13:14.310
+e resi reversibili
+
+00:13:14.310 --> 00:13:15.150
+sono le stesse mosse
+
+00:13:15.150 --> 00:13:16.170
+che rendono meno spaventoso
+
+00:13:16.170 --> 00:13:16.990
+qualsiasi progetto
+
+00:13:16.990 --> 00:13:17.910
+che si tratti di un report
+
+00:13:17.910 --> 00:13:18.490
+una migrazione
+
+00:13:18.490 --> 00:13:18.870
+o un launch.
+
+00:13:19.490 --> 00:13:20.150
+I team che rilasciano
+
+00:13:20.150 --> 00:13:20.570
+con calma
+
+00:13:20.570 --> 00:13:21.370
+non sono più coraggiosi
+
+00:13:21.370 --> 00:13:21.750
+degli altri.
+
+00:13:22.130 --> 00:13:22.650
+Hanno semplicemente
+
+00:13:22.650 --> 00:13:23.130
+reso i passaggi
+
+00:13:23.130 --> 00:13:23.710
+abbastanza piccoli
+
+00:13:23.710 --> 00:13:24.270
+di devete registrare.
+
+00:13:24.430 --> 00:13:24.970
+Questa abitudine
+
+00:13:24.970 --> 00:13:25.630
+si può imparare
+
+00:13:25.630 --> 00:13:26.250
+ed è una delle poche
+
+00:13:26.250 --> 00:13:27.250
+competenze tecnologiche
+
+00:13:27.250 --> 00:13:28.090
+che potete portare con voi.
+
+00:13:28.310 --> 00:13:29.250
+Se la crescita professionale
+
+00:13:29.250 --> 00:13:29.750
+è uno dei motivi
+
+00:13:29.750 --> 00:13:30.310
+per cui siete qui
+
+00:13:30.310 --> 00:13:31.010
+questo vocabolario
+
+00:13:31.010 --> 00:13:31.990
+è ormai il requisito minimo.
+
+00:13:32.570 --> 00:13:33.010
+Le descrizioni
+
+00:13:33.010 --> 00:13:33.910
+delle posizioni lavorative
+
+00:13:33.910 --> 00:13:34.250
+menzionano
+
+00:13:34.250 --> 00:13:35.090
+costantemente il CES.
+
+00:13:35.710 --> 00:13:36.690
+Conoscere il significato
+
+00:13:36.690 --> 00:13:37.250
+di queste sigle
+
+00:13:37.250 --> 00:13:37.510
+e il motivo
+
+00:13:37.510 --> 00:13:38.450
+per cui esiste la pipeline
+
+00:13:38.450 --> 00:13:39.030
+fa la differenza
+
+00:13:39.030 --> 00:13:40.090
+tra annuire durante una riunione
+
+00:13:40.090 --> 00:13:40.630
+e seguire davvero
+
+00:13:40.630 --> 00:13:41.350
+la conversazione.
+
+00:13:42.090 --> 00:13:42.570
+Non è necessario
+
+00:13:42.570 --> 00:13:43.390
+costruire una pipeline
+
+00:13:43.390 --> 00:13:44.190
+per saperne parlare
+
+00:13:44.190 --> 00:13:44.790
+con padronanza
+
+00:13:44.790 --> 00:13:45.350
+e quella padronanza
+
+00:13:45.350 --> 00:13:46.070
+è ciò che vi apre le porte.
+
+00:13:47.070 --> 00:13:47.750
+Una domanda per voi.
+
+00:13:48.210 --> 00:13:48.910
+Ecco la versione breve
+
+00:13:48.910 --> 00:13:49.530
+da portare con voi.
+
+00:13:50.110 --> 00:13:50.950
+Integrazione significa
+
+00:13:50.950 --> 00:13:51.930
+fare merge spesso
+
+00:13:51.930 --> 00:13:52.710
+delivery significa
+
+00:13:52.710 --> 00:13:54.110
+essere sempre pronti
+
+00:13:54.110 --> 00:13:55.410
+deployment significa
+
+00:13:55.410 --> 00:13:56.510
+rilasciare automaticamente
+
+00:13:56.510 --> 00:13:57.290
+e la pipeline
+
+00:13:57.290 --> 00:13:58.110
+insieme a strategie
+
+00:13:58.110 --> 00:13:59.070
+come Blue Green o Camery
+
+00:13:59.070 --> 00:14:00.330
+mantiene tutto a sicuro.
+
+00:14:00.430 --> 00:14:01.430
+Quindi ecco la mia domanda per voi.
+
+00:14:01.810 --> 00:14:02.530
+Se poteste affidare
+
+00:14:02.530 --> 00:14:03.310
+un'attività ricorrente
+
+00:14:03.310 --> 00:14:03.870
+del vostro lavoro
+
+00:14:03.870 --> 00:14:04.390
+a una pipeline
+
+00:14:04.390 --> 00:14:05.130
+che si tratti di codice
+
+00:14:05.130 --> 00:14:05.910
+o meno a quale scegliereste.
+
+00:14:06.250 --> 00:14:07.090
+Iscriviti al podcast
+
+00:14:07.090 --> 00:14:08.430
+M365FM
+
+00:14:08.430 --> 00:14:09.370
+e continueremo a plasmare
+
+00:14:09.370 --> 00:14:10.290
+insieme il futuro del lavoro.

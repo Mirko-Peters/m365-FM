@@ -1,0 +1,1066 @@
+WEBVTT
+
+00:00:00.370 --> 00:00:06.910
+Pronto para 13 dias de Microsoft 365, Copilot, IA, Azure e as pessoas que estão moldando o futuro do trabalho.
+
+00:00:07.630 --> 00:00:11.810
+Em janeiro, a M365 com está de volta e vamos além.
+
+00:00:12.850 --> 00:00:18.190
+Participe de sessões ao vivo, demonstrações do mundo real e conhecimento prático de MVPs e especialistas do setor em todo o mundo.
+
+00:00:18.950 --> 00:00:23.210
+Sem slides genéricos, sem jargões intermináveis, estamos enfrentando os desafios reais.
+
+00:00:23.770 --> 00:00:28.810
+Copilot Studio, agente de IA, malha, segurança, governança e automação.
+
+00:00:28.810 --> 00:00:32.910
+Não importa se você é um profissional de TI, desenvolvedor ou líder empresarial.
+
+00:00:33.030 --> 00:00:34.230
+Há sessões criadas para você.
+
+00:00:35.650 --> 00:00:39.890
+Com 10 dias inteiros, você pode explorar várias tecnologias e se conectar com uma comunidade global.
+
+00:00:40.910 --> 00:00:44.110
+Assista ao vivo e leve insights práticos de volta para a sua organização.
+
+00:00:45.190 --> 00:00:48.830
+Janeiro de 2027, 10 dias. Uma comunidade Microsoft.
+
+00:00:49.510 --> 00:00:50.510
+As inscrições já estão abertas.
+
+00:00:51.870 --> 00:00:55.510
+Acesse m305com.net e garanta seu lugar hoje mesmo.
+
+00:00:55.510 --> 00:00:58.530
+Isso é m305com.net
+
+00:00:58.530 --> 00:01:03.130
+Participe agora em m305com.net e nos vemos.
+
+00:01:03.650 --> 00:01:04.550
+Ao vivo em janeiro.
+
+00:01:05.350 --> 00:01:07.030
+As senhas não falham porque os usuários são descuidados.
+
+00:01:07.750 --> 00:01:09.530
+Elas falham porque o próprio sistema está quebrado.
+
+00:01:10.470 --> 00:01:14.630
+Preenchimento de credenciais e redefinições constantes provam que estamos apoiados em uma base fraca há décadas.
+
+00:01:15.590 --> 00:01:18.570
+Correção já existe e a maioria das pessoas não percebe que ela está pronta para uso agora.
+
+00:01:18.570 --> 00:01:25.350
+Nesta sessão, mostrarei como as chaves de acesso e a autenticação da web permitem que os dispositivos que você já possui se tornem seu método de login mais seguro.
+
+00:01:25.850 --> 00:01:28.490
+E você terá uma visão geral clara de como as chaves de acesso funcionam,
+
+00:01:28.570 --> 00:01:33.210
+uma lista de verificação prática do ASP.net Core para a implementação e os motivos pelos quais os líderes importar.
+
+00:01:34.070 --> 00:01:36.370
+Antes de começar, decida nos próximos 5 segundos.
+
+00:01:36.870 --> 00:01:39.910
+Você é o engenheiro que configurará isso ou o líder que precisa impulsionar a adoção?
+
+00:01:40.910 --> 00:01:42.970
+Fique por aqui porque ambas as funções encontrarão lições aqui.
+
+00:01:42.970 --> 00:01:47.730
+E para ver por que isso é tão importante, vamos analisar o custo real de confiar em senhas.
+
+00:01:48.890 --> 00:01:50.110
+O custo de senhas quebradas.
+
+00:01:50.810 --> 00:01:54.670
+Então, por que tantas violações ainda começam com nada mais do que uma semana ou senha roubada,
+
+00:01:54.750 --> 00:01:58.250
+mesmo depois que as organizações investem milhões em ferramentas de segurança?
+
+00:01:59.290 --> 00:02:02.930
+E os firewalls ficam mais fortes, o monitoramento fica mais inteligente e os feeds de ameaças se acumulam cada vez mais.
+
+00:02:03.430 --> 00:02:05.590
+No entanto, os invasores geralmente não precisam de exploits avançar.
+
+00:02:05.990 --> 00:02:10.990
+Eles passam pelo ponto de entrada mais fácil, a senha, e uma vez lá dentro, tudo o que acontece de usante fica vulnerável de repente.
+
+00:02:10.990 --> 00:02:16.970
+A maioria das empresas concentra recursos em defesa em camadas, proteção de endpoints, filtragem de e-mail, plataformas de caça-ameaças.
+
+00:02:17.870 --> 00:02:22.490
+Tudo isso é valioso, mas nada disso ajuda quando um funcionário recicla uma senha ou compartilha o acesso às preces.
+
+00:02:22.830 --> 00:02:26.710
+Uma única credencial reutilizada pode se fazer silenciosamente em investimentos que levaram meses para ser inclinada.
+
+00:02:27.230 --> 00:02:30.690
+A memória humana nunca foi feita para transportar dezenas de logins exclusivos e complexos em grande escala.
+
+00:02:31.330 --> 00:02:33.690
+Esperar a disciplina dos usuários nesse ambiente não é realista.
+
+00:02:34.230 --> 00:02:36.870
+É evidência de uma base que não corresponde mais ao tamanho do problema.
+
+00:02:37.830 --> 00:02:38.970
+Está um cenário comum do mundo real.
+
+00:02:38.970 --> 00:02:44.130
+Um administrador sobrecarregado do Microsoft 365 cai em uma página de login de phishing bem elaborada.
+
+00:02:44.890 --> 00:02:48.130
+O invasor não precisou explorar um dia zero ou contornar controles caros.
+
+00:02:48.810 --> 00:02:50.310
+Ele apenas capturou essas credenciais.
+
+00:02:50.770 --> 00:02:55.730
+Em poucas horas, arquivos confidenciais vazam dos canais do Teams, caixas de correio compartilhadas são expostas
+
+00:02:55.730 --> 00:03:00.230
+e a equipe de TI é arrastada para longos esforços de recuperação, tudo isso acionado por uma senha comprometida.
+
+00:03:00.970 --> 00:03:04.670
+O ponto único de falha mostra a rapidez com que a confiança em uma plataforma pode se desgastar.
+
+00:03:05.130 --> 00:03:07.470
+Quando você analisa setores inteiros, a tendência fica ainda mais clara.
+
+00:03:07.470 --> 00:03:11.410
+Muitas campanhas de ransomware ainda começam com nada mais do que credenciais roubados.
+
+00:03:12.030 --> 00:03:14.830
+Os invasores não precisam de conhecimento interno ou recursos de estados-nação.
+
+00:03:15.570 --> 00:03:18.970
+Eles só precisam de uma população de usuários condicionados a digitar a senha sempre que solicitados.
+
+00:03:19.970 --> 00:03:24.190
+Uma vez autenticados, a movimentação lateral e a escalada de privilégios não são particularmente difíceis.
+
+00:03:24.670 --> 00:03:29.730
+Em muitos casos, uma conta violada é suficiente para abrir portas muito além do que aquele único usuário deveria ter controlado.
+
+00:03:29.730 --> 00:03:37.290
+Para compensar, as organizações geralmente recorrem a políticas mais rígidas, requisitos de senha mais longos, caracteres especiais, rotações obrigatórias a cada poucos meses.
+
+00:03:38.290 --> 00:03:39.890
+No papel, parece progresso.
+
+00:03:40.530 --> 00:03:45.330
+Mas na realidade, os usuários seguem padrões, analisam variações previsíveis ou anotam coisas para manter o controle.
+
+00:03:46.030 --> 00:03:48.290
+Esse ciclo não reduz significativamente a superfície de ataque.
+
+00:03:48.650 --> 00:03:50.910
+Ele apenas espalha a fadiga e a irritação por toda a força de trabalho.
+
+00:03:50.910 --> 00:03:54.330
+E essas políticas geram outro custo oculto, redefinições de senha.
+
+00:03:55.050 --> 00:03:56.270
+Todo o helpdesk conhece a rotina.
+
+00:03:56.730 --> 00:04:01.790
+Os funcionários se bloqueiam, os fluxos de redefinição param, as identidades devem ser verificadas por telefone e as contas devem ser reativadas.
+
+00:04:02.370 --> 00:04:07.930
+Cada solicitação consome tempo da equipe e interrompe a produtividade do trabalhador que queria apenas abrir um aplicativo.
+
+00:04:08.470 --> 00:04:14.130
+O custo de uma única redefinição pode ser medido em apenas dezenas de dólares, mas, em escala para centenas de milhares de funcionários,
+
+00:04:14.470 --> 00:04:17.070
+as interrupções se transformam em horas perdidas e despesas sérias.
+
+00:04:17.950 --> 00:04:18.950
+O impacto não para na TI.
+
+00:04:18.950 --> 00:04:23.330
+Para líderes empresariais, dores de cabeça persistentes com credenciais diminuem a produtividade moral.
+
+00:04:23.630 --> 00:04:25.490
+Os projetos ficam lentos enquanto as contas são desbloqueadas.
+
+00:04:26.170 --> 00:04:29.310
+As tentativas de phishing levam a riscos de conformidade e possíveis danos à reputação.
+
+00:04:29.790 --> 00:04:33.190
+As redefinições obrigatórias parecem barreiras criadas para dificultar o trabalho diário,
+
+00:04:33.390 --> 00:04:36.510
+deixando os funcionários frustrados com as medidas de segurança em vez de apoiados por elas.
+
+00:04:37.410 --> 00:04:41.950
+A segurança deve gerar valor, mas, na prática, abordagens baseadas em senhas muitas vezes o consomem.
+
+00:04:42.850 --> 00:04:45.930
+É importante ressaltar que não se trata de usuários negligentes ou descuidados.
+
+00:04:46.930 --> 00:04:47.850
+O problema está no modelo.
+
+00:04:47.850 --> 00:04:51.950
+As senhas foram criadas décadas atrás, em uma era de sistemas locais e pequenas redes.
+
+00:04:53.230 --> 00:04:56.090
+A internet de hoje opera em uma escala que depende de conectividade global,
+
+00:04:56.390 --> 00:04:58.230
+aplicativos distribuídos em milhões de identidades.
+
+00:04:59.010 --> 00:05:01.730
+A ideia original simplesmente não consegue suportar o peso desse ambiente.
+
+00:05:02.330 --> 00:05:04.070
+Passamos anos aprimorando a complexidade,
+
+00:05:04.450 --> 00:05:06.910
+treinando os usuários com mais afinco, criando novos controles.
+
+00:05:07.470 --> 00:05:09.210
+Mas, no fundo, o design continua desatualizado.
+
+00:05:09.210 --> 00:05:13.890
+Mais tarde, mostaremos como a substituição do armazenamento de senhas elimina esse ponto único de falha.
+
+00:05:14.590 --> 00:05:17.630
+O que importa agora é reconhecer porque os comprometimentos continuam se repetindo.
+
+00:05:18.330 --> 00:05:19.790
+As senhas não foram criadas para essa escala.
+
+00:05:20.330 --> 00:05:25.270
+Se a própria fundação for falha, nenhuma quantidade adicional de monitoramento, varredura ou rotação resolverá a fraqueza.
+
+00:05:25.270 --> 00:05:29.190
+A repetição das mesmas correções apenas aprofunda o ciclo de violação e recuperação.
+
+00:05:29.930 --> 00:05:34.770
+A resposta real está no uso de um modelo que remove a senha completamente e fecha a superfície de ataque e continua causando problemas.
+
+00:05:36.190 --> 00:05:41.010
+E, surpreendentemente, essa tecnologia já está disponível, tem suporte e já está em dos dispositivos que você carrega hoje.
+
+00:05:41.970 --> 00:05:45.530
+Imagine fazer login em uma conta corporativa com nada mais do que uma impressão digital
+
+00:05:45.530 --> 00:05:49.390
+ou um olhar para o seu telefone mais forte do que a política de senha mais rígida que você já aplicou
+
+00:05:49.390 --> 00:05:52.470
+e sem as redefinições frustrantes impostas pelos usuários e equipes de TI.
+
+00:05:53.950 --> 00:05:59.150
+Conheça o Pesquise WebAlt, a combinação que remodela o funcionamento da autenticação
+
+00:05:59.150 --> 00:06:01.350
+sem dificultar a vida de usuários ou administradores.
+
+00:06:01.870 --> 00:06:05.870
+Em vez de depender de longas sequências de caracteres que os humanos não conseguem gerenciar de forma realista,
+
+00:06:05.970 --> 00:06:10.210
+a autenticação muda para chaves criptográficas incorporadas aos dispositivos e ferramentas em que as pessoas já confiam.
+
+00:06:11.470 --> 00:06:14.030
+Não se trata de adicionar mais uma etapa a um processo que já é tedioso.
+
+00:06:14.030 --> 00:06:17.450
+É uma mudança estrutural na forma como a identidade é confirmada.
+
+00:06:18.050 --> 00:06:20.350
+As chaves de acesso não ficam sobre a essência, elas as substituíramas.
+
+00:06:21.490 --> 00:06:23.590
+Em vez de esconder um segredo mais forte nos bastidores,
+
+00:06:23.710 --> 00:06:26.410
+as chaves de acesso são alimentadas por criptografia de chave pública.
+
+00:06:27.190 --> 00:06:30.570
+A chave privada permanece no dispositivo do usuário enquanto o servidor mantém apenas a chave pública.
+
+00:06:31.150 --> 00:06:35.770
+Isso significa que nada confidencial viaja pela rede ou precisa ficar em um banco de dados esperando para ser roubado.
+
+00:06:36.470 --> 00:06:40.210
+Da perspectiva do usuário, é como desbloquear um telefone com um Face ID ou um laptop com um Windows Hello.
+
+00:06:40.210 --> 00:06:46.610
+Mas, no back-end, essa experiência simples desabilita categorias inteiras de ataques como phishing e reutilização de credenciais.
+
+00:06:47.550 --> 00:06:51.070
+Muitas pessoas presumem que uma autenticação mais forte deve ser mais complicada.
+
+00:06:51.690 --> 00:06:53.210
+Mais código, mais dispositivos, mais atrito.
+
+00:06:53.650 --> 00:06:55.030
+A chave de acesso inverte essa suposição.
+
+00:06:55.570 --> 00:06:59.530
+Os elementos seguros incorporados aos telefones e laptops modernos já são provedores de chaves de acesso.
+
+00:06:59.530 --> 00:07:04.290
+O sensor de impressão digital e um dispositivo Windows, um módulo de reconhecimento facial em um telefone
+
+00:07:04.290 --> 00:07:07.450
+e até mesmo pequenas chaves de segurança físicas funcionam dentro desse modelo.
+
+00:07:08.170 --> 00:07:12.390
+Muitos sistemas operacionais e alguns gerenciadores de senhas também podem atuar como provedores de chaves de acesso,
+
+00:07:12.490 --> 00:07:16.630
+mas é importante revisar os detalhes de suporte da plataforma se quiser citar detalhes específicos antes de implementar.
+
+00:07:17.390 --> 00:07:19.950
+A questão é que as chaves de acesso não são exóticas ou experimentais.
+
+00:07:20.590 --> 00:07:22.690
+Elas existem em hardware e software convencionais agora mesmo.
+
+00:07:23.230 --> 00:07:24.790
+Uma analogia rápida captura a ideia central.
+
+00:07:25.310 --> 00:07:28.750
+Pense na chave pública com uma caixa de correio trancada na qual qualquer pessoa pode colocar carta.
+
+00:07:28.750 --> 00:07:31.670
+A chave privada é a chave física que você mantém no bolso.
+
+00:07:32.270 --> 00:07:33.210
+Ela nunca sai de sua posse.
+
+00:07:33.690 --> 00:07:37.950
+Quando um sistema deseja verificar sua identidade, é como colocar um envelope lacrado naquela caixa de correio.
+
+00:07:38.450 --> 00:07:42.230
+Somente sua chave privada pode abri-lo, provar que você ouviu e retornar uma resposta válida.
+
+00:07:42.670 --> 00:07:45.070
+O importante é que sua chave privada nunca viaja para lugar nenhum.
+
+00:07:45.430 --> 00:07:47.390
+Ela permanece local, protegida contra a interceptação.
+
+00:07:47.810 --> 00:07:50.790
+O WebAuth não é o padrão que faz isso funcionar de forma consistente em todas as plataformas.
+
+00:07:51.150 --> 00:07:53.030
+Não é um sistema proprietário vinculado a um único fornecedor.
+
+00:07:53.770 --> 00:07:57.050
+O WebAuth é um padrão do setor com suporte dos principais navegadores e plataformas.
+
+00:07:57.050 --> 00:08:01.690
+Isso significa que um funcionário que faz login no Chrome, Safari ou Edge pode usar o mesmo fluxo seguro
+
+00:08:01.690 --> 00:08:03.410
+sem que você precise criar uma lógica separada por ambiente.
+
+00:08:04.210 --> 00:08:07.290
+Ao se alinhar a um padrão reconhecido, você evita a dependência de fornecedores
+
+00:08:07.290 --> 00:08:09.450
+e a carga de manutenção de longo prazo para a sua equipe.
+
+00:08:10.310 --> 00:08:11.170
+A interabilidade é importante.
+
+00:08:11.990 --> 00:08:16.410
+Com chaves de acesso, cardecosistema, Windows Hello, iOS Face ID e UbiCase
+
+00:08:16.410 --> 00:08:19.650
+se tornam um par de chaves do lado do cliente que ainda fala a mesma linguagem padrão.
+
+00:08:20.490 --> 00:08:23.550
+Ao contrário de códigos, SMS ou tokens baseados em aplicativos,
+
+00:08:23.650 --> 00:08:25.550
+não há credenciais reutilizáveis para os invasores pescarem.
+
+00:08:25.550 --> 00:08:28.550
+Mesmo que alguém engane um usuário para clicar em um link falso,
+
+00:08:28.730 --> 00:08:30.310
+a chave de acesso não fornece nada.
+
+00:08:31.430 --> 00:08:34.710
+Login simplesmente não traz sucesso fora da combinação genuína de site e dispositivo.
+
+00:08:35.450 --> 00:08:37.890
+Outra mudança crítica é o que sua infraestrutura não precisa mais proteger.
+
+00:08:38.730 --> 00:08:42.270
+Com um sistema de senha, hashes ou tokens armazenados em um banco de dados são os principais alvos.
+
+00:08:43.130 --> 00:08:44.870
+Os invasores os roubam e revendem constantemente.
+
+00:08:45.550 --> 00:08:48.290
+Com chaves de acesso, um banco de dados comprometido não revela nada de valor.
+
+00:08:48.450 --> 00:08:50.610
+Os servidores armazenam apenas chaves públicas
+
+00:08:50.610 --> 00:08:52.790
+e elas sozinhas não podem ser revertidas em credenciais válidos.
+
+00:08:52.790 --> 00:08:55.990
+O mercado de roubo de credenciais perde sua matéria-prima,
+
+00:08:56.090 --> 00:08:59.470
+interrompendo o ciclo de reutilização e revenda que gera tantas violações atualmente.
+
+00:08:59.850 --> 00:09:01.770
+Portanto, as vantagens ocorrem em duas vertentes ao mesmo tempo.
+
+00:09:02.270 --> 00:09:03.890
+Para os usuários, o processo de login fica mais fácil.
+
+00:09:04.370 --> 00:09:07.750
+Ninguém precisa se lembrar de dezenas de combinações complexas ou alterná-las em um calendário.
+
+00:09:08.510 --> 00:09:11.870
+Para as organizações, uma das maiores e mais caras superfícies de ataque desaparece,
+
+00:09:12.510 --> 00:09:15.650
+reduzindo as redefinições do Helpdesk e eliminando segredos de 100 armazenados,
+
+00:09:15.850 --> 00:09:19.430
+liberando tempo, reduzindo riscos e evitando inúmeras chamadas de incidentes fora do horário comercial.
+
+00:09:19.430 --> 00:09:23.610
+A abordagem de autenticação corresponde à maneira como as pessoas realmente trabalham,
+
+00:09:23.690 --> 00:09:26.070
+em vez de tentar forçar o comportamento humano a uma consistência impossível.
+
+00:09:26.870 --> 00:09:27.590
+Isso não é hipotético.
+
+00:09:28.070 --> 00:09:31.810
+As chaves de acesso e o WebAltim estão ativos agora nos dispositivos que os funcionários carregam
+
+00:09:31.810 --> 00:09:33.350
+e nos navegadores que usam todos os dias.
+
+00:09:33.930 --> 00:09:36.870
+Os padrões já existem, as implementações estão amadurecendo
+
+00:09:36.870 --> 00:09:41.130
+e o ecossistema é estável o suficiente para que as equipes os adotem sem depender de suporte limitado.
+
+00:09:42.090 --> 00:09:45.890
+E aqui está a parte que a maioria dos desenvolvedores não espera levar isso para o aplicativo.
+
+00:09:45.890 --> 00:09:50.150
+ASP to NetCore não significa reinventar sua pilha ou escrever criptografia do zero.
+
+00:09:50.990 --> 00:09:52.950
+Na verdade, geralmente é muito mais simples do que parece.
+
+00:09:53.630 --> 00:09:57.250
+Na próxima sessão, veremos como isso realmente é mapeado para um aplicativo ASP to NetCore
+
+00:09:57.250 --> 00:09:59.110
+e com pouco código geralmente é necessário,
+
+00:09:59.490 --> 00:10:01.550
+além de criar chaves de acesso no ASP to NetCore.
+
+00:10:02.230 --> 00:10:03.310
+Então não reconstruirá a identidade.
+
+00:10:04.030 --> 00:10:07.470
+Você adicionará novos pontos de extremidade e substituirá a verificação de senha por verificação de chave.
+
+00:10:07.470 --> 00:10:11.910
+Criar chave de acesso no ASP NetCore é menos destruir o que já funciona
+
+00:10:11.910 --> 00:10:14.610
+e mais adicionar uma fechadura mais forte à mesma porta.
+
+00:10:15.470 --> 00:10:17.690
+Em um projeto de demonstração simples, um desenvolvedor experiente
+
+00:10:17.690 --> 00:10:20.250
+pode fazer um fluxo básico de chave de acesso funcionar em uma sessão curta.
+
+00:10:20.690 --> 00:10:21.330
+Nota do editor.
+
+00:10:21.570 --> 00:10:24.430
+Evite prometer prazos exatos a menos que você mesmo tenha testado.
+
+00:10:25.130 --> 00:10:27.210
+O que geralmente parece um grande salto em segurança
+
+00:10:27.210 --> 00:10:30.210
+é na verdade apenas uma questão de adicionar as bibliotecas certas
+
+00:10:30.210 --> 00:10:31.870
+e fluxos de conexão às ferramentas que o ASP.
+
+00:10:32.830 --> 00:10:33.830
+NetCore já fornece.
+
+00:10:33.830 --> 00:10:38.210
+Muitos desenvolvedores presumem que o WebAlt requer codificação criptográfica personalizada
+
+00:10:38.210 --> 00:10:39.470
+ou uma reescrita de segurança completa.
+
+00:10:40.130 --> 00:10:42.270
+Na prática, você trata isso mais como atualizar um conjunto de fechadura.
+
+00:10:42.770 --> 00:10:45.110
+Você altera o mecanismo sem reconstruir a casa inteira.
+
+00:10:46.050 --> 00:10:48.070
+O ASP.netCore torna isso acessível
+
+00:10:48.070 --> 00:10:51.490
+porque sua estrutura de identidade já lida com a maior parte do ciclo de vida da autenticação.
+
+00:10:52.170 --> 00:10:54.550
+Você não precisa dominar a criptografia de curva elíptica pra ter sucesso aqui.
+
+00:10:55.370 --> 00:10:58.770
+O que você precisa de uma imagem clara do fluxo e dos pacotes certos em seu projeto?
+
+00:10:59.350 --> 00:11:02.730
+Depois que essas peças estiverem em lugar, a configuração se torna menos intimidadora.
+
+00:11:02.730 --> 00:11:06.990
+Até mesmo um desenvolvedor de nível médio trabalhando dentro de um aplicativo ASP.netCore moderno
+
+00:11:06.990 --> 00:11:08.450
+pode fazer um progresso sólido com essa borda.
+
+00:11:08.830 --> 00:11:12.090
+O primeiro passo é habilitar o WebAlt no meio de uma biblioteca com reconhecimento de senha.
+
+00:11:13.110 --> 00:11:16.510
+Já existem pacotes de código aberto com bom suporte para o ASP.netCore
+
+00:11:16.510 --> 00:11:20.090
+expondo endpoints que lidam com o protocolo de desafio e resposta do WebAlt pra você.
+
+00:11:21.030 --> 00:11:22.390
+Você registra os serviços e os programas.
+
+00:11:22.650 --> 00:11:26.690
+O CS ou a startup fornecem configuração como seu nome de parte confiável e domínio de origem.
+
+00:11:26.790 --> 00:11:30.290
+E o aplicativo pode então falar a linguagem das chaves de acesso sem chamadas criptográficas diretas.
+
+00:11:30.290 --> 00:11:34.310
+Esses detalhes de baixo nível são abstraídos em dependências de serviços gerenciáveis
+
+00:11:34.310 --> 00:11:36.270
+que você modifica por meio da configuração, não de código de coração.
+
+00:11:36.630 --> 00:11:39.290
+Após a fundação estar pronta, pense em como o registro funciona.
+
+00:11:39.850 --> 00:11:42.690
+Um usuário precisa vincular seu dispositivo ou gerente em conta ao seu aplicativo.
+
+00:11:43.730 --> 00:11:45.750
+Se adiciona um botão de registro sem a interface do usuário.
+
+00:11:46.250 --> 00:11:48.790
+Quando tocado, o servidor emite um desafio criptográfico aleatório.
+
+00:11:49.270 --> 00:11:52.550
+O dispositivo do usuário Windows Hello Touch ID ou Face ID recebe a solicitação.
+
+00:11:53.150 --> 00:11:55.830
+Após o usuário conceder consentimento por impressão digital ou olhar,
+
+00:11:55.950 --> 00:11:58.170
+o dispositivo gera um par de chaves exclusivos para seu site.
+
+00:11:58.170 --> 00:12:02.210
+A parte pública é enviada de volta ao seu servidor e armazenada no registro desse usuário.
+
+00:12:02.930 --> 00:12:04.570
+Do ponto de vista do usuário, ele clicou uma vez.
+
+00:12:05.110 --> 00:12:08.730
+Do ponto de vista do seu servidor, se criou uma chave pública durável, pronta para login e seguros.
+
+00:12:09.330 --> 00:12:11.630
+O fluxo de login segue a mesma sequência e desafia a resposta.
+
+00:12:12.350 --> 00:12:15.330
+Em vez de digitar uma senha, o usuário seleciona entrar com senha.
+
+00:12:16.750 --> 00:12:17.710
+O servidor envia um desafio.
+
+00:12:18.170 --> 00:12:20.810
+O dispositivo responde com uma assinatura usando a chave privada,
+
+00:12:20.910 --> 00:12:22.990
+provando que ele controla a credencial sem nunca expô-la.
+
+00:12:22.990 --> 00:12:25.610
+Você verifica a assinatura em relação à chave pública armazenada.
+
+00:12:26.430 --> 00:12:30.210
+A autenticação é concluída em milissegundos, tudo sem digitar, girar ou colar códigos.
+
+00:12:31.110 --> 00:12:33.670
+É rápido para o usuário, mas hermético do ponto de vista da segurança.
+
+00:12:34.590 --> 00:12:37.710
+Se você já estiver usando o Aspetonet Core Identity, essa integração não é prejudicial.
+
+00:12:38.870 --> 00:12:41.950
+Ela depende de identidades baseadas em declarações e autenticação de cookies.
+
+00:12:42.430 --> 00:12:43.850
+A diferença é a fonte da credencial.
+
+00:12:44.370 --> 00:12:47.470
+Em vez de manter hashes e senha em um banco de dados, você armazena chaves públicas para o usuário.
+
+00:12:47.470 --> 00:12:52.070
+Os ataques de quebra de hash desaparecem e os despejos de credenciais não se traduzem em dados utilizáveis para invasores.
+
+00:12:52.810 --> 00:12:56.330
+Melhor ainda, as chaves de acesso podem ficar ao lado de suas credenciais existentes durante a implementação.
+
+00:12:58.290 --> 00:12:59.230
+Dica do desenvolvedor.
+
+00:12:59.310 --> 00:13:03.610
+Pense nisso como estender seu registro de usuário com um novo tipo de credencial em vez de substituir todo o sistema de uma vez.
+
+00:13:03.950 --> 00:13:06.030
+Aqui está uma lista de verificação que você pode seguir permitindo para me demonstrar.
+
+00:13:06.570 --> 00:13:10.090
+Adicione uma biblioteca de autenticação da web ou chave de acesso ao seu projeto Aspetonet Core.
+
+00:13:10.590 --> 00:13:12.090
+Registre o serviço no programa ou na inserção.
+
+00:13:12.770 --> 00:13:15.750
+Crie um ponto de extremidade de registro que emita um desafio e armazene a chave pública.
+
+00:13:15.750 --> 00:13:21.510
+Crie um ponto de extremidade de autenticação que envie um desafio e verifique as assinaturas por meio do front-end com o navegador.
+
+00:13:22.450 --> 00:13:23.650
+Credenciais para registro e login.
+
+00:13:24.490 --> 00:13:26.670
+Confirme se suas configurações de origem núcleo estão corretas.
+
+00:13:27.610 --> 00:13:30.390
+Essa sequência fornece uma estrutura de trabalho sem se afogar em detalhes.
+
+00:13:30.950 --> 00:13:32.530
+Uma observação rápida sobre os requisitos do web.
+
+00:13:33.330 --> 00:13:37.590
+Confirme a documentação da plataforma para obter detalhes, mas os navegadores normalmente exigem contextos seguros.
+
+00:13:37.590 --> 00:13:44.090
+Isso significa HTTPS com origens configuradas corretamente se você deseja que os testes e logins sejam bem-sucedidos.
+
+00:13:44.090 --> 00:13:45.390
+Nota do editor.
+
+00:13:45.530 --> 00:13:49.690
+Adicione links oficiais se planeje direcionar os espectadores para notas detalhadas de compatibilidade.
+
+00:13:50.330 --> 00:13:53.970
+A reação comum das equipes que implementaram isso é surpresa com a fluidez do processo.
+
+00:13:55.050 --> 00:13:56.950
+O trabalho rapidamente se reduz a uma lista de verificação.
+
+00:13:57.390 --> 00:13:58.290
+Importe a biblioteca.
+
+00:13:58.650 --> 00:13:59.550
+Registre o serviço.
+
+00:13:59.950 --> 00:14:02.350
+Configure seus endpoints e conecte a API do navegador.
+
+00:14:03.190 --> 00:14:05.650
+Cada etapa é documentada porque você está criando um padrão reconhecido.
+
+00:14:05.650 --> 00:14:11.310
+Essa consistência é o que permite que os usuários do Chrome, Safari e Edge executem o mesmo fluxo.
+
+00:14:11.830 --> 00:14:14.450
+Uma vez implantado, a recompensa para diferente, para diferentes partes interessantes.
+
+00:14:14.770 --> 00:14:19.590
+Para equipes de desenvolvimento, você substitui classes inteiras de risco por um modelo de credencial mais simples e limpo.
+
+00:14:20.590 --> 00:14:22.850
+Para equipe de TI, a sobrecarga de redefinição de SendMe.
+
+00:14:23.230 --> 00:14:28.530
+Para líderes empresariais, você elimina o roubo de credenciais e oferece aos usuários finais uma experiência de login mais rápida e intuitiva.
+
+00:14:28.830 --> 00:14:33.290
+Todo esforço se integra perfeitamente à estrutura que você já usa, em vez de forçar reescritas dolorosas.
+
+00:14:33.290 --> 00:14:39.910
+Tudo isso nos leva à verdadeira questão, depois que as chaves de acesso são ativadas, como é o login real para as pessoas que as utilizam todos os dias.
+
+00:14:41.150 --> 00:14:42.250
+A mudança na experiência do usuário.
+
+00:14:42.730 --> 00:14:47.550
+Quando as pessoas falam sobre segurança, a mais forte geralmente imagina etapas extras, códigos extras, ou atritos extras, ou atritos extras.
+
+00:14:47.810 --> 00:14:51.410
+As chaves de acesso revertem essa expectativa, fazendo com que o processo de login pareça quase invisível.
+
+00:14:52.290 --> 00:14:59.910
+Em vez de memorizar sequências de caracteres ou lutar com telas de redefinição, o usuário coloca o dedo em um sensor ou olha para uma câmera e é autenticado.
+
+00:14:59.910 --> 00:15:04.850
+Da perspectiva deles, é a mesma coisa que desbloquear um telefone, rápido, intuitivo e quase imperceptível.
+
+00:15:05.790 --> 00:15:09.650
+A segurança é executada em segundo plano, enquanto a experiência parece parte do fluxo de trabalho natural.
+
+00:15:10.410 --> 00:15:13.210
+A primeira interação que um usuário tem é o registro, e mesmo isso é simples.
+
+00:15:14.130 --> 00:15:20.130
+Ele clica em um botão de registro de chave de acesso, confirma por meio de algo como Windows Hello ou Face ID, e um par de chaves é criado para sua conta.
+
+00:15:21.350 --> 00:15:22.850
+Todo esse processo leva segundos.
+
+00:15:22.850 --> 00:15:27.310
+A partir daí, não há necessidade de repetir senhas ou gerenciar regras sobre rotações e complexidade.
+
+00:15:28.230 --> 00:15:30.470
+Uma confirmação rápida na configuração e a conta está pronta.
+
+00:15:31.170 --> 00:15:33.530
+Após o registro, os logins diários se tornam quase sem esforço.
+
+00:15:34.450 --> 00:15:39.770
+Um desafio de servidor é verificado em relação à chave privada do dispositivo, e o usuário não vê nenhuma dessas trocas técnicas.
+
+00:15:40.910 --> 00:15:43.550
+Para eles, fazer login se torna uma etapa com uma impressão digital ou uma olhada rápida.
+
+00:15:44.390 --> 00:15:49.150
+Compare isso a digitar um e-mail, adivinhar a senha correta, resolver um captcha e buscar um segundo código em vários dispositivos.
+
+00:15:49.150 --> 00:15:53.230
+Você prefere gastar 10 minutos redefinindo contas ou 10 segundos fazendo login?
+
+00:15:53.950 --> 00:15:57.950
+É esse contraste, menos etapas com proteção mais forte, que torna a diferença tão atraente.
+
+00:15:58.930 --> 00:16:00.770
+A continuidade de dispositivos é outra versão fundamental.
+
+00:16:01.670 --> 00:16:03.270
+As chaves de acesso não são vinculadas a uma marca.
+
+00:16:03.690 --> 00:16:07.150
+Alguns gerenciadores de senhas agora oferecem suporte à sincronização de chaves de acesso em seus dispositivos.
+
+00:16:07.630 --> 00:16:10.770
+Esse suporte varia, e deve ser verificado em cada ambiente antes da implementação.
+
+00:16:11.310 --> 00:16:16.770
+Isso significa que os funcionários que alternam entre um laptop de trabalho, um tablet doméstico e um telefone pessoal não precisam se registrar novamente em todos os lugares.
+
+00:16:16.770 --> 00:16:22.450
+Para usuários híbridos que usam várias plataformas, essa flexibilidade reduz ainda mais o atrito e a confusão repetitivos.
+
+00:16:23.270 --> 00:16:24.850
+Fallback e a recuperação também merecem atenção.
+
+00:16:25.570 --> 00:16:27.190
+A segurança não se resume ao login diário.
+
+00:16:27.870 --> 00:16:31.130
+Trata-se do que acontece quando alguém perde um telefone ou esquece que registrou um dispositivo.
+
+00:16:31.930 --> 00:16:36.170
+A prática recomendada é aconselhar cada usuário a registrar pelo menos uma chave de acesso secundária,
+
+00:16:36.170 --> 00:16:38.610
+como outro dispositivo ou uma chave de segurança de hardware,
+
+00:16:38.710 --> 00:16:43.990
+e certificar-se de que a TI publique um fluxo de recuperação que pode significar a recuperação de conta iniciada pelo administrador
+
+00:16:43.990 --> 00:16:46.370
+ou um processo de redefinição gerenciado pela TI.
+
+00:16:46.770 --> 00:16:51.810
+O segredo é ter a recuperação claramente planejada e testada antes que as chaves de acesso sejam implementadas em escala
+
+00:16:51.810 --> 00:16:53.610
+para que os usuários não fiquem presos quando algo der errado.
+
+00:16:54.470 --> 00:16:57.370
+Chaves de segurança de hardware também continuam sendo valiosas para funções de alto risco.
+
+00:16:57.930 --> 00:17:02.870
+Uma UBK ou dispositivo semelhante serve como um backup resiliente que funciona mesmo se o telefone do usuário for perdido ou danificado.
+
+00:17:03.150 --> 00:17:07.290
+Para as equipes de TI, isso significa recuperação direta sem enfraquecer a segurança geral.
+
+00:17:08.270 --> 00:17:12.230
+Para os usuários, é uma pequena credencial de backup que fica presa em um chaveiro e requer pouca explicação.
+
+00:17:12.230 --> 00:17:17.650
+Opções como essa garantem que as chaves de acesso não cobram apenas o caminho mais fácil, mas também os casos extremos menos comuns.
+
+00:17:18.510 --> 00:17:20.690
+E desaparece da experiência diária a carga cognitiva.
+
+00:17:21.710 --> 00:17:27.670
+Os funcionários não precisam mais lidar com dezenas de senhas, fazer pequenas variações entre sistemas ou lembrar quando cada um expira.
+
+00:17:28.350 --> 00:17:32.330
+Eles não desperdiçam capacidade mental resolvendo problemas de login ou se preocupando com contas bloqueadas.
+
+00:17:33.170 --> 00:17:36.970
+Logins mais simples e baseados em dispositivos eliminam os erros humanos que os invasores atacam,
+
+00:17:36.970 --> 00:17:40.050
+além de dar às pessoas menos motivos para se ressentirem dos requisitos de segurança da empresa.
+
+00:17:40.590 --> 00:17:45.370
+O processo deixa de ser uma tarefa árdua e se torna simplesmente outra parte de como o próprio dispositivo já funciona.
+
+00:17:45.790 --> 00:17:46.810
+Impacto mais amplo é cultural.
+
+00:17:47.350 --> 00:17:51.730
+Quando os fluxos de login são tão simples, os funcionários param de pensar na segurança como um bloqueio que os torna mais lentos.
+
+00:17:52.330 --> 00:17:54.710
+Elas se misturam ao cenário, fazendo seu trabalho sem se intrometer.
+
+00:17:55.510 --> 00:17:57.970
+Uma proteção mais forte parece mais rápida em vez de mais lenta.
+
+00:17:58.270 --> 00:18:00.510
+Uma troca incomum na maioria dos lançamentos de tecnologia.
+
+00:18:00.510 --> 00:18:05.910
+Essa mudança oculta, em que usabilidade e segurança se reforçam em vez de puxar em direções opostas,
+
+00:18:05.970 --> 00:18:09.470
+é o que faz com que as chaves de acesso pareçam diferentes de outras supostas atualizações.
+
+00:18:10.410 --> 00:18:12.670
+E essa mudança não se resume à suavidade na superfície.
+
+00:18:13.610 --> 00:18:19.730
+As reinicializações reduzidas, a continuidade entre dispositivos e estratégias de fallback resultam em menos interrupções e menos tempo desperdiçado.
+
+00:18:20.230 --> 00:18:25.490
+Para os indivíduos, é uma questão de conveniência, mas para as organizações está diretamente ligada à redução de custos e ganhos de produtividade,
+
+00:18:25.690 --> 00:18:27.170
+o que leva a um panorama mais amplo.
+
+00:18:27.170 --> 00:18:31.270
+O que esses benefícios diários significam quando somados a milhares de usuários dentro de uma empresa?
+
+00:18:31.950 --> 00:18:33.530
+Benefícios do mundo real para profissionais de negócio.
+
+00:18:34.190 --> 00:18:39.970
+Para líderes empresariais, o verdadeiro teste de qualquer atualização de segurança é se ela mostra um retorno mensurável na operação diária da empresa.
+
+00:18:40.770 --> 00:18:42.470
+Não basta dizer que a autenticação é mais forte.
+
+00:18:43.710 --> 00:18:49.350
+Os executivos querem ver onde os custos são reduzidos, onde a eficiência melhora e quanta distração é removida de suas equipes.
+
+00:18:50.050 --> 00:18:52.490
+É aí que a mudança de senhas para chaves de acesso se torna interessante.
+
+00:18:53.030 --> 00:18:57.070
+Ela remodela o perfil de segurança e o fluxo de trabalho de maneiras que afetam toda a organização.
+
+00:18:58.070 --> 00:19:00.550
+Um dos ganhos operacionais mais claros está no Helpdesk.
+
+00:19:01.310 --> 00:19:06.170
+Na maioria das empresas de média ou grande porte, as redefinições de 100 ocupam uma parte substancial do volume diário de tickets.
+
+00:19:06.610 --> 00:19:12.150
+O tempo da equipe é consumido verificando identidades, orientando os funcionários nos fluxos de redefinição e registrando cada ação para conformidade.
+
+00:19:12.750 --> 00:19:16.570
+Essas são tarefas repetidas de baixo valor que impedem os administradores de se concentrarem em projetos mais amplos.
+
+00:19:16.570 --> 00:19:22.690
+Com as chaves de acesso, não há nada para gerar ou esperar, o que significa que esses tickets de redefinição simplesmente desaparecem da fila.
+
+00:19:23.090 --> 00:19:28.870
+Os próprios dispositivos lidam com a etapa de validação por meio de biometria ou hardware seguro e a equipe de TI recupera horas valiosas a cada semana.
+
+00:19:29.550 --> 00:19:30.790
+O impacto não é exclusivo da TI.
+
+00:19:30.790 --> 00:19:35.590
+Cada redefinição também é tempo perdido para o funcionário que não consegue fazer login até que o ticket seja liberado.
+
+00:19:36.270 --> 00:19:38.490
+Mesmo em espera curta, traz e-mails, reuniões e trabalho de projeto.
+
+00:19:39.250 --> 00:19:43.670
+Quando multiplicado por um departamento inteiro, a produtividade paralisada se transforma em um custo significativo.
+
+00:19:44.510 --> 00:19:47.190
+Muitos estudos colocam o valor em dólares em cada solicitação de redefinição.
+
+00:19:47.570 --> 00:19:50.150
+É mais seguro dizer que o custo por redefinição é significativo e mensurável.
+
+00:19:50.930 --> 00:19:51.370
+Nota do editor.
+
+00:19:51.370 --> 00:19:56.250
+Se você tiver acesso a pesquisas confiáveis, adicione métricas verificadas no lugar dessa linguagem geral.
+
+00:19:56.850 --> 00:20:01.630
+Ponto importante é que a remoção de senhas remove esse fardo recorrente tanto para os departamentos de TI quanto para os usuários finais.
+
+00:20:02.470 --> 00:20:05.410
+A resistência ao phishing é outro benefício que afeta diretamente os termos operacionais.
+
+00:20:06.130 --> 00:20:10.490
+As credenciais tradicionais permanecem vulneráveis a phishing e páginas de login falsas cuidadosamente elaboradas.
+
+00:20:10.810 --> 00:20:13.670
+Mesmo funcionários bem treinados podem ser pegos sob pressão ou distração.
+
+00:20:14.230 --> 00:20:18.790
+As chaves de acesso fecham essa brecha porque a parte privada da credencial nunca sai do dispositivo do usuário.
+
+00:20:19.350 --> 00:20:20.810
+Uma página de login falsificada não tem nada a roubar.
+
+00:20:22.050 --> 00:20:27.910
+Isso significa menos investigações baseadas em credenciais, menos horas gastas vasculhando registros e menos interrupções causadas por comprometimento de conta.
+
+00:20:28.810 --> 00:20:33.050
+Isso não apenas melhora as métricas de segurança, como também evita incidentes reais que consomem tempo e orçamento da equipe.
+
+00:20:33.670 --> 00:20:37.390
+A adoção tende a ser um tópico importante nas salas de reunião quando novos modelos de segurança são discutidos.
+
+00:20:37.850 --> 00:20:41.030
+Os líderes querem garantias de que a implementação não interromperá os fluxos de trabalho.
+
+00:20:41.770 --> 00:20:42.850
+A realidade é que é tranquilizadora.
+
+00:20:43.330 --> 00:20:50.730
+Os sensores biométricos e os módulos seguros necessários para a chave de acesso já existem na maioria dos laptops, dispositivos móveis e tokens de hardware atuais que os funcionários usam todos os dias.
+
+00:20:50.730 --> 00:20:56.230
+O Windows Hello, o Face ID e muitos sensores de impressão digital do Android são imediatamente adequados como provedores de chave de acesso.
+
+00:20:56.870 --> 00:21:03.710
+Observação do editor, embora muitas organizações não precisem de novos equipamentos, sempre verifique seu próprio inventário de dispositivos antes de alegar que não há custos de hardware.
+
+00:21:03.710 --> 00:21:06.990
+Trate isso como uma etapa de diligência devida para evitar surpresas.
+
+00:21:07.610 --> 00:21:14.850
+Para funcionários híbridos e administradores que vivem em ambientes como Microsoft 365, Teams e Power Platform, as chaves de acesso também reduzem a proliferação de credenciais.
+
+00:21:15.350 --> 00:21:20.890
+Em vez de fazer malabarismos com senhas diferentes para cada locatário ou conector, os logins são consolidados em um movimento rápido.
+
+00:21:21.590 --> 00:21:23.350
+Toque um sensor para uma câmera ou toque uma tecla.
+
+00:21:24.090 --> 00:21:26.950
+Isso economiza tempo, reduz erros e dá suporte ao ímpus do projeto.
+
+00:21:26.950 --> 00:21:36.490
+Os funcionários passam menos tempo do dia autenticando serviços e mais tempo usando-os de forma eficaz, em nível de equipe, o que produz ganhos reais de produtividade e menos frustração em funções com os intensivos de tecnologia.
+
+00:21:37.190 --> 00:21:42.210
+Se você é um tomador de decisões que quer saber como testar isso dentro do seu ambiente, o caminho mais direto é um piloto direcionado.
+
+00:21:42.790 --> 00:21:46.230
+Escolha um grupo de 50 a 200 usuários ou um conjunto de administradores de alto valor.
+
+00:21:47.010 --> 00:21:52.210
+Registre dados de referência sobre o volume de tickets do Helpdesk, redefinições de 100 e investigações de incidentes relacionadas a credenciais.
+
+00:21:52.210 --> 00:21:56.350
+Em seguida, distribua a chave de acesso para esse grupo piloto e faça a medição novamente após 30 90 dias.
+
+00:21:56.710 --> 00:22:01.210
+Essa abordagem gera dados tangíveis de antes e depois vinculados aos custos e processos da sua própria organização.
+
+00:22:01.970 --> 00:22:06.970
+Em vez de argumentos abstratos, você terá números específicos sobre tickets seguros, investigações reduzidas e logins mais tranquilos.
+
+00:22:08.130 --> 00:22:11.990
+Do ponto de vista da liderança, isso reformula os gastos com segurança como melhoria operacional.
+
+00:22:12.650 --> 00:22:15.250
+Muitos controles atrasam os funcionários e são vistos como sobrecarga.
+
+00:22:15.890 --> 00:22:16.530
+Achar isso diferente?
+
+00:22:16.930 --> 00:22:20.530
+Elas removem um ponto problemático, reduzem o risco e melhoram a experiência do usuário tudo ao mesmo tempo.
+
+00:22:20.530 --> 00:22:24.710
+O resultado não são apenas contas mais seguras, mas também menos interrupções durante o dia de trabalho,
+
+00:22:24.830 --> 00:22:28.170
+menos interrupções nas filas de TI e economias mensuráveis no tempo da equipe.
+
+00:22:29.030 --> 00:22:32.790
+Essa combinação é rara em soluções de segurança e explica por que essa mudança está chamando atenção.
+
+00:22:34.050 --> 00:22:38.730
+Juntos, esses benefícios apresentam um ROI que os líderes podem realmente rastrear até o impacto do item de linha.
+
+00:22:39.730 --> 00:22:43.430
+Menos tickets de redefinição, menos investigações relacionadas a credenciais,
+
+00:22:43.530 --> 00:22:47.170
+fluxo de trabalho, multiplataforma mais suaves e melhor saída de ambos os usuários.

@@ -1,0 +1,1468 @@
+WEBVTT
+
+00:00:00.430 --> 00:00:06.670
+Willkommen zum M35560FM-Podcast, in dem wir die Menschen Ideen und Technologien vorstellen, die die Zukunft der Arbeit gestalten.
+
+00:00:07.230 --> 00:00:09.750
+Zu Beginn, warum eine virtuelle Maschine nicht ausreicht.
+
+00:00:10.210 --> 00:00:15.170
+Stellen Sie sich vor, Ihre Website erhält plötzlich zehnmal mehr Besucher, aber nur eine virtuelle Maschine kann alle Anfragen bearbeiten.
+
+00:00:15.570 --> 00:00:19.290
+Seiten werden langsamer Nutzer warten und einige verlassen die Seite möglicherweise, bevor Ihre App überhaupt reagiert.
+
+00:00:19.530 --> 00:00:21.850
+Denken Sie an ein Bürogebäude mit nur einem Empfangstresen.
+
+00:00:22.150 --> 00:00:25.550
+Wenn sich eine Menschenmenge einstellt, bitten Sie nicht, eine Empfangskraft zehnmal schneller zu arbeiten.
+
+00:00:25.870 --> 00:00:28.210
+Sie stellen mehrere identische Schalter auf und teilen sich die Wartestange.
+
+00:00:28.210 --> 00:00:35.590
+Am Ende dieser Folge werden Sie verstehen, wie Azure VM-Skalierungsgruppen genau das mit virtuellen Maschinen, Datenverkehrsrouting und automatischem Wachstum tun.
+
+00:00:37.270 --> 00:00:39.570
+Das Problem, eine einzelne VM hat ein festes Limit.
+
+00:00:40.010 --> 00:00:43.530
+Willkommen zu einer weiteren Folge von Microsoft Knowledge Nuggets hier auf M365FM.
+
+00:00:43.870 --> 00:00:44.630
+Ich bin Mirko Peters.
+
+00:00:45.190 --> 00:00:48.630
+Bevor wir über Skalierungsgruppen sprechen, stellen wir uns eine normale virtuelle Azure-Maschine vor.
+
+00:00:49.070 --> 00:00:51.510
+Eine VM ist einfach ein Computer, den Sie in der Microsoft Cloud mieten.
+
+00:00:52.050 --> 00:00:56.070
+Sie wählen die Größe aus, installieren ein Betriebssystem, stellen Ihre App darauf und lassen die Leute eine Verbindung herstellen.
+
+00:00:56.070 --> 00:00:57.970
+Für ein kleines internes Tool funktioniert das gut.
+
+00:00:58.250 --> 00:00:58.970
+Aber hier ist der Haken.
+
+00:00:59.530 --> 00:01:01.110
+Diese einzelne VM hat eine feste Grenze.
+
+00:01:01.450 --> 00:01:05.290
+Sie verfügt nur über eine begrenzte Prozessorleistung, einen begrenzten Arbeitsspeicher, einen begrenzten Net-Aktierschwindigkeit hinterher.
+
+00:01:05.490 --> 00:01:12.330
+Ihre App läuft möglicherweise morgens um neun mit 20 Personen einwandfrei, gerät dann aber mittags ins Stocken, wenn Tausende nach einer E-Mail-Kampagne oder einer Produkteinführung eintreffen.
+
+00:01:12.970 --> 00:01:14.710
+Die VM wächst nicht mit, wenn der Datenverkehr zunimmt.
+
+00:01:15.050 --> 00:01:19.230
+Wenn die Nachfrage die Kapazität eines einzelnen Computers übersteigt, müssen Anforderungen in der Warteschlange wahren.
+
+00:01:19.230 --> 00:01:25.090
+Webseiten werden langsam geladen, APIs geben Fehler zurück und bei Checkout-Seiten kommt es genau dann zu einer Zeitüberschreitung, wenn Kunden bezahlen möchten.
+
+00:01:25.430 --> 00:01:27.090
+Die Anwendung ist nicht defekt, aber sie kann nicht mithalten.
+
+00:01:27.470 --> 00:01:31.510
+Sie können von Anfang an eine größere VM auswählen, die einem Computer mehr CPU- und Arbeitsspeicher zur Verfügung stellt.
+
+00:01:31.590 --> 00:01:33.210
+Das ist vertikale Skalierung oder zentrale Skalierung.
+
+00:01:33.390 --> 00:01:38.470
+Es ist, als würden Sie einen kleinen Empfangstresen durch einen viel größeren ersetzen und dem Empfangspersonal einen schnelleren Computer zur Verfügung stellen.
+
+00:01:38.690 --> 00:01:39.930
+Es ist hilfreich, hat aber auch Grenzen.
+
+00:01:40.430 --> 00:01:42.590
+Eine VM kann nur so groß sein, wie Azure sie bereitstellt.
+
+00:01:42.850 --> 00:01:45.510
+Und eine Änderung der Größe erfordert einen Neustart, der Ihre App unterbricht.
+
+00:01:45.510 --> 00:01:47.930
+Und was noch wichtiger ist, Sie sind immer noch von einem Computer abhängig.
+
+00:01:48.010 --> 00:01:50.170
+Wenn dieser Computer ausfällt, kann Ihre App nicht mehr ausgeführt werden.
+
+00:01:50.450 --> 00:01:51.370
+Dann ist da noch das Kostenproblem.
+
+00:01:51.850 --> 00:01:56.550
+Wenn Sie genügend Strom für Ihre geschäftigste Stunde kaufen, wird diese größere VM auch in ruhigen Stunden weiter ausgeführt.
+
+00:01:56.890 --> 00:02:00.810
+Um zwei Uhr morgen steht sie dann kaum noch im Leerlauf, aber Sie zahlen trotzdem für die Reservekapazität.
+
+00:02:01.270 --> 00:02:04.930
+Anstatt also einen Computer zu vergrößern, fügen Sie weitere Computer hinzu, auf denen dieselbe App läuft.
+
+00:02:05.190 --> 00:02:07.210
+Das ist horizontale Skalierung oder horizontale Skalierung.
+
+00:02:07.370 --> 00:02:10.370
+Aus einer VM werden zwei, dann vier und bei steigender Nachfrage noch mehr.
+
+00:02:10.570 --> 00:02:14.450
+Jede VM übernimmt einen Teil der Arbeit, während die bereits ausgeführten Kopien ihre Aufgaben fortsetzen.
+
+00:02:14.450 --> 00:02:16.630
+Das beste Setup ist eine zustandslose Anwendung.
+
+00:02:17.070 --> 00:02:18.270
+Lassen Sie sich von diesem Begriff nicht abschrecken.
+
+00:02:18.630 --> 00:02:23.830
+Er bedeutet lediglich, dass jede Kopie Ihrer App die Anfrage eines Besuchers bearbeiten kann, ohne dass sie sich lokal etwas merken muss.
+
+00:02:24.650 --> 00:02:28.810
+Die nächste Web-Anfrage eines Besuchers kann jede VM erreichen, ohne dass die Erfahrung darunter leidet.
+
+00:02:29.250 --> 00:02:34.250
+Ihre Web-Server können beispielsweise Dateien in einem gemeinsam genutzten Speicher und Kundendaten in einer Datenbank außerhalb der VM speichern.
+
+00:02:34.590 --> 00:02:36.330
+Dann kann jeder Server dieselbe Anfrage beantworten.
+
+00:02:36.670 --> 00:02:38.430
+Wenn eine Kopie ausfällt, arbeiten die anderen weiter.
+
+00:02:38.830 --> 00:02:41.710
+Die manuelle Verwaltung mehrerer separater VMs wird schnell ermüdend.
+
+00:02:41.710 --> 00:02:49.490
+Sie benötigen eine Möglichkeit, dieselbe Maschine wiederholt zu erstellen, das Setup konsistent zu halten und die Anzahl der Maschinen zu ändern, ohne jede VM als separates Projekt zu behandeln.
+
+00:02:50.630 --> 00:02:52.550
+Was ist eine skalierbare VM-Gruppe eigentlich?
+
+00:02:52.550 --> 00:02:58.070
+Das heutige Wissenshäppchen dreht sich um skalierbare VM-Gruppen, oft abgekürzt als VMSS.
+
+00:02:58.570 --> 00:02:59.330
+Was genau bedeutet das?
+
+00:02:59.670 --> 00:03:02.890
+Sie stellt Azure einen gemeinsam genutzten Satz von Anweisungen für eine Gruppe virtueller Maschinen bereit.
+
+00:03:03.430 --> 00:03:09.970
+Anstatt jede Maschine einzeln zu erstellen, wählen sie das Start-Setup nur einmal aus und Azure erstellt die VM-Instanzen nach Bedarf aus diesem Setup.
+
+00:03:10.590 --> 00:03:12.690
+Man kann sich das ganz einfach vorstellen, ähnlich wie bei einer Bäckerei.
+
+00:03:13.530 --> 00:03:17.530
+Eine Bäckerei hat ein Rezept für ihr Brot, eine Liste mit Zutaten und mehrere Arbeitsstationen.
+
+00:03:17.530 --> 00:03:22.650
+Jede Arbeitsstation folgt demselben Rezept, sodass die Kunden dasselbe Brot erhalten, egal welcher Bäcker es zubereitet.
+
+00:03:22.890 --> 00:03:24.490
+Eine skalierbare Gruppe funktioniert auf die gleiche Weise.
+
+00:03:24.750 --> 00:03:27.770
+Das Rezept ist ihr VM-Setup und jede Arbeitsstation ist eine Instanz-Dop.
+
+00:03:28.110 --> 00:03:29.510
+Eine virtuelle Maschine innerhalb dieser Gruppe.
+
+00:03:29.790 --> 00:03:31.710
+Dieses gemeinsam genutzte Setup deckt eine ganze Reihe von Dingen.
+
+00:03:31.970 --> 00:03:36.710
+Sie wählen das Betriebssystem-Image und die Größe jeder VM aus, einschließlich der Menge an CPU und Arbeitsspeicher, die sie erhält.
+
+00:03:36.910 --> 00:03:39.530
+Sie definieren Netzwerk, Datenträger und die Software, die ihre App benötigt.
+
+00:03:39.870 --> 00:03:45.870
+Azure verwendet diese Einstellung dann immer dann, wenn eine weitere Instanz hinzugefügt wird, unabhängig davon, ob sie dies manuell auslösen oder eine Regel für die automatische Skalierung greifen.
+
+00:03:45.870 --> 00:03:47.050
+Dadurch bleibt die Gruppe konsistent.
+
+00:03:47.450 --> 00:03:51.030
+Ohne eine Skalierungsgruppe könnten Sie drei separate VMs erstellen und hoffen, dass Sie alle übereinstimmen.
+
+00:03:51.330 --> 00:03:53.010
+Eine könnte eine andere Datenträgereinstellung haben.
+
+00:03:53.090 --> 00:03:54.450
+Auf einer anderen fehlt möglicherweise ein App-Update.
+
+00:03:54.730 --> 00:03:59.010
+Jemand könnte eine Netzwerkregel auf nur einem Computer ändern, ohne dies zu bemerken, bis die Benutzer auf Probleme stoßen.
+
+00:03:59.910 --> 00:04:03.170
+Mit einer Skalierungsgruppe verwalten Sie die gesamte Gruppe über ein gemeinsames Regelwerk.
+
+00:04:03.770 --> 00:04:05.670
+Das bedeutet jedoch nicht, dass alles für immer eingefroren ist.
+
+00:04:05.670 --> 00:04:11.710
+Sie können das Skalierungsgruppenmodell aktualisieren, das Image oder die Konfiguration ändern und steuern, wie diese Änderungen die VM-Instanzen erreichen.
+
+00:04:12.230 --> 00:04:13.430
+Aber der Ausgangspunkt bleibt klar.
+
+00:04:13.430 --> 00:04:17.790
+Jeder neue Computer sollte bei seiner Ankunft bereit sein, dieselben Aufgaben wie die anderen zu erledigen.
+
+00:04:17.990 --> 00:04:19.150
+Sie können Windows oder Linux verwenden.
+
+00:04:19.570 --> 00:04:25.330
+Azure stellt Marketplace-Images bereit, bei denen es sich um vorgefertigte Start-Images wie Windows-Server oder gängige Linux-Versionen handelt.
+
+00:04:25.650 --> 00:04:30.650
+Falls Ihr Unternehmen ein eigenes genehmigtes Setup benötigt, können Sie auch ein benutzerdefiniertes Imageverwenden, das im Azure-Comput-Gallery-Katalog gespeichert ist.
+
+00:04:30.650 --> 00:04:36.250
+Damit können Sie ein Image mit Ihrer App, Ihren Einstellungen und genehmigten Tools vorbereiten und es dann als Quelle für die gesamte Skalierungsgruppe verwenden.
+
+00:04:36.630 --> 00:04:38.890
+Dies ist wichtig, wenn schnell eine neue VM bereitgestellt werden muss.
+
+00:04:38.890 --> 00:04:44.230
+Sie möchten nicht, dass während einer Stoßzeit ein leerer Computer eintrifft, während jemand manuell Software installiert und die Kunden warten.
+
+00:04:44.730 --> 00:04:49.930
+Die neue Instanz benötigt ab dem Zeitpunkt, an dem Azure sie erstellt, das richtige Betriebssystem, die richtige App und die richtigen Verbindungseinstellungen.
+
+00:04:50.250 --> 00:04:52.950
+Eine Skalierungsgruppe selbst verursacht keine separaten Servicegebühren.
+
+00:04:53.370 --> 00:04:58.030
+Sie zahlen weiterhin für die darunter ausgeführten Komponenten, einschließlich der Compute-Zeit, des Speichers und der Netzwerknutzung der VM.
+
+00:04:58.430 --> 00:05:03.050
+Wenn die Gruppe von 2 auf 10 VMs anwächst, zahlen Sie für mehr VM-Kapazität, da mehr Computer ausgeführt werden.
+
+00:05:03.890 --> 00:05:06.990
+Wenn sie wieder verkleinert wird, sinken diese laufenden Kosten mit den entfernten Instanzen.
+
+00:05:06.990 --> 00:05:08.870
+Die Größenbeschränkung hängt vom Image-Typ ab.
+
+00:05:09.470 --> 00:05:15.090
+Skalierungsgruppen können bis zu 1000 VM-Instanzen mit einem Standard-Image aus dem Marketplace oder einem benutzerdefinierten Image aus dem Azure Compute Gallery unterstützen.
+
+00:05:15.610 --> 00:05:18.970
+Wenn Sie die Gruppe aus einem verwalteten Image erstellt haben, liegt die Grenze bei 600 Instanzen.
+
+00:05:19.410 --> 00:05:24.570
+Die meisten Einsteiger-Setups erreichen keine dieser Zahlen, aber die Skalierungsgruppe kann weit mehr als nur ein paar Web-Server verarbeiten.
+
+00:05:25.210 --> 00:05:28.730
+Eine VM-Skalierungsgruppe liefert Azure also das Rezept und ermöglicht es, die passenden Worker zu erstellen.
+
+00:05:29.070 --> 00:05:34.230
+Identische Worker helfen jedoch nicht, wenn eingehende Anforderungen beim falschen Server landen oder immer wieder bei einem Server landen, der nicht mehr funktioniert.
+
+00:05:34.790 --> 00:05:36.310
+Wir erreichen Anforderungen fehlerfreie Instanzen.
+
+00:05:36.310 --> 00:05:40.870
+Eine Skalierungsgruppe erstellt also die Worker, aber Besucher müssen weiterhin an sie weitergeleitet werden.
+
+00:05:41.270 --> 00:05:43.350
+Stellen Sie sich eine Empfangsdame in einem geschäftigen Büro vor.
+
+00:05:43.590 --> 00:05:49.570
+Besucher kommen an einem Empfangstresen an und die Empfangsdame schickt jeden Besucher zu einem freien Mitarbeiter, anstatt alle in dasselbe Zimmer zu schicken.
+
+00:05:50.510 --> 00:05:52.890
+In Azure ist dieser Empfangstresen in der Regel ein Lastenausgleich.
+
+00:05:53.410 --> 00:05:58.410
+Ein Lastenausgleich empfängt eingehend Datenverkehr und sendet jede neue Verbindung an eine der VM-Instanzen in der Skalierungsgruppe.
+
+00:05:58.410 --> 00:06:08.070
+Bei einfachem Netzwerkdatenverkehr übernimmt der Azure Load Balancer diese Aufgabe auf Netzwerkebene und verarbeitet Datenverkehr wie TCP oder UDP, ohne die Website-Anforderungen selbst eingehend zu untersuchen.
+
+00:06:08.770 --> 00:06:10.870
+Für viele Apps ist das genau das, was Sie benötigen.
+
+00:06:11.510 --> 00:06:14.790
+Eine Anforderung geht ein, Azure wählt eine fehlerfreie VM aus und die Anforderung wird fortgesetzt.
+
+00:06:15.270 --> 00:06:16.570
+App-Apps benötigen manchmal mehr Kontrolle.
+
+00:06:16.570 --> 00:06:22.210
+Möglicherweise möchten Sie, dass der Datenverkehr für eine Website-Adresse eine App erreicht, während eine andere App erreicht für eine andere App erreicht.
+
+00:06:22.310 --> 00:06:26.630
+Oder Azure soll die sichere HTTPS-Verbindung verarbeiten, bevor der Datenverkehr ihre VMs erreicht.
+
+00:06:27.150 --> 00:06:32.810
+Azure Application Gateway eignet sich für diese Art von Aufgabe, da es Web-Datenverkehr einschließlich HTTP und HTTPS versteht.
+
+00:06:33.350 --> 00:06:39.970
+Azure Load Balancer fungiert also eher als Datenverkehrsleiter für Netzwerkverbindungen, während der Application Gateway die Web-Anforderungen lesen und Website-Regeln anwenden kann.
+
+00:06:40.390 --> 00:06:43.170
+Keines der Tools sollte Besucher an eine VM senden, die nicht antworten kann.
+
+00:06:43.170 --> 00:06:44.690
+Hier kommen wir zu Integritätstests.
+
+00:06:44.690 --> 00:06:48.370
+Ein Integritätstest überprüft regelmäßig, ob eine Instanz wie erwartet reagiert.
+
+00:06:48.690 --> 00:06:51.830
+Er kann einen Port testen oder eine einfache Integritätsseite in ihrer Anwendung aufnehmen.
+
+00:06:52.130 --> 00:06:56.210
+Wenn eine Instanz diese Prüfung nicht besteht, sendet der Lastenausgleich keinen neuen Datenverkehr mehr an Sie.
+
+00:06:56.670 --> 00:06:58.270
+Denken Sie sich vor, ein Server hat ein Problem mit seiner App?
+
+00:06:58.630 --> 00:07:02.910
+Die VM ist möglicherweise noch eingeschaltet, aber Ihre Website gibt möglicherweise einen Fehler zurück oder reagiert nicht mehr.
+
+00:07:03.670 --> 00:07:07.130
+Und Integritätstests erreichen eingehende Anforderungen möglicherweise weiterhin diesen defekten Computer.
+
+00:07:07.370 --> 00:07:13.110
+Mithilfe eines Integritätstests identifiziert Azure die fehlgeschlagene Antwort und leitet neue Besucher stattdessen zu den fehlerfreien Instanzen um.
+
+00:07:13.110 --> 00:07:16.830
+Die fehlerhafte VM verschwindet nicht einfach, nur weil kein Datenverkehr mehr bei ihr ankommt.
+
+00:07:17.230 --> 00:07:21.370
+Sie können sie weiterhin untersuchen oder reparieren, doch Kunden meiden sie, solange sie ihre Aufgabe nicht erfüllen kann.
+
+00:07:21.710 --> 00:07:22.510
+Diese Trennung ist wichtig.
+
+00:07:22.890 --> 00:07:26.610
+Eine Maschine kann existieren, ohne Live-Datenverkehr zu empfangen, bis sie die Integritätsprüfung erneut besteht.
+
+00:07:27.670 --> 00:07:28.890
+Es gibt noch eine weitere Frage.
+
+00:07:29.290 --> 00:07:31.470
+Was geschieht, wenn das Problem mehrerer VMs gleichzeitig betrifft?
+
+00:07:31.830 --> 00:07:33.890
+Azure führt physische Hardware innerhalb von Regionen aus.
+
+00:07:33.890 --> 00:07:37.650
+Und nicht jede VM sollte sich in derselben Hardwaregruppe oder am gleichen physischen Standort befinden.
+
+00:07:38.730 --> 00:07:44.930
+Eine Fehlerdomäne trennt Instanzen, sodass ein Hardwarefehler oder ein geplantes Wartungsereignis weniger wahrscheinlich alle Kopien zusammen betrifft.
+
+00:07:46.290 --> 00:07:47.770
+Verfügbarkeitszonen gehen von diesem Konzept aus.
+
+00:07:48.770 --> 00:07:54.670
+Eine Verfügbarkeitszone ist ein separater physischer Standort innerhalb einer Azure Region mit eigener Stromversorgung, Kühlung und eigenem Netzwerk.
+
+00:07:54.670 --> 00:08:01.390
+Wenn Sie Skalierungsgruppeninstanzen auf mehrere Zonen verteilen, kann es in einer Zone zu Problemen kommen, während Instanzen in einer anderen Zone den Datenverkehr weiterhin verarbeiten.
+
+00:08:01.550 --> 00:08:04.510
+Eine Skalierungsgruppe allein schützt deine App nicht vor jedem Rechenzentrumsausfall.
+
+00:08:04.890 --> 00:08:06.990
+Der Schutz ergibt sich aus der Art und Weise, wie sie die Instanzen platzieren.
+
+00:08:07.370 --> 00:08:10.870
+Wenn sich alle Kopien an einem Standort befinden, teilen sie sich das Risiko dieses Standorts.
+
+00:08:11.230 --> 00:08:15.630
+Wenn Azure sie auf mehrere Verfügbarkeitszonen verteilt, verfügt die Anwendung über Kopien an verschiedenen Orten.
+
+00:08:16.310 --> 00:08:21.830
+Der flexible Orchestrierungsmodus kann VMs auch auf mehrere Fehlerdomänen in einer Region verteilen, die sie alle innerhalb einer Verfügbarkeitszone befinden.
+
+00:08:21.830 --> 00:08:24.770
+Sie müssen sich nicht jedes Verwaltungsdetail merken, aber denken Sie einfach an das Ziel.
+
+00:08:25.310 --> 00:08:29.330
+Legen Sie nicht alle Ihre Arbeitskopien in einen Korb und hoffen Sie, dass diesem Korb nichts passiert.
+
+00:08:29.830 --> 00:08:33.010
+Das Routing des Datenverkehrs hält die Tür offen, selbst wenn eine Instanz keine Besucher bedient.
+
+00:08:33.610 --> 00:08:38.650
+Die nächste Frage ist, wie Azure entscheidet, wann das Gebäude mehr offene Türen benötigt und wann einige wieder geschlossen werden können.
+
+00:08:39.190 --> 00:08:43.610
+Automatische Skalierung durch hinzufügen und entfernen von VM-Instanzen, damit der Datenverkehr eine fehlerfreie VM erreichen kann.
+
+00:08:43.970 --> 00:08:46.630
+Aber woher weiß Azure, wann sie überhaupt mehr VMs benötigen?
+
+00:08:47.150 --> 00:08:48.430
+Hier kommt ihr automatisches Skalierungsspiel.
+
+00:08:48.430 --> 00:08:53.790
+Sie überwacht die Nachfrage in ihrer Skalierungsgruppe und ändert die Anzahl der ausgeführten Instanzen innerhalb der von ihnen festgelegten Grenze.
+
+00:08:53.890 --> 00:08:54.910
+Sie legen eine Mindestanzahl fest.
+
+00:08:55.150 --> 00:08:57.910
+Das ist die geringste Anzahl an VMs, die Azure auch bei geringem Datenverkehr ausführt.
+
+00:08:58.330 --> 00:08:59.710
+Sie legen außerdem ein Maximum fest.
+
+00:08:59.910 --> 00:09:03.130
+Eine feste Obergrenze, die Azure nicht überschreiten kann, egal wie hoch die Nachfrage ist.
+
+00:09:03.690 --> 00:09:05.810
+Diese beiden Werte schützen Sie in entgegengesetzte Richtung.
+
+00:09:06.230 --> 00:09:09.870
+Das Minimum stellt sicher, dass Ihre App immer über eine gewisse Kapazität zum Ausführen verfügt, wenn eine Anforderung eingeht.
+
+00:09:09.870 --> 00:09:14.930
+Das Maximum verhindert, dass eine ungültige Regel oder eine unerwartete Datenverkehrsspitze mehr VMs hochfährt, als Ihr Budget zulässt.
+
+00:09:14.930 --> 00:09:17.110
+Zwischen diesen Grenzwerten befolgt Azure-Regel.
+
+00:09:17.450 --> 00:09:20.950
+Eine typische Regel betrachtet die durchschnittliche CPU-Auslastung in der gesamten Skalierungsgruppe.
+
+00:09:21.270 --> 00:09:26.090
+Sie können festlegen, dass Azure weitere VMs hinzufügt, wenn die CPU-Auslastung für einen festgelegten Zeitraum über einen bestimmten Web.
+
+00:09:26.250 --> 00:09:28.450
+Stellen Sie sich vier VMs vor, die eine stark frequentierte Website war.
+
+00:09:28.690 --> 00:09:34.390
+Wenn alle VMs mehrere Minuten lang nahezu mit voller Kapazität ausgeführt werden, können Sie durch Hinzufügen einer fünften oder sechsten VM der Workload-Luftgeschichte.
+
+00:09:34.550 --> 00:09:36.930
+Jeder Computer verarbeitet einen kleineren Anteil des eingehenden Datenverkehrs.
+
+00:09:36.930 --> 00:09:40.390
+Wenn der Zeitraum mit hoher Auslastung endet, können wir mit der umgekehrten Regelinstanzen entfernt werden.
+
+00:09:40.390 --> 00:09:44.550
+Wenn die durchschnittliche CPU-Auslastung beispielsweise lange genug niedrig bleibt, skaliert Azure herunter.
+
+00:09:44.790 --> 00:09:50.370
+Benötigte VMs werden entfernt, sodass genügend Kapazität für den aktuellen Datenverkehr vorhanden ist, ohne dass für Computer bezahlt werden muss, die die meiste Zeit im Wehrlauf sind.
+
+00:09:50.450 --> 00:09:51.410
+Die CPU ist nur ein Signal.
+
+00:09:51.950 --> 00:09:58.850
+Die automatische Skalierung von Azure kann Host-basierte Metriken wie Netzwerkdatenverkehr, Lese- und Schreibvorgänge auf der Festplatte sowie CPU-Guthaben für unterstützte VM-Typen verwenden.
+
+00:09:59.050 --> 00:10:02.970
+Sie können auch detailliertere Daten aus der VM oder aus der Anwendung selbst abrufen.
+
+00:10:03.270 --> 00:10:06.130
+Das bedeutet, dass Sie basierend auf dem tatsächlichen Druck, den Ihre Benutzer empfinden, skalieren können.
+
+00:10:06.350 --> 00:10:08.230
+Eine Web-App könnte auf langsame Antwortzeiten reagieren.
+
+00:10:08.230 --> 00:10:12.030
+Ein System, das Nachrichten verarbeitet, könnte darauf reagieren, wie viele Elemente in einer Warteschlange warten.
+
+00:10:12.290 --> 00:10:18.510
+Wenn sich die Arbeit schneller stapelt, als Ihre aktuellen VMs Sie bewältigen können, können Sie die Warteschlange durch hinzufügen weiterer Worker leeren, bevor es zu einer langen Verzögerung kommt.
+
+00:10:18.910 --> 00:10:20.710
+Nicht jede Stoßzeit kommt aus dem Nichts.
+
+00:10:21.170 --> 00:10:22.630
+Viele Unternehmen kennen ihre Muster.
+
+00:10:23.750 --> 00:10:25.810
+Mitarbeiter melden sich zu Beginn des Arbeitstages an.
+
+00:10:26.050 --> 00:10:27.650
+Ein monatlicher Bericht sorgt für einen Ansturm.
+
+00:10:27.930 --> 00:10:30.430
+Ein Online-Shop erwartet vor einem geplanten Verkauf mehr Besucher.
+
+00:10:32.170 --> 00:10:34.570
+Die zeitplanbasierte automatische Skalierung bereitet sich auf diese Momente.
+
+00:10:34.570 --> 00:10:39.550
+Anstatt zu warten, bis vorhandene VMs überlastet sind, weisen Sie Azure an, die Anzahl der Instanzen vor dem Ansturm zu erhöhen.
+
+00:10:39.790 --> 00:10:42.670
+Beta, wenn die Stoßzeit endet, kann sie durch einen anderen Zeitplan wieder reduziert werden.
+
+00:10:43.030 --> 00:10:44.870
+Dies ist wichtig, da neue VMs nicht sofort verfügbar sind.
+
+00:10:45.270 --> 00:10:49.050
+Azure benötigt Zeit, um die VM zu erstellen, das Betriebssystem zu starten und ihre Anwendung zu starten.
+
+00:10:49.430 --> 00:10:55.570
+Falls Ihre App einige Minuten benötigt, bevor sie Anforderungen akzeptieren kann, kommt eine Regel, die erst reagiert, wenn die CPU ihr Limit erreicht hat, möglicherweise zu spät.
+
+00:10:55.950 --> 00:10:57.490
+Geben Sie Ihren Skalierungsregeln genügend Spielraum.
+
+00:10:57.850 --> 00:10:59.790
+Verwenden Sie bei bekannten Mustern Zeitpläne.
+
+00:11:00.190 --> 00:11:03.650
+Verwenden Sie bei Bedarfsänderungen Metriken, die eine Frühwarnung ausgeben, und testen Sie diese dann.
+
+00:11:03.750 --> 00:11:08.210
+Denn eine Regel, die auf dem Papier gut aussieht, reagiert möglicherweise zu langsam oder fügt mehr Formen zu, als die Workload tatsächlich benötigt.
+
+00:11:08.290 --> 00:11:10.210
+Azure kann auch die vorausschauende automatische Skalierung verwenden.
+
+00:11:10.550 --> 00:11:14.250
+Sie untersucht frühere Nutzungsmuster und bereitet die Kapazität vor dem erwarteten Bedarf vor.
+
+00:11:14.470 --> 00:11:19.690
+Sie ersetzt nicht Ihre eigenen Grenzwerte oder Ihre Überwachung, ist aber hilfreich, wenn der Datenverkehr wiederholbaren Mustern folgt, die Azure erkennen kann.
+
+00:11:19.690 --> 00:11:21.710
+Die Begriffe im Zusammenhang mit der Skalierung können verwirrend sein.
+
+00:11:21.710 --> 00:11:23.370
+Verwenden Sie da diese beiden Begriffe nicht auseinander.
+
+00:11:23.690 --> 00:11:25.350
+Auch skalieren bedeutet, vor allem Instanzen hinzuzunut.
+
+00:11:25.570 --> 00:11:27.430
+Abwärts skalieren bedeutet, vor allem Instanzen zu entfernen.
+
+00:11:27.610 --> 00:11:30.390
+Keiner von beiden ändert die Größe einer vorhandenen VM, sondern nur die Anzahl.
+
+00:11:30.670 --> 00:11:34.190
+Neue Instanzen beginnen mit demselben von Ihnen definierten Setup, sodass alles vorhersehbar bleibt.
+
+00:11:34.510 --> 00:11:36.350
+Sie können die Anzahl der Instanzen auch selbst ändern.
+
+00:11:36.810 --> 00:11:40.010
+Angenommen, in einer Stunde beginnt ein geplantes Ereignis und Sie benötigen jetzt zusätzliche Kapazität.
+
+00:11:40.070 --> 00:11:41.970
+Sie können die Anzahl der Skalierungsgruppen manuell erhöhen.
+
+00:11:42.390 --> 00:11:46.710
+Zu Test- oder Wartungszwecken können Sie sie auch senken, sofern Sie verstehen, was das für Ihre Anwendung bedeutet.
+
+00:11:46.710 --> 00:11:50.690
+Die automatische Skalierung wird nicht automatisch aktiviert, nur weil Sie eine Skalierungsgruppe erstellt haben.
+
+00:11:51.010 --> 00:11:55.950
+Ihr Team entscheidet, ob manuelle Skalierungen, geplante Regeln, Metrikregeln oder vorausschauende automatische Skalierungen verwendet werden sollten.
+
+00:11:56.510 --> 00:11:57.690
+Anschließend überwachen Sie die Ergebnisse.
+
+00:11:58.110 --> 00:11:59.350
+Azure stellt Ihnen die Tools zur Verfügung.
+
+00:11:59.710 --> 00:12:02.610
+Ihre Einstellungen definieren, wie eine gute Leistung und sinnvolle Kosten aussehen.
+
+00:12:02.970 --> 00:12:05.590
+Eine Skalierungsgruppe kann bis zu 20 Regeln für die automatische Skalierung in.
+
+00:12:05.990 --> 00:12:07.870
+Das klingt nach viel und kann schnell unübersichtlich werden.
+
+00:12:08.590 --> 00:12:10.970
+Beginnen Sie mit einfachen Regeln, die am echten Problem entsprechend Sie verstehen.
+
+00:12:11.270 --> 00:12:14.450
+Achten Sie auf CPU-Leistung, Antwortzeit, Fehler und die Anzahl der Instanzen.
+
+00:12:14.450 --> 00:12:17.190
+Fügen Sie nur dann weitere Regeln hinzu, wenn die Daten zeigen, dass Sie sie benötigen.
+
+00:12:17.470 --> 00:12:18.850
+Das Ziel ist kein Labyrinth aus Automatisierung.
+
+00:12:19.190 --> 00:12:24.530
+Sie möchten genügend VMs haben, um die Nachfrage zu bewältigen, nicht mehr als Sie benötigen und Regeln, die auch in sechs Monaten noch von anderen Personen gelesen werden können.
+
+00:12:25.070 --> 00:12:27.450
+Einheitlich und flexibel wählen Sie das Verwaltungsmodell aus.
+
+00:12:27.670 --> 00:12:30.430
+Die automatische Skalierung übernimmt das Hinzufügen und entfernt von Computern.
+
+00:12:30.510 --> 00:12:33.590
+Azure muss jedoch weiterhin wissen, wie Sie die Mitglieder der Skalierungsgruppe verwalten möchten.
+
+00:12:34.030 --> 00:12:35.750
+Diese Auswahl wird als Orchestrierungsmodus bezeichnet.
+
+00:12:36.230 --> 00:12:38.830
+Sie wählen diese Option beim Erstellen der Skalierungsgruppe aus und können sie später ändern.
+
+00:12:39.110 --> 00:12:41.470
+Es handelt sich also nicht um ein kleines Kontrollkästchen, das man so schnell übergeht.
+
+00:12:41.470 --> 00:12:43.730
+Es legt fest, wie Azure jede VM in der Gruppe behandelt.
+
+00:12:44.110 --> 00:12:46.270
+Es gibt zwei Hauptoptionen, Uniform und Flexible.
+
+00:12:46.710 --> 00:12:48.690
+Uniform ist das klassische Skalierungsgruppenmodus.
+
+00:12:48.790 --> 00:12:51.330
+Bei Uniform behandelt Azure die gesamte Gruppe als eine identische Flotte.
+
+00:12:51.770 --> 00:12:56.410
+Jede Instanz verwendet dieselbe VM-Größe, dasselbe Image, dieselbe Netzwerkeinrichtung und dieselbe freigegebene Konfiguration.
+
+00:12:56.850 --> 00:13:00.130
+Sie denken zuerst an die Skalierungsgruppe, nicht an eine einzelne VM darin.
+
+00:13:00.430 --> 00:13:03.170
+Dies eignet sich für eine Aufgabe, bei der jeder Computer genau dieselbe Arbeit leisten soll.
+
+00:13:03.410 --> 00:13:05.970
+Stellen Sie sich eine öffentliche Website mit mehreren Webservern dahinter vor.
+
+00:13:05.970 --> 00:13:12.250
+Ein Besucher kann jeden Server erreichen, da auf jedem Server dieselbe Version der Website ausgeführt wird und eine Verbindung zu den selben freigegebenen Datendiensten herrscht.
+
+00:13:12.490 --> 00:13:15.470
+Wenn Azure eine neue Instanz hinzufügt, wird sie als ein weiterer passender Worker hinzugefügt.
+
+00:13:15.830 --> 00:13:16.970
+Uniform vereinfacht dieses Set.
+
+00:13:17.370 --> 00:13:20.670
+Sie definieren das Modell einmal und Azure erstellt daraus passende Instanzen.
+
+00:13:21.390 --> 00:13:24.470
+Aktualisierungen und Kapazitätsänderungen gelten für die Skalierungsgruppe als Gruppe.
+
+00:13:24.550 --> 00:13:26.550
+Perfekt, wenn Sie viele Kopien benötigen, die gleich bleiben.
+
+00:13:26.950 --> 00:13:27.870
+Flexibel funktioniert anders.
+
+00:13:27.870 --> 00:13:35.270
+Mit flexibler Orchestrierung erhalten Sie in Azure mehr Kontrolle über einzelne VMs, während Sie diese dennoch in einer Skalierungsgruppe gruppieren, um Verfügbarkeit und Skalierung zu gewährleisten.
+
+00:13:35.390 --> 00:13:39.390
+Sie verwalten VMs eher wie normale virtuelle Azure-Computer und nicht als strikte Kopien mit denselben Grenzwerten.
+
+00:13:39.950 --> 00:13:43.330
+Dadurch erhalten Sie Spielraum für Workloads, bei denen nicht alle Computer identisch aussehen müssen.
+
+00:13:43.710 --> 00:13:49.450
+Sie müssen beispielsweise VM-Größen mischen, sowohl reguläre Azure-VMs als auch Spot-VMs verwenden oder bestimmte Computer genauer kontrollieren.
+
+00:13:49.450 --> 00:13:55.330
+Die flexible Orchestrierung kann VMs auf verschiedene Fehlerdomänen in einer Region oder innerhalb einer Verfügbarkeitszone verteilen,
+
+00:13:55.390 --> 00:13:58.390
+sodass Sie vermeiden, dass sich alle Kopien auf derselben zugrunde liegenden Hardware befinden.
+
+00:13:59.010 --> 00:14:00.210
+Für welche sollten Sie sich also entscheiden?
+
+00:14:00.750 --> 00:14:02.530
+Stellen Sie sich als Anfänger eine einfache Frage.
+
+00:14:03.250 --> 00:14:06.410
+Erstellen Sie einen wiederholbaren Pool von Computern, die alle dieselbe Aufgabe ausführen.
+
+00:14:06.770 --> 00:14:09.610
+Wenn die Antwort Ja lautet, eignet sich eine Skalierungsgruppe oft sehr gut.
+
+00:14:10.830 --> 00:14:17.170
+Uniform kann eine naheliegende Wahl für ein Web-Frontend, eine API-Schicht oder eine Gruppe von Workern sein, die dieselbe Art von Hintergrundaufgabe verarbeiten.
+
+00:14:17.170 --> 00:14:20.850
+Jede Instanz startet mit demselben genehmigten Image und ist Teil des selben Pools.
+
+00:14:21.110 --> 00:14:25.070
+Falls ein Server spezielle Software, ein benutzerdefiniertes Datenträger-Layout oder eine einmalige Rolle benötigt,
+
+00:14:25.110 --> 00:14:28.070
+die von keinem anderen Computer gemeinsam genutzt wird, ist eine eigenständige Vollart.
+
+00:14:28.170 --> 00:14:30.890
+Nur weil sie über virtuelle Maschinen verfügen, benötigen sie keine Skalierungsgruppe.
+
+00:14:31.090 --> 00:14:34.710
+Eine Skalierungsgruppe ist hilfreich, wenn Kopien wachsen, schrumpfen und dieselbe Arbeitslast ausführen.
+
+00:14:34.990 --> 00:14:37.730
+Dadurch wird nicht jeder Server zu einem Kandidaten für die automatische Skalierung.
+
+00:14:38.110 --> 00:14:40.210
+Zustandslose Workloads eignen sich in der Regel am besten für dieses Modell.
+
+00:14:40.370 --> 00:14:42.910
+Ein Web-Frontend kann eine Anforderung auf jeder verfügbaren Verunfang.
+
+00:14:42.910 --> 00:14:45.630
+Eine API kann auf mehreren übereinstimmenden Instanzen ausgeführt werden.
+
+00:14:45.950 --> 00:14:49.530
+Batchworker rufen Arbeit aus einer Warteschlange ab, verarbeiten sie und fahren mit dem nächsten Element fort.
+
+00:14:49.930 --> 00:14:51.810
+Backend-Computer-Aufträge fügen Worker hinzu.
+
+00:14:51.890 --> 00:14:53.950
+Wenn mehr Arbeit ansteht, entfernen sie, wenn die Warteschlange geleert.
+
+00:14:54.270 --> 00:14:56.250
+Diese Workloads können das Kommen und Gehen einer verarbeiten.
+
+00:14:56.950 --> 00:14:58.350
+Zustandsbehaftete Workloads erfordern Überlegung.
+
+00:14:58.630 --> 00:15:01.890
+Wenn eine Anwendung wichtige Daten nur auf der lokalen Festplatte einer VM speichert,
+
+00:15:02.030 --> 00:15:05.270
+kann das Entfernen dieser VM während der Skalierung den Zugriff auf diese Daten unterbinden.
+
+00:15:05.270 --> 00:15:08.990
+Eine Datenbank, ein Dateiserver oder eine App, die von einem Computer abhängt,
+
+00:15:09.110 --> 00:15:12.250
+denken sie an alles benötigt, einen klaren Plan für die Datenreplikation und Wiederherstellung,
+
+00:15:12.370 --> 00:15:13.750
+bevor sie sie in eine Skalierungsgruppe einfügen.
+
+00:15:14.170 --> 00:15:18.330
+Eine flexible Orchestrierung kann Workloads unterstützen, die eine individuellere VM-Steuerung erfordern,
+
+00:15:18.570 --> 00:15:20.030
+einschließlich zustandsbehaftete Anwendungen.
+
+00:15:20.410 --> 00:15:22.710
+Sie ersetzt jedoch nicht die Notwendigkeit zu planen, wo die Daten gespeichert sind.
+
+00:15:22.990 --> 00:15:24.350
+Die Skalierungsgruppe verwaltet die Computer.
+
+00:15:24.430 --> 00:15:27.650
+Ihre Anwendung muss weiterhin die Informationen verarbeiten, die diese Computer verwenden.
+
+00:15:28.050 --> 00:15:30.810
+Möglicherweise verwenden sie bereits Skalierungsgruppen, ohne es zu bemerken.
+
+00:15:30.810 --> 00:15:36.790
+Da ihr Kubernetes-Dienst, häufig als AKS bezeichnet, im Hintergrund VM-Skalierungsgruppen für seine Workerknoten verwendet,
+
+00:15:36.910 --> 00:15:38.690
+tut dies auch Azure Service Fabric.
+
+00:15:39.470 --> 00:15:42.050
+In beiden Fällen benötigt die größere Plattform einen Pool von Computern,
+
+00:15:42.090 --> 00:15:44.590
+den sie verwalten und erweitern kann, wenn mehr Rechenleistung benötigt wird.
+
+00:15:44.990 --> 00:15:45.870
+Dieselbe Grundidee.
+
+00:15:46.390 --> 00:15:49.370
+Eine Skalierungsgruppe stellt Azure eine verwaltete Gruppe von Computeworkern bereit,
+
+00:15:49.570 --> 00:15:52.350
+während der übergeordnete Dienst entscheidet, welche Arbeit jeder Worker ausführen soll.
+
+00:15:53.110 --> 00:15:56.130
+Sobald sie das richtige Verwaltungsmodell ausgewählt haben, stellt sie schnell die nächste Frage.
+
+00:15:56.510 --> 00:15:59.490
+Wie aktualisieren Sie die App oder reparieren ausgefallene Instanzen,
+
+00:15:59.490 --> 00:16:01.130
+ohne die gesamte Gruppe außer Betrieb zu nehmen?
+
+00:16:01.490 --> 00:16:03.790
+Aufrechte Haltung des ordnungsgemäßes Betriebs der Flotte bei Fehlern und Updates.
+
+00:16:04.230 --> 00:16:06.350
+Wie halten Sie nun Ihre Flotte virtueller Maschinen betriebsbereit,
+
+00:16:06.390 --> 00:16:07.910
+wenn etwas kaputt geht oder aktualisiert werden muss?
+
+00:16:08.190 --> 00:16:09.330
+Lassen Sie es uns einmal aufschlüsseln.
+
+00:16:09.610 --> 00:16:11.890
+Sie verfügen über eine Skalierungsgruppe mit mehreren VM-Instanzen.
+
+00:16:12.170 --> 00:16:15.330
+Aber auf diesen Instanzen werden weiterhin Betriebssysteme, Anwendungen und Updates ausgeführt.
+
+00:16:15.730 --> 00:16:17.450
+Und es kann zu Fehlern kommen. So ist die Realität.
+
+00:16:18.010 --> 00:16:18.590
+Ihr hilft Azure.
+
+00:16:19.070 --> 00:16:21.550
+Sie konfigurieren Integritätsprüfungen, die Azure benachrichtigen,
+
+00:16:21.610 --> 00:16:23.270
+wenn eine Instanz nicht mehr ordnungsgemäß funktioniert.
+
+00:16:23.590 --> 00:16:26.130
+Wenn das Integritätssignal anzeigt, dass eine VM fehlerhaft ist,
+
+00:16:26.130 --> 00:16:28.870
+ersetzt Azure sie basierend auf der Konfiguration der Skalierungsgruppe durch eine neue.
+
+00:16:29.410 --> 00:16:30.190
+Die Idee ist einfach,
+
+00:16:30.530 --> 00:16:33.330
+anstatt eine defekte Maschine in der Gruppe zu belassen, bis sie jemand bemerkt,
+
+00:16:33.550 --> 00:16:35.030
+entfernt Azure die fehlerhafte Kopie
+
+00:16:35.030 --> 00:16:37.510
+und startet einen Ersatz, der mit dem genehmigten Setup beginnt.
+
+00:16:38.090 --> 00:16:38.990
+Aber hier ist der Haken an der Sache.
+
+00:16:39.430 --> 00:16:42.130
+Das funktioniert nur, wenn Ihr Integritätssignal tatsächlich etwas Nützliches bedeutet.
+
+00:16:42.290 --> 00:16:44.970
+Das Einschalten einer VM beweist nicht, dass die Anwendung funktioniert.
+
+00:16:45.530 --> 00:16:47.370
+Sie benötigen eine Integritätsprüfung, die testet,
+
+00:16:47.410 --> 00:16:48.930
+ob der Dienst tatsächlich wie erwartet reagieren kann.
+
+00:16:48.930 --> 00:16:51.330
+Bei einer Website kann das bedeuten, dass Sie eine Integritätsseite überprüfen.
+
+00:16:51.630 --> 00:16:54.110
+Bei einer IPA kann es bedeuten, dass Sie einen einfachen Endpunkt überprüfen,
+
+00:16:54.110 --> 00:16:55.930
+wenn Ihr bestätigt, dass die App-Anforderung akzeptieren kann.
+
+00:16:56.310 --> 00:16:58.190
+Betrachten Sie Integritätsprüfungen als echten Test
+
+00:16:58.190 --> 00:16:59.390
+und nicht nur als ein Kästchen, das Sie abhacken.
+
+00:16:59.870 --> 00:17:01.130
+Updates bringen ein ähnliches Problem mit sich.
+
+00:17:01.690 --> 00:17:03.570
+Möglicherweise benötigen Sie eine neue Anbindungsversion,
+
+00:17:03.710 --> 00:17:04.930
+ein Sicherheitsupdate oder ein neues Image.
+
+00:17:05.170 --> 00:17:06.850
+Wenn Sie alle VMs gleichzeitig ersetzen,
+
+00:17:06.970 --> 00:17:09.570
+wird die gesamte verfügbare Kapazität entfernt.
+
+00:17:10.190 --> 00:17:12.010
+Dies macht den Sinn, mehrerer Instanzen zunichte.
+
+00:17:12.610 --> 00:17:14.050
+Mit rollierenden Upgrades lässt sich dies vermeiden.
+
+00:17:14.410 --> 00:17:16.310
+Azure aktualisiert einen Teil der Skalierungsgruppe,
+
+00:17:16.310 --> 00:17:18.810
+während die verbleibenden Instanzen den Datenverkehr weiter verarbeiten.
+
+00:17:19.230 --> 00:17:21.210
+Sobald die aktualisierte Gruppe fehlerfrei erscheint,
+
+00:17:21.290 --> 00:17:22.310
+wechselt Azure zum nächsten Tag.
+
+00:17:22.310 --> 00:17:25.230
+Die genaue Vorgehensweise hängt von Ihrer Konfiguration ab,
+
+00:17:25.350 --> 00:17:26.910
+aber die praktische Idee bleibt dieselbe.
+
+00:17:27.290 --> 00:17:28.990
+Ändern Sie die Gruppe schrittweise nicht auf einmal.
+
+00:17:29.490 --> 00:17:31.830
+Auch Ihr Image und Ihre Konfiguration müssen konsistent bleiben.
+
+00:17:32.190 --> 00:17:33.630
+Wenn Azure während einer Auslastungsspitze
+
+00:17:33.630 --> 00:17:35.530
+einen Ersatz-VM erstellt oder Kapazität hinzufügt,
+
+00:17:35.590 --> 00:17:36.810
+muss es mit der richtigen Anwendungsversion
+
+00:17:36.810 --> 00:17:37.850
+und den richtigen Einstellungen beginnen.
+
+00:17:37.990 --> 00:17:39.410
+Wenn die Hälfte der Instanzen eine Version
+
+00:17:39.410 --> 00:17:41.070
+und die andere Hälfte eine andere Version ausführt,
+
+00:17:41.150 --> 00:17:42.850
+erhalten Kunden möglicherweise unterschiedliche Ergebnisse,
+
+00:17:42.850 --> 00:17:43.610
+je nachdem, welche Verhalten.
+
+00:17:43.790 --> 00:17:44.930
+Achten Sie darauf, dass der Vorhörer ist.
+
+00:17:45.310 --> 00:17:46.310
+Verwenden Sie ein bekanntes Image
+
+00:17:46.310 --> 00:17:47.710
+und einen zuverlässigen Einrichtungsprozess.
+
+00:17:48.010 --> 00:17:49.690
+Testen Sie dann, ob eine neue Instanz starten,
+
+00:17:49.690 --> 00:17:51.710
+in dem Netzwerk beitreten, die Integritätsprüfung bestehen
+
+00:17:51.710 --> 00:17:52.650
+und Ihre Arbeit erledigen kann,
+
+00:17:52.690 --> 00:17:54.390
+ohne dass sich jemand anmeldet, um das Problem manuell zu überheben.
+
+00:17:54.490 --> 00:17:56.330
+Fehler treten nicht nur innerhalb einer VM auf.
+
+00:17:56.670 --> 00:17:58.050
+Eine Verfügbarkeitszone bietet Ihnen
+
+00:17:58.050 --> 00:18:00.410
+einen separaten physischen Standort innerhalb einer Azure-Region.
+
+00:18:00.730 --> 00:18:02.410
+Wenn Sie Instanzen zonenübergreifend platzieren,
+
+00:18:02.670 --> 00:18:03.770
+führt ein Problem an einem Standort
+
+00:18:03.770 --> 00:18:05.170
+nicht zum Ausfall aller Anwendungs-Server.
+
+00:18:05.730 --> 00:18:08.050
+Andere Instanzen in einer anderen Zone können weiterlaufen,
+
+00:18:08.170 --> 00:18:10.290
+solange der Rest Ihres Entwurfs diesen Pfad unterstützt.
+
+00:18:10.290 --> 00:18:12.510
+Die Platzierung verringert das gemeinsame Risiko,
+
+00:18:12.610 --> 00:18:13.650
+ersetzt jedoch nicht die Überwachung.
+
+00:18:13.990 --> 00:18:15.570
+Sie müssen weiterhin die CPU-Auslastung,
+
+00:18:15.750 --> 00:18:17.450
+die Antwortzeiten der Anwendungen, die Fehlerraten
+
+00:18:17.450 --> 00:18:19.190
+und die Anzahl der aktiven Instanzen überwachen.
+
+00:18:19.730 --> 00:18:21.430
+Überprüfen Sie nach einem Skalierungsereignis,
+
+00:18:21.510 --> 00:18:22.750
+ob die neuen VMs fehlerfrei sind
+
+00:18:22.750 --> 00:18:24.190
+und ob sich die Antwortzeiten verbessert haben.
+
+00:18:24.630 --> 00:18:25.770
+Überprüfen Sie nach einem Update,
+
+00:18:25.850 --> 00:18:26.910
+ob Fehler aufgetreten sind
+
+00:18:26.910 --> 00:18:28.310
+und ob sich die aktualisierten Instanzen
+
+00:18:28.310 --> 00:18:29.510
+wie die älteren Instanzen verhalten.
+
+00:18:29.930 --> 00:18:31.770
+Eine Skalierungsgruppe kann Kapazität hinzufügen,
+
+00:18:31.870 --> 00:18:33.210
+aber keine langsame Anwendung reparieren.
+
+00:18:33.570 --> 00:18:34.930
+Wenn jede VM-Zeit mit dem Warten
+
+00:18:34.930 --> 00:18:36.310
+auf eine fehlerhafte Datenbankabfrage
+
+00:18:36.310 --> 00:18:37.770
+oder einen blockierten externen Dienst verbringt,
+
+00:18:37.770 --> 00:18:39.070
+kann das Hinzufügen weiterer Kopien
+
+00:18:39.070 --> 00:18:40.390
+nur zu mehr Druck auf dasselbe Problem führen.
+
+00:18:40.710 --> 00:18:41.470
+Finden Sie den Engpass,
+
+00:18:41.550 --> 00:18:43.270
+bevor Sie die Aufskalierung als Lösung in Betracht ziehen.
+
+00:18:43.750 --> 00:18:45.230
+Dieselbe Warnung gilt für gespeicherte Daten.
+
+00:18:45.730 --> 00:18:47.430
+Platzieren Sie eine Datenbank oder einen Dateiserver
+
+00:18:47.430 --> 00:18:48.890
+nicht einfach deshalb in einer Skalierungsgruppe,
+
+00:18:48.950 --> 00:18:50.050
+weil Sie mehr Verfügbarkeit wünschen.
+
+00:18:50.730 --> 00:18:52.690
+Für diese Workloads benötigen Sie einen durchdachten Plan,
+
+00:18:52.770 --> 00:18:54.290
+der festlegt, wo die Daten gespeichert sind,
+
+00:18:54.350 --> 00:18:55.210
+wie sie konsistent bleiben
+
+00:18:55.210 --> 00:18:57.290
+und was passiert, wenn eine Instanz entfernt oder ersetzt wird.
+
+00:18:57.710 --> 00:18:59.230
+Azure kann eine VM neu erstellen,
+
+00:18:59.470 --> 00:19:00.230
+aber nicht erraten,
+
+00:19:00.290 --> 00:19:02.290
+welche lokalen Dateien Ihre Anwendung aufbewahren musste.
+
+00:19:04.430 --> 00:19:06.330
+Wann sollte eine Skalierungsgruppe verwendet werden?
+
+00:19:06.730 --> 00:19:07.690
+Wann sollten Sie sich tatsächlich
+
+00:19:07.690 --> 00:19:09.230
+für eine VM-Skalierungsgruppe entscheiden?
+
+00:19:09.670 --> 00:19:10.490
+Lassen Sie es uns aufschluss.
+
+00:19:10.910 --> 00:19:11.810
+Verwenden Sie eine solche Gruppe,
+
+00:19:11.870 --> 00:19:13.750
+wenn Sie mehrere ähnliche virtuelle Maschinen benötigen,
+
+00:19:13.750 --> 00:19:14.730
+um Aufgaben zu bewältigen,
+
+00:19:14.790 --> 00:19:15.550
+die sich im Laufe der Zeit ändern.
+
+00:19:15.730 --> 00:19:17.410
+Die Maschinen müssen dieselbe Art von App ausführen,
+
+00:19:17.490 --> 00:19:18.750
+von einem wiederholbaren Setup starten
+
+00:19:18.750 --> 00:19:19.570
+und sicher kommen und gehen,
+
+00:19:19.650 --> 00:19:20.590
+wenn sich die Nachfrage ändert.
+
+00:19:21.050 --> 00:19:22.690
+Eine öffentliche Website ist ein gängiges Beispiel.
+
+00:19:23.130 --> 00:19:24.590
+Besucher kommen zu unterschiedlichen Zeiten
+
+00:19:24.590 --> 00:19:25.770
+und die Anzahl kann sich schnell ändern.
+
+00:19:26.170 --> 00:19:27.990
+Mit einer Skalierungsgruppe können Sie mehr Web-Server ausführen,
+
+00:19:28.050 --> 00:19:28.770
+wenn die Nachfrage steigt
+
+00:19:28.770 --> 00:19:29.970
+und Sie dann wieder reduzieren, wenn Sie singen.
+
+00:19:30.350 --> 00:19:31.530
+Auch eine API kann geeignet sein.
+
+00:19:32.150 --> 00:19:33.390
+Möglicherweise sendet Ihre mobile App
+
+00:19:33.390 --> 00:19:35.170
+den ganzen Tag über Anforderungen einer API,
+
+00:19:35.330 --> 00:19:36.510
+aber die Nutzung steigt in der Mittagspause
+
+00:19:36.510 --> 00:19:37.930
+oder nach der Einführung eines neuen Features rum.
+
+00:19:38.070 --> 00:19:39.070
+Wenn eine fehlerfreie Instanz
+
+00:19:39.070 --> 00:19:40.130
+die Anforderungen beantworten kann,
+
+00:19:40.210 --> 00:19:41.310
+erhalten Sie mit einer Skalierungsgruppe
+
+00:19:41.310 --> 00:19:42.650
+einen Pool passender API-Server.
+
+00:19:43.090 --> 00:19:44.430
+Warteschlangen-Worker sind eine weitere gute Lösung.
+
+00:19:44.810 --> 00:19:45.370
+Stellen Sie sich vor,
+
+00:19:45.410 --> 00:19:47.150
+eine App empfängt Aufträge, Dateien oder Nachrichten
+
+00:19:47.150 --> 00:19:48.190
+und stellt sie in eine Warteschlange.
+
+00:19:48.750 --> 00:19:49.730
+Wenn die Warteschlange wächst,
+
+00:19:49.970 --> 00:19:51.690
+können mehr Worker-VMs die Arbeit übernehmen.
+
+00:19:52.510 --> 00:19:53.710
+Wenn die Warteschlange ruhiger wird,
+
+00:19:53.850 --> 00:19:55.190
+benötigen Sie nicht mehr die gleiche Anzahl
+
+00:19:55.190 --> 00:19:55.990
+an ausgeführten Work.
+
+00:19:56.270 --> 00:19:58.230
+Wiederholbare Batch-Aufträge folgen demselben Muster.
+
+00:19:58.930 --> 00:19:59.870
+Möglicherweise müssen Sie über Nacht
+
+00:19:59.870 --> 00:20:01.310
+eine große Gruppe von Dateien verarbeiten,
+
+00:20:01.410 --> 00:20:02.650
+am Ende eines Monats Berichte ausführen
+
+00:20:02.650 --> 00:20:04.150
+oder Daten für ein anderes System vorbereiten.
+
+00:20:04.150 --> 00:20:06.350
+Mehrere VM-Instanzen können mehr Arbeit
+
+00:20:06.350 --> 00:20:07.310
+gleichzeitig verarbeiten,
+
+00:20:07.430 --> 00:20:09.010
+solange jeder Worker eine separate Arbeit
+
+00:20:09.010 --> 00:20:09.810
+sicher ausführen kann.
+
+00:20:10.290 --> 00:20:11.370
+Ein einzelner V-Aum hat noch ihren Platz.
+
+00:20:11.810 --> 00:20:12.750
+Wählen Sie eine solche aus,
+
+00:20:12.790 --> 00:20:13.690
+wenn der Server ein eigenes,
+
+00:20:13.830 --> 00:20:14.670
+spezielles Setup benötigt,
+
+00:20:14.730 --> 00:20:16.570
+wenn er eine kleine und gleichmäßige Workload ausführt
+
+00:20:16.570 --> 00:20:17.490
+oder wenn Sie diesen Computer
+
+00:20:17.490 --> 00:20:18.930
+getrennt von einem anderen Computern verwalten müssen.
+
+00:20:19.310 --> 00:20:20.110
+Ein Entwicklungsserver,
+
+00:20:20.370 --> 00:20:21.790
+eine kleine interne App oder ein Server
+
+00:20:21.790 --> 00:20:22.770
+mit einer eindeutigen Rolle
+
+00:20:22.770 --> 00:20:24.890
+benötigen möglicherweise eine Skalierungsgruppe.
+
+00:20:24.890 --> 00:20:26.110
+Stellen Sie sich vor der Auswahl
+
+00:20:26.110 --> 00:20:26.990
+diese vier Fragen.
+
+00:20:27.510 --> 00:20:29.170
+Kann eine Anforderung oder ein Arbeitselement
+
+00:20:29.170 --> 00:20:30.030
+jede Instanz in der Gruppe?
+
+00:20:30.490 --> 00:20:31.930
+Steigt und sinkt der Arbeitsaufwand so stark,
+
+00:20:32.010 --> 00:20:33.490
+dass das Hinzufügen und Entfernen von VMs
+
+00:20:33.490 --> 00:20:34.070
+gerechtfertigt ist?
+
+00:20:34.770 --> 00:20:36.050
+Kann jede neue Instanz mit demselben
+
+00:20:36.050 --> 00:20:37.410
+Standard-Dimage und Setup starten
+
+00:20:37.410 --> 00:20:38.490
+und können die wichtigen Daten
+
+00:20:38.490 --> 00:20:39.050
+an einem anderen Ort
+
+00:20:39.050 --> 00:20:40.110
+als auf dem lokalen Datenträger
+
+00:20:40.110 --> 00:20:41.090
+einer VM gespeichert werden?
+
+00:20:41.650 --> 00:20:43.250
+Wenn Sie diese Fragen mit Ja beantworten können,
+
+00:20:43.310 --> 00:20:43.730
+haben Sie wahrscheinlich
+
+00:20:43.730 --> 00:20:44.790
+eine gute Skalierungsgruppen-Workload.
+
+00:20:45.050 --> 00:20:46.310
+Ihre Anwendung benötigt außerdem
+
+00:20:46.310 --> 00:20:47.410
+gemeinsam genutzte Dienste
+
+00:20:47.410 --> 00:20:48.030
+für die VM-Instante.
+
+00:20:48.330 --> 00:20:49.150
+Verwaren Sie Geschäftsdaten
+
+00:20:49.150 --> 00:20:50.130
+in einer speziell für diese Aufgabe
+
+00:20:50.130 --> 00:20:50.610
+bestellten Daten.
+
+00:20:50.850 --> 00:20:52.050
+Legen Sie gemeinsam genutzte Dateien
+
+00:20:52.050 --> 00:20:52.690
+in einem Speicher ab,
+
+00:20:52.730 --> 00:20:53.970
+auf den jede Instanz bei Bedarf zugreifen.
+
+00:20:54.270 --> 00:20:55.310
+Speichern Sie App-Einstellungen
+
+00:20:55.310 --> 00:20:56.210
+und Geheimnisse an einem Ort,
+
+00:20:56.290 --> 00:20:57.370
+an dem die neue VM Sie sich abrufen.
+
+00:20:57.370 --> 00:20:58.710
+Auf diese Weise kann eine Instanz
+
+00:20:58.710 --> 00:21:00.250
+verschwinden, ohne dass die einzige Kopie
+
+00:21:00.250 --> 00:21:01.550
+von etwas Wichtigem mitgenommen wird.
+
+00:21:01.790 --> 00:21:02.290
+Fangen Sie klein an
+
+00:21:02.290 --> 00:21:02.990
+und verwenden Sie echte Daten.
+
+00:21:03.310 --> 00:21:04.490
+Legen Sie eine Mindestanzahl fest,
+
+00:21:04.530 --> 00:21:05.430
+damit die App verfügbar bleibt.
+
+00:21:05.890 --> 00:21:06.870
+Legen Sie eine Höchstanzahl fest,
+
+00:21:06.910 --> 00:21:07.870
+die Ihrem Budget und Budgetintervaten
+
+00:21:07.870 --> 00:21:08.190
+auslöscht.
+
+00:21:08.850 --> 00:21:09.950
+Beobachten Sie, was bei normalem
+
+00:21:09.950 --> 00:21:11.030
+Datenverkehr in Stoßzeiten
+
+00:21:11.030 --> 00:21:12.110
+und bei geplanten Tests passiert.
+
+00:21:12.570 --> 00:21:13.290
+Passen Sie dann die Regeln
+
+00:21:13.290 --> 00:21:14.190
+basierend auf den tatsächlichen
+
+00:21:14.190 --> 00:21:14.870
+Anforderungen Ihrer App.
+
+00:21:15.110 --> 00:21:16.190
+Eine VM-Skalierungsgruppe
+
+00:21:16.190 --> 00:21:17.190
+wandelt separate Computer
+
+00:21:17.190 --> 00:21:18.190
+in einen verwalteten Pool um,
+
+00:21:18.270 --> 00:21:19.050
+in dem Azure die passenden
+
+00:21:19.050 --> 00:21:20.150
+VM-Instanzen hinzufügen,
+
+00:21:20.270 --> 00:21:21.150
+entfernen und ersetzen kann,
+
+00:21:21.150 --> 00:21:21.890
+ohne dass Sie die Gruppe
+
+00:21:21.890 --> 00:21:23.410
+manuell neu erstellen müssen.
+
+00:21:23.510 --> 00:21:23.930
+Fazit.
+
+00:21:26.080 --> 00:21:26.860
+Nächstes Wissensäppchen.
+
+00:21:27.280 --> 00:21:28.040
+Was ist nun die Grundidee
+
+00:21:28.040 --> 00:21:28.920
+hinter VM-Skalierungsgruppe?
+
+00:21:29.500 --> 00:21:30.200
+Wenn Sie über mehrere
+
+00:21:30.200 --> 00:21:31.640
+identische Anwendungs-Server verfügen
+
+00:21:31.640 --> 00:21:32.580
+und schwankende Anforderungen
+
+00:21:32.580 --> 00:21:33.200
+bewältigen müssen,
+
+00:21:33.280 --> 00:21:34.160
+ohne jede VM einzeln
+
+00:21:34.160 --> 00:21:34.780
+verwalten zu müssen,
+
+00:21:34.900 --> 00:21:35.760
+sparen Sie Zeit und Mühe.
+
+00:21:36.180 --> 00:21:37.000
+Abonnieren Sie den Podcast
+
+00:21:37.000 --> 00:21:38.140
+auf Ihrer bevorzugten Plattform
+
+00:21:38.140 --> 00:21:39.140
+und hören Sie sich dann die Folge
+
+00:21:39.140 --> 00:21:40.060
+zu Azure Load Balance an.
+
+00:21:40.360 --> 00:21:41.380
+Sie erfahren, wie eine öffentliche
+
+00:21:41.380 --> 00:21:42.140
+Adresse Datenverkehr
+
+00:21:42.140 --> 00:21:43.200
+an den richtigen fehlerfreien Server.

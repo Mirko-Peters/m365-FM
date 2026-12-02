@@ -1,0 +1,865 @@
+WEBVTT
+
+00:00:00.190 --> 00:00:07.450
+Klaar voor 13 dagen vol Microsoft 365, Copilot, AI, Azure en de mensen die de toekomst van werk vormgeven.
+
+00:00:07.970 --> 00:00:12.290
+In januari is M365, kom terug en we pakken het groter aan.
+
+00:00:12.630 --> 00:00:18.650
+Doe mee aan live-sessies, praktijkdemonstraties en praktische kennis van MVP's en experts uit de hele wereld.
+
+00:00:18.850 --> 00:00:21.590
+Geen generieke slides, geen eindeloze modewoorden.
+
+00:00:21.810 --> 00:00:23.610
+We pakken de echte uitdagingen aan.
+
+00:00:23.850 --> 00:00:29.030
+Copilot Studio, AI Agents, Fabric, Beveiliging, Governance en Automatisering.
+
+00:00:29.030 --> 00:00:34.970
+Of je nu een IT-professional, ontwikkelaar of bedrijfsleider bent, er zijn sessies speciaal voor jou.
+
+00:00:35.190 --> 00:00:40.610
+Gedurende 10 volle dagen kun je verschillende technologieën verkennen en in contact komen met een wereldwijde community.
+
+00:00:40.870 --> 00:00:44.470
+Kijk live mee en neem praktische inzichten mee terug naar je organisatie.
+
+00:00:44.910 --> 00:00:49.150
+Januari 2027, 10 dagen, 1 Microsoft Community.
+
+00:00:49.690 --> 00:00:51.190
+Registratie is nu geopend.
+
+00:00:51.890 --> 00:00:55.790
+Ga naar M365.com.net en verzeker je plek vandaag nog.
+
+00:00:56.170 --> 00:00:58.910
+Dat is M365.com.net.
+
+00:00:59.030 --> 00:01:04.850
+Meld je nu aan op M365.com.net en we zien je live in januari.
+
+00:01:05.130 --> 00:01:11.410
+Als je ooit hebt gedacht dat je .net-app veilig is omdat je het nieuwste framework gebruikt, dan is dit misschien wel de onverwachte waken-app-call.
+
+00:01:11.610 --> 00:01:16.270
+De aankomende update van OWASP benadrukt veranderingen in je architectuur die het heroverwegen waard zijn.
+
+00:01:16.270 --> 00:01:25.430
+In deze video zie je welke OWASP 2025 categorieën het belangrijkst zijn voor .net, drie dingen waar je vandaag nog op moet letten in je pipelines en één veel voorkomend codepatroon dat je deze week zou moeten aanpakken.
+
+00:01:25.630 --> 00:01:29.470
+Sommige van deze risico's komen voort uit alledaagse codeergewoonten waar je misschien al op vertrouwt.
+
+00:01:29.650 --> 00:01:34.450
+Blijf kijken, we vertalen deze veranderingen naar praktische stappen die je .net-team vandaag nog kan toepassen.
+
+00:01:34.450 --> 00:01:41.050
+De categorieën die je niet zag aankomen dwingen teams om een stap terug te doen en naar het grotere geheel te kijken.
+
+00:01:41.330 --> 00:01:44.930
+De nieuwste OWASP-update verschuift niet alleen bekende risico's.
+
+00:01:45.110 --> 00:01:50.810
+Het lijkt de aandacht te vestigen op blinde vlekken in de architectuur en het ecosysteem waar de meeste ontwikkelaars nooit aan hebben gedacht.
+
+00:01:51.070 --> 00:01:59.070
+Dat is veelzeggend, want jarenlang gingen velen ervan uit dat het voldoende was om bij de nieuwste .net-versie te blijven, standaardinstellingen in te schakelen en framework-up-to-date te houden.
+
+00:01:59.070 --> 00:02:08.770
+Wat we zien suggereert echter dat zelfs wanneer de runtime zelf beveiligd is, risico's kunnen binnensluipen via de manier waarop componenten verbinding maken, de afhankelijkheden waarop je vertrouwt en de omgevingen waarin je implementeert.
+
+00:02:08.990 --> 00:02:14.450
+Neem een eenvoudig praktijkvoorbeeld. Je hebt een microservice gebouwd in .net die een externe API aanroept.
+
+00:02:14.670 --> 00:02:21.610
+Simpel genoeg. Maar onder de oppervlakte kan die service nu het pakketten gebruiken die je niet rechtstreeks hebt geïnstalleerd, geneste afhankelijkheden die drie of vier lagen diep verborgen zitten.
+
+00:02:21.830 --> 00:02:24.390
+Stel je nu voor dat een van die bibliotheken gecompromitteerd raakt.
+
+00:02:24.390 --> 00:02:29.850
+Zelfs als je code volledig is gepatcht op .net 8 of 9, bevat deze plotseling een kwetsbaarheid die je er niet in hebt gestopt.
+
+00:02:30.050 --> 00:02:35.110
+Wat gebeurt er als een veelgebruikte bibliotheek waarvan je afhankelijk bent, gecompromitteerd raakt en je niet eens weet dat deze in je beeld zit?
+
+00:02:35.290 --> 00:02:37.950
+Dat is het soort scenario dat OWASP aan de kaak stelt.
+
+00:02:38.130 --> 00:02:43.770
+Het gaat minder om een foutieve query in je eigen code en meer om ecosysteemrisico's die zich stilletjes verspreiden naar productieomgevingen.
+
+00:02:43.970 --> 00:02:46.770
+Dergelijke problemen in de toeleveringsketen zijn niet hypothetisch.
+
+00:02:46.770 --> 00:02:51.770
+We hebben in verschillende ecosystemen patronen gezien waarbij één besmette update zich s'nachts verspreidt naar duizenden applicaties.
+
+00:02:51.770 --> 00:02:55.410
+Voor .net is nu het in dit opzicht zowel een sterkte als een zwakte.
+
+00:02:55.630 --> 00:03:02.130
+Het versnelt de ontwikkeling, maar het maakt het ook lastiger om elke afhankelijkheid handmatig te controleren telkens wanneer je pipeline wordt uitgevoerd.
+
+00:03:02.330 --> 00:03:09.910
+De OWASP-verschuiving lijkt te erkennen dat de huidige beveiligingslekken vaak niet voortkomen uit je logica, maar uit wat je automatisch binnenhaalt zonder volledig inzicht.
+
+00:03:10.170 --> 00:03:15.750
+Daarom verschuift de discussie naar patronen zoals softwarebills of materials en geautomatiseerde afhankelijkheidsscans.
+
+00:03:15.970 --> 00:03:20.250
+We zullen later praktische oplossingen bespreken die je kunt toepassen, maar het punt is nu duidelijk.
+
+00:03:20.250 --> 00:03:22.970
+De verantwoordelijkheid eindigt niet waar je code eindigt.
+
+00:03:23.150 --> 00:03:27.810
+De tweede blinde vlek is het inzicht in assets in de huidige gecontaineriseerde .net-implementaties.
+
+00:03:28.050 --> 00:03:32.470
+Wanneer teams cloud-native patronen adopteren, neemt het aantal te volgen artefacten meestal snel toe.
+
+00:03:32.610 --> 00:03:38.830
+Je hebt mogelijk tientallen images verspreid over registries, elk met zijn eigen basislagen en afhankelijkheden, allemaal samengevoegd tot een cluster.
+
+00:03:39.050 --> 00:03:43.890
+De uitdaging is niet het schrijven van veilige functies, maar precies weten welke images draaien en wat erin zit.
+
+00:03:43.890 --> 00:03:48.270
+Zonder dat inzicht kun je wekenlang gecompromitteerde lagen blijven leveren zonder het te merken.
+
+00:03:48.470 --> 00:03:50.370
+Het is niet alleen een theoretisch risico.
+
+00:03:50.590 --> 00:03:55.150
+Het aanvalsoppervlak wordt groter zodra je het overzicht verliest van wat er daadwerkelijk in productie is.
+
+00:03:55.330 --> 00:04:01.890
+Anders gezegd, frameworks zoals .net-8 hebben grote stappen gezet met standaard veilige authenticatie, inputvalidatie en tokenverwerking.
+
+00:04:02.130 --> 00:04:06.870
+Dat zijn echte voordelen voor ontwikkelaars, maar aanvallers kijken niet naar individuele functies op zichzelf.
+
+00:04:07.070 --> 00:04:08.250
+Ze zoeken naar zwakke plekken.
+
+00:04:08.430 --> 00:04:12.670
+Een sterke identiteitsbibliotheek beschermt je niet tegen een verouderde basisimage in een container.
+
+00:04:12.670 --> 00:04:18.030
+Een geharde minimale API sluit niet uit dat een besmet NUGED-pakket in je microservice terechtkomt.
+
+00:04:18.210 --> 00:04:23.690
+Deze nieuwe categorieën laten zien hoe snel architectuurbeslissingen veilige codeerpraktijken kunnen overschaduwen.
+
+00:04:23.890 --> 00:04:30.990
+Dus als we het hebben over categorieën die je niet zag aankomen, wijzen we eigenlijk op risico's die zich ook boven het functieniveau bevinden en waar je je vandaag nog op zou moeten richten.
+
+00:04:31.170 --> 00:04:36.690
+Blootstelling aan de toeleveringsketen via NUGED en zichtbaarheidslacunes bij containerimplementatiestreffen.net-projecten direct,
+
+00:04:36.830 --> 00:04:39.550
+omdat ze zo nauw aansluiten bij de manier waarop moderne apps worden gebouwd.
+
+00:04:39.550 --> 00:04:43.470
+Je kunt schone code leveren en toch kwetsbaar zijn als je een van deze aspecten over het hoofd ziet.
+
+00:04:43.630 --> 00:04:45.670
+En hier is de verschuiving die dit interessant maakt.
+
+00:04:45.850 --> 00:04:50.730
+De OWASP-update lijkt zich minder te richten op de fout die een individuele ontwikkelaar in een controller heeft gemaakt,
+
+00:04:50.930 --> 00:04:55.510
+en meer op de architectonische beslissingen die hele teams hebben genomen met betrekking tot afhankelijkheden en implementatiepaden.
+
+00:04:55.630 --> 00:04:58.810
+Om je apps te beschermen kun je niet alleen inzoomen, je moet uitzoomen.
+
+00:04:59.230 --> 00:05:03.290
+Als er nieuwe categorieën in de top 10 verschijnen, roept dat ook de omgekeerde vraag op.
+
+00:05:03.290 --> 00:05:06.830
+Welke zijn verdwenen en betekent dat dat we ons daar geen zorgen meer over hoeven te maken?
+
+00:05:07.090 --> 00:05:12.350
+Sommige van de grootste verrassingen in de update gaan niet over wat er is toegevoegd, maar over wat er stilletjes is verdwenen.
+
+00:05:12.530 --> 00:05:14.630
+Wat ontbreekt er en waarom ben je er nog niet vanaf?
+
+00:05:14.770 --> 00:05:17.590
+Die verschuiving leidt direct tot de vraag die we nu moeten beantwoorden,
+
+00:05:17.730 --> 00:05:22.070
+wat gebeurt er met de risico's die niet langer prominent aanwezig zijn in de nieuwste OWASP-lijst?
+
+00:05:22.270 --> 00:05:25.530
+Dit is het onderdeel dat gaat over wat er ontbreekt en waarom je er nog niet vanaf bent.
+
+00:05:25.730 --> 00:05:28.650
+En het is een plek waar teams gemakkelijk hun risico's verkeerd inschatten.
+
+00:05:28.650 --> 00:05:34.210
+Wanneer alle categorieën minder prominent aanwezig zijn, gaan sommige ontwikkelaars ervan uit dat ze zich er gewoon geen zorgen meer over hoeven te maken.
+
+00:05:34.410 --> 00:05:35.630
+Die aanname is riskant.
+
+00:05:35.830 --> 00:05:41.250
+Dat een kwetsbaarheid niet wordt benadrukt als een van de meest voorkomende aanvalstypen, betekent niet dat deze niet meer bestaat.
+
+00:05:41.450 --> 00:05:45.590
+De waarheid is dat veel van deze bekende problemen nog steeds actief zijn in productiesystemen.
+
+00:05:45.730 --> 00:05:51.650
+Ze komen minder vaak voor in de onderzoeksgegevens omdat nieuwere risico's zoals de zichtbaarheid van de toeleveringsketen en assets nu de cijfers domineren.
+
+00:05:51.770 --> 00:05:54.330
+Maar minder zichtbaarheid is niet hetzelfde als eliminatie.
+
+00:05:54.790 --> 00:05:56.270
+Injectielekken illustreren dit punt.
+
+00:05:56.270 --> 00:06:04.230
+Decennia lang is er in ontwikkelaarstrainingen gehamerd op het vermijden van onveilige queries en in het heeft strengere standaardinstellingen geïntroduceerd, zoals geparameteriseerde queries via Entity Framework.
+
+00:06:04.430 --> 00:06:06.990
+Deze verbeteringen zorgen ervoor dat het aantal incidenten daalt.
+
+00:06:07.170 --> 00:06:10.710
+Toch kunnen aanvallers nog steeds profiteren wanneer teams terugvallen in onveilige gewoonten.
+
+00:06:10.850 --> 00:06:12.930
+Een lagere ranking betekent niet dat het probleem verdwenen is.
+
+00:06:13.090 --> 00:06:15.770
+Het betekent dat aanvallers nog steeds de minder opvallende zwakke plekken misbruiken.
+
+00:06:15.970 --> 00:06:17.930
+Legacy-componenten bieden een vergelijkbare lay.
+
+00:06:17.930 --> 00:06:22.170
+We hebben herhaaldelijk problemen zien ontstaan wanneer oudere bibliotheken of parsers onopgemerkt blijven.
+
+00:06:22.170 --> 00:06:26.530
+Teams kunnen ze minder prioriteit geven, simpelweg omdat ze niet meer in de belangrijkste categorieën voorkomen.
+
+00:06:26.730 --> 00:06:28.250
+Dat is wanneer het risico toeneemt.
+
+00:06:28.390 --> 00:06:34.870
+Als een verouderde XML-parser of serial user maandenlang onopgemerkt draait, is er slecht één misbruikmogelijkheid nodig om er een directe inbreuk van te maken.
+
+00:06:35.070 --> 00:06:36.570
+De belangrijkste lay is praktisch.
+
+00:06:36.810 --> 00:06:40.470
+Geef verouderde componenten geen lagere prioriteit, alleen omdat ze oud aanvoelen.
+
+00:06:40.710 --> 00:06:43.910
+Aanvallers misbruiken vaak precies datgene wat teams vergeten te monitoren.
+
+00:06:44.150 --> 00:06:48.570
+Daarom is het misleidend om de top 10 als een checklist te beschouwen die regel voor regel moet worden afgevinkt.
+
+00:06:48.570 --> 00:06:53.030
+De rangschikking weerspiegelt de frequentie en impact in verschillende branches gedurende een bepaalde periode.
+
+00:06:53.230 --> 00:06:55.830
+Het betekent niet dat alle andere risico's zijn verdwenen.
+
+00:06:56.030 --> 00:07:00.250
+Sterker nog, een categorie die lager op de lijst staat, zou een ander soort alarm moeten afgeven.
+
+00:07:00.410 --> 00:07:06.710
+Je moet gedisciplineerd genoeg zijn om je te verdedigen tegen zowel de zeer zichtbare bedreigingen van vandaag als de minder zichtbare bedreigingen van gisteren.
+
+00:07:07.010 --> 00:07:08.750
+Beveiliging vereist een balans tussen beide.
+
+00:07:08.990 --> 00:07:12.190
+Aan de netwerkzijde is onveilige serialisatie een klassiek voorbeeld.
+
+00:07:12.190 --> 00:07:20.390
+Het staat misschien niet hoog op de lijst, maar de kwetsbaarheid biedt aanvallers nog steeds de mogelijkheid om willekeurige code te injecteren of privédata te lezen als ontwikkelaars om veilige standaardinstellingen te gebruiken.
+
+00:07:20.570 --> 00:07:26.870
+Veel teams grijpen naar JSON-bibliotheken of vertrouwen op beproefde patronen zonder de beveiligingsmaatregelen toe te voegen die nieuwere richtlijnen aanbevelen.
+
+00:07:26.990 --> 00:07:30.010
+Aanvallen hoeven niet grootschalig te zijn om grote schade aan te richten.
+
+00:07:30.190 --> 00:07:36.250
+Een enkele, over het hoofd geziene desrealisatie fout kan klantgegevens blootleggen of een opstapje vormen voor een diepere inbreuk.
+
+00:07:36.250 --> 00:07:43.770
+Aanvallers houden deze denkwijze natuurlijk in de gaten. Ze merken dat zodra een bepaalde categorie niet langer wordt benadrukt, ontwikkelt teams het wat rustiger aandoen.
+
+00:07:43.930 --> 00:07:46.430
+Code die jaren geleden is geschreven, blijft ongewijzigd.
+
+00:07:46.770 --> 00:07:49.570
+Gecontroleerde regels worden losgelaten. Het patchen verloopt trager.
+
+00:07:49.770 --> 00:07:52.750
+Voor een aanvaller creëren deze omstandigheden gemakkelijke overwinningen.
+
+00:07:52.750 --> 00:08:04.390
+In plaats van te concurreren met elk beveiligingsteam dat zich richt op de nieuwste tool voor supply chain monitoring, richten ze zich op de vergeten injectiefactor die nog steeds op de loer ligt in een rapportage module of een ongebruikt service-eindpunt dat data blootlegt via een verouderde bibliotheek.
+
+00:08:04.490 --> 00:08:08.110
+Vanuit hun perspectief kost het minder moeite om te gaan waar verdedigers niet kijken.
+
+00:08:08.290 --> 00:08:09.930
+De praktische lee is hier duidelijk.
+
+00:08:10.170 --> 00:08:15.210
+Wanneer een categorie minder aandacht krijgt, wordt het onderliggende risico vaak aantrekkelijker voor aanvallers, niet minder.
+
+00:08:15.410 --> 00:08:21.510
+Wat uit het zicht is verdwenen, is nog steeds van belang, en de afwezigheid ervan interpreteren als een vrijbrief om de prioriteit te verlagen is kortzichtig.
+
+00:08:21.510 --> 00:08:28.290
+Voor puntnet-teams moet de verdedigingsstrategie altijd een combinatie zijn van bewustzijn van opkomende risico's en consistente aandacht voor zogenaamde legacy-zwakheden.
+
+00:08:28.510 --> 00:08:31.510
+Beide zijn aanwezig, de ene is alleen prominenter aanwezig dan de andere.
+
+00:08:31.770 --> 00:08:38.170
+Vervolgens plaatsen we dit in context door te kijken naar de alledaagse puntnet-code-patronen die vaak direct verband houden met deze over-het-hoofd geziene risico's.
+
+00:08:38.370 --> 00:08:42.710
+Sommige van de meest over-het-hoofd geziene risico's zitten niet verborgen in nieuwe frameworks of geavanceerde exploits.
+
+00:08:42.930 --> 00:08:45.870
+Ze bevinden zich gewoon in code die je misschien jaren geleden hebt geschreven.
+
+00:08:45.870 --> 00:08:52.850
+Dit is het gebied van verborgen valkuilen, waar gewone entiteitspatronen die ooit routine leken, nu worden beschouwd als beveiligingsrisico's.
+
+00:08:52.970 --> 00:09:02.990
+Het verontrustende is dat veel van deze patronen nog steeds in productie worden gebruikt, en hoewel ze destijds onschadelijk leken, vallen ze nu direct onder hogere risicocategorieën die in de huidige dreigingsmodellen worden gedefinieerd.
+
+00:09:03.150 --> 00:09:06.650
+Een van de duidelijkste voorbeelden is zwakke of gedeeltelijke inputvalidatie.
+
+00:09:06.650 --> 00:09:13.210
+Veel projecten vertrouwen nog steeds op client-side-controles of eenvoudige regex-filtering, ervan uitgaande dat dit voldoende is voordat gegevens worden doorgegeven.
+
+00:09:13.350 --> 00:09:17.350
+Het lijkt veilig totdat je beseft dat aanvallers deze beveiligingen gemakkelijk kunnen omzeilen.
+
+00:09:17.590 --> 00:09:27.590
+Voeg daarbij het feit dat veel slimme applicaties objecten nog steeds rechtstreeks deserialiseren vanuit gebruikersinvoer zonder extra screening, en plotseling wordt die oude prestatiesnelkoppeling een structurele zwakte.
+
+00:09:27.830 --> 00:09:29.830
+Het probleem is niet een enkele gemiste bak.
+
+00:09:30.030 --> 00:09:34.510
+Het gaat erom hoe herhaaldelijk gebruik van deze snelkoppelingen de systeemveerkracht in de loop der tijdstilletjes ondermijnt.
+
+00:09:34.510 --> 00:09:37.850
+Een ander veelvoorkomend geval is de vergeten debug-functie die open blijft staan.
+
+00:09:37.990 --> 00:09:44.110
+Een ontwikkelaar kan tijdens het testen een endpoint opzetten, het gebruiken voor tracing en het vervolgens vergeten wanneer de service in productie wordt genomen.
+
+00:09:45.070 --> 00:09:49.210
+Maanden later ontdekt een aanvaller het en gebruikt het om dieper in de omgeving door te dringen.
+
+00:09:49.490 --> 00:09:55.890
+Wat ooit een onschuldig hulpmiddel leek voor interne diagnostiek, verandert in een toegangspunt dat tegenwoordig als onveilig ontwerp wordt beschouwd.
+
+00:09:56.050 --> 00:10:03.310
+Het probleem is dat deze fouten zelden gevaarlijk lijken totdat iemand de link legt tussen een klein hulpmiddel voor debugging en een draaipunt voor laterale beweging.
+
+00:10:03.310 --> 00:10:10.450
+Om te illustreren hoe subtiel deze risico's kunnen zijn, stel je een heel eenvoudig ket-eindpunt voordat een gebruiker ophaalt op basis van ideeën.
+
+00:10:10.610 --> 00:10:14.350
+Bekijk mijn code in het M365 blokbericht voor deze podcast.
+
+00:10:14.590 --> 00:10:22.390
+Op het eerste gezicht lijkt dit alledaags iets wat jij of je teamgenoten misschien al honderden keren in EF, Core of Link hebben geschreven, maar eronder schuilen verschillende verborgen valkuilen.
+
+00:10:22.390 --> 00:10:24.810
+Er is geen type beperking op de ID-parameter.
+
+00:10:25.010 --> 00:10:28.510
+Er wordt niet gecontroleerd of de beller gemachtigd is om een specifieke gebruiker te bekijken.
+
+00:10:28.650 --> 00:10:33.170
+Er is ook geen traceerbaarheid, er worden geen logboeken bijgehouden als er herhaaldelijk ongeautoriseerde pogingen worden gedaan.
+
+00:10:33.410 --> 00:10:36.750
+Stel je nu voor dat dit zich in een API-gateway bevindt voor meerdere services.
+
+00:10:37.030 --> 00:10:39.830
+Een onbeveiligd pad kan zich door je hele omgeving verspreiden.
+
+00:10:40.050 --> 00:10:45.590
+Hou het volgende scenario in gedachte wat als een ingelogde gebruiker de ID-string in het verzoek wijzigt in een andere waarde.
+
+00:10:45.590 --> 00:10:52.390
+Plotseling betekent één onzorgvuldige regelcode dat iemand toegang krijgt tot het profiel van iemand anders, of erger nog, tot gegevens in de hele database.
+
+00:10:52.610 --> 00:10:56.270
+Er is geen geavanceerde exploit nodig om deze fout te laten uitmonden in een datalag.
+
+00:10:56.430 --> 00:10:59.050
+Dus hoe beveilig je dit eindpunt zonder de hele app opnieuw te bouwen?
+
+00:10:59.270 --> 00:11:01.150
+Drie praktische oplossingen springen eruit.
+
+00:11:01.350 --> 00:11:03.610
+Ten eerste, typeer en valideer de invoer strikt.
+
+00:11:03.610 --> 00:11:09.290
+Dwing bijvoorbeeld een richtlijn af voor nummerieke beperkingen in de hoofddefinitie, zodat kwaadwillige invoer niet ongecontroleerd kan binnenkomen.
+
+00:11:09.450 --> 00:11:13.070
+Ten tweede, voer een autorisatiecontrole uit voordat er records worden geretourneerd.
+
+00:11:13.070 --> 00:11:18.590
+Voeg een op resources gebaseerde controle toe, autoriseer deze en pas deze toe, zodat de aanroeper alleen zijn eigen gegevens ziet.
+
+00:11:18.730 --> 00:11:25.310
+Ten derde, voeg gestructureerde logging toe om mislukte autorisatiepogingen vast te leggen, zodat uw team inzicht krijgt in misbruikpatronen voordat ze escaleren.
+
+00:11:25.530 --> 00:11:30.290
+Deze stappen vergen minimale inspanning, maar elimineren de gevaarlijkste blinde vlekken in dit routinematige stukje code.
+
+00:11:30.510 --> 00:11:32.410
+Deze verandering in perspectief is belangrijk.
+
+00:11:32.710 --> 00:11:38.310
+In het verleden ging het bij discussies over veilige code vaak over de vraag of een enkele instructie kon worden geïnjecteerd met kwaadwillige waarden.
+
+00:11:38.510 --> 00:11:39.750
+Nu is de focus breder.
+
+00:11:39.970 --> 00:11:41.890
+Context is net zo belangrijk als syntax.
+
+00:11:41.890 --> 00:11:48.030
+Een ogenschijnlijk veilige methode kan op zichzelf de zwakke schakel worden zodra deze wordt blootgesteld in een gedistribueerde cloudomgeving.
+
+00:11:48.190 --> 00:11:50.890
+Het ontwerp, niet de regel, code, bepaalt het aanvalsoppervlak.
+
+00:11:51.670 --> 00:11:58.890
+Nieuwere .NET-releases bieden weliswaar sterkere templates en libraries die met name kunnen helpen bij identiteitsbeheer en routing, maar dit zijn tools, geen standaardbeveiliging.
+
+00:11:59.830 --> 00:12:05.010
+Je moet nog steeds autorisatiecontroles configureren, validatie afdwingen en gestructureerde foutafhandeling toepassen.
+
+00:12:05.010 --> 00:12:10.910
+Het draaien van de nieuwste framework-versie maakt onveilige programmeergewoonten die in eerdere beeld zijn geslopen niet automatisch ongedaan.
+
+00:12:11.710 --> 00:12:16.270
+Beveiligingsmechanismen kunnen wrijving verminderen, maar beveiliging is afhankelijk van actieve inspanning, niet van passieve overerving.
+
+00:12:16.450 --> 00:12:17.710
+De kernboodschap is simpel.
+
+00:12:17.950 --> 00:12:22.170
+Sommige van de meest risicovolle patronen in je applicatie zitten niet in de nieuwe regelscode die je morgen schrijft.
+
+00:12:22.330 --> 00:12:24.710
+Het zijn de vertrouwde routines die vandaag al worden gebruikt.
+
+00:12:24.890 --> 00:12:27.790
+Het erkennen van die realiteit is de eerste stap om ze op te ruimen.
+
+00:12:27.790 --> 00:12:35.010
+Het roept ook een grotere vraag op, als veel van deze valkuilen al in je codebase zitten, hoe voorkom je dan dat ze er in het volgende project weer insluipen?
+
+00:12:35.190 --> 00:12:44.350
+Dat is waar proces en workflow net zo belangrijk zijn als code en waarom de volgende stap draait om het ontwerpen van beveiliging in de manier waarop je software bouwt, vanaf het begin, in plaats van het er achteraf aan toe te voegen.
+
+00:12:44.930 --> 00:12:46.970
+Beveiliging ontwerpen in je netwerkverkeer
+
+00:12:46.970 --> 00:12:52.410
+De meeste ontwikkelteams vervallen nog steeds in de gewoonte om beveiliging pas vlak voor de release te controleren.
+
+00:12:52.590 --> 00:12:58.750
+Functies worden gebouwd, samengevoegd, geïmplementeerd en pas daarna signaleren scanners of externe penetratietests de problemen.
+
+00:12:58.890 --> 00:13:00.670
+Tegen die tijd zijn je keuzes beperkt.
+
+00:13:00.850 --> 00:13:06.290
+Je moet ofwel in allerijl patches uitbrengen terwijl gebruikers wachten, of je accepteert het risico en hoopt dat het niet uit de hand loopt voor de volgende cyclus.
+
+00:13:06.470 --> 00:13:08.210
+Het is geen wonder dat dit patroon bestaat.
+
+00:13:08.710 --> 00:13:12.750
+Releaseschema's zijn strak en alles wat geen zichtbare functionaliteit oplevert, voelt vaak als optioneel.
+
+00:13:12.890 --> 00:13:15.750
+Het probleem is dat deze achterblijvende aanpak niet langer werkt.
+
+00:13:15.750 --> 00:13:21.650
+Wijzigingen in de nieuwste lijst van OWASP bevestigen dat problemen net zozeer te maken hebben met hoe je bouwt als met wat je codeert.
+
+00:13:21.830 --> 00:13:27.790
+Als de bedreigingen in de workflow zelf zitten, zorgt wachten tot het einde ervoor dat je altijd reactief bent in plaats van preventief.
+
+00:13:27.950 --> 00:13:34.290
+In plaats van beveiligingscontroles te beschouwen als brandjesblussen in een laat stadium, kun je de OWASP-categorieën beter al in een vroeg stadium als input gebruiken.
+
+00:13:34.430 --> 00:13:39.790
+Als problemen zoals zichtbaarheid van assets of de kwetsbaarheid van de toeleveringsketen worden aangemerkt als systemische risico's,
+
+00:13:39.790 --> 00:13:44.250
+dan is dat risico al aanwezig op het moment dat je een nieuwe nugendafhankelijkheid toevoegt of een containerimage publiceert.
+
+00:13:44.250 --> 00:13:46.070
+Later scannen zal het niet uitwissen.
+
+00:13:46.310 --> 00:13:51.970
+Door beveiliging in elke fase van het ontwerpproces te integreren, onderschep je deze kwetsbaarheden voordat ze in productie terechtkomen.
+
+00:13:52.150 --> 00:13:55.810
+Het gaat erom beveiliging een standaard onderdeel te maken van de werking van je pipeline.
+
+00:13:56.110 --> 00:13:58.170
+Bescherming door preventie, niet door opruiming.
+
+00:13:58.350 --> 00:14:03.110
+Op dit moment hebben veel teams technisch gezien wel beleid, maar dat beleid staat in wikis, niet in de code zelf.
+
+00:14:03.410 --> 00:14:08.390
+Architecten schrijven pagina's over inputvalidatie, geparameteriseerde queries of hoe om te gaan met geheimen.
+
+00:14:08.390 --> 00:14:12.110
+Iedereen knikt instemmend, maar zodra de sprint druk toeneemt, wint gemak het.
+
+00:14:12.230 --> 00:14:16.530
+Pull requests worden over het hoofd gezien en de geschreven richtlijnen worden nauwelijks opgemerkt in de dagelijkse praktijk.
+
+00:14:16.730 --> 00:14:18.170
+Dat is niet per se slecht bedoeld.
+
+00:14:18.350 --> 00:14:20.710
+Het is simpelweg hoe softwarelevering werkt onder druk.
+
+00:14:20.910 --> 00:14:23.690
+Tenzij die regels in tools zijn ingebouwd, vallen ze snel weg.
+
+00:14:24.570 --> 00:14:25.930
+Afhankelijkheidscontroles zijn een goed voorbeeld.
+
+00:14:26.210 --> 00:14:30.670
+Veel pipelines bouwen en leveren software zonder pakketten te controleren tot na de implementatie.
+
+00:14:30.830 --> 00:14:34.450
+Om het directer te zeggen, als een kwaadaardige afhankelijkheid er doorheen glipt,
+
+00:14:34.630 --> 00:14:37.590
+komt de waarschuwing pas als klanten de inbreuk al hebben geïnstalleerd.
+
+00:14:37.590 --> 00:14:41.050
+Kortom, het testen van de beveiliging na de implementatie is te laat.
+
+00:14:41.230 --> 00:14:44.030
+We willen die waarschuwingen al voordat een release CCD verlaat.
+
+00:14:44.210 --> 00:14:47.590
+Daarom integreren moderne beveiligingsmaatregelen voor netwerkontwikkeling al eerder beveiligingsmaatregelen.
+
+00:14:48.390 --> 00:14:51.430
+Denk aan geautomatiseerde statische analyse die in elke commit is ingebouwd,
+
+00:14:51.610 --> 00:14:54.610
+afhankelijkheidsoudits die worden uitgevoerd voordat beeld artefacts worden verpakt
+
+00:14:54.610 --> 00:14:57.490
+en zelfs merge checks die pull requests met ernstige problemen blokkeren.
+
+00:14:57.710 --> 00:15:00.790
+Geen van deze maatregelen is afhankelijk van ontwikkelaars die de wikiregels onthouden.
+
+00:15:00.790 --> 00:15:03.510
+Ze werken automatisch elke keer dat code wordt verplaatst.
+
+00:15:03.510 --> 00:15:08.670
+Vandaag de dag kunt u bijvoorbeeld automatische afhankelijkheidsoudits inschakelen binnen uw buildpipeline
+
+00:15:08.670 --> 00:15:12.910
+en kunt u bij elke release een software bill of materials, SBOM, genereren.
+
+00:15:13.650 --> 00:15:18.410
+Beide stappen vergroten direct het inzicht in wat er wordt uitgebracht zonder ontwikkelaars te vertragen.
+
+00:15:18.870 --> 00:15:20.590
+Platformfuncties versterken deze richting.
+
+00:15:20.830 --> 00:15:24.570
+Minimale API's in 1.8 dwingen u niet tot breed blootgestolde endpoints.
+
+00:15:24.570 --> 00:15:26.850
+Ze stimuleren veiligere standaardinstellingen.
+
+00:15:26.990 --> 00:15:30.850
+Ingebouwde authenticatiebibliotheken integreren met standaard identiteitsproviders,
+
+00:15:31.010 --> 00:15:35.150
+wat betekent dat tokenverwerking of claimvalidatie geen aangepaste en foutgevoelige code vereist.
+
+00:15:35.370 --> 00:15:37.510
+Dit zijn niet zomaar extra's, het zijn vangrails.
+
+00:15:37.750 --> 00:15:43.170
+Door ze te gebruiken, verklein je zowel het risico op gevaarlijke shortcuts als de extra werkdruk voor ontwikkelaars die alles handmatig moeten beveiligen.
+
+00:15:43.330 --> 00:15:46.390
+Een duidelijke manier om deze werkwijze te kaderen is via de Adi workflow.
+
+00:15:46.630 --> 00:15:49.410
+Elke fase komt netjes overeen met een concrete beveiligingsactie.
+
+00:15:49.730 --> 00:15:51.930
+Inventariseer je componenten tijdens de analysefase.
+
+00:15:51.930 --> 00:15:55.490
+Maak een lijst van alle afhankelijkheden en assets voordat je ze aan een project toevoegt.
+
+00:15:55.710 --> 00:16:01.510
+Voer tijdens de ontwerpfase een lichtgewicht dreigingsmodel uit om onveilige ontwerpkeuzes te signaleren terwijl je nog aan diagrammen werkt.
+
+00:16:01.710 --> 00:16:05.390
+Integreer tijdens de ontwikkelingsstatische analyse en afhankelijkheidscontroles direct in CI,
+
+00:16:05.610 --> 00:16:07.830
+zodat problemen worden gesignaleerd voordat de merge is voltooid.
+
+00:16:08.150 --> 00:16:12.890
+Configureer tijdens de implementatie je implementatiepipeline om releases te blokkeren die deze controles niet doorstaan.
+
+00:16:12.930 --> 00:16:17.910
+En plan tijdens de evaluatiefase periodieke updates van je dreigingsmodel in, zodat deze aansluiten op de meest actuele risico's.
+
+00:16:17.910 --> 00:16:22.890
+Deze concrete stappen zijn niet abstract, het zijn praktische aanbevelingen die .net-teams direct kunnen toepassen.
+
+00:16:23.050 --> 00:16:26.430
+Het resultaat is een workflow die niet langer reactief is, maar veerkrachtig.
+
+00:16:26.550 --> 00:16:30.230
+Een risicovol patroon dat tijdens de ontwerpfase wordt ontdekt, kost slechts enkele minuten om aan te pakken.
+
+00:16:30.390 --> 00:16:32.770
+Als het tijdens de evaluatiefase wordt gevonden, kost het uren.
+
+00:16:32.910 --> 00:16:35.790
+In de praktijk kan het maanden kosten, of erger nog, reputatieschade.
+
+00:16:35.970 --> 00:16:38.710
+Hoe meer je beveiliging in een vroeg stadium integreert, hoe meer je team bespaart.
+
+00:16:38.870 --> 00:16:40.970
+Wat in eerste instantie aanvoelt als extra beveiligingskosten,
+
+00:16:41.150 --> 00:16:43.770
+levert uiteindelijk voorspelbaarheid op en minder noodsituaties op het laatste moment.
+
+00:16:43.770 --> 00:16:47.170
+Kortom, beveiliging in de workflow integreren gaat niet over papierwerk of afwinken,
+
+00:16:47.430 --> 00:16:50.770
+maar over het structureren van processen zodat de juiste beslissing de makkelijkste beslissing is.
+
+00:16:50.910 --> 00:16:53.910
+Op die manier hoeven ontwikkelaars niet te vertrouwen op hun geheugen of intentie,
+
+00:16:54.050 --> 00:16:56.550
+maar worden ze begeleid door ingebouwde controles en platformondersteuning.
+
+00:16:56.710 --> 00:16:57.930
+En dan komt de echte test.
+
+00:16:58.150 --> 00:17:01.250
+Als je deze workflow eenmaal hebt gebouwd, hoe controleer je dan of deze werkt?
+
+00:17:01.390 --> 00:17:05.930
+Hoe meet je of de beveiligingsmaatregelen die je hebt geïntegreerd daadwerkelijk aansluiten op de risico's die OWASP nu signaleert?
+
+00:17:06.090 --> 00:17:07.990
+Dat is de volgende uitdaging die we moeten bespreken.
+
+00:17:07.990 --> 00:17:10.550
+Je applicatie meten aan de hand van de standaarden van 2025.
+
+00:17:11.310 --> 00:17:15.210
+Het meten van je applicatie aan de hand van de standaarden van 2025 betekent dat je je meetlat moet verleggen.
+
+00:17:15.350 --> 00:17:17.630
+De vraag is niet of je pipeline een groen vinkje laat zien,
+
+00:17:17.830 --> 00:17:22.150
+maar of de tools waarop je vertrouwt daadwerkelijk aansluiten op de risico's waarmee ontwikkelaars nu te maken hebben.
+
+00:17:22.310 --> 00:17:26.050
+Te veel teams gebruiken nog steeds benchmarks die gebaseerd zijn op bedreigingen van gisteren
+
+00:17:26.050 --> 00:17:28.430
+en die kloof creëert een gevaarlijke illusie van veiligheid.
+
+00:17:28.610 --> 00:17:32.270
+Het slagen voor scans kan geruststellend zijn, maar geruststelling is niet hetzelfde als veerkracht.
+
+00:17:32.470 --> 00:17:34.630
+Dit is een veel voorkomende fout in de hele branche.
+
+00:17:34.630 --> 00:17:38.630
+Bedrijven vertrouwen op verouderde beveiligingschecklists in de veronderstelling dat die actueel zijn.
+
+00:17:38.790 --> 00:17:41.770
+Maar die lijsten wegen vaak zwaarder voor compliance dan voor bescherming.
+
+00:17:41.910 --> 00:17:46.350
+Je ziet nog steeds formulieren die zich richten op SQL-injectie of SSL-instellingen van 10 jaar geleden,
+
+00:17:46.530 --> 00:17:51.930
+terwijl hele categorieën moderne risico's, zoals onjuiste autorisatiestromen en compromitering van de toeleveringsketen,
+
+00:17:52.110 --> 00:17:53.010
+niet eens op de lijst staan.
+
+00:17:53.210 --> 00:17:56.390
+Wanneer teams compliance vieren, verwarren ze voltooiing met dekking.
+
+00:17:56.710 --> 00:17:59.890
+OWASP 2025 maakt dit onderscheid duidelijker.
+
+00:18:00.090 --> 00:18:03.750
+Compliance is niet hetzelfde als beveiliging en het verschil is belangrijker dan ooit.
+
+00:18:03.750 --> 00:18:08.190
+De echte valkuil schuilt in de aanname dat het slagen voor bestaande tests betekent dat je gedekt bent.
+
+00:18:08.390 --> 00:18:13.570
+Pipelines kunnen aantonen dat alle afhankelijkheden volledig gepatcht zijn en statische analyses niets kritisch hebben gevonden,
+
+00:18:13.730 --> 00:18:15.830
+maar diezelfde tools missen vaak structurele gebreken.
+
+00:18:16.010 --> 00:18:20.950
+Een veel voorkomende fout, met name in puntnet-omgevingen, is een gebrekkige autorisatie op objectniveau.
+
+00:18:21.330 --> 00:18:25.090
+Automatisering is mogelijk niet ontworpen om gevallen te detecteren waarbij een gebruiker een idee in een verzoek aanpast
+
+00:18:25.090 --> 00:18:26.710
+om gegevens op te halen die niet van hem of haar zijn.
+
+00:18:26.850 --> 00:18:28.250
+Op papier ziet de app er prima uit.
+
+00:18:28.430 --> 00:18:30.130
+In werkelijkheid is de lacune echter enorm.
+
+00:18:30.130 --> 00:18:34.370
+De tools waren niet nalatig. Ze maten simpelweg niet waar aanvallers zich tegenwoordig het meest op richten.
+
+00:18:34.490 --> 00:18:36.790
+Om die lacune te dichten, moet de evaluatie zich aanpassen.
+
+00:18:37.010 --> 00:18:39.130
+Dit betekent niet dat automatisering moet worden afgeschaft.
+
+00:18:39.290 --> 00:18:42.890
+Het betekent dat er controles moeten worden toegevoegd die zijn afgestemd op moderne categorieën.
+
+00:18:43.070 --> 00:18:45.610
+Drie praktische stappen springen eruit voor elk team.
+
+00:18:45.790 --> 00:18:50.870
+Ten eerste ontwerp geautomatiseerde integratietests die autorisatie op objectniveau controleren.
+
+00:18:51.230 --> 00:18:55.890
+Een snel voorbeeld, voer een test uit waarbij een ingelogde gebruiker probeert toegang te krijgen tot het record van een andere gebruiker
+
+00:18:55.890 --> 00:18:58.170
+en bevestigde API-response met een 400 driefout.
+
+00:18:58.330 --> 00:19:02.650
+Ten tweede, implementeer scantools op API-niveau die autorisatie- en identiteitsstromen testen.
+
+00:19:02.770 --> 00:19:09.730
+In plaats van te controleren op verouderde bibliotheken, simuleren deze scanners echte verzoeken om te zien of rolcontroles en tokenvalidatie zich gedragen zoals verwacht.
+
+00:19:09.850 --> 00:19:14.650
+Ten derde, vul aan wat automatisering mist door elk kwartaal workshops over dreigingsmodellering te organiseren.
+
+00:19:14.890 --> 00:19:20.930
+Breng ontwikkelaars, architecten en security managers samen om wat als vragen te stellen die betrekking hebben op verschillende services.
+
+00:19:20.930 --> 00:19:25.730
+Wat als een container-register-item verouderd is of wat als een berichtenwachtrij gegevens lekt tussen tenants.
+
+00:19:25.950 --> 00:19:31.030
+Geen van deze stappen is moeilijk te implementeren, maar ze verschuiven de evaluatie van het afwinken van vakjes naar het in kaart brengen van risico's.
+
+00:19:31.150 --> 00:19:34.310
+Het belangrijkste is dat uw tools aansluiten op het daadwerkelijke dreigingsmodel.
+
+00:19:34.530 --> 00:19:39.330
+Scores van tools kunnen absoluut misleidend zijn als de tools niet zijn afgestemd op de categorieën waarvoor u het meest kwetsbaar bent.
+
+00:19:39.510 --> 00:19:44.930
+Een gelikt dashboard dat geen problemen laat zien, is waardeloos als het geen rekening houdt met zwakke plekken in de autorisatie of verborgen afhankelijkheden.
+
+00:19:44.930 --> 00:19:51.710
+In plaats van blindelings te streven naar 100%, kunt u zich beter richten op de vraag of uw controles de lastige vragen beantwoorden die worden opgeworpen.
+
+00:19:51.850 --> 00:19:55.350
+Kan uw proces bevestigen dat alleen geautoriseerde gebruikers hun eigen gegevens zien?
+
+00:19:55.510 --> 00:19:58.550
+Kan het precies laten zien welke afhankelijkheden in elke beeld worden meegeleverd?
+
+00:19:58.630 --> 00:20:02.110
+Kan het architectuurrisico's aan het licht brengen die ontstaan wanneer services met elkaar interageren?
+
+00:20:02.230 --> 00:20:05.810
+Als het antwoord nee is, is uw score onvolledig, hoe goed het er ook op papier uitziet.
+
+00:20:05.950 --> 00:20:10.670
+Want matige beoordeling verdient nog steeds een plaats in deze mix, omdat ontwerprisico's niet direct zichtbaar kunnen worden gemaakt door te scannen.
+
+00:20:10.670 --> 00:20:16.430
+Logische fouten ontstaan vaak door de manier waarop services samenwerken, de gaten tussen componenten, niet door de regelscode erin.
+
+00:20:16.590 --> 00:20:22.330
+Workshops waarin teams misbruikscenario's simuleren en architectonische zwakke plekken identificeren, zijn de plekken waar deze problemen aan het licht komen.
+
+00:20:22.510 --> 00:20:27.650
+Het zijn ook de plekken waar ontwikkelaars het verschil leren kennen tussen het schrijven van goede code en het ontwerpen van veilige systemen.
+
+00:20:27.850 --> 00:20:35.050
+Dat is de cultuurverandering waar OWASP 2025 naar streeft en waarom metingen tegenwoordig zowel technische scans als menselijke beoordeling moeten omvatten.
+
+00:20:35.050 --> 00:20:42.290
+De voordelen zijn simpel. Je meet succes niet langer aan de hand van oude metrics, maar aan de hand van de risico's die aanvallers nu daadwerkelijk misbruiken.
+
+00:20:42.650 --> 00:20:51.730
+Voor .net-teams betekent dit een scherpere focus op autorisatie, inzicht in afhankelijkheden in de toeleveringsketen en validatie van hoe cloud-native services in productie samenwerken.
+
+00:20:51.930 --> 00:20:59.110
+Door evaluatie te behandelen als een doorlopende cyclus in plaats van een statische controle, voorkom je dat de zwakke plekken van morgen zich voordoen voordat ze de inbruk van gisteren worden.
+
+00:20:59.110 --> 00:21:03.850
+Dus hier is een vraag voor jou als je deze week slechts één beveiligingsmaatregel aan je CI-pipeline zou moeten toevoegen.
+
+00:21:04.070 --> 00:21:08.350
+Zou dat dan een autorisatietest of een controle van de toeleveringsketen zijn? Laat je antwoord achter in de reacties.

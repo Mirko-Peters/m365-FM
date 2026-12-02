@@ -1,0 +1,3055 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:06.580
+Bienvenue dans le podcast N365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:07.240 --> 00:00:10.240
+Pour commencer, pourquoi une seule machine virtuelle ne suffit pas ?
+
+00:00:10.240 --> 00:00:14.940
+Imaginez que votre site web reçoit soudainement dix fois plus de visiteurs, mais qu'une seule machine virtuelle gère chaque requête.
+
+00:00:15.680 --> 00:00:19.100
+Les pages ralentissent, les gens attendent et certains peuvent partir avant même que votre application ne réponde.
+
+00:00:19.540 --> 00:00:21.660
+Pensez à un immeuble de bureau avec un seul bureau d'accueil.
+
+00:00:22.160 --> 00:00:25.440
+Lorsqu'une foule arrive, vous ne demandez pas à un réceptionniste de travailler dix fois plus vite.
+
+00:00:25.880 --> 00:00:27.920
+Vous ouvrez davantage de bureaux identiques et partagez la file d'attente.
+
+00:00:27.920 --> 00:00:32.160
+A la fin de cet épisode, vous comprendrez comment les ensembles de machines virtuelles Azure font exactement cela,
+
+00:00:32.280 --> 00:00:35.600
+avec les machines virtuelles, le routage du trafic et la croissance automatique.
+
+00:00:37.320 --> 00:00:39.600
+Le problème, c'est qu'une seule machine virtuelle a une limite fixe.
+
+00:00:40.040 --> 00:00:44.800
+Bienvenue dans un nouvel épisode de Microsoft Knowledge Nuggets ici sur M365FM, je suis Mirko Peters.
+
+00:00:45.220 --> 00:00:48.480
+Avant de parler des ensembles de machines virtuelles, imaginons une machine virtuelle Azure classique.
+
+00:00:49.000 --> 00:00:51.800
+Une machine virtuelle est tout simplement un ordinateur que vous louez dans le cloud de Microsoft.
+
+00:00:52.160 --> 00:00:56.060
+Vous choisissez sa taille, installez un système d'exploitation, placez votre application dessus et laissez les gens se connecter.
+
+00:00:56.060 --> 00:00:58.000
+Pour un petit outil interne, cela fonctionne très bien.
+
+00:00:58.260 --> 00:00:58.900
+Mais voilà le problème.
+
+00:00:59.580 --> 00:01:01.200
+Cette machine virtuelle unique a une limite stricte.
+
+00:01:01.480 --> 00:01:05.060
+Elle ne dispose que d'une puissance de processeur, d'une mémoire, d'une vitesse de disque et d'une capacité réseau limite.
+
+00:01:05.460 --> 00:01:08.460
+Votre application peut fonctionner parfaitement à 9h du matin avec 20 personnes,
+
+00:01:08.560 --> 00:01:11.900
+puis avoir du mal à midi lorsque des milliers de personnes arrivent après une campagne d'email ou un lancement de produit.
+
+00:01:12.980 --> 00:01:14.700
+La machine virtuelle ne se développe pas lorsque le trafic augmente.
+
+00:01:15.220 --> 00:01:18.880
+Lorsque la demande dépasse ce qu'un ordinateur peut gérer, les demandes commencent à faire la queue.
+
+00:01:19.420 --> 00:01:21.960
+Les pages web se chargent lentement, les API renvoient des erreurs,
+
+00:01:21.960 --> 00:01:24.960
+et les pages de paiement expirent au moment même où les clients veulent payer.
+
+00:01:25.460 --> 00:01:27.100
+L'application n'est pas en panne mais elle ne peut pas suivre.
+
+00:01:27.540 --> 00:01:29.880
+Vous pouvez choisir une machine virtuelle plus grande dès le départ,
+
+00:01:29.980 --> 00:01:31.480
+ce qui donne à une machine plus de processeur et de mémoire.
+
+00:01:31.640 --> 00:01:33.260
+C'est une mise à l'échelle verticale ou une mise à l'échelle verticale.
+
+00:01:33.520 --> 00:01:35.780
+C'est comme remplacer un petit bureau d'accueil par un beaucoup plus grand
+
+00:01:35.780 --> 00:01:37.920
+et donner à la réceptionniste un ordinateur plus rapide.
+
+00:01:38.680 --> 00:01:40.140
+Cela aide, mais cela a des limites.
+
+00:01:40.440 --> 00:01:42.700
+Une machine virtuelle ne peut être aussi grande que celle offerte par Azure.
+
+00:01:42.960 --> 00:01:45.320
+Et changer la taille nécessite un redémarrage qui interrompt votre application.
+
+00:01:45.720 --> 00:01:47.700
+Plus important encore, vous dépendez toujours d'un seul ordinateur.
+
+00:01:47.700 --> 00:01:50.240
+Si cet ordinateur tombe en panne, votre application n'a nulle part où aller.
+
+00:01:50.440 --> 00:01:51.540
+Vient ensuite le problème financier.
+
+00:01:51.860 --> 00:01:53.920
+Si vous achetez suffisamment d'énergie pour vos heures de pointe,
+
+00:01:54.000 --> 00:01:56.500
+cette machine virtuelle plus grande continue de fonctionner pendant les heures creuses.
+
+00:01:56.920 --> 00:01:58.300
+A deux heures du matin, elle est presque inactive,
+
+00:01:58.440 --> 00:02:00.220
+mais vous payez quand même la capacité de réserve.
+
+00:02:01.080 --> 00:02:03.060
+Au lieu d'agrandir un ordinateur, vous en ajoutez d'autres,
+
+00:02:03.160 --> 00:02:05.180
+exécutant la même application à...
+
+00:02:05.180 --> 00:02:07.220
+Ce qu'on appelle la mise à l'échelle horizontale ou la mise à l'échelle horizontale.
+
+00:02:07.300 --> 00:02:08.720
+Une machine virtuelle devient deux, puis quatre,
+
+00:02:08.820 --> 00:02:10.140
+et puis plus à mesure que la demande augmente.
+
+00:02:10.540 --> 00:02:12.080
+Chaque machine virtuelle prend une part du travail,
+
+00:02:12.380 --> 00:02:14.640
+tandis que les copies déjà en cours d'exécution continuent de faire leur travail.
+
+00:02:14.640 --> 00:02:16.700
+La meilleure configuration est une application sans état.
+
+00:02:17.040 --> 00:02:18.280
+Ne laissez pas ce terme vous effrayer.
+
+00:02:18.620 --> 00:02:20.800
+Cela signifie simplement que n'importe quelle copie de votre application
+
+00:02:20.800 --> 00:02:22.400
+peut gérer la requête de n'importe quel visiteur
+
+00:02:22.400 --> 00:02:23.980
+sans avoir besoin de mémoriser des éléments locaux.
+
+00:02:24.780 --> 00:02:27.600
+La prochaine requête web d'un visiteur peut atteindre n'importe quelle machine virtuelle
+
+00:02:27.600 --> 00:02:28.760
+sans perturber son expérience.
+
+00:02:29.240 --> 00:02:32.000
+Par exemple, vos serveurs web peuvent stocker des fichiers dans un stockage partagé
+
+00:02:32.000 --> 00:02:34.140
+et les données claires dans une base de données en dehors de la machine virtuelle.
+
+00:02:34.660 --> 00:02:36.300
+Chaque serveur peut alors répondre à la même requête.
+
+00:02:36.780 --> 00:02:38.560
+Si une copie disparaît, les autres continuent.
+
+00:02:38.940 --> 00:02:41.740
+Gérer manuellement plusieurs machines virtuelles distinctes devient vite fatigant.
+
+00:02:42.060 --> 00:02:44.500
+Vous devez trouver un moyen de créer la même machine à plusieurs reprises,
+
+00:02:44.500 --> 00:02:45.920
+de maintenir la cohérence de la configuration
+
+00:02:45.920 --> 00:02:48.400
+et de modifier le nombre de machines sans traiter chaque machine virtuelle
+
+00:02:48.400 --> 00:02:49.920
+comme un projet distinct, comme un projet distinct.
+
+00:02:50.660 --> 00:02:52.860
+Ce qui est réellement un groupe de machines virtuelles identiques.
+
+00:02:53.440 --> 00:02:56.220
+La pépite de connaissance du jour porte sur les groupes de machines virtuelles identiques,
+
+00:02:56.340 --> 00:02:57.840
+souvent abrégés en VMSS.
+
+00:02:58.220 --> 00:02:59.820
+Qu'est-ce que cela signifie exactement ?
+
+00:02:59.820 --> 00:03:02.860
+Cela donne à Azure un ensemble partagé d'instructions pour un groupe de machines virtuelles.
+
+00:03:03.380 --> 00:03:04.840
+Au lieu de créer chaque machine individuellement,
+
+00:03:04.960 --> 00:03:06.720
+vous choisissez la configuration de départ une seule fois
+
+00:03:06.720 --> 00:03:10.120
+et Azure crée les instances de machines virtuelles à partir de cette configuration selon vos besoins.
+
+00:03:10.560 --> 00:03:12.760
+Voici une façon simple de voir les choses, un peu comme une boulangerie.
+
+00:03:12.760 --> 00:03:15.200
+Une boulangerie a une recette pour son pain,
+
+00:03:15.400 --> 00:03:17.360
+une liste d'ingrédients et plusieurs postes de travail.
+
+00:03:18.000 --> 00:03:19.540
+Chaque poste de travail suit la même recette,
+
+00:03:19.880 --> 00:03:21.160
+de sorte que les clients obtiennent le même pain,
+
+00:03:21.440 --> 00:03:22.720
+quel que soit le boulanger qui le prépare.
+
+00:03:23.060 --> 00:03:24.440
+Un groupe de machines virtuelles identiques fonctionne le même.
+
+00:03:24.740 --> 00:03:26.500
+La recette est la configuration de votre machine virtuelle
+
+00:03:26.500 --> 00:03:27.900
+et chaque poste de travail est une instance,
+
+00:03:27.980 --> 00:03:29.380
+ce qui signifie une machine virtuelle au sein de ce groupe.
+
+00:03:29.640 --> 00:03:31.600
+Cette configuration partagée couvre un certain nombre de choses.
+
+00:03:31.740 --> 00:03:33.140
+Vous choisissez l'image du système d'exploitation
+
+00:03:33.140 --> 00:03:34.300
+et la taille de chaque machine virtuelle,
+
+00:03:34.380 --> 00:03:36.380
+y compris la quantité de processeurs et de mémoires dont elle dispose.
+
+00:03:36.900 --> 00:03:38.700
+Vous définissez la mise en réseau, les disques et tous les logiciels
+
+00:03:38.700 --> 00:03:39.580
+dont votre application a besoin.
+
+00:03:39.580 --> 00:03:42.200
+Azure utilise ensuite ses paramètres chaque fois qu'il ajoute une autre instance
+
+00:03:42.200 --> 00:03:43.100
+que vous la déclenchiez manuellement
+
+00:03:43.100 --> 00:03:44.820
+ou qu'une règle de mise à l'échelle automatique s'active.
+
+00:03:45.860 --> 00:03:47.220
+Cela permet de maintenir la cohérence du groupe.
+
+00:03:47.480 --> 00:03:49.720
+Sans groupe identique, vous pourriez créer trois machines virtuelles distinctes
+
+00:03:49.720 --> 00:03:50.920
+en espérant qu'elles correspondent toutes.
+
+00:03:51.300 --> 00:03:52.980
+L'une pourrait avoir un paramètre des disques différents,
+
+00:03:53.120 --> 00:03:54.320
+une autre pourrait ne pas de mise à jour d'application.
+
+00:03:54.720 --> 00:03:56.660
+Quelqu'un pourrait modifier une règle réseau sur une seule machine
+
+00:03:56.660 --> 00:03:58.960
+sans s'en rendre compte jusqu'à ce que les utilisateurs rencontrent des problèmes.
+
+00:03:59.980 --> 00:04:01.780
+Avec un groupe identique, vous gérez l'ensemble du groupe
+
+00:04:01.780 --> 00:04:03.060
+via un livre de règles partagées.
+
+00:04:03.840 --> 00:04:05.600
+Cela ne signifie pas que tout reste figé indéfiniment.
+
+00:04:05.600 --> 00:04:07.520
+Vous pouvez mettre à jour le modèle du groupe identique,
+
+00:04:07.640 --> 00:04:09.480
+modifier l'image où la configuration est contrôlée.
+
+00:04:09.720 --> 00:04:12.180
+La manière dont ces modifications atteignent les instances de machines virtuelles.
+
+00:04:12.480 --> 00:04:13.540
+Mais le point de départ reste clair.
+
+00:04:14.760 --> 00:04:17.580
+Chaque nouvelle machine doit arriver prête à faire le même travail que les autres.
+
+00:04:17.960 --> 00:04:19.060
+Vous pouvez utiliser Windows ou Linux.
+
+00:04:19.580 --> 00:04:20.980
+Azure fournit des images de la place de marché
+
+00:04:20.980 --> 00:04:22.520
+qui sont des images de démarrage prêtes à l'emploi
+
+00:04:22.520 --> 00:04:25.140
+telles que Windows Server ou des versions Linux courantes.
+
+00:04:25.700 --> 00:04:27.500
+Si votre entreprise a besoin de sa propre configuration approuvée,
+
+00:04:27.600 --> 00:04:28.960
+vous pouvez également utiliser une image personnalisée
+
+00:04:28.960 --> 00:04:29.940
+stockée dans Azure Compute Galerie
+
+00:04:29.940 --> 00:04:31.340
+qui vous permet de préparer une image avec votre application,
+
+00:04:31.460 --> 00:04:33.620
+vos paramètres et votre application, vos paramètres et vos outils approuvés déjà inclus
+
+00:04:33.620 --> 00:04:36.660
+puis de l'utiliser comme source pour l'ensemble du groupe identique.
+
+00:04:36.780 --> 00:04:39.040
+Cela est important lorsqu'une nouvelle machine virtuelle doit apparaître rapide.
+
+00:04:39.280 --> 00:04:41.380
+Vous ne voulez pas qu'un ordinateur vide arrive pendant une période chargée
+
+00:04:41.380 --> 00:04:43.280
+pendant laquelle quelqu'un installe manuellement un logiciel
+
+00:04:43.280 --> 00:04:44.400
+et que les clients attendent.
+
+00:04:44.800 --> 00:04:46.720
+La nouvelle instance a besoin du bon système d'exploitation,
+
+00:04:46.860 --> 00:04:48.660
+de la bonne application et des bons paramètres de connexion
+
+00:04:48.660 --> 00:04:49.620
+dès sa création par Azure.
+
+00:04:50.200 --> 00:04:53.300
+Un groupe identique en soi n'ajoute pas de frais de service distincts.
+
+00:04:53.400 --> 00:04:54.940
+Vous payez toujours pour ce qui s'exécute en dessous,
+
+00:04:55.300 --> 00:04:56.840
+y compris le temps de calcul de la machine virtuelle,
+
+00:04:56.920 --> 00:04:58.080
+le stockage et l'utilisation du réseau.
+
+00:04:58.480 --> 00:04:59.900
+Si le groupe passe de 2 à 10 machines virtuelles,
+
+00:04:59.900 --> 00:05:01.760
+vous payez pour une capacité de machine virtuelle plus importante
+
+00:05:01.760 --> 00:05:03.860
+car davantage de machines sont en cours d'exécution.
+
+00:05:03.900 --> 00:05:04.780
+Lorsqu'il diminue à nouveau,
+
+00:05:04.880 --> 00:05:06.980
+ses coûts d'exploitation diminuent avec les instances supprimées.
+
+00:05:07.440 --> 00:05:08.780
+La limite de taille dépend du type d'image.
+
+00:05:09.200 --> 00:05:10.400
+Les groupes identiques peuvent prendre en charge
+
+00:05:10.400 --> 00:05:11.980
+jusqu'à 1.0 instance de machine virtuelle
+
+00:05:11.980 --> 00:05:13.380
+avec une image de la place de marché standard
+
+00:05:13.380 --> 00:05:15.000
+ou une image personnalisée d'Azure Compute Gallery.
+
+00:05:15.660 --> 00:05:17.540
+Si vous avez créé l'ensemble à partir d'une image gérée,
+
+00:05:17.620 --> 00:05:18.900
+la limite est de 600 instances.
+
+00:05:19.420 --> 00:05:22.080
+La plupart des configurations pour débutants sont loin d'atteindre ces deux chiffres,
+
+00:05:22.180 --> 00:05:24.600
+mais l'ensemble de mise à l'échelle peut gérer bien plus que quelques serveurs web.
+
+00:05:25.080 --> 00:05:26.620
+Ainsi, l'ensemble de mise à l'échelle de machine virtuelle
+
+00:05:26.620 --> 00:05:28.100
+fournit à Azure la recette, fournit à Azure la recette
+
+00:05:28.100 --> 00:05:28.920
+et lui permet de créer glucose.
+
+00:05:29.260 --> 00:05:31.320
+Cependant, des nœuds de calcul identiques ne sont d'aucune utilité
+
+00:05:31.320 --> 00:05:32.940
+si les requêtes entrantes atterrissent sur le mauvais nœud
+
+00:05:32.940 --> 00:05:34.600
+ou continuent d'atterrir sur un nœud qui ne fonctionne plus.
+
+00:05:34.880 --> 00:05:36.860
+Comment les requêtes parviennent-elles aux instances saines ?
+
+00:05:36.860 --> 00:05:38.580
+Un ensemble de mise à l'échelle crée donc les nœuds de calcul,
+
+00:05:38.920 --> 00:05:40.860
+mais il faut quand même que quelque chose dirige les visiteurs vers eux.
+
+00:05:41.240 --> 00:05:43.140
+Pensez à une réceptionniste dans un bureau très fréquenté.
+
+00:05:43.600 --> 00:05:44.840
+Les visiteurs arrivent à une réception
+
+00:05:44.840 --> 00:05:47.920
+et la réceptionniste envoie chaque personne vers un membre du personnel libre
+
+00:05:47.920 --> 00:05:49.400
+au lieu d'envoyer tout le monde dans la même pièce.
+
+00:05:49.400 --> 00:05:52.900
+Dans Azure, cette réception est généralement un équilibreur de charge.
+
+00:05:53.360 --> 00:05:55.020
+Un équilibreur de charge reçoit le trafic entrant
+
+00:05:55.020 --> 00:05:57.440
+et envoie chaque nouvelle connexion à l'une des instances de machine virtuelle
+
+00:05:57.440 --> 00:05:58.400
+de l'ensemble de mise à l'échelle.
+
+00:05:59.240 --> 00:06:00.360
+Pour le trafic réseau de base,
+
+00:06:00.740 --> 00:06:03.300
+l'équilibreur de charge Azure gère cette tâche au niveau du réseau
+
+00:06:03.300 --> 00:06:05.240
+en traitant le trafic comme TCP ou UDP
+
+00:06:05.240 --> 00:06:07.740
+sans examiner en profondeur la requête du site web elle-même.
+
+00:06:08.660 --> 00:06:11.140
+Pour de nombreuses applications, c'est exactement ce dont vous avez besoin.
+
+00:06:11.540 --> 00:06:13.640
+Une requête arrive, Azure choisit une machine virtuelle saine
+
+00:06:13.640 --> 00:06:14.700
+et la requête se poursuit.
+
+00:06:15.260 --> 00:06:16.780
+Les applications web ont parfois besoin de plus de comptes.
+
+00:06:16.980 --> 00:06:18.860
+Vous souhaitez peut-être que le trafic d'une adresse de site web
+
+00:06:18.860 --> 00:06:21.760
+atteigne une application, tandis qu'une autre adresse atteint une autre application.
+
+00:06:22.200 --> 00:06:24.760
+Vous pouvez avoir besoin qu'Azure gère la connexion HTTPS sécurisée
+
+00:06:24.760 --> 00:06:26.480
+avant que le trafic n'atteigne vos machines virtuelles.
+
+00:06:27.240 --> 00:06:29.360
+Azure Application Gateway convient à ce type de tâche
+
+00:06:29.360 --> 00:06:32.700
+car il comprend le trafic web, y compris HTTP et HTTPS.
+
+00:06:33.360 --> 00:06:34.780
+Azure Load Balancer agit donc davantage
+
+00:06:34.780 --> 00:06:36.360
+comme un directeur de trafic pour les connexions réseau.
+
+00:06:36.700 --> 00:06:38.520
+Tandis qu'Application Gateway peut lire la requête web
+
+00:06:38.520 --> 00:06:39.780
+et appliquer des règles de site web,
+
+00:06:40.400 --> 00:06:41.800
+aucun de ces outils ne doit envoyer du visiteur
+
+00:06:41.800 --> 00:06:43.080
+vers une machine virtuelle qui ne peut pas répondre.
+
+00:06:43.380 --> 00:06:44.680
+Cela nous amène aux sondes d'intégrité.
+
+00:06:45.140 --> 00:06:46.760
+Une sonde d'intégrité vérifie régulièrement
+
+00:06:46.760 --> 00:06:48.340
+si une instance répond de la manière attendue.
+
+00:06:48.860 --> 00:06:51.520
+Il peut tester un port ou appeler une simple page d'intégrité dans votre application.
+
+00:06:52.300 --> 00:06:53.800
+Lorsqu'une instance échoue à cette vérification,
+
+00:06:54.000 --> 00:06:56.040
+l'équilibreur de charge cesse de lui envoyer du nouveau trafic.
+
+00:06:56.540 --> 00:06:58.220
+Imaginez qu'un serveur rencontre un problème avec son application.
+
+00:06:58.660 --> 00:07:00.300
+La machine virtuelle peut toujours être allumée,
+
+00:07:00.520 --> 00:07:02.640
+mais son site web peut renvoyer une erreur ou cesser de répondre.
+
+00:07:03.740 --> 00:07:04.760
+Sans vérification d'intégrité,
+
+00:07:04.860 --> 00:07:07.060
+les requêtes entrantes peuvent continuer à atteindre cette machine défectueuse.
+
+00:07:07.480 --> 00:07:10.300
+Avec une sonde d'intégrité, Azure identifie la réponse ayant échoué
+
+00:07:10.300 --> 00:07:12.820
+et dirige les nouveaux visiteurs vers des instances saines à la place.
+
+00:07:13.820 --> 00:07:15.680
+La machine virtuelle défectueuse ne disparaît pas simplement
+
+00:07:15.680 --> 00:07:16.840
+parce que le trafic cesse de l'atteindre.
+
+00:07:16.840 --> 00:07:18.660
+Vous pouvez toujours l'examiner ou la réparer,
+
+00:07:19.100 --> 00:07:21.020
+mais les clients l'évitent tant qu'elle ne peut pas faire son travail.
+
+00:07:21.620 --> 00:07:22.580
+Cette séparation est importante.
+
+00:07:22.920 --> 00:07:24.800
+Une machine peut exister sans recevoir de trafic en direct
+
+00:07:24.800 --> 00:07:26.440
+tant qu'elle n'a pas réussi à nouveau son contrôle d'intégrité.
+
+00:07:28.000 --> 00:07:28.920
+Une autre question se pose.
+
+00:07:29.280 --> 00:07:31.800
+Que se passe-t-il si le problème affecte plusieurs machines virtuelles à la fois ?
+
+00:07:31.800 --> 00:07:33.800
+Azure exécute du matériel physique au sein de régions
+
+00:07:33.800 --> 00:07:35.640
+et toutes les machines virtuelles ne doivent pas se trouver
+
+00:07:35.640 --> 00:07:37.500
+sur le même groupe matériel ou au même emplacement physique.
+
+00:07:38.360 --> 00:07:39.860
+Un domaine de panne sépare les instances
+
+00:07:39.860 --> 00:07:41.480
+de sorte qu'une défaillance matérielle
+
+00:07:41.480 --> 00:07:42.800
+ou un événement de maintenance planifié
+
+00:07:42.800 --> 00:07:45.280
+est moins susceptible d'affecter toutes les copies ensemble.
+
+00:07:45.280 --> 00:07:47.780
+Les zones de disponibilité poussent cette idée plus loin.
+
+00:07:48.560 --> 00:07:50.740
+Une zone de disponibilité est un emplacement physique distinct
+
+00:07:50.740 --> 00:07:51.680
+au sein d'une région Azure,
+
+00:07:51.900 --> 00:07:53.920
+avec sa propre alimentation, son propre refroidissement
+
+00:07:53.920 --> 00:07:54.860
+et son propre réseau.
+
+00:07:55.380 --> 00:07:57.080
+Lorsque vous répartissez des instances de groupe identique
+
+00:07:57.080 --> 00:07:58.880
+entre plusieurs zones, une zone peut rencontrer des problèmes
+
+00:07:58.880 --> 00:08:01.100
+tandis que les instances d'une autre zone continuent de gérer le trafic.
+
+00:08:01.600 --> 00:08:02.920
+Un groupe identique seul ne protège pas
+
+00:08:02.920 --> 00:08:04.640
+d'une application de chèque défaillance du centre de données.
+
+00:08:04.960 --> 00:08:06.840
+La protection provient de la manière dont vous placez les instances.
+
+00:08:07.360 --> 00:08:08.760
+Si chaque copie se trouve au même endroit,
+
+00:08:08.900 --> 00:08:10.280
+elle partage le risque de cet endroit.
+
+00:08:11.180 --> 00:08:13.260
+Lorsqu'Azure les répartit sur plusieurs zones de disponibilité,
+
+00:08:13.260 --> 00:08:15.480
+l'application en possède des copies à des endroits d'Ista.
+
+00:08:16.380 --> 00:08:18.180
+Le mode d'orchestration flexible peut également répartir
+
+00:08:18.180 --> 00:08:19.560
+les machines virtuelles sur plusieurs domaines d'erreur
+
+00:08:19.560 --> 00:08:21.300
+d'une région le tout au sein d'une zone de disponibilité.
+
+00:08:21.860 --> 00:08:23.540
+Vous n'avez pas besoin de mémoriser tous les détails de gestion
+
+00:08:23.540 --> 00:08:24.780
+mais souvenez-vous simplement de l'objectif.
+
+00:08:25.300 --> 00:08:27.440
+Ne mettez pas toutes vos copies de travail dans le même panier
+
+00:08:27.440 --> 00:08:29.240
+en espérant que rien ne lui arrive.
+
+00:08:29.840 --> 00:08:31.320
+Le routage du trafic maintient la porte ouverte
+
+00:08:31.320 --> 00:08:32.960
+même lorsqu'une instance ne peut pas servir les visiteurs.
+
+00:08:33.660 --> 00:08:35.720
+La question suivante est de savoir comment Azure décide
+
+00:08:35.720 --> 00:08:37.320
+quand le bâtiment a besoin de plus de portes ouvertes
+
+00:08:37.320 --> 00:08:38.760
+et quand il peut enfermer quelques-unes à nouveau.
+
+00:08:38.760 --> 00:08:40.900
+Mise à l'échelle automatique en ajoutant et en supprimant
+
+00:08:40.900 --> 00:08:42.800
+des instances de machines virtuelles afin que le trafic puisse atteindre
+
+00:08:42.800 --> 00:08:43.640
+une machine virtuelle saine.
+
+00:08:43.960 --> 00:08:45.400
+Mais comment Azure sait-il quand vous avez besoin
+
+00:08:45.400 --> 00:08:47.220
+de plus de machines virtuelles en premier lieu ?
+
+00:08:47.220 --> 00:08:48.700
+C'est là qu'intervient la mise à l'échelle automatique.
+
+00:08:49.020 --> 00:08:50.680
+Elle surveille la demande sur votre groupe de mise à l'échelle
+
+00:08:50.680 --> 00:08:52.520
+et modifie le nombre d'instances en cours d'exécution
+
+00:08:52.520 --> 00:08:53.460
+dans les limites que vous définissez.
+
+00:08:53.820 --> 00:08:54.660
+Vous décidez d'un nombre minimal.
+
+00:08:55.080 --> 00:08:56.460
+Il s'agit du nombre minimal de machines virtuelles
+
+00:08:56.460 --> 00:08:58.020
+et continue d'exécuter même lorsque le trafic est faible.
+
+00:08:58.400 --> 00:08:59.700
+Vous définissez également un maximum,
+
+00:08:59.940 --> 00:09:01.660
+un plafond strict et qu'Azure ne peut pas dépasser,
+
+00:09:01.660 --> 00:09:03.140
+quelle que soit la montée en puissance de la demande.
+
+00:09:03.940 --> 00:09:05.840
+Ces deux chiffres vous protègent dans des directions opposées.
+
+00:09:06.240 --> 00:09:07.560
+La règle minimale garantit que votre application
+
+00:09:07.560 --> 00:09:09.120
+dispose toujours d'une certaine capacité d'exécution
+
+00:09:09.120 --> 00:09:09.640
+lorsqu'une requête aille.
+
+00:09:09.960 --> 00:09:11.280
+La règle maximale empêche une mauvaise règle
+
+00:09:11.280 --> 00:09:12.420
+ou un pic de trafic inattendu
+
+00:09:12.420 --> 00:09:13.740
+de faire tourner plus de machines virtuelles
+
+00:09:13.740 --> 00:09:14.560
+que votre budget ne le permet.
+
+00:09:15.360 --> 00:09:16.900
+Entre ces limites, Azure suit des règles.
+
+00:09:17.520 --> 00:09:19.800
+Une règle type examine l'utilisation moyenne du processeur
+
+00:09:19.800 --> 00:09:20.800
+sur l'ensemble de mise à l'échelle.
+
+00:09:21.260 --> 00:09:22.700
+Vous pouvez décider que si le processeur reste au-dessus
+
+00:09:22.700 --> 00:09:24.080
+d'un certain niveau pendant une durée définie,
+
+00:09:24.240 --> 00:09:25.860
+Azure ajoute des machines virtuelles supplémentaires.
+
+00:09:26.340 --> 00:09:27.340
+Imaginez quatre machines virtuelles
+
+00:09:27.340 --> 00:09:28.280
+gérant cette web très fréquente.
+
+00:09:28.700 --> 00:09:30.240
+Si elle fonctionne toute presque à pleine capacité
+
+00:09:30.240 --> 00:09:30.940
+pendant plusieurs minutes,
+
+00:09:31.040 --> 00:09:32.320
+l'ajout d'une cinquième ou d'une sixième
+
+00:09:32.320 --> 00:09:33.960
+donne une marge de manœuvre à la charge de travail.
+
+00:09:34.560 --> 00:09:36.540
+Chaque machine gère une part plus faible du trafic entrant.
+
+00:09:37.420 --> 00:09:38.740
+Lorsque la période de pointe prend fin,
+
+00:09:38.820 --> 00:09:40.260
+la règle inverse peut supprimer des instances.
+
+00:09:40.640 --> 00:09:42.220
+Par exemple, si le processeur moyen reste faible
+
+00:09:42.220 --> 00:09:42.860
+suffisamment longtemps,
+
+00:09:43.240 --> 00:09:44.280
+Azure effectue une mise à l'échelle.
+
+00:09:44.760 --> 00:09:46.220
+Il supprime les machines virtuelles inutiles,
+
+00:09:46.320 --> 00:09:47.520
+laissant ainsi suffisamment de capacité
+
+00:09:47.520 --> 00:09:48.220
+pour le trafic actuel
+
+00:09:48.220 --> 00:09:49.000
+sans payer pour des machines
+
+00:09:49.000 --> 00:09:50.040
+qui restent principalement inactives.
+
+00:09:50.360 --> 00:09:51.720
+Le processeur n'est qu'un signal parmi d'autres.
+
+00:09:51.720 --> 00:09:53.300
+La mise à l'échelle automatique d'Azure
+
+00:09:53.300 --> 00:09:54.720
+peut utiliser des mesures basées sur l'hôte
+
+00:09:54.720 --> 00:09:55.660
+telles que le trafic réseau,
+
+00:09:55.780 --> 00:09:56.480
+les lectures sur disque
+
+00:09:56.480 --> 00:09:57.360
+et les crédits de processeur
+
+00:09:57.360 --> 00:09:58.700
+pour les types de machines virtuelles pris en charge.
+
+00:09:59.040 --> 00:10:00.780
+Vous pouvez également extraire des données plus détaillées
+
+00:10:00.780 --> 00:10:02.120
+de l'intérieur de la machine virtuelle
+
+00:10:02.120 --> 00:10:03.040
+ou de l'application elle-même.
+
+00:10:03.380 --> 00:10:04.420
+Cela signifie que vous pouvez évoluer
+
+00:10:04.420 --> 00:10:05.300
+en fonction de la pression réelle
+
+00:10:05.300 --> 00:10:06.180
+ressentie par vos utilisateurs.
+
+00:10:06.380 --> 00:10:07.580
+Une application web peut réagir
+
+00:10:07.580 --> 00:10:08.260
+à des temps de réponse lents.
+
+00:10:08.740 --> 00:10:09.740
+Un système qui traite les messages
+
+00:10:09.740 --> 00:10:11.040
+peut réagir au nombre d'éléments en attente
+
+00:10:11.040 --> 00:10:11.780
+dans une file d'attente.
+
+00:10:12.240 --> 00:10:13.440
+Si le travail s'accumule plus vite
+
+00:10:13.440 --> 00:10:14.400
+que vos machines virtuelles actuelles
+
+00:10:14.400 --> 00:10:14.960
+ne peuvent le gérer,
+
+00:10:15.260 --> 00:10:16.300
+l'ajout de travailleurs supplémentaires
+
+00:10:16.300 --> 00:10:17.320
+permet de vider la file d'attente
+
+00:10:17.320 --> 00:10:18.320
+avant qu'elle ne devienne un long délai.
+
+00:10:19.060 --> 00:10:19.880
+Toutes les périodes de pointe
+
+00:10:19.880 --> 00:10:20.700
+ne surviennent pas de nulle part.
+
+00:10:21.140 --> 00:10:22.780
+De nombreuses entreprises connaissent leur schéma.
+
+00:10:23.680 --> 00:10:24.500
+Le personnel se connecte
+
+00:10:24.500 --> 00:10:25.440
+au début de la journée de travail.
+
+00:10:25.840 --> 00:10:27.120
+Un rapport mensuel crée une ruée,
+
+00:10:27.360 --> 00:10:28.160
+une boutique en ligne,
+
+00:10:28.360 --> 00:10:29.380
+attend plus de visiteurs
+
+00:10:29.380 --> 00:10:30.640
+avant une vente prévue.
+
+00:10:32.260 --> 00:10:33.080
+La mise à l'échelle automatique
+
+00:10:33.080 --> 00:10:33.940
+basée sur la planification
+
+00:10:33.940 --> 00:10:34.600
+se prépare à ses ventes.
+
+00:10:34.800 --> 00:10:35.240
+Au lieu d'attendre
+
+00:10:35.240 --> 00:10:36.320
+que les machines virtuelles existantes
+
+00:10:36.320 --> 00:10:37.140
+rencontrent des difficultés,
+
+00:10:37.220 --> 00:10:37.860
+vous demandez à Azure
+
+00:10:37.860 --> 00:10:38.820
+d'augmenter le nombre d'instances
+
+00:10:43.440 --> 00:10:44.480
+car les nouvelles machines virtuelles
+
+00:10:44.480 --> 00:10:45.140
+ne sont pas instantanées.
+
+00:10:45.280 --> 00:10:45.940
+Azure a besoin de temps
+
+00:10:45.940 --> 00:10:46.900
+pour créer la machine virtuelle,
+
+00:10:47.160 --> 00:10:48.100
+démarrer le système d'exploitation
+
+00:10:48.100 --> 00:10:49.000
+et démarrer votre application.
+
+00:10:49.460 --> 00:10:50.440
+Si votre application a besoin
+
+00:10:50.440 --> 00:10:51.000
+de quelques minutes
+
+00:10:51.000 --> 00:10:52.120
+avant de pouvoir accepter les requêtes,
+
+00:10:52.240 --> 00:10:53.280
+une règle qui ne réagit qu'une fois
+
+00:10:53.280 --> 00:10:54.540
+que le processeur a atteint sa limite
+
+00:10:54.540 --> 00:10:55.380
+peut arriver trop tard.
+
+00:10:55.960 --> 00:10:56.840
+Donnez à vos règles de mise à l'échelle
+
+00:10:56.840 --> 00:10:57.540
+suffisamment de marge bas.
+
+00:10:57.800 --> 00:10:58.400
+Pour les schémas connus,
+
+00:10:58.520 --> 00:10:59.480
+utilisez des planifications.
+
+00:11:00.180 --> 00:11:01.080
+Pour les demandes changeantes,
+
+00:11:01.240 --> 00:11:01.940
+utilisez des métriques
+
+00:11:01.940 --> 00:11:03.120
+qui donnent un avertissement précoce,
+
+00:11:03.200 --> 00:11:03.620
+puis testez.
+
+00:11:03.800 --> 00:11:04.880
+Car une règle qui semble correcte
+
+00:11:04.880 --> 00:11:05.240
+sur le papier
+
+00:11:05.240 --> 00:11:06.020
+peut réagir trop lentement
+
+00:11:06.020 --> 00:11:07.140
+ou ajouter plus de machines virtuelles
+
+00:11:07.140 --> 00:11:07.740
+que la charge de travail
+
+00:11:07.740 --> 00:11:08.160
+dans un raymond.
+
+00:11:08.300 --> 00:11:09.120
+Azure peut également utiliser
+
+00:11:09.120 --> 00:11:10.140
+la mise à l'échelle automatique prédit.
+
+00:11:10.520 --> 00:11:11.160
+Elle étudie les modèles
+
+00:11:11.160 --> 00:11:11.980
+d'utilisation passés
+
+00:11:11.980 --> 00:11:12.880
+et prépare la capacité
+
+00:11:12.880 --> 00:11:14.280
+en prévision de la demande prévue.
+
+00:11:14.540 --> 00:11:15.080
+Elle ne remplace pas
+
+00:11:15.080 --> 00:11:15.700
+vos propres limites
+
+00:11:15.700 --> 00:11:16.660
+ou votre propre surveillance,
+
+00:11:16.800 --> 00:11:17.300
+mais elle est utile
+
+00:11:17.300 --> 00:11:18.120
+lorsque le trafic suit
+
+00:11:18.120 --> 00:11:18.980
+des modèles reproductibles
+
+00:11:18.980 --> 00:11:19.720
+qu'Azure peut reconnaître.
+
+00:11:20.020 --> 00:11:21.200
+Le langage autour de la mise à l'échelle
+
+00:11:21.200 --> 00:11:21.920
+peut prêter à confusion,
+
+00:11:22.100 --> 00:11:23.100
+alors gardez ces deux termes clairs.
+
+00:11:23.400 --> 00:11:24.200
+La mise à l'échelle horizontale
+
+00:11:24.200 --> 00:11:25.160
+signifie l'ajout d'instances de machines.
+
+00:11:25.320 --> 00:11:26.320
+La mise à l'échelle verticale
+
+00:11:26.320 --> 00:11:26.880
+signifie la suppression
+
+00:11:26.880 --> 00:11:27.520
+d'installation virtual.
+
+00:11:27.640 --> 00:11:28.460
+Aucune de ces deux méthodes
+
+00:11:28.460 --> 00:11:29.080
+ne modifie la taille
+
+00:11:29.080 --> 00:11:30.000
+d'une machine virtuelle existante,
+
+00:11:30.080 --> 00:11:30.520
+uniquement le nombre.
+
+00:11:30.700 --> 00:11:31.340
+Les nouvelles instances
+
+00:11:31.340 --> 00:11:31.920
+démarrent à partir
+
+00:11:31.920 --> 00:11:32.640
+de la même configuration
+
+00:11:32.640 --> 00:11:33.500
+que celle que vous avez définie,
+
+00:11:33.520 --> 00:11:33.920
+ce qui garantit
+
+00:11:33.920 --> 00:11:34.460
+que tout reste prévisible.
+
+00:11:34.580 --> 00:11:35.360
+Vous pouvez également modifier
+
+00:11:35.360 --> 00:11:36.540
+vous-même le nombre d'instances.
+
+00:11:36.920 --> 00:11:37.580
+Un événement planifié
+
+00:11:37.580 --> 00:11:38.400
+commence peut-être dans une heure
+
+00:11:38.400 --> 00:11:38.720
+et vous souhaitez
+
+00:11:38.720 --> 00:11:39.720
+une capacité supplémentaire maintenant.
+
+00:11:39.940 --> 00:11:40.800
+Vous pouvez augmenter manuellement
+
+00:11:40.800 --> 00:11:41.900
+le nombre de groupes de mise à l'échelle.
+
+00:11:42.320 --> 00:11:43.200
+Pour les tests ou la maintenance,
+
+00:11:43.300 --> 00:11:44.420
+vous pouvez également le réduire
+
+00:11:44.420 --> 00:11:45.260
+à condition de comprendre
+
+00:11:45.260 --> 00:11:46.020
+ce que cela signifie
+
+00:11:46.020 --> 00:11:46.700
+pour votre application.
+
+00:11:47.260 --> 00:11:48.040
+La mise à l'échelle automatique
+
+00:11:48.040 --> 00:11:48.940
+ne s'active pas automatiquement
+
+00:11:48.940 --> 00:11:49.660
+simplement parce que vous avez
+
+00:11:49.660 --> 00:11:50.520
+créé un groupe de mise à l'échelle.
+
+00:11:51.100 --> 00:11:51.760
+Votre équipe choisit
+
+00:11:51.760 --> 00:11:52.920
+d'utiliser une mise à l'échelle manuelle,
+
+00:11:53.080 --> 00:11:53.720
+des règles planifiées,
+
+00:11:53.800 --> 00:11:54.340
+des règles de métrique
+
+00:11:54.340 --> 00:11:54.900
+ou une mise à l'échelle
+
+00:11:54.900 --> 00:11:55.780
+automatique prédictive.
+
+00:11:56.740 --> 00:11:57.280
+Vous surveillez ensuite
+
+00:11:57.280 --> 00:11:57.700
+les résultats.
+
+00:11:58.040 --> 00:11:58.620
+Azure vous fournit
+
+00:11:58.620 --> 00:11:59.260
+les outils nécessaires.
+
+00:11:59.620 --> 00:12:00.460
+Vos paramètres définissent
+
+00:12:00.460 --> 00:12:01.040
+ce à quoi ressemblent
+
+00:12:01.040 --> 00:12:01.700
+de bonnes performances
+
+00:12:01.700 --> 00:12:02.460
+et un coût raisonnable.
+
+00:12:02.880 --> 00:12:03.880
+Un groupe de mise à l'échelle automatique
+
+00:12:03.880 --> 00:12:04.900
+peut comporter jusqu'à 20 règles
+
+00:12:04.900 --> 00:12:05.620
+de mise à l'échelle automatique.
+
+00:12:06.100 --> 00:12:06.980
+Cela peut paraître beaucoup
+
+00:12:06.980 --> 00:12:08.100
+et cela peut vite devenir compliqué.
+
+00:12:08.640 --> 00:12:09.580
+Commencez par des règles simples
+
+00:12:09.580 --> 00:12:10.580
+qui correspondent à un problème réel
+
+00:12:10.580 --> 00:12:11.060
+que vous comprenez.
+
+00:12:18.940 --> 00:12:19.840
+Vous voulez suffisamment
+
+00:12:19.840 --> 00:12:20.480
+de machines virtuelles
+
+00:12:20.480 --> 00:12:21.140
+pour gérer la demande,
+
+00:12:21.260 --> 00:12:21.920
+pas plus que nécessaire
+
+00:12:21.920 --> 00:12:23.040
+et des règles que quelqu'un d'autre
+
+00:12:23.040 --> 00:12:24.160
+pourra encore lire dans 6 mois.
+
+00:12:25.080 --> 00:12:25.860
+Uniforme et flexible.
+
+00:12:26.300 --> 00:12:27.320
+Le choix du modèle de gestion.
+
+00:12:27.740 --> 00:12:28.620
+La mise à l'échelle automatique
+
+00:12:28.620 --> 00:12:29.920
+gère l'ajout et la suppression de machines.
+
+00:12:30.180 --> 00:12:31.100
+Mais Azure doit toujours savoir
+
+00:12:31.100 --> 00:12:31.960
+comment vous souhaitez gérer
+
+00:12:31.960 --> 00:12:32.900
+les membres du groupe
+
+00:12:32.900 --> 00:12:33.640
+de mise à l'échelle.
+
+00:12:34.160 --> 00:12:34.740
+Ce choix s'appelle
+
+00:12:34.740 --> 00:12:35.700
+le mode d'orchestration.
+
+00:12:36.220 --> 00:12:37.120
+Vous choisissez lorsque vous créez
+
+00:12:37.120 --> 00:12:37.800
+le groupe de mise à l'échelle
+
+00:12:37.800 --> 00:12:38.280
+et vous ne pouvez pas
+
+00:12:38.280 --> 00:12:38.820
+le modifier le terme.
+
+00:12:39.200 --> 00:12:39.880
+Il ne s'agit donc pas
+
+00:12:39.880 --> 00:12:40.820
+d'une petite case à cocher
+
+00:12:40.820 --> 00:12:41.200
+à ignorer.
+
+00:12:41.740 --> 00:12:42.540
+Cela détermine la manière
+
+00:12:42.540 --> 00:12:43.120
+dont Azure traite
+
+00:12:43.120 --> 00:12:43.920
+chaque machine virtuelle du groupe.
+
+00:12:44.160 --> 00:12:45.180
+Il existe deux choix principaux,
+
+00:12:45.460 --> 00:12:46.200
+uniforme et flexible.
+
+00:12:46.760 --> 00:12:47.720
+Uniforme est le modèle classique
+
+00:12:47.720 --> 00:12:48.460
+de groupe de mise à l'échelle.
+
+00:12:48.720 --> 00:12:49.260
+Dans Uniforme,
+
+00:12:49.320 --> 00:12:50.280
+Azure traite l'ensemble du groupe
+
+00:12:50.280 --> 00:12:51.180
+comme une flotte identique.
+
+00:12:51.760 --> 00:12:52.520
+Chaque instance utilise
+
+00:12:52.520 --> 00:12:53.540
+la même taille de machine virtuelle,
+
+00:12:53.700 --> 00:12:54.180
+la même image,
+
+00:12:54.260 --> 00:12:55.280
+la même configuration réseau
+
+00:12:55.280 --> 00:12:56.560
+et la même configuration partagée.
+
+00:12:56.880 --> 00:12:57.440
+Vous pensez d'abord
+
+00:12:57.440 --> 00:12:58.340
+au groupe de mise à l'échelle
+
+00:12:58.340 --> 00:12:59.420
+et non à une seule machine
+
+00:12:59.420 --> 00:13:00.240
+virtuelle qu'il contient.
+
+00:13:00.560 --> 00:13:01.340
+Cela convient à un travail
+
+00:13:01.340 --> 00:13:02.300
+où chaque machine doit effectuer
+
+00:13:02.300 --> 00:13:03.000
+exactement le même travail.
+
+00:13:03.340 --> 00:13:04.260
+Imaginez un site web public
+
+00:13:04.260 --> 00:13:05.280
+avec plusieurs serveurs web
+
+00:13:05.280 --> 00:13:05.780
+derrière lui.
+
+00:13:06.400 --> 00:13:07.380
+Un visiteur peut accéder
+
+00:13:07.380 --> 00:13:08.280
+à n'importe quel serveur
+
+00:13:08.280 --> 00:13:09.140
+car chacun exécute
+
+00:13:09.140 --> 00:13:10.100
+la même version du site web
+
+00:13:10.100 --> 00:13:10.640
+et se connecte
+
+00:13:10.640 --> 00:13:12.000
+au même service de données partagées.
+
+00:13:12.500 --> 00:13:13.080
+Lorsqu'Azure ajoute
+
+00:13:13.080 --> 00:13:13.720
+une nouvelle instance,
+
+00:13:14.000 --> 00:13:14.320
+elle se joint
+
+00:13:14.320 --> 00:13:15.440
+à un autre travailleur correspondant.
+
+00:13:15.820 --> 00:13:16.460
+Uniforme simplifie
+
+00:13:16.460 --> 00:13:16.980
+cette configuration.
+
+00:13:17.380 --> 00:13:18.440
+Vous définissez le modèle une fois
+
+00:13:18.440 --> 00:13:19.600
+et Azure crée des instances
+
+00:13:19.600 --> 00:13:20.900
+correspondantes à partir de celui-ci.
+
+00:13:21.260 --> 00:13:21.740
+Les mises à jour
+
+00:13:21.740 --> 00:13:22.860
+et les modifications de capacités
+
+00:13:22.860 --> 00:13:23.440
+s'appliquent au groupe
+
+00:13:23.440 --> 00:13:24.300
+de mise à l'échelle en tant que groupe,
+
+00:13:24.580 --> 00:13:25.500
+idéal lorsque vous avez besoin
+
+00:13:25.500 --> 00:13:26.100
+de nombreuses copies
+
+00:13:26.100 --> 00:13:26.700
+qui restent identiques.
+
+00:13:26.980 --> 00:13:27.980
+Flexible fonctionne différemment.
+
+00:13:28.360 --> 00:13:29.540
+Grâce à l'orchestration flexible,
+
+00:13:29.640 --> 00:13:30.680
+Azure vous donne plus de contrôle
+
+00:13:30.680 --> 00:13:32.140
+sur les machines virtuelles individuelles
+
+00:13:32.140 --> 00:13:32.860
+tout en les regroupant
+
+00:13:32.860 --> 00:13:33.960
+au sein d'un groupe de mise à l'échelle
+
+00:13:33.960 --> 00:13:34.660
+pour la disponibilité
+
+00:13:34.660 --> 00:13:35.140
+et la mise à l'échelle.
+
+00:13:35.320 --> 00:13:36.280
+Vous gérez les machines virtuelles
+
+00:13:36.280 --> 00:13:37.540
+davantage comme des machines virtuelles
+
+00:13:37.540 --> 00:13:38.140
+Azure normales
+
+00:13:38.140 --> 00:13:39.040
+et non comme des copies strictes
+
+00:13:39.040 --> 00:13:39.980
+avec les mêmes limites ?
+
+00:13:39.980 --> 00:13:40.740
+Cela vous laisse de la place
+
+00:13:40.740 --> 00:13:41.500
+pour les charges de travail
+
+00:13:41.500 --> 00:13:42.420
+où les machines n'ont pas besoin
+
+00:13:42.420 --> 00:13:43.120
+d'être toutes identiques.
+
+00:13:43.420 --> 00:13:43.720
+Par exemple,
+
+00:13:43.780 --> 00:13:44.340
+vous pourriez avoir besoin
+
+00:13:44.340 --> 00:13:44.860
+de mélanger les tailles
+
+00:13:44.860 --> 00:13:45.860
+de machines virtuelles Azure classiques
+
+00:13:45.860 --> 00:13:46.780
+et des machines virtuelles Azure classiques
+
+00:13:46.780 --> 00:13:47.460
+et des machines virtuelles ponctuelles
+
+00:13:47.460 --> 00:13:47.860
+Azure classiques
+
+00:13:47.860 --> 00:13:49.160
+et des machines virtuelles ponctuelles ponctuelles
+
+00:13:49.160 --> 00:13:50.120
+ou de garder un contrôle plus étroit
+
+00:13:50.120 --> 00:13:50.640
+sur certaines machines.
+
+00:13:50.780 --> 00:13:51.700
+Une orchestration flexible
+
+00:13:51.700 --> 00:13:52.900
+peut répartir les machines virtuelles
+
+00:13:52.900 --> 00:13:53.620
+sur les domaines d'erreur
+
+00:13:53.620 --> 00:13:54.080
+d'une région
+
+00:13:54.080 --> 00:13:55.180
+et d'une zone de disponibilité
+
+00:13:55.180 --> 00:13:56.120
+ce qui vous aide à éviter
+
+00:13:56.120 --> 00:13:56.900
+de placer toutes les copies
+
+00:13:56.900 --> 00:13:58.260
+sur le même matériel sous-jacent.
+
+00:13:59.080 --> 00:14:00.400
+Alors lequel choisir ?
+
+00:14:00.400 --> 00:14:01.060
+Pour un débutant,
+
+00:14:01.420 --> 00:14:02.460
+posez-vous une question simple.
+
+00:14:03.440 --> 00:14:04.140
+Construisez-vous un pool
+
+00:14:04.140 --> 00:14:05.080
+reproductible de machines
+
+00:14:05.080 --> 00:14:05.520
+qui effectuent
+
+00:14:05.520 --> 00:14:06.780
+toutes la même tâche ?
+
+00:14:06.780 --> 00:14:07.520
+Si la réponse est oui,
+
+00:14:07.600 --> 00:14:08.480
+un groupe de mise à l'échelle
+
+00:14:08.480 --> 00:14:09.560
+convient souvent très bien.
+
+00:14:11.260 --> 00:14:11.880
+Uniforme peut être
+
+00:14:11.880 --> 00:14:12.580
+un choix naturel
+
+00:14:12.580 --> 00:14:13.340
+pour un front-end web,
+
+00:14:13.460 --> 00:14:14.000
+une couche API
+
+00:14:14.000 --> 00:14:15.040
+ou un groupe de travailleurs
+
+00:14:15.040 --> 00:14:16.320
+qui traitent le même type de tâche
+
+00:14:16.320 --> 00:14:16.920
+en arrière-plan.
+
+00:14:17.840 --> 00:14:18.720
+Chaque instance démarre
+
+00:14:18.720 --> 00:14:20.040
+à partir de la même image approuvée
+
+00:14:20.040 --> 00:14:20.880
+et rejoint le même pool.
+
+00:14:21.260 --> 00:14:21.960
+Si un serveur a besoin
+
+00:14:21.960 --> 00:14:22.820
+d'un logiciel spécial,
+
+00:14:23.020 --> 00:14:24.440
+d'une disposition de disques personnalisés
+
+00:14:24.440 --> 00:14:24.960
+ou d'un rôle unique
+
+00:14:24.960 --> 00:14:25.980
+qu'aucune autre machine ne partage,
+
+00:14:26.160 --> 00:14:26.960
+une machine virtuelle autonome
+
+00:14:26.960 --> 00:14:27.680
+est souvent plus judicieuse.
+
+00:14:28.160 --> 00:14:28.560
+Vous n'avez pas besoin
+
+00:14:28.560 --> 00:14:29.280
+d'un groupe de mise à l'échelle
+
+00:14:29.280 --> 00:14:30.000
+simplement parce que vous avez
+
+00:14:30.000 --> 00:14:30.700
+des machines virtuelles.
+
+00:14:31.060 --> 00:14:31.760
+Un groupe de mise à l'échelle
+
+00:14:31.760 --> 00:14:32.580
+est utile lorsque les copies
+
+00:14:32.580 --> 00:14:33.520
+doivent croître, diminuer
+
+00:14:33.520 --> 00:14:34.620
+et exécuter la même charge de travail.
+
+00:14:35.020 --> 00:14:35.940
+Cela ne transformera pas
+
+00:14:35.940 --> 00:14:36.860
+tous les serveurs en candidats
+
+00:14:36.860 --> 00:14:37.860
+à la mise à l'échelle automatique.
+
+00:14:38.140 --> 00:14:39.040
+Les charges de travail sans état
+
+00:14:39.040 --> 00:14:40.100
+correspondent généralement au MUASP.
+
+00:14:40.340 --> 00:14:41.120
+Un serveur frontal web
+
+00:14:41.120 --> 00:14:41.840
+peut recevoir une requête
+
+00:14:41.840 --> 00:14:42.840
+sur n'importe quelle machine de virtualisme.
+
+00:14:43.180 --> 00:14:44.080
+Une API peut s'exécuter
+
+00:14:44.080 --> 00:14:45.320
+sur plusieurs instances correspondantes.
+
+00:14:45.900 --> 00:14:46.780
+Les tâches de traitement par lot
+
+00:14:46.780 --> 00:14:47.420
+extraient le travail
+
+00:14:47.420 --> 00:14:48.040
+d'une file d'attente,
+
+00:14:48.140 --> 00:14:49.280
+le traite et passent à l'élément suivant.
+
+00:14:49.940 --> 00:14:51.040
+Les tâches de calcul en arrière-plan
+
+00:14:51.040 --> 00:14:51.880
+ajoutent des tâches de traitement
+
+00:14:51.880 --> 00:14:52.880
+lorsqu'il n'y a plus de travail en attente
+
+00:14:52.880 --> 00:14:53.300
+et les supprime
+
+00:14:53.300 --> 00:14:54.040
+lorsque la file d'attente est vide.
+
+00:14:54.200 --> 00:14:54.800
+Ces charges de travail
+
+00:14:54.800 --> 00:14:55.540
+peuvent gérer les allées
+
+00:14:55.540 --> 00:14:56.560
+et venues d'une machine virtuelle.
+
+00:14:56.740 --> 00:14:57.280
+Les charges de travail
+
+00:14:57.280 --> 00:14:57.520
+qui éteint
+
+00:14:57.520 --> 00:14:58.380
+nécessitent plus de réflexion.
+
+00:14:58.740 --> 00:14:59.240
+Si une application
+
+00:14:59.240 --> 00:15:00.200
+stocke des données importantes
+
+00:15:00.200 --> 00:15:01.180
+uniquement sur le disque local
+
+00:15:01.180 --> 00:15:01.980
+d'une machine virtuelle,
+
+00:15:02.160 --> 00:15:03.360
+la suppression de cette machine virtuelle
+
+00:15:03.360 --> 00:15:04.040
+pendant la mise à l'échelle
+
+00:15:04.040 --> 00:15:04.740
+pendant la mise à l'échelle
+
+00:15:04.740 --> 00:15:05.680
+peut supprimer l'accès à ces données.
+
+00:15:05.840 --> 00:15:06.400
+Une base de données,
+
+00:15:06.580 --> 00:15:07.280
+un serveur de fichiers
+
+00:15:07.280 --> 00:15:07.800
+ou une application
+
+00:15:07.800 --> 00:15:08.720
+qui dépend d'une machine
+
+00:15:08.720 --> 00:15:09.560
+tout en gardant à l'esprit
+
+00:15:09.560 --> 00:15:10.420
+nécessite un plan clair
+
+00:15:10.420 --> 00:15:11.080
+pour la réplication
+
+00:15:11.080 --> 00:15:12.080
+et la récupération des données
+
+00:15:12.080 --> 00:15:12.640
+avant de les placer
+
+00:15:12.640 --> 00:15:13.620
+dans un groupe de mise à l'échelle.
+
+00:15:14.140 --> 00:15:15.060
+Une orchestration flexible
+
+00:15:15.060 --> 00:15:15.800
+peut prendre en charge
+
+00:15:15.800 --> 00:15:16.420
+les charges de travail
+
+00:15:16.420 --> 00:15:17.280
+qui nécessitent un contrôle
+
+00:15:17.280 --> 00:15:18.580
+plus individuel des machines virtuelles,
+
+00:15:18.660 --> 00:15:19.800
+y compris les applications avec ETA,
+
+00:15:20.340 --> 00:15:21.000
+mais elles ne suppriment pas
+
+00:15:21.000 --> 00:15:21.800
+la nécessité de planifier
+
+00:15:21.800 --> 00:15:22.460
+l'emplacement des données.
+
+00:15:23.220 --> 00:15:23.960
+Le groupe de mise à l'échelle
+
+00:15:23.960 --> 00:15:24.480
+gère les ordinateurs.
+
+00:15:24.740 --> 00:15:25.900
+Votre application doit toujours gérer
+
+00:15:25.900 --> 00:15:26.400
+les informations
+
+00:15:26.400 --> 00:15:27.480
+que ces ordinateurs utilisent.
+
+00:15:27.840 --> 00:15:28.840
+Vous utilisez peut-être déjà
+
+00:15:28.840 --> 00:15:29.960
+des groupes de machines virtuelles
+
+00:15:29.960 --> 00:15:30.860
+identiques sans vous en rendre compte.
+
+00:15:31.140 --> 00:15:32.380
+Tout comme votre service Kubernetes,
+
+00:15:32.580 --> 00:15:33.460
+souvent appelé AKS,
+
+00:15:33.640 --> 00:15:34.220
+utilise des groupes
+
+00:15:34.220 --> 00:15:35.420
+de machines virtuelles identiques
+
+00:15:35.420 --> 00:15:35.920
+en arrière-plan
+
+00:15:35.920 --> 00:15:36.700
+pour ses noeuds de calcul
+
+00:15:36.700 --> 00:15:37.780
+Azure Service Fabrique,
+
+00:15:38.000 --> 00:15:38.560
+en fait de même.
+
+00:15:39.420 --> 00:15:39.940
+Dans les deux cas,
+
+00:15:40.040 --> 00:15:41.040
+la plateforme la plus importante
+
+00:15:41.040 --> 00:15:42.040
+a besoin d'un pool de machines
+
+00:15:42.040 --> 00:15:42.940
+qu'elle peut gérer et développer
+
+00:15:42.940 --> 00:15:43.880
+lorsqu'une puissance de calcul
+
+00:15:43.880 --> 00:15:44.760
+supplémentaire est nécessaire.
+
+00:15:45.100 --> 00:15:45.760
+Même principe de base,
+
+00:15:46.400 --> 00:15:47.440
+un groupe de machines identiques
+
+00:15:47.440 --> 00:15:48.260
+fournit Azure un groupe
+
+00:15:48.260 --> 00:15:49.060
+géré de noeuds de calcul,
+
+00:15:49.460 --> 00:15:50.520
+tandis que le service supérieur
+
+00:15:50.520 --> 00:15:51.180
+décide du travail
+
+00:15:51.180 --> 00:15:52.360
+que chaque noeuds de calcul doit effectuer.
+
+00:15:53.200 --> 00:15:53.940
+Une fois que vous avez choisi
+
+00:15:53.940 --> 00:15:54.820
+le bon modèle de gestion,
+
+00:15:54.820 --> 00:15:56.160
+une autre question se pose rapidement.
+
+00:15:56.800 --> 00:15:57.980
+Comment mettre à jour l'application
+
+00:15:57.980 --> 00:15:59.420
+ou réparer les instances défaillantes
+
+00:15:59.420 --> 00:16:01.480
+sans mettre tout le groupe hors service ?
+
+00:16:01.480 --> 00:16:02.500
+Maintenir le parc en bon état
+
+00:16:02.500 --> 00:16:03.420
+pendant les pannes et les mises à jour.
+
+00:16:04.180 --> 00:16:04.880
+Alors comment maintenir
+
+00:16:04.880 --> 00:16:05.780
+le parc de machines virtuelles
+
+00:16:05.780 --> 00:16:06.200
+en bon état
+
+00:16:06.200 --> 00:16:07.260
+lorsque des éléments tombent en panne
+
+00:16:07.260 --> 00:16:08.380
+ou doivent être mis à jour ?
+
+00:16:08.380 --> 00:16:09.200
+Analysons les choses en détail.
+
+00:16:09.880 --> 00:16:10.360
+Vous avez un groupe
+
+00:16:10.360 --> 00:16:11.380
+de machines virtuelles identiques
+
+00:16:11.380 --> 00:16:12.420
+avec plusieurs instances de VM
+
+00:16:12.420 --> 00:16:13.500
+et ces instances exécutent toujours
+
+00:16:13.500 --> 00:16:14.300
+des systèmes d'exploitation,
+
+00:16:14.440 --> 00:16:15.420
+des applications et des mises à jour.
+
+00:16:15.720 --> 00:16:16.480
+Et des problèmes peuvent survenir.
+
+00:16:16.760 --> 00:16:17.360
+C'est la réalité.
+
+00:16:18.060 --> 00:16:18.880
+C'est là qu'Azure vous aide.
+
+00:16:19.300 --> 00:16:20.520
+Vous configurez des contrôles d'intégrité
+
+00:16:20.520 --> 00:16:21.300
+qui indiquent à Azure
+
+00:16:21.300 --> 00:16:22.140
+lorsqu'une instance cesse
+
+00:16:22.140 --> 00:16:23.040
+de fonctionner correctement.
+
+00:16:23.600 --> 00:16:24.520
+Si le signal d'intégrité
+
+00:16:24.520 --> 00:16:25.500
+indique qu'une machine virtuelle
+
+00:16:25.500 --> 00:16:25.940
+n'est pas saine,
+
+00:16:26.020 --> 00:16:26.960
+Azure la remplace par une nouvelle
+
+00:16:26.960 --> 00:16:27.820
+en fonction de la configuration
+
+00:16:27.820 --> 00:16:28.800
+du groupe de mise à l'échelle.
+
+00:16:29.480 --> 00:16:30.120
+L'idée est simple.
+
+00:16:30.660 --> 00:16:31.500
+Au lieu de laisser une machine
+
+00:16:31.500 --> 00:16:32.340
+défectueuse dans le groupe
+
+00:16:32.340 --> 00:16:33.020
+jusqu'à ce que quelqu'un
+
+00:16:33.020 --> 00:16:33.620
+s'en aperçoive,
+
+00:16:33.920 --> 00:16:35.080
+Azure supprime la copie défaillante
+
+00:16:35.080 --> 00:16:36.000
+et lance une machine de remplacement
+
+00:16:36.000 --> 00:16:36.700
+qui démarre à partir
+
+00:16:36.700 --> 00:16:37.760
+de la configuration approuvée.
+
+00:16:38.340 --> 00:16:38.960
+Mais voici le hic.
+
+00:16:39.360 --> 00:16:40.040
+Cela ne fonctionne que
+
+00:16:40.040 --> 00:16:41.020
+si votre signal d'intégrité
+
+00:16:41.020 --> 00:16:42.100
+signifie réellement quelque chose d'utilisé.
+
+00:16:42.240 --> 00:16:43.340
+Une machine virtuelle allumée
+
+00:16:43.340 --> 00:16:43.920
+ne prouve pas
+
+00:16:43.920 --> 00:16:44.960
+que l'application fonctionne.
+
+00:16:45.580 --> 00:16:45.920
+Vous avez besoin
+
+00:16:45.920 --> 00:16:46.740
+d'un contrôle d'intégrité
+
+00:16:46.740 --> 00:16:47.620
+qui vérifie si le service
+
+00:16:47.620 --> 00:16:48.280
+peut réellement répondre
+
+00:16:48.280 --> 00:16:48.840
+comme vous l'attendez.
+
+00:16:49.100 --> 00:16:49.600
+Pour un site web,
+
+00:16:49.700 --> 00:16:50.220
+cela peut signifier
+
+00:16:50.220 --> 00:16:51.360
+la vérification d'une page d'intégrité.
+
+00:16:51.600 --> 00:16:52.040
+Pour une API,
+
+00:16:52.160 --> 00:16:52.620
+cela peut signifier
+
+00:16:52.620 --> 00:16:53.620
+la vérification d'un simple
+
+00:16:53.620 --> 00:16:54.240
+point de terminaison
+
+00:16:54.240 --> 00:16:55.160
+qui confirme que l'application
+
+00:16:55.160 --> 00:16:55.920
+peut accepter les requins.
+
+00:16:56.460 --> 00:16:57.500
+Considérez les contrôles d'intégrité
+
+00:16:57.500 --> 00:16:58.220
+comme un véritable thèse,
+
+00:16:58.360 --> 00:16:59.080
+pas seulement comme une case à cocher.
+
+00:16:59.880 --> 00:17:00.320
+Les mises à jour
+
+00:17:00.320 --> 00:17:01.120
+posent un problème similaire.
+
+00:17:01.540 --> 00:17:02.100
+Vous avez peut-être besoin
+
+00:17:02.100 --> 00:17:03.160
+d'une nouvelle version de l'application,
+
+00:17:03.300 --> 00:17:04.060
+d'une mise à jour de sécurité
+
+00:17:04.060 --> 00:17:04.740
+ou d'une nouvelle image.
+
+00:17:04.740 --> 00:17:05.740
+Si vous remplacez
+
+00:17:05.740 --> 00:17:06.620
+toutes les machines virtuelles
+
+00:17:06.620 --> 00:17:07.580
+exactement au même moment,
+
+00:17:07.980 --> 00:17:08.500
+vous supprimez
+
+00:17:08.500 --> 00:17:09.660
+toute votre capacité disponible.
+
+00:17:10.340 --> 00:17:11.000
+Cela va à l'encontre
+
+00:17:11.000 --> 00:17:11.680
+de l'objectif même
+
+00:17:11.680 --> 00:17:12.480
+d'avoir plusieurs instances.
+
+00:17:12.680 --> 00:17:13.600
+Les mises à niveau progressives
+
+00:17:13.600 --> 00:17:14.000
+évitent cela.
+
+00:17:14.420 --> 00:17:15.080
+Azure met à jour
+
+00:17:15.080 --> 00:17:15.720
+une partie du groupe
+
+00:17:15.720 --> 00:17:16.360
+de mise à l'échelle
+
+00:17:16.360 --> 00:17:17.420
+tandis que les instances restantes
+
+00:17:17.420 --> 00:17:18.480
+continuent de gérer le trafic.
+
+00:17:19.220 --> 00:17:19.780
+Une fois que le groupe
+
+00:17:19.780 --> 00:17:20.700
+mis à jour semble sain,
+
+00:17:20.900 --> 00:17:22.100
+Azure passe à la partie suivante.
+
+00:17:22.860 --> 00:17:23.540
+L'approche exacte
+
+00:17:23.540 --> 00:17:24.540
+dépend de votre configuration
+
+00:17:24.540 --> 00:17:25.760
+mais l'idée pratique
+
+00:17:25.760 --> 00:17:26.400
+reste la même.
+
+00:17:27.340 --> 00:17:27.940
+Modifiez le groupe
+
+00:17:27.940 --> 00:17:28.440
+par étapes
+
+00:17:28.440 --> 00:17:29.080
+en une seule fois.
+
+00:17:29.560 --> 00:17:30.600
+Votre image et votre configuration
+
+00:17:30.600 --> 00:17:31.900
+doivent également rester cohérentes.
+
+00:17:31.900 --> 00:17:32.760
+Lorsqu'Azure crée
+
+00:17:32.760 --> 00:17:33.360
+une machine virtuelle
+
+00:17:33.360 --> 00:17:33.820
+de remplacement
+
+00:17:33.820 --> 00:17:34.600
+ou ajoute de la capacité
+
+00:17:34.600 --> 00:17:35.060
+pendant un pic,
+
+00:17:35.160 --> 00:17:35.540
+il doit démarrer
+
+00:17:35.540 --> 00:17:36.260
+avec la version et les versions
+
+00:17:36.260 --> 00:17:36.680
+et les paramètres
+
+00:17:36.680 --> 00:17:37.560
+d'application corrects.
+
+00:17:37.940 --> 00:17:38.740
+Si la moitié des instances
+
+00:17:38.740 --> 00:17:39.460
+exécute une version
+
+00:17:39.460 --> 00:17:40.160
+et l'autre moitié une autre,
+
+00:17:40.300 --> 00:17:41.060
+les clients peuvent obtenir
+
+00:17:41.060 --> 00:17:41.800
+des résultats différents
+
+00:17:41.800 --> 00:17:42.660
+selon la machine virtuelle
+
+00:17:42.660 --> 00:17:43.280
+qui gère leur demande.
+
+00:17:43.860 --> 00:17:45.100
+Soit reproductible la machine virtuelle.
+
+00:17:45.400 --> 00:17:46.280
+Utilisez une image connue
+
+00:17:46.280 --> 00:17:46.820
+et un processus
+
+00:17:46.820 --> 00:17:47.680
+de configuration fiable.
+
+00:17:48.140 --> 00:17:48.540
+Tester ensuite
+
+00:17:48.540 --> 00:17:49.160
+qu'une nouvelle instance
+
+00:17:49.160 --> 00:17:49.620
+peut démarrer,
+
+00:17:49.860 --> 00:17:50.440
+rejoindre le réseau,
+
+00:17:50.540 --> 00:17:51.600
+réussir son contrôle d'intégrité
+
+00:17:51.600 --> 00:17:52.240
+et faire son travail
+
+00:17:52.240 --> 00:17:52.760
+sans que quelqu'un
+
+00:17:52.760 --> 00:17:53.220
+ne se connecte
+
+00:17:53.220 --> 00:17:53.980
+pour la corriger manuellement.
+
+00:17:54.380 --> 00:17:54.760
+Les défaillances
+
+00:17:54.760 --> 00:17:55.240
+ne se produisent pas
+
+00:17:55.240 --> 00:17:55.760
+uniquement à l'intérieur
+
+00:17:55.760 --> 00:17:56.340
+d'une machine virtuelle.
+
+00:17:56.640 --> 00:17:57.720
+Une zone de disponibilité
+
+00:17:57.720 --> 00:17:58.480
+vous offre un emplacement
+
+00:17:58.480 --> 00:17:59.160
+physique distinct
+
+00:17:59.160 --> 00:18:00.200
+au sein d'une région Azure.
+
+00:18:00.760 --> 00:18:01.380
+Lorsque vous placez
+
+00:18:01.380 --> 00:18:01.780
+des instances
+
+00:18:01.780 --> 00:18:02.360
+dans plusieurs zones,
+
+00:18:02.680 --> 00:18:03.520
+un problème à un emplacement
+
+00:18:03.520 --> 00:18:04.260
+ne met pas hors service
+
+00:18:04.260 --> 00:18:05.140
+tous les serveurs d'application.
+
+00:18:05.720 --> 00:18:06.320
+D'autres instances
+
+00:18:06.320 --> 00:18:06.980
+dans une autre zone
+
+00:18:06.980 --> 00:18:08.020
+peuvent continuer à fonctionner
+
+00:18:08.020 --> 00:18:08.640
+tant que le reste
+
+00:18:08.640 --> 00:18:09.180
+de votre conception
+
+00:18:09.180 --> 00:18:10.120
+prend en charge ce chemin.
+
+00:18:10.740 --> 00:18:11.420
+Le placement réduit
+
+00:18:11.420 --> 00:18:12.160
+le risque partagé
+
+00:18:12.160 --> 00:18:12.820
+mais il ne remplace
+
+00:18:12.820 --> 00:18:13.340
+pas la surveillance.
+
+00:18:14.000 --> 00:18:14.780
+Vous devez toujours surveiller
+
+00:18:14.780 --> 00:18:15.760
+le niveau du processeur,
+
+00:18:16.000 --> 00:18:16.600
+les temps de réponse
+
+00:18:16.600 --> 00:18:17.120
+des applications,
+
+00:18:17.280 --> 00:18:17.780
+les taux d'erreur
+
+00:18:17.780 --> 00:18:19.200
+et le nombre d'instances actives.
+
+00:18:19.780 --> 00:18:20.340
+Après un événement
+
+00:18:20.340 --> 00:18:20.960
+de mise à l'échelle,
+
+00:18:21.100 --> 00:18:21.740
+vérifiez si les nouvelles
+
+00:18:21.740 --> 00:18:22.340
+machines virtuelles
+
+00:18:22.340 --> 00:18:22.880
+sont devenues saines
+
+00:18:22.880 --> 00:18:23.560
+et si les temps de réponse
+
+00:18:23.560 --> 00:18:24.220
+se sont améliorés.
+
+00:18:24.640 --> 00:18:25.300
+Après une mise à jour,
+
+00:18:25.740 --> 00:18:26.500
+vérifiez si les erreurs
+
+00:18:26.500 --> 00:18:27.040
+ont augmenté
+
+00:18:27.040 --> 00:18:27.820
+et si les instances
+
+00:18:27.820 --> 00:18:28.160
+mises à jour
+
+00:18:28.160 --> 00:18:29.400
+se comportent comme les anciennes.
+
+00:18:29.920 --> 00:18:30.780
+Un groupe de machines virtuelles
+
+00:18:30.780 --> 00:18:31.460
+identiques peut augmenter
+
+00:18:31.460 --> 00:18:31.920
+la capacité
+
+00:18:31.920 --> 00:18:32.500
+mais il ne peut pas
+
+00:18:32.500 --> 00:18:33.320
+corriger une application lente.
+
+00:18:33.580 --> 00:18:34.420
+Si chaque machine virtuelle
+
+00:18:34.420 --> 00:18:34.840
+passe du temps
+
+00:18:34.840 --> 00:18:35.400
+à attendre une requête
+
+00:18:35.400 --> 00:18:36.360
+de base de données incorrecte
+
+00:18:36.360 --> 00:18:37.240
+ou un service externe bloqué,
+
+00:18:37.320 --> 00:18:38.220
+l'ajout de copies supplémentaires
+
+00:18:38.220 --> 00:18:38.720
+risque simplement
+
+00:18:38.720 --> 00:18:40.100
+de créer davantage de pression
+
+00:18:40.100 --> 00:18:40.520
+sur le même problème.
+
+00:18:40.520 --> 00:18:41.520
+Prouvez le boulot d'étranglement
+
+00:18:41.520 --> 00:18:42.140
+avant de considérer
+
+00:18:42.140 --> 00:18:43.000
+la mise à l'échelle horizontale
+
+00:18:43.000 --> 00:18:43.440
+comme la solution.
+
+00:18:43.640 --> 00:18:44.300
+Le même avertissement
+
+00:18:44.300 --> 00:18:45.260
+s'applique aux données stockées.
+
+00:18:45.660 --> 00:18:46.580
+Ne placez pas une base de données
+
+00:18:46.580 --> 00:18:47.240
+ou un serveur de fichiers
+
+00:18:47.240 --> 00:18:48.240
+dans un groupe de machines virtuelles
+
+00:18:48.240 --> 00:18:48.820
+identiques simplement
+
+00:18:48.820 --> 00:18:49.340
+parce que vous souhaitez
+
+00:18:49.340 --> 00:18:50.180
+une plus grande disponibilité.
+
+00:18:51.060 --> 00:18:51.660
+Ces charges de travail
+
+00:18:51.660 --> 00:18:52.640
+nécessitent un plan délibéré
+
+00:18:52.640 --> 00:18:53.280
+pour déterminer
+
+00:18:53.280 --> 00:18:54.020
+où résident les données,
+
+00:18:54.200 --> 00:18:55.040
+comment elles restent cohérentes
+
+00:18:55.040 --> 00:18:55.520
+et ce qui se passe
+
+00:18:55.520 --> 00:18:56.060
+lorsqu'une instance
+
+00:18:56.060 --> 00:18:57.040
+est supprimée ou remplacée.
+
+00:18:57.760 --> 00:18:58.480
+Azure peut recréer
+
+00:18:58.480 --> 00:18:59.260
+une machine virtuelle
+
+00:18:59.260 --> 00:19:00.220
+mais il ne peut pas deviner
+
+00:19:00.220 --> 00:19:01.000
+quels fichiers locaux
+
+00:19:01.000 --> 00:19:02.200
+votre application devait conserver.
+
+00:19:04.650 --> 00:19:05.390
+Quand utiliser un groupe
+
+00:19:05.390 --> 00:19:06.430
+de machines virtuelles identiques
+
+00:19:06.430 --> 00:19:07.730
+alors quand devriez-vous réellement
+
+00:19:07.730 --> 00:19:08.350
+choisir un groupe
+
+00:19:08.350 --> 00:19:09.890
+de machines virtuelles identiques ?
+
+00:19:09.890 --> 00:19:10.530
+Analysons cela.
+
+00:19:10.950 --> 00:19:11.490
+Utilisez-en une
+
+00:19:11.490 --> 00:19:12.150
+lorsque vous avez besoin
+
+00:19:12.150 --> 00:19:13.430
+de plusieurs machines virtuelles similaires
+
+00:19:13.430 --> 00:19:14.150
+pour gêler des tâches
+
+00:19:14.150 --> 00:19:15.030
+qui changent au fil du temps.
+
+00:19:15.650 --> 00:19:16.490
+Les machines doivent exécuter
+
+00:19:16.490 --> 00:19:17.330
+le même type d'application
+
+00:19:17.330 --> 00:19:17.950
+démarrer à partir
+
+00:19:17.950 --> 00:19:19.030
+d'une configuration reproductible
+
+00:19:19.030 --> 00:19:19.970
+et aller et venir en toute sécurité
+
+00:19:19.970 --> 00:19:20.790
+en fonction de l'évolution de l'admande.
+
+00:19:21.070 --> 00:19:21.750
+Un site web public
+
+00:19:21.750 --> 00:19:22.750
+en est un exemple courant.
+
+00:19:23.210 --> 00:19:23.830
+Les visiteurs arrivent
+
+00:19:23.830 --> 00:19:24.490
+à des heures différentes
+
+00:19:24.490 --> 00:19:24.950
+et leur nombre
+
+00:19:24.950 --> 00:19:25.670
+peut changer rapidement.
+
+00:19:26.110 --> 00:19:26.910
+Un groupe de mise à l'échelle
+
+00:19:26.910 --> 00:19:27.610
+vous permet d'exécuter
+
+00:19:27.610 --> 00:19:28.490
+davantage de serveurs web
+
+00:19:28.490 --> 00:19:29.230
+lorsque la demande augmente
+
+00:19:29.230 --> 00:19:30.030
+puis le réduire à l'ascadémie.
+
+00:19:30.390 --> 00:19:31.530
+Une API peut également convenir.
+
+00:19:32.030 --> 00:19:32.830
+Votre application mobile
+
+00:19:32.830 --> 00:19:33.610
+envoie peut-être des requêtes
+
+00:19:33.610 --> 00:19:34.530
+à une API toute la journée
+
+00:19:34.530 --> 00:19:35.550
+mais l'utilisation augmente
+
+00:19:35.550 --> 00:19:36.270
+pendant les pauses déjeuners
+
+00:19:36.270 --> 00:19:36.890
+ou après le lancement
+
+00:19:36.890 --> 00:19:37.650
+d'une nouvelle fonctionnalité.
+
+00:19:38.130 --> 00:19:38.810
+Si une instance saine
+
+00:19:38.810 --> 00:19:39.730
+peut répondre à la requête,
+
+00:19:39.830 --> 00:19:40.630
+un groupe de mise à l'échelle
+
+00:19:40.630 --> 00:19:41.250
+vous fournit un pool
+
+00:19:41.250 --> 00:19:42.670
+de serveurs API correspondant.
+
+00:19:43.070 --> 00:19:43.870
+Les workers de file d'attente
+
+00:19:43.870 --> 00:19:44.470
+sont une autre bonne solution.
+
+00:19:44.790 --> 00:19:45.570
+Imaginez qu'une application
+
+00:19:45.570 --> 00:19:46.250
+reçoive des commandes,
+
+00:19:46.350 --> 00:19:46.970
+des fichiers ou des messages
+
+00:19:46.970 --> 00:19:48.030
+et les place dans une file d'attente.
+
+00:19:48.650 --> 00:19:49.830
+Lorsque la file d'attente s'allonge,
+
+00:19:50.030 --> 00:19:50.990
+davantage de machines virtuelles
+
+00:19:50.990 --> 00:19:51.310
+de travail
+
+00:19:51.310 --> 00:19:52.270
+peuvent prendre en charge le travail.
+
+00:19:52.590 --> 00:19:53.330
+Lorsque la file d'attente
+
+00:19:53.330 --> 00:19:53.890
+devient calme,
+
+00:19:54.010 --> 00:19:54.550
+vous n'avez pas besoin
+
+00:19:54.550 --> 00:19:55.290
+du même nombre de workers
+
+00:19:55.290 --> 00:19:55.970
+en cours d'exécution.
+
+00:19:56.290 --> 00:19:57.350
+Les tâches par l'eau répétable
+
+00:19:57.350 --> 00:19:58.170
+suivent le même schéma.
+
+00:19:58.750 --> 00:19:59.450
+Vous pouvez avoir besoin
+
+00:19:59.450 --> 00:20:00.130
+de traiter un grand groupe
+
+00:20:00.130 --> 00:20:00.890
+de fichiers pendant la nuit,
+
+00:20:01.130 --> 00:20:01.870
+d'exécuter des rapports
+
+00:20:01.870 --> 00:20:02.370
+à la fin d'un mois
+
+00:20:02.370 --> 00:20:03.170
+ou de préparer des données
+
+00:20:03.170 --> 00:20:03.830
+pour un autre système.
+
+00:20:04.690 --> 00:20:05.530
+Un plus grand nombre d'instances
+
+00:20:05.530 --> 00:20:06.190
+de VM peut traiter
+
+00:20:06.190 --> 00:20:07.270
+davantage de tâches en même temps
+
+00:20:07.270 --> 00:20:08.030
+tant que chaque travailleur
+
+00:20:08.030 --> 00:20:08.670
+peut effectuer une tâche
+
+00:20:08.670 --> 00:20:09.630
+distincte en toute sécurité.
+
+00:20:10.330 --> 00:20:11.390
+Une seule VM a toujours sa place.
+
+00:20:11.850 --> 00:20:12.470
+Choisissez-en une
+
+00:20:12.470 --> 00:20:13.350
+lorsque le serveur a besoin
+
+00:20:13.350 --> 00:20:14.650
+de sa propre configuration spéciale
+
+00:20:14.650 --> 00:20:15.190
+lorsqu'il exécute
+
+00:20:15.190 --> 00:20:15.990
+une charge de travail faible
+
+00:20:15.990 --> 00:20:16.490
+et constante
+
+00:20:16.490 --> 00:20:17.190
+ou lorsque vous devez gérer
+
+00:20:17.190 --> 00:20:17.950
+cette machine séparément
+
+00:20:17.950 --> 00:20:18.790
+de toutes les autres machines.
+
+00:20:19.290 --> 00:20:20.090
+Un serveur de développement,
+
+00:20:20.430 --> 00:20:21.570
+une petite application interne
+
+00:20:21.570 --> 00:20:22.750
+ou un serveur avec un rôle unique
+
+00:20:22.750 --> 00:20:23.330
+peuvent nécessiter
+
+00:20:23.330 --> 00:20:24.090
+un groupe de mise à l'échelle.
+
+00:20:24.470 --> 00:20:25.430
+Maintenant, avant de choisir,
+
+00:20:25.530 --> 00:20:26.670
+posez-vous ces quatre questions.
+
+00:20:27.550 --> 00:20:28.650
+Une requête ou un élément de travail
+
+00:20:28.650 --> 00:20:29.150
+peut-il atteindre
+
+00:20:29.150 --> 00:20:30.510
+n'importe quelle instance du groupe ?
+
+00:20:30.510 --> 00:20:31.270
+La quantité de travail
+
+00:20:31.270 --> 00:20:31.730
+augmente-t-elle
+
+00:20:31.730 --> 00:20:32.550
+et diminue-t-elle suffisamment
+
+00:20:32.550 --> 00:20:33.290
+pour justifier l'ajout
+
+00:20:33.290 --> 00:20:34.730
+et la suppression de VM ?
+
+00:20:34.730 --> 00:20:35.330
+Chaque nouvelle instance
+
+00:20:35.330 --> 00:20:35.830
+peut-elle démarrer
+
+00:20:35.830 --> 00:20:36.590
+à partir de la même image
+
+00:20:36.590 --> 00:20:37.770
+et de la même configuration standard ?
+
+00:20:37.770 --> 00:20:38.450
+Et les données importantes
+
+00:20:38.450 --> 00:20:39.330
+peuvent-elles résider ailleurs
+
+00:20:39.330 --> 00:20:40.850
+que sur le disque local d'une VM ?
+
+00:20:40.850 --> 00:20:41.050
+VM.
+
+00:20:41.650 --> 00:20:42.370
+Si vous pouvez répondre oui
+
+00:20:42.370 --> 00:20:42.810
+à ces questions,
+
+00:20:43.070 --> 00:20:43.570
+vous avez probablement
+
+00:20:43.570 --> 00:20:44.210
+une bonne charge de travail
+
+00:20:44.210 --> 00:20:44.850
+de groupe de mise à l'échelle.
+
+00:20:45.050 --> 00:20:46.030
+Votre application a également
+
+00:20:46.030 --> 00:20:47.070
+besoin de services partagés
+
+00:20:47.070 --> 00:20:47.930
+autour des instances de VM.
+
+00:20:48.310 --> 00:20:49.090
+Conservez les données métiers
+
+00:20:49.090 --> 00:20:49.710
+dans une base de données
+
+00:20:49.710 --> 00:20:50.430
+conçue pour cette tâche.
+
+00:20:50.790 --> 00:20:51.730
+Placez les fichiers partagés
+
+00:20:51.730 --> 00:20:52.650
+dans un espace de stockage
+
+00:20:52.650 --> 00:20:53.290
+auquel chaque instance
+
+00:20:53.290 --> 00:20:54.030
+peut accéder en cas de besoin.
+
+00:20:54.250 --> 00:20:54.890
+Stockez les paramètres
+
+00:20:54.890 --> 00:20:55.770
+et les secrets de l'application
+
+00:20:55.770 --> 00:20:56.070
+à un endroit
+
+00:20:56.070 --> 00:20:56.670
+où la nouvelle VM
+
+00:20:56.670 --> 00:20:57.510
+peut les récupérer en toute sécurité.
+
+00:20:57.610 --> 00:20:58.090
+De cette façon,
+
+00:20:58.270 --> 00:20:59.210
+une instance peut disparaître
+
+00:20:59.210 --> 00:21:00.170
+sans emporter avec elle
+
+00:21:00.170 --> 00:21:00.710
+la seule copie
+
+00:21:00.710 --> 00:21:01.470
+d'un élément important.
+
+00:21:01.830 --> 00:21:02.310
+Commencez petit
+
+00:21:02.310 --> 00:21:03.130
+et utilisez données réelles.
+
+00:21:03.370 --> 00:21:04.250
+Définissez un nombre minimal
+
+00:21:04.250 --> 00:21:05.510
+qui maintient l'application disponible.
+
+00:21:05.890 --> 00:21:06.710
+Définissez un nombre maximal
+
+00:21:06.710 --> 00:21:07.630
+qui correspond à votre budget
+
+00:21:07.630 --> 00:21:08.290
+et à la charge prévue.
+
+00:21:08.850 --> 00:21:09.510
+Observez ce qui se passe
+
+00:21:09.510 --> 00:21:10.330
+pendant le trafic normal,
+
+00:21:10.610 --> 00:21:11.370
+les périodes de pointe
+
+00:21:11.370 --> 00:21:12.210
+et les tests planifiés.
+
+00:21:12.570 --> 00:21:13.310
+Ajustez ensuite les règles
+
+00:21:13.310 --> 00:21:14.110
+en fonction des besoins réels
+
+00:21:14.110 --> 00:21:14.650
+de votre application.
+
+00:21:14.970 --> 00:21:16.210
+Un groupe de machines virtuelles identiques
+
+00:21:16.210 --> 00:21:17.370
+transforme des ordinateurs distincts
+
+00:21:17.370 --> 00:21:17.910
+en un pool géré
+
+00:21:17.910 --> 00:21:18.850
+dans lequel Azure peut ajouter,
+
+00:21:18.990 --> 00:21:19.930
+supprimer et remplacer
+
+00:21:19.930 --> 00:21:20.890
+les instances de machines virtuelles
+
+00:21:20.890 --> 00:21:21.490
+correspondantes
+
+00:21:21.490 --> 00:21:22.070
+sans vous demander
+
+00:21:22.070 --> 00:21:23.210
+de reconstruire le groupe manuellement.
+
+00:21:25.410 --> 00:21:25.730
+Conclusion,
+
+00:21:25.850 --> 00:21:26.810
+prochaine pépite de connaissances.
+
+00:21:26.810 --> 00:21:27.810
+Quelle est donc la grande idée
+
+00:21:27.810 --> 00:21:29.070
+des groupes de machines virtuelles ?
+
+00:21:29.070 --> 00:21:29.650
+Par conséquent,
+
+00:21:29.730 --> 00:21:30.370
+lorsque vous avez un groupe
+
+00:21:30.370 --> 00:21:31.610
+de serveurs d'applications identiques
+
+00:21:31.610 --> 00:21:32.210
+et que vous devez gérer
+
+00:21:32.210 --> 00:21:32.970
+une demande fluctuante
+
+00:21:32.970 --> 00:21:34.150
+sans gérer chaque machine virtuelle
+
+00:21:34.150 --> 00:21:34.650
+individuellement,
+
+00:21:34.950 --> 00:21:35.570
+cela fait gagner du temps
+
+00:21:35.570 --> 00:21:36.070
+et du temps de temps.
+
+00:21:36.330 --> 00:21:37.310
+Abonnez-vous sur votre plateforme
+
+00:21:37.310 --> 00:21:38.070
+de podcast préférée
+
+00:21:38.070 --> 00:21:38.970
+puis regardez l'épisode
+
+00:21:38.970 --> 00:21:39.850
+Azure Load Balanceur.
+
+00:21:40.330 --> 00:21:41.450
+Vous verrez comment une adresse publique
+
+00:21:41.450 --> 00:21:42.910
+envoie le trafic vers le bon serveur sain.

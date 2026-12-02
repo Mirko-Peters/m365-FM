@@ -1,0 +1,958 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.180
+Apache Spark begon in 2009 als een onderzoeksproject aan een universiteit en groeide uit tot de
+
+00:00:04.180 --> 00:00:07.040
+engine waarop de meeste big data-platformen vandaag de dag nog steeds draaien.
+
+00:00:07.220 --> 00:00:10.860
+Azure Databricks is hoe Microsoft en de mensen die Spark hebben ontwikkeld, die engine hebben
+
+00:00:10.860 --> 00:00:13.040
+omgezet in een service die je binnen Azure kunt opzetten.
+
+00:00:13.280 --> 00:00:18.900
+Welkom bij de M365 FM podcast waarin we de mensen ideeën en technologieën verkennen
+
+00:00:18.900 --> 00:00:20.500
+die de toekomst van werk vormgeven.
+
+00:00:20.720 --> 00:00:24.680
+Aan het einde van deze aflevering begrijp je wat een lake house nu eigenlijk is, wat
+
+00:00:24.680 --> 00:00:28.120
+notebooks en clusters doen en wanneer Databricks meer zin heeft dan Fabric of Synapse.
+
+00:00:28.120 --> 00:00:32.460
+Er is een detail halverwege deze aflevering dat bijna iedereen zal verrassen en het is
+
+00:00:32.460 --> 00:00:34.820
+de reden waarom dit alles überhaupt te vertrouwen is.
+
+00:00:35.600 --> 00:00:37.600
+Wat Azure Databricks nu eigenlijk is?
+
+00:00:37.840 --> 00:00:39.760
+Laten we beginnen met de eenvoudigste versie.
+
+00:00:39.920 --> 00:00:43.800
+Azure Databricks is een beheerderservice binnen Azure waar je code naar je data laat wijzen
+
+00:00:43.800 --> 00:00:47.240
+en aan de andere kant antwoorden, rapporten en machine learning modellen krijgt.
+
+00:00:47.400 --> 00:00:50.200
+Al het andere in deze aflevering draait om die ene zin.
+
+00:00:50.440 --> 00:00:51.820
+De naam komt van een bedrijf.
+
+00:00:52.060 --> 00:00:56.380
+Databricks werd in 2013 opgericht door een groep onderzoekers die Apache Spark ontwikkelde,
+
+00:00:56.380 --> 00:00:57.620
+de engine die we zojuist noemden.
+
+00:00:57.620 --> 00:01:00.900
+Spark is ontstaan aan de Universiteit van Californië, Berkeley, en het team stelde
+
+00:01:00.900 --> 00:01:02.900
+de software in 2010 open source beschikbaar.
+
+00:01:03.080 --> 00:01:07.200
+Zo kwam een universitair onderzoeksproject uiteindelijk terecht in een groot aantal data
+
+00:01:07.200 --> 00:01:07.820
+platformen.
+
+00:01:07.980 --> 00:01:11.960
+Microsoft en Databricks maakten van die engine vervolgens een eigen service op Azure, die
+
+00:01:11.960 --> 00:01:14.600
+in maart 2018 algemeen beschikbaar werd gesteld.
+
+00:01:14.800 --> 00:01:18.800
+Het feit dat het een eigen service is, is belangrijk omdat de service via Azure wordt ontwikkeld.
+
+00:01:18.960 --> 00:01:23.040
+De klassieke rekenkracht draait binnen uw eigen Azure abonnement en uw bestaande Microsoft
+
+00:01:23.040 --> 00:01:25.960
+identiteit te werken zonder dat u een tweede directory hoeft te beheren.
+
+00:01:25.960 --> 00:01:28.420
+Eén detail hier zorgt voor verwarring bij de meeste mensen.
+
+00:01:28.600 --> 00:01:32.300
+Azure Databricks is geen database en bewaart uw gegevens niet in een eigen systeem.
+
+00:01:32.440 --> 00:01:35.820
+Uw bestanden staan in een opslagaccount dat u beheert en Databricks levert de services
+
+00:01:35.820 --> 00:01:37.980
+die ze lezen, transformeren en beveiligen.
+
+00:01:38.180 --> 00:01:41.840
+Onthoud dit goed, want het verklaart vrijwel elke ontwerpbeslissing die we hierna bespreken.
+
+00:01:42.000 --> 00:01:46.580
+Het platform bestaat uit vijf onderdelen, te beginnen met een meerhuis dat gegevens organiseert
+
+00:01:46.580 --> 00:01:47.340
+in open bestanden.
+
+00:01:47.600 --> 00:01:52.320
+Dan komt er een verwerkingsengine genaamd Spark, notebooks waarin je je code schrijft, clusters die
+
+00:01:52.320 --> 00:01:55.480
+de rekenkracht leveren en een governance laag die bepaalt wie wat ziet.
+
+00:01:55.660 --> 00:01:59.160
+Er is geen reden waarom een slimme beginner ze niet allemaal tegelijk zou kunnen onthouden
+
+00:01:59.160 --> 00:02:02.660
+en het interessante is hoe ze samenhangen, wat begint met een probleem waar de meeste
+
+00:02:02.660 --> 00:02:03.980
+bedrijven al mee te maken hebben.
+
+00:02:04.520 --> 00:02:06.560
+Waarom het idee van een data lake bestaat.
+
+00:02:07.060 --> 00:02:09.980
+Datawarehouses worden al zo'n 30 jaar gebruikt voor bedrijfsrapportage.
+
+00:02:10.180 --> 00:02:14.040
+Het ontwerpdoel was simpel, gestructureerde cijfers bewaren in een vorm die snelle rapportage
+
+00:02:14.040 --> 00:02:14.660
+mogelijk maakt.
+
+00:02:14.880 --> 00:02:16.280
+Dat werkte en werkt nog steeds.
+
+00:02:16.280 --> 00:02:20.400
+Waar het niet goed in was, was machine learning, omdat Microsoft's eigen documentatie aangeeft
+
+00:02:20.400 --> 00:02:24.140
+dat veel data warehouses afhankelijk zijn van eigen formaten en dat die formaten de mogelijkheden
+
+00:02:24.140 --> 00:02:25.740
+van andere tools met de data beperken.
+
+00:02:25.960 --> 00:02:27.540
+Data lakes gingen de andere kant op.
+
+00:02:27.680 --> 00:02:31.340
+In plaats van een gecontroleerd formaat, plaats je bestanden in goedkope cloud-opslag, ongeachte
+
+00:02:31.340 --> 00:02:32.280
+vorm waarin ze binnenkomen.
+
+00:02:32.620 --> 00:02:36.120
+Microsoft's documentatie is ook hier duidelijk over de afweging en beschrijft een data lake
+
+00:02:36.120 --> 00:02:39.420
+als een goedkope plek voor allerlei soorten data die nooit voldoende gevalideerd zijn voor
+
+00:02:39.420 --> 00:02:39.960
+rapportage.
+
+00:02:40.180 --> 00:02:43.240
+Combineer die twee en je krijgt het echte probleem dat helemaal niet technisch is.
+
+00:02:43.240 --> 00:02:46.600
+Uiteindelijk krijg je dezelfde data gekopieerd naar twee locaties, beheerd door twee teams
+
+00:02:46.600 --> 00:02:48.540
+die de gegevens op twee enigszins verschillende manieren beschrijven.
+
+00:02:48.660 --> 00:02:51.640
+De financiële afdeling rapporteert een bepaald getal en de verkoopafdeling een ander.
+
+00:02:51.820 --> 00:02:54.860
+Niemand ligt en niemand kan je vertellen welke versie klopt, omdat de kopieën al maanden
+
+00:02:54.860 --> 00:02:56.000
+geleden uit elkaar zijn gegroeid.
+
+00:02:56.140 --> 00:02:58.760
+Een lakehouse is de poging om een einde te maken aan dit kopiëren.
+
+00:02:58.920 --> 00:03:02.800
+Het idee is om één set bestanden in open formaten te bewaren en daar een metadata laag overheen
+
+00:03:02.800 --> 00:03:03.240
+te plaatsen.
+
+00:03:03.480 --> 00:03:07.660
+Microsoft beschrijft het resultaat als open toegang tot data in standaardformaten, indexstructuren
+
+00:03:07.660 --> 00:03:11.000
+die zijn ontworpen voor machine learning en een lage query latentie met hoge betrouwbaarheid
+
+00:03:11.000 --> 00:03:11.680
+voor rapportage.
+
+00:03:11.860 --> 00:03:15.200
+Met andere woorden, de warehouse ervaring zonder een tweede kopie van alles.
+
+00:03:15.420 --> 00:03:17.740
+De term open formaten is hier cruciaal.
+
+00:03:17.920 --> 00:03:21.540
+Bestanden die zijn opgeslagen als parquet, een breed leesbaar kolomformaat, kunnen door
+
+00:03:21.540 --> 00:03:25.040
+veel verschillende engines worden gelezen, waardoor dezelfde bestanden een dashboard, een
+
+00:03:25.040 --> 00:03:28.900
+machine learning model en een stroom van levensgebeurtenissen kunnen voeden zonder iets te exporteren.
+
+00:03:29.080 --> 00:03:32.680
+Dat is ook de reden waarom deze platforms data kunnen delen, wat belangrijk is voor Fabric
+
+00:03:32.680 --> 00:03:33.200
+en Synapse.
+
+00:03:33.200 --> 00:03:36.220
+Binnen een leekhuis doorloopt data doorgaans verschillende fases.
+
+00:03:36.400 --> 00:03:39.620
+Het wordt ruw aangeleverd, soms met ontbrekende waarden en vreemde opmaak, en in een tweede
+
+00:03:39.620 --> 00:03:41.520
+fase worden de gegevens opgeschoond en gestandardiseerd.
+
+00:03:41.660 --> 00:03:44.500
+Een derde fase vormt de gegevens vervolgens voor rapportage en modellen.
+
+00:03:44.940 --> 00:03:48.680
+Databricks noemt dit patroon de medaillon architectuur en benoemt de lage brons, zilver
+
+00:03:48.680 --> 00:03:49.100
+en goud.
+
+00:03:49.320 --> 00:03:50.880
+Je hoeft de kleuren niet in je hoofd te hebben.
+
+00:03:51.100 --> 00:03:54.420
+Waar het om gaat, is dat ruwe data beschikbaar blijft, terwijl opgeschoonde data de business
+
+00:03:54.420 --> 00:03:54.640
+dient.
+
+00:03:54.800 --> 00:03:56.720
+Een belangrijke kanttekening is hier op zijn plaats.
+
+00:03:56.720 --> 00:04:00.460
+Databricks publiceerde in 2021 een paper waarin werd betoogd dat de data warehouse uiteindelijk
+
+00:04:00.460 --> 00:04:01.400
+het data warehouse zal vervangen.
+
+00:04:01.540 --> 00:04:04.900
+De auteurs zijn werkzaam bij Databricks, dus beschouw dit als een goed onderbouwd standpunt
+
+00:04:04.900 --> 00:04:05.880
+en niet als een vaststaand feit.
+
+00:04:06.080 --> 00:04:09.720
+Veel bedrijven gebruiken nog steeds met plezier data warehouses en sommigen gebruiken beide.
+
+00:04:09.920 --> 00:04:15.340
+Apache Spark, simpel gezegd, begon als een onderzoeksproject aan de UC Berkeley in 2009 en werd
+
+00:04:15.340 --> 00:04:17.220
+begin 2010 open source gemaakt.
+
+00:04:17.420 --> 00:04:21.920
+In 2013 werd het overgenomen door de Apache Software Foundation, een non-profit organisatie die
+
+00:04:21.920 --> 00:04:24.760
+open source projecten host, en sindsdien wordt het publiekelijk onderhouden.
+
+00:04:24.760 --> 00:04:27.320
+De functie van Spark is eenvoudig te beschrijven.
+
+00:04:27.500 --> 00:04:31.240
+Wanneer je meer data hebt dan één computer aan kan, verdeel je het werk over meerdere
+
+00:04:31.240 --> 00:04:32.920
+computers en combineer je de resultaten.
+
+00:04:33.160 --> 00:04:36.260
+Spark is de software die dit verdelen en combineren voor je regelt.
+
+00:04:36.520 --> 00:04:39.620
+Microsoft vat het in zijn eigen documentatie treffend samen.
+
+00:04:39.880 --> 00:04:44.860
+Spark is de technologie achter compute clusters en SQL data warehouses in Azure Databricks en
+
+00:04:44.860 --> 00:04:47.220
+de engine schaalt meter wel je opslag gescheiden blijft.
+
+00:04:47.400 --> 00:04:49.200
+Die scheiding is belangrijker dan je denkt.
+
+00:04:49.400 --> 00:04:52.820
+Je bestanden worden niet naar de engine verplaatst, waardoor je de rekenkracht kunt aanpassen
+
+00:04:52.820 --> 00:04:53.900
+zonder de data aan te raken.
+
+00:04:53.900 --> 00:04:57.300
+Wanneer een grote taak meer snelheid vereist, voeg je machines toe en zodra de taak is
+
+00:04:57.300 --> 00:04:58.580
+voltooid, schakel je ze weer uit.
+
+00:04:58.740 --> 00:05:00.320
+De data blijft precies waar hij was.
+
+00:05:00.560 --> 00:05:02.380
+Binnen een draaiend cluster zijn er twee rollen.
+
+00:05:02.520 --> 00:05:05.000
+Het driverknoppunt coördineert het plan en houdt de voortgang bij.
+
+00:05:05.180 --> 00:05:07.560
+De workerknoppunten voeren de daadwerkelijke berekeningen uit.
+
+00:05:07.700 --> 00:05:11.320
+De documentatie van Microsoft beschrijft clusters als het toewijzen van hun driver- en workerknoppunten,
+
+00:05:11.460 --> 00:05:13.180
+en dat is het complete mentale model dat je nodig hebt.
+
+00:05:13.360 --> 00:05:15.240
+Spark ondersteunt ook meerdere programmeertalen.
+
+00:05:15.440 --> 00:05:19.800
+Je kunt Python, R, Scala of SQL gebruiken met dezelfde engine, waarbij Python meestal het startpunt
+
+00:05:19.800 --> 00:05:21.540
+is omdat het bijna als gewone instructies leest.
+
+00:05:21.540 --> 00:05:25.020
+Die flexibiliteit is een belangrijke reden waarom Spark zo wijd verspreid is geraakt en
+
+00:05:25.020 --> 00:05:26.720
+waarom er in vacatures steeds naar gevraagd wordt.
+
+00:05:26.900 --> 00:05:28.880
+Nog een belangrijk aspect is het vermelden waard.
+
+00:05:29.100 --> 00:05:33.080
+Photon is een databricks engine die data in column badges verwerkt in plaats van rij voor
+
+00:05:33.080 --> 00:05:35.700
+rij en het is de standaard voor SQL data warehouses.
+
+00:05:36.060 --> 00:05:39.980
+Microsoft stelt dat Photon tot vijf keer betere prijs-prestatieverhouding biedt dan andere
+
+00:05:39.980 --> 00:05:43.680
+cloud data warehouses, gebaseerd op een branch benchmark genaamd TPCDS.
+
+00:05:43.940 --> 00:05:47.320
+Dit cijfer is afkomstig van de leverancier en is gebaseerd op een door hen gekozen benchmark,
+
+00:05:47.320 --> 00:05:50.240
+dus beschouw het als een benchmark van de leverancier en niet als een neutrale studie.
+
+00:05:50.240 --> 00:05:52.300
+Notebooks en de omgeving waarin je werkt.
+
+00:05:52.460 --> 00:05:56.340
+Een notebook is een webpagina waar je code in blokken schrijft en het resultaat direct
+
+00:05:56.340 --> 00:05:57.400
+onder elk blok ziet.
+
+00:05:57.900 --> 00:06:02.240
+De documentatie van Microsoft noemt het een interface voor data science en machine learning
+
+00:06:02.240 --> 00:06:06.360
+met uitvoerbare commando's, visualisaties en beschrijvende tekst naast elkaar.
+
+00:06:06.580 --> 00:06:08.360
+Die combinatie is de kern van de zaak.
+
+00:06:08.520 --> 00:06:12.180
+De code staat naast de grafiek die is gegenereerd en je eigen aantekeningen staan ernaast.
+
+00:06:12.400 --> 00:06:15.880
+Zes maanden later registreert een notebook zowel wat je hebt uitgevoerd als wat je op dat
+
+00:06:15.880 --> 00:06:18.320
+moment dacht wat meer informatie geeft dan een map vol scripts.
+
+00:06:18.540 --> 00:06:20.160
+De taalvraag verrast mensen ook.
+
+00:06:20.340 --> 00:06:25.080
+Dezelfde notebook kan SQL, Python, R en Scala uitvoeren, elk in zijn eigen uitvoeringscontext.
+
+00:06:25.260 --> 00:06:29.120
+Je kunt een tabel opvragen in SQL, overschakelen naar Python wanneer SQL lastig wordt en het
+
+00:06:29.120 --> 00:06:31.220
+resultaat plotten, allemaal zonder een andere tool te openen.
+
+00:06:31.340 --> 00:06:34.180
+Voor een beginner zijn notebooks de meest laagdrempelige manier om met het platform in
+
+00:06:34.180 --> 00:06:34.860
+aanraking te komen.
+
+00:06:35.060 --> 00:06:37.860
+Je hoeft niets op je laptop te installeren en je hoeft je niet bezig te houden met een
+
+00:06:37.860 --> 00:06:38.620
+lokale database.
+
+00:06:38.620 --> 00:06:42.520
+Dus je opent een browser, koppelt wat rekenkracht aan je computer en begint te typen.
+
+00:06:42.520 --> 00:06:44.460
+Versiebeheer werkt zoals je zou verwachten.
+
+00:06:44.760 --> 00:06:48.160
+Databricks ondersteunt git mappen die een map met notebooks synchroniseren met een externe
+
+00:06:48.160 --> 00:06:51.840
+repository, zodat notebooks dezelfde beoordelings- en geschiedenisbehandeling krijgen als de
+
+00:06:51.840 --> 00:06:52.460
+rest van je code.
+
+00:06:52.620 --> 00:06:54.460
+Een beperking is het vermelden waard.
+
+00:06:54.660 --> 00:06:58.500
+Notebooks zijn gemaakt voor interactief werk waarbij je iets uitvoert, ernaar kijkt
+
+00:06:58.500 --> 00:06:59.220
+en het aanpast.
+
+00:06:59.420 --> 00:07:02.260
+Herhaalbaar werk dat elke nacht moet worden uitgevoerd zonder dat je het in de gaten hoeft
+
+00:07:02.260 --> 00:07:05.820
+te houden, wordt in plaats daarvan als een taak geplant en taken krijgen hun eigen rekenkracht.
+
+00:07:05.820 --> 00:07:09.260
+En dat brengt ons bij de machines, want daar komt het geld om de hoek kijken.
+
+00:07:09.700 --> 00:07:12.000
+Clusters, de machines die het zware werk doen.
+
+00:07:12.000 --> 00:07:16.540
+Een cluster is, volgens Microsoft, een verzameling computerbronnen en instellingen waarop je
+
+00:07:16.540 --> 00:07:17.860
+notebooks en taken uitvoert.
+
+00:07:18.020 --> 00:07:21.580
+Het is belangrijk om die definitie duidelijk te houden, want een cluster is geen dataopslag
+
+00:07:21.580 --> 00:07:22.780
+en geen permanente locatie.
+
+00:07:23.040 --> 00:07:25.560
+Zie het als gehuurde machines die verschijnen wanneer je ze nodig hebt.
+
+00:07:25.740 --> 00:07:27.180
+Je zult twee soorten tegenkomen.
+
+00:07:27.380 --> 00:07:30.880
+Een algemeen cluster is je werkcluster, degene die je aanmaakt, deelt met teamgenoten voor
+
+00:07:30.880 --> 00:07:33.400
+interactieve analyses en die je naar believen kunt stoppen en herstarten.
+
+00:07:33.400 --> 00:07:37.020
+Een taakcluster wordt automatisch door de scheduler aangemaakt voor één specifieke workload en
+
+00:07:37.020 --> 00:07:38.940
+schakelt zichzelf uit wanneer die workload is voltooid.
+
+00:07:39.080 --> 00:07:40.800
+Je kunt het cluster daarna niet meer herstarten.
+
+00:07:40.800 --> 00:07:44.080
+Het is belangrijk om de praktische gevolgen van deze splitsing goed te begrijpen.
+
+00:07:44.380 --> 00:07:47.200
+Algemene clusters zijn bedoeld voor onderzoek en het stellen van vragen.
+
+00:07:47.440 --> 00:07:50.900
+Taakclusters zijn voor productie, het werk dat om twee uur s'nacht draait terwijl iedereen
+
+00:07:50.900 --> 00:07:52.740
+slaapt en dat voor het ontbijt weer is afgelopen.
+
+00:07:52.940 --> 00:07:54.700
+De opstarttijd krijgt een eigen functie.
+
+00:07:54.860 --> 00:07:58.300
+Een po is een verzameling in actieve machines die al zijn opgewarmd en klaarstaan, zodat
+
+00:07:58.300 --> 00:08:01.040
+een cluster ze kan gebruiken in plaats van te wachten tot er nieuwe worden aangemaakt.
+
+00:08:01.040 --> 00:08:03.880
+Als je ooit zes minuten naar een voortgangsbalk hebt gekeken voordat je ook maar één
+
+00:08:03.880 --> 00:08:06.120
+minuut aan het werk was, begrijp je de aantrekkingskracht ervan.
+
+00:08:06.120 --> 00:08:09.160
+De dimensionering volgt het patroon dat je je waarschijnlijk al voorstelt.
+
+00:08:09.340 --> 00:08:13.180
+Je kiest een machine type, bepaalt hoeveel workers je wilt en laat optioneel automatisch
+
+00:08:13.180 --> 00:08:15.980
+schalen workers toevoegen en verwijderen naarmate de werklast verandert.
+
+00:08:16.280 --> 00:08:20.000
+Databricks biedt ook serverless computing aan, waarbij het platform de machines beheert
+
+00:08:20.000 --> 00:08:22.400
+en je de discussie over dimensionering helemaal overslaat.
+
+00:08:22.540 --> 00:08:26.280
+De volgende vraag die elke beginner stelt, gaat over de kosten en het antwoord begint met
+
+00:08:26.280 --> 00:08:27.320
+een factureringseenheid.
+
+00:08:27.560 --> 00:08:31.340
+Databricks werkt met eenheden genaamd dbu's, gemeten per uur en gebaseerd op het machine
+
+00:08:31.340 --> 00:08:32.380
+type dat je hebt gekozen.
+
+00:08:32.380 --> 00:08:36.200
+Bij klassieke computing draai je de virtuele machine zelf binnen je Azure-abonnement, waardoor
+
+00:08:36.200 --> 00:08:40.140
+er twee kostenposten bij komen, de Azure-infrastructuur en de kosten die Databricks daarbovenop in
+
+00:08:40.140 --> 00:08:40.740
+rekening brengt.
+
+00:08:40.900 --> 00:08:44.360
+Serverless computing draait daarentegen in een door Databricks beheerde omgeving met een
+
+00:08:44.360 --> 00:08:47.800
+eenvoudigere structuur die leidt tot de klassieke beginnersfout, en het is geen technische
+
+00:08:47.800 --> 00:08:48.060
+fout.
+
+00:08:48.240 --> 00:08:51.760
+Een interactief cluster dat blijft draaien terwijl je gaat lunchen, blijft de uren tellen.
+
+00:08:51.900 --> 00:08:54.320
+De teller trekt zich er niets van aan dat je even stopt met nadenken.
+
+00:08:54.480 --> 00:08:57.520
+Het beëindigen van een cluster dat je niet gebruikt, is de eenvoudigste manier om een eerste
+
+00:08:57.520 --> 00:09:00.400
+beeld stabiel te houden, zodat de infrastructuur beschermd is en het snel gaat.
+
+00:09:00.540 --> 00:09:03.660
+Maar snelheid in combinatie met onbetrouwbare bestanden leidt alleen maar sneller tot de
+
+00:09:03.660 --> 00:09:06.560
+verkeerde conclusie, en dat is precies het probleem dat het volgende onderdeel probeert
+
+00:09:06.560 --> 00:09:07.000
+op te lossen.
+
+00:09:07.380 --> 00:09:09.120
+Delta Lake, waarom je het tabel niet instoort.
+
+00:09:09.300 --> 00:09:12.660
+Het probleem dat Delta Lake oplost, is gemakkelijk over het hoofd te zien omdat de formulering
+
+00:09:12.660 --> 00:09:13.480
+onschuldig klinkt.
+
+00:09:13.600 --> 00:09:16.980
+Je bestanden staan in cloudopslag, wat in feite een enorm mapsysteem is.
+
+00:09:17.160 --> 00:09:21.280
+Als twee processen tegelijkertijd naar die map schrijven, of als een proces halverwege een schrijfbewerking
+
+00:09:21.280 --> 00:09:23.000
+vastloopt, kan een lezer een puinhoop zien.
+
+00:09:23.000 --> 00:09:26.420
+Een rapport kan bijvoorbeeld een halve batch bestellingen tonen, een kolom vol ontbrekende
+
+00:09:26.420 --> 00:09:28.900
+waarden, of rijen die er volkomen echt uitzien maar dat niet zijn.
+
+00:09:29.080 --> 00:09:32.560
+Delta Lake lost dat op door parquet bestanden uit te breiden met een transactielogboek en,
+
+00:09:32.720 --> 00:09:36.980
+volgens Microsoft, maakt dat het een geoptimaliseerde opslaglaag met asset-transacties en schaalbare
+
+00:09:36.980 --> 00:09:37.900
+metadataverwerking.
+
+00:09:38.080 --> 00:09:41.780
+Asset is de moeite waard om nader toe te lichten, omdat het de term is die alles op zijn plaats
+
+00:09:41.780 --> 00:09:42.220
+laat vallen.
+
+00:09:42.400 --> 00:09:46.360
+Het betekent dat een bewerking volledig of helemaal niet wordt voltooid, waardoor lezers nooit een
+
+00:09:46.360 --> 00:09:47.520
+wijziging in uitvoering zien.
+
+00:09:47.680 --> 00:09:51.960
+Het transactielogboek doet hier het echte werk, en dit is de detailinformatie die in de inleiding werd beloofd.
+
+00:09:51.960 --> 00:09:55.260
+In plaats van te gissen naar de status van een map, schrijft het formaat elke wijziging
+
+00:09:55.260 --> 00:09:58.540
+in chronologische volgorde op en de huidige tabel is wat je krijgt door die lijst te lezen.
+
+00:09:58.680 --> 00:10:00.720
+Elke schrijfbewerking creëert een nieuwe versie.
+
+00:10:00.880 --> 00:10:02.260
+De voordelen zijn alledaags.
+
+00:10:02.460 --> 00:10:06.040
+Je kunt opvragen hoe een tabel er gisteren uitzag, wat tijdreizen wordt genoemd, en herstellen
+
+00:10:06.040 --> 00:10:09.020
+van een mislukte laatbewerking door naar een eerdere versie te verwijzen in plaats van een
+
+00:10:09.020 --> 00:10:09.840
+backup terug te zetten.
+
+00:10:10.000 --> 00:10:13.620
+Je kunt ook een rapport openhouden terwijl er nieuwe gegevens binnenstromen, omdat het rapport
+
+00:10:13.620 --> 00:10:15.540
+een complete versie ziet en nooit een halve voltooid.
+
+00:10:15.760 --> 00:10:18.120
+Delta controleert je gegevens ook tijdens de invoer.
+
+00:10:18.120 --> 00:10:21.820
+Het handhaaft het schema, wat betekent dat het rijen afwijst die niet overeen komen met
+
+00:10:21.820 --> 00:10:24.420
+de verwachte structuur, en het ondersteunt schema evolutie.
+
+00:10:24.560 --> 00:10:28.280
+Je kunt dus een kolom toevoegen zonder elke downstream pipeline opnieuw te hoeven schrijven.
+
+00:10:28.480 --> 00:10:31.880
+Microsoft merkt op dat Delta is ontwikkeld in combinatie met het streamingmodel van Spark,
+
+00:10:32.000 --> 00:10:35.420
+waardoor dezelfde gegevens zowel batchverwerking als live data die in realtime binnenkomt kunnen
+
+00:10:35.420 --> 00:10:36.040
+ondersteunen.
+
+00:10:36.200 --> 00:10:37.740
+Nog twee feiten maken het duidelijk.
+
+00:10:37.900 --> 00:10:41.980
+Ten eerste is Delta de standaard, dus tenzij je anders aangeeft, is elke tabel die je in Databricks
+
+00:10:41.980 --> 00:10:44.940
+aanmaakt een Delta-tabel en krijg je deze garantie zonder iets te hoeven kiezen.
+
+00:10:44.940 --> 00:10:49.060
+Ten tweede, en dit is de verrassing, is een Delta-tabel geen speciaal object dat in het
+
+00:10:49.060 --> 00:10:50.180
+platform is opgesloten.
+
+00:10:50.400 --> 00:10:54.220
+Het is een map met bestanden in je eigen opslag, plus metadata die is geregistreerd in een
+
+00:10:54.220 --> 00:10:54.820
+catalogus.
+
+00:10:55.180 --> 00:10:58.260
+Databricks levert de engine, het formaat en de beveiligingsmechanismen.
+
+00:10:58.400 --> 00:10:59.860
+Je eigen opslag bewaart de data.
+
+00:11:00.120 --> 00:11:03.000
+Dat laatste punt is ook de reden waarom het formaat open source is en waarom andere
+
+00:11:03.000 --> 00:11:06.320
+engines het kunnen lezen, wat betekent dat dezelfde Delta-bestanden tussen systemen kunnen
+
+00:11:06.320 --> 00:11:06.800
+worden gedeeld.
+
+00:11:06.980 --> 00:11:07.780
+Onthoud dat even.
+
+00:11:08.320 --> 00:11:10.320
+Werkruimtes, Accounts en Unity Catalog.
+
+00:11:10.440 --> 00:11:13.380
+Er zijn nog drie namen over, en dat zijn de namen die het meest zakelijk klinken.
+
+00:11:13.380 --> 00:11:16.140
+Laten we ze op volgorde van grote bekijken, van klein naar groot.
+
+00:11:16.300 --> 00:11:18.080
+Een werkruimte is de plek waar je team werkt.
+
+00:11:18.280 --> 00:11:21.720
+Microsoft noemt het een implementatie in de cloud en het bevat mappen met notitieboeken,
+
+00:11:21.920 --> 00:11:23.020
+dashboards en experimenten.
+
+00:11:23.160 --> 00:11:26.100
+Als je het ziet als de toegangspoort tot het platform, dan snap je het wel.
+
+00:11:26.280 --> 00:11:28.180
+Een account bevindt zich boven de werkruimtes.
+
+00:11:28.380 --> 00:11:32.000
+Een account kan meerdere werkruimtes en meerdere governance containers bevatten en het is de
+
+00:11:32.000 --> 00:11:35.760
+plek waar een organisatie mensen, facturering en het aanmaken van nieuwe werkruimtes in verschillende
+
+00:11:35.760 --> 00:11:36.480
+regio's beheert.
+
+00:11:36.620 --> 00:11:40.200
+Een klein bedrijf heeft mogelijk één werkruimte, een groot bedrijf heeft er misschien wel een
+
+00:11:40.200 --> 00:11:42.220
+dozijn, één per regio of één per afdeling.
+
+00:11:42.220 --> 00:11:46.640
+Unity Catalog is de governance laag en beantwoord drie vragen die bepalen of een dataplatform
+
+00:11:46.640 --> 00:11:51.000
+betrouwbaar is, wie kan welke tabel zien, waar komen deze gegevens vandaan en wie heeft
+
+00:11:51.000 --> 00:11:51.580
+ze bewerkt?
+
+00:11:51.760 --> 00:11:56.340
+Volgens Microsoft biedt het gecentraliseerde toegangscontrole, auditing, dataherkomst
+
+00:11:56.340 --> 00:11:57.980
+en ontdekking voor alle werkruimtes.
+
+00:11:58.220 --> 00:12:02.980
+Simpel gezegd, machtigingen, een wijzigingsgeschiedenis, een overzicht van de herkomst van elke tabel en
+
+00:12:02.980 --> 00:12:04.960
+één centrale plek om te zoeken naar wat er bestaat.
+
+00:12:05.140 --> 00:12:09.860
+De naamgeving volgt een eenvoudig patroon met drie niveaus, een katalogus, een schema daarin
+
+00:12:09.860 --> 00:12:14.020
+en vervolgens het object. Denk aan een archiefkast, een lade en een map in die lade.
+
+00:12:14.200 --> 00:12:18.180
+Het klinkt bureaucratisch, totdat je bedenkt dat dezelfde beheerlaag meerdere werkruimtes
+
+00:12:18.180 --> 00:12:21.940
+in een regio kan bedienen. Daardoor ziet een tabel er identiek uit, ongeacht welke
+
+00:12:21.940 --> 00:12:25.320
+werkruimte je opent. Identiteiten worden ook op een vertrouwde manier beheerd.
+
+00:12:25.520 --> 00:12:29.180
+Mensen krijgen gebruikersaccounts. Automatisering krijgt serviceprinciples en groepen hebben
+
+00:12:29.180 --> 00:12:31.640
+toegang, dus niemand verleent per persoon afzonderlijk toestemming.
+
+00:12:31.640 --> 00:12:36.020
+Een moderniseringstip zonder de nieuwscontext. Databricks beschrijft de oudere gewoonte
+
+00:12:36.020 --> 00:12:40.000
+om data op te slaan in DBFS-paden als een verouderd patroon en adviseert om toegang te
+
+00:12:40.000 --> 00:12:44.560
+beheren via Unity Catalog. Praktische vertaling, de katalogus is de weg vooruit, dus leer die
+
+00:12:44.560 --> 00:12:49.180
+kennen. Dat behandelt alle vijf paden en laat één vraag over wanneer kies je voor dit platform
+
+00:12:49.180 --> 00:12:54.040
+in plaats van de andere twee data-opties van Microsoft. Wanneer gebruik je Databricks,
+
+00:12:54.200 --> 00:12:58.640
+Fabric of Synapse? Dit is de vraag die bijna iedereen zich stelt, dus laten we er eerlijk over
+
+00:12:58.640 --> 00:13:02.480
+zijn. Microsoft verkoopt drie overlappende data-platformen en er is geen duidelijke
+
+00:13:02.480 --> 00:13:06.160
+winnaar. Je zou verwachten dat dit gedeelte over functies en snelheden gaat, maar het draait
+
+00:13:06.160 --> 00:13:09.060
+eigenlijk om waar het werk plaatsvindt en wat je team daadwerkelijk produceert.
+
+00:13:09.260 --> 00:13:13.620
+Laten we beginnen met Microsoft Fabric. Microsoft beschrijft het als een analyse-platform dat het
+
+00:13:13.620 --> 00:13:17.560
+hele traject bestrijkt, van data-invoer en transformatie tot real-time streaming-analyse
+
+00:13:17.560 --> 00:13:21.320
+en rapportage. Het is software-as-a-service, wat betekent dat er geen infrastructuur hoeft
+
+00:13:21.320 --> 00:13:24.940
+te worden gedimensioneerd of beheerd, en één gedeelde opslaglaag genaamd One Lake vormt de basis
+
+00:13:24.940 --> 00:13:29.000
+voor elke workload, van data-engineering tot Power BI. De praktische vorm van Fabric is
+
+00:13:29.000 --> 00:13:33.620
+belangrijker dan de lijst met functies. One Lake draait op Azure Data Lake Storage. Elke
+
+00:13:33.620 --> 00:13:37.540
+workspace is een map daarin en je hebt niet eens een Azure-account nodig om het te gebruiken.
+
+00:13:37.720 --> 00:13:41.480
+Je koopt capaciteit, een pool van rekenkracht die wordt aangegeven door een niveau dat Microsoft
+
+00:13:41.480 --> 00:13:45.420
+SKU noemt, en Azure factureert dit per seconde met licenties per gebruiker voor de mensen
+
+00:13:45.420 --> 00:13:50.880
+die het werk uitvoeren. Dan is er Azure Synapse Analytics. Microsoft noemt het een enterprise-analytics-service
+
+00:13:50.880 --> 00:13:56.100
+die SQL, Spark en data-pipleinen samenbrengt op één plek, met data-invoer vanuit meer dan 90
+
+00:13:56.100 --> 00:14:01.640
+bronnen met dezelfde engine als Azure Data Factory. De SQL-kant is er in twee varianten. Een dedicated
+
+00:14:01.640 --> 00:14:06.020
+pool reserveert rekenkracht, zodat de prestaties voorspelbaar blijven, terwijl een serverloos
+
+00:14:06.020 --> 00:14:10.320
+eindpunt beschikbaar blijft voor piepbelastingen en eenmalige queries. Databricks bevindt zich
+
+00:14:10.320 --> 00:14:15.020
+aan de technische kant van deze groep. Waar Fabric beheerde ervaringen biedt, levert Databricks
+
+00:14:15.020 --> 00:14:19.900
+de hardware. Je krijgt expliciete controle over clusters en machinetypes, een runtime die is ontworpen
+
+00:14:19.900 --> 00:14:23.660
+voor machine learning met beschikbare grafische processors, ondersteuning voor streaming,
+
+00:14:23.820 --> 00:14:27.600
+data en Unity Catalog die data beheert in verschillende werkruimtes. Die controle is
+
+00:14:27.600 --> 00:14:32.760
+de aantrekkingskracht, maar ook de verantwoordelijkheid. Dus zo maak je de juiste keuze. Als het eindproduct
+
+00:14:32.760 --> 00:14:36.860
+dashboards zijn en je team al met Power B werkt, is Fabric de kortste weg van data naar
+
+00:14:36.860 --> 00:14:41.040
+een rapport. Als je al SQL-warehouses en pipelines hebt gebouwd in Synapse, is het een logische
+
+00:14:41.040 --> 00:14:44.800
+oplossing om deze te blijven gebruiken en Fabric ernaast toe te voegen. Als het werk grootschalige
+
+00:14:44.800 --> 00:14:48.900
+engineering, machine learning of streaming data betreft, biedt Databricks je de meeste controle
+
+00:14:48.900 --> 00:14:52.380
+over de engine en de rekenkracht. Het meest nuttige antwoord is dat je vaak helemaal geen
+
+00:14:52.380 --> 00:14:56.200
+keuze hoeft te maken. Microsoft documenteert snelkoppelingen zoals die naar data die elders
+
+00:14:56.200 --> 00:15:00.640
+is opgeslagen, waaronder Azure Data Lake Storage, Amazon S3 en Google Cloud Storage, zonder
+
+00:15:00.640 --> 00:15:04.680
+kopiëren of migreren. Een snelkoppeling kan zelfs verwijzen naar een gespiegelde Azure Databricks
+
+00:15:04.680 --> 00:15:08.800
+catalogus en als die bestanden in Delta-formaat zijn, herkent Data Lake ze als tabellen en
+
+00:15:08.800 --> 00:15:13.180
+synchroniseert het schema automatisch. Een echte architectuur draait dus vaak op beide. Engineering
+
+00:15:13.180 --> 00:15:17.000
+vindt plaats in Databricks, waar de zware verwerking en machine learning taken worden uitgevoerd,
+
+00:15:17.000 --> 00:15:21.060
+en rapportage vindt plaats in Fabric, waar Powerby gebruikers al werken. Beide systemen
+
+00:15:21.060 --> 00:15:24.920
+lezen dezelfde open bestanden, beheerd vanuit twee richtingen en niemand hoeft iets te verliezen.
+
+00:15:25.120 --> 00:15:28.920
+De kostenstructuur volgt dezelfde logica en de tarieven veranderen zo vaak dat cijfers
+
+00:15:28.920 --> 00:15:32.920
+misleidend zouden zijn. Databricks berekent het verbruik per uur plus de virtuele machines
+
+00:15:32.920 --> 00:15:37.160
+die eronder liggen. Fabric berekent de capaciteit plus het aantal gebruikers en Synapse berekent
+
+00:15:37.160 --> 00:15:41.860
+de gereserveerde poolkracht plus serverloze queries. De aard van uw workload bepaalt dus welke meter
+
+00:15:41.860 --> 00:15:46.640
+het beste presteert. Als u niets anders onthoudt, onthoud dan de belangrijkste vraag. Vraag waar het werk
+
+00:15:46.640 --> 00:15:51.920
+plaatsvindt en vraag waar de rapportage plaatsvindt. De samenvatting en één vraag voor u. Hier is de
+
+00:15:51.920 --> 00:15:56.280
+korte versie in één keten. Je bestanden blijven in je eigen opslag en Delta Lake zorgt ervoor dat
+
+00:15:56.280 --> 00:15:59.840
+die bestanden betrouwbaar blijven met een transactielogboek. Spark verwerkt ze op meerdere
+
+00:15:59.840 --> 00:16:04.480
+machines. Notebooks zijn de plek waar je je code schrijft. Clusters zijn de rekenkracht die je per
+
+00:16:04.480 --> 00:16:09.880
+uur huurt en Unity Catalog bepaalt wie wat kan zien. Die keten is Azure Databricks. Dus ik laat je achter
+
+00:16:09.880 --> 00:16:14.580
+met één vraag. Waar loopt data in jouw eigen werk momenteel vast? Is dat bij het vastleggen, bij het opschonen,
+
+00:16:14.580 --> 00:16:18.020
+bij de betrouwbaarheid of omdat iemand de data überhaupt niet kan vinden? Beantwoord die vraag
+
+00:16:18.020 --> 00:16:21.400
+eerlijk en je zult je eigen dataprobleem beter begrijpen dan de meeste vergaderingen ooit doen.
+
+00:16:21.600 --> 00:16:25.700
+Wil je meer van dit soort uitleg? Abonneer je dan op M365FM.

@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>Azure role-based access control (RBAC) is best understood as a key card, not a light switch. A light switch turns an entire room on or off, while a key card opens specific doors for a specific person. Many of us learned permissions the light-switch way, which is why access so often ends up broader than anyone intended.</p>\n<p>This guide breaks Azure RBAC down into three moving parts that are easy to remember. By the end, you will be able to look at any user's access in your subscription and explain exactly why it exists and what it does.</p>\n\n<h2>What Azure RBAC Does: Three Questions for Every Request</h2>\n<p>Azure RBAC answers three questions about every resource you own, and it asks them again on every single request: who is allowed in, what can that person do there, and how far does that access reach? That sounds like a huge apparatus, but it is not. Microsoft describes it as an authorization system built on Azure Resource Manager, the service that receives requests and decides whether they get executed.</p>\n<p>Authorization is simply the decision about what an already signed-in person may do. Picture a building with one shared main entrance and many locked rooms. Everyone comes through the same entrance because sign-in confirms identity, and everyone carries a key card for the rooms they need. Some cards open a storage closet, others an entire floor.</p>\n<p>In Azure, nothing is publicly accessible by default. Access exists only because someone created a role assignment, and it disappears as soon as that assignment is deleted. Nobody flips a switch, and no permission activates itself while you are not looking. So when a team member suddenly sees a resource they have never touched, the explanation is almost always the same: an assignment exists somewhere in the hierarchy. Find it, and you know the whole story.</p>\n<p>One thing to clear up early: Azure RBAC is not a paid add-on or a premium feature. Microsoft states that it is free and included with your subscription. You will find it in the portal on a page called Access control (IAM), which appears at every level of the hierarchy. The payoff is that you can grant someone exactly the access their job requires and nothing more. One person manages virtual machines, another handles networking, and a database team runs the database, all without getting in each other's way.</p>\n\n<h2>The Three Components of Every Role Assignment</h2>\n<p>Every assignment in Azure consists of the same three parts, and Microsoft treats this structure as the core of permission granting. If one part is missing, the assignment loses its meaning. The portal walks you through all three whenever you add an assignment: it asks for a member, a role, and a scope before you can save.</p>\n<h3>Security principal</h3>\n<p>The security principal is the formal term for whatever receives the access. It can be a user, a group, an application identity, or a managed identity that Azure creates and manages for you.</p>\n<h3>Role definition</h3>\n<p>The role definition is the bundle of actions a role permits. The list ranges from reading and writing to deleting, with a few hundred variations on those themes. Roles come in every size, from the all-encompassing Owner role to something specialized like Virtual Machine reader.</p>\n<h3>Scope</h3>\n<p>The scope is the set of resources the role applies to. It determines how large the impact of a mistake can be, so this is where the most care is needed during setup.</p>\n<p>Only the combination makes sense, which is the aspect beginners most often overlook. Contributor on a resource group lets someone manage everything inside that folder but nothing outside it. Contributor on a whole subscription lets the same person manage all of its resources, a completely different outcome.</p>\n<p>Two items on this list can sound strange if you have never managed a cloud environment. A service principal is essentially a username and password for an application, so software can sign in and work without a human present. A managed identity works similarly but without a password, because Azure holds the credentials and no secret ends up in a configuration file.</p>\n<p>The first two parts are the easy ones: either you picked the right person or you did not, and either you chose the right role or you did not. Those decisions usually sort themselves out quickly. The scope is where the real trouble lurks.</p>\n\n<h2>Azure RBAC Scope: Four Levels and How Inheritance Works</h2>\n<p>Scopes come in exactly four sizes, which Microsoft lists from broadest to narrowest:</p>\n<ol>\n<li><strong>Management group:</strong> a container above subscriptions that lets large organizations arrange many subscriptions in one structure. Most beginners never touch it, but access granted at this level affects every subscription beneath it.</li>\n<li><strong>Subscription:</strong> usually the first boundary you run into. It holds your billing, your service limits, and a set of resources that belong together.</li>\n<li><strong>Resource group:</strong> a folder within a subscription that holds related resources. Teams typically organize them by project, environment, or department.</li>\n<li><strong>Resource:</strong> the smallest unit, such as a storage account, a virtual machine, or a database.</li>\n</ol>\n<p>The portal presents this as a dropdown, and the level you select there determines how much of the tree a single assignment covers.</p>\n<h3>Inheritance and additive permissions</h3>\n<p>Inheritance is the rule that makes this hierarchy matter, and it runs in only one direction. Access granted at a parent level flows down to everything beneath it. Assign the Reader role at management group level, and that person can read every resource in every subscription within that management group. The opposite never happens: access granted deep in the tree does not travel upward.</p>\n<p>The additive rule surprises even more people. Azure determines your effective permissions by adding up all of your assignments, so a broad assignment overrides a narrow one. Take someone who holds Reader at subscription level and Contributor on a single resource group. Their effective access to that resource group is Contributor, because the sum of the two roles is Contributor, and the Reader assignment changes nothing. This is why adding a small role to fix a big problem so rarely works.</p>\n<p>Group memberships add another layer, because assignments to groups are transitive. If you belong to a group, and that group is nested inside another group that has an assignment, you inherit those permissions, whether it was intended or not.</p>\n\n<h2>Azure Built-In Roles You Will Actually Use</h2>\n<p>Microsoft ships more than 100 built-in roles for Azure, and five of them form the foundation of the entire system. You will meet the rest gradually as you work with individual services.</p>\n<ul>\n<li><strong>Owner:</strong> the largest of the five. It grants full control over every resource within the scope and also lets the holder grant access to others. That second power determines how carefully you should use it.</li>\n<li><strong>Contributor:</strong> the same full control over resources with one crucial difference. A Contributor cannot assign roles to anyone, so they can create and delete things but cannot open doors for other people.</li>\n<li><strong>Reader:</strong> exactly what it sounds like. Someone with Reader can view resources but change nothing, making it the safest starting point for any project.</li>\n<li><strong>User Access Administrator and Role Based Access Control Administrator:</strong> both manage who can access what. Microsoft groups them with Owner as privileged roles, because each can assign the Owner role to themselves or someone else.</li>\n</ul>\n<p>Beyond these five sits a long list of job-function roles, each aimed at a particular service or type of task. A Virtual Machine Contributor can create and manage virtual machines without touching their network or data. A Storage Blob Data Reader can read files in a storage account without any write access.</p>\n<h3>Managing a resource versus reading its data</h3>\n<p>There is a subtlety in these job-function roles that beginners often miss: managing a resource and reading the data inside it are two separate permissions. A Contributor on a storage account can create and configure it but cannot read a single file inside. Reading data requires a separate role aimed specifically at the data.</p>\n<p>When you are hunting for the right role, start with the service category rather than the top of the list. Microsoft's built-in roles page is organized by service, and searching for a term like blob or virtual machine narrows hundreds of options down to a handful.</p>\n\n<h2>Least Privilege: Smallest Role, Smallest Scope, Shortest Time</h2>\n<p>Microsoft's guidance on choosing roles is refreshingly simple: start with the most restrictive role that gets the work done, and widen it only if there is absolutely no other way. If someone needs to read blobs, a reader role is plenty, while Contributor goes far too far. This is the principle of least privilege: give someone the smallest role at the smallest scope for the shortest time the work requires.</p>\n<p>The reason is not tidiness or bureaucracy. Restricting role and scope limits what an attacker can reach if an account is compromised. A small assignment means a small blast radius. Microsoft's own guidance puts it clearly: avoid broader roles and scopes even when they seem more convenient right now, because today's convenience becomes tomorrow's blast radius.</p>\n<p>One number from Microsoft's documentation is worth remembering: Microsoft recommends a maximum of three Owners per subscription, since each additional Owner is another path through which a compromised account can spread.</p>\n<p>Least privilege is not a scheduled project but a habit you apply with every assignment. If someone needs access for a two-week migration, they hold the role for two weeks, not forever. Removing it afterwards is a simple deletion rather than a hunt through a spreadsheet. Small assignments are also easy to explain. When a manager asks who can access the finance subscription, a handful of group assignments can be explained in a minute, whereas 400 individual assignments take an entire afternoon of research.</p>\n<p>For privileged roles the pattern gets stricter. Use the narrowest possible scope, for example a single resource group instead of the whole subscription. Then enable just-in-time assignment through Microsoft Entra Privileged Identity Management, so the privilege exists only briefly rather than permanently. That last option requires a paid Entra ID tier, so treat it as a goal to grow into rather than a standard you are failing to meet.</p>\n\n<h2>Built-In vs. Custom Roles</h2>\n<p>Built-in roles work out of the box and are maintained by Microsoft, which is the main reason to start there. Custom roles close the gap when no built-in role matches a team's requirements, and they can be used across subscriptions that trust the same tenant. Microsoft keeps the built-in list current as services change, and that maintenance becomes your job the moment you create your own role. A role is just a written list of permitted operations, so a custom role means your team is now responsible for that list.</p>\n<p>The process is less intimidating than the name suggests. You typically start by copying the closest built-in role and removing the permissions you do not need. Then you assign the role a set of assignable scopes so Azure knows where it can be used, and you test it with a real task before handing it to anyone.</p>\n<p>The trade-off is responsibility. Services gain new permissions over time, so a role that fits perfectly today may drift out of fit. Microsoft also has a specific warning: using a wildcard instead of naming the actions you want means the role will also receive permissions Microsoft adds later, access nobody selected or reviewed.</p>\n<p>The limits matter too. You can have up to 5,000 custom roles in a tenant, and a custom role that contains data actions cannot be assigned at management group scope. For beginners the practical advice is short: reach for a built-in role first, and treat a custom role as a justified exception, not a default choice.</p>\n\n<h2>Azure Roles vs. Microsoft Entra Roles</h2>\n<p>Another source of confusion has nothing to do with custom roles. The word \"role\" shows up in two places in the Microsoft world, and they are separate systems with separate assignments.</p>\n<ul>\n<li><strong>Azure roles</strong> control access to Azure resources: virtual machines, storage, networks, and databases.</li>\n<li><strong>Microsoft Entra roles</strong> control access to directory resources: users, groups, domains, and licenses.</li>\n</ul>\n<p>The scopes differ as well. An Azure role can be assigned at management group, subscription, resource group, or resource level. An Entra role is assigned at tenant level, for an administrative unit, or for a single object such as an application.</p>\n<p>If you are unsure which system you are in, ask what the person wants to change. If you are changing people, groups, or licenses, you are in Microsoft Entra. If it is virtual machines, storage, or networking, you are in Azure. Many people hold roles in both systems at once.</p>\n<p>That leads to the consequence that catches most people: a Global Administrator does not automatically get access to Azure resources, because that permission manages the directory, not the subscriptions. This can be changed, and knowing the mechanism is useful. A Global Administrator can flip a switch in the portal that grants them the User Access Administrator role across all subscriptions in the tenant. It is a deliberate action, not a default, and many organizations only notice it when an audit asks who holds which rights.</p>\n<p>There is one more piece of history. The old classic subscription administrator roles, Account Administrator, Service Administrator, and Co-Administrator, have been fully retired. Today, every access decision in Azure runs through role-based access control.</p>\n\n<h2>Common Azure RBAC Mistakes and Pitfalls</h2>\n<p>Most problems in real subscriptions trace back to a short list of habits, and each is easy to fix once you know what to look for. This applies just as much to a subscription with three resources as to a large enterprise.</p>\n<ul>\n<li><strong>Defaulting to Owner.</strong> Owner sits at the top of the role list, so it becomes the default choice. But because an Owner can grant access, an Owner account becomes a way to quietly create more Owner accounts.</li>\n<li><strong>Assigning roles to individuals instead of groups.</strong> Group assignments collapse dozens of individual assignments into one, and when Microsoft explains how to fix assignment sprawl, this is the first step.</li>\n<li><strong>Forgetting that permissions inherit and add up.</strong> Someone ends up with access to a resource whose assignment nobody remembers, and it usually sits higher in the tree than anyone checked.</li>\n<li><strong>Assuming an organization-wide admin role unlocks Azure.</strong> It does not by default, and administrators regularly stare at an access-denied message on a subscription they thought they controlled.</li>\n<li><strong>Trying to write deny rules.</strong> This sounds like the obvious fix, but Microsoft states that you cannot create your own deny assignments, because Azure manages those itself. Access goes away when you remove the assignment that grants it, not when you write a block.</li>\n<li><strong>Hitting assignment limits.</strong> Azure allows 5,000 role assignments per subscription and 500 per management group, and both limits are fixed. The usual cause of reaching them is thousands of individual assignments to individual people.</li>\n<li><strong>Underestimating nested groups.</strong> A person belongs to one group, that group belongs to a larger group, and the larger group's assignments land on the person without anyone noticing.</li>\n<li><strong>Automating with display names.</strong> Microsoft recommends using a role's unique ID rather than its display name. Names change, preview roles are renamed on release, and anything automated against the old name breaks without warning.</li>\n</ul>\n<p>Every one of these comes back to the same small decision: choose the smallest role that does the job, assign it to a group rather than a person, and set the scope as low in the tree as possible. Do that consistently, and most of these problems never get a chance to form.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Every role assignment answers three questions: who (security principal), what (role definition), and how far (scope). Nothing is granted until someone creates one.</li>\n<li>Permissions flow downward, add up across assignments, and disappear when you delete the assignment, not when you try to block it.</li>\n<li>Start with the most restrictive role that gets the work done, at the narrowest scope, for the shortest time needed.</li>\n<li>Assign roles to groups rather than individuals to keep assignments explainable and stay under the fixed limits.</li>\n<li>Keep Owner assignments to a minimum; Microsoft recommends at most three Owners per subscription.</li>\n<li>Remember that managing a resource and reading its data are separate permissions that need separate roles.</li>\n<li>Prefer built-in roles, and treat custom roles as a justified exception that your team must maintain.</li>\n<li>Keep Azure roles and Microsoft Entra roles apart: one governs resources, the other governs the directory.</li>\n<li>Use a role's unique ID instead of its display name in any automation.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Azure RBAC comes down to a simple idea: every assignment is a who, a what, and a how far, and nothing is granted until someone creates one. Permissions flow down the hierarchy, they add up, and they vanish when you remove the assignment that created them. Hold on to one habit, the smallest role at the smallest scope assigned to a group, and the rest of the system stays manageable. A good test of your setup is this: if you opened your subscription today and walked through every assignment in it, could you explain why each one is there?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Azure RBAC in a Nutshell",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Pick the principal",
+     "text": "Decide who gets access: a user, group, application identity, or managed identity."
+    },
+    {
+     "kopf": "Choose the role",
+     "text": "Select the smallest role that gets the work done, starting with built-in roles."
+    },
+    {
+     "kopf": "Set the scope",
+     "text": "Apply it as low in the tree as possible: resource, resource group, subscription, or management group."
+    },
+    {
+     "kopf": "Assign to groups",
+     "text": "Use group assignments instead of individuals to keep access explainable and within limits."
+    },
+    {
+     "kopf": "Limit the duration",
+     "text": "Grant access only for as long as the work requires, then remove the assignment."
+    },
+    {
+     "kopf": "Review assignments",
+     "text": "Be able to explain why every assignment exists, including inherited and nested ones."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What are the three components of an Azure role assignment?",
+    "a": "Every Azure role assignment consists of a security principal (who receives access, such as a user, group, or managed identity), a role definition (the set of permitted actions), and a scope (the resources the role applies to). All three must be present."
+   },
+   {
+    "q": "How does inheritance work in Azure RBAC scopes?",
+    "a": "Access granted at a parent scope flows down to everything beneath it, from management group to subscription, resource group, and resource. It never travels upward. Permissions are also additive, so a broader assignment cannot be reduced by a narrower one."
+   },
+   {
+    "q": "What is the difference between Owner and Contributor in Azure?",
+    "a": "Both grant full control over resources within a scope. The key difference is that Owner can also assign roles and grant access to others, while Contributor cannot. Microsoft recommends no more than three Owners per subscription."
+   },
+   {
+    "q": "Does a Global Administrator automatically have access to Azure resources?",
+    "a": "No. Global Administrator is a Microsoft Entra role that manages the directory, not Azure subscriptions. A Global Administrator can deliberately enable a portal setting that grants the User Access Administrator role across all subscriptions in the tenant, but it is not a default."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Azure Roles vs. Microsoft Entra Roles",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Azure Roles",
+     "punkte": [
+      "Control access to Azure resources",
+      "Cover virtual machines, storage, networks, and databases",
+      "Assigned at management group, subscription, resource group, or resource",
+      "Use when you are changing infrastructure"
+     ]
+    },
+    "rechts": {
+     "titel": "Microsoft Entra Roles",
+     "punkte": [
+      "Control access to directory resources",
+      "Cover users, groups, domains, and licenses",
+      "Assigned at tenant, administrative unit, or single object",
+      "Use when you are changing people, groups, or licenses"
+     ]
+    }
+   },
+   {
+    "titel": "Azure RBAC at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "3",
+      "text": "Parts of every assignment: security principal, role definition, and scope"
+     },
+     {
+      "wert": "4",
+      "text": "Scope levels: management group, subscription, resource group, resource"
+     },
+     {
+      "wert": "100+",
+      "text": "Built-in roles shipped by Microsoft, with five forming the foundation"
+     },
+     {
+      "wert": "3 Owners",
+      "text": "Microsoft's recommended maximum per subscription"
+     },
+     {
+      "wert": "5,000",
+      "text": "Custom roles allowed per tenant"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "According to the article, what are the three components of every Azure role assignment?",
+    "opts": [
+     "Security principal, role definition, and scope",
+     "User, subscription, and billing account",
+     "Resource group, policy, and managed identity",
+     "Tenant, directory, and license"
+    ],
+    "a": 0,
+    "why": "Every assignment consists of a security principal (who), a role definition (what actions), and a scope (where). Without all three, the assignment loses its meaning."
+   },
+   {
+    "q": "A user holds Reader at subscription level and Contributor on one resource group. What is their effective access to that resource group?",
+    "opts": [
+     "Reader, because the broader assignment overrides the narrower one",
+     "Contributor, because permissions from all assignments are added together",
+     "No access, because the two assignments conflict with each other",
+     "Owner, because combined roles are promoted to the next level"
+    ],
+    "a": 1,
+    "why": "Azure RBAC is additive: effective permissions are the sum of all assignments. Reader adds nothing beyond Contributor, so the effective access is Contributor."
+   },
+   {
+    "q": "What is the key difference between the Owner and Contributor roles?",
+    "opts": [
+     "Contributors can only read resources, while Owners can modify them",
+     "Owners can only manage billing, while Contributors manage resources",
+     "Contributors cannot assign roles to others, while Owners can",
+     "Owners are limited to one resource group, while Contributors span subscriptions"
+    ],
+    "a": 2,
+    "why": "Both have full control over resources, but only Owner can grant access to others. A Contributor cannot assign roles to anyone."
+   },
+   {
+    "q": "Does a Microsoft Entra Global Administrator automatically have access to Azure subscription resources?",
+    "opts": [
+     "Yes, the role automatically grants Owner on every subscription",
+     "Yes, but only for resources inside the default resource group",
+     "No, because Global Administrators can only manage Azure billing",
+     "No, but they can deliberately elevate themselves to User Access Administrator"
+    ],
+    "a": 3,
+    "why": "Entra roles manage the directory, not Azure resources. A Global Administrator can flip a portal switch to gain User Access Administrator across all subscriptions."
+   }
+  ],
+  "h": "a35c3e60dbe22237"
+ }
+}

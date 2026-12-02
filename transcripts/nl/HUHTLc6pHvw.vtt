@@ -1,0 +1,751 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.440
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.600 --> 00:00:08.800
+Opening, de kosten van het kopiëren van data.
+
+00:00:09.080 --> 00:00:15.080
+Stel je dit eens voor, één verkoopoverzicht staat in een warehouse, een lakehouse, een powerb importmodel en drie team mappen.
+
+00:00:15.320 --> 00:00:21.820
+Die eerste kopie begon als gemak, maar al snel lopen de cijfers uiteen, raken rapporten verouderd en krijgt iemand er weer een verversingstaak bij.
+
+00:00:22.000 --> 00:00:24.600
+Opslag is niet waar de pijn zit, vertrouwen is dat wel.
+
+00:00:24.600 --> 00:00:31.540
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:31.720 --> 00:00:38.900
+We kijken naar One Lake en het idee van gedeelde data, omdat één opgeslagen kopie de voorkeursmanier van werken van elk team kan ondersteunen zonder de chaos.
+
+00:00:39.140 --> 00:00:40.720
+De chaos die One Lake moest stoppen.
+
+00:00:40.940 --> 00:00:44.360
+De meeste organisaties waren nooit van plan om dat dolhof van datakopieën te bouwen.
+
+00:00:44.520 --> 00:00:45.920
+Het begint onschuldig genoeg.
+
+00:00:45.920 --> 00:00:48.260
+Een team probeert snel een echt probleem op te lossen.
+
+00:00:48.480 --> 00:00:52.320
+Finance heeft een verkooprapport nodig, dus ze halen de data naar hun eigen werkruimte.
+
+00:00:52.320 --> 00:00:56.220
+Operations heeft een dagelijks overzicht nodig, dus ze starten een nieuwe pijplijn.
+
+00:00:56.400 --> 00:00:59.880
+Product wil klantgedrag bestuderen en hun team bouwt daarvoor een lake.
+
+00:01:00.320 --> 00:01:08.980
+Elk van die beslissingen lijkt op zichzelf redelijk, maar als je afstand neemt, krijg je aparte lakes, aparte pijplijnen, aparte rechten en aparte versies van hetzelfde bedrijfsfeit.
+
+00:01:09.200 --> 00:01:10.300
+Neem een simpele vraag.
+
+00:01:10.480 --> 00:01:12.060
+Hoeveel hebben we vorige maand verkocht?
+
+00:01:12.220 --> 00:01:14.600
+Het SQL-team pakt het cijfer misschien uit een warehouse.
+
+00:01:14.600 --> 00:01:18.000
+Een data-engineer haalt het uit een Spark-tabel na een transformatietaak.
+
+00:01:18.100 --> 00:01:21.180
+Een analist opent een Power BI-rapport dat s'nachts is ververst.
+
+00:01:21.180 --> 00:01:23.940
+Een bedrijfsap leest uit zijn eigen geëxtraheerde dataset.
+
+00:01:24.260 --> 00:01:27.020
+Die antwoorden zouden moeten overeenstemmen, maar soms doen ze dat niet.
+
+00:01:27.240 --> 00:01:32.180
+Stel je dit eens voor, de ene pijplijn draait om zes uur, de andere faalt en probeert het esmiddags opnieuw.
+
+00:01:32.320 --> 00:01:36.080
+Het warehouse sluit geannuleerde orders uit, maar het rapport gebruikt een ouderenregel.
+
+00:01:36.220 --> 00:01:41.660
+Het verkoopteam corrigeert de gegevens in het bronsysteem, maar slechts één van de vijf kopieën stroomafwaarts ziet de wijziging.
+
+00:01:41.840 --> 00:01:44.040
+Plotseling gaat de vergadering niet meer over verkoop.
+
+00:01:44.180 --> 00:01:46.880
+Het wordt een discussie over welk cijfer je kunt vertrouwen.
+
+00:01:46.880 --> 00:01:49.040
+Die discussie kost meer dan opslagruimte.
+
+00:01:49.240 --> 00:01:56.620
+Mensen besteden uren aan het traceren van kolommen door pijplijnen, het vergelijken van verversingstijdstippen en het zoeken naar de eigenaar van een tabel waarvan niemand meer weet wie hem heeft gemaakt.
+
+00:01:56.820 --> 00:02:02.440
+Ondertussen vereist elke extra kopie toegangsbeheer, monitoring, back-up plannen en iemand die stand-by staat als de lading faalt.
+
+00:02:02.620 --> 00:02:04.580
+De technische schuld stapelt zich in stilte op.
+
+00:02:04.700 --> 00:02:06.320
+Een pijplijn is afhankelijk van een tabel.
+
+00:02:06.520 --> 00:02:08.360
+Die tabel is weer afhankelijk van een andere kopie.
+
+00:02:08.360 --> 00:02:11.880
+Iemand wijzigt stroomopwaarts een kolomnaam en een rapport twee systemen verderop loopt vast.
+
+00:02:12.040 --> 00:02:13.420
+Het herstel kost tien minuten.
+
+00:02:13.640 --> 00:02:15.840
+De juiste persoon vinden, dat kan dagen duren.
+
+00:02:16.080 --> 00:02:23.460
+Misschien denk je dat de oplossing is om iedereen in één tool te dwingen, elk team aan SQL te binden, Spark te verplichten voor elke engineer of één model voor alle rapportages op te leggen.
+
+00:02:23.580 --> 00:02:24.860
+Maar hier is de schijnbeweging.
+
+00:02:25.120 --> 00:02:26.640
+Dat lost het werkelijke probleem niet op.
+
+00:02:26.800 --> 00:02:29.480
+Het verplaatst de frustratie alleen maar van databeweging naar de mensen zelf.
+
+00:02:29.640 --> 00:02:33.300
+Een SQL-ontwikkelaar heeft een SQL-ervaring nodig, want zo bouwen en bevragen ze data.
+
+00:02:33.480 --> 00:02:36.720
+Een data-engineer heeft Spark nodig voor grootschalige verwerking en notebooks.
+
+00:02:36.720 --> 00:02:41.300
+Analisten hebben rapporten nodig die zakelijke vragen beantwoorden zonder bestanden in te zien of code te schrijven.
+
+00:02:41.620 --> 00:02:44.600
+Applicaties hebben betrouwbare toegang nodig in het formaat dat zij verwachten.
+
+00:02:44.760 --> 00:02:49.040
+De ervaring kan verschillen zonder een fysieke kopie te maken en dat onderscheid is essentieel.
+
+00:02:49.160 --> 00:02:51.380
+Opslag beantwoordt de vraag, waar staat de data?
+
+00:02:51.800 --> 00:02:54.660
+De tool beantwoordt de vraag, hoe werkt deze persoon ermee?
+
+00:02:54.900 --> 00:02:58.340
+Zodra we die twee vragen scheiden, begint de puinhoop oplosbaar te lijken.
+
+00:02:58.540 --> 00:03:01.440
+Maar één gedeelde plek kan klinken als een ramp die staat te wachten.
+
+00:03:01.640 --> 00:03:05.720
+Eén gigantische map, onduidelijk eigenaarschap, iedereen die elkaars werk in de weg zit.
+
+00:03:05.720 --> 00:03:10.880
+Fabric pakt die zorg aan met een structuur waardoor teams een basis kunnen delen zonder hun grenzen op te geven.
+
+00:03:11.600 --> 00:03:13.800
+Eén leek één logisch leek vele teams.
+
+00:03:14.040 --> 00:03:17.940
+Je denkt misschien dat het lastigste van dataopslag is om gewoon een plek te vinden voor alles.
+
+00:03:18.160 --> 00:03:22.660
+Maar de werkelijke spanning is dat elk team hun eigen ruimte nodig heeft, terwijl ze toch dezelfde cijfers delen.
+
+00:03:22.800 --> 00:03:27.420
+One leek los dat op door je hele organisatie één logisch data meer te geven binnen Microsoft Fabric.
+
+00:03:27.600 --> 00:03:29.460
+Het woord logisch is hier van belang.
+
+00:03:29.460 --> 00:03:32.700
+Je kijkt niet naar één fysieke harde schijf in een serverruimte.
+
+00:03:32.860 --> 00:03:40.040
+In plaats daarvan krijg je één verbonden beeld van al je organisatiedata in Fabric, verspreid over accounts en afdelingen, maar ogenschijnlijk één enkel meer.
+
+00:03:40.220 --> 00:03:42.060
+En dit is het onderdeel dat mensen verrast.
+
+00:03:42.280 --> 00:03:45.180
+Wanneer Fabric beschikbaar is in je tenant, is one leek er al.
+
+00:03:45.360 --> 00:03:47.180
+Je hoeft geen storage account in te richten.
+
+00:03:47.340 --> 00:03:51.820
+Je hoeft geen leek aan te maken, de infrastructuur niet te kiezen of iemand te vragen het basisplatform te onderhouden.
+
+00:03:52.000 --> 00:03:54.140
+Elke Fabric tenant heeft precies één one leek.
+
+00:03:54.320 --> 00:03:57.720
+Die simpele regel neemt een verrassende hoeveelheid vroege architectuurdiscussies weg.
+
+00:03:57.720 --> 00:04:02.600
+Teams besteden minder tijd aan de vraag waar het volgende leek moet komen, omdat de gedeelde opslaglaag al bestaat.
+
+00:04:02.760 --> 00:04:07.440
+De vraag verschuift van waar slaan we het op, naar hoe organiseren en beheren we de data die erin komt.
+
+00:04:07.740 --> 00:04:12.980
+Microsoft vergelijkt OneLeek vaak met OneDrive voor data en die vergelijking helpt als je haar letterlijk neemt.
+
+00:04:13.180 --> 00:04:16.400
+OneDrive dwingt niet elke afdeling in één document of één map.
+
+00:04:16.580 --> 00:04:22.200
+Het geeft de organisatie een gemeenschappelijke dienst terwijl mensen werken in ruimtes die ze begrijpen en kunnen beheren.
+
+00:04:22.960 --> 00:04:25.180
+OneLeek volgt datzelfde bestands- en mapmodel.
+
+00:04:25.180 --> 00:04:31.880
+Binnen de tenantgrens organiseer je data via domeinen, dan werkruimte, dan fabric items en vervolgens de bestanden en tabellen in die items.
+
+00:04:32.080 --> 00:04:36.680
+Elk niveau biedt mensen een duidelijker plek om te zoeken en een duidelijkere grens voor verantwoordelijkheid.
+
+00:04:36.840 --> 00:04:41.140
+Een domein groepeert werk rondom een bedrijfsgebied zoals financiën, operaties of product.
+
+00:04:41.380 --> 00:04:45.400
+Binnen dat domein kunnen teams in werkruimte de fabric items maken en beheren die ze nodig hebben.
+
+00:04:45.600 --> 00:04:49.800
+Die items kunnen een lakehouse of een warehouse zijn en daaronder bevinden zich de daadwerkelijke bestanden en tabellen.
+
+00:04:50.020 --> 00:04:52.300
+Denk eens na over wat dat verandert voor een financiële afdeling.
+
+00:04:52.300 --> 00:04:57.560
+Finance beheert de eigen werkruimte, bepaalt wie toegang heeft en neemt de verantwoordelijkheid voor de gepubliceerde dataproducten.
+
+00:04:57.740 --> 00:05:01.740
+Operations hoeft die werkruimte niet over te nemen om dezelfde overkoepelende opslagbasis te gebruiken.
+
+00:05:01.880 --> 00:05:05.120
+Product behoudt ook zijn eigen werkruimte, regels en dagelijkse werkzaamheden.
+
+00:05:05.300 --> 00:05:08.120
+Dit is dus geen gecentraliseerde controle die zich voordoet als samenwerking.
+
+00:05:08.300 --> 00:05:11.600
+Het is gedistribueerd eigenaarschap binnen een gedeelde organisatorische grens.
+
+00:05:11.800 --> 00:05:18.480
+De tenantbeheerder controleert de buitenste grens, maar elk team hoeft niet op één centrale datagroep te wachten om elke map, tabel of item aan te maken.
+
+00:05:18.480 --> 00:05:23.720
+Dat is belangrijk omdat data-eigenaarschap het beste werkt dicht bij de mensen die het achterliggende bedrijfsproces begrijpen.
+
+00:05:23.900 --> 00:05:26.500
+Finance weet wat een goedgekeurd omzetcijfer betekent.
+
+00:05:26.800 --> 00:05:29.620
+Operations weet hoe de voorraadstatus gedurende de dag verandert.
+
+00:05:29.800 --> 00:05:33.160
+Product weet welke klantgebeurtenissen in een gebruikstabel thuishoren.
+
+00:05:33.360 --> 00:05:37.600
+OneLake geeft die teams de ruimte om hun deel te beheren zonder het van de rest te isoleren.
+
+00:05:37.860 --> 00:05:41.580
+Binnen een werkruimte bieden Fabric Items de ervaring die bij de taak past.
+
+00:05:41.780 --> 00:05:45.020
+Een lakehouse geeft engineers een plek om met bestanden en tabellen te werken.
+
+00:05:45.020 --> 00:05:49.220
+Een warehouse biedt SQL-gerichte teams, schema's en tabellen in een vertrouwde omgeving.
+
+00:05:49.420 --> 00:05:51.340
+Ze voelen anders aan omdat het werk anders is.
+
+00:05:51.500 --> 00:05:52.540
+Maar hier komt de verrassing.
+
+00:05:52.760 --> 00:05:54.700
+Onderhuids maken ze allebei verbinding met OneLake.
+
+00:05:54.860 --> 00:05:57.900
+Je kiest niet tussen een lakehouse in de ene opslagwereld en een warehouse ergens anders.
+
+00:05:58.120 --> 00:06:01.560
+Je kiest de manier waarop mensen omgaan met data die in hetzelfde organisatorische meer is opgeslagen.
+
+00:06:01.780 --> 00:06:03.100
+Dat is het punt dat vele missen.
+
+00:06:03.260 --> 00:06:05.620
+OneLake eist niet dat iedereen op dezelfde manier werkt.
+
+00:06:05.780 --> 00:06:10.920
+Het creëert een gemeenschappelijke opslaglaag, terwijl Fabric elk team een interface biedt die aansluit bij hun vaardigheden en behoeften.
+
+00:06:10.920 --> 00:06:16.620
+Maar gedeelde opslag alleen lost weinig op als elke engine een eigen geconverteerde versie nodig heeft voordat deze de data kan lezen.
+
+00:06:16.800 --> 00:06:23.520
+De volgende vraag is hoe één opgeslagen dataset kan werken voor SQL, Spark en Power bijzondere nieuwe kopieercyclus te starten.
+
+00:06:23.680 --> 00:06:25.600
+Eén kopie, meerdere manieren om te werken.
+
+00:06:25.800 --> 00:06:28.560
+Eén kopie van data kan in eerste instantie beperkend klinken.
+
+00:06:28.760 --> 00:06:32.960
+Je denkt misschien dat één team de tabel bezit, één tool deze leest en dat de rest in de rij moet wachten.
+
+00:06:33.220 --> 00:06:34.120
+Dat is niet het model.
+
+00:06:34.120 --> 00:06:41.080
+Eén kopie betekent dat één opgeslagen dataset vele soorten werk kan ondersteunen, terwijl de teams de tools kunnen blijven gebruiken die bij hun taken passen.
+
+00:06:41.220 --> 00:06:45.220
+De gedeelde tabel bevindt zich onder Fabric Items in een open indeling genaamd Delta Parquet.
+
+00:06:45.500 --> 00:06:52.300
+Dankzij Delta Parquet kunnen verschillende engines dezelfde tabel herkennen zonder dat elk team deze hoeft te exporteren, conferteren en ergens anders op te slaan.
+
+00:06:52.420 --> 00:06:55.760
+De gegevens blijven op hun plek, maar de manier waarop mensen ermee werken kan veranderen.
+
+00:06:55.900 --> 00:06:59.160
+Voor een SQL engineer betekent dit dat een warehouse nog steeds als een warehouse kan aanvoelen.
+
+00:06:59.160 --> 00:07:04.360
+Ze gebruiken TSQL, werken met schema's en tabellen, laden gegevens en voeren de queries uit die ze al kennen.
+
+00:07:04.540 --> 00:07:07.360
+Achter die vertrouwde ervaring leeft de tabel in één leek.
+
+00:07:07.500 --> 00:07:11.160
+Het SQL team hoeft geen Spark team te worden om deel te nemen aan een gedeeld datamodel.
+
+00:07:12.180 --> 00:07:15.820
+Tegelijkertijd opent een data engineer diezelfde gegevens via Apache Spark.
+
+00:07:16.020 --> 00:07:21.400
+Spark geeft engineers en data scientists de tools die ze nodig hebben voor grotere transformaties, notebooks en open source libraries.
+
+00:07:21.740 --> 00:07:27.860
+Ze lezen de Delta tabel, schrijven wijzigingen terug in dezelfde indeling en geven het resultaat door aan de volgende persoon zonder tussenkomst van een exportaak.
+
+00:07:27.860 --> 00:07:30.760
+Dat klinkt als een klein verschil, totdat je naar het gebruikelijke alternatief kijkt.
+
+00:07:30.880 --> 00:07:32.920
+Een Spark proces maakt een getransformeerde tabel.
+
+00:07:33.060 --> 00:07:34.940
+Iemand kopieert deze naar een SQL-opslag.
+
+00:07:35.100 --> 00:07:37.180
+Vervolgens importeert een analist deze in Power BI.
+
+00:07:37.340 --> 00:07:41.120
+Elke overdracht zorgt voor vertraging en een nieuwe plek waar gegevens kunnen afwijken van de bron.
+
+00:07:41.320 --> 00:07:43.660
+Met OneLake verandert ook de kant van Power BI.
+
+00:07:43.840 --> 00:07:49.260
+Een semantisch model gebruikt direct leek om toegang te krijgen tot gegevens in OneLake zonder een aparte importkopie te maken.
+
+00:07:49.500 --> 00:07:52.500
+Voor de zakelijke gebruiker voelt het rapport nog steeds snel en vertrouwd aan.
+
+00:07:52.700 --> 00:07:56.720
+Ze openen een dashboard, filteren verkoopcijfers op regio en vragen zich af waarom een getal is veranderd.
+
+00:07:56.720 --> 00:07:59.700
+Ze hoeven niet te weten of Spark of SQL de tabel heeft voorbereid.
+
+00:07:59.840 --> 00:08:03.520
+De werkelijke spanning hier is dat teams flexibiliteit vaak verwarren met duplicatie.
+
+00:08:03.740 --> 00:08:09.260
+Ze gaan ervan uit dat elke engine een eigen opgeslagen versie van de gegevens nodig heeft, omdat platforms in het verleden vaak zo werkten.
+
+00:08:09.440 --> 00:08:11.620
+Fabric scheidt de engine van de opgeslagen tabel.
+
+00:08:11.800 --> 00:08:14.580
+Je kiest de engine voor de taak terwijl je één goedgekeurde bron behoudt.
+
+00:08:14.660 --> 00:08:17.220
+Stel je een verkoopdataset voor die binnenkomt vanuit een bronsysteem.
+
+00:08:17.320 --> 00:08:18.940
+Deze komt één keer terecht in OneLake.
+
+00:08:19.060 --> 00:08:24.020
+Een dataengineer gebruikt Spark om klantidees op te schonen, ontbrekende waarden te verwerken en de tabel voor te bereiden voor analyse.
+
+00:08:24.020 --> 00:08:29.100
+Het warehouse team doorzoekt vervolgens diezelfde voorbereide tabel met TSQL om gedetailleerde verkoopvragen te beantwoorden.
+
+00:08:29.260 --> 00:08:33.880
+Power BI leest deze via een semantisch model met direct leek en het management ziet de resultaten in een rapport.
+
+00:08:34.100 --> 00:08:37.840
+Eén dataset, verschillend werk, geen keten van kopieën die van team naar team gaan.
+
+00:08:38.060 --> 00:08:40.980
+Dat betekent niet dat iedereen de tabel kan aanpassen wanneer ze maar willen.
+
+00:08:41.180 --> 00:08:42.900
+Eén kopie neemt het eigenaarschap niet weg.
+
+00:08:43.040 --> 00:08:46.440
+Het verwijdert geen datakwaliteitscontroles, goedkeuringstappen of toegangsregels.
+
+00:08:46.660 --> 00:08:50.200
+Sterker nog, die zaken worden belangrijker naarmate meer mensen van dezelfde bron afhankelijk zijn.
+
+00:08:50.200 --> 00:08:53.020
+Iemand moet nog steeds definiëren wat een verkooprecord betekent.
+
+00:08:53.140 --> 00:08:55.680
+Iemand moet beslissen hoe geannuleerde orders worden weergegeven.
+
+00:08:55.860 --> 00:09:00.060
+Iemand moet controleren of de lading is voltooid en of de tabel geschikt is voor rapportage.
+
+00:09:00.240 --> 00:09:06.540
+Toegang moet nog steeds passen bij de taak, dus iemand die een rapport kan inzien, krijgt niet automatisch toestemming om de data erachter te wijzigen.
+
+00:09:06.740 --> 00:09:08.360
+Eén leek vermindert dubbele bestanden.
+
+00:09:08.580 --> 00:09:10.240
+Het neemt de verantwoordelijkheid niet weg.
+
+00:09:10.420 --> 00:09:12.320
+En er is nog een beperking om in het oog te houden.
+
+00:09:12.480 --> 00:09:18.500
+Eén opgeslagen kopie binnen Fabric helpt enorm, maar de meeste organisaties bewaren hun data al in andere systemen, clouds en bedrijfsplatforms.
+
+00:09:18.500 --> 00:09:23.840
+Al die data naar Fabric kopiëren, enkel om het zichtbaar te maken, zou hetzelfde probleem op een nieuwe plek creëren.
+
+00:09:24.160 --> 00:09:25.660
+Shortcut. Data waar het hoort.
+
+00:09:25.860 --> 00:09:29.260
+Een shortcut lost het probleem op van data die eigenlijk helemaal niet verplaatst moet worden.
+
+00:09:29.480 --> 00:09:30.460
+Denk er maar eens over na.
+
+00:09:30.700 --> 00:09:34.480
+Data die bij sales hoort, moet onder eigendom van sales blijven, maar finance heeft het ook nodig.
+
+00:09:34.660 --> 00:09:38.320
+De instinctieve reactie is om het te kopiëren, wat leidt tot weer een kopie en weer een verversingsschema.
+
+00:09:38.500 --> 00:09:40.900
+Maar hier komt de verrassing. Je hebt geen kopie nodig.
+
+00:09:41.120 --> 00:09:45.160
+Een shortcut is een virtuele verwijzing naar een bestand, map of tabel op een andere locatie.
+
+00:09:45.160 --> 00:09:48.860
+Het verschijnt precies waar je team moet werken, terwijl de data op de bronlocatie blijft.
+
+00:09:49.000 --> 00:09:50.840
+Fabric geeft je simpelweg een pad ernaartoe.
+
+00:09:51.040 --> 00:09:52.240
+Neem finance als voorbeeld.
+
+00:09:52.440 --> 00:09:58.960
+Het sales team beheert een goedgekeurde verkooptabel in hun eigen workspace met alle regels en controles die ruwe orders omzetten in geaccepteerde cijfers.
+
+00:09:59.200 --> 00:10:06.300
+Finance heeft die tabel nodig voor prognoses, maar de sales pijplijn opnieuw bouwen in een finance workspace betekent weer een kopie en weer een schema om te onderhouden.
+
+00:10:06.460 --> 00:10:09.580
+In plaats daarvan maakt finance een shortcut naar die goedgekeurde tabel.
+
+00:10:09.580 --> 00:10:14.620
+Vanuit hun perspectief verschijnt de tabel in hun workspace, klaar om te combineren met budgetten en prognoses.
+
+00:10:14.920 --> 00:10:20.660
+Sales blijft eigenaar van de brontabel en niemand hoeft een tweede pijplijn te bouwen om verkoopdata over een interne grens te verplaatsen.
+
+00:10:20.860 --> 00:10:22.080
+Dat is een interne shortcut.
+
+00:10:22.380 --> 00:10:28.200
+Het stelt de ene workspace in staat om een tabel of map uit een andere workspace te hergebruiken, zelfs als teams in verschillende bedrijfsdomijnen werken.
+
+00:10:28.360 --> 00:10:33.580
+De data blijft onder eigendom van het team dat het begrijpt, terwijl andere teams het consumeren waar het in hun werk past.
+
+00:10:33.840 --> 00:10:35.600
+Shortcuts rijken ook verder dan Fabric.
+
+00:10:35.600 --> 00:10:40.480
+Een team kan verwijzingen maken naar data in Azure Data Lake Storage, Amazon S3 of Dataverse.
+
+00:10:40.720 --> 00:10:45.560
+Dus als klantgegevens al in Dataverse staan of een bestaand dataplatform bestanden in ADL, S of S3 opslaat,
+
+00:10:45.680 --> 00:10:48.460
+hoef je niet automatisch een kopie in OneLake te hebben voordat mensen ermee kunnen werken.
+
+00:10:48.620 --> 00:10:51.600
+Je denkt misschien dat OneLake daardoor elk extern systeem in Fabric trekt.
+
+00:10:51.840 --> 00:10:52.520
+Dat is niet zo.
+
+00:10:52.740 --> 00:10:54.140
+De bron blijft waar deze staat.
+
+00:10:54.320 --> 00:11:00.260
+De snelkoppeling maakt die bron zichtbaar via OneLake, wat de druk verlaagt om gegevens te verplaatsen alleen omdat een ander team ze nodig heeft.
+
+00:11:00.480 --> 00:11:01.700
+Dat verandert de discussie.
+
+00:11:01.700 --> 00:11:07.680
+In plaats van, wanneer kunnen we deze tabel kopiëren, wordt de vraag, kunnen we veilig de goedgekeurde bron gebruiken waar deze al staat?
+
+00:11:08.220 --> 00:11:15.860
+Minder kopieën betekenen minder geplande loads, minder mislukte verversingsketens en minder momenten waarop twee teams naar twee versies van hetzelfde verkoopcijfer kijken.
+
+00:11:16.080 --> 00:11:17.080
+Maar hier komt de wending.
+
+00:11:17.320 --> 00:11:19.620
+Een snelkoppeling is geen magisch toegangsbewijs.
+
+00:11:19.780 --> 00:11:23.080
+Er een aanmaken geeft iemand niet zomaar volledige toegang tot alles erachter.
+
+00:11:23.080 --> 00:11:28.000
+Toegangsregels blijven belangrijk en mensen zien of gebruiken alleen gegevens waarvoor hun rechten toestemming geven.
+
+00:11:28.220 --> 00:11:35.140
+Die grens is belangrijk, want gedeelde toegang moet het gebruik van vertrouwde data uitbreiden, niet stilletjesgevoelige data openstellen voor de hele organisatie.
+
+00:11:35.300 --> 00:11:37.340
+De snelkoppeling is ook afhankelijk van de bron.
+
+00:11:37.520 --> 00:11:43.920
+Als de brondata laat aankomt, zonder waarschuwing van structuur verandert of gegevens van slechte kwaliteit bevat, lost de snelkoppeling niets daarvan op.
+
+00:11:43.920 --> 00:11:50.960
+Het verwijdert onnodige verplaatsingen, maar het kan geen eigenaar vervangen die de tabel definieert, de versheid controleert en consumenten vertelt wat ze kunnen vertrouwen.
+
+00:11:51.160 --> 00:11:54.240
+Gebruik de snelkoppelingen om standaard het maken van kopieën te vermijden.
+
+00:11:54.480 --> 00:12:00.800
+Bevestig daarna wie de eigenaar van de bron is, wie er toegang toe heeft, wat er gebeurt bij wijzigingen en hoe consumenten weten of de data actueel is.
+
+00:12:00.960 --> 00:12:05.480
+Een snelkoppeling geeft je een schoner pad naar de data, maar het neemt de noodzaak om dat pad te beheren niet weg.
+
+00:12:05.640 --> 00:12:10.980
+Gedeelde toegang helpt alleen als mensen de juiste data kunnen vinden, begrijpen wat deze betekent en bepalen wie deze mag gebruiken.
+
+00:12:10.980 --> 00:12:12.940
+Hoe maakt Fabric het data meer bruikbaar?
+
+00:12:12.940 --> 00:12:16.300
+Een gedeeld data meer werkt alleen als mensen er ook echt mee kunnen werken.
+
+00:12:16.480 --> 00:12:24.760
+Het grote voordeel is dat Fabric dit regelt door verschillende teams vertrouwde manieren te bieden om met dezelfde opslaglaag te werken, in plaats van van iedereen te vragen data-engineer te worden.
+
+00:12:25.000 --> 00:12:34.820
+Voor engineering's werk biedt een lakehouse je twee gebieden, bestanden voor ruw materiaal zoals CSV, JSON, afbeeldingen of logs, en tabellen voor delta-tabellen die Spark kan lezen en schrijven.
+
+00:12:35.000 --> 00:12:40.220
+Een engineer kan ruwe data binnenhalen, opschonen en omzetten in tabellen zonder de lakehouse-omgeving te verlaten.
+
+00:12:40.220 --> 00:12:48.420
+SQL-teams zien een ander beeld. Een Fabric warehouse geeft hen schema's, tabellen en TSQL, zodat ze data kunnen opvragen en beheren op een manier die ze al begrijpen.
+
+00:12:48.580 --> 00:12:52.220
+Het warehouse voelt vertrouwd, maar de data bevindt zich nog steeds in één lake daaronder.
+
+00:12:52.460 --> 00:12:57.480
+Je hebt geen apart opslagplan nodig alleen omdat het ene team SQL spreekt en het andere in Spark werkt.
+
+00:12:57.480 --> 00:13:02.340
+Hier is de verrassing. Een lakehouse en een warehouse zijn geen concurrerende opslageilanden.
+
+00:13:02.560 --> 00:13:07.060
+Het zijn verschillende werkoppervlakken voor dezelfde data. Kies het oppervlak dat bij de taak past.
+
+00:13:07.320 --> 00:13:09.420
+Sommige mensen zullen Fabric helemaal niet gebruiken.
+
+00:13:09.620 --> 00:13:14.640
+Met One Lake File Explorer kunnen bevoegde gebruikers workspaces en databestanden doorzoeken vanuit Windows Verkenner.
+
+00:13:14.820 --> 00:13:18.780
+Ze kunnen door mappen navigeren waar ze toegang toe hebben en met bestanden werken in een vertrouwde interface.
+
+00:13:18.780 --> 00:13:23.780
+Dat verlaagt de drempel voor gebruikers die bedrijfsgegevens begrijpen, maar niet willen beginnen met een notebook of opdrachtregel.
+
+00:13:23.780 --> 00:13:27.500
+Fabric blijft ook open voor tools buiten zijn eigen interface.
+
+00:13:27.720 --> 00:13:34.520
+One Lake ondersteunt dezelfde ADLS Gen 2 APIs en ABFS-paden die worden gebruikt door compatibele tools, waaronder Azure Databricks.
+
+00:13:34.700 --> 00:13:42.640
+Als je team al een proces heeft dat via die paden kan lezen en schrijven, kan het verbinding maken met One Lake in plaats van een nieuwe export naar een aparte opslaglocatie te forceren.
+
+00:13:42.760 --> 00:13:44.960
+Toegang betekent niet dat iedereen alles moet kunnen zien.
+
+00:13:44.960 --> 00:13:47.440
+Het vinden van de juiste dataset begint met structuur.
+
+00:13:47.640 --> 00:13:49.320
+Workspaces groeperen het werk van een team.
+
+00:13:49.520 --> 00:13:51.420
+Domijnen groeperen werk rond bedrijfsgebieden.
+
+00:13:51.420 --> 00:13:55.660
+Itemrechten beperken de toegang tot het specifieke dataproduct of de tool die iemand nodig heeft.
+
+00:13:55.900 --> 00:14:02.060
+Data Catalog weergave helpen mensen beschikbare items te doorzoeken en te begrijpen waar ze naar kijken voordat ze iets nieuws bouwen.
+
+00:14:02.280 --> 00:14:03.820
+Hou toegang standaard beperkt.
+
+00:14:04.040 --> 00:14:11.200
+Als een analist alleen een goedgekeurde tabel nodig heeft, verleen dan toegang tot die tabel of dat item in plaats van brede workspace toegang te geven.
+
+00:14:11.200 --> 00:14:18.980
+Een brede rol kan op het moment sneller aanvoelen, maar het zorgt vaak voor opruimwerk achteraf en maakt het lastiger om te zien wie toegang heeft tot gevoelige data.
+
+00:14:19.240 --> 00:14:20.500
+Nog één scheiding helpt.
+
+00:14:20.500 --> 00:14:21.900
+One Lake bevat de data.
+
+00:14:22.220 --> 00:14:25.540
+Fabric capaciteiten leveren de rekenkracht die workloads daarop uitvoert.
+
+00:14:25.720 --> 00:14:30.000
+Een capaciteit FoodSpark Jobs, SQL-activiteit, rapporten en andere verwerkingen.
+
+00:14:30.140 --> 00:14:33.240
+Opslag en rekenkracht zijn verbonden, maar het is niet dezelfde beslissing.
+
+00:14:33.420 --> 00:14:38.060
+Je kunt workload kracht beheren zonder elke dataopslag als een apart infrastructuurproject te behandelen.
+
+00:14:38.060 --> 00:14:40.980
+De technologie kan veel onnodige kopieën elimineren.
+
+00:14:41.220 --> 00:14:46.440
+Mensen moeten nog steeds de gewoonte veranderen die die kopieën in de eerste plaats creëerden, maar daar ligt de echte kans.
+
+00:14:46.440 --> 00:14:53.400
+Wanneer je stopt met het behandelen van elke databehoefte als een nieuw kopieerproject, maak je je team vrij om zich te concentreren op wat de data werkelijk betekent.
+
+00:14:53.540 --> 00:14:55.140
+Eén kopie in de praktijk brengen.
+
+00:14:55.420 --> 00:14:58.420
+De echte spanning hier draait niet om alles in één keer migreren.
+
+00:14:58.420 --> 00:15:06.360
+Het gaat om één veelgebruikte dataset waarbij dubbele pipelines al leiden tot vertragingen, mislukte verversingen en discussies over welk rapport het juiste is.
+
+00:15:06.560 --> 00:15:13.720
+Verkoop, klant, voorraad of financiële gegevens leggen het probleem vaak snel bloot omdat meerdere teams ruzieën over welke versie de juiste is.
+
+00:15:13.900 --> 00:15:17.740
+Je denkt misschien dat de oplossing een enorm migratieplan is, maar dat is een afleidingsmanoeuvre.
+
+00:15:17.960 --> 00:15:19.420
+De eigenlijke eerste stap is veel eenvoudiger.
+
+00:15:20.200 --> 00:15:24.000
+Kies één dataset en begin daar, maar voordat je een snelkoppeling maakt, heb je een eigenaar nodig.
+
+00:15:24.000 --> 00:15:29.580
+Die eigenaar moet de goedgekeurde bron publiceren, definiëren wat deze betekent en gebruikers vertellen wanneer ze deze kunnen vertrouwen.
+
+00:15:29.760 --> 00:15:33.800
+Zonder dat besluit wordt een gedeelde tabel alleen maar een beter verbonden bron van verwarring.
+
+00:15:33.980 --> 00:15:35.140
+En nu wordt het interessant.
+
+00:15:35.420 --> 00:15:40.300
+Elk team kan de tool behouden die bij hun werk past, terwijl gedeelde tabellen naar Delta Parquet in één leek gaan.
+
+00:15:40.500 --> 00:15:42.980
+Het doel is niet om de workflow van iedereen te standaardiseren.
+
+00:15:43.160 --> 00:15:48.220
+Het doel is om te stoppen met het maken van aparte opgeslagen versies, alleen omdat een ander team een andere interface nodig heeft.
+
+00:15:48.400 --> 00:15:52.800
+Dus voordat er een nieuwe pijplijn verschijnt, vraag je af of een snelkoppeling het team met de goedgekeurde bron kan verbinden.
+
+00:15:52.800 --> 00:15:56.680
+Controleer de toegangsregels, wie de eigenaar is van de bron en hoe de actualiteit wordt bewaakt.
+
+00:15:56.840 --> 00:16:00.380
+Als die antwoorden niet duidelijk zijn, verberg het probleem dan niet achter nog een kopie.
+
+00:16:00.380 --> 00:16:08.580
+Hou de praktische resultaten bij, tel de dubbele pijplijnen die verdwijnen, de opgeslagen kopieën die niet langer ververst hoeven te worden en hoe lang het duurt voordat een team bij goedgekeurde data is.
+
+00:16:08.800 --> 00:16:12.400
+Let op of er minder vergaderingen nodig zijn om concurrerende cijfers te verdedigen.
+
+00:16:12.620 --> 00:16:21.220
+Data kopiëren kan veilig voelen omdat elk team zijn eigen versie beheert, maar elke nieuwe versie wordt iets dat iemand moet verversen, beveiligen, uitleggen en uiteindelijk herstellen.
+
+00:16:21.220 --> 00:16:25.480
+Conclusie stopt met het maken van kopieën, dus hier komt het op neer.
+
+00:16:25.840 --> 00:16:32.660
+One Lake verandert de vraag van waar moet dit team de data kopiëren, naar wie is de eigenaar van de vertrouwde bron die elk team kan gebruiken.
+
+00:16:32.660 --> 00:16:47.260
+Maar dit is de kernboodschap, die verschuiving is de sleutel tot het doorbreken van de cyclus van technische schuld en dat is precies waarom je je moet abonneren op M365FM voor praktische manieren om fabric, power, platform en eye te gebruiken zonder meer technische schuld toe te voegen aan het werk waar jouw teams op vertrouwen.
+
+00:16:47.260 --> 00:16:48.260
+***
+
+00:16:48.260 --> 00:16:49.260
+***
+
+00:16:49.260 --> 00:16:50.260
+***
+
+00:16:50.260 --> 00:16:51.260
+***

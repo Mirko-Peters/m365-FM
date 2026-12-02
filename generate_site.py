@@ -47,6 +47,7 @@ import site_listen as LST   # "Show folgen"-Knopf auf den Folgenseiten und Anhoe
 from site_size import sizes, writers
 import site_sponsorships as SPM   # T37 Sponsor: Kennzeichnung bezahlter Inhalte (data/sponsorships.json)
 import site_transcripts as TRF   # #266: Transkripte als Dateien je Folge (R2, /…/transcript.txt|.vtt)
+import site_assets as SA   # Skripte und Stylesheet mit Inhalts-Hash im Namen (Site-Worker: immutable), in docs/ und r2out/
 import glob, hashlib, html, json, os, re, shutil, sys, unicodedata
 from datetime import date, timedelta
 from pathlib import Path
@@ -64,6 +65,7 @@ OUT = ROOT / "docs"
 _dom = (ROOT / "domain.txt").read_text().strip() if (ROOT / "domain.txt").exists() else ""
 BASE = os.environ.get("SITE_BASE") or (f"https://{_dom}" if _dom else "https://mirko-peters.github.io/m365-dub-downloader")
 BASE = BASE.rstrip("/")
+SA.setup([OUT])   # ohne build() (Tests, Einzelseiten) wie bisher: gehashte Dateien nur nach docs/
 R2.DEFAULT_IMG = f"{BASE}/assets/og-default.png"   # tote Bilder (data/r2_dead.json): JSON-LD-Bildfelder und og:image weichen auf das Standardbild dieses Baus aus
 TODAY = date.today().isoformat()
 INDEXNOW_KEY = "0348df8af6514d5bae4d9f9a5ba51f57"
@@ -414,7 +416,7 @@ A11Y_EARLY = ("<script>try{var a=JSON.parse(localStorage.getItem('m365-a11y')||'
 def a11y_tags(lang):
     t = dict(_A11Y.get("en", {}))
     t.update(_A11Y.get(lang, {}))
-    return (f'<script>window.M365A={{t:{json.dumps(t, ensure_ascii=False).replace("</", "<\\/")}}}</script><script defer src="{BASE}/assets/a11y.js"></script>')
+    return (f'<script>window.M365A={{t:{json.dumps(t, ensure_ascii=False).replace("</", "<\\/")}}}</script><script defer src="{BASE}{SA.path("a11y.js")}"></script>')
 
 
 _QUI = {}
@@ -589,11 +591,10 @@ def page(lang, title, desc, canonical, body, alternates=None, jsonld=None, xdefa
 <body>
 {ext_links(body)}
 {a11y_tags(lang)}
-<script defer src="{BASE}/assets/page.js"></script>
-<script defer src="{BASE}/assets/attend.js"></script>
-<script>(function(){{if(!matchMedia("(pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var d=0,ev=["wheel","keydown","pointerdown","touchstart"];function go(){{if(d)return;d=1;ev.forEach(function(e){{removeEventListener(e,go)}});var s=document.createElement("script");s.src="{BASE}/assets/smooth.js";document.body.appendChild(s)}}ev.forEach(function(e){{addEventListener(e,go,{{passive:true,once:true}})}})}})();</script>
-<script defer src="{BASE}/assets/fx.js"></script>
-{('<script defer src="' + BASE + '/assets/viz.js"></script>') if 'class="viz"' in body else ""}
+<script defer src="{BASE}{SA.path("page.js")}"></script>
+<script defer src="{BASE}{SA.path("attend.js")}"></script>
+<script defer src="{BASE}{SA.path("fx.js")}"></script>
+{('<script defer src="' + BASE + SA.path("viz.js") + '"></script>') if 'class="viz"' in body else ""}
 </body></html>
 """
 
@@ -603,13 +604,12 @@ _CSSF = {}
 
 def css_link():
     """Das gesamte Stylesheet liegt einmal als Datei mit Inhalts-Hash unter /assets/ (statt ~33 KB inline in jeder Seite): kleinere Seiten, Browser- und CDN-Cache."""
-    if not _CSSF:
-        import hashlib
+    # Name site.<sha1[:10]>.css wie bisher, seit 27.11.2026 ueber site_assets: auch in r2out/ (r2out-Seiten gehen vor dem Deploy live, das neue
+    # Stylesheet war bis zum Deploy nur ueber GitHub Pages erreichbar). data-sbar: der Site-Worker setzt daraus den Preload-Link-Header (Early Hints).
+    if "css" not in _CSSF:
         css = SBAR_CSS + "\n" + CSS + (ADS.CSS if ADS.css_needed(BASE) else "") + "\n" + FORMS_CSS + "\n" + A11Y_CSS + "\n" + ROLE.CSS + "\n"
-        name = "site." + hashlib.sha1(css.encode("utf-8")).hexdigest()[:10] + ".css"
-        (OUT / "assets").mkdir(parents=True, exist_ok=True); (OUT / "assets" / name).write_text(css, encoding="utf-8")
-        _CSSF["u"] = f"{BASE}/assets/{name}"
-    return f'<link rel="stylesheet" href="{_CSSF["u"]}" data-sbar>'
+        _CSSF["css"] = css
+    return f'<link rel="stylesheet" href="{BASE}{SA.put("site.css", _CSSF["css"])}" data-sbar>'
 
 
 _IDENT = {"@id", "@type", "@context", "name", "url"}
@@ -1085,10 +1085,11 @@ def build():
     OUT.mkdir(parents=True)
     (OUT / ".nojekyll").write_text("")
     if (ROOT / "assets").exists():
-        shutil.copytree(ROOT / "assets", OUT / "assets")
+        shutil.copytree(ROOT / "assets", OUT / "assets")   # ungehashte Namen bleiben (alte Seiten, Drittverweise)
         write_cm_js(OUT)
         from site_i18n import write_ui_js
         write_ui_js(OUT)
+    SA.setup([OUT, ROOT / "r2out"])   # gehashte Skripte und Stylesheet (site_assets) ab hier in docs/ und r2out/
 
     # veröffentlichte Folgen je Sprache sammeln
     items = {}  # (vid, lang) -> dict
@@ -1124,18 +1125,31 @@ def build():
     def url_of(it): return episode_url(BASE, it["lang"], it["slug"])
     SBX = SBR.Index()
     _SHP = json.loads((ROOT / "data" / "platforms.json").read_text("utf-8")) if (ROOT / "data" / "platforms.json").exists() else {}
-    def sidebar(l, text="", ids=None, exclude=(), home=False, topics_h=""):
-        """Die eine Sidebar aller Inhaltsseiten (site_sidebar.render), gleich in allen Sprachen: Englisch mit den Folgen der Hauptshow (/show/),
-        die Dub-Sprachen mit den Folgen ihrer Sprache. ids: feste Themenliste der Seite (Entitaets-IDs), sonst Treffer im Text."""
-        if l in LANGS:
-            return SBR.render(SBX, BASE, l, text, by_lang.get(l, []), url_of, lambda x: anchor_title(x["e"]["title"]), f"{BASE}/{l}/podcast/", _SHP.get(l), "",
-                              f"https://www.spreaker.com/show/{LANGS[l][3]}/episodes/feed", pfx(l), f"{BASE}/{l}/community/", ids, exclude, home, topics_h)
+    import site_related as SRL   # feste "Aehnliche Folgen" je Inhalt (data/sidebar_related.json), statt "Neueste Folgen" (Mirko, 25.11.2026)
+    _SRS = SRL.Store()
+    def _rel_load():   # einmal je Bau, erst beim ersten Bedarf: Folgen der Hauptshow und ihre Entitaets-Treffer (site_podpage.ep_hits wie find_episodes)
         import site_podpage as _PP
-        _en = _PP.episode_index(BASE)["items"]
-        return SBR.render(SBX, BASE, "en", text, _en, lambda x: x["url"], lambda x: x["e"]["title"], f"{BASE}/show/episodes/", _SHP.get("en"),
-                          f"{BASE}/show/listen/" if _SHP.get("en") else "", "https://www.spreaker.com/show/6704921/episodes/feed", "", f"{BASE}/community/", ids, exclude, home, topics_h)
-    def side_for(l, title, body_html, home=False, topics_h=""):   # Sidebar der Sprachseiten: Themen der Seite (Treffer im Text), neueste Folgen der Sprache, Community
-        return sidebar(l, strip_tags(title + " " + body_html.split("<main", 1)[-1])[:2500], home=home, topics_h=topics_h)
+        return _PP.episode_index(BASE), _PP.ep_hits(BASE)
+    # ORIG und _dub_hits entstehen erst weiter unten in build(): ueber lambda erst beim Aufruf gelesen (wie vorher in der Closure related_for)
+    _REL = SRL.Related(_SRS, _rel_load, by_vid, None, lambda lg, it: _dub_hits(lg, it), SX.episodes_for, SBX.by,
+                       lambda lg, text, ids, exclude: [e["id"] for e in SBR.chips_for(SBX, text, ids, exclude, lang=lg)],
+                       url_of, anchor_title, TODAY)
+    def related_for(l, key, text="", ids=None, exclude=()):
+        """[(url, titel)] der festen aehnlichen Folgen einer Inhaltsseite in ihrer Sprache; ohne key (Uebersichtsseiten) oder mit SIDEBAR_RELATED=0: None."""
+        _REL.orig = ORIG   # ORIG (weiter unten in build() gesetzt) steht fest, bevor die erste Seite gebaut wird
+        return _REL.links_for(l, key, text, ids, exclude)
+    def sidebar(l, text="", ids=None, exclude=(), home=False, topics_h="", key=""):
+        """Die eine Sidebar aller Inhaltsseiten (site_sidebar.render), gleich in allen Sprachen. key: Inhalts-Schluessel (site_related) fuer die festen
+        "Aehnlichen Folgen"; ohne key (Uebersichten) keine Folgen-Karte. Linkziele: Englisch die Hauptshow (/show/), Dub-Sprachen die Folgen ihrer Sprache.
+        ids: feste Themenliste der Seite (Entitaets-IDs), sonst Treffer im Text."""
+        rel = related_for(l, key, text, ids, exclude)
+        if l in LANGS:
+            return SBR.render(SBX, BASE, l, text, (), None, None, f"{BASE}/{l}/podcast/", _SHP.get(l), "",
+                              f"https://www.spreaker.com/show/{LANGS[l][3]}/episodes/feed", pfx(l), f"{BASE}/{l}/community/", ids, exclude, home, topics_h, related=rel)
+        return SBR.render(SBX, BASE, "en", text, (), None, None, f"{BASE}/show/episodes/", _SHP.get("en"),
+                          f"{BASE}/show/listen/" if _SHP.get("en") else "", "https://www.spreaker.com/show/6704921/episodes/feed", "", f"{BASE}/community/", ids, exclude, home, topics_h, related=rel)
+    def side_for(l, title, body_html, home=False, topics_h="", key=""):   # Sidebar der Sprachseiten: Themen der Seite (Treffer im Text), Community; Folgen-Karte nur mit key (Inhaltsseite)
+        return sidebar(l, strip_tags(title + " " + body_html.split("<main", 1)[-1])[:2500], home=home, topics_h=topics_h, key=key)
 
     R2OUT = ROOT / "r2out"   # Seiten, die nicht in GitHub Pages liegen, sondern im R2-Bucket (tools/r2_pages_upload.py laedt sie hoch, der Site-Worker liefert sie aus)
     write, write_r2, _r2n = writers(OUT, R2OUT, R2.rewrite, LANGS)   # write: docs/, ausser was site_size.r2_only nach r2out/ legt (Seiten der Sprachen ausser en/de, Exporte); write_r2: immer r2out/
@@ -1224,7 +1238,7 @@ def build():
         return top_block(l) + f'<h2>{esc(TOPICS.get(l, "Topics"))}</h2><div class="chips">{cs}</div>'
 
     # Englisches Original je Video (Podpage-Show unter /show/), Zuordnung ueber den englischen YouTube-Titel
-    ORIG = {}; ORIG_T = {}   # ORIG_T: Titel der englischen Folge (Linktext "Original (English): {Titel}")
+    ORIG = {}; ORIG_T = {}; _et = {}   # _et: englische Originaltitel je Video; ORIG_T: Titel der englischen Folge (Linktext "Original (English): {Titel}")
     try:
         import site_podpage as _PPm
         _et = site_text.fix_tree(json.load(open(ROOT / "data" / "en_titles.json", encoding="utf-8"))) if (ROOT / "data" / "en_titles.json").exists() else {}   # T5
@@ -1407,7 +1421,7 @@ def build():
         OG_COVER[canonical] = art_svg(vid, LANGS[l][0], lang=l)
         _mt = MP.episode_title(l, VSEO.title(l, vid, e["title"]), uniq=MPU); _md = VSEO.meta(l, vid, None) or MP.episode_desc(l, intro, prefer_answer=True, has_video=True, has_transcript=bool(_trf or tr)) or short(intro)   # Thema zuerst, dann Format und Marke; Description = Kernaussage
         write(f'{l}/{it["slug"]}/index.html',
-              page(l, _mt, _md, canonical, body, alts, ld + _nld + _ig_ld, xdefault=alts.get("en"), side=side_for(l, e["title"], body, topics_h=LC.plain(l, "side.episode")), extra_head=f'<meta property="article:section" content="{esc(cat_name(pc, l))}">' + "".join(f'<meta property="article:tag" content="{esc(t)}">' for t in tagraw[l][vid]), **((IG.page_kw("episode", _igs, l) if _igs else {}) or ({"og_image": _ogv, "og_share": True} if (_ogv := R2.og_video(vid)) else {}))))   # Teilen-/Discover-Bild: Infografik-Kopfbild, sonst das YouTube-Vorschaubild aus dem eigenen Bucket (>= 1200 px), sonst wie bisher
+              page(l, _mt, _md, canonical, body, alts, ld + _nld + _ig_ld, xdefault=alts.get("en"), side=side_for(l, e["title"], body, topics_h=LC.plain(l, "side.episode"), key=(f"e:{ORIG[vid]}" if vid in ORIG else f"v:{vid}")), extra_head=f'<meta property="article:section" content="{esc(cat_name(pc, l))}">' + "".join(f'<meta property="article:tag" content="{esc(t)}">' for t in tagraw[l][vid]), **((IG.page_kw("episode", _igs, l) if _igs else {}) or ({"og_image": _ogv, "og_share": True} if (_ogv := R2.og_video(vid)) else {}))))   # Teilen-/Discover-Bild: Infografik-Kopfbild, sonst das YouTube-Vorschaubild aus dem eigenen Bucket (>= 1200 px), sonst wie bisher
         sitemap.append((canonical, it["date"], alts))
         if vid in ORIG: ORIG_ALTS.setdefault(ORIG[vid], {})[l] = (canonical, e["title"])
 
@@ -1691,6 +1705,16 @@ def build():
     import site_pillars as PIL   # Pillar-Kompendien und Lernpfad (imports/pillars, data/pillars.json): Zuordnung der Beitraege vor dem Blog (Kasten "Teil des Lernpfads")
     PIL.assign(_posts)
     BLG.build(_ctx, _posts, _people, COMMUNITY_API)
+    try:   # Passende Sticky-Man-Videos je Leitfaden (data/pillar_videos.json): neue Videos pruefen, Treffer anhaengen, Karte auf den Leitfaden.
+        import site_pillar_videos as PVID   # Ein Fehler hier kostet nur die Karte, nicht den Bau (Hand-Eintraege in der Datei)
+        _pvp = PVID.pages_index([(_v, _l, url_of(_it), _it["e"]["title"]) for (_v, _l), _it in items.items()], ORIG, ORIG_T, _PPs.episode_index(BASE)["by_slug"], _et)
+        _pvm = _EMX
+        _pvx = PVID.prepare(PVID.load(), PIL.order(), _pvp, {_v: (videos.get(_v) or {}).get("date") for _v in _pvp}, TODAY,
+                            ent_ids=lambda s: list(_pvm.ids(s, "en", set())), ld_urls={url_of(_it) for _it in items.values()}, r2map=R2.MAP, dims=R2._dims())
+        if _pvx: _ctx["pillar_videos"] = _pvx
+    except Exception as _ex:
+        print(f"::warning::Passende Videos: {type(_ex).__name__}: {_ex} - Leitfaeden ohne Karte")
+        _ctx.pop("pillar_videos", None)
     PIL.build(_ctx, _posts, LRN.ENTS)
     import site_library as LIB
     LIB.build(_ctx, LIB.fetch_items(COMMUNITY_API), _people, COMMUNITY_API)
@@ -1711,6 +1735,7 @@ def build():
     phase("Englische Show (Podpage)")
     MCPS.build(_ctx)
     LIVE.build(_ctx)   # M365 Show: Livestream-Seite + Seite je Stream (data/live.json, sync_live.py)
+    _SRS.save(allow=LRN.ENTITY_EXPORT_OK is not False)   # neue feste "Aehnliche Folgen" (alle Inhaltsseiten sind gebaut); ohne Entitaeten-Export nicht (site_related); site.yml sichert die Datei per Bot-Commit
     try:   # SEO-Check-Seite (noindex): Episoden + Community-Inhalte
         _urls = {f'{i["vid"]}:{l}': url_of(i) for l in active for i in by_lang[l] if i.get("vid")}
         SEOR.build(_ctx, _people, [p for p in _posts if not p.get("legacy") and not p.get("html")], PODS.fetch_eps(COMMUNITY_API), VIDS.fetch_videos(COMMUNITY_API), (LRN._fetch_json(f"{COMMUNITY_API}/api/feed/export") or {}).get("items", []), SEOR.author_info(AUTHOR), _urls)

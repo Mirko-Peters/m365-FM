@@ -1,0 +1,1780 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.700
+Apacah Spark bermula sebagai proyek penelitian di sebuah universitas pada tahun 2009
+
+00:00:03.700 --> 00:00:06.920
+dan berkembang menjadi mesin yang masih digunakan oleh sebagian besar platform big data hingga sati.
+
+00:00:07.140 --> 00:00:10.000
+Azure Databricks adalah cara Microsoft dan orang-orang yang membangun Spark
+
+00:00:10.000 --> 00:00:12.700
+mengubah mesin tersebut menjadi layanan yang dapat Anda gunakan di dalam Azure.
+
+00:00:13.160 --> 00:00:15.360
+Selamat datang di podcast M365FM,
+
+00:00:15.700 --> 00:00:18.340
+tempat kami menjelajahi orang-orang, ide, dan teknologi
+
+00:00:18.340 --> 00:00:20.120
+yang membentuk masa depan pekerjaan.
+
+00:00:20.720 --> 00:00:23.340
+Di akhir episode ini, Anda akan memahami apa sebenarnya lakehouse itu,
+
+00:00:23.720 --> 00:00:24.920
+apa fungsi notebook dan kluster,
+
+00:00:25.040 --> 00:00:27.600
+dan kapan Databricks lebih masuk akal daripada Fabric atau Synapse.
+
+00:00:27.600 --> 00:00:31.460
+Ada detail di tengah episode ini yang mengejutkan hampir semua orang
+
+00:00:31.460 --> 00:00:33.920
+dan itulah alasan semua ini dapat dipercaya.
+
+00:00:36.190 --> 00:00:37.270
+Pas sebenarnya Azure Databricks itu?
+
+00:00:37.950 --> 00:00:39.270
+Mari saya mulai dengan versi yang paling sederhana.
+
+00:00:39.610 --> 00:00:41.950
+Azure Databricks adalah layanan terkelola di dalam Azure
+
+00:00:41.950 --> 00:00:43.610
+tempat Anda mengarahkan kode ke data Anda
+
+00:00:43.610 --> 00:00:46.630
+dan mendapatkan jawaban, laporan, dan model pembelajaran mesin dari sisi lake.
+
+00:00:47.430 --> 00:00:50.010
+Semua hal lain dalam episode ini adalah detail seputar satu kalimat itu.
+
+00:00:50.730 --> 00:00:51.510
+Nama itu berapa perusahaan?
+
+00:00:52.150 --> 00:00:53.850
+Databricks didirikan pada tahun 2013
+
+00:00:53.850 --> 00:00:55.970
+oleh sekelompok peneliti yang menciptakan Apache Spark,
+
+00:00:56.090 --> 00:00:57.410
+mesin yang baru saja kita sebutkan.
+
+00:00:57.410 --> 00:00:59.830
+Spark dimulai di University of California,
+
+00:01:00.030 --> 00:01:02.570
+Berkeley dan Tim menjadikannya sumber terbuka pada tahun 2010
+
+00:01:02.570 --> 00:01:05.010
+yang merupakan cara proyek penelitian universitas berakhir
+
+00:01:05.010 --> 00:01:06.790
+berjalan di dalam sejumlah besar platform data.
+
+00:01:08.250 --> 00:01:10.270
+Microsoft dan Databricks kemudian mengubah mesin itu
+
+00:01:10.270 --> 00:01:11.830
+menjadi layanan pihak pertama di Azure
+
+00:01:11.830 --> 00:01:14.670
+dan ketersediaan umum diumumkan pada bulan Maret 2018.
+
+00:01:15.190 --> 00:01:16.370
+Pihak pertama penting dalam praktek
+
+00:01:16.370 --> 00:01:18.150
+karena layanan tersebut dibangun melalui Azure.
+
+00:01:18.730 --> 00:01:20.210
+Kekuatan komputasi klasiknya berjalan
+
+00:01:20.210 --> 00:01:21.650
+di dalam langganan Azure Anda sendiri
+
+00:01:21.650 --> 00:01:23.330
+dan identitas Microsoft Anda
+
+00:01:23.330 --> 00:01:25.650
+yang ada berfungsi tanpa direktori kedua untuk dikelola.
+
+00:01:25.650 --> 00:01:28.050
+Satu detail di sini menurut kebanyakan orang tersatu.
+
+00:01:28.470 --> 00:01:29.990
+Azure Databricks bukanlah basis data
+
+00:01:29.990 --> 00:01:32.030
+dan tidak menyimpan data Anda dalam kotak yang dimiliki.
+
+00:01:32.450 --> 00:01:35.110
+File Anda berada di akun penyimpanan yang Anda kontrol
+
+00:01:35.110 --> 00:01:37.090
+dan Databricks menyediakan layanan yang membaca,
+
+00:01:37.190 --> 00:01:38.030
+mengubah, dan melindunginya.
+
+00:01:38.310 --> 00:01:39.110
+Pegang teguh ide itu
+
+00:01:39.110 --> 00:01:40.890
+karena itu menjelaskan hampir setiap keputusan di sini
+
+00:01:40.890 --> 00:01:41.510
+yang akan kita bahas.
+
+00:01:42.170 --> 00:01:43.730
+Lima bagian membentuk platform
+
+00:01:43.730 --> 00:01:44.910
+dimulai dengan rumah danau
+
+00:01:44.910 --> 00:01:46.450
+yang mengatur data dalam file terbuka.
+
+00:01:47.290 --> 00:01:48.510
+Lalu muncul mesin pemrosesan
+
+00:01:48.510 --> 00:01:50.470
+bernama Spark buku catatan tempat Anda
+
+00:01:50.470 --> 00:01:53.070
+menulis kode klaster yang menyediakan daya komputasi
+
+00:01:53.070 --> 00:01:55.430
+dan lapisan tata kelola yang memutuskan siapa yang melihat apa.
+
+00:01:55.870 --> 00:01:57.190
+Tidak ada alasan bagi pemula yang cerdas
+
+00:01:57.190 --> 00:01:58.990
+untuk tidak dapat mengingat kelima hal itu sekaligus.
+
+00:01:59.230 --> 00:02:01.150
+Dan yang menarik adalah bagaimana semuanya saling terkait
+
+00:02:01.150 --> 00:02:02.550
+yang dimulai dengan mas saling terkait
+
+00:02:02.550 --> 00:02:03.710
+yang dimulai dengan mas saling tersaat.
+
+00:02:04.730 --> 00:02:06.310
+Mengapa ide rumah danau itu ada?
+
+00:02:07.130 --> 00:02:08.770
+Gudang data telah melayani pelaporan bisnis
+
+00:02:08.770 --> 00:02:09.830
+selama sekitar 30 tahun.
+
+00:02:10.450 --> 00:02:11.330
+Sasaran desainnya sederhana
+
+00:02:11.330 --> 00:02:12.990
+yaitu menjaga angka-angka terstruktur
+
+00:02:12.990 --> 00:02:14.390
+dalam bentuk yang membuat laporan menjadi cepat.
+
+00:02:14.630 --> 00:02:15.830
+Itu berhasil dan masih berhasil.
+
+00:02:16.370 --> 00:02:18.270
+Yang tidak berhasil adalah pebelajaran mesin
+
+00:02:18.270 --> 00:02:20.370
+karena dokumentasi Microsoft sendiri menunjukkan bahwa
+
+00:02:20.370 --> 00:02:22.590
+banyak gudang bergantung pada format milik sendiri
+
+00:02:22.590 --> 00:02:24.610
+dan format tersebut membatasi apa yang dapat dilakukan
+
+00:02:24.610 --> 00:02:25.690
+alat lain dengan data tersebut.
+
+00:02:26.230 --> 00:02:27.250
+Danau data berjalan sebaliknya.
+
+00:02:27.710 --> 00:02:28.910
+Alih-alih format yang terkontrol
+
+00:02:28.910 --> 00:02:30.630
+Anda memasukkan file ke penyimpanan kode
+
+00:02:30.630 --> 00:02:31.890
+yang murah dalam bentuk apun saat tiba.
+
+00:02:32.310 --> 00:02:33.610
+Dokumentasi Microsoft juga terus terang
+
+00:02:33.610 --> 00:02:34.630
+tentang pengorbanan di sini
+
+00:02:34.630 --> 00:02:36.430
+menggambarkan danau sebagai tempat yang murah
+
+00:02:36.430 --> 00:02:37.330
+untuk segala jenis data
+
+00:02:37.330 --> 00:02:39.250
+yang tidak pernah cukup divalidasi untuk pelaporan.
+
+00:02:40.130 --> 00:02:40.810
+Gabungkan keduanya
+
+00:02:40.810 --> 00:02:42.290
+dan Anda akan mendapatkan masalah sebenarnya
+
+00:02:42.290 --> 00:02:43.310
+yang sama sekali tidak bersifat.
+
+00:02:43.750 --> 00:02:44.910
+Anda berakhir dengan data yang sama
+
+00:02:44.910 --> 00:02:46.590
+yang disaling kedua tempat yang dikelola oleh dua tim
+
+00:02:46.590 --> 00:02:48.290
+yang dijelaskan dengan dua cara yang sedikit berbeda.
+
+00:02:48.930 --> 00:02:50.710
+Laporan keuangan menghasilkan angka yang berbeda.
+
+00:02:51.630 --> 00:02:52.370
+Tidak ada yang berbohong
+
+00:02:52.370 --> 00:02:54.190
+dan tidak ada yang dapat memberitahu Anda mana yang benar
+
+00:02:54.190 --> 00:02:56.050
+karena salinannya telah terpisah beberapa bulan yang lalu.
+
+00:02:56.470 --> 00:02:58.070
+Lakehouse adalah upaya untuk menghentikan penyalinan.
+
+00:02:58.770 --> 00:03:00.210
+Ideanya adalah menyimpan satu set file
+
+00:03:00.210 --> 00:03:00.950
+dalam format terbuka
+
+00:03:00.950 --> 00:03:02.670
+dan menempatkan lapisan metadata di atasnya.
+
+00:03:03.230 --> 00:03:04.430
+Microsoft menggambarkan hasilnya
+
+00:03:04.430 --> 00:03:06.530
+sebagai akses terbuka ke data dalam format standar
+
+00:03:06.530 --> 00:03:08.850
+struktur indeks yang dibuat untuk pembelajaran mesin
+
+00:03:08.850 --> 00:03:10.010
+dan latensi query rendah
+
+00:03:10.010 --> 00:03:11.590
+dengan keandalan tinggi untuk pelaporan.
+
+00:03:11.990 --> 00:03:12.590
+Dengan kata lain,
+
+00:03:12.670 --> 00:03:14.730
+pengalaman gudang tanpa salinan kedua dari semuanya.
+
+00:03:15.310 --> 00:03:16.850
+Perasaan format terbuka banyak pekerjaan di sana.
+
+00:03:17.970 --> 00:03:19.310
+File yang disimpan sebagai parket,
+
+00:03:19.510 --> 00:03:21.090
+format kolom yang dapat dibaca secara luas,
+
+00:03:21.410 --> 00:03:22.970
+dapat dibaca oleh banyak mesin berbeda
+
+00:03:22.970 --> 00:03:24.290
+yang memungkinkan file yang sama
+
+00:03:24.290 --> 00:03:25.250
+memberi umpan ke dashboard,
+
+00:03:25.450 --> 00:03:26.390
+model pembelajaran mesin,
+
+00:03:26.710 --> 00:03:28.830
+dan aliran peristiwa kehidupan tanpa mekspor apapun.
+
+00:03:29.330 --> 00:03:31.530
+Itu juga mengapa platform ini dapat berbagi data yang penting
+
+00:03:31.530 --> 00:03:32.890
+ketika kita membahas Fabric dan Synapse.
+
+00:03:32.890 --> 00:03:34.270
+Di dalam leg house,
+
+00:03:34.530 --> 00:03:35.890
+data biasanya bergerak melalui tahapan.
+
+00:03:36.550 --> 00:03:37.550
+Data tersebut masih mentah,
+
+00:03:37.630 --> 00:03:38.690
+terkadang dengan nilai yang hilang
+
+00:03:38.690 --> 00:03:39.510
+dan format yang aneh,
+
+00:03:39.610 --> 00:03:41.310
+dan tahap kedua bersihkan dan menstandardisasikannya.
+
+00:03:41.830 --> 00:03:42.970
+Tahap ketiga kemudian membentuknya
+
+00:03:42.970 --> 00:03:43.830
+untuk pelaporan dan model.
+
+00:03:44.430 --> 00:03:45.830
+Databricks menyebut pola ini sebagai
+
+00:03:45.830 --> 00:03:46.670
+arsitektur medali
+
+00:03:46.670 --> 00:03:48.970
+dan menamai lapisannya perunggu, perak, dan emas.
+
+00:03:49.570 --> 00:03:50.870
+Anda tidak memerlukan warung dikepulang.
+
+00:03:51.170 --> 00:03:53.010
+Yang penting adalah data mentah tetap tersedia
+
+00:03:53.010 --> 00:03:54.450
+sementara data bersih melayani bisnis.
+
+00:03:54.950 --> 00:03:55.990
+Satu pernyataan yang ada di sini.
+
+00:03:56.670 --> 00:03:58.870
+Databricks merebitkan sebuah makalah pada tahun 2021
+
+00:03:58.870 --> 00:04:00.730
+yang menyatakan bahwa rumah danau pada akhirnya
+
+00:04:00.730 --> 00:04:02.950
+akan menggantikan gudang dan penulis yang menjalankan Databricks
+
+00:04:02.950 --> 00:04:04.990
+jadi anggaplah itu sebagai posisi yang diperdebatkan Databricks
+
+00:04:04.990 --> 00:04:05.610
+jadi pada pasti.
+
+00:04:05.930 --> 00:04:07.830
+Banyak perusahaan masih menjalankan gudang dengan senang hati
+
+00:04:07.830 --> 00:04:08.830
+dan beberapa menjalankan kedua.
+
+00:04:10.110 --> 00:04:11.690
+Apache Spark, dengan kata lain,
+
+00:04:12.190 --> 00:04:14.330
+Spark dimulai sebagai proyek penelitian di UC Berkeley
+
+00:04:14.330 --> 00:04:15.290
+pada tahun 2009
+
+00:04:15.290 --> 00:04:17.530
+dan menjadi sumber terbuka pada awal tahun 2010.
+
+00:04:17.830 --> 00:04:20.030
+Ia pindah ke Apache Software Foundation pada tahun 2013
+
+00:04:20.030 --> 00:04:21.270
+yang merupakan lembaga nirlaba
+
+00:04:21.270 --> 00:04:22.690
+yang menyelenggarakan proyek sumber terbuka
+
+00:04:22.690 --> 00:04:24.410
+dan telah dikelola secara publik sejak saat itu.
+
+00:04:24.970 --> 00:04:26.790
+Pekerjaan yang dilakukan Spark mudah dijelaskan.
+
+00:04:27.450 --> 00:04:28.870
+Ketika Anda memiliki lebih banyak data
+
+00:04:28.870 --> 00:04:30.570
+daripada yang dapat ditangani oleh satu komputer,
+
+00:04:30.670 --> 00:04:32.810
+Anda bagi pekerjaan tersebut ke banyak komputer dalam menggabungkan hasil.
+
+00:04:33.110 --> 00:04:35.750
+Adalah perangkat lunak yang mengelola pemisahan dan penggabungan tersebut untuk Anda.
+
+00:04:36.150 --> 00:04:38.590
+Microsoft merangkumnya dengan rapi dalam dokumentasinya sendiri
+
+00:04:38.590 --> 00:04:40.270
+dengan mengatakan bahwa Spark adalah
+
+00:04:40.270 --> 00:04:42.310
+teknologi yang mendukung kluster komputasi
+
+00:04:42.310 --> 00:04:43.790
+dan gudang SQL di Azure Databricks
+
+00:04:43.790 --> 00:04:45.630
+dan bahwa mesin tersebut dapat disekalakan
+
+00:04:45.630 --> 00:04:47.050
+sementara penyimpanan Anda tetap terpisah.
+
+00:04:47.470 --> 00:04:48.870
+Pemisahan itu lebih penting daripada kedengaran.
+
+00:04:49.510 --> 00:04:50.950
+File Anda tidak dipindahkan ke mesin
+
+00:04:50.950 --> 00:04:52.950
+sehingga Anda dapat mengubah ukuran daya komputasi
+
+00:04:52.950 --> 00:04:53.830
+tanpa menyentuh data.
+
+00:04:53.830 --> 00:04:55.970
+Tika pekerjaan besar membutuhkan kecepatan lebih,
+
+00:04:56.090 --> 00:04:57.770
+Anda menambahkan mesin dan setelah pekerjaan selesai,
+
+00:04:57.850 --> 00:04:58.530
+Anda mematikannya lagi.
+
+00:04:58.750 --> 00:05:00.090
+Data berada persis di tempatnya semula.
+
+00:05:00.590 --> 00:05:02.210
+Di dalam kluster yang berjalan, ada dua peran.
+
+00:05:02.730 --> 00:05:04.710
+Node driver mengordinasikan rencana dan melacak kemajutan.
+
+00:05:05.230 --> 00:05:06.890
+Node pekerja menjalankan komputasi yang sebenar.
+
+00:05:07.310 --> 00:05:08.710
+Dokumentasi Microsoft menggambarkan kluster
+
+00:05:08.710 --> 00:05:10.750
+sebagai pengalokasian Node driver dan pekerja mereka
+
+00:05:10.750 --> 00:05:12.990
+dan itulah keseluruhan model mental yang Anda butuhkan.
+
+00:05:13.410 --> 00:05:14.770
+Spark juga berbicara dalam beberapa bahasa.
+
+00:05:15.150 --> 00:05:17.450
+Anda dapat menulis Python, R, Scala, atau SQL.
+
+00:05:17.450 --> 00:05:19.870
+Ada mesin yang sama dan Python adalah titik awal yang biasa
+
+00:05:19.870 --> 00:05:21.290
+karena hampir seperti instruksi biasa.
+
+00:05:21.290 --> 00:05:23.490
+Fleksibilitas tersebut merupakan bagian besar
+
+00:05:23.490 --> 00:05:24.770
+dari alasan Spark menyebar luas
+
+00:05:24.770 --> 00:05:26.430
+dan mengapa iklan lawan kerja terus memintanya.
+
+00:05:26.910 --> 00:05:28.330
+Satu hal lagi yang perlu diketahui namanya.
+
+00:05:28.710 --> 00:05:30.770
+Photon adalah mesin data bricks yang memproses data
+
+00:05:30.770 --> 00:05:32.690
+dalam kelompok kolom, bukan baris demi baris
+
+00:05:32.690 --> 00:05:35.090
+dan merupakan default untuk gudang SQL.
+
+00:05:36.230 --> 00:05:37.650
+Microsoft menyatakan bahwa Photon
+
+00:05:37.650 --> 00:05:39.290
+memberikan rasio harga terhadap kinerja
+
+00:05:39.290 --> 00:05:41.590
+hingga lima kali lebih baik daripada gudang data code lainnya
+
+00:05:41.590 --> 00:05:43.570
+pada tolak ukur industri yang disebut TPCDS.
+
+00:05:43.790 --> 00:05:45.470
+Angka tersebut berasal dari vendor
+
+00:05:45.470 --> 00:05:46.830
+pada tolak ukur yang mereka pilih.
+
+00:05:46.930 --> 00:05:48.430
+Jadi anggaplah itu sebagai tolak ukur vendor,
+
+00:05:48.570 --> 00:05:49.230
+bukan studi netral.
+
+00:05:49.230 --> 00:05:54.270
+Buku catatan adalah halaman web tempat
+
+00:05:54.270 --> 00:05:55.730
+Anda menulis kode dalam potongan-potongan
+
+00:05:55.730 --> 00:05:57.250
+dan melihat hasilnya langsung di bawah setiap foto.
+
+00:05:58.250 --> 00:05:59.850
+Dokumentasi Microsoft menyebutnya sebagai
+
+00:05:59.850 --> 00:06:01.450
+antarmuka untuk ilmu data dan pekerjaan
+
+00:06:01.450 --> 00:06:03.270
+pembelajaran mesin yang menyimpan perintah
+
+00:06:03.270 --> 00:06:04.670
+yang dapat dijalankan visualisasi
+
+00:06:04.670 --> 00:06:06.390
+dan teks naratif secara berdampingan.
+
+00:06:06.990 --> 00:06:07.750
+Campuran itu lintinya.
+
+00:06:08.310 --> 00:06:10.230
+Kode tersebut berada di sebelah bagian yang dihasilkannya
+
+00:06:10.230 --> 00:06:11.850
+dan catatan Anda sendiri berada di sebelah kedua.
+
+00:06:12.190 --> 00:06:13.690
+6 bulan kemudian, sebuah buku catatan
+
+00:06:13.690 --> 00:06:14.810
+mencatat apa yang Anda jalankan
+
+00:06:14.810 --> 00:06:16.030
+dan apa yang Anda pikirkan saat itu,
+
+00:06:16.130 --> 00:06:17.210
+yang lebih dari sekadar folder script
+
+00:06:17.210 --> 00:06:18.010
+yang Anda pernah memberitahu Anda.
+
+00:06:18.010 --> 00:06:20.070
+Pertanyaan tentang bahasa juga menganjutkan.
+
+00:06:20.390 --> 00:06:21.930
+Notebook yang sama dapat menjalankan
+
+00:06:21.930 --> 00:06:23.350
+SQL, Python, R, dan skala
+
+00:06:23.350 --> 00:06:24.870
+masing-masing dalam konteks eksekusinya sendiri.
+
+00:06:25.210 --> 00:06:27.150
+Anda dapat membuat query table dalam SQL
+
+00:06:27.150 --> 00:06:28.830
+masuk ke Python saat SQL terasa aneh
+
+00:06:28.830 --> 00:06:30.870
+dan meletakkan hasilnya tanpa buka alat lain.
+
+00:06:31.690 --> 00:06:33.090
+Bagi pemula, notebook adalah titik
+
+00:06:33.090 --> 00:06:34.350
+masuk paling mudah ke platform.
+
+00:06:34.970 --> 00:06:36.370
+Tidak ada yang perlu diinstal di laptop Anda
+
+00:06:36.370 --> 00:06:38.210
+dan tidak ada basis data lokal yang perlu diurus.
+
+00:06:38.630 --> 00:06:40.110
+Jadi, Anda membuka peramban,
+
+00:06:40.210 --> 00:06:41.190
+memasang daya komputasi,
+
+00:06:41.270 --> 00:06:41.890
+dan mulai mengetik.
+
+00:06:42.630 --> 00:06:44.110
+Kontroversi berfungsi seperti yang Anda harapkan.
+
+00:06:44.710 --> 00:06:45.950
+Databricks mendukung folder Git
+
+00:06:45.950 --> 00:06:47.810
+yang menyimpan folder notebook yang disinkronkan
+
+00:06:47.810 --> 00:06:48.950
+ke repository jarak jauh
+
+00:06:48.950 --> 00:06:50.310
+sehingga notebook mendapatkan tinjauan
+
+00:06:50.310 --> 00:06:51.330
+dan perlakuan reward yang sama
+
+00:06:51.330 --> 00:06:52.290
+seperti koda Anda lainnya.
+
+00:06:52.670 --> 00:06:53.830
+Satu batasan perlu dinyatakan jelas.
+
+00:06:54.770 --> 00:06:56.450
+Notebook dibuat untuk pekerjaan interaktif,
+
+00:06:56.610 --> 00:06:57.810
+jenis pekerjaan yang mengharuskan Anda
+
+00:06:57.810 --> 00:06:59.150
+menyesuaikannya dan menyesuaikan.
+
+00:06:59.690 --> 00:07:00.470
+Pekerjaan berulang,
+
+00:07:00.670 --> 00:07:01.930
+yang harus dijalankan setiap malam
+
+00:07:01.930 --> 00:07:03.870
+tanpa Anda awasi dijadwalkan sebagai pekerjaan,
+
+00:07:04.010 --> 00:07:05.330
+dan pekerjaan-pekerjaan mendapatkan
+
+00:07:05.330 --> 00:07:07.050
+komputasinya sendiri yang membawa kita ke mesin,
+
+00:07:07.210 --> 00:07:08.710
+karena disitulah uang masuk ke dalam percakapan.
+
+00:07:08.710 --> 00:07:11.730
+Cluster, mesin yang melakukan pekerjaan berat
+
+00:07:11.730 --> 00:07:13.870
+Cluster, dalam istilah Microsoft,
+
+00:07:13.990 --> 00:07:14.910
+adalah sekumpulan sumber daya
+
+00:07:14.910 --> 00:07:16.230
+dan pengaturan komputasi tempat Anda
+
+00:07:16.230 --> 00:07:17.770
+menjalankan buku catatan dan pekerjaan.
+
+00:07:18.290 --> 00:07:19.630
+Definisi tersebut perlu dijelaskan,
+
+00:07:19.710 --> 00:07:21.350
+karena cluster bukanlah tempat penyimpanan data
+
+00:07:21.350 --> 00:07:22.450
+dan juga bukan rumah permanen,
+
+00:07:22.530 --> 00:07:24.130
+jadi anggaplah cluster sebagai mesin sewaan
+
+00:07:24.130 --> 00:07:25.390
+yang muncul saat Anda membutuhkannya.
+
+00:07:25.650 --> 00:07:26.850
+Anda akan menemukan dua jenis cluster.
+
+00:07:27.090 --> 00:07:28.150
+Cluster serba guna adalah
+
+00:07:28.150 --> 00:07:29.510
+cluster kerja Anda yang Anda buat,
+
+00:07:29.630 --> 00:07:30.610
+bagikan dengan rekan satu tim
+
+00:07:30.610 --> 00:07:31.690
+untuk analisis interaktif
+
+00:07:31.690 --> 00:07:33.410
+dan hentikan serta mulai ulang kapanpun Anda mau.
+
+00:07:33.730 --> 00:07:35.650
+Cluster pekerjaan dibuat secara otomatis
+
+00:07:35.650 --> 00:07:37.170
+oleh pencatual untuk satu beban kerja
+
+00:07:37.170 --> 00:07:38.990
+dan mati sendiri saat beban kerja tersebut selesai
+
+00:07:38.990 --> 00:07:40.470
+dan Anda tidak dapat memulainya kembali setelah.
+
+00:07:41.110 --> 00:07:42.710
+Konsekuensi praktis dari pemisahan tersebut
+
+00:07:42.710 --> 00:07:43.830
+perlu dipelajari lebih awal.
+
+00:07:44.110 --> 00:07:45.130
+Cluster serba guna digunakan
+
+00:07:45.130 --> 00:07:46.790
+untuk mengeksplorasi dan mengajukan pertanyaan.
+
+00:07:47.150 --> 00:07:48.890
+Cluster pekerjaan digunakan untuk produksi,
+
+00:07:49.070 --> 00:07:50.530
+pekerjaan yang berjalan pada pukul 2 pagi
+
+00:07:50.530 --> 00:07:51.270
+saat semua orang tidur
+
+00:07:51.270 --> 00:07:52.590
+dan kemudian menghilang sebelum sarapan.
+
+00:07:53.130 --> 00:07:54.270
+Waktu mulai, memiliki fiturnya sendiri.
+
+00:07:54.790 --> 00:07:56.270
+Pool adalah sekumpulan mesin yang menganggut
+
+00:07:56.270 --> 00:07:57.550
+yang sudah dihangatkan dan menunggu,
+
+00:07:57.950 --> 00:07:59.290
+sehingga cluster dapat mengambilnya
+
+00:07:59.290 --> 00:08:00.770
+alih-alih menunggu yang baru dibuat.
+
+00:08:01.390 --> 00:08:02.210
+Jika Anda pernah melihat
+
+00:08:02.210 --> 00:08:03.390
+bila kemajuan selama 6 menit
+
+00:08:03.390 --> 00:08:04.610
+sebelum mengerjakan 1 menit pun,
+
+00:08:04.730 --> 00:08:05.730
+Anda memahami daya tariknya.
+
+00:08:06.330 --> 00:08:07.570
+Penentuan ukuran mengikuti pola
+
+00:08:07.570 --> 00:08:08.550
+mungkin sudah Anda bayangkan.
+
+00:08:09.090 --> 00:08:10.030
+Anda memilih jenis mesin,
+
+00:08:10.270 --> 00:08:11.410
+memutuskan berapa banyak pekerja
+
+00:08:11.410 --> 00:08:12.110
+yang Anda inginkan,
+
+00:08:12.230 --> 00:08:13.190
+dan secara opsional membiarkan
+
+00:08:13.190 --> 00:08:14.190
+penskalaan otomatis menambah
+
+00:08:14.190 --> 00:08:15.570
+dan menghapus pekerja saat pekerjaan berubah.
+
+00:08:16.310 --> 00:08:17.790
+Databricks juga menawarkan komputasi
+
+00:08:17.790 --> 00:08:19.670
+tanpa server tempat platform mengelola mesin
+
+00:08:19.670 --> 00:08:20.970
+dan Anda sama sekali tidak perlu
+
+00:08:20.970 --> 00:08:22.030
+membahas penentuan ukuran.
+
+00:08:22.730 --> 00:08:24.370
+Pertanyaan yang diajukan setiap pemula berikutnya
+
+00:08:24.370 --> 00:08:25.170
+adalah tentang biaya,
+
+00:08:25.350 --> 00:08:26.290
+dan jawabannya dimulai dengan
+
+00:08:26.290 --> 00:08:26.930
+unit penagihan.
+
+00:08:27.610 --> 00:08:28.650
+Databricks membangun unit
+
+00:08:28.650 --> 00:08:30.230
+yang disebut DBU yang diukur per jam
+
+00:08:30.230 --> 00:08:31.850
+dan berdasarkan jenis mesin yang Anda pilih.
+
+00:08:32.570 --> 00:08:33.590
+Dengan komputasi klasik,
+
+00:08:33.850 --> 00:08:34.770
+mesin virtual itu sendiri
+
+00:08:34.770 --> 00:08:36.310
+berjalan di dalam langganan Azure Anda
+
+00:08:36.310 --> 00:08:37.630
+jadi dua biaya bekerja bersama,
+
+00:08:37.770 --> 00:08:39.070
+infrastruktur Azure dan Databricks
+
+00:08:39.070 --> 00:08:40.090
+mengenakan biaya tambahan.
+
+00:08:40.870 --> 00:08:42.210
+Komputasi tanpa server berjalan
+
+00:08:42.210 --> 00:08:43.490
+di lingkungan yang dikeluar Databricks
+
+00:08:43.490 --> 00:08:44.710
+dengan bentuk yang lebih sederhana
+
+00:08:44.710 --> 00:08:46.430
+yang mengarah ke kesalahan pemula klasik
+
+00:08:46.430 --> 00:08:47.730
+dan itu bukan kesalahan teknis.
+
+00:08:48.410 --> 00:08:50.070
+Sebuah klaster interaktif yang dibiarkan berjalan
+
+00:08:50.070 --> 00:08:51.110
+saat Anda pergi makan siang
+
+00:08:51.110 --> 00:08:51.750
+terus menghitung jam.
+
+00:08:51.750 --> 00:08:53.650
+Pemukur tidak peduli Anda berhenti berpikir.
+
+00:08:54.410 --> 00:08:55.730
+Mengakhiri klaster yang tidak Anda gunakan
+
+00:08:55.730 --> 00:08:57.110
+adalah cara termudah untuk menjaga
+
+00:08:57.110 --> 00:08:58.430
+agar build pertama tetap waras
+
+00:08:58.430 --> 00:08:59.950
+sehingga mesinnya terlindungi dan cepat.
+
+00:09:00.190 --> 00:09:01.230
+Namun, kecepatan di atas file
+
+00:09:01.230 --> 00:09:01.970
+yang tidak dapat diandalkan
+
+00:09:01.970 --> 00:09:03.030
+hanya akan membuat Anda mendapatkan
+
+00:09:03.030 --> 00:09:03.990
+jawaban yang salah lebih cepat
+
+00:09:03.990 --> 00:09:04.990
+yang merupakan masalah lebih cepat
+
+00:09:04.990 --> 00:09:05.830
+yang merupakan masalah yang ingin
+
+00:09:05.830 --> 00:09:06.970
+dipecahkan oleh bagian berikutnya.
+
+00:09:07.250 --> 00:09:07.690
+Delta Lake
+
+00:09:07.690 --> 00:09:09.270
+Mengapa meja Anda tidak berantakan?
+
+00:09:09.770 --> 00:09:10.770
+Masalah yang dipecahkan Delta Lake
+
+00:09:10.770 --> 00:09:11.410
+mudah terlewatkan
+
+00:09:11.410 --> 00:09:12.870
+karena kata-katanya terdengar tidak berbahaya.
+
+00:09:13.530 --> 00:09:14.850
+File Anda berada di penyimpanan cloud
+
+00:09:14.850 --> 00:09:15.650
+yang pada dasarnya adalah
+
+00:09:15.650 --> 00:09:16.650
+sistem folder yang sangat besar.
+
+00:09:17.190 --> 00:09:18.690
+Jika dua proses menulis ke folder itu
+
+00:09:18.690 --> 00:09:19.450
+pada saat yang sama
+
+00:09:19.450 --> 00:09:20.590
+atau jika satu proses mati
+
+00:09:20.590 --> 00:09:21.230
+di tengah penulisan,
+
+00:09:21.330 --> 00:09:22.470
+pembaca dapat melihat kekacauan.
+
+00:09:23.230 --> 00:09:24.410
+Sebuah laporan mungkin menunjukkan
+
+00:09:24.410 --> 00:09:25.370
+setengah dari batch pesanan,
+
+00:09:25.490 --> 00:09:26.630
+kolom yang penuh dengan nilai yang hilang
+
+00:09:26.630 --> 00:09:28.350
+atau baris yang tampak sepenuhnya nyatapi tidak.
+
+00:09:28.870 --> 00:09:29.930
+Delta Lake memperbaikinya
+
+00:09:29.930 --> 00:09:31.130
+dengan memperluas file parket
+
+00:09:31.130 --> 00:09:31.870
+dengan log transaksi
+
+00:09:31.870 --> 00:09:33.050
+dan dalam deskripsi Microsoft
+
+00:09:33.050 --> 00:09:34.490
+yang menjadikannya lapisan penyimpanan
+
+00:09:34.490 --> 00:09:35.970
+yang dioptimalkan dengan transaksi asid
+
+00:09:35.970 --> 00:09:37.530
+dan penanganan metadata yang dapat disekalakan.
+
+00:09:38.630 --> 00:09:39.610
+Acid layak untuk dibahas
+
+00:09:39.610 --> 00:09:40.490
+karena istilah itulah
+
+00:09:40.490 --> 00:09:41.770
+yang membuat semuanya menjadi jelas.
+
+00:09:41.770 --> 00:09:43.630
+Itu berarti suatu operasi selesai
+
+00:09:43.630 --> 00:09:44.890
+sepenuhnya atau tidak sama sekali
+
+00:09:44.890 --> 00:09:46.150
+sehingga pembaca tidak akan pernah
+
+00:09:46.150 --> 00:09:47.410
+melihat perubahan yang sedang berlangsung.
+
+00:09:47.970 --> 00:09:49.510
+Log transaksi melakukan pekerjaan sebenarnya di sini
+
+00:09:49.510 --> 00:09:51.370
+dan ini adalah detail yang dijanjikan pada pembukaan.
+
+00:09:52.130 --> 00:09:53.290
+Alih-alih menembak status folder,
+
+00:09:53.430 --> 00:09:54.850
+format tersebut menuliskan setiap perubahan
+
+00:09:54.850 --> 00:09:56.230
+secara berurutan dan tabel saat ini
+
+00:09:56.230 --> 00:09:57.510
+adalah apapun yang Anda dapatkan
+
+00:09:57.510 --> 00:09:58.570
+dengan membaca daftar tersebut.
+
+00:09:59.050 --> 00:10:00.370
+Setiap penulisan menciptakan versi baru.
+
+00:10:00.650 --> 00:10:01.850
+Imbalannya adalah hal-hal sehari-hari.
+
+00:10:02.330 --> 00:10:03.130
+Anda dapat menanyakan
+
+00:10:03.130 --> 00:10:04.630
+seperti apa tampilan tabel kemarin
+
+00:10:04.630 --> 00:10:05.710
+yang disebut perjalanan waktu
+
+00:10:05.710 --> 00:10:07.250
+dan memulihkan dari pemuatan yang buruk
+
+00:10:07.250 --> 00:10:08.570
+dengan menunjuk ke versi sebelumnya
+
+00:10:08.570 --> 00:10:09.510
+alih-alih memulihkan cadangan.
+
+00:10:09.930 --> 00:10:11.330
+Anda juga dapat tetap membuka laporan
+
+00:10:11.330 --> 00:10:12.530
+saat data baru mengalir masuk
+
+00:10:12.530 --> 00:10:14.350
+karena laporan tersebut melihat versi yang lengkap
+
+00:10:14.350 --> 00:10:15.750
+dan tidak pernah melihat versi yang setengah saja.
+
+00:10:15.950 --> 00:10:17.170
+Delta juga meriksa data Anda saat masuk.
+
+00:10:17.810 --> 00:10:18.930
+Delta memperlakukan skema
+
+00:10:18.930 --> 00:10:20.150
+yang berarti menolak baris
+
+00:10:20.150 --> 00:10:21.870
+yang tidak sesuai dengan bentuk yang diharapkan
+
+00:10:21.870 --> 00:10:23.450
+dan mendukung evolusi skema
+
+00:10:23.450 --> 00:10:24.710
+dan mendukung evolusi skema.
+
+00:10:24.850 --> 00:10:26.290
+Jadi Anda dapat menambahkan kolom
+
+00:10:26.290 --> 00:10:27.910
+tanpa menulis ulang setiap alur dihilir.
+
+00:10:28.390 --> 00:10:29.410
+Microsoft mencatat bahwa
+
+00:10:29.410 --> 00:10:31.350
+Delta dibangun bersama model streaming Spark.
+
+00:10:31.810 --> 00:10:32.910
+Itulah sebabnya data yang sama
+
+00:10:32.910 --> 00:10:34.270
+dapat melayani pemprosesan batch
+
+00:10:34.270 --> 00:10:35.810
+dan data langsung yang tiba secara real-time.
+
+00:10:36.530 --> 00:10:37.290
+Dua file-nya masuk akal.
+
+00:10:37.650 --> 00:10:38.970
+Pertama, Delta adalah default
+
+00:10:38.970 --> 00:10:40.390
+jadi kecuali Anda mengatakan sebaliknya
+
+00:10:40.390 --> 00:10:41.810
+setiap tabel yang Anda buat sebagai Databricks
+
+00:10:41.810 --> 00:10:42.490
+adalah tabel Delta
+
+00:10:42.490 --> 00:10:43.550
+dan Anda mendapatkan jemilannya
+
+00:10:43.550 --> 00:10:44.270
+tanpa memilih apapun.
+
+00:10:45.030 --> 00:10:47.010
+Kedua, dan ini adalah kejutan yang kita hadapi
+
+00:10:47.010 --> 00:10:48.670
+tabel Delta bukanlah objek khusus
+
+00:10:48.670 --> 00:10:50.070
+yang terkunci di dalam platform.
+
+00:10:50.730 --> 00:10:51.690
+Ini adalah directory file
+
+00:10:51.690 --> 00:10:52.650
+di penyimpanan Anda sendiri
+
+00:10:52.650 --> 00:10:54.750
+ditambah metadata yang terdaftar dalam katalog.
+
+00:10:55.270 --> 00:10:56.410
+Databricks memberi Anda mesin,
+
+00:10:56.670 --> 00:10:57.910
+format, dan pagar pembatas.
+
+00:10:58.530 --> 00:10:59.310
+Penyimpanan Anda menyimpan data.
+
+00:10:59.670 --> 00:11:01.090
+Poin terakhir itu juga menjadi alasan
+
+00:11:01.090 --> 00:11:02.430
+mengapa formatnya bersifat open source
+
+00:11:02.430 --> 00:11:03.250
+dan mengapa membacanya
+
+00:11:03.250 --> 00:11:04.950
+yang berarti file Delta yang sama dapat membacanya
+
+00:11:04.950 --> 00:11:06.150
+yang berarti file Delta yang sama dapat
+
+00:11:06.150 --> 00:11:06.810
+dibikin antar sistem.
+
+00:11:06.950 --> 00:11:07.650
+Tahan dulu pikiran itu.
+
+00:11:08.230 --> 00:11:09.970
+Ruang kerja, akun, dan katalog Unity.
+
+00:11:10.730 --> 00:11:11.610
+Tiga nama yang tersisa
+
+00:11:11.610 --> 00:11:13.330
+dan itulah yang terdengar paling korporan.
+
+00:11:13.950 --> 00:11:14.910
+Urutkan berdasarkan ukuran.
+
+00:11:15.110 --> 00:11:15.850
+Yang terkecil terlebih dahulu.
+
+00:11:16.250 --> 00:11:17.470
+Ruang kerja adalah tempat tim Anda bekerja.
+
+00:11:17.770 --> 00:11:19.510
+Microsoft menyebutnya penyebaran di cloud
+
+00:11:19.510 --> 00:11:21.270
+dan menyimpan folder buku catatan,
+
+00:11:21.570 --> 00:11:22.650
+dashboard, dan eksperimen.
+
+00:11:23.190 --> 00:11:24.050
+Jika Anda menganggapnya
+
+00:11:24.050 --> 00:11:25.310
+sebagai pintu depan ke platform Anda
+
+00:11:25.310 --> 00:11:26.010
+sudah paham maksudnya.
+
+00:11:26.430 --> 00:11:27.570
+Akun berada di atas ruang kerja.
+
+00:11:28.090 --> 00:11:29.810
+Satu akun dapat menampung beberapa ruang kerja
+
+00:11:32.430 --> 00:11:34.190
+mengelola orang, penegihan, dan pembuatan
+
+00:11:34.190 --> 00:11:35.990
+ruang kerja baru di seluruh wilayah.
+
+00:11:36.810 --> 00:11:38.190
+Perusahaan kecil mungkin menjalankan satu.
+
+00:11:38.730 --> 00:11:40.210
+Ruang kerja, perusahaan besar mungkin menjalankan
+
+00:11:40.210 --> 00:11:41.910
+selusin satu per wilayah atau satu per departemen.
+
+00:11:42.350 --> 00:11:44.010
+Unity Catalog adalah lapisan tata kelola
+
+00:11:44.010 --> 00:11:45.270
+dan menjawab tiga pertanyaan
+
+00:11:45.270 --> 00:11:47.390
+yang menentukan apakah platform data dapat dipercaya.
+
+00:11:47.810 --> 00:11:48.630
+Siapa yang dapat melihat tabelmen?
+
+00:11:49.070 --> 00:11:50.110
+Dari mana data ini berasal?
+
+00:11:50.430 --> 00:11:51.110
+Dan siapa yang menyentuh?
+
+00:11:51.430 --> 00:11:52.210
+Menurut Microsoft,
+
+00:11:52.390 --> 00:11:53.990
+Unity Catalog menyediakan kontrol akses
+
+00:11:53.990 --> 00:11:56.510
+terpusat, audit, silsilah, dan penemuan
+
+00:11:56.510 --> 00:11:57.350
+di seluruh ruang kerja.
+
+00:11:58.410 --> 00:11:59.970
+Dengan kata lain, itu berarti izin,
+
+00:12:00.150 --> 00:12:00.830
+riwayat perubahan,
+
+00:12:00.830 --> 00:12:01.990
+peta asal setiap tabel,
+
+00:12:02.110 --> 00:12:03.990
+dan satu tempat untuk mencari apa yang ada.
+
+00:12:05.410 --> 00:12:07.030
+Penamaannya mengikuti pola tiga tingkat
+
+00:12:07.030 --> 00:12:08.010
+sederhana dengan katalog,
+
+00:12:08.190 --> 00:12:08.690
+lalu skema,
+
+00:12:08.930 --> 00:12:09.430
+di dalamnya,
+
+00:12:09.830 --> 00:12:10.330
+lalu objek,
+
+00:12:10.750 --> 00:12:11.810
+bayangkan lemari arsip,
+
+00:12:12.010 --> 00:12:12.490
+lalu laci,
+
+00:12:12.810 --> 00:12:13.310
+lalu folder,
+
+00:12:13.570 --> 00:12:14.130
+di dalam laci.
+
+00:12:14.630 --> 00:12:16.250
+Kedengarannya birokratis sampai Anda ingat
+
+00:12:16.250 --> 00:12:17.770
+bahwa lapisan tata kelola yang sama
+
+00:12:17.770 --> 00:12:19.670
+dapat melayani banyak ruang kerja di suatu wilayah
+
+00:12:19.670 --> 00:12:21.170
+yang membuat tabel tampak identik
+
+00:12:21.170 --> 00:12:22.450
+apapun ruang kerja yang Anda buka.
+
+00:12:23.190 --> 00:12:24.790
+Identitas juga ditangan dengan cara yang familiar.
+
+00:12:25.310 --> 00:12:26.370
+Orang mendapatkan akun pengguna,
+
+00:12:26.470 --> 00:12:27.970
+otomatisasi mendapatkan prinsip layanan,
+
+00:12:27.970 --> 00:12:29.090
+dan grup membawa akses,
+
+00:12:29.090 --> 00:12:31.030
+jadi tidak ada yang memberikan izin satu orang pada satu waktu.
+
+00:12:31.730 --> 00:12:33.770
+Satu catatan modernisasi tanpa bingkai berita.
+
+00:12:34.350 --> 00:12:35.830
+Databricks mendokumentasikan kebiasaan lama
+
+00:12:35.830 --> 00:12:37.130
+menyimpan data di jalur DBFS
+
+00:12:37.130 --> 00:12:38.470
+sebagai pola yang tidak digunakan lagi
+
+00:12:38.470 --> 00:12:39.870
+dan merekomendasikan pengelolaan akses
+
+00:12:39.870 --> 00:12:40.990
+melalui Unity Catalog sebagainya.
+
+00:12:41.230 --> 00:12:41.870
+Terjemahan praktis.
+
+00:12:42.630 --> 00:12:43.650
+Catalog adalah jalan ke depan,
+
+00:12:43.790 --> 00:12:44.490
+jadi pelajari yang itu.
+
+00:12:45.110 --> 00:12:46.330
+Itu mencakup kelima jalur
+
+00:12:46.330 --> 00:12:47.790
+dan menyisakan satu pertanyaan,
+
+00:12:47.870 --> 00:12:49.450
+yaitu kapan harus menggunakan platform ini
+
+00:12:49.450 --> 00:12:51.350
+alih-alih dua opsi data Microsoft lainnya.
+
+00:12:52.850 --> 00:12:53.490
+Kapan menggunakannya?
+
+00:12:53.650 --> 00:12:55.070
+Databricks, Fabric, atau Synapse?
+
+00:12:55.430 --> 00:12:57.550
+Ini adalah pertanyaan yang hampir semua orang tanyakan,
+
+00:12:57.550 --> 00:12:58.830
+jadi mari kita jawab dengan jujur.
+
+00:12:59.150 --> 00:13:01.210
+Microsoft menjual tiga platform data yang tumpang tindih
+
+00:13:01.210 --> 00:13:02.250
+dan tidak ada pemenang tunggal.
+
+00:13:02.690 --> 00:13:03.730
+Anda mungkin mengira bagian ini
+
+00:13:03.730 --> 00:13:05.310
+akan membahas tentang fitur dan kecepatan,
+
+00:13:05.370 --> 00:13:06.290
+tetapi sebenarnya kecepatan,
+
+00:13:06.370 --> 00:13:08.030
+tetapi sebenarnya tentang di mana pekerjaan terjadi
+
+00:13:08.030 --> 00:13:08.830
+dan apa yang sebenarnya di mana.
+
+00:13:09.310 --> 00:13:10.370
+Mulailah dengan Microsoft Fabric.
+
+00:13:11.130 --> 00:13:13.310
+Microsoft menggambarkannya sebagai platform analitik
+
+00:13:13.310 --> 00:13:14.570
+yang mencakup seluruh perjalanan
+
+00:13:14.570 --> 00:13:16.150
+mulai dari penyerapan dan transformasi
+
+00:13:16.150 --> 00:13:17.970
+hingga analitik dan pelaporan streaming waktu nyata.
+
+00:13:18.470 --> 00:13:20.130
+Ini adalah perangkat lunak sebab dilayanan,
+
+00:13:20.250 --> 00:13:21.910
+yang berarti tidak ada infrastruktur yang perlu diukur
+
+00:13:21.910 --> 00:13:22.430
+atau dikelola,
+
+00:13:22.550 --> 00:13:23.750
+dan satu lapisan penyimpanan bersama
+
+00:13:23.750 --> 00:13:25.570
+yang disebut One Lake berada di bawah setiap pemen kerja
+
+00:13:25.570 --> 00:13:26.870
+mulai dari kaya sedata hingga Power BI.
+
+00:13:27.670 --> 00:13:30.050
+Bentuk praktis fabrik lebih penting daripada daftar fitur.
+
+00:13:30.970 --> 00:13:32.830
+One Lake berada di Azure Data Lake Storage.
+
+00:13:33.270 --> 00:13:34.690
+Tiap ruang kerja adalah folder di dalamnya
+
+00:13:34.690 --> 00:13:36.710
+dan Anda bahkan tidak memerlukan akun Azure
+
+00:13:36.710 --> 00:13:37.530
+untuk menggunakannya.
+
+00:13:37.890 --> 00:13:38.890
+Anda membeli kapasitas,
+
+00:13:39.090 --> 00:13:40.410
+yang merupakan kumpulan daya komputasi
+
+00:13:40.410 --> 00:13:41.830
+yang diukur berdasarkan level yang disebut
+
+00:13:41.830 --> 00:13:42.910
+Microsoft sebagai SKU
+
+00:13:42.910 --> 00:13:43.910
+dan Azure menagihnya per detik
+
+00:13:43.910 --> 00:13:44.810
+dengan lisensi perpengguna
+
+00:13:44.810 --> 00:13:46.130
+untuk orang yang melakukan pekerjaan tersebut.
+
+00:13:46.650 --> 00:13:47.750
+Lalu ada Azure Synapse Analytics.
+
+00:13:48.270 --> 00:13:49.290
+Microsoft menyebutnya
+
+00:13:49.290 --> 00:13:50.770
+layanan analitik perusahaan
+
+00:13:50.770 --> 00:13:52.810
+yang menyatukan SQL, Spark, dan alur data
+
+00:13:52.810 --> 00:13:54.050
+di satu tempat dengan penyerapan
+
+00:13:54.050 --> 00:13:55.590
+dari lebih dari 90 sumber
+
+00:13:55.590 --> 00:13:56.550
+menggunakan mesin yang sama
+
+00:13:56.550 --> 00:13:57.710
+dengan Azure Data Factory.
+
+00:13:59.270 --> 00:14:00.590
+Cisa SQL-nya hadir dalam dua bentuk.
+
+00:14:01.310 --> 00:14:02.970
+Kumpulan khusus menyimpan daya pemprosesan
+
+00:14:02.970 --> 00:14:04.710
+sehingga kinerja tetap dapat diprediksi
+
+00:14:04.710 --> 00:14:06.290
+sementara titik akhir tanpa server
+
+00:14:06.290 --> 00:14:08.270
+tetap tersedia untuk sumburan dan query satu kali.
+
+00:14:09.470 --> 00:14:11.110
+Databricks berada di ujung rekaisa grup ini.
+
+00:14:12.330 --> 00:14:14.050
+Jika fabrik memberi Anda pengalaman terkelola,
+
+00:14:14.190 --> 00:14:15.370
+Databricks memberi Anda mesinnya.
+
+00:14:16.050 --> 00:14:17.450
+Anda mendapatkan kontrol eksplisit
+
+00:14:17.450 --> 00:14:18.630
+atas kluster dan jenis mesin.
+
+00:14:18.730 --> 00:14:20.390
+Runtime yang dibuat untuk pembelajaran mesin
+
+00:14:20.390 --> 00:14:21.730
+dengan prosesor grafis yang tersedia,
+
+00:14:22.130 --> 00:14:23.170
+dukungan untuk streaming data,
+
+00:14:23.550 --> 00:14:24.990
+dan unity katalog yang mengatur data
+
+00:14:24.990 --> 00:14:25.930
+di seluruh ruang kerja.
+
+00:14:26.910 --> 00:14:28.450
+Kepemilikan itu adalah daya tarik
+
+00:14:28.450 --> 00:14:29.730
+dan juga tanggung jawab.
+
+00:14:30.310 --> 00:14:31.270
+Jadi begini cara memilihnya.
+
+00:14:31.710 --> 00:14:33.210
+Jika hasil yang diberikan adalah dashboard
+
+00:14:33.210 --> 00:14:34.870
+dan tim Anda sudah menggunakan Power BI,
+
+00:14:35.090 --> 00:14:36.330
+fabrik adalah jalur terpendek
+
+00:14:36.330 --> 00:14:37.270
+dari data kelaporan.
+
+00:14:37.710 --> 00:14:38.710
+Jika Anda sudah memiliki gudang
+
+00:14:38.710 --> 00:14:40.030
+dan alur SQL yang dibangun di sinaps
+
+00:14:40.030 --> 00:14:40.870
+menjaganya tetap berjalan
+
+00:14:40.870 --> 00:14:42.070
+dan menambahkan fabrik di sampingnya
+
+00:14:42.070 --> 00:14:43.270
+adalah jawaban yang masuk akal.
+
+00:14:43.830 --> 00:14:45.730
+Jika pekerjaannya adalah rekayasa skala besar,
+
+00:14:45.830 --> 00:14:46.510
+pembelajaran mesin,
+
+00:14:46.670 --> 00:14:47.310
+atau streaming data,
+
+00:14:47.430 --> 00:14:48.510
+Databricks memberi Anda kontrol
+
+00:14:48.510 --> 00:14:49.870
+paling besar atas mesin dan komputasi.
+
+00:14:50.510 --> 00:14:51.530
+Jawaban yang lebih berguna adalah
+
+00:14:51.530 --> 00:14:52.950
+Anda seringkali tidak perlu memilih sama sekali.
+
+00:14:53.350 --> 00:14:55.390
+Microsoft mendokumentasikan pintasan seperti itu
+
+00:14:55.390 --> 00:14:56.570
+pada data yang ada di tempat lain
+
+00:14:56.570 --> 00:14:57.890
+termasuk Azure Data Lake Storage,
+
+00:14:57.990 --> 00:14:58.590
+Amazon S3,
+
+00:14:58.750 --> 00:14:59.670
+dan Google Cloud Storage
+
+00:14:59.670 --> 00:15:01.190
+tanpa penyalinan dan migrasi.
+
+00:15:01.890 --> 00:15:03.350
+Pintasan bahkan dapat menunjuk ke katalog
+
+00:15:03.350 --> 00:15:04.670
+Azure Databricks yang dicerminkan
+
+00:15:04.670 --> 00:15:06.470
+dan jika file tersebut dalam format Delta,
+
+00:15:06.730 --> 00:15:08.070
+Lighthouse mengenalnya sebagai tabel
+
+00:15:08.070 --> 00:15:10.030
+dan menjaga skema tetap sinkron dengan sendirinya.
+
+00:15:10.670 --> 00:15:12.250
+Di arsitektur yang sebenarnya-sebenarnya seringkan keduanya,
+
+00:15:12.630 --> 00:15:13.990
+rekayasa terjadi di Databricks
+
+00:15:13.990 --> 00:15:15.050
+tempat pemrosesan berat
+
+00:15:15.050 --> 00:15:16.630
+dan pekerjaan pembelajaran mesin berada
+
+00:15:16.630 --> 00:15:17.910
+dan pelaporan terjadi di Fabric,
+
+00:15:18.230 --> 00:15:19.770
+tempat pengguna Power BI sudah bekerja.
+
+00:15:20.430 --> 00:15:22.210
+Kedua belah pihak membaca file terbuka yang sama
+
+00:15:22.210 --> 00:15:23.350
+yang diatur dari dua arah
+
+00:15:23.350 --> 00:15:24.470
+dan tidak ada yang harus dirugikan.
+
+00:15:25.250 --> 00:15:26.610
+Bentuk biaya mengikuti logika yang sama
+
+00:15:26.610 --> 00:15:28.030
+dan tarik berubah cukup sering
+
+00:15:28.030 --> 00:15:29.450
+sehingga angka-angka akan menyesatkan.
+
+00:15:30.050 --> 00:15:30.890
+Databricks mengenakan
+
+00:15:30.890 --> 00:15:31.930
+biaya konsumsi per jam
+
+00:15:31.930 --> 00:15:33.370
+ditambah mesin virtual di bawahnya,
+
+00:15:33.490 --> 00:15:35.190
+Fabric mengenakan biaya untuk ukuran kapasitas
+
+00:15:35.190 --> 00:15:35.930
+ditambah pengguna,
+
+00:15:36.090 --> 00:15:37.750
+dan Synapse mengenakan biaya daya kumpulan
+
+00:15:37.750 --> 00:15:39.310
+yang dicadangkan ditambah query tanpa server.
+
+00:15:39.770 --> 00:15:41.230
+Jadi bentuk beban kerja Anda menentukan
+
+00:15:41.230 --> 00:15:42.450
+metan-metan yang berperilaku lebih baik.
+
+00:15:42.450 --> 00:15:43.850
+Jika Anda tidak mengingat hal lain,
+
+00:15:43.930 --> 00:15:45.030
+ingatlah pertanyakan yang live gitu.
+
+00:15:45.490 --> 00:15:47.050
+Tanyakan di mana pekerjaan itu terjadi
+
+00:15:47.050 --> 00:15:48.510
+dan tanyakan di mana pelaporan itu terjadi.
+
+00:15:49.650 --> 00:15:51.170
+Rekap dan satu pertanyaan untuk Anda.
+
+00:15:51.750 --> 00:15:53.110
+Berikut versi singkat dalam satu rantai.
+
+00:15:53.710 --> 00:15:55.490
+File Anda tetap berada di penyimpanan Anda sendiri
+
+00:15:55.490 --> 00:15:56.890
+dan Delta Lake menyimpan file tersebut
+
+00:15:56.890 --> 00:15:58.170
+secara terpercaya dengan log transaksi.
+
+00:15:58.470 --> 00:15:59.950
+Spark memprosesnya di banyak mesin.
+
+00:16:00.710 --> 00:16:01.990
+Notebook adalah tempat Anda minus kode.
+
+00:16:02.450 --> 00:16:04.590
+Cluster adalah daya komputasi yang Anda sewap per jam
+
+00:16:04.590 --> 00:16:06.910
+dan Unity Catalog memutuskan siapa yang melihat apa.
+
+00:16:07.410 --> 00:16:08.690
+Rantai itu adalah Azure Databricks.
+
+00:16:09.190 --> 00:16:10.550
+Jadi saya akan meninggalkan Anda yang satu pertanyaan.
+
+00:16:10.550 --> 00:16:12.550
+dalam pekerjaan Anda sendiri, di mana data terbaksa.
+
+00:16:12.930 --> 00:16:15.310
+Apakah pada saat pengambilan, pembersihan, kepercayaan
+
+00:16:15.310 --> 00:16:16.550
+atau seseorang menemukannya,
+
+00:16:17.150 --> 00:16:18.370
+jawablah pertanyaan itu dengan jujur
+
+00:16:18.370 --> 00:16:20.050
+dan Anda akan memahami masalah data Anda sendiri
+
+00:16:20.050 --> 00:16:21.210
+lebih baik daripada kebanyakan rapat.
+
+00:16:21.370 --> 00:16:23.330
+Jika Anda mengingatkan penjelasan lebih lanjut seperti ini,
+
+00:16:23.430 --> 00:16:24.690
+berlangganan M365FM.

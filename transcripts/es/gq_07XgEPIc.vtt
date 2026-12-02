@@ -1,0 +1,661 @@
+WEBVTT
+
+00:00:00.340 --> 00:00:05.720
+Bienvenido al podcast M365FM, donde exploramos las personas, las ideas y las tecnologías que están dando forma al futuro de trabajo.
+
+00:00:06.560 --> 00:00:07.860
+¿Por qué los flujos se interrumpen en silencio?
+
+00:00:08.200 --> 00:00:11.260
+Un flujo que creaste el mes pasado ya dejó de funcionar y nada te lo indicó.
+
+00:00:11.720 --> 00:00:15.920
+Eso es lo extraño de Power Automate, porque cuando un flujo se interrumpe, normalmente lo hace en silencio.
+
+00:00:16.400 --> 00:00:21.240
+Un informe deja de enviarse, una carpeta deja de llenarse, y la primera persona en darse cuenta es la que está esperándolo.
+
+00:00:21.800 --> 00:00:26.680
+La gestión de errores es la forma en que hace que un flujo te indique cuando algo va mal, y cómo evitas que un mal paso arruine el resto.
+
+00:00:26.680 --> 00:00:33.080
+Bienvenido al podcast M365FM, donde exploramos las personas, las ideas y las tecnologías que están dando forma al futuro del trabajo.
+
+00:00:33.580 --> 00:00:37.400
+Al final, sabrás cómo configurarlo tú mismo, sin escribir una sola línea de código.
+
+00:00:38.320 --> 00:00:40.140
+¿Qué significa realmente la gestión de errores?
+
+00:00:40.760 --> 00:00:46.340
+La gestión de errores parece algo que preocupa a un desarrollador, pero en Power Automate es solo un conjunto de decisiones que tomas en el diseñador.
+
+00:00:46.900 --> 00:00:50.660
+Esas decisiones deciden qué hace tu flujo cuando un paso falla en lugar de detenerse donde está.
+
+00:00:51.220 --> 00:00:51.580
+Esa idea.
+
+00:00:52.080 --> 00:00:56.400
+Imagina un flujo que observa un formulario de Microsoft y copia cada nueva respuesta en una lista de SharePoint.
+
+00:00:57.040 --> 00:01:01.740
+Lo que hace en 10 minutos funcionó y de repente un día una columna aparece vacía y el flujo se detiene por completo.
+
+00:01:02.280 --> 00:01:06.540
+Nadie recibe un correo electrónico al respecto y solo te enteras cuando alguien pregunta por qué su entrada nunca apareció.
+
+00:01:07.020 --> 00:01:09.520
+La idea en sí surge directamente de la codificación y tiene un nombre.
+
+00:01:10.240 --> 00:01:16.100
+Los desarrolladores colocan sus pasos arriesgados en un bloque Try, y si algo arroja un error, se ejecuta un bloque Catch en lugar de que se cierre todo el programa.
+
+00:01:16.920 --> 00:01:21.280
+Power Automate copia ese patrón con bloques visuales para que obtengas protección sin escribir ningún código.
+
+00:01:21.920 --> 00:01:23.660
+Por lo tanto, la gestión de errores es un plan para el fracaso.
+
+00:01:24.240 --> 00:01:27.160
+No evitará que se produzcan errores y no hará que tu flujo sea perfecto.
+
+00:01:27.640 --> 00:01:33.300
+Lo que hace es decidir el siguiente movimiento después de que algo salga mal y ese cambio separa una automatización que desaparece de una que habla.
+
+00:01:34.160 --> 00:01:37.460
+Vale la pena precisar algunas palabras antes de continuar porque surgen constantemente.
+
+00:01:37.460 --> 00:01:41.640
+Un desencadenador es el evento que inicia un flujo, como un nuevo archivo que aterriza en una carpeta.
+
+00:01:41.920 --> 00:01:45.580
+Una acción es cualquier paso individual posterior, como enviar un correo electrónico o actualizar una fila.
+
+00:01:46.080 --> 00:01:49.880
+Un alcance es un recuadro que contiene un grupo de acciones y verás por qué es importante en un minuto.
+
+00:01:50.500 --> 00:01:51.920
+Y otra cosa que vale la pena decir claramente.
+
+00:01:52.220 --> 00:01:54.180
+El manejo de errores no es lo mismo que corregir el error.
+
+00:01:54.720 --> 00:02:00.600
+El flujo no puede reparar una hoja renombrada o rellenar una columna vacía por sí solo y esperar que lo haga es lo que frustra a los principiantes.
+
+00:02:00.600 --> 00:02:06.740
+Lo que sí puede hacer es detectar el problema, decírselo a la persona adecuada y evitar empeorar las cosas mientras el problema espera.
+
+00:02:07.880 --> 00:02:08.900
+¿Qué ocurre cuando falla un paso?
+
+00:02:09.500 --> 00:02:12.320
+De forma predeterminada, un flujo se detiene en el momento en que falla una acción.
+
+00:02:13.020 --> 00:02:16.000
+Cada acción de la cadena se ejecuta solo si el paso anterior tuvo éxito.
+
+00:02:16.300 --> 00:02:18.160
+Por lo tanto, un paso interrumpido finaliza la ejecución a Jimmy.
+
+00:02:18.520 --> 00:02:19.780
+Nada continúa y nada te lo dice.
+
+00:02:20.500 --> 00:02:22.300
+Repasa lo que ocurre realmente en ese momento.
+
+00:02:22.720 --> 00:02:25.740
+Un conector se comunica con otro servicio y la solicitud expira, o un valor.
+
+00:02:26.080 --> 00:02:29.600
+Llega vacío o el servicio se devuelve porque llegaron demasiadas solicitudes a la vez.
+
+00:02:29.600 --> 00:02:32.420
+Cualquiera de estas situaciones se considera un error y la ejecución se...
+
+00:02:32.420 --> 00:02:33.740
+Tomemos el flujo de informe semanal.
+
+00:02:34.120 --> 00:02:38.160
+Extrae nuevas filas de una hoja de cálculo, crea un resumen y lo envía por correo electrónico al equipo el lunes por la mañana.
+
+00:02:38.360 --> 00:02:42.720
+El paso que obtiene las filas falla porque alguien renombró la hoja por lo que el correo electrónico nunca se envía.
+
+00:02:43.040 --> 00:02:46.080
+Y el equipo asume que los números estaban bien porque nadie dijo lo contrario.
+
+00:02:46.720 --> 00:02:49.720
+Una capa se ejecuta antes de que veas un error y esa es la del reintento.
+
+00:02:50.320 --> 00:02:54.660
+Power Automate vuelve a intentar una acción fallida por su cuenta, razón por la que algunos errores tardan un tiempo en aparecer.
+
+00:02:55.220 --> 00:02:58.460
+Volveremos a hablar de cuántos intentos exactos se obtiene porque el número cambia con tu plan.
+
+00:02:58.460 --> 00:03:02.220
+Sin embargo, los reintentos no son una solución para un valor incorrecto y esto confunde bien.
+
+00:03:02.400 --> 00:03:05.520
+Si una columna está vacía, volver a intentarlo 10 minutos después no la rellenan.
+
+00:03:06.040 --> 00:03:11.020
+Los reintentos solo ayudan con problemas temporales, como un breve fallo de red o un servicio que está ocupado durante un momento.
+
+00:03:11.500 --> 00:03:14.900
+Por lo tanto, cuando se trata de un error real, el reintento solo retrasa las malas noticias.
+
+00:03:15.880 --> 00:03:19.440
+El historial de ejecución es donde todo esto se vuelve visible y vale la pena saber cómo leerlo.
+
+00:03:19.440 --> 00:03:24.980
+Cada ejecución mantiene un registro de cada acción y una marca roja junto a una acción te indica exactamente dónde se interrumpió el flujo.
+
+00:03:25.680 --> 00:03:32.080
+Para un principiante, esa vista única convierte mi flujo en este paso ha fallado en este momento por esta razón.
+
+00:03:33.300 --> 00:03:36.040
+Los fallos se presentan de varias formas y es útil reconocerlos.
+
+00:03:36.780 --> 00:03:38.980
+Un tiempo de espera agotado significa que el servicio tardó en respuesta.
+
+00:03:39.300 --> 00:03:41.580
+Un valor incorrecto significa que los datos en sí eran incorrectos.
+
+00:03:41.960 --> 00:03:44.060
+Una limitación significa que solicitaste demasiado rápido.
+
+00:03:44.380 --> 00:03:46.280
+Un problema de permiso significa que la conexión perdió el acceso.
+
+00:03:46.280 --> 00:03:50.860
+El flujo reacciona de la misma manera, los cuatro casos se detienen, pero la solución es diferente en cada caso.
+
+00:03:51.660 --> 00:03:52.840
+La configuración de ejecución posterior.
+
+00:03:53.120 --> 00:03:56.540
+Si el valor predeterminado es detenerse y permanecer en silencio, la en silencio es la configuración de ejecución.
+
+00:03:56.760 --> 00:03:59.440
+Cada acción tiene un pequeño menú detrás de sus tres puntos.
+
+00:03:59.920 --> 00:04:04.280
+Y ese menú te permite decir qué debe ser cierto sobre el paso antes de que se permita que esta acción se ejecute.
+
+00:04:04.940 --> 00:04:06.140
+Tiene cuatro resultados a lo que se hará.
+
+00:04:06.540 --> 00:04:09.800
+El paso entre irse exitoso o ha fallado, sea omitido o sea agotado el tiempo de espera.
+
+00:04:10.400 --> 00:04:12.240
+Exitoso es el valor predeterminado con el que todo comienza.
+
+00:04:12.580 --> 00:04:16.240
+Fallido es el que más usarás porque te permite enviar un mensaje en el instante en que algo se rompe.
+
+00:04:16.640 --> 00:04:17.960
+Toma un pequeño ejemplo que puedas imaginar.
+
+00:04:18.400 --> 00:04:22.560
+Tu flujo actualiza una fila en una tabla de data a ver si justo después agregas una acción de enviar un correo electrónico.
+
+00:04:22.900 --> 00:04:25.620
+Abres Ejecutar después en el correo electrónico y marcas solo la casilla de error.
+
+00:04:26.140 --> 00:04:28.340
+Ahora el correo electrónico se activa solo cuando la actualización falle.
+
+00:04:28.420 --> 00:04:30.220
+Puede ser algo tan simple como que la actualización falló.
+
+00:04:30.680 --> 00:04:32.020
+Por favor, comprueba la ejecución del flujo.
+
+00:04:32.320 --> 00:04:33.720
+Vale la pena conservar la imagen mental.
+
+00:04:34.280 --> 00:04:38.660
+En lugar de una línea recta de pasos, estás dibujando una segunda ruta que solo se abre cuando algo sale mal.
+
+00:04:39.040 --> 00:04:42.340
+La ruta principal mantiene su función y la ruta secundaria se encarga del desorden.
+
+00:04:42.780 --> 00:04:46.100
+Omitido es el resultado que más pasan por alto los principiantes, por lo que merece una palabra clara.
+
+00:04:46.620 --> 00:04:51.000
+Se omite un paso cuando el flujo decide no ejecutarlo, normalmente porque no se superó una condición anterior.
+
+00:04:51.660 --> 00:04:55.180
+Eso no es un error, pero aún así puede sorprenderte si asumes que el paso siempre se ejecuta.
+
+00:04:55.620 --> 00:04:58.080
+Ejecutar después funciona una acción a la vez y esa es su principal debilidad.
+
+00:04:58.580 --> 00:05:03.420
+En un flujo con 30 acciones, conectar una ruta de error a mano en todas ellas es lento y es fácil equivocarse.
+
+00:05:03.900 --> 00:05:04.560
+Y es fácil equivocar.
+
+00:05:04.740 --> 00:05:07.660
+Ese es exactamente el problema para el que se crearon los bloques de alcance.
+
+00:05:08.080 --> 00:05:09.720
+Encontrar la configuración es más fácil de lo que parece.
+
+00:05:10.100 --> 00:05:11.140
+Abre el flujo en el diseñador.
+
+00:05:11.480 --> 00:05:13.080
+Coloca el cursor sobre la acción que quieres proteger.
+
+00:05:13.220 --> 00:05:15.280
+Haz clic en los tres puntos y elige configurar y ejecutar después.
+
+00:05:15.680 --> 00:05:19.620
+Se abre un pequeño panel con cuatro casillas de verificación y la casilla de éxito ya está marcada.
+
+00:05:20.540 --> 00:05:23.120
+Desde allí decides qué resultados adicionales deben activar la acción.
+
+00:05:23.840 --> 00:05:24.920
+Ámbitos y la idea de intentar captar.
+
+00:05:25.360 --> 00:05:30.100
+Un ámbito agrupa acciones y la superpotencia silenciosa es que ejecutar después se puede establecer en todo el bloque a la vez.
+
+00:05:30.660 --> 00:05:32.960
+Eso significa que puedes tratar una docena de pasos como una sola unidad.
+
+00:05:33.600 --> 00:05:36.760
+Crear el patrón try y catch en Power Automate lleva unos tres pasos.
+
+00:05:38.200 --> 00:05:40.260
+Coloca tu trabajo real dentro de un ámbito y llámalo try.
+
+00:05:40.660 --> 00:05:42.220
+Añade un segundo ámbito debajo y llámalo try.
+
+00:05:42.640 --> 00:05:46.840
+Luego establece ejecutar después en el ámbito catch y marca la casilla de error para que se ejecute solo cuando try y fail.
+
+00:05:47.320 --> 00:05:48.680
+Ahora el flujo tiene una red de seguridad.
+
+00:05:48.680 --> 00:05:50.720
+El ámbito try extra de las filas y crea el informe.
+
+00:05:50.800 --> 00:05:53.340
+Y si algo dentro del falla, el ámbito catch se activa y toma el control.
+
+00:05:54.420 --> 00:05:55.340
+Nada de eso requiere código.
+
+00:05:55.840 --> 00:05:59.680
+El ámbito catch es donde ocurre el trabajo útil y dos funciones soportan la mayor parte del peso.
+
+00:06:00.320 --> 00:06:06.120
+La función result pregunta un ámbito que ha ocurrido en su interior y devuelve el historial de ejecución de cada elemento de ese bloque.
+
+00:06:06.600 --> 00:06:12.440
+A continuación, una acción de matriz de filtro selecciona solo los errores, de modo que solo te queda el nombre del paso y el mensaje de error en lugar de un montón de ruido.
+
+00:06:12.800 --> 00:06:14.920
+La función de flujo de trabajo responde a una pregunta diferente.
+
+00:06:14.920 --> 00:06:21.580
+Devuelve detalles sobre la ejecución actual, incluido el ID de la ejecución, y esos detalles te permiten crear un enlace directo a la ejecución fallida.
+
+00:06:21.700 --> 00:06:25.860
+Soltar ese enlace en tu notificación y la persona que lo lea puede saltar a la ejecución exacta con un solo clic.
+
+00:06:26.260 --> 00:06:29.660
+Microsoft añade aquí una advertencia que merece la pena repetir porque es fácil exagerar.
+
+00:06:29.920 --> 00:06:36.320
+Cada acción de registro que añades hace que el flujo sea más largo y lento, de modo que un flujo que compone y notifica cada pequeño evento se convierte en su propio problema.
+
+00:06:36.960 --> 00:06:39.140
+Registra los errores que importan y deja el resto en paz.
+
+00:06:39.140 --> 00:06:42.000
+Puedes añadir un tercer ámbito si quieres y se llama Finally.
+
+00:06:42.500 --> 00:06:48.340
+Un ámbito Finally contiene pasos de limpieza que deberían ejecutarse independientemente de cómo haya finalizado el ámbito Try como cerrar un registro o borrar un archivo.
+
+00:06:48.500 --> 00:06:52.560
+Es la misma idea que Catch, solo que tiene como objetivo ordenar en lugar de informar del problema.
+
+00:06:53.340 --> 00:06:55.560
+Vale la pena crear el patrón una vez y luego reutilizarlo.
+
+00:06:56.520 --> 00:06:58.300
+Guarda el part Try y Catch como plantilla.
+
+00:06:58.640 --> 00:07:01.140
+Y cada nuevo flujo comienza con una red de seguridad ya implementada.
+
+00:07:01.140 --> 00:07:07.140
+Ese pequeño hábito da sus frutos la primera vez que un flujo falla un viernes por la tarde y te enteras antes que tus usuarios.
+
+00:07:07.860 --> 00:07:11.660
+Un detalle decide si todo esto realmente te ayuda, y es la parte que los principiantes tienden a saltarse.
+
+00:07:12.300 --> 00:07:17.520
+Solo aparece después de que se detecta un error, así que tenlo en cuenta mientras cubrimos los ajustes que controlan los reintentos y los tiempos de espera.
+
+00:07:18.480 --> 00:07:19.800
+Finaliza los reintentos y los tiempos.
+
+00:07:20.360 --> 00:07:24.220
+Detectar un error es solo la mitad del trabajo porque todavía tienes que decidir qué hace el flujo a continuación.
+
+00:07:24.640 --> 00:07:28.120
+A veces la respuesta más justa es detenerse a propósito, y para eso está la acción de terminación.
+
+00:07:28.120 --> 00:07:32.800
+Terminar finaliza el flujo y lo marca con un estado que elijas como fallido, más un mensaje que escribas.
+
+00:07:33.260 --> 00:07:34.660
+Imagina un flujo que factura a un cliente.
+
+00:07:35.020 --> 00:07:40.300
+Si el paso de pago falla, no creas que el resto del flujo continúe y envíe por correo electrónico un recibo por dinero que nunca se movió.
+
+00:07:40.700 --> 00:07:44.540
+Terminar detiene la ejecución de forma limpia y deja un estado que indique exactamente lo que ha ocurrido.
+
+00:07:45.180 --> 00:07:47.680
+Los reintentos son la otra mitad y puedes ajustarlos en cada acción.
+
+00:07:48.300 --> 00:07:51.440
+Una política de reintentos fija espera la misma cantidad de tiempo entre intentos,
+
+00:07:51.660 --> 00:07:54.040
+mientras que una política exponencial espera más tiempo después de cada uno.
+
+00:07:54.040 --> 00:07:59.660
+Microsoft recomienda la política exponencial porque evita que se abuse de un servicio que ya está en problemas y le da margen para recuperarse.
+
+00:08:00.140 --> 00:08:02.400
+Vale la pena conocer las cifras predeterminadas que dependen de tu plan.
+
+00:08:03.180 --> 00:08:07.940
+En un plan típico de Microsoft 365, la política predeterminada ofrece hasta dos reintentos en intervalos crecientes.
+
+00:08:08.400 --> 00:08:10.400
+En los planes superiores, eso aumenta hasta 12.
+
+00:08:10.520 --> 00:08:16.320
+Si estableces tu propia política, los límites son 90 intentos, un retraso mínimo de 5 segundos y un retraso máximo de un día.
+
+00:08:16.320 --> 00:08:20.320
+Los tiempos de espera son la última parte y explican gran parte de los momentos de bloqueo de mi flujo.
+
+00:08:21.240 --> 00:08:26.020
+Cuando un paso realiza una solicitud y espera una respuesta, se rinde después de 120 segundos, que son dos minutos.
+
+00:08:26.940 --> 00:08:31.000
+Las solicitudes creadas para ejecutarse en segundo plano se pueden configurar para que esperen mucho más tiempo, hasta 30 días.
+
+00:08:31.200 --> 00:08:33.120
+Si sumamos los números de reintentos al tiempo de espera,
+
+00:08:33.340 --> 00:08:36.980
+veremos por qué un flujo interrumpido a veces permanece allí durante un tiempo ante un tiempo antes de admitir la derrota.
+
+00:08:37.280 --> 00:08:41.260
+No se congela, se está reintentando y cada intento debe agotarse antes de que comience el siguiente.
+
+00:08:41.260 --> 00:08:47.020
+1. Establece la política de reintentos en la configuración de la propia acción, de modo que puede ser generoso en un paso y estricto en otro.
+
+00:08:47.380 --> 00:08:50.360
+Un paso que llama a un servicio concurrido podría merecer una política de paciencia,
+
+00:08:50.480 --> 00:08:54.140
+mientras que un paso que escribe en un registro que te interese debía fallar rápidamente para que una persona pueda verlo.
+
+00:08:54.640 --> 00:08:57.240
+Una precaución con los reintentos es que pueden ocultar un problema real.
+
+00:08:57.700 --> 00:09:03.400
+Si un paso solo tiene éxito después de un reintento, es señal de que el servicio que los respalda no funciona correctamente y el reintento lo está encubriendo.
+
+00:09:03.920 --> 00:09:08.100
+2. Estate atento a patrones como ese porque suelen mostrarse como un flujo lento mucho antes de mostrarse como uno fallir.
+
+00:09:08.100 --> 00:09:10.500
+3. Registrar errores antes de que los usen en web.
+
+00:09:10.500 --> 00:09:12.940
+Hasta ahora, todo lo que hace un flujo es advertir un fallo.
+
+00:09:13.320 --> 00:09:16.580
+El registro es lo que hace que una persona lo note, y esa es la parte que cambia tu semana.
+
+00:09:17.080 --> 00:09:21.000
+La configuración más sencilla escribe los detalles en una lista de SharePoint y luego notifica al propietario.
+
+00:09:21.480 --> 00:09:27.360
+Cada ejecución fallida añade una fila, y la fila puede contener el nombre del flujo, el paso que falló, el mensaje de error y un enlace a la ejecución.
+
+00:09:27.840 --> 00:09:30.060
+Cuando algo falla, tienes un registro en lugar de un misterio.
+
+00:09:30.660 --> 00:09:31.920
+Aquí obtienes un poco de ayuda gratis.
+
+00:09:32.220 --> 00:09:38.620
+Power Automate ya envía correos electrónicos a los propietarios de flujos sobre fallos comunes y críticos como una conexión interrumpida o un flujo que se está limitando.
+
+00:09:38.620 --> 00:09:44.800
+Sus correos electrónicos son una red de seguridad, no un plan completo, porque no te dirán que un paso devolvió silenciosamente datos incorrectos.
+
+00:09:45.480 --> 00:09:47.880
+Cuando ejecutas muchos flujos, Application Insights es el paso adelante.
+
+00:09:48.340 --> 00:09:53.560
+Puedes conectarlo a tus flujos en la nube y dejar que te avise cuando algo falle, lo que es mejor que leer los historiales de ejecución uno por uno.
+
+00:09:54.000 --> 00:09:57.980
+El detalle que mencioné que los principiantes deben omitir es el que decide si detectar un error realmente te ayuda.
+
+00:09:58.400 --> 00:10:02.120
+Los principiantes suelen registrar el hecho de que se produjo un error y luego omiten la parte que podría ayudar.
+
+00:10:02.120 --> 00:10:05.520
+Una fila que indica que el flujo falló no indica nada sobre lo que puedas actuar.
+
+00:10:05.920 --> 00:10:11.040
+Una fila que nombra el paso, cita el error y enlaza la ejecución convierte una búsqueda de dos horas en una reparación de cinco minutos.
+
+00:10:11.540 --> 00:10:13.060
+Una advertencia antes de alertar sobre todo.
+
+00:10:13.460 --> 00:10:18.440
+Si cada flujo envía un correo electrónico con cada contratiempo, la gente deja de leer los correos electrónicos y entonces el que importa también queda enterrado.
+
+00:10:18.960 --> 00:10:21.880
+Elige los errores que realmente necesitan un humano y no digas nada sobre el resto.
+
+00:10:22.580 --> 00:10:26.480
+Una buena notificación es corta porque el objetivo es una decisión rápida y no un informe largo.
+
+00:10:26.480 --> 00:10:32.820
+Pero Teams es un lugar natural para ella, ya que un mensaje de canal es más fácil de detectar que un correo electrónico que llega a una bandeja de entrada abarrotada.
+
+00:10:33.520 --> 00:10:34.480
+El error es que cometen los principiantes.
+
+00:10:35.180 --> 00:10:38.340
+Incluso con un buen plan, los principiantes se topan con las mismas trampas.
+
+00:10:38.940 --> 00:10:40.880
+Conocerlas de antemano te ahorra una mala tarde.
+
+00:10:41.660 --> 00:10:43.540
+Un error es dejar la ruta crítica sin cubrir.
+
+00:10:44.240 --> 00:10:50.300
+Si el paso que importan no tiene una ejecución posterior, nunca se detecta un error real y el flujo simplemente se detiene como lo hacía antes de que aprendieras nada de esto.
+
+00:10:51.120 --> 00:10:52.940
+Detectar el error y luego no hacer nada al respecto es otra.
+
+00:10:53.360 --> 00:11:00.580
+Un ámbito catch que ejecuta una acción vacía o que simplemente finaliza silenciosamente oculta el error en lugar de sacarlo a la luz, lo cual es peor que no tener ningún plan porque crees que estás cubierto.
+
+00:11:00.960 --> 00:11:02.020
+El anidamiento profundo es un testamento.
+
+00:11:02.320 --> 00:11:09.960
+Microsoft permite la profundidad con la que se pueden anidar acciones en ocho niveles y un flujo que apira ámbitos dentro de ámbitos dentro de ámbitos dentro de ámbitos se vuelve difícil de leer y más difícil de depurar.
+
+00:11:10.320 --> 00:11:11.900
+Lo plano y claro siempre es superar lo inteligente.
+
+00:11:12.240 --> 00:11:14.280
+Confiar en los reintentos para arreglarlo todo es una cuarta opción.
+
+00:11:14.280 --> 00:11:20.780
+Solo ayudan con problemas temporales, por lo que cuando un valor incorrecto vuelve a fallar después del retraso, la herramienta es la culpable de un problema de datos que no puede resolver.
+
+00:11:21.320 --> 00:11:24.160
+Alertar sobre todo es una quinta opción y entrenan a las personas para que ignorarse.
+
+00:11:24.560 --> 00:11:26.160
+La sexta opción es más silenciosa pero costoso.
+
+00:11:27.060 --> 00:11:36.480
+Las acciones fallidas aún cuentan para los límites de solicitudes, por lo que un flujo que falla en un bucle agota su asignación y un flujo que sigue fallando se desactiva después de 14 días de fallos continuos.
+
+00:11:37.760 --> 00:11:39.720
+Esta última opción es el costo real del fallo silencioso.
+
+00:11:39.720 --> 00:11:44.820
+Un error no controlado no solo interrumpe una ejecución, si no se hace nada puedes activar silenciosamente la automatización.
+
+00:11:45.040 --> 00:11:48.180
+Una séptima trampa es más bien una mentalidad y es en la que es más fácil caer.
+
+00:11:48.780 --> 00:11:52.880
+Los principiantes suelen añadir la gestión de errores al final, después de que el flujo sea creado y ya está en uso.
+
+00:11:53.240 --> 00:11:53.860
+Eso es al revés.
+
+00:11:54.200 --> 00:11:59.220
+El mejor momento para añadir una ruta de error es mientras se crea el paso porque es cuando todavía se recuerda lo que podría salir mal.
+
+00:12:00.860 --> 00:12:02.900
+¿Dónde encaja esto a Microsoft 365 y ASU?
+
+00:12:03.400 --> 00:12:07.160
+Aleguese un segundo porque la ubicación de Power Automate explica mucho sobre lo que puede y no puede hacer.
+
+00:12:07.160 --> 00:12:10.840
+Power Automate reside dentro de Microsoft 365 y Power Platform.
+
+00:12:11.220 --> 00:12:13.640
+Está creado sobre un servicio de Azure llamado Logic Apps.
+
+00:12:14.160 --> 00:12:16.300
+La misma idea por debajo pero un grupo diferente por encima.
+
+00:12:16.600 --> 00:12:20.660
+Power Automate está hecho para creadores y usuarios cotidianos que trabajan dentro de Microsoft 365
+
+00:12:20.660 --> 00:12:23.940
+mientras que Logic Apps está hecho para profesionales de TI y desarrolladores que trabajan en Azure.
+
+00:12:24.380 --> 00:12:27.860
+Ambos se conectan a cientos de servicios por lo que la elección rara vez se basa en conectores.
+
+00:12:27.860 --> 00:12:31.880
+En lo que respecta específicamente a la gestión de errores, Logic Apps ofrece más.
+
+00:12:32.420 --> 00:12:37.700
+Ofrece un control de reintento más profundo, un manejo más avanzado y supervisión empresarial a través de las propias herramientas de Azure,
+
+00:12:37.920 --> 00:12:40.760
+razón por la que los equipos trasladan allí sus integraciones de backend más críticas.
+
+00:12:41.420 --> 00:12:43.220
+Vale la pena mencionar un aspecto práctico para un recibido.
+
+00:12:43.940 --> 00:12:49.780
+Power Automate se incluye con muchas licencias de Microsoft 365, lo que explica en gran medida por qué es el lugar natural para empezar.
+
+00:12:49.780 --> 00:12:55.600
+Logic Apps suele ejecutarse en una suscripción de Azure independiente con su propia facturación por lo que conlleva un tipo de compromiso diferente.
+
+00:12:55.900 --> 00:12:57.900
+Una segunda diferencia es sobre quién realiza el mantenimiento.
+
+00:12:58.760 --> 00:13:03.260
+Un flujo de Power Automate puede ser propiedad de la persona que lo utiliza y editarlo, lo que mantiene el trabajo cerca del equipo.
+
+00:13:03.700 --> 00:13:09.020
+Una aplicación lógica suele estar en manos de un equipo de desarrollo o plataforma, lo que añade procesos y puede ralentizar un pequeño cambio.
+
+00:13:09.580 --> 00:13:11.080
+Esta es la guía para tu situación actual.
+
+00:13:11.640 --> 00:13:14.800
+Quédate en Power Automate mientras aprendes y mientras el flujo respalda a tu equipo.
+
+00:13:14.900 --> 00:13:19.620
+Cuando un flujo se convierte en la columna vertebral de un proceso empresarial y hay personas reales implicadas cuando falle,
+
+00:13:19.780 --> 00:13:21.100
+esa es la señal para considerar Logic Apps.
+
+00:13:21.620 --> 00:13:22.960
+Una nota justa sobre esa comparación.
+
+00:13:23.480 --> 00:13:28.760
+La línea entre ambos no es una regla establecida por Microsoft y la guía de la comunidad que la traza es de código abierto,
+
+00:13:29.140 --> 00:13:32.420
+así que trátala como una útil decisión de juicio en lugar de un límite estricto.
+
+00:13:33.500 --> 00:13:34.660
+El único hábito que vale la pena es arrojar.
+
+00:13:35.060 --> 00:13:36.380
+Esta es la versión corta que debes tener en cuenta.
+
+00:13:37.000 --> 00:13:41.580
+La gestión de errores se reduce a un plan para el momento en que un paso falla y lo construyes a partir de unas pocas piezas.
+
+00:13:41.580 --> 00:13:45.340
+La ejecución posterior le indica al flujo que hacer a continuación o en el alcance independiente de Antarap.
+
+00:13:45.860 --> 00:13:47.400
+La terminación finaliza en el propósito.
+
+00:13:47.400 --> 00:13:52.140
+La política reintento decide cuán paciente es el flujo y el registro se asegura de que una persona se entere.
+
+00:13:53.340 --> 00:13:55.040
+El objetivo nunca fue un flujo que no pueda fallar.
+
+00:13:55.520 --> 00:14:00.360
+El objetivo es un flujo que falle en voz alta para que lo arregles según tus propios términos en lugar de enterarte por alguien que estaba esperando.
+
+00:14:00.800 --> 00:14:02.300
+Antes de irte, siéntate y estoy en la promoción.
+
+00:14:02.540 --> 00:14:05.500
+Si miraras tus flujos ahora mismo, ¿cuál fallaría sin decírtelo?
+
+00:14:06.260 --> 00:14:12.860
+Si esto hace que el tema te resulte menos intimidante, suscríbete a M365FM para dominar las herramientas y la mentalidad que están dando forma al futuro del trabajo.

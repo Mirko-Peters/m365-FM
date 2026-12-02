@@ -1,0 +1,775 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:06.280
+Willkommen zum Podcast M365FM, in dem wir uns mit Menschen, Ideen und Technologien befassen, die die Zukunft der Arbeit gestalten.
+
+00:00:06.840 --> 00:00:08.580
+Warum verwendet Ihr Heimrouter bereits Subnetze?
+
+00:00:09.220 --> 00:00:15.100
+Ihr WLAN-Router verwendet bereits seit jeher Subnetze und niemand hat Ihnen gesagt, dass Sie jedes Gerät in Ihrem Netzwerk in einem Block mit 256 Adressen befindet.
+
+00:00:15.520 --> 00:00:17.680
+Genau dieser Block ist gemeint, wenn die Leute von einem Subnetz sprechen.
+
+00:00:18.160 --> 00:00:24.240
+Sie denken vielleicht, dass Subnetze nichts mit Ihrer Arbeit zu tun haben, aber sobald Sie ein virtuelles Azure-Netzwerk erstellen, geben Sie selbst einen dieser Bereiche ein.
+
+00:00:25.060 --> 00:00:29.240
+Der eigentliche Clou besteht darin, dass die Idee einfach ist und die Schreibweise das Einzige ist, was den Leuten Angst macht.
+
+00:00:29.240 --> 00:00:33.680
+Am Ende werden Sie etwas wie 10.0, 1.0 wissen, was es bedeutet und genau wissen, was es bedeutet.
+
+00:00:33.920 --> 00:00:36.040
+Außerdem kennen Sie den einen Fehler der hybriden Netzwerke zum Scheitern.
+
+00:00:36.440 --> 00:00:39.560
+Bevor wir uns also Azure nähern, werfen Sie einen Blick auf den Kasten in Ihrem Flur.
+
+00:00:40.080 --> 00:00:46.180
+Ihr Heimrouter vergibt Adressen, die alle mit denselben Zahlen beginnen, etwa 132.1, und gibt jedem Gerät eine eigene Endung.
+
+00:00:46.640 --> 00:00:49.940
+Dein Laptop benötigt eine, dein Handy eine, der Drucker eine und der Fernseher eine.
+
+00:00:50.960 --> 00:00:54.640
+Zusammen bilden diese Adressen einen Block von 256 Adressen und dieser Block ist ein Subnetz.
+
+00:00:54.640 --> 00:01:00.020
+Subnetting ist die Praxis, einen großen Adressblock zu nehmen und einen kleineren Block für eine Gruppe von Geräten herauszuschneiden.
+
+00:01:00.380 --> 00:01:01.260
+Und das ist die ganze Idee.
+
+00:01:01.760 --> 00:01:07.680
+Ein Unternehmen könnte einen Block für die Laptops, einen anderen für die Handys, einen dritten für den Speicher und einen vierten für die Kameras bereitstellen,
+
+00:01:07.780 --> 00:01:09.480
+wobei Gäste, die das weder nutzen, ihre Eigenblöcke erhalten.
+
+00:01:10.000 --> 00:01:12.720
+Jeder dieser Blöcke ist ein Subnetz und jeder ist ein Teil von etwas Größerem.
+
+00:01:12.720 --> 00:01:17.420
+Wichtig, weil es folgende ist, dass ein Block eine Größe hat und die Größe ist der Punkt, an dem die Leute nicht mehr weiter wissen.
+
+00:01:18.000 --> 00:01:22.460
+Sie können nicht einfach eine beliebige Start- und Endadresse auswählen, da ein Block an bestimmten Grenzen liegen muss.
+
+00:01:22.940 --> 00:01:25.800
+Und die Notation, die diese Grenzen beschreibt, werden wir als nächstes entschlüsseln.
+
+00:01:26.360 --> 00:01:28.220
+Sobald Sie sie sehen, sieht sie nicht mehr wie ein Code aus.
+
+00:01:29.400 --> 00:01:30.520
+Woraus besteht eine IP-Adresse?
+
+00:01:31.100 --> 00:01:33.880
+Eine IPv4-Adresse besteht aus vier durch Punkte getrennten Zahlen.
+
+00:01:34.320 --> 00:01:35.960
+Und jede dieser Zahlen wird als Oktett bezeichnet.
+
+00:01:36.100 --> 00:01:40.900
+Ein Oktett enthält 8 Bits und 8 Bits können beliebige Werte von 0 bis 250 ausdrücken.
+
+00:01:40.900 --> 00:01:43.460
+Deshalb sieht man in einer Adresse nie eine größere Zahl.
+
+00:01:45.160 --> 00:01:54.260
+245 ist die Obergrenze, weil 8 auf 1 gesetzte Binärziffern 128 plus 64 plus 32 plus 16 plus 16 plus 8 plus 4 plus 2 plus 1 ergeben und die Summe ist 245.
+
+00:01:54.700 --> 00:01:58.520
+Stellen Sie sich 8 Lichtschalter in einer Reihe vor, bei denen jeder Schalter den doppelten Wert des vorherigen hat.
+
+00:01:58.880 --> 00:02:01.900
+Wenn Sie alle 8 umlegen, erhalten Sie den größten Wert, den das Oktett aufnehmen kann.
+
+00:02:03.140 --> 00:02:09.240
+Vier Oktette mit jeweils 8 Bits ergeben 32 Bits und 32 Bits an Möglichkeiten ergeben etwa 4,3 Milliarden Adressen.
+
+00:02:09.240 --> 00:02:13.440
+Das ist das gesamte Internet und es ist weniger vorhanden, als die meisten Leute erwarten.
+
+00:02:14.000 --> 00:02:15.380
+Details machen die Subnetzbildung verstanden.
+
+00:02:15.880 --> 00:02:20.720
+Eine einzelne Adresse erfüllt zwei Aufgaben gleichzeitig, da ein Teil das Netzwerk und ein anderer Teil das Gerät innerhalb dieses Netzwerks benennen.
+
+00:02:21.040 --> 00:02:25.780
+Nehmen wir die Adresse 192 168 23 32, die Microsoft in seiner eigenen Dokumentation verhandelt.
+
+00:02:26.180 --> 00:02:33.000
+Die ersten drei Oktette 192 068 123 beschreiben das Netzwerk und das letzte Oktett 132 beschreibt das Gerät.
+
+00:02:33.000 --> 00:02:38.000
+Eine zweite Zahl, die sogenannte Subnetzmaske, gibt an, wo der Netzwerkteil aufhört und der Hausteil beginnt.
+
+00:02:38.840 --> 00:02:44.680
+Ohne diese Maske besteht eine Adresse nur aus vier Zahlen und Sie können nicht wissen, welche Ziffern die Straße und welche die Hausnummer darstellen.
+
+00:02:45.220 --> 00:02:48.740
+Die Aufteilung ist wichtig, da sich Router nicht merken, wo sich jede einzelne Maschine befindet.
+
+00:02:49.360 --> 00:02:55.020
+Ein Router muss nur wissen, zu welchem Netzwerk ein Gerät gehört und er führt eine Tabelle mit Routen, um den Datenverkehr in Richtung dieses Netzwerks zu leiten.
+
+00:02:55.020 --> 00:03:01.400
+Sobald das Paket das richtige Netzwerk erreicht, ist der letzte Abschnitt der Zustellung unkompliziert, weshalb der Netzwerkteil einer Adresse die gesamte Aufmerksamkeit erhält.
+
+00:03:01.720 --> 00:03:03.380
+Das erklärt auch, warum die Maske nicht optional ist.
+
+00:03:03.780 --> 00:03:07.400
+Die Maske ist die Gebrauchsanweisung, die angibt, welcher Teil der Adresse fest und welcher frei ist.
+
+00:03:08.120 --> 00:03:11.560
+Wenn Sie die Maske ändern, ändern Sie, wie viele Geräte ein Netzwerk gemeinsam nutzen können.
+
+00:03:12.040 --> 00:03:16.440
+Wenn man sie ausreichend verändert, können zwei nebeneinander stehende Maschinen glauben, dass sie sich in verschiedenen Netzwerken befinden.
+
+00:03:16.900 --> 00:03:18.520
+Das ist einer der Fehler, die wir später entwirren werden.
+
+00:03:19.280 --> 00:03:20.680
+Die Schrägstrichzahl ist nur eine Größe.
+
+00:03:21.360 --> 00:03:24.360
+Eine Subnetzmaske sieht aus wie eine Adresse, vier Zahlen mit Punkten dazwischen.
+
+00:03:25.020 --> 00:03:29.240
+Die gebräuchlichste ist 2 von 555.555.0 an.
+
+00:03:29.900 --> 00:03:31.900
+Um sie zu lesen, vergleicht man sie mit der darüber liegenden Adresse.
+
+00:03:32.200 --> 00:03:36.000
+Immer wenn die Maske eine 255 anzeigt, ist der übereinstimmende Teil der Adresse als Netzwerk gesperrt.
+
+00:03:36.320 --> 00:03:38.980
+Immer wenn eine 0 angezeigt wird, ist der übereinstimmende Teil für Hosts frei.
+
+00:03:39.480 --> 00:03:48.020
+Nun sind 255 im Binärsystem 8 Einsen, also besteht 255.555.555.555.555.0 eigentlich aus 24 Einsen, gefolgt von 8 Nullen.
+
+00:03:48.480 --> 00:03:52.860
+Zählt man diese Einsen, erhält man die Abkürzung, die jeder verwendet, ein Schrägstrich gefolgt von der Anzahl der Einsen.
+
+00:03:52.860 --> 00:03:58.040
+Deshalb sind 255.555.555.0 und 24 auf zwei verschiedene Arten dasselbe.
+
+00:03:58.700 --> 00:04:00.000
+Die Schrägstrichzahl ist eine Größe.
+
+00:04:00.240 --> 00:04:01.520
+Und nichts ist mysteriöser als das.
+
+00:04:02.020 --> 00:04:05.160
+Eine 24 sperrt 24 Bits für das Netzwerk und friert die letzten 8 ein.
+
+00:04:05.520 --> 00:04:07.580
+Der Block enthält also 2.056 Adressen.
+
+00:04:08.040 --> 00:04:11.700
+Eine 23 sperrt 23 Bits und friert 9 ein, was 5 unter 12 Adressen ergibt.
+
+00:04:11.700 --> 00:04:16.640
+Eine 16 sperrt 16 Bits und friert 16 ein, was 65.066 und 30 Adressen ergibt.
+
+00:04:17.540 --> 00:04:23.500
+Am kleinen Ende gibt eine 29.8 Adressen und eine 32. ist eine einzelne Maschine, während eine 0 das gesamte Internet abdeckt.
+
+00:04:23.920 --> 00:04:24.140
+Deckt.
+
+00:04:24.840 --> 00:04:26.480
+Eine Sache bei einem Block ist fast jeden ein Begriff.
+
+00:04:27.360 --> 00:04:32.360
+Die erste Adresse ist die Netzwerkadresse und die letzte Adresse ist die Broadcastadresse und keine von beiden kann an ein Gerät weitergegeben werden.
+
+00:04:32.360 --> 00:04:40.140
+Das bedeutet, dass eine 24.256 Adressen enthält, von denen nur 254 verwendbar sind, da in jedem Block zwei Adressen bereits vergeben sind, bevor man beginnt.
+
+00:04:40.540 --> 00:04:43.600
+Das ist der erste Fehler, den Anfänger beim Rechnen begehen und es wird nicht der letzte sein.
+
+00:04:44.300 --> 00:04:46.640
+Es gibt eine ehrliche Ausnahme, denn bei solchen Regeln gibt es immer eine.
+
+00:04:47.500 --> 00:04:54.460
+Moderne Punkt-zu-Punkt-Verbindungen zwischen zwei Routern verwenden eine 31, was nur zwei Adressen sind und die alte Reservierung wird beiseite gelegt, sodass beide verwendet werden können.
+
+00:04:55.600 --> 00:04:58.740
+Für alles, was ein Anfänger berührt, bleiben die erste und letzte Adresse reserviert.
+
+00:04:58.740 --> 00:05:02.660
+Ein Block muss dort beginnen, wo er beginnt, da die Größe und der Startpunkt miteinander verknüpft sind.
+
+00:05:03.300 --> 00:05:06.140
+Ein Block von 256 kann nur mit einem Vielfachen von 256 beginnen.
+
+00:05:06.440 --> 00:05:09.060
+Ein Block von 64 kann nur mit einem Vielfachen von 64 beginnen.
+
+00:05:09.380 --> 00:05:09.860
+Und so weiter.
+
+00:05:11.440 --> 00:05:17.000
+Sie können keinen Block haben, der von 192.868 den ersten 5 bis 162.868 dann sieht, übereinstimmt.
+
+00:05:18.140 --> 00:05:23.700
+Dies ist die Regel, die das Subnetting willkürlich erscheinen lässt, bis das Muster auftaucht und sich einfach verdoppelt und sich einfach verdoppelt.
+
+00:05:23.860 --> 00:05:26.140
+Behalten Sie die Zahl 254, denn sie wird gleich kleiner.
+
+00:05:26.140 --> 00:05:30.560
+Wenn Sie dieses Netzwerk in der Cloud aufbauen, nimmt die Plattform ein paar weitere Adressen von oben.
+
+00:05:31.020 --> 00:05:34.680
+Und es lohnt sich, den Grund zu verstehen, warum wir ein Netzwerk überhaupt aufteilen.
+
+00:05:35.360 --> 00:05:38.300
+Jetzt kommen wir zur eigentlichen Frage, weshalb sich überhaupt jemand die Mühe macht.
+
+00:05:38.860 --> 00:05:42.560
+Wenn ein fester Adressblock funktioniert, muss es einen Grund geben, ihn in kleinere Abschnitte zu zerstören.
+
+00:05:42.900 --> 00:05:43.600
+Fangen wir mit dem Rauschen an.
+
+00:05:44.080 --> 00:05:46.080
+Wenn Geräte ein Netzwerk gemeinsam nutzen, hören sich gegenseitig.
+
+00:05:46.660 --> 00:05:50.840
+Ein Gerät, das unentwegt rattert, konkurriert mit jedem anderen Gerät in diesem Block um Aufmerksamkeit.
+
+00:05:50.840 --> 00:05:55.800
+Das kann ein Backup-Server sein, ein Drucker, der sich nicht benimmt, oder ein Handy, das den ganzen Nachmittag Fotos synchronisiert.
+
+00:05:56.520 --> 00:05:58.820
+Teilt man das Netzwerk auf, bleibt der Chat in seiner eigenen Gruppe.
+
+00:05:59.260 --> 00:05:59.940
+Dann kommt die Trennung.
+
+00:06:00.520 --> 00:06:05.580
+Wenn sich das Gast-WLAN und der Datei-Server in einem Block befinden, kann ein Gastgerät versuchen, den Datei-Server direkt zu erreichen.
+
+00:06:06.240 --> 00:06:10.320
+Verteilt man sie auf separate Blöcke, wird der Verbindungsaufbau zu einer bewussten Handlung und nicht mehr zu einem Versehen.
+
+00:06:10.400 --> 00:06:13.920
+Genau, das ist die Eigenschaft, die man sich bei Handys, Kameras und Maschinen, mit denen Geld zu verarbeiten ist, wünscht.
+
+00:06:14.480 --> 00:06:16.380
+Und dann ist da noch das schlichte Problem, die Dinge überschaubar zu halten.
+
+00:06:16.880 --> 00:06:21.120
+Es ist einfacher, separate Blöcke zu vergeben und sie aufzuschreiben, als einen riesigen Haufen Adressen zu verfolgen.
+
+00:06:21.460 --> 00:06:24.340
+Und wenn ein neues Büro eröffnet, weist man ihm einen Block zu, anstatt alles neu zu gestalten.
+
+00:06:24.980 --> 00:06:27.100
+Man braucht noch ein weiteres Puzzleteil, und das nennt sich Standard-Gateway.
+
+00:06:27.580 --> 00:06:31.620
+Wenn ihr Gerät mit etwas außerhalb seines eigenen Blocks kommunizieren möchte, schreit es nicht ins Leere.
+
+00:06:31.620 --> 00:06:34.860
+Es übergibt den Datenverkehr in den Router, und der Router leitet ihn weiter.
+
+00:06:35.560 --> 00:06:40.620
+Ihr Gerät ermittelt, ob das Ziel lokal oder remote ist, indem es seine eigene Adresse und Maske mit dem Ziel vergleicht.
+
+00:06:41.480 --> 00:06:44.140
+Dabei handelt es sie um dieselbe Maske, über die wir die ganze Zeit gesprochen haben.
+
+00:06:44.320 --> 00:06:45.360
+Die Maske ist nicht nur Buchhaltung.
+
+00:06:45.640 --> 00:06:50.360
+Sie entscheidet tausende Male pro Minute, ob ein Gerät direkt mit seinen Nachbarn kommuniziert oder über das Gateway geht.
+
+00:06:50.920 --> 00:06:56.140
+Diese Entscheidung ist auch der Grund, warum eine falsche Maske dazu führen kann, dass ein Gerät das andere Ende der Welt erreicht, aber nicht den Drucker im Nebenzimmer.
+
+00:06:56.140 --> 00:07:02.040
+Neben der Grund, für die Aufteilung nun klar ist, erweist sich die dahinterstehende Arithmetik als kleiner, als sie aussieht.
+
+00:07:03.580 --> 00:07:07.340
+Die Mathematik ohne Angst. Dies ist der Teil, bei dem die meisten Erklärungen die Leute verlieren.
+
+00:07:07.640 --> 00:07:09.820
+Daher lohnt es sich, die kleinstmögliche Version zu verwenden.
+
+00:07:11.120 --> 00:07:14.900
+Subnetting bedeutet, dass man sich Bits vom Hostteil einer Adresse leiht und sie dem Netzwerk teilgibt.
+
+00:07:15.740 --> 00:07:20.460
+Und jedes Bit, das man sich leiht, verdoppelt die Anzahl der Netzwerke, während sich die Anzahl der Geräte, die jedes aufnehmen kann, halbiert.
+
+00:07:21.540 --> 00:07:23.640
+Nehmen wir das Beispiel von Microsoft, weil es übersichtlich ist.
+
+00:07:23.640 --> 00:07:29.740
+Beginnen Sie mit einem Block von 256 Adressen und wenden Sie die Maske 255 300 auf 55 300 auf 55 390.
+
+00:07:30.180 --> 00:07:33.040
+Das letzte Oktett entspricht binär der Zahl, er werden sich also zwei Bits geliehen.
+
+00:07:33.920 --> 00:07:35.660
+Zwei geliehene Bits ergeben vier Netzwerke.
+
+00:07:35.840 --> 00:07:41.540
+Und die sechs verbleibenden Bits ergeben für jedes Netzwerk 62 verwendbare Adressen, da die erste und die letzte Adresse in jedem reserviert sind.
+
+00:07:41.980 --> 00:07:47.240
+Sie haben einen Block von 256 in vier Blöcke von 64 umgewandelt und jeder dieser vier Blöcke ergibt 62 Geräte.
+
+00:07:47.380 --> 00:07:51.580
+Es wurde nichts hinzugefügt und nichts ging verloren, da Sie einfach neue Zäune innerhalb eines Feldes gezogen haben.
+
+00:07:51.720 --> 00:07:52.800
+Setzen Sie das jetzt in die Praxis um.
+
+00:07:52.800 --> 00:07:57.600
+Stellen Sie sich ein kleines Büro mit heute 50 Mitarbeitern vor und Sie planen, nächstes Jahr einen zweiten Standort zu eröffnen.
+
+00:07:57.760 --> 00:08:00.740
+Sie könnten einen Block auswählen, in den 50 Geräte passen und mit Ihrem Tag fortfahren.
+
+00:08:01.320 --> 00:08:05.320
+Wenn Sie später aus Ihrem Bereich rauswachsen, müssen Sie die Geräte neu nummerieren und das ist ein schlechter Nachmittag.
+
+00:08:05.820 --> 00:08:08.160
+Wählen Sie also einen Block mit Platz übrig und lassen Sie den Vorgang ganz weg.
+
+00:08:08.840 --> 00:08:12.880
+Zwei Dinge sind es wert, sich daran zu erinnern, denn zusammen decken Sie die meisten realen Situationen ab.
+
+00:08:12.880 --> 00:08:18.200
+Die nutzbare Anzahl in einem Block ist die Größe des Blocks, minus zwei, und die Blockgrößen selbst verdoppeln sich immer.
+
+00:08:18.860 --> 00:08:22.520
+Also 8, 16, 32, 64, 128, 256 und aufwärts.
+
+00:08:23.060 --> 00:08:25.920
+Wenn Sie eine Zahl verdoppeln und zwei wegnehmen können, können Sie ein Netzwerk dimensionieren.
+
+00:08:26.320 --> 00:08:27.540
+Der ganze Trick passt in einen Satz.
+
+00:08:27.940 --> 00:08:32.200
+Eine größere Schrägstrichzahl bedeutet ein kleineres Netzwerk und eine kleinere Schrägstrichzahl bedeutet ein größeres Netzwerk.
+
+00:08:32.500 --> 00:08:38.760
+Eine 25 ist die Hälfte von 24, eine 26 ist die Hälfte von 25 und jeder Schritt nach unten in dieser Liste verdoppelt die Anzahl der Geräte, die Sie unterbringen können.
+
+00:08:38.760 --> 00:08:42.080
+Das ist die gesamte Arithmetik und es gibt keine versteckte Ebene darunter.
+
+00:08:42.920 --> 00:08:48.460
+Der Teil, der die Leute stolpern lässt, ist die Notation und nicht die Idee, was die frühen Architekten des Internets auf die harte Tour lernen mussten.
+
+00:08:50.500 --> 00:08:52.320
+Wo die Klassen hinkamen und warum CADR 1?
+
+00:08:52.900 --> 00:08:55.360
+Ein Stück Geschichte erklärt, warum diese Notation überhaupt existiert.
+
+00:08:55.940 --> 00:08:58.540
+Der ursprüngliche Plan für Adressen stammt aus einem Dokument aus dem Jahr 1911,
+
+00:08:58.700 --> 00:09:01.100
+die mit dem Namen RFC 7 und angeteilt wurden.
+
+00:09:01.820 --> 00:09:06.520
+Klasse A verwendete das erste Oktett für das Netzwerk und vergab jeweils etwa 16 Millionen Adressen.
+
+00:09:06.520 --> 00:09:12.080
+Klasse B verwendete die ersten beiden Oktette und vergab 65.000, 16.000, 36.000 und 36.000.
+
+00:09:12.240 --> 00:09:15.800
+Klasse C verwendete die ersten drei Oktette und vergab 256.000.
+
+00:09:15.920 --> 00:09:18.920
+Lesen Sie diese drei Größen noch einmal, denn das Problem liegt auf der Hand.
+
+00:09:19.380 --> 00:09:25.360
+Sie konnten 16 Millionen Adressen oder 65.000, 16.000, 36.000 oder 256.000 erhalten, dazwischen gab es nichts.
+
+00:09:26.420 --> 00:09:31.440
+Ein Unternehmen, das ein paar tausend Adressen benötigte, musste 65.000, 36.000 akzeptieren und die meisten davon verschwenden,
+
+00:09:31.520 --> 00:09:34.700
+während ein Unternehmen, das 40.000 Adressen benötigte, stattdessen 256.000 erhielt.
+
+00:09:34.700 --> 00:09:38.560
+Multipliziert man diese Verschwendung auf das gesamte Internet, verbraucht man den Vorrat schnell.
+
+00:09:39.100 --> 00:09:41.840
+Etwa 4,3 Milliarden Adressen waren alles, was es jemals gab,
+
+00:09:41.940 --> 00:09:44.460
+und das Klassensystem verschwendete sie, als würde ein Brunnen niemals versiegen.
+
+00:09:44.940 --> 00:09:46.480
+Die Netzwerkwelt hat die Klassen abgeschafft.
+
+00:09:47.160 --> 00:09:52.340
+Eine Spezifikation namens RFC 519, die im September 1993 veröffentlicht wurde,
+
+00:09:52.460 --> 00:09:56.260
+führte das klassenlose Interdomain-Worting ein, das heute von allen mit CDR abgekürzt wird.
+
+00:09:57.080 --> 00:10:00.760
+CDR ließ die festen Größen fallen und erlaubte, dass ein Block eine beliebige Zweierpotenzgröße haben konnte.
+
+00:10:00.760 --> 00:10:06.580
+Somit sind 8, 16, 32, 128, 256, 512 und aufwärts zulässig.
+
+00:10:07.620 --> 00:10:10.600
+Diese einzige Änderung ist der Grund, warum ein modernes Netzwerk so dimensioniert werden kann,
+
+00:10:10.680 --> 00:10:12.820
+dass es hineinpasst, anstatt in die nächstgrößte rübergrößte Box gepasst.
+
+00:10:13.080 --> 00:10:16.340
+Das ist auch der Grund, warum Sie einen Block mit den benötigten Adressen bestellen können und keinen einzigen mehr.
+
+00:10:16.820 --> 00:10:17.760
+Hier wird noch ein ehrliches Überblick.
+
+00:10:18.080 --> 00:10:21.580
+Einige Organisationen halten immer noch riesige Blöcke, die unter dem alten System vergeben wurden,
+
+00:10:21.580 --> 00:10:25.300
+und in älteren Dokumentationen wird immer noch Klasse C genannt, obwohl es diese Klassen schon lange nicht mehr gibt.
+
+00:10:25.600 --> 00:10:27.620
+Sie werden auf beides stoßen und jetzt wissen Sie auch warum.
+
+00:10:27.620 --> 00:10:31.280
+Subnetting im echten Leben, in Ihrem Büro, zu Hause, in Ihrem VPN.
+
+00:10:32.180 --> 00:10:36.040
+Genug der Theorie, denn hier begegnet es Ihnen, beginnt mit dem Ort, an dem Sie sich gerade befinden.
+
+00:10:36.500 --> 00:10:39.460
+Ihr Heimotor sendet wahrscheinlich zwei Netzwerke, eines für Sie und eines für Gäste,
+
+00:10:39.580 --> 00:10:42.160
+und dieses Gastnetzwerk ist ein separater Block, ist ein separat.
+
+00:10:42.580 --> 00:10:46.600
+Das ist der Grund, warum ein Besucher online gehen kann, ohne Ihren Drucker, Ihren Laptop oder den Ordner zu sehen,
+
+00:10:46.740 --> 00:10:48.140
+den Sie versehentlich freigegeben haben.
+
+00:10:48.380 --> 00:10:50.180
+In einem Büro geschieht dies in größerem Umfang.
+
+00:10:50.560 --> 00:10:53.300
+Die Computer der Mitarbeiter befinden sich in einem Block, die Telefonen in einem anderen,
+
+00:10:53.420 --> 00:10:56.040
+die Überwachungskameras in einem dritten und der Gastzugang an einem ganz anderen Ort.
+
+00:10:56.040 --> 00:10:57.220
+Es geht nicht um Ordnung.
+
+00:10:57.640 --> 00:11:00.840
+Es geht darum, dass eine Kamera mit einem Standardpasswort nicht zum Finanzserver wandern kann,
+
+00:11:00.920 --> 00:11:02.740
+da die beiden kein gemeinsames Netzwerk haben.
+
+00:11:03.320 --> 00:11:05.500
+Es gibt eine Version davon im Büro, die die Leute überrascht.
+
+00:11:06.040 --> 00:11:09.080
+Zwei Abteilungen können sich ein Stockwerk teilen und sich an einen Switch anschließen,
+
+00:11:09.180 --> 00:11:10.880
+obwohl sie sich immer noch in verschiedenen Blöcken befinden,
+
+00:11:11.020 --> 00:11:13.080
+da ein Block eine logische und keine physische Entscheidung ist.
+
+00:11:13.660 --> 00:11:16.640
+Das Kabel entscheidet nicht, wo sich ein Gerät befindet, sondern die Adresse und die Maske.
+
+00:11:17.140 --> 00:11:19.080
+Kommen wir nun zu den Details, die alles über die Cloud einrichten.
+
+00:11:19.080 --> 00:11:23.160
+Wenn Ihr Büro über eine private Verbindung eine Verbindung zu einem Rechenzentrum herstellt,
+
+00:11:23.440 --> 00:11:27.220
+benötigt diese Verbindung einen Adressblock, der nicht mit bereits verwendeten Adressen kollidiert.
+
+00:11:27.920 --> 00:11:30.780
+Zwei Netzwerke in einem Bereich sind wie zwei Familien, die sich eine Adresse teilen
+
+00:11:30.780 --> 00:11:32.980
+und der Postbote keine Ahnung hat, an welche Tür er klopfen soll.
+
+00:11:33.300 --> 00:11:35.860
+Das klingt nach einer harmlosen Regel, verursacht aber später enorme Kopfschmerzen.
+
+00:11:36.160 --> 00:11:37.020
+Wie genau sehen wir gleich.
+
+00:11:37.900 --> 00:11:40.040
+Ehrlich gesagt müssen Sie sich zu Hause um nichts davon kümmern.
+
+00:11:40.700 --> 00:11:42.820
+Ihr Router wird mit sinnvollen Standardeinstellungen ausgeliefert
+
+00:11:42.820 --> 00:11:44.540
+und für die meisten Leute ist das auch die richtige Lösung.
+
+00:11:44.540 --> 00:11:48.720
+Sobald Sie jedoch etwas in der Cloud entwickeln, sind die Standardeinstellungen nicht mehr unsichtbar,
+
+00:11:48.840 --> 00:11:49.660
+sondern Sie haben die Wahl.
+
+00:11:50.180 --> 00:11:51.400
+Das ist die bemerkenswerte Veränderung.
+
+00:11:51.840 --> 00:11:53.320
+Zu Hause entscheidet jemand anderes für Sie.
+
+00:11:53.820 --> 00:11:55.660
+In der Cloud entscheiden Sie und müssen damit leben.
+
+00:11:56.080 --> 00:11:58.060
+Die meisten Probleme, die Benutzer bei Azure-Netzwerken haben,
+
+00:11:58.120 --> 00:12:02.140
+lassen Sie auf einen Bereich zurückführen, den jemand bei der ersten Bereitstellung in aller Eile ausgewählt hat.
+
+00:12:02.260 --> 00:12:02.900
+Subnetting in Azure.
+
+00:12:03.400 --> 00:12:04.800
+In Azure ist das nicht mehr abstrakt.
+
+00:12:05.260 --> 00:12:07.820
+Ein virtuelles Netzwerk ist ein Netzwerk, das Sie in einer Software definieren
+
+00:12:07.820 --> 00:12:09.860
+und dem Sie beim Erstellen einen privaten Adressbereich zuweisen.
+
+00:12:10.200 --> 00:12:12.640
+Azure verwendet hierfür die standardmäßigen privaten Bereiche,
+
+00:12:12.640 --> 00:12:20.420
+nämlich 10.0, 0.108, 172, 116, 0.012 und 192, 168, 168, 0.0.
+
+00:12:21.020 --> 00:12:22.920
+Diese Bereiche sind für die private Nutzung reserviert,
+
+00:12:22.980 --> 00:12:24.760
+damit Sie nie mit dem öffentlichen Internet kollidieren.
+
+00:12:25.160 --> 00:12:26.460
+Sobald Sie diesen Bereich festgelegt haben,
+
+00:12:26.540 --> 00:12:28.640
+können Sie daraus Subnetze auf die gleiche Weise wie zuvor Blöcke herausfinden.
+
+00:12:29.200 --> 00:12:31.780
+Sie verwenden die bereits behandelten Masken und Schrägstrichzahlen
+
+00:12:31.780 --> 00:12:33.140
+und die Arithmetik ändert sich nicht.
+
+00:12:33.840 --> 00:12:36.220
+Das Einzige, was sich ändert, ist die Stelle, an der Sie die Daten eingeben,
+
+00:12:36.280 --> 00:12:38.900
+dass Sie jetzt in ein Portal oder eine Vorlage und nicht mehr in eine Route eingegeben werden.
+
+00:12:38.900 --> 00:12:41.500
+Die von mir versprochene geringere Anzahl wird in Azure tatsächlich kleiner
+
+00:12:41.500 --> 00:12:42.480
+und die Zahl deckt alle ab.
+
+00:12:43.100 --> 00:12:44.920
+Azure reserviert fünf Adressen in jedem Subnetz.
+
+00:12:45.540 --> 00:12:47.920
+Die erste ist die Netzwerkkennung, die zweite das Standard-Gateway,
+
+00:12:48.040 --> 00:12:51.140
+die dritte und vierte und vierte werden für das interne DNS von Azure verwendet
+
+00:12:51.140 --> 00:12:52.660
+und die letzte ist die Broadcast-Adresse.
+
+00:12:53.520 --> 00:12:55.840
+Das sind fünf Adressen, die bereits vergeben sind, bevor Sie ein einziges geht.
+
+00:12:56.380 --> 00:12:59.520
+Die 24, die Ihnen zu Hause 254 nutzbare Adressen lieferten,
+
+00:12:59.580 --> 00:13:00.920
+liefern in Azure 251.
+
+00:13:01.400 --> 00:13:04.320
+So oder so ist es ein Block mit 256 Adressen, nur drei Geräte weniger.
+
+00:13:04.680 --> 00:13:06.620
+Wenn Sie die Anzahl reduzieren, werden die Zahlen schnell kleiner,
+
+00:13:06.620 --> 00:13:09.340
+da das kleinste von Azure unterstützte Subnetz 29 ist.
+
+00:13:09.340 --> 00:13:11.140
+Dadurch bleiben Ihnen drei nutzbare Adressen.
+
+00:13:11.900 --> 00:13:13.560
+Das dreischichtige Beispiel von Microsoft Word.
+
+00:13:13.560 --> 00:13:17.080
+Die Web-Server befinden sich in 10.0.21,
+
+00:13:17.540 --> 00:13:21.140
+die Anwendungslogik in 10.0.072.0.0.20
+
+00:13:21.140 --> 00:13:24.700
+und die Datenschicht in 10.0.0.0.0.20.
+
+00:13:25.420 --> 00:13:28.180
+Dadurch erhalten Sie drei Subnetze mit jeweils eigenen Datenverkehrsregeln.
+
+00:13:28.700 --> 00:13:31.100
+Die Datenschicht kann also Verbindungen von der Anwendungsschicht akzeptieren
+
+00:13:31.100 --> 00:13:31.800
+und von keinem anderen.
+
+00:13:32.660 --> 00:13:34.080
+Und hier liegt der Fehler aus der Einleitung.
+
+00:13:34.080 --> 00:13:37.720
+Wenn sich der von Ihnen für Ihr virtuelles Netzwerk gewählte Bereich mit dem Bereich überschneidet,
+
+00:13:37.840 --> 00:13:40.080
+den Ihr Büro bereits verwendet, kommt es zu Routing-Unterbrechungen,
+
+00:13:40.220 --> 00:13:43.600
+der Datenverkehr kann am falschen Ziel landen oder einfach ohne jegliche Fehlermeldung verschwinden.
+
+00:13:44.200 --> 00:13:46.820
+Und das herauszufinden ist schwierig, da nichts offensichtlich kaputt zu sein scheint.
+
+00:13:47.720 --> 00:13:50.620
+Microsoft empfiehlt, einen großen Bereich zu planen und diesen so zu unterteilen,
+
+00:13:50.720 --> 00:13:53.560
+dass in jedem Subnetz mindestens 30% Spielraum für Wachstum verbleibt
+
+00:13:53.560 --> 00:13:55.440
+und sich Blöcke nicht über Umgebungen hinweg überschneiden.
+
+00:13:56.300 --> 00:13:59.520
+Einige Azure-Dienste benötigen außerdem ein eigenes Subnetz mit einem erforderlichen Namen
+
+00:13:59.520 --> 00:14:00.620
+und einer festen Mindestgröße.
+
+00:14:00.980 --> 00:14:02.540
+Aus diesem Grund sieht ein reales Design vor,
+
+00:14:02.600 --> 00:14:05.860
+das sich neben Ihren Workload-Subnetzen auch ein Gateway-Subnetz und ein Firewall-Subnetz befinden.
+
+00:14:07.220 --> 00:14:09.260
+Was dies für Microsoft 365 bedeutet.
+
+00:14:09.600 --> 00:14:12.600
+Und damit sind wir bei Microsoft 365 hier und hier möchte ich es Ihnen ganz direkt erklären.
+
+00:14:13.080 --> 00:14:15.960
+Microsoft 365 ist ein Dienst, mit dem Sie sich über das Internet verbinden.
+
+00:14:16.260 --> 00:14:18.140
+Handelt es sich nicht um ein Netzwerk, das Sie in ein Subnetz einbinden
+
+00:14:18.140 --> 00:14:20.280
+und für die Verwendung von Teams, Outlook oder SharePoint ist nichts davon erfunden.
+
+00:14:20.280 --> 00:14:22.380
+In der Dokumentation von Microsoft wird sogar noch weitergegangen.
+
+00:14:22.780 --> 00:14:26.100
+In den meisten Fällen wird ExpressRoute für Microsoft 365 nicht empfohlen,
+
+00:14:26.200 --> 00:14:28.640
+da eine private Verbindung für die meisten Kunden nicht der bessere Weg ist
+
+00:14:28.640 --> 00:14:31.300
+und die Verwendung einer solchen Verbindung die Autorisierung von Microsoft erfordert.
+
+00:14:31.900 --> 00:14:34.080
+Für die meisten Organisationen ist das Internet der richtige Weg.
+
+00:14:34.720 --> 00:14:38.340
+Subnetze werden im Azure-Netzwerk hinter Ihren Apps und dem Büronetzwerk angezeigt, das sie erreicht.
+
+00:14:38.860 --> 00:14:41.580
+Das ist die Nahtstelle, an der diese beiden Welten aufeinandertreffen und das ist der Wissenswert.
+
+00:14:42.140 --> 00:14:43.980
+Was Sie sich merken sollten und eine Frage an Sie.
+
+00:14:44.640 --> 00:14:45.440
+Hier ist die Kurzfassung.
+
+00:14:45.820 --> 00:14:47.100
+Die Schrägstrichzahl steht für eine Größe.
+
+00:14:47.100 --> 00:14:49.520
+Die erste und letzte Adresse in einem Block sind nicht verwendbar.
+
+00:14:50.760 --> 00:14:54.240
+Fünf weitere kommen in Azure von oben, weshalb Sie dort mit 24 Stri-NFTC erhalten.
+
+00:14:55.240 --> 00:14:56.800
+Und überlappende Bereiche sind der Fehler,
+
+00:14:56.800 --> 00:14:59.220
+der die Verbindung zwischen Ihrem Büro und Ihrer Cloud unterbricht.
+
+00:15:00.020 --> 00:15:00.960
+Meine Frage an Sie lautet,
+
+00:15:01.280 --> 00:15:04.160
+welches Netzwerk in Ihrer Welt ist noch ein einziger großer, flacher Block,
+
+00:15:04.560 --> 00:15:07.120
+in dem sich alles von den Druckern bis zu den Kameras einen Bereich teilt?
+
+00:15:07.960 --> 00:15:10.240
+Wenn Ihnen das Thema jetzt etwas weniger einschüchtern vorkommt,
+
+00:15:10.440 --> 00:15:12.020
+abonnieren Sie M3355 FM,
+
+00:15:12.380 --> 00:15:13.820
+um die Tools und die Denkweise zu erlernen,
+
+00:15:13.820 --> 00:15:15.240
+die die Zukunft der Arbeit gestalten.

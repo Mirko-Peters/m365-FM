@@ -5,6 +5,7 @@ import site_media as MED
 import site_ename as EN   # Namen der Entitaeten in der Sprache der Seite (Linktexte Paket 4)
 import ontology as ONT   # Oberbegriffe per Regel (Klammer/Praefix) fuer alle Entitaeten beim Laden
 import site_meta_entities as MM   # SEO-Titel und Meta-Descriptions nach Suchabsicht
+import site_assets as SA   # wiki.js mit Inhalts-Hash im Namen (Site-Worker: immutable); wk-<sprache>.js bewusst nicht (s. wiki_block)
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -251,17 +252,20 @@ def wiki_block(lang, term_id, api, base, static, links=None):
     w = WT.get(lang, WT["en"])
     links = links or {}
     # Texte und die Liste aller verlinkbaren Begriffe (ca. 52 KB) liegen je Sprache in assets/wk-<sprache>.js (write_wk_js), nicht in jeder Seite.
+    # Ohne Hash im Namen (Gegenpruefung 25.11.2026): die Liste aendert sich mit jeder neuen oder umbenannten Entitaet, also fast jede Nacht. Mit Hash
+    # aenderten sich dadurch alle ~4.900 Entitaetsseiten (Upload, Purge, kalter Kanten-Cache); so bleibt es bei 1 h Browser-Cache fuer diese eine Datei.
     cfg = json.dumps({"api": api, "term": term_id, "lang": lang}, ensure_ascii=False).replace("</", "<\\/")
     st = f'<div class="wk-static wk-body">{wiki_render(static["body"], links, w)[0]}</div>' if static else ""
     return (f'{WCSS}<section aria-labelledby="wk-h"><h2 id="wk-h">{esc(w["h"])}</h2><p class="mut">{esc(w["intro"])}</p><div id="c-wiki">{st}</div></section>'
-            f'<script defer src="{base}/assets/wk-{lang}.js"></script><script>window.M365W={cfg}</script><script defer src="{base}/assets/wiki.js"></script>')
+            f'<script defer src="{base}/assets/wk-{lang}.js"></script><script>window.M365W={cfg}</script><script defer src="{base}{SA.path("wiki.js")}"></script>')
 
 
 def write_wk_js(write, lang, links):
     """assets/wk-<sprache>.js: Oberflaechentexte des Wiki-Teils und alle verlinkbaren Begriffe (id -> [Name, URL]) einmal je Sprache."""
     w = WT.get(lang, WT["en"])
-    write(f"assets/wk-{lang}.js", "window.M365WT=" + json.dumps(w, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-          + ";window.M365WL=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";")
+    c = ("window.M365WT=" + json.dumps(w, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+         + ";window.M365WL=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";")
+    write(f"assets/wk-{lang}.js", c)   # ungehashter Name: wiki_block verweist darauf (s. dort)
 
 
 def build_learn(ctx):
@@ -428,6 +432,7 @@ def _fetch_json(url, timeout=120):
     return SF.fetch(url, timeout=max(timeout, 60))
 
 
+ENTITY_EXPORT_OK = None   # load_entities: lag der D1-Export der Entitaeten vor (frisch oder aus data/cache)?
 SRC_ENTS = {}   # T30: Entitaeten aus data/*.json ohne D1-Ueberlagerung (der Worker gleicht sie mit D1 ab)
 
 
@@ -523,6 +528,8 @@ def load_entities(api):
             SRC_ENTS[old] = {"id": old, "outdated": True, "replaced_by": new}
     gone = set(moved)
     over = (_fetch_json(f"{api}/api/entity/export") or {}).get("items", [])
+    global ENTITY_EXPORT_OK
+    ENTITY_EXPORT_OK = bool(over)   # False: D1-Export nicht erreichbar und kein Zwischenspeicher -> nur die Repo-Entitaeten (site_related speichert dann nichts Neues)
     for it in over:
         d = it.get("data") or {}
         if it.get("id") in gone and it["id"] not in base:   # zusammengefuehrte Person (data/guest_merge.json): alte D1-Fassung keine eigene Seite, die Adresse leitet weiter

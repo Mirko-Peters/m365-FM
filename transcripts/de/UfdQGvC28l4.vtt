@@ -1,0 +1,874 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:06.060
+Willkommen zum M365FM-Podcast, in dem wir die Menschen Ideen und Technologien vorstellen, die die Zukunft der Arbeit gestalten.
+
+00:00:06.840 --> 00:00:15.800
+Durch die Bereitstellung einer Abfragesprache, die Rauschen nutzbar macht, kann ihr Team jeden Alarm, jeden Klick und jedes Gerätesignal erfassen und trotzdem die eine Änderung übersehen, die eine Reaktion erforderte.
+
+00:00:16.560 --> 00:00:20.120
+Die Daten treffen weiterhin ein, landen aber als Rauschen, weil niemand ihnen eine klare Frage stellen kann.
+
+00:00:20.720 --> 00:00:24.780
+Die meisten Leute denken, dass KQL kompliziert ist, weil es sich nicht um SQL handelt, aber das eigentliche Problem ist einfacher.
+
+00:00:25.300 --> 00:00:29.320
+Eigenes Daten bewegen sich durch die Zeit und wir versuchen immer wieder, sie wie eine normale Geschäftstabelle zu behandeln.
+
+00:00:29.540 --> 00:00:35.540
+Willkommen zum M355FM-Podcast, in dem wir die Menschen Ideen und Technologien vorstellen, die die Zukunft der Arbeit gestalten.
+
+00:00:36.100 --> 00:00:41.480
+KQL-Datenbanken in Fabric geben diesen sich bewegenden Daten einen Ort, an dem sie landen können und KQL wandelt sie in Antworten um.
+
+00:00:42.160 --> 00:00:43.880
+Zunächst einmal, wo werden all diese Daten eigentlich gespeichert?
+
+00:00:44.580 --> 00:00:46.600
+Eventhaus, KQL-Datenbank und Tabellen.
+
+00:00:47.240 --> 00:00:50.040
+In einem Fabric-Arbeitsbereich ist das erste Objekt, auf das sie stoßen, ein Eventhaus.
+
+00:00:50.420 --> 00:00:54.660
+Es ist das Gebäude, in dem ihre Echtzeitdatenarbeit stattfindet, aber es enthält selbst keinen riesigen Datenberg.
+
+00:00:54.660 --> 00:00:59.460
+Plattdessen enthält sie KQL-Datenbanken, die wiederum die Tabellen enthalten, in denen ihre Ereignisse landen.
+
+00:01:00.040 --> 00:01:02.460
+Die Struktur ist einfach was Hilfreiches, wenn die Namen ähnlich klingen.
+
+00:01:03.640 --> 00:01:09.560
+Ein Fabrik-Arbeitsbereich kann mehrere Ereignishäuser enthalten und jedes Ereignishaus kann mehrere KQL-Datenbanken enthalten.
+
+00:01:09.560 --> 00:01:13.060
+Jede KQL-Datenbank kann wiederum mehrere Tabellen enthalten.
+
+00:01:13.720 --> 00:01:19.900
+So können sie Daten nach Team, Workload oder Zweck trennen, ohne jedes Protokoll, jede Metrik und jedes Ereignis an einem überfüllten Ort ablegen zu müssen.
+
+00:01:20.440 --> 00:01:24.560
+Angenommen, Ihre Organisation betreibt eine Kunden-App, ein Lagerbetrieb und eine Flotte verbundener Geräte.
+
+00:01:25.160 --> 00:01:30.160
+Sie können App-Ereignisse in einer Datenbank, Gerätemesswerte in einer anderen und Betriebsereignisse in der dritten speichern.
+
+00:01:30.160 --> 00:01:36.760
+Jede Tabelle enthält dann einen Datensatztyp, Anwendungsanforderungen, Temperaturmesswerte, Seitenaufrufe oder fehlgeschlagene Anmeldung.
+
+00:01:37.440 --> 00:01:42.180
+Eine Tabelle in einer KQL-Datenbank beschreibt Ereignisse und jede Zeile zeichnet ein Ereignis aus.
+
+00:01:43.080 --> 00:01:47.500
+Sie kann einen Zeitstempel, eine Geräte-ID, eine Benutzer-ID, einen Statuscode, einen Standort oder eine Nachricht enthalten.
+
+00:01:48.260 --> 00:01:51.260
+Der Zeitstempel ist wichtig, da Sie damit eine andere Art von Frage stellen können.
+
+00:01:51.260 --> 00:01:55.740
+Und zwar nicht nur, was passiert ist, sondern auch, wann es begonnen hat, wie oft es vorgekommen ist und ob sich das Muster verschlechtert.
+
+00:01:56.460 --> 00:01:59.220
+Dies stammt aus der Welt von Azure Data Explorer, oft auch als edX-bezeichnet.
+
+00:01:59.920 --> 00:02:07.560
+KQL in Fabric verwendet die gleichen Kusto-Engine-Eigenschaften, aber jetzt wird sie in Fabric zusammen mit ihrer westlichen Datenarbeit in eine SaaS-Umgebung integriert.
+
+00:02:08.180 --> 00:02:10.700
+Sie müssen sie nicht als separate Insel mit einer eigenen Story behandeln.
+
+00:02:11.140 --> 00:02:15.260
+Sie befindet sich in Fabric in ihrem Arbeitsbereich, in der Nähe der Tools, die ihre Teams bereits verwenden.
+
+00:02:15.860 --> 00:02:20.720
+Darunter speichert die Engine-Daten nach Spalten, anstatt jede Zeile zu lesen, wie es ein Transaktionssystem tun würde.
+
+00:02:21.220 --> 00:02:24.700
+Das ist wichtig, wenn Sie nur einige Felder aus einer großen Menge an Ereignisdatensätzen benötigen.
+
+00:02:24.700 --> 00:02:32.240
+Wenn sich Ihre Frage auf Zeitstempel, Dienstname und Fehlercode bezieht, konzentriert sich die Engine auf diese Spalten, anstatt jedes Detail durch die Abfrage zu ziehen.
+
+00:02:33.460 --> 00:02:35.500
+Durch die Komprimierung bleiben große Mengen überschaubar.
+
+00:02:35.780 --> 00:02:42.160
+Und das Zwischenspeichern beschleunigt wiederholte Abfragen, sodass das gesamte System kontinuierlich eingehende Daten verarbeiten, verarbeiten Sie diese schnell untersuchen können.
+
+00:02:42.160 --> 00:02:46.320
+Sie warten nicht auf einen nächtlichen Prozess, bevor Sie sich ein Ausfallmuster ansehen können, das vor 10 Minuten begonnen hat.
+
+00:02:46.440 --> 00:02:48.280
+In diesen Tabellen ist auch eine wichtige Gewohnheit integriert.
+
+00:02:48.580 --> 00:02:49.360
+Sie sind nur anfügbar.
+
+00:02:49.800 --> 00:02:52.600
+Neue Datensätze treffen ein und alte Datensätze bleiben normalerweise so, wie sie waren.
+
+00:02:52.840 --> 00:02:55.880
+Das passt zu Protokollen und Telemetriedaten, da ein Ereignis bereits stattgefunden hat.
+
+00:02:55.940 --> 00:02:58.720
+Sie bearbeiten nicht die fehlgeschlagene Anforderungen von gestern, um so zu tun, als wäre es erfolgreich.
+
+00:02:59.060 --> 00:03:01.140
+Sie fügen das nächste Ereignis hinzu und untersuchen die Sequenz.
+
+00:03:01.380 --> 00:03:02.560
+Dieses Design ist keine Einschränkung.
+
+00:03:03.060 --> 00:03:07.180
+Dadurch kann sich die Datenbank auf die schnelle Erfassung und schnelle Analyse eines großen Ereignisverlaufs konzentrieren.
+
+00:03:07.180 --> 00:03:10.920
+Das Ziel besteht nicht darin, jeden Geschäftsprozess in KQL auszuführen.
+
+00:03:11.280 --> 00:03:13.520
+Das Ziel besteht darin, klare Fragen zu übertragen und Daten zu stellen.
+
+00:03:14.360 --> 00:03:17.260
+Schneller Speicher ist nur dann hilfreich, wenn er zu der Frage passt, die Sie beantworten möchten.
+
+00:03:18.180 --> 00:03:20.520
+Wenn KQL das richtige Tool ist, was ist der größte Fehler?
+
+00:03:21.120 --> 00:03:23.380
+Auf KQL zurückzugreifen, bevor Sie die richtige Frage stellen.
+
+00:03:23.720 --> 00:03:25.320
+Beginnen Sie mit der Frage, nicht mit dem Produktraum.
+
+00:03:25.560 --> 00:03:26.880
+Was hat sich geändert? Wann hat sich geändert?
+
+00:03:27.220 --> 00:03:27.940
+Ist es immer noch so?
+
+00:03:28.320 --> 00:03:33.120
+Und wer muss das wissen, bevor daraus ein Kundenproblem, ein Sicherheitsvorfall oder ein sehr langer Supportanruf wird?
+
+00:03:33.760 --> 00:03:36.600
+KQL eignet sich, wenn die Antworten in einem stetigen Fluss von Ereignissen enthalten sind.
+
+00:03:37.180 --> 00:03:43.580
+Denken Sie an fehlgeschlagene Anmeldungen, Anwendungsfehler, Seitenklicks, Gerätemesswerte, Zustellungsscans, Serviceantwortzeiten oder Betriebsindikatoren.
+
+00:03:44.480 --> 00:03:45.980
+Jedes Ereignis für sich genommen scheint unbedeutend.
+
+00:03:46.380 --> 00:03:52.920
+Eine einzelne fehlgeschlagene Anforderung sagt Ihnen fast nichts, aber 10.000 fehlgeschlagene Anforderungen desselben Service innerhalb einer Stunde verraten Ihnen genau, wo Sie nachsehen müssen.
+
+00:03:53.180 --> 00:03:54.060
+Nehmen wir zum Beispiel die Sicherheit.
+
+00:03:54.640 --> 00:03:59.980
+Ihr Identitätssystem zeichnet den ganzen Tag über Anmeldungen auf, einschließlich Benutzer, Uhrzeit, Standort, Gerät und Ergebnisse.
+
+00:04:01.040 --> 00:04:06.800
+Möglicherweise müssen Sie fehlgeschlagene Versuche anhand eines plötzlichen Anstiegs der Fehler finden oder überprüfen, ob darauf erfolgreiche Anmeldungen folgen.
+
+00:04:07.180 --> 00:04:10.440
+Das sind Ereignisfragen, bei denen die Reihenfolge genauso wichtig ist wie der einzelne Datensatz.
+
+00:04:10.860 --> 00:04:12.640
+Die Anmeldungstelemetrie funktioniert auf die gleiche Weise.
+
+00:04:13.220 --> 00:04:17.360
+Jede Anforderung enthält einen Zeitstempel, einen Endpunkt, eine Dauer, einen Statuscode und einen Servicenamen.
+
+00:04:17.680 --> 00:04:21.020
+Wenn sich Kunden darüber beschweren, dass der Bezahlvorgang langsam ist, möchten Sie keinen monatlichen Durchschnitt.
+
+00:04:21.520 --> 00:04:26.720
+Sie möchten genau sehen, wann die Antwortzeiten gestiegen sind, welcher Endpunkt dies verursacht hat und ob gleichzeitig die Fehler zugenommen haben.
+
+00:04:26.720 --> 00:04:29.440
+Hier kommen Zeitreihen, Daten ins Spiel.
+
+00:04:30.120 --> 00:04:32.600
+Eine Zeitreihe ist einfach eine über einen bestimmten Zeitraum verfolgte Messung.
+
+00:04:33.280 --> 00:04:39.580
+Temperaturen von einem Sensor jede Minute, verfügbare Fahrräder an einer Station alle paar Minuten, Anfragen pro Sekunde von einer App, Verkaufsereignisse im Laufe des Tages.
+
+00:04:40.480 --> 00:04:42.900
+Der Zeitstempel gibt jeder Zahl einen Platz in der Geschichte.
+
+00:04:43.760 --> 00:04:44.740
+Protokolle sind etwas anders.
+
+00:04:45.140 --> 00:04:47.160
+Sie zeichnen Aktionen oder Ereignisse detaillierter auf.
+
+00:04:47.720 --> 00:04:52.440
+Jemand hat sich angemeldet, ein Dienst wurde neu gestartet, ein Paket konnte nicht gescannt werden, ein Benutzer hat auf eine Schaltfläche geklickt.
+
+00:04:52.440 --> 00:04:58.060
+Sie beginnen oft mit Protokollen, um ein bestimmtes Ereignis zu untersuchen und kopieren sie dann im Zeitverlauf, um das größere Muster zu erkennen.
+
+00:04:58.420 --> 00:05:01.260
+Dieser Wechsel von einem Datensatz zu einem Trend ist der Punkt, an dem KQL natürlich wirkt.
+
+00:05:02.120 --> 00:05:02.820
+Und hier ist der Clou.
+
+00:05:03.260 --> 00:05:06.840
+Wir denken vielleicht, KQL sei für jede Tabelle in Fabric geeignet, aber es wurde für eine andere Aufgabe entwickelt.
+
+00:05:06.840 --> 00:05:16.680
+Wenn Ihre Arbeitslast ständig einzelne Datensätze ändert, Bestellungen verwaltet, Kontostände aktualisiert oder von Transaktionsregeln abhängt, ist eine herkömmliche Transaktionsdatenbank die bessere Wahl.
+
+00:05:17.720 --> 00:05:21.980
+KQL funktioniert am besten, wenn Ereignisse eintreffen, aufgezeichnet werden und eine schnelle und bedarfsgerechte Analyse erfordert.
+
+00:05:22.660 --> 00:05:25.420
+Bei Fabric Realtime Intelligence bleibt der Ablauf einfach.
+
+00:05:26.080 --> 00:05:29.760
+Eine Quelle, eine App, ein IoT-Gerät oder ein Azure-Dienst erzeugt Daten.
+
+00:05:30.360 --> 00:05:36.600
+Ein Ereignis Datenstrom stellt eine Verbindung mit dieser Quelle her, wendet grundlegende Änderungen wie Filter oder Aggregationen an und sendet dann die Ausgabe weiter.
+
+00:05:37.080 --> 00:05:41.180
+Von dort leiten Sie die Daten an Ereignishaus und seine KQL-Datenbank weiter, wo Ihr Team die Daten abfragt.
+
+00:05:41.180 --> 00:05:43.500
+Diese Route ist wichtig, dass Ihr Aufträge sauber trennt.
+
+00:05:43.940 --> 00:05:47.500
+Der Ereignis Datenstrom verarbeitet die verschobenen Daten und Ihre Route während KQL die Fragen bearbeitet.
+
+00:05:48.100 --> 00:05:52.780
+Ein Dashboard zeigt dem Team, dass die Vorgänge überwacht, das Ergebnis an und Activator reagiert, wenn eine Bedingung erfüllt ist.
+
+00:05:53.320 --> 00:05:56.200
+Stellen Sie sich einen Lagersensor vor, der eine Temperatur über dem sicheren Bereich meldet.
+
+00:05:56.440 --> 00:06:00.100
+Ein Diagramm zeigt Ihnen an, dass der Messwert gestiegen ist, aber das Diagramm sendet keine Nachricht an die Diensthandlung.
+
+00:06:00.100 --> 00:06:07.240
+Activator kann auf diese Bedingung achten und eine E-Mail, eine Teams-Nachricht oder eine Power Automate-Aktion auslösen, sobald die Daten die von Ihnen festgelegte Grenze überschreiten.
+
+00:06:07.820 --> 00:06:09.980
+Das eigentliche Spannungsfeld besteht hier zwischen Geschwindigkeit aufmerksam.
+
+00:06:10.360 --> 00:06:12.120
+Teams müssen nicht jedes Ereignis an Teams übertragen.
+
+00:06:12.540 --> 00:06:15.960
+Sie benötigen das Ereignismuster, das eine Aktion rechtfertigt und an die richtige Person weitergeleitet wird.
+
+00:06:16.260 --> 00:06:20.180
+Sobald Ihre Daten eine KQL-Datenbank erreichen, müssen Sie keine riesige Abfrage schreiben.
+
+00:06:20.840 --> 00:06:24.560
+Sie erstellen die Antwort in kleinen Schritten und das Pipe-Symbol sorgt dafür, dass diese Schritte lesbar bleiben.
+
+00:06:25.560 --> 00:06:27.260
+KQL ohne die SQL-Überforderung
+
+00:06:27.260 --> 00:06:30.740
+KQL wirkt etwa 5 Minuten lang ungewohnt, dann wird Ihnen das Muster klar.
+
+00:06:31.200 --> 00:06:34.900
+Sie beginnen mit dem Tabellennamen, ohne eine From-Klausel, die die Abfrage in zusätzliche Wörter einschließt.
+
+00:06:35.500 --> 00:06:37.840
+Wenn Ihre Tabelle Service-Events heißt, ist dies Ihre erste Zeile.
+
+00:06:38.340 --> 00:06:39.480
+Dann fügen Sie ein Pipe-Symbol hinzu.
+
+00:06:39.860 --> 00:06:44.100
+Jede Zeile übernimmt das Ergebnis der darüber liegenden Zeile und schränkt es ein, formt es um oder gruppiert es.
+
+00:06:45.220 --> 00:06:46.080
+Lesen Sie sie von oben nach unten.
+
+00:06:46.680 --> 00:06:52.040
+Beginnen Sie mit allen Service-Events, behalten Sie nur Fehler bei, zählen Sie diese Fehler nach Stunden und ordnen Sie die Services mit den meisten Fehlern.
+
+00:06:52.440 --> 00:06:53.420
+Ist das gesamte mentale Modell.
+
+00:06:53.420 --> 00:06:57.260
+Wenn Sie eine unbekannte Tabelle zum ersten Mal öffnen, versuchen Sie nicht, eine clevere Abfrage zu schreiben.
+
+00:06:57.580 --> 00:06:58.020
+Verwenden Sie T.
+
+00:06:58.960 --> 00:07:00.020
+KQL-Service-Events
+
+00:07:00.020 --> 00:07:01.200
+Take 10
+
+00:07:01.200 --> 00:07:04.320
+Dadurch erhalten Sie eine kleine Stichprobe von Datensätzen.
+
+00:07:04.760 --> 00:07:09.780
+Sie können die tatsächlichen Spaltennamen, das Datumsformat, die Statuswerte und das Aussehen der Daten wie erwarten sehen.
+
+00:07:10.340 --> 00:07:11.060
+Take ist kein Bericht.
+
+00:07:11.560 --> 00:07:13.480
+Es ist eine kurze Überprüfung, bevor Sie Entscheidungen treffen.
+
+00:07:13.480 --> 00:07:17.900
+Wenn Sie wissen, was Sie sich ansehen, verwenden Sie Project, um nur die Spalten zu behalten, die Ihre Frage beantworten.
+
+00:07:18.640 --> 00:07:19.660
+KQL-Dienste-Ereignisse
+
+00:07:19.660 --> 00:07:20.620
+Nehmen 10
+
+00:07:20.620 --> 00:07:21.760
+Projektzeitstempel
+
+00:07:21.760 --> 00:07:22.440
+Dienstname
+
+00:07:22.440 --> 00:07:23.220
+Statuscode
+
+00:07:23.220 --> 00:07:24.080
+Dauer in MS
+
+00:07:24.080 --> 00:07:27.280
+Denken Sie sich Project so vor, als würden Sie auswählen, was im Bildschirm angezeigt wird.
+
+00:07:27.800 --> 00:07:31.320
+Es ähnelt Select in SQL, wird aber später im Ablauf angezeigt, wo es Sinn macht.
+
+00:07:32.020 --> 00:07:33.860
+Sie können eine Spalte auch umbenennen, während Sie sie projizieren.
+
+00:07:34.120 --> 00:07:36.560
+Das ist hilfreich, wenn die Ergebnisse an jemanden außerhalb des Datenteams gibt.
+
+00:07:36.900 --> 00:07:39.060
+Als nächstes kommt der Operator, den Sie ständig verwenden werden.
+
+00:07:39.900 --> 00:07:40.540
+Erfehlte Zeilen
+
+00:07:40.540 --> 00:07:48.980
+KQL-Dienste-Ereignisse, bei denen der Statuscode gleich 500 ist, Projektzeitstempel, Dienstname, Statuscode, Dauer, in MS.
+
+00:07:49.720 --> 00:07:52.100
+Damit werden serverseitige Fehler abgefragt und alles andere verworfen.
+
+00:07:52.660 --> 00:07:54.660
+Platzieren Sie Filter nach Möglichkeit am Anfang Ihrer Abfragen.
+
+00:07:55.140 --> 00:07:59.160
+Sie reduzieren die Daten, die durch spätere Schritte fließen und Sie erleichtern anderen Personen das Lesen der Frage.
+
+00:07:59.620 --> 00:08:00.580
+Sie können auch nach Zeit filtern.
+
+00:08:02.420 --> 00:08:08.160
+KQL-Dienste-Ereignisse, bei denen der Zeitstempel vor 24 Stunden entspricht, wobei der Statuscode 500 entspricht.
+
+00:08:08.160 --> 00:08:12.320
+Diese Abfrage hat einen klaren Zweck. Sie zeigt Fehler des letzten Tages an.
+
+00:08:12.660 --> 00:08:14.400
+Beachten Sie, dass Sie mehr als eine Wertzeile verwenden können.
+
+00:08:14.740 --> 00:08:20.100
+Sie können Bedingungen auch in einer Zeile kombinieren, aber separate Zeilen erleichtern das Scanner einer Abfrage häufig, wenn die Logik wächst.
+
+00:08:20.560 --> 00:08:23.300
+Manchmal enthalten die Daten das, was Sie benötigen, jedoch nicht in der benötigten.
+
+00:08:23.660 --> 00:08:24.580
+Hier kommt Extend ins Spiel.
+
+00:08:25.340 --> 00:08:27.860
+Es erstellt eine berechnete Spalte, ohne die Quelltabelle zu ändern.
+
+00:08:27.860 --> 00:08:38.200
+Sie haben das zugrunde liegende Ereignis nicht bearbeitet.
+
+00:08:38.680 --> 00:08:40.840
+Sie haben in dieser Abfrage eine temporäre Bezeichnung erstellt.
+
+00:08:41.180 --> 00:08:47.200
+Dies ist nützlich für Berechnungen, die Textbereinigung, das Extrahieren eines Werts aus einer Nachricht oder das Erstellen einer Kategorie, die das spätere Kopieren erleichtert.
+
+00:08:47.780 --> 00:08:50.620
+Der Moment, in dem Rotzeilen in der Antwort umgewandelt werden, wird normalerweise zusammengefasst.
+
+00:08:50.620 --> 00:09:00.780
+KQL-Dienstereignisse, bei denen der Zeitstempel vor 24 Stunden mit dem Statuscode 500 lautet, fasst die Fehleranzahl zusammen, die der Anzahl der Fehler nach Dienstnahme entspricht.
+
+00:09:02.200 --> 00:09:06.660
+Anstelle von tausenden einzelner Anforderungen erhalten Sie jetzt eine Zeile für jeden Dienst und seine Fehleranzahl.
+
+00:09:07.660 --> 00:09:14.320
+Sie können in Summat je nach Frage die Optionen Count, AVG, MinOak, Max und Summ verwenden.
+
+00:09:15.100 --> 00:09:18.380
+Wenn Sie zuerst die am stärksten betroffenen Dienstanzeigen möchten, fügen Sie SOPA in SITOP.
+
+00:09:18.380 --> 00:09:33.020
+KQL-Dienstereignisse, bei denen der Zeitstempel vor 24 Stunden mit dem Statuscode 500 lautet, fasst die Fehleranzahl zusammen, die der Anzahl der Fehler nach Dienstnahme entspricht und top sortiert und begrenzt das Ergebnis.
+
+00:09:34.780 --> 00:09:37.480
+Sort by UI gibt Ihnen mehr Kontrolle, wenn Sie die gesamte Ausgabe sortieren möchten.
+
+00:09:37.920 --> 00:09:39.860
+Seien Sie beim Lernen explizit mit ASC oder DESC.
+
+00:09:40.360 --> 00:09:44.680
+So verhindern Sie den klassischen Moment, in dem die kleinste Zahl oben landet und Sie sich den falschen Dienst ansehen.
+
+00:09:45.380 --> 00:09:47.180
+Fügen Sie diese Teile nun in einer Untersuchung zusammen.
+
+00:09:47.180 --> 00:09:50.000
+Das Support-Team meldet, dass Kunden Zahlungen nicht abschließen können.
+
+00:09:50.780 --> 00:09:52.260
+Sie beginnen nicht damit, jede Anforderung zu lesen.
+
+00:09:52.740 --> 00:09:56.360
+Sie filtern nach fehlgeschlagenen Ereignissen, gruppieren Sie und suchen dann nach den Diensten, die die meisten Fehler verursachen.
+
+00:09:57.360 --> 00:10:06.080
+KQL-Dienstereignisse mit Zeitstempel vor 6 Stunden, wobei der Statuscode 500 ist, fassen die Fehleranzahl zusammen, die der Anzahl nach Dienstnahme entspricht.
+
+00:10:06.460 --> 00:10:08.940
+Top 10 nach Fehleranzahl DESC.
+
+00:10:08.940 --> 00:10:14.360
+Das behebt den Zahlungsdienst nicht von selbst, aber es gibt dem Team einen konzentrierten Ausgangspunkt.
+
+00:10:15.360 --> 00:10:18.140
+Und das ist besser, als sich durch eine Wand von Protokollen zu wühlen, während die Kunden warten.
+
+00:10:19.180 --> 00:10:23.560
+Wenn Sie bereits mit SQL vertraut sind, verwenden Sie diese Erfahrung als Überbrückung und nicht als Grund, KQL zu vermeiden.
+
+00:10:23.940 --> 00:10:26.500
+Das Projekt ist eng mit den Bereichen verknüpft, in denen man es vertraut fühlt.
+
+00:10:26.960 --> 00:10:30.120
+Summarize verarbeitet die gruppierten Berechnungen, die Sie normalerweise mit Group By schreiben würden,
+
+00:10:30.280 --> 00:10:34.300
+und Take bietet Ihnen ein begrenztes Beispiel, verspricht jedoch kein geordnetes Ergebnis, es sei denn, Sie sortieren zuerst.
+
+00:10:35.100 --> 00:10:37.300
+Fabric kann Ihnen auch dabei helfen, Ihre ersten Abfragen zu übersetzen.
+
+00:10:37.800 --> 00:10:41.680
+Der Befehl Explain verwendet eine SQL-Anweisung und gibt eine entsprechende KQL-Abfrage zurück.
+
+00:10:42.080 --> 00:10:44.840
+Verwenden Sie ihn, um das Muster zu lernen, und lesen Sie dann die Ausgabezeile für Zeit.
+
+00:10:44.840 --> 00:10:49.400
+Fügen Sie sie nicht einfach ein und fahren Sie fort, da die Pipes die Logik in der Reihenfolge anzeigen, in der die Engine sie verarbeitet.
+
+00:10:50.260 --> 00:10:52.520
+Ein kleines Detail verursacht viele frühe Fehler.
+
+00:10:53.160 --> 00:10:54.840
+Waldnamen werden nach Groß- und Kleinschreibung unterschieden.
+
+00:10:54.840 --> 00:10:57.180
+Dienstname und Dienstname sind nicht dieselbe Spalte.
+
+00:10:57.700 --> 00:11:02.560
+Beginnen Sie mit Take, kopieren Sie den Spaltennamen direkt und verwenden Sie Namen, die die Abfrage auch in sechs Wochen noch lesbar machen.
+
+00:11:02.960 --> 00:11:05.020
+Durch Filterung erfahren Sie, welche Ereignisse Ihre Aufmerksamkeit verdienen.
+
+00:11:05.380 --> 00:11:07.900
+Die nächste Frage ist, ob diese Ereignisse im Laufe der Zeit ein Muster bilden.
+
+00:11:08.580 --> 00:11:11.480
+Wenn Sie mit Zeitreihen und Protokolldaten arbeiten, öffnen Sie einen beliebigen Ereignis da.
+
+00:11:11.480 --> 00:11:13.320
+Als erstes sollten Sie den Zeitstempel suchen.
+
+00:11:13.900 --> 00:11:16.220
+Diese Spalte gibt an, wo jeder Datensatz in der Sequenz einzuordnet.
+
+00:11:16.640 --> 00:11:20.880
+Ohne diese Spalte ist eine lange Liste von Fehlern oder Gerätemesswerten nur Rauschen ohne Orientierung.
+
+00:11:21.560 --> 00:11:23.740
+Angenommen, ein Dienst erzeugt im Laufe eines Tages 500 Fehler.
+
+00:11:23.740 --> 00:11:25.500
+Diese Anzahl sagt Ihnen, dass ein Problem vorliegt.
+
+00:11:25.880 --> 00:11:31.200
+Sie sagt Ihnen aber nicht, ob die Fehler langsam auftraten, zur Mittagszeit begannen oder nach der Bereitstellung in einem starken Anfall auftraten.
+
+00:11:32.040 --> 00:11:34.340
+Time wandelt eine Anzahl eine Sequenz um, die Sie untersuchen können.
+
+00:11:34.660 --> 00:11:35.800
+Hier beginnt die eigentliche Geschichte.
+
+00:11:36.500 --> 00:11:39.620
+KQL verwendet BIN, um Zeitstempel in reguläre Zeitfenster zu gruppieren.
+
+00:11:40.380 --> 00:11:42.360
+Wenn Sie stündlich Fehler sehen möchten, können Sie dies schreiben.
+
+00:11:43.420 --> 00:11:49.840
+KQL-Dienstereignisse mit Zeitstempel, EGO24H und Statuscode Class500coba.
+
+00:11:49.840 --> 00:11:51.100
+Zusammenfassung
+
+00:11:51.100 --> 00:12:03.940
+Der Fehleranzahl von uns, Anzahl nach BIN-Zeitstempel, 1H, Sortierung nach Zeitstempel, ASC, BIN, mit Zeitstempel 1H, runden die einzelnen Ereigniszeiten auf einen stündlichen Bucket.
+
+00:12:04.640 --> 00:12:04.920
+Auf
+
+00:12:04.920 --> 00:12:08.860
+Alle Fehler zwischen 10 und 10,59 werden also in derselben Stunde angezeigt.
+
+00:12:09.220 --> 00:12:12.960
+Das Ergebnis ist eine übersichtliche Zeitleistung und können durcheinander einzelner Zahlen für jede einzelne Anforderung.
+
+00:12:13.520 --> 00:12:16.300
+Wechseln Sie von 1H zu 5 Metern, wenn Sie einen kurzen Vorfall näher betrachten.
+
+00:12:16.300 --> 00:12:18.400
+Wechseln Sie zu einem, den längeren Trend verfolgen möchten.
+
+00:12:18.720 --> 00:12:20.580
+Die Bucketgröße verändert die Geschichte grundlegend.
+
+00:12:21.060 --> 00:12:26.520
+Eine Tagesansicht kann einen 5-minütigen Ausfall verbergen und eine 5-minütige Ansicht kann ein 6-Monats-Trend wie zufälliges Rauschen aussehen lassen.
+
+00:12:26.880 --> 00:12:30.740
+Beginnen Sie also mit der Entscheidung, die Sie treffen müssen und wählen Sie dann ein Zeitfenster aus, in dem das Signal sichtbar wird.
+
+00:12:30.980 --> 00:12:32.780
+Dasselbe Muster funktioniert für alle Arten von dann.
+
+00:12:33.360 --> 00:12:38.000
+Sehen Sie Seitenaufrufe nach Stunde, gruppieren Sie Zustellungscans nach Tag und ermitteln Sie einen Durchschnitt der Temperaturmessung alle 15 Minuten.
+
+00:12:38.560 --> 00:12:41.700
+Die Abfrage bleibt gleich, da Zeit immer eines Ihrer Gruppierungsfelder ist.
+
+00:12:41.700 --> 00:13:00.170
+Jetzt können Sie Geräte im Zeitverlauf vergleichen, ohne sich durch die Zahlen mit den Rohdaten der Sensoren wöhnen zu müssen.
+
+00:13:00.170 --> 00:13:05.170
+Wenn ein Gerät nach oben driftet, während die anderen gleich bleiben, hat das Betriebsteam eine gezielte Frage.
+
+00:13:05.990 --> 00:13:08.370
+Überhitzt sich die Maschine oder liefert der Sensor fehlerhafte Daten?
+
+00:13:08.830 --> 00:13:09.590
+Hier ist der Haken an der Sache.
+
+00:13:10.010 --> 00:13:12.390
+Eine reguläre Zusammenfassung überspringt Zeiträume ohne Ereignis.
+
+00:13:12.530 --> 00:13:13.170
+Diese Lücken sind wichtig.
+
+00:13:13.770 --> 00:13:18.890
+Eine fehlende Stunde kann bedeuten, dass niemand die Zeit besucht hat oder ein Gerät stumm geworden ist oder Ihre Datenerfassungspipeline nicht mehr funktioniert.
+
+00:13:19.570 --> 00:13:21.150
+Jeder dieser Fälle erzählt eine ganz andere Geschichte.
+
+00:13:21.750 --> 00:13:25.130
+Verwenden Sie MakeSeries, wenn Sie eine fortlaufende Zeitreihe mit jedem vorhandenen Intervall benötigen.
+
+00:13:25.130 --> 00:13:28.610
+Sie entscheiden, was ein fehlendes Intervall bedeuten soll, indem Sie einen Standardwert festlegen.
+
+00:13:28.610 --> 00:13:33.850
+K-KQL-Dienste-Ereignisse, wobei Zeitstempel vor 24 Stunden die Statuscodes ergeben,
+
+00:13:34.110 --> 00:13:36.010
+wobei 500 die Fehleranzahl der Serie ergibt,
+
+00:13:36.570 --> 00:13:39.910
+wobei der Zähler auf den Standardwert für Zeitstempelschritt vor eine Stunde zurückgesetzt wird.
+
+00:13:40.570 --> 00:13:43.790
+Damit wird eine stündliche Reihe erstellt und leere Stunden werden mit Nullen aufgefüllt.
+
+00:13:44.330 --> 00:13:46.030
+Verwenden Sie die Zahl 0 jedoch nur, wenn Sie sie lenken.
+
+00:13:46.650 --> 00:13:49.750
+Bei Fehlern aus einer zuverlässigen Quelle bedeutet die Zahl 0 in der Regel, dass keine Fehler vorliegen.
+
+00:13:50.070 --> 00:13:54.530
+Bei Temperaturmessungen führt das Eingeben von 0 zu einem vorgetäuschten Einfrieren eines Sensors, wenn ein Sensor offline geht.
+
+00:13:54.990 --> 00:13:56.590
+Fehlende Daten sind nicht nur ein Diagrammproblem.
+
+00:13:56.590 --> 00:14:00.550
+Sie verweisen auf eine echte Frage zum Geschäftsprozess und dem dahinterstehenden Datenfeed.
+
+00:14:01.170 --> 00:14:03.850
+Bevor Sie sich für die Erstellung eines Berichts entscheiden, testen Sie die Story mit dem Lender.
+
+00:14:04.290 --> 00:14:08.110
+Kopieren Sie Ihre Ereignisse in Zeitfenstern und fügen Sie direkt in K-QL-Abfragesatz ein Diagramm hinzu.
+
+00:14:09.230 --> 00:14:14.530
+K-QL-Dienste-Ereignisse mit dem Zeitstempel Argo24H, mit dem Statuscode Yield500Eujo,
+
+00:14:14.910 --> 00:14:18.630
+fassen die Fehleranzahl zusammen und geben die PLS-Anzahl nach Bindzeitstempel 1H an,
+
+00:14:18.990 --> 00:14:20.070
+als Diagramm für die Länderzeit an.
+
+00:14:20.070 --> 00:14:22.610
+Sie erstellen noch nicht das endgültige Dashboard.
+
+00:14:22.990 --> 00:14:24.870
+Sie überprüfen, ob das Ergebnis Ihre Frage beantwortet.
+
+00:14:25.290 --> 00:14:26.770
+Gab es nach einem Release den Anstieg der Fehler?
+
+00:14:27.190 --> 00:14:28.370
+Treten Sie jeden Tag zur gleichen Zeit auf?
+
+00:14:28.930 --> 00:14:30.030
+Ist eine Fehlerbehebung verschwunden?
+
+00:14:30.770 --> 00:14:35.490
+Ein Diagramm zeigt Ihnen, dass K-QL ungewöhnliche Werte mithilfe von Serienserlegungsanomalien schneller erkennen kann,
+
+00:14:35.650 --> 00:14:37.330
+als wenn Sie durch ein Zahlenraster scrollen müssten.
+
+00:14:38.310 --> 00:14:39.130
+Speichern Sie das für später.
+
+00:14:39.630 --> 00:14:42.350
+Legen Sie zunächst die Zeitstempel, die Bucketgröße und die Bedeutung fehlender Werte fest.
+
+00:14:42.350 --> 00:14:46.130
+Eine Anomalie-Funktion kennzeichnet eine Änderung, kann Ihnen jedoch nicht mitteilen,
+
+00:14:46.210 --> 00:14:49.190
+ob es sich um einen defekten Sensor, eine Marketingkampagne oder einen echten Vorfall handelt,
+
+00:14:49.990 --> 00:14:51.750
+benötigen häufig Kontext aus einer anderen Tabelle.
+
+00:14:52.210 --> 00:14:56.630
+Eine Rohanforderung kann eine Kunden-ID enthalten, während eine andere Tabelle die Ebene oder Region des Kunden enthält.
+
+00:14:57.070 --> 00:15:01.190
+Mit einer Verknüpfung können Sie diese kombinieren, um zu erkennen, ob eine Spitze eine bestimmte Kundengruppe betrifft.
+
+00:15:01.190 --> 00:15:04.690
+Behalten Sie die Ereignisdaten auf der linken Seite bei und rufen Sie dann nur die benötigten Chefs-Details an.
+
+00:15:04.990 --> 00:15:08.930
+Verwenden Sie bei längeren Untersuchungen LED, um eine Abfragelogik einmal zu benennen und wieder zu verwenden.
+
+00:15:08.930 --> 00:15:12.910
+Definieren Sie die Fehler der letzten 24 Stunden, zählen Sie sie dann nach Dienst in einem Ergebnis
+
+00:15:12.910 --> 00:15:15.130
+und stellen Sie sie in einem anderen Ergebnis nach stundengrafisch an.
+
+00:15:15.650 --> 00:15:19.490
+Dadurch bleibt Ihre Abfrage lesbar und es wird verhindert, dass zwei Versionen desselben Filters auseinanderdriften.
+
+00:15:19.990 --> 00:15:21.970
+Analysen Sie nur dann von Bedeutung, wenn jemand darauf reagiert.
+
+00:15:22.990 --> 00:15:25.790
+Ein Muster in KQL wird erst dann wertvoll, wenn es das Team erreicht,
+
+00:15:25.790 --> 00:15:30.430
+dass den Dienstuntersuchend das Gerät prüfen oder den Kunden kontaktieren kann, bevor das nächste Ereignis eintritt.
+
+00:15:32.770 --> 00:15:35.010
+Erste Schritte in Fabric und praktische Nutzung von Erkenntnissen
+
+00:15:35.010 --> 00:15:38.650
+Für die ersten Schritte in Fabric benötigen Sie einen Arbeitsbereich mit Fabrik fehliger Kapazität.
+
+00:15:38.650 --> 00:15:41.630
+Ohne diesen werden Ihnen nicht einmal die benötigten Echtzeitinformationen angezeigt.
+
+00:15:41.990 --> 00:15:45.030
+Erstellen Sie in diesem Arbeitsbereich ein Ereignishaus, öffnen Sie den Ereignishaus Explorer
+
+00:15:45.030 --> 00:15:48.090
+und fügen Sie eine KQL-Datenbank aus dem Bereich KQL-Datenbanken hinzu.
+
+00:15:48.390 --> 00:15:49.890
+Geben Sie vom ersten Tag an einen eindeutigen Hand.
+
+00:15:50.250 --> 00:15:54.290
+Fabric erlaubt Buchstaben, Zahlen, Unterstriche, Punkte und Bindestriche, jedoch keine Sonderzeichen.
+
+00:15:54.830 --> 00:15:58.130
+Ein Name wie Betriebsereignisse sagt viel mehr als Testdatenbank 2U,
+
+00:15:58.230 --> 00:16:00.570
+insbesondere sechs Monate später, wenn Ihr Arbeitsbereich voll ist.
+
+00:16:01.090 --> 00:16:03.610
+Beim Erstellen fragt Fabric, welche Art von Datenbank Sie verwenden möchten.
+
+00:16:03.950 --> 00:16:08.310
+Die meisten Teams wählen eine neue Datenbank, die Ihnen eine Datenbank bietet, die Ihre eigenen Daten empfängt und speichert.
+
+00:16:08.950 --> 00:16:13.830
+Eine Verknüpfungsdatenbank ist ein Follower, der auf eine andere KQL-Datenbank in Fabric oder Azure Data Explorer verweist.
+
+00:16:14.450 --> 00:16:17.130
+Verwenden Sie diese Option, wenn sich die Daten bereits an einer anderen Stelle befinden
+
+00:16:17.130 --> 00:16:19.070
+und Ihr Team nur Zugriff darauf benötigt, ohne sie zu duplizieren.
+
+00:16:19.510 --> 00:16:22.510
+Fabric erstellt außerdem ein eingebettetes KQL-Abfrageset mit der Datenbank.
+
+00:16:23.150 --> 00:16:24.750
+Öffnen Sie es und Sie können sofort Abfragen ausführen.
+
+00:16:25.410 --> 00:16:27.950
+Benennen Sie es später um, wenn der Standardname verwirrend ist.
+
+00:16:28.390 --> 00:16:30.210
+Warten Sie jedoch nicht auf die perfekte Benennung, Sie mit dem Lernen.
+
+00:16:30.650 --> 00:16:33.550
+Laden Sie ein kleines, Ihnen vertrautes Dataset und stellen Sie eine nützliche Frage.
+
+00:16:33.870 --> 00:16:36.610
+CSV- und JSON-Dateien eignen sich ideal für diese erste Sitzung.
+
+00:16:36.610 --> 00:16:39.550
+Sie ermöglichen es, Ihnen die Tabellenstruktur anzuzeigen, Spaltentypen zu bestätigen
+
+00:16:39.550 --> 00:16:42.070
+und sich mit den Daten vertraut zu machen, bevor Sie eine Verbindung in einer Live-Quelle herstellen.
+
+00:16:42.210 --> 00:16:46.870
+Sobald Sie das Muster verstanden haben, können Sie Daten über Event-Streams, Event-Hubs oder andere unterstützte Quellen einbinden.
+
+00:16:47.450 --> 00:16:48.450
+Halten Sie Ihren ersten Pfad einfach.
+
+00:16:48.790 --> 00:16:49.530
+Laden Sie Beispiel-Daten.
+
+00:16:49.910 --> 00:16:50.950
+Verwenden Sie Take, um Sie sich anzusetzen.
+
+00:16:51.210 --> 00:16:52.510
+Verwenden Sie Wear, um den Fokus auf eine Bedingung.
+
+00:16:52.790 --> 00:16:54.030
+Verwenden Sie Summarize, um zu zählen mit.
+
+00:16:54.410 --> 00:16:55.850
+Verwenden Sie dann Ränder, um das Muster zu erkennen.
+
+00:16:56.070 --> 00:17:00.090
+Diese kurze Sequenz vermittelt Ihnen mehr als eine umfangreiche Demo-Umgebung mit zehn Einstellungen auf jedem Bildschirm.
+
+00:17:00.090 --> 00:17:02.270
+Legen Sie anschließend fest, wo das Ergebnis gespeichert werden soll.
+
+00:17:02.670 --> 00:17:05.930
+Sie können Power BI-Berichte aus KQL-Tabellen oder aus einer gespeicherten Abfrage erstellen.
+
+00:17:06.530 --> 00:17:12.030
+Power BI eignet sich hervorragend, wenn Benutzer Zahlen untersuchen, Zeiträume vergleichen und Berichte über das Betriebsteam hinaus freigeben müssen.
+
+00:17:12.410 --> 00:17:13.490
+Sie sind auch nicht an KQL-gebunden.
+
+00:17:14.350 --> 00:17:16.670
+Fabric bietet andere Möglichkeiten, mit Daten zu arbeiten.
+
+00:17:16.830 --> 00:17:20.430
+Einen SQL-Analyse-Endpunkt, einen Notebook oder einen eigenständigen KQL-Abfragesatz.
+
+00:17:20.830 --> 00:17:22.790
+Welche Sie auswählen, hängt von der Person und der Aufgabe ab.
+
+00:17:22.790 --> 00:17:29.350
+Ein Datenanalyst benötigt möglicherweise einen Bericht, ein Datentechniker, ein Notebook und ein Betriebsleiter benötigt möglicherweise nur eine Dashboard-Kachel und eine Warnung.
+
+00:17:29.550 --> 00:17:31.150
+Es gibt auch eine größere Fabrik-Überlegung.
+
+00:17:31.610 --> 00:17:38.430
+Wenn andere Workloads über OneLake auf diese Daten zugreifen müssen, können Sie die Ordnereigenschaft OneLake so konfigurieren, dass KQL-Datenbank-Daten im Delta-Format verfügbar gemacht werden.
+
+00:17:38.550 --> 00:17:40.430
+Aktivieren Sie diese Option jedoch nicht nur, weil sie eine Option ist.
+
+00:17:40.750 --> 00:17:43.830
+Aktivieren Sie sie nur, wenn eine andere Fabrik-Workload diese Daten tatsächlich benötigt.
+
+00:17:43.830 --> 00:17:49.270
+Legen Sie vor dem Anstieg des Live-Ereignis-Volumens die Datenaufbewahrung, Abfrageberechtigung, den Tabellenbesitz und die Ziele für Warnungen fest.
+
+00:17:49.270 --> 00:17:52.670
+Eine Warnung, die in einem unbeaufsichtigten Postfach landet, schützt niemanden.
+
+00:17:53.230 --> 00:17:56.190
+Eine Tabelle ohne Besitzer wird nach und nach zu einem Rätsel, das niemand beachtet.
+
+00:17:57.050 --> 00:17:58.990
+Stellen Sie eine praktische Frage, bevor Sie mit dem Erstellen beginnen.
+
+00:17:59.330 --> 00:18:03.470
+Benötigen Sie einen Bericht darüber, was letzte Woche passiert ist oder müssen Sie eine Änderung erfassen, solange noch jemand reagieren kann?
+
+00:18:03.890 --> 00:18:06.070
+Die Antwort entscheidet, ob KQL in Ihr Design gehört.
+
+00:18:07.310 --> 00:18:07.670
+Fazit
+
+00:18:07.670 --> 00:18:09.030
+Beginnen Sie mit einer Frage.
+
+00:18:09.330 --> 00:18:14.290
+Mit KQL-Datenbanken können Sie Ereignisse im Zeitverlauf verfolgen, bis sich aus Mustern Entscheidungen ergeben, auf deren Grundlage Sie handeln können.
+
+00:18:14.570 --> 00:18:18.150
+Die Täuschung besteht jedoch darin, dass das Schreiben der Abfrage der Punkt ist, an dem der eigentliche Lernprozess beginnt.
+
+00:18:18.150 --> 00:18:21.990
+Abonnieren Sie M3 065 FM und mehr über die Fabric Power Plattform und KITs auf.
+
+00:18:22.370 --> 00:18:26.810
+Sehen Sie sich als nächstes die nächste Sitzung an, in der wir KQL auf Fragen für Anfänger in Handechter Protokolldatenschreiben, und zwar Pfeife.

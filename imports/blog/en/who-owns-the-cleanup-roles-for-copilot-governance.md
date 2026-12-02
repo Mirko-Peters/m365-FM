@@ -1,8 +1,8 @@
 ---
 title: "Who owns the cleanup? Roles for Copilot governance"
 summary: "Copilot surfaces what users can already access, so oversharing cleanup needs clear owners. This article explains how business, IT and site owners can split the work and which SharePoint Advanced Management tools support it."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-01
 topics: [copilot-governance, sharepoint-governance, sharepoint-site-owner]

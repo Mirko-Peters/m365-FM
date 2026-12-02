@@ -1,6 +1,6 @@
-# Spreaker-Feed gegen geschriebene Shownotes (2026-11-24T06:38Z)
+# Spreaker-Feed gegen geschriebene Shownotes (2026-12-02T06:50Z)
 
-Geschrieben: 643 · im Feed: 610 · Text gleich: 610 · alle m365-Links im Feed: 610
+Geschrieben: 643 · im Feed: 603 · Text gleich: 603 · alle m365-Links im Feed: 603
 
 | Folge | im Feed | Text gleich | Links Datei | Links Feed | HTML im Feed |
 |---|---|---|---|---|---|
@@ -37,13 +37,13 @@ Geschrieben: 643 · im Feed: 610 · Text gleich: 610 · alle m365-Links im Feed:
 | 67929056 | nein | nein |  |  | nein |
 | 67947670 | nein | nein |  |  | nein |
 | 68001880 | nein | nein |  |  | nein |
-| 68086528 | ja | ja | 6 | 6 | ja |
-| 68101319 | ja | ja | 7 | 7 | ja |
-| 68113677 | ja | ja | 7 | 7 | ja |
-| 68120572 | ja | ja | 6 | 6 | ja |
-| 68127256 | ja | ja | 6 | 6 | ja |
-| 68135055 | ja | ja | 7 | 7 | ja |
-| 68144796 | ja | ja | 8 | 8 | ja |
+| 68086528 | nein | nein |  |  | nein |
+| 68101319 | nein | nein |  |  | nein |
+| 68113677 | nein | nein |  |  | nein |
+| 68120572 | nein | nein |  |  | nein |
+| 68127256 | nein | nein |  |  | nein |
+| 68135055 | nein | nein |  |  | nein |
+| 68144796 | nein | nein |  |  | nein |
 | 68174524 | ja | ja | 8 | 8 | ja |
 | 68189909 | ja | ja | 7 | 7 | ja |
 | 68192406 | ja | ja | 7 | 7 | ja |
