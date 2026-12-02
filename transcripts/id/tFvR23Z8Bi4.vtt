@@ -1,0 +1,952 @@
+WEBVTT
+
+00:00:00.310 --> 00:00:03.570
+Perusahaan luar dapat mengelola pengaturan Azure Anda tanpa perlu menyimpan kata sendian.
+
+00:00:03.970 --> 00:00:07.550
+Itulah yang dilakukan Azure Lighthouse, dan ini adalah solusi Microsoft untuk mengatasi masalah minggu.
+
+00:00:07.890 --> 00:00:12.390
+Perusahaan yang mengelola cloud untuk bisnis lain dulunya memerlukan login terpisah di dalam setiap akun pelanggan.
+
+00:00:12.890 --> 00:00:17.130
+Lighthouse menggantinya dengan satu pintu bertanda yang hanya terbuka satu arah dan tetap berada di bawah kendali pelanggan.
+
+00:00:17.630 --> 00:00:23.410
+Selamat datang di podcast M365FM, tempat kami menjelajahi orang-orang, ide, dan teknologi yang membentuk masa depan pekerjaan.
+
+00:00:23.850 --> 00:00:27.950
+Di akhir, Anda akan dapat menjelaskannya, cepat tangan di baliknya, dan satu batasan yang terlewatkan oleh pemula.
+
+00:00:27.950 --> 00:00:30.110
+Masalah dua rumah
+
+00:00:30.110 --> 00:00:33.550
+Ketika sebuah perusahaan mendaftar ke cloud Microsoft, perusahaan itu tidak mendapatkan lobi bersama.
+
+00:00:33.850 --> 00:00:36.830
+Perusahaan itu mendapatkan dunia pribadinya sendiri, dan Microsoft menyebut dunia itu sebagai.
+
+00:00:37.130 --> 00:00:40.850
+Bayangkan penyewa sebagai rumah dengan kuncinya sendiri, kamarnya sendiri, dan daftar tamunya sendiri.
+
+00:00:41.150 --> 00:00:44.830
+Segala sesuatu yang dijalankan perusahaan di Azure atau Microsoft 305 berada di dalam link tersebut,
+
+00:00:44.950 --> 00:00:48.350
+dan inti desain tersebut adalah agar tidak ada desain tersebut adalah agar tidak ada permasuk.
+
+00:00:48.890 --> 00:00:54.090
+Pemisahan tersebut baik untuk keamanan, dan tidak menguntungkan bagi siapapun yang pekerjaannya menjalankan cloud atas nama orang lain.
+
+00:00:54.750 --> 00:00:55.530
+Layangkan hal itu selamat.
+
+00:00:55.530 --> 00:00:59.770
+Katakanlah Anda menjalankan perusahaan TI dan Anda mengurus pengaturan Azure untuk 40 bisnis kecil.
+
+00:01:00.150 --> 00:01:02.870
+Untuk mengakses sumber daya mereka, Anda tidak bisa begitu saja menggunakan akun Anda.
+
+00:01:03.030 --> 00:01:07.050
+Anda harus masuk dengan akun yang benar-benar ada di dalam penyewa setiap pelanggan.
+
+00:01:07.770 --> 00:01:12.350
+Itu berarti seorang administrator di setiap dari 40 perusahaan tersebut harus membuat akun untuk Anda,
+
+00:01:12.590 --> 00:01:15.890
+memberikan izin yang tepat dan ingat untuk menghapusnya nanti.
+
+00:01:15.890 --> 00:01:19.810
+Kalikan itu dengan setiap orang di tim Anda yang memerlukan akses,
+
+00:01:20.010 --> 00:01:24.130
+lalu dengan setiap pelanggan, dan Anda akan berakhir dengan spreadsheet yang tidak dapat dijaga dengan jujur oleh siapapun.
+
+00:01:24.550 --> 00:01:27.470
+Ketegangan sebenarnya di sini adalah semakin aman Microsoft membuat dinding tersebut,
+
+00:01:27.730 --> 00:01:30.030
+semakin sulit untuk melakukan pekerjaan yang sah di dalamnya.
+
+00:01:30.430 --> 00:01:31.210
+Ini bukan gangguan kecil.
+
+00:01:32.030 --> 00:01:35.930
+Bagi penyedia layanan terkelola, yang merupakan perusahaan luar yang disuai bisnis untuk menjalankan cloud-nya,
+
+00:01:36.130 --> 00:01:37.750
+hal tersebutlah yang membuat pertumbuhan menjadi sulit.
+
+00:01:37.750 --> 00:01:40.710
+Anda tidak dapat mendatangkan pelanggan baru dalam waktu satu sore,
+
+00:01:41.170 --> 00:01:44.250
+karena pertama-tama Anda harus mengejar administrator dan menunggu akun dibuat secara manual.
+
+00:01:45.390 --> 00:01:47.370
+Perusahaan besar menabrak tembok yang sama ada di dalam.
+
+00:01:47.890 --> 00:01:52.010
+Ketika satu perusahaan membeli perusahaan lain, perusahaan tersebut seringkali berakhir dengan 2 atau 3 penyawa terpisah bukan saja.
+
+00:01:52.750 --> 00:01:56.570
+Tiba-tiba, tim TIN-nya sendiri terjebak melakukan hal yang sama di seluruh organisasinya sendiri.
+
+00:01:57.110 --> 00:01:59.670
+Sementara kita mendefinisikan berbagai hal, dua kata lagi akan terus muncul.
+
+00:01:59.930 --> 00:02:00.870
+Jelaskan dengan hasil yang sederhana.
+
+00:02:01.430 --> 00:02:06.830
+Pelangganan adalah wadah penagihan dan manajemen yang digunakan perusahaan untuk mengatur dan membayar sumber daya azurnya.
+
+00:02:06.830 --> 00:02:12.030
+Grup sumber daya hanyalah folder di dalam wadah tersebut yang menyimpan sumber daya terkait bersama-sama.
+
+00:02:12.630 --> 00:02:17.870
+Pegang teguh kedua kata tersebut karena keduanya menjadi pegangan yang digunakan pelanggan nantinya untuk memutuskan apa yang akan dibagikan.
+
+00:02:18.110 --> 00:02:19.310
+Jadi kesulitannya memiliki dua sisi-sisi.
+
+00:02:19.710 --> 00:02:24.710
+Satu sisi adalah akses yang terlalu sulit diperoleh, dan sisi lainnya adalah akses yang tidak dapat dihapus dengan mudah oleh siapapun.
+
+00:02:24.810 --> 00:02:28.130
+Setiap login sementara yang Anda buat untuk pelanggan berubah menjadi hal lain yang harus dilacak,
+
+00:02:28.470 --> 00:02:32.510
+dan hal lain yang diam-diam tersimpan di dalam sistem orang lain, lama setelah proyek selesai.
+
+00:02:33.090 --> 00:02:34.950
+Itulah masalah yang dipecahkan oleh Azure Lighthouse.
+
+00:02:34.950 --> 00:02:36.810
+Apa sebenarnya Azure Lighthouse itu?
+
+00:02:37.750 --> 00:02:42.330
+Azure Lighthouse memungkinkan satu organisasi mengelola sumber daya Azure milik organisasi lain dari lingkungannya sendiri
+
+00:02:42.330 --> 00:02:45.370
+tanpa memerlukan akun di dalam direktori organisasi lain.
+
+00:02:46.150 --> 00:02:46.930
+Itu versi sederhananya.
+
+00:02:47.510 --> 00:02:52.250
+Deskripsi Microsoft sendiri berbicara tentang mengelola banyak penyewa sekaligus dengan lebih banyak otomatisasi dan tata kelola yang lain.
+
+00:02:52.570 --> 00:02:54.130
+Anda dapat mengusampingkan kalimat itu untuk satin.
+
+00:02:54.590 --> 00:02:55.870
+Yang sebenarnya Anda butuhkan adalah gambar.
+
+00:02:56.530 --> 00:02:57.330
+Ingatlah kedua rumah itu.
+
+00:02:58.070 --> 00:03:00.090
+Lighthouse tidak menggabungkannya dan tidak merubahkan tembok.
+
+00:03:00.390 --> 00:03:04.490
+Lighthouse membangun satu pintu dan pintu itulah yang dimaksud orang ketika mereka mengatakan manajemen sumber daya yang didilisikan.
+
+00:03:04.950 --> 00:03:10.270
+Sumber daya yang didilisikan hanyalah sumber daya pelanggan yang telah disetujui pelanggan untuk diserahkan kepada orang lain untuk dikelola.
+
+00:03:10.850 --> 00:03:13.550
+Bagian yang cerdas adalah apa yang disebut Microsoft sebagai proyeksi logis.
+
+00:03:14.230 --> 00:03:18.410
+Pelangganan pelanggan dan grup sumber daya mulai muncul di dalam tampilan penyedia itu sendiri seolah-olah itu
+
+00:03:18.410 --> 00:03:22.750
+milik penyedia meskipun sumber daya tersebut tidak pernah meninggalkan rumah pelanggan.
+
+00:03:23.690 --> 00:03:25.210
+Tidak ada yang disalin dan tidak ada yang dipindahkan.
+
+00:03:25.910 --> 00:03:27.750
+Anda melihat melalui pintu bukan menatap duplikat.
+
+00:03:27.750 --> 00:03:30.510
+Misalnya penyedia mesin virtual pelanggan.
+
+00:03:31.370 --> 00:03:35.130
+Dengan Lighthouse, mesin-mesin tersebut muncul di portal penyedia tepat di sebelah mesin mereka sendiri
+
+00:03:35.130 --> 00:03:39.470
+dan tim penyedia dapat menambalnya, mencadangkannya, dan meriksa kesehatannya tanpa harus meninggalkan rumah.
+
+00:03:40.430 --> 00:03:43.230
+Sementara itu, pelanggan tetap memiliki setiap mesin tersebut,
+
+00:03:43.530 --> 00:03:46.570
+tetap membayar tagian, dan tetap memutuskan siapa yang diizinkan masuk.
+
+00:03:47.070 --> 00:03:50.190
+Arah lebih penting daripada apapun dalam episode ini, jadi perhatikan baik-baik.
+
+00:03:50.890 --> 00:03:54.630
+Akses hanya berjalan satu arah dari organisasi pengelola ke organisasi yang dikelola.
+
+00:03:54.630 --> 00:04:00.810
+Pelanggan tidak pernah kembali ke lingkungan penyedia dan penyedia tidak dapat dengan diam-diam meneruskan akses itu ke orang lain.
+
+00:04:01.570 --> 00:04:03.370
+Dua fakta lagi membuat ini lebih mudah untuk dijalankan.
+
+00:04:03.790 --> 00:04:07.150
+Tidak ada biaya tambahan untuk menggunakan Azure Lighthouse untuk mengelola sumber daya Azure
+
+00:04:07.150 --> 00:04:09.150
+dan setiap pelanggan atau mitra Azure dapat menggunakan.
+
+00:04:09.390 --> 00:04:11.610
+Azure Lighthouse juga tidak terikat pada satu wilayah,
+
+00:04:11.830 --> 00:04:15.950
+yang berarti penyedia di satu bagian dunia dapat mengelola sumber daya yang tersebar di banyak wilayah lainnya.
+
+00:04:16.470 --> 00:04:20.670
+Yang membuat ini berbeda di sekadar memberikan kata sandi kepada seseorang adalah pintu tersebut ditulis.
+
+00:04:20.670 --> 00:04:24.210
+Pintu tersebut memiliki nama, ruang lingkup, dan peran hamelekat padanya,
+
+00:04:24.330 --> 00:04:26.470
+dan ketiga hal tersebut ada di akun Anda, bukan di akun mereka.
+
+00:04:26.930 --> 00:04:27.910
+Anda tidak mempercayai seseorang itu.
+
+00:04:28.410 --> 00:04:30.750
+Anda mempercayai dokumen yang dapat Anda baca dan kemudian batalkan.
+
+00:04:31.310 --> 00:04:34.750
+Jadi konsepnya adalah satu pintu yang ditandatangani di antara dua dunia terpisah
+
+00:04:34.750 --> 00:04:37.130
+yang dibuat untuk manajemen dan diarahkan ke satu arah.
+
+00:04:37.370 --> 00:04:40.090
+Ada satu batasan jujur yang membuat hampir semua orang tersandung dan kita ketahui.
+
+00:04:40.090 --> 00:04:43.170
+Namun pertama-tama Anda perlu melihat bagaimana pintu itu sebenarnya dibuat,
+
+00:04:43.310 --> 00:04:44.810
+capet tangan, bagaimana pintu itu dibuat.
+
+00:04:45.170 --> 00:04:46.710
+Pintu itu bukanlah sesuatu yang ajaib,
+
+00:04:46.710 --> 00:04:49.890
+dan itu kabar baik karena pintu itu dibuat dari dua bagian kecil yang dapat Anda beri nama.
+
+00:04:50.330 --> 00:04:51.970
+Bagian pertama disebut definisi pendaftaran.
+
+00:04:52.490 --> 00:04:55.610
+Ini adalah catatan yang ada di dalam akun pelanggan dan menjawab dua pertanyaan.
+
+00:04:56.210 --> 00:04:58.450
+Organisasi mana yang dipercaya untuk mengelola sumber daya ini
+
+00:04:58.450 --> 00:05:01.550
+dan apa sebenarnya yang diizinkan untuk dilakukan oleh organisasi tersebut?
+
+00:05:02.810 --> 00:05:05.230
+Bagian kedua memiliki nama yang mirip, penugasan pendaftaran.
+
+00:05:05.630 --> 00:05:09.150
+Jika definisinya adalah kontrak, penugasan adalah alamat yang berlaku untuknya.
+
+00:05:09.710 --> 00:05:12.430
+Penugasan tersebut melampirkan kontrak tersebut ke satu tempat tertentu
+
+00:05:12.430 --> 00:05:14.970
+yang merupakan seluruh langganan atau satu grup sumber daya di dalam.
+
+00:05:14.970 --> 00:05:17.790
+Di dalam definisi tersebut terdapat hal yang benar-benar penting,
+
+00:05:18.090 --> 00:05:19.250
+dan hal itu disebut organisasi.
+
+00:05:19.890 --> 00:05:23.410
+Otorisasi adalah satu orang atau lebih sering satu tim atau akun layanan
+
+00:05:23.410 --> 00:05:27.390
+yang digunakan untuk otomatisasi yang dipasangkan dengan satu peran bawaan yang menetapkan batasan.
+
+00:05:27.910 --> 00:05:29.650
+Pembaca dapat melihat tetapi tidak dapat menyentuh,
+
+00:05:29.750 --> 00:05:30.810
+sementara kontributor dapat bergah.
+
+00:05:31.030 --> 00:05:32.510
+Peran tersebut adalah tali pengikat,
+
+00:05:32.610 --> 00:05:34.830
+dan pelanggan memutuskan berapa lama peran tersebut akan bertanggung.
+
+00:05:35.630 --> 00:05:37.910
+Dalam prakteknya, penyedia jarang menyerahkan satu nama.
+
+00:05:38.650 --> 00:05:40.110
+Mereka membangun struktur tim yang kecil.
+
+00:05:40.890 --> 00:05:42.690
+Grup dukungan, mendapatkan akses baca saja.
+
+00:05:42.690 --> 00:05:44.830
+Grup migrasi mendapatkan izin untuk membuat perubahan.
+
+00:05:45.170 --> 00:05:47.250
+Dan akun otomatisasi mendapatkan apa yang dibutuhkan skrip.
+
+00:05:48.150 --> 00:05:50.230
+Masing-masing dianggap sebagai otorisasinya sendiri,
+
+00:05:50.390 --> 00:05:51.930
+yang berarti pelanggan dapat membaca daftar,
+
+00:05:52.170 --> 00:05:53.710
+dan melihat baris demi baris siapa yang masuk,
+
+00:05:53.810 --> 00:05:55.270
+dan seberapa banyak yang boleh mereka bawa.
+
+00:05:55.970 --> 00:05:58.650
+Bagian yang mengejutkan orang adalah apa yang terjadi pada setiap permintaan.
+
+00:05:59.250 --> 00:06:01.790
+Microsoft tidak bergantung pada pelanggan yang mengingat untuk memeriksa apapun.
+
+00:06:02.470 --> 00:06:05.350
+Setiap kali pengguna penyedia mencoba bertindak sebagai manajer sumber daya Anda,
+
+00:06:05.490 --> 00:06:08.110
+lapisan yang menyetujui atau menolak setiap permintaan di Azure berhenti,
+
+00:06:08.110 --> 00:06:11.110
+dan mengonfirmasi bahwa kedua bagian tersebut ada di akun pelanggan.
+
+00:06:11.110 --> 00:06:15.610
+Jika definisi dan penugasan tidak ada di sana, permintaan tersebut akan gagal.
+
+00:06:16.270 --> 00:06:19.550
+Itu berarti akses bukanlah jabat tangan satu kali yang Anda harapkan dilakukan dengan benar.
+
+00:06:19.990 --> 00:06:22.830
+Akses diperiksa pada setiap tindakan berulang-ulang selama pintu itu ada.
+
+00:06:23.670 --> 00:06:26.130
+Ada juga jak kertas dan itu ada di sisi dinding pelanggan.
+
+00:06:26.870 --> 00:06:30.010
+Setiap tindakan yang diambil penyedia ditulis ke dalam log aktivitas pelanggan sendiri
+
+00:06:30.010 --> 00:06:33.150
+sehingga pelanggan dapat membukanya dan melihat apa yang berubah dan siapa yang mengubahnya.
+
+00:06:33.310 --> 00:06:35.070
+Pelanggan tidak pernah menjadi penumpang dalam semua.
+
+00:06:35.070 --> 00:06:39.710
+Administrator mereka sendiri, orang yang memegang izin tingkat atas pada lantan itu,
+
+00:06:39.910 --> 00:06:41.950
+harus menjalankan penyebaran yang membuat definisi dan penugasan.
+
+00:06:43.170 --> 00:06:44.890
+Jika orang itu tidak bertindak, pintu itu tidak ada.
+
+00:06:45.390 --> 00:06:47.690
+Satu detail kecil menyelamatkan banyak kebingungan di kemudian hari.
+
+00:06:48.370 --> 00:06:49.790
+Ketika proses orientasi berjalan,
+
+00:06:50.130 --> 00:06:53.810
+Microsoft mengaktifkan perangkat di balik layar yang disebut penyedia sumber daya layanan terkelola.
+
+00:06:54.290 --> 00:06:57.290
+Proses ini dapat memakan waktu hingga 15 menit sebelum perubahan muncul di portal.
+
+00:06:57.550 --> 00:07:01.490
+Jika Anda menerapkannya dan tidak melihat apapun pada awalnya, kemungkinan besar Anda salah besar.
+
+00:07:02.150 --> 00:07:03.630
+Satu pilihan lagi yang perlu Anda perhatikan.
+
+00:07:03.630 --> 00:07:07.310
+Ketika pelanggan mendelegasikan, mereka tidak dipaksa untuk menyerahkan seluruh akun.
+
+00:07:07.670 --> 00:07:09.250
+Mereka dapat menunjuk ke satu grup sumber daya,
+
+00:07:09.370 --> 00:07:12.330
+seperti halnya Anda menyerahkan kunci ke satu ruangan kepada seseorang alih-alih pintu.
+
+00:07:12.630 --> 00:07:14.110
+Jadi jabat tangan tersebut memiliki bentuk eng.
+
+00:07:14.470 --> 00:07:16.870
+Penyedia mengusulkan persyaratan, definisi mencatatnya,
+
+00:07:17.090 --> 00:07:18.650
+penugasan mengarahkan mereka ke satu tempat,
+
+00:07:18.750 --> 00:07:20.770
+dan azur memeliksa dokumen pada setiap gerakan,
+
+00:07:22.470 --> 00:07:23.910
+siapa yang menggunakannya dan siapa yang menyetujuinya.
+
+00:07:24.410 --> 00:07:26.170
+Tiga jenis organisasi bergantung pada hal ini,
+
+00:07:26.170 --> 00:07:28.530
+dan Anda mungkin pernah bertemu salah satunya tanpa menyadarinya.
+
+00:07:28.870 --> 00:07:30.650
+Yang pertama adalah penyedia layanan terkelola,
+
+00:07:30.650 --> 00:07:33.170
+perusahaan luar yang menjalankan cloud untuk banyak bisnis lain.
+
+00:07:33.750 --> 00:07:36.790
+Bagi mereka, Lighthouse mengubah 40 login terpisah menjadi satu layar.
+
+00:07:37.330 --> 00:07:38.590
+Yang kedua adalah perusahaan besar,
+
+00:07:38.830 --> 00:07:40.470
+yang akhirnya memiliki lebih dari satu akun.
+
+00:07:41.190 --> 00:07:42.490
+Setelah merger atau akusisi,
+
+00:07:42.750 --> 00:07:44.790
+sebuah perusahaan seringkali sengaja memisahkan penyewa,
+
+00:07:44.970 --> 00:07:45.770
+mungkin karena aturan hukum,
+
+00:07:45.870 --> 00:07:48.710
+atau karena kedua bisnis tersebut benar-benar beroperasi secara independen.
+
+00:07:49.570 --> 00:07:50.190
+Dengan Lighthouse,
+
+00:07:50.270 --> 00:07:52.190
+salah satu dunia tersebut dapat bertindak sebagai pengelai.
+
+00:07:52.650 --> 00:07:54.250
+Kebijakan yang sama, pencadangan yang sama,
+
+00:07:54.350 --> 00:07:55.310
+dan proses keamanan yang sama,
+
+00:07:55.430 --> 00:07:58.290
+kemudian dapat diterapkan di mana saja tanpa memaksakan penggabungan yang menyakitkan.
+
+00:07:58.290 --> 00:08:01.870
+Yang ketiga adalah pembuat perangkat lunak yang memberikan layanan kepada banyak pelanggan sekaligus.
+
+00:08:02.450 --> 00:08:05.290
+Jika Anda pernah menggunakan produk cloud yang terhubung ke akun iZone Anda sendiri,
+
+00:08:05.430 --> 00:08:08.230
+ada kemungkinan besar Lighthouse adalah bagian dari cara produk tersebut menjaga Anda.
+
+00:08:08.550 --> 00:08:11.510
+Bayangkan penyedia dengan tiga pelanggan untuk melihat mengapa fleksibilitas itu penting.
+
+00:08:12.050 --> 00:08:15.290
+Yang satu, menginginkan pengelolaan penuh atas satu aplikasi yang lain hanya menginginkan pembantauan.
+
+00:08:16.170 --> 00:08:20.290
+Dan yang ketiga adalah bisnis yang diatur yang tidak akan mengizinkan apapun selain akses baca ke satu grup sumber daya.
+
+00:08:21.570 --> 00:08:22.250
+Dengan Lighthouse,
+
+00:08:22.410 --> 00:08:24.690
+ketiga hubungan tersebut hidup berdampingan di portal penyedia
+
+00:08:24.690 --> 00:08:27.550
+masing-masing terkunci pada ruang lingkup dan perannya sendiri.
+
+00:08:28.410 --> 00:08:31.470
+Cara hubungan dimulai patut dicermati karena ada dua pintu untuk mendaftar
+
+00:08:31.470 --> 00:08:33.510
+dan keduanya sesuai dengan situasi yang berbeda.
+
+00:08:34.070 --> 00:08:37.090
+Pintu pertama adalah template yang disebarkan di dalam akun pelanggan.
+
+00:08:37.630 --> 00:08:39.870
+Penyedia menyiapkan berkas, lalu pelanggan menjalankan.
+
+00:08:40.350 --> 00:08:42.450
+Cara ini paling cocok untuk hubungan langsung yang diketahui,
+
+00:08:42.570 --> 00:08:45.330
+di mana kedua perusahaan sudah memiliki kontrak dan hanya perlumungkan saluran air.
+
+00:08:45.890 --> 00:08:48.850
+Pintu kedua adalah penawaran layanan terkelola yang tercantum di pasar mikros.
+
+00:08:49.190 --> 00:08:51.730
+Pelanggan memilihnya, memilih langganan mana yang akan diserahkan
+
+00:08:51.730 --> 00:08:53.730
+dan koneksi dibuat sebagai bagian dari pembelian.
+
+00:08:53.730 --> 00:08:56.810
+Cara ini cocok untuk penyedia yang menjual layanan yang sama
+
+00:08:56.810 --> 00:08:59.270
+ke daftar panjang pelanggan dan menginginkan cara yang dapat diulang
+
+00:08:59.270 --> 00:09:00.070
+untuk memasukkan mereka.
+
+00:09:00.510 --> 00:09:02.110
+Apapun itu, satu aturan tidak pernah berbeda.
+
+00:09:02.550 --> 00:09:04.910
+Administrator pelanggan sendiri harus menyetujui penerapan
+
+00:09:04.910 --> 00:09:07.830
+dan orang tersebut memerlukan izin tingkat atas pada langganan yang dimaksud.
+
+00:09:08.690 --> 00:09:11.890
+Tidak ada yang terjadi di belakang pelanggan karena pelanggan yang memegang kendali.
+
+00:09:12.810 --> 00:09:15.030
+Ada satu perbedaan lagi yang perlu diketahui dan ini tentang keadilan.
+
+00:09:15.990 --> 00:09:18.550
+Penawaran publik memberikan izin yang sama persis kepada setiap pelanggan
+
+00:09:18.550 --> 00:09:19.830
+yang membelinya sederhana terlebih lugas.
+
+00:09:20.510 --> 00:09:22.670
+Penawaran pribadi dibuat untuk kebutuhan khusus satu pelanggan.
+
+00:09:22.670 --> 00:09:25.750
+Jika penyedia ingin memperlakukan dua pelanggan secara berbeda,
+
+00:09:25.930 --> 00:09:28.210
+mereka memerlukan penawaran pribadi atau templat khusus
+
+00:09:28.210 --> 00:09:30.310
+karena paket publik tidak dapat disesuaikan setelahnya.
+
+00:09:30.910 --> 00:09:33.190
+Setelah semuanya terhubung, kedua belah pihak mendapatkan basis.
+
+00:09:33.970 --> 00:09:36.770
+Pelanggan meninjau dan mengelola penyedianya di halaman portalnya sendiri
+
+00:09:36.770 --> 00:09:39.630
+dan penyedia melihat setiap pelanggan di halamannya sendiri yang cocok.
+
+00:09:40.750 --> 00:09:43.170
+Setiap orang dapat melihat hubungan yang memang seharusnya demikian.
+
+00:09:43.170 --> 00:09:44.750
+Kisah keaman
+
+00:09:44.750 --> 00:09:46.350
+Siapa yang benar-benar memegang kucing?
+
+00:09:46.850 --> 00:09:49.130
+Karena rasa takutnya secara langsung karena itu adalah rasa tepat untuk dikepan.
+
+00:09:49.350 --> 00:09:52.590
+Seluruh pengaturan ini terdengar seperti menyerahkan kendali rumah Anda kepada orang asing.
+
+00:09:52.830 --> 00:09:54.630
+Pelanggan tetap memegang kendali karena alasan sederhana.
+
+00:09:55.070 --> 00:09:57.890
+Mereka memilih cakupan yang menentukan apakah itu satu ruangan atau seluruh gedung.
+
+00:09:58.250 --> 00:10:01.030
+Mereka memilih peran yang menentukan apakah penyedia dapat melihat
+
+00:10:01.030 --> 00:10:01.970
+atau dapat mengubah berbagai.
+
+00:10:02.150 --> 00:10:03.750
+Kontrol itu juga tidak berhenti pada penyedian.
+
+00:10:04.210 --> 00:10:07.430
+Mereka dapat membuka log aktivitas dan mengaudit setiap tindakan yang pernah diambil.
+
+00:10:07.430 --> 00:10:11.370
+Dan mereka dapat menghapus akses sepenuhnya kapan saja tanpa meminta izin siapapun.
+
+00:10:12.070 --> 00:10:15.190
+Panduan Microsoft sendiri untuk penyedia dimulai dengan prinsip hak istimewa paling sedikit
+
+00:10:15.190 --> 00:10:18.690
+yang merupakan cara sederhana untuk mengatakan berikan orang hanya apa yang benar-benar dibutuhkan pekerjaan itu.
+
+00:10:19.370 --> 00:10:23.810
+Dalam prakteknya, hal itu berarti melampirkan izin ke tim dan akun layanan alih-alih ke individu
+
+00:10:23.810 --> 00:10:27.390
+sehingga akses dapat ditambahkan atau dicabut tanpa membangun kembali seluruh perjanjian dari awal.
+
+00:10:28.430 --> 00:10:30.930
+Autentikasi multifaktor sangat disarankan di kedua belah pihak
+
+00:10:30.930 --> 00:10:33.670
+dan ada kendala di sini yang harus dipahami dengan jelas oleh para pemula.
+
+00:10:33.670 --> 00:10:37.170
+Aturan masuk milik pelanggan yang mengontrol di mana dan bagaimana orang dapat masuk
+
+00:10:37.170 --> 00:10:38.670
+tidak berlaku untuk pengguna penyedia.
+
+00:10:39.470 --> 00:10:41.650
+Hanya aturan organisasi pengelola yang berlaku untuk mereka.
+
+00:10:42.010 --> 00:10:45.070
+Itulah kesenjangan yang nyata dan itulah sebabnya Microsoft meminta kedua belah pihak
+
+00:10:45.070 --> 00:10:46.850
+untuk mengaktifkan pelindungan masuk yang lebih kuat.
+
+00:10:47.530 --> 00:10:49.370
+Ada opsi yang lebih cerdas untuk memberikan kekuasaan.
+
+00:10:49.890 --> 00:10:51.410
+Alih-alih memberikan peran secara permanen.
+
+00:10:51.670 --> 00:10:53.410
+Penyedia dapat memasarkannya sebagai menuhi syarat.
+
+00:10:53.410 --> 00:10:55.770
+Yang berarti orang tersebut harus dengan sengaja mengaktifkannya
+
+00:10:55.770 --> 00:10:57.610
+untuk jangka waktu terbatas sebelum dimatikan lagi.
+
+00:10:58.510 --> 00:11:01.690
+Ini bergantung pada fitur Microsoft yang disebut manajemen identitas istimewa
+
+00:11:01.690 --> 00:11:04.450
+dan memiliki persyaratan lisensi jadi tidak gratis di setiap paket.
+
+00:11:05.010 --> 00:11:08.590
+Jika tersedia, ini akan mengurangi jumlah orang yang berjalan-jalan dengan kekuasaan tetap.
+
+00:11:08.930 --> 00:11:10.330
+Sekarang, untuk batasan yang
+
+00:11:10.330 --> 00:11:13.690
+melindungi pelanggan, peran pemilik penuh tidak didukung dalam delegasi
+
+00:11:13.690 --> 00:11:16.010
+jadi penyedia tidak pernah diberi kunci untuk semuanya.
+
+00:11:16.710 --> 00:11:19.310
+Peran yang membawa akses ke data di dalam layanan juga tidak didukung
+
+00:11:19.310 --> 00:11:23.310
+dan peran khusus tidak tersedia jadi hanya peran bawaan yang ditetapkan Microsoft yang diizinkan.
+
+00:11:23.310 --> 00:11:26.310
+Satu lagi katu pengaman yang perlu diketahui.
+
+00:11:26.730 --> 00:11:30.070
+Jika penyedia menyertakan peran pembersihan tertentu saat menyiapkan perjanjian
+
+00:11:30.070 --> 00:11:33.450
+mereka dapat menghapus akses mereka sendiri nanti yang berguna saat kontrak berakhir.
+
+00:11:34.170 --> 00:11:36.230
+Tanpa peran itu, hanya pelanggan yang dapat menghapusnya.
+
+00:11:36.610 --> 00:11:38.070
+Penghapusan sama bersihnya dengan penyiapan.
+
+00:11:38.850 --> 00:11:40.690
+Delegasi dapat diperbarui saat peran berubah
+
+00:11:40.690 --> 00:11:42.170
+atau dihapus saat hubungan berakhir
+
+00:11:42.170 --> 00:11:43.970
+dan keduanya merupakan keputusan pelanggan.
+
+00:11:45.010 --> 00:11:47.730
+Itu penting karena bagian akses yang rumit jarang mendapatkannya
+
+00:11:47.730 --> 00:11:49.410
+dan hampir selalu membuangnya.
+
+00:11:49.410 --> 00:11:51.070
+Audi juga bukan renungan karena
+
+00:11:51.070 --> 00:11:53.990
+law aktivitas mencatat tindakan penyedia di penyewa pelanggan.
+
+00:11:54.750 --> 00:11:57.510
+Pelanggan dapat menjawab pertanyaan yang membuat orang terjaga di malam hari.
+
+00:11:57.870 --> 00:11:59.250
+Mereka dapat melihat siapa yang meminta sesuatu
+
+00:11:59.250 --> 00:12:01.110
+kapan mereka menyentuhnya dan apa yang mereka ubah.
+
+00:12:01.650 --> 00:12:02.770
+Jadi kuncinya tetap di tempatnya.
+
+00:12:03.210 --> 00:12:05.130
+Pelanggan memiliki rumah, menulis daftar tamu,
+
+00:12:05.370 --> 00:12:07.930
+mengawasi pintu, dan dapat mengganti kunci kapanpun mereka mau
+
+00:12:07.930 --> 00:12:09.870
+yang tidak dimiliki Azure Lighthouse.
+
+00:12:10.290 --> 00:12:11.850
+Setelah semua jembilan itu, kejujuran itu penting.
+
+00:12:11.990 --> 00:12:13.350
+Jadi inilah yang tidak dapat dilakukan alat ini.
+
+00:12:13.650 --> 00:12:15.330
+Kebingungan terbesar yang harus diluruskan adalah
+
+00:12:15.330 --> 00:12:17.650
+bahwa Lighthouse adalah alat manajemen bukan alat dati.
+
+00:12:17.650 --> 00:12:19.930
+Alat ini menangani permintaan yang berjalan
+
+00:12:19.930 --> 00:12:21.310
+melalui Azure Resource Manager,
+
+00:12:21.590 --> 00:12:23.570
+layanan yang membangun dan mengubah sumber daya
+
+00:12:23.570 --> 00:12:26.270
+dan tidak menjangkau data yang ada di dalam sumber daya tersebut.
+
+00:12:27.170 --> 00:12:27.850
+Secara sederhana,
+
+00:12:28.030 --> 00:12:29.510
+ini bukanlah rute untuk membaca rahasia
+
+00:12:29.510 --> 00:12:31.730
+dari berangkas kunci atau membuka file di akun penyimpanan.
+
+00:12:32.350 --> 00:12:34.070
+Permintaan tersebut melalui jalan yang berbeda
+
+00:12:34.070 --> 00:12:35.230
+dan Lighthouse tidak ada di sana.
+
+00:12:35.730 --> 00:12:36.830
+Hal kedua yang perlu dikatakan adalah
+
+00:12:36.830 --> 00:12:38.250
+tidak ada yang dipindahkan atau disalim.
+
+00:12:39.050 --> 00:12:40.310
+Kami telah mengatakannya sebelumnya
+
+00:12:40.310 --> 00:12:42.750
+dan perlu diulang karena verasa manajemen sumber daya yang didedegasikan
+
+00:12:42.750 --> 00:12:44.950
+membuat sebagian orang membayangkan pemindahan kepemilikan.
+
+00:12:44.950 --> 00:12:48.450
+Tidak ada pemindahan, hanya tautan dan tautan itu berjalan satu arah.
+
+00:12:48.990 --> 00:12:50.850
+Poin ketiga adalah tangkapan yang jujur
+
+00:12:50.850 --> 00:12:53.470
+dan perlu diketahui sebelum Anda berasumsi jaring pengaman adalah tembok.
+
+00:12:53.850 --> 00:12:55.490
+Jika pelanggan mengunci sumber daya mereka
+
+00:12:55.490 --> 00:12:57.390
+untuk menghentikan perubahan atau penghapusan,
+
+00:12:57.830 --> 00:13:00.090
+kunci tersebut tidak menghentikan pengguna penyedia untuk bertindak.
+
+00:13:00.470 --> 00:13:01.350
+Ini adalah celah yang nyata
+
+00:13:01.350 --> 00:13:03.070
+dan mengejutkan orang-orang yang berasumsi
+
+00:13:03.070 --> 00:13:04.930
+setiap pagar pembatas berlaku untuk semua orang.
+
+00:13:05.530 --> 00:13:07.030
+Ada juga tur regional yang perlu diperhatikan.
+
+00:13:07.030 --> 00:13:08.970
+Lighthouse melintasi wilayah dengan bebas
+
+00:13:08.970 --> 00:13:11.450
+tetapi tidak dapat menjembatani cloud nasional dan cloud public
+
+00:13:11.450 --> 00:13:12.950
+atau dua cloud nasional yang terpisah.
+
+00:13:12.950 --> 00:13:14.990
+Cloud nasional adalah versi Azure tersendiri
+
+00:13:14.990 --> 00:13:16.930
+yang dijalankan oleh satu negara dengan aturannya sendiri
+
+00:13:16.930 --> 00:13:18.930
+dan itu adalah satu batasan yang tidak dapat dilintas YouTube.
+
+00:13:19.390 --> 00:13:20.970
+Satu batasan lagi adalah tentang visibilitas
+
+00:13:20.970 --> 00:13:21.810
+dan mudah untuk dilanggan.
+
+00:13:22.650 --> 00:13:23.910
+Bagi orang-orang di sisi pelanggan,
+
+00:13:24.170 --> 00:13:25.350
+daftar akses biasa di portal
+
+00:13:25.350 --> 00:13:26.750
+dan alat baris perintah standar
+
+00:13:26.750 --> 00:13:29.410
+tidak menunjukkan peran yang diberikan melalui Lighthouse.
+
+00:13:30.210 --> 00:13:32.570
+Penugasan tersebut berada di bagian Lighthouse di portal.
+
+00:13:33.310 --> 00:13:34.310
+Itu bukan celah keamanan,
+
+00:13:34.310 --> 00:13:36.590
+tetapi itu berarti Anda harus mencari di tempat yang tepat
+
+00:13:36.590 --> 00:13:38.870
+sebelum Anda menyimpulkan bahwa tidak ada seorang pun yang memiliki akses.
+
+00:13:39.490 --> 00:13:40.590
+Terakhir ada bahkan penamaan.
+
+00:13:40.590 --> 00:13:42.730
+Azure Lighthouse dan Microsoft 365 Lighthouse
+
+00:13:42.730 --> 00:13:44.830
+terdengar seperti produk yang sama padahal keduanya tidak.
+
+00:13:45.570 --> 00:13:47.330
+Azure Lighthouse adalah yang telah kita bicarakan
+
+00:13:47.330 --> 00:13:48.690
+dan mengelola sumber daya Azure.
+
+00:13:49.410 --> 00:13:51.530
+Microsoft 365 Lighthouse adalah alat terpisah
+
+00:13:51.530 --> 00:13:52.530
+yang membantu penyedia layanan
+
+00:13:52.530 --> 00:13:55.030
+untuk menerima, memantau, dan mengelola pelanggan Microsoft 365.
+
+00:13:55.370 --> 00:13:56.370
+Keduanya memiliki nama yang sama,
+
+00:13:56.550 --> 00:13:57.710
+tetapi memecahkan masalah yang berbeda.
+
+00:13:58.770 --> 00:13:59.850
+Rekap dan satu pertanyaan.
+
+00:14:00.250 --> 00:14:01.290
+Mari kita satukan benang marah.
+
+00:14:01.510 --> 00:14:03.850
+Dua organisasi memiliki dua dunia cloud yang terpisah
+
+00:14:03.850 --> 00:14:06.230
+dan Lighthouse membangun satu pintu bertanda tangan di antara keduanya.
+
+00:14:06.230 --> 00:14:08.470
+Koneksi dibuat dari definisi dan penugasan
+
+00:14:08.470 --> 00:14:10.370
+yang ditujukan pada cakupan yang dipilih pelanggan
+
+00:14:10.370 --> 00:14:13.830
+dan diperiksa pada setiap tindakan pelanggan menyimpan kuncinya.
+
+00:14:14.330 --> 00:14:16.510
+Mereka dapat mengawasi semuanya melalui log aktivitas
+
+00:14:16.510 --> 00:14:18.670
+dan mereka dapat menarik akses itu kapanpun mereka mau
+
+00:14:18.670 --> 00:14:20.370
+dan tidak ada biaya tambahan untuk menggunakannya.
+
+00:14:20.870 --> 00:14:23.050
+Nilai sebenarnya di sini adalah kontrol yang diberikan bersama akses.
+
+00:14:23.550 --> 00:14:24.410
+Sekarang pikirkan pertanyaan ini.
+
+00:14:24.410 --> 00:14:27.550
+Bayangkan penyedia luar, diberi jumlah akses yang tepat,
+
+00:14:27.930 --> 00:14:30.410
+diawasi sepanjang waktu dan dihapus saat kontrak berakhir.
+
+00:14:31.070 --> 00:14:33.070
+Di mana lagi dalam pekerjaan Anda akses diberikan sekali
+
+00:14:33.070 --> 00:14:34.030
+dan tidak pernah diambil kembali.
+
+00:14:35.090 --> 00:14:36.590
+Jika ini membuat Azure Lighthouse berhasil,
+
+00:14:36.750 --> 00:14:38.330
+berlanggananlah ke M365FM,
+
+00:14:38.590 --> 00:14:40.230
+karena lain kali kita akan menguraikan bagian lain
+
+00:14:40.230 --> 00:14:41.650
+dari cloud Microsoft dengan cara yang sama.
+
+00:14:41.650 --> 00:15:11.630
+Terima kasih telah menonton!

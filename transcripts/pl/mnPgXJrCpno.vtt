@@ -1,0 +1,916 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.120
+Witamy w podcaście M365FM, gdzie przyglądamy się ludziom ideom i technologiom kształtującym przyszłość pracy.
+
+00:00:06.320 --> 00:00:08.220
+Wstęp, po co wynajmować cały serwer?
+
+00:00:08.400 --> 00:00:13.400
+Dlaczego miałbyś wynajmować cały fizyczny serwer w Azure, skoro możesz po prostu utworzyć maszynę wirtualną i za nią zapłacić?
+
+00:00:13.540 --> 00:00:15.440
+Oto prosty sposób, aby o tym pomyśleć.
+
+00:00:15.600 --> 00:00:16.800
+Wyobraź sobie biurowiec.
+
+00:00:17.000 --> 00:00:19.820
+Zwykła maszyna wirtualna Azure jest jak wynajęcie jednego biura.
+
+00:00:20.020 --> 00:00:23.960
+Pracujesz za zamkniętymi drzwiami, ale inne firmy wynajmują biura w tym samym budynku.
+
+00:00:24.220 --> 00:00:28.000
+Dedykowany host jest bardziej jak zarezerwowanie całego piętra dla własnej firmy.
+
+00:00:28.000 --> 00:00:30.440
+Brzmi to komfortowo, ale też kosztuje więcej.
+
+00:00:30.640 --> 00:00:35.320
+Pod koniec tego odcinka zrozumiesz kwestie izolacji, kontroli utrzymania i powodów licencyjnych
+
+00:00:35.320 --> 00:00:40.460
+oraz ten kosztowny błąd, który popełniają ludzie, rezerwując hosta i pozostawiając większość jego zasobów pustą.
+
+00:00:40.640 --> 00:00:42.720
+Problem, który rozwiązuje dedykowany host.
+
+00:00:42.940 --> 00:00:46.760
+Większość maszyn wirtualnych Azure działa w tle na współdzielonym sprzęcie fizycznym.
+
+00:00:46.960 --> 00:00:50.160
+Twoja maszyna wirtualna pozostaje oddzielona od maszyny innej firmy.
+
+00:00:50.360 --> 00:00:56.300
+Azure używa wirtualizacji, aby odizolować system operacyjny, pliki, pamięć i ruch sieciowy każdego klienta.
+
+00:00:56.300 --> 00:00:58.980
+Dla większości zadań to dokładnie to, czego potrzebujesz.
+
+00:00:59.120 --> 00:01:01.840
+Tworzysz maszynę wirtualną, wybierasz jej rozmiar, instalujesz aplikację,
+
+00:01:01.940 --> 00:01:04.680
+a Azure umieszcza ją na dostępnym sprzęcie w jednym ze swoich centrów danych.
+
+00:01:04.860 --> 00:01:06.200
+Nie widzisz fizycznego serwera?
+
+00:01:06.380 --> 00:01:10.400
+Zazwyczaj nie musisz, ale niektóre organizacje potrzebują czegoś więcej niż tylko separacji logicznej.
+
+00:01:10.620 --> 00:01:14.600
+Muszą mieć pewność, że żaden inny klient nie uruchamia maszyn wirtualnych na tym samym fizycznym serwerze, co one.
+
+00:01:14.780 --> 00:01:16.180
+Dlaczego miałoby to mieć znaczenie?
+
+00:01:16.400 --> 00:01:20.200
+Czasami sprowadza się to do zasad firmy, regulacji branżowych lub umów z klientami.
+
+00:01:20.200 --> 00:01:27.300
+Bank, placówka medyczna, zespół rządowy lub firma obsługująca poufne informacje może wymagać izolacji sprzętowej jako części audytu bezpieczeństwa.
+
+00:01:27.520 --> 00:01:31.780
+Muszą wykazać, gdzie działa dane zadanie i udowodnić, że host należy wyłącznie do ich organizacji.
+
+00:01:32.000 --> 00:01:32.500
+W tym rzecz.
+
+00:01:32.720 --> 00:01:35.160
+Innym razem problemem jest licencjonowanie oprogramowania.
+
+00:01:35.420 --> 00:01:39.760
+Niektóre licencje Windows Server i SQL Server działają inaczej, gdy licencjonujesz fizyczny host.
+
+00:01:39.960 --> 00:01:45.340
+Jeśli firma posiada już odpowiednie licencje, umieszczenie wielu maszyn na jednym dedykowanym hoście może zmienić rachunek kosztów.
+
+00:01:45.520 --> 00:01:47.400
+Nie oznacza to, że zawsze oszczędza pieniądze.
+
+00:01:47.400 --> 00:01:51.240
+Sam host również kosztuje, ale tworzy opcję, której współdzielone maszyny wirtualne nie zapewniają.
+
+00:01:51.520 --> 00:01:53.600
+Są też obciążenia, w których liczy się rozmieszczenie.
+
+00:01:53.820 --> 00:02:00.000
+Wyobraź sobie, że firma uruchamia kilka intensywnych maszyn wirtualnych na standardowym współdzielonym sprzęcie Azure, gdzie Azure wybiera hosta pod każdą maszyną.
+
+00:02:00.240 --> 00:02:05.580
+Dzięki temu Azure pozostaje elastyczny, co jest przydatne, ale firma nie wybiera dokładnie, który fizyczny serwer obsługuje te maszyny.
+
+00:02:05.780 --> 00:02:10.420
+Dzięki dedykowanemu hostowi organizacja może zdecydować, które z jej maszyn wirtualnych współdzielą dany serwer fizyczny.
+
+00:02:10.420 --> 00:02:16.980
+Może to pomóc, gdy aplikacja wymaga stałego dostępu do pamięci i zasobów magazynowych hosta lub gdy zespół potrzebuje ściślejszej kontroli nad lokalizacją obciążeń.
+
+00:02:17.140 --> 00:02:18.080
+Zauważ różnicę.
+
+00:02:18.280 --> 00:02:20.940
+Standardowa maszyna wirtualna Azure to wirtualny komputer.
+
+00:02:21.220 --> 00:02:25.560
+Dedykowany host zapewnia kontrolę nad serwerem fizycznym znajdującym się pod grupą maszyn wirtualnych.
+
+00:02:25.760 --> 00:02:34.720
+Przed erą usług chmurowych firmy kupowały serwery, instalowały je we własnych serwerowniach, wymieniały uszkodzone części, planowały zasilanie i chłodzenie oraz czekały na nowy sprzęt, gdy brakowało miejsca.
+
+00:02:34.720 --> 00:02:37.520
+Dawało to kontrolę, ale wiązało się też z ogromem pracy.
+
+00:02:37.760 --> 00:02:39.040
+Azure zmienia ten układ.
+
+00:02:39.220 --> 00:02:41.200
+Azure nadal jest właścicielem centrum danych.
+
+00:02:41.380 --> 00:02:46.180
+Azure zajmuje się budynkiem, zasilaniem, chłodzeniem, naprawami sprzętu i platformą obsługującą maszyny wirtualne.
+
+00:02:46.380 --> 00:02:49.980
+Twoja organizacja nie otrzymuje serwera pocztą ani nie wymienia dysków o północy.
+
+00:02:50.220 --> 00:02:54.040
+Zamiast tego rezerwujesz pojemność fizycznego serwera Azure dla własnych obciążeń.
+
+00:02:54.180 --> 00:02:55.620
+Ten złoty środek ma znaczenie.
+
+00:02:55.900 --> 00:03:01.600
+Zyskujesz większą kontrolę niż w przypadku zwykłej współdzielonej maszyny, podczas gdy Azure zarządza zapleczem centrum danych.
+
+00:03:01.600 --> 00:03:04.980
+Co dokładnie otrzymujesz, tworząc dedykowany host Azure?
+
+00:03:05.720 --> 00:03:08.080
+Czym właściwie jest dedykowany host Azure?
+
+00:03:08.280 --> 00:03:09.760
+Oto najprostsza definicja.
+
+00:03:10.000 --> 00:03:15.440
+Dedykowany host Azure to fizyczny serwer w centrum danych Azure, który jest przypisany do jednej subskrypcji.
+
+00:03:15.660 --> 00:03:16.360
+Tylko jednej.
+
+00:03:16.500 --> 00:03:18.020
+To wersja w prostych słowach.
+
+00:03:18.240 --> 00:03:22.580
+Nadal tworzysz zwykłe maszyny wirtualne Azure, które działają na warstwie wirtualizacji.
+
+00:03:22.820 --> 00:03:28.660
+Nie logujesz się bezpośrednio do serwera typu Bar Metal, ani nie instalujesz systemu operacyjnego na maszynie fizycznej samodzielnie.
+
+00:03:28.660 --> 00:03:35.060
+Zamiast tego Azure udostępnia Twojej subskrypcji prywatną pulę zasobów fizycznych i żaden inny klient nie może umieścić swoich maszyn na tym hoście.
+
+00:03:35.240 --> 00:03:39.580
+Pomyśl o tym nie jak o posiadaniu budynku, ale jak o zarezerwowaniu prywatnego piętra w pełni zarządzanym biurowcu.
+
+00:03:39.760 --> 00:03:41.360
+Azure jest właścicielem wieżowca.
+
+00:03:41.540 --> 00:03:45.660
+Azure zapewnia zasilanie, chłodzenie, sieć, ochronę przy wejściu oraz naprawy w razie awarii sprzętu.
+
+00:03:45.840 --> 00:03:49.840
+Twoja firma rezerwuje to piętro, a następnie decyduje, które zespoły zajmą znajdujące się tam pomieszczenia.
+
+00:03:50.000 --> 00:03:52.020
+To prywatne piętro to właśnie dedykowany host.
+
+00:03:52.020 --> 00:03:53.660
+Kluczowym słowem jest host.
+
+00:03:53.840 --> 00:03:58.760
+Host to maszyna fizyczna, która dostarcza rdzenie procesora, pamięć i inne zasoby dla maszyn wirtualnych.
+
+00:03:58.940 --> 00:04:02.640
+W przypadku standardowej maszyny wirtualnej Azure system sam dobiera odpowiedni host w tle.
+
+00:04:02.840 --> 00:04:07.320
+W przypadku dedykowanego hosta Azure tworzysz go jako zasób i umieszczasz na nim kompatybilne maszyny wirtualne.
+
+00:04:07.560 --> 00:04:11.500
+Zyskujesz więc wgląd w warstwę fizyczną, nie przejmując obowiązków związanych z obsługą centrum danych.
+
+00:04:11.720 --> 00:04:14.280
+Jeden host może obsługiwać więcej niż jedną maszynę wirtualną.
+
+00:04:14.280 --> 00:04:19.720
+Możesz na przykład umieścić kilka serwerów aplikacji, serwer bazy danych i serwer testowy na tym samym dedykowanym hoście.
+
+00:04:19.960 --> 00:04:25.560
+Dopóki host ma wystarczająco dużo miejsca, maszyny wirtualne mogą mieć różne rozmiary, ale muszą pochodzić z rodziny rozmiarów obsługiwanej przez hosta.
+
+00:04:25.680 --> 00:04:27.720
+Ten ostatni szczegół często wprawia w zakłopotanie.
+
+00:04:27.920 --> 00:04:31.720
+Nie można utworzyć dedykowanego hosta i zakładać, że uruchomi się na nim każdy rozmiar maszyny wirtualnej Azure.
+
+00:04:31.920 --> 00:04:36.780
+SKU hosta, czyli nazwa typu hosta w Azure odpowiada konkretnej rodzinie maszyn wirtualnych i typowi sprzętu.
+
+00:04:36.780 --> 00:04:41.380
+Jeśli twój host obsługuje jedną rodzinę, podczas jego zapełniania wybierasz rozmiary maszyn z tej właśnie rodziny.
+
+00:04:41.580 --> 00:04:44.320
+Wyobraź sobie parking zbudowany z myślą o zwykłych samochodach.
+
+00:04:44.520 --> 00:04:49.200
+Możesz zaparkować tam auta kompaktowe, sedany i SUV Y, jeśli spełniają zasady danego parkingu.
+
+00:04:49.380 --> 00:04:52.740
+Ale nie wiedziesz ciężarówką dostawczą do garażu, który nie został do tego przystosowany.
+
+00:04:52.940 --> 00:04:54.520
+To samo odnosi się do tej sytuacji.
+
+00:04:54.760 --> 00:04:57.820
+W miarę umieszczania maszyn wirtualnych wykorzystujesz pozostałą pojemność hosta.
+
+00:04:58.000 --> 00:05:01.320
+Jeśli host ma miejsce, można na nim uruchomić kolejną kompatybilną maszynę wirtualną.
+
+00:05:01.320 --> 00:05:07.400
+Jeśli hostowi zabraknie dostępnego procesora lub pamięci, Azure nie zmieści na nim kolejnej maszyny, nawet jeśli byś chciał ją dodać.
+
+00:05:07.560 --> 00:05:11.940
+Dedykowany host nie oznacza też, że jedna maszyna wirtualna automatycznie otrzymuje wszystkie zasoby serwera.
+
+00:05:12.040 --> 00:05:15.120
+To ty wybierasz, jak podzielić pojemność hosta między swoje maszyny wirtualne.
+
+00:05:15.340 --> 00:05:18.160
+Jedna firma może umieścić na hoście kilka dużych maszyn wirtualnych.
+
+00:05:18.360 --> 00:05:20.660
+Inna może uruchomić dużą liczbę mniejszych maszyn.
+
+00:05:20.800 --> 00:05:26.540
+Oba podejścia wykorzystują ten sam podstawowy model, jeden fizyczny serwer podzielony na maszyny wirtualne dla jednej organizacji.
+
+00:05:26.540 --> 00:05:30.620
+Zanim utworzysz fizyczne hosty, zazwyczaj tworzysz coś, co nazywa się grupą hostów.
+
+00:05:30.820 --> 00:05:33.160
+Grupa hostów to kontener dla dedykowanych hostów.
+
+00:05:33.320 --> 00:05:39.140
+Informuje ona Azure, gdzie te hosty przynależą, na przykład do wybranego regionu Azure oraz strefy dostępności, jeśli z niej korzystasz.
+
+00:05:39.320 --> 00:05:43.960
+Grupę hostów można postrzegać jako etykietę na zestawie zarezerwowanych pięter wewnątrz jednej lokalizacji Azure.
+
+00:05:44.160 --> 00:05:49.500
+Utrzymuje ona powiązane hosty razem z perspektywy zarządzania, dostarczając Azure informacji o tym, gdzie powinny się znajdować.
+
+00:05:49.720 --> 00:05:54.340
+Grupa hostów nie uruchamia twojej aplikacji, robi to host, a maszyna wirtualna obsługuje system operacyjny i aplikacje.
+
+00:05:54.340 --> 00:05:57.580
+Brzmi to jak wiele warstw, ale łatwiej to zrozumieć, gdy zobaczysz odpowiednią kolejność.
+
+00:05:57.760 --> 00:05:59.100
+Najpierw tworzysz grupę hostów.
+
+00:05:59.300 --> 00:06:01.660
+Wewnątrz niej tworzysz jednego lub więcej dedykowanych hostów.
+
+00:06:01.860 --> 00:06:05.120
+Następnie tworzysz kompatybilne maszyny wirtualne i umieszczasz je na tych hostach.
+
+00:06:05.320 --> 00:06:11.360
+Możesz wybrać konkretnego hosta dla maszyny wirtualnej lub w niektórych konfiguracjach pozwolić Azure na wybór dostępnego hosta w grupie.
+
+00:06:11.580 --> 00:06:16.440
+Oznacza to, że dedykowany host daje kontrolę nad rozmieszczeniem, ale nie eliminuje Azure z tego procesu.
+
+00:06:16.600 --> 00:06:20.620
+Azure nadal zarządza platformą, monitoruje stan hostów i dba o działanie centrum danych.
+
+00:06:20.620 --> 00:06:25.000
+Wybierasz tylko miejsce docelowe swoich maszyn wirtualnych w ramach zarezerwowanej już pojemności.
+
+00:06:25.200 --> 00:06:32.940
+Teraz złóżmy wszystko w całość, ponieważ grupy hostów, hosty, maszyny wirtualne, strefy i domeny błędów rozwiązują różne aspekty problemu.
+
+00:06:33.120 --> 00:06:35.400
+Jak dopasować do siebie te elementy konstrukcyjne?
+
+00:06:35.600 --> 00:06:39.360
+Jak więc skonfigurować to w sposób odporny na awarię pojedynczego elementu sprzętowego?
+
+00:06:39.640 --> 00:06:40.840
+Zacznij od grupy hostów.
+
+00:06:41.000 --> 00:06:45.140
+Tworząc grupę hostów wybierasz region Azure, taki jak Europa Zachodnia lub Wschodnie Stany Zjednoczone.
+
+00:06:45.340 --> 00:06:49.540
+Umieszcza to grupę w szerszej lokalizacji Azure, gdzie będą działać Twoje maszyny wirtualne i usługi pomocnicze.
+
+00:06:49.540 --> 00:06:51.600
+Możesz również wybrać strefę dostępności.
+
+00:06:51.860 --> 00:06:55.440
+Strefa dostępności to oddzielna fizyczna lokalizacja wewnątrz jednego regionu Azure.
+
+00:06:55.660 --> 00:06:58.640
+Każda strefa korzysta z własnego zasilania, chłodzenia i sprzętu sieciowego.
+
+00:06:58.900 --> 00:07:01.600
+Jeśli problem dotknie jedną strefę, inna może kontynuować działanie.
+
+00:07:01.760 --> 00:07:04.040
+Oznacza to, że grupa hostów należy do jednej strefy.
+
+00:07:04.260 --> 00:07:07.680
+Wybierając umieszczenie w strefie, nie można rozmieścić jednej grupy hostów w kilku strefach.
+
+00:07:07.880 --> 00:07:11.740
+Jeśli aplikacja musi działać w strefie pierwszej i drugiej, tworzysz oddzielne grupy hostów.
+
+00:07:11.940 --> 00:07:14.400
+Jedna grupa trafia do strefy pierwszej, druga do strefy drugiej.
+
+00:07:14.400 --> 00:07:17.940
+Następnie dodajesz hosty do każdej grupy i rozdzielasz między nie swoje maszyny wirtualne.
+
+00:07:18.100 --> 00:07:24.140
+Brzmi to jak dodatkowa konfiguracja, bo nią jest, ale to Ty decydujesz, gdzie przebiegają granice fizyczne, zanim wymusi to awaria.
+
+00:07:24.420 --> 00:07:27.540
+Po utworzeniu grupy hostów tworzysz w niej dedykowane hosty.
+
+00:07:27.920 --> 00:07:34.100
+Każdy host odpowiada fizycznemu serwerowi w centrum danych Azure, a Azure rezerwuje tę wydajność podczas tworzenia hosta.
+
+00:07:34.260 --> 00:07:37.560
+Typ hosta wybierasz w oparciu o rodzinę maszyn wirtualnych, z której zamierzasz korzystać.
+
+00:07:37.700 --> 00:07:40.620
+Następnie Azure udostępnia serwer, na którym mogą działać zgodne maszyny wirtualne.
+
+00:07:40.620 --> 00:07:51.460
+Na tym etapie planuj z wyprzedzeniem. Jeśli Twoja aplikacja używa dziś jednej rodziny maszyn wirtualnych, ale później może wymagać innej, co może wiązać się z innym typem hosta, pamiętaj, że host nie zmieni się w inny typ sprzętu po jego utworzeniu.
+
+00:07:51.720 --> 00:07:55.620
+Dlatego wybór typu hosta zaczyna się od rozmiarów maszyn wirtualnych, których faktycznie potrzebują Twoje obciążenia.
+
+00:07:55.860 --> 00:07:58.160
+Gdy hosty są gotowe, umieszczasz na nich maszyny wirtualne.
+
+00:07:58.380 --> 00:08:01.420
+Możesz wybrać konkretny host, jeśli chcesz mieć bezpośrednią kontrolę nad umieszczeniem.
+
+00:08:01.420 --> 00:08:11.060
+Na przykład możesz zdecydować, że jedna maszyna wirtualna aplikacji powinna działać na hoście, a inna na hoście B Azure może również umieszczać maszyny automatycznie w grupie hostów, gdy włączone jest automatyczne rozmieszczanie.
+
+00:08:11.240 --> 00:08:16.500
+W takim przypadku wskazujesz Azure grupę hostów, a Azure wybiera dostępny host, który ma wystarczającą ilość wolnych zasobów.
+
+00:08:16.700 --> 00:08:20.640
+Nadal pozostajesz w ramach zarezerwowanego sprzętu, ale to Azure podejmuje ostateczną decyzję o umieszczeniu.
+
+00:08:20.840 --> 00:08:21.940
+Oba podejścia działają.
+
+00:08:22.140 --> 00:08:25.440
+Ręczne rozmieszczanie zapewnia wyraźny wgląd w to, gdzie dokładnie działa każda maszyna wirtualna.
+
+00:08:25.440 --> 00:08:31.640
+Automatyczne rozmieszczanie może zmniejszyć nakład pracy, gdy masz wiele hostów i zgodne maszyny wirtualne, ale nadal potrzebujesz wystarczającej ilości wolnego miejsca na tych hostach.
+
+00:08:31.780 --> 00:08:34.480
+Azure sprawdza wydajność przy uruchamianiu każdej maszyny wirtualnej.
+
+00:08:34.700 --> 00:08:39.500
+Host może mieć wolne moce obliczeniowe, ale maszyna wirtualna musi też pasować do rodziny rozmiarów obsługiwanej przez hosta.
+
+00:08:39.660 --> 00:08:42.120
+Umieszczenie to zatem coś więcej niż tylko znalezienie wolnego miejsca.
+
+00:08:42.340 --> 00:08:44.840
+Maszyna wirtualna musi być zgodna z typem zarezerwowanego serwera.
+
+00:08:45.000 --> 00:08:47.380
+Strefy chronią przed problemami dotykającymi większych obszarów.
+
+00:08:47.560 --> 00:08:50.100
+Domeny awarii pomagają w przypadku mniejszych problemów sprzętowych.
+
+00:08:50.100 --> 00:08:52.720
+Pomyśl o rzędach szaf serwerowych w centrum danych.
+
+00:08:52.940 --> 00:08:59.720
+Domena awarii rozdziela hosty na różne fizyczne grupy szaf, więc problem na poziomie jednej szafy rzadziej wpływa na wszystkie hosty w projekcie.
+
+00:08:59.920 --> 00:09:03.240
+Tworząc grupę hostów wybierasz liczbę potrzebnych domen awarii.
+
+00:09:03.400 --> 00:09:06.920
+Następnie, tworząc hosty, przypisujesz każdego z nich do danej domeny awarii.
+
+00:09:07.080 --> 00:09:09.940
+Twoje maszyny wirtualne nie potrzebują własnych ustawień domen awarii.
+
+00:09:09.960 --> 00:09:12.020
+To host przenosi te decyzje o umiejscowieniu.
+
+00:09:12.220 --> 00:09:13.740
+Ważny jest tutaj pewien szczegół.
+
+00:09:13.740 --> 00:09:20.500
+Dwa hosty przypisane do różnych domen awarii zyskują separację, ale hosty w tej samej domenie nie są automatycznie umieszczane obok siebie.
+
+00:09:20.780 --> 00:09:25.060
+Domena awarii służy ograniczaniu ryzyka wspólnej awarii, a nie umieszczaniu maszyn blisko siebie.
+
+00:09:25.260 --> 00:09:26.740
+Posłużmy się prostym przykładem.
+
+00:09:26.900 --> 00:09:29.880
+Wyobraź sobie, że Twoja firma korzysta z wewnętrznej aplikacji do składania zamówień.
+
+00:09:30.020 --> 00:09:35.040
+Posiada ona dwie maszyny wirtualne realizujące to samo zadanie, a moduł równoważenia obciążenia kieruje użytkowników do dostępnej maszyny.
+
+00:09:35.180 --> 00:09:36.560
+Tworzysz dwa dedykowane hosty.
+
+00:09:36.760 --> 00:09:38.520
+Host A trafia do domeny awarii numer 1.
+
+00:09:38.760 --> 00:09:40.520
+Host B trafia do domeny awarii numer 2.
+
+00:09:40.520 --> 00:09:43.360
+Następnie umieszczasz po jednej maszynie wirtualnej na każdym hoście.
+
+00:09:43.560 --> 00:09:51.540
+Jeśli Azure musi naprawić sprzęt wpływający na hosta, a maszyna na nim może być chwilowo niedostępna, ale druga maszyna działa dalej na hoście B, więc pracownicy mogą składać zamówienia.
+
+00:09:51.780 --> 00:09:53.180
+Taki jest cel tego projektu.
+
+00:09:53.340 --> 00:09:55.700
+Nie kupujesz dwóch hostów, bo lubisz za nie płacić.
+
+00:09:55.900 --> 00:10:01.520
+Używasz osobnych hostów, ponieważ druga kopia aplikacji pomaga tylko wtedy, gdy nie zależy od tej samej maszyny fizycznej.
+
+00:10:01.680 --> 00:10:03.940
+Ta sama zasada dotyczy stref dostępności.
+
+00:10:03.940 --> 00:10:12.640
+Jeśli umieścisz jedną maszynę wirtualną w grupie hostów w strefie pierwszej, a drugą w grupie w strefie drugiej, zyskasz ochronę przed problemami dotykającymi całej strefy.
+
+00:10:12.880 --> 00:10:18.840
+Wymaga to lepszego planowania, a aplikacja musi obsługiwać uruchamianie w kilku miejscach, ale tworzy szersze granice separacji.
+
+00:10:19.040 --> 00:10:21.320
+Elementy składowe tworzą więc prosty porządek.
+
+00:10:21.320 --> 00:10:35.460
+Wybierz region, stwórz jedną lub więcej grup hostów, użyj stref, gdy aplikacja potrzebuje separacji między fizycznymi lokalizacjami Azure, dodaj dedykowane hosty i rozmieśc je w domenach awarii, gdy potrzebujesz separacji na poziomie szaf, a następnie rozprosz maszyny wirtualne, aby jeden host nie obsługiwał wszystkich kopii aplikacji.
+
+00:10:35.620 --> 00:10:39.880
+Prywatny host daje większą kontrolę nad umiejscowieniem, ale sprzęt nadal może wymagać naprawy.
+
+00:10:40.000 --> 00:10:42.600
+Izolacja, bezpieczeństwo i kontrola nad konserwacją.
+
+00:10:42.820 --> 00:10:45.500
+Porozmawiajmy o tym, co faktycznie zmienia izolacja fizyczna.
+
+00:10:45.500 --> 00:10:51.240
+Twoje maszyny wirtualne na dedykowanym hoście nie dzielą tego serwera fizycznego z maszynami wirtualnymi innych klientów Azure.
+
+00:10:51.460 --> 00:10:56.540
+Jeśli Twój zespół ma zasady dotyczące sprzętu jednodzierżawnego, daje to jasną odpowiedź podczas przeglądu bezpieczeństwa.
+
+00:10:56.680 --> 00:10:59.980
+Te obciążenia działają na zasobach zarezerwowanych wyłącznie dla Twojej organizacji.
+
+00:11:00.140 --> 00:11:05.020
+To czysta jednostka, na którą możesz wskazać, gdy firma audytorska, polityka firmy lub regulator wymagają separacji na poziomie hosta.
+
+00:11:05.140 --> 00:11:09.680
+Ale jest pewien szczegół, sprzęt dedykowany to nie to samo, co pełna kontrola nad wszystkim, co znajduje się poniżej.
+
+00:11:09.680 --> 00:11:12.580
+Azure nadal zarządza centrum danych i platformą fizyczną.
+
+00:11:12.580 --> 00:11:18.920
+Microsoft zajmuje się zasilaniem, chłodzeniem, siecią uszkodzonymi komponentami i warstwą wirtualizacji, dzięki której działają Twoje maszyny.
+
+00:11:19.140 --> 00:11:22.800
+Możesz wybrać hosta dla swoich obciążeń, ale nie stajesz się operatorem centrum danych.
+
+00:11:22.960 --> 00:11:23.940
+To istotna różnica.
+
+00:11:24.200 --> 00:11:26.500
+Twoja odpowiedzialność za bezpieczeństwo pozostaje taka sama.
+
+00:11:26.740 --> 00:11:29.240
+Nadal musisz chronić system operacyjny wewnątrz każdej maszyny wirtualnej.
+
+00:11:29.440 --> 00:11:32.760
+Nadal zarządzasz tożsamościami, regułami sieciowymi i aktualizacjami wewnątrz systemu operacyjnego gościa.
+
+00:11:32.980 --> 00:11:35.000
+Nadal kontrolujesz dostęp do swoich aplikacji i danych.
+
+00:11:35.000 --> 00:11:37.500
+Dedykowany host zmienia miejsce, w którym działa maszyna wirtualna.
+
+00:11:37.640 --> 00:11:39.580
+Nie załata za Ciebie niezabezpieczonej maszyny wirtualnej.
+
+00:11:39.720 --> 00:11:41.180
+Ta część pozostaje Twoim zadaniem.
+
+00:11:41.380 --> 00:11:43.920
+Niektóre obciążenia wymagają szczególnej dbałości o czas konserwacji.
+
+00:11:44.100 --> 00:11:50.360
+Azure od czasu do czasu aktualizuje platformę pod Twoimi maszynami, aby poprawić niezawodność, wydajność, bezpieczeństwo lub dodać obsługę nowych funkcji.
+
+00:11:50.560 --> 00:11:55.620
+Większość prac konserwacyjnych powoduje niewielkie lub żadne zakłócenia, ale niektóre aplikacje odczują nawet krótką przerwę.
+
+00:11:55.820 --> 00:11:57.360
+System transakcyjny może to odczuć.
+
+00:11:57.480 --> 00:11:58.880
+System fabryczny może to odczuć.
+
+00:11:58.880 --> 00:12:00.940
+Precyzyjny proces biznesowy może to odczuć.
+
+00:12:01.140 --> 00:12:04.920
+Dedykowany host zapewnia kontrolę nad terminami obsługiwanej konserwacji platformy.
+
+00:12:05.120 --> 00:12:11.020
+Możesz odroczyć regularną aktualizację i zastosować ją w wybranym przez zespół momencie w ramach 35-dniowego okna konserwacyjnego.
+
+00:12:11.260 --> 00:12:12.800
+Daje to przestrzeń na przygotowania.
+
+00:12:13.080 --> 00:12:18.300
+Może powiadomisz wcześniej użytkowników, przeniesiesz ruch na inną kopię aplikacji albo zaplanujesz pracę w spokojniejszym okresie.
+
+00:12:18.480 --> 00:12:20.220
+Nie chodzi o to, że konserwacja znika.
+
+00:12:20.220 --> 00:12:23.620
+Chodzi o to, że możesz wybrać jej czas w ramach okna dozwolonego przez Azure.
+
+00:12:23.840 --> 00:12:26.940
+Gdy to okno się kończy, Azure przeprowadza oczekującą konserwację.
+
+00:12:26.940 --> 00:12:30.240
+Traktuj to więc jako kontrolowane planowanie, a nie przycisk trwałego pomijania.
+
+00:12:30.440 --> 00:12:33.340
+Istnieje jeszcze jeden szczegół, który wpływa na projektowanie aplikacji.
+
+00:12:33.580 --> 00:12:36.160
+Dedykowany host Azure nie obsługuje migracji na żywo.
+
+00:12:36.380 --> 00:12:41.880
+W niektórych współdzielonych konfiguracjach Azure może przenieść działającą maszynę wirtualną na inny sprzęt z niewielką lub zerową zauważalną przerwą.
+
+00:12:42.100 --> 00:12:43.800
+Dedykowane hosty działają inaczej.
+
+00:12:43.800 --> 00:12:51.780
+Jeśli na hoście bazowym wystąpi awaria, Azure może dokonać automatycznej naprawy, przenosząc hosta i jego maszyny na sprawny sprzęt, a następnie restartując te maszyny.
+
+00:12:51.920 --> 00:12:53.880
+Ten proces wiąże się z krótkim przestojem.
+
+00:12:53.880 --> 00:13:01.680
+Host powraca z tymi samymi podstawowymi ustawieniami umieszczenia, regionem, grupą hostów, domeną błędów i typem hosta, ale maszyny wirtualne muszą zostać zrestartowane w ramach odzyskiwania.
+
+00:13:01.880 --> 00:13:06.260
+Podczas tworzenia hosta możesz również wybrać, czy Azure ma go automatycznie zastąpić po awarii.
+
+00:13:06.460 --> 00:13:14.720
+Zespoły z rygorystycznymi wymogami zgodności mogą zdecydować, by nie pozwalać Azure na automatyczną wymianę hosta, ponieważ potrzebują silniejszego powiązania między zasobem hosta a maszyną fizyczną.
+
+00:13:14.920 --> 00:13:17.120
+Taki wybór wiąże się również z większą odpowiedzialnością.
+
+00:13:17.120 --> 00:13:20.820
+Jeśli host nie może się odzyskać, konieczne może być samodzielne utworzenie nowego hosta i przeniesienie na niego maszyn wirtualnych.
+
+00:13:20.960 --> 00:13:23.740
+Nie planuj więc pracy w oparciu o założenie, że jeden dedykowany host nigdy nie ulegnie awarii.
+
+00:13:23.900 --> 00:13:26.040
+Zaplanuj tak, aby aplikacja przetrwała awarię hosta.
+
+00:13:26.200 --> 00:13:28.320
+Uruchamiaj kopię ważnych obciążeń na oddzielnych hostach.
+
+00:13:28.500 --> 00:13:30.400
+Stosuj równoważenie obciążenia, gdzie jest to wskazane.
+
+00:13:30.540 --> 00:13:32.620
+Przetestuj, czy aplikacja uruchamia się poprawnie po restarcie.
+
+00:13:32.820 --> 00:13:37.840
+Miej przygotowane kopie zapasowe i plany odzyskiwania, ponieważ izolacja fizyczna nie eliminuje standardowych zagrożeń związanych z uruchamianiem oprogramowania.
+
+00:13:37.840 --> 00:13:41.760
+Gdy już zarezerwujesz cały fizyczny serwer, kolejne pytanie staje się bardzo praktyczne.
+
+00:13:41.980 --> 00:13:45.280
+Za co płacisz i jak dużą część tego serwera faktycznie wykorzystasz?
+
+00:13:45.680 --> 00:13:47.720
+Ceny, licencje i pułapka pojemności.
+
+00:13:47.960 --> 00:13:51.520
+W przypadku zwykłej maszyny wirtualnej Azure zazwyczaj myślisz kategoriami cen za maszynę.
+
+00:13:51.700 --> 00:13:55.860
+Wybierasz rozmiar, korzystasz z niej tak długo, jak potrzebujesz i płacisz za użycie obliczeniowe tej maszyny.
+
+00:13:56.080 --> 00:13:57.880
+Dedykowany host zmienia to podejście.
+
+00:13:58.120 --> 00:14:03.420
+Płacisz za sam fizyczny host, niezależnie od tego, czy działa na nim jedna maszyna, 10 kompatybilnych maszyn, czy żadna.
+
+00:14:03.420 --> 00:14:08.720
+Azure wystawia rachunek za hosta, dopóki jest on przydzielony, ponieważ zarezerwował tę fizyczną pojemność dla twojej organizacji.
+
+00:14:08.860 --> 00:14:10.420
+To właśnie jest pułapka pojemności.
+
+00:14:10.680 --> 00:14:14.200
+Wyobraź sobie, że rezerwujesz dużą salę konferencyjną na cały dzień, a przychodzą tylko dwie osoby.
+
+00:14:14.460 --> 00:14:15.800
+Sala nadal kosztuje tyle samo.
+
+00:14:16.060 --> 00:14:17.800
+Dedykowany host działa bardzo podobnie.
+
+00:14:18.140 --> 00:14:21.240
+Niewykorzystana moc procesora i pamięć nie obniżają rachunku za hosta.
+
+00:14:21.440 --> 00:14:27.720
+Maszyny wirtualne umieszczone na tym hoście nadal widnieją na rachunku Azure, ale ich koszt obliczeniowy wynosi zero, ponieważ za hosta już zapłaciłeś.
+
+00:14:27.900 --> 00:14:28.640
+Nadal kosztuje.
+
+00:14:28.820 --> 00:14:30.220
+Użycie może nadal kosztować.
+
+00:14:30.220 --> 00:14:32.660
+Licencje na oprogramowanie również mogą nadal kosztować.
+
+00:14:32.800 --> 00:14:36.100
+Nie interpretuj więc zerowej ceny zaobliczenia maszyny wirtualnej jako zerowego kosztu.
+
+00:14:36.260 --> 00:14:39.600
+Oznacza to jedynie, że opłata zaobliczenia przeniosła się z poszczególnych maszyn wirtualnych na hosta.
+
+00:14:39.780 --> 00:14:42.800
+Zanim utworzysz hosta, sporządź listę maszyn wirtualnych, które mają na nim działać.
+
+00:14:42.960 --> 00:14:46.420
+Sprawdź ich rodzinę, wymagania procesora i całkowitą pojemność, jaką zajmą.
+
+00:14:46.620 --> 00:14:50.480
+Następnie porównaj ten plan z pojemnością typu hosta dostępnego w twoim regionie Azure.
+
+00:14:50.680 --> 00:14:52.960
+To nie jest zakup, który można oprzeć na domysłach.
+
+00:14:52.960 --> 00:14:57.280
+Host obsługuje maszyny wirtualne z odpowiadającej mu rodziny i ma ustaloną ilość pojemności.
+
+00:14:57.540 --> 00:15:01.940
+Możesz łączyć różne kompatybilne rozmiary maszyn wirtualnych, ale każda dodana maszyna zajmuje część hosta.
+
+00:15:02.140 --> 00:15:04.500
+Gdy zabraknie pojemności, kolejna maszyna wirtualna się nie zmieści.
+
+00:15:04.700 --> 00:15:06.460
+Istnieje druga kwestia związana z planowaniem.
+
+00:15:06.680 --> 00:15:09.080
+Nie można zmienić rozmiaru dedykowanego hosta po jego utworzeniu.
+
+00:15:09.340 --> 00:15:14.340
+Jeśli później będziesz potrzebować innego typu hosta lub generacji sprzętu, musisz utworzyć nowy host i zaplanować przeniesienie maszyn wirtualnych.
+
+00:15:14.340 --> 00:15:19.020
+Oznacza to, że wybór hosta musi odpowiadać zarówno obecnym obciążeniom, jak i przewidywanym potrzebom w niedalekiej przyszłości.
+
+00:15:19.240 --> 00:15:22.120
+Dedykowany host często sprawdza się przy stabilnie działających obciążeniach.
+
+00:15:22.260 --> 00:15:25.620
+Być może masz grupę maszyn wirtualnych z Windows Server, które działają przez całą dobę.
+
+00:15:25.820 --> 00:15:29.320
+Być może masz obciążenia SQL Server, które już wymagają określonej ilości zasobów.
+
+00:15:29.480 --> 00:15:33.400
+Jeśli te maszyny wirtualne mogą w dużej mierze wypełnić hosta, cennik na poziomie hosta może być korzystny.
+
+00:15:33.560 --> 00:15:38.820
+Jeśli jednak twoje obciążenie zmienia się co tydzień lub działa tylko przez krótkie okresy, zwykła maszyna wirtualna Azure może być lepszym rozwiązaniem.
+
+00:15:38.820 --> 00:15:43.220
+Standardowe maszyny wirtualne dają większą swobodę skalowania bez ponoszenia kosztów za niewykorzystaną przestrzeń fizyczną.
+
+00:15:43.420 --> 00:15:45.420
+Licencjonowanie może zmienić kalkulację kosztów.
+
+00:15:45.540 --> 00:15:50.980
+Korzyść hybrydowa Azure pozwala kwalifikującym się klientom używać istniejących licencji Windows Server i SQL Server w Azure.
+
+00:15:51.220 --> 00:15:56.200
+W przypadku dedykowanego hosta może to obniżyć koszty oprogramowania, jeśli twoje licencje spełniają aktualne warunki.
+
+00:15:56.460 --> 00:15:58.200
+Słowo kwalifikujący się ma znaczenie.
+
+00:15:58.440 --> 00:16:05.060
+Licencjonowanie zależy od edycji produktu, typu licencji, software assurance lub równoważnych praw subskrypcji oraz zasad obowiązujących w twojej organizacji.
+
+00:16:05.060 --> 00:16:09.200
+Nie zakładaj, że każdą starą licencję można przenieść na dedykowany host w ten sam sposób.
+
+00:16:09.460 --> 00:16:21.440
+Dla niektórych organizacji licencje Windows Server Data Center lub SQL Server Enterprise z odpowiednimi prawami mogą zapewnić nieograniczone prawa do wirtualizacji na dedykowanym hoście po opłaceniu licencji na fizyczne rdzenie tego hosta.
+
+00:16:21.620 --> 00:16:22.800
+Oto proste wyjaśnienie.
+
+00:16:22.800 --> 00:16:31.760
+Zamiast licencjonować każdy serwer Windows lub SQL pojedynczo, można licencjonować fizyczne rdzenie hosta i uruchamiać tyle maszyn wirtualnych, ile host fizycznie pomieści.
+
+00:16:32.000 --> 00:16:36.720
+Może to mieć ogromne znaczenie, gdy jeden host obsługuje wiele maszyn wirtualnych z Windows Server lub SQL Server.
+
+00:16:36.920 --> 00:16:39.000
+Mimo to licencjonowanie nie zwiększa pojemności.
+
+00:16:39.280 --> 00:16:46.060
+Możesz mieć nieograniczone prawa do wirtualizacji na odpowiednich warunkach licencyjnych, ale host obsłuży tylko te maszyny, które mieszczą się w jego rzeczywistych limitach procesora i pamięci.
+
+00:16:46.280 --> 00:16:48.820
+Zasady licencjonowania zmieniają model kosztów oprogramowania.
+
+00:16:49.040 --> 00:16:51.560
+Nie zmieniają one jednego serwera w serwer o nieograniczonej mocy.
+
+00:16:51.560 --> 00:16:54.320
+Azure oferuje również rezerwacje dla dedykowanych hostów.
+
+00:16:54.500 --> 00:16:58.240
+Rezerwacja to długoterminowe zobowiązanie dotyczące określonego typu hosta i lokalizacji.
+
+00:16:58.480 --> 00:17:03.860
+Może obniżyć koszty hosta przy stałych, długoterminowych potrzebach, ale oznacza również zobowiązanie do dalszego korzystania z tej pojemności.
+
+00:17:04.120 --> 00:17:06.420
+Jest to rozsądne, gdy obciążenie jest stabilne.
+
+00:17:06.600 --> 00:17:11.480
+Jest to ryzykowne, gdy obciążenie może wkrótce zniknąć, zmienić rodzinę maszyn wirtualnych lub przenieść się do innego regionu.
+
+00:17:11.800 --> 00:17:15.500
+Skorzystaj z kalkulatora cen Azure dla wybranego regionu i typu hosta.
+
+00:17:15.500 --> 00:17:23.660
+Sprawdź bieżącą stronę z cenami dedykowanych hostów, a następnie zapytaj swojego przedstawiciela lub partnera Microsoft o zakres uprawnień Twoich obecnych licencji.
+
+00:17:23.900 --> 00:17:33.020
+Musisz znać pełny obraz, cenę hosta, pamięć masową, zużycie sieci, kopię zapasową, licencję na oprogramowanie, rezerwację i koszt zasobów, za które płacisz, ale z nich nie korzystasz.
+
+00:17:33.240 --> 00:17:36.180
+Dedykowany host może obniżyć koszty przy odpowiednim projekcie.
+
+00:17:36.180 --> 00:17:43.280
+Może również zmienić małą grupę maszyn wirtualnych w bardzo drogi prywatny serwer, więc planuj uważnie, aby wiedzieć, po której stronie tego równania się znajdujesz.
+
+00:17:43.580 --> 00:17:45.880
+Kiedy dedykowany host pasuje, a kiedy nie.
+
+00:17:46.340 --> 00:17:50.480
+Dziś porozmawiamy o tym, kiedy Azure Dedicated Host ma sens, a kiedy nie.
+
+00:17:50.660 --> 00:17:51.960
+Pomyśl o tym w ten sposób.
+
+00:17:52.220 --> 00:17:58.420
+Wyobraź sobie, że Twoja firma ma zasadę, według której serwery muszą być fizycznie oddzielone od innych lub wymaga tego umowa z klientem.
+
+00:17:58.640 --> 00:18:00.660
+Dedykowany host zapewnia taką separację.
+
+00:18:00.840 --> 00:18:03.020
+To jak wynajęcie całego domu zamiast mieszkania.
+
+00:18:03.020 --> 00:18:08.180
+Masz pełną kontrolę nad budynkiem, ale płacisz za całą przestrzeń, niezależnie od tego, czy używasz każdego pokoju.
+
+00:18:08.480 --> 00:18:11.440
+Licencjonowanie również może skłonić Cię do wyboru dedykowanego hosta.
+
+00:18:11.640 --> 00:18:19.800
+Jeśli masz już licencję na Windows Server lub SQL Server i używasz stałej liczby maszyn wirtualnych, ceny na poziomie hosta mogą przynieść oszczędności, ale jest pewien haczyk.
+
+00:18:19.980 --> 00:18:24.220
+Musisz uruchomić wystarczającą liczbę maszyn wirtualnych, aby zapełnić serwer, inaczej rachunek się nie opłaca.
+
+00:18:24.400 --> 00:18:25.060
+Kolejna sprawa.
+
+00:18:25.200 --> 00:18:27.760
+Twoja aplikacja musi sprawnie obsługiwać konserwację.
+
+00:18:27.760 --> 00:18:33.720
+Dedykowany host pozwala kontrolować czas aktualizacji, ale jeśli czas pracy ma znaczenie, aplikacja powinna działać na co najmniej dwóch hostach.
+
+00:18:33.920 --> 00:18:36.740
+Jeden host jest wyłączany na czas aktualizacji, a drugi pracuje dalej.
+
+00:18:36.960 --> 00:18:39.680
+Z drugiej strony dedykowany host nie sprawdza się w każdym scenariuszu.
+
+00:18:39.880 --> 00:18:43.540
+Jeśli masz tylko jedną lub dwie małe maszyny wirtualne, które często zmieniasz, to prawdopodobnie przesada.
+
+00:18:43.740 --> 00:18:46.520
+Podobnie w przypadku krótkoterminowych projektów, które szybko się kończą.
+
+00:18:46.680 --> 00:18:52.100
+W takich przypadkach zwykłe maszyny wirtualne Azure są prostsze i tańsze, ponieważ płacisz za zużyte zasoby, a nie za cały serwer.
+
+00:18:52.100 --> 00:18:53.700
+Oto szybka lista kontrolna.
+
+00:18:53.900 --> 00:18:55.080
+Zadaj sobie trzy pytania.
+
+00:18:55.280 --> 00:18:58.280
+Czy naprawdę potrzebujesz fizycznego serwera dedykowanego tylko dla Ciebie?
+
+00:18:58.400 --> 00:19:01.860
+Czy Twoje maszyny wirtualne wykorzystają wystarczająco dużo zasobów hosta, aby uzasadnić koszt?
+
+00:19:01.960 --> 00:19:04.640
+Czy Twoja aplikacja przetrwa, jeśli jeden host stanie się niedostępny?
+
+00:19:04.780 --> 00:19:08.140
+Jeśli odpowiedź na pierwsze pytanie brzmi nie, zacznij od zwykłych maszyn wirtualnych.
+
+00:19:08.340 --> 00:19:10.660
+Jeśli odpowiedź na drugie brzmi nie, bądź ostrożny.
+
+00:19:10.880 --> 00:19:14.060
+Możesz rozwiązać problem techniczny, tworząc jednocześnie problem budżetowy.
+
+00:19:14.400 --> 00:19:16.580
+Podsumowując, wybierz odpowiedni poziom kontroli.
+
+00:19:16.580 --> 00:19:18.120
+Oto najważniejszy wniosek.
+
+00:19:18.260 --> 00:19:23.500
+Twój dostawca udostępnia Ci prywatny serwer fizyczny w chmurze, ale płacisz za niego niezależnie od tego, czy go wykorzystujesz.
+
+00:19:23.700 --> 00:19:26.380
+Dopasuj więc narzędzie do swojego obciążenia, a nie odwrotnie.
+
+00:19:26.580 --> 00:19:28.700
+Dziękuję za wysłuchanie Microsoft Knowledge Nugget.
+
+00:19:28.880 --> 00:19:29.980
+Nazywam się Mirko Peters.
+
+00:19:30.220 --> 00:19:32.940
+Jeśli to pomogło, zasubskrybuj M365FM.
+
+00:19:33.080 --> 00:19:39.940
+W następnym odcinku omówimy, jak wybrać opcję obliczeniową Azure, która faktycznie pasuje do Twojego obciążenia, abyś nie płacił za pustą przestrzeń serwerową.

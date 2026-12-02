@@ -1,0 +1,1777 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.780
+Ihr Tendit erhält eine Standardumgebung, in der jeder lizenzierte Benutzer Anwendungen erstellen kann.
+
+00:00:04.040 --> 00:00:07.200
+Dies ist jedoch die Umgebung, für die Microsoft empfiehlt sie nicht, für produktive Arbeitsabläufe zu nutzen.
+
+00:00:07.460 --> 00:00:12.580
+Willkommen beim M32160FM-Podcast, wo wir die Menschen, Ideen und Technologien erkunden, die die Zukunft der Arbeit prägen.
+
+00:00:13.100 --> 00:00:18.060
+Heute sprechen wir über Power-Plattform-Umgebungen und warum der Container, in dem sie bauen, bestimmt, was ihre App leisten kann.
+
+00:00:18.640 --> 00:00:21.800
+Jede Umgebung verwaltet ihre eigenen Daten und Apps können diese Grenze nicht überschreiten.
+
+00:00:22.080 --> 00:00:24.620
+Am Ende werden sie wissen, welche Umgebung sie wählen sollten und warum.
+
+00:00:26.020 --> 00:00:27.260
+Was eine Umgebung eigentlich ist?
+
+00:00:27.260 --> 00:00:32.840
+Eine Power-Plattform-Umgebung ist ein Bereich, in dem ihre Geschäftsdaten, Apps, Chatbots und Flows gemeinsam existieren.
+
+00:00:33.800 --> 00:00:38.420
+Microsoft hat sie als Container konzipiert und die Aufgabe eines Containers ist es, Dinge zu trennen, die nicht zusammengehören.
+
+00:00:39.360 --> 00:00:43.080
+Alles, was sie darin erstellen, von einer einfachen Canvas-App bis zu einem automatisierten Flow bleibt,
+
+00:00:43.180 --> 00:00:45.320
+während seiner gesamten Lebensdauer mit dieser Umgebung verbunden.
+
+00:00:45.740 --> 00:00:47.320
+Denken Sie daran, wie ihr Unternehmen Dokumente speichern.
+
+00:00:47.780 --> 00:00:52.880
+Sie würden nicht alle Dateien jedes Teams in einen einzigen freigegebenen Ordner werfen und dem gesamten Unternehmen denselben Schlüssel geben.
+
+00:00:53.240 --> 00:00:56.240
+Doch genau das macht ein einzelner, gemeinsamer Arbeitsbereich mit ihren Apps.
+
+00:00:56.240 --> 00:00:59.460
+Eine Umgebung existiert, damit sie nie so arbeiten müssen.
+
+00:00:59.820 --> 00:01:03.820
+Sie trennt Apps mit unterschiedlichen Rollen, Sicherheitsanforderungen oder Zielgruppen.
+
+00:01:04.440 --> 00:01:05.900
+Das wird mit dem Wachstum eines Unternehmens immer wichtiger.
+
+00:01:06.320 --> 00:01:09.660
+Ein gemeinsamer Bereich funktioniert für eine Handvoll kleiner Tools gut, aber irgendwann nicht mehr.
+
+00:01:10.140 --> 00:01:12.660
+Eine Änderung in einem Team kann Auswirkungen auf die Arbeit eines anderen Teams haben.
+
+00:01:13.020 --> 00:01:15.480
+Umgebungen bieten ihnen die Möglichkeit, diese Welten gezielt voneinander zu trennen.
+
+00:01:15.480 --> 00:01:18.840
+So wird ein kleines Experiment in einem Bereich nicht unbemerkt etwas an anderer Stelle beschädigt.
+
+00:01:19.060 --> 00:01:21.460
+Sie können dieses Konzept einer Art und Weise erkennen, wie Teams sie tatsächlich nutzen.
+
+00:01:21.880 --> 00:01:26.620
+Eine Organisation gibt jeder Abteilung eine eigene Umgebung, damit sich Marketingdaten nie mit Finanzdaten vermischen.
+
+00:01:27.140 --> 00:01:31.920
+Eine andere betreibt eine Produktionsumgebung für die Apps, die jeder nutzt, mit einer Sandbox daneben für Änderungen, die noch niemand sehen sollte.
+
+00:01:33.380 --> 00:01:38.760
+Microsoft schlägt sogar separate Umgebungen für verschiedene globale Mieterlassungen eines Unternehmens vor, was zeigt, wie zentral dieser Gedanke ist.
+
+00:01:38.760 --> 00:01:44.400
+Jede Umgebung befindet sich zudem in ihrem Microsoft Entra Tenant, dem Verzeichnis, das die Benutzer und Gruppen ihres Unternehmens enthält.
+
+00:01:45.260 --> 00:01:49.880
+Nur Personen innerhalb dieses Tenants können auf die Ressourcen der Umgebung zugreifen, sodass Außenstehende nicht einfach hineinwandern können.
+
+00:01:50.240 --> 00:01:51.780
+Die Umgebung ist zudem an eine Region gebunden.
+
+00:01:52.180 --> 00:01:56.880
+Alles, was sie dort erstellen, einschließlich Verbindungen, Gateways und Flows, läuft in Rechenzentren in der Nähe dieses Standorts.
+
+00:01:57.520 --> 00:01:58.940
+Es gibt eine Regel, die fast jeden erwischt.
+
+00:01:59.460 --> 00:02:02.720
+Eine App kann nur eine Verbindung zu Datenquellen herstellen, die in derselben Umgebung liegen.
+
+00:02:03.080 --> 00:02:07.940
+Wenn Sie eine App in einer Umgebung erstellen, die Daten aber in einer anderen liegen, kann die App diese nicht sehen, egal wie korrekt Ihre Logik aussieht.
+
+00:02:07.940 --> 00:02:10.540
+Diese eine Einschränkung erklärt die Frustration vieler Anfänger.
+
+00:02:11.420 --> 00:02:14.780
+Eine unterbrochene Verbindung sieht oft wie ein Fehler aus, obwohl es eigentlich eine Grenze ist, die einen Zweck erfüllt.
+
+00:02:15.120 --> 00:02:17.860
+Es ist eine echte Grenze, die bestimmt, wo Ihre App lebt und was Sie erreichen kann.
+
+00:02:17.940 --> 00:02:19.980
+Sie ist kein Etikett, das man am Ende an ein Projekt klebt.
+
+00:02:20.740 --> 00:02:24.180
+Sobald man dieses Konzept verstanden hat, wirkt der Rest der Power-Plattform weniger zufällig.
+
+00:02:24.820 --> 00:02:27.380
+Die nächste Frage ist, in welcher Art von Umgebung Sie sich eigentlich befinden sollten.
+
+00:02:28.340 --> 00:02:33.080
+Die Umgebungstypen, einfach ausgedrückt, gibt es Umgebungen in verschiedenen Arten und der Typ verrät Ihnen, wofür der Bereich gedacht ist.
+
+00:02:33.660 --> 00:02:35.260
+Sie müssen nicht die ganze Liste auswendig lernen.
+
+00:02:35.260 --> 00:02:37.280
+Sie müssen nur erkennen, in welcher Sie sich gerade befinden.
+
+00:02:37.940 --> 00:02:39.920
+Am Ende dieses Abschnitts werden Sie sie benennen können.
+
+00:02:40.340 --> 00:02:42.080
+Die erste, der Sie begegnen, ist die Standardumgebung.
+
+00:02:42.520 --> 00:02:43.640
+Jeder Mandant erhält genau eine.
+
+00:02:44.000 --> 00:02:47.120
+Microsoft erstellt sie für Sie und jeder mit einer Lizenz kann dort mit der Entwicklung beginnen.
+
+00:02:47.600 --> 00:02:51.040
+Neue Benutzer werden direkt in die Makerrolle versetzt, damit Sie vom ersten Tag an Apps erstellen können.
+
+00:02:51.500 --> 00:02:54.320
+Deshalb wirkt die Standardumgebung einladend und deshalb füllt sie sich auch so schnell.
+
+00:02:54.720 --> 00:02:55.860
+Diese Bequemlichkeit im Preis.
+
+00:02:56.220 --> 00:02:58.420
+Die Standardumgebung wird mit Ihrem gesamten Unternehmen geteilt.
+
+00:02:58.820 --> 00:02:59.740
+Sie kann nicht gelöscht werden.
+
+00:02:59.980 --> 00:03:01.900
+Und Microsoft gibt keine Sicherungsgarantien dafür.
+
+00:03:01.900 --> 00:03:06.260
+Sie ist für Experimente und kleine persönliche Tools gedacht, nicht für Apps, von denen Ihr Geschäft abhängt.
+
+00:03:06.960 --> 00:03:12.220
+Sie hat zudem ein Limit von 1 Terabyte und beginnt mit einem kleinen Teil davon, verteilt auf Datenbankdateien und Protokolle.
+
+00:03:13.240 --> 00:03:17.160
+Denken Sie an die geteilte Umgebung ohne Backup, denn sie kommt in den Gewohnheiten, die wir am Ende behandeln, wieder vor.
+
+00:03:17.160 --> 00:03:21.200
+Die Produktionsumgebung ist das Gegenteil und die Umgebung, auf die Sie sich verlassen.
+
+00:03:21.760 --> 00:03:24.980
+Dauerhafte Arbeit findet dort statt und die Apps, die Menschen täglich nutzen, sollten dort laufen.
+
+00:03:25.500 --> 00:03:28.160
+Wenn etwas dauerhaft funktionieren muss, gehört es in eine Produktionsumgebung.
+
+00:03:28.620 --> 00:03:30.180
+Sandbox-Umgebungen sind die sicheren Räume.
+
+00:03:30.640 --> 00:03:32.160
+Eine Sandbox ist jede Nicht-Produktionsumgebung.
+
+00:03:32.920 --> 00:03:37.120
+Sie bietet Funktionen, die in der Produktion leichtsinnig wären, wie zurücksetzen, kopieren und löschen.
+
+00:03:38.060 --> 00:03:41.220
+Genau das ist der Sinn, denn Sie wollen Dinge in einer Sandbox beschädigen, niemals in der Produktion.
+
+00:03:42.320 --> 00:03:43.240
+Entwicklerumgebungen sind persönlich.
+
+00:03:43.240 --> 00:03:47.020
+Eine Entwicklerumgebung gehört einer Person und ist für das Erstellen und Testen gedacht,
+
+00:03:47.120 --> 00:03:49.200
+nicht für das Ausführen oder Teilen von Produktions-Apps.
+
+00:03:50.140 --> 00:03:52.300
+Jeder Benutzer kann eine verwaltete Entwicklerumgebung haben,
+
+00:03:52.380 --> 00:03:54.540
+die nicht auf die Kapazität Ihres Unternehmens angerechnet wird.
+
+00:03:54.940 --> 00:03:57.520
+Wenn Sie die Plattform erlernen, ist dies der Bereich, in den Sie experimentieren können.
+
+00:03:58.100 --> 00:03:59.160
+Testumgebungen sind nur von kurzer Dauer.
+
+00:03:59.460 --> 00:04:00.320
+Sie erhalten eine Probenutzer.
+
+00:04:00.680 --> 00:04:03.700
+Sie ist für schnelle Tests und Machbarkeitsstudien gedacht und läuft nach 30 Tagen ab.
+
+00:04:04.420 --> 00:04:05.300
+Wenn sie weg ist, ist sie weg.
+
+00:04:05.720 --> 00:04:06.920
+Parken Sie dort also nichts Wichtiges.
+
+00:04:07.500 --> 00:04:08.720
+Eines sollte man in einfachen Worten wissen.
+
+00:04:09.260 --> 00:04:12.840
+Die ältere Art von Entwicklungsumgebung namens Nicht-Verwaltet wird eingestellt,
+
+00:04:12.840 --> 00:04:14.660
+ebenso wie die Dataverse-for-Teams-Umgebung.
+
+00:04:15.060 --> 00:04:18.740
+Den Entwicklertyp gibt es weiterhin, aber er bedeutet jetzt eine verwaltete Entwicklungsumgebung.
+
+00:04:19.120 --> 00:04:22.080
+Es besteht kein Grund zur Panik, aber Sie müssen wissen, dass sich die Bezeichnung geändert hat.
+
+00:04:22.400 --> 00:04:24.000
+Auch ist nicht jeder Typ für jeden zugänglich.
+
+00:04:24.340 --> 00:04:28.220
+Ein Administrator kann einschränken, wer Sandbox, Tests und Entwicklungsumgebungen erstellen darf.
+
+00:04:28.420 --> 00:04:29.940
+Daher ist die Wahl nicht immer Ihnen überlassen.
+
+00:04:30.580 --> 00:04:32.380
+Wenn eine Schaltfläche ausgegaut ist, liegt das meistens daran.
+
+00:04:32.760 --> 00:04:35.000
+Die Namen sind weniger wichtig als der Zweck hinter jedem Einzelnen.
+
+00:04:35.440 --> 00:04:37.580
+Sie wählen eine Standardumgebung zum Experimentieren,
+
+00:04:37.680 --> 00:04:39.300
+eine Entwicklungsumgebung für private Entwürfe,
+
+00:04:39.300 --> 00:04:40.660
+eine Sandbox zum Testen von Änderungen
+
+00:04:40.660 --> 00:04:42.920
+und eine Produktionsumgebung für die Anwender, die auf sie angewiesen sind.
+
+00:04:43.180 --> 00:04:44.040
+Das ist die ganze Entscheidung.
+
+00:04:44.400 --> 00:04:45.820
+Und sie ist kleiner, als sie zunächst aussieht.
+
+00:04:47.000 --> 00:04:48.720
+Dataverse, eine Datenbank pro Umgebung.
+
+00:04:49.300 --> 00:04:50.820
+Jede Umgebung kann eine Datenbank haben
+
+00:04:50.820 --> 00:04:52.100
+und diese Datenbank heißt Dataverse.
+
+00:04:52.740 --> 00:04:53.920
+Die Regel dazu überrascht viele Leute.
+
+00:04:54.500 --> 00:04:57.040
+Eine Umgebung kann eine einzelne Dataverse-Datenbank enthalten
+
+00:04:57.040 --> 00:04:58.620
+oder gar keine, aber niemals zwei.
+
+00:04:59.120 --> 00:05:01.520
+Das ist die Obergrenze und es gibt keine Konfiguration bei der Sinne zwei Daten.
+
+00:05:02.400 --> 00:05:05.580
+Wegen dieser Regel fließen Ihre Daten nicht einfach so zwischen Umgebungen.
+
+00:05:06.240 --> 00:05:07.800
+Jede behält ihre eigene Datenbank,
+
+00:05:07.800 --> 00:05:10.320
+sodass eine Kopie einer Umgebung zu Testzwecken existieren kann,
+
+00:05:10.360 --> 00:05:11.620
+ohne die echten Datensätze zu berühren.
+
+00:05:12.020 --> 00:05:13.860
+Microsoft erlaubt Ihnen sogar eine Sandbox zu kopieren.
+
+00:05:14.200 --> 00:05:16.740
+So können Sie eine Änderung mit realistischen Daten ausprobieren,
+
+00:05:16.820 --> 00:05:18.060
+bevor Sie in eine Live-App gelangen.
+
+00:05:19.160 --> 00:05:20.720
+Im Dataverse liegt auch Ihre Struktur,
+
+00:05:20.960 --> 00:05:23.180
+also Ihre Tabellen, Spalten und die Beziehungen dazwischen.
+
+00:05:24.180 --> 00:05:25.680
+Wenn Sie eine modellgesteuerte App erstellen,
+
+00:05:25.740 --> 00:05:27.560
+ist diese Struktur das Rückgrat, auf dem die App läuft.
+
+00:05:28.500 --> 00:05:31.020
+Deshalb werden Dataverse und Umgebungen so oft gemeinsam erwähnt.
+
+00:05:31.720 --> 00:05:34.080
+Eine Canvas-App kann auf viele andere Datenquellen zugreifen,
+
+00:05:34.240 --> 00:05:37.020
+während eine modellgesteuerte App stark auf Dataverse für Ihre Form angewiesen ist.
+
+00:05:37.020 --> 00:05:39.480
+Betrachten Sie Dataverse also als den Aktenschrank,
+
+00:05:39.620 --> 00:05:40.580
+der zu einem bestimmten Raum gehört.
+
+00:05:40.940 --> 00:05:43.180
+Er enthält die Unterlagen für diesen Raum und nichts anderes
+
+00:05:43.180 --> 00:05:45.360
+und er bleibt zurück, wenn Sie in einen anderen Raum gehen.
+
+00:05:45.880 --> 00:05:47.460
+Dieses Bild ist einfach und genau genug,
+
+00:05:47.540 --> 00:05:48.580
+um Sie vor Problemen zu bewahren.
+
+00:05:49.320 --> 00:05:50.680
+Wer erhält Zugang und was darf er bearbeiten?
+
+00:05:51.220 --> 00:05:52.520
+Umgebungen haben integrierte Rollen,
+
+00:05:52.580 --> 00:05:54.080
+von denen Sie die beiden häufigsten hören werden,
+
+00:05:54.160 --> 00:05:55.800
+Umgebungsadministrator und Umgebungsentwickler.
+
+00:05:55.800 --> 00:05:57.900
+Ein Umgebungsadministrator verwaltet die Umgebung,
+
+00:05:58.140 --> 00:06:00.080
+kann deren Datenbank erstellen und legt die Leitplanken fest.
+
+00:06:00.700 --> 00:06:03.420
+Ein Umgebungsentwickler kann Apps, Verbindungen und Flows erstellen,
+
+00:06:03.540 --> 00:06:05.260
+hat aber keine Rechte auf die Daten selbst.
+
+00:06:05.260 --> 00:06:07.860
+Dieser letzte Punkt verwirrt die Leute oft,
+
+00:06:07.940 --> 00:06:09.060
+daher lohnt es sich, ihn anders auszudrücken.
+
+00:06:09.780 --> 00:06:11.220
+Die Erlaubnis, in einer Umgebung zu erstellen,
+
+00:06:11.280 --> 00:06:13.260
+ist nicht dasselbe wie die Erlaubnis, deren Daten zu lesen.
+
+00:06:13.520 --> 00:06:14.780
+Das sind zwei verschiedene Türen.
+
+00:06:15.640 --> 00:06:17.200
+Man kann also den Schlüssel zur Werkstatt besitzen,
+
+00:06:17.260 --> 00:06:18.740
+aber dennoch nicht den Schlüssel zum Aktenschrank.
+
+00:06:19.460 --> 00:06:20.720
+So wirkt sich das in der Praxis aus.
+
+00:06:20.720 --> 00:06:22.780
+Sie können möglicherweise eine App im Make-up-Portal öffnen
+
+00:06:22.780 --> 00:06:24.160
+und sehen trotzdem nur leere Bildschirme.
+
+00:06:24.500 --> 00:06:24.760
+Schirme.
+
+00:06:25.300 --> 00:06:26.040
+Die App ist in Ordnung,
+
+00:06:26.120 --> 00:06:28.120
+Ihnen fehlt lediglich eine Sicherheitsrolle auf Datenseite.
+
+00:06:28.820 --> 00:06:30.300
+Diese Diskrepanz ist weit verbreitet
+
+00:06:30.300 --> 00:06:31.680
+und die größte Ursache für Verwirrung,
+
+00:06:31.820 --> 00:06:32.780
+nach dem Motto bei meinem Kollegen,
+
+00:06:32.780 --> 00:06:33.940
+funktioniert es, bei mir nicht U.
+
+00:06:34.380 --> 00:06:35.620
+Die Regeln ändern sich zudem,
+
+00:06:35.700 --> 00:06:37.280
+je nachdem, ob die Umgebung eine Datenbank enthält.
+
+00:06:38.120 --> 00:06:39.860
+Ohne Datenbank sind Umgebungsadministrator
+
+00:06:39.860 --> 00:06:40.720
+und Umgebungsersteller
+
+00:06:40.720 --> 00:06:42.140
+die beiden einzigen wichtigen Rollen.
+
+00:06:42.440 --> 00:06:44.660
+Mit Datenbank übernimmt die Rolle des Systemadministrators
+
+00:06:44.660 --> 00:06:45.280
+die Spitzenposition.
+
+00:06:45.760 --> 00:06:47.820
+Die Liste vordefinierter Rollen wächst um Namen
+
+00:06:47.820 --> 00:06:49.660
+wie Basisbenutzer und Systemanpasser
+
+00:06:49.660 --> 00:06:50.920
+sowie App-spezifische Rollen,
+
+00:06:50.960 --> 00:06:54.040
+die mit Produkten wie Dynamics 365 hinzukommen.
+
+00:06:55.200 --> 00:06:56.640
+Es gibt zudem übergeordnete Rollen,
+
+00:06:56.720 --> 00:06:57.840
+die über jeder einzelnen Umgebung stehen.
+
+00:06:58.440 --> 00:06:59.600
+Administratoren auf Mandantenebene
+
+00:06:59.600 --> 00:07:00.940
+wie der Power-Plattform-Administrator
+
+00:07:00.940 --> 00:07:02.120
+oder der globale Administrator
+
+00:07:02.120 --> 00:07:03.240
+verwalten den gesamten Mandanten.
+
+00:07:03.960 --> 00:07:05.260
+Sie erhalten nicht automatisch Zugriff
+
+00:07:05.260 --> 00:07:06.920
+auf die Daten innerhalb einer bestimmten Umgebung.
+
+00:07:07.520 --> 00:07:08.520
+In einer Umgebung mit Datenbank
+
+00:07:08.520 --> 00:07:10.020
+erfolgt der volle Administratorzugriff
+
+00:07:10.020 --> 00:07:11.360
+über die Rolle des Systemadministrators
+
+00:07:11.360 --> 00:07:12.720
+nicht durch den Mandanten-Admin-Status,
+
+00:07:12.840 --> 00:07:13.220
+nicht dort aus.
+
+00:07:13.680 --> 00:07:14.860
+Diese Lücke überrascht viele Menschen.
+
+00:07:15.280 --> 00:07:16.080
+Sie ist jedoch beabsichtigt.
+
+00:07:16.940 --> 00:07:18.540
+Dann bestimmen die Dataverse-Sicherheitsrollen,
+
+00:07:18.560 --> 00:07:19.900
+was eine Person sehen und ändern kann,
+
+00:07:19.940 --> 00:07:20.820
+sobald sie Zugriff hat.
+
+00:07:21.560 --> 00:07:22.600
+Bezeichnungen wie Systemadministrator,
+
+00:07:23.260 --> 00:07:24.500
+Systemanpasser und Basisbenutzer
+
+00:07:24.500 --> 00:07:25.760
+beschreiben den Umfang der Berechtigung.
+
+00:07:26.280 --> 00:07:27.320
+Microsofts Faustregel lautet,
+
+00:07:27.440 --> 00:07:29.200
+jedem Nutzer nur den minimalen notwendigen Zugriff
+
+00:07:29.200 --> 00:07:29.940
+für seine Arbeit zu gewähren.
+
+00:07:30.080 --> 00:07:31.680
+Ein Ersteller der Tabellen aktualisieren muss,
+
+00:07:31.900 --> 00:07:32.900
+benötigt zusätzlich zur Rolle
+
+00:07:32.900 --> 00:07:33.680
+als Umgebungsersteller
+
+00:07:33.680 --> 00:07:34.920
+meist die des Systemanpassers.
+
+00:07:35.440 --> 00:07:36.500
+Deshalb sind manchmal zwei Rollen
+
+00:07:36.500 --> 00:07:37.880
+für eine einzige Aufgabe erforderlich.
+
+00:07:38.560 --> 00:07:39.740
+Schließlich entscheiden Sicherheitsgruppen
+
+00:07:39.740 --> 00:07:40.520
+und Lizenzen darüber,
+
+00:07:40.620 --> 00:07:41.960
+wer eine Umgebung überhaupt sehen kann.
+
+00:07:42.360 --> 00:07:43.140
+Deshalb kann ein Kollege
+
+00:07:43.140 --> 00:07:44.080
+in ihrem Unternehmen arbeiten
+
+00:07:44.080 --> 00:07:45.420
+und trotzdem nichts von ihrer App wissen,
+
+00:07:45.540 --> 00:07:46.160
+da Zugriff gezielt
+
+00:07:46.160 --> 00:07:47.520
+und niemals versehentlich gewährt wird.
+
+00:07:50.100 --> 00:07:51.180
+Umgebungsgruppenordner für Umgebungen
+
+00:07:51.180 --> 00:07:52.820
+Wenn ein Unternehmen wächst,
+
+00:07:52.900 --> 00:07:53.980
+kann die Anzahl der Umgebungen
+
+00:07:53.980 --> 00:07:54.680
+in die Hunderte gehen,
+
+00:07:54.680 --> 00:07:55.820
+sodass eine Einzelverwaltung
+
+00:07:55.820 --> 00:07:56.560
+nicht mehr funktioniert.
+
+00:07:57.640 --> 00:07:58.720
+Microsofts Antwort darauf
+
+00:07:58.720 --> 00:07:59.600
+ist die Umgebungsgruppe,
+
+00:07:59.660 --> 00:08:01.340
+die als Ordner für ihre Umgebungen fungiert.
+
+00:08:02.220 --> 00:08:04.020
+Eine Gruppe fasst zugehörige Umgebungen zusammen
+
+00:08:04.020 --> 00:08:05.000
+und wendet dieselben Regeln
+
+00:08:05.000 --> 00:08:05.860
+auf alle gleichzeitig an.
+
+00:08:06.520 --> 00:08:07.440
+Nur verwaltete Umgebungen
+
+00:08:07.440 --> 00:08:08.340
+können einer Gruppe beitreten.
+
+00:08:08.860 --> 00:08:10.360
+Jede Umgebung kann nur einer Gruppe angehören
+
+00:08:10.360 --> 00:08:11.760
+und Gruppen können sich weder überschneiden
+
+00:08:11.760 --> 00:08:12.960
+noch ineinander verschachtelt werden.
+
+00:08:13.680 --> 00:08:14.260
+Diese Begrenzung
+
+00:08:14.260 --> 00:08:15.560
+enthalten die Struktur vorhersehbar.
+
+00:08:15.840 --> 00:08:16.700
+Genau das ist das Ziel,
+
+00:08:16.780 --> 00:08:17.320
+wenn man Ordnung
+
+00:08:17.320 --> 00:08:18.700
+in ein ausuferliches Setup bringen will.
+
+00:08:19.120 --> 00:08:19.840
+Der nützliche Teil ist,
+
+00:08:19.900 --> 00:08:20.780
+was eine Regel tatsächlich bewirkt.
+
+00:08:21.540 --> 00:08:22.140
+Wenn Sie eine Regel
+
+00:08:22.140 --> 00:08:23.420
+auf Gruppenebene veröffentlichen,
+
+00:08:23.420 --> 00:08:24.220
+wird diese Einstellung
+
+00:08:24.220 --> 00:08:25.500
+in jeder Mitgliedsumgebung gesperrt.
+
+00:08:25.740 --> 00:08:26.820
+So kann ein lokaler Administrator
+
+00:08:26.820 --> 00:08:27.760
+sie nicht einfach unbemerkt ändern.
+
+00:08:28.060 --> 00:08:29.500
+Entfernen Sie eine Umgebung aus der Gruppe,
+
+00:08:29.660 --> 00:08:30.320
+behält Sie die zuletzt
+
+00:08:30.320 --> 00:08:31.260
+erhaltenden Einstellungen bei.
+
+00:08:31.620 --> 00:08:32.940
+Diese Einstellungen werden jedoch entsperrt,
+
+00:08:32.960 --> 00:08:34.080
+sodass sie wieder verwaltet werden können.
+
+00:08:34.400 --> 00:08:36.000
+Eine Gruppe ist auch ein natürlicher Ort
+
+00:08:36.000 --> 00:08:36.860
+für ähnliche Bereiche
+
+00:08:36.860 --> 00:08:38.580
+und Microsofts eigene Beispiele
+
+00:08:38.580 --> 00:08:39.420
+zeigen die Vielfalt.
+
+00:08:40.000 --> 00:08:41.140
+Ein Unternehmen unterhält eine Gruppe
+
+00:08:41.140 --> 00:08:42.200
+für persönliche Produktivität
+
+00:08:42.200 --> 00:08:43.420
+für die privaten Bereiche des Entwicklers.
+
+00:08:43.820 --> 00:08:45.400
+Ein anderes baut eine Co-Pilot-Gruppe auf,
+
+00:08:45.460 --> 00:08:46.240
+damit KI-Funktionen
+
+00:08:46.240 --> 00:08:47.600
+in Sandkästen getestet werden können,
+
+00:08:47.680 --> 00:08:48.740
+bevor sie die Produktion erreichen.
+
+00:08:49.320 --> 00:08:50.240
+Ein globales Unternehmen
+
+00:08:50.240 --> 00:08:51.200
+unterteilt seine Umgebungen
+
+00:08:51.200 --> 00:08:51.740
+nach Regionen,
+
+00:08:51.920 --> 00:08:53.320
+sodass jede lokale Regeln befolgt.
+
+00:08:54.040 --> 00:08:54.900
+Ein vorsichtiges Team
+
+00:08:54.900 --> 00:08:56.380
+unterhält eine lockere Entwicklungsgruppe
+
+00:08:56.380 --> 00:08:57.840
+neben einer strengeren Produktionsgruppe.
+
+00:08:59.040 --> 00:08:59.940
+Verwaltete Umgebungen,
+
+00:09:00.180 --> 00:09:00.880
+der Premium-Schalter.
+
+00:09:01.380 --> 00:09:01.980
+Gruppen und Regeln
+
+00:09:01.980 --> 00:09:02.520
+funktionieren nur
+
+00:09:02.520 --> 00:09:03.520
+in verwalteten Umgebungen.
+
+00:09:03.820 --> 00:09:04.620
+Daher verdient dieser Begriff
+
+00:09:04.620 --> 00:09:05.540
+eine einfache Erklärung.
+
+00:09:06.120 --> 00:09:07.000
+Eine Umgebung ist entweder
+
+00:09:07.000 --> 00:09:07.820
+verwaltet oder nicht
+
+00:09:07.820 --> 00:09:08.660
+und das Aktivieren der
+
+00:09:08.660 --> 00:09:09.520
+verwalteten Optionen
+
+00:09:09.520 --> 00:09:10.280
+schaltet eine Reihe von
+
+00:09:10.280 --> 00:09:10.980
+Premium-Funktionen
+
+00:09:10.980 --> 00:09:11.920
+für Administratoren frei.
+
+00:09:12.500 --> 00:09:13.820
+Microsoft kopiert diese Funktionen
+
+00:09:13.820 --> 00:09:14.540
+in drei Konzepte.
+
+00:09:14.820 --> 00:09:15.420
+Mehr Sichtbarkeit,
+
+00:09:15.500 --> 00:09:15.960
+mehr Kontrolle
+
+00:09:15.960 --> 00:09:16.900
+und weniger Aufwand.
+
+00:09:16.900 --> 00:09:18.400
+In der Praxis bedeutet das
+
+00:09:18.400 --> 00:09:18.980
+Nutzungsberichte,
+
+00:09:19.060 --> 00:09:19.320
+die zeigen,
+
+00:09:19.420 --> 00:09:20.140
+welche Apps tatsächlich
+
+00:09:20.140 --> 00:09:20.720
+geöffnet werden
+
+00:09:20.720 --> 00:09:21.840
+und Freigabebeschränkungen,
+
+00:09:22.040 --> 00:09:22.660
+damit ein Entwickler
+
+00:09:22.660 --> 00:09:23.120
+eine App nicht
+
+00:09:23.120 --> 00:09:23.960
+an das Gesamtunternehmen
+
+00:09:23.960 --> 00:09:24.340
+senden kann.
+
+00:09:24.860 --> 00:09:25.480
+Es bedeutet auch
+
+00:09:25.480 --> 00:09:26.500
+die Überprüfung von Lösungen
+
+00:09:26.500 --> 00:09:27.120
+vor dem Live-Gang
+
+00:09:27.120 --> 00:09:28.140
+sowie erweiterte Backups,
+
+00:09:28.220 --> 00:09:29.560
+die von 7 auf 28 Tage
+
+00:09:29.560 --> 00:09:30.180
+verlängert werden.
+
+00:09:30.640 --> 00:09:31.340
+Nichts davon ist etwas,
+
+00:09:31.420 --> 00:09:31.960
+das ein Anfänger
+
+00:09:31.960 --> 00:09:32.660
+einfach einschaltet
+
+00:09:32.660 --> 00:09:33.340
+und das ist auch gut so.
+
+00:09:33.860 --> 00:09:34.220
+Der Grund,
+
+00:09:34.340 --> 00:09:35.060
+warum das wichtig ist,
+
+00:09:35.080 --> 00:09:36.420
+ist einfacher als die Funktionsliste,
+
+00:09:36.460 --> 00:09:36.940
+denn es erklärt,
+
+00:09:37.040 --> 00:09:37.740
+warum eine Einstellung,
+
+00:09:37.820 --> 00:09:38.380
+die Sie ändern wollten,
+
+00:09:38.420 --> 00:09:38.800
+gesperrt ist.
+
+00:09:39.240 --> 00:09:40.500
+Wenn eine Umgebung verwaltet ist
+
+00:09:40.500 --> 00:09:41.040
+und eine Regel
+
+00:09:41.040 --> 00:09:42.020
+diese Einstellung abdeckt,
+
+00:09:42.100 --> 00:09:42.700
+liegt die Verantwortung
+
+00:09:42.700 --> 00:09:43.340
+nun bei jemandem
+
+00:09:43.340 --> 00:09:43.980
+auf Gruppenebene.
+
+00:09:44.400 --> 00:09:45.160
+Verwaltete Umgebungen
+
+00:09:45.160 --> 00:09:46.400
+ermöglichen es einem Administrator
+
+00:09:46.400 --> 00:09:47.200
+außer dem Neuentwickler
+
+00:09:47.200 --> 00:09:48.120
+automatisch in eine persönliche
+
+00:09:48.120 --> 00:09:48.680
+Umgebung zu leiten,
+
+00:09:48.760 --> 00:09:49.220
+diese zu steuern.
+
+00:09:49.400 --> 00:09:50.340
+So skaliert ein Unternehmen
+
+00:09:50.340 --> 00:09:51.340
+von einer Handvoll Umgebungen
+
+00:09:51.340 --> 00:09:51.800
+auf Hunderte,
+
+00:09:51.920 --> 00:09:52.480
+ohne die Kontrolle
+
+00:09:52.480 --> 00:09:53.580
+über eine einzelne zu verlieren.
+
+00:09:54.220 --> 00:09:54.820
+Sicheres Verschieben
+
+00:09:54.820 --> 00:09:55.280
+von Arbeit,
+
+00:09:55.380 --> 00:09:55.960
+ALM und Lösungen.
+
+00:09:56.480 --> 00:09:57.420
+Umgebungen beherbergen
+
+00:09:57.420 --> 00:09:57.900
+ihre Arbeit,
+
+00:09:58.000 --> 00:09:59.160
+aber Arbeit muss bewegt werden
+
+00:09:59.160 --> 00:10:00.300
+und genau hier wird es interessant.
+
+00:10:01.640 --> 00:10:02.420
+Die Praxis,
+
+00:10:02.540 --> 00:10:03.380
+eine App über Entwicklung,
+
+00:10:03.500 --> 00:10:04.220
+Test und Produktion
+
+00:10:04.220 --> 00:10:04.680
+zu verwalten,
+
+00:10:04.760 --> 00:10:05.360
+wird Application,
+
+00:10:05.760 --> 00:10:06.500
+Lifecycle Management
+
+00:10:06.500 --> 00:10:07.420
+oder ALM genannt.
+
+00:10:08.800 --> 00:10:09.860
+Umgebungen sind die Container
+
+00:10:09.860 --> 00:10:10.380
+in diesem Bild
+
+00:10:10.380 --> 00:10:11.680
+und Lösungen sind die Kisten,
+
+00:10:11.780 --> 00:10:12.740
+in denen sie die Teile bewegen.
+
+00:10:13.520 --> 00:10:14.240
+Eine Lösung bündelt
+
+00:10:14.240 --> 00:10:15.300
+ihre Apps und Komponenten,
+
+00:10:15.460 --> 00:10:16.320
+damit sie von einer Umgebung
+
+00:10:16.320 --> 00:10:17.160
+zur anderen transportiert
+
+00:10:17.160 --> 00:10:17.540
+werden können.
+
+00:10:17.980 --> 00:10:18.900
+Hier ist das Detail auf das Amt.
+
+00:10:19.300 --> 00:10:20.180
+Eine Lösung überträgt
+
+00:10:20.180 --> 00:10:21.060
+die Struktur ihrer App,
+
+00:10:21.320 --> 00:10:22.260
+nicht ihre Geschäftsdaten,
+
+00:10:22.360 --> 00:10:23.280
+sodass ihre Datensätze
+
+00:10:23.280 --> 00:10:24.460
+in ihrer Umgebung verbleiben.
+
+00:10:25.520 --> 00:10:26.080
+Lösungen gibt es
+
+00:10:26.080 --> 00:10:26.760
+in zwei Varianten
+
+00:10:26.760 --> 00:10:27.140
+und die Namen
+
+00:10:27.140 --> 00:10:27.880
+sind fast schon zu einfach.
+
+00:10:28.340 --> 00:10:28.860
+Sie bearbeiten
+
+00:10:28.860 --> 00:10:29.840
+eine nicht verwaltete Lösung
+
+00:10:29.840 --> 00:10:30.420
+während der Erstellung
+
+00:10:30.420 --> 00:10:31.040
+und sie befindet sich
+
+00:10:31.040 --> 00:10:31.820
+in ihrem Entwicklungsbereich.
+
+00:10:32.400 --> 00:10:33.780
+Sie liefern eine verwaltete Lösung aus
+
+00:10:33.780 --> 00:10:34.480
+und das ist die Version,
+
+00:10:34.580 --> 00:10:35.400
+die in eine Testabnahme
+
+00:10:35.400 --> 00:10:36.680
+oder Produktionsumgebung gehört.
+
+00:10:36.680 --> 00:10:38.080
+Microsoft empfiehlt,
+
+00:10:38.140 --> 00:10:38.720
+dass die Produktion
+
+00:10:38.720 --> 00:10:39.520
+verwaltete Lösungen
+
+00:10:39.520 --> 00:10:40.220
+enthalten sollte.
+
+00:10:40.780 --> 00:10:41.440
+Idealerweise solche,
+
+00:10:41.560 --> 00:10:42.520
+die durch einen automatisierten
+
+00:10:42.520 --> 00:10:43.160
+Prozess erstellt
+
+00:10:43.160 --> 00:10:44.340
+und nicht manuell zusammengestellt wurden.
+
+00:10:44.640 --> 00:10:45.320
+Der Ablauf ist daher
+
+00:10:45.320 --> 00:10:46.120
+kurz und wiederholbar.
+
+00:10:46.700 --> 00:10:47.140
+Sie entwickeln
+
+00:10:47.140 --> 00:10:47.960
+in einer Entwicklungs-
+
+00:10:47.960 --> 00:10:48.880
+oder Sandbox-Umgebung,
+
+00:10:49.100 --> 00:10:49.780
+testen die Änderungen
+
+00:10:49.780 --> 00:10:51.160
+und fördern eine verwaltete Lösung
+
+00:10:51.160 --> 00:10:51.860
+in die Produktion.
+
+00:10:52.420 --> 00:10:53.020
+Niemand bearbeitet
+
+00:10:53.020 --> 00:10:53.720
+die Live-App direkt,
+
+00:10:53.780 --> 00:10:54.560
+was genau der Weg ist,
+
+00:10:54.620 --> 00:10:55.080
+um zu vermeiden,
+
+00:10:55.160 --> 00:10:55.800
+dass etwas kaputt geht,
+
+00:10:55.860 --> 00:10:56.700
+auf das sich andere verlassen.
+
+00:10:57.440 --> 00:10:58.140
+Verwaltete Lösungen
+
+00:10:58.140 --> 00:10:58.860
+verhalten sich auch gut,
+
+00:10:58.920 --> 00:10:59.820
+wenn es Zeit für ein Update ist.
+
+00:11:00.340 --> 00:11:00.980
+Sie können eine Lösung
+
+00:11:00.980 --> 00:11:01.860
+sauber aktualisieren
+
+00:11:01.860 --> 00:11:02.460
+oder entfernen,
+
+00:11:02.460 --> 00:11:03.400
+ohne die anderen Lösungen,
+
+00:11:03.440 --> 00:11:04.600
+die sich dieselbe Umgebung teilen,
+
+00:11:04.660 --> 00:11:05.380
+zu beeinträchtigen.
+
+00:11:05.940 --> 00:11:06.560
+Genau das ist es,
+
+00:11:06.580 --> 00:11:07.000
+was man möchte,
+
+00:11:07.080 --> 00:11:07.640
+wenn mehrere Teams
+
+00:11:07.640 --> 00:11:08.540
+gleichzeitig bereitstellen.
+
+00:11:09.160 --> 00:11:09.780
+Zwei Konzepte
+
+00:11:09.780 --> 00:11:10.580
+liegen in allem zugrunde.
+
+00:11:11.060 --> 00:11:11.640
+Das erste ist die
+
+00:11:11.640 --> 00:11:12.320
+Quellcode-Verwaltung,
+
+00:11:12.780 --> 00:11:13.400
+bei der der Quellcode
+
+00:11:13.400 --> 00:11:14.200
+jeder Lösung gespeichert
+
+00:11:14.200 --> 00:11:14.880
+und nachverfolgt wird,
+
+00:11:14.940 --> 00:11:15.480
+sodass Änderungen
+
+00:11:15.480 --> 00:11:16.220
+überprüft und rückgängig
+
+00:11:16.220 --> 00:11:16.700
+gemacht werden können.
+
+00:11:17.020 --> 00:11:18.020
+Das zweite sind Pipelines,
+
+00:11:18.280 --> 00:11:19.380
+eine Power-Plattform-Funktion,
+
+00:11:19.480 --> 00:11:19.820
+die Erstellern
+
+00:11:19.820 --> 00:11:20.800
+einen einfachen Weg bietet,
+
+00:11:20.940 --> 00:11:21.700
+eine App von der Entwicklung
+
+00:11:21.700 --> 00:11:22.120
+zum Test
+
+00:11:22.120 --> 00:11:22.840
+und dann in die Produktion
+
+00:11:22.840 --> 00:11:23.280
+zu verschieben.
+
+00:11:23.860 --> 00:11:24.580
+Das macht das manuelle
+
+00:11:24.580 --> 00:11:25.460
+Übertragen von Dateien
+
+00:11:25.460 --> 00:11:26.060
+zwischen Umgebungen
+
+00:11:26.060 --> 00:11:26.600
+überflüssig.
+
+00:11:26.600 --> 00:11:28.240
+Datenrichtlinien,
+
+00:11:28.300 --> 00:11:28.960
+die Schutzleitplanken.
+
+00:11:29.560 --> 00:11:30.540
+Es gibt eine weitere Ebene
+
+00:11:30.540 --> 00:11:31.240
+und diese verhindert,
+
+00:11:31.340 --> 00:11:32.100
+dass Daten dorthin gelangen,
+
+00:11:32.160 --> 00:11:32.720
+wo sie nicht hingehören.
+
+00:11:33.060 --> 00:11:33.900
+Eine Datenrichtlinie
+
+00:11:33.900 --> 00:11:34.780
+ist eine Schutzleitplanke,
+
+00:11:34.860 --> 00:11:35.780
+die das Risiko verringert,
+
+00:11:35.920 --> 00:11:36.580
+dass jemand versehentlich
+
+00:11:36.580 --> 00:11:37.480
+Firmendaten offenlegt
+
+00:11:37.480 --> 00:11:38.120
+und sie funktioniert
+
+00:11:38.120 --> 00:11:38.700
+durch die Steuerung
+
+00:11:38.700 --> 00:11:39.240
+von Konnektoren.
+
+00:11:40.000 --> 00:11:41.040
+Ein Connector ist die Brücke,
+
+00:11:41.160 --> 00:11:41.800
+die Ihre App nutzt,
+
+00:11:41.840 --> 00:11:42.660
+um einen anderen Dienst
+
+00:11:42.660 --> 00:11:43.260
+wie SharePoint,
+
+00:11:43.380 --> 00:11:44.160
+Outlook oder Teams
+
+00:11:44.160 --> 00:11:44.660
+zu erreichen.
+
+00:11:45.520 --> 00:11:46.400
+Eine Datenrichtlinie
+
+00:11:46.400 --> 00:11:47.260
+sortiert Konnektoren
+
+00:11:47.260 --> 00:11:47.940
+in drei Gruppen,
+
+00:11:48.040 --> 00:11:48.480
+geschäftlich,
+
+00:11:48.600 --> 00:11:49.180
+nicht geschäftlich
+
+00:11:49.180 --> 00:11:49.660
+und blockiert.
+
+00:11:50.200 --> 00:11:50.940
+Und die zugrunde liegende
+
+00:11:50.940 --> 00:11:51.520
+Regel ist elegant.
+
+00:11:52.200 --> 00:11:53.320
+Konnektoren in derselben Gruppe
+
+00:11:53.320 --> 00:11:54.480
+können Daten austauschen,
+
+00:11:54.620 --> 00:11:55.740
+Konnektoren in verschiedenen Gruppen
+
+00:11:55.740 --> 00:11:56.000
+nicht.
+
+00:11:56.520 --> 00:11:57.020
+Das verhindert,
+
+00:11:57.120 --> 00:11:57.960
+dass ein persönliches Konto
+
+00:11:57.960 --> 00:11:58.620
+unbemerkt Daten
+
+00:11:58.620 --> 00:11:59.460
+aus einem geschäftlichen System
+
+00:11:59.460 --> 00:11:59.700
+abzielt.
+
+00:12:00.360 --> 00:12:01.320
+Einige Konnektoren
+
+00:12:01.320 --> 00:12:02.440
+können gar nicht blockiert werden,
+
+00:12:02.540 --> 00:12:03.580
+da zu viel von ihnen abhängt,
+
+00:12:03.680 --> 00:12:04.700
+wie Dataverse, SharePoint,
+
+00:12:04.840 --> 00:12:05.760
+Outlook und Teams.
+
+00:12:06.700 --> 00:12:07.480
+Eine Richtlinienänderung
+
+00:12:07.480 --> 00:12:08.240
+erfolgt auch nicht sofort,
+
+00:12:08.360 --> 00:12:09.040
+da sie jede Umgebung
+
+00:12:09.040 --> 00:12:09.900
+und jede darin enthaltene
+
+00:12:09.900 --> 00:12:10.840
+Ressource erreichen muss.
+
+00:12:11.700 --> 00:12:12.400
+In den meisten Fällen
+
+00:12:12.400 --> 00:12:12.940
+tritt sie innerhalb
+
+00:12:12.940 --> 00:12:13.740
+einer Stunde in Kraft,
+
+00:12:13.840 --> 00:12:14.600
+in den aufwendigsten Fällen
+
+00:12:14.600 --> 00:12:15.580
+kann es bis zu einem Tag dauern.
+
+00:12:16.380 --> 00:12:17.080
+Die Standardeinstellung
+
+00:12:17.080 --> 00:12:17.640
+spielt ebenfalls so.
+
+00:12:17.900 --> 00:12:18.720
+Wenn ein Administrator
+
+00:12:18.720 --> 00:12:19.740
+eine neue Richtlinie erstellt,
+
+00:12:19.860 --> 00:12:20.580
+landet jeder Connector
+
+00:12:23.320 --> 00:12:24.460
+dieser Standard ist bewusst gewählt,
+
+00:12:24.560 --> 00:12:25.160
+da es sicherer ist,
+
+00:12:25.220 --> 00:12:26.320
+eine Regel absichtlich zu lockern,
+
+00:12:26.420 --> 00:12:26.960
+als festzustellen,
+
+00:12:27.020 --> 00:12:27.860
+dass eine nie streng genug war.
+
+00:12:28.060 --> 00:12:28.900
+Eine Datenrichtlinie
+
+00:12:28.900 --> 00:12:29.880
+greift an zwei verschiedenen Stellen.
+
+00:12:30.460 --> 00:12:31.180
+Zur Entwurfszeit,
+
+00:12:31.380 --> 00:12:31.980
+während der Erstellung
+
+00:12:31.980 --> 00:12:33.160
+kann ein blockierter Connector
+
+00:12:33.160 --> 00:12:34.260
+einfach nicht in einer neuen App
+
+00:12:34.260 --> 00:12:35.280
+oder einem Flow gespeichert werden.
+
+00:12:35.940 --> 00:12:36.460
+Zur Laufzeit,
+
+00:12:36.540 --> 00:12:37.560
+wenn eine App ausgeführt wird
+
+00:12:37.560 --> 00:12:38.880
+oder ein Flow nach Zeitplan startet,
+
+00:12:38.940 --> 00:12:40.240
+schlägt eine blockierte Verbindung fehl.
+
+00:12:40.560 --> 00:12:41.480
+Es wird als fehlerhafter Schritt
+
+00:12:41.480 --> 00:12:41.900
+angezeigt,
+
+00:12:41.960 --> 00:12:42.920
+der Aufmerksamkeit erfordert.
+
+00:12:43.300 --> 00:12:44.180
+Eine Richtlinienänderung
+
+00:12:44.180 --> 00:12:45.480
+kann sogar eine Ressource suspendieren
+
+00:12:45.480 --> 00:12:46.500
+oder unter Quarantäne stellen,
+
+00:12:46.560 --> 00:12:47.380
+die gegen die Regeln verstößt.
+
+00:12:47.480 --> 00:12:48.740
+Deshalb überlegen Administratoren
+
+00:12:48.740 --> 00:12:49.200
+es sich zweimal,
+
+00:12:49.300 --> 00:12:50.020
+bevor sie einen Schalter umlegen.
+
+00:12:50.460 --> 00:12:51.960
+Als Anfänger richten sie diese nicht ein
+
+00:12:51.960 --> 00:12:52.720
+und müssen das auch nicht.
+
+00:12:53.080 --> 00:12:53.780
+Wichtig ist nur zu wissen,
+
+00:12:53.860 --> 00:12:54.480
+dass sie existieren,
+
+00:12:54.940 --> 00:12:55.440
+denn sie erklären,
+
+00:12:55.540 --> 00:12:56.120
+warum ein Connector,
+
+00:12:56.160 --> 00:12:56.940
+der gestern funktionierte,
+
+00:12:57.020 --> 00:12:57.900
+heute blockiert sein kann.
+
+00:12:58.180 --> 00:12:59.000
+Heute blockiert sein kann.
+
+00:12:59.840 --> 00:13:00.300
+Wie sie erkennen,
+
+00:13:00.360 --> 00:13:00.840
+wo sie sich befinden.
+
+00:13:01.300 --> 00:13:02.080
+Das klingt alles nach viel,
+
+00:13:02.180 --> 00:13:02.700
+also lassen sie uns
+
+00:13:02.700 --> 00:13:03.380
+das Praktische angehen.
+
+00:13:03.780 --> 00:13:04.780
+Wenn sie Administrator sind,
+
+00:13:04.880 --> 00:13:06.000
+finden sie die vollständige Liste
+
+00:13:06.000 --> 00:13:07.240
+im Power-Plattform Admin-Center
+
+00:13:07.240 --> 00:13:07.820
+unter Verwalten,
+
+00:13:07.920 --> 00:13:08.960
+unter Verwalten und dann Umgeben.
+
+00:13:09.380 --> 00:13:10.120
+Jeder zeigt ihren Typ,
+
+00:13:10.420 --> 00:13:11.860
+ihre Region und ihren aktuellen Status an.
+
+00:13:12.200 --> 00:13:13.040
+Wenn sie ein Maker sind,
+
+00:13:13.140 --> 00:13:14.140
+kennen sie den Namen der Umgebung,
+
+00:13:14.200 --> 00:13:14.760
+in der sie sich befinden,
+
+00:13:18.740 --> 00:13:19.840
+nutzen jetzt Umgebungs-Routing,
+
+00:13:20.160 --> 00:13:21.380
+das jedem Maker automatisch
+
+00:13:21.380 --> 00:13:22.260
+eine eigene persönliche
+
+00:13:22.260 --> 00:13:23.240
+Entwicklerumgebung zuweist,
+
+00:13:23.320 --> 00:13:23.940
+anstatt dass sich alle
+
+00:13:23.940 --> 00:13:25.100
+in der Standardumgebung drängen.
+
+00:13:25.920 --> 00:13:26.460
+Das ist gut,
+
+00:13:26.520 --> 00:13:27.660
+denn so landet ihre erste App
+
+00:13:27.660 --> 00:13:28.220
+in einem Bereich,
+
+00:13:28.300 --> 00:13:28.820
+der ihnen gehört
+
+00:13:28.820 --> 00:13:29.940
+und nicht im gemeinsamen Raum,
+
+00:13:30.020 --> 00:13:31.240
+den das ganze Unternehmen sehen kann.
+
+00:13:32.320 --> 00:13:33.360
+Fragen sie im Zweifelsfall nach,
+
+00:13:33.420 --> 00:13:33.980
+welche Umgebung
+
+00:13:33.980 --> 00:13:35.180
+für ihre Arbeit vorgesehen ist,
+
+00:13:35.500 --> 00:13:36.080
+denn durch Raten
+
+00:13:36.080 --> 00:13:37.400
+landen Projekte am falschen Ort.
+
+00:13:39.260 --> 00:13:40.960
+Best Practices in einfachen Worten.
+
+00:13:41.060 --> 00:13:41.620
+Lassen sie mich deswegen
+
+00:13:41.620 --> 00:13:42.660
+ein paar Gewohnheiten zusammenfassen,
+
+00:13:42.740 --> 00:13:43.260
+die sie direkt anwenden.
+
+00:13:43.800 --> 00:13:44.460
+Die wichtigste ist,
+
+00:13:44.520 --> 00:13:45.540
+die Standardumgebung nicht mehr
+
+00:13:45.540 --> 00:13:47.040
+als ihr Produktionszuhause zu betrachten.
+
+00:13:47.040 --> 00:13:48.400
+Benennen sie sie um,
+
+00:13:48.460 --> 00:13:49.660
+bis der Name ihren Zweck klar macht
+
+00:13:49.660 --> 00:13:50.160
+und behalten sie sie
+
+00:13:50.160 --> 00:13:51.300
+für schnelle persönliche Experimente.
+
+00:13:52.140 --> 00:13:53.040
+Entwickeln sie von dort aus
+
+00:13:53.040 --> 00:13:54.000
+in ihrer eigenen Entwickler-
+
+00:13:54.000 --> 00:13:54.840
+oder Sandbox-Umgebung
+
+00:13:54.840 --> 00:13:55.580
+und veröffentlichen sie
+
+00:13:55.580 --> 00:13:56.620
+in einer Produktionsumgebung,
+
+00:13:56.700 --> 00:13:57.580
+auf die andere angewiesen sind.
+
+00:13:58.280 --> 00:13:59.720
+Nutzen sie ihre Sandbox zum Testen,
+
+00:13:59.760 --> 00:14:00.860
+damit sie niemals riskante Dinge
+
+00:14:00.860 --> 00:14:01.880
+mit Live-Daten ausprobieren.
+
+00:14:02.620 --> 00:14:03.760
+Halten sie auch die Mandanten sauber,
+
+00:14:04.040 --> 00:14:05.760
+indem sie Apps, Flows und Umgebungen löschen,
+
+00:14:05.820 --> 00:14:06.620
+die sie nicht mehr benötigen
+
+00:14:06.620 --> 00:14:07.800
+und indem sie Ressourcen
+
+00:14:07.800 --> 00:14:09.000
+vorsichtig stattbreit freigeben.
+
+00:14:09.580 --> 00:14:10.380
+Ein sauberer Mandant
+
+00:14:10.380 --> 00:14:11.660
+ist für jeden leichter zu vertrauen,
+
+00:14:11.880 --> 00:14:12.220
+auch für sie.
+
+00:14:12.820 --> 00:14:13.780
+Es gibt auch eine Gewohnheit,
+
+00:14:13.780 --> 00:14:15.080
+die sich für alle um sie herum auszahlt.
+
+00:14:15.680 --> 00:14:16.200
+Sagen sie den Leuten,
+
+00:14:16.300 --> 00:14:17.160
+welche Umgebung sie gebaut haben
+
+00:14:17.160 --> 00:14:17.420
+und warum.
+
+00:14:17.820 --> 00:14:18.460
+Eine Strategie,
+
+00:14:18.500 --> 00:14:19.140
+die niemand versteht,
+
+00:14:19.200 --> 00:14:20.040
+wirkt wie eine Einschränkung
+
+00:14:20.040 --> 00:14:20.720
+und eine Einschränkung,
+
+00:14:20.780 --> 00:14:21.380
+die Leute ärgert,
+
+00:14:21.420 --> 00:14:22.320
+während sie versuchen zu umgehen.
+
+00:14:22.680 --> 00:14:23.640
+Für keine dieser Gewohnheiten
+
+00:14:23.640 --> 00:14:24.480
+müssen sie Administrators.
+
+00:14:24.900 --> 00:14:25.740
+Sie verhindern lediglich,
+
+00:14:25.820 --> 00:14:26.320
+dass ihre Arbeit
+
+00:14:26.320 --> 00:14:27.440
+zur Aufräumarbeit für andere wird.
+
+00:14:27.920 --> 00:14:29.100
+Eine Umgebung ist ein Container
+
+00:14:29.100 --> 00:14:29.960
+für ihre Apps, Flows,
+
+00:14:30.060 --> 00:14:30.900
+Daten und Verbindungen.
+
+00:14:31.440 --> 00:14:31.560
+Äh.
+
+00:14:31.560 --> 00:14:33.440
+Jede Umgebung enthält
+
+00:14:33.440 --> 00:14:34.380
+maximal eine einzige Datenbank.
+
+00:14:34.920 --> 00:14:35.780
+Der von ihnen gewählte Typ
+
+00:14:35.780 --> 00:14:36.480
+liegt in Zweck fest
+
+00:14:36.480 --> 00:14:37.640
+und Rollengruppen und Richtlinien
+
+00:14:37.640 --> 00:14:38.360
+sorgen für Sicherheit.
+
+00:14:39.020 --> 00:14:39.760
+Hier ist meine Frage an Sie.
+
+00:14:40.260 --> 00:14:40.980
+Wenn Sie das nächste Mal
+
+00:14:40.980 --> 00:14:42.020
+die Power-Plattform öffnen,
+
+00:14:42.300 --> 00:14:42.820
+wissen Sie dann,
+
+00:14:42.940 --> 00:14:43.980
+in welcher Umgebung Sie bauen
+
+00:14:43.980 --> 00:14:45.100
+und ob es die richtige ist.
+
+00:14:45.720 --> 00:14:47.200
+Abonnieren Sie M345FM
+
+00:14:47.200 --> 00:14:47.580
+um die Tools
+
+00:14:47.580 --> 00:14:48.520
+und die Denkweise zu meistern,
+
+00:14:48.560 --> 00:14:49.440
+die die Zukunft der Arbeit prägen.

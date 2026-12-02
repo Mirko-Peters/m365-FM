@@ -1,5 +1,5 @@
 {
- "_doc": "Warteschlange für tools/subscribr_queue.py (Workflow subscribr-queue.yml, alle 3 Tage). status: pending = noch anlegen, created = Skript angelegt und Erstellung gestartet, done = fertig, failed = Fehler (siehe error). Neue Themen einfach als pending anhängen. Kanal 63579 (Rencore) wird nie angefasst. per_run 0 = Kanal pausiert (SAP Community pausiert seit 10.11.2026, Einträge bleiben erhalten).",
+ "_doc": "Warteschlange für tools/subscribr_queue.py (Workflow subscribr-queue.yml, alle 3 Tage). status: pending = noch anlegen, created = Skript angelegt und Erstellung gestartet, done = fertig, failed = Fehler (siehe error). Neue Themen einfach als pending anhängen. Kanal 63579 (Rencore) wird nie angefasst. per_run 0 = Kanal pausiert (SAP Community pausiert seit 10.11.2026, Einträge bleiben erhalten). 01.12.2026: Nerdio und Cognillo pausiert (Projektregel: laufen zunächst nicht mit); je 7 lange Folgen iFAKT und M365 FM für Dezember.",
  "floor": 700,
  "defaults": {
   "angle": "Explained simply for beginners without jargon",
@@ -14,11 +14,11 @@
   },
   "63802": {
    "name": "Nerdio",
-   "per_run": 3
+   "per_run": 0
   },
   "61288": {
    "name": "iFAKT GmbH",
-   "per_run": 2
+   "per_run": 7
   },
   "60214": {
    "name": "Microsoft Knowlage Nuggets",
@@ -26,11 +26,11 @@
   },
   "15753": {
    "name": "m365 Show",
-   "per_run": 2
+   "per_run": 7
   },
   "64658": {
    "name": "Cognillo",
-   "per_run": 2
+   "per_run": 0
   }
  },
  "items": [
@@ -878,7 +878,7 @@
    "channel": 63802,
    "title": "What Is FSLogix Cloud Cache and When Should You Use It?",
    "topic": "What FSLogix Cloud Cache is, how it keeps profile data in more than one location, when it helps with resilience and what trade-offs and common mistakes to know",
-   "status": "created",
+   "status": "done",
    "script_id": 164975,
    "created": "2026-11-25",
    "run_id": 13802
@@ -887,7 +887,7 @@
    "channel": 63802,
    "title": "FSLogix App Masking: How to Hide Apps for Specific Users",
    "topic": "What FSLogix App Masking does, how rules hide applications and files for groups of users on a shared image, simple examples and common mistakes",
-   "status": "created",
+   "status": "done",
    "script_id": 164976,
    "created": "2026-11-25",
    "run_id": 13803
@@ -896,7 +896,7 @@
    "channel": 63802,
    "title": "Zero Trust for Azure Virtual Desktop and Windows 365: A Practical Guide",
    "topic": "How the Zero Trust ideas of verify explicitly, least privilege and assume breach apply to Azure Virtual Desktop and Windows 365, with practical building blocks for beginners",
-   "status": "created",
+   "status": "done",
    "script_id": 164977,
    "created": "2026-11-25",
    "run_id": 13804
@@ -905,25 +905,28 @@
    "channel": 63802,
    "title": "Azure Virtual Desktop Costs Explained: Where the Money Goes",
    "topic": "The cost components of an Azure Virtual Desktop environment such as compute, storage, networking, licensing and management, where waste usually hides and how to read the bill",
-   "status": "pending",
-   "script_id": null,
-   "created": ""
+   "status": "done",
+   "script_id": 165649,
+   "created": "2026-12-01",
+   "run_id": 14162
   },
   {
    "channel": 63802,
    "title": "Azure Virtual Desktop Connection Problems: How to Troubleshoot",
    "topic": "A structured way to find why users cannot connect, checking host health, agent, network, identity and client, with the usual suspects and common mistakes",
-   "status": "pending",
-   "script_id": null,
-   "created": ""
+   "status": "done",
+   "script_id": 165650,
+   "created": "2026-12-01",
+   "run_id": 14163
   },
   {
    "channel": 63802,
    "title": "Windows App for Azure Virtual Desktop and Windows 365: What to Know",
    "topic": "What the Windows App is, how it connects users to Azure Virtual Desktop, Windows 365 and other resources, on which platforms it runs and how it relates to the older Remote Desktop clients",
-   "status": "pending",
-   "script_id": null,
-   "created": ""
+   "status": "done",
+   "script_id": 165652,
+   "created": "2026-12-01",
+   "run_id": 14164
   },
   {
    "channel": 63802,
@@ -1124,7 +1127,7 @@
    "angle": "Podcast-style explainer for SharePoint admins: calm, practical, safety first, Microsoft tools first",
    "length": 3200,
    "language": "English",
-   "status": "created",
+   "status": "done",
    "script_id": 164978,
    "created": "2026-11-25",
    "run_id": 13805
@@ -1136,7 +1139,7 @@
    "angle": "Podcast-style explainer for SharePoint admins: calm, practical, safety first, Microsoft tools first",
    "length": 3200,
    "language": "English",
-   "status": "created",
+   "status": "done",
    "script_id": 164979,
    "created": "2026-11-25",
    "run_id": 13806
@@ -1148,9 +1151,10 @@
    "angle": "Podcast-style explainer for SharePoint admins: calm, practical, safety first, Microsoft tools first",
    "length": 3200,
    "language": "English",
-   "status": "pending",
-   "script_id": null,
-   "created": ""
+   "status": "done",
+   "script_id": 165653,
+   "created": "2026-12-01",
+   "run_id": 14166
   },
   {
    "channel": 64658,
@@ -1159,9 +1163,10 @@
    "angle": "Podcast-style explainer for SharePoint admins: calm, practical, safety first, Microsoft tools first",
    "length": 3200,
    "language": "English",
-   "status": "pending",
-   "script_id": null,
-   "created": ""
+   "status": "done",
+   "script_id": 165654,
+   "created": "2026-12-01",
+   "run_id": 14167
   },
   {
    "channel": 64658,
@@ -1712,6 +1717,202 @@
    "status": "pending",
    "script_id": null,
    "created": ""
+  },
+  {
+   "channel": 61288,
+   "title": "ISA-95 Explained: Where ERP, MES and Plant Control Systems Meet",
+   "topic": "ISA-95 Explained: Where ERP, MES and Plant Control Systems Meet Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for manufacturing leaders and plant IT, connecting lean and planning methods to data and Microsoft technology",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165660,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "da7618b1-7ed6-4115-b836-50bfc483f2c6"
+  },
+  {
+   "channel": 61288,
+   "title": "Digital Thread Explained: Linking Engineering, Production, Quality and Service",
+   "topic": "Digital Thread Explained: Linking Engineering, Production, Quality and Service Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for manufacturing leaders and plant IT, connecting lean and planning methods to data and Microsoft technology",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165661,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "aad5b8d7-6331-4bff-a4d4-29a9e2f20b6f"
+  },
+  {
+   "channel": 61288,
+   "title": "MRP Explained: What Material Requirements Planning Calculates and What It Ignores",
+   "topic": "MRP Explained: What Material Requirements Planning Calculates and What It Ignores Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for manufacturing leaders and plant IT, connecting lean and planning methods to data and Microsoft technology",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165662,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "429d324e-ac85-477e-bb83-dd7af2d02bc2"
+  },
+  {
+   "channel": 61288,
+   "title": "Theory of Constraints: How Drum-Buffer-Rope Schedules Around the Bottleneck",
+   "topic": "Theory of Constraints: How Drum-Buffer-Rope Schedules Around the Bottleneck Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for manufacturing leaders and plant IT, connecting lean and planning methods to data and Microsoft technology",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165663,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "8b199d0b-93b5-4e84-8c66-8fbd4569f55f"
+  },
+  {
+   "channel": 61288,
+   "title": "Takt Time Explained: How to Calculate It and Where It Goes Wrong",
+   "topic": "Takt Time Explained: How to Calculate It and Where It Goes Wrong Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for manufacturing leaders and plant IT, connecting lean and planning methods to data and Microsoft technology",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165664,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "902a372b-f0d3-47a7-bb2b-fdc0316bd04f"
+  },
+  {
+   "channel": 61288,
+   "title": "Kanban in Manufacturing: How Pull Signals Control Production",
+   "topic": "Kanban in Manufacturing: How Pull Signals Control Production Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for manufacturing leaders and plant IT, connecting lean and planning methods to data and Microsoft technology",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165665,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "95443092-a0c2-42bb-beb3-2463d4833ff3"
+  },
+  {
+   "channel": 61288,
+   "title": "SMED: How to Cut Changeover Time Without Buying a New Machine",
+   "topic": "SMED: How to Cut Changeover Time Without Buying a New Machine Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for manufacturing leaders and plant IT, connecting lean and planning methods to data and Microsoft technology",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165666,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "8eddc610-a921-4b8a-9609-1293c263c6c3"
+  },
+  {
+   "channel": 15753,
+   "title": "Microsoft 365 Business Premium vs E3 vs E5: Which Plan Pays Off",
+   "topic": "Microsoft 365 Business Premium vs E3 vs E5: Which Plan Pays Off Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for Microsoft 365 admins and IT decision makers",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165667,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "732cfe21-8f3a-48e8-9956-be16670efcb9"
+  },
+  {
+   "channel": 15753,
+   "title": "Microsoft 365 Copilot vs Copilot Chat: What Is Free and What Is Paid",
+   "topic": "Microsoft 365 Copilot vs Copilot Chat: What Is Free and What Is Paid Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for Microsoft 365 admins and IT decision makers",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165668,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "ccc32046-0233-4de6-a9c6-e27ab6eef8c0"
+  },
+  {
+   "channel": 15753,
+   "title": "Microsoft Entra ID P1 vs P2: Which License Do You Actually Need?",
+   "topic": "Microsoft Entra ID P1 vs P2: Which License Do You Actually Need? Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for Microsoft 365 admins and IT decision makers",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165669,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "a9b5f05c-c776-4eef-8c3c-440a0f4288bc"
+  },
+  {
+   "channel": 15753,
+   "title": "Is Microsoft 365 Copilot GDPR Compliant? EU Data Boundary, Data Residency and Processing",
+   "topic": "Is Microsoft 365 Copilot GDPR Compliant? EU Data Boundary, Data Residency and Processing Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for Microsoft 365 admins and IT decision makers",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165671,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "c6e5f203-9379-4c0b-9aec-cc17ccf61f3f"
+  },
+  {
+   "channel": 15753,
+   "title": "Entra Join vs Hybrid Join vs Registered Devices: What Each One Means",
+   "topic": "Entra Join vs Hybrid Join vs Registered Devices: What Each One Means Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for Microsoft 365 admins and IT decision makers",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165672,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "43f37c19-1e06-41b7-a257-2d03cd952a07"
+  },
+  {
+   "channel": 15753,
+   "title": "Windows LAPS Explained: Managing Local Admin Passwords With Intune and Entra",
+   "topic": "Windows LAPS Explained: Managing Local Admin Passwords With Intune and Entra Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for Microsoft 365 admins and IT decision makers",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165673,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "48cae84c-eac6-4b73-82a5-3fb8792d9534"
+  },
+  {
+   "channel": 15753,
+   "title": "Migrating From Google Workspace to Microsoft 365: Planning, Cutover and Pitfalls",
+   "topic": "Migrating From Google Workspace to Microsoft 365: Planning, Cutover and Pitfalls Long-form podcast deep dive of about 20,000 words for the M365 FM podcast (audio only, no visual cues). Only describe features and facts that exist today; no invented numbers, prices or statistics.",
+   "angle": "Practical deep dive for Microsoft 365 admins and IT decision makers",
+   "length": 20000,
+   "language": "English",
+   "status": "canvas_started",
+   "script_id": 165674,
+   "created": "2026-12-01",
+   "note": "Dezember-2026 neue Folgen, Mirko-Freigabe 01.12.2026",
+   "run_id": null,
+   "canvas_run_id": "a1ba36ec-1ff4-4804-9283-203b4645e2f3"
   }
  ]
 }

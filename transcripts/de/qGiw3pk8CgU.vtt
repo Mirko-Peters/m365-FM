@@ -1,0 +1,961 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:05.540
+Willkommen zum M365FM-Podcast, in dem wir die Menschen, Ideen und Technologien vorstellen, die die Zukunft der Arbeit gestalten.
+
+00:00:06.260 --> 00:00:08.700
+Warum die Preisgestaltung für Fabrik-Kapazitäten verwirrend sein kann.
+
+00:00:09.140 --> 00:00:13.620
+Irgendwo heute Abend läuft eine Microsoft-Fabrik-Kapazität, die niemand nutzt und der Zähler tickt trotzdem.
+
+00:00:14.460 --> 00:00:21.180
+Fabrik berechnet keine Kosten pro Person, da sie einen Pool an Rechenleistung erwerben, der als Kapazität bezeichnet wird und in Größen wie F2F8 und F64 verkauft wird.
+
+00:00:21.340 --> 00:00:24.040
+Diese Buchstaben klingen technisch, legen aber zwei wichtige Dinge fest.
+
+00:00:24.240 --> 00:00:27.920
+Wie viel die Arbeit kostet und ob die Personen, die ihre Berichte lesen, eine kostenpflichtige Lizenz benötigen.
+
+00:00:27.920 --> 00:00:32.660
+Eine dieser Größen, F64, ist die Zahl, die sich auf ihre Beträge auswirkt. Und am Ende werden Sie verstehen, warum.
+
+00:00:33.040 --> 00:00:36.300
+Bleiben Sie dran, dann können Sie eine Fabrik-Preisliste wie eine Telefonrechnung lesen.
+
+00:00:37.800 --> 00:00:38.960
+Was ist Microsoft Fabrik eigentlich?
+
+00:00:39.760 --> 00:00:42.520
+Microsoft Fabrik fasst viele separate Datenaufträge an einem Ort zusammen.
+
+00:00:42.880 --> 00:00:47.780
+Es verarbeitet Data Engineering, Data Science, Echtzeitanalysen, Data Warehousing und Power BI-Berichte.
+
+00:00:48.340 --> 00:00:51.220
+Außerdem werden alle Daten in einer einzigen Speicherebene namens One Lake gespeichert.
+
+00:00:52.120 --> 00:00:55.880
+Anstatt für jede Aufgabe ein anderes Tool zu kaufen und einzurichten, erhalten Sie ein System,
+
+00:00:55.880 --> 00:00:58.060
+bei dem die einzelnen Teile bereits wissen, wie sie zusammenarbeiten.
+
+00:00:59.180 --> 00:01:00.500
+Entscheidend für Ihr Budget sind die Kosten.
+
+00:01:01.180 --> 00:01:03.800
+Bei den meisten Microsoft Tools werden die Kosten für jede Person in Rechnung gestellt, die sich an.
+
+00:01:04.140 --> 00:01:07.780
+Fabrik hingegen stellt Ihnen einen Pool an Rechenleistung und Rechnung, der als Kapazität bezeichnet wird.
+
+00:01:08.340 --> 00:01:10.820
+Sie mieten den Pool und jede Workload in Fabrik greift darauf zu.
+
+00:01:11.300 --> 00:01:14.700
+Stellen Sie sich die Kapazität als Motor und den Arbeitsbereich als das Auto vor, in dem es sich befindet.
+
+00:01:15.240 --> 00:01:18.780
+Ein Arbeitsbereich ist einfach der Container, in dem Sie Ihre Berichte, Notizbücher und Pipelines befinden.
+
+00:01:19.700 --> 00:01:24.540
+Wenn Sie einen Arbeitsbereich einer Kapazität zuweisen, verbraucht die darin ausgeführte Arbeit Energie aus diesem Pool.
+
+00:01:24.540 --> 00:01:28.160
+Jede Aktualisierung, jede Abfrage und jeder Trainingsauftrag greift auf denselben Tank zu.
+
+00:01:28.760 --> 00:01:30.260
+Eine kleine gute Nachricht übersieht man leicht.
+
+00:01:31.100 --> 00:01:35.280
+Eine kostenlose Fabrik-Lizenz wird Ihnen automatisch ausgehändigt, wenn Sie sich das erste Mal beim Portal anmelden,
+
+00:01:35.480 --> 00:01:37.180
+sodass Sie nichts kaufen müssen, um sich nur umzusehen.
+
+00:01:37.840 --> 00:01:40.900
+Die Kapazität trägt die Kosten und die Lizenzen pro Person werden obendrauf gerechnet.
+
+00:01:41.620 --> 00:01:44.920
+Die beiden Hälften der Rechnung stammen aus verschiedenen Quellen und das verwirrt am Anfang fast jeden.
+
+00:01:44.920 --> 00:01:50.720
+Sie erwerben die Kapazität in Azure, der Cloud-Abrechnungsseite von Microsoft, und Azure stellt Ihnen die Compute-Leistung in Rechnung.
+
+00:01:50.940 --> 00:01:54.000
+Sie erwerben die Pro-Person-Lizenzen, die Power BI Pro in Microsoft 365.
+
+00:01:54.300 --> 00:01:58.700
+Fabrik ist in beiden Versionen vorhanden, sodass die Kosten an zwei Stellen angezeigt werden und es so aussieht, als gehörten sie zu zwei Produkten.
+
+00:01:59.000 --> 00:02:00.200
+Tatsächlich handelt es sich immer zweizierend.
+
+00:02:00.860 --> 00:02:02.840
+Fabrik ist neuer als Tools wie Excel oder Teams.
+
+00:02:03.480 --> 00:02:07.060
+Daher sind die meisten Preisinformationen online eher für Administratoren als für Anfänger geschrieben.
+
+00:02:07.540 --> 00:02:09.420
+Genau deshalb lohnt es sich zuerst, die Grundlagen zu lernen.
+
+00:02:09.420 --> 00:02:12.760
+Sobald Sie die Kapazität als gemieteten Pool sehen, ergibt sich der Rest von selbst.
+
+00:02:13.100 --> 00:02:16.880
+Die Preise, die Größen und das seltsame Wort F64 ergeben sich alle aus dieser einen Idee.
+
+00:02:18.060 --> 00:02:19.860
+Was Sie mit einer Kapazität tatsächlich kaufen können
+
+00:02:19.860 --> 00:02:24.040
+Eine Kapazität wird in Kapazitätseinheiten gemessen, die von allen mit CUs abgekürzt werden.
+
+00:02:24.740 --> 00:02:27.040
+Die Zahl, die dem Buchstaben F hinzugefügt wird, ist die CU-Anzahl.
+
+00:02:27.040 --> 00:02:31.840
+Mit F2 erhalten Sie zwei Kapazitätseinheiten, mit F88 und mit F64-64.
+
+00:02:32.340 --> 00:02:34.900
+Diese Einheiten dienen lediglich zur Messung der Rechenleistung.
+
+00:02:35.400 --> 00:02:37.000
+Und jede Aufgabe in Fabrik verbraucht sie.
+
+00:02:37.000 --> 00:02:40.760
+Das Aktualisieren eines Berichts verbraucht sie, das Ausführen einer Datenpipeline verbraucht sie
+
+00:02:40.760 --> 00:02:42.640
+und das Trainieren eines Machine-Learning-Modells verbraucht sie.
+
+00:02:43.340 --> 00:02:46.660
+Das ist die Grundidee hinter dem Modell, denn Sie kaufen ein Budget an Rechenleistung
+
+00:02:46.660 --> 00:02:48.240
+und nicht eine bestimmte Anzahl von Arbeitsplätzen.
+
+00:02:48.680 --> 00:02:50.000
+Die Größen steigen in einer stetigen Leiter.
+
+00:02:50.420 --> 00:02:54.320
+Sie beginnen mit F2 und gehen dann über F4, F8, F16, F32 und F64.
+
+00:02:55.840 --> 00:02:59.320
+Danach kommen F9, 8, 8, 20, F2, 50er für die größten Unternehmen.
+
+00:03:00.380 --> 00:03:02.360
+Jede Stufe nach oben verdoppelt in etwa die Leistung,
+
+00:03:02.460 --> 00:03:04.760
+sodass ein F8-Motor etwa doppelt so stark ist wie ein F4-Motor.
+
+00:03:04.760 --> 00:03:07.100
+Ein kleiner F2 ist wie ein Kleinwagenmotor.
+
+00:03:07.560 --> 00:03:11.360
+Er bewältigt alltägliche Besorgungen ohne Murren und schwächelt, sobald er etwas Schweres ziehen soll.
+
+00:03:12.200 --> 00:03:15.800
+Ein F64 ähnelt eher einem LKW-Motor, der für größere Lasten und mehr davon auf einmal gebaut ist.
+
+00:03:16.340 --> 00:03:19.320
+Sie kaufen keine zusätzlichen Funktionen, wenn Sie die Leiter nach oben gehen, sondern Durchsatz.
+
+00:03:19.840 --> 00:03:21.520
+Eine ehrliche Grenze ist hier erwähnenswert.
+
+00:03:22.100 --> 00:03:24.340
+Eine größere Kapazität behebt keinen schlecht erstellten Bericht.
+
+00:03:24.700 --> 00:03:27.720
+Wenn das Laden eines Dashboards aufgrund einer fehlerhaften Gestaltung ewig dauert,
+
+00:03:27.720 --> 00:03:31.500
+führt der Wechsel von F8 auf F64 meist zu einer teureren Möglichkeit, die Leistung zu verlangsamen.
+
+00:03:31.500 --> 00:03:36.100
+Laut Microsofts eigenen Richtlinien hängt eine langsame Leistung häufig mit der Erstellung eines Elements zusammen
+
+00:03:36.100 --> 00:03:38.080
+und nur manchmal mit der zugrunde liegenden Kapazität.
+
+00:03:38.640 --> 00:03:41.300
+Aus diesem Grund dimensionieren die klügsten Teams eine Kapazität erst,
+
+00:03:41.380 --> 00:03:43.100
+wenn sie ihre Arbeitslast verstanden haben und nicht vorher.
+
+00:03:43.560 --> 00:03:46.280
+Eine Kapazität ist ein Budget und wie jedes Budget funktioniert es am besten,
+
+00:03:46.360 --> 00:03:47.920
+wenn sie wissen, wofür sie es tatsächlich ausgeben.
+
+00:03:48.340 --> 00:03:50.560
+Ein weiterer Punkt macht die Dimensionierung einfacher, als sie sich annimmt.
+
+00:03:51.360 --> 00:03:53.820
+Fabric umfasst eine App für Kapazitätsmetriken, die anzeigt,
+
+00:03:53.820 --> 00:03:57.400
+wie viel von ihrem Pool jede Arbeitslast verwendet, sodass sie die Wahrheit sehen können, anstatt zu raten.
+
+00:03:57.400 --> 00:03:59.960
+Administratoren können sogar E-Mail-Benachrichtigungen einrichten,
+
+00:04:00.040 --> 00:04:01.740
+wenn die Nutzung einen von ihnen gewählten Schwellenwert überschreitet.
+
+00:04:02.080 --> 00:04:04.840
+Diese Staffelung ergibt durchaus Sinn, wenn die Preise damit verknüpft sind.
+
+00:04:05.040 --> 00:04:06.360
+Und genau darum geht es als nächstes.
+
+00:04:07.320 --> 00:04:09.300
+Das ist die tatsächliche Kosten für Fabrikkapazität.
+
+00:04:09.880 --> 00:04:12.060
+Nun zu den Zahlen mit einem deutlichen Warnhinweis.
+
+00:04:12.480 --> 00:04:14.800
+Hierbei handelt es sich um Listenpreise in US-Dollar für eine Region.
+
+00:04:15.220 --> 00:04:17.480
+Betrachten Sie sie jetzt eine Form nicht als ein festes Angebot,
+
+00:04:17.520 --> 00:04:19.580
+denn die tatsächliche Zahl ändert sich je nach Region und Vertrag.
+
+00:04:19.580 --> 00:04:23.280
+Ein F2 kostet etwa 62 US-Dollar im Monat, wenn Sie nach Verbrauch bezahlen.
+
+00:04:24.020 --> 00:04:28.360
+Ein F4 kostet etwa 25 US-Dollar und ein F8 etwa 1.051 US-Dollar.
+
+00:04:29.400 --> 00:04:31.600
+Ein F16 landet bei 2.100 US-Dollar.
+
+00:04:32.400 --> 00:04:36.520
+Der F64, den alle immer erwähnen, liegt bei etwa 8.400 US-Dollar im Monat.
+
+00:04:37.320 --> 00:04:41.660
+Ein F128 verdoppelt diesen Wert auf etwa 16.800 US-Dollar
+
+00:04:41.660 --> 00:04:44.400
+und ein F26 klettert auf über 33.000 US-Dollar.
+
+00:04:44.640 --> 00:04:47.420
+Das Muster ist leicht zu erkennen, wenn Sie sich die gesamte Liste ansehen.
+
+00:04:47.420 --> 00:04:51.400
+Jedes Mal, wenn Sie die Kapazitätseinheiten verdoppeln, verdoppeln Sie in etwa den Preis.
+
+00:04:51.700 --> 00:04:55.420
+Das macht dem F2 zum günstigen Einstiegsmodell und dem F64 zu einem ernstzunehmenden monatlichen Posten.
+
+00:04:55.680 --> 00:04:58.880
+Es gibt eine Möglichkeit, diesen Preis zu senken und die meisten Anfänger kennen diese nicht.
+
+00:04:59.420 --> 00:05:01.780
+Wenn Sie sich für eine ein- oder dreijährige Reservierung entscheiden,
+
+00:05:01.900 --> 00:05:03.940
+sinkt die gleiche Kapazität um etwa 41 Prozent.
+
+00:05:04.840 --> 00:05:07.640
+Der F64-Server kostet etwa 5.000 US-Dollar pro Monat.
+
+00:05:07.760 --> 00:05:10.000
+Der F2-Server etwa 156 US-Dollar.
+
+00:05:11.280 --> 00:05:14.220
+Microsoft bewirbt die Reservierung mit einer Einsparung von 41 Prozent.
+
+00:05:14.360 --> 00:05:15.920
+Diese Rechnung gilt für die gesamte Staffelung.
+
+00:05:15.920 --> 00:05:18.280
+Ein weiterer wichtiger Aspekt ist die Funktionsweise des Zählers.
+
+00:05:18.880 --> 00:05:21.260
+Azure baut die Kapazitätssekunden genau auf mit einer Minute an.
+
+00:05:22.060 --> 00:05:24.240
+Sie zahlen für die Zeit, in der die Kapazität eingeschaltet ist
+
+00:05:24.240 --> 00:05:26.480
+und nicht für eine monatliche Pauschalgebühr, um die Sie nie herumkommen.
+
+00:05:26.720 --> 00:05:28.880
+Genau dieses Detail ist der Grund, warum Pausieren so wichtig ist.
+
+00:05:29.120 --> 00:05:30.180
+Wir werden später noch einmal darauf zahlen.
+
+00:05:30.500 --> 00:05:32.260
+Die Fabrikkapazität zählt ebenfalls als Azure Element.
+
+00:05:32.620 --> 00:05:35.100
+Das heißt, dass die Kosten, die Sie dafür ausgeben, auf die Ausgaben angerechnet werden können,
+
+00:05:35.160 --> 00:05:36.880
+die Ihr Unternehmen möglicherweise von Microsoft Azure eingegangen sind.
+
+00:05:36.880 --> 00:05:37.960
+Das macht Sie nicht kostenlos.
+
+00:05:38.500 --> 00:05:40.500
+Für ein Unternehmen, das bereits in Azure einzahlt, bedeutet dies,
+
+00:05:40.560 --> 00:05:42.760
+dass die Kosten in einem Topf landen können, der ohne gefüllt worden wäre.
+
+00:05:42.760 --> 00:05:45.240
+Die Region ist wichtiger, als die meisten Leute erwarten.
+
+00:05:45.860 --> 00:05:48.580
+Dieselbe Kapazität kann unterschiedlich viel kosten, je nachdem, wo sich Ihre Daten befinden.
+
+00:05:48.940 --> 00:05:51.240
+Daher können zwei Teams mit derselben SQ unterschiedliche Rechnungen haben.
+
+00:05:51.520 --> 00:05:54.640
+Und wenn Sie die später noch zu behandelnde kostenpflichtige Überschreitungsfunktion aktivieren,
+
+00:05:54.720 --> 00:05:56.820
+wird der Preis im Verhältnis zur nutzungsbasierten Bezahlung berechnen.
+
+00:05:57.240 --> 00:05:58.620
+Der Reservierungsrabatt gilt nicht.
+
+00:05:59.340 --> 00:06:00.180
+Das ist kein Grund zur Panik.
+
+00:06:00.540 --> 00:06:02.600
+Wenn Fass oder drei Zeilen zu kennen, die Ihre Rechnung tatsächlich beeinflusst,
+
+00:06:02.600 --> 00:06:10.970
+wenn Sie sich dem oberen SQ-Raisen es gestalten.
+
+00:06:12.410 --> 00:06:15.230
+Daher sollten Sie sich vor der Entscheidung für eine höhere Größe zunächst Ihre Arbeitslast genauen.
+
+00:06:15.550 --> 00:06:17.390
+Wenn Sie sich einen Vorsprung bei der Zahl verschaffen möchten,
+
+00:06:17.510 --> 00:06:19.050
+veröffentlicht Microsoft einen Kapazitätsschätzer,
+
+00:06:19.130 --> 00:06:22.310
+der die Kapazität anhand ihrer Arbeitslast und nicht anhand ihrer Arbeitslast und nicht anhand einer Schätzung gemisst.
+
+00:06:22.550 --> 00:06:25.430
+Das ist nicht perfekt, aber immer noch besser als der Kauf in der F64-Lizenz,
+
+00:06:25.490 --> 00:06:26.470
+weil es jemand im Internet gesagt hat.
+
+00:06:27.810 --> 00:06:29.810
+Die F64-Produktreihe, die alles verändert.
+
+00:06:30.470 --> 00:06:33.510
+F64 ist mehr als nur eine größere Zahl und der Grund dafür ist eine Lizenzierungsregel,
+
+00:06:33.570 --> 00:06:34.730
+von der die meisten Menschen nie etwas hören.
+
+00:06:34.730 --> 00:06:39.110
+Ab F64 benötigen Benutzer, die lediglich Power BI-Berichte anzeigen, keine kostenpflichtige Lizenz.
+
+00:06:39.330 --> 00:06:42.410
+Sie benötigen eine kostenlose Fabrik-Lizenz und eine Vio-Rolle für den Arbeitslisten.
+
+00:06:43.090 --> 00:06:44.690
+Unterhalb von F64 gelten umgekehrte Rechnungen.
+
+00:06:44.970 --> 00:06:49.670
+Bei jeder Kapazität unter F64 benötigt jede Person, die Power BI-Inhalte anzeigt, eine kostenpflichtige Lizenz.
+
+00:06:50.330 --> 00:06:55.430
+Das bedeutet Power BI Pro für 14 USD pro Benutzer im Monat oder Premium pro Benutzer für 24 USD.
+
+00:06:55.970 --> 00:06:57.630
+Damit ändert sich die eigentliche Frage, die Sie stellen sollen.
+
+00:06:58.170 --> 00:06:59.590
+Es geht nicht nur um die Kosten der Kapazität,
+
+00:06:59.890 --> 00:07:03.330
+sondern auch um die Kosten der Kapazität zuzüglich der Lizenzen für alle, die die Berichte lesen müssen.
+
+00:07:03.330 --> 00:07:05.970
+Stellen Sie sich ein kleines Team mit 30 Personen vor.
+
+00:07:06.610 --> 00:07:10.570
+Wenn Sie mit F8 arbeiten, ist der Pool günstig, aber alle 30 Viewer benötigen Pro-Lizenzen.
+
+00:07:11.150 --> 00:07:14.130
+Das summiert sich auf 420 USD pro Monat zusätzlich zur Kapazität.
+
+00:07:14.810 --> 00:07:16.510
+Skalieren Sie das jetzt auf ein Team mit 400 Mitarbeitern hoch.
+
+00:07:16.870 --> 00:07:20.750
+Bei einem Preis von jeweils 14 USD würden allein die Pro-Lizenzen über 5000 USD pro Monat kosten.
+
+00:07:21.030 --> 00:07:23.770
+Ab diesem Punkt scheint F64 die günstigere Lösung zu sein.
+
+00:07:24.290 --> 00:07:27.130
+Die Kapazität deckt die Anzeigekosten ab und die Kosten pro Person entfallen.
+
+00:07:27.130 --> 00:07:29.590
+Die Sache hat einen Haken, der in beide Richtungen wirkt.
+
+00:07:30.190 --> 00:07:32.690
+Die Mathematik hängt ganz davon ab, wie viele Personen die Inhalte ansehen
+
+00:07:32.690 --> 00:07:34.590
+und wie viel Rechenleistung die Arbeit tatsächlich benötigt.
+
+00:07:35.010 --> 00:07:37.150
+Es gibt also keine universelle Antwort, die für jedes Team passt.
+
+00:07:38.510 --> 00:07:42.250
+Das Veröffentlichen von Power BI-Inhalten erfordert immer noch mindestens eine Power BI pro Lizenz,
+
+00:07:42.350 --> 00:07:43.610
+selbst bei einer großen Kapazität.
+
+00:07:44.330 --> 00:07:47.810
+Wenn Sie ein kleines Team haben, kann der Wechsel zu F64, um bei den Viewer Lizenzen zu sparen,
+
+00:07:47.890 --> 00:07:49.610
+weitaus mehr kosten, als die Lizenzen jemals kosten.
+
+00:07:50.210 --> 00:07:53.230
+Betrachten Sie F64 als eine Entscheidung, die Sie anhand Ihrer eigenen Zahlen treffen
+
+00:07:53.230 --> 00:07:54.710
+und nicht als eine Regel, die Sie aus einem Video kopieren.
+
+00:07:55.110 --> 00:07:56.690
+Darüber hinaus findet ein schleichender Wandel statt.
+
+00:07:57.310 --> 00:08:00.770
+Microsoft stellt die älteren Power BI-Premium-Kapazitätslizenzen ein
+
+00:08:00.770 --> 00:08:04.890
+und verweist neue Kunden stattdessen auf Fabric F-Schools F64,
+
+00:08:05.010 --> 00:08:06.830
+also die Richtung, in die sich die Power BI-Preise entwickeln werden.
+
+00:08:07.190 --> 00:08:09.110
+Ein praktisches Detail sollten Sie hier im Hinterkopf behalten.
+
+00:08:09.510 --> 00:08:13.030
+Die F64-Regel bezieht sich darauf, wer Power BI-Inhalte lesen kann, nicht darauf, wer sie erstellen kann.
+
+00:08:13.390 --> 00:08:15.430
+Ein kleines Team kann oft eine bescheidene Kapazität ausführen
+
+00:08:15.430 --> 00:08:17.550
+und zahlt nur dann für die Pro-Version, wenn sie wirklich benötigt wird.
+
+00:08:17.550 --> 00:08:19.910
+Das größere Risiko liegt eine Ebene tiefer,
+
+00:08:20.270 --> 00:08:22.650
+nämlich wenn Ihre Arbeit die Kapazitäten des Pools übersteigt.
+
+00:08:23.250 --> 00:08:25.890
+Daher kommen die überraschenden Rechnungen und darum geht es als nächstes.
+
+00:08:26.990 --> 00:08:29.210
+Bursting, Glättung und was passiert, wenn die Kapazität überschritten wird?
+
+00:08:29.810 --> 00:08:32.450
+Eine Kapazität kann für kurze Zeit Ihre eigene Grenze überschreiten
+
+00:08:32.450 --> 00:08:33.890
+und Fabric baut es absichtlich ein.
+
+00:08:34.610 --> 00:08:37.130
+Wenn ein Vorgang mehr Rechenleistung benötigt, als die Größe zulässt,
+
+00:08:37.210 --> 00:08:39.090
+kann er sich die zusätzliche Rechenleistung durch Bursting leisten.
+
+00:08:39.490 --> 00:08:41.430
+Sie erhalten immer noch schnelle Ergebnisse und keine Blockade.
+
+00:08:42.130 --> 00:08:44.630
+Dann gibt es noch die Glättung, die Sie vor der größten Panik bewahrt.
+
+00:08:44.630 --> 00:08:47.510
+Anstatt jede Spitze zu bestrafen, verteilt Fabric die Kosten
+
+00:08:47.510 --> 00:08:49.090
+eines großen Auftrags auf zukünftige Zeit.
+
+00:08:49.550 --> 00:08:51.010
+Dies geschieht in 30 Sekundenscheiben
+
+00:08:51.010 --> 00:08:54.490
+und es gibt 2080 solcher Scheiben an einem Tag, solcher Scheiben an Tag.
+
+00:08:54.810 --> 00:08:57.070
+Interaktive Arbeit wird auf 5 bis 64 Minuten verteilt.
+
+00:08:57.550 --> 00:08:58.470
+In der Grundaufträge wie zu.
+
+00:08:58.830 --> 00:09:01.770
+B. Eine nächtliche Aktualisierung werden über volle 24 Stunden verteilt.
+
+00:09:02.110 --> 00:09:04.330
+Diese Verteilung ist der Grund, warum ein einzelner umfangreicher Auftrag
+
+00:09:04.330 --> 00:09:05.230
+nicht auf einmal die Rechnung erhöht.
+
+00:09:06.030 --> 00:09:07.950
+Die Kosten verteilen Sie stattdessen über den Tag,
+
+00:09:08.030 --> 00:09:10.350
+sodass ein geschäftiger Morgen nicht zu einem abgelehnten Nachmittag wird.
+
+00:09:10.350 --> 00:09:13.890
+Die Grenzen treten dennoch ein, wenn sie stark genug sind und sie kommen schrittweise.
+
+00:09:14.570 --> 00:09:18.230
+In den ersten 10 Minuten der geliehenen Kapazität schützt sie Fabric und drosselt überhaupt nicht.
+
+00:09:19.070 --> 00:09:22.090
+Nach 10 Minuten werden neue interaktive Aufträge mit einer Verzögerung von 20 Sekunden.
+
+00:09:22.590 --> 00:09:25.730
+Nach einer Stunde werden interaktive Aufträge sofort abgelehnt.
+
+00:09:25.930 --> 00:09:28.310
+Sobald Sie 24 Stunden geliehener Kapazität überschritten haben,
+
+00:09:28.390 --> 00:09:30.330
+wird jede Anfrage abgelehnt, bis der Pool aufgeholt hat.
+
+00:09:30.750 --> 00:09:32.290
+Eine beruhigende Sache ist in all dem integriert.
+
+00:09:32.950 --> 00:09:35.970
+Vorgänge, die bereits ausgeführt wurden, wenn die Drosselung beginnt, können zu Ende geführt werden,
+
+00:09:36.050 --> 00:09:38.090
+sodass ein langer Auftrag nicht auf halbem Weg abgebrochen wird.
+
+00:09:38.090 --> 00:09:40.910
+Das ist es, was eine Überschreitung der Kapazität tatsächlich bedeutet
+
+00:09:40.910 --> 00:09:43.710
+und jetzt können Sie verstehen, warum die F64-Debatte über Lizenzen hinausgeht.
+
+00:09:43.950 --> 00:09:47.210
+Eine Kapazitätsgrenze verlangsamt sich nicht nur, sondern weist sogar Aufträge zurück
+
+00:09:47.210 --> 00:09:49.650
+und die Leute, die auf einen Bericht warten, sehen einen Fehler statt einer Antwort.
+
+00:09:50.270 --> 00:09:52.150
+Es gibt eine Möglichkeit, gegen Bezahlung auszusteigen
+
+00:09:52.150 --> 00:09:53.910
+und es lohnt sich, den Preis zu kennen, bevor Sie sich darauf ein.
+
+00:09:54.190 --> 00:09:57.890
+Mit der Funktion Kapazitätsüberschreitung können Sie für den überschüssigen Betrag den 3-fach-Normal-Preis bezahlen.
+
+00:09:58.150 --> 00:10:00.870
+Sie ist standardmäßig mit einem Schwellenwert von etwa 25 Prozent aktiviert.
+
+00:10:01.310 --> 00:10:03.490
+So bleibt der Strom in einer arbeitsreichen Woche betriebsam,
+
+00:10:03.550 --> 00:10:06.210
+doch mit dem dreifachen Preis fungiert sie als Sicherheitsnetz und nicht als Plan.
+
+00:10:06.210 --> 00:10:10.590
+Falls Sie jemals an Ihre Grenzen stoßen, ist die Lösung in der Regel einfacher als eine größere Skalierung.
+
+00:10:10.990 --> 00:10:14.070
+Durch vorübergehendes Erhöhen der Kapazität kann der Pool den Rückstand schneller abarbeiten.
+
+00:10:14.530 --> 00:10:17.330
+Durch Anhalten und anschließendes Fortsetzen wird der Druck vollständig verringert,
+
+00:10:17.370 --> 00:10:19.110
+da eine neue Kapazität mit nichts geschuldet beginnen.
+
+00:10:19.570 --> 00:10:20.430
+Dies soll Sie nicht abschrecken.
+
+00:10:20.890 --> 00:10:22.690
+Es handelt sich um das Sicherheitsdesign des Systems
+
+00:10:22.690 --> 00:10:26.150
+und wenn Sie die Phasen kennen, können Sie ein echtes Problem von einer harmlosen Spitze unterscheiden.
+
+00:10:26.710 --> 00:10:28.250
+Wie können Sie also Ihre Rechnung unter Kontrolle halten?
+
+00:10:28.630 --> 00:10:31.530
+Wenn die Kapazität der Zähler ist, besteht der erste Hebel darin, ihn einfach auszuschalten.
+
+00:10:31.530 --> 00:10:34.710
+Mit Fabric können Sie eine Kapazität anhalten, wenn sie nicht verwendet wird
+
+00:10:34.710 --> 00:10:36.170
+und das Anhalten stoppt die Abrechnungsuhr.
+
+00:10:36.590 --> 00:10:38.170
+Pausieren Sie sie über Nacht und am Wochenende
+
+00:10:38.170 --> 00:10:40.610
+und ein Projekt, das nur während des Arbeitstages Strom benötigt,
+
+00:10:40.690 --> 00:10:42.010
+rechnet sich für etwa ein Drittel des Monats.
+
+00:10:42.530 --> 00:10:44.730
+Bevor Sie jedoch auf Pausieren klicken, sollten Sie noch ein Detail wissen.
+
+00:10:45.070 --> 00:10:48.170
+Wenn Sie pausieren, wird die verbleibende gelettete Nutzung aus den letzten Aufträgen gezählt
+
+00:10:48.170 --> 00:10:49.470
+und zuerst Ihrer Rechnung hinzugefügt.
+
+00:10:49.750 --> 00:10:52.390
+Inhalte auf dieser Kapazität werden ebenfalls offline geschaltet, bis Sie sie fortsetzen.
+
+00:10:52.890 --> 00:10:54.910
+Pausieren spart Geld, ist aber kein Allheilmittel,
+
+00:10:55.430 --> 00:10:58.070
+denn Sie also sicher, dass niemand diese Berichte benötigt, bevor Sie die Funktion deaktivieren.
+
+00:10:58.070 --> 00:11:01.130
+Der zweite Hebel ist die Größe, die sich in beide Richtungen bewegt.
+
+00:11:01.650 --> 00:11:04.270
+Sie können eine Kapazität hochskalieren, wenn ein großes Projekt ansteht
+
+00:11:04.270 --> 00:11:06.070
+und Sie wieder herunterskalieren, wenn der Ansturm vorbei ist.
+
+00:11:06.410 --> 00:11:09.030
+Auf diese Weise zahlen Sie in einem ruhigen Monat nicht die Preise für eine F64.
+
+00:11:09.430 --> 00:11:11.490
+Der Wechsel zwischen verschiedenen Größen dauert nur einen Moment
+
+00:11:11.490 --> 00:11:13.410
+und ist weitaus günstiger als das ganze Jahr über eine große Kapazität.
+
+00:11:14.070 --> 00:11:16.370
+Der dritte Hebel ist die Reservierung, die sich direkt handeln lässt.
+
+00:11:17.130 --> 00:11:21.250
+Eine Reservierung für ein oder drei Jahre spart etwa 41 Prozent, was bei einer F64 Geld ist.
+
+00:11:21.890 --> 00:11:23.710
+Der Haken an der Sache ist, dass Sie dadurch gebunden sind
+
+00:11:23.710 --> 00:11:25.410
+und nicht die Freiheit haben, zu pausieren und zu skalieren.
+
+00:11:25.410 --> 00:11:28.550
+Wenn die Kapazität wirklich rund um die Uhr genutzt wird, reservieren Sie sie.
+
+00:11:29.110 --> 00:11:30.350
+Wenn nicht, behalten Sie die Flexibilität.
+
+00:11:30.690 --> 00:11:33.730
+Der Speicher wird über einen eigenen Zähler betrieben und ist im Vergleich zur Rechenleistung erregelt.
+
+00:11:34.690 --> 00:11:37.930
+One-Leg-Speicher kostet etwa zwei Cent pro Gigabyte und Monat für heiße Daten
+
+00:11:37.930 --> 00:11:39.610
+und weniger für kalte und kühle Daten.
+
+00:11:40.350 --> 00:11:42.670
+Bei der eine Live-Kopie einer anderen Datenbank aufbewahrt wird,
+
+00:11:42.890 --> 00:11:45.350
+bietet kostenlosen Speicherplatz und Höhe der SKU-Nummer in Terabyte.
+
+00:11:46.090 --> 00:11:49.110
+Ein F64 umfasst 64 kostenlose Terabyte für diese Replikate.
+
+00:11:49.730 --> 00:11:51.970
+Eine neuere Option zählt auf kurze, arbeitsintensive Phasen.
+
+00:11:51.970 --> 00:11:55.630
+Die automatische Skalierung der Abrichtung für Spark ist ein optionales Add-on
+
+00:11:55.630 --> 00:11:58.470
+mit nutzungsbasierter Bezahlung, der Spark-Aufträge auf dedizierten Ressourcen ausführt,
+
+00:11:58.530 --> 00:11:59.810
+damit Sie nicht Ihre Hauptkapazität beanspruchen.
+
+00:11:59.970 --> 00:12:01.950
+Sie benötigen immer noch eine Basiskapazität für alles andere,
+
+00:12:02.030 --> 00:12:04.230
+aber es ist eine Möglichkeit, unvorhersehbare Aufträge zu bewältigen,
+
+00:12:04.270 --> 00:12:05.690
+zu bewältigen, ohne Größen und Pool kaufen zu müssen.
+
+00:12:05.770 --> 00:12:07.550
+Die Skalierung ist auch ganz oben nicht ganz reibungslos.
+
+00:12:08.330 --> 00:12:10.710
+Der Wechsel zwischen Größen auf gegenüberliegenden Seiten der Grenze
+
+00:12:10.710 --> 00:12:13.570
+von F256 und F5 bis 12 kann zu einer langsamen Erfahrung führen.
+
+00:12:13.830 --> 00:12:15.410
+Daher verdienen die Größensprünge ein wenig Planung.
+
+00:12:15.810 --> 00:12:17.230
+Wenn Sie noch nicht bereit sind, überhaupt zu zahlen,
+
+00:12:17.290 --> 00:12:19.090
+ist die kostenlose Testversion der sicherste erste Schritt.
+
+00:12:19.090 --> 00:12:22.770
+Die Testversion läuft 60 Tage lang mit einer F4- oder F64-Version,
+
+00:12:22.890 --> 00:12:25.690
+umfasst bis zu einem Terabyte an Daten und fragt keine Kreditkarte ab.
+
+00:12:26.290 --> 00:12:28.930
+Denken Sie daran, dass die Version für Testzwecke und nicht für die Produktion konzipiert.
+
+00:12:29.170 --> 00:12:31.530
+Die von Ihnen erstellten Elemente werden nach Ablauf der Testphase inaktiv.
+
+00:12:31.790 --> 00:12:33.490
+Diese Maßnahmen helfen nur, wenn Sie die Fallen umgehen,
+
+00:12:33.590 --> 00:12:34.550
+in die die meisten Anfänger tappen.
+
+00:12:34.810 --> 00:12:35.670
+Genau darauf wollen wir hinaus.
+
+00:12:36.750 --> 00:12:38.650
+Die Fehler, in die die meisten Anfänger tappen,
+
+00:12:38.810 --> 00:12:39.930
+beruhen auf der falschen Annahme,
+
+00:12:40.030 --> 00:12:42.750
+dass Fabric wie ein normales Microsoft 365-Produkt
+
+00:12:42.750 --> 00:12:44.290
+mit einem Preis pro Person funktioniert.
+
+00:12:45.310 --> 00:12:47.150
+Planen Sie mit ein paar Dollar pro Benutzer ein
+
+00:12:47.150 --> 00:12:49.590
+und die Kapazitätsrechnung wird Sie bereits im ersten Monat überraschen.
+
+00:12:50.230 --> 00:12:51.370
+Die teuerste Falle besteht darin,
+
+00:12:51.430 --> 00:12:53.310
+F64 wegen der Lizenzeinsparung zu nutzen,
+
+00:12:53.370 --> 00:12:54.730
+ohne die Zuschauerrechnungen anzustellen.
+
+00:12:55.330 --> 00:12:56.970
+Wenn nur eine Handvoll Leute ihre Berichte lesen,
+
+00:12:57.030 --> 00:12:59.230
+kostet F64 viel mehr als die Pro-Lizenzen,
+
+00:12:59.290 --> 00:13:00.130
+die es ersetzen würde.
+
+00:13:01.010 --> 00:13:03.310
+Sie haben eine größere Engine für eine sehr kurze Strecke gekauft.
+
+00:13:03.730 --> 00:13:05.010
+Eine subtilere Falle besteht darin,
+
+00:13:05.050 --> 00:13:06.970
+die Kapazität rund um die Uhr für Arbeiten laufen zu lassen,
+
+00:13:07.050 --> 00:13:08.050
+die nur ein paar Stunden am Tag anfallen.
+
+00:13:08.310 --> 00:13:10.050
+Das ist der einfachste Weg, eine Rechnung zu verdoppeln,
+
+00:13:10.070 --> 00:13:11.050
+ohne etwas extra zu bekommen.
+
+00:13:11.210 --> 00:13:13.170
+Es ist auch das Erste, was die meisten Teams beheben,
+
+00:13:13.250 --> 00:13:13.870
+sobald Sie die zahlen.
+
+00:13:13.870 --> 00:13:16.170
+Dann gibt es noch die Veröffentlichungsregel, die Leute vergessen.
+
+00:13:16.530 --> 00:13:18.430
+Selbst mit einer großen Kapazität benötigt jeder,
+
+00:13:18.510 --> 00:13:20.870
+der Power BI-Inhalte veröffentlicht, eine Pro-Lizenz.
+
+00:13:21.290 --> 00:13:22.650
+Ein Team kann für Kapazität bezahlen
+
+00:13:22.650 --> 00:13:23.750
+und trotzdem nicht genug Lizenz haben.
+
+00:13:24.030 --> 00:13:26.290
+Eine Kapazität von über 100% sieht alarmierend aus,
+
+00:13:26.330 --> 00:13:27.190
+ist es aber in der Regel nicht.
+
+00:13:27.890 --> 00:13:29.770
+Glättung bedeutet, dass kurze Spitzen normal sind
+
+00:13:29.770 --> 00:13:31.710
+und nur eine anhaltende Überlastung zu einer Drosselung führt.
+
+00:13:32.650 --> 00:13:34.330
+Eine kurze Spitze auf dem Dashboard ist keine Krise.
+
+00:13:34.770 --> 00:13:35.770
+Die letzte Falle besteht darin,
+
+00:13:35.770 --> 00:13:37.550
+ob der kostenlosen Testversion zu bauen und zu bauen ist übersetzt.
+
+00:13:37.670 --> 00:13:39.050
+Die Testversion dient zur Evaluierung.
+
+00:13:39.430 --> 00:13:41.270
+Sie endet nach 60 Tagen und alles, was Sie dort erstellen,
+
+00:13:41.330 --> 00:13:43.210
+muss auf eine kostenpflichtige Kapazität umgestellt werden,
+
+00:13:43.870 --> 00:13:44.930
+keine dieser Möglichkeiten sind.
+
+00:13:45.210 --> 00:13:46.470
+Es handelt sich um die üblichen Fehler,
+
+00:13:46.550 --> 00:13:48.730
+wenn man einen gemessenen Pool wie ein Pauschalabonnement behandelt.
+
+00:13:48.930 --> 00:13:51.010
+Und jeder einzelne von ihnen wird als Zeile auf der Rechnung angezeigt.
+
+00:13:51.390 --> 00:13:53.350
+Jeder dieser Fehler läuft auf dieselbe Angewohnheit hinaus.
+
+00:13:53.630 --> 00:13:55.150
+Das Kapazitätsmodell belohnt Leute,
+
+00:13:55.250 --> 00:13:57.490
+die auf die Zahlen achten und die Größe an die tatsächliche Arbeit anpassen.
+
+00:13:57.990 --> 00:13:59.550
+Es bestraft diejenigen, die es einmal festlegen
+
+00:13:59.550 --> 00:14:00.490
+und dann nicht mehr weiterverfolgen.
+
+00:14:01.650 --> 00:14:02.630
+Zusammenfassung und eine Frage an Sie.
+
+00:14:02.750 --> 00:14:04.470
+Das Ganze lässt sich auf ein paar Zeilen reduzieren.
+
+00:14:05.150 --> 00:14:07.650
+Eine Fabrikkapazität ist ein gemieteter Pool an Rechenleistung,
+
+00:14:07.750 --> 00:14:09.270
+der in Größen ab F2 aufwärts verkauft
+
+00:14:09.270 --> 00:14:11.350
+und sekunden genau aufgebaut wird, während er eingeschaltet ist.
+
+00:14:11.350 --> 00:14:13.350
+Bei jeder Größe verdoppelt sich der Preis
+
+00:14:13.350 --> 00:14:14.530
+in etwa mit der Verdoppelung der Leistung.
+
+00:14:14.990 --> 00:14:17.150
+F64 ist die Grenze, bei der die Personen ihre Berichte lesen,
+
+00:14:17.210 --> 00:14:18.670
+keine kostenpflichtige Lizenz mehr benötigen.
+
+00:14:19.090 --> 00:14:20.890
+Durch das Pausieren oder Anpassen der Kapazität
+
+00:14:20.890 --> 00:14:22.570
+können Sie verhindern, dass die Rechnung die ganze Nacht läuft.
+
+00:14:23.090 --> 00:14:24.010
+Meine Frage an Sie lautet,
+
+00:14:24.410 --> 00:14:26.510
+wenn Sie die monatlichen Kosten für die Kapazität schätzen müssten,
+
+00:14:26.570 --> 00:14:27.810
+die Ihr Team tatsächlich benötigen würde,
+
+00:14:27.870 --> 00:14:28.930
+würden Sie irgendwo in der Nähe landen.
+
+00:14:29.310 --> 00:14:31.550
+Wenn Ihnen das Thema jetzt etwas weniger einschüchternd erscheint,
+
+00:14:31.710 --> 00:14:33.430
+abonnieren Sie M365FM,
+
+00:14:33.630 --> 00:14:35.170
+um die Tools und die Denkweise zu erlernen,
+
+00:14:35.250 --> 00:14:36.490
+die die Zukunft der Arbeit gestalten.
+
+00:14:36.490 --> 00:14:46.490
+Untertitelung des ZDF für funk, 2017
+
+00:14:46.490 --> 00:14:48.410
+ist im Hinblick auf die Zukunft der Brot
+
+00:14:48.410 --> 00:14:48.490
+verhindert.

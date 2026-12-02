@@ -1,0 +1,811 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:05.620
+Willkommen zum M3-Fund vom WasteFM-Podcast, in dem wir die Menschen Ideen und Technologien vorstellen, die die Zukunft der Arbeit gestalten.
+
+00:00:06.580 --> 00:00:08.100
+Warum Apps nie mehr nach ihrem Passwort fragen?
+
+00:00:08.780 --> 00:00:12.640
+Ihr Passwort ist der Hauptschlüssel zu ihrem Konto und Auth 2.0 ist der gültige Schlüssel.
+
+00:00:13.120 --> 00:00:17.960
+Das ist der Grund, warum Sie sich mit Ihrem Microsoft-Konto bei einer brandneuen App anmelden können, ohne jemals Ihr Passwortpreis geben zu müssen.
+
+00:00:18.320 --> 00:00:22.560
+Sie haben es jedes Mal verwendet, ohne es zu merken, wenn eine Website Sie mit Microsoft oder Google anmelden wollte.
+
+00:00:23.120 --> 00:00:26.080
+Das Ganze ist ein Handshake zwischen vier Akteuren und Sie sind der wichtigste davon.
+
+00:00:26.080 --> 00:00:30.940
+Es gibt ein Detail in diesem Handshake, das die meisten Leute falsch verstehen und genau dieses Detail öffnet echte Sicherheitslücken.
+
+00:00:31.720 --> 00:00:37.880
+OAuth steht für Open Authorization und ist der Standard, der es einer App ermöglicht, auf Ihre Daten in einer anderen App zuzugreifen, ohne jemals Ihr Passwort zu kennen.
+
+00:00:38.040 --> 00:00:39.120
+Der letzte Teil ist der springende Punkt.
+
+00:00:39.740 --> 00:00:48.140
+Bevor es diesen Standard gab, mussten Sie einer neuen App Ihren Benutzernamen und Ihr Passwort geben, wenn Sie sie mit Ihrem Kalender oder Ihren Dateien verwenden wollten und dann haben Sie einfach darauf vertraut, dass sie sich benimmt.
+
+00:00:49.120 --> 00:00:52.240
+Sie konnte alles lesen, alles ändern und Ihr Passwort für immer behalten.
+
+00:00:53.020 --> 00:00:54.920
+OAuth wurde entwickelt, um diese Situation zu beenden.
+
+00:00:54.920 --> 00:01:01.820
+OAuth löste 2012 eine frühere Version namens OAuth 1.0 ab und hat sich zum Standardverfahren für die Online-Berechtigungsvergabe von Apps entwickelt.
+
+00:01:02.360 --> 00:01:11.100
+Wenn eine Website Ihnen anbietet, sich mit Microsoft oder Google anzumelden, wenn ein Terminplanungstool nach Ihrem Kalender fragt oder ein kleines Widget nach Ihrem Standort fragt, dann beobachten Sie, wie OAuth seine Arbeit verrichtet.
+
+00:01:11.720 --> 00:01:15.540
+Wenn Sie sich jemals in einem Gespräch voller Akronyme verloren gefühlt haben, sollten Sie dieses hier unbedingt in der Tasche haben.
+
+00:01:16.180 --> 00:01:18.800
+OAuth ist kein Produkt, das Sie kaufen oder eine Einstellung, die Sie aktivieren.
+
+00:01:19.220 --> 00:01:21.920
+Es ist die schnelle Vereinbarung, die den Tools zugrunde legt, die Sie tagtäglich verwenden.
+
+00:01:21.920 --> 00:01:25.520
+Deshalb taucht es sowohl in persönlichen Projekten als auch in großen Unternehmen auf.
+
+00:01:25.880 --> 00:01:27.060
+Die Idee dahinter ist sofort verständlich.
+
+00:01:27.460 --> 00:01:31.080
+Anstelle Ihres Passworts erhält die App einen zeitlich begrenzten Pass, dem Sie zustimmen.
+
+00:01:31.800 --> 00:01:36.080
+Es ist der Unterschied, ob Sie einem Parkservice den Schlüssel für Ihr Auto geben oder einem Fremden die Schlüssel für Ihr Haus.
+
+00:01:36.740 --> 00:01:38.460
+Der Parkservice kann nur das Auto bewegen und sonst nicht.
+
+00:01:39.040 --> 00:01:41.360
+Eine Sache ist wichtiger als alles andere, bevor wir fortfahren.
+
+00:01:41.820 --> 00:01:43.700
+Sie denken vielleicht, dass es bei OAuth nur um die Anmeldung geht.
+
+00:01:43.920 --> 00:01:46.700
+Dabei geht es eigentlich um die Gewährung von Zugriff und nicht um den Nachweis der Identität.
+
+00:01:46.700 --> 00:01:52.040
+OAuth sagt sehr treffend, dass diese App diese eine Sache eine Weile lang lesen kann und nie dafür konzipiert wurde, ihre Identitätsübungen.
+
+00:01:52.600 --> 00:01:54.620
+Die Leute verwechseln diese beiden Aufgaben ständig.
+
+00:01:54.960 --> 00:01:56.860
+Und in dieser Verwechslung liegen die wahren Fehler.
+
+00:01:58.380 --> 00:01:59.740
+Die vier Akteure in jedem OAuth.
+
+00:02:00.260 --> 00:02:03.180
+An jeder OEDC-Anmeldung sind vier Zeichen beteiligt und jedes hat eine Aufgabe.
+
+00:02:03.540 --> 00:02:05.380
+Lernen Sie sie in der Reihenfolge kennen, in der Sie für Sie wichtig sind.
+
+00:02:05.720 --> 00:02:08.000
+Der wichtigste Akteur sind Sie, denn die Daten gehören Ihnen.
+
+00:02:08.000 --> 00:02:09.820
+Und nur Sie können bestimmen, wer Sie berühren darf.
+
+00:02:10.540 --> 00:02:14.700
+In der formalen Sprache sind Sie der Ressourcenbesitzer, was nichts anderes bedeutet als die Person, der die Daten gehören.
+
+00:02:14.700 --> 00:02:19.020
+Wenn Sie auf einem Berechtigungsbildschirm auf Genehmigen tippen, tun Sie etwas, das keine App selbst tun kann.
+
+00:02:19.740 --> 00:02:22.360
+Als nächstes kommt die App, die Sie verwenden möchten und das Protokoll nennt Sie den Klein.
+
+00:02:23.060 --> 00:02:25.300
+Er ist der Neuling im Raum und möchte etwas Bestimmtes.
+
+00:02:26.020 --> 00:02:29.860
+Vielleicht möchte er Ihren Kalender lesen, um ein Meeting zu planen und das kann er nicht alleine bewerkstelligen.
+
+00:02:30.500 --> 00:02:33.040
+Dann gibt es noch den Anmeldeserver, der als Autorisierungsserver bezeichnet wird.
+
+00:02:33.180 --> 00:02:38.900
+Dies ist der vertrauenswürdige Mittelsmann, der Ihnen den Berechtigungsbildschirm anzeigt, Ihre Identität überprüft und entscheidet, ob ein Passierschein ausgestellt wird.
+
+00:02:39.720 --> 00:02:44.400
+Bei Microsoft ist dies die Anmeldeseite, die Sie schon tausendmal gesehen haben und der wir in ein paar Minuten einen passenden Namen geben werden.
+
+00:02:45.240 --> 00:02:48.440
+Schließlich gibt es noch den Ort, an dem Ihre Daten tatsächlich gespeichert sind, den sogenannten Ressourcen.
+
+00:02:48.820 --> 00:02:51.640
+Dies ist das Ziel, das Postfach, der Dateispeicher, der Kalender.
+
+00:02:52.500 --> 00:02:54.820
+Wenn die App am Ende Ihre Daten liest, kommuniziert sie mit diesem Server.
+
+00:02:55.720 --> 00:02:58.760
+Noch ein Detail zum Anmeldeserver, denn er erklärt vieles von dem, was als nächstes kommt.
+
+00:02:59.160 --> 00:03:02.780
+Er hat zwei Türen. Eine Tür ist für Sie, wo Sie sich anmelden und die Anfrage genehmigen.
+
+00:03:03.160 --> 00:03:08.140
+Die andere Tür ist automatisiert und nicht sichtbar und die App verwendet Sie, um Ihren Passierschein abzuholen, nachdem Sie ihn genehmigt haben.
+
+00:03:08.140 --> 00:03:12.240
+Die Trennung dieser beiden Türen ermöglicht es der App, Zugriff zu erhalten, ohne jemals Ihr Passwort zu sehen.
+
+00:03:12.740 --> 00:03:15.520
+Die Namen klingen formell und die Abgaben sind einfach, wenn man sich einen Empfangsschalter vorstellt.
+
+00:03:15.920 --> 00:03:20.040
+Sie besitzen den Raum, die App ist der Gast, der Anmeldeserver ist der Empfangsmitarbeiter, der die Ausweise überprüft,
+
+00:03:20.140 --> 00:03:23.260
+und der Ressourcenserver ist der Raum selbst, der alles enthält, wofür Sie gekommen sind.
+
+00:03:23.860 --> 00:03:26.840
+Von diesen vier Akteuren ist der Anmeldeserver derjenige, den Anfänger oft vergessen,
+
+00:03:27.060 --> 00:03:29.560
+und er ist derjenige, die meiste Arbeit im Hintergrund leistet.
+
+00:03:30.440 --> 00:03:32.180
+Was geschieht, wenn Sie auf mit Microsoft anmelden klicken?
+
+00:03:32.680 --> 00:03:35.680
+Hier sehen Sie, was tatsächlich Schritt für Schritt in der Reihenfolge passiert, in der es sich entfällt.
+
+00:03:35.680 --> 00:03:38.420
+Diese Abfolge hat einen Namen, den Autorisierungs-Code-Fluss,
+
+00:03:38.560 --> 00:03:40.680
+und sie ist diejenige, die Ihnen in der Praxis am häufigsten begegnen wird.
+
+00:03:40.880 --> 00:03:43.580
+Sie beginnen, indem Sie auf die Schaltfläche mit der Aufschrift mit Microsoft anmelden klicken.
+
+00:03:44.100 --> 00:03:45.160
+Die App meldet Sie nicht selbst an.
+
+00:03:45.620 --> 00:03:48.840
+Stattdessen sendet sie Ihren Browser zusammen mit einer Notiz über Ihre Anforderungen
+
+00:03:48.840 --> 00:03:50.640
+und die anschließende Weiterleitung an den Anmeldeserver.
+
+00:03:51.140 --> 00:03:53.180
+Dieser zweite Teil ist später wichtig, denken Sie also daran.
+
+00:03:53.540 --> 00:03:54.680
+Ab diesem Punkt übernimmt der Anmeldeserver.
+
+00:03:55.360 --> 00:03:58.080
+Er zeigt Ihnen den Berechtigungsbildschirm an, in dem aufgeführt ist, was die App anfordert.
+
+00:03:58.420 --> 00:03:59.600
+Sie fragt nach etwas Bestimmten zu.
+
+00:03:59.980 --> 00:04:02.820
+B. Dem Lesen Ihres Basisprofils oder dem Anzeigen Ihres Kalenders,
+
+00:04:02.820 --> 00:04:04.300
+und Sie entscheiden, ob Sie damit einverstanden sind.
+
+00:04:04.540 --> 00:04:05.920
+Wenn Sie zustimmen, haben Sie Ihren Teil getan.
+
+00:04:06.280 --> 00:04:07.080
+Jetzt kommt der clevere Teil.
+
+00:04:07.640 --> 00:04:11.380
+Der Anmeldeserver übergibt der App nicht Ihr Passwort und noch nicht einmal den echten Pass.
+
+00:04:12.100 --> 00:04:14.860
+Er sendet Ihren Browser mit einem kurzen einmal verwendbaren Code zurück an die App,
+
+00:04:14.920 --> 00:04:16.160
+der eher einem Ticket als einem Schlüssel hin.
+
+00:04:16.720 --> 00:04:19.440
+Die App nimmt dieses Ticket und tauscht es auf Ihrem eigenen sicheren Server
+
+00:04:19.440 --> 00:04:22.560
+still und leise gegen den eigentlichen Pass ein, der als Zugriffstoken bezeichnet wird.
+
+00:04:23.520 --> 00:04:24.740
+Diese zwei Stufen für Übergabe steckt.
+
+00:04:24.740 --> 00:04:29.640
+Der sensible Austausch findet im Hintergrund zwischen dem Server der App und dem Anmeldeserver statt
+
+00:04:29.640 --> 00:04:31.880
+und nicht in Ihrem Browser, wo ihn jemand beobachten könnte.
+
+00:04:32.600 --> 00:04:33.920
+Das Ticket ist ebenfalls nur einmal verwendbar.
+
+00:04:34.360 --> 00:04:38.180
+Wenn es also unterwegs gestohlen würde, wäre es bereits verbraucht, wenn jemand versucht, es zu verwenden.
+
+00:04:39.180 --> 00:04:42.540
+Ein gestohlenes Ticket ist ein Ärgernis und ein gestohlenes Passwort eine Katastrophe.
+
+00:04:42.900 --> 00:04:46.920
+Es gibt eine neuere Sicherheitsfunktion, die es wert ist, bekannt zu sein, die allgemein als PKCE bezeichnet wird.
+
+00:04:47.300 --> 00:04:48.880
+Die steht für Proof Key for Code Exchange.
+
+00:04:49.740 --> 00:04:54.040
+Vereinfacht ausgedrückt, wenn die App mit der Anmeldung beginnt, erfindet sie ein einmaliges Geheimnis und merkt sich dieses.
+
+00:04:54.040 --> 00:04:57.420
+Wenn die App das Ticket später eintauscht, muss sie das Geheimnis vorzeigen, das beweist,
+
+00:04:57.480 --> 00:04:59.500
+dass es sich um dieselbe App handelt, die die Anmeldung initiiert hat.
+
+00:04:59.820 --> 00:05:02.800
+Das hält ein Angreifer davon ab, sich den Code zu besorgen und zu versuchen, ihn selbst zu cachen.
+
+00:05:03.000 --> 00:05:04.140
+Stellen Sie sich das mit einer Kalender-App.
+
+00:05:04.540 --> 00:05:06.000
+Sie klicken, um Ihren Arbeitskalender zu verbinden.
+
+00:05:06.440 --> 00:05:09.820
+Microsoft zeigt Ihnen einen Bildschirm mit dem Hinweis, dass diese App Ihren Kalender lesen möchte.
+
+00:05:10.020 --> 00:05:10.720
+Und Sie stimmen zu.
+
+00:05:11.140 --> 00:05:14.300
+Die App sieht nun Ihre Meetings, sieht aber weder Ihr Passwort noch den Rest Ihrer E-Mails.
+
+00:05:14.840 --> 00:05:15.700
+Die Abfolge ist also kurz.
+
+00:05:15.960 --> 00:05:19.620
+Sie klicken, stimmen zu, es kommt ein Ticket zurück und die App tauscht das Ticket gegen ein Token aus.
+
+00:05:20.040 --> 00:05:20.960
+Der Passwort ändert sich nie.
+
+00:05:20.960 --> 00:05:23.960
+Das ist ein Ablauf und es ist der übliche, aber nicht der einzige.
+
+00:05:24.860 --> 00:05:26.180
+Warum gibt es nicht nur einen Ortablauf?
+
+00:05:26.920 --> 00:05:30.020
+Mittlerweile fragen Sie sich vielleicht, warum derselbe Standard, die in der App so unterschiedlich aussieht.
+
+00:05:30.440 --> 00:05:34.140
+Die Antwort ist, dass ein Ablauf nur die Reihe von Schritten ist, die eine App befolgt, um Zugriff zu erhalten
+
+00:05:34.140 --> 00:05:36.700
+und dass verschiedene Apps tatsächlich unterschiedliche Schritte benötigen.
+
+00:05:37.220 --> 00:05:40.360
+Der Standardablauf, den wir gerade durchgegangen sind, ist der Autorisierungscode-Ablauf,
+
+00:05:40.460 --> 00:05:43.080
+in der Regel mit der hinzugefügten PKCE-Sicherheitsfunktion.
+
+00:05:43.600 --> 00:05:45.320
+Sie verwenden ihn immer dann, wenn sich eine reale Person anhält.
+
+00:05:45.320 --> 00:05:49.480
+Dies gilt für die meisten Web-Apps, die meisten mobilen Apps und alles mit einem Anmelde-Bildschirm.
+
+00:05:50.180 --> 00:05:51.640
+Stellen Sie sich nur in den Fall vor, dass es überhaupt keine Messe gibt.
+
+00:05:52.340 --> 00:05:56.120
+Stellen Sie sich zwei Dienste vor, die um drei morgens miteinander kommunizieren, ohne dass jemand da ist, der etwas anklicken könnte.
+
+00:05:56.600 --> 00:05:57.620
+Das ist der Ablauf der Client-Einversion.
+
+00:05:58.120 --> 00:06:03.360
+Die App weist sich mithilfe ihrer eigenen ID und eines Geheimnisses aus und erhält ein Token, ohne dass ein Benutzer beteiligt ist.
+
+00:06:03.580 --> 00:06:05.920
+Es gibt keinen Berechtigungsbildschirm, da kein Mensch danach fragen muss.
+
+00:06:06.420 --> 00:06:08.200
+Der Geräteablauf verarbeitet Gadgets, die nicht tippen können.
+
+00:06:09.120 --> 00:06:10.840
+Denken Sie an ein Smart TV oder ein Befehlzellentool.
+
+00:06:11.540 --> 00:06:13.540
+Das Gerät zeigt Ihnen einen Kurzkode und eine Web-Adresse.
+
+00:06:13.860 --> 00:06:16.940
+Sie öffnen diese Adresse auf Ihrem Telefon, geben den Code ein und bestätigen ihn.
+
+00:06:17.460 --> 00:06:20.800
+Der Fernseher erhält Zugriff, während Ihr Passwort auf dem Telefon bleibt, wo es hingehört.
+
+00:06:21.800 --> 00:06:24.620
+Ein weiterer Teil ist eigentlich kein Ablauf, das Aktualisierungstoken.
+
+00:06:25.280 --> 00:06:29.460
+Damit kann eine App später einen neuen Pass abrufen, ohne dass Sie stündlich zu einem Anmelde-Bildschirm zurückkehren müssen.
+
+00:06:29.800 --> 00:06:30.840
+Wir werden uns das gleich noch genauer ansehen.
+
+00:06:31.480 --> 00:06:36.000
+Es gibt außerdem zwei ältere Abläufe, die Sie dem Namen nach kennen sollten, hauptsächlich, damit Sie sie als veraltet erkennen können.
+
+00:06:36.220 --> 00:06:39.520
+Der implizite Ablauf gab den Pass direkt über den Browser zurück, was ein Liegen erleichtert.
+
+00:06:39.520 --> 00:06:40.760
+Daher ist er jetzt veraltet.
+
+00:06:41.180 --> 00:06:45.880
+Bei der Kennwort-Gewährung wurden Sie aufgefordert, Ihr Kennwort direkt in die App einzugeben, was den gesamten Sinn des Standards zunichte macht.
+
+00:06:46.320 --> 00:06:47.120
+Daher ist auch dieser veraltet.
+
+00:06:47.520 --> 00:06:49.240
+Die aktuellen Richtlinien sind zu beiden sehr unverblühen.
+
+00:06:49.520 --> 00:06:50.540
+Malwenden Sie nicht die neuen Anwendung.
+
+00:06:50.840 --> 00:06:55.440
+Eine nützliche Angewohnheit ist es, sich keine Ablaufnahmen mehr zu merken und stattdessen eine einfache Frage zu jeder von Ihnen verwendeten App.
+
+00:06:55.560 --> 00:07:00.640
+Dabei kommt es darauf an, ob sich eine Person anmeldet oder eine Maschine mit einer Maschine kommuniziert und ob das Gerät überhaupt tippen kann.
+
+00:07:01.300 --> 00:07:03.360
+Die Antwort verrät Ihnen, welcher Ablauf im Hintergrund läuft.
+
+00:07:03.360 --> 00:07:06.160
+Ein Standard deckt dann eine Person ab, die sich anmeldet.
+
+00:07:06.220 --> 00:07:09.640
+Ein Server, der mit einem Server kommuniziert und ein Fernseher in Ihrem Wohnzimmer.
+
+00:07:10.440 --> 00:07:13.940
+Die zugrunde liegende Idee ist dieselbe und die Schritte ändern sich der Situation entsprechend.
+
+00:07:15.300 --> 00:07:17.300
+Die beiden Token und der Bereich, der Sie ehrlich hält.
+
+00:07:17.880 --> 00:07:21.180
+Jeder Ablauf, den wir gerade behandelt haben, endet auf die gleiche Weise mit der App, die ein Token besitzt.
+
+00:07:21.460 --> 00:07:24.180
+Daher lohnt es sich, etwas langsamer vorzugehen und zu verstehen, was ein Token eigentlich ist.
+
+00:07:24.420 --> 00:07:25.820
+Das Zugriffstoken ist die Berechtigung selbst.
+
+00:07:25.820 --> 00:07:29.480
+Es handelt sich um Daten, die besagen, dass die App mit bestimmten Aktionen der Aktion in deinem Namen ausführen darf.
+
+00:07:30.280 --> 00:07:31.940
+Normalerweise läuft es nach kurzer Zeit ab.
+
+00:07:32.500 --> 00:07:35.420
+Wenn die App deinen Kalender anfordert, zeigt sie dem Ressourcenserver das Token an.
+
+00:07:36.000 --> 00:07:38.360
+Der Server überprüft es und übergibt nur die zulässigen Daten.
+
+00:07:38.940 --> 00:07:41.200
+Wenn das Token fehlt oder abgelaufen ist, wird die Anforderung ignoriert.
+
+00:07:41.860 --> 00:07:46.960
+Dieses eine Detail, nämlich die Tatsache, dass die Berechtigung abläuft, leistet mehr versteckte Sicherheitsarbeit als fast alles andere im Standard.
+
+00:07:47.500 --> 00:07:51.900
+Da Zugriffstoken ablaufen, benötigen Apps eine Möglichkeit, weiterzuarbeiten, ohne dich alle paar Minuten zu unterbrechen.
+
+00:07:52.320 --> 00:07:53.340
+Genau das ist das Aktualisierungs.
+
+00:07:53.340 --> 00:07:58.660
+Es handelt sich um einen langlebigeren Nachweis, den die App sorgfältig aufbewahrt und gegen neue Zugriffstoken eintauscht, wenn die alten abläuft.
+
+00:07:58.880 --> 00:08:03.640
+Wenn es sich bei dem Zugriffstoken um eine Tagesberechtigung handelt, ist das Aktualisierungstoken die Mitgliedskarte, mit der du eine neue Tagesberechtigung erhältst.
+
+00:08:03.720 --> 00:08:05.580
+Genau deshalb muss sie so streng geschützt werden.
+
+00:08:06.360 --> 00:08:08.400
+Dann gibt es noch den Teil, der alles auf den Punkt bringt.
+
+00:08:09.140 --> 00:08:11.940
+Ein Bereich ist eine Bezeichnung, die genau festlegt, was die App tun darf.
+
+00:08:12.420 --> 00:08:13.840
+Deinen Kalender zu lesen ist ein Bereich.
+
+00:08:14.060 --> 00:08:15.480
+E-Mails in deinem Namen zu senden, ein anderer.
+
+00:08:15.880 --> 00:08:18.880
+Deshalb fragt eine Terminplanungs-App nach deinem Kalender und nicht nach deinem Posteingang.
+
+00:08:19.180 --> 00:08:21.520
+Das ist unhöflich und fragt nach einem bestimmten Bereich.
+
+00:08:21.520 --> 00:08:25.000
+Wenn sie also nach mehr fragen würde, würde dir der Berechtigungsbildschirm mehr anzeigen.
+
+00:08:25.560 --> 00:08:27.940
+Setze das neben ein Passwort und der Unterschied wird offensichtlich.
+
+00:08:28.460 --> 00:08:31.700
+Ein Passwort gilt für dein gesamtes Konto und zwar für immer und es kann nicht eingegrenzt werden.
+
+00:08:32.140 --> 00:08:33.820
+Ein Token ist auf das beschränkt, was du genehmigt hast.
+
+00:08:34.220 --> 00:08:37.160
+Es läuft von selbst ab und du kannst es oft widerrufen, ohne dein Passwort zu ändern.
+
+00:08:38.120 --> 00:08:40.040
+Du hast Bereiche gesehen, ohne jemals das Wort zu kennen.
+
+00:08:40.740 --> 00:08:45.060
+Jedes Mal, wenn ein Berechtigungsbildschirm besagt, dass eine App deine Dateien lesen oder in deinen Namen E-Mails senden möchte,
+
+00:08:45.280 --> 00:08:47.620
+werden die Bereiche in einfacher Sprache aufgelistet, damit du entscheiden kannst.
+
+00:08:47.620 --> 00:08:51.660
+Der Haken an der Sache ist, dass Token immer noch gestohlen werden können, wenn eine App sie nachlässig behandelt.
+
+00:08:52.140 --> 00:08:53.980
+Genau deshalb ist der nächste Teil der Geschichte wichtig.
+
+00:08:55.340 --> 00:09:00.700
+Wo OAuth und Microsoft 365 und Azure seinen Platz hat, ist die Theorie in den Tools, mit denen Sie tagtäglich arbeiten, wählen.
+
+00:09:01.240 --> 00:09:05.500
+Wenn Sie mit Microsoft 365 arbeiten, verlasse Sie sich bereits seit Jahren auf OAuth,
+
+00:09:05.680 --> 00:09:07.400
+oft ohne das Wort jemals laut auszusprechen.
+
+00:09:07.840 --> 00:09:10.560
+Und die Berechtigungsbildschirme, durch die Sie klicken, sind der sichtbare Rand von allem.
+
+00:09:11.340 --> 00:09:13.060
+Beginnen Sie mit dem Anmeldeserver, denn dieser hat Annahmen.
+
+00:09:13.060 --> 00:09:19.060
+Die Version von Microsoft heißt Microsoft Entra ID, die meisten kennen es aber noch unter dem alten Namen Azure Active Directory.
+
+00:09:19.860 --> 00:09:24.360
+Microsoft hat die Umbenennung am 11. Juli 2023 angekündigt und beide Namen verweisen auf denselben Dienst.
+
+00:09:24.840 --> 00:09:26.360
+Lassen Sie sich von dieser Änderung also nicht aus der Fassung.
+
+00:09:26.780 --> 00:09:30.060
+Denken Sie als nächstes darüber nach, wo Ihre Microsoft 365 Daten gespeichert sind.
+
+00:09:30.720 --> 00:09:34.320
+Ihre Teams-Nachrichten, Ihre SharePoint-Websites, Ihre OneDrive-Dateien und Ihre Outlook-E-Mails
+
+00:09:34.320 --> 00:09:37.060
+sind alle über einen einzigen Zugang namens Microsoft Graph erreichbar.
+
+00:09:37.660 --> 00:09:42.240
+Jedes Mal, wenn eine App in Ihrem Namen etwas hinter diesem Zugang liest oder schreibt, verfügt sie über ein Auth-Zugriffstoke.
+
+00:09:42.240 --> 00:09:46.460
+Dieses Token ist der Grund, warum eine App auf Ihre Dateien zugreifen kann, ohne jemals Ihr Kennwort zu kennen.
+
+00:09:46.980 --> 00:09:50.380
+Bevor eine App soweit kommt, muss sie bei der Microsoft-Identity-Plattform registriert werden
+
+00:09:50.380 --> 00:09:51.980
+und ihr müssen Berechtigungen erteilt werden.
+
+00:09:52.800 --> 00:09:55.540
+Das ist der Teil, der in Ihrem täglichen Leben als Berechtigungsbildschirm angezeigt wird.
+
+00:09:56.040 --> 00:09:58.640
+Microsoft unterteilt diese Berechtigungen in zwei Varianten,
+
+00:09:59.080 --> 00:10:01.740
+die fast alle verwirrenden Dinge erklären, die Sie jemals gesehen haben.
+
+00:10:02.300 --> 00:10:04.680
+Die erste Variante wird als Delegierte Berechtigung bezeichnet.
+
+00:10:04.680 --> 00:10:08.540
+Ihr agiert die App als Sie und kann nur auf das zugreifen, was Sie bereits erreichen können und auf nichts weiter,
+
+00:10:08.640 --> 00:10:10.240
+da Sie sich für einen Moment Ihre Identität leiden.
+
+00:10:10.240 --> 00:10:12.420
+Wenn Sie eine Datei nicht sehen können, kann die App das auch nicht.
+
+00:10:12.720 --> 00:10:16.320
+Dies ist die sicherere der beiden Varianten und Microsoft empfiehlt Sie, wenn sie ausreicht.
+
+00:10:17.000 --> 00:10:18.940
+Die zweite Variante wird als Anwendungsberechtigung bezeichnet.
+
+00:10:19.300 --> 00:10:21.880
+Hier agiert die App eigenständig, ohne dass ein Benutzer angemeldet ist,
+
+00:10:21.960 --> 00:10:24.140
+was sie leistungsstark macht, da sie auf alles zugreifen kann,
+
+00:10:24.280 --> 00:10:26.520
+was ihre Berechtigung in der gesamten Organisation abdeckt.
+
+00:10:27.520 --> 00:10:29.800
+Das ist auch der Grund, warum diese nur von einem Administrator genehmigt werden.
+
+00:10:29.900 --> 00:10:32.680
+Ein normaler Benutzer kann eine App für seine eigenen Daten genehmigen
+
+00:10:32.680 --> 00:10:36.280
+und für Anwendungsberechtigung ist eine Person mit Administratorrechten für den gesamten Mandanten erforderlich.
+
+00:10:36.520 --> 00:10:38.380
+Sie erkennen beide Varianten an der Art und Weise wie Apps noch.
+
+00:10:38.380 --> 00:10:42.940
+Wenn eine kleine App Sie persönlich auffordert, das Lesen Ihres Profils zu genehmigen, wird dies delegiert.
+
+00:10:43.740 --> 00:10:46.540
+Wenn Ihr IT-Team ein Tool einführt, das jedes Postfach im Unternehmen liest,
+
+00:10:46.620 --> 00:10:49.440
+ist dies eine Anwendungsberechtigung, die von einem Administrator genehmigt wurde.
+
+00:10:50.160 --> 00:10:52.400
+Es gibt einen praktischen Grund, warum dies für Sie von Bedeutung ist,
+
+00:10:52.440 --> 00:10:53.580
+selbst wenn Sie nie eine Zeile coach haben.
+
+00:10:54.340 --> 00:10:56.920
+Wenn in Teams oder Outlook ein Berechtigungsbildschirm angezeigt wird,
+
+00:10:57.000 --> 00:10:58.340
+sind Sie der Ressourcenbesitzer von zuvor
+
+00:10:58.340 --> 00:11:00.960
+und Sie entscheiden, wie viele Ihrer eigenen Daten eine App ausleihen darf.
+
+00:11:00.960 --> 00:11:05.580
+Microsofts eigene Leitlinien greifen immer wieder auf eine regelnamensgeringste Rechte zurück.
+
+00:11:06.580 --> 00:11:08.600
+Erteilen Sie der App die kleinste Berechtigung, die den Zweck erfüllt.
+
+00:11:09.300 --> 00:11:13.040
+Wenn eine App nur Ihr Profil lesen muss, sollte Sie um eine Leseberechtigung bitten und nicht um eine Lesenschreibe.
+
+00:11:13.360 --> 00:11:15.500
+Lese- und Schreibberechtigungen sind eine umfangreichere Anforderung
+
+00:11:15.500 --> 00:11:17.300
+und es gibt keinen Grund, sie zu erteilen, wenn die kleinere ausreicht.
+
+00:11:17.760 --> 00:11:19.140
+Die Fehler und Grenzen, die es zu kennen gilt.
+
+00:11:19.780 --> 00:11:23.440
+Jetzt zum ehrlichen Teil, denn Oauth ist sicher, wenn es gut aufgebaut ist und wackelig, wenn nicht.
+
+00:11:23.440 --> 00:11:27.260
+Hier taucht auch dieses eine Detail vom Anfang der Episode endlich auf.
+
+00:11:27.800 --> 00:11:30.360
+Der häufigste Fehler und das Detail, auf das Sie meiner Meinung nach achten sollten,
+
+00:11:30.460 --> 00:11:32.520
+ist die Behandlung von Oauth als Anmeldesystem.
+
+00:11:33.140 --> 00:11:35.540
+Es gewährt Zugriff, beweist aber nicht, wer Sie sind.
+
+00:11:36.060 --> 00:11:38.240
+Diese beiden Aufgaben klingen nicht, sind aber tatsächlich unterschiedlich.
+
+00:11:38.600 --> 00:11:41.880
+Aus diesem Grund setzt ein begleitender Standard namens OpenID Connect auf Oauth,
+
+00:11:41.960 --> 00:11:42.980
+um die Identität zu verwalten.
+
+00:11:43.560 --> 00:11:46.240
+Wenn ein Entwickler diese Ebene überspringt, vertraut er möglicherweise einem Token,
+
+00:11:46.320 --> 00:11:47.980
+das niemals dazu gedacht war, irgendetwas zu beweisen.
+
+00:11:48.500 --> 00:11:50.480
+Der zweite Fehler ist die schlampige Handhabung von Weiterleiten.
+
+00:11:50.720 --> 00:11:53.020
+Denken Sie an die Nachricht zurück, die die App zu Beginn gesendet hat,
+
+00:11:53.020 --> 00:11:54.460
+in der sie ihm mitteilte, wohin sie sie zurückleitet.
+
+00:11:54.780 --> 00:11:56.360
+Diese Adresse wird als Weiterleitung bezeichnet.
+
+00:11:56.860 --> 00:11:59.980
+Wenn SELIT ausreichend geprüft wird, kann ein Angreifer seine eigene Adresse einbauen
+
+00:11:59.980 --> 00:12:01.860
+und den Code abfangen, der für die echte App bestimmt war.
+
+00:12:02.380 --> 00:12:04.520
+Die derzeit beste Vorgehensweise ist die exakte Übereinstimmung,
+
+00:12:04.620 --> 00:12:07.040
+sodass nur die präzise, vorabgenehmigte Adresse jemals akzeptiert wird.
+
+00:12:07.480 --> 00:12:10.720
+Der dritte Fehler ist das Überspringen von PKCE bei Apps, die kein Geheimnis bewahren können.
+
+00:12:11.080 --> 00:12:13.600
+Mobile Apps und Apps, die vollständig im Browser ausgeführt werden,
+
+00:12:13.780 --> 00:12:16.700
+können ein verstecktes Passwort nicht sicher speichern, was sie zu bevorzugten Zielen macht.
+
+00:12:17.180 --> 00:12:19.020
+PKCE wurde genau für diese Situation erfunden.
+
+00:12:19.020 --> 00:12:21.000
+Und es gibt keinen guten Grund, es wegzulassen.
+
+00:12:21.400 --> 00:12:22.840
+Der vierte Fehler sind schlicht alte Gewohnheiten.
+
+00:12:23.380 --> 00:12:26.640
+Der implizite Ablauf und die Passwortgewährung sind in älterer Software immer noch vorhanden,
+
+00:12:26.820 --> 00:12:31.540
+obwohl die aktuellen Sicherheitsrichtlinien, die im Januar 2025 als RFC 9700 veröffentlicht wurden,
+
+00:12:31.640 --> 00:12:33.280
+Entwickler dazu auffordern, diese nicht mehr zu verwenden
+
+00:12:33.280 --> 00:12:35.880
+und sich stattdessen auf den Autorisierungscode-Ablauf mit PKCE zu verlassen.
+
+00:12:36.980 --> 00:12:38.640
+Es gibt aber auch echte Grenzen, die über die Fehler hinausgehen.
+
+00:12:39.060 --> 00:12:41.160
+Token laufen ab und obwohl dies eine Sicherheitsfunktion ist,
+
+00:12:41.220 --> 00:12:43.220
+bedeutet dies, dass Apps bei der Verlängerung sorgfältig vorgehen müssen.
+
+00:12:43.220 --> 00:12:46.260
+Der Widerruf des Zugriffs erfolgt nicht immer sofort überall dort, wo er gewährt wurde.
+
+00:12:46.260 --> 00:12:49.540
+Da der Standard flexibel ist, können sich zwei Implementierungen unterschiedlich verhalten,
+
+00:12:49.640 --> 00:12:51.640
+weshalb sich dieselbe Schaltfläche auf der einen Seite reibungslos
+
+00:12:51.640 --> 00:12:54.220
+und auf der anderen Seite reibungslos und auf der anderen Seite klobig anfühlen kann.
+
+00:12:54.440 --> 00:12:55.980
+Das alles bedeutet nicht, dass OAuth instabil ist.
+
+00:12:56.180 --> 00:12:58.480
+Bedeutet, dass die Sicherheit aus der Befolgung der Regeln resultiert
+
+00:12:58.480 --> 00:12:59.560
+und die Regeln sind nicht kompliziert.
+
+00:12:59.980 --> 00:13:02.320
+Verwenden Sie den modernen Ablauf, fügen Sie PKCE hinzu,
+
+00:13:02.440 --> 00:13:05.640
+passen Sie die Umleitung exakt an und behandeln Sie ein Token niemals als Identitätsnachweis.
+
+00:13:06.320 --> 00:13:09.500
+Die Richtung, in die wir gehen, ist eine aufgeräumte Version namens OAuth 2.1,
+
+00:13:09.500 --> 00:13:12.880
+die diese bewerten Methoden integriert, sodass der sichere Pfad auch der Standardpfad ist.
+
+00:13:12.880 --> 00:13:15.420
+Für Sie ist der praktische Nutzen überschaubar.
+
+00:13:16.100 --> 00:13:18.360
+Wenn Sie ein Berechtigungsbild schon sehen, lesen Sie ihn,
+
+00:13:18.400 --> 00:13:20.300
+dann er zeigt Ihnen genau, welchen Bereich eine App anfordert,
+
+00:13:20.700 --> 00:13:22.340
+was Sie daraus lernen sollten und noch eine Frage an Sie.
+
+00:13:22.700 --> 00:13:23.700
+Hier sind, wann Nuwe gelandet sind.
+
+00:13:24.300 --> 00:13:26.680
+OAuth 2.0 ist der Standard, der es einer App ermöglicht,
+
+00:13:26.760 --> 00:13:28.920
+einen begrenzten temporären Teil Ihrer Zugriffsrechte zu leihen,
+
+00:13:28.960 --> 00:13:29.960
+anstatt Ihr Kennwort zu speichern.
+
+00:13:30.200 --> 00:13:32.040
+Es funktioniert als Handshake zwischen vier Akteuren,
+
+00:13:32.200 --> 00:13:35.140
+Ihnen, der App, dem Anmeldeserver und dem Ort, an dem Ihre Daten gespeichert sind
+
+00:13:35.140 --> 00:13:37.000
+und endet mit einem bereichsbezogenen Token, der abläuft.
+
+00:13:37.000 --> 00:13:40.760
+Bei Microsoft erfolgt dieser Handshake über die Microsoft-Entre-ID
+
+00:13:40.760 --> 00:13:45.920
+und so erreichen Apps Ihre Teams, SharePoint, OneDrive und Outlook-Daten über Microsoft Graph.
+
+00:13:46.560 --> 00:13:48.460
+Nichts davon ist Zauberei und alles ist etwas,
+
+00:13:48.560 --> 00:13:50.700
+das Sie jetzt einem Kollegen in einem Atemzug erklären können,
+
+00:13:50.780 --> 00:13:52.200
+was mich zu meiner Frage an Sie bringt.
+
+00:13:52.680 --> 00:13:54.280
+Wann haben Sie das letzte Mal die Berechtigung gelesen,
+
+00:13:54.360 --> 00:13:56.380
+die eine App angefordert hat, bevor Sie auf Akzeptieren geklickt?
+
+00:13:56.760 --> 00:13:58.840
+Sagen Sie es mir in den Kommentaren, denn ich bin wirklich neugierig,
+
+00:13:58.920 --> 00:14:00.340
+wie viele von uns bei diesem Bildschirm langsamer werden.
+
+00:14:00.340 --> 00:14:03.060
+Wenn Ihnen das Thema jetzt weniger einschüchtern vorkommt,
+
+00:14:03.320 --> 00:14:06.820
+abonnieren Sie M3565FM, um die Tools und die Denkweise zu erlernen,
+
+00:14:07.120 --> 00:14:08.320
+die die Zukunft der Arbeit prägen.

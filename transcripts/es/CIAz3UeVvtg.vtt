@@ -1,0 +1,976 @@
+WEBVTT
+
+00:00:00.430 --> 00:00:06.750
+Listo para 13 días de Microsoft 365, Copilot, IA, Azure y las personas que dan forma al futuro del trabajo.
+
+00:00:07.690 --> 00:00:12.030
+Este enero, M365 con regresa y lo hace a lo grande.
+
+00:00:12.950 --> 00:00:18.090
+Únese a nosotros para sesiones en vivo, demostraciones del mundo real y conocimientos prácticos de MVP y expertos del sector de todo el mundo.
+
+00:00:18.850 --> 00:00:23.810
+Sin diapositivas genéricas ni palabras de moda interminable, estamos abordando los desafíos reales.
+
+00:00:23.930 --> 00:00:28.730
+Copilot Studio, agentes de IA, estructura, seguridad, gobernanza y automatización.
+
+00:00:28.730 --> 00:00:34.170
+Ya sea un profesional de TI, un desarrollador o un líder empresarial, hay sesiones diseñadas para usted.
+
+00:00:35.590 --> 00:00:40.010
+Con 10 días completos, puede explorar múltiples tecnologías y conectarse con una comunidad global.
+
+00:00:40.910 --> 00:00:44.170
+Mírelo en vivo y lleve conocimientos prácticos a su organización.
+
+00:00:45.230 --> 00:00:48.830
+Enero de 2027, 10 días, una comunidad Microsoft.
+
+00:00:49.550 --> 00:00:50.590
+La inscripción ya está abierta.
+
+00:00:51.890 --> 00:00:55.630
+Vaya a M365.com.net y asegure su lugar hoy mismo.
+
+00:00:56.150 --> 00:00:58.550
+Eso es M365.com.net.
+
+00:00:58.730 --> 00:01:04.570
+Únese ahora en M365.com.net y nos vemos en vivo en enero.
+
+00:01:04.570 --> 00:01:11.210
+Si alguna vez pensaste que tu aplicación Donnet era segura solo porque estabas ejecutando el último framework, esta podría ser la llamada atención que no esperabas.
+
+00:01:11.870 --> 00:01:15.850
+La próxima actualización de OWASP enfatiza los cambios que vale la pena replantear en tu arquitectura.
+
+00:01:16.550 --> 00:01:25.270
+En este video, verás qué categorías de OWASP 2025 son más importantes para tu internet, tres cosas que debes buscar en tus canalizaciones hoy mismo y un patrón de código común que debes corregir esta semana.
+
+00:01:25.830 --> 00:01:29.110
+Algunos de estos riesgos provienen de hábitos de codificación cotidianos en los que quizá ya confía.
+
+00:01:29.510 --> 00:01:33.530
+Quédate, mapearemos esos cambios en pasos prácticos que tu equipo de Tonnet puede usar hoy mismo.
+
+00:01:34.830 --> 00:01:40.550
+Las categorías que no viste venir, las categorías que no viste venir son las que obligan a los equipos a dar un paso atrás y mirar el panorama general.
+
+00:01:40.550 --> 00:01:50.210
+La última actualización de OWASP no solo baraja riesgos conocidos conocidos, parece desviar la atención hacia los puntos ciegos de la arquitectura y el ecosistema que la mayoría de los desarrolladores nunca pensaron en comprobar.
+
+00:01:51.230 --> 00:01:58.310
+Esto es revelador porque durante años muchos asumieron que quedarse con la última versión de Tonnet, habilitar los valores predeterminados y mantener los frameworks pracheados sería suficiente.
+
+00:01:59.350 --> 00:02:08.370
+Sin embargo, lo que estamos viendo sugiere que incluso cuando el entorno de ejecución en sí está reforzado, los riesgos pueden colarse a través de la forma en que se conectan los componentes, las dependencias en las que confía, las dependencias en las que confía.
+
+00:02:08.370 --> 00:02:15.250
+Piense en un ejemplo sencillo del mundo real. Ha creado un microservicio en Tonnet que llama a una API externa. Bastante sencillo.
+
+00:02:15.830 --> 00:02:21.450
+Pero bajo la superficie ese servicio puede extraer paquetes Nuket que no instaló directamente dependencias anidadas enterradas a 3 o 4 capas de profundidad.
+
+00:02:21.950 --> 00:02:29.490
+Ahora imagine que una de esas bibliotecas se ve comprometida. Incluso si tiene todos los patches instalados en Tonnet 8 o 9, su código de repente presenta una vulnerabilidad que usted no incluye.
+
+00:02:30.110 --> 00:02:35.010
+¿Qué ocurre si una biblioteca de uso generalizado de la que depende se ve comprometida y ni siquiera sabe que está en su compilación?
+
+00:02:35.190 --> 00:02:37.390
+¿Ese es el tipo de escenario que OWASP está planteando?
+
+00:02:37.390 --> 00:02:43.290
+No se trata tanto de una consulta fallida en su propio código como de los riesgos del ecosistema que se propagan silenciosamente en la producción.
+
+00:02:44.290 --> 00:02:46.570
+Las preocupaciones de la cadena de suministro como esta no son hipotéticas.
+
+00:02:46.850 --> 00:02:51.810
+Hemos visto patrones en diferentes ecosistemas en los que una actualización envenenada se propaga a miles de aplicaciones de la noche a la mañana.
+
+00:02:52.430 --> 00:02:55.050
+Para Tonnet, Nuket es tanto una fortaleza como una debilidad en este sentido.
+
+00:02:56.150 --> 00:03:01.430
+Acelera el desarrollo, pero también dificulta la verificación manual de cada dependencia cada vez que se ejecuta la canalización.
+
+00:03:01.430 --> 00:03:09.430
+El cambio de OWASP parece reconocer que las infracciones actuales a menudo no provienen de la lógica, sino que se extrae automáticamente sin visibilidad completa.
+
+00:03:10.210 --> 00:03:15.310
+Es por eso que la conversación se está moviendo hacia patrones como la lista de materiales de software y el escaneo automatizado de dependencias.
+
+00:03:16.270 --> 00:03:19.750
+Analizaremos patrones de mitigación prácticos que voy a adoptar más adelante, pero el punto por ahora está claro.
+
+00:03:19.750 --> 00:03:22.310
+La línea de propiedad no termina donde termina el código.
+
+00:03:23.630 --> 00:03:27.590
+Segundo punto ciego es la visibilidad de los activos en las implementaciones de Tonnet de toneteres actuales.
+
+00:03:28.130 --> 00:03:32.250
+Cuando los equipos adoptan patrones nativos de la nube, la cantidad de artefactos que se deben rastrear generalmente aumenta rápidamente.
+
+00:03:32.690 --> 00:03:38.490
+Es posible que tenga docenas de imágenes distribuidas en registros, cada uno con sus propias capas base y dependencias, todas unidas en un clúster.
+
+00:03:39.090 --> 00:03:43.390
+El desafío no es escribir funciones seguras, sino saber exactamente qué imágenes se están ejecutando y qué hay dentro de ellas.
+
+00:03:43.990 --> 00:03:47.870
+Sin esa visibilidad, puedes terminar enviando capas comprometidas durante semanas antes de darte cuenta.
+
+00:03:47.870 --> 00:03:49.970
+No es solo un riesgo en teoría.
+
+00:03:50.650 --> 00:03:54.250
+La superficie de ataques se expande cada vez que pierdes la pista de lo que realmente está en producción.
+
+00:03:55.190 --> 00:04:01.690
+Dicho de otra manera, marcos como Dundeme Pocho han logrado grandes avances con la autenticación segura de forma predeterminada, la validación de entradas y el manejo de tokens.
+
+00:04:02.170 --> 00:04:06.870
+Es asombraderas ganancias para los desarrolladores, pero los atacantes no analizan las funciones individuales de forma aislada.
+
+00:04:07.290 --> 00:04:07.970
+Buscan las costuras.
+
+00:04:08.470 --> 00:04:11.910
+Una biblioteca de entidades sólida no te protege de una imagen base desactualizada en un contenedor.
+
+00:04:12.550 --> 00:04:17.670
+Una API mínima reforzada no elimina la posibilidad de que un paquete de nubieta envenenado fluya hacia tu microservicio.
+
+00:04:18.150 --> 00:04:23.670
+Estas nuevas categorías se están poniendo en manifiesto de rapidez con la que las decisiones de arquitectura pueden eclipsar las prácticas de codificación seguras.
+
+00:04:23.950 --> 00:04:30.370
+Por lo tanto, cuando hablamos de categorías que no viste venir, en realidad estamos señalando riesgos que también están por encima del nivel de la función y los que deberías centrarte hoy.
+
+00:04:31.110 --> 00:04:39.410
+La exposición de la cadena de suministro a través de nubieta y las brechas de visibilidad en las implementaciones en contenedores afectan directamente a los proyectos .NET porque se alinean muy de cerca con la forma en que se ganan las aplicaciones modal.
+
+00:04:39.410 --> 00:04:43.090
+Es posible que estés enviando código limpio y aún así termines expuesto si pasas los IP.
+
+00:04:43.570 --> 00:04:45.110
+Y aquí está el cambio que lo hace interesante.
+
+00:04:45.790 --> 00:04:54.530
+La actualización de Wasp parece preocuparse menos por el error que cometió un solo desarrollador en un controlador y más por decisiones arquitectónicas que tomaron equipos enteros sobre dependencias y rutas de implementación.
+
+00:04:54.530 --> 00:04:58.410
+Para proteger tus aplicaciones no puedes limitarte a acercarte, tienes que alejarte.
+
+00:04:59.210 --> 00:05:01.510
+Ahora bien, si aparecen nuevas categorías en el top 10, eso también.
+
+00:05:01.810 --> 00:05:03.810
+Plantea la pregunta opuesta, ¿cuáles han desaparecido?
+
+00:05:04.990 --> 00:05:06.690
+Significa eso que podemos dejar de preocuparnos por ello.
+
+00:05:07.130 --> 00:05:11.810
+Algunas de las mayores sorpresas de la actualización no tienen que ver con lo que se ha añadido en absoluto, sino con lo que ha desaparecido silencioso.
+
+00:05:12.630 --> 00:05:14.370
+Lo que falta y por qué no estás exento de responsabilidad.
+
+00:05:14.830 --> 00:05:17.690
+Ese cambio nos lleva directamente a la pregunta que debemos desentrañar ahora.
+
+00:05:18.030 --> 00:05:21.650
+¿Qué ocurre con los riesgos que ya no aparecen en primer plano en la última lista de Wasp?
+
+00:05:21.650 --> 00:05:25.090
+Esta es la parte que se llama lo que falta y por qué no estás exento de responsabilidad.
+
+00:05:25.930 --> 00:05:28.370
+Es un lugar fácil para que los equipos calculen mal su exposición.
+
+00:05:29.250 --> 00:05:33.750
+Cuando se da esta importancia a todas las categorías, algunos desarrolladores asumen que simplemente pueden dejar de preocuparse por ellas.
+
+00:05:34.310 --> 00:05:35.250
+Esa suposición es arriesgo.
+
+00:05:35.630 --> 00:05:40.670
+El hecho de que una vulnerabilidad no se destaque como uno de los tipos de ataque más frecuentes no significa que haya dejado de existir.
+
+00:05:41.270 --> 00:05:45.170
+La verdad es que muchos de estos problemas bien conocidos siguen activos en los sistemas de producción.
+
+00:05:46.150 --> 00:05:51.170
+Aparecen con menos frecuencia en los datos de investigación porque los riesgos más nuevos, como la cadena de suministro y la visibilidad, los activos asumían las cifras.
+
+00:05:51.650 --> 00:05:53.890
+Pero una menor visibilidad no es lo mismo que la eliminación.
+
+00:05:54.650 --> 00:05:55.970
+Los fallos de inyección ilustran el público.
+
+00:05:56.390 --> 00:06:00.070
+Durante décadas, la formación de los desarrolladores se ha centrado en evitar las consultas inseguras.
+
+00:06:00.290 --> 00:06:04.470
+EINIT ha introducido valores predeterminados más sólidos, como las consultas parametrizadas a través del marco de la entidad.
+
+00:06:04.750 --> 00:06:06.630
+Estas mejoras reducen el volumen de incidentes.
+
+00:06:07.190 --> 00:06:11.130
+Sin embargo, los atacantes aún pueden aprovecharse y de hecho lo hacen cuando los equipos vuelven a caer en hábitos inseguros.
+
+00:06:11.130 --> 00:06:12.630
+Una clasificación más baja en la cifra.
+
+00:06:13.030 --> 00:06:15.030
+Significa que los atacantes siguen explotando las derechancias.
+
+00:06:15.630 --> 00:06:17.630
+Los componentes heredados ofrecen una lección similar.
+
+00:06:18.210 --> 00:06:22.010
+Hemos visto repetidamente que surgen problemas cuando las bibliotecas o los analizadores sintácticos antiguos antiguos imprens.
+
+00:06:22.490 --> 00:06:26.050
+Los equipos pueden restarles prioridad simplemente porque han dejado aparecer en las categorías principales.
+
+00:06:26.950 --> 00:06:27.750
+Es cuando aumenta el riesgo.
+
+00:06:28.130 --> 00:06:32.490
+Si un analizador sintáctico o serializador XML obsoleto ha estado funcionando silenciosamente durante meses,
+
+00:06:32.590 --> 00:06:34.910
+solo se necesita una ruta de abuso para convertir abuso para convertir algo.
+
+00:06:34.910 --> 00:06:36.450
+La conclusión principal es práctica.
+
+00:06:36.990 --> 00:06:40.150
+No reste prioridad a los componentes heredados simplemente porque parezcan obsoletos.
+
+00:06:40.750 --> 00:06:43.370
+Los atacantes suelen explotar precisamente lo que los equipos olvidan supervisar.
+
+00:06:44.110 --> 00:06:48.230
+Por eso es engañoso tratar los días principales como una lista de verificación que se debe tachar línea por línea.
+
+00:06:48.950 --> 00:06:52.730
+La clasificación refleja la frecuencia y el impacto en los distintos sectores durante un periodo de tiempo determinado.
+
+00:06:53.650 --> 00:06:55.410
+No significa que todos los demás riesgos sean invapuos.
+
+00:06:55.750 --> 00:06:59.690
+En todo caso, una categoría que caiga más abajo en la lista debería desencadenar un tipo de alerta diferente.
+
+00:07:00.490 --> 00:07:04.890
+Debe ser lo suficientemente disciplinado para defenderse tanto de las amenazas altamente visibles de hoy.
+
+00:07:04.910 --> 00:07:06.130
+Como de las más silenciosas de ayer.
+
+00:07:07.090 --> 00:07:08.670
+La seguridad requiere equilibrio entre ambas.
+
+00:07:09.190 --> 00:07:11.690
+En el lado de la red, la serialización insegura es un ejemplo clásico.
+
+00:07:12.450 --> 00:07:14.130
+Puede que ahora mismo no ocupe el lugar destacado,
+
+00:07:14.250 --> 00:07:17.810
+pero el límite sigue permitiendo a los atacantes introducir código arbitrario o leer datos privados
+
+00:07:17.810 --> 00:07:20.330
+si los desarrolladores y los desarrolladores utilizan valores predeterminados o no sub.
+
+00:07:20.670 --> 00:07:23.590
+Muchos equipos recurren a bibliotecas JSON o confían en patrones antiguos
+
+00:07:23.590 --> 00:07:26.190
+sin añadir las protecciones que recomiendan las directrices más recientes.
+
+00:07:27.070 --> 00:07:29.950
+Los ataques no tienen que ser potentes en cuanto a volumen para ser potentes en cuanto a dar.
+
+00:07:30.150 --> 00:07:33.530
+Un único fallo de serialización pasado por alto puede exponer los registros de los clientes
+
+00:07:33.530 --> 00:07:35.730
+o convertirse en un trampolín para un compromiso más profundo.
+
+00:07:36.750 --> 00:07:38.190
+Los atacantes, por supuesto, siguen esta venta.
+
+00:07:39.170 --> 00:07:41.590
+Le dan cuenta de que una vez que ya no se hace hincapié en una categoría,
+
+00:07:41.670 --> 00:07:43.830
+los equipos de desarrollo tienden a respirar más tranquilos.
+
+00:07:44.530 --> 00:07:46.370
+El código escrito hace años permanece inalterado.
+
+00:07:46.810 --> 00:07:47.850
+Las reglas auditadas se eliminan.
+
+00:07:48.110 --> 00:07:48.990
+La aplicación de Parches y Cerrar.
+
+00:07:48.990 --> 00:07:52.030
+Para un atacante, estas condiciones crean victorias fáciles.
+
+00:07:52.410 --> 00:07:55.390
+En lugar de competir con todos los equipos de seguridad centrados en la última herramienta
+
+00:07:55.390 --> 00:07:58.450
+de supervisión de la cadena de suministro, se centra en el vector de inyección olvidado
+
+00:07:58.450 --> 00:08:01.490
+que sigue al acecho en un módulo de informes o en un punto final de servicio no utilizado
+
+00:08:01.490 --> 00:08:04.190
+que expone datos de servicio no utilizado que expone datos de una teca obsoleta.
+
+00:08:04.730 --> 00:08:08.010
+Desde su perspectiva, se necesita menos esfuerzo para llegar a donde los defensores no miran.
+
+00:08:08.010 --> 00:08:09.570
+La lección práctica aquí es sencilla.
+
+00:08:10.170 --> 00:08:13.310
+Cuando una categoría recibe menos atención, el riesgo subyacente suele volverse más atractivo
+
+00:08:13.310 --> 00:08:14.470
+para los atacantes, no menos.
+
+00:08:15.830 --> 00:08:17.790
+Lo que desapareció de la vista sigue siendo importante,
+
+00:08:17.930 --> 00:08:20.850
+y tratar la ausencia como una luz verde para restar prioridad es una actitud miope.
+
+00:08:21.730 --> 00:08:25.050
+Para los equipos de Tuntanet, la postura defensiva siempre debe combinar el conocimiento
+
+00:08:25.050 --> 00:08:28.210
+de riesgos emergentes con un cuidado constante de las denominadas debilidades heredadas.
+
+00:08:28.670 --> 00:08:30.750
+Ambas están vivas, solo que una es más ruidosa que la otra.
+
+00:08:31.590 --> 00:08:34.950
+A continuación, pondremos esto en contexto observando los tipos de patrones de código Tuntanet
+
+00:08:34.950 --> 00:08:37.990
+cotidianos que a menudo se relacionan directamente con estos riesgos pasados por alto.
+
+00:08:38.750 --> 00:08:42.630
+Algunos de los riesgos más pasados por alto no están ocultos en nuevos marcos ni inexploits elaborados.
+
+00:08:43.030 --> 00:08:45.050
+Tan dentro del código que puede caerse escrito hace años,
+
+00:08:45.830 --> 00:08:47.570
+este es el territorio de las trampas ocultas,
+
+00:08:47.730 --> 00:08:50.210
+donde los patrones de entidades comunes que alguna vez parecieron rutinarios
+
+00:08:50.210 --> 00:08:52.190
+ahora se reformulan como vulnerabilidades de seguridad.
+
+00:08:53.350 --> 00:08:56.090
+Lo inquietante es que muchos de estos patrones todavía se ejecutan en producción,
+
+00:08:56.490 --> 00:08:58.150
+y aunque en ese momento parecían inofensivos,
+
+00:08:58.310 --> 00:09:02.330
+ahora se relacionan directamente con categorías de mayor riesgo definidas en los modelos de amenazas actuales.
+
+00:09:03.110 --> 00:09:06.550
+Uno de los ejemplos más claros es la validación de entrada débil o parcial.
+
+00:09:07.010 --> 00:09:09.350
+Muchos proyectos aún dependen de comprobaciones del lado del cliente
+
+00:09:09.350 --> 00:09:12.630
+o de filtrado de expresiones regulares ligeros suponiendo que es suficiente antes de pasar los datos.
+
+00:09:13.310 --> 00:09:16.670
+Parece seguro hasta que te das cuenta de que los atacantes pueden eludir esas protecciones con facilidad.
+
+00:09:17.670 --> 00:09:19.130
+Si a esto le sumamos el hecho de que
+
+00:09:19.130 --> 00:09:23.030
+muchas aplicaciones ingeniosas siguen deserializando objetos directamente de la entrada del usuario
+
+00:09:23.030 --> 00:09:27.170
+sin un filtrado adicional, de repente ese antiguo atajo de rendimiento se convierte en una debilidad estructural.
+
+00:09:28.270 --> 00:09:30.050
+La preocupación no es el error que se haya pasado por él.
+
+00:09:30.230 --> 00:09:34.370
+Es la forma en que el uso repetido de estos atajos socava silenciosamente la residencia del sistema con el tiempo.
+
+00:09:34.790 --> 00:09:37.470
+Otro caso común es la función de depuración olvidada que se deja abierta.
+
+00:09:37.750 --> 00:09:40.210
+Un desarrollador puede poner en marcha un punto de conexión durante las pruebas,
+
+00:09:40.310 --> 00:09:43.550
+utilizarlo para el seguimiento y luego ver el seguimiento y luego olvidarse de él cuando el servicio pasa producto.
+
+00:09:44.830 --> 00:09:49.110
+Meses después, un atacante lo descubre y lo utiliza para adentrarse, más en el entorno.
+
+00:09:49.110 --> 00:09:53.470
+Lo que antes parecía una ayuda inofensiva para el diagnóstico interno se convierte en un punto de entrada
+
+00:09:53.470 --> 00:09:54.990
+clasificado hoy como diseño inseguro.
+
+00:09:55.670 --> 00:09:59.210
+El truco es que estos errores rara vez parecen peligrosos hasta que alguien conecta los puntos
+
+00:09:59.210 --> 00:10:02.590
+desde una pequeña ayuda para la depuración hasta un punto de pivote para el movimiento lateral.
+
+00:10:04.090 --> 00:10:06.270
+Para ilustrar los sutiles que pueden ser estos riesgos,
+
+00:10:06.550 --> 00:10:09.330
+imagine un punto final de obtención muy básico que obtiene un usuario por ID
+
+00:10:09.330 --> 00:10:13.710
+y mire mi código en la publicación del bloque de programas de M365 para este podcast.
+
+00:10:14.650 --> 00:10:16.450
+A primera vista, esto parece algo común y corriente,
+
+00:10:16.450 --> 00:10:19.990
+algo que usted o sus compañeros de equipo pueden haber escrito cientos de veces en EF Core o Link,
+
+00:10:20.130 --> 00:10:22.250
+pero en el fondo expone varias trampas silenciosas.
+
+00:10:22.850 --> 00:10:24.610
+No hay ninguna restricción de tipo en el parámetro ID.
+
+00:10:25.030 --> 00:10:28.390
+No hay ninguna comprobación para confirmar que la persona que llama está autorizada a ver un usuario especial.
+
+00:10:28.890 --> 00:10:29.890
+Tampoco hay trazabilidad.
+
+00:10:30.210 --> 00:10:32.890
+No se guardan registros y se realizan intentos no autorizados repetidos.
+
+00:10:33.270 --> 00:10:36.210
+Ahora, imagine que esto se encuentre en una puerta de enlace de API frente a varios servicios.
+
+00:10:37.150 --> 00:10:39.350
+Una ruta desprotegida puede propagarse por todo su entorno.
+
+00:10:39.990 --> 00:10:40.970
+Este es el escenario que debe tener.
+
+00:10:40.970 --> 00:10:45.410
+¿Qué pasa si cualquier usuario que ha iniciado sesión simplemente cambia la cadena de ID por otro valor en la solicitud?
+
+00:10:45.790 --> 00:10:49.510
+De repente, una línea de código descuidada significa acceder al perfil de otra persona,
+
+00:10:49.850 --> 00:10:52.270
+o peor aún, a los registros de toda la base de datos.
+
+00:10:52.970 --> 00:10:56.070
+No hace falta un exploit sofisticado para convertir este descuido en una violación de datos.
+
+00:10:56.550 --> 00:10:59.090
+Entonces, ¿cómo se refuerza este punto final sin reconstruir toda la aplicación?
+
+00:10:59.530 --> 00:11:00.870
+Destacan tres soluciones prácticas.
+
+00:11:01.250 --> 00:11:03.210
+Primero, tipificar y validar de forma estricta la entrada.
+
+00:11:03.550 --> 00:11:08.690
+Por ejemplo, aplicar una guía sobre restricciones numéricas en la definición raíz para que no se cuilen entradas maliciosas sin comprobar.
+
+00:11:09.550 --> 00:11:12.970
+Segundo, aplicar una comprobación de autorización antes de devolver ningún registro.
+
+00:11:13.550 --> 00:11:17.990
+Añadir, autorizar y aplicar una comprobación basada en recursos para que la persona que llama solo vea sus propios datos.
+
+00:11:18.690 --> 00:11:22.150
+Tercero, añadir un registro estructurado para capturar los intentos fallidos de autorización,
+
+00:11:22.150 --> 00:11:25.250
+lo que proporciona a tu equipo visibilidad sobre los patrones de abuso antes de que se agraven.
+
+00:11:25.250 --> 00:11:30.370
+Estos pasos requieren un esfuerzo mínimo, pero eliminan los puntos ciegos más peligrosos de este fragmento de código rutinario.
+
+00:11:30.770 --> 00:11:32.050
+Este cambio de perspectiva es importante.
+
+00:11:32.450 --> 00:11:38.370
+En el pasado, los debates en torno al código seguro a menudo implicaban debatir si una sola instrucción podía inyectarse con valores maliciosos.
+
+00:11:38.650 --> 00:11:41.470
+Al enfoque más amplio, el contexto importa tanto como la sintaxis.
+
+00:11:42.210 --> 00:11:47.530
+Un método de aspecto seguro de forma aislada puede convertirse en el eslabón débil una vez que queda expuesto en un entorno distribuido alojado en la nube.
+
+00:11:48.330 --> 00:11:50.930
+Superficie de diseño, no la línea de código, define la superficie de ataque.
+
+00:11:50.930 --> 00:11:57.570
+Las versiones más recientes de Tuntunet ofrecen plantillas y bibliotecas más sólidas que pueden ayudar especialmente en la gestión de identidades y en enrutamiento,
+
+00:11:57.930 --> 00:11:59.710
+pero son herramientas, no salvaguardas predeterminadas.
+
+00:12:00.090 --> 00:12:04.330
+Aún necesitas configurar comprobaciones de autorización, aplicar validación y gestión de errores estructurada.
+
+00:12:05.310 --> 00:12:10.630
+Ejecutar la versión más reciente del marco no deshace automáticamente los hábitos de codificación inseguros que se introdujeron en compilaciones anteriores.
+
+00:12:11.370 --> 00:12:15.810
+Las barandillas de seguridad pueden reducir la fricción, pero la seguridad depende del esfuerzo activo, no de la herencia pasiva.
+
+00:12:15.810 --> 00:12:22.090
+La verdadera conclusión es simple. Algunos de los patrones más riesgosos de tus aplicaciones no son las nuevas líneas de código que escribirás mañana.
+
+00:12:22.470 --> 00:12:24.250
+Son las rutinas familiares que ya se implementaron hoy.
+
+00:12:25.090 --> 00:12:27.410
+Reconocer esa realidad es el primer paso para limpiarlas.
+
+00:12:27.990 --> 00:12:29.330
+También plantea una pregunta más importante.
+
+00:12:29.610 --> 00:12:34.330
+Si muchas de estas trampas ya están en tu base de código, ¿cómo evitas que vuelvan a aparecer durante el siguiente proyecto?
+
+00:12:35.130 --> 00:12:38.170
+Ahí es donde el proceso y el flujo de trabajo importan tanto como el código,
+
+00:12:38.270 --> 00:12:43.530
+y por eso el siguiente paso consiste en diseñar la seguridad en la forma en que creas software desde el principio, no en añadirla al final.
+
+00:12:43.530 --> 00:12:46.770
+Diseñar la seguridad en tu flujo de red
+
+00:12:46.770 --> 00:12:51.950
+La mayoría de los equipos de desarrollo todavía caen en el hábito de tratar la seguridad como algo que se comprueba justo antes del lanzamiento.
+
+00:12:52.810 --> 00:12:58.450
+Las funciones se crean, fusionan e implementan, y solo después los escáneres o las pruebas de penetración externas detectan los problemas.
+
+00:12:59.010 --> 00:13:00.370
+En ese momento tus opciones son limitadas.
+
+00:13:00.970 --> 00:13:05.750
+O bien te apresuras a aplicar parches mientras los usuarios esperan, o bien aceptas el riesgo y esperas que no explote antes del siguiente ciclo.
+
+00:13:06.770 --> 00:13:07.930
+No es extrañar que ese patrón existe.
+
+00:13:08.350 --> 00:13:12.390
+Los cronogramas de lanzamiento son ajustados y cualquier cosa que no produzca funciones visibles suele parecer opcional.
+
+00:13:12.390 --> 00:13:15.030
+El problema es que este enfoque de retraso ya no se sostiene.
+
+00:13:15.910 --> 00:13:20.990
+Los cambios en la última lista de WASP refuerzan que los problemas están tan vinculados a la forma en que construyes como lo que codificas.
+
+00:13:21.850 --> 00:13:23.630
+Si las amenazas están en el propio flujo de trabajo.
+
+00:13:24.090 --> 00:13:27.650
+Esperar hasta el final garantiza que siempre estarás reaccionando en lugar de prevenirlas.
+
+00:13:27.650 --> 00:13:33.730
+En lugar de tratar las comprobaciones de seguridad como una extinción de incendios en fase avanzada, utiliza las categorías de WASP como entradas de principio.
+
+00:13:34.290 --> 00:13:43.150
+Si problemas como la visibilidad de los activos o la exposición de la cadena de suministros se destacan como riesgos sistémicos, en el momento en que añades una nueva dependencia de Nougat o publicas una imagen de contenedor, ese riesgo ya está presente.
+
+00:13:43.670 --> 00:13:44.150
+Esa presente.
+
+00:13:44.150 --> 00:13:45.930
+Escanear más tarde no iluminará.
+
+00:13:46.430 --> 00:13:51.110
+Incorporar la seguridad en el proceso de diseño en cada etapa significa interceptar esas posiciones antes de que se endurezcan en producción.
+
+00:13:52.030 --> 00:13:55.450
+Y se trata de hacer que la seguridad sea una parte predeterminada de cómo funciona tu canalización.
+
+00:13:56.250 --> 00:13:58.050
+Proteger mediante la prevención, no mediante la limpieza.
+
+00:13:58.330 --> 00:14:02.790
+Ahora mismo muchos equipos tienen políticas técnicamente, pero esas políticas residen en wikis, no en el código real.
+
+00:14:02.790 --> 00:14:07.850
+Los arquitectos escriben páginas sobre validación de entradas, consultas parametrizadas o cómo gestionar secretos.
+
+00:14:08.670 --> 00:14:12.030
+Todos asienten, pero una vez que aumenta la presión del sprint, la comodidad gana.
+
+00:14:12.410 --> 00:14:16.250
+Las solicitudes de incorporación de cambios pasan desapercibidas y las dietituciones escritas apenas se tienen en cuenta en el día a día.
+
+00:14:17.090 --> 00:14:17.810
+No es una mala intención.
+
+00:14:18.350 --> 00:14:20.410
+Es simplemente cómo funciona la entrega de software bajo presión.
+
+00:14:21.070 --> 00:14:23.550
+A menos que esas reglas se incorporen a las herramientas, se derrumban rápidamente.
+
+00:14:23.890 --> 00:14:25.450
+Las comprobaciones de dependencia son un buen ejemplo.
+
+00:14:25.830 --> 00:14:29.990
+Muchas canalizaciones crean y envían software sin auditar los paquetes hasta después de la implementación.
+
+00:14:29.990 --> 00:14:36.810
+Para decirlo de forma más directa, si una dependencia maliciosa logra pasar, la advertencia llega solo cuando los clientes ya han creado el compromiso.
+
+00:14:38.210 --> 00:14:40.730
+La conclusión es que probar la seguridad después de la implementación es tarde.
+
+00:14:41.690 --> 00:14:44.110
+Queremos las advertencias antes de que una versión salga de CCD.
+
+00:14:44.390 --> 00:14:47.490
+Por eso los enfoques modernos de operaciones de seguridad de desarrollo de red incorporan a la guardia.
+
+00:14:47.730 --> 00:14:54.050
+Piensa en análisis estáticos automatizados conectados a cada confirmación, auditorías, dependencias que se ejecutan antes de empaquetar los artefactos de compilación
+
+00:14:54.050 --> 00:14:57.650
+e incluso comprobaciones de fusión que bloquean las solicitudes de incorporación de cambios de problemas graves.
+
+00:14:57.650 --> 00:15:00.570
+Ninguna de estas opciones depende de que los desarrolladores recuerden el reglamento.
+
+00:15:00.870 --> 00:15:02.590
+Funcionan automáticamente cada vez que se mueve el código.
+
+00:15:03.330 --> 00:15:07.510
+Hoy en día, por ejemplo, podrías habilitar la auditoría automática de dependencias dentro de tu canal de compilación
+
+00:15:07.510 --> 00:15:12.310
+y podrías añadir la generación de una lista de materiales de software, SBM, en cada lanzamiento.
+
+00:15:13.590 --> 00:15:17.770
+Ambos pasos aumentan directamente la visibilidad de lo que se está enviando sin ralentizar a los desarrolladores.
+
+00:15:17.770 --> 00:15:20.690
+Las características de la plataforma refuerzan esta dirección.
+
+00:15:21.010 --> 00:15:24.610
+Las API mínimas en 1.8 no te obligan a utilizar puntos de conexión ampliamente expuestos.
+
+00:15:24.930 --> 00:15:26.210
+Aumentan valores predeterminados más o menos.
+
+00:15:26.850 --> 00:15:30.250
+Las bibliotecas de autenticación integradas se integran con proveedores de identidad estándar,
+
+00:15:30.470 --> 00:15:34.810
+lo que significa que el manejo de tokens o la validación de notificaciones no requieren código personalizado y propenso a errores.
+
+00:15:35.790 --> 00:15:37.470
+No son solo extras, son barandillas de protección.
+
+00:15:38.090 --> 00:15:42.750
+Cuando las usas, reduces tanto el riesgo de atajos peligrosos como la sobrecarga del desarrollador de proteger todo a mano.
+
+00:15:43.370 --> 00:15:46.110
+Una forma cara de marcar estas prácticas es a través del flujo de trabajo de ad.
+
+00:15:46.770 --> 00:15:49.210
+Cada etapa se asigna claramente a una acción de seguridad concreta.
+
+00:15:49.710 --> 00:15:51.550
+En el análisis, haz un inventario de tus componentes.
+
+00:15:52.150 --> 00:15:55.010
+Crea una lista de cada dependencia de activo antes de añadirlos a un proyecto.
+
+00:15:55.510 --> 00:16:01.390
+En el diseño, ejecuta un modelo de amenazas ligero para resaltar las opciones de diseño inseguras mientras sigues trabajando en los diagramas.
+
+00:16:01.750 --> 00:16:07.490
+En el desarrollo, integra el análisis estático y las comprobaciones de dependencia directamente a la integración continua para que los problemas se marquen antes de que se complete la fusión.
+
+00:16:08.210 --> 00:16:12.310
+En la implementación, configura tu canal de implementación para bloquear las versiones que no superen esas comprobaciones.
+
+00:16:13.230 --> 00:16:17.530
+Y en la evaluación, programa actualizaciones periódicas de tu modelo de amenazas para excelir con los riesgos más actuales.
+
+00:16:17.870 --> 00:16:22.690
+Estos pasos concretos no son abstractos, son recomendaciones prácticas que los equipos de Don Toner pueden empezar a aplicar de inmediato.
+
+00:16:23.230 --> 00:16:26.110
+El resultado es un flujo de trabajo que deja de ser reactivo y empieza a ser resiliente.
+
+00:16:27.170 --> 00:16:29.890
+Si se detecta durante el diseño, un patrón de riesgo tarda minutos en abordarse.
+
+00:16:30.550 --> 00:16:32.270
+Si se detecta durante la evaluación, cuesta horas.
+
+00:16:32.690 --> 00:16:35.770
+Si se detecta en producción, puede costar meses o peor aún, perder confianza en la reputación.
+
+00:16:36.370 --> 00:16:38.210
+Cuanto más te desplaces a la izquierda, más ahorrar a tu equipo.
+
+00:16:38.590 --> 00:16:43.310
+Lo que al principio parece una sobrecarga de seguridad, acaba comprándote previsibilidad y menos simulacros de incendio de última hora.
+
+00:16:43.750 --> 00:16:47.410
+En resumen, diseñar la seguridad en el flujo de trabajo no se trata de papele o de marcar casillas.
+
+00:16:47.530 --> 00:16:50.550
+Se trata de estructurar los procesos para que la decisión correcta sea la decisión fácil.
+
+00:16:51.130 --> 00:16:56.370
+De esa manera, los desarrolladores no confían en la memoria o la intención, sino que seguían por comprobaciones integradas y el soporte de la plataforma.
+
+00:16:56.370 --> 00:16:58.010
+Y la verdadera prueba viene después.
+
+00:16:58.270 --> 00:17:00.890
+Una vez que haya creado este flujo de trabajo, ¿cómo confirma que funciona?
+
+00:17:01.310 --> 00:17:05.710
+¿Cómo mide si las salvaguardas que ha integrado realmente se alinean con los riesgos que OASP está señalando ahora?
+
+00:17:05.910 --> 00:17:07.530
+Ese es el siguiente desafío que debemos de centrar.
+
+00:17:08.390 --> 00:17:10.370
+Evaluar su aplicación con respecto a los estándares de 2025.
+
+00:17:11.170 --> 00:17:14.510
+Evaluar su aplicación con respecto a los estándares de 2025 significa cambiar su criterio.
+
+00:17:15.250 --> 00:17:17.970
+La pregunta no es si su canalización muestra una marca de verificación verde,
+
+00:17:18.090 --> 00:17:21.570
+sino si las herramientas en las que confía realmente se corresponden con los riesgos a los que se enfrentan los desarrolladores.
+
+00:17:21.570 --> 00:17:26.390
+Demasiados equipos siguen utilizando puntos de referencia creados en torno a las amenazas del pasado,
+
+00:17:26.590 --> 00:17:28.530
+y esa brecha crea una peligrosa ilusión de seguridad.
+
+00:17:29.010 --> 00:17:32.210
+Pasar los análisis puede dar tranquilidad, pero la tranquilidad no es lo mismo que la resiliencia.
+
+00:17:32.650 --> 00:17:34.210
+Este es un modo de error común en todo el sector.
+
+00:17:34.670 --> 00:17:37.790
+Las empresas se apoyan en listas de comprobación de seguridad obsoletas pensando que están al día.
+
+00:17:38.550 --> 00:17:41.350
+Sin embargo, esas listas suelen tener más peso en el cumplimiento que en la protección.
+
+00:17:42.250 --> 00:17:46.510
+Todavía se ven formularios centrados en la inyección de SQL o en la configuración de SC hace una década,
+
+00:17:46.510 --> 00:17:49.930
+mientras que categorías enteras de riesgos modernos, como los flujos de autorización incorrectos
+
+00:17:49.930 --> 00:17:52.630
+y el compromiso de la cadena de suministro incorrectos y el compromiso de la cadena de página.
+
+00:17:53.430 --> 00:17:56.390
+Cuando los equipos celebran el cumplimiento, confunden la finalización con la cobertura.
+
+00:17:57.330 --> 00:17:59.450
+OWASP 2025 deja más clara la distinción.
+
+00:18:00.030 --> 00:18:03.090
+Cumplimiento no es igual a la seguridad, y la diferencia importa más que nunca.
+
+00:18:03.910 --> 00:18:07.690
+Verdadero escollo surge al suponer que superar las pruebas existentes significa que estás cubierto.
+
+00:18:08.590 --> 00:18:11.570
+Las canalizaciones pueden mostrar que todas las dependencias están completamente parcheadas
+
+00:18:11.570 --> 00:18:13.370
+y que el análisis estático no ha encontrado nada crítico,
+
+00:18:13.370 --> 00:18:15.810
+pero esas mismas herramientas de menudo crítico, pero esas mismas estructuras.
+
+00:18:16.010 --> 00:18:18.630
+Un modo de error común, sobre todo en entornos.net,
+
+00:18:18.630 --> 00:18:20.630
+es la autorización a nivel de objeto interrumpida.
+
+00:18:21.570 --> 00:18:23.950
+Es posible que la automatización no esté diseñada para detectar un caso
+
+00:18:23.950 --> 00:18:26.730
+en el que un usuario modifique una idea en una solicitud para extraer datos que no son suyos.
+
+00:18:27.070 --> 00:18:28.290
+Sobre el papel, la aplicación parece ser bien.
+
+00:18:28.630 --> 00:18:29.930
+En realidad, la brecha es muy amplia.
+
+00:18:30.310 --> 00:18:31.370
+Las herramientas no fueron negligentes.
+
+00:18:31.750 --> 00:18:34.170
+Simplemente no estaban midiendo los objetivos que más atacan, ahora los atacan.
+
+00:18:34.570 --> 00:18:36.510
+Para cerrar esa brecha, la evaluación debe adaptarse.
+
+00:18:37.150 --> 00:18:38.570
+Esto no significa desechar la automatización.
+
+00:18:39.230 --> 00:18:41.830
+Significa superponerla con verificaciones alineadas con las categorías modal.
+
+00:18:42.390 --> 00:18:45.390
+Hay tres pasos prácticos que cualquier equipo debe tener en cuenta.
+
+00:18:45.390 --> 00:18:50.090
+Primero, diseñe pruebas de integración automatizadas que afirmen la autorización a nivel de objeto.
+
+00:18:50.790 --> 00:18:51.350
+Un ejemplo rápido.
+
+00:18:52.090 --> 00:18:54.310
+Ejecute una prueba en la que un usuario que haya iniciado sesión
+
+00:18:54.310 --> 00:18:58.210
+intente acceder al registro de otro usuario y confirme la respuesta de la API con un 403.
+
+00:18:58.430 --> 00:19:02.110
+Segundo, adopte herramientas de escaneo a nivel de API que prueben los flujos de autorización e identidad.
+
+00:19:02.830 --> 00:19:05.930
+En lugar de buscar bibliotecas obsoletas, estos escáneres simulan solicitudes reales
+
+00:19:05.930 --> 00:19:09.010
+para ver si las verificaciones de roles y la validación de tokens se comportan según lo esperado.
+
+00:19:09.010 --> 00:19:14.230
+Tercero, complete lo que la automatización no detecta realizando talleres trimestrales de modelado de amenazas.
+
+00:19:15.010 --> 00:19:20.450
+Reúna a desarrolladores, arquitectos y responsables de seguridad para hacer preguntas hipotéticas que se extiendan a todos los servicios.
+
+00:19:21.330 --> 00:19:25.710
+¿Qué pasa si una entrada al registro de contenedores está obsoleta o si una cola de mensajes filtra datos entre inquilino?
+
+00:19:26.410 --> 00:19:30.790
+Ninguno de estos pasos es difícil de implementar, pero cambia la evaluación de la verificación de casillas a la asignación de riesgos.
+
+00:19:31.370 --> 00:19:33.890
+Lo importante es adaptar sus herramientas al modelo de amenaza real.
+
+00:19:33.890 --> 00:19:39.110
+Las puntuaciones de las herramientas pueden ser totalmente engañosas si las herramientas no están alineadas con las categorías a las que desmas vulneran.
+
+00:19:39.450 --> 00:19:45.070
+Un panel de control pulido que no muestra ningún problema no sirve de nada si no tiene en cuenta las debilidades de autorización o las dependencias ocultas.
+
+00:19:46.030 --> 00:19:51.110
+En lugar de perseguir ciegamente el 100%, céntrate en si tus comprobaciones responden a las preguntas difíciles que plantea.
+
+00:19:52.070 --> 00:19:55.090
+¿Puede tu proceso confirmar que solo los usuarios autorizados ven sus propios datos?
+
+00:19:55.670 --> 00:19:58.230
+Puede mostrar exactamente qué dependencias se incluyen en cada compilación.
+
+00:19:58.650 --> 00:20:01.710
+Puede sacar a la luz los riesgos arquitectónicos que aparecen cuando interactúan los servicios.
+
+00:20:01.710 --> 00:20:05.370
+Si la respuesta es no, tu puntuación está incompleta, por muy buena que parezca sobre el papel.
+
+00:20:06.110 --> 00:20:10.150
+La revisión manual sigue ganando un lugar en esta mezcla porque los riesgos de diseño no se pueden analizar a la vista.
+
+00:20:10.750 --> 00:20:15.830
+Los fallos lógicos suelen surgir de cómo encajan los servicios, de las brechas entre los componentes, no de las líneas de código que contienen.
+
+00:20:16.730 --> 00:20:21.810
+Los talleres en los que los equipos simulan casos de uso indebido e identifican puntos débiles de la arquitectura son donde salen a luz estos problemas.
+
+00:20:22.650 --> 00:20:27.170
+También es donde los desarrolladores internalizan la diferencia entre escribir buen código y diseñar sistemas seguros.
+
+00:20:27.170 --> 00:20:33.850
+Ese es el cambio cultural que Wasp 2025 impulsa y por qué la medición actual debe incluir tanto análisis técnicos como revisiones humanas.
+
+00:20:34.110 --> 00:20:34.770
+Como revisiones humanas.
+
+00:20:35.270 --> 00:20:35.990
+La recompensa es que sí.
+
+00:20:36.590 --> 00:20:41.850
+Dejas de medir el éxito con métricas antiguas y empiezas a medirlo en función de los riesgos que los atacantes realmente explotan ahora mismo.
+
+00:20:42.930 --> 00:20:51.350
+Para los equipos de Dunnet, eso supone un enfoque más centrado en la autorización, la visibilidad de las dependencias de la cadena de suministro y la validación de cómo se combinan los servicios nativos de la nube en la producción.
+
+00:20:51.350 --> 00:20:58.830
+Tratar la evaluación como un ciclo continuo en lugar de una puerta estática significa que detectas los puntos débiles del mañana antes de que se conviertan en la brecha de ayer.
+
+00:20:59.510 --> 00:21:00.650
+Así que aquí tienes una pregunta para ti.
+
+00:21:00.990 --> 00:21:06.830
+Si tuvieras que añadir solo un control de seguridad a tu canal de integración continuo esta semana, ¿sería una prueba de autorización o una comprobación de la cadena de suministro?
+
+00:21:07.570 --> 00:21:08.230
+Deja tu respuesta.
+
+00:21:08.230 --> 00:21:09.230
+¡Gracias!
+
+00:21:09.230 --> 00:21:10.230
+¡Gracias!

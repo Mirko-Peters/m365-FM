@@ -1,0 +1,820 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:05.920
+Willkommen beim M365FM-Podcast, wo wir Menschen, Ideen und Technologien erforschen, die die Zukunft der Arbeit gestalten.
+
+00:00:07.120 --> 00:00:08.980
+Was das Power Platform Admin Center eigentlich ist.
+
+00:00:09.600 --> 00:00:14.580
+Irgendwo in ihrem Microsoft 365 Tenant füllt sich eine Power Platform Umgebung mit Apps und Flows, die niemand geplant hat.
+
+00:00:14.920 --> 00:00:18.720
+Microsoft erstellt diese automatisch für jeden Tenant und nennt sie die Standardumgebung.
+
+00:00:19.440 --> 00:00:24.460
+Jeder lizenzierte Benutzer hat anfangs die Berechtigung darin zu erstellen, weshalb das Power Platform Admin Center überhaupt existiert.
+
+00:00:24.460 --> 00:00:33.340
+Am Ende dieser Folge wissen Sie, was dieses Portal ist, wer Zugang hat, was man dort tut und wo es sich neben dem Microsoft 365 Admin Center und dem Azure Portal einordnet.
+
+00:00:34.180 --> 00:00:38.400
+Sie müssen kein IT-Administrator sein, um folgen zu können, denn das Ganze basiert auf wenigen einfachen Ideen.
+
+00:00:38.580 --> 00:00:42.580
+Das Portal selbst ist eine Website, die unter einer von Microsoft für Sie eingerichteten Webadresse erhält.
+
+00:00:43.260 --> 00:00:48.500
+Sie können es auch über das Microsoft 365 Admin Center oder das Zahnrad-Symbol in dem Portal erreichen, in dem Benutzer Ihre Apps erstellen.
+
+00:00:48.500 --> 00:00:59.040
+Dieses Portal verwaltet den Power-Plattform-Teil von Microsoft 365, das heißt Umgebungen, Sicherheit, Co-Pilot, Überwachung, Bereitstellungen, Lizenzierung und Support an einem Ort.
+
+00:01:00.840 --> 00:01:05.400
+Es greift auch auf einige Dynamics 365 Apps zu, die Microsofts Familie von Unternehmenssoftware darstellen.
+
+00:01:05.980 --> 00:01:09.320
+Auf der linken Seite des Bildschirms findet die eigentliche Arbeit statt, organisiert in acht Bereiche.
+
+00:01:10.340 --> 00:01:13.420
+Aktion zeigt Empfehlungen, die Ihre Einrichtung sicherer und stabiler machen.
+
+00:01:14.380 --> 00:01:16.400
+Kümmert sich um Ihre Umgebung und Ihre Tenenteinstellung.
+
+00:01:16.400 --> 00:01:22.140
+Sicherheit, Co-Pilot, Überwachung, Bereitstellung, Lizenzierung und Support übernehmen jeweils eine klare Aufgabe.
+
+00:01:23.160 --> 00:01:23.920
+Das ist der Gesamtüberblick.
+
+00:01:24.280 --> 00:01:29.680
+Acht Bereiche, ein Portal und das Versprechen, dass Sie alles, was die Unternehmen auf der Power-Plattform baut, in einem einzigen Fenster sehen können.
+
+00:01:30.420 --> 00:01:33.640
+Nichts davon ergibt jedoch Sinn, bis Sie ein Wort verstehen und dieses Wort ist Umgebung.
+
+00:01:35.400 --> 00:01:37.880
+Umgebungen sind das zentrale Konzept, das den Rest verständlich macht.
+
+00:01:38.440 --> 00:01:39.500
+Eine Umgebung ist ein Container.
+
+00:01:39.500 --> 00:01:46.740
+Microsofts eigene Dokumentation beschreibt Sie als einen Bereich zum Speichern, Verwalten und Teilen der Geschäftsdaten, Apps, Chatbots und Flows Ihres Unternehmens.
+
+00:01:47.680 --> 00:01:49.240
+Denken Sie darüber nach, was ein Container Ihnen bietet.
+
+00:01:49.640 --> 00:01:53.980
+Sie könnten eine Umgebung zum Testen und eine andere für den echten Betrieb erstellen, wobei jede Ihre eigenen Daten behält.
+
+00:01:54.340 --> 00:01:59.600
+Eine in der Testumgebung erstellte App kann nur auf Testdaten zugreifen, sodass eine halbfertige Idee niemals mit Live-Zahlen in Berührung kommt.
+
+00:01:59.600 --> 00:02:06.220
+Jede Umgebung wird unter einem Microsoft-Entra-Tenant erstellt, der Identitätsebene, die die Benutzerkonten Ihres Unternehmens enthält.
+
+00:02:07.340 --> 00:02:15.280
+Nur Personen innerhalb des Tenants können auf die Umgebung zugreifen und jede Umgebung ist an eine geografische Region gebunden, sodass eine App ihren Datenverkehr an Rechenzentren in dieser Region sendet.
+
+00:02:15.720 --> 00:02:17.720
+Es gibt noch einen weiteren Punkt, den man kennen sollte, und zwar Dataverse.
+
+00:02:18.100 --> 00:02:23.920
+Dataverse ist die gemeinsame Datengrundlage für viele Power-Plattform-Apps und jede Umgebung kann null oder eine dieser Datenbanken enthalten.
+
+00:02:24.600 --> 00:02:28.700
+Wenn Sie einen Flow erstellen, der eine Tabelle mit Kundendatensätzen benötigt, geht die Tabelle normalerweise in Dataverse.
+
+00:02:28.700 --> 00:02:33.580
+Microsoft unterteilt Umgebungen zudem nach Typen, und der Typ gibt an, wofür die jeweilige Umgebung gedacht ist.
+
+00:02:34.020 --> 00:02:39.720
+Eine Produktionsumgebung verarbeitet echte Aufgaben, auf die Sie angewiesen sind, während eine Standardumgebung für Experimente und einfache App-Tests vorgesehen ist.
+
+00:02:40.060 --> 00:02:41.600
+Die anderen Typen decken die Aufgaben dazwischen.
+
+00:02:42.040 --> 00:02:46.100
+Eine Sandbox-Umgebung dient der Entwicklung und dem Testen mit Funktionen wie Kopieren und Zurücksetzen.
+
+00:02:46.980 --> 00:02:49.460
+Eine Testumgebung läuft 30 Tage lang und man erhält eine Pro-Person.
+
+00:02:50.200 --> 00:02:52.100
+Eine Entwicklerumgebung gehört einem einzelnen Eigentümer.
+
+00:02:52.540 --> 00:02:53.920
+Nun kommt der Teil der Anfänger überrascht.
+
+00:02:54.200 --> 00:02:56.260
+Jeder Mandant besitzt bereits eine Standardumgebung.
+
+00:02:56.260 --> 00:02:59.160
+Microsoft erstellt diese automatisch und man kann sie nicht löschen.
+
+00:02:59.960 --> 00:03:04.560
+Sie wird von allen gemeinsam genutzt und verfügt über eine kleine Startmenge an Speicherplatz anstelle eines großen Pools.
+
+00:03:05.620 --> 00:03:08.660
+Diese Standardumgebung ist praktisch, aber sie ist auch der Grund, warum Governance wichtig ist.
+
+00:03:09.320 --> 00:03:13.320
+Es gibt keine Backup-Garantien dafür, weshalb Microsoft empfiehlt, dort keine Produktionsaufgaben auszuführen.
+
+00:03:13.320 --> 00:03:21.340
+Gleichzeitig erhält jeder lizenzierte Benutzer dort standardmäßig Zugriff als Ersteller, was bedeutet, dass Apps und Flows entstehen können, ohne dass jemand den Aufbau einer Plattform beschlossen hat.
+
+00:03:21.820 --> 00:03:26.460
+Denken Sie an diese Standardumgebung, denn sie erklärt die meisten Überraschungen, auf die man später stößt und wir werden darauf zurückkommen.
+
+00:03:27.080 --> 00:03:31.860
+Eine Umgebung ist also ein Container, eine Region, eine Benutzergruppe, manchmal eine Datenbank, alles zusammengefasst in einem Konzept.
+
+00:03:31.860 --> 00:03:36.300
+Sobald man dieses Konzept verstanden hat, ergibt sich der Rest des Admin-Centers von selbst.
+
+00:03:36.980 --> 00:03:38.600
+Als nächstes muss geklärt werden, wer Zugang erhält.
+
+00:03:39.460 --> 00:03:41.860
+Wer kommt hinein und warum die Rolle wichtiger ist als die Lizenz?
+
+00:03:42.280 --> 00:03:43.580
+Ist etwas, das Anfänger oft falsch verstehen.
+
+00:03:44.020 --> 00:03:47.380
+Der Zugriff auf das Admin-Center kommt nicht durch eine Power-Apps- oder Power-Automate-Lizenz.
+
+00:03:47.900 --> 00:03:52.580
+Er stammt von einer Administratorrolle in Microsoft N3, die demselben Identitätssystem, das ihre Arbeitskonten verwaltet.
+
+00:03:53.080 --> 00:03:54.100
+Drei Rollen sind am wichtigsten.
+
+00:03:54.100 --> 00:04:00.380
+Der globale Administrator kann alles in der Microsoft Cloud erledigen, weshalb viele Unternehmen diese Rolle für die tägliche Arbeit mit der Power-Plattform sperren.
+
+00:04:00.380 --> 00:04:06.680
+Der Power-Plattform-Administrator ist die spezialisierte Rolle, die Umgebungen, Datenrichtlinien, Analysen und Support-Tickets verwalten kann.
+
+00:04:07.500 --> 00:04:11.900
+Der Dynamics 365-Administrator deckt Umgebungen ab, die Dynamics 365 selbst enthalten.
+
+00:04:12.820 --> 00:04:15.460
+Wenn Sie neu in diesem Bereich sind, merken Sie sich eine praktische Regel.
+
+00:04:16.180 --> 00:04:23.500
+Greifen Sie auf die Power-Plattform-Administratorrolle zurück, wenn es um die Power-Plattform geht, und bewahren Sie die globale Administratorrolle für die seltenen Momente auf, in denen sie wirklich benötigt wird.
+
+00:04:24.040 --> 00:04:26.220
+Diese Vorgehensweise nennt man das Prinzip der minimalen Rechte.
+
+00:04:26.460 --> 00:04:28.860
+Und sie macht den Unterschied zwischen einem kleinen und einem sehr großen Fehler aus.
+
+00:04:28.860 --> 00:04:30.480
+Es gibt eine Besonderheit, die man kennen sollte.
+
+00:04:31.540 --> 00:04:36.440
+Administratorrollen müssen einer Person direkt zugewiesen werden, da eine Vererbung über eine Sicherheitsgruppe nicht vollständig unterstützt wird.
+
+00:04:37.080 --> 00:04:41.740
+Ein Power-Plattform-Administrator behält seinen Verwaltungszugriff auch dann, wenn er nicht in einer Sicherheitsgruppe der Umgebung enthalten ist,
+
+00:04:42.080 --> 00:04:46.520
+während ein Dynamics 365-Administrator aus einer Umgebung ausgesperrt werden kann, wenn er nicht Teil der verwendeten Sicherheitsgruppe ist.
+
+00:04:47.020 --> 00:04:48.740
+Eine Einschränkung sorgt dafür, dass diese Rolle nicht ergänzt.
+
+00:04:49.180 --> 00:04:54.400
+Ein Power-Plattform-Administrator kann keine Benutzer erstellen, Lizenzen zuweisen oder Einstellungen für Dienste wie Exchange und SharePoint ändern,
+
+00:04:54.400 --> 00:04:56.960
+da diese Aufgaben in den Zuständigkeitsbereich von Microsoft 365 ist.
+
+00:04:57.140 --> 00:05:00.600
+Das Portal ist innerhalb seiner eigenen Ebene leistungsfähig, doch dort endet seine Befugung.
+
+00:05:00.660 --> 00:05:03.220
+Innerhalb einer einzelnen Umgebung übernehmen zwei Rollen die tägliche Arbeit.
+
+00:05:03.900 --> 00:05:08.380
+Ein Umgebungs-Administrator kann die Umgebung verweiten und Datenrichtlinien festlegen, die steuern, worauf sie zugreifen kann.
+
+00:05:09.080 --> 00:05:11.300
+Ein Umgebungs-Maker kann Apps, Verbindungen und Flows erstellen.
+
+00:05:12.200 --> 00:05:13.400
+Stellen Sie sich kurz ein kleines Team vor.
+
+00:05:13.400 --> 00:05:16.000
+Jemand erstellt einen Flow, um offene Rechnungen zu verfolgen.
+
+00:05:16.100 --> 00:05:16.960
+Diese Person ist ein Maker.
+
+00:05:17.540 --> 00:05:20.220
+Jemand anderes entscheidet, auf welche Systeme dieser Flow zugreifen darf.
+
+00:05:20.320 --> 00:05:22.240
+Diese Person ist ein Umgebungs-Administrator.
+
+00:05:22.860 --> 00:05:23.500
+Zugriff geregelt?
+
+00:05:23.900 --> 00:05:26.020
+Die nächste Frage ist, was die Leute den ganzen Tag im Portal tun.
+
+00:05:26.880 --> 00:05:28.220
+Die Aufgaben, die im Portal erledigt werden.
+
+00:05:28.920 --> 00:05:32.700
+Der einfachste Weg, das Admin-Center zu erlernen, besteht darin nicht an Bildschirme, sondern Aufgaben zu denken.
+
+00:05:33.400 --> 00:05:36.660
+Es gibt etwa acht davon und jede beantwortet eine Frage, die sich einem echten Team stellt.
+
+00:05:36.860 --> 00:05:39.600
+Beginnen Sie mit den Umgebungen, da dies die Aufgabe ist, die Sie am häufigsten ausführen werden.
+
+00:05:39.600 --> 00:05:44.880
+Hier erstellen Sie eine Umgebung, benennen Sie um, sichern Sie, kopieren Sie, setzen eine Sandbox zurück oder löschen etwas, das Sie nicht mehr benötigen.
+
+00:05:45.700 --> 00:05:51.420
+Ein Umgebungsverlauf zeigt Ihnen zudem eine Chronik der Ereignisse, einschließlich der Frage, wer eine Aktion gestartet hat und ob sie erfolgreich war oder nicht.
+
+00:05:51.920 --> 00:05:52.540
+Als nächstes geil.
+
+00:05:52.940 --> 00:05:58.560
+Das Portal zeigt eine Sicherheitsbewertung auf einer einfachen Skala von Niedrig-, Mittel- oder Hoch-Hoch an und gibt Ihnen Empfehlungen zur Verbesserung dieses Werts.
+
+00:05:59.080 --> 00:06:02.020
+Dazu gibt es ein paar ehrliche Hinweise, da die Bewertung ein Vorschau-Feature ist.
+
+00:06:02.620 --> 00:06:06.760
+Sie erfordert die Aktivierung der mandantenweiten Analysen und kann bis zu einem Tag für die Aktualisierung benötigen.
+
+00:06:07.140 --> 00:06:09.340
+Die Überwachung ist der Bereich, der Sie vor Problemen bewahrt.
+
+00:06:09.740 --> 00:06:16.300
+Sie nutzen Sie, um den Status der Apps und Flows in Ihrem Unternehmen zu überwachen, damit ein fehlerhafter Automatisierungsprozess nicht eine Woche lang ausfällt, ohne dass es jemand bemerkt.
+
+00:06:16.680 --> 00:06:20.360
+Stellen Sie sich einen nächtlichen Flow vor, der Bestellungen synchronisiert und an einem Dienstag ausfällt.
+
+00:06:20.440 --> 00:06:22.600
+Ohne Überwachung erfährt es niemand, bis sich ein Kunde beschwert.
+
+00:06:23.140 --> 00:06:25.860
+Dann gibt es noch die Bereitstellung, die den gesamten Lebenszyklus einer App abdeckt.
+
+00:06:26.200 --> 00:06:29.840
+Wenn etwas von der Entwicklung über das Testen in die Produktion übergeht, muss jemand diesen Prozess steuern.
+
+00:06:30.040 --> 00:06:34.700
+Der Bereich Deployment ermöglicht es Administratoren, diese Schritte zu überwachen und in großem Umfang zu genehmigen.
+
+00:06:35.440 --> 00:06:36.480
+Co-Pilot ist der neueste Bereich.
+
+00:06:36.480 --> 00:06:42.560
+Er zeigt auf, wie KI-Funktionen genutzt werden und bietet Ihnen Governance-Kontrollen, um Funktionen gezielt ein- oder auszuschalten.
+
+00:06:43.360 --> 00:06:44.580
+Leistung Sie ihm beantwortet die Frage nach Kosten.
+
+00:06:45.220 --> 00:06:50.560
+Es weist auf Umgebungen, die die Aufmerksamkeit benötigen und zeigt, wohin Ihre Lizenzen fließen, wodurch aus einer Wagensorge eine klare Übersicht wird.
+
+00:06:50.560 --> 00:06:52.900
+Wenn etwas nicht funktioniert, ist der Support hier richtiger Anlaufschild.
+
+00:06:53.700 --> 00:06:56.460
+Sie können nach einer Antwort zur Selbsthilfe suchen oder ein Support-Ticket eröffnen.
+
+00:06:56.920 --> 00:06:58.080
+Ein Detail überrascht viele.
+
+00:06:58.340 --> 00:07:03.180
+Der Support für Power BI wird hier angefordert, obwohl Power BI an anderer Stelle verwaltet wird.
+
+00:07:04.600 --> 00:07:06.640
+Schließlich ist Action die Reitgeberspalte von Microsoft.
+
+00:07:07.260 --> 00:07:10.660
+Sie markiert Risiken, die Sie möglicherweise übersehen haben, damit Sie sich nicht alleine auf Ihr Gedächtnis verlassen.
+
+00:07:11.100 --> 00:07:12.460
+Das ist der tägliche Rhythmus des Portals.
+
+00:07:12.880 --> 00:07:16.840
+Sie prüfen den Status, beheben markierte Probleme, bringen Apps voran und halten die Plattform sauber.
+
+00:07:16.840 --> 00:07:22.880
+Die Aufgabe jedoch, die für eine wachsende Organisation alles verändert, ist das Setzen von Leitplanken, denn hier treffen Geschwindigkeit und Sicherheit aufeinander.
+
+00:07:23.780 --> 00:07:26.380
+Leitplanken statt Handschellen, wie Richtlinien Daten sicher halten.
+
+00:07:27.060 --> 00:07:28.680
+Eine wachsende Plattform erzeugt eine echte Spannung.
+
+00:07:29.240 --> 00:07:35.100
+Dieselben Tools, die ein Unternehmen schnell machen, können dazu führen, dass Daten dorthin gelangen, wo sie nicht hingehören, wo sie nicht hingehören und niemand möchte zwischen Geschwindigkeit und Sicherheit weg.
+
+00:07:35.460 --> 00:07:38.740
+Die erste Leitplanke ist die Datenrichtlinie, von vielen als DAP-Richtlinie bezeichnet.
+
+00:07:39.300 --> 00:07:41.940
+Einfach ausgedruckt steuert sie, welche Konnektoren ein Ersteller zusammenverwenden.
+
+00:07:41.940 --> 00:07:47.580
+Ein Konnektor ist eine vorgefertigte Brücke zu einem anderen Dienst, wie SharePoint, Outlook oder einer Datenbank.
+
+00:07:47.860 --> 00:07:51.120
+Und Datenrichtlinien bestimmen, welche Brücken nebeneinander arbeiten dürfen.
+
+00:07:52.300 --> 00:07:53.040
+Stellen Sie sich in Arbeit vor?
+
+00:07:53.760 --> 00:07:58.600
+Eine Regel kann verhindern, dass ein Flow-Datensätze aus einem Geschäftssystem abruft und in ein privates E-Mail-Konto schiebt.
+
+00:07:59.100 --> 00:08:02.000
+Der Steller muss sich nicht an diese Regel erinnern, da die Plattform sie durchsetzen.
+
+00:08:02.460 --> 00:08:04.060
+Die Durchsetzung ist real, geschieht aber nicht sofort.
+
+00:08:04.060 --> 00:08:08.220
+Wenn sich eine Richtlinie ändert, scannt die Plattform jede App, jeden Flow und jeden Chatbot.
+
+00:08:08.940 --> 00:08:11.960
+Alles, was gegen die Regel verstößt, kann angehalten oder unter Quarantäne gestellt werden.
+
+00:08:12.220 --> 00:08:13.680
+Eine blockierte Verbindung wird deaktiviert.
+
+00:08:14.160 --> 00:08:17.920
+Im schlimmsten Fall kann die vollständige Durchsetzung bis zu einem Tag dauern, meist geht es jedoch deutlich schneller.
+
+00:08:18.520 --> 00:08:22.440
+Die zweite Leitplanke ist die Managed Environment, die stärkere Governance-Funktion freischaltet.
+
+00:08:23.260 --> 00:08:26.960
+Das Aktivieren verursacht keine zusätzlichen Gebühren und ist als Berechtigung in Premium.
+
+00:08:27.360 --> 00:08:31.240
+Lizenzen wie PowerApps Premium, Power Automate Premium und Copilot Studio enthalten.
+
+00:08:31.240 --> 00:08:35.720
+Umgebungsgruppen sind das dritte Element und die Worte von Microsoft beschreiben sie sehr gut.
+
+00:08:36.780 --> 00:08:39.380
+Stellen Sie sich eine Umgebungsgruppe wie einen Ordner für Ihre Umgebung vor.
+
+00:08:39.820 --> 00:08:42.740
+Sie legen zusammengehörige Umgebungen in einem Ordner ab, veröffentlichen eine Regel.
+
+00:08:43.060 --> 00:08:45.020
+Und diese gilt dann für jede darin enthaltene Umgebung.
+
+00:08:45.500 --> 00:08:48.900
+Eine veröffentlichte Regel sperrt die Einstellung, sodass ein lokaler Administrator sie nicht eigenständig ändern kann.
+
+00:08:49.080 --> 00:08:50.140
+Genau diese Sperrung ist der Entscheidende.
+
+00:08:50.500 --> 00:08:54.820
+So vermeidet ein Unternehmen mit hunderten Umgebungen dieselbe Richtlinie hunderte Male festlegen zu müssen
+
+00:08:54.820 --> 00:08:59.080
+und verhindert Konfigurationsabweichungen, bei denen sich Umgebungen schleichend voneinander unterscheiden.
+
+00:08:59.080 --> 00:09:02.180
+Es gibt hierbei Grenzen und die sollten klar benannt werden.
+
+00:09:02.780 --> 00:09:04.960
+Eine Umgebungsgruppe kann nur verwaltete Umgebungen enthalten.
+
+00:09:05.480 --> 00:09:09.720
+Jede Umgebung kann nur einer Gruppe angehören und Ausnahmen pro Umgebung werden derzeit nicht unterstützt.
+
+00:09:10.300 --> 00:09:14.200
+Dann ist da noch der Aspekt der Lizenzierung, denn verwaltete Umgebungen ändern auch, wer eine Premium-Lizenz benötigt.
+
+00:09:14.640 --> 00:09:18.060
+Microsoft hat Administratoren und Nutzer ab 2026 benachrichtigt
+
+00:09:18.060 --> 00:09:22.800
+und ab Februar 2027 können Nutzer ohne die richtige Lizenz keine Apps in einer verwalteten Umgebung öffnen.
+
+00:09:23.640 --> 00:09:27.660
+Leitplanken schützen das Unternehmen, bringen aber auch Kosten mit sich, was uns zum Geld und zum Speicherplatz führt.
+
+00:09:29.020 --> 00:09:31.360
+Behalten Sie Kapazität, Lizenzierung und Kosten im Blick.
+
+00:09:31.660 --> 00:09:36.540
+Jede Plattform führt irgendwann zu einer Rechnung und im Admin-Center sehen Sie diese kommen, anstatt davon überrascht zu werden.
+
+00:09:37.340 --> 00:09:38.180
+Beginnen wir mit der Kapazität.
+
+00:09:39.120 --> 00:09:42.540
+In der Power-Plattform ist Kapazität ein gemeinsamer Speicherpool, der auf drei Arten gemessen wird.
+
+00:09:42.540 --> 00:09:43.900
+Datenbank, Datei und Protokoll.
+
+00:09:44.320 --> 00:09:48.080
+Datenbank speichert strukturierte Datensätze und Tabellen, Datei speichert Anhänge und Dokumente.
+
+00:09:48.400 --> 00:09:50.220
+Und Protokoll speichert Dinge wie die Prüfungshistorie.
+
+00:09:50.660 --> 00:09:58.640
+Jeder Mandant erhält einen Anfangsbestand und die Standardumgebung umfasst 3 GB Datenbank, 3 GB Datei und 1 GB Protokollspeicher und 1 GB.
+
+00:09:59.380 --> 00:10:03.060
+Nicht alles belastet diesen Pool, da Testteams und Entwicklerumgebungen nicht mitgezählt werden.
+
+00:10:03.820 --> 00:10:05.140
+Der nützliche Teil ist das Warnsystem.
+
+00:10:05.900 --> 00:10:10.220
+Administratoren werden benachrichtigt, wenn der Speicher unter 15 Prozent erneut unter 5 Prozent fällt,
+
+00:10:10.220 --> 00:10:12.660
+sodass ein Engpass als Vorwarnung und nicht als Ausfall erscheint.
+
+00:10:13.000 --> 00:10:13.220
+Name.
+
+00:10:14.200 --> 00:10:18.960
+Diese Warnung ist wichtig, da sich Kapazitätsprobleme selten ankündigen und meist schleichend anwachsen,
+
+00:10:19.140 --> 00:10:21.600
+bis ein Routinevorgang plötzlich nicht mehr ausgeführt werden kann.
+
+00:10:22.400 --> 00:10:26.280
+Im Lizenzbereich können Sie zudem Kapazitäten bestimmten Umgebungen zuweisen, was wichtig ist,
+
+00:10:26.520 --> 00:10:28.540
+wenn die App eines Teams schneller wächst als der Rest.
+
+00:10:29.800 --> 00:10:32.560
+Wenn Sie mehr Platz benötigen, können Sie Kapazitäts-Add-ons erwerben
+
+00:10:32.560 --> 00:10:35.700
+oder einen nutzungsbasierten Plan für Umgebungen wählen, die schubweise wachsen.
+
+00:10:36.580 --> 00:10:39.340
+Es gibt auch eine Lizenzierungsseite, die eine einfache, aber hilfreiche Aufgabe öffelt.
+
+00:10:39.340 --> 00:10:43.520
+Sie stellt Umgebungen, die Aufmerksamkeit erfordern, den tatsächlich genutzten Lizenzen gegenüber,
+
+00:10:43.620 --> 00:10:45.420
+sodass die Frage nach den Kosten klar beantwortet werden kann.
+
+00:10:45.800 --> 00:10:46.500
+Nehmen wir ein kleines Beispiel.
+
+00:10:47.080 --> 00:10:49.640
+Ein Vertriebsteam erstellt eine App, die jedes Kundengespräch protokolliert,
+
+00:10:49.720 --> 00:10:51.380
+wodurch der Protokollspeicher Monat für Monat anwächst.
+
+00:10:51.740 --> 00:10:54.720
+Der Administrator erkennt diesen Trend im Portal und beginnt ein Gespräch darüber,
+
+00:10:54.860 --> 00:10:55.940
+lange bevor es zu einem Problem wird.
+
+00:10:56.460 --> 00:10:58.080
+Ein ehrliches Limit liegt all dem zugrunde.
+
+00:10:58.680 --> 00:11:01.840
+Kapazität ist ein Anspruch, der auf dem basiert, was Ihre Organisation erworben hat.
+
+00:11:01.960 --> 00:11:04.340
+Keine harte technische Obergrenze und einige Umgebungsoperationen,
+
+00:11:04.340 --> 00:11:06.540
+wie das Erstellen oder Kopieren einer Umgebung,
+
+00:11:06.900 --> 00:11:09.760
+benötigen mindestens ein Gigabyte freien Speicherplatz im richtigen Speichertyp.
+
+00:11:10.300 --> 00:11:12.220
+Das Portal macht Kosten sichtbar und verwaltbar,
+
+00:11:12.320 --> 00:11:14.340
+was weitaus besser ist, als Vermutungen anzustellen.
+
+00:11:15.400 --> 00:11:17.420
+Dennoch überraschen einige Dinge Anfänger immer wieder
+
+00:11:17.420 --> 00:11:20.260
+und es lohnt sich, diese klar zu benennen, wo Anfänger überrascht werden
+
+00:11:20.260 --> 00:11:21.800
+und wo die ehrlichen Grenzen liegen.
+
+00:11:22.840 --> 00:11:25.400
+Jedes Werkzeug hat seine Tücken und das Admin Center hat ein paar,
+
+00:11:25.620 --> 00:11:27.700
+die ein Anfänger kennen sollte, bevor er sich daran stößt.
+
+00:11:28.600 --> 00:11:30.540
+Die erste Überraschung ist die Standardumgebung.
+
+00:11:30.960 --> 00:11:33.520
+Die Leute behandeln sie wie einen Notizblock, den sie ignorieren können
+
+00:11:33.520 --> 00:11:35.580
+und entdecken dann, dass jeder im Tenant sie nutzt.
+
+00:11:35.980 --> 00:11:38.760
+Sie kann nicht gelöscht werden und es gibt keine Backup-Garantien.
+
+00:11:39.400 --> 00:11:41.600
+Diese Kombination macht sie zu einem guten Ort zum Experimentieren,
+
+00:11:41.740 --> 00:11:43.080
+aber zum schlechten Ort, um sich darauf zu verhalten.
+
+00:11:44.460 --> 00:11:45.740
+Administratorrollen haben ihre eigene Überraschung.
+
+00:11:45.960 --> 00:11:48.220
+Sie können niemandem die Rolle des Power-Plattform-Administrators
+
+00:11:48.220 --> 00:11:49.620
+über eine Sicherheitsgruppe zuweisen,
+
+00:11:50.040 --> 00:11:52.060
+da jede Rolle einer Person direkt erteilt werden muss.
+
+00:11:52.720 --> 00:11:54.180
+Als nächstes kommen die Auswirkungen auf die CCS.
+
+00:11:54.180 --> 00:11:57.380
+Das Aktivieren verwalteter Umgebungen klingt wie das Umlegen eines Schalters.
+
+00:11:57.700 --> 00:12:00.240
+Ändert aber auch, welche Benutzer eine kostenpflichtige Lizenz benötigen,
+
+00:12:00.300 --> 00:12:03.320
+was für ein Team das Annahmen, die Funktion sei kostenlos, eine große Sache ist.
+
+00:12:03.760 --> 00:12:04.880
+Auch das Timing erwischt die Leute auf.
+
+00:12:05.340 --> 00:12:07.640
+Eine neue Datenrichtlinie tritt nicht sofort beim Speichern in Kraft
+
+00:12:07.640 --> 00:12:09.420
+und kann im schlimmsten Fall bis zu einem Tag benötigen,
+
+00:12:09.500 --> 00:12:10.660
+um vollständig durchgesetzt zu werden.
+
+00:12:11.680 --> 00:12:14.580
+Wenn sie eine sofortige Sperre erwarten, kann diese Zeitspanne verwirrend sein.
+
+00:12:15.280 --> 00:12:17.640
+Schließlich stolpern Teams, die schnell arbeiten, über die Voraussetzungen.
+
+00:12:18.620 --> 00:12:21.280
+Umgebungsgruppen wurden entwickelt, um eine größere Anzahl an Umgebungen zu bändigen
+
+00:12:21.280 --> 00:12:22.920
+und sie können nur verwaltete Umgebungen aufnehmen.
+
+00:12:23.480 --> 00:12:26.220
+Das Tool, das die Skalierung vereinfacht, verlangt also zuerst,
+
+00:12:26.220 --> 00:12:27.680
+dass sie verwaltete Umgebungen nutzen.
+
+00:12:28.200 --> 00:12:29.540
+Die ehrlichen Grenzen gehen noch etwas weit.
+
+00:12:29.920 --> 00:12:31.520
+Der Sicherheitsscore ist noch eine Vorschau
+
+00:12:31.520 --> 00:12:33.920
+und Microsoft empfiehlt ihn nur zur Evaluierung zu verwenden.
+
+00:12:34.480 --> 00:12:36.480
+Betrachten Sie diese Zahl also nicht als endgültige Bewertung.
+
+00:12:36.760 --> 00:12:38.460
+Die Benutzeroberfläche ändert sich ebenfalls ständig,
+
+00:12:38.560 --> 00:12:40.760
+was bedeutet, dass Bildschirme und Menüs in einem Jahr anders aussehen werden.
+
+00:12:41.040 --> 00:12:43.880
+Die Konzepte, die Sie hier lernen, werden weitaus beständiger sein als jeder Screenshot.
+
+00:12:44.220 --> 00:12:45.740
+Es gibt auch Änderungen, die Sie nicht kontrollieren können.
+
+00:12:46.080 --> 00:12:48.840
+Microsoft stellt Funktionen gemäß veröffentlichten Zeitplänen ein.
+
+00:12:48.840 --> 00:12:51.100
+Ein Beispiel sind nicht verwaltete Entwicklerumgebungen,
+
+00:12:51.200 --> 00:12:54.060
+die nach dem 15. November 2026 nicht mehr erstellt werden können.
+
+00:12:54.060 --> 00:12:56.780
+Wenn Sie auf der Power-Plattform aufbauen, gehört es zum Job dazu,
+
+00:12:56.860 --> 00:12:58.140
+diese Ankündigung im Auge zu behalten.
+
+00:12:58.900 --> 00:13:00.380
+Nichts davon ist ein Grund, die Plattform zu meiden.
+
+00:13:00.980 --> 00:13:02.180
+Es ist wichtig, dies zu verstehen,
+
+00:13:02.300 --> 00:13:04.360
+denn dasselbe Portal, das all diese Regeln durchsetzt,
+
+00:13:04.740 --> 00:13:06.480
+warnt Sie auch, bevor eine Regel wichtig wird.
+
+00:13:07.580 --> 00:13:09.580
+Um zu sehen, warum, hilft es, einen Schritt zurückzutreten.
+
+00:13:10.440 --> 00:13:12.580
+Wie es neben Microsoft 365 und Azure passt.
+
+00:13:13.340 --> 00:13:15.700
+Eines der verwirrendsten Dinge an der Microsoft Cloud ist,
+
+00:13:15.700 --> 00:13:18.980
+dass sie mehrere Admin-Portale hat, von denen jedes eine andere Ebene schützt.
+
+00:13:19.300 --> 00:13:21.200
+Das Power-Plattform-Admin-Center ist eines von drei,
+
+00:13:21.240 --> 00:13:22.340
+von denen Sie am häufigsten hören werden.
+
+00:13:22.340 --> 00:13:25.540
+Im Microsoft 365 Admin-Center verwalten Sie Mitarbeiter
+
+00:13:25.540 --> 00:13:27.080
+und die täglichen Produktivitätsdienste.
+
+00:13:28.160 --> 00:13:30.660
+Dort erstellen Sie Benutzerkonten, weisen Abonnements zu
+
+00:13:30.660 --> 00:13:32.700
+und betreuen Dienste wie Exchange und SharePoint.
+
+00:13:33.860 --> 00:13:36.280
+Das Azure-Portal ist der Ort, an dem Sie die Cloud-Infrastruktur verwalten.
+
+00:13:36.920 --> 00:13:40.020
+Wenn Ihr Team virtuelle Maschinen, Netzwerke oder Datenbanken in der Cloud betreibt,
+
+00:13:40.100 --> 00:13:41.760
+ist dies das Portal, in dem diese zu finden sind.
+
+00:13:42.140 --> 00:13:44.120
+Dann gibt es das Power-Plattform-Admin-Center,
+
+00:13:44.520 --> 00:13:46.640
+in dem Sie die Ebene verwalten, die Ihre Apps, Automatisierungen,
+
+00:13:46.720 --> 00:13:47.840
+Chatbots und deren Daten enthält.
+
+00:13:47.840 --> 00:13:51.280
+Es ist die mittlere Ebene, näher am Geschäft, als die reine Infrastruktur
+
+00:13:51.280 --> 00:13:53.580
+und spezialisierter als allgemeine Produktivitätswerkzeuge.
+
+00:13:54.260 --> 00:13:55.740
+Ein einfaches Beispiel macht die Trennung deutlich.
+
+00:13:56.280 --> 00:13:59.900
+Sie fügen das Konto eines neuen Mitarbeiters im Microsoft 365 Admin-Center hinzu
+
+00:13:59.900 --> 00:14:02.980
+und verwalten die Umgebung, in der seine Apps laufen, über das Power-Plattform-Admin-Center.
+
+00:14:03.560 --> 00:14:06.660
+Ihr Mitarbeiter erscheint in einem Portal und der Arbeitsbereich, den er nutzt, erscheint im anderen.
+
+00:14:07.080 --> 00:14:08.780
+Diese Portale sind nicht voneinander abgeschottet.
+
+00:14:09.100 --> 00:14:12.920
+Das Power-Plattform-Admin-Center ist mit dem Microsoft 365 Admin-Center
+
+00:14:12.920 --> 00:14:14.720
+und dem Microsoft Entra-Admin-Center verknüpft
+
+00:14:14.720 --> 00:14:16.800
+und alle liegen unter derselben Mandanten-Identität.
+
+00:14:17.380 --> 00:14:20.380
+Diese gemeinsame Identität ist der Grund, warum eine Rolle, die Sie an einer Stelle innehaben,
+
+00:14:20.440 --> 00:14:21.960
+beeinflussen kann, was Sie an einem anderen tun dürfen.
+
+00:14:22.360 --> 00:14:24.320
+Es gibt eine erwähnenswerte Ausnahme und das ist Power BI.
+
+00:14:24.760 --> 00:14:26.720
+Power BI wird in einem separaten Portal verwaltet,
+
+00:14:26.860 --> 00:14:29.880
+obwohl Sie Support dafür über das Power-Plattform-Admin-Center anfordern.
+
+00:14:30.400 --> 00:14:30.800
+Anfordern.
+
+00:14:31.220 --> 00:14:33.140
+Diese Trennung bringt die Leute durcheinander, da ist es gut sicher ganz.
+
+00:14:33.860 --> 00:14:35.720
+Identität an einem Ort, Infrastrukturen im anderen
+
+00:14:35.720 --> 00:14:38.380
+und die App- und Automatisierungsebene in Ihrem eigenen Kontrollraum.
+
+00:14:38.640 --> 00:14:39.760
+Sobald Sie diese drei Ebenen sehen,
+
+00:14:39.860 --> 00:14:41.880
+fühlt sich die gesamte Microsoft Cloud nicht mehr wie ein Labyrinth.
+
+00:14:42.520 --> 00:14:43.960
+Eine kurze Zusammenfassung und eine Frage.
+
+00:14:43.960 --> 00:14:45.640
+Das bringt uns zurück zum Gesamtbild.
+
+00:14:46.420 --> 00:14:50.360
+Das Power-Plattform-Admin-Center ist der Kontrollraum für die Ebene von Microsoft 365
+
+00:14:50.360 --> 00:14:52.220
+in der Apps, Flows und Daten leben.
+
+00:14:52.980 --> 00:14:55.060
+Umgebungen sind die Container, die diese Arbeit enthalten.
+
+00:14:55.320 --> 00:14:58.420
+Und die Standardumgebung haben Sie bereits, egal ob Sie danach gefragt haben oder nicht.
+
+00:14:59.440 --> 00:15:01.040
+Rollen entscheiden, wer Zugang erhält.
+
+00:15:01.380 --> 00:15:03.540
+Richtlinien und verwaltete Umgebungen setzen die Leitplanken
+
+00:15:03.540 --> 00:15:05.880
+und Kapazität sowie Lizenzierung halten das Ganze gesund.
+
+00:15:06.460 --> 00:15:09.820
+Es befindet sich zwischen dem Microsoft 365 Admin-Center und dem Azure-Portal
+
+00:15:09.820 --> 00:15:11.140
+und schützt seine eigene Ebene.
+
+00:15:11.800 --> 00:15:12.880
+Hier ist die Frage an Sie.
+
+00:15:12.880 --> 00:15:16.180
+Wenn Ihr Unternehmen bereits Apps und Flows in der Power-Plattform nutzt,
+
+00:15:16.260 --> 00:15:19.080
+wissen Sie, in welcher Umgebung diese liegen und wer Sie sehen kann.
+
+00:15:19.620 --> 00:15:21.520
+Wenn das Thema nun weniger einschüchternd wirkt,
+
+00:15:21.660 --> 00:15:25.460
+abonnieren Sie M33565FM, um die Tools und Denkweisen zu meistern,
+
+00:15:25.560 --> 00:15:26.900
+die die Zukunft der Arbeit gestalten.

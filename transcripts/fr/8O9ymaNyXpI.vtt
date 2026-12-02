@@ -1,0 +1,1417 @@
+WEBVTT
+
+00:00:00.290 --> 00:00:06.170
+Bienvenue dans le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:07.030 --> 00:00:09.290
+Pourquoi votre assistant IA continue-t-il de deviner ?
+
+00:00:09.290 --> 00:00:12.710
+L'assistant IA de votre entreprise n'a jamais lu un seul de vos documents internes.
+
+00:00:13.470 --> 00:00:17.410
+Il répond pourtant avec une confiance totale, et c'est ainsi que la confiance en l'IA s'effrite.
+
+00:00:17.890 --> 00:00:20.690
+Microsoft a créé quelque chose pour y remédier, appelé Foundry IQ.
+
+00:00:21.770 --> 00:00:28.390
+Foundry IQ est une couche de connaissances gérées qui transforme les informations dispersées de l'entreprise en bases de connaissances sécurisées que tout agent IA peut consulter, sans risque.
+
+00:00:28.390 --> 00:00:33.510
+Il s'appuie sur Azure AI Search et appartient à une famille que Microsoft appelle les AQBs AQB.
+
+00:00:34.330 --> 00:00:37.250
+A la fin, vous saurez ce que c'est, comment cela fonctionne et quelles sont ses limites.
+
+00:00:38.030 --> 00:00:39.570
+Commençons par la façon dont un modèle apprend ellement.
+
+00:00:40.050 --> 00:00:41.990
+Il lit une quantité colossale de textes publics.
+
+00:00:42.330 --> 00:00:45.010
+Il apprend les modèles enfouis dans ses textes, puis il s'arrête.
+
+00:00:45.670 --> 00:00:48.010
+Le jour de cet arrêt est appelé sa date de coupure des connaissances.
+
+00:00:48.210 --> 00:00:49.810
+Et tout ce qui suit lui est invisible.
+
+00:00:50.690 --> 00:00:53.790
+Pensez maintenant aux informations qui n'ont jamais été intégrées dans des textes publics.
+
+00:00:53.790 --> 00:00:57.070
+Votre politique de congé, vos règles de remboursement et la fiche tarif fermée à jour mardi dernier,
+
+00:00:57.070 --> 00:00:59.010
+résident toutes derrière les pare-feux de votre entreprise.
+
+00:00:59.610 --> 00:01:00.850
+Rien de tout cela ne se trouve dans le modèle.
+
+00:01:01.210 --> 00:01:03.270
+Confiez une tâche à ce modèle et le problème devient plus aigu.
+
+00:01:03.850 --> 00:01:05.650
+Le terme poli pour désigner cette tâche est pas.
+
+00:01:06.010 --> 00:01:09.950
+Ce qui signifie simplement un logiciel qui répond à des questions et effectue des actions et effectue des actions en modèle d'air plan.
+
+00:01:10.690 --> 00:01:13.590
+Quelqu'un au service financier demande à l'agent combien de jours de congé parental les peut obtenir.
+
+00:01:14.310 --> 00:01:15.390
+Le modèle n'a jamais vu le manuel.
+
+00:01:15.810 --> 00:01:17.890
+Alors il invente une réponse qui semble tout à fait raisonnable.
+
+00:01:18.650 --> 00:01:21.030
+Une mauvaise réponse donnée avec certitude est pire qu'un aveu d'ignorance,
+
+00:01:21.030 --> 00:01:23.070
+car elle pousse les gens à ne plus faire confiance à l'outil.
+
+00:01:23.070 --> 00:01:26.630
+C'est précisément pour combler ce fossé que Fondry IQ existe.
+
+00:01:27.030 --> 00:01:31.670
+Le combler ne dépend pas tant d'un modèle plus intelligent que du fait de donner au modèle quelque chose de concret à lire.
+
+00:01:33.610 --> 00:01:35.470
+Qu'est-ce que Fondry IQ en réalité ?
+
+00:01:35.470 --> 00:01:37.510
+Microsoft le décrit comme une couche de connaissances gérées
+
+00:01:37.510 --> 00:01:42.450
+qui transforment les données d'entreprise en bases de connaissances réutilisables et sécurisées pour les agents IA-IA.
+
+00:01:43.050 --> 00:01:45.830
+Cette phrase est exacte, mais elle ne dit presque rien aux débutants.
+
+00:01:46.090 --> 00:01:47.190
+Voici donc la version simplifiée.
+
+00:01:47.310 --> 00:01:48.610
+Une base de connaissances en est le cas.
+
+00:01:48.610 --> 00:01:53.810
+Imaginez une étagère contenant les informations fiables de votre entreprise, organisées pour qu'une IA puisse les consulter rapidement.
+
+00:01:54.170 --> 00:01:56.090
+C'est ce que Microsoft appelle une base de connaissances.
+
+00:01:56.710 --> 00:01:58.290
+Ce n'est pas une copie de tout ce que vous possédez.
+
+00:01:58.710 --> 00:02:01.870
+Il s'agit d'un ensemble organisé de connexions vers les emplacements où vos informations résident déjà.
+
+00:02:02.410 --> 00:02:03.390
+Ces connexions ont également un nom.
+
+00:02:04.110 --> 00:02:06.130
+Une source de connaissances est un lien vers un emplacement unique,
+
+00:02:06.510 --> 00:02:09.230
+comme un dossier de stockage cloud ainsi de SharePoint ou un lac de données.
+
+00:02:09.830 --> 00:02:12.050
+La base de connaissances peut en contenir jusqu'à dix à la fois.
+
+00:02:12.050 --> 00:02:14.210
+Et c'est là que cette conception fait gagner un temps précieux.
+
+00:02:14.210 --> 00:02:18.750
+De nombreux agents peuvent partager la même base de connaissances au lieu que chacun crée son propre pipeline privé.
+
+00:02:19.370 --> 00:02:20.570
+Il y a ensuite la gestion des permissions.
+
+00:02:20.990 --> 00:02:22.010
+Et c'est l'aspect le plus important.
+
+00:02:22.630 --> 00:02:24.270
+La base de connaissances respecte les autorisations.
+
+00:02:24.430 --> 00:02:26.770
+L'IA ne voit que ce que l'utilisateur est autorisé à voir.
+
+00:02:27.470 --> 00:02:29.470
+Posez une question sur une grille salariale à laquelle vous n'avez pas accès.
+
+00:02:29.590 --> 00:02:30.590
+Aucune réponse ne vous sera donnée.
+
+00:02:31.170 --> 00:02:34.370
+Microsoft a présenté Fondry IQ lors de sa conférence Innate en 2025.
+
+00:02:35.270 --> 00:02:38.630
+Lors de ce même événement, Azure AI Fondry était renommé simplement Microsoft Fondry.
+
+00:02:38.630 --> 00:02:39.970
+D'où la similitude des noms.
+
+00:02:39.970 --> 00:02:44.870
+Sous tout cela se trouve Azure AI Search, le moteur qui effectue réellement l'indexation et la recherche.
+
+00:02:45.530 --> 00:02:46.430
+Le nom est un petit indice.
+
+00:02:46.970 --> 00:02:50.170
+Fondry est la plateforme de développement et IQ est la connaissance que vous lui fournissez.
+
+00:02:50.850 --> 00:02:54.050
+C'est pour cette raison que Microsoft parle de toute une famille, de ses IQ.
+
+00:02:54.930 --> 00:02:56.830
+Il n'est pas nécessaire d'être développeur pour comprendre tout cela.
+
+00:02:57.530 --> 00:03:00.010
+La création d'une base de connaissances nécessite quelques étapes de configuration.
+
+00:03:00.270 --> 00:03:02.230
+Mais en comprendre le principe et l'utilité est à la portée de tous.
+
+00:03:02.350 --> 00:03:06.370
+C'est cette compréhension qui compte lorsque vous décidez d'investir du temps pour l'apprendre.
+
+00:03:06.930 --> 00:03:08.990
+Un autre élément différencie ce système d'un simple dossier de document.
+
+00:03:08.990 --> 00:03:10.750
+La base de connaissances est réutilisable.
+
+00:03:11.130 --> 00:03:13.830
+Vous la créez une fois et un nombre illimité d'agents peuvent s'y connecter,
+
+00:03:14.130 --> 00:03:16.890
+transformant des informations éparses en une infrastructure partagée.
+
+00:03:17.310 --> 00:03:18.250
+Euh, partagée.
+
+00:03:18.570 --> 00:03:20.730
+Deux types de connexions alimentent une base de connaissances.
+
+00:03:21.030 --> 00:03:25.250
+Et la différence mérite 10 minutes de votre attention car elle influe sur la fraîcheur des réponses.
+
+00:03:26.930 --> 00:03:28.490
+Le premier type est appelé source indexée.
+
+00:03:29.010 --> 00:03:31.650
+L'indexation signifie que le contenu est copié dans un index de recherche,
+
+00:03:31.850 --> 00:03:35.090
+découpé en petits morceaux, converti en chiffres comparables par un ordinateur
+
+00:03:35.090 --> 00:03:36.670
+et étiqueté avec des détails supplémentaires.
+
+00:03:36.670 --> 00:03:40.070
+Azure AI Search gère tout cela pour vous selon un calendrier défini
+
+00:03:40.070 --> 00:03:41.670
+afin que l'index reste raisonnablement à jour.
+
+00:03:42.310 --> 00:03:44.930
+Le stockage blob, One Lake, SharePoint et les index de recherche existants
+
+00:03:44.930 --> 00:03:46.130
+peuvent tous être indexés de cette manière.
+
+00:03:47.230 --> 00:03:50.050
+Le second type est une source distante, qui n'est jamais copiée.
+
+00:03:50.690 --> 00:03:53.150
+Le moteur l'interroge en direct au moment précis où quelqu'un pose une question.
+
+00:03:53.810 --> 00:03:56.210
+Les données sont toujours à jour et le contenu reste à son emplacement d'origine.
+
+00:03:57.210 --> 00:03:59.870
+SharePoint, via l'API de récupération Copilot, fonctionne ainsi,
+
+00:04:00.010 --> 00:04:01.270
+tout comme le web ouvert via Bing.
+
+00:04:01.270 --> 00:04:03.690
+Imaginez une équipe de support configurant ce système.
+
+00:04:04.190 --> 00:04:06.650
+Ils dirigent une base de connaissances unique vers leurs articles d'aide
+
+00:04:06.650 --> 00:04:10.110
+et leur site FAQ SharePoint, avec une source indexée et une source en direct
+
+00:04:10.110 --> 00:04:13.230
+et leur agent peut répondre aux deux sans avoir à créer de connecteurs personnalisés
+
+00:04:13.230 --> 00:04:14.010
+pour chaque système.
+
+00:04:15.070 --> 00:04:16.370
+Le compromis mérite d'être énoncé clairement.
+
+00:04:16.750 --> 00:04:18.950
+Les sources indexées sont rapides et peu coûteuses à interroger,
+
+00:04:19.170 --> 00:04:20.950
+mais leur fraîcheur dépend de la dernière indexation.
+
+00:04:21.390 --> 00:04:22.530
+Les sources distantes sont toujours à jour,
+
+00:04:22.750 --> 00:04:24.990
+mais chaque question déclenche un appel en direct vers un autre système.
+
+00:04:24.990 --> 00:04:27.570
+Savoir où se trouve la connaissance ne représente que la moitié du jour.
+
+00:04:27.830 --> 00:04:29.870
+L'autre moitié, c'est ce qui se passe dès que quelqu'un tape une question.
+
+00:04:31.050 --> 00:04:32.670
+Que se passe-t-il lorsque vous posez une question ?
+
+00:04:32.670 --> 00:04:34.370
+C'est à ce moment-là que cela cesse de ressembler à une simple rejette.
+
+00:04:34.730 --> 00:04:37.370
+Microsoft appelle ce mécanisme « récupération agentique »
+
+00:04:37.370 --> 00:04:39.710
+un terme marketing qui décrit pourtant une réalité concrète.
+
+00:04:40.350 --> 00:04:42.290
+Imaginez que vous demandiez simplement ce que fait votre entreprise
+
+00:04:42.290 --> 00:04:45.190
+lorsqu'un client veut un remboursement après 30 jours, après 30 jours.
+
+00:04:45.530 --> 00:04:47.970
+Une recherche unique récupérer quelques documents en espérant que ce soit les bons.
+
+00:04:48.870 --> 00:04:51.210
+La récupération agentique agit davantage comme un chercheur consciencieux,
+
+00:04:51.210 --> 00:04:52.450
+en commençant par planifier la question.
+
+00:04:52.450 --> 00:04:55.150
+Elle décompose votre question initiale en plusieurs sous-questions.
+
+00:04:56.650 --> 00:04:58.090
+L'une demande quel est le délai standard,
+
+00:04:58.350 --> 00:04:59.410
+une autre quelles sont les exceptions,
+
+00:04:59.610 --> 00:05:02.150
+et une troisième qui doit approuver un remboursement tardif.
+
+00:05:03.110 --> 00:05:05.130
+Ces recherches plus ciblées sont ensuite lancées simultanément
+
+00:05:05.130 --> 00:05:06.410
+sur toutes les sources de la base de connaissances.
+
+00:05:06.850 --> 00:05:08.430
+Chaque recherche peut être basée sur des mots-clés,
+
+00:05:08.550 --> 00:05:10.030
+sur le sens ou sur une combinaison des deux.
+
+00:05:10.910 --> 00:05:12.170
+Chaque ensemble de résultats est reclassé
+
+00:05:12.170 --> 00:05:14.050
+pour que les correspondances les plus pertinentes remontent en tête.
+
+00:05:14.610 --> 00:05:16.590
+Les meilleurs éléments sont ensuite fusionnés en une seule réponse,
+
+00:05:16.890 --> 00:05:18.790
+avec des citations renvoyant aux documents originaux.
+
+00:05:19.030 --> 00:05:21.470
+Le moteur peut également s'appuyer sur le fil de la conversation.
+
+00:05:21.470 --> 00:05:25.410
+Poser une question de suivi comme « Que que mais pour les commandes internationales ? »
+
+00:05:25.410 --> 00:05:27.250
+et « Il sait de quoi vous parler » sans repartir de zéro,
+
+00:05:27.930 --> 00:05:29.570
+ce sont les citations qui rendent ce système de confiance.
+
+00:05:29.930 --> 00:05:31.550
+Elles permettent à l'utilisateur de vérifier la réponse
+
+00:05:31.550 --> 00:05:32.410
+plutôt que de la croire sur parole.
+
+00:05:32.790 --> 00:05:33.970
+Pour tout ce qui touche aux règles ou à l'argent,
+
+00:05:34.110 --> 00:05:36.570
+cette vérification fait la différence entre un gadget et un outil.
+
+00:05:37.010 --> 00:05:38.170
+Il existe ici une étape supplémentaire.
+
+00:05:38.570 --> 00:05:40.350
+Si le premier lot de résultats semble faible,
+
+00:05:40.750 --> 00:05:43.190
+le moteur peut effectuer un second passage avec un meilleur plan,
+
+00:05:43.310 --> 00:05:45.470
+ce qui justifie le terme « agentique ».
+
+00:05:45.470 --> 00:05:47.830
+Selon les benchmarks de Microsoft,
+
+00:05:47.990 --> 00:05:49.910
+cette approche multi-recherche offre une qualité de réponse
+
+00:05:49.910 --> 00:05:52.390
+environ 36% supérieure à une recherche classique.
+
+00:05:52.830 --> 00:05:54.890
+Il s'agit du chiffre de l'entreprise et non d'un test indépendant,
+
+00:05:55.210 --> 00:05:57.210
+considérez-le donc comme une tendance plutôt que comme une garantie.
+
+00:05:57.630 --> 00:06:00.150
+Cette intelligence a un coût, et je préfère vous le dire maintenant.
+
+00:06:00.750 --> 00:06:01.730
+Effectuez plusieurs recherches,
+
+00:06:01.870 --> 00:06:03.390
+et une étape de planification prend plus de temps,
+
+00:06:03.470 --> 00:06:05.170
+la réponse arrive donc avec un léger délai.
+
+00:06:05.170 --> 00:06:07.150
+Ce temps supplémentaire est le prix à payer
+
+00:06:07.150 --> 00:06:09.230
+pour traiter une question qu'une recherche simple raterait.
+
+00:06:10.310 --> 00:06:12.410
+Le paramètre qui décide de l'intensité de la réflexion
+
+00:06:12.410 --> 00:06:14.570
+est appelé « effort de raisonnement de récupération »
+
+00:06:14.570 --> 00:06:15.370
+égouillé par Microsoft,
+
+00:06:15.630 --> 00:06:16.430
+et il se décline en trois.
+
+00:06:16.630 --> 00:06:17.730
+Réglages compréhensibles.
+
+00:06:18.330 --> 00:06:19.270
+Le premier réglage est minimal.
+
+00:06:19.850 --> 00:06:21.490
+Le moteur ignore complètement l'étape de planification
+
+00:06:21.490 --> 00:06:23.010
+et lance vos mots directement sur les sources.
+
+00:06:24.030 --> 00:06:25.790
+Cela en fait l'option la moins chère et la plus rapide,
+
+00:06:26.010 --> 00:06:27.370
+largement suffisante pour des recherches simples
+
+00:06:27.370 --> 00:06:28.510
+sur un maximum de 10 sources.
+
+00:06:28.970 --> 00:06:30.690
+Le paramètre intermédiaire appelé « keff est bloqué »
+
+00:06:30.690 --> 00:06:31.310
+et celui par défaut.
+
+00:06:31.750 --> 00:06:33.030
+Il ajoute une étape de planification
+
+00:06:33.030 --> 00:06:34.270
+et peut rédiger une courte réponse
+
+00:06:34.270 --> 00:06:36.650
+en travaillant sur quelques sources et sous-requêtes à la fois.
+
+00:06:37.270 --> 00:06:38.710
+Le paramètre supérieur est « keff ».
+
+00:06:38.710 --> 00:06:40.350
+Moyen-kegge, il ajoute une seconde tentative
+
+00:06:40.350 --> 00:06:42.250
+lorsque le premier lot de résultat n'est pas assez satisfaisant.
+
+00:06:42.870 --> 00:06:44.250
+Il gère plus de sources et de sous-requêtes
+
+00:06:44.250 --> 00:06:45.810
+et n'est disponible que dans certaines régions.
+
+00:06:46.490 --> 00:06:47.370
+Ensuite, il y a la question du coût
+
+00:06:47.370 --> 00:06:48.130
+qui est plus simple qu'il n'y paraît.
+
+00:06:48.470 --> 00:06:49.570
+Deux compteurs fonctionnent simultanément.
+
+00:06:49.890 --> 00:06:52.550
+Azure AI Search facture le travail de récupération par jetons
+
+00:06:52.550 --> 00:06:53.390
+plutôt par requêtes,
+
+00:06:53.630 --> 00:06:55.770
+avec un quota mensuel gratuit.
+
+00:06:56.750 --> 00:06:58.650
+Azure OpenAI facture séparément le modèle
+
+00:06:58.650 --> 00:07:00.570
+qui planifie les recherches et rédige les réponses.
+
+00:07:01.610 --> 00:07:02.690
+La documentation de Microsoft
+
+00:07:02.690 --> 00:07:04.250
+présente un exemple avec un petit modèle
+
+00:07:04.250 --> 00:07:06.290
+aboutissant à un total d'environ 42 dollars
+
+00:07:06.290 --> 00:07:07.870
+pour deux et mille récupérations.
+
+00:07:09.170 --> 00:07:10.350
+Il s'agit d'un exemple de Microsoft,
+
+00:07:10.470 --> 00:07:11.530
+pas d'une garantie sur votre facture,
+
+00:07:11.670 --> 00:07:13.770
+car votre courriel dépend du volume de contenu indexé
+
+00:07:13.770 --> 00:07:15.450
+et de la complexité des calculs.
+
+00:07:15.770 --> 00:07:16.870
+La bonne habitude consiste à commencer
+
+00:07:16.870 --> 00:07:17.910
+par le paramètre faible,
+
+00:07:17.990 --> 00:07:19.830
+à surveiller le journal d'activité fourni avec chaque réponse
+
+00:07:19.830 --> 00:07:20.710
+et à n'augmenter le réglage
+
+00:07:20.710 --> 00:07:22.050
+que si la qualité l'exige vraiment
+
+00:07:22.050 --> 00:07:23.770
+par rapport à une solution faite maison.
+
+00:07:25.350 --> 00:07:26.050
+Avant FondryAQ,
+
+00:07:26.150 --> 00:07:27.070
+si vous vouliez qu'un agent réponde
+
+00:07:27.070 --> 00:07:28.290
+à partir de votre propre contenu,
+
+00:07:28.450 --> 00:07:30.250
+vous deviez construire le pipeline de récupération vous-même.
+
+00:07:31.090 --> 00:07:32.190
+Vous choisissiez la base de données,
+
+00:07:32.330 --> 00:07:33.830
+écriviez le code pour découper les documents,
+
+00:07:34.450 --> 00:07:35.590
+générez les vecteurs
+
+00:07:35.590 --> 00:07:37.770
+et gérez les autorisations dans votre propre application.
+
+00:07:38.490 --> 00:07:39.270
+Chaque équipe faisait cela
+
+00:07:39.270 --> 00:07:40.550
+et aucune ne le faisait de la même manière.
+
+00:07:41.350 --> 00:07:42.490
+L'argument de Microsoft est que ce travail
+
+00:07:42.490 --> 00:07:43.410
+devient désormais partagé.
+
+00:07:44.050 --> 00:07:45.070
+Une base de connaissances unique
+
+00:07:45.070 --> 00:07:45.890
+dessert de nombreux agents.
+
+00:07:46.150 --> 00:07:47.610
+Ainsi, l'équipe qui réussit la récupération
+
+00:07:47.610 --> 00:07:48.670
+du premier coup évite aux autres
+
+00:07:48.670 --> 00:07:49.730
+de devoir tout reconstruire.
+
+00:07:50.590 --> 00:07:51.950
+Il est utile de connaître deux anciennes options,
+
+00:07:52.050 --> 00:07:53.030
+car vous pourriez encore les croiser.
+
+00:07:54.430 --> 00:07:56.550
+La première était l'outil Azure AI Search,
+
+00:07:56.790 --> 00:07:58.070
+qui liait un index à un agent unique,
+
+00:07:58.190 --> 00:07:58.650
+c'était puissant,
+
+00:07:59.110 --> 00:08:00.650
+mais vous deviez gérer la logique de requête
+
+00:08:00.650 --> 00:08:01.730
+et les citations vous-même.
+
+00:08:02.850 --> 00:08:04.530
+La seconde était l'outil de recherche de fichiers,
+
+00:08:04.610 --> 00:08:05.930
+qui permettait d'intégrer quelques documents
+
+00:08:05.930 --> 00:08:06.430
+dans un agent,
+
+00:08:06.750 --> 00:08:07.510
+rapide pour une démo,
+
+00:08:07.650 --> 00:08:09.250
+mais créant un silo privé inutilisable
+
+00:08:09.250 --> 00:08:09.950
+par d'autres agents.
+
+00:08:10.630 --> 00:08:12.110
+Fondry IQ se place au-dessus de ces deux options.
+
+00:08:12.490 --> 00:08:14.130
+Il conserve la puissance de l'index de recherche,
+
+00:08:14.350 --> 00:08:15.770
+ajoute la planification et le reclassement,
+
+00:08:16.090 --> 00:08:17.310
+et rend l'ensemble réutilisable.
+
+00:08:17.990 --> 00:08:18.850
+L'outil de recherche de fichiers
+
+00:08:18.850 --> 00:08:20.250
+n'est désormais qu'un type de source supplémentaire
+
+00:08:20.250 --> 00:08:21.450
+intégré dans une base de connaissances,
+
+00:08:21.550 --> 00:08:22.850
+qui montre la direction prise par Microsoft.
+
+00:08:22.850 --> 00:08:24.950
+Le compromis honnête réside dans la complexité.
+
+00:08:24.950 --> 00:08:27.270
+Une base de connaissances comporte plus d'éléments mobiles
+
+00:08:27.270 --> 00:08:27.930
+qu'un simple index,
+
+00:08:28.030 --> 00:08:29.690
+et certains de ces éléments sont encore en préversion.
+
+00:08:30.330 --> 00:08:31.530
+Vous échangez un peu de configuration
+
+00:08:31.530 --> 00:08:33.250
+contre beaucoup de réutilisation,
+
+00:08:33.350 --> 00:08:34.310
+et cet échange n'est rentable
+
+00:08:34.310 --> 00:08:35.570
+qu'une fois que vous avez plusieurs sources
+
+00:08:35.570 --> 00:08:38.710
+ou agents dans Microsoft 365 et Azure.
+
+00:08:39.710 --> 00:08:41.190
+Fondry IQ est l'un des quatre éléments
+
+00:08:41.190 --> 00:08:42.670
+que Microsoft regroupe désormais
+
+00:08:42.670 --> 00:08:43.930
+sous la bannière Microsoft EQ,
+
+00:08:44.110 --> 00:08:45.030
+et connaître cette famille
+
+00:08:45.030 --> 00:08:46.510
+vous évitera bien des confusions.
+
+00:08:47.410 --> 00:08:48.530
+WorkIQ couvre la façon
+
+00:08:48.530 --> 00:08:50.450
+dont les gens travaillent dans Microsoft 365,
+
+00:08:51.010 --> 00:08:52.190
+en exploitant les signaux des emails,
+
+00:08:52.310 --> 00:08:53.570
+des réunions, des discussions et des fichiers.
+
+00:08:53.570 --> 00:08:55.970
+Fondry IQ couvre vos données métiers
+
+00:08:55.970 --> 00:08:58.010
+en donnant aux agents un modèle des entités
+
+00:08:58.010 --> 00:09:00.130
+et des chiffres dans Microsoft Fabric et Power BI.
+
+00:09:01.070 --> 00:09:02.550
+Fondry IQ couvre les connaissances,
+
+00:09:02.730 --> 00:09:03.130
+les documents,
+
+00:09:03.410 --> 00:09:04.890
+les politiques et le contenu faisant autorité
+
+00:09:04.890 --> 00:09:06.010
+qu'un agent doit pouvoir citer.
+
+00:09:06.610 --> 00:09:07.770
+WebIQ accède au web ouvert
+
+00:09:07.770 --> 00:09:08.890
+pour tout ce que le monde extérieur
+
+00:09:08.890 --> 00:09:09.750
+connaît mieux que vous.
+
+00:09:10.650 --> 00:09:12.610
+Un seul agent peut puiser dans plusieurs d'entre eux.
+
+00:09:13.710 --> 00:09:15.210
+Une question sur une expédition en retard
+
+00:09:15.210 --> 00:09:16.450
+pourrait exploiter les chiffres d'affaires
+
+00:09:16.450 --> 00:09:17.490
+en temps réel de Fabric IQ
+
+00:09:17.490 --> 00:09:19.810
+et la politique de retour écrite de Fondry IQ simultanément,
+
+00:09:19.930 --> 00:09:21.490
+ce qui explique pourquoi Microsoft les a conçues
+
+00:09:21.490 --> 00:09:22.970
+comme des pièces séparées que vous pouvez combiner.
+
+00:09:23.570 --> 00:09:25.170
+Chacun est autonome
+
+00:09:25.170 --> 00:09:26.570
+et ce détail fait toute la différence.
+
+00:09:27.270 --> 00:09:28.790
+Un agent ne voit que les pièces que vous lui connectez,
+
+00:09:28.870 --> 00:09:30.470
+donc la carte est quelque chose que vous assemblez
+
+00:09:30.470 --> 00:09:32.570
+plutôt que quelque chose que Microsoft assemble pour vous.
+
+00:09:33.670 --> 00:09:35.030
+La question que les débutants posent le plus
+
+00:09:35.030 --> 00:09:36.410
+c'est de savoir en quoi cela diffère de Copilot.
+
+00:09:36.970 --> 00:09:37.970
+Copilot est là où vous travaillez,
+
+00:09:38.030 --> 00:09:39.050
+l'assistant intégré aux applications
+
+00:09:39.050 --> 00:09:40.250
+que vous ouvrez déjà chaque jour.
+
+00:09:41.590 --> 00:09:42.970
+Fondry IQ en revanche représente
+
+00:09:42.970 --> 00:09:44.550
+les connaissances que vous construisez pour les agents
+
+00:09:44.550 --> 00:09:45.690
+et les deux ne partagent pas leurs sources.
+
+00:09:45.690 --> 00:09:47.590
+Une connexion configurée pour Copilot
+
+00:09:47.590 --> 00:09:49.350
+ne peut pas être réutilisée dans Fondry IQ
+
+00:09:49.350 --> 00:09:51.350
+et vice-versa alors choisissez la bonne
+
+00:09:51.350 --> 00:09:52.790
+avant de construire dessus.
+
+00:09:53.290 --> 00:09:53.830
+Côté Azure,
+
+00:09:54.150 --> 00:09:55.810
+Fondry IQ réside dans Microsoft Fondry
+
+00:09:55.810 --> 00:09:57.590
+et s'appuie sur Azure AI Search.
+
+00:09:58.510 --> 00:10:00.110
+Vous pouvez l'attacher à un agent Copilot Studio
+
+00:10:00.110 --> 00:10:01.030
+via un agent Fondry
+
+00:10:01.030 --> 00:10:02.470
+lorsque vous voulez que vos propres connaissances
+
+00:10:02.470 --> 00:10:03.330
+atteignent cette surface.
+
+00:10:03.890 --> 00:10:05.650
+Les autorisations s'appuient sur le même système d'identité
+
+00:10:05.650 --> 00:10:06.250
+que vous utilisez déjà.
+
+00:10:06.670 --> 00:10:08.490
+Les requêtes s'exécutent sous l'identité Microsoft
+
+00:10:08.490 --> 00:10:09.470
+en train de l'utilisateur
+
+00:10:09.470 --> 00:10:10.670
+et lorsque la source le permet,
+
+00:10:10.890 --> 00:10:12.630
+les étiquettes de sensibilité Microsoft Purview
+
+00:10:12.630 --> 00:10:14.110
+sont également respectées.
+
+00:10:14.770 --> 00:10:17.290
+Ainsi, un document marqué confidentiel le reste.
+
+00:10:18.010 --> 00:10:19.070
+Voici l'état des lieux en toute honnête.
+
+00:10:19.710 --> 00:10:21.230
+Microsoft indique qu'une partie de Fondry IQ
+
+00:10:21.230 --> 00:10:22.310
+est en disponibilité générale
+
+00:10:22.310 --> 00:10:23.390
+et qu'une autre est encore en préversion
+
+00:10:23.390 --> 00:10:24.490
+et ce à quoi vous accédez
+
+00:10:24.490 --> 00:10:25.610
+dépend de l'interface de programmation
+
+00:10:25.610 --> 00:10:26.270
+que vous utilisez.
+
+00:10:27.110 --> 00:10:28.170
+Les bases de connaissances elles-mêmes
+
+00:10:28.170 --> 00:10:29.710
+ont atteint la disponibilité générale
+
+00:10:29.710 --> 00:10:30.810
+tandis que plusieurs types de sources
+
+00:10:30.810 --> 00:10:32.350
+et les fonctionnalités de planification intelligentes
+
+00:10:32.350 --> 00:10:33.210
+sont encore en préversion.
+
+00:10:33.990 --> 00:10:35.510
+Les portails sont pour l'instant tous en préversion.
+
+00:10:36.210 --> 00:10:37.730
+À quoi ressemble une configuration réelle ?
+
+00:10:37.730 --> 00:10:39.230
+Les explications abstraites ne vont pas très loin.
+
+00:10:39.830 --> 00:10:41.370
+Voici donc ce qu'une petite équipe fait concrètement
+
+00:10:41.370 --> 00:10:42.950
+d'un écran vide à un agent opérationnel.
+
+00:10:43.830 --> 00:10:44.970
+Ils choisissent d'abord une seule source,
+
+00:10:45.270 --> 00:10:46.330
+généralement un dossier de document
+
+00:10:46.330 --> 00:10:47.510
+en lequel tout le monde a confiance.
+
+00:10:48.490 --> 00:10:49.470
+Ils créent le service de recherche
+
+00:10:49.470 --> 00:10:50.310
+puis une base de connaissances
+
+00:10:50.310 --> 00:10:51.410
+à laquelle ils rattachent cette source
+
+00:10:51.410 --> 00:10:52.450
+en laissant le système générer
+
+00:10:52.450 --> 00:10:53.710
+le pipeline d'indexation pour eux.
+
+00:10:54.370 --> 00:10:55.730
+Ils connectent un agent à la base de connaissances
+
+00:10:55.730 --> 00:10:56.730
+et le testent dans l'environnement
+
+00:10:56.730 --> 00:10:57.670
+de démonstration intégrée.
+
+00:10:58.070 --> 00:10:59.290
+Ils posent les trois ou quatre mêmes questions
+
+00:10:59.290 --> 00:11:00.810
+que leurs utilisateurs réels poseraient
+
+00:11:00.810 --> 00:11:02.270
+et vérifient non seulement les réponses
+
+00:11:02.270 --> 00:11:03.610
+mais aussi les citations sous-jacentes
+
+00:11:03.610 --> 00:11:04.930
+car une citation sous-jacente
+
+00:11:04.930 --> 00:11:06.490
+car une citation pointant vers le mauvais document
+
+00:11:06.490 --> 00:11:07.310
+est un échec silencieux.
+
+00:11:07.830 --> 00:11:09.030
+Une fois que les réponses sont pertinentes,
+
+00:11:09.030 --> 00:11:10.150
+ils ajoutent une seconde source,
+
+00:11:10.250 --> 00:11:11.150
+peut-être ainsi de SharePoint
+
+00:11:11.150 --> 00:11:12.610
+et observent si la qualité s'améliore
+
+00:11:12.610 --> 00:11:13.690
+ou si cette source supplémentaire
+
+00:11:13.690 --> 00:11:14.550
+crée simplement du bruit.
+
+00:11:15.470 --> 00:11:16.610
+Ils surveillent le journal en permanence
+
+00:11:16.610 --> 00:11:17.550
+car il indique précisément
+
+00:11:17.550 --> 00:11:18.650
+quelles recherches ont été effectuées
+
+00:11:18.650 --> 00:11:19.410
+et combien elles ont coûtées.
+
+00:11:20.690 --> 00:11:21.350
+Ce n'est qu'après cela
+
+00:11:21.350 --> 00:11:22.610
+qu'ils passent le paramètre de raisonnement
+
+00:11:22.610 --> 00:11:23.390
+de minima la faible
+
+00:11:23.390 --> 00:11:24.030
+et seulement ensuite
+
+00:11:24.030 --> 00:11:25.070
+qu'ils connectent l'agent aux outils
+
+00:11:25.070 --> 00:11:26.030
+que les gens utilisent déjà.
+
+00:11:27.170 --> 00:11:28.050
+L'ensemble du processus
+
+00:11:28.050 --> 00:11:28.890
+est volontairement restreint
+
+00:11:28.890 --> 00:11:29.670
+et c'est là tout l'intérêt.
+
+00:11:30.610 --> 00:11:31.630
+Les heures qui piègent les utilisateurs.
+
+00:11:32.270 --> 00:11:34.070
+C'est la section que la plupart des vidéos ignorent
+
+00:11:34.070 --> 00:11:34.930
+et c'est celle qui détermine
+
+00:11:34.930 --> 00:11:36.890
+si votre projet sera fluide ou laborieux.
+
+00:11:37.610 --> 00:11:38.190
+La première erreur
+
+00:11:38.190 --> 00:11:38.670
+est de supposer
+
+00:11:38.670 --> 00:11:39.910
+que les autorisations sont automatiques.
+
+00:11:40.310 --> 00:11:40.970
+Microsoft est clair,
+
+00:11:41.050 --> 00:11:42.290
+les contrôles d'accès au niveau des documents
+
+00:11:42.290 --> 00:11:42.870
+ne sont appliqués
+
+00:11:42.870 --> 00:11:43.870
+que si la source les prend en charge
+
+00:11:43.870 --> 00:11:44.790
+et que quelqu'un a configuré
+
+00:11:44.790 --> 00:11:46.430
+la synchronisation des permissions des permissions.
+
+00:11:46.830 --> 00:11:47.810
+Pointez une base de connaissances
+
+00:11:47.810 --> 00:11:49.110
+vers un dossier rempli de fichiers sensibles,
+
+00:11:49.210 --> 00:11:50.030
+sautez la synchronisation
+
+00:11:50.030 --> 00:11:51.150
+et l'agent pourrait révéler des choses
+
+00:11:51.150 --> 00:11:52.110
+que personne n'aurait dû voir.
+
+00:11:52.990 --> 00:11:54.710
+Les autorisations sont une fonctionnalité activée,
+
+00:11:54.990 --> 00:11:56.030
+pas un filet de sécurité gratuit.
+
+00:11:56.770 --> 00:11:57.710
+La deuxième erreur consiste
+
+00:11:57.710 --> 00:11:58.550
+à traiter les sources web
+
+00:11:58.550 --> 00:11:59.290
+comme vos propres fichiers.
+
+00:11:59.570 --> 00:12:01.110
+Une source web est résumée par un modèle
+
+00:12:01.110 --> 00:12:02.270
+avant d'apparaître dans vos résultats.
+
+00:12:02.270 --> 00:12:03.750
+Ainsi, ce qui vous est renvoyé
+
+00:12:03.750 --> 00:12:04.530
+est un résumé cité
+
+00:12:04.530 --> 00:12:05.490
+plutôt que les mots exacts
+
+00:12:05.490 --> 00:12:06.210
+présents sur la page.
+
+00:12:06.730 --> 00:12:07.930
+C'est acceptable pour une question générale,
+
+00:12:07.990 --> 00:12:08.810
+mais inutile si vous avez besoin
+
+00:12:08.810 --> 00:12:10.050
+d'une clause juridique précise.
+
+00:12:10.290 --> 00:12:10.650
+Précise.
+
+00:12:11.290 --> 00:12:12.270
+L'erreur suivante consiste
+
+00:12:12.270 --> 00:12:13.330
+à modifier l'infrastructure.
+
+00:12:13.930 --> 00:12:14.570
+Lorsque vous connectez
+
+00:12:14.570 --> 00:12:15.370
+un dossier de stockage,
+
+00:12:15.610 --> 00:12:16.290
+Azure et iSearch
+
+00:12:16.290 --> 00:12:17.610
+génèrent tout le pipeline pour vous,
+
+00:12:17.770 --> 00:12:18.430
+de la source de données
+
+00:12:18.430 --> 00:12:19.030
+jusqu'à l'index
+
+00:12:19.030 --> 00:12:20.190
+à partir d'un modèle fixe.
+
+00:12:21.210 --> 00:12:22.350
+Modifier ces éléments générés
+
+00:12:22.350 --> 00:12:23.910
+et la synchronisation suivante échoua.
+
+00:12:24.510 --> 00:12:25.470
+Et ensuite, les limites pratiques.
+
+00:12:25.930 --> 00:12:26.710
+Une base de connaissances
+
+00:12:26.710 --> 00:12:27.210
+et ses sources
+
+00:12:27.210 --> 00:12:27.690
+doivent résider
+
+00:12:27.690 --> 00:12:28.830
+sur le même service de recherche.
+
+00:12:28.830 --> 00:12:30.470
+Une base de connaissances unique
+
+00:12:30.470 --> 00:12:31.310
+est limitée à 10 sources
+
+00:12:31.310 --> 00:12:32.430
+et ce plafond est bien réel.
+
+00:12:32.910 --> 00:12:33.910
+Planifiez donc la répartition
+
+00:12:33.910 --> 00:12:34.390
+de votre contenu
+
+00:12:34.390 --> 00:12:34.850
+avant de commencer
+
+00:12:34.850 --> 00:12:35.390
+à ajouter des sources.
+
+00:12:35.850 --> 00:12:36.470
+Consiste à traiter
+
+00:12:36.470 --> 00:12:37.490
+une fonctionnalité en préversion
+
+00:12:37.490 --> 00:12:38.550
+comme une fonctionnalité finaliste.
+
+00:12:38.890 --> 00:12:39.830
+Microsoft est explicite,
+
+00:12:39.910 --> 00:12:40.890
+les fonctionnalités en préversion
+
+00:12:40.890 --> 00:12:41.630
+ne bénéficient pas
+
+00:12:41.630 --> 00:12:42.550
+des mêmes garanties de service
+
+00:12:42.550 --> 00:12:43.550
+et ne sont pas recommandées
+
+00:12:43.550 --> 00:12:44.130
+pour la production.
+
+00:12:44.490 --> 00:12:44.990
+Par conséquent,
+
+00:12:45.030 --> 00:12:45.690
+tout ce que vous construisez
+
+00:12:45.690 --> 00:12:46.270
+pour un usage réel
+
+00:12:46.270 --> 00:12:47.230
+doit s'appuyer sur les composants
+
+00:12:47.230 --> 00:12:47.930
+généralement disponibles.
+
+00:12:48.410 --> 00:12:49.070
+Et le piège discret
+
+00:12:49.070 --> 00:12:49.770
+consiste à ajouter
+
+00:12:49.770 --> 00:12:50.630
+trop de sources trop vite.
+
+00:12:51.230 --> 00:12:52.070
+Chaque source supplémentaire
+
+00:12:52.070 --> 00:12:52.850
+élargit la recherche
+
+00:12:52.850 --> 00:12:53.470
+et augmente les coûts.
+
+00:12:53.470 --> 00:12:56.390
+La plus grande erreur de tout
+
+00:12:56.390 --> 00:12:57.210
+est de commencer trop grand.
+
+00:12:57.830 --> 00:12:58.530
+Ceux qui ont bien réussi
+
+00:12:58.530 --> 00:12:59.490
+commencent par une seule source
+
+00:12:59.490 --> 00:13:00.590
+et le paramètre de raisonnement
+
+00:13:00.590 --> 00:13:01.230
+le moins coûteux.
+
+00:13:01.970 --> 00:13:03.130
+Ils évaluent les réponses obtenues
+
+00:13:03.130 --> 00:13:04.270
+et ne font qu'ensuite
+
+00:13:04.270 --> 00:13:04.930
+ajouter des sources
+
+00:13:04.930 --> 00:13:05.630
+et monter le niveau.
+
+00:13:06.850 --> 00:13:07.610
+La promesse d'une base
+
+00:13:07.610 --> 00:13:08.490
+de connaissances partagée
+
+00:13:08.490 --> 00:13:09.230
+pour tout est réelle
+
+00:13:09.230 --> 00:13:10.530
+et la discipline consiste
+
+00:13:10.530 --> 00:13:11.670
+à la bâtir source par source.
+
+00:13:12.550 --> 00:13:13.850
+Qu'est-ce que cela signifie pour vous ?
+
+00:13:13.850 --> 00:13:14.670
+Voici la version courte.
+
+00:13:15.590 --> 00:13:16.570
+Foundry IQ est la couche
+
+00:13:16.570 --> 00:13:18.030
+de connaissances gérée par Microsoft,
+
+00:13:18.510 --> 00:13:19.210
+un moyen de fournir
+
+00:13:19.210 --> 00:13:19.810
+à un agent IA
+
+00:13:19.810 --> 00:13:20.710
+les informations réelles
+
+00:13:20.710 --> 00:13:21.370
+de votre entreprise
+
+00:13:21.370 --> 00:13:22.550
+en respectant les permissions
+
+00:13:22.550 --> 00:13:23.450
+pour obtenir des réponses
+
+00:13:23.470 --> 00:13:24.270
+citées plutôt que
+
+00:13:24.270 --> 00:13:25.290
+des suppositions assurées.
+
+00:13:26.510 --> 00:13:27.450
+Ils regroupent vos connexions
+
+00:13:27.450 --> 00:13:28.290
+de données dans une base
+
+00:13:28.290 --> 00:13:28.850
+de connaissances
+
+00:13:28.850 --> 00:13:29.810
+puis interrogent cette base
+
+00:13:29.810 --> 00:13:30.990
+via un pipeline plus intelligent
+
+00:13:30.990 --> 00:13:31.870
+qu'une simple requête
+
+00:13:31.870 --> 00:13:32.830
+avec un curseur
+
+00:13:32.830 --> 00:13:33.950
+pour l'intensité du raisonnement
+
+00:13:33.950 --> 00:13:35.270
+et deux indicateurs de goût.
+
+00:13:36.270 --> 00:13:37.050
+L'idée à retenir
+
+00:13:37.050 --> 00:13:37.490
+est la suivante.
+
+00:13:37.970 --> 00:13:38.870
+Lorsqu'une IA invente des choses,
+
+00:13:38.930 --> 00:13:39.610
+de meilleures connaissances
+
+00:13:39.610 --> 00:13:40.310
+aident généralement
+
+00:13:40.310 --> 00:13:41.370
+plus qu'un modèle plus vaste
+
+00:13:41.370 --> 00:13:42.150
+et ces meilleures connaissances,
+
+00:13:42.250 --> 00:13:43.030
+vous pouvez les construire
+
+00:13:43.030 --> 00:13:43.750
+vous-même.
+
+00:13:44.530 --> 00:13:45.430
+Voici ma question pour vous.
+
+00:13:45.790 --> 00:13:46.430
+Quel est ce document
+
+00:13:46.430 --> 00:13:47.670
+que votre équipe doit réexpliquer
+
+00:13:47.670 --> 00:13:48.530
+à chaque nouvelle arrivante
+
+00:13:48.530 --> 00:13:49.270
+cette chose qu'une IA
+
+00:13:49.270 --> 00:13:50.350
+devrait tout simplement
+
+00:13:50.350 --> 00:13:52.110
+déjà savoir ?
+
+00:13:52.110 --> 00:13:53.050
+Si cela a rendu le sujet
+
+00:13:53.050 --> 00:13:53.730
+moins intimidant,
+
+00:13:54.070 --> 00:13:55.490
+abonnez-vous à M365FM
+
+00:13:55.490 --> 00:13:56.250
+pour maîtriser les outils
+
+00:13:56.250 --> 00:13:56.750
+et l'état d'esprit
+
+00:13:56.750 --> 00:13:57.910
+qui façonnent le futur du travail.

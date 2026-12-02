@@ -1,0 +1,772 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:05.800
+Bem-vindos ao podcast M365FM, onde exploramos as pessoas, ideias e tecnologias que moldam o futuro do trabalho.
+
+00:00:06.840 --> 00:00:08.320
+O que a segurança em nível de linha realmente faz?
+
+00:00:08.820 --> 00:00:12.000
+Imagine abrir um relatório do Power BI e ver números que nunca foram destinados a você.
+
+00:00:12.620 --> 00:00:15.820
+Ninguém hackeou nada porque o próprio relatório entregou a você a fatia errada de dados.
+
+00:00:16.640 --> 00:00:21.620
+Você assumiria que a correção são permissões mais rígidas, mas a resposta real é uma configuração fácil de ignorar até que algo dê errado.
+
+00:00:22.040 --> 00:00:26.300
+Chama-se segurança em nível de linha, e ela funciona menos como uma porta trancada e mais como um par de óculos.
+
+00:00:26.300 --> 00:00:33.520
+Bem-vindos ao podcast M365FM, onde exploramos as pessoas, ideias e tecnologias que moldam o futuro do trabalho.
+
+00:00:34.340 --> 00:00:39.320
+Ao final disto, você saberá como o Power BI decide o que cada pessoa vê e os lugares onde essa proteção para de funcionar.
+
+00:00:40.040 --> 00:00:42.600
+O problema aparece no momento em que um relatório precisa atender a uma multidão.
+
+00:00:43.660 --> 00:00:48.880
+Vendas quer seus próprios números, o financeiro quer os totais, e um gerente regional deve ver apenas a região que gerencia.
+
+00:00:49.360 --> 00:00:52.580
+Entregar a todos a mesma visão sem filtro e como números privados acabam na tela errada.
+
+00:00:52.580 --> 00:00:57.900
+Segurança em nível de linha, frequentemente abreviada como RLS, é como o Power BI resolve isso dentro de um único relatório.
+
+00:00:58.440 --> 00:01:03.380
+Em vez de criar uma cópia separada para cada público, você mantém um modelo e deixa que ele decida linha por linha o que cada pessoa tem permissão de ver.
+
+00:01:04.360 --> 00:01:05.600
+Ajuda a imaginar aqueles óculos novamente.
+
+00:01:06.120 --> 00:01:09.780
+Todos abrem o mesmo relatório, e os óculos decidem quais linhas aparecem na página.
+
+00:01:10.360 --> 00:01:15.320
+Os gráficos, botões e o layout permanecem idênticos, enquanto os dados abaixo deles mudam de pessoa para pessoa.
+
+00:01:16.100 --> 00:01:17.460
+Três peças simples fazem isso funcionar.
+
+00:01:17.720 --> 00:01:20.300
+Uma função é um nome para um grupo de pessoas que devem ver a mesma coisa.
+
+00:01:20.300 --> 00:01:24.420
+O filtro é a regra que define essa coisa, como mostrar apenas linhas onde a região é oeste.
+
+00:01:24.840 --> 00:01:27.340
+A associação é a lista de pessoas que você coloca dentro dessa função.
+
+00:01:27.960 --> 00:01:32.180
+Portanto, uma função chamada vendas oeste contém uma regra, e a regra diz que a região deve ser oeste.
+
+00:01:32.980 --> 00:01:37.340
+Ao adicionar alguém daquela região à função, o Power BI mantém todas as outras regiões fora de sua visão.
+
+00:01:38.080 --> 00:01:40.640
+Eles ainda abrem exatamente o mesmo relatório que todos os outros.
+
+00:01:41.080 --> 00:01:44.120
+Vale a pena repetir esse último ponto, porque iniciantes geralmente esperam o oposto.
+
+00:01:44.640 --> 00:01:47.620
+RLS não oculta colunas e não bloqueia ninguém de acessar o relatório.
+
+00:01:47.620 --> 00:01:51.520
+Ela filtra linhas, e tudo mais sobre o relatório permanece exatamente onde estava.
+
+00:01:52.740 --> 00:01:54.280
+Como o Power BI decide o que se vê?
+
+00:01:55.040 --> 00:01:58.840
+Quando você escreve uma regra, você está na verdade escrevendo um teste que o Power BI executa contra cada linha.
+
+00:01:59.600 --> 00:02:03.520
+Para cada uma, o teste responde a uma pergunta simples, e a resposta é verdadeira ou falso.
+
+00:02:04.080 --> 00:02:05.080
+Se for verdadeira, a linha aparece.
+
+00:02:05.580 --> 00:02:09.460
+Se for falso, a linha desaparece, sendo removida completamente em vez de ficar cinza ou escondida.
+
+00:02:10.220 --> 00:02:14.100
+Esse detalhe importa mais do que parece, pois uma linha filtrada não fica ali esperando para ser revelada.
+
+00:02:14.600 --> 00:02:16.980
+Ela simplesmente não faz parte dos dados que o Power BI entrega a essa pessoa.
+
+00:02:16.980 --> 00:02:18.200
+Deixe-me tornar isso concreto.
+
+00:02:18.460 --> 00:02:21.840
+Imagine uma tabela de vendas com cinco linhas, onde duas são oeste, duas são leste e uma é sul.
+
+00:02:22.560 --> 00:02:26.720
+Uma regra além do região igual ao oeste, transforma essas cinco linhas em duas para qualquer um dentro dessa regra.
+
+00:02:27.600 --> 00:02:32.660
+As linhas leste e sul nunca chegam à tela, então os totais, gráficos e detalhamento somam um cenário menor e mais seguro.
+
+00:02:33.380 --> 00:02:36.240
+Você constrói tudo isso no Power BI Desktop e antes de compartilhar qualquer coisa com alguém.
+
+00:02:36.900 --> 00:02:39.060
+Abra o modelo, cria uma função e anexa uma regra a ela.
+
+00:02:39.320 --> 00:02:41.560
+E quando você publica, essas funções viajam com o modelo.
+
+00:02:41.560 --> 00:02:44.240
+A segurança já está ativa no momento em que chega ao serviço.
+
+00:02:45.040 --> 00:02:46.440
+Agora, é aqui que as coisas ficam interessantes.
+
+00:02:46.980 --> 00:02:51.640
+Power BI tem dois conceitos muito diferentes que usam a palavra função e confundi-los causa problemas reais.
+
+00:02:52.420 --> 00:02:54.340
+A função que você cria para a segurança vive dentro do mundo.
+
+00:02:54.860 --> 00:02:57.440
+A função que alguém possui em Workspace trata de quem pode editar.
+
+00:02:57.940 --> 00:02:59.280
+E essa segunda sobrepõe suas regras.
+
+00:02:59.700 --> 00:03:03.600
+Qualquer pessoa com a função de administrador, membro ou colaborador em Workspace pode ver todas as linhas.
+
+00:03:04.280 --> 00:03:07.460
+Não importa quais filtros você escreveu, apenas as pessoas com a função de leitor são filtradas.
+
+00:03:07.460 --> 00:03:11.180
+Então, no momento que você dá acesso de colaborador a um gerente, você entregou a tabela inteira.
+
+00:03:11.700 --> 00:03:13.960
+Esse único detalhe explica muitas conversas confusas.
+
+00:03:14.740 --> 00:03:19.520
+Alguém cria regras cuidadosas, compartilha o relatório e vê um colega navegar passando direto por elas.
+
+00:03:20.040 --> 00:03:20.980
+As regras não estão quebradas.
+
+00:03:21.360 --> 00:03:23.880
+A colega simplesmente possui uma função no Workspace que está acima delas.
+
+00:03:24.300 --> 00:03:25.900
+A mesma lógica explica o relatório em branco.
+
+00:03:26.280 --> 00:03:29.780
+Se alguém não tem nenhuma função atribuída, o Power BI nem põe a segurança, mas não há regra.
+
+00:03:30.060 --> 00:03:31.720
+Que os corresponda, então não vem nada.
+
+00:03:32.040 --> 00:03:32.180
+1.
+
+00:03:32.740 --> 00:03:36.980
+Uma tela em branco geralmente significa uma atribuição ausente ou incompatível, em vez de um relatório quebrado.
+
+00:03:37.460 --> 00:03:38.740
+Mas uma peculiaridade que vale a pena saber.
+
+00:03:39.080 --> 00:03:44.240
+Quando uma linha é filtrada, o Power BI mostra o mesmo tipo de mensagem que exibe para um campo excluído ou que nunca existiu.
+
+00:03:44.960 --> 00:03:49.320
+Para quem está olhando, o relatório parece quebrado, e essa é uma maneira difícil de descobrir que seu acesso mudou.
+
+00:03:49.960 --> 00:03:53.520
+A boa notícia é que você não precisa escrever uma nova regra para cada pessoa que entra na equipe.
+
+00:03:54.240 --> 00:03:58.180
+Existe uma maneira de criar uma regra que se atualiza sozinha, e depois que você a conhece, não vai querer outra coisa.
+
+00:03:59.620 --> 00:04:00.920
+Configurando tudo sem escrever código.
+
+00:04:01.440 --> 00:04:05.180
+Se a expressão regras de segurança te faz pensar em código, relaxe, pois a maior parte disso é apenas clicar.
+
+00:04:05.180 --> 00:04:11.880
+O Power BI Desktop tem um editor de apontar e clicar para casos comuns, e você só recorre a fórmulas para comportamentos mais avançados.
+
+00:04:12.560 --> 00:04:13.300
+O caminho é este.
+
+00:04:13.840 --> 00:04:16.560
+Abra seu modelo e encontre gerenciar funções na faixa de opções e crie uma nova função.
+
+00:04:16.940 --> 00:04:20.660
+PL é um nome que signifique algo como vendas oeste, pois daqui a uma semana você ficará feliz por ter feito isso.
+
+00:04:20.920 --> 00:04:23.920
+Em seguida, escolha a tabela que deseja proteger e escreva a regra usando o editor suspiro.
+
+00:04:24.280 --> 00:04:25.420
+Salve e a função estará criada.
+
+00:04:25.840 --> 00:04:28.080
+Algo aqui confunde as pessoas e merece uma resposta clara.
+
+00:04:28.080 --> 00:04:32.360
+Você não pode adicionar pessoas a uma função dentro do desktop, porque essa parte cabe ao serviço.
+
+00:04:33.000 --> 00:04:36.100
+É onde as regras são escritas e o serviço é onde as pessoas são incluídas nelas.
+
+00:04:37.020 --> 00:04:38.600
+A seguir vem a parte que os iniciantes costumam pular.
+
+00:04:38.900 --> 00:04:40.540
+Publique o relatório no serviço do Power BI.
+
+00:04:41.000 --> 00:04:44.240
+As funções acompanham o modelo, então as regras que você criou agora estão ativas na nuvem.
+
+00:04:44.900 --> 00:04:46.120
+A etapa final acontece no serviço.
+
+00:04:46.820 --> 00:04:51.300
+Abra o conjunto de dados, encontre a página de segurança e adicione pessoas ou grupos à função que você criou.
+
+00:04:51.300 --> 00:04:57.060
+Você pode editar o e-mail de uma pessoa diretamente ou apontar para um grupo e gerenciar a associação em um só lugar a partir de então.
+
+00:04:57.560 --> 00:05:00.880
+Essa última opção merece uma atenção especial, pois nem todo tipo de grupo funciona aqui.
+
+00:05:01.360 --> 00:05:05.480
+Grupos de distribuição, grupos habilitados para e-mail e grupos de segurança do Microsoft Entra funcionam perfeitamente.
+
+00:05:06.000 --> 00:05:09.780
+Os grupos do Microsoft 365 não funcionam, o que surpreende quase todos na primeira vez que tentam.
+
+00:05:10.080 --> 00:05:11.340
+Antes de confiar em tudo isso, teste.
+
+00:05:11.740 --> 00:05:14.600
+No desktop, use Exibir Como para ver o relatório sobre a perspectiva de uma função.
+
+00:05:15.120 --> 00:05:18.880
+No serviço, abra a função e use Testar como função para verificar o que aquela pessoa veria.
+
+00:05:19.340 --> 00:05:21.260
+Apenas tome cuidado para não confiar demais nesse teste.
+
+00:05:21.680 --> 00:05:26.180
+O Testar como função não funciona em modelos com conexão dinâmica com um logon único e sempre é executado como você,
+
+00:05:26.300 --> 00:05:27.900
+então não mostra exatamente o que outra pessoa vê.
+
+00:05:28.680 --> 00:05:32.660
+Quando um relatório é muito importante, entre com uma conta de teste real e veja você mesmo.
+
+00:05:32.740 --> 00:05:34.500
+Existem dois tipos de regras que você pode criar.
+
+00:05:35.220 --> 00:05:36.600
+Voltando àquela função de atualização automática.
+
+00:05:37.000 --> 00:05:40.000
+As regras vêm em dois estilos e a diferença está na origem do valor.
+
+00:05:40.820 --> 00:05:45.600
+No estilo simples, você define o valor fixo, então a regra diz que a região deve ser igual ao oeste e isso nunca muda.
+
+00:05:45.860 --> 00:05:48.800
+Crie uma dessas para cada público, adicione as pessoas certas e pronto.
+
+00:05:48.800 --> 00:05:52.260
+É rápido, fácil de ler e uma ótima escolha quando você tem poucos grupos fixos.
+
+00:05:52.720 --> 00:05:53.620
+O problema é a manutenção.
+
+00:05:54.280 --> 00:05:59.880
+Cada nova região, cada reorganização e cada nova equipe significa outra função para criar e outra lista de pessoas para manter atualizada.
+
+00:06:00.660 --> 00:06:02.880
+Faça isso para 100 vendedores e o trabalho começa a te dominar.
+
+00:06:02.880 --> 00:06:05.580
+Segundo tipo resolve isso perguntando quem está conectado.
+
+00:06:06.360 --> 00:06:11.640
+Em vez de fixar o oeste, a regra verifica o e-mail da pessoa conectada em uma pequena tabela que mapeia cada pessoa a sua região.
+
+00:06:12.420 --> 00:06:13.680
+Essa tabela é sua lista de segurança.
+
+00:06:14.140 --> 00:06:17.560
+Pode ficar em uma planilha ou banco de dados, onde você já guarda esse tipo de coisa.
+
+00:06:18.320 --> 00:06:18.940
+Agora a vantagem.
+
+00:06:19.340 --> 00:06:24.800
+Quando um novo vendedor entra, você adiciona uma linha a essa tabela e a regra filtra os dados dele corretamente assim que ele se conecta.
+
+00:06:25.500 --> 00:06:27.360
+Sem nova função, sem nova atribuição, apenas uma linha.
+
+00:06:27.360 --> 00:06:31.700
+Essa é a versão que a maioria das equipes acabam usando, porque ela cresce sem se tornar uma tarefa árdua.
+
+00:06:31.780 --> 00:06:33.920
+Para funcionar, o Power BI precisa saber quem está olhando.
+
+00:06:34.700 --> 00:06:39.700
+Ele lê a identidade conectada, que geralmente parece um endereço de e-mail, e a compara com o valor na sua tabela.
+
+00:06:40.360 --> 00:06:42.780
+Se os dois não coincidirem exatamente, a pessoa não verá nada.
+
+00:06:42.880 --> 00:06:46.360
+Portanto, um espaço extra ou um endereço antigo pode causar um relatório em branco.
+
+00:06:46.460 --> 00:06:49.700
+Há uma armadilha menor escondida nessa identidade que pega as pessoas durante os testes.
+
+00:06:50.440 --> 00:06:53.500
+O valor que o Power BI lê pode aparecer em um formato ligeiramente diferente,
+
+00:06:53.500 --> 00:06:56.560
+dependendo se você está verificando no desktop ou visualizando o relatório no serviço.
+
+00:06:57.360 --> 00:07:00.580
+Uma regra que funciona perfeitamente no seu laptop pode falhar para todos os outros,
+
+00:07:00.780 --> 00:07:04.640
+então compare o valor exato que seus usuários realmente recebem antes de confiar na regra.
+
+00:07:05.320 --> 00:07:06.600
+Mais uma coisa para saber antes de construir.
+
+00:07:07.180 --> 00:07:08.800
+As funções se somam e isso surpreende a pessoa.
+
+00:07:09.340 --> 00:07:12.660
+Se alguém pertence a duas funções, essa pessoa vê as linhas combinadas de ambas,
+
+00:07:12.840 --> 00:07:14.040
+em vez de apenas a mais restrita.
+
+00:07:14.660 --> 00:07:16.100
+O exemplo mais claro vem da folha de pagão.
+
+00:07:16.560 --> 00:07:19.660
+Imagine uma função que não mostra nenhuma linha de pagamento e outra que mostra todas elas.
+
+00:07:20.360 --> 00:07:22.500
+Dê a uma mesma pessoa, ambas as funções, e ela verá tudo,
+
+00:07:22.500 --> 00:07:25.120
+porque as regras são somadas em vez de pesadas uma contra a outra.
+
+00:07:25.120 --> 00:07:28.900
+A ideia familiar de uma negativa supera uma permissão ou simplesmente não se aplica aqui.
+
+00:07:29.540 --> 00:07:32.140
+Portanto, essas regras são poderosas e um pouco perigosas ao mesmo tempo.
+
+00:07:32.500 --> 00:07:35.380
+A melhor maneira de confiar nelas é ver onde as equipes já se colocaram em prática,
+
+00:07:35.920 --> 00:07:37.260
+onde as equipes realmente as utilizam.
+
+00:07:37.780 --> 00:07:40.100
+Provam seu valor todos os dias porque as equipes dependem delas
+
+00:07:40.100 --> 00:07:42.260
+em situações que você reconheceria do seu próprio trabalho.
+
+00:07:42.760 --> 00:07:44.800
+Depois que você conhece o padrão, começa a notá-lo em toda parte.
+
+00:07:45.520 --> 00:07:46.440
+Veja as vendas como exemplo.
+
+00:07:46.900 --> 00:07:50.880
+O gerente regional abre o painel compartilhado e vê apenas os números do seu território,
+
+00:07:50.880 --> 00:07:53.660
+enquanto o diretor de vendas abre o mesmo painel e vê o país inteiro.
+
+00:07:53.660 --> 00:07:58.100
+Mesmo relatório, mesmo gráficos, duas imagens bem diferentes e ninguém precisa pedir uma versão especial.
+
+00:07:58.540 --> 00:07:59.680
+A área da saúde depende só e ainda mais.
+
+00:08:00.360 --> 00:08:02.700
+Um médico precisa dos registros de seus próprios pacientes
+
+00:08:02.700 --> 00:08:05.520
+e não deveria poder navegar pelo resto do hospital só porque tem um login.
+
+00:08:06.560 --> 00:08:10.280
+A segurança e nível de linha mantêm esse limite dentro do mesmo sistema que todos já usam.
+
+00:08:10.860 --> 00:08:13.560
+Empresas de software usam isso para atender muitos clientes a partir de um único produto.
+
+00:08:14.060 --> 00:08:16.260
+Cada cliente abre o mesmo aplicativo e o mesmo painel.
+
+00:08:16.680 --> 00:08:18.940
+E as regras garantem que eles vejam apenas seus próprios dados.
+
+00:08:18.940 --> 00:08:21.960
+Eles nunca veem o cliente ao lado deles no mesmo banco de dados.
+
+00:08:22.740 --> 00:08:27.560
+A pressão sobre essas empresas é real, pois um erro na tabela de mapeamento pode apagar a linha entre dois clientes.
+
+00:08:27.940 --> 00:08:29.620
+E esse é o tipo de erro que encerra contratos.
+
+00:08:30.360 --> 00:08:33.680
+Depois a versão do escritório do dia-a-dia que costuma ser o primeiro contato de um iniciante com isso.
+
+00:08:34.520 --> 00:08:36.720
+Compartilha um relatório de custos com todos os departamentos.
+
+00:08:37.800 --> 00:08:42.480
+Cada chefe de departamento vê sua própria linha de orçamento e apenas o líder financeiro vê o total da empresa.
+
+00:08:42.800 --> 00:08:44.980
+Que isso substitui o antigo hábito de fazer cópia.
+
+00:08:44.980 --> 00:08:49.440
+Antes de regras como essas, manter as pessoas separadas geralmente significava criar um segundo relatório,
+
+00:08:49.520 --> 00:08:52.520
+depois um terceiro, depois um terceiro e depois uma pasta cheia de versões quase idênticas.
+
+00:08:53.100 --> 00:08:55.880
+Cada cópia era mais uma coisa para atualizar e mais um lugar para um erro se esconder.
+
+00:08:56.480 --> 00:08:58.820
+Um modelo filtrado elimina a maior parte desse trabalho braçal
+
+00:08:58.820 --> 00:09:02.000
+e evita o momento em que a cópia errada é entregue ao grupo errado é entregue ao grupo errado.
+
+00:09:02.400 --> 00:09:05.880
+A razão pela qual tudo isso funciona tão bem se resume a como o filtro se comporta.
+
+00:09:05.880 --> 00:09:10.240
+Como ele remove linhas na fonte, um segmentador não pode revelá-las e um detalhamento não pode recuperá-las.
+
+00:09:10.240 --> 00:09:14.060
+Se uma linha nunca chega a alguém, ela desaparece dos totais de cada gráfico,
+
+00:09:14.320 --> 00:09:16.940
+de cada visualização detalhada construída sobre ela.
+
+00:09:17.540 --> 00:09:19.620
+Isso parece a prova de falhas, e para os dados isso realmente é.
+
+00:09:20.440 --> 00:09:24.280
+O problema raramente vem das regras, mas quase sempre vem das etapas comuns ao redor delas.
+
+00:09:25.080 --> 00:09:26.320
+Os erros que pegam os iniciantes.
+
+00:09:27.000 --> 00:09:30.720
+A maior parte da dor de cabeça com a segurança em nível de linha remonta a uma pequena lista de erros,
+
+00:09:30.720 --> 00:09:33.240
+e cada um deles parece um bug até que você aprenda a causa.
+
+00:09:34.240 --> 00:09:37.020
+O primeiro é aquele que já conhecemos, e é o mais comum de todos.
+
+00:09:37.020 --> 00:09:41.240
+Alguém recebe uma função no espaço de trabalho como administrador, membro ou colaborador,
+
+00:09:41.280 --> 00:09:42.540
+em vez de espectador, e vê tudo.
+
+00:09:42.900 --> 00:09:45.140
+Se um relatório vazar e suas regras parecerem perfeitas,
+
+00:09:45.240 --> 00:09:47.320
+verifique a função no espaço de trabalho antes de mexer em qualquer outra coisa.
+
+00:09:47.660 --> 00:09:49.240
+O segundo erro é esquecer de publicar novamente.
+
+00:09:49.920 --> 00:09:54.160
+As regras residem no modelo, portanto uma alteração feita no desktop permanece na sua máquina até que você envia.
+
+00:09:54.580 --> 00:09:56.980
+Enquanto isso, o serviço continua exibindo a versão antiga,
+
+00:09:57.020 --> 00:09:59.400
+e você perde uma hora depurando uma regra que nunca esteve lá.
+
+00:10:00.140 --> 00:10:01.400
+A terceira se esconde a vista de todo.
+
+00:10:02.140 --> 00:10:05.080
+Sua regra compara a identidade de login com o valor na sua tabela,
+
+00:10:05.080 --> 00:10:07.920
+e, se eles não coincidirem, a pessoa vê um relatório em branco.
+
+00:10:08.600 --> 00:10:11.840
+Um apelido, um endereço antigo, um espaço extra são suficientes para impedir a correspondência.
+
+00:10:12.260 --> 00:10:16.980
+Quando alguém relatar uma tela vazia, compare o valor exato do login com a tabela antes de reconstruir qualquer coisa.
+
+00:10:17.500 --> 00:10:19.660
+O quarto erro é criar uma função para cada pessoa individualmente.
+
+00:10:20.460 --> 00:10:24.780
+Funciona no início, mas a equipe cresce, e cada nova contratação vira um pequeno projeto manual.
+
+00:10:25.420 --> 00:10:27.980
+Existem grupos e tabelas de mapeamento para que você nunca precise viver assim.
+
+00:10:28.540 --> 00:10:31.260
+É presumir que as regras protegem mais do que realmente fazem.
+
+00:10:31.560 --> 00:10:34.140
+Elas protegem as linhas no modelo, e nada além disso.
+
+00:10:35.080 --> 00:10:39.780
+Elas não protegem o arquivo de origem no laptop de alguém, nem uma planilha exportada e compartilhada por engano.
+
+00:10:40.780 --> 00:10:43.260
+Existe uma imagem espelhada do quarto erro, que aparece muito mais tarde.
+
+00:10:43.960 --> 00:10:47.720
+A equipe cria a tabela de mapeamento, preenche com cuidado, e nunca mais olha para ela.
+
+00:10:48.260 --> 00:10:52.620
+As pessoas mudam de cargo e deixam a empresa, e endereços antigos permanecem na tabela muito depois da saída dela.
+
+00:10:53.100 --> 00:10:55.880
+Mantenha a lista atualizada, ou a segurança ficará desalinhada com a realidade.
+
+00:10:56.520 --> 00:10:57.840
+O sexto erro é pular o teste álbum.
+
+00:10:57.840 --> 00:11:03.540
+Testes como Exibir como função são úteis, mas rodam como você, então podem ocultar exatamente a divergência que você busca.
+
+00:11:03.620 --> 00:11:07.440
+Um login rápido como o usuário de teste real detecta problemas que as ferramentas integradas nunca mostram.
+
+00:11:07.820 --> 00:11:11.220
+Essas ferramentas ainda têm seu lugar e são rápidas para uma primeira análise, então continue usando-as.
+
+00:11:11.900 --> 00:11:15.080
+Só não deixe que seja a única prova de que a segurança funciona, porque a lacuna que deixa,
+
+00:11:15.140 --> 00:11:17.660
+onde o verdadeiro problema gosta de se esconder, gosta de se esconder.
+
+00:11:17.660 --> 00:11:19.320
+Nenhum desses erros é incomum.
+
+00:11:19.780 --> 00:11:22.940
+São deslizes triviais que surgem ao fazer tudo certo, exceto no último passo.
+
+00:11:23.560 --> 00:11:24.940
+O que a segurança em nível de linha não pode fazer.
+
+00:11:25.340 --> 00:11:28.520
+Agora, a parte honesta, porque saber onde uma ferramenta para de funcionar
+
+00:11:28.520 --> 00:11:31.400
+é o que separa uma implementação tranquila de uma surpresa agradável.
+
+00:11:31.880 --> 00:11:33.980
+Em nível de linha, filtra linhas, e esse é todo o seu trabalho.
+
+00:11:34.480 --> 00:11:35.400
+Ela não consegue ocultar uma coluna.
+
+00:11:35.800 --> 00:11:38.180
+Se alguém consegue ver uma linha, consegue ver todos os campos nela,
+
+00:11:38.400 --> 00:11:40.700
+incluindo o salário ou a margem que você preferiria manter em sigilo.
+
+00:11:42.020 --> 00:11:45.940
+Ocultar colunas é um recurso separado chamado segurança em nível de objeto, então não confunda os dois.
+
+00:11:45.940 --> 00:11:49.420
+Ela também não consegue exibir um resumo seguro enquanto oculta os detalhes subjacentes.
+
+00:11:49.840 --> 00:11:52.760
+Se uma pessoa pode acessar o total, ela pode acessar as linhas que o formaram,
+
+00:11:52.840 --> 00:11:55.760
+então não dá para dar um número amigável e manter os comprovantes trancados.
+
+00:11:56.660 --> 00:11:59.300
+O filtro percorre apenas relacionamentos ativos no seu modelo.
+
+00:11:59.920 --> 00:12:02.400
+Se uma tabela não está conectada à regra, ela não está protegida.
+
+00:12:02.480 --> 00:12:05.000
+Por isso, um modelo bem construído importa tanto quanto as regras em si.
+
+00:12:05.640 --> 00:12:08.180
+Acerte o modelo e o filtro fluirá exatamente onde você espera.
+
+00:12:08.600 --> 00:12:10.520
+Também vale saber onde essas regras não se aplicam de jeito nenhum.
+
+00:12:11.240 --> 00:12:14.000
+Quando o BI se conecta ao vivo a um modelo que vive em outro lugar,
+
+00:12:14.000 --> 00:12:16.000
+como um modelo de serviço de análise hospedado,
+
+00:12:16.060 --> 00:12:18.040
+esse modelo externo gerencia sua própria segurança.
+
+00:12:18.720 --> 00:12:19.920
+Não há nada para configurar aqui,
+
+00:12:20.060 --> 00:12:23.160
+e a opção de segurança nem aparece, o que confunde quem vai procurar por ela.
+
+00:12:23.740 --> 00:12:24.740
+Também é um custo de desempenho.
+
+00:12:25.240 --> 00:12:26.700
+Cada consulta agora carrega esse filtro extra,
+
+00:12:26.800 --> 00:12:28.500
+então o relatório pesado pode ficar mais lento.
+
+00:12:29.200 --> 00:12:32.500
+Você pode medir a diferença comparando os tempos de consulta com as regras ativadas e desativadas.
+
+00:12:32.960 --> 00:12:35.620
+Raramente é algo drástico, mas é real, então verifique antes de aumentar a escala.
+
+00:12:36.120 --> 00:12:37.420
+Umas portas permanecem abertas para o design.
+
+00:12:38.020 --> 00:12:40.620
+Administradores, membros e colaboradores do Workspace sempre veem tudo,
+
+00:12:40.620 --> 00:12:43.940
+e um relatório acessado por uma conta de serviço automatizada também não é filtrado.
+
+00:12:44.840 --> 00:12:47.440
+Recursos como publicar na web, removem a segurança completamente,
+
+00:12:47.540 --> 00:12:48.900
+então nunca ponte para dados protegidos.
+
+00:12:49.820 --> 00:12:51.680
+E às vezes a resposta honesta é simplesmente não usar.
+
+00:12:52.320 --> 00:12:53.840
+Se suas regras são poucas e fixas,
+
+00:12:53.980 --> 00:12:57.080
+publicar um modelo separado para cada público é mais simples e geralmente mais rápido,
+
+00:12:57.220 --> 00:12:59.120
+desde que você aceite ter mais relatórios para manter.
+
+00:12:59.920 --> 00:13:03.320
+A RLS conquista seu lugar quando um único modelo precisa atender a muitos públicos diferentes.
+
+00:13:04.160 --> 00:13:06.640
+Onde isso se encaixa no Microsoft 365 e no Fabric,
+
+00:13:06.700 --> 00:13:07.320
+dê um passo atrás,
+
+00:13:07.320 --> 00:13:10.840
+isso deixa de parecer um truque do Power BI e passa a ser uma camada em um sistema maior.
+
+00:13:11.880 --> 00:13:14.520
+A segurança em nível de linha fica ao lado da segurança em nível de objeto,
+
+00:13:14.600 --> 00:13:15.760
+que oculta colunas e tabelas,
+
+00:13:16.080 --> 00:13:18.880
+e das permissões de Workspace que decidem quem consegue passar pela porta.
+
+00:13:20.140 --> 00:13:22.260
+Juntos, eles moldam como seus dados são protegidos.
+
+00:13:22.860 --> 00:13:25.120
+No Microsoft Fabric, a mesma ideia se aplica diretamente.
+
+00:13:25.780 --> 00:13:27.260
+Funciona em modelos semânticos do Fabric,
+
+00:13:27.360 --> 00:13:28.660
+incluindo o novo tipo de React Lake,
+
+00:13:28.740 --> 00:13:31.740
+então o que você aprende aqui ainda se aplica quando seus dados migram para o Fabric.
+
+00:13:31.740 --> 00:13:34.820
+E como as regras dependem do mesmo login do Microsoft,
+
+00:13:35.020 --> 00:13:37.860
+entra aqui o móvel Teams, SharePoint e o resto do Microsoft 365,
+
+00:13:38.460 --> 00:13:40.780
+o único identidade acompanha seus usuários em todas as superfícies.
+
+00:13:41.280 --> 00:13:42.340
+Então aqui está a versão curta.
+
+00:13:42.600 --> 00:13:44.380
+A segurança em nível de linha é o mesmo relatório,
+
+00:13:44.480 --> 00:13:46.160
+mostrando uma fatia diferente para cada pessoa,
+
+00:13:46.300 --> 00:13:49.260
+filtrando linhas por meio de funções que você criou no desktop e um login no serviço.
+
+00:13:49.660 --> 00:13:51.300
+A verdadeira atenção aqui nunca é a configuração,
+
+00:13:51.360 --> 00:13:53.040
+e sim lembrar quem suas regras estão deixando de fora.
+
+00:13:53.580 --> 00:13:54.620
+Isso me leva uma pergunta para você.
+
+00:13:55.020 --> 00:13:57.360
+Qual relatório no seu mundo você gostaria de proteger primeiro?
+
+00:13:57.360 --> 00:13:59.300
+E quem está vendo mais dele do que deveria?
+
+00:13:59.300 --> 00:14:02.100
+Se isso tornou o assunto menos intimidante,
+
+00:14:02.200 --> 00:14:03.700
+inscreva-se no M3Z Cendeciva FM
+
+00:14:03.700 --> 00:14:06.560
+para dominar as ferramentas e a mentalidade que moldam o futuro do trabalho.

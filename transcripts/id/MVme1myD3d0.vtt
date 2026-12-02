@@ -1,0 +1,766 @@
+WEBVTT
+
+00:00:00.170 --> 00:00:03.210
+Layanan Azure yang paling menakutkan bagi pemula ternyata adalah yang paling sederhana.
+
+00:00:03.730 --> 00:00:06.830
+Namanya Azure VPN Gateway dan namanya terdengar lebih berat daripada kenyataan.
+
+00:00:07.090 --> 00:00:13.510
+Selamat datang di podcast M365FM tempat kita menjelajahi orang, ide, dan teknologi yang membentuk masa depan dunia kerjaan.
+
+00:00:14.030 --> 00:00:19.250
+Hari ini kita akan mengurangi apa fungsi sebenarnya dari Azure VPN Gateway dan perbedaan koneksi side-to-side dan point-to-side.
+
+00:00:19.950 --> 00:00:24.490
+Di akhir nanti Anda akan tahu Gateway mana yang sesuai dengan situasi Anda dan mengapa ukuran yang Anda pilih penting dari dugaan Anda.
+
+00:00:25.450 --> 00:00:27.270
+Apa sebenarnya Azure VPN Gateway itu?
+
+00:00:27.270 --> 00:00:30.890
+Mari kita mulai dengan gagasan dasarnya, karena gagasan dasarnya sederhana.
+
+00:00:31.310 --> 00:00:36.810
+Azure VPN Gateway membangun terowongan terenkripsi yang membawa lalu lintas antara jaringan Azure Anda dan jaringan lainnya.
+
+00:00:37.370 --> 00:00:39.330
+Dan sebagian besar waktu jaringan lain itu adalah kantor Anda.
+
+00:00:39.850 --> 00:00:45.850
+Lalu lintas tetap berjalan melalui internet publik, tetapi dibungkus dengan enkripsi sehingga siapapun di tengah hanya melihat kebisingan yang kacau, bukan data Anda.
+
+00:00:46.670 --> 00:00:48.010
+Pembungkusan itulah alasan AAN ini ada.
+
+00:00:48.870 --> 00:00:54.130
+Tanpanya, mengirim lalu lintas pribadi melintasi internet terbuka, berarti harus mempercayai setiap jaringan antara Anda dan Azure.
+
+00:00:54.130 --> 00:00:59.310
+Dengannya, Anda mendapatkan jalur pribadi di atas jalan umum yang merupakan trik utama layanan ini di bank.
+
+00:00:59.590 --> 00:01:03.810
+Anda mungkin bertanya-tanya mengapa bagian internet publik penting jika enkripsi sudah melakukan pekerjaan beratnya.
+
+00:01:04.330 --> 00:01:06.290
+Jawaban jujurnya adalah karena internet itu tidak dapat diprediksi.
+
+00:01:06.730 --> 00:01:11.270
+Harganya murah dan ada di mana-mana itulah sebabnya VPN Gateway menjadi titik awal yang mudah bagi sebagian besar tim,
+
+00:01:11.370 --> 00:01:13.810
+meskipun bukan jalur tercepat atau paling konsisten yang bisa Anda beli.
+
+00:01:14.690 --> 00:01:16.130
+Nah, kata Gateway inilah yang membuat orang bingung.
+
+00:01:17.130 --> 00:01:20.110
+Itu membuat Anda membayangkan kota fisik yang Anda pesan colokan dan pasang di lapusan data.
+
+00:01:20.550 --> 00:01:21.310
+Bukan seperti itu bentuknya.
+
+00:01:21.730 --> 00:01:25.850
+Azure VPN Gateway adalah dua atau lebih mesin virtual yang Azure sebarkan dan jalankan untuk Anda,
+
+00:01:26.030 --> 00:01:29.030
+tersembunyi di balik layanan yang tidak perlu Anda perbaiki atau mulai ulang secara menunggu.
+
+00:01:29.530 --> 00:01:32.850
+Mesin virtual tersebut berada di subnet yang Anda buat di dalam jaringan virtual Anda,
+
+00:01:33.170 --> 00:01:35.390
+dan subnet tersebut harus diberi nama persis Gateway Subnet.
+
+00:01:35.710 --> 00:01:39.590
+Jika Anda baru mengenal Azure, jaringan virtual adalah jaringan pribadi Anda sendiri di dalam cloud,
+
+00:01:39.590 --> 00:01:42.430
+dan on-premises adalah istilah singkat untuk kantor fisik atau pusat data Anda.
+
+00:01:42.430 --> 00:01:47.730
+Subnet Gateway dicadangkan untuk Gateway, jadi Anda tidak boleh menempatkan mesin virtual, basis data, atau apapun di sana.
+
+00:01:48.130 --> 00:01:51.170
+Ada satu hal lagi yang perlu diketahui sebelum Anda membangunnya, itu tentang kesabaran.
+
+00:01:52.050 --> 00:01:54.270
+Membuat Gateway memerlukan waktu 45 menit.
+
+00:01:54.590 --> 00:01:56.710
+Itu bukan bakat tanda bahwa ada sesuatu yang rusak.
+
+00:01:57.410 --> 00:02:02.630
+Azure sedang menyiapkan infrastruktur terkelola untuk Anda dan hal-hal baik dalam jaringan jarang terjadi dalam hitungan detik.
+
+00:02:03.190 --> 00:02:04.210
+Jadi bentuknya adalah seperti ini.
+
+00:02:04.210 --> 00:02:07.310
+Anda memiliki jaringan di Azure, Anda memiliki jaringan di tempat lain,
+
+00:02:07.650 --> 00:02:09.690
+dan Gateway adalah pintu aman di antara keduanya.
+
+00:02:09.690 --> 00:02:12.990
+Ini bukan ruangan tempat Anda bekerja dan bukan mesin yang harus Anda awasi terus.
+
+00:02:13.350 --> 00:02:17.830
+Azure menjaga engselnya tetap terlumasi, dan Anda mendapatkan toltan terlindungi antara dua tempat yang dunia asing.
+
+00:02:18.170 --> 00:02:21.370
+Ide terakhir itu patut direnungkan, karena itulah alasan orang mempelajari layanan ini.
+
+00:02:21.910 --> 00:02:27.110
+Azure juga menggunakan Gateway yang sama untuk menghubungkan dua jaringan virtual Azure satu sama lain melalui jaringan Microsoft sendiri.
+
+00:02:27.530 --> 00:02:29.570
+Jadi alat ini bukan hanya untuk menjangkau kantor Anda,
+
+00:02:29.770 --> 00:02:31.930
+tetapi untuk menjangkau apapun yang Anda miliki dimanapun itu.
+
+00:02:32.690 --> 00:02:34.230
+Side to Side vs Point to Side
+
+00:02:34.230 --> 00:02:38.190
+Sekarang Anda tahu Gateway adalah sebuah pintu, jadi pertanyaan berikutnya adalah siapa yang melewatinya.
+
+00:02:38.190 --> 00:02:41.190
+Pertanyaan itulah yang membedakan kedua jenis koneksi tersebut,
+
+00:02:41.330 --> 00:02:44.570
+dan memilih yang salah sejak awal adalah kesalahan yang membuat pemula harus membangun ulang.
+
+00:02:45.230 --> 00:02:46.990
+Side to Side adalah jenis yang paling banyak digunakan mulai.
+
+00:02:47.410 --> 00:02:51.170
+Anda membangun satu terowongan terenkripsi antara Gateway Azure dan perangkat VPN di kantor Anda,
+
+00:02:51.310 --> 00:02:54.190
+dan setelah aktif, kedua jaringan berperilaku seperti satu kesatuan.
+
+00:02:55.350 --> 00:02:59.090
+Server di gedung Anda dapat menjangkau mesin virtual di Azure seolah-olah berada di lantai yang sama,
+
+00:02:59.090 --> 00:03:02.610
+dan itulah yang Anda butuhkan saat seluruh kantor atau pusat data perlu menggunakan Azure.
+
+00:03:03.110 --> 00:03:04.370
+Pikirkan sejenak apa artinya itu.
+
+00:03:04.370 --> 00:03:07.710
+Anda tidak sudah menghubungkan satu laptop, Anda sudah menyatukan dua jaringan secara kesempatan.
+
+00:03:07.770 --> 00:03:11.430
+Jadi istri perangkat di sisi kantor dapat berkomunikasi dengan semua yang Anda izinkan di sisi Azure,
+
+00:03:11.790 --> 00:03:13.070
+menggunakan aturan yang sudah Anda miliki.
+
+00:03:14.110 --> 00:03:15.490
+Cara mudah untuk membedakannya adalah ini.
+
+00:03:16.270 --> 00:03:18.730
+Side to Side berkaitan dengan lokasi, dan Point to Side berkaitan dengan logis.
+
+00:03:19.010 --> 00:03:22.850
+Jika tim keuangan Anda perlu menghubungkan seluruh kantor ke Azure sepanjang hari, itu adalah Side to Side.
+
+00:03:23.290 --> 00:03:27.530
+Jika pengembang Anda perlu mengakses basis data dari kedai kopi, itu adalah Point to Side,
+
+00:03:27.650 --> 00:03:30.810
+dan biasanya lebih cepat diatur, karena Anda tidak perlu menunggu tim jaringan di kantor.
+
+00:03:31.590 --> 00:03:33.070
+Point to Side adalah pekerja yang sama sekali berbit.
+
+00:03:33.070 --> 00:03:35.810
+Alih-alih menghubungkan dua jaringan, ini menghubungkan satu orang.
+
+00:03:36.590 --> 00:03:40.170
+Seseorang membuka laptop mereka di kamar hotel, masuk, dan terhubung ke jaringan Azure Anda
+
+00:03:40.170 --> 00:03:41.810
+seolah-olah mereka tidak pernah meninggalkan kantor.
+
+00:03:42.210 --> 00:03:46.690
+Ini dibuat untuk pekerja jarak jauh, dan untuk kasus lebih kecil di mana hanya sekelintir orang yang perlu masuk.
+
+00:03:47.430 --> 00:03:50.250
+Point to Side juga sangat memperhatikan bagaimana orang buktikan identitas mereka.
+
+00:03:50.610 --> 00:03:54.550
+Anda dapat mengatur dengan sertifikat, dengan Microsoft Enter ID, atau dengan server radius.
+
+00:03:55.330 --> 00:03:57.290
+Pilihan itu menentukan apakah proses masuk terasa,
+
+00:03:57.290 --> 00:04:00.690
+seperti login kerja biasa atau sesuatu yang lebih teknis, jadi patut dipikirkan sejauh.
+
+00:04:00.690 --> 00:04:04.250
+Di balik layar, Point to Side berjalan pada salah satu dari tiga protokol.
+
+00:04:04.610 --> 00:04:07.470
+Anda memiliki OpenVPN, yang merupakan pilihan lintas platform,
+
+00:04:07.650 --> 00:04:10.890
+yang fleksibel, lalu IKV2, yang merupakan opsi berbasis standar yang solid,
+
+00:04:11.110 --> 00:04:13.590
+dan terakhir SSDP, yang merupakan jalur lama khusus Windows.
+
+00:04:14.270 --> 00:04:17.770
+Anda tidak perlu menghafalnya, tetapi ada baiknya mengetahui bahwa protokol ini ada
+
+00:04:17.770 --> 00:04:20.890
+karena pilihan Anda menentukan perangkat mana yang bisa terhubung dan bagaimana orang masuk ke sistem.
+
+00:04:21.430 --> 00:04:22.670
+Satu detail patut untuk diingat.
+
+00:04:22.670 --> 00:04:27.030
+Point to Side memerlukan gateway berbasis rute, dan istilah itu akan muncul kembali dalam beberapa menit,
+
+00:04:27.030 --> 00:04:28.330
+karena membatasi apa yang bisa Anda bangun.
+
+00:04:28.650 --> 00:04:31.450
+Ada juga pola ketiga, yaitu saat Anda berbicara dengan Azure,
+
+00:04:31.630 --> 00:04:35.330
+vNet to vNet menghubungkan dua jaringan virtual dengan jenis terowongan terenkripsi yang sama,
+
+00:04:35.450 --> 00:04:38.390
+sehingga Anda dapat menautkan jaringan di satu wilayah ke jaringan di satu wilayah lain
+
+00:04:38.390 --> 00:04:39.830
+tanpa menyambungkan setiap jalur secara manual.
+
+00:04:40.010 --> 00:04:41.290
+Jadi keputusannya bermuara pada satu hal.
+
+00:04:41.690 --> 00:04:43.610
+Jika Anda menghubungkan suatu tempat, Anda merlukan status.
+
+00:04:43.970 --> 00:04:46.190
+Jika Anda menghubungkan seseorang, Anda merlukan Point to Side.
+
+00:04:46.270 --> 00:04:49.550
+Dan jika Azure berbicara dengan Azure, Anda memerlukan vNet to vNet.
+
+00:04:50.510 --> 00:04:51.850
+SKU Gateway dan Terowongan
+
+00:04:51.850 --> 00:04:55.750
+Jadi Anda telah memilih jenis koneksi, dan sekarang Anda harus memilih seberapa besar gateway tersebut.
+
+00:04:56.170 --> 00:05:01.490
+Saat Anda membuatnya, Azure meminta Anda memilih SKU hanyalah istilah keren untuk tingkat ukuran dan kecepatan yang Anda sewa.
+
+00:05:01.870 --> 00:05:04.910
+Di sinilah pemula sering bingung, jadi mari kita buat lebih konkret daripada menakutkan.
+
+00:05:05.350 --> 00:05:06.430
+SKU dasar adalah yang terkecil.
+
+00:05:06.930 --> 00:05:08.970
+SKU ini berjalan sekitar 100 Mbit per detik,
+
+00:05:09.190 --> 00:05:13.050
+menampung hingga 10 terowongan side to side dan tidak dapat melakukan BGP yang akan segera kita bahas.
+
+00:05:13.510 --> 00:05:14.870
+Dasar juga tidak erdun dan secara zona.
+
+00:05:14.930 --> 00:05:16.970
+Ini cukup untuk lab atau bukti konsep,
+
+00:05:17.530 --> 00:05:19.570
+dan pilihan yang buruk untuk apapun yang Anda andalkan.
+
+00:05:19.570 --> 00:05:23.290
+Di atas dasar adalah keluarga VPNGW, dan ia meningkat dalam langkah-langkah yang jelas.
+
+00:05:23.650 --> 00:05:27.990
+VPNGW 1AZ memberi Anda sekitar 6.50 Mbit per detik dan hingga 30 terowongan.
+
+00:05:28.370 --> 00:05:31.790
+VPNGW 2AZ kira-kira menggandakan kecepatan menjadi 1,25 Mbit.
+
+00:05:32.430 --> 00:05:36.890
+Terus meningkat, dan VPNGW 5AZ mencapai 10 Mbit per detik dengan hingga 100 terowongan.
+
+00:05:37.810 --> 00:05:40.950
+Setiap peningkatan biaya lebih mahal, dan setiap peningkatan memberi Anda kecepatan dan kapasitas.
+
+00:05:41.370 --> 00:05:43.730
+Jika angka-angka tersebut terasa terlalu banyak, inilah versi singkat.
+
+00:05:43.730 --> 00:05:50.830
+Dasar untuk belajar, VPNGW 1AZ untuk pengaturan kecil dan tingkatan VPNGW yang lebih tinggi untuk organisasi yang menangani lalu lintas besar.
+
+00:05:51.390 --> 00:05:53.510
+Anda juga bisa memulai daya yang kecil dan meningkatkan nanti,
+
+00:05:53.610 --> 00:05:57.110
+karena Azure memungkinkan Anda meningkatkan SKU Gateway tanpa membangun semuanya dari awal.
+
+00:05:57.750 --> 00:05:58.570
+Sekarang istilah terowongan.
+
+00:05:58.950 --> 00:06:01.750
+Terowongan adalah satu koneksi terengkripsi terpisah yang dapat ditampung oleh Gateway Sky.
+
+00:06:02.010 --> 00:06:05.730
+Jadi 30 terowongan, berarti 30 itu satu jaringan berbeda dapat terhubung pada saat yang sama.
+
+00:06:05.730 --> 00:06:09.530
+Jika Anda memiliki satu kantor, Anda akan menggunakan salah satunya dan sisanya dipiarkan sebagai ruang.
+
+00:06:10.030 --> 00:06:13.810
+Sekarang untuk bagiannya tidak diberitahukan kepada pemula dan ini adalah poin terpenting di bagian ini.
+
+00:06:14.430 --> 00:06:19.070
+Semua terowongan itu berbagi total bandwidth Gateway, jadi angka utama bukanlah janji untuk setiap koneksi.
+
+00:06:19.530 --> 00:06:22.310
+Jika Anda menjalankan 10 terowongan melalui Gateway dengan tingkat tersebut,
+
+00:06:22.470 --> 00:06:26.330
+mereka membagi kumpulan itu di antara mereka dan satu koneksi seringkali berjalan jauh di bawah kecepatannya diklam.
+
+00:06:26.610 --> 00:06:29.630
+Itulah mengapa pertanyaan tentang ukuran sebenarnya adalah pertanyaan tentang orang dan lintas.
+
+00:06:29.630 --> 00:06:34.850
+Hitung berapa banyak situs yang akan terhubung, perkirakan berapa banyak data yang akan berpindah sekaligus,
+
+00:06:34.990 --> 00:06:38.290
+lalu pilih SKU yang menyisakan sedikit ruang karena peningkatan nanti mungkin dilakukan,
+
+00:06:38.450 --> 00:06:40.010
+tetapi berarti membuat Gateway offline untuk sementara.
+
+00:06:40.290 --> 00:06:41.270
+Satu hal lagi mengenai nama-namanya.
+
+00:06:41.630 --> 00:06:46.570
+Beberapa SKU membawa AZ, seperti VPN GW1AZ, dan itu singkatan, dari zona ketersediaan.
+
+00:06:47.310 --> 00:06:51.390
+Gateway Redundan zona tetap berfungsi meskipun seluruh zona pusat data di wilayah tersebut mati.
+
+00:06:52.050 --> 00:06:54.430
+Untuk penggunaan yang serius, pilih SKU AZ terbaru,
+
+00:06:54.430 --> 00:06:57.850
+dan perhatikan bahwa Microsoft sedang mengonsolidasikan SKU non-AZ yang lama,
+
+00:06:57.850 --> 00:07:00.270
+jadi sebaiknya buat Gateway baru pada SKU AZ.
+
+00:07:01.510 --> 00:07:03.810
+Dan ada keputusan yang lebih besar yang tersembunyi di balik semua ini
+
+00:07:03.810 --> 00:07:05.230
+yang menentukan apa-apa fitur ini.
+
+00:07:06.070 --> 00:07:07.130
+Tak akan membahasnya tepat setelah ini.
+
+00:07:07.950 --> 00:07:09.070
+Berbasis-berbasis kebijakan.
+
+00:07:09.670 --> 00:07:13.010
+Keputusan yang lebih besar itu adalah bagaimana Gateway menangani perutean dan hadir dalam beberapa pilihan.
+
+00:07:13.410 --> 00:07:16.910
+Berbasis ruta adalah standar modern, dan berbasis kebijakan adalah desain yang lebih lama.
+
+00:07:17.210 --> 00:07:20.130
+Setelah Anda melihat perbedaannya, saran yang diulang semua orang akhirnya akan masuk akal.
+
+00:07:20.590 --> 00:07:24.910
+Gateway berbasis ruta menyimpan tabel perutean dan memutuskan kemana lalu lintas pergi berdasarkan tujuh.
+
+00:07:25.270 --> 00:07:27.070
+Itu terdengar teknis tetapi hasilnya praktis.
+
+00:07:27.070 --> 00:07:31.390
+Ini memungkinkan Gateway menampung banyak terowongan, menjalankan BGP, dan mendukung titik ke situs.
+
+00:07:31.910 --> 00:07:36.070
+Dengan kata lain, berbasis ruta adalah apa yang memberi Anda hampir semua yang Anda inginkan dari sebuah Gateway.
+
+00:07:36.470 --> 00:07:38.210
+Gateway berbasis kebijakan bekerja secara pribadi.
+
+00:07:38.630 --> 00:07:42.730
+Ia mencocokkan lalu lintas dengan satu aturan tetap, dan aturan tunggal itu adalah keseluruhan koneksi.
+
+00:07:43.270 --> 00:07:48.450
+Berbasis kebijakan hanya berjalan pada SKU dasar, hanya menggunakan IKV1, dan menampung satu terowongan situs ke situs.
+
+00:07:49.090 --> 00:07:52.090
+Tidak ada ruang untuk koneksi kedua, dan tidak ada ruang untuk titik ke situs.
+
+00:07:52.650 --> 00:07:54.490
+Nama-namanya menceritakan kisahnya setelah Anda mendengar cara ini.
+
+00:07:54.490 --> 00:07:59.930
+Berbasis ruta berarti, Gateway merutekan dengan melihat alamat tujuan seperti layanan pos membaca kode pos.
+
+00:08:00.470 --> 00:08:05.670
+Berbasis kebijakan berarti, Gateway merutekan dengan mencocokkan satu aturan tetap seperti penjaga meriksa daftar tunggal di satu pintu.
+
+00:08:06.210 --> 00:08:07.630
+Salah satu yang dapat ditingkatkan, dan yang lainnya tidak.
+
+00:08:08.150 --> 00:08:10.330
+Inilah sebabnya menggunakan saja berbasis ruta adalah saran setandar.
+
+00:08:10.670 --> 00:08:11.490
+Ini bukan sekadar pribansi.
+
+00:08:11.970 --> 00:08:15.730
+Ini adalah perbedaan antara Gateway yang bisa berkembang bersama Anda dan yang sudah terbatas sejak awal.
+
+00:08:16.370 --> 00:08:17.450
+Ada jebakan yang lebih serius di sini.
+
+00:08:17.450 --> 00:08:24.890
+Sejak akhir 2023, Anda bahkan tidak bisa lagi membuat Gateway berbasis kebijakan melalui portal Azure, dan Anda tidak bisa mengubahnya menjadi Gateway berbasis ruta nantinya.
+
+00:08:25.210 --> 00:08:29.570
+Jika Anda memulai dengan berbasis kebijakan dan menginginkan fitur berbasis ruta, Anda harus menghapus Gateway tersebut dan membuat.
+
+00:08:29.830 --> 00:08:33.630
+Bagian yang melegakan adalah, banyak pemula tidak perlu menyentuh opsi berbasis kebijakan sama sekali.
+
+00:08:34.310 --> 00:08:41.270
+Itu ada untuk peralatan lama yang hanya mendukung protokol lama, dan jika Anda baru memulai hari ini, Azure akan membuatkan yang berbasis ruta untuk Anda, dan Anda bisa melanjutkan pekerjaan.
+
+00:08:41.270 --> 00:08:43.770
+Jika Anda mengambil satu hal di pekerjaan ini, ambillah.
+
+00:08:44.170 --> 00:08:46.750
+Jika ragu, pilihlah berbasis ruta agar semua pintu tetap terbuka.
+
+00:08:47.530 --> 00:08:48.570
+BGP dan Active-Active
+
+00:08:48.570 --> 00:08:56.190
+Setelah perutian selesai, dua istilah berikutnya untuk dipahami adalah BGP, dan Active-Active keduanya bertujuan untuk satu hal, menjaga koneksi tetap hidup saat terjadi masalah.
+
+00:08:57.410 --> 00:09:01.010
+BGP adalah cara bagi kedua sisi tunnel untuk saling menukar informasi ruta secara otomatis.
+
+00:09:01.010 --> 00:09:09.170
+Ali Anda mengetik manual setiap rentang jaringan di kedua sisi Gateway, dan perangkat kantor Anda saling memberitahu apa yang bisa mereka jangkau dan memperbarui informasi tersebut setiap kali ada perubahan.
+
+00:09:09.170 --> 00:09:14.230
+Artinya, saat Anda menambahkan subnet baru di Azure, sisi kantor akan mengetahuinya tanpa perlu menyentuh konfigurasi.
+
+00:09:14.550 --> 00:09:18.770
+BGP didukung di semua SKU kecuali Basic, yang menjadi alasan lain mengapa Basic sebaiknya tetap di live saja.
+
+00:09:19.150 --> 00:09:23.070
+Jika Anda ingin perutian Anda berjalan otomatis, Anda butuh BGP, dan BGP tidak berjalan di SKU Basic.
+
+00:09:23.450 --> 00:09:28.730
+Bayangkan perbedaan antara buku telepon yang memperbarui dirinya sendiri dan yang harus Anda tulis ulang setiap kali ada nomor yang berubah.
+
+00:09:28.890 --> 00:09:31.950
+Dalam jaringan berkembang, Anda pasti menginginkan yang bisa memperbarui diri sendiri.
+
+00:09:32.330 --> 00:09:33.770
+Sekarang untuk bagian tentang menjaga kata-kata.
+
+00:09:33.770 --> 00:09:38.390
+VPN Gateway dibangun dari dua instans, dan secara default berjalan dalam mode aktif standby.
+
+00:09:38.910 --> 00:09:40.890
+Satu instans menangani lalu lintas, sementara yang lainnya menunggu.
+
+00:09:41.650 --> 00:09:46.350
+Jika instans aktif mati karena pemeliharaan atau kegagalan, standby akan mengambil alih dan akan ada gangguan singkat.
+
+00:09:47.010 --> 00:09:50.130
+Bagi pengguna point to set, itu berarti koneksi terputus dan mereka harus menyambung kembali.
+
+00:09:50.810 --> 00:09:51.990
+Mode aktif-aktif mengubah perhitungannya.
+
+00:09:52.550 --> 00:09:56.630
+Dalam pengaturan itu, kedua instans bekerja secara bersamaan masing-masing dengan alamat IP publik sendiri,
+
+00:09:56.790 --> 00:09:58.610
+dan lalu lintas bisa menggunakan kedua tunnel sekaligus.
+
+00:09:58.610 --> 00:10:03.170
+Ketika satu instans mati, yang lain sudah membawa lelintas, jadi gangguannya jauh lebih singkat.
+
+00:10:03.850 --> 00:10:06.010
+Ada beberapa aturan yang berlaku jika Anda menyiapkan mode aktif-aktif.
+
+00:10:06.430 --> 00:10:09.830
+Anda memerlukan dua alamat IP publik, keduanya harus SKU standar dan statis.
+
+00:10:10.390 --> 00:10:12.950
+Gateway harus berbasis root dan tidak bisa menggunakan SKU basic.
+
+00:10:13.350 --> 00:10:16.550
+Kelebihannya adalah biaya aktif-aktif sama dengan aktif standby, jadi harganya tidak berubah.
+
+00:10:16.790 --> 00:10:17.490
+Jadi harganya tidak berubah.
+
+00:10:17.690 --> 00:10:18.790
+Anda hanya perlu tambahan IP publik.
+
+00:10:19.290 --> 00:10:21.570
+Untuk desain yang paling tangguh, Anda menggabungkan kedua ujungnya.
+
+00:10:22.110 --> 00:10:27.210
+Jalankan aktif-aktif di Azure, tambahkan dua perangkat VPN lokal, dan Anda dapatkan empat terowongan yang membentuk full mesh.
+
+00:10:27.210 --> 00:10:31.070
+Itulah pengaturan yang menjaga perusahaan tetap terhubung saat perangkat keras bermasalah.
+
+00:10:31.210 --> 00:10:33.970
+Dan itulah yang membedakan antara sore yang buruk dan minggu yang buruk.
+
+00:10:34.910 --> 00:10:36.450
+VPN Gateway versus Express Route
+
+00:10:36.450 --> 00:10:41.010
+Segala hal sejauh ini mengarah pada satu pertanyaan jujur, yang cepat atau lambat ditanyakan setiap pemula.
+
+00:10:41.350 --> 00:10:44.450
+Apakah ini alatnya tepat atau haruskah mereka langsung menggunakan Express Route?
+
+00:10:45.290 --> 00:10:46.970
+Perbedaan intinya bisa dijelaskan dalam satu baris.
+
+00:10:47.230 --> 00:10:49.790
+VPN Gateway membangun terowongannya tepat melintasi internet publik,
+
+00:10:49.970 --> 00:10:53.690
+sedangkan Express Route membangun koneksi pribadi khusus melalui penyedia konektivitas.
+
+00:10:53.690 --> 00:10:58.190
+Lalu lintas Anda di Express Route tidak pernah melintasi internet terbuka sama sekali, dan itulah intinya.
+
+00:10:58.590 --> 00:10:59.890
+Jalur pribadi kan Anda manfaat nyata.
+
+00:11:01.230 --> 00:11:04.550
+Keandalan lebih tinggi, kecepatan lebih konsisten, keaman lebih baik,
+
+00:11:04.750 --> 00:11:09.370
+dan opsi bandwidth dari 50 Mbps hingga 10 Gbps dengan Express Route Direct yang bahkan lebih tinggi lagi.
+
+00:11:09.370 --> 00:11:15.310
+Jika bisnis Anda bergantung pada performa yang dapat diprediksi ke Azure, konsistensi tersebut adalah nilai jualnya.
+
+00:11:15.850 --> 00:11:19.350
+Satu ditambing orang di sini, Express Route tidak menggantikan koneksi internet normal Anda.
+
+00:11:20.050 --> 00:11:23.310
+Ini menambahkan jalur pribadi kedua, yang dicadangkan untuk cloud Microsoft,
+
+00:11:23.450 --> 00:11:25.550
+sementara semua hal lain tetap mengalir seperti biasa.
+
+00:11:26.290 --> 00:11:27.290
+Tentu saja ini tidak gratis.
+
+00:11:27.750 --> 00:11:31.390
+Express Route, biayanya lebih mahal, lebih lama untuk diatur karena melibatkan penyedia,
+
+00:11:31.570 --> 00:11:32.810
+dan menambahkan mitra keberencanaan.
+
+00:11:33.030 --> 00:11:36.010
+Bagi pemula yang menjalankan kecil, itu biasanya berlebihan.
+
+00:11:36.550 --> 00:11:37.970
+Jadi saran jujur saya adalah sebagai berikut.
+
+00:11:37.970 --> 00:11:41.550
+Mulailah dengan VPN Gateway, kecuali Anda benar-benar membutuhkan tautan pribadi
+
+00:11:41.550 --> 00:11:43.150
+dengan bandwidth tinggi yang dapat diprediksi.
+
+00:11:43.670 --> 00:11:45.290
+Ini lebih murah, lebih cepat disiapkan,
+
+00:11:45.450 --> 00:11:47.810
+dan mencakup sebagian besar situasi yang dihadapi banyak orang.
+
+00:11:48.150 --> 00:11:50.450
+Dan bagian yang menariknya adalah, Anda tidak harus memiliki untuk selamat.
+
+00:11:50.830 --> 00:11:53.270
+Express Route dan VPN Gateway dapat hidup berdampingan
+
+00:11:53.270 --> 00:11:55.370
+yang berarti Anda bisa menjalankan VPN side-to-side
+
+00:11:55.370 --> 00:11:57.850
+sebagai jalur failover aman di belakang sirkuit Express Route Anda.
+
+00:11:58.670 --> 00:12:01.030
+Saat tautan pribadi bermasalah, terawang tersebut akan mengambil.
+
+00:12:01.650 --> 00:12:04.090
+Pemecahan masalah umum, bahkan pilihan yang tempat pun bisa rusak.
+
+00:12:04.530 --> 00:12:07.350
+Jadi mari kita bahas beberapa hal yang menyebabkan sebagian besar masalah.
+
+00:12:07.350 --> 00:12:09.350
+Bagian yang mengembirkan adalah bahwa masalah ini
+
+00:12:09.350 --> 00:12:11.170
+biasanya hanya karena satu pengaturan, bukan pembangun.
+
+00:12:11.610 --> 00:12:13.630
+Kesalahan pembelan paling umum adalah pada Gateway Subnet.
+
+00:12:14.170 --> 00:12:15.610
+Namanya harus persis Gateway Subnet,
+
+00:12:15.950 --> 00:12:18.130
+dan Anda tidak bisa melampirkan user-defined route
+
+00:12:18.130 --> 00:12:19.750
+atau Network Security Group ke dalamnya.
+
+00:12:20.370 --> 00:12:22.410
+Saat Anda melakukannya, Gateway bisa gagal aktif,
+
+00:12:22.690 --> 00:12:24.750
+dan pesan kesalahannya jarang menjelaskan alasannya.
+
+00:12:25.630 --> 00:12:27.770
+Selanjutnya, tetap aktifkan propagasi rute BGP tersebut.
+
+00:12:28.230 --> 00:12:29.630
+Ini terdengar seperti taman opsional padahal tidak.
+
+00:12:30.230 --> 00:12:31.970
+Jika dimatikan, Gateway akan berarti berfungsi,
+
+00:12:31.970 --> 00:12:33.510
+lalu mencoba menyebab mengumumum kegaganan.
+
+00:12:33.510 --> 00:12:35.870
+Kunci pre-share yang tidak cocok atau ketidakcocokan
+
+00:12:35.870 --> 00:12:39.050
+antara kebijakan IPsec dan IK di kedua sisi akan mencegah tunnel aktif.
+
+00:12:39.430 --> 00:12:41.290
+Tak, kedua sisi harus menyepakkan teaturan yang sama.
+
+00:12:41.770 --> 00:12:44.310
+Ruang alamat yang tumpang tindih, lebih rumit, dan menyebalkan.
+
+00:12:44.790 --> 00:12:47.530
+Jika jaringan Azure dan jaringan kantor Anda menggunakan rentang yang sama,
+
+00:12:47.730 --> 00:12:50.170
+perutean menjadi bingung dan lalu lintas tidak mengarah kemanapun.
+
+00:12:50.850 --> 00:12:51.610
+Untuk point to side,
+
+00:12:51.950 --> 00:12:54.850
+penyebab umumnya adalah sertifikat kedaluarsa dan masalah profil klien.
+
+00:12:55.550 --> 00:12:57.570
+Biasanya membuat ulang profil klien akan memperbaikinya.
+
+00:12:57.570 --> 00:12:59.570
+Kebiasaan yang baik adalah melakukan pengujian serap.
+
+00:12:59.930 --> 00:13:01.170
+Konfirmasi subnet terlebih dahulu,
+
+00:13:01.310 --> 00:13:03.030
+lalu perutean, kemudian kunci dan kebijakan,
+
+00:13:03.130 --> 00:13:03.970
+dan terakhir rentang alamat.
+
+00:13:04.430 --> 00:13:06.410
+Bekerja sesuai urutan tersebut menyelamatkan Anda
+
+00:13:06.410 --> 00:13:09.210
+dari mencari masalah sertifikat padahal masalah sebenarnya adalah nama subnet.
+
+00:13:09.550 --> 00:13:11.450
+Semua ini tidak menakutkan setelah Anda tahu di mana mencari.
+
+00:13:11.810 --> 00:13:14.850
+Periksa nama subnet, propagasi rute, kunci, kebijakan, dan rentang alamat,
+
+00:13:14.930 --> 00:13:17.930
+maka Anda akan menyelesaikan sebagian besar masalah tunnel sebelum makan siang.
+
+00:13:18.930 --> 00:13:20.230
+Rekap dan pertanyaan terbuka.
+
+00:13:20.710 --> 00:13:21.330
+Jadi kita rangkum semua.
+
+00:13:21.810 --> 00:13:24.130
+Gateway VPN Azure adalah tunnel ter-enkripsi
+
+00:13:24.130 --> 00:13:25.730
+antara jaringan Azure Anda dan tempat lain,
+
+00:13:27.570 --> 00:13:30.210
+di dalam subnet bernama gateway subnet, bernama gateway subnet.
+
+00:13:30.550 --> 00:13:31.690
+Site-to-site menghubungkan seluruh jaringan.
+
+00:13:32.090 --> 00:13:33.330
+Point-to-site menghubungkan satu orang.
+
+00:13:33.770 --> 00:13:36.330
+Dan SKU yang Anda pilih menentukan kecepatan serta jumlah tunnel Anda.
+
+00:13:36.790 --> 00:13:39.430
+Route-based adalah pilihan default karena memberikan PGP,
+
+00:13:39.610 --> 00:13:40.890
+banyak tunnel, dan point-to-site,
+
+00:13:40.990 --> 00:13:43.810
+serta aktif-aktif menjaga Anda tetap terhubung saat satu instance mati.
+
+00:13:44.310 --> 00:13:46.710
+Jika Anda membutuhkan tautan pribadi dengan bandwidth tinggi,
+
+00:13:46.930 --> 00:13:47.690
+gunakanlah ExpressRoute.
+
+00:13:48.030 --> 00:13:49.630
+Sekarang saya ingin meninggalkan satu pertanyaan
+
+00:13:49.630 --> 00:13:51.570
+dan ini yang paling penting untuk pengaturan Anda sendiri.
+
+00:13:52.410 --> 00:13:54.570
+Jika Anda harus menghubungkan dunia Anda ke Azure besok,
+
+00:13:54.570 --> 00:13:56.470
+apakah Anda akan menghubungkan tempat atau orang?

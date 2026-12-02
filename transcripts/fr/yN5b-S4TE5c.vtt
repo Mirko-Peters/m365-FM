@@ -1,0 +1,2650 @@
+WEBVTT
+
+00:00:00.290 --> 00:00:06.130
+Bienvenue dans le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:07.010 --> 00:00:08.350
+Ouverture, la dynamique du moment.
+
+00:00:10.070 --> 00:00:11.930
+365 doit s'exprimer en 100 mots.
+
+00:00:12.630 --> 00:00:16.630
+Ce qui se passe lorsqu'un bon de commande est confirmé, qu'un paiement est publié ou qu'une approbation est terminée.
+
+00:00:16.950 --> 00:00:24.930
+Une personne extérieure à Dynamics 365 doit le savoir, mais trop souvent, l'étape suivante dépend d'une personne qui consulte un écran, envoie un email ou demande si cela s'est déjà produit.
+
+00:00:26.030 --> 00:00:28.570
+C'est l'ancienne méthode. Les événements commerciaux changent complètement la donne.
+
+00:00:28.570 --> 00:00:32.210
+Considérez-les comme Dynamics 365 levant la main au moment où le travail change.
+
+00:00:32.530 --> 00:00:36.910
+Je suis Mirko Peters de M365FM, et dans cette pépite de connaissances, nous allons aborder le sujet en longueur éclair.
+
+00:00:37.510 --> 00:00:43.210
+Qu'est-ce qui déclenche un événement ? Où va son message ? Ce que contient ce message ? Et comment une autre équipe ou un autre système peut agir en conséquence ?
+
+00:00:43.210 --> 00:00:45.110
+Pourquoi les événements commerciaux existent-ils ?
+
+00:00:45.110 --> 00:00:48.510
+520 mots. Imaginez un système d'entrepôt attendant une commande confirmée.
+
+00:00:49.330 --> 00:00:54.410
+Sans événements commerciaux, ce système d'entrepôt pourrait continuer à demander à Dynamics 365 de nouvelles commandes confirmées.
+
+00:00:54.750 --> 00:00:58.550
+Il redemande quelques minutes plus tard, puis tout au long de la journée. C'est ce qu'on appelle une interrogation.
+
+00:00:58.570 --> 00:01:02.770
+L'interrogation n'est pas toujours heureuse. Parfois, un système n'a pas d'autre moyen de vérifier les modifications,
+
+00:01:03.510 --> 00:01:05.650
+mais cela crée une conversation inutile lorsque rien ne s'est produit.
+
+00:01:06.370 --> 00:01:10.430
+Un système demande. Dynamics 365 répond non. Quelques minutes plus tard, il redemande.
+
+00:01:11.310 --> 00:01:14.410
+Pendant ce temps, des processus par l'eau s'exécutent en arrière-plan pour effectuer ces vérifications.
+
+00:01:15.150 --> 00:01:18.250
+Quelqu'un doit les configurer, les surveiller et enquêter lorsqu'il cesse de fonctionner.
+
+00:01:18.810 --> 00:01:22.750
+L'entrepôt peut attendre la prochaine vérification planifiée, même si la confirmation de la commande a eu lieu il y a quelques instants.
+
+00:01:22.750 --> 00:01:26.190
+C'est comme appeler un magasin toutes les 5 minutes pour demander si votre livraison est arrivée.
+
+00:01:27.330 --> 00:01:29.690
+La plupart des appels se terminent par la même réponse. Pas encore.
+
+00:01:30.330 --> 00:01:31.790
+Les événements commerciaux utilisent un modèle différent.
+
+00:01:32.150 --> 00:01:37.630
+Au lieu que le système externe demande constamment, Dynamics 365 envoie une notification lorsque l'action commerciale a effectivement lieu.
+
+00:01:38.310 --> 00:01:40.270
+La commande est confirmée, un message est donc envoyé.
+
+00:01:40.590 --> 00:01:42.730
+Une approbation de flux de travail est terminée, un message est donc envoyé.
+
+00:01:43.030 --> 00:01:44.730
+Un paiement est enregistré, un message est donc envoyé.
+
+00:01:45.090 --> 00:01:46.850
+C'est du travail piloté par les événements en langage clair.
+
+00:01:47.270 --> 00:01:48.770
+L'événement est l'action commerciale terminée.
+
+00:01:48.770 --> 00:01:52.370
+Il agit comme un signal indiquant à un autre système ou processus qu'il peut désormais faire sa part.
+
+00:01:52.910 --> 00:01:54.170
+Voici une façon simple de l'imaginer.
+
+00:01:54.410 --> 00:01:56.370
+Imaginez Dynamics 365 comme un grand immeuble bio.
+
+00:01:57.250 --> 00:02:00.290
+A l'intérieur, les employés travaillent dans les domaines des achats, de la finance, des ventes et de la production.
+
+00:02:01.010 --> 00:02:06.670
+A l'extérieur du bâtiment, vous pouvez avoir un système d'entrepôt, un portail fournisseur, une application d'expédition ou un outil qui envoie des messages aux équipes.
+
+00:02:07.590 --> 00:02:12.770
+Avant les événements commerciaux, chaque groupe extérieur peut se rendre à la réception pour demander si quelque chose de nouveau s'est produit ou...
+
+00:02:13.290 --> 00:02:14.150
+Cela devient vite la somme.
+
+00:02:14.410 --> 00:02:16.690
+Lors des événements commerciaux, la réception reçoit des instructions claires.
+
+00:02:16.690 --> 00:02:19.430
+Lorsqu'une livraison arrive à l'entrepôt, appelez l'entrepôt.
+
+00:02:20.090 --> 00:02:22.410
+Lorsqu'un document est approuvé pour la finance, informez-en la finance.
+
+00:02:22.990 --> 00:02:24.730
+Personne n'a besoin de revenir sans cesse juste pour vérifier.
+
+00:02:25.070 --> 00:02:27.490
+Le message ne quille le bâtiment que lorsqu'il y a quelque chose qui mérite d'être signalé.
+
+00:02:27.970 --> 00:02:32.570
+Cela ne signifie pas que les événements commerciaux déplacent toutes les données de Dynamics 365 vers un autre système.
+
+00:02:33.290 --> 00:02:34.990
+Ils ne remplacent pas une exportation complète des données.
+
+00:02:35.390 --> 00:02:37.510
+Ils ne sont pas destinés à envoyer de grandes quantités d'informations.
+
+00:02:38.090 --> 00:02:39.130
+Leur travail est beaucoup plus ciblé.
+
+00:02:39.870 --> 00:02:41.170
+Ils annoncent qu'une action commerciale a eu lieu.
+
+00:02:41.170 --> 00:02:43.470
+Un système récepteur peut alors décider quoi faire.
+
+00:02:43.990 --> 00:02:48.710
+Il peut envoyer une alerte, démarrer un workflow, rechercher plus de détails ou transférer le travail à un autre système d'entreprise.
+
+00:02:49.510 --> 00:02:52.930
+Ne confondez pas un événement commercial avec une notification normale dans Dynamics 365.
+
+00:02:53.710 --> 00:02:56.830
+Une notification utilisateur est destinée à une personne utilisant Dynamics 365.
+
+00:02:57.350 --> 00:03:00.730
+Elle peut vous indiquer qu'une tâche nécessite votre attention ou qu'un élément de workflow a atteint votre fil d'attente.
+
+00:03:01.810 --> 00:03:04.110
+Elle apparaît dans l'application ou peut-être sous la forme d'une alerte familière.
+
+00:03:04.610 --> 00:03:05.970
+Un événement commercial parle vers l'extérieur.
+
+00:03:06.370 --> 00:03:10.030
+Son public est un service externe, une autre application ou un processus automatisé.
+
+00:03:10.030 --> 00:03:12.350
+Il ne cherche pas seulement à attirer l'attention de quelqu'un.
+
+00:03:12.810 --> 00:03:14.870
+Il envoie à un autre système un signal clair auquel il peut répondre.
+
+00:03:15.490 --> 00:03:17.070
+Cette différence change la question que vous posez.
+
+00:03:17.510 --> 00:03:19.530
+Au lieu de demander comment rappeler à quelqu'un de vérifier cela,
+
+00:03:19.650 --> 00:03:23.030
+vous pouvez demander ce qui doit se passer automatiquement une fois cette action commerciale terminée.
+
+00:03:24.250 --> 00:03:27.870
+Par exemple, un bon de commande confirmé devrait indiquer à l'entrepôt de se préparer à recevoir les stocks entrants.
+
+00:03:28.230 --> 00:03:30.590
+Une demande approuvée devrait lancer une tâche dans un autre système.
+
+00:03:31.470 --> 00:03:33.930
+Par exemple, un paiement validé devrait informer une équipe du service client
+
+00:03:33.930 --> 00:03:36.590
+sans que personne n'ouvre d'Anix 365 et ne copie les détails dans un email.
+
+00:03:37.030 --> 00:03:37.430
+Dans un email.
+
+00:03:37.430 --> 00:03:39.790
+Le travail humain ne disparaît pas comme par magie.
+
+00:03:39.990 --> 00:03:42.970
+Mais les vérifications, les relances et les transferts manuels répétés peuvent disparaître
+
+00:03:42.970 --> 00:03:44.870
+car le système envoie la notification au bon moment.
+
+00:03:45.350 --> 00:03:49.690
+Alors, qu'est-ce qui sort exactement de Danix 365 lorsqu'un événement se déclenche ?
+
+00:03:49.690 --> 00:03:50.750
+Nous allons aborder ce sujet plus loin.
+
+00:03:51.170 --> 00:03:53.430
+Que contient réellement un événement métier ?
+
+00:03:53.430 --> 00:03:55.930
+Alors, que contient exactement un événement métier ?
+
+00:03:55.930 --> 00:03:56.970
+Voici la définition la plus simple.
+
+00:03:57.330 --> 00:03:58.710
+Un événement métier est un message structuré
+
+00:03:58.710 --> 00:04:00.930
+qui indique à un autre système qu'une action métier terminée s'est produite.
+
+00:04:00.930 --> 00:04:04.070
+Cette expression « action métier terminée » est importante
+
+00:04:04.070 --> 00:04:06.110
+car elle permet de garder un sens clair et précis.
+
+00:04:06.670 --> 00:04:08.550
+Le message n'essaie pas de vous donner l'historique complet
+
+00:04:08.550 --> 00:04:10.450
+de vos processus d'achat, de finances ou de production.
+
+00:04:11.030 --> 00:04:13.390
+Il signale simplement un moment spécifique au sein de ce processus.
+
+00:04:14.250 --> 00:04:15.550
+Une approbation de workflow est terminée,
+
+00:04:15.950 --> 00:04:17.010
+un bon de commande est confirmé,
+
+00:04:17.110 --> 00:04:19.750
+une facture est publiée ou un ordre de fabrication change de statut.
+
+00:04:19.750 --> 00:04:23.150
+Chacun de ces moments peut devenir un événement métier
+
+00:04:23.150 --> 00:04:25.430
+lorsque Dynamics 365 inclut cet événement
+
+00:04:25.430 --> 00:04:26.810
+et que vous choisissez de l'activer.
+
+00:04:27.470 --> 00:04:28.710
+Considérez-le comme un bref bon de livraison.
+
+00:04:29.190 --> 00:04:31.130
+Le bon n'envoie pas le contenu complet de l'entrepôt.
+
+00:04:31.610 --> 00:04:33.350
+Il indique quelle livraison est arrivée quand elle est arrivée
+
+00:04:33.350 --> 00:04:34.910
+et suffisamment de détails pour que la bonne personne
+
+00:04:34.910 --> 00:04:36.610
+ou le bon système puisse trouver les enregistrements associés.
+
+00:04:37.490 --> 00:04:39.610
+C'est cette focalisation qui rend les événements métiers utiles.
+
+00:04:40.130 --> 00:04:41.810
+Si un autre système a besoin d'une copie complète
+
+00:04:41.810 --> 00:04:43.150
+de milliers de commandes, de fichiers volumineux
+
+00:04:43.150 --> 00:04:44.130
+ou d'une liste entière de clients,
+
+00:04:44.230 --> 00:04:45.530
+vous avez besoin d'un autre type d'intégration.
+
+00:04:46.190 --> 00:04:47.290
+Les événements métiers ne sont pas conçus
+
+00:04:47.290 --> 00:04:49.170
+comme un outil d'exportation de données générales.
+
+00:04:49.250 --> 00:04:50.210
+Ils envoient un petit message opportun
+
+00:04:50.210 --> 00:04:52.010
+qui permet au processus suivant de démarrer immédiatement.
+
+00:04:53.030 --> 00:04:54.090
+Maintenant, où trouver les événements
+
+00:04:54.090 --> 00:04:57.170
+que Dynamics 365 s'est déjà envoyés ?
+
+00:04:57.170 --> 00:04:58.830
+Vous commencez dans le catalogue des événements métiers
+
+00:04:58.830 --> 00:05:00.350
+que vous pouvez trouver sous Administration Système
+
+00:05:00.350 --> 00:05:01.790
+puis Configuration puis Événements métiers.
+
+00:05:02.270 --> 00:05:03.770
+Le catalogue est votre tableau d'affichage.
+
+00:05:04.250 --> 00:05:05.810
+Il répertorie les événements métiers disponibles
+
+00:05:05.810 --> 00:05:07.270
+dans votre environnement finance et opération
+
+00:05:07.270 --> 00:05:08.850
+ainsi que la description et les champs
+
+00:05:08.850 --> 00:05:10.090
+que chaque événement peut envoyer.
+
+00:05:10.610 --> 00:05:12.330
+Vous n'avez pas besoin de deviner les noms des événements
+
+00:05:12.330 --> 00:05:13.610
+car vous pouvez filtrer le catalogue
+
+00:05:13.610 --> 00:05:15.370
+par catégorie ID d'événements ou non.
+
+00:05:15.370 --> 00:05:18.110
+Les événements de Workflow se trouvent dans la catégorie Workflow
+
+00:05:18.110 --> 00:05:20.310
+tandis que les événements d'autres parties de Dynamics 365
+
+00:05:20.310 --> 00:05:21.850
+se trouvent dans le module Associé.
+
+00:05:22.210 --> 00:05:23.750
+Cela vous offre un moyen pratique de faire une recherche
+
+00:05:23.750 --> 00:05:25.750
+lorsque quelqu'un demande s'ils pourront envoyer un message
+
+00:05:25.750 --> 00:05:26.570
+lorsque cela se produit.
+
+00:05:27.870 --> 00:05:28.870
+Commencez par l'action métier
+
+00:05:28.870 --> 00:05:30.510
+puis recherchez-la dans le catalogue.
+
+00:05:31.030 --> 00:05:32.170
+Un événement qui apparaît dans le catalogue
+
+00:05:32.170 --> 00:05:33.630
+ne signifie pas que Dynamics 365
+
+00:05:33.630 --> 00:05:34.670
+commence à l'envoyer immédiatement.
+
+00:05:35.170 --> 00:05:36.670
+Les événements sont inactifs par défaut.
+
+00:05:37.210 --> 00:05:38.010
+Cela vous donne le contrôle
+
+00:05:38.010 --> 00:05:39.610
+car votre système ne doit pas envoyer de message
+
+00:05:39.610 --> 00:05:40.870
+simplement parce que quelqu'un a remarqué
+
+00:05:40.870 --> 00:05:41.790
+un nom d'événement intéressant.
+
+00:05:42.410 --> 00:05:43.210
+Vous choisissez l'événement
+
+00:05:43.210 --> 00:05:45.210
+puis l'activer pour les entreprises auxquelles il appartient.
+
+00:05:46.250 --> 00:05:48.550
+Dans Dynamics 365 Finance and Operations
+
+00:05:48.550 --> 00:05:50.450
+une entité juridique est généralement
+
+00:05:50.450 --> 00:05:51.890
+une entreprise au sein de votre environnement.
+
+00:05:52.570 --> 00:05:53.970
+Votre entreprise britannique peut avoir besoin
+
+00:05:53.970 --> 00:05:55.530
+d'un événement pour les bons de commande confirmés
+
+00:05:55.530 --> 00:05:56.950
+tandis que votre entreprise américaine
+
+00:05:56.950 --> 00:05:57.810
+suit un processus différent.
+
+00:05:58.330 --> 00:05:59.290
+Vous pouvez activer l'événement
+
+00:05:59.290 --> 00:06:00.610
+pour les entités juridiques sélectionnées.
+
+00:06:01.010 --> 00:06:02.850
+Si toutes les entreprises suivent le même processus
+
+00:06:02.850 --> 00:06:04.810
+vous pouvez l'activer pour toutes les entités juridiques.
+
+00:06:05.510 --> 00:06:06.630
+Une fois que vous avez activé un événement
+
+00:06:06.630 --> 00:06:08.270
+Dynamics 365 peut préparer un message
+
+00:06:08.270 --> 00:06:09.450
+chaque fois que cette action métier se produit
+
+00:06:09.450 --> 00:06:11.290
+dans là où les entreprises sélectionnaient, sélectionnaient.
+
+00:06:11.630 --> 00:06:12.710
+Ce message est d'appeler la charge utile.
+
+00:06:13.210 --> 00:06:14.510
+La charge utile peut paraître technique
+
+00:06:14.510 --> 00:06:16.390
+mais imaginez une enveloppe contenant un formulaire.
+
+00:06:16.990 --> 00:06:18.450
+L'enveloppe est envoyée au système de réception
+
+00:06:18.450 --> 00:06:19.810
+et le formulaire contient des champs
+
+00:06:19.810 --> 00:06:21.490
+nommés que le système de réception peut lire.
+
+00:06:22.070 --> 00:06:23.910
+Dynamics 365 envoie ces informations
+
+00:06:23.910 --> 00:06:25.710
+au format JSON JavaScript Object Notation.
+
+00:06:26.130 --> 00:06:27.550
+Vous n'avez pas besoin d'écrire du JSON à la main
+
+00:06:27.550 --> 00:06:28.450
+pour comprendre le principe.
+
+00:06:28.990 --> 00:06:30.610
+Le JSON étiquette chaque élément d'information
+
+00:06:30.610 --> 00:06:32.450
+afin qu'une autre application puisse distinguer
+
+00:06:32.450 --> 00:06:33.110
+une valeur d'une autre.
+
+00:06:33.790 --> 00:06:35.190
+Un message peut inclure le nom de l'événement,
+
+00:06:35.390 --> 00:06:37.370
+l'entité juridique, une heure, une référence de commande
+
+00:06:37.370 --> 00:06:38.090
+et un numéro de contrôle
+
+00:06:38.090 --> 00:06:39.130
+qui aide l'application réceptrice
+
+00:06:39.130 --> 00:06:40.190
+à repérer une livraison en double.
+
+00:06:40.190 --> 00:06:42.630
+Les champs exacts dépendent de l'événement
+
+00:06:42.630 --> 00:06:43.930
+et c'est pourquoi le catalogue vous permet
+
+00:06:43.930 --> 00:06:45.130
+de télécharger un schéma JSON.
+
+00:06:45.770 --> 00:06:47.190
+Un schéma est le format convenu pour le message.
+
+00:06:47.630 --> 00:06:49.550
+Il indique à la personne qui établit la connexion externe
+
+00:06:49.550 --> 00:06:50.430
+quels champs peuvent arriver
+
+00:06:50.430 --> 00:06:51.690
+et comment le message est présenté.
+
+00:06:52.370 --> 00:06:53.410
+Cela élimine beaucoup de conjectures.
+
+00:06:53.770 --> 00:06:55.690
+Un flux Power Automate, une application personnalisée
+
+00:06:55.690 --> 00:06:57.130
+ou un processus basé sur Azure
+
+00:06:57.130 --> 00:06:58.570
+peut utiliser ce schéma pour lire correctement
+
+00:06:58.570 --> 00:06:59.130
+le message entrant
+
+00:06:59.130 --> 00:07:00.310
+au lieu d'espérer qu'un numéro de commande
+
+00:07:00.310 --> 00:07:01.850
+ou un ID d'approbation apparaisse là où il s'y attend.
+
+00:07:02.050 --> 00:07:02.770
+Apparaisse là où il s'y attend.
+
+00:07:03.090 --> 00:07:04.030
+L'événement fournit le fait
+
+00:07:04.030 --> 00:07:06.150
+et la charge utile fournit les détails nécessaires
+
+00:07:06.150 --> 00:07:06.930
+pour gérer ce fait.
+
+00:07:07.570 --> 00:07:08.310
+Un message n'est utile
+
+00:07:08.310 --> 00:07:09.250
+que s'il parvient au bon endroit.
+
+00:07:10.030 --> 00:07:10.750
+Point de terminaison
+
+00:07:10.750 --> 00:07:11.990
+où le message est envoyé.
+
+00:07:12.590 --> 00:07:13.250
+Un point de terminaison
+
+00:07:13.250 --> 00:07:14.050
+est l'adresse de livraison
+
+00:07:14.050 --> 00:07:14.850
+d'un événement commercial.
+
+00:07:15.470 --> 00:07:17.490
+Dynamics 365 sait qu'une action s'est produite
+
+00:07:17.490 --> 00:07:18.170
+et prépare le message
+
+00:07:18.170 --> 00:07:19.530
+mais il a toujours besoin d'une destination.
+
+00:07:20.590 --> 00:07:21.390
+Un point de terminaison
+
+00:07:21.390 --> 00:07:22.010
+indique au système
+
+00:07:22.010 --> 00:07:22.870
+où ce message doit aller
+
+00:07:22.870 --> 00:07:23.970
+tout comme une étiquette d'expédition
+
+00:07:23.970 --> 00:07:24.730
+indique à un transporteur
+
+00:07:24.730 --> 00:07:25.870
+quelle porte doit recevoir un colis.
+
+00:07:27.010 --> 00:07:28.630
+Le colis porte la même référence de commande
+
+00:07:28.630 --> 00:07:29.590
+et les mêmes détails d'événement
+
+00:07:29.590 --> 00:07:30.670
+mais la porte change
+
+00:07:30.670 --> 00:07:32.030
+en fonction de la personne qui doit agir.
+
+00:07:32.590 --> 00:07:33.370
+Pour de nombreuses équipes
+
+00:07:33.370 --> 00:07:35.070
+Power Automate est la première porte la plus simple.
+
+00:07:35.610 --> 00:07:37.010
+Il connecte Dynamics 365
+
+00:07:37.010 --> 00:07:38.370
+aux outils que les gens utilisent déjà
+
+00:07:38.370 --> 00:07:39.710
+tels qu'Outlook, Teams, SharePoint
+
+00:07:39.710 --> 00:07:40.630
+et les demandes d'approbation.
+
+00:07:41.270 --> 00:07:42.830
+Imaginez qu'un bon de commande soit confirmé
+
+00:07:42.830 --> 00:07:44.250
+et que le responsable des achats
+
+00:07:44.250 --> 00:07:45.350
+doivent le savoir immédiatement.
+
+00:07:45.870 --> 00:07:46.490
+Flux Power Automate
+
+00:07:46.490 --> 00:07:47.570
+peut recevoir l'événement commercial
+
+00:07:47.570 --> 00:07:48.310
+et publier un message
+
+00:07:48.310 --> 00:07:49.050
+dans un canal Teams
+
+00:07:49.050 --> 00:07:49.710
+envoyer un email
+
+00:07:49.710 --> 00:07:50.290
+créer une tâche
+
+00:07:50.290 --> 00:07:51.230
+ou lancer une approbation
+
+00:07:51.230 --> 00:07:52.170
+ou lancer une approbation.
+
+00:07:52.290 --> 00:07:52.730
+Vous n'avez pas besoin
+
+00:07:52.730 --> 00:07:53.810
+de créer une application distincte
+
+00:07:53.810 --> 00:07:54.410
+pour chaque transfert.
+
+00:07:54.650 --> 00:07:55.890
+Power Automate fonctionne bien
+
+00:07:55.890 --> 00:07:56.710
+lorsque l'étape suivante
+
+00:07:56.710 --> 00:07:57.510
+implique des personnes
+
+00:07:57.510 --> 00:07:58.810
+des outils Microsoft courants
+
+00:07:58.810 --> 00:07:59.950
+ou une règle simple.
+
+00:07:59.950 --> 00:08:01.670
+Un flux peut lire les données
+
+00:08:01.670 --> 00:08:02.330
+entrant décidées
+
+00:08:02.330 --> 00:08:03.110
+qui doit les recevoir
+
+00:08:03.110 --> 00:08:04.030
+et envoyer un message
+
+00:08:04.030 --> 00:08:04.750
+avec les détails
+
+00:08:04.750 --> 00:08:05.730
+dont cette personne a besoin.
+
+00:08:06.270 --> 00:08:06.990
+Peut également se connecter
+
+00:08:06.990 --> 00:08:07.450
+à d'autres services.
+
+00:08:07.970 --> 00:08:08.390
+Par exemple,
+
+00:08:08.530 --> 00:08:09.310
+un événement de workflow
+
+00:08:09.310 --> 00:08:10.750
+peut arriver de Dynamics 365
+
+00:08:10.750 --> 00:08:11.530
+Power Automate
+
+00:08:11.530 --> 00:08:12.530
+peut ensuite envoyer une carte
+
+00:08:12.530 --> 00:08:14.070
+d'approbation à un responsable.
+
+00:08:14.710 --> 00:08:15.530
+Le responsable répond
+
+00:08:15.530 --> 00:08:16.470
+depuis Teams ou par email.
+
+00:08:16.770 --> 00:08:17.850
+Et le processus peut se poursuivre
+
+00:08:17.850 --> 00:08:18.470
+sans que cette personne
+
+00:08:18.470 --> 00:08:19.230
+ait à chercher dans les menus
+
+00:08:19.230 --> 00:08:20.150
+de Dynamics 365.
+
+00:08:20.710 --> 00:08:21.390
+Cela permet de maintenir
+
+00:08:21.390 --> 00:08:22.190
+le transfert à proximité
+
+00:08:22.190 --> 00:08:22.810
+de l'endroit où les personnes
+
+00:08:22.810 --> 00:08:23.310
+effectuent leur travail.
+
+00:08:23.550 --> 00:08:24.450
+Certaines connexions nécessitent
+
+00:08:24.450 --> 00:08:25.550
+un itinéraire de livraison plus fort
+
+00:08:25.550 --> 00:08:26.270
+car elles relient les systèmes
+
+00:08:26.270 --> 00:08:26.650
+d'entreprises
+
+00:08:26.650 --> 00:08:27.290
+et pas seulement les personnes.
+
+00:08:27.550 --> 00:08:28.170
+C'est là qu'intervient
+
+00:08:28.170 --> 00:08:28.950
+Azure Service Bus.
+
+00:08:29.410 --> 00:08:30.410
+Azure Service Bus vous propose
+
+00:08:30.410 --> 00:08:30.970
+des files d'attente
+
+00:08:30.970 --> 00:08:31.470
+et des rubriques.
+
+00:08:32.150 --> 00:08:32.930
+Une file d'attente fonctionne
+
+00:08:32.930 --> 00:08:33.870
+comme une file d'attente unique
+
+00:08:33.870 --> 00:08:35.630
+où Dynamics 365 place un message
+
+00:08:35.630 --> 00:08:36.750
+et l'application réceptrice
+
+00:08:36.750 --> 00:08:37.730
+le récupère lorsqu'il est prêt.
+
+00:08:38.590 --> 00:08:39.110
+Cela est utile
+
+00:08:39.110 --> 00:08:40.130
+lorsqu'un système d'entrepôt,
+
+00:08:40.230 --> 00:08:40.990
+un portail fournisseur
+
+00:08:40.990 --> 00:08:42.010
+ou une autre application métier
+
+00:08:42.010 --> 00:08:42.690
+a besoin de temps
+
+00:08:42.690 --> 00:08:43.570
+pour traiter chaque message
+
+00:08:43.570 --> 00:08:44.090
+sans le perdre.
+
+00:08:44.570 --> 00:08:45.430
+L'application réceptrice
+
+00:08:45.430 --> 00:08:46.070
+n'a pas besoin de répondre
+
+00:08:46.070 --> 00:08:46.970
+à la seconde exacte
+
+00:08:46.970 --> 00:08:48.810
+où Dynamics 365 envoie l'événement.
+
+00:08:49.430 --> 00:08:50.670
+Une rubrique fonctionne différemment
+
+00:08:50.670 --> 00:08:51.790
+car elle permet à un message
+
+00:08:51.790 --> 00:08:52.330
+en train d'atteindre
+
+00:08:52.330 --> 00:08:53.630
+plusieurs destinataires intéressés.
+
+00:08:54.570 --> 00:08:55.470
+Un système peut surveiller
+
+00:08:55.470 --> 00:08:56.210
+les événements d'achat
+
+00:08:56.210 --> 00:08:56.970
+tandis qu'un autre
+
+00:08:56.970 --> 00:08:58.110
+surveille les événements financiers
+
+00:08:58.110 --> 00:08:59.510
+et chacun ne peut recevoir
+
+00:08:59.510 --> 00:09:00.010
+que les messages
+
+00:09:00.010 --> 00:09:00.630
+dont il a besoin.
+
+00:09:01.370 --> 00:09:02.170
+Pensez à une salle de colis
+
+00:09:02.170 --> 00:09:03.130
+dans un grand immeuble de bureau.
+
+00:09:03.710 --> 00:09:04.310
+Une file d'attente
+
+00:09:04.310 --> 00:09:04.890
+place un paquet
+
+00:09:04.890 --> 00:09:05.790
+dans un casier étiqueté
+
+00:09:05.790 --> 00:09:06.390
+pour une équipe
+
+00:09:06.390 --> 00:09:07.090
+tandis qu'une rubrique
+
+00:09:07.090 --> 00:09:08.030
+place un avis de livraison
+
+00:09:08.030 --> 00:09:08.510
+sur un tableau
+
+00:09:08.510 --> 00:09:09.230
+où différentes équipes
+
+00:09:09.230 --> 00:09:09.670
+peuvent recevoir
+
+00:09:09.670 --> 00:09:10.250
+leur propre copie
+
+00:09:10.250 --> 00:09:10.970
+en fonction de ce qu'elles ont
+
+00:09:10.970 --> 00:09:11.830
+accepté de recevoir.
+
+00:09:13.230 --> 00:09:13.930
+Azure Service Bus
+
+00:09:13.930 --> 00:09:14.510
+convient au travail
+
+00:09:14.510 --> 00:09:15.270
+de système à système
+
+00:09:15.270 --> 00:09:16.030
+où une livraison fiable
+
+00:09:16.030 --> 00:09:16.770
+et un traitement contrôlé
+
+00:09:16.770 --> 00:09:18.050
+sont importants.
+
+00:09:18.090 --> 00:09:18.430
+Il y a ensuite
+
+00:09:18.430 --> 00:09:18.990
+Azure Event Grid.
+
+00:09:19.350 --> 00:09:20.090
+Event Grid permet
+
+00:09:20.090 --> 00:09:20.890
+de distribuer les avis
+
+00:09:20.890 --> 00:09:21.270
+d'événements
+
+00:09:21.270 --> 00:09:21.890
+entre les services
+
+00:09:21.890 --> 00:09:22.450
+qui y réagissent.
+
+00:09:23.050 --> 00:09:23.590
+Il peut acheminer
+
+00:09:23.590 --> 00:09:23.990
+un événement
+
+00:09:23.990 --> 00:09:24.810
+en fonction de filtres
+
+00:09:24.810 --> 00:09:25.790
+de sorte qu'un processus
+
+00:09:25.790 --> 00:09:26.590
+de réception ne voit
+
+00:09:26.590 --> 00:09:27.170
+que les messages
+
+00:09:27.170 --> 00:09:28.170
+qui correspondent à ces règles
+
+00:09:28.170 --> 00:09:28.870
+tels que les événements
+
+00:09:28.870 --> 00:09:30.250
+d'une entité juridique particulière
+
+00:09:30.250 --> 00:09:31.070
+ou d'un certain type
+
+00:09:31.070 --> 00:09:31.770
+d'événements commercial.
+
+00:09:32.570 --> 00:09:33.250
+Azure Event Hub
+
+00:09:33.250 --> 00:09:34.210
+a une tâche différente
+
+00:09:34.210 --> 00:09:35.150
+de gestion de volume élevé
+
+00:09:35.150 --> 00:09:35.850
+de données d'événements
+
+00:09:35.850 --> 00:09:36.690
+entrants pour les services
+
+00:09:36.690 --> 00:09:37.070
+qui ont besoin
+
+00:09:37.070 --> 00:09:38.370
+de lire un flux de messages.
+
+00:09:39.190 --> 00:09:40.050
+Vous pouvez envisager cela
+
+00:09:40.050 --> 00:09:41.090
+lorsque de nombreux événements
+
+00:09:41.090 --> 00:09:42.070
+transitent par un processus
+
+00:09:42.070 --> 00:09:42.510
+connecté
+
+00:09:42.510 --> 00:09:43.330
+et que d'autres services
+
+00:09:43.330 --> 00:09:43.850
+doivent consommer
+
+00:09:43.850 --> 00:09:44.830
+ce flux à grande échelle.
+
+00:09:45.450 --> 00:09:46.010
+Vous n'avez pas besoin
+
+00:09:46.010 --> 00:09:46.450
+d'Event Hub
+
+00:09:46.450 --> 00:09:47.250
+pour une alerte Teams
+
+00:09:47.250 --> 00:09:48.130
+car vous ne le choisissez
+
+00:09:48.130 --> 00:09:48.930
+que lorsque la quantité
+
+00:09:48.930 --> 00:09:49.770
+et la vitesse des messages
+
+00:09:49.770 --> 00:09:50.770
+nécessitent un service
+
+00:09:50.770 --> 00:09:51.910
+conçu pour ce type de trafic.
+
+00:09:53.030 --> 00:09:53.730
+Un point de terminaison
+
+00:09:53.730 --> 00:09:54.890
+HTTPS vous offre une autre route.
+
+00:09:55.870 --> 00:09:56.730
+HTTPS est la méthode
+
+00:09:56.730 --> 00:09:57.210
+d'adresse web
+
+00:09:57.210 --> 00:09:58.330
+que votre application personnalisée
+
+00:09:58.330 --> 00:09:58.810
+peut utiliser
+
+00:09:58.810 --> 00:09:59.590
+pour recevoir un message
+
+00:09:59.590 --> 00:10:00.570
+directement sur Internet.
+
+00:10:01.230 --> 00:10:01.870
+Si votre entreprise
+
+00:10:01.870 --> 00:10:03.310
+possède son propre portail fournisseur,
+
+00:10:03.410 --> 00:10:04.210
+une application d'entrepôt
+
+00:10:04.210 --> 00:10:04.950
+ou un service interne,
+
+00:10:05.310 --> 00:10:06.070
+ces développeurs peuvent créer
+
+00:10:06.070 --> 00:10:06.770
+une adresse qui accepte
+
+00:10:06.770 --> 00:10:07.590
+le message d'événements
+
+00:10:07.590 --> 00:10:07.930
+commercial.
+
+00:10:08.790 --> 00:10:10.490
+Dynamics 365 envoie le message
+
+00:10:10.490 --> 00:10:11.030
+à cette adresse
+
+00:10:11.030 --> 00:10:12.450
+et l'application personnalise
+
+00:10:12.450 --> 00:10:13.150
+le lit et répond
+
+00:10:13.150 --> 00:10:14.090
+selon ses propres règles.
+
+00:10:14.730 --> 00:10:15.410
+Cet inerreur offre
+
+00:10:15.410 --> 00:10:16.510
+de la flexibilité aux développeurs
+
+00:10:16.510 --> 00:10:17.370
+mais cela signifie également
+
+00:10:17.370 --> 00:10:18.310
+que l'application réceptrice
+
+00:10:18.310 --> 00:10:19.390
+doit gérer le message correctement
+
+00:10:19.390 --> 00:10:20.070
+et rester disponible
+
+00:10:20.070 --> 00:10:21.590
+lorsque Dynamics 365 l'envoie.
+
+00:10:22.330 --> 00:10:23.070
+Un événement commercial
+
+00:10:23.070 --> 00:10:23.870
+ne doit pas nécessairement
+
+00:10:23.870 --> 00:10:24.610
+choisir une seule porte
+
+00:10:24.610 --> 00:10:25.270
+car le même événement
+
+00:10:25.270 --> 00:10:25.810
+peut être envoyé
+
+00:10:25.810 --> 00:10:26.690
+à plusieurs points de terminaison.
+
+00:10:27.070 --> 00:10:27.930
+Un bon de commande confirmé
+
+00:10:27.930 --> 00:10:29.130
+peut envoyer une notification Teams
+
+00:10:29.130 --> 00:10:29.990
+via Power Automate
+
+00:10:29.990 --> 00:10:30.790
+tout en envoyant également
+
+00:10:30.790 --> 00:10:32.130
+un message via Azure Service Bus
+
+00:10:32.130 --> 00:10:32.990
+à un système d'entrepôt.
+
+00:10:33.990 --> 00:10:34.650
+Chaque destinataire
+
+00:10:34.650 --> 00:10:35.330
+obtient les informations
+
+00:10:35.330 --> 00:10:35.870
+dont il a besoin.
+
+00:10:36.070 --> 00:10:36.450
+Par défaut,
+
+00:10:36.450 --> 00:10:37.450
+Dynamics 365
+
+00:10:37.450 --> 00:10:38.910
+autorise jusqu'à 10 points de terminaison
+
+00:10:38.910 --> 00:10:40.250
+à s'abonner au même événement commercial
+
+00:10:40.250 --> 00:10:41.310
+au sein d'une entité juridique.
+
+00:10:42.310 --> 00:10:42.990
+Cette limite vous aide
+
+00:10:42.990 --> 00:10:43.950
+à connecter les bonnes personnes
+
+00:10:43.950 --> 00:10:44.590
+et les bons systèmes
+
+00:10:44.590 --> 00:10:45.870
+sans transformer une action commerciale
+
+00:10:45.870 --> 00:10:47.030
+en un flot incontrôlé de messages.
+
+00:10:47.750 --> 00:10:48.830
+Choisissez donc votre point de terminaison
+
+00:10:48.830 --> 00:10:49.590
+en fonction de l'étape suivante.
+
+00:10:49.930 --> 00:10:50.910
+Utilisez Power Automate
+
+00:10:50.910 --> 00:10:51.770
+lorsque les utilisateurs
+
+00:10:51.770 --> 00:10:52.570
+ont besoin d'une alerte
+
+00:10:52.570 --> 00:10:53.850
+ou d'une approbation Azure Messaging
+
+00:10:53.850 --> 00:10:54.730
+lorsqu'un système d'entreprise
+
+00:10:54.730 --> 00:10:56.090
+nécessite une gestion fiable
+
+00:10:56.090 --> 00:10:56.690
+et HTTPS
+
+00:10:56.690 --> 00:10:57.770
+lorsqu'une application personnalisée
+
+00:10:57.770 --> 00:10:58.790
+doit recevoir le message directement.
+
+00:10:59.830 --> 00:11:00.770
+Suivons maintenant un événement
+
+00:11:00.770 --> 00:11:01.910
+d'une action commerciale réelle
+
+00:11:01.910 --> 00:11:02.810
+à une réponse automatisée.
+
+00:11:02.810 --> 00:11:04.590
+Un exemple concret.
+
+00:11:05.650 --> 00:11:06.810
+Confirmation du bon de commande à l'action.
+
+00:11:07.230 --> 00:11:07.930
+Laissez-moi vous présenter
+
+00:11:07.930 --> 00:11:08.570
+un scénario réel.
+
+00:11:09.170 --> 00:11:10.050
+Imaginez qu'une équipe d'achat
+
+00:11:10.050 --> 00:11:11.290
+termine de vérifier un bon de commande.
+
+00:11:12.110 --> 00:11:13.650
+Fournisseur, quantité, prix, livraison.
+
+00:11:14.310 --> 00:11:15.310
+Et lorsque tout est en ordre,
+
+00:11:15.530 --> 00:11:16.130
+quelqu'un le confirme
+
+00:11:16.130 --> 00:11:17.270
+dans Dynamics 365
+
+00:11:17.270 --> 00:11:18.190
+Finance and Operations.
+
+00:11:18.970 --> 00:11:19.910
+Cette confirmation transforme
+
+00:11:19.910 --> 00:11:20.590
+la commande à brouillon
+
+00:11:20.590 --> 00:11:21.390
+en un élément sur lequel
+
+00:11:21.390 --> 00:11:22.070
+l'entreprise peut agir.
+
+00:11:22.790 --> 00:11:23.830
+L'équipe d'achat attend désormais
+
+00:11:23.830 --> 00:11:24.370
+des marchandises,
+
+00:11:24.690 --> 00:11:25.770
+l'entrepôt doit planifier l'espace
+
+00:11:25.770 --> 00:11:26.770
+et le portail fournisseur
+
+00:11:26.770 --> 00:11:28.030
+doit afficher la nouvelle commande.
+
+00:11:28.890 --> 00:11:29.830
+Avant les événements commerciaux,
+
+00:11:29.910 --> 00:11:31.050
+voici à quoi ressemblait ce transfert.
+
+00:11:31.050 --> 00:11:32.730
+Un acheteur confirme la commande
+
+00:11:32.730 --> 00:11:34.010
+puis envoie un e-mail à l'entrepôt
+
+00:11:34.010 --> 00:11:35.210
+en mettant peut-être le fournisseur
+
+00:11:35.210 --> 00:11:36.150
+en copie ou en oubliant
+
+00:11:36.150 --> 00:11:37.430
+parce que la journée était chargée.
+
+00:11:38.030 --> 00:11:39.110
+L'équipe de l'entrepôt
+
+00:11:39.110 --> 00:11:40.990
+vérifie Dynamics 365 plus tard
+
+00:11:40.990 --> 00:11:42.070
+ou attend une tâche planifiée
+
+00:11:42.070 --> 00:11:42.870
+pour trouver la commande.
+
+00:11:43.210 --> 00:11:43.850
+Mais rien de tout cela
+
+00:11:43.850 --> 00:11:45.250
+ne modifie le bon de commande lui-même.
+
+00:11:45.870 --> 00:11:46.970
+Cela ne fait que l'essence de la commande.
+
+00:11:48.190 --> 00:11:49.430
+Ainsi, lorsqu'un événement métier
+
+00:11:49.430 --> 00:11:50.430
+est activé pour la confirmation
+
+00:11:50.430 --> 00:11:51.190
+du bon de commande,
+
+00:11:51.250 --> 00:11:52.510
+Dynamics 365 remarque
+
+00:11:52.510 --> 00:11:53.470
+la confirmation terminée
+
+00:11:53.470 --> 00:11:54.210
+et crée un message
+
+00:11:54.210 --> 00:11:55.090
+pour les points de terminaison
+
+00:11:55.090 --> 00:11:56.050
+connectés à cet événement.
+
+00:11:57.270 --> 00:11:57.730
+Voici la clé.
+
+00:11:57.730 --> 00:11:59.270
+Il ne met pas l'acheteur en pause
+
+00:11:59.270 --> 00:12:00.390
+pour demander une note composée.
+
+00:12:00.810 --> 00:12:01.710
+L'acheteur confirme la commande
+
+00:12:01.710 --> 00:12:02.050
+comme d'habitude.
+
+00:12:02.450 --> 00:12:02.810
+En coulisses,
+
+00:12:02.930 --> 00:12:04.850
+Dynamics 365 crée le message d'événement
+
+00:12:04.850 --> 00:12:05.810
+et l'envoie aux destinations
+
+00:12:05.810 --> 00:12:06.690
+que vous avez configurées.
+
+00:12:07.130 --> 00:12:07.570
+Prenons l'exemple
+
+00:12:07.570 --> 00:12:08.190
+d'une entreprise appelée
+
+00:12:08.190 --> 00:12:08.590
+Nordwindpah.
+
+00:12:08.870 --> 00:12:09.590
+Un acheteur confirme
+
+00:12:09.590 --> 00:12:10.170
+le bon de commande
+
+00:12:10.170 --> 00:12:11.430
+PO10M482
+
+00:12:11.430 --> 00:12:12.530
+pour une livraison de pièces
+
+00:12:12.530 --> 00:12:13.250
+nécessaires la semaine
+
+00:12:13.250 --> 00:12:14.370
+et à ce moment précis,
+
+00:12:14.450 --> 00:12:15.310
+l'événement de bon de commande
+
+00:12:15.310 --> 00:12:16.550
+confirmé envoie son avis,
+
+00:12:16.770 --> 00:12:17.230
+envoie son avis.
+
+00:12:17.570 --> 00:12:18.670
+Où va cet avis ?
+
+00:12:18.670 --> 00:12:19.750
+Une destination pourrait être
+
+00:12:19.750 --> 00:12:20.570
+Power Automate
+
+00:12:20.570 --> 00:12:21.770
+où le flux reçoit l'événement,
+
+00:12:22.090 --> 00:12:22.670
+lit les détails
+
+00:12:22.670 --> 00:12:23.910
+et publie une alerte d'équipe
+
+00:12:23.910 --> 00:12:24.930
+dans le canal d'entrepôt.
+
+00:12:25.930 --> 00:12:26.790
+Le bon de commande
+
+00:12:26.790 --> 00:12:27.830
+PO10M482
+
+00:12:27.830 --> 00:12:28.630
+a été confirmé.
+
+00:12:29.110 --> 00:12:29.650
+Livraison prévue
+
+00:12:29.650 --> 00:12:30.230
+la semaine prochaine.
+
+00:12:32.130 --> 00:12:32.790
+Ce message invite
+
+00:12:32.790 --> 00:12:33.470
+l'équipe de l'entrepôt
+
+00:12:33.470 --> 00:12:34.310
+à agir sans rechercher
+
+00:12:34.310 --> 00:12:34.850
+de modification
+
+00:12:34.850 --> 00:12:35.750
+ni attendre que quelqu'un
+
+00:12:35.750 --> 00:12:36.430
+se souvienne d'un email.
+
+00:12:37.530 --> 00:12:38.490
+Le même flux pourrait démarrer
+
+00:12:38.490 --> 00:12:39.190
+une tâche d'approbation
+
+00:12:39.190 --> 00:12:39.490
+à la place.
+
+00:12:40.150 --> 00:12:40.830
+Si le bon de commande
+
+00:12:40.830 --> 00:12:41.470
+dépasse un seuil
+
+00:12:41.470 --> 00:12:42.250
+de dépense interne,
+
+00:12:42.350 --> 00:12:42.990
+l'équipe financière
+
+00:12:42.990 --> 00:12:43.970
+devra peut-être examiner
+
+00:12:43.970 --> 00:12:44.550
+la confirmation
+
+00:12:44.550 --> 00:12:45.130
+avant de passer
+
+00:12:45.130 --> 00:12:45.810
+à l'étape suivante.
+
+00:12:46.270 --> 00:12:46.870
+Power Automate
+
+00:12:46.870 --> 00:12:47.910
+envoie une demande d'approbation
+
+00:12:47.910 --> 00:12:48.510
+à la bonne personne
+
+00:12:48.510 --> 00:12:49.290
+en utilisant les données
+
+00:12:52.670 --> 00:12:53.050
+de commande confiante.
+
+00:12:53.510 --> 00:12:54.110
+Power Automate
+
+00:12:54.110 --> 00:12:54.910
+a choisi l'action humaine
+
+00:12:54.910 --> 00:12:56.090
+à suivre sur des tâches
+
+00:12:56.090 --> 00:12:56.610
+distinctes
+
+00:12:56.610 --> 00:12:57.510
+et le fait de les garder
+
+00:12:57.510 --> 00:12:58.290
+séparés facilite
+
+00:12:58.290 --> 00:12:59.470
+la compréhension du processus.
+
+00:13:00.090 --> 00:13:00.590
+Ajoutons maintenant
+
+00:13:00.590 --> 00:13:01.210
+une autre destination.
+
+00:13:01.770 --> 00:13:02.430
+Northwind utilise
+
+00:13:02.430 --> 00:13:03.430
+un portail fournisseur
+
+00:13:03.430 --> 00:13:04.390
+ou peut-être un système
+
+00:13:04.390 --> 00:13:04.830
+d'entrepôt
+
+00:13:04.830 --> 00:13:05.410
+qui s'exécute
+
+00:13:05.410 --> 00:13:06.630
+en dehors de Dynamics 365.
+
+00:13:07.430 --> 00:13:08.270
+Ce système doit également
+
+00:13:08.270 --> 00:13:08.770
+être informé
+
+00:13:08.770 --> 00:13:09.370
+du bon de commande
+
+00:13:09.370 --> 00:13:10.170
+2482,
+
+00:13:10.590 --> 00:13:11.130
+mais il n'a pas besoin
+
+00:13:11.130 --> 00:13:11.730
+d'un message Teams.
+
+00:13:12.290 --> 00:13:13.030
+Il a besoin d'un message
+
+00:13:13.030 --> 00:13:13.670
+système fiable
+
+00:13:13.670 --> 00:13:14.990
+qui peut traiter à son rythme
+
+00:13:14.990 --> 00:13:15.710
+et le point de terminaison
+
+00:13:15.710 --> 00:13:16.450
+de messagerie Azure
+
+00:13:16.450 --> 00:13:17.610
+peut recevoir le même événement
+
+00:13:17.610 --> 00:13:18.150
+de confirmation
+
+00:13:18.150 --> 00:13:18.970
+du bon de commande.
+
+00:13:19.810 --> 00:13:20.750
+Le système externe
+
+00:13:20.750 --> 00:13:21.550
+dit donc l'avis entrant
+
+00:13:21.550 --> 00:13:22.370
+trouve le bon de commande
+
+00:13:22.370 --> 00:13:23.130
+2482
+
+00:13:23.130 --> 00:13:24.610
+et effectue sa propre étape suivante.
+
+00:13:25.290 --> 00:13:26.130
+Le portail fournisseur
+
+00:13:26.130 --> 00:13:27.110
+peut afficher une nouvelle commande
+
+00:13:27.110 --> 00:13:27.950
+ou le système d'entrepôt
+
+00:13:27.950 --> 00:13:28.990
+peut créer une tâche de réception.
+
+00:13:29.750 --> 00:13:30.510
+Ces actions dépendent
+
+00:13:30.510 --> 00:13:30.810
+des règles
+
+00:13:30.810 --> 00:13:31.810
+à l'intérieur de ce système.
+
+00:13:32.430 --> 00:13:32.990
+Mais voici le problème.
+
+00:13:33.490 --> 00:13:34.250
+Dynamics 365
+
+00:13:34.250 --> 00:13:35.390
+ne dicte pas ces règles,
+
+00:13:35.930 --> 00:13:36.930
+il annonce simplement un fait.
+
+00:13:37.550 --> 00:13:38.050
+Ce bon de commande
+
+00:13:38.050 --> 00:13:38.610
+a été confirmé.
+
+00:13:39.130 --> 00:13:39.750
+Le message contient
+
+00:13:39.750 --> 00:13:40.530
+suffisamment de détails
+
+00:13:40.530 --> 00:13:41.590
+pour que le système destinataire
+
+00:13:41.590 --> 00:13:42.070
+puisse identifier
+
+00:13:42.070 --> 00:13:42.750
+le bon enregistrement
+
+00:13:42.750 --> 00:13:44.050
+et répondre en toute sécurité,
+
+00:13:44.470 --> 00:13:44.950
+comme la référence
+
+00:13:44.950 --> 00:13:45.510
+du bon de commande,
+
+00:13:45.630 --> 00:13:46.310
+l'entité juridique,
+
+00:13:46.310 --> 00:13:47.030
+le type d'événement,
+
+00:13:47.290 --> 00:13:48.010
+l'entité juridique,
+
+00:13:48.170 --> 00:13:48.710
+le type d'événement.
+
+00:13:49.050 --> 00:13:49.570
+Il ne contient pas
+
+00:13:49.570 --> 00:13:50.770
+l'intégralité du processus d'achat.
+
+00:13:51.330 --> 00:13:52.110
+Cette limite est importante
+
+00:13:52.110 --> 00:13:52.930
+car un événement métier
+
+00:13:52.930 --> 00:13:53.810
+n'est pas une copie complète
+
+00:13:53.810 --> 00:13:54.650
+d'un bon de commande-commande.
+
+00:13:54.990 --> 00:13:55.610
+Et ce n'est pas une commande
+
+00:13:55.610 --> 00:13:56.330
+qui indique exactement
+
+00:13:56.330 --> 00:13:56.950
+à une autre application
+
+00:13:56.950 --> 00:13:57.630
+ce qu'elle doit faire.
+
+00:13:58.390 --> 00:13:59.230
+Si le système d'entrepôt
+
+00:13:59.230 --> 00:14:00.150
+a besoin de plus d'informations,
+
+00:14:00.470 --> 00:14:00.930
+il peut utiliser
+
+00:14:00.930 --> 00:14:01.790
+la référence de la commande
+
+00:14:01.790 --> 00:14:02.290
+pour la récupérer
+
+00:14:02.290 --> 00:14:03.190
+via la connexion conçue
+
+00:14:03.190 --> 00:14:03.610
+à cet effet.
+
+00:14:04.290 --> 00:14:04.850
+Un court message
+
+00:14:04.850 --> 00:14:05.750
+lance le transfert
+
+00:14:05.750 --> 00:14:06.990
+et le système destinataire
+
+00:14:06.990 --> 00:14:07.950
+est propriétaire de sa réponse.
+
+00:14:08.630 --> 00:14:09.550
+Il peut notifier une personne,
+
+00:14:09.550 --> 00:14:10.250
+créer une tâche,
+
+00:14:10.330 --> 00:14:11.190
+récupérer plus d'informations
+
+00:14:11.190 --> 00:14:11.830
+sur la commande
+
+00:14:11.830 --> 00:14:12.590
+ou décider que l'événement
+
+00:14:12.590 --> 00:14:13.770
+ne nécessite pas d'action supplémentaire
+
+00:14:13.770 --> 00:14:14.790
+en fonction de ses propres règles.
+
+00:14:15.770 --> 00:14:16.570
+Cela vous évite également
+
+00:14:16.570 --> 00:14:17.870
+de créer un processus gigantesque
+
+00:14:17.870 --> 00:14:19.070
+que personne ne pourra expliquer plus tard.
+
+00:14:19.550 --> 00:14:20.530
+Voici donc la situation d'ensemble.
+
+00:14:20.870 --> 00:14:22.310
+Dynix 365 est propriétaire
+
+00:14:22.310 --> 00:14:22.870
+de l'action métier.
+
+00:14:23.210 --> 00:14:24.110
+Les événements métiers partagent
+
+00:14:24.110 --> 00:14:24.610
+le fait terminer.
+
+00:14:25.070 --> 00:14:25.730
+Et Power Automate,
+
+00:14:26.050 --> 00:14:26.610
+les services Azure
+
+00:14:26.610 --> 00:14:27.610
+et les applications personnalisées
+
+00:14:27.610 --> 00:14:28.630
+gèrent leur propre travail
+
+00:14:28.630 --> 00:14:29.350
+après l'avoir reçu.
+
+00:14:29.910 --> 00:14:30.350
+Pour les personnes
+
+00:14:30.350 --> 00:14:31.030
+qui effectuent le travail,
+
+00:14:31.130 --> 00:14:31.490
+cela semble sain.
+
+00:14:31.970 --> 00:14:32.670
+L'acheteur ne court pas
+
+00:14:32.670 --> 00:14:33.190
+après l'entrepôt,
+
+00:14:33.250 --> 00:14:34.130
+l'entrepôt ne vérifie pas
+
+00:14:34.130 --> 00:14:34.710
+à plusieurs reprises
+
+00:14:34.710 --> 00:14:35.490
+les commandes confirmées
+
+00:14:35.490 --> 00:14:36.630
+et le portail fournisseur
+
+00:14:36.630 --> 00:14:37.270
+n'attend pas que quelqu'un
+
+00:14:37.270 --> 00:14:37.970
+copie les détails.
+
+00:14:39.350 --> 00:14:40.050
+Chaque équipe est informée
+
+00:14:40.050 --> 00:14:40.430
+du changement
+
+00:14:40.430 --> 00:14:41.210
+à un moment où ils se produisent,
+
+00:14:41.270 --> 00:14:41.770
+ce qui permet de commencer
+
+00:14:41.770 --> 00:14:42.810
+le transfert suivant plus tôt.
+
+00:14:43.530 --> 00:14:44.290
+Cela semble simple,
+
+00:14:44.390 --> 00:14:44.970
+mais quelques limites
+
+00:14:44.970 --> 00:14:45.770
+et contrôles de sécurité
+
+00:14:45.770 --> 00:14:46.610
+déterminent son fonctionnement
+
+00:14:46.610 --> 00:14:47.090
+dans la pratique.
+
+00:14:48.310 --> 00:14:48.670
+Activation,
+
+00:14:48.870 --> 00:14:50.270
+fiabilité et sécurité,
+
+00:14:50.990 --> 00:14:51.790
+commencez par le catalogue
+
+00:14:51.790 --> 00:14:52.550
+des événements métiers,
+
+00:14:52.850 --> 00:14:53.650
+mais ne le considérez pas
+
+00:14:53.650 --> 00:14:54.790
+comme une liste de choses à activer.
+
+00:14:55.430 --> 00:14:56.230
+Choisissez des événements
+
+00:14:56.230 --> 00:14:57.290
+liés à un besoin métier réel.
+
+00:14:57.950 --> 00:14:58.630
+Quelqu'un doit être capable
+
+00:14:58.630 --> 00:14:59.370
+d'expliquer le besoin
+
+00:14:59.370 --> 00:15:00.210
+en une phrase claire.
+
+00:15:00.210 --> 00:15:03.050
+Lorsqu'un ordre de fabrication
+
+00:15:03.050 --> 00:15:03.470
+change,
+
+00:15:03.670 --> 00:15:04.350
+l'atelier de production
+
+00:15:04.350 --> 00:15:04.790
+doit le savoir.
+
+00:15:05.570 --> 00:15:06.330
+Ou lorsqu'un rapport est prêt,
+
+00:15:06.390 --> 00:15:06.810
+les responsables
+
+00:15:06.810 --> 00:15:07.470
+ont besoin d'un message.
+
+00:15:08.290 --> 00:15:09.050
+Si personne ne peut nommer
+
+00:15:09.050 --> 00:15:09.770
+la personne ou le système
+
+00:15:09.770 --> 00:15:10.610
+qui agira sur l'événement,
+
+00:15:10.770 --> 00:15:11.690
+laissez-le inactif.
+
+00:15:12.550 --> 00:15:13.050
+Cela vous évite
+
+00:15:13.050 --> 00:15:13.610
+de créer du bruit
+
+00:15:13.610 --> 00:15:14.910
+que les gens ignoreront plus tard.
+
+00:15:15.830 --> 00:15:16.410
+Vous devez également
+
+00:15:16.410 --> 00:15:18.010
+penser aux entités juridiques
+
+00:15:18.010 --> 00:15:18.870
+ou sociétés distinctes
+
+00:15:18.870 --> 00:15:19.710
+au sein de votre environnement
+
+00:15:19.710 --> 00:15:20.670
+Dynamics 365.
+
+00:15:21.050 --> 00:15:21.850
+Les sociétés distinctes
+
+00:15:21.850 --> 00:15:22.790
+suivent souvent des règles différentes.
+
+00:15:23.390 --> 00:15:24.430
+Une entreprise envoie peut-être
+
+00:15:24.430 --> 00:15:25.130
+des bonnes commandes
+
+00:15:25.130 --> 00:15:26.430
+confirmées à un entrepôt externe,
+
+00:15:26.750 --> 00:15:27.290
+tandis qu'une autre
+
+00:15:27.290 --> 00:15:27.990
+gère la réception
+
+00:15:27.990 --> 00:15:29.190
+dans Dynamics 365.
+
+00:15:30.210 --> 00:15:31.550
+uniquement pour l'entreprise
+
+00:15:31.550 --> 00:15:32.810
+qui a besoin du transfert externe.
+
+00:15:33.170 --> 00:15:34.110
+Mais lorsque toutes les entreprises
+
+00:15:34.110 --> 00:15:35.110
+suivent le même processus,
+
+00:15:35.290 --> 00:15:35.870
+vous pouvez l'activer
+
+00:15:35.870 --> 00:15:37.150
+pour toutes les entités juridiques.
+
+00:15:38.050 --> 00:15:38.310
+Ensuite,
+
+00:15:38.390 --> 00:15:39.270
+configurez la destination,
+
+00:15:39.570 --> 00:15:40.250
+puis testez le message
+
+00:15:40.250 --> 00:15:41.110
+avant de créer un processus
+
+00:15:41.110 --> 00:15:41.810
+de réception important
+
+00:15:41.810 --> 00:15:42.430
+autour de celui-ci.
+
+00:15:42.770 --> 00:15:43.570
+Cela semble basique,
+
+00:15:43.670 --> 00:15:44.110
+mais cela évite
+
+00:15:44.110 --> 00:15:44.770
+un désordre court.
+
+00:15:45.290 --> 00:15:46.390
+Activez un événement approprié,
+
+00:15:46.750 --> 00:15:47.650
+connectez le point de terminaison,
+
+00:15:47.750 --> 00:15:49.030
+déclenchez une véritable action de test
+
+00:15:49.030 --> 00:15:50.330
+et vérifiez que le service de réception
+
+00:15:50.330 --> 00:15:50.910
+reçoit le message
+
+00:15:50.910 --> 00:15:51.470
+que vous attendez.
+
+00:15:52.230 --> 00:15:52.730
+N'est qu'après cela
+
+00:15:52.730 --> 00:15:53.190
+que vous devez créer
+
+00:15:53.190 --> 00:15:54.230
+les étapes Power Automate,
+
+00:15:54.430 --> 00:15:55.710
+la logique d'application personnalisée
+
+00:15:55.710 --> 00:15:57.090
+ou le processus Azure plus large
+
+00:15:57.090 --> 00:15:57.530
+qui y répond.
+
+00:15:58.030 --> 00:15:58.530
+Vous voulez une preuve
+
+00:15:58.530 --> 00:15:59.270
+que le message arrive
+
+00:15:59.270 --> 00:16:01.050
+avant d'en dépendre ?
+
+00:16:01.050 --> 00:16:01.970
+Parlons maintenant de la fiabilité.
+
+00:16:03.050 --> 00:16:03.710
+Les messages peuvent échouer
+
+00:16:03.710 --> 00:16:04.410
+pour des raisons ordinaires.
+
+00:16:05.470 --> 00:16:06.090
+À service est hors ligne,
+
+00:16:06.150 --> 00:16:07.050
+une autorisation est manquante
+
+00:16:07.050 --> 00:16:08.010
+ou une application de réception
+
+00:16:08.010 --> 00:16:08.630
+rejette le message
+
+00:16:08.630 --> 00:16:09.650
+car elle ne comprend pas un champ.
+
+00:16:10.010 --> 00:16:11.770
+Dynamics 365 n'abandonne pas
+
+00:16:11.770 --> 00:16:13.030
+après une tentative infructueuse.
+
+00:16:13.430 --> 00:16:13.830
+Par défaut,
+
+00:16:14.170 --> 00:16:14.670
+il tente d'envoyer
+
+00:16:14.670 --> 00:16:15.750
+l'événement métier trois fois
+
+00:16:15.750 --> 00:16:16.870
+en attendant une seconde
+
+00:16:16.870 --> 00:16:17.510
+entre les tentatives.
+
+00:16:18.050 --> 00:16:18.910
+Cela permet de résoudre
+
+00:16:18.910 --> 00:16:19.550
+un problème réseau
+
+00:16:19.550 --> 00:16:20.750
+sans intervention de l'utilisateur.
+
+00:16:20.750 --> 00:16:22.250
+Cependant,
+
+00:16:22.310 --> 00:16:22.910
+les nouvelles tentatives
+
+00:16:22.910 --> 00:16:23.750
+ne réservent pas tous les problèmes.
+
+00:16:24.450 --> 00:16:25.770
+Pour un point de terminaison HTTPS,
+
+00:16:25.970 --> 00:16:26.670
+Dynamics 365
+
+00:16:26.670 --> 00:16:27.510
+attend jusqu'à 10 secondes
+
+00:16:27.510 --> 00:16:27.910
+par défaut
+
+00:16:27.910 --> 00:16:28.790
+pour que le service de réception
+
+00:16:28.790 --> 00:16:29.210
+réponde.
+
+00:16:30.450 --> 00:16:31.610
+Si votre application personnalisée
+
+00:16:31.610 --> 00:16:32.510
+prend plus de temps que cela,
+
+00:16:32.630 --> 00:16:33.170
+elle peut expirer
+
+00:16:33.170 --> 00:16:33.750
+même si elle finit
+
+00:16:33.750 --> 00:16:34.650
+par terminer son travail.
+
+00:16:35.210 --> 00:16:36.030
+L'application de réception
+
+00:16:36.030 --> 00:16:37.210
+doit accepter le message rapidement
+
+00:16:37.210 --> 00:16:37.950
+puis gérer les tâches
+
+00:16:37.950 --> 00:16:38.210
+plus longues
+
+00:16:38.210 --> 00:16:39.030
+après avoir répondu.
+
+00:16:39.730 --> 00:16:40.570
+Lorsque toutes les tentatives
+
+00:16:40.570 --> 00:16:41.170
+de remise échouent,
+
+00:16:41.250 --> 00:16:41.810
+considérez l'erreur
+
+00:16:41.810 --> 00:16:42.630
+comme une information utile.
+
+00:16:43.250 --> 00:16:44.110
+Vérifiez la disponibilité
+
+00:16:44.110 --> 00:16:44.870
+du point de terminaison.
+
+00:16:45.550 --> 00:16:46.130
+Les autorisations
+
+00:16:46.130 --> 00:16:46.850
+et si le destinataire
+
+00:16:46.850 --> 00:16:47.830
+acceptent le format du message
+
+00:16:47.830 --> 00:16:48.590
+et gèrent correctement
+
+00:16:48.590 --> 00:16:49.210
+la charge utile.
+
+00:16:49.990 --> 00:16:50.850
+Dynamics 365
+
+00:16:50.850 --> 00:16:51.770
+conserve les erreurs
+
+00:16:51.770 --> 00:16:52.350
+dans ces journaux
+
+00:16:52.350 --> 00:16:53.010
+et vous pouvez renvoyer
+
+00:16:53.010 --> 00:16:53.310
+une erreur
+
+00:16:53.310 --> 00:16:54.250
+après avoir résolu le problème.
+
+00:16:54.930 --> 00:16:55.490
+Vous pouvez également
+
+00:16:55.490 --> 00:16:56.470
+télécharger la charge utile
+
+00:16:56.470 --> 00:16:56.910
+pour vérifier
+
+00:16:56.910 --> 00:16:57.510
+ce que le destinataire
+
+00:16:57.510 --> 00:16:58.030
+aurait dû recevoir.
+
+00:16:58.470 --> 00:16:59.170
+Cela rend le dépannage
+
+00:16:59.170 --> 00:17:00.150
+beaucoup moins approximatif.
+
+00:17:00.710 --> 00:17:01.610
+La sécurité nécessite
+
+00:17:01.610 --> 00:17:02.550
+la même approche délibérée.
+
+00:17:03.550 --> 00:17:04.650
+La sécurité basée sur les rôles
+
+00:17:04.650 --> 00:17:05.370
+pour les événements métiers
+
+00:17:05.370 --> 00:17:05.770
+existe,
+
+00:17:06.210 --> 00:17:07.130
+mais elle est désactivée
+
+00:17:07.130 --> 00:17:07.590
+par défaut.
+
+00:17:08.290 --> 00:17:09.070
+Une fois que vous l'activez
+
+00:17:09.070 --> 00:17:09.810
+et la configurez,
+
+00:17:09.990 --> 00:17:10.410
+vous contrôlez
+
+00:17:10.410 --> 00:17:11.410
+qui peut afficher le catalogue,
+
+00:17:11.630 --> 00:17:12.350
+activer des événements,
+
+00:17:12.550 --> 00:17:13.350
+gérer les points de terminaison
+
+00:17:13.350 --> 00:17:14.310
+et s'abonner via des services
+
+00:17:14.310 --> 00:17:15.350
+tels que Power Automate.
+
+00:17:16.430 --> 00:17:17.030
+Tous les utilisateurs
+
+00:17:17.030 --> 00:17:17.810
+de Dynamics 365
+
+00:17:17.810 --> 00:17:18.550
+ne sont pas censés
+
+00:17:18.550 --> 00:17:19.290
+contrôler la destination
+
+00:17:19.290 --> 00:17:20.030
+des messages professionnels.
+
+00:17:20.630 --> 00:17:21.170
+Pour les connexions
+
+00:17:21.170 --> 00:17:22.230
+HTTPS personnalisées,
+
+00:17:22.470 --> 00:17:23.330
+gardez les détails sensibles
+
+00:17:23.330 --> 00:17:23.690
+hors de vue,
+
+00:17:23.810 --> 00:17:24.830
+car votre coffre-fort de clé
+
+00:17:24.830 --> 00:17:25.450
+stocke les secrets
+
+00:17:25.450 --> 00:17:26.450
+utilisés par ces connexions
+
+00:17:26.450 --> 00:17:27.370
+de sorte que les informations
+
+00:17:27.370 --> 00:17:28.410
+des points de terminaison
+
+00:17:28.410 --> 00:17:29.170
+ne restent pas exposées
+
+00:17:29.170 --> 00:17:29.990
+dans un champ de configuration
+
+00:17:29.990 --> 00:17:30.810
+où elles ne devraient pas.
+
+00:17:31.770 --> 00:17:32.690
+Avant de créer quoi que ce soit,
+
+00:17:32.930 --> 00:17:33.790
+il y a quelques erreurs courantes
+
+00:17:33.790 --> 00:17:34.170
+à éviter.
+
+00:17:35.390 --> 00:17:36.210
+Choisir le bon premier cas
+
+00:17:36.210 --> 00:17:36.670
+d'utilisation.
+
+00:17:37.110 --> 00:17:37.690
+Voici ce qu'il en est.
+
+00:17:38.010 --> 00:17:39.050
+Vous voulez commencer par un transfert
+
+00:17:39.050 --> 00:17:39.670
+que quelqu'un répète
+
+00:17:39.670 --> 00:17:40.130
+tous les jours.
+
+00:17:40.610 --> 00:17:41.130
+Imaginez la situation.
+
+00:17:41.470 --> 00:17:42.330
+Quelqu'un confirme le travail
+
+00:17:42.330 --> 00:17:42.910
+puis envoie un email
+
+00:17:42.910 --> 00:17:43.390
+à notre équipe.
+
+00:17:43.670 --> 00:17:44.550
+Un responsable vérifie
+
+00:17:44.550 --> 00:17:44.890
+sans cesse
+
+00:17:44.890 --> 00:17:45.470
+si un rapport est prêt.
+
+00:17:45.870 --> 00:17:46.710
+Une mise à jour de production
+
+00:17:46.710 --> 00:17:48.130
+se trouve dans Dynamics 365
+
+00:17:48.130 --> 00:17:48.850
+pendant que les personnes
+
+00:17:48.850 --> 00:17:49.270
+sur le terrain
+
+00:17:49.270 --> 00:17:49.910
+attendent que quelqu'un
+
+00:17:49.910 --> 00:17:50.610
+leur disque y a changé.
+
+00:17:51.190 --> 00:17:52.150
+C'est justement dans cet espace
+
+00:17:52.150 --> 00:17:52.790
+entre les systèmes
+
+00:17:52.790 --> 00:17:53.690
+que vous pouvez voir le retard.
+
+00:17:54.190 --> 00:17:54.790
+C'est là que les événements
+
+00:17:54.790 --> 00:17:55.650
+commerciaux prennent tout leur sens,
+
+00:17:55.730 --> 00:17:56.490
+que les alertes d'approbation
+
+00:17:56.490 --> 00:17:56.930
+fonctionnent,
+
+00:17:57.010 --> 00:17:57.550
+tout comme les mises à jour
+
+00:17:57.550 --> 00:17:57.970
+de production
+
+00:17:57.970 --> 00:17:58.810
+et les avis de rapport prêt.
+
+00:17:59.250 --> 00:18:00.430
+Même une vérification de solvabilité
+
+00:18:00.430 --> 00:18:01.230
+qui nécessite l'intervention
+
+00:18:01.230 --> 00:18:02.130
+de quelqu'un correspond au mode.
+
+00:18:02.430 --> 00:18:03.010
+Mais soyez prudents.
+
+00:18:03.490 --> 00:18:04.310
+N'activez pas un événement
+
+00:18:04.310 --> 00:18:05.030
+simplement parce qu'il est
+
+00:18:05.030 --> 00:18:05.850
+répertorié dans le catalogue.
+
+00:18:06.330 --> 00:18:07.150
+Commencez par ce dont les gens
+
+00:18:07.150 --> 00:18:07.730
+ont réellement besoin.
+
+00:18:08.210 --> 00:18:09.270
+Posez-vous trois questions simples.
+
+00:18:09.870 --> 00:18:10.790
+Que s'est-il passé ?
+
+00:18:10.790 --> 00:18:11.610
+Qui a besoin de savoir ?
+
+00:18:11.610 --> 00:18:12.910
+Quelle action doit suivre ?
+
+00:18:12.910 --> 00:18:13.790
+Si ces réponses sont claires,
+
+00:18:13.890 --> 00:18:14.970
+commencez par Power Automate.
+
+00:18:15.690 --> 00:18:16.790
+Trouvez une petite preuve de concept
+
+00:18:16.790 --> 00:18:17.550
+comme une alerte Teams
+
+00:18:17.550 --> 00:18:18.490
+ou une demande d'approbation
+
+00:18:18.490 --> 00:18:19.450
+puis laissez les personnes
+
+00:18:19.450 --> 00:18:20.490
+qui effectuent le travail tester
+
+00:18:20.490 --> 00:18:21.470
+si cela aide réellement.
+
+00:18:22.010 --> 00:18:22.930
+Limitez la première version.
+
+00:18:23.570 --> 00:18:24.770
+Lorsqu'un autre système d'entreprise
+
+00:18:24.770 --> 00:18:25.630
+doit saisir le message
+
+00:18:25.630 --> 00:18:26.410
+et agir de lui-même,
+
+00:18:26.530 --> 00:18:27.250
+la messagerie Azure
+
+00:18:27.250 --> 00:18:28.150
+devient la meilleure solution.
+
+00:18:28.770 --> 00:18:29.570
+Cette démarche est logique
+
+00:18:29.570 --> 00:18:30.530
+lorsqu'un système d'entrepôt,
+
+00:18:30.990 --> 00:18:31.770
+un portail fournisseur
+
+00:18:31.770 --> 00:18:32.710
+ou une application interne
+
+00:18:32.710 --> 00:18:33.930
+a besoin d'un transfert fiable
+
+00:18:33.930 --> 00:18:34.790
+sans personne au milieu.
+
+00:18:35.910 --> 00:18:36.590
+Les événements commerciaux
+
+00:18:36.590 --> 00:18:37.730
+ne remplacent pas votre processus.
+
+00:18:38.010 --> 00:18:39.050
+Ils laissent ce processus par lui.
+
+00:18:39.750 --> 00:18:40.150
+Conclusion.
+
+00:18:40.430 --> 00:18:40.890
+Un message.
+
+00:18:41.070 --> 00:18:41.710
+Une réponse rapide.
+
+00:18:42.210 --> 00:18:42.930
+Les événements commerciaux
+
+00:18:42.930 --> 00:18:44.230
+prennent les actions Dynamics 365
+
+00:18:44.230 --> 00:18:44.810
+terminées
+
+00:18:44.810 --> 00:18:45.810
+et les transforment en messages
+
+00:18:45.810 --> 00:18:46.530
+sur lesquels les personnes
+
+00:18:46.530 --> 00:18:47.350
+et les systèmes connectés
+
+00:18:47.350 --> 00:18:48.190
+peuvent agir au moment
+
+00:18:48.190 --> 00:18:48.910
+où le travail change.
+
+00:18:49.570 --> 00:18:50.730
+C'est la pépite de connaissances du jour.
+
+00:18:51.430 --> 00:18:52.430
+Abonnez-vous sur votre plateforme
+
+00:18:52.430 --> 00:18:53.210
+de podcast préférée
+
+00:18:53.210 --> 00:18:54.250
+pour en savoir plus de moi,
+
+00:18:54.490 --> 00:18:55.050
+Mirko Peters,
+
+00:18:55.050 --> 00:18:56.510
+sur M365.fm.
+
+00:18:56.690 --> 00:18:57.410
+Partagez cet épisode
+
+00:18:57.410 --> 00:18:58.450
+avec toute personne connectant
+
+00:18:58.450 --> 00:19:00.290
+Dynamics 365 à Power Automate,
+
+00:19:00.390 --> 00:19:00.650
+Azure
+
+00:19:00.650 --> 00:19:02.010
+ou un système d'entreprise externe.
+
+00:19:02.570 --> 00:19:03.010
+A la prochaine.

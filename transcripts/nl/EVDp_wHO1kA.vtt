@@ -1,0 +1,619 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:06.160
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.320 --> 00:00:10.760
+De regels die je nooit ziet. Elke e-mail in je bedrijf wordt gecontroleerd door regels die je nooit hebt gezien.
+
+00:00:10.940 --> 00:00:14.500
+Ze worden mailflowregels, genoemd en ze bevinden zich tussen de verzendknop en het postvak in.
+
+00:00:14.640 --> 00:00:20.780
+Ze kunnen een handtekening toevoegen, een waarschuwing op externe e-mail plaatsen, een bericht beveiligen met encryptie of het blokkeren voordat het ooit aankomt.
+
+00:00:20.900 --> 00:00:25.560
+Je denkt misschien dat dit gewoon de regels zijn die je in Outlook maakt, maar die worden pas uitgevoerd nadat een bericht is binnengekomen.
+
+00:00:25.560 --> 00:00:31.260
+Aan het eind weet je wat een mailflowregel is, hoe deze bepaalt wat wordt aangepast en de beperkingen waar zelfs ervaren beheerders over struikelen.
+
+00:00:31.480 --> 00:00:38.120
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:38.740 --> 00:00:46.860
+Wat een mailflowregel echt is. Een mailflowregel is een instructie die je e-mail in de gaten houdt terwijl deze onderweg is en actie onderneemt op berichten die overeenkomen.
+
+00:00:47.240 --> 00:00:55.040
+Microsoft noemt het ook een transportregel en die oudere naam legt het iets beter uit omdat het ingrijpt op het transport, de reis die een bericht aflegt tussen de afzender en het postvak in.
+
+00:00:55.040 --> 00:01:00.160
+Je schrijft de regel één keer en daarna draait deze automatisch voor elk bericht dat er doorheen gaat, zowel inkomend als uitgaand.
+
+00:01:00.320 --> 00:01:04.560
+De snelste manier om het verschil te begrijpen is door het te vergelijken met de regels die je in je eigen Outlook instelt.
+
+00:01:04.740 --> 00:01:09.200
+Een postvakregel bevindt zich in één postvak en wordt pas uitgevoerd nadat het bericht al is aangekomen.
+
+00:01:09.380 --> 00:01:14.680
+Een mailflowregel bevindt zich op organisatieniveau en wordt voor aflevering uitgevoerd terwijl het bericht nog onderweg is.
+
+00:01:14.860 --> 00:01:19.560
+Die timing is het hele punt en dat is wat deze twee dingen op elkaar laat lijken, terwijl ze totaal anders werken.
+
+00:01:19.560 --> 00:01:23.060
+Stel je de waarschuwingsbanner voor die je hebt gezien bij e-mails van buiten je bedrijf.
+
+00:01:23.220 --> 00:01:28.140
+Dat kun je niet bouwen met een Outlookregel, want tegen de tijd dat Outlook het bericht ziet, staat het al in het postvak.
+
+00:01:28.300 --> 00:01:32.520
+Een mailflowregel bevindt zich eerder in het proces, zodat deze het bericht kan opvangen tijdens de binnenkomst.
+
+00:01:32.660 --> 00:01:34.240
+De banner kan toevoegen en het kan doorsturen.
+
+00:01:34.480 --> 00:01:37.580
+Niemand hoeft ergens op te klikken en het gebeurt direct voor elk postvak.
+
+00:01:37.800 --> 00:01:40.580
+Denk nu aan de handtekening die onder alles staat wat je team verstuurt.
+
+00:01:40.800 --> 00:01:42.340
+Dat is precies hetzelfde verhaal.
+
+00:01:42.340 --> 00:01:48.660
+Je stelt het één keer in en het verschijnt automatisch onderaan uitgaande e-mail, omdat de regel de reis van het bericht volgt in plaats van het postvak.
+
+00:01:48.840 --> 00:01:51.620
+Die consistentie is de echte reden waarom deze regels bestaan.
+
+00:01:51.800 --> 00:01:58.500
+Een bedrijf met 2000 medewerkers kan niet van iedereen vragen om een opmaakregel of waarschuwingslabel te onthouden en kan er niet op vertrouwen dat mensen het elke keer goed doen.
+
+00:01:58.680 --> 00:02:03.940
+Een e-mailstroomregel onthoudt het één keer en past het op dezelfde manier toe op een rustige dinsdag als op een drukke vrijdag.
+
+00:02:04.080 --> 00:02:05.520
+De simpele versie is dus dit.
+
+00:02:05.520 --> 00:02:11.900
+Een e-mailstroomregel is een instructie op de achtergrond die in het pad van je e-mail staat en verandert wat er met berichten gebeurt terwijl ze passeren.
+
+00:02:11.900 --> 00:02:18.920
+Het draait in Exchange Online, de e-mail engine binnen Microsoft 365 en het werkt of je nu verzendt, ontvangt of beide.
+
+00:02:19.140 --> 00:02:24.700
+Eén instelling in het systeem kan elk bericht in je organisatie verwijderen als deze onzorgvuldig wordt gebruikt en het is makkelijk te missen.
+
+00:02:24.900 --> 00:02:26.120
+Daar komen we zo op terug.
+
+00:02:26.360 --> 00:02:31.480
+Dat roept de voor de hand liggende volgende vraag op hoe bepaald een regel welke berichten worden aangepast en welke ongemoeid worden gelaten.
+
+00:02:31.680 --> 00:02:33.480
+De drie vragen die elke regel stelt.
+
+00:02:33.720 --> 00:02:37.080
+Elke e-mailstroomregel is opgebouwd uit drie eenvoudige aanwijzingen.
+
+00:02:37.240 --> 00:02:40.220
+De eerste is, past deze regel toe als wat de voorwaarde is.
+
+00:02:40.220 --> 00:02:43.000
+De tweede is, behalve als, wat de uitzondering is.
+
+00:02:43.200 --> 00:02:45.840
+De derde is, voer het volgende uit, wat de actie is.
+
+00:02:46.180 --> 00:02:49.960
+Voorwaarden en uitzonderingen beschrijven berichten en de actie is wat je wilt dat er gebeurt.
+
+00:02:50.160 --> 00:02:51.280
+Neem een simpel voorbeeld.
+
+00:02:51.560 --> 00:02:56.460
+Stel dat je een waarschuwing wilt bij facturen die van buiten het bedrijf komen, maar je wilt je goedgekeurde partners niet lastigvallen.
+
+00:02:56.640 --> 00:03:00.700
+De voorwaarde is dat de afzender buiten de organisatie is en het onderwerp het woord factuur bevat.
+
+00:03:00.900 --> 00:03:03.860
+De uitzondering is dat de ontvanger op je lijst met goedgekeurde partners staat.
+
+00:03:04.080 --> 00:03:06.400
+De actie is het toevoegen van een waarschuwingsbanner aan het bericht.
+
+00:03:06.400 --> 00:03:10.940
+Exchange controleert de voorwaarden, controleert de uitzondering en wanneer alles klopt, wordt de banner toegevoegd.
+
+00:03:11.040 --> 00:03:14.940
+De logica achter die aanwijzingen is het waard om te kennen, want daar komen beginners vaak voor verrassingen te staan.
+
+00:03:15.160 --> 00:03:19.320
+Wanneer je verschillende voorwaarden in één regel stapelt, moeten ze allemaal waar zijn om de regel te activeren.
+
+00:03:19.460 --> 00:03:21.300
+Het is dus een alles of niets overeenkomst.
+
+00:03:21.500 --> 00:03:24.780
+Wanneer een enkele voorwaarde meerdere waarden kan bevatten, is één daarvan al voldoende.
+
+00:03:24.980 --> 00:03:28.240
+En wanneer je verschillende uitzonderingen toevoegt, annuleert elke daarvan de actie.
+
+00:03:28.400 --> 00:03:29.900
+Acties werken precies andersom.
+
+00:03:29.900 --> 00:03:33.100
+Als een regel meer dan één actie vermeldt, worden ze allemaal uitgevoerd.
+
+00:03:33.260 --> 00:03:38.300
+Eén regel kan dus een disclaimer toevoegen en stilletjes een kopie naar iemand sturen, zolang die twee acties niet botsen.
+
+00:03:38.480 --> 00:03:40.040
+Nu het deel dat een waarschuwing verdient.
+
+00:03:40.260 --> 00:03:45.660
+Als je een regel maakt zonder voorwaarden en zonder uitzonderingen, is de actie van toepassing op elk bericht in de organisatie.
+
+00:03:45.860 --> 00:03:48.200
+Dat is prima als je een handtekening aan alles toevoegt.
+
+00:03:48.400 --> 00:03:54.360
+Het is een ramp als de actie het verwijderen van een bericht is, omdat je Exchange zojuist hebt opgedragen al je inkomende en uitgaande e-mail te verwijderen.
+
+00:03:54.360 --> 00:03:59.940
+Microsoft zegt dit duidelijk in zijn eigen documentatie, en dat is de reden waarom elke regel moet beginnen met een duidelijke voorwaarde.
+
+00:04:00.100 --> 00:04:03.040
+Een e-mailstroomregel is eigenlijk niets meer dan drie vragen achter elkaar.
+
+00:04:03.180 --> 00:04:05.400
+Wat komt overeen, wat sluiten we uit en wat doen we ermee?
+
+00:04:05.600 --> 00:04:10.040
+De volgorde waarin je deze regels plaatst is belangrijker dan je denkt, en precies daar gaan we het nu over hebben.
+
+00:04:10.260 --> 00:04:12.460
+Wanneer een regel wordt geactiveerd en wat er daarna gebeurt.
+
+00:04:12.680 --> 00:04:14.460
+Regels worden niet willekeurig geactiveerd.
+
+00:04:14.680 --> 00:04:18.440
+Exchange leest ze van boven naar beneden en de regel bovenaan de lijst wordt als eerste uitgevoerd.
+
+00:04:18.440 --> 00:04:22.740
+Die bovenste regel heeft prioriteit nul en het nummer loopt op naarmate je naar beneden gaat.
+
+00:04:22.740 --> 00:04:25.080
+Standaard staan oudere regels boven nieuwere.
+
+00:04:25.280 --> 00:04:29.440
+Dus een regel die je twee jaar geleden maakte, kan eerder draaien dan degene die je vanmorgen hebt toegevoegd.
+
+00:04:29.540 --> 00:04:32.720
+De tweede instelling die je moet kennen is verwerking van meer regels stoppen.
+
+00:04:32.940 --> 00:04:38.060
+Wanneer een bericht overeenkomt met een regel en die instelling aanstaat, slaat Exchange alle regels daaronder voor dat bericht over.
+
+00:04:38.300 --> 00:04:41.420
+Dat is een krachtige onderbreking die veel verwarrend gedrag verklaart.
+
+00:04:41.420 --> 00:04:48.040
+Als een bericht aan vijf verschillende regels voldoet, kan een eerdere regel de hele uitkomst bepalen en krijgen de vier daaronder nooit de kans om te werken.
+
+00:04:48.220 --> 00:04:50.800
+De volgorde bepaalt ook hoe de onderdelen op elkaar stapelen.
+
+00:04:50.800 --> 00:04:55.980
+Eén regel kan een bericht weigeren dat op spam lijkt, terwijl een latere regel misschien een disclaimer aan alles wil toevoegen.
+
+00:04:56.140 --> 00:05:01.300
+Als de weigeringsregel eerst draait en de verwerking stopt, komt de disclaimer nooit op dat bericht, wat meestal is wat je wilt.
+
+00:05:01.500 --> 00:05:02.680
+De lay is simpel genoeg.
+
+00:05:02.840 --> 00:05:07.160
+De volgorde van je regels is op zichzelf een beslissing en verdient evenveel aandacht als de voorwaarden erin.
+
+00:05:07.320 --> 00:05:12.520
+Verplaats een regel omhoog en je verandert op welke berichten deze van toepassing is, verplaats hem omlaag en je laat de regels erboven eerst spreken.
+
+00:05:12.700 --> 00:05:14.740
+Twee praktische details verrassen mensen vaak.
+
+00:05:14.740 --> 00:05:20.000
+Het eerste is de timing, want nadat je een regel maakt of wijzigt, kan het tot een half uur duren voordat deze op echte e-mail werkt.
+
+00:05:20.140 --> 00:05:23.080
+Het bericht dat je verstuurt om het direct te testen, kan er zo doorheen glippen.
+
+00:05:23.240 --> 00:05:28.480
+Het tweede is dat nieuwe regels in het beheercentrum standaard uitgeschakeld zijn, zodat je ze kunt bekijken voordat je ze activeert.
+
+00:05:28.620 --> 00:05:32.820
+Je kunt een regel ook uitschakelen zonder deze te verwijderen, wat handig is bij het oplossen van problemen.
+
+00:05:32.960 --> 00:05:35.120
+Het laatste punt is iets waar we eerlijk over moeten zijn.
+
+00:05:35.920 --> 00:05:37.320
+E-mailstroomregels houden geen geschiedenis bij.
+
+00:05:37.480 --> 00:05:40.660
+Er is geen terugsboekknop en je kunt een regel niet terugdraaien naar hoe deze er gisteren uitzag.
+
+00:05:40.820 --> 00:05:42.780
+Zodra je iets wijzigt, is de oude versie weg.
+
+00:05:42.900 --> 00:05:45.480
+Het is dus een veilige gewoonte om een kopie op te slaan voordat je iets aanpast.
+
+00:05:45.640 --> 00:05:47.280
+De techniek is slechts de helft van het verhaal.
+
+00:05:47.420 --> 00:05:49.920
+De andere helft is waar mensen deze regels daadwerkelijk voor gebruiken.
+
+00:05:50.100 --> 00:05:52.160
+De taken die mensen deze regels in de praktijk geven.
+
+00:05:52.360 --> 00:05:54.960
+De meest voorkomende taak is de disclaimer of de ondertekening.
+
+00:05:55.160 --> 00:05:57.980
+Een regel voegt een tekstblok toe aan het begin of einde van een bericht,
+
+00:05:58.160 --> 00:06:01.600
+en als het bericht versleuteld is en niet kan worden bewerkt, geef je aan wat er dan moet gebeuren.
+
+00:06:01.800 --> 00:06:04.720
+Die terugvaloptie kan het oorspronkelijke bericht in een nieuw bericht plaatsen.
+
+00:06:04.720 --> 00:06:08.840
+De regel negeren of het bericht weigeren, weten dat die keuze bestaat, scheelt een hoop gepuzzel.
+
+00:06:09.000 --> 00:06:12.880
+De externe waarschuwingsbanner is dezelfde truc, maar dan gericht op e-mail van buiten je bedrijf.
+
+00:06:13.000 --> 00:06:16.260
+Je zet een regel voor het onderwerp of voegt een notitie toe bovenaan de tekst,
+
+00:06:16.300 --> 00:06:18.600
+zodat iedereen die het leest weet dat het bericht van internet komt.
+
+00:06:18.980 --> 00:06:20.500
+Versleuteling is een andere belangrijke.
+
+00:06:20.680 --> 00:06:24.460
+Je kunt een regel instellen die berichtversleuteling of een rechte schabloon toepast op gevoelige mail,
+
+00:06:24.740 --> 00:06:26.480
+zodat het bericht beveiligd is voordat het wordt verzonden.
+
+00:06:26.880 --> 00:06:30.360
+Financiële teams leunen hierop en het gebeurt automatisch voor de mensen die het nodig hebben.
+
+00:06:30.360 --> 00:06:37.580
+Goedkeuring en moderatie zijn de volgende, waarbij een regel een bericht vasthoudt en doorstuurt naar een moderator of de manager van de afzender voordat het wordt afgeleverd.
+
+00:06:37.740 --> 00:06:41.780
+Dat verandert iedereen kan de hele organisatie mailen, in iemand controleert het eerst.
+
+00:06:42.020 --> 00:06:44.200
+Blokkeren en onleiden maken de lijst compleet.
+
+00:06:44.360 --> 00:06:50.400
+Hierbij kan een regel een bericht weigeren en een uitleg terugsturen, het stilletjes verwijderen of het volledig ergens anders naartoe sturen.
+
+00:06:50.400 --> 00:06:57.000
+Het kan ook ontvangers toevoegen en iemand in het aan CC of Blind Carbon Kapiveld plaatsen zonder dat de afzender ooit hun naam hoeft te typen.
+
+00:06:57.140 --> 00:06:59.360
+De scenario's zijn meestal kleiner dan ze klinken.
+
+00:06:59.360 --> 00:07:04.920
+Een ondersteuningsteam kan elk bericht waarin een terugbetaling wordt genoemd naar een gedeelde mailbox leiden, zodat niets ongelezen blijft.
+
+00:07:05.080 --> 00:07:08.360
+Een school kan voorkomen dat een klasse mailinglijst naar buiten het district lekt.
+
+00:07:08.560 --> 00:07:13.060
+De actie is bijna altijd simpel en de waarde komt voort uit het feit dat het telkens weer gebeurt zonder herinnering.
+
+00:07:13.240 --> 00:07:17.440
+Als je dat samenvoegt, begin je te zien waarom deze regels zoveel van de e-mail afhandelen waar je mee te maken hebt.
+
+00:07:17.600 --> 00:07:25.140
+De banner, de ondertekening, de goedkeuringstap, de blokkade van een verdachte bijlage, ze zijn allemaal terug te voeren op een e-mailstroomregel die iemand ooit heeft ingesteld en is vergeten.
+
+00:07:25.140 --> 00:07:29.600
+Dat is de nuttige kant. De grenzen komen daarna omdat deze regels echte beperkingen hebben.
+
+00:07:29.780 --> 00:07:34.120
+De limieten waar niemand je voor waarschuwt. Begin met de getallen, want die zijn kleiner dan je zou denken.
+
+00:07:34.340 --> 00:07:40.400
+Een exchange online organisatie kan 300 e-mailstroomregels bevatten en dat is het plafond voor het hele bedrijf, niet per persoon.
+
+00:07:40.580 --> 00:07:46.840
+Een enkele regel kan maximaal 8 kilobyte groot zijn en al je regels samen delen een budget van 20 kilobyte voor de tekstpatronen die ze gebruiken.
+
+00:07:46.840 --> 00:07:50.160
+In een drukke tenant worden die limieten sneller bereikt dan iemand verwacht.
+
+00:07:50.400 --> 00:07:51.720
+Ontvangers hebben ook limieten.
+
+00:07:51.940 --> 00:07:58.400
+Over al je regels heen kun je maximaal 100 ontvangers toevoegen aan één bericht en een enkele omleidingsregel kan slechts naar 10 ontvangers doorsturen.
+
+00:07:58.600 --> 00:08:02.340
+In exchange online kan een bericht één keer worden omgeleid door transportregels.
+
+00:08:02.560 --> 00:08:06.480
+Als dit een lus creëert, verwijdert exchange het bericht in plaats van eindeloos door te gaan.
+
+00:08:06.680 --> 00:08:09.060
+Het scannen van bijlagen is beperkter dan het klinkt.
+
+00:08:09.240 --> 00:08:13.040
+Wanneer een regel de inhoud van een bijlage leest, wordt slechts een deel van de tekst geïnspecteerd.
+
+00:08:13.040 --> 00:08:17.000
+Een regel die zoekt naar een zin in een document kan deze dus missen als de zin diep in het bestand staat.
+
+00:08:17.360 --> 00:08:19.200
+Versleutelde e-mail vormt een echte barrière.
+
+00:08:19.500 --> 00:08:26.380
+Regels kunnen altijd de buitenkant van een versleuteld bericht lezen, de envelop, maar om de inhoud te zien of te wijzigen, moet dan sportversleuteling zijn ingeschakeld.
+
+00:08:26.580 --> 00:08:30.320
+Voor berichten ondertekend met S-meme is de regel beperkt tot de envelop en niets meer.
+
+00:08:30.580 --> 00:08:32.680
+Sommige berichten omzeilen regels volledig.
+
+00:08:32.960 --> 00:08:38.380
+Exchanges, eigen bounce rapporten, notificaties naar een goedkeurings postbus en journaalrapporten worden nooit verwerkt.
+
+00:08:38.600 --> 00:08:42.160
+Dat is bewust en voorkomt dat regels struikelen over de eigen e-mail van het systeem.
+
+00:08:42.160 --> 00:08:44.520
+Dan is er nog de valkuil voor mensen die in groepen denken.
+
+00:08:44.720 --> 00:08:48.240
+Als je een ontvangersvoorwaarde instelt op een distributiegroep, zal de regel niet overeenkomen.
+
+00:08:48.440 --> 00:08:53.740
+Exchange vouwt de groep uit naar de individuele leden voordat de regels worden uitgevoerd, dus er blijft geen enkele groep over om op te matchen.
+
+00:08:53.860 --> 00:08:57.840
+Om actie te ondernemen op e-mail naar een groep, gebruik je een voorwaarde die naar het aanveld kijkt.
+
+00:08:58.460 --> 00:08:59.820
+Groepslidmaatschap heeft ook een vertraging.
+
+00:09:00.080 --> 00:09:04.420
+Regels cashen wie bij wat hoort en die cash ververst ongeveer elke drie uur zonder garantie.
+
+00:09:04.700 --> 00:09:08.700
+Dynamische groepen die gebouwd zijn op basis van een query, werken hun lidmaatschap eenmaal per dag bij.
+
+00:09:08.700 --> 00:09:13.360
+Iemand toevoegen aan een groep kan er dus voor zorgen dat de regel hen een tijdje negeert, dit is normaal en geen bak.
+
+00:09:13.520 --> 00:09:15.720
+Dit alles maakt e-mailstroomregels niet zwak.
+
+00:09:15.860 --> 00:09:23.200
+Het betekent alleen dat je ze serieus moet nemen, want één regel met de verkeerde actie kan echte facturen, bestellingen en salaristroken tegenhouden.
+
+00:09:23.420 --> 00:09:25.980
+Behandel elke regel als een wijziging in de productieomgeving.
+
+00:09:26.200 --> 00:09:27.380
+Test het en bewaar een kopie.
+
+00:09:27.580 --> 00:09:30.000
+Door te testen ontdek je die barrières voordat ze jou ontdekken.
+
+00:09:30.180 --> 00:09:32.280
+Test een regel voordat deze problemen veroorzaakt.
+
+00:09:32.480 --> 00:09:36.060
+Exchange biedt drie modi voor een regel, waarbij het verschil zit in wat de regel mag doen.
+
+00:09:36.060 --> 00:09:39.360
+Handhaven betekent dat de regel actief is en elke actie wordt uitgevoerd.
+
+00:09:39.540 --> 00:09:45.380
+Testen zonder beleidstips betekent dat de regel meekijkt, maar alleen het incidentrapport wordt gegenereerd, dus de aflevering verandert niet.
+
+00:09:45.540 --> 00:09:53.360
+Testen met beleidstips is het middenpad waarbij een kleine melding, een beleidstip, aan de afzender in Outlook kan verschijnen, maar de afleveractie nog wordt tegengehouden.
+
+00:09:53.540 --> 00:09:56.060
+Die middelste modus is de moeite waard om te gebruiken.
+
+00:09:56.060 --> 00:10:02.060
+Een beleidstip vertelt de afzender van een bericht dat een regel actief is, zodat ze weten dat de regel bestaat voordat deze wordt gehandhaafd.
+
+00:10:02.700 --> 00:10:07.540
+Je kunt een regel een week in testmodus laten draaien, kijken wat deze zou hebben opgevangen en pas daarna overschakelen naar handhaving.
+
+00:10:07.740 --> 00:10:09.520
+De testmodus is echter geen vrijbrief.
+
+00:10:09.680 --> 00:10:12.920
+Het laat zien wat een regel zou hebben gedaan, niet hoe een actieve inbox zal reageren.
+
+00:10:13.040 --> 00:10:16.320
+Dus zodra je de regel handhaaft, moet je het rapport een paar dagen in de gaten houden.
+
+00:10:16.500 --> 00:10:21.060
+Een regel die er tijdens een rustige week prima uitzag, kan zich anders gedragen wanneer het berichtvolume toeneemt.
+
+00:10:21.200 --> 00:10:24.460
+Nadat een regel live is gegaan, heb je twee manieren om te zien wat deze heeft gedaan.
+
+00:10:24.460 --> 00:10:29.460
+Met berichtracering volg je de reis van een enkel bericht en zie je of een regel of een beleid voor gegevensverlies het heeft beïnvloed.
+
+00:10:29.600 --> 00:10:35.300
+Het transportregelrapport telt hoe vaak elke regel overeenkwam, wat helpt om een regel op te sporen die veel vaker wordt geactiveerd dan verwacht.
+
+00:10:35.480 --> 00:10:39.500
+Het meeste van die gegevens verschijnt binnen ongeveer een dag, hoewel het soms langer kan duren voordat alles beschikbaar is.
+
+00:10:39.660 --> 00:10:42.940
+Een simpele gewoonte kan carrières redden, omdat regels geen geschiedenis bijhouden.
+
+00:10:43.220 --> 00:10:46.640
+Exporteer een kopie van je volledige verzameling regels voordat je wijzigingen aanbrengt.
+
+00:10:46.640 --> 00:10:52.760
+In het beheercentrum kun je ook een enkele regel dupliceren en de kopie bewerken, waardoor het oude gedrag intact blijft terwijl je het nieuwe test.
+
+00:10:52.940 --> 00:10:57.100
+Als er iets misgaat, heb je iets om op de rug te vallen in plaats van alles uit je hoofd te moeten herbouwen.
+
+00:10:57.280 --> 00:10:58.760
+Dat is de veilige manier van werken.
+
+00:10:58.940 --> 00:11:02.380
+Het grotere plaatje is waar dit alles binnen Microsoft 365 past.
+
+00:11:02.600 --> 00:11:10.180
+Waar dit binnen Microsoft 365 en Azure past, e-mailstroomregels bevinden zich in Exchange Online, de e-mail-service binnen Microsoft 365.
+
+00:11:10.180 --> 00:11:17.920
+Je beheert ze vanuit het Exchange-beheercentrum of via PowerShell als je liever commando's typt, en je hebt de juiste rechten voor e-mailstroom nodig om iets te wijzigen.
+
+00:11:18.140 --> 00:11:24.040
+Hetzelfde principe geldt on-premises in Exchange Server, maar de limieten zijn anders, dus neem de cloudgetallen niet zomaar over naar een server.
+
+00:11:24.300 --> 00:11:25.220
+Ze werken niet alleen.
+
+00:11:25.440 --> 00:11:30.460
+Anti-spam filters en Defender for Office 365 pakken bedreigingen zoals malware en phishing aan.
+
+00:11:30.680 --> 00:11:34.000
+Microsoft Purview Data Loss Prevention waakt over gevoelige informatie.
+
+00:11:34.180 --> 00:11:37.200
+Connectors bepalen het pad dat e-mail volgt bij in- en uitgaand verkeer.
+
+00:11:37.200 --> 00:11:45.420
+Een e-mailstroomregel kan overlappen met een van deze zaken, en als dat gebeurt, worden de onderdelen samen getest omdat twee controles op hetzelfde bericht een resultaat kunnen geven dat geen van beide afzonderlijk zou opleveren.
+
+00:11:45.540 --> 00:11:49.260
+Het is goed om te weten dat dit in de meeste bedrijven aparte tools met aparte eigenaren zijn.
+
+00:11:49.420 --> 00:11:56.480
+De e-mailbeheerder is eigenaar van de e-mailstroomregels, het beveiligingsteam beheert de dreigingsbeleidsregels en het compliance team beheert de preventie van gegevensverlies.
+
+00:11:56.660 --> 00:11:59.200
+Dat is precies waarom ze moeten overleggen voordat de nieuwe regel live gaat.
+
+00:11:59.400 --> 00:12:02.720
+Dit is waar Azure echt in beeld komt, aan de randen in plaats van in het centrum.
+
+00:12:02.720 --> 00:12:10.500
+Identiteit komt van Microsoft en Traide, de dienst die mensen nog steeds Azure AD noemen, en zo weet een regel wie iemands manager is of wie bij een groep hoort.
+
+00:12:10.680 --> 00:12:16.400
+De acties leunen op Azure Rights Management en Azure Information Protection, het mechanisme achter de bescherming van berichten.
+
+00:12:16.660 --> 00:12:22.260
+De eerlijke omschrijving is simpel. Dit is een e-mailfunctie binnen Microsoft 365, geen Azure project.
+
+00:12:22.460 --> 00:12:28.780
+Azure is dichtbij omdat identiteit en versleuteling daar verblijven, maar je hoeft de Azure infrastructuur niet te begrijpen om te weten wat een regel doet.
+
+00:12:28.780 --> 00:12:32.280
+Met de kaart getekend zijn de fouten die beginners maken makkelijker te benoemen.
+
+00:12:32.440 --> 00:12:37.200
+De fouten die beginners maken. Een fout is het door elkaar halen van transportregels en postvakregels.
+
+00:12:37.400 --> 00:12:40.540
+Ze klinken hetzelfde, ze doen ander werk en ze bevinden zich op andere plekken.
+
+00:12:40.740 --> 00:12:45.400
+Wanneer een gebruiker zegt dat hun mail verdwijnt, moet je beide controleren omdat een rapport van de ene de andere niet laat zien.
+
+00:12:45.580 --> 00:12:48.040
+Een andere valkouw is het schrijven van een regel die te ruim is.
+
+00:12:48.220 --> 00:12:55.120
+Als je voorwaarde het woord factuur is, van je de bedoelde facturen, maar ook nieuwsbrieven, support tickets en iemands landsbestelling die toevallig dat woord bevatten.
+
+00:12:55.120 --> 00:12:58.980
+Ruime overeenkomsten lijken onschadelijk bij het testen, maar veroorzaken ruis in de productie.
+
+00:12:59.180 --> 00:13:00.640
+Volgorde brengt mensen ook in de war.
+
+00:13:00.820 --> 00:13:04.920
+Een brede regel bovenaan kan winnen, waardoor de zorgvuldige regel die je er onderschreef nooit wordt uitgevoerd.
+
+00:13:05.120 --> 00:13:09.520
+Voordat je een prioriteit wijzigt, kijk je naar de regels die direct boven en onder de regel staan die je verplaatst.
+
+00:13:09.800 --> 00:13:12.280
+Testacties laten staan is ook makkelijk over het hoofd te zien.
+
+00:13:12.460 --> 00:13:18.680
+Een incidentrapport of een extra ontvanger die zinvol was tijdens het testen, wordt een stroom interne e-mails zodra de regel live gaat.
+
+00:13:19.040 --> 00:13:21.380
+Controleer dus de acties opnieuw voordat je ze handhaaft.
+
+00:13:21.380 --> 00:13:28.280
+Uitzonderingen vergeten is de laatste en die is het pijnlijkst bij goedgekeurde partners en geautomatiseerde afzenders zoals scanners en facturatiesystemen.
+
+00:13:28.400 --> 00:13:33.060
+Een oude uitzondering voor een leverancier die twee jaar geleden vertrok, kan leiden tot een afleveringsprobleem dat niemand opmerkt.
+
+00:13:33.260 --> 00:13:34.400
+Niets hiervan is vreemd.
+
+00:13:34.560 --> 00:13:40.640
+Dit zijn de gebruikelijke manieren waarop een goed idee misgaat en elk punt is op te lossen door de regel in begrijpelijke taal op te schrijven voordat je hem bouwt.
+
+00:13:40.720 --> 00:13:43.380
+Een goede regel leest als een zin die je hardop zou kunnen uitspreken, zoals...
+
+00:13:43.380 --> 00:13:49.260
+...zoals wanneer iemand buiten het bedrijf een factuur stuurt, voeg een waarschuwing toe tenzij de ontvanger op de lijst met goedgekeurde partners staat.
+
+00:13:49.440 --> 00:13:54.140
+Als je de regel niet zo eenvoudig kunt verwoorden, is de regel waarschijnlijk zelf ook nog niet duidelijk genoeg.
+
+00:13:54.300 --> 00:13:56.720
+Wat je moet onthouden, dit is de zwaarwe uitkomen.
+
+00:13:56.960 --> 00:14:05.160
+Deze stille instructie staat in het pad van je mail, beslist wat elk bericht nodig heeft en handelt voor aflevering, opgebouwd uit drie vragen over wat te vangen, wat over te slaan en wat te doen.
+
+00:14:05.160 --> 00:14:06.780
+Nog één vraag voordat je gaat.
+
+00:14:06.960 --> 00:14:15.640
+Als je morgen één regel zou kunnen instellen, zou dat dan de waarschuwingsbanner voor externe e-mail zijn, de encryptiestap voor gevoelige bestanden of de regel die een bericht blokkeert nog voordat het aankomt?
+
+00:14:15.760 --> 00:14:18.480
+Je antwoord zegt veel over waar jij je het meest zorgen over maakt.
+
+00:14:18.680 --> 00:14:26.020
+Als dit onderwerp hierdoor minder intimiderend voelt, abonneer je dan op M365FM om de tools en de mentaliteit te beheersen die de toekomst van werk vormgeven.

@@ -1,8 +1,8 @@
 ---
 title: "SharePoint migration planning: inventory before you move"
 summary: "Most SharePoint migration problems start before the first file moves. This article shows what to inventory first, how to sort content into migration waves, and where Microsoft's tools fit."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-02
 topics: [sharepoint-migration, migration-wave, sharepoint]

@@ -1,0 +1,598 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:06.200
+Witamy w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:06.440 --> 00:00:09.880
+Docker to najczęściej używane narzędzie w rozwoju chmury obliczeniowej i nie ma się do czego przyczepić.
+
+00:00:10.040 --> 00:00:13.940
+Prawdopodobnie słyszałeś to słowo, rzucane jak na głęboką wodę, jak na podstawową wiedzę, którą wszyscy już znają.
+
+00:00:14.160 --> 00:00:18.060
+Docker rozwiązuje jeden konkretny, bolesny problem, a gdy go zobaczysz, cały obraz staje się jasny.
+
+00:00:18.200 --> 00:00:22.320
+To dlatego aplikacja działa idealnie na twoim laptopie, a potem rozpada się na czyimś komputerze.
+
+00:00:22.500 --> 00:00:26.580
+Pod koniec zrozumiesz kontenery, obrazy i pliki Dockera bez pisania ani jednej linijki kodu.
+
+00:00:26.580 --> 00:00:31.520
+Rozwiążemy również problem, który dezorientuje niemal każdego początkującego kontenery kontra maszyny wirtualne.
+
+00:00:31.680 --> 00:00:33.540
+Problem, który Docker faktycznie rozwiązuje.
+
+00:00:33.760 --> 00:00:36.760
+Wyobraź sobie moment, w którym pobierasz projekt, którym ktoś ci się podzielił.
+
+00:00:36.900 --> 00:00:42.720
+Postępujesz zgodnie z instrukcjami konfiguracji, instalujesz wszystko, o co proszą instrukcje, a aplikacja nadal się nie uruchamia.
+
+00:00:42.960 --> 00:00:48.760
+Biblioteka ma nieprawidłową wersję, brakuje jakiegoś ustawienia lub wszystko działało tylko na komputerze osoby, która ją stworzyła.
+
+00:00:48.960 --> 00:00:51.780
+Programiści nadali temu doświadczeniu przydomek, który się przyjął.
+
+00:00:51.780 --> 00:00:55.980
+Działa na moim komputerze. Ta nazwa to puenta starego i kosztownego problemu.
+
+00:00:55.980 --> 00:00:57.940
+Program nigdy nie jest tylko kodem.
+
+00:00:58.140 --> 00:01:04.080
+Opiera się na konkretnej wersji jednego narzędzia, bibliotece z innego i stosie ustawień, które muszą być ze sobą spójne w tym samym czasie.
+
+00:01:04.360 --> 00:01:07.580
+Zmiana jednego elementu na innym komputerze powoduje awarię całej aplikacji.
+
+00:01:07.820 --> 00:01:09.940
+Szczegóły są zawsze drobne i zawsze irytujące.
+
+00:01:10.160 --> 00:01:13.400
+Może aplikacja wymaga starszej wersji języka niż ta, którą masz zainstalowaną.
+
+00:01:13.600 --> 00:01:18.660
+Może oczekuje bazy danych, która już działa, albo ukrytego ustawienia zakopanego w pliku, o którym instrukcje nigdy nie wspominają.
+
+00:01:18.660 --> 00:01:23.200
+Nic z tego nie jest egzotyczne, a wszystko to może zepsuć projekt, który działał dobrze 5 minut wcześniej, gdzie indziej.
+
+00:01:23.380 --> 00:01:26.500
+Jeśli coś z tego brzmi znajomo, to dlatego, że prawie każdy się z tym spotyka.
+
+00:01:26.720 --> 00:01:31.920
+Gdy to samo oprogramowanie zachowuje się inaczej na każdej maszynie, zespoły marnują godziny na konfigurację zamiast na tworzenie.
+
+00:01:32.140 --> 00:01:36.540
+Nowy programista spędza pierwsze dni na walce ze środowiskiem, zamiast wykonywać pracę, do której został zatrudniony.
+
+00:01:36.740 --> 00:01:41.160
+Kod, który działa idealnie w testach, może nadal zachowywać się inaczej w momencie, gdy trafi na prawdziwy serwer.
+
+00:01:41.160 --> 00:01:47.180
+Teraz pomnóż to przez cały zespół 10 programistów, każdy na nieco innej maszynie, z własnym zestawem wersji i ustawień.
+
+00:01:47.360 --> 00:01:49.960
+Liczba sposobów, w jakie rzeczy mogą się zepsuć, szybko rośnie.
+
+00:01:50.220 --> 00:01:56.700
+Dodaj serwer testowy i serwer produkcyjny, a nagle ta sama aplikacja musi działać w kilkunastu miejscach, jednocześnie każde z nich nieco inaczej.
+
+00:01:56.940 --> 00:02:02.100
+Zespół Dockera podsumował problem, gdy uruchomił go w 2013 roku, a ich opis był dosadny.
+
+00:02:02.340 --> 00:02:04.280
+Wysyłanie kodu na serwer jest trudne.
+
+00:02:04.500 --> 00:02:07.140
+Właśnie po to stworzono kontenery, aby te frustracje usunąć.
+
+00:02:07.360 --> 00:02:10.360
+Rozwiązaniem nie są lepsze instrukcje, ani dokładniejsze notatki konfiguracyjne.
+
+00:02:10.360 --> 00:02:13.940
+To sposób na spakowanie aplikacji tak, aby maszyna pod nią przestała mieć znaczenie.
+
+00:02:14.080 --> 00:02:15.340
+Czym naprawdę jest kontener?
+
+00:02:15.540 --> 00:02:19.120
+Kontener to pakiet, który zawiera aplikację ze wszystkim, czego potrzebuje do działania.
+
+00:02:19.340 --> 00:02:21.560
+Wyobraź sobie to jak zapieczętowane pudełko na lunch.
+
+00:02:21.700 --> 00:02:26.600
+Posiłek jest w środku, sztućce są w środku i nie ma znaczenia, jaką kuchnię ma osoba, która je otwiera.
+
+00:02:26.780 --> 00:02:31.000
+Ten pomysł brzmi niemal zbyt prosto i właśnie dlatego słowo kontener zniechęca ludzi.
+
+00:02:31.260 --> 00:02:38.600
+Nazwa przywodzi na myśl coś ciężkiego i technicznego, gdy kontener to tak naprawdę po prostu aplikacja i jej zależności zamknięte w jednej, łatwo mobilnej jednostce.
+
+00:02:38.600 --> 00:02:42.340
+Kontener nie jest komputerem i nie przenosi własnego systemu operacyjnego.
+
+00:02:42.580 --> 00:02:48.700
+Zamiast tego pożycza system operacyjny maszyny, na której działa i pakuje tylko aplikacje i elementy, od których ta aplikacja zależy.
+
+00:02:48.920 --> 00:02:51.960
+To właśnie sprawia, że każdy kontener jest mały i szybki w uruchomieniu.
+
+00:02:52.200 --> 00:02:55.700
+Można uruchomić cały zestaw kontenerów na jednym laptopie bez spowalniania maszyny.
+
+00:02:55.900 --> 00:02:59.640
+Tym, co zapobiega potykaniu się kontenera o wszystko inne na maszynie, jest izolacja.
+
+00:02:59.900 --> 00:03:03.780
+Wewnątrz aplikacja widzi mały świat, który wygląda jakby miała cały komputer dla siebie.
+
+00:03:03.780 --> 00:03:07.820
+Ten komputer jest w rzeczywistości współdzielony z innymi kontenerami i innym oprogramowaniem.
+
+00:03:07.980 --> 00:03:12.740
+Ta izolacja pozwala uruchamiać wiele kontenerów obok siebie na jednej maszynie, bez konfliktów między nimi.
+
+00:03:12.940 --> 00:03:16.280
+Oznacza to również, że jeden obraz może generować dowolną liczbę kontenerów.
+
+00:03:16.460 --> 00:03:23.820
+Tworzysz projekt raz, a na jego podstawie możesz uruchomić pięć kopii dla pięciu klientów lub sto kopii, gdy ruch gwałtownie wzrośnie, bez konieczności tworzenia czegokolwiek dwa razy.
+
+00:03:23.820 --> 00:03:25.460
+Najważniejsza jest korzyść.
+
+00:03:25.600 --> 00:03:31.220
+Ten sam kontener zachowuje się tak samo na twoim laptopie, na komputerze współpracownika i na serwerze w centrum danych.
+
+00:03:31.400 --> 00:03:34.080
+Pakuje się go raz i przestaje mu zależeć, gdzie trafi.
+
+00:03:34.260 --> 00:03:37.860
+W tym wszystkim ciągle pojawiają się dwa słowa, a początkujący je mylą.
+
+00:03:38.060 --> 00:03:41.100
+Obraz to plan, a kontener to bieżąca kopia tego planu.
+
+00:03:41.280 --> 00:03:47.580
+Jeśli kontener to kopia, oczywistym kolejnym pytaniem jest, z czego dokładnie kopiuje, a odpowiedź jest ciekawsza niż się wydaje.
+
+00:03:47.580 --> 00:03:50.180
+Obrazy, pliki dockera i moc warstw.
+
+00:03:50.260 --> 00:03:51.760
+Obraz to zamrożony przepis.
+
+00:03:51.980 --> 00:03:55.180
+Jest tylko do odczytu, co oznacza, że nic w nim nie zmienia się po utworzeniu.
+
+00:03:55.400 --> 00:03:59.000
+Przechowuje twoją aplikację, potrzebne jej pliki i instrukcje dotyczące jej uruchomienia.
+
+00:03:59.180 --> 00:04:05.120
+Ta jakość tylko do odczytu sprawia, że obraz jest bezpieczny do udostępniania, ponieważ tysiąc użytkowników może uruchomić ten sam obraz i uzyskać identyczne rezultaty.
+
+00:04:05.360 --> 00:04:10.600
+Sprytne jest to, że obrazy są budowane warstwami, a każda warstwa to zestaw zmian ułożonych na poprzedniej.
+
+00:04:10.680 --> 00:04:14.140
+Wyobraź sobie stos czystych arkuszy, gdzie każdy arkusz dodaje coś nowego.
+
+00:04:14.140 --> 00:04:19.720
+Jeden arkusz zawiera podstawowe elementy systemu operacyjnego, następny dodaje kod aplikacji, a kolejne ustawienia.
+
+00:04:19.900 --> 00:04:22.300
+Połącz je wszystkie, a otrzymasz kompletny obraz.
+
+00:04:22.440 --> 00:04:26.760
+Powodem, dla którego obrazy używają warstw zamiast jednego dużego pliku, jest przebudowa.
+
+00:04:26.920 --> 00:04:33.440
+Kiedy coś zmieniasz, docker przebudowuje tylko zmienioną warstwę i warstwę nad nią, podczas gdy wszystko poniżej pozostaje dokładnie takie samo.
+
+00:04:33.680 --> 00:04:39.640
+Dlatego przebudowa może zakończyć się w kilka sekund zamiast minut i dlatego obrazy pozostają małe w porównaniu z alternatywami.
+
+00:04:39.820 --> 00:04:41.360
+Obrazy również bazują na sobie.
+
+00:04:41.360 --> 00:04:49.220
+Obraz bazowy, który zawiera już system Linux i serwer www, może znajdować się pod setką różnych projektów, a każdy projekt po prostu dodaje na wierzch własne warstwy.
+
+00:04:49.400 --> 00:04:53.520
+Ta wspólna podstawa w dużej mierze wyjaśnia, dlaczego obrazy pozostają zaskakująco małe.
+
+00:04:53.740 --> 00:04:56.100
+Warstwy te pochodzą z pliku zwanego plikiem Dockera.
+
+00:04:56.280 --> 00:05:00.740
+Plik Dockera to zwykły tekst, który zawiera listę kroków budowy obrazu, jedną instrukcję w wierszu.
+
+00:05:00.980 --> 00:05:08.940
+Jedna instrukcja może zaczynać się od obrazu bazowego, kolejna może kopiować kod, kolejna może instalować zależności, a ostatnia mówi, jak uruchomić aplikację.
+
+00:05:08.940 --> 00:05:12.060
+Przeczytaj to od góry do dołu, a przeczytasz przepis na całość.
+
+00:05:12.260 --> 00:05:15.240
+Kolejność tych linii ma większe znaczenie, niż początkujący się spodziewają.
+
+00:05:15.500 --> 00:05:20.940
+Jeśli edytujesz kod swojej aplikacji, Docker ponownie używa wcześniejszych warstw i powtarza tylko kilka ostatnich kroków, co jest szybkie.
+
+00:05:21.140 --> 00:05:26.620
+Jeśli edytujesz pierwszy wiersz, wszystko, co znajduje się powyżej, musi zostać odbudowane od podstaw, co jest powolne.
+
+00:05:26.800 --> 00:05:32.380
+Dlatego doświadczeni użytkownicy umieszczają części, które rzadko się zmieniają u góry, a te, które stale edytują u dołu.
+
+00:05:32.380 --> 00:05:35.700
+Jeśli zapamiętasz jedną rzecz z całej tej sekcji, niech to będzie właśnie to.
+
+00:05:35.860 --> 00:05:38.880
+Obraz to przepis, a kontener to posiłek, który z niego serwujesz.
+
+00:05:39.080 --> 00:05:40.820
+Wszystko inne wynika z tego podziału.
+
+00:05:40.940 --> 00:05:43.280
+To właśnie tutaj spełnia się obietnica przenośności.
+
+00:05:43.480 --> 00:05:48.500
+Plik Dockera jest źródłem prawdy i każdy, kto ma ten plik i kod, na który on wskazuje, może odbudować dokładnie ten sam obraz.
+
+00:05:48.660 --> 00:05:51.400
+Nie ma zgadywania ani tajemnicy, z której wersji ktoś korzystał.
+
+00:05:51.540 --> 00:05:55.000
+Jest jeszcze jedna warstwa, o której warto wiedzieć i to ona zaskakuje ludzi.
+
+00:05:55.180 --> 00:06:01.560
+Kiedy uruchamiasz kontener z obrazu, Docker dodaje na wierzch cienką warstwę z możliwością zapisu, gdzie działający kontener może zapisywać nowe pliki.
+
+00:06:02.380 --> 00:06:06.620
+Jest jednak tymczasowa, więc po usunięciu kontenera wszystko, co się w niej znajduje, znika wraz z nim.
+
+00:06:06.800 --> 00:06:10.860
+Ta pojedyncza zasada wyjaśnia zaskakująco wiele problemów początkujących i powraca później.
+
+00:06:11.080 --> 00:06:12.920
+Po pierwsze, obrazy muszą gdzieś być.
+
+00:06:13.080 --> 00:06:14.800
+A to miejsce nazywa się rejestrem.
+
+00:06:15.060 --> 00:06:17.760
+Rejestry, w których obrazy są przechowywane i przemieszczane.
+
+00:06:18.000 --> 00:06:21.800
+Rejestr to miejsce, w którym obrazy są przechowywane, aby można je było udostępniać i pobierać.
+
+00:06:21.800 --> 00:06:27.120
+Jeśli obraz jest przepisem, rejestr to półka z opublikowanymi książkami kucharskimi, z której każdy, kto ma do niego dostęp, może pobrać kopię.
+
+00:06:27.280 --> 00:06:30.700
+Domyślnym rejestrem jest Docker Hub, publiczny rejestr, z którego może korzystać każdy.
+
+00:06:30.700 --> 00:06:35.860
+Docker sprawdza go najpierw, gdy prosisz o obraz, dlatego tak wiele poleceń działa bez konieczności wskazywania palcem.
+
+00:06:36.080 --> 00:06:41.660
+Jeśli wolisz zachować prywatność swoich obrazów, możesz uruchomić własny rejestr w ukryciu, a wiele firm robi właśnie to.
+
+00:06:41.840 --> 00:06:44.680
+Obrazy mają tagi, które są po prostu etykietami wersji.
+
+00:06:44.860 --> 00:06:50.880
+Ten sam obraz może mieć jeden tag dla wersji trzeciej, drugi dla wersji czwartej i trzeci oznaczony jako najnowsza, wskazujący na najnowszą wersję.
+
+00:06:51.060 --> 00:06:54.520
+Ten tag jest wygodny, ale stanowi też pułapkę, do której jeszcze wrócimy.
+
+00:06:54.760 --> 00:06:56.700
+Dwa polecenia wykonują tu większość pracy.
+
+00:06:56.700 --> 00:07:02.620
+Polecenie pól pobiera obraz z rejestru na twój komputer, a polecenie push wysyła utworzony przez ciebie obraz do rejestru, aby inni mogli z niego korzystać.
+
+00:07:02.680 --> 00:07:03.460
+To cała pętla.
+
+00:07:03.700 --> 00:07:06.560
+Budujesz obraz, wysyłasz go do systemu, a ktoś inny go ściąga.
+
+00:07:06.740 --> 00:07:10.240
+Za pierwszym razem, gdy ściągasz obraz, Docker pobiera go i przechowuje kopię na twoim komputerze.
+
+00:07:10.420 --> 00:07:12.940
+Następnym razem, gdy poprosisz o ten sam obraz, będzie on już tam obecny.
+
+00:07:13.100 --> 00:07:15.440
+Zatem uruchomienie kontenera zajmuje chwilę, a nie całe pobieranie.
+
+00:07:15.580 --> 00:07:17.980
+To właśnie tutaj obietnica przenośności staje się rzeczywistością.
+
+00:07:17.980 --> 00:07:23.360
+Członek zespołu nie potrzebuje twojego laptopa ani dokładnie tej samej konfiguracji, ponieważ ściąga ten sam obraz i otrzymuje tę samą aplikację.
+
+00:07:23.520 --> 00:07:30.980
+Niektóre z tych obrazów są oficjalnie utrzymywane przez firmy stojące za oprogramowaniem, dlatego ściąganie znanego obrazu jest zazwyczaj bezpieczniejsze niż samodzielne budowanie każdego elementu.
+
+00:07:31.180 --> 00:07:33.520
+Warto również wiedzieć, jak bardzo rozrosła się ta półka.
+
+00:07:33.780 --> 00:07:39.800
+Według własnych obliczeń Dockera, Docker Hub obsługuje miliardy pobrań obrazów miesięcznie, a platforma liczy miliony zarejestrowanych programistów.
+
+00:07:39.800 --> 00:07:49.260
+Kiedy ludzie mówią, że kontenery są wszędzie, właśnie o taką skalę im chodzi, mimo że wszystkie elementy konstrukcyjne są już gotowe, wciąż pozostaje jedno pytanie, które zadaje sobie niemal każdy początkujący.
+
+00:07:49.420 --> 00:07:51.300
+Kontenery kontra maszyny wirtualne.
+
+00:07:51.420 --> 00:07:55.340
+To pytanie brzmi, kontenery kontra maszyny wirtualne i zasługuje na ostrożną odpowiedź.
+
+00:07:55.460 --> 00:07:59.500
+Przed kontenerami, jeśli chciało się uruchamiać oprogramowanie w izolacji, używało się maszyny wirtualnej.
+
+00:07:59.620 --> 00:08:04.160
+To zamieszanie jest zrozumiałe, ponieważ oba narzędzia istnieją po to, by oddzielić oprogramowanie od wszystkiego, co je otacza.
+
+00:08:04.160 --> 00:08:06.480
+Po prostu wyznaczają granice w różnych miejscach.
+
+00:08:06.680 --> 00:08:10.040
+Maszyna wirtualna to kompletny komputer symulowany wewnątrz komputera.
+
+00:08:10.260 --> 00:08:16.660
+Ma własny system operacyjny, własną pamięć i własną pamięć masową i zachowuje się jak osobna maszyna, która akurat znajduje się w większej.
+
+00:08:16.880 --> 00:08:18.480
+Nazwa zdradza rozmiar urządzenia.
+
+00:08:18.720 --> 00:08:23.680
+Maszyna wirtualna zawiera pełny system operacyjny, który jest dużym obciążeniem do skopiowania dla każdej instancji.
+
+00:08:23.860 --> 00:08:29.940
+Kontenery działają w odwrotny sposób, zapożyczając system operacyjny maszyny, na której już działają, dzięki czemu nigdy nie muszą przenosić własnego.
+
+00:08:29.940 --> 00:08:33.500
+Ta pojedyncza różnica wyjaśnia niemal każdą praktyczną różnicę między nimi.
+
+00:08:33.500 --> 00:08:37.580
+Kontenery mierzy się w megabajtach, podczas gdy maszyny wirtualne mierzy się w gigabajtach.
+
+00:08:37.700 --> 00:08:41.580
+Kontener uruchamia się w kilka sekund, podczas gdy uruchomienie maszyny wirtualnej może zająć minuty.
+
+00:08:41.780 --> 00:08:47.700
+Na tym samym sprzęcie można uruchomić znacznie więcej kontenerów niż maszyn wirtualnych, ponieważ każdy kontener wykonuje o wiele mniej pracy w tle.
+
+00:08:47.900 --> 00:08:50.280
+Różnica staje się oczywista w momencie ich zestawienia.
+
+00:08:50.520 --> 00:08:54.300
+Maszyna wirtualna zapewnia silniejszą separację i płaci za nią rozmiarem i szybkością.
+
+00:08:54.300 --> 00:08:59.660
+Kontener zapewnia szybkość i niewielkie rozmiary, a płaci za to udostępnianiem większej ilości danych maszynie znajdującej się poniżej.
+
+00:08:59.660 --> 00:09:03.460
+Żadna ze stron nie oszukuje, ponieważ rozwiązują ten sam problem na dwa różne sposoby.
+
+00:09:03.700 --> 00:09:07.940
+Zanim jednak skreślimy maszyny wirtualne, warto wspomnieć, że nadal mają one przewagę w kilku ważnych kwestiach.
+
+00:09:08.120 --> 00:09:13.020
+Zapewniają one silniejszą izolację, ponieważ każda z nich jest odizolowana na poziomie sprzętowym, a nie procesowym.
+
+00:09:13.300 --> 00:09:18.280
+Mogą również uruchamiać zupełnie inny system operacyjny niż maszyna, na której działają, czego kontenery nie potrafią.
+
+00:09:18.460 --> 00:09:20.260
+Te dwa systemy nie są ze sobą rywalami.
+
+00:09:20.500 --> 00:09:27.380
+Bardzo powszechna konfiguracja uruchamia kontenery wewnątrz maszyn wirtualnych, wykorzystując przenośność kontenerów i opakowując ją w silniejszą izolację maszyny wirtualnej.
+
+00:09:27.380 --> 00:09:31.620
+Jeśli kiedykolwiek korzystałeś z maszyny wirtualnej, rozumiesz już podstawową koncepcję.
+
+00:09:31.800 --> 00:09:37.860
+Kontener to po prostu lżejszy kuzyn i nie musisz opowiadać się po żadnej ze stron, ponieważ większość nowoczesnych systemów korzysta z obu.
+
+00:09:38.020 --> 00:09:40.780
+Tam, gdzie ludzie faktycznie używają Dockera, to jest teoria.
+
+00:09:41.040 --> 00:09:46.380
+W praktyce to narzędzie pojawia się w niemal każdym nowoczesnym zespole programistycznym, a powody są bardziej praktyczne niż akademickie.
+
+00:09:47.120 --> 00:09:49.380
+Pierwszym powodem jest spójne środowisko programistyczne.
+
+00:09:50.180 --> 00:09:55.040
+Kiedy nowy programista dołącza do zespołu, nie spędza trzech dni na instalowaniu odpowiednich wersji wszystkiego.
+
+00:09:55.040 --> 00:10:00.940
+Pobiera kontener projektu, uruchamia go i zaczyna pracę od pierwszego dnia, co oznacza, że wdrożenie przestaje być testem cierpliwości.
+
+00:10:01.180 --> 00:10:04.040
+Kolejnym ważnym krokiem jest automatyczne testowanie i dostarczanie.
+
+00:10:04.260 --> 00:10:08.420
+Nowoczesne zespoły automatycznie budują i testują swój kod za każdym razem, gdy ktoś wprowadza zmianę.
+
+00:10:08.540 --> 00:10:15.300
+Kontenery zapewniają niezawodność, ponieważ test jest uruchamiany w dokładnie tym samym środowisku za każdym razem, na maszynie każdego programisty i na serwerze kompilacji.
+
+00:10:15.540 --> 00:10:17.940
+Jeśli przekaże na jednej maszynie, przekaże na wszystkich.
+
+00:10:17.940 --> 00:10:21.800
+Innym powszechnym schematem jest dzielenie dużych aplikacji na mniejsze części.
+
+00:10:22.120 --> 00:10:27.080
+Zamiast jednego ogromnego programu, zespoły dzielą go na małe usługi, z których każda wykonuje jedno zadanie.
+
+00:10:27.300 --> 00:10:32.940
+Każda usługa otrzymuje własny kontener, dzięki czemu można ją aktualizować lub skalować bez konieczności przeciągania reszty systemu.
+
+00:10:33.100 --> 00:10:38.300
+Wyobraź sobie sklep internetowy, w którym proces płatności, wyszukiwanie i profile użytkowników znajdują się w oddzielnych kontenerach.
+
+00:10:38.480 --> 00:10:42.800
+Gdy proces płatności wymaga naprawy, zespół aktualizuje jeden kontener, pozostawiając wszystko inne bez zmian.
+
+00:10:42.800 --> 00:10:45.320
+Przenośność między lokalizacjami dopełnia całość.
+
+00:10:45.520 --> 00:10:49.120
+Ten sam kontener działa na laptopie, na serwerze, w centrum danych lub w chmurze.
+
+00:10:49.320 --> 00:10:52.800
+Zespół może przenosić lub rozwijać się bez konieczności przepisywania sposobu pakowania aplikacji.
+
+00:10:53.020 --> 00:10:55.000
+Istnieje również mniejsze codzienne zastosowanie.
+
+00:10:55.200 --> 00:10:59.720
+Programiści uruchamiają bazy danych, kolejki komunikatów i inne narzędzia jako kontenery na swoich laptopach,
+
+00:10:59.840 --> 00:11:02.480
+dzięki czemu nie muszą instalować i konfigurować tych narzędzi ręcznie.
+
+00:11:02.660 --> 00:11:05.880
+Po zakończeniu usuwają kontener, a komputer jest ponownie czysty.
+
+00:11:06.140 --> 00:11:07.980
+Żaden z tych przypadków nie jest niszowy.
+
+00:11:07.980 --> 00:11:13.160
+W ankiecie deweloperów Stack Overflow Docker pojawia się jako najczęściej używane narzędzie w kategorii rozwoju chmury,
+
+00:11:13.280 --> 00:11:16.040
+wyprzedzając Kubernetesa i każdego dostawcę chmury z listy.
+
+00:11:16.220 --> 00:11:22.260
+Miliony deweloperów korzysta z niego każdego dnia, co jest wyraźnym sygnałem, że ta umiejętność jest aktualna w różnych zawodach i projektach.
+
+00:11:22.440 --> 00:11:24.360
+Błędy popełniane przez początkujących.
+
+00:11:24.560 --> 00:11:29.200
+Zanim zaczniesz budować, warto poznać błędy, które przytrafiają się prawie każdemu w pierwszym tygodniu pracy.
+
+00:11:29.460 --> 00:11:32.040
+Żadnego z nich nie jest trudno uniknąć, gdy się je widzi.
+
+00:11:32.300 --> 00:11:34.980
+Najczęstszym jest pobieranie wersji oznaczonej jako najnowsza.
+
+00:11:34.980 --> 00:11:37.360
+To kuszące, ponieważ najnowsza brzmi aktualnie.
+
+00:11:37.520 --> 00:11:42.160
+Problem polega na tym, że najnowsza zmienia się z czasem, więc ta sama konfiguracja może kompilować się inaczej w następnym miesiącu,
+
+00:11:42.220 --> 00:11:44.700
+a przypięcie konkretnej wersji zapewnia przewidywalność kompilacji.
+
+00:11:44.920 --> 00:11:46.460
+Są też dane i to zaskakuje.
+
+00:11:46.700 --> 00:11:51.980
+Kontener nie jest miejscem do przechowywania plików, ponieważ ta zapisywalna warstwa znika w momencie usunięcia kontenera.
+
+00:11:52.220 --> 00:11:57.580
+Wszystko, co musisz zachować, musi znajdować się w woluminie, który jest pamięcią masową poza krótkim okresem życia kontenera.
+
+00:11:57.800 --> 00:12:01.520
+Jeśli o tym zapomnisz, zobaczysz, jak ważne dane znikają już po pierwszym czyszczeniu.
+
+00:12:01.520 --> 00:12:06.320
+Rozmiar to kolejna pułapka. Łatwo jest skopiować niepotrzebne pliki i zacząć od rozdętej bazy,
+
+00:12:06.420 --> 00:12:10.100
+a każdy z tych wyborów sprawia, że obraz wolniej się przesuwa i wolniej się uruchamia.
+
+00:12:10.340 --> 00:12:12.120
+Ważne są również nawyki bezpieczeństwa.
+
+00:12:12.320 --> 00:12:14.880
+Uruchamianie wszystkiego jako użytkownik rót to powszechny skrót.
+
+00:12:15.000 --> 00:12:19.560
+Użytkownik rót może wykonywać dowolne operacje na komputerze, więc problem w kontenerze rót ma znacznie większe szanse na wyrządzenie szkód.
+
+00:12:19.720 --> 00:12:22.460
+Ograniczony użytkownik w kontenerze ogranicza promień rażenia.
+
+00:12:22.700 --> 00:12:26.980
+I wreszcie istnieje nawyk ręcznego naprawiania działającego kontenera zamiast naprawiania obrazu.
+
+00:12:31.520 --> 00:12:33.520
+Śródłem prawdy, więc poprawka powinna tam być.
+
+00:12:33.860 --> 00:12:36.260
+Cichszym błędem jest mylenie obrazu z kontenerem.
+
+00:12:36.500 --> 00:12:41.760
+Obraz to zamrożony projekt, który tworzysz i udostępniasz, a kontener to działająca instancja, którą wyrzucasz.
+
+00:12:41.980 --> 00:12:47.540
+Mieszanie tych dwóch rzeczy prowadzi do traktowania jednorazowego kontenera jak czegoś trwałego, a to zamieszanie powoduje utratę wielu danych.
+
+00:12:47.760 --> 00:12:49.700
+Kolejny drobny nawyk oszczędza dużo czasu.
+
+00:12:49.700 --> 00:12:57.100
+Krótki plik informuje proces kompilacji, które foldery należy pominąć, dzięki czemu duże pliki, których nigdy nie planowaliśmy uwzględnić, pozostają poza obrazem, a kompilacje pozostają szybkie.
+
+00:12:57.100 --> 00:13:02.040
+Żaden z tych błędów nie jest fatalny w skutkach, a każdy z nich łatwiej ominąć niż później rozwiązać.
+
+00:13:02.160 --> 00:13:03.840
+Kiedy nie należy sięgać po kontenery?
+
+00:13:04.040 --> 00:13:09.000
+Kontenery są potężne i właśnie dlatego warto szczerze powiedzieć, że czasami są nieodpowiednim narzędziem.
+
+00:13:09.160 --> 00:13:14.180
+Jeśli obciążenie wymaga silnej izolacji na poziomie sprzętowym, maszyna wirtualna jest bezpieczniejszym wyborem.
+
+00:13:14.180 --> 00:13:21.760
+To samo dotyczy oprogramowania, które wymaga zupełnie innego systemu operacyjnego niż maszyna, na której działa, ponieważ kontenery współdzielą system operacyjny pod sobą.
+
+00:13:21.940 --> 00:13:29.280
+Jeśli masz do wykonania niewielkie, jednorazowe zadanie, kontener może być bardziej formalny niż wart, a czasami uruchomienie skryptu lub zwykłej aplikacji jest po prostu szybsze.
+
+00:13:29.500 --> 00:13:33.460
+Możesz poświęcić popołudnie na naukę narzędzia do zadania, które bez niego zajęłoby 10 minut.
+
+00:13:33.720 --> 00:13:41.080
+Duże obciążenia, które przechowują dużą ilość danych, często radzą sobie lepiej z innymi podejściami, ponieważ kontenery są zbudowane tak, aby były jednorazowe, a nie długoterminowe.
+
+00:13:41.080 --> 00:13:46.640
+Jest też krzywa uczenia się, którą należy rozważyć. Kontenery przynoszą korzyści, gdy uruchamia się ich wiele na wielu maszynach.
+
+00:13:46.800 --> 00:13:51.000
+W przypadku pojedynczego, małego projektu na jednym komputerze, ta nagroda może być początkowo trudna do odczuć.
+
+00:13:51.180 --> 00:13:56.700
+Nic z tego nie umniejsza ich zalet. Chodzi po prostu o to, by wiedzieć, kiedy po nie sięgnąć, a kiedy odłożyć na półkę.
+
+00:13:56.880 --> 00:14:02.700
+Po odrzuceniu żargonu, kontener to po prostu aplikacja spakowana we wszystko, czego potrzebuje, dzięki czemu działa tak samo, gdziekolwiek się znajdzie.
+
+00:14:02.860 --> 00:14:06.120
+Ta idea jest powodem, dla którego pojawia się w tak wielu nowoczesnych programach.
+
+00:14:06.120 --> 00:14:12.020
+Jeśli w końcu udało mi się stworzyć kontenery, kliknij, subskrybuj, a ja będę dalej omawiał te przerażające aspekty technologii i wyjaśniał je w prosty sposób.

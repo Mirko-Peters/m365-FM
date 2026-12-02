@@ -1,0 +1,150 @@
+{
+ "en": {
+  "html": "<p>Most Azure environments start the same way: someone opens the portal, clicks through a dozen screens, and creates a storage account or a virtual network. It works, and it feels good the first time. The trouble starts the second time, when you need the same thing again and the only record of how you built it is a vague memory of where you clicked.</p>\n<p>Azure Bicep exists to fix exactly that. It turns your setup into a file you can read, store, and share, and you don't need to be a developer to use it. By the end of this article, a Bicep file should look less like code and more like a recipe.</p>\n\n<h2>What Is Azure Bicep?</h2>\n<p>Azure Bicep is Microsoft's own language for describing the Azure resources you want. It reads more like a short set of instructions than dense machine code. You describe what should exist, and Azure builds it.</p>\n<p>That idea has a name: Infrastructure as Code. The term sounds heavier than it is. It simply means your setup lives in a file instead of in a pile of clicks.</p>\n<p>The Azure portal isn't the problem here. It's a good place to see what you already have. It's a poor place to store the definition of what you have, because that definition becomes a memory, and memories fade. Bicep moves the definition into something you can open, read, and hand to a teammate.</p>\n<h3>Declarative: Describe the Goal, Not the Route</h3>\n<p>The other word worth knowing is <em>declarative</em>. You describe the destination, not the route. You don't tell Azure to click here, then there, then somewhere else, and you don't have to guess the right order of steps. You write down the desired end state, and Azure works out the order of operations on its own. That is the whole promise of Bicep in a single sentence, and everything else builds on it.</p>\n<p>There is a practical payoff, too. Once your setup is a file, you can:</p>\n<ul>\n<li>store it in version control,</li>\n<li>review changes before they go live,</li>\n<li>roll back with a single step on a bad day,</li>\n<li>keep a record of who changed what and when.</li>\n</ul>\n<p>That record saves a team hours when something goes wrong at the worst possible moment.</p>\n\n<h2>Bicep vs. ARM Templates: Why Not Just Use JSON?</h2>\n<p>Long before Bicep, Azure offered a way to describe infrastructure: ARM templates. ARM stands for Azure Resource Manager, and these templates are written in JSON, a data format designed for computers. The first thing you notice when you open one is how little it resembles a normal sentence.</p>\n<p>An ARM template pins every detail inside a rigid structure: long property names, nested quotation marks, and bracketed expressions that feel like puzzles. A single missing comma or misplaced bracket can stop the whole file from deploying, and the error message often points somewhere unhelpful. Instead of thinking about the infrastructure you planned, you end up hunting for a stray character.</p>\n<p>Microsoft built Bicep to improve how templates are authored, not to change what Azure can do. Every resource type, setting, and option available in an ARM template is also available in Bicep. The difference is in how you write it. A storage account that fills an entire screen of nested JSON shrinks to a few readable lines in Bicep, and you can see the shape of the resource at a glance. Put the two side by side and the difference is obvious: the ARM version needs more than twice as many lines for exactly the same result, with brackets and quotation marks making up most of the bulk.</p>\n<p>The honest answer to \"why not just use ARM JSON?\" is that you can, and Azure will deploy it without complaint. You'd simply be writing the same instructions the hard way and spending your time debugging punctuation instead of designing your setup.</p>\n\n<h2>How Bicep Works Behind the Scenes</h2>\n<p>Bicep doesn't replace ARM, and that detail changes how you should think about it. At deployment time, a tool called the Bicep CLI translates your Bicep file into an ARM JSON template, and Azure Resource Manager then does the actual work of creating the resources. Bicep is the language; ARM is the engine underneath.</p>\n<p>This matters because you aren't choosing between something new and something old. You're choosing a cleaner way to write exactly the same instructions. Nothing about the deployment itself changes just because the file you wrote is easier to read.</p>\n<h3>Idempotent Deployments</h3>\n<p>Deployments are <em>idempotent</em>, which is a fancy word for repeatable. You can deploy the same Bicep file again and again and end up with the same resources in the same state. If nothing has changed, nothing gets recreated. That is a quiet but huge difference from manual clicking, where running the same setup three times can create duplicates you never intended.</p>\n<h3>Ordering, Parallelism, and Clear Results</h3>\n<p>Azure Resource Manager also handles ordering for you. If one resource depends on another, Azure figures out what must be created first and runs independent parts in parallel where possible, so a deployment finishes faster than a strict sequence would.</p>\n<p>You deploy the whole file as a single operation, and Azure treats it as one coordinated change. If a part fails, you get a clear deployment report rather than a half-finished setup you have to untangle by hand.</p>\n<h3>No State File to Maintain</h3>\n<p>There is no state file to look after, either. Some infrastructure tools keep their own records of everything they've created, and those records can drift from reality. Bicep avoids that problem entirely, because Azure itself is the source of truth and always holds the most current picture of what exists.</p>\n\n<h2>Reading a Bicep File in Plain Language</h2>\n<p>A Bicep file is a short series of declarations, and the order doesn't matter. Bicep reads the whole thing and works out how the parts connect.</p>\n<h3>Parameters and Decorators</h3>\n<p>The first kind of declaration is a parameter, a value that can change between deployments. If your storage account needs a name, make the name a parameter and pass a different one for test and production. Parameters can also carry default values, so you don't retype everything each time you deploy.</p>\n<p>Parameters can also wear small labels called decorators, each adding a little safety:</p>\n<ul>\n<li>One adds a plain description so the next person understands what a value is for.</li>\n<li>Another restricts a parameter to a short list of allowed options, so a typo can't cause a failed deployment.</li>\n<li>The most important is the secure decorator, which tells Azure to treat a value as a secret and keep it out of deployment history and logs.</li>\n</ul>\n<h3>Variables</h3>\n<p>Variables are the second kind of declaration and serve as shorthand. If you need to assemble a long, multi-part name, define it once in a variable and reuse it everywhere. It keeps the file tidy and spares you from repeating the same expression five times.</p>\n<h3>Resources</h3>\n<p>Resources are the heart of the file. Each one represents something you need in Azure, such as a storage account or a network. You give it a symbolic name, a short label for referring to it later, and assign it a resource type with a version. Everything beneath that line is just the settings for that one resource.</p>\n<p>Picture the smallest useful file you could write: it names a storage account, sets its location and a basic tier, and that's essentially it. One resource declaration, a few settings, and perhaps a parameter for the name. That tiny file is a fully deployable piece of infrastructure and a good starting point.</p>\n<p>Symbolic names do more than label things. When one resource mentions another by its symbolic name, Bicep recognizes the connection and creates the dependency for you. In older templates, dependencies had to be written by hand, and mistakes there caused some of the most confusing problems. Bicep largely takes that work off your plate.</p>\n<h3>Outputs, Conditions, and Loops</h3>\n<p>Two more elements round out the file. Outputs are values you get back after a deployment, such as the web address of something just created, so another part of your setup can use it. Conditions and loops let a file do several things at once: create something only in production, or create ten of something from a list, without copy and paste.</p>\n\n<h2>Bicep Modules: Reusable Building Blocks</h2>\n<p>As your setup grows, a single file quickly becomes unwieldy. That's where modules come in. A module is simply a Bicep file called by another Bicep file, much like splitting a long document into chapters. You write your network once as a module, and every project that needs a network calls it instead of recreating the same lines.</p>\n<p>Modules also communicate with each other. When a module finishes and returns a value such as a subnet ID, the calling file can pass that value on to the next module. That handoff is the contract between your components, and it lets each module focus on one job instead of trying to do everything at once.</p>\n<h3>Deployment Scopes</h3>\n<p>Bicep also lets you choose where a deployment lands. You can target a resource group, a whole subscription, a management group, or the tenant itself, and each level has its own command. The key rule is that the scope set in your file must match the command you run, or resources end up somewhere unexpected.</p>\n<h3>Azure Verified Modules</h3>\n<p>You don't have to build every module from scratch. Microsoft publishes a set of officially vetted modules called Azure Verified Modules, covering common building blocks like networking, storage, and monitoring. They are a trusted starting point, kept current with recommended practices, so your first module doesn't start from a blank page.</p>\n<p>That's the real value for someone just starting out. You don't need to design a perfect structure on day one. You use a proven building block, change the few settings that matter to you, and spend your time on the part of the work you actually care about.</p>\n<p>The other benefit is consistency. When ten teams call the same module, they all get the same network layout, the same naming, and the same guardrails. Fix a problem once in the module, redeploy, and every project picks up the fix instead of each team patching its own copy.</p>\n\n<h2>Deploying Safely with What-If</h2>\n<p>Writing the file is only half the job. The other half is getting it into Azure safely, and Bicep has a genuinely reassuring step for that. Before you deploy anything, you can run a command called what-if. It takes your file, compares it with what already exists in Azure, and shows you exactly what would be created, changed, or removed.</p>\n<p>The crucial detail is that what-if changes absolutely nothing. It's a preview, so you can catch surprises before they become reality. The preview uses simple symbols:</p>\n<ul>\n<li>A plus sign means a new resource will be created.</li>\n<li>A tilde means an existing resource will be modified, and the output shows the specific settings that differ.</li>\n<li>A minus sign means something would be deleted. Always look at those closely.</li>\n</ul>\n<h3>Know the Limits</h3>\n<p>What-if isn't perfect. Sometimes it reports a setting as deleted when the service is simply filling in a default value during deployment. That is harmless noise, not a real change. It also can't resolve certain values that only exist at deployment time, such as the current timestamp, so those appear in the output just as you wrote them. Neither should worry you; both simply mean you read the result with a little judgment.</p>\n<h3>The Daily Workflow</h3>\n<p>Around the preview, the daily workflow is short: write your file, check it for errors, run what-if, then deploy. The same steps work whether you type the commands yourself or let a pipeline run them on every change. Running what-if automatically on every change is one of the best habits you can adopt early.</p>\n<p>The order matters more than it sounds. Seeing a change before it goes live is the difference between a calm rollout and a scramble, and it costs only the few seconds it takes to read the output. In a team, the preview becomes even more useful. A pipeline can run a what-if check on every proposed change, surface the results for review, and wait for a human approval before anything goes live. That turns a risky deployment into an ordinary conversation about a diff.</p>\n\n<h2>Bicep vs. ARM vs. Terraform: Which Should You Learn?</h2>\n<p>By now you've probably heard a third name mentioned in the same breath as Bicep: Terraform. It's fair to wonder what you should actually learn, and the honest answer depends on your situation.</p>\n<h3>ARM Templates</h3>\n<p>ARM templates are the original: written in JSON, Azure-only, and still fully supported. Microsoft keeps them because they are the native contract Azure understands, and many teams still use them in production. If you already have a working library of ARM templates, there's no emergency and no deadline.</p>\n<h3>Bicep</h3>\n<p>Bicep is the newer, friendlier face of the same idea. It's also Azure-only, but it is concise, readable, and has the gentlest learning curve of the three. You don't manage a state file, and new Azure features are generally supported in Bicep from day one, which matters if you want to use something the moment it becomes available. Azure's own documentation also maps directly onto it: the settings you see when looking up a resource are the same ones you type into your file, so learning Bicep teaches you Azure at the same time.</p>\n<h3>Terraform</h3>\n<p>Terraform comes from a different world. It isn't tied to Azure, and that's the point: it works across many cloud providers with one consistent workflow, which is exactly what you need if your organization operates elsewhere too. The trade-off is that Terraform keeps its own state file, which must be stored, shared, and protected. In return, you get a clear plan, a step-by-step process, and strong detection of configuration drift.</p>\n<h3>Making the Call</h3>\n<p>The decision depends less on which tool is best and more on your own situation:</p>\n<ul>\n<li>If your world is Azure and you want the easiest way in, Bicep is the natural choice.</li>\n<li>If you work with multiple clouds, or your team already knows Terraform, that is the smarter path.</li>\n<li>If you have ARM templates that still work, you can move to Bicep gradually instead of changing everything at once.</li>\n</ul>\n<p>Microsoft provides a command that converts existing ARM templates into Bicep automatically, though the result is a starting point to refine rather than a finished product. The common advice is easy to remember: write everything new in Bicep, and convert old files only when you have a reason to touch them.</p>\n\n<h2>Common Beginner Mistakes and Pitfalls</h2>\n<p>Whichever tool you choose, beginners tend to trip over the same few things, and knowing them in advance saves a wasted weekend.</p>\n<ol>\n<li><strong>Hardcoding names.</strong> If you give a resource a fixed name, your second deployment in a different location can collide with the first. Some names, such as those for storage accounts, must be unique across all of Azure. The fix is to build the name from a short, stable expression that varies with the environment, so it stays predictable but never repeats.</li>\n<li><strong>Trusting a converted file too much.</strong> When you decompile an ARM template into Bicep, the tool carries over the structure, but the result is rarely clean. Read the code, simplify the references, and split it into modules before building on it.</li>\n<li><strong>Running the wrong deployment command.</strong> If your file targets a subscription but you run the resource group command, resources land in the wrong scope or the command fails immediately. Matching the two takes two seconds and saves a confusing afternoon.</li>\n<li><strong>Falling back on manual dependencies.</strong> When you reference another resource by its symbolic name, Bicep already knows the order. Typing the dependency by hand usually means you missed a reference you could have used, and it adds a brittle line to maintain later.</li>\n</ol>\n<p>Behind all four sits a broader habit worth naming: treat your infrastructure file as the authoritative document, not a one-off kit. Once you do, the small discipline of reviewing your change before deploying becomes routine, and most of these mistakes stop happening.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use the portal to look at what you have, and keep the definition of your setup in a Bicep file.</li>\n<li>Start small: one resource, a few settings, and a parameter for the name is already a deployable file.</li>\n<li>Let Bicep handle dependencies by referencing resources through their symbolic names.</li>\n<li>Mark anything secret with the secure decorator so it stays out of deployment history and logs.</li>\n<li>Reach for Azure Verified Modules before building common components from scratch.</li>\n<li>Run what-if before every deployment, ideally automatically in a pipeline, and read the minus signs carefully.</li>\n<li>Tag your resources, for example with environment and owner, so everyone can tell later what a resource is for.</li>\n<li>Match the scope in your file to the deployment command you run.</li>\n<li>Write new work in Bicep and convert old ARM templates only when you have a reason to change them.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Bicep is a simpler way to describe the Azure infrastructure you need. It doesn't require you to be a developer, and it lets you start with one small file instead of standing up an entire framework. The real win is that file: it turns a fading memory into something you can read, share, and deploy again. So here is the question worth taking with you: if you had to rebuild the Azure environment you work in today from scratch tomorrow, how much of it could you actually reproduce from memory?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Azure Bicep: From Clicks to a Reusable File",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Describe the goal",
+     "text": "Write the desired end state declaratively in a readable Bicep file instead of clicking through the portal."
+    },
+    {
+     "kopf": "Build with modules",
+     "text": "Use parameters, variables, resources and reusable modules, including Azure Verified Modules, to keep files clean."
+    },
+    {
+     "kopf": "Preview with what-if",
+     "text": "Compare your file with Azure and see what would be created, changed or deleted, with nothing altered."
+    },
+    {
+     "kopf": "Deploy the file",
+     "text": "The Bicep CLI translates it to ARM JSON, and Azure Resource Manager creates the resources in one operation."
+    },
+    {
+     "kopf": "Repeat safely",
+     "text": "Idempotent deployments give the same result every time, with no state file to maintain."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Azure Bicep and how does it work?",
+    "a": "Azure Bicep is Microsoft's declarative language for describing Azure resources as code. You write the desired end state in a readable file, the Bicep CLI translates it into an ARM JSON template, and Azure Resource Manager creates the resources, handling ordering and dependencies automatically."
+   },
+   {
+    "q": "What is the difference between Bicep and ARM templates?",
+    "a": "Both deploy the same Azure resources, and every ARM feature is available in Bicep. The difference is authoring: ARM uses verbose JSON with brackets and quotation marks, while Bicep is concise and readable, needing less than half the lines for the same result."
+   },
+   {
+    "q": "What does the Bicep what-if command do?",
+    "a": "What-if previews a deployment without changing anything. It compares your Bicep file with what exists in Azure and shows what would be created (+), modified (~), or deleted (-). It can show harmless noise, such as default values, so read results with judgment."
+   },
+   {
+    "q": "Should I learn Bicep or Terraform for Azure?",
+    "a": "If you work only in Azure and want the easiest start, choose Bicep: it is concise, needs no state file, and supports new Azure features quickly. Choose Terraform if you use multiple clouds or your team already knows it."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Bicep vs. ARM Templates",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Azure Bicep",
+     "punkte": [
+      "Short, readable declarations that look like a recipe",
+      "Compiled to ARM JSON by the Bicep CLI",
+      "Symbolic names create resource dependencies automatically",
+      "Same resource types and options as ARM",
+      "Gentle learning curve, no state file to maintain"
+     ]
+    },
+    "rechts": {
+     "titel": "ARM Templates (JSON)",
+     "punkte": [
+      "Rigid JSON with nested quotes and bracketed expressions",
+      "More than twice as many lines for the same result",
+      "One missing comma can stop the whole deployment",
+      "Dependencies must be written by hand",
+      "Still fully supported and widely used in production"
+     ]
+    }
+   },
+   {
+    "titel": "Building Blocks of a Bicep File",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Parameters",
+      "text": "Values that change between deployments, with defaults and decorators like secure."
+     },
+     {
+      "wert": "Variables",
+      "text": "Shorthand for long expressions, defined once and reused throughout the file."
+     },
+     {
+      "wert": "Resources",
+      "text": "The heart of the file: a symbolic name, resource type, version and settings."
+     },
+     {
+      "wert": "Outputs",
+      "text": "Values returned after deployment, such as the web address of a new resource."
+     },
+     {
+      "wert": "Modules",
+      "text": "Bicep files called by other Bicep files for reusable, consistent components."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does it mean that Azure Bicep is a declarative language?",
+    "opts": [
+     "You list every click and step in the exact order Azure must follow",
+     "You describe the desired end state and Azure works out the order",
+     "You write the code in JSON and compile it manually",
+     "You must declare every dependency between resources by hand"
+    ],
+    "a": 1,
+    "why": "Declarative means describing the destination, not the route. Azure determines the order of operations on its own, including dependencies and parallel creation."
+   },
+   {
+    "q": "How does Bicep relate to ARM templates at deployment time?",
+    "opts": [
+     "Bicep replaces Azure Resource Manager with a completely new deployment engine",
+     "Bicep can only deploy a smaller subset of resource types than ARM",
+     "The Bicep CLI translates the file into ARM JSON, which ARM then deploys",
+     "Bicep sends instructions directly to resources, bypassing Azure Resource Manager entirely"
+    ],
+    "a": 2,
+    "why": "Bicep is the language and ARM is the engine underneath. The Bicep CLI converts the file to an ARM JSON template for deployment."
+   },
+   {
+    "q": "What does the what-if command do before a deployment?",
+    "opts": [
+     "It previews creations, changes, and deletions without changing anything in Azure",
+     "It deploys the file to a temporary test environment first",
+     "It automatically rolls back any changes that cause errors",
+     "It validates only the syntax of the file, not existing resources"
+    ],
+    "a": 0,
+    "why": "What-if compares your file with existing resources and shows what would be created, modified, or removed, but changes absolutely nothing."
+   },
+   {
+    "q": "What is a key trade-off of Terraform compared with Bicep?",
+    "opts": [
+     "It only supports Azure and gets new features later",
+     "It cannot detect configuration drift between code and reality",
+     "It keeps its own state file that must be stored and protected",
+     "It requires writing every resource definition in ARM JSON"
+    ],
+    "a": 2,
+    "why": "Terraform works across many clouds but maintains a state file that must be stored, shared, and protected, whereas Bicep treats Azure as the source of truth."
+   }
+  ],
+  "h": "cd1da7464ab4f8b4"
+ }
+}

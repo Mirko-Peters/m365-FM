@@ -1,0 +1,1513 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:07.420
+Gotowi na 12 dni z Microsoft 365, Kopilotem iAzure i ludźmi, którzy kształtują przyszłość pracy?
+
+00:00:07.800 --> 00:00:12.460
+W styczniu wraca M365Con i tym razem robimy to z większym rozmachem.
+
+00:00:13.000 --> 00:00:18.480
+Dołącz do nas na sesję na żywo praktyczne dema i wiedzę od MVP oraz ekspertów z całego świata.
+
+00:00:18.820 --> 00:00:21.620
+Żadnych ogólnych slajdów, żadnych pustych haseł.
+
+00:00:21.840 --> 00:00:23.660
+Zajmujemy się prawdziwymi wyzwaniami.
+
+00:00:24.040 --> 00:00:28.880
+Kopilot Studio Agenci i Fabrik, Bezpieczeństwo, Zarządzanie i Automatyzacja.
+
+00:00:28.880 --> 00:00:35.120
+Niezależnie od tego, czy jesteś informatykiem, programistą czy liderem biznesu, mamy sesje stworzone dla Ciebie.
+
+00:00:35.400 --> 00:00:40.480
+Podczas 10 pełnych dni odkryjesz wiele technologii i połączysz się z globalną społecznością.
+
+00:00:40.860 --> 00:00:44.580
+Oglądaj na żywo i zabierz praktyczne wnioski do swojej organizacji.
+
+00:00:44.900 --> 00:00:49.140
+Styczeń 2027 roku, 10 dni, jedna społeczność Microsoft.
+
+00:00:49.520 --> 00:00:51.120
+Rejestracja jest już otwarta.
+
+00:00:51.280 --> 00:00:56.100
+Wejdź na m365con.net i zapewnij sobie miejsce już dziś.
+
+00:00:56.100 --> 00:00:58.880
+To m365con.net
+
+00:00:58.880 --> 00:01:04.780
+Dołącz teraz na m365con.net i widzimy się na żywo w styczniu.
+
+00:01:04.920 --> 00:01:09.040
+Czy kiedykolwiek patrząc na listę SharePoint, pomyślałeś, że te dane próbują Cię skrzywdzić?
+
+00:01:09.240 --> 00:01:14.740
+Wszędzie wiersze i kolumny, a jedyny sposób, by coś z tego wyciągnąć, to po raz czterechsetny klikać eksportuj do Excela.
+
+00:01:14.740 --> 00:01:16.260
+Oto czym dziś się zajmiemy.
+
+00:01:16.380 --> 00:01:19.620
+Po pierwsze, jak połączyć listy SharePoint bezpośrednio z Power B.
+
+00:01:19.800 --> 00:01:22.520
+Po drugie, jak posprzątać ten bałagan za pomocą Power Query.
+
+00:01:22.700 --> 00:01:27.560
+Po trzecie, jak opublikować i osadzić gotowy raport z powrotem w SharePoint, żeby użytkownicy faktycznie go widzieli.
+
+00:01:27.800 --> 00:01:31.420
+Jest też jeden błąd, który ludzie prawie zawsze popełniają przy nawiązywaniu tego połączenia.
+
+00:01:31.660 --> 00:01:32.600
+Do tego też dojdziemy.
+
+00:01:32.740 --> 00:01:38.080
+Ale najpierw porozmawiajmy o tym, dlaczego listy SharePoint wyglądają dobrze tylko na powierzchni, dopóki nie zadasz im prawdziwego pytania.
+
+00:01:38.300 --> 00:01:41.020
+Dlaczego listy SharePoint są świetne, dopóki nie przestają nimi być?
+
+00:01:41.020 --> 00:01:44.560
+Wyobraź to sobie. Pracujesz z listą SharePoint, która ma kilkaset wierszy.
+
+00:01:44.740 --> 00:01:46.440
+Na pierwszy rzut oka wygląda nieszkodliwie.
+
+00:01:46.640 --> 00:01:50.560
+Czysta siatka, uporządkowane kolumny coś, co sprawia, że menedżer myśli, że wszystko jest w porządku.
+
+00:01:50.700 --> 00:01:55.800
+Ale w chwili, gdy ktoś na spotkaniu pyta, które projekty są opóźnione, ta spokojna siatka nagle staje się pułapką.
+
+00:01:56.060 --> 00:01:58.880
+Zaczynasz przewijać, filtrować, męczyć się z polami wyszukiwania.
+
+00:01:59.040 --> 00:02:03.620
+I zamiast wglądu w sytuację, marnujesz 10 minut, mając nadzieję, że twój filtr nie wykluczył poprzedniego.
+
+00:02:03.620 --> 00:02:04.960
+Postawmy sprawę jasno.
+
+00:02:04.960 --> 00:02:08.480
+Listy SharePoint są świetne w jednej rzeczy, gromadzeniu i przechowywaniu danych.
+
+00:02:08.720 --> 00:02:10.980
+Zadań, problemów, kamieni milowych, ryzyk.
+
+00:02:11.320 --> 00:02:15.680
+Możesz wciąż dodawać kolejne wiersze i kolumny i wydaje się to dość przyjazne dla użytkownika.
+
+00:02:15.920 --> 00:02:19.160
+Problem pojawia się, gdy przestajesz przechowywać, a zaczynasz zadawać pytania.
+
+00:02:19.420 --> 00:02:24.920
+Wtedy lista przestaje być porządnym narzędziem do śledzenia i zaczyna przypominać przerośnięty arkusz kalkulacyjny wciśnięty w SharePoint,
+
+00:02:25.060 --> 00:02:26.760
+pozbawiony połowy swojej elastyczności.
+
+00:02:26.760 --> 00:02:32.680
+I choć Microsoft lubi nazywać to współpracą, w rzeczywistości oznacza to, że wiele osób wpatruje się w tę samą nieskończoną siatkę,
+
+00:02:32.820 --> 00:02:34.920
+udając, że menu filtrowania to praca zespołowa.
+
+00:02:35.160 --> 00:02:38.040
+Filtry wymagające 20 kliknięć to nie współpraca, to kara.
+
+00:02:38.240 --> 00:02:44.180
+To jak zaproszenie 10 współpracowników do korzystania z jednej szafki na akta i nazywanie tego innowacją tylko dlatego, że wszyscy tłoczą się przy tej samej szufladzie.
+
+00:02:44.320 --> 00:02:45.720
+Ten schemat jest powtarzalny.
+
+00:02:45.900 --> 00:02:47.920
+Problem nie leży w danych, lecz w nawigacji.
+
+00:02:48.180 --> 00:02:51.720
+Interfejs siatki SharePoint został stworzony do przechowywania, a nie do analizy.
+
+00:02:51.720 --> 00:02:56.040
+Znajdowanie konkretnych odpowiedzi to cyfrowa wersja chodzenia po piwnicy pełnej nieoznaczonych pudeł.
+
+00:02:56.200 --> 00:02:59.380
+Będziesz kopać, ale nigdy nie masz całkowitej pewności, że znalazłeś to właściwe.
+
+00:02:59.520 --> 00:03:04.080
+A ponieważ nikt nie ma na to czasu, użytkownicy uciekają się do uniwersalnego rozwiązania, czyli eksportowania wszystkiego do Excela.
+
+00:03:04.260 --> 00:03:06.240
+Oto jednak, co naprawdę dzieje się przy takim ruchu.
+
+00:03:06.400 --> 00:03:08.380
+Po prostu przeniosłeś bałagan do innego pokoju.
+
+00:03:08.560 --> 00:03:12.000
+Teraz zmagasz się z tabelami przestawnymi, niezdarnymi wykresami i zduplikowanymi plikami.
+
+00:03:12.000 --> 00:03:19.640
+Jedna osoba zapisuje wersję przefiltrowaną według zaległości, inna według projektu X, a po trzech dniach nikt nie wie, który plik Excel jest oficjalny.
+
+00:03:19.840 --> 00:03:26.900
+Microsoft chwali się nowoczesną pracą zespołową, a ty masz déjà-vu arkuszy kalkulacyjnych z 2004 roku, uwięzionych teraz w wątkach czatu Teams.
+
+00:03:27.120 --> 00:03:30.340
+Jakie są więc główne problemy z listami SharePoint w kontekście analizy?
+
+00:03:30.480 --> 00:03:33.180
+Trzy rzeczy wracają jak boomerang, filtrowanie, zaufanie i skala.
+
+00:03:33.400 --> 00:03:35.000
+Filtrowanie jest powolne i bolesne.
+
+00:03:35.180 --> 00:03:37.280
+Tracisz czas tylko na próby odpowiedniego wycinka danych.
+
+00:03:37.280 --> 00:03:41.720
+Zaufanie spada, ponieważ gdy każdy wyeksportuje własną kopię do Excela, nikt już nie wie, która liczba jest prawidłowa.
+
+00:03:41.860 --> 00:03:43.980
+A skala to moment, w którym wszystko naprawdę się sypie.
+
+00:03:44.180 --> 00:03:45.920
+Lista z 50 wierszami jest w porządku.
+
+00:03:46.120 --> 00:03:48.220
+Lista z 2000 wierszy wleczy się niemiłosiernie.
+
+00:03:48.420 --> 00:03:51.980
+Każde kliknięcie ładuje się w nieskończoność, filtry się zacinają, a całość stawia opór.
+
+00:03:52.120 --> 00:03:58.220
+I choć wydajność technicznie zależy od progów list, typów kolumn i konfiguracji przeglądarki, nikogo w trakcie goniących terminów to nie obchodzi.
+
+00:03:58.220 --> 00:04:00.120
+To doświadczenie wydaje się zepsute.
+
+00:04:00.360 --> 00:04:01.480
+Dlatego ludzie się poddają.
+
+00:04:01.680 --> 00:04:03.100
+To nie tak, że ich dane są złe.
+
+00:04:03.100 --> 00:04:05.000
+Po prostu ten widok ukrywa prawdę o nich.
+
+00:04:05.200 --> 00:04:14.180
+Lista SharePoint chętnie przechowa każdy element, o jakim marzył twój zespół, ale w chwili, gdy spróbujesz wyciągnąć z niej wnioski, zostaje ci eksportowanie, filtrowanie lub kłótnie o poprawność.
+
+00:04:14.320 --> 00:04:15.940
+Nie potrzebujesz więcej eksportów.
+
+00:04:16.100 --> 00:04:19.160
+Potrzebujesz widoku, który opowiada historię i to jest tutaj kluczowe.
+
+00:04:19.340 --> 00:04:22.800
+Problem nie tkwi w danych, lecz w sposobie, w jaki zmuszeni jesteśmy na nie patrzeć.
+
+00:04:22.800 --> 00:04:30.260
+Dlatego w drugim kroku naszej mapy drogowej pokażemy, jak PowerB eliminuje cały ten koszmar ręcznego filtrowania i wreszcie zapewnia wgląd w dane bez zbędnej pracy.
+
+00:04:30.520 --> 00:04:36.720
+Listy mają swoje ograniczenia, a jeśli chcesz, by były naprawdę przydatne, potrzebujesz narzędzia stworzonego dla przejrzystości, a nie dla utrapienia.
+
+00:04:36.900 --> 00:04:44.040
+I tutaj pojawia się kolejny element układanki – narzędzie, dzięki któremu listy SharePoint nie przypominają cyfrowych segregatorów, lecz konkretne odpowiedzi.
+
+00:04:44.040 --> 00:04:46.760
+Koło ratunkowe PowerB z haczykami licencyjnymi.
+
+00:04:46.960 --> 00:04:49.320
+W tym momencie sprawy stają się interesujące.
+
+00:04:49.500 --> 00:04:54.620
+PowerB to narzędzie, które wreszcie wyciąga listę SharePoint z bagna i zmienia ją w coś czytelnego.
+
+00:04:55.160 --> 00:04:59.420
+Podłącz listę do PowerB, a nagle przestaniesz przewijać nieskończone wiersze danych.
+
+00:04:59.640 --> 00:05:05.180
+Patrzysz na wykresy, filtry i pulpity nawigacyjne, które dają odpowiedzi w sekundy, zamiast powodować ból głowy w kilka minut.
+
+00:05:05.360 --> 00:05:06.540
+Ale jest pewien haczyk.
+
+00:05:06.700 --> 00:05:10.360
+Nawet nie dotkniesz tej magii, dopóki nie przetrwasz labiryntu licencyjnego Microsoftu.
+
+00:05:10.360 --> 00:05:15.320
+Muszę przyznać, że te opcje są równie przejrzyste, co formularz podatkowy napisany w trzech językach jednocześnie.
+
+00:05:15.480 --> 00:05:21.140
+PowerB Free, Pro, Premium, Pojemność Fabric to bufet, w którym nigdy nie masz pewności, co wolno Ci zjeść.
+
+00:05:21.320 --> 00:05:22.540
+Powiedzmy to więc wprost.
+
+00:05:22.720 --> 00:05:25.980
+W swojej istocie PowerB bierze nudne tabele i zmienia je w opowieści.
+
+00:05:26.220 --> 00:05:32.060
+Zamiast klikać 10 filtrów, by dowiedzieć się, które projekty są opóźnione, masz wizualizację z paskami i kolorami, które od razu wskazują zaległości.
+
+00:05:32.260 --> 00:05:34.060
+Te same dane z SharePointa, inny widok.
+
+00:05:34.220 --> 00:05:37.420
+Teraz znaczenie danych wyskakuje z ekranu, zamiast ukrywać się w komórce H209.
+
+00:05:37.420 --> 00:05:39.860
+Licencjonowanie to moment, w którym zderzasz się z rzeczywistością.
+
+00:05:40.040 --> 00:05:45.900
+Wersja Free jest świetna, jeśli tworzysz raporty tylko dla siebie, eksperymentujesz, testujesz lub przygotowujesz wizualizację, na które będziesz patrzeć tylko Ty.
+
+00:05:46.060 --> 00:05:51.400
+Jeśli jednak chcesz udostępnić raporty współpracownikom, w wielu tenantach oznacza to, że każdy potrzebuje licencji Pro.
+
+00:05:51.560 --> 00:05:56.500
+Pro to model na użytkownika, na który decyduje się większość firm, sprawdza się dobrze w małych i średnich organizacjach.
+
+00:05:56.700 --> 00:05:59.960
+Jeśli Twój tenant korzysta z pojemności premium, udostępnianie może działać inaczej.
+
+00:05:59.960 --> 00:06:03.200
+Dajesz dostęp powiązany z pojemnością, a nie z indywidualną licencją.
+
+00:06:03.400 --> 00:06:07.100
+Chodzi o to, że właściwy model zależy od Twojej specyficznej konfiguracji Microsoft 365.
+
+00:06:07.580 --> 00:06:11.720
+Pojemność premium to zazwyczaj przesada, chyba że Twoja firma działa na bardzo dużą skalę.
+
+00:06:11.880 --> 00:06:16.920
+Ogromna liczba użytkowników, częste odświeżania, złożone modele to w takich dużych środowiskach premium ma sens.
+
+00:06:17.160 --> 00:06:21.800
+Dla mniejszych firm premium wygląda głównie jak kupowanie bolidu wyścigowego, gdy potrzebujesz zwykłego autobusu miejskiego.
+
+00:06:21.980 --> 00:06:25.420
+A jeśli chodzi o fabrik, myśl o tym jak o kolejnej ewolucji analityki Microsoftu.
+
+00:06:25.420 --> 00:06:30.780
+Istotne, jeśli Twój CIO chce skonsolidować jeziora danych, a nie jeśli Twoim głównym problemem jest uporządkowanie zadań w SharePoint.
+
+00:06:30.960 --> 00:06:33.560
+Oto szybki test zdrowego rozsądku, który możesz wykonać już teraz.
+
+00:06:33.780 --> 00:06:38.000
+Zapytaj administratora licencji Microsoft 365, w jaki sposób Twój tenant obsługuje udostępnianie w Power BI.
+
+00:06:38.160 --> 00:06:41.280
+Czy jest to licencja pro na użytkownika, czy organizacja korzysta z wydajności premium?
+
+00:06:41.460 --> 00:06:44.400
+Ta jedna odpowiedź zaoszczędzi Ci godzin domysłów, przejdźmy więc do konkretów.
+
+00:06:44.540 --> 00:06:47.260
+Planowanie budżetu na licencję to moment, w którym wiele zespołów traci pieniądze.
+
+00:06:47.480 --> 00:06:48.380
+Zasada jest prosta.
+
+00:06:48.380 --> 00:06:52.340
+Zaplanuj budżet na licencję pro lub ich odpowiedniki w ramach premium dla osób, które faktycznie korzystają z raportów.
+
+00:06:52.480 --> 00:06:54.200
+Nie kupuj domyślnie licencji dla każdego.
+
+00:06:54.420 --> 00:06:57.200
+Jeśli ktoś nigdy nie otwiera pulpitu nawigacyjnego, nie potrzebuje licencji.
+
+00:06:57.440 --> 00:06:59.700
+Skup wydatki tam, gdzie ludzie faktycznie czerpią korzyści.
+
+00:06:59.880 --> 00:07:03.140
+Oto zwięzły sposób na wyobrażenie sobie licencjonowania bez tonięcia w metaforach.
+
+00:07:03.320 --> 00:07:05.380
+Wersja darmowa jest jak jednorazowa wejściówka.
+
+00:07:05.620 --> 00:07:08.020
+Możesz przejść szlak, ale nie możesz zabrać nikogo ze sobą.
+
+00:07:08.200 --> 00:07:09.600
+Proto Twoja przepustka grupowa.
+
+00:07:09.840 --> 00:07:12.000
+Wszyscy z tym samym biletem mogą wędrować razem.
+
+00:07:12.000 --> 00:07:16.960
+Premium to wynajęcie autobusu z kierowcą dla tysiąca osób, niezależnie od tego, czy zapełnisz wszystkie miejsca.
+
+00:07:17.140 --> 00:07:17.660
+To wszystko.
+
+00:07:17.940 --> 00:07:20.500
+Podsumowując, licencjonowanie na początku wydaje się skomplikowane,
+
+00:07:20.660 --> 00:07:25.440
+ale po odrzuceniu marketingu okazuje się, że większość organizacji wybiera albo pro, albo premium, w zależności od rozmiaru.
+
+00:07:25.640 --> 00:07:29.140
+Cała reszta, wersje darmowe czy hasła typu fabrik to w najlepszym razie rozwiązania sytuacyjne.
+
+00:07:29.300 --> 00:07:32.880
+Praktycznym podejściem jest zawsze konsultacja z administratorem licencji, zanim zaczniesz wyciągać wnioski.
+
+00:07:33.100 --> 00:07:37.580
+Swoją drogą, jeśli chcesz prostą listę kontrolną z opisem scenariuszy licencyjnych i typowych konfiguracji obszarów roboczych,
+
+00:07:37.580 --> 00:07:39.320
+pobierz ją za darmo z M365.
+
+00:07:39.520 --> 00:07:43.100
+Stworzyliśmy ją, żebyś nie musiał tracić trzech dni na przeszukiwanie dokumentacji Microsoftu,
+
+00:07:43.160 --> 00:07:45.380
+próbując zrozumieć, która opcja dotyczy której licencji.
+
+00:07:45.580 --> 00:07:51.140
+Mając uporządkowane kwestie licencyjne, możesz przestać martwić się o uprawnienia do udostępniania i skupić się na właściwym projekcie.
+
+00:07:51.300 --> 00:07:53.940
+Ponieważ następną przeszkodą nie jest papierkowa robota,
+
+00:07:54.100 --> 00:07:58.620
+lecz pozornie proste zadanie połączenia z listą SharePoint bez doprowadzenia do awarii całości.
+
+00:07:59.100 --> 00:08:01.600
+Łączenie list SharePoint bez psucia wszystkiego.
+
+00:08:01.780 --> 00:08:04.300
+Podłączanie list SharePoint do Power BI brzmi prosto,
+
+00:08:04.300 --> 00:08:08.100
+ale każdy, kto próbował, wie, że przypomina to układanie niedokończonych puzli,
+
+00:08:08.260 --> 00:08:10.320
+które Microsoft zostawił na Twoim biurku.
+
+00:08:10.560 --> 00:08:13.080
+Dobra wiadomość jest taka, że istnieje właściwy sposób,
+
+00:08:13.220 --> 00:08:16.980
+a jeśli będziesz się go trzymać, zaoszczędzisz sobie wielu nocnych komunikatów o błędach.
+
+00:08:17.120 --> 00:08:21.100
+Prosta zasada – używaj Power BI desktop z łącznikiem SharePoint Online List.
+
+00:08:21.300 --> 00:08:24.040
+Nie daj się zwieść błyszczącemu przyciskowi eksportuj do Power BI,
+
+00:08:24.220 --> 00:08:26.100
+dostępnemu na nowoczesnych listach SharePoint.
+
+00:08:26.300 --> 00:08:28.960
+Z naszego doświadczenia wynika, że ta szybka ścieżka eksportu sprawdza się,
+
+00:08:28.960 --> 00:08:30.700
+jeśli chcesz tylko stworzyć prosty pulpit dla siebie,
+
+00:08:30.700 --> 00:08:34.660
+ale gdy potrzebujesz zaplanowanych odświeżeń, niestandardowych wizualizacji lub czegoś bardziej zaawansowanego,
+
+00:08:34.760 --> 00:08:35.360
+całość się sypie.
+
+00:08:35.500 --> 00:08:38.280
+Potraktuj to jak wypożyczenie składaka na przejażdżkę przez kraj.
+
+00:08:38.400 --> 00:08:40.140
+Pojedziesz, ale będziesz tego żałować.
+
+00:08:40.340 --> 00:08:42.660
+Oto szczegółowy opis całego procesu, krok po kroku.
+
+00:08:42.840 --> 00:08:44.940
+Otwórz Power BI desktop, wybierz Pobierz dane,
+
+00:08:45.140 --> 00:08:48.540
+wskaż listy SharePoint Online i wklej tylko adres URL witryny.
+
+00:08:48.740 --> 00:08:52.240
+Chodzi o adres w formacie https.sharepoint.com
+
+00:08:52.240 --> 00:08:53.900
+ukośnik sites ukośnik nazwa site.
+
+00:08:53.900 --> 00:08:58.680
+Nie wklejaj pełnego linku do widoku listy z końcówką El Items ASP ani żadnych ciągów zapytań.
+
+00:08:58.680 --> 00:09:01.520
+To klasyczna pułapka. Użyj czystego adresu witryny,
+
+00:09:01.600 --> 00:09:04.600
+a łącznik pozwoli Ci wybrać odpowiednią listę w kolejnym kroku.
+
+00:09:04.940 --> 00:09:07.220
+Uwierzytelnianie zasługuje na osobne ostrzeżenie.
+
+00:09:07.480 --> 00:09:09.180
+Często otrzymasz monit w trakcie łączenia,
+
+00:09:09.340 --> 00:09:12.840
+a jeśli zalogujesz się niewłaściwym typem konta, wystąpią niejasne błędy.
+
+00:09:13.080 --> 00:09:16.420
+Szybka kontrola upewnij się, że logujesz się kontem organizacyjnym,
+
+00:09:16.540 --> 00:09:17.980
+a nie prywatnym kontem Microsoft.
+
+00:09:18.280 --> 00:09:21.080
+Jeśli zamiast właściwych danych widzisz dziwną listę zawartości,
+
+00:09:21.080 --> 00:09:25.280
+wróć i sprawdź, czy użyłeś adresu głównego witryny, a nie linku do konkretnej listy.
+
+00:09:25.280 --> 00:09:28.540
+Te dwie poprawki rozwiązują większość początkowych problemów.
+
+00:09:28.740 --> 00:09:31.800
+Gdy już nawiążesz połączenie, nie zdziw się, że dane wyglądają,
+
+00:09:31.960 --> 00:09:33.460
+jakby pochodziły z innej planety.
+
+00:09:33.680 --> 00:09:36.080
+Pola SharePointa, które w przeglądarce wyglądały przejrzyście,
+
+00:09:36.220 --> 00:09:37.740
+teraz jawią się jako nieczytelny bałagan.
+
+00:09:37.940 --> 00:09:40.100
+Pola wyboru wracają jako zagnieżdżone tabele.
+
+00:09:40.300 --> 00:09:42.940
+Pola osób rozszerzają się do rekordów pełnych adresów e-mail,
+
+00:09:43.080 --> 00:09:45.780
+oświadczeń i identyfikatorów, których nikt nie potrzebował.
+
+00:09:46.060 --> 00:09:47.880
+Kolumny z datami wkraczają w UTC,
+
+00:09:48.140 --> 00:09:50.220
+co jest sposobem Microsoftu na udawanie,
+
+00:09:50.220 --> 00:09:52.220
+że Twój termin minął 5 godzin temu.
+
+00:09:52.420 --> 00:09:54.840
+A pola wyszukiwania rozwijają się w powiązane tabele,
+
+00:09:55.020 --> 00:09:58.420
+sprawiając wrażenie, jakbyś przypadkowo połączył trzy niezależne bazy danych.
+
+00:09:58.580 --> 00:09:59.620
+To zupełnie normalne.
+
+00:09:59.840 --> 00:10:01.600
+Nie widzisz uszkodzonych lub błędnych danych.
+
+00:10:01.780 --> 00:10:03.800
+Po prostu stykasz się z logiką przechowywania SharePointa
+
+00:10:03.800 --> 00:10:05.020
+w jej najbardziej surowej formie.
+
+00:10:05.220 --> 00:10:07.260
+Gdy wyświetlasz informacje w interfejsie SharePointa,
+
+00:10:07.340 --> 00:10:09.040
+Microsoft ukrywa przed Tobą te warstwy.
+
+00:10:09.260 --> 00:10:10.840
+Kiedy pobierasz je przez API do Power BI,
+
+00:10:10.980 --> 00:10:13.120
+widzisz pełną złożoność sposobu ich przechowywania.
+
+00:10:13.360 --> 00:10:15.100
+Ważna zmiana nastawienia polega na tym.
+
+00:10:15.260 --> 00:10:16.880
+Nie panikuj z powodu tego bałaganu.
+
+00:10:16.880 --> 00:10:17.940
+To nie jest porażka.
+
+00:10:18.100 --> 00:10:20.300
+To surowe dane wejściowe, które musisz oczyścić.
+
+00:10:20.480 --> 00:10:23.380
+Dla jasności, wybranie ścieżki łącznika desktopowego się opłaca.
+
+00:10:23.640 --> 00:10:25.140
+Wymaga trochę więcej wysiłku na początku,
+
+00:10:25.320 --> 00:10:26.800
+ale gdy już działa, masz aktywne łącze,
+
+00:10:26.920 --> 00:10:28.040
+które odświeża się samodzielnie.
+
+00:10:28.220 --> 00:10:29.860
+Nie musisz już eksportować plików CSV,
+
+00:10:30.080 --> 00:10:31.080
+wysyłać Excel i mailem,
+
+00:10:31.160 --> 00:10:33.220
+ani spierać się o to, kto ma najnowszą wersję listy.
+
+00:10:33.440 --> 00:10:35.480
+Stworzyłeś potok danych, który nie wymaga nadzoru.
+
+00:10:35.660 --> 00:10:37.440
+Od tego momentu odświeżanie jest automatyczne,
+
+00:10:37.520 --> 00:10:39.380
+a pulpity nawigacyjne pozostają zsynchronizowane
+
+00:10:39.380 --> 00:10:40.760
+z SharePointem bez Twojej ingerencji.
+
+00:10:40.760 --> 00:10:42.100
+Prawdziwe koszty pojawią się,
+
+00:10:42.240 --> 00:10:44.040
+jeśli spróbujesz pominąć te dobre praktyki.
+
+00:10:44.180 --> 00:10:45.900
+Kliknięcie przycisku szybkiego eksportu
+
+00:10:45.900 --> 00:10:47.740
+może zaoszczędzić 5 minut pierwszego dnia,
+
+00:10:47.960 --> 00:10:49.540
+ale później będzie Cię kosztować godziny,
+
+00:10:49.680 --> 00:10:51.720
+gdy odkryjesz, że nie możesz dostosować modelu,
+
+00:10:51.780 --> 00:10:53.320
+poprawnie rozwinąć pól wyszukiwania,
+
+00:10:53.440 --> 00:10:55.720
+ani zaplanować odświeżania bez błędów licencyjnych.
+
+00:10:55.940 --> 00:10:56.780
+Włóż pracę na początku,
+
+00:10:56.940 --> 00:10:58.120
+wybierz łącznik desktopowy,
+
+00:10:58.200 --> 00:10:59.620
+a unikniesz późniejszych problemów.
+
+00:10:59.800 --> 00:11:00.720
+Masz już przepływ danych,
+
+00:11:00.880 --> 00:11:02.640
+ale to, na co patrzysz, nie wygląda najlepiej.
+
+00:11:02.880 --> 00:11:03.960
+Dane są surowe, splątane
+
+00:11:03.960 --> 00:11:05.400
+i często wyglądają na bardziej zepsute,
+
+00:11:05.540 --> 00:11:06.380
+niż są w rzeczywistości.
+
+00:11:10.760 --> 00:11:15.320
+Od nieuporządkowanych kolumn
+
+00:11:15.320 --> 00:11:16.800
+po złoto w panelu raportów.
+
+00:11:16.920 --> 00:11:18.820
+Kiedy dane w końcu trafiają do Power B,
+
+00:11:18.960 --> 00:11:21.560
+odkrywasz, jak dziwny jest w rzeczywistości SharePoint.
+
+00:11:21.760 --> 00:11:23.180
+Miałeś nadzieję na przejrzyste pola,
+
+00:11:23.260 --> 00:11:24.920
+które od razu można przedstawić na wykresie,
+
+00:11:25.000 --> 00:11:26.460
+a zamiast tego widzisz identyfikatory,
+
+00:11:26.600 --> 00:11:28.160
+dane logowania i zagnieżdżone rekordy,
+
+00:11:28.280 --> 00:11:30.400
+które wyglądają jak z dziennika debagowania programisty.
+
+00:11:30.580 --> 00:11:32.400
+To normalne i właśnie tutaj Power Query
+
+00:11:32.400 --> 00:11:33.680
+pokazuje swoją wartość.
+
+00:11:33.800 --> 00:11:35.800
+To linia oczyszczania między szufladą na śmieci,
+
+00:11:35.920 --> 00:11:36.960
+SharePointa, a dashboardem,
+
+00:11:36.960 --> 00:11:38.400
+który ludzie faktycznie rozumieją.
+
+00:11:38.620 --> 00:11:40.340
+Myśl o Power Query nie jak o magii,
+
+00:11:40.340 --> 00:11:42.540
+ale jak o swoim podstawowym zestawie przetrwania.
+
+00:11:42.760 --> 00:11:45.040
+Dane z SharePointa często przychodzą z dziwactwami.
+
+00:11:45.240 --> 00:11:46.700
+Pola czasu przechowywane w UTC,
+
+00:11:46.920 --> 00:11:48.520
+kolumny osób przenoszone jako loginy,
+
+00:11:48.700 --> 00:11:51.640
+pola wielokrotnego wyboru spłaszczone do dziwnych ciągów tekstowych
+
+00:11:51.640 --> 00:11:52.920
+oraz kolumny wyszukiwania,
+
+00:11:53.080 --> 00:11:55.120
+które rozrastają się w całe powiązane tabele.
+
+00:11:55.360 --> 00:11:57.040
+Jeśli spróbujesz tworzyć wizualizację
+
+00:11:57.040 --> 00:11:58.640
+na podstawie tego surowego zrzutu,
+
+00:11:58.780 --> 00:11:59.740
+jedyne, co odkryjesz,
+
+00:11:59.840 --> 00:12:01.620
+to jak szybko kończy się Twoja cierpliwość.
+
+00:12:01.860 --> 00:12:02.660
+Więc co zrobić?
+
+00:12:02.920 --> 00:12:04.120
+Zamiast wpadać w panikę,
+
+00:12:04.120 --> 00:12:05.900
+wykonaj przewidywalny zestaw działań.
+
+00:12:05.900 --> 00:12:07.940
+Nazwi to pięciostopniowym procesem usuwania usterek
+
+00:12:07.940 --> 00:12:09.620
+przy przenoszeniu danych z SharePoint do Power BI.
+
+00:12:09.760 --> 00:12:10.180
+Po pierwsze,
+
+00:12:10.360 --> 00:12:12.360
+zmień nazwy kryptycznych kolumn na zrozumiałe.
+
+00:12:12.480 --> 00:12:12.860
+Po drugie,
+
+00:12:12.960 --> 00:12:14.700
+rozwiń lub spłaszcz rekordy z pól osób
+
+00:12:14.700 --> 00:12:16.660
+lub wyboru do pojedynczych, czystych wartości.
+
+00:12:16.860 --> 00:12:17.200
+Po trzecie,
+
+00:12:17.300 --> 00:12:19.220
+skonwertuj wartości czasu UTC na strefę czasową,
+
+00:12:19.320 --> 00:12:20.900
+w której rzeczywiście żyją Twoi użytkownicy.
+
+00:12:21.080 --> 00:12:21.460
+Po czwarte,
+
+00:12:21.580 --> 00:12:23.820
+usuń niepotrzebne kolumny metadanych systemowych SharePointa.
+
+00:12:23.940 --> 00:12:24.260
+Po piąte,
+
+00:12:24.360 --> 00:12:25.040
+odrzuć wszystko inne,
+
+00:12:25.160 --> 00:12:26.380
+czego nie potrzebujesz przed załadowaniem.
+
+00:12:26.520 --> 00:12:28.360
+To zmniejsza rozmiar pliku i czas odświeżania.
+
+00:12:28.360 --> 00:12:29.400
+To Twoja podstawa.
+
+00:12:29.660 --> 00:12:30.960
+Będziesz używać tych pięciu kroków
+
+00:12:30.960 --> 00:12:32.360
+przy niemal każdym imporcie listy.
+
+00:12:32.540 --> 00:12:33.720
+Zmiana nazw powinna być pierwsza,
+
+00:12:33.800 --> 00:12:34.720
+ponieważ SharePoint upiera się
+
+00:12:34.720 --> 00:12:35.820
+przy dostarczaniu takich perełek
+
+00:12:35.820 --> 00:12:37.500
+jak Modified Edge lub 2.0 przez.
+
+00:12:37.680 --> 00:12:39.300
+Nikt nie powinien tłumaczyć tego zarządowi.
+
+00:12:39.520 --> 00:12:41.100
+Zmień to na ostatnio zmodyfikowane przez.
+
+00:12:41.280 --> 00:12:42.540
+Niech to będzie zrozumiałe dla ludzi.
+
+00:12:42.780 --> 00:12:43.700
+Rozwijanie i spłaszczanie
+
+00:12:43.700 --> 00:12:45.140
+rozwiązuje problem tych niechlujnych pól
+
+00:12:45.140 --> 00:12:45.880
+wyszukiwania osób.
+
+00:12:46.080 --> 00:12:47.700
+Użytkownicy chcą widzieć Jan Kowalski,
+
+00:12:47.860 --> 00:12:49.000
+a nie rekord obiektu zawierający
+
+00:12:49.000 --> 00:12:50.360
+14 zagnieżdżonych atrybutów,
+
+00:12:50.460 --> 00:12:51.260
+których nie rozpoznają.
+
+00:12:51.260 --> 00:12:52.720
+Kolejnym krokiem jest uporanie się
+
+00:12:52.720 --> 00:12:53.580
+ze strefą czasową.
+
+00:12:53.820 --> 00:12:54.860
+SharePoint często przechowuje
+
+00:12:54.860 --> 00:12:56.160
+znaczniki czasu w formacie UTC,
+
+00:12:56.400 --> 00:12:57.540
+co oznacza, że termin na jutro
+
+00:12:57.540 --> 00:12:59.160
+może wyświetlić się jako zaległy sprzed dnia.
+
+00:12:59.400 --> 00:13:00.760
+Jeśli zależy Ci na lokalnych terminach,
+
+00:13:00.820 --> 00:13:01.900
+a zależy, musisz przenieść je
+
+00:13:01.900 --> 00:13:03.000
+do właściwej strefy czasowej.
+
+00:13:03.200 --> 00:13:04.460
+Następnie czas na porządki.
+
+00:13:04.620 --> 00:13:05.480
+Typowa lista importuje
+
+00:13:05.480 --> 00:13:06.680
+ponad 20 dodatkowych kolumn
+
+00:13:06.680 --> 00:13:08.140
+śledzących wersję, typ zawartości
+
+00:13:08.140 --> 00:13:08.960
+czy metadany autora,
+
+00:13:09.080 --> 00:13:10.460
+których nigdy nie przedstawisz na wykresie.
+
+00:13:10.640 --> 00:13:11.460
+Jeśli je zostawisz,
+
+00:13:11.560 --> 00:13:13.220
+nie tylko zdezorientujesz użytkowników,
+
+00:13:13.320 --> 00:13:15.080
+ale też niepotrzebnie obciążysz swój model.
+
+00:13:15.080 --> 00:13:17.000
+Power Query ułatwia to zadanie.
+
+00:13:17.180 --> 00:13:18.880
+Usuń zbędne dane już na początku,
+
+00:13:19.080 --> 00:13:20.440
+aby zestaw pozostał lekki,
+
+00:13:20.560 --> 00:13:21.640
+odświeżał się szybciej,
+
+00:13:21.700 --> 00:13:23.200
+a pulpity działały płynnie.
+
+00:13:23.380 --> 00:13:24.900
+Ten jeden krok może decydować
+
+00:13:24.900 --> 00:13:26.980
+o różnicy między przejrzystym interfejsem,
+
+00:13:27.080 --> 00:13:29.120
+a kimś, kto z frustracją klika w filtry,
+
+00:13:29.240 --> 00:13:30.340
+bo ekran się zawiesił.
+
+00:13:30.500 --> 00:13:31.360
+Oto prosty proces,
+
+00:13:31.560 --> 00:13:33.140
+który będziesz powtarzać wielokrotnie.
+
+00:13:33.360 --> 00:13:34.160
+Rozwiń pole osoby,
+
+00:13:34.300 --> 00:13:35.880
+wyodrębnij tylko wyświetlaną nazwę,
+
+00:13:36.000 --> 00:13:37.880
+zmienij nazwę na przyjazną dla użytkownika,
+
+00:13:38.020 --> 00:13:39.160
+przekonwertuj strefę czasową
+
+00:13:39.160 --> 00:13:40.240
+dla terminu realizacji,
+
+00:13:40.360 --> 00:13:41.580
+a potem usuń kilka kolumn,
+
+00:13:41.580 --> 00:13:43.040
+które SharePoint uznał za ważne,
+
+00:13:43.180 --> 00:13:43.920
+choć takie nie są.
+
+00:13:44.080 --> 00:13:45.720
+To wszystko pięciominutowa rutyna,
+
+00:13:45.880 --> 00:13:46.760
+która zamienia chaos
+
+00:13:46.760 --> 00:13:48.640
+w coś gotowego do użycia w raporcie.
+
+00:13:48.860 --> 00:13:50.640
+Oczywiście zdarzają się wyjątki.
+
+00:13:50.900 --> 00:13:52.260
+Pola wyboru wielokrotnego.
+
+00:13:52.640 --> 00:13:54.660
+Rozdziel je na osobne wiersze lub kategorie,
+
+00:13:54.840 --> 00:13:56.280
+zamiast zostawiać jedną linię
+
+00:13:56.280 --> 00:13:58.560
+z informacjami o statusach i wyszukiwaniach.
+
+00:13:58.760 --> 00:14:00.400
+Rozwiń raz, a potem przytnij do pola,
+
+00:14:00.480 --> 00:14:01.680
+którego rzeczywiście potrzebujesz,
+
+00:14:01.800 --> 00:14:03.460
+zamiast wczytywać całą drugą tabelę.
+
+00:14:03.660 --> 00:14:05.120
+Najgorszym błędem jest przekonanie,
+
+00:14:05.240 --> 00:14:06.340
+że musisz zachować wszystko.
+
+00:14:06.580 --> 00:14:07.100
+Nie musisz.
+
+00:14:07.300 --> 00:14:08.320
+Im mniej pól przeniesiesz dalej,
+
+00:14:08.320 --> 00:14:09.180
+tym szybciej działa model
+
+00:14:09.180 --> 00:14:10.800
+i tym przejrzyściej wyglądają wizualizacje.
+
+00:14:10.960 --> 00:14:12.060
+Powód, dla którego tak naciskam
+
+00:14:12.060 --> 00:14:13.320
+na tę listę kontrolną, jest prosty.
+
+00:14:13.460 --> 00:14:14.900
+Każde pominięcie któregoś z tych punktów
+
+00:14:14.900 --> 00:14:15.580
+zemści się później.
+
+00:14:15.840 --> 00:14:17.000
+Zapomnij o poprawieniu dat UTC,
+
+00:14:17.180 --> 00:14:18.400
+a nagle Twój dział PMO uzna,
+
+00:14:18.520 --> 00:14:19.720
+że każdy projekt jest opóźniony.
+
+00:14:19.940 --> 00:14:21.100
+Zaniedbaj uproszczenie pól osób,
+
+00:14:21.200 --> 00:14:22.060
+a będziesz mieć wykresy
+
+00:14:22.060 --> 00:14:23.160
+z identyfikatorami logowania
+
+00:14:23.160 --> 00:14:24.660
+wyglądającymi jak zagadkowe kody.
+
+00:14:24.880 --> 00:14:26.260
+Pomiń usuwanie pól systemowych,
+
+00:14:26.380 --> 00:14:28.340
+a interesariusze stracą zainteresowanie,
+
+00:14:28.500 --> 00:14:30.140
+widząc na listach filtrów opcję typu
+
+00:14:30.140 --> 00:14:31.840
+jest folderem lub ma załączniki.
+
+00:14:32.080 --> 00:14:32.980
+Każdy krok chroni Cię
+
+00:14:32.980 --> 00:14:34.720
+przed większymi problemami w przyszłości.
+
+00:14:34.920 --> 00:14:36.780
+To wszystko to mało efektowna czarna robota,
+
+00:14:36.940 --> 00:14:38.180
+ale to właśnie punkt zwrotny.
+
+00:14:38.420 --> 00:14:39.700
+Gdy kolumny są wyczyszczone,
+
+00:14:39.860 --> 00:14:40.740
+nazwane i przycięte,
+
+00:14:40.860 --> 00:14:42.400
+dane przestają przypominać resztki
+
+00:14:42.400 --> 00:14:43.180
+po deweloperach
+
+00:14:43.180 --> 00:14:44.260
+i zaczynają wyglądać
+
+00:14:44.260 --> 00:14:45.460
+na użyteczne informacje.
+
+00:14:45.660 --> 00:14:46.460
+To właśnie sprawia,
+
+00:14:46.620 --> 00:14:47.420
+że dane z SharePoint
+
+00:14:47.420 --> 00:14:48.440
+zaczynają błyszczeć.
+
+00:14:48.560 --> 00:14:50.340
+To sprzątanie nie jest tylko kosmetyką.
+
+00:14:50.540 --> 00:14:52.040
+Przygotowuję grunt pod odpowiedzi na pytania,
+
+00:14:52.200 --> 00:14:53.320
+które naprawdę interesują ludzi.
+
+00:14:53.560 --> 00:14:54.520
+Dopiero wtedy możesz wreszcie
+
+00:14:54.520 --> 00:14:55.680
+wyjść z trybu sprzątacza.
+
+00:14:55.880 --> 00:14:57.560
+Teraz nie chodzi już o rozszyfrowywanie pól.
+
+00:14:57.760 --> 00:14:58.780
+Chodzi o tworzenie pulpitów,
+
+00:14:58.780 --> 00:15:00.480
+które liderzy zrozumieją w kilka sekund,
+
+00:15:00.580 --> 00:15:01.940
+co prowadzi do kolejnego sprawdzianu.
+
+00:15:02.100 --> 00:15:03.100
+Stworzyłeś wizualizację,
+
+00:15:03.220 --> 00:15:04.760
+ale jeśli zostaną tylko na Twoim pulpicie,
+
+00:15:04.880 --> 00:15:05.560
+nikomu nie pomogą.
+
+00:15:05.740 --> 00:15:06.760
+Prawdziwym wyzwaniem jest
+
+00:15:06.760 --> 00:15:07.960
+zapewnienie ludziom dostępu
+
+00:15:07.960 --> 00:15:08.940
+tam, gdzie już pracują.
+
+00:15:09.140 --> 00:15:10.580
+To jest kolejny kluczowy etap.
+
+00:15:11.000 --> 00:15:11.900
+Profesjonalne publikowanie
+
+00:15:11.900 --> 00:15:13.400
+i osadzanie raportów w SharePoint.
+
+00:15:13.600 --> 00:15:15.060
+Twój pulpit nawigacyjny nie jest gotowy,
+
+00:15:15.140 --> 00:15:15.960
+gdy tylko ładnie wygląda.
+
+00:15:16.180 --> 00:15:16.840
+Liczy się dopiero wtedy,
+
+00:15:16.960 --> 00:15:18.340
+gdy ludzie mogą z niego faktycznie korzystać.
+
+00:15:18.440 --> 00:15:19.280
+Oznacza to przeniesienie go
+
+00:15:19.280 --> 00:15:19.960
+z Twojego komputera
+
+00:15:19.960 --> 00:15:20.840
+do rąk całego zespołu.
+
+00:15:21.000 --> 00:15:21.920
+Publikowanie i osadzanie
+
+00:15:21.920 --> 00:15:22.980
+to nie kwestie drugoplanowe.
+
+00:15:23.120 --> 00:15:24.240
+To ostatni etap drogi.
+
+00:15:24.480 --> 00:15:25.100
+Zrób to dobrze,
+
+00:15:25.220 --> 00:15:26.920
+a pulpit stanie się wspólnym narzędziem,
+
+00:15:27.000 --> 00:15:28.340
+a nie Twoim prywatnym projektem.
+
+00:15:28.480 --> 00:15:28.960
+Krok pierwszy.
+
+00:15:29.140 --> 00:15:30.460
+Publikacja z PowerB Desktop
+
+00:15:30.460 --> 00:15:31.400
+do usługi online.
+
+00:15:31.900 --> 00:15:32.740
+Wystarczająco proste.
+
+00:15:32.920 --> 00:15:33.740
+Kliknij, publikuj,
+
+00:15:33.840 --> 00:15:34.720
+wybierz obszar roboczy,
+
+00:15:34.800 --> 00:15:36.060
+a Twój raport trafi do chmury.
+
+00:15:36.260 --> 00:15:37.520
+Ale tutaj czai się pułapka.
+
+00:15:37.740 --> 00:15:38.580
+Częstym błędem jest
+
+00:15:38.580 --> 00:15:40.460
+umieszczanie go w osobistym obszarze roboczym.
+
+00:15:40.660 --> 00:15:42.420
+Ten obszar jest przypisany tylko do Ciebie,
+
+00:15:42.540 --> 00:15:43.000
+co oznacza,
+
+00:15:43.000 --> 00:15:44.860
+że reszta zespołu nie ma do niego dostępu.
+
+00:15:45.060 --> 00:15:46.340
+Rozwiązanie zawsze publikuj
+
+00:15:46.340 --> 00:15:47.760
+w udostępnionym obszarze roboczym
+
+00:15:47.760 --> 00:15:49.800
+przeznaczonym dla Twojego projektu lub działu.
+
+00:15:49.960 --> 00:15:50.920
+Wtedy obszar roboczy
+
+00:15:50.920 --> 00:15:51.880
+staje się kontenerem,
+
+00:15:52.060 --> 00:15:53.960
+w którym najłatwiej zarządzać uprawnieniami.
+
+00:15:54.180 --> 00:15:54.640
+Krok drugi.
+
+00:15:54.760 --> 00:15:56.900
+Kontroluj dostęp przez przynależność do grupy
+
+00:15:56.900 --> 00:15:58.640
+zamiast wysyłać pojedyncze linki.
+
+00:15:58.820 --> 00:16:00.660
+Technicznie możesz udostępnić link do raportu
+
+00:16:00.660 --> 00:16:01.800
+bezpośrednio użytkownikowi,
+
+00:16:01.920 --> 00:16:02.540
+ale to nie chlujne.
+
+00:16:02.720 --> 00:16:04.760
+Uprawnienia zamieniają się w zabawę w kotka i myszkę,
+
+00:16:04.880 --> 00:16:05.720
+gdzie ciągle poprawiasz,
+
+00:16:05.800 --> 00:16:06.120
+kto może,
+
+00:16:06.120 --> 00:16:07.480
+a kto nie może widzieć raportu.
+
+00:16:07.600 --> 00:16:08.740
+Czystszym podejściem jest dodanie
+
+00:16:08.740 --> 00:16:10.580
+odpowiedniej grupy Microsoft 365
+
+00:16:10.580 --> 00:16:12.640
+lub grupy zabezpieczeń do obszaru roboczego.
+
+00:16:12.900 --> 00:16:14.620
+W ten sposób zarządzasz członkostwem raz,
+
+00:16:14.740 --> 00:16:16.560
+a Power BI automatycznie dziedziczy te prawa.
+
+00:16:16.740 --> 00:16:17.820
+To mniej gaszenia pożarów
+
+00:16:17.820 --> 00:16:19.060
+i lepszy ład korporacyjny.
+
+00:16:19.220 --> 00:16:19.740
+Krok trzeci.
+
+00:16:19.860 --> 00:16:20.640
+Osać w SharePoint,
+
+00:16:20.840 --> 00:16:21.900
+gdzie ludzie już przebywają.
+
+00:16:22.160 --> 00:16:23.780
+Większość zespołów używa SharePointa
+
+00:16:23.780 --> 00:16:25.340
+do dokumentów, zadań czy ogłoszeń.
+
+00:16:25.540 --> 00:16:27.000
+Nie chcą otwierać osobnej karty Power BI
+
+00:16:27.000 --> 00:16:29.100
+ani zapisywać w zakładkach tajemniczych adresów URL.
+
+00:16:29.360 --> 00:16:31.040
+Nowoczesna część internetowa Power BI
+
+00:16:31.040 --> 00:16:31.900
+ułatwia to zadanie.
+
+00:16:32.100 --> 00:16:33.380
+Dodaj ją do strony SharePoint,
+
+00:16:33.540 --> 00:16:34.580
+wklej link do raportu,
+
+00:16:34.660 --> 00:16:36.520
+a Twój pulpit stanie się częścią środowiska,
+
+00:16:40.580 --> 00:16:41.780
+znanej wszystkim witrynie.
+
+00:16:42.180 --> 00:16:43.760
+Bezpieczeństwo nadal ma tutaj znaczenie.
+
+00:16:43.980 --> 00:16:45.120
+Osadzone raporty w SharePoint
+
+00:16:45.120 --> 00:16:46.940
+egzekwują te same uprawnienia Power BI,
+
+00:16:47.100 --> 00:16:48.680
+które zdefiniowałeś w obszarze roboczym.
+
+00:16:48.860 --> 00:16:50.360
+Osadzanie nie omija uprawnień.
+
+00:16:50.540 --> 00:16:52.080
+Jeśli ktoś nie ma dostępu do raportu
+
+00:16:52.080 --> 00:16:52.940
+w usłudze Power BI,
+
+00:16:53.040 --> 00:16:54.400
+nie zobaczy go magicznie w SharePoint.
+
+00:16:54.640 --> 00:16:56.020
+Dlatego najpierw potwierdź swój model
+
+00:16:56.020 --> 00:16:57.200
+dostępu do obszaru roboczego.
+
+00:16:57.400 --> 00:16:59.060
+A jeśli używasz zabezpieczeń na poziomie wiersza,
+
+00:16:59.160 --> 00:17:00.880
+pamiętaj, że mają one zastosowanie również tutaj.
+
+00:17:01.120 --> 00:17:02.420
+Manager filtrujący Projekt X
+
+00:17:02.420 --> 00:17:04.160
+zobaczy tylko te dane, na które zezwoliłeś.
+
+00:17:04.280 --> 00:17:05.420
+Traktuj wszystko jako wrażliwe,
+
+00:17:05.420 --> 00:17:06.980
+dopóki nie udowodnisz, że jest inaczej.
+
+00:17:07.140 --> 00:17:08.500
+Osadzaj bezpiecznie, zakładając,
+
+00:17:08.600 --> 00:17:10.380
+że uprawnienia zawsze trzeba sprawdzić dwukrotnie.
+
+00:17:10.580 --> 00:17:12.460
+Zanim powiesz zespołowi, że pulpit jest aktywny,
+
+00:17:12.560 --> 00:17:14.440
+przeprowadź krótką listę kontrolną weryfikacji.
+
+00:17:14.620 --> 00:17:15.540
+Po pierwsze, upewnij się,
+
+00:17:15.680 --> 00:17:17.760
+że raport znajduje się w udostępnionym obszarze roboczym,
+
+00:17:17.860 --> 00:17:18.800
+a nie w Twoim osobistym.
+
+00:17:18.980 --> 00:17:19.840
+Po drugie, sprawdź,
+
+00:17:19.920 --> 00:17:22.180
+czy każdy użytkownik ma odpowiednią licencję Power BI,
+
+00:17:22.320 --> 00:17:22.840
+zazwyczaj PRO,
+
+00:17:23.000 --> 00:17:24.120
+chyba że masz pojemność premium.
+
+00:17:24.380 --> 00:17:26.400
+Po trzecie, jeśli ustawiono zabezpieczenia na poziomie wiersza,
+
+00:17:26.500 --> 00:17:28.280
+przetestuj je na koncie bez uprawnień administratora,
+
+00:17:28.280 --> 00:17:30.180
+aby upewnić się, że dane wyświetlają się poprawnie.
+
+00:17:30.360 --> 00:17:31.240
+Wykonaj te trzy kroki,
+
+00:17:31.340 --> 00:17:33.380
+a zaoszczędzisz sobie wstydu przy wdrażaniu raportu,
+
+00:17:33.440 --> 00:17:35.440
+unikając lawiny e-maili z odmową dostępu.
+
+00:17:35.600 --> 00:17:36.620
+Gdy osadzasz raport w SharePoint,
+
+00:17:36.740 --> 00:17:37.600
+myśl nie tylko o dostępie,
+
+00:17:37.680 --> 00:17:39.320
+ale także o jego popularyzacji wśród zespołu.
+
+00:17:39.640 --> 00:17:40.580
+Umiejscowienie ma znaczenie.
+
+00:17:40.800 --> 00:17:42.040
+Umieść pulpit nawigacyjny na stronie,
+
+00:17:42.160 --> 00:17:43.420
+z której zespół korzysta najczęściej.
+
+00:17:43.520 --> 00:17:44.340
+Pomyśl o stronie głównej,
+
+00:17:44.460 --> 00:17:45.540
+centrum projektu lub witrynie działu,
+
+00:17:45.620 --> 00:17:46.840
+a nie o miejscu ukrytym głęboko w menu.
+
+00:17:47.000 --> 00:17:48.660
+I nie wklejaj go bez żadnego kontekstu.
+
+00:17:48.660 --> 00:17:49.980
+Dodaj krótki tekst powyżej,
+
+00:17:50.140 --> 00:17:51.480
+który wyjaśni cel tego narzędzia.
+
+00:17:51.660 --> 00:17:52.540
+Użyj tego pulpitu,
+
+00:17:52.700 --> 00:17:54.560
+aby szybko monitorować zaległe projekty.
+
+00:17:54.720 --> 00:17:55.660
+To jedno zdanie mówi użytkownikom,
+
+00:17:56.500 --> 00:17:57.420
+jak używać narzędzia
+
+00:17:57.420 --> 00:17:58.500
+i dlaczego jest ważne,
+
+00:17:58.620 --> 00:17:59.720
+to często decyduje o tym,
+
+00:17:59.820 --> 00:18:01.580
+czy pulpit będzie używany codziennie,
+
+00:18:01.680 --> 00:18:02.620
+czy pokryje się kurzem.
+
+00:18:02.860 --> 00:18:04.120
+Największa korzyść pojawia się,
+
+00:18:04.220 --> 00:18:05.560
+gdy witryna przestaje być zbiorem
+
+00:18:05.560 --> 00:18:06.900
+statycznych list i plików,
+
+00:18:06.960 --> 00:18:08.000
+a staje się czymś żywym.
+
+00:18:08.240 --> 00:18:10.020
+Zamiast przewijać dwa tysiące wierszy,
+
+00:18:10.140 --> 00:18:11.180
+by sprawdzić opóźnienia,
+
+00:18:11.320 --> 00:18:13.180
+interesariusze rzucają okiem na wykres
+
+00:18:13.180 --> 00:18:14.100
+na stronie głównej.
+
+00:18:14.100 --> 00:18:15.640
+Filtry działają natychmiast,
+
+00:18:15.760 --> 00:18:17.040
+a decyzje zapadają tam,
+
+00:18:17.200 --> 00:18:18.040
+gdzie toczy się praca,
+
+00:18:18.220 --> 00:18:19.300
+a nie na oddzielnej karcie,
+
+00:18:19.460 --> 00:18:20.520
+której nikt nie otwiera.
+
+00:18:20.720 --> 00:18:22.560
+O taką krzywą adopcji właśnie chodzi.
+
+00:18:22.760 --> 00:18:23.840
+To nie jest tylko wdrożenie,
+
+00:18:23.980 --> 00:18:25.880
+to przekształcenie Twojego osobistego projektu
+
+00:18:25.880 --> 00:18:27.320
+w narzędzie dla całej organizacji.
+
+00:18:27.540 --> 00:18:29.200
+Publikuj w odpowiednim obszarze roboczym.

@@ -1,0 +1,631 @@
+WEBVTT
+
+00:00:00.470 --> 00:00:06.270
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:06.970 --> 00:00:10.070
+Certaines équipes déploient du nouveau code auprès des utilisateurs plusieurs fois par jour sans stress.
+
+00:00:10.410 --> 00:00:13.470
+D'autres passent des semaines à préparer une seule mise en production, et la différence ne vient pas du talent.
+
+00:00:14.310 --> 00:00:19.550
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:20.170 --> 00:00:26.630
+Le sujet est le CICD, un acronyme omniprésent dans les offres d'emploi que presque personne n'explique simplement.
+
+00:00:26.630 --> 00:00:33.310
+A la fin, vous saurez ce que chaque lettre signifie, ce qui se passe dans un pipeline, et pourquoi livrer souvent est plus sûr que livrer rarement.
+
+00:00:34.310 --> 00:00:38.590
+Que signifie réellement CICD ? Commençons par le mot intégration, car il porte l'idée centrale.
+
+00:00:39.130 --> 00:00:42.130
+Quand on crée un logiciel à plusieurs, chacun travaille sur sa propre copie des fichiers.
+
+00:00:42.890 --> 00:00:44.890
+Tôt ou tard, toutes ces copies doivent être rassemblées.
+
+00:00:45.770 --> 00:00:50.370
+L'intégration est ce rassemblement, et c'est là que les choses se compliquent, car vos modifications et les miennes ne correspondent pas toujours.
+
+00:00:51.290 --> 00:00:53.150
+Plus vous attendez pour les combiner, plus elles divergent.
+
+00:00:53.150 --> 00:00:59.670
+L'intégration continue, ou CI, est l'habitude de procéder à ce rassemblement en permanence, plutôt que de tout garder pour la fin.
+
+00:01:00.330 --> 00:01:03.650
+Chaque fois que quelqu'un termine une petite tâche, il l'intègre, à la version partagée.
+
+00:01:04.450 --> 00:01:07.070
+La machine construit alors le projet complet et exécute les tests associés.
+
+00:01:07.530 --> 00:01:09.470
+Si quelque chose casse, vous le découvrez en quelques minutes.
+
+00:01:09.790 --> 00:01:15.410
+Alors que le changement est encore frais dans les esprits, ce court délai entre l'erreur commise et sa découverte constitue toute la valeur.
+
+00:01:16.130 --> 00:01:19.010
+C'est pourquoi les équipes l'assiedent davantage comme un retour d'informations rapides que comme une simple vitesse brute.
+
+00:01:19.010 --> 00:01:24.030
+Ensuite vient la partie CD, où les débutants s'y perdent, car ces deux lettres peuvent signifier deux choses différentes.
+
+00:01:24.870 --> 00:01:29.090
+La livraison continue signifie que le logiciel est toujours prêt à être publié, même si vous choisissez d'attendre.
+
+00:01:30.010 --> 00:01:34.950
+Le déploiement continu va plus loin, chaque changement validé est envoyé directement aux utilisateurs réels, sans intervention humaine.
+
+00:01:36.030 --> 00:01:39.130
+Même pipeline, même test, une seule différence qui décide de lancer la mise en production.
+
+00:01:39.810 --> 00:01:42.970
+Cette simple nuance est la raison pour laquelle ces deux acronymes créent autant de confusion.
+
+00:01:42.970 --> 00:01:47.490
+Sous ces deux notions se trouve le pipeline, un mot qui effraie les gens plus qu'ils ne le devraient.
+
+00:01:47.890 --> 00:01:49.470
+Le pipeline est une chaîne de montage pour logiciels.
+
+00:01:50.630 --> 00:01:54.050
+Le code source brut entre d'un côté et une version testée, prête à être livrée, ressort de l'autre.
+
+00:01:54.770 --> 00:01:59.250
+Rien de mystérieux ne se passe entre les deux, car il s'agit juste d'une séquence d'étapes qu'un ordinateur exécute toujours de la même manière.
+
+00:01:59.670 --> 00:02:02.670
+La valeur ici réside dans la répétition sans fatigue, et non dans l'ingéniosité.
+
+00:02:03.030 --> 00:02:04.350
+L'idée est plus ancienne que vous ne pourriez de penser.
+
+00:02:04.930 --> 00:02:07.970
+Grady Butch a utilisé pour la première fois l'expression intégration continue en 1981.
+
+00:02:07.970 --> 00:02:13.670
+L'Extreme Programming, l'adopté à la fin des années 90, et un outil open source nommé Cruise Control est apparu en 2001.
+
+00:02:14.970 --> 00:02:21.650
+La pratique a vraiment pris forme en 2010, lorsque Jason Bell et David Farley ont écrit le livre qui a fait de la livraison continue un guide de référence, que les équipes suivent encore.
+
+00:02:22.270 --> 00:02:24.910
+Le vocabulaire est restreint, et la logique qui le sous-tend l'est encore plus.
+
+00:02:25.670 --> 00:02:30.590
+Simple sur le papier, et pourtant les équipes y ont résisté pendant des années, ce qui prouve que le problème résolu était bien réel.
+
+00:02:31.370 --> 00:02:32.690
+Le jour de mise en production que cela quoi.
+
+00:02:33.030 --> 00:02:37.350
+Imaginez une équipe de 8 personnes travaillant sur le même produit, enregistrant tout leur travail jusqu'à la fin du mois.
+
+00:02:37.970 --> 00:02:44.190
+Les développeurs s'isolaient sur leurs propres branches pendant des jours ou des semaines pour créer des fonctionnalités, et personne ne voyait le résultat combiné avant la toute fin.
+
+00:02:45.510 --> 00:02:50.130
+Chaque branche était un pari sur le fait que le reste du code ne bougerait pas, et ce pari était généralement perdu.
+
+00:02:50.590 --> 00:02:51.670
+Puis venait le jour de la mise en production.
+
+00:02:51.970 --> 00:02:56.770
+Quelqu'un devait rassembler le travail de chacun et l'assembler, et la version fusionnée ne fonctionnait presque jamais du premier coup, du coup.
+
+00:02:57.490 --> 00:02:59.970
+Plus les branches s'éloignaient les unes des autres, plus la fusion devenait complète.
+
+00:02:59.970 --> 00:03:04.930
+A terme, le temps passé à démêler ce chaos pouvait dépasser le temps initialement nécessaire pour écrire le code.
+
+00:03:05.630 --> 00:03:08.230
+Les gens ont donné un nom à cela, et ce nom dit tout, l'enfer de la fusion.
+
+00:03:09.570 --> 00:03:11.110
+Le reste du processus n'était gare plus tendre.
+
+00:03:11.630 --> 00:03:16.730
+Les builds étaient effectués manuellement sur l'ordinateur portable de quelqu'un, avec des outils spécifiques dont personne n'avait noté la liste.
+
+00:03:16.990 --> 00:03:22.190
+Ainsi, la compilation fonctionnait sur cette machine, mais plantée sur le serveur, car le portable et le serveur n'étaient jamais tout à fait identiques.
+
+00:03:22.190 --> 00:03:26.650
+L'expression est qu'à marche sur ma machine log est devenue une blague récurrente, et elle n'était drôle que parce qu'elle était douloureuse.
+
+00:03:27.410 --> 00:03:28.570
+Le traitement par l'eau ne faisait qu'empirer.
+
+00:03:29.250 --> 00:03:32.350
+Accumulez un mois de changement, publiez-les tous d'un coup, et quelque chose tourne mal en production.
+
+00:03:33.070 --> 00:03:36.170
+Vous vous retrouvez face à une montagne de causes possibles, sans savoir laquelle a provoqué l'erreur.
+
+00:03:37.010 --> 00:03:42.110
+Revenir en arrière signifie annuler le bon travail avec le mauvais, et le jeu des reproches commence avant même que la faute ne soit identifiée.
+
+00:03:42.670 --> 00:03:44.990
+Plus le lot est important, plus une simple erreur a de chances de se cacher.
+
+00:03:45.990 --> 00:03:47.290
+La soirée de mise en production est donc devenue un riz.
+
+00:03:48.290 --> 00:03:49.810
+Commandez à manger, restez tard, respirez.
+
+00:03:49.810 --> 00:03:55.970
+Cette crainte était irrationnelle, car une seule mauvaise mise en production pouvait rendre un produit fonctionnel indisponible et mettre toute l'équipe sous pression.
+
+00:03:56.170 --> 00:03:57.950
+Personne dans cette équipe n'était pas réceux ou négligeant.
+
+00:03:58.470 --> 00:04:01.430
+Le processus ne leur donnait simplement aucun moyen de détecter les problèmes tôt.
+
+00:04:01.530 --> 00:04:03.950
+Chaque problème arrivait donc tard, coûteux, et tout à la fois.
+
+00:04:05.030 --> 00:04:08.790
+La solution à tout cela allait paraître presque trop insignifiante, et c'est pourtant ce qu'il faut comprendre.
+
+00:04:09.770 --> 00:04:11.810
+Que se passe-t-il dans un pipeline ?
+
+00:04:11.810 --> 00:04:16.630
+Le meilleur moyen de comprendre le rôle d'un pipeline est de suivre une petite modification, et le voyage est plus court qu'on ne le pense.
+
+00:04:17.550 --> 00:04:18.610
+Tout commence par un déclencheur.
+
+00:04:18.610 --> 00:04:24.790
+Quelqu'un termine une modification et la transmet au dépôt partagé ou ouvre une demande de fusion, et le pipeline s'active de lui-même.
+
+00:04:25.390 --> 00:04:29.190
+Personne n'a besoin de penser à le lancer, ce qui est crucial, car les humains oublient, mais pas les machines.
+
+00:04:30.210 --> 00:04:34.690
+Dès cet instant, tout le monde peut voir le statut de la modification, donc personne n'a à demander s'il est prudent de construire dessus.
+
+00:04:35.530 --> 00:04:39.610
+La première étape est la compilation, où l'ordinateur transforme le code source en quelque chose d'exécutable.
+
+00:04:40.390 --> 00:04:42.310
+C'est une étape qui se faisait autrefois sur un ordinateur portable.
+
+00:04:42.310 --> 00:04:45.810
+Désormais, elle s'exécute de la même manière à chaque fois sur une machine dédiée uniquement à cette tâche.
+
+00:04:46.410 --> 00:04:50.370
+Si la compilation échoue, tout le monde le voit immédiatement, et la modification ne va pas plus loin.
+
+00:04:51.190 --> 00:04:54.770
+Une compilation réussie produit la version unique que vous transporterez jusqu'à la production.
+
+00:04:55.430 --> 00:04:56.190
+Viennent ensuite les tests.
+
+00:04:56.890 --> 00:05:01.550
+Les tests automatisés sont de petits scripts qui vérifient si le logiciel fait ce qu'il est censé faire, et ils s'exécutent sans surveillance.
+
+00:05:01.550 --> 00:05:08.630
+Les tests unitaires vérifient un élément isolément, tandis que les tests d'intégration confirment que tous les composants fonctionnent bien ensemble.
+
+00:05:09.210 --> 00:05:12.510
+Lorsqu'un test échoue, la chaîne s'arrête et la modification défectueuse n'atteint jamais personne.
+
+00:05:13.330 --> 00:05:17.690
+Les tests que vous écrivez après avoir corrigé un bug sont les plus importants, car ils empêchent ce même bug de revenir des mois plus tard.
+
+00:05:18.530 --> 00:05:22.970
+Si les tests réussissent, la modification progresse vers les environnements, et c'est là que les 4 noms que vous entendrez souvent prennent tout leur sens.
+
+00:05:23.730 --> 00:05:26.830
+Développement est là où le travail est construit, et le test est là où il est vérifié plus minutieusement.
+
+00:05:27.410 --> 00:05:31.310
+La pré-production est un espace de répétition destiné à ressembler autant que possible à la réalité.
+
+00:05:32.130 --> 00:05:35.250
+La production est l'endroit où se trouvent les utilisateurs réels, et c'est le seul qui leur importe.
+
+00:05:35.510 --> 00:05:37.650
+Les branches et les déclencheurs décident du moment où tout cela s'exécute.
+
+00:05:38.250 --> 00:05:44.790
+La branche principale contient la version de référence partagée, et la plupart des pipelines se lancent lorsqu'une modification y arrive, ou qu'une requête est proposée.
+
+00:05:45.510 --> 00:05:50.450
+Certaines équipes planifient aussi une exécution de nuit, pour qu'une longue série de tests puisse se terminer sans ralentir personne, sans ralentir personne.
+
+00:05:50.570 --> 00:05:53.110
+Un élément supplémentaire mérite sa place ici, le commutateur de fonctionnalités.
+
+00:05:53.110 --> 00:05:59.190
+Un commutateur vous permet d'envoyer du code en production avec la nouvelle fonctionnalité désactivée, puis de l'activer pour quelques personnes ou pour tous, quand vous le souhaitez ou ce que vous le souhaitez.
+
+00:05:59.190 --> 00:06:05.410
+Cela signifie que l'envoi du code et le déploiement de la fonctionnalité ne sont plus le même événement, ce qui apporte une grande sérénité à l'équipe.
+
+00:06:06.410 --> 00:06:08.670
+Assembler ces pièces et le pipeline cesse de ressembler à de la magie.
+
+00:06:09.350 --> 00:06:14.090
+On pourrait croire que l'intérêt est la vitesse, mais c'est en fait la confiance, car toute l'équipe peut voir ce qui est sûr et ce qui ne l'est pas.
+
+00:06:14.090 --> 00:06:16.570
+Contre le déploiement
+
+00:06:16.570 --> 00:06:24.150
+Utilise la livraison continue et le déploiement continue comme s'il signifiait la même chose, alors que l'écart entre eux se résume à une décision qui appuie sur le bouton.
+
+00:06:25.350 --> 00:06:27.930
+Si vous vous trompez là-dessus, vous ne comprendrez pas la moitié de ce dont votre équipe parle.
+
+00:06:28.610 --> 00:06:33.550
+Avec la livraison continue, le pipeline maintient le logiciel prêt à être expédié à tout moment, et une personne choisit le moment de le publier.
+
+00:06:33.550 --> 00:06:39.550
+Le bouton est toujours là, et un humain appuie toujours dessus, généralement pour une raison, comme un lancement marketing ou un vendredi après-midi calme, calme.
+
+00:06:40.470 --> 00:06:43.730
+Travail de préparation d'une version a disparu, mais le jugement sur le moment de la publier demeure.
+
+00:06:44.810 --> 00:06:46.430
+Avec le déploiement continu, le bouton disparaît.
+
+00:06:47.090 --> 00:06:52.570
+Chaque changement qui passe les tests est mis en ligne automatiquement, et la seule chose qui peut arrêter une version est un test qui échoue, échoue.
+
+00:06:53.030 --> 00:06:56.430
+Cela semble imprudent, jusqu'à ce que vous vous rappeliez que le pipeline a déjà effectué les tests.
+
+00:06:56.590 --> 00:06:59.130
+Donc une version qui casserait quelque chose ne quitte jamais le bâtiment.
+
+00:06:59.690 --> 00:07:01.490
+Voici un moyen simple de garder la différence à l'esprit.
+
+00:07:01.490 --> 00:07:05.690
+La livraison est une voiture toujours ravitaillée, lavée, et prête à prendre la roue.
+
+00:07:06.170 --> 00:07:08.530
+Le déploiement est cette même voiture, sauf qu'elle conduit aussi toute seule.
+
+00:07:08.910 --> 00:07:10.390
+Le piège est qu'aller plus loin coûte plus cher.
+
+00:07:10.870 --> 00:07:14.350
+Le déploiement ne laisse personne à la porte, donc les tests doivent être fiables, la documentation doit suivre le rythme,
+
+00:07:14.390 --> 00:07:17.550
+et les fonctionnalités ont besoin de drapeaux pour rester contrôlables, pour rester contrôlables.
+
+00:07:17.970 --> 00:07:21.430
+Ignorez ces éléments, et vous avez simplement automatisé le processus de tout casser plus vite qu'avant.
+
+00:07:21.730 --> 00:07:24.030
+C'est pourquoi de nombreuses équipes s'arrêtent délibérément à la livraison.
+
+00:07:24.370 --> 00:07:28.790
+Si votre logiciel est réglementé et qu'il est distribué via un App Store, ou qu'une validation humaine est requise,
+
+00:07:28.790 --> 00:07:30.730
+la livraison est le plafond raisonnable.
+
+00:07:31.370 --> 00:07:33.290
+Aller plus loin n'est ni un badge d'honneur, ni un objectif.
+
+00:07:33.850 --> 00:07:36.590
+C'est un compromis que vous faites une fois que vos tests sont assez solides pour le mériter, pour le mériter.
+
+00:07:36.970 --> 00:07:40.770
+La question utile est d'ordre pratique, et elle se résume à ce que votre équipe peut faire en toute sécurité aujourd'hui.
+
+00:07:42.270 --> 00:07:44.270
+Comment les équipes livrent-elles sans rien casser ?
+
+00:07:44.270 --> 00:07:48.690
+Même avec un pipeline propre, vous devez encore présenter la nouvelle version aux utilisateurs réels, sans déconnecter tout le monde.
+
+00:07:49.490 --> 00:07:50.890
+Et il y a trois modèles qui valent la peine d'être connus.
+
+00:07:51.650 --> 00:07:54.770
+Vous avez presque certainement utilisé des logiciels construits avec les trois, sans jamais le remarquer,
+
+00:07:54.870 --> 00:07:56.410
+ce qui est le but recherché, recherché, recherché.
+
+00:07:56.410 --> 00:07:59.450
+Une stratégie de déploiement est simplement le plan de la façon dont l'échange se produit,
+
+00:07:59.570 --> 00:08:01.450
+et chaque plan troque un peu de coût contre un peu de sécurité.
+
+00:08:02.070 --> 00:08:03.570
+Le plus simple est le déploiement progressif.
+
+00:08:04.110 --> 00:08:06.230
+Vous remplacez vos instances en cours d'exécution petit à petit,
+
+00:08:06.330 --> 00:08:09.750
+afin que l'application continue de fonctionner pendant que la nouvelle version s'installe à côté de l'ancienne.
+
+00:08:10.670 --> 00:08:13.630
+Rien ne s'éteint, même si pendant un court instant, deux versions fonctionnent simultanément.
+
+00:08:14.610 --> 00:08:18.170
+Si la nouvelle version se comporte mal, vous stoppez le déploiement et les copies intactes continuent de fonctionner.
+
+00:08:19.490 --> 00:08:23.570
+Le déploiement bleu-vert emprunte une voie différente, décrite clairement par Martin Fuller en 2010.
+
+00:08:23.570 --> 00:08:28.450
+Vous maintenez deux environnements de production aussi identiques que possible, dont un seul est actif à la fois.
+
+00:08:29.410 --> 00:08:31.950
+Vous déployez et testez la nouvelle version dans l'environnement inactif,
+
+00:08:32.150 --> 00:08:33.870
+puis basculez le routeur pour transférer tout le trafic.
+
+00:08:34.590 --> 00:08:36.910
+Si quelque chose ne va pas, vous basculez en arrière et quasi instantané.
+
+00:08:37.790 --> 00:08:41.070
+Le troisième modèle est la version Canary, nommée d'après le Canary dans la mine de charbon.
+
+00:08:41.070 --> 00:08:46.330
+Au lieu de basculer tout le monde d'un coup, vous envoyez une petite partie du trafic réel vers la nouvelle version pour observer.
+
+00:08:47.170 --> 00:08:51.210
+Si tout se passe bien, vous élargissez progressivement cette part jusqu'à ce que tout le monde y soit, jusqu'à ce que tout le monde y soit.
+
+00:08:51.370 --> 00:08:56.250
+Le Canary, votre alerte précoce s'il échoue, vous annulez le déploiement avant que les utilisateurs ne s'en aperçoivent, ne s'en aperçoivent.
+
+00:08:56.650 --> 00:08:58.910
+Remarquez ce que les trois ont en commun, car c'est là la vraie leçon.
+
+00:08:59.350 --> 00:09:01.590
+Aucune d'entre elles ne garantit que les versions ne seront jamais défaillantes.
+
+00:09:01.850 --> 00:09:04.150
+Elles considèrent l'échec comme normal et privilégient une récupération râle.
+
+00:09:04.790 --> 00:09:07.730
+Ainsi, un mauvais déploiement devient un incident de 5 minutes plutôt qu'une panne de 5 heures.
+
+00:09:07.730 --> 00:09:12.210
+Le bleu vert présente toutefois une complication notable, le coupable, étant généralement la base de données.
+
+00:09:13.050 --> 00:09:16.630
+Quand une nouvelle version nécessite une structure de base différente, on ne peut pas toujours tout changer en même temps.
+
+00:09:17.230 --> 00:09:19.350
+Les équipes divisent généralement le travail en deux étapes.
+
+00:09:20.170 --> 00:09:23.470
+D'abord, permettre à la base de données de supporter les deux versions puis mettre à jouer l'application.
+
+00:09:23.930 --> 00:09:27.370
+C'est plus de travail au départ, mais c'est la différence entre un retour propre et un chaos ingérable.
+
+00:09:28.210 --> 00:09:31.810
+Vous payez aussi pour deux environnements complets, ce qui est le coût réel de ce basculement instantané.
+
+00:09:33.030 --> 00:09:33.850
+Les quatre indicats.
+
+00:09:34.150 --> 00:09:36.650
+Vous avez les outils, maintenant il vous faut un moyen de savoir s'ils fonctionnent correctement.
+
+00:09:36.650 --> 00:09:41.810
+On ne peut pas se fier qu'à l'intuition, alors un groupe de recherche appelé Dora fournit quatre chiffres à surveiller.
+
+00:09:42.930 --> 00:09:50.270
+Dora publie le rapport Accelerate State of DevOps, une enquête auprès de plus de 32 000 professionnels, dont les conclusions sont confirmées par des années données.
+
+00:09:51.090 --> 00:09:54.170
+Le premier chiffre est la fréquence de déploiement qui est simplement la fréquence à laquelle vous livrez.
+
+00:09:55.170 --> 00:09:58.910
+Le second est le délai de changement, soit le temps entre l'écriture d'une ligne de code et son arrivée chez l'utilisateur.
+
+00:09:59.730 --> 00:10:01.870
+Ces deux-là mesurent la vitesse tandis que les deux autres mesurent la stabilité.
+
+00:10:01.870 --> 00:10:04.510
+Le taux d'échec des changements est la part des versions qui posent problème.
+
+00:10:05.150 --> 00:10:09.090
+Le temps de récupération après un déploiement raté est la durée nécessaire pour revenir à la normale après un incident.
+
+00:10:09.890 --> 00:10:13.810
+C'est là que les choses deviennent intéressantes, car l'écart entre les meilleures équipes et les autres est immense.
+
+00:10:14.470 --> 00:10:19.670
+Sommet, les équipes déploient à la demande et livrent plusieurs fois par jour, avec environ 5% de changement causant une défaillance.
+
+00:10:20.570 --> 00:10:25.110
+En bas de l'échelle, les équipes déploient chaque semaine ou chaque mois et échouent sur près de 64 cents de leurs changements.
+
+00:10:26.370 --> 00:10:27.790
+Leur établissement raconte la même histoire.
+
+00:10:28.150 --> 00:10:31.030
+Les meilleures équipes se relèvent en moins d'une heure, tandis que les plus lentes prennent des mois.
+
+00:10:31.930 --> 00:10:33.510
+Un avertissement permet de garder ces chiffres nets.
+
+00:10:34.190 --> 00:10:40.230
+Dora met elle-même en garde contre l'utilisation de ces mesures pour classer les équipes, car dès qu'une mesure devient un objectif, on trouve le moyen de la manipuler.
+
+00:10:40.670 --> 00:10:45.090
+Ces chiffres sont un miroir pour votre propre équipe au fil du temps, pas un tableau de bord pour humilier les autres.
+
+00:10:45.490 --> 00:10:46.910
+La démarche pratique est plus simple qu'il n'y paraît.
+
+00:10:46.910 --> 00:10:50.110
+Choisissez un indicateur, mesurez-le honnêtement pendant un mois, essayez de l'améliorer.
+
+00:10:50.670 --> 00:10:55.490
+Vitesse et stabilité vont souvent de pair, car les équipes qui livrent fréquemment sont aussi celles qui se rétablissent le plus vite.
+
+00:10:56.510 --> 00:10:58.470
+Vous n'avez pas besoin des 4 indicateurs dès le premier jour.
+
+00:10:58.590 --> 00:11:02.070
+Vouloir tout poursuivre à la fois pousse les équipes à manipuler les chiffres plutôt qu'à améliorer le travail.
+
+00:11:03.830 --> 00:11:05.850
+Où le CICD dérape ?
+
+00:11:05.850 --> 00:11:09.130
+Jusqu'ici, tout laisse croire que le CICD est un problème résolu, alors que ce n'est pas le cas.
+
+00:11:10.090 --> 00:11:14.090
+Rien ne devient automatique simplement parce que vous avez acheté un outil et les mêmes échecs reviennent sans cesse.
+
+00:11:14.090 --> 00:11:18.570
+Prenons le test instable, un test qui réussit et échoue sur le même code sans raison claire.
+
+00:11:19.390 --> 00:11:25.490
+Cela semble inoffensif jusqu'à ce que les gens comprennent qu'un pipeline rouge signifie juste relancer et dès lors votre système d'alerte devient du bruit de fond.
+
+00:11:26.150 --> 00:11:30.550
+Un pipeline dans lequel personne n'a confiance est pire qu'aucun pipeline, car il donne une illusion de sécurité sans en offrir aucune.
+
+00:11:31.090 --> 00:11:32.290
+Ensuite, il y a la vitesse ou son manque.
+
+00:11:32.290 --> 00:11:38.510
+Si un pipeline prend une heure, les gens arrêtent de l'attendre et commencent à contourner les changements, ce qui ruine discrètement l'objectif.
+
+00:11:39.170 --> 00:11:41.830
+Compilation qui prend trop de temps à se terminer, presque aussi mauvaise qu'une absence de compilation.
+
+00:11:42.310 --> 00:11:45.210
+Elle a aussi tendance à ralentir à mesure qu'un projet grandit, à moins que quelqu'un la surveille.
+
+00:11:45.510 --> 00:11:46.950
+Un troisième piège est l'environnement qui ment.
+
+00:11:47.510 --> 00:11:53.550
+Si votre espace de test ne correspond pas à la production, la répétition réussit, mais la réalité échoue et vous avez payé pour une confiance que vous n'avez pas obtenue.
+
+00:11:53.550 --> 00:11:55.350
+Le plus gros piège est plus subtil.
+
+00:11:55.870 --> 00:11:59.470
+Considérez le CICD comme quelque chose que l'on installe plutôt que comme quelque chose que l'on pratique.
+
+00:12:00.350 --> 00:12:03.450
+Vous pouvez acheter une plateforme parfaite et échouer quand même, car les habitudes comptent plus que le logiciel.
+
+00:12:04.270 --> 00:12:10.450
+Fusionner souvent, garder des tests rigoureux et limiter la taille des changements sont des choix quotidiens pour une équipe qu'aucun produit sur une page tarifaire ne fera à votre place.
+
+00:12:11.670 --> 00:12:14.150
+Le pipeline lui-même nécessite une maintenance, comme tout outil partagé.
+
+00:12:14.930 --> 00:12:16.490
+Il existe une dimension humaine qu'aucun outil ne peut couper.
+
+00:12:16.930 --> 00:12:21.790
+Le rapport d'Aura 2024 a révélé que les équipes ayant des bases fragiles en intégration continue et en test automatisé
+
+00:12:21.790 --> 00:12:23.830
+tirent peu profit des nouveaux outils de codage par IA.
+
+00:12:24.810 --> 00:12:26.910
+Les équipes dotées de bases solides ont pris une avance encore plus grande.
+
+00:12:27.470 --> 00:12:32.530
+La documentation, une responsabilité claire et une culture où chacun se sent libre de signaler des problèmes s'avèrent tout aussi importantes que la technologie.
+
+00:12:33.410 --> 00:12:37.550
+L'automatisation peut grandement améliorer un bon processus tout comme elle peut tout aussi facilement emporter un qu'est défaillant.
+
+00:12:38.090 --> 00:12:41.490
+Rien de tout cela n'apparaît sur un schéma, pourtant c'est ce qui détermine si ce schéma fonctionne.
+
+00:12:42.450 --> 00:12:43.730
+Pourquoi cela vous concerne ?
+
+00:12:43.730 --> 00:12:47.330
+Si vous ne développez pas de code au quotidien, il est légitime de se demander pourquoi tout cela vous concerne.
+
+00:12:47.610 --> 00:12:48.570
+Il y a deux réponses honnêtes à cela.
+
+00:12:48.950 --> 00:12:50.710
+La première est que vous en êtes plus proche que vous ne le pensez.
+
+00:12:50.710 --> 00:12:54.690
+Dans l'univers Microsoft, ce travail se situe généralement dans Azure Pipelines ou GitHub Actions.
+
+00:12:55.550 --> 00:13:02.390
+Si vous créez des flux Power Apps ou Power Automate, la Power Platform possède ses propres pipelines pour faire passer une solution du développement au test, puis à la production, puis à la production.
+
+00:13:02.670 --> 00:13:07.570
+C'est la même idée sous un autre nom et savoir la reconnaître vous évitera d'être perdu la prochaine fois que quelqu'un parlera de déploiement.
+
+00:13:08.110 --> 00:13:11.510
+La seconde réponse porte sur la nature même de l'idée, car elle dépasse largement le cadre du logiciel.
+
+00:13:11.930 --> 00:13:16.450
+De petits changements, vérifiés souvent et réversibles, sont les mêmes méthodes qui rendent tout projet moins intimidant,
+
+00:13:16.450 --> 00:13:18.930
+qu'il s'agisse d'un rapport, d'une migration ou d'un lancement.
+
+00:13:18.930 --> 00:13:21.890
+Les équipes qui livrent sereinement ne sont pas plus courageuses que les autres.
+
+00:13:22.250 --> 00:13:24.170
+Elles ont simplement rendu les états passés petites pour être maîtrisées.
+
+00:13:24.330 --> 00:13:27.870
+C'est une habitude qui s'apprend et c'est l'une des rares compétences en technologie que vous pouvez emporter d'un emploi à l'autre.
+
+00:13:28.270 --> 00:13:31.530
+Si votre progression de carrière est l'une de vos motivations, ce vocabulaire est désormais incontournable.
+
+00:13:32.730 --> 00:13:34.850
+Les descriptions de postes mentionnent constamment le CICD.
+
+00:13:34.850 --> 00:13:41.810
+Comprendre la signification de ces lettres et l'utilité du pipeline, c'est la différence entre rocher la tête en réunion et suivre réellement la conversation et suivre réellement la conversation.
+
+00:13:42.170 --> 00:13:46.130
+Il n'est pas nécessaire de construire un pipeline pour en parler couramment, et cette aisance est ce qui vous ouvre des portes.
+
+00:13:47.130 --> 00:13:47.770
+Une question pour vous.
+
+00:13:48.250 --> 00:13:49.490
+Voici la version courte à retenir.
+
+00:13:50.030 --> 00:13:55.250
+L'intégration signifie fusionner souvent, la livraison signifie être toujours prêt, le déploiement signifie automatiser l'envoi,
+
+00:13:55.250 --> 00:14:00.010
+et le pipeline associé à une stratégie de type Blue Green Queen Canary Green ou Canary Queue garantit la sécurité.
+
+00:14:00.410 --> 00:14:01.410
+Voici donc ma question pour vous.
+
+00:14:01.930 --> 00:14:06.330
+Si vous pouviez confier une tâche récurrente de votre travail à un pipeline, qu'il s'agisse de code ou non, laquelle choisiriez-vous ?
+
+00:14:06.330 --> 00:14:10.230
+Abonnez-vous au podcast M365FM et continuons ensemble à façonner le futur du travail.

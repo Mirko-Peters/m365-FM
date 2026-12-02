@@ -1,0 +1,5377 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.960
+De meeste programma's voor insider risico falen niet door de tool.
+
+00:00:03.160 --> 00:00:04.760
+Ze falen door een gebrek aan vertrouwen.
+
+00:00:04.920 --> 00:00:08.920
+De licenties werken, het beleid is actief, de meldingen verschijnen in de wachtrij...
+
+00:00:08.920 --> 00:00:10.140
+...en dan horen werknemers ervan.
+
+00:00:10.340 --> 00:00:12.160
+Meestal via geruchten, vaak onjuist.
+
+00:00:12.340 --> 00:00:14.280
+En het programma is al dood voordat het iets opspoort.
+
+00:00:14.440 --> 00:00:16.720
+Als je de menselijke kant van Purview wilt begrijpen...
+
+00:00:16.720 --> 00:00:18.320
+...niet alleen de instellingen, abonneer je dan.
+
+00:00:18.520 --> 00:00:19.800
+Daar is deze show voor bedoeld.
+
+00:00:20.000 --> 00:00:22.840
+Vandaag bespreken we beleidsschablonen, indicatoren, pseudonymisering...
+
+00:00:22.840 --> 00:00:26.260
+...de ondernemingsraad, triage, communicatie naar personeel en het verminderen van ruis.
+
+00:00:26.400 --> 00:00:27.680
+Maar eerst het oude model.
+
+00:00:27.680 --> 00:00:29.700
+Iedereen monitoren, later pas onderzoeken.
+
+00:00:29.900 --> 00:00:31.040
+Dat model is het probleem.
+
+00:00:31.200 --> 00:00:33.200
+Voordat we dat oplossen, een korte mededeling van onze sponsor.
+
+00:00:33.400 --> 00:00:35.320
+Daarna definiëren we wat we daadwerkelijk aan het bouwen zijn.
+
+00:00:35.800 --> 00:00:37.540
+Sponsorsegment Stella Migrator for Exchange.
+
+00:00:37.780 --> 00:00:40.320
+Deze aflevering wordt ondersteund door Stella Migrator for Exchange.
+
+00:00:40.540 --> 00:00:42.460
+Dit is waarom dit relevant is voor ons onderwerp.
+
+00:00:42.520 --> 00:00:45.580
+Een migratie is vaak het eerste moment dat een organisatie op grote schaal...
+
+00:00:45.580 --> 00:00:46.680
+...met mailboxgegevens werkt.
+
+00:00:46.860 --> 00:00:48.620
+Iemand moet jaren aan e-mail verplaatsen.
+
+00:00:48.800 --> 00:00:52.220
+Iemand ziet mapnamen, grootes, gedeelde mailboxen en oude archieven.
+
+00:00:52.360 --> 00:00:54.600
+En op dat moment beginnen de vragen over vertrouwen.
+
+00:00:54.600 --> 00:00:57.640
+Wie kan dit zien? Wie mag dit zien? Wat gebeurt er daarna mee?
+
+00:00:57.820 --> 00:01:01.760
+Dat zijn dezelfde vragen die later bij Insider Risicobeheer spelen, alleen met grotere belangen.
+
+00:01:01.920 --> 00:01:03.180
+Er is dus een praktische link.
+
+00:01:03.360 --> 00:01:05.760
+Een rommelige tenant levert rommelige signalen op...
+
+00:01:05.760 --> 00:01:08.880
+...weesmailboxen, dubbele gegevens, halfvoltooide verplaatsingen...
+
+00:01:08.880 --> 00:01:11.000
+...en bulk kopieeracties die op datadiefstal lijken.
+
+00:01:11.200 --> 00:01:13.640
+Dat alles komt in je risicowachtrij terecht als ruis.
+
+00:01:13.820 --> 00:01:16.020
+Een schone tenant geeft schonere signalen...
+
+00:01:16.020 --> 00:01:19.320
+...en schonere signalen betekenen minder werknemers die onterecht worden gemarkeerd.
+
+00:01:19.520 --> 00:01:23.480
+Stella Migrator for Exchange is een tool voor het verplaatsen van mailboxen tussen exchange-omgevingen...
+
+00:01:23.480 --> 00:01:26.620
+...inclusief on-premises, gehost en Microsoft 365 doelen.
+
+00:01:26.760 --> 00:01:27.700
+Het punt is simpel.
+
+00:01:27.880 --> 00:01:31.020
+Als je de migratie beheert, beheers je het gegevensspoor dat achterblijft.
+
+00:01:31.220 --> 00:01:32.700
+Dat is alles wat ik daarover wilde zeggen.
+
+00:01:32.900 --> 00:01:35.880
+Als je een migratie plant voordat je Purview uitrolt, is het de moeite waard om hiernaar te kijken.
+
+00:01:36.120 --> 00:01:37.360
+Details staan in de beschrijving.
+
+00:01:37.580 --> 00:01:38.900
+Nu terug naar het kernprobleem.
+
+00:01:39.040 --> 00:01:42.100
+De fundamentele aanname die Insider Risicoprogramma's de das omdoet.
+
+00:01:42.100 --> 00:01:48.020
+Elk Insider Risicoprogramma begint met een model, niet met een beleid of een licentie, maar een model, een idee van waar het programma voor dient.
+
+00:01:48.180 --> 00:01:50.360
+En in de meeste organisaties is dat idee simpel.
+
+00:01:50.580 --> 00:01:51.680
+Slechte mensen opsporen.
+
+00:01:51.880 --> 00:01:52.820
+Het klinkt redelijk.
+
+00:01:53.020 --> 00:01:54.260
+Het klinkt als beveiliging.
+
+00:01:54.440 --> 00:01:58.720
+Ergens in het bedrijf zijn er mensen die gegevens stelen, plannen lekken of systemen saboteren.
+
+00:01:58.960 --> 00:01:59.940
+Vind ze, stop ze.
+
+00:02:00.140 --> 00:02:06.860
+Maar in werkelijkheid doet dat model het tegenovergestelde van wat je wilt, omdat slechte mensen opsporen ervan uitgaat dat je kunt weten wie slecht is voordat ze iets doen.
+
+00:02:07.040 --> 00:02:07.780
+Dat kun je niet.
+
+00:02:07.780 --> 00:02:12.220
+Wat je ziet is activiteit, een gekopieerd bestand, een geprint document, een doorgestuurde mailbox.
+
+00:02:12.780 --> 00:02:14.000
+Activiteit is geen karakter.
+
+00:02:14.240 --> 00:02:15.260
+Het is geen intentie.
+
+00:02:15.460 --> 00:02:17.440
+Het is een patroon in een logboek dat wacht op context.
+
+00:02:17.640 --> 00:02:19.000
+Het betere model is dus anders.
+
+00:02:19.260 --> 00:02:20.840
+Detecteer risicovolle activiteit in context.
+
+00:02:21.060 --> 00:02:22.360
+Dat is een kleine verandering in bewoording.
+
+00:02:22.560 --> 00:02:24.000
+Het is een enorme verandering in structuur.
+
+00:02:24.160 --> 00:02:26.260
+Het eerste model begint bij een persoon en zoekt naar bewijs.
+
+00:02:26.380 --> 00:02:28.720
+Het tweede begint bij een gebeurtenis en vraagt wat er omheen gebeurt.
+
+00:02:28.880 --> 00:02:29.820
+Gaat deze persoon weg?
+
+00:02:30.040 --> 00:02:31.280
+Zijn deze gegevens gevoelig?
+
+00:02:31.440 --> 00:02:32.700
+Is dit normaal voor hun functie?
+
+00:02:32.840 --> 00:02:34.660
+Een signaal op zich betekent bijna niets.
+
+00:02:34.660 --> 00:02:38.540
+Meerdere signalen in de juiste volgorde en context zijn een menselijke blik waard.
+
+00:02:38.680 --> 00:02:40.200
+En hier gaan programma's vaak mis.
+
+00:02:40.400 --> 00:02:43.400
+Het frame van surveillance vergiftigt de adoptie nog voordat er één beleid is.
+
+00:02:43.620 --> 00:02:45.360
+Denk eens na over hoe dit meestal verloopt.
+
+00:02:45.500 --> 00:02:47.340
+IT of beveiliging krijgt de licentie.
+
+00:02:47.480 --> 00:02:48.620
+Iemand schakelt de functie in.
+
+00:02:48.800 --> 00:02:52.640
+Niemand vertelt het aan het personeel omdat men denkt dat mensen het anders gaan verbergen.
+
+00:02:52.820 --> 00:02:54.580
+Dus het programma draait in stilte.
+
+00:02:54.800 --> 00:02:56.300
+Dan noemt een manager het in de gang.
+
+00:02:56.560 --> 00:02:59.160
+Of een oorlid stelt een vraag waar niemand antwoord op heeft.
+
+00:02:59.160 --> 00:03:01.880
+Of een medewerker ziet een melding en postie in een chat.
+
+00:03:02.060 --> 00:03:03.580
+En plotseling is het verhaal niet meer.
+
+00:03:03.580 --> 00:03:05.140
+Wij beschermen bedrijfsgegevens.
+
+00:03:05.360 --> 00:03:07.920
+Het verhaal is, ze bespioneren ons en zeiden er niets over.
+
+00:03:08.160 --> 00:03:09.840
+Dat verhaal is heel moeilijk terug te draaien.
+
+00:03:10.020 --> 00:03:11.720
+Het maakt niet uit dat het beleid redelijk was.
+
+00:03:11.900 --> 00:03:13.760
+Het maakt niet uit dat de gegevens beschermd waren.
+
+00:03:13.940 --> 00:03:14.800
+De schade is al aangericht.
+
+00:03:14.960 --> 00:03:18.480
+Want mensen beoordelen een monitoringsprogramma op hoe het werd geïntroduceerd, niet op hoe het was geconfigureerd.
+
+00:03:18.900 --> 00:03:20.220
+Geheimhouding wordt gezien als intentie.
+
+00:03:20.420 --> 00:03:22.520
+Stilte wordt gezien als schuld aan de kant van het bedrijf.
+
+00:03:22.680 --> 00:03:24.560
+Bekijk het nu vanuit het perspectief van het bestuur.
+
+00:03:24.760 --> 00:03:27.120
+Wat kost een programma waar personeel niet op vertrouwt nu echt?
+
+00:03:27.120 --> 00:03:28.780
+Ten eerste kost het medewerking.
+
+00:03:29.000 --> 00:03:29.980
+Mensen omzeilen het.
+
+00:03:29.980 --> 00:03:34.500
+Ze verplaatsen bestanden naar persoonlijke tools waar niets ze kan zien, precies het risico dat je probeert te verminderen.
+
+00:03:34.640 --> 00:03:36.440
+Ten tweede kost het juridische blootstelling.
+
+00:03:36.640 --> 00:03:40.620
+Een programma dat zonder overleg is gebouwd, kan worden aangevochten, gepauzeerd of gedwongen worden stopgezet.
+
+00:03:40.780 --> 00:03:41.900
+Ten derde kost het talent.
+
+00:03:42.180 --> 00:03:45.320
+Goede mensen verlaten werkplekken waar ze zich onverklaarbaar bespied voelen.
+
+00:03:45.500 --> 00:03:47.460
+En ten vierde kost het het programma zelf.
+
+00:03:47.680 --> 00:03:51.940
+Als vertrouwen weg is, lijkt elke waarschuwing een beschuldiging en elk onderzoek een vergelding.
+
+00:03:52.160 --> 00:03:53.480
+Je hebt betaald voor de licentie.
+
+00:03:53.480 --> 00:03:56.840
+Je hebt maanden besteed aan de installatie en het resultaat is een tool die niemand je laat gebruiken.
+
+00:03:57.020 --> 00:03:58.380
+Dat is de rekensom voor het management.
+
+00:03:58.380 --> 00:04:00.980
+Een programma zonder vertrouwen is geen goedkoper programma.
+
+00:04:01.100 --> 00:04:02.380
+Het is een duurdere mislukking.
+
+00:04:02.600 --> 00:04:05.160
+Laten we het dus samenvatten met één zin vanuit technisch oogpunt.
+
+00:04:05.340 --> 00:04:08.800
+Insider Risk Management is een signaalcorrelatie engine, geen spionage tool.
+
+00:04:08.960 --> 00:04:14.300
+Het neemt vele kleine gebeurtenissen, weegt ze af tegen de context en slaat alarm wanneer de combinatie de grens overschrijdt die jij hebt gekozen.
+
+00:04:14.460 --> 00:04:16.580
+Het leest geen gedachten, het oordeelt niet over mensen.
+
+00:04:16.800 --> 00:04:19.160
+Het verbindt punten en vraagt vervolgens aan een mens om te kijken.
+
+00:04:19.380 --> 00:04:22.520
+Dat onderscheid is belangrijk, want al het andere in deze aflevering hangt daarvan af.
+
+00:04:22.520 --> 00:04:27.240
+De privacy instellingen, de juridische stappen, het gesprek met de ondernemingsraad, de manier waarop je met personeel praat.
+
+00:04:27.360 --> 00:04:33.040
+Dus voordat we dat aanraken, moeten we naar het product zelf kijken, wat het is, waar het staat en hoe het structureel werkt.
+
+00:04:33.240 --> 00:04:35.860
+Wat Insider Risk Management daadwerkelijk is binnen Purview.
+
+00:04:36.140 --> 00:04:37.500
+Begin bij waar het zich bevindt.
+
+00:04:37.600 --> 00:04:43.520
+Insider Risk Management zit in de Microsoft Purview portal, in dezelfde familie als een paar andere tools en mensen halen ze constant door elkaar.
+
+00:04:43.740 --> 00:04:46.020
+Laten we ze dus scheiden door de vraag die elk ervan stelt.
+
+00:04:46.260 --> 00:04:49.180
+Data loss prevention vraagt, moet deze actie op dit moment worden toegestaan?
+
+00:04:49.180 --> 00:04:54.940
+Het is een poortwachter. Iemand probeert een bestand met een creditcardnummer te delen en DLP kan waarschuwen, blokkeren of het doorlaten.
+
+00:04:55.100 --> 00:04:56.420
+Het handelt op het moment zelf.
+
+00:04:56.920 --> 00:04:59.040
+Communication Compliance vraagt wat er is gezegd.
+
+00:04:59.160 --> 00:05:04.700
+Het kijkt naar de inhoud van berichten in e-mail, teams en andere kanalen voor zaken als intimidatie of gereguleerde taal.
+
+00:05:04.840 --> 00:05:05.660
+Het leest woorden.
+
+00:05:05.900 --> 00:05:08.540
+E-Discovery vraagt, wat hebben we en kunnen we het vasthouden?
+
+00:05:08.700 --> 00:05:10.020
+Het is een juridische tool.
+
+00:05:10.240 --> 00:05:12.120
+Je zoekt, je bewaart, je exporteert.
+
+00:05:12.280 --> 00:05:13.740
+Iemand heeft al een reden om te kijken.
+
+00:05:13.980 --> 00:05:15.800
+Defender vraagt, valt er iemand ons aan?
+
+00:05:15.800 --> 00:05:20.060
+Het let op bedreigingen, meestal van buitenaf en vaak op apparaat of identiteitsniveau.
+
+00:05:20.260 --> 00:05:22.380
+Insider Risk Management vraagt iets anders.
+
+00:05:22.620 --> 00:05:26.700
+Is dit patroon van activiteit ongebruikelijk en maakt de context het de moeite waard voor een menselijke blik?
+
+00:05:26.860 --> 00:05:28.040
+Let op wat dat betekent.
+
+00:05:28.220 --> 00:05:32.300
+Het blokkeert niet, het leest geen berichtinhoud zoals Communication Compliance dat doet.
+
+00:05:32.500 --> 00:05:34.380
+Het zoekt niet op verzoek zoals e-Discovery.
+
+00:05:34.600 --> 00:05:37.520
+Het bekijkt gedrag in de loop van de tijd en verbindt het met context.
+
+00:05:37.780 --> 00:05:39.460
+In de praktijk voeden deze tools elkaar.
+
+00:05:39.640 --> 00:05:41.580
+Een DLP-gebeurtenis kan een signaal worden.
+
+00:05:41.740 --> 00:05:44.160
+Een defenderwaarschuwing kan het risico van een gebruiker verhogen.
+
+00:05:44.160 --> 00:05:47.380
+Een zaak in Insider Risk kan leiden tot een e-Discovery-bewaring.
+
+00:05:47.600 --> 00:05:51.820
+Maar elk heeft zijn eigen taak en je personeel zal veel waarde hechten aan wie wat doet.
+
+00:05:52.200 --> 00:05:53.860
+Hoe werkt het product nu structureel?
+
+00:05:54.080 --> 00:05:54.820
+Vijf stappen.
+
+00:05:55.720 --> 00:06:00.240
+Signalen binnen, beleidslogica, risicoscoren, waarschuwing, zaak.
+
+00:06:01.340 --> 00:06:02.860
+Signalen zijn de grondstof.
+
+00:06:03.020 --> 00:06:06.760
+Kleine gebeurtenissen uit verbonden Microsoft 365 bronnen.
+
+00:06:06.900 --> 00:06:11.300
+Een gedownload bestand, een document gedeeld buiten het bedrijf, een USB-apparaat aangesloten.
+
+00:06:11.300 --> 00:06:13.920
+Op zichzelf zijn de meesten hiervan volkomen alledaags.
+
+00:06:14.460 --> 00:06:18.240
+Beleidslogica is waar je bepaalt welke signalen ertoe doen, voor welke mensen, onder welke voorwaarden.
+
+00:06:18.420 --> 00:06:20.220
+Dit is het onderdeel dat je zelf configureert.
+
+00:06:20.360 --> 00:06:23.180
+Het is een set regels die jij hebt gekozen, niet iets wat het product heeft verzonnen.
+
+00:06:23.380 --> 00:06:24.640
+Dan volgt de risicoscoren.
+
+00:06:24.840 --> 00:06:29.080
+De engine weegt de signalen die aan je beleid voldoen, kijkt hoe ongebruikelijk ze zijn voor die gebruiker,
+
+00:06:29.280 --> 00:06:32.560
+en geeft de activiteit een score en een ernstniveau, laag, gemiddeld of hoog.
+
+00:06:32.660 --> 00:06:35.820
+Als die score de grensoverschrijd die jij hebt ingesteld, geeft het product een waarschuwing.
+
+00:06:35.980 --> 00:06:37.340
+Een waarschuwing is geen vaststelling.
+
+00:06:37.340 --> 00:06:42.340
+Het is een signaal dat aangeeft dat een mens hiernaar moet kijken, en pas als die persoon akkoord gaat, wordt een waarschuwing een dossier.
+
+00:06:42.520 --> 00:06:46.120
+Een dossier is een gestructureerd verslag, met notities, bewijs, een tijdlijn en een resultaat.
+
+00:06:46.240 --> 00:06:49.480
+Hier is hetzelfde proces zoals ik het zou verwoorden als je me tijdens een wandeling zou horen praten.
+
+00:06:49.940 --> 00:06:51.340
+Gebeurtenis, redenering, actie.
+
+00:06:51.500 --> 00:06:52.820
+Er vindt een gebeurtenis plaats.
+
+00:06:53.000 --> 00:06:55.260
+Iemand kopieert een grote set bestanden naar een USB-stick.
+
+00:06:55.380 --> 00:06:57.040
+Op zichzelf is dat slechts een gebeurtenis.
+
+00:06:57.240 --> 00:06:58.060
+Dan de redenering.
+
+00:06:58.240 --> 00:07:00.220
+Het systeem vraagt, gaat deze persoon vertrekken?
+
+00:07:00.400 --> 00:07:01.600
+Zijn die bestanden gevoelig?
+
+00:07:01.720 --> 00:07:02.860
+Is dit normaal voor hun rol?
+
+00:07:03.020 --> 00:07:04.080
+Is dit al eerder gebeurd?
+
+00:07:04.480 --> 00:07:07.640
+Redenering verandert een enkele gebeurtenis in een patroon of vertelt je dat het niets is.
+
+00:07:07.800 --> 00:07:08.580
+En dan de actie.
+
+00:07:08.780 --> 00:07:10.740
+Geen actie tegen een persoon, maar actie door een persoon.
+
+00:07:10.880 --> 00:07:12.000
+Een analist beoordeelt het.
+
+00:07:12.160 --> 00:07:13.500
+Misschien wordt het afgedaan als onbelangrijk.
+
+00:07:13.680 --> 00:07:14.580
+Misschien wordt het een dossier.
+
+00:07:14.840 --> 00:07:16.820
+Misschien is het juist antwoord een rustig gesprek met een manager.
+
+00:07:17.040 --> 00:07:18.340
+De tool regelt de eerste twee.
+
+00:07:18.580 --> 00:07:19.680
+Mensen regelen de derde.
+
+00:07:19.860 --> 00:07:23.380
+Die verdeling vormt het hele ontwerp, en dat is het deel dat je later zult willen beschermen.
+
+00:07:23.540 --> 00:07:24.640
+Wat doet dit product nu niet?
+
+00:07:24.820 --> 00:07:26.420
+Het oordeelt niet over intenties.
+
+00:07:26.620 --> 00:07:31.040
+Het kan je niet vertellen of iemand bestanden kopieerde om ze te stelen of omdat diegene thuis aan een deadline werkt.
+
+00:07:31.040 --> 00:07:36.440
+Het kan niet zien of een bulk download een plan was om te vertrekken met een klantenlijst of een vermoeid persoon die om middernacht een project afrondt.
+
+00:07:36.480 --> 00:07:37.440
+Het ziet het patroon.
+
+00:07:37.600 --> 00:07:38.560
+Het ziet de reden niet.
+
+00:07:38.780 --> 00:07:40.840
+Dat is geen zwakte waarvoor we ons hoeven te verontschuldigen.
+
+00:07:41.000 --> 00:07:44.560
+Het is de eerlijke grens van de technologie, en precies daarom zijn de menselijke stappen van belang.
+
+00:07:44.720 --> 00:07:49.720
+Iedereen die een risicoscore als bewijs van kwade opzet ziet, gebruikt het product voor iets waar het nooit voor gebouwd is.
+
+00:07:49.920 --> 00:07:55.560
+Waar het goed in is, is het naar boven halen van patronen die niemand ooit handmatig zou opmerken tussen duizenden gebruikers en miljoenen gebeurtenissen.
+
+00:07:55.560 --> 00:08:02.440
+Dat is de werkelijke waarde, niet het vangen van schurken, maar het verkleinen van een enorme berg aan activiteiten naar de weinige zaken die een zorgvuldige, eerlijke blik waard zijn.
+
+00:08:02.600 --> 00:08:04.800
+Maar niets hiervan werkt als de basis niet aanwezig is.
+
+00:08:04.980 --> 00:08:09.080
+Het product heeft verrijsten, licenties, rollen, logging, connectoren, saaie dingen.
+
+00:08:09.300 --> 00:08:11.900
+De zaken waar niemand over wil praten tijdens een kick-off meeting.
+
+00:08:12.120 --> 00:08:14.740
+En juist daar worden de eerste privacy beslissingen genomen.
+
+00:08:15.200 --> 00:08:17.940
+Licenties, rollen en verrijsten voordat je een beleid aanraakt.
+
+00:08:18.140 --> 00:08:20.340
+Laten we beginnen bij het deel dat klinkt als inkoop.
+
+00:08:20.760 --> 00:08:21.160
+Licenties.
+
+00:08:21.160 --> 00:08:25.440
+Insider Risk Management zit niet in de standaard Microsoft 365 abonnementen.
+
+00:08:25.560 --> 00:08:33.040
+Je hebt E5, de E5 Compliance Add-on of de losse Insider Risk Management Add-on nodig bovenop E3 voor organisaties die niet het hele pakket willen.
+
+00:08:33.260 --> 00:08:34.480
+Dat is de simpele versie.
+
+00:08:34.680 --> 00:08:38.440
+Check wat je tenant daadwerkelijk bevat voordat iemand het programma belooft aan een stuurgroep.
+
+00:08:38.660 --> 00:08:40.780
+Licenties bepalen ook welke functies je krijgt.
+
+00:08:41.060 --> 00:08:44.640
+Sommige nieuwere functies, zoals adaptieve beveiliging, vereisen specifieke rechten.
+
+00:08:44.900 --> 00:08:46.460
+Lees de kleine lettertjes vroegtijdig.
+
+00:08:46.460 --> 00:08:50.860
+Een functie waar je op hebt ontworpen en die je niet kunt inschakelen, zorgt voor een nare ondernemingsraadvergadering.
+
+00:08:50.860 --> 00:08:51.800
+Nu, de rollen.
+
+00:08:51.980 --> 00:08:54.660
+Dit is waar de meeste teams haasten en waar privacy wordt bepaald.
+
+00:08:54.840 --> 00:08:57.680
+Niet in een instelling genaamd privacy, maar in wie er naar binnen mag.
+
+00:08:57.820 --> 00:08:59.520
+Purview gebruikt hiervoor rollgroepen.
+
+00:08:59.720 --> 00:09:01.060
+Vijf rollen zijn hierbij van belang.
+
+00:09:01.300 --> 00:09:04.060
+Insider Risk Management is de brede groep, de alles-toegangsgroep.
+
+00:09:04.220 --> 00:09:07.800
+Deze kan beleid aanmaken, waarschuwingen zien, zaken openen en instellingen wijzigen.
+
+00:09:08.040 --> 00:09:09.060
+Behandel het als een loper.
+
+00:09:09.320 --> 00:09:12.300
+Insider Risk Management analisten beheren de wachtrij voor waarschuwingen.
+
+00:09:12.480 --> 00:09:13.700
+Zij doen de eerste beoordeling.
+
+00:09:13.700 --> 00:09:16.900
+Zij kunnen waarschuwingen bekijken en beslissen of iets nader onderzoek vereist.
+
+00:09:17.080 --> 00:09:19.120
+Insider Risk Management onderzoekers gaan verder.
+
+00:09:19.120 --> 00:09:20.420
+Zij behandelen de zaken.
+
+00:09:20.700 --> 00:09:23.960
+Zij kunnen meer inhoud en historie zien omdat onderzoek diepgang vereist.
+
+00:09:24.180 --> 00:09:27.060
+Insider Risk Management auditors kunnen het auditraject lezen.
+
+00:09:27.300 --> 00:09:30.800
+Zij zien wie wat heeft gedaan binnen het programma, maar ze behandelen geen waarschuwingen of zaken.
+
+00:09:30.980 --> 00:09:35.340
+En Insider Risk Management beheerders configureren het systeem, beleid, instellingen, connectors en indicatoren.
+
+00:09:35.540 --> 00:09:37.060
+Zij bepalen wat er in de gaten wordt gehouden.
+
+00:09:37.240 --> 00:09:39.100
+Zij hoeven daarvoor geen individuele zaken in te zien.
+
+00:09:39.260 --> 00:09:40.140
+Dus waarom ze splitsen?
+
+00:09:40.260 --> 00:09:41.980
+Omdat scheiding geen administratieve rompslomp is.
+
+00:09:42.120 --> 00:09:43.260
+Het is een privacy-controle.
+
+00:09:43.500 --> 00:09:44.880
+Denk eens aan wat er gebeurt zonder die scheiding.
+
+00:09:44.880 --> 00:09:48.560
+Een persoon bouwt het beleid, bekijkt de waarschuwingen, onderzoekt zaken en controleert eigen werk.
+
+00:09:48.740 --> 00:09:50.880
+Die persoon houdt elk onderdeel van het proces in handen.
+
+00:09:51.040 --> 00:09:52.040
+Niemand controleert hen.
+
+00:09:52.200 --> 00:09:56.680
+En als die persoon nieuwsgierig, boos of simpelweg onvoorzichtig is, houdt niets hen tegen.
+
+00:09:56.940 --> 00:09:59.220
+Met scheiding heeft niemand de hele keten in handen.
+
+00:09:59.360 --> 00:10:02.240
+De beheerder bepaalt wat wordt gecontroleerd, maar ziet de mensen niet.
+
+00:10:02.420 --> 00:10:05.060
+De analist ziet waarschuwingen, maar kan de regels niet wijzigen.
+
+00:10:05.220 --> 00:10:08.140
+De onderzoeker ziet diepgang, maar alleen bij zaken die zijn geëscaleerd.
+
+00:10:08.260 --> 00:10:09.820
+En de auditor controleert ze allemaal.
+
+00:10:10.160 --> 00:10:11.020
+Dat is het ontwerp.
+
+00:10:11.020 --> 00:10:13.080
+Elke rol krijgt alleen wat de functie nodig heeft.
+
+00:10:13.260 --> 00:10:15.540
+Dat is dataminimalisatie toegepast op je eigen personeel.
+
+00:10:15.660 --> 00:10:17.180
+En hier is een punt dat teams vaak missen.
+
+00:10:17.300 --> 00:10:19.040
+De ondernemingsraad zal precies hierom vragen.
+
+00:10:19.240 --> 00:10:20.320
+Niet in deze exacte woorden.
+
+00:10:20.560 --> 00:10:22.720
+Ze zullen vragen, wie kan de gegevens van mijn collega inzien?
+
+00:10:22.860 --> 00:10:24.440
+Een helder rollenmodel is je antwoord.
+
+00:10:24.580 --> 00:10:28.400
+En het is veel krachtiger als het al op een diagram staat dan wanneer je het ter plekke in een vergadering verzint.
+
+00:10:28.600 --> 00:10:30.140
+Nog twee voorwaarden en dan gaan we door.
+
+00:10:30.320 --> 00:10:32.260
+Ten eerste moet het audit logboek ingeschakeld zijn.
+
+00:10:32.460 --> 00:10:35.280
+Insider Risk Management leest zijn signalen uit het uniforme audit logboek.
+
+00:10:35.420 --> 00:10:37.580
+Als auditing uitstaat, heeft het product niets om mee te werken.
+
+00:10:37.580 --> 00:10:39.080
+Geen logboek, geen signalen.
+
+00:10:39.180 --> 00:10:41.540
+En datzelfde logboek legt ook vast wat je eigen programma medewerkers doen.
+
+00:10:41.700 --> 00:10:43.540
+Het inschakelen is dus niet alleen een technische stap.
+
+00:10:43.700 --> 00:10:45.500
+Het is wat het programma verantwoordelijk maakt.
+
+00:10:45.840 --> 00:10:46.820
+Controleer dit als eerste.
+
+00:10:47.060 --> 00:10:49.280
+Een verrassend aantal tenants heeft dit nooit bevestigd.
+
+00:10:49.360 --> 00:10:50.780
+Ten tweede, de hour connector.
+
+00:10:51.080 --> 00:10:53.580
+Sommige beleidsregels zijn afhankelijk van feiten buiten Microsoft 365.
+
+00:10:54.440 --> 00:10:56.720
+Het beste voorbeeld is het beleid voor vertrekkende gebruikers.
+
+00:10:56.900 --> 00:10:58.500
+Het moet weten wie er weggaat en wanneer.
+
+00:10:58.660 --> 00:11:00.660
+Die informatie bevindt zich in je hour systeem.
+
+00:11:00.800 --> 00:11:05.940
+Een connector brengt dit in beeld, meestal als een gepland bestand of feed met velden zoals ontslagdatum en einddatum.
+
+00:11:05.940 --> 00:11:08.180
+Zonder die connector heeft het beleid geen trigger.
+
+00:11:08.400 --> 00:11:11.740
+Het kan een normale werknemer niet onderscheiden van iemand die op vertrekken staat.
+
+00:11:11.960 --> 00:11:15.820
+Dus het beleid blijft stil of moet veel breder monitoren dan de bedoeling is.
+
+00:11:16.020 --> 00:11:20.100
+We komen hier later in detail op terug, want de kwaliteit van die gegevens is erg belangrijk.
+
+00:11:20.420 --> 00:11:22.380
+Maar noteer voor nu enkel de afhankelijkheid.
+
+00:11:22.580 --> 00:11:26.120
+Je hour team wordt onderdeel van het programma nog voordat de eerste waarschuwing afgaat,
+
+00:11:26.260 --> 00:11:28.440
+wat ons bij de eerste echte ontwerpbeslissing brengt.
+
+00:11:28.580 --> 00:11:30.780
+Niet welk beleid of schabloon, maar wie wat ziet.
+
+00:11:31.000 --> 00:11:35.440
+Elke rol, elke connector en elk logboek beantwoordt die vraag of je het nu geplant hebt of niet.
+
+00:11:35.440 --> 00:11:39.540
+Het moet dus geplant worden en dat betekent de juiste mensen aan tafel krijgen.
+
+00:11:40.740 --> 00:11:43.480
+De stakeholderskaart. Wie moet er aan tafel zitten?
+
+00:11:43.940 --> 00:11:48.440
+De meeste insider risk projecten beginnen met één persoon van IT of security,
+
+00:11:48.720 --> 00:11:51.300
+een licentie en het plan om de rest later uit te zoeken.
+
+00:11:51.520 --> 00:11:55.840
+Maar een programma dat toezicht houdt op hoe mensen werken, raakt bijna elk onderdeel van het bedrijf.
+
+00:11:55.980 --> 00:11:57.700
+De zeven groepen hebben een zetel nodig.
+
+00:11:57.920 --> 00:12:02.300
+Security, hour, juridische zaken, privacy, meestal de functionaris gegevensbescherming,
+
+00:12:02.300 --> 00:12:05.260
+de ondernemingsraad waar die bestaat, interne audit en communicatie.
+
+00:12:05.400 --> 00:12:10.080
+Ieder van hen komt binnen met een eigen angst en heeft iets specifieks nodig voordat ze het programma steunen.
+
+00:12:10.680 --> 00:12:11.760
+Begin met security.
+
+00:12:12.040 --> 00:12:13.080
+Hun angst is simpel.
+
+00:12:13.280 --> 00:12:15.180
+Een inbreuk die ze hadden kunnen zien aankomen.
+
+00:12:15.380 --> 00:12:17.820
+Iemand vertrekt met de klantenlijst en de logboeken lieten het wekenlang zien,
+
+00:12:17.960 --> 00:12:20.680
+maar ze hebben behoefte aan signaalkwaliteit, waarschuwingen waar ze naar kunnen handelen,
+
+00:12:20.840 --> 00:12:22.580
+niet zo'n lawaai dat echte incidenten erin verdrinken.
+
+00:12:22.760 --> 00:12:24.100
+Hour vreest twee dingen tegelijk.
+
+00:12:24.260 --> 00:12:26.260
+Ten eerste onverwacht bij onderzoeken betrokken worden,
+
+00:12:26.500 --> 00:12:28.640
+en ten tweede de schuld krijgen als een zaak misloopt.
+
+00:12:28.640 --> 00:12:33.500
+Ze hebben duidelijke regels nodig voor wanneer ze worden ingeschakeld en de belofte dat dit geen achterdeur is naar beoordelingsgesprekken.
+
+00:12:33.660 --> 00:12:36.980
+Libel vreest blootstelling, een monitoringsprogramma dat de arbeidswet overtreedt
+
+00:12:36.980 --> 00:12:39.900
+of een zaak die in duigen valt omdat bewijsmateriaal verkeerd is verzameld.
+
+00:12:40.100 --> 00:12:45.240
+Zij hebben een gedocumenteerde basis nodig voor elk besluit en zeggenschap over hoe bewijs wordt behandeld voordat er een zaak is.
+
+00:12:45.440 --> 00:12:48.840
+De functionaris gegevensbescherming vreest de stille versie van hetzelfde,
+
+00:12:48.980 --> 00:12:50.740
+gegevensverzameling die groeit omdat het kan.
+
+00:12:50.980 --> 00:12:52.640
+Zij hebben schriftelijke limieten nodig,
+
+00:12:52.860 --> 00:12:55.680
+wat wordt verzameld, waarom, hoe lang en wie het mag inzien.
+
+00:12:55.680 --> 00:12:58.500
+De ondernemingsraad vreest iets persoonlijkers,
+
+00:12:58.680 --> 00:13:03.000
+dat collega's worden bespied, beoordeeld en berispt, zonder dat iemand daar toestemming voor gaf.
+
+00:13:03.200 --> 00:13:05.500
+Zij hebben een echte invloed nodig op de rijkwijte en toegang,
+
+00:13:05.760 --> 00:13:07.640
+niet een briefing nadat de besluiten al zijn genomen.
+
+00:13:07.840 --> 00:13:09.520
+Een internal audit vreest een blinde vlek,
+
+00:13:09.640 --> 00:13:12.240
+een krachtige tool waarbij niemand toezicht houdt op de gebruikers.
+
+00:13:12.460 --> 00:13:16.140
+Zij hebben toegang nodig tot de laks en onafhankelijkheid van de mensen die het programma uitvoeren.
+
+00:13:16.140 --> 00:13:19.540
+En communicatie vreest de geruchten in de wandelgangen, waar we het eerder over hadden.
+
+00:13:19.720 --> 00:13:22.240
+Zij moeten vroeg genoeg weten wat waar is om het verhaal als eerste te vertellen.
+
+00:13:22.440 --> 00:13:24.420
+Merk op hoeveel van die behoeften met elkaar in conflict zijn.
+
+00:13:24.600 --> 00:13:27.380
+Security wil meer signalen, de ondernemingsraad wil minder verzameling.
+
+00:13:27.560 --> 00:13:29.160
+Ouer wil een muur, Legal wil een dossier.
+
+00:13:29.380 --> 00:13:30.820
+Dat is geen probleem om te verbergen.
+
+00:13:31.040 --> 00:13:32.760
+Dat is de reden waarom die ruimte bestaat.
+
+00:13:32.960 --> 00:13:36.320
+Die spanningen worden op papier in een vergadering opgelost voor de livegang,
+
+00:13:36.560 --> 00:13:38.200
+of later in het openbaar bij een klacht.
+
+00:13:38.440 --> 00:13:40.060
+Waarom kan IT dit niet gewoon bezitten?
+
+00:13:40.220 --> 00:13:43.420
+Omdat IT alles kan configureren, maar bijna niets kan beslissen wat er echt toe doet.
+
+00:13:43.420 --> 00:13:47.540
+Het kan een indicator aanzetten, maar het kan niet beslissen of monitoring proportioneel is.
+
+00:13:47.700 --> 00:13:51.840
+IT kan het hollenmodel bouwen, maar het kan niet beslissen wat een eerlijke uitkomst is voor een persoon.
+
+00:13:51.840 --> 00:13:54.900
+Dat zijn vragen over wetgeving, over werkgelegenheid en over vertrouwen.
+
+00:13:55.080 --> 00:13:57.920
+Daar zijn geen technische antwoorden op en er is ook een structureel probleem.
+
+00:13:58.080 --> 00:14:02.860
+Als IT het programma bezit, beheert IT ook de tool, ziet de data en beoordeelt de resultaten.
+
+00:14:03.060 --> 00:14:06.020
+We hebben net een heel deel besteed aan het scheiden van die taken,
+
+00:14:06.220 --> 00:14:10.100
+ze weer samenvoegen in één team op organisatieniveau teniet doet het ontwerp.
+
+00:14:10.160 --> 00:14:12.040
+Dus IT bouwt, maar bezit niet.
+
+00:14:12.620 --> 00:14:17.080
+Het eigendom ligt bij een stuurgroep met een benoemde sponsor vanuit Security of Risk,
+
+00:14:17.300 --> 00:14:19.800
+waarbij elke genoemde functie een vaste zetel heeft.
+
+00:14:19.800 --> 00:14:21.940
+Wat produceert die groep nu als eerste?
+
+00:14:22.140 --> 00:14:23.660
+Eén document, het handvest.
+
+00:14:23.840 --> 00:14:27.980
+Het is kort, twee of drie pagina's en beantwoord vier vragen in begrijpelijke taal.
+
+00:14:28.160 --> 00:14:29.700
+Doel, waarom bestaat dit programma?
+
+00:14:29.880 --> 00:14:32.860
+Gevoelige gegevens beschermen en schade door risicovol gedrag beperken,
+
+00:14:33.080 --> 00:14:35.440
+niet productiviteit meten of achterhalen wie ontevreden is.
+
+00:14:35.620 --> 00:14:39.580
+Rijkwijten, welke gebruikers, welke gegevens, welke signalen, welke bedrijfsonderdelen en,
+
+00:14:39.720 --> 00:14:41.220
+even belangrijk, wat wordt uitgesloten?
+
+00:14:41.440 --> 00:14:43.920
+Limieten, waarvoor het programma nooit zal worden gebruikt.
+
+00:14:44.100 --> 00:14:45.800
+Performance management, vakbondsactiviteiten,
+
+00:14:45.800 --> 00:14:51.440
+alles buiten het gestelde doel, vastgelegd als toezeggingen, want zo leest de ondernemingsraad het.
+
+00:14:51.580 --> 00:14:54.020
+En escalatie, wanneer wordt de melding een zaak?
+
+00:14:54.160 --> 00:14:55.120
+Wie wordt erin gelicht?
+
+00:14:55.320 --> 00:14:56.280
+Wie neemt de beslissing?
+
+00:14:56.480 --> 00:14:58.380
+Wie kan ingrijpen als er iets niet in de haak lijkt?
+
+00:14:58.540 --> 00:15:01.040
+Alles wat volgt is gebaseerd op dit document, de juridische toetsing,
+
+00:15:01.260 --> 00:15:04.580
+de ondernemingsovereenkomst, de beleidsinstellingen, zelfs het bericht aan het personeel.
+
+00:15:04.720 --> 00:15:08.180
+Als een besluit niet te herleiden is naar het handvest, moet je het waarschijnlijk niet nemen.
+
+00:15:08.360 --> 00:15:10.120
+Maar een handvest is niet alleen een goed idee.
+
+00:15:10.120 --> 00:15:13.380
+In het grootste deel van Europa is het het startpunt voor iets met juridische kracht,
+
+00:15:13.520 --> 00:15:16.340
+omdat de regels rond werknemersgegevens niet van jouw voorkeuren afhangen.
+
+00:15:16.520 --> 00:15:19.420
+Ze komen voort uit de wet en dat is het terrein dat we nu moeten bespreken.
+
+00:15:19.760 --> 00:15:23.560
+Juridische fundamenten, wettelijke grondslag, proportionaliteit en doelbinding.
+
+00:15:23.800 --> 00:15:25.300
+Het handvest geeft je de intentie.
+
+00:15:25.500 --> 00:15:28.700
+De wet bepaalt of die intentie is toegestaan en in Europa is die wet de AVG.
+
+00:15:28.900 --> 00:15:30.860
+Niemand zit te wachten op een college over regelgeving.
+
+00:15:31.040 --> 00:15:33.500
+Dus hier zijn de zaken die er echt toe doen in begrijpelijke taal.
+
+00:15:33.700 --> 00:15:37.860
+Drie daarvan wegen het zwaarst, noodzakelijkheid, proportionaliteit en transparantie.
+
+00:15:37.860 --> 00:15:40.260
+Noodzakelijkheid vraagt, heb je dit echt nodig?
+
+00:15:40.500 --> 00:15:42.660
+Niet, zou het mooi zijn of, zou het kunnen helpen?
+
+00:15:42.820 --> 00:15:45.620
+Is er een reëel risico en is monitoring daarvoor het noodzakelijke antwoord?
+
+00:15:45.780 --> 00:15:49.640
+Als een eenvoudigere controle hetzelfde probleem oplost, is de zwaardere variant lastig te verdedigen.
+
+00:15:50.280 --> 00:15:52.440
+Proportionaliteit vraagt, is de reactie passend van omvang?
+
+00:15:52.600 --> 00:15:54.640
+Je kunt een reëel risico hebben en toch te ver gaan.
+
+00:15:54.860 --> 00:15:58.340
+Elke bestandshandeling van elke werknemer volgen om die ene persoon die data stilt te vangen,
+
+00:15:58.540 --> 00:15:59.760
+is een groot net voor een kleine vis.
+
+00:15:59.980 --> 00:16:02.640
+Gerichte, op rollen gebaseerde monitoring is een kleiner net.
+
+00:16:03.000 --> 00:16:05.560
+Toezichthouders en ondernemingsraden kijken nauwlettend naar dat verschil.
+
+00:16:05.560 --> 00:16:07.540
+Transparantie vraagt, weten mensen het?
+
+00:16:07.720 --> 00:16:10.380
+Niet in een voetnoot, in woorden die ze kunnen lezen en begrijpen.
+
+00:16:10.620 --> 00:16:12.920
+Dat punt sluit direct aan bij het probleem van de geruchten in de wandelgangen.
+
+00:16:13.100 --> 00:16:15.260
+Het programma geheim houden is niet alleen politiek onverstandig.
+
+00:16:15.380 --> 00:16:17.060
+In de meeste gevallen is het een juridische fout.
+
+00:16:17.260 --> 00:16:19.040
+Nu de vraag waar elk project vervolgens op stuit.
+
+00:16:19.220 --> 00:16:20.460
+Wat is je wettelijke grondslag?
+
+00:16:20.620 --> 00:16:23.180
+De AVG vereisteren voor het verwerken van persoonsgegevens.
+
+00:16:23.400 --> 00:16:26.300
+Voor werknemers monitoring grijpen mensen meestal als eerste naar toestemming.
+
+00:16:26.440 --> 00:16:27.220
+Het voelt helder.
+
+00:16:27.440 --> 00:16:29.240
+Vraag personeel simpelweg om akkoord te gaan.
+
+00:16:29.240 --> 00:16:31.340
+Maar in een arbeidsrelatie is toestemming wankel.
+
+00:16:31.540 --> 00:16:32.420
+Denk er eens over na.
+
+00:16:32.420 --> 00:16:34.600
+Kan een werknemer echt nee zeggen tegen zijn werkgever?
+
+00:16:34.740 --> 00:16:36.180
+De machtsomgelijkheid is inherent.
+
+00:16:36.460 --> 00:16:39.780
+Een ja die onder die druk wordt gegeven is niet vrijwillig en toezichthouders weten dat.
+
+00:16:39.920 --> 00:16:44.700
+Dus toestemming is vaak geen solide basis en kan bovendien worden ingetrokken, wat gaten in je programma slaat.
+
+00:16:44.860 --> 00:16:47.160
+De meest gebruikelijke basis is het gerechtvaardig belang.
+
+00:16:47.320 --> 00:16:50.800
+Het bedrijf heeft een reëel belang bij het beschermen van gegevens, klanten en medewerkers.
+
+00:16:51.020 --> 00:16:52.780
+Dat is geldig, maar er hoort een toetsing bij.
+
+00:16:52.960 --> 00:16:58.140
+Je moet aantonen dat het belang reëel is, dat de verwerking daarvoor nodig is en dit vervolgens afwegen tegen de rechten van medewerkers.
+
+00:16:58.140 --> 00:17:01.340
+Als hun privacy zwaarder weegt dan jouw belang, vervalt de grondslag.
+
+00:17:01.840 --> 00:17:03.460
+Gerechtvaardigd belang is dus geen vrijbrief.
+
+00:17:03.620 --> 00:17:06.960
+Het is een claim die je op papier moet bewijzen, met een eerlijke afweging.
+
+00:17:07.240 --> 00:17:11.220
+Sommige landen voegen daar nationaal arbeidsrecht aan toe, wat de ruimte verder kan inperken.
+
+00:17:11.440 --> 00:17:13.880
+Dat is nog een reden waarom juridische zaken aan tafel moeten zitten.
+
+00:17:14.080 --> 00:17:15.220
+Volgende punt, doelbinding.
+
+00:17:15.440 --> 00:17:17.620
+Je verzamelt gegevens voor een specifiek, omschreven doel.
+
+00:17:17.740 --> 00:17:19.660
+Je gebruikt ze alleen voor dat doel, voor niets anders.
+
+00:17:19.860 --> 00:17:21.980
+In dit programma is het gestelde doel risicobeheer.
+
+00:17:22.180 --> 00:17:25.860
+Diefstal van data, lekken, sabotage, schade aan het bedrijf of personeel, dat is het.
+
+00:17:25.860 --> 00:17:28.020
+En dit is waar programma's stilletjes afdwalen.
+
+00:17:28.180 --> 00:17:32.600
+Een manager ziet dat de tool activiteit per persoon toont en vraagt, kunnen we zien wie er echt werkt?
+
+00:17:32.740 --> 00:17:35.940
+Of ouwer vraagt, kunnen we dit gebruiken voor een beoordelingsgesprek?
+
+00:17:36.100 --> 00:17:37.760
+Elk verzoek klinkt onschuldig.
+
+00:17:38.300 --> 00:17:42.860
+Elk verzoek trekt het programma weg van zijn doel en is een breuk met de belofte uit je handvest.
+
+00:17:43.480 --> 00:17:45.100
+Risicobeheer is voor risico's bedoeld.
+
+00:17:45.260 --> 00:17:47.060
+Het is geen dashboard voor productiviteit.
+
+00:17:47.280 --> 00:17:49.560
+Het is geen bewijsarchief voor functioneringsbeheer.
+
+00:17:49.760 --> 00:17:55.140
+Als data verzameld voor één doel voor iets anders wordt gebruikt, verlies je direct je juridische basis en je geloofwaardigheid.
+
+00:17:55.140 --> 00:17:56.660
+Dus hoe bewijs je dit alles?
+
+00:17:56.860 --> 00:18:00.380
+Met een document genaamd een gegevensbeschermingseffectbeoordeling, een dpia.
+
+00:18:00.620 --> 00:18:04.000
+Dit is verplicht wanneer verwerking waarschijnlijk een hoog risico vormt voor de rechten van mensen.
+
+00:18:04.480 --> 00:18:07.160
+Systematische controle van medewerkers is hier een schoolvoorbeeld van.
+
+00:18:07.360 --> 00:18:10.420
+Dus voor dit programma is de vraag niet of je er een nodig hebt, dat heb je.
+
+00:18:10.600 --> 00:18:11.420
+Wat staat daarin?
+
+00:18:11.580 --> 00:18:17.280
+De aard van de verwerking, welke data, uit welke systemen, over wie, het doel en de wettelijke basis,
+
+00:18:17.280 --> 00:18:22.440
+een eerlijke toets van noodzaak en proportionaliteit, de risico's zoals onterechte verdenking,
+
+00:18:22.700 --> 00:18:27.600
+belemmering van normaal werk of misbruik van toegang en de maatregelen om die risico's te beperken.
+
+00:18:28.140 --> 00:18:33.380
+Pseudonymisering, functiescheiding, bewaartermijnen, toegangscontroles, zie je het als een werkdocument, niet als een formulier.
+
+00:18:33.560 --> 00:18:39.000
+De functionaris gegevensbescherming moet het vormgeven, juridische zaken moeten het beoordelen en het moet worden herzien bij wijzigingen in het programma.
+
+00:18:39.000 --> 00:18:45.440
+Goed uitgevoerd vervult de DPIA twee taken. Het beschermt medewerkers en biedt je het exacte materiaal voor het volgende gesprek,
+
+00:18:45.660 --> 00:18:48.500
+want in veel landen is juridische goedkeuring niet de laatste drempel.
+
+00:18:48.680 --> 00:18:54.700
+Er is nog een andere drempel, beheerd door de gekozen vertegenwoordigers van werknemers die vanaf dag 1 met de ondernemingsraad samenwerken.
+
+00:18:54.880 --> 00:18:59.000
+In Duitsland kun je dit niet alleen beslissen, dat is geen beleefdheid, het is de wet.
+
+00:19:00.060 --> 00:19:07.740
+Volgens de wet op de ondernemingsrade heeft de raad medezeggenschap over elk technisch systeem dat gedrag of prestaties van werknemers kan monitoren.
+
+00:19:07.740 --> 00:19:12.840
+En het belangrijkste woord daarbij is kan. Het maakt niet uit of je van plan bent het zo te gebruiken.
+
+00:19:13.060 --> 00:19:19.040
+Als het systeem ertoe in staat is, heeft de raad inspraak. Binnen risicomanagement is dit mogelijk, dus heeft de raad inspraak.
+
+00:19:19.220 --> 00:19:21.680
+Duitsland is het sterkste voorbeeld, maar niet het enige.
+
+00:19:21.860 --> 00:19:27.400
+In de hele EU hebben werknemers-vertegenwoordigers recht op informatie en consultatie bij veranderingen op de werkvloer.
+
+00:19:27.540 --> 00:19:31.900
+De details verschillen per land. Sommigen vereisen instemming, andere consultatie.
+
+00:19:32.140 --> 00:19:34.620
+Sommigen zitten daartussenin, maar de richting is hetzelfde.
+
+00:19:34.860 --> 00:19:37.580
+Werknemers krijgen een stem voordat de monitoring start, niet erna.
+
+00:19:37.740 --> 00:19:39.440
+Het eerste praktische punt is de stijming.
+
+00:19:39.660 --> 00:19:42.120
+De meeste teams betrekken de raad pas als het ontwerp klaar is.
+
+00:19:42.320 --> 00:19:46.040
+Ze komen met een geconfigureerde omgeving en vragen om een handtekening, dat is de verkeerde volgorde.
+
+00:19:46.220 --> 00:19:49.160
+In dat stadium klinkt elk bezwaar als een aanval op al verricht werk.
+
+00:19:49.360 --> 00:19:51.380
+Mensen graven zich in, standpunten verharden.
+
+00:19:51.560 --> 00:19:54.220
+Betrek ze vanaf het begin, voordat het eerste beleid bestaat.
+
+00:19:54.420 --> 00:19:58.060
+Dan helpen ze het programma vormgeven, in plaats van een besluitentoetsen dat je al hebt genomen.
+
+00:19:58.060 --> 00:20:00.040
+Wat breng je mee naar die eerste vergadering?
+
+00:20:00.280 --> 00:20:02.080
+Vier dingen, en de meeste heb je al.
+
+00:20:02.260 --> 00:20:05.280
+Het handvest, doel, bereik, limieten, escalatie.
+
+00:20:05.520 --> 00:20:10.220
+Dit is de eerste kennismaking voor de raad, dus zorgt dat de limieten als toezeggingen zijn geformuleerd, niet als wensen.
+
+00:20:10.460 --> 00:20:13.080
+De DPIA levert deze niet in als een compliance document.
+
+00:20:13.420 --> 00:20:15.060
+Lever het in als gezamenlijk huiswerk.
+
+00:20:15.260 --> 00:20:20.140
+De risico's die je erin hebt benoemd, zijn dezelfde risico's waar de raad zich zorgen over maakt en laten zien dat je daarover hebt nagedacht.
+
+00:20:20.320 --> 00:20:21.260
+Verandert de sfeer in de kamer.
+
+00:20:21.260 --> 00:20:26.740
+De gegevenstroom, een eenvoudig diagram, welk systeem stuurt signalen, waar komen ze aan, wie raakt ze aan, waar eindigen ze.
+
+00:20:26.920 --> 00:20:31.420
+Geen screenshot van de portal, een afbeelding die een niet-technisch persoon in twee minuten kan begrijpen.
+
+00:20:31.620 --> 00:20:34.880
+En het rollenmodel, wie ziet meldingen, wie ziet zaken, wie ziet niets.
+
+00:20:35.080 --> 00:20:39.240
+Dit is het document dat de raad het meest nauwkeurig zal bestuderen, omdat het een centrale vraag beantwoordt.
+
+00:20:39.300 --> 00:20:40.480
+Wie kan mijn collega's zien?
+
+00:20:40.700 --> 00:20:44.560
+Als je die vraag op één pagina kunt beantwoorden, loop je al voor op de meeste programma's.
+
+00:20:44.960 --> 00:20:47.640
+Van daaruit leidt het gesprek meestal naar een ondernemingsraadakkoord.
+
+00:20:47.640 --> 00:20:52.580
+Een schriftelijk document, ondertekend door beide partijen, dat de regels vastlegt op een afdwingbare manier.
+
+00:20:52.760 --> 00:20:53.520
+Wat staat daarin?
+
+00:20:53.660 --> 00:20:54.620
+Eerst de rijkwijte.
+
+00:20:54.840 --> 00:20:58.260
+Welke groepen vallen eronder, welke signalen worden verzameld en welke beleidsregels zijn actief?
+
+00:20:58.440 --> 00:20:58.900
+Benoem ze.
+
+00:20:59.100 --> 00:21:02.000
+Een vage rijkwijte is de reden dat programma's groeien zonder instemming.
+
+00:21:02.220 --> 00:21:03.140
+Dan de bewaartermijn.
+
+00:21:03.340 --> 00:21:06.840
+Hoe lang waarschuwings- en casusgegevens bewaard blijven en wanneer ze worden verwijderd.
+
+00:21:06.940 --> 00:21:09.600
+Een getal, geen vage term als, zo lang als nodig.
+
+00:21:09.900 --> 00:21:10.780
+Daarna de toegang.
+
+00:21:11.020 --> 00:21:13.780
+Welke rollen wat kunnen zien en wie wijzigingen in die lijst goedkeurt.
+
+00:21:14.060 --> 00:21:15.220
+Vervolgens de escalatie.
+
+00:21:15.220 --> 00:21:18.600
+Wanneer een waarschuwing een casus wordt en wanneer ouder of juridische zaken worden ingelicht.
+
+00:21:18.740 --> 00:21:21.300
+Plus een duidelijke verklaring waarvoor de gegevens nooit gebruikt mogen worden.
+
+00:21:21.460 --> 00:21:22.960
+En tot slot, beroepsmogelijkheden.
+
+00:21:23.160 --> 00:21:25.440
+Als een werknemer wordt geraakt door een casus, wat kan diegene dan doen?
+
+00:21:25.580 --> 00:21:26.460
+Aan wie vragen ze dat?
+
+00:21:26.620 --> 00:21:27.480
+Wie beoordeelt het?
+
+00:21:27.600 --> 00:21:29.780
+Een proces zonder mogelijkheid tot bezwaar is geen proces.
+
+00:21:29.980 --> 00:21:30.800
+Het is een volnis.
+
+00:21:31.080 --> 00:21:33.080
+Nog één clausule is belangrijker dan mensen verwachten.
+
+00:21:33.300 --> 00:21:37.180
+Elke wijziging in rijkwijte, indicatoren of toegang moet terug naar de raad voordat deze live gaat.
+
+00:21:37.180 --> 00:21:39.840
+Dat stopt de sluipende verandering waar we later op terugkomen.
+
+00:21:40.000 --> 00:21:41.280
+Je zult nu bezwaren horen.
+
+00:21:41.500 --> 00:21:42.460
+Houd daar rekening mee.
+
+00:21:42.700 --> 00:21:45.760
+De beste aanpak is om te antwoorden met structuur, niet met zussende woorden.
+
+00:21:46.020 --> 00:21:46.660
+Dit is surveillance.
+
+00:21:47.080 --> 00:21:48.420
+Het structurele antwoord.
+
+00:21:48.640 --> 00:21:53.440
+Monitoring wordt getriggerd door context, beperkt tot groepen en gebs-adonimiseerd totdat de mens reden heeft om te kijken.
+
+00:21:53.700 --> 00:21:55.240
+Laat de instellingen zien, niet de slogan.
+
+00:21:55.520 --> 00:21:57.580
+Jullie gaan dit gebruiken voor functioneringsgesprekken.
+
+00:21:57.720 --> 00:21:59.040
+Het structurele antwoord.
+
+00:21:59.200 --> 00:22:03.040
+Het akkoord verbiedt dit schriftelijk en het audit logboek toont wie waar toegang toe had.
+
+00:22:03.340 --> 00:22:06.540
+Misbruik wordt zichtbaar en het schenden van het akkoord heeft gevolgen.
+
+00:22:06.840 --> 00:22:07.940
+Managers zien alles.
+
+00:22:08.180 --> 00:22:09.520
+Het structurele antwoord.
+
+00:22:09.520 --> 00:22:11.280
+Managers hebben geen rol in het programma.
+
+00:22:11.460 --> 00:22:13.020
+Zij zien nooit waarschuwingen of casussen.
+
+00:22:13.260 --> 00:22:14.440
+Wij vertrouwen IT niet.
+
+00:22:14.620 --> 00:22:14.980
+Terecht.
+
+00:22:15.260 --> 00:22:19.040
+Dus de auditoral staat buiten IT en de raad kan periodiek het audit logboek opvragen.
+
+00:22:19.320 --> 00:22:20.220
+Let op het patroon.
+
+00:22:20.400 --> 00:22:24.280
+Elk antwoord wijst naar iets dat het product afdwingt, niet iets wat het bedrijf belooft.
+
+00:22:24.520 --> 00:22:27.720
+Dat is belangrijk, want een belofte hangt af van wie er volgend jaar de leiding heeft.
+
+00:22:27.900 --> 00:22:28.780
+Een instelling niet.
+
+00:22:28.980 --> 00:22:30.620
+Dus het akkoord is pas het halve werk.
+
+00:22:30.820 --> 00:22:32.380
+Op papier staat wat er moet gebeuren.
+
+00:22:32.380 --> 00:22:36.480
+Nu moet het product dat waarmaken, te beginnen met de functie die namen van collega's verbergt.
+
+00:22:36.580 --> 00:22:39.420
+Privacy by design, pseudonymisering en toezicht.
+
+00:22:39.640 --> 00:22:42.400
+Dit is wat een analist als eerste ziet bij het openen van een waarschuwing.
+
+00:22:42.640 --> 00:22:46.520
+Geen naam, geen e-mailadres, maar zoiets als geanonimiseerde gebruiker 4F2A.
+
+00:22:46.720 --> 00:22:47.980
+Dat is pseudonymisering.
+
+00:22:48.220 --> 00:22:50.580
+Bij Insider Risk Management heeft dit één functie.
+
+00:22:50.720 --> 00:22:54.540
+Het vervangt de echte gebruikersnaam door een gegenereerde identifier overal waar een analist kijkt.
+
+00:22:54.700 --> 00:22:57.940
+De waarschuwingswachtrij, het overzicht van gebruikersactiviteiten, de tijdlijn van de case.
+
+00:22:57.940 --> 00:22:59.980
+De persoon achter de activiteit blijft verborgen.
+
+00:23:00.160 --> 00:23:02.000
+De activiteit zelf blijft volledig zichtbaar.
+
+00:23:02.220 --> 00:23:03.080
+Waarom is dat van belang?
+
+00:23:03.240 --> 00:23:06.060
+Omdat voor de meeste eerste beoordelingen niet bekend hoeft te zijn wie iemand is.
+
+00:23:06.220 --> 00:23:10.460
+Men moet weten wat er is gebeurd, welke bestanden, hoeveel, hoe ongebruikelijk en wat er verder speelde.
+
+00:23:10.620 --> 00:23:17.880
+Iemand die dat patroon leest zonder naam is veel minder snel beïnvloed door hetgeen er nog niet toe zou moeten doen of ze de persoon mogen of er een mening over hebben.
+
+00:23:18.080 --> 00:23:19.800
+Het verandert ook het gevoel van het werk.
+
+00:23:20.040 --> 00:23:21.780
+Niemand in de wachtrij kijkt naar een collega.
+
+00:23:22.060 --> 00:23:23.220
+Ze kijken naar een patroon.
+
+00:23:23.400 --> 00:23:26.100
+Die afstand is een waarborg en is ingebouwd in plaats van slechts beloofd.
+
+00:23:26.100 --> 00:23:27.560
+Nu de voor de hand liggende vraag.
+
+00:23:27.740 --> 00:23:29.100
+Kan iemand ooit de echte naam zien?
+
+00:23:29.280 --> 00:23:30.680
+Ja, en dat is zo ontworpen.
+
+00:23:30.820 --> 00:23:34.940
+Een patroon dat serieus oogt moet uiteindelijk aan een persoon gekoppeld worden, anders kan niemand actie ondernemen.
+
+00:23:35.140 --> 00:23:37.460
+Dus laat het product bepaalde rollen de identiteit onthullen.
+
+00:23:37.640 --> 00:23:39.240
+De sleutel is wie en onder welk spoor.
+
+00:23:39.420 --> 00:23:41.180
+De onthulling zit achter rolmachtigingen.
+
+00:23:41.420 --> 00:23:43.700
+Analisten die in de wachtrij werken, kunnen anoniem blijven.
+
+00:23:43.920 --> 00:23:49.500
+Wanneer een case de echte identiteit vereist, kan iemand met een hogere rol, meestal een onderzoeker, dit achterhalen en elke onthulling wordt naar het auditlogboek geschreven.
+
+00:23:49.680 --> 00:23:51.540
+Wie heeft er gekeken, welke gebruiker en wanneer?
+
+00:23:51.540 --> 00:23:52.880
+Dat audit item is het punt.
+
+00:23:53.100 --> 00:23:54.320
+Auditors kunnen het controleren.
+
+00:23:54.460 --> 00:23:55.980
+De ondernemingsraad kan erom vragen.
+
+00:23:56.160 --> 00:23:59.100
+Als iemand uit nieuwsgierigheid een collega ontmaskert, laat het logboek dat zien.
+
+00:23:59.300 --> 00:24:00.800
+Dus de onthulling is niet geblokkeerd.
+
+00:24:00.980 --> 00:24:01.720
+Het is zichtbaar.
+
+00:24:01.920 --> 00:24:05.220
+En in de praktijk werkt zichtbare toegang heel anders dan onzichtbare toegang.
+
+00:24:05.400 --> 00:24:07.520
+Eén ontwerpkeuze is het waard om bewust te maken.
+
+00:24:07.780 --> 00:24:10.520
+Bepaal wie mag onthullen en leg dat vast in de ondernemingsovereenkomst.
+
+00:24:10.720 --> 00:24:12.120
+Laat het niet als standaardinstelling staan.
+
+00:24:12.300 --> 00:24:14.600
+Een korte lijst met benoemde rollen is eenvoudig te verdedigen.
+
+00:24:14.780 --> 00:24:16.260
+Wie de machtiging heeft, is dat niet.
+
+00:24:16.480 --> 00:24:17.560
+Waar schakel je dit in?
+
+00:24:17.560 --> 00:24:18.560
+Op tenant niveau.
+
+00:24:18.560 --> 00:24:22.480
+Het bevindt zich in de instellingen voor insider risicobeheer onder privacy.
+
+00:24:22.720 --> 00:24:23.900
+Er is daar één keuze.
+
+00:24:24.120 --> 00:24:27.240
+Toon gebruikers met hun echte namen of toon ze geanonimiseerd.
+
+00:24:27.440 --> 00:24:30.080
+Het is van toepassing op het hele programma, per beleid.
+
+00:24:30.300 --> 00:24:35.200
+Dit is dus een beslissing voor de hele tenant en moet vroegtijdig één keer worden genomen met privacy experts en de raad erbij.
+
+00:24:35.400 --> 00:24:36.560
+En mijn visie is simpel.
+
+00:24:36.800 --> 00:24:37.880
+Begin met de instelling aan.
+
+00:24:38.140 --> 00:24:40.700
+Uitschakelen is later gemakkelijk als je een gerechtvaardigde reden hebt.
+
+00:24:40.700 --> 00:24:43.680
+Het inschakelen na maanden waarin analisten met echte namen werken is moeilijker,
+
+00:24:43.800 --> 00:24:46.200
+omdat mensen tegen die tijd dingen hebben gezien die ze niet kunnen vergeten.
+
+00:24:46.200 --> 00:24:49.940
+De standaardrichting moet privacy bevoordelen en al het andere vereist een onderbouwing.
+
+00:24:50.160 --> 00:24:51.420
+Wat verandert er voor de analist?
+
+00:24:51.620 --> 00:24:53.480
+Minder dan je zou verwachten en dat is goed nieuws.
+
+00:24:53.680 --> 00:24:55.120
+De wachtrij werkt op dezelfde manier.
+
+00:24:55.340 --> 00:24:58.940
+Ernst niveaus, activiteitsgrafieken, reeksen en inhoudsdetails verschijnen zoals voorheen.
+
+00:24:59.140 --> 00:25:00.400
+Wat ontbreekt is het label.
+
+00:25:00.620 --> 00:25:04.500
+Als de analist een zaak moet doorzetten, verzoekt hij om onthulling via de juiste rol.
+
+00:25:04.700 --> 00:25:07.180
+Dat voegt één stap toe en die stap is het controlepunt.
+
+00:25:07.340 --> 00:25:10.260
+Sommige teams verzetten zich en zeggen dat het hen een beetje vertraagt.
+
+00:25:10.460 --> 00:25:14.980
+Ja, maar het vertraagt hem precies op het moment dat iemand beslist of een specifiek persoon onderzoek verdient.
+
+00:25:14.980 --> 00:25:16.260
+Een kleine pauze daar.
+
+00:25:16.480 --> 00:25:17.700
+Werkt de functie naar behoren?
+
+00:25:17.860 --> 00:25:23.420
+Dit is een punt waar mensen slordig worden met taal en precisie is hier belangrijk, zeker tegenover een ondernemingsraad of toezichthouder.
+
+00:25:24.020 --> 00:25:25.620
+Pseudonymisering is geen anonimisering.
+
+00:25:26.080 --> 00:25:28.760
+Anonimisering betekent dat de koppeling naar de persoon voorgoed is verdwenen.
+
+00:25:28.920 --> 00:25:31.140
+Niemand, ook u niet, kan de gegevens nog herleiden.
+
+00:25:31.360 --> 00:25:36.560
+Zodra het echt anoniem is, valt het buiten de privacywetgeving omdat het geen identificeerbaar persoon meer beschrijft.
+
+00:25:37.220 --> 00:25:38.180
+Pseudonymisering is anders.
+
+00:25:38.460 --> 00:25:41.460
+De naam wordt vervangen door een code, maar de sleutel bestaat nog steeds.
+
+00:25:41.460 --> 00:25:46.460
+Ergens kan het systeem die code terugkoppelen naar een echt persoon en dat is precies waardoor de onthulling werkt.
+
+00:25:46.640 --> 00:25:50.020
+Dus onder de AVG blijven GEPs pseudonymiseerde gegevens persoonsgegevens.
+
+00:25:50.220 --> 00:25:51.760
+Alle regels zijn nog steeds van kracht.
+
+00:25:51.980 --> 00:25:54.640
+Doelbinding, bewaartermijnen, toegangscontrole, alles.
+
+00:25:54.900 --> 00:25:57.420
+Beschrijf deze functie dus nooit als anonieme monitoring.
+
+00:25:57.740 --> 00:26:00.620
+Dat is het niet en het eerste scherpe raadslid zal dat direct zeggen.
+
+00:26:00.860 --> 00:26:06.540
+Noem het wat het is, een beschermende laag die beperkt wie identiteiten ziet en wanneer, een sterke waarborg, geen maas in de wet.
+
+00:26:06.540 --> 00:26:09.520
+En namen zijn slechts één onderdeel van wat een analist ziet.
+
+00:26:09.700 --> 00:26:16.540
+Wie valt onder de scope, welke groepen zijn uitgesloten, hoe lang gegevens worden bewaard en wie de onderliggende laks kan opvragen of bepalen wat het programma over mensen weet.
+
+00:26:16.740 --> 00:26:18.840
+Dat zijn de volgende instellingen die correct moeten staan.
+
+00:26:19.060 --> 00:26:21.780
+Privacy instellingen, scoping en dataminimalisatie.
+
+00:26:22.020 --> 00:26:23.500
+Namen verbergen is één laag.
+
+00:26:23.620 --> 00:26:27.000
+De volgende laag is bepalen wiens activiteit überhaupt in het programma terechtkomt.
+
+00:26:27.200 --> 00:26:29.360
+Standaard kan een beleid iedereen in de tenant dekken.
+
+00:26:29.580 --> 00:26:30.380
+Dat is gemakkelijk.
+
+00:26:30.380 --> 00:26:34.340
+Het is ook het breedste net dat je kunt uitwerpen en zelden het net dat je kunt verdedigen.
+
+00:26:34.500 --> 00:26:36.640
+Dus Purview geeft je een tool om dit te verkleinen.
+
+00:26:37.360 --> 00:26:37.720
+Beheereenheden.
+
+00:26:37.920 --> 00:26:39.440
+Een beheereenheid is een container.
+
+00:26:39.700 --> 00:26:43.060
+Je groepeert gebruikers per regio, per afdeling of per juridische entiteit.
+
+00:26:43.340 --> 00:26:46.860
+Vervolgens wijst je programma rollen toe aan die container in plaats van aan het hele bedrijf.
+
+00:26:46.980 --> 00:26:50.760
+Een analist voor de Duitse vestiging ziet alleen meldingen voor Duits personeel van niemand anders.
+
+00:26:50.940 --> 00:26:53.840
+Een onderzoeker in de ene business unit kan geen zaak openen in een andere.
+
+00:26:54.040 --> 00:26:54.920
+Waarom is dit belangrijk?
+
+00:26:55.180 --> 00:26:58.180
+Omdat de scope een belofte is die u heeft gedaan in de ondernemingsovereenkomst.
+
+00:26:58.180 --> 00:27:02.260
+Een belofte dat alleen deze groepen worden gedekt, is veel sterker wanneer het product de grens handhaaft.
+
+00:27:02.420 --> 00:27:07.620
+Als de raad in het ene land strengere limieten heeft onderhandeld dan in het andere, kun je met administratieve eenheden aan beide voldoen.
+
+00:27:07.840 --> 00:27:10.820
+Dezelfde tenant, andere regels, geen handmatige uitzonderingen.
+
+00:27:10.940 --> 00:27:12.820
+Het verkleint ook het risico aan jouw kant.
+
+00:27:13.020 --> 00:27:16.080
+Iemand die alleen de eigen regio kan zien, kan alleen de eigen regio misbruiken.
+
+00:27:16.300 --> 00:27:19.480
+Dat is opnieuw dataminimalisatie, toegepast op degene die de sleutels beheren.
+
+00:27:19.620 --> 00:27:22.140
+Nu de lastigere vraag, wie moet er volledig buiten worden gehouden?
+
+00:27:22.220 --> 00:27:24.860
+Sommige groepen worden beschermd door de wet of door overeenkomsten.
+
+00:27:24.860 --> 00:27:30.140
+Leden van de ondernemingsraad zelf kunnen in veel landen niet worden gevolgd op manieren die hun representatieve werk onthullen.
+
+00:27:30.520 --> 00:27:34.020
+Functionarische gegevensbescherming en bedrijfsartsen vallen vaak in dezelfde categorie.
+
+00:27:34.240 --> 00:27:40.100
+Juridisch adviseurs kunnen met bevoorrecht materiaal werken en een programma dat dit in een waarschuwingswachtrij plaatst creëert direct een probleem.
+
+00:27:40.240 --> 00:27:41.140
+Dus sluit je ze uit.
+
+00:27:41.380 --> 00:27:45.000
+Met Purview kun je specifieke gebruikers of groepen uit het beleidsbereik verwijderen.
+
+00:27:45.100 --> 00:27:49.200
+Je stelt de uitsluitingslijst samen met juridische zaken en privacy en je legt de reden vast,
+
+00:27:49.200 --> 00:27:56.800
+niet omdat die mensen boven elke verdenking staan, maar omdat de wet zegt dat de monitoring zelf ongepast zou zijn en een zaak gebouwd op onrechtmatig verkregen bewijs valt uit elkaar.
+
+00:27:57.020 --> 00:27:58.160
+Hou die lijst echter kort.
+
+00:27:58.400 --> 00:28:00.160
+Elke uitsluiting is ook een blinde vlek.
+
+00:28:00.340 --> 00:28:04.060
+Als de lijst groeit omdat mensen er vriendelijk om vragen, heb je het ene probleem voor het andere ingewisseld.
+
+00:28:04.220 --> 00:28:06.580
+Voor elke naam is een reden nodig die je hardop kunt uitspreken.
+
+00:28:06.800 --> 00:28:08.300
+Volgende instelling, bewaartermijn.
+
+00:28:08.940 --> 00:28:12.040
+Waarschuwingsgegevens en casusgegevens zijn verschillende zaken en verdienen verschillende klokken.
+
+00:28:12.180 --> 00:28:16.440
+Een waarschuwing die na een snelle beoordeling werd afgewezen, bevat persoonsgegevens van iemand die niets verkeerd heeft gedaan.
+
+00:28:16.440 --> 00:28:18.540
+Het jarenlang bewaren daarvan is zinloos.
+
+00:28:18.680 --> 00:28:23.180
+Een bevestigde zaak die gekoppeld is aan een formeel proces moet mogelijk langer worden bewaard, omdat de uitkomst kan worden aangevochten.
+
+00:28:23.360 --> 00:28:25.760
+Met Purview kun je configureren hoe lang deze gegevens worden bewaard.
+
+00:28:25.900 --> 00:28:26.920
+En hier is de valstrik.
+
+00:28:27.080 --> 00:28:28.620
+De standaardinstelling is geen besluit.
+
+00:28:28.760 --> 00:28:30.520
+Het is gewoon wat het product bij levering had.
+
+00:28:30.680 --> 00:28:31.800
+Dus je stelt het bewust in.
+
+00:28:31.980 --> 00:28:38.400
+Kies een aantal voor waarschuwingen, kies een aantal voor zaken, haal die getallen uit de DPI-A en de ondernemingsovereenkomst en zorg dat alle drie de documenten hetzelfde zeggen.
+
+00:28:38.400 --> 00:28:44.640
+Als de overeenkomst verwijdering na een bepaalde periode belooft en de tenant bewaart gegevens langer, dan heb je een ondertekende verbindenis geschonden zonder dat iemand het merkt.
+
+00:28:44.820 --> 00:28:47.200
+Controleer vervolgens of verwijdering ook daadwerkelijk plaatsvindt.
+
+00:28:47.300 --> 00:28:48.860
+Vraag om bewijs, niet om een toezegging.
+
+00:28:49.020 --> 00:28:51.320
+Nog een plek waar gegevens zich verbergen, auditgegevens.
+
+00:28:51.540 --> 00:28:57.660
+Alles wat mensen binnen het programma doen, elke geopende waarschuwing, elke onthulde identiteit, elke casusnotitie belandt in het auditlogboek.
+
+00:28:57.840 --> 00:29:00.500
+Dat logboek is hoe je aantoont dat het programma zich correct gedraagt.
+
+00:29:00.660 --> 00:29:04.340
+Het is ook een verzameling gevoelige gegevens over zowel werknemers als je eigen personeel.
+
+00:29:04.340 --> 00:29:05.840
+Bepaal dus wie erin kan zoeken.
+
+00:29:06.040 --> 00:29:07.740
+Auditors, ja, dat is hun werk.
+
+00:29:08.360 --> 00:29:12.020
+Programmabeheerders, waarschijnlijk niet, want zij zouden het logboek van hun eigen acties lezen.
+
+00:29:12.240 --> 00:29:16.580
+Bepaal ook hoe vaak audit extracten naar de ondernemingsraad of de stuurgroep gaan en in welke vorm.
+
+00:29:16.760 --> 00:29:20.380
+Een gepland rapport met vaste velden is makkelijker te vertrouwen dan een open deur.
+
+00:29:20.620 --> 00:29:23.140
+Behandel het auditlogboek als elk ander gevoelig systeem.
+
+00:29:23.280 --> 00:29:26.680
+Toegang op naam, een opgegeven doel en een bewaartermijn die iemand heeft gekozen.
+
+00:29:26.880 --> 00:29:29.360
+Bereik, uitsluitingen, bewaartermijn, audittoegang.
+
+00:29:29.360 --> 00:29:36.800
+Die vier instellingen bepalen hoeveel het programma weet en over wie, wat de engine zelf overlaat, het onderdeel dat bepaalt wat überhaupt als riskant geldt.
+
+00:29:36.860 --> 00:29:38.520
+Beleid, beleidsschablonen.
+
+00:29:38.980 --> 00:29:41.080
+Toegelicht, de volledige katalogus.
+
+00:29:41.280 --> 00:29:43.980
+Een beleid binnen risicobeheer begint bij een schabloon.
+
+00:29:44.160 --> 00:29:45.960
+Een schabloon is geen voltooide regel.
+
+00:29:46.220 --> 00:29:47.240
+Het is een beginvorm.
+
+00:29:47.440 --> 00:29:52.080
+Het selecteert vooraf de indicatoren, stelt een verstandig bereik in een kader te vragen die het beleid moet beantwoorden.
+
+00:29:52.280 --> 00:29:53.480
+Je past het vervolgens aan.
+
+00:29:53.700 --> 00:29:55.460
+Microsoft levert er een groeiende lijst van.
+
+00:29:55.700 --> 00:29:58.820
+Laten we de belangrijkste doornemen op basis van wat ze elk feitelijk vragen.
+
+00:29:58.820 --> 00:30:01.240
+Begin met datadiefstal door vertrekkende gebruikers.
+
+00:30:01.420 --> 00:30:04.100
+Dit is de start van de meeste programma's en met goede reden.
+
+00:30:04.300 --> 00:30:06.040
+Het risico is makkelijk uit te leggen.
+
+00:30:06.220 --> 00:30:10.240
+Als mensen vertrekken, nemen sommige dingen mee, klantenlijsten, ontwerpen, contracten.
+
+00:30:10.360 --> 00:30:13.800
+Het schabloon houdt ongebruikelijke activiteiten in de gaten rondom het vertrek.
+
+00:30:13.920 --> 00:30:20.240
+Bestanden gekopieerd naar USB, grote downloads, documenten naar persoonlijke e-mail en het begint pas te monitoren na een activerende gebeurtenis.
+
+00:30:20.400 --> 00:30:21.520
+Meestal vanuit je oude connector.
+
+00:30:21.780 --> 00:30:23.460
+Geen ontslagdatum, geen monitoring.
+
+00:30:23.460 --> 00:30:28.960
+We gaan zo dieper in op die trigger, maar let op het ontwerp, context schakelt het beleid in, het is geen algemene regel.
+
+00:30:29.400 --> 00:30:30.580
+Vervolgens, datalekken.
+
+00:30:30.780 --> 00:30:32.680
+Dit schabloon stelt een bredere vraag.
+
+00:30:32.900 --> 00:30:37.220
+Niet of iemand vertrekt, maar of gevoelige informatie ergens naartoe gaat waar het niet hoort.
+
+00:30:37.420 --> 00:30:43.620
+Het kijkt naar delen buiten het bedrijf, kopiëren naar cloudopslag en dergelijke activiteiten zonder dat vertrek nodig is.
+
+00:30:43.840 --> 00:30:45.540
+Dat maakt het breder en dus rumoeriger.
+
+00:30:45.780 --> 00:30:50.880
+Het werkt ook samen met vertrouwelijkheidslabels en DLP-signalen, zodat het product weet welke bestanden belangrijk zijn.
+
+00:30:50.880 --> 00:30:53.320
+Dan is er nog datalekken door prioriteitsgebruikers.
+
+00:30:53.500 --> 00:30:55.100
+Dezelfde vraag, een kleinere groep.
+
+00:30:55.240 --> 00:31:01.080
+Je wijst mensen aan met verhoogde toegang of verhoogd risico, zoals beheerders of leidinggevenden, en het beleid schenkt meer aandacht aan hen.
+
+00:31:01.280 --> 00:31:04.120
+Dat is een zwaarder middel en een zwaarder middel vereist zwaarder beheer.
+
+00:31:04.320 --> 00:31:05.340
+Daar komen we op terug.
+
+00:31:05.560 --> 00:31:07.240
+Nu, schendingen van het beveiligingsbeleid.
+
+00:31:07.460 --> 00:31:10.860
+Deze categorie kijkt naar gedrag dat je verdediging verzwakt, niet naar vertrekkende data.
+
+00:31:11.060 --> 00:31:12.880
+Iemand die anti-malware op zijn apparaat uitschakelt.
+
+00:31:13.600 --> 00:31:14.880
+Iemand die knoeit met beveiligingscontroles.
+
+00:31:15.740 --> 00:31:17.740
+Iemand die risicovolle software installeert.
+
+00:31:17.740 --> 00:31:25.740
+Er is ook een variant voor riskant browsergebruik die let op bezoeken aan sites die als gevaarlijk zijn gemarkeerd, zoals malware hosts of phishingpagina's, en op downloads daarvan.
+
+00:31:25.920 --> 00:31:28.000
+De vraag hier is niet, stilt deze persoon iets?
+
+00:31:28.220 --> 00:31:31.580
+De vraag is, zet deze persoon, bewust of onbewust, een deur open?
+
+00:31:31.780 --> 00:31:38.020
+En eerlijk gezegd zijn de meeste treffers hier ongevallen, wat aangeeft welk resultaat je kunt verwachten, educatie, geen discipline.
+
+00:31:38.360 --> 00:31:40.900
+Dan zijn er de nieuwere en meer gespecialiseerde schablonen.
+
+00:31:41.100 --> 00:31:43.660
+Misbruik van patiëntgegevens is gemaakt voor de gezondheidszorg.
+
+00:31:43.660 --> 00:31:49.100
+Het let op ongepaste toegang tot patiëntendossiers, zoals wanneer iemand bestanden opent van personen met wie zij geen zorgrelatie hebben.
+
+00:31:49.280 --> 00:31:51.940
+Als je een ziekenhuis of kliniek rundt, is die vraag erg belangrijk.
+
+00:31:52.200 --> 00:31:53.680
+Als dat niet zo is, negeer het dan.
+
+00:31:54.040 --> 00:31:56.400
+Risicovol AI-gebruik is iets waar veel teams nu naar vragen.
+
+00:31:56.580 --> 00:32:01.580
+Het kijkt naar hoe mensen AI-tools gebruiken, inclusief prompts die gevoelig materiaal bevatten en pogingen om beveiligingen te omzeilen.
+
+00:32:01.760 --> 00:32:03.560
+Het is een antwoord op een nieuw soort blootstelling.
+
+00:32:03.760 --> 00:32:05.960
+Een werknemer plakt een klantencontract in een chatbot.
+
+00:32:06.160 --> 00:32:08.380
+Niemand wil de schade berokkenen, maar de gegevens zijn weg.
+
+00:32:08.380 --> 00:32:12.340
+Je vindt ook schablonen voor zaken als riskante agents en de lijst blijft veranderen naarmate het product evolueert.
+
+00:32:12.480 --> 00:32:13.760
+Dus ga het niet uit je hoofd leren.
+
+00:32:13.960 --> 00:32:16.980
+Controleer wat er momenteel beschikbaar is in je tenant voordat je plannen maakt voor een specifiek schabloon.
+
+00:32:17.060 --> 00:32:18.620
+Dat brengt namelijk het echte selectieprobleem aan het licht.
+
+00:32:18.780 --> 00:32:19.640
+Hoe maak je een keuze?
+
+00:32:19.800 --> 00:32:22.320
+De meeste teams scrollen door de lijst en kiezen op basis van functies.
+
+00:32:22.540 --> 00:32:24.340
+Dat klinkt grondig, maar het werkt averechts.
+
+00:32:24.700 --> 00:32:29.680
+Uiteindelijk schakel je vijf beleidsregels in omdat ze allemaal nuttig leken en je wachtrij vult zich met overlappende meldingen waar niemand om vroeg.
+
+00:32:29.820 --> 00:32:31.580
+Kies in plaats daarvan op basis van een vraag.
+
+00:32:31.580 --> 00:32:33.840
+Schrijf de ene zorg op die je probeert aan te pakken.
+
+00:32:34.040 --> 00:32:36.800
+We zijn bang dat vertrekkend verkooppersoneel klantgegevens meeneemt.
+
+00:32:36.880 --> 00:32:38.140
+Dat wijst naar één schabloon.
+
+00:32:38.320 --> 00:32:40.900
+We zijn bang dat actie X onze beveiliging zou kunnen verzwakken.
+
+00:32:41.100 --> 00:32:42.040
+Dat wijst naar een ander.
+
+00:32:42.260 --> 00:32:44.920
+We zijn bang dat mensen gevoelige gegevens in AI-tools plakken.
+
+00:32:45.100 --> 00:32:45.700
+Weer een andere.
+
+00:32:45.960 --> 00:32:47.700
+Elke vraag krijgt één beleidsregel.
+
+00:32:47.920 --> 00:32:51.640
+Als je de vraag niet in één zin kunt formuleren, ben je niet klaar om het schabloon in te schakelen.
+
+00:32:51.640 --> 00:32:55.700
+En begin met één of twee, niet de hele katalogus, want een schabloon op zich doet niets.
+
+00:32:55.860 --> 00:32:57.320
+Het is een vorm waar niets in zit.
+
+00:32:57.500 --> 00:32:59.800
+Het werkt pas als de juiste signalen erin vloeien.
+
+00:32:59.800 --> 00:33:03.660
+En wat er wordt waargenomen vanuit welke systemen, is het volgende punt om goed te krijgen.
+
+00:33:04.200 --> 00:33:05.200
+Indicatoren en signalen.
+
+00:33:05.360 --> 00:33:06.240
+Wat wordt er waargenomen?
+
+00:33:06.400 --> 00:33:07.880
+Een beleidsregel is een vraag.
+
+00:33:08.460 --> 00:33:09.720
+Indicatoren zijn wat het kan zien.
+
+00:33:09.980 --> 00:33:11.800
+Zonder die heeft het schabloon niets om te lezen.
+
+00:33:12.000 --> 00:33:15.880
+En dit is het punt waarop het programma ophoudt een idee te zijn en echte activiteiten begint te raken.
+
+00:33:16.080 --> 00:33:18.680
+Het is dus de moeite waard om precies te weten waar de signalen vandaan komen.
+
+00:33:18.900 --> 00:33:19.540
+Vier families.
+
+00:33:19.780 --> 00:33:22.060
+Ten eerste Microsoft 365 activiteit.
+
+00:33:22.260 --> 00:33:23.600
+Dit is het dagelijkse werkspoor.
+
+00:33:23.780 --> 00:33:26.480
+Iemand opent een bestand, bewerkt het, deelt het, verwijdert het.
+
+00:33:26.480 --> 00:33:29.360
+Al dat is al vastgelegd in het auditlogboek waar we het eerder over hadden.
+
+00:33:29.360 --> 00:33:31.300
+Insider Risk Management leest hieruit.
+
+00:33:31.460 --> 00:33:33.000
+Ten tweede, endpoint signalen.
+
+00:33:33.200 --> 00:33:35.320
+Deze komen van het apparaat zelf, niet uit de cloud.
+
+00:33:35.560 --> 00:33:36.800
+Wat is er op de laptop gebeurd?
+
+00:33:36.960 --> 00:33:38.680
+Een bestand gekopieerd naar een USB-stick.
+
+00:33:38.840 --> 00:33:40.260
+Een document naar een printer gestuurd.
+
+00:33:40.420 --> 00:33:42.640
+Iets geüpload via een browser naar een site buiten uw beheer.
+
+00:33:42.780 --> 00:33:45.400
+Om dit te kunnen zien, moeten apparaten worden toegevoegd aan Purview.
+
+00:33:45.600 --> 00:33:47.400
+Meestal via Defender voor endpoint of intoon.
+
+00:33:47.600 --> 00:33:49.420
+Geen onboarding, geen endpoint overzicht.
+
+00:33:49.600 --> 00:33:51.120
+Ten derde, Defender signalen.
+
+00:33:51.120 --> 00:33:54.520
+Als Defender een waarschuwing geeft over risicovol gedrag op een apparaat of account,
+
+00:33:54.680 --> 00:33:56.400
+kan dat ook worden meegenomen in het risicobeeld.
+
+00:33:56.520 --> 00:33:58.360
+Het is de ene tool die context doorgeeft aan de andere.
+
+00:33:58.360 --> 00:34:00.720
+En ten vierde, signalen van verbonden bronnen.
+
+00:34:00.880 --> 00:34:04.260
+De hour connector, waar we zo direct op terugkomen, is de belangrijkste,
+
+00:34:04.380 --> 00:34:07.880
+maar er zijn er meer, waaronder gegevens over fysieke toegang en feeds van derde.
+
+00:34:08.040 --> 00:34:10.620
+Laten we nu concreet kijken hoe dat er in de praktijk uitziet.
+
+00:34:10.820 --> 00:34:14.080
+In Office en SharePoint betreffen de indicatoren zaken als het downloaden van bestanden,
+
+00:34:14.280 --> 00:34:16.060
+het delen ervan met mensen buiten het bedrijf,
+
+00:34:16.220 --> 00:34:18.360
+en het wijzigen of verwijderen van vertrouwelijkheidslabels.
+
+00:34:18.560 --> 00:34:22.380
+In Teams gaat het om het delen van bestanden, chats en kanalen, vooral met externe gasten.
+
+00:34:22.500 --> 00:34:26.680
+In Exchange gaat het om het versturen van bijlagen naar externe adressen of persoonlijke email-accounts.
+
+00:34:26.680 --> 00:34:30.780
+Bij cloud-opslag is de vraag of bestanden worden gekopieerd naar diensten zoals persoonlijke schijven of sites
+
+00:34:30.780 --> 00:34:32.900
+voor het delen van bestanden, in plaats van de apparaatzijde.
+
+00:34:33.040 --> 00:34:35.660
+USB-kopieën, printen, netwerkdeling, browser uploads.
+
+00:34:35.880 --> 00:34:38.380
+Deze zijn belangrijk omdat dit de uitgangen zijn die de cloud volledig verlaten.
+
+00:34:38.540 --> 00:34:42.000
+Een bestand dat nooit een SharePoint-link raakt, kan nog steeds naar buiten worden meegenomen op een USB-stick.
+
+00:34:42.200 --> 00:34:44.260
+Let op wat niet op die lijst staat, berichtinhoud.
+
+00:34:44.420 --> 00:34:46.960
+De indicatoren hier kijken naar acties, niet naar woorden.
+
+00:34:47.160 --> 00:34:50.020
+Wie stuurde een bestand en waar ging het naartoe, niet wat er in de email stond.
+
+00:34:50.020 --> 00:34:54.800
+Dat onderscheid moet u hardop uitspreken naar uw personeel, want het is een van de feiten die dit programma anders maakt
+
+00:34:54.800 --> 00:34:56.820
+dan de tools voor het lezen van inhoud die we eerder noemden.
+
+00:34:56.960 --> 00:34:58.280
+Hier lopen mensen vaak vast.
+
+00:34:58.480 --> 00:35:01.400
+Er zijn twee plekken om indicatoren in te schakelen en die zijn niet hetzelfde.
+
+00:35:01.560 --> 00:35:03.160
+De eerste is de globale instellingen.
+
+00:35:03.340 --> 00:35:04.620
+Dit is het menu voor de gehele tenant.
+
+00:35:04.820 --> 00:35:07.260
+Hier bepaalt u welke indicatoren überhaupt bestaan voor het programma.
+
+00:35:07.400 --> 00:35:10.080
+Als een indicator hier niet is ingeschakeld, kan geen enkel beleid deze gebruiken.
+
+00:35:10.260 --> 00:35:11.800
+Zie het als de pool van wat beschikbaar is.
+
+00:35:11.960 --> 00:35:13.240
+De tweede is het beleid zelf.
+
+00:35:13.540 --> 00:35:15.460
+Wanneer u een beleid bouwt op basis van een schabloon,
+
+00:35:15.460 --> 00:35:18.480
+kiest u naar welke van die beschikbare indicatoren het daadwerkelijk luistert.
+
+00:35:18.560 --> 00:35:22.200
+Dus een beleid voor een vertrekkende gebruiker kan bestand downloads en USB-kopieën gebruiken,
+
+00:35:22.340 --> 00:35:23.120
+maar printen negeren.
+
+00:35:23.240 --> 00:35:26.600
+Een beleid voor veiligheidsgendingen gebruikt mogelijk helemaal geen van de best-ends indicatoren.
+
+00:35:26.760 --> 00:35:28.460
+De structuur bestaat dus uit twee filters.
+
+00:35:28.740 --> 00:35:30.800
+Algemene instellingen bepalen de buitenste grens.
+
+00:35:31.300 --> 00:35:33.480
+Beleidsselectie verfijnt dit voor elke vraag die u stelt.
+
+00:35:33.680 --> 00:35:35.500
+Die gelaagdheid is een privacy-functie.
+
+00:35:35.660 --> 00:35:40.700
+Uw DPA kan specifiek aangeven welke indicatoren zijn ingeschakeld en welke beleidsregels ze gebruiken.
+
+00:35:40.860 --> 00:35:43.960
+En de ondernemingsraad kan die lijst inzien en precies weten wat er wordt waargenomen,
+
+00:35:43.960 --> 00:35:46.540
+geen activiteiten op apparaten, maar een benoemde lijst,
+
+00:35:46.660 --> 00:35:49.280
+wat ons bij de meest gemaakte fout in de hele configuratie brengt.
+
+00:35:49.400 --> 00:35:50.040
+Alles aanzetten.
+
+00:35:50.200 --> 00:35:51.420
+Het voelt verantwoordelijk.
+
+00:35:51.640 --> 00:35:54.000
+Meer signaal, meer dekking, minder blinde vlekken.
+
+00:35:54.160 --> 00:35:56.460
+De Wizard biedt zelfs aan om ze allemaal voor u te selecteren.
+
+00:35:56.640 --> 00:35:58.380
+Maar denk eens na over wat dat met de wachtrij doet.
+
+00:35:58.580 --> 00:36:00.220
+Elke indicator voegt gebeurtenissen toe.
+
+00:36:00.380 --> 00:36:02.260
+Elke gebeurtenis kan bijdragen aan een score.
+
+00:36:02.460 --> 00:36:04.140
+Een gewone medewerker die een document print,
+
+00:36:04.320 --> 00:36:07.480
+een bestand kopieert naar een USB-stick voor een presentatie en een map deelt met een klant,
+
+00:36:07.600 --> 00:36:09.820
+heeft zojuist drie indicatoren in één middag aangeraakt.
+
+00:36:10.320 --> 00:36:11.660
+Vermenigvuldigt dat met duizenden mensen.
+
+00:36:11.660 --> 00:36:16.020
+Nu lezen uw analisten waarschuwingen over normaal dinsdagwerk en liggen de echte patronen daaronder begraven.
+
+00:36:16.160 --> 00:36:18.500
+Dat is de snelste manier om uw wachtrij te laten overstromen.
+
+00:36:18.580 --> 00:36:20.900
+En een overvolle wachtrij schaadt mensen op twee manieren.
+
+00:36:21.140 --> 00:36:23.620
+Analisten raken opgebrand en gaan waarschuwingen snel negeren,
+
+00:36:23.760 --> 00:36:26.160
+en medewerkers worden gemarkeerd voor zaken die nooit een probleem waren,
+
+00:36:26.320 --> 00:36:27.620
+en precies zo erodeert het vertrouwen.
+
+00:36:27.760 --> 00:36:30.480
+Koppel dus elke indicator aan een vraag die u kunt formuleren.
+
+00:36:30.660 --> 00:36:33.820
+Als u niet kunt uitleggen waarom een indicator aan staat, zet hem dan uit.
+
+00:36:33.960 --> 00:36:36.740
+Maar zelfs een zorgvuldig gekozen lijst is op zichzelf niet genoeg,
+
+00:36:36.880 --> 00:36:39.480
+omdat een indicator alleen aan de engine vertelt dat er iets is gebeurd.
+
+00:36:39.480 --> 00:36:43.100
+Er staat niet bij hoeveel daarvan als ongebruikelijk geldt, 10 bestanden of 10.000.
+
+00:36:43.280 --> 00:36:44.540
+Dat is een drempelvraag.
+
+00:36:44.960 --> 00:36:47.560
+Drempelwaarde, sequenties en logica voor risicoscores.
+
+00:36:47.800 --> 00:36:49.600
+Een indicator zegt dat er iets is gebeurd.
+
+00:36:49.780 --> 00:36:51.560
+Een drempelwaarde zegt hoe belangrijk dat is.
+
+00:36:51.740 --> 00:36:55.160
+Perfew biedt u twee manieren om dat in te stellen, standaard drempels en aangepaste drempels.
+
+00:36:55.340 --> 00:36:57.240
+De standaard is het oordeel van het product zelf.
+
+00:36:57.560 --> 00:37:01.860
+Microsoft trekt de grens op basis van typische activiteitspatronen en markeert wat daarvan afwijkt.
+
+00:37:01.860 --> 00:37:06.580
+Voor een eerste pilot is dat een redelijk startpunt omdat u nog niet weet wat normaal is in uw bedrijf,
+
+00:37:06.740 --> 00:37:10.200
+maar typisch is slechts een inschatting gebaseerd op de tenants van anderen.
+
+00:37:10.400 --> 00:37:12.660
+Uw salesteam verplaatst misschien de hele dag grote bestanden,
+
+00:37:12.820 --> 00:37:14.980
+uw ontwerpteam werkt wellicht constant met USB-sticks,
+
+00:37:15.180 --> 00:37:17.980
+uw financiële team deelt misschien elke week bestanden buiten het bedrijf,
+
+00:37:18.040 --> 00:37:19.000
+omdat dat bij de baan hoort.
+
+00:37:19.160 --> 00:37:21.020
+Dus stapt u over op aangepaste drempels.
+
+00:37:21.240 --> 00:37:24.200
+Voor elke indicator beslist u hoeveel gebeurtenissen als trigger gelden
+
+00:37:24.200 --> 00:37:26.760
+of u laat de engine elke persoon vergelijken met hun eigen geschiedenis.
+
+00:37:27.480 --> 00:37:28.900
+Teambestandsdownloads is niets voor de ene rol.
+
+00:37:28.900 --> 00:37:31.980
+Voor een andere is het een uitschieter en de keuze ligt op het niveau van de indicator,
+
+00:37:32.220 --> 00:37:33.320
+niet alleen op het beleidsniveau.
+
+00:37:33.540 --> 00:37:36.380
+Zo kun je streng zijn waar het risico reëel is en soepel waar dat niet zo is.
+
+00:37:36.580 --> 00:37:37.840
+Leg de cijfers echter wel vast.
+
+00:37:38.020 --> 00:37:41.020
+Een drempelwaarde die niemand heeft vastgelegd is een drempelwaarde die niemand achteraf kan verdedigen.
+
+00:37:41.200 --> 00:37:43.660
+Losse gebeurtenissen zijn zwak bewijs, de volgorde is sterker.
+
+00:37:43.860 --> 00:37:45.160
+Dat is wat reeksdetectie doet.
+
+00:37:45.340 --> 00:37:48.340
+Het telt niet alleen acties, het kijkt naar een keten die een verhaal vertelt.
+
+00:37:48.540 --> 00:37:51.120
+Iemand downloadt en zet gevoelige bestanden van SharePoint,
+
+00:37:51.340 --> 00:37:54.440
+hernoemt die bestanden vervolgens misschien tot iets saais of wijzigde extensies
+
+00:37:54.440 --> 00:37:57.840
+en kopieert ze dan naar een USB-stick of stuurt ze naar een persoonlijk e-mailadres.
+
+00:37:58.000 --> 00:37:59.960
+Elk van die stappen is op zichzelf alledaags.
+
+00:38:00.180 --> 00:38:02.420
+Mensen downloaden bestanden, mensen hernoemen bestanden,
+
+00:38:02.640 --> 00:38:05.260
+mensen gebruiken USB-sticks, maar downloaden, dan vermommen,
+
+00:38:05.480 --> 00:38:07.680
+en dan verplaatsen in die volgorde binnen een kort tijdsbestek.
+
+00:38:07.820 --> 00:38:09.640
+Dat patroon is zeldzaam bij eerlijk werk.
+
+00:38:09.820 --> 00:38:12.960
+De engine geeft reeks een extra gewicht omdat de volgorde zelf de context is
+
+00:38:12.960 --> 00:38:15.440
+en let op wat je hier tegen een sceptische medewerker kunt zeggen.
+
+00:38:15.620 --> 00:38:18.300
+Het product markeert mensen niet omdat ze een USB-stick hebben.
+
+00:38:18.480 --> 00:38:20.220
+Het zoekt naar een specifiek gedragspatroon
+
+00:38:20.220 --> 00:38:22.400
+dat overeenkomt met het naar buiten brengen van gegevens.
+
+00:38:22.720 --> 00:38:24.540
+Vervolgens een ander probleem, langzame lekken.
+
+00:38:24.700 --> 00:38:26.100
+Iemand die weet dat hij in de gaten gehouden kan worden,
+
+00:38:26.240 --> 00:38:27.760
+zal niet duizend bestanden in één uur verplaatsen.
+
+00:38:27.920 --> 00:38:29.860
+Diegene verplaatst er twintig per dag gedurende twee maanden.
+
+00:38:30.080 --> 00:38:31.620
+Geen enkele dag overschrijdt een drempelwaarde.
+
+00:38:31.820 --> 00:38:33.020
+Het totaal is echter enorm.
+
+00:38:33.300 --> 00:38:35.400
+Daar komt cumulatieve exfiltratie om de hoek kijken.
+
+00:38:35.620 --> 00:38:37.920
+De engine telt de activiteit in de loop van de tijd bij elkaar op
+
+00:38:37.920 --> 00:38:40.660
+en vergelijkt het totaal met wat normaal is voor die gebruiker en dienstcollega's.
+
+00:38:40.780 --> 00:38:42.660
+En de weergave van activiteit in de loop van de tijd
+
+00:38:42.660 --> 00:38:44.740
+laat een analist dit zien als een grafiek, een vlakke lijn,
+
+00:38:44.840 --> 00:38:46.540
+dan een langzame stijging en dan een sprong.
+
+00:38:46.680 --> 00:38:48.640
+Je leest de vorm, niet de enkele gebeurtenis.
+
+00:38:48.820 --> 00:38:50.280
+Het werkt ook de andere kant op.
+
+00:38:50.420 --> 00:38:51.700
+Een piek die op zichzelf eng lijkt,
+
+00:38:51.780 --> 00:38:53.660
+kan precies passen in het normale ritme van een persoon
+
+00:38:53.660 --> 00:38:55.100
+zodra je de volledige tijdlijn ziet.
+
+00:38:55.240 --> 00:38:56.720
+Een kwartaalrapport dat altijd betekent
+
+00:38:56.720 --> 00:38:58.640
+dat er aan het eind van het kwartaal veel gedownload wordt.
+
+00:38:58.800 --> 00:39:01.120
+De grafiek toont de gewoonte, de waarschuwing alleen niet.
+
+00:39:01.280 --> 00:39:03.200
+Dus hoe wordt een score daadwerkelijk toegekend?
+
+00:39:03.400 --> 00:39:04.360
+Vier dingen bepalen dit.
+
+00:39:04.460 --> 00:39:06.020
+Welke indicatoren werden geactiveerd?
+
+00:39:06.220 --> 00:39:08.480
+Hoe ongebruikelijk elk daarvan was voor deze gebruiker?
+
+00:39:08.480 --> 00:39:10.760
+Of de betrokken gegevens gevoelig waren wat afhangt
+
+00:39:10.760 --> 00:39:12.360
+van labels en typegevoelige informatie
+
+00:39:12.360 --> 00:39:14.440
+en of er een reeks of cumulatief patroon optradt?
+
+00:39:14.480 --> 00:39:16.660
+De engine combineert deze tot een risicoscore
+
+00:39:16.660 --> 00:39:18.160
+voor de gebruiker binnen dat beleid.
+
+00:39:18.380 --> 00:39:20.440
+Daarna koppelt het de score aan een ernst niveau,
+
+00:39:20.660 --> 00:39:21.880
+laag, gemiddeld of hoog.
+
+00:39:22.000 --> 00:39:24.040
+En je kunt zelf instellen waar die grenzen liggen.
+
+00:39:24.240 --> 00:39:26.020
+Sommige teams vinden de standaard hoge ernst
+
+00:39:26.020 --> 00:39:27.800
+te ruim voor hun omvang en verleggen de lat.
+
+00:39:27.940 --> 00:39:29.380
+Het punt om te onthouden is dit.
+
+00:39:29.540 --> 00:39:30.800
+De score is een rangschikking.
+
+00:39:30.960 --> 00:39:32.880
+Het vertelt analisten wat ze als eerste moeten lezen.
+
+00:39:33.060 --> 00:39:34.840
+Het zegt niet wat er is gebeurd en het zegt niet waarom.
+
+00:39:34.840 --> 00:39:36.860
+Een hoge score betekent dat het patroon duidelijk is.
+
+00:39:37.000 --> 00:39:38.620
+Het betekent niet dat de persoon schuldig is.
+
+00:39:38.820 --> 00:39:40.220
+Behandel de ernst als een wachtrijvroegorde
+
+00:39:40.220 --> 00:39:41.480
+en je gebruikt het zoals het bedoeld is.
+
+00:39:41.620 --> 00:39:43.260
+Maar al deze logica heeft een blinde vlek.
+
+00:39:43.420 --> 00:39:46.140
+Het ziet wat mensen doen met bestanden, apparaten en mailboxen.
+
+00:39:46.280 --> 00:39:49.160
+Het kan niet zien waarom iemand plotseling een groter risico vormt.
+
+00:39:49.340 --> 00:39:52.860
+Sommige van de sterkste risicofactoren verschijnen nooit in een logboek.
+
+00:39:52.980 --> 00:39:56.180
+Een ontslagbrief, een negatieve beoordeling, een beëindigingsdatum.
+
+00:39:56.340 --> 00:39:58.240
+Ze staan in het ouwer systeem buiten Purview
+
+00:39:58.240 --> 00:40:00.580
+en dat zijn de gegevens waar het volgende deel van afhangt.
+
+00:40:00.680 --> 00:40:02.800
+Ouer connector en activerende gebeurtenissen.
+
+00:40:02.800 --> 00:40:05.520
+Denk eens even na over het beleid voor vertrekkende gebruikers.
+
+00:40:05.700 --> 00:40:06.940
+Wat vraagt het eigenlijk echt?
+
+00:40:07.180 --> 00:40:09.060
+Niet of deze persoon veel bestanden download?
+
+00:40:09.380 --> 00:40:10.540
+Dat doen heel veel mensen.
+
+00:40:10.760 --> 00:40:13.660
+Het vraagt of iemand die op het punt staat te vertrekken dingen meeneemt.
+
+00:40:13.820 --> 00:40:17.080
+Die vraag is alleen logisch voor een kleine groep mensen in een kort tijdsbestek.
+
+00:40:17.260 --> 00:40:19.060
+Voor alle anderen is het de verkeerde vraag.
+
+00:40:19.260 --> 00:40:20.760
+Dus het beleid heeft een trigger nodig.
+
+00:40:21.060 --> 00:40:22.660
+Zonder die heb je twee slechte keuzes.
+
+00:40:22.900 --> 00:40:25.660
+Volg elke werknemer constant voor de zekerheid of volg niemand.
+
+00:40:25.920 --> 00:40:27.920
+Het eerste is surveillance met een flauw excuus.
+
+00:40:28.100 --> 00:40:29.600
+Het tweede is een beleid dat niets doet.
+
+00:40:29.780 --> 00:40:31.180
+Een trigger geeft je een derde optie.
+
+00:40:31.180 --> 00:40:33.700
+Blijf passief totdat de situatie van de persoon verandert.
+
+00:40:33.920 --> 00:40:35.520
+Dat iets komt uit je ouwer systeem.
+
+00:40:35.660 --> 00:40:38.180
+De ouwer connector zorgt ervoor dat dit in Purview terechtkomt.
+
+00:40:38.320 --> 00:40:40.220
+Je exporteert gegevens uit je ouwer platform.
+
+00:40:40.480 --> 00:40:42.300
+Meestal als een gepland bestand of een API feed.
+
+00:40:42.500 --> 00:40:43.620
+En de connector importeert deze.
+
+00:40:43.780 --> 00:40:44.740
+De data is simpel.
+
+00:40:44.900 --> 00:40:45.680
+Een werknemer idee.
+
+00:40:45.900 --> 00:40:47.300
+Een gebeurtenis type en een datum.
+
+00:40:47.460 --> 00:40:49.680
+Purview koppelt die idee aan het account van de persoon.
+
+00:40:49.760 --> 00:40:50.780
+En het beleid wordt actief.
+
+00:40:50.980 --> 00:40:52.860
+Vier soorten gegevens zijn het belangrijkst.
+
+00:40:53.400 --> 00:40:53.840
+Ontslagdatum.
+
+00:40:54.060 --> 00:40:57.580
+Wanneer iemand opzegt kan de monitoring beginnen en doorlopen tot hun laatste werkdag.
+
+00:40:57.580 --> 00:40:58.800
+Beëindigingsdatum.
+
+00:40:59.000 --> 00:41:02.720
+Zelfde logica, maar de tijdlijn is meestal korter en de situatie is gespannener.
+
+00:41:03.660 --> 00:41:04.060
+Prestatiegegevens.
+
+00:41:04.360 --> 00:41:08.460
+Sommige beleidsregels kunnen signalen gebruiken zoals een verbetertraject of een slechte beoordeling.
+
+00:41:08.660 --> 00:41:11.420
+Omdat stress en onvrede de kans op risicovol gedrag vergroten.
+
+00:41:11.640 --> 00:41:12.940
+En dit is de gevoelige kant.
+
+00:41:13.220 --> 00:41:15.440
+Dit is ook het punt waar doelbinding het belangrijkst is.
+
+00:41:15.620 --> 00:41:17.680
+De data wordt gebruikt om een risicoscore te verhogen.
+
+00:41:17.960 --> 00:41:20.140
+Niet om een personeelsdossier bij het beveiligingsteam te starten.
+
+00:41:20.320 --> 00:41:23.040
+Bepaal met ouwer en de raad of je deze feed überhaupt wilt hebben.
+
+00:41:23.280 --> 00:41:25.900
+Veel programma's laten het weg en dat is een verdedigbare keuze.
+
+00:41:26.060 --> 00:41:29.800
+En functiewijzigingen, demoties, rolveranderingen, alles wat toegang of status verandert.
+
+00:41:30.000 --> 00:41:31.420
+Dezelfde voorzichtigheid is geboden.
+
+00:41:31.640 --> 00:41:33.220
+Dit is het onderdeel dat vaak wordt genegeerd.
+
+00:41:33.380 --> 00:41:35.320
+De trigger is slecht zo goed als de data erachter.
+
+00:41:35.520 --> 00:41:37.900
+Stel dat je ouwer systeem één keer per week in een batch bijwerkt.
+
+00:41:38.040 --> 00:41:40.260
+Een werknemer neemt op maandag ontslag en vertrekt op vrijdag.
+
+00:41:40.420 --> 00:41:41.860
+De feed draait op zondagavond.
+
+00:41:42.080 --> 00:41:43.580
+Tegen die tijd is de persoon al weg.
+
+00:41:43.580 --> 00:41:47.580
+De melding komt nadat de bestanden het pand hebben verlaten en het beleid was een week te laat.
+
+00:41:47.580 --> 00:41:52.340
+Draai het nu eens om. Een manager voert per ongeluk een einddatum in en corrigeert dit drie dagen later.
+
+00:41:52.540 --> 00:41:54.840
+Het beleid werd geactiveerd door onjuiste gegevens.
+
+00:41:55.040 --> 00:42:00.620
+Een analist beoordeelt een doodnormaal persoon, markeert normaal gedrag als verdacht en niemand vertelt die persoon ooit iets.
+
+00:42:00.800 --> 00:42:02.680
+Of de identificatie komt niet overeen.
+
+00:42:02.840 --> 00:42:06.840
+Ouwer gebruikt een werknemersnummer, de invoer gebruikt een e-mailadres en de koppeling vertoont hij jaten.
+
+00:42:07.100 --> 00:42:10.260
+Sommige mensen worden gecontroleerd terwijl dat niet hoort, andere glippen door de mazen van het net.
+
+00:42:10.460 --> 00:42:12.760
+Behandel de ouwer feed daarom als elke andere controle.
+
+00:42:13.060 --> 00:42:18.040
+Controleer hoe vaak deze draait, hoe snel wijzigingen doorkomen, hoe goed de match is tussen ouwer records en purview accounts.
+
+00:42:18.240 --> 00:42:20.220
+En bepaal wie verantwoordelijk is voor herstel bij fouten.
+
+00:42:20.380 --> 00:42:25.460
+Dat is meestal iemand van de ouwer systemen en diegene moet weten dat deze data nu een beveiligingsprogramma aanstuurt.
+
+00:42:25.680 --> 00:42:32.120
+Laat de feeds veroorzaken late meldingen, verkeerde feeds veroorzaken valse meldingen en een valse melding over een echt persoon is hoe een tool iemand kan schaden.
+
+00:42:32.340 --> 00:42:34.840
+Laten we nu even afstand nemen, want er is hier een groter punt.
+
+00:42:35.040 --> 00:42:39.340
+De trigger is niet alleen een technisch gemak, het is een van de sterkste privacy functies in het product.
+
+00:42:39.340 --> 00:42:44.880
+Bedenk wat dat betekent. Een beleid voor vertrekkende gebruikers houdt je niet in de gaten zolang je een tevreden, stabiele werknemer bent.
+
+00:42:45.060 --> 00:42:47.220
+Het leest je activiteit niet jarenlang van tevoren uit.
+
+00:42:47.400 --> 00:42:50.760
+Het schakelt in wanneer een gedocumenteerde gebeurtenis aangeeft dat het risicobeeld is veranderd.
+
+00:42:50.920 --> 00:42:53.240
+Monitoring start alleen wanneer de context dat rechtvaardigt.
+
+00:42:53.440 --> 00:42:58.540
+Dat is proportionaliteit ingebouwd in de logica en het geeft je een heldere formulering voor de ondernemingsraad en het personeel.
+
+00:42:58.760 --> 00:43:04.400
+Monitoring op vertrekrisico begint pas nadat een ontslag of beëindiging is geregistreerd en eindigt wanneer de persoon vertrekt.
+
+00:43:04.400 --> 00:43:12.640
+Alles buiten dat venster blijft buiten het zicht van dat beleid. Vergelijk dat met het oude model waarbij iedereen constant wordt gemonitord en de beoordeling pas achteraf plaatsvindt.
+
+00:43:12.720 --> 00:43:18.820
+De trigger draait dat proces om. De vraag komt eerst, het toezicht volgt, maar niet elk risico wacht op een ouder gebeurtenis.
+
+00:43:19.100 --> 00:43:22.380
+Sommige mensen vormen een groter risico vanwege de toegang die zij hebben.
+
+00:43:22.560 --> 00:43:26.660
+Een beheerder met toegang tot elke mailbox, een executief met het volledige overnameplan.
+
+00:43:26.880 --> 00:43:29.680
+Voor hen is een ontslagbrief niet het enige moment dat ertoe doet.
+
+00:43:29.680 --> 00:43:35.560
+Dat is een ander soort beleid en een zwaarder beleid. Prioriteitsgroepen van gebruikers en afhandeling van gevoelige rollen.
+
+00:43:35.740 --> 00:43:40.280
+Sommige mensen vormen uit hoofden van hun functie een groter risico, niet door wie ze zijn, maar door waar ze toegang toe hebben.
+
+00:43:40.460 --> 00:43:42.680
+Purview noemt de oplossing hiervoor een prioriteitsgebruikersgroep.
+
+00:43:43.380 --> 00:43:46.140
+Je kiest een aantal mensen en het beleid behandelt hen met extra aandacht.
+
+00:43:46.320 --> 00:43:50.440
+Hun activiteiten worden zwaarder meegewogen. Hun patronen worden nauwlettender in de gaten gehouden.
+
+00:43:50.660 --> 00:43:53.680
+Dat is het hele idee. Dus wie hoort daarin thuis? Begin bij beheerders.
+
+00:43:54.400 --> 00:43:59.160
+Een globale beheerder of iemand die elke mailbox kan lezen, kan bijna elke beveiliging die je hebt gebouwd ongedaan maken.
+
+00:43:59.160 --> 00:44:03.540
+Als hun account wordt misbruikt, door henzelf of door een aanvaller met hun inloggegevens, is de schade groot.
+
+00:44:03.860 --> 00:44:10.980
+Vervolgens komen de leidinggevenden. Zij beschikken over overnameplannen, bestuurstukken, prijsstrategieën en dan is er nog een derde groep die makkelijk over het hoofd wordt gezien.
+
+00:44:11.160 --> 00:44:18.120
+Iedereen met regelmatige toegang tot wat je de kroonjuwelen noemt, broncode, formules, klantendatabases, de bestanden waarvan het verlies het meest pijn zou doen.
+
+00:44:18.340 --> 00:44:23.420
+Merk op wat die drie groepen verbindt. Het is niet de hiërarchie, het is niet hun houding, het is de omvang van de potentiële schade.
+
+00:44:23.580 --> 00:44:26.980
+Hoe meer één persoon kan blootstellen, hoe meer het programma zich op dat specifieke account richt.
+
+00:44:26.980 --> 00:44:30.600
+Maar daar hangt een prijskaartje aan. Intensievere monitoring is een grotere inbreuk op de privacy.
+
+00:44:30.840 --> 00:44:35.140
+Dat betekent dat er strengere regels omheen nodig zijn. Denk eens na over wat een prioriteitsgroep werkelijk doet.
+
+00:44:35.320 --> 00:44:38.940
+Het zegt tegen een specifieke groep collega's, jullie krijgen meer aandacht dan de rest.
+
+00:44:39.140 --> 00:44:45.160
+Als die lijst vaag is, stilletjes groeit of afhankelijk is van het oordeel van één persoon, heb je een middel gecreëerd om mensen eruit te pikken.
+
+00:44:45.360 --> 00:44:55.280
+Leg de criteria dus vast, wijs aan wie toevoegingen en verwijderingen goedkeurt, controleer de lijst periodiek, leg het voor aan de ondernemingsraad zoals bij elk ander besluit en beperk de toegang tot de resultaten.
+
+00:44:55.280 --> 00:44:59.300
+Meldingen over prioriteitsgebruikers moeten naar minder mensen gaan, niet naar dezelfde groep.
+
+00:44:59.740 --> 00:45:01.200
+Zoodonymisering blijft ingeschakeld.
+
+00:45:01.380 --> 00:45:04.780
+Voor inzagen is een zwaardere reden nodig en een tweede goedkeurder, bovenop de auditregistratie.
+
+00:45:04.960 --> 00:45:06.460
+Meer toezicht, minder toezichthouders.
+
+00:45:06.680 --> 00:45:07.500
+Dat is de afruil.
+
+00:45:07.700 --> 00:45:08.640
+Nu het lastige punt.
+
+00:45:08.900 --> 00:45:13.580
+Sommige mensen die met jullie meest gevoelige informatie werken, zijn juist degene die de gevoelige processen van het programma beheren.
+
+00:45:13.720 --> 00:45:17.100
+Oude medewerkers zien salarissen, medische notices en disciplinaire dossiers.
+
+00:45:17.340 --> 00:45:20.780
+Juridische medewerkers zien vertrouwelijk advies, processtrategieën en fusieplannen.
+
+00:45:20.780 --> 00:45:24.960
+In hun dagelijkse werk verplaatsen ze precies de data waar dit beleid op is ingericht, de cijferoorzaken meldingen.
+
+00:45:25.060 --> 00:45:29.400
+Een advocaat die een grote set vertrouwelijke documenten naar externe juridische adviseurs stuurt, ziet er voor de engine uit als een datalek.
+
+00:45:29.520 --> 00:45:31.160
+Je hebt te maken met twee problemen tegelijk.
+
+00:45:31.360 --> 00:45:34.320
+Ruis, omdat het normale werkzaamheden zijn die de indicatoren triggeren.
+
+00:45:34.420 --> 00:45:40.860
+En vertrouwelijkheid, want als een van hen wordt aangemerkt, kunnen de beoordelaars van die melding hun eigen collega's zijn of iemand die bij hen op de afdeling werkt.
+
+00:45:41.060 --> 00:45:42.560
+Ga er daarom zorgvuldig mee om.
+
+00:45:43.100 --> 00:45:47.280
+Stemdrempelwaarden af op hun werkelijke werkpatronen met behulp van de goedgekeurde workflows waarvan ze afhankelijk zijn.
+
+00:45:47.280 --> 00:45:50.260
+Stuur hun meldingen door naar iemand buiten hun eigen hiërarchische lijn.
+
+00:45:50.340 --> 00:45:54.360
+In kleine organisaties kan dat een externe beoordelaar of een geheel andere functie betekenen.
+
+00:45:54.580 --> 00:45:59.580
+Bepaal vooraf met de juridische afdeling welke activiteit bevoorrecht is en nooit in beeld mag komen bij een onderzoeker.
+
+00:45:59.820 --> 00:46:01.360
+Regel dit voor de eerste melding.
+
+00:46:01.560 --> 00:46:07.440
+Het is vreselijk om dit op te lossen met de naam van een echt persoon op het scherm, wat leidt tot de vraag naar eerlijkheid die hier aan ten grondslag ligt.
+
+00:46:07.640 --> 00:46:10.020
+Gaat het criterium over de rol of over de persoon?
+
+00:46:10.220 --> 00:46:14.980
+Een op rollen gebaseerd criterium stelt dat iedereen met deze toegang dit niveau van aandacht krijgt.
+
+00:46:14.980 --> 00:46:18.280
+Dat is consistent. Je kunt het aan iedereen in die rol uitleggen.
+
+00:46:18.420 --> 00:46:21.620
+Het hangt er niet vanaf of iemand betrouwbaar lijkt. Dat is verdedigbaar.
+
+00:46:21.800 --> 00:46:26.040
+Een op personen gebaseerd criterium zegt dat we hebben besloten dat dit individu extra aandacht verdient.
+
+00:46:26.240 --> 00:46:29.860
+Nu heb je bewijs nodig, een gedocumenteerde reden en een volledig ander proces.
+
+00:46:30.060 --> 00:46:34.520
+Het begint op verdenking te lijken. Het moet worden behandeld als een onderzoek in plaats van als een beleidsinstelling.
+
+00:46:34.720 --> 00:46:37.800
+Hou de twee gescheiden. Prioriteitsgroepen zijn bedoeld voor rollen.
+
+00:46:37.960 --> 00:46:42.880
+Als een naam op de lijst komt omdat iemand een slecht gevoel heeft, is het programma geen controle meer, maar een persoonlijke vrok.
+
+00:46:42.880 --> 00:46:49.120
+Dus de vorm is duidelijk. Nauwkeurige criteria op schrift, gekoppeld aan toegang met extra beheer waar de monitoring zwaarder wordt.
+
+00:46:49.340 --> 00:46:53.500
+Niets hiervan mag echter op de eerste dag live gaan. Niet voor prioriteitsgebruikers, voor niemand.
+
+00:46:53.780 --> 00:46:58.360
+Voordat je handhaving inschakelt, heb je een manier nodig om te leren wat normaal is en om goedkoop fouten te kunnen maken.
+
+00:46:58.600 --> 00:47:02.840
+Daar is een pilot voor bedoeld. De pilotstrategie, begin klein, begin rustig.
+
+00:47:03.020 --> 00:47:07.960
+De meeste programma's mislukken in de eerste maand niet omdat het ontwerp fout was, maar omdat ze te breed live gingen.
+
+00:47:07.960 --> 00:47:13.620
+Iemand schakelt drie beleidsregels in voor het hele bedrijf. Tegen vrijdag bevat de wachtrij 4000 meldingen.
+
+00:47:13.800 --> 00:47:18.080
+Analisten openen de eerste 50, vinden niets en beginnen de rest te sluiten zonder te lezen.
+
+00:47:18.300 --> 00:47:21.460
+Ergens in die stapel zit één echte gebeurtenis die niemand ziet.
+
+00:47:21.640 --> 00:47:25.180
+Dus de eerste regel van een pilot is simpel, begin klein, begin rustig.
+
+00:47:25.340 --> 00:47:30.520
+Klein betekent een beperkte groep. Kies een paar honderd mensen of minder uit een of twee afdelingen die je begrijpt.
+
+00:47:30.760 --> 00:47:35.160
+Gebruik een administratieve eenheid zodat de grenzen worden afgedwongen door het product en niet door goede bedoelingen.
+
+00:47:35.160 --> 00:47:42.840
+Kies een groep waarvan je het gedrag kunt verklaren. Als je niet weet waarom het financiële team elke week bestanden buiten het bedrijf deelt, kun je een echt signaal niet van een normaal signaal onderscheiden.
+
+00:47:43.080 --> 00:47:49.860
+Rustig betekent testmodus. Met Purview kun je beleid uitvoeren en zien wat er gemarkeerd zou worden zonder iets naar handhaving of iemands inbox te sturen.
+
+00:47:50.140 --> 00:47:57.980
+Waarschuwingen worden gegenereerd, analisten beoordelen ze, maar niemand wordt benaderd, geen enkel dossier bereikt ouder, geen werknemer komt erachter dat ze gemarkeerd waren voor iets dat gewoon een dinsdagmiddag bleek te zijn.
+
+00:47:57.980 --> 00:48:06.180
+Dat is ook belangrijk voor de ondernemingsraad. Een pilot is iets wat je in de ondernemingsovereenkomst kunt omschrijven als een afgebakende fase met een startdatum, een einddatum en een aangewezen groep.
+
+00:48:06.360 --> 00:48:09.680
+Beter dan toestemming vragen om alles te doen en er dan achter komen dat je het mis had.
+
+00:48:09.880 --> 00:48:14.060
+Voordat je iets inschakelt, moet je opschrijven wat succes inhoudt, niet achteraf, maar vooraf.
+
+00:48:14.200 --> 00:48:17.940
+Als je wacht tot de pilot is afgelopen, beoordeel je deze op basis van wat de cijfers toevallig aangeven.
+
+00:48:18.100 --> 00:48:21.280
+Twaalf waarschuwingen per dag voelen prima of vreselijk, afhankelijk van je stemming.
+
+00:48:21.280 --> 00:48:26.980
+Stel de doelen dus van tevoren vast met de stuurgroep. Hoeveel waarschuwingen per analist per dag kan het team daadwerkelijk beoordelen?
+
+00:48:27.180 --> 00:48:32.100
+Welk deel van de waarschuwingen zou een tweede blik waard moeten zijn? Hoe snel moet een waarschuwing met een hoge prioriteit worden gelezen?
+
+00:48:32.280 --> 00:48:35.520
+Waar ligt de grens waarop je zegt, dit beleid is te luidruchtig en we passen het aan voordat het overslaat?
+
+00:48:35.680 --> 00:48:40.340
+Zet de cijfers op één pagina, dan heeft de pilot een exit-conditie. Niemand discussieert over de vraag of het werkte.
+
+00:48:40.540 --> 00:48:42.380
+Tijdens de pilot moeten drie zaken in de gaten worden gehouden.
+
+00:48:42.380 --> 00:48:46.300
+Ten eerste, het volume van de waarschuwingen. Hoeveel per dag, per beleidsregel, per indicator?
+
+00:48:46.520 --> 00:48:51.900
+Het volume laat zien waar de ruis zich bevindt. Als één indicator de meeste waarschuwingen veroorzaakt, is dat je eerste optimalisatiedoel.
+
+00:48:52.000 --> 00:48:53.820
+Ten tweede, de kwaliteit van de waarschuwingen.
+
+00:48:53.960 --> 00:48:58.620
+Van de waarschuwingen die je analisten lezen, hoeveel waren echte zorgen, hoeveel waren normaal werk en hoeveel konden ze niet beoordelen.
+
+00:48:58.840 --> 00:49:04.120
+Laat analisten ze allemaal taggen, zelfs ruwweg. Een simpel label zoals de moeite waard of normaal werk geeft je een percentage.
+
+00:49:04.560 --> 00:49:05.700
+Zonder dat ben je aan het gissen.
+
+00:49:05.700 --> 00:49:09.360
+Ten derde, de tijd van de analist. Dit is de kostenpost die mensen vergeten.
+
+00:49:09.540 --> 00:49:14.480
+Elke waarschuwing kost minuten, soms veel langer, vermenigvuldigd met de wachtrij en je krijgt uren per week.
+
+00:49:14.480 --> 00:49:20.640
+Als de pilotgroep van 200 mensen al een dag van een analist in beslag neemt, is opschalen naar 10.000 geen configuratiestap.
+
+00:49:20.780 --> 00:49:24.060
+Het is een personeelsprobleem. Kom daar nu achter terwijl het nog goedkoop is.
+
+00:49:24.300 --> 00:49:27.500
+Samen vertellen die drie cijfers je of het programma op volledige schaal kan overleven.
+
+00:49:27.660 --> 00:49:30.880
+En terwijl je ze in de gaten houdt, verzamel je nog iets anders, een nulmeting.
+
+00:49:31.080 --> 00:49:34.720
+Voordat je iets afdwingt, moet je weten wat normaal is binnen jouw bedrijf.
+
+00:49:34.840 --> 00:49:37.680
+Hoeveel bestanden downloadt een gemiddelde verkoper in een week?
+
+00:49:37.840 --> 00:49:40.060
+Hoe vaak gebruiken ontwerpers USB sticks?
+
+00:49:40.060 --> 00:49:43.240
+Wanneer deelt het financiële team extern informatie en met wie?
+
+00:49:43.400 --> 00:49:44.820
+De pilot levert dat beeld op.
+
+00:49:44.960 --> 00:49:48.760
+Elke waarschuwing en elke afgewezen waarschuwing is een datapunt over alledaags gedrag.
+
+00:49:48.960 --> 00:49:51.200
+Zonder basislijn is elke drempelwaarde een gok.
+
+00:49:51.320 --> 00:49:55.520
+Met een basislijn kun je zeggen dat een piek hier zeldzaam is en een piek daar elk kwartaal voorkomt.
+
+00:49:55.660 --> 00:49:59.560
+Dat is het verschil tussen een programma dat patronen vindt en een programma dat mensen met een drukke week vindt.
+
+00:49:59.620 --> 00:50:01.060
+Dus de pilot is geen vertraging.
+
+00:50:01.260 --> 00:50:03.200
+Het is het onderdeel dat de rest verdedigbaar maakt.
+
+00:50:03.200 --> 00:50:05.780
+Maar dit is wat het ook zal blootleggen, meestal binnen enkele dagen.
+
+00:50:06.160 --> 00:50:07.560
+Waarschuwingen zijn makkelijk te genereren.
+
+00:50:07.760 --> 00:50:09.600
+Beslissen wat je ermee doet, is het moeilijke deel.
+
+00:50:09.800 --> 00:50:10.620
+Wie leest de eerste?
+
+00:50:10.880 --> 00:50:13.060
+Wie bepaalt of het ertoe doet en wat er daarna gebeurt?
+
+00:50:13.260 --> 00:50:15.400
+Die workflow bepaalt of het programma overleeft?
+
+00:50:15.660 --> 00:50:16.740
+En dat is de volgende stap.
+
+00:50:16.880 --> 00:50:19.320
+De triage workflow, van waarschuwing tot besluit.
+
+00:50:19.500 --> 00:50:20.800
+Een waarschuwing is geen dossier.
+
+00:50:21.040 --> 00:50:22.320
+Dat is het eerste om te onthouden.
+
+00:50:22.500 --> 00:50:23.720
+Een waarschuwing is een signaal.
+
+00:50:23.900 --> 00:50:25.980
+De engine zag een patroon en plaatste het in de wachtrij.
+
+00:50:26.140 --> 00:50:28.360
+Een dossier is een besluit dat een mens neemt na onderzoek.
+
+00:50:28.560 --> 00:50:29.800
+Dit verdient een nadere blik.
+
+00:50:29.980 --> 00:50:34.280
+Daartussen zit triage en bij triage wordt de meeste eerlijkheid van dit programma gewonnen of verloren.
+
+00:50:34.560 --> 00:50:35.660
+Zo verloopt het proces.
+
+00:50:35.660 --> 00:50:38.540
+Waarschuwingen komen in de wachtrij, gesorteerd op ernst.
+
+00:50:38.800 --> 00:50:41.560
+Een eerste beoordelaar opent er een en stelt een gerichte vraag.
+
+00:50:41.740 --> 00:50:43.380
+Is er hier iets dat een nadere blik verdient?
+
+00:50:43.560 --> 00:50:46.280
+Het antwoord is een van twee dingen, afwijzen of bevestigen.
+
+00:50:46.500 --> 00:50:49.740
+Bij afwijzing noteert de beoordelaar waarom en wordt de waarschuwing gesloten.
+
+00:50:49.980 --> 00:50:53.800
+Bij bevestiging maakt de beoordelaar een dossier aan en gaat het werk naar iemand anders.
+
+00:50:54.080 --> 00:50:56.100
+Merk op hoe klein die beslissing eigenlijk is.
+
+00:50:56.280 --> 00:50:58.720
+De eerste beoordelaar oordeelt niet over een persoon.
+
+00:50:58.720 --> 00:51:06.800
+Ze beoordelen of een patroon de aandacht verdient, wat ons bij de taakverdeling brengt, want drie verschillende rollen worden in de meeste programma's onterecht op één hoop gegooid.
+
+00:51:06.980 --> 00:51:08.840
+De eerste beoordelaar is een analist.
+
+00:51:09.080 --> 00:51:13.620
+Zij werken de wachtrij af, zien gebs-adonimiseerde identiteiten en maken de afweging om af te wijzen of te bevestigen.
+
+00:51:13.780 --> 00:51:14.980
+Ze zien niet meer dan nodig is.
+
+00:51:14.980 --> 00:51:16.680
+De onderzoeker neemt het dossier over.
+
+00:51:16.940 --> 00:51:18.560
+Zij duiken in het bewijsmateriaal.
+
+00:51:18.740 --> 00:51:22.780
+Zij kunnen via de juiste weg de identiteit opvragen en vormen een beeld van wat er is gebeurd.
+
+00:51:22.960 --> 00:51:24.600
+Maar zij beslissen niet wat er moet gebeuren.
+
+00:51:24.780 --> 00:51:31.240
+En de beslissing over actie ligt weer bij iemand anders, meestal ouder, juridische zaken of een commissie, afhankelijk van de arbeidsvoorwaarden.
+
+00:51:31.420 --> 00:51:34.780
+De persoon die het bewijs vindt, is niet degene die de uitkomst kiest.
+
+00:51:35.060 --> 00:51:36.260
+Die scheiding is bewust.
+
+00:51:36.940 --> 00:51:41.640
+Het voorkomt dat één persoon tegelijk detective, rechter en beuw is op dezelfde middag.
+
+00:51:42.160 --> 00:51:44.040
+Waar kijkt een beoordelaar nu eigenlijk naar?
+
+00:51:44.040 --> 00:51:46.020
+Drie instrumenten doen het meeste werk.
+
+00:51:46.200 --> 00:51:52.020
+De Activity Explorer toont de ruwe gebeurtenissen achter de waarschuwing welke bestanden zijn geopend, welke indicatoren zijn afgegaan en in welke volgorde.
+
+00:51:52.200 --> 00:51:53.820
+Het is de lijst met bewijsmateriaal.
+
+00:51:54.020 --> 00:51:59.360
+De beoordelaar kan filteren, sorteren en controleren of de reeks die de engine heeft gemarkeerd echt klopt met wat beweerd wordt.
+
+00:51:59.360 --> 00:52:04.440
+De user timeline plaatst die gebeurtenissen in een agenda en dat is belangrijker dan het klinkt, want context zit in tijd.
+
+00:52:04.620 --> 00:52:07.120
+Een plotselinge peak in downloads ziet er op zichzelf alarmerend uit.
+
+00:52:07.340 --> 00:52:10.540
+Naast een deadline aan het eind van het kwartaal of een projectoverdracht, ziet het eruit als werk.
+
+00:52:10.540 --> 00:52:13.840
+De tijdlijn is de plek waar onschuldige verklaringen meestal als eerste naar voren komen.
+
+00:52:14.000 --> 00:52:19.680
+De Content Explorer toont de bestanden zelf, of tenminste wat daarover bekend is, hun vertrouwelijkheidslabels, hun typen en waar ze staan.
+
+00:52:19.900 --> 00:52:22.960
+Dit beantwoordt de vraag hoe belangrijk de activiteit daadwerkelijk was.
+
+00:52:22.960 --> 00:52:28.920
+50 downloads van openbare brochures en 50 downloads van de klantendtb's zijn niet hetzelfde, ook al is het aantal identiek.
+
+00:52:29.100 --> 00:52:32.400
+Samen gelezen geven deze drieën de vorm, het tijdstip en het belang aan.
+
+00:52:32.580 --> 00:52:34.680
+Als er één ontbreekt, wordt de conclusie zwakker.
+
+00:52:34.920 --> 00:52:35.840
+Dan is er nog de tijd.
+
+00:52:36.040 --> 00:52:37.720
+Hoe snel moet een waarschuwing worden bekeken?
+
+00:52:37.980 --> 00:52:39.400
+Sneller dan de meeste teams plannen.
+
+00:52:39.580 --> 00:52:44.980
+Een waarschuwing met hoge prioriteit die twee weken blijft liggen, kan betekenen dat gegevens al weg zijn en de reactie pas na de schade komt.
+
+00:52:45.220 --> 00:52:49.620
+Dat is het veiligheidsargument voor snelheid, maar er is ook een rechtvaardigheidsargument en dat krijgt minder aandacht.
+
+00:52:49.620 --> 00:52:53.820
+Een waarschuwing die niet wordt bekeken, is een smet op iemands naam, zelfs als diegene het nooit weet.
+
+00:52:54.000 --> 00:52:57.980
+Erger nog, oude waarschuwingen worden met minder context bekeken omdat niemand meer weet wat het project was.
+
+00:52:58.160 --> 00:53:00.940
+Trage triage leidt tot slechtere beslissingen over onschuldige mensen.
+
+00:53:01.220 --> 00:53:03.160
+Stel de service niveaus in en leg deze vast.
+
+00:53:03.340 --> 00:53:08.700
+Een doelstelling voor het bekijken van waarschuwingen met hoge prioriteit in uren of een dag, een doel voor gemiddeld en een ruimer venster voor laag.
+
+00:53:08.880 --> 00:53:11.240
+Meet ze elke week en toon de cijfers aan de stuurgroep.
+
+00:53:11.360 --> 00:53:15.160
+Als de doelstellingen niet worden gehaald, is dat een personeelsprobleem om op te lossen, geen cijfer om te verbergen.
+
+00:53:15.160 --> 00:53:18.380
+Een snelle afwijzing die is vastgelegd en uitgelegd, is een goed resultaat.
+
+00:53:18.500 --> 00:53:22.460
+Het betekent dat het systeem werkte, iemand heeft gekeken en een normaal persoon kon weer gewoon doorgaan.
+
+00:53:22.560 --> 00:53:26.340
+Maar sommige waarschuwingen worden bevestigd en als dat gebeurt, verandert het karakter van het werk.
+
+00:53:26.480 --> 00:53:33.040
+Er wordt een zaak geopend en daarmee komt een nieuwe set regels over wie wat ziet, hoe aantekeningen worden bijgehouden en wat de onderzoeker nooit mag aannemen.
+
+00:53:33.180 --> 00:53:35.180
+Case management en onderzoeksdiscipline.
+
+00:53:35.360 --> 00:53:37.580
+Een zaak is een dossier waar iemands leven in staat.
+
+00:53:37.840 --> 00:53:44.020
+Behandel het vanaf de eerste minuut zo, want op het moment dat een waarschuwing een zaak wordt, stopt het programma met patronen en begint het met een persoon.
+
+00:53:44.020 --> 00:53:48.120
+En elke gewoonte die je hier opbouwt, beschermt die persoon of stelt hem bloot.
+
+00:53:48.260 --> 00:53:49.300
+Begin met de notities.
+
+00:53:49.640 --> 00:53:52.960
+Elke zaak in Purview heeft ruimte voor notities en de regel is simpel.
+
+00:53:53.180 --> 00:53:55.380
+Als het ertoe doet, noteer het dan direct in de zaak.
+
+00:53:55.540 --> 00:53:59.500
+Wat je hebt bekeken, wat je hebt gevonden, wat je hebt uitgesloten, waarom je verder ging of stopte.
+
+00:53:59.700 --> 00:54:02.020
+Geen samenvatting die drie weken later uit het hoofd is geschreven.
+
+00:54:02.180 --> 00:54:03.120
+Een lopend logboek.
+
+00:54:03.600 --> 00:54:04.940
+Bewijsmateriaal werkt op dezelfde manier.
+
+00:54:05.160 --> 00:54:06.180
+Voeg het toe aan de zaak.
+
+00:54:06.300 --> 00:54:09.060
+De activiteiten, de tijdlijnen, de details van de inhoud.
+
+00:54:09.320 --> 00:54:12.600
+Kopieer geen screenshots naar een privémap en plak geen fragmenten in e-mails.
+
+00:54:12.600 --> 00:54:18.860
+Zodra bewijs buiten de zaak staat, valt het buiten het addedspoor en kan niemand bewijzen wie het heeft gezien of wat er daarna mee is gebeurd.
+
+00:54:19.040 --> 00:54:20.660
+En dat spoor is de echte bescherming.
+
+00:54:20.840 --> 00:54:22.380
+Elke actie in een zaak wordt gelogd.
+
+00:54:22.520 --> 00:54:26.480
+Wie de zaak opende, wie een notitie toevoegde, wie een onthulling aanvroeg, wie de status wijzigde.
+
+00:54:26.640 --> 00:54:27.860
+Het werkt in twee richtingen.
+
+00:54:28.100 --> 00:54:33.540
+Als de zaak eindigt in een formeel proces en de medewerker vecht het aan, kun je precies laten zien hoe het bewijs is behandeld.
+
+00:54:33.700 --> 00:54:37.160
+En als iemand rondneust waar dat niet nodig is, laat het record dat ook zien.
+
+00:54:37.160 --> 00:54:39.180
+Nu, wie mag de zaak überhaupt openen?
+
+00:54:39.320 --> 00:54:40.420
+Minder mensen dan je denkt.
+
+00:54:40.600 --> 00:54:42.560
+Toegang tot zaken is gebaseerd op need-to-know.
+
+00:54:42.720 --> 00:54:45.220
+En in Purview kun je dit controleren per rol en per zaak.
+
+00:54:45.360 --> 00:54:50.920
+De toegewezen onderzoeker of een leidinggevende, niet het hele analisteteam en zeker niet iemand die er toevallig van heeft gehoord.
+
+00:54:51.460 --> 00:54:53.060
+Nieuwsgierigheid is geen zakelijke reden.
+
+00:54:53.360 --> 00:54:55.140
+Zet dat desnoods in de overeenkomst.
+
+00:54:55.340 --> 00:54:57.820
+Voeg bij gevoelige zaken een tweede paar ogen toe.
+
+00:54:57.820 --> 00:55:07.360
+Het vier-ogen principe, voordat een identiteit wordt onthuld, voordat een zaak wordt geëscaleerd, voordat er iets het onderzoeksteam verlaat, beoordeelt een tweede gekwalificeerde persoon de redengeving en geeft akkoord.
+
+00:55:07.580 --> 00:55:12.180
+Denk aan zaken met prioriteitsgebruikers, senior personeel of mensen van ouder of juridische zaken.
+
+00:55:12.400 --> 00:55:15.140
+Eén persoon kan een fout maken of een onbewuste vooroordeel hebben.
+
+00:55:15.360 --> 00:55:17.240
+Twee mensen moeten het eens zijn over het verhaal.
+
+00:55:17.400 --> 00:55:18.880
+Het beschermt ook de onderzoeker.
+
+00:55:19.080 --> 00:55:23.440
+Een beslissing die door twee mensen is goedgekeurd, is later veel moeilijker aan te vallen dan zijnde persoonlijk.
+
+00:55:23.580 --> 00:55:26.940
+Sommige zaken blijven niet binnen het programma en de overdracht moet zorgvuldig gebeuren.
+
+00:55:26.940 --> 00:55:31.940
+Als het bewijs wijst op een beleidsgending door een werknemer, gaat de zaak naar ouder omdat zij verantwoordelijk zijn voor het personeelsproces.
+
+00:55:32.700 --> 00:55:38.800
+Als het contracten, vertrouwelijk materiaal of mogelijke juridische claims betreft, moet de juridische afdeling aanwezig zijn voordat iemand actie onderneemt.
+
+00:55:38.880 --> 00:55:47.220
+En als de activiteit lijkt op een actieve aanval, bijvoorbeeld een gecompromitteerd account dat op dit moment data verplaatst, gaat het naar de security incident response, want daar telt een heel andere klok.
+
+00:55:47.300 --> 00:55:51.180
+Spreek deze paden vooraf af wie krijgt in welke volgorde bericht en wat ontvangen ze.
+
+00:55:51.180 --> 00:55:58.840
+Een overdracht moet de feiten en het bewijs bevatten, niet het vermoeden van de onderzoeker over het motief, en moet een verslag achterlaten zodat je later kunt aantonen wie wat wanneer wist.
+
+00:55:59.040 --> 00:56:02.880
+Nu de moeilijkste discipline, die de tooling je niet kan bieden, vermijdt bevestigingsbias.
+
+00:56:03.160 --> 00:56:04.000
+Zo gebeurt het.
+
+00:56:04.120 --> 00:56:05.560
+Een melding zegt hoge ernst.
+
+00:56:05.840 --> 00:56:08.220
+De onderzoeker opent de zaak al half overtuigd.
+
+00:56:08.340 --> 00:56:10.840
+Elke gebeurtenis op de tijdlijn wordt nu gelezen als ondersteuning.
+
+00:56:11.040 --> 00:56:12.660
+De download laat op de avond wordt verdacht.
+
+00:56:12.860 --> 00:56:14.480
+De persoonlijke e-mail wordt argwanend.
+
+00:56:14.620 --> 00:56:16.380
+Er is niets veranderd, behalve het perspectief.
+
+00:56:16.560 --> 00:56:17.660
+Draai de volgorde dus om.
+
+00:56:17.660 --> 00:56:19.480
+Zoek eerst naar de onschuldige verklaring.
+
+00:56:19.680 --> 00:56:24.140
+Was er een project deadline, een overdracht aan een nieuw team, een goedgekeurde workflow die de engine niet kent?
+
+00:56:24.340 --> 00:56:26.220
+Vroeg de manager van de persoon precies hierom?
+
+00:56:26.520 --> 00:56:29.200
+Controleer de saaie antwoorden voordat je de dramatische opbouwt.
+
+00:56:29.340 --> 00:56:30.140
+Een nuttige gewoonte?
+
+00:56:30.360 --> 00:56:34.700
+Noteer de beste onschuldige verklaring in de zaaknotices voordat je iets anders opschrijft en test deze dan.
+
+00:56:34.840 --> 00:56:37.860
+Als het bewijs het onderuit haalt, goed, dan heb je de volgende stap verdiend.
+
+00:56:38.020 --> 00:56:41.120
+Als het stand houdt, heb je misschien net een collega een erg slechte maand bespaard.
+
+00:56:41.260 --> 00:56:42.560
+En hou één feit voor ogen.
+
+00:56:42.740 --> 00:56:45.100
+De engine zag een patroon, hij kan geen intentie zien.
+
+00:56:45.100 --> 00:56:50.160
+Alleen een zorgvuldig mens kan dat afwegen en alleen als ze bereid zijn ongelijk te hebben, want de zaak eindigt niet bij het bewijs.
+
+00:56:50.280 --> 00:56:54.880
+Het eindigt met een persoon aan de ontvangende kant van een besluit en hoe dat besluit eruit ziet is de volgende vraag.
+
+00:56:55.320 --> 00:56:58.280
+Resultaten, coaching, escalatie en een proportionele reactie.
+
+00:56:58.480 --> 00:57:00.580
+Gok een getal voordat je naar je eigen data kijkt.
+
+00:57:00.800 --> 00:57:04.600
+Van alle zaken die tot een conclusie komen, hoeveel eindigen er met een disciplinaire maatregel?
+
+00:57:04.800 --> 00:57:10.020
+Minder dan de meeste leidinggevenden verwachten, veel minder, want de reactie op een bevestigde zaak is niet één besluit.
+
+00:57:10.160 --> 00:57:12.680
+Het is een ladder en elke trede weegt zwaarder dan de voorrigge.
+
+00:57:12.840 --> 00:57:14.400
+De eerste trede is geen actie.
+
+00:57:14.400 --> 00:57:17.680
+De onderzoeker zocht, testte de onschuldige verklaring en deze hield stand.
+
+00:57:17.840 --> 00:57:19.000
+De persoon deed zijn werk.
+
+00:57:19.180 --> 00:57:20.240
+Het patroon had een reden.
+
+00:57:20.460 --> 00:57:22.340
+De zaak wordt gesloten met de notitie die dat vermeldt.
+
+00:57:22.400 --> 00:57:23.660
+Dat is geen falen van het programma.
+
+00:57:23.840 --> 00:57:24.960
+Dat is het programma dat werkt.
+
+00:57:25.120 --> 00:57:26.840
+De tweede trede is een zetje in de juiste richting.
+
+00:57:26.980 --> 00:57:29.260
+De activiteit was echt en een beetje vreemd, maar niet schadelijk.
+
+00:57:29.420 --> 00:57:32.580
+Iemand deelde een bestand met een klant via een persoonlijke link in plaats van de goedgekeurde route.
+
+00:57:32.780 --> 00:57:34.880
+Een kort, vriendelijk bericht legt de juiste manier uit.
+
+00:57:35.080 --> 00:57:36.020
+Dat is het einde ervan.
+
+00:57:36.240 --> 00:57:38.100
+De derde trede is een gesprek met de manager.
+
+00:57:38.100 --> 00:57:41.660
+Het patroon herhaalt zich of de data was gevoeliger dan de persoon besefte.
+
+00:57:41.880 --> 00:57:45.200
+Nu stapt de manager in met feiten uit de zaak, maar niet de zaak zelf.
+
+00:57:45.420 --> 00:57:51.360
+Ze bespreken hoe werk moet verlopen, wat het goedgekeurde pad is en wat men moet vragen voordat er iets buiten het bedrijf wordt verplaatst.
+
+00:57:51.480 --> 00:57:55.260
+De vierde trede is een formeel proces waarbij ouder en juridische zaken het overnemen.
+
+00:57:55.460 --> 00:57:59.100
+Er is bewijs van opzettelijk misbruik of een duidelijke schending van het contract of beleid.
+
+00:57:59.260 --> 00:58:04.960
+De werknemer krijgt de procedures, de wet en de arbeidsrechtelijke garanties, hoorzittingen, vertegenwoordiging en het recht op wederhoor.
+
+00:58:04.960 --> 00:58:07.180
+De meeste gevallen bereiken die laatste treden nooit.
+
+00:58:07.360 --> 00:58:10.040
+In veel programma's eindigt het overgrote deel in educatie.
+
+00:58:10.260 --> 00:58:13.680
+Dat is wat het bewijs ondersteunt, omdat de meeste risicovolle activiteiten niet kwaadwillend zijn.
+
+00:58:13.860 --> 00:58:17.540
+Het is iemand die haast heeft, een onhandige tool omzelf of nooit heeft gehoord dat de regel bestond.
+
+00:58:17.780 --> 00:58:19.400
+Bouw dus de ladder voordat je hem nodig hebt.
+
+00:58:19.600 --> 00:58:23.440
+Noteer welke bevindingen bij welke treden horen, wie beslist en wie een trede mag overslaan en waarom.
+
+00:58:23.580 --> 00:58:25.880
+Het overslaan naar een hogere trede zou een tweede goedkeurder moeten vereisen.
+
+00:58:26.060 --> 00:58:28.120
+Het overslaan naar een lagere trede zou een toelichting moeten vereisen.
+
+00:58:28.120 --> 00:58:31.760
+Zet de ladder in de arbeidsovereenkomst, zodat niemand op een slechte donderdag een strengere reactie verzint.
+
+00:58:31.900 --> 00:58:33.740
+Nu heeft een puur detectief model een basis.
+
+00:58:34.040 --> 00:58:36.280
+Het onderneemt pas actie nadat de data is verplaatst.
+
+00:58:36.420 --> 00:58:39.020
+Elk geval op die ladder is per definitie iets dat al is gebeurd.
+
+00:58:39.240 --> 00:58:41.400
+Dat is waar DataLack Preventie, DLP, in beeld komt.
+
+00:58:41.740 --> 00:58:43.220
+DLP is de preventieve laag.
+
+00:58:43.360 --> 00:58:48.580
+Het is het beleid dat voorkomt dat een gelabeld bestand naar een extern adres gaat of iemand waarschuwt voordat ze het ergens risk aansplakken.
+
+00:58:48.760 --> 00:58:51.560
+Insider Risk Management observeert patronen in de loop van de tijd.
+
+00:58:51.880 --> 00:58:54.640
+DLP treedt op in het moment bij de uitvoering van een enkele actie.
+
+00:58:54.640 --> 00:58:57.500
+Samen gebruikt, dekken ze verschillende delen van hetzelfde probleem af.
+
+00:58:57.640 --> 00:58:58.580
+De link is praktisch.
+
+00:58:58.800 --> 00:59:01.980
+Wanneer gevallen steeds hetzelfde gedrag vertonen, is dat een signaal voor een controle.
+
+00:59:02.200 --> 00:59:06.360
+Als er dit kwartaal vijf waarschuwingen waren over dezelfde ongeoorloofde deelroute, schrijf dan geen zesde waarschuwing.
+
+00:59:06.560 --> 00:59:08.460
+Blokkeer die route of plaats er een waarschuwing voor.
+
+00:59:08.680 --> 00:59:10.460
+Los de oorzaken op in plaats van het symptoom.
+
+00:59:10.600 --> 00:59:13.560
+Gevallen worden het bewijs dat je vertelt waar een preventieve regel ontbreekt.
+
+00:59:13.780 --> 00:59:16.180
+Nog een regel erbij en teams zullen deze constant omzeilen.
+
+00:59:16.400 --> 00:59:19.880
+Elk geval heeft een geregistreerde uitkomst nodig, niet opgelost, maar een echte invoer.
+
+00:59:19.880 --> 00:59:23.560
+Welke treden van de ladder, die besliste, op welke datum, en de reden in een of twee zinnen.
+
+00:59:23.700 --> 00:59:26.500
+Een zaak die simpelweg wordt gesloten, laat een gat in je data achter.
+
+00:59:26.680 --> 00:59:30.280
+Je kunt niet meten hoeveel meldingen eindigen in educatie als niemand heeft genoteerd dat dat gebeurde.
+
+00:59:30.420 --> 00:59:33.280
+Je kunt de raad niet laten zien dat de meeste zaken proportioneel waren.
+
+00:59:33.440 --> 00:59:36.520
+En als een werknemer later vraagt wat er is gebeurd, kun je geen antwoord geven.
+
+00:59:37.080 --> 00:59:39.200
+Geregistreerde uitkomsten voeden ook het afstemmingswerk.
+
+00:59:39.400 --> 00:59:44.540
+Als een beleidtientallen bevestigde gevallen oplevert die allemaal eindigen zonder actie, dan is het beleid te luidruchtig.
+
+00:59:44.540 --> 00:59:49.900
+Als dit weinig zaken oplevert die allemaal in een formeel proces eindigen, heb je wellicht een zeer strikt of juist een zeer blind beleid.
+
+00:59:50.040 --> 00:59:51.800
+De uitkomsten vertellen je welke van de twee.
+
+00:59:52.040 --> 00:59:55.480
+Sluit dus elke keer schriftelijk elke lus, maar denk eens naar waar we zijn geweest.
+
+00:59:55.660 --> 00:59:58.480
+Alles tot nu toe, de waarschuwing, de triage, de zaak.
+
+00:59:58.640 --> 01:00:01.560
+Zelfs het duwtje in de rug gebeurt nadat iemand de actie al heeft uitgevoerd.
+
+01:00:01.740 --> 01:00:07.740
+De betere vraag is of je het risicovolle moment kunt opvangen terwijl de persoon de keuze nog maakt, nog voordat er überhaupt een waarschuwing is.
+
+01:00:08.000 --> 01:00:09.980
+Adaptieve beveiliging en beleidsduwtjes.
+
+01:00:09.980 --> 01:00:16.120
+De meeste beveiligingscontroles zijn statisch. Je schrijft een regel die voor iedereen geldt en die blijft zo totdat iemand hem verandert.
+
+01:00:16.320 --> 01:00:18.360
+Adaptieve beveiliging doorbreekt dat patroon.
+
+01:00:18.580 --> 01:00:19.240
+Zo werkt het.
+
+01:00:19.400 --> 01:00:22.740
+Een side risk management scoort mensen al op basis van hun activiteit.
+
+01:00:23.020 --> 01:00:29.140
+Adaptieve beveiliging neemt dat risiconiveau, verhoogd, matig of gering, en geeft dit dooraan dataverliespreventie.
+
+01:00:29.400 --> 01:00:32.480
+DLP past dan automatisch aan hoe strikt het voor die persoon is.
+
+01:00:32.740 --> 01:00:35.260
+Denk aan twee medewerkers die hetzelfde bestand aanraken.
+
+01:00:35.260 --> 01:00:36.880
+De een heeft een normale historie.
+
+01:00:37.100 --> 01:00:39.580
+DLP laat de actie toe, misschien met een kleine herinnering.
+
+01:00:39.580 --> 01:00:42.440
+De ander heeft net een patroon geactiveerd dat lijkt op datadiefstal.
+
+01:00:42.640 --> 01:00:45.800
+Voor die persoon wordt dezelfde actie geblokkeerd of is er eerst een schriftelijke reden nodig.
+
+01:00:46.020 --> 01:00:48.920
+Dezelfde regel op papier, maar een ander resultaat omdat de context verschilt.
+
+01:00:49.140 --> 01:00:51.160
+Dat is de verschuiving van vaste regels naar context.
+
+01:00:51.360 --> 01:00:54.060
+Het betekent ook dat de meeste mensen nooit de zware controles ervaren.
+
+01:00:54.280 --> 01:00:57.140
+Die gelden alleen voor de kleine groep wiens gedrag te scoren heeft veranderd.
+
+01:00:57.600 --> 01:00:58.640
+Risiconiveaus verlopen ook.
+
+01:00:58.880 --> 01:01:02.860
+Wanneer de activiteit afneemt, daalt het niveau en verdwijnt de strengere behandeling vanzelf.
+
+01:01:02.920 --> 01:01:06.880
+Niemand hoeft eraan te denken dit ongedaan te maken, maar je bepaalt nog steeds wat elk niveau doet.
+
+01:01:07.080 --> 01:01:08.920
+Adaptieve beveiliging kiest niet je reactie.
+
+01:01:08.920 --> 01:01:14.240
+Je stelt dit in je DLP-beleid in en je moet die instellingen afstemmen met de mensen die ook het rest van het programma hebben goedgekeurd.
+
+01:01:14.440 --> 01:01:16.340
+Nu de zachte kant van de gereedschapskist.
+
+01:01:16.520 --> 01:01:16.920
+Meldingen.
+
+01:01:17.260 --> 01:01:20.220
+DLP kan een beleidstip tonen precies daar waar iemand aan het werk is.
+
+01:01:20.380 --> 01:01:23.760
+Een korte banner in Outlook, een bericht in een bestand, een pop-up op het apparaat.
+
+01:01:23.920 --> 01:01:24.900
+Jij schrijft de tekst.
+
+01:01:25.100 --> 01:01:30.280
+Maak meldingsjablonen zodat de bewoording consistent blijft en één keer kan worden beoordeeld in plaats van voor elk beleid herschreven.
+
+01:01:30.500 --> 01:01:33.000
+Besteed aandacht aan de tekst, want dat is waar het om draait.
+
+01:01:33.160 --> 01:01:36.620
+Een tip die zegt beleidsgending gedetecteerd voelt als een beschuldiging.
+
+01:01:36.620 --> 01:01:39.380
+Een tip die zegt, dit bestand is gelabeld als vertrouwelijk.
+
+01:01:39.480 --> 01:01:41.560
+Het delen buiten het bedrijf vereist goedkeuring.
+
+01:01:41.800 --> 01:01:42.700
+Zo vraag je die aan.
+
+01:01:42.900 --> 01:01:44.940
+Voelt als een collega die naar de juiste deur wijst.
+
+01:01:45.160 --> 01:01:47.680
+Zeg wat er is gebeurd, zeg waarom en zeg wat de volgende stap is.
+
+01:01:47.840 --> 01:01:49.700
+Hou het kort genoeg om in vijf seconden te lezen.
+
+01:01:49.960 --> 01:01:52.600
+Sommige beleidsregels staan toe dat mensen met een reden een uitzondering maken.
+
+01:01:52.820 --> 01:01:56.000
+Dat is nuttig, want het legt een echte uitleg vast en laat eerlijk werk doorgaan.
+
+01:01:56.120 --> 01:01:57.660
+Het levert je bovendien data op.
+
+01:01:57.820 --> 01:02:01.720
+Als iedereen dezelfde waarschuwing om dezelfde reden negeert, dan klopt de regel niet, niet de mensen.
+
+01:02:01.720 --> 01:02:03.800
+Dus wanneer geef je een zetje en wanneer blokkeer je?
+
+01:02:04.000 --> 01:02:06.900
+Geef een zetje als de schade klein is en de persoon waarschijnlijk niet beter weet.
+
+01:02:07.040 --> 01:02:09.220
+Een vertrouwelijk bestand dat naar een bekende partner gaat.
+
+01:02:09.380 --> 01:02:11.480
+Een gedeelde link met ruimere toegang dan nodig.
+
+01:02:11.740 --> 01:02:14.420
+De kosten van een fout zijn laag en een melding lost het meeste op.
+
+01:02:14.560 --> 01:02:17.100
+Blokkeer wanneer het data betreft die je niet meer kunt terughalen.
+
+01:02:17.480 --> 01:02:21.300
+Gereguleerde gegevens, broncode, klantendatabases die naar een persoonlijk account gaan.
+
+01:02:21.500 --> 01:02:25.240
+Een onvoorzichtige klik doet blijvende schade, dus wrijving moet winnen van gemak.
+
+01:02:25.440 --> 01:02:26.540
+Blokkeer met een uitweg.
+
+01:02:26.540 --> 01:02:29.600
+Vertel mensen met wie ze contact moeten opnemen en hoe snel ze een reactie krijgen.
+
+01:02:29.780 --> 01:02:31.780
+Een harde stop zonder mogelijkheid om verder te gaan.
+
+01:02:31.940 --> 01:02:36.080
+Train personeel dan om een omweg te vinden en omwegen zijn precies wat dit programma probeert te vangen.
+
+01:02:36.320 --> 01:02:38.340
+Denk na over waarom dit ertoe doet voor vertrouwen.
+
+01:02:38.540 --> 01:02:42.640
+Correctieve maatregelen zeggen, we hebben je in de gaten gehouden, we hebben het gevonden en nu praten we.
+
+01:02:42.960 --> 01:02:47.160
+Preventieve wrijving zegt, we merkte dat je een fout wilde maken en we grepen in voordat het telde.
+
+01:02:47.340 --> 01:02:50.360
+Het eerste voelt als betrapt worden, het tweede voelt als geholpen worden.
+
+01:02:50.620 --> 01:02:54.100
+Mensen vergeven een drempel veel sneller dan een aantekening in hun personeelsdossier.
+
+01:02:54.100 --> 01:03:00.240
+De vangrails onderwijzen, elke tip is een klein lesje op het exacte moment dat het relevant is, wat beter werkt dan jaarlijkse trainingsdia's.
+
+01:03:00.360 --> 01:03:01.840
+Maar er is een addertje onder het gras.
+
+01:03:02.260 --> 01:03:05.280
+Medewerkers ervaren die meldingen alleen als hulp als ze weten waarom ze bestaan.
+
+01:03:05.440 --> 01:03:09.980
+Een banner die uit het niets verschijnt van een programma dat niemand heeft aangekondigd, lijkt erg op waar iedereen bang voor was.
+
+01:03:10.160 --> 01:03:11.880
+Dus het technische werk is nog niet klaar.
+
+01:03:12.040 --> 01:03:15.280
+Het volgende onderdeel is wat de meeste programma's overslaan, het aan mensen vertellen.
+
+01:03:15.620 --> 01:03:18.240
+Communiceer naar het personeel wat je gaat zeggen voordat je het inschakelt.
+
+01:03:18.380 --> 01:03:19.200
+Hier is een vraag.
+
+01:03:19.200 --> 01:03:21.700
+Wanneer ontdekte jouw personeel dat het programma bestaat?
+
+01:03:21.840 --> 01:03:24.960
+Als het eerlijke antwoord is toen de eerste melding afging, ben je al iets verloren.
+
+01:03:25.220 --> 01:03:27.320
+Juridisch misschien niet, maar wel op de manier die er echt toe doet.
+
+01:03:27.540 --> 01:03:30.260
+Behandel transparantie dus als een controlemechanisme, niet als een beleefdheid.
+
+01:03:30.420 --> 01:03:33.180
+Een controle, net als pseudonymisering of functiescheiding.
+
+01:03:33.380 --> 01:03:37.280
+Het beperkt hoe het programma verkeerd begrepen kan worden en hoe het programma kan afdwalen.
+
+01:03:37.480 --> 01:03:43.180
+Als je 5000 mensen hebt verteld wat je wel en niet monitort, heb je jezelf ook verteld wat je volgend jaar niet mag gaan doen.
+
+01:03:43.180 --> 01:03:48.220
+Kondig het aan voor de ingebruikname, niet tijdens de stille pilotfase en niet na het eerste incident.
+
+01:03:48.460 --> 01:03:52.100
+Vertel vooraf wat het programma inhoudt, hoe ver het reikt en waar het ophoudt.
+
+01:03:52.220 --> 01:03:53.760
+Wat vertel je de mensen nu precies?
+
+01:03:53.980 --> 01:03:55.080
+Elke keer vier dingen.
+
+01:03:55.320 --> 01:03:56.420
+Wat wordt er gecontroleerd?
+
+01:03:56.620 --> 01:03:57.440
+Wees specifiek.
+
+01:03:58.120 --> 01:04:00.220
+Bestandsactiviteit in Microsoft 365.
+
+01:04:00.540 --> 01:04:01.840
+Kopiëren naar USB-sticks.
+
+01:04:02.020 --> 01:04:02.340
+Printen.
+
+01:04:02.480 --> 01:04:03.440
+Delen buiten het bedrijf.
+
+01:04:03.620 --> 01:04:08.960
+Noem de categorieën, want jouw activiteiten klinken als alles en niemand moet het ergste scenario hoeven bedenken.
+
+01:04:09.160 --> 01:04:10.540
+Dit is waar het personeel op let.
+
+01:04:10.540 --> 01:04:13.640
+Het programma kijkt naar acties, niet naar de inhoud van berichten.
+
+01:04:13.840 --> 01:04:18.920
+Het leest je e-mails niet, luistert niet naar gesprekken, volgt je locatie niet en beoordeelt niet hoe productief je bent.
+
+01:04:19.100 --> 01:04:21.960
+Als een van deze dingen waar is in jouw tenant, zeg dat dan duidelijk.
+
+01:04:22.080 --> 01:04:25.680
+Als een van die punten niet klopt, zeg het dan niet en los het gat op voordat je iets zegt.
+
+01:04:25.900 --> 01:04:26.520
+Wie ziet het?
+
+01:04:26.720 --> 01:04:28.260
+Niet zomaar bevoegd personeel.
+
+01:04:28.780 --> 01:04:29.660
+Beschrijf de rollen.
+
+01:04:30.020 --> 01:04:32.200
+Analisten zien geanonimiseerde meldingen.
+
+01:04:32.340 --> 01:04:35.940
+Een klein onderzoeksteam kan een identiteit onthullen met een vastgelegde reden.
+
+01:04:36.160 --> 01:04:39.460
+Ouer en juridische zaken raken pas betrokken als een zaak hen bereikt.
+
+01:04:39.460 --> 01:04:47.560
+Mensen ontspannen een beetje als ze voor zich zien wie er echt kijkt, hoe lang meldingsgegevens en casusgegevens bewaard blijven en wat er gebeurt bij verwijdering.
+
+01:04:47.760 --> 01:04:54.240
+Een aantal maanden is beter dan welke geruststellende zin dan ook, want de beste feiten komen niet over als ze in een juridische kennisgeving begraven liggen.
+
+01:04:54.420 --> 01:04:57.160
+Schrijf het zoals iemand het aan de andere kant van een bureau zou zeggen.
+
+01:04:57.160 --> 01:04:59.640
+Een goede structuur verloopt in vijf korte stappen.
+
+01:04:59.840 --> 01:05:05.620
+Waarom we dit doen, waar we naar kijken, waar niet naar, wie het ziet en hoe lang, wat je kunt doen bij vragen of zorgen.
+
+01:05:06.200 --> 01:05:07.200
+Neem de eerste stap.
+
+01:05:07.360 --> 01:05:13.580
+We beheren klantgegevens, contracten en ontwerpen die echte schade zouden aanrichten als ze per ongeluk of opzettelijk het bedrijf zouden verlaten.
+
+01:05:13.820 --> 01:05:18.960
+Dit programma helpt ons ongebruikelijke patronen vroegtijdig te herkennen zodat we problemen kunnen oplossen voordat ze groeien.
+
+01:05:19.160 --> 01:05:21.000
+Geen dreiging daarin, ook geen jargon.
+
+01:05:21.000 --> 01:05:22.960
+De laatste stap is het belangrijkst.
+
+01:05:23.080 --> 01:05:28.360
+Geef een echt contactpersoon, een echt postadres en de belofte van een echt antwoord binnen een vastgesteld aantal dagen.
+
+01:05:28.540 --> 01:05:33.980
+Een programma dat zegt, stel ons alles en daarna stil blijft, heeft een open deur veranderd in een geschilderde muur.
+
+01:05:34.160 --> 01:05:36.920
+Hou de hele boodschap kort genoeg om in twee minuten te lezen.
+
+01:05:37.140 --> 01:05:41.140
+Laat de juridische taal over aan de arbeidsovereenkomst en de privacyverklaring, een link naar beide.
+
+01:05:41.360 --> 01:05:43.080
+Personeel heeft de clausulenummers niet nodig.
+
+01:05:43.300 --> 01:05:45.000
+Ze moeten weten dat ze eerlijk zijn ingelicht.
+
+01:05:45.220 --> 01:05:46.060
+Waar vertel je het nu?
+
+01:05:46.200 --> 01:05:47.180
+Eén plek is niet genoeg.
+
+01:05:47.180 --> 01:05:50.860
+Mensen missen e-mails, slaan internetpagina's over en vergeten aankondigingen tijdens algemene bijeenkomsten binnen een week.
+
+01:05:51.000 --> 01:05:52.960
+Gebruik de algemene bijeenkomst voor de hoofdlijnen.
+
+01:05:53.100 --> 01:05:58.060
+Een paar zinnen van een leider ideaal liet er dezelfde leider die het charter heeft ondertekend, met de ondernemingsraad zichtbaar ernaast.
+
+01:05:58.220 --> 01:05:59.580
+Die combinatie weegt zwaar.
+
+01:05:59.740 --> 01:06:01.260
+Het zegt dat dit je niet is opgelegd.
+
+01:06:01.360 --> 01:06:03.240
+Het is afgesproken met je vertegenwoordigers.
+
+01:06:03.520 --> 01:06:07.400
+Zet de volledige uitleg op intranet op een pagina die mensen kunnen terugvinden en die je actueel houdt.
+
+01:06:07.760 --> 01:06:08.080
+Gedateerd.
+
+01:06:08.260 --> 01:06:11.200
+Als er iets verandert, werkt de pagina dan bij en noteer wat er is veranderd.
+
+01:06:11.360 --> 01:06:12.520
+Voeg het toe aan de onboarding.
+
+01:06:17.180 --> 01:06:20.560
+Wat je ze later vertelt, voelt als een verrassing, verwerk het daarom in je beleidsupdates.
+
+01:06:20.780 --> 01:06:24.440
+Wanneer het beleid voor acceptabel gebruik verandert, verandert de programmaomschrijving mee.
+
+01:06:24.640 --> 01:06:29.520
+Als die twee documenten uit elkaar lopen, merkt het personeel dat en gaan ze ervan uit dat de kloof opzettelijk is.
+
+01:06:29.720 --> 01:06:31.460
+Maar let op iets bij al deze kanalen.
+
+01:06:31.700 --> 01:06:32.800
+Ze zenden alleen uit.
+
+01:06:33.040 --> 01:06:36.240
+Ze bereiken iedereen één keer op dezelfde manier en daarna wordt het stil.
+
+01:06:36.400 --> 01:06:37.660
+De vragen worden niet stil.
+
+01:06:37.880 --> 01:06:41.940
+Die duiken een week later op in de gang, tijdens een één-op-één gesprek of bij een kopkoffie.
+
+01:06:41.940 --> 01:06:43.680
+Hé, houd dit ding mij in de gaten?
+
+01:06:43.900 --> 01:06:46.820
+En de persoon die die vraag krijgt, is niet het communicatieteam.
+
+01:06:46.820 --> 01:06:49.000
+Het is een manager die daar staat zonder script.
+
+01:06:49.260 --> 01:06:51.760
+Dat is waar de boodschap standhoudt of juist uit elkaar valt.
+
+01:06:51.980 --> 01:06:54.400
+Train managers an hour voor lastige gesprekken.
+
+01:06:54.640 --> 01:06:57.440
+Denk na over wat een manager weet op de dag dat het programma live gaat.
+
+01:06:57.640 --> 01:07:00.400
+Waarschijnlijk wat er tijdens de algemene vergadering is gezegd, misschien iets meer.
+
+01:07:00.580 --> 01:07:03.340
+Ze weten niet welke indicatoren aanstaan of wie de meldingen leest.
+
+01:07:03.480 --> 01:07:07.080
+En de vragen die op hun bureau belanden, zijn precies degene die die antwoorden nodig hebben.
+
+01:07:07.300 --> 01:07:09.440
+Bereid ze dus voor voor de aankondiging, niet erna.
+
+01:07:09.440 --> 01:07:15.020
+Een korte briefing van maximaal 30 minuten, met de samenvatting van het charter, de kernboodschap en een A4 met antwoorden.
+
+01:07:15.260 --> 01:07:17.260
+Geef ze dan een nummer om te bellen als ze vastlopen.
+
+01:07:17.440 --> 01:07:20.420
+Een manager die kan zeggen, laat me dat uitzoeken en ik kom bij je terug, is prima.
+
+01:07:20.640 --> 01:07:22.520
+Een manager die maar wat gokt, is een probleem.
+
+01:07:22.720 --> 01:07:24.980
+Laten we de twee vragen nemen die als eerste zullen komen.
+
+01:07:25.220 --> 01:07:26.440
+Houden jullie mij in de gaten?
+
+01:07:26.880 --> 01:07:28.540
+Een goed antwoord is kort en waar.
+
+01:07:28.760 --> 01:07:30.940
+Iets als, nee, niemand kijkt persoonlijk mee.
+
+01:07:31.160 --> 01:07:36.360
+Het programma zoekt naar ongebruikelijke patronen en bestandsactiviteit, en kijkt alleen naar wat het bedrijf heeft aangekondigd.
+
+01:07:36.360 --> 01:07:38.420
+Meldingen tonen een code in plaats van een naam.
+
+01:07:38.580 --> 01:07:41.620
+Hier is de pagina die het uitlegt, en hier kun je terecht als je meer wilt weten.
+
+01:07:41.840 --> 01:07:42.940
+Merk op wat dat antwoord doet.
+
+01:07:43.140 --> 01:07:44.600
+Het vertelt wat het programma is.
+
+01:07:44.800 --> 01:07:45.760
+Het wijst naar een bron.
+
+01:07:45.960 --> 01:07:49.060
+Het biedt een volgende stap en belooft niets wat het programma niet kan waarmaken.
+
+01:07:49.260 --> 01:07:54.600
+Als je instellingen een uitzondering bevatten, zoals een prioriteitsgroep of een vertrekkende gebruiker, moet het script daar eerlijk over zijn.
+
+01:07:54.780 --> 01:07:58.060
+Een geruststelling die onjuist blijkt te zijn, is erger dan helemaal geen geruststelling.
+
+01:07:58.260 --> 01:07:59.620
+Het tweede punt is lastiger.
+
+01:07:59.880 --> 01:08:00.980
+Waarom ben ik gemarkeerd?
+
+01:08:01.180 --> 01:08:04.020
+Nu praat de manager met iemand die mogelijk een dossier heeft gehad.
+
+01:08:04.020 --> 01:08:05.120
+En dit is de regel.
+
+01:08:05.120 --> 01:08:07.740
+De manager weet het meestal niet en zou dat ook niet moeten weten.
+
+01:08:08.180 --> 01:08:10.840
+Waarschuwingen en dossierdetails blijven binnen het onderzoeksteam.
+
+01:08:10.980 --> 01:08:14.320
+Het antwoord is dus ik heb geen toegang tot die informatie en ik ga niet gissen.
+
+01:08:14.500 --> 01:08:17.600
+Als er contact met je is opgenomen, heb je het recht om te begrijpen waarom.
+
+01:08:17.820 --> 01:08:20.960
+Laat me je doorverbinden met ouwer, zij kunnen je vertellen wat de procedure is.
+
+01:08:21.160 --> 01:08:25.400
+Dat klinkt keel op papier, maar het is het eerlijke antwoord en het beschermt de persoon die de vraag stelt.
+
+01:08:25.600 --> 01:08:29.340
+Een manager die gaat improviseren zegt vaak, ik denk dat het door die USB kwam.
+
+01:08:29.340 --> 01:08:33.760
+En nu circuleert een halfslachtige gok als een feit, wat leidt tot wat managers nooit mogen doen.
+
+01:08:33.980 --> 01:08:34.440
+Drie dingen.
+
+01:08:34.440 --> 01:08:38.400
+Speculeer nooit, niet in een één-op-één gesprek, niet bij het koffiezetapparaat, niet in een bericht.
+
+01:08:38.560 --> 01:08:43.340
+Ik hoorde dat Sam gemarkeerd was is een zin die een carrière kan beëindigen, zelfs als het niet waar is, en zeker als het niet waar is.
+
+01:08:43.560 --> 01:08:44.500
+Maak niets openbaar.
+
+01:08:44.720 --> 01:08:51.840
+Als een manager leert dat er een dossier is, bijvoorbeeld omdat ouwer input nodig heeft, blijft die kennis bij hen, niet bij het team, niet bij andere managers, niet bij vrienden van de persoon.
+
+01:08:52.060 --> 01:08:55.100
+Leg een geheimhoudingsplicht schriftelijk vast en laat managers deze ondertekenen.
+
+01:08:55.280 --> 01:08:56.360
+En vergeld nooit iets.
+
+01:08:56.360 --> 01:08:57.920
+Een markering is nog geen oordeel.
+
+01:08:58.060 --> 01:09:01.400
+Iemand die gemarkeerd en vervolgens vrijgepleit is, mag geen verandering merken in hoe hij behandeld wordt.
+
+01:09:01.580 --> 01:09:05.000
+Geen koelere toon, geen gemist project, geen stiekeme opmerking in een beoordeling.
+
+01:09:05.180 --> 01:09:12.240
+Als een werknemer later gelooft dat dit wel is gebeurd, moeten ze dat kunnen melden, en de manager moet weten dat dat gedrag onderzocht zal worden als elke andere inbreuk.
+
+01:09:12.400 --> 01:09:14.000
+Dat is dus de andere helft van de training.
+
+01:09:14.280 --> 01:09:15.720
+Waar kunnen bezorgde mensen terecht?
+
+01:09:16.020 --> 01:09:18.100
+Bouw de paden voordat de eerste klacht binnenkomt.
+
+01:09:18.200 --> 01:09:22.660
+Een werknemer met een zorg over het programma of de afhandeling van een dossier moet minstens twee routes hebben.
+
+01:09:22.660 --> 01:09:31.960
+Eén binnen ouwer naar een specifieke functie en één buiten de hiërarchische lijn, meestal de functionaris, gegevensbescherming of de ondernemingsraad, omdat sommige mensen hun zorg niet willen uiten bij dezelfde afdeling die hun dossier behandelde.
+
+01:09:32.140 --> 01:09:34.060
+Leg vast hoe snel elke route antwoord geeft.
+
+01:09:34.300 --> 01:09:36.680
+Vijf werkdagen is redelijk voor een eerste reactie.
+
+01:09:37.080 --> 01:09:40.600
+Registreer elke zorg en rapporteer aantallen en thema's aan de stuurgroep.
+
+01:09:40.660 --> 01:09:45.320
+Als drie mensen in een maand dezelfde vraag stellen, bevat je communicatie een gat, en dat is belangrijk om te weten.
+
+01:09:45.540 --> 01:09:47.760
+Train ouwer voor diezelfde momenten met meer diepgang.
+
+01:09:48.000 --> 01:09:49.640
+Zij zullen de lastige gesprekken voeren.
+
+01:09:49.640 --> 01:09:55.840
+Geef ze een leidraad voor afhandeling, een manier om juridische zaken vroegtijdig in te schakelen en een duidelijke lijn over wat ze met de werknemer kunnen delen en wanneer.
+
+01:09:55.960 --> 01:09:59.280
+Maar zelfs met alle scripts op hun plek, is er een probleem dat dit alles niet raakt.
+
+01:09:59.460 --> 01:10:06.220
+Het beste gesprek ter wereld valt in duigen als de persoon zegt, ik kopieerde alleen een bestand voor een klant, en de waarschuwing daarachter was het nooit waard om te melden.
+
+01:10:06.620 --> 01:10:09.580
+Communicatie kan een slecht signaal niet repareren, alleen bijsturen kan dat.
+
+01:10:09.760 --> 01:10:12.620
+Ruis bijsturen, waarom waarschuwingsmoeheid, vertrouwen dood.
+
+01:10:12.760 --> 01:10:14.620
+Elke fout positieve melding kost dubbel.
+
+01:10:14.820 --> 01:10:16.400
+De eerste kosten zijn makkelijk te zien.
+
+01:10:16.400 --> 01:10:21.100
+Een analist opent de melding, leest de tijdlijn, controleert de bestanden en vindt iemand die gewoon zijn werk doet.
+
+01:10:21.300 --> 01:10:22.500
+Dat is 15 minuten weg.
+
+01:10:22.820 --> 01:10:26.940
+Vermenigvuldig dat met een paar honderd meldingen per week en je hebt een volledig salarisverbrand aan het lezen van alle daags werk.
+
+01:10:27.080 --> 01:10:29.020
+De tweede kostenpost is trager en erger.
+
+01:10:29.280 --> 01:10:33.060
+Analisten leren na de veertigste lege melding op rij dat ze stoppen met nauwkeurig lezen.
+
+01:10:33.260 --> 01:10:36.540
+Ze scannen, ze verwerpen en ze vertrouwen de wachtrij elke dag minder.
+
+01:10:36.800 --> 01:10:43.280
+Dan arriveert de ene echte gebeurtenis tussen twee ongevaarlijke in, en die krijgt dezelfde blik van een halve seconde als alles eromheen.
+
+01:10:43.280 --> 01:10:45.840
+En er is een derde partij in dit alles, de werknemer.
+
+01:10:46.100 --> 01:10:53.080
+Zelfs als niemand het hen vertelt, betekent een fout positieve melding nog steeds dat iemand hun activiteit opvroeg, hun week bestudeerde en besloot of ze er verdacht uitzagen.
+
+01:10:53.280 --> 01:10:58.060
+Wanneer het hen toch bereikt via een onhandige vraag van een manager of een onzinnige aanwijzing, is de schade reëel.
+
+01:10:58.280 --> 01:11:00.780
+Zij horen, je werd in de gaten gehouden en het toezicht was onterecht.
+
+01:11:01.040 --> 01:11:02.640
+Dat is een lastig punt om terug te draaien.
+
+01:11:02.840 --> 01:11:04.360
+De schruis is geen detail in de afstelling.
+
+01:11:04.560 --> 01:11:07.460
+Het is hetgeen dat stilletjes een eerlijk programma in een oneerlijk programma verandert.
+
+01:11:07.620 --> 01:11:09.740
+Hoe moet je de eerste twee weken aan meldingen nu lezen?
+
+01:11:09.740 --> 01:11:12.920
+Niet als een oordeel over je mensen, maar als een diagnose van je instellingen.
+
+01:11:13.080 --> 01:11:16.240
+Denk na over wat een vloedgolf aan meldingen in week 1 je eigenlijk vertelt.
+
+01:11:16.440 --> 01:11:19.020
+Het vertelt je bijna nooit dat je bedrijf vol zit met dieven.
+
+01:11:19.220 --> 01:11:24.960
+Het vertelt je dat je drempelwaarden niet overeen komen met hoe je bedrijf echt werkt en dat je indicatoren normale gewoonten opvangen.
+
+01:11:25.180 --> 01:11:30.100
+Als 40% van de meldingen uit één afdeling komt, heb je niet 40% van het wangedrag van een afdeling gevonden.
+
+01:11:30.320 --> 01:11:32.640
+Je hebt een werkstroom gevonden die de engine niet begrijpt.
+
+01:11:32.880 --> 01:11:35.340
+Sorteer dus de eerste lichting voordat je er ook maar iets over oordeelt.
+
+01:11:35.540 --> 01:11:38.800
+Groepeer meldingen per indicator, per team en per betrokken bestenslocaties.
+
+01:11:38.800 --> 01:11:39.800
+Zoek naar clusters.
+
+01:11:40.040 --> 01:11:42.680
+Een cluster betekent een oorzaak en een oorzaak betekent een oplossing.
+
+01:11:42.880 --> 01:11:47.320
+Een handvol verspreiden, vreemde meldingen over vele teams heen is een ander beeld en dat is het beeld dat de moeite waard is om goed te bekijken.
+
+01:11:47.480 --> 01:11:49.720
+Vervolgens onderneem je actie op basis van wat de clusters je laten zien.
+
+01:11:49.880 --> 01:11:51.300
+Er zijn drie knoppen om aan te draaien.
+
+01:11:51.460 --> 01:11:52.520
+Pas drempelwaarden aan.
+
+01:11:52.720 --> 01:11:58.660
+Als een indicator afgaat bij normale volumes, verhoog dan de grens of schakel over naar een vergelijking van elke persoon met hun eigen geschiedenis.
+
+01:11:58.800 --> 01:12:01.200
+Kijk daarna de volgende week of de cluster kleiner wordt.
+
+01:12:01.440 --> 01:12:03.100
+Sluit goedgekeurde workflows uit.
+
+01:12:03.360 --> 01:12:06.220
+Sommige activiteiten zijn goedgekeurd, verwacht en herhaaldelijk.
+
+01:12:06.220 --> 01:12:10.840
+Een financieel team dat rapporten naar de accountant stuurt, een ontwerpteam dat bestanden naar een drukker verstuurt.
+
+01:12:11.020 --> 01:12:17.220
+Informeer het beleid hierover via domeinuitsluitingen, vertrouwde locaties of afgebakende groepen, zodat goedgekeurd werk niet langer op datalekken lijkt.
+
+01:12:17.340 --> 01:12:21.960
+En noteer wie elke uitsluiting heeft goedgekeurd, want een uitsluiting is ook een gat en gaten hebben eigenaren nodig.
+
+01:12:22.160 --> 01:12:23.240
+Snoei een indicatoren.
+
+01:12:23.480 --> 01:12:27.960
+Als een indicator vooral ruis produceert en bijna geen bevestigde gevallen, schakel hem dan uit voor dat beleid.
+
+01:12:28.160 --> 01:12:31.540
+Minder indicatoren met een duidelijk doel zijn beter dan een volledige set die niemand kan uitleggen.
+
+01:12:31.540 --> 01:12:35.200
+Je kunt er altijd weer in inschakelen, maar je kunt duizend zinloze meldingen niet ongedaan maken.
+
+01:12:35.420 --> 01:12:36.900
+Waar komt die ruis meestal vandaan?
+
+01:12:37.040 --> 01:12:38.780
+Vier bronnen duiken telkens weer op.
+
+01:12:38.960 --> 01:12:44.460
+Bulks synchronisatie clients, OneDrive synchronisatie of een externe tool die duizenden bestanden in één keer naar een laptop kopieert.
+
+01:12:44.660 --> 01:12:46.740
+Voor de engine ziet dat eruit als een massale download.
+
+01:12:46.960 --> 01:12:49.260
+Voor de persoon was het gewoon dinsdag en een nieuw apparaat.
+
+01:12:49.460 --> 01:12:53.020
+Backups, geplande taken die enorme hoeveelheden data op een vast ritme uitlezen.
+
+01:12:53.020 --> 01:12:57.300
+Ze zijn voorspelbaar, saai en activeren telkens volume indicatoren tenzij je ze uitsluit.
+
+01:12:57.500 --> 01:13:01.580
+Migraties, het verplaatsen van een mailbox, een sharepoint herstructurering, het opschonen van een fileshare.
+
+01:13:01.760 --> 01:13:03.980
+De activiteit is enorm en volledig legitiem.
+
+01:13:04.160 --> 01:13:08.020
+Als er tijdens je pilot een migratie plaatsvindt, zullen je cijfers je wekenlang misleiden.
+
+01:13:08.220 --> 01:13:14.360
+En goedgekeurde files hares, partner portals, gedeelde projectruimtes met externe leveranciers, bureaumappen.
+
+01:13:14.520 --> 01:13:17.120
+Het delen is echt en de zakelijke behoefte is dat ook.
+
+01:13:17.280 --> 01:13:20.500
+Elk van deze is een patroon dat je kunt benoemen, afbakenen en documenteren.
+
+01:13:20.500 --> 01:13:24.180
+Geen daarvan zou ooit bij een menselijke onderzoeker terecht moeten komen als een verdachte situatie.
+
+01:13:24.320 --> 01:13:25.800
+Maar merk op wat we zojuist hebben gedaan.
+
+01:13:25.980 --> 01:13:29.140
+We hebben handmatig ruis verholpen in een uitbarsting tijdens een pilot die maar één keer werkt.
+
+01:13:29.300 --> 01:13:34.000
+Het bedrijf blijft echter veranderen, nieuwe tools arriveren, teams reorganiseren, projecten beginnen en eindigen.
+
+01:13:34.220 --> 01:13:37.800
+En de schone wachtrij van vorige maand drijft terug naar Garel zonder dat iemand instellingen aanpast.
+
+01:13:37.980 --> 01:13:40.000
+Dus tuning kan geen project zijn dat je afrondt.
+
+01:13:40.120 --> 01:13:44.540
+Het heeft een methode nodig die je volgens een schema kunt herhalen met cijfers en een logboek van elke wijziging.
+
+01:13:44.700 --> 01:13:46.880
+Een tuning, kadans en statistieken die ertoe doen.
+
+01:13:47.100 --> 01:13:48.860
+Bepaal een ritme en zet het in de agenda.
+
+01:13:48.860 --> 01:13:54.840
+Evalueer in de eerste weken wekelijks, niet als gunst aan jezelf, maar omdat de inrichting nog op manieren fout is die je nog niet ziet.
+
+01:13:55.220 --> 01:13:59.740
+Drempelwaarde zijn gissingen, uitsluitingen ontbreken en de wachtrij leert je om de paar dagen iets nieuws.
+
+01:13:59.920 --> 01:14:04.920
+Een wekelijkse sessie van een uur met de analisten en iemand van privacy voorkomt dat die lessen zich opstapelen.
+
+01:14:05.160 --> 01:14:07.580
+Zodra de cijfers stabiel zijn, stap je over op maandelijks.
+
+01:14:07.740 --> 01:14:08.920
+Hoe weet je dat ze stabiel zijn?
+
+01:14:09.080 --> 01:14:10.780
+Het aantal meldingen schommelt niet meer.
+
+01:14:10.780 --> 01:14:16.080
+Het percentage bevestigde meldingen blijft enkele cycli gelijk en analisten zeggen niet elke maandag meer dat iets nieuws is.
+
+01:14:16.240 --> 01:14:22.100
+Op dat punt volstaat een maandelijkse evaluatie met een korte check na grote wijzigingen, zoals een fusie, migratie of nieuwe tool.
+
+01:14:22.300 --> 01:14:23.940
+Maar laat het ritme niet volledig los.
+
+01:14:24.240 --> 01:14:27.400
+Programma's die niet meer evalueren, blijven niet stabiel, ze verslappen.
+
+01:14:27.620 --> 01:14:28.940
+Waar kijk je nu eigenlijk naar?
+
+01:14:29.140 --> 01:14:30.840
+Vier cijfers zijn het belangrijkst.
+
+01:14:31.260 --> 01:14:34.560
+Meldingsvolume, hoeveel meldingen per beleid, per indicator, per week.
+
+01:14:34.700 --> 01:14:35.720
+Dit is je ruiskaart.
+
+01:14:35.720 --> 01:14:38.920
+Een plotselinge stijging heeft bijna altijd een oorzaak buiten het team.
+
+01:14:39.100 --> 01:14:42.980
+Een nieuwe sync client, een projectlancering, een wijziging in de hour feed.
+
+01:14:43.140 --> 01:14:46.980
+Een langzame stijging over maanden betekent meestal een drempelwaarde die niet meer bij de business past.
+
+01:14:48.060 --> 01:14:48.460
+Bevestigingspercentage.
+
+01:14:48.720 --> 01:14:51.320
+Welk deel van de door analisten gelezen meldingen leidde tot een case?
+
+01:14:51.520 --> 01:14:53.540
+Dit vertelt je of het beleid de kosten waard is.
+
+01:14:53.720 --> 01:14:57.100
+Een percentage bij nul betekent dat je analisten betaalt voor het lezen van regulier werk.
+
+01:14:57.240 --> 01:14:59.800
+Een heel hoog percentage verdient een ander soort argwaan.
+
+01:14:59.980 --> 01:15:04.600
+Of het beleid is strak en doelgericht, of je analisten bevestigen zaken om de wachtrij te verantwoorden.
+
+01:15:04.600 --> 01:15:06.200
+Bekijk beide mogelijkheden.
+
+01:15:06.360 --> 01:15:07.220
+Triage je tijd.
+
+01:15:07.460 --> 01:15:10.760
+Hoe lang duurt het van melding tot eerste besluit uitgesplitst naar ernst?
+
+01:15:11.060 --> 01:15:13.820
+Dit is waar de eerder gestelde serviceniveaus worden getoetst.
+
+01:15:14.000 --> 01:15:18.320
+Als meldingen met hoge prioriteit drie dagen blijven liggen, is dat geen detail om te negeren.
+
+01:15:18.460 --> 01:15:21.340
+Het is een probleem met de bezetting of workflow dat iemand moet oplossen.
+
+01:15:21.540 --> 01:15:22.660
+En cases per resultaat.
+
+01:15:22.800 --> 01:15:26.420
+Hoeveel eindigt een ingeenactie, een zetje, een gesprek met een manager of een formeel proces?
+
+01:15:26.740 --> 01:15:28.500
+Dit is het proportionaliteitcijfer.
+
+01:15:28.700 --> 01:15:31.420
+Het laat zien of de ladder werkt volgens de gemaakte afspraken.
+
+01:15:31.420 --> 01:15:35.900
+Als formele processen kwartaal na kwartaal toenemen, vraag dan waarom voordat iemand
+
+01:15:35.900 --> 01:15:37.500
+veert hoe effectief het programma is.
+
+01:15:37.700 --> 01:15:39.280
+Vier cijfers, één pagina.
+
+01:15:39.500 --> 01:15:43.420
+Weer sta de drang om een dashboard met 40 tegels te bouwen, want niemand leest die en
+
+01:15:43.420 --> 01:15:45.100
+wat ze wel lezen wordt uit zijn verband gerukt.
+
+01:15:45.340 --> 01:15:46.320
+Wie ziet die pagina?
+
+01:15:46.520 --> 01:15:49.960
+Meer mensen dan de analist die rapporteert aan de ondernemingsraad en de stuurgroep is
+
+01:15:49.960 --> 01:15:51.540
+geen eenmalige overdracht bij Livegang.
+
+01:15:51.720 --> 01:15:55.360
+Het is een doorlopende taak en dat moet zo in de ondernemingsovereenkomst worden vastgelegd.
+
+01:15:55.460 --> 01:15:58.040
+Een kwartaalrapportage werkt voor de meeste organisaties.
+
+01:15:58.040 --> 01:16:02.880
+Alleen geaggregeerde cijfers, volumes, tarieven, resultaten, responstijden en een korte lijst
+
+01:16:02.880 --> 01:16:04.000
+van wat er is veranderd en waarom.
+
+01:16:04.180 --> 01:16:07.120
+Geen namen, geen casusdetails, niets dat een persoon identificeerbaar maakt.
+
+01:16:07.320 --> 01:16:08.800
+Dat rapport vervult twee functies.
+
+01:16:08.980 --> 01:16:12.160
+Het stelt de raad in staat om te bevestigen dat het programma nog steeds lijkt op het overeengekomen
+
+01:16:12.160 --> 01:16:14.920
+plan en het geeft de stuurgroep een reden om een kritische vraag te stellen zolang het
+
+01:16:14.920 --> 01:16:16.200
+nog goedkoop is om deze te beantwoorden.
+
+01:16:16.380 --> 01:16:20.600
+Als de raad pas in de wandelgangen van een medewerker over een wijziging hoort, is het kwaad al geschiet
+
+01:16:20.600 --> 01:16:22.760
+en maakt het niet meer uit hoe goed de argumentatie was.
+
+01:16:22.760 --> 01:16:26.720
+Dat brengt ons bij het verslag dat dit alles samenbrengt, het logboek voor beleidswijzigingen.
+
+01:16:26.880 --> 01:16:30.520
+Elke aanpassing wordt genoteerd, een drempelwaarde die verhoogd wordt, een indicator die wordt
+
+01:16:30.520 --> 01:16:34.640
+uitgeschakeld, een domein dat aan een uitsluitingslijst wordt toegevoegd, een nieuwe groep die aan een
+
+01:16:34.640 --> 01:16:35.960
+beleidsbereik wordt toegevoegd.
+
+01:16:36.160 --> 01:16:37.920
+Voor elk item zijn er vier velden.
+
+01:16:38.180 --> 01:16:41.000
+Wat is veranderd, wanneer, wie heeft het goedgekeurd en waarom?
+
+01:16:41.240 --> 01:16:44.220
+Eén zin voor het waarom is genoeg, zolang het maar eerlijk is.
+
+01:16:44.720 --> 01:16:48.040
+Downloadgrens verhoogd voor het ontwerpteam nadat een reeks van 60 meldingen werd herleidt naar
+
+01:16:48.040 --> 01:16:51.120
+de workflow van een goedgekeurde printleverancier is een goed item.
+
+01:16:51.120 --> 01:16:52.480
+Bijstelling is dat niet.
+
+01:16:52.660 --> 01:16:54.440
+Het logboek is om drie redenen van belang.
+
+01:16:54.620 --> 01:16:57.940
+Het maakt bijstellingen herhaalbaar omdat de volgende persoon kan zien wat er is geprobeerd
+
+01:16:57.940 --> 01:16:58.940
+en wat het resultaat was.
+
+01:16:59.140 --> 01:17:02.900
+Het beschermt je bij een audit of geschil omdat je kunt aantonen dat elke wijziging een reden
+
+01:17:02.900 --> 01:17:04.420
+had en het legt afwijkingen bloot.
+
+01:17:04.560 --> 01:17:07.560
+Als je het logboek na een jaar leest en 15 uitsluitingen ziet waar niemand van weet wie
+
+01:17:07.560 --> 01:17:10.320
+erom gevraagd heeft, dan heb je een probleem gevonden dat opgelost moet worden.
+
+01:17:10.480 --> 01:17:13.160
+Een logboek maakt stille wijzigingen ook onmogelijk om te verdedigen.
+
+01:17:13.380 --> 01:17:15.220
+Dat klinkt als een last, maar het is een geschenk.
+
+01:17:15.420 --> 01:17:16.800
+Stel nu dat je dit allemaal hebt gedaan.
+
+01:17:16.800 --> 01:17:20.500
+Het wekelijkse ritme, de vier cijfers, de raadsrapportages, het logboek, het programma
+
+01:17:20.500 --> 01:17:23.020
+is goed geconfigureerd, de ruis is verminderd en de wachtrij ziet er gezond uit.
+
+01:17:23.220 --> 01:17:25.300
+Dat is nog steeds niet waar programma's meestal falen.
+
+01:17:25.460 --> 01:17:26.560
+De tool faalt zelden.
+
+01:17:26.780 --> 01:17:30.880
+Wat faalt, is alles daaromheen, langzaam maar zeker, naarmate de mensen die het beheren
+
+01:17:30.880 --> 01:17:34.660
+veranderen, om meer vragen en de output gaan gebruiken voor iets waarvoor het nooit bedoeld
+
+01:17:34.660 --> 01:17:34.920
+was.
+
+01:17:35.580 --> 01:17:35.980
+Faalmodie.
+
+01:17:36.160 --> 01:17:37.780
+Hoe goede programma's slecht kunnen worden.
+
+01:17:38.180 --> 01:17:39.920
+Programma's falen zelden op de eerste dag.
+
+01:17:40.080 --> 01:17:43.300
+Ze falen in het tweede jaar, stilletjes, waarbij elke individuele stap redelijk lijkt.
+
+01:17:43.300 --> 01:17:45.780
+Neem de eerste, scoopvergroting naar prestatiemanagement.
+
+01:17:45.940 --> 01:17:48.340
+Het begint met een terechte vraag van een afdelingshoofd.
+
+01:17:48.420 --> 01:17:50.040
+Je ziet al wie er actief is in de bestanden.
+
+01:17:50.220 --> 01:17:52.520
+Kunnen we dat gebruiken om te zien wie er echt aan het werk is?
+
+01:17:52.700 --> 01:17:53.600
+Klinkt praktisch.
+
+01:17:53.800 --> 01:17:54.960
+De data is aanwezig.
+
+01:17:55.160 --> 01:17:56.160
+De tool is betaald.
+
+01:17:56.340 --> 01:17:58.100
+Het verzoek komt van iemand uit de directie.
+
+01:17:58.280 --> 01:17:59.660
+Maar kijk naar wat er is veranderd.
+
+01:17:59.780 --> 01:18:03.360
+Het programma was bedoeld voor één doel, de skante omgang met gevoelige gegevens opsporen.
+
+01:18:03.560 --> 01:18:06.000
+Nu wordt er gevraagd om mensen te rangschikken op basis van hun output.
+
+01:18:06.220 --> 01:18:08.920
+Andere vraag, andere schade, andere juridische basis.
+
+01:18:09.340 --> 01:18:12.220
+Doelbinding schuift niet zomaar op omdat het dashboard al open staat.
+
+01:18:12.220 --> 01:18:16.140
+En zodra medewerkers weten dat bestandsactiviteit in een beoordelingsgesprek belandt, zien ze
+
+01:18:16.140 --> 01:18:17.440
+die twee doelen niet meer los van elkaar.
+
+01:18:17.660 --> 01:18:20.080
+Ze zullen aannemen dat het hele programma daar altijd al over ging.
+
+01:18:20.260 --> 01:18:23.220
+Dus het antwoord op dat verzoek moet zwart op wit staan voordat iemand het vraagt.
+
+01:18:23.420 --> 01:18:24.500
+Geen oordeel per geval.
+
+01:18:24.720 --> 01:18:27.420
+Een regel in het handvest, herhaalt in de ondernemingsovereenkomst.
+
+01:18:27.620 --> 01:18:30.220
+Deze data wordt nooit gebruikt voor prestaties, aanwezigheid of productiviteit.
+
+01:18:30.940 --> 01:18:33.720
+En een aangewezen persoon die nee, zegt met de bevoegdheid om dat te doen.
+
+01:18:33.900 --> 01:18:35.560
+De tweede fout is sluipende toegang.
+
+01:18:35.760 --> 01:18:37.600
+Niemand geeft in één keer honderd rechten weg.
+
+01:18:37.600 --> 01:18:41.320
+Het is één extra lezer voor een gevoelige zaak omdat de directeur op de hoogte wil blijven.
+
+01:18:41.500 --> 01:18:44.460
+Daarna een analistenrol voor een security engineer die dat handig vindt.
+
+01:18:44.560 --> 01:18:47.340
+Vervolgens een manager die alleen even snel naar één melding wil kijken.
+
+01:18:47.560 --> 01:18:49.360
+Elk verzoek is klein en heeft een verhaal.
+
+01:18:49.520 --> 01:18:51.860
+En elk verzoek wordt in ongeveer een minuut goedgekeurd.
+
+01:18:52.080 --> 01:18:55.380
+Tel het op na 18 maanden en het model dat je aan de ondernemingsraad toonde,
+
+01:18:55.620 --> 01:18:58.140
+een handvol mensen met beperkte rollen, bestaat niet meer.
+
+01:18:58.360 --> 01:19:02.060
+Dertig mensen kunnen nu dingen zien en niemand kan zeggen waarom de meesten dat nog steeds kunnen.
+
+01:19:02.240 --> 01:19:03.820
+De oplossing is saai en werkt.
+
+01:19:03.820 --> 01:19:07.540
+Elke roltoewijzing krijgt een eigenaar, een reden en een vervaldatum.
+
+01:19:07.660 --> 01:19:10.000
+Iedereen die vraagt om inzicht beantwoordt één vraag.
+
+01:19:10.220 --> 01:19:12.500
+Welk besluit kun je niet nemen zonder deze informatie?
+
+01:19:12.720 --> 01:19:15.940
+En eens per kwartaal wordt de lijst vergeleken met die in de overeenkomst.
+
+01:19:16.120 --> 01:19:19.960
+Als ze niet overeen komen, klopt er één niet en laat dat dan liever niet de overeenkomst zijn.
+
+01:19:20.200 --> 01:19:22.220
+Ten derde, stille beleidswijzigingen.
+
+01:19:22.440 --> 01:19:25.460
+Dit richt de meeste schade aan en ziet er zelden uit als wangedrag.
+
+01:19:25.620 --> 01:19:28.420
+Een analist zet een nieuwe indicator aan omdat het logisch lijkt.
+
+01:19:28.620 --> 01:19:31.860
+Iemand voegt een groep toe aan het toepassingsgebied van een beleid tijdens een reorganisatie.
+
+01:19:31.860 --> 01:19:34.560
+De drempelwaarde wordt verlaagd omdat de wachtrij te rustig leek.
+
+01:19:34.640 --> 01:19:37.400
+Elke wijziging wordt te goedertrouw gedaan door iemand die competent is.
+
+01:19:37.560 --> 01:19:40.080
+Maar de ondernemingsraad ging akkoord met een specifieke opzet.
+
+01:19:40.240 --> 01:19:44.000
+Als de live configuratie afwijkt van wat ze hebben getekend, werk je buiten de overeenkomst.
+
+01:19:44.140 --> 01:19:45.100
+Ook al was dat niet de bedoeling.
+
+01:19:45.280 --> 01:19:49.360
+En wanneer het uitkomt, meestal door een klacht van een werknemer, is de indicator niet het probleem.
+
+01:19:49.520 --> 01:19:51.940
+Het probleem is dat je de regels hebt veranderd zonder dat te zeggen.
+
+01:19:52.180 --> 01:19:54.960
+Vertrouwen opbouwen duurt lang, maar breken kost slechts één e-mail.
+
+01:19:55.120 --> 01:19:58.100
+Dus het wijzigingenlogboek waar we het over hadden, is niet alleen een hulpmiddel voor fine-tuning.
+
+01:19:58.100 --> 01:20:00.740
+Het is het ding dat voorkomt dat stille wijzigingen stilblijven.
+
+01:20:00.900 --> 01:20:05.460
+Bepaal welke wijzigingen goedkeuring vereisen voordat ze plaatsvinden en welke slechts een vermelding in het kwartaalverslag behoeven,
+
+01:20:05.660 --> 01:20:07.900
+en hou je daaraan, zelfs als de wijziging onbeduidend lijkt.
+
+01:20:08.060 --> 01:20:12.540
+De vierde tekortkoming ligt bij de mensen die de output lezen en de score van het instrument als een vonnis beschouwen.
+
+01:20:12.700 --> 01:20:14.860
+Een risicoscore is een rangschikking van patronen.
+
+01:20:14.980 --> 01:20:18.340
+Het zegt dat deze activiteit lijkt op de activiteit van mensen die later schade hebben aangericht.
+
+01:20:18.500 --> 01:20:20.560
+Het zegt niet dat deze persoon iets verkeerd heeft gedaan.
+
+01:20:20.780 --> 01:20:22.500
+Maar cijfers hebben een vreemde autoriteit.
+
+01:20:22.500 --> 01:20:25.360
+Een hoge score in een dossier begint te lezen als een vaststelling.
+
+01:20:25.520 --> 01:20:29.080
+En tegen de tijd dat het een vergadering bereikt, is verhoogd risico een verdachte geworden.
+
+01:20:29.320 --> 01:20:30.400
+Let op het taalgebruik.
+
+01:20:30.580 --> 01:20:34.420
+Wanneer iemand zegt dat het systeem hem als een lek heeft aangemerkt, is het patroon verward met de persoon.
+
+01:20:34.600 --> 01:20:37.580
+De oplossing is om de score volledig uit het besluitvormingsdossier te weren.
+
+01:20:37.840 --> 01:20:43.580
+Dossiers moeten gebaseerd zijn op bewijs dat door een mens is beoordeeld, de gebeurtenissen, de context, de onschuldige verklaringen die zijn getoetst.
+
+01:20:43.740 --> 01:20:46.820
+Als de enige reden voor een actie het getal is, heeft de actie geen reden.
+
+01:20:47.060 --> 01:20:49.080
+Vier tekortkomingen en merk op wat ze gemeen hebben.
+
+01:20:49.080 --> 01:20:54.040
+Geen van allen heeft een kwaadwillende actor nodig. Ze hebben tijd, gemak en niemand die de taak heeft om het op te merken nodig.
+
+01:20:54.220 --> 01:21:01.340
+De vraag is dus niet hoe je goede mensen stopt met fouten maken, maar welke structuur die fouten opvangt voordat de medewerker, een auditor of een rechter dat doet.
+
+01:21:01.580 --> 01:21:06.820
+Daar is governance voor en dat is wat een programma geloofwaardig houdt, lang nadat de mensen die het hebben opgebouwd zijn vertrokken.
+
+01:21:07.200 --> 01:21:09.900
+Governance, audit en het behoud van vertrouwen door de tijd heen.
+
+01:21:10.080 --> 01:21:12.540
+Wie houdt toezicht op de mensen die toezicht houden op alle anderen?
+
+01:21:12.720 --> 01:21:15.380
+Als het antwoord niemand is, heb je geen risicoprogramma opgebouwd.
+
+01:21:15.520 --> 01:21:17.620
+Je hebt een heel stil surveillance kantoor gebouwd.
+
+01:21:17.620 --> 01:21:18.880
+Begin dus bij de auditors.
+
+01:21:19.120 --> 01:21:22.460
+Binnen een risicobeheersingssysteem laten de mensen die het runnen hun eigen spoor achter.
+
+01:21:22.640 --> 01:21:27.020
+Elke geopende melding, elk bekeken dossier, elke onthulde identiteit, elke toegevoegde notitie.
+
+01:21:27.220 --> 01:21:29.860
+Dat logboek bestaat en de vraag is of iemand het ooit leest.
+
+01:21:30.080 --> 01:21:32.840
+Laat iemand het lezen, niet de analisten zelf en niet hun manager.
+
+01:21:33.080 --> 01:21:35.980
+De interne audit of the privacy officer volgens een vast schema.
+
+01:21:36.220 --> 01:21:37.860
+Eens per kwartaal is een redelijk ritme.
+
+01:21:38.080 --> 01:21:40.820
+Zij trekken de lijst van wie wat heeft bekeken en toetsen die aan één criterium.
+
+01:21:40.980 --> 01:21:42.120
+Had deze persoon een reden?
+
+01:21:42.320 --> 01:21:45.680
+Een reden betekent een dossier, een melding in hun wachtrij of een gedocumenteerd verzoek.
+
+01:21:45.680 --> 01:21:48.840
+Het bekijken van het dossier van een collega uit nieuwsgierigheid is geen reden.
+
+01:21:49.000 --> 01:21:52.280
+Het bekijken van de zaak van je buurman omdat je een gerucht hoorde, is ook geen reden.
+
+01:21:52.460 --> 01:21:56.780
+En wanneer de controle een misstap vindt, moet de reactie vooraf zijn vastgelegd en niet ter plekke worden bedacht.
+
+01:21:56.940 --> 01:22:00.540
+Toegang ingetrokken, ouder ingelicht, de raad op de hoogte gebracht in het volgende verslag.
+
+01:22:00.700 --> 01:22:02.200
+Dit is het deel dat mensen vaak verrast.
+
+01:22:02.360 --> 01:22:04.780
+Kondig deze controle aan bij de programma-medewerkers zelf.
+
+01:22:04.980 --> 01:22:08.040
+Vertel de analisten op de eerste dag dat hun activiteit ook wordt gecontroleerd.
+
+01:22:08.200 --> 01:22:10.280
+Het klinkt streng, maar het werkt als bescherming.
+
+01:22:10.280 --> 01:22:14.560
+De analist die weet dat het spoor bestaat, hoeft zich nooit af te vragen of een verleiding het waard is.
+
+01:22:14.740 --> 01:22:15.660
+Nu de documenten.
+
+01:22:15.840 --> 01:22:19.340
+Een dpia die bij de lancering is geschreven, beschrijft het programma bij de lancering.
+
+01:22:19.480 --> 01:22:23.380
+Een ondernemingsraad overeenkomst getekend bij de lancering dekt de tools en de mensen bij de lancering.
+
+01:22:23.560 --> 01:22:25.160
+Geen van beide blijft vanzelf actueel.
+
+01:22:25.420 --> 01:22:28.220
+Dus plan een jaarlijkse review met een datum in de agenda en een eigenaar.
+
+01:22:28.360 --> 01:22:29.660
+Niet wanneer we er toevallig aan toekomen.
+
+01:22:29.840 --> 01:22:36.000
+De privacy officer neemt de actuele configuratie, de huidige rollenlijst en de laatste vier kwartaalrapporten en stelt één vraag.
+
+01:22:36.000 --> 01:22:39.920
+Komt het programma dat we uitvoeren nog steeds overeen met het programma dat we hebben beschreven?
+
+01:22:40.080 --> 01:22:47.560
+Zoek naar afwijkingen, nieuwe indicatoren die niet in de oorspronkelijke beoordeling stonden, een grotere groep in scope, een nieuwe Microsoft-functie die verandert welke data waarheen vloeit.
+
+01:22:47.660 --> 01:22:51.720
+Per review komen nieuwe mogelijkheden vaak voor en sommige daarvan vergroten stilletjes wat het product kan zien.
+
+01:22:51.920 --> 01:22:55.180
+Elk daarvan verdient een controle tegen de dpia voordat iemand het inschakelt.
+
+01:22:55.380 --> 01:22:57.020
+Leg de bevindingen vervolgens voor aan de raad.
+
+01:22:57.180 --> 01:22:59.520
+Als er iets is veranderd, wijzigt de overeenkomst dan op de juiste wijze.
+
+01:22:59.660 --> 01:23:02.100
+Als er niets is veranderd, onderteken dan een korte notitie waarin dat wordt bevestigd.
+
+01:23:02.100 --> 01:23:08.780
+Die notitie is waardevol om te hebben. Het bewijst dat de review heeft plaatsgevonden en laat de raad zien dat controleren niet iets is dat alleen gebeurt als er een probleem is.
+
+01:23:08.780 --> 01:23:12.920
+Vervolgens de medewerker voor u, vroeg of laat, stelt iemand een directe vraag.
+
+01:23:13.180 --> 01:23:15.780
+Welke gegevens houden jullie over mij bij in dit programma?
+
+01:23:15.920 --> 01:23:21.180
+Onder de AVG is dat een legitiem verzoek en daar is een echt proces voor nodig, geen ongemakkelijk gesprek in de gang.
+
+01:23:21.420 --> 01:23:23.600
+Bepaal wie het ontvangt, meestal de privacy officer.
+
+01:23:23.940 --> 01:23:27.180
+Bepaal wie de gegevens verzamelt met een vastgelegde reden voor elke opvraging.
+
+01:23:27.400 --> 01:23:31.840
+En bepaal wat wordt gedeeld en wat achterblijft, omdat sommige materialen beschermd kunnen zijn terwijl een onderzoek nog loopt.
+
+01:23:31.840 --> 01:23:35.920
+De raad moet die limieten vaststellen voordat het eerste verzoek binnenkomt, niet tijdens het proces.
+
+01:23:36.200 --> 01:23:36.840
+Dan het beroep.
+
+01:23:36.840 --> 01:23:40.700
+Als een zaak heeft geleid tot een uitkomst die de persoon betwist, moeten ze ergens terecht kunnen.
+
+01:23:40.860 --> 01:23:44.600
+Een beoordeling door iemand die er niet bij betrokken was, een kans om het bewijsmateriaal tegen hen te zien,
+
+01:23:44.780 --> 01:23:47.020
+om te reageren en om vergezeld te worden door een vertegenwoordiger.
+
+01:23:47.240 --> 01:23:49.540
+Stel een deadline voor elke stap en hou de aantallen bij.
+
+01:23:49.720 --> 01:23:54.420
+Als beroepen zelden slagen, vraag je dan af of dat komt omdat beslissingen deugen of omdat het proces moeilijk te gebruiken is.
+
+01:23:54.580 --> 01:23:56.560
+Als laatste, de mensen van het programma zelf.
+
+01:23:56.820 --> 01:23:59.820
+Personeel in deze rollen wisselt van baan, vertrekt en wordt gepromoveerd,
+
+01:23:59.820 --> 01:24:03.040
+en de rechten die ze hebben, gaan niet mede de deur uit tenzij iemand ze verwijderd.
+
+01:24:03.040 --> 01:24:07.220
+Koppel het verwijderen van rollen dus aan de afboarding-checklist op dezelfde dag, zonder uitzonderingen.
+
+01:24:07.340 --> 01:24:08.880
+En voeg hercertificering toe.
+
+01:24:09.080 --> 01:24:13.520
+Elke zes maanden bevestigt elke rolhouder dat ze de toegang nog nodig hebben en hun leidinggevende bevestigt dit ook.
+
+01:24:13.660 --> 01:24:17.400
+Als niemand kan uitleggen waarom iemand nog steeds de rol van onderzoeker heeft, dan heb je je antwoord.
+
+01:24:17.580 --> 01:24:20.420
+Verwijder deze en herstel hem alleen op basis van een gedocumenteerd verzoek.
+
+01:24:20.580 --> 01:24:22.200
+Merk op hoe ver we verwijderd zijn van de tool.
+
+01:24:22.380 --> 01:24:24.660
+Rollen, beoordelingen, beroepsmogelijkheden en hercertificering.
+
+01:24:24.660 --> 01:24:26.560
+Niets daarvan is een instelling van de tool zelf.
+
+01:24:26.720 --> 01:24:31.120
+Het is allemaal structuur rondom de instellingen en het is wat een programma dat mensen tolereren scheidt van een programma dat ze kunnen vertrouwen.
+
+01:24:31.320 --> 01:24:33.200
+Laten we nu het hele model op één plek zetten.
+
+01:24:33.400 --> 01:24:34.200
+Het nieuwe model.
+
+01:24:34.440 --> 01:24:36.840
+Context gestuurd, proportioneel, transparant.
+
+01:24:37.060 --> 01:24:38.920
+Laten we de twee modellen naast elkaar leggen.
+
+01:24:39.100 --> 01:24:42.780
+Het oude model begint bij een persoon, iedereen monitoren, alles verzamelen.
+
+01:24:43.000 --> 01:24:45.200
+Onderzoek later wanneer er iets mis lijkt te zijn.
+
+01:24:45.380 --> 01:24:46.540
+De structuur is simpel.
+
+01:24:46.800 --> 01:24:53.520
+Brede verzameling, beperkte verantwoording, er gaat veel data in, er komt weinig uitleg uit en niemand buiten het security team kent de regels.
+
+01:24:53.520 --> 01:24:55.460
+Het nieuwe model begint met context.
+
+01:24:55.720 --> 01:25:02.120
+Monitor een gedefinieerde set, risicovolle acties, schakel pas striktere aandacht in wanneer iets dat rechtvaardigt en laat je werk zien aan de betrokkenen.
+
+01:25:02.240 --> 01:25:03.300
+De structuur draait om.
+
+01:25:03.480 --> 01:25:05.800
+De verzameling is smal, de verantwoording is breed.
+
+01:25:05.980 --> 01:25:08.000
+Een triggergebeurtenis start de observatie.
+
+01:25:08.180 --> 01:25:13.980
+Een rolmodel beperkt wie namen ziet, een ladder bepaalt wat er daarna gebeurt en een verslag aan de raad laat zien wat het programma daadwerkelijk deed.
+
+01:25:14.180 --> 01:25:16.140
+Hetzelfde product, andere aannames eronder.
+
+01:25:16.420 --> 01:25:17.880
+Dus wat beslis je voor de livegang?
+
+01:25:18.100 --> 01:25:18.680
+Vijf dingen.
+
+01:25:18.860 --> 01:25:19.020
+1.
+
+01:25:19.260 --> 01:25:22.640
+Het doelopschrift, waar het programma voor is en waarvoor het nooit gebruikt zal worden.
+
+01:25:23.520 --> 01:25:25.180
+Functioneringsgesprekken horen op de nooit-lijst.
+
+01:25:25.280 --> 01:25:25.420
+1.
+
+01:25:25.500 --> 01:25:27.260
+Aangewezen persoon heeft de macht om nee te zeggen.
+
+01:25:27.440 --> 01:25:27.640
+2.
+
+01:25:27.800 --> 01:25:28.680
+De juridische basis.
+
+01:25:29.000 --> 01:25:31.420
+Een DPIA die de werkelijke configuratie beschrijft.
+
+01:25:31.560 --> 01:25:34.300
+Een rechtsgrondslag die iemand daadwerkelijk heeft getoetst, niet aangenomen.
+
+01:25:34.500 --> 01:25:34.680
+3.
+
+01:25:34.940 --> 01:25:36.320
+De ondernemingsraad overeenkomst.
+
+01:25:36.440 --> 01:25:39.000
+Omvang, bewaartermijn, toegang, escalatie, beroep.
+
+01:25:39.120 --> 01:25:42.440
+Ondertekend voor de eerste waarschuwing met een regel over welke wijzigingen kennisgeving behoeven.
+
+01:25:42.640 --> 01:25:42.900
+4.
+
+01:25:43.200 --> 01:25:43.880
+Het rolmodel.
+
+01:25:44.140 --> 01:25:45.260
+Wie leest de waarschuwingen?
+
+01:25:45.420 --> 01:25:46.600
+Wie voert het onderzoek uit?
+
+01:25:46.800 --> 01:25:47.380
+Wie beslist?
+
+01:25:47.640 --> 01:25:48.440
+Wie controleert hen?
+
+01:25:48.440 --> 01:25:50.980
+Met eigenaren, redenen en vervaldata.
+
+01:25:51.220 --> 01:25:51.540
+5.
+
+01:25:51.760 --> 01:25:52.740
+De communicatie.
+
+01:25:52.980 --> 01:25:56.000
+Wat het personeel hoort, van wie, waar ze met een vraag terecht kunnen.
+
+01:25:56.240 --> 01:25:58.920
+Managers worden voor de aankondiging geïnformeerd, niet erna.
+
+01:25:59.100 --> 01:26:01.440
+Als een van die vijf ontbreekt, schakel het dan niet in.
+
+01:26:01.580 --> 01:26:05.580
+Een gat dat je op dag één openlaat, wordt op dag negentig door iemands improvisatie opgevuld.
+
+01:26:05.780 --> 01:26:06.540
+Nu de volgorde.
+
+01:26:06.780 --> 01:26:08.800
+Het is belangrijker dan de meeste teams toegeven.
+
+01:26:09.000 --> 01:26:12.600
+Eerst juridisch omdat het de kaders stelt, dan de raad omdat zij het ontwerp moeten vormgeven,
+
+01:26:12.780 --> 01:26:13.780
+niet achteraf goedkeuren.
+
+01:26:13.780 --> 01:26:17.780
+Dan het ontwerp, schablonen, indicatoren, pseudonymisering, scopebepaling.
+
+01:26:18.060 --> 01:26:19.720
+Dan de pilot, klein en rustig.
+
+01:26:19.900 --> 01:26:21.940
+Dan communicatie voor de bredere uitrol.
+
+01:26:22.160 --> 01:26:25.740
+Dan afstemmen volgens planning en jaarlijkse evaluatie met het akkoord op tafel.
+
+01:26:25.920 --> 01:26:28.220
+Teams pakken dit op een voorspelbare manier verkeerd aan.
+
+01:26:28.420 --> 01:26:30.560
+Ze beginnen bij het ontwerp, want daar zitten de knoppen.
+
+01:26:30.720 --> 01:26:34.420
+Het voelt als vooruitgang, maar elke instelling die je kiest voor het juridische en raadswerk,
+
+01:26:34.660 --> 01:26:38.680
+is een instelling die je misschien moet terugdraaien waar precies de mensen bij zijn van wie je het vertrouwen nodig hebt.
+
+01:26:38.840 --> 01:26:40.740
+En dat brengt ons bij de laatste diagnose.
+
+01:26:40.740 --> 01:26:43.040
+Alles in dit programma kan worden geconfigureerd.
+
+01:26:43.380 --> 01:26:46.600
+Drempelwaarde, rollen, retentie, scope, zelfs de bewoording van een nudge.
+
+01:26:46.780 --> 01:26:48.340
+Er is voor bijna alles wel een instelling.
+
+01:26:48.620 --> 01:26:49.680
+Vertrouwen hoort daar niet bij.
+
+01:26:49.900 --> 01:26:51.600
+Niemand kan dat bij de livegang even aanzetten.
+
+01:26:51.780 --> 01:26:54.500
+Het wordt opgebouwd uit het totaal van kleine, controleerbare zaken.
+
+01:26:54.660 --> 01:26:56.420
+Een bericht dat klopte en een melding die eerlijk was.
+
+01:26:56.560 --> 01:26:58.780
+Een zaak die eindigde in een gesprek in plaats van een dossier.
+
+01:26:58.980 --> 01:27:01.320
+Een wijziging die werd gemeld voordat iemand erom hoefde te vragen.
+
+01:27:01.500 --> 01:27:04.060
+Personeel beoordeelt het programma niet op basis van de ontwerpdocumenten.
+
+01:27:04.200 --> 01:27:06.460
+Ze beoordelen het op wat er gebeurt met de collega die werd gemarkeerd.
+
+01:27:06.460 --> 01:27:07.820
+Sta voor die persoon klaar.
+
+01:27:07.980 --> 01:27:09.080
+De rest volgt vanzelf.
+
+01:27:09.320 --> 01:27:10.020
+Dat is het model.
+
+01:27:10.280 --> 01:27:11.320
+Laten we dit nu afronden.
+
+01:27:11.540 --> 01:27:14.060
+Outro, recensie, LinkedIn en volgende onderwerpen.
+
+01:27:14.220 --> 01:27:17.780
+Als dit je heeft geholpen om na te denken over het bouwen van een eerlijker programma, laat dan een recensie achter.
+
+01:27:17.980 --> 01:27:21.720
+Het helpt meer mensen deze podcast te vinden en het vertelt mij welke onderwerpen de tijd waard zijn.
+
+01:27:21.900 --> 01:27:25.440
+Als je het gesprek wilt voortzetten, maak dan verbinding met mij, Mirko Peters, op LinkedIn.
+
+01:27:25.660 --> 01:27:26.460
+Ik lees de berichten.
+
+01:27:26.720 --> 01:27:28.620
+Vertel me wat je graag als volgende behandeld wilt zien.
+
+01:27:28.880 --> 01:27:32.720
+Welk onderdeel van Purview of Microsoft 365 blijft telkens steken in jouw organisatie?
+
+01:27:32.880 --> 01:27:34.480
+Dat is meestal de volgende aflevering.
+
+01:27:34.480 --> 01:27:36.020
+Nog één woord over migraties.
+
+01:27:36.260 --> 01:27:39.660
+Stellar Migrator for Exchange is het bekijken waard als mailboxverhuizingen op je roadmap staan.
+
+01:27:39.880 --> 01:27:42.100
+Schone data zorgt later voor schonere signalen.
+
+01:27:42.220 --> 01:27:44.900
+En onthoud dit, de wachtrij met meldingen is nooit het echte risico.
+
+01:27:45.100 --> 01:27:46.780
+Het ontbrekende gesprek is dat wel.

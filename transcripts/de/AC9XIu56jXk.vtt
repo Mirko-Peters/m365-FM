@@ -1,0 +1,832 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:04.280
+Willkommen beim M355O 60FM Podcast, wo wir die Menschen Ideen und Technologien erforschen,
+
+00:00:04.340 --> 00:00:08.480
+die die Zukunft der Arbeit gestalten. Die Verschlüsselungslücke Daten und Nutzung.
+
+00:00:08.580 --> 00:00:11.440
+Hallo zusammen und willkommen zu einer weiteren Folge der Microsoft Knowledge Nuggets hier auf
+
+00:00:11.440 --> 00:00:16.060
+M355 60FM. Ich bin Ihr Gastgeber Mirko Peters. Sie können eine Datei im Speicher verschließen
+
+00:00:16.060 --> 00:00:19.280
+und Sie während der Übertragung im Netzwerk schützen, doch sobald ein Computer mit dieser
+
+00:00:19.280 --> 00:00:23.800
+Datei arbeitet, ändert sich der Schutz. Denken Sie an ein Bankdokument. Es liegt verschlossen
+
+00:00:23.800 --> 00:00:27.460
+in einem Aktenschrank. Ein Kurier transportiert es in einem versiegelten Koffer und dann öffnet
+
+00:00:27.460 --> 00:00:30.280
+es jemand auf einem Schreibtisch, um es zu lesen, zu prüfen oder Zahlen in ein System
+
+00:00:30.280 --> 00:00:34.260
+einzugeben. Dieser Schreibtisch ist die Lücke. Für ein Unternehmen könnte das Dokument eine
+
+00:00:34.260 --> 00:00:38.800
+Patientenakte, Zahlungsdaten, eine private Anfrage an ein KI-Tool oder Pläne sein, die im Unternehmen
+
+00:00:38.800 --> 00:00:42.940
+bleiben müssen. Normale Verschlüsselung schützt vieles, aber sie kann Daten nicht schützen,
+
+00:00:43.100 --> 00:00:47.160
+während ein Prozessor sie aktiv im Arbeitsspeicher liest. Genau in diesem Moment kommt Azure
+
+00:00:47.160 --> 00:00:51.860
+Confidential Computing ins Spiel. In den nächsten Minuten erkläre ich Ihnen in einfachen Worten,
+
+00:00:51.920 --> 00:00:56.420
+was es schützt, was eine Trusted Execution Environment oder TEE eigentlich ist und wo Azure dabei
+
+00:00:56.420 --> 00:01:01.020
+steht. Bevor wir jedoch darauf eingehen, schauen wir uns an, warum normale Cloud-Sicherheit
+
+00:01:01.020 --> 00:01:06.100
+diese Lücke nicht von alleine schließen kann. Warum die Cloud am privaten Raum? Denn sie
+
+00:01:06.100 --> 00:01:09.480
+sich vor ihr Unternehmen würde alles aus dem eigenen Serverraum betreiben. Ihr Team kaufte
+
+00:01:09.480 --> 00:01:13.660
+die Server, installierte sie in Racks, kontrollierte den Zutritt zum Raum und kümmerte sich um jedes
+
+00:01:13.660 --> 00:01:16.860
+Update, was ihnen eine direkte Verbindung zu den Maschinen gab, die ihre Daten enthielten,
+
+00:01:16.980 --> 00:01:21.020
+auch wenn es bedeutete, bei jedem Geschäftswachstum neue Hardware zu kaufen. Die Cloud hat diese Struktur
+
+00:01:21.020 --> 00:01:24.800
+verändert. Anstatt jeden physischen Server zu besitzen, mieten sie Rechenleistung von einem
+
+00:01:24.800 --> 00:01:28.320
+Anbieter wie Microsoft Azure, während Azure die Rechenzentren, die physische Hardware,
+
+00:01:28.480 --> 00:01:31.440
+die Netzwerkausrüstung und die Host-Systeme betreibt, die ihre Workloads unterstützen.
+
+00:01:32.300 --> 00:01:35.520
+Das bietet Skalierbarkeit, ohne ein Gebäude mit Servern füllen zu müssen, aber es verändert
+
+00:01:35.520 --> 00:01:39.380
+auch die Vertrauensfrage. Sie benötigen weiterhin Schutz vor Hackern, eine Trennung von anderen
+
+00:01:39.380 --> 00:01:42.680
+Kunden, die dasselbe Rechenzentrum nutzen und sie müssen an Personen und Software mit tiefem
+
+00:01:42.680 --> 00:01:46.000
+Zugriff auf die Plattform denken, wie Systemadministratoren denken, wie Systemadministratoren
+
+00:01:46.000 --> 00:01:49.720
+und den Cloud betreiben. Für die meisten Workloads legt Azure bereits zahlreiche Sicherheitsebenen
+
+00:01:49.720 --> 00:01:53.700
+um diese Risiken. Sie wählen aus, wer sich anmelden darf, sie legen Berechtigungen fest, sie schützen
+
+00:01:53.700 --> 00:01:56.740
+das Netzwerk und Azure schützt das physische Rechenzentrum sowie die Systeme unterhalb
+
+00:01:56.740 --> 00:02:01.080
+ihrer virtuellen Maschinen. Diese Ebenen sind wichtig und sollten bestehen bleiben. Dennoch
+
+00:02:01.080 --> 00:02:05.280
+werfen sensible Workloads eine spezifischere Frage auf. Wenn Ihre App private Daten im
+
+00:02:05.280 --> 00:02:08.300
+Arbeitsspeicher liest und der Prozessor diese verarbeitet, wer könnte diese Information in
+
+00:02:08.300 --> 00:02:11.640
+diesem Moment sehen? Ein einfacher Weg, dies zu verstehen, ist das Datensicherheitsdreieck.
+
+00:02:12.220 --> 00:02:15.580
+Beginnen wir mit rohenden Daten, Datast. Das sind Daten, die in einem Speicher liegen, wie eine
+
+00:02:15.580 --> 00:02:20.780
+Datei in OneDrive, ein Datenbankdatensatz oder ein Backup in Azure. Verschlüsselung sperrt diese Daten,
+
+00:02:20.860 --> 00:02:23.360
+während sie warten, sodass jemand, der eine Festplatte entwendet oder unbefugt auf das
+
+00:02:23.360 --> 00:02:27.340
+Speichersystem zugreift, sie nicht einfach lesen kann. Dann gibt es Daten bei der Übertranse. Das
+
+00:02:27.340 --> 00:02:31.040
+sind Daten, die sich bewegen, etwa wenn Ihr Browser eine Website aufruft oder eine App-Information
+
+00:02:31.040 --> 00:02:34.640
+an eine Datenbank sendet. Verschlüsselung schützt die Verbindung, sodass jemand, der den
+
+00:02:34.640 --> 00:02:37.820
+Netzwerkverkehr überwacht, nur verschlüsselte Informationen sieht und nicht die Originaldaten.
+
+00:02:38.260 --> 00:02:41.920
+Die meisten Menschen kennen diese beiden Teile bereits. Der Teil, an den die meisten nicht denken,
+
+00:02:42.000 --> 00:02:45.800
+sind Daten in Verwendung Data New. Dies geschieht, wenn eine App Daten und Code in den Arbeitsspeicher
+
+00:02:45.800 --> 00:02:50.680
+lädt und die CPU beginnt, damit zu arbeiten. Es könnte eine Gehaltsabrechnung berechnen, eine Zahlung
+
+00:02:50.680 --> 00:02:54.720
+prüfen, Rechtsakten durchsuchen oder eine private KI-Frage beantworten. Damit die CPU in einer
+
+00:02:54.720 --> 00:02:57.960
+normalen Umgebung arbeiten kann, müssen die Daten in einer Form vorliegen, die der Arbeitsvorgang
+
+00:02:57.960 --> 00:03:01.760
+nutzen kann. Das bedeutet nicht, dass jeder bei Microsoft oder jeder Azure-Administrator ihre
+
+00:03:01.760 --> 00:03:06.640
+Daten einsehen kann. Azure implementiert Kontrollen und hat strenge Zugriffsprozesse, aber das normale
+
+00:03:06.640 --> 00:03:10.480
+Setup umfasst immer noch Software- und Plattform-Ebenen unterhalb ihrer virtuellen Maschine und hochsensible
+
+00:03:10.480 --> 00:03:13.960
+Workloads benötigen möglicherweise eine stärkere Grenze, als Software-Kontrollen allein bieten können.
+
+00:03:14.680 --> 00:03:18.720
+Dies ist der häufige Fehler, zu glauben, dass Verschlüsselung jede Sekunde eines Workloads automatisch
+
+00:03:18.720 --> 00:03:23.460
+schützt. So funktioniert es nicht. Verschlüsselung im Ruhezustand schützt den Aktenschrank. Verschlüsselung
+
+00:03:23.460 --> 00:03:26.500
+bei der Übertragung schützt den versiegelten Transportkoffer. Aber sobald die Daten zur
+
+00:03:26.500 --> 00:03:29.740
+aktiven Verarbeitung den Prozessor erreichen, benötigen sie bei entsprechendem Risiko eine
+
+00:03:29.740 --> 00:03:34.640
+weitere Schutzform. Die vertrauenswürdige Ausführungsumgebung, kurz TEE. Was genau ist
+
+00:03:34.640 --> 00:03:37.740
+eine vertrauenswürdige Ausführungsumgebung? Lassen Sie mich in die einfachste Definition.
+
+00:03:38.220 --> 00:03:42.520
+Eine TEE ist ein hardwaregeschützter Arbeitsbereich innerhalb des Prozessors, in dem zugelassener kurz
+
+00:03:42.520 --> 00:03:46.580
+sensible Daten verarbeiten kann, ohne dass externe Software hineinschaut. Stellen Sie sich ein
+
+00:03:46.580 --> 00:03:50.800
+Azure-Rechenzentrum wie ein großes Bürogebäude. Ihre virtuelle Maschine, VUM, ist wie ein Büro,
+
+00:03:50.900 --> 00:03:54.700
+das Ihr Unternehmen in diesem Gebäude mietet. Es hat seine eigene Arbeit, Apps und Dateien,
+
+00:03:55.100 --> 00:03:59.080
+während Azure das Gebäude drumherum betreibt. Strom, Kühlung, physische Sicherheit und die
+
+00:03:59.080 --> 00:04:02.920
+Systeme, die den Betrieb vieler Büros aufrechterhalten. Eine TEE fügt nun einen verschlossenen Raum
+
+00:04:02.920 --> 00:04:06.180
+innerhalb Ihres gemieteten Büros hinzu. Nur die Arbeit, die Sie genehmigen, gehört in diesem
+
+00:04:06.180 --> 00:04:10.540
+Raum. Ihr Anwendungscode tritt ein, die sensiblen Daten kommen verschlüsselt hinzu. Dann erledigt der
+
+00:04:10.540 --> 00:04:13.960
+Prozessor diese Arbeit in einem geschützten Bereich, in dem die Daten vor äußeren Einflüssen
+
+00:04:13.960 --> 00:04:17.640
+abgeschirmt bleiben. Diese Abgrenzung wird direkt durch die Prozessor-Hardware selbst vorgegeben.
+
+00:04:18.020 --> 00:04:21.280
+Das ist wichtig, dass Softwarefehler enthalten kann und Programme mit entsprechenden Zugriffsrechten
+
+00:04:21.280 --> 00:04:25.440
+andere Software oft ausspülen können. Doch eine TEE ändert die Spiegel. Der Prozessor legt fest,
+
+00:04:25.500 --> 00:04:28.620
+wer den geschützten Speicher lesen darf, anstatt sich darauf zu verlassen, dass sich das Host-System
+
+00:04:28.620 --> 00:04:33.160
+korrekt verhält. Der geschützte Speicher ist der Teil des Arbeitsspeichers, in dem die App während
+
+00:04:33.160 --> 00:04:38.060
+der Ausführung ihre Daten hält. In einer normalen virtuellen Maschine liegen mehrere Ebenen unter
+
+00:04:38.060 --> 00:04:42.080
+ihrer Anwendung. Eine davon ist das Host-Betriebssystem. Stellen Sie es sich wie die
+
+00:04:42.080 --> 00:04:44.920
+Gebäudeverwaltung für den physischen Server vor, nicht wie das Betriebssystem innerhalb
+
+00:04:44.920 --> 00:04:48.680
+ihrer eigenen VM. Eine weitere Ebene ist die Hypervisor. Dieser Name klingt komplizierter,
+
+00:04:48.780 --> 00:04:51.960
+als er eigentlich ist. Der Hypervisor ist lediglich eine Software, die es ermöglicht,
+
+00:04:52.020 --> 00:04:55.520
+mehrere separate virtuelle Maschinen auf einem physischen Server zu betreiben. Er unterteilt
+
+00:04:55.520 --> 00:05:00.360
+den Server in gemietete Büros, weist jeder VM Rechneressourcen zu und hält diese VMs voneinander
+
+00:05:00.360 --> 00:05:04.860
+getrennt, benötigt diese Ebenen, Cloud Computing in großem Maßstab zu betreiben. Beim Confidential
+
+00:05:04.860 --> 00:05:09.280
+Computing bleibt der Hypervisor außerhalb des geschützten TE-Bereichs. Er kann zwar beim Betrieb der
+
+00:05:09.280 --> 00:05:12.500
+VM helfen, aber er kann nicht einfach den geschützten Speicher öffnen und lesen, woran
+
+00:05:12.500 --> 00:05:17.100
+ihre App gerade arbeitet. Dieselbe Abgrenzung gilt auch für das Host-Betriebssystem. Dies
+
+00:05:17.100 --> 00:05:20.660
+schränkt den Zugriff auf einer sehr tiefen Ebene ein. Andere Azure-Kunden können ihren
+
+00:05:20.660 --> 00:05:24.460
+geschützten Speicher nicht einsehen. Auch Software auf Host-Ebene kann ihn nicht einfach
+
+00:05:24.460 --> 00:05:28.120
+ausspielen. Und Azure-Mitarbeiter, die die Cloud-Plattform verwalten, haben keine einfache
+
+00:05:28.120 --> 00:05:31.380
+Möglichkeit, die Daten innerhalb dieses hardwaregeschützten Bereichs zu sehen, nur weil sie das Gebäude
+
+00:05:31.380 --> 00:05:35.540
+drumherum verwalten. Verwalten. Es handelt sich also um ein anderes Vertrauensmodell. Sie vertrauen
+
+00:05:35.540 --> 00:05:38.680
+nicht nur auf Richtlinien, Zugriffskontrollen und Software-Ebenen um die Arbeitslast
+
+00:05:38.680 --> 00:05:42.740
+herum. Sie fordern dem Prozessor auf, eine strikte Grenze um den Teil der Arbeitslast
+
+00:05:42.740 --> 00:05:46.900
+zu ziehen, der die sensibelsten Informationen verarbeitet. Stellen Sie sich ein Gehaltsabrechnungssystem
+
+00:05:46.900 --> 00:05:50.340
+vor, das in einer vertraulichen Formelang. Die App benötigt Namen, Gehälter, Steuerdaten
+
+00:05:50.340 --> 00:05:53.940
+und Bankinformationen, um das Gehalt zu berechnen. Innerhalb des geschützten Bereichs kann sie
+
+00:05:53.940 --> 00:05:57.820
+diese Aufgabe erledigen. Dennoch können die umliegenden Plattform-Ebenen den Arbeitsspeicher
+
+00:05:57.820 --> 00:06:01.500
+nicht einfach einsehen und diese Details während der Berechnung abgreifen. Der Schutz erstreckt
+
+00:06:01.500 --> 00:06:04.360
+sich sowohl auf den Code als auch auf die Daten. Dies ist wichtig, wenn Ihre Anwendung
+
+00:06:04.360 --> 00:06:08.640
+private Geschäftslogik enthält, wie zum Beispiel Regeln zur Betrugsprüfung, Preismodelle
+
+00:06:08.640 --> 00:06:12.960
+oder interne KI-Prozesse. Die TE trägt dazu bei, sowohl die Daten als auch den zugelassenen
+
+00:06:12.960 --> 00:06:15.720
+Code in diesem inneren Bereich zu halten. Betrachten Sie eine TE jedoch nicht als mehr
+
+00:06:15.720 --> 00:06:19.220
+Beschluss. Wenn Ihre App eine Sicherheitslücke enthält, wird Confidential Computing den Code
+
+00:06:19.220 --> 00:06:23.220
+nicht reparieren. Wenn ein Angreifer das Passwort eines Benutzers stiehlt und dieser Benutzer
+
+00:06:23.220 --> 00:06:26.940
+die Berechtigung hat, die Daten zu sehen, macht die TE diese Berechtigung nicht rückgängig. Und
+
+00:06:26.940 --> 00:06:30.240
+wenn Ihr Team den falschen Leuten umfassenden Zugriff gewährt, kann der Prozessor diese Entscheidung
+
+00:06:30.240 --> 00:06:33.920
+nicht korrigieren. Sie benötigen weiterhin Identitätskontrollen, sorgfältige Berechtigungen
+
+00:06:33.920 --> 00:06:36.980
+und ein sicheres Appdies. Ein abgeschlossener Raum schützt vor bestimmten Personen und
+
+00:06:36.980 --> 00:06:40.480
+Systemen außerhalb des Raums, erhindert jedoch niemanden, den Sie eingeladen haben, daran,
+
+00:06:40.560 --> 00:06:43.620
+die Dokumente auf dem Tisch zu fotografieren. Es gibt jedoch noch eine weitere Frage.
+
+00:06:43.940 --> 00:06:46.700
+Woher wissen Sie, dass der Raum, an den Sie Ihre sensiblen Daten gesendet haben, wirklich
+
+00:06:46.700 --> 00:06:49.600
+der geschützte Raum ist, den Sie erwartet haben, auf dem der von Ihnen genehmigte Code auf
+
+00:06:49.600 --> 00:06:53.480
+der Hardware ausgeführt wird, der Sie vertrauen? Isolierung schützt den Raum, aber bevor sensible
+
+00:06:53.480 --> 00:06:57.980
+Daten eintreten, muss die Workload das Schloss überprüfen können. Attestierung, das Überprüfen
+
+00:06:57.980 --> 00:07:01.540
+des Raums, bevor Sie ihm vertrauen. Ein geschützter Bereich hilft nur, wenn Sie dessen Existenz
+
+00:07:01.540 --> 00:07:04.880
+beweisen können, bevor Sie das sensible Material übergeben. Stellen Sie sich vor, Sie müssen
+
+00:07:04.880 --> 00:07:08.220
+einen verschlossenen Koffer an ein sicheres Verarbeitungszentrum sein. Sie würden ihn niemandem
+
+00:07:08.220 --> 00:07:11.600
+übergeben, nur weil er behauptet, dort zu arbeiten. Sie würden die Raumnummer prüfen,
+
+00:07:11.820 --> 00:07:14.780
+bestätigen, dass das Schloss Ihren Regeln entspricht und sicherstellen, dass die Empfang der Person
+
+00:07:14.780 --> 00:07:18.740
+der zugelassene Mitarbeiter ist. Attestierung übernimmt diese Aufgabe im Azure Confidential Computer.
+
+00:07:19.460 --> 00:07:22.480
+Einfacher ausgedrückt ist die Attestierung ein Nachweis der Hardware über die geschützte
+
+00:07:22.480 --> 00:07:26.460
+Umgebung. Sie liefert Ihrem System Informationen, die es überprüfen kann, bevor es ein Geheimnis wie
+
+00:07:26.460 --> 00:07:30.180
+einen Verschlüsselungsschlüssel und Passwort oder Verbindungsdaten freigibt. Die Workload
+
+00:07:30.180 --> 00:07:34.040
+fragt, worauf laufen Sie und was genau wurde gestartet? Die Hardware antwortet mit einem
+
+00:07:34.040 --> 00:07:37.580
+signierten Bericht. Dieser Bericht kann zeigen, dass die Workload auf der erwarteten vertraulichen
+
+00:07:37.580 --> 00:07:41.120
+Hardware gestartet wurde, dass die richtigen Sicherheitseinstellungen aktiv sind und dass
+
+00:07:41.120 --> 00:07:43.980
+der Code der Version entspricht, die Ihr Team genehmigt hat. Er hilft auch dabei, Änderungen
+
+00:07:43.980 --> 00:07:47.500
+zu erkennen, die dort nicht sein sollen. Angenommen, Ihr Unternehmen bereitet eine vertrauliche
+
+00:07:47.500 --> 00:07:51.320
+App vor, die Zahlungsdaten verarbeitet. Vor dieser App die Zahlungsdaten lesen kann, fragt sie
+
+00:07:51.320 --> 00:07:55.060
+einen Verschlüsselungsschlüssel ab. Anstatt den Schlüssel sofort freizugeben, überprüft das
+
+00:07:55.060 --> 00:07:58.800
+Schlüsselsystem zuerst den Attestierungsbericht. Dammt dieser Bericht aus der richtigen Art von
+
+00:07:58.800 --> 00:08:03.300
+geschützter Umgebung. Identifiziert der Bericht den erwarteten Anwendungscode? Wurde die Workload
+
+00:08:03.300 --> 00:08:06.480
+mit den Sicherheitsregeln gestartet, die Ihr Team vorschreibt? Wenn diese Prüfungen erfolgreich
+
+00:08:06.480 --> 00:08:09.800
+sind, gibt das System den Schlüssel an die genehmigte Workload frei. Wenn nicht, bleibt der
+
+00:08:09.800 --> 00:08:13.720
+Schlüssel gesperrt. Lassen Sie uns nun über vom Kunden verwaltet Schlüssel sprechen. Ein vom Kunden
+
+00:08:13.720 --> 00:08:16.800
+verwalteter Schlüssel bedeutet, dass Ihr Unternehmen das Material kontrolliertes verschlüsselte Daten
+
+00:08:16.800 --> 00:08:20.400
+entsperrt. Microsoft kann die Azure-Plattform betreiben und die geschützte Hardware bereitstellen,
+
+00:08:20.400 --> 00:08:23.780
+aber Ihr Unternehmen bestimmt die Regeln, wann der Schlüssel seinen sicheren Speicher verlassen
+
+00:08:23.780 --> 00:08:28.300
+darf. Betrachten Sie den Schlüssel als die Kombination für einen Koffer, den Sie kontrollieren. Sie
+
+00:08:28.300 --> 00:08:31.980
+können diese Kombination in Azure Key Vault oder einem verwalteten Hardware-Sicherheitsmodul,
+
+00:08:32.060 --> 00:08:36.700
+kurz HSM, aufbewahren. Ein HSM ist dedizierte Hardware, die Verschlüsselungsschlüssel schützt,
+
+00:08:36.820 --> 00:08:41.400
+statt sie ungeschützt in einer normalen App oder einem Server zu belassen. Der Ablauf ist recht
+
+00:08:41.400 --> 00:08:45.240
+einfach, auch wenn die Prozesse im Hintergrund technisch komplex sind. Zuerst startet Azure die
+
+00:08:45.240 --> 00:08:48.900
+vertrauliche Workload. Anschließend fordert diese Workload einen Attestierungsbericht von der
+
+00:08:48.900 --> 00:08:52.580
+Hardware. Der Bericht geht an einen Dienst, der ihn anhand Ihrer festgelegten Regeln überprüft.
+
+00:08:53.080 --> 00:08:56.280
+Stimmt der Nachweis mit diesen Regeln überein, gibt Ihr Schlüsselsystem das Geheimnis an die
+
+00:08:56.280 --> 00:09:00.220
+geschützte Workload frei. Erst dann kann die App die Daten entsperren und mit der Verarbeitung
+
+00:09:00.220 --> 00:09:04.160
+beginnen. Das Geheimnis muss beim Start der App nicht auf der breiteren Plattform bereit liegen.
+
+00:09:04.800 --> 00:09:07.840
+Es wird erst übertragen, nachdem die geschützte Umgebung Ihre Identität nachgewiesen hat und
+
+00:09:07.840 --> 00:09:11.040
+gelangt direkt dorthin, wo die genehmigte Code es nutzen kann. Das bietet Ihnen einen stärkeren
+
+00:09:11.040 --> 00:09:15.140
+Kontrollpunkt. Sie müssen sich nicht mehr darauf verlassen, dass ein VM-Name vertraut klingt oder eine
+
+00:09:15.140 --> 00:09:18.960
+Anfrage aus dem richtigen Netzwerk stammt. Ihr System verlangt einen Nachweis von der Hardware,
+
+00:09:19.060 --> 00:09:22.580
+bevor es den Schlüssel für die Daten freigibt. Kein gültiger Nachweis bedeutet kein Schlüssel.
+
+00:09:22.800 --> 00:09:25.880
+Ohne Schlüssel bleiben die verschlüsselten Daten unlesbar, selbst wenn jemand eine Workload startet,
+
+00:09:25.920 --> 00:09:28.680
+die zwar ähnlich aussieht, aber Ihre Regeln nicht erfüllt, aber Ihre Regeln nicht erfüllt.
+
+00:09:28.960 --> 00:09:31.860
+Bei Confidential Computing geht es also nicht nur um einen abgeschirmten Verarbeitungsbereich.
+
+00:09:32.600 --> 00:09:36.080
+Durch Attestierung können Sie den Bereich verifizieren, bevor Sie ihm Ihre Geheimnisse anvertrauen.
+
+00:09:36.820 --> 00:09:40.100
+Durch das Zusammenspiel von geschützter Verarbeitung und Hardware-Nachweisen bietet Azure Ihnen
+
+00:09:40.100 --> 00:09:45.960
+mehrere praktische Wege, dieses Modell umzusetzen. Azure-Bausteine, VMs, Container und Dienste. Wie
+
+00:09:45.960 --> 00:09:49.720
+sieht es also aus, wenn Sie tatsächlich etwas in Azure erstellen? Der direkteste Ausgangspunkt ist
+
+00:09:49.720 --> 00:09:54.260
+eine Azure Confidential VM. Eine virtuelle Maschine ist ein vollständiger Computer, den Sie in der
+
+00:09:54.260 --> 00:09:59.420
+Cloud mieten, mit eigenem Betriebssystem, Speicher, Festplatten und Apps. Wenn Sie bereits eine Anwendung
+
+00:09:59.420 --> 00:10:03.320
+auf einer normalen Azure VM ausführen, bietet eine Confidential VM dieser Workload beim Verarbeiten
+
+00:10:03.320 --> 00:10:07.900
+sensibler Daten einen stärkeren Schutz. Das macht Sie zu einem praktischen Pfad für bestehende
+
+00:10:07.900 --> 00:10:11.520
+Geschäftsanwendungen, da Sie nicht jede App neu erstellen müssen, nur weil die Daten eine engere
+
+00:10:11.520 --> 00:10:16.100
+Abgrenzung erfordern. Eine Gehaltsabrechnungs-App, ein internes Finanztool oder ein privates Geschäftssystem
+
+00:10:16.100 --> 00:10:19.020
+können auf eine Confidential VM umziehen, sofern die Software mit dem unterstützten Setup
+
+00:10:19.020 --> 00:10:23.140
+kompatibel ist. Azure bietet Confidential VM-Optionen an, die auf Prozessoren von AMD und
+
+00:10:23.140 --> 00:10:27.800
+Intel basieren. Sie hören vielleicht Namen wie AMD, SEV, SNP und Intel TDX, müssen diese aber
+
+00:10:27.800 --> 00:10:31.920
+nicht auswendig lernen. Beide zählen darauf ab, den Arbeitsspeicher einer virtuellen Maschine
+
+00:10:31.920 --> 00:10:35.220
+durch prozessorseitige Isolierung zu schützen, sodass die zugrunde liegende Plattform die privaten
+
+00:10:35.220 --> 00:10:39.100
+Arbeitsdaten der Workload nicht einsehen kann. Ihre Wahl hängt in der Regel von der VM-Größe
+
+00:10:39.100 --> 00:10:42.720
+der Region, dem Betriebssystem und den Funktionen ab, die Ihre App benötigt. Für viele Teams steht
+
+00:10:42.720 --> 00:10:46.700
+am Anfang nicht die Frage, welchen Chips Sie wählen sollen. Es geht vielmehr darum, ob diese
+
+00:10:46.700 --> 00:10:50.120
+Anwendung auf einer vertraulichen VM laufen kann und ob Ihre Daten während der Laufzeit diesen
+
+00:10:50.120 --> 00:10:53.920
+zusätzlichen Schutz benötigen. Einige moderne Anwendungen laufen nicht aus einer einzigen
+
+00:10:53.920 --> 00:10:57.280
+großen virtuellen Maschinen. Sie laufen als Container. Ein Container ist ein paketiertes Stück
+
+00:10:57.280 --> 00:11:00.720
+einer App, zusammen mit den Dateien und Einstellungen, die sie benötigt, um überall auf die gleiche Weise
+
+00:11:00.720 --> 00:11:04.540
+zu funktionieren. Ein Container übernimmt vielleicht die Anmeldung, ein anderer die Zahlungsabwicklung
+
+00:11:04.540 --> 00:11:08.520
+und ein dritter erstellt einen Bericht. Sie bleiben separate Einheiten, bilden aber zusammen
+
+00:11:08.520 --> 00:11:12.220
+die vollständige Anwendung. Azure Confidential Containers bringen geschützte Verarbeitung
+
+00:11:12.220 --> 00:11:16.820
+in diese Art von Anwendungen. Wenn Sie den Azure Kubernetes Service, kurz AKS, nutzen, können
+
+00:11:16.820 --> 00:11:20.660
+Sie Container-Workloads über viele Maschinen hinweg ausführen. Vertrauliche Knoten bieten
+
+00:11:20.660 --> 00:11:24.140
+diesen Containern einen geschützten Ort zur Ausführung, wenn Sie sensible Daten verarbeiten,
+
+00:11:24.400 --> 00:11:29.140
+ohne dass Sie das Containermodell Ihrer Entwickler aufgeben müssen. Das ist wichtig für Anwendungen,
+
+00:11:29.220 --> 00:11:33.080
+die aus vielen kleineren Diensten bestehen. Ein Team kann den Teil schützen, der die privaten Daten
+
+00:11:33.080 --> 00:11:36.620
+verarbeitet, während andere App-Teile normal weiterlaufen, wo die stärkere Hardware-Grenze
+
+00:11:36.620 --> 00:11:40.840
+nicht erforderlich ist. Das Design hängt vom Datenfluss ab, nicht von einer Regel, dass jeder
+
+00:11:40.840 --> 00:11:45.620
+Container vertraulich laufen muss. Der Nachweisprozess gehört weiterhin zur Einrichtung. Azure Attestation
+
+00:11:45.620 --> 00:11:49.140
+hilft zu überprüfen, ob die vertrauliche VM oder Containerumgebung Ihre Anforderungen erfüllt,
+
+00:11:49.200 --> 00:11:52.940
+bevor ein Geheimnis sie erreicht. Dies ist der Dienst, der mit dem Hardwarebericht zusammenarbeitet,
+
+00:11:52.960 --> 00:11:56.360
+den wir zuvor besprochen haben, damit Ihre App oder Ihr Schlüsselsystem die geschützte Workload prüfen
+
+00:11:56.360 --> 00:12:01.940
+kann, bevor Sie einen Schlüssel erhält. Dann gibt es noch Azure Key Vault Managed HSM. Dieser lange Name beschreibt einen sicheren
+
+00:12:01.940 --> 00:12:06.840
+Ort für vom Kunden kontrollierte Verschlüsselungsschlüssel. Managed HSM bedeutet, dass Azure dedizierte
+
+00:12:06.840 --> 00:12:10.240
+Hardware zum Schutz der Schlüssel bereitstellt, während Ihr Unternehmen kontrolliert, wer Sie unter welchen
+
+00:12:10.240 --> 00:12:15.140
+Bedingungen nutzen darf. Sie können diese verbinden. Eine vertrauliche Workload startet, Azure Attestation
+
+00:12:15.140 --> 00:12:19.400
+prüft die geschützte Umgebung und nach erfolgreicher Prüfung kann Key Vault Managed HSM den für die
+
+00:12:19.400 --> 00:12:24.260
+Workload benötigten Schlüssel freigeben. Die App kann dann innerhalb Ihrer geschützten Umgebung mit den
+
+00:12:24.260 --> 00:12:28.440
+sensiblen Daten arbeiten. Azure integriert Confidential Computing auch in Dienste, die Sie möglicherweise
+
+00:12:28.440 --> 00:12:33.200
+bereits kennen. SQL Always Encrypted mit Secure Enclaves hilft Datenbanken mit geschützten Daten auf eine Weise zu
+
+00:12:33.200 --> 00:12:37.580
+arbeiten, für die die Daten sonst zur Verarbeitung offengelegt werden müssten. Die Datenbank kann genehmigte
+
+00:12:37.580 --> 00:12:40.820
+Operationen in einem geschützten Bereich ausführen, während die sensiblen Werte geschützt bleiben.
+
+00:12:41.600 --> 00:12:45.660
+Confidential AI Inference konzentriert sich auf den Moment, in dem ein KI-Modell Ihre Anfrage- und
+
+00:12:45.660 --> 00:12:50.120
+Geschäftsdaten verarbeitet, um eine Antwort zu generieren. Wichtig, wenn ein Unternehmen interne Dokumente,
+
+00:12:50.300 --> 00:12:54.420
+Kundendetails oder private Fragen an einen KI-Dienst sendet und eine stärkere Isolierung des
+
+00:12:54.420 --> 00:12:59.400
+Verarbeitungsschritts wünscht. Azure Virtual Desktop und Azure Databricks beinhalten ebenfalls
+
+00:12:59.400 --> 00:13:03.280
+Confidential Computing Komponenten für Fälle, in denen geschützte Desktops oder groß angelegte
+
+00:13:03.280 --> 00:13:07.280
+Datenarbeiten strengere Kontrollen erfordern. Im Hintergrund unterstützt Azure Boost die breitere
+
+00:13:07.280 --> 00:13:11.920
+Plattformabgrenzung. Es verlagert Aufgaben wie Speicherung, Vernetzung und Hostverwaltung auf
+
+00:13:11.920 --> 00:13:16.200
+separate Hardware und sorgt so für eine sauberere Trennung zwischen diesen Plattformaufgaben und den
+
+00:13:16.200 --> 00:13:22.120
+Kundenworkloads auf der Haupthardware. Sie müssen Azure Boost nicht selbst verwalten. Bildet einen Teil des
+
+00:13:22.120 --> 00:13:26.420
+Fundaments, dass Azure dabei hilft, Plattformaktivitäten von vertraulichen Workloads zu trennen, während
+
+00:13:26.420 --> 00:13:31.340
+diese Workloads dennoch die benötigten Speicher- und Netzwerkdienste nutzen können. An diesem Punkt
+
+00:13:31.340 --> 00:13:34.740
+könnten Sie denken, dass jeder Azure Workload Confidential Computing nutzen sollte. Nicht
+
+00:13:34.740 --> 00:13:39.340
+unbedingt. Die nächste Frage ist hilfreicher. Welche Workloads enthalten Daten, die während der
+
+00:13:39.340 --> 00:13:42.540
+Verarbeitung geschützt werden müssen? Und wann reichen normale Azure Sicherheitskontrollen für das
+
+00:13:42.540 --> 00:13:48.020
+Risiko aus? Die richtige Wahl beginnt mit dem Risiko, nicht mit dem Namen der Hardware. Wo Confidential Computing
+
+00:13:48.020 --> 00:13:52.180
+sinnvoll ist und wo nicht. Confidential Computing ist dann geeignet, wenn Daten so sensibel sind,
+
+00:13:52.240 --> 00:13:54.880
+dass Sie sich darum sorgen müssen, wer darauf zugreifen könnte, während die Anwendungen Sie
+
+00:13:54.880 --> 00:13:59.800
+aktiv nutzen. Die Gehaltsabrechnung ist ein klares Beispiel. Ein Gehaltsabrechnungssystem verarbeitet
+
+00:13:59.800 --> 00:14:03.760
+Namen, Gehälter, Steuerdetails, Bankverbindungen und manchmal medizinische oder Renteninformationen.
+
+00:14:04.500 --> 00:14:08.400
+Die Zahlungsabwicklung schafft eine ähnliche Situation, da Kartendaten und Transaktionsdetails
+
+00:14:08.400 --> 00:14:12.280
+den Arbeitsspeicher durchlaufen, während das System die Zahlung prüft und genehmigt. Auch juristische
+
+00:14:12.280 --> 00:14:15.840
+Unterlagen können zu dieser Gruppe. Eine Anwaltskanzlei verarbeitet möglicherweise Fallakten,
+
+00:14:15.840 --> 00:14:19.060
+Verträge oder Beweismittel, die streng kontrolliert werden müssen. Identitätssysteme enthalten
+
+00:14:19.060 --> 00:14:22.960
+ebenfalls sensible Informationen, da sie bestimmen, wer auf andere Systeme zugreifen darf und was dort
+
+00:14:22.960 --> 00:14:27.140
+getan werden darf. Regulierte Arbeiten rücken diese Frage oft in den Vordergrund. Ein
+
+00:14:27.140 --> 00:14:31.000
+Gesundheitsteam muss möglicherweise Patientinformationen analysieren. Eine Bank muss Transaktionen auf
+
+00:14:31.000 --> 00:14:34.840
+Betrug prüfen. Oder eine Behörde verarbeitet Unterlagen mit strengen Regeln zu Datenschutz,
+
+00:14:34.940 --> 00:14:39.200
+Standort und Zugriffsberechtigungen. Zu AXCH. In diesen Fällen bleiben Verschlüsselungen bei der
+
+00:14:39.200 --> 00:14:43.440
+Speicherung und im Netzwerk wichtig, doch das Unternehmen benötigt zudem eine klare Antwort auf eine
+
+00:14:43.440 --> 00:14:48.380
+schwierigere Frage. Was schützt die Daten, während sie in der Cloud verarbeitet werden? Es gibt auch
+
+00:14:48.380 --> 00:14:52.100
+Fälle, in denen mehrere Organisationen gemeinsam mit Daten arbeiten müssen. Stellen Sie sich zwei
+
+00:14:52.100 --> 00:14:56.080
+Banken vor, die in ihren kombinierten Transaktionsdaten nach Betrugsmustern suchen. Keine
+
+00:14:56.080 --> 00:15:00.260
+der Banken möchte ihre Rohdaten von Kunden an die andere weitergeben. Oder stellen Sie sich mehrere
+
+00:15:00.260 --> 00:15:04.260
+Krankenhäuser vor, die eine Krankheit untersuchen, wobei jedes Krankenhaus Patienten Daten schützen und
+
+00:15:04.260 --> 00:15:08.200
+dennoch zur Analyse beitragen muss. Ein vertraulicher Workload kann einen geschützten Ort zur
+
+00:15:08.200 --> 00:15:12.160
+Verarbeitung zugelassener Eingaben schaffen. Das Ziel ist nicht, alle Daten für die Gruppe öffentlich zu
+
+00:15:12.160 --> 00:15:16.720
+machen. Das Ziel ist es, die zugelassene Berechnung auszuführen, während jede Organisation die Kontrolle
+
+00:15:16.720 --> 00:15:20.960
+über die von ihr beigesteuerten Rohdaten behält. KI bringt dieselben Bedenken in den geschäftlichen
+
+00:15:20.960 --> 00:15:25.540
+Alltag ein. Jemand könnte eine private Anfrage an ein KI-System senden, zusammen mit Verkaufsberichten,
+
+00:15:25.640 --> 00:15:29.160
+rechtlichen Hinweisen, Kundendaten, Plänen. Das Modell muss diese Informationen verarbeiten,
+
+00:15:29.260 --> 00:15:32.960
+um die Frage beantworten zu können. Confidential Computing fügt dieser Verarbeitungsgrenze einen
+
+00:15:32.960 --> 00:15:37.360
+stärkeren Schutz hinzu. Microsoft betreibt weiterhin die Azure-Plattform. Azure-Mitarbeiter betreiben
+
+00:15:37.360 --> 00:15:41.520
+die Rechenzentren und die Dienste, die ihrer Arbeitslast zugrunde liegen. Confidential Computing ändert,
+
+00:15:41.520 --> 00:15:44.840
+was dieser Plattform Zugriff offenlegen kann, da die geschützte Arbeitslast ihre aktiven Daten vor
+
+00:15:44.840 --> 00:15:48.600
+der normalen Sicht auf Host-Ebene verbirgt, verbirgt. Dies kann Organisationen helfen,
+
+00:15:48.660 --> 00:15:51.960
+die das Vertrauen in den Cloud-Betreiber reduzieren müssen, anstatt sich nur gegen externe Angreifer zu
+
+00:15:51.960 --> 00:15:55.480
+wehren. Dennoch sollte Confidential Computing nicht als Ersatz für den Rest der Sicherheit
+
+00:15:55.480 --> 00:16:00.480
+betrachtet werden. Es ersetzt nicht Entra-ID, das Anmeldungen und Identitäten steuert. Es ersetzt
+
+00:16:00.480 --> 00:16:04.600
+nicht Netzwerkregeln, die einschränken, wer auf ihre Apps zugreifen kann. Sie benötigen weiterhin Backups,
+
+00:16:04.700 --> 00:16:09.520
+Protokolle, Software-Updates und eine sichere App, die Eingaben und Berechtigungen korrekt prüft. Ein geschützter
+
+00:16:09.520 --> 00:16:13.040
+Verarbeitungsbereich kann eine nachlässige Einrichtung nicht beheben. Stellen Sie sich vor
+
+00:16:13.040 --> 00:16:16.840
+der Auswahl ein paar direkte Fragen. Hält diese Arbeitslast während der Ausführung hochsensible
+
+00:16:16.840 --> 00:16:20.680
+Daten im Arbeitsspeicher? Benötigen Sie strengere Regeln dafür, worauf ein Cloud-Betreiber oder ein
+
+00:16:20.680 --> 00:16:24.060
+System auf Host-Ebene zugreifen kann? Benötigen Sie einen Hardware-Nachweis, bevor ein Schlüssel oder
+
+00:16:24.060 --> 00:16:27.720
+Geheimnis die Arbeitslast erhält? Und kann Ihre App auf der vertraulichen VM oder dem Container-Set
+
+00:16:27.720 --> 00:16:31.320
+ablaufen, das Sie in Betracht ziehen? Stellen Sie sich ein Unternehmen vor, das private Finanzunterlagen
+
+00:16:31.320 --> 00:16:34.880
+verarbeitet. Es wünscht sich die Geschwindigkeit und Skalierbarkeit von Azure, aber sein
+
+00:16:34.880 --> 00:16:38.520
+Sicherheitsteam kann kein Modell akzeptieren, das nur auf normalem Vertrauen auf Host-Ebene basiert.
+
+00:16:38.520 --> 00:16:42.460
+Das Unternehmen verlagert den Verarbeitungsteil seiner App auf eine vertrauliche VM, behält die
+
+00:16:42.460 --> 00:16:45.940
+Kontrolle über die Verschlüsselung Schlüssel und legt eine Regel fest. Geben Sie den Schlüssel erst
+
+00:16:45.940 --> 00:16:49.060
+frei, nachdem eine Attestierung beweist, dass die genehmigte Arbeitslast korrekt startet wird.
+
+00:16:49.700 --> 00:16:53.520
+Eine kopierte App in der falschen Umgebung erhält keine Schlüssel. Die Daten bleiben gesperrt und die
+
+00:16:53.520 --> 00:16:57.640
+App kann sie nicht verarbeiten. Das ist der praktische Nutzen. Nicht jede Arbeitslast benötigt
+
+00:16:57.640 --> 00:17:02.620
+Confidential Computing, aber die Arbeitslasten, die es tun, haben oft einen klaren Grund. Das Risiko besteht genau in dem
+
+00:17:02.620 --> 00:17:06.920
+Moment, in dem die Daten verwendet werden. Setzen Sie das dritte Schluss ein. Verfolgen wir noch einmal den vollständigen
+
+00:17:06.920 --> 00:17:11.020
+Weg einer sensiblen Daten. Sie sperren sie, während sie gespeichert ist und schützen sie, während sie sich zwischen
+
+00:17:11.020 --> 00:17:15.820
+Systemen bewegen. Aber was ist mit dem Moment, in dem die CPU tatsächlich mit diesen Daten arbeitet? Hier kommt das
+
+00:17:15.820 --> 00:17:20.440
+dritte Schloss ins Spiel. Denn Confidential Computing schafft eine geschützte Enklave innerhalb des Prozessors
+
+00:17:20.440 --> 00:17:25.700
+eingesperrt in einem Raum, in den der Rest der Plattform einfach nicht hineinsehen kann. Selbst das Host-Betriebssystem
+
+00:17:25.700 --> 00:17:30.940
+ist während der Arbeit ausgesperrt. So legen Sie los. Wählen Sie eine Workload, eine App, die private
+
+00:17:30.940 --> 00:17:35.020
+Informationen im Arbeitsspeicher hält und entscheiden Sie, ob eine vertrauliche VM oder ein vertraulicher Container
+
+00:17:35.020 --> 00:17:38.580
+besser zu deren Ausführung passt. Verbinden Sie die Attestierung mit Ihren Verschlüsselungsschlüsseln,
+
+00:17:38.620 --> 00:17:41.940
+damit die Workload ihre Identität beweist, bevor sie die Schlüssel zum Entsperren der Daten erhält.
+
+00:17:42.760 --> 00:17:46.580
+Behalten Sie den Rest Ihrer Sicherheitsmaßnahmen. Sie benötigen weiterhin Entra-ID, sorgfältige
+
+00:17:46.580 --> 00:17:50.560
+Berechtigungen, Überwachung, Patching, Backups und sicheren Code. Eine vertrauenswürdige
+
+00:17:50.560 --> 00:17:53.700
+Ausführungsumgebung schützt einen Teil des Systems, nicht jede Entscheidung, die damit zusammenhängt.
+
+00:17:54.560 --> 00:17:58.740
+Dären Sie bei Ihrer nächsten Überprüfung eine einfache Frage. Während diese Workload sensible Daten
+
+00:17:58.740 --> 00:18:03.980
+verarbeitet werden, kann sie tatsächlich im Arbeitsspeicher sehen. Sobald Sie das beantwortet haben, können Sie mit Azure Key Vault
+
+00:18:03.980 --> 00:18:07.980
+und kundenseitig verwalteten Schlüsseln fortfahren, da die Kontrolle über den Verschlüsselungsschlüssel entscheidet,
+
+00:18:08.160 --> 00:18:09.040
+wer die Daten entsperren kann.

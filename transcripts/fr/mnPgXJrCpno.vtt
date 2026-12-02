@@ -1,0 +1,1201 @@
+WEBVTT
+
+00:00:00.430 --> 00:00:05.510
+Bienvenue dans le podcast M365FM où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:06.230 --> 00:00:08.110
+Pour commencer, pourquoi louer l'intégralité du serveur ?
+
+00:00:08.950 --> 00:00:13.790
+Pourquoi louer un serveur physique entier dans Azure alors que vous pourriez simplement créer une machine virtuelle et payer pour cela ?
+
+00:00:13.790 --> 00:00:16.270
+Voici une façon simple d'y penser. Imaginez un immeuble de bureau.
+
+00:00:16.950 --> 00:00:19.030
+Une machine virtuelle Azure normale, c'est comme louer un bureau.
+
+00:00:19.910 --> 00:00:23.170
+Vous travaillez derrière une porte verrouillée, mais d'autres entreprises louent des bureaux dans le même bâtiment.
+
+00:00:24.490 --> 00:00:27.770
+En tant qu'hôte dédiée, c'est un peu comme réserver un étage entier pour votre propre entreprise.
+
+00:00:28.050 --> 00:00:30.070
+Cela semble confortable, mais cela coûte aussi plus cher.
+
+00:00:30.530 --> 00:00:35.310
+A la fin de cet article, vous comprendrez l'isolement, le contrôle de la maintenance et les raisons de la licence qui le sous-tendent.
+
+00:00:35.810 --> 00:00:39.450
+Sans oublier cette erreur coûteuse que les gens font lorsqu'ils réservent un hôte et le laissent presque vide.
+
+00:00:40.870 --> 00:00:43.050
+Le problème que résout l'hôte dédiée ?
+
+00:00:43.050 --> 00:00:46.410
+La plupart des machines virtuelles Azure fonctionnent en arrière-plan sur du matériel physique partagé.
+
+00:00:47.130 --> 00:00:49.490
+Votre machine virtuelle reste séparée de celle d'une autre entreprise.
+
+00:00:50.470 --> 00:00:56.050
+Azure utilise la virtualisation pour séparer le système d'exploitation, les fichiers, la mémoire et le trafic réseau de chaque client.
+
+00:00:56.590 --> 00:00:58.850
+Pour la plupart des charges de travail, c'est exactement ce dont vous avez besoin.
+
+00:00:58.850 --> 00:01:04.370
+Vous créez une machine virtuelle, choisissez sa taille, installez votre application et Azure la place sur le matériel disponible dans l'un de ces centres de données.
+
+00:01:04.770 --> 00:01:07.450
+Vous ne voyez pas le serveur physique. Ce n'est généralement pas nécessaire.
+
+00:01:07.770 --> 00:01:10.270
+Mais certaines organisations ont besoin de plus qu'une séparation logique.
+
+00:01:10.810 --> 00:01:14.410
+Elles doivent savoir qu'aucun autre client n'exécute de machine virtuelle sur le même serveur physique que le leur.
+
+00:01:14.730 --> 00:01:15.970
+Pourquoi cela aurait-il de l'importe ?
+
+00:01:15.970 --> 00:01:19.950
+Parfois, cela relève d'une règle d'entreprise, d'une réglementation sectorielle ou d'un contrat client.
+
+00:01:20.490 --> 00:01:24.530
+Une banque, un prestataire de soins de santé, une équipe gouvernementale ou une entreprise traitant des informations sensibles
+
+00:01:24.530 --> 00:01:27.130
+peut avoir besoin d'isoler le matériel dans le cadre de son examen de sécurité.
+
+00:01:27.750 --> 00:01:31.350
+Ils doivent montrer où une charge de travail s'exécute et prouver que l'autre appartient uniquement à leur organisation.
+
+00:01:32.050 --> 00:01:32.490
+Voici le problème.
+
+00:01:32.870 --> 00:01:34.710
+D'autres fois, le problème est la licence logicielle.
+
+00:01:35.150 --> 00:01:39.450
+Certaines licences Windows Server et SQL Server fonctionnent différemment lorsque vous accordez une licence à un autre physique.
+
+00:01:39.450 --> 00:01:45.370
+Si une entreprise possède déjà des licences éligibles, le fait de placer de nombreuses machines virtuelles sur un autre dédié peut modifier le calcul des coûts.
+
+00:01:45.650 --> 00:01:47.570
+Cela ne signifie pas que cela permet toujours d'économiser de l'autre.
+
+00:01:47.650 --> 00:01:51.190
+L'autre lui-même coûte toujours de l'argent, mais il crée une option que les machines virtuelles partagées n'offrent pas.
+
+00:01:51.490 --> 00:01:53.050
+Il existe des charges de travail qui se soucient du placement.
+
+00:01:53.490 --> 00:01:58.030
+Imaginez qu'une entreprise exécute plusieurs machines virtuelles d'applications très sollicitées sur du matériel Azure partagé normal,
+
+00:01:58.150 --> 00:01:59.630
+car Azure choisit l'autre sous chaque machine virtuelle.
+
+00:02:00.270 --> 00:02:02.290
+Cela permet à Azure de rester flexible, ce qui est utile.
+
+00:02:02.290 --> 00:02:05.410
+Mais l'entreprise ne choisit pas exactement quel serveur physique héberge ses machines virtuelles.
+
+00:02:05.410 --> 00:02:10.090
+Avec un autre dédié, l'organisation peut décider lesquelles de ces machines virtuelles partagent un serveur physique.
+
+00:02:10.510 --> 00:02:14.230
+Cela peut être utile lorsqu'une application a besoin d'un accès stable à la mémoire et aux ressources de stockage de l'autre,
+
+00:02:14.350 --> 00:02:16.690
+ou lorsqu'une équipe souhaite un contrôle plus strict sur l'emplacement des charges de travail.
+
+00:02:17.270 --> 00:02:17.870
+Notez la différence.
+
+00:02:18.390 --> 00:02:20.490
+Une machine virtuelle Azure normale vous fournit un ordinateur virtuel.
+
+00:02:21.210 --> 00:02:24.730
+Un autre dédié vous donne le contrôle du serveur physique sous un groupe d'ordinateurs virtuels.
+
+00:02:25.290 --> 00:02:29.630
+Avant les services cloud, les entreprises achetaient des serveurs, les installaient dans leur propre salle de serveur,
+
+00:02:29.850 --> 00:02:32.630
+remplaçaient les pièces défectueuses, planifiaient l'alimentation et le refroidissement,
+
+00:02:32.930 --> 00:02:34.710
+et attendaient du nouveau matériel lorsqu'elles manquaient de place.
+
+00:02:34.710 --> 00:02:37.230
+Cela leur apportait du contrôle, mais aussi beaucoup de travail.
+
+00:02:37.990 --> 00:02:38.830
+Azure change cet arrangement.
+
+00:02:39.410 --> 00:02:40.690
+Azure est toujours propriétaire du centre de données.
+
+00:02:41.070 --> 00:02:45.750
+Azure gère le bâtiment, l'alimentation, le refroidissement, les réparations matérielles et la plateforme qui exécute les machines virtuelles.
+
+00:02:46.390 --> 00:02:49.690
+Votre organisation ne reçoit pas de serveur par courrier et ne commence pas à échanger des disques à minuit.
+
+00:02:50.090 --> 00:02:53.650
+Au lieu de cela, vous réservez la capacité d'un serveur Azure physique pour vos propres charges de travail.
+
+00:02:54.350 --> 00:02:55.270
+Ce juste milieu est important.
+
+00:02:55.650 --> 00:02:58.430
+Vous bénéficiez d'un contrôle accru par rapport à une machine virtuelle partagée classique,
+
+00:02:58.510 --> 00:03:00.930
+tandis que Azure continue d'exécuter le centre de données physique en arrière-plan.
+
+00:03:00.930 --> 00:03:05.450
+Alors, que recevez-vous exactement lorsque vous créez un hôte dédié Azure ?
+
+00:03:05.450 --> 00:03:08.350
+Qu'est-ce qu'un hôte dédié Azure ?
+
+00:03:08.350 --> 00:03:09.450
+Voici donc la définition la plus simple.
+
+00:03:10.030 --> 00:03:15.070
+Un hôte dédié Azure est un serveur physique au sein d'un centre de données Azure qu'Azure réserve pour un abonnement.
+
+00:03:16.390 --> 00:03:17.250
+C'est la version anglaise simple.
+
+00:03:17.250 --> 00:03:22.170
+Vous créez toujours des machines virtuelles Azure normales et elles fonctionnent toujours sur une couche de virtualisation.
+
+00:03:23.010 --> 00:03:27.870
+Vous ne vous connectez pas directement à un serveur BarMetal ou n'installez pas vous-même un système d'exploitation sur la machine physique.
+
+00:03:29.150 --> 00:03:34.790
+Au lieu de cela, Azure fournit à votre abonnement un pôle privé de capacité physique et aucun autre client ne peut placer ces machines virtuelles sur cette hôte.
+
+00:03:35.610 --> 00:03:39.610
+Considérez cela moins comme la possession du bâtiment que comme la réservation d'un étage privé dans une tour de bureau entier à manger.
+
+00:03:40.090 --> 00:03:40.850
+Azure est propriétaire d'être.
+
+00:03:41.170 --> 00:03:45.510
+Azure gère l'alimentation, le refroidissement, le réseau, la sécurité à l'entrée principale et les réparations en cas de panne matériel.
+
+00:03:45.510 --> 00:03:49.690
+Votre entreprise réserve cet étage, puis décide quelles équipes utilisent les salles qui s'y trouvent.
+
+00:03:50.150 --> 00:03:52.870
+Cet étage privé est l'hôte dédié. Le mot important est hôte.
+
+00:03:54.050 --> 00:03:58.550
+Un hôte est la machine physique qui fournit les cœurs de processeurs, la mémoire et d'autres ressources pour les machines virtuelles.
+
+00:03:59.350 --> 00:04:02.090
+Avec une machine virtuelle Azure standard, Azure choisit un hôte approprié en coulisses.
+
+00:04:02.690 --> 00:04:06.910
+Avec un hôte dédié à Azure, vous créez l'hôte en tant que ressource Azure et y placez des machines virtuelles compatibles.
+
+00:04:07.470 --> 00:04:11.430
+Vous gagnez ainsi en visibilité sur la couche physique sans prendre en charge la gestion d'un centre de données.
+
+00:04:11.950 --> 00:04:13.550
+Un hôte peut héberger plusieurs machines virtuelles.
+
+00:04:13.550 --> 00:04:19.430
+Par exemple, vous pouvez placer plusieurs serveurs d'applications, un serveur de base de données et un serveur de test sur le même hôte dédié.
+
+00:04:20.010 --> 00:04:23.410
+Tant que l'hôte dispose de suffisamment d'espace, ces machines virtuelles peuvent avoir des tailles différentes,
+
+00:04:23.490 --> 00:04:25.950
+mais elles doivent provenir de la famille de tailles de machines virtuelles prises en charge par l'hôte.
+
+00:04:26.150 --> 00:04:27.290
+Cette dernière partie est déroutante.
+
+00:04:27.750 --> 00:04:31.250
+Vous ne pouvez pas créer un hôte dédié et supposer que toutes les tailles de machines virtuelles Azure fonctionneront dessus.
+
+00:04:31.690 --> 00:04:36.370
+Une référence d'hôte, qui est le nom d'Azure pour un type d'hôte, correspond à une famille de machines virtuelles et à un type de matériel particulier.
+
+00:04:37.230 --> 00:04:41.110
+Si votre hôte prend en charge une famille, vous choisissez des tailles de machines virtuelles de cette famille lorsque vous le remplissez.
+
+00:04:41.790 --> 00:04:43.530
+Imaginez un parking construit pour des voitures ordinaires.
+
+00:04:44.250 --> 00:04:48.990
+Vous pouvez garer des voitures compactes, des berlines et des SUV dans les espaces s'ils répondent aux règles de ce garage.
+
+00:04:49.690 --> 00:04:52.710
+Mais vous ne pouvez pas conduire un camion de livraison dans un garage qui n'a pas été conçu pour lui.
+
+00:04:53.190 --> 00:04:54.070
+La même idée s'applique ici.
+
+00:04:54.070 --> 00:05:00.430
+Au fur et à mesure que vous attirez la capacité à la stand sur l'hôte lorsque vous placez des machines virtuelles, si l'hôte a de la place, une autre machine virtuelle compatible peut démarrer à cet endroit.
+
+00:05:01.070 --> 00:05:07.390
+Si l'hôte manque de capacité de processeur ou de mémoire disponible, Azure ne peut pas y installer une autre machine virtuelle, même si vous souhaitez en ajouter une.
+
+00:05:07.890 --> 00:05:11.730
+Un hôte dédié ne signifie pas non plus qu'une machine virtuelle reçoit automatiquement toutes les ressources du serveur.
+
+00:05:12.230 --> 00:05:14.910
+Vous choisissez comment répartir la capacité de l'hôte entre vos machines virtuelles.
+
+00:05:15.450 --> 00:05:17.590
+Une entreprise peut placer quelques grandes machines virtuelles sur un hôte.
+
+00:05:17.890 --> 00:05:20.250
+Une autre peut exécuter un grand nombre de machines virtuelles plus petites.
+
+00:05:20.250 --> 00:05:25.930
+Les deux approches utilisent le même modèle de base, un serveur physique divisé en machines virtuelles pour une organisation.
+
+00:05:26.830 --> 00:05:30.070
+Avant de créer les hôtes physiques, vous créez généralement ce que l'on appelle un groupe d'hôtes.
+
+00:05:31.050 --> 00:05:32.850
+Un groupe d'hôtes est un conteneur pour les hôtes dédiés.
+
+00:05:33.830 --> 00:05:38.170
+Il indique à Azure où ces hôtes appartiennent, comme la région Azure que vous choisissez ou vous en utilisez un, la zone de disponibilité.
+
+00:05:39.070 --> 00:05:43.410
+Vous pouvez considérer un groupe d'hôtes comme une étiquette sur un ensemble d'étages réservés au sein d'un emplacement Azure.
+
+00:05:43.990 --> 00:05:49.250
+Il regroupe les hôtes associés d'un point de vue de la gestion, tout en fournissant Azure les informations dont il a besoin sur l'emplacement où ils doivent se trouver.
+
+00:05:49.250 --> 00:05:51.790
+Le groupe d'hôtes n'exécute pas votre application, l'hôte le fait.
+
+00:05:52.070 --> 00:05:54.410
+Et la machine virtuelle exécute votre système d'exploitation et votre application.
+
+00:05:54.830 --> 00:05:57.470
+Cela peut sembler représenter beaucoup de couches, mais c'est plus simple lorsque vous voyez l'ordre.
+
+00:05:57.770 --> 00:05:58.810
+Tout d'abord, vous créez un groupe d'hôtes.
+
+00:05:59.210 --> 00:06:01.090
+A l'intérieur, vous créez un ou plusieurs hôtes dédiés.
+
+00:06:01.610 --> 00:06:04.050
+Ensuite, vous créez des machines virtuelles compatibles et vous les placez sur ces hôtes.
+
+00:06:05.050 --> 00:06:10.970
+Vous pouvez choisir un hôte spécifique pour une machine virtuelle ou, dans certaines configurations, laisser Azure choisir un hôte disponible au sein du groupe d'hôtes.
+
+00:06:11.750 --> 00:06:13.910
+Cela signifie que l'hôte dédié vous donne le contrôle du placement.
+
+00:06:14.510 --> 00:06:16.130
+Mais cela ne supprime pas Azure de l'équation.
+
+00:06:16.130 --> 00:06:20.410
+Azure continue d'exécuter la plateforme, de surveiller l'état de l'hôte et de maintenir le centre de données en état de marche.
+
+00:06:20.990 --> 00:06:24.010
+Vous choisissez l'emplacement de vos machines virtuelles dans la capacité que vous avez déjà raison.
+
+00:06:25.310 --> 00:06:32.450
+Ensuite, assemblons les pièces du puzzle, car les groupes d'hôtes, les hôtes, les machines virtuelles, les zones et les domaines d'erreur résolvent chacun une partie différente du problème.
+
+00:06:33.830 --> 00:06:35.130
+Comment les blocs de construction s'assemblent ?
+
+00:06:35.710 --> 00:06:39.130
+Comment configurer cela de manière à pouvoir survivre à un problème avec un seul élément matériel ?
+
+00:06:39.710 --> 00:06:40.650
+Commencez par le groupe d'hôtes.
+
+00:06:41.010 --> 00:06:44.770
+Lorsque vous créez un groupe d'hôtes, vous choisissez une région Azure, telle que Europe de l'Ouest ou États-Unis de l'Est.
+
+00:06:44.770 --> 00:06:49.330
+Cela place le groupe dans l'emplacement Azure plus large où vos machines virtuelles et services de support s'exécuteront.
+
+00:06:49.710 --> 00:06:51.310
+Vous pouvez également choisir une zone de disponibilité.
+
+00:06:51.730 --> 00:06:55.270
+Une zone de disponibilité est un emplacement physique distinct au sein d'une région Azure.
+
+00:06:55.950 --> 00:06:58.290
+Chaque zone utilise ses propres équipements d'alimentation de refroidissement.
+
+00:06:58.750 --> 00:07:01.530
+Si un problème affecte une zone, une autre zone peut continuer à fonctionner.
+
+00:07:01.930 --> 00:07:03.690
+Cela signifie qu'un groupe d'hôtes appartient à une zone.
+
+00:07:04.030 --> 00:07:07.110
+Lorsque vous choisissez le placement de zone, vous ne pouvez pas placer un groupe d'hôtes sur plusieurs zones.
+
+00:07:07.590 --> 00:07:11.830
+Si votre application doit s'exécuter sur la zone 1 et la zone 2, vous créez des groupes d'hôtes distincts.
+
+00:07:11.830 --> 00:07:13.890
+Un groupe va dans la zone 1, un autre dans la zone 2.
+
+00:07:14.090 --> 00:07:17.110
+Ensuite, vous ajoutez des hôtes à chaque groupe et répartissez vos machines virtuelles entre eux.
+
+00:07:17.590 --> 00:07:19.890
+Cela ressemble à une configuration supplémentaire, car c'est le cas,
+
+00:07:19.970 --> 00:07:23.290
+mais vous décidez où se trouvent les limites physiques avant qu'une défaillance ne provoque le problème.
+
+00:07:24.350 --> 00:07:27.210
+Une fois le groupe d'hôtes créé, vous créez des hôtes dédiés à l'intérieur.
+
+00:07:28.290 --> 00:07:31.690
+Chaque hôte est mappé à un serveur physique dans un centre de données Azure et...
+
+00:07:31.690 --> 00:07:34.290
+Azure réserve cette capacité lors de la création de l'hôte.
+
+00:07:34.710 --> 00:07:37.530
+Vous sélectionnez le type d'hôte en fonction de la famille de machines virtuelles que vous prévoyez d'utile.
+
+00:07:37.530 --> 00:07:40.270
+Azure vous fournit ensuite un serveur capable d'exécuter des machines virtuelles compagnie.
+
+00:07:40.610 --> 00:07:41.690
+Ce stade planifie à l'avance.
+
+00:07:42.050 --> 00:07:44.550
+Si votre application utilise une famille de machines virtuelles aujourd'hui,
+
+00:07:44.890 --> 00:07:46.250
+mais a besoin d'une autre famille ultérieurement,
+
+00:07:46.310 --> 00:07:49.010
+qui pourrait nécessiter un autre type d'hôte dédié à un autre type d'hôte dédié,
+
+00:07:49.190 --> 00:07:51.570
+un hôte ne se transforme pas à un autre type de matériel après sa création.
+
+00:07:52.250 --> 00:07:55.570
+Le choix du type d'hôte commence donc par les tailles de machines virtuelles dont vos charges de travail ont réellement besoin.
+
+00:07:56.030 --> 00:07:57.730
+Une fois les hôtes prêts, vous y placez les machines virtuelles.
+
+00:07:58.150 --> 00:08:00.650
+Vous pouvez sélectionner un hôte spécifique si vous souhaitez un contrôle direct du placement.
+
+00:08:00.650 --> 00:08:05.350
+Par exemple, vous pouvez décider qu'une machine virtuelle d'application appartient à l'hôte A et une autre à l'hôte B.
+
+00:08:05.510 --> 00:08:10.370
+Azure peut également placer automatiquement des machines virtuelles dans un groupe d'hôtes lorsque le placement automatique est activé.
+
+00:08:11.510 --> 00:08:16.330
+Dans ce cas, vous indiquez à Azure quel groupe d'hôtes utiliser et Azure choisit un hôte disponible disposant d'une capacité suffisante.
+
+00:08:16.830 --> 00:08:20.030
+Vous restez dans le cadre de votre matériel réservé, mais Azure gère le dernier choix de placement.
+
+00:08:21.030 --> 00:08:21.830
+Les deux approches fonctionnent.
+
+00:08:22.110 --> 00:08:24.990
+Vous donne une vue claire de l'emplacement exact, de l'emplacement exact où chaque machine virtuelle s'exécute.
+
+00:08:24.990 --> 00:08:31.450
+Le placement automatique peut réduire le travail lorsque vous avez plusieurs hôtes et machines virtuelles compatibles et que vous avez toujours besoin de suffisamment d'espace libre sur ces hôtes.
+
+00:08:32.050 --> 00:08:34.130
+Azure vérifie la capacité au démarrage de chaque machine virtuelle.
+
+00:08:34.470 --> 00:08:39.790
+Un hôte peut disposer d'une capacité de processeur disponible, mais la machine virtuelle doit également correspondre à la famille de taille prise en charge par l'hôte.
+
+00:08:40.070 --> 00:08:41.910
+Le placement ne consiste donc pas seulement à trouver d'espace libre.
+
+00:08:42.350 --> 00:08:44.390
+La machine virtuelle doit correspondre au type de serveur que vous avez réservé.
+
+00:08:44.990 --> 00:08:46.910
+Désormais, les zones vous protègent d'un problème de site plus large.
+
+00:08:47.590 --> 00:08:49.370
+Les domaines de panne aident à résoudre un problème matériel plus petit.
+
+00:08:49.770 --> 00:08:52.230
+Pensez au rangé de racks de serveurs à l'intérieur d'un centre de données.
+
+00:08:52.230 --> 00:08:55.270
+Un domaine de panne sépare les hôtes sur différents groupes de racks physiques,
+
+00:08:55.370 --> 00:08:58.890
+de sorte qu'un problème au niveau du rack est moins susceptible d'affecter tous les hôtes de votre conception.
+
+00:08:59.890 --> 00:09:03.070
+Lorsque vous créez un groupe d'hôtes, vous choisissez le nombre de domaines de panne dont vous avez besoin.
+
+00:09:03.730 --> 00:09:06.910
+Ensuite, lorsque vous créez des hôtes, vous affectez chaque hôte à un domaine de panne.
+
+00:09:07.610 --> 00:09:09.550
+Vos machines virtuelles n'ont pas besoin de leur propre armée de domaine de panne.
+
+00:09:10.050 --> 00:09:11.350
+L'hôte prend cette décision de placement.
+
+00:09:12.010 --> 00:09:12.990
+Un détail est important ici.
+
+00:09:13.470 --> 00:09:15.690
+Deux hôtes affectés à des domaines de panne différents sont séparés,
+
+00:09:15.690 --> 00:09:19.830
+mais les hôtes avec le même domaine de panne ne sont pas automatiquement placés l'un à côté de l'autre.
+
+00:09:19.830 --> 00:09:25.030
+Domaine de panne vise à réduire le risque d'effaillances partagées et non à placer des machines à proximité les unes des autres.
+
+00:09:25.710 --> 00:09:26.690
+Prenons un exemple simple.
+
+00:09:27.130 --> 00:09:29.170
+Imaginez que votre entreprise exécute une application de commandade.
+
+00:09:29.710 --> 00:09:32.050
+Elle possède deux machines virtuelles d'application qui effectuent la même tâche.
+
+00:09:32.190 --> 00:09:34.850
+Et un équilibreur de charge envoie les utilisateurs vers la machine virtuelle disponible.
+
+00:09:35.530 --> 00:09:36.550
+Vous créez deux hôtes dédiées.
+
+00:09:37.190 --> 00:09:40.110
+L'hôte A se place dans le domaine de panne 1, l'hôte B se place dans le domaine de panne 2.
+
+00:09:40.210 --> 00:09:42.330
+Vous placez ensuite une machine virtuelle d'application sur chaque hôte.
+
+00:09:42.330 --> 00:09:47.890
+Si Azure doit réparer du matériel affectant l'hôte A, la machine virtuelle sur l'hôte A peut devenir indisponible pendant un certain temps,
+
+00:09:47.950 --> 00:09:51.590
+mais la deuxième machine virtuelle continue sur l'hôte B de sorte que les employés peuvent toujours passer des commandes.
+
+00:09:52.010 --> 00:09:52.810
+Et l'objectif de la conception.
+
+00:09:53.110 --> 00:09:55.130
+Vous n'achetez pas deux hôtes parce que vous aimez payer pour deux hôtes.
+
+00:09:55.850 --> 00:10:00.710
+Vous utilisez des hôtes distincts, car une deuxième copie de l'application n'est utile que lorsqu'elle ne dépend pas de la même machine physique.
+
+00:10:01.810 --> 00:10:03.510
+La même idée s'applique aux zones de disponibilité.
+
+00:10:03.510 --> 00:10:08.730
+Si vous placez une machine virtuelle d'application dans un groupe d'hôtes de la zone 1 et une autre dans un groupe d'hôtes de la zone 2,
+
+00:10:08.810 --> 00:10:11.930
+vous bénéficiez d'une protection contre les problèmes qui affectent une zone entière.
+
+00:10:13.050 --> 00:10:16.970
+Cela nécessite davantage de planification et votre application doit prendre en charge l'exécution à plusieurs endroits,
+
+00:10:17.350 --> 00:10:18.930
+mais cela crée des limites de séparation plus larges.
+
+00:10:19.290 --> 00:10:20.730
+Les blocs de construction suivent donc un ordre simple.
+
+00:10:21.250 --> 00:10:23.330
+Choisissez la région, créez un ou plusieurs groupes d'hôtes,
+
+00:10:23.890 --> 00:10:27.570
+utilisez des zones lorsque votre application a besoin d'une séparation entre les emplacements physiques Azure,
+
+00:10:27.930 --> 00:10:32.150
+ajoutez des hôtes dédiées et placez ces hôtes dans des domaines d'erreur lorsque vous avez besoin d'une séparation au niveau du rack,
+
+00:10:32.150 --> 00:10:35.430
+puis répartissez vos machines virtuelles afin qu'un autre ne transporte pas toutes les copies d'applications.
+
+00:10:35.830 --> 00:10:39.630
+Un autre privé vous offre un meilleur contrôle du placement, mais le matériel peut toujours nécessiter des réparations.
+
+00:10:40.570 --> 00:10:42.410
+Contrôle de l'isolation, de la sécurité et de la maintenance.
+
+00:10:42.890 --> 00:10:44.970
+Parlons de ce que l'isolation physique change réellement.
+
+00:10:45.650 --> 00:10:50.690
+Vos machines virtuelles sur un autre dédié ne partagent pas ce serveur physique avec les machines virtuelles d'autres clients Azure.
+
+00:10:51.610 --> 00:10:54.270
+Si votre équipe a des règles concernant le matériel à locataire unique,
+
+00:10:54.430 --> 00:10:56.470
+cela vous donne une réponse claire lors d'un examen de sécurité.
+
+00:10:56.890 --> 00:10:59.850
+Ces charges de travail s'exécutent sur une capacité réservée uniquement à votre organisation.
+
+00:10:59.850 --> 00:11:04.630
+C'est une boîte blanche que vous pouvez utiliser lorsqu'une politique d'entreprise contractuelle ou un organisme de réglementation demande une séparation au niveau de l'autre.
+
+00:11:05.110 --> 00:11:05.770
+Mais voici le problème.
+
+00:11:06.110 --> 00:11:09.230
+Un matériel dédié n'est pas la même chose qu'un contrôle total de tout ce qui se trouve en dessous.
+
+00:11:09.810 --> 00:11:12.190
+Azure gère toujours le centre de données et la plateforme physique.
+
+00:11:12.850 --> 00:11:16.330
+Microsoft gère l'alimentation, le refroidissement, la mise en réseau, les composants défaillants
+
+00:11:16.330 --> 00:11:18.790
+et la couche de virtualisation qui permet à vos machines virtuelles de s'exécuter.
+
+00:11:19.230 --> 00:11:22.790
+Vous pouvez choisir l'autre pour vos charges de travail, mais vous ne devenez pas l'opérateur du centre de données.
+
+00:11:23.130 --> 00:11:23.950
+C'est une différence importante.
+
+00:11:24.390 --> 00:11:26.450
+Vos responsabilités en matière de sécurité restent également familières.
+
+00:11:26.450 --> 00:11:29.210
+Vous devez toujours protéger le système d'exploitation à l'intérieur de chaque machine virtuelle.
+
+00:11:29.350 --> 00:11:32.730
+Vous gérez toujours les identités, les règles réseau et les mises à jour à l'intérieur du système d'exploitation invité.
+
+00:11:33.150 --> 00:11:34.830
+Vous contrôlez toujours l'accès à vos applications et à vos données.
+
+00:11:35.290 --> 00:11:37.350
+Un autre dédié modifie l'emplacement d'exécution de la machine virtuelle.
+
+00:11:37.670 --> 00:11:39.530
+Il ne corrige pas une machine virtuelle non protégée à votre place.
+
+00:11:39.810 --> 00:11:40.930
+Cette partie relève toujours de votre travail.
+
+00:11:41.290 --> 00:11:43.250
+Certaines charges de travail se soucient vraiment du calendrier de mens.
+
+00:11:43.510 --> 00:11:45.910
+Azure met occasionnellement à jour la plateforme sous vos machines virtuelles
+
+00:11:45.910 --> 00:11:49.950
+afin d'améliorer la fiabilité, les performances, la sécurité ou d'ajouter la prise en charge de nouvelles fonctionnalités.
+
+00:11:49.950 --> 00:11:53.130
+La plupart des opérations de maintenance ne provoquent que peu ou pas de perturbations.
+
+00:11:53.390 --> 00:11:55.150
+Mais certaines applications remarquent même une courte pause.
+
+00:11:55.870 --> 00:11:57.030
+Un système de trading peut le remarquer.
+
+00:11:57.230 --> 00:11:58.410
+Un système d'usine peut le remarquer.
+
+00:11:58.730 --> 00:12:00.510
+Un processus métier à cadence serrée peut le remarquer.
+
+00:12:01.370 --> 00:12:04.470
+L'autre dédié vous donne le contrôle de la maintenance pour la maintenance de la plateforme prise en charge.
+
+00:12:05.230 --> 00:12:08.730
+Vous pouvez différer une mise à jour régulière et l'appliquer, au moment choisi par votre équipe,
+
+00:12:08.970 --> 00:12:10.970
+dans une fenêtre de maintenance glissante de 35 jours.
+
+00:12:11.450 --> 00:12:12.590
+Cela vous laisse le temps de vous préparer.
+
+00:12:12.590 --> 00:12:16.310
+Vous pouvez peut-être avertir les utilisateurs en premier, déplacer le trafic vers une autre copie de l'application
+
+00:12:16.310 --> 00:12:18.130
+ou planifier le travail pendant une période plus calme.
+
+00:12:18.530 --> 00:12:19.950
+Le but n'est pas que la maintenance disparaisse.
+
+00:12:20.510 --> 00:12:23.410
+Le but est que vous puissiez choisir son calendrier dans la fenêtre autorisée par Azure.
+
+00:12:23.970 --> 00:12:26.470
+Une fois cette fenêtre terminée, Azure applique la maintenance en attente.
+
+00:12:27.130 --> 00:12:30.210
+Considérez donc cela comme une planification contrôlée et non comme un bouton d'ignoréper.
+
+00:12:30.510 --> 00:12:32.470
+Un autre détail détermine la manière dont vous concevez l'application.
+
+00:12:33.250 --> 00:12:35.870
+L'autre dédié Azure ne prend pas en charge la migration en direct.
+
+00:12:36.590 --> 00:12:39.970
+Sur certaines configurations, Azure partagée peut déplacer une machine virtuelle en cours d'exécution
+
+00:12:39.970 --> 00:12:41.670
+vers un autre matériel avec peu ou pas d'interruptions visibles.
+
+00:12:41.670 --> 00:12:43.170
+Les hôtes dédiés fonctionnent différemment.
+
+00:12:43.990 --> 00:12:47.530
+Si l'hôte sous-jacent subit une défaillance, Azure peut le réparer en déplaçant l'hôte
+
+00:12:47.530 --> 00:12:51.230
+et ses machines virtuelles vers un matériel sain, puis en redémarrant ses machines virtuelles.
+
+00:12:52.010 --> 00:12:53.730
+Ce processus entraîne une courte période indisponible.
+
+00:12:54.370 --> 00:12:57.270
+L'hôte revient avec les mêmes paramètres de placement de base, sa région, son groupe d'hôtes,
+
+00:12:57.330 --> 00:13:00.010
+son domaine d'erreur et son type d'hôte, mais vos machines virtuelles doivent redémarrer
+
+00:13:00.010 --> 00:13:01.110
+dans le cadre de la récupération.
+
+00:13:01.710 --> 00:13:04.910
+Vous pouvez également choisir lors de la création de l'hôte si Azure le remplace automatiquement
+
+00:13:04.910 --> 00:13:05.790
+après une défaillance.
+
+00:13:05.790 --> 00:13:09.570
+Les équipes ayant des besoins de conformité strictes peuvent décider de ne pas laisser
+
+00:13:09.570 --> 00:13:12.670
+Azure remplacer automatiquement l'hôte, car elles ont besoin d'une connexion plus
+
+00:13:12.670 --> 00:13:14.610
+forte entre leurs ressources hôtes et la machine sous-jacente.
+
+00:13:15.470 --> 00:13:17.190
+Ce choix implique également davantage de responsabilité.
+
+00:13:17.390 --> 00:13:19.550
+Si l'hôte ne peut pas récupérer, vous devrez peut-être créer un autre hôte et
+
+00:13:19.550 --> 00:13:20.750
+déplacer les machines virtuelles vous-même.
+
+00:13:21.070 --> 00:13:23.290
+Ne prévoyez donc pas qu'un hôte dédié ne tombera jamais en panne.
+
+00:13:24.010 --> 00:13:25.810
+Prévoyez que l'application survivra à une défaillance de l'hôte.
+
+00:13:26.250 --> 00:13:28.390
+Exécutez des copies des charges de travail importantes sur des hôtes listes.
+
+00:13:28.630 --> 00:13:30.150
+Utilisez l'équilibrage de charge lorsque cela propres.
+
+00:13:30.470 --> 00:13:32.070
+Testez qu'une application peut redémarrer correctement.
+
+00:13:32.410 --> 00:13:35.110
+Préparez des sauvegardes et des plans de récupération, car l'isolation physique ne
+
+00:13:35.110 --> 00:13:37.210
+supprime pas les risques normaux liés à l'exécution du logiciel.
+
+00:13:38.170 --> 00:13:40.610
+Une fois que vous avez réservé un serveur physique entier, la question suivante devient
+
+00:13:40.610 --> 00:13:41.110
+très pratique.
+
+00:13:41.870 --> 00:13:45.290
+Que payez-vous et quelle quantité de ce serveur utiliserez-vous réellement ?
+
+00:13:46.290 --> 00:13:47.930
+Tarification, licence et piège de la capacité.
+
+00:13:48.350 --> 00:13:50.990
+Avec une machine virtuelle Azure classique, vous pensez généralement en termes de prix des machines
+
+00:13:50.990 --> 00:13:53.750
+vous choisissez une taille, vous l'exécutez aussi longtemps que vous en avez besoin et
+
+00:13:53.750 --> 00:13:55.510
+vous payez pour l'utilisation du calcul de cette machine virtuelle.
+
+00:13:56.070 --> 00:13:57.590
+L'hôte est dédié inverse cette idée.
+
+00:13:58.290 --> 00:13:59.850
+Payez pour l'hôte physique lui-même qu'il exécute.
+
+00:14:00.010 --> 00:14:02.990
+Une machine virtuelle, 10 machines virtuelles compatibles, aucune machine virtuelle du tout.
+
+00:14:03.850 --> 00:14:07.510
+Azure facture l'hôte tant qu'il reste à louer, car Azure a réservé cette capacité
+
+00:14:07.510 --> 00:14:08.570
+physique pour votre organisation.
+
+00:14:09.190 --> 00:14:10.130
+C'est le piège de la capacité.
+
+00:14:10.570 --> 00:14:12.890
+Imaginez que vous réservez une grande salle de réunion pour une journée entière puis
+
+00:14:12.890 --> 00:14:14.190
+que seules deux personnes se présentent.
+
+00:14:14.410 --> 00:14:15.430
+La salle coûte toujours le même prix.
+
+00:14:15.850 --> 00:14:17.350
+Un hôte dédié fonctionne à peu près de la même manière.
+
+00:14:17.350 --> 00:14:20.890
+Une capacité de processeur vide et une mémoire inutilisée ne réduisent pas la facture de l'hôte.
+
+00:14:21.330 --> 00:14:23.790
+Les machines virtuelles que vous placez sur cette hôte apparaissent toujours sur votre
+
+00:14:23.790 --> 00:14:26.970
+facture Azure, mais leurs frais de calcul sont nuls car vous avez déjà payé pour l'hôte.
+
+00:14:28.010 --> 00:14:28.850
+Cela coûte toujours de l'argent.
+
+00:14:29.250 --> 00:14:30.250
+L'utilisation peut toujours coûter de l'argent.
+
+00:14:30.590 --> 00:14:32.270
+Les licences logicielles peuvent également coûter de l'argent.
+
+00:14:32.770 --> 00:14:35.410
+Ne lisez donc pas le prix de calcul nul d'une VM comme un coût nul.
+
+00:14:36.610 --> 00:14:39.370
+Cela signifie simplement que les frais de calcul sont transférés de chaque VA à l'hôte.
+
+00:14:39.770 --> 00:14:42.110
+Avant de créer un hôte, répertoriez les VM que vous prévoyez d'exécuter là-bas.
+
+00:14:42.630 --> 00:14:45.750
+Examinez leur famille de VM, leurs besoins en processeur et la capacité totale qu'elles
+
+00:14:45.750 --> 00:14:46.190
+utiliseront.
+
+00:14:46.650 --> 00:14:50.030
+Comparer ensuite ce plan avec la capacité du type d'hôte disponible dans votre région
+
+00:14:50.030 --> 00:14:50.430
+Azure.
+
+00:14:51.070 --> 00:14:52.410
+Il ne s'agit pas d'un achat que vous pouvez faire voisin.
+
+00:14:53.030 --> 00:14:56.170
+Un hôte prend en charge les VM de sa famille de VM correspondante et dispose d'une quantité
+
+00:14:56.170 --> 00:14:56.890
+fixe de capacité.
+
+00:14:57.590 --> 00:15:00.570
+Vous pouvez mélanger différentes tailles de VM compatibles, mais chaque VM que vous
+
+00:15:00.570 --> 00:15:01.750
+ajoutez occupe une partie de l'hôte.
+
+00:15:02.610 --> 00:15:04.310
+Une fois la capacité épuisée, il ne conviendra plus.
+
+00:15:04.670 --> 00:15:05.850
+Il existe un deuxième problème de planification.
+
+00:15:06.070 --> 00:15:08.670
+Vous ne pouvez pas redimensionner un hôte dédié après l'avoir créé.
+
+00:15:08.670 --> 00:15:11.330
+Si vous avez besoin ultérieurement d'un autre type d'hôte ou d'une autre génération
+
+00:15:11.330 --> 00:15:13.970
+de matériel, vous créez un nouvel hôte et planifiez le déplacement de vos VM.
+
+00:15:14.510 --> 00:15:16.690
+Cela signifie que le choix de l'hôte doit correspondre à la fois à votre charge de
+
+00:15:16.690 --> 00:15:18.910
+travail actuelle et à vos besoins probables dans un avenir proche.
+
+00:15:19.350 --> 00:15:21.550
+L'hôte dédié convient souvent aux charges de travail qui s'exécutent de manière
+
+00:15:21.550 --> 00:15:21.810
+stable.
+
+00:15:22.110 --> 00:15:24.670
+Vous disposez peut-être d'un groupe de machines virtuelles Windows Server qui fonctionnent
+
+00:15:24.670 --> 00:15:25.410
+toute la journée et tous les jours.
+
+00:15:25.730 --> 00:15:28.170
+Vous avez peut-être des charges de travail SQL Server qui nécessitent déjà une quantité
+
+00:15:28.170 --> 00:15:28.870
+fixe de capacité.
+
+00:15:29.430 --> 00:15:32.090
+Si une machine virtuelle peut occuper une grande partie d'un hôte, la tarification au niveau
+
+00:15:32.090 --> 00:15:33.030
+d'autre peut être une bonne solution.
+
+00:15:33.470 --> 00:15:36.090
+Mais si votre charge de travail change chaque semaine, ou ne s'exécute que pendant de
+
+00:15:36.090 --> 00:15:38.710
+courtes périodes, une machine virtuelle Azure classique peut être plus adaptée.
+
+00:15:39.170 --> 00:15:41.450
+Les machines virtuelles classiques vous offrent plus de liberté pour vous développer et
+
+00:15:41.450 --> 00:15:43.470
+vous réduire sans avoir à supporter le coût d'un espace physique inutile.
+
+00:15:43.670 --> 00:15:44.590
+Les licences peuvent changer la donne.
+
+00:15:45.090 --> 00:15:48.690
+Azure Hybrid Benefit permet aux clients éligibles d'utiliser les licences Windows Server et
+
+00:15:48.690 --> 00:15:50.590
+SQL Server existantes dans Azure.
+
+00:15:51.310 --> 00:15:54.570
+Pour un hôte dédié, cela peut réduire la partie logicielle du coût lorsque vos licences
+
+00:15:54.570 --> 00:15:56.130
+sont éligibles selon les conditions actuelles.
+
+00:15:56.630 --> 00:15:57.570
+Le terme éligible a son importance.
+
+00:15:58.110 --> 00:16:02.010
+La licence dépend de l'édition du produit, du type de licence, de la software assurance ou des droits
+
+00:16:02.010 --> 00:16:04.670
+d'abonnement équivalents, ainsi que des règles qui s'appliquent à votre organisation.
+
+00:16:05.510 --> 00:16:08.070
+Ne partez pas du principe que toutes les anciennes licences peuvent être transférées vers la
+
+00:16:08.070 --> 00:16:08.350
+manière.
+
+00:16:09.270 --> 00:16:13.130
+Pour certaines organisations, les licences Windows Server Data Center ou SQL Server Enterprise
+
+00:16:13.130 --> 00:16:16.390
+avec les droits requis peuvent fournir des droits de virtualisation illimités sur
+
+00:16:16.390 --> 00:16:19.250
+un hôte dédié après avoir obtenu une licence pour les cœurs physiques disponibles sur
+
+00:16:19.250 --> 00:16:19.630
+cet hôte.
+
+00:16:19.750 --> 00:16:20.590
+Voici le langage clair.
+
+00:16:22.950 --> 00:16:26.150
+Au lieu d'obtenir une licence pour chaque serveur Windows ou chaque machine virtuelle SQL
+
+00:16:26.150 --> 00:16:29.110
+Server, une par une, elles peuvent obtenir une licence pour les cœurs physiques de l'hôte
+
+00:16:29.110 --> 00:16:31.450
+et exécuter autant de machines virtuelles éligibles que l'hôte peut physiquement
+
+00:16:31.450 --> 00:16:31.870
+contenir.
+
+00:16:31.870 --> 00:16:35.110
+Cela peut avoir beaucoup d'importance lorsqu'un hôte héberge de nombreuses machines virtuelles
+
+00:16:35.110 --> 00:16:36.650
+Windows Server, Windows Server ou SQL Server.
+
+00:16:36.910 --> 00:16:38.870
+Cependant, l'octroi de licence ne crée pas de capacités supplémentaires.
+
+00:16:39.190 --> 00:16:42.030
+Vous pouvez bénéficier de droits de virtualisation illimités selon les conditions de licence
+
+00:16:42.030 --> 00:16:44.590
+appropriées, mais l'hôte n'exécute que les machines virtuelles qui correspondent
+
+00:16:44.590 --> 00:16:45.930
+à ses limites réelles de procession de mémoire.
+
+00:16:46.490 --> 00:16:48.710
+La règle de licence modifie le modèle de coût du logiciel.
+
+00:16:49.290 --> 00:16:51.090
+Elle ne transforme pas un serveur à un serveur illimité.
+
+00:16:51.730 --> 00:16:53.790
+Azure propose également des réservations pour les hôtes dédiés.
+
+00:16:54.270 --> 00:16:56.890
+Une réservation est un engagement à plus long terme pour un type d'hôte et un emplacement
+
+00:16:56.890 --> 00:16:57.470
+correspondant.
+
+00:16:57.470 --> 00:17:00.630
+Elle peut réduire le coût de l'hôte pour des besoins réguliers de longue durée,
+
+00:17:00.710 --> 00:17:02.970
+mais cela signifie également que vous pariez que vous continuerez à utiliser cette
+
+00:17:02.970 --> 00:17:03.490
+capacité.
+
+00:17:04.330 --> 00:17:05.890
+C'est judicieux lorsque la charge de travail est stable.
+
+00:17:06.450 --> 00:17:08.470
+Vous voulez risquer de perdre une charge de travail, de changer de famille de machines
+
+00:17:08.470 --> 00:17:10.170
+virtuelles ou de migrer vers une autre région prochainement.
+
+00:17:11.830 --> 00:17:14.970
+Utilisez le calculateur de prix Azure pour la région et le type d'hôte que vous prévoyez
+
+00:17:14.970 --> 00:17:15.410
+d'utiliser.
+
+00:17:15.410 --> 00:17:18.810
+Consultez la page de tarification actuelle des hôtes dédiés, puis demandez à votre
+
+00:17:18.810 --> 00:17:22.470
+contact ou partenaire de licence Microsoft de confirmer ce que vos licences existantes
+
+00:17:22.470 --> 00:17:23.030
+autorisent.
+
+00:17:23.950 --> 00:17:27.070
+Vous avez besoin d'une vue d'ensemble, du prix de l'hôte, du stockage, de l'utilisation
+
+00:17:27.070 --> 00:17:30.430
+du réseau, de la sauvegarde des licences logicielles, de la capacité réservée et
+
+00:17:30.430 --> 00:17:32.810
+du coût de la capacité que vous payez, mais que vous n'utilisez pas.
+
+00:17:33.710 --> 00:17:35.690
+Un hôte dédié peut réduire les coûts s'il est bien conçu.
+
+00:17:36.150 --> 00:17:38.930
+Il peut également transformer un petit groupe de machines virtuelles en un serveur privé
+
+00:17:38.930 --> 00:17:39.390
+très coûteux.
+
+00:17:39.810 --> 00:17:42.310
+Planifiez donc soigneusement et vous saurez de quel côté de l'équation vous vous trouvez.
+
+00:17:42.310 --> 00:17:45.690
+Quand un hôte dédié convient et quand il ne convient pas.
+
+00:17:46.110 --> 00:17:49.030
+Aujourd'hui, parlons des cas où un hôte dédié azur est réellement judicieux et de
+
+00:17:49.030 --> 00:17:50.950
+ceux où il ne l'est pas, et de ceux où il ne l'est pas.
+
+00:17:51.110 --> 00:17:51.910
+Voyons les choses de cette façon.
+
+00:17:52.270 --> 00:17:55.010
+Imaginez que votre entreprise est une règle qui stipule que vos serveurs doivent être
+
+00:17:55.010 --> 00:17:58.070
+physiquement séparés de ceux des autres ou qu'un contrat client l'exige.
+
+00:17:58.790 --> 00:18:00.230
+Un hôte dédié vous offre cette séparation.
+
+00:18:00.790 --> 00:18:02.590
+C'est comme louer une maison entière au lieu d'un appartement.
+
+00:18:03.170 --> 00:18:06.870
+Vous avez le contrôle total du bâtiment, mais vous payez pour l'espace entier, que vous
+
+00:18:06.870 --> 00:18:08.030
+utilisiez toutes les pièces ou non.
+
+00:18:08.450 --> 00:18:10.730
+Les licences peuvent également vous orienter vers un hôte dédié.
+
+00:18:10.730 --> 00:18:14.650
+Si vous possédez déjà des licences pour Windows Server ou SQL Server et que vous
+
+00:18:14.650 --> 00:18:18.090
+exécutez un nombre constant de machines virtuelles, la tarification au niveau de l'hôte peut
+
+00:18:18.090 --> 00:18:18.970
+vous faire économiser de l'argent.
+
+00:18:19.330 --> 00:18:19.850
+Mais voici le hit.
+
+00:18:20.310 --> 00:18:22.950
+Vous devez exécuter suffisamment de machines virtuelles pour remplir le serveur, sinon
+
+00:18:22.950 --> 00:18:23.850
+le calcul ne fonctionne pas.
+
+00:18:24.170 --> 00:18:24.810
+Et voilà le hit.
+
+00:18:24.910 --> 00:18:27.030
+Votre application doit gérer la maintenance correctement.
+
+00:18:28.110 --> 00:18:30.670
+Un hôte dédié vous permet de contrôler le moment où l'hôte est mise à jour, mais
+
+00:18:30.670 --> 00:18:33.750
+si la disponibilité est importante, votre application doit fonctionner sur au moins deux hôtes.
+
+00:18:34.330 --> 00:18:36.290
+Un hôte s'arrête pour les mises à jour, l'hôte continue fonctionné.
+
+00:18:36.290 --> 00:18:39.130
+D'un autre côté, un hôte dédié ne convient pas à tous les scénarios.
+
+00:18:39.990 --> 00:18:42.110
+Si vous n'avez qu'une ou deux petites machines virtuelles qui changent souvent, c'est
+
+00:18:42.110 --> 00:18:43.130
+probablement excessif.
+
+00:18:43.770 --> 00:18:45.850
+Il en va de même pour les projets à court terme qui vont et viennent rapidement.
+
+00:18:46.550 --> 00:18:49.030
+Dans ces cas-là, les machines virtuelles Azure classiques sont plus simples et moins
+
+00:18:49.030 --> 00:18:51.570
+chères, car vous payez pour la capacité que vous utilisez et non pour l'ensemble
+
+00:18:51.570 --> 00:18:51.990
+du serveur.
+
+00:18:52.390 --> 00:18:53.570
+Voici donc une liste de contrôle rapide.
+
+00:18:53.750 --> 00:18:54.510
+Posez-vous trois questions.
+
+00:18:55.450 --> 00:18:58.790
+Avez-vous réellement besoin d'un serveur physique qui vous est dédié uniquement ?
+
+00:18:58.790 --> 00:19:01.050
+Vos machines virtuelles peuvent-elles réellement utiliser suffisamment d'espace sur l'hôte
+
+00:19:01.050 --> 00:19:01.930
+pour justifier le coup ?
+
+00:19:01.930 --> 00:19:04.790
+Votre application peut-elle survivre si un autre devient indisponible ?
+
+00:19:04.790 --> 00:19:07.350
+Si la réponse à la première question est non, commencez par des machines virtuelles
+
+00:19:07.350 --> 00:19:07.670
+classiques.
+
+00:19:08.370 --> 00:19:10.190
+Si la réponse à la seconde est non, soyez prudent.
+
+00:19:11.090 --> 00:19:13.610
+Pourriez résoudre un problème technique tout en créant un problème budgétaire.
+
+00:19:14.390 --> 00:19:14.710
+Conclusion.
+
+00:19:14.910 --> 00:19:15.950
+Choisissez le bon niveau de contrôle.
+
+00:19:16.810 --> 00:19:17.430
+Voici votre conclusion.
+
+00:19:18.510 --> 00:19:21.290
+Votre hôte dédiée vous offre un serveur physique privé dans le cloud, mais vous payez
+
+00:19:21.290 --> 00:19:22.910
+pour ce serveur, que vous le remplissiez ou non.
+
+00:19:23.970 --> 00:19:26.310
+Adaptez donc l'outil à votre charge de travail, et non l'inverse.
+
+00:19:26.910 --> 00:19:28.610
+Merci d'avoir écouté Microsoft Knowledge Nuggets.
+
+00:19:29.030 --> 00:19:29.630
+Je suis Mercopita.
+
+00:19:29.910 --> 00:19:33.570
+Si cela vous a aidé, abonnez-vous sur M365FM, et dans le prochain épisode nous verrons
+
+00:19:33.570 --> 00:19:36.510
+comment choisir l'option de calcul Azure qui correspond réellement à votre charge
+
+00:19:36.510 --> 00:19:39.110
+de travail, afin que vous ne payez pas pour un espace serveur vide.
+
+00:19:39.110 --> 00:20:09.090
+Merci d'avoir regardé cette vidéo !

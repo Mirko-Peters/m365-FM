@@ -1,0 +1,1057 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.460
+Servizio Azure che spaventa di più i principianti si rivela essere quello più semplice.
+
+00:00:03.760 --> 00:00:06.380
+Si chiama Azure VPN Gateway e il nome più pesante della goccia.
+
+00:00:07.000 --> 00:00:13.420
+Benvenuti al podcast M365FM, in cui esploriamo le persone, le idee e le tecnologie che stanno plasmando il futuro del lavoro.
+
+00:00:14.420 --> 00:00:19.000
+Oggi spiegheremo cosa fa effettivamente Azure VPN Gateway, in che modo le connessioni da sito a sito differiscono.
+
+00:00:20.060 --> 00:00:24.320
+Alla fine saprai quale gateway si adatta alla tua situazione, perché è la dimensione che scegli più importante di quanto pensi.
+
+00:00:25.420 --> 00:00:27.280
+Cos'è in realtà Azure VPN Gateway?
+
+00:00:27.280 --> 00:00:30.840
+Ok, partiamo dall'idea semplice, perché l'idea semplice è semplice.
+
+00:00:31.420 --> 00:00:36.740
+Azure VPN Gateway crea un tunnel crittografato che trasporta il traffico tra la tua rete azzurra e un'altra rete.
+
+00:00:37.380 --> 00:00:39.220
+E più delle volte quell'altra rete è il tuo ufficio.
+
+00:00:39.800 --> 00:00:43.140
+Il traffico viaggia comunque sulla rete internet pubblica, ma è protetto dalla crittografia,
+
+00:00:43.240 --> 00:00:46.100
+quindi chiunque si trovi nel mezzo vede solo il rumore criptato anziché i tuoi dati.
+
+00:00:46.700 --> 00:00:48.260
+Questa protezione è il motivo per cui esiste questo diritto.
+
+00:00:48.940 --> 00:00:54.240
+Senza di essa, l'invio di traffico privato sulla rete internet aperta significerebbe fidarsi di ogni rete, tra te e azzurre.
+
+00:00:54.240 --> 00:00:59.220
+Con esso ottieni un percorso privato su una strada pubblica che è il trucco su cui hai costruito questo servizio.
+
+00:00:59.620 --> 00:01:03.780
+Potresti chiederti perché la parte di internet pubblica sia così importante, dato che la crittografia fa il lavoro pesante.
+
+00:01:04.360 --> 00:01:06.220
+La risposta onesta è che internet è imprevedibile.
+
+00:01:06.680 --> 00:01:11.680
+È economica ed è ovunque, motivo per cui VPN Gateway è il punto di partenza più semplice per la maggior parte dei team,
+
+00:01:11.780 --> 00:01:13.960
+anche se non è il percorso più veloce e più coerente che puoi acquistare.
+
+00:01:13.960 --> 00:01:16.580
+Ora la parola Gateway è ciò che confonde le persone.
+
+00:01:17.400 --> 00:01:20.160
+Ti fai immaginare una scatola fisica che ordini i colleghi installi in un data center?
+
+00:01:20.620 --> 00:01:21.120
+Non è questo.
+
+00:01:21.700 --> 00:01:26.180
+Un Azure VPN Gateway è costituito da due o più macchine virtuali che Azure distribuisce ed esegue per te,
+
+00:01:26.260 --> 00:01:29.120
+nascoste dietro un servizio che non devi mai correggere o riavviare manomento.
+
+00:01:29.540 --> 00:01:32.900
+Tali macchine virtuali risiedono una subnet che crea all'interno della tua rete virtuale,
+
+00:01:33.160 --> 00:01:35.420
+e tale subnet deve essere denominata esattamente Gateway Subnet.
+
+00:01:35.420 --> 00:01:39.620
+Se non hai familiarità con Azure, una rete virtuale è la tua rete privata all'interno del cloud,
+
+00:01:39.760 --> 00:01:42.220
+e in locale l'abbreviazione per il tuo ufficio fisico Data Center.
+
+00:01:43.140 --> 00:01:47.680
+La subnet Gateway è riservata al Gateway, quindi non dovresti inserire macchine virtuali, database o altro al suo interno.
+
+00:01:48.240 --> 00:01:50.960
+C'è un'altra cosa da sapere prima di crearne uno, ed è la pazienza.
+
+00:01:52.000 --> 00:01:54.460
+La creazione del Gateway richiede 45 minuti o più.
+
+00:01:55.060 --> 00:01:56.760
+Non è un bug o un segnale che qualcosa si è rotto.
+
+00:01:57.400 --> 00:02:00.120
+Azure sta creando un'infrastruttura gestita sul tuo computer e le cose belle,
+
+00:02:00.120 --> 00:02:02.540
+il fatto di networking raramente accadono in pochi secondi.
+
+00:02:03.260 --> 00:02:03.940
+La sua forma è questa.
+
+00:02:03.940 --> 00:02:06.600
+Hai una rete in Azure, hai una rete da qualche altra parte,
+
+00:02:06.760 --> 00:02:09.500
+e il Gateway è la porta di accesso sicura 3DS.
+
+00:02:10.440 --> 00:02:12.680
+Non hai una stanza in cui lavori, non hai una macchina di cui ti prendi cura.
+
+00:02:13.420 --> 00:02:17.540
+Azure mantiene i cardini oliati e ottiene un collegamento protetto tra due posti che prima erano estranei.
+
+00:02:18.120 --> 00:02:21.600
+Vale la pena riflettere su quest'ultima idea, perché è il motivo per cui le persone imparano a usare questo servizio.
+
+00:02:21.980 --> 00:02:26.980
+Azure usa anche lo stesso Gateway per connettere due reti virtuali Azure tra loro tramite la rete di Microsoft,
+
+00:02:27.260 --> 00:02:29.520
+quindi lo strumento non serve solo per raggiungere il tuo ufficio,
+
+00:02:29.940 --> 00:02:32.040
+ma anche per raggiungere qualsiasi cosa tu possieda, ovunque si trova.
+
+00:02:32.040 --> 00:02:34.500
+Da sito a sito e da punto a sito.
+
+00:02:35.120 --> 00:02:38.040
+Ora, sai che il Gateway è una porta, quindi la domanda successiva è chi lo attraversa?
+
+00:02:38.780 --> 00:02:41.320
+Questa domanda riguarda esattamente cosa separa i due tipi di connessione,
+
+00:02:41.460 --> 00:02:44.460
+scegliere subito quella sbagliata e l'errore che costa ai principianti una ricostruzione.
+
+00:02:45.240 --> 00:02:47.100
+Da sito a sito è quella con cui inizia la maggior parte delle aziende.
+
+00:02:47.100 --> 00:02:51.660
+Crea un singolo tunnel crittografato tra il Gateway di Azure e un dispositivo VPN situato nel tuo ufficio
+
+00:02:51.660 --> 00:02:54.200
+e, una volta attivato, le due reti si comportano come una sola.
+
+00:02:55.100 --> 00:02:59.420
+Un server nel tuo edificio può raggiungere una macchina virtuale in Azure come se fossero sullo stesso piano
+
+00:02:59.420 --> 00:03:02.720
+ed è esattamente ciò che desideri quando un intero ufficio o un data center deve usare Azure.
+
+00:03:03.160 --> 00:03:04.380
+Pensa cosa significa per un momento.
+
+00:03:04.720 --> 00:03:07.400
+Non stai collegando un computer portatile, stai volendo due intere reti.
+
+00:03:07.680 --> 00:03:11.300
+Quindi ogni dispositivo sul lato ufficio può comunicare con tutto ciò che hai consentito sul lato Azure,
+
+00:03:11.760 --> 00:03:13.060
+utilizzando le stesse regole che hai già.
+
+00:03:13.060 --> 00:03:15.600
+Modo semplice per tenerli in ordine è questo.
+
+00:03:16.160 --> 00:03:18.740
+Da sito riguarda una posizione, mentre da punto a sito riguarda un accesso.
+
+00:03:19.000 --> 00:03:22.100
+Se il tuo team finanziario ha bisogno che l'intero ufficio sia connesso ad Azure tutto il giorno,
+
+00:03:22.220 --> 00:03:23.060
+allora la soluzione è da sito a sito.
+
+00:03:23.380 --> 00:03:26.220
+Se i tuoi sviluppatori hanno bisogno di accedere a un database, a un bar,
+
+00:03:26.440 --> 00:03:29.480
+allora la soluzione è da punto a sito, che di solito è la più rapida da organizzare
+
+00:03:29.480 --> 00:03:31.060
+perché non deve aspettare un team di network in ufficio.
+
+00:03:31.580 --> 00:03:32.580
+La soluzione è da punto a sito.
+
+00:03:32.660 --> 00:03:33.080
+Un'altra cosa.
+
+00:03:33.700 --> 00:03:35.620
+Invece di connettere due reti, connetto una persona.
+
+00:03:36.580 --> 00:03:38.720
+Qualcuno apre il proprio portatile in una stanza d'albergo,
+
+00:03:38.720 --> 00:03:41.800
+effettua l'accesso e atterra sulla tua rete azzurra, come se non avessi mai lasciato l'ufficio.
+
+00:03:42.140 --> 00:03:46.600
+È pensata per i lavoratori da remoto, per i casi più piccoli in cui è solo una manciata di persone che ne hanno bisogno.
+
+00:03:47.120 --> 00:03:50.360
+La soluzione da punto a sito tiene molto anche al modo in cui le persone dimostrano la propria identità.
+
+00:03:50.680 --> 00:03:54.500
+Puoi configurarla con certificati, con Microsoft Entry ID o con un server radius.
+
+00:03:55.500 --> 00:03:59.140
+Questa scelta determina se l'accesso sembra un normale login di lavoro o qualcosa di più tecnico,
+
+00:03:59.240 --> 00:04:00.640
+quindi vale la pena pensarci in anticipo.
+
+00:04:00.640 --> 00:04:04.280
+In pratica la soluzione da punto a sito funziona su uno dei tre protocolli.
+
+00:04:04.760 --> 00:04:07.520
+Hai OpenVPN, che è la scelta multipiattaforma flessibile,
+
+00:04:07.860 --> 00:04:10.180
+poi eCave 2, che è una solida opzione basata su standard,
+
+00:04:10.480 --> 00:04:14.280
+e infine SSTP, che è la vecchia rotta solo per Windows e...
+
+00:04:14.280 --> 00:04:17.180
+Non devi memorizzarle, ma è utile sapere che esistono,
+
+00:04:17.280 --> 00:04:20.900
+perché quella che scegli decide quali dispositivi possono connettersi e come le persone accedono.
+
+00:04:21.440 --> 00:04:22.640
+Vale la pena di archivare un dettaglio.
+
+00:04:23.200 --> 00:04:25.100
+Da punto a sito richiede un gateway basato su root,
+
+00:04:25.100 --> 00:04:28.180
+e questa parola tornerà in mente tra qualche minuto, perché limita ciò che puoi creare.
+
+00:04:28.180 --> 00:04:30.880
+C'è anche un terzo schema, che quando parli con Azure,
+
+00:04:31.600 --> 00:04:35.000
+VNet to VNet connette due reti virtuali con lo stesso tipo di tunnel crittografato,
+
+00:04:35.080 --> 00:04:37.000
+così puoi collegare una rete in una regione a una regione,
+
+00:04:37.100 --> 00:04:39.520
+a una rete in un'altra, senza cablare ogni percorso manualmente.
+
+00:04:40.040 --> 00:04:41.280
+Quindi la decisione si riduce a una cosa.
+
+00:04:41.700 --> 00:04:43.640
+Se stai connettendo un luogo, vuoi da sito a sito.
+
+00:04:44.100 --> 00:04:46.260
+Se stai connettendo una persona, vuoi da punto a sito.
+
+00:04:46.560 --> 00:04:49.180
+E se Azure sta comunicando con Azure, vuoi da VNet a VNet.
+
+00:04:50.560 --> 00:04:51.700
+SCAW è tunnel del gateway.
+
+00:04:52.140 --> 00:04:55.440
+Hai quindi scelto un tipo di connessione e ora devi scegliere le dimensioni del gateway.
+
+00:04:55.920 --> 00:04:58.100
+Quando lo crei, Azure ti chiede di scegliere uno scapau,
+
+00:04:58.180 --> 00:05:01.640
+che è solo un termine sofisticato per indicare la dimensione e il livello di velocità che stai noleggiando.
+
+00:05:01.920 --> 00:05:04.900
+È qui che i principianti si bloccano, quindi rendiamolo concreto anziché spaventoso.
+
+00:05:05.300 --> 00:05:06.440
+Lo scapau di base è il più piccolo.
+
+00:05:07.300 --> 00:05:08.880
+Funziona a circa 100 Mbps,
+
+00:05:09.240 --> 00:05:13.020
+supporta fino a 10 tunnel da sito a sito e non supporta BGP, che a breve analizzeremo.
+
+00:05:13.400 --> 00:05:15.160
+Inoltre lo scapau di base non è ridondante per sé.
+
+00:05:15.420 --> 00:05:17.360
+Va bene per un laboratorio o una prova di concetto,
+
+00:05:17.540 --> 00:05:19.280
+ma non è adatto a qualsiasi cosa da cui dipendi.
+
+00:05:20.140 --> 00:05:23.140
+Sopra lo scopi di base c'è la famiglia VPNGV che sale gradualmente.
+
+00:05:23.140 --> 00:05:27.960
+VPNGV1 azzerra offre circa 650 Mbps e fino a 30 tunnel.
+
+00:05:28.800 --> 00:05:31.680
+VPNGV2 azzerra addoppia all'incirca la velocità a 1,25 Gbps.
+
+00:05:32.480 --> 00:05:36.760
+Continua a salire e VPNGV5 azzerra aggiunge 10 Gbps con un massimo di 100 tunnel.
+
+00:05:37.740 --> 00:05:41.360
+Ogni passaggio costa di più e ogni passaggio ti fa guadagnare velocità e margine di manovra.
+
+00:05:41.480 --> 00:05:43.600
+Se i numeri ti sembrano troppi, ecco la versione breve.
+
+00:05:43.960 --> 00:05:45.140
+Il livello base per l'apprendimento,
+
+00:05:45.220 --> 00:05:48.020
+VPNGV1 azzerra è per configurazioni di piccole dimensioni.
+
+00:05:48.020 --> 00:05:51.240
+I livelli VPNGV più elevati sono per organizzazioni che gestiscono un traffico elevato.
+
+00:05:51.460 --> 00:05:53.780
+Puoi anche iniziare in piccolo e passare a un livello superiore in seguito,
+
+00:05:53.860 --> 00:05:57.360
+perché Azure ti consente di aggiornare uno scout del gateway senza ricostruire tutto da zero.
+
+00:05:57.780 --> 00:05:58.580
+Ora la parola tunnel.
+
+00:05:58.860 --> 00:06:01.840
+Un tunnel è una connessione crittografata separata che il gateway può contenere contemporaneamente.
+
+00:06:02.020 --> 00:06:06.180
+Quindi 30 tunnel significano che è possibile connettere 30 siti o reti diverse contemporaneamente.
+
+00:06:06.260 --> 00:06:09.380
+Se hai un ufficio, ne userai uno e il resto rimarrà lì, come spazio per crescere.
+
+00:06:10.360 --> 00:06:12.480
+Ora per quanto riguarda la parte che nessuno dice ai principianti,
+
+00:06:12.540 --> 00:06:13.760
+è della riga più importante di questa sezione.
+
+00:06:13.760 --> 00:06:16.800
+Tutti quei tunnel condividono la larghezza di banda totale del gateway,
+
+00:06:16.900 --> 00:06:19.360
+quindi il numero principale non è una promessa per ogni singola connessione.
+
+00:06:19.580 --> 00:06:22.860
+Se si inseriscono 10 tunnel tramite un gateway con una valutazione di quel livello,
+
+00:06:22.960 --> 00:06:26.660
+il pool viene suddiviso tra loro e spesso una connessione funziona bene al di sotto della velocità pubblicizzata.
+
+00:06:26.780 --> 00:06:29.500
+Ecco perché la questione delle dimensioni è in realtà una questione di persone e traffico.
+
+00:06:29.900 --> 00:06:31.200
+Contra quanti siti si connetteranno?
+
+00:06:31.300 --> 00:06:33.200
+Stima quanti dati verranno spostati contemporaneamente,
+
+00:06:33.200 --> 00:06:37.620
+quindi scegli lo scout che lascia un po' di spazio perché è possibile passare a un livello superiore in un secondo momento,
+
+00:06:37.720 --> 00:06:40.240
+ma ciò significa mettere offline i gateway per un po'.
+
+00:06:40.240 --> 00:06:41.140
+Un'ultima cosa sui nomi.
+
+00:06:41.140 --> 00:06:46.420
+Alcuni squanno una AZ, come VPNGV1AZ che sta per zona di disponibilità.
+
+00:06:47.200 --> 00:06:51.540
+Un gateway con ridondanza di zona continua a funzionare anche se un'intera zona del datacenter in quella regione si disattiva.
+
+00:06:51.960 --> 00:06:54.680
+Per qualsiasi cosa seria, scegli uno squaw con AZ corrente,
+
+00:06:54.780 --> 00:06:57.640
+tieni presente che Microsoft sta consolidando gli squaw non AZ più vecchi,
+
+00:06:57.720 --> 00:07:00.280
+quindi dovresti creare nuovi gateway su quelli con AZ.
+
+00:07:00.780 --> 00:07:03.320
+E c'è una decisione più importante nascosta sotto tutto questo,
+
+00:07:03.420 --> 00:07:05.800
+quella che stabilisce se puoi persino utilizzare alcune di queste funzionalità.
+
+00:07:06.260 --> 00:07:07.040
+Ne parleremo subito dopo.
+
+00:07:07.860 --> 00:07:09.300
+Basato su root, basato su policy.
+
+00:07:09.300 --> 00:07:13.160
+La decisione più importante riguarda il modo in cui il gateway gestisce routing si presenta in due varie.
+
+00:07:13.380 --> 00:07:16.760
+Il gateway basato su root è un'impostazione per definita moderna, mentre il gateway è basato su policy.
+
+00:07:17.140 --> 00:07:20.300
+Una volta notata la differenza, il consiglio che tutti ripetano avrà finalmente senso.
+
+00:07:20.780 --> 00:07:24.780
+Un gateway basato su root mantiene una tabella di routing e decide dove va il traffico in base alla destinazione.
+
+00:07:25.300 --> 00:07:27.080
+Sembra tecnico, ma il vantaggio è pratico.
+
+00:07:27.840 --> 00:07:31.380
+Consente al gateway di gestire più tunnel, eseguire BGP e supportare il punto a sito.
+
+00:07:31.380 --> 00:07:35.840
+In altre parole, il gateway basato su root è ciò che offre quasi tutto ciò che si desidera da un gateway.
+
+00:07:36.480 --> 00:07:38.560
+Un gateway basato su policy funziona in modo di...
+
+00:07:38.560 --> 00:07:41.340
+Abbina il traffico a un set di regole fisse e quella a singola regola.
+
+00:07:41.460 --> 00:07:42.480
+È l'intera connessione.
+
+00:07:43.420 --> 00:07:48.580
+Il gateway basato su policy funziona solo sullo scavo di base, parla solo IKV1 e gestisce un singolo tunnel da sito a sito.
+
+00:07:49.060 --> 00:07:52.080
+Non c'è spazio per una seconda connessione né per il punto a sito.
+
+00:07:52.620 --> 00:07:54.460
+I nomi raccontano la storia quando li senti in questo mondo.
+
+00:07:55.160 --> 00:07:58.780
+Il gateway basato su root indica che il gateway esegue route in esaminando l'indirizzo destinazione,
+
+00:07:58.780 --> 00:08:00.160
+nello stesso modo in cui il servizio postarebbe.
+
+00:08:00.400 --> 00:08:03.600
+Il gateway basato su policy indica che il gateway esegue routing abbinando una regola fissa,
+
+00:08:03.680 --> 00:08:06.040
+nello stesso modo in cui un butta fuori controlla un singolo elenco e una singola pole.
+
+00:08:06.240 --> 00:08:07.580
+Una di queste è scalabile e l'altra no.
+
+00:08:07.960 --> 00:08:10.420
+Ecco perché il consiglio standard deve utilizzare semplicemente un gateway basato.
+
+00:08:10.780 --> 00:08:11.520
+Non è una preferenza.
+
+00:08:12.040 --> 00:08:15.680
+È la differenza tra un gateway che può crescere con te e uno che è limitato fin dal primo giorno.
+
+00:08:16.400 --> 00:08:17.500
+C'è anche un'insidia più acuta qui.
+
+00:08:17.960 --> 00:08:22.300
+Dalla fine del 2023 non puoi nemmeno creare un gateway basato su criteri tramite il portale di Azure
+
+00:08:22.300 --> 00:08:25.040
+e non puoi convertirne uno in un gateway basato su percorsi in un secondo momento.
+
+00:08:25.040 --> 00:08:28.780
+Se hai iniziato con un gateway basato su criteri, desideri e funzionalità basati su percorsi,
+
+00:08:28.840 --> 00:08:29.680
+i minimi gateway ne creano.
+
+00:08:29.900 --> 00:08:30.840
+La parte rassicurante è questa.
+
+00:08:31.220 --> 00:08:33.700
+Molti principianti non hanno mai bisogno di toccare un gateway basato su criteri.
+
+00:08:34.300 --> 00:08:36.680
+Esiste per le vecchie tour che parlano solo il protocollo precedente
+
+00:08:36.680 --> 00:08:40.060
+e se stai iniziando da zero oggi, Azure crea un gateway basato su percorsi per te
+
+00:08:40.060 --> 00:08:41.220
+e puoi andare avanti con la tua vita.
+
+00:08:42.220 --> 00:08:43.800
+Se c'è una cosa da imparare da questa sezione, brei.
+
+00:08:44.120 --> 00:08:46.780
+In caso di dubbi, scegli un gateway basato su percorsi e tieni tutte le porte aperte.
+
+00:08:46.780 --> 00:08:48.600
+BGP e attivo-attivo
+
+00:08:48.600 --> 00:08:53.000
+Una volta definito il routing, le due parole successive da districare sono BGP e attivo-attivo
+
+00:08:53.000 --> 00:08:54.400
+ed entrambe riguardano la stessa cosa.
+
+00:08:54.500 --> 00:08:56.280
+Mantenere attiva la connessione quando qualcosa va a store.
+
+00:08:57.480 --> 00:09:01.000
+BGP è un modo in cui i due lati del tunnel si scambiano automaticamente informazioni su percorsi.
+
+00:09:01.340 --> 00:09:04.400
+Invece di digitare manualmente ogni intervallo di rete su entrambe le estremità,
+
+00:09:04.540 --> 00:09:07.720
+il gateway e il dispositivo dell'ufficio si comunicano vicenda a cosa possono raggiungere
+
+00:09:07.720 --> 00:09:09.220
+e aggiornano tale immagine o modo da che cambia.
+
+00:09:09.420 --> 00:09:11.620
+Ciò significa che quando aggiungi una nuova subnet in Azure,
+
+00:09:11.780 --> 00:09:14.220
+il lato dell'ufficio la prende senza che nessuno tocchi una configurazione.
+
+00:09:14.220 --> 00:09:18.760
+BGP è supportato su ogni SQ tranne BASIC, il che ha motivo in più per cui BASIC rimane in laboratorio.
+
+00:09:19.180 --> 00:09:22.940
+Se vuoi che il routing si occupi di se stessa e hai bisogno di BGP e BGP non funziona su BASIC,
+
+00:09:23.460 --> 00:09:25.900
+immagina la differenza tra una rubrica che si aggiorna da sola
+
+00:09:25.900 --> 00:09:28.580
+e una che descrivi a mano ogni volta che cambia un numero.
+
+00:09:29.160 --> 00:09:31.920
+In una rete che cresce hai bisogno di quella che si aggiorna automaticamente.
+
+00:09:32.360 --> 00:09:33.920
+Ora passiamo alla parte relativa al mantenimento del tunnel.
+
+00:09:34.140 --> 00:09:38.440
+Un gateway VPN costituito da due istanze per impostazione predefinita vengono eseguite in modalità standby.
+
+00:09:38.580 --> 00:09:40.880
+Un'istanza gestisce il traffico mentre l'altra attende.
+
+00:09:41.640 --> 00:09:43.820
+Se quella attiva si disattiva per manutenzione o guasto,
+
+00:09:43.820 --> 00:09:46.320
+quella di standby subenter si verifica una breve interruzione.
+
+00:09:46.820 --> 00:09:50.420
+Per gli utenti point to site ciò significa che la connessione si interrompe e devono riconnettersi.
+
+00:09:50.760 --> 00:09:52.320
+La modalità attiva attiva modifica la matematica.
+
+00:09:52.620 --> 00:09:55.600
+In tale configurazione entrambe le istanze funzionano contemporaneamente,
+
+00:09:55.720 --> 00:09:58.980
+ciascuna con il proprio indirizzo IP pubblico e il traffico può utilizzare entrambi i tunnel contemporaneamente.
+
+00:09:59.080 --> 00:10:01.680
+Quando un'istanza si disattiva l'altra sta già trasportando traffico,
+
+00:10:01.780 --> 00:10:02.980
+quindi l'interruzione è molto più breve.
+
+00:10:04.020 --> 00:10:06.160
+Se si imposta la modalità attiva attiva si applicano alcune regole.
+
+00:10:06.520 --> 00:10:09.660
+Sono necessari due indirizzi IP pubblici, sia scappostandard che statici.
+
+00:10:09.660 --> 00:10:12.880
+Il gateway deve essere basato su root e non può essere lo scudo di base.
+
+00:10:13.520 --> 00:10:16.240
+Vantaggio è che la modalità attiva attiva ha lo stesso costo della modalità attiva in standby,
+
+00:10:16.360 --> 00:10:17.220
+quindi il prezzo non cambia.
+
+00:10:17.580 --> 00:10:18.780
+È necessario solo IP pubblico aggiuntivo.
+
+00:10:19.180 --> 00:10:21.680
+Per la progettazione più resiliente è possibile combinare entrambi le estremi.
+
+00:10:22.160 --> 00:10:23.600
+Esegui la modalità attiva attiva in Azure,
+
+00:10:23.720 --> 00:10:27.340
+aggiungi due dispositivi VPN locale e otterrai quattro tunnel che formano una mesh completa.
+
+00:10:27.580 --> 00:10:29.720
+Questa è la configurazione che mantiene connessa a un'azienda
+
+00:10:29.720 --> 00:10:31.560
+quando l'hardware decide di comportarsi male
+
+00:10:31.560 --> 00:10:33.960
+ed è ciò che distingue un brutto pomeriggio da una brutta settimana.
+
+00:10:33.960 --> 00:10:39.440
+Tutto ciò che è stato detto finora porta a una domanda sincera
+
+00:10:39.440 --> 00:10:41.140
+che ogni principiante si pone prima o poi
+
+00:10:41.140 --> 00:10:42.600
+se questo sia lo strumento giusto
+
+00:10:42.600 --> 00:10:44.680
+o se sia meglio passare direttamente a ExpressRoute.
+
+00:10:45.340 --> 00:10:47.000
+La differenza fondamentale sta in una sola riga.
+
+00:10:47.160 --> 00:10:50.140
+Il gateway VPN crea il suo tunnel direttamente sulla rete internet pubblica,
+
+00:10:50.140 --> 00:10:52.080
+mentre ExpressRoute crea una connessione privata
+
+00:10:52.080 --> 00:10:54.000
+e dedicata tramite un provider di connettività.
+
+00:10:54.680 --> 00:10:57.540
+Il traffico su ExpressRoute non attraversa mai la rete internet aperta
+
+00:10:57.540 --> 00:10:58.160
+ed è questo il punto.
+
+00:10:58.460 --> 00:11:00.240
+Quel percorso privato ti fa guadagnare cose reali.
+
+00:11:00.240 --> 00:11:03.480
+Maggiore affidabilità, velocità prelevata e costanti,
+
+00:11:03.600 --> 00:11:05.260
+maggiore sicurezza e opzioni di larghezza di banda
+
+00:11:05.260 --> 00:11:07.660
+che vanno da 50 megabit al secondo fino a 10 gigabit
+
+00:11:07.660 --> 00:11:09.440
+con ExpressRoute Direct che va ancora oltre.
+
+00:11:11.160 --> 00:11:13.660
+Se la tua attività dipende da prestazioni prevedibili su Azu,
+
+00:11:13.840 --> 00:11:15.280
+quella coerenza è il punto di forza.
+
+00:11:15.740 --> 00:11:17.000
+Un dettaglio sorprende le persone qui.
+
+00:11:17.520 --> 00:11:19.600
+ExpressRoute non sostituisce la tua normale connessione in.
+
+00:11:20.080 --> 00:11:23.100
+Aggiunge una seconda corsia privata riservata al cloud Microsoft
+
+00:11:23.100 --> 00:11:25.600
+mentre tutto il resto continua a funzionare come sempre.
+
+00:11:26.280 --> 00:11:27.140
+Ovviamente è un vasto gratis.
+
+00:11:27.860 --> 00:11:28.840
+ExpressRoute costa di più,
+
+00:11:28.840 --> 00:11:30.440
+richiede più tempo per essere organizzato
+
+00:11:30.440 --> 00:11:31.420
+perché è coinvolto un provider
+
+00:11:31.420 --> 00:11:32.720
+e aggiunge un partner ai tuoi piani.
+
+00:11:33.280 --> 00:11:35.520
+Per un principiante che gestisce un ambiente di piccole dimensioni
+
+00:11:35.520 --> 00:11:36.140
+di solito eccessivo.
+
+00:11:36.520 --> 00:11:37.960
+Quindi il mio consiglio sincero è questo.
+
+00:11:38.580 --> 00:11:39.500
+Inizia con un Gateway VPN
+
+00:11:39.500 --> 00:11:41.000
+a meno che tu non abbia un'esigenza impellente
+
+00:11:41.000 --> 00:11:42.260
+di collegamenti privati prevedibili
+
+00:11:42.260 --> 00:11:43.160
+ad alta larghezza di banda.
+
+00:11:43.720 --> 00:11:45.380
+È più economico, più veloce da installare
+
+00:11:45.380 --> 00:11:46.820
+e copre la maggior parte delle situazioni
+
+00:11:46.820 --> 00:11:47.740
+che le persone incontrere.
+
+00:11:48.200 --> 00:11:49.080
+E la parte interessante è questa.
+
+00:11:49.460 --> 00:11:50.240
+Non devi scegliere per sempre.
+
+00:11:50.900 --> 00:11:52.140
+ExpressRoute e Gateway VPN
+
+00:11:52.140 --> 00:11:53.240
+coesistono il che significa
+
+00:11:53.240 --> 00:11:54.400
+che puoi eseguire una VPN
+
+00:11:54.400 --> 00:11:55.100
+da sito a sito
+
+00:11:55.100 --> 00:11:56.520
+come percorso di failover sicuro
+
+00:11:58.840 --> 00:12:00.120
+quando il collegamento privato ha problemi
+
+00:12:00.120 --> 00:12:00.860
+e il tunnel ti cattura.
+
+00:12:01.800 --> 00:12:02.460
+Le brevi comuni.
+
+00:12:02.780 --> 00:12:04.100
+Anche la scelta giusta può interrompersi.
+
+00:12:04.500 --> 00:12:05.800
+Quindi parliamo delle poche cose
+
+00:12:05.800 --> 00:12:07.440
+che causano la maggior parte dei problemi.
+
+00:12:07.900 --> 00:12:08.680
+La parte incoraggiante
+
+00:12:08.680 --> 00:12:10.180
+è che di solito si tratta di un'impostazione
+
+00:12:10.180 --> 00:12:11.060
+e non di una ricostruzione.
+
+00:12:11.480 --> 00:12:12.740
+L'errore più comune dei principianti
+
+00:12:12.740 --> 00:12:13.680
+è la subnet del Gateway.
+
+00:12:14.160 --> 00:12:15.360
+Deve essere denominata esattamente
+
+00:12:15.360 --> 00:12:16.680
+come la subnet del Gateway
+
+00:12:16.680 --> 00:12:18.260
+e non è possibile associarvi percorsi
+
+00:12:18.260 --> 00:12:19.020
+definiti dall'utente
+
+00:12:19.020 --> 00:12:20.040
+o gruppi di sicurezza di rete.
+
+00:12:20.300 --> 00:12:20.840
+Quando lo fai
+
+00:12:20.840 --> 00:12:22.540
+il Gateway potrebbe non riuscire a funzionare.
+
+00:12:22.960 --> 00:12:23.640
+Il messaggio di errore
+
+00:12:23.640 --> 00:12:24.760
+raramente ti spiega il motivo.
+
+00:12:24.760 --> 00:12:26.400
+Quindi mantiene abilitata
+
+00:12:26.400 --> 00:12:27.660
+la propagazione della rotta BGP
+
+00:12:27.660 --> 00:12:28.260
+su quella subnetta.
+
+00:12:28.260 --> 00:12:29.420
+Sembra un extra facoltativo
+
+00:12:29.420 --> 00:12:29.900
+ma non lo è.
+
+00:12:30.300 --> 00:12:30.940
+Se disattivate
+
+00:12:30.940 --> 00:12:32.040
+Gateway smette i funzionali.
+
+00:12:32.280 --> 00:12:33.440
+Arrivano i classici killer del Tune.
+
+00:12:33.760 --> 00:12:34.660
+Una chiave precondivisa
+
+00:12:34.660 --> 00:12:35.540
+non corrispondente
+
+00:12:35.540 --> 00:12:36.660
+o una mancata corrispondenza
+
+00:12:36.660 --> 00:12:37.740
+tra i criteri IPSec e AI
+
+00:12:37.740 --> 00:12:38.340
+che su ciò scullato
+
+00:12:38.340 --> 00:12:39.540
+impediranno un Tune di funzionare.
+
+00:12:39.880 --> 00:12:40.500
+Entrambe le estremità
+
+00:12:40.500 --> 00:12:41.360
+devono concordare le stesse.
+
+00:12:41.760 --> 00:12:43.100
+Gli spazi di indirizzi sovrapposti
+
+00:12:43.100 --> 00:12:44.360
+sono più complicati e fastidiosi.
+
+00:12:44.780 --> 00:12:45.500
+Se la tua rete è azzurra
+
+00:12:45.500 --> 00:12:46.280
+e la tua rete è aziendale
+
+00:12:46.280 --> 00:12:47.480
+utilizzano lo stesso intervallo
+
+00:12:47.480 --> 00:12:48.480
+il routing si confonde
+
+00:12:54.760 --> 00:12:56.440
+di solito la rigenerazione
+
+00:12:56.440 --> 00:12:57.080
+del profilo client
+
+00:12:57.080 --> 00:12:57.740
+risolve il problema.
+
+00:12:58.080 --> 00:12:58.700
+Una buona abitudine
+
+00:12:58.700 --> 00:12:59.480
+è quella di testare in ore.
+
+00:12:59.920 --> 00:13:00.920
+Conferma prima la subnet
+
+00:13:00.920 --> 00:13:01.460
+poi il routing
+
+00:13:01.460 --> 00:13:02.500
+poi le chiavi e i criteri
+
+00:13:02.500 --> 00:13:03.860
+infine gli intervalli di indirizzi.
+
+00:13:04.500 --> 00:13:05.320
+Lavorare in quest'ordine
+
+00:13:05.320 --> 00:13:06.280
+ti evita di dover risolvere
+
+00:13:06.280 --> 00:13:07.420
+un problema di certificato
+
+00:13:07.420 --> 00:13:08.240
+quando il vero problema
+
+00:13:08.240 --> 00:13:09.120
+era il nome di una subnet.
+
+00:13:09.500 --> 00:13:10.180
+Niente di tutto ciò
+
+00:13:10.180 --> 00:13:10.900
+è spaventoso una volta
+
+00:13:10.900 --> 00:13:11.560
+che sai dove cercare.
+
+00:13:11.820 --> 00:13:12.840
+Controlla il nome della subnet
+
+00:13:12.840 --> 00:13:13.900
+la propagazione del percorso
+
+00:13:13.900 --> 00:13:14.640
+le chiavi, i criteri
+
+00:13:14.640 --> 00:13:15.520
+intervalli di indirizzi
+
+00:13:15.520 --> 00:13:17.040
+e risolverai la maggior parte
+
+00:13:17.040 --> 00:13:18.320
+dei problemi di Tune prima di pranzo.
+
+00:13:18.320 --> 00:13:20.220
+Riepilogo e domanda aperta.
+
+00:13:20.680 --> 00:13:21.500
+Ne mettiamo insieme i pezzi.
+
+00:13:21.920 --> 00:13:23.160
+Il Gateway VPN di Azure
+
+00:13:23.160 --> 00:13:24.340
+è il tunnel critografato
+
+00:13:24.340 --> 00:13:25.260
+tra la tua rete Azure
+
+00:13:25.260 --> 00:13:26.020
+e un altro punto
+
+00:13:26.020 --> 00:13:27.140
+creato da macchine virtuali
+
+00:13:27.140 --> 00:13:27.940
+gestite che risiedono
+
+00:13:27.940 --> 00:13:28.460
+una subnet
+
+00:13:28.460 --> 00:13:29.640
+denominata Subnet Gateway.
+
+00:13:30.520 --> 00:13:31.060
+Da sito a sito
+
+00:13:31.060 --> 00:13:32.060
+connette un'intera...
+
+00:13:32.060 --> 00:13:32.720
+Da punto a sito
+
+00:13:32.720 --> 00:13:33.600
+connette una persona
+
+00:13:33.600 --> 00:13:34.480
+e lo scopo che scegli
+
+00:13:34.480 --> 00:13:35.340
+imposta la velocità
+
+00:13:35.340 --> 00:13:36.200
+e il numero di tunnel.
+
+00:13:36.800 --> 00:13:37.780
+Basato sul percorso
+
+00:13:37.780 --> 00:13:38.940
+è l'impostazione predefinita
+
+00:13:38.940 --> 00:13:40.260
+perché ti offre più tunnel BGP
+
+00:13:40.260 --> 00:13:41.060
+e da punto a sito
+
+00:13:41.060 --> 00:13:41.580
+e attivo attivo
+
+00:13:41.580 --> 00:13:42.440
+ti mantiene connesso
+
+00:13:42.440 --> 00:13:43.800
+quando un'istanza si interrompe.
+
+00:13:44.360 --> 00:13:44.960
+Se invece hai bisogno
+
+00:13:44.960 --> 00:13:45.940
+di un collegamento privato
+
+00:13:45.940 --> 00:13:46.880
+ad alta larghezza di banda
+
+00:13:46.880 --> 00:13:47.560
+quella è Express Route.
+
+00:13:48.060 --> 00:13:48.880
+Ora vorrei lasciarvi
+
+00:13:48.880 --> 00:13:49.520
+con una domanda
+
+00:13:49.520 --> 00:13:50.260
+quella che più conta
+
+00:13:50.260 --> 00:13:51.500
+per la vostra configurazione.
+
+00:13:52.580 --> 00:13:53.340
+Se doveste connettere
+
+00:13:53.340 --> 00:13:53.920
+il vostro mondo
+
+00:13:53.920 --> 00:13:54.680
+da Azure domani
+
+00:13:54.680 --> 00:13:55.640
+connettereste un luogo
+
+00:13:55.640 --> 00:13:56.400
+o una persona.
