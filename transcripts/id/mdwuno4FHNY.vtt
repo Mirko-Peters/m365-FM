@@ -1,0 +1,910 @@
+WEBVTT
+
+00:00:00.130 --> 00:00:05.770
+Selamat datang di podcast M365FM, tempat kita menjelajahi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:06.190 --> 00:00:09.190
+Lebih dari 10.000 blog penyusun siap paket tersedia di dalam GitHub Satiq.
+
+00:00:09.510 --> 00:00:15.030
+Itu disebut Actions, dan terhubung ke alat bernama GitHub Actions yang menjalankan pekerjaan Anda kapanpun sesuatu terjadi di proyek Anda.
+
+00:00:15.350 --> 00:00:20.110
+Kebanyakan orang mengira otomatisasi seperti ini butuh server dan tim DevOps padahal hanya butuh satu berkas teks kecil.
+
+00:00:20.650 --> 00:00:26.650
+Ini adalah podcast M305FM, tempat kita menjelajahi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:26.650 --> 00:00:30.310
+Dan hari ini kita akan membedah GitHub Actions dengan bahasa sederhana untuk pemula.
+
+00:00:31.190 --> 00:00:34.410
+Pada akhirnya Anda akan bisa membaca berkas alur kerja dan menjelaskan apa fungsinya.
+
+00:00:35.390 --> 00:00:36.330
+Apa sebenarnya GitHub Actions itu?
+
+00:00:37.030 --> 00:00:40.550
+Mari mulai dengan definisi sederhana, karena namanya sendiri sudah terdengar cukup mengintimidasi.
+
+00:00:41.330 --> 00:00:43.870
+GitHub Actions adalah layanan otomatisasi yang ada di dalam GitHub.
+
+00:00:44.330 --> 00:00:47.230
+Tugasnya adalah menjalankan tugas untuk Anda saat ada perubahan di proyek Anda.
+
+00:00:47.870 --> 00:00:49.350
+Dan pada intinya memang hanya itu saja.
+
+00:00:49.970 --> 00:00:54.510
+GitHub menyebutnya sebagai platform integrasi berkelanjutan dan pengiriman berkelanjutan yang terdengar lebih rumit dari aslinya.
+
+00:00:54.510 --> 00:01:01.250
+Integrasi berkelanjutan adalah kebiasaan menguji pekerjaan Anda setiap kali ada perubahan, alih-alih menumpuk semua pengujian di akhir.
+
+00:01:02.230 --> 00:01:07.290
+Pengiriman berkelanjutan adalah apa yang terjadi setelah pengujian lolos saat hasil akhir dikirim ke tempat yang dituju.
+
+00:01:07.930 --> 00:01:09.670
+Gabungkan keduanya dan Anda mendapatkan jajan yang sederhana.
+
+00:01:10.350 --> 00:01:13.790
+Proyek Anda bisa meriksa dan mengirim dirinya sendiri tanpa harus menunggu seseorang mengingat.
+
+00:01:14.850 --> 00:01:17.990
+Repository, jika kata itu baru bagi Anda, hanyalah folder proyek Anda di GitHub.
+
+00:01:18.450 --> 00:01:21.870
+Setiap kali Anda menyimpan perubahan ke folder itu, Anda membuat apa yang disebut pengembang sebagai push.
+
+00:01:21.870 --> 00:01:24.710
+Push adalah salah satu momen di mana otomatisasi bisa berperbaik.
+
+00:01:24.950 --> 00:01:27.970
+Sebelum alat seperti ini ada, seseorang harus ingat untuk menjalankan pengujian.
+
+00:01:28.690 --> 00:01:31.690
+Jika tidak, mesin pembuat terpisah akan diam di sudut menunggu instruksi.
+
+00:01:32.430 --> 00:01:37.590
+GitHub Actions mengubahnya menjadi instruksi tertulis yang diikuti komputer secara mandiri setiap saat tanpa perlu diawasi.
+
+00:01:38.370 --> 00:01:41.870
+Hal itu penting bagi hasil kerja Anda karena langkah manual adalah tempat kesalahan bersembunyi.
+
+00:01:42.450 --> 00:01:44.410
+Seseorang lupa menjalankan pengujian pada Jumat sore?
+
+00:01:44.950 --> 00:01:48.290
+Perubahan yang rusak lolos dan seluruh tim menghabiskan hari Senin untuk memperbaiki produksi.
+
+00:01:48.290 --> 00:01:53.710
+Jadi, ketika instruksi tersimpan dalam berkas, bukan dalam ingatan seseorang, instruksi itu tidak akan lelah, tidak akan melewatkan langkah dan tidak akan luk.
+
+00:01:54.010 --> 00:01:58.070
+Bagian yang mengejutkan banyak orang adalah betapa banyak yang pekerjaan itu sudah dituliskan untuk Anda dan kita akan membahas.
+
+00:01:58.450 --> 00:02:01.310
+Saat pertama kali menulis berkas-berkas ini, biasanya akan sedikit berantakan.
+
+00:02:02.290 --> 00:02:04.870
+Itu tidak masalah karena Anda bisa memantau setiap langkah dan memperbaikinya.
+
+00:02:06.290 --> 00:02:07.150
+Tempat instruksi berada.
+
+00:02:07.810 --> 00:02:10.470
+Sekarang kita masuk ke bagian praktis karena inilah bagian yang benar-benar bisa Anda lihat.
+
+00:02:10.470 --> 00:02:14.670
+Kumpulan instruksi itu disebut alur kerja, workflow, dan alur kerja adalah berkas teks biasa.
+
+00:02:14.990 --> 00:02:18.270
+Berkas ini tidak tersembunyi di layar pengaturan dan tidak terkunci di balik portal admin.
+
+00:02:18.890 --> 00:02:23.650
+Berkas ini ada di repository Anda, di dalam folder bernama .github, dan di dalamnya ada folder bernama workflows.
+
+00:02:24.370 --> 00:02:27.010
+Nama folder itu terpenting dari dukungan Anda karena GitHub hanya mencarinya di sana.
+
+00:02:27.690 --> 00:02:29.590
+Simpan alur kerja Anda di tempat lain dan kita menemukannya.
+
+00:02:30.010 --> 00:02:31.890
+Jadi tidak ada yang berjalan dan tidak ada yang memberi tahu Anda alasan.
+
+00:02:32.250 --> 00:02:36.890
+Berkas itu sendiri bisa diberi nama apa saja selama diakhiri dengan .iml atau .yaml.
+
+00:02:37.430 --> 00:02:39.190
+Itu adalah dua ejaan untuk jenis berkas yang sama.
+
+00:02:39.190 --> 00:02:42.930
+Di dalam berkas tersebut, Anda menulis daftar instruksi singkat dalam format bernama.
+
+00:02:43.770 --> 00:02:47.270
+Ya, memperhatikan spasi dan indentasi, tetapi konsep dasarnya cukup ramah.
+
+00:02:47.610 --> 00:02:49.410
+Berkas ini baca dari atas ke bawah seperti seberset.
+
+00:02:49.730 --> 00:02:53.010
+Suatu baris memberikan nama alur kerja agar Anda bisa mengenalinya nanti di dalam daftar.
+
+00:02:53.350 --> 00:02:55.070
+Baris lainnya mencantumkan peristiwa yang harus memicunya.
+
+00:02:55.570 --> 00:03:00.650
+Lalu pekerjaan sebenarnya ada di bagian bernama jobs, tempat Anda merinci apa yang harus terjadi dan jenis komputer apa yang harus melakukannya.
+
+00:03:01.290 --> 00:03:06.210
+Setelah proses selesai, Anda bisa melihat semuanya di tab actions di mana setiap pekerjaan dan langkah menunjukkan lognya masing-masing.
+
+00:03:06.210 --> 00:03:11.850
+Begitulah cara Anda mengetahui alasan kegagalan dan itu adalah cara tenang untuk mendebak proses yang tidak perlu Anda awasi terus-menerus.
+
+00:03:12.030 --> 00:03:14.490
+Jika Anda membuat otomatisasi di Power Automate, ini akan terasa familiar.
+
+00:03:15.170 --> 00:03:19.070
+Anda memilih pemicu, menambahkan tindakan setelahnya, dan semuanya berjalan tanpa perlu campurkan.
+
+00:03:20.270 --> 00:03:25.630
+GitHub Actions bekerja dengan konsep yang sama, hanya saja resepnya tersimpan sebagai teks di dalam proyek Anda, bukan kanvas di peramban.
+
+00:03:25.630 --> 00:03:32.330
+Terbedaan itu terdengar kecil, tetapi artinya instruksi tersebut bisa ditinjau, disalin, dan dilacak seperti berkas lainnya, dan Anda akan mengerti alasannya nanti.
+
+00:03:33.130 --> 00:03:33.730
+Apa yang membangunkan?
+
+00:03:34.290 --> 00:03:34.810
+Peristiwa itu.
+
+00:03:35.430 --> 00:03:39.250
+Setiap alur kerja membutuhkan sinyal awal, dan di GitHub Action Signal itu disebut peristiwa.
+
+00:03:39.910 --> 00:03:45.070
+Anda mencantumkan peristiwa di bawah baris bernama on, dan saat salah satunya terjadi, GitHub akan membaca berkas Anda dan mulai bekerja.
+
+00:03:45.470 --> 00:03:48.670
+Peristiwa yang paling umum adalah push, yang aktif saat Anda menyimpan perubahan ke sebuah beda.
+
+00:03:48.670 --> 00:03:53.950
+Berikutnya adalah pull request, yang aktif saat seseorang mengusulkan perubahan dan meminta agar perubahan itu ditinjau serta digabuk.
+
+00:03:54.190 --> 00:03:57.490
+Keduanya mencakup sebagian besar pekerjaan sehari-hari, tetapi itu belum mencakup suruh duduk.
+
+00:03:57.690 --> 00:04:02.510
+Jadwal dapat memicunya, menggunakan aturan waktu yang sama seperti yang telah digunakan alat penjadwalan nama selama bertontoh.
+
+00:04:03.070 --> 00:04:08.070
+Anda juga dapat memulainya secara manual dengan tombol di antar muka GitHub dan memberikan beberapa pilihan pada tombol tersebut.
+
+00:04:08.390 --> 00:04:13.570
+Selain itu, ia dapat berjalan saat seseorang membuka isu, mengomentari pull request, membuat rilis, atau mengedit halaman wiki.
+
+00:04:13.990 --> 00:04:15.630
+Jangkauan itulah bagian yang sering diremehkan orang.
+
+00:04:15.630 --> 00:04:22.310
+Banyak tim mulai menggunakan alat ini untuk pengujian, dan akhirnya menggunakannya untuk melambil isu, menyambut kontributor baru, dan mengirip mengingat setiap Senin pagi.
+
+00:04:23.310 --> 00:04:27.910
+Kejadian tersebut hanya label pintu, dan setelah Anda tahu cara menyambungkannya, Anda bisa menghubungkan hampir apa saja dengan bunyinya.
+
+00:04:28.470 --> 00:04:30.990
+Satu aturan perlu diingat, karena sering membuat orang bingung di awal.
+
+00:04:31.470 --> 00:04:34.790
+File alur kerja harus ada pada branch atau commit tempat kejadian tersebut berlangsung.
+
+00:04:35.710 --> 00:04:41.770
+Beberapa kejadian hanya berjalan jika file tersebut juga ada di branch default Anda, jadi jika alur kerja tampak tidak berjalan, itulah tempat pertama untuk diperiksa.
+
+00:04:42.190 --> 00:04:43.550
+Job, Steps, dan Runners
+
+00:04:43.550 --> 00:04:47.830
+Setelah alur kerja dimulai, ia perlu tahu apa yang harus dilakukan, dan disitulah peran Job.
+
+00:04:48.330 --> 00:04:52.610
+Job adalah satu item tugas, sekumpulan pekerjaan yang berjalan pada satu mesin dari awal hingga akhir.
+
+00:04:53.450 --> 00:04:57.730
+Keberjalan secara paralel secara default, yang berarti dua Job yang tidak saling berhubungan akan berjalan pada waktu yang sama.
+
+00:04:58.930 --> 00:05:03.430
+Jika satu Job benar-benar bergantung pada yang lain, Anda bisa mengaturnya, dan Job kedua akan menunggu gilirannya.
+
+00:05:04.210 --> 00:05:07.370
+Di dalam Job, Anda menulis Steps, dan Steps tersebut berjalan secara berurutan satu demi satu.
+
+00:05:07.370 --> 00:05:11.190
+Karena setiap Steps berjalan pada mesin yang sama, Steps tersebut dapat berbagi apa yang mereka bangun.
+
+00:05:11.730 --> 00:05:17.790
+Step pertama mungkin menginstall alat Anda, kedua membangun proyek, dan ketiga menjalankan tes terhadap apa yang baru saja dihasilkan Step kedua.
+
+00:05:18.750 --> 00:05:24.330
+Urutan itu penting, dan GitHub akan menghentikan Job saat ada Steps yang gagal, yang persis seperti yang Anda inginkan saat tes rusak.
+
+00:05:24.790 --> 00:05:26.830
+Anda memilih mesin dengan baris yang disebut Runs On.
+
+00:05:27.190 --> 00:05:31.070
+Jadi Job yang ditulis untuk Linux dan yang lainnya untuk Windows dapat berada di dalam file yang sama.
+
+00:05:31.510 --> 00:05:35.970
+Hal itu menjaga satu alur kerja tetap berguna bagi seluruh tim, bahkan saat semua orang bekerja di mesin berbeda di rumah.
+
+00:05:35.970 --> 00:05:40.190
+Ada satu trik lagi di sini, yang disebut Matrix, dan ini menghemat banyak waktu pengetikan.
+
+00:05:40.910 --> 00:05:44.510
+Matrix memungkinkan Anda mengambil satu job dan menjalankannya beberapa kali dengan pekar beda.
+
+00:05:45.190 --> 00:05:49.330
+Satu definisi dapat mencakup tiga sistem operasi atau empat versi bahasa tanpa perlu menyalin apapun.
+
+00:05:49.790 --> 00:05:52.190
+Ini adalah fitur kecil yang membuat file berantakan menjadi rapih.
+
+00:05:53.130 --> 00:05:56.870
+Sekarang kita sampai pada kata yang membuat mata pemula berkaca-kaca, dan kata itu adalah Runner.
+
+00:05:57.650 --> 00:05:59.710
+Runner adalah komputer yang benar-benar melakukan pekerjaan.
+
+00:06:00.070 --> 00:06:03.210
+GitHub memberi Anda mesin yang menjalankan Ubuntu Linux, Windows, dan Mac OS,
+
+00:06:03.210 --> 00:06:06.670
+dan setiap proses dimulai pada mesin baru yang baru saja dibuat untuk pekerjaan tersebut.
+
+00:06:07.170 --> 00:06:09.090
+Saat pekerjaan selesai, mesin itu dibuang.
+
+00:06:09.550 --> 00:06:11.950
+Jadi tidak ada yang tertinggal, dan tidak ada kebocoran antar proses.
+
+00:06:12.630 --> 00:06:16.550
+Setiap Runner menangani satu pekerjaan, dalam satu waktu itulah sebabnya dua pekerjaan pada dampingan.
+
+00:06:17.350 --> 00:06:18.710
+Ukuran mesinnya sederhana namun nyata.
+
+00:06:19.250 --> 00:06:22.590
+Runner Linux standar untuk proyek kubik memiliki sekitar 4 prosesor,
+
+00:06:22.690 --> 00:06:25.130
+memori 16GB dan disk 14GB.
+
+00:06:25.610 --> 00:06:26.830
+Itu sudah cukup untuk sebagian besar pilih.
+
+00:06:26.830 --> 00:06:31.210
+Ada juga opsi prosesor tunggal kecil yang dibuat untuk tugas ringan dengan batas 15 menit
+
+00:06:31.210 --> 00:06:34.290
+sehingga cocok untuk tugas kecil daripada build berat.
+
+00:06:35.130 --> 00:06:36.470
+Jika 4 prosesor tidak cukup,
+
+00:06:36.610 --> 00:06:38.570
+tersedia Runner yang lebih besar dengan lebih banyak memori,
+
+00:06:38.670 --> 00:06:41.030
+lebih banyak disk, dan opsi seperti alamat tetap atau kartu grafis.
+
+00:06:41.310 --> 00:06:43.230
+Anda juga tidak harus menggunakan mesin milik GitHub sama sekali.
+
+00:06:43.570 --> 00:06:46.890
+Jika Anda memerlukan sistem operasi atau perangkat kelas tertentu yang tidak ditawarkan GitHub,
+
+00:06:46.890 --> 00:06:50.210
+Anda dapat memasang komputer Anda sendiri sebagai Randa sendiri sebagai Runner yang di-host sendiri.
+
+00:06:50.330 --> 00:06:52.810
+Pertukaran itu sederhana untuk dijelaskan dan mudah untuk diremehkan.
+
+00:06:53.250 --> 00:06:56.230
+Runner yang di-host berarti tidak ada yang perlu dipelihara dan tidak ada yang perlu dipelihara.
+
+00:06:56.230 --> 00:06:58.630
+Runner yang di-host sendiri berarti Anda memiliki mesin tersebut
+
+00:06:58.630 --> 00:07:00.150
+dan segala masalah yang terjadi dengannya
+
+00:07:00.150 --> 00:07:02.550
+dan tagihannya datang dalam bentuk jam kerja teknisi, bukan dolar.
+
+00:07:03.090 --> 00:07:04.830
+Marketplace dan alur kerja yang dapat digunakan rumah.
+
+00:07:05.390 --> 00:07:08.190
+Inilah bagian yang membuat GitHub Actions terasa tidak seperti pekerjaan room.
+
+00:07:08.410 --> 00:07:10.110
+Anda jarang menulis semua langkah itu sendiri
+
+00:07:10.110 --> 00:07:12.910
+karena action adalah blok kode yang telah dibuat sebelumnya
+
+00:07:12.910 --> 00:07:14.450
+yang melakukan satu tugas untuk Anda,
+
+00:07:14.450 --> 00:07:16.250
+menarik kode proyek Anda ke Runner,
+
+00:07:16.450 --> 00:07:18.190
+menyiapkan versi bahasa pemrograman yang tepat,
+
+00:07:18.310 --> 00:07:20.230
+login ke penyedia cloud, login ke penyedia cloud.
+
+00:07:20.430 --> 00:07:22.410
+Masing-masing itu adalah kode yang sudah diuji oleh orang lain.
+
+00:07:22.410 --> 00:07:25.770
+Anda cukup menambahkan satu baris ke alur kerjaan dan pekerjaan tersebut di tangan inap.
+
+00:07:26.070 --> 00:07:28.370
+Itulah sebabnya sebagian besar alur kerja pemula itu singkat,
+
+00:07:28.510 --> 00:07:31.470
+seringkali kurang dari 20 baris karena pekerjaan berat dilakukan oleh orang lain.
+
+00:07:32.030 --> 00:07:33.590
+Blok-blok itu ada di GitHub Marketplace
+
+00:07:33.590 --> 00:07:36.690
+yang telah melampaui 10.000 action yang diterbitkan pada tahun 2021.
+
+00:07:37.490 --> 00:07:39.010
+Setiap action di Marketplace bersifat open source,
+
+00:07:39.010 --> 00:07:41.530
+jadi Anda bisa membaca apa yang dilakukannya sebelum Anda mempercayainya.
+
+00:07:41.770 --> 00:07:43.830
+Anda bisa melakukan fork dan mengubahnya jika tidak benar-benar.
+
+00:07:44.250 --> 00:07:47.010
+GitHub juga menandai beberapa action dengan lencana pembuat terverifikasi
+
+00:07:47.010 --> 00:07:50.210
+yang memberitahu Anda bahwa penerbitnya adalah organisasi mitra yang telah diperiksa oleh GitHub.
+
+00:07:50.870 --> 00:07:53.130
+Ada peringatan jujur di sini, dan itu penting bagi hasil akhir Anda.
+
+00:07:53.930 --> 00:07:56.850
+Action Marketplace adalah kode orang lain yang berjalan di dalam alur kerja Anda
+
+00:07:56.850 --> 00:07:58.590
+dengan akses ke apapun yang Anda berikan padanya.
+
+00:07:59.270 --> 00:08:02.210
+Lencana dan lisensi sumber terbuka adalah alasan untuk mempercayainya
+
+00:08:02.210 --> 00:08:06.010
+dan tindakan acak dari akun yang tidak dikenal patut dicermati sebelum menyentuh proyek Anda.
+
+00:08:06.950 --> 00:08:09.090
+Trip pengenam kembali yang kedua menjakan masalah yang berbeda.
+
+00:08:09.150 --> 00:08:12.270
+Misalkan 20 repository semuanya membutuhkan rutinitas pembangunan dan pengerjaan yang sama.
+
+00:08:12.270 --> 00:08:16.470
+Menyalin file yang sama ke 20 tempat akan berhasil sampai Anda perlu mengubah satu baris
+
+00:08:16.470 --> 00:08:19.370
+lalu Anda harus mengedit 20 file dan berharap tidak ada yang terlewat.
+
+00:08:19.690 --> 00:08:20.670
+Dan berharap tidak ada yang terlewat.
+
+00:08:20.950 --> 00:08:24.470
+Alur kerja yang dapat digunakan kembali memungkinkan Anda menulis rutinitas tersebut sekali di satu tempat
+
+00:08:24.470 --> 00:08:25.270
+dan memanggilnya dari mana-mana.
+
+00:08:25.390 --> 00:08:27.790
+Anda menandainya dengan pengaturan bernama workflow call
+
+00:08:27.790 --> 00:08:29.770
+dan alur kerja lain memanggilnya berdasarkan nama,
+
+00:08:30.050 --> 00:08:31.730
+meneruskan pengaturan dan kata sandi yang dikutukannya.
+
+00:08:32.270 --> 00:08:34.270
+Anda bahkan dapat menumpuknya hingga 10 tingkat.
+
+00:08:34.810 --> 00:08:37.150
+Cara termudah untuk membedakan kedua ide ini adalah sebagai-begul.
+
+00:08:37.430 --> 00:08:38.870
+Tindakan adalah satu alat di kotak peralatan.
+
+00:08:38.870 --> 00:08:41.730
+Alur kerja yang dapat digunakan kembali adalah resep lengkapnya
+
+00:08:41.730 --> 00:08:44.350
+dan dapat diberikan ke dapur manapun yang perlu memasah hidangan yang sama.
+
+00:08:45.050 --> 00:08:46.890
+Rahasia menjaga kata sandi tetap di luar.
+
+00:08:47.550 --> 00:08:51.010
+Semua ini berjalan tanpa pengawasan dan itu menimbulkan pertanyaan yang wajar
+
+00:08:51.010 --> 00:08:54.950
+karena cepat atau lambat alur kerja memerlukan kata sandi, kunci API atau token akses.
+
+00:08:55.790 --> 00:08:58.790
+Nilai nilai tersebut tidak boleh ada dalam file alur kerja dan bagian itu tidak opsional.
+
+00:08:59.310 --> 00:09:01.330
+Nilai tersebut tersimpan di tempat lain dalam fitur yang disebut secret.
+
+00:09:01.910 --> 00:09:04.030
+GitHub memungkinkan Anda menyimpan rahasia di tiga tingkat
+
+00:09:04.030 --> 00:09:06.130
+tergantung pada seberapa luas rahasia tersebut harus dibagi.
+
+00:09:06.630 --> 00:09:08.370
+Rahasia repository milik satu proyek.
+
+00:09:09.070 --> 00:09:10.950
+Rahasia organisasi dapat dibagikan di banyak proyek
+
+00:09:10.950 --> 00:09:13.710
+dengan aturan tentang repository mana yang diizinkan untuk menggunakannya.
+
+00:09:14.290 --> 00:09:17.570
+Rahasia lingkungan milik target penerapan tertentu seperti staging atau produksi
+
+00:09:17.570 --> 00:09:20.530
+dan itulah tingkat di mana Anda akan menempatkan kredensial untuk sistem langsung.
+
+00:09:21.390 --> 00:09:24.510
+Rahasia dienkripsi sebelum mencapai GitHub dan tetap tersembunyi setelah tiba.
+
+00:09:25.330 --> 00:09:28.290
+Alur kerja hanya dapat membaca rahasia jika Anda memberikannya secara eksplisit
+
+00:09:28.290 --> 00:09:31.530
+berdasarkan nama yang berarti tindakan asing tidak dapat mengambil semua kredensial yang Anda miliki.
+
+00:09:32.430 --> 00:09:36.810
+GitHub juga menyembunyikan nilai rahasia di log meskipun dokumentasinya jujur bahwa penyembunyian ini
+
+00:09:36.810 --> 00:09:39.330
+tidak dijamin karena nilai dapat diatur ulang sebelum dicetak.
+
+00:09:40.370 --> 00:09:43.110
+Rahasia lingkungan dapat melangkah lebih jauh dan mengharuskan manusia
+
+00:09:43.110 --> 00:09:45.490
+untuk menyetujui pekerjaan sebelum rahasia tersebut tersedia.
+
+00:09:46.130 --> 00:09:48.650
+Satu detail lagi membedakan pengaturan yang cerumat dari yang ceroboh.
+
+00:09:49.150 --> 00:09:51.130
+Rahasia ditujukan untuk nilai yang tidak boleh Anda bagikan
+
+00:09:51.130 --> 00:09:52.730
+seperti kata sandi dan token akses.
+
+00:09:52.730 --> 00:09:56.410
+Jika suatu nilai hanyalah pengaturan seperti alamat situs web atau nomor versi
+
+00:09:56.410 --> 00:09:58.010
+milik tersebut termasuk dalam teks biasa
+
+00:09:58.010 --> 00:10:00.630
+di mana siapapun yang membaca file dapat melihat apa yang terjadi.
+
+00:10:00.950 --> 00:10:04.190
+Mencampur keduanya membuat alur kerja lebih sulit dipahami dan lebih sulit diperbaik.
+
+00:10:04.730 --> 00:10:06.370
+Kebiasaan untuk dibangun itu mudah diucapkan.
+
+00:10:06.910 --> 00:10:09.610
+Berikan setiap rahasia serangkaian izin terkecil yang dibutuhkannya
+
+00:10:09.610 --> 00:10:12.130
+dan jangan pernah menempelkan kredensial langsung ke dalam file alur kerja.
+
+00:10:12.570 --> 00:10:15.010
+Anggaplah itu sebagai kotak terkunci yang Anda serahkan berdasarkan nama
+
+00:10:15.010 --> 00:10:17.010
+bukan kunci yang ditempel di pintu depan.
+
+00:10:17.370 --> 00:10:18.650
+Apa yang sebenarnya diotomatisasi oleh orang?
+
+00:10:18.650 --> 00:10:21.390
+Di dunia nyata, alat ini pertama kali muncul sebagai penguji tes.
+
+00:10:21.730 --> 00:10:23.510
+Setiap kali seseorang mengusulkan perubahan,
+
+00:10:23.870 --> 00:10:26.850
+alur kerja meriksa kode, menginstal alat, dan menjalankan rangkaian pengujian.
+
+00:10:27.170 --> 00:10:29.290
+Jika ada yang rusak, orang tersebut akan segera mengetahuinya
+
+00:10:29.290 --> 00:10:31.430
+dalam hitungan menit sebelum peninjau menghabiskan waktu berjam-jam
+
+00:10:31.430 --> 00:10:32.790
+untuk berubah-jam-jam untuk perubahan yang gagal.
+
+00:10:32.870 --> 00:10:35.490
+Kebiasaan sederhana itu mendeteksi sejumlah besar kesalahan
+
+00:10:35.490 --> 00:10:38.250
+dan itulah alasan sebagian besar tim menggunakan alat ini sejak awal.
+
+00:10:38.550 --> 00:10:39.750
+Pengiriman shipping adalah kegunaan besar.
+
+00:10:40.270 --> 00:10:42.090
+Ketika pengujian berhasil dan rilis dibuat,
+
+00:10:42.090 --> 00:10:44.270
+perangkat yang sama dapat membangun paket jadi
+
+00:10:44.270 --> 00:10:45.910
+dan mengirimkannya kemanapun ia berada.
+
+00:10:46.490 --> 00:10:48.930
+Itu bisa berupa toko aplikasi, server web, atau registri paket.
+
+00:10:49.370 --> 00:10:51.110
+Apa yang dulunya merupakan daftar periksa manual
+
+00:10:51.110 --> 00:10:53.210
+yang menegangkan kini menjadi urutan yang dapat diulang
+
+00:10:53.210 --> 00:10:54.210
+dengan cara yang sama setiap sana.
+
+00:10:54.750 --> 00:10:56.890
+Jika Anda pernah mengikuti prosedur tertulis di tempat kerja
+
+00:10:56.890 --> 00:10:58.430
+dan berharap tidak melewatkan satu langkah pun
+
+00:10:58.430 --> 00:10:59.390
+Anda pasti memahami data terik.
+
+00:10:59.950 --> 00:11:02.450
+Kemudian ada tugas-tugas yang sama sekali tidak berhubungan kode.
+
+00:11:03.150 --> 00:11:05.230
+Alur kerja dapat melabeli masalah baru secara otomatis,
+
+00:11:05.630 --> 00:11:07.110
+menyambut kontributor baru dengan komentar,
+
+00:11:07.290 --> 00:11:08.830
+atau memposting pengingat sesuai jadwal.
+
+00:11:08.830 --> 00:11:11.090
+Jangkauan itulah alasan mengapal alat ini,
+
+00:11:11.370 --> 00:11:12.190
+muncul di banyak tempat,
+
+00:11:12.490 --> 00:11:14.890
+dan merupakan pola yang sama yang akan Anda kenali dari Power Automate.
+
+00:11:15.370 --> 00:11:17.310
+Sesuatu terjadi dan hal lain menyusul tanpa perlu
+
+00:11:17.310 --> 00:11:18.670
+ada orang yang mengeklik apapun.
+
+00:11:18.850 --> 00:11:21.030
+Penting juga untuk diketahui bahwa Anda tidak sedang mempelajari alur.
+
+00:11:21.590 --> 00:11:22.830
+Dalam survei Jetprints 2025
+
+00:11:23.370 --> 00:11:25.670
+terhadap 805 orang yang bekerja dengan alat ini,
+
+00:11:25.870 --> 00:11:28.010
+GitHub Actions adalah opsi yang paling banyak digunakan
+
+00:11:28.010 --> 00:11:28.850
+untuk proyek pribadi.
+
+00:11:29.030 --> 00:11:32.010
+Dipilih oleh 62% responden dan 41% mengatakan
+
+00:11:32.010 --> 00:11:33.390
+organisasi mereka menggunakannya.
+
+00:11:34.290 --> 00:11:34.990
+Pada saat yang sama,
+
+00:11:34.990 --> 00:11:37.490
+32% organisasi menjalankan dua dari alat ini
+
+00:11:37.490 --> 00:11:38.830
+secara berdampingan yang menunjukkan bahwa
+
+00:11:38.830 --> 00:11:41.110
+keterampilan ini sangat berguna untuk berpindah pekerjaan.
+
+00:11:41.470 --> 00:11:43.270
+Bagi seseorang yang membangun karier di dunia Microsoft,
+
+00:11:43.450 --> 00:11:44.350
+itu adalah keuntungan nyata.
+
+00:11:44.950 --> 00:11:46.310
+Anda tidak perlu menguasainya dalam semalam,
+
+00:11:46.610 --> 00:11:47.810
+dan tidak ada yang mengharapkan Anda untuk melakukan.
+
+00:11:48.090 --> 00:11:49.230
+Mampu membuka file alur kerja
+
+00:11:49.230 --> 00:11:50.350
+dan menjelaskan fungsinya adalah
+
+00:11:50.350 --> 00:11:52.190
+keterampilan kecil yang dapat diterapkan
+
+00:11:52.190 --> 00:11:54.350
+dan sering muncul dalam percakapan lebih dari yang Anda duga.
+
+00:11:55.130 --> 00:11:55.710
+Berapa biayai?
+
+00:11:56.150 --> 00:11:57.450
+Sebelum Anda berkomit dengan apa apapun,
+
+00:11:57.530 --> 00:11:58.530
+Anda pasti ingin mengatakan hari ini.
+
+00:11:58.610 --> 00:11:59.590
+Bagi kita bahas hal itu secara langsung.
+
+00:11:59.990 --> 00:12:02.030
+GitHub Actions gratis untuk repository publik
+
+00:12:02.030 --> 00:12:03.050
+pada mesin standar GitHub,
+
+00:12:03.050 --> 00:12:04.510
+dan tidak ada batas menit untuk itu.
+
+00:12:04.790 --> 00:12:06.190
+Jika proyek Anda terbuka untuk dunia,
+
+00:12:06.530 --> 00:12:08.050
+Anda dapat menjalankan alur kerja sebanyak
+
+00:12:08.050 --> 00:12:09.110
+yang Anda suka sepanjang bulan
+
+00:12:09.110 --> 00:12:10.350
+dan biayanya tetap tidak bertambah.
+
+00:12:10.770 --> 00:12:12.670
+Repositori privat menggunakan sistem kuota sebagai ganteng.
+
+00:12:13.250 --> 00:12:15.290
+Pada paket gratis, Anda mendapatkan 2.000 menit per bulan.
+
+00:12:15.630 --> 00:12:16.810
+Paket pro dan tim meningkatkannya
+
+00:12:16.810 --> 00:12:19.370
+menjadi 3.000 dan enterprise cloud memberi Anda 50.000.
+
+00:12:19.750 --> 00:12:21.090
+Menit tersebut diatur ulang setiap bulan.
+
+00:12:21.710 --> 00:12:22.650
+Begitu Anda melebihinya,
+
+00:12:22.750 --> 00:12:23.430
+Anda membayar per menit,
+
+00:12:23.430 --> 00:12:25.370
+kecuali jika tidak ada metode pembayaran yang terdaftar
+
+00:12:25.370 --> 00:12:27.630
+yang membuat proses Anda berhenti hingga siklus berikutnya.
+
+00:12:27.630 --> 00:12:30.510
+Tarif per menitnya cukup kecil sehingga mudah diupakan.
+
+00:12:31.390 --> 00:12:33.810
+Linux memakan biaya sekitar 6 per 10 cent per menit,
+
+00:12:33.990 --> 00:12:34.610
+Windows 1 cent,
+
+00:12:34.830 --> 00:12:36.190
+dan macOS sedikit di atas 6 cent
+
+00:12:36.190 --> 00:12:37.410
+karena perangkat keras Apple mahal
+
+00:12:37.410 --> 00:12:38.710
+untuk disewa dalam skala besar.
+
+00:12:39.470 --> 00:12:40.550
+Satu detail mudah terlewatkan.
+
+00:12:41.110 --> 00:12:43.190
+Menit yang disertakan diukur berdasarkan standar Linux
+
+00:12:43.190 --> 00:12:44.510
+jadi sistem operasi yang lebih berat
+
+00:12:44.510 --> 00:12:46.030
+akan menghabiskan kuota lebih cepat
+
+00:12:46.030 --> 00:12:47.730
+dan build macOS selama 10 menit
+
+00:12:47.730 --> 00:12:48.770
+bisa dihitung jauh lebih banyak
+
+00:12:48.770 --> 00:12:50.090
+dari 10 menit total bulanan Anda.
+
+00:12:51.090 --> 00:12:52.030
+Dua aturan lagi melengkapi.
+
+00:12:52.450 --> 00:12:54.310
+Runner yang lebih besar selalu dikenakan biaya
+
+00:12:54.310 --> 00:12:56.270
+bahkan pada repository publik
+
+00:12:56.270 --> 00:12:57.430
+dan runner yang dihost sendiri
+
+00:12:57.430 --> 00:12:58.670
+tidak menggunakan menit sama sekali
+
+00:12:58.670 --> 00:12:59.690
+karena mesin itu milik Anda.
+
+00:12:59.870 --> 00:13:01.470
+Meskipun Anda tetap membayar mesin tersebut
+
+00:13:01.470 --> 00:13:03.090
+dan waktu untuk menjaganya tetap berjalan.
+
+00:13:04.010 --> 00:13:05.370
+Satu kemudahan kecil layak disebutkan.
+
+00:13:05.690 --> 00:13:07.310
+Menit dihitung berdasarkan waktu pekerjaan
+
+00:13:07.310 --> 00:13:08.150
+benar-benar berjalan
+
+00:13:08.150 --> 00:13:09.610
+jadi pekerjaan yang gagal setelah 5 menit
+
+00:13:09.610 --> 00:13:10.450
+hanya memakan 5 menit,
+
+00:13:10.550 --> 00:13:11.270
+hanya memakan 5 menit
+
+00:13:11.270 --> 00:13:12.750
+bukan seluruh durasi build yang direncanakan.
+
+00:13:13.350 --> 00:13:14.690
+Ringkasan singkat dan satu pertanyaan.
+
+00:13:15.310 --> 00:13:16.830
+Mari kita kembali ke versi sederhana
+
+00:13:16.830 --> 00:13:18.350
+karena itulah inti dari seri ini.
+
+00:13:18.870 --> 00:13:20.370
+GitHub Actions adalah otomatisasi
+
+00:13:20.370 --> 00:13:21.370
+yang terintegrasi di GitHub
+
+00:13:21.370 --> 00:13:23.310
+dan menjalankan tugas yang Anda tulis setiap kali
+
+00:13:23.310 --> 00:13:24.610
+ada perubahan dalam proyek Anda.
+
+00:13:25.250 --> 00:13:26.370
+Instruksi tersebut tersimpan
+
+00:13:26.370 --> 00:13:28.150
+dalam satu file teks di dalam folder
+
+00:13:28.150 --> 00:13:29.370
+bernama .github.workflows
+
+00:13:29.930 --> 00:13:31.150
+dan pemicu yang disebut on
+
+00:13:31.150 --> 00:13:32.710
+menentukan kapan instruksi tersebut berjalan.
+
+00:13:32.930 --> 00:13:33.690
+Setiap pekerjaan berjalan
+
+00:13:33.690 --> 00:13:34.650
+pada mesin bersih yang disebut runner.
+
+00:13:35.150 --> 00:13:36.410
+Langkah-langkah dalam pekerjaan berjalan
+
+00:13:36.410 --> 00:13:37.050
+secara berurutan
+
+00:13:37.050 --> 00:13:38.710
+dan blok penyusunnya berasal dari marketplace
+
+00:13:38.710 --> 00:13:39.370
+dengan ribuan pilihan.
+
+00:13:40.330 --> 00:13:41.630
+Kata Sandy dimasukkan ke dalam secret,
+
+00:13:41.770 --> 00:13:42.770
+jangan pernah dimasukkan ke dalam file
+
+00:13:42.770 --> 00:13:43.870
+dan semuanya gratis untuk proyek.
+
+00:13:44.410 --> 00:13:45.410
+Jadi pertanyaan yang saya tinggal kentukan.
+
+00:13:45.410 --> 00:13:47.130
+Jika Anda bisa menyerahkan
+
+00:13:47.130 --> 00:13:48.370
+satu tugas rutin yang mempusankan
+
+00:13:48.370 --> 00:13:49.770
+kepada komputer yang tidak pernah lupa
+
+00:13:49.770 --> 00:13:50.630
+dan tidak pernah lupa
+
+00:13:50.630 --> 00:13:51.590
+dan tidak pernah mengeluh,
+
+00:13:51.790 --> 00:13:52.810
+tugas mana yang akan Anda pilih
+
+00:13:52.810 --> 00:13:53.330
+dan mengapa itu?

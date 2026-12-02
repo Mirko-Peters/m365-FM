@@ -1,0 +1,979 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:06.180
+Bienvenidos al podcast de M365FM, donde exploramos las personas, las ideas y las tecnologías que dan forma al futuro del trabajo.
+
+00:00:06.820 --> 00:00:08.400
+Apertura, la dinámica del momento.
+
+00:00:09.920 --> 00:00:11.720
+365 necesita hablar 100 palabras.
+
+00:00:12.480 --> 00:00:16.380
+¿Qué sucede justo cuando se confirma una orden de compra, se registra un pago o finaliza una aprobación?
+
+00:00:16.960 --> 00:00:25.220
+Alguien externo a Dynamics 3.5 debe saberlo, pero con demasiada frecuencia el siguiente paso depende de que una persona revise una pantalla, envíe un correo electrónico o pregunte si esto ya sucedió.
+
+00:00:25.960 --> 00:00:26.720
+Esa es la forma antigua.
+
+00:00:26.720 --> 00:00:28.560
+Los eventos empresariales lo cambian por completo.
+
+00:00:28.560 --> 00:00:32.480
+Piensa en ellos como si Dynamics 365 levantara la mano en el momento en que el trabajo cambie.
+
+00:00:32.620 --> 00:00:42.300
+Soy Mirko Peters, de M365FM, y en esta pepita de conocimiento lo cubriremos en un lenguaje sencillo, que desencadena un evento, a donde va su mensaje, que contiene ese mensaje y como otro equipo o sistema puede actuar en consecuencia.
+
+00:00:43.200 --> 00:00:44.640
+¿Por qué existen los eventos empresariales?
+
+00:00:44.980 --> 00:00:45.580
+Un cliente palabra.
+
+00:00:46.260 --> 00:00:48.500
+Imagine un sistema de almacén esperando un pedido confirmado.
+
+00:00:49.300 --> 00:00:54.440
+Sin eventos empresariales, el sistema de almacén podría seguir solicitando a Dynamics 365 nuevos pedidos confirmados.
+
+00:00:54.560 --> 00:00:57.300
+Vuelve a preguntar unos minutos más tarde y luego otra vez durante todo.
+
+00:00:57.740 --> 00:00:58.440
+Eso es ya más sondeo.
+
+00:00:58.800 --> 00:00:59.920
+Sondeo no siempre es incorrecto.
+
+00:01:00.560 --> 00:01:02.860
+A veces un sistema no tiene otra forma de comprobar los cambios.
+
+00:01:03.420 --> 00:01:05.560
+Pero crea una conversación inútil cuando no ha pasado nada.
+
+00:01:06.240 --> 00:01:06.940
+Un sistema pregunta.
+
+00:01:07.340 --> 00:01:09.000
+Dynamics 365 responde que no.
+
+00:01:09.360 --> 00:01:10.660
+Pasados unos minutos, vuelve a preguntar.
+
+00:01:11.220 --> 00:01:14.520
+Mientras tanto, los procesos por lotes se ejecutan en segundo plano para realizar esa comprobación.
+
+00:01:15.040 --> 00:01:18.320
+Alguien tiene que configurarlos, supervisarlos e investigar cuándo dejan de funcionar.
+
+00:01:18.720 --> 00:01:22.680
+El almacén puede esperar la siguiente comprobación programada, aunque la confirmación del pedido se haya producido desde unos momentos.
+
+00:01:22.680 --> 00:01:26.320
+Es como llamar a una tienda cada cinco minutos para preguntar si ha llegado tu entrega.
+
+00:01:27.420 --> 00:01:29.200
+La mayoría de las llamadas terminan con la misma respuesta.
+
+00:01:29.300 --> 00:01:29.680
+Todavía no.
+
+00:01:30.200 --> 00:01:32.000
+Los eventos empresariales utilizan un patrón de fondo.
+
+00:01:32.000 --> 00:01:37.840
+En lugar de que el sistema externo pregunte constantemente, Dynamics 365 envía un aviso cuando la acción empresarial realmente se produce.
+
+00:01:38.480 --> 00:01:40.060
+El pedido se confirma por lo que se envía un mensaje.
+
+00:01:40.520 --> 00:01:42.880
+Se completa la aprobación de un flujo de trabajo por lo que se envía un mensaje.
+
+00:01:43.140 --> 00:01:44.720
+Se contabiliza un pago por lo que se envía un mensaje.
+
+00:01:45.080 --> 00:01:47.000
+Eso es trabajo impulsado por eventos en un lenguaje sencillo.
+
+00:01:47.280 --> 00:01:48.600
+El evento es la acción empresarial completada.
+
+00:01:49.100 --> 00:01:52.380
+Actúa como una señal que indica otro sistema o proceso que ahora puede hacer su parte.
+
+00:01:52.880 --> 00:01:54.080
+Esta es una forma sencilla de visualizar.
+
+00:01:54.280 --> 00:01:56.520
+Piensa en Dynamics 65 como un gran edificio de oficinas.
+
+00:01:57.260 --> 00:02:00.220
+En su interior, las personas trabajan en compras, finanzas, ventas y producción.
+
+00:02:00.920 --> 00:02:06.740
+Fuera del edificio puede tener un sistema de almacén, un portal de proveedores, una aplicación de envíos, una herramienta que envía mensajes a los equipos.
+
+00:02:07.420 --> 00:02:12.740
+Antes de los eventos empresariales, cada grupo externo podría ir constantemente al mostrador de recepción y preguntar si ha ocurrido algo nuevo.
+
+00:02:13.200 --> 00:02:14.120
+Se se va aburrido rápidamente.
+
+00:02:14.420 --> 00:02:16.780
+Con los eventos empresariales, la recepción recibe una instrucción clara.
+
+00:02:16.880 --> 00:02:19.440
+Cuando llegue una entrega para el almacén, llame al almacén.
+
+00:02:20.000 --> 00:02:22.520
+Cuando se apruebe un documento para finanzas, notifíquelo a finanzas.
+
+00:02:22.820 --> 00:02:24.760
+Nadie necesita volver una y otra vez solo para comprar.
+
+00:02:24.760 --> 00:02:27.560
+El mensaje solo sale del edificio cuando hay algo que vale la pena informar.
+
+00:02:27.980 --> 00:02:32.400
+Eso no significa que los eventos empresariales muevan todos los datos de Dynamics 365 a otro sistema.
+
+00:02:33.360 --> 00:02:37.540
+No reemplazan una exportación de datos completa y no están pensados para enviar grandes cantidades de información.
+
+00:02:38.080 --> 00:02:39.320
+Su trabajo es mucho más específico.
+
+00:02:39.780 --> 00:02:41.140
+Anuncian que se ha producido una acción empresaria.
+
+00:02:41.640 --> 00:02:43.520
+Un sistema receptor puede entonces decidir qué hacer.
+
+00:02:43.900 --> 00:02:48.960
+Puede enviar una alerta, iniciar un flujo de trabajo, buscar más detalles o transferir el trabajo a otro sistema empresarial.
+
+00:02:49.200 --> 00:02:52.960
+Ahora bien, no confunda un evento empresarial con una notificación normal dentro de Dynamics 365.
+
+00:02:52.960 --> 00:02:58.080
+Una notificación de usuario para una persona que utiliza Dynamics 365 puede indicarle que una tarea requiere atención
+
+00:02:58.080 --> 00:03:01.140
+o que una tarea requiere atención o que un elemento del flujo de trabajo llegó a su cola.
+
+00:03:01.840 --> 00:03:04.040
+Aparece dentro de la aplicación o quizás como una alerta familiar.
+
+00:03:04.580 --> 00:03:06.000
+Un evento empresarial habla hacia el exterior.
+
+00:03:06.360 --> 00:03:09.980
+Su público es un servicio externo, otra aplicación o un proceso automatizado.
+
+00:03:09.980 --> 00:03:12.140
+No solo intente llamar la atención de alguien.
+
+00:03:12.860 --> 00:03:14.880
+Le da a otro sistema una señal clara a la que puede responder.
+
+00:03:15.420 --> 00:03:16.800
+Esa diferencia cambia la pregunta que hace.
+
+00:03:17.180 --> 00:03:19.520
+En lugar de preguntar, ¿cómo le recuerdo a alguien que revise esto?
+
+00:03:20.080 --> 00:03:23.380
+Puede preguntar, ¿qué debería suceder automáticamente una vez que se complete esta acción empresarial?
+
+00:03:24.100 --> 00:03:27.780
+Quizás una orden de compra confirmada debería indicar al almacén que se prepara el stock entrante.
+
+00:03:28.140 --> 00:03:30.960
+Quizás una solicitud aprobada debería iniciar una tarea en otro sitio.
+
+00:03:31.500 --> 00:03:35.440
+Quizás un pago registrado debería notificar a un equipo de servicio al cliente sin que nadie abra a Dynamics 365
+
+00:03:35.440 --> 00:03:37.120
+y copia los detalles en un correo electrónico.
+
+00:03:37.800 --> 00:03:40.080
+El trabajo humano no desaparece por arte de magia,
+
+00:03:40.160 --> 00:03:43.220
+pero la comprobación, el seguimiento y la entrega manual repetidos pueden desaparecer
+
+00:03:43.220 --> 00:03:45.060
+porque el sistema envía el aviso en el momento adecuado.
+
+00:03:45.260 --> 00:03:49.080
+Entonces, ¿qué es exactamente lo que sale de Dynamics 365 cuando se activa un evento?
+
+00:03:49.680 --> 00:03:50.600
+Lo veremos a continuación.
+
+00:03:51.040 --> 00:03:52.920
+¿Qué contiene realmente un evento empresarial?
+
+00:03:53.380 --> 00:03:55.340
+Entonces, ¿qué contiene exactamente un evento empresarial?
+
+00:03:55.860 --> 00:03:56.820
+Esta definición más sencilla.
+
+00:03:57.240 --> 00:04:01.140
+Un evento empresarial es un mensaje estructurado que le indica a otro sistema que se ha completado una acción empresarial.
+
+00:04:01.720 --> 00:04:05.360
+Esa frase de acción empresarial completada es importante porque mantiene el significado claro
+
+00:04:05.360 --> 00:04:05.880
+y centrado.
+
+00:04:06.560 --> 00:04:10.520
+El mensaje no intenta proporcionarte la historia completa de tus procesos de compras, finanzas o producción.
+
+00:04:11.180 --> 00:04:13.640
+Solo informa de un momento específico dentro de ese proceso.
+
+00:04:14.120 --> 00:04:17.040
+Se completa una aprobación de flujo de trabajo, se confirma una orden de compra,
+
+00:04:17.300 --> 00:04:20.240
+se registra una factura o cambia el estado de una orden de producción.
+
+00:04:21.180 --> 00:04:23.900
+Cada uno de esos momentos puede convertirse en un evento empresarial
+
+00:04:23.900 --> 00:04:26.860
+cuando Dynamics 365 incluye ese evento y decide desactivarlo.
+
+00:04:27.340 --> 00:04:28.800
+Piensa en ello como una breve nota de entrega.
+
+00:04:28.800 --> 00:04:31.220
+La nota no envía el contenido completo del almacén.
+
+00:04:31.620 --> 00:04:34.240
+Indica qué entrega llegó, cuándo llegó y los detalles suficientes
+
+00:04:34.240 --> 00:04:36.760
+para que la persona o el sistema adecuado se encuentre en el registro relacionado.
+
+00:04:37.420 --> 00:04:39.780
+Ese enfoque es lo que hace que los eventos empresariales sean nubes.
+
+00:04:40.040 --> 00:04:44.380
+Si otro sistema necesita una copia completa de miles de pedidos, archivos grandes o una lista completa de clientes,
+
+00:04:44.460 --> 00:04:45.700
+necesitas un tipo de integración diferente.
+
+00:04:46.100 --> 00:04:48.880
+Sus eventos empresariales no están diseñados como una herramienta general de exportación de datos.
+
+00:04:49.160 --> 00:04:52.260
+Envían un mensaje breve y oportuno que permite que el siguiente proceso comience de inmediato.
+
+00:04:52.840 --> 00:04:56.240
+Ahora bien, ¿dónde encuentras los eventos que Dynamics 365 ya sabe cómo enviar?
+
+00:04:57.020 --> 00:04:58.740
+Empiezas en el catálogo de eventos empresariales,
+
+00:04:58.780 --> 00:05:02.060
+que puedes encontrar en la administración del sistema, luego en configuración y por último en configuración empresarial.
+
+00:05:02.500 --> 00:05:03.700
+Catálogo es tu tablón de anuncios.
+
+00:05:04.220 --> 00:05:07.540
+Enumera los eventos empresariales disponibles en tu entorno de finanzas y operaciones,
+
+00:05:07.640 --> 00:05:10.180
+junto con la descripción y los campos que puede enviar cada evento.
+
+00:05:10.680 --> 00:05:14.300
+No necesitas adivinar los nombres de los eventos porque puedes filtrar el catálogo por categoría,
+
+00:05:14.460 --> 00:05:15.300
+ID de evento o nombre.
+
+00:05:15.720 --> 00:05:18.600
+Los eventos de flujo de trabajo se encuentran en la categoría de flujo de trabajo,
+
+00:05:18.700 --> 00:05:21.900
+mientras que los eventos de otras partes de Dynamics 365 se encuentran en el módulo racional.
+
+00:05:22.200 --> 00:05:26.400
+Esto te ofrece una forma práctica de buscar cuando alguien pregunta si podemos enviar un mensaje cuando esto ocurre.
+
+00:05:27.840 --> 00:05:28.840
+Pieza con la acción empresarial.
+
+00:05:29.180 --> 00:05:30.560
+A continuación, busques acción en el catálogo.
+
+00:05:30.560 --> 00:05:34.580
+La aparición de un evento en el catálogo no significa que Dynamics 365 empiece a enviarlo de inmediato.
+
+00:05:35.120 --> 00:05:36.880
+Los eventos están inactivos de forma predeterminada.
+
+00:05:37.160 --> 00:05:41.700
+Eso te da control, ya que tu sistema no debería enviar mensajes solo porque alguien haya anotado un nombre de evento interesante.
+
+00:05:42.340 --> 00:05:45.340
+Eliges el evento y a continuación lo activas para las empresas a las que pertenecen.
+
+00:05:46.200 --> 00:05:51.740
+En Dynamics 365 Finance and Operations, una entidad jurídica suele ser una empresa dentro de tu entorno.
+
+00:05:51.740 --> 00:05:55.520
+Puede que tu empresa del Reino Unido necesite un evento para pedidos de compra confirmados,
+
+00:05:55.600 --> 00:05:57.900
+mientras que tu empresa de E sigue un proceso diferente.
+
+00:05:58.340 --> 00:06:00.500
+Puedes activar el evento para determinadas entidades jurídicas.
+
+00:06:01.020 --> 00:06:04.680
+Si todas las empresas siguen el mismo proceso, puedes activarlo en todas ellas.
+
+00:06:05.480 --> 00:06:11.260
+Una vez que activas un evento, Dynamics 365 puede preparar un mensaje cada vez que se produzca esa acción empresarial en la empresa o empresas seleccionadas.
+
+00:06:11.680 --> 00:06:12.640
+Ese mensaje se denomina carud.
+
+00:06:12.640 --> 00:06:16.400
+La carga útil suena técnica, pero imagina un sobre con un formulario en su interior.
+
+00:06:16.920 --> 00:06:21.500
+El sobreviaja el sistema receptor y el formulario contiene campos con nombre que el sistema receptor puede leer.
+
+00:06:22.020 --> 00:06:25.660
+Dynamics 365 envía esta información en JSON JavaScript Object Notation.
+
+00:06:26.200 --> 00:06:28.400
+No es necesario escribir JSON a mano para entender la idea.
+
+00:06:28.960 --> 00:06:33.060
+JSON etiqueta cada dato para que otra aplicación pueda diferenciar un valor de otro.
+
+00:06:33.640 --> 00:06:40.380
+Un mensaje puede incluir el nombre del evento en la entidad legal, una hora, una referencia de pedido y un número de control que ayuda a la aplicación receptor a detectar una entrega duplicada.
+
+00:06:40.380 --> 00:06:45.220
+Los campos exactos dependen del evento y es por eso que el catálogo te permite descargar un esquema JSON.
+
+00:06:45.680 --> 00:06:47.120
+Un esquema es el formato acordado para el mensaje.
+
+00:06:47.640 --> 00:06:51.560
+Le indica a la persona que crea la conexión externa, qué campos pueden llegar y cómo se presenta el mensaje.
+
+00:06:52.340 --> 00:06:53.340
+Elimina muchas conjeturas.
+
+00:06:53.720 --> 00:07:02.520
+Un flujo de Power Automate, una aplicación personalizada o un proceso basado en Azure pueden usar ese esquema para leer el mensaje entrante correctamente en lugar de esperar que aparezca un número de pedido o un ID, la aprobación donde se espera.
+
+00:07:03.080 --> 00:07:06.960
+El evento proporciona el hecho y la carga útil proporciona los detalles necesarios para gestionar ese hecho.
+
+00:07:07.520 --> 00:07:09.360
+Un mensaje solo ayuda si llega al lugar correcto.
+
+00:07:09.980 --> 00:07:11.800
+Puntos de conexión a los que va el mensaje.
+
+00:07:12.480 --> 00:07:14.920
+Un punto de conexión es la dirección de entrega de un evento empresarial.
+
+00:07:15.480 --> 00:07:19.640
+Dynamics 365 sabe que se ha producido una acción y prepara el mensaje, pero sigue necesitando un destino.
+
+00:07:20.540 --> 00:07:22.860
+Un punto de conexión indica el sistema donde debe ir ese mensaje.
+
+00:07:23.000 --> 00:07:26.280
+De forma similar a como una etiqueta de envío indica al transportista qué puerta debe recibir un paquete.
+
+00:07:26.980 --> 00:07:31.920
+El paquete lleva la misma referencia de pedido y los mismos detalles del evento, pero la puerta cambia en función de quién deba actuar.
+
+00:07:31.920 --> 00:07:35.000
+Para muchos equipos, Power Automate es la primera puerta más sencilla.
+
+00:07:35.580 --> 00:07:40.560
+Conecta Dynamics 365 con herramientas que la gente ya utiliza como Outlook, Teams, SharePoint y solicitudes de aprobación.
+
+00:07:41.240 --> 00:07:45.220
+Imagina que se confirma una orden de compra y el responsable de compras necesita saberlo de inmediato.
+
+00:07:45.220 --> 00:07:52.100
+Un flujo de Power Automate puede recibir el evento empresarial, publicar un mensaje en un canal de Teams, enviar un correo electrónico, crear una tarea o iniciar una aprobación.
+
+00:07:52.360 --> 00:07:54.280
+No es necesario crear una aplicación independiente para que ha sentido.
+
+00:07:54.720 --> 00:07:59.840
+Power Automate funciona bien cuando el siguiente paso implica personas, herramientas comunes de Microsoft o una regla sencilla.
+
+00:08:00.700 --> 00:08:05.920
+Un flujo puede leer los datos entrantes, decidir quién debe recibirlos y enviar un mensaje con los detalles que necesita esa persona.
+
+00:08:06.260 --> 00:08:07.420
+También puede conectarse a otro servicio.
+
+00:08:07.860 --> 00:08:14.420
+Por ejemplo, un evento de flujo de trabajo puede llegar desde Dynamics 365, entonces Power Automate puede enviar una tarjeta de aprobación a un responsable o no responsable.
+
+00:08:14.420 --> 00:08:20.280
+El gerente responde desde Teams o por correo electrónico y el proceso puede continuar sin que esa persona tenga que buscar en los menús de Dynamics 365.
+
+00:08:20.560 --> 00:08:23.060
+De esta manera, la entrega se mantiene cerca de donde las personas hacen su trabajo.
+
+00:08:23.440 --> 00:08:27.140
+Algunas conexiones necesitan una ruta de entrega más sólida porque vinculan sistemas empresarios, no solo personas.
+
+00:08:27.500 --> 00:08:28.920
+Ahí es donde entra en juego Azure Service Boss.
+
+00:08:29.400 --> 00:08:31.180
+Azure Service Boss te ofrece colas y temas.
+
+00:08:32.020 --> 00:08:38.000
+Una cola funciona como una única línea de espera en la que Dynamics 365 coloca un mensaje y la aplicación receptora lo recoge cuando está listo.
+
+00:08:38.440 --> 00:08:43.980
+Esto resulta útil cuando un sistema de almacén, un portal de proveedores u otra aplicación empresarial necesita tiempo para procesar cada mensaje sin perder.
+
+00:08:44.420 --> 00:08:48.880
+La aplicación receptora no necesita responder en el segundo exacto en que Dynamics 365 envía el evento.
+
+00:08:49.380 --> 00:08:53.660
+Un tema funciona de forma diferente porque permite que un mensaje entrante llegue a más de un receptor interesado.
+
+00:08:54.560 --> 00:09:00.560
+Un sistema puede estar atento a los eventos de compra, mientras que otro está atento a los eventos financieros, y cada uno puede recibir solo los mensajes que necesita.
+
+00:09:01.280 --> 00:09:03.020
+Piensa en una sala de paquetes en un Grammy Fishing.
+
+00:09:03.020 --> 00:09:12.120
+Una cola coloca un paquete en un casillero etiquetado para un equipo, mientras que un tema coloca un aviso de entrega en un tablero, donde los diferentes equipos pueden recibir su propia copia en función de lo que se registraron para recibir.
+
+00:09:13.120 --> 00:09:17.740
+Azure Service Boss se adapta al trabajo de sistema a sistema donde la entrega confiable y el procesamiento controlado son importantes.
+
+00:09:18.020 --> 00:09:18.820
+Luego está Azure Event Grid.
+
+00:09:19.320 --> 00:09:22.300
+Event Grid a distribuir avisos de eventos entre los servicios que reaccionan a ellos.
+
+00:09:22.980 --> 00:09:24.740
+Pueden rutar un evento en función de filtros.
+
+00:09:24.740 --> 00:09:31.940
+De modo que un proceso de recepción solo vea los mensajes que se ajusten a sus reglas, como eventos de una entidad jurídica en particular o un tipo de evento empresarial determinado.
+
+00:09:32.500 --> 00:09:38.560
+Azure Event Hubs tiene un trabajo diferente que gestiona grandes volúmenes de datos de eventos entrantes para servicios que necesitan leer un flujo de mensajes.
+
+00:09:39.460 --> 00:09:44.640
+Esto lo tendrías en cuenta cuando muchos eventos fluyen a través de un proceso conectado y otros servicios necesitan consumir ese flujo a escala.
+
+00:09:45.460 --> 00:09:51.800
+No necesitas Event Hubs para una alerta de Teams porque lo eliges solo cuando la cantidad y la velocidad de los mensajes requieren un servicio creado para ese tipo de tráfico.
+
+00:09:51.800 --> 00:09:54.740
+Un punto de conexión HTTPS te proporciona otro.
+
+00:09:55.800 --> 00:10:00.680
+HTTPS es el método de dirección web que tu aplicación personalizada puede usar para recibir un mensaje directamente a través de Internet.
+
+00:10:01.120 --> 00:10:08.060
+Si su empresa tiene su propio portal de proveedores, aplicación de almacén o servicio interno, sus desarrolladores pueden crear una dirección que acepte el mensaje del evento empresarial.
+
+00:10:08.760 --> 00:10:14.040
+Dynamics 365 envía el mensaje a esa dirección y la aplicación personalizada lo lee y responde según sus propias reglas.
+
+00:10:14.520 --> 00:10:21.780
+Esta ruta ofrece flexibilidad a los desarrolladores, pero también implica que la aplicación receptora debe gestionar el mensaje correctamente y seguir estando disponible cuando disponible cuando Dynamics 365.
+
+00:10:21.800 --> 00:10:26.540
+Un evento empresarial no tiene por qué elegir solo una puerta, ya que el mismo evento puede ir a más de un punto de conexión.
+
+00:10:27.000 --> 00:10:33.020
+Una orden de compra confirmada puede enviar un aviso de Teams a través de Power Automate y al mismo tiempo enviar un mensaje a través de Azure Service Bus a un sistema de almacén.
+
+00:10:33.780 --> 00:10:35.580
+Cada receptor obtiene la información que necesita.
+
+00:10:36.000 --> 00:10:41.580
+De forma predeterminada, Dynamics 365 permite que hasta 10 puntos de conexión se suscriban al mismo evento empresarial dentro de una entidad jurídica.
+
+00:10:42.120 --> 00:10:47.160
+Ese límite le ayuda a conectar a las personas y los sistemas adecuados sin convertir una acción empresarial en una avalancha descontrolada de mensajes.
+
+00:10:47.600 --> 00:10:49.480
+Por lo tanto, elija su punto de conexión en función de ese dinero.
+
+00:10:49.880 --> 00:10:52.920
+Utiliza Power Automate cuando las personas necesiten una alerta o aprobación.
+
+00:10:53.040 --> 00:10:55.660
+Azure Messaging cuando un sistema empresarial necesita un manejo confiable.
+
+00:10:55.840 --> 00:10:58.800
+Y HTTPS cuando una aplicación personalizada necesita recibir el mensaje directamente.
+
+00:10:59.580 --> 00:11:02.760
+Ahora sigamos un evento desde una acción empresarial real hasta una respuesta automatizada.
+
+00:11:03.800 --> 00:11:04.500
+Un ejemplo real.
+
+00:11:05.300 --> 00:11:06.620
+Confirmación de orden de compra acción.
+
+00:11:07.080 --> 00:11:08.580
+Permítame guiarlo a través de un escenario real.
+
+00:11:09.020 --> 00:11:11.400
+Imagine que un equipo de compras termina de verificar una orden de compra.
+
+00:11:11.880 --> 00:11:13.520
+Proveedor, cantidades, precios, entrega.
+
+00:11:13.960 --> 00:11:18.300
+Cuando todo está en orden, alguien lo confirma dentro de Dynamics 365 Finance and Operations.
+
+00:11:18.960 --> 00:11:22.020
+Esa confirmación convierte el pedido de un borrador en algo en lo que la empresa puede actuar.
+
+00:11:22.740 --> 00:11:24.380
+Ahora, el equipo de compras espera mercancías.
+
+00:11:24.640 --> 00:11:28.000
+El almacén necesita planificar el espacio y el portal del proveedor debe mostrar el nuevo pedido.
+
+00:11:29.000 --> 00:11:34.480
+Si eres entrega antes de los eventos empresariales, un comprador confirma el pedido y luego envía un correo electrónico al almacén.
+
+00:11:34.900 --> 00:11:37.660
+Tal vez con copia al proveedor, tal vez olvidándose porque el día estuvo ocupado.
+
+00:11:37.660 --> 00:11:43.020
+El equipo del almacén verifica a Dynamics 365 más tarde o espera a que un trabajo programado encuentre el pedido.
+
+00:11:43.220 --> 00:11:45.120
+Pero nada de eso cambia el pedido de compra en sí.
+
+00:11:45.860 --> 00:11:46.860
+Solo retrasa quien se entera.
+
+00:11:48.160 --> 00:11:51.320
+Por lo tanto, con un evento empresarial activado para la confirmación del orden de compra,
+
+00:11:51.520 --> 00:11:56.020
+Dynamics 365 detecta la confirmación completada y crea un mensaje para los puntos de conexión conectados a ese evento.
+
+00:11:57.240 --> 00:11:57.700
+Es de clave.
+
+00:11:58.300 --> 00:12:00.420
+No detiene al comprador para solicitar una nota redactada.
+
+00:12:00.760 --> 00:12:02.180
+Comprador confirma el pedido de forma habitual.
+
+00:12:02.500 --> 00:12:06.440
+Segundo plano, Dynamics 365 crea el mensaje del evento y lo envía a los destinos que configuraste.
+
+00:12:06.440 --> 00:12:08.380
+Tomemos una empresa llamada Norden.
+
+00:12:08.880 --> 00:12:13.160
+Un comprador confirma la orden de compra PO 10482 para una entrega de piezas necesaria para la semana.
+
+00:12:13.740 --> 00:12:16.860
+Y en ese preciso momento, el evento de orden de compra confirmada envía su aviso.
+
+00:12:17.540 --> 00:12:18.240
+¿A dónde va ese aviso?
+
+00:12:18.580 --> 00:12:24.840
+Un destino podría ser Power Automate, donde el flujo recibe el evento, lee los detalles y publica una alerta de equipos en el canal del almacén.
+
+00:12:25.840 --> 00:12:28.640
+La orden de compra PO 10482 se ha confirmado.
+
+00:12:29.080 --> 00:12:30.200
+Entrega prevista la semana que viene.
+
+00:12:30.200 --> 00:12:36.480
+Ese mensaje indica el equipo del almacén que debe actuar sin buscar cambios ni esperar a que alguien recuerde un correo electrónico.
+
+00:12:37.480 --> 00:12:39.440
+El mismo flujo podría iniciar una tarea de aprobación.
+
+00:12:40.140 --> 00:12:45.780
+Si la orden de compra supera un umbral de gasto interno, es posible que el equipo de finanzas deba revisar la confirmación antes del siguiente paso.
+
+00:12:46.180 --> 00:12:49.720
+Power Automate envía una solicitud de aprobación a la persona adecuada mediante los datos del evento.
+
+00:12:50.040 --> 00:12:50.860
+Observe lo que ocurrió aquí.
+
+00:12:51.100 --> 00:12:52.980
+Dynamics 365 notificado el pedido confirmado.
+
+00:12:53.440 --> 00:12:55.460
+Power Automate ha elegido la acción humana que se debe seguir.
+
+00:12:55.460 --> 00:12:56.720
+Son trabajos independientes.
+
+00:12:57.040 --> 00:12:59.260
+Y mantenerlos separados facilita la comprensión del proceso.
+
+00:13:00.020 --> 00:13:01.280
+Ahora agreguemos otro destino.
+
+00:13:01.720 --> 00:13:06.360
+Nordwind utiliza un portal de proveedores o quizá un sistema de almacén que se ejecuta fuera de Dynamics 365.
+
+00:13:06.660 --> 00:13:11.600
+Ese sistema también necesita recibir información sobre el pedido de compra de Azure 82, pero no necesita un mensaje de Teams.
+
+00:13:12.020 --> 00:13:15.060
+Necesita un mensaje del sistema fiable que pueda procesar a su debido tiempo.
+
+00:13:15.460 --> 00:13:19.280
+Y el punto de conexión de mensajería de Azure puede recibir el mismo evento de confirmación del pedido de compra.
+
+00:13:19.820 --> 00:13:24.920
+De este modo, el sistema externo lee el aviso entrante, encuentra el pedido de compra de compra de Azure 82 y lleva a cabo su propio paso siguiente.
+
+00:13:24.920 --> 00:13:29.060
+Puede que el portal de proveedores muestre un nuevo pedido o que el sistema de almacén cree una tarea de recepción.
+
+00:13:29.620 --> 00:13:31.820
+Sus acciones dependan de las reglas dentro de ese sistema.
+
+00:13:32.380 --> 00:13:33.000
+Pero aquí está la cuestión.
+
+00:13:33.460 --> 00:13:35.480
+¿Dynamics 365 no dicte esas reglas?
+
+00:13:36.060 --> 00:13:37.020
+Simplemente anuncia un hecho.
+
+00:13:37.480 --> 00:13:38.680
+Esta orden de compra fue confirmado.
+
+00:13:39.160 --> 00:13:44.100
+El mensaje contiene suficientes detalles para que el sistema receptor identifique el registro correcto y responda de forma segura,
+
+00:13:44.300 --> 00:13:48.400
+como la referencia de la orden de compra, la entidad legal, el tipo de evento, la hora y un número de control.
+
+00:13:49.240 --> 00:13:50.540
+No contiene todo el proceso de compra.
+
+00:13:50.540 --> 00:13:54.800
+Ese límite es importante porque un evento empresarial no es una copia completa de una orden de compra,
+
+00:13:55.160 --> 00:13:57.540
+ni es un comando que le indique a otra aplicación exactamente qué hacer.
+
+00:13:58.260 --> 00:14:03.820
+Si el sistema de almacén necesita más información, puede usar la referencia de la orden para recuperarla a través de la conexión diseñada para ese propósito.
+
+00:14:04.320 --> 00:14:05.900
+Un mensaje corto inicia la transferencia.
+
+00:14:06.120 --> 00:14:07.840
+Y el sistema receptor es el propietario de su respuesta.
+
+00:14:08.660 --> 00:14:14.780
+Puede notificar a una persona, crear una tarea, recuperar más información de la orden o decidir que el evento no necesita más acciones en función de sus propias reglas.
+
+00:14:14.780 --> 00:14:18.960
+Esto también lo protege de crear un proceso gigante que nadie puede explicar más adelante.
+
+00:14:19.540 --> 00:14:20.420
+Así que esta es la imagen general.
+
+00:14:20.760 --> 00:14:23.100
+Dynamics 365 es el propietario de la acción empresarial.
+
+00:14:23.220 --> 00:14:25.780
+Los eventos empresariales comparten el hecho completado y Power Automate.
+
+00:14:25.960 --> 00:14:27.680
+Los servicios de Azure y las aplicaciones personalizadas.
+
+00:14:27.780 --> 00:14:28.580
+Gestiones personalizadas.
+
+00:14:28.700 --> 00:14:28.880
+Gestiones personalizadas.
+
+00:14:28.880 --> 00:14:29.560
+Gestión en su propio tracíbero.
+
+00:14:29.820 --> 00:14:31.480
+Para las personas que hacen el trabajo, parece simple.
+
+00:14:31.880 --> 00:14:33.240
+El comprador no persigue al almacén.
+
+00:14:33.300 --> 00:14:35.480
+El almacén no comproba relativamente si hay pedidos confirmados.
+
+00:14:35.700 --> 00:14:37.840
+Y el portal del proveedor no espera que alguien copie los detalles.
+
+00:14:39.220 --> 00:14:42.980
+Cada equipo se entera del cambio más cerca de la fecha en que se produce para que la siguiente entrega pueda comenzar antes.
+
+00:14:42.980 --> 00:14:47.140
+Parece sencillo, pero algunos límites y comprobaciones de seguridad determinan cómo funciona el proyecto.
+
+00:14:48.300 --> 00:14:50.040
+Activación, fiabilidad y seguridad.
+
+00:14:50.960 --> 00:14:54.760
+Empieza en el catálogo de eventos empresariales, pero no lo trates como una lista de cosas que activar.
+
+00:14:55.380 --> 00:14:57.340
+Lige eventos vinculados a una necesidad empresarial real.
+
+00:14:57.920 --> 00:15:00.340
+Alguien debería poder explicar la necesidad en una frase clara.
+
+00:15:01.980 --> 00:15:04.780
+Cuando cambia una orden de producción, la planta de producción debe saberlo.
+
+00:15:05.440 --> 00:15:07.760
+O cuando un informe está listo, los responsables necesitan un mes.
+
+00:15:08.140 --> 00:15:11.800
+Si nadie puede nombrar a la persona o el sistema que actuará en función del evento, déjalo inactivo.
+
+00:15:11.800 --> 00:15:14.680
+Así evitas crear ruido que la gente ignorará más tarde.
+
+00:15:15.620 --> 00:15:17.540
+También debes pensar en las entidades legales.
+
+00:15:17.680 --> 00:15:20.260
+Empresas independientes dentro de tu entorno de Dynamics 365.
+
+00:15:20.840 --> 00:15:22.840
+Las empresas independientes suelen seguir reglas diferentes.
+
+00:15:23.440 --> 00:15:26.640
+Quizás una empresa envíe órdenes de compra confirmadas a un almacén externo,
+
+00:15:26.900 --> 00:15:29.360
+mientras que otra gestiona la recepción dentro de Dynamics 365.
+
+00:15:29.720 --> 00:15:32.500
+Activa el evento solo para la empresa que necesita la transferencia externa.
+
+00:15:33.120 --> 00:15:37.120
+Pero cuando todas las empresas siguen el mismo proceso, puedes activarlo en todas las entidades legales.
+
+00:15:37.120 --> 00:15:42.400
+A continuación, configura el destino y prueba el mensaje antes de crear un gran proceso de recepción en torno a él.
+
+00:15:42.740 --> 00:15:44.520
+Esto parece básico, pero evita un lío habitual.
+
+00:15:45.200 --> 00:15:49.000
+Activa un evento adecuado, conecta el punto de conexión, desencadena una acción de prueba real
+
+00:15:49.000 --> 00:15:51.460
+y comprueba que el servicio receptor recibe el mensaje que esperas.
+
+00:15:52.000 --> 00:15:55.760
+Solo después de eso, deberías crear los pasos de Power Automate, la lógica de la aplicación personalizada,
+
+00:15:55.860 --> 00:15:57.560
+o el proceso de Azure más amplio que responda a él.
+
+00:15:57.860 --> 00:16:00.340
+¿Quieres probar que el mensaje llega antes de depender de él?
+
+00:16:00.980 --> 00:16:01.840
+Hablemos ahora de la fide.
+
+00:16:01.840 --> 00:16:04.520
+Los mensajes pueden fallar por motivos comunes.
+
+00:16:05.420 --> 00:16:09.500
+Un servicio se desconecta, falta un permiso o una aplicación receptora rechaza el mensaje porque no entiende un campo.
+
+00:16:10.020 --> 00:16:12.940
+Dynamics 365 no se rinde tras un intento fallido.
+
+00:16:13.440 --> 00:16:17.540
+De forma predeterminada, intenta enviar el evento empresarial tres veces y espera un segundo entre intentos.
+
+00:16:18.020 --> 00:16:20.700
+Eso permite que un problema de red se solucione sin que intervenga nadie.
+
+00:16:21.960 --> 00:16:23.640
+Aún así, los reintentos no resuelven todos los problemas.
+
+00:16:24.080 --> 00:16:29.540
+En el caso de un punto de conexión, HTTP se dirá en el 365 y espera hasta 10 segundos de forma predeterminada que responda al servicio receptor.
+
+00:16:29.540 --> 00:16:34.660
+Si la aplicación personalizada tarda más, puede agotarse el tiempo de espera incluso si finalmente termina su trabajo.
+
+00:16:35.020 --> 00:16:39.280
+La aplicación receptora ha de festar el mensaje rápidamente y a continuación gestionar el trabajo más largo después de responder.
+
+00:16:39.700 --> 00:16:42.680
+Cuando todos los intentos de entrega fallan, trate el error con información útil.
+
+00:16:43.240 --> 00:16:49.100
+Compruebe la disponibilidad del punto de conexión, los permisos, y si el receptor acepta el formato del mensaje y gestiona la carga útil correctamente.
+
+00:16:49.900 --> 00:16:54.420
+Dynamics 365 conserva los errores en sus registros y puede volver a enviar un error después de solucionar el problema.
+
+00:16:54.980 --> 00:16:58.000
+También puede descargar la carga útil para inspeccionar lo que debería haber recibido el receptor.
+
+00:16:58.000 --> 00:17:00.020
+Esto hace que la resolución del problema se ponga a su posición.
+
+00:17:00.620 --> 00:17:02.580
+La seguridad necesita el mismo enfoque deliberado.
+
+00:17:03.460 --> 00:17:07.660
+La seguridad basada en roles para eventos empresariales existe, pero comienza deshabilitada de forma predeterminada.
+
+00:17:08.240 --> 00:17:15.520
+Una vez que lo habilitas y configuras, controlas quién puede ver el catálogo, activar eventos, administrar puntos de conexión y suscribirse a través de servicios como Power Automate.
+
+00:17:16.400 --> 00:17:19.960
+No todos los que usan Dynamics 365 deberían controlar a dónde viajan los mensajes empresariales.
+
+00:17:19.960 --> 00:17:31.120
+Para conexiones HTTPS personalizadas, mantén los detalles confidenciales fuera de la vista, ya que tu almacén de claves almacena secretos utilizados por esas conexiones, de modo que la información de los puntos de conexión no queda expuesta en un campo de configuración de un ambiente.
+
+00:17:31.680 --> 00:17:34.260
+Antes de crear nada, hay algunos errores comunes que vale la pena evitar.
+
+00:17:34.260 --> 00:17:36.260
+Elegir el primer caso de uso correcto.
+
+00:17:37.060 --> 00:17:37.460
+Te da la cuestión.
+
+00:17:37.960 --> 00:17:40.220
+¿Quieres empezar con una entrega que alguien repita todos los días?
+
+00:17:40.600 --> 00:17:40.960
+Imagínate.
+
+00:17:41.380 --> 00:17:43.420
+Alguien confirma el trabajo y luego envía un correo electrónico a Tricky.
+
+00:17:43.660 --> 00:17:45.420
+Un gerente sigue comprobando si un informe está ley.
+
+00:17:45.740 --> 00:17:50.700
+Una actualización de producción permanece en Dynamics 365 mientras las personas en la planta esperan a que alguien les diga que cambió.
+
+00:17:51.040 --> 00:17:53.600
+Ahí mismo en ese espacio entre sistemas puedes ver el retraso.
+
+00:17:53.820 --> 00:17:58.440
+Ahí es donde los eventos empresariales cobran sentido, las alertas de aprobación funcionan, al igual que las actualizaciones de producción y producción y los avisos de informes listos.
+
+00:17:58.680 --> 00:17:59.480
+Y los avisos de informes listos.
+
+00:17:59.560 --> 00:18:02.300
+Incluso una verificación de crédito que necesita que alguien actúe en caja en el patrón.
+
+00:18:02.300 --> 00:18:05.640
+Pero ten cuidado. No actives un evento solo porque el catálogo lo indique.
+
+00:18:06.280 --> 00:18:07.760
+Empieza con lo que la gente realmente necesita.
+
+00:18:08.140 --> 00:18:09.300
+Hazte tres preguntas sencillas.
+
+00:18:09.860 --> 00:18:10.240
+Ha pasado.
+
+00:18:10.700 --> 00:18:11.340
+¿Quién necesita saber?
+
+00:18:11.580 --> 00:18:12.400
+¿Qué acción debería seguir?
+
+00:18:12.860 --> 00:18:14.980
+Si esas respuestas son claras, empieza con Power Automate.
+
+00:18:15.580 --> 00:18:18.780
+Crea una pequeña prueba de concepto como una alerta de Teams o una solicitud de aprobación.
+
+00:18:19.000 --> 00:18:21.440
+Y deja que las personas que hacen el trabajo prueben si realmente ayuda.
+
+00:18:21.960 --> 00:18:22.940
+Mantén la primera versión y mitad.
+
+00:18:23.460 --> 00:18:28.180
+Cuando otro sistema empresarial necesita captar el mensaje y actuar por sí solo, la mensajería de Azure se convierte en la mejor opción.
+
+00:18:28.180 --> 00:18:34.780
+Esta medida tiene sentido cuando un sistema de almacén, un portal de proveedores o una aplicación interna necesita una transferencia fiable sin una persona en medio.
+
+00:18:35.820 --> 00:18:37.640
+Sus eventos empresariales no sustituyen a tu proceso.
+
+00:18:38.000 --> 00:18:38.920
+Dejan que ese proceso hable.
+
+00:18:39.740 --> 00:18:40.140
+Inclusión.
+
+00:18:40.260 --> 00:18:41.700
+Un mensaje y una respuesta oportuna.
+
+00:18:42.080 --> 00:18:49.140
+En los eventos empresariales toman las acciones completadas de Dynamics 365 y las convierten en mensajes en los que las personas y los sistemas conectados pueden actuar en el momento en que cambia el trabajo.
+
+00:18:49.140 --> 00:18:50.880
+Esa es la perla de conocimiento de hoy.
+
+00:18:51.240 --> 00:18:56.760
+Suscríbete a tu plataforma de podcast favorita para obtener más información mía, Milco Peters, en m365.fm.
+
+00:18:56.940 --> 00:19:02.360
+Comparte este episodio con cualquier persona que conecte Dynamics 365 a Power Automate Azure o un sistema empresarial externo.
+
+00:19:02.580 --> 00:19:03.080
+Hasta la próxima.

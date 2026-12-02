@@ -1,0 +1,886 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.730
+Bienvenue dans le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:06.250 --> 00:00:09.150
+Plus de dix et mille blocs de construction prêts à l'emploi se trouvent actuellement dans GitHub.
+
+00:00:09.630 --> 00:00:14.670
+Ils sont appelés Action et se connectent à un outil appelé GitHub Actions qui exécute votre travail à votre place chaque fois qu'un événement se produit dans votre projet.
+
+00:00:15.410 --> 00:00:20.190
+La plupart des gens pensent qu'une automatisation de ce type nécessite des serveurs et une équipe DevOps, mais cela se résume à un petit fichier texte.
+
+00:00:20.690 --> 00:00:26.690
+Voici le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:26.690 --> 00:00:30.110
+Et aujourd'hui, nous décomposons GitHub Actions en termes simples pour les débutants.
+
+00:00:30.390 --> 00:00:34.390
+Pour, à la fin, vous serez capable de lire un fichier de workflow et d'expliquer à voix haute ce qu'il fait.
+
+00:00:35.450 --> 00:00:36.550
+Ce que sont réellement GitHub Actions.
+
+00:00:37.150 --> 00:00:40.650
+Commençons par une définition simple, car le nom fait déjà beaucoup de travail intimidant à lui seul.
+
+00:00:41.490 --> 00:00:43.830
+GitHub Actions est un service d'automatisation qui réside dans GitHub.
+
+00:00:44.290 --> 00:00:47.410
+Son rôle est d'exécuter des tâches à votre place lorsque quelque chose change dans votre projet.
+
+00:00:47.950 --> 00:00:49.310
+Et au fond, c'est tout ce que c'est, vraiment.
+
+00:00:49.990 --> 00:00:54.290
+GitHub l'appelle une plateforme d'intégration continue et de livraison continue, ce qui semble plus lourd qu'il ne devrait l'être.
+
+00:00:54.290 --> 00:00:58.750
+L'intégration continue et l'habitude de tester votre travail à chaque fois que vous le modifiez,
+
+00:00:59.270 --> 00:01:01.110
+plutôt que de conserver tous les tests pour la toute fin.
+
+00:01:02.290 --> 00:01:05.010
+La livraison continue et ce qui se produit après la réussite de ces tests,
+
+00:01:05.230 --> 00:01:07.290
+lorsque le produit fini est envoyé là où il doit aller.
+
+00:01:08.030 --> 00:01:09.710
+Mettez les deux ensemble et vous obtenez une promesse sainte.
+
+00:01:10.410 --> 00:01:13.770
+Votre projet peut se vérifier et se livrer tout seul, au lieu d'attendre qu'une personne s'en souvienne.
+
+00:01:14.810 --> 00:01:17.670
+Un dépôt, si ce mot vous est nouveau, n'est que le dossier de votre projet sur GitHub.
+
+00:01:18.570 --> 00:01:21.730
+Chaque fois que vous enregistrez une modification dans ce dossier, vous créez ce que les développeurs appellent un push.
+
+00:01:21.730 --> 00:01:24.550
+Un push est l'un de ces moments où l'automatisation peut intervenir.
+
+00:01:24.990 --> 00:01:28.030
+Avant que des outils comme celui-ci n'existent, quelqu'un devait se souvenir d'exécuter les tests.
+
+00:01:28.730 --> 00:01:31.770
+Sinon, une machine de construction distincte restait dans un coin et attendait des instructions.
+
+00:01:32.530 --> 00:01:36.090
+Les actions GitHub transforment cela en instructions écrites qu'un ordinateur suit de lui-même à chaque fois,
+
+00:01:36.310 --> 00:01:37.830
+sans que personne ne se tienne au-dessus.
+
+00:01:38.490 --> 00:01:41.790
+Cela a de l'importance pour vos résultats, car les étapes manuelles sont là où se cachent les erreurs.
+
+00:01:42.410 --> 00:01:44.570
+Une personne oublie d'exécuter les tests un vendredi après-midi.
+
+00:01:45.010 --> 00:01:48.210
+Une modification incorrecte passe inaperçue et toute l'équipe passe le lundi à corriger la production.
+
+00:01:48.210 --> 00:01:51.490
+Lorsque les instructions résident dans un fichier plutôt que dans la mémoire d'une personne,
+
+00:01:51.650 --> 00:01:53.630
+celle-ci ne se fatigue pas, ne saute pas une étape et n'oubliez rien.
+
+00:01:54.250 --> 00:01:57.830
+Ce qui surprend les gens, c'est la quantité de travail déjà écrite pour vous, nous y reviendrons bientôt.
+
+00:01:58.510 --> 00:02:01.190
+La première fois que vous écrivez ces fichiers, c'est généralement un petit désordre.
+
+00:02:02.410 --> 00:02:04.910
+C'est très bien, car vous pouvez surveiller chaque étape et la corriger sur place.
+
+00:02:06.350 --> 00:02:07.250
+Là où se trouvent les instructions.
+
+00:02:07.790 --> 00:02:10.490
+Passons maintenant à la partie pratique, car c'est la partie que vous pouvez réellement voir.
+
+00:02:11.190 --> 00:02:12.730
+Cet ensemble d'instructions est appelé un workflow,
+
+00:02:13.170 --> 00:02:14.670
+et un workflow est un fichier texte brut.
+
+00:02:14.670 --> 00:02:18.250
+Il n'est pas caché dans un écran de paramètres et n'est pas verrouillé derrière un portail d'administration.
+
+00:02:18.930 --> 00:02:21.510
+Il se trouve dans votre référentiel, dans un dossier appelé .github,
+
+00:02:21.670 --> 00:02:23.650
+et à l'intérieur de ce dossier, un dossier appelé Workflows.
+
+00:02:24.350 --> 00:02:26.990
+Le nom du dossier est plus important que vous ne le pensez, car GitHub ne regarde que là.
+
+00:02:27.850 --> 00:02:29.790
+Enregistrez votre workflow ailleurs et GitHub ne le trouvera jamais.
+
+00:02:30.130 --> 00:02:31.770
+Donc rien ne s'exécute et rien ne vous dit pourquoi.
+
+00:02:32.330 --> 00:02:34.330
+Le fichier lui-même peut être nommé comme vous le souhaitez,
+
+00:02:34.430 --> 00:02:37.330
+à condition qu'il se termine par .yml ou .yml ou .yml.
+
+00:02:37.610 --> 00:02:39.230
+Ce sont deux orthographes du même type de fichier.
+
+00:02:39.970 --> 00:02:42.950
+Dans le fichier, vous écrivez une courte liste d'instructions dans un format appelé .yml.
+
+00:02:44.210 --> 00:02:47.250
+.yml se soucie de l'espacement et de l'indentation, mais l'idée sous-jacente est conviviale.
+
+00:02:47.730 --> 00:02:49.230
+Il se lit de haut en bas, comme une recette.
+
+00:02:49.730 --> 00:02:52.830
+Une ligne donne un nom au flux de travail afin que vous puissiez le reconnaître plus tard dans une liste.
+
+00:02:53.290 --> 00:02:55.250
+Une autre ligne répertorie les événements qui doivent le déclencher.
+
+00:02:55.690 --> 00:02:57.710
+Vient ensuite le vrai travail dans une section appelée Tâches,
+
+00:02:58.030 --> 00:03:00.450
+où vous expliquez ce qui doit se passer et quel type d'ordinateur doit le faire.
+
+00:03:01.230 --> 00:03:03.750
+Une fois l'exécution terminée, vous pouvez tout suivre dans l'onglet Actions,
+
+00:03:03.890 --> 00:03:06.230
+où chaque tâche et chaque étape affichent leur propre journal.
+
+00:03:06.230 --> 00:03:08.610
+C'est ainsi que vous découvrez pourquoi quelque chose a échoué,
+
+00:03:08.750 --> 00:03:11.350
+et c'est une manière calme de déboguer un processus que vous n'avez jamais eu à surveiller.
+
+00:03:11.990 --> 00:03:14.790
+Si vous avez déjà créé une automatisation dans Power Automate, cela vous semblera familier.
+
+00:03:15.370 --> 00:03:18.890
+Vous choisissez un déclencheur, vous ajoutez les actions qui suivent, et tout s'exécute sans vous.
+
+00:03:20.290 --> 00:03:21.830
+GitHub Actions fonctionne sur le même principe,
+
+00:03:22.130 --> 00:03:25.670
+sauf que la recette est présente sous forme de texte dans votre projet au lieu d'être un canvas dans un navigateur.
+
+00:03:26.330 --> 00:03:29.410
+Cette différence peut paraître minime, mais elle signifie que les instructions peuvent être examinées,
+
+00:03:29.570 --> 00:03:32.350
+copiées et suivies comme n'importe quel autre fichier, et vous verrez pourquoi c'est important plus tard.
+
+00:03:33.150 --> 00:03:34.770
+Qu'est-ce qu'ils rêvaient ? Les événements.
+
+00:03:34.770 --> 00:03:37.250
+Chaque flux de travail a besoin d'un signal de démarrage,
+
+00:03:37.370 --> 00:03:39.310
+et dans GitHub Actions, ce signal est appelé un événement.
+
+00:03:39.970 --> 00:03:41.750
+Vous répertoriez vos événements sous une ligne appelée ON,
+
+00:03:41.990 --> 00:03:44.970
+et lorsque l'un d'eux se produit, GitHub lit votre fichier et se met au travail.
+
+00:03:45.490 --> 00:03:48.710
+L'événement le plus courant est le push qui se déclenche lorsque vous enregistrez des modifications dans une branche.
+
+00:03:49.270 --> 00:03:52.350
+Vient ensuite la pull request, qui se déclenche lorsque quelqu'un propose une modification
+
+00:03:52.350 --> 00:03:53.950
+et demande qu'elle soit examinée et fusionnée.
+
+00:03:54.310 --> 00:03:57.150
+Ces deux éléments couvrent la plupart des tâches quotidiennes, mais sont loin d'être complets.
+
+00:03:57.470 --> 00:04:00.410
+Une planification peut la déclencher en utilisant le même type de règles de synchronisation
+
+00:04:00.410 --> 00:04:02.910
+que les anciens outils de planification et de planification utilisent depuis des ailes.
+
+00:04:04.770 --> 00:04:08.290
+Avec un bouton d'interface GitHub, et donner à ce bouton plusieurs options parmi lesquelles choisir.
+
+00:04:08.710 --> 00:04:10.930
+Au-delà de cela, il peut se déclencher lorsque quelqu'un ouvre un ticket,
+
+00:04:11.110 --> 00:04:13.490
+commente une pull request, crée une version ou modifie une page wiki.
+
+00:04:13.990 --> 00:04:15.650
+Cette plage est la partie que les gens sous-estiment.
+
+00:04:16.130 --> 00:04:18.350
+De nombreuses équipes commencent à utiliser cet outil pour des tests,
+
+00:04:18.410 --> 00:04:19.970
+et finissent par l'utiliser pour étiqueter les tickets,
+
+00:04:20.090 --> 00:04:22.310
+accueillir de nouveaux contributeurs et publier un rappel tous les lundi du matin.
+
+00:04:23.410 --> 00:04:25.730
+L'événement n'est qu'une sonnette, et une fois que vous savez comment le câbler,
+
+00:04:26.030 --> 00:04:27.810
+vous pouvez y attacher presque n'importe quoi.
+
+00:04:28.450 --> 00:04:30.950
+Une règle est utile à retenir, car elle fait tribucher les gens très tôt.
+
+00:04:30.950 --> 00:04:34.670
+Le fichier de workflow doit exister sur la branche où le commit, où l'événement se produit.
+
+00:04:35.750 --> 00:04:39.050
+Certains événements ne se déclenchent que si le fichier se trouve également sur votre branche par défaut.
+
+00:04:39.310 --> 00:04:41.630
+Par conséquent, si un workflow semble mort, c'est le premier endroit à regarder.
+
+00:04:42.590 --> 00:04:43.610
+Tâches, étapes et exécuteurs
+
+00:04:43.610 --> 00:04:47.770
+Une fois qu'un workflow démarre, il doit savoir quoi faire, et c'est là qu'interviennent les tâches.
+
+00:04:48.430 --> 00:04:49.490
+Une tâche est une tâche à faire.
+
+00:04:50.010 --> 00:04:52.630
+Un ensemble de tâches qui s'exécute sur une seule machine du début à la fin.
+
+00:04:53.550 --> 00:04:55.010
+Les tâches s'exécutent en parallèle par défaut,
+
+00:04:55.010 --> 00:04:58.010
+ce qui signifie que deux tâches sans relation entre elles s'exécuteront en même temps un...
+
+00:04:58.010 --> 00:05:03.330
+Si une tâche dépend réellement d'une autre, vous le dites, et la seconde, attend son tour.
+
+00:05:04.230 --> 00:05:07.350
+Dans une tâche, vous écrivez des étapes, et les étapes s'exécutent dans l'ordre, l'une après l'autre.
+
+00:05:07.830 --> 00:05:11.430
+Étant donné que chaque étape s'exécute sur la même machine, les étapes peuvent partager ce qu'elles construisent.
+
+00:05:11.810 --> 00:05:14.730
+Une première étape peut installer vos outils, une deuxième peut construire le projet,
+
+00:05:15.030 --> 00:05:17.870
+et une troisième peut exécuter les tests par rapport à ce que la deuxième étape vient de produire.
+
+00:05:19.170 --> 00:05:22.210
+Cet ordre est important, et GitHub arrête la tâche dès qu'une étape échoue,
+
+00:05:22.210 --> 00:05:24.030
+ce qui est exactement ce que vous voulez lorsqu'un test échoue.
+
+00:05:24.790 --> 00:05:26.850
+Vous choisissez la machine avec une ligne appelée RunZone.
+
+00:05:26.850 --> 00:05:31.030
+Ainsi, une tâche écrite pour Linux et une autre écrite pour Windows peuvent toutes deux résider dans le même fichier.
+
+00:05:31.610 --> 00:05:34.130
+Cela permet à un flux de travail de rester utile pour toute une équipe,
+
+00:05:34.470 --> 00:05:36.210
+même lorsque chacun travaille sur une machine différente à la maison.
+
+00:05:36.490 --> 00:05:40.190
+Il existe une autre astuce ici appelée Matrice, qui permet d'économiser énormément de saisie.
+
+00:05:40.970 --> 00:05:44.450
+Une matrice vous permet de prendre une seule tâche et de l'exécuter plusieurs fois avec des paramètres différents.
+
+00:05:45.210 --> 00:05:49.410
+Une définition peut couvrir trois systèmes d'exploitation ou quatre versions linguistiques sans que vous ayez à copier quoi que ce soit.
+
+00:05:49.410 --> 00:05:52.450
+C'est une petite fonctionnalité qui transforme un fichier désordonné en un fichier bien rangé.
+
+00:05:53.190 --> 00:05:56.770
+Nous arrivons maintenant au mot qui fait baver les débutants, et ce mot est Runner.
+
+00:05:57.590 --> 00:05:59.590
+Un Runner est l'ordinateur qui fait réellement le travail.
+
+00:06:00.290 --> 00:06:03.130
+GitHub vous fournit des machines exécutant Ubuntu Linux, Windows et Mac OS,
+
+00:06:03.230 --> 00:06:06.310
+et chaque exécution démarre sur une nouvelle machine qui vient d'être créée pour cette tâche.
+
+00:06:07.210 --> 00:06:12.090
+Lorsque la tâche est terminée, cette machine est jetée, ainsi rien ne reste en arrière, et rien ne fuit entre les exécutions.
+
+00:06:12.750 --> 00:06:16.670
+Chaque Runner gère une tâche à la fois, c'est pourquoi deux tâches sur deux Runners peuvent s'exécuter côte à côte.
+
+00:06:16.670 --> 00:06:18.830
+Les tailles des machines sont modestes mais réelles.
+
+00:06:19.410 --> 00:06:24.950
+Un Runner Linux standard pour un projet public possède environ 4 processeurs, 16Go de mémoire et 14Go de disques.
+
+00:06:25.510 --> 00:06:27.110
+C'est largement suffisant pour la plupart des villes de tout lieu.
+
+00:06:27.450 --> 00:06:30.550
+Il existe également une option à processeur unique minuscule conçue pour les tâches légères,
+
+00:06:30.670 --> 00:06:34.210
+limitée à 15 minutes, ce qui convient aux petites tâches, plutôt qu'au build LoRa.
+
+00:06:35.170 --> 00:06:39.070
+Si 4 processeurs ne suffisent pas, il existe des Runners plus grands, avec plus de mémoire, plus de disques,
+
+00:06:39.170 --> 00:06:40.990
+et des options telles qu'une adresse fixe ou une carte graphique.
+
+00:06:41.350 --> 00:06:43.050
+Vous n'êtes pas obligé d'utiliser les machines de GitHub.
+
+00:06:43.050 --> 00:06:47.210
+Si vous avez besoin d'un système d'exploitation particulier ou d'un matériel que GitHub ne propose pas,
+
+00:06:47.430 --> 00:06:49.970
+vous pouvez connecter votre propre ordinateur en tant qu'exécuteur auto-hébergé.
+
+00:06:50.410 --> 00:06:52.590
+Ce commerce est simple à décrire et facile à sous-estimer.
+
+00:06:53.290 --> 00:06:55.890
+Les exécuteurs hébergés ne nécessitent aucune maintenance ni aucun correctif.
+
+00:06:56.490 --> 00:07:00.250
+Les exécuteurs auto-hébergés signifient que vous êtes propriétaire de la machine et de tout ce qui ne va pas avec elle,
+
+00:07:00.290 --> 00:07:02.270
+et que la facture arrive en heure d'ingénierie plutôt qu'en dollars.
+
+00:07:03.270 --> 00:07:04.770
+Le marché et les flux de travail réutilisables
+
+00:07:04.770 --> 00:07:08.450
+Voici la partie qui fait que les actions GitHub ressemblent moins à des devoirs.
+
+00:07:08.450 --> 00:07:13.770
+Vous écrivez rarement toutes ces étapes vous-même, car une action est un bloc de code préconstruit qui effectue une tâche à votre place.
+
+00:07:14.290 --> 00:07:16.070
+Extraire le code de votre projet sur l'exécuteur,
+
+00:07:16.470 --> 00:07:19.670
+configurer la bonne version d'un langage de programmation, se connecter à un fournisseur de cloud.
+
+00:07:20.410 --> 00:07:22.410
+Chacun de ces éléments est déjà le code testé de quelqu'un d'autre.
+
+00:07:22.990 --> 00:07:25.770
+Vous déposez une seule ligne dans votre flux de travail, le travail est géré pour vous.
+
+00:07:26.170 --> 00:07:29.090
+C'est pourquoi la plupart des workflows pour débutants sont courts, souvent moins de 20 lignes,
+
+00:07:29.170 --> 00:07:30.910
+car le gros du travail appartient à quelqu'un d'autre.
+
+00:07:30.910 --> 00:07:36.530
+Ces blocs se trouvent sur la place de marché GitHub, qui a dépassé les dix et mille actions publiées en 2021.
+
+00:07:36.770 --> 00:07:41.010
+Chaque action sur la place de marché est open source, vous pouvez donc lire exactement ce qu'elle fait avant de lui faire confiance.
+
+00:07:41.810 --> 00:07:43.770
+Vous pouvez la dupliquer et la modifier si elle ne convient pas tout à fait.
+
+00:07:44.310 --> 00:07:47.130
+GitHub marque également certaines actions avec un badge de créateur vérifié,
+
+00:07:47.210 --> 00:07:50.190
+ce qui vous indique que l'éditeur est une organisation partenaire que GitHub a vérifié,
+
+00:07:50.810 --> 00:07:53.250
+et elle mise en garde honnête ici, et elle a son importance pour vos résultats.
+
+00:07:53.770 --> 00:07:56.890
+Une action de la place de marché est le code de quelqu'un d'autre qui s'exécute dans votre workflow,
+
+00:07:57.050 --> 00:07:58.250
+et qui a accès à tout ce que vous lui donnez.
+
+00:07:58.250 --> 00:08:01.110
+Le badge et la licence open source sont les raisons de lui faire confiance,
+
+00:08:01.350 --> 00:08:05.710
+et une action aléatoire provenant d'un compte inconnu mérite d'être examinée de plus près avant qu'elle ne touche votre projet.
+
+00:08:06.990 --> 00:08:08.930
+La deuxième astuce de réutilisation résout un problème différent.
+
+00:08:09.410 --> 00:08:12.130
+Supposons que 20 dépôts aient tous besoin de la même routine de build et de test.
+
+00:08:13.190 --> 00:08:16.550
+Copier le même fichier à 20 endroits fonctionne jusqu'à ce que vous ayez besoin de modifier une ligne,
+
+00:08:16.710 --> 00:08:19.590
+puis vous modifiez 20 fichiers, en espérant n'en avoir oublié aucun.
+
+00:08:20.870 --> 00:08:25.030
+Un workflow réutilisable vous permet d'écrire cette routine une fois, à un endroit, et de l'appeler de n'importe où.
+
+00:08:25.030 --> 00:08:27.750
+Vous la marquez avec un paramètre appelé appel de workflow,
+
+00:08:28.010 --> 00:08:31.570
+et d'autres workflows l'appellent par son nom, en transmettant les paramètres et les mots de passe dont elle a besoin.
+
+00:08:32.290 --> 00:08:34.150
+Vous pouvez même les empiler jusqu'à 10 niveaux de profondeur.
+
+00:08:34.830 --> 00:08:36.910
+La manière la plus simple de séparer ces deux idées est la suivante.
+
+00:08:37.470 --> 00:08:38.890
+Une action est un outil dans votre boîte à outils.
+
+00:08:39.830 --> 00:08:41.330
+Workflow réutilisable est la recette complète,
+
+00:08:41.430 --> 00:08:44.050
+et elle peut être transmise à n'importe quelle cuisine qui doit cuisiner le même repas.
+
+00:08:45.090 --> 00:08:47.110
+Les secrets, en gardant les mots de passe hors du code.
+
+00:08:47.110 --> 00:08:49.550
+Tout cela s'exécute sans que personne ne regarde,
+
+00:08:49.670 --> 00:08:51.470
+et cela soulève une question légitime, car tôt ou tard,
+
+00:08:51.590 --> 00:08:54.750
+un workflow a besoin d'un mot de passe, d'une clé API, ou d'un jeton d'accès.
+
+00:08:55.850 --> 00:08:57.550
+Ces valeurs n'ont jamais leur place dans le fichier de workflow,
+
+00:08:57.790 --> 00:08:58.930
+et cette partie n'est pas facultative.
+
+00:08:59.430 --> 00:09:01.210
+Elle réside ailleurs dans une fonctionnalité appelée Secrets.
+
+00:09:01.970 --> 00:09:04.210
+GitHub vous permet de conserver les secrets à trois niveaux,
+
+00:09:04.530 --> 00:09:06.150
+en fonction de la manière dont ils doivent être partagés.
+
+00:09:06.630 --> 00:09:08.410
+Les secrets de référentiel appartiennent à un seul projet.
+
+00:09:08.770 --> 00:09:11.230
+Les secrets d'organisation peuvent être partagés entre de nombreux projets,
+
+00:09:11.430 --> 00:09:13.730
+avec des règles indiquant quelles référentiels sont autorisés à les utiliser.
+
+00:09:13.730 --> 00:09:16.670
+Les secrets d'environnement appartiennent à une cible de déploiement spécifique,
+
+00:09:16.850 --> 00:09:17.950
+comme la mise en scène ou la production,
+
+00:09:18.190 --> 00:09:20.670
+et c'est à ce niveau que vous placez les informations d'identification pour un système actif.
+
+00:09:21.470 --> 00:09:23.230
+Les secrets sont chiffrés avant même d'atteindre GitHub,
+
+00:09:23.350 --> 00:09:24.490
+et il reste caché une fois arrivé.
+
+00:09:25.290 --> 00:09:27.990
+Un workflow ne peut lire un secret que si vous le transmettez explicitement par son nom,
+
+00:09:28.070 --> 00:09:29.650
+ce qui signifie qu'une action parasite ne peut pas céder
+
+00:09:29.650 --> 00:09:31.470
+de toutes les informations d'identification que vous possédez.
+
+00:09:32.750 --> 00:09:34.690
+GitHub masque également les valeurs secrètes dans les journaux,
+
+00:09:34.770 --> 00:09:37.170
+bien que la documentation indique clairement que ce masquage n'est pas garanti,
+
+00:09:37.290 --> 00:09:39.210
+car une valeur peut être réorganisée avant d'être imprimée.
+
+00:09:40.170 --> 00:09:41.750
+Les secrets d'environnement peuvent aller plus loin
+
+00:09:41.750 --> 00:09:43.850
+et nécessiter l'approbation d'une tâche par un humain
+
+00:09:43.850 --> 00:09:45.430
+avant même que le secret ne soit disponible.
+
+00:09:46.090 --> 00:09:48.750
+Un détail supplémentaire distingue une configuration soignée d'une configuration bâcle.
+
+00:09:49.210 --> 00:09:51.230
+Les secrets sont destinés aux valeurs que vous ne pouvez pas partager,
+
+00:09:51.350 --> 00:09:52.630
+comme les mots de passe et les jetons d'accès.
+
+00:09:53.370 --> 00:09:54.490
+Si une valeur n'est qu'un paramètre,
+
+00:09:54.970 --> 00:09:56.690
+comme une adresse de site web ou un numéro de version,
+
+00:09:57.090 --> 00:09:58.010
+elle doit être en texte brut,
+
+00:09:58.550 --> 00:10:00.510
+de sorte que toute personne lisant le fichier puisse voir ce qu'il se passe.
+
+00:10:01.070 --> 00:10:03.990
+Mélanger les deux rend le flux de travail plus difficile à comprendre et à corriger.
+
+00:10:04.750 --> 00:10:06.610
+L'habitude à prendre est facile à dire et à éviter.
+
+00:10:07.170 --> 00:10:09.450
+Donnez à chaque secret le plus petit ensemble d'autorisations dont il a besoin,
+
+00:10:09.450 --> 00:10:12.230
+et ne collez jamais les informations d'identification directement dans un fichier de flux de travail.
+
+00:10:12.610 --> 00:10:14.870
+Considérez-le comme une boîte verrouillée que vous remettez par votre nom
+
+00:10:14.870 --> 00:10:16.570
+plutôt que comme une clé collée sur la porte d'entrée.
+
+00:10:17.570 --> 00:10:18.550
+Ce que les gens automatisent réellement.
+
+00:10:19.190 --> 00:10:21.550
+Dans le monde réel, cet outil apparaît d'abord comme un exécuteur de test.
+
+00:10:22.030 --> 00:10:23.570
+Chaque fois que quelqu'un propose une modification,
+
+00:10:23.950 --> 00:10:25.370
+le flux de travail vérifie le code,
+
+00:10:25.570 --> 00:10:27.150
+installe les outils et exécute la suite de test.
+
+00:10:27.470 --> 00:10:29.570
+Si quelque chose ne fonctionne pas, la personne le voit en quelques minutes
+
+00:10:29.570 --> 00:10:32.330
+avant qu'un réviseur humain ne passe une heure sur une modification non conforme.
+
+00:10:32.830 --> 00:10:34.950
+Cette seule habitude permet de détecter un nombre énorme d'erreurs
+
+00:10:34.950 --> 00:10:37.830
+et c'est la raison pour laquelle la plupart des équipes utilisent cet outil en premier lieu.
+
+00:10:38.110 --> 00:10:39.890
+L'expédition et la prochaine utilisation importe.
+
+00:10:40.330 --> 00:10:42.450
+Lorsque les tests sont réussis et qu'une version est créée,
+
+00:10:42.770 --> 00:10:46.050
+le même outil peut créer le package final et l'envoyer là où il se trouve.
+
+00:10:46.630 --> 00:10:48.930
+Cela peut être une boutique d'application, un serveur web ou un registre de paquet.
+
+00:10:49.470 --> 00:10:51.530
+Ce qui était auparavant une liste de contrôle manuelle et nerveuse
+
+00:10:51.530 --> 00:10:54.150
+devient une séquence répétable qui s'exécute de la même manière à chaque fois.
+
+00:10:54.850 --> 00:10:56.570
+Si vous avez déjà suivi une procédure écrite au travail
+
+00:10:56.570 --> 00:10:58.970
+en espérant ne pas avoir oublié une étape, vous me prenez déjà l'intérêt.
+
+00:11:00.130 --> 00:11:02.090
+Ensuite, il y a les tâches qui n'ont rien à voir avec le code.
+
+00:11:02.090 --> 00:11:04.950
+Un workflow peut étiqueter automatiquement un nouveau problème,
+
+00:11:05.390 --> 00:11:07.130
+accueillir un nouveau contributeur avec un commentaire
+
+00:11:07.130 --> 00:11:08.890
+ou publier un rappel selon un calendrier.
+
+00:11:09.610 --> 00:11:11.230
+Cette portée est la raison pour laquelle l'outil apparaît,
+
+00:11:11.570 --> 00:11:14.710
+à autant d'endroits et c'est le même schéma que vous reconnaîtriez dans Power Automate.
+
+00:11:15.410 --> 00:11:18.430
+Quelque chose se produit et quelque chose d'autre suit sans que personne ne clique sur quoi que ce soit.
+
+00:11:18.910 --> 00:11:21.010
+Il est également utile de savoir que vous n'apprenez pas un outil de niche.
+
+00:11:21.630 --> 00:11:25.430
+Dans l'enquête JetBrains 2025 menée auprès de 805 personnes travaillant avec ces outils,
+
+00:11:25.830 --> 00:11:28.510
+GitHub Actions était l'option la plus utilisée pour les projets personnels,
+
+00:11:28.510 --> 00:11:33.570
+choisis par 62% des personnes interrogées et 41% d'interrogées et qu'un organisation l'utilisait.
+
+00:11:34.530 --> 00:11:37.790
+Dans le même temps, 32% des organisations utilisent deux de ces outils côte à côte,
+
+00:11:37.890 --> 00:11:40.450
+ce qui indique que la compétence est facilement transférable d'un emploi à l'autre.
+
+00:11:41.270 --> 00:11:44.350
+Pour quelqu'un qui construit une carrière dans l'univers Microsoft, c'est un réel avantage.
+
+00:11:44.990 --> 00:11:46.570
+Vous n'avez pas besoin de le maîtriser du jour au lendemain,
+
+00:11:46.690 --> 00:11:47.750
+et personne ne s'attend à ce que vous le fassiez.
+
+00:11:48.250 --> 00:11:50.590
+Être capable d'ouvrir un fichier de workflow et d'expliquer ce qu'il fait
+
+00:11:50.590 --> 00:11:54.070
+est une compétence simple et portable qui revient dans plus de conversations que vous ne le pensez.
+
+00:11:54.070 --> 00:11:55.830
+Ce que c'est la couille
+
+00:11:55.830 --> 00:11:58.270
+Avant de vous engager dans quoi que ce soit vous voulez connaître le prix,
+
+00:11:58.710 --> 00:11:59.530
+parlons-en directement.
+
+00:12:00.070 --> 00:12:02.950
+GitHub Actions est gratuit pour les dépôts publics sur les machines GitHub standards,
+
+00:12:03.310 --> 00:12:04.290
+et il n'y a pas de limite de temps.
+
+00:12:04.830 --> 00:12:06.270
+Si votre projet est ouvert au monde entier,
+
+00:12:06.510 --> 00:12:08.730
+vous pouvez exécuter autant de workflows que vous le souhaitez tout au long du mois,
+
+00:12:09.010 --> 00:12:10.210
+et le compteur ne bouge jamais.
+
+00:12:10.750 --> 00:12:12.650
+Les dépôts privés fonctionnent plutôt sur la base d'une allocation.
+
+00:12:13.330 --> 00:12:15.230
+Avec le forfait gratuit, vous obtenez 2 heures limite par mois.
+
+00:12:15.590 --> 00:12:17.550
+Les forfaits Pro et Team augmentent ce nombre à 3.0.0,
+
+00:12:17.550 --> 00:12:19.710
+et Enterprise Cloud vous en offre 50.0.0.5.0.
+
+00:12:19.710 --> 00:12:21.070
+Ces minutes sont réinitialisées tous les mois.
+
+00:12:21.070 --> 00:12:23.550
+Une fois que vous les avez dépassés, vous payez à la minute,
+
+00:12:23.670 --> 00:12:25.230
+sauf si vous n'avez pas de mode de paiement enregistré,
+
+00:12:25.310 --> 00:12:27.750
+auquel cas vos exécutions s'arrêtent tout simplement jusqu'au cycle suivant.
+
+00:12:28.670 --> 00:12:30.530
+Les tarifs à la minute sont suffisamment bas pour être oubliés.
+
+00:12:31.330 --> 00:12:33.310
+Linux coûte environ 6 sur 10 centimes par minute,
+
+00:12:33.470 --> 00:12:34.430
+Windows coûte 1 centime,
+
+00:12:34.770 --> 00:12:36.190
+et macOS coûte un peu plus de 6 centimes,
+
+00:12:36.270 --> 00:12:38.350
+car le matériel Apple est cher à louer à grande échelle.
+
+00:12:39.250 --> 00:12:40.530
+Un détail est facile à oublier.
+
+00:12:41.250 --> 00:12:42.810
+Les minutes incluses sont mesurées en termes...
+
+00:12:42.810 --> 00:12:44.910
+Linux, donc un système d'exploitation plus lourd,
+
+00:12:44.910 --> 00:12:46.190
+consomme votre allocation plus rapidement,
+
+00:12:46.470 --> 00:12:48.890
+et une version macOS de 10 minutes peut compter pour bien plus de 10 minutes
+
+00:12:48.890 --> 00:12:49.750
+de votre total mensuel.
+
+00:12:51.070 --> 00:12:52.190
+Deux autres règles complètent cela.
+
+00:12:52.970 --> 00:12:54.670
+Les plus gros exécuteurs sont toujours compilés,
+
+00:12:54.850 --> 00:12:55.890
+même sur des dépôts publics,
+
+00:12:56.030 --> 00:12:58.090
+et les exécuteurs auto-hébergés ne consomment aucune minute,
+
+00:12:58.190 --> 00:12:59.150
+car la machine vous appartient,
+
+00:12:59.310 --> 00:13:00.730
+bien que vous payiez toujours pour cette machine
+
+00:13:00.730 --> 00:13:02.510
+et pour le temps nécessaire à son fonctionnement.
+
+00:13:04.030 --> 00:13:05.370
+Un petit bémol mérite d'être mentionné.
+
+00:13:05.850 --> 00:13:07.750
+Les minutes sont comptées pour le temps d'exécution réel d'une tâche.
+
+00:13:08.370 --> 00:13:09.790
+Ainsi, une tâche qui échoue après 5 minutes
+
+00:13:09.790 --> 00:13:10.450
+vous coûte 5 minutes,
+
+00:13:10.530 --> 00:13:12.130
+et non la compilation complète que vous aviez prévue.
+
+00:13:13.070 --> 00:13:14.690
+Un bref récapitulatif et une question.
+
+00:13:14.690 --> 00:13:16.490
+Revenons à la version simple,
+
+00:13:16.630 --> 00:13:17.990
+car c'est tout l'intérêt de cette série.
+
+00:13:18.850 --> 00:13:21.210
+GitHub Actions est une automatisation intégrée à GitHub.
+
+00:13:21.710 --> 00:13:22.950
+Elle exécute les tâches que vous notez
+
+00:13:22.950 --> 00:13:24.650
+chaque fois que quelque chose change dans votre projet.
+
+00:13:25.450 --> 00:13:27.150
+Ces instructions se trouvent dans un fichier texte,
+
+00:13:27.370 --> 00:13:28.690
+dans un dossier appelé .github.workflows,
+
+00:13:29.690 --> 00:13:32.350
+et un déclencheur appelé On décide de ce qui les réveille.
+
+00:13:32.930 --> 00:13:34.750
+Chaque tâche s'exécute sur une machine propre appelée Exécuteur.
+
+00:13:35.210 --> 00:13:36.670
+Les étapes d'une tâche s'exécutent dans l'ordre,
+
+00:13:36.870 --> 00:13:38.350
+et les blocs de construction proviennent d'un marché
+
+00:13:38.350 --> 00:13:39.510
+proposant des milliers d'options.
+
+00:13:40.470 --> 00:13:41.730
+Les mots de passe sont placés dans des secrets,
+
+00:13:41.830 --> 00:13:42.470
+jamais dans le fichier,
+
+00:13:42.470 --> 00:13:43.850
+et tout est gratuit sur les projets publics.
+
+00:13:44.510 --> 00:13:45.570
+Voici donc la question que je vais vous poser.
+
+00:13:46.330 --> 00:13:48.430
+Si vous pouviez confier une tâche récurrente et ennuyeuse
+
+00:13:48.430 --> 00:13:49.630
+à un ordinateur qui n'oublie jamais,
+
+00:13:49.950 --> 00:13:50.690
+et ne se plaint jamais,
+
+00:13:51.090 --> 00:13:52.170
+laquelle choisiriez-vous ?
+
+00:13:52.170 --> 00:13:53.470
+Et pourquoi celle-là ?
