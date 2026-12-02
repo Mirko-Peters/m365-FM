@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-01
 topics: [teams-rooms, teams, teams-admin-center]
+video: JRpI0v7TgIM
+video_title: "Teams Rooms Windows vs Android: Which One is Better?"
+video_date: 2026-11-28
 keypoints:
   - "The Learn comparison page rates most Commercial table rows as Available, Not available or Limited. It does not recommend one platform, so use it to check your must-have features."
   - "Windows only features include Front Row unified background, breakout rooms, Send Multi-camera, Spatial Audio, Miracast, Microsoft Defender for Endpoint and tenant restrictions."

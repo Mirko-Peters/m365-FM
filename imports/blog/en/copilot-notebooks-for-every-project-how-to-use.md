@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-25
 topics: [copilot-notebooks, copilot, copilot-pages, microsoft-loop]
+video: dH82ii6hVHI
+video_title: "Stop Random Copilot Answers: How to Use Copilot Notebooks"
+video_date: 2026-12-02
 keypoints:
   - "A Copilot notebook is a scoped workspace. Copilot answers only from the references you add, not from the rest of your account."
   - "Create one under Notebooks > All notebooks > New notebook, name it, add references, then select Create."
