@@ -1,0 +1,859 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.760
+Il tuo tenant riceve un ambiente predefinito e ogni utente con licenza può creare l'interno.
+
+00:00:04.120 --> 00:00:07.060
+Questo è anche l'ambiente in cui Microsoft sconsiglia di eseguire attività di produzione.
+
+00:00:07.480 --> 00:00:12.520
+Benvenuti al podcast M365FM, dove esploriamo persone, idee e tecnologie che plasmano il futuro del lavoro.
+
+00:00:13.080 --> 00:00:15.420
+Oggi parliamo di ambienti Power Platform e del perché.
+
+00:00:15.640 --> 00:00:18.060
+Il contenitore in cui sviluppi determina ciò che la tua app può fare.
+
+00:00:18.640 --> 00:00:21.720
+Ogni ambiente conserva i propri dati e le app non possono oltrepassare tale limite.
+
+00:00:22.100 --> 00:00:24.380
+Alla fine saprai quale ambiente scegliere e perché.
+
+00:00:25.760 --> 00:00:27.200
+Cosa sia effettivamente un ambiente?
+
+00:00:27.200 --> 00:00:33.000
+Un ambiente Power Platform è uno spazio in cui i dati aziendali, le app, i chatbot e i flussi convivono insieme.
+
+00:00:33.820 --> 00:00:38.720
+Microsoft l'ha creato come un contenitore e il compito di un contenitore è tenere separate le cose che non devono stare insieme.
+
+00:00:39.420 --> 00:00:45.300
+Tutto ciò che crea il suo interno, da una semplice canvas app a un flusso automatizzato, rimane legato a quell'ambiente per tutta la sua durata.
+
+00:00:45.760 --> 00:00:47.320
+Pensa come la tua azienda archivia i documenti.
+
+00:00:47.980 --> 00:00:52.680
+Non getteresti ogni file di ogni team in un'unica cartella condivisa dando a tutta l'azienda la stessa chiave.
+
+00:00:53.340 --> 00:00:56.500
+Eppure è esattamente ciò che fa un unico spazio di lavoro condiviso con le tue app.
+
+00:00:57.200 --> 00:01:03.780
+Un ambiente esiste affinché tu non debba mai lavorare così, separando le app che hanno ruoli, esigenze di sicurezza o destinatari diversi.
+
+00:01:04.460 --> 00:01:06.140
+Questo è diventato importante man mano che un'azienda cresce.
+
+00:01:06.380 --> 00:01:09.680
+Uno spazio condiviso funziona bene per pochi piccoli strumenti, ma poi non basta più.
+
+00:01:10.100 --> 00:01:12.540
+Un cambiamento per un team può ripercuotersi sul lavoro di un altro.
+
+00:01:12.880 --> 00:01:15.600
+Gli ambienti ti offrono un modo per mantenere quei mondi separati intenzionali.
+
+00:01:15.800 --> 00:01:18.820
+Così un piccolo esperimento in un angolo non romperà silenziosamente qualcosa in un'altra.
+
+00:01:19.080 --> 00:01:21.200
+Puoi vedere il concetto nel modo in cui i team li utilizzano realmente.
+
+00:01:21.200 --> 00:01:26.800
+Un'organizzazione assegna a ogni dipartimento il proprio ambiente, così i dati del marketing non si mescolano mai con quelli finanziari.
+
+00:01:27.120 --> 00:01:32.100
+Un'altra gestisce un ambiente di produzione per le app usate da tutti, con una sandbox accanto per le modifiche che nessuno deve ancora vedere.
+
+00:01:33.440 --> 00:01:38.540
+Microsoft suggerisce persino ambienti separati per le diverse filiali globali di un'azienda, che indica quanto sia centrale questa idea.
+
+00:01:38.540 --> 00:01:44.360
+Ogni ambiente risiede anche nel tuo tenant Microsoft Entra, che è la directory, che contiene gli utenti e gruppi della tua azienda.
+
+00:01:45.380 --> 00:01:49.820
+Solo le persone all'interno di quel tenant possono accedere alle risorse dell'ambiente, quindi un estraneo non può entrarvi.
+
+00:01:50.220 --> 00:01:51.700
+L'ambiente è vincolato anche a un'area geografica.
+
+00:01:52.140 --> 00:01:57.000
+Tutto ciò che costruisci lì, inclusi connessioni, gateway e flussi, viene eseguito nei data center vicini a quella posizione.
+
+00:01:57.580 --> 00:01:58.960
+C'è una regola in cui cadono quasi tutti.
+
+00:01:59.680 --> 00:02:02.520
+Un'app può connettersi a origini dati che risiedono nello stesso ambiente.
+
+00:02:02.860 --> 00:02:07.960
+Se crei un'app in un ambiente e i dati si trovano in un altro, l'app non può vederli, indipendentemente da quanto sembri corretta la tua logica.
+
+00:02:07.960 --> 00:02:10.680
+Quella singola restrizione spiega gran parte della frustrazione dei principi.
+
+00:02:11.240 --> 00:02:14.720
+Una connessione interrotta spesso sembra un bug, quando in realtà è un confine che fa il suo lavoro.
+
+00:02:15.120 --> 00:02:20.000
+È un confine reale che decide dove vive la tua app e cosa può raggiungere, e non è un'etichetta da aggiungere a un progetto alla fine.
+
+00:02:20.800 --> 00:02:24.180
+Una volta compresa questa idea, il resto della Power Platform sembra meno casuale.
+
+00:02:24.860 --> 00:02:27.420
+La domanda successiva è in quale tipo di ambiente dovresti effettivamente trovare.
+
+00:02:28.300 --> 00:02:29.720
+Tipi di ambiente in parole povere.
+
+00:02:30.240 --> 00:02:33.220
+Gli ambienti sono di vari tipi e il tipo ti indica cosa serve quello spazio.
+
+00:02:33.400 --> 00:02:37.320
+Non devi memorizzare l'intero elenco, perché devi solo riconoscere in quale ti trovi.
+
+00:02:37.920 --> 00:02:40.040
+Alla fine di questa sezione sarai in grado di nominarlo.
+
+00:02:40.440 --> 00:02:42.000
+Il primo che incontri è l'ambiente predefinito.
+
+00:02:42.460 --> 00:02:43.680
+Ogni tenant riceve esattamente uno.
+
+00:02:44.100 --> 00:02:46.940
+Microsoft lo crea per te, chiunque abbia una licenza può iniziare a creare lì.
+
+00:02:47.520 --> 00:02:51.540
+I nuovi utenti vengono inseriti direttamente nel ruolo di creatore, così possono iniziare a sviluppare app fin dal primo...
+
+00:02:51.540 --> 00:02:54.500
+Ecco perché l'ambiente predefinito sembra accogliente ed è anche il motivo per cui si infredda.
+
+00:02:54.820 --> 00:02:55.940
+Questa comodità ha un costo.
+
+00:02:56.300 --> 00:02:58.220
+L'ambiente predefinito è condiviso con l'intera azienda.
+
+00:02:58.760 --> 00:02:59.660
+Non può essere eliminato.
+
+00:02:59.660 --> 00:03:01.680
+E Microsoft non offre garanzie di backup.
+
+00:03:01.680 --> 00:03:06.380
+È pensato per esperimenti e piccoli strumenti personali, non per le app su cui si basa il tuo business.
+
+00:03:07.020 --> 00:03:12.260
+Ha anche un limite di un terabyte se apre con una piccola parte di esso distribuita tra database, file e log.
+
+00:03:12.260 --> 00:03:17.500
+Ricorda che l'ambiente predefinito è condiviso e senza backup perché tornerà utile nelle abitudini che vedremo alla fine.
+
+00:03:18.480 --> 00:03:21.100
+La produzione è l'opposto ed è l'ambiente su cui fai affidamento.
+
+00:03:21.700 --> 00:03:25.120
+Il lavoro permanente risiede lì e le app che le persone usano ogni giorno dovrebbero girare lì.
+
+00:03:25.560 --> 00:03:28.060
+Se qualcosa deve rimanere attivo appartiene a un ambiente di produzione.
+
+00:03:28.600 --> 00:03:30.280
+Gli ambienti sandbox sono le stanze sicure.
+
+00:03:30.280 --> 00:03:37.200
+Una sandbox è qualsiasi ambiente, non di produzione, dotato di funzioni che sarebbero rischiosi in produzione, come il ripristino, la copia e l'eliminazione.
+
+00:03:38.040 --> 00:03:41.160
+È proprio questo il punto per chi vuole rompere le cose in una sandbox ma in produzione.
+
+00:03:41.160 --> 00:03:43.220
+Gli ambienti di sviluppo sono persone.
+
+00:03:43.820 --> 00:03:49.280
+Un ambiente di sviluppo appartiene a una sola persona ed è pensato per la creazione e il test, non per eseguire o condividere app di produzione.
+
+00:03:50.320 --> 00:03:54.320
+Ogni utente può avere un ambiente di sviluppo gestito, questo non incide sulla capacità della tua azienda.
+
+00:03:55.000 --> 00:03:57.680
+Stai imparando a usare la piattaforma, questo è lo spazio in cui sei libero di sbagliare.
+
+00:03:57.680 --> 00:04:00.320
+Gli ambienti di prova sono di breve durata, ne ricevi uno per utente.
+
+00:04:00.700 --> 00:04:03.760
+È creato per test rapidi e prove di concetto scade dopo 30 giorni.
+
+00:04:04.380 --> 00:04:07.000
+Quando scompare è perso per sempre, quindi non lasciarvi nulla di importante.
+
+00:04:07.500 --> 00:04:08.860
+C'è una cosa che vale la pena sapere chiaramente.
+
+00:04:08.860 --> 00:04:14.500
+Vecchio tipo di ambiente di sviluppo, chiamato non gestito, viene ritirato così come l'ambiente Dataverse for Teams.
+
+00:04:15.200 --> 00:04:18.660
+Tipo di sviluppo esiste ancora, ma ora indica un ambiente di sviluppo gestito.
+
+00:04:19.140 --> 00:04:21.980
+Non c'è bisogno di farsi prendere dal panico, basta sapere che i nomi sono cambiati.
+
+00:04:22.400 --> 00:04:24.260
+Non tutti i tipi sono accessibili a chiunque.
+
+00:04:24.260 --> 00:04:30.060
+Un amministratore può limitare chi può creare ambienti sandbox di prove di sviluppo, quindi la scelta non spetta sempre a te.
+
+00:04:30.660 --> 00:04:32.500
+Se un pulsante è disattivato, di solito è per questo motivo.
+
+00:04:32.860 --> 00:04:34.900
+I nomi contano meno dello scopo dietro ognuno di essi.
+
+00:04:34.900 --> 00:04:42.900
+Scegli un ambiente predefinito per sperimentare, uno di sviluppo per costruire in privato, una sandbox per testare le modifiche, un ambiente di produzione per servire chi dipende da te.
+
+00:04:43.200 --> 00:04:45.840
+Tutta la decisione si riduce a questo ed è meno complessa di quanto sembra.
+
+00:04:47.000 --> 00:04:48.640
+Dataverse, un database per ogni ambiente.
+
+00:04:49.300 --> 00:04:52.040
+Ogni ambiente può avere un database e quel database si chiama Dataverse.
+
+00:04:52.780 --> 00:04:54.060
+La regola riguardo sorprende spessone.
+
+00:04:54.500 --> 00:04:58.420
+Un ambiente può contenere un singolo database Dataverse o nessuno e non può mai contenerne due.
+
+00:04:58.420 --> 00:05:01.880
+Questo è il limite, non esiste versione della configurazione che permetta di avere un secondo.
+
+00:05:02.500 --> 00:05:05.880
+A causa di questa regola, i dati non fluiscono silenziosamente tra gli ambienti.
+
+00:05:06.760 --> 00:05:11.360
+Ognuno mantiene il proprio database, quindi una copia di un ambiente può esistere per i test senza mai toccare i record reali.
+
+00:05:12.060 --> 00:05:13.660
+Microsoft ti permette persino di copiare un assemble.
+
+00:05:14.120 --> 00:05:18.020
+In questo modo puoi provare una modifica con dati realistici prima che si avvicini a un'app attiva.
+
+00:05:19.300 --> 00:05:23.500
+Dataverse è anche dove risiede la tua struttura, ovvero le tabelle, le colonne e le relazioni tra di esse.
+
+00:05:23.500 --> 00:05:27.560
+Quando crei un'app basata su modello, quella struttura è la dorsale su cui gira l'app.
+
+00:05:28.420 --> 00:05:31.060
+Ecco perché Dataverse e gli ambienti vengono menzionati così spesso insieme.
+
+00:05:31.720 --> 00:05:33.980
+Un'app Canvas può accedere a molte altre origini dati,
+
+00:05:34.080 --> 00:05:37.000
+mentre un'app basata su modello dipende strettamente da Dataverse per la sua forma.
+
+00:05:37.580 --> 00:05:40.500
+Quindi pensa a Dataverse come allo schedario che appartiene a una sola stanza,
+
+00:05:41.120 --> 00:05:45.160
+contiene i documenti di quella stanza e nient'altro e rimane lì quando passi in un'altra.
+
+00:05:45.840 --> 00:05:48.500
+Questa immagine è semplice ed è abbastanza accurata da evitarti problemi.
+
+00:05:49.380 --> 00:05:50.580
+Chi entra e cosa può toccare?
+
+00:05:50.580 --> 00:05:53.960
+Gli ambienti hanno ruoli integrati e i due di cui sentirai parlare più spesso
+
+00:05:53.960 --> 00:05:55.800
+sono amministratore dell'ambiente e creatore dell'ambiente.
+
+00:05:56.140 --> 00:06:00.040
+Un amministratore dell'ambiente gestisce l'ambiente, può creare il database e stabilisce l'iniglio.
+
+00:06:00.700 --> 00:06:05.320
+Un creatore dell'ambiente può creare app, connessioni e flussi, ma non ha diritti sui dati stessi.
+
+00:06:06.600 --> 00:06:09.140
+Quest'ultima parte confonde le persone, quindi vale la pena dire in modo diverso.
+
+00:06:09.840 --> 00:06:13.400
+Avere il permesso di creare in un ambiente non equivale ad avere il permesso di leggere i dati,
+
+00:06:13.500 --> 00:06:14.820
+si tratta di due porte distinte.
+
+00:06:14.820 --> 00:06:18.720
+Quindi potresti avere la chiave del laboratorio, ma non quella dello schedario.
+
+00:06:19.540 --> 00:06:20.700
+Ecco come funziona nella pratica.
+
+00:06:21.100 --> 00:06:24.120
+Potresti riuscire ad aprire un'app nel portale Maker e vedere comunque schermate vuote.
+
+00:06:25.300 --> 00:06:28.280
+L'app è apposta, ti manca semplicemente un ruolo di sicurezza sul versante dei dati.
+
+00:06:29.100 --> 00:06:32.520
+Questa discrepanza è comune ed è la causa principale della confusione tipica di
+
+00:06:32.520 --> 00:06:33.720
+che il mio collega funziona, a me no.
+
+00:06:34.620 --> 00:06:37.100
+Le regole cambiano anche a seconda che l'ambiente disponga o meno di un database.
+
+00:06:38.160 --> 00:06:42.060
+Senza di esso, gli unici due ruoli che contano sono amministratore ambiente e creatore ambiente.
+
+00:06:42.480 --> 00:06:45.280
+Con esso, il ruolo di amministratore di sistema occupa la posizione principale.
+
+00:06:45.640 --> 00:06:50.500
+L'elenco dei ruoli predefiniti si amplia includendo nomi come utente di base e personalizzatore di sistema,
+
+00:06:50.680 --> 00:06:54.100
+oltre a ruoli specifici che arrivano con prodotti come Dynamics 365.
+
+00:06:55.140 --> 00:06:57.840
+Esistono anche ruoli più ampi che operano al di sopra di ogni singolo ambiente.
+
+00:06:58.240 --> 00:07:01.980
+Gli amministratori a livello di tenant, come l'amministratore di Power Platform o l'amministratore globale,
+
+00:07:01.980 --> 00:07:03.200
+gestiscono l'intero tenant.
+
+00:07:03.940 --> 00:07:06.900
+Non ottengono automaticamente l'accesso ai dati all'interno di un determinato ambiente.
+
+00:07:07.600 --> 00:07:11.320
+In un ambiente con database, l'accesso amministrativo completo deriva dal ruolo di amministratore di sistema,
+
+00:07:11.420 --> 00:07:13.040
+non dall'essere un amministratore del tenant.
+
+00:07:13.800 --> 00:07:16.280
+Questa lacuna sorprende molte persone ed è intenzionale.
+
+00:07:17.120 --> 00:07:21.180
+Successivamente, i ruoli di sicurezza di Dataverse decidono cosa una persona può vedere e modificare una volta all'interno.
+
+00:07:21.460 --> 00:07:26.160
+Nomi come amministratore di sistema, personalizzatore di sistema e utente di base descrivono l'ampiezza dell'accesso di qualcuno.
+
+00:07:26.260 --> 00:07:29.880
+La regola generale di Microsoft è a fornire a ciascuno il minore accesso necessario per svolgere il proprio lavoro.
+
+00:07:29.880 --> 00:07:35.220
+Un creatore che deve aggiornare le tabelle è solitamente necessita del ruolo di personalizzatore di sistema oltre a quello di creatore ambiente.
+
+00:07:35.480 --> 00:07:37.880
+Ecco perché a volte sono necessari due ruoli per un'unica mansione.
+
+00:07:38.560 --> 00:07:41.940
+Infine, i gruppi di sicurezza e licenze decidono chi può persino vedere un ambiente in primo luogo.
+
+00:07:42.400 --> 00:07:47.660
+Ecco perché un collega può lavorare nella tua azienda e non sapere che la tua app esiste, l'accesso è concesso intenzionalmente e mai per errore.
+
+00:07:49.460 --> 00:07:50.880
+Gruppi di ambiente, cartelle per gli ambienti.
+
+00:07:51.880 --> 00:07:56.660
+Man mano che un'azienda cresce, il numero di ambienti può arrivare a centinaia e gestirli una volta diventa impossibile.
+
+00:07:56.660 --> 00:08:01.520
+La soluzione di Microsoft è il gruppo di ambiente, descritto come una cartella per i tuoi ambienti.
+
+00:08:02.240 --> 00:08:05.680
+Un gruppo raccoglie ambienti correlati e applica le stesse regole a tutti contemporaneamente.
+
+00:08:06.540 --> 00:08:08.520
+Solo gli ambienti gestiti possono unirsi a un gruppo.
+
+00:08:08.800 --> 00:08:13.200
+Ogni ambiente può appartenere a un solo gruppo e i gruppi non possono sovrapporsi né essere anidati l'uno nell'altro.
+
+00:08:13.680 --> 00:08:18.880
+Questi limiti rendono la struttura prevedibile, che è l'obiettivo principale quando si cerca di dare ordine a una configurazione estesa.
+
+00:08:19.240 --> 00:08:20.900
+Aspetto utile è ciò che una regola fa concretamente.
+
+00:08:20.900 --> 00:08:27.760
+Quando pubblichi una regola a livello di gruppo, quell'impostazione si blocca in ogni ambiente membro, così un amministratore locale non può modificarla di nascosto.
+
+00:08:28.060 --> 00:08:31.160
+Se rimuovi un ambiente da gruppo, esso mantiene le ultime impostazioni ricevute.
+
+00:08:31.520 --> 00:08:34.100
+Tuttavia, tali impostazioni si sbloccano permettendo a qualcuno di gestirli.
+
+00:08:34.760 --> 00:08:39.020
+Un gruppo è anche la sede naturale per spazi simili e gli esempi di Microsoft mostrano la varietà.
+
+00:08:40.000 --> 00:08:43.360
+Un'azienda mantiene un gruppo di produttività personale per lo spazio privato di ogni creto.
+
+00:08:43.460 --> 00:08:48.820
+Un'altra crea un gruppo pilota per copilot, così le funzioni AI vengono testate in sandbox prima di toccare la produzione.
+
+00:08:48.820 --> 00:08:53.260
+Un'azienda globale divide i propri ambienti per regione affinché ognuno segua le regole locali.
+
+00:08:54.020 --> 00:08:58.080
+Un team attento mantiene un gruppo di sviluppo meno rigido accanto a un gruppo di produzione più severo.
+
+00:08:59.100 --> 00:09:00.740
+Ambienti gestiti, l'interruttore premium.
+
+00:09:01.480 --> 00:09:05.360
+Gruppi e regole funzionano solo su ambienti gestiti, quindi questa espressione merita una spiegazione chiara.
+
+00:09:06.140 --> 00:09:07.540
+Un ambiente gestito non lo è.
+
+00:09:07.680 --> 00:09:11.900
+Attivare l'opzione gestito sblocca una serie di funzionalità premium per gli amministratori.
+
+00:09:12.560 --> 00:09:14.800
+Microsoft raggruppa tali funzionalità in tre concetti.
+
+00:09:14.920 --> 00:09:16.880
+Maggiore visibilità, maggiore controllo e meno sforzo.
+
+00:09:16.880 --> 00:09:21.000
+In pratica significa report di utilizzo che mostrano quali app vengono realmente aperte
+
+00:09:21.000 --> 00:09:24.200
+e limiti di condivisione per evitare che un creatore invii un'app all'intera azienda.
+
+00:09:25.000 --> 00:09:27.700
+Significa anche controllo delle soluzioni prima della messa in produzione
+
+00:09:27.700 --> 00:09:30.060
+e backup estesi da 7 a 28 giorni.
+
+00:09:30.760 --> 00:09:33.200
+Nulla di tutto ciò è qualcosa che un principiante attiva e va bene così.
+
+00:09:33.940 --> 00:09:36.420
+Il motivo per cui è importante è più semplice dell'elenco delle funzionalità
+
+00:09:36.420 --> 00:09:38.720
+perché spiega perché un'impostazione che volevi cambiare è bloccata.
+
+00:09:39.260 --> 00:09:41.660
+Se un ambiente gestito è una regola copre quell'impostazione,
+
+00:09:41.660 --> 00:09:44.120
+la risposta è che ora è di competenza di chi gestisce il gruppo.
+
+00:09:44.120 --> 00:09:47.360
+Gli ambienti gestiti consentono inoltre all'amministratore di instradare i nuovi creatori
+
+00:09:47.360 --> 00:09:49.040
+in un ambiente personale e di governarlo automaticamente.
+
+00:09:49.360 --> 00:09:51.880
+È così che un'azienda passa da una manciata di ambienti a centinaia
+
+00:09:51.880 --> 00:09:53.560
+senza perdere il controllo su nessuno di essi.
+
+00:09:54.220 --> 00:09:56.020
+Spostare il lavoro in sicurezza a LM soluzioni.
+
+00:09:56.400 --> 00:09:57.580
+Gli ambienti contengono il tuo lavoro,
+
+00:09:57.680 --> 00:10:00.460
+ma il lavoro deve comunque spostarsi a quel movimento dove le cose si fanno interessanti.
+
+00:10:01.760 --> 00:10:03.820
+La pratica di gestire un'app attraverso lo sviluppo,
+
+00:10:03.880 --> 00:10:07.580
+il test e la produzione è chiamata gestione del ciclo di vita dall'applicazione o ALM.
+
+00:10:07.580 --> 00:10:10.640
+Gli ambienti sono i contenitori in questo scenario
+
+00:10:10.640 --> 00:10:12.920
+e le soluzioni sono le scatole in cui sposti i pezzi.
+
+00:10:13.540 --> 00:10:15.460
+Una soluzione impacchetta le tue app e i componenti
+
+00:10:15.460 --> 00:10:17.400
+affinché possano viaggiare da un ambiente all'altro.
+
+00:10:18.040 --> 00:10:18.880
+Ecco il dettaglio che conta.
+
+00:10:19.360 --> 00:10:22.360
+Una soluzione trasporta la struttura della tua app e non i tuoi dati aziendali,
+
+00:10:22.480 --> 00:10:24.520
+quindi i tuoi record restano nel loro ambiente.
+
+00:10:25.580 --> 00:10:28.000
+Le soluzioni sono di due tipi e i nomi sono quasi troppo simili.
+
+00:10:28.440 --> 00:10:30.520
+Modifichi una soluzione non gestita mentre stai costruendo
+
+00:10:30.520 --> 00:10:31.920
+e questa risiede nel tuo spazio di sviluppo.
+
+00:10:32.420 --> 00:10:35.260
+Si distribuisce una soluzione gestita ed è quella la versione che deve trovarsi
+
+00:10:35.260 --> 00:10:36.980
+in un ambiente di test, accettazione o produzione.
+
+00:10:36.980 --> 00:10:40.480
+La linea guida di Microsoft è che la produzione debba contenere soluzioni gestite,
+
+00:10:40.740 --> 00:10:43.960
+idealmente create tramite un processo automatizzato anziché assemblate manualmente.
+
+00:10:44.600 --> 00:10:46.080
+Il flusso diventa quindi breve e ripetibile.
+
+00:10:46.880 --> 00:10:49.480
+Si crea in un ambiente di sviluppo sandbox, si testa la modifica
+
+00:10:49.480 --> 00:10:51.600
+e si promuove una soluzione gestita in produzione.
+
+00:10:52.380 --> 00:10:53.960
+Nessuno modifica direttamente l'app live
+
+00:10:53.960 --> 00:10:56.880
+ed è esattamente così che si evita di rompere ciò da cui le persone dipendono.
+
+00:10:57.360 --> 00:10:59.780
+Le soluzioni gestite si comportano bene anche quando è tempo di aggiornare.
+
+00:11:00.340 --> 00:11:02.940
+È possibile aggiornarne o rimuoverne una in modo pulito
+
+00:11:02.940 --> 00:11:05.480
+senza compromettere le altre soluzioni che condividono lo stesso ambiente.
+
+00:11:05.480 --> 00:11:08.660
+È esattamente ciò che si desidera quando diversi team distribuiscono fianco a fianco.
+
+00:11:09.240 --> 00:11:10.700
+Due concetti stanno alla base di tutto questo.
+
+00:11:11.020 --> 00:11:12.600
+Il primo è il controllo del codice sorgente,
+
+00:11:12.700 --> 00:11:14.720
+dove il codice di ogni soluzione viene archiviato e tracciato
+
+00:11:14.720 --> 00:11:16.620
+affinché le modifiche possano essere visionate e annullate.
+
+00:11:16.980 --> 00:11:18.180
+Il secondo sono le pipeline,
+
+00:11:18.400 --> 00:11:21.280
+una funzionalità di power platform che offre ai creatori un percorso semplice
+
+00:11:21.280 --> 00:11:23.420
+per spostare un'app dallo sviluppo al test e poi alla produzione.
+
+00:11:23.940 --> 00:11:26.480
+Ciò elimina la necessità di trasferire manualmente i file tra gli ambienti.
+
+00:11:27.480 --> 00:11:29.240
+Criteri di protezione dei dati e le barriere di sicurezza.
+
+00:11:29.240 --> 00:11:32.580
+C'è un ulteriore livello che impedisce ai dati di fuoriuscire dove non dovrebbe.
+
+00:11:33.080 --> 00:11:35.800
+Un criterio di protezione dei dati è una barriera che riduce il rischio
+
+00:11:35.800 --> 00:11:39.160
+che qualcuno esponga accidentemente dati aziendali e funziona controllando i connettori.
+
+00:11:40.000 --> 00:11:42.880
+Un connettore è il ponte che la tua app usa per raggiungere un altro servizio
+
+00:11:42.880 --> 00:11:44.500
+come SharePoint, Outlook o Teams.
+
+00:11:45.460 --> 00:11:48.140
+Un criterio di protezione dei dati suddivide i connettori in tre gruppi,
+
+00:11:48.200 --> 00:11:49.720
+aziendali, non aziendali e bloccati.
+
+00:11:50.200 --> 00:11:51.580
+E la regola sottostante è elegante.
+
+00:11:52.180 --> 00:11:54.100
+I connettori nello stesso gruppo possono condividere dati,
+
+00:11:54.160 --> 00:11:56.520
+mentre i connettori in gruppi diversi non possono farlo.
+
+00:11:56.520 --> 00:12:00.000
+È ciò che impedisce a un account personale di prelevare silenziosamente i dati da un sistema aziendale.
+
+00:12:00.340 --> 00:12:03.840
+Alcuni connettori non possono essere bloccati affatto perché troppo dipende da essi,
+
+00:12:04.000 --> 00:12:06.100
+come Dataverse, SharePoint, Outlook e Teams.
+
+00:12:06.760 --> 00:12:08.480
+Una modifica ai criteri non è istantanea,
+
+00:12:08.520 --> 00:12:10.980
+poiché deve raggiungere ogni ambiente e ogni risorsa al loro interno.
+
+00:12:11.700 --> 00:12:13.500
+Nella maggior parte dei casi è effetto entro un'ora,
+
+00:12:13.580 --> 00:12:15.560
+mentre nei casi più complessi può richiedere fino a un giorno.
+
+00:12:16.460 --> 00:12:17.660
+Anche l'impostazione predefinita importante.
+
+00:12:17.980 --> 00:12:19.640
+Quando un amministratore crea un nuovo criterio,
+
+00:12:19.780 --> 00:12:21.580
+ogni connettore inizia nel gruppo non aziendale
+
+00:12:21.580 --> 00:12:23.080
+e si spostano quelli che appartengono altrove.
+
+00:12:23.080 --> 00:12:24.880
+Questa impostazione predefinita è deliberata
+
+00:12:24.880 --> 00:12:26.600
+perché è più sicuro allentare una regola intenzionalmente
+
+00:12:26.600 --> 00:12:27.920
+che scoprire che non è mai stata rigorosa.
+
+00:12:28.100 --> 00:12:30.340
+Un criterio di protezione dei dati agisce in due punti liberi.
+
+00:12:30.420 --> 00:12:32.260
+In fase di progettazione, quando qualcuno sta creando,
+
+00:12:32.580 --> 00:12:35.380
+un connettore bloccato semplicemente non può essere salvato in un avapo e in un flusso.
+
+00:12:35.780 --> 00:12:37.500
+In fase di esecuzione, quando un'app è in uso,
+
+00:12:37.560 --> 00:12:39.240
+un flusso si attiva in base a una pianificazione
+
+00:12:39.240 --> 00:12:40.440
+e una connessione bloccata fallisce.
+
+00:12:40.720 --> 00:12:42.960
+Appare come un passaggio interrotto che richiede attenzione.
+
+00:12:43.540 --> 00:12:45.460
+Una modifica alle poli si può persino sospendere
+
+00:12:45.460 --> 00:12:47.440
+o mettere in quarantena una risorsa che viola le regole.
+
+00:12:47.580 --> 00:12:49.820
+Ecco perché gli amministratori ci pensano due volte prima di agire.
+
+00:12:49.820 --> 00:12:52.680
+Non devi configurarle da principiante e non ne hai bisogno.
+
+00:12:53.360 --> 00:12:54.720
+Ciò che conta è sapere che esistono
+
+00:12:54.720 --> 00:12:57.000
+perché spiegano perché un connettore che funzionava ieri
+
+00:12:57.000 --> 00:12:58.400
+oggi potrebbe essere bloccato.
+
+00:12:59.960 --> 00:13:00.840
+Come capire dove ti trovi?
+
+00:13:01.320 --> 00:13:03.380
+Tutto questo sembra complicato, quindi rendiamolo pratico.
+
+00:13:03.860 --> 00:13:04.880
+Se sei un amministratore,
+
+00:13:05.000 --> 00:13:07.520
+l'elenco completo si trova nel Power Platform Admin Center
+
+00:13:07.520 --> 00:13:08.880
+sotto gestisci, poi ambienti.
+
+00:13:09.520 --> 00:13:11.860
+Ognuno mostra il proprio tipo, la regione, lo stato attuale.
+
+00:13:12.040 --> 00:13:14.640
+Se sei un maker, conosci il nome dell'ambiente in cui ti trovi
+
+00:13:14.640 --> 00:13:15.580
+prima di iniziare a creare.
+
+00:13:15.900 --> 00:13:17.120
+Quel nome ti indica il suo scopo.
+
+00:13:17.120 --> 00:13:19.840
+Molte organizzazioni ora usano l'instradamento
+
+00:13:19.840 --> 00:13:21.780
+che assegna silenziosamente a ogni maker
+
+00:13:21.780 --> 00:13:23.300
+il proprio ambiente di sviluppo personale
+
+00:13:23.300 --> 00:13:25.200
+invece di far accalcare tutti in quello predefinito.
+
+00:13:25.880 --> 00:13:27.720
+È un'ottima cosa perché significa che la tua prima app
+
+00:13:27.720 --> 00:13:29.020
+finisce nello spazio tuo e non
+
+00:13:29.020 --> 00:13:30.960
+nella stanza condivisa visibile a tutta l'azienda.
+
+00:13:32.320 --> 00:13:34.720
+Nel dubbio, chiedi quale ambiente sia destinato al tuo lavoro
+
+00:13:34.720 --> 00:13:37.480
+o perché indovinare il modo in cui i progetti finiscono nel posto sbagliato.
+
+00:13:39.320 --> 00:13:40.400
+Best Practicing, parole semplici.
+
+00:13:41.120 --> 00:13:43.400
+Riassumiamo tutto questo in alcune abitudini che puoi davvero utilizzare.
+
+00:13:43.800 --> 00:13:45.340
+La più importante è smettere di considerare
+
+00:13:45.340 --> 00:13:47.140
+l'ambiente predefinito come la tua sede di produzione.
+
+00:13:47.980 --> 00:13:49.820
+Rinominalo finché il suo nome non ne chiarisce la funzione
+
+00:13:49.820 --> 00:13:51.340
+e tienilo per esperimenti personali rap.
+
+00:13:52.220 --> 00:13:54.400
+Da lì costruisci nel tuo ambiente di sviluppo sandbox
+
+00:13:54.400 --> 00:13:55.940
+e distribuisci in un ambiente di produzione
+
+00:13:55.940 --> 00:13:57.440
+su cui le persone fanno affidamento.
+
+00:13:58.360 --> 00:13:59.580
+Usa la tua sandbox per i test,
+
+00:13:59.820 --> 00:14:02.060
+così non proverai mai qualcosa di rischioso su dati reali.
+
+00:14:02.780 --> 00:14:04.140
+Mantieni anche il tenant in ordine,
+
+00:14:04.380 --> 00:14:06.360
+eliminando app, flussi e ambienti che non usi più
+
+00:14:06.360 --> 00:14:08.740
+e condividendo con attenzione anziché in modo indiscriminato.
+
+00:14:09.680 --> 00:14:12.020
+Un tenant pulito è più facile da gestire per tutti, te compreso.
+
+00:14:12.020 --> 00:14:15.180
+C'è anche un'abitudine che ripaga chiunque ti stia intorno.
+
+00:14:15.720 --> 00:14:17.520
+Di alle persone in quale ambiente hai creato il tuo lavoro e perché.
+
+00:14:17.840 --> 00:14:20.000
+Una strategia che nessuno capisce appare come una restrizione
+
+00:14:20.000 --> 00:14:21.560
+è una restrizione che le persone mal digeriscono
+
+00:14:21.560 --> 00:14:22.440
+e non è che cercheranno di agire.
+
+00:14:22.680 --> 00:14:24.600
+Nessuna di queste abitudini richiede che tu sia un amministrato.
+
+00:14:24.940 --> 00:14:27.540
+Evitano semplicemente che il tuo lavoro diventi un compito di pulizia per qualcun'altro.
+
+00:14:27.960 --> 00:14:30.080
+Un ambiente è un contenitore per le tue app, i tuoi flussi,
+
+00:14:30.160 --> 00:14:31.360
+i tuoi dati, le tue connessioni.
+
+00:14:32.760 --> 00:14:34.380
+Ognuno può contenere al massimo un singolo database.
+
+00:14:34.920 --> 00:14:36.460
+Il tipo che scegli ne definisce lo scopo,
+
+00:14:36.540 --> 00:14:38.420
+mentre ruoli, gruppi e policy lo mantengono al sicuro.
+
+00:14:38.420 --> 00:14:39.920
+Ecco la mia domanda per te.
+
+00:14:40.340 --> 00:14:42.060
+La prossima volta che aprirai Power Platform
+
+00:14:42.060 --> 00:14:43.700
+saprai in quale ambiente stai lavorando
+
+00:14:43.700 --> 00:14:45.000
+e se è quello giusto
+
+00:14:45.000 --> 00:14:48.220
+scriviti M365FM per padronaggiare gli strumenti
+
+00:14:48.220 --> 00:14:49.620
+e la mentalità che definiscono il futuro del lavoro.

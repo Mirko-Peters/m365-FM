@@ -1,0 +1,1453 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.880
+Witamy w podcaście M365FM, w którym zgłębiamy ludzi pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:07.160 --> 00:00:09.820
+Zaczynamy, dlaczego jedna maszyna wirtualna nie wystarczy.
+
+00:00:10.060 --> 00:00:13.120
+Wyobraź sobie, że Twoja witryna internetowa nagle ma 10 razy więcej odwiedzających,
+
+00:00:13.220 --> 00:00:15.300
+ale tylko jedna maszyna wirtualna obsługuje każde żądanie.
+
+00:00:15.520 --> 00:00:19.320
+Strony zwalniają, użytkownicy czekają, a niektórzy mogą odejść, zanim Twoja aplikacja w ogóle odpowie.
+
+00:00:19.540 --> 00:00:22.120
+Wyobraź sobie budynek biurowy z jednym stanowiskiem recepcyjnym.
+
+00:00:22.320 --> 00:00:25.780
+Kiedy przybywa tłum, nie prosisz jednego recepcjonisty, aby pracował 10 razy szybciej.
+
+00:00:25.780 --> 00:00:28.480
+Otwierasz więcej identycznych stanowisk i dzielisz kolejkę.
+
+00:00:28.640 --> 00:00:32.660
+Pod koniec tego odcinka zrozumiesz, jak zestawy skalowania maszyn wirtualnych platformy Azure
+
+00:00:32.660 --> 00:00:36.700
+robią dokładnie to samo z maszynami wirtualnymi, routingiem ruchu i automatycznym wzrostem.
+
+00:00:36.860 --> 00:00:39.760
+Problem polega na tym, że pojedyncza maszyna wirtualna ma stały limit.
+
+00:00:39.980 --> 00:00:43.760
+Witamy w kolejnym odcinku Microsoft Knowledge Nugget tutaj w M365FM.
+
+00:00:43.940 --> 00:00:44.940
+Jestem Mirko Peters.
+
+00:00:45.200 --> 00:00:48.860
+Zanim porozmawiamy o zestawach skalowania, wyobraźmy sobie zwykłą maszynę wirtualną platformy Azure.
+
+00:00:49.080 --> 00:00:51.900
+Maszyna wirtualna to po prostu komputer wynajmowany w chmurze firmy Microsoft.
+
+00:00:51.900 --> 00:00:56.000
+Wybierasz jego rozmiar, instalujesz system operacyjny, umieszczasz na nim swoją aplikację i pozwalasz ludziom się połączyć.
+
+00:00:56.180 --> 00:00:59.440
+W przypadku małego narzędzia wewnętrznego działa to dobrze, ale jest pewien haczyk.
+
+00:00:59.520 --> 00:01:01.720
+Ta pojedyncza maszyna wirtualna ma sztywne ograniczenie.
+
+00:01:01.980 --> 00:01:05.340
+Ma ograniczoną moc procesora, pamięć, prędkość dysku i przepustowość sieci.
+
+00:01:05.540 --> 00:01:09.780
+Twoja aplikacja może działać idealnie o 9 rano z 20 osobami, a potem mieć problemy w południe,
+
+00:01:09.900 --> 00:01:12.720
+gdy tysiące przychodzą po kampanii e-mailowej lub premierze produktu.
+
+00:01:12.900 --> 00:01:15.000
+Maszyna wirtualna nie rośnie, gdy rośnie ruch.
+
+00:01:15.000 --> 00:01:19.260
+Gdy zapotrzebowanie przekracza możliwości jednego komputera, żądania zaczynają czekać w kolejce.
+
+00:01:19.480 --> 00:01:22.220
+Strony internetowe ładują się powoli, interfejsy API zwracają błędy,
+
+00:01:22.320 --> 00:01:25.220
+a strony płatności przestają działać w momencie, gdy klienci chcą zapłacić.
+
+00:01:25.380 --> 00:01:27.380
+Aplikacja nie uległa awarii, ale nie nadąża.
+
+00:01:27.580 --> 00:01:31.380
+Możesz od razu wybrać większą maszynę wirtualną, która zapewni jednej maszynie więcej procesora i pamięci.
+
+00:01:31.540 --> 00:01:33.560
+To jest skalowanie pionowe lub skalowanie w górę.
+
+00:01:33.680 --> 00:01:38.340
+To jak wymiana małego stanowiska recepcyjnego na znacznie większe i danie recepcjonistce szybszego komputera.
+
+00:01:38.340 --> 00:01:40.160
+To pomaga, ale ma swoje ograniczenia.
+
+00:01:40.160 --> 00:01:45.360
+Maszyna wirtualna może mieć tylko rozmiar oferowany przez platformę Azure, a zmiana rozmiaru wymaga ponownego uruchomienia, które przerywa działanie aplikacji.
+
+00:01:45.520 --> 00:01:47.700
+Co ważniejsze, nadal jesteś zależny od jednego komputera.
+
+00:01:47.920 --> 00:01:50.440
+Jeśli ten komputer ulegnie awarii, twoja aplikacja nie będzie miała dokąd pójść.
+
+00:01:50.600 --> 00:01:51.980
+Do tego dochodzi problem finansowy.
+
+00:01:52.200 --> 00:01:56.960
+Jeśli kupisz wystarczającą moc na godzinę największego ruchu, ta większa maszyna wirtualna będzie działać również w godzinach mniejszego obciążenia.
+
+00:01:57.160 --> 00:02:00.960
+O drugiej w nocy jest prawie bezczynna, ale nadal płacisz za rezerwową moc obliczeniową.
+
+00:02:01.040 --> 00:02:04.880
+Zamiast więc powiększać jeden komputer, dodajesz kolejne komputery z tą samą aplikacją.
+
+00:02:04.880 --> 00:02:07.040
+To jest skalowanie poziome lub skalowanie poziome.
+
+00:02:07.220 --> 00:02:10.600
+Jedna maszyna wirtualna staje się dwiema, potem czterema, a potem kolejnymi w miarę wzrostu zapotrzebowania.
+
+00:02:10.780 --> 00:02:14.620
+Każda maszyna wirtualna przejmuje część pracy, podczas gdy kopie już działające kontynuują swoje zadania.
+
+00:02:14.840 --> 00:02:16.960
+Najlepszą konfiguracją jest aplikacja bezstanowa.
+
+00:02:17.180 --> 00:02:18.560
+Niech ten termin cię nie zniechęca.
+
+00:02:18.760 --> 00:02:24.500
+Oznacza to po prostu, że każda kopia twojej aplikacji może obsłużyć żądanie dowolnego użytkownika bez konieczności zapamiętywania danych lokalnie.
+
+00:02:24.680 --> 00:02:28.980
+Kolejne żądanie sieciowe użytkownika może dotrzeć do dowolnej maszyny wirtualnej bez zakłócania jego działania.
+
+00:02:28.980 --> 00:02:34.100
+Na przykład serwery www mogą przechowywać pliki we współdzielonej pamięci masowej, a dane klientów w bazie danych poza maszyną wirtualną.
+
+00:02:34.260 --> 00:02:36.500
+Wtedy każdy serwer może odpowiedzieć na to samo żądanie.
+
+00:02:36.700 --> 00:02:38.980
+Jeśli jedna kopia zniknie, pozostałe będą działać dalej.
+
+00:02:39.200 --> 00:02:42.540
+Ręczne zarządzanie kilkoma oddzielnymi maszynami wirtualnymi szybko staje się męczące.
+
+00:02:42.700 --> 00:02:50.260
+Potrzebny jest sposób na wielokrotne tworzenie tej samej maszyny, zachowanie spójności konfiguracji i zmianę liczby maszyn bez traktowania każdej maszyny wirtualnej jako osobnego projektu.
+
+00:02:50.380 --> 00:02:53.160
+Czym właściwie jest zestaw skalowania maszyn wirtualnych?
+
+00:02:53.160 --> 00:02:58.280
+Dzisiejszy cenny fragment wiedzy dotyczy zestawów skalowania maszyn wirtualnych, często w skrócie VMSS.
+
+00:02:58.400 --> 00:02:59.500
+Co to dokładnie oznacza?
+
+00:02:59.640 --> 00:03:03.380
+Platforma Azure udostępnia jeden współdzielony zestaw instrukcji dla grupy maszyn wirtualnych.
+
+00:03:03.580 --> 00:03:10.480
+Zamiast budować każdą maszynę osobno, wybierasz konfigurację początkową tylko raz, a platforma Azure tworzy instancje maszyn wirtualnych na podstawie tej konfiguracji w razie potrzeby.
+
+00:03:10.700 --> 00:03:13.460
+Można to sobie wyobrazić w prosty sposób, trochę jak piekarnie.
+
+00:03:13.620 --> 00:03:17.540
+Piekarnia ma jeden przepis na chleb, jedną listę składników i wiele stacji roboczych.
+
+00:03:17.540 --> 00:03:22.860
+Każda stacja robocza korzysta z tego samego przepisu, więc klienci otrzymują ten sam bochenek, niezależnie od tego, który piekarz go przygotuje.
+
+00:03:23.060 --> 00:03:24.680
+Zestaw skalowania działa w ten sam sposób.
+
+00:03:24.880 --> 00:03:29.460
+Przepis to konfiguracja maszyny wirtualnej, a każda stacja robocza to instancja, co oznacza jedną maszynę wirtualną w tej grupie.
+
+00:03:29.580 --> 00:03:31.680
+Ta współdzielona konfiguracja obejmuje wiele rzeczy.
+
+00:03:31.920 --> 00:03:36.580
+Wybierasz obraz systemu operacyjnego i rozmiar każdej maszyny wirtualnej, w tym ilość dostępnego procesora i pamięci.
+
+00:03:36.820 --> 00:03:39.840
+Definiujesz sieć, dyski i wszelkie oprogramowanie potrzebne Twojej aplikacji.
+
+00:03:39.840 --> 00:03:45.600
+Następnie platforma Azure używa tych ustawień za każdym razem, gdy dodaje kolejną instancję, niezależnie od tego, czy uruchamiasz to ręcznie, czy uruchamia się reguła skalowania automatycznego.
+
+00:03:45.800 --> 00:03:47.300
+Dzięki temu grupa zachowuje spójność.
+
+00:03:47.480 --> 00:03:51.200
+Bez zestawu skalowania możesz utworzyć trzy oddzielne maszyny wirtualne i mieć nadzieję, że wszystkie będą pasować.
+
+00:03:51.400 --> 00:03:54.680
+Jedna może mieć inne ustawienia dysku, a na innej może brakować aktualizacji aplikacji.
+
+00:03:54.860 --> 00:03:59.540
+Ktoś może zmienić regułę sieciową tylko na jednej maszynie, nie zdając sobie z tego sprawy, dopóki użytkownicy nie napotkają problemów.
+
+00:03:59.720 --> 00:04:03.380
+Dzięki zestawowi skalowania zarządzasz całą grupą za pomocą jednego, wspólnego zbioru reguł.
+
+00:04:03.380 --> 00:04:06.100
+Nie oznacza to jednak, że wszystko pozostaje zamrożone na zawsze.
+
+00:04:06.360 --> 00:04:13.980
+Możesz aktualizować model zestawu skalowania, zmieniać obraz lub konfigurację i kontrolować, jak te zmiany docierają do instancji maszyn wirtualnych, ale punkt wyjścia pozostaje jasny.
+
+00:04:14.120 --> 00:04:17.640
+Każda nowa maszyna powinna być gotowa do wykonania tego samego zadania, co pozostałe.
+
+00:04:17.840 --> 00:04:19.700
+Możesz używać systemu Windows lub Linux.
+
+00:04:19.940 --> 00:04:25.820
+Platforma Azure udostępnia obrazy z rynku, które są gotowymi obrazami startowymi, takimi jak Windows Server lub popularne wersje systemu Linux.
+
+00:04:25.820 --> 00:04:31.140
+Jeśli Twoja firma potrzebuje własnej, zatwierdzonej konfiguracji, możesz również użyć niestandardowego obrazu przechowywanego w galerii obliczeniowej platformy Azure,
+
+00:04:31.140 --> 00:04:36.220
+który umożliwia przygotowanie obrazu z aplikacją, ustawieniami i zatwierdzonymi narzędziami, a następnie użycie go jako źródła dla całego zestawu skalowania.
+
+00:04:36.440 --> 00:04:39.200
+Ma to znaczenie, gdy nowa maszyna wirtualna musi pojawić się szybko.
+
+00:04:39.360 --> 00:04:44.520
+Nie chcesz, aby pusty komputer pojawił się w okresie wzmożonego ruchu, podczas gdy ktoś ręcznie instaluje oprogramowanie, a klienci czekają.
+
+00:04:44.740 --> 00:04:50.160
+Nowa instancja potrzebuje odpowiedniego systemu operacyjnego, odpowiedniej aplikacji i odpowiednich ustawień połączenia od momentu jej utworzenia w usłudze Azure.
+
+00:04:50.160 --> 00:04:53.300
+Sam zestaw skalowania nie wiąże się z dodatkową opłatą za usługę.
+
+00:04:53.300 --> 00:04:58.300
+Nadal płacisz za to, co jest w nim uruchamiane, w tym za czas obliczeniowy maszyny wirtualnej, pamięć masową i użycie sieci.
+
+00:04:58.520 --> 00:05:03.620
+Jeśli zestaw rozrośnie się z 2 do 10 maszyn wirtualnych, płacisz za większą pojemność maszyn wirtualnych, ponieważ działa więcej maszyn.
+
+00:05:03.780 --> 00:05:07.220
+Gdy zestaw się zmniejszy, koszty operacyjne spadną wraz z usunięciem instancji.
+
+00:05:07.440 --> 00:05:09.180
+Limit rozmiaru zależy od typu obrazu.
+
+00:05:09.180 --> 00:05:15.420
+Zestawy skalowania mogą obsługiwać do tysięcznego roku instancji maszyn wirtualnych ze standardowym obrazem z Marketplace lub niestandardowym obrazem z Azure Compute Gallery.
+
+00:05:15.640 --> 00:05:19.280
+Jeśli zestaw został zbudowany z obrazu zarządzanego, limit wynosi 600 instancji.
+
+00:05:19.480 --> 00:05:24.800
+Większość konfiguracji dla początkujących nie zbliży się do żadnej z tych liczb, ale zestaw skalowania może obsłużyć znacznie więcej niż kilka serwerów www.
+
+00:05:25.060 --> 00:05:29.060
+Zatem zestaw skalowania maszyn wirtualnych udostępnia platformie Azure przepis i pozwala jej utworzyć pasujące procesy robocze.
+
+00:05:29.220 --> 00:05:34.540
+Jednak identyczne procesy robocze nie pomagają, jeśli przychodzące żądania trafiają do niewłaściwego procesu lub wciąż trafiają do takiego, który przestał działać.
+
+00:05:34.540 --> 00:05:41.180
+W jaki sposób żądania docierają do sprawnych instancji? Zestaw skalowania tworzy procesy robocze, ale nadal musi być coś, co kieruje do nich odwiedzających.
+
+00:05:41.360 --> 00:05:49.900
+Wyobraź sobie recepcjonistkę w ruchliwym biurze. Goście przychodzą do jednego stanowiska, a recepcjonistka kieruje każdą osobę dowolnego pracownika zamiast kierować wszystkich do tego samego pokoju.
+
+00:05:50.100 --> 00:05:53.300
+W platformie Azure tym stanowiskiem jest zazwyczaj moduł równoważenia obciążenia.
+
+00:05:53.580 --> 00:05:58.860
+Moduł równoważenia obciążenia odbiera ruch przychodzący i wysyła każde nowe połączenie do jednej z instancji maszyn wirtualnych w zestawie skalowania.
+
+00:05:58.860 --> 00:06:08.240
+W przypadku podstawowego ruchu sieciowego moduł równoważenia obciążenia platformy Azure obsługuje to zadanie na poziomie sieci, przetwarzając ruch, taki jak TCP lub UDP, bez dogłębnego analizowania samego żądania witryny.
+
+00:06:08.420 --> 00:06:11.180
+W przypadku wielu aplikacji jest to dokładnie to, czego potrzebujesz.
+
+00:06:11.320 --> 00:06:14.900
+Po otrzymaniu żądania platforma Azure wybiera sprawną maszynę wirtualną i żądanie jest kontynuowane.
+
+00:06:15.120 --> 00:06:17.380
+Aplikacje internetowe czasami potrzebują większej kontroli.
+
+00:06:17.580 --> 00:06:21.980
+Być może chcesz, aby ruch dla jednego adresu witryny docierał do jednej aplikacji, a dla innego adresu do innej.
+
+00:06:21.980 --> 00:06:27.160
+Możesz też potrzebować platformy Azure do obsługi bezpiecznego połączenia HTTPS, zanim ruch dotrze do maszyn wirtualnych.
+
+00:06:27.380 --> 00:06:32.960
+Brama aplikacji platformy Azure spełnia ten typ zadań, ponieważ rozpoznaje ruch sieciowy, w tym HTTP i HTTPS.
+
+00:06:33.140 --> 00:06:39.840
+Zatem moduł równoważenia obciążenia platformy Azure działa bardziej jak kontroler ruchu dla połączeń sieciowych, podczas gdy brama aplikacji może odczytywać żądanie sieciowe i stosować reguły witryny.
+
+00:06:40.000 --> 00:06:43.380
+Żadne z tych narzędzi nie powinno kierować użytkowników do maszyny wirtualnej, która nie może na nie odpowiedzieć.
+
+00:06:43.380 --> 00:06:48.660
+To prowadzi nas do sond kondycji. Sonda kondycji regularnie sprawdza, czy instancja odpowiada w oczekiwany sposób.
+
+00:06:48.660 --> 00:06:51.920
+Może testować port lub wywoływać prostą stronę kondycji w aplikacji.
+
+00:06:52.160 --> 00:06:56.260
+Gdy instancja nie przejdzie kontroli, moduł równoważenia obciążenia przestaje wysyłać do niej nowy ruch.
+
+00:06:56.460 --> 00:06:58.840
+Wyobraź sobie, że jeden serwer ma problem z aplikacją.
+
+00:06:59.080 --> 00:07:03.500
+Maszyna wirtualna może być nadal włączona, ale jej witryna internetowa może zwrócić błąd lub przestać odpowiadać.
+
+00:07:03.680 --> 00:07:07.380
+Bez kontroli kondycji przychodzące żądania mogą nadal docierać do tej uszkodzonej maszyny.
+
+00:07:07.380 --> 00:07:13.380
+Dzięki sondowaniu kondycji platforma Azure identyfikuje nieudaną odpowiedź i kieruje nowych użytkowników do sprawnych instancji.
+
+00:07:13.580 --> 00:07:17.120
+Niesprawna maszyna wirtualna nie znika tylko dlatego, że ruch przestaje do niej docierać.
+
+00:07:17.300 --> 00:07:21.520
+Nadal można ją zbadać lub naprawić, ale klienci unikają jej, dopóki nie może ona wykonywać swojej pracy.
+
+00:07:21.720 --> 00:07:22.920
+To oddzielenie ma znaczenie.
+
+00:07:23.180 --> 00:07:27.380
+Maszyna może istnieć bez odbierania aktywnego ruchu, dopóki nie przejdzie ponownie kontroli kondycji.
+
+00:07:27.600 --> 00:07:28.760
+Jest jeszcze jedno pytanie.
+
+00:07:29.000 --> 00:07:31.920
+Co, jeśli problem dotyczy więcej niż jednej maszyny wirtualnej jednocześnie?
+
+00:07:31.920 --> 00:07:38.300
+Platforma Azure obsługuje sprzęt fizyczny w regionach i nie każda maszyna wirtualna powinna znajdować się w tej samej grupie sprzętowej ani w tej samej lokalizacji fizycznej.
+
+00:07:38.300 --> 00:07:45.800
+Domena błędów oddziela instancje, więc awaria sprzętu lub planowana konserwacja z mniejszym prawdopodobieństwem wpłyną na wszystkie kopie jednocześnie.
+
+00:07:46.080 --> 00:07:48.180
+Strefy dostępności rozwijają te idee.
+
+00:07:48.520 --> 00:07:54.880
+Strefa dostępności to oddzielna lokalizacja fizyczna w regionie platformy Azure z własnym zasilaniem, chłodzeniem i siecią.
+
+00:07:55.140 --> 00:08:01.360
+Rozproszenie instancji zestawu skalowania w różnych strefach może powodować problemy w jednej strefie, podczas gdy instancje w innej strefie nadal obsługują ruch.
+
+00:08:01.560 --> 00:08:04.800
+Sam zestaw skalowania nie chroni aplikacji przed każdą awarią centrum danych.
+
+00:08:04.980 --> 00:08:07.160
+Ochrona wynika ze sposobu rozmieszczania instancji.
+
+00:08:07.160 --> 00:08:11.300
+Jeśli każda kopia znajduje się w jednej lokalizacji, dzielą one ryzyko związane z tą lokalizacją.
+
+00:08:11.520 --> 00:08:16.120
+Gdy platforma Azure rozmieszcza je w różnych strefach dostępności, aplikacja ma kopie w oddzielnych miejscach.
+
+00:08:16.260 --> 00:08:21.600
+Elastyczny tryb orkiestracji może również rozmieszczać maszyny wirtualne w domenach błędów w regionie, a wszystko to w obrębie strefy dostępności.
+
+00:08:21.800 --> 00:08:25.220
+Nie musisz zapamiętywać wszystkich szczegółów zarządzania, wystarczy pamiętać o celu.
+
+00:08:25.360 --> 00:08:29.400
+Nie umieszczaj wszystkich kopii roboczych w jednym koszyku i licz na to, że nic się z nim nie stanie.
+
+00:08:29.620 --> 00:08:33.420
+Routing ruchu utrzymuje otwarte drzwi nawet wtedy, gdy jedna instancja nie może obsłużyć gości.
+
+00:08:33.420 --> 00:08:38.940
+Kolejne pytanie brzmi, jak platforma Azure decyduje, kiedy budynek potrzebuje więcej otwartych drzwi, a kiedy może zamknąć kilka z nich.
+
+00:08:39.100 --> 00:08:43.700
+Automatyczne skalowanie polega na dodawaniu i usuwaniu instancji maszyn wirtualnych, aby ruch mógł dotrzeć do sprawnej maszyny wirtualnej.
+
+00:08:43.820 --> 00:08:46.940
+Ale skąd platforma Azure wie, kiedy w ogóle potrzebujesz więcej maszyn wirtualnych?
+
+00:08:47.120 --> 00:08:49.040
+Właśnie tutaj pojawia się automatyczne skalowanie.
+
+00:08:49.280 --> 00:08:53.480
+Monitoruje ono zapotrzebowanie na zestaw skalowania i zmienia liczbę uruchomionych instancji w ramach ustalonych przez Ciebie granic.
+
+00:08:53.480 --> 00:08:55.060
+Ty decydujesz o minimalnej liczbie.
+
+00:08:55.200 --> 00:08:58.540
+To najmniejsza liczba maszyn wirtualnych, które Azure utrzymuje w działaniu nawet przy niskim ruchu.
+
+00:08:58.700 --> 00:09:03.580
+Ustawiasz również maksimum sztywny limit, którego Azure nie może przekroczyć, niezależnie od tego, jak wysokie jest zapotrzebowanie.
+
+00:09:03.740 --> 00:09:06.020
+Te dwie wartości chronią Cię w przeciwnych kierunkach.
+
+00:09:06.240 --> 00:09:09.780
+Minimum zapewnia, że Twoja aplikacja zawsze ma pewną wydajność, gdy nadejdzie żądanie.
+
+00:09:10.000 --> 00:09:15.060
+Maksimum zapobiega uruchomieniu przez nieprawidłową regułę lub nieoczekiwany wzrost ruchu większej liczby maszyn wirtualnych niż pozwala na to budżet.
+
+00:09:15.220 --> 00:09:17.460
+W ramach tych limitów Azure działa zgodnie z regułami.
+
+00:09:17.460 --> 00:09:20.980
+Typowa reguła uwzględnia średnie użycie procesora w całym zestawie skalowania.
+
+00:09:21.180 --> 00:09:26.000
+Możesz zdecydować, że jeśli procesor utrzymuje się powyżej określonego poziomu przez określony czas, Azure dodaje więcej maszyn wirtualnych.
+
+00:09:26.180 --> 00:09:28.960
+Wyobraź sobie cztery maszyny wirtualne obsługujące obciążoną witrynę.
+
+00:09:29.140 --> 00:09:34.220
+Jeśli wszystkie działają prawie na pełnych obrotach, przez kilka minut dodanie piątej lub szóstej daje obciążeniem przestrzeń.
+
+00:09:34.360 --> 00:09:36.460
+Każda maszyna obsługuje mniejszą część ruchu przychodzącego.
+
+00:09:37.200 --> 00:09:40.420
+Po zakończeniu okresu obciążenia reguła odwrotna może usunąć instancję.
+
+00:09:40.420 --> 00:09:44.760
+Na przykład, jeśli średnie użycie procesora utrzymuje się na niskim poziomie przez wystarczająco długi czas, Azure skaluje się.
+
+00:09:44.900 --> 00:09:50.200
+Usuwa niepotrzebne maszyny wirtualne, pozostawiając wystarczającą wydajność dla bieżącego ruchu bez płacenia za maszyny, które w większości stoją bezczynnie.
+
+00:09:50.360 --> 00:09:52.000
+Procesor to tylko jeden z sygnałów.
+
+00:09:52.140 --> 00:09:58.960
+Automatyczne skalowanie platformy Azure może wykorzystywać metryki oparte na hoście, takie jak ruch sieciowy, odczyty i zapisy na dysku oraz zasoby procesora dla obsługiwanych typów maszyn wirtualnych.
+
+00:09:59.160 --> 00:10:02.820
+Można również pobierać bardziej szczegółowe dane z maszyny wirtualnej lub z samej aplikacji.
+
+00:10:02.820 --> 00:10:06.380
+Oznacza to, że można skalować w oparciu o rzeczywistą presję odczuwaną przez użytkowników.
+
+00:10:06.480 --> 00:10:08.880
+Aplikacja internetowa może reagować na długi czas odpowiedzi.
+
+00:10:09.100 --> 00:10:12.300
+System przetwarzający wiadomości może reagować na liczbę elementów oczekujących w kolejce.
+
+00:10:12.520 --> 00:10:18.740
+Jeśli praca kumuluje się szybciej niż obecne maszyny wirtualne są w stanie ją obsłużyć, dodanie większej liczby pracowników zwalnia kolejkę, zanim stanie się ona dużym opóźnieniem.
+
+00:10:18.900 --> 00:10:21.220
+Nie każdy okres wzmożonego ruchu pojawia się znikąd.
+
+00:10:21.420 --> 00:10:23.360
+Wiele firm zna swoje schematy działania.
+
+00:10:23.360 --> 00:10:31.260
+Pracownicy logują się na początku dnia roboczego, miesięczny raport generuje wzmożony ruch, sklep internetowy oczekuje większej liczby odwiedzających przed planowaną sprzedażą.
+
+00:10:31.460 --> 00:10:34.560
+Automatyczne skalowanie oparte na harmonogramie przygotowuje na takie momenty.
+
+00:10:34.740 --> 00:10:39.460
+Zamiast czekać, aż istniejące maszyny wirtualne będą miały problemy z obsługą, można polecić platformie Azure zwiększenie liczby instancji przed szczytem.
+
+00:10:39.640 --> 00:10:42.840
+Później, po zakończeniu okresu wzmożonego ruchu, kolejny harmonogram może ją ponownie zmniejszyć.
+
+00:10:42.840 --> 00:10:45.360
+Ma to znaczenie, ponieważ nowe maszyny wirtualne nie są natychmiast dostępne.
+
+00:10:45.360 --> 00:10:49.520
+Platforma Azure potrzebuje czasu na utworzenie maszyny wirtualnej, uruchomienie systemu operacyjnego i uruchomienie aplikacji.
+
+00:10:49.680 --> 00:10:55.480
+Jeśli aplikacja potrzebuje kilku minut, aby móc akceptować żądania, reguła, która reaguje dopiero po osiągnięciu limitu procesora, może pojawić się zbyt późno.
+
+00:10:55.680 --> 00:10:57.840
+Daj swoim regułom skalowania wystarczająco dużo czasu.
+
+00:10:58.080 --> 00:11:00.280
+W przypadku znanych wzorców używaj harmonogramów.
+
+00:11:00.440 --> 00:11:07.740
+W przypadku zmieniającego się zapotrzebowania używaj metryk z wczesnym ostrzeżeniem, a następnie testuj, ponieważ reguła, która dobrze wygląda na papierze, może reagować zbyt wolno lub dodawać więcej maszyn wirtualnych niż faktycznie potrzebuje obciążenie.
+
+00:11:07.740 --> 00:11:10.500
+Platforma Azure może również korzystać z predykcyjnego automatycznego skalowania.
+
+00:11:10.700 --> 00:11:14.520
+Analizuje ono przeszłe wzorce użycia i przygotowuje pojemność z wyprzedzeniem w stosunku do oczekiwanego zapotrzebowania.
+
+00:11:14.700 --> 00:11:19.600
+Nie zastępuje ono własnych limitów ani monitorowania, ale pomaga, gdy ruch podąża za powtarzalnymi wzorcami rozpoznawanymi przez platformę Azure.
+
+00:11:19.780 --> 00:11:23.080
+Język związany ze skalowaniem może być mylący, dlatego należy pamiętać o zrozumieniu tych dwóch pojęć.
+
+00:11:23.220 --> 00:11:25.360
+Skalowanie w poziomie oznacza dodawanie instancji maszyn wirtualnych.
+
+00:11:25.520 --> 00:11:27.680
+Skalowanie w poziomie oznacza usuwanie instancji maszyn wirtualnych.
+
+00:11:27.680 --> 00:11:30.700
+Żadne z nich nie zmienia rozmiaru istniejącej maszyny wirtualnej, a jedynie jej liczbę.
+
+00:11:30.820 --> 00:11:34.400
+Nowe instancje zaczynają się od tej samej konfiguracji, którą zdefiniowałeś, co zapewnia przewidywalność.
+
+00:11:34.600 --> 00:11:36.660
+Możesz również samodzielnie zmienić liczbę instancji.
+
+00:11:36.860 --> 00:11:39.920
+Być może zaplanowane wydarzenie rozpocznie się za godzinę i potrzebujesz teraz dodatkowej pojemności.
+
+00:11:40.180 --> 00:11:42.220
+Możesz ręcznie zwiększyć liczbę zestawów skalowania.
+
+00:11:42.420 --> 00:11:47.040
+Na potrzeby testów lub konserwacji możesz ją również zmniejszyć, o ile rozumiesz, co to oznacza dla Twojej aplikacji.
+
+00:11:47.240 --> 00:11:50.880
+Automatyczne skalowanie nie włącza się automatycznie tylko dlatego, że utworzono zestaw skalowania.
+
+00:11:50.880 --> 00:11:56.220
+Twój zespół wybiera, czy użyć skalowania ręcznego, reguł zaplanowanych, reguł metryk czy predykcyjnego skalowania automatycznego.
+
+00:11:56.400 --> 00:11:57.800
+Następnie monitorujesz wyniki.
+
+00:11:58.000 --> 00:11:59.680
+Platforma Azure zapewnia Ci narzędzia.
+
+00:11:59.880 --> 00:12:03.020
+Twoje ustawienia definiują, jak wygląda dobra wydajność i rozsądne koszty.
+
+00:12:03.260 --> 00:12:05.920
+Zestaw skalowania może mieć do 20 reguł automatycznego skalowania.
+
+00:12:06.200 --> 00:12:08.120
+Brzmi to dużo i szybko może się skomplikować.
+
+00:12:08.360 --> 00:12:11.460
+Zacznij od prostych reguł, które odpowiadają rzeczywistemu problemowi, który rozumiesz.
+
+00:12:11.680 --> 00:12:14.600
+Monitoruj procesor, czas odpowiedzi, błędy i liczbę instancji.
+
+00:12:14.800 --> 00:12:17.500
+Dodawaj więcej reguł tylko wtedy, gdy dane wskazują, że są potrzebne.
+
+00:12:17.500 --> 00:12:19.260
+Celem nie jest labirynt automatyzacji.
+
+00:12:19.400 --> 00:12:22.640
+Potrzebujesz wystarczającej liczby maszyn wirtualnych do obsługi zapotrzebowania, nie więcej niż potrzebujesz,
+
+00:12:22.720 --> 00:12:25.100
+oraz reguł, które ktoś inny będzie mógł odczytać jeszcze za 6 miesięcy.
+
+00:12:25.360 --> 00:12:27.260
+Jednolity i elastyczny model zarządzania.
+
+00:12:27.540 --> 00:12:30.020
+Automatyczne skalowanie obsługuje dodawanie i usuwanie maszyn,
+
+00:12:30.100 --> 00:12:33.760
+ale platforma Azure nadal musi wiedzieć, jak chcesz zarządzać elementami zestawu skalowania.
+
+00:12:33.980 --> 00:12:35.880
+Ten wybór nazywa się trybem orkiestracji.
+
+00:12:36.100 --> 00:12:38.920
+Wybiera się go podczas tworzenia zestawu skalowania i nie można go później zmienić.
+
+00:12:39.120 --> 00:12:41.360
+Nie jest to więc małe pole wyboru, które można łatwo pominąć.
+
+00:12:41.360 --> 00:12:44.220
+Kształtuje ono sposób, w jaki platforma Azure traktuje każdą maszynę wirtualną w grupie.
+
+00:12:44.340 --> 00:12:46.540
+Istnieją dwie główne opcje, jednolity i elastyczny.
+
+00:12:46.680 --> 00:12:48.600
+Jednolity to klasyczny model zestawu skalowania.
+
+00:12:48.820 --> 00:12:51.820
+W jednolitym modelu platforma Azure traktuje całą grupę jako jedną, identyczną flotę.
+
+00:12:51.960 --> 00:12:54.520
+Każda instancja używa tego samego rozmiaru maszyny wirtualnej, tego samego obrazu,
+
+00:12:54.600 --> 00:12:56.840
+tej samej konfiguracji sieciowej i tej samej konfiguracji współdzielonej.
+
+00:12:56.940 --> 00:13:00.220
+Najpierw myśli się o zestawie skalowania, a nie o pojedynczej maszynie wirtualnej w jego obrębie.
+
+00:13:00.220 --> 00:13:03.320
+To pasuje do zadania, w którym każda maszyna powinna wykonywać dokładnie tę samą pracę.
+
+00:13:03.440 --> 00:13:06.200
+Wyobraź sobie publiczną witrynę internetową z kilkoma serwerami www.
+
+00:13:06.440 --> 00:13:08.360
+Odwiedzający może uzyskać dostęp do dowolnego serwera,
+
+00:13:08.400 --> 00:13:12.060
+ponieważ każdy z nich uruchamia tę samą wersję witryny i łączy się z tymi samymi współdzielonymi usługami danych.
+
+00:13:12.240 --> 00:13:15.580
+Gdy platforma Azure dodaje nową instancję, dołącza ona jako kolejny pasujący proces roboczy.
+
+00:13:15.780 --> 00:13:17.540
+Jednolity model upraszcza tę konfigurację.
+
+00:13:17.760 --> 00:13:20.980
+Definiujesz model raz, a platforma Azure tworzy z niego pasujące instancje.
+
+00:13:21.260 --> 00:13:24.180
+Aktualizacje i zmiany pojemności dotyczą zestawu skalowania jako grupy.
+
+00:13:24.180 --> 00:13:27.040
+Idealne rozwiązanie, gdy potrzebujesz wielu kopii, które pozostają takie same.
+
+00:13:27.240 --> 00:13:28.380
+Elastyczny działa inaczej.
+
+00:13:28.600 --> 00:13:32.060
+Dzięki elastycznej orkiestracji platforma Azure zapewnia większą kontrolę nad poszczególnymi maszynami wirtualnymi,
+
+00:13:32.180 --> 00:13:35.060
+jednocześnie grupując je w ramach zestawu skalowania w celu zapewnienia dostępności i skalowania.
+
+00:13:35.280 --> 00:13:38.380
+Zarządza się maszynami wirtualnymi bardziej jak zwykłymi maszynami wirtualnymi platformy Azure,
+
+00:13:38.480 --> 00:13:39.960
+a nie ścisłymi kopiami o tych samych limitach.
+
+00:13:40.140 --> 00:13:43.440
+Daje to przestrzeń dla obciążeń, w których maszyny nie muszą wyglądać identycznie.
+
+00:13:43.440 --> 00:13:45.720
+Na przykład może być konieczne mieszanie rozmiarów maszyn wirtualnych,
+
+00:13:45.720 --> 00:13:48.580
+używanie zarówno zwykłych maszyn wirtualnych platformy Azure, jak i maszyn typu Spot
+
+00:13:48.580 --> 00:13:50.480
+lub zachowanie większej kontroli nad określonymi maszynami.
+
+00:13:50.640 --> 00:13:55.580
+Elastyczna orkiestracja umożliwia rozproszenie maszyn wirtualnych w domenach błędów w regionie lub w strefie dostępności,
+
+00:13:55.700 --> 00:13:58.900
+pomagając uniknąć umieszczania wszystkich kopii na tym samym sprzęcie bazowym.
+
+00:13:59.120 --> 00:14:00.420
+Którą więc opcję wybrać?
+
+00:14:00.660 --> 00:14:02.920
+Początkujący powinien zadać sobie proste pytanie,
+
+00:14:02.920 --> 00:14:06.440
+czy budujesz powtarzalną pulę maszyn, które wykonują to samo zadanie?
+
+00:14:06.620 --> 00:14:10.260
+Jeśli odpowiedź brzmi tak, zestaw skalowania często sprawdza się bardzo dobrze.
+
+00:14:10.540 --> 00:14:13.640
+Jednolitość może być naturalnym wyborem dla front-endu internetowego,
+
+00:14:15.720 --> 00:14:17.360
+przetwarzających ten sam typ zadań w tle.
+
+00:14:17.580 --> 00:14:21.220
+Każda instancja rozpoczyna się od tego samego zatwierdzonego obrazu i dołącza do tej samej puli.
+
+00:14:21.420 --> 00:14:23.140
+Jeśli jeden serwer wymaga specjalnego oprogramowania,
+
+00:14:23.240 --> 00:14:24.800
+niestandardowego układu dysku lub jednorazowej roli,
+
+00:14:24.880 --> 00:14:27.840
+której nie współdzieli żadna inna maszyna, samodzielna maszyna wirtualna często ma większy sens.
+
+00:14:28.000 --> 00:14:30.960
+Nie potrzebujesz zestawu skalowania tylko dlatego, że masz maszyny wirtualne.
+
+00:14:30.960 --> 00:14:34.760
+Zestaw skalowania pomaga, gdy kopie muszą rosnąć, kurczyć się i uruchamiać to samo obciążenie.
+
+00:14:34.940 --> 00:14:37.780
+Nie sprawi, że każdy serwer stanie się kandydatem do automatycznego skalowania.
+
+00:14:37.980 --> 00:14:40.300
+Obciążenia bezstanowe zazwyczaj najlepiej pasują do tego modelu.
+
+00:14:40.420 --> 00:14:43.220
+Front-end internetowy może odbierać żądanie na dowolnej dostępnej maszynie wirtualnej.
+
+00:14:43.400 --> 00:14:45.860
+Interfejs API może działać na kilku pasujących instancjach.
+
+00:14:46.040 --> 00:14:49.640
+Procesy wsadowe pobierają pracę z kolejki, przetwarzają ją i przechodzą do następnego elementu.
+
+00:14:49.820 --> 00:14:51.400
+Zadania obliczeniowe zaplecza dodają procesy robocze,
+
+00:14:51.480 --> 00:14:53.880
+gdy jest więcej oczekujących zadań i usuwają je, gdy kolejka się opróżnia.
+
+00:14:53.880 --> 00:14:56.740
+Te obciążenia mogą obsłużyć przychodzące i odchodzące maszyny wirtualne.
+
+00:14:56.860 --> 00:14:58.900
+Obciążenia stanowe wymagają więcej przemyślenia.
+
+00:14:59.100 --> 00:15:02.180
+Jeśli aplikacja przechowuje ważne dane tylko na dysku lokalnym maszyny wirtualnej,
+
+00:15:07.780 --> 00:15:12.300
+zależna od jednej maszyny, pamiętając o wszystkim, wymaga jasnego planu replikacji i odzyskiwania danych
+
+00:15:12.300 --> 00:15:13.960
+przed umieszczeniem ich w zestawie skalowania.
+
+00:15:14.200 --> 00:15:17.440
+Elastyczna orkiestracja może obsługiwać obciążenia wymagające większej kontroli
+
+00:15:17.440 --> 00:15:20.120
+nad poszczególnymi maszynami wirtualnymi, w tym aplikacje stanowe,
+
+00:15:20.240 --> 00:15:22.540
+ale nie eliminuje konieczności planowania lokalizacji danych.
+
+00:15:22.540 --> 00:15:24.560
+Zestaw skalowania obsługuje komputery.
+
+00:15:24.720 --> 00:15:27.900
+Twoja aplikacja nadal musi obsługiwać informacje używane przez te komputery.
+
+00:15:28.100 --> 00:15:31.240
+Możesz już korzystać z zestawów skalowania, nie zdając sobie z tego sprawy,
+
+00:15:31.340 --> 00:15:33.740
+ponieważ usługa Kubernetes, często nazywana AKS,
+
+00:15:33.740 --> 00:15:38.400
+korzysta w tle z zestawów skalowania maszyn wirtualnych dla swoich węzłów roboczych Azure Service Fabric,
+
+00:15:38.480 --> 00:15:39.060
+również to robi.
+
+00:15:39.260 --> 00:15:41.740
+W obu przypadkach większa platforma potrzebuje puli maszyn,
+
+00:15:41.820 --> 00:15:44.900
+którą może zarządzać i rozwijać w miarę potrzeb większej mocy obliczeniowej.
+
+00:15:45.040 --> 00:15:46.240
+Ta sama podstawowa idea.
+
+00:15:46.240 --> 00:15:49.700
+Zestaw skalowania zapewnia platformie Azure zarządzaną grupę pracowników obliczeniowych,
+
+00:15:49.780 --> 00:15:52.980
+podczas gdy usługa na szczycie decyduje, jaką pracę powinien wykonać każdy pracownik.
+
+00:15:53.120 --> 00:15:56.420
+Po wybraniu odpowiedniego modelu zarządzania szybko pojawia się kolejne pytanie.
+
+00:15:56.700 --> 00:15:59.280
+Jak zaktualizować aplikację lub naprawić uszkodzone instancje
+
+00:15:59.280 --> 00:16:01.140
+bez wyłączania całej grupy z eksploatacji?
+
+00:16:01.140 --> 00:16:03.880
+Utrzymanie sprawności floty podczas awarii i aktualizacji.
+
+00:16:04.100 --> 00:16:06.220
+Jak więc utrzymać flotę maszyn wirtualnych w dobrej kondycji,
+
+00:16:06.320 --> 00:16:08.240
+gdy coś się zepsuje lub będzie wymagało aktualizacji?
+
+00:16:08.420 --> 00:16:09.600
+Przyjrzyjmy się temu bliżej.
+
+00:16:09.800 --> 00:16:11.980
+Masz zestaw skalowania z wieloma instancjami maszyn wirtualnych,
+
+00:16:11.980 --> 00:16:15.000
+ale te instancje nadal obsługują systemy operacyjne aplikacje i aktualizacje,
+
+00:16:15.080 --> 00:16:16.360
+a niektóre rzeczy mogą ulec awarii.
+
+00:16:16.440 --> 00:16:17.700
+To po prostu rzeczywistość.
+
+00:16:17.860 --> 00:16:19.460
+Właśnie tutaj z pomocą przychodzi Azure.
+
+00:16:19.660 --> 00:16:21.860
+Konfigurujesz kontrole kondycji, które informują Azure,
+
+00:16:21.980 --> 00:16:23.520
+gdy instancja przestaje działać poprawnie.
+
+00:16:23.520 --> 00:16:26.300
+Jeśli sygnał kondycji wskazuje na złą kondycję maszyny wirtualnej,
+
+00:16:26.420 --> 00:16:29.200
+Azure zastępuje ją nową, opartą na konfiguracji zestawu skalowania.
+
+00:16:29.360 --> 00:16:30.440
+Pomysł jest prosty.
+
+00:16:30.640 --> 00:16:32.860
+Zamiast pozostawiać uszkodzoną maszynę w grupie do momentu,
+
+00:16:32.920 --> 00:16:35.880
+aż ktoś to zauważy, Azure usuwa uszkodzoną kopię i uruchamia zamiennik,
+
+00:16:35.980 --> 00:16:37.980
+który rozpoczyna pracę od zatwierdzonej konfiguracji.
+
+00:16:38.120 --> 00:16:39.380
+Ale jest pewien haczyk.
+
+00:16:39.440 --> 00:16:42.320
+Działa to tylko wtedy, gdy sygnał kondycji oznacza coś użytecznego.
+
+00:16:42.560 --> 00:16:45.200
+Włączenie maszyny wirtualnej nie dowodzi działania aplikacji.
+
+00:16:45.380 --> 00:16:46.940
+Potrzebujesz kontroli kondycji, która sprawdza,
+
+00:16:46.940 --> 00:16:48.840
+czy usługa faktycznie reaguje w oczekiwany sposób.
+
+00:16:49.060 --> 00:16:51.640
+W przypadku witryny internetowej może to oznaczać sprawdzenie strony kondycji.
+
+00:16:51.860 --> 00:16:54.400
+W przypadku interfejsu API może to oznaczać sprawdzenie prostego punktu końcowego
+
+00:16:54.400 --> 00:16:56.300
+potwierdzającego, że aplikacja może akceptować żądania.
+
+00:16:56.440 --> 00:16:59.340
+Traktuj kontrolę stanu jako prawdziwy test, a nie tylko pole do odhaczenia.
+
+00:16:59.700 --> 00:17:01.320
+Aktualizacje stwarzają podobny problem.
+
+00:17:01.580 --> 00:17:05.200
+Być może potrzebujesz nowej wersji aplikacji, aktualizacji zabezpieczeń lub nowego obrazu.
+
+00:17:05.400 --> 00:17:08.160
+Jeśli wymienisz każdą maszynę wirtualną dokładnie w tym samym momencie,
+
+00:17:08.320 --> 00:17:09.820
+usuniesz całą dostępną pojemność.
+
+00:17:10.000 --> 00:17:12.280
+To zaprzecza całemu celowi posiadania wielu instancji.
+
+00:17:12.280 --> 00:17:14.520
+Uaktualnienia kroczące pozwalają tego uniknąć.
+
+00:17:14.620 --> 00:17:17.040
+Platforma Azure aktualizuje jedną część zestawu skalowania,
+
+00:17:17.160 --> 00:17:19.140
+podczas gdy pozostałe instancje nadal obsługują ruch.
+
+00:17:19.300 --> 00:17:21.260
+Gdy zaktualizowana grupa wygląda na poprawną,
+
+00:17:21.320 --> 00:17:22.800
+Azure przechodzi do kolejnej części.
+
+00:17:23.100 --> 00:17:25.080
+Dokładne podejście zależy od konfiguracji,
+
+00:17:25.220 --> 00:17:26.940
+ale praktyczna idea pozostaje ta sama.
+
+00:17:27.200 --> 00:17:29.380
+Zmieniaj grupę etapami, a nie wszystkie naraz.
+
+00:17:29.580 --> 00:17:32.040
+Twój obraz i konfiguracja również muszą być spójne.
+
+00:17:32.220 --> 00:17:34.120
+Gdy platforma Azure tworzy zastępczą maszynę wirtualną
+
+00:17:34.120 --> 00:17:35.840
+lub dodaje pojemność podczas skokowego obciążenia,
+
+00:17:35.960 --> 00:17:37.760
+musi zacząć od poprawnej wersji aplikacji i ustawień.
+
+00:17:37.760 --> 00:17:39.380
+Jeśli połowa instancji korzysta z jednej wersji,
+
+00:17:39.460 --> 00:17:41.080
+a połowa z innej klienci mogą zobaczyć różne wyniki
+
+00:17:41.080 --> 00:17:43.260
+w zależności od tego, która maszyna wirtualna obsługuje ich żądanie,
+
+00:17:43.440 --> 00:17:45.500
+zadbaj o powtarzalność kompilacji maszyny wirtualnej.
+
+00:17:45.700 --> 00:17:48.040
+Użyj znanego obrazu i niezawodnego procesu konfiguracji.
+
+00:17:48.280 --> 00:17:50.120
+Następnie sprawdź, czy nowa instancja może się uruchomić,
+
+00:17:50.180 --> 00:17:51.640
+dołączyć do sieci, przejść kontrolę kondycji
+
+00:17:51.640 --> 00:17:53.420
+i wykonywać swoją pracę bez konieczności logowania się
+
+00:17:53.420 --> 00:17:54.200
+w celu ręcznej naprawy.
+
+00:17:54.360 --> 00:17:56.760
+Awarie zdarzają się nie tylko w obrębie maszyny wirtualnej.
+
+00:17:57.020 --> 00:17:59.520
+Strefa dostępności zapewnia oddzielną lokalizację fizyczną
+
+00:17:59.520 --> 00:18:00.600
+w regionie platformy Azure.
+
+00:18:00.780 --> 00:18:02.540
+Umieszczanie instancji w różnych strefach sprawia,
+
+00:18:02.660 --> 00:18:04.560
+że problem w jednej lokalizacji nie powoduje awarii
+
+00:18:04.560 --> 00:18:05.680
+wszystkich serwerów aplikacji.
+
+00:18:05.880 --> 00:18:08.020
+Inne instancje w innej strefie mogą działać,
+
+00:18:08.060 --> 00:18:10.140
+o ile reszta projektu obsługuje tę ścieżkę.
+
+00:18:10.300 --> 00:18:11.680
+Umieszczenie instancji w różnych strefach
+
+00:18:11.680 --> 00:18:12.840
+zmniejsza ryzyko współdzielone,
+
+00:18:12.940 --> 00:18:14.060
+ale nie zastępuje monitorowania.
+
+00:18:14.300 --> 00:18:16.620
+Nadal musisz monitorować poziom mocy obliczeniowej procesora,
+
+00:18:16.740 --> 00:18:18.460
+czasy reakcji aplikacji, wskaźniki błędów
+
+00:18:18.460 --> 00:18:19.620
+i liczby aktywnych instancji.
+
+00:18:19.760 --> 00:18:21.080
+Po zdarzeniu skalowania sprawdź,
+
+00:18:21.180 --> 00:18:23.060
+czy nowe maszyny wirtualne działają prawidłowo
+
+00:18:23.060 --> 00:18:24.580
+i czy czasy reakcji uległy poprawie.
+
+00:18:24.580 --> 00:18:26.820
+Po aktualizacji sprawdź, czy wystąpiły błędy
+
+00:18:26.820 --> 00:18:29.780
+i czy zaktualizowane instancje zachowują się tak samo jak starsze.
+
+00:18:30.000 --> 00:18:31.780
+Zestaw skalowania może zwiększyć pojemność,
+
+00:18:31.940 --> 00:18:33.360
+ale nie naprawi powolnej aplikacji.
+
+00:18:33.580 --> 00:18:34.940
+Jeśli każda maszyna wirtualna spędza czas
+
+00:18:34.940 --> 00:18:36.380
+oczekując na błędne zapytanie do bazy danych
+
+00:18:36.380 --> 00:18:37.660
+lub zablokowaną usługę zewnętrzną,
+
+00:18:37.760 --> 00:18:38.580
+dodanie większej liczby kopii
+
+00:18:38.580 --> 00:18:40.300
+może jedynie zwiększyć obciążenie tym samym problemem.
+
+00:18:40.460 --> 00:18:41.300
+Znajdź wąskie gardło,
+
+00:18:41.400 --> 00:18:43.480
+zanim potraktujesz skalowanie poziome jako rozwiązanie.
+
+00:18:43.640 --> 00:18:45.700
+To samo ostrzeżenie dotyczy przechowywanych danych.
+
+00:18:45.920 --> 00:18:47.680
+Nie umieszczaj bazy danych ani serwera plików
+
+00:18:47.680 --> 00:18:49.080
+w zestawie skalowania tylko dlatego,
+
+00:18:49.260 --> 00:18:50.480
+że chcesz zwiększyć dostępność.
+
+00:18:50.620 --> 00:18:52.320
+Te obciążenia wymagają przemyślanego planu
+
+00:18:52.320 --> 00:18:53.760
+dotyczącego miejsca przechowywania danych,
+
+00:18:53.900 --> 00:18:55.560
+sposobu ich spójności i tego, co się stanie,
+
+00:18:55.680 --> 00:18:57.560
+gdy instancja zostanie usunięta lub zastąpiona.
+
+00:18:57.720 --> 00:18:59.960
+Platforma Azure może odtworzyć maszynę wirtualną,
+
+00:19:00.080 --> 00:19:01.300
+ale nie jest w stanie odgadnąć,
+
+00:19:01.420 --> 00:19:03.360
+które pliki lokalne aplikacja musi zachować.
+
+00:19:04.600 --> 00:19:06.220
+Kiedy używać zestawu skalowania?
+
+00:19:06.460 --> 00:19:09.440
+Kiedy więc faktycznie wybrać zestaw skalowania maszyn wirtualnych?
+
+00:19:09.660 --> 00:19:10.900
+Przyjrzyjmy się temu bliżej.
+
+00:19:11.140 --> 00:19:13.520
+Użyj go, gdy potrzebujesz kilku podobnych maszyn wirtualnych
+
+00:19:13.520 --> 00:19:15.300
+do obsługi zadań, które zmieniają się w czasie.
+
+00:19:15.540 --> 00:19:17.120
+Maszyny muszą obsługiwać ten sam rodzaj aplikacji,
+
+00:19:17.220 --> 00:19:18.480
+uruchamiać się z powtarzalnej konfiguracji
+
+00:19:18.480 --> 00:19:19.580
+i bezpiecznie włączać się i wyłączać
+
+00:19:19.580 --> 00:19:20.780
+w zależności od zmian zapotrzebowania.
+
+00:19:20.920 --> 00:19:23.060
+Typowym przykładem jest publiczna witryna internetowa.
+
+00:19:23.240 --> 00:19:24.740
+Odwiedzający pojawiają się o różnych porach,
+
+00:19:24.820 --> 00:19:26.160
+a ich liczba może się szybko zmieniać.
+
+00:19:26.320 --> 00:19:28.020
+Zestaw skalowania pozwala uruchomić więcej serwerów www,
+
+00:19:28.160 --> 00:19:28.880
+gdy zapotrzebowanie rośnie,
+
+00:19:28.960 --> 00:19:30.200
+a następnie zmniejszyć skalę, gdy spada.
+
+00:19:30.380 --> 00:19:32.180
+Interfejs API również może się zmieścić.
+
+00:19:32.300 --> 00:19:33.980
+Być może Twoja aplikacja mobilna wysyła żądania
+
+00:19:33.980 --> 00:19:35.180
+do interfejsu API przez cały dzień,
+
+00:19:35.180 --> 00:19:36.740
+ale użycie wzrasta podczas przerw obiadowych
+
+00:19:36.740 --> 00:19:37.880
+lub po wprowadzeniu nowej funkcji.
+
+00:19:38.040 --> 00:19:39.460
+Jeśli jakakolwiek sprawna instancja
+
+00:19:39.460 --> 00:19:40.500
+może odpowiedzieć na żądanie,
+
+00:19:40.620 --> 00:19:42.780
+zestaw skalowania zapewnia pulę pasujących serwerów API.
+
+00:19:42.960 --> 00:19:44.700
+Kolejki robocze to kolejny dobry wybór.
+
+00:19:44.880 --> 00:19:46.500
+Wyobraź sobie, że aplikacja otrzymuje
+
+00:19:46.500 --> 00:19:47.840
+zamówienia, pliki lub wiadomości
+
+00:19:47.840 --> 00:19:48.900
+i umieszcza je w kolejce.
+
+00:19:49.120 --> 00:19:51.280
+Gdy kolejka rośnie, więcej maszyn wirtualnych
+
+00:19:51.280 --> 00:19:52.300
+może przejąć pracę.
+
+00:19:52.500 --> 00:19:53.720
+Gdy kolejka staje się cicha,
+
+00:19:53.820 --> 00:19:55.860
+nie potrzebujesz tej samej liczby maszyn roboczych.
+
+00:19:56.040 --> 00:19:57.160
+Powtarzalne zadania wsadowe
+
+00:19:57.160 --> 00:19:58.780
+działają według tego samego schematu.
+
+00:19:58.780 --> 00:20:00.020
+Możesz potrzebować przetworzyć
+
+00:20:00.020 --> 00:20:01.040
+dużą grupę plików w nocy,
+
+00:20:01.160 --> 00:20:02.640
+uruchomić raporty pod koniec miesiąca
+
+00:20:02.640 --> 00:20:04.360
+lub przygotować dane dla innego systemu.
+
+00:20:04.520 --> 00:20:05.460
+Więcej maszyn wirtualnych
+
+00:20:05.460 --> 00:20:06.980
+może przetwarzać więcej pracy jednocześnie,
+
+00:20:07.060 --> 00:20:08.020
+o ile każda maszyna robocza
+
+00:20:08.020 --> 00:20:08.900
+może bezpiecznie wykonać
+
+00:20:08.900 --> 00:20:09.720
+osobną część zadania.
+
+00:20:09.880 --> 00:20:11.280
+Jednak pojedyncza maszyna wirtualna
+
+00:20:11.280 --> 00:20:12.140
+nadal ma swoje miejsce.
+
+00:20:12.400 --> 00:20:13.500
+Wybierz ją, gdy serwer wymaga
+
+00:20:13.500 --> 00:20:14.900
+własnej, specjalnej konfiguracji,
+
+00:20:15.020 --> 00:20:16.660
+gdy obsługuje małe i stabilne obciążenie
+
+00:20:16.660 --> 00:20:18.040
+lub gdy musisz zarządzać tą maszyną
+
+00:20:18.040 --> 00:20:19.320
+oddzielnie od wszystkich pozostałych.
+
+00:20:19.540 --> 00:20:21.640
+Serwer developerski, mała aplikacja wewnętrzna
+
+00:20:21.640 --> 00:20:22.920
+lub serwer z unikalną rolą
+
+00:20:22.920 --> 00:20:24.380
+mogą wymagać zestawu skalowania.
+
+00:20:24.600 --> 00:20:25.500
+Przed dokonaniem wyboru
+
+00:20:25.500 --> 00:20:26.980
+zadaj sobie następujące 4 pytania.
+
+00:20:27.120 --> 00:20:28.380
+Czy żądanie lub element roboczy
+
+00:20:28.380 --> 00:20:30.140
+może dotrzeć do dowolnej instancji w grupie?
+
+00:20:30.260 --> 00:20:31.860
+Czy ilość pracy rośnie i maleje na tyle,
+
+00:20:32.000 --> 00:20:32.960
+aby uzasadniać dodawanie
+
+00:20:32.960 --> 00:20:34.280
+i usuwanie maszyn wirtualnych?
+
+00:20:34.440 --> 00:20:35.300
+Czy każda nowa instancja
+
+00:20:35.300 --> 00:20:36.300
+może zacząć od tego samego
+
+00:20:36.300 --> 00:20:37.680
+standardowego obrazu i konfiguracji?
+
+00:20:37.860 --> 00:20:39.160
+I czy ważne dane mogą znajdować się
+
+00:20:39.160 --> 00:20:40.360
+gdzie indziej niż na dysku lokalnym
+
+00:20:40.360 --> 00:20:41.380
+jednej maszyny wirtualnej?
+
+00:20:41.540 --> 00:20:43.080
+Jeśli na te pytania możesz odpowiedzieć twierdząco,
+
+00:20:43.140 --> 00:20:44.180
+prawdopodobnie masz dobre obciążenie
+
+00:20:44.180 --> 00:20:44.920
+zestawu skalowalnego.
+
+00:20:45.140 --> 00:20:46.220
+Twoja aplikacja potrzebuje również
+
+00:20:46.220 --> 00:20:46.980
+usług współdzielonych
+
+00:20:46.980 --> 00:20:48.140
+dla instancji maszyn wirtualnych.
+
+00:20:48.280 --> 00:20:49.140
+Przechowuj dane biznesowe
+
+00:20:49.140 --> 00:20:50.000
+w bazie danych stworzonej
+
+00:20:50.000 --> 00:20:50.820
+specjalnie do tego celu.
+
+00:20:50.940 --> 00:20:51.680
+Umieść współdzielone pliki
+
+00:20:51.680 --> 00:20:52.240
+w pamięci masowej,
+
+00:20:52.320 --> 00:20:53.040
+do której każda instancja
+
+00:20:53.040 --> 00:20:54.040
+będzie miała dostęp w razie potrzeby.
+
+00:20:54.200 --> 00:20:55.040
+Przechowuj ustawienia aplikacji
+
+00:20:55.040 --> 00:20:55.700
+i sekrety w miejscu,
+
+00:20:55.740 --> 00:20:56.680
+z którego nowa maszyna wirtualna
+
+00:20:56.680 --> 00:20:57.600
+będzie mogła je bezpiecznie pobrać.
+
+00:20:57.740 --> 00:20:59.180
+W ten sposób instancja może zniknąć
+
+00:20:59.180 --> 00:21:00.000
+bez zabierania ze sobą
+
+00:21:00.000 --> 00:21:01.120
+jedynej kopii czegoś ważnego.
+
+00:21:01.360 --> 00:21:02.180
+Zacznij od małych kroków
+
+00:21:02.180 --> 00:21:03.300
+i korzystaj z rzeczywistych danych.
+
+00:21:03.480 --> 00:21:04.320
+Ustaw minimalną liczbę,
+
+00:21:04.320 --> 00:21:05.700
+która zapewni dostępność aplikacji.
+
+00:21:05.860 --> 00:21:06.620
+Ustaw maksymalną liczbę,
+
+00:21:06.700 --> 00:21:07.300
+która będzie dostosowana
+
+00:21:07.300 --> 00:21:07.880
+do Twojego budżetu
+
+00:21:07.880 --> 00:21:08.720
+i przewidywanego obciążenia.
+
+00:21:08.920 --> 00:21:09.740
+Obserwuj, co dzieje się
+
+00:21:09.740 --> 00:21:10.580
+podczas normalnego ruchu,
+
+00:21:10.660 --> 00:21:11.560
+okresów wzmożonego ruchu
+
+00:21:11.560 --> 00:21:12.400
+i zaplanowanych testów.
+
+00:21:12.580 --> 00:21:13.520
+Następnie dostosuj reguły
+
+00:21:13.520 --> 00:21:14.640
+w oparciu o rzeczywiste potrzeby
+
+00:21:14.640 --> 00:21:15.340
+Twojej aplikacji.
+
+00:21:15.580 --> 00:21:16.940
+Zestaw skalowalny maszyn wirtualnych
+
+00:21:16.940 --> 00:21:18.100
+przekształca oddzielne komputery
+
+00:21:18.100 --> 00:21:18.820
+w zarządzaną pulę,
+
+00:21:18.920 --> 00:21:19.820
+w której platforma Azjur
+
+00:21:19.820 --> 00:21:20.720
+może dodawać, usuwać
+
+00:21:20.720 --> 00:21:22.100
+i zastępować pasujące instancje
+
+00:21:22.100 --> 00:21:22.820
+maszyn wirtualnych
+
+00:21:22.820 --> 00:21:23.780
+bez konieczności ręcznego
+
+00:21:23.780 --> 00:21:24.620
+przebudowywania grupy.
+
+00:21:24.780 --> 00:21:26.020
+Podsumowanie, kolejny cenny
+
+00:21:26.020 --> 00:21:26.740
+fragment wiedzy.
+
+00:21:26.940 --> 00:21:27.540
+Na czym więc polega
+
+00:21:27.540 --> 00:21:28.360
+główna idea zestawów
+
+00:21:28.360 --> 00:21:29.460
+skalowania maszyn wirtualnych?
+
+00:21:29.640 --> 00:21:30.460
+Dzięki temu, gdy masz wiele
+
+00:21:30.460 --> 00:21:31.520
+identycznych serwerów aplikacji
+
+00:21:31.520 --> 00:21:32.180
+i musisz obsługiwać
+
+00:21:32.180 --> 00:21:32.960
+zmienne zapotrzebowanie
+
+00:21:32.960 --> 00:21:33.840
+bez konieczności zarządzania
+
+00:21:33.840 --> 00:21:35.060
+każdą maszyną wirtualną osobno,
+
+00:21:35.140 --> 00:21:35.960
+oszczędzasz czas i nerwy.
+
+00:21:36.160 --> 00:21:36.800
+Subskrybuj podcast
+
+00:21:36.800 --> 00:21:37.960
+na swojej ulubionej platformie,
+
+00:21:38.040 --> 00:21:39.060
+a następnie obejrzyj odcinek
+
+00:21:39.060 --> 00:21:40.300
+o usłudze Azjur Load Balancer.
+
+00:21:40.560 --> 00:21:42.020
+Zobaczysz, jak jeden adres publiczny
+
+00:21:42.020 --> 00:21:43.200
+kieruje ruch do odpowiedniego,
+
+00:21:43.320 --> 00:21:44.100
+sprawnego serwera.

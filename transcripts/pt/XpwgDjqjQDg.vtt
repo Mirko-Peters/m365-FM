@@ -1,0 +1,802 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:06.230
+Bem-vindo ao podcast M305FM, onde exploramos as pessoas, ideias e tecnologias que moldam o futuro do trabalho.
+
+00:00:06.910 --> 00:00:08.770
+Por que seu roteador doméstico já está fazendo subrede?
+
+00:00:09.370 --> 00:00:15.430
+Seu roteador Wi-Fi doméstico tem feito subredes esse tempo todo e ninguém te contou que cada dispositivo em sua rede fica dentro de um bloco de 200 em sua rede.
+
+00:00:15.770 --> 00:00:17.770
+Esse bloco é o que as pessoas querem dizer quando falam em subrede.
+
+00:00:18.210 --> 00:00:24.170
+Você pode pensar que subrede não tem nada a ver com o seu trabalho, mas no momento em que cria uma rede virtual no Azure, você mesmo digita um desses intervalos.
+
+00:00:24.990 --> 00:00:29.230
+A verdadeira tensão aqui é que a ideia é simples, mas a anotação é a única coisa que assusta as pessoas.
+
+00:00:29.230 --> 00:00:35.670
+Ao final você lerá algo como 10.024 e saberá exatamente o que significa e conhecerá o erro que corrompe redes híbridas.
+
+00:00:36.570 --> 00:00:39.230
+Então antes de chegarmos perto do Azure, olhe para a caixa que está no seu corredor.
+
+00:00:40.070 --> 00:00:46.730
+Seu roteador doméstico distribui endereços que começam com os mesmos números, algo como 198, que são 68.1, e dá a cada dispositivo seu próprio final.
+
+00:00:46.990 --> 00:00:50.410
+Seu laptop pega um, seu celular pega um, a impressora pega um e a televisão pega um.
+
+00:00:51.170 --> 00:00:54.450
+Juntos esses endereços formam um bloco de 256, esse bloco é uma subrede.
+
+00:00:54.450 --> 00:01:01.330
+Subrede é a prática de pegar um grande bloco de endereços e reservar um bloco menor para um grupo de dispositivos, e essa é a ideia central.
+
+00:01:01.970 --> 00:01:08.710
+Uma empresa pode dar um bloco para os laptops, outro para os celulares, um terceiro para o armazenamento e um quarto para as câmeras, com os convidados no Wi-Fi recebendo o seu próprio.
+
+00:01:09.950 --> 00:01:12.610
+Cada um deles é uma subrede, e cada um é uma fatia de algo maior.
+
+00:01:13.530 --> 00:01:17.490
+Importa para tudo o que se segue é que um bloco tem um tamanho, e é nesse tamanho que as pessoas se perdem.
+
+00:01:17.490 --> 00:01:22.650
+Você não pode simplesmente escolher qualquer endereço de início e fim que desejar, porque um bloco precisa se alinhar a certos limites.
+
+00:01:23.030 --> 00:01:25.590
+E a notação que descreve esses limites é o que vamos decodificar a seguir.
+
+00:01:26.370 --> 00:01:28.250
+Assim que você entende, deixa de parecer um código.
+
+00:01:29.470 --> 00:01:30.490
+Do que é feito o endereço IP?
+
+00:01:31.170 --> 00:01:35.790
+O endereço IPv4 são quatro números separados por pontos, e cada um desses números é chamado de octeto.
+
+00:01:36.450 --> 00:01:43.210
+Um octeto contém 8 bits, e 8 bits podem expressar qualquer valor de 0 a 255, por isso você nunca vê um número maior dentro de um endereço.
+
+00:01:43.210 --> 00:01:54.410
+O motivo de 255 sem o limite é que 8 dígitos binários definidos como um somam 128 mais 64 mais 32 mais 16 mais 8 mais 4 mais 2 mais 1, e esse total é 255 nés 1.
+
+00:01:55.110 --> 00:02:01.850
+Imagine 8 interruptores de luz em uma fileira onde cada interruptor vale o dobro do anterior, e ligar todos os 8 lhe dá o maior valor que o octeto pode conter.
+
+00:02:03.250 --> 00:02:09.590
+4 octetos de 8 bits cada somam 32 bits, e 32 bits de possibilidades resultam em cerca de 4,3 bilhões de endereços.
+
+00:02:09.590 --> 00:02:13.370
+Isso é tudo a internet, e é uma oferta menor do que a maioria das pessoas espera.
+
+00:02:14.270 --> 00:02:15.170
+Detalhe faz o sentido.
+
+00:02:15.950 --> 00:02:20.530
+O único endereço faz dois trabalhos ao mesmo tempo, porque parte dele nomeia a rede e parte nomeia o dispositivo dentro dessa rede.
+
+00:02:21.050 --> 00:02:25.810
+Pegue os 192, 268 e 23 mils em sua própria documentação para iniciantes, que é a microção para iniciantes.
+
+00:02:26.390 --> 00:02:32.690
+E o octeto, os primeiros octetos, 192 pens, descrevem a rede, e o octeto final, 132, descreve o dispositivo.
+
+00:02:33.890 --> 00:02:37.990
+Um segundo número chamado máscara de subrede diz onde a parte da rede termina e a parte do roxo começa.
+
+00:02:37.990 --> 00:02:44.630
+Sem essa máscara, o endereço é apenas 4 números, e você não tem como saber quais dígitos são a rua e quais são o número da casa.
+
+00:02:45.330 --> 00:02:48.650
+Essa divisão importa porque roteadores não memorizam onde cada máquina vive.
+
+00:02:49.530 --> 00:02:55.130
+Um roteador só precisa saber a qual rede um dispositivo pertence, e ele mantém uma tabela de rotas para mover o tráfego em direção a essa rede.
+
+00:02:55.590 --> 00:03:01.250
+Assim que o pacote alcança a rede certa, o último trecho da entrega é direto, por isso a parte da rede de um endereço recebe toda a atenção.
+
+00:03:01.770 --> 00:03:03.270
+Isso também explica porque a máscara não é opcional.
+
+00:03:03.590 --> 00:03:07.330
+A máscara é a folha de instruções que diz quanto do endereço é fixo e quanto é livre.
+
+00:03:07.990 --> 00:03:11.410
+Mude a máscara, você muda quantos dispositivos podem compartilhar uma rede.
+
+00:03:12.030 --> 00:03:18.370
+Mude o suficiente, e duas máquinas lado a lado podem acabar acreditando que vivem em redes diferentes, o que é uma das falhas que vamos resolver depois.
+
+00:03:19.270 --> 00:03:20.670
+O número da barra é apenas um tamanho.
+
+00:03:22.190 --> 00:03:28.530
+Uma máscara de subrede parece um endereço, 4 números com pontos entre eles, e a mais comum é 255.0.
+
+00:03:28.530 --> 00:03:31.870
+Para lê-la, você a compara com o endereço acima dela.
+
+00:03:32.190 --> 00:03:35.890
+Onde a máscara mostra um 255, a parte correspondente do endereço está travada com uma rede.
+
+00:03:36.330 --> 00:03:38.930
+Onde ela mostra um 0, a parte correspondente está livre para host.
+
+00:03:39.550 --> 00:03:41.690
+Agora, 250 em binário são 8 uns.
+
+00:03:41.950 --> 00:03:47.490
+Então, 255 e 5.255.0 é, na verdade, 24 uns seguidos por 8 zeros.
+
+00:03:48.490 --> 00:03:52.290
+Conte esses uns e você obtém um atalho que todos usam, que é uma barra seguida pelo número de uns.
+
+00:03:52.290 --> 00:03:57.930
+É por isso que 255, 85, 55, 0 e 24 são a mesma coisa de duas maneiras diferentes.
+
+00:03:58.530 --> 00:04:01.630
+O número da barra é um tamanho, e nada mais misterioso do que isso.
+
+00:04:02.230 --> 00:04:04.950
+1,24 trava 24 bits para a rede e libera os últimos 8.
+
+00:04:05.470 --> 00:04:07.550
+Portanto, o bloco contém 256 endereços.
+
+00:04:08.110 --> 00:04:11.450
+1,23 trava 23 bits e libera 9, o que lhe dá 512 endereços.
+
+00:04:12.150 --> 00:04:16.670
+1,16 trava 16 bits e libera 16, o que lhe dá 65 e libera 6 endereços.
+
+00:04:16.670 --> 00:04:23.750
+Na extremidade menor, 1,29 te dá 8 endereços e 1,32 é uma única máquina enquanto 1,0 cobre toda a internet.
+
+00:04:24.930 --> 00:04:26.570
+Uma coisa sobre um bloco pega quase todo mundo.
+
+00:04:27.510 --> 00:04:32.230
+O primeiro endereço é o de rede e o último é o de broadcast e nenhum deles pode ser atribuído a um dispositivo.
+
+00:04:33.230 --> 00:04:37.670
+Isso significa que 1,24 contém 256 endereços e apenas 254 são utilizáveis,
+
+00:04:37.770 --> 00:04:40.150
+porque dois endereços em cada bloco já estão reservados antes de começar.
+
+00:04:40.590 --> 00:04:43.490
+Esse é o primeiro ponto, onde a aritmética de um iniciante falha não será a última.
+
+00:04:43.490 --> 00:04:46.730
+Existe uma exceção honesta, porque regras como esta sempre tem uma.
+
+00:04:47.530 --> 00:04:51.690
+Links ponto a ponto modernos entre dois roteadores usam um 31, que são apenas dois endereços,
+
+00:04:51.810 --> 00:04:54.470
+e a reserva antiga é descartada para que ambos possam ser usados.
+
+00:04:55.630 --> 00:04:58.710
+Para tudo que o iniciante toca, o primeiro e último endereço permanecem reservados.
+
+00:04:59.190 --> 00:05:02.210
+Um bloco tem que começar onde começa, porque o tamanho ponto e partida estão interligados.
+
+00:05:03.010 --> 00:05:05.990
+Um bloco de 256 só pode começar em um múltiplo de 256.
+
+00:05:06.210 --> 00:05:09.050
+Um bloco de 64 só pode começar em um múltiplo de 64.
+
+00:05:09.210 --> 00:05:09.950
+E assim por diante.
+
+00:05:09.950 --> 00:05:16.550
+Você não pode ter um bloco que vai de 192.68.1.5 a 192.68.1.137,
+
+00:05:16.590 --> 00:05:17.910
+porque esses limites não se alinham.
+
+00:05:18.590 --> 00:05:22.130
+Esta é a regra que faz a subrede parecer arbitrária até que o padrão apareça.
+
+00:05:22.410 --> 00:05:23.410
+E o padrão é apenas dobrar.
+
+00:05:23.890 --> 00:05:26.210
+Guarde esse número de 254, que ele está prestes a ficar menor.
+
+00:05:27.050 --> 00:05:30.990
+Ao construir essa rede na nuvem, a plataforma retira alguns endereços adicionais,
+
+00:05:31.110 --> 00:05:34.550
+e vale a pena entender o motivo de dividirmos uma rede.
+
+00:05:34.550 --> 00:05:38.330
+Agora chegamos à questão por trás de tudo isso, que é porque alguém se dá ao trabalho.
+
+00:05:38.950 --> 00:05:42.590
+Se um bloco único e simples de endereços funciona, deve haver uma razão para dividi-lo em partes menores.
+
+00:05:43.070 --> 00:05:43.650
+Pense pelo ruído.
+
+00:05:44.130 --> 00:05:46.190
+Quando o dispositivo se compartilha em uma rede, eles ouvem os outros.
+
+00:05:46.510 --> 00:05:50.850
+Então, uma máquina que fala constantemente compete por atenção com todos os outros dispositivos naquele bloco.
+
+00:05:51.450 --> 00:05:55.830
+Isso pode ser um servidor de backup, uma impressora com problemas ou um telefone sincronizando fotos a tarde toda.
+
+00:05:56.670 --> 00:05:58.850
+Divida a rede e o ruído permanece dentro do seu próprio grupo.
+
+00:05:58.850 --> 00:05:59.850
+A separação
+
+00:05:59.850 --> 00:06:03.270
+Se o Wi-Fi de visitantes e o servidor de arquivos estiverem no mesmo bloco,
+
+00:06:03.450 --> 00:06:05.990
+um dispositivo de visitante pode tentar acessar o servidor de arquivos diretamente.
+
+00:06:06.430 --> 00:06:09.530
+Coloque-os em blocos separados e o acesso entre eles se torna um ato deliberado,
+
+00:06:09.670 --> 00:06:13.750
+em vez de um acidente, que é a propriedade que você quer para telefones, câmeras e máquinas que lidam com dinheiro.
+
+00:06:14.650 --> 00:06:16.370
+E há a simples questão de manter as coisas gerenciáveis.
+
+00:06:17.090 --> 00:06:20.990
+Distribuir blocos separados e anotá-los é mais fácil do que rastrear uma pilha enorme de endereços.
+
+00:06:21.610 --> 00:06:24.310
+Quando um novo escritório abre, você dá a ele um bloco, em vez de reprojetar tudo.
+
+00:06:24.930 --> 00:06:27.070
+Existe mais uma peça que você precisa, ela se chama Gateway Padre.
+
+00:06:27.070 --> 00:06:31.590
+Quando seu dispositivo quer falar com algo fora de seu próprio bloco, ele não grita no vazio.
+
+00:06:32.430 --> 00:06:34.770
+Ele entrega o tráfego ao roteador e o roteador o encaminha.
+
+00:06:35.870 --> 00:06:38.390
+Seu dispositivo descobre se o destino é local ou remoto,
+
+00:06:38.490 --> 00:06:40.930
+comparando seu próprio endereço e máscara com o destino,
+
+00:06:41.050 --> 00:06:43.490
+que é a mesma máscara de que falamos o tempo todo.
+
+00:06:44.310 --> 00:06:45.290
+Máscara não é apenas uma formalidade.
+
+00:06:45.630 --> 00:06:50.350
+Ela decide milhares de vezes por minuto se um dispositivo fala diretamente com seu vizinho ou passa pelo Gateway.
+
+00:06:50.910 --> 00:06:54.850
+Essa decisão também é o motivo pelo qual uma máscara incorreta pode fazer uma máquina alcançar o outro lado do mundo,
+
+00:06:54.930 --> 00:06:56.530
+enquanto falha ou acessar a impressora na sala ao lado.
+
+00:06:57.670 --> 00:07:02.010
+Agora que a razão da divisão está clara, a aritmética por trás dela acaba sendo mais simples do que parece.
+
+00:07:03.970 --> 00:07:04.650
+Matemática sem medo.
+
+00:07:05.250 --> 00:07:07.730
+Esta é a parte onde a maioria das explicações perde as pessoas,
+
+00:07:07.890 --> 00:07:09.910
+então a versão mais curta possível é a que vale a pena.
+
+00:07:11.090 --> 00:07:15.110
+Subnetting significa pegar bits emprestados da parte de host de um endereço e dá-los à parte de rede.
+
+00:07:15.110 --> 00:07:20.690
+E cada bit que você empresta dobra o número de redes, enquanto reduz pela metade o número de dispositivos que cada uma pode comportar.
+
+00:07:21.610 --> 00:07:23.710
+Veja o próprio exemplo prático da Microsoft, que é claro.
+
+00:07:24.930 --> 00:07:29.010
+Comece com um bloco de 256 endereços e aplique a máscara 255 em 252.
+
+00:07:29.010 --> 00:07:33.150
+Esse último octeto é 110 mil em binário, então você emprestou 2 bits.
+
+00:07:33.950 --> 00:07:38.830
+2 bits emprestados dão a você 4 redes, e os 6 bits restantes dão a cada rede 62 endereços utilizáveis,
+
+00:07:38.910 --> 00:07:41.390
+já que o primeiro e o último endereço de cada uma são reservados.
+
+00:07:41.390 --> 00:07:47.190
+Você transformou um bloco de 256 em 4 blocos de 64, e cada um desses quadros lhe dá 62 dispositivos.
+
+00:07:47.810 --> 00:07:51.490
+Nada foi adicionado e nada foi perdido, porque você simplesmente traçou novas cercas dentro de um mesmo campo.
+
+00:07:51.830 --> 00:07:52.650
+Agora coloque isso em prática.
+
+00:07:53.150 --> 00:07:57.290
+Imagine um pequeno escritório com 50 pessoas hoje em um plano, para abrir uma segunda unidade no próximo ano.
+
+00:07:57.770 --> 00:08:00.670
+Você poderia escolher um bloco com um porte de 50 dispositivos e seguir com seu dia.
+
+00:08:01.350 --> 00:08:05.010
+Superar sua faixa mais tarde significa renumerar máquinas, e renumerar máquinas é uma tarde perdida,
+
+00:08:05.070 --> 00:08:07.810
+então escolha um bloco com espaço de sobra e evite isso completamente.
+
+00:08:07.810 --> 00:08:12.570
+Duas coisas valem a pena lembrar, porque juntas elas cobrem a maioria das situações reais.
+
+00:08:13.190 --> 00:08:18.370
+A contagem utilizável em um bloco é o tamanho do bloco menos 2, e os tamanhos dos blocos sempre dobram.
+
+00:08:18.870 --> 00:08:22.650
+Ou seja, 8, 16, 32, 64, 128, 256 e assim por diante.
+
+00:08:23.130 --> 00:08:25.870
+Se você consegue dobrar um número e subtrair dois, você consegue dimensionar uma rede.
+
+00:08:26.410 --> 00:08:27.690
+O truque todo cabe em uma única frase.
+
+00:08:28.050 --> 00:08:31.970
+Um número de barra maior significa uma rede menor, e um número de barra menor significa uma rede maior.
+
+00:08:32.470 --> 00:08:35.630
+Uma rede 25 é metade de uma 24, uma 26 é metade de uma 25,
+
+00:08:35.630 --> 00:08:38.610
+e cada passo nessa lista dobra um número de dispositivos que você pode acomodar.
+
+00:08:39.310 --> 00:08:42.150
+Essa é toda aritmética, e não há nenhuma camada oculta por baixo disso.
+
+00:08:42.870 --> 00:08:45.610
+A parte que confunde as pessoas é a anotação, e não o conceito,
+
+00:08:45.690 --> 00:08:48.670
+o que os primeiros arquitetos da internet descobriram da maneira mais difícil.
+
+00:08:50.510 --> 00:08:52.490
+Para onde as classes foram e por que essa ideia ressurgiu?
+
+00:08:53.010 --> 00:08:55.310
+Pouco de história explica por que essa anotação existe.
+
+00:08:56.010 --> 00:09:01.070
+O plano original para endereços veio de um documento de 1981, chamado RFC 791, que dividiu-os em classes.
+
+00:09:01.070 --> 00:09:06.670
+A classe A usava o primeiro arquiteto para a rede, e distribuía cerca de 16 milhões de endereços de uma vez.
+
+00:09:07.590 --> 00:09:11.670
+Usava os dois primeiros arquitetos e distribuía 65.536 endereços.
+
+00:09:12.130 --> 00:09:15.130
+A classe C usava os três primeiros arquitetos e distribuía 256.
+
+00:09:15.810 --> 00:09:18.910
+Lê esses três tamanhos novamente, porque o problema está escondido à vista de todos.
+
+00:09:19.490 --> 00:09:25.250
+Você podia obter 16 milhões de endereços 65.556 ou 256, se não havia nada entre eles.
+
+00:09:25.250 --> 00:09:31.630
+Uma empresa que precisasse de alguns milhares de endereços tinha que aceitar 65.056 e desperdiçar a maioria,
+
+00:09:31.790 --> 00:09:33.930
+enquanto uma que precisasse de 40 recebia 256.
+
+00:09:35.670 --> 00:09:38.750
+Multiplique esse desperdício por toda a internet e você esgotará o suprimento rapidamente.
+
+00:09:39.170 --> 00:09:41.910
+Cerca de 4,3 bilhões de endereços é tudo o que sempre existiu,
+
+00:09:42.170 --> 00:09:44.610
+e o sistema de classes os gastava como se a fonte nunca fosse secar.
+
+00:09:45.050 --> 00:09:46.430
+O mundo das redes descartou as classes.
+
+00:09:46.430 --> 00:09:51.890
+Uma especificação chamada RFC-1519, publicada em setembro de 1993,
+
+00:09:52.410 --> 00:09:56.150
+introduziu o roteamento interdomínio sem classe, que todos hoje abreviamos como CIDR.
+
+00:09:57.110 --> 00:10:00.790
+O CIDR eliminou os tamanhos fixos e permitiu que um bloco tivesse qualquer tamanho que fosse uma potência de 2.
+
+00:10:01.270 --> 00:10:06.450
+Tanto 8, 16, 32, 128, 256, 512 e valores superiores são todos válidos.
+
+00:10:07.530 --> 00:10:11.290
+Essa única mudança é o motivo pelo qual uma rede moderna pode ser dimensionada sob medida,
+
+00:10:11.470 --> 00:10:13.110
+em vez de ser forçada na caixa grande, mas...
+
+00:10:13.110 --> 00:10:16.350
+Também por isso que você pode solicitar um bloco com os endereços de que precisa ser um único a mais.
+
+00:10:16.710 --> 00:10:17.630
+Há uma herança real aqui.
+
+00:10:18.050 --> 00:10:21.790
+Algumas organizações ainda possuem blocos enormes que foram distribuídos sob o antigo sistema,
+
+00:10:21.910 --> 00:10:25.390
+e documentações mais antigas ainda mencionam a classe C, mesmo que as classes já tenham acabado há muito tempo.
+
+00:10:25.670 --> 00:10:27.650
+Você encontrará ambos e agora saberá o porquê.
+
+00:10:28.610 --> 00:10:31.390
+Subredes na vida real, no seu escritório, na sua casa, na sua VPN.
+
+00:10:32.170 --> 00:10:36.030
+Já chega de teoria, porque é aqui que você a encontra, começando pelo lugar onde você está sentado agora.
+
+00:10:36.830 --> 00:10:40.170
+Seu roteador doméstico provavelmente transmite duas redes, uma para você e outra para visitantes,
+
+00:10:40.170 --> 00:10:41.930
+e essa rede de visitantes é um bloco separado.
+
+00:10:42.650 --> 00:10:46.330
+É o motivo pelo qual um visitante pode acessar a internet sem conseguir ver sua impressora, seu laptop,
+
+00:10:46.430 --> 00:10:48.310
+ou a pasta que você deixou compartilhada por acidente.
+
+00:10:48.770 --> 00:10:50.110
+Um escritório faz isso em uma escala maior.
+
+00:10:50.570 --> 00:10:53.890
+Máquinas da equipe ficam em um bloco, telefones em outro, câmeras de segurança em um terceiro,
+
+00:10:53.930 --> 00:10:55.950
+e o acesso de visitantes em outro lugar completamente diferente.
+
+00:10:56.350 --> 00:10:57.310
+A questão não é organização.
+
+00:10:57.730 --> 00:11:01.270
+O ponto é que uma câmera com uma senha padrão não pode navegar até o servidor financeiro,
+
+00:11:01.330 --> 00:11:02.870
+porque os dois não compartilham a mesma rede.
+
+00:11:03.430 --> 00:11:05.630
+Existe uma versão disso no escritório que surpreende as pessoas.
+
+00:11:05.930 --> 00:11:09.630
+Dois departamentos podem compartilhar o mesmo andar e se conectar ao mesmo switch,
+
+00:11:09.710 --> 00:11:12.830
+ainda estando em blocos diferentes, porque um bloco é uma decisão lógica, não física.
+
+00:11:12.830 --> 00:11:16.770
+O cabo não decide onde um dispositivo reside, o endereço e a máscara é que decidem.
+
+00:11:17.130 --> 00:11:19.170
+Agora, vamos ao detalhe que define tudo sobre a nuvem.
+
+00:11:19.770 --> 00:11:22.950
+Quando o seu escritório se conecta a um data center por meio de um link privado,
+
+00:11:23.270 --> 00:11:27.510
+esse link precisa de um bloco de endereços que não entre em conflito com nada que você já usa.
+
+00:11:28.010 --> 00:11:31.470
+Duas redes em uma mesma faixa são como duas famílias compartilhando o mesmo endereço residencial,
+
+00:11:31.550 --> 00:11:32.830
+o carteiro não sabe em qual porta bater.
+
+00:11:33.350 --> 00:11:35.970
+Essa é uma regra que parece pequena, mas causa enormes dores de cabeça depois,
+
+00:11:36.090 --> 00:11:37.310
+e veremos exatamente como em um minuto.
+
+00:11:37.310 --> 00:11:40.010
+A verdade é que em casa você não precisa gerenciar nada disso.
+
+00:11:40.790 --> 00:11:42.730
+Seu roteador vem com configurações padrão sensatas,
+
+00:11:42.810 --> 00:11:44.570
+e para a maioria das pessoas essa é a resposta certa.
+
+00:11:44.990 --> 00:11:46.630
+No entanto, no momento em que você cria algo na nuvem,
+
+00:11:46.750 --> 00:11:49.090
+os padrões deixam de ser invisíveis e as escolhas passam a ser suas,
+
+00:11:49.210 --> 00:11:50.250
+e as escolhas passam a ser suas.
+
+00:11:50.430 --> 00:11:51.490
+Essa é a mudança que vale a pena notar.
+
+00:11:51.850 --> 00:11:53.310
+Em casa, outra pessoa decide por você.
+
+00:11:53.870 --> 00:11:55.870
+Na nuvem, você decide e depois lida com as consequências.
+
+00:11:56.270 --> 00:11:58.530
+A maior parte dos problemas que as pessoas sentem na rede Azure
+
+00:11:58.530 --> 00:12:01.690
+remonta a uma faixa de endereços que alguém escolheu expressos durante uma primeira implantação.
+
+00:12:02.310 --> 00:12:02.890
+Subrede no Azure.
+
+00:12:02.890 --> 00:12:04.930
+O Azure é onde isso deixa de ser abstrato.
+
+00:12:04.930 --> 00:12:07.450
+Uma rede virtual é uma rede que você define por software,
+
+00:12:07.690 --> 00:12:09.890
+e a qual você atribui uma faixa de endereço privado ao criá-la.
+
+00:12:10.250 --> 00:12:12.230
+O Azure usa as faixas privadas padrão para isso,
+
+00:12:12.350 --> 00:12:20.450
+que são 10.0.08, 172.0.0 PUDSIS e 192.68.0.0 PUDSIS e SIV.
+
+00:12:21.030 --> 00:12:22.910
+E essas faixas são reservadas para uso privado,
+
+00:12:22.970 --> 00:12:24.710
+para que nunca entre em conflito com a internet pública.
+
+00:12:25.210 --> 00:12:26.210
+Uma vez que você tem essa faixa,
+
+00:12:26.270 --> 00:12:28.750
+você cria subredes a partir dela da mesma forma que criamos blocos anteriormente.
+
+00:12:28.870 --> 00:12:31.850
+Eu uso as máscaras e os números após a barra que já cobrimos,
+
+00:12:32.190 --> 00:12:33.290
+e a aritmética não muda.
+
+00:12:33.290 --> 00:12:36.110
+A única coisa que muda é onde você insere os dados,
+
+00:12:36.230 --> 00:12:38.530
+pois agora eles vão para um portal ou um modelo em vez de um roteador.
+
+00:12:39.030 --> 00:12:41.110
+Pela contagem que prometi que diminuiria, realmente diminui no Azure,
+
+00:12:41.190 --> 00:12:42.310
+e esse número pega todos de surpresa.
+
+00:12:43.110 --> 00:12:45.090
+O Azure reserva 5 endereços em cada subrede.
+
+00:12:45.530 --> 00:12:46.790
+O primeiro é o identificador de rede,
+
+00:12:46.950 --> 00:12:48.070
+o segundo é o gateway padrão,
+
+00:12:48.210 --> 00:12:50.910
+o terceiro e o quarto são usados para o DNS interno do Azure,
+
+00:12:51.130 --> 00:12:52.410
+e o último é o endereço de broadcast.
+
+00:12:53.550 --> 00:12:55.870
+São 5 endereços perdidos antes mesmo de você atribuir um ícone.
+
+00:12:55.870 --> 00:12:59.590
+O Bunch 4 que te dava 254 endereços utilizáveis em casa,
+
+00:12:59.690 --> 00:13:00.710
+no Azure te dá 251.
+
+00:13:01.430 --> 00:13:04.130
+É um bloco de 256 e de qualquer forma apenas 3 dispositivos.
+
+00:13:04.550 --> 00:13:06.470
+Se reduzir o tamanho, os números diminuem rápido,
+
+00:13:06.570 --> 00:13:08.410
+porque a menor subrede que o Azure suporta é um 29,
+
+00:13:08.910 --> 00:13:10.850
+que te deixa com 3 endereços utilizáveis.
+
+00:13:11.810 --> 00:13:14.530
+O próprio exemplo de 3 camadas da Microsoft torna isso com...
+
+00:13:14.530 --> 00:13:17.970
+Servidores web ficam em 10.0.1.024,
+
+00:13:18.310 --> 00:13:20.130
+a lógica de aplicação em 10.0.024,
+
+00:13:20.450 --> 00:13:22.390
+e a camada de dados em 10.024,
+
+00:13:22.670 --> 00:13:24.590
+e a camada de dados em 10.024.
+
+00:13:25.670 --> 00:13:26.910
+Isso te dá 3 subredes,
+
+00:13:26.990 --> 00:13:28.350
+cada uma com suas regras de tráfego,
+
+00:13:28.430 --> 00:13:31.450
+para que a camada de dados aceite conexões apenas da camada de aplicação.
+
+00:13:32.810 --> 00:13:34.110
+E aqui está o erro mencionado no início.
+
+00:13:34.570 --> 00:13:36.490
+Se o intervalo escolhido para a sua rede virtual
+
+00:13:36.490 --> 00:13:38.490
+sobrepor o intervalo que seu escritório já usa,
+
+00:13:38.650 --> 00:13:39.470
+o roteamento falha.
+
+00:13:39.650 --> 00:13:41.210
+O tráfego pode ir para o destino errado
+
+00:13:41.210 --> 00:13:43.630
+ou simplesmente desaparecer sem nenhuma mensagem de erro.
+
+00:13:43.630 --> 00:13:45.190
+E localizar isso é difícil,
+
+00:13:45.310 --> 00:13:46.710
+porque nada para estar obviamente quebrado.
+
+00:13:47.690 --> 00:13:50.070
+A orientação da Microsoft é planejar um intervalo grande
+
+00:13:50.070 --> 00:13:52.590
+e subdividi-lo para deixar pelo menos 30% de margem
+
+00:13:52.590 --> 00:13:53.790
+em cada subrede para crescimento
+
+00:13:53.790 --> 00:13:55.590
+e evitar que blocos sobreponham entre ambientes.
+
+00:13:56.350 --> 00:13:59.090
+Alguns serviços do Azure também precisam de uma subrede própria
+
+00:13:59.090 --> 00:14:01.410
+com nome obrigatório e um tamanho mínimo fixo.
+
+00:14:01.470 --> 00:14:03.810
+Por isso, um design real acaba tendo uma subrede de Gateway
+
+00:14:03.810 --> 00:14:06.290
+e uma de Firewall ao lado da sua subrede de carga de trabalho.
+
+00:14:07.370 --> 00:14:09.370
+Isso significa para o Microsoft 365,
+
+00:14:09.370 --> 00:14:12.410
+que nos leva ao Microsoft 365 e aqui serei direto com você.
+
+00:14:12.410 --> 00:14:15.950
+O Microsoft 365 é um serviço ao qual você se conecta pela internet.
+
+00:14:16.310 --> 00:14:17.570
+Não é uma rede que você subdivide,
+
+00:14:17.710 --> 00:14:20.070
+e nada disso é necessário para usar o Teams Outlook ou SharePoint.
+
+00:14:20.630 --> 00:14:22.550
+A própria documentação da Microsoft vai ainda mais...
+
+00:14:22.550 --> 00:14:26.590
+Ela não recomenda o Express Route para o Microsoft 365 na maioria dos casos,
+
+00:14:26.710 --> 00:14:29.070
+porque um circuito privado não é o melhor caminho para a maioria dos clientes
+
+00:14:29.070 --> 00:14:30.990
+e usar um requer autorização da Microsoft.
+
+00:14:31.750 --> 00:14:34.050
+Para a maioria das organizações, a internet é o caminho certo.
+
+00:14:34.690 --> 00:14:36.310
+A subdivisão de rede aparece na rede Azure,
+
+00:14:36.310 --> 00:14:38.550
+por trás de seus aplicativos e na rede do escritório que acessa.
+
+00:14:38.910 --> 00:14:40.670
+Essa é a junção onde esses dois mundos se encontram
+
+00:14:40.670 --> 00:14:41.710
+e é a parte que vale a pena conhecer.
+
+00:14:42.490 --> 00:14:43.950
+O que lembrar é uma pergunta para você.
+
+00:14:44.590 --> 00:14:45.590
+Então aqui está a versão curta.
+
+00:14:46.050 --> 00:14:46.970
+O número após a barra, um taba.
+
+00:14:47.350 --> 00:14:49.450
+O primeiro e o último endereço de um bloco não são utilizáveis.
+
+00:14:50.150 --> 00:14:51.590
+Cinco a mais são reservados no Azure,
+
+00:14:51.690 --> 00:14:54.090
+e é por isso que um 24 te dá 251 endereços lá,
+
+00:14:54.130 --> 00:14:54.990
+em vez de 250 eu cabe.
+
+00:14:55.590 --> 00:14:57.950
+Intervalos sobrepostos são erro que interrompem a conexão
+
+00:14:57.950 --> 00:14:59.230
+entre seu escritório e sua nuvem.
+
+00:14:59.910 --> 00:15:00.930
+Minha pergunta para você é esta.
+
+00:15:01.390 --> 00:15:04.130
+Qual rede no seu mundo ainda é um bloco grande e plano com tudo?
+
+00:15:04.670 --> 00:15:07.290
+Desde impressoras até câmeras compartilhando o mesmo intervalo?
+
+00:15:07.290 --> 00:15:09.910
+Se isso tornou o tópico menos intimidador,
+
+00:15:10.330 --> 00:15:12.170
+inscreva-se no M335FM
+
+00:15:12.170 --> 00:15:15.290
+para dominar as ferramentas e a mentalidade que moldam o futuro do trabalho.
