@@ -1,0 +1,1033 @@
+WEBVTT
+
+00:00:00.060 --> 00:00:02.820
+Was genau können Fremde sehen, wenn sie ihr Unternehmen online betrachten?
+
+00:00:03.340 --> 00:00:07.060
+Sie denken vielleicht an ihre Firmenwebsite, vielleicht ihre öffentliche LinkedIn-Seite und ihre E-Mail-Adresse.
+
+00:00:07.580 --> 00:00:09.200
+Aber das öffentliche Bild ist weitaus größer.
+
+00:00:09.760 --> 00:00:13.980
+Es könnte eine alte Testwebsite sein, die noch online ist, eine vergessene Subdomain eines vergangenen Projekts,
+
+00:00:14.080 --> 00:00:18.740
+ein Cloud-Dienst eines Teams, das längst weitergezogen ist, oder ein öffentlicher Server, den niemand irgendwo notiert hat.
+
+00:00:19.540 --> 00:00:20.660
+Dies sind digitale Türen und Fenster.
+
+00:00:21.100 --> 00:00:24.480
+Sie sind bereits zum Internet hin offen, was bedeutet, dass jeder sie sehen kann, nicht nur ihr IT-Team.
+
+00:00:24.480 --> 00:00:30.760
+Die meisten Sicherheitstools setzen innerhalb ihres Unternehmens an und schützen bekannte Geräte, bekannte Benutzer und bekannte Dateien.
+
+00:00:30.860 --> 00:00:34.300
+Ein Angreifer beginnt jedoch außer. Er benötigt weder ihren Unternehmensplan noch ein Login.
+
+00:00:34.640 --> 00:00:36.180
+Er muss nur nach dem Ausschau halten, was sichtbar ist.
+
+00:00:36.540 --> 00:00:44.280
+Ich bin Mirko Peters von M365.fm und in diesem Wissenshaben schauen wir uns Microsoft Defender External Attack Service Management oder kurz ESM in einfachen Worten an.
+
+00:00:44.780 --> 00:00:48.420
+Sie werden sehen, wie es öffentlich zugängliche Assets findet, warum sich diese Liste mit der Zeit ändert
+
+00:00:48.420 --> 00:00:52.560
+und wie ein kleiner Hinweis, den Sie bereits kennen, zu etwas führen kann, von dessen Existenz Ihr Team nie wusste.
+
+00:00:52.560 --> 00:00:55.200
+Das Problem ist, was man nicht sehen kann, kann man auch nicht absichern.
+
+00:00:55.760 --> 00:00:57.340
+Stellen Sie sich Ihr Unternehmen wie ein Bürogebäude vor.
+
+00:00:57.980 --> 00:01:02.560
+Innen haben Sie vielleicht einen Sicherheitsdienst am Empfang, Mitarbeiterzenausweise, wichtige Räume haben Schlösser,
+
+00:01:03.000 --> 00:01:04.960
+Kameras überwachen den Hauptflug. Das ist ein guter Anfang.
+
+00:01:05.500 --> 00:01:08.800
+Aber jemand, der draußen herumläuft, findet vielleicht einen Seiteneingang, den niemand kontrolliert.
+
+00:01:09.360 --> 00:01:11.820
+Vielleicht gehörte er zum alten Team oder ein Auftragnehmer nutzt ihn vor Jahren.
+
+00:01:12.460 --> 00:01:14.240
+Das Schild ist verblasst, aber die Tür lässt sich immer noch öffnen.
+
+00:01:14.720 --> 00:01:16.060
+Die Online-Sicherheit hat dasselbe Problem.
+
+00:01:16.640 --> 00:01:21.120
+Ihr IT-Team führt möglicherweise eine Liste mit Laptops, Benutzerkonten, zugelassenen Anwendungen und Firmen und Servern.
+
+00:01:21.120 --> 00:01:23.980
+Das Marketing-Team führt eine separate Liste von Websites.
+
+00:01:24.580 --> 00:01:26.160
+Ein Cloud-Team verfolgt seine eigenen Dienste.
+
+00:01:26.780 --> 00:01:29.020
+Ein Lieferant betreibt eine weitere öffentliche Seite für eine Kampagne.
+
+00:01:29.320 --> 00:01:30.560
+Jede Liste für sich kann korrekt sein.
+
+00:01:31.060 --> 00:01:32.960
+Die Probleme beginnen in den Lücken zwischen diesen Listen.
+
+00:01:33.720 --> 00:01:35.660
+Ein Projekt endet, aber die Testseite bleibt online.
+
+00:01:36.180 --> 00:01:39.280
+Jemand erstellt eine Subdomain für ein kurzfristiges Event und verwirrt sie zu entfernen.
+
+00:01:40.020 --> 00:01:44.000
+Eine öffentliche IP-Adresse wechselt von einem Dienst zum nächsten, während die alten Einträge nie geändert werden.
+
+00:01:44.520 --> 00:01:48.460
+Ein Zertifikat erreicht sein Ablaufdatum und plötzlich fällt eine Website aus, wenn Kunden sie nutzen wollen.
+
+00:01:48.460 --> 00:01:53.420
+Im Internet ist es egal, ob der Dienst zum Marketing, zu IT, zu einem Entwickler oder einem externen Lieferanten gehört.
+
+00:01:53.980 --> 00:01:57.380
+Wenn er auf eine Anfrage aus dem öffentlichen Internet reagiert, kann er Aufmerksamkeit erregen.
+
+00:01:57.500 --> 00:01:59.820
+Und Angreifer müssen nicht erst in ihr Büro einbrechen, um ihn zu finden.
+
+00:02:00.440 --> 00:02:03.800
+Sie können öffentliche Datensätze durchsuchen, Domänennamen und Website-Details prüfen,
+
+00:02:04.060 --> 00:02:07.580
+sowie Zertifikate, öffentliche IP-Adressen und Dienste untersuchen, die im Internet reagieren.
+
+00:02:08.080 --> 00:02:10.200
+Sie erstellen ein Bild aus Hinweisen, die bereits sichtbar waren.
+
+00:02:10.420 --> 00:02:12.680
+Sie haben wahrscheinlich selbst schon einmal eine kleine Version davon gesehen.
+
+00:02:12.680 --> 00:02:16.560
+Sie suchen nach Ihrem Firmennamen und finden eine alte Seite, die immer noch in den Ergebnissen erscheint.
+
+00:02:16.940 --> 00:02:21.140
+Vielleicht ist dort eine Telefonnummer aufgeführt, die niemand mehr benutzt oder es wird auf ein Produkt verwiesen, das nicht mehr existiert.
+
+00:02:21.740 --> 00:02:24.640
+Für ein Sicherheitsteam kann das Gleiche mit weitaus technischeren Elementen passieren.
+
+00:02:25.240 --> 00:02:29.620
+Eine Domäne kann zu einer Subdomäne führen, die auf einen Host verweist, der einen öffentlichen Dienst offenlegen kann.
+
+00:02:30.080 --> 00:02:31.800
+Nichts davon bedeutet automatisch, dass ein Problem vorliegt.
+
+00:02:32.200 --> 00:02:37.420
+Öffentliche Websites müssen öffentlich sein, E-Mail-Systeme müssen Nachrichten empfangen und Fernzugriffe haben vielleicht ihre Berechtigungen.
+
+00:02:38.100 --> 00:02:39.260
+Das Problem sind Eigentumsverhältnisse.
+
+00:02:39.260 --> 00:02:41.260
+Kann Ihnen jemand sagen, wem diese Asset gehört?
+
+00:02:41.700 --> 00:02:42.920
+Wissen Sie, warum es öffentlich ist?
+
+00:02:43.360 --> 00:02:44.140
+Wird es noch benötigt?
+
+00:02:44.480 --> 00:02:47.140
+Und wenn eine Schwachstelle auftritt, weiß die richtige Person, dass sie diese beheben muss.
+
+00:02:47.760 --> 00:02:50.520
+Das wird schwieriger, weil der öffentliche Fußabdruck eines Unternehmens niemals stillsteht.
+
+00:02:51.300 --> 00:02:57.060
+Leute starten neue Websites, Teams testen Cloud-Dienste, Unternehmen kaufen andere Firmen, Anbieter erstellen Portale und Entwickler bauen Testsysteme.
+
+00:02:58.020 --> 00:03:01.760
+Dann wechseln Leute den Job, Projekte werden geschlossen und der ursprüngliche Grund für ein Asset entfällt.
+
+00:03:02.660 --> 00:03:04.040
+Das wird oft als Schatten-IT bezeichnet.
+
+00:03:04.040 --> 00:03:09.460
+Schatten-IT bezeichnet ein Tool, einen Dienst oder ein System, das außerhalb der offiziellen Unternehmensliste betrieben wird.
+
+00:03:10.000 --> 00:03:11.240
+Es kommt nicht immer von schlechten Entscheidungen.
+
+00:03:11.660 --> 00:03:13.340
+Oft musste jemand einfach schnell seine Arbeit erledigen.
+
+00:03:13.980 --> 00:03:16.520
+Aber wenn niemand weiß, dass es existiert, prüft auch niemand, ob es sicher ist.
+
+00:03:17.100 --> 00:03:19.980
+Daher kann eine jährliche Tabelle öffentlicher Assets sehr schnell veralten.
+
+00:03:20.540 --> 00:03:24.620
+Die alte Methode beruhte darauf, jedes Team zu befragen, die Antworten zu sammeln und zu hoffen, dass nichts übersehen wurde.
+
+00:03:24.620 --> 00:03:27.540
+Das gibt Ihnen einen internen Blick, beweist aber nicht, was das Internet tatsächlich sehen kann.
+
+00:03:28.180 --> 00:03:30.380
+Microsoft Defender EISM setzt aus der anderen Richtung an.
+
+00:03:31.180 --> 00:03:34.420
+Es beginnt mit einem kleinen Hinweis auf Ihr Unternehmen und folgt dann der öffentlichen Spur nach außen.
+
+00:03:35.100 --> 00:03:44.160
+Was Microsoft Defender EISM eigentlich ist, Microsoft Defender External Attack Surface Management, ist der Microsoft-Dienst zum Finden, Kartieren und Überwachen der Teile Ihres Unternehmens, die dem öffentlichen Internet zugewandt sind.
+
+00:03:44.880 --> 00:03:46.820
+Das sind eine Menge Informationen, also lassen Sie es uns einfach erklären.
+
+00:03:47.640 --> 00:03:51.920
+Extern bedeutet außerhalb Ihres Firmennetzwerks, im öffentlichen Internet, wo es jeder sehen kann.
+
+00:03:51.920 --> 00:03:57.940
+Angriffsfläche bezieht sich auf jeden öffentlichen Punkt, den jemand oder etwas erreichen, untersuchen oder missbrauchen könnte.
+
+00:03:58.520 --> 00:04:03.300
+Und Management bedeutet, dieses Bild auf dem neuesten Stand zu halten, damit Ihr Team es überprüfen und handeln kann, wenn etwas Aufmerksamkeit erfordert.
+
+00:04:03.740 --> 00:04:08.340
+Setzt man diese drei Wörter zusammen, bietet Ihnen EISM eine Außenansicht des öffentlichen Fußabdrucks Ihres Unternehmens.
+
+00:04:08.720 --> 00:04:11.220
+Stellen Sie sich einen Immobilienprüfer vor, der an einer Reihe von Geschäftsern entlang geht.
+
+00:04:11.520 --> 00:04:13.980
+Er betritt nicht jeden Raum und liest nicht jedes Dokument darin.
+
+00:04:14.460 --> 00:04:17.080
+Stattdessen prüft er nur die von der Straße aus sichtbaren Teile.
+
+00:04:17.520 --> 00:04:21.600
+Welche Eingänge existieren, welche Schilder auf das Unternehmen hinweisen, welche Fenster kaputt sind.
+
+00:04:21.920 --> 00:04:25.420
+Und welche alten Lagertüren zwar ein Schloss haben, für die sich aber niemand zuständig fühlt.
+
+00:04:26.320 --> 00:04:27.980
+Defender RSM funktioniert online auf die gleiche Weise.
+
+00:04:28.300 --> 00:04:32.340
+Es kann Domänen und Subdomänen wie kontos.com und events.kontos.com finden.
+
+00:04:32.740 --> 00:04:35.920
+Hosts identifizieren also benannte Systeme, die mit diesen Adressen verbunden sind.
+
+00:04:36.300 --> 00:04:40.760
+Und öffentliche IP-Adressen, Webseiten, Zertifikate sowie Internetdienste abbilden, die mit Ihrem Unternehmen verknüpft sind.
+
+00:04:41.380 --> 00:04:42.380
+Nehmen wir Zertifikate als Beispiel.
+
+00:04:42.380 --> 00:04:49.140
+Wenn Sie eine sichere Website besuchen, prüft Ihr Browser ein digitales Zertifikat und zu belegen, welche Seite Sie erreicht haben und um die Verbindung zu schützen.
+
+00:04:49.560 --> 00:04:53.180
+Doch Zertifikate hinterlassen auch öffentliche Hinweise auf Namen, die mit einem Unternehmen verbunden sind.
+
+00:04:53.400 --> 00:04:55.480
+Und EASM nutzt diese Hinweise als Teil seiner Ansicht.
+
+00:04:55.920 --> 00:04:57.480
+Es kann zudem wichtige Zusammenhänge aufzeigen.
+
+00:04:57.940 --> 00:05:03.640
+Eine Unternehmensdomäne kann auf eine Website verweisen, die mit einem Host verbunden ist, der eine öffentliche IP-Adresse verwendet, auf der ein Dienst antworten könnte.
+
+00:05:03.640 --> 00:05:08.520
+Die Betrachtung jedes einzelnen Elements ergibt nur eine Liste, aber das Verständnis Ihrer Zusammenhänge liefert den nötigen Kunden.
+
+00:05:09.280 --> 00:05:15.420
+Viele hören das Wort Defender und nehmen an, dass EASM jedes Gerät schützt oder jeden Angriff blockiert, doch so funktioniert es nicht.
+
+00:05:15.980 --> 00:05:22.740
+EASM ersetzt keine Firewall, patcht keine veraltete Software und übernimmt nicht die Rolle von Antivirus auf Laptops, E-Mail-Schutz oder Cloud-Sicherheitseinstellungen.
+
+00:05:23.580 --> 00:05:24.900
+Diese Tools erfüllen unterschiedliche Aufgaben.
+
+00:05:25.380 --> 00:05:26.660
+Eine Firewall kontrolliert den.
+
+00:05:27.080 --> 00:05:30.980
+Datenverkehr, Patching behebt Softwareprobleme und Microsoft Defender vor Endpoint schützt Geräte.
+
+00:05:30.980 --> 00:05:36.740
+EASM hilft Ihnen zu sehen, was das öffentliche Internet finden kann, bevor Sie entscheiden, was repariert, entfernt oder überwacht werden muss.
+
+00:05:37.000 --> 00:05:37.940
+Sie benötigen beide Perspektiven.
+
+00:05:38.440 --> 00:05:44.340
+Die Tools innerhalb Ihres Unternehmens können Sie über Geräte und Dienste informieren, die Sie bereits verwalten, doch EASM beginnt von außen und stellt eine andere Frage.
+
+00:05:45.360 --> 00:05:48.760
+Wenn jemand nichts über Ihr Unternehmen wüsste, außer seinem öffentlichen Namen, was könnte er herausfinden?
+
+00:05:49.680 --> 00:05:58.920
+Diese Außenansicht kann einen Dienst aufdecken, den Ihr internes Inventar übersehen hat und zudem bestätigen, dass eine öffentlich zugängliche Anwendung, die Sie bereits kennen, von außen betrachtet noch so aussieht, wie Sie es erwarten.
+
+00:05:58.920 --> 00:06:00.220
+Und dieser Unterschied ist wichtig.
+
+00:06:00.220 --> 00:06:03.840
+Eine lange Bestandsliste allein kann sich wie mehr Arbeit anführen, nicht wie mehr Sicherheit.
+
+00:06:04.640 --> 00:06:10.840
+Der Nutzen liegt darin, wie Defender EASM öffentliche Hinweise in ein zusammenhängendes Bild verwandelt und Ihnen hilft, die in gehörenden Assets von den anderen zu trennen.
+
+00:06:12.300 --> 00:06:14.840
+Wie die Ermittlung von einem bekannten Hinweis zu einer vollständigen Übersicht führt?
+
+00:06:15.540 --> 00:06:18.760
+Wie findet Defender EASM also Dinge, die Ihr Unternehmen nie auf eine Liste gesetzt hat?
+
+00:06:19.160 --> 00:06:20.040
+Es beginnt mit einem Startpunkt.
+
+00:06:20.480 --> 00:06:23.980
+Ein Startpunkt ist ein bekanntes öffentliches Datum, das EASM auf Ihr Unternehmen hinweist.
+
+00:06:23.980 --> 00:06:36.420
+Dies könnte eine Domain wie contoso.com, eine öffentliche IP-Adresse oder ein Bereich, ein Hostname, ein E-Mail-Kontakt, eine autonome Systemnummer, kurz ASN, oder einen öffentlichen Domain-Registrierungsdetails gefundener Firmenname sein.
+
+00:06:36.920 --> 00:06:38.900
+Eine ASN klingt technisch, aber das Konzept ist einfach.
+
+00:06:38.900 --> 00:06:43.540
+Internetanbieter und große Organisationen verwenden ASNs, um die von Ihnen betriebenen Netzwerke zu identifizieren.
+
+00:06:43.880 --> 00:06:48.180
+Wenn Ihr Unternehmen also Teil eines öffentlichen Netzwerks besitzt, kann diese Nummer helfen, die Suche auf den richtigen Ort zu lenken.
+
+00:06:48.600 --> 00:06:50.140
+Sie benötigen nicht jeden Startpunkt, bevor Sie beginnen.
+
+00:06:50.620 --> 00:06:52.020
+Tatsächlich würde das am Zweck vorbeigehen.
+
+00:06:52.440 --> 00:06:54.840
+Sie geben Defender EASM die Hinweise, denen Sie bereits vertrauen.
+
+00:06:54.980 --> 00:06:58.040
+Und es nutzt öffentliche Verbindungen um diese Hinweise herum, um ein umfassenderes Bild zu erstellen.
+
+00:06:58.560 --> 00:07:00.240
+Stellen Sie sich vor, Sie kennen eine öffentliche Website-Adresse.
+
+00:07:00.360 --> 00:07:07.500
+Diese Adresse könnte eine Subdomain wie portal.contoso.com offenlegen und ein mit dieser Subdomain verbundenes öffentliches Zertifikat könnte weitere Namen enthalten.
+
+00:07:07.500 --> 00:07:15.080
+Einer dieser Namen kann auf einen Host verweisen, der eine Verbindung zu einer öffentlichen IP-Adresse herstellt, auf der ein Webdienst oder ein anderer internetseitiger Dienst antwortet.
+
+00:07:15.480 --> 00:07:16.680
+Jeder Hinweis führt zum weiteren Hinweis.
+
+00:07:17.120 --> 00:07:18.820
+Microsoft nennt dies rekursive Erkennung.
+
+00:07:19.340 --> 00:07:26.320
+Einfach ausgedrückt, EASM findet eine öffentliche Beziehung, prüft, wohin sie führt und folgt dann den verknüpften Informationen, um herauszufinden, was wahrscheinlich zu Ihrem Unternehmen gehört.
+
+00:07:27.280 --> 00:07:28.580
+Benötigt kein Benutzerkonto des Unternehmens.
+
+00:07:28.580 --> 00:07:37.480
+Es nutzt Informationen, die bereits im öffentlichen Internet erscheinen, wie Domaineinträge, Zertifikate, Hostnamen, Webinhalte und das öffentliche Verhalten von Diensten.
+
+00:07:38.400 --> 00:07:42.580
+Dies sind dieselben Arten von Hinweisen, die ein externer Forscher oder ein Angreifer verwenden kann, um eine Karte zu erstellen.
+
+00:07:42.940 --> 00:07:45.460
+Doch eine Verbindung zu finden, beweist nicht automatisch das Eigentum.
+
+00:07:45.780 --> 00:07:46.740
+Und dieser Teil ist sehr wichtig.
+
+00:07:47.460 --> 00:07:50.100
+Eine öffentliche IP-Adresse könnte zu einem gemeinsamen genutzt Cloud-Anbieter gehören.
+
+00:07:50.360 --> 00:07:52.300
+Ein Zertifikat könnte Namen für mehrere Kunden enthalten.
+
+00:07:52.660 --> 00:07:55.100
+Und eine Webseite nutzt möglicherweise einen Dienst der von einem Zulieferer betrifft.
+
+00:07:55.100 --> 00:08:02.660
+Defender EASM hilft Ihnen bei der Untersuchung dieser Beziehungen, aber Ihr Team muss dennoch entscheiden, was tatsächlich zu Ihrem Unternehmen gehört.
+
+00:08:03.520 --> 00:08:06.580
+Denken Sie an ein Unternehmen, das eine Webagentur für eine kurze Kampagne beauftragt.
+
+00:08:07.100 --> 00:08:09.800
+Die Kampagnen Domain könnte auf Systeme verweisen, die der Agentur gehören.
+
+00:08:10.080 --> 00:08:14.440
+Einige Teile sind also Ihre, einige gehören der Agentur und einige sind gemeinsam genutzte Dienste vieler Kunden.
+
+00:08:15.180 --> 00:08:18.600
+Jedes verwandte Element als Ihren Vermögenswert zu betrachten, würde Lärm und Verwirrung erzeugen.
+
+00:08:18.600 --> 00:08:21.380
+Daher bietet Ihnen EASM einen Ausgangspunkt für diese Eigentumsdiskussion.
+
+00:08:21.760 --> 00:08:23.980
+Sie können Erkennungsgruppen erstellen, um die Suche fokussiert zu halten.
+
+00:08:24.560 --> 00:08:29.660
+Eine Erkennungsgruppe könnte Ihren Hauptfirmennamen abdecken, eine andere könnte sich auf eine neue Marke oder Geschäftseinheit konzentrieren
+
+00:08:29.660 --> 00:08:32.460
+und Sie können auch eine Gruppe um bekannte Domains und öffentliche IP-Bereiche bilden.
+
+00:08:33.240 --> 00:08:36.480
+Dieser Ansatz hilft, wenn ein großes Unternehmen über getrennte Teams und öffentliche Dienste verfügt.
+
+00:08:37.280 --> 00:08:40.360
+Statt eines riesigen Ergebnisbergs können Sie gezieltere Fragen stellen.
+
+00:08:41.400 --> 00:08:43.460
+Was zeigt das öffentliche Internet für diese Marke an?
+
+00:08:43.840 --> 00:08:45.280
+Was hat sich im Umfeld dieser Geschäftseinheit verändert?
+
+00:08:45.520 --> 00:08:48.840
+Und welche Assets sind mit den Domänen dieses Produktteams verbunden?
+
+00:08:49.380 --> 00:08:52.420
+Sie können auch Elemente ausschließen, von denen Sie bereits wissen, dass Sie nicht in das Inventar gehören.
+
+00:08:52.420 --> 00:08:54.320
+Das löscht nicht den öffentlichen Datensatz.
+
+00:08:54.560 --> 00:08:58.740
+Es hält lediglich Ihre Arbeitsansicht sauberer, damit Ihr Team Zeit für die Assets hat, die es tatsächlich verwalten kann.
+
+00:08:59.360 --> 00:09:00.840
+Discovery ist zudem keine einmalige Aufgabe.
+
+00:09:01.360 --> 00:09:05.080
+Ein Unternehmen kann am Montag einen neuen öffentlichen Dienst starten, am Mittwoch eine Cloud-Einstellung ändern
+
+00:09:05.080 --> 00:09:07.660
+und am Freitag eine Website abschalten, ohne jeden öffentlichen Verweis zu entfernen.
+
+00:09:08.260 --> 00:09:14.660
+Der öffentliche Fußabdruck ändert sich mit dem Geschäft, daher ist ein wöchentlich wiederkehrender Discovery-Zeitplan für viele Organisationen ein sinnvoller Ausgangspunkt.
+
+00:09:15.420 --> 00:09:20.260
+Sie können Discovery auch einmalig für eine Momentaufnahme durchführen, aber regelmäßige Discovery hält das Inventar mit der Realität in Einklang.
+
+00:09:20.760 --> 00:09:26.620
+Ein neuer Ausgangspunkt kann zu einem neuen Zweig öffentlicher Informationen führen und zack, genau da finden Teams oft etwas, das sie nicht erwartet hatten.
+
+00:09:27.020 --> 00:09:32.340
+Nicht, weil Defender ESM das Asset erstellt, sondern weil es Hinweise verknüpft, die separat existierten, bis jemand sie zusammen betrachtete.
+
+00:09:32.920 --> 00:09:34.400
+Dennoch liefert Ihnen Discovery nur die Karte.
+
+00:09:35.280 --> 00:09:38.780
+Eine Karte kann hunderte von Domänen, IP-Adressen, Zertifikaten und Diensten zeigen.
+
+00:09:39.460 --> 00:09:40.360
+Die nächste Frage ist schwieriger.
+
+00:09:41.060 --> 00:09:42.780
+Welche dieser Erkenntnisse erfordern zuerst Aufmerksamkeit?
+
+00:09:43.100 --> 00:09:44.760
+Und was sollte Ihr Team tatsächlich dagegen unternehmen?
+
+00:09:45.420 --> 00:09:46.380
+Vom Inventar zur Aktion.
+
+00:09:46.700 --> 00:09:47.900
+Was hilft Ihnen, ESM zu erkennen?
+
+00:09:48.580 --> 00:09:52.220
+Sobald Defender ESM ein Inventar erstellt hat, müssen Sie es als lebendigen Datensatz behandeln.
+
+00:09:52.320 --> 00:09:53.580
+Das ist nicht die endgültige Antwort.
+
+00:09:53.980 --> 00:09:58.280
+Einige Elemente sind aktuell und zeigen, was ESM als Teil Ihres derzeitigen öffentlichen Fußabdrucks gesehen hat.
+
+00:09:58.780 --> 00:09:59.680
+Andere sind historisch.
+
+00:09:59.680 --> 00:10:03.400
+Sie werden irgendwann sichtbar reagieren oder verbinden sich aber möglicherweise nicht mehr auf dieselbe Weise.
+
+00:10:03.880 --> 00:10:05.720
+Trotzdem erfüllt auch dieser ältere Datensatz den Zweck.
+
+00:10:06.120 --> 00:10:10.360
+Stellen Sie sich vor, ein Vorfall beginnt mit einem verdächtigen Domänen-Namen oder einer IP-Adresse in einem Protokoll.
+
+00:10:11.320 --> 00:10:15.380
+Ein historischer Datensatz kann Ihnen sagen, dass diese Adresse einst mit einem alten Geschäftsdienst verbunden war.
+
+00:10:15.500 --> 00:10:17.760
+Selbst wenn dieser Dienst vor Monaten verschwand, es erfand man.
+
+00:10:18.100 --> 00:10:22.320
+Das hilft Ihrem Team herauszufinden, wer ihn nutzte, was er tat und ob ein zugehöriges System vielleicht noch existiert.
+
+00:10:23.200 --> 00:10:25.620
+Das Inventar hält zudem die Verbindungen zwischen den Elementen sichtbar.
+
+00:10:25.620 --> 00:10:27.740
+Ein Domänen-Name kann mit einem Zertifikat verbunden sein.
+
+00:10:28.040 --> 00:10:30.080
+Dieses Zertifikat kann mit mehreren Host-Namen verbunden sein.
+
+00:10:30.580 --> 00:10:33.020
+Diese Hosts können zu öffentlichen IP-Adressen und Diensten führen.
+
+00:10:33.420 --> 00:10:36.920
+Wenn Sie diese Kette sehen, hören Sie auf, jedes Ergebnis als willkürliches technisches Detail zu betrachten.
+
+00:10:37.200 --> 00:10:38.140
+Sie können bessere Fragen stellen.
+
+00:10:38.660 --> 00:10:41.420
+Gehört diese öffentliche Anmeldeseite zum selben Team wie die Hauptwebsite?
+
+00:10:41.900 --> 00:10:43.780
+Verweist dieses Zertifikat auf einen alten Produktnamen?
+
+00:10:43.780 --> 00:10:48.660
+Gehört dieser offene Dienst zu einer genehmigten Cloud-Einrichtung oder wurde er nach einem Test vergessen?
+
+00:10:49.460 --> 00:10:50.440
+Hier kommen Beobachtungen ins Spiel.
+
+00:10:50.780 --> 00:10:54.060
+Eine Beobachtung ist etwas, das die Fender ESM festgestellt hat und das möglicherweise geprüft wird.
+
+00:10:54.280 --> 00:10:57.180
+Es könnte sich um eine vergessene Subdomain, eine alte Webseite, die noch online ist,
+
+00:10:57.480 --> 00:11:00.560
+einen für das öffentliche Internet freigegebenen Fernzugriff oder eine Konfiguration handeln,
+
+00:11:00.600 --> 00:11:02.160
+die nicht Ihren Unternehmensrichtlinien entspricht.
+
+00:11:02.500 --> 00:11:03.840
+Auch Zertifikate erfordern Aufmerksamkeit.
+
+00:11:04.240 --> 00:11:07.700
+Ein abgelaufenes Zertifikat kann verhindern, dass eine Webseite korrekt geladen wird und Benutzer war.
+
+00:11:08.200 --> 00:11:11.340
+Ein bald ablaufendes Zertifikat gibt dem Eigentümer Zeit, es zu erneuern,
+
+00:11:11.340 --> 00:11:13.600
+bevor Kunden oder Mitarbeiter auf einen gestörten Dienst stoßen.
+
+00:11:14.340 --> 00:11:16.600
+Aber ESM erfasst nicht nur technische Namen und Daten.
+
+00:11:17.300 --> 00:11:20.760
+Microsoft nutzt virtuelle Benutzertechnologie, um öffentliche Webinhalte erneut zu besuchen
+
+00:11:20.760 --> 00:11:22.420
+und zu prüfen, wie sich eine Seite von außen verhält.
+
+00:11:23.240 --> 00:11:25.340
+Stellen Sie es sich wie einen neuen Besucher auf der Website vor,
+
+00:11:25.480 --> 00:11:27.920
+anstatt sich nur auf alte Aufzeichnungen von vor Monaten zu verlassen.
+
+00:11:28.620 --> 00:11:30.780
+Dies zeigt, ob sich eine Seite geändert hat, ob sie noch lädt
+
+00:11:30.780 --> 00:11:33.100
+und welche öffentlichen Inhalte oder Verhaltensweisen sie preisgibt.
+
+00:11:33.560 --> 00:11:36.960
+Dies liefert Sicherheitsteams aktuelle Beweise bei der Untersuchung eines öffentlich zugänglichen Assets.
+
+00:11:37.420 --> 00:11:37.980
+Aber hier ist der Punkt.
+
+00:11:38.360 --> 00:11:39.540
+Die meisten machen an dieser Stelle einen Fehler.
+
+00:11:39.540 --> 00:11:42.660
+Sie sehen eine lange Liste von Ergebnissen und behandeln jeden Punkt als gleichdringlich.
+
+00:11:43.160 --> 00:11:45.540
+Das erzeugt eine Warteschlange, die niemand realistisch abarbeiten kann.
+
+00:11:45.920 --> 00:11:48.440
+Ein öffentliches Asset benötigt Kontext, bevor es zur Priorität wird.
+
+00:11:48.900 --> 00:11:50.400
+Fragen Sie zuerst, wie exponiert es ist.
+
+00:11:50.840 --> 00:11:53.540
+Eine öffentliche Verwaltungsseite benötigt mehr Sorgfalt als eine einfache Informationsseite.
+
+00:11:54.740 --> 00:11:57.280
+Fragen Sie dann, ob eine bekannte Schwachstelle oder unsichere Konfiguration vorliegt.
+
+00:11:57.600 --> 00:11:59.120
+Betrachten Sie danach die geschäftliche Bedeutung.
+
+00:11:59.580 --> 00:12:02.040
+Ein öffentliches Kundenportal und eine vergessene Veranstaltungsseite
+
+00:12:02.040 --> 00:12:04.000
+bergen nicht das gleiche Risiko, selbst wenn beide im Internet stehen.
+
+00:12:04.760 --> 00:12:05.820
+Finden Sie schließlich einen Eigentümer.
+
+00:12:05.820 --> 00:12:09.280
+Ohne einen benannten Eigentümer wandert ein Befund oft von einem Team zum anderen, bis
+
+00:12:09.280 --> 00:12:09.920
+ihn jemand behebt.
+
+00:12:10.940 --> 00:12:14.220
+Eigentümerschaft macht aus einer technischen Beobachtung eine Aufgabe, die jemand akzeptieren,
+
+00:12:14.320 --> 00:12:15.780
+ändern, entfernen oder erklären kann.
+
+00:12:16.080 --> 00:12:16.860
+Nehmen wir ein häufiges Beispiel.
+
+00:12:17.240 --> 00:12:19.240
+Das Marketing-Team startet eine Kampagnen-Seite für ein neues Produkt.
+
+00:12:19.700 --> 00:12:22.360
+Die Kampagne endet einen Monat später, aber die Seite bleibt online.
+
+00:12:22.880 --> 00:12:24.460
+Die Agentur, die sie erstellt hat, ist nicht mehr zuständig.
+
+00:12:24.800 --> 00:12:26.400
+Der interne Projektleiter hat die Rolle gewechselt.
+
+00:12:26.660 --> 00:12:30.280
+Die Seite nutzt eine ältere Version ihrer Websoftware und zeigt immer noch eine öffentliche
+
+00:12:30.280 --> 00:12:30.760
+Anmeldeseite.
+
+00:12:31.120 --> 00:12:32.060
+Vielleicht ist noch nichts schiefgegangen.
+
+00:12:32.060 --> 00:12:34.480
+Dennoch ist dies die Art von Asset, dass eine Entscheidung verdient.
+
+00:12:34.780 --> 00:12:35.500
+Wird das noch benötigt?
+
+00:12:35.860 --> 00:12:37.640
+Der erste Eigentümer kann die Software aktualisiert werden.
+
+00:12:38.020 --> 00:12:40.780
+Sollte die Anmeldeseite öffentlich bleiben oder die Seite ganz abgeschaltet werden?
+
+00:12:41.080 --> 00:12:42.200
+Der Handlungsport kann einfach bleiben.
+
+00:12:42.660 --> 00:12:43.960
+Klären Sie, wem das Asset gehört.
+
+00:12:44.140 --> 00:12:46.480
+Entscheiden Sie, ob es zu Ihrem Unternehmen gehört und ob es mal einen geschäftlichen
+
+00:12:46.480 --> 00:12:47.980
+Nutzen hat und beheben Sie dann das Problem.
+
+00:12:48.360 --> 00:12:51.020
+Entfernen Sie das Asset oder überwachen Sie das Asset oder überwachen Sie es weiter,
+
+00:12:51.100 --> 00:12:51.960
+falls es öffentlich bleiben muss.
+
+00:12:52.500 --> 00:12:55.300
+Dokumentieren Sie diese Entscheidung, damit die nächste Person nicht dieselbe Untersuchung erneut
+
+00:12:55.300 --> 00:12:55.760
+beginnen muss.
+
+00:12:55.980 --> 00:12:57.740
+Nicht jede Entdeckung ist ein Notfall.
+
+00:12:58.400 --> 00:13:00.220
+Und nicht jeder öffentliche Dienst sollte verschwinden.
+
+00:13:00.220 --> 00:13:04.280
+Ihre Website, Ihr Kundenportal und Ihr öffentlicher E-Mail-Dienst existieren, weil Menschen Sie
+
+00:13:04.280 --> 00:13:04.840
+erreichen müssen.
+
+00:13:05.520 --> 00:13:06.340
+Das Ziel ist Kontrolle.
+
+00:13:06.960 --> 00:13:10.460
+Sie möchten, dass jedes sichtbare Asset, ein Grund für sein Vorhandensein, eine verantwortliche
+
+00:13:10.460 --> 00:13:12.560
+Person oder ein Team und das richtige Schutzniveau hat.
+
+00:13:13.280 --> 00:13:16.500
+Sobald dieser externe Datensatz existiert, kann er mehr als nur eine Sicherheitsüberprüfung
+
+00:13:16.500 --> 00:13:16.880
+unterstützen.
+
+00:13:17.320 --> 00:13:20.100
+Er kann die Teams unterstützen, die bereits auf Warnungen reagieren und Risiken über die
+
+00:13:20.100 --> 00:13:21.460
+Microsoft-Sicherheitstools hinweg verwalten.
+
+00:13:22.180 --> 00:13:24.000
+Die EASM in Microsoft Security passt.
+
+00:13:24.720 --> 00:13:28.360
+Defender EASM wird nützlicher, wenn es sich mit der Sicherheitsarbeit verbindet, die Ihre Teams bereits
+
+00:13:28.360 --> 00:13:28.720
+leisten.
+
+00:13:28.720 --> 00:13:30.960
+Betrachten Sie es als die externe Patrouille Unternehmen.
+
+00:13:31.500 --> 00:13:35.300
+Es überwacht, was das öffentliche Internet erreichen kann, während andere Microsoft-Sicherheitstools
+
+00:13:35.300 --> 00:13:38.160
+den Schutz von Personen, Geräten, E-Mails und Cloud-Diensten hinter diesen öffentlich
+
+00:13:38.160 --> 00:13:40.080
+zugänglichen Diensten unterstützen, unterstützen.
+
+00:13:41.360 --> 00:13:44.540
+Microsoft Defender for Endpoint konzentriert sich auf Geräte wie Laptops und Server.
+
+00:13:45.400 --> 00:13:48.660
+Microsoft Defender for Office 365 hilft beim Schutz von E-Mail und Zusammenarbeit.
+
+00:13:49.400 --> 00:13:52.860
+Microsoft Defender for Cloud hilft Teams dabei, Sicherheitsprobleme in Cloud-Workloads
+
+00:13:52.860 --> 00:13:53.900
+zu finden und zu verwalten.
+
+00:13:54.580 --> 00:13:56.340
+Defender EASM fügt eine andere Perspektive hinzu.
+
+00:13:56.340 --> 00:13:59.620
+Es fragt, was sichtbar ist, bevor ein Angreifer eines dieser Systeme erreicht.
+
+00:14:00.360 --> 00:14:01.680
+Identität gehört ebenfalls in dieses Bild.
+
+00:14:02.120 --> 00:14:04.660
+Entra-ID ist der Empfangsbereich für Ihre digitale Identität.
+
+00:14:05.280 --> 00:14:08.740
+Es verwaltet, wer sich anmeldet, worauf zugegriffen werden kann und wie das Konto die Identität
+
+00:14:08.740 --> 00:14:09.200
+beweist.
+
+00:14:10.020 --> 00:14:13.840
+Wenn eine exponierte Anwendung die Unternehmensanmeldung nutzt, müssen Sicherheitsteams möglicherweise
+
+00:14:13.840 --> 00:14:14.780
+beide Seiten verstehen.
+
+00:14:14.960 --> 00:14:18.360
+Die öffentliche Anwendung, die jemand erreichen kann und die Identitätskontrollen, die den
+
+00:14:18.360 --> 00:14:19.480
+Zugriff nach der Ankunft schützen.
+
+00:14:20.020 --> 00:14:21.460
+Diese Tools stehen nicht in Konkurrenz zu ändern.
+
+00:14:21.460 --> 00:14:23.600
+Sie decken unterschiedliche Bereiche des selben Unternehmens ab.
+
+00:14:24.420 --> 00:14:27.380
+Microsoft Security Exposure Management bringt diese Ansicht näher zusammen.
+
+00:14:28.080 --> 00:14:31.640
+Es gibt Sicherheitsteams ein umfassenderes Bild der Gefährdung über Microsoft Sicherheitsprodukte
+
+00:14:31.640 --> 00:14:35.040
+hinweg, sodass sie über eine einzelne Warnung oder ein Gerät hinaussehen und Zusammenhänge
+
+00:14:35.040 --> 00:14:35.960
+bei Risiken erkennen können.
+
+00:14:36.740 --> 00:14:40.060
+Beispielsweise könnte ein öffentlich zugänglicher Server in Defender EASM erscheinen, während
+
+00:14:40.060 --> 00:14:42.420
+Cloud Sicherheitsdaten zeigen, wie dieser Server eingerichtet ist.
+
+00:14:43.040 --> 00:14:46.220
+Ein Sicherheitsteam kann beide Informationen nutzen, wenn es entscheidet, was zuerst behoben
+
+00:14:46.220 --> 00:14:46.580
+werden soll.
+
+00:14:46.580 --> 00:14:51.000
+EASM kann seine Ergebnisse auch an Orte senden, an denen Teams Sicherheitsdaten durchsuchen
+
+00:14:51.000 --> 00:14:51.600
+und untersuchen.
+
+00:14:52.260 --> 00:14:55.700
+Durch Datenverbindungen können sie Asset-Daten, Erkenntnisse zur Angriffsfläche oder beides
+
+00:14:55.700 --> 00:14:56.280
+exportieren.
+
+00:14:57.340 --> 00:15:00.620
+Asset-Daten beziehen sich auf die entdeckten Elemente wie Domains, Hosts, IP-Adressen
+
+00:15:00.620 --> 00:15:01.860
+und Dienste und Dienste.
+
+00:15:02.840 --> 00:15:05.640
+Einblicke in die Angriffsfläche bedeuten die Beobachtungen und Risiken, die mit diesen
+
+00:15:05.640 --> 00:15:06.440
+Elementen verbunden sind.
+
+00:15:06.700 --> 00:15:07.860
+Ein Zielort ist Log Analytics.
+
+00:15:08.360 --> 00:15:11.840
+Log Analytics ist ein Ort, an dem sie Daten von Microsoft-Diensten speichern und durchsuchen
+
+00:15:11.840 --> 00:15:12.060
+können.
+
+00:15:13.020 --> 00:15:16.420
+Sicherheitsteams können es nutzen, um abteilungsübergreifende Fragen zu stellen, anstatt für jede
+
+00:15:16.420 --> 00:15:17.820
+Antwort ein eigenes Tool zu öffnen.
+
+00:15:18.620 --> 00:15:20.260
+Ein weiteres Ziel ist der Azure Data Explorer.
+
+00:15:20.960 --> 00:15:24.020
+Dieser ist für Teams konzipiert, die große Datenmengen schnell speichern und abfragen
+
+00:15:24.020 --> 00:15:24.260
+müssen.
+
+00:15:24.540 --> 00:15:27.700
+Besonders, wenn sie eigene Berichte erstellen oder ESM-Daten mit anderen Datensätzen kombinieren
+
+00:15:27.700 --> 00:15:27.940
+wollen.
+
+00:15:28.480 --> 00:15:30.700
+Microsoft Sentinel kann diese exportierten Daten ebenfalls erwenden.
+
+00:15:31.080 --> 00:15:33.020
+Sentinel ist die Sicherheitsbetriebsplattform von Microsoft.
+
+00:15:33.800 --> 00:15:37.280
+Sie sammelt Sicherheitssignale, unterstützt Analysten bei der Untersuchung von Vorfällen und
+
+00:15:37.280 --> 00:15:38.940
+kann Folgeaktionen durch Playbooks auslösen.
+
+00:15:39.840 --> 00:15:43.680
+Wenn ESM-Ergebnisse neben Warnungen und Protokollen erscheinen, kann ein Analyst schnell prüfen,
+
+00:15:43.680 --> 00:15:46.880
+ob ein Vorfall eine öffentliche Ressource betrifft, was sonst noch damit verbunden ist
+
+00:15:46.880 --> 00:15:49.060
+und ob für die Ressource bereits ein bekanntes Problem vorlag.
+
+00:15:50.040 --> 00:15:52.000
+Dies kann das Raten während einer Untersuchung verringern.
+
+00:15:52.400 --> 00:15:54.900
+Security Co-Pilot fügt eine weitere Möglichkeit hinzu, mit den Daten zu arbeiten.
+
+00:15:55.560 --> 00:15:58.600
+Anstatt Listen manuell zu durchsuchen, können Sie Fragen in einfacher Sprache stellen.
+
+00:15:59.400 --> 00:16:02.660
+Sie könnten fragen, welche internetseitigen Ressourcen mit einer bestimmten Domain verbunden
+
+00:16:02.660 --> 00:16:06.000
+sind, welche Beobachtungen für einen öffentlichen Dienst vorliegen oder wo ein neu gefundener
+
+00:16:06.000 --> 00:16:07.800
+Host in den öffentlichen Fußabdruck des Unternehmens passt.
+
+00:16:09.080 --> 00:16:11.580
+Co-Pilot ersetzt nicht die Notwendigkeit einer menschlichen Überprüfung.
+
+00:16:11.580 --> 00:16:14.520
+Es hilft Teams, schneller zu den richtigen Fragen zu kommen, während die für die Sicherheit
+
+00:16:14.520 --> 00:16:17.880
+Verantwortlichen weiterhin entscheiden, was die Ergebnisse bedeuten und welche Maßnahmen
+
+00:16:17.880 --> 00:16:18.480
+sinnvoll sind.
+
+00:16:19.160 --> 00:16:20.680
+Sie brauchen nicht am ersten Tag jede Verbindung.
+
+00:16:21.100 --> 00:16:24.040
+Beginnen Sie damit, die Sicht von außen zu einem Teil Ihrer regulären Sicherheitsroutine
+
+00:16:24.040 --> 00:16:26.820
+zu machen und lassen Sie den Prozess nützlicher werden, während sich Ihr Inventar Ihre
+
+00:16:26.820 --> 00:16:28.700
+Eigentumsdatensätze und Ihre Incident Workflows verbessern.
+
+00:16:29.200 --> 00:16:30.060
+Ein einfacher Startplan.
+
+00:16:30.700 --> 00:16:33.880
+Beginnen Sie mit dem, was Sie bereits kennen, Ihren Hauptunternehmensdomains und genehmigten
+
+00:16:33.880 --> 00:16:34.760
+öffentlichen IP-Bereichen.
+
+00:16:35.080 --> 00:16:37.360
+Wenn Sie die öffentlichen Namen kennen, die von einer Marker, einem Produkt oder einer
+
+00:16:37.360 --> 00:16:39.480
+Geschäftseinheit verwendet werden, fügen Sie diese ebenfalls hinzu.
+
+00:16:39.480 --> 00:16:42.260
+Erstellen Sie eine Discovery-Gruppe und lassen Sie das Inventar mit der Zeit anwachsen.
+
+00:16:42.760 --> 00:16:45.660
+Die ersten Ergebnisse enthalten Elemente, die Ihr Team sofort erkennt, sowie einige
+
+00:16:45.660 --> 00:16:47.760
+Ressourcen, die eine genauere Betrachtung erfordern.
+
+00:16:48.160 --> 00:16:49.840
+Bringen Sie nun die richtigen Leute in diese Überprüfung ein.
+
+00:16:50.160 --> 00:16:51.540
+Ihr Website-Team kennt die öffentlichen Seiten.
+
+00:16:51.960 --> 00:16:53.320
+Ihr Cloud-Team erkennt die Hosts.
+
+00:16:53.940 --> 00:16:55.600
+Netzwerkmitarbeiter können IP-Adressen identifizieren.
+
+00:16:55.920 --> 00:16:57.600
+Die Sicherheit hilft bei der Beurteilung der Gefährdung.
+
+00:16:58.000 --> 00:17:00.380
+Ein Lieferant muss möglicherweise bestätigen, ob er einen Teil des Dienstes betreibt.
+
+00:17:00.860 --> 00:17:02.100
+Kennzeichnen Sie das Ergebnis eindeutig.
+
+00:17:02.460 --> 00:17:05.840
+Markieren Sie es als eigen, geteilt, nicht mehr benötigt oder außerhalb der Unternehmenskontrolle.
+
+00:17:05.840 --> 00:17:09.280
+Diese einfache Entscheidung verhindert, dass dieselbe unbekannte Ressource alle paar Monate
+
+00:17:09.280 --> 00:17:10.160
+wieder als Rätsel auftaucht.
+
+00:17:11.060 --> 00:17:14.120
+Legen Sie einen regelmäßigen Zeitplan für die Erkennung und ein regelmäßiges Überprüfungstreffen
+
+00:17:14.120 --> 00:17:15.840
+fest und setzen Sie die Ergebnisse dann in kleine Maßen.
+
+00:17:16.360 --> 00:17:19.380
+Schließen Sie einen exponierten Dienst, der nicht öffentlich sein sollte, erneuern Sie
+
+00:17:19.380 --> 00:17:22.360
+ein Zertifikat vor Ablauf oder entfernen Sie eine Website, die nicht mehr online sein muss.
+
+00:17:23.240 --> 00:17:26.900
+Mit der Zeit erlebt Ihr Team weniger Überraschungen, wenn ein neuer öffentlicher Dienst auftaucht
+
+00:17:26.900 --> 00:17:27.840
+oder ein Vorfall beginnt.
+
+00:17:28.560 --> 00:17:33.040
+Microsoft Defender ESM hilft Ihnen, die öffentlichen Bereiche Ihres Unternehmens zu sehen, bevor ein Angreifer
+
+00:17:33.040 --> 00:17:34.480
+einen übersehenen Wert zum Ziel macht.
+
+00:17:35.200 --> 00:17:37.220
+Stellen Sie es sich wie die Überwachung der Auslandsicht ihres Gebäudes vor.
+
+00:17:37.500 --> 00:17:39.520
+Sie möchten wissen, was exponiert ist, bevor es jemand anderes tut.
+
+00:17:39.880 --> 00:17:40.880
+Hier ist eine einfache Herausforderung.
+
+00:17:41.180 --> 00:17:43.440
+Notieren Sie drei öffentliche Domäne, die Unternehmen verwendet.
+
+00:17:43.840 --> 00:17:47.340
+Fragen Sie bei jeder, wer der Besitzer ist, warum sie online bleiben muss und wer sie reparieren
+
+00:17:47.340 --> 00:17:48.840
+würde, wenn sich morgen etwas änderte.
+
+00:17:49.340 --> 00:17:50.860
+Diese Übung zeigt auf, wo die Lücken sind.
+
+00:17:51.520 --> 00:17:54.760
+Für den nächsten Wissenshappen bauen Sie das vollständige Microsoft-Sicherheitsbild mit Defender
+
+00:17:54.760 --> 00:17:56.960
+und Microsoft Security Exposure Management weiter aus.
+
+00:17:57.560 --> 00:17:59.920
+Die öffentliche Ansicht zeigt Ihnen, was Fremde finden können.
+
+00:17:59.920 --> 00:18:03.140
+Die Analyse-Tools helfen Ihnen zu verstehen, was diese öffentlichen Dienste erreichen können.

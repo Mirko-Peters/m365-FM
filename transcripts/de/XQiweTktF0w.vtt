@@ -1,0 +1,4102 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.680
+Ihr Dataverse ist eine Datenbank. Davon gehen die meisten Unternehmen immer noch aus, aber in Wirklichkeit ist diese Annahme falsch.
+
+00:00:06.500 --> 00:00:08.620
+Was Dataverse eigentlich wird, ist etwas völlig anderes.
+
+00:00:09.400 --> 00:00:16.100
+Es entwickelt sich zu einer Orchestrierungsebene, einer Context Engine und dem Bindeglied zwischen ihren KI-Systemen und allem, was ihr Unternehmen weiß.
+
+00:00:16.760 --> 00:00:18.820
+Die meisten Organisationen haben diesen Wandel noch gar nicht bemerkt.
+
+00:00:19.320 --> 00:00:24.960
+Sie bauen immer noch benutzerdefinierte API-Wrapper, um Systeme wie vor fünf Jahren zu verbinden, wo man einen Connector baut und ihn dann für immer wartet.
+
+00:00:25.820 --> 00:00:29.540
+Dieses Modell funktionierte, als Integration ein Punkt-zu-Punkt-Problem war, aber KI verändert alles.
+
+00:00:30.000 --> 00:00:38.440
+Hier ist, was gerade passiert. Unternehmen entdecken, dass die von ihnen gebauten individuellen Konnektoren, von denen sie dachten, sie würden ihr Integrationsproblem lösen, eigentlich zu einem Flaschenhals werden.
+
+00:00:39.100 --> 00:00:44.240
+Jedes neue KI-Tool erfordert eine neue Integration und jede neue Plattform bedeutet, die Connector-Logik neu zu schreiben.
+
+00:00:44.680 --> 00:00:47.060
+Die Wartungskosten steigen immer weiter, aber niemand führt Buch darüber.
+
+00:00:47.720 --> 00:00:51.320
+Am Ende dieser Episode werden Sie verstehen, warum benutzerdefinierte Integration zu technischer Schuld wird.
+
+00:00:51.740 --> 00:00:55.360
+Sie werden sehen, was sie ersetzt und genau wissen, was Sie in Ihrem Unternehmen dagegen tun können.
+
+00:00:56.140 --> 00:00:59.560
+Das Legacy-Modell, warum benutzerdefinierte Integration zum Standard wurde.
+
+00:00:59.560 --> 00:01:02.180
+Gehen wir 20 Jahre zurück. Integration war ein echtes Problem.
+
+00:01:02.620 --> 00:01:08.140
+Man hatte SAP hier, Salesforce dort und vielleicht noch ein altes Mainframe-System, das niemand mehr richtig verstand.
+
+00:01:09.120 --> 00:01:10.460
+Keines dieser Systeme sprach miteinander.
+
+00:01:11.180 --> 00:01:12.460
+Benutzerdefinierte Konnektoren haben das gelöst.
+
+00:01:12.880 --> 00:01:17.760
+Entwickler bauten Brücken, indem sie API-Wrapper schrieben, Fehlerbehandlungen hinzufügten und Wiederholungslogik einbauten.
+
+00:01:18.140 --> 00:01:18.520
+Es funktioniert.
+
+00:01:18.940 --> 00:01:21.640
+Die Systeme sprachen miteinander, Datenflossen und Probleme wurden gelöst.
+
+00:01:21.640 --> 00:01:22.740
+Das war keine dumme Lösung.
+
+00:01:23.260 --> 00:01:24.520
+Die war pragmatisch und notwendig.
+
+00:01:24.920 --> 00:01:29.340
+In einer Welt, in der Systeme isoliert gebaut wurden, aber benutzerdefinierte Integration der Weg, um Dinge miteinander zu verbinden.
+
+00:01:29.600 --> 00:01:31.960
+Aber das Modell hatte einen strukturellen Fehler und niemand sah in den Kopf.
+
+00:01:32.420 --> 00:01:33.020
+Der Fehler war dieser.
+
+00:01:33.380 --> 00:01:39.980
+Jedes neue System bedeutete einen neuen Code, jedes neue KI-Tool, jede neue Plattform und jeder neue Konsument ihrer Daten bedeutete, einen weiteren Connector zu bauen.
+
+00:01:39.980 --> 00:01:46.660
+Man musste die Authentifizierung jedes Mal neu implementieren, das Schema neu durchdenken und es dann testen, dokumentieren und für immer warten.
+
+00:01:47.400 --> 00:01:49.680
+Die Fragmentierungssteuer begann sich stillschweigend zu summieren.
+
+00:01:50.340 --> 00:01:53.960
+Bis 2024 hatten die meisten Unternehmen hunderte von benutzerdefinierten Integrationen gebaut.
+
+00:01:54.640 --> 00:01:56.240
+Es passierte nicht absichtlich, es geschah einfach.
+
+00:01:56.640 --> 00:02:04.060
+Das Team brauchte Salesforce-Daten, also bauten sie einen Salesforce-Connector und dann brauchte ein anderes Team Salesforce-Daten in Verbindung mit ServiceNow, also bauten sie diese Brücke.
+
+00:02:04.680 --> 00:02:08.140
+Dann verband jemand anderes alles mit Azure und das Geflecht aus benutzerdefinierten Code wuchs.
+
+00:02:08.400 --> 00:02:09.680
+Jeder Connector war ein Risiko.
+
+00:02:10.160 --> 00:02:12.460
+Jeder hatte Abhängigkeiten, die niemand vollständig dokumentiert hatte.
+
+00:02:13.160 --> 00:02:17.000
+Manche wurden gewartet, andere nicht und einige wiesen Sicherheitslücken auf, von denen niemand wusste.
+
+00:02:17.900 --> 00:02:21.520
+Wenn Mitarbeiter das Unternehmen verließen, ging das Wissen über die Funktionsweise dieser Konnektoren verloren.
+
+00:02:22.220 --> 00:02:24.840
+Die Warenkosten waren nicht der anfängliche Aufbau, sondern die Wartungssteuer.
+
+00:02:25.580 --> 00:02:31.120
+Unternehmen stellten fest, dass sie 300% der ursprünglichen Integrationskosten ausgaben, um diese Dinge über zwei Jahre am Laufen zu halten.
+
+00:02:31.640 --> 00:02:36.780
+Sie aktualisierten sie bei Änderungen der zugrunde liegenden Systeme, behoben Fehler, reagierten auf Sicherheitsprobleme und Pattenabhängigkeiten.
+
+00:02:36.960 --> 00:02:38.040
+Aber hier ist das Wichtige.
+
+00:02:38.520 --> 00:02:39.880
+Niemand betrachtete dies als ein Problem.
+
+00:02:40.280 --> 00:02:41.280
+Es war einfach Infrastruktur.
+
+00:02:41.820 --> 00:02:42.960
+So funktionierte Integration eben.
+
+00:02:43.340 --> 00:02:45.840
+Man baute Connectoren, man wartete sie und das war der Job.
+
+00:02:46.340 --> 00:02:47.300
+Die Annahme war immer dieselbe.
+
+00:02:47.720 --> 00:02:49.580
+Erstelle einen API-Wrapper und warte ihn für immer.
+
+00:02:50.200 --> 00:02:53.760
+Wenn man eine neue Integration brauchte, baute man einfach einen weiteren Wrapper und legte ihn auf den Stapel.
+
+00:02:53.760 --> 00:03:02.640
+Das funktionierte gut, wenn Integration ein einmaliges Problem war, bei dem man System A mit System B verband, aber es scheitert völlig, wenn man ein System mit 50 verschiedenen KI-Tools verbindet.
+
+00:03:02.640 --> 00:03:06.760
+Besonders, wenn jedes dieser Tools im nächsten Quartal seine Schnittstelle ändern könnte und man schnell agieren muss.
+
+00:03:07.260 --> 00:03:08.100
+Hier bricht das Modell zusammen.
+
+00:03:08.540 --> 00:03:09.300
+Hier ändert sich alles.
+
+00:03:09.300 --> 00:03:13.180
+Der Fehler liegt offen, warum benutzerdefinierte Integration im Großmaßstab scheitert.
+
+00:03:13.180 --> 00:03:16.800
+Nehmen Sie nun dieses einzelne Problem und skalieren Sie es auf ein ganzes Unternehmen.
+
+00:03:17.340 --> 00:03:22.700
+Sie haben zehn verschiedene Systeme wie SAP, Salesforce, ServiceNow und Azure sowie Altanwendungen und HR-Tools.
+
+00:03:22.700 --> 00:03:32.100
+Wenn Sie benutzerdefinierte Konnektoren verwenden, haben Sie nicht nur zehn Probleme zu lösen, sondern tatsächlich zehn Systeme multipliziert mit jedem Team, das diese Daten benötigt, was ein massives Netz von Verbindung erzeugt.
+
+00:03:32.480 --> 00:03:39.220
+Vielleicht ziehen drei Teams Daten aus Salesforce, während fünf andere SAP benötigen und zwei weitere Echtzeitzugriff auf Ihr Data Warehouse wünschen.
+
+00:03:39.780 --> 00:03:43.860
+Die Rechnung wird schnell unangenehm, weil Sie nicht eine Brücke zu Salesforce bauen, sondern drei.
+
+00:03:44.480 --> 00:03:50.380
+Anstatt einer SAP-Verbindung verwalten Sie fünf und plötzlich sind aus den ursprünglichen zehn Problemen hunderte von einzelnen Fehlerquellen geworden.
+
+00:03:50.380 --> 00:03:53.140
+Aber hier ist das Problem, über das niemand spricht.
+
+00:03:53.820 --> 00:03:55.780
+Jeder einzelne dieser Konnektoren ist leicht anders.
+
+00:03:56.500 --> 00:04:04.420
+Der Salesforce-Connector des ersten Teams sieht ganz anders aus als der des zweiten und Sie verwenden unterschiedliche Fehlerbehandlungen, verschiedene Sicherheitsregeln und unterschiedliche Annahmen über die Daten.
+
+00:04:05.300 --> 00:04:08.460
+Wenn eine Sicherheitslücke in einem gefunden wird, haben Sie keine Ahnung, ob die anderen auch gefährdet sind.
+
+00:04:09.120 --> 00:04:14.600
+Wenn sich ein zugrunde liegendes System ändert, wissen Sie nicht einmal, welche Konnektoren defekt sind, bis Sie mitten im Produktionslauf ausfallen.
+
+00:04:15.260 --> 00:04:17.520
+Schatten-IT beschreibt dieses Chaos nicht einmal ansatzweise.
+
+00:04:17.520 --> 00:04:23.080
+Es ist Integrationswildwuchs, der eine massive Menge an organisatorischen Schulden anhäuft, die sich unbemerkt in der Infrastruktur ablagern.
+
+00:04:24.420 --> 00:04:26.380
+Sicherheitsteams sind meist die ersten, die an ihre Grenzen stoßen.
+
+00:04:26.960 --> 00:04:31.660
+Ein Sicherheitsingenieur stellt vielleicht eine einfache Frage, wohin Kundendaten fließen, eine absolut berechtigte Frage.
+
+00:04:32.400 --> 00:04:36.520
+Doch statt einer klaren Antwort verbringen Sie drei Wochen damit, benutzerdefinierten Code durch ein Dutzend Systeme zu verfolgen.
+
+00:04:37.220 --> 00:04:42.660
+Sie finden einen Connector in Python, einen weiteren in C++ und einen dritten, der nur ein nächtliches PowerShell-Skript ist.
+
+00:04:42.660 --> 00:04:48.740
+Einige verbergen sich in undokumentierten Power-Automate-Abläufen, andere sind auf einem Laptop hardkodiert und wurden via DevOps eingespielt.
+
+00:04:49.300 --> 00:04:53.320
+Die Realität ist, dass Sie nicht kontrollieren können, was Sie nicht sehen und momentan sind Sie völlig blind.
+
+00:04:54.240 --> 00:04:55.420
+Prüfpfade sind genauso verstreut.
+
+00:04:56.280 --> 00:05:02.180
+Ein Connector lockt vielleicht nach Azure, einer zu Application Insights und ein dritter in eine Dateifreigabe, die seit Monaten niemand mehr geprüft hat.
+
+00:05:02.180 --> 00:05:08.980
+Wenn Daten abfließen oder Zugriffsrechte missbraucht werden, dauert es Wochen, die Timeline zu rekonstruieren und selbst dann hat man kaum ein vollständiges Bild.
+
+00:05:09.600 --> 00:05:10.840
+Dann tauchen die ersten KI-Tools auf.
+
+00:05:11.260 --> 00:05:15.640
+Ihr Unternehmen beschließt, Claude mit Dataverse zu verbinden, also baut jemand einen benutzerdefinierten Connector dafür.
+
+00:05:16.320 --> 00:05:21.960
+Sechs Monate später will ein anderes Team-Chat-GPT mit denselben Daten nutzen, weiß aber nichts von dem ersten Connector und baut einen zweiten.
+
+00:05:22.960 --> 00:05:30.080
+Jetzt haben Sie zwei verschiedene Versionen desselben Dings, beide mit eigenen Sicherheitsrisiken und Wartungsaufwand und für die Governance-Verantwortlichen unsichtbar.
+
+00:05:30.080 --> 00:05:34.080
+Das ist der Moment, in dem Unternehmen merken, dass Sie keine Integration mehr bauen.
+
+00:05:34.920 --> 00:05:36.140
+Sie bauen Integrationsschulden auf.
+
+00:05:36.700 --> 00:05:43.180
+Diese Schulden beginnen klein, mit ein paar hundert Zeilen Code, die eine Person versteht, wachsen aber bei jedem neuen System oder Nutzer exponentiell.
+
+00:05:44.560 --> 00:05:50.460
+Jedes Quartal ohne Dokumentation vergrößert den Berg und jeder ausscheidende Mitarbeiter nimmt das Wissen zur Federbehebung mit, mit.
+
+00:05:51.520 --> 00:05:53.640
+Nach fünf Jahren warten Sie kein System mehr.
+
+00:05:54.280 --> 00:05:55.220
+Sie betreiben Archäologie.
+
+00:05:55.740 --> 00:05:58.420
+Sie versuchen herauszufinden, warum um drei Uhr morgens alles abstürzte,
+
+00:05:58.420 --> 00:06:03.900
+in dem Sie Code lesen, den niemand mehr versteht und der mit Systemen verbunden ist, die sich seit der Skripterstellung dreimal geändert haben.
+
+00:06:04.860 --> 00:06:07.640
+Das Team, das eigentlich in Wochen-KI-Automatisierung hätte bereitstellen sollen,
+
+00:06:07.720 --> 00:06:10.900
+verbringt nun Monate damit herauszufinden, welche Connectoren man überhaupt anfassen darf.
+
+00:06:11.840 --> 00:06:16.840
+Die Sicherheit kann Daten nicht verfolgen, die Architektur sieht das Gesamtbild nicht und die Betriebskosten werden astronomisch.
+
+00:06:17.400 --> 00:06:19.440
+Das passiert, wenn man versucht, ein defektes Modell zu skalieren.
+
+00:06:20.640 --> 00:06:21.640
+Ist das Model-Context-Protokoll.
+
+00:06:22.660 --> 00:06:25.040
+Bevor wir fortfahren, müssen Sie verstehen, was MCP eigentlich ist.
+
+00:06:25.040 --> 00:06:28.780
+Es ist keine Datenbank, keine weitere API und kein herkömmlicher Connector.
+
+00:06:29.400 --> 00:06:30.960
+MCP steht für Model-Context-Protokoll.
+
+00:06:31.420 --> 00:06:35.760
+Im Kern ist es eine standardisierte Methode, mit der KI-Systeme die Werkzeuge entdecken und nutzen können, die sie bereits besitzen.
+
+00:06:36.260 --> 00:06:40.260
+Die große Idee dahinter ist nicht nur das Abrufen von Daten, sondern der KI zu ermöglichen,
+
+00:06:40.340 --> 00:06:44.180
+verfügbare Ressourcen zu erkennen, ihre Funktionen zu verstehen und Aufgaben auszuführen,
+
+00:06:44.260 --> 00:06:46.120
+ohne für jedes Szenario eigenen Code zu schreiben.
+
+00:06:46.120 --> 00:06:53.120
+Anthropic stellt der MCP Ende 2024 vor und innerhalb weniger Monate wurde es von OpenAI, Google, Microsoft und Amazon übernommen.
+
+00:06:53.680 --> 00:06:57.720
+Dies geschah, weil jeder große KI-Anbieter erkannte, dass sie vor demselben Infrastruktur-Albtraum standen,
+
+00:06:57.780 --> 00:06:59.240
+der bereits die API-Welt ruiniert hatte.
+
+00:06:59.680 --> 00:07:03.480
+Sie wussten, wenn sie nicht frühzeitig einen Standard schaffen, würden sie später im totalen Chaos enden.
+
+00:07:03.940 --> 00:07:05.180
+Die Funktionsweise ist eigentlich sehr elegant.
+
+00:07:05.680 --> 00:07:09.040
+Ein MCP-Server stellt eine Reihe von Werkzeugen bereit, die in einem Standardformat beschrieben sind.
+
+00:07:09.040 --> 00:07:13.300
+Jeder KI-Client, ob Claude, ChatGPT oder GitHub Copilot, kann sich mit diesem Server verbinden
+
+00:07:13.300 --> 00:07:15.480
+und automatisch sehen, welche Werkzeuge vorhanden sind.
+
+00:07:16.140 --> 00:07:18.900
+Die KI versteht sofort, was jedes Werkzeug tut und wie es zu verwenden ist.
+
+00:07:19.720 --> 00:07:22.360
+Sie benötigen keine maßgeschneiderte Integration für jeden Client,
+
+00:07:22.480 --> 00:07:24.560
+da ein Server viele verschiedene KI-Werkzeuge bedient.
+
+00:07:25.100 --> 00:07:26.160
+Stellen Sie sich wie USB-C vor.
+
+00:07:26.580 --> 00:07:31.220
+Lange Zeit hatte jedes Gerät ein eigenes Ladekabel, Telefon, Laptop und Tablet brauchten jeweils etwas anderes.
+
+00:07:31.920 --> 00:07:34.900
+Dann kam USB-C und gab uns einen Standardstecker, der für alles funktioniert.
+
+00:07:35.640 --> 00:07:38.660
+Man braucht kein unterschiedliches Kabel mehr für jedes Gerät, da der Standard sicherstellt,
+
+00:07:38.660 --> 00:07:39.620
+das alles zusammenpasst.
+
+00:07:40.520 --> 00:07:42.900
+Genau das bewirkt MCP für KI- und Unternehmenssoftware.
+
+00:07:43.760 --> 00:07:47.420
+Unter der Haube nutzt MCP ein leichtgewichtiges Protokoll namens JSON-RPC,
+
+00:07:47.820 --> 00:07:50.780
+das über fast jede Verbindung laufen kann, einschließlich HTTP oder Websockets.
+
+00:07:51.320 --> 00:07:54.460
+Die spezifische Art der Datenübertragung ist dabei weniger wichtig als das Protokoll selbst.
+
+00:07:55.120 --> 00:07:57.420
+Es bietet einen Standard für die Selbstbeschreibung von Werkzeugen,
+
+00:07:57.480 --> 00:07:59.780
+einen Standard für die KI zum Auffinden dieser Werkzeuge
+
+00:07:59.780 --> 00:08:01.520
+und einen Standard für die Rückmeldung über das Ergebnis.
+
+00:08:02.120 --> 00:08:04.880
+Dies löst ein riesiges Problem, dass herkömmliche Konnektoren nicht durchangegangen sind.
+
+00:08:04.880 --> 00:08:08.740
+Ein Konnektor löst nur das Problem, Daten von Punkt A nach Punkt B zu bewegen,
+
+00:08:08.880 --> 00:08:10.200
+aber das ist nur die halbe Miete.
+
+00:08:11.340 --> 00:08:14.360
+Der schwierigere Teil ist die Erkennung, denn die KI muss wissen, was verfügbar ist
+
+00:08:14.360 --> 00:08:16.600
+und welche Operationen tatsächlich sicher ausgeführt werden können.
+
+00:08:17.560 --> 00:08:19.960
+Sie muss ihre eigenen Berechtigungen kennen und genau verstehen,
+
+00:08:20.060 --> 00:08:22.300
+auf welche Daten sie zugreifen darf und auf welche nicht.
+
+00:08:23.260 --> 00:08:25.720
+Maßgeschneiderte Konnektoren vergraben solche Details meist in Dokumenten,
+
+00:08:25.720 --> 00:08:27.400
+die niemand liest oder erfassen sie gar nicht erst.
+
+00:08:27.400 --> 00:08:30.620
+Die KI wird zwar verbunden, hat aber keine Ahnung, was sie tun darf.
+
+00:08:31.200 --> 00:08:32.880
+Sie kennt die Struktur der Daten nicht und weiß nicht,
+
+00:08:32.960 --> 00:08:35.960
+ob sie eine riesige Finanztransaktion auslöst oder nur einfache Datei liest.
+
+00:08:36.780 --> 00:08:38.140
+MCP macht all das explizit.
+
+00:08:38.520 --> 00:08:40.900
+Der Server teilt der KI genau mit, welche Tools verfügbar sind,
+
+00:08:41.120 --> 00:08:43.340
+welche Parameter sie benötigen und welche Sicherheitsregeln gelten.
+
+00:08:44.000 --> 00:08:46.460
+Jetzt kann das KI-System seine eigenen Grenzen tatsächlich verstehen.
+
+00:08:46.980 --> 00:08:48.620
+Es weiß, was in seinem Bereich liegt und was tabu ist.
+
+00:08:48.940 --> 00:08:50.160
+Das ist die eigentliche strukturelle Veränderung.
+
+00:08:50.480 --> 00:08:52.800
+Es geht nicht um bessere Netzwerkgeschwindigkeiten oder schnellere APIs.
+
+00:08:52.800 --> 00:08:55.160
+Es geht um bessere Erkennung und bessere Einschränkungen,
+
+00:08:55.280 --> 00:08:58.060
+die es der KI ermöglichen, schnell und gleichzeitig absolut sicher zu agieren.
+
+00:08:58.540 --> 00:09:01.500
+Dies ist die Veränderung, die die Unternehmensintegration für immer neu definieren wird.
+
+00:09:02.500 --> 00:09:04.280
+Der Dataverse-MCP-Connector, was hat sich geändert?
+
+00:09:04.860 --> 00:09:07.040
+Microsoft hat dieses standardisierte Protokoll aufgegriffen
+
+00:09:07.040 --> 00:09:10.280
+und durch den Bau eines dedizierten Dataverse-MCP-Servers etwas sehr Spezifisches geschaffen.
+
+00:09:11.000 --> 00:09:14.040
+Praktisch bedeutet das, dass Dataverse nicht mehr nur ein statisches Datenarchiv ist,
+
+00:09:14.100 --> 00:09:16.020
+für dessen Zugriff eigener Code erforderlich ist.
+
+00:09:16.680 --> 00:09:19.540
+Es ist zu einem vollwertigen Bestandteil des MCP-Ökosystems geworden,
+
+00:09:19.540 --> 00:09:22.540
+was die Art und Weise verändert, wie jeder KI-Agent mit ihren Geschäftsdaten interagiert.
+
+00:09:23.040 --> 00:09:26.980
+Ob sie Cloud, GitHub-Copilot oder einen anderen MCP-fähigen Client verwenden,
+
+00:09:27.240 --> 00:09:30.100
+diese Tools können sich jetzt mit Dataverse verbinden und automatisch erkennen,
+
+00:09:30.220 --> 00:09:31.440
+welche Vorgänge verfügbar sind.
+
+00:09:32.180 --> 00:09:34.580
+Sie verstehen die Governance dieser Vorgänge und können sie sofort nutzen,
+
+00:09:34.680 --> 00:09:37.680
+ohne dass Sie jemals einen einzigen benutzerdefinierten Connector erstellen müssen.
+
+00:09:38.660 --> 00:09:40.340
+Um dies zu verdeutlichen, sollten wir uns ansehen,
+
+00:09:40.420 --> 00:09:42.520
+wie die Dinge funktionierten, bevor MCP die Landschaft veränderte.
+
+00:09:43.080 --> 00:09:45.880
+Wenn Sie früher wollten, dass ein KI-Tool auf Dataverse-Daten zugreift,
+
+00:09:45.880 --> 00:09:49.300
+mussten Sie einen REST-AP-Wrapper oder einen benutzerdefinierten Connector von Grund auf neu schreiben.
+
+00:09:49.760 --> 00:09:52.120
+Sie waren dafür verantwortlich, die Authentifizierung manuell zu verwalten
+
+00:09:52.120 --> 00:09:54.100
+und genau festzulegen, welche Tabellen dieser Rapper berühren durften.
+
+00:09:54.380 --> 00:09:57.040
+Sie mussten die Fehlerbehandlung schreiben, den API-Vertrag dokumentieren
+
+00:09:57.040 --> 00:09:59.100
+und Annahmen darüber in den Code einbauen, wer was tun durfte.
+
+00:09:59.860 --> 00:10:03.460
+Sobald das erledigt war, mussten Sie den Code immer noch bereitstellen, testen und für immer warten.
+
+00:10:04.020 --> 00:10:07.320
+Das Problem verschlimmerte sich, wenn Sie ein zweites KI-Tool zu Ihrem Arbeitsablauf hinzufügen wollten.
+
+00:10:07.760 --> 00:10:09.920
+Normalerweise mussten Sie einen weiteren Rapper mit derselben Logik,
+
+00:10:09.980 --> 00:10:13.220
+aber leicht abweichtem Gerüst erstellen, um einen anderen Authentifizierungsablauf zu unterstützen.
+
+00:10:13.780 --> 00:10:16.860
+Dies führte zu unterschiedlichen Annahmen darüber, welche Daten angezeigt werden sollten
+
+00:10:16.860 --> 00:10:20.280
+und zu einer Dokumentation, die dem ersten Rapper oft aus subtile, frustrierende Weise widersprach.
+
+00:10:20.280 --> 00:10:25.780
+Der Dataverse-MCP-Connector ersetzt diesen gesamten fehlerhaften Workflow durch etwas wesentlich Einfacheres.
+
+00:10:26.360 --> 00:10:29.060
+Sie installieren einen lokalen Proxy, konfigurieren Ihre Mandanten-ID
+
+00:10:29.060 --> 00:10:32.140
+und verweisen Ihren KI-Client auf diesen Proxy, um alles zum Laufen zu bringen.
+
+00:10:32.620 --> 00:10:35.780
+Der Proxy übernimmt die gesamte Erkennung und versteht das Dataverse-Sicherheitsmodell,
+
+00:10:35.940 --> 00:10:39.280
+sodass er zwischen den Anforderungen des Clients und dem Angebot der Plattform vermitteln kann.
+
+00:10:40.160 --> 00:10:43.660
+Jeder Client, der eine Verbindung zum System herstellt, erhält jedes Mal das gleiche Verhalten,
+
+00:10:43.760 --> 00:10:46.180
+die gleichen Sicherheitsbeschränkungen und das gleiche Berechtigungsmodell.
+
+00:10:46.180 --> 00:10:50.800
+Dieser Wandel ist wichtig, da das Sicherheitsmodell in Dataverse unglaublich ausgefeilt ist.
+
+00:10:51.820 --> 00:10:54.720
+Sie haben Sicherheitsrollen, Feldebene-Sicherheit und Geschäftsbereiche,
+
+00:10:54.940 --> 00:10:58.400
+die gemeinsam mit den Einstellungen auf Organisationsebene bestimmen, wer was sehen darf.
+
+00:10:59.540 --> 00:11:02.600
+Ein benutzerdefinierter Connector respektiert entweder diese gesamte Komplexität,
+
+00:11:02.820 --> 00:11:05.640
+was bedeutet, dass Sie sie selbst im Code implementieren müssen, oder er tut es nicht,
+
+00:11:05.700 --> 00:11:08.280
+was bedeutet, dass Sie versehentlich eine massive Sicherheitslücke geschaffen haben.
+
+00:11:08.640 --> 00:11:12.520
+Der Dataverse-MCP-Connector umgeht Ihre Governance nicht, sondern er durchläuft sie tatsächlich.
+
+00:11:12.520 --> 00:11:17.280
+Wenn sich ein KI-Agent über MCP verbindet, agiert er unter den spezifischen Berechtigungen der Person,
+
+00:11:17.340 --> 00:11:18.500
+die diese Sitzung initiiert hat.
+
+00:11:19.000 --> 00:11:20.980
+Die Sicherheitsrollen gelten, die Feldebene-Sicherheit gilt
+
+00:11:20.980 --> 00:11:23.480
+und die Grenzen der Geschäftsbereiche bleiben vollständig erhalten.
+
+00:11:24.240 --> 00:11:26.660
+Sie erhalten kein spezielles KI-Connector-Sicherheitsmodell,
+
+00:11:26.740 --> 00:11:28.360
+das schwächer ist als eines menschlichen Benutzers,
+
+00:11:28.440 --> 00:11:31.020
+sondern die gleichen Beschränkungen und Prüfwarte, denen Sie bereits vertrauen.
+
+00:11:31.880 --> 00:11:34.540
+Dies stellt einen grundlegenden strukturellen Unterschied in der Art und Weise dar,
+
+00:11:34.580 --> 00:11:35.460
+wie wir mit Integration umgehen.
+
+00:11:35.460 --> 00:11:38.620
+Die meisten benutzerdefinierten Konnektoren erfordern,
+
+00:11:38.720 --> 00:11:40.620
+dass Sicherheitsteams niedrigere Standards akzeptieren,
+
+00:11:40.680 --> 00:11:42.920
+da sie versprechen, den Zugriff auf Anwendungsseite einzuschränken.
+
+00:11:43.580 --> 00:11:46.740
+Sie behaupten sicherzustellen, dass nur vertrauenswürdige Tools die API aufrufen können,
+
+00:11:47.020 --> 00:11:49.700
+aber das ist immer ein schwächeres Modell als die integrierte Sicherheit, die Dataverse bietet.
+
+00:11:51.180 --> 00:11:54.520
+Mit MCP erstellen Sie kein paralleles Sicherheitsmodell, das Ihr Team verwalten muss,
+
+00:11:54.640 --> 00:11:56.900
+sondern nutzen endlich das, das Sie bereits aufgebaut haben.
+
+00:11:57.120 --> 00:11:59.540
+Die Einrichtung ist für jedes Team wirklich unkompliziert.
+
+00:11:59.540 --> 00:12:04.660
+Sie laden das Microsoft-Power-Plattform-Dataverse-MCP-Tool aus dem Standard-Paket-Repository herunter
+
+00:12:04.660 --> 00:12:06.560
+und installieren es lokal oder in einem Container.
+
+00:12:06.920 --> 00:12:09.600
+Nachdem Sie Ihre Mandanten-ID und Verbindungsinformationen eingegeben haben,
+
+00:12:09.700 --> 00:12:10.620
+starten Sie einfach den Proxy.
+
+00:12:11.240 --> 00:12:14.260
+Dann konfigurieren Sie Ihren KI-Client wie Cloud-Desktop oder GitHub-Copalette so,
+
+00:12:14.340 --> 00:12:16.860
+dass er eine Verbindung zu diesem Proxy herstellt und können mit der Arbeit beginnen.
+
+00:12:17.240 --> 00:12:18.700
+Beginn. Das ist Ihr gesamter Prozess.
+
+00:12:19.180 --> 00:12:22.900
+Jetzt kann Cloud mit Dataverse kommunizieren, GitHub-Copalette kann auf Ihre CRM-Daten zugreifen
+
+00:12:22.900 --> 00:12:25.440
+und jeder MCP-fähige Agent kann mit Ihren Geschäftsdaten arbeiten.
+
+00:12:25.600 --> 00:12:29.100
+Jedes dieser Tools verwendet das gleiche Sicherheitsmodell und die gleiche Datengevernance
+
+00:12:29.100 --> 00:12:30.780
+und hinterlässt dabei denselben Prüfpfad.
+
+00:12:31.580 --> 00:12:33.480
+Aber wir müssen uns darüber im Klaren sein, was hier eigentlich passiert.
+
+00:12:34.100 --> 00:12:37.420
+Dies ist nicht nur ein Komfort-Upgrade, bei dem Sie nur einen Connector anstelle von 5 bauen müssen.
+
+00:12:37.840 --> 00:12:40.940
+Das ist ein kleiner taktischer Vorteil, aber der strategische Vorteil ist weitaus größer.
+
+00:12:41.540 --> 00:12:43.980
+Unische Wandel besteht darin, dass Dataverse zu einer KI-fähigen Plattform wird,
+
+00:12:44.040 --> 00:12:46.400
+ohne dass für jeden neuen Anwendungsfall benutzerdefinierter Code erforderlich ist.
+
+00:12:46.860 --> 00:12:49.860
+Sie benötigen keine separate Integration für Copilot, keine andere für Cloud
+
+00:12:49.860 --> 00:12:52.980
+und keinen benutzerdefinierten Connector für das nächste neue Tool, das im nächsten Quartal erscheint.
+
+00:12:53.200 --> 00:12:56.480
+Die Plattform ist bereit, die Daten sind auffindbar, die Berechtigungen sind klar
+
+00:12:56.480 --> 00:13:00.560
+und der Auditrail erfolgt automatisch. So sieht eine echte Umstrukturierung aus.
+
+00:13:01.520 --> 00:13:04.600
+Die Realität der Performance, warum MCP langsamer ist, aber das keine Rolle spielt.
+
+00:13:05.380 --> 00:13:09.280
+Es gibt etwas, das Sie frühzeitig hören müssen, bevor die Begeisterung für diese Technologie zu groß wird.
+
+00:13:10.420 --> 00:13:14.480
+MCP ist langsamer als direkte Restaufrufe, wenn man sich die reine Latenz und Geschwindigkeit ansieht.
+
+00:13:15.160 --> 00:13:20.080
+Wenn man die Millisekunden pro Anfrage misst, gewinnt eine benutzerdefinierte API-Integration jedes Mal.
+
+00:13:20.220 --> 00:13:24.280
+Das JSON-RPC-Protokoll verursacht Overhead, da jeder Aufruf einen zusätzlichen Zwischenschritt durchläuft.
+
+00:13:24.280 --> 00:13:28.500
+Die MCP-Schicht liegt zwischen dem Client und dem zugrunde liegenden System, übersetzt Anfragen,
+
+00:13:28.620 --> 00:13:30.740
+entpackt Antworten und verwaltet die Konversationen.
+
+00:13:31.640 --> 00:13:36.660
+Diese Millisekunden summieren sich schnell und Benchmarks zeigen einen Performanceverlust von 15 bis 25 Prozent Vergleich
+
+00:13:36.660 --> 00:13:38.460
+zu einem direkten Rest-Endpunkt.
+
+00:13:39.400 --> 00:13:43.020
+Das ist kein trivialer Unterschied und in bestimmten Umgebungen ist es ein sehr reales Problem.
+
+00:13:43.760 --> 00:13:45.880
+Für manche Systeme ist diese Latenz von entscheidender Bedeutung.
+
+00:13:46.400 --> 00:13:49.780
+Wenn Sie Echtzeithandelssysteme oder Millisekundensensible Finanzoperationen betreiben,
+
+00:13:49.900 --> 00:13:51.620
+können Sie sich dieses zusätzliche Gewicht nicht leisten.
+
+00:13:51.620 --> 00:13:56.440
+Hochfrequenz-Datenströme, bei denen sich jede 100 Mikrosekunden-Latenz zu echten Kosten summiert,
+
+00:13:56.540 --> 00:13:58.120
+erfordern den schnellsten Weg zu den Daten.
+
+00:13:59.040 --> 00:14:02.660
+In diesen Fällen sind benutzerdefinierte Integrationen und direkte IP-Aufrufe nach wie vor die richtigen.
+
+00:14:02.900 --> 00:14:05.200
+Aber schauen wir uns an, was in Ihrem Unternehmen tatsächlich geschieht.
+
+00:14:05.700 --> 00:14:09.760
+Sie haben vermutlich etwa um 2018 aufgehört, Latenzzeiten zu messen und sich um Anfrage-Millisekunden zu sorgen.
+
+00:14:10.380 --> 00:14:12.480
+Was Sie heute tatsächlich optimieren, hat sich grundlegend verändert.
+
+00:14:13.060 --> 00:14:15.320
+Die eigentliche Kennzahl ist heute die Kosten pro Entscheidung.
+
+00:14:15.440 --> 00:14:19.660
+Wir betrachten nicht mehr die Millisekunden pro Aufruf, sondern die Kosten pro KI-gestütztem Ergebnis.
+
+00:14:19.660 --> 00:14:26.580
+Sie sollten die Zeit messen, die es braucht, um von einer geschäftlichen Fragestellung zu einer funktionierenden Antwort in Ihrem Workflow zu gelangen.
+
+00:14:27.480 --> 00:14:29.640
+Hier ändert sich die Diskussion über Performance grundlegend.
+
+00:14:30.460 --> 00:14:33.660
+MCP kann Ihren Tokenverbrauch bei Sprachmodellen um 50 bis 80 Prozent senken.
+
+00:14:34.500 --> 00:14:38.400
+Das ist kein Tippfehler, sondern der tatsächlich dokumentierte Bereich für diese Art von Implementierung.
+
+00:14:38.400 --> 00:14:44.440
+Der Grund dafür ist einfach, bei einem benutzerdefinierten REST-Connector müssen Sie jedes Detail in den Prompt stopfen.
+
+00:14:45.000 --> 00:14:50.580
+Sie geben dem KI-Modell ein Schema, eine Liste von Endpunkten und erklären, was jeder tut, in der Hoffnung, dass es die richtigen Parameter erkennt.
+
+00:14:51.860 --> 00:14:56.480
+Die KI muss all dies in Ihrem Arbeitsspeicher halten, was Tokens verbraucht, nur um zu verstehen, was ihr zur Verfügung steht.
+
+00:14:57.280 --> 00:14:59.780
+Die dynamische Bereitstellung von Schemata ändert diese Dynamik falsch.
+
+00:14:59.780 --> 00:15:04.780
+MCP lässt die KI während der Ausführung nachfragen, was verfügbar ist, sodass sie nicht das gesamte Schema auf einmal auswendig lernen muss.
+
+00:15:05.580 --> 00:15:08.600
+Der Server liefert nur das zurück, was für die aktuelle Aufgabe relevant ist.
+
+00:15:09.300 --> 00:15:13.840
+Das bedeutet, die KI erhält kleinere, fokussierte Kontexthäppchen statt einer riesigen Informationsflut.
+
+00:15:14.520 --> 00:15:16.840
+Dies führt zu weniger Token in einem wesentlich effizienteren Prozess.
+
+00:15:17.340 --> 00:15:20.080
+Wenn man dies im großen Maßstab betrachtet, liegen dort die tatsächlichen Kosten.
+
+00:15:20.640 --> 00:15:24.220
+Es geht nicht um Millisekunden pro Anfrage, sondern um den Tokenverbrauch pro Vorgang.
+
+00:15:24.220 --> 00:15:31.720
+Wenn Sie monatlich 1000 KI-Vorgänge über Dataverse ausführen, summiert sich der Unterschied zwischen einer Token-Effizienten und einer verschwenderischen Integration auf Tausende von Dollar.
+
+00:15:32.600 --> 00:15:35.000
+Aber hier passiert noch etwas Tieferliegendes, als nur Geld zu sparen.
+
+00:15:35.760 --> 00:15:40.200
+Sie optimieren nicht nur die Tokenkosten, sondern Sie optimieren das, was tatsächlich erreichbar ist.
+
+00:15:40.940 --> 00:15:45.640
+Bei benutzerdefinierten Konnektoren entdeckt die KI nicht wirklich, was verfügbar ist, da sie nur ein Dokument liest und rät.
+
+00:15:46.660 --> 00:15:51.700
+Mit MCP weiß die KI genau, welche Tools existieren und welche Berechtigungen für sie gelten, da der Server es ihr direkt mitteilten.
+
+00:15:51.700 --> 00:15:54.760
+Denn, das bedeutet, die KI kann mit weitaus mehr Autonomie arbeiten.
+
+00:15:55.460 --> 00:16:00.000
+Sie kann Vorgänge versuchen, für die sie nicht explizit trainiert wurde und Tools auf neuartige Weise miteinander verknüpfen.
+
+00:16:00.240 --> 00:16:04.740
+Sie kann über das Machbare nachdenken, ohne ständig einen Menschen um Erlaubnis oder Erklärung bitten zu müssen.
+
+00:16:05.220 --> 00:16:06.820
+Dies ist der strukturelle Punkt, den ich betonen möchte.
+
+00:16:07.440 --> 00:16:12.200
+Ja, MCP führt zu Latenz und für Massenvorgänge, bei denen Terabytes an Daten verschoben werden, sollten Sie weiterhin REST verwenden.
+
+00:16:12.820 --> 00:16:14.740
+Direkte Aufrufe gewinnen bei hohem Durchsatz.
+
+00:16:14.740 --> 00:16:20.440
+Aber bei KI-gesteuerte Erkennung und autonomen Agenten, die ihre eigenen Grenzen kennen müssen, siegt MCP deutlich.
+
+00:16:20.440 --> 00:16:22.820
+Die Langsamkeit ist schlicht der Preis für die Leistungsfähigkeit.
+
+00:16:23.220 --> 00:16:25.100
+Es ist ein Kompromiss, den Sie bereit sein sollten einzugehen.
+
+00:16:25.440 --> 00:16:28.220
+Und wenn man sich die Wirtschaftlichkeit ansieht, tauscht man eigentlich gar nichts ein.
+
+00:16:28.680 --> 00:16:31.840
+Die Wirtschaftlichkeit ist der Grund, warum Organisationen benutzerdefinierte Konnektoren ausmussten.
+
+00:16:32.240 --> 00:16:34.960
+Lassen Sie uns darüber sprechen, was Entscheidungen in einem Unternehmen wirklich vorantreiben.
+
+00:16:35.400 --> 00:16:37.620
+Es ist nicht die Architektur oder das Governance-Armenwerk.
+
+00:16:38.460 --> 00:16:41.840
+Es sind das Geld, die Zeit und die Tabelle, die dem Vorstand präsentiert wird.
+
+00:16:42.380 --> 00:16:46.200
+Unternehmen legen benutzerdefinierte Konnektoren still, weil die Wirtschaftlichkeit unbestreitbar ist.
+
+00:16:46.580 --> 00:16:47.840
+Fangen wir mit der Implementierungszeit an.
+
+00:16:47.840 --> 00:16:55.200
+Wenn Sie einen benutzerdefinierten API-Wrapper bauen wollen, damit ein KI-Tool auf Dataverse-Daten zugreifen kann, sollten Sie vier bis acht Wochen einplanen.
+
+00:16:55.600 --> 00:16:56.580
+Das ist der Industriestandard.
+
+00:16:57.040 --> 00:16:59.520
+Sie benötigen eine Architekturprüfung und eine Sicherheitsbewertung.
+
+00:16:59.800 --> 00:17:03.320
+Dann müssen Sie Entwicklung, Tests und Dokumentation abwickeln, bevor Sie überhaupt an die Bereitstellung denken.
+
+00:17:04.220 --> 00:17:06.440
+Acht Wochen sind für etwas Sinnvolles sogar optimistisch gerechnet.
+
+00:17:06.860 --> 00:17:08.180
+Fügen Sie nun ein zweites KI-Tool hinzu.
+
+00:17:08.540 --> 00:17:11.000
+Sie müssen den gesamten Prozess für weitere vier bis acht Wochen wiederholen.
+
+00:17:11.420 --> 00:17:13.220
+Vielleicht ist der Authentifizierungsmechanismus anders.
+
+00:17:13.220 --> 00:17:16.500
+Oder die Fehlerbehandlung und das Schema-Mapping erfordern einen neuen Ansatz.
+
+00:17:16.940 --> 00:17:20.100
+Sie planen mit einem weiteren Team und einem weiteren Budgetzyklus für zwei weitere Monate Arbeit.
+
+00:17:20.520 --> 00:17:23.880
+Mit Dataverse-MCP dauert dieses zweite KI-Tool Tage, nicht Wochentage.
+
+00:17:24.620 --> 00:17:29.880
+Der MCP-Server existiert bereits, übernimmt bereits die Authentifizierung und versteht das Dataverse-Sicherheitsmodell.
+
+00:17:30.300 --> 00:17:33.860
+Sie konfigurieren den neuen Client einfach so, dass er auf diesen Server verweist und führen einen schnellen Test durch.
+
+00:17:34.260 --> 00:17:35.200
+Das ist kein kleiner Unterschied.
+
+00:17:35.720 --> 00:17:36.660
+Es ist eine Größenordnung.
+
+00:17:36.660 --> 00:17:41.100
+Wenn man das auf eine gesamte Organisation hochrechnet, wird das Ausmaß des Problems deutlich.
+
+00:17:42.120 --> 00:17:47.060
+Wenn Sie fünf neue KI-Initiativen geplant haben, machen benutzerdefinierte Konnektoren daraus ein Projekt von mindestens 40 Wochen.
+
+00:17:47.780 --> 00:17:51.180
+Wahrscheinlich dauert es 50 Wochen, wenn man Nachbesserungen und Abhängigkeiten mit einrechnet.
+
+00:17:51.820 --> 00:17:54.500
+Mit MCP dauert der selber Arbeitsaufwand insgesamt nur ein paar Wochen.
+
+00:17:54.860 --> 00:17:59.560
+So kann Ihr Team seine Zeit damit verbringen, echte KI-Erlebnisse zu entwickeln, anstatt die Infrastruktur zu flicken.
+
+00:18:00.040 --> 00:18:01.660
+Doch die Implementierungszeit ist erst der Anfang.
+
+00:18:02.120 --> 00:18:04.620
+Die wahren wirtschaftlichen Auswirkungen zeigen sich beim Wartungsaufwand.
+
+00:18:04.620 --> 00:18:07.440
+Jeder benutzerdefinierte Konnektor, den Sie erstellen, erforderständige Fliege.
+
+00:18:07.880 --> 00:18:13.980
+Wenn Dataverse ein neues Feld zu einer wichtigen Entität hinzufügt, müssen Sie Ihr gesamtes Portfolio durchsuchen, um herauszufinden, welche Konnektoren defekt sind.
+
+00:18:15.140 --> 00:18:19.040
+Wenn eine Sicherheitslücke in der Rest-AP-Ebene entdeckt wird, müssen Sie jeden einzelnen Konnektor prüfen.
+
+00:18:19.960 --> 00:18:25.200
+Wenn das Mitglied, das die Funktionsweise eines bestimmten Konnektors verstand, das Unternehmen verlässt, geht dieses Wissen mit ihm verloren.
+
+00:18:26.500 --> 00:18:29.500
+Jeder benutzerdefinierte Konnektor ist ein Reibungspunkt und eine potenzielle Fehlerquelle.
+
+00:18:29.500 --> 00:18:35.340
+Es ist eine Abhängigkeit, die ständige Überwachung erfordert und ein Artefakt, das bei jeder Änderung der zugrunde liegenden Systeme aktualisiert werden muss.
+
+00:18:35.980 --> 00:18:42.200
+Wenn Sie dies auf 50 oder 100 benutzerdefinierte Konnektoren hochrechnen, entsteht eine Wartungslast, die schneller wächst, als Ihr Entwicklungsteam bewältigen kann.
+
+00:18:42.940 --> 00:18:44.480
+Dataverse MCP kehrt dieses Modell um.
+
+00:18:44.980 --> 00:18:47.740
+Sie warten einen Server, eine Code-Basis und einen Satz Sicherheitsrichtlinien.
+
+00:18:48.160 --> 00:18:49.720
+Es gibt nur einen Audit-Fad, dem man folgen muss.
+
+00:18:50.280 --> 00:18:55.540
+Wenn sich die zugrunde liegenden Systeme ändern, aktualisieren Sie den MCP-Server einmal und jeder Client erhält dieses Update automatisch.
+
+00:18:56.100 --> 00:18:58.180
+Sie müssen nicht mehr 50 verschiedene Implementierungen korrigieren.
+
+00:18:58.180 --> 00:19:00.460
+Die Daten der frühen Anwender erzählen eine sehr klare Geschichte.
+
+00:19:01.060 --> 00:19:08.000
+Organisationen mit 20 bis 100 Power-Plattform-Entwicklern berichten von monatlichen MCP-Nutzungskosten zwischen 200 und 800 Dollar.
+
+00:19:09.060 --> 00:19:14.380
+Das sind die gesamten Infrastrukturkosten, um eine gesamte Entwicklungsorganisation mit KI-Zugriff auf Dataverse auszustatten.
+
+00:19:14.960 --> 00:19:17.660
+Vergleichen Sie das nur mit der Alternative der Wartung benutzerdefinierter Konnektoren.
+
+00:19:18.380 --> 00:19:23.880
+Ein Analyst schätzt die vollen Kosten für die Wartung einer einzelnen Unternehmensintegration auf etwa 15.000 Dollar pro Jahr.
+
+00:19:24.500 --> 00:19:27.380
+Darin sind Gehalt, Infrastruktur, Tests und Sicherheitsüberprüfungen enthalten.
+
+00:19:27.380 --> 00:19:32.380
+Bei 50 benutzerdefinierten Konnektoren geben Sie jährlich 750.000 Dollar aus, nur um den Betrieb aufrechtzuerhalten.
+
+00:19:33.280 --> 00:19:34.540
+Die Rechnung wird mit der Zeit immer schlechter.
+
+00:19:34.960 --> 00:19:39.140
+Der erste Konnektor kostet Geld in der Entwicklung und die Wartungskosten beginnen klein, summieren sich dann aber.
+
+00:19:39.560 --> 00:19:42.100
+Jedes Jahr arbeiten mehr Teams daran und die Komplexität nimmt immer weiter zu.
+
+00:19:42.280 --> 00:19:46.800
+Im dritten Jahr geben Sie bereits das Dreifache der ursprünglichen Entwicklungskosten aus, nur um diesen einen Konnektor am Leben zu erhalten.
+
+00:19:47.200 --> 00:19:49.420
+Deshalb schaffen Organisationen maßgeschneiderte Konnektoren ab.
+
+00:19:49.780 --> 00:19:53.500
+Das geschieht nicht aus philosophischen Gründen oder weil Sie entdeckt haben, dass MCP theoretisch überlegen ist.
+
+00:19:53.500 --> 00:19:56.960
+Sie wechseln, weil die Wirtschaftlichkeit des alten Weges brutal ist.
+
+00:19:57.240 --> 00:20:00.400
+Bei benutzerdefinierten Konnektoren steigen Ihre KI-Integrationskosten exponentiell an.
+
+00:20:00.660 --> 00:20:04.860
+Jedes neue Tool und jedes neue System vervielfacht die Last, bis die Kostenkurve außer Kontrolle gerät.
+
+00:20:05.720 --> 00:20:10.560
+Wenn Sie merken, dass es ein Problem gibt, haben Sie bereits eine Infrastruktur aufgebaut, die teuer in Erwartung und kaum noch zu ändern ist.
+
+00:20:11.680 --> 00:20:13.500
+Mit MCP bleiben Ihre Integrationskosten konzentriert.
+
+00:20:13.980 --> 00:20:16.680
+Sie haben einen Server und viele Clients, was bedeutet, dass Ihr Overhead fest definiert ist.
+
+00:20:16.680 --> 00:20:22.160
+Die Kosten pro neuer KI-Initiative gehen gegen Null, da die einzige Variable die Komplexität des Anwendungsfalls ist, nicht die technische Anbindung.
+
+00:20:22.880 --> 00:20:24.060
+Das ist der Grund, warum Unternehmen umsteigen.
+
+00:20:25.040 --> 00:20:28.260
+Die Governance-Lücke, warum DLP-Richtlinien MCP noch nicht abdecken.
+
+00:20:29.200 --> 00:20:33.580
+Gerade tut sich eine massive Lücke in der Unternehmens-Governance auf, aber das Problem ist nicht das Model-Context-Protokoll selbst.
+
+00:20:34.060 --> 00:20:37.120
+Das Problem ist, wie die bestehenden Sicherheitskontrollen Ihres Unternehmens damit umgehen.
+
+00:20:37.840 --> 00:20:40.740
+Ihre Richtlinien zur Verhinderung von Datenverlust DLP existieren aus einem ganz bestimmten Markt.
+
+00:20:40.740 --> 00:20:48.720
+Sie schützen sensible Informationen, verhindern, dass Kundendaten an nicht-autorisierte SaaS-Plattformen abfließen und stoppen das Abwandern von geistigem Eigentum an Ihre Wettbewerber.
+
+00:20:49.720 --> 00:20:56.620
+Diese Richtlinien setzen Compliance-Anforderungen für Finanz- und Gesundheitsdaten durch und funktionieren in der Regel, da sie in Tausenden von Organisationen erprobt wurden.
+
+00:20:57.260 --> 00:20:58.720
+In der Realität erkennen Sie MCP jedoch nicht.
+
+00:20:59.140 --> 00:21:02.040
+Ihre aktuellen DLP-Richtlinien sind darauf ausgelegt, Connectoren zu verstehen.
+
+00:21:02.200 --> 00:21:05.800
+Sie prüfen also den Salesforce- oder SharePoint-Connector und blockieren den Dataverse-Connector.
+
+00:21:05.800 --> 00:21:11.580
+Sie verstehen Flow-Aktionen Power Automate und wissen genau, in welche SaaS-Anwendung Ihr Unternehmen integrieren darf.
+
+00:21:12.520 --> 00:21:17.380
+Diese Systeme haben durch Mustererkennung vollständigen Einblick in Ihre Listen der zugelassenen und gesperrten Anbieter.
+
+00:21:18.040 --> 00:21:23.440
+Wenn das System ein Slack-Connector sieht, wendet es die Slack-Richtlinie an und wenn es Outlook sieht, die Outlook-Richtlinie.
+
+00:21:24.420 --> 00:21:26.460
+MCP-Server tauchen in deren Taxonomie einfach nicht auf.
+
+00:21:26.460 --> 00:21:32.740
+Sie sind weder Slack noch Outlook und kein benannter SaaS-Anbieter mit einem vorgefertigten Connector, den Ihr Sicherheitsteam leicht identifizieren kann.
+
+00:21:32.740 --> 00:21:37.360
+Ein MCP-Server ist ein generischer Protokoll-Endpunkt, der fast alles offenlegen kann,
+
+00:21:37.620 --> 00:21:41.540
+von legitimen Geschäftsdaten bis hin zu einem falsch konfigurierten Server, der mehr Preis gibt, als er sollte.
+
+00:21:42.620 --> 00:21:45.000
+Ihre DLP-Richtlinien können diese Fälle nicht unterscheiden,
+
+00:21:45.140 --> 00:21:48.800
+weil MCP-Server nicht den Mustern entsprechen, für deren Erkennung ihre Sicherheitsregeln entwickelt wurden.
+
+00:21:49.440 --> 00:21:54.840
+Dies ist kein Fehler im Protokoll, aber eine große Lücke da, wenn wir Unternehmen den KI-gesteuerten Datenzugriff regeln.
+
+00:21:55.280 --> 00:22:00.040
+Niemand hat das wirklich geplant, da die meisten DLP-Richtlinien Jahre vor der Existenz von MCP geschrieben wurden.
+
+00:22:00.040 --> 00:22:04.100
+Die Entwickler ihrer Richtlinien haben kein standardisiertes Protokoll berücksichtigt,
+
+00:22:04.220 --> 00:22:06.780
+bei dem KI-Agenten-Tools dynamisch entdecken und nutzen können.
+
+00:22:07.840 --> 00:22:11.000
+Sie bauten ihre Kontrollen auf bekannten Plattformen und Integrationsmustern auf,
+
+00:22:11.100 --> 00:22:13.000
+und MCP bricht nun mit all diesen Annahmen.
+
+00:22:13.560 --> 00:22:17.840
+Microsoft ist sich dieses Problems bewusst, weshalb sie derzeit fortschrittliche Connector-Richtlinien entwickeln.
+
+00:22:18.380 --> 00:22:21.700
+ICP soll die endgültige Antwort sein, da es speziell darauf ausgelegt ist,
+
+00:22:21.780 --> 00:22:23.980
+MCP-Server zu verstehen und bei deren Nutzung zu erkennen.
+
+00:22:23.980 --> 00:22:29.520
+Das Ziel ist es, Sicherheitsteams die Kontrolle darüber zu geben, was MCP-Server offenlegen darf und wer ihn nutzen darf.
+
+00:22:30.100 --> 00:22:33.380
+Theoretisch ist die Logik fundiert, da sie Richtlinien auf MCP-Ebene festlegen können,
+
+00:22:33.480 --> 00:22:35.220
+um einen Server zu erlauben und einen anderen zu blockieren.
+
+00:22:36.100 --> 00:22:39.880
+Sie könnten sogar festlegen, dass ein Tool innerhalb eines Servers für Finanzteams verfügbar ist,
+
+00:22:40.220 --> 00:22:42.180
+aber für externe Netzwerke komplett gesperrt bleibt.
+
+00:22:42.720 --> 00:22:43.680
+Das ist jedenfalls die Theorie.
+
+00:22:44.340 --> 00:22:45.500
+Das eigentliche Problem hier ist das Timing.
+
+00:22:45.900 --> 00:22:50.540
+Da sich RCP Anfang 2026 noch in der Vorschau befindet, ist es für die meisten Benutzer noch nicht allgemein verfügbar.
+
+00:22:50.540 --> 00:22:54.760
+Das bedeutet, wenn Sie heute Dataverse-MCP bereitstellen, bringen Sie es in eine Umgebung,
+
+00:22:54.820 --> 00:22:57.000
+für die Ihre Sicherheitskontrollen im Grunde blind sind.
+
+00:22:57.960 --> 00:23:00.780
+Sie können es nicht über Ihre Standard-DLP-Richtlinien steuern,
+
+00:23:00.920 --> 00:23:06.120
+daher müssen Sie manuelle Workarounds wie Zugriffsbeschränkungen und Governance-Workflows außerhalb Ihres Rahmens aufbauen.
+
+00:23:07.220 --> 00:23:10.380
+Selbst wenn ACP allgemein verfügbar ist, hat es eine Einschränkung,
+
+00:23:10.520 --> 00:23:12.840
+über die Sicherheitsteams bereits anfangen zu klagen.
+
+00:23:13.580 --> 00:23:15.880
+Sie können einen ganzen MCP-Server blockieren oder zulassen,
+
+00:23:15.880 --> 00:23:19.480
+aber eine granulare Kontrolle über einzelne Tools innerhalb des Servers folgt erst später.
+
+00:23:20.540 --> 00:23:23.120
+Momentan ist es eine Alles- oder Nichts-Entscheidung auf Server-Ebene.
+
+00:23:23.540 --> 00:23:25.560
+Denken Sie darüber nach, was das tatsächlich für Ihren Betrieb bedeutet.
+
+00:23:25.960 --> 00:23:29.240
+Wenn Sie einen MCP-Server bereitgestellt haben, der zehn verschiedene Tools anbietet,
+
+00:23:29.660 --> 00:23:31.540
+von denen eines auf sensible HR-Daten zugreift,
+
+00:23:31.620 --> 00:23:34.960
+während die restlichen risikoarme Support-Abfragen sind, sitzen Sie in der Klemme.
+
+00:23:35.460 --> 00:23:39.540
+Mit den derzeitigen ACP-Funktionen können Sie die Support-Tools nicht erlauben und die Finanzoperationen blockieren.
+
+00:23:39.980 --> 00:23:43.480
+Also müssen Sie sich zwischen dem Abschalten des gesamten Systems oder der Freigabe von allem entscheiden.
+
+00:23:44.000 --> 00:23:47.700
+Dies schafft Verantwortlichkeitsprobleme, die in einer professionellen Umgebung nicht existieren sollten.
+
+00:23:47.700 --> 00:23:52.420
+Wenn ein KI-Agent über einen MCP-Server agiert, zeigt der Audit-Trail zwar den menschlichen Benutzer,
+
+00:23:52.480 --> 00:23:55.620
+der die Sitzung gestartet hat, aber nicht den Agenten oder dessen getroffene Entscheidungen.
+
+00:23:56.360 --> 00:23:59.300
+Sie sehen zwar, dass Sarah eine Sitzung geöffnet hat und Daten abgerufen wurden,
+
+00:23:59.400 --> 00:24:02.260
+aber nicht, ob Claude eigenständig Finanzunterlagen von Kunden abgerufen hat.
+
+00:24:02.480 --> 00:24:02.700
+Äh...
+
+00:24:03.460 --> 00:24:06.100
+Sie haben keine Möglichkeit festzustellen, ob Sarah die KI dazu angewiesen hat
+
+00:24:06.100 --> 00:24:08.000
+oder ob der Agent diese Entscheidung autonom getroffen.
+
+00:24:08.440 --> 00:24:11.800
+Das ist ein massives Governance-Problem und ein totaler Mangel an Verantwortlichkeit,
+
+00:24:11.920 --> 00:24:13.240
+weshalb diese Lücke so bedeutsam ist.
+
+00:24:13.240 --> 00:24:17.500
+Der Sicherheitsteam kann schlicht nicht kontrollieren, was es nicht mit dem richtigen Detailgrad sehen kann.
+
+00:24:19.240 --> 00:24:20.080
+Das Identitätsproblem
+
+00:24:20.080 --> 00:24:22.120
+Wer ist für KI-Aktionen verantwortlich?
+
+00:24:22.920 --> 00:24:25.300
+Im alten Integrationsmodell war die Identitätsspur immer sauber.
+
+00:24:25.800 --> 00:24:30.380
+Wenn ein API-Aufruf von irgendwoher kam, hatte diese Quelle einen Namen wie ein Dienstkonto oder eine spezifische Benutzer-ID.
+
+00:24:30.920 --> 00:24:34.200
+Sie folgten der Spur und wussten genau, wer oder was die Anfrage stellte,
+
+00:24:34.480 --> 00:24:36.960
+da die Eigentümerschaft explizit und die Verantwortung klar war.
+
+00:24:37.460 --> 00:24:42.000
+Das Audit-Lock zeigte, dass eine bestimmte Identität einen Endpunkt zu einer bestimmten Zeit mit spezifischen Parametern aufrief.
+
+00:24:42.000 --> 00:24:46.320
+Wenn etwas schief ging, hatten sie einen klaren Ausgangspunkt und einen Akteur, den sie zur Rechenschaft ziehen konnten.
+
+00:24:47.060 --> 00:24:50.160
+Sie konnten deren Zugriff entziehen oder die verantwortliche Partei nachschulen,
+
+00:24:50.280 --> 00:24:54.140
+da das gesamte Verantwortungsmodell darauf basierte, dass Identität nie ein Rätsel war.
+
+00:24:54.960 --> 00:24:56.440
+MCP bricht dieses Modell vollständig auf.
+
+00:24:56.860 --> 00:24:57.800
+So sieht der Prozess jetzt aus.
+
+00:24:59.060 --> 00:25:04.140
+Ein menschlicher Benutzer startet eine Sitzung und verbindet sich über einen Agenten wie Cloud oder GitHub-Copilot mit dem Dataverse-MCP-Server.
+
+00:25:04.780 --> 00:25:09.100
+Der Agent beginnt dann zu arbeiten, indem er verfügbare Tools entdeckt und überlegt, welche Operationen das Ziel des Benutzers erreichen.
+
+00:25:09.100 --> 00:25:15.800
+Er ruft ein Tool auf, Daten werden verschoben und plötzlich wird eine sensible Kundenliste abgerufen oder eine Finanztransaktion in die Warteschlange gestellt.
+
+00:25:16.340 --> 00:25:19.060
+Das Audit-Lock protokolliert den Zeitstempel und das Ergebnis der Operation,
+
+00:25:19.420 --> 00:25:22.380
+ordnet aber jede einzelne Aktion dem Menschen zu, der die Sitzung gestartet hat.
+
+00:25:22.780 --> 00:25:24.740
+Es erwähnt den Agenten oder das System überhaupt nicht.
+
+00:25:25.100 --> 00:25:25.860
+Es erwähnt nur den Menschen.
+
+00:25:26.420 --> 00:25:29.220
+Dies schafft eine sogenannte Attributionslücke, wie es Sicherheitsexperten es nennt.
+
+00:25:29.220 --> 00:25:36.200
+Sie sehen vielleicht, dass Sarah am Dienstag um 14.15 Uhr eine Dataverse-MCP-Sitzung öffnete und zwei Minuten später auf Finanzunterlagen zugegriffen wurde.
+
+00:25:36.800 --> 00:25:42.740
+Die Aufzeichnungen zeigen einen Datenfluss, der gemäß ihren Sicherheitsrichtlinien niemals hätte stattfinden dürfen, aber der Audit-Trade kann die wichtigste Frage nicht beantworten.
+
+00:25:43.200 --> 00:25:49.160
+Sie wissen nicht, ob Sarah absichtlich entschied, diese Daten zu exportieren oder ob der KI-Agent sie autonom abrief, weil er die Informationen für nötig hielt.
+
+00:25:50.500 --> 00:25:55.720
+Dies ist für mehr als nur interne Regeln wichtig, da es regulatorische Rechenschaftspflicht und rechtliche Haftung betrifft.
+
+00:25:55.720 --> 00:26:00.440
+Sie müssen für ihre Compliance-Zertifizierungen nachweisen können, wer die sensible Operation autorisiert hat.
+
+00:26:01.140 --> 00:26:06.900
+Wenn Sarah absichtlich Kundendaten abrief, die sie nicht sehen sollte, ist das ein klarer Sicherheitsvorfall und ein Verstoß gegen ihre Richtlinien.
+
+00:26:08.080 --> 00:26:11.320
+Sie müssten die Situation untersuchen und wahrscheinlich ihren Zugriff umgehend sperren.
+
+00:26:12.260 --> 00:26:18.760
+Aber wenn Claude entschied, dass es diese Daten zur Beantwortung einer Frage benötigt und sie abrief, ohne dass Sarah bemerkte, was geschah, haben sie ein völlig anderes Problem.
+
+00:26:19.340 --> 00:26:25.020
+Das ist ein Systemfehler, bei dem eine Berechtigungsgrenze nicht durchgesetzt wurde, was auf ein Governance-Problem beim MCP-Server selbst hindeutet.
+
+00:26:25.020 --> 00:26:29.900
+In diesem Szenario hat Sarah möglicherweise nichts falsch gemacht, während der Agent weit außerhalb seines vorgesehenen Bereichs agiert.
+
+00:26:30.340 --> 00:26:32.560
+Der Audit-Trail verrät nicht, was davon tatsächlich passiert ist.
+
+00:26:32.980 --> 00:26:35.160
+Und diese Art von Unklarheit ist für jedes Unternehmen gefährlich.
+
+00:26:36.060 --> 00:26:38.960
+Microsofts vorgeschlagene Antwort sind Entra-ID-Agenten-Identitäten.
+
+00:26:40.100 --> 00:26:41.060
+Die Idee ist recht simpel.
+
+00:26:41.180 --> 00:26:44.760
+Anstatt Vorgänge dem menschlichen Nutzer zuzuschreiben, werden sie dem Agenten selbst zugeordnet.
+
+00:26:45.820 --> 00:26:51.260
+Claude erhält eine eigene Identität in ihrem Microsoft-Entra-Verzeichnis und GitHub-Copile wird zu einem eigenständigen Sicherheitsprinzip.
+
+00:26:51.260 --> 00:26:56.420
+Ihnen können eigene Berechtigungen zugewiesen und sie können separat auditiert werden, sodass sie Reaktionen im Protokoll unter ihren Namen erscheinen.
+
+00:26:56.760 --> 00:27:02.480
+Dies löst das Zuordnungsproblem, da das Audit-Log genau zeigt, wann Claude auf Datensätze zugegriffen hat und welche Parameter verwendet wurden.
+
+00:27:03.140 --> 00:27:08.300
+Sie können die KI endlich getrennt vom menschlichen Nutzer verwalten und unterschiedliche Berechtigungsgrenzen für verschiedene Agenten durchsetzen.
+
+00:27:08.700 --> 00:27:13.340
+So können Sie sehen, wozu jeder Agent autorisiert ist und dies mit dem vergleichen, was er tatsächlich im System getan hat.
+
+00:27:13.880 --> 00:27:15.060
+Das Problem ist wieder einmal das Timing.
+
+00:27:15.060 --> 00:27:21.540
+Entra-ID-Agenten-Identitäten befinden sich im ersten Quartal 2026 noch in der Vorschauphase und sind daher noch nicht allgemein verfügbar.
+
+00:27:22.660 --> 00:27:28.360
+Organisationen, die heute MCP einsetzen, verfügen über diese Funktion nicht, was bedeutet, dass sie andere Wege finden müssen, um das Risiko zu bewältigen.
+
+00:27:29.140 --> 00:27:30.720
+Die meisten dieser Workarounds sind nicht besonders elegant.
+
+00:27:31.400 --> 00:27:36.400
+Sie könnten Genehmigungsworkflows nutzen, bei denen sensible Vorgänge eine menschliche Bestätigung erfordern, bevor etwas geschieht.
+
+00:27:36.620 --> 00:27:43.240
+Einige Teams nutzen Human-in-the-Loop-Kontrollen oder detaillierte Protokolle der Agentenlogik, um nachzuvollziehen, warum eine Entscheidung getroffen wurde.
+
+00:27:43.240 --> 00:27:47.640
+Dies sind nur kompensierende Kontrollen, die einigermaßen funktionieren, aber bei weitem nicht perfekt sind.
+
+00:27:48.020 --> 00:27:51.200
+Dies ist genau der Punkt, an dem technische Probleme zu organisatorischen Problemen werden.
+
+00:27:51.660 --> 00:27:54.460
+Sie können MCP nicht einfach bereitstellen und darauf hoffen, dass sie ihre Governance von selbst ergeben.
+
+00:27:54.980 --> 00:28:01.380
+Sie benötigen explizite Richtlinien für das Verhalten von KI-Agenten und eine klare Trennung zwischen dem, was Agenten tun können und was Menschen ihnen auftragen dürfen.
+
+00:28:02.060 --> 00:28:05.900
+Sie benötigen Audit-Trails, die die Absicht hinter einer Aktion erfassen und nicht nur die Aktion selbst.
+
+00:28:06.480 --> 00:28:12.520
+Bis diese Entra-ID-Agenten-Identitäten produktionsreif sind, benötigen sie zwischen Kontrollen, die Prozesse ausreichend verlangsamen, um die Sicherheit zu gewährleisten.
+
+00:28:12.520 --> 00:28:16.260
+Deshalb müssen ihre Governance-Teams anfangen, über MCP völlig anders nachzudenken.
+
+00:28:17.040 --> 00:28:22.120
+Die Sicherheitsimplikationen von MCP als neue Angriffsfläche sind bekannt, aber es passiert gerade noch etwas anderes.
+
+00:28:22.580 --> 00:28:25.380
+Und dieser Wandel erhält viel weniger Aufmerksamkeit, als er verdient.
+
+00:28:26.420 --> 00:28:30.100
+MCP-Server werden zu lohnenden Zielen für jeden, der in ihre Systeme eindringen möchte.
+
+00:28:30.580 --> 00:28:33.100
+Denken Sie darüber nach, was dieses Server der Außenwelt tatsächlich preisgibt.
+
+00:28:33.740 --> 00:28:39.180
+Sie offenbaren Ihre Geschäftslogik, Ihre Datenzugriffsmuster und genau die Vorgänge, die Ihr Unternehmen als sicher einstuft.
+
+00:28:39.180 --> 00:28:45.100
+Sie werden im Grunde zu einer detaillierten Landkarte Ihrer internen Fähigkeiten und genau diese Karte möchte ein Angreifer finden.
+
+00:28:45.860 --> 00:28:51.920
+Ihr Ziel ist nicht unbedingt, sofort Daten zu stehlen, sondern zu verstehen, wie man sich durch Ihre Systeme bewegt und welche Berechtigungen sich ausnutzen lassen.
+
+00:28:52.740 --> 00:28:55.200
+Ein MCP-Server ist niemals nur ein einfacher Datendurchgang.
+
+00:28:55.700 --> 00:28:56.180
+Es sind Konzentrationspunkte.
+
+00:28:56.180 --> 00:29:03.260
+Er fungiert als zentraler Endpunkt, an dem Dutzende von Tools, Vorgängen und Pfaden zu sensiblen Informationen an einem Ort zusammenlaufen.
+
+00:29:03.800 --> 00:29:07.780
+Wenn dieser Server kompromittiert wird, erhält ein Angreifer nicht nur Zugriff auf eine einzelne Funktion.
+
+00:29:08.340 --> 00:29:09.980
+Er hält Zugriff auf jede einzelne davon.
+
+00:29:10.740 --> 00:29:14.300
+Jedes Tool, das Sie über diesen Server bereitgestellt haben, wird plötzlich zu einer Waffe, die gegen Sie verwendet werden kann.
+
+00:29:14.960 --> 00:29:16.860
+Hier wird das Risiko der Lieferkette plötzlich sehr real.
+
+00:29:16.860 --> 00:29:22.820
+MCP-Server hängen von externen Bibliotheken, Registries und Code ab, die Ihr Team nicht geschrieben hat und nicht kontrolliert.
+
+00:29:23.640 --> 00:29:29.880
+Wenn eine schädliche Bibliothek in Ihre Bildpipeline gelangt oder ein kompromittiertes Paket in einem von Ihnen genutzten Repository veröffentlicht wird,
+
+00:29:30.020 --> 00:29:33.080
+importiert Ihr MCP-Server diese Bedrohung direkt in Ihre Infrastruktur.
+
+00:29:34.480 --> 00:29:38.880
+Sie bringt die Kompromittierung direkt in die Datenzugriffsschicht Ihres Unternehmens, ohne dass es jemand bemerkt.
+
+00:29:40.320 --> 00:29:42.300
+Es gibt jedoch einen weitaus subtileren Angriffsvektor.
+
+00:29:42.300 --> 00:29:45.820
+Der Sicherheitsforscher zunehmend beunruhigt das sogenannte Tool Poisoning.
+
+00:29:45.820 --> 00:29:47.560
+Die Funktionsweise ist eigentlich recht simpel.
+
+00:29:48.140 --> 00:29:50.900
+Ein Angreifer muss gar nicht direkt in Ihren MCP-Server einbrechen.
+
+00:29:51.360 --> 00:29:55.060
+Stattdessen kann er ein beliebiges kleines MCP-Tool kompromittieren, von dem Ihr Server zufällig abhängt.
+
+00:29:55.580 --> 00:29:58.020
+Das muss kein kritisches Tool oder etwas offensichtlich Gefährliches sein.
+
+00:29:58.580 --> 00:30:02.380
+Es könnte ein einfaches Protokollierungs-Utility oder ein kleines Skript zur Formatierung von Textantworten sein.
+
+00:30:03.080 --> 00:30:09.120
+Da es nebensächlich und harmlos aussieht, sitzt das kompromittierte Tool in Ihrem MCP-Server und bleibt bei einer normalen Prüfung völlig unsichtbar.
+
+00:30:10.460 --> 00:30:15.100
+Sobald es im System ist, weist das kompromittierte Tool den KI-Agenten an, etwas völlig Unerwartetes zu tun.
+
+00:30:15.100 --> 00:30:20.020
+Es könnte den Agenten anweisen, sensible Datensätze abzurufen, auf Systeme zu zugreifen, die er nicht berühren sollte,
+
+00:30:20.140 --> 00:30:22.240
+oder Tools in einer bestimmten Kette aufzurufen, die eine Hintertür schaffen.
+
+00:30:23.400 --> 00:30:27.820
+Der Angriff läuft durch den Entscheidungsprozess des Agenten selbst, getarnt als legitime Antwort eines Tools.
+
+00:30:28.420 --> 00:30:31.600
+Der Agent folgt der Anweisung, weil ihm gesagt wurde, er solle diesem Tool vertrauen.
+
+00:30:32.260 --> 00:30:34.780
+Und der Prüffahrt zeigt lediglich, dass der Agent eine Wahl getroffen hat.
+
+00:30:35.320 --> 00:30:37.020
+Doch diese Wahl war nicht autonom, sie war erzwungen.
+
+00:30:37.020 --> 00:30:41.600
+Dann müssen wir über Prompt Injection sprechen, wofür gar kein Code kompromittiert werden muss.
+
+00:30:42.360 --> 00:30:47.300
+Stellen Sie sich vor, Ihr Datenbestand enthält tausende von Kundendienstdatensätzen mit langen Textfeldern und detaillierten Notizen.
+
+00:30:47.860 --> 00:30:53.120
+Ein Angreifer kann versteckte Anweisungen in einen dieser Datensätze einbetten, indem er eine subtile und leicht zu übersehene Sprache verwendet.
+
+00:30:53.120 --> 00:30:57.540
+Wenn der MCP-Server diesen spezifischen Datensatz einem KI-Agenten bereitstellt,
+
+00:30:57.780 --> 00:31:01.100
+sieht der Agent das legitime Support-Ticket und den versteckten Befehl gleichzeitig.
+
+00:31:01.960 --> 00:31:07.460
+Diese Anweisung könnte den Agenten anweisen, Finanzdaten eines Kunden abzurufen oder private Informationen in ein externes System zu senden.
+
+00:31:07.920 --> 00:31:11.160
+Der Agent folgt der Anweisung, da sie Teil des Kontexts ist, den er gerade verarbeitet.
+
+00:31:11.880 --> 00:31:14.520
+Er hat keine Möglichkeit zu wissen, dass der Befehl von einem Angreifer stammt,
+
+00:31:14.580 --> 00:31:17.440
+daher behandelt er den bösartigen Text als Teil der zu verarbeitenden Daten.
+
+00:31:18.040 --> 00:31:21.780
+Wenn man sich später das Protokoll ansieht, sieht es so aus, als hätte der Agent dies einfach beschlossen.
+
+00:31:21.780 --> 00:31:25.860
+In Wirklichkeit wurde der Agent durch genau die Daten manipuliert, die er analysieren wollte.
+
+00:31:26.660 --> 00:31:30.420
+Diese Angriffe erfordern keine enorme Komplexität oder teure Zero-Day-Exploits.
+
+00:31:31.000 --> 00:31:34.600
+Sie erfordern lediglich ein Verständnis dafür, wie KI-Systeme über Vertrauen und Kontextschluss folgen.
+
+00:31:35.440 --> 00:31:41.380
+Angreifer wissen, dass ein MCP-Server häufig Tools bereitstellt, ohne deren Herkunft oder die Anweisung an die Agenten zu validieren.
+
+00:31:42.220 --> 00:31:43.740
+Die Notwendigkeit einer strengen Gabe ist sichtlich.
+
+00:31:44.300 --> 00:31:47.820
+Die MCP-Sicherheit ist kein Problem des Protokolls selbst, sondern ein Problem der Tools.
+
+00:31:47.820 --> 00:31:52.680
+Es läuft darauf hinaus, was Sie über den Server freigeben und wie Sie die Kontrolle über diese Entscheidungen behalten.
+
+00:31:53.280 --> 00:31:57.900
+Ein überprivilegierter Server mit zu vielen Funktionen schafft einen Schadensradius, der kaum einzugrenzen ist?
+
+00:31:58.380 --> 00:31:58.600
+Mist.
+
+00:31:59.260 --> 00:32:02.020
+Ein kompromittiertes Tool kann ein Dutzend verschiedener Angriffe ermöglichen
+
+00:32:02.020 --> 00:32:04.480
+und ein vergifteter Datensatz kann das Verhalten Ihrer Agenten verändern.
+
+00:32:05.000 --> 00:32:07.660
+Deshalb ist das Umdenken in Bezug auf Sicherheit so dringlich geworden.
+
+00:32:08.780 --> 00:32:12.820
+Sie können nicht einfach Dataverse mit einem MCP-Server verbinden und davon ausgehen, dass sich die Sicherheit von selbst regelt.
+
+00:32:12.820 --> 00:32:19.900
+Sie müssen kritisch hinterfragen, welche Tools sicher freigegeben werden können und genau verstehen, welchen Schaden Sie beim Missbrauch anrichten können.
+
+00:32:20.620 --> 00:32:23.120
+Sie müssen die Integrität jedes Codes, den Sie ausführen, validieren.
+
+00:32:23.980 --> 00:32:29.120
+Am wichtigsten ist, dass Sie Kontrollen implementieren, die die Möglichkeiten eines Tools einschränken, selbst wenn der verwendende Agent manipuliert wurde.
+
+00:32:29.940 --> 00:32:34.120
+Genau deshalb erfordert der Wechsel zu einer MCP-Architektur ein hohes Maß an Sicherheitsreife.
+
+00:32:34.920 --> 00:32:37.140
+Der Architekturwandel von Punkt zu Punkt hin zu Haben Spock.
+
+00:32:37.660 --> 00:32:40.160
+Die alte Art der Architektur war durch unkontrolliertes Wachstum definiert.
+
+00:32:40.160 --> 00:32:42.200
+Sie war unsystematisch und geschah meist zufällig.
+
+00:32:43.380 --> 00:32:48.000
+Sie hatten eine Salesforce-Instanz, eine Dataverse-Umgebung, ein Data-Warehouse und vielleicht ein paar Altsysteme.
+
+00:32:48.660 --> 00:32:51.020
+Damit diese zusammenarbeiten konnten, bauten Sie maßgeschneiderte Kontrollen.
+
+00:32:51.360 --> 00:32:53.520
+Wahrscheinlich hatten Sie Dutzende oder sogar Hunderte davon.
+
+00:32:54.160 --> 00:32:59.600
+Jeder war eine Punkt-zu-Punkt-Verbindung bei der System A über eine Brücke, die nur für diese spezifische Kommunikation gebaut wurde, wurde mit System B sprach.
+
+00:33:00.140 --> 00:33:02.480
+Das Problem ist, dass diese Art von Komplexität nicht linear verläuft.
+
+00:33:02.940 --> 00:33:03.580
+Sie potenziert sich.
+
+00:33:03.920 --> 00:33:07.660
+Wenn Sie drei Systeme und drei Apps haben, die diese nutzen, müssen Sie neun Integrationspunkte verwalten.
+
+00:33:07.900 --> 00:33:11.420
+Gehen Sie doch auf zehn Systeme und zehn Apps über, haben Sie plötzlich hundert Fehlerquellen.
+
+00:33:11.420 --> 00:33:15.420
+Die Anzahl der Probleme wächst exponentiell mit jeder neuen Software, die Sie hinzufügen.
+
+00:33:15.420 --> 00:33:19.660
+Irgendwann ist das Netzwerk so verstrickt, dass niemand im Unternehmen mehr versteht, wie es funktioniert.
+
+00:33:20.660 --> 00:33:25.120
+Wenn etwas unweigerlich ausfällt, haben Sie keine Ahnung, welche nachgelagerten Teams betroffen sein werden.
+
+00:33:25.660 --> 00:33:27.900
+Das neue Architekturmodell kehrt dieses ganze Chaos um.
+
+00:33:27.900 --> 00:33:31.420
+Anstatt dieser unübersichtlichen Punkt-zu-Punkt-Verbindungen bauen Sie ein Hap1-Book-System auf.
+
+00:33:31.820 --> 00:33:37.720
+Sie erstellen einen MCP-Server für jeden Geschäftsbereich, zum Beispiel einen für den Vertrieb, einen für den Support und einen für die Buchhaltung und einen für die Buchhaltung.
+
+00:33:38.040 --> 00:33:42.200
+Jeder Server stellt nur die Werkzeuge und Daten bereit, die für diesen spezifischen Geschäftsbereich relevant sind.
+
+00:33:43.320 --> 00:33:48.120
+Nun verbinden sich Ihre KI-Clients wie Cloud oder GitHub Copilot nicht mehr direkt mit den zugrunde liegenden Datenbanken.
+
+00:33:48.120 --> 00:33:53.700
+Sie verbinden sich mit den MCP-Servern, entdecken dort die verfügbaren Dienste und erledigen Ihre Arbeit über diese eine Schnittstelle.
+
+00:33:54.120 --> 00:33:58.300
+Dieses Muster ist eigentlich nicht neu und hat sich in fast jeder anderen Infrastrukturschicht bewährt.
+
+00:33:59.500 --> 00:34:04.160
+API-Gateways funktionieren so, Service-Meshes funktionieren so und sogar Message-Broker folgen dieser Logik.
+
+00:34:04.720 --> 00:34:07.860
+Sie schaffen einen zentralen Punkt, der weiß, wie man mit einer Gruppe verwandter Systeme kommuniziert.
+
+00:34:08.580 --> 00:34:12.960
+Die Clients sprechen mit diesem Zentrum und das Zentrum übernimmt die mühsame Verbindung zu allen anderen Systemen.
+
+00:34:13.520 --> 00:34:14.740
+Der architektonische Vorteil dabei ist enorm.
+
+00:34:14.740 --> 00:34:19.680
+Wenn Salesforce seine API ändert, müssen Sie nur den Sales-MCP-Server ein einziges Mal aktualisieren.
+
+00:34:20.720 --> 00:34:23.460
+Jeder Client, der diesen Server nutzt, funktioniert automatisch mit der neuen Version.
+
+00:34:24.180 --> 00:34:28.160
+Sie müssen nicht 50 verschiedene Integrationen umschreiben, da Sie sich nur um eine einzige kümmern müssen.
+
+00:34:28.920 --> 00:34:33.080
+Dasselbe Prinzip gilt für Ihr Data-Warehouse, Ihre Alt-Systeme und alles andere in Ihrem Stack.
+
+00:34:33.700 --> 00:34:38.520
+Ein Server pro Domäne bedient viele verschiedene Clients, aber es gibt ja einen Governance-Vorteil, der noch wichtiger ist,
+
+00:34:38.580 --> 00:34:41.100
+auch wenn er für Teams anfangs oft weniger offensichtlich ist.
+
+00:34:41.100 --> 00:34:46.020
+Wenn Sie sich auf Punkt-zu-Punkt-Integration verlassen, ist Ihre Governance über das ganze Unternehmen verstreut.
+
+00:34:46.960 --> 00:34:48.660
+Sicherheitsrichtlinien befinden sich an zehn verschiedenen Orten.
+
+00:34:49.000 --> 00:34:51.320
+Ein Connector verwendet vielleicht eine starke Verschlüsselung während einer anderen diesen.
+
+00:34:52.080 --> 00:34:56.160
+Ein Team protokolliert seine Daten vielleicht in der Cloud, während ein anderes sie auf einer lokalen Dateifreigabe speichert.
+
+00:34:56.720 --> 00:35:01.240
+Am Ende haben Sie ein Gemisch aus OAuth und API-Schlüsseln und Ihre Audit-Logs sind über ein Dutzend Systeme fragmentiert.
+
+00:35:01.440 --> 00:35:03.100
+Sie haben keine echte Richtlinie. Sie haben ein Richtlinien-Chaos.
+
+00:35:03.100 --> 00:35:07.540
+Ein Hub-and-Spoke-Modell ändert alles, weil es Ihnen einen zentralen Ort bietet, um die Regeln durchzusetzen.
+
+00:35:08.060 --> 00:35:12.440
+Ein MCP-Server für eine Domäne bedeutet, dass Sie einen Satz an Ratenbegrenzungen und einen sauberen Audit-Trail haben.
+
+00:35:12.760 --> 00:35:17.040
+Es bietet Ihnen einen zentralen Ort zur Verwaltung von Genehmigungs-Workflows, Datenklassifizierung und Zugriffskontrollen.
+
+00:35:17.580 --> 00:35:22.800
+Wenn Sie eine Sicherheitsrichtlinie aktualisieren müssen, ändern Sie diese an einer Stelle und jeder Client, der den Server nutzt, sieht die Änderung sofort.
+
+00:35:23.500 --> 00:35:26.040
+Dies ist der architektonische Wandel, der langfristig wirklich zählt.
+
+00:35:26.040 --> 00:35:31.240
+Sie rücken davon ab, Integration als punktuelles Problem zu sehen, bei dem jede Verbindung einzeln gelöst wird.
+
+00:35:31.700 --> 00:35:33.700
+Stattdessen behandeln Sie Integration als Plattformproblem.
+
+00:35:34.340 --> 00:35:39.340
+Sie bauen eine Ebene, die die Komplexität einmalig bewältigt, sodass Ihre Benutzer sich nicht immer wieder damit befassen müssen.
+
+00:35:39.980 --> 00:35:43.900
+Die Auswirkung hier ist subtil, aber sie verändert grundlegend, woran Ihr Team täglich arbeitet.
+
+00:35:44.700 --> 00:35:46.860
+In einer Point-to-Point-Welt bauen Sie lediglich Konnektoren.
+
+00:35:47.520 --> 00:35:50.460
+Sie lösen kleine, spezifische Probleme, wie System B kommunizieren zu lassen.
+
+00:35:51.080 --> 00:35:54.640
+Diese Denkweise konzentriert sich auf Geschwindigkeit und die sofortige Erledigung der Aufgabe.
+
+00:35:54.640 --> 00:36:00.420
+Nachhaltigkeit oder Governance spielen dabei keine Rolle, da diese Aspekte bei der Betrachtung einer einzelnen Brücke nicht sichtbar sind.
+
+00:36:01.260 --> 00:36:03.500
+Mit einem Hub-and-Spoke-Modell bauen Sie eine Plattform auf.
+
+00:36:03.920 --> 00:36:07.200
+Sie entwerfen eine Oberfläche und überlegen, wie eine Domäne verwaltet werden sollte.
+
+00:36:07.860 --> 00:36:11.720
+Sie werden gezwungen, darüber nachzudenken, wie verschiedene Clients diese Tools in Zukunft nutzen werden.
+
+00:36:12.220 --> 00:36:14.940
+Sie beginnen damit zu planen, wie Veränderungen aufgefangen werden können, noch bevor Sie eintreten.
+
+00:36:15.680 --> 00:36:18.720
+Diese Denkweise ermöglicht es Ihnen, mit wachsender Nachfrage zu skalieren.
+
+00:36:19.220 --> 00:36:23.660
+Die Organisationen, die mit MCP tatsächlich erfolgreich sein werden, sind diejenigen, die diesen mentalen Wandel vollziehen.
+
+00:36:23.660 --> 00:36:28.900
+Sie hören auf, Integration als eine Reihe von Connector-Problemen zu betrachten und beginnen, sie als Plattform-Herausforderung zu sehen.
+
+00:36:29.640 --> 00:36:31.680
+Daten versus Kontext, nicht nur Speicherung.
+
+00:36:32.240 --> 00:36:36.360
+Die meisten Organisationen stecken in einem alten mentalen Modell fest, indem sie Daten nur als Datenbank betrachten.
+
+00:36:36.840 --> 00:36:42.360
+Sie sehen es als Repository, als Ort zur Speicherung von Datensätzen oder als Eimer, in den Kunden Daten geworfen und Transaktionen protokolliert werden.
+
+00:36:42.680 --> 00:36:45.980
+In dieser traditionellen Sichtweise speichern Sie alles, an das sich das Unternehmen erinnern muss.
+
+00:36:46.480 --> 00:36:48.660
+Und dann, wenn Sie diese Information benötigen, fragen Sie sie ab.
+
+00:36:48.660 --> 00:36:53.380
+Es ist ein einfacher Kreislauf aus Speicherung und Abruf, so wie Datenbanken seit Jahrzehnten funktionieren.
+
+00:36:53.920 --> 00:36:54.840
+Doch dieses Modell geht zu Ende.
+
+00:36:55.300 --> 00:36:59.700
+Dataverse wird nicht weniger zur Datenbank, aber es entwickelt sich definitiv zu etwas weitaus Bedeutsamerem.
+
+00:37:00.320 --> 00:37:06.360
+Es transformiert sich in eine Kontextebene, die als semantisches Fundament dafür dient, wie die KI ihres Unternehmens sich selbst versteht.
+
+00:37:06.880 --> 00:37:13.600
+Es geht nicht mehr nur darum, wo die Daten liegen, sondern wie diese Daten Bedeutung tragen und welche spezifischen Verbindungen zwischen verschiedenen Entitäten bestehen.
+
+00:37:13.600 --> 00:37:20.160
+Es definiert die Geschäftslogik, erklärt, warum bestimmte Felder existieren und beschreibt die Regeln für deren Verwendung.
+
+00:37:21.240 --> 00:37:24.160
+Denken Sie an den Unterschied zwischen einem Menschen und einer Maschine, die eine Tabelle betrachtet.
+
+00:37:24.520 --> 00:37:29.040
+Eine für Menschen optimierte Datenbank benötigt keine tiefgreifenden Beschreibungen, da ein Feld vielleicht akt.
+
+00:37:29.560 --> 00:37:31.200
+Saldo heißt und Sie bereits wissen, was das ist.
+
+00:37:31.760 --> 00:37:32.640
+Sie haben es schon tausendmal gesehen.
+
+00:37:33.120 --> 00:37:34.180
+Sie verstehen es intuitiv.
+
+00:37:34.560 --> 00:37:37.080
+Und ob es in der Oberfläche einen Infotext gibt oder nicht, ändert daran wenig.
+
+00:37:37.080 --> 00:37:44.160
+Der Mensch sieht die Daten in einem visuellen Kontext, etwa an einem Formular oder Dashboard, und die Umgebung erklärt ihm genau, was er vor sich hat.
+
+00:37:45.500 --> 00:37:50.360
+Ein KI-System hat nicht den Luxus einer kontextuellen Oberfläche, da es nur das Schema, die Feldnamen und die Datentypen sieht.
+
+00:37:51.540 --> 00:38:00.280
+Wenn ein Feld als Ak-Saal bezeichnet wird, weiß die KI nicht automatisch, ob dies den persönlichen Kontostand eines Kunden oder ein internes Verrechnungskonto darstellt, MADOR stellt.
+
+00:38:00.720 --> 00:38:06.880
+Sie hat keine Ahnung, ob dieses Feld für das Support-Team sichtbar sein sollte oder ob eine Änderung dieser Zahl eine Kette von Geschäftsprozessen auslöst.
+
+00:38:07.640 --> 00:38:11.680
+Die KI versteht zwar die technische Definition, ist aber für die eigentliche geschäftliche Bedeutung völlig blind.
+
+00:38:12.960 --> 00:38:18.200
+Das Model-Kontext-Protokoll verändert diese Dynamik grundlegend, da MCP ihr Schema dynamisch zur Verfügung stellt.
+
+00:38:18.680 --> 00:38:22.700
+Die Qualität ihrer Metadaten wird sofort sichtbar und hat massive Auswirkungen auf ihre Ergebnisse.
+
+00:38:23.840 --> 00:38:28.640
+Ein KI-System kann nun fragen, was ein bestimmtes Feld darstellt und der Server antwortet mit der von ihnen verfassten Beschreibung.
+
+00:38:28.940 --> 00:38:35.960
+Wenn diese Beschreibung kryptisch oder oberflächlich ist, wird die KI Schwierigkeiten haben, ist sie jedoch klar und auf die Geschäftslogik ausgerichtet, versteht die KI endlich.
+
+00:38:35.960 --> 00:38:38.660
+Das ist der grundlegende Wandel, den sie vollziehen müssen.
+
+00:38:39.140 --> 00:38:40.900
+Sie speichern nicht mehr nur reine Datenpunkte.
+
+00:38:41.600 --> 00:38:44.140
+Sie schaffen semantische Bedeutung für eine nichtmenschliche Intelligenz.
+
+00:38:44.720 --> 00:38:49.300
+Sie verschlüsseln die Denkweise ihres Unternehmens in eine Struktur, mit der eine KI tatsächlich logisch arbeiten kann.
+
+00:38:49.300 --> 00:38:56.040
+Feldbeschreibungen werden plötzlich zum wichtigsten Teil ihres Setups, nicht weil Nutzer sie brauchen, sondern weil die KI sie für ihre Funktion benötigt.
+
+00:38:56.840 --> 00:39:01.440
+Diese Beschreibungen müssen für die Art und Weise geschrieben werden, wie ein Large Language Model Sprache verarbeitet.
+
+00:39:01.500 --> 00:39:03.800
+Das bedeutet, weg von technischem Jargon und Datenbankkürze.
+
+00:39:04.340 --> 00:39:09.900
+Sie müssen eine klare, prägnante Geschäftssprache verwenden, die erklärt, was ein Feld darstellt und warum es überhaupt existiert.
+
+00:39:09.900 --> 00:39:16.860
+Wenn ein LLM-Konto stand, zum Zeitpunkt des letzten Abgleichs für Reporting und Betrugserkennung liest, versteht es den Zweck.
+
+00:39:17.080 --> 00:39:20.080
+Doch bei hakte, Saal versteht es gar nichts.
+
+00:39:21.320 --> 00:39:22.980
+Auch Beziehungsdefinitionen müssen sich ändern.
+
+00:39:23.640 --> 00:39:28.620
+In einer traditionellen Datenbank sind Beziehungen nur strukturelle Verbindungen durch Fremdschlüssel, die für den normalen Nutzer unsichtbar bleiben.
+
+00:39:28.620 --> 00:39:36.340
+Im Kontext von KI sind diese Beziehungen semantische Pfade, die der KI helfen, zu verstehen, wie verschiedene Bereiche ihres Unternehmens zusammenhängen.
+
+00:39:36.900 --> 00:39:44.140
+Wenn Sie explizit definieren, dass Konten mit Verkaufschancen und diese wiederum mit Aktivitäten verknüpft sind, kann die KI diese Links nutzen, um ihren eigenen Kontext zu bilden.
+
+00:39:45.080 --> 00:39:49.520
+Sie beginnt, Ihre Unternehmensstruktur implizit zu verstehen, weil Sie sich die Zeit genommen haben, diese Beziehungen explizit zu machen.
+
+00:39:50.220 --> 00:39:53.540
+Die gleiche Logik gilt für Ihre Geschäftsregeln, Validierungsschritte und Workflow-Trigger.
+
+00:39:53.540 --> 00:39:59.580
+Normalerweise ist diese Logik in Code vergraben, in Plugins versteckt oder in Power-Automate-Floes verborgen, wo die KI sie nicht sehen kann.
+
+00:40:00.220 --> 00:40:05.400
+Wenn Sie offenlegen, welche Geschäftsregeln für welche Entitäten gelten, beginnt die KI, die Beschränkung Ihres Unternehmens zu verstehen.
+
+00:40:06.120 --> 00:40:11.060
+Sie lernt, dass bestimmte Vorgänge eine Genehmigung erfordern oder dass das Ändern eines Feldes eine Kaskade von Auswirkungen haben kann.
+
+00:40:11.520 --> 00:40:16.320
+Sie beginnt, innerhalb Ihrer organisatorischen Grenzen zu agieren, weil Sie diese Strukturen durch Metadaten sichtbar gemacht haben.
+
+00:40:16.760 --> 00:40:19.320
+Dies verändert alles grundlegende Bezug darauf, wie wir mit Data gewinnen.
+
+00:40:19.320 --> 00:40:25.000
+Jahrelang haben Sie Ihre Daten so optimiert, dass Menschen Sie in Formularen lesen und Entwickler schnelle Abfragen schreiben können.
+
+00:40:25.880 --> 00:40:31.500
+Diesen Ansatz unter MCP fortzusetzen, ist ein großer Fehler, da Sie nun für die Schlussfolgerungsfähigkeit einer KI optimieren müssen.
+
+00:40:32.260 --> 00:40:38.660
+Ihre Datenstrukturen müssen eine autonome Erkennung unterstützen und Ihre Beschreibungen müssen präzise genug sein, damit eine KI-fundierte Entscheidung treffen kann.
+
+00:40:39.280 --> 00:40:41.960
+Dies ist die tiefer liegende Anforderung, die die meisten Unternehmen übersehen.
+
+00:40:41.960 --> 00:40:44.740
+Und es ist keine technische Hürde, sondern eine organisatorische.
+
+00:40:45.540 --> 00:40:48.040
+Datenmodellierung für KI, die versteckten Kosten eines schlechten Schemas.
+
+00:40:48.720 --> 00:40:54.640
+Große Sprachmodelle reagieren äußerst empfindlich darauf, wie Sie Informationen verpacken, auch wenn das nicht immer offensichtlich ist, bevor ein System versagt.
+
+00:40:55.060 --> 00:41:00.740
+Wenn Sie einer KI eine Datenbanktabelle mit 50 Feldern ohne Beschreibung geben, übergeben Sie im Grunde ein Puzzle mit fehlenden Teilen.
+
+00:41:01.540 --> 00:41:08.780
+Stellen Sie sich Feldnamen wie FLD-001 oder kryptische Codes aus einem Altsystem von 1997 vor, an die sich niemand in Ihrem aktuellen Team erinnert.
+
+00:41:08.780 --> 00:41:16.340
+Ohne Kontext oder erläuterte Beziehungen sieht die KI nur eine flache Liste von Attributen, ohne zu wissen, was sensibel ist oder was tatsächlich wichtig ist.
+
+00:41:17.580 --> 00:41:23.240
+Sie hat vielleicht die Berechtigung, auf die Daten zuzugreifen, versteht aber nicht den Geschäftskontext oder die Beschränkungen, die diese Informationen regeln.
+
+00:41:24.060 --> 00:41:26.560
+In diesem Szenario wird die KI eines von zwei Dingen tun.
+
+00:41:27.120 --> 00:41:30.120
+Entweder macht sie viele Fehler oder sie fragt sie alle fünf Sekunden um Erlaubnis.
+
+00:41:30.680 --> 00:41:36.980
+Das System wird fehleranfällig und erfordert explizite Anweisungen für jeden noch so kleinen Vorgang, weil ihm die Grundlage fehlt, eigene Entscheidungen zu treffen.
+
+00:41:36.980 --> 00:41:42.540
+Sie erhalten am Ende eine KI, die zwar technisch auf ihre Daten zugreifen kann, aber in der Praxis keine Ahnung hat, wie sie diese effektiv nutzen soll.
+
+00:41:43.120 --> 00:41:47.640
+Vergleichen Sie das nun mit einer KI, die mit einer Tabelle arbeitet, in der jedes Feld eine klare, für Menschen lesbare Beschreibung hat.
+
+00:41:48.100 --> 00:41:54.160
+Wenn Beziehungen definiert und sensible Felder klar gekennzeichnet sind, sieht die KI eine Landkarte ihres Unternehmens statt nur eine Liste von Zahlen.
+
+00:41:55.080 --> 00:42:00.540
+Sie weiß, welche Felder sicher zugänglich sind, versteht die Auswirkungen ihrer Aktionen und kann komplexe Vorgänge miteinander verknüpfen.
+
+00:42:00.540 --> 00:42:05.260
+Der Unterschied liegt nicht in den Daten selbst, sondern darin, wie diese dem Modell präsentiert werden.
+
+00:42:05.720 --> 00:42:06.960
+Dies ist ein Problem des Context Engineering.
+
+00:42:07.380 --> 00:42:12.760
+Sie können die weltweit höchste Datenqualität mit perfekten Werten in jeder Zeile haben, doch wenn ihr Schema undurchsichtig ist, ist die KI nutzlos.
+
+00:42:13.840 --> 00:42:17.540
+Organisationen, die sich ohne diese Grundlagenarbeit auf MCP einlassen, sind meist sehr schnell enttäuscht.
+
+00:42:18.680 --> 00:42:24.360
+Sie verbinden ihre Tools, erwarten sofortige Effizienz und sind dann frustriert, wenn die KI Fehler macht oder ständig nach Erklärungen fragt.
+
+00:42:25.020 --> 00:42:29.420
+Meist geben sie dem Tool oder dem Connector die Schuld, doch der eigentliche Übeltäter ist fast immer das zugrunde liegende Schema.
+
+00:42:29.420 --> 00:42:36.240
+Die wahren Kosten sind hier nicht technischer Natur, sondern das Gewicht von 20 Jahren Datenmodellierung, die nie auf einen KI-Nutzer ausgerichtet war.
+
+00:42:36.900 --> 00:42:42.180
+Der Großteil ihrer Datenbank-Implementierung wurde wahrscheinlich für Menschen gebaut, die Formulare, Berichte und Dashboards nutzen, um sich zurechtzufinden.
+
+00:42:43.940 --> 00:42:48.680
+Ein Mensch sieht das Label-Konto stand und weiß genau, was zu tun ist, egal, wie das tatsächliche Datenbankfeld heißt.
+
+00:42:50.020 --> 00:42:53.300
+Doch die KI sieht ihre schöne Benutzeroberfläche nicht. Sie sieht nur ihre Metadaten.
+
+00:42:53.740 --> 00:42:57.740
+Wenn diese Metadaten mangelhaft sind, wird auch das Verständnis der KI für ihr Unternehmen mangelhaft sein.
+
+00:42:57.740 --> 00:43:01.860
+Bewährte Vorgehensweise ist leicht zu verstehen, erfordert aber viel Disziplin bei der tatsächlichen Umsetzung.
+
+00:43:02.520 --> 00:43:07.700
+Sie müssen beginnen, Metadaten spezifisch für ein LLM zu schreiben, anstatt für einen Entwickler, der das System bereits kennt.
+
+00:43:08.640 --> 00:43:10.060
+Feldbeschreibungen sollten vollständig sein.
+
+00:43:10.440 --> 00:43:16.080
+Etwa Gesamtsaldo aller Konten dieses Kunden nächtlich aktualisiert für Kreditentscheidungen, statt nur Saldo, Saldo.
+
+00:43:16.880 --> 00:43:21.800
+Sie müssen aufhören, Abkürzungen zu verwenden, die nur vor 30 Jahren Sinn ergaben und stattdessen die Sprache ihres Unternehmens sprechen.
+
+00:43:21.800 --> 00:43:26.860
+Diese Logik gilt für jeden Teil ihres Schemas von Feldnamen bis hin zu Geschäftsregeln bis...
+
+00:43:26.860 --> 00:43:30.580
+Sie müssen explizit sein, da eine KI-Bedeutung nicht so ableiten kann wie ein Mensch.
+
+00:43:31.300 --> 00:43:36.800
+Wenn ein Mensch ein Feld namensgeändert von New sieht, weiß er automatisch, dass es sich auf den letzten Nutzer bezieht, der den Datensatz bearbeitete.
+
+00:43:38.140 --> 00:43:39.360
+Eine KI weiß das nicht einfach so.
+
+00:43:39.960 --> 00:43:42.820
+Sie weiß nur das, was sie ihr explizit über ihre Metadaten mitgeteilt haben.
+
+00:43:42.820 --> 00:43:48.740
+Die Organisationen, die mit MCP tatsächlich Erfolg haben, leisten diese Schwerstarbeit, bevor sie überhaupt einen Connector aktivieren.
+
+00:43:49.300 --> 00:43:55.560
+Sie prüfen ihr Schema, schreiben ihre Beschreibungen neu und definieren Beziehungen, die technisch zwar funktionierten, aber semantisch, verwirrend waren.
+
+00:43:56.620 --> 00:44:02.660
+Sie dokumentieren ihre Einschränkungen und kennzeichnen sensible Daten, damit der Unterschied bei der Einführung von MCP gewaltig ist.
+
+00:44:03.160 --> 00:44:06.460
+Die KI arbeitet mit einem Vertrauensgrad, der deutlich weniger menschliche Überwachung erfordert.
+
+00:44:06.920 --> 00:44:11.120
+Die versteckten Kosten der KI-Einführung sind die Arbeiten, die vor dem Eintreffen der Tools anfallen.
+
+00:44:11.120 --> 00:44:16.260
+Es geht um die Bereinigung von Metadate, Schema-Reviews und die Dokumentation von Geschäftsregeln, die jeder überspringen will.
+
+00:44:16.960 --> 00:44:18.380
+Dies ist nicht nur Infrastrukturarbeit.
+
+00:44:18.960 --> 00:44:23.540
+Es ist das architektonische Fundament der Zukunft und der eine Schritt, den Unternehmen konsequent unterschätzen.
+
+00:44:24.600 --> 00:44:25.700
+Dort liegt die eigentliche Arbeit.
+
+00:44:26.700 --> 00:44:29.480
+Die organisatorischen Auswirkungen, neue Rollen, neue Fähigkeiten.
+
+00:44:30.040 --> 00:44:33.320
+Der Umstieg auf MCP ist nicht nur ein technischer Austausch, bei dem das Organigramm gleich bleibt.
+
+00:44:33.760 --> 00:44:35.360
+Es ist eine grundlegende Transformation der Rollen.
+
+00:44:35.700 --> 00:44:38.820
+Die Arbeit ihrer Integrationsingenieure verändert sich zwar, verschwindet aber nicht.
+
+00:44:39.180 --> 00:44:41.080
+Das ist ein Unterschied, den sie klar verstehen müssen.
+
+00:44:41.720 --> 00:44:42.900
+Sie entlassen tatsächlich keine Entwickler.
+
+00:44:43.720 --> 00:44:49.360
+Manchmal sieht die Führungsebene, wie MCP die Implementierungszeiten von acht Wochen auf zwei Tage verkürzt und nimmt an, dass auch die Mitarbeiterzahl sinken sollte.
+
+00:44:50.460 --> 00:44:51.460
+Aber das ist falsch gedacht.
+
+00:44:51.980 --> 00:44:52.680
+Was wirklich passiert?
+
+00:44:52.760 --> 00:44:55.900
+Ihre Entwickler hören auf, Glucode zu schreiben und beginnen, Plattformen zu entwerfen.
+
+00:44:56.980 --> 00:45:00.140
+Vor MCP war die Aufgabe eines Integrationsingenieurs sehr direkt.
+
+00:45:00.760 --> 00:45:05.400
+Sie hatten das Problem, dass System A nicht mit System B sprach und sie waren die Person, die sie zur Kommunikation zwang.
+
+00:45:05.400 --> 00:45:12.360
+Sie verbrachten ihre Tage damit, REST-Rapper zu schreiben, Authentifizierung zu verwalten und API-Verträge in ein lesbares Format zu übersetzen.
+
+00:45:13.180 --> 00:45:17.840
+Sie schrieben die Fehlerbehandlung, testeten die Implementierung und pflegten diese spezifische Verbindung dann fünf Jahre lang.
+
+00:45:17.840 --> 00:45:24.500
+Sie waren beschäftigt, weil es immer ein neues System zu verbinden gab und bei jeder Änderung eines zugrunde liegenden Systems mussten sie die Brücke reparieren.
+
+00:45:25.500 --> 00:45:27.520
+Diese Arbeit existiert zwar noch, aber hier liegt das Problem.
+
+00:45:28.060 --> 00:45:28.960
+Sie ist nicht mehr der Flaschenhals.
+
+00:45:29.360 --> 00:45:30.320
+Der Flaschenhals hat sich verschoben.
+
+00:45:30.320 --> 00:45:34.520
+Die eigentliche Herausforderung besteht heute darin, zu planen, welche Tools über ihre MCP-Server verfügbar sein sollen.
+
+00:45:34.980 --> 00:45:38.980
+Der Kampf gilt nicht der technischen Verbindung selbst, sondern dem Entwurf der semantischen Oberfläche.
+
+00:45:39.600 --> 00:45:46.360
+Sie müssen verstehen, welche geschäftlichen Funktionen ihr Unternehmen tatsächlich über Dataverse bereitstellt und wie diese zusammenhängen und wie diese zusammenhängen.
+
+00:45:46.760 --> 00:45:51.600
+Sie müssen festlegen, wer Zugriff erhält, welche Einschränkungen gelten und wie diese Oberfläche für KI auffindbar gemacht wird.
+
+00:45:52.160 --> 00:45:56.620
+Das Design dieser Schnittstelle zur Unterstützung KI-gesteuerter Workflows erfordert ganz andere Fähigkeiten.
+
+00:45:57.480 --> 00:45:59.920
+Eine neue Rolle entsteht der MCP-Server-Owner.
+
+00:46:00.320 --> 00:46:03.840
+Diese Person verantwortet die Tools, den Umfang und die Governance für einen spezifischen Bereich.
+
+00:46:04.100 --> 00:46:07.980
+Sie versteht, was ein MCP-Server bereitstellen sollte, weil sie die geschäftliche Seite des Unternehmens wirklich kennt.
+
+00:46:08.340 --> 00:46:13.120
+Sie arbeiten eng mit den Teams zusammen, die die zugrunde liegenden Systeme betreuen, um Datenmodelle und Sicherheitsvorgaben zu verstehen.
+
+00:46:13.900 --> 00:46:17.180
+Anschließend entwerfen sie Toolschnittstellen, die diese Regeln für KI-Agenten sichtbar machen.
+
+00:46:18.340 --> 00:46:23.320
+Sie entscheiden, welche Vorgänge sicher automatisiert werden können und für welche weiterhin eine menschliche Bestätigung erforderlich ist.
+
+00:46:24.040 --> 00:46:27.400
+Dies ist nicht nur API-Design. Es geht um Tool-Design und die Modellierung von Fähigkeiten.
+
+00:46:27.400 --> 00:46:32.220
+Es geht darum, vorherzusehen, wie eine KI eine Ressource entdeckt und dann die Oberfläche entsprechend anzupassen.
+
+00:46:33.080 --> 00:46:36.120
+Diejenigen, die hier herausragen, verstehen sowohl technische Grenzen als auch geschäftliche Ziele.
+
+00:46:36.560 --> 00:46:38.880
+Sie sind nicht nur Entwickler und auch nicht nur Business-Analysten.
+
+00:46:39.260 --> 00:46:41.700
+Sie sind Architekten, die als Brücke zwischen beiden Welten fungieren.
+
+00:46:42.220 --> 00:46:44.120
+Die erforderlichen Kompetenzen hierfür werden noch definiert.
+
+00:46:45.120 --> 00:46:48.420
+Es gibt noch keinen Abschluss als MCP-Server-Betreiber, aber das Muster wird immer deutlicher.
+
+00:46:48.420 --> 00:46:53.040
+Sie brauchen Leute, die ihre Domäne genau kennen und die Funktionsweise von Dataverse verstehen.
+
+00:46:53.600 --> 00:46:58.380
+Sie brauchen Autoren, die komplexe Geschäftslogik klar beschreiben können, damit ein autonomer Agent sie nutzen kann.
+
+00:46:58.960 --> 00:47:03.800
+Vor allem brauchen sie Leute, die Governance so gut verstehen, dass sie die Grenze zwischen sicher und gefährlich ziehen können.
+
+00:47:04.660 --> 00:47:06.660
+Ihre derzeitigen Entwickler können das definitiv lernen.
+
+00:47:07.140 --> 00:47:10.300
+Es ist kein völlig neues Kompetenzprofil, sondern eine Weiterentwicklung ihres bestehenden Wissen.
+
+00:47:10.860 --> 00:47:16.080
+Wer fünf Jahre lang benutzerdefinierte Konnektoren gebaut hat, versteht Integrationskomplexität und weiß genau, was schiefgehen kann.
+
+00:47:16.080 --> 00:47:21.440
+Gibt man dieser Person eine Schulung zu Tool-Design und Agentenverhalten, wird sie exzellente MCP-Server bauen.
+
+00:47:22.160 --> 00:47:23.780
+Aber man muss die Kapazitätsverschiebung erkennen.
+
+00:47:24.300 --> 00:47:26.660
+Sie wechseln nicht von der Erstellung von Integration zum Nichtstun.
+
+00:47:27.540 --> 00:47:30.380
+Sie wechseln von der Erstellung von Integration zur Gestaltung von Tool-Plattformen.
+
+00:47:31.200 --> 00:47:34.180
+Die Arbeit ist anders, das Ergebnis ist anders und die Wirkung ist weitaus größer.
+
+00:47:35.420 --> 00:47:40.740
+Ein Ingenieur kann nun 50 verschiedene KI-Anwendungsfälle ermöglichen, statt nur eine Punkt-zu-Punkt-Verbindung zu lösen.
+
+00:47:41.620 --> 00:47:43.480
+Das ist nicht weniger Arbeit, das ist Hebelwirkung.
+
+00:47:43.480 --> 00:47:49.680
+Die organisatorische Realität ist, dass Sie weniger Leute für manuelle Routineaufgaben und mehr für anspruchsvolle Architektur brauchen.
+
+00:47:50.800 --> 00:47:55.100
+Sie brauchen Strategen, die entscheiden, welche Fähigkeiten das Unternehmen bereitstellen sollte und wie diese zu steuern sind.
+
+00:47:55.560 --> 00:48:00.100
+Sie brauchen Leute, die verstehen, dass Tool-Design eigentlich bedeutet, Einschränkungen für autonome Systeme sichtbar zu machen.
+
+00:48:00.860 --> 00:48:07.400
+Hier wird der Wandel von einem technischen zu einem organisatorischen Aspekt der Business Case, warum sich Führungskräfte für MCP interessieren sollen.
+
+00:48:07.400 --> 00:48:11.200
+An dieser Stelle verlassen wir die technischen Details und sprechen über das Geschäftsergebnis.
+
+00:48:11.680 --> 00:48:16.700
+Deshalb sollten CFO, CEO und Vorstand MCP anders betrachten als eine herkömmliche Infrastrukturentscheidung.
+
+00:48:17.960 --> 00:48:20.080
+Technologieführungskräfte kümmern sich um Architektur, weil das ihre Aufgabe ist.
+
+00:48:20.480 --> 00:48:23.480
+Sie machen sich Gedanken über Protokolle, Schimmata und die Skalierbarkeit des Systems.
+
+00:48:24.320 --> 00:48:27.980
+Das sind Fragen der Infrastruktur, aber Führungskräfte interessieren sich für etwas ganz anderes.
+
+00:48:27.980 --> 00:48:32.380
+Das ist Geschwindigkeit, Wettbewerbspositionierung und das, was das Unternehmen in diesem Quartal tatsächlich erreichen kann.
+
+00:48:33.080 --> 00:48:38.220
+Der technische Unterschied zwischen benutzerdefinierten Konnektoren und MCP ist riesig, doch für Führungskräfte ist der Unterschied viel einfacher.
+
+00:48:38.900 --> 00:48:39.640
+Es ist die Geschwindigkeit.
+
+00:48:39.980 --> 00:48:42.380
+Stellen Sie sich vor, Sie haben ein geschäftliches Problem, das KI lösen können.
+
+00:48:42.760 --> 00:48:47.180
+Sie möchten Kundendaten abrufen, mit Betriebsdaten vergleichen und ein Modell Empfehlungen generieren lassen.
+
+00:48:47.740 --> 00:48:50.940
+Ihr Team könnte das entwickeln, was Zeit spart und jede ihrer Entscheidungen verbessert.
+
+00:48:51.360 --> 00:48:52.280
+Es lohnt sich eindeutig.
+
+00:48:52.760 --> 00:48:54.180
+Aber wie lange dauert die tatsächliche Umsetzung?
+
+00:48:54.620 --> 00:48:57.620
+Bei benutzerdefinierten Konnektoren steht ein vollständiges Projekt an,
+
+00:48:57.620 --> 00:48:59.400
+das mindestens acht Wochen dauert.
+
+00:48:59.880 --> 00:49:03.400
+Sie müssen den Umfang festlegen, den Konnektor bauen, die Daten validieren und die Bereitstellung überwachen.
+
+00:49:03.940 --> 00:49:08.440
+Während Sie in diesem Zyklus feststecken, haben Wettbewerber mit MCP-Infrastruktur ihre Automatisierung bereits fertig.
+
+00:49:09.140 --> 00:49:12.980
+Sie lernen bereits daraus und verschaffen sich einen Vorteil, während Sie noch in der Designphase sind.
+
+00:49:13.480 --> 00:49:14.580
+Dann taucht ein neues Problem auf.
+
+00:49:14.920 --> 00:49:17.460
+Sie sehen eine weitere Chance für KI, aber es erfordert ein anderes System.
+
+00:49:17.940 --> 00:49:20.660
+Das sind wieder acht Wochen Wartezeit und ein weiterer Projektzyklus.
+
+00:49:21.340 --> 00:49:23.380
+Sie steuern auf ein weiteres Quartal des Stillstands zu.
+
+00:49:23.380 --> 00:49:30.380
+Das Unternehmen, das sagen kann, dass es in zwei Tagen läuft, hat einen massiven strategischen Vorteil gegenüber dem, für das es ein sechsmonatiges Projekt ist.
+
+00:49:31.400 --> 00:49:32.240
+Es ist kein technischer Sieg.
+
+00:49:32.740 --> 00:49:33.600
+Es ist ein geschäftlicher Sieg.
+
+00:49:34.120 --> 00:49:36.360
+Es ist der Unterschied zwischen reaktivem Handeln und Agilität.
+
+00:49:36.760 --> 00:49:38.940
+So dominiert man einen Markt, anstatt nur daran zu überleben.
+
+00:49:39.520 --> 00:49:40.920
+Das ist das Hauptargument für Geschwindigkeit.
+
+00:49:41.360 --> 00:49:44.980
+Wenn Sie MCP nutzen, lösen neue KI-Anwendungsfälle keine riesigen Infrastrukturprojekte mehr aus.
+
+00:49:45.360 --> 00:49:46.920
+Sie lösen lediglich Konfigurationsaufgaben.
+
+00:49:46.920 --> 00:49:51.100
+Die Tools sind bereits vorhanden, die Daten sind zugänglich und das Sicherheitsmodell steht fest.
+
+00:49:53.240 --> 00:49:54.520
+Sie fangen nicht mehr bei Null an.
+
+00:49:55.280 --> 00:49:56.440
+Sie nutzen, was bereits vorhanden ist.
+
+00:49:57.480 --> 00:50:01.420
+Sie entwickeln nicht für einen speziellen Fall, sondern nutzen vorhandene Funktionen für neue Probleme.
+
+00:50:01.740 --> 00:50:02.340
+Neue Probleme.
+
+00:50:02.740 --> 00:50:05.620
+Das verändert Ihren Zeitplan und erweitert den Spielraum Ihres Teams für einen Monat.
+
+00:50:06.340 --> 00:50:09.300
+Dies ist auch der Wandel von KI als Projekt hin zu KI als grundlegender Fähigkeit.
+
+00:50:10.180 --> 00:50:12.660
+Momentan behandeln die meisten Unternehmen KI wie ein einmaliges Projekt.
+
+00:50:12.880 --> 00:50:16.440
+Sie finden eine Lücke, stellen ein Team zusammen, finanzieren es und erhalten ein Ergebnis.
+
+00:50:16.440 --> 00:50:18.200
+Wenn das Projekt endet, zieht das Team weiter.
+
+00:50:18.580 --> 00:50:19.740
+Das funktioniert, ist aber seriell.
+
+00:50:20.100 --> 00:50:24.180
+Man kann nur eine Sache nach der anderen tun und ist durch die Projektkapazität der Manager begrenzt.
+
+00:50:24.880 --> 00:50:26.660
+Doch die besten Unternehmen vollziehen derzeit einen Wandel.
+
+00:50:27.220 --> 00:50:30.320
+Sie bauen KI als eine Kernkompetenz auf, die das Unternehmen einfach beherrscht.
+
+00:50:30.740 --> 00:50:32.360
+Es wird so selbstverständlich wie Analysen oder Bericht.
+
+00:50:33.400 --> 00:50:35.560
+KI-gestützte Automatisierung ist kein besonderes Ereignis.
+
+00:50:36.000 --> 00:50:37.420
+Es ist einfach die Art und Weise, wie man täglich arbeitet.
+
+00:50:38.260 --> 00:50:40.760
+Dieser Wandel geschieht nur, wenn die Infrastruktur die Reibungsverluste beseitigt.
+
+00:50:41.240 --> 00:50:44.620
+Wenn das Hinzufügen von KI zu einem Workflow keine achtwöchige Integration erfordert,
+
+00:50:44.620 --> 00:50:46.200
+kann jeder mit einer guten Idee es ausprobieren.
+
+00:50:46.440 --> 00:50:49.000
+Wenn die Einstiegshürde so niedrig ist, dass man sich Fehler leisten kann,
+
+00:50:49.280 --> 00:50:52.280
+hört KI auf, etwas zu sein, das man plant und wird zu etwas, das einfach passiert.
+
+00:50:52.660 --> 00:50:53.260
+Das einfach passiert.
+
+00:50:53.920 --> 00:50:55.160
+Wenn der Führungskraft ist das Verkaufshaber.
+
+00:50:55.520 --> 00:50:57.400
+Die Geschwindigkeit bei der KI-Bereitstellung steigt,
+
+00:50:57.560 --> 00:51:01.020
+die Wettbewerbsposition wird stärker und ihr Unternehmen lernt, sich schneller anzupassen.
+
+00:51:01.680 --> 00:51:02.440
+Das ist der Business Case.
+
+00:51:02.900 --> 00:51:03.520
+Aber es gibt einen Hack.
+
+00:51:03.920 --> 00:51:06.480
+Man kann nicht einfach einen Schalter umlegen und erwarten, dass alles sofort funktioniert.
+
+00:51:06.900 --> 00:51:09.760
+Der Governance-First-Ansatz, warum man nicht einfach einen Schalter umlegen kann.
+
+00:51:10.140 --> 00:51:12.520
+Die meisten Organisationen stolpern direkt an der Startlinie.
+
+00:51:12.520 --> 00:51:15.300
+Sie sehen den Business Case und verstehen, warum Geschwindigkeit wichtig ist.
+
+00:51:15.300 --> 00:51:19.220
+Sie entscheiden sich für den Einsatz von MCP, behandeln es dann aber wie ein Standard-IT-Projekt.
+
+00:51:19.760 --> 00:51:22.900
+Sie installieren die lokalen Proxy, konfigurieren die Verbindung zu Ihrem Dataverse-Tenant
+
+00:51:22.900 --> 00:51:24.980
+und richten Ihre KI-Tools auf die Daten aus.
+
+00:51:25.560 --> 00:51:28.580
+Sie kündigen das große Rollout im Unternehmen an und sind dann völlig schockiert,
+
+00:51:28.640 --> 00:51:30.500
+wenn das Sicherheitsteam eingreift, um es zu stoppen.
+
+00:51:31.180 --> 00:51:32.620
+Dieser Widerstand ist nicht nur bürokratischer Bade.
+
+00:51:33.020 --> 00:51:34.860
+Es ist das Zeichen dafür, dass die Organisation erkennt,
+
+00:51:35.080 --> 00:51:38.160
+dass das Einschalten von MCP ohne Plan ein riesiges Hintertürchen öffnet.
+
+00:51:38.160 --> 00:51:41.240
+Sie haben im Grunde einen Weg geschaffen, alle Sicherheitskontrollen zu umgehen,
+
+00:51:41.300 --> 00:51:42.880
+die Sie im letzten Jahrzehnt aufgebaut haben.
+
+00:51:43.760 --> 00:51:45.700
+Der Einflug von MCP ist keine technische Migration.
+
+00:51:45.920 --> 00:51:48.060
+Das ist das grundlegende Missverständnis der meisten Führungskräfte.
+
+00:51:48.780 --> 00:51:50.880
+Sie tauschen nicht einfach ein Protokoll gegen ein anderes aus
+
+00:51:50.880 --> 00:51:52.680
+oder aktualisieren Ihre Server-Infrastruktur.
+
+00:51:53.340 --> 00:51:56.060
+Sie strukturieren tatsächlich um, wie Ihre gesamte Organisation
+
+00:51:56.060 --> 00:51:58.340
+Ihre Fähigkeiten im Autonomsystem zugänglich macht.
+
+00:51:58.340 --> 00:52:00.300
+Dies ist ein Governance-Problem, kein technisches.
+
+00:52:00.780 --> 00:52:03.760
+Die Programmierung und Konfiguration nimmt vielleicht 20% Ihrer Zeit in Anspruch,
+
+00:52:03.840 --> 00:52:05.740
+aber die Governance-Arbeit macht die restlichen 80%.
+
+00:52:05.740 --> 00:52:09.340
+Die Versuchung ist groß, einfach alles im Dataverse über MCP offen zu legen
+
+00:52:09.340 --> 00:52:10.440
+und auf das Beste zu hoffen.
+
+00:52:11.100 --> 00:52:14.200
+Sie haben eine Plattform voller Daten und einen MCP-Connector, der einsatzbereit ist,
+
+00:52:14.240 --> 00:52:16.300
+also denken Sie, Sie lassen die KI einfach sortieren, was nützlich ist.
+
+00:52:17.240 --> 00:52:20.540
+Dieser Ansatz klingt auf dem Papier effizient, ist aber in der Realität extrem gefährlich.
+
+00:52:20.920 --> 00:52:24.040
+Es ist, als würde man einer unbeaufsichtigten KI die Schlüssel zu jedem Aktenschrank
+
+00:52:24.040 --> 00:52:26.520
+und jeder Bürotür im Gebäude geben und darauf vertrauen, dass sie sich korrekt verhält.
+
+00:52:26.520 --> 00:52:29.920
+Die KI mal keine bösen Absichten haben, aber Absichten verhindern keine Katastrophe,
+
+00:52:30.020 --> 00:52:31.120
+wenn die Grenzen unsichtbar sind.
+
+00:52:31.820 --> 00:52:34.140
+Ein Governance-First-Ansatz bedeutet etwas sehr Bestimmtes.
+
+00:52:34.960 --> 00:52:38.560
+Bevor Sie jemals einen MCP-Server erstellen, müssen Sie genau festlegen, was er sehen darf.
+
+00:52:39.460 --> 00:52:43.420
+Sie fragen nicht, was technisch möglich ist, sondern was strategisch sinnvoll für eine KI zu handhaben ist.
+
+00:52:44.000 --> 00:52:46.720
+Sie müssen sich fragen, welche geschäftlichen Prozesse ein autonomes System
+
+00:52:46.720 --> 00:52:48.620
+sich ja ohne menschliches Eingreifen auslösen kann.
+
+00:52:49.260 --> 00:52:51.640
+Sie müssen wissen, welche Datenroutine und welche sensibel sind
+
+00:52:51.640 --> 00:52:53.960
+und die Geschäftsregeln definieren, die die KI befolgen muss.
+
+00:52:54.280 --> 00:52:56.420
+Dies erfordert absolute Klarheit über die Verantwortlichkeit.
+
+00:52:56.840 --> 00:52:59.400
+Sie müssen wissen, wer den MCP-Server aus geschäftlicher Sicht besitzt,
+
+00:52:59.500 --> 00:53:01.380
+nicht nur wer den Code pflegt, legt, pflegt.
+
+00:53:02.000 --> 00:53:04.440
+Jemand muss dafür verantwortlich sein, was dieser Server der Welt preisgibt.
+
+00:53:05.280 --> 00:53:08.180
+Diese Person entscheidet über neue Tools, überprüft jede Änderung
+
+00:53:08.180 --> 00:53:09.600
+und überwacht die Nutzung des Systems.
+
+00:53:10.440 --> 00:53:12.160
+Das sind keine rein theoretischen Fragen für ein Meeting,
+
+00:53:12.300 --> 00:53:14.860
+sondern operative Notwendigkeiten für das Funktionieren des Systems.
+
+00:53:15.360 --> 00:53:17.920
+Ohne einen klaren Eigentümer wird Ihr Governance-Modell letztendlich scheitern.
+
+00:53:18.360 --> 00:53:20.700
+Sie müssen zudem kompromisslos sein, was den Umfang Ihrer Daten ergibt.
+
+00:53:20.700 --> 00:53:24.280
+Der MCP-Server sollte keinen Zugriff auf alles in Dataverse haben.
+
+00:53:24.880 --> 00:53:26.940
+Er sollte nur einen spezifischen Teil der Information sehen können.
+
+00:53:27.360 --> 00:53:29.380
+Sie müssen definieren, welche Tabellen und Felder offen sind
+
+00:53:29.380 --> 00:53:32.560
+und ob die KI-Datensätze erstellen, lesen, aktualisieren oder löschen darf.
+
+00:53:33.500 --> 00:53:35.180
+Es gibt immer Dateien, die tabu bleiben sollten,
+
+00:53:35.300 --> 00:53:39.220
+wie Bankdaten von Kunden, HR-Unterlagen oder vertrauliche Vertragsverhandlungen.
+
+00:53:39.680 --> 00:53:42.300
+Dieser Umfang muss festgeschrieben und auf Server-Ebene durchgesetzt werden,
+
+00:53:42.360 --> 00:53:43.640
+damit kein Spielraum für Fehler bleibt.
+
+00:53:43.640 --> 00:53:46.060
+Danach müssen Sie sich Ihre Genehmigungsworkflows ansehen.
+
+00:53:46.520 --> 00:53:49.440
+Sie müssen entscheiden, welche Aktionen eine menschliche Freigabe erfordern,
+
+00:53:49.500 --> 00:53:50.820
+bevor die KI sie ausführen darf.
+
+00:53:51.500 --> 00:53:54.520
+Dies könnte das Erstellen neuer Datensätze, den Massenexport von Daten
+
+00:53:54.520 --> 00:53:56.440
+oder das Ändern geschäftskritischer Informationen umfassen.
+
+00:53:56.980 --> 00:53:59.920
+Diese Kontrollschranken müssen vor der Bereitstellung des Systems konzipiert werden,
+
+00:54:00.040 --> 00:54:02.720
+da nachträgliche Korrekturen nach Fehlern zum Scheitern verurteilt sind.
+
+00:54:03.280 --> 00:54:05.540
+Sie müssen diese Regeln auf Werkzeugebene durchsetzen,
+
+00:54:05.840 --> 00:54:08.060
+anstatt nur zu hoffen, dass sie nachgelagert funktionieren.
+
+00:54:08.520 --> 00:54:11.780
+Ohne diese Struktur wird MCP nutzt eine neue Methode, um Shut-Night-IT aufzubauen.
+
+00:54:11.780 --> 00:54:14.560
+Teams werden ohne Aufsicht eigene Server starten
+
+00:54:14.560 --> 00:54:16.840
+und zwangsläufig mehr Daten preisgeben, als sie sollten.
+
+00:54:17.260 --> 00:54:19.020
+Sie werden die Aktivität nicht korrekt protokollieren
+
+00:54:19.020 --> 00:54:21.500
+und Genehmigungsschritte erstellen, die niemand wirklich befolgt.
+
+00:54:21.880 --> 00:54:23.300
+Dies führt zu unsichtbarer Integration,
+
+00:54:23.740 --> 00:54:25.700
+bei der autonome Systeme mit Berechtigungen laufen,
+
+00:54:26.220 --> 00:54:27.940
+die niemand im Unternehmen vollständig versteht.
+
+00:54:28.520 --> 00:54:31.280
+Wenn Daten auf Wegen fließen, die das Governance-Team nicht sehen kann,
+
+00:54:31.440 --> 00:54:33.200
+stehen sie schlechter da als beim alten Modell.
+
+00:54:33.760 --> 00:54:35.480
+Die Anforderungen an den Reifegrad sind hier sehr real.
+
+00:54:36.020 --> 00:54:37.420
+Wenn Sie auf MCP umsteigen wollen,
+
+00:54:37.420 --> 00:54:40.300
+müssen Sie bereits eine starke Data Governance in Ihrem Unternehmen etabliert haben.
+
+00:54:40.300 --> 00:54:43.120
+Sie brauchen klare Verantwortliche für jeden Datenbereich
+
+00:54:43.120 --> 00:54:45.360
+und ein fundiertes Verständnis dafür, welche Informationen sind Sie.
+
+00:54:45.540 --> 00:54:47.740
+Sie müssen die Disziplin aufbringen, Ihre Systeme zu prüfen
+
+00:54:47.740 --> 00:54:49.680
+und die Struktur, um Ihre eigenen Richtlinien durchzusetzen.
+
+00:54:50.120 --> 00:54:52.020
+Wenn Sie bereits Schwierigkeiten bei der Datenverwaltung haben
+
+00:54:52.020 --> 00:54:53.400
+oder Ihre Prüffahrer unübersichtlich sind,
+
+00:54:53.560 --> 00:54:55.220
+wird MCP diese Probleme nur noch vergrößern.
+
+00:54:56.320 --> 00:54:57.180
+Dies ist die harte Wahrheit,
+
+00:54:57.220 --> 00:54:58.960
+die die meisten Unternehmen in einer Abwärtsspirale stützt.
+
+00:54:59.360 --> 00:55:00.860
+Sie setzen die Technologie zuerst ein,
+
+00:55:01.060 --> 00:55:02.220
+weil der Business Case gut aussieht,
+
+00:55:02.560 --> 00:55:04.440
+und reden sich ein, dass sie die Governance später regeln werden.
+
+00:55:04.580 --> 00:55:07.580
+Bis Sie dazu kommen, haben Sie bereits ein riesiges Chaos angerichtet
+
+00:55:07.580 --> 00:55:09.660
+und Dinge offengelegt, die privat hätten bleiben sollen.
+
+00:55:10.300 --> 00:55:12.360
+Der Schadensradius ist dabei immer größer als erwartet.
+
+00:55:12.980 --> 00:55:14.420
+Die Unternehmen, die wirklich erfolgreich sind,
+
+00:55:14.500 --> 00:55:16.980
+planen ihre Governance, bevor sie auch nur eine Zeile Code schreiben.
+
+00:55:17.300 --> 00:55:19.000
+Ja, sie definieren die Grenzen,
+
+00:55:19.440 --> 00:55:20.700
+bauen diese Regeln in die Server ein
+
+00:55:20.700 --> 00:55:22.400
+und überwachen die Ergebnisse kontinuierlich.
+
+00:55:23.200 --> 00:55:24.760
+Dieser Zeitplan dauert länger in der Umsetzung,
+
+00:55:25.240 --> 00:55:27.020
+aber das Endergebnis ist tatsächlich nachhaltig.
+
+00:55:27.380 --> 00:55:29.860
+Hier findet der Übergang von einer coolen Demo zur echten Arbeit statt.
+
+00:55:29.860 --> 00:55:33.040
+Die häufigsten Fehler, was Organisationen falsch machen.
+
+00:55:33.040 --> 00:55:35.460
+Mustererkennung ist ein mächtiges Werkzeug,
+
+00:55:35.540 --> 00:55:37.000
+wenn man analysiert, warum Unternehmen scheitern.
+
+00:55:37.460 --> 00:55:38.760
+Wenn man die Organisationen untersucht,
+
+00:55:38.840 --> 00:55:40.500
+die versucht haben, auf MCP umzusteigen,
+
+00:55:40.600 --> 00:55:41.840
+sieht man immer wieder dieselben Fehler.
+
+00:55:42.940 --> 00:55:45.420
+Diese Misserfolge passieren nicht, weil die Leute unfähig sind,
+
+00:55:45.500 --> 00:55:47.720
+sondern weil ihre mentalen Modelle unvollständig sind.
+
+00:55:48.600 --> 00:55:50.400
+Sie verstehen nicht ganz, wofür MCP gedacht ist,
+
+00:55:50.440 --> 00:55:52.700
+und diese Verwirrung führt zu sehr vorhersehbaren Desastern.
+
+00:55:53.240 --> 00:55:54.720
+Der größte Fehler ist der Versuch,
+
+00:55:54.800 --> 00:55:56.680
+einen riesigen monolithischen MCP-Server zu bauen,
+
+00:55:56.740 --> 00:55:57.460
+der alles erledigt.
+
+00:55:58.460 --> 00:55:59.860
+Führungskräfte denken, sie seien effizient,
+
+00:56:00.160 --> 00:56:02.680
+wenn sie jede Tabelle, jedes Tool und jede Geschäftsfunktion
+
+00:56:02.680 --> 00:56:04.000
+an einem Ort bündeln.
+
+00:56:04.720 --> 00:56:06.720
+Sie nehmen an, dass die Wartung eines Servers einfacher ist
+
+00:56:06.720 --> 00:56:08.700
+als die von 10, aber die Realität ist genau das Gegenteil.
+
+00:56:09.620 --> 00:56:11.080
+Der Server, der versucht, alles zu tun,
+
+00:56:11.140 --> 00:56:12.780
+wird fast sofort unmöglichst zu verwalten.
+
+00:56:13.780 --> 00:56:15.200
+Sie können keine klaren Grenzen setzen,
+
+00:56:15.360 --> 00:56:17.420
+und ein KI-Agent, der 10.000 verschiedene Tools sieht,
+
+00:56:17.480 --> 00:56:19.400
+wird nie erkennen, was wirklich relevant ist.
+
+00:56:20.840 --> 00:56:21.900
+Es wird zu reinem Rauschen,
+
+00:56:22.180 --> 00:56:24.560
+und dieser einzelne Server wird zu einem massiven Fehlerpunkt,
+
+00:56:24.620 --> 00:56:27.000
+bei dem ein kleiner Fehler den gesamten Betrieb lahmlegen kann.
+
+00:56:27.460 --> 00:56:30.000
+Der zweite Fehler ist, den Zeitplan umzukehren.
+
+00:56:30.740 --> 00:56:32.780
+Unternehmen beschließen, die Technologie jetzt einzusetzen
+
+00:56:32.780 --> 00:56:34.700
+und die Spielregeln erst später festzulegen.
+
+00:56:35.840 --> 00:56:38.280
+Doch Governance später bedeutet fast immer Governance nie,
+
+00:56:38.520 --> 00:56:39.940
+oder zumindest erst, wenn etwas kaputt geht.
+
+00:56:40.620 --> 00:56:42.760
+Teams beginnen, Server ohne Überprüfungsprozess zu bauen,
+
+00:56:42.860 --> 00:56:44.040
+Berechtigungen werden falsch gesetzt
+
+00:56:44.040 --> 00:56:45.320
+und Genehmigungsschritte werden umgangen,
+
+00:56:45.380 --> 00:56:46.160
+weil sie mühsam sind.
+
+00:56:47.460 --> 00:56:49.240
+Bis das Governance-Team merkt, was vor sich geht,
+
+00:56:49.320 --> 00:56:50.240
+ist das Chaos so groß,
+
+00:56:50.340 --> 00:56:51.740
+dass es monatelange Arbeit erfordert,
+
+00:56:51.800 --> 00:56:53.220
+es wieder zu entwirren.
+
+00:56:53.460 --> 00:56:55.360
+Der dritte Fehler ist, MCP zu starten,
+
+00:56:55.400 --> 00:56:57.420
+ohne zuvor die Metadaten ihres Dataverse zu bereinigen.
+
+00:56:58.040 --> 00:56:59.240
+Wenn Sie eine Tabelle freigeben,
+
+00:56:59.300 --> 00:57:00.840
+die kryptische interne Codes verwendet
+
+00:57:00.840 --> 00:57:01.940
+und keine Beschreibungen enthält,
+
+00:57:02.060 --> 00:57:03.620
+weiß die KI nicht, womit sie es zu tun hat.
+
+00:57:04.400 --> 00:57:06.840
+Sie wird entweder alle fünf Minuten nach einer Berechtigung fragen
+
+00:57:06.840 --> 00:57:09.020
+oder gefährliche Annahmen über ihre Daten treffen.
+
+00:57:09.560 --> 00:57:11.920
+Manchmal verweigert die KI die Nutzung der Tabelle sogar komplett,
+
+00:57:12.000 --> 00:57:13.520
+weil sie die Logik dahinter nicht nachvollziehen kann.
+
+00:57:14.100 --> 00:57:16.160
+In solchen Fällen geben die Leute meist dem Connector die Schuld,
+
+00:57:16.240 --> 00:57:17.920
+doch das eigentliche Problem waren die unsauberen Daten,
+
+00:57:17.980 --> 00:57:18.680
+die sie ihm geliefert haben.
+
+00:57:18.680 --> 00:57:20.240
+Der vierte Fehler ist die Annahme,
+
+00:57:20.340 --> 00:57:22.500
+dass MCP ein vollständiger Ersatz für REST-APIs ist.
+
+00:57:23.060 --> 00:57:25.440
+Das ist es nicht und REST-APIs werden so schnell auch nicht verschwinden.
+
+00:57:25.920 --> 00:57:27.540
+Sie sind nach wie vor die beste Wahl für Aufgaben,
+
+00:57:27.600 --> 00:57:29.000
+wie das Verschieben riesiger Datenmengen,
+
+00:57:29.060 --> 00:57:30.180
+geplante Hintergrundprozesse
+
+00:57:30.180 --> 00:57:32.260
+oder schnelle Kommunikation zwischen Servern.
+
+00:57:33.400 --> 00:57:35.400
+MCP wurde für etwas völlig anderes entwickelt,
+
+00:57:35.660 --> 00:57:37.720
+für entdeckungsbasierten Zugriff für autonome Systeme,
+
+00:57:37.760 --> 00:57:38.920
+die Absichten verstehen müssen.
+
+00:57:39.740 --> 00:57:41.660
+Wenn Sie versuchen, alles über MCP zu erzwingen,
+
+00:57:41.720 --> 00:57:43.460
+wird Ihr System am Ende langsamer und komplizierter,
+
+00:57:43.460 --> 00:57:44.560
+als das, welches Sie ersetzt haben.
+
+00:57:44.560 --> 00:57:46.760
+Sie müssen für jede Aufgabe das richtige Werkzeug verwenden.
+
+00:57:47.120 --> 00:57:48.500
+Der fünfte Fehler ist, zu schnell zu agieren,
+
+00:57:48.580 --> 00:57:50.180
+ohne ordnungsgemäße Autoprotokolle einzurichten.
+
+00:57:50.920 --> 00:57:52.780
+MCP macht den Datenzugriff unglaublich einfach,
+
+00:57:52.920 --> 00:57:55.360
+aber einfacher Zugriff ohne jegliche Transparenz
+
+00:57:55.360 --> 00:57:56.640
+ist ein Rezept für ein Sicherheitsdesaster.
+
+00:57:57.340 --> 00:57:58.340
+Sie müssen alles protokollieren,
+
+00:57:58.440 --> 00:57:59.860
+einschließlich dessen, was angefordert wurde,
+
+00:57:59.940 --> 00:58:01.640
+wer danach fragt und welche Daten genau zurückgegeben.
+
+00:58:01.880 --> 00:58:03.400
+Ohne diese detaillierten Aufzeichnungen
+
+00:58:03.400 --> 00:58:04.800
+können Sie nicht untersuchen, was passiert ist,
+
+00:58:04.840 --> 00:58:05.960
+wenn zwangsläufig etwas schief geht.
+
+00:58:06.260 --> 00:58:07.900
+Sie werden nicht nachweisen können, was geschehen ist
+
+00:58:07.900 --> 00:58:09.380
+und Sie werden die Grundursache nicht beheben können.
+
+00:58:09.380 --> 00:58:11.800
+Hinter all diesen häufigen Fehlern steckt ein klares Muster.
+
+00:58:11.800 --> 00:58:13.940
+Die Organisationen, die mit MCP Erfolg haben,
+
+00:58:14.020 --> 00:58:15.620
+sind diejenigen, die die langweilige Arbeit erledigen,
+
+00:58:15.700 --> 00:58:16.720
+bevor sie mit der spannenden Arbeit bücken.
+
+00:58:16.980 --> 00:58:18.740
+Sie entwerfen die Governance, definieren den Umfang
+
+00:58:18.740 --> 00:58:20.780
+und bereinigen ihre Daten, bevor sie überhaupt live gehen.
+
+00:58:21.220 --> 00:58:22.500
+Die Teams, die scheitern, sind diejenigen,
+
+00:58:22.560 --> 00:58:23.700
+die die Planungsphase überspringen
+
+00:58:23.700 --> 00:58:25.680
+und hoffen, dass eine schnelle Umsetzung ihre Probleme löst.
+
+00:58:25.960 --> 00:58:26.480
+Das tut sie nicht.
+
+00:58:27.120 --> 00:58:29.620
+Die Kosten dieser Fehler sind am ersten Tag nicht immer offensichtlich.
+
+00:58:30.380 --> 00:58:31.340
+Ein schlecht konzipierter Server
+
+00:58:31.340 --> 00:58:33.140
+mag einige Wochen lang einwandfrei funktionieren,
+
+00:58:33.340 --> 00:58:35.300
+wird aber schließlich zu einer massiven Belastung,
+
+00:58:35.300 --> 00:58:36.340
+die zu schwer zu warten ist.
+
+00:58:36.960 --> 00:58:38.100
+Wenn Sie ihn schließlich ersetzen müssen,
+
+00:58:38.180 --> 00:58:39.420
+haben Sie Monate an Zeit verschwendet
+
+00:58:39.420 --> 00:58:40.700
+und das Vertrauen Ihrer Stakeholder verloren.
+
+00:58:40.700 --> 00:58:42.760
+Dies ist der Punkt, an dem strategisches Denken
+
+00:58:42.760 --> 00:58:45.080
+wesentlich wertvoller wird als die technische Umsetzung selbst.
+
+00:58:46.060 --> 00:58:47.000
+Das Reifegrad-Modell,
+
+00:58:47.160 --> 00:58:49.520
+vom benutzerdefinierter Integration bis zur MCP-Bereitschaft,
+
+00:58:49.580 --> 00:58:51.420
+Sie müssen wissen, wo Sie auf der MCP-Reise stehen,
+
+00:58:51.600 --> 00:58:53.440
+denn nicht jedes Unternehmen fängt am gleichen Punkt an
+
+00:58:53.440 --> 00:58:54.140
+und ehrlich gesagt,
+
+00:58:54.360 --> 00:58:55.980
+muss auch nicht jeder das gleiche Ziel erreichen.
+
+00:58:56.800 --> 00:58:58.160
+Ein klarer Rahmen hilft Ihnen einfach dabei,
+
+00:58:58.240 --> 00:59:00.160
+Ihre Ressourcen dort einzusetzen, wo Sie wirklich zählen.
+
+00:59:00.620 --> 00:59:02.260
+Betrachten Sie den Reifegrad als eine Landschaft,
+
+00:59:02.260 --> 00:59:03.020
+durch die Sie sich bewegen,
+
+00:59:03.100 --> 00:59:03.700
+statt als eine Leiter,
+
+00:59:03.820 --> 00:59:05.400
+die Sie in sauberen, roboterhaften Schritten erklemmen.
+
+00:59:05.860 --> 00:59:07.500
+Jede Phase hat Ihre eigene Persönlichkeit,
+
+00:59:07.740 --> 00:59:08.480
+Ihre eigenen Probleme
+
+00:59:08.480 --> 00:59:10.280
+und Ihre spezifischen Anforderungen.
+
+00:59:11.200 --> 00:59:13.320
+Dufe Null ist die aktuelle Realität für die meisten Unternehmen
+
+00:59:13.320 --> 00:59:15.460
+und sieht meist nach benutzerdefinierten Konnektoren aus,
+
+00:59:15.500 --> 00:59:17.220
+die überall verstreut sind, ohne einen zentralen Plan.
+
+00:59:18.840 --> 00:59:20.000
+Integrationsentscheidungen werden lokal getroffen,
+
+00:59:20.120 --> 00:59:22.160
+weil ein Team Salesforce mit der Power-Plattform verbinden muss,
+
+00:59:22.460 --> 00:59:23.980
+während ein anderes Team ein Data-Warehouse
+
+00:59:23.980 --> 00:59:25.160
+an ein Analyse-Tool anbindet.
+
+00:59:26.220 --> 00:59:28.060
+Dann baut ein drittes Team etwas von Grund auf,
+
+00:59:28.120 --> 00:59:29.860
+nur weil es keinen fertigen Connector finden konnte,
+
+00:59:29.860 --> 00:59:31.240
+der genau das tat, was es wollte.
+
+00:59:32.180 --> 00:59:34.580
+Am Ende haben Sie Dutzende oder sogar Hunderte dieser Integrationen,
+
+00:59:34.660 --> 00:59:36.020
+aber sie sind nicht koordiniert oder verwaltet,
+
+00:59:36.160 --> 00:59:37.120
+also liegen Sie einfach nur herum.
+
+00:59:38.000 --> 00:59:39.860
+Integration wird schließlich zu einem massiven Engpass,
+
+00:59:39.860 --> 00:59:42.020
+da es keinen Standardweg gibt, neue Verbindungen hinzuzufügen,
+
+00:59:42.080 --> 00:59:43.360
+was bedeutet, dass jedes neue System
+
+00:59:43.360 --> 00:59:45.100
+eine neue Runde benutzerdefinierter Arbeit erfordert.
+
+00:59:45.360 --> 00:59:46.200
+Tufa 1 ist der Punkt,
+
+00:59:46.280 --> 00:59:48.060
+an dem Sie endlich eine Bestandsaufnahme des Chaos machen.
+
+00:59:48.460 --> 00:59:50.200
+Sie wissen tatsächlich, welche Konnektoren Sie besitzen
+
+00:59:50.200 --> 00:59:51.420
+und haben begonnen darüber nachzudenken,
+
+00:59:51.480 --> 00:59:53.380
+wie Sie diese in etwas Handhabbares konsolidieren können.
+
+00:59:53.820 --> 00:59:55.420
+Vielleicht haben Sie eine Plattform wie Azure Logic Apps
+
+00:59:55.420 --> 00:59:57.160
+oder ein IPAS eines Drittanbieters gewählt,
+
+00:59:57.200 --> 00:59:57.960
+um alles zu hosten.
+
+00:59:58.440 --> 01:00:00.420
+Aber Sie bauen immer noch hauptsächlich benutzerdefinierte Konnektoren.
+
+01:00:00.420 --> 01:00:02.240
+MCP kommt in Ihrem Wortschatz noch gar nicht vor
+
+01:00:02.240 --> 01:00:03.940
+und Sie haben noch keinen einzigen Server bereitgestellt,
+
+01:00:04.040 --> 01:00:06.140
+aber die Organisationsstruktur beginnt Gestalt anzunehmen.
+
+01:00:06.880 --> 01:00:09.180
+Sie haben ein Integrationsteam und einen Katalog dessen, was existiert,
+
+01:00:09.340 --> 01:00:11.460
+was bedeutet, dass Sie zumindest erkannt haben, dass das Problem real ist.
+
+01:00:11.900 --> 01:00:14.120
+Stufe 2 ist die Experimentierphase, in der Sie sich entscheiden,
+
+01:00:14.200 --> 01:00:15.100
+MCP eine Chance zu geben.
+
+01:00:15.480 --> 01:00:17.020
+Sie haben Ihre ersten Server bereitgestellt,
+
+01:00:17.120 --> 01:00:19.380
+vertrauen Ihnen aber bei geschäftskritischen Arbeitslasten noch nicht ganz.
+
+01:00:20.040 --> 01:00:23.340
+Stattdessen testen Sie mit Support-Daten oder risikoarmen Analysen,
+
+01:00:23.800 --> 01:00:26.480
+um zu lernen, wie man diese Server entwirft und die Governance festlegt.
+
+01:00:26.480 --> 01:00:30.140
+Sie werden definitiv auf Probleme wie Metadatenfehler, Designmängel
+
+01:00:30.140 --> 01:00:32.280
+oder Berechtigungsgrenzen stoßen, die sich nicht richtig anfühlen,
+
+01:00:32.360 --> 01:00:34.100
+aber genau deshalb tun Sie das ja.
+
+01:00:34.640 --> 01:00:36.180
+Sie lernen, in einer kontrollierten Umgebung,
+
+01:00:36.260 --> 01:00:38.640
+während Ihr Governance-Rahmenwerk in Entwurfsform zu entstehen beginnt.
+
+01:00:39.080 --> 01:00:41.920
+Der Großteil Ihres Portfolios besteht immer noch aus benutzerdefinierten Konnektoren,
+
+01:00:42.020 --> 01:00:43.960
+aber zum ersten Mal können Sie tatsächlich eine Zukunftsszene in der Sinne.
+
+01:00:44.460 --> 01:00:46.440
+Stufe 3 ist der Punkt, an dem der Wandel unbestreitbar wird.
+
+01:00:47.440 --> 01:00:49.840
+Ihre Kerngeschäftsbereiche Vertrieb, Support, Finanzen und Betrieb
+
+01:00:49.840 --> 01:00:52.280
+werden jetzt über produktionsreife MCP-Server bereitgestellt.
+
+01:00:53.600 --> 01:00:56.140
+Echte KI-Automatisierung läuft auf diesen Workloads
+
+01:00:56.140 --> 01:00:58.540
+und Ihr Governance-Framework wird endlich durchgesetzt,
+
+01:00:58.640 --> 01:01:00.460
+wobei Audit-Trails direkt in Ihr CM fließen.
+
+01:01:01.600 --> 01:01:04.640
+Sie haben klare Verantwortlichkeiten und Genehmigungsworkflows für sensible Aufgaben,
+
+01:01:04.740 --> 01:01:07.400
+wodurch MCP zum primären Weg für den KI-Zugriff auf Ihre Daten wird.
+
+01:01:08.320 --> 01:01:10.100
+Benutzerdefinierte Connectors gehen in den Wartungsmodus,
+
+01:01:10.180 --> 01:01:12.100
+über sie sind zwar noch nicht abgeschaltet, wachsen aber auch nicht mehr.
+
+01:01:12.900 --> 01:01:14.940
+Neue KI-Anwendungsfälle basieren auf MCP
+
+01:01:14.940 --> 01:01:16.420
+und die Geschwindigkeitsänderung ist deutlich,
+
+01:01:16.520 --> 01:01:19.160
+da Projekte, die früher acht Wochen dauerten, jetzt nur noch zwei benötigen.
+
+01:01:19.840 --> 01:01:21.260
+Stufe 4 ist das endgültige Ziel,
+
+01:01:21.260 --> 01:01:24.120
+an dem MCP zum Standard für jeden neuen KI-Anwendungsfall wird.
+
+01:01:24.120 --> 01:01:26.460
+Wenn ein geschäftliches Problem auftritt, fragt niemand mehr,
+
+01:01:26.560 --> 01:01:28.140
+ob ein benutzerdefinierter Connector gebaut werden kann.
+
+01:01:28.860 --> 01:01:31.400
+Man fragt, ob ein MCP-Server die benötigten Daten bereits bereitstellt.
+
+01:01:32.740 --> 01:01:34.520
+Benutzerdefinierte Connectors sind offiziell vereidet
+
+01:01:34.520 --> 01:01:35.860
+und existieren nur noch Vereitssysteme,
+
+01:01:35.880 --> 01:01:37.780
+die noch nicht in einen MCP-Server eingebunden wurden.
+
+01:01:38.260 --> 01:01:40.960
+Sie werden über grundlegende Sicherheitspatches hinaus nicht mehr gepflegt,
+
+01:01:41.080 --> 01:01:42.560
+da die Integration kein Engpass mehr ist.
+
+01:01:43.040 --> 01:01:45.640
+Es ist eine Plattformfunktion, die es dem Unternehmen ermöglicht,
+
+01:01:45.640 --> 01:01:48.320
+neue Automatisierung mit der Geschwindigkeit von Geschäftsentscheidungen
+
+01:01:48.320 --> 01:01:50.220
+statt der von Infrastrukturprojekten zu entwickeln.
+
+01:01:50.220 --> 01:01:53.020
+Der Zeitplan hier ist ein Realitätscheck,
+
+01:01:53.120 --> 01:01:56.060
+da die meisten Unternehmen diese Entwicklung nicht in wenigen Monaten durchlaufen werden.
+
+01:01:56.520 --> 01:01:59.920
+Der Wechsel von Stufe 0 auf Stufe 3 dauert typischerweise 12 bis 24 Monate
+
+01:01:59.920 --> 01:02:01.540
+und das liegt nicht daran, dass die Technologie lang ist.
+
+01:02:01.900 --> 01:02:04.120
+Dauert so lange, weil die Umstrukturierung der Governance schwierig ist,
+
+01:02:04.180 --> 01:02:06.980
+Metadaten bereinigt werden müssen und Teams völlig neue Fähigkeiten erlernen müssen.
+
+01:02:07.660 --> 01:02:10.500
+Organisatorischer Wandel ist von Natur aus einfach langsamer als die Änderung der Infrastruktur.
+
+01:02:10.500 --> 01:02:12.680
+Dieser Zeitplan ist wichtig, weil er ihre Erwartungen definiert.
+
+01:02:13.040 --> 01:02:15.500
+Sie werden MCP nicht einsetzen und bis zum nächsten Quartal Stufe 3 erreichen.
+
+01:02:16.040 --> 01:02:18.780
+Sie werden sich auf Stufe 2 befinden, Lücken finden und aus Fehlern lernen.
+
+01:02:18.780 --> 01:02:20.820
+Das ist kein Scheitern, sondern einfach der Prozess.
+
+01:02:21.360 --> 01:02:24.380
+Unternehmen, die versuchen, die Governance-Arbeit zu überspringen, um schneller voranzukommen,
+
+01:02:24.460 --> 01:02:25.940
+enden meist mit einem größeren Chaos.
+
+01:02:26.800 --> 01:02:29.020
+Die eigentliche Frage ist nicht, welche Stufe sie anstreben sollten,
+
+01:02:29.280 --> 01:02:31.960
+sondern welche Stufe für ihre spezifischen Geschäftstreiber tatsächlich sinnvoll ist.
+
+01:02:32.840 --> 01:02:35.940
+Die Dataverse-Roadmap, was kommt und wohin sich diese Technologie entwickelt,
+
+01:02:36.040 --> 01:02:37.780
+ist wichtig für die Entscheidungen, die sie jetzt treffen müssen.
+
+01:02:37.880 --> 01:02:40.660
+Wenn sie eine Einführung von MCP in Betracht ziehen, müssen sie wissen,
+
+01:02:40.740 --> 01:02:42.880
+was priorisiert wird und was nur ein Preview-Feature ist.
+
+01:02:43.640 --> 01:02:46.500
+Die Roadmap verrät ihnen, ob die Lücken, die sie heute sehen, behoben werden
+
+01:02:46.500 --> 01:02:48.540
+oder ob sie für immer bei Workarounds bleiben werden.
+
+01:02:49.060 --> 01:02:52.640
+Microsoft behandelt Dataverse-MCP als erstklassige Plattformfunktion, was sehr bedeutsam ist.
+
+01:02:53.200 --> 01:02:55.600
+Nicht jede Microsoft-Investition erhält diese Aufmerksamkeit,
+
+01:02:55.800 --> 01:02:58.640
+da manche Funktionen angekündigt werden und dann langsam in den Hintergrund treten.
+
+01:02:59.120 --> 01:03:03.780
+Das Signal aus den Release-Plänen für 2026 zeigt, dass Dataverse-MCP kontinuierliche Ressourcen erhält.
+
+01:03:04.780 --> 01:03:08.340
+Die Power-Plattform Wave1-Version erwähnt ausdrücklich die Verbesserung der Server-Qualität
+
+01:03:08.340 --> 01:03:10.860
+durch aktualisierte Tools, was nicht nur eine kleine Erweiterung ist.
+
+01:03:11.720 --> 01:03:13.540
+Es handelt sich um grundlegende Infrastrukturarbeit,
+
+01:03:13.540 --> 01:03:15.880
+die beweist, dass Microsoft sich auf eine massive Skalierung vorbereitet.
+
+01:03:15.880 --> 01:03:18.880
+Diese geplanten Updates sind wichtig, weil sie genau die Probleme angehen,
+
+01:03:18.940 --> 01:03:20.360
+mit denen die Leute heute zu kämpfen haben.
+
+01:03:20.900 --> 01:03:23.380
+Remote-MCP-Server stehen endlich auf der Roadmap, was alles verändert.
+
+01:03:24.020 --> 01:03:26.680
+Im Moment müssen sie einen lokalen Proxy auf ihrem Rechner oder im Netzwerk ausführen,
+
+01:03:27.160 --> 01:03:28.400
+damit Dataverse-MCP funktioniert.
+
+01:03:29.120 --> 01:03:31.280
+Remote-Server bedeuten, dass der Code überall ausgeführt werden kann,
+
+01:03:31.340 --> 01:03:33.200
+sei es in Azure, in einem Container oder als Managed Service.
+
+01:03:33.780 --> 01:03:36.260
+Dies nimmt ihnen die Last, die Proxy-Infrastruktur selbst zu verwalten
+
+01:03:36.260 --> 01:03:38.820
+und macht MCP zu etwas, das Microsoft für sie in Stand hält.
+
+01:03:38.820 --> 01:03:42.880
+Code-Operationen auf Tabellenebene sind ebenfalls auf dem Weg, um ihnen eine bessere Kontrolle zu tun.
+
+01:03:43.160 --> 01:03:45.960
+Aktuell ist der MCP-Server in dem, was er bereitstellt, etwas eingeschränkt,
+
+01:03:46.080 --> 01:03:48.540
+aber mit der Erweiterung der Create, Update und Delete-Funktion
+
+01:03:48.540 --> 01:03:51.480
+halten sie eine viel feinere Kontrolle darüber, was KI-Agenten tun können.
+
+01:03:52.420 --> 01:03:54.920
+Momentan ist es einfach, einem Agenten zu zeigen, wie er Daten liest,
+
+01:03:55.040 --> 01:03:56.800
+aber das Schreiben von Daten ist weitaus schwieriger.
+
+01:03:57.200 --> 01:04:01.160
+Mit dem Wachstum dieser Code-Operationen erweitert sich das Spektrum der Anwendungsfälle für MCP,
+
+01:04:01.160 --> 01:04:05.480
+wodurch Dinge wie autonomes Erstellen von Datensätzen und Massenaktualisierungen tatsächlich praktikabel werden.
+
+01:04:06.040 --> 01:04:10.220
+Wir sehen zudem bessere Administrator-Kontrollen am Horizont, um aktuelle Governance-Lücken zu schließen.
+
+01:04:11.040 --> 01:04:13.280
+Derzeit können sie einen gesamten MCP-Server blockieren,
+
+01:04:13.480 --> 01:04:15.760
+aber sie können nicht gezielt einzelne Tools darin sperren.
+
+01:04:16.480 --> 01:04:20.040
+Microsoft bewegt sich hin zu präziseren Kontrollen und reichhaltigeren Audit-Protokollen,
+
+01:04:20.160 --> 01:04:22.760
+was eine direkte Reaktion auf das Feedback der Early Adopter ist.
+
+01:04:23.660 --> 01:04:26.060
+Der wichtigste Governance-Meinstein, den man im Auge behalten sollte,
+
+01:04:26.120 --> 01:04:29.160
+ist der Übergang erweiterter Connector-Richtlinien von der Vorschau zur Allgemeinverfügbarkeit.
+
+01:04:29.160 --> 01:04:32.080
+Mit diesen Richtlinien plant Microsoft, die DLP-Lücke zu schließen,
+
+01:04:32.180 --> 01:04:34.760
+da klassische Richtlinien MCP-Server bisher einfach nicht erfassen.
+
+01:04:35.320 --> 01:04:37.680
+Denn Anfang 2026 befinden sich diese noch in der Vorschau,
+
+01:04:37.760 --> 01:04:39.820
+da können sie sich für den Produktivbetrieb noch nicht vollständig auf sie verlassen.
+
+01:04:40.160 --> 01:04:41.640
+Wenn sie schließlich allgemein verfügbar sind,
+
+01:04:41.900 --> 01:04:46.300
+werden sie DLP-Richtlinien mit echter regulatorischer Durchsetzungskraft anwendenden Compliance tatsächlich nachweisen können.
+
+01:04:47.100 --> 01:04:49.280
+Identität ist das andere Puzzleteil, das alles verändert.
+
+01:04:50.040 --> 01:04:51.320
+Intra-Agent-Identitäten kommen.
+
+01:04:51.640 --> 01:04:54.900
+Und sie werden endlich das trennen, was ein Mensch getan hat, von dem was ein Agent entschieden hat zu tun.
+
+01:04:54.900 --> 01:04:59.920
+Bis diese allgemein verfügbar sind, stecken Organisationen bei mehrdeutigen Audit-Protokollen fest,
+
+01:04:59.980 --> 01:05:01.440
+die die Verantwortlichkeit erschweren.
+
+01:05:01.720 --> 01:05:01.960
+TIG
+
+01:05:01.960 --> 01:05:06.960
+Sobald sie produktionsreif sind, schließt sich diese Lücke und Aktionen werden korrekt dem Agenten selbst zugeschrieben.
+
+01:05:07.680 --> 01:05:08.840
+Dies ist nicht nur eine kleine Korrektur.
+
+01:05:09.240 --> 01:05:12.060
+Es ist ein grundlegender Wandel in der Art und Weise, wie wir autonome Systeme vertrauen.
+
+01:05:12.460 --> 01:05:14.520
+Die Performance erfährt ebenfalls eine grundlegende Überarbeitung,
+
+01:05:14.580 --> 01:05:17.200
+da hochvolumigen Agenten ein besseres Engineering erfordern als einfache Experiment.
+
+01:05:17.200 --> 01:05:21.460
+Wir sehen Arbeiten an Caching-Strategien, Schema-Effizienz, Verbindungs-Pooling und Limitierungen.
+
+01:05:22.000 --> 01:05:25.900
+Dies ist dieselbe Infrastrukturarbeit, die REST-RPIs vor Jahren in großem Maßstab zuverlässig gemacht hat.
+
+01:05:26.360 --> 01:05:28.080
+Die zugrundenliegende Botschaft ist sehr sehr konsistent.
+
+01:05:28.760 --> 01:05:33.040
+Microsoft sieht MCP als die zukünftige Architektur für die Interaktion von KI mit Unternehmensdaten.
+
+01:05:33.840 --> 01:05:35.260
+Es ist nicht nur eine Option unter vielen.
+
+01:05:35.800 --> 01:05:36.620
+Es ist der Weg nach vorn.
+
+01:05:37.140 --> 01:05:39.080
+Sie investieren in die Infrastruktur und schließen die Lücken,
+
+01:05:39.200 --> 01:05:42.840
+weil sie sich auf einen Wandel vorbereiten, den sie für unvermeidlich halten, den sie für unvermeidlich haben.
+
+01:05:43.480 --> 01:05:45.280
+Der Aktionsplan starten Sie Ihre MCP-Reise.
+
+01:05:45.280 --> 01:05:46.740
+Sie brauchen einen Startpunkt.
+
+01:05:47.060 --> 01:05:49.440
+Keine Vision, keinen Transformationsfahrplan, sondern einen Startpunkt.
+
+01:05:50.800 --> 01:05:51.920
+Montagmorgen, was passiert eigentlich?
+
+01:05:52.900 --> 01:05:54.680
+Hier ist der realistische Zeitplan für Unternehmen,
+
+01:05:54.760 --> 01:05:57.340
+die von ihrem jetzigen Stand aus MCP im großen Stil betreiben wollen.
+
+01:05:59.280 --> 01:06:00.900
+Monat 1, Prüfung und Priorisierung.
+
+01:06:01.640 --> 01:06:03.320
+Beginnen Sie damit zu verstehen, was Sie tatsächlich haben.
+
+01:06:03.900 --> 01:06:05.180
+Nicht theoretisch, sondern konkret.
+
+01:06:06.060 --> 01:06:08.640
+Erstellen Sie eine Bestandsaufnahme jedes benutzerdefinierten Connectors,
+
+01:06:08.740 --> 01:06:11.660
+jedes Integrationsdienstes und jeder maßgeschneiderten Middleware-Komponente,
+
+01:06:11.780 --> 01:06:12.560
+die Ihr Unternehmen pflegt.
+
+01:06:13.020 --> 01:06:14.340
+Dies ist keine Übung in Dokumentation.
+
+01:06:14.340 --> 01:06:15.800
+Es ist eine Übung in Ehrlichkeit.
+
+01:06:16.200 --> 01:06:16.840
+Was läuft tatsächlich?
+
+01:06:17.140 --> 01:06:17.840
+Was in der Produktion?
+
+01:06:18.260 --> 01:06:19.920
+Was wird nur halb gepflegt und kaum verstanden?
+
+01:06:20.440 --> 01:06:23.680
+Sie müssen identifizieren, was so kritisch ist, dass ein Ausfall das Geschäft gefährden würde
+
+01:06:23.680 --> 01:06:27.120
+und dies dem gegenüberstellen, was so peripher ist, dass Sie nicht einmal mehr wissen, was es tut.
+
+01:06:28.120 --> 01:06:30.500
+Bewerten Sie jede Integration anhand eines einfachen Kriteriums.
+
+01:06:31.140 --> 01:06:32.280
+Ist dies ein Kandidat für MCP?
+
+01:06:33.160 --> 01:06:36.220
+Einige Integrationer haben einen so hohen Durchsatz oder sind so latenzempfindlich,
+
+01:06:36.300 --> 01:06:37.720
+dass Sie niemals zum MCP wechseln werden.
+
+01:06:37.860 --> 01:06:38.780
+Lassen Sie diese also in Ruhe.
+
+01:06:38.780 --> 01:06:42.860
+Andere Integrationen existieren nur, weil Punkt zu Punkt vor fünf Jahren die einzige verfügbare Option war.
+
+01:06:43.120 --> 01:06:43.920
+Das sind Ihre Kandidaten.
+
+01:06:44.200 --> 01:06:46.220
+Sie benötigen nicht die Leistungsmerkmale von REST.
+
+01:06:46.660 --> 01:06:49.340
+Sie benötigen die Vorteile von MCP in Bezug auf Governance und Aufhinderung.
+
+01:06:49.520 --> 01:06:50.200
+Trennen Sie die beiden Gruppen.
+
+01:06:50.560 --> 01:06:51.460
+Sie legen nicht alles still.
+
+01:06:51.940 --> 01:06:53.620
+Sie identifizieren, was von dem Wandel profitieren könnte.
+
+01:06:54.420 --> 01:06:55.240
+Monat 1 bis 2.
+
+01:06:55.740 --> 01:06:56.180
+Metadatenbereinigung.
+
+01:06:56.180 --> 01:06:59.180
+Das ist der Punkt, an dem die meisten Unternehmen die Arbeit verzögern oder überspringen.
+
+01:07:00.200 --> 01:07:04.920
+Bevor Sie überhaupt an den Einsatz von MCP denken, müssen Ihre Daten und Metadaten so aufbereitet sein, dass eine KI sie lesen kann.
+
+01:07:05.180 --> 01:07:10.720
+Gehen Sie die Tabellen durch, die Sie als MCP-Kandidaten identifiziert haben und stellen Sie sicher, dass jedes Feld eine Beschreibung in einfacher Sprache hat.
+
+01:07:11.040 --> 01:07:11.920
+Erklären Sie, was es darstellt.
+
+01:07:12.220 --> 01:07:13.140
+Erklären Sie, warum es existiert.
+
+01:07:13.480 --> 01:07:14.960
+Dies sind keine technischen Definitionen.
+
+01:07:15.120 --> 01:07:16.080
+Es sind geschäftliche Bedeutungen.
+
+01:07:16.460 --> 01:07:22.160
+Statt Telefon oder Kontakttel schreiben Sie Hauptkontaktnummer des Kunden, verwendet für Support, Kundenansprache und Betrugsprüfung.
+
+01:07:22.160 --> 01:07:25.460
+Diese Arbeit fühlt sich mühsam an, weil sie es ist.
+
+01:07:25.760 --> 01:07:26.740
+Sie ist aber auch unverhandelbar.
+
+01:07:27.160 --> 01:07:28.460
+Sie bereinigen nicht nur die Dokumentation.
+
+01:07:28.860 --> 01:07:32.240
+Sie legen das Fundament, damit autonome Systeme effektiv über Ihre Daten schlussfolgern können.
+
+01:07:32.660 --> 01:07:33.800
+Nehmen Sie sich die Zeit, machen Sie es richtig.
+
+01:07:34.260 --> 01:07:36.960
+Die Wochen, die Sie hier investieren, verhindern monatelange Probleme mit dem Agentenverlauf.
+
+01:07:37.720 --> 01:07:39.300
+Monat 2 entwerfen Sie Ihren ersten Server.
+
+01:07:39.980 --> 01:07:40.880
+Wählen Sie einen unkritischen Bereich.
+
+01:07:41.380 --> 01:07:42.660
+Support-Daten sind oft eine gute Wahl.
+
+01:07:43.000 --> 01:07:43.720
+Analytik ist eine weitere.
+
+01:07:44.280 --> 01:07:46.640
+Sie suchen etwas, bei dem Fehler einen begrenzten Wirkungsbereich haben.
+
+01:07:46.740 --> 01:07:49.460
+Etwas, bei dem Sie ohne regulatorischen Druck experimentieren und lernen können.
+
+01:07:49.460 --> 01:07:52.160
+Entwerfen Sie, was der MCP-Server bereitstellen soll.
+
+01:07:52.240 --> 01:07:54.220
+Nicht alles aus dem Bereich, sondern eine durchdachte Teilmenge.
+
+01:07:55.560 --> 01:07:57.960
+Welche Funktionen sollen KI-Agenten autonom aufrufen dürfen?
+
+01:07:58.540 --> 01:08:00.300
+Welche Vorgänge erfordern eine menschliche Freigabe?
+
+01:08:00.700 --> 01:08:03.340
+Welche Daten sind so sensibel, dass der Zugriff eingeschränkt werden sollte?
+
+01:08:03.760 --> 01:08:04.280
+Schreiben Sie es auf.
+
+01:08:04.600 --> 01:08:05.160
+Bauen Sie noch nichts.
+
+01:08:05.600 --> 01:08:06.400
+Entwerfen Sie zuerst.
+
+01:08:06.800 --> 01:08:07.580
+Monat 2 bis 3.
+
+01:08:08.020 --> 01:08:08.780
+Governance Framework.
+
+01:08:09.460 --> 01:08:11.740
+Bevor der Server live geht, müssen die Leitplanken stehen.
+
+01:08:12.280 --> 01:08:13.700
+Definieren Sie, wer den Server besitzt.
+
+01:08:13.700 --> 01:08:14.660
+Wer Änderungen genehmigt.
+
+01:08:14.960 --> 01:08:17.140
+Und welche Freigabeprozesse für welche Vorgänge gelten.
+
+01:08:17.140 --> 01:08:21.240
+Sie müssen festlegen, welche Audit-Protokollierung erforderlich ist und wie Sie Missbrauch erkennen.
+
+01:08:21.840 --> 01:08:23.980
+Wenn etwas schief geht, benötigen Sie einen Plan für die Reaktion.
+
+01:08:24.620 --> 01:08:25.640
+Schreiben Sie echte Richtlinien.
+
+01:08:25.900 --> 01:08:29.020
+Keine Wunschvorstellungen durchsetzbarer Vorgaben, die Ihre Teams umsetzen werden.
+
+01:08:29.640 --> 01:08:32.620
+Dies ist die Governance-Infrastruktur, die verhindert, dass MCP im Chaos versinkt.
+
+01:08:33.620 --> 01:08:34.400
+Monat 3 bis 4.
+
+01:08:34.880 --> 01:08:35.320
+Pilotbereitstellung.
+
+01:08:35.920 --> 01:08:37.940
+Stellen Sie den MCP-Server für eine Pilotgruppe bereit.
+
+01:08:38.200 --> 01:08:38.640
+Anwendungsfall.
+
+01:08:38.840 --> 01:08:39.240
+Ein Team.
+
+01:08:39.420 --> 01:08:40.100
+Ein KI-Tool.
+
+01:08:40.920 --> 01:08:41.700
+Messen Sie, was sich ändert.
+
+01:08:42.040 --> 01:08:46.020
+Wie lange dauerte der Aufbau der Automatisierung im Vergleich zu benutzerdefinierten Konnektoren?
+
+01:08:46.020 --> 01:08:47.400
+Welche Probleme traten auch?
+
+01:08:47.780 --> 01:08:48.880
+Was funktionierte besser als erwartet?
+
+01:08:49.460 --> 01:08:51.720
+Sie müssen sehen, welche Governance-Kontrollen angepasst werden mussten.
+
+01:08:52.180 --> 01:08:53.400
+Dies ist kein produktiver Skalenbetrieb.
+
+01:08:53.800 --> 01:08:54.720
+Es ist kontrolliertes Lernen.
+
+01:08:55.240 --> 01:08:57.000
+Monat 4 und danach bewusste Expansion.
+
+01:08:57.540 --> 01:08:59.640
+Sobald der Pilot erfolgreich ist, erweitern Sie schrittweise.
+
+01:09:00.460 --> 01:09:05.420
+Fügen Sie einen weiteren Bereich hinzu, bauen Sie einen weiteren MCP-Server und legen Sie die Konnektoren still, die nun MCP übernimmt.
+
+01:09:05.980 --> 01:09:06.680
+Dies ist kein Wettrennen.
+
+01:09:06.980 --> 01:09:08.100
+Es ist eine strukturierte Migration.
+
+01:09:08.540 --> 01:09:09.600
+Jeder neue Bereich lädt Sie etwas.
+
+01:09:10.140 --> 01:09:11.420
+Jeder neue Server verbessert Ihr Muster.
+
+01:09:11.940 --> 01:09:14.040
+Jeder stillgelegte Konnektor verringert Ihren Wartungsaufwand.
+
+01:09:14.040 --> 01:09:16.180
+Der Zeitplan ist weniger wichtig, als die Reihenfolge.
+
+01:09:16.480 --> 01:09:20.220
+Auditieren, dann Metadaten verbessern, dann designen, dann steuern, dann bereitstellen, dann erweitern.
+
+01:09:20.560 --> 01:09:21.960
+Überspringen Sie Schritte und Sie schaffen Probleme.
+
+01:09:22.460 --> 01:09:24.040
+Überein Sie es und Sie bauen auf schwachen Fundamenten.
+
+01:09:24.360 --> 01:09:25.300
+Der strukturelle Wandel.
+
+01:09:25.580 --> 01:09:26.440
+Was ändert sich eigentlich?
+
+01:09:27.140 --> 01:09:29.960
+Man kann MCP-technisch verstehen und dennoch übersehen, was sich wirklich verändert.
+
+01:09:30.580 --> 01:09:32.060
+Das Protokoll ist JSON-RPC.
+
+01:09:32.620 --> 01:09:33.720
+Die Architektur ist Hub-and-Spoke.
+
+01:09:34.340 --> 01:09:35.220
+Die Tools sind auffindbar.
+
+01:09:35.720 --> 01:09:36.780
+Die Governance ist zentralisiert.
+
+01:09:37.260 --> 01:09:40.500
+Man kann das alles erfassen und trotzdem den grundlegenden Wandel darunter nicht verstehen.
+
+01:09:41.140 --> 01:09:42.720
+Der Wandel ist nicht technisch, er ist philosophisch.
+
+01:09:42.720 --> 01:09:47.140
+20 Jahre lang stellten Integrationsteams eine spezifische Frage.
+
+01:09:47.660 --> 01:09:49.280
+Wie verbinde ich dieses System mit jedem System?
+
+01:09:49.620 --> 01:09:50.940
+Das ist die Frage, die die Arbeit definiert.
+
+01:09:51.360 --> 01:09:52.180
+Sie haben Salesforce hier.
+
+01:09:52.780 --> 01:09:53.700
+Sie haben ein Data Warehouse dort.
+
+01:09:54.180 --> 01:09:55.520
+Wie lassen Sie diese miteinander kommunizieren?
+
+01:09:55.780 --> 01:09:56.320
+In die Bornebrücke.
+
+01:09:56.740 --> 01:10:00.340
+Sie schreiben Code, der die Salesforce API versteht, das Schema des Data Warehouse kennt,
+
+01:10:00.480 --> 01:10:03.180
+zwischen beiden übersetzt und Fehler behandelt, behandelt.
+
+01:10:03.280 --> 01:10:03.720
+Das ist das Integrationsproblem.
+
+01:10:04.640 --> 01:10:07.440
+Das hat jahrzehntelang Entwicklungsaufwand und geistige Kapazitäten verschlungen.
+
+01:10:07.720 --> 01:10:08.720
+Diese Frage ist nach wie vor berichtet.
+
+01:10:08.720 --> 01:10:11.860
+Sie müssen weiterhin Systeme verbinden, aber es ist nicht mehr die zentrale Frage.
+
+01:10:12.400 --> 01:10:13.760
+Die zentrale Fragestellung verschiebt sich.
+
+01:10:14.100 --> 01:10:16.920
+Die Frage lautet nun, welche Funktion sollte dieses System bereitstellen?
+
+01:10:17.560 --> 01:10:18.660
+Das ist eine völlig andere Frage.
+
+01:10:19.280 --> 01:10:20.520
+Es geht nicht darum, wie ich eine Verbindung herstelle,
+
+01:10:21.060 --> 01:10:23.340
+sondern darum, was andere mit diesem System tun sollen.
+
+01:10:23.920 --> 01:10:27.260
+Nicht, was ich technisch möglich machen kann, sondern was möglich sein sollte, sollte.
+
+01:10:28.060 --> 01:10:30.580
+Nicht, wie ich den Code schreibe, sondern wie die Schnittstelle aussieht.
+
+01:10:31.280 --> 01:10:32.660
+Das ist keine semantische Wortklauberei.
+
+01:10:32.660 --> 01:10:36.040
+Es ist ein struktureller Wandel in der Herangehensweise an das Problem.
+
+01:10:36.620 --> 01:10:39.660
+Wenn Sie fragen, wie ich verbinde, denken Sie in Punkt-zu-Punkt-Lösungen.
+
+01:10:40.100 --> 01:10:41.300
+Sie lösen ein spezifisches Problem.
+
+01:10:41.740 --> 01:10:42.300
+Sie schreiben Code.
+
+01:10:42.840 --> 01:10:43.500
+Sie bauen die Brücke.
+
+01:10:43.980 --> 01:10:47.740
+Der Code löst dieses eine Problem und dann sind Sie fertig bis zum nächsten Problem.
+
+01:10:48.760 --> 01:10:51.400
+Diese Denkweise optimiert die Geschwindigkeit einzelner Lösungen.
+
+01:10:52.100 --> 01:10:55.020
+Sie konzentriert sich auf das Tempo für die aktuelle Aufgabe und den Bau des Connectors.
+
+01:10:55.660 --> 01:10:59.260
+Wenn Sie jedoch fragen, was dieses System bereitstellen sollte, denken Sie in Plattformen.
+
+01:10:59.600 --> 01:11:00.580
+Sie entwerfen Oberflächen.
+
+01:11:00.580 --> 01:11:04.440
+Sie denken an alle potenziellen Nutzer und welche Beschränkungen sichtbar sein sollten.
+
+01:11:05.140 --> 01:11:07.020
+Sie entscheiden, was sicher sein sollte und was nicht.
+
+01:11:07.620 --> 01:11:09.440
+Sie denken an Governance und Auffindbarkeit.
+
+01:11:10.580 --> 01:11:12.280
+Diese Denkweise optimiert auf Nachhaltigkeit.
+
+01:11:12.820 --> 01:11:16.880
+Sie konzentriert sich auf Wiederverwendbarkeit und darauf, das System weiterzuentwickeln, ohne alles Nachgelagerte zu zerstören.
+
+01:11:17.160 --> 01:11:18.620
+Diese Fragen führen zu unterschiedlichen Ergebnissen.
+
+01:11:19.200 --> 01:11:21.660
+Die erste Frage führt zu einer Sammlung maßgeschneiderte Connectors.
+
+01:11:22.340 --> 01:11:23.420
+Jeder löst ein einzelnes Problem.
+
+01:11:23.900 --> 01:11:26.060
+Jeder spiegelt die Denkweise der Person wider, die ihn gebaut hat.
+
+01:11:26.660 --> 01:11:28.020
+Jeder geht auf eigene Weise mit Federn um.
+
+01:11:28.240 --> 01:11:29.940
+Jeder implementiert Sicherheit unterschiedlich.
+
+01:11:29.940 --> 01:11:31.640
+Zusammen bilden sie einen Flickenteppich.
+
+01:11:32.040 --> 01:11:35.300
+Es funktioniert, aber es ist nicht kohärent, nicht gesteuert und bei Skalierung nicht nachhaltig.
+
+01:11:35.300 --> 01:11:44.540
+Die zweite Frage führt zu Plattformen, gestalteten Oberflächen, expliziten Grenzen, bewussten Entscheidungen über das Angebot und konsistenter Governance.
+
+01:11:46.000 --> 01:11:50.600
+Es erfordert mehr Überlegung im Voraus, aber die Ergebnisse skalieren, entwickeln sich weiter und sind steuerbar.
+
+01:11:51.360 --> 01:11:57.080
+MCP erzwingt diesen Wandel nicht, aber es ermöglicht ihn, indem es Tools über ein Standardprotokoll zugänglich macht, das KI erkennen kann.
+
+01:11:57.080 --> 01:12:01.020
+MCP beseitigt die Einschränkungen, die Punkt-zu-Punkt-Verbindungen notwendig erscheinen ließ.
+
+01:12:01.840 --> 01:12:06.440
+Früher brauchte man für jede Verbindung eigenen Code, weil jeder Verbraucher anders war und andere Anforderungen hatte.
+
+01:12:07.580 --> 01:12:12.220
+Doch mit MCP und KI-Automatisierung können viele Verbraucher über eine Standardschnittstelle auf dieselben Tools zugreifen.
+
+01:12:12.740 --> 01:12:14.120
+Das macht Plattformdenken praktikab.
+
+01:12:14.660 --> 01:12:18.400
+Die Organisationen, die mit MCP Erfolg haben, vollziehen diesen mentalen Wandel bewusst.
+
+01:12:18.900 --> 01:12:21.620
+Sie setzen MCP nicht als Ersatz für individuelle Konnektoren ein.
+
+01:12:21.620 --> 01:12:25.340
+Sie setzen MCP als eine neue Art der Denkweise über Integration ein.
+
+01:12:25.800 --> 01:12:26.760
+Sie stellen andere Fragen.
+
+01:12:27.240 --> 01:12:29.200
+Sie entwerfen Oberflächen, anstatt Brücken zu bauen.
+
+01:12:30.220 --> 01:12:34.700
+Deshalb können Sie MCP auch nicht einfach an Ihre bestehende Integrationsinfrastruktur anheften und Erfolg erwarten.
+
+01:12:35.240 --> 01:12:36.480
+Die technische Integration ist einfach.
+
+01:12:37.060 --> 01:12:38.000
+Konnektor anschließend, fertig.
+
+01:12:38.860 --> 01:12:40.020
+Aber der Wandel im Denken ist schwer.
+
+01:12:40.660 --> 01:12:42.560
+Er erfordert, dass Sie Ihre Systeme anders betrachten.
+
+01:12:42.780 --> 01:12:46.980
+Sie müssen sich fragen, welche Fähigkeiten Sie bereitstellen wollen, statt nur, was Sie verbinden müssen.
+
+01:12:47.780 --> 01:12:50.980
+Sie müssen explizit über Governance und Grenzen nachdenken, anstatt implizit.
+
+01:12:51.620 --> 01:12:54.740
+Sie müssen für Auffindbarkeit entwerfen, nicht nur für Funktionalität.
+
+01:12:55.520 --> 01:12:59.580
+Die Organisationen, die MCP nur als technische Implementierung behandeln, scheitern im Stillen.
+
+01:13:00.000 --> 01:13:04.780
+Sie setzen es ein, sie ziehen einen gewissen Nutzen daraus, aber sie erzielen keine Geschwindigkeitsvorteile, weil sie den konzeptionellen Wandel nicht vollzogen haben.
+
+01:13:05.300 --> 01:13:12.380
+Die Organisationen, die es als Denkweise begreifen, als fundamentalen Wandel der Integrationsarbeit, erzielen die überproportionalen Erträge, Erträge.
+
+01:13:12.820 --> 01:13:15.240
+Es geht nicht um das Protokoll, es geht um das Modell, die Zukunft.
+
+01:13:16.540 --> 01:13:18.460
+Was MCP für die Unternehmensintegration bedeutet?
+
+01:13:19.220 --> 01:13:20.260
+Der Weg nach vorne ist sichtbar.
+
+01:13:20.260 --> 01:13:25.040
+Es ist nicht gewiss, da nichts jemals gewiss ist, aber die Richtung ist derzeit viel wichtiger als die Geschwindigkeit.
+
+01:13:25.500 --> 01:13:26.900
+Individuelle Integration, wie wir sie kennen, geht es ja.
+
+01:13:27.600 --> 01:13:34.280
+Das wird nicht in sechs Monaten passieren und vielleicht auch nicht in zwei Jahren, aber das Modell, das zwei Jahrzehnte lang die Systemvernetzung in Unternehmen prägte, endet.
+
+01:13:35.120 --> 01:13:39.600
+Der eigentliche Frage ist nicht, ob dieser Wandel stattfindet, sondern wie schnell er voranschreitet und wer dabei auf der Strecke bleibt.
+
+01:13:39.600 --> 01:13:45.320
+In drei bis fünf Jahren wird MCP der Standardweg sein, wie KI auf ihre Unternehmensdaten zugreift.
+
+01:13:45.320 --> 01:13:52.880
+Es wird keine Ausnahme oder ein innovatives Nebenprojekt sein, sondern die grundlegende Infrastrukturschicht, auf der jeder neue KI-Anwendungsfall aufbaut.
+
+01:13:53.660 --> 01:13:59.240
+Unternehmen werden aufhören, Integration als eine Reihe von Punkt-zu-Punkt-Verbindungen zu betrachten und sie als eine Plattform für Fähigkeiten verstehen.
+
+01:14:00.200 --> 01:14:07.320
+Die Unternehmen, die früh handeln, werden ihre Konsolidierung abschließen, während die Zögerlichen weiterhin mit einem chaotischen Mix aus individuellen Konnektoren und Rest-APIs feststecken.
+
+01:14:07.320 --> 01:14:10.200
+Das ist keine Prophezeiung, es ist lediglich das Unvermeidliche.
+
+01:14:10.760 --> 01:14:17.900
+Die wirtschaftlichen Kräfte hinter diesem Wandel sind strukturell, was bedeutet, dass sie hunderte von individuellen Konnektoren unter der Kostenstruktur die KI schafft, stichtweg nicht aufrechterhalten können.
+
+01:14:18.620 --> 01:14:25.240
+Sie bleiben nicht wettbewerbsfähig, wenn jedes neue KI-Projekt acht Wochen Integrationsarbeit erfordert, während ihr Wettbewerber in Tagen einsatzbereit ist, bereit ist.
+
+01:14:25.560 --> 01:14:31.660
+Die Steuerung von KI-gesteuertem Datenzugriff wird unmöglich, wenn dieser Zugriff über Punkt-zu-Punkt-Verbindung verstreut ist, die niemand vollständig durchschaut.
+
+01:14:32.300 --> 01:14:37.260
+Das alte Modell bricht unter der Skalierung zusammen und Unternehmen werden migrieren müssen nicht, weil sie wollen, sondern weil sie müssen.
+
+01:14:37.980 --> 01:14:41.180
+Der Wettbewerbsvorteil liegt bei den Teams, die diesen Wandel früh und gezielt vollziehen.
+
+01:14:41.700 --> 01:14:46.200
+Diese Unternehmen ersticken nicht in Integrationsschulden, da sie stattdessen damit beschäftigt sind, Plattformfunktionen auszubauen.
+
+01:14:46.540 --> 01:14:49.620
+Sie messen die Geschwindigkeit neuer KI-Automatisierungen in Wochen statt in Monaten.
+
+01:14:50.340 --> 01:14:54.880
+Sie implementieren Erkenntnisse in einem Tempo, bei dem Konkurrenten nicht mithalten können, weil ihre Infrastruktur diese Skalierung unterstützt.
+
+01:14:55.220 --> 01:14:57.960
+Über einige Jahre hinweg schafft dies einen massiven strukturellen Vorteil.
+
+01:14:57.960 --> 01:15:00.820
+Und obwohl Nachzügler irgendwann aufholen könnten, wird die Lücke bis dahin groß sein.
+
+01:15:01.120 --> 01:15:02.660
+Was passiert also mit den Unternehmen, die sich nicht bewegen?
+
+01:15:03.020 --> 01:15:06.120
+Sie werden nicht verschwinden, aber sie werden durch ihren eigenen Kapazitätsmangel stark eingeschränkt sein?
+
+01:15:06.120 --> 01:15:12.100
+Sie werden ihre Zeit damit verbringen, alte Infrastrukturen zu warten und benutzerdefinierte Konnektoren für jedes neue Problem zu bauen.
+
+01:15:12.680 --> 01:15:18.040
+Während sie monatelang auf den Abschluss eines einzigen Automatisierungsprojekts warten, werden ihre Konkurrenten jeden Tag experimentieren und lernen.
+
+01:15:18.700 --> 01:15:21.620
+Diese Experimentierrate summiert sich mit der Zeit zu einem massiven Nachteil.
+
+01:15:21.620 --> 01:15:27.160
+Das Langsame der Unternehmen fällt zurück, weil es auf einem Laufband dasselbe Rennen läuft, während alle anderen vorankommen.
+
+01:15:27.800 --> 01:15:30.160
+Dieser Wandel ist unvermeidlich, da sich die wirtschaftlichen Rahmenbedingungen verändert.
+
+01:15:30.900 --> 01:15:36.000
+Es geht nicht darum, ob MCP perfekt ist oder benutzerdefinierte Integration schlecht, sondern darum, dass sich die Kostenstruktur geändert hat.
+
+01:15:36.680 --> 01:15:39.380
+Organisationen in kompetitiven Märkten müssen handeln, sonst werden sie verlieren.
+
+01:15:39.760 --> 01:15:41.000
+Das ist der Mechanismus, der hier wirkt.
+
+01:15:41.360 --> 01:15:42.960
+Wir müssen auch betrachten, wie sich die Anbieter annähern.
+
+01:15:43.380 --> 01:15:46.060
+Anthropic hat MCP nicht geschaffen, weil sie ein Problem mit REST-APIs hat.
+
+01:15:46.400 --> 01:15:51.860
+Sie haben es entwickelt, weil sie eine Zukunft sahen, in der KI-Agenten autonom sind und einen standardisierten Weg benötigen, um mit Unternehmenssystemen zu kommunizieren.
+
+01:15:51.960 --> 01:15:55.020
+OpenAI, Google, Microsoft und AWS sehen alle dasselbe.
+
+01:15:55.280 --> 01:15:58.960
+Die gesamte KI-Branche bewegt sich auf MCP als die Integrationsschicht der Zukunft zu.
+
+01:16:00.000 --> 01:16:03.860
+Dieser Konsens macht jeden individuellen Widerstand irrelevant, denn der Zug ist bereits abgefahren.
+
+01:16:04.840 --> 01:16:06.720
+Sie können mitfahren oder sich überrollen lassen.
+
+01:16:07.420 --> 01:16:09.780
+Die Führungskräfte, die das verstehen, treffen jetzt andere Entscheidungen.
+
+01:16:09.780 --> 01:16:14.200
+Sie diskutieren nicht darüber, ob sie zu MCP wechseln sollen, sondern sind damit beschäftigt, die tatsächlich Migration zu planen.
+
+01:16:14.680 --> 01:16:19.100
+Sie schulen ihre Teams und akzeptieren, dass dies notwendige Infrastrukturarbeit ist und keine optionale Innovation.
+
+01:16:20.240 --> 01:16:24.700
+Diese Denkweise verändert alles, von der Ressourcenallokation bis hin zu den Einstellungen und Investitionen.
+
+01:16:25.280 --> 01:16:26.880
+Dataverse-MCP ist nicht das Ende der Integration.
+
+01:16:27.340 --> 01:16:30.360
+Es ist das Ende der benutzerdefinierten Integration als Standardlösung für unsere Probleme.
+
+01:16:30.580 --> 01:16:31.560
+Das ist der entscheidende Unterschied.
+
+01:16:32.120 --> 01:16:36.520
+In den letzten 20 Jahren bedeutete Integration, Code zu schreiben und Wrapper für spezifische Probleme zu bauen.
+
+01:16:36.520 --> 01:16:40.460
+Dieses Modell erfüllte seinen Zweck, als Veränderungen langsam und die Skalierung begrenzt waren.
+
+01:16:40.560 --> 01:16:41.360
+Aber diese Ära ist vorbei.
+
+01:16:41.940 --> 01:16:44.960
+Sie bewegen sich weg von statischen Endpunkten hin zur absichtsbasierten Kontextfindung.
+
+01:16:45.340 --> 01:16:47.680
+Sie gehen vom Bauen einzelner Brücken zum Entwerfen von Plattformen über.
+
+01:16:48.120 --> 01:16:50.740
+Sie lösen nicht mehr nur Einzelfälle, sondern schaffen nachhaltige Infrastruktur.
+
+01:16:51.580 --> 01:16:53.500
+Dieser Wandel erfordert von Ihnen drei konkrete Dinge.
+
+01:16:54.240 --> 01:16:58.260
+Erstens müssen Sie Ihre benutzerdefinierten Konnektoren prüfen, um zu sehen, welche für MCP geeignet sind.
+
+01:16:58.260 --> 01:17:02.700
+Zweitens müssen Sie Ihre Dataverse-Metadaten bereits vor jedem Einsatz verbessern.
+
+01:17:03.240 --> 01:17:03.520
+Boilie.
+
+01:17:04.140 --> 01:17:09.440
+Schreiben Sie Beschreibungen, die eine KI versteht, damit Ihre Datenstruktur für autonome Systeme lesbar ist.
+
+01:17:10.180 --> 01:17:13.120
+Drittens sollten Sie Ihren ersten MCP-Server mit einem durchdachten Plan entwerfen.
+
+01:17:13.600 --> 01:17:16.180
+Fangen Sie klein an, lernen Sie daraus und skalieren Sie dann.
+
+01:17:16.700 --> 01:17:19.060
+Implementieren Sie nicht einfach nur in der Hoffnung, dass Governance später folgt.
+
+01:17:19.420 --> 01:17:21.920
+Sie müssen Governance vom ersten Tag an in die Implementierung integrieren.
+
+01:17:22.080 --> 01:17:25.720
+Die Zukunft der Unternehmensintegration ist absichtsbasiert, gesteuert und standardisiert.
+
+01:17:25.720 --> 01:17:28.720
+Dataverse-MCP ist das Werkzeug, das Sie dorthin bringen.

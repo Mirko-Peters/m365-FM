@@ -1,0 +1,5938 @@
+WEBVTT
+
+00:00:00.980 --> 00:00:03.240
+Willkommen zurück zur M365 Show.
+
+00:00:04.600 --> 00:00:12.780
+Und ja, in diesem Podcast sprechen wir über Menschen, Produkte und Ideen, die das Microsoft 365 Ökosystem prägen.
+
+00:00:13.200 --> 00:00:13.440
+Etche.
+
+00:00:14.280 --> 00:00:20.520
+Unser heutiger Gast ist Cleric Botha, Microsoft-MVP, Power-Plattform-Enthusiastin, Entwickler-Community-Organisatorin
+
+00:00:20.520 --> 00:00:24.640
+und jemand, der fest daran glaubt, dass es immer einen cleveren Weg gibt, Dinge zu automatisieren.
+
+00:00:24.640 --> 00:00:35.260
+Cleric ist in der Power-Plattform-Community dafür bekannt, technisches Fachwissen mit Kreativität, Spaß und einer community-orientierten Energie zu verbinden.
+
+00:00:36.340 --> 00:00:43.880
+Von Power-Apps-Code bis hin zu Co-Pilot-Studio und Power-Automate hilft sie Entwicklern und Citizen-Developers dabei,
+
+00:00:44.040 --> 00:00:47.240
+die Erstellung moderner Geschäftsanwendungen zu überdenken.
+
+00:00:47.240 --> 00:00:52.640
+In dieser Folge sprechen wir über die Entwicklung von Low-Code und Pro-Code-Entwicklung,
+
+00:00:52.760 --> 00:00:57.280
+wie KI das Microsoft-Ökosystem verändert, die Zukunft der Power-Plattform-Entwicklung
+
+00:00:57.280 --> 00:01:00.500
+und warum Automatisierung eigentlich Spaß machen sollte.
+
+00:01:02.000 --> 00:01:03.140
+Cleric, willkommen in der Show.
+
+00:01:05.770 --> 00:01:08.530
+Vielen Dank, Becker, und vielen Dank für diese großartige Einführung.
+
+00:01:09.150 --> 00:01:10.070
+Freue mich sehr, hier zu sein.
+
+00:01:12.720 --> 00:01:19.800
+Ja, falls es Zuhörer gibt, die dich noch nicht kennen, wie ist Cleric Botha hinter den MVP-Titeln?
+
+00:01:19.800 --> 00:01:25.320
+Perfekt. Vielen Dank für diese Frage.
+
+00:01:27.540 --> 00:01:32.800
+Also, zunächst einmal hinter dem MVP-Titel bin ich tagsüber Softwareentwicklerin
+
+00:01:32.800 --> 00:01:37.080
+und abends schaue ich gerne ein bisschen koreanische Dramen.
+
+00:01:39.540 --> 00:01:41.440
+Das ist etwas, das ich wirklich genieße.
+
+00:01:41.780 --> 00:01:43.660
+Und wenn es das nicht ist, schaue ich gerne ein wenig Anime.
+
+00:01:45.400 --> 00:01:50.620
+Aber normalerweise besteht mein Tagesjob daraus, Lösungen in Power-Apps oder Power-Automate zu bauen
+
+00:01:50.620 --> 00:01:55.500
+und natürlich kürzlich mit Co-Pilot-Dinge mit Agenten zu erstellen.
+
+00:01:57.300 --> 00:01:58.920
+Also, ja, das bin ich.
+
+00:01:59.640 --> 00:01:59.760
+Ja.
+
+00:02:00.260 --> 00:02:02.000
+Was ist dein Lieblingsanime?
+
+00:02:03.640 --> 00:02:05.500
+Mein Lieblingsanime ist One Piece.
+
+00:02:06.580 --> 00:02:07.080
+Okay, okay.
+
+00:02:08.560 --> 00:02:09.260
+Dann kleine Sache.
+
+00:02:09.260 --> 00:02:13.500
+Was war das One Piece, das dich in das Microsoft-Ökosystem gebracht hat?
+
+00:02:16.400 --> 00:02:17.560
+Das ist eine so ausgefallene Frage.
+
+00:02:18.020 --> 00:02:19.360
+Ich liebe dieses Wortspiel.
+
+00:02:21.300 --> 00:02:25.960
+Was mich in das Microsoft-Ökosystem gebracht hat, ist, dass ich meine Karriere tatsächlich mit SharePoint begonnen habe.
+
+00:02:25.960 --> 00:02:30.300
+Ich habe also mit SharePoint gearbeitet, als es noch SharePoint 2007 war.
+
+00:02:33.860 --> 00:02:38.840
+Und von da an mochte ich wirklich die Drag-and-Drop-Funktionalität, die man mit SharePoint-Formularen hatte.
+
+00:02:39.180 --> 00:02:41.660
+Dann kam ich mit InfoPath in Berührung.
+
+00:02:41.660 --> 00:02:50.040
+Und als SharePoint-Administrator war es natürlich ein natürlicher Übergang zur Power-Plattform, als diese herauskamen.
+
+00:02:51.380 --> 00:02:54.120
+Also, ja, so bin ich irgendwie in das Microsoft-Ökosystem gekommen.
+
+00:02:57.690 --> 00:03:00.590
+Und was hat dich von SharePoint aus speziell zur Power-Plattform?
+
+00:03:00.850 --> 00:03:12.440
+Es war offensichtlich etwas, das ich gesehen habe, etwas Neues, das, glaube ich, um 2015 herum herauskam.
+
+00:03:12.440 --> 00:03:18.980
+Und es war sehr aufregend, weil ich zu dieser Zeit noch nie wirklich mit etwas wie Dynamics 365 gearbeitet hat.
+
+00:03:20.560 --> 00:03:23.520
+Also, eine neue Art zu sehen, wie man Apps baut.
+
+00:03:24.180 --> 00:03:27.740
+Wissen Sie, und da es Low-Code ist, ich habe ja einen gewissen Hintergrund in der klassischen Entwicklung.
+
+00:03:30.490 --> 00:03:33.990
+Aber als ich sah, dass es diesen viel einfacheren und unkomplizierteren Weg gibt,
+
+00:03:33.990 --> 00:03:37.970
+Anwendungen sowohl für Web- als auch für Mobilgeräte zu erstellen, war ich ziemlich fasziniert
+
+00:03:37.970 --> 00:03:41.010
+und dachte mir, ich möchte unbedingt sehen, was diese Plattform kann.
+
+00:03:42.630 --> 00:03:44.390
+Und so bin ich irgendwie zur Power-Plattform gekommen.
+
+00:03:47.030 --> 00:03:49.410
+Ja, ich sehe, Sie beschreiben sich als jemanden, der immer fragt,
+
+00:03:49.450 --> 00:03:52.890
+es muss einen besseren Weg geben, das zu automatisieren.
+
+00:03:54.330 --> 00:03:55.810
+Woher kommt diese Denkweise?
+
+00:03:55.810 --> 00:04:04.890
+Sie kommt daher, dass man Tabellen, Kalkulationen pflegen oder Stundenzettel erfassen muss,
+
+00:04:04.970 --> 00:04:10.010
+wissen Sie, all diese banalen Aufgaben, mit denen wir regelmäßig zu tun haben und die so repetitiv sind.
+
+00:04:12.880 --> 00:04:19.220
+Und da ich natürlich wieder Teil des SharePoint-Ökosystems war und Nintex-Workflows und sogar SharePoint-Workflows kannte,
+
+00:04:19.440 --> 00:04:22.120
+zu sehen, wie Dinge automatisiert werden können.
+
+00:04:22.440 --> 00:04:25.160
+Und dann kam Power Automate heraus.
+
+00:04:25.420 --> 00:04:28.020
+Und es war einfach eine so natürliche Entwicklung dahin.
+
+00:04:28.020 --> 00:04:34.790
+Ich denke, mein Wunsch, diese banalen Aufgaben loszuwerden,
+
+00:04:34.870 --> 00:04:38.190
+diese Dinge, die sich in Südafrika, würden wir als Eselarbeit nennen,
+
+00:04:38.270 --> 00:04:42.570
+weil man es fast gedankenlos tut, aber man muss es von seiner Aufgabenliste bekommen.
+
+00:04:43.230 --> 00:04:47.690
+Und deshalb liebe ich Automatisierung absolut, weil sie uns wirklich hilft,
+
+00:04:47.690 --> 00:04:53.050
+diese Mühsal loszuwerden, etwas immer und immer wieder tun zu müssen.
+
+00:04:54.190 --> 00:04:56.150
+Man könnte es wahrscheinlich einfach automatisieren.
+
+00:04:57.150 --> 00:04:57.250
+Ja.
+
+00:04:57.250 --> 00:05:02.650
+Was ist dir eine Automatisierung, die Sie erstellt haben, auf die Sie stolz auf sich sind?
+
+00:05:03.110 --> 00:05:08.870
+Eine Automatisierung, die ich gemacht habe und auf die ich stolz auf mich bin?
+
+00:05:09.310 --> 00:05:10.350
+Hm, ich muss jetzt nachdenken.
+
+00:05:10.990 --> 00:05:15.270
+Ich habe ziemlich viele Workflows gebaut und einige davon sind super, super einfach,
+
+00:05:16.150 --> 00:05:18.830
+wo die Leute nur versuchen, ein Word-Dokument auszufüllen.
+
+00:05:18.830 --> 00:05:26.270
+Die, die wir in letzter Zeit gebaut haben, sind die, die den Leuten stundenlange Arbeit abnehmen,
+
+00:05:27.110 --> 00:05:32.150
+bei denen sie manuell etwas in ein Angebot eintragen müssen, weil es so viele Leute gibt,
+
+00:05:32.230 --> 00:05:34.450
+die Angebote zusammenstellen müssen.
+
+00:05:35.130 --> 00:05:42.390
+Und natürlich muss man manchmal das Rad neu erfinden, wenn eigentlich schon etwas verfügbar ist.
+
+00:05:42.390 --> 00:05:48.620
+Eine Lösung, die ich wirklich gesehen habe und bei deren Aufbau wir geholfen haben,
+
+00:05:48.700 --> 00:05:52.920
+besteht darin, dass die Leute die Dokumente, die sie suchen, mithilfe eines Agenten finden
+
+00:05:52.920 --> 00:05:57.140
+und dieser dann die Dokumente für sie vorab ausfüllt.
+
+00:05:58.960 --> 00:06:02.900
+Damit verbunden ist natürlich die Notwendigkeit, ihre Daten etwas aufzubereiten,
+
+00:06:03.320 --> 00:06:07.540
+denn die Agenten im Workflow können nur so gut arbeiten, wie ihre Daten strukturiert sind.
+
+00:06:07.540 --> 00:06:15.800
+Ich weiß nur wenige über Power-Apps, aber sie sind auf Power-Apps und Code-Apps spezialisiert.
+
+00:06:16.860 --> 00:06:18.960
+Was genau sind eigentlich Code-Apps?
+
+00:06:21.420 --> 00:06:22.700
+Oh, ich bin so froh, dass Sie fragen.
+
+00:06:23.360 --> 00:06:27.260
+Code-Apps sind eine neue Ergänzung für den Bereich der Power-Plattform.
+
+00:06:28.660 --> 00:06:32.040
+Früher hatten wir nur Canvas-Apps und modellgesteuerte Apps, richtig?
+
+00:06:35.120 --> 00:06:39.480
+Modellgesteuerte Apps waren sehr stark auf Dynamics 365 ausgerichtet
+
+00:06:39.480 --> 00:06:41.880
+und bestanden aus sehr strukturierten Formularen.
+
+00:06:41.880 --> 00:06:45.200
+Wenn ein guter Prozess dahinter steckte, waren sie die beste Wahl.
+
+00:06:46.700 --> 00:06:50.380
+Canvas-Apps ließen ihnen etwas mehr Spielraum beim Design, beim
+
+00:06:50.380 --> 00:06:55.180
+Es ist fast wie eine leere Leinwand, auf der man einfach malen kann, was immer man möchte.
+
+00:06:58.090 --> 00:07:00.570
+Glaube, letztes Jahr begann man, darüber zu sprechen
+
+00:07:00.570 --> 00:07:03.790
+und Anfang dieses Jahres wurden sie allgemein verfügbar.
+
+00:07:06.840 --> 00:07:11.120
+Code-Apps verändern das Spiel wirklich, denn bei Canvas-Apps musste man auch,
+
+00:07:11.120 --> 00:07:15.820
+wenn man viel anpassen konnte und es eine Low-Code-Plattform ist immer noch viel Selbsttun,
+
+00:07:15.820 --> 00:07:21.440
+vor allem mussten Citizen-Developer zumindest ein wenig Logik beherrschen von, ähm.
+
+00:07:23.100 --> 00:07:26.880
+Und je komplexer die Lösung war, desto mehr mussten die Leute daran feilen,
+
+00:07:27.000 --> 00:07:29.380
+damit die Canvas-App genau das tat, was sie wollten.
+
+00:07:31.860 --> 00:07:33.700
+Code-Apps verändern alles grundlegend.
+
+00:07:34.480 --> 00:07:38.080
+Man kann in natürlicher Sprache sagen, dass man ein Zeiterfassungssystem braucht
+
+00:07:38.080 --> 00:07:44.020
+und Projekte erfassen will, aktive, abschließende, sowie Start- und Enddaten.
+
+00:07:45.740 --> 00:07:49.400
+Ganz so, wie ich jetzt mit Ihnen spreche, könnten wir gemeinsam über eine App nachdenken,
+
+00:07:49.480 --> 00:07:53.880
+das in die Eingabeaufforderung eingeben und sie würde eine wunderschöne App erstellen,
+
+00:07:54.260 --> 00:07:54.760
+aliasste.
+
+00:07:54.760 --> 00:08:01.760
+Im Hintergrund werden React und Vue verwendet, aber Citizen-Developer müssen die Details davon gar nicht kennen.
+
+00:08:03.100 --> 00:08:08.820
+Sie erhalten einfach eine sehr gut aussehende App, die an Dataverse oder ihre Datenquellen angebunden ist, ähm.
+
+00:08:11.390 --> 00:08:18.850
+Ist das also nur für Citizen-Developer gedacht oder können auch professionelle Entwickler diese Code-Apps nutzen?
+
+00:08:18.850 --> 00:08:20.670
+Absolut.
+
+00:08:21.810 --> 00:08:23.050
+Absolut eine Gelegenheit.
+
+00:08:24.450 --> 00:08:29.590
+Ich glaube, dass Code-Apps wirklich, ich meine, früher, als wir die Unterscheidung zwischen Low-Code-Entwicklern
+
+00:08:29.590 --> 00:08:34.210
+oder Citizen-Developers und Pro-Entwicklern hatten, war das ziemlich mühsam.
+
+00:08:34.210 --> 00:08:39.210
+Denn, wie ich schon erwähnt habe, beschäftige ich mich auch mit der benutzerdefinierten Entwicklung
+
+00:08:39.210 --> 00:08:42.070
+und als professioneller Entwickler ansprechend.
+
+00:08:43.090 --> 00:08:48.330
+Aussehende Canvas-Apps zu erstellen, war oft eine etwas langwierige Aufgabe,
+
+00:08:48.850 --> 00:08:53.790
+da man sie in Visual Studio Code mit dem Power-Plattform-Dienst verknüpfen musste
+
+00:08:53.790 --> 00:08:55.730
+und alles YAML-basiert war,
+
+00:08:58.470 --> 00:09:03.250
+wären Pro-Entwickler jetzt, da die Entwicklung in React und Vue erfolgt,
+
+00:09:03.250 --> 00:09:07.450
+diese Apps mit ihrem Fachwissen viel besser erweitern können.
+
+00:09:08.410 --> 00:09:14.400
+Auch wenn ein Citizen-Developer natürliche Sprache verwenden kann, um damit zu bauen,
+
+00:09:15.220 --> 00:09:19.800
+können Pro-Entwickler-Tools wie Cloud-Code oder das GitHub-Cli nutzen,
+
+00:09:20.060 --> 00:09:22.060
+um diese Apps weiter zu verbessern.
+
+00:09:22.280 --> 00:09:28.220
+Es ist meiner Meinung nach also wirklich die Brücke zwischen einem Low-Code- und einem Pro-Code-Entwickler.
+
+00:09:31.800 --> 00:09:36.880
+Also braucht man auch Dataverse, wenn man in Code-Apps entwickelt,
+
+00:09:37.880 --> 00:09:39.000
+ja, Power-Apps.
+
+00:09:39.000 --> 00:09:48.120
+Es gibt also zwei Möglichkeiten, wie wir Code-Apps erstellen können.
+
+00:09:49.000 --> 00:09:51.720
+Aktuell haben wir sie in der öffentlichen Vorschau,
+
+00:09:52.200 --> 00:09:55.320
+äh, man navigiert dazu zu white.powerapps.com.
+
+00:09:56.680 --> 00:10:01.620
+Wenn man diese nutzt, ist die Standard-Datenquelle Dataverse
+
+00:10:01.620 --> 00:10:03.380
+und das lässt sich leider nicht ändern.
+
+00:10:04.760 --> 00:10:09.260
+Aber wenn man eine Code-App über das GitHub-Cli oder mit Cloud-Apps erstellt,
+
+00:10:09.560 --> 00:10:13.400
+kann man sie mit einer beliebigen Datenquelle verbinden, sanen.
+
+00:10:14.120 --> 00:10:16.560
+Das kann also, Entschuldigung, Dataverse sein oder auch SharePoint.
+
+00:10:18.000 --> 00:10:19.780
+Man entscheidet selbst, was die Datenquelle ist.
+
+00:10:19.780 --> 00:10:22.920
+Wenn man sie also direkt über das CLI erstellt,
+
+00:10:23.180 --> 00:10:26.280
+gibt es keine Notwendigkeit, Dataverse als Standard zu verwenden.
+
+00:10:26.280 --> 00:10:30.000
+Nur wenn man white.powerapps.com verwendet,
+
+00:10:30.100 --> 00:10:32.700
+ist Dataverse standardmäßig voreingestellt.
+
+00:10:36.200 --> 00:10:37.880
+Und welches Problem lösen Code-Apps,
+
+00:10:37.940 --> 00:10:41.040
+mit denen traditionelle Power-Apps aus deiner Sicht zu kämpfen haben?
+
+00:10:41.540 --> 00:10:45.760
+Nun, zunächst einmal muss ich das Design nennen.
+
+00:10:47.720 --> 00:10:49.680
+Ich meine, rein aus UI-Perspektive sind die Apps,
+
+00:10:49.760 --> 00:10:52.580
+die mit Code-Apps erstellt oder zusammengestellt werden.
+
+00:10:52.960 --> 00:10:55.080
+Ästhetisch absolut wunderschön.
+
+00:10:58.080 --> 00:10:59.440
+Und ich denke, was sie wirklich gut machen.
+
+00:11:00.060 --> 00:11:03.200
+Und normalerweise, wenn man so etwas in einer Canvas-App,
+
+00:11:03.220 --> 00:11:05.660
+App bauen müsste ich, meine Canvas-Apps sind großartig
+
+00:11:05.660 --> 00:11:07.600
+und die modernen Steuerelemente sind auch gut.
+
+00:11:08.960 --> 00:11:11.060
+Die kürzlich aktualisierten modernen Steuerelemente
+
+00:11:11.060 --> 00:11:11.920
+sind einfach fantastisch.
+
+00:11:13.100 --> 00:11:17.020
+Aber mit einer Code-App, den Galerien, dem Sortieren,
+
+00:11:17.480 --> 00:11:19.840
+etwas zu haben, das einfach aufpoppt
+
+00:11:19.840 --> 00:11:22.260
+und die Möglichkeit bietet, Eingaben zu machen, ja.
+
+00:11:22.380 --> 00:11:23.800
+Man kann das in einer Canvas-App bauen,
+
+00:11:23.880 --> 00:11:26.640
+aber es ist mit einer Code-App einfach viel einfacher zusammenzustellen.
+
+00:11:27.820 --> 00:11:29.160
+Man kann das so viel schneller erledigen,
+
+00:11:29.260 --> 00:11:31.300
+als man es mit einer Canvas-App könnte.
+
+00:11:31.300 --> 00:11:36.280
+Würdest du sagen, Code-Apps sind auch unternehmens-tauglich
+
+00:11:36.280 --> 00:11:38.480
+oder eher für ein bisschen Spaß gedacht?
+
+00:11:41.600 --> 00:11:42.900
+Das ist wirklich eine gute Frage.
+
+00:11:43.420 --> 00:11:44.540
+Ähm, ich weiß, dass wir die oft bekommen.
+
+00:11:45.760 --> 00:11:48.580
+Also, ich denke absolut, dass Code-Apps unternehmens-tauglich sind,
+
+00:11:48.680 --> 00:11:49.760
+allein schon wegen der Tatsache,
+
+00:11:49.900 --> 00:11:52.460
+dass wir sie mit verschiedenen Datenquellen verbinden können.
+
+00:11:52.460 --> 00:11:57.480
+Man kann aus einer Code-App heraus auch Power-Automate-Flows starten.
+
+00:11:58.880 --> 00:12:00.940
+Es ist also absolut unternehmens-tauglich.
+
+00:12:02.080 --> 00:12:04.100
+Und noch einmal, wie bei der Power-Plattform,
+
+00:12:04.280 --> 00:12:06.740
+ähm, sollten wir uns bei Power-Apps bewusst sein,
+
+00:12:07.400 --> 00:12:10.900
+dass jede Power-App für den internen Gebrauch gedacht ist, richtig?
+
+00:12:11.900 --> 00:12:13.720
+Sie ist nicht unbedingt für externe Zwecke bestimmt.
+
+00:12:14.160 --> 00:12:16.040
+Sie ist also für die Nutzung durch eure internen Mitarbeiter.
+
+00:12:16.460 --> 00:12:19.340
+Ähm, wenn wir uns auf externe Zielgruppen zubewegen,
+
+00:12:19.340 --> 00:12:21.340
+fangen wir an, Power-Pages zu erstellen.
+
+00:12:24.920 --> 00:12:27.080
+Und wir haben dieses Thema, ja,
+
+00:12:27.200 --> 00:12:29.480
+aber was denkst du über Governance und Compliance
+
+00:12:29.480 --> 00:12:31.640
+bei diesen Power-App-Code-Apps?
+
+00:12:34.760 --> 00:12:36.060
+Das ist wirklich eine sehr gute Frage.
+
+00:12:36.440 --> 00:12:37.520
+Ähm, Governance, ich denke,
+
+00:12:37.600 --> 00:12:39.420
+das wird auch ein sehr interessanter Bereich werden.
+
+00:12:40.200 --> 00:12:41.480
+Ich habe mich noch nicht damit befasst.
+
+00:12:42.080 --> 00:12:43.520
+Ich hatte noch nicht einmal die Gelegenheit,
+
+00:12:43.600 --> 00:12:45.140
+mich ein wenig damit auseinanderzusetzen,
+
+00:12:45.460 --> 00:12:46.820
+wie wir eine Code-App verwalten würden.
+
+00:12:48.320 --> 00:12:50.120
+Aber einige der Governance-Maßnahmen,
+
+00:12:50.180 --> 00:12:52.040
+von denen ich weiß, dass sie derzeit in Kraft sind,
+
+00:12:52.120 --> 00:12:53.380
+sind immer noch die üblichen Dinge,
+
+00:12:53.380 --> 00:12:56.680
+sicherzustellen, dass Benutzer nur bestimmte Konnektoren erstellen
+
+00:12:56.680 --> 00:12:58.460
+oder sich mit ihnen verbinden können,
+
+00:12:58.660 --> 00:13:00.560
+wenn es um benutzerdefinierte Konnektoren geht.
+
+00:13:02.630 --> 00:13:03.350
+Ich denke also,
+
+00:13:04.010 --> 00:13:05.470
+wieder einmal aus Governance-Sicht,
+
+00:13:05.570 --> 00:13:07.410
+wenn ihr eure DLP-Richtlinien
+
+00:13:07.410 --> 00:13:08.950
+Data Loss Prevention eingeführt
+
+00:13:08.950 --> 00:13:10.770
+und eure Berechtigungen eingerichtet habt,
+
+00:13:11.050 --> 00:13:12.410
+sollten all diese Dinge auch
+
+00:13:12.410 --> 00:13:14.410
+für eure Code-Apps gelten.
+
+00:13:16.540 --> 00:13:18.640
+Ich denke, es erweitert den Horizont nur ein wenig,
+
+00:13:18.800 --> 00:13:20.000
+ähm, was den Code
+
+00:13:20.000 --> 00:13:22.100
+und den Speicherort dieses Codes angeht.
+
+00:13:24.440 --> 00:13:25.620
+Ähm, aber ich denke,
+
+00:13:25.620 --> 00:13:27.080
+die Leitplanken sind es auch,
+
+00:13:27.180 --> 00:13:29.900
+die die Code-Apps unternehmens-tauglich machen,
+
+00:13:29.900 --> 00:13:32.280
+weil man diese Code-App
+
+00:13:32.280 --> 00:13:35.120
+innerhalb der Leitplanken der Power-Plattform erstellt,
+
+00:13:35.340 --> 00:13:38.380
+die bereits die Microsoft-Sicherheit
+
+00:13:38.380 --> 00:13:40.900
+und die Dinge im Microsoft-Ökosystem berücksichtigt,
+
+00:13:41.700 --> 00:13:42.900
+im Gegensatz zu einer App,
+
+00:13:43.260 --> 00:13:46.960
+die außerhalb des Power-Plattform-Ökosystems liegt.
+
+00:13:51.060 --> 00:13:52.180
+Gibt es aus deiner Sicht
+
+00:13:52.180 --> 00:13:54.260
+irgendwelche Missverständnisse,
+
+00:13:54.980 --> 00:13:57.460
+die die Leute derzeit über Code-Apps haben?
+
+00:13:57.460 --> 00:14:02.140
+Ähm, ja, absolut.
+
+00:14:02.680 --> 00:14:04.300
+Ähm, ich glaube,
+
+00:14:04.580 --> 00:14:05.400
+viele Menschen wissen,
+
+00:14:05.540 --> 00:14:07.500
+dass die Welt sich gerade wirklich um KI dreht,
+
+00:14:07.900 --> 00:14:08.600
+als wäre sie etwas,
+
+00:14:08.700 --> 00:14:10.100
+das wir jeden Tag zum Frühstück,
+
+00:14:10.180 --> 00:14:11.620
+Mittag und Abendessen zu uns nehmen.
+
+00:14:12.680 --> 00:14:14.340
+Das ist buchstäblich das Gesprächsthema
+
+00:14:14.340 --> 00:14:15.700
+überall auf der Welt, äh.
+
+00:14:18.030 --> 00:14:19.430
+Ähm, und ich denke,
+
+00:14:19.490 --> 00:14:20.810
+ein Missverständnis besteht schon,
+
+00:14:20.930 --> 00:14:21.990
+seit die Power-Plattform
+
+00:14:21.990 --> 00:14:25.310
+als Low-Code-No-Code-Tooling eingeführt wurde.
+
+00:14:25.310 --> 00:14:29.920
+Es gibt immer diesen Irrglauben,
+
+00:14:30.020 --> 00:14:31.900
+Low-Code bedeute niedrige Kosten
+
+00:14:31.900 --> 00:14:34.220
+oder mangelnde Disziplin.
+
+00:14:34.340 --> 00:14:36.020
+Das heißt, weil es Low-Code ist
+
+00:14:36.020 --> 00:14:37.760
+und im Microsoft-Ökosystem lebt,
+
+00:14:38.080 --> 00:14:40.540
+müssten wir ihm nicht so viel Aufmerksamkeit schenken
+
+00:14:40.540 --> 00:14:43.400
+wie einer maßgeschneiderten Entwicklung.
+
+00:14:45.000 --> 00:14:46.940
+Ähm, aber das sind alles Missverständnisse,
+
+00:14:47.040 --> 00:14:48.160
+denn auch bei Low-Code
+
+00:14:48.160 --> 00:14:49.240
+muss man sich immer noch
+
+00:14:49.240 --> 00:14:51.140
+um die Lizenzierung kümmern.
+
+00:14:51.380 --> 00:14:52.060
+Ähm, I'm sure.
+
+00:14:52.060 --> 00:14:54.160
+Man hat immer noch Sicherheits-Pipelines,
+
+00:14:54.240 --> 00:14:55.080
+um sicherzustellen,
+
+00:14:55.160 --> 00:14:57.620
+dass die Benutzer diese Apps korrekt erstellen
+
+00:14:57.620 --> 00:14:59.980
+und bereitstellen und bereitstellen.
+
+00:15:02.280 --> 00:15:03.820
+Ähm, die Benutzersteuerung,
+
+00:15:03.960 --> 00:15:05.620
+wer Zugriff auf die Erstellung hat
+
+00:15:05.620 --> 00:15:07.400
+und wer nicht, ist wichtig,
+
+00:15:07.560 --> 00:15:09.740
+denn man kann nicht einfach jedem erlauben,
+
+00:15:09.960 --> 00:15:11.120
+diese Apps zu bauen,
+
+00:15:11.380 --> 00:15:14.260
+da sie möglicherweise Unternehmensdaten
+
+00:15:14.260 --> 00:15:17.800
+an die falschen Leute weitergeben
+
+00:15:17.800 --> 00:15:19.460
+könnten, könnten.
+
+00:15:22.270 --> 00:15:22.850
+Äh, ich glaube also,
+
+00:15:22.850 --> 00:15:24.710
+wenn Leute Low-Code-No-Code hören,
+
+00:15:24.710 --> 00:15:25.690
+dann wirkt das auf sie vielleicht
+
+00:15:25.690 --> 00:15:26.990
+wie ein Spielzeug.
+
+00:15:28.030 --> 00:15:29.370
+Es scheint vielleicht nicht so echt zu sein
+
+00:15:29.370 --> 00:15:30.270
+wie das, was man
+
+00:15:30.270 --> 00:15:31.770
+benutzerdefinierte Entwicklung nennt.
+
+00:15:32.750 --> 00:15:33.490
+Weiß es nicht.
+
+00:15:35.010 --> 00:15:35.910
+Ja, und glaubst du,
+
+00:15:35.970 --> 00:15:37.250
+dass das die Zukunft der Rolle
+
+00:15:37.250 --> 00:15:39.590
+des Citizen-Developers verändert?
+
+00:15:40.190 --> 00:15:45.110
+Ich glaube, bis zu einem gewissen Grad schon.
+
+00:15:46.330 --> 00:15:47.330
+Ich meine, ich war selbst
+
+00:15:47.330 --> 00:15:48.910
+als Low-Code-Entwickler entsetzt
+
+00:15:48.910 --> 00:15:51.130
+und das ist wirklich das dominierende Merkmal
+
+00:15:51.130 --> 00:15:52.330
+meiner täglichen Arbeit.
+
+00:15:54.210 --> 00:15:55.150
+Ähm, letztes Jahr,
+
+00:15:55.150 --> 00:15:56.150
+ich glaube auf einer der Konferenzen,
+
+00:15:56.150 --> 00:15:58.650
+hieß es in der Eröffnungs-Keynote,
+
+00:15:58.730 --> 00:15:59.590
+Low-Code sei tot
+
+00:15:59.590 --> 00:16:00.370
+und ich dachte nur,
+
+00:16:00.590 --> 00:16:00.990
+was?
+
+00:16:01.710 --> 00:16:02.550
+Was meinst du damit?
+
+00:16:03.610 --> 00:16:04.230
+Und, ähm,
+
+00:16:04.430 --> 00:16:04.830
+aber ich denke,
+
+00:16:04.890 --> 00:16:05.930
+es verändert die Dynamik
+
+00:16:05.930 --> 00:16:07.810
+eines Citizen-Developers.
+
+00:16:08.050 --> 00:16:08.370
+Ähm.
+
+00:16:10.270 --> 00:16:10.990
+Ähm, ich glaube,
+
+00:16:11.070 --> 00:16:12.170
+es bringt eine neue Art
+
+00:16:12.170 --> 00:16:13.430
+von Ingenieur hervor,
+
+00:16:13.550 --> 00:16:14.530
+der sich nicht unbedingt
+
+00:16:14.530 --> 00:16:16.150
+nur auf die App konzentriert,
+
+00:16:16.810 --> 00:16:17.370
+die er baut,
+
+00:16:17.790 --> 00:16:19.490
+sondern noch so viel mehr
+
+00:16:19.490 --> 00:16:20.850
+berücksichtigen muss.
+
+00:16:20.850 --> 00:16:23.730
+Dieser Ingenieur
+
+00:16:23.730 --> 00:16:24.830
+muss Geschäftsprozesse
+
+00:16:24.830 --> 00:16:26.130
+UX und UI kennen,
+
+00:16:27.030 --> 00:16:28.030
+aber auch verstehen,
+
+00:16:28.530 --> 00:16:29.250
+wie man diese App
+
+00:16:29.250 --> 00:16:31.270
+sichert und architektonisch
+
+00:16:31.270 --> 00:16:32.150
+so gestaltet,
+
+00:16:32.710 --> 00:16:34.110
+dass sie in das restliche
+
+00:16:34.110 --> 00:16:35.190
+Ökosystem
+
+00:16:35.190 --> 00:16:37.030
+des Unternehmens passt.
+
+00:16:37.030 --> 00:16:42.990
+Das ist wirklich interessant.
+
+00:16:44.470 --> 00:16:45.070
+Denke,
+
+00:16:45.230 --> 00:16:46.110
+viele IT-Leute
+
+00:16:46.110 --> 00:16:48.950
+haben ein kleines Problem,
+
+00:16:49.090 --> 00:16:49.590
+besonders die
+
+00:16:49.590 --> 00:16:51.490
+Sicherheitsverantwortlichen
+
+00:16:51.490 --> 00:16:53.050
+mit, mit, ja,
+
+00:16:53.370 --> 00:16:53.830
+Low-Code.
+
+00:16:55.310 --> 00:16:55.550
+Ähm,
+
+00:16:55.950 --> 00:16:57.730
+was, was, was hast du gedacht?
+
+00:16:58.290 --> 00:16:58.450
+Äh,
+
+00:16:59.010 --> 00:16:59.910
+könnte das zu Spannungen
+
+00:16:59.910 --> 00:17:00.990
+zwischen IT-Teams
+
+00:17:00.990 --> 00:17:02.770
+und Business-Anwendern führen?
+
+00:17:02.770 --> 00:17:05.810
+Und wie sollte man,
+
+00:17:05.870 --> 00:17:06.530
+ich weiß nicht,
+
+00:17:07.130 --> 00:17:08.230
+zwischen diesen beiden,
+
+00:17:09.010 --> 00:17:10.090
+äh, ja,
+
+00:17:10.270 --> 00:17:13.330
+diesen beiden Lagern vermitteln?
+
+00:17:14.330 --> 00:17:17.670
+Zu 100 Prozent.
+
+00:17:17.770 --> 00:17:18.110
+Ich schätze,
+
+00:17:18.230 --> 00:17:19.290
+das ist ein schmaler Grad.
+
+00:17:21.170 --> 00:17:22.050
+Und ich glaube,
+
+00:17:22.130 --> 00:17:22.650
+es hängt von der
+
+00:17:22.650 --> 00:17:23.590
+Unternehmenskultur
+
+00:17:23.590 --> 00:17:24.470
+und möglicherweise
+
+00:17:24.470 --> 00:17:26.050
+von der Kultur des Teams ab.
+
+00:17:28.820 --> 00:17:29.560
+Äh, ich würde sagen,
+
+00:17:29.640 --> 00:17:31.340
+selbst wenn eine Organisation
+
+00:17:31.340 --> 00:17:32.640
+oder ein Team
+
+00:17:32.640 --> 00:17:34.120
+eine Kultur hat,
+
+00:17:34.180 --> 00:17:35.960
+die sehr auf Zukunftsinnovation
+
+00:17:35.960 --> 00:17:37.240
+ausgerichtet ist.
+
+00:17:40.290 --> 00:17:40.690
+Glaube nicht,
+
+00:17:40.770 --> 00:17:42.090
+dass das ein Problem darstellt,
+
+00:17:42.270 --> 00:17:43.630
+denn in diesem Ökosystem
+
+00:17:43.630 --> 00:17:44.850
+herrscht eine Kultur
+
+00:17:44.850 --> 00:17:46.050
+der gegenseitigen
+
+00:17:46.050 --> 00:17:47.370
+Befähigung.
+
+00:17:49.840 --> 00:17:51.020
+Wenn ich dich befähigen kann,
+
+00:17:51.120 --> 00:17:51.900
+etwas zu bauen,
+
+00:17:52.300 --> 00:17:52.920
+damit du nicht
+
+00:17:52.920 --> 00:17:54.380
+sechs Monate warten musst,
+
+00:17:54.460 --> 00:17:55.080
+bis ich endlich
+
+00:17:55.080 --> 00:17:56.220
+die Lösung entwickle,
+
+00:17:56.320 --> 00:17:57.320
+auf die du wartest,
+
+00:17:57.720 --> 00:17:58.660
+dann habe ich dich
+
+00:17:58.660 --> 00:17:59.720
+als Pro-Entwickler
+
+00:17:59.720 --> 00:18:02.160
+definitiv unterstützt
+
+00:18:02.160 --> 00:18:03.240
+und zu deinem
+
+00:18:03.240 --> 00:18:04.720
+Erfolg beigetragen.
+
+00:18:07.950 --> 00:18:08.510
+Aber ich weiß,
+
+00:18:08.570 --> 00:18:09.170
+es gibt auch viele
+
+00:18:09.170 --> 00:18:10.990
+Organisationen und Teamkulturen,
+
+00:18:11.290 --> 00:18:12.030
+in denen der Fokus
+
+00:18:12.030 --> 00:18:13.010
+nicht auf dem Wachstum
+
+00:18:13.010 --> 00:18:14.090
+der Mitarbeiter liegt,
+
+00:18:14.210 --> 00:18:15.530
+sondern sehr stark
+
+00:18:15.530 --> 00:18:16.270
+auf den Kosten
+
+00:18:16.270 --> 00:18:17.610
+und das zu Recht,
+
+00:18:17.910 --> 00:18:19.650
+denn auch im Bereich
+
+00:18:19.650 --> 00:18:20.310
+der KI
+
+00:18:20.310 --> 00:18:21.610
+sind die Kosten hoch.
+
+00:18:24.280 --> 00:18:25.760
+Daher haben manche Unternehmen
+
+00:18:25.760 --> 00:18:26.900
+nicht den Freiraum
+
+00:18:26.900 --> 00:18:27.720
+oder die Möglichkeit,
+
+00:18:28.000 --> 00:18:28.780
+Geld zu verlieren.
+
+00:18:30.340 --> 00:18:30.860
+Also sind sie
+
+00:18:30.860 --> 00:18:31.780
+sehr kostenorientiert.
+
+00:18:32.160 --> 00:18:33.320
+In diesem Fall würde ich sagen,
+
+00:18:33.400 --> 00:18:34.420
+wenn man diese Aufgabe
+
+00:18:34.420 --> 00:18:35.620
+an die falsche Person
+
+00:18:35.620 --> 00:18:36.800
+oder einen Businessanwender
+
+00:18:36.800 --> 00:18:37.360
+überträgt,
+
+00:18:37.420 --> 00:18:38.340
+der einfach loslegt
+
+00:18:38.340 --> 00:18:39.120
+und Dinge erstellt,
+
+00:18:39.220 --> 00:18:40.360
+besteht immer das Risiko,
+
+00:18:40.360 --> 00:18:41.580
+dass ein Nutzer
+
+00:18:41.580 --> 00:18:43.880
+eine App entwickelt,
+
+00:18:44.100 --> 00:18:44.560
+bankieren.
+
+00:18:46.340 --> 00:18:46.880
+Und weil er vielleicht
+
+00:18:46.880 --> 00:18:47.540
+nicht verstanden hat,
+
+00:18:47.600 --> 00:18:48.320
+dass es besser wäre,
+
+00:18:48.420 --> 00:18:49.620
+ein Dienstkonto zu verwenden
+
+00:18:49.620 --> 00:18:50.520
+und der Governance
+
+00:18:50.520 --> 00:18:51.080
+nicht verstand,
+
+00:18:51.340 --> 00:18:52.680
+hat er eine sehr instabile
+
+00:18:52.680 --> 00:18:53.760
+und unzuverlässige
+
+00:18:53.760 --> 00:18:54.280
+App gebaut.
+
+00:18:56.140 --> 00:18:57.260
+Und wenn diese Person
+
+00:18:57.260 --> 00:18:58.300
+das Unternehmen verlässt,
+
+00:18:58.420 --> 00:18:59.580
+weiß nun niemand mehr,
+
+00:18:59.980 --> 00:19:00.760
+wie diese App
+
+00:19:00.760 --> 00:19:02.760
+weiter gewartet werden soll.
+
+00:19:05.740 --> 00:19:06.780
+Da liegt das eigentliche
+
+00:19:06.780 --> 00:19:07.580
+Risiko
+
+00:19:07.580 --> 00:19:08.060
+und ich denke,
+
+00:19:08.200 --> 00:19:09.140
+das sind die Dinge,
+
+00:19:09.140 --> 00:19:09.860
+über die sich
+
+00:19:09.860 --> 00:19:10.640
+IT-Teams
+
+00:19:10.640 --> 00:19:11.300
+Sorgen machen.
+
+00:19:14.170 --> 00:19:14.710
+Wenn wir also
+
+00:19:14.710 --> 00:19:16.130
+die Kultur ändern können,
+
+00:19:16.310 --> 00:19:17.350
+sodass IT-Teams
+
+00:19:17.350 --> 00:19:17.850
+anfangen,
+
+00:19:18.030 --> 00:19:19.290
+Business-Anwender
+
+00:19:19.290 --> 00:19:20.510
+über Dinge aufzuklären,
+
+00:19:20.570 --> 00:19:21.270
+an die sie vielleicht
+
+00:19:21.270 --> 00:19:21.950
+nicht denken,
+
+00:19:22.370 --> 00:19:23.150
+können sie ein sehr
+
+00:19:23.150 --> 00:19:24.150
+gutes Ökosystem
+
+00:19:24.150 --> 00:19:25.070
+aufbauen.
+
+00:19:25.390 --> 00:19:26.330
+Ähnlich wie beim
+
+00:19:26.330 --> 00:19:27.530
+Center of Excellence,
+
+00:19:27.890 --> 00:19:29.090
+der Power-Plattform.
+
+00:19:30.670 --> 00:19:31.490
+Wir haben das
+
+00:19:31.490 --> 00:19:32.170
+Powercat-Team,
+
+00:19:32.290 --> 00:19:33.070
+das ein brillantes
+
+00:19:33.070 --> 00:19:34.270
+COE aufgebaut hat.
+
+00:19:35.290 --> 00:19:38.530
+Und wir haben Champions,
+
+00:19:38.630 --> 00:19:39.250
+denen man erlaubt,
+
+00:19:39.310 --> 00:19:39.930
+Apps zu bauen,
+
+00:19:40.170 --> 00:19:41.210
+weil ihnen die richtigen
+
+00:19:41.210 --> 00:19:42.070
+Vorgehensweisen
+
+00:19:42.070 --> 00:19:43.190
+beigebracht wurden.
+
+00:19:44.490 --> 00:19:45.030
+Ich denke,
+
+00:19:45.250 --> 00:19:46.110
+wenn wir das erreichen,
+
+00:19:46.230 --> 00:19:46.890
+hätten wir eine gute
+
+00:19:46.890 --> 00:19:47.890
+Teamkultur.
+
+00:19:50.160 --> 00:19:50.740
+Ja, das ist, glaube ich,
+
+00:19:50.740 --> 00:19:51.620
+ein erstaunliches Thema.
+
+00:19:53.460 --> 00:19:54.580
+Ich frage mich,
+
+00:19:55.160 --> 00:19:55.860
+wann Nutzer
+
+00:19:55.860 --> 00:19:56.760
+Power-Apps
+
+00:19:56.760 --> 00:19:57.040
+oder
+
+00:19:57.040 --> 00:19:58.740
+Code-Apps
+
+00:19:58.740 --> 00:19:59.460
+verwenden sollten
+
+00:19:59.460 --> 00:20:00.740
+und wann
+
+00:20:00.740 --> 00:20:01.440
+Co-Piloten.
+
+00:20:05.700 --> 00:20:06.220
+Oh, das ist eine
+
+00:20:06.220 --> 00:20:06.840
+wirklich gute Frage.
+
+00:20:08.200 --> 00:20:08.860
+Das ist etwas,
+
+00:20:08.980 --> 00:20:09.380
+worüber ich
+
+00:20:09.380 --> 00:20:10.720
+regelmäßig mit Kunden
+
+00:20:10.720 --> 00:20:11.240
+spreche.
+
+00:20:12.000 --> 00:20:12.840
+Denn natürlich
+
+00:20:12.840 --> 00:20:13.960
+ist KI
+
+00:20:13.960 --> 00:20:14.560
+momentan
+
+00:20:14.560 --> 00:20:15.840
+der große Hype.
+
+00:20:15.980 --> 00:20:16.440
+Jeder will
+
+00:20:16.440 --> 00:20:17.560
+KI machen
+
+00:20:17.560 --> 00:20:18.440
+und einen
+
+00:20:18.440 --> 00:20:19.300
+Agenten bauen,
+
+00:20:19.500 --> 00:20:20.840
+weil alle das tun
+
+00:20:20.840 --> 00:20:22.560
+und sie haben das Gefühl,
+
+00:20:22.780 --> 00:20:23.420
+den Anschluss
+
+00:20:23.420 --> 00:20:24.280
+zu verlieren,
+
+00:20:24.620 --> 00:20:25.360
+da dies
+
+00:20:25.360 --> 00:20:26.540
+die Botschaft ist,
+
+00:20:27.120 --> 00:20:27.360
+die
+
+00:20:27.360 --> 00:20:28.320
+weltweit
+
+00:20:28.320 --> 00:20:29.540
+vermittelt wird.
+
+00:20:33.150 --> 00:20:34.070
+Aber wenn man sich
+
+00:20:34.070 --> 00:20:34.670
+die Prozesse
+
+00:20:34.670 --> 00:20:35.150
+ansieht,
+
+00:20:35.250 --> 00:20:35.790
+und das hatte ich
+
+00:20:35.790 --> 00:20:36.630
+bei so vielen Kunden,
+
+00:20:36.850 --> 00:20:37.770
+kommen sie meist als
+
+00:20:37.770 --> 00:20:39.470
+Berater mit einem Problem
+
+00:20:39.470 --> 00:20:39.890
+zu uns,
+
+00:20:39.970 --> 00:20:40.550
+bei dem man leicht
+
+00:20:40.550 --> 00:20:41.270
+feststellen kann,
+
+00:20:41.410 --> 00:20:42.330
+das ist kein Agent
+
+00:20:42.330 --> 00:20:44.030
+oder etwas Autonomes.
+
+00:20:44.150 --> 00:20:44.970
+Es ist einfach nur
+
+00:20:44.970 --> 00:20:45.670
+ein Prozess,
+
+00:20:45.910 --> 00:20:46.450
+der ein wenig
+
+00:20:46.450 --> 00:20:47.850
+Automatisierung braucht.
+
+00:20:47.850 --> 00:20:50.500
+Es gibt also
+
+00:20:50.500 --> 00:20:50.920
+nicht wirklich
+
+00:20:50.920 --> 00:20:51.460
+einen Bedarf
+
+00:20:51.460 --> 00:20:51.780
+für einen
+
+00:20:51.780 --> 00:20:52.160
+speziellen
+
+00:20:52.160 --> 00:20:53.120
+Co-Pilot-Agenten,
+
+00:20:53.180 --> 00:20:53.580
+man braucht
+
+00:20:53.580 --> 00:20:53.980
+einfach nur
+
+00:20:53.980 --> 00:20:54.240
+einen guten
+
+00:20:54.240 --> 00:20:54.720
+Workflow.
+
+00:20:56.160 --> 00:20:56.560
+Vielleicht hatte
+
+00:20:56.560 --> 00:20:57.040
+jemand keine
+
+00:20:57.040 --> 00:20:57.780
+Benutzeroberfläche
+
+00:20:57.780 --> 00:20:58.340
+und hat bisher
+
+00:20:58.340 --> 00:20:59.180
+Excel verwendet.
+
+00:20:59.700 --> 00:21:00.080
+Ich weiß,
+
+00:21:00.160 --> 00:21:00.600
+viele Leute
+
+00:21:00.600 --> 00:21:00.940
+lieben
+
+00:21:00.940 --> 00:21:02.340
+ihren Arbeitsalltag
+
+00:21:02.340 --> 00:21:02.760
+in Excel,
+
+00:21:06.130 --> 00:21:06.390
+aber
+
+00:21:06.390 --> 00:21:07.930
+wenn man das
+
+00:21:07.930 --> 00:21:08.250
+einfach
+
+00:21:08.250 --> 00:21:09.430
+automatisiert
+
+00:21:09.430 --> 00:21:09.930
+oder ihnen
+
+00:21:09.930 --> 00:21:10.430
+ein wenig
+
+00:21:10.430 --> 00:21:10.990
+erleichtert,
+
+00:21:11.130 --> 00:21:11.570
+denke ich,
+
+00:21:11.610 --> 00:21:11.830
+ist das
+
+00:21:11.830 --> 00:21:12.610
+entscheidend dafür,
+
+00:21:13.030 --> 00:21:13.490
+ob jemand
+
+00:21:13.490 --> 00:21:14.050
+eine App
+
+00:21:14.050 --> 00:21:14.870
+oder einen
+
+00:21:14.870 --> 00:21:15.470
+Co-Piloten
+
+00:21:15.470 --> 00:21:16.610
+verwenden sollte.
+
+00:21:20.560 --> 00:21:20.860
+Ich finde,
+
+00:21:20.960 --> 00:21:21.640
+heutzutage gibt
+
+00:21:21.640 --> 00:21:22.240
+es so viel
+
+00:21:22.240 --> 00:21:23.120
+gegenseitige
+
+00:21:23.120 --> 00:21:23.640
+Befruchtung
+
+00:21:23.640 --> 00:21:24.120
+zwischen den
+
+00:21:24.120 --> 00:21:24.700
+Tech-Stacks,
+
+00:21:24.880 --> 00:21:25.240
+dass es für
+
+00:21:25.240 --> 00:21:26.080
+uns als Berater
+
+00:21:26.080 --> 00:21:27.100
+immer schwieriger
+
+00:21:27.100 --> 00:21:27.460
+wird,
+
+00:21:27.860 --> 00:21:28.340
+den besten
+
+00:21:28.340 --> 00:21:28.640
+Weg
+
+00:21:28.640 --> 00:21:29.400
+nach vorne
+
+00:21:29.400 --> 00:21:30.180
+zu empfehlen.
+
+00:21:32.430 --> 00:21:32.850
+Weil es
+
+00:21:32.850 --> 00:21:33.590
+heutzutage
+
+00:21:33.590 --> 00:21:34.090
+so viele
+
+00:21:34.090 --> 00:21:34.510
+verschiedene
+
+00:21:34.510 --> 00:21:34.930
+Möglichkeiten
+
+00:21:34.930 --> 00:21:35.410
+gibt,
+
+00:21:35.610 --> 00:21:36.190
+Dinge zu tun,
+
+00:21:36.290 --> 00:21:36.570
+muss man
+
+00:21:36.570 --> 00:21:37.350
+wirklich tief
+
+00:21:37.350 --> 00:21:38.270
+in die
+
+00:21:38.270 --> 00:21:39.050
+Infrastruktur
+
+00:21:39.050 --> 00:21:39.750
+der Organisation
+
+00:21:39.750 --> 00:21:40.510
+eintauchen.
+
+00:21:41.530 --> 00:21:42.090
+Aber abgesehen
+
+00:21:42.090 --> 00:21:42.430
+davon,
+
+00:21:42.830 --> 00:21:43.110
+was ist
+
+00:21:43.110 --> 00:21:43.670
+ihr Ziel?
+
+00:21:44.950 --> 00:21:45.370
+Wo wollen
+
+00:21:45.370 --> 00:21:45.790
+sie hin?
+
+00:21:46.890 --> 00:21:47.130
+Und
+
+00:21:47.130 --> 00:21:47.650
+heutzutage
+
+00:21:47.650 --> 00:21:48.250
+kann man kaum
+
+00:21:48.250 --> 00:21:49.170
+noch langfristige
+
+00:21:49.170 --> 00:21:49.830
+Ziele setzen,
+
+00:21:50.090 --> 00:21:50.550
+denn wie
+
+00:21:50.550 --> 00:21:51.630
+KI heute aussieht,
+
+00:21:51.630 --> 00:21:52.610
+kann morgen
+
+00:21:52.610 --> 00:21:53.190
+oder schon
+
+00:21:53.190 --> 00:21:53.630
+in einer
+
+00:21:53.630 --> 00:21:53.970
+Woche
+
+00:21:53.970 --> 00:21:54.950
+ganz anders
+
+00:21:54.950 --> 00:21:55.350
+sein.
+
+00:21:57.230 --> 00:21:57.690
+Das macht
+
+00:21:57.690 --> 00:21:58.190
+Planung
+
+00:21:58.190 --> 00:21:59.170
+und Architektur
+
+00:21:59.170 --> 00:22:00.290
+so entscheidend.
+
+00:22:03.680 --> 00:22:04.180
+Könnte man
+
+00:22:04.180 --> 00:22:04.760
+also sagen,
+
+00:22:04.980 --> 00:22:05.620
+dass Co-Pilot
+
+00:22:05.620 --> 00:22:06.140
+Studio
+
+00:22:06.140 --> 00:22:06.720
+eher
+
+00:22:06.720 --> 00:22:07.300
+Nico
+
+00:22:07.300 --> 00:22:07.920
+Robin
+
+00:22:07.920 --> 00:22:08.720
+ist und
+
+00:22:08.720 --> 00:22:10.260
+Power Apps
+
+00:22:10.260 --> 00:22:12.340
+der Code
+
+00:22:12.340 --> 00:22:12.820
+eher
+
+00:22:12.820 --> 00:22:13.900
+Monkey D
+
+00:22:13.900 --> 00:22:14.880
+Ruffy?
+
+00:22:15.640 --> 00:22:16.220
+Oder wie
+
+00:22:16.220 --> 00:22:16.600
+siehst du
+
+00:22:16.600 --> 00:22:16.920
+das?
+
+00:22:17.960 --> 00:22:21.250
+Oh,
+
+00:22:21.310 --> 00:22:21.530
+absolut.
+
+00:22:21.650 --> 00:22:21.730
+Ja,
+
+00:22:21.750 --> 00:22:22.030
+die Power
+
+00:22:22.030 --> 00:22:22.530
+Plattform ist
+
+00:22:22.530 --> 00:22:23.150
+definitiv
+
+00:22:23.150 --> 00:22:23.590
+Monkey D
+
+00:22:23.590 --> 00:22:23.850
+Ruffy,
+
+00:22:23.930 --> 00:22:24.390
+der Kapitän
+
+00:22:24.390 --> 00:22:24.890
+des Schiffes.
+
+00:22:27.980 --> 00:22:28.620
+Aber
+
+00:22:28.620 --> 00:22:29.180
+Co-Pilot,
+
+00:22:29.560 --> 00:22:29.840
+ich würde
+
+00:22:29.840 --> 00:22:30.080
+sagen,
+
+00:22:30.220 --> 00:22:30.680
+Co-Pilot
+
+00:22:30.680 --> 00:22:31.200
+ist fast wie
+
+00:22:31.200 --> 00:22:31.580
+eine dieser
+
+00:22:31.580 --> 00:22:32.240
+Teufelsfrüchte,
+
+00:22:32.380 --> 00:22:32.800
+die dir diese
+
+00:22:32.800 --> 00:22:33.340
+zusätzliche
+
+00:22:33.340 --> 00:22:33.820
+Fähigkeit
+
+00:22:33.820 --> 00:22:34.260
+verleihen,
+
+00:22:34.360 --> 00:22:35.200
+etwas Zusätzliches
+
+00:22:35.200 --> 00:22:35.500
+zu tun.
+
+00:22:37.840 --> 00:22:38.440
+Aber es hat
+
+00:22:38.440 --> 00:22:39.000
+seine Tücken,
+
+00:22:39.140 --> 00:22:39.220
+oder?
+
+00:22:39.800 --> 00:22:40.220
+Denn wenn man
+
+00:22:40.220 --> 00:22:40.980
+eine Teufelsfrucht
+
+00:22:40.980 --> 00:22:41.200
+isst,
+
+00:22:41.260 --> 00:22:41.480
+kann man
+
+00:22:41.480 --> 00:22:41.780
+nicht mehr
+
+00:22:41.780 --> 00:22:41.980
+schwimmen.
+
+00:22:45.590 --> 00:22:45.990
+Aber es
+
+00:22:45.990 --> 00:22:46.370
+ist ein
+
+00:22:46.370 --> 00:22:46.730
+Gewinn,
+
+00:22:47.390 --> 00:22:48.270
+aber man
+
+00:22:48.270 --> 00:22:48.530
+muss auch
+
+00:22:48.530 --> 00:22:48.790
+gewisse
+
+00:22:48.790 --> 00:22:49.290
+Kompromisse
+
+00:22:49.290 --> 00:22:49.790
+eingehen.
+
+00:22:51.870 --> 00:22:52.510
+Sie sind
+
+00:22:52.510 --> 00:22:52.790
+ja schon
+
+00:22:52.790 --> 00:22:53.110
+länger
+
+00:22:53.110 --> 00:22:53.510
+im
+
+00:22:53.510 --> 00:22:54.170
+Power
+
+00:22:54.170 --> 00:22:54.710
+Plattform
+
+00:22:54.710 --> 00:22:57.450
+Ökosystem
+
+00:22:57.450 --> 00:22:57.930
+unterwegs.
+
+00:22:57.930 --> 00:23:00.030
+wie
+
+00:23:00.030 --> 00:23:00.250
+hat
+
+00:23:00.250 --> 00:23:00.650
+KI
+
+00:23:00.650 --> 00:23:01.150
+das
+
+00:23:01.150 --> 00:23:01.490
+Power
+
+00:23:01.490 --> 00:23:02.030
+Plattform
+
+00:23:02.030 --> 00:23:03.010
+Ökosystem
+
+00:23:03.010 --> 00:23:03.470
+für
+
+00:23:03.470 --> 00:23:03.630
+Sie
+
+00:23:03.630 --> 00:23:03.910
+ganz
+
+00:23:03.910 --> 00:23:04.330
+praktisch
+
+00:23:04.330 --> 00:23:04.710
+verändert?
+
+00:23:07.690 --> 00:23:08.250
+Absolut.
+
+00:23:08.690 --> 00:23:09.070
+Ich glaube,
+
+00:23:09.110 --> 00:23:09.430
+es hat sich
+
+00:23:09.430 --> 00:23:10.870
+stark verändert,
+
+00:23:11.050 --> 00:23:11.130
+oder?
+
+00:23:11.530 --> 00:23:11.810
+Äh.
+
+00:23:12.330 --> 00:23:12.710
+Denn ich
+
+00:23:12.710 --> 00:23:12.910
+hatte
+
+00:23:12.910 --> 00:23:13.230
+heute
+
+00:23:13.230 --> 00:23:13.490
+erst
+
+00:23:13.490 --> 00:23:13.710
+ein
+
+00:23:13.710 --> 00:23:14.150
+Gespräch
+
+00:23:14.150 --> 00:23:14.310
+mit
+
+00:23:14.310 --> 00:23:14.570
+einem
+
+00:23:14.570 --> 00:23:15.070
+Kollegen,
+
+00:23:15.870 --> 00:23:16.170
+bei dem
+
+00:23:16.170 --> 00:23:16.350
+wir
+
+00:23:16.350 --> 00:23:16.830
+sagten,
+
+00:23:17.330 --> 00:23:17.770
+wir wissen
+
+00:23:17.770 --> 00:23:18.210
+gar nicht
+
+00:23:18.210 --> 00:23:18.490
+mehr,
+
+00:23:18.610 --> 00:23:18.890
+wie das
+
+00:23:18.890 --> 00:23:19.170
+Leben
+
+00:23:19.170 --> 00:23:19.410
+vor
+
+00:23:19.410 --> 00:23:20.070
+Co-Pilot
+
+00:23:20.070 --> 00:23:20.350
+oder
+
+00:23:20.350 --> 00:23:20.870
+Clot
+
+00:23:20.870 --> 00:23:21.210
+war,
+
+00:23:21.330 --> 00:23:21.570
+wissen
+
+00:23:21.570 --> 00:23:21.850
+sie,
+
+00:23:21.990 --> 00:23:22.370
+und all
+
+00:23:22.370 --> 00:23:22.710
+diesen
+
+00:23:22.710 --> 00:23:23.730
+KI-Diensten,
+
+00:23:23.870 --> 00:23:24.110
+die wir
+
+00:23:24.110 --> 00:23:24.770
+jetzt täglich
+
+00:23:24.770 --> 00:23:25.190
+nutzen,
+
+00:23:25.430 --> 00:23:25.870
+um unsere
+
+00:23:25.870 --> 00:23:26.370
+Arbeit
+
+00:23:26.370 --> 00:23:26.810
+besser
+
+00:23:26.810 --> 00:23:27.090
+zu
+
+00:23:27.090 --> 00:23:27.630
+erledigen.
+
+00:23:27.630 --> 00:23:34.770
+im Bereich
+
+00:23:34.770 --> 00:23:35.070
+Power
+
+00:23:35.070 --> 00:23:35.530
+Plattform
+
+00:23:35.530 --> 00:23:35.930
+hat mir
+
+00:23:35.930 --> 00:23:36.330
+die
+
+00:23:36.330 --> 00:23:36.870
+KI
+
+00:23:36.870 --> 00:23:37.450
+persönlich
+
+00:23:37.450 --> 00:23:37.890
+vor allem
+
+00:23:37.890 --> 00:23:38.450
+deshalb
+
+00:23:38.450 --> 00:23:38.770
+so viel
+
+00:23:38.770 --> 00:23:39.170
+gebracht,
+
+00:23:39.310 --> 00:23:39.690
+weil es
+
+00:23:39.690 --> 00:23:40.030
+jetzt
+
+00:23:40.030 --> 00:23:41.030
+so viele
+
+00:23:41.030 --> 00:23:41.490
+Möglichkeiten
+
+00:23:41.490 --> 00:23:42.010
+gibt,
+
+00:23:42.530 --> 00:23:42.910
+Daten
+
+00:23:42.910 --> 00:23:43.950
+in
+
+00:23:43.950 --> 00:23:44.570
+das
+
+00:23:44.570 --> 00:23:45.670
+System
+
+00:23:45.670 --> 00:23:46.430
+einzugeben,
+
+00:23:46.930 --> 00:23:50.040
+wenn ich
+
+00:23:50.040 --> 00:23:50.780
+mir Co-Pilot
+
+00:23:50.780 --> 00:23:51.640
+ansehe und
+
+00:23:51.640 --> 00:23:52.240
+die Tatsache,
+
+00:23:52.340 --> 00:23:52.580
+dass wir
+
+00:23:52.580 --> 00:23:52.760
+ein
+
+00:23:52.760 --> 00:23:54.080
+NCP-Tool
+
+00:23:54.080 --> 00:23:54.560
+haben,
+
+00:23:54.900 --> 00:23:55.500
+das wir
+
+00:23:55.500 --> 00:23:56.020
+mit
+
+00:23:56.020 --> 00:23:56.620
+Dataverse
+
+00:23:56.620 --> 00:23:57.120
+verbinden
+
+00:23:57.120 --> 00:23:57.420
+können.
+
+00:23:57.520 --> 00:23:57.860
+Ich sehe
+
+00:23:57.860 --> 00:23:58.340
+im Team,
+
+00:23:58.460 --> 00:23:58.980
+wie ständig
+
+00:23:58.980 --> 00:23:59.560
+solche
+
+00:23:59.560 --> 00:24:00.420
+NCP-Server
+
+00:24:00.420 --> 00:24:01.160
+gebaut werden,
+
+00:24:01.240 --> 00:24:01.520
+die die
+
+00:24:01.520 --> 00:24:02.400
+Dateneingabe
+
+00:24:02.400 --> 00:24:03.040
+so viel
+
+00:24:03.040 --> 00:24:03.800
+einfacher
+
+00:24:03.800 --> 00:24:04.180
+machen.
+
+00:24:06.950 --> 00:24:07.410
+Und ich glaube,
+
+00:24:07.490 --> 00:24:08.130
+das Endergebnis
+
+00:24:08.130 --> 00:24:08.650
+ist einfach,
+
+00:24:09.410 --> 00:24:10.010
+dass wir es dem
+
+00:24:10.010 --> 00:24:10.830
+Nutzer, der diese
+
+00:24:10.830 --> 00:24:11.790
+Information erfassen
+
+00:24:11.790 --> 00:24:12.410
+muss, so leicht
+
+00:24:12.410 --> 00:24:12.790
+wie möglich
+
+00:24:12.790 --> 00:24:13.370
+machen wollen.
+
+00:24:15.860 --> 00:24:16.280
+In diesem
+
+00:24:16.280 --> 00:24:16.880
+Aspekt der
+
+00:24:16.880 --> 00:24:17.600
+Power-Plattform
+
+00:24:17.600 --> 00:24:18.380
+ist eine der
+
+00:24:18.380 --> 00:24:19.520
+kürzlich angekündigten
+
+00:24:19.520 --> 00:24:20.080
+Neuerungen,
+
+00:24:20.320 --> 00:24:20.920
+dass man jetzt
+
+00:24:20.920 --> 00:24:21.320
+in einer
+
+00:24:21.320 --> 00:24:22.200
+modellgesteuerten
+
+00:24:22.200 --> 00:24:23.140
+App Co-Pilot
+
+00:24:23.140 --> 00:24:24.160
+einbinden kann,
+
+00:24:24.320 --> 00:24:25.340
+um Fragen
+
+00:24:25.340 --> 00:24:26.060
+zu den Daten
+
+00:24:26.060 --> 00:24:26.660
+zu stellen,
+
+00:24:27.780 --> 00:24:28.220
+Zeilen
+
+00:24:28.220 --> 00:24:29.020
+einzugeben
+
+00:24:29.020 --> 00:24:30.800
+oder Daten
+
+00:24:30.800 --> 00:24:31.420
+in
+
+00:24:31.420 --> 00:24:32.780
+natürlicher
+
+00:24:32.780 --> 00:24:33.240
+Sprache
+
+00:24:33.240 --> 00:24:34.660
+zu bearbeiten.
+
+00:24:37.380 --> 00:24:37.700
+Ich denke,
+
+00:24:37.760 --> 00:24:38.040
+das ist ein
+
+00:24:38.040 --> 00:24:38.220
+echter
+
+00:24:38.220 --> 00:24:38.640
+Wendepunkt
+
+00:24:38.640 --> 00:24:38.960
+im Bereich
+
+00:24:38.960 --> 00:24:39.100
+der
+
+00:24:39.100 --> 00:24:39.780
+Power-Plattform.
+
+00:24:42.980 --> 00:24:43.500
+Ich sehe
+
+00:24:43.500 --> 00:24:44.020
+so viele
+
+00:24:44.020 --> 00:24:44.880
+Microsoft
+
+00:24:44.880 --> 00:24:45.620
+bringt so
+
+00:24:45.620 --> 00:24:46.260
+viele neue
+
+00:24:46.260 --> 00:24:46.800
+Tools,
+
+00:24:46.980 --> 00:24:48.200
+Funktionen,
+
+00:24:48.260 --> 00:24:49.460
+Co-Pilot-Skills,
+
+00:24:50.020 --> 00:24:50.600
+Notebooks,
+
+00:24:50.760 --> 00:24:52.520
+Coworker-Funktionen,
+
+00:24:52.580 --> 00:24:53.580
+USW heraus.
+
+00:24:53.700 --> 00:24:54.240
+Ich bin ein
+
+00:24:54.240 --> 00:24:55.460
+bisschen überwältigt
+
+00:24:55.460 --> 00:24:55.880
+davon,
+
+00:24:56.480 --> 00:24:57.500
+aber wie
+
+00:24:57.500 --> 00:24:58.260
+unterscheiden
+
+00:24:58.260 --> 00:24:59.080
+sie zwischen
+
+00:24:59.080 --> 00:25:00.400
+KI-Hype
+
+00:25:00.400 --> 00:25:01.620
+und
+
+00:25:01.620 --> 00:25:02.460
+wirklich
+
+00:25:02.460 --> 00:25:03.560
+nützlicher
+
+00:25:03.560 --> 00:25:05.920
+KI-Geschäftsautomatisierung.
+
+00:25:06.380 --> 00:25:10.380
+Können Sie die Frage
+
+00:25:10.380 --> 00:25:10.820
+bitte noch einmal
+
+00:25:10.820 --> 00:25:11.140
+wiederholen?
+
+00:25:12.220 --> 00:25:12.380
+Ja,
+
+00:25:12.440 --> 00:25:12.760
+was ist der
+
+00:25:12.760 --> 00:25:13.060
+Unterschied
+
+00:25:13.060 --> 00:25:13.420
+zwischen
+
+00:25:13.420 --> 00:25:14.140
+KI-Hype
+
+00:25:14.140 --> 00:25:15.120
+und tatsächlich
+
+00:25:15.120 --> 00:25:15.800
+nützlicher
+
+00:25:15.800 --> 00:25:17.340
+KI-Geschäftsautomatisierung?
+
+00:25:19.720 --> 00:25:20.200
+Absolut.
+
+00:25:20.700 --> 00:25:21.140
+Das ist eine
+
+00:25:21.140 --> 00:25:21.620
+sehr gute Frage.
+
+00:25:22.960 --> 00:25:23.120
+Ja,
+
+00:25:23.800 --> 00:25:24.080
+denn
+
+00:25:24.080 --> 00:25:24.840
+KI-Hype
+
+00:25:24.840 --> 00:25:25.340
+entsteht,
+
+00:25:25.480 --> 00:25:25.680
+wenn,
+
+00:25:25.880 --> 00:25:26.300
+wie Sie sagen,
+
+00:25:26.360 --> 00:25:27.400
+so viele Funktionen
+
+00:25:27.400 --> 00:25:28.060
+und Dinge
+
+00:25:28.060 --> 00:25:29.220
+veröffentlicht werden
+
+00:25:29.220 --> 00:25:29.840
+und das
+
+00:25:29.840 --> 00:25:30.480
+heutzutage
+
+00:25:30.480 --> 00:25:31.160
+täglich,
+
+00:25:31.300 --> 00:25:31.780
+sodass es
+
+00:25:31.780 --> 00:25:32.560
+eine wahre
+
+00:25:32.560 --> 00:25:33.900
+Informationsflut ist.
+
+00:25:33.900 --> 00:25:35.640
+Und ich
+
+00:25:35.640 --> 00:25:36.200
+betrachte das
+
+00:25:36.200 --> 00:25:36.800
+immer im Sinne
+
+00:25:36.800 --> 00:25:37.260
+von
+
+00:25:37.260 --> 00:25:38.480
+KI
+
+00:25:38.480 --> 00:25:39.140
+oder einer
+
+00:25:39.140 --> 00:25:40.460
+Modellierungssprache
+
+00:25:40.460 --> 00:25:41.140
+Maver.
+
+00:25:41.740 --> 00:25:42.100
+Ich meine,
+
+00:25:42.220 --> 00:25:43.160
+wenn wir GPT nehmen,
+
+00:25:43.240 --> 00:25:43.940
+Claude oder sogar
+
+00:25:43.940 --> 00:25:44.480
+Co-Pilot,
+
+00:25:44.600 --> 00:25:45.240
+dann haben sie die
+
+00:25:45.240 --> 00:25:46.180
+Fähigkeit,
+
+00:25:46.320 --> 00:25:47.080
+riesige Mengen
+
+00:25:47.080 --> 00:25:47.900
+an Informationen
+
+00:25:47.900 --> 00:25:48.740
+zu verarbeiten
+
+00:25:48.740 --> 00:25:49.140
+und uns
+
+00:25:49.140 --> 00:25:49.960
+im Handumdrehen,
+
+00:25:50.400 --> 00:25:51.560
+ein Ergebnis
+
+00:25:51.560 --> 00:25:52.120
+zu liefern,
+
+00:25:52.480 --> 00:25:52.760
+während
+
+00:25:52.760 --> 00:25:54.420
+wir als Menschen
+
+00:25:54.420 --> 00:25:55.360
+nicht diese Fähigkeit
+
+00:25:55.360 --> 00:25:55.740
+haben,
+
+00:25:55.960 --> 00:25:56.540
+uns einfach nur
+
+00:25:56.540 --> 00:25:57.240
+anzupassen
+
+00:25:57.240 --> 00:25:58.780
+und zu wachsen.
+
+00:26:00.620 --> 00:26:01.340
+Ich glaube daher,
+
+00:26:01.440 --> 00:26:02.180
+dass diese ständigen
+
+00:26:02.180 --> 00:26:02.880
+Veröffentlichungen
+
+00:26:02.880 --> 00:26:03.740
+sehr überwältigend
+
+00:26:03.740 --> 00:26:04.000
+sind.
+
+00:26:05.520 --> 00:26:06.500
+Der KI-Hype
+
+00:26:06.500 --> 00:26:07.360
+sieht für mich so aus,
+
+00:26:07.440 --> 00:26:07.840
+dass jemand
+
+00:26:07.840 --> 00:26:08.880
+auf die Bühne
+
+00:26:08.880 --> 00:26:09.460
+geht und sagt,
+
+00:26:09.840 --> 00:26:10.640
+man könne diese App
+
+00:26:10.640 --> 00:26:11.480
+in zwei einfachen
+
+00:26:11.480 --> 00:26:12.320
+Schritten erstellen,
+
+00:26:12.600 --> 00:26:13.280
+man müsse nur
+
+00:26:13.280 --> 00:26:13.960
+diesen Prompt
+
+00:26:13.960 --> 00:26:14.860
+eingeben und hätte
+
+00:26:14.860 --> 00:26:15.780
+eine fertige
+
+00:26:15.780 --> 00:26:16.720
+Anwendung,
+
+00:26:16.820 --> 00:26:17.360
+aber in Wahrheit
+
+00:26:17.360 --> 00:26:17.840
+ist es nicht
+
+00:26:17.840 --> 00:26:18.940
+immer so einfach.
+
+00:26:21.700 --> 00:26:22.460
+Sie zeigen einem
+
+00:26:22.460 --> 00:26:22.920
+auf der Bühne
+
+00:26:22.920 --> 00:26:23.720
+etwas Einfaches,
+
+00:26:23.780 --> 00:26:24.260
+die Leute sind
+
+00:26:24.260 --> 00:26:24.860
+begeistert
+
+00:26:24.860 --> 00:26:25.640
+und wollen diese
+
+00:26:25.640 --> 00:26:26.260
+Apps bauen,
+
+00:26:26.360 --> 00:26:26.940
+doch die Wahrheit
+
+00:26:26.940 --> 00:26:27.620
+ist, dass jede
+
+00:26:27.620 --> 00:26:28.940
+Organisation ihre
+
+00:26:28.940 --> 00:26:29.880
+eigene Nische hat,
+
+00:26:30.060 --> 00:26:30.820
+wie sie arbeitet
+
+00:26:30.820 --> 00:26:31.520
+und wie ihre
+
+00:26:31.520 --> 00:26:32.200
+Dinge
+
+00:26:32.200 --> 00:26:33.820
+strukturiert sind.
+
+00:26:33.820 --> 00:26:36.780
+Und ich denke,
+
+00:26:36.840 --> 00:26:37.200
+der echte
+
+00:26:37.200 --> 00:26:37.700
+geschäftliche
+
+00:26:37.700 --> 00:26:38.500
+Mehrwert von KI
+
+00:26:38.500 --> 00:26:39.020
+liegt darin,
+
+00:26:39.080 --> 00:26:39.680
+wenn wir jemandem
+
+00:26:39.680 --> 00:26:40.740
+Zeit sparen können,
+
+00:26:41.040 --> 00:26:41.380
+er ihn
+
+00:26:41.380 --> 00:26:41.820
+snerren
+
+00:26:41.820 --> 00:26:42.680
+können,
+
+00:26:43.680 --> 00:26:44.260
+nehmen wir an,
+
+00:26:44.340 --> 00:26:45.300
+eine Aufgabe dauert
+
+00:26:45.300 --> 00:26:47.620
+zehn Stunden am Tag
+
+00:26:47.620 --> 00:26:48.860
+und ist eine solch
+
+00:26:48.860 --> 00:26:50.000
+banale Tätigkeit.
+
+00:26:51.120 --> 00:26:51.500
+Wenn wir sie
+
+00:26:51.500 --> 00:26:52.400
+automatisieren können
+
+00:26:52.400 --> 00:26:52.960
+und sie in einer
+
+00:26:52.960 --> 00:26:53.860
+Stunde erledigt ist,
+
+00:26:54.400 --> 00:26:54.760
+dann haben wir
+
+00:26:54.760 --> 00:26:55.240
+einen Mehrwert
+
+00:26:55.240 --> 00:26:55.640
+geschaffen.
+
+00:26:56.720 --> 00:26:57.560
+Aber wenn es nur
+
+00:26:57.560 --> 00:26:57.960
+darum geht,
+
+00:26:58.040 --> 00:26:58.380
+zu zeigen,
+
+00:26:58.500 --> 00:26:59.440
+dass wir auch
+
+00:26:59.440 --> 00:27:00.240
+KI verwenden
+
+00:27:00.240 --> 00:27:00.880
+und man die KI
+
+00:27:00.880 --> 00:27:01.520
+nur dazu bringt,
+
+00:27:01.600 --> 00:27:02.180
+eine Richtlinie
+
+00:27:02.180 --> 00:27:02.700
+zu finden,
+
+00:27:03.080 --> 00:27:04.480
+dann schafft
+
+00:27:04.480 --> 00:27:05.100
+das nicht unbedingt
+
+00:27:05.100 --> 00:27:06.180
+einen geschäftlichen
+
+00:27:06.180 --> 00:27:07.260
+Mehrwert.
+
+00:27:08.760 --> 00:27:09.420
+Man schafft
+
+00:27:09.420 --> 00:27:09.940
+geschäftlichen
+
+00:27:09.940 --> 00:27:10.440
+Mehrwert,
+
+00:27:10.780 --> 00:27:11.540
+indem man jemandem
+
+00:27:11.540 --> 00:27:12.380
+Stunden seines Tages
+
+00:27:12.380 --> 00:27:12.820
+zurückgibt,
+
+00:27:12.900 --> 00:27:13.500
+an den er zuvor
+
+00:27:13.500 --> 00:27:14.340
+Schwierigkeiten hatte,
+
+00:27:14.720 --> 00:27:15.360
+alle Punkte seiner
+
+00:27:15.360 --> 00:27:16.300
+Liste abzuarbeiten,
+
+00:27:16.300 --> 00:27:17.640
+wegen dieser
+
+00:27:17.640 --> 00:27:18.760
+banalen Aufgaben,
+
+00:27:19.080 --> 00:27:19.900
+die hätten
+
+00:27:19.900 --> 00:27:20.660
+automatisiert werden
+
+00:27:20.660 --> 00:27:20.960
+können.
+
+00:27:24.690 --> 00:27:25.330
+Es gibt,
+
+00:27:26.490 --> 00:27:26.830
+ich weiß nicht,
+
+00:27:26.890 --> 00:27:27.350
+ob es das richtige
+
+00:27:27.350 --> 00:27:27.690
+Wort ist,
+
+00:27:27.770 --> 00:27:28.310
+aber ich nenne es,
+
+00:27:28.510 --> 00:27:29.310
+ich lese es so oft,
+
+00:27:29.430 --> 00:27:30.710
+besonders auf LinkedIn
+
+00:27:30.710 --> 00:27:32.370
+und es heißt ein
+
+00:27:32.370 --> 00:27:34.010
+bisschen Low-Code,
+
+00:27:34.270 --> 00:27:36.810
+es ist Low-Work
+
+00:27:36.810 --> 00:27:37.830
+und No-Code.
+
+00:27:42.540 --> 00:27:42.760
+Also,
+
+00:27:43.080 --> 00:27:44.040
+welche Fähigkeiten
+
+00:27:44.040 --> 00:27:45.360
+braucht deiner
+
+00:27:45.360 --> 00:27:46.040
+Meinung nach
+
+00:27:46.040 --> 00:27:47.160
+ein Citizen
+
+00:27:47.160 --> 00:27:48.160
+oder
+
+00:27:48.160 --> 00:27:50.080
+Low-Code-Entwickler?
+
+00:27:51.900 --> 00:27:52.340
+Und
+
+00:27:52.340 --> 00:27:54.120
+ist das so?
+
+00:27:55.440 --> 00:27:57.000
+Aus meiner Perspektive
+
+00:27:57.000 --> 00:27:57.820
+ist es so.
+
+00:27:58.040 --> 00:27:58.800
+Als Pro-Coder,
+
+00:27:58.880 --> 00:27:59.600
+das sind die meisten
+
+00:27:59.600 --> 00:28:00.280
+Leute,
+
+00:28:00.480 --> 00:28:01.600
+die posten,
+
+00:28:01.980 --> 00:28:03.040
+arbeitet man vor allem
+
+00:28:03.040 --> 00:28:03.960
+in seiner
+
+00:28:03.960 --> 00:28:05.060
+Umgebung
+
+00:28:05.060 --> 00:28:05.860
+und erhält
+
+00:28:05.860 --> 00:28:07.420
+die Anweisungen,
+
+00:28:07.680 --> 00:28:08.160
+was man
+
+00:28:08.160 --> 00:28:09.160
+bauen soll,
+
+00:28:09.340 --> 00:28:10.580
+aber aus meiner Sicht
+
+00:28:10.580 --> 00:28:11.560
+sind No-Code
+
+00:28:11.560 --> 00:28:13.700
+oder Low-Code-Entwickler
+
+00:28:13.700 --> 00:28:15.100
+näher
+
+00:28:15.100 --> 00:28:16.540
+an den
+
+00:28:16.540 --> 00:28:17.640
+Business-Cases
+
+00:28:17.640 --> 00:28:19.040
+und
+
+00:28:19.040 --> 00:28:20.320
+verstehen diese.
+
+00:28:21.620 --> 00:28:22.120
+Wie siehst du das?
+
+00:28:22.340 --> 00:28:25.550
+Da muss ich dir zustimmen.
+
+00:28:26.850 --> 00:28:27.030
+Also,
+
+00:28:27.130 --> 00:28:27.390
+ich glaube,
+
+00:28:27.490 --> 00:28:28.530
+für Citizen-Developers,
+
+00:28:28.990 --> 00:28:29.850
+ich komme selbst
+
+00:28:29.850 --> 00:28:30.290
+aus der
+
+00:28:30.290 --> 00:28:31.690
+IT-Branche,
+
+00:28:31.850 --> 00:28:32.590
+denken wir oft
+
+00:28:32.590 --> 00:28:33.430
+über Dinge nach,
+
+00:28:33.470 --> 00:28:34.490
+an die Citizen-Developer
+
+00:28:34.490 --> 00:28:35.170
+vielleicht gar nicht
+
+00:28:35.170 --> 00:28:35.950
+denken würden.
+
+00:28:38.390 --> 00:28:38.950
+Aber ich denke,
+
+00:28:39.270 --> 00:28:39.850
+eine Fähigkeit,
+
+00:28:39.990 --> 00:28:40.990
+die Citizen-Developer
+
+00:28:40.990 --> 00:28:41.450
+oder auch
+
+00:28:41.450 --> 00:28:42.010
+Low-Code-
+
+00:28:42.010 --> 00:28:43.350
+No-Code-Entwickler brauchen,
+
+00:28:43.970 --> 00:28:44.910
+ist die Fähigkeit,
+
+00:28:45.070 --> 00:28:45.530
+die Schritte
+
+00:28:45.530 --> 00:28:46.970
+in einem Prozess
+
+00:28:46.970 --> 00:28:47.530
+zu erkennen.
+
+00:28:50.730 --> 00:28:51.330
+Das ist bereits
+
+00:28:51.330 --> 00:28:52.350
+eine gute Grundlage,
+
+00:28:52.610 --> 00:28:53.230
+denn darauf
+
+00:28:53.230 --> 00:28:54.570
+aufbauen kann man
+
+00:28:54.570 --> 00:28:55.610
+anhand der Prozessschritte
+
+00:28:55.610 --> 00:28:56.350
+identifizieren.
+
+00:28:56.750 --> 00:28:57.690
+Welche Workflows
+
+00:28:57.690 --> 00:28:58.790
+benötige ich eigentlich?
+
+00:29:00.730 --> 00:29:01.730
+Welche Art von App
+
+00:29:01.730 --> 00:29:02.490
+sollte ich bauen?
+
+00:29:03.270 --> 00:29:03.950
+Brauchen wir überhaupt
+
+00:29:03.950 --> 00:29:04.270
+eine App?
+
+00:29:05.130 --> 00:29:05.590
+Wissen Sie,
+
+00:29:05.950 --> 00:29:06.590
+denn das alles
+
+00:29:06.590 --> 00:29:08.030
+sind berechtigte Fragen.
+
+00:29:08.030 --> 00:29:09.090
+Es sollte nicht
+
+00:29:09.090 --> 00:29:09.910
+nach dem Motto laufen,
+
+00:29:10.010 --> 00:29:10.790
+nur weil ich Zugriff
+
+00:29:10.790 --> 00:29:11.650
+auf das Tool habe,
+
+00:29:11.890 --> 00:29:12.550
+muss ich es jetzt
+
+00:29:12.550 --> 00:29:13.410
+auch benutzen.
+
+00:29:14.610 --> 00:29:15.870
+Und ich habe das Gefühl,
+
+00:29:15.970 --> 00:29:16.490
+dass die Leute
+
+00:29:16.490 --> 00:29:17.850
+als Co-Pilot
+
+00:29:17.850 --> 00:29:18.890
+und Agents aufkamen,
+
+00:29:18.970 --> 00:29:19.750
+genau diesen Weg
+
+00:29:19.750 --> 00:29:20.270
+einschlugen,
+
+00:29:20.350 --> 00:29:20.790
+nach dem Motto,
+
+00:29:20.850 --> 00:29:21.570
+wir bauen einfach
+
+00:29:21.570 --> 00:29:22.710
+Agents,
+
+00:29:22.870 --> 00:29:23.630
+nur um
+
+00:29:23.630 --> 00:29:24.530
+des Bauens willen,
+
+00:29:24.950 --> 00:29:25.250
+ähm.
+
+00:29:27.090 --> 00:29:27.890
+Aber ich denke,
+
+00:29:28.290 --> 00:29:28.850
+eine wirklich
+
+00:29:28.850 --> 00:29:30.030
+wichtige Fähigkeit
+
+00:29:30.030 --> 00:29:31.330
+für einen Citizen-Developer
+
+00:29:31.330 --> 00:29:31.790
+ist es,
+
+00:29:32.150 --> 00:29:32.950
+einen sehr guten
+
+00:29:32.950 --> 00:29:33.690
+Anwendungsfall
+
+00:29:33.690 --> 00:29:34.330
+im Unternehmen
+
+00:29:34.330 --> 00:29:35.830
+zu identifizieren.
+
+00:29:36.410 --> 00:29:36.690
+Damit,
+
+00:29:37.010 --> 00:29:37.850
+selbst wenn die App
+
+00:29:37.850 --> 00:29:38.910
+nur für den
+
+00:29:38.910 --> 00:29:40.470
+Eigenbedarf gedacht ist,
+
+00:29:40.550 --> 00:29:41.970
+die eigene Arbeitsweise
+
+00:29:41.970 --> 00:29:44.070
+positiv verändert
+
+00:29:44.070 --> 00:29:44.870
+und
+
+00:29:44.870 --> 00:29:46.770
+zeitfrei gesetzt wird,
+
+00:29:47.810 --> 00:29:48.450
+dann hat man
+
+00:29:48.450 --> 00:29:49.370
+wirklich etwas
+
+00:29:49.370 --> 00:29:49.950
+Gutes
+
+00:29:49.950 --> 00:29:50.910
+erreicht.
+
+00:29:53.140 --> 00:29:54.020
+Ich glaube aber auch,
+
+00:29:54.080 --> 00:29:54.600
+dass die Leute
+
+00:29:54.600 --> 00:29:56.060
+die Fähigkeit
+
+00:29:56.060 --> 00:29:56.820
+besitzen sollten,
+
+00:29:56.920 --> 00:29:57.320
+zu wissen,
+
+00:29:57.400 --> 00:29:57.700
+wie man
+
+00:29:57.700 --> 00:29:59.680
+Governance betreibt.
+
+00:30:00.000 --> 00:30:00.180
+Ja,
+
+00:30:01.100 --> 00:30:02.580
+ich halte das
+
+00:30:02.580 --> 00:30:03.160
+für so wichtig,
+
+00:30:03.420 --> 00:30:03.680
+denn
+
+00:30:03.680 --> 00:30:04.900
+manchmal haben wir
+
+00:30:04.900 --> 00:30:05.320
+den Fall,
+
+00:30:05.440 --> 00:30:05.900
+dass Susan
+
+00:30:05.900 --> 00:30:07.680
+aus der Personalabteilung
+
+00:30:07.680 --> 00:30:08.840
+und Claire
+
+00:30:08.840 --> 00:30:09.900
+aus der Finanzabteilung
+
+00:30:09.900 --> 00:30:11.200
+vor einem ähnlichen
+
+00:30:11.200 --> 00:30:11.960
+Szenario stehen.
+
+00:30:13.100 --> 00:30:13.360
+Und
+
+00:30:13.360 --> 00:30:14.020
+bei beide
+
+00:30:14.020 --> 00:30:15.060
+Citizen-Developer sind,
+
+00:30:15.140 --> 00:30:15.580
+gehen sie los
+
+00:30:15.580 --> 00:30:16.160
+und bauen eine App,
+
+00:30:16.240 --> 00:30:16.620
+aber am Ende
+
+00:30:16.620 --> 00:30:17.180
+haben sie vielleicht
+
+00:30:17.180 --> 00:30:17.940
+zwei sehr ähnliche
+
+00:30:17.940 --> 00:30:19.100
+Anwendungen erstellt,
+
+00:30:19.360 --> 00:30:20.200
+Anwendungen erstellt.
+
+00:30:21.560 --> 00:30:22.300
+Mit den richtigen
+
+00:30:22.300 --> 00:30:22.860
+Leitplanken
+
+00:30:22.860 --> 00:30:23.500
+hätten sie das
+
+00:30:23.500 --> 00:30:24.240
+ordnungsgemäße
+
+00:30:24.240 --> 00:30:25.560
+Verfahren durchlaufen
+
+00:30:25.560 --> 00:30:26.480
+und stattdessen
+
+00:30:26.480 --> 00:30:27.680
+gemeinsam an einer App
+
+00:30:27.680 --> 00:30:28.440
+arbeiten können,
+
+00:30:28.560 --> 00:30:29.360
+die beide nutzen,
+
+00:30:29.580 --> 00:30:30.420
+anstatt fast
+
+00:30:30.420 --> 00:30:31.540
+doppelte Anwendungen
+
+00:30:31.540 --> 00:30:32.680
+im System zu haben.
+
+00:30:32.680 --> 00:30:36.920
+Ich glaube
+
+00:30:36.920 --> 00:30:38.120
+ein bisschen.
+
+00:30:38.400 --> 00:30:38.840
+Eigentlich denke ich
+
+00:30:38.840 --> 00:30:39.100
+ein wenig
+
+00:30:39.100 --> 00:30:40.460
+über die Power-Plattform
+
+00:30:40.460 --> 00:30:40.820
+nach.
+
+00:30:41.480 --> 00:30:41.900
+Nach.
+
+00:30:42.340 --> 00:30:42.960
+Sie haben all diese
+
+00:30:42.960 --> 00:30:43.640
+Tools und auch
+
+00:30:43.640 --> 00:30:44.440
+Power BI.
+
+00:30:45.880 --> 00:30:46.800
+Ich weiß nicht,
+
+00:30:46.860 --> 00:30:47.560
+wonach sie suchen,
+
+00:30:47.780 --> 00:30:49.560
+aber welche Rolle
+
+00:30:49.560 --> 00:30:51.000
+spielt ihrer Meinung nach
+
+00:30:51.000 --> 00:30:52.180
+Power Automate
+
+00:30:52.180 --> 00:30:52.640
+auf Dauer?
+
+00:30:54.060 --> 00:30:55.000
+Ich sehe nicht,
+
+00:30:55.080 --> 00:30:55.380
+warum wir
+
+00:30:55.380 --> 00:30:56.100
+Power Automate
+
+00:30:56.100 --> 00:30:56.580
+brauchen.
+
+00:30:57.380 --> 00:30:58.200
+Gibt es irgendeinen
+
+00:30:58.200 --> 00:30:58.620
+Grund dafür?
+
+00:31:00.360 --> 00:31:01.180
+Zu 100%
+
+00:31:01.180 --> 00:31:01.860
+Power Automate
+
+00:31:01.860 --> 00:31:02.300
+ist extrem
+
+00:31:02.300 --> 00:31:03.080
+leistungsfähig.
+
+00:31:03.080 --> 00:31:05.220
+Auch wenn es nicht
+
+00:31:05.220 --> 00:31:06.040
+unbedingt ein Frontend
+
+00:31:06.040 --> 00:31:06.620
+hat, führen wir
+
+00:31:06.620 --> 00:31:07.500
+in Power Automate
+
+00:31:07.500 --> 00:31:08.600
+alles zusammen.
+
+00:31:09.660 --> 00:31:10.100
+Hier lassen wir
+
+00:31:10.100 --> 00:31:10.920
+Systeme miteinander
+
+00:31:10.920 --> 00:31:11.600
+kommunizieren.
+
+00:31:12.600 --> 00:31:13.020
+Es ist wirklich
+
+00:31:13.020 --> 00:31:13.660
+der Klebstoff
+
+00:31:13.660 --> 00:31:14.380
+zwischen allem.
+
+00:31:16.340 --> 00:31:17.280
+Es ermöglicht uns
+
+00:31:17.280 --> 00:31:17.960
+zum Beispiel
+
+00:31:17.960 --> 00:31:19.280
+eingehende E-Mails
+
+00:31:19.280 --> 00:31:19.900
+zu erfassen
+
+00:31:19.900 --> 00:31:21.060
+und deren Inhalte
+
+00:31:21.060 --> 00:31:21.780
+in SharePoint
+
+00:31:21.780 --> 00:31:22.520
+oder OneDrive
+
+00:31:22.520 --> 00:31:23.140
+zu speichern.
+
+00:31:26.060 --> 00:31:26.880
+Power Automate
+
+00:31:26.880 --> 00:31:27.940
+ist also das Tool,
+
+00:31:28.220 --> 00:31:28.620
+das uns
+
+00:31:28.620 --> 00:31:29.700
+bei der
+
+00:31:29.700 --> 00:31:30.820
+Automatisierung
+
+00:31:30.820 --> 00:31:32.180
+alltäglicher Prozesse
+
+00:31:32.180 --> 00:31:32.960
+unterstützt.
+
+00:31:34.100 --> 00:31:34.600
+Es hilft uns
+
+00:31:34.600 --> 00:31:35.340
+dabei Aufgaben
+
+00:31:35.340 --> 00:31:36.280
+von einem Bereich
+
+00:31:36.280 --> 00:31:36.860
+in den anderen
+
+00:31:36.860 --> 00:31:37.780
+zu übertragen.
+
+00:31:38.940 --> 00:31:39.400
+Und ich glaube
+
+00:31:39.400 --> 00:31:39.980
+an den
+
+00:31:39.980 --> 00:31:40.820
+Flow,
+
+00:31:43.330 --> 00:31:43.910
+gerade bei
+
+00:31:43.910 --> 00:31:44.490
+Co-Pilot
+
+00:31:44.490 --> 00:31:45.290
+mit Agents
+
+00:31:45.290 --> 00:31:45.650
+werden
+
+00:31:45.650 --> 00:31:46.810
+Flows
+
+00:31:46.810 --> 00:31:47.250
+besonders
+
+00:31:47.250 --> 00:31:48.210
+leistungsfähig,
+
+00:31:48.430 --> 00:31:49.050
+egal ob es
+
+00:31:49.050 --> 00:31:49.790
+ein einmaliger
+
+00:31:49.790 --> 00:31:50.390
+Workflow
+
+00:31:50.390 --> 00:31:51.210
+oder ein
+
+00:31:51.210 --> 00:31:51.950
+autonomer
+
+00:31:51.950 --> 00:31:52.690
+Prozess
+
+00:31:52.690 --> 00:31:53.390
+ist.
+
+00:31:55.390 --> 00:31:56.390
+Daher glaube ich
+
+00:31:56.390 --> 00:31:56.750
+weiterhin,
+
+00:31:56.910 --> 00:31:57.550
+dass Power Automate
+
+00:31:57.550 --> 00:31:58.110
+sehr relevant
+
+00:31:58.110 --> 00:31:59.090
+bleibt.
+
+00:31:59.890 --> 00:32:00.310
+Es ist wirklich
+
+00:32:00.310 --> 00:32:01.010
+ein enorm mächtiges
+
+00:32:01.010 --> 00:32:01.430
+Werkzeug.
+
+00:32:03.780 --> 00:32:04.560
+Und aus deiner Sicht
+
+00:32:04.560 --> 00:32:05.040
+muss ich sagen,
+
+00:32:05.120 --> 00:32:06.140
+es gibt gute
+
+00:32:06.140 --> 00:32:06.900
+Automatisierung
+
+00:32:06.900 --> 00:32:07.800
+und herausragende
+
+00:32:07.800 --> 00:32:08.640
+Automatisierung.
+
+00:32:10.240 --> 00:32:11.040
+Was ist für dich
+
+00:32:11.040 --> 00:32:11.400
+der Unterschied?
+
+00:32:14.400 --> 00:32:15.200
+Zwischen einer guten
+
+00:32:15.200 --> 00:32:16.280
+und einer herausragenden
+
+00:32:16.280 --> 00:32:17.120
+Automatisierung.
+
+00:32:21.230 --> 00:32:21.890
+Alles klar.
+
+00:32:30.120 --> 00:32:30.660
+Der Unterschied
+
+00:32:30.660 --> 00:32:31.500
+zwischen einer guten
+
+00:32:31.500 --> 00:32:32.720
+und einer herausragenden
+
+00:32:32.720 --> 00:32:33.720
+Automatisierung
+
+00:32:33.720 --> 00:32:34.560
+liegt in der
+
+00:32:34.560 --> 00:32:35.120
+Menge
+
+00:32:35.120 --> 00:32:37.040
+der Aufgaben,
+
+00:32:37.280 --> 00:32:37.740
+die ohne
+
+00:32:37.740 --> 00:32:38.720
+menschliches
+
+00:32:38.720 --> 00:32:39.400
+Eingreifen
+
+00:32:39.400 --> 00:32:40.840
+erledigt werden können.
+
+00:32:43.410 --> 00:32:43.870
+Ich weiß,
+
+00:32:44.210 --> 00:32:45.010
+viele haben Angst,
+
+00:32:45.010 --> 00:32:45.730
+dass ihre Rolle
+
+00:32:45.730 --> 00:32:46.850
+wegfällt,
+
+00:32:47.010 --> 00:32:47.330
+wenn wir
+
+00:32:47.330 --> 00:32:47.930
+Prozesse
+
+00:32:47.930 --> 00:32:49.270
+automatisieren.
+
+00:32:51.790 --> 00:32:52.370
+Viele halten
+
+00:32:52.370 --> 00:32:53.330
+an ihren manuellen
+
+00:32:53.330 --> 00:32:54.250
+Tätigkeiten fest,
+
+00:32:54.330 --> 00:32:55.030
+weil sie befürchten,
+
+00:32:55.190 --> 00:32:56.210
+nach der Automatisierung
+
+00:32:56.210 --> 00:32:57.070
+nicht mehr zu wissen,
+
+00:32:57.190 --> 00:32:58.030
+was sie tun sollen.
+
+00:33:00.630 --> 00:33:00.990
+Aber
+
+00:33:00.990 --> 00:33:02.230
+ich denke,
+
+00:33:02.530 --> 00:33:03.190
+der Unterschied
+
+00:33:03.190 --> 00:33:04.950
+liegt genau darin,
+
+00:33:05.070 --> 00:33:05.570
+ob man
+
+00:33:05.570 --> 00:33:06.870
+das erreichen kann.
+
+00:33:09.980 --> 00:33:10.300
+Wenn man
+
+00:33:10.300 --> 00:33:11.040
+einen Prozess
+
+00:33:11.040 --> 00:33:11.520
+so weit
+
+00:33:11.520 --> 00:33:12.740
+automatisieren kann,
+
+00:33:12.960 --> 00:33:13.820
+dass kein Mensch
+
+00:33:13.820 --> 00:33:14.740
+mehr für diese
+
+00:33:14.740 --> 00:33:15.920
+Routineaufgabe
+
+00:33:15.920 --> 00:33:16.600
+nötig ist,
+
+00:33:16.680 --> 00:33:17.180
+gewinnt man
+
+00:33:17.180 --> 00:33:18.080
+Zeit für andere
+
+00:33:18.080 --> 00:33:18.420
+Dinge,
+
+00:33:19.100 --> 00:33:19.760
+etwa um
+
+00:33:19.760 --> 00:33:20.520
+etwas Neues
+
+00:33:20.520 --> 00:33:21.340
+zu lernen
+
+00:33:21.340 --> 00:33:21.820
+oder
+
+00:33:21.820 --> 00:33:22.780
+sich auf
+
+00:33:22.780 --> 00:33:23.580
+komplexere
+
+00:33:23.580 --> 00:33:24.380
+Nischenthemen
+
+00:33:24.380 --> 00:33:25.500
+zu konzentrieren.
+
+00:33:25.800 --> 00:33:26.220
+O,
+
+00:33:26.600 --> 00:33:27.180
+AS.
+
+00:33:29.160 --> 00:33:29.780
+Für mich ist das
+
+00:33:29.780 --> 00:33:30.260
+der entscheidende
+
+00:33:30.260 --> 00:33:30.960
+Unterschied zwischen
+
+00:33:30.960 --> 00:33:31.460
+einer guten
+
+00:33:31.460 --> 00:33:32.000
+und einer
+
+00:33:32.000 --> 00:33:32.700
+herausragenden
+
+00:33:32.700 --> 00:33:33.500
+Automatisierung.
+
+00:33:34.820 --> 00:33:35.700
+Ich glaube,
+
+00:33:36.080 --> 00:33:37.040
+da gab es ein Zitat.
+
+00:33:37.840 --> 00:33:38.300
+Ich weiß nicht mehr
+
+00:33:38.300 --> 00:33:38.960
+zu 100 Prozent,
+
+00:33:39.080 --> 00:33:40.080
+wie es genau lautete.
+
+00:33:40.680 --> 00:33:41.040
+Ich glaube,
+
+00:33:41.100 --> 00:33:41.500
+die beste
+
+00:33:41.500 --> 00:33:42.660
+Automatisierung
+
+00:33:42.660 --> 00:33:43.040
+ist die,
+
+00:33:43.120 --> 00:33:43.960
+die niemand sieht.
+
+00:33:45.140 --> 00:33:46.020
+So ähnlich
+
+00:33:46.020 --> 00:33:47.100
+lautete es wohl.
+
+00:33:47.400 --> 00:33:47.780
+Aber
+
+00:33:47.780 --> 00:33:48.820
+ich weiß auch
+
+00:33:48.820 --> 00:33:50.000
+nicht mehr von wem
+
+00:33:50.000 --> 00:33:50.680
+genau,
+
+00:33:51.220 --> 00:33:53.000
+wie beim Thema
+
+00:33:53.000 --> 00:33:53.620
+Apps
+
+00:33:53.620 --> 00:33:55.780
+der Stimme
+
+00:33:55.780 --> 00:33:56.680
+erstellen,
+
+00:33:57.460 --> 00:33:57.800
+äh,
+
+00:33:58.140 --> 00:33:58.880
+Uren erstellen.
+
+00:34:01.180 --> 00:34:01.700
+Glaubst du,
+
+00:34:01.980 --> 00:34:02.680
+wir sind wirklich
+
+00:34:02.680 --> 00:34:03.940
+bereit dafür
+
+00:34:03.940 --> 00:34:04.440
+oder
+
+00:34:04.440 --> 00:34:06.100
+funktioniert das
+
+00:34:06.100 --> 00:34:06.420
+schon?
+
+00:34:08.510 --> 00:34:08.870
+Ich sage,
+
+00:34:08.990 --> 00:34:09.170
+okay,
+
+00:34:09.650 --> 00:34:10.430
+ich kenne keine
+
+00:34:10.430 --> 00:34:11.050
+Power Apps
+
+00:34:11.050 --> 00:34:11.330
+oder
+
+00:34:11.330 --> 00:34:12.710
+Co-Pilot Studio.
+
+00:34:13.130 --> 00:34:13.970
+Ich sage einfach,
+
+00:34:14.050 --> 00:34:14.970
+ich habe dieses Ziel.
+
+00:34:16.290 --> 00:34:16.710
+Bitte, bitte
+
+00:34:16.710 --> 00:34:17.250
+erstell mir das.
+
+00:34:21.860 --> 00:34:22.340
+Entschuldigung,
+
+00:34:22.420 --> 00:34:22.940
+was war die Frage
+
+00:34:22.940 --> 00:34:23.380
+zu Apps?
+
+00:34:23.380 --> 00:34:24.580
+Die Frage ist,
+
+00:34:27.420 --> 00:34:27.660
+sollten,
+
+00:34:27.920 --> 00:34:28.840
+sind wir in einer Zeit,
+
+00:34:28.960 --> 00:34:29.620
+in der wir zu einem
+
+00:34:29.620 --> 00:34:30.300
+Tool sagen können,
+
+00:34:30.380 --> 00:34:31.220
+erstelle mir mein Ziel.
+
+00:34:31.340 --> 00:34:32.660
+Das mache ich sicherlich,
+
+00:34:32.740 --> 00:34:33.580
+das ist mein Ziel.
+
+00:34:34.140 --> 00:34:34.400
+Bitte,
+
+00:34:34.640 --> 00:34:35.280
+mach es.
+
+00:34:36.720 --> 00:34:37.800
+Sind wir dafür bereit
+
+00:34:37.800 --> 00:34:38.560
+oder sind die Tools
+
+00:34:38.560 --> 00:34:39.200
+dafür bereit
+
+00:34:39.200 --> 00:34:39.900
+oder haben wir noch
+
+00:34:39.900 --> 00:34:40.380
+ein wenig
+
+00:34:40.380 --> 00:34:42.340
+mehr harte Arbeit
+
+00:34:42.340 --> 00:34:43.100
+vor uns?
+
+00:34:43.100 --> 00:34:47.720
+100 Prozent.
+
+00:34:47.820 --> 00:34:47.980
+Also,
+
+00:34:48.620 --> 00:34:49.120
+ich denke,
+
+00:34:49.200 --> 00:34:49.800
+die Tools sind
+
+00:34:49.800 --> 00:34:50.720
+in diesem Stadium
+
+00:34:50.720 --> 00:34:51.360
+ziemlich gut,
+
+00:34:51.420 --> 00:34:52.100
+wenn es darum geht,
+
+00:34:52.180 --> 00:34:52.560
+zu sagen,
+
+00:34:52.660 --> 00:34:53.500
+das ist ungefähr das,
+
+00:34:53.580 --> 00:34:54.540
+was ich erreichen möchte.
+
+00:34:54.960 --> 00:34:56.500
+Und ich habe gesehen,
+
+00:34:56.660 --> 00:34:57.460
+dass es besser ist,
+
+00:34:57.520 --> 00:34:58.180
+eine KI mit
+
+00:34:58.180 --> 00:34:59.380
+kleinen
+
+00:34:59.380 --> 00:35:00.680
+Informationshäppchen
+
+00:35:00.680 --> 00:35:01.260
+zu füttern,
+
+00:35:01.820 --> 00:35:02.560
+anstatt mit einer
+
+00:35:02.560 --> 00:35:02.960
+riesigen
+
+00:35:02.960 --> 00:35:03.920
+Anforderungsliste.
+
+00:35:06.370 --> 00:35:06.910
+Wenn wir also
+
+00:35:06.910 --> 00:35:07.550
+typischerweise
+
+00:35:07.550 --> 00:35:08.570
+an den Entwicklungsbereich
+
+00:35:08.570 --> 00:35:08.950
+denken,
+
+00:35:09.150 --> 00:35:09.670
+würden wir eine
+
+00:35:09.670 --> 00:35:11.010
+Anforderungsspezifikation
+
+00:35:11.010 --> 00:35:11.390
+bekommen.
+
+00:35:11.810 --> 00:35:12.430
+Und aufgrund
+
+00:35:12.430 --> 00:35:13.790
+unserer menschlichen
+
+00:35:13.790 --> 00:35:14.590
+Denkfähigkeit
+
+00:35:14.590 --> 00:35:15.450
+können wir das Dokument
+
+00:35:15.450 --> 00:35:16.190
+lesen und sagen,
+
+00:35:16.310 --> 00:35:16.490
+okay,
+
+00:35:16.490 --> 00:35:17.050
+ich glaube,
+
+00:35:17.130 --> 00:35:17.510
+ich habe es gut
+
+00:35:17.510 --> 00:35:17.970
+verstanden.
+
+00:35:18.210 --> 00:35:19.510
+Aber wenn nicht,
+
+00:35:19.590 --> 00:35:20.430
+gehe ich zu der Person,
+
+00:35:20.510 --> 00:35:21.090
+die das Dokument
+
+00:35:21.090 --> 00:35:21.970
+erstellt hat und stelle
+
+00:35:21.970 --> 00:35:22.770
+weitere Fragen,
+
+00:35:22.950 --> 00:35:24.090
+um Klarheit zu bekommen,
+
+00:35:24.450 --> 00:35:25.930
+bevor ich einfach
+
+00:35:25.930 --> 00:35:26.590
+loslege.
+
+00:35:29.140 --> 00:35:29.780
+Und ich denke,
+
+00:35:29.860 --> 00:35:30.400
+das ist im Moment
+
+00:35:30.400 --> 00:35:31.340
+der Unterschied bei KI.
+
+00:35:31.480 --> 00:35:31.900
+Wir geben ihr
+
+00:35:31.900 --> 00:35:32.860
+Informationen und sie sagt,
+
+00:35:32.960 --> 00:35:33.660
+oh, ich verstehe genau,
+
+00:35:33.720 --> 00:35:34.260
+was du meinst.
+
+00:35:34.320 --> 00:35:35.280
+Und dann geht sie hin
+
+00:35:35.280 --> 00:35:35.880
+und baut etwas,
+
+00:35:36.020 --> 00:35:36.800
+aber sie hat nicht ganz
+
+00:35:36.800 --> 00:35:37.460
+genau verstanden,
+
+00:35:37.560 --> 00:35:38.200
+was man meint,
+
+00:35:38.380 --> 00:35:39.900
+weil es immer noch
+
+00:35:39.900 --> 00:35:41.320
+nur ein Sprachmodell ist,
+
+00:35:41.340 --> 00:35:42.100
+das gelernt hat.
+
+00:35:43.240 --> 00:35:44.120
+Es sucht nach der
+
+00:35:44.120 --> 00:35:45.080
+besten Wahrscheinlichkeit,
+
+00:35:45.160 --> 00:35:46.080
+um sie dir zu präsentieren,
+
+00:35:46.180 --> 00:35:46.720
+aber es hat einfach
+
+00:35:46.720 --> 00:35:47.260
+etwas gemacht,
+
+00:35:47.340 --> 00:35:47.880
+ohne Fragen zu
+
+00:35:47.880 --> 00:35:48.100
+stellen.
+
+00:35:49.420 --> 00:35:50.320
+Ich habe jedoch
+
+00:35:50.320 --> 00:35:51.200
+bei den neuesten
+
+00:35:51.200 --> 00:35:51.500
+Modellen,
+
+00:35:51.560 --> 00:35:52.420
+die veröffentlicht wurden,
+
+00:35:52.700 --> 00:35:52.980
+gesehen,
+
+00:35:53.100 --> 00:35:53.780
+dass es tatsächlich
+
+00:35:53.780 --> 00:35:54.240
+anfängt,
+
+00:35:54.700 --> 00:35:55.580
+genau das zu tun,
+
+00:35:55.860 --> 00:35:56.340
+wie ein Mensch,
+
+00:35:56.520 --> 00:35:57.340
+der nachfragen würde,
+
+00:35:57.600 --> 00:35:58.660
+wenn etwas unklar ist.
+
+00:36:00.340 --> 00:36:01.240
+Ich sehe das oft
+
+00:36:01.240 --> 00:36:01.780
+bei der KI,
+
+00:36:01.900 --> 00:36:02.860
+dass sie sicherstellen will,
+
+00:36:02.940 --> 00:36:04.080
+dass sie versteht,
+
+00:36:04.140 --> 00:36:04.920
+was man verlangt
+
+00:36:04.920 --> 00:36:05.500
+und dann stellt sie
+
+00:36:05.500 --> 00:36:06.420
+tatsächlich einige
+
+00:36:06.420 --> 00:36:07.080
+Fragen,
+
+00:36:07.140 --> 00:36:08.080
+die man beantworten muss,
+
+00:36:08.160 --> 00:36:08.660
+fast um sich
+
+00:36:08.660 --> 00:36:09.340
+abzusichern,
+
+00:36:09.720 --> 00:36:10.680
+aber das ist
+
+00:36:10.680 --> 00:36:11.700
+nicht immer der Fall.
+
+00:36:11.700 --> 00:36:14.200
+es verbessert sich.
+
+00:36:14.200 --> 00:36:14.520
+Es verbessert sich also
+
+00:36:14.520 --> 00:36:15.420
+definitiv.
+
+00:36:15.760 --> 00:36:16.460
+Ich würde nicht sagen,
+
+00:36:16.520 --> 00:36:17.340
+dass es schon so weit ist,
+
+00:36:17.480 --> 00:36:18.480
+dass man bequem sagen kann,
+
+00:36:18.560 --> 00:36:18.940
+das ist es,
+
+00:36:19.000 --> 00:36:20.000
+was ich will
+
+00:36:20.000 --> 00:36:20.800
+und es erscheint sofort
+
+00:36:20.800 --> 00:36:21.560
+das, was man wollte
+
+00:36:21.560 --> 00:36:22.680
+und man denkt von Anfang an,
+
+00:36:22.700 --> 00:36:23.880
+das ist fantastisch.
+
+00:36:23.880 --> 00:36:27.280
+Es gibt noch Arbeit,
+
+00:36:27.400 --> 00:36:28.700
+die erledigt werden muss,
+
+00:36:28.800 --> 00:36:29.200
+aber ich denke,
+
+00:36:29.320 --> 00:36:30.560
+je mehr wir mit KI spielen
+
+00:36:30.560 --> 00:36:31.860
+und je mehr sie lernt,
+
+00:36:31.940 --> 00:36:33.280
+wonach wir suchen,
+
+00:36:33.520 --> 00:36:34.820
+desto besser wird es
+
+00:36:34.820 --> 00:36:35.780
+definitiv werden.
+
+00:36:38.660 --> 00:36:39.180
+Ja, tatsächlich
+
+00:36:39.180 --> 00:36:40.460
+habe ich ein Experiment gemacht.
+
+00:36:40.980 --> 00:36:45.160
+Ich habe versucht,
+
+00:36:45.240 --> 00:36:45.860
+den am schlimmsten
+
+00:36:45.860 --> 00:36:47.300
+halluzinierenden Co-Piloten
+
+00:36:47.300 --> 00:36:48.800
+aller Zeiten zu bauen.
+
+00:36:49.980 --> 00:36:50.760
+Ich nenne ihn Trumpify.
+
+00:36:53.100 --> 00:36:53.860
+Und ja,
+
+00:36:53.860 --> 00:36:54.560
+also ich habe
+
+00:36:54.560 --> 00:36:59.600
+ein anderes Produkt,
+
+00:36:59.720 --> 00:37:00.540
+eine andere Entwicklung,
+
+00:37:00.800 --> 00:37:01.360
+die eine Menge
+
+00:37:01.360 --> 00:37:02.740
+realistischer
+
+00:37:02.740 --> 00:37:08.960
+Tenants erstellt
+
+00:37:08.960 --> 00:37:09.820
+und dann nimmt Trumpify
+
+00:37:09.820 --> 00:37:11.560
+das Schlechteste
+
+00:37:11.560 --> 00:37:12.520
+von allem.
+
+00:37:12.740 --> 00:37:13.340
+Also habe ich versucht,
+
+00:37:13.520 --> 00:37:14.360
+den schlechtesten
+
+00:37:14.360 --> 00:37:15.860
+Co-Pilot aller Zeiten
+
+00:37:15.860 --> 00:37:16.340
+zu bekommen.
+
+00:37:19.040 --> 00:37:19.480
+Was ist passiert?
+
+00:37:21.830 --> 00:37:22.530
+Aber ja,
+
+00:37:22.690 --> 00:37:23.110
+ich denke,
+
+00:37:24.090 --> 00:37:24.870
+wenn man ein wenig
+
+00:37:24.870 --> 00:37:26.770
+in die Zukunft blickt
+
+00:37:26.770 --> 00:37:27.350
+und ich weiß,
+
+00:37:27.430 --> 00:37:28.090
+du bist MVP,
+
+00:37:28.430 --> 00:37:29.630
+also bist du etwas eingeschränkt,
+
+00:37:29.710 --> 00:37:30.350
+uns zu sagen,
+
+00:37:30.610 --> 00:37:31.610
+was du weißt,
+
+00:37:31.610 --> 00:37:32.510
+wo siehst du die
+
+00:37:32.510 --> 00:37:34.190
+Power-Plattform
+
+00:37:34.190 --> 00:37:36.010
+im nächsten Jahr?
+
+00:37:39.620 --> 00:37:40.920
+Wow, im nächsten Jahr.
+
+00:37:40.920 --> 00:37:42.080
+Meine Güte,
+
+00:37:42.140 --> 00:37:43.040
+das ist ein ziemlicher Blick
+
+00:37:43.040 --> 00:37:43.660
+in die Zukunft.
+
+00:37:46.380 --> 00:37:46.960
+Nun, basierend
+
+00:37:46.960 --> 00:37:47.240
+auf dem,
+
+00:37:47.320 --> 00:37:47.740
+was wir wissen
+
+00:37:47.740 --> 00:37:48.420
+und was ich bisher
+
+00:37:48.420 --> 00:37:49.140
+in Veröffentlichungen
+
+00:37:49.140 --> 00:37:49.780
+gesehen habe,
+
+00:37:49.900 --> 00:37:50.000
+oder?
+
+00:37:50.440 --> 00:37:53.140
+Denn ich denke
+
+00:37:53.140 --> 00:37:53.940
+definitiv,
+
+00:37:54.440 --> 00:37:55.240
+dass Code-Apps
+
+00:37:55.240 --> 00:37:56.340
+die Zukunft sind.
+
+00:38:00.250 --> 00:38:01.330
+Und ich bin tatsächlich
+
+00:38:01.330 --> 00:38:02.170
+sehr neugierig,
+
+00:38:02.310 --> 00:38:03.730
+wie das,
+
+00:38:03.850 --> 00:38:05.110
+das Infrastruktur-Layout
+
+00:38:05.110 --> 00:38:06.030
+verändern wird
+
+00:38:06.030 --> 00:38:07.530
+und wie wir unterscheiden,
+
+00:38:07.710 --> 00:38:09.370
+ob dies etwas
+
+00:38:09.370 --> 00:38:10.150
+sein sollte,
+
+00:38:11.650 --> 00:38:12.230
+wo jemand,
+
+00:38:12.430 --> 00:38:13.910
+denn ich glaube,
+
+00:38:13.970 --> 00:38:14.590
+das ist für mich
+
+00:38:14.590 --> 00:38:15.610
+im Moment auch der Punkt,
+
+00:38:15.710 --> 00:38:16.950
+an dem ich nicht unbedingt weiß,
+
+00:38:17.070 --> 00:38:18.270
+wie ich die Benutzer
+
+00:38:18.270 --> 00:38:18.930
+anleiten soll.
+
+00:38:21.140 --> 00:38:22.340
+Es wird wirklich davon abhängen,
+
+00:38:22.380 --> 00:38:22.860
+was sie brauchen,
+
+00:38:22.980 --> 00:38:23.780
+denn wenn ich mir ansehe,
+
+00:38:23.860 --> 00:38:24.900
+was Co-Pilot derzeit
+
+00:38:24.900 --> 00:38:26.060
+mit Agenten leisten kann
+
+00:38:26.060 --> 00:38:27.480
+und wenn man MCP-Dienste hat,
+
+00:38:27.560 --> 00:38:28.120
+bei denen jemand
+
+00:38:28.120 --> 00:38:29.040
+in natürlicher Sprache
+
+00:38:29.040 --> 00:38:29.620
+sagen kann,
+
+00:38:32.550 --> 00:38:33.050
+hey, nehmen wir an,
+
+00:38:33.070 --> 00:38:34.050
+du hast ein System gebaut,
+
+00:38:34.130 --> 00:38:35.030
+das ein Ideensystem ist,
+
+00:38:35.070 --> 00:38:35.830
+damit jemand Ideen
+
+00:38:35.830 --> 00:38:36.590
+festhalten kann.
+
+00:38:38.820 --> 00:38:39.760
+Die Leute brauchen nicht mehr
+
+00:38:39.760 --> 00:38:40.200
+wirklich eine
+
+00:38:40.200 --> 00:38:41.480
+formularbasierte Eingabe.
+
+00:38:43.480 --> 00:38:44.220
+Sie könnten einfach
+
+00:38:44.220 --> 00:38:44.940
+zum Agenten gehen
+
+00:38:44.940 --> 00:38:45.320
+und sagen,
+
+00:38:45.400 --> 00:38:46.280
+ich habe diese Idee,
+
+00:38:46.720 --> 00:38:47.440
+kannst du mir helfen,
+
+00:38:47.540 --> 00:38:48.300
+sie zu erfassen?
+
+00:38:49.580 --> 00:38:50.820
+Und weil der MCP-Dienst
+
+00:38:50.820 --> 00:38:51.900
+so leistungsfähig ist,
+
+00:38:51.980 --> 00:38:53.460
+kennt er die Datenstruktur.
+
+00:38:54.820 --> 00:38:55.300
+Also sagt er,
+
+00:38:55.380 --> 00:38:55.540
+okay,
+
+00:38:55.660 --> 00:38:56.400
+das sind die Felder,
+
+00:38:56.500 --> 00:38:57.400
+nach denen ich suche.
+
+00:38:58.460 --> 00:38:59.520
+Kannst du mir also helfen,
+
+00:38:59.660 --> 00:39:01.420
+diese Details anzugeben,
+
+00:39:01.640 --> 00:39:02.460
+damit er die Details
+
+00:39:02.460 --> 00:39:03.100
+in das Formular
+
+00:39:03.100 --> 00:39:04.060
+eintragen kann?
+
+00:39:05.460 --> 00:39:05.940
+Denke also,
+
+00:39:06.220 --> 00:39:06.760
+in Zukunft,
+
+00:39:06.880 --> 00:39:08.100
+ich bin gespannt darauf,
+
+00:39:09.100 --> 00:39:10.620
+wie das aussehen wird.
+
+00:39:12.220 --> 00:39:13.160
+Werden wir weiterhin
+
+00:39:13.160 --> 00:39:14.280
+Details oder Informationen
+
+00:39:14.280 --> 00:39:15.140
+in einer echten
+
+00:39:15.140 --> 00:39:16.460
+Benutzeroberfläche eingeben
+
+00:39:16.460 --> 00:39:17.300
+oder wird es zu einer
+
+00:39:17.300 --> 00:39:18.260
+natürlichen Unterhaltung?
+
+00:39:18.260 --> 00:39:21.130
+Fast so wie bei Iron Man,
+
+00:39:21.190 --> 00:39:21.770
+wo er einfach sagt,
+
+00:39:21.850 --> 00:39:23.210
+Jarvis füge das für mich hinzu
+
+00:39:23.210 --> 00:39:24.910
+oder nimm mich auf.
+
+00:39:26.030 --> 00:39:26.510
+Oder?
+
+00:39:28.640 --> 00:39:29.000
+Ja,
+
+00:39:29.060 --> 00:39:29.660
+wirklich lustig.
+
+00:39:30.340 --> 00:39:31.200
+Ich habe ein Jarvis
+
+00:39:31.200 --> 00:39:32.160
+für Co-Pilot
+
+00:39:32.160 --> 00:39:33.280
+auf meinem PC gebaut.
+
+00:39:37.410 --> 00:39:38.470
+Vielleicht etwas mehr
+
+00:39:38.470 --> 00:39:39.390
+dazu hier.
+
+00:39:42.060 --> 00:39:42.300
+Also,
+
+00:39:42.740 --> 00:39:43.640
+in den meisten
+
+00:39:43.640 --> 00:39:47.960
+Podcast-Episoden
+
+00:39:47.960 --> 00:39:48.580
+habe ich eine
+
+00:39:48.580 --> 00:39:49.420
+Schnellfeuerrunde.
+
+00:39:50.180 --> 00:39:50.800
+Ich stelle dir
+
+00:39:50.800 --> 00:39:51.440
+ein paar Fragen
+
+00:39:51.440 --> 00:39:53.040
+und du sagst das Erste,
+
+00:39:53.260 --> 00:39:54.880
+was dir in den Sinn kommt.
+
+00:39:55.380 --> 00:39:55.860
+Bist du bereit?
+
+00:39:55.860 --> 00:39:58.040
+Ich bin bereit.
+
+00:39:59.620 --> 00:40:00.420
+Lieblingspodcast im Moment?
+
+00:40:03.720 --> 00:40:04.120
+Codex.
+
+00:40:05.120 --> 00:40:06.300
+Eine Microsoft-Funktion,
+
+00:40:06.400 --> 00:40:07.160
+von der mehr Leute
+
+00:40:07.160 --> 00:40:07.840
+wissen sollten?
+
+00:40:14.160 --> 00:40:14.760
+Ich würde sagen,
+
+00:40:14.820 --> 00:40:15.760
+die Windows- und Punkt-Taste,
+
+00:40:15.860 --> 00:40:16.320
+damit wir schnell
+
+00:40:16.320 --> 00:40:17.480
+Emojis hinzufügen können.
+
+00:40:17.700 --> 00:40:17.940
+Imon.
+
+00:40:19.600 --> 00:40:20.620
+Eine Automatisierung,
+
+00:40:20.820 --> 00:40:21.560
+die jeder in seiner Firma
+
+00:40:21.560 --> 00:40:22.260
+aufbauen sollte?
+
+00:40:25.640 --> 00:40:26.680
+Die Automatisierung
+
+00:40:26.680 --> 00:40:27.480
+der Zeiterfassung?
+
+00:40:30.180 --> 00:40:30.720
+Kaffee, Tee
+
+00:40:30.720 --> 00:40:31.140
+oder anderes
+
+00:40:31.140 --> 00:40:31.880
+beim Programmieren?
+
+00:40:36.900 --> 00:40:37.320
+Dafür okay.
+
+00:40:37.320 --> 00:40:38.660
+Die am meisten
+
+00:40:38.660 --> 00:40:39.960
+unterschätzte Produktivitätsgewohnheit?
+
+00:40:43.430 --> 00:40:45.030
+Unterschätzte Produktivitätsgewohnheit.
+
+00:40:45.690 --> 00:40:46.250
+Meine Güte.
+
+00:40:47.530 --> 00:40:47.730
+Glaube,
+
+00:40:47.770 --> 00:40:49.030
+eine fünfminütige Pause machen,
+
+00:40:49.170 --> 00:40:49.630
+aufstehen,
+
+00:40:49.750 --> 00:40:50.290
+herumlaufen
+
+00:40:50.290 --> 00:40:51.030
+und zurückkommen
+
+00:40:51.030 --> 00:40:51.790
+und zurückkommen.
+
+00:40:53.730 --> 00:40:54.450
+Das beste Gericht
+
+00:40:54.450 --> 00:40:55.070
+in Neuseeland?
+
+00:40:58.010 --> 00:40:58.690
+Das beste Gericht
+
+00:40:58.690 --> 00:40:59.110
+in Neuseeland?
+
+00:41:00.550 --> 00:41:01.430
+Ich habe keine Ahnung.
+
+00:41:02.350 --> 00:41:02.890
+Fisch und Chips.
+
+00:41:02.890 --> 00:41:05.710
+Ein Technologietrend,
+
+00:41:05.770 --> 00:41:06.770
+den du genau beobachtest?
+
+00:41:10.740 --> 00:41:11.720
+Als Technologietrend
+
+00:41:11.720 --> 00:41:12.400
+würde ich
+
+00:41:12.400 --> 00:41:15.080
+autonome Agenten
+
+00:41:15.080 --> 00:41:15.760
+sagen.
+
+00:41:18.440 --> 00:41:19.020
+Wenn Microsoft
+
+00:41:19.020 --> 00:41:19.700
+zu dir käme
+
+00:41:19.700 --> 00:41:20.420
+und sagte,
+
+00:41:20.780 --> 00:41:21.640
+wir geben dir
+
+00:41:21.640 --> 00:41:22.280
+das ganze Geld,
+
+00:41:22.420 --> 00:41:22.760
+die Zeit
+
+00:41:22.760 --> 00:41:23.260
+und die Leute,
+
+00:41:23.400 --> 00:41:25.260
+die du brauchst,
+
+00:41:25.600 --> 00:41:27.980
+welches Produkt
+
+00:41:27.980 --> 00:41:29.040
+würdest du
+
+00:41:29.040 --> 00:41:29.900
+bauen?
+
+00:41:33.360 --> 00:41:33.680
+Etwas,
+
+00:41:33.780 --> 00:41:34.480
+das mir genug Geld
+
+00:41:34.480 --> 00:41:34.900
+einbringt,
+
+00:41:34.960 --> 00:41:35.500
+sodass ich nie
+
+00:41:35.500 --> 00:41:36.480
+wieder arbeiten muss?
+
+00:41:43.920 --> 00:41:44.480
+Gibt es eine App
+
+00:41:44.480 --> 00:41:44.940
+oder ein Tool,
+
+00:41:45.040 --> 00:41:45.540
+ohne dass du nicht
+
+00:41:45.540 --> 00:41:46.000
+leben kannst?
+
+00:41:48.920 --> 00:41:49.360
+Im Moment
+
+00:41:49.360 --> 00:41:50.220
+muss es Power Apps
+
+00:41:50.220 --> 00:41:50.640
+sein?
+
+00:41:51.060 --> 00:41:51.340
+Sein.
+
+00:41:54.920 --> 00:41:55.340
+Wenn du nicht
+
+00:41:55.340 --> 00:41:55.800
+in der Technik
+
+00:41:55.800 --> 00:41:56.360
+arbeiten würdest,
+
+00:41:56.560 --> 00:41:57.680
+was würdest du tun?
+
+00:42:00.500 --> 00:42:00.980
+Meeresbiologie.
+
+00:42:03.630 --> 00:42:04.270
+Also um,
+
+00:42:05.070 --> 00:42:05.250
+ja,
+
+00:42:05.370 --> 00:42:06.350
+lass uns ein bisschen
+
+00:42:06.350 --> 00:42:07.250
+persönlicher werden
+
+00:42:07.250 --> 00:42:08.930
+und über die
+
+00:42:08.930 --> 00:42:09.950
+gehörlosen Kultur,
+
+00:42:10.170 --> 00:42:10.690
+Gemeinschaft
+
+00:42:10.690 --> 00:42:11.570
+und Kreativität
+
+00:42:11.570 --> 00:42:11.990
+sprechen.
+
+00:42:14.270 --> 00:42:14.790
+Um,
+
+00:42:15.030 --> 00:42:15.290
+ich sehe,
+
+00:42:15.410 --> 00:42:15.690
+du bringst
+
+00:42:15.690 --> 00:42:16.430
+viel Persönlichkeit,
+
+00:42:16.590 --> 00:42:17.310
+Glaubwürdigkeit
+
+00:42:17.310 --> 00:42:18.310
+und Kreativität
+
+00:42:18.310 --> 00:42:19.330
+in die Tech-Community
+
+00:42:19.330 --> 00:42:19.930
+ein.
+
+00:42:22.220 --> 00:42:22.860
+Warum machst du
+
+00:42:22.860 --> 00:42:23.560
+das so sehr?
+
+00:42:28.100 --> 00:42:28.580
+Ja,
+
+00:42:28.660 --> 00:42:29.420
+ich liebe es absolut,
+
+00:42:29.540 --> 00:42:30.100
+in der Community
+
+00:42:30.100 --> 00:42:30.740
+zu arbeiten
+
+00:42:30.740 --> 00:42:31.980
+und um,
+
+00:42:32.300 --> 00:42:33.580
+ich bin Teil
+
+00:42:33.580 --> 00:42:34.420
+der Johannesburg
+
+00:42:34.420 --> 00:42:35.540
+Microsoft Developer
+
+00:42:35.540 --> 00:42:36.100
+User Group
+
+00:42:36.100 --> 00:42:37.060
+sowie der Johannesburg
+
+00:42:37.060 --> 00:42:37.900
+um Power Platform
+
+00:42:37.900 --> 00:42:38.500
+User Group.
+
+00:42:40.160 --> 00:42:41.320
+Und dann bin ich auch
+
+00:42:41.320 --> 00:42:42.220
+aktiv an allen
+
+00:42:42.220 --> 00:42:42.940
+Tech-Communities
+
+00:42:42.940 --> 00:42:43.440
+beteiligt,
+
+00:42:43.520 --> 00:42:44.520
+die lokal verfügbar
+
+00:42:44.520 --> 00:42:44.720
+sind,
+
+00:42:44.800 --> 00:42:45.220
+weil ich glaube,
+
+00:42:45.340 --> 00:42:46.660
+dass die Studenten
+
+00:42:46.660 --> 00:42:47.840
+unsere Zukunft sind
+
+00:42:47.840 --> 00:42:48.760
+und wir sie mit
+
+00:42:48.760 --> 00:42:50.080
+den notwendigen Tools
+
+00:42:50.080 --> 00:42:50.900
+und Informationen
+
+00:42:50.900 --> 00:42:51.960
+ausstatten müssen,
+
+00:42:52.260 --> 00:42:52.980
+damit sie die Tools
+
+00:42:52.980 --> 00:42:53.960
+der Zukunft bauen können.
+
+00:42:53.960 --> 00:42:59.630
+Und was denkst du
+
+00:42:59.630 --> 00:43:00.550
+für Leute,
+
+00:43:00.790 --> 00:43:01.430
+die, sagen wir,
+
+00:43:01.570 --> 00:43:02.070
+ganz neu
+
+00:43:02.070 --> 00:43:03.310
+im Microsoft-Ökosystem
+
+00:43:03.310 --> 00:43:03.630
+sind?
+
+00:43:05.170 --> 00:43:06.510
+Wie sollten sie,
+
+00:43:06.610 --> 00:43:07.070
+ja,
+
+00:43:09.890 --> 00:43:10.410
+in die Szene
+
+00:43:10.410 --> 00:43:11.050
+einsteigen
+
+00:43:11.050 --> 00:43:11.390
+und Teil
+
+00:43:11.390 --> 00:43:11.990
+der Gemeinschaft
+
+00:43:11.990 --> 00:43:12.290
+werden?
+
+00:43:14.750 --> 00:43:15.110
+Zu 100
+
+00:43:15.110 --> 00:43:16.570
+die zwei Orte,
+
+00:43:16.670 --> 00:43:17.150
+an denen wir sehr
+
+00:43:17.150 --> 00:43:17.710
+aktiv sind,
+
+00:43:17.950 --> 00:43:18.610
+sind offensichtlich
+
+00:43:18.610 --> 00:43:19.430
+meetup.com
+
+00:43:19.430 --> 00:43:20.010
+und LinkedIn.
+
+00:43:21.570 --> 00:43:22.570
+Aber ich würde auch
+
+00:43:22.570 --> 00:43:23.190
+sagen,
+
+00:43:23.310 --> 00:43:24.210
+Mundpropaganda.
+
+00:43:25.810 --> 00:43:26.530
+Manchmal sehe ich,
+
+00:43:26.630 --> 00:43:27.230
+dass viele Leute
+
+00:43:27.230 --> 00:43:28.370
+so in ihrer täglichen
+
+00:43:28.370 --> 00:43:29.250
+Arbeit feststecken,
+
+00:43:29.390 --> 00:43:29.750
+dass sie nicht
+
+00:43:29.750 --> 00:43:30.330
+wirklich schauen,
+
+00:43:30.670 --> 00:43:30.870
+hey,
+
+00:43:31.170 --> 00:43:31.910
+gibt es eine
+
+00:43:31.910 --> 00:43:33.110
+Community
+
+00:43:33.110 --> 00:43:33.710
+für das,
+
+00:43:33.790 --> 00:43:34.350
+was ich mache?
+
+00:43:34.350 --> 00:43:37.310
+und ich glaube,
+
+00:43:37.410 --> 00:43:37.830
+für diejenigen,
+
+00:43:37.950 --> 00:43:38.190
+die in den
+
+00:43:38.190 --> 00:43:39.070
+Microsoft-Tech-Bereich
+
+00:43:39.070 --> 00:43:40.030
+einsteigen oder nicht
+
+00:43:40.030 --> 00:43:40.330
+nur in den
+
+00:43:40.330 --> 00:43:41.150
+Microsoft-Tech-Bereich,
+
+00:43:41.230 --> 00:43:41.470
+glaube ich,
+
+00:43:41.510 --> 00:43:42.090
+dass viele Leute
+
+00:43:42.090 --> 00:43:43.130
+den Wert unterschätzen,
+
+00:43:43.210 --> 00:43:43.690
+den jemand hat,
+
+00:43:43.730 --> 00:43:45.190
+der wirklich gut in Excel
+
+00:43:45.190 --> 00:43:45.730
+ist oder jemand,
+
+00:43:45.850 --> 00:43:46.430
+der wirklich gut in
+
+00:43:46.430 --> 00:43:46.710
+Word,
+
+00:43:46.830 --> 00:43:47.910
+PowerPoint oder sogar
+
+00:43:47.910 --> 00:43:48.590
+Outlook ist,
+
+00:43:48.710 --> 00:43:52.910
+da ich glaube,
+
+00:43:52.970 --> 00:43:53.790
+die Leute unterschätzen,
+
+00:43:53.910 --> 00:43:54.710
+wie wertvoll ihr Wissen
+
+00:43:54.710 --> 00:43:55.450
+ist und wie viel sie
+
+00:43:55.450 --> 00:43:56.370
+anderen beibringen können.
+
+00:43:58.150 --> 00:43:58.830
+Vielleicht nutzen sie
+
+00:43:58.830 --> 00:43:59.890
+Outlook auf eine Weise,
+
+00:44:00.050 --> 00:44:01.230
+die mir als IT-Fachkraft
+
+00:44:01.230 --> 00:44:02.210
+gar nicht bekannt ist
+
+00:44:02.210 --> 00:44:03.110
+und können mir so helfen,
+
+00:44:03.250 --> 00:44:04.150
+produktiver zu werden,
+
+00:44:04.310 --> 00:44:05.330
+obwohl ich selbst
+
+00:44:05.330 --> 00:44:06.450
+in der Technik arbeite.
+
+00:44:07.390 --> 00:44:09.390
+Ich habe es so oft erlebt,
+
+00:44:09.470 --> 00:44:11.070
+sobald jemand etwas teilt,
+
+00:44:11.210 --> 00:44:12.050
+das sein eigenes Leben
+
+00:44:12.050 --> 00:44:12.550
+bereichert,
+
+00:44:15.440 --> 00:44:16.080
+hilft er eigentlich
+
+00:44:16.080 --> 00:44:16.680
+allen anderen,
+
+00:44:16.840 --> 00:44:18.060
+Dinge schneller zu erledigen.
+
+00:44:20.960 --> 00:44:21.400
+Weltweit,
+
+00:44:21.480 --> 00:44:22.380
+besonders in den USA,
+
+00:44:22.560 --> 00:44:23.120
+gibt es all diese
+
+00:44:23.120 --> 00:44:24.080
+großen Tech-Unternehmen
+
+00:44:24.080 --> 00:44:24.840
+und ich denke da
+
+00:44:24.840 --> 00:44:26.020
+ein wenig an die
+
+00:44:26.020 --> 00:44:27.260
+Microsoft-Community.
+
+00:44:28.540 --> 00:44:29.660
+Sie ist etwas ganz Besonderes.
+
+00:44:29.720 --> 00:44:30.280
+Ich liebe diese
+
+00:44:30.280 --> 00:44:31.100
+Community.
+
+00:44:32.340 --> 00:44:33.340
+Aber was ist Ihre Meinung?
+
+00:44:33.440 --> 00:44:34.580
+Was macht diese Gemeinschaften
+
+00:44:34.580 --> 00:44:35.880
+für Sie oder für die Menschen
+
+00:44:35.880 --> 00:44:37.460
+so großartig?
+
+00:44:41.010 --> 00:44:42.090
+Zu 100% sind es
+
+00:44:42.090 --> 00:44:42.930
+absolut die Menschen.
+
+00:44:42.930 --> 00:44:43.850
+Ich meine,
+
+00:44:44.070 --> 00:44:44.770
+technisch gesehen
+
+00:44:44.770 --> 00:44:46.250
+oder aus Tool-Perspektive
+
+00:44:46.250 --> 00:44:47.530
+gibt es so viele Möglichkeiten.
+
+00:44:47.750 --> 00:44:48.590
+Wir haben Microsoft,
+
+00:44:48.850 --> 00:44:49.750
+Google, AWS,
+
+00:44:50.070 --> 00:44:51.030
+aber auch Leute,
+
+00:44:51.170 --> 00:44:51.750
+die nicht unbedingt
+
+00:44:51.750 --> 00:44:53.170
+zu diesen großen Namen gehören,
+
+00:44:53.530 --> 00:44:54.890
+Amian und Amin gehören.
+
+00:44:57.040 --> 00:44:57.520
+Ich glaube,
+
+00:44:57.640 --> 00:44:59.100
+was die Microsoft-Community
+
+00:44:59.100 --> 00:44:59.920
+so lebendig
+
+00:45:00.660 --> 00:45:01.820
+und spannend macht,
+
+00:45:02.200 --> 00:45:02.980
+ist die Tatsache,
+
+00:45:03.320 --> 00:45:03.900
+dass jeder
+
+00:45:03.900 --> 00:45:05.400
+so bereitwillig
+
+00:45:05.400 --> 00:45:06.240
+und offen
+
+00:45:06.240 --> 00:45:07.920
+sein Wissen teilt.
+
+00:45:10.460 --> 00:45:10.740
+Ich denke,
+
+00:45:10.820 --> 00:45:11.200
+das ist es,
+
+00:45:11.240 --> 00:45:11.940
+was diese Gemeinschaft
+
+00:45:11.940 --> 00:45:12.600
+so stark macht.
+
+00:45:12.600 --> 00:45:15.100
+Und was ist der
+
+00:45:15.100 --> 00:45:15.940
+eine Punkt
+
+00:45:15.940 --> 00:45:16.680
+oder
+
+00:45:16.680 --> 00:45:17.680
+ja,
+
+00:45:18.220 --> 00:45:18.760
+was ist das
+
+00:45:18.760 --> 00:45:19.180
+eine
+
+00:45:19.180 --> 00:45:20.680
+Element,
+
+00:45:21.260 --> 00:45:21.900
+das sie
+
+00:45:21.900 --> 00:45:22.840
+dazu bewegt,
+
+00:45:23.060 --> 00:45:23.820
+in der Community
+
+00:45:23.820 --> 00:45:25.060
+zu bleiben?
+
+00:45:26.740 --> 00:45:29.590
+Auf jeden Fall
+
+00:45:29.590 --> 00:45:30.130
+die Tatsache,
+
+00:45:30.370 --> 00:45:30.810
+dass ich es
+
+00:45:30.810 --> 00:45:32.610
+liebe zu sehen,
+
+00:45:32.890 --> 00:45:33.070
+wie
+
+00:45:33.070 --> 00:45:34.850
+Menschen wachsen,
+
+00:45:36.850 --> 00:45:37.310
+dass man
+
+00:45:37.310 --> 00:45:38.130
+miterlebt,
+
+00:45:38.210 --> 00:45:39.210
+wie sich jemand entwickelt,
+
+00:45:39.290 --> 00:45:39.950
+da ich schon seit
+
+00:45:39.950 --> 00:45:40.790
+so vielen Jahren
+
+00:45:40.790 --> 00:45:42.290
+in der Community bin,
+
+00:45:42.290 --> 00:45:43.170
+habe ich selbst
+
+00:45:43.170 --> 00:45:43.990
+so angefangen,
+
+00:45:44.290 --> 00:45:44.690
+nicht wahr?
+
+00:45:45.910 --> 00:45:46.870
+Ich habe nach der Community
+
+00:45:46.870 --> 00:45:47.790
+gesucht und einige
+
+00:45:47.790 --> 00:45:48.850
+lokale Gruppen gefunden,
+
+00:45:49.050 --> 00:45:50.190
+denen ich beitreten konnte.
+
+00:45:50.870 --> 00:45:51.550
+Die Leute waren so
+
+00:45:51.550 --> 00:45:52.390
+gastfreundlich und daran
+
+00:45:52.390 --> 00:45:52.790
+interessiert,
+
+00:45:52.870 --> 00:45:53.830
+dass ich mich weiterentwickle,
+
+00:45:53.910 --> 00:45:54.510
+dass ich das unbedingt
+
+00:45:54.510 --> 00:45:54.990
+an andere
+
+00:45:54.990 --> 00:45:56.290
+weitergeben möchte.
+
+00:45:58.790 --> 00:46:00.090
+Es sind einfach
+
+00:46:00.090 --> 00:46:00.790
+diese echten
+
+00:46:00.790 --> 00:46:02.290
+Freundschaften,
+
+00:46:03.330 --> 00:46:03.710
+die durch die
+
+00:46:03.710 --> 00:46:04.350
+Zugehörigkeit
+
+00:46:04.350 --> 00:46:05.530
+zur Community entstehen.
+
+00:46:06.370 --> 00:46:07.070
+Das ist es,
+
+00:46:07.130 --> 00:46:07.550
+was mich hält.
+
+00:46:10.260 --> 00:46:10.480
+Cool.
+
+00:46:11.500 --> 00:46:12.380
+Und wenn sie eine Figur
+
+00:46:12.380 --> 00:46:13.380
+aus One Piece wären,
+
+00:46:13.380 --> 00:46:14.560
+welche Teufelsfrucht
+
+00:46:14.560 --> 00:46:15.380
+würden sie wählen
+
+00:46:15.380 --> 00:46:16.140
+und wie würden sie sie
+
+00:46:16.140 --> 00:46:16.480
+nutzen,
+
+00:46:16.920 --> 00:46:17.880
+um ihre eigene
+
+00:46:17.880 --> 00:46:19.560
+Entwicklung zu verbessern?
+
+00:46:22.700 --> 00:46:22.960
+Mensch,
+
+00:46:23.020 --> 00:46:23.800
+ich wäre absolut
+
+00:46:23.800 --> 00:46:24.220
+Chopper.
+
+00:46:25.600 --> 00:46:26.480
+Ich liebe Chopper.
+
+00:46:27.180 --> 00:46:27.920
+Chopper ist so niedlich.
+
+00:46:28.760 --> 00:46:29.620
+Und ich würde sie
+
+00:46:29.620 --> 00:46:30.080
+so nutzen.
+
+00:46:30.820 --> 00:46:31.840
+Chopper ist der Arzt.
+
+00:46:33.810 --> 00:46:34.570
+Ich würde das also
+
+00:46:34.570 --> 00:46:35.370
+in der Power-Plattform
+
+00:46:35.370 --> 00:46:35.910
+einsetzen,
+
+00:46:36.030 --> 00:46:36.770
+um alle Prozesse
+
+00:46:36.770 --> 00:46:37.490
+zu verarzten,
+
+00:46:37.550 --> 00:46:38.330
+die falsch laufen
+
+00:46:38.330 --> 00:46:39.770
+oder holprig sind.
+
+00:46:40.670 --> 00:46:41.310
+Würde das gerne
+
+00:46:41.310 --> 00:46:41.750
+reparieren.
+
+00:46:43.830 --> 00:46:44.670
+Noch eine weitere
+
+00:46:44.670 --> 00:46:45.170
+Frage.
+
+00:46:45.170 --> 00:46:48.390
+Wenn wir an die
+
+00:46:48.390 --> 00:46:49.210
+Strohhut-Piraten
+
+00:46:49.210 --> 00:46:49.550
+denken,
+
+00:46:49.910 --> 00:46:50.850
+wenn sie eine
+
+00:46:50.850 --> 00:46:52.610
+Anwendung für sie
+
+00:46:52.610 --> 00:46:53.450
+entwickeln könnten,
+
+00:46:53.610 --> 00:46:54.150
+was würden sie
+
+00:46:54.150 --> 00:46:54.410
+bauen?
+
+00:46:56.900 --> 00:46:57.540
+Du meine Güte.
+
+00:46:58.100 --> 00:46:58.520
+Ich würde ihnen
+
+00:46:58.520 --> 00:46:59.080
+unbedingt eine
+
+00:46:59.080 --> 00:46:59.800
+Anwendung bauen,
+
+00:46:59.920 --> 00:47:01.060
+damit sie einfach
+
+00:47:01.060 --> 00:47:01.960
+eine Karte haben.
+
+00:47:02.900 --> 00:47:03.120
+Äh,
+
+00:47:04.420 --> 00:47:05.160
+ich würde also
+
+00:47:05.160 --> 00:47:05.920
+etwas für Nani
+
+00:47:05.920 --> 00:47:06.800
+oder Nami bauen,
+
+00:47:07.200 --> 00:47:07.700
+damit sie
+
+00:47:07.700 --> 00:47:08.660
+all ihre
+
+00:47:08.660 --> 00:47:10.580
+gezeichneten Karten
+
+00:47:10.580 --> 00:47:11.800
+mit Daten
+
+00:47:11.800 --> 00:47:12.600
+versehen kann,
+
+00:47:12.960 --> 00:47:13.940
+sowie eine Liste
+
+00:47:13.940 --> 00:47:14.680
+der Bösewichte,
+
+00:47:14.680 --> 00:47:15.680
+damit sie weiß,
+
+00:47:16.040 --> 00:47:16.640
+wen sie meiden
+
+00:47:16.640 --> 00:47:16.960
+muss.
+
+00:47:23.060 --> 00:47:23.460
+Meine letzte
+
+00:47:23.460 --> 00:47:24.140
+Frage für heute
+
+00:47:24.140 --> 00:47:24.600
+ist also,
+
+00:47:24.820 --> 00:47:25.340
+wenn die Leute
+
+00:47:25.340 --> 00:47:25.980
+sich diese
+
+00:47:25.980 --> 00:47:27.260
+Episode anhören,
+
+00:47:27.380 --> 00:47:27.760
+was ist die
+
+00:47:27.760 --> 00:47:28.260
+eine Sache,
+
+00:47:28.400 --> 00:47:28.640
+die sie
+
+00:47:28.640 --> 00:47:29.400
+wirklich von
+
+00:47:29.400 --> 00:47:29.960
+dir mitnehmen
+
+00:47:29.960 --> 00:47:30.360
+sollen?
+
+00:47:33.740 --> 00:47:34.240
+Wenn sie sich
+
+00:47:34.240 --> 00:47:34.840
+diese Episode
+
+00:47:34.840 --> 00:47:35.540
+heute anhören,
+
+00:47:35.680 --> 00:47:36.020
+sollten sie
+
+00:47:36.020 --> 00:47:36.720
+meiner Meinung nach
+
+00:47:36.720 --> 00:47:37.000
+vor allem
+
+00:47:37.000 --> 00:47:37.660
+eines mitnehmen,
+
+00:47:37.760 --> 00:47:38.440
+habt keine Angst
+
+00:47:38.440 --> 00:47:38.920
+zu lernen.
+
+00:47:40.240 --> 00:47:40.840
+Manchmal können
+
+00:47:40.840 --> 00:47:41.680
+Tools ein wenig
+
+00:47:41.680 --> 00:47:42.700
+einschüchternd wirken,
+
+00:47:43.060 --> 00:47:43.720
+besonders wenn man
+
+00:47:43.720 --> 00:47:44.400
+etwas mehr über
+
+00:47:44.400 --> 00:47:45.020
+Sicherheit und
+
+00:47:45.020 --> 00:47:45.460
+Governance
+
+00:47:45.460 --> 00:47:46.200
+erfahren möchte.
+
+00:47:46.580 --> 00:47:46.860
+Möchte.
+
+00:47:47.920 --> 00:47:48.340
+Ich weiß,
+
+00:47:48.420 --> 00:47:48.840
+wenn wir über
+
+00:47:48.840 --> 00:47:49.400
+Sicherheit und
+
+00:47:49.400 --> 00:47:49.780
+Governance
+
+00:47:49.780 --> 00:47:50.100
+sprechen,
+
+00:47:50.240 --> 00:47:50.760
+kann das etwas
+
+00:47:50.760 --> 00:47:51.280
+abschreckend
+
+00:47:51.280 --> 00:47:51.580
+wirken,
+
+00:47:51.580 --> 00:47:52.240
+aber bitte
+
+00:47:52.240 --> 00:47:52.760
+zögert nicht
+
+00:47:52.760 --> 00:47:53.240
+zu lernen
+
+00:47:53.240 --> 00:47:53.920
+und scheut
+
+00:47:53.920 --> 00:47:54.460
+euch nicht,
+
+00:47:54.760 --> 00:47:54.960
+auf die
+
+00:47:54.960 --> 00:47:55.440
+Community
+
+00:47:55.440 --> 00:47:56.160
+zuzugehen.
+
+00:47:57.540 --> 00:47:58.440
+Ich glaube,
+
+00:47:58.500 --> 00:47:59.080
+das ist eines der
+
+00:47:59.080 --> 00:47:59.220
+Dinge,
+
+00:47:59.300 --> 00:47:59.660
+die die Leute
+
+00:47:59.660 --> 00:48:00.320
+wirklich zurückhalten.
+
+00:48:00.780 --> 00:48:01.140
+Wir sind nur
+
+00:48:01.140 --> 00:48:01.600
+ein Gespräch
+
+00:48:01.600 --> 00:48:02.100
+entfernt und
+
+00:48:02.100 --> 00:48:02.620
+wir sind genauso
+
+00:48:02.620 --> 00:48:03.120
+menschlich wie
+
+00:48:03.120 --> 00:48:03.560
+alle anderen
+
+00:48:03.560 --> 00:48:03.860
+auch.
+
+00:48:04.400 --> 00:48:04.880
+Also fühlt
+
+00:48:04.880 --> 00:48:05.200
+euch frei
+
+00:48:05.200 --> 00:48:05.660
+zu fragen.
+
+00:48:05.660 --> 00:48:07.940
+Ja,
+
+00:48:07.940 --> 00:48:08.540
+dann sage ich
+
+00:48:08.540 --> 00:48:08.880
+danke.
+
+00:48:08.880 --> 00:48:10.200
+Das war einfach
+
+00:48:10.200 --> 00:48:11.040
+großartig.
+
+00:48:12.760 --> 00:48:13.040
+Also,
+
+00:48:13.480 --> 00:48:13.980
+mein Outro,
+
+00:48:14.060 --> 00:48:14.260
+das war
+
+00:48:14.260 --> 00:48:14.760
+Tariq Bother,
+
+00:48:14.900 --> 00:48:15.260
+Microsoft
+
+00:48:15.260 --> 00:48:15.680
+MVP,
+
+00:48:15.980 --> 00:48:16.520
+Power Platform
+
+00:48:16.520 --> 00:48:17.060
+Advocate,
+
+00:48:17.180 --> 00:48:17.560
+Community
+
+00:48:17.560 --> 00:48:18.080
+Leiter und
+
+00:48:18.080 --> 00:48:18.280
+jemand,
+
+00:48:18.420 --> 00:48:18.760
+der bewiesen
+
+00:48:18.760 --> 00:48:18.920
+hat,
+
+00:48:19.000 --> 00:48:19.120
+dass
+
+00:48:19.120 --> 00:48:19.940
+Automatisierung
+
+00:48:19.940 --> 00:48:20.860
+absolut kreativ
+
+00:48:20.860 --> 00:48:21.420
+und unterhaltsam
+
+00:48:21.420 --> 00:48:21.820
+sein kann.
+
+00:48:23.080 --> 00:48:23.660
+Wenn euch
+
+00:48:23.660 --> 00:48:24.220
+diese Episode
+
+00:48:24.220 --> 00:48:24.840
+gefallen hat,
+
+00:48:25.020 --> 00:48:25.440
+abonniert den
+
+00:48:25.440 --> 00:48:25.780
+Podcast.
+
+00:48:26.640 --> 00:48:27.200
+Vielen Dank fürs
+
+00:48:27.200 --> 00:48:27.720
+Zuhören und
+
+00:48:27.720 --> 00:48:28.180
+danke, dass du
+
+00:48:28.180 --> 00:48:28.720
+heute bei mir
+
+00:48:28.720 --> 00:48:29.100
+warst.
+
+00:48:29.100 --> 00:48:29.700
+Tariq,
+
+00:48:31.280 --> 00:48:32.140
+es war eine
+
+00:48:32.140 --> 00:48:32.840
+fantastische
+
+00:48:32.840 --> 00:48:34.020
+Sitzung und
+
+00:48:34.020 --> 00:48:34.420
+ich denke,
+
+00:48:34.520 --> 00:48:35.160
+die Leute können
+
+00:48:35.160 --> 00:48:36.020
+sich gerne melden,
+
+00:48:36.200 --> 00:48:36.740
+wenn sie
+
+00:48:36.740 --> 00:48:37.820
+Fragen zu den
+
+00:48:37.820 --> 00:48:38.840
+Tools haben oder
+
+00:48:38.840 --> 00:48:40.400
+Informationen über
+
+00:48:40.400 --> 00:48:41.860
+dich in den
+
+00:48:41.860 --> 00:48:42.920
+Shownotes suchen.
+
+00:48:44.200 --> 00:48:44.460
+Also,
+
+00:48:44.540 --> 00:48:44.700
+danke.
+
+00:48:45.120 --> 00:48:45.360
+Das war
+
+00:48:45.360 --> 00:48:45.780
+großartig.
+
+00:48:47.700 --> 00:48:48.080
+Vielen Dank,
+
+00:48:48.140 --> 00:48:48.420
+Mirko und
+
+00:48:48.420 --> 00:48:48.820
+vielen Dank für
+
+00:48:48.820 --> 00:48:49.220
+all die tollen
+
+00:48:49.220 --> 00:48:49.620
+Fragen, die du
+
+00:48:49.620 --> 00:48:50.100
+heute gestellt
+
+00:48:50.100 --> 00:48:50.380
+hast.
+
+00:48:51.000 --> 00:48:52.020
+Ich weiß das
+
+00:48:52.020 --> 00:48:52.260
+wirklich zu
+
+00:48:52.260 --> 00:48:52.520
+schätzen.
+
+00:48:54.300 --> 00:48:54.640
+Einen schönen
+
+00:48:54.640 --> 00:48:54.860
+Tag.
+
+00:48:56.460 --> 00:48:56.940
+Danke.

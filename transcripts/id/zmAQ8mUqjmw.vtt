@@ -1,0 +1,682 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:05.840
+Selamat datang di podcast M365FM tempat kita menjelajahi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:06.600 --> 00:00:08.120
+Mengapa aplikasi tidak lagi meminta kata Sandi?
+
+00:00:08.760 --> 00:00:12.820
+Kata Sandi Anda adalah kunci utama akun Anda, dan O-Out 2.0 adalah kunci yang sah.
+
+00:00:13.240 --> 00:00:17.860
+Itulah alasan Anda dapat masuk ke aplikasi baru dengan akun Microsoft Anda tanpa pernah memberikan kata Sandi.
+
+00:00:18.340 --> 00:00:22.420
+Anda telah menggunakannya tanpa sadar setiap kali sebuah situs menawarkan untuk masuk dengan Microsoft atau Google.
+
+00:00:23.180 --> 00:00:26.200
+Semua ini adalah jabat tangan antara empat pihak, dan Anda adalah pihak yang paling penting.
+
+00:00:26.200 --> 00:00:31.540
+Ada satu detail dalam jabat tangan itu yang sering disalahpahami banyak orang, dan itulah detail yang membuka celah keamanan.
+
+00:00:31.640 --> 00:00:38.000
+O-Out adalah singkatan dari Open Authorization, dan ini adalah standar yang memungkinkan satu aplikasi mengakses data Anda di aplikasi lain tanpa pernah megang kata Sandi.
+
+00:00:38.100 --> 00:00:39.200
+Bagian terakhir itulah poin utama.
+
+00:00:39.620 --> 00:00:48.640
+Sebelum standar ini ada, jika Anda ingin aplikasi baru bekerja dengan kalender atau file Anda, Anda memberikan nama pengguna dan kata Sandi Anda, lalu Anda hanya berharap aplikasi itu berperlaku baik.
+
+00:00:49.040 --> 00:00:52.500
+Aplikasi tersebut bisa membaca semuanya, mengubah semuanya, dan menyimpan kata Sandi Anda selama.
+
+00:00:53.000 --> 00:00:54.840
+O-Out dibuat untuk mengakhiri pengaturan tersebut.
+
+00:00:54.840 --> 00:01:01.620
+O-Out menggantikan versi sebelumnya yang disebut O-Out 1.0 pada tahun 2012 dan telah menjadi cara standar aplikasi mendapatkan izin secara daring.
+
+00:01:02.380 --> 00:01:07.440
+Saat sebuah situs menawarkan untuk masuk dengan Microsoft atau Google, saat alat penjadwalan meminta untuk melihat kalender Anda,
+
+00:01:07.840 --> 00:01:11.240
+atau saat widget kecil menginginkan lokasi Anda, Anda sedang menyaksikan O-Out bekerja.
+
+00:01:11.800 --> 00:01:15.460
+Jika Anda pernah merasa bingung dalam percakapan yang penuh dengan akronim, ini adalah istilah yang perlu Anda pahami.
+
+00:01:15.840 --> 00:01:19.340
+O-Out bukan mark produk yang Anda beli atau pengaturan yang Anda aktifkan,
+
+00:01:19.440 --> 00:01:22.080
+melainkan perjanjian senyap yang mendasari alat yang Anda gunakan setiap hari.
+
+00:01:22.080 --> 00:01:25.440
+Itulah sebabnya O-Out muncul dalam proyek pribadi maupun di perusahaan besar.
+
+00:01:25.820 --> 00:01:27.080
+Lagas ini langsung masuk akal begitu Anda lihat.
+
+00:01:27.520 --> 00:01:31.060
+Alih-alih kata Sandi, aplikasi mendapatkan izin sementara terbatas yang Anda setujui.
+
+00:01:31.680 --> 00:01:36.220
+Ini seperti perbedaan antara memberikan kunci mobil kepada petugas parkir dan memberikan kunci rumah kepada orang asing.
+
+00:01:36.660 --> 00:01:38.800
+Petugas parkir hanya bisa memindahkan mobil dan tidak bisa melangkah-melangkah.
+
+00:01:39.080 --> 00:01:41.640
+Satu hal ini jauh lebih penting dari yang lain sebelum kita melangkah lebih jauh.
+
+00:01:41.940 --> 00:01:44.120
+Anda mungkin mengira O-Out adalah tentang masuk ke akun.
+
+00:01:44.500 --> 00:01:46.800
+Pada sebenarnya tentang memberikan akses bukan membuktikan identitas.
+
+00:01:46.800 --> 00:01:52.560
+O-Out sangat baik dalam memastikan bahwa aplikasi ini hanya boleh membaca satu hal ini untuk sementara waktu dan tidak pernah dibuat untuk meriksa identitas.
+
+00:01:52.720 --> 00:01:54.840
+Orang terus-menerus mencampur adukan kedua tugas tersebut.
+
+00:01:55.100 --> 00:01:57.180
+Dan kebingungan itulah tempat kesalahan yang sebenarnya terjadi.
+
+00:01:58.520 --> 00:02:03.260
+Empat pihak dalam setiap O-Out dan setiap proses masuk OIDC melibatkan empat karakter dan masing-masing memiliki tugas.
+
+00:02:03.640 --> 00:02:05.220
+Mari temui mereka sesuai urutan kepentingannya, bagian.
+
+00:02:05.640 --> 00:02:09.900
+Yang paling penting adalah Anda karena data tersebut milik Anda dan hanya Anda yang bisa menentukan siapa yang boleh mengaksesnya.
+
+00:02:10.720 --> 00:02:14.740
+Dalam bahasa formal, Anda adalah pemilik sumber daya yang berarti orang yang memiliki data tersebut.
+
+00:02:14.740 --> 00:02:19.440
+Saat Anda mengetuk setuju pada layar izin, Anda melakukan sesuatu yang tidak bisa dilakukan aplikasi sendiri.
+
+00:02:19.820 --> 00:02:22.300
+Aplikasi yang ingin Anda gunakan adalah yang berikutnya sebagai klien.
+
+00:02:22.940 --> 00:02:25.440
+Ini adalah pendatang baru dan ia menginginkan sesuatu yang spesifik.
+
+00:02:25.940 --> 00:02:29.980
+Mungkin ia ingin membaca kalender Anda agar bisa menjadwalkan rapat dan ia tidak bisa mendapatkannya sendiri.
+
+00:02:30.640 --> 00:02:32.940
+Lalu ada server masuk yang dikenal sebagai server otorisasi.
+
+00:02:33.420 --> 00:02:38.660
+Ini adalah perantara terpercaya yang menampilkan layar izin, memeriksa siapa Anda, dan memutuskan apakah akan memberikan akses.
+
+00:02:39.380 --> 00:02:44.400
+Di dunia Microsoft, ini adalah halaman masuk yang sudah sering Anda lihat dan kita akan memberinya nama yang tepat dalam beberapa menit.
+
+00:02:45.280 --> 00:02:48.380
+Terakhir, ada tempat di mana data Anda benar tersimpannya yang disebut server sumber daya.
+
+00:02:48.760 --> 00:02:51.820
+Ini adalah tujuan, kotak surat, penyimpanan berkas, atau kalender.
+
+00:02:52.400 --> 00:02:55.060
+Saat aplikasi membaca data Anda di akhir, aplikasi tersebut berkomunikasi ring.
+
+00:02:55.420 --> 00:02:58.820
+Satu detail lagi tentang server masuk karena Anda menjelaskan banyak hal yang akan terjadi selanjutnya.
+
+00:02:59.080 --> 00:03:00.020
+Server ini memiliki dua pintu.
+
+00:03:00.340 --> 00:03:03.080
+Satu pintu untuk Anda, di mana Anda masuk dan menyetujui permintaan tersebut.
+
+00:03:03.280 --> 00:03:08.120
+Pintu lainnya otomatis dan tidak terlihat dan aplikasi menggunakannya untuk mengambil akses setelah Anda menyetujuinya.
+
+00:03:08.120 --> 00:03:12.500
+Memisahkan kedua pintu tersebut adalah hal yang memungkinkan aplikasi mendapatkan akses tanpa pernah melihat kata sandian.
+
+00:03:12.700 --> 00:03:15.820
+Nama-namanya terdengar formal, namun perangnya sederhana jika Anda membayangkan sebuah mencari resepsi.
+
+00:03:16.040 --> 00:03:23.280
+Anda pemilik ruangan, aplikasi adalah tamu, server masuk adalah resepsionis yang meriksa rencana, dan server sumber daya adalah ruangan itu sendiri, tempat segala yang Anda cari berada.
+
+00:03:23.280 --> 00:03:29.660
+Dari empat pemain tersebut, server masuk adalah yang sering dilupakan pemula dan merupakan pihak yang paling banyak bekerja di balik layar.
+
+00:03:30.520 --> 00:03:32.240
+Apa yang terjadi saat Anda mengeklik masuk dengan Microsoft?
+
+00:03:32.720 --> 00:03:35.580
+Jadi inilah langkah demi langkah yang sebenarnya terjadi sesuai urutan.
+
+00:03:36.180 --> 00:03:40.600
+Urutan ini punya nama, yaitu alu kode otorisasi, dan inilah yang paling sering Anda temui di lapangan.
+
+00:03:40.900 --> 00:03:43.560
+Anda memulainya dengan mengeklik tombol yang bertuliskan masuk dengan Microsoft.
+
+00:03:44.000 --> 00:03:45.200
+Aplikasi tersebut tidak memasukkan Anda.
+
+00:03:45.500 --> 00:03:51.340
+Sebaliknya, aplikasi mengirim peramban Anda ke server masuk beserta catatan tentang apa yang diinginkannya dan kemana harus mengarahkan Anda kembali setelahnya.
+
+00:03:51.340 --> 00:03:53.200
+Bagian kedua itu penting nantinya, jadi ingatlah hal itu.
+
+00:03:53.620 --> 00:03:55.040
+Server masuk akan mengambil alih dari sana.
+
+00:03:55.400 --> 00:03:58.220
+Ini menampilkan layar perizinan yang mencantumkan apa saja yang diminta oleh aplikasi itu.
+
+00:03:58.540 --> 00:04:04.080
+Aplikasi meminta sesuatu yang spesifik seperti membaca profil dasar atau melihat kalender Anda, lalu Anda melihatnya dan memutuskan apakah Anda setuju.
+
+00:04:04.440 --> 00:04:07.140
+Jika Anda menyetujuinya tugasan hasilnya, sekarang pengennya cerdas deh.
+
+00:04:07.600 --> 00:04:11.760
+Server login tidak memberikan kata sandi Anda kepada aplikasi dan bahkan belum memberikan akses masuk yang sebenarnya.
+
+00:04:12.180 --> 00:04:16.040
+Setelah mengirim browser Anda kembali ke aplikasi dengan kode sekali pakai singkat yang lebih mirip tiket pengambilan kunci.
+
+00:04:16.440 --> 00:04:22.280
+Aplikasi mengambil tiket itu dan diam-diam di servernya yang aman melukarkannya dengan akses masuk sebenarnya, yang disebut token akses.
+
+00:04:23.280 --> 00:04:24.700
+Proses dua langkah itulah kuncinya.
+
+00:04:25.280 --> 00:04:32.160
+Pertukaran sensitif terjadi di balik layar antara server aplikasi dan server login, bukan di browser Anda di mana seseorang bisa saja mengintip.
+
+00:04:32.760 --> 00:04:38.780
+Tiket tersebut juga hanya sekali pakai, jadi jika entah bagaimana dicuri di tengah jalan, tiket itu sudah tidak berlaku saat seseorang mencoba menggunakannya.
+
+00:04:39.440 --> 00:04:42.520
+Tiket yang dicuri hanyalah gangguan, sedangkan kata sandi yang dicuri adalah bencana.
+
+00:04:43.000 --> 00:04:48.720
+Ada fitur keamanan yang lebih baru yang perlu diketahui, biasanya disebut PKCE, singkatan dari Proof Key Forkot Exchange.
+
+00:04:48.720 --> 00:04:54.080
+Secara sederhana, saat aplikasi memulai proses masuk, ia membuat rahasia sekali pakai dan mengingatnya.
+
+00:04:54.520 --> 00:04:59.680
+Saat aplikasi nantinya menukarkan tiket tersebut, ia harus menunjukkan rahasia itu sebagai bukti bahwa itu adalah aplikasi yang sama yang memulai proses masuk.
+
+00:04:59.880 --> 00:05:02.640
+Hal itu menghentikan penyerang yang mengambil kode dan mencoba menggunakannya sendiri.
+
+00:05:02.960 --> 00:05:04.200
+Bayangkan hal ini pada aplikasi Kalim.
+
+00:05:04.600 --> 00:05:05.940
+Anda mengeklik untuk mengumumkan kerjaan.
+
+00:05:05.940 --> 00:05:10.900
+Microsoft menampilkan layar yang menyatakan aplikasi ini ingin membaca kalender Anda dan Anda menyetujuinya.
+
+00:05:11.160 --> 00:05:14.620
+Aplikasi sekarang melihat jadwal rapat Anda tanpa pernah melihat kata sandi atau email Anda lainnya.
+
+00:05:14.920 --> 00:05:15.660
+Jadi urutannya singkat.
+
+00:05:16.040 --> 00:05:19.580
+Anda klik, Anda setuju, tiket kembali, dan aplikasi menukar tiket tersebut dengan token.
+
+00:05:20.160 --> 00:05:21.360
+Kata sandi tidak pernah berbeda.
+
+00:05:21.400 --> 00:05:24.140
+Itu adalah satu alur dan yang paling umum, tetapi bukan satu-satunya.
+
+00:05:24.920 --> 00:05:26.180
+Mengapa tidak ada satu alur out saja?
+
+00:05:26.880 --> 00:05:30.060
+Sekarang Anda mungkin bertanya-tanya mengapa standar yang sama terlihat sangat berbeda tergantung aplikasinya.
+
+00:05:30.260 --> 00:05:31.260
+Jawabannya adalah alur.
+
+00:05:31.600 --> 00:05:34.540
+Hanyalah serangkaian langkah yang diikuti aplikasi untuk mendapatkan akses.
+
+00:05:34.540 --> 00:05:36.840
+Dan aplikasi yang berbeda memang membutuhkan langkah yang berbeda.
+
+00:05:37.320 --> 00:05:40.780
+Standar yang baru saja kita bahas adalah alur kode otorisasi biasanya.
+
+00:05:41.120 --> 00:05:42.960
+Dengan tambahan fitur keamanan PKCE.
+
+00:05:43.700 --> 00:05:47.260
+Anda menggunakannya setiap kali ada orang yang masuk yang mencakup sebagian besar aplikasi web,
+
+00:05:47.360 --> 00:05:49.660
+aplikasi seluler, dan apapun yang memiliki layar masuk.
+
+00:05:50.120 --> 00:05:51.780
+Sekarang bayangkan kasus tanpa adanya orang sama-sama.
+
+00:05:52.220 --> 00:05:56.380
+Bayangkan dua layanan saling berkomunikasi pada jam 3 pagi tanpa ada orang di sekitar untuk mengeklik apa-apa.
+
+00:05:56.680 --> 00:05:57.560
+Itulah alur credentials, belum?
+
+00:05:58.100 --> 00:05:59.540
+Aplikasi membuktikan dirinya sendiri.
+
+00:05:59.920 --> 00:06:01.320
+Menggunakan ID dan rahasia miliknya.
+
+00:06:01.660 --> 00:06:03.380
+Lalu mendapatkan token tanpa melibatkan pengguna.
+
+00:06:03.380 --> 00:06:05.860
+Tidak ada layar izin karena tidak ada manusia yang diminta persetujuan.
+
+00:06:06.480 --> 00:06:07.640
+Alur perangkat device pemenetik.
+
+00:06:08.980 --> 00:06:10.840
+Pikirkan Smart TV atau alat baris perintah.
+
+00:06:11.580 --> 00:06:13.760
+Perangkat tersebut menampilkan kode singkat dan alamat web kemana.
+
+00:06:14.280 --> 00:06:17.140
+Anda membuka alamat itu di ponsel, memasukkan kode dan menyetujunya.
+
+00:06:17.400 --> 00:06:20.460
+Lalu TV mendapatkan akses sementara kata sandi Anda tetap aman di ponsel.
+
+00:06:21.840 --> 00:06:24.700
+Satu bagian lagi bukanlah sebuah alur, yaitu token penyegaran refresh token.
+
+00:06:24.700 --> 00:06:30.860
+Hal ini memungkinkan aplikasi mendapatkan akses baru nantinya tanpa harus menarik Anda kembali ke layar masuk setiap jam dan kita akan membahasnya nanti.
+
+00:06:31.580 --> 00:06:35.940
+Ada juga dua alur lama yang harus Anda ketahui namanya, terutama agar Anda bisa mengenalinya sebagai sistem lawas.
+
+00:06:36.400 --> 00:06:40.780
+Alur implicit, implicit flow, mengembalikan akses langsung melalui perambahan yang membuatnya mudah bocor sehingga kini sudah usang.
+
+00:06:40.780 --> 00:06:46.080
+Pemberian kata sandi, password grant, meminta Anda mengetikkan kata sandi langsung ke aplikasi yang justru merusak tujuan utama standar ini.
+
+00:06:46.200 --> 00:06:47.020
+Jadi ini pun sudah usang.
+
+00:06:47.400 --> 00:06:49.060
+Panduan saat ini sangat tegas mengenai keduanya.
+
+00:06:49.440 --> 00:06:50.520
+Jangan duanya dalam aplikasi barok-barok.
+
+00:06:50.900 --> 00:06:55.660
+Kebiasaan yang berguna adalah berhenti menghafal nama-nama alur dan sebagai gantinya ajukan satu pertanyaan sederhana untuk setiap aplikasi yang Anda guna.
+
+00:06:55.760 --> 00:07:00.920
+Intinya adalah apakah seseorang yang sedang masuk atau mesin yang sedang berkomunikasi dengan mesin dan apakah perangga tersebut bisa mengetik.
+
+00:07:01.340 --> 00:07:03.620
+Jawabannya memberitahu Anda alur mana yang berjalan di balik layar.
+
+00:07:03.620 --> 00:07:09.700
+Satu standar kemudian mencakup seseorang yang masuk server yang berkomunikasi dengan server dan televisi di ruang tamu Anda.
+
+00:07:10.500 --> 00:07:13.840
+Gagasan dasarnya sama dan langkah-langkahnya berubah menyesuaikan situasi.
+
+00:07:15.520 --> 00:07:17.380
+Dua token dan cakupan skop yang menjaganya tetap aman.
+
+00:07:17.680 --> 00:07:21.460
+Setiap alur yang baru saja kita bahas berakhir dengan cara yang sama, yaitu aplikasi menggampokkan.
+
+00:07:21.620 --> 00:07:23.960
+Jadi ada baiknya kita melambat untuk melihat apa itu token sebenarnya.
+
+00:07:24.400 --> 00:07:25.660
+Token akses adalah akses itu sendiri.
+
+00:07:26.240 --> 00:07:32.020
+Ini adalah potongan data yang menyatakan bahwa aplikasi diizinkan melakukan hal tertentu atas nama Anda dan biasanya dibuat untuk kedaluarsa setelah waktu singkat.
+
+00:07:32.020 --> 00:07:38.460
+Saat aplikasi menginginkan kalender Anda, ia menunjukkan token ke server sumber daya, lalu server meriksanya dan hanya memberikan apa yang diizinkan.
+
+00:07:38.880 --> 00:07:41.400
+Jika token hilang atau kedaluarsa permintaan tersebut tidak akan diproses.
+
+00:07:41.760 --> 00:07:47.260
+Satu detail itu, fakta bahwa akses tersebut kedaluarsa melakukan pekerjaan keamanan tersembunyi lebih besar daripada hal lainnya dalam standar atas nama.
+
+00:07:47.260 --> 00:07:52.340
+Karena token akses memiliki masa berlaku, aplikasi memerlukan cara untuk terus bekerja tanpa mengganggu Anda setelah beberapa.
+
+00:07:52.460 --> 00:07:53.360
+Itulah fungsi token prefer stock.
+
+00:07:53.780 --> 00:07:58.860
+Ini adalah kredensial dengan masa berlaku lebih panjang yang disimpan aplikasi dengan hati-hati dan ditukar dengan token akses baru saat token mamsi.
+
+00:07:58.860 --> 00:08:05.920
+Jika token akses adalah tiket harian, maka token peningkaran adalah kartu keanggotaan untuk mendapatkan tiket harian baru dan itulah mengapa token ini harus dijaga dengan sangat ketat.
+
+00:08:06.220 --> 00:08:08.720
+Lalu ada bagian yang menjaga semuanya tetap terkendali, cakupan skop.
+
+00:08:09.040 --> 00:08:12.080
+Cakupan adalah label yang menjelaskan dengan tepat apa saja yang boleh dilakukan oleh aplikasi.
+
+00:08:12.240 --> 00:08:15.660
+Membaca kalender Anda adalah satu cakupan dan mengirim email atas nama Anda adalah cakupan.
+
+00:08:15.900 --> 00:08:19.060
+Itulah sebabnya aplikasi penjadwalan meminta akses ke kalender Anda bukan ke tokus email Anda.
+
+00:08:19.280 --> 00:08:21.960
+Aplikasi tersebut tidak sekadar sopan tetapi memang minta cakupan tertentu.
+
+00:08:21.960 --> 00:08:25.160
+Jadi jika ia meminta lebih, layar izin akan menampilkan lebih banyak hal kepada Anda.
+
+00:08:25.640 --> 00:08:28.100
+Bandingkan hal ini dengan kata Sandi, maka perbedaannya menjadi jelas.
+
+00:08:28.600 --> 00:08:31.560
+Kata Sandi mencakup seluruh akun Anda selamanya dan tidak bisa dibatasi.
+
+00:08:32.160 --> 00:08:33.560
+Token hanya terbatas pada apa yang Anda setujui.
+
+00:08:34.180 --> 00:08:37.740
+Token kedai luar seringan sendirinya dan Anda seringkali bisa mencabutnya tanpa harus mengubah kata Sandi Anda.
+
+00:08:38.180 --> 00:08:40.180
+Anda mungkin pernah melihat cakupan tanpa mengetahui istilahnya.
+
+00:08:40.180 --> 00:08:44.560
+Setiap kali ada izin menyatakan bahwa sebuah aplikasi ingin membaca file Anda atau mengirim email atas nama Anda,
+
+00:08:44.680 --> 00:08:47.820
+layar tersebut mencantumkan cakupan dalam bahasa yang mudah dipahami agar Anda bisa memutuskan.
+
+00:08:48.100 --> 00:08:51.460
+Kenyataan jujurnya adalah token masih bisa dicuri jika aplikasi menanganinya dengan sembarangan.
+
+00:08:51.640 --> 00:08:54.020
+Itulah alasan mengapa bagian selanjutnya dari cerita ini sangat penting.
+
+00:08:55.420 --> 00:08:57.740
+Di mana OAuth berada dalam Microsoft 365 dan Azure,
+
+00:08:57.900 --> 00:09:00.640
+disinilah teriode tersebut diterapkan dalam alat yang Anda gunakan setiap hari.
+
+00:09:01.000 --> 00:09:03.120
+Jika Anda bekerja di lingkungan Microsoft 365,
+
+00:09:03.660 --> 00:09:05.620
+Anda telah mengandalkan OAuth selama bertahun-tahun,
+
+00:09:05.820 --> 00:09:07.520
+seringkali tanpa pernah menyebutkan istilah tersebut.
+
+00:09:07.520 --> 00:09:10.580
+Dan layar izin yang Anda klik adalah bagian yang terlihat dari semua itu.
+
+00:09:11.340 --> 00:09:12.920
+Anda yang server masuk karena server tersebut memiliki nama.
+
+00:09:13.500 --> 00:09:18.880
+Versi Microsoft disebut Microsoft Enter ID yang masih dikenal kebanyakan orang dengan nama lamanya Azure Active Directory.
+
+00:09:19.800 --> 00:09:22.560
+Microsoft mengumumkan perubahan nama tersebut pada 11 Juli 2023,
+
+00:09:22.840 --> 00:09:24.580
+dan kedua nama tersebut merujuk pada layanan yang sama.
+
+00:09:24.980 --> 00:09:26.140
+Jadi jangan biarkan perubahan ini di mana.
+
+00:09:26.860 --> 00:09:29.780
+Selanjutnya, pikirkan di mana data Microsoft 365 Anda berada.
+
+00:09:30.740 --> 00:09:37.080
+Pesan Teams, situs SharePoint, File OneDrive, dan email Outlook Anda semuanya dapat diakses melalui satu pintu gerbang bernama Microsoft Graph Graph.
+
+00:09:37.780 --> 00:09:41.200
+Setiap kali sebuah aplikasi membaca atau menulis sesuatu di balik pintu gerbang itu atas nama Anda,
+
+00:09:41.300 --> 00:09:42.280
+ia membawa token aksesor.
+
+00:09:42.640 --> 00:09:46.300
+Token itulah alasan mengapa aplikasi dapat menyentuh file Anda tanpa perlu mengetahui kata sandian.
+
+00:09:46.940 --> 00:09:48.680
+Namun sebelum aplikasi sampai sejauh itu,
+
+00:09:48.800 --> 00:09:52.140
+aplikasi harus didaftarkan ke platform Microsoft Identity dan harus diberikan izin.
+
+00:09:52.840 --> 00:09:55.480
+Dia adalah bagian yang muncul dalam keseharian Anda sebagai layar izin.
+
+00:09:55.580 --> 00:10:01.740
+Dan Microsoft membagi izin tersebut menjadi dua jenis yang menjelaskan hampir setiap hal membingungkan yang pernah Anda lihat.
+
+00:10:02.320 --> 00:10:04.520
+Jenis pertama disebut izin yang dilegasikan di legated permission.
+
+00:10:04.520 --> 00:10:08.680
+Di sini aplikasi bertindak sebagai Anda dan hanya bisa menjangkau apa yang sudah bisa Anda akses dan tidak lebih,
+
+00:10:08.800 --> 00:10:10.500
+karena aplikasi meminjam identitas Anda untuk sementara.
+
+00:10:10.620 --> 00:10:12.360
+Jika Anda tidak bisa melihat suatu file, aplikasi juga tidak bisa.
+
+00:10:12.540 --> 00:10:16.980
+Ini adalah yang lebih aman dari keduanya dan merupakan pilihan yang direkomendasikan Microsoft kapanpun itu sudah cukup.
+
+00:10:17.040 --> 00:10:18.880
+Jenis kedua disebut izin aplikasi application permission.
+
+00:10:19.340 --> 00:10:22.140
+Di sini aplikasi bertindak sendiri tanpa ada pengguna yang masuk sama sekali,
+
+00:10:22.480 --> 00:10:26.500
+yang membuatnya sangat kuat karena bisa menjangkau apapun yang dicakup izinnya di seluruh organisasi.
+
+00:10:27.640 --> 00:10:29.920
+Itulah sebabnya hanya administrator yang bisa menyetujui izinnya.
+
+00:10:29.920 --> 00:10:36.100
+Pemguna biasa bisa menyetujui aplikasi untuk data mereka sendiri dan izin aplikasi memerlukan seseorang dengan hak admin atas seluruh penyewatenan.
+
+00:10:36.460 --> 00:10:38.360
+Anda bisa menelit kedua jenis ini dari cara aplikasi meminjam.
+
+00:10:38.900 --> 00:10:42.920
+Ketika aplikasi kecil meminta Anda secara pribadi untuk menyetujui pembacaan profil Anda, itu boleh kasihkan.
+
+00:10:43.740 --> 00:10:47.040
+Ketika tim TI Anda meluncurkan alat yang membaca setiap kotak surat di perusahaan,
+
+00:10:47.140 --> 00:10:49.560
+itu adalah izin aplikasi dan seorang admin telah menyetujuinya.
+
+00:10:50.280 --> 00:10:53.640
+Ada alasan praktis mengapa hal ini penting bagi Anda meskipun Anda tidak pernah menulis kodok pemerintah.
+
+00:10:53.640 --> 00:10:57.800
+Ketika layar izin muncul di Teams atau Outlook, Anda adalah pemilik sumber daya seperti sebelumnya
+
+00:10:57.800 --> 00:11:01.180
+dan Anda yang memutuskan seberapa banyak data Anda yang bisa dipinjam oleh aplikasi.
+
+00:11:02.160 --> 00:11:05.220
+Panduan Microsoft sendiri selalu kembali pada satu aturan yang disebut hak istimewa terkecil.
+
+00:11:06.220 --> 00:11:08.780
+Berikan aplikasi izin paling minim yang bisa menyelesaikan pekerjaan.
+
+00:11:09.320 --> 00:11:12.960
+Jika aplikasi hanya perlu membaca profil Anda, aplikasi seharusnya meminta izin baca, bukan baca.
+
+00:11:13.120 --> 00:11:17.760
+Membaca dan menulis adalah permintaan yang lebih besar dan tidak ada alasan untuk memberikannya jika izin yang lebih kecil sudah cukup.
+
+00:11:17.840 --> 00:11:19.320
+Kesalahan dan batasan yang layak diketahui.
+
+00:11:19.320 --> 00:11:23.660
+Sekarang untuk bagian jujurnya, karena O-Out aman jika dibangun dengan baik dan rapuh jika tidak.
+
+00:11:24.080 --> 00:11:27.080
+Disinilah detail yang disebutkan di awal episode akhirnya muncul.
+
+00:11:27.860 --> 00:11:32.560
+Kesalahan paling umum dan detail yang saya minta untuk diperhatikan adalah memperlakukan O-Out sebagai sistem masuk login.
+
+00:11:33.140 --> 00:11:35.680
+O-Out memberikan akses dan tidak membuktikan siapa Anda sebenarnya.
+
+00:11:36.140 --> 00:11:38.600
+Kedua pekerjaan itu terdengar serupa padahal sebenarnya berbeda.
+
+00:11:38.740 --> 00:11:43.000
+Itulah sebabnya standar pendamping bernama OpenID Connect ditempatkan di atas O-Out untuk menangani identitas.
+
+00:11:43.220 --> 00:11:48.300
+Ketika pengembang melewatkan lapisan tersebut, mereka bisa saja mempercayai token yang sebenarnya tidak dimaksudkan untuk membuktikan apa-apa.
+
+00:11:48.300 --> 00:11:50.140
+Kesalahan kedua adalah penanganan pengalihan true.
+
+00:11:50.880 --> 00:11:54.400
+Ingat kembali catatan yang dikirim aplikasi di awal yang memberitahu kemana harus mengembalikan nanti.
+
+00:11:54.960 --> 00:11:56.180
+Alamat itu disebut pengalihan.
+
+00:11:56.740 --> 00:12:01.960
+Dan jika diperiksa secara longgar, penyerang dapat menukar alamat mereka sendiri dan mengambil kode yang ditujukan untuk aplikasi asli.
+
+00:12:02.480 --> 00:12:06.940
+Praktik terbaik saat ini adalah cocokan tepat sehingga hanya alamat yang disetujui sebelumnya yang diterima.
+
+00:12:07.500 --> 00:12:10.620
+Kesalahan ketiga adalah melewatkan PKCE pada aplikasi yang tidak bisa menjaga rahasia.
+
+00:12:11.020 --> 00:12:16.760
+Aplikasi seluler dan aplikasi yang berjalan sepenuhnya di dalam browser tidak dapat menyimpan kata sandi tersembunyi dengan aman yang menjadikannya target utama.
+
+00:12:16.760 --> 00:12:21.020
+PKCE diciptakan tepat untuk situasi ini dan tidak ada alasan bagus untuk tidak menggunakannya.
+
+00:12:21.460 --> 00:12:22.820
+Kesalahan keempat hanyalah kebiasaan, Mama.
+
+00:12:23.400 --> 00:12:26.420
+Alur implisit dan pemberian kata sandi masih ada di perangkat lunak lama.
+
+00:12:26.620 --> 00:12:31.100
+Meskipun panduan keamanan terkini yang diterbitkan sebagai RFC 9700 pada Januari 2025,
+
+00:12:31.620 --> 00:12:35.780
+meminta pengembang untuk berhenti menggunakannya dan beralih ke alur kode otorisasi dengan PKCE.
+
+00:12:37.080 --> 00:12:38.760
+Ada juga batasan nyata di luar kesan-kesan tersebut.
+
+00:12:38.760 --> 00:12:43.400
+Token ke dalam warsa dan meskipun itu adalah fitur keamanan, itu berarti aplikasi harus menangani pemberian dengan hati-hati.
+
+00:12:43.560 --> 00:12:46.060
+Mencabut akses tidak selalu instan di semua tempat akses sebut diberikan.
+
+00:12:46.800 --> 00:12:53.560
+Karena standarnya fleksibel, dua implementasi bisa berpilaku berbeda, itulah sebabnya tombol yang sama bisa terasa lancar di satu sisi dan kaku di sisi lain.
+
+00:12:54.620 --> 00:12:55.760
+Bukan berarti O-Out itu rapuh.
+
+00:12:56.180 --> 00:12:59.400
+Artinya keamanan datang dari mengikuti aturan dan aturannya tidak rumit.
+
+00:12:59.400 --> 00:13:05.400
+Gunakan alur modern, tambahkan PKCE, cocokan pengalihan dengan tepat dan jangan pernah menganggap token sebagai bukti identitas.
+
+00:13:06.400 --> 00:13:13.140
+Arah pengembangannya adalah versi yang lebih rapi bernama O-Out 2.x1 yang menggabungkan praktik-praktik terbaik ini agar jalur yang aman juga menjadi jalur standar.
+
+00:13:13.820 --> 00:13:15.280
+Bagian ada poin praktik yang bisa di alam banyak.
+
+00:13:15.720 --> 00:13:20.520
+Saat melihat layar izin, bacalah karena layar itu menunjukkan dengan tepat cakupan apa yang diminta oleh aplikasi.
+
+00:13:20.760 --> 00:13:22.300
+Apa yang bisa dipetik dan satu pertanyaan Tuhan.
+
+00:13:22.860 --> 00:13:23.620
+Inilah kesimpulan kita.
+
+00:13:24.320 --> 00:13:28.320
+O-Out 2.0 adalah standar yang memungkinkan aplikasi meminjam sebagian akses Anda secara terbatas
+
+00:13:28.320 --> 00:13:29.900
+dan sementara alih-alih memegang kata sandian.
+
+00:13:30.200 --> 00:13:34.800
+Ini bekerja sebagai jabat tangan antara empat pihak Anda, aplikasi, server masuk, dan tempat data Anda berada
+
+00:13:34.800 --> 00:13:36.960
+serta berakhir dengan token terbatas yang akan kedaluarsa.
+
+00:13:37.780 --> 00:13:40.880
+Dalam dunia Microsoft, jabat tangan itu berjalan melalui Microsoft Enter ID.
+
+00:13:41.300 --> 00:13:45.840
+Dan begitulah cara aplikasi mencangkau data Teams, SharePoint, OneDrive, dan Outlook Anda melalui Microsoft Graph.
+
+00:13:46.320 --> 00:13:50.500
+Semuanya bukanlah sihir dan sekarang Anda bisa menjelaskan semuanya kepada rekan kerja dalam satu tarikan napas
+
+00:13:50.500 --> 00:13:52.820
+yang membawa satu tarikan napas yang membawa saya pada pertanyaan untuk Anda.
+
+00:13:52.880 --> 00:13:56.280
+Kapan terakhir kali Anda benar membaca izin yang diminta aplikasi sebelum mengklik setuju?
+
+00:13:56.700 --> 00:13:57.740
+Beritahu saya di kolom komentar.
+
+00:13:58.320 --> 00:14:03.220
+Jika ini membuat topik tersebut tidak terlalu mengintimidasi,
+
+00:14:03.560 --> 00:14:08.160
+berlanggananlah ke M365FM untuk menguasai perangkat dan pola pikir yang membentuk masa depan pekerjaan.
