@@ -101,6 +101,23 @@ class UnitTest(unittest.TestCase):
         d2 = M.episode_desc("de", "Kurzer Satz. " + "Lang " * 60 + "Ende.")
         self.assertLessEqual(M.wlen(d2), 155)
 
+    def test_desc_short_closing_sentence_does_not_beat_long_answer(self):
+        # episodes/VEav3kr_Yfk.json: der Kernsatz ('Diese Folge zeigt ...') ist laenger als DESC_MAX, der kurze Schlusssatz darf ihn nicht verdraengen
+        cases = {
+            "nl": ("Tien apparaten komen soepel door Autopilot; tienduizend gedragen zich op manieren die niemand had verwacht. Deze aflevering legt uit "
+                   "waarom uitrols van Intune en Autopilot na de pilot mislukken: niet door bugs, maar door een model dat een apparaat ziet als iets wat je "
+                   "configureert in plaats van een reeks die je orkestreert. En wat je eraan kunt doen.",
+                   "Deze aflevering legt uit waarom uitrols van Intune en Autopilot na de pilot mislukken."),
+            "de": ("Zehn Geräte laufen sauber durch Autopilot – zehntausend verhalten sich plötzlich so, wie es niemand erwartet hätte. Diese Folge zeigt, "
+                   "warum Intune- und Autopilot-Rollouts nach dem Pilotprojekt scheitern: nicht an Fehlern, sondern an einem Modell, das ein Gerät als etwas "
+                   "sieht, das man konfiguriert, statt als Abfolge, die man orchestriert. Und was Sie dagegen tun können.",
+                   "Diese Folge zeigt, warum Intune- und Autopilot-Rollouts nach dem Pilotprojekt scheitern."),
+        }
+        for l, (text, core) in cases.items():
+            d = M.episode_desc(l, text, prefer_answer=True, has_video=True)
+            self.assertTrue(d.startswith(core), d)
+            self.assertTrue(100 <= M.wlen(d) <= 155 and not d.endswith("…"), d)
+
     def test_desc_boilerplate_and_emoji_removed(self):
         d = M.episode_desc("en", "In this episode of the m365.fm podcast, we look at Copilot adoption 😵‍💫 in large tenants and what to measure first.")
         self.assertFalse(d.lower().startswith("in this episode"))
