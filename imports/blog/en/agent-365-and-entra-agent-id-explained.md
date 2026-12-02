@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-26
 topics: [agent-365, agent-id, microsoft-entra, agent-registry]
+video: 2lzoLlpx2F4
+video_title: "Agent 365: How to Manage AI Agents and Stop Agent Sprawl"
+video_date: 2026-12-02
 keypoints:
   - "Agent 365 is the unified registry and control plane for agents in the Microsoft 365 admin center. Entra Agent ID remains the identity foundation underneath it."
   - "Agent ID creates and manages agent identities and agent identity blueprints. It is available to all Microsoft Entra customers."
