@@ -138,6 +138,24 @@ class Output(unittest.TestCase):
         self.assertEqual(PQ.next_n("lean", []), 1)
 
 
+class FernetLineEnd(unittest.TestCase):
+    """cryptography 51 lehnt Fernet-Tokens mit Zeilenende ab; data/pillar_quiz_keys.enc endet mit \\n (2.12.2026: CI rot, push in worker.yml betroffen)."""
+    def test_decrypt_accepts_trailing_newline(self):
+        f = PQ.fernet("k"); doc = {"path": "p", "keys": [], "order": "o"}
+        self.assertEqual(PQ.decrypt_keys(PQ.encrypt_keys(doc, f) + b"\n", f), doc)
+        self.assertEqual(PQ.decrypt_keys(PQ.encrypt_keys(doc, f) + b"\r\n", f), doc)
+
+    def test_load_keys_reads_file_as_written(self):
+        f = PQ.fernet("k"); doc = {"path": "p", "keys": [{"qid": "x-1"}], "order": "o"}
+        with tempfile.TemporaryDirectory() as d, patch.object(PQ, "KEYS", Path(d) / "keys.enc"):
+            PQ.KEYS.write_bytes(PQ.encrypt_keys(doc, f) + b"\n")   # so schreibt run/regen/retranslate die Datei
+            self.assertEqual(PQ.load_keys(f), doc)
+
+    def test_wrong_key_still_refused(self):
+        blob = PQ.encrypt_keys({"keys": []}, PQ.fernet("k")) + b"\n"
+        with self.assertRaises(SystemExit): PQ.decrypt_keys(blob, PQ.fernet("anderer"))
+
+
 class _RunBase(unittest.TestCase):
     """Attrappen statt API und temporaere Dateien fuer FullRun und ClusterRun."""
     LEGACY = True
