@@ -1,0 +1,154 @@
+{
+ "en": {
+  "html": "<p>DAX has a reputation for being intimidating, and a lot of that reputation is undeserved. Power BI hides more than 250 functions behind a small formula bar, and that whole toolbox is called DAX. It stands for Data Analysis Expressions, and it is the language that turns your imported tables into answers you can't get by clicking alone.</p>\n<p>You might expect a steep learning curve, but in practice you will never touch most of those functions. What puts people off isn't the long list. It's a single concept called context. Once that clicks, the rest gets much easier. This guide explains what DAX is, where it lives, and why it behaves the way it does.</p>\n\n<h2>What Is DAX in Power BI?</h2>\n<p>DAX stands for Data Analysis Expressions. If you have ever opened Power BI Desktop and clicked into the formula bar at the top, you have already stood right in front of it. It is the language Power BI uses for calculations. The same language is found in Power Pivot in Excel and in Analysis Services, a Microsoft server product.</p>\n<p>Microsoft describes its purpose in one simple sentence: DAX helps you create new information from data that is already in your model. That is the entire job. Say your tables contain every sale the company made this year. They tell you what was sold, but not whether this quarter was better than the same quarter last year. That comparison is new information, and that is exactly what DAX is for.</p>\n\n<h3>Where a DAX formula can live</h3>\n<p>A DAX formula can exist in one of four places:</p>\n<ul>\n<li><strong>Measure:</strong> a calculation that updates live as a report is filtered.</li>\n<li><strong>Calculated column:</strong> a new column you add to a table, filled in row by row.</li>\n<li><strong>Calculated table:</strong> a formula that creates an entirely new table.</li>\n<li><strong>Security rule:</strong> a formula that determines which rows a person is allowed to see.</li>\n</ul>\n<p>For beginners, the first two matter most, and they are the only two you will need for a long time.</p>\n\n<h3>Do you need to memorize 250 functions?</h3>\n<p>No. The functions are grouped by purpose: some handle dates and times, others handle text, some add up numbers, and one group is built to compare this month with the last. People who work with DAX professionally look things up constantly, and that is completely normal. What you actually type is friendlier than the name suggests. A simple formula is usually a short name, an equals sign, and a word that sums a column. You don't need to memorize curly braces on day one, and the editor suggests functions as you type.</p>\n\n<h2>How DAX Differs from Excel Formulas</h2>\n<p>If you already know Excel, this is the point that makes the rest of DAX make sense. Excel formulas work with cells and ranges and are tied to where the data sits on the grid. Move a column and the formula can break, because it pointed to a location rather than an object.</p>\n<p>DAX works with entire columns and entire tables. When you reference a column in DAX, you mean the whole column, not a single cell inside it. That sounds like a small difference, but it changes how you think.</p>\n\n<h3>No lookups needed</h3>\n<p>In Excel, to show a product's price next to a sales figure, you would probably write a lookup. In a Power BI model, the sales table and the product table are already connected by a relationship, so the price is simply available. Most of the time you don't need to write a lookup formula at all, because the model already knows how the tables fit together.</p>\n\n<h3>One formula, many questions</h3>\n<p>The payoff is that a single formula can answer a hundred different questions. You write total revenue once, and it delivers the figure for every region, every month and every product, because it recalculates for whatever the report is currently showing. You don't copy it down a column the way you would in Excel.</p>\n<p>Excel remains brilliant at its purpose: one person working on a single table. DAX was built for the other case, where hundreds of people look at the same report and the numbers must stay correct no matter how they filter it.</p>\n\n<h3>An honest limit</h3>\n<p>There is no cell A1 in DAX, so you will have to actively unlearn some spreadsheet habits. If you write a measure that references only a column, for example to retrieve the revenue amount on its own, DAX returns an error, because there is no single row to fetch. You have to say how the column should be combined, usually by summing it. This trips up almost everyone coming from a spreadsheet.</p>\n\n<h2>Measures vs. Calculated Columns</h2>\n<p>Almost every beginner problem in DAX comes down to one decision you make before writing a single formula: do you need a calculated column or a measure? Both use DAX, but they behave very differently.</p>\n\n<h3>Calculated columns</h3>\n<p>A calculated column is the one that feels familiar. You add a new column to a table and DAX fills it in for every row, one by one. If your sales table has quantity and price, a calculated column can work out the amount for each row. If you want to sort customers into age groups, a calculated column can label each one.</p>\n<p>The key detail is timing. The calculation runs when the data refreshes, and the results are then stored in your model.</p>\n\n<h3>Measures</h3>\n<p>A measure is the opposite: it stores no result at all. It calculates the answer live, at the moment someone looks at the report, based on what is currently on screen. A total revenue measure shows one number for the whole company, another for a region and another for a month, all from the same formula. Nothing is stored, because the answer is constantly changing.</p>\n\n<h3>The profit margin trap</h3>\n<p>There is a trap that teaches people the difference the hard way. Suppose you want profit margin, meaning profit divided by revenue. If you build it as a calculated column, you get a correct percentage for each individual row. But when you want to show an average margin for an entire region, the number is wrong, because you averaged a pile of percentages instead of dividing total profit by total revenue. You need the ratio of the sums, not the sum of the ratios, and only a measure gets that right.</p>\n\n<h3>How to choose</h3>\n<p>The choice depends on what you will do with the result. If it needs to serve as a label, a slicer, a row heading or a category to filter by, use a calculated column. If you need a number in the middle of a chart or table that responds to clicks, use a measure. If both would work, lean toward the measure.</p>\n<p>That last point matters more than it sounds. Every calculated column takes up space in your model, and that storage has a cost. Measures don't use that space. In a small file you will never notice, but in a real one with millions of rows, a handful of careless columns can slow everything down.</p>\n\n<h2>Understanding Context: The Key Concept in DAX</h2>\n<p>Beneath both measures and calculated columns lies the concept that decides whether DAX feels easy or impossible. It is called context, and it simply means the set of rows a formula is allowed to look at while it runs. Change the context and the same formula returns a different result. That isn't a bug. It is the whole design.</p>\n\n<h3>Row context</h3>\n<p>Row context means the current row. It occurs when DAX walks through a table row by row, either because you created a calculated column or because you use a function that deliberately iterates over rows. If nothing is being iterated, there is no row context. That rule is worth keeping in mind.</p>\n\n<h3>Filter context</h3>\n<p>Filter context is everything that has already been filtered before your formula even starts. Every cell in a report has its own filter context. A slicer for the year, a chart split by region, a page filter, or even clicking a bar in another chart all feed into it.</p>\n<p>This is where beginners go wrong, and it is so common that DAX teachers warn about it explicitly. Many assume that each row of a table visual is calculated individually, as if the formula ran once per row. That assumption is wrong. Each cell is calculated under its own filter, and that filter can quietly span many rows at once. When someone says a DAX number is wrong, this misunderstanding is usually the reason.</p>\n\n<h3>Context in action</h3>\n<p>Picture a table of total revenue with brands listed down the side. The formula never changes, yet the number next to each brand is different, because each cell carries its own filter for that brand. Nothing was edited between the rows. Context did all the work. The same thing happens with a slicer: clicking a region recalculates every cell under the new filter. Once you can picture this, you can predict what a measure will do before you write it.</p>\n<p>Filters also travel. When you filter a product table, that filter flows through the relationship down into the sales table, so the revenue figures narrow as well. Row context does not travel this way, which is another reason the two behave so differently.</p>\n\n<h3>CALCULATE: turning context into a tool</h3>\n<p>The one function that turns context from a trap into a tool is CALCULATE. It lets you change the filters under which a formula runs, so you can ask for a number as though only last year were selected. Microsoft calls it one of the most powerful functions in DAX, and once you understand context, you will see why.</p>\n<p>Context really is the hardest part, and it takes repetition to sink in. Almost everything else in DAX is mostly a matter of remembering which function does what, which is more lookup than genuine skill. Understand context and the rest follows.</p>\n\n<h2>What People Actually Build with DAX</h2>\n<p>Context is abstract until you see what it is good for. Here are the things people actually build with DAX, each one a question a normal chart can't answer on its own.</p>\n<ol>\n<li><strong>Growth over time.</strong> This covers year-over-year and quarter-over-quarter comparisons and running totals that accumulate across months. It is often the moment someone first opens the formula bar: a simple chart shows the current month, but someone in the meeting immediately asks how it compares to last year. DAX has a whole group of functions built for exactly this.</li>\n<li><strong>Measures that must survive filtering.</strong> Think profit margin, conversion rate and average order value. These are the calculations that fail if built incorrectly.</li>\n<li><strong>Rankings.</strong> Questions like which product leads in which region, or which salesperson is ahead in which category. Simple sorting isn't enough, because the rank has to reset within each group.</li>\n<li><strong>Grouping and bucketing.</strong> Sorting customers into age groups or orders into value tiers so you can analyze the groups instead of the raw data. This is a job for a calculated column, since the group is a label you want to use as a slicer.</li>\n</ol>\n\n<h3>A small worked example</h3>\n<p>Imagine a sales table with the actual transactions, a product table with names and categories, and a date table with one row per day. You write a measure for total revenue, a second for last year's revenue and a third that compares the two. The second and third build on the first, because measures can use other measures as building blocks.</p>\n<p>Notice that you didn't change the original tables at all. You added three small measures, and the report became something an executive can actually steer by. This layering is what keeps a real model readable instead of turning it into one giant formula: small measures, stacked and reused, each answering one clear question.</p>\n\n<h2>Common Mistakes and Stumbling Blocks</h2>\n<p>If DAX sounds approachable so far, that's accurate, but it would be dishonest to pretend everything is smooth. Here is where people actually stumble.</p>\n\n<h3>Mixing up row context and filter context</h3>\n<p>This is the most common mistake. It shows up as totals that don't match, averages that are slightly off and percentages that make no sense. The fix isn't more functions. It is pausing to ask which rows the formula can see.</p>\n\n<h3>Over-relying on calculated columns</h3>\n<p>A close second is leaning on calculated columns because they feel safer. They behave like the Excel columns you already trust, so they are tempting. But they consume memory, and many are simply unnecessary, since a measure can often deliver the same result more leanly and more correctly.</p>\n\n<h3>Switching on bidirectional relationships</h3>\n<p>The third trap is enabling bidirectional relationships without understanding them. A relationship normally filters in one direction, from the one side to the many side. Bidirectional filtering lets filters flow both ways, and in certain cases it is genuinely useful. But it is also dangerous, because it can quietly create ambiguous paths and wrong results. Those who know DAX best treat it with real caution. Beginners should avoid it until the model makes sense.</p>\n\n<h3>Blaming DAX for a slow report</h3>\n<p>The fourth mistake is blaming DAX when the model is the problem. Slow visuals and formulas are often a symptom of a poorly structured model rather than a bad formula. Power BI includes a tool called Performance Analyzer that shows exactly which visual and which formula is eating the time. Make it your first stop before rewriting anything.</p>\n\n<h3>The honest limits</h3>\n<ul>\n<li>The learning curve is real. Microsoft's own beginner guidance says DAX can be difficult to learn.</li>\n<li>Calculated columns and complex formulas each cost you something, either memory or time.</li>\n<li>Not every function exists in every version of the tools, and the language keeps changing, so an old tutorial can go stale quickly.</li>\n<li>There are no cell references anywhere, so you have to shed some of your spreadsheet instincts first.</li>\n</ul>\n<p>None of this is a reason to avoid it. It is a reason to expect a few frustrating afternoons rather than magic. And if you ever feel behind, remember that even people who work with DAX professionally look things up almost every week. Nobody has all those functions memorized, and you don't need to either.</p>\n\n<h2>Where DAX Fits: Power BI, Excel, Microsoft Fabric and Azure</h2>\n<p>DAX lives in more than one place in the Microsoft world, which is good news for your skills. It isn't a single-product trick that disappears when you switch tools.</p>\n<ul>\n<li><strong>Power BI Desktop</strong> is the first home. It can be downloaded for free, and it is where most people write their first formula.</li>\n<li><strong>Power Pivot</strong> is the second, inside Excel. If you have ever built a PivotTable on top of a data model there, you were one click away from DAX without realizing it.</li>\n<li><strong>Analysis Services</strong> is the third, the Microsoft server product on which Power BI's models are based.</li>\n</ul>\n<p>This shared engine is why DAX appears in all three. They aren't three different languages that happen to look alike. It is a single language, and once you have learned it, it applies everywhere.</p>\n<p>Power BI itself is now part of Microsoft Fabric, the data platform on which Power BI models live. That is why a Power BI model is referred to as a Fabric item, and why settings for things like Copilot look more like Fabric settings than Power BI settings. Azure belongs in the picture because of shared lineage: the Tabular engine and modeling concepts behind DAX come from the Microsoft SQL Server family, a server technology that also runs in Azure. You don't need any of this to write your first measure, but it explains why the same concepts keep appearing in job postings for data roles.</p>\n\n<h3>Can Copilot write your DAX?</h3>\n<p>Partly. Copilot for Power BI can generate DAX and write DAX queries, but it requires a paid Fabric or Premium capacity. Some features are still in preview, and Microsoft stresses that it depends on a well-prepared model. Without that preparation, it can return generic or simply wrong answers. Copilot is a genuine head start, but the fundamentals still decide whether the answer is correct.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>DAX is the formula language behind Power BI and Power Pivot in Excel, and it works with whole tables and columns rather than individual cells.</li>\n<li>You only need measures and calculated columns for a long time. Ignore the rest of the 250 functions until you need them.</li>\n<li>Use a measure when you need a number that responds to filters and clicks. Use a calculated column when you need a label, slicer or category.</li>\n<li>When both options would work, choose the measure. Calculated columns take up space in your model.</li>\n<li>Remember the profit margin rule: you want the ratio of the sums, not the sum of the ratios.</li>\n<li>Before debugging a wrong number, ask which rows the formula can actually see.</li>\n<li>Build small measures and layer them on top of one another instead of writing one giant formula.</li>\n<li>Avoid bidirectional relationships until your model makes sense.</li>\n<li>If a report is slow, start with Performance Analyzer before rewriting formulas.</li>\n<li>Expect to look things up regularly. Even professionals do.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>DAX is far less frightening than three letters suggest. It is the formula language behind Power BI and Power Pivot in Excel, and it works with whole tables and columns rather than individual cells. Measures calculate their result live as you filter, while calculated columns store a value for every row. Underneath it all sits context, the concept that determines which rows a formula can see, and the one worth practicing until it feels obvious. Master that, and the rest of the language falls into place.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "DAX in Power BI: Key Concepts",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Know what DAX is",
+     "text": "Data Analysis Expressions: the formula language that creates new information from data already in your model."
+    },
+    {
+     "kopf": "Choose measure or column",
+     "text": "Measures calculate live while filtering; calculated columns store a value per row. When in doubt, pick a measure."
+    },
+    {
+     "kopf": "Understand context",
+     "text": "Row context is the current row; filter context is everything already filtered before the formula starts."
+    },
+    {
+     "kopf": "Use CALCULATE",
+     "text": "Change the filters a formula runs under to turn context from a trap into a tool."
+    },
+    {
+     "kopf": "Layer small measures",
+     "text": "Build measures on top of other measures, each answering one clear question."
+    },
+    {
+     "kopf": "Avoid common traps",
+     "text": "Skip needless calculated columns and bidirectional relationships; check Performance Analyzer for slow reports."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is DAX in Power BI?",
+    "a": "DAX stands for Data Analysis Expressions. It is the formula language Power BI uses for calculations, also found in Excel's Power Pivot and Analysis Services. Its purpose is to create new information from data already in your model, such as comparing this quarter with last year."
+   },
+   {
+    "q": "What is the difference between a measure and a calculated column in DAX?",
+    "a": "A calculated column is filled in row by row when data refreshes, and its results are stored in the model. A measure stores nothing and calculates live based on the current filters in the report. If both would work, prefer the measure."
+   },
+   {
+    "q": "What is context in DAX?",
+    "a": "Context is the set of rows a formula is allowed to look at while it runs. Row context means the current row, while filter context is everything already filtered by slicers, charts, or page filters. Changing the context changes the result of the same formula."
+   },
+   {
+    "q": "Do I need to memorize all 250 DAX functions?",
+    "a": "No. Most people never use the majority of them, and even professionals look things up constantly. Functions are grouped by purpose, such as dates, text, or aggregation, and the editor suggests them as you type. Understanding context matters far more than memorizing functions."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Measures vs. Calculated Columns",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Measure",
+     "punkte": [
+      "Calculates live when someone views the report",
+      "Stores no result, so it uses no model space",
+      "Responds to slicers, filters and clicks",
+      "Correct for ratios like profit margin",
+      "Best choice when both options would work"
+     ]
+    },
+    "rechts": {
+     "titel": "Calculated Column",
+     "punkte": [
+      "Filled in row by row for the whole table",
+      "Runs at data refresh and is stored in the model",
+      "Ideal for labels, slicers and row headings",
+      "Averaging row percentages gives a wrong regional margin",
+      "Careless columns can slow down large models"
+     ]
+    }
+   },
+   {
+    "titel": "DAX at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "250+",
+      "text": "functions sit behind the formula bar, but you will never need most of them"
+     },
+     {
+      "wert": "4",
+      "text": "places a DAX formula can live: measure, column, table, security rule"
+     },
+     {
+      "wert": "Context",
+      "text": "the one concept that decides whether DAX feels easy or impossible"
+     },
+     {
+      "wert": "CALCULATE",
+      "text": "the function that turns context from a trap into a tool"
+     },
+     {
+      "wert": "Free",
+      "text": "Power BI Desktop can be downloaded for free and is where most people start"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "According to the article, what is the main concept that makes DAX feel intimidating for beginners?",
+    "opts": [
+     "Memorizing more than 250 functions",
+     "Understanding context",
+     "Writing curly braces correctly",
+     "Learning to write lookup formulas"
+    ],
+    "a": 1,
+    "why": "The article says the long function list isn't the problem; the single concept of context is what puts people off, and once it clicks, the rest gets easier."
+   },
+   {
+    "q": "Why does a profit margin built as a calculated column give wrong results at region level?",
+    "opts": [
+     "Calculated columns cannot divide two numbers",
+     "Calculated columns refresh too slowly for regional data",
+     "It averages row-level percentages instead of dividing total profit by total revenue",
+     "Relationships block filters from reaching the calculated column"
+    ],
+    "a": 2,
+    "why": "You need the ratio of the sums, not the sum of the ratios, and only a measure calculates that correctly under each filter."
+   },
+   {
+    "q": "How does DAX differ from Excel formulas in what it references?",
+    "opts": [
+     "DAX works with whole columns and tables, not cells or grid positions",
+     "DAX works only with single cells like A1",
+     "DAX requires a lookup formula to connect every table",
+     "DAX formulas must be copied down a column"
+    ],
+    "a": 0,
+    "why": "Excel formulas are tied to cells and ranges, while DAX references entire columns and tables, so there is no cell A1 in DAX."
+   },
+   {
+    "q": "Which function does the article say turns context from a trap into a tool?",
+    "opts": [
+     "SUM",
+     "RELATED",
+     "CALCULATE",
+     "FILTER"
+    ],
+    "a": 2,
+    "why": "CALCULATE lets you change the filters under which a formula runs, for example asking for a number as though only last year were selected."
+   }
+  ],
+  "h": "9987740dd684540c"
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Nearly nine out of ten attacks on the internet begin with a stolen password. It is a secret you type into every website you visit, which means a single leak can spread much further than the site where it happened. Multi-factor authentication (MFA) demands a second, different kind of proof. Yet this is exactly where most people pick the weaker option.</p>\n<p>This guide explains why a password alone is not enough, what an \"authentication factor\" really is, how the sign-in process works, and which second step you should choose. You will also learn which mistakes can undo the whole effort.</p>\n\n<h2>Why a Password Alone Is Not Enough</h2>\n<p>A password answers exactly one question: are you really the person you claim to be? It is a single secret. Because most people reuse the same secret everywhere, it only has to leak once to stop being a secret at all.</p>\n<p>The scale of the problem is large. In 2024, criminals offered around 2.8 billion passwords for sale or gave them away for free. Of the passwords researchers examined, only about 3 in 100 met even basic complexity rules. Break-ins at ordinary websites rely more on stolen credentials than on clever exploits. In roughly 6 out of 10 breaches, a person was involved who clicked a link, replied to a message, or was talked into something. The weakest point is usually the human being who is asked to trust.</p>\n\n<h3>Why Longer Passwords Don't Solve It</h3>\n<p>Adding an exclamation mark or extra symbols makes a password harder to guess, but guessing has not been the main attack method for years. If someone else already knows your password, they do not need to guess it.</p>\n\n<h3>What a Password Manager Can and Cannot Do</h3>\n<p>A password manager is the one habit that makes everything else easier. It creates a separate, long, random password for every website, so a leak on one site does not hand over the keys to all the others. What it cannot fix is the deeper problem: a password is still a piece of knowledge that lives in your head or in a vault, so it can still be stolen.</p>\n<p>According to Microsoft's own research, MFA blocks more than 99.9 percent of attacks on compromised accounts. That figure comes from a study of automated attacks, so treat it as strong evidence rather than a promise for every individual user.</p>\n\n<h2>What Is an Authentication Factor? The Three Types Explained</h2>\n<p>The real weakness is not that your password is too short. It is that a password is a single answer that only has to be entered once. MFA fixes this by requiring a second answer of a <em>different</em> kind, and that word \"different\" matters.</p>\n<p>A factor is a piece of proof that you are you, and there are only three kinds:</p>\n<ul>\n<li><strong>Something you know:</strong> a password, a PIN, or the answer to a security question.</li>\n<li><strong>Something you have:</strong> your smartphone with an authenticator app, or a physical key on your key ring.</li>\n<li><strong>Something you are:</strong> a fingerprint or a face scan.</li>\n</ul>\n\n<h3>Two Items From the Same Category Count as One Factor</h3>\n<p>This is the rule that trips up many people. If your password is \"sunshine\" and your security question is your mother's maiden name, you have added no real security. Two passwords are still one category of proof, so the account remains exactly as vulnerable as before.</p>\n<p>It sounds obvious once it is said out loud, and it is the most common reason people believe they have MFA when they do not. Security questions are the usual version of this mistake. A question like \"What was your first car?\" feels personal, and personal feels safe, but the answer is often public somewhere. That makes it more of a hint than a lock.</p>\n\n<h3>Biometrics and Text Messages</h3>\n<p>\"Something you are\" is popular because you cannot forget your face or write your fingerprint on a sticky note. The catch is availability: not every device has a fingerprint reader you can trust, and not every service supports face-scan sign-in. Where it is offered, it is a great option.</p>\n<p>One detail surprises people: a text message counts as \"something you have\", even though it does not feel secure, because the code goes to a device you hold. The category is correct. The delivery method is weak, and that is a separate question from which category it belongs to.</p>\n<p>In practice, most MFA combines something you know with something you have: your password plus one more item stored somewhere an attacker cannot easily read.</p>\n\n<h2>How Multi-Factor Authentication Works During Sign-In</h2>\n<p>The everyday version is one you have used a thousand times. You enter your password, the service checks it, and instead of signing you in, it asks for one more thing. That extra step is the entire mechanism.</p>\n<p>The second item is usually a code. A one-time code is a secret with a very short shelf life, generated fresh for that single sign-in. Even if an attacker sees it appear, it is worthless a minute later. The service wants proof that does not come from something the attacker knows. If you know the password and still hold the phone, an attacker must steal two independent things instead of one, and that changes the economics of the whole attack.</p>\n\n<h3>How Security Keys and Passkeys Work</h3>\n<p>There is another version of the same idea. With a security key or passkey, your device holds a private key that never leaves it. When you sign in, the website sends a one-time challenge, your device signs that challenge, and the website verifies the signature. No reusable data is ever entered, so there is nothing to steal via the keyboard or overhear on a phone call.</p>\n<p>That explains why some second steps feel almost effortless while others feel like a chore: behind a single fingertip tap sits a lot of engineering.</p>\n\n<h3>Stay Signed In and Shared Computers</h3>\n<p>If a website offers to keep you signed in, this usually does not remove the MFA requirement; it only postpones the next prompt. On a shared or borrowed computer, always choose the option that signs you out when you are finished, because an open session is one that someone else can step into.</p>\n\n<h2>SMS, Authenticator Apps or Security Keys: Which Second Step Is Best?</h2>\n<p>Most people end up choosing among three options, and they are by no means equal.</p>\n\n<h3>Text Messages and Automated Calls</h3>\n<p>This is the option almost everyone already uses. You sign in, a code arrives on your phone, and you type it in. It is simple, works on any phone, and requires no installation. The convenience is real, and so is the weakness. A text message travels over the phone network, and that can be hijacked. Someone can convince your mobile carrier to move your number to a SIM card they control, and your codes then arrive on their phone.</p>\n<p>Google's own security research from 2019 puts numbers on this: text-based codes stop about 96% of bulk phishing attempts but only 76% of targeted ones. That makes them decent against broad attacks and much less effective against someone who picked you deliberately. Verizon's breach report even advises against using text codes for sign-in at all.</p>\n\n<h3>Authenticator Apps: Codes and Push Prompts</h3>\n<p>The middle option comes in two variants. In one, you receive a rotating code that you type in. This works well and does not rely on the phone network at all. In the other, you get a notification asking you to approve. That is faster but less mindful, and the weakness has a name: if an attacker only needs to flood you with approval requests until you give in, that is a real attack, and it works more often than it should.</p>\n<p>The fix is called number matching. Instead of a simple approve button, the sign-in screen shows a number that you must enter in the app to continue. Now you cannot approve a sign-in you did not start without reading a number from a screen you are not looking at. Microsoft enables number matching in its authenticator app by default and does not let users turn it off.</p>\n<p>Prompts remain far superior to text messages. Google's research on prompt-based sign-in found that they block about 99% of bulk phishing and 90% of targeted attacks.</p>\n\n<h3>Security Keys and Passkeys</h3>\n<p>The strongest option is a security key or passkey. A security key is a small piece of hardware you plug in. A passkey is built on the same concept, living on your phone, laptop or password manager, with the credentials bound to that device. According to CISA, this is the only widely available method that is truly phishing-resistant.</p>\n<p>It is also faster. By Microsoft's own figures, signing in with a passkey is roughly three times faster than typing a password and eight times faster than a password plus a standard MFA prompt. Sign-ins succeed in about 98% of cases, compared with 32% for passwords.</p>\n<p>The rule that simplifies the whole comparison: any MFA is better than none, and phishing-resistant is better than everything else.</p>\n\n<h2>Why \"Phishing-Resistant\" Is the Phrase That Matters</h2>\n<p>Phishing used to be easy to spot: bad grammar, a strange sender, an urgent request to enter your password. That version still exists, but the one that beats MFA is different. It is a near-perfect copy of the real sign-in page.</p>\n<p>The trick is that the fake page sits between you and the real service. You enter your password into the copy, and the copy forwards it to the real site. The real site asks for your code, you type it into the copy, and the copy forwards that too. From your perspective, everything looks normal, and the attacker ends up in your session. Security professionals call this an adversary-in-the-middle attack. The code you entered was correct; it simply went to the wrong place.</p>\n\n<h3>Push Fatigue and Prompt Bombing</h3>\n<p>Push fatigue is the simpler variant and needs no fake page at all. The attacker already has your password. They keep trying to sign in, and every attempt triggers a notification on your phone. The bet is that you will eventually tap approve just to make it stop.</p>\n<p>This has happened to a real company. In September 2022, a hacker group obtained a contractor's credentials. It bombarded his phone with approval requests, and when he did not give in, it contacted him on WhatsApp to convince him that the flood was a glitch he should resolve. He approved one prompt, and the group was in. The password held perfectly; the second step was the failure, because it was a tap that a human could be talked into.</p>\n\n<h3>How Attackers Bypass MFA</h3>\n<p>Verizon's 2025 breach report looked specifically at attacks on Microsoft 365 accounts and ranked the bypass methods. Token theft accounted for 31%, prompt bombing for 20%, and adversary-in-the-middle attacks for 9%. Together, these cover most of what defeats MFA in the real world.</p>\n<p>A security key or passkey survives all of this for one reason: at no point in the exchange is there a reusable secret. The key will not produce a signature for a fake website, so a copied page has nothing to relay. There is no code to read out to a stranger and no simple approve button to press until someone caves. The attack has to change shape entirely.</p>\n<p>One honest caveat: MFA is a speed bump, not a wall. Google's figures for targeted attacks, 76% for text codes and 90% for prompts, mean that roughly one in ten determined attackers still gets through against prompts. What MFA buys you is time and cost. It makes you a harder target than the person next to you, and that is often the whole game.</p>\n\n<h2>Rolling Out MFA Without a Revolt</h2>\n<p>If you are setting this up only for yourself, this part is short: switch it on, choose the strongest method your account supports, and carry on with your day. If you are doing it for a team, the order matters more than the tool.</p>\n<ol>\n<li>Start with a small group willing to serve as the test case, and let them break it before everyone else has to pass through it.</li>\n<li>Then widen the circle, rolling out to your riskiest accounts first: anyone who can reset other people's passwords, anyone with financial access, and anyone touching the systems everything else depends on.</li>\n<li>Give people at least two ways to prove their identity, plus a path back in if both fail.</li>\n</ol>\n<p>Microsoft now requires MFA for the portals that manage Azure and Microsoft 365, so in many tenants this decision has already been made for you.</p>\n\n<h3>Plan for Recovery and Friction</h3>\n<p>A second factor that cannot be replaced is a security control that turns into a permanent lockout when someone drops their phone in a lake. Set up recovery codes and an emergency account before you need them, and store them somewhere you can still reach at two in the morning. Nobody enjoys this part, but it is what keeps a rollout from failing.</p>\n<p>Expect friction and plan for it rather than being surprised. In a Google study, 38% of users in one experiment did not have their smartphone with them when asked to authenticate, and another 34% could not remember their backup email address. Those numbers are exactly why you introduce a second method and build a recovery path that actually works.</p>\n\n<h3>Communicate the Why</h3>\n<p>Most teams skip communication. Explain in one sentence why you are doing this, and frame it around the attacker, not the employee: a stolen password alone is no longer enough. If people see MFA as bureaucracy, the day your team starts looking for ways around it is the day a rollout that looked like a success begins to fail.</p>\n\n<h2>Common Mistakes That Undermine MFA</h2>\n<p>Six habits can quietly undo MFA, and most have nothing to do with settings.</p>\n<ul>\n<li><strong>Choosing a second factor from the same category as your password.</strong> A security question is not a second factor, and neither is a second password. If both proofs come from your memory, one good guess about your life defeats both.</li>\n<li><strong>Approving a prompt you did not trigger.</strong> That single tap is the whole trick behind push bombing. If your phone asks you to approve a sign-in you did not start, the answer is no, and then you change your password.</li>\n<li><strong>Leaving old methods attached to the account.</strong> An old phone number, an email address you no longer check, or a hardware key sitting in a drawer: every registered method is a door, and a forgotten door is one someone else can use.</li>\n<li><strong>Leaving administrators on text-message sign-in.</strong> Admin accounts are the ones attackers want most, so if anyone deserves a security key or passkey, they do.</li>\n<li><strong>Postponing recovery until the day it is needed.</strong> Then a security upgrade becomes an outage. Recovery is the least exciting part of MFA, yet it decides whether people trust the whole system.</li>\n<li><strong>Treating MFA as a finish line.</strong> Sign-in logs exist for a reason, and someone should read them. A prompt-bombing attack on your tenant shows up in those logs long before it succeeds.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use a password manager so every site gets its own long, random password.</li>\n<li>Turn on MFA today, on any account that supports it. Any MFA beats none.</li>\n<li>Upgrade to a security key or passkey where you can, because phishing-resistant beats everything else.</li>\n<li>Remember that two items from the same category, such as a password plus a security question, count as only one factor.</li>\n<li>If you use prompts, choose number matching, and never approve a request you did not start.</li>\n<li>Prefer authenticator apps over text messages, since SMS codes can be hijacked via your phone number.</li>\n<li>Set up recovery codes and an emergency account before you need them.</li>\n<li>Remove old phone numbers, email addresses and keys that are still registered.</li>\n<li>Give administrator accounts the strongest method available, and read the sign-in logs.</li>\n<li>On shared computers, always sign out when finished.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>A password is a secret, and a secret is only one breach away from belonging to someone else. MFA adds a second kind of proof, and the one you choose decides whether you merely slow an attacker down or actually stop them. Phishing-resistant methods such as security keys and passkeys are the ones worth remembering, because they refuse to help a fake page or a persuasive stranger. If you take away one thing, take the order of priorities: switch on any MFA today, then upgrade to a key when you can. And ask yourself how many of the services you sign in to tomorrow would still be safe if your password were already in someone else's hands.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Choosing a Strong Second Step",
+   "typ": "vergleich",
+   "links": {
+    "titel": "Weaker options",
+    "punkte": [
+     "Text message codes travel over the phone network and can be hijacked",
+     "Text codes stop about 96% of bulk phishing but only 76% of targeted attacks",
+     "Simple approve prompts can be abused by prompt bombing",
+     "Security questions and second passwords count as only one factor"
+    ]
+   },
+   "rechts": {
+    "titel": "Stronger options",
+    "punkte": [
+     "Number matching defeats blind approvals of sign-ins you did not start",
+     "Prompts block about 99% of bulk and 90% of targeted phishing",
+     "Security keys and passkeys are phishing-resistant, with no reusable secret",
+     "Passkey sign-in is about three times faster than typing a password"
+    ]
+   }
+  },
+  "faq": [
+   {
+    "q": "What counts as a second authentication factor in multi-factor authentication?",
+    "a": "A second factor must come from a different category than your password. The three categories are something you know, something you have, and something you are. Two items from the same category, like a password and a security question, count as only one factor."
+   },
+   {
+    "q": "Is SMS text message authentication safe enough for MFA?",
+    "a": "It is better than no MFA but the weakest option. Codes travel over the phone network, which can be hijacked through SIM swapping. Google found text codes stop about 96% of bulk phishing but only 76% of targeted attacks."
+   },
+   {
+    "q": "What is the most secure MFA method?",
+    "a": "Security keys and passkeys are the strongest option. According to CISA, they are the only widely available phishing-resistant method. Your device signs a one-time challenge with a private key that never leaves it, so a fake website has nothing to relay or steal."
+   },
+   {
+    "q": "What is push fatigue or prompt bombing, and how can I prevent it?",
+    "a": "Attackers who already have your password repeatedly trigger approval notifications until you tap approve to stop them. Never approve a sign-in you did not start. Number matching, where you must enter a displayed number in the app, blocks this attack."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "MFA Effectiveness: Key Numbers",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "99.9%",
+      "text": "of attacks on compromised accounts blocked by MFA, per Microsoft's automated-attack study"
+     },
+     {
+      "wert": "2.8 billion",
+      "text": "passwords offered for sale or given away by criminals in 2024"
+     },
+     {
+      "wert": "96% vs. 76%",
+      "text": "text codes stop bulk phishing but far fewer targeted attacks"
+     },
+     {
+      "wert": "99% vs. 90%",
+      "text": "prompt-based sign-in blocks bulk and targeted phishing attempts"
+     },
+     {
+      "wert": "98% vs. 32%",
+      "text": "sign-in success with passkeys compared with passwords"
+     }
+    ]
+   },
+   {
+    "titel": "Rolling Out MFA Without a Revolt",
+    "typ": "schritte",
+    "punkte": [
+     {
+      "kopf": "Start with a pilot",
+      "text": "Begin with a small group willing to test it and break it first."
+     },
+     {
+      "kopf": "Protect risky accounts",
+      "text": "Widen the rollout to password-reset staff, financial access and critical systems first."
+     },
+     {
+      "kopf": "Offer two methods",
+      "text": "Give people at least two ways to prove identity, plus a way back in."
+     },
+     {
+      "kopf": "Prepare recovery",
+      "text": "Set up recovery codes and an emergency account before they are needed."
+     },
+     {
+      "kopf": "Explain the why",
+      "text": "Say in one sentence that a stolen password alone is no longer enough."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why does a password and a security question together fail to count as real MFA?",
+    "opts": [
+     "Security questions are always stored in plain text",
+     "Both come from the same category, so they count as one factor",
+     "Security questions expire too quickly to be useful",
+     "Websites ignore security questions during the sign-in process"
+    ],
+    "a": 1,
+    "why": "Two items from the same category, such as two things you know, still count as a single factor and add no real security."
+   },
+   {
+    "q": "What does number matching do to defend against push fatigue attacks?",
+    "opts": [
+     "It makes you enter a number shown on the sign-in screen",
+     "It limits approval requests to three attempts per day",
+     "It texts a backup number to a second phone",
+     "It replaces the password with a six-digit code"
+    ],
+    "a": 0,
+    "why": "Number matching requires entering a number from the sign-in screen, so you cannot approve a sign-in you did not start."
+   },
+   {
+    "q": "Why can a security key or passkey not be relayed by a fake sign-in page?",
+    "opts": [
+     "It sends codes only through the phone network",
+     "It changes your password after every single sign-in",
+     "It will not sign a challenge for a website that is fake",
+     "It stores your password in the cloud for verification"
+    ],
+    "a": 2,
+    "why": "The key never produces a signature for a fake website, so a copied page has nothing reusable to relay."
+   },
+   {
+    "q": "According to Google's research cited in the article, how well do SMS codes stop targeted attacks?",
+    "opts": [
+     "About 99 percent",
+     "About 90 percent",
+     "About 96 percent",
+     "About 76 percent"
+    ],
+    "a": 3,
+    "why": "Text codes stop about 76% of targeted attacks, compared with 96% of bulk phishing, making them weak against deliberate targeting."
+   }
+  ],
+  "h": "6522f2e7b359f720"
+ }
+}

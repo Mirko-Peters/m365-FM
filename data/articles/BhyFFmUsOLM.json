@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>Somewhere in your organization, an expense report is sitting in an inbox right now, waiting for someone to say yes. Power Automate approvals exist to take the waiting out of that picture. Your flow starts, asks a real person for a decision, and then carries on based on what that person said.</p>\n<p>You don't write code and you don't build an app. An approval is a single step you configure with a title, some details and a name. This article explains how approvals work, which types exist, where approvers respond, how they fit into Microsoft 365 and Azure, and which limits catch people by surprise.</p>\n\n<h2>What a Power Automate Approval Actually Is</h2>\n<p>An approval is a decision your flow requests from a real person. The flow pauses and waits until that person responds. Microsoft describes approvals as a way to automate sign-off requests and build human decisions into a workflow. Typical examples are vacation days, documents that need sign-off and expense reports.</p>\n<p>A flow is essentially an automated recipe. Something happens, such as someone filling out a form, and that event sets the recipe in motion. The event that starts the flow is called the <strong>trigger</strong>. Every further step is an <strong>action</strong>, a small task the flow carries out for you. An approval is one of those actions and sits in the middle of the recipe like any other step.</p>\n<p>The action that does the work is called <strong>Start and wait for an approval</strong>. You give it a title, some details and the person or people who should decide. The flow then waits, sometimes for days, until an answer arrives.</p>\n\n<h2>Why Approvals Matter</h2>\n<p>The work around a decision stays invisible until it is too late. A form gets filled out and then nobody has to remember to follow up, nobody has to find the right person to ask, and the request doesn't get stuck with someone who is busy with something else.</p>\n<p>Automating the question does not remove the human decision, and it shouldn't, because the decision is the whole point. What it removes is the chasing. Keep that in mind the next time someone worries that automation is taking over decision-making. The flow has no opinion; it simply carries a person's decision into the rest of the process.</p>\n\n<h2>How a Flow Asks Someone for a Decision</h2>\n<p>A flow runs in sequence. Something triggers it, then each step runs in order until the end of the recipe. When the flow reaches the approval step, three things determine what the approver sees:</p>\n<ul>\n<li><strong>Title:</strong> the one-line summary of the request.</li>\n<li><strong>Details:</strong> the body of the request.</li>\n<li><strong>Assigned to:</strong> the email addresses of the people being asked.</li>\n</ul>\n<p>You can format the details so the request reads like a tidy note instead of a wall of text. That matters more than it sounds. A manager who sees the amount, the date and the reason at a glance responds quickly. One who faces a jumble of fields closes the tab and promises to come back later.</p>\n<h3>Reading the response</h3>\n<p>Once the person answers, the response lands in a field called <strong>Outcome</strong>. Your flow reads it and works out the next steps. The usual pattern is a simple condition that reads almost like a sentence: if the outcome is approved, run one action; if it is rejected, run another.</p>\n<p>One detail trips people up: the basic Approve and Reject responses are case-sensitive. A flow looking for the word \"Approve\" will not recognize a lowercase version. The built-in condition builder handles this for you, which is another good reason to start there.</p>\n\n<h2>Approval Types: Who Gets to Decide</h2>\n<p>Choosing the right approval type is the first real decision you make. Each one answers a slightly different question about who is allowed to decide.</p>\n<h3>Everyone must approve</h3>\n<p>Every approver gets the same two buttons, Approve or Reject. The flow only continues once every person has responded, and a single rejection ends the whole thing, even if everyone else approved. Use it when a decision needs the whole group's agreement, for example when a committee signs off on a policy.</p>\n<h3>First to respond</h3>\n<p>As soon as one person approves, the request is complete and the flow moves on, while the rest of the group has nothing further to do. This is the type most people need, because usually someone should approve, not everyone.</p>\n<h3>Custom responses</h3>\n<p>Custom responses replace the simple Approve and Reject buttons with your own list of choices. Microsoft's own example is an expense report where the approver can choose between Accept, Reject and More information required. You can set them up to wait for one response or for all responses. A discount request is a good illustration: the approver picks from options such as up to 5%, up to 10% or up to 15%, or rejects the request. That single step does the work of a small negotiation, and the requester gets a clear answer instead of a vague \"maybe\".</p>\n<h3>Sequential approvals</h3>\n<p>In the sequential pattern, approvers are asked one at a time in a set order. Each person must answer before the request moves on to the next name. This is how many companies already escalate decisions, for instance a manager approving before finance gives final sign-off above a certain amount.</p>\n<p>These patterns are separate choices rather than one flexible setting, and for good reason: each embodies a policy. Everyone-must-approve prevents one person from waving something through, while first-to-respond prevents a decision from stalling because one approver is unavailable. Choosing a pattern really means deciding which risk bothers you more.</p>\n\n<h2>Where Approvers Respond: Outlook, Teams and the Action Center</h2>\n<p>Whether your approval works in practice depends on where the approver actually clicks the button. Approvers have three ways to respond. The first is used by almost everyone: the approval arrives as an Outlook email with working buttons built in, so your manager reads the request, clicks Approve or Reject and gets back to the day. The other two are a Microsoft Teams card and the Power Automate Action Center.</p>\n<p>Teams also has its own Approvals app. You can start an approval from the same place where you send a chat or channel message, without building a flow at all. Those requests run on Power Automate infrastructure in the background, and you can still build a flow around them later if you want to add steps before or after the approval.</p>\n<p>Two small conveniences help real teams. If you receive an approval and aren't the right person to decide, you can reassign it to someone else. If you send an approval and it remains unanswered, you can send a reminder. The practical advantage is matching the channel to where your approver already is: if your team lives in Teams, the card shows up within minutes, and if your culture prefers email, the inbox is the fastest route. By default the request goes out as an email, and you can add the Teams card alongside it.</p>\n<p>One more detail: the person who created the flow always appears in the approval details, in the email and in every client. Microsoft does this deliberately to stop anyone from spoofing the sender. An approval can't pretend to come from your boss.</p>\n\n<h2>A Simple Example from Start to Finish</h2>\n<p>Here is an approval flow you could build this afternoon. An employee fills out an expense report in a SharePoint list, and that new list item is the trigger. As soon as the item is saved, your flow starts running.</p>\n<p>The flow reaches the approval step, sets a title such as \"Expense report for approval\", adds the claim details and assigns the request to the employee's supervisor. Then the flow waits. The supervisor receives an email with the request and buttons, reads it and clicks. Suppose they choose \"More information required\" instead of a plain yes or no. The flow reads the outcome, follows the matching branch and sends the employee a short message asking for the missing receipt.</p>\n<p>If the manager approves, the flow sends a message to accounting to reimburse the claim. If the manager rejects it, the flow informs the employee and can include the reasons, so nobody has to guess.</p>\n<p>Step back and look at the shape: the flow is triggered, it asks, it waits and it reacts to the answer. Every approval you ever build is a variation on those four steps, no matter how complicated the business process looks from the outside. And very little of it is custom. You didn't invent a database, design a user interface or build a form from scratch. You pointed a flow at an existing list, added an approval step and wired up two or three simple branches.</p>\n\n<h2>How Approvals Fit into Microsoft 365 and Azure</h2>\n<p>Behind the scenes, your approvals are stored in Dataverse, Microsoft's data service for business applications. That is why a Dataverse database is a prerequisite, and why the very first approval in a brand-new environment may need to be set up once by an administrator.</p>\n<p>The cost side is reassuring. The Approvals connector is a standard connector, not a premium one. A connector is simply the component that lets a flow talk to another service. In practice, a regular Power Automate license, an Office 365 license or an eligible Dynamics 365 license is enough to build approval flows. You don't buy a special add-on just to ask someone a question.</p>\n<p>The same approval action appears across Microsoft's tools. You'll find it in Power Automate, Power Apps, Copilot Studio and Microsoft Teams, so you can use it wherever you already work. One caveat: approvals started in Teams currently all land in your organization's default environment, which matters if your team keeps its work somewhere specific.</p>\n<p>The Azure connection is simpler than it sounds. Power Automate itself runs in Microsoft's cloud. If you work in Azure, Logic Apps handles the same kind of task in its own way: it sends an approval email through the Office 365 Outlook connector and then checks the response with a condition. The format stays familiar even though the tool underneath differs. Azure does not offer the same approvals connector as Power Automate, which is worth knowing before you go looking for it.</p>\n<p>There is also a boundary to be honest about. Approvals are not a governance or compliance tool, and they don't enforce a policy on their own. They request a decision and record it. If you need an audit trail with retention rules and formal controls, that is a different and much larger topic.</p>\n\n<h2>Limits and Common Pitfalls</h2>\n<h3>The 28-day wait limit</h3>\n<p>A flow waiting for an approval can wait for 28 days. If the wait exceeds that, the flow fails with a timeout. The approval itself does not vanish, and that is what surprises people: it stays in the Action Center with no flow waiting on it until the requester or an environment administrator deletes it manually. These leftovers are called orphaned approvals, and in companies that create many approvals they slowly pile up.</p>\n<p>The cap exists because a running flow is a process held open by a server, and servers don't keep processes open indefinitely in case someone answers an email six weeks later. It's a design decision rather than an oversight. A common workaround is to split the job into two flows, one that creates the approval and one that waits for the result, which lets the process stretch much longer than a single flow run. No premium license is required for this.</p>\n<h3>Guests, Teams cards and small quirks</h3>\n<ul>\n<li>Guest users bring their own rules. By default a guest assigned an approval can't view or act on it unless they have a valid Power Automate membership. Guests who never accepted their invitation are dropped from the approver list entirely, and if everyone on the list is a pending guest, the approval can't be created at all.</li>\n<li>The email and the Teams card are two separate channels. If an approver answers by email, the Teams card may still show the old status. Microsoft's fix is to turn off the default notification email if you rely on the card, so you only have to look in one place.</li>\n<li>In the Outlook email, only the first five custom responses are clickable, timestamps appear in UTC and can't be changed, and attachment names must be unique or the notification won't be sent.</li>\n</ul>\n<h3>Beginner mistakes</h3>\n<ul>\n<li><strong>Asking everyone when you meant first to respond.</strong> It feels safer to include the whole group, but then the flow sits for days because one person is away and nobody wants to decide without them.</li>\n<li><strong>No plan for the rejection branch.</strong> A \"no\" arrives, nothing is connected to it and the process simply stops. Give every \"no\" somewhere to go, even if it's just an email explaining what happened.</li>\n<li><strong>Putting the approval where nobody looks.</strong> If approvers work in Teams and the request only arrives by email, or the other way round, you've built in a delay and blamed the tool for being slow.</li>\n<li><strong>Custom responses combined with a large group and \"everyone must approve\".</strong> Microsoft warns this can fail because the outcome field hits a data size limit. Keep the group small or switch to first to respond.</li>\n<li><strong>Wrapping a do-until loop around an approval.</strong> A loop that doesn't handle every possible outcome can spin forever. A simple condition or switch statement is the safer choice.</li>\n<li><strong>Hard-coding one person's name instead of a group.</strong> The day that person changes roles, your carefully built process quietly breaks and nobody notices until something important gets stuck.</li>\n</ul>\n<p>The pattern behind all of these: people treat an approval like a checkbox rather than a conversation with a person who has their own schedule, priorities and idea of what the request means.</p>\n\n<h2>Practical Takeaways: How to Get Started</h2>\n<ul>\n<li>Start small. Pick one boring, repetitive process where the pain is obvious, such as expense reports, time off or document sign-off.</li>\n<li>Begin with the simplest type: a single approver using first to respond. Add more people once the idea works.</li>\n<li>If a blank canvas feels intimidating, use one of Microsoft's approval templates and adapt it.</li>\n<li>Write a clear title and a few well-formatted details so your approver can decide within seconds.</li>\n<li>Build the \"what if the answer is no\" branch on day one.</li>\n<li>Send reminders through the channel your approver already watches rather than introducing a second tool.</li>\n<li>Test the flow yourself before sharing it by entering your own address in the Assigned to field. You'll spot the confusing title, missing detail or broken branch in five minutes.</li>\n<li>Plan around the 28-day limit instead of fighting it, and assign groups rather than individuals.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>A Power Automate approval is a flow that pauses to ask a human a question. The action behind it, Start and wait for an approval, lets you define who is asked, which choices they see and how the flow reacts, with answers arriving by email, a Teams card or the Action Center. Keep the limits in mind, namely the 28-day wait, the guest user rules and the Teams card that can fall out of sync, and start with one simple, well-chosen process. Done that way, approvals take the chasing out of decisions while leaving the decision itself where it belongs: with a person.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Building a Power Automate Approval",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Pick a simple process",
+     "text": "Start with one repetitive process, such as expense reports, time off or document sign-off."
+    },
+    {
+     "kopf": "Choose approval type",
+     "text": "Decide who may decide: everyone, first to respond, custom responses or sequential."
+    },
+    {
+     "kopf": "Write title and details",
+     "text": "Add a clear title, formatted details and the approver's address in Assigned to."
+    },
+    {
+     "kopf": "Branch on the outcome",
+     "text": "Use a condition for approved and rejected, and give the rejection branch a destination."
+    },
+    {
+     "kopf": "Test with yourself",
+     "text": "Enter your own address first to catch confusing titles, missing details and broken branches."
+    },
+    {
+     "kopf": "Plan for the limits",
+     "text": "A waiting flow times out after 28 days; assign groups and watch guest user rules."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What are the different approval types in Power Automate?",
+    "a": "Power Automate offers four patterns: everyone must approve (one rejection ends it), first to respond (one approval is enough), custom responses (your own choices instead of Approve/Reject), and sequential approvals (approvers answer one at a time in a set order)."
+   },
+   {
+    "q": "How long can a Power Automate flow wait for an approval?",
+    "a": "A flow can wait up to 28 days. After that it fails with a timeout. The approval itself stays in the Action Center as an orphaned approval until the requester or an administrator deletes it. Splitting the job into two flows is a common workaround."
+   },
+   {
+    "q": "Where can approvers respond to a Power Automate approval request?",
+    "a": "Approvers can respond in three places: an Outlook email with built-in Approve and Reject buttons, a Microsoft Teams card, or the Power Automate Action Center. Teams also has its own Approvals app. The default is an email, and a Teams card can be added."
+   },
+   {
+    "q": "Do I need a premium license to use approvals in Power Automate?",
+    "a": "No. The Approvals connector is a standard connector, not a premium one. A regular Power Automate license, an Office 365 license or an eligible Dynamics 365 license is enough. A Dataverse database is required, since approvals are stored there."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Everyone Must Approve vs. First to Respond",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Everyone must approve",
+     "punkte": [
+      "Flow continues only after every person has responded",
+      "A single rejection ends the whole request",
+      "Prevents one person from waving something through",
+      "Suits committee sign-offs on policies"
+     ]
+    },
+    "rechts": {
+     "titel": "First to respond",
+     "punkte": [
+      "One approval completes the request immediately",
+      "Remaining approvers have nothing further to do",
+      "Prevents stalling when one approver is unavailable",
+      "The type most people actually need"
+     ]
+    }
+   },
+   {
+    "titel": "Approval Limits and Pitfalls to Know",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "28 days",
+      "text": "Maximum wait before the flow fails with a timeout"
+     },
+     {
+      "wert": "Orphaned",
+      "text": "Timed-out approvals stay in the Action Center until manually deleted"
+     },
+     {
+      "wert": "First 5",
+      "text": "Only the first five custom responses are clickable in the Outlook email"
+     },
+     {
+      "wert": "UTC",
+      "text": "Email timestamps appear in UTC and can't be changed"
+     },
+     {
+      "wert": "Guests",
+      "text": "Guests need a valid Power Automate membership to act on approvals"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What happens when one approver rejects under the 'Everyone must approve' type?",
+    "opts": [
+     "The flow ends, even if all other approvers approved",
+     "The flow waits for the remaining approvers to respond",
+     "The rejection is ignored if most approvers approve",
+     "The request moves on to the next approver in sequence"
+    ],
+    "a": 0,
+    "why": "With 'Everyone must approve', a single rejection ends the whole approval, regardless of how many other people approved."
+   },
+   {
+    "q": "How long can a flow wait for an approval before failing with a timeout?",
+    "opts": [
+     "7 days",
+     "14 days",
+     "90 days",
+     "28 days"
+    ],
+    "a": 3,
+    "why": "A flow can wait 28 days; after that it times out, leaving an orphaned approval in the Action Center."
+   },
+   {
+    "q": "Which field receives the approver's answer so the flow can decide its next steps?",
+    "opts": [
+     "Assigned to",
+     "Outcome",
+     "Details",
+     "Title"
+    ],
+    "a": 1,
+    "why": "The response lands in the Outcome field, which the flow reads, typically through a condition checking for approved or rejected."
+   },
+   {
+    "q": "Why does Microsoft always show the flow creator in the approval details?",
+    "opts": [
+     "To let approvers reassign the request to the creator",
+     "To prevent anyone from spoofing the sender of an approval",
+     "To make the creator responsible for every final decision",
+     "To count the creator's license usage for billing purposes"
+    ],
+    "a": 1,
+    "why": "The creator always appears deliberately, so an approval cannot pretend to come from someone else, such as your boss."
+   }
+  ],
+  "h": "27a6bfc7e57dd57a"
+ }
+}

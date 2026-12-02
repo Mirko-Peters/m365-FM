@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Apache Spark began in 2009 as a university research project and went on to become the engine behind most big data platforms in use today. With Azure Databricks, Microsoft and the creators of Spark turned that engine into a service you can deploy in Azure. If you have heard the terms lakehouse, notebooks, clusters and Delta Lake but never saw how they fit together, this guide walks through the whole picture.</p>\n<p>You will learn what a lakehouse really is, what notebooks and clusters are for, and when Databricks makes more sense than Microsoft Fabric or Azure Synapse Analytics.</p>\n\n<h2>What Is Azure Databricks?</h2>\n<p>In its simplest form, Azure Databricks is a managed service in Azure where you apply code to your data and get answers, reports and machine learning models out the other end. Everything else is detail around that one sentence.</p>\n<p>The name comes from a company. Databricks was founded in 2013 by a group of researchers who developed Apache Spark. Spark originated at the University of California, Berkeley, and was released as open source in 2010. Microsoft and Databricks later turned the engine into a first-party service on Azure, with general availability announced in March 2018.</p>\n<p>First-party status matters in practice. The service is built into Azure, classic compute runs in your own Azure subscription, and your existing Microsoft identities work without a second directory to manage.</p>\n<p>One point confuses most people: Azure Databricks is not a database, and your data does not live inside it. Your files sit in a storage account you control. Databricks provides the services that read, transform and protect those files. Keep that in mind, because it explains almost every design decision that follows.</p>\n<p>The platform consists of five parts:</p>\n<ul>\n<li>A lakehouse that organizes data in open files</li>\n<li>A processing engine called Spark</li>\n<li>Notebooks, where you write your code</li>\n<li>Clusters, which provide the compute</li>\n<li>A governance layer that decides who sees what</li>\n</ul>\n\n<h2>The Lakehouse Idea: Data Warehouse Meets Data Lake</h2>\n<p>To understand the lakehouse, start with the problem most companies already have.</p>\n<h3>Data warehouses and data lakes</h3>\n<p>Data warehouses have served business reporting for about 30 years. The goal was simple: keep structured numbers in a shape that produces reports quickly. That still works. What worked less well was machine learning, because many warehouses rely on proprietary formats, and those formats limit what other tools can do with the data.</p>\n<p>Data lakes went the other way. Instead of one controlled format, files land in cheap cloud storage in whatever shape they arrive. The trade-off is that a lake is an inexpensive place for all kinds of data that was never validated well enough for reporting.</p>\n<h3>The real problem: two copies, two truths</h3>\n<p>Combine both and you get a problem that is not technical at all. You end up with the same data copied to two places, maintained by two teams and described in two slightly different ways. Finance reports one number, sales reports another. Nobody is lying, and nobody can say which number is right, because the copies drifted apart months ago.</p>\n<h3>How a lakehouse helps</h3>\n<p>A lakehouse is an attempt to stop the copying. You store one set of files in open formats and add a metadata layer on top. Microsoft describes the result as open access to data in standard formats, index structures designed for machine learning, and low query latency with high reliability for reporting. In other words, the warehouse experience without a second copy of everything.</p>\n<p>Open formats are the key. Files stored in a widely readable columnar format can be read by many different engines, so the same files can feed a dashboard, a machine learning model and a stream of live events without anything being exported. That is also why these platforms can exchange data, which becomes important when comparing Databricks with Fabric and Synapse.</p>\n<h3>Bronze, silver, gold</h3>\n<p>Data in a lakehouse usually passes through several stages. First it is raw, sometimes with missing values and odd formats. In a second stage it is cleaned and standardized. In a third stage it is shaped for reporting and for building models. Databricks calls this pattern the medallion architecture, with layers named bronze, silver and gold. What matters is that the raw data stays available while the cleaned data serves the business.</p>\n<p>A fair caveat: in 2021 Databricks published a paper arguing that the lakehouse would eventually replace the warehouse. Its authors lead Databricks, so treat this as a well-argued position, not settled fact. Many companies still run warehouses happily, and some run both.</p>\n\n<h2>Apache Spark: The Engine Under the Hood</h2>\n<p>Spark began as a research project at UC Berkeley in 2009 and was released as open source in early 2010. In 2013 it moved to the Apache Software Foundation, a non-profit that hosts open source projects, and has been maintained publicly ever since.</p>\n<p>Its job is easy to describe. When you have more data than one computer can handle, you spread the work across many computers and merge the results. Spark is the software that handles that splitting and combining for you. According to Microsoft's documentation, Spark powers compute clusters and SQL warehouses in Azure Databricks, and the engine scales while your storage stays separate.</p>\n<p>That separation matters more than it sounds. Your files are not moved into the engine, so you can change the compute without touching the data. If a big job needs more speed, you add machines, and when it finishes you shut them down. The data stays exactly where it was.</p>\n<h3>Driver and worker nodes</h3>\n<p>A running cluster has two roles. The driver node coordinates the plan and tracks progress. Worker nodes do the actual computation. That is the entire mental model you need.</p>\n<h3>Multiple languages and Photon</h3>\n<p>Spark speaks several languages. You can write Python, R, Scala or SQL against the same engine. Python is the usual starting point because it reads almost like plain instructions. This flexibility is a big reason Spark spread so widely.</p>\n<p>Photon is a Databricks engine that processes data in columnar batches rather than row by row, and it is the default for SQL warehouses. Microsoft cites up to five times better price-performance than other cloud data warehouses on an industry benchmark called TPC-DS. That figure comes from the vendor, based on a benchmark it chose, so read it as a vendor claim rather than a neutral result.</p>\n\n<h2>Notebooks: Where You Actually Work</h2>\n<p>A notebook is a web page where you write code in blocks and see the result directly beneath each block. Microsoft describes it as an interface for data science and machine learning work that holds executable commands, visualizations and narrative text side by side. That mix is the point: the code sits next to the chart it produced, and your own notes sit alongside. Six months later, a notebook records both what you ran and what you were thinking, which is more than a folder of scripts can tell you.</p>\n<p>The same notebook can run SQL, Python, R and Scala, each in its own execution context. You can query a table in SQL, switch to Python when SQL gets awkward and chart the result without opening another tool.</p>\n<p>For beginners, notebooks are the easiest way into the platform. You install nothing on your laptop and wrestle with no local database. You open a browser, attach some compute and start typing.</p>\n<p>Version control works the way you would hope. Databricks supports Git folders, which sync a folder of notebooks with a remote repository, so notebooks get the same review and history treatment as the rest of your code.</p>\n<p>One limitation deserves a clear statement. Notebooks are designed for interactive work, where you run something, look at it and adjust. Repeatable tasks that must run every night without supervision are scheduled as jobs instead, and jobs get their own compute.</p>\n\n<h2>Clusters, Pools and Costs</h2>\n<p>Clusters are the machines doing the heavy lifting, and this is where the money comes in. According to Microsoft, a cluster is a set of computing resources and settings on which you run notebooks and jobs. A cluster is not a data store or a permanent location. Think of it as a rented machine that exists when you need it.</p>\n<h3>All-purpose vs. job clusters</h3>\n<p>There are two kinds:</p>\n<ul>\n<li><strong>All-purpose cluster:</strong> your working cluster. You create it, share it with teammates for interactive analysis, and can stop and restart it at any time.</li>\n<li><strong>Job cluster:</strong> created automatically by the scheduler for one workload, and it shuts itself down when that workload finishes. You cannot restart it afterwards.</li>\n</ul>\n<p>The practical consequence: use all-purpose clusters for exploring and asking questions, and job clusters for production, the work that runs at two in the morning while everyone sleeps and is gone before breakfast.</p>\n<h3>Pools, sizing and serverless</h3>\n<p>Startup time gets its own feature. A pool is a set of idle machines that are already warmed up and waiting, so a cluster can grab them instead of waiting for new ones to be created. If you have ever stared at a progress bar for six minutes before doing a single minute of work, you know why that is appealing.</p>\n<p>Sizing follows the pattern you probably imagine. You pick a machine type, decide how many workers you need, and optionally let autoscaling add and remove workers as the workload changes. Databricks also offers serverless compute, where the platform manages the machines and you skip sizing entirely.</p>\n<h3>How billing works</h3>\n<p>Databricks uses billing units called DBUs, measured per hour and depending on the machine type you choose. With classic compute, the virtual machines themselves run in your Azure subscription, so two costs add up: the Azure infrastructure and the Databricks fee. Serverless compute runs in an environment managed by Databricks with a simpler structure.</p>\n\n<h2>Delta Lake: Why Your Tables Do Not Fall Apart</h2>\n<p>Speed on top of unreliable files only gets you to the wrong answer faster. Delta Lake exists to solve that.</p>\n<p>The problem is easy to overlook. Your files live in cloud storage, which is essentially one giant folder system. If two processes write to the same folder at once, or one process breaks off mid-write, the reader sees a mess: a report might show half a batch of orders, a column full of missing values, or rows that look legitimate but make no sense.</p>\n<p>Delta Lake fixes this by extending Parquet files with a transaction log. According to Microsoft, this yields an optimized storage layer with ACID transactions and scalable metadata handling. ACID is worth remembering because it makes everything else click: an operation either completes fully or not at all, so readers never see a change in progress.</p>\n<h3>The transaction log and its payoffs</h3>\n<p>Instead of guessing the state of a folder, the format writes down every change in order, and the current table is what you get by reading that list. Every write creates a new version. The payoffs are everyday ones:</p>\n<ul>\n<li>You can query how a table looked yesterday, known as time travel.</li>\n<li>You can recover from a bad load by pointing to an earlier version instead of restoring a backup.</li>\n<li>You can keep a report open while new data arrives, because it always sees a complete version, never a half-finished one.</li>\n</ul>\n<p>Delta also checks your data on the way in. It enforces the schema and rejects rows that do not match the expected shape, and it supports schema evolution, so you can add a column without rewriting every downstream pipeline. Microsoft notes that Delta was built together with Spark's streaming model, which is why the same data can serve both batch processing and live data in real time.</p>\n<h3>Two facts that make it click</h3>\n<p>First, Delta is the default. Unless you specify otherwise, every table you create in Databricks is a Delta table. Second, a Delta table is not a special object locked inside the platform. It is a directory of files in your own storage plus metadata registered in a catalog. Databricks provides the engine, the format and the guardrails, while your storage keeps the data. That is also why the format is open source and other engines can read it.</p>\n\n<h2>Workspaces, Accounts and Unity Catalog</h2>\n<p>Three names sound the most like enterprise jargon, so here they are from smallest to largest.</p>\n<ul>\n<li><strong>Workspace:</strong> the environment where teams work, containing folders of notebooks, dashboards and experiments. Think of it as the front door to the platform.</li>\n<li><strong>Account:</strong> sits above workspaces. An account can contain multiple workspaces and multiple governance containers. At this level an organization manages people, billing and the creation of new workspaces across regions. A small company might run one workspace, a large one perhaps a dozen, one per region or department.</li>\n<li><strong>Unity Catalog:</strong> the governance layer.</li>\n</ul>\n<p>Unity Catalog answers three questions that decide whether a data platform can be trusted: who can see which table, where did the data come from, and who changed it. According to Microsoft, it provides centralized access control, auditing, lineage and discovery across workspaces. In plain terms: permissions, a change history, a record of where each table came from, and one place to search for existing data.</p>\n<p>Naming follows a simple three-level pattern: a catalog, a schema inside it, and the object. Picture a filing cabinet, a drawer and a folder in the drawer. It sounds bureaucratic until you remember that the same governance layer can serve many workspaces in a region, which is why a table looks identical no matter which workspace you open.</p>\n<p>Identities are handled in familiar ways. People get user accounts, automation gets service principals, and groups grant access, so nobody hands out permissions to individuals one by one.</p>\n<p>One modernization note: Databricks documents the older habit of storing data in DBFS paths as a legacy pattern and recommends managing access through Unity Catalog instead. The catalog is the way forward, so learn it.</p>\n\n<h2>Databricks vs. Fabric vs. Synapse: Which One When?</h2>\n<p>Almost everyone asks this, so let us be honest about it. Microsoft offers overlapping data platforms and there is no single winner. The decision is less about features and speed than about where the work happens and what your team actually produces.</p>\n<h3>Microsoft Fabric</h3>\n<p>Microsoft describes Fabric as an analytics platform covering the whole process from data ingestion and transformation to real-time streaming analytics and reporting. It is software as a service, so no infrastructure has to be sized or managed, and a shared storage layer called OneLake sits beneath every workload, from data engineering to Power BI. OneLake is built on Azure Data Lake Storage, each workspace is a folder within it, and you do not even need an Azure account to use it.</p>\n<h3>Azure Synapse Analytics</h3>\n<p>Microsoft calls Synapse an enterprise analytics service that brings SQL, Spark and data pipelines together in one place, with ingestion from more than 90 sources using the same engine as Azure Data Factory. The SQL side comes in two variants: a dedicated pool reserves compute so performance stays predictable, while a serverless endpoint suits bursts and one-off queries.</p>\n<h3>Azure Databricks</h3>\n<p>Databricks sits at the technical end of this group. Where Fabric gives you managed experiences, Databricks gives you the machinery: explicit control over clusters and machine types, a runtime built for machine learning with GPUs available, support for streaming data, and Unity Catalog for governing data across workspaces. That ownership is the appeal, but also the responsibility.</p>\n<h3>How to choose</h3>\n<ul>\n<li>If the output is dashboards and your team already works in Power BI, Fabric is the shortest path from data to report.</li>\n<li>If you already have Synapse-built SQL warehouses and pipelines, it makes sense to keep running them and add Fabric alongside.</li>\n<li>If the work is heavy engineering, machine learning or streaming data, Databricks gives you the most control over the engine and the compute.</li>\n</ul>\n<p>Often you do not have to choose at all. Microsoft documents shortcuts in Fabric that point to data stored elsewhere, including Azure Data Lake Storage, Amazon S3 and Google Cloud Storage. A shortcut can even point to a mirrored Azure Databricks catalog. When those files are in Delta format, Fabric recognizes them as tables and keeps the schema in sync on its own. A real architecture frequently uses both: development in Databricks, where heavy processing and machine learning happen, and reporting in Fabric, where Power BI users already work. Both sides read the same open files, and nobody loses anything.</p>\n<p>Cost models follow the same logic, and prices change so often that figures would mislead. Databricks bills consumption per hour plus the underlying virtual machines, Fabric bills capacity size plus users, and Synapse bills reserved pool performance plus serverless queries. The shape of your workload decides which model fits better.</p>\n\n<h2>Common Pitfalls</h2>\n<ul>\n<li><strong>Treating Databricks as a database.</strong> It is not. Your data stays in your own storage account, and Databricks provides the services around it.</li>\n<li><strong>Leaving an interactive cluster running.</strong> A cluster that keeps running during your lunch break keeps counting hours. The meter does not care that you stopped thinking. Stopping an unused cluster is the easiest way to keep your first bill free of surprises.</li>\n<li><strong>Running scheduled work in notebooks.</strong> Notebooks are for interactive work. Repeatable overnight tasks belong in jobs with their own compute.</li>\n<li><strong>Relying on legacy DBFS paths.</strong> Manage access through Unity Catalog instead.</li>\n<li><strong>Accepting vendor benchmarks uncritically.</strong> Figures like the Photon price-performance claim come from the vendor, based on a benchmark it selected.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Keep your files in your own storage and let Delta Lake make them trustworthy through its transaction log.</li>\n<li>Use notebooks for exploration and jobs for anything that must run unattended.</li>\n<li>Choose all-purpose clusters for interactive analysis and job clusters for production workloads.</li>\n<li>Consider pools or serverless compute if startup time frustrates you.</li>\n<li>Remember that every table is a Delta table by default, giving you time travel, schema enforcement and safe concurrent reads.</li>\n<li>Learn Unity Catalog early: catalog, schema, object, plus permissions, lineage and discovery.</li>\n<li>When choosing a platform, ask where the work happens and where reporting happens. Combining Databricks and Fabric via shortcuts is often the best answer.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Azure Databricks comes down to one chain: your files stay in your own storage, and Delta Lake uses a transaction log to make those files trustworthy. Spark processes them across many machines, notebooks are where you write your code, clusters are the compute you rent by the hour, and Unity Catalog decides who sees what. Hold on to that chain and the rest of the platform falls into place. Then ask yourself where data trouble arises in your own work: during ingestion, during cleaning, or in trust? Or does nobody even look for it? Answering that honestly will tell you more about your data problem than most meetings ever do.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Azure Databricks in One Chain",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Your own storage",
+     "text": "Files stay in a storage account you control; Databricks is not a database."
+    },
+    {
+     "kopf": "Delta Lake",
+     "text": "A transaction log makes files trustworthy: operations complete fully or not at all."
+    },
+    {
+     "kopf": "Spark engine",
+     "text": "Distributes work across many machines and merges the results."
+    },
+    {
+     "kopf": "Notebooks and clusters",
+     "text": "Write code in notebooks; rent compute by the hour with clusters."
+    },
+    {
+     "kopf": "Unity Catalog",
+     "text": "Governance layer deciding who sees what, with lineage and auditing."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Azure Databricks?",
+    "a": "Azure Databricks is a managed first-party Azure service where you apply code to your data to get answers, reports and machine learning models. It is not a database. Your data stays in a storage account you control, while Databricks reads, transforms and protects those files."
+   },
+   {
+    "q": "What is a lakehouse and how does it differ from a data warehouse and a data lake?",
+    "a": "A lakehouse stores one set of files in open formats and adds a metadata layer on top. It aims to give the reporting reliability of a warehouse and the flexibility of a lake without keeping two diverging copies of the same data."
+   },
+   {
+    "q": "What is the difference between all-purpose clusters and job clusters in Azure Databricks?",
+    "a": "All-purpose clusters are for interactive exploration: you create them, share them with teammates, and can stop and restart them. Job clusters are created automatically by the scheduler for one workload, shut down when it finishes, and cannot be restarted. Use them for production runs."
+   },
+   {
+    "q": "What does Delta Lake do and why does it matter?",
+    "a": "Delta Lake extends Parquet files with a transaction log that provides ACID transactions, so operations either complete fully or not at all. This enables time travel, recovery from bad loads and schema enforcement. It is the default table format in Databricks, and the files stay in your storage."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "All-Purpose vs. Job Clusters",
+    "typ": "vergleich",
+    "links": {
+     "titel": "All-purpose cluster",
+     "punkte": [
+      "Your working cluster for interactive analysis",
+      "Created manually and shared with teammates",
+      "Can be stopped and restarted at any time",
+      "Best for exploring data and asking questions"
+     ]
+    },
+    "rechts": {
+     "titel": "Job cluster",
+     "punkte": [
+      "Created automatically by the scheduler for one workload",
+      "Shuts itself down when the workload finishes",
+      "Cannot be restarted afterwards",
+      "Best for production runs, like nightly jobs"
+     ]
+    }
+   },
+   {
+    "titel": "Azure Databricks at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "2009",
+      "text": "Apache Spark began as a research project at UC Berkeley."
+     },
+     {
+      "wert": "March 2018",
+      "text": "General availability of Azure Databricks as a first-party Azure service."
+     },
+     {
+      "wert": "5 parts",
+      "text": "Lakehouse, Spark engine, notebooks, clusters and a governance layer."
+     },
+     {
+      "wert": "Up to 5x",
+      "text": "Vendor-claimed price-performance of Photon on the TPC-DS benchmark."
+     },
+     {
+      "wert": "Delta",
+      "text": "Default table format: Parquet files plus a transaction log with ACID."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Where does your data actually live when you use Azure Databricks?",
+    "opts": [
+     "Inside the Databricks database engine itself",
+     "In a storage account that you control",
+     "On the driver node of each cluster",
+     "In a proprietary warehouse format managed by Microsoft"
+    ],
+    "a": 1,
+    "why": "Azure Databricks is not a database. Files sit in your own storage account, while Databricks provides the services that read, transform and protect them."
+   },
+   {
+    "q": "What is the main purpose of the transaction log in Delta Lake?",
+    "opts": [
+     "Compressing files to reduce storage costs",
+     "Replacing Parquet with a proprietary file format",
+     "Making operations complete fully or not at all, enabling time travel",
+     "Automatically scaling the number of cluster workers"
+    ],
+    "a": 2,
+    "why": "The log records every change in order, providing ACID transactions so readers never see half-finished writes, and allowing queries of earlier table versions."
+   },
+   {
+    "q": "Which cluster type is best for a nightly production workload that runs unattended?",
+    "opts": [
+     "An all-purpose cluster shared by teammates",
+     "A pool of idle, warmed-up machines only",
+     "A notebook attached to a laptop",
+     "A job cluster that shuts down after finishing"
+    ],
+    "a": 3,
+    "why": "Job clusters are created by the scheduler for one workload and terminate when it ends, making them suited for production; all-purpose clusters are for interactive exploration."
+   },
+   {
+    "q": "In the medallion architecture, what happens in the silver layer?",
+    "opts": [
+     "Data is cleaned and standardized",
+     "Raw data arrives with missing values",
+     "Data is shaped for reporting and models",
+     "Raw data is deleted after processing"
+    ],
+    "a": 0,
+    "why": "Bronze holds raw data, silver holds cleaned and standardized data, and gold holds data shaped for reporting and models. Raw data remains available."
+   }
+  ],
+  "h": "d678f9bb34da0c57"
+ }
+}
