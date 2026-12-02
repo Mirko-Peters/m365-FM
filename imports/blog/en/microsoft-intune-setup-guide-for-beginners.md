@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-29
 topics: [intune, entra-id, device-compliance, windows-autopilot]
+video: Fr5Xr5luqh4
+video_title: "Microsoft Intune - Simply Explained"
+video_date: 2026-08-06
 keypoints:
   - "Microsoft's deployment sequence has five steps: set up Intune, add and protect apps, create compliance policies, configure device features, then enroll devices."
   - "Before users can enroll, set the MDM authority to Intune and assign an Intune license to each user or userless device."

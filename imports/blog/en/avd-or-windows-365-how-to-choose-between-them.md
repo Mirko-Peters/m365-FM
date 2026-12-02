@@ -7,6 +7,9 @@ author: mirko-p
 date: 2026-11-19
 render: v2
 topics: [azure-virtual-desktop, windows-365]
+video: Oq-P2ZtqSY4
+video_title: "Windows 365 Cloud PC – Simply Explained"
+video_date: 2026-11-18
 keypoints:
   - "Windows 365 Enterprise and Business assign each Cloud PC to one user, licensed per user per month; Flex licenses are pooled at tenant level. AVD uses consumption pricing and offers multi-session."
   - "Windows 11 and Windows 10 Enterprise multi-session is exclusive to Azure Virtual Desktop. Windows Server session hosts are also an AVD option."
