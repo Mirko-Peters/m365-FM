@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-22
 topics: [copilot]
+video: mkCs5nGdZiI
+video_title: "How to Build Your First AI Agent with Copilot (No Code Required)"
+video_date: 2026-10-16
 keypoints:
   - "A skill is a set of reusable instructions with optional reference files, assets and scripts, and Copilot can use one automatically or you can pick it."
   - "Create one by describing a repeatable workflow in Copilot Chat, opening the offered skill in the skill builder, editing it and saving."

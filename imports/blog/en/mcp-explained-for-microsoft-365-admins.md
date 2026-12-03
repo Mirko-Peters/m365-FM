@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-25
 topics: [mcp, copilot-studio, agent-365, microsoft-365-admin-center]
+video: hVTqDRDGNFM
+video_title: "What is Model Context Protocol? MCP Explained for Microsoft 365"
+video_date: 2026-10-20
 keypoints:
   - "Microsoft describes MCP servers as standardized servers that expose tools and resources an agent can dynamically discover and use."
   - "Copilot Studio connects agents to MCP servers. It currently supports tools and resources, not prompts, and needs generative orchestration turned on."
