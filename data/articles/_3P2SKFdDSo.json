@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>An alert on your screen never tells you who is coming for you. It says that something broke, and then it leaves you guessing. Threat intelligence exists to answer the questions an alert leaves open: who is behind this, what do they want, and have they already run the same play against other organizations?</p>\n<p>This article explains Microsoft Defender Threat Intelligence in plain language, with no security degree required. You will learn what threat intelligence is, how indicators and threat actors fit together, how infrastructure analysis connects the dots, and how a single suspicious domain can lead straight to a criminal operation.</p>\n\n<h2>What Is Threat Intelligence?</h2>\n<p>Almost every security tool is loud in the same way: an alarm fires, a red banner appears, and you are told that something went wrong somewhere. None of that explains who did it, what the attackers were after, or whether the same trick has already been used on a hundred other companies this month.</p>\n<p>Threat intelligence is evidence-based knowledge about threats that helps you decide what to do next, instead of just reacting to a blinking light. Raw data tells you a sign-in attempt failed. Intelligence tells you the attempt came from infrastructure tied to a known ransomware group.</p>\n<p>Microsoft Defender Threat Intelligence is Microsoft's version of this idea. Microsoft describes it as a complete threat intelligence platform that lets security teams collect, analyze and act on massive signals from across the internet, processed by security experts and machine learning. The signals do not come only from your own network. They come from everywhere.</p>\n\n<h3>Curated intelligence and raw data</h3>\n<p>The product combines two kinds of material:</p>\n<ul>\n<li><strong>Curated intelligence</strong> is the human-readable side: threat actor profiles, written reports and threat analyses.</li>\n<li><strong>Raw data</strong> is the underlying ground truth: passive DNS records, WHOIS registration details, SSL certificates, internet infrastructure and indicators of compromise.</li>\n</ul>\n<p>Passive DNS is a running log of which domains resolved to which addresses over time. WHOIS is the registration data behind a domain. The curated side tells you the story, and the raw data lets you verify it yourself.</p>\n\n<h3>Where it comes from, and where it lives now</h3>\n<p>Microsoft announced the acquisition of the security company RiskIQ in July 2021 and launched Microsoft Defender Threat Intelligence on that foundation in August 2022. RiskIQ was known for monitoring the internet at scale, and that capability anchors the product. The standalone portal has since been retired, and its functionality is integrated into Microsoft Defender and Microsoft Sentinel, the tools a security team opens every morning anyway.</p>\n<p>The value of threat intelligence lies in context, and context is something anyone can understand. If an alert is a knock at the door, threat intelligence is knowing who usually knocks like that. It is why a company can name the criminal group behind a break-in instead of just shrugging, and why a scary headline starts to make sense once you can see the structure behind the noise.</p>\n\n<h2>Indicators of Compromise: The Breadcrumbs</h2>\n<p>Before you can detect an attack, you need something concrete to look for. That is what an indicator provides. Put simply, it is a piece of evidence on a network or device that points to an intrusion attempt. Indicators fall into three broad groups:</p>\n<ul>\n<li><strong>Network indicators</strong> concern traffic: a malicious IP address, a strange DNS query, or a connection to a command-and-control server.</li>\n<li><strong>Host indicators</strong> live on the device itself: file hashes, changed registry keys, or processes running from folders where they have no business being.</li>\n<li><strong>Email indicators</strong> show up in the inbox: a spoofed sender, a suspicious attachment, or a link to a page that steals credentials.</li>\n</ul>\n<p>A phishing email imitating a bank is a good example, because the sender address, the link and the landing page each count as separate indicators.</p>\n\n<h3>Indicators versus tactics, techniques and procedures</h3>\n<p>Indicators are often confused with a second concept. An indicator is proof that something has already happened, much like a fingerprint at a crime scene. A tactic, technique and procedure, usually abbreviated TTP, describes how an attacker operates, such as a habit of getting in through a fake login page.</p>\n<p>Indicators expire quickly, because an attacker can swap a domain or recreate a file overnight. A TTP lasts longer, because a habit is harder to change than an address.</p>\n\n<h3>A few terms worth knowing</h3>\n<ul>\n<li>A <strong>file hash</strong> is a short digital fingerprint of a file that stays the same even if the file is renamed.</li>\n<li><strong>Command-and-control traffic</strong> is the channel an attacker uses to send instructions to malware already running inside a network.</li>\n<li><strong>Beaconing</strong> is what that channel looks like from the outside: a device quietly checking in with the same server at regular intervals.</li>\n</ul>\n\n<h2>Reputation Scores and Why One Clue Is Not Enough</h2>\n<p>A single clue is rarely enough. Microsoft Defender Threat Intelligence rates hosts, domains and IP addresses on a scale from 0 to 100 and sorts them into categories. A score of 75 to 100 is considered malicious, 50 to 74 suspicious, 25 to 49 neutral, and anything below 25 unknown.</p>\n<p>These scores come from machine learning rules that weigh factors such as the domain ending, the hosting provider, the name server, the registrar and the certificate. A score is a starting point for judgment, not a verdict, because it is the combination of signals that predicts trouble.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<p>The trap most beginners fall into is treating a single indicator as proof. A lone suspicious IP address is weak on its own, because attackers constantly share and recycle infrastructure, and a single file hash can be changed in seconds.</p>\n<p>A real signal appears when several indicators point to the same place at once. That pattern is what turns noise into a lead. Keep this in mind, because it is exactly what a single domain does in the real incident described below.</p>\n\n<h2>Threat Actors: Who Is Behind the Attack?</h2>\n<p>Indicators tell you what is happening, but they rarely tell you who is pulling the strings. That missing name is what an actor profile provides. A threat actor is the person or group carrying out an attack, and Microsoft maintains running profiles of the ones it tracks.</p>\n\n<h3>The weather-based naming system</h3>\n<p>Microsoft names threat actors after weather phenomena, and each word carries meaning. The family name signals where an actor comes from or what drives it:</p>\n<ul>\n<li><strong>Typhoon</strong> stands for China, <strong>Blizzard</strong> for Russia, <strong>Sandstorm</strong> for Iran and <strong>Sleet</strong> for North Korea.</li>\n<li><strong>Tempest</strong> marks financially motivated criminals, <strong>Tsunami</strong> private-sector offensive actors, and <strong>Flood</strong> influence operations.</li>\n</ul>\n<p>When a group is new and not yet understood, Microsoft assigns a temporary designation instead of a name: the word Storm followed by a four-digit number, such as Storm-0558. It means the activity is real but the identity behind it is still being established. Once Microsoft is confident, the group receives a proper name.</p>\n\n<h3>Five categories of actors</h3>\n<ul>\n<li><strong>Nation-state actors</strong> work for or on behalf of a government, and most target government agencies, international organizations and think tanks for espionage.</li>\n<li><strong>Financially motivated actors</strong> chase money through ransomware, business account compromise and phishing.</li>\n<li><strong>Private-sector offensive actors</strong> are commercial companies that build and sell cyber weapons.</li>\n<li><strong>Influence operations</strong> try to change what people believe rather than break into systems.</li>\n<li><strong>Groups in development</strong> are those still being identified.</li>\n</ul>\n<p>A profile is more than a name. It bundles the actor's known tactics, preferred industries and regions, the infrastructure it uses and the malware families associated with it. Microsoft also maps its own names to the labels other vendors use. Forest Blizzard, for example, is also known as Fancy Bear and APT28. When names can be mapped, a defender reading three different reports can recognize that they describe the same adversary.</p>\n<p>Honesty in attribution pays off, because it rests on evidence rather than certainty. That is why temporary Storm designations exist: saying the activity is clear but the identity is not is a more useful answer than a bare guess.</p>\n<p>One last term completes the vocabulary. MITRE ATT&amp;CK is a freely available knowledge base of adversary tactics and techniques based on real-world observations, and analysts use it as a shared language for attack flows. An actor profile combined with an ATT&amp;CK technique gives you the who and the how, something a plain alert never delivers.</p>\n\n<h2>Infrastructure Analysis: Following the Trail</h2>\n<p>Knowing who an attacker is leads to the next question: where are they active online? Infrastructure analysis means mapping an attacker's servers, domains and services, which are often far more interconnected than you would expect. Microsoft calls this technique infrastructure chaining.</p>\n<p>Because the internet is so tightly connected, one indicator can become many as soon as two items share a detail. A domain and a certificate may have the same issuer, or two IP addresses the same name server. Follow enough shared details and a single clue becomes a map.</p>\n\n<h3>The data that makes it possible</h3>\n<ul>\n<li>Passive DNS and DNS history show what resolved to what, and when.</li>\n<li>WHOIS and WHOIS history show who registered a domain and how they tried to obscure their identity.</li>\n<li>Subdomains, SSL certificates, services, components, trackers and cookies each add another thread.</li>\n<li>Host pairs reveal connections between websites based on content one page loads from another, a relationship passive DNS alone would never uncover.</li>\n</ul>\n<p>The approach works because attackers reuse infrastructure: building it is expensive and time-consuming. The same servers, registrars or certificates therefore tend to reappear across many campaigns. Microsoft also defangs published malicious addresses and domains by replacing dots with safe characters, so anyone can look them up without accidentally visiting the attacker's site.</p>\n\n<h3>A real case: Magecart and MyPillow</h3>\n<p>In October 2018, a criminal group called Magecart broke into the online store of MyPillow, a pillow manufacturer. They injected a script that stole customers' payment details as they typed them. The script was not hosted on MyPillow's own servers but on a look-alike domain spelled almost exactly like the real one.</p>\n<p>As analysts followed that domain, the threads began to connect. The fake domain was registered online through the same registrar as the typosquatting domain, and both used the same privacy service. The fake domain resolved to an IP address in Russia, and the two domains sat in different autonomous systems, which is how the internet groups large blocks of addresses. None of these details proves anything on its own, but together they tied separate pieces of the campaign into a single operation.</p>\n<p>The pattern repeated later. Magecart placed a second skimmer, this time disguised as a live-chat service, and the fake chat domain, livechatting.org, resolved to another Russian IP address. It used the same registrar and the same privacy service as the earlier typosquatting domain. The oddity was visible to anyone: a Chinese privacy service was shielding a Russian address for a supposedly US-based business.</p>\n<p>What makes the story worth telling is that nobody found a smoking gun. Investigators found overlapping details, and that overlap did the work. That is infrastructure analysis in practice, and it is why a product built on internet-wide observation can see connections that a scan of your own network never would.</p>\n\n<h2>How Security Teams Use It Day to Day</h2>\n<p>The information is built into the workflow rather than sitting in a separate tool you have to open. In the Microsoft Defender portal, threat intelligence appears in two main places.</p>\n<ul>\n<li>The <strong>overview page</strong> summarizes what matters right now, including an executive summary, the latest threat actors and the latest threat articles. It also flags the threats with the greatest impact and those your organization is most exposed to.</li>\n<li><strong>Intel Explorer</strong> is the search area. You can search by campaign, indicator, attack pattern, identity, threat actor, tool, vulnerability or report, and filter by affected industry or region.</li>\n</ul>\n<p>The most detail appears when you open a single entity, meaning any object you want to investigate, such as an IP address, a domain, a URL or a file. Each has a page with a threat intelligence tab summarizing reputation, mentioned threat reports and infrastructure relationships. For URLs and files, it also shows the results of sandbox analysis.</p>\n\n<h3>A short, repeatable workflow</h3>\n<p>An analyst opens an incident, selects one of the involved entities, reads the enrichment on its page and then follows the connections to related entities and reports. Looking outward like this is the whole game. A domain leads to a certificate, the certificate points to a hosting provider, and the hosting provider reveals a dozen more domains tied to the same actor.</p>\n<p>Imagine a user reporting a strange sign-in. The analyst opens the incident, and the suspicious domain behind it becomes the first entity to check. Its page says the domain is malicious, names a threat actor and lists a handful of related domains. Two clicks later, the team has a list of addresses to block and a clear picture of who is on the other side.</p>\n\n<h3>Automation on top of manual work</h3>\n<p>Microsoft Graph offers a threat intelligence interface that lets a team enrich indicators automatically instead of looking each one up by hand. A Microsoft Sentinel connector then syncs those indicators with analytics rules and hunting queries. The same information a person reads on a page can also feed the tools that watch for trouble around the clock.</p>\n<p>Microsoft has added support here as well. Threat analytics reports draw on research from Microsoft's security teams and can incorporate data from your own environment. Copilot for Defender can summarize information and help prioritize the threats that affect your organization. The manual version teaches you the logic, and the automated version runs that logic at a speed no human can match.</p>\n\n<h2>Community vs. Premium: What Is Free and What Is Not?</h2>\n<p>For most of its lifespan, access to Microsoft Defender Threat Intelligence came in two tiers: a free Community edition and a paid Premium tier.</p>\n<p>The Community edition was the entry point. Microsoft described it as a free, lightweight version offering the same threat-hunting experience with limited access to the datasets. Anyone with a Microsoft account could sign up, so a curious beginner could explore real threat data without a purchase order. It was never a demo that expired after a trial period; it was permanent, free access to the platform.</p>\n\n<h3>The real difference: depth and history</h3>\n<p>In the Community tier, several datasets kept only 14 days of history, including components, DNS and reverse DNS, passive DNS resolution, SSL certificates and trackers. Community users did not get reputation scores, host pairs, cookies, analyst insights or WHOIS history, and were limited to five private projects. Premium lifted those limits, added the missing datasets and allowed shared team projects, along with a 30-day trial.</p>\n<p>The most important gap is history. Fourteen days of passive DNS gives you a snapshot, while unlimited history gives you a timeline, and infrastructure analysis depends on seeing how connections changed over months. The split was never about a better or worse product, only about how far back you could look.</p>\n\n<h3>Where the model stands today</h3>\n<p>The standalone Premium product has been retired, and its functionality is now integrated into Microsoft Defender, where premium threat intelligence ships with eligible Defender licenses rather than as a separate add-on. A single connector also carries these indicators into the tools that monitor a network, so the information reaches both the software and the people. The trend is easy to see: threat intelligence is increasingly treated as a feature of the security tools a team already owns rather than a product to buy.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Treat threat intelligence as context: it answers who, why and how, not just that something happened.</li>\n<li>Never treat a single indicator as proof. Look for several indicators pointing to the same place.</li>\n<li>Remember that indicators age quickly, while TTPs describe habits that last longer.</li>\n<li>Use reputation scores (malicious, suspicious, neutral, unknown) as a starting point for judgment, not a verdict.</li>\n<li>Learn the actor naming system: Typhoon, Blizzard, Sandstorm, Sleet, Tempest, Tsunami and Flood each signal origin or motive, and Storm followed by a number means identity still unconfirmed.</li>\n<li>Follow shared details such as registrars, privacy services, name servers and certificates to turn one clue into a map.</li>\n<li>In an investigation, start from an entity, read its enrichment and follow the connections outward.</li>\n<li>Learn the concepts first: they are identical in free and paid tiers, and the free Community edition was always enough to learn them.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Threat intelligence turns a single alert into a map of who is attacking and what they are likely to touch next. Microsoft Defender Threat Intelligence is where Microsoft keeps that map, and it now lives inside the Defender and Sentinel tools many teams already use. If a single domain can expose an entire operation, the question worth asking is how many clues are sitting in your own environment right now.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "From Alert to Attacker: How Threat Intelligence Works",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Collect indicators",
+     "text": "Gather evidence on networks, hosts and email that points to an intrusion attempt."
+    },
+    {
+     "kopf": "Score the signals",
+     "text": "Rate hosts, domains and IPs from 0 to 100: malicious, suspicious, neutral or unknown."
+    },
+    {
+     "kopf": "Identify the actor",
+     "text": "Match activity to a threat actor profile, using weather-based names or temporary Storm labels."
+    },
+    {
+     "kopf": "Chain the infrastructure",
+     "text": "Follow shared registrars, certificates and name servers to connect domains and servers."
+    },
+    {
+     "kopf": "Act on the findings",
+     "text": "Open the entity page, follow related connections and block the addresses you uncover."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Microsoft Defender Threat Intelligence and what does it do?",
+    "a": "Microsoft Defender Threat Intelligence is Microsoft's threat intelligence platform. It lets security teams collect, analyze and act on signals from across the internet, combining curated intelligence like actor profiles and reports with raw data such as passive DNS, WHOIS records and SSL certificates."
+   },
+   {
+    "q": "What is the difference between an indicator of compromise and a TTP?",
+    "a": "An indicator of compromise is evidence that an intrusion has already happened, like a malicious IP address or file hash. A TTP (tactic, technique and procedure) describes how an attacker operates. Indicators expire quickly because they are easy to swap, while TTPs last longer."
+   },
+   {
+    "q": "How does Microsoft name threat actors, such as Typhoon or Blizzard?",
+    "a": "Microsoft uses weather-based names. Typhoon means China, Blizzard Russia, Sandstorm Iran and Sleet North Korea. Tempest marks financially motivated criminals. Unidentified groups get a temporary Storm designation with a four-digit number, such as Storm-0558, until Microsoft is confident enough to assign a proper name."
+   },
+   {
+    "q": "How do reputation scores work in Microsoft Defender Threat Intelligence?",
+    "a": "Hosts, domains and IP addresses are scored from 0 to 100. A score of 75 to 100 is malicious, 50 to 74 suspicious, 25 to 49 neutral, and below 25 unknown. Machine learning weighs factors like registrar, hosting provider and certificate. A score is a starting point, not a verdict."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Indicators vs. TTPs",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Indicators of Compromise",
+     "punkte": [
+      "Proof that something has already happened, like a fingerprint",
+      "Examples: malicious IPs, file hashes, spoofed senders",
+      "Expire quickly: attackers swap domains or files overnight",
+      "Weak on their own because infrastructure is recycled"
+     ]
+    },
+    "rechts": {
+     "titel": "Tactics, Techniques, Procedures",
+     "punkte": [
+      "Describe how an attacker operates",
+      "Example: habitually entering through a fake login page",
+      "Last longer: habits are harder to change than addresses",
+      "Mapped with MITRE ATT&CK as a shared language"
+     ]
+    }
+   },
+   {
+    "titel": "Reputation Scores and Naming at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "75–100",
+      "text": "Score range rated malicious; 50 to 74 counts as suspicious"
+     },
+     {
+      "wert": "0–100",
+      "text": "Scale for rating hosts, domains and IP addresses"
+     },
+     {
+      "wert": "Storm-0558",
+      "text": "Temporary label for activity whose identity is still unclear"
+     },
+     {
+      "wert": "Typhoon",
+      "text": "Weather family name for actors from China; Blizzard means Russia"
+     },
+     {
+      "wert": "Tempest",
+      "text": "Marks financially motivated criminals among Microsoft's actor names"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does Microsoft's weather-based naming system signal with the word \"Tempest\"?",
+    "opts": [
+     "Financially motivated criminals",
+     "Nation-state actors from Russia",
+     "Influence operations aimed at changing beliefs",
+     "Private-sector offensive actors selling cyber weapons"
+    ],
+    "a": 0,
+    "why": "Tempest marks financially motivated criminals. Blizzard stands for Russia, Flood for influence operations, and Tsunami for private-sector offensive actors."
+   },
+   {
+    "q": "Why does the article describe a single suspicious indicator as weak evidence on its own?",
+    "opts": [
+     "Indicators are only valid on the device where they were found",
+     "Attackers recycle shared infrastructure, and file hashes can be changed within seconds",
+     "Indicators only describe tactics, never concrete evidence of an intrusion",
+     "Reputation scores below 25 are automatically considered harmless"
+    ],
+    "a": 1,
+    "why": "Attackers constantly share and recycle infrastructure, and a hash can be changed quickly. Real signals emerge when several indicators point to the same place."
+   },
+   {
+    "q": "How did analysts connect the fake MyPillow skimmer domain to the wider Magecart operation?",
+    "opts": [
+     "A confession from the group's leader exposed the operation",
+     "MyPillow's own servers hosted the stolen payment data",
+     "Overlapping details like registrar, privacy service and Russian IP address linked the domains",
+     "The fake domain used the exact same spelling as the real store"
+    ],
+    "a": 2,
+    "why": "No smoking gun existed. Shared registrar, privacy service and Russian IP addresses tied separate pieces of the campaign together, which is infrastructure analysis."
+   },
+   {
+    "q": "What distinguishes a TTP from an indicator of compromise?",
+    "opts": [
+     "A TTP expires faster because attackers swap domains overnight",
+     "A TTP is a short digital fingerprint of a file",
+     "A TTP is proof that an intrusion has already occurred",
+     "A TTP describes how an attacker operates and lasts longer than indicators"
+    ],
+    "a": 3,
+    "why": "A TTP describes an attacker's habits, which are harder to change than addresses. Indicators are proof of past activity and expire quickly."
+   }
+  ],
+  "h": "1e6aec9d3f9098cd"
+ }
+}

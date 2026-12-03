@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Almost everyone has heard of Kubernetes, yet hardly anyone can explain what it actually does. The confusion is understandable: Kubernetes solves a problem most people don't notice until they are in the middle of it. It is not a replacement for Docker, and it is not a cloud operating system, even though many people assume so.</p>\n<p>This article explains what Kubernetes is, how it works together with containers, and why Azure Kubernetes Service (AKS) makes it practical for teams that don't want to build everything from scratch.</p>\n\n<h2>The Problem Before Containers</h2>\n<p>Picture a software company a decade ago. You have a handful of applications, so you buy servers, install operating systems, and deploy everything by hand. Each app gets its own machine, and resources can't be shared between them. If one app needs a lot of memory and another hardly any, each still gets its own server. The waste was enormous: servers might run at around 20% utilization, yet you couldn't consolidate them because the applications competed over dependencies.</p>\n<p>One app needs an older library, another needs the latest version. You can't run them on the same machine without breaking something, so you buy more servers and pay for hardware that mostly sits idle. The result is a room full of machines that barely do anything but consume power and cooling and demand constant maintenance.</p>\n<p>Virtual machines helped a little by splitting one physical server into smaller parts, each running its own operating system. But every VM is heavyweight: it consumes disk space and memory, takes minutes to start, and has to be configured individually. You still manage all those operating systems, install patches, update them, and back them up.</p>\n<p>Teams needed something lighter and more portable: a way to package an application with everything it needs to run, without the overhead of a full virtual machine, and move it easily between machines. That is where containers come in.</p>\n\n<h2>What Containers Are and How They Differ from Virtual Machines</h2>\n<p>A container is a small package that holds your application and everything it needs to run: the code, the runtime, the libraries, and the configuration files, all bundled into a single unit. Think of it as a shipping container for software. A shipping container can travel by truck, train, or ship, and the container itself always stays the same. A software container works on the same principle: you build it once, and it runs identically on your laptop, your test server, and your production environment.</p>\n<p>The key difference between containers and virtual machines is efficiency. A virtual machine runs its own complete operating system, with its own kernel and system files. A container shares the host's operating system and is essentially a process with its own isolated view of the world. As a result:</p>\n<ul>\n<li>Containers start in seconds instead of minutes.</li>\n<li>They use less memory.</li>\n<li>You can fit many more of them on a single machine.</li>\n</ul>\n<p>Docker made containers popular by giving developers a simple way to create and run them with a single command. Suddenly the \"it works on my machine\" problem began to disappear. If your application runs in a container on your laptop, it runs the same way on the server.</p>\n\n<h2>The Orchestration Problem: Why You Need Kubernetes</h2>\n<p>Containers solve one problem and create a new one. With 10 or 20 containers, manual management is still feasible. You know which server runs which container, you can restart one if it crashes, and you can roll out an update here and there.</p>\n<p>Then your application grows. You move to microservices, and instead of one large application you now have 20 smaller ones. Each needs several copies for reliability, and suddenly you are dealing with around 200 containers. Manual management no longer works. You have to:</p>\n<ul>\n<li>decide which server runs which container,</li>\n<li>restart containers when they fail,</li>\n<li>connect them so they can communicate,</li>\n<li>scale up during traffic spikes such as a sale or a product launch, and scale back down when things calm down,</li>\n<li>deploy updates without downtime by carefully replacing old containers one at a time.</li>\n</ul>\n<p>These are orchestration problems, and Kubernetes was built to solve them. Kubernetes is an open-source platform that automates the deployment, scaling, and management of containerized applications. Think of it as the operating system for your data center. Just as Windows or Linux manages the resources of a single computer, such as CPU, memory, and disk, Kubernetes manages resources across many servers. It treats all your machines as one large pool of computing power. You tell it what you want to run, and it decides where that workload belongs, how to keep it running, and how to connect it to everything else.</p>\n\n<h2>Core Concepts: Pods, Nodes, Clusters, and Services</h2>\n<h3>Pods</h3>\n<p>The smallest unit in Kubernetes is the pod. A pod wraps one or more containers. Containers in the same pod share storage and network, so they can communicate with each other via localhost. A pod is best understood as a single deployment unit: in Kubernetes you don't deploy containers directly, you deploy pods.</p>\n<h3>Nodes and Clusters</h3>\n<p>Pods don't run on their own; they run on nodes. A node is a server, physical or virtual, that is part of your Kubernetes cluster. Each node runs the software needed to operate pods. A cluster is the collection of all nodes managed as one unified system. Put simply: the pod is your application, the node is where it runs, and the cluster is the entire environment.</p>\n<p>Pods are ephemeral. They can be created, destroyed, or moved at any time, and that is by design. If a node fails, Kubernetes moves its pods to another one. To scale, it creates new pods, and if a pod crashes, it is replaced automatically.</p>\n<h3>Services</h3>\n<p>If pods come and go, you need a reliable way to reach them. Instead of talking to a pod directly, you talk to a service. A service provides a stable network address that routes traffic to the right pods, even as the pods change. Think of a hotel: the guests in the rooms change all the time, but the hotel's phone number stays the same. You call the front desk, and it forwards your call to the right room. A service gives you a fixed address that always points to the pods currently running your application.</p>\n\n<h2>The Control Plane: The Brain of the Cluster</h2>\n<p>Who decides what runs where? That is the job of the control plane. Every Kubernetes cluster has one, and it is where all decisions are made. It consists of several components.</p>\n<h3>API Server</h3>\n<p>The API server is the front door to your cluster. Every command you send to Kubernetes, whether through the command line, a dashboard, or an automated script, goes through it. It authenticates your request, checks whether you are authorized, and routes it to the right place. Nothing happens in Kubernetes without passing through the API server first.</p>\n<h3>Scheduler</h3>\n<p>The scheduler decides which node runs which pod. When you say you want an application to run, it checks all available nodes, looks at resources such as CPU, memory, and disk space, and picks the best fit. It works like a hotel manager assigning rooms based on guests' needs: a lightweight application lands on a smaller node with free capacity.</p>\n<h3>Controller Manager</h3>\n<p>The controller manager watches the cluster and ensures the actual state matches what you declared. If you specified three copies of your web app, it checks that three are really running. If one crashes, it notices and starts a replacement. If someone accidentally deletes a pod, it creates a new one.</p>\n<h3>etcd</h3>\n<p>etcd is the cluster's database. It stores what is running, where it runs, and how it is configured, serving as the single source of truth for the entire cluster. If the API server is the front door, etcd is the filing cabinet in the office where all the records are kept.</p>\n<p>The beauty of this design is that you describe what you want, and Kubernetes figures out how to achieve it. You don't tell it how to do something; you define what the end result should look like. This is the declarative model, and it is the foundational concept behind everything Kubernetes does.</p>\n\n<h2>Running Applications: Deployments, Rolling Updates, and Autoscaling</h2>\n<p>In practice, you don't create pods directly. Instead, you use a higher-level object called a deployment. A deployment tells Kubernetes how many copies of your pod should run, which container image to use, and how to update them when a new version arrives. It is the standard way to run stateless applications.</p>\n<p>When you update a deployment, for example by rolling out a new version of your app, Kubernetes performs a rolling update. It replaces pods one by one and makes sure at least one copy is always running. That means no downtime and no sudden interruptions for your users. If something goes wrong with the new version, you can roll back to the previous one with a single command, which makes for a powerful safety net.</p>\n<p>Services then make your pods reachable. A service can be internal, accessible only within the cluster, or external, with a public IP address for users on the internet.</p>\n<p>Kubernetes can also scale your application up and down automatically based on demand. You set a target, for example 70% CPU utilization, and Kubernetes adds pods when the value rises and removes them when it falls. Your application scales up during traffic peaks and back down when load drops, with no manual intervention required.</p>\n\n<h2>Self-Managed vs. Managed Kubernetes</h2>\n<p>This power comes with complexity. When you run your own Kubernetes cluster, you are responsible for everything: the control plane, upgrades, security patches, and etcd backups. If the API server goes down, that is your problem. If a vulnerability is discovered in the version you use, you have to patch it. If etcd gets corrupted, you have to restore it from a backup.</p>\n<p>All of this demands deep expertise. You need to understand how nodes fail, how networking works at the cluster level, and how to scale without breaking things. This surprises many teams: many organizations end up spending more time managing their Kubernetes cluster than building the applications that run on it. They are constantly wrestling with upgrades, fixing network issues, and handling node failures. The cluster becomes a full-time job, which is not why they adopted Kubernetes in the first place.</p>\n<p>This is where managed Kubernetes services come in. For most teams, especially beginners, managed Kubernetes is the right choice: you get the full power of Kubernetes without the operational burden.</p>\n\n<h2>Azure Kubernetes Service (AKS): Kubernetes Made Easy</h2>\n<p>Azure Kubernetes Service, or AKS, is Azure's managed Kubernetes offering. Azure takes over the control plane for you, including the API server, etcd, the scheduler, and the controller manager. You don't have to worry about patching or operating them. You pay only for the worker nodes, the virtual machines where your workloads actually run, while the control plane itself is free. That lets you start small, pay little, and scale up as demand grows.</p>\n<p>Azure handles the heavy lifting: upgrades, patching, and monitoring of the control plane are taken care of, so you don't need a dedicated team of Kubernetes experts to keep things running. Because AKS is part of the Azure ecosystem, it integrates with tools you probably already use:</p>\n<ul>\n<li>Azure Active Directory for authentication</li>\n<li>Azure Monitor for logs and metrics</li>\n<li>Azure Policy for governance</li>\n</ul>\n<p>Setting up CI/CD pipelines with GitHub Actions or Azure DevOps takes only a few minutes. You push a change to your repository, and the system automatically builds a new container image, pushes it to Azure Container Registry, and updates your deployment on AKS. There are no manual steps and no SSH access to servers required.</p>\n<p>For beginners there is AKS Automatic mode, designed for teams that don't want to make every cluster configuration decision themselves. It offers ready-to-use defaults for scaling, networking, security, and upgrades. One command creates the cluster, and one manifest file gets your application running. And because AKS is standard Kubernetes at its core, the skills you build transfer to any Kubernetes environment. You are not learning a proprietary system but the original, with Azure absorbing the operational complexity.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Containers package an application with everything it needs, so it runs identically on a laptop, a test server, and in production.</li>\n<li>Containers share the host's operating system, which makes them start faster and use less memory than virtual machines.</li>\n<li>Kubernetes becomes essential once you manage more than a handful of containers, because it automates deployment, scaling, and recovery.</li>\n<li>Remember the hierarchy: a pod is your application, a node is where it runs, and the cluster is the whole environment.</li>\n<li>Pods are temporary by design, so reach them through a service with a stable address.</li>\n<li>You describe the desired end state, and Kubernetes works out how to get there. This is the declarative model.</li>\n<li>Use deployments for rolling updates without downtime and quick rollbacks.</li>\n<li>Running your own cluster means owning the control plane, upgrades, patches, and backups, which can consume more time than building your application.</li>\n<li>With AKS, Azure manages the control plane for free, and you pay only for the worker nodes.</li>\n<li>To get started, create a free Azure account, launch an AKS cluster, and deploy a simple application.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Containers package your applications so they run consistently everywhere, and Kubernetes orchestrates those containers at scale, handling deployment, scaling, and recovery automatically. AKS makes that orchestration manageable by running the control plane for you and integrating with the Azure tools you already know. Kubernetes is not only for large tech companies with huge engineering teams: with managed services like AKS, it is within reach of any team.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Kubernetes Simply Explained",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Package in containers",
+     "text": "Bundle code, runtime, libraries and configuration into one unit that runs identically everywhere."
+    },
+    {
+     "kopf": "Orchestrate with Kubernetes",
+     "text": "Automate deployment, scaling and recovery once you manage more than a handful of containers."
+    },
+    {
+     "kopf": "Understand the building blocks",
+     "text": "Pods hold your app, nodes run it, and the cluster is the whole environment."
+    },
+    {
+     "kopf": "Let the control plane decide",
+     "text": "You declare the desired end state; Kubernetes works out how to reach it."
+    },
+    {
+     "kopf": "Choose managed Kubernetes",
+     "text": "Azure Kubernetes Service runs the control plane for you; you pay only for worker nodes."
+    },
+    {
+     "kopf": "Start small",
+     "text": "Create a free Azure account, launch an AKS cluster and deploy a simple application."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Kubernetes and what problem does it solve?",
+    "a": "Kubernetes is an open-source platform that automates the deployment, scaling, and management of containerized applications. It solves the orchestration problem: deciding which server runs which container, restarting failed containers, connecting them, scaling with traffic, and updating without downtime once you manage hundreds of containers."
+   },
+   {
+    "q": "How are containers different from virtual machines?",
+    "a": "A virtual machine runs its own complete operating system with its own kernel. A container shares the host's operating system and is essentially an isolated process. As a result, containers start in seconds instead of minutes, use less memory, and many more fit on one machine."
+   },
+   {
+    "q": "What is the difference between a pod, a node, and a cluster in Kubernetes?",
+    "a": "A pod is the smallest deployable unit and wraps one or more containers, so it is your application. A node is the physical or virtual server where pods run. A cluster is the collection of all nodes managed as one unified system."
+   },
+   {
+    "q": "What is Azure Kubernetes Service (AKS) and why use it instead of running your own cluster?",
+    "a": "AKS is Azure's managed Kubernetes offering. Azure runs the control plane, including API server, etcd, scheduler, and controller manager, for free, handling upgrades and patching. You pay only for worker nodes. This spares you the operational burden of managing a self-run cluster."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Virtual Machines vs. Containers",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Virtual Machines",
+     "punkte": [
+      "Each VM runs its own complete operating system with its own kernel",
+      "Heavyweight: consumes more disk space and memory",
+      "Takes minutes to start",
+      "Every operating system must be patched, updated, and backed up"
+     ]
+    },
+    "rechts": {
+     "titel": "Containers",
+     "punkte": [
+      "Share the host's operating system as isolated processes",
+      "Use less memory",
+      "Start in seconds instead of minutes",
+      "Many more fit on a single machine"
+     ]
+    }
+   },
+   {
+    "titel": "Kubernetes Control Plane Components",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "API Server",
+      "text": "Front door of the cluster: authenticates, authorizes, and routes every request."
+     },
+     {
+      "wert": "Scheduler",
+      "text": "Decides which node runs which pod based on CPU, memory, and disk space."
+     },
+     {
+      "wert": "Controller Manager",
+      "text": "Ensures the actual state matches the declared state, replacing crashed pods."
+     },
+     {
+      "wert": "etcd",
+      "text": "The cluster's database and single source of truth for all configuration."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the main difference between a container and a virtual machine?",
+    "opts": [
+     "A container runs its own complete operating system with a separate kernel.",
+     "A container shares the host's operating system, so it starts faster and uses less memory.",
+     "A container needs a dedicated physical server for each application it runs.",
+     "A container can only run on the machine where it was originally built."
+    ],
+    "a": 1,
+    "why": "Containers are essentially isolated processes sharing the host OS, unlike VMs, which each run a full operating system."
+   },
+   {
+    "q": "Why does Kubernetes route traffic through a service instead of directly to pods?",
+    "opts": [
+     "Pods can only communicate with each other through the control plane.",
+     "Services encrypt all traffic, which pods are unable to do themselves.",
+     "Pods are temporary and change often, while a service provides a stable address.",
+     "Services store the cluster's configuration data in place of etcd."
+    ],
+    "a": 2,
+    "why": "Pods are ephemeral and can be replaced or moved at any time; a service offers a fixed address that always reaches current pods."
+   },
+   {
+    "q": "Which control plane component ensures the actual state matches the declared state?",
+    "opts": [
+     "The scheduler",
+     "The API server",
+     "etcd",
+     "The controller manager"
+    ],
+    "a": 3,
+    "why": "The controller manager watches the cluster and, for example, starts a replacement pod when one crashes, keeping reality aligned with the declaration."
+   },
+   {
+    "q": "What do you pay for when using Azure Kubernetes Service (AKS)?",
+    "opts": [
+     "Only the worker nodes, since the control plane itself is free",
+     "Both the control plane and the worker nodes at equal rates",
+     "Only the API server, while worker nodes are provided free",
+     "A flat fee per deployed pod, regardless of node count"
+    ],
+    "a": 0,
+    "why": "Azure runs the control plane at no cost; you pay only for the virtual machines serving as worker nodes."
+   }
+  ],
+  "h": "50701b2d761fb211"
+ }
+}

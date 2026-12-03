@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Every day, Microsoft sees more than 300 million fraudulent sign-in attempts, and nearly all of them aim at passwords. The instinctive response is to demand longer, more complex passwords. The more effective answer is to remove the password from the equation altogether.</p>\n<p>That is exactly what Windows Hello for Business does. It turns your face, your fingerprint or a short PIN into the key for your work account, while a small security chip holds a key pair that never leaves your device. Here is how it works, and why a 4-digit PIN can beat a 14-character password.</p>\n\n<h2>Why Passwords Are the Weak Point in Work Account Security</h2>\n<p>Many of us treat a password like a spare key under the doormat. We choose something memorable, reuse it in several places and assume nobody is watching. Microsoft's own reporting confirms that the overwhelming majority of sign-in attacks target passwords.</p>\n<h3>Password reuse turns a small leak into a company-wide problem</h3>\n<p>Microsoft has reported that up to 73% of passwords are duplicates of one another. A password stolen in a forgotten data breach three years ago can still open a door at work today. Attackers rarely need to be clever: they take lists of leaked passwords, try them against company accounts and wait for one to match.</p>\n<h3>Multifactor authentication helps, but the password remains</h3>\n<p>A second factor helps enormously. Microsoft states that multifactor authentication can block over 99% of account compromise attacks. Yet the second factor is still typically coupled to a password, and the password is the part that keeps getting stolen.</p>\n<h3>Phishing exploits the shared secret</h3>\n<p>A password can be typed on any device, which is convenient for you and just as convenient for an attacker holding a copy. It can also be coaxed out of you by a fake sign-in page. This trick, called phishing, works because the fake page simply asks you to type the secret. A key that never leaves your device cannot be typed into a fake page. That is why Microsoft targeted the password itself instead of trying to make passwords safer.</p>\n\n<h2>What Is Windows Hello for Business?</h2>\n<p>Windows Hello for Business is a way to sign in to a Windows device without typing a password. Instead of a secret you remember, you use something you are, such as your face or fingerprint, or something short, such as a PIN.</p>\n<h3>Windows Hello vs. Windows Hello for Business</h3>\n<p>The two versions are easily confused:</p>\n<ul>\n<li><strong>Windows Hello</strong> is the standard version on every Windows PC. You enable it yourself in the settings to unlock your personal Microsoft account.</li>\n<li><strong>Windows Hello for Business</strong> is the managed version, set up by your IT team, which signs you in to a work account.</li>\n</ul>\n<p>That work account lives in Microsoft Entra ID, Microsoft's cloud identity service, or in Active Directory, the older on-premises version of the same concept. Think of both simply as the company's account system.</p>\n\n<h2>Key Pairs Instead of Shared Secrets: The Core Idea</h2>\n<p>The heart of the matter fits into one sentence: a password is a shared secret. Both you and the server know it, and anything two parties share can be copied by either of them.</p>\n<p>Windows Hello for Business uses a key pair instead. The public half is linked to your account. The private half is created on your device and never leaves it. This changes what an attacker actually needs. With a password, a stolen list is enough. With Windows Hello for Business, an attacker would need your real device and your real face, finger or PIN, all at the same time.</p>\n<h3>Two factors in one step</h3>\n<p>This is why Microsoft counts it as two-factor authentication, even though it feels like a single step to you. The device holds something you have, your private key, and you supply something you know or are, your PIN or your face. Sign-in requires both halves.</p>\n<h3>What the Business label adds</h3>\n<p>The Business version adds three things a private setup lacks. It can prove that the device itself is known and trusted, it can use digital certificates where a company requires them, and it integrates with company sign-in rules, such as requiring a managed device to access certain apps. None of this changes how sign-in feels: you still show your face or tap a few digits.</p>\n\n<h2>Why a Short PIN Can Beat a Long Password</h2>\n<p>A 4-digit PIN sounds weaker than a long password, and on paper it looks like a step backward. It isn't, because the PIN does not play the same role. Several factors unrelated to length make it stronger.</p>\n<h3>Device binding</h3>\n<p>Your password works from anywhere, which is exactly what makes it dangerous: anyone who gets hold of it can sign in from anywhere in the world. Your PIN only works on the one device where it was created, so a stolen PIN alone is useless to an attacker.</p>\n<h3>No server-side storage</h3>\n<p>A password is sent to a server and stored there, giving attackers a target to break into. The PIN stays local on your device, is never transmitted and is never stored on a server. There is nothing to steal on the server side and no database waiting to be attacked.</p>\n<h3>Tamper-resistant hardware</h3>\n<p>A chip on your device protects the PIN and slows down anyone trying to guess it. After a few failed attempts the device makes the attacker wait, then wait longer, and eventually locks itself. A handful of digits survives this kind of guessing because the hardware prevents anyone from guessing at machine speed. Windows also blocks the laziest combinations, so patterns like 1111 or 1234 are never accepted.</p>\n<h3>Shoulder surfing and stronger PINs</h3>\n<p>Some organizations worry about someone watching over your shoulder. The solution is a setting rather than a longer PIN: administrators can allow letters and symbols in the PIN or require additional confirmation before the device unlocks. The plain four digits you might see in a café are not the only option.</p>\n<p>Taken together, the picture changes. The PIN is not the secret that protects your account. It unlocks the key that protects your account, and that key stays on the device.</p>\n\n<h2>Biometrics: Face, Fingerprint and Privacy</h2>\n<p>Many people use their face or finger first, with the PIN as the fallback. Windows Hello supports several kinds of biometric sign-in: fingerprint, face and, on special hardware, iris scanning. A fingerprint reader scans the lines of your finger. A face sensor uses an infrared camera, which lets it tell a real person from a photo held up to the lens. The iris option is rare and mostly found on Microsoft's HoloLens headset.</p>\n<h3>Your biometric data stays on the device</h3>\n<p>The privacy concern comes up every time, and the news is good. Windows stores an encrypted template rather than an image of your face, and that template stays on the computer. It is not synced to other devices and never sent to a server, so there is no central vault of face profiles. That matters, because a single vault would be a single target.</p>\n<h3>Shared devices</h3>\n<p>A device can support multiple people, which is important for shared laptops. Windows allows up to ten people to enroll on one machine, each with their own face and fingerprint, and each enrollment stays separate from the others. For a support technician who signs in to dozens of devices, Microsoft recommends a physical security key instead.</p>\n<h3>Why a PIN is always required</h3>\n<p>Even if you set up a fingerprint or face, Windows additionally requires you to create a PIN. It is the fallback for the day a sensor fails or a bandage covers your usual finger. You cannot disable the PIN while keeping biometrics. Face sign-in also has an honest limitation: it does not work with a mask, which is another reason the PIN stays.</p>\n\n<h2>The TPM Chip: Where the Private Key Lives</h2>\n<p>Everything described so far depends on a small piece of hardware. The Trusted Platform Module, usually abbreviated TPM, is a security chip found in most modern PCs and designed to resist tampering. Its job is to generate the cryptographic keys that prove your identity and keep them away from the rest of the system.</p>\n<p>When Windows Hello is set up, this chip creates a key pair. The public half can be shared safely and is sent to your account, where it serves as a reference. The private half is the sensitive part: it is created inside the chip and cannot be exported, so nobody can copy a file from the device. Even software running on your own PC cannot read it.</p>\n<h3>Layers of keys</h3>\n<p>The components work like a series of interlocking locks. Your PIN or gesture unlocks a protector key. The protector key unlocks the authentication key, and that key unlocks the smaller keys that apps use to sign you in. At no point are your PIN or private key transmitted over the network. The chip only releases the key when the right person is present.</p>\n<h3>Attestation: proving the hardware is real</h3>\n<p>The device can also prove to your account that it is real, known hardware, a process called attestation. Without it, stolen credentials could be entered on any laptop in the world and your account could not tell the difference. With it, your account can reject a sign-in unless the request comes from hardware the company actually trusts.</p>\n<p>If a device has no such chip, Windows can fall back to protecting the key in software, and sign-in still works. It is simply less protected, because software cannot resist tampering the way dedicated hardware can. That is why IT teams usually insist on devices with this chip.</p>\n\n<h2>How Setup and Sign-In Work in Practice</h2>\n<p>Setup happens once and follows a short process:</p>\n<ol>\n<li>The device registers with your company's account system so both recognize each other.</li>\n<li>You confirm your identity, usually with your existing password or a second factor such as a code on your phone.</li>\n<li>Windows guides you through setting up your fingerprint or face scan.</li>\n<li>Finally, you create your PIN.</li>\n</ol>\n<p>The order matters: the new credential is only created after the account system is sure you are who you claim to be.</p>\n<h3>What happens at sign-in</h3>\n<p>You show your face or enter your PIN, which unlocks the private key. The key then signs a short request. Your account checks that signature against the public key stored earlier, and if both match, the system knows it is you. What does not happen is just as important: your PIN and private key are never sent to the server, so an attacker on the network has nothing to intercept.</p>\n<p>Once signed in, you also get single sign-on, so your work apps open without further prompts. The same key counts as a strong second factor, which many companies now require, so you will see fewer code prompts after setup. The daily routine is short: close the laptop, open it later, glance at the camera or touch a finger, and you are right back where you left off.</p>\n<h3>Forgotten PIN</h3>\n<p>If you forget your PIN, you are not locked out of your digital life. You can reset it from the sign-in screen by confirming your identity again, and in modern setups this even works outside the company network. A reset replaces the key material behind the PIN, so it is a clean restart rather than a workaround.</p>\n\n<h2>Trust Types and Licensing: What IT Decides</h2>\n<p>This is the most technical part, and you can safely file it under \"not your problem.\" A company must decide how a Windows device proves its identity to company servers, especially when some of those servers still sit in a building rather than in the cloud. This decision is called the trust type, and there are three:</p>\n<ul>\n<li><strong>Key trust</strong> relies on the device-bound key itself as proof. No certificate is issued to you, although the company's servers need their own certificates to be trusted.</li>\n<li><strong>Certificate trust</strong> gives you a digital certificate based on the same key. It is useful when a company already runs a system for issuing certificates, but it requires more infrastructure in the background.</li>\n<li><strong>Cloud Kerberos trust</strong> asks the cloud account system to issue the ticket directly, so no certificates are required at all. Kerberos is simply the established system Windows uses behind the scenes to confirm identity.</li>\n</ul>\n<h3>No ranking among the models</h3>\n<p>You might assume the certificate option is the most secure. Microsoft makes clear that no trust model is more secure than another; they differ in how much infrastructure they need, not in how secure they are. For the typical hybrid setup, where a company manages some accounts on its own servers and others in the cloud, Microsoft recommends cloud Kerberos trust because it avoids certificate infrastructure.</p>\n<p>Enabling all of this is an IT task, configured through modern management tools such as Microsoft Intune or the older Group Policy approach for machines joined to a company domain. The feature is included in the business editions of Windows, namely Windows Pro, Windows Enterprise and Education, so there are usually no additional costs. What a company needs is an account system, which most organizations already use.</p>\n<p>The terms cloud-only, hybrid and on-premises simply describe where a company's accounts live: entirely in the cloud, in both places (the most common setup in larger firms), or still on the company's own servers. It explains why two colleagues at different companies might describe the same sign-in quite differently.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Passwords are the weak point because they are reused and stolen, and phishing pages can trick you into typing them.</li>\n<li>Windows Hello for Business replaces the password with a key pair whose private half never leaves your device.</li>\n<li>Your PIN is not a password: it only works on one device, is never sent to a server and is protected by tamper-resistant hardware that limits guessing.</li>\n<li>Biometric data stays on your device as an encrypted template and is never synced or sent to a server.</li>\n<li>A PIN is always required alongside biometrics as a fallback.</li>\n<li>The TPM chip creates and protects the private key and can prove through attestation that your device is trusted hardware.</li>\n<li>If your PIN is forgotten, you can reset it from the sign-in screen after confirming your identity.</li>\n<li>Trust types differ in infrastructure needs, not in security; setup and management are IT's responsibility.</li>\n<li>Windows Hello and Windows Hello for Business share the same foundation, a device-bound key unlocked by your gesture. The difference is who manages it: you at home, your IT team at work.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>A short PIN tied to a single device can protect an account better than a long password that can be typed on any device in the world, because the PIN is not the secret itself but the means of unlocking a key that never leaves your hardware. Windows Hello for Business removes exactly what attackers have become best at stealing. If your work laptop suddenly asks for a PIN instead of a password, you now know what is happening and why it is progress. It also leaves a question worth asking: what in your working day still relies on a shared secret that was never truly safe?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "How Windows Hello for Business Replaces Passwords",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Register the device",
+     "text": "The device registers with your company's account system so both recognize each other."
+    },
+    {
+     "kopf": "Confirm your identity",
+     "text": "You verify yourself with your existing password or a second factor, such as a phone code."
+    },
+    {
+     "kopf": "Set up face or finger",
+     "text": "Windows guides you through enrolling a fingerprint or face scan, stored only on the device."
+    },
+    {
+     "kopf": "Create your PIN",
+     "text": "A PIN is always required as a fallback; it unlocks the key and stays local."
+    },
+    {
+     "kopf": "Chip creates key pair",
+     "text": "The TPM chip generates a key pair; the private key never leaves the device."
+    },
+    {
+     "kopf": "Sign in with a gesture",
+     "text": "Your face or PIN unlocks the key, which signs a request; nothing secret is sent."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Why can a 4-digit PIN be more secure than a long password in Windows Hello for Business?",
+    "a": "The PIN only works on the one device where it was created, is never sent to or stored on a server, and is protected by a tamper-resistant chip that locks out repeated guesses. It unlocks a private key that never leaves the device."
+   },
+   {
+    "q": "What is the difference between Windows Hello and Windows Hello for Business?",
+    "a": "Windows Hello is the standard version on every Windows PC, which you enable yourself to unlock a personal Microsoft account. Windows Hello for Business is the managed version, set up by your IT team, which signs you in to a work account."
+   },
+   {
+    "q": "Does Windows Hello store my face or fingerprint on a server?",
+    "a": "No. Windows stores an encrypted template, not an image of your face, and it stays on your computer. It is never synced to other devices or sent to a server, so there is no central vault of biometric data."
+   },
+   {
+    "q": "What happens if I forget my Windows Hello for Business PIN?",
+    "a": "You can reset it from the sign-in screen by confirming your identity again, and in modern setups this even works outside the company network. A reset replaces the key material behind the PIN, making it a clean restart rather than a workaround."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Password vs. Windows Hello for Business",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Password",
+     "punkte": [
+      "A shared secret known to both you and the server",
+      "Works from any device, anywhere in the world",
+      "Sent to and stored on a server",
+      "Can be reused, leaked or phished on a fake page"
+     ]
+    },
+    "rechts": {
+     "titel": "Windows Hello for Business",
+     "punkte": [
+      "A key pair whose private half never leaves your device",
+      "PIN works only on the one device where it was created",
+      "PIN and biometric data stay local, never stored on a server",
+      "Tamper-resistant chip slows down and locks out guessing"
+     ]
+    }
+   },
+   {
+    "titel": "Why Passwords Are the Weak Point",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "300 million",
+      "text": "fraudulent sign-in attempts seen by Microsoft every day, nearly all aimed at passwords"
+     },
+     {
+      "wert": "73%",
+      "text": "of passwords are reported to be duplicates of one another"
+     },
+     {
+      "wert": "99%",
+      "text": "of account compromise attacks can be blocked by multifactor authentication"
+     },
+     {
+      "wert": "Up to 10",
+      "text": "people can enroll their own face and fingerprint on one shared machine"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why can a short PIN protect an account better than a long password?",
+    "opts": [
+     "It only works on one device and is never sent to a server",
+     "It is automatically changed every time you sign in",
+     "It is stored in a central company database for safety",
+     "It is hashed on a server using stronger encryption"
+    ],
+    "a": 0,
+    "why": "The PIN is device-bound and stays local, never transmitted or stored on a server, so stealing it alone is useless."
+   },
+   {
+    "q": "What does the TPM chip do in Windows Hello for Business?",
+    "opts": [
+     "It stores your face image so it can sync across devices",
+     "It creates the key pair and keeps the private key non-exportable",
+     "It sends your PIN to the company's account system for checking",
+     "It replaces the need for any PIN when using biometrics"
+    ],
+    "a": 1,
+    "why": "The TPM generates the key pair; the private half is created inside the chip and cannot be exported or read by software."
+   },
+   {
+    "q": "How does Windows Hello handle your biometric data such as your face scan?",
+    "opts": [
+     "It is uploaded to a central vault for faster sign-ins",
+     "It is synced to all your other devices automatically",
+     "It is stored only as an encrypted template on the device",
+     "It is shared with Microsoft Entra ID to verify identity"
+    ],
+    "a": 2,
+    "why": "Windows stores an encrypted template, not an image, and it stays on the computer, never synced or sent to a server."
+   },
+   {
+    "q": "According to Microsoft, how do the three trust types compare in security?",
+    "opts": [
+     "Certificate trust is the most secure option available",
+     "Key trust is weakest because it uses no certificates",
+     "Cloud Kerberos trust is less secure but easier to set up",
+     "None is more secure; they differ in required infrastructure"
+    ],
+    "a": 3,
+    "why": "Microsoft states no trust model is more secure than another; they differ in how much infrastructure they need."
+   }
+  ],
+  "h": "a283ca7b784d7d83"
+ }
+}

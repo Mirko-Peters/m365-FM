@@ -1,0 +1,153 @@
+{
+ "en": {
+  "html": "<p>Most attackers don't break into Microsoft 365 accounts with sophisticated exploits. They simply log in with a password that was stolen or leaked somewhere else. Microsoft states that over 97% of identity attacks are password attacks, which is why the sign-in has become the most important place to watch.</p>\n\n<p>Microsoft Entra ID Protection is the part of the Microsoft cloud that does exactly that. It monitors sign-ins, flags accounts that look compromised, and asks suspicious users to prove who they are instead of locking everyone out. This article explains how the risk assessment works, how it turns into decisions, and what you need to run it yourself.</p>\n\n<h2>What Microsoft Entra ID Protection Actually Monitors</h2>\n\n<p>Every time you open Teams, Outlook or SharePoint, you sign in through a service called Microsoft Entra ID. For most organizations it is the front door to email, files, chat and every app built on Microsoft 365. If you have seen the name Azure Active Directory in older training material, it is the same service under a new name.</p>\n\n<p>Entra ID Protection sits on top of that sign-in and observes its behavior. Microsoft describes it as a way to detect, investigate and remediate identity-based risks, and it can pass its findings on to other tools that make access decisions. It also watches what happens after the sign-in, because some problems only become visible once a session is already open.</p>\n\n<h3>Why Scale Matters</h3>\n\n<p>Attackers like identities because breaking into a network is hard, while logging in with a stolen password is easy. Microsoft puts it bluntly: attackers don't break in, they sign in.</p>\n\n<p>The system can tell a normal sign-in from a strange one because it has seen so many normal ones. Microsoft analyzes trillions of signals every day, drawn from Active Directory, Microsoft accounts and even Xbox gaming, and it processes 38 million identity risk detections daily. This is a useful reminder that compromised sign-ins are not a rare event.</p>\n\n<h3>What Gets Flagged</h3>\n\n<ul>\n<li><strong>Anonymous IP addresses:</strong> sign-ins from the kind of address people use to hide their location.</li>\n<li><strong>Password spray attacks:</strong> an attacker tries one common password against thousands of accounts at once.</li>\n<li><strong>Leaked credentials:</strong> a username and password that already appeared in a data breach.</li>\n</ul>\n\n<p>The list goes well beyond these examples. For each individual sign-in, Entra ID Protection runs real-time checks and assigns a risk level to that attempt only, not to the whole day or week. Think of it less as a firewall scanning traffic and more as a system asking a human question: does this sign-in match this person's usual behavior?</p>\n\n<h2>Sign-in Risk vs. User Risk: Two Different Questions</h2>\n\n<p>This is where many people stumble. A risky sign-in and a risky account sound like the same thing, but Entra ID Protection asks two separate questions.</p>\n\n<p><strong>Sign-in risk</strong> is the probability that a particular sign-in was not made by the real account owner. It concerns a single moment, one login attempt.</p>\n\n<p><strong>User risk</strong> means the account itself may be compromised and someone holds the credentials and could return at any time. It concerns the person, not one login.</p>\n\n<p>The distinction matters because the fix differs. A risky sign-in is usually resolved with a second verification step, while a risky account often needs a password change, since the password itself may already be known.</p>\n\n<p>Consider an example. If your account suddenly signs in at three in the morning from a country you have never visited, that is sign-in risk. If the same account also uses a password found in a data breach, that is user risk, because the credentials themselves are in the wrong hands.</p>\n\n<p>Microsoft links the two with a simple rule: a user is considered risky when there are one or more risky sign-ins or one or more risk detections on the account. Either path puts the user on the same list an administrator reviews. An unresolved sign-in risk can also add up and contribute to user risk, so a single unusual login may slowly lead to a flagged account. This is why someone can look risky even when their recent sign-ins seemed fine.</p>\n\n<h3>Timing of Detections</h3>\n\n<p>Some checks run during the sign-in, and the details show up in reports within 5 to 10 minutes. Others run afterwards and can take up to 48 hours. These slower checks look at the bigger picture, which is why a risk level can change a day later.</p>\n\n<h2>Understanding Low, Medium and High Risk Levels</h2>\n\n<p>Once the checks are complete, they produce a score on a three-step scale: low, medium or high.</p>\n\n<ul>\n<li><strong>High:</strong> Microsoft is very confident that the account is compromised.</li>\n<li><strong>Medium:</strong> there are moderate signs of a problem, but less certainty that an unauthorized person has access.</li>\n<li><strong>Low:</strong> something looked unusual, with even less certainty.</li>\n</ul>\n\n<p>These levels come from machine learning that estimates how likely it is that someone's credentials are known to a person who should not have them. Alongside the level, Microsoft stores a risk detail that explains the reason for the score in plain language, so an administrator can see whether it came from a leaked password, a spray attack, or a report by the user.</p>\n\n<h3>Variable and Fixed Detections</h3>\n\n<p>Not every detection has a fixed level. Unfamiliar sign-in properties, for example, can be rated high, medium or low depending on how unusual the login looks compared with the person's history. The stranger it looks, the higher the level climbs. Some detections are always high because the evidence is firm: leaked credentials and the IP address of a verified attacker both result in high risk.</p>\n\n<h3>How Long Risk Stays Visible</h3>\n\n<p>Low-risk items expire on their own after about six months, which keeps reports tidy. Medium and high risks do not expire. They remain until someone remediates or dismisses them. Keep in mind that a level is really a confidence value: a low score can still deserve a look, and a high score can occasionally be a false alarm that an admin clears. The level determines how urgently you should act and how strict the automatic response can be.</p>\n\n<h2>From Risk Score to Decision: Conditional Access</h2>\n\n<p>A score on its own does nothing. It has to be turned into a decision, and this is where the whole concept pays off. The score is handed to Microsoft Entra Conditional Access, which you can think of as a set of if-then rules for signing in. When a condition is met, a rule triggers. Two of those conditions come directly from Entra ID Protection: sign-in risk and user risk.</p>\n\n<p>On every sign-in, the protection layer sends the detected risk levels and the rules are evaluated. Each policy can be set to trigger at low, medium, high or no risk, so a company can tune it to its own security needs. A cautious organization might challenge a medium-risk sign-in, while a more relaxed one reacts only at high risk. For the person signing in, it looks like an ordinary prompt: they simply have to prove they are who they say they are.</p>\n\n<h3>Controls for Sign-in Risk</h3>\n\n<p>A policy can block the sign-in, allow it, require multifactor authentication, or require a fresh sign-in. If the person completes the requested step, such as a confirmation on their phone, the risk is cleared immediately.</p>\n\n<h3>Controls for User Risk</h3>\n\n<p>The options are require risk remediation, require a password change, or block access. These address a different problem, because user risk means the account itself may have fallen into the wrong hands.</p>\n\n<p>The middle option, require risk remediation, is the clever one because it adapts to how the person signs in. If they use a password, a secure password change is required and old sessions are ended. If they sign in without a password, the sessions are ended and the person is asked to sign in again. One policy, and the right fix is chosen automatically.</p>\n\n<p>There is also a stacking rule that saves administrators trouble: remediation beats password change, and blocking beats everything else. Don't pile up several of these for the same person, because only the strongest wins and the rest is wasted. One honest limitation: the full remediation process does not work for guest and external users, because Microsoft does not revoke the session for those accounts in the same way.</p>\n\n<h2>How Risk Gets Fixed: Self-Remediation and Admin Actions</h2>\n\n<p>Most of the time nobody in IT has to step in, because the person fixes the risk themselves. Microsoft calls this self-remediation, and it is as simple as it sounds.</p>\n\n<ul>\n<li><strong>Sign-in risk:</strong> the person is prompted for multifactor authentication, typically a code or a confirmation on their phone. Once they pass, the risk state changes from at risk to remediated and they carry on with their day.</li>\n<li><strong>User risk:</strong> if the policy requires a change, the person completes multifactor authentication and sets a new password. The risk is cleared and old sessions are ended, so anyone holding the old password is locked out as well.</li>\n</ul>\n\n<p>An important nuance: this is a secure password change, where the person still knows their current password and simply replaces it. It is not the same as resetting a forgotten password, and it only works if the person has already registered a second factor. That is why setting things up in advance matters so much.</p>\n\n<p>Sometimes the system clears the risk by itself. If the person provides a second factor, or a later check shows the sign-in is no longer risky, the risk is dismissed automatically and no longer counts.</p>\n\n<h3>When an Administrator Steps In</h3>\n\n<p>If self-remediation is not possible, an administrator can issue a temporary password, require a password change, dismiss the risk, confirm the account as compromised, or unblock the person. A temporary password puts the account back into a safe state immediately, with the catch that the password must be communicated to the person.</p>\n\n<p>Hybrid users are covered too. If your organization runs accounts both on an on-premises server and in the cloud, one more setting matters: with password hash synchronization enabled, a password change on a corporate device can also remediate user risk.</p>\n\n<p>The purpose of this design is to relieve the helpdesk. A person who can fix their own risk means one ticket fewer and a faster resolution. There is also a safety net underneath: Microsoft automatically blocks sign-ins with a very high probability of risk, usually those using legacy sign-in methods that bypass modern protections, which is another reason to move away from those older methods.</p>\n\n<h2>What the Administrator Sees: Reports and Investigation</h2>\n\n<p>When something cannot be fixed automatically, it lands with a staff member, and the reports exist for that moment. There are three main reports:</p>\n\n<ul>\n<li><strong>Risk detections:</strong> every individual event that was noticed.</li>\n<li><strong>Risky sign-ins:</strong> sign-ins that carry one or more of those detections.</li>\n<li><strong>Risky users:</strong> the accounts, since a user is flagged once they have a risky sign-in or detection.</li>\n</ul>\n\n<p>An administrator typically starts with the dashboard and reports, then checks the sign-in logs for other accounts showing the same fingerprint. If five accounts failed from the same IP address within the same hour, that pattern matters far more than any single event.</p>\n\n<p>Then comes the decision at the heart of the work: judging whether the alert is real. An admin can confirm a sign-in as compromised, confirm it as safe, or dismiss it as correctly detected but harmless. The difference between the last two is small but real. Confirming safe tells the system it was a false positive, while dismissing means the alert was correct but posed no danger, such as a scheduled security test that looks suspicious without being an attack.</p>\n\n<p>The detail pane brings the information together, showing the app that was accessed, the device, the location and the IP address, which is usually enough to tell a genuine attack from a false alarm. Larger teams can export reports or read them via API so the data flows into security tools they already use.</p>\n\n<h3>If an Account Is Confirmed Compromised</h3>\n\n<ol>\n<li>Reset the password.</li>\n<li>Block the account.</li>\n<li>Revoke the session tokens.</li>\n<li>Disable the compromised device.</li>\n</ol>\n\n<p>Revoking the session is often forgotten, but it is usually the step that actually locks an attacker out.</p>\n\n<p>Keep expectations realistic about retention: risky sign-ins are available for up to 30 days and risk detections for up to 90 days. Access is also role-controlled. A Security Reader can view without changing anything, a Security Operator can act on risks, and changes to Conditional Access policies require a Security Administrator.</p>\n\n<h2>Licensing: What You Need and What It Costs</h2>\n\n<p>Before any of this becomes relevant, a practical question needs answering: do you even have it? Full Entra ID Protection requires a license called Microsoft Entra ID P2, and this requirement is a frequent stumbling block.</p>\n\n<p>Without P2 you are not completely blind, but you are limited. In the free tier and P1, only users with medium and high risk appear. Details and a risk history for analysis are missing. You cannot enable risk policies, and detections are shown only vaguely as additional risk without further detail.</p>\n\n<p>The key to remember about the two paid tiers: Conditional Access is included in P1, but the risk-based version requires P2. This single distinction explains most of the confusion. P1 offers Conditional Access and multifactor authentication, but not the underlying risk engine, and that engine is the reason for the feature.</p>\n\n<p>The good news is that many organizations already have it without realizing. Entra ID P2 is included in Microsoft 365 E5, the Microsoft Defender suite, Enterprise Mobility + Security E5 and the Entra Suite, which also includes further identity products. The simpler Entra ID P1 is included in Microsoft 365 E3 and Business Premium. If your company uses one of these plans, the feature may already be there, paid for but still switched off.</p>\n\n<p>One caveat on detections: some come from other Microsoft Defender products, so those specific signals appear only if you hold the corresponding license. An empty report does not always mean everything is fine. The newer reports also cover risky agents, since AI agents now sign in and hold access just like people.</p>\n\n<h2>Common Pitfalls and Best Practices</h2>\n\n<p>If you take away only a handful of setup steps, make it these.</p>\n\n<ul>\n<li><strong>Exclude emergency accounts.</strong> Keep a break-glass account that these policies never touch, so a misconfiguration cannot lock everyone out at once. Service accounts deserve the same care.</li>\n<li><strong>Register users for multifactor authentication first.</strong> Self-remediation depends on the person already having a second factor, so the MFA registration policy is not optional. It is the foundation everything else builds on.</li>\n<li><strong>Mark your trusted locations.</strong> Telling the system which networks and VPN ranges are known and safe lowers the risk of sign-ins from there and reduces false alarms. It also teaches the system what a safe sign-in looks like.</li>\n<li><strong>Use report-only mode before enforcing.</strong> It shows exactly what a policy would have done before you switch it on and start blocking real users.</li>\n<li><strong>Start small.</strong> Limit a new policy to a test group, watch the behavior for a week, and widen it as your confidence grows.</li>\n<li><strong>Turn on notifications.</strong> Get alerted when a user is flagged and request a weekly digest, so risks don't sit unnoticed in reports.</li>\n<li><strong>Review existing reports first.</strong> If users are already flagged, you want to know before enforcement begins, not afterwards when half the company is blocked.</li>\n</ul>\n\n<p>If possible, simulate a threat during testing so your team can practice the response before it becomes serious.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Entra ID Protection scores both sign-in risk and user risk as low, medium or high.</li>\n<li>Sign-in risk concerns a single login attempt; user risk concerns the account itself.</li>\n<li>Scores flow into Conditional Access, which decides whether to allow, block or demand proof.</li>\n<li>Most risks are cleared by the user through multifactor authentication or a secure password change.</li>\n<li>After confirming a compromise, always revoke the session tokens in addition to resetting the password.</li>\n<li>Risk-based policies require Entra ID P2; check whether your current plan already includes it.</li>\n<li>Protect emergency accounts, register MFA first, and test in report-only mode before enforcing.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>Entra ID Protection watches how users sign in, rates sign-in risk and user risk as low, medium or high, and passes that score to Conditional Access, which allows, blocks or asks for proof. In most cases users resolve the risk themselves with a second verification or a secure password change, and only the remainder reaches an administrator. With a stolen password being the most common way in, and a second verification stopping it almost completely, the real question is why a password alone is still the default in so many places.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Entra ID Protection: From Risk to Resolution",
+   "typ": "prozess",
+   "punkte": [
+    {
+     "kopf": "Sign-in monitored",
+     "text": "Entra ID Protection checks every sign-in in real time against normal behavior.",
+     "art": "start"
+    },
+    {
+     "kopf": "Risk scored",
+     "text": "Sign-in risk and user risk are rated low, medium or high.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Conditional Access decides",
+     "text": "Policies allow, block, or require MFA or a password change.",
+     "art": "entscheidung"
+    },
+    {
+     "kopf": "User self-remediates",
+     "text": "A second verification or secure password change clears the risk.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Admin investigates",
+     "text": "Unresolved risks are reviewed, confirmed or dismissed, and sessions revoked if compromised.",
+     "art": "ende"
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between sign-in risk and user risk in Microsoft Entra ID Protection?",
+    "a": "Sign-in risk is the probability that one specific login was not made by the real account owner. User risk means the account itself may be compromised because someone holds the credentials. Sign-in risk is usually fixed with multifactor authentication, user risk often with a password change."
+   },
+   {
+    "q": "What do the low, medium and high risk levels mean in Entra ID Protection?",
+    "a": "The levels express Microsoft's confidence that an account is compromised. High means very confident, medium means moderate signs of a problem, and low means something looked unusual with even less certainty. Low risks expire after about six months; medium and high stay until remediated or dismissed."
+   },
+   {
+    "q": "How does a risky user fix their own account in Microsoft Entra ID Protection?",
+    "a": "Through self-remediation. For sign-in risk, the user passes multifactor authentication and the risk becomes remediated. For user risk, they complete multifactor authentication and set a new password, which also ends old sessions. This only works if a second factor is already registered."
+   },
+   {
+    "q": "Which license do I need for Microsoft Entra ID Protection?",
+    "a": "Full Entra ID Protection requires Microsoft Entra ID P2. P1 includes Conditional Access and multifactor authentication but not the risk engine, and the free tier shows only medium and high risk users. P2 is included in Microsoft 365 E5, among other plans."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Sign-in Risk vs. User Risk",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Sign-in Risk",
+     "punkte": [
+      "Probability that one login was not made by the real owner",
+      "Concerns a single moment, one login attempt",
+      "Example: sign-in at 3 a.m. from a never-visited country",
+      "Usually resolved with a second verification step"
+     ]
+    },
+    "rechts": {
+     "titel": "User Risk",
+     "punkte": [
+      "The account itself may be compromised",
+      "Concerns the person, not one login",
+      "Example: password found in a data breach",
+      "Often needs a password change, since the password may be known"
+     ]
+    }
+   },
+   {
+    "titel": "Entra ID Protection by the Numbers",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "97%",
+      "text": "of identity attacks are password attacks, according to Microsoft"
+     },
+     {
+      "wert": "38 million",
+      "text": "identity risk detections processed daily"
+     },
+     {
+      "wert": "5–10 min",
+      "text": "until real-time detection details appear in reports"
+     },
+     {
+      "wert": "48 hours",
+      "text": "maximum time for slower post-sign-in checks"
+     },
+     {
+      "wert": "6 months",
+      "text": "until low-risk items expire; medium and high stay"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does sign-in risk measure in Entra ID Protection?",
+    "opts": [
+     "The probability that one specific sign-in was not made by the real owner",
+     "The likelihood that the entire account has been permanently compromised",
+     "The number of failed password attempts across all accounts in a week",
+     "The strength of the password chosen by the user"
+    ],
+    "a": 0,
+    "why": "Sign-in risk concerns a single login attempt. User risk, by contrast, concerns whether the account itself may be compromised."
+   },
+   {
+    "q": "How long do medium and high risks remain visible in Entra ID Protection?",
+    "opts": [
+     "They expire automatically after about six months, like low risks",
+     "They expire after 48 hours once the analysis is complete",
+     "They remain until someone remediates or dismisses them",
+     "They disappear as soon as the user signs in again"
+    ],
+    "a": 2,
+    "why": "Only low-risk items expire on their own after roughly six months. Medium and high risks persist until remediated or dismissed."
+   },
+   {
+    "q": "Which Conditional Access control for user risk adapts to how the person signs in?",
+    "opts": [
+     "Block access",
+     "Require multifactor authentication",
+     "Require a fresh sign-in",
+     "Require risk remediation"
+    ],
+    "a": 3,
+    "why": "Require risk remediation forces a secure password change for password users, or ends sessions and requires re-sign-in for passwordless users."
+   },
+   {
+    "q": "Which license is required to use the risk-based version of Conditional Access?",
+    "opts": [
+     "Microsoft Entra ID Free",
+     "Microsoft Entra ID P1",
+     "Microsoft 365 Business Premium only",
+     "Microsoft Entra ID P2"
+    ],
+    "a": 3,
+    "why": "P1 includes Conditional Access and multifactor authentication, but the underlying risk engine and risk policies require Entra ID P2."
+   }
+  ],
+  "h": "4680317beacfa16d"
+ }
+}

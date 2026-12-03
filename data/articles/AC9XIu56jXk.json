@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>You can lock a file away at rest and protect it while it travels across a network. But the moment a computer starts working with that file, the protection changes. Think of a bank document: it sits locked in a filing cabinet, a courier carries it in a sealed case, and then someone opens it at a desk to read it, check it, or type figures into a system. That desk is the gap.</p>\n<p>For a business, that document might be a patient record, payment data, a private request to an AI tool, or plans that must stay inside the company. Standard encryption protects a great deal, but it cannot protect data while a processor is actively reading it in memory. That is exactly where Azure Confidential Computing comes in. This article explains in plain terms what it protects, what a Trusted Execution Environment (TEE) is, and where Azure stands.</p>\n\n<h2>Why Normal Cloud Security Leaves a Gap</h2>\n<p>If you ran everything from your own server room, your team would buy the servers, mount them in racks, control access to the room, and handle every update. You would have a direct connection to the machines holding your data, even if it meant buying new hardware every time the business grew.</p>\n<p>The cloud changed that structure. Instead of owning every physical server, you rent computing power from a provider such as Microsoft Azure, which operates the data centers, the physical hardware, the network equipment, and the host systems that support your workloads. That brings scalability without filling a building with servers, but it also changes the question of trust. You still need protection from hackers and separation from other customers who share the same data center. You also need to think about the people and software with deep access to the platform, such as system administrators and cloud operators.</p>\n<p>For most workloads, Azure already wraps many layers of security around these risks. You choose who can sign in, you set permissions, you protect the network, and Azure protects the physical data center and the systems beneath your virtual machines. Those layers matter and should stay in place. Still, sensitive workloads raise a more specific question: when your app reads private data into memory and the processor works on it, who could see that information at that moment?</p>\n\n<h2>The Data Security Triangle: At Rest, In Transit, In Use</h2>\n<p>A simple way to understand the gap is the data security triangle.</p>\n<h3>Data at rest</h3>\n<p>This is data sitting in storage, such as a file in OneDrive, a database record, or a backup in Azure. Encryption locks this data while it waits, so someone who steals a disk or gains unauthorized access to the storage system cannot simply read it.</p>\n<h3>Data in transit</h3>\n<p>This is data on the move, for example when your browser calls up a website or an app sends information to a database. Encryption protects the connection, so someone monitoring network traffic sees only encrypted information rather than the original data.</p>\n<h3>Data in use</h3>\n<p>Most people already know the first two. The part few think about is data in use. This happens when an app loads data and code into memory and the CPU starts working with it. It might calculate payroll, verify a payment, search legal files, or answer a private AI question. For the CPU to do its work in a normal environment, the data must exist in a form the computation can use.</p>\n<p>That does not mean everyone at Microsoft or every Azure administrator can view your data. Azure implements controls and strict access processes. But the normal setup still includes software and platform layers beneath your virtual machine, and highly sensitive workloads may need a stronger boundary than software controls alone can provide.</p>\n\n<h2>What Is a Trusted Execution Environment (TEE)?</h2>\n<p>A TEE is a hardware-protected workspace inside the processor, where approved code can process sensitive data without outside software looking in.</p>\n<p>Picture an Azure data center as a large office building. Your virtual machine (VM) is like an office your company rents in that building, with its own work, apps, and files, while Azure runs the building around it: power, cooling, physical security, and the systems that keep many offices running. A TEE adds a locked room inside your rented office. Only the work you approve belongs in that room. Your application code enters, the sensitive data arrives encrypted, and the processor does the work in a protected area where the data stays shielded from outside influence.</p>\n<p>This boundary is enforced by the processor hardware itself. That matters because software can contain bugs, and programs with the right access can often snoop on other software. A TEE changes the rules: the processor decides who may read the protected memory, instead of relying on the host system to behave correctly.</p>\n\n<h3>What stays outside the protected area</h3>\n<p>In a normal VM, several layers sit beneath your application. One is the host operating system, which you can think of as the building management for the physical server, not the operating system inside your own VM. Another is the hypervisor, software that lets multiple separate VMs run on one physical server. It divides the server into rented offices, allocates compute resources to each VM, and keeps the VMs separate from one another. Cloud computing at scale needs these layers.</p>\n<p>With confidential computing, the hypervisor stays outside the protected TEE area. It can help run the VM, but it cannot simply open and read the protected memory your app is working in. The same boundary applies to the host operating system. As a result:</p>\n<ul>\n<li>Other Azure customers cannot see your protected memory.</li>\n<li>Host-level software cannot simply peek into it.</li>\n<li>Azure staff who manage the cloud platform have no easy way to see the data inside this hardware-protected area just because they manage the building around it.</li>\n</ul>\n<p>This is a different trust model. You do not rely only on policies, access controls, and software layers around the workload. You ask the processor to draw a strict boundary around the part of the workload that handles the most sensitive information.</p>\n<p>Take a payroll system running in a confidential environment. The app needs names, salaries, tax data, and bank details to calculate pay. Inside the protected area it can do that job, yet the surrounding platform layers cannot simply inspect memory and lift those details during the calculation. The protection covers both code and data, which matters if your application contains private business logic such as fraud-check rules, pricing models, or internal AI processes.</p>\n\n<h2>Common Mistakes and Limits of Confidential Computing</h2>\n<p>The most common mistake is believing that encryption automatically protects every second of a workload. It does not. Encryption at rest protects the filing cabinet. Encryption in transit protects the sealed transport case. But once data reaches the processor for active processing, it needs another form of protection if the risk warrants it.</p>\n<p>A second mistake is treating a TEE as a cure-all:</p>\n<ul>\n<li>If your app has a security flaw, confidential computing will not fix the code.</li>\n<li>If an attacker steals the password of a user who is permitted to see the data, the TEE does not undo that permission.</li>\n<li>If your team grants broad access to the wrong people, the processor cannot correct that decision.</li>\n</ul>\n<p>You still need identity controls, careful permissions, and a secure app. A locked room protects against certain people and systems outside the room, but it does not stop someone you invited in from photographing the documents on the table.</p>\n\n<h2>Attestation: Verifying the Room Before You Trust It</h2>\n<p>A protected area only helps if you can prove it exists before handing over sensitive material. You would not give a locked case to someone just because they claim to work at a secure processing center. You would check the room number, confirm the lock meets your rules, and make sure the person receiving it is the approved employee. Attestation does this job in Azure Confidential Computing.</p>\n<p>Put simply, attestation is proof from the hardware about the protected environment. It gives your system information it can verify before releasing a secret such as an encryption key, a password, or connection details. The workload asks, \"What are you running on, and what exactly was started?\" The hardware answers with a signed report. That report can show that the workload started on the expected confidential hardware, that the right security settings are active, and that the code matches the version your team approved. It also helps detect changes that should not be there.</p>\n<p>Imagine a confidential app that processes payment data. Before it can read that data, it requests an encryption key. Instead of releasing the key immediately, the key system first checks the attestation report. Does the report come from the right kind of protected environment? Does it identify the expected application code? Was the workload started with the security rules your team requires? If the checks pass, the system releases the key to the approved workload. If not, the key stays locked.</p>\n\n<h3>Customer-managed keys and the release flow</h3>\n<p>A customer-managed key means your company controls the material that unlocks encrypted data. Microsoft can operate the Azure platform and provide the protected hardware, but your company sets the rules for when the key may leave its secure storage. You can keep it in Azure Key Vault or in a managed hardware security module (HSM), which is dedicated hardware that protects encryption keys instead of leaving them exposed in an ordinary app or server.</p>\n<ol>\n<li>Azure starts the confidential workload.</li>\n<li>The workload requests an attestation report from the hardware.</li>\n<li>The report goes to a service that checks it against your rules.</li>\n<li>If the proof matches, your key system releases the secret to the protected workload.</li>\n<li>Only then can the app unlock the data and begin processing.</li>\n</ol>\n<p>The secret does not need to sit on the broader platform when the app starts. It is delivered only after the protected environment has proven itself, and it goes straight to where the approved code can use it. No valid proof means no key, and without the key the encrypted data stays unreadable, even if someone launches a workload that looks similar but does not meet your rules.</p>\n\n<h2>Azure Building Blocks: Confidential VMs, Containers, and Services</h2>\n<p>What does this look like when you actually build something in Azure?</p>\n<h3>Azure Confidential VMs</h3>\n<p>The most direct starting point is an Azure Confidential VM. If you already run an application on a normal Azure VM, a Confidential VM gives that workload stronger protection while it processes sensitive data. This makes it a practical path for existing business applications, because you do not have to rebuild every app just because the data needs a tighter boundary. A payroll app, an internal finance tool, or a private business system can move to a Confidential VM, provided the software is compatible with the supported setup.</p>\n<p>Azure offers Confidential VM options based on processors from AMD and Intel. You may hear names such as AMD SEV-SNP and Intel TDX, but you do not need to memorize them. Both aim to protect a VM's memory through processor-level isolation, so the underlying platform cannot see the workload's private working data. Your choice usually depends on VM size, region, operating system, and the features your app needs. For many teams, the first question is not which chip to pick but whether the application can run on a confidential VM and whether the data needs this extra protection at runtime.</p>\n\n<h3>Azure Confidential Containers</h3>\n<p>Many modern applications run as containers: packaged pieces of an app, together with the files and settings they need to behave the same way everywhere. One container might handle sign-in, another payment processing, a third report generation. Azure Confidential Containers bring protected processing to this style of application. If you use Azure Kubernetes Service (AKS), confidential nodes give containers a protected place to run when handling sensitive data, without abandoning your developers' container model. A team can protect the part that handles private data while other parts of the app run normally. The design depends on the data flow, not on a rule that every container must be confidential.</p>\n\n<h3>Supporting services</h3>\n<ul>\n<li><strong>Azure Attestation</strong> verifies that the confidential VM or container environment meets your requirements before a secret reaches it.</li>\n<li><strong>Azure Key Vault Managed HSM</strong> provides dedicated hardware to protect keys, while your company controls who may use them and under what conditions.</li>\n<li><strong>SQL Always Encrypted with secure enclaves</strong> lets databases work with protected data in ways that would otherwise require exposing it for processing.</li>\n<li><strong>Confidential AI inference</strong> focuses on the moment an AI model processes your request and business data to generate an answer, which matters when internal documents, customer details, or private questions go to an AI service.</li>\n<li><strong>Azure Virtual Desktop and Azure Databricks</strong> also include confidential computing components for cases where protected desktops or large-scale data work require stricter controls.</li>\n<li><strong>Azure Boost</strong> supports the broader platform boundary by moving tasks such as storage, networking, and host management onto separate hardware, giving a cleaner separation between platform tasks and customer workloads. You do not manage it yourself.</li>\n</ul>\n\n<h2>Where Confidential Computing Makes Sense, and Where It Doesn't</h2>\n<p>Confidential computing fits when data is sensitive enough that you must worry about who could access it while applications actively use it.</p>\n<ul>\n<li><strong>Payroll</strong> handles names, salaries, tax details, bank details, and sometimes medical or pension information.</li>\n<li><strong>Payment processing</strong> moves card data and transaction details through memory while the system checks and approves payments.</li>\n<li><strong>Legal documents</strong> such as case files, contracts, or evidence need tight control.</li>\n<li><strong>Identity systems</strong> decide who may access other systems and what they may do there.</li>\n<li><strong>Regulated work</strong> such as healthcare analysis, bank fraud checks, or government records with strict rules on privacy, location, and access.</li>\n</ul>\n<p>In these cases, encryption at rest and in transit remain important, but the organization also needs a clear answer to a harder question: what protects the data while it is processed in the cloud?</p>\n\n<h3>Collaboration between organizations</h3>\n<p>Sometimes several organizations must work with data together. Picture two banks looking for fraud patterns across their combined transaction data, neither wanting to hand raw customer data to the other. Or several hospitals studying a disease, each needing to protect patient data while still contributing to the analysis. A confidential workload can create a protected place to process approved inputs. The goal is not to make all data public to the group, but to run the approved computation while each organization keeps control of the raw data it contributed.</p>\n\n<h3>AI workloads</h3>\n<p>AI brings the same concern into everyday business. Someone might send a private request to an AI system along with sales reports, legal notes, customer data, or plans. The model must process that information to answer the question, and confidential computing adds stronger protection at that processing boundary. Microsoft still operates the Azure platform and its staff still run the data centers, but confidential computing changes what the platform can expose, because the protected workload hides its active data from normal host-level visibility. This can help organizations that need to reduce trust in the cloud operator rather than only defend against outside attackers.</p>\n\n<h3>What it does not replace</h3>\n<p>Confidential computing is not a substitute for the rest of security. It does not replace Entra ID, which controls sign-ins and identities. It does not replace network rules that limit who can reach your apps. You still need backups, logs, software updates, and a secure app that validates inputs and permissions correctly. A protected processing area cannot fix a careless setup.</p>\n<p>Before choosing it, ask a few direct questions:</p>\n<ul>\n<li>Does this workload hold highly sensitive data in memory while it runs?</li>\n<li>Do you need stricter rules on what a cloud operator or host-level system can access?</li>\n<li>Do you need hardware proof before a key or secret reaches the workload?</li>\n<li>Can your app run on the confidential VM or container option you are considering?</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Encryption at rest and in transit does not cover data in use; that moment needs its own protection when the risk is high.</li>\n<li>A TEE is a hardware-protected area inside the processor that keeps the hypervisor, host operating system, other customers, and platform staff out of your active memory.</li>\n<li>Start by picking one workload that holds private information in memory, then decide whether a confidential VM or a confidential container fits it better.</li>\n<li>Connect attestation to your encryption keys so the workload proves its identity before it receives the key that unlocks the data.</li>\n<li>Consider Azure Key Vault and customer-managed keys, since control over the encryption key decides who can unlock the data.</li>\n<li>Keep the rest of your security in place: Entra ID, careful permissions, monitoring, patching, backups, and secure code.</li>\n<li>Not every workload needs confidential computing. Start with the risk, not the hardware name.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>A sensitive piece of data is locked while stored and protected while it moves between systems, but the moment the CPU works on it has long been the weak spot. Azure Confidential Computing closes that gap with a hardware-enforced protected area inside the processor, where even the host operating system and hypervisor are kept out. Combined with attestation and customer-controlled keys, it lets you verify the environment before trusting it with your secrets. It protects one part of the system rather than every decision around it, so it works best alongside strong identity controls, sound permissions, and secure code. For workloads where the risk lies in the moment data is used, it offers a clear and practical answer.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Closing the Gap: Protecting Data in Use",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Pick a workload",
+     "text": "Choose an app that holds private information in memory while it runs."
+    },
+    {
+     "kopf": "Choose VM or container",
+     "text": "Decide whether a confidential VM or confidential container fits the workload better."
+    },
+    {
+     "kopf": "Run in a TEE",
+     "text": "The processor creates a hardware-protected area that hypervisor and host OS cannot read."
+    },
+    {
+     "kopf": "Verify with attestation",
+     "text": "The hardware issues a signed report proving the environment and approved code."
+    },
+    {
+     "kopf": "Release the key",
+     "text": "Key Vault or Managed HSM releases the key only after the proof matches your rules."
+    },
+    {
+     "kopf": "Keep other security",
+     "text": "Entra ID, permissions, monitoring, patching, backups and secure code are still required."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Azure Confidential Computing and what problem does it solve?",
+    "a": "Azure Confidential Computing protects data while a processor is actively using it in memory. Standard encryption covers data at rest and in transit, but not data in use. It uses hardware-based Trusted Execution Environments to close that gap for sensitive workloads."
+   },
+   {
+    "q": "What is a Trusted Execution Environment (TEE)?",
+    "a": "A TEE is a hardware-protected workspace inside the processor where approved code can process sensitive data without outside software looking in. The processor itself enforces the boundary, so the hypervisor, host operating system, and other customers cannot simply read the protected memory."
+   },
+   {
+    "q": "What is attestation in Azure Confidential Computing?",
+    "a": "Attestation is signed proof from the hardware about the protected environment. It shows the workload started on expected confidential hardware, with the right security settings and approved code. A key system checks this report before releasing secrets like encryption keys to the workload."
+   },
+   {
+    "q": "Does confidential computing fix insecure applications or stolen credentials?",
+    "a": "No. A TEE does not repair flawed code, undo permissions of a user whose password was stolen, or correct overly broad access grants. You still need identity controls, careful permissions, and a secure application. It only protects against systems and people outside the protected area."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Normal VM vs. Confidential Computing",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Normal VM",
+     "punkte": [
+      "Hypervisor and host OS sit beneath the application",
+      "Protection relies on policies, access controls, and software layers",
+      "Data in use exists in a form the platform layers could reach",
+      "Suited to most everyday workloads"
+     ]
+    },
+    "rechts": {
+     "titel": "Confidential Computing",
+     "punkte": [
+      "Hypervisor and host OS stay outside the protected area",
+      "Processor hardware enforces the boundary around memory",
+      "Protects both code and data during active processing",
+      "Suited to highly sensitive workloads like payroll or payments"
+     ]
+    }
+   },
+   {
+    "titel": "Azure Confidential Computing Building Blocks",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Confidential VMs",
+      "text": "Easiest path for existing apps, based on AMD SEV-SNP or Intel TDX processors."
+     },
+     {
+      "wert": "Confidential Containers",
+      "text": "Protected processing for container apps, including confidential nodes in Azure Kubernetes Service."
+     },
+     {
+      "wert": "Azure Attestation",
+      "text": "Verifies the environment meets your requirements before a secret is released."
+     },
+     {
+      "wert": "Managed HSM",
+      "text": "Dedicated hardware protecting keys, with your company controlling who may use them."
+     },
+     {
+      "wert": "Confidential AI",
+      "text": "Protects private questions and business data while a model generates an answer."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which stage of the data security triangle remains unprotected by standard encryption?",
+    "opts": [
+     "Data at rest in storage",
+     "Data in use in memory",
+     "Data in transit over networks",
+     "Data stored in backups"
+    ],
+    "a": 1,
+    "why": "Standard encryption protects stored and transmitted data, but a processor actively reading data in memory needs it in usable form, creating the gap."
+   },
+   {
+    "q": "What enforces the protective boundary of a Trusted Execution Environment (TEE)?",
+    "opts": [
+     "The processor hardware itself",
+     "The host operating system",
+     "The hypervisor managing the virtual machines",
+     "Azure administrators following access policies"
+    ],
+    "a": 0,
+    "why": "The processor decides who may read protected memory, instead of relying on host software to behave correctly, since software can contain bugs."
+   },
+   {
+    "q": "What is the purpose of attestation in Azure Confidential Computing?",
+    "opts": [
+     "To encrypt files stored in Azure storage",
+     "To fix security flaws in application code",
+     "To prove the protected environment is genuine before releasing secrets",
+     "To grant users permissions to sensitive data"
+    ],
+    "a": 2,
+    "why": "Attestation is a signed hardware report showing the workload runs on expected confidential hardware with approved code, checked before a key is released."
+   },
+   {
+    "q": "Which statement about the limits of a TEE is correct?",
+    "opts": [
+     "It fixes security flaws inside the application code",
+     "It automatically encrypts every second of a workload",
+     "It blocks access even for users with stolen valid credentials",
+     "It cannot correct overly broad access granted to the wrong people"
+    ],
+    "a": 3,
+    "why": "A TEE is not a cure-all: it cannot fix code flaws or undo permissions, so identity controls and careful access decisions remain necessary."
+   }
+  ],
+  "h": "d0f1668fd2ee0a0a"
+ }
+}

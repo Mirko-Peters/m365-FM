@@ -1,0 +1,141 @@
+{
+ "en": {
+  "html": "<p>\"Multi-agent\" sounds like a swarm of robots passing work back and forth. In Microsoft Copilot Studio, the reality is much calmer: one agent plays the manager and hands tasks to a handful of specialists. You do not need to be a developer to build it, because Copilot Studio creates the solution from plain-language descriptions. But adding more agents can also make a solution slower, more expensive and less accurate. This guide explains how multi-agent workflows work, when they are worth it and where they go wrong.</p>\n<p>The central idea is simple: a smaller team with a clear manager beats one overloaded agent. Everything else in this article builds on that.</p>\n\n<h2>Why a Single AI Agent Hits Its Limits</h2>\n<p>Most people start with the same picture: one brilliant assistant that knows your HR policies, answers IT tickets, checks prices and books appointments, all in one chat window. That is the dream, and it is exactly where the trouble begins.</p>\n<p>Every job you stack onto a single agent arrives with its own tools and instructions attached. The agent then has to pick the right action from a growing pile, and the more the pile grows, the less reliable that choice becomes. Microsoft's own guidance points to where routing starts to wobble: once a single agent has to choose between more than roughly 30 to 40 actions, including tools, topics and other agents, its answers become less reliable. Beyond that point the agent frequently makes the wrong choice, and wrong choices are hard to spot until someone complains.</p>\n<p>A single large agent still feels appealing, because it is one thing to build, test and explain to your boss. Splitting it up looks like extra work without visible gain. That instinct is right more often than the hype suggests, which is why the question of when to split matters so much.</p>\n\n<h2>What Copilot Studio Actually Is</h2>\n<p>Copilot Studio is Microsoft's low-code studio for building AI agents and workflows. Low-code means you spend your time describing the task you want done instead of writing programming code to do it. You point the agent at your data and publish it where your people already work.</p>\n<h3>The building blocks of an agent</h3>\n<p>An agent is the element that talks to a person and carries out tasks. Three things make it work:</p>\n<ul>\n<li><strong>Instructions</strong> tell it how to behave.</li>\n<li><strong>Knowledge sources</strong> give it facts to draw on.</li>\n<li><strong>Tools</strong> let it take action in other systems.</li>\n</ul>\n<p>An internal HR helper is the classic example: it answers policy questions, checks vacation balances and files a request, all in one chat window.</p>\n<h3>Workflows and channels</h3>\n<p>A workflow is an automation you assemble step by step. Many business processes are boring and repeatable, so a step can fetch data, run a check or hand a decision to a colleague and then continue. This matters later because a workflow can call agents, and an agent can call a workflow.</p>\n<p>Channels are the most underrated part. The same agent can appear in Microsoft Teams, in Microsoft Copilot, on a website or in a mobile app, and it can work in more than one language. You build it once and it meets users where they already are. Note one common mix-up: you create and manage agents in Copilot Studio, while Microsoft Copilot is just one of the places those agents can appear. The two are related but not the same product.</p>\n<h3>The engine underneath</h3>\n<p>Everything you build runs on an engine, and that engine determines how deeply the agent can reason, how complex a task can be and how usage is metered. You do not need to memorize the list of engines. You only need to know that the engine changes both capability and cost, so it is a real decision rather than a detail.</p>\n<p>Low-code also carries a trap. Because it is so easy, you can have a working agent by the end of an afternoon, and the same ease means you can build something that looks finished but behaves badly. Most problems live in that gap.</p>\n\n<h2>What Makes an Agent a Multi-Agent Setup?</h2>\n<p>Multi-agent orchestration means one agent calls other agents. That is the whole definition. You do not buy a separate product or learn a new platform; you simply let an agent hand work to others.</p>\n<p>Microsoft's own position is that breaking a problem into specialized agents makes an application more modular, scalable and manageable. Put simply, each agent gets a smaller job, which makes it easier to build each one well and to fix it when it misbehaves.</p>\n<p>The mental model that makes it click is a manager with a team. Your main agent sits at the door, greets the person, works out what they need and routes the work to the right specialist. The specialists handle narrow tasks and report back, so nobody has to be brilliant at everything. Picture the first week of a new employee: one agent answers benefits questions, another handles equipment requests, a third guides them through the required systems. The front-door agent decides which one the newcomer needs right now.</p>\n<p>That is also why the swarm image is wrong. A swarm has no manager, while a multi-agent setup in Copilot Studio does. Most problems teams run into come from misunderstanding the manager's job description.</p>\n\n<h2>Child Agents vs. Connected Agents</h2>\n<p>The most important design decision is the choice between two variants, and it separates a setup that scales from one that turns into chaos.</p>\n<h3>Child agents: the simple option</h3>\n<p>Child agents live inside the main agent. They are small and lightweight, almost like routines the main agent can run. You create them in the main agent, they share its settings, and you do not have to publish or deploy them separately. They inherit the main agent's conversation, so sharing information is easy. Microsoft's guidance recommends them for a single, clear task such as creating a ticket, checking a status or booking something, and for cases where one small team owns the whole solution and nobody needs to reuse that part elsewhere. Simple is usually the right starting point.</p>\n<h3>Connected agents: the powerful option</h3>\n<p>Connected agents are independent, full agents with their own tools, orchestration and knowledge. The main agent delegates part of a request to them across a boundary. Microsoft's own example is an IT agent calling a sales agent to get pricing information. This makes sense in three situations:</p>\n<ul>\n<li>Different teams own different areas.</li>\n<li>An agent needs its own settings or release cycle.</li>\n<li>You want to reuse a capability across several front doors.</li>\n</ul>\n<p>Reuse is the real advantage. Several front-door agents can call the same specialist, and when that specialist improves, every front door improves with it. One caveat: a connected agent only receives the conversation history if its context setting allows it, so check that setting instead of assuming.</p>\n<h3>Combining both</h3>\n<p>You can mix both types in one solution. Split off one part as a separate agent so users can reach it directly, then give that agent its own child agents for narrow tasks inside it. Microsoft notes that this keeps each layer focused.</p>\n<h3>The trade-off</h3>\n<p>Connected agents increase latency, because every handoff adds another orchestration hop: the request is sent, the specialist thinks and the answer comes back, and each step takes time. Microsoft also confirms that connected agents widen the testing, management and governance surface, which in plain terms means more moving parts to watch.</p>\n\n<h2>When to Split: Start With One Agent</h2>\n<p>The rule that spares beginners the most pain is this: start with one agent and split only when you can name the boundary. If you cannot say in one sentence why a part deserves its own agent, it probably does not. Microsoft's guidance is blunt about this and warns developers against creating a separate agent for every subtask.</p>\n<p>A subtask earns its own agent in three cases:</p>\n<ol>\n<li>It is complex enough to need its own tools or knowledge.</li>\n<li>It needs different access rules than the main agent.</li>\n<li>It is reused by several agents.</li>\n</ol>\n<p>Outside those cases, a child agent does the work with less overhead.</p>\n\n<h2>How a Request Moves Through the System</h2>\n<p>Knowing the two shapes is not the same as knowing what happens when a person types a question, so let us follow one request from start to finish. Someone asks a question in plain language, perhaps in Teams. The front-door agent reads it and decides which specialist fits. It hands that specialist a task, waits for the reply, combines the results and sends one answer to the person.</p>\n<p>Microsoft's guidance is precise here: the parent agent should call the specialists, wait for them, combine the results and send exactly one response. In the company's own phrasing, child agents are researchers, not responders. This rule has a quiet second benefit. When only the manager speaks, the tone stays consistent, the user never has to work out which agent said what, and the exchange is easier to review later because there is a single record of what the person actually saw.</p>\n<p>Skip that instruction and you get an annoying failure: the specialists answer the person directly, so the user sees two or three partial answers instead of one clean one. The fix is to tell each child agent, in its own instructions, that it is a child agent and should return results rather than talk to the user.</p>\n<h3>Why descriptions carry so much weight</h3>\n<p>The front-door agent picks a specialist by reading its name and description. Vague or identical descriptions lead to wrong routing. If two specialists both say they help with questions, the manager guesses. Write each description so it names the exact area the specialist covers.</p>\n<p>The picture here is a routing problem dressed up as AI. The intelligence is real, but the behavior you will debug most often comes down to clear instructions and distinct descriptions. Get those right and the system feels calm and predictable; get them wrong and it feels like a team without a manager.</p>\n\n<h2>Where It Lives in Microsoft 365 and Azure, and What It Costs</h2>\n<p>Copilot Studio is its own web studio, but what you build shows up in Microsoft 365. Agents can appear in Teams, Microsoft Copilot and SharePoint, and can also be published to external channels such as websites, apps and social platforms.</p>\n<h3>Two ways to pay</h3>\n<p>A Microsoft 365 Copilot license costs 30 US dollars per user per month and includes Copilot Chat plus the standard engine in Copilot Studio for building internal agents. If you want to publish agents to external channels or let people without that license use them, you need the standalone Copilot Studio license. Usage is metered under that license: Microsoft sells capacity packs of 25,000 Copilot Credits for 200 US dollars per pack and month. There is also a pay-as-you-go option billed through an Azure subscription. Microsoft confirms that the functionality is the same in both variants; only the way you pay changes. In practice, Microsoft 365 is where the agent meets people, and Azure is where usage is paid for and external connections are made.</p>\n<h3>Why multi-agent setups can cost more than expected</h3>\n<p>Credits are counted per action, not per conversation. A classic answer costs one credit, while graph grounding, which draws on your company's data for better answers, costs 10 credits. Every extra handoff between agents therefore adds reasoning and actions, and each shows up on the bill.</p>\n<p>For internal use there is a practical upside: when someone with a Microsoft 365 Copilot license uses an agent inside Microsoft 365, much of that everyday usage is included at no extra charge, though fair-use limits still apply. Customer-facing agents are where the meter really starts to run.</p>\n<p>Two more things to know before committing. Unused credits do not roll over to the next month, so you cannot bank them. And at 125 percent capacity utilization, Microsoft enforces a cutoff: custom agents are disabled and users see a message that the agent is unavailable. A usage estimator can predict this in advance, and you can set a monthly limit per agent to avoid surprises.</p>\n\n<h2>Common Mistakes That Break Multi-Agent Setups</h2>\n<p>These are the errors that turn a clean demo into a quiet failure.</p>\n<h3>1. Splitting too early</h3>\n<p>A demo with two agents looks fine, so teams keep adding more, and the setup talks a lot without improving. Microsoft itself advises starting with one agent and splitting only when a real boundary is visible. If you cannot name it, you are adding overhead for nothing.</p>\n<h3>2. Giving two specialists the same knowledge</h3>\n<p>If two child agents search the same document library, one finds the answer first and the other duplicates it or skips the search entirely. Either way you paid for a specialist and gained nothing. Give each its own source, and if you only have one source, do not split at all.</p>\n<h3>3. Leaving child agents unaware of their role</h3>\n<p>A child agent that is not told it is a child agent behaves like a standalone agent and answers the user directly, so the person gets two answers to one question. Microsoft recommends stating the role in each child agent's instructions, using firm wording such as \"must\", since soft phrasing loses out when instructions conflict.</p>\n<h3>4. Writing vague descriptions</h3>\n<p>The front door routes by description, so two agents both described as helpful with questions will be mixed up. Name the exact domain in each description, for example searching HR policies, documents or the IT knowledge base.</p>\n<h3>5. Testing only the happy path</h3>\n<p>Microsoft recommends asking questions that fit no specialist at all, to see whether the system fails gracefully or invents an answer. Testing only the questions you know will work tells you nothing about the day that matters.</p>\n<h3>A sober look at real-world deployments</h3>\n<p>One consulting firm that builds these solutions for clients argues in its test report that multi-agent orchestration works in a controlled demo with two agents but falls apart in a real deployment with five or six agents across different business domains. Its complaints are brittle handoffs, context that does not transfer cleanly and a manager agent that picks the wrong specialist. It adds that fixing the routing means building your own orchestration on top. That is the view of a practitioner selling a competing approach, so weigh it carefully. Still, Microsoft's own documentation backs two parts of it: connected agents add latency and more surface to test, manage and govern. The same review notes that costs are hard to predict before real traffic arrives, with one estimate landing far above the original forecast.</p>\n<p>The good news is that these are fixable problems, not reasons to give up. Clear instructions, distinct knowledge sources, precise descriptions and honest testing resolve most of the errors above. Teams that treat the manager agent as a routing problem and write its instructions like a job description get predictable results. None of this requires new tools or a bigger budget; most of it comes down to writing things down clearly before you start building.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Start with a single agent and split only when you can name the boundary in one sentence.</li>\n<li>Use child agents for single, clear tasks and connected agents when teams, release cycles or reuse demand independence.</li>\n<li>Give a part its own agent only if it needs its own tools or knowledge, different access rules, or reuse by several agents.</li>\n<li>Let the front-door agent be the only voice: tell every child agent to return results, not to talk to the user.</li>\n<li>Write distinct, domain-specific descriptions so routing does not turn into guesswork.</li>\n<li>Check the context setting on connected agents so users never have to repeat themselves.</li>\n<li>Give each specialist its own knowledge source.</li>\n<li>Remember that credits count per action: every handoff adds cost, and unused credits do not roll over.</li>\n<li>Test questions that no specialist should answer, not just the ones you know will work.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Multi-agent workflows in Copilot Studio are not a swarm. They are one agent playing manager while a few others handle narrow tasks. Child agents make splitting easy, while connected agents add reach but also latency and cost. One rule saves more money and frustration than any clever architecture: start with a single agent and split only when you can name the boundary, and be honest about why each agent exists. A good first candidate is the task that eats your week and follows the same steps every time.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Building Multi-Agent Workflows in Copilot Studio",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Start with one agent",
+     "text": "Begin with a single agent and only split once you can name a clear boundary."
+    },
+    {
+     "kopf": "Choose agent type",
+     "text": "Child agents suit single, simple tasks; connected agents suit independent, reusable specialists."
+    },
+    {
+     "kopf": "Let the manager speak",
+     "text": "The front-door agent combines results and sends exactly one answer to the user."
+    },
+    {
+     "kopf": "Write clear descriptions",
+     "text": "Distinct, domain-specific descriptions prevent wrong routing between specialists."
+    },
+    {
+     "kopf": "Watch credits and costs",
+     "text": "Credits count per action, so every extra handoff between agents adds cost."
+    },
+    {
+     "kopf": "Test beyond the happy path",
+     "text": "Ask questions no specialist covers to see whether the system fails gracefully."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is a multi-agent setup in Microsoft Copilot Studio?",
+    "a": "It means one agent calls other agents. A main agent acts as manager: it greets the user, works out what they need and routes the task to specialist agents, which report back. It is not a separate product, just an agent handing work to others."
+   },
+   {
+    "q": "What is the difference between child agents and connected agents in Copilot Studio?",
+    "a": "Child agents live inside the main agent, share its settings and conversation, and need no separate publishing; they suit single, clear tasks. Connected agents are independent full agents with their own tools and knowledge, suited to separate teams, own release cycles or reuse across several front doors."
+   },
+   {
+    "q": "When should I split a Copilot Studio solution into multiple agents?",
+    "a": "Start with one agent and split only when you can name the boundary. A subtask earns its own agent if it needs its own tools or knowledge, requires different access rules, or is reused by several agents. Otherwise a child agent does the job with less overhead."
+   },
+   {
+    "q": "How much does Microsoft Copilot Studio cost for multi-agent solutions?",
+    "a": "A Microsoft 365 Copilot license costs 30 US dollars per user per month and covers internal agents. The standalone license sells 25,000 Copilot Credits for 200 US dollars monthly, or pay-as-you-go via Azure. Credits are counted per action, so every extra agent handoff adds cost."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Child Agents vs. Connected Agents",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Child Agents",
+     "punkte": [
+      "Live inside the main agent and share its settings",
+      "No separate publishing or deployment needed",
+      "Inherit the main agent's conversation automatically",
+      "Best for a single, clear task like creating a ticket",
+      "Right when one small team owns the whole solution"
+     ]
+    },
+    "rechts": {
+     "titel": "Connected Agents",
+     "punkte": [
+      "Independent, full agents with their own tools and knowledge",
+      "Main agent delegates across a boundary",
+      "Reusable by several front-door agents",
+      "Suited to different teams, own release cycles, or reuse",
+      "Add latency and widen testing and governance surface"
+     ]
+    }
+   },
+   {
+    "titel": "Common Mistakes in Multi-Agent Setups",
+    "typ": "checkliste",
+    "punkte": [
+     "Split only when you can name the boundary in one sentence",
+     "Give each specialist its own knowledge source, never a shared one",
+     "Tell every child agent in its instructions that it is a child agent",
+     "Write distinct descriptions naming each specialist's exact domain",
+     "Test questions that fit no specialist, not just the happy path",
+     "Let only the parent agent send the single final response",
+     "Set a monthly credit limit per agent to avoid surprises"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "According to Microsoft's guidance, when does a single agent's routing become noticeably less reliable?",
+    "opts": [
+     "When it must choose between more than roughly 30 to 40 actions",
+     "When it serves more than five different user channels",
+     "When it uses more than three knowledge sources at once",
+     "When it handles conversations in more than one language"
+    ],
+    "a": 0,
+    "why": "Microsoft's guidance says that beyond roughly 30 to 40 actions, including tools, topics and other agents, a single agent's choices become less reliable."
+   },
+   {
+    "q": "What is the main advantage of connected agents over child agents?",
+    "opts": [
+     "They respond faster because they skip extra orchestration hops",
+     "They can be reused across several front-door agents and have their own release cycle",
+     "They automatically inherit the full conversation history without any settings",
+     "They never need separate testing, management or governance"
+    ],
+    "a": 1,
+    "why": "Connected agents are independent, full agents, so several front doors can reuse them. They add latency and widen the testing and governance surface."
+   },
+   {
+    "q": "How should a multi-agent request be answered, according to the article's guidance?",
+    "opts": [
+     "Each specialist replies directly so the user sees every partial answer",
+     "The specialist with the longest answer replies on behalf of the others",
+     "Only the parent agent responds, combining the specialists' results into one answer",
+     "Specialists answer in turn, and the user chooses the best reply"
+    ],
+    "a": 2,
+    "why": "The parent agent calls specialists, waits, combines results and sends exactly one response. Child agents are researchers, not responders."
+   },
+   {
+    "q": "Why can multi-agent setups cost more than expected in Copilot Studio?",
+    "opts": [
+     "Every added agent requires its own separate Azure subscription",
+     "Unused credits roll over and are billed again the following month",
+     "Credits are charged per conversation, regardless of how many agents take part",
+     "Credits are counted per action, so each handoff adds reasoning and billable actions"
+    ],
+    "a": 3,
+    "why": "Credits are counted per action, not per conversation. Every extra handoff between agents adds reasoning and actions that appear on the bill."
+   }
+  ],
+  "h": "ee9ed832383aaa13"
+ }
+}
