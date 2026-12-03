@@ -1,0 +1,4246 @@
+WEBVTT
+
+00:00:00.050 --> 00:00:06.110
+Sie verbringen Ihren Tag im Microsoft 365 Admin Portal, klicken sich durch Dashboards, verwalten Benutzer und passen Richtlinien an.
+
+00:00:06.190 --> 00:00:09.050
+Es fühlt sich an, als hätten Sie die Kontrolle, aber das haben Sie nicht.
+
+00:00:09.550 --> 00:00:10.930
+Das Portal ist lediglich eine Komfortschicht.
+
+00:00:11.570 --> 00:00:14.550
+Es wurde für Administratoren gebaut, die Dutzende Benutzer verwalten, nicht Tausende.
+
+00:00:15.030 --> 00:00:18.830
+Es wurde so entworfen, dass jemand eine Einstellung einmalig für eine Person konfigurieren kann.
+
+00:00:19.470 --> 00:00:23.790
+Dafür ist es perfekt, aber in der Realität ist es ein Flaschenhals, der sich als Kontrollzentrum tarnt.
+
+00:00:24.570 --> 00:00:28.250
+Die meisten Organisationen nutzen nur etwa 10 prozächlichen Automatisierungskapazität.
+
+00:00:28.250 --> 00:00:33.430
+Sie hätten die Möglichkeit, automatisch über Tausende von Benutzern Geräten und Workloads hinweg zu skalieren.
+
+00:00:34.370 --> 00:00:37.630
+Dadessen klicken Sie, warten, klicken wieder und nennen das dann Administration.
+
+00:00:38.590 --> 00:00:39.330
+Aber hier liegt das Problem.
+
+00:00:39.970 --> 00:00:43.010
+Azure AD Graph wird am 30. Juni 2024 eingestellt.
+
+00:00:43.570 --> 00:00:46.510
+Die Graph CLA wird am 28. August 2026 eingestellt.
+
+00:00:47.110 --> 00:00:48.290
+Microsoft lässt Ihnen keine Wahl.
+
+00:00:48.810 --> 00:00:51.910
+Sie konsolidieren jede Steuerungsoberfläche auf Microsoft Graph und PowerShell,
+
+00:00:52.190 --> 00:00:54.530
+wird zur einzig praktikablen Schnittstelle für die Skalierung.
+
+00:00:55.090 --> 00:00:56.970
+In dieser Episode geht es nicht darum, eine API zu lernen.
+
+00:00:56.970 --> 00:00:58.950
+Es geht darum, den Durchsatz im Unternehmen zu verstehen.
+
+00:00:59.390 --> 00:01:00.990
+Es geht darum, das zu sehen, was das Portal verbirgt.
+
+00:01:01.430 --> 00:01:05.590
+Wenn wir fertig sind, werden Sie verstehen, warum die Zukunft der Microsoft 365 Administration,
+
+00:01:05.730 --> 00:01:07.670
+denen gehört, die in System denken, nicht in Klicks.
+
+00:01:09.570 --> 00:01:09.930
+Skalierungsgrant.
+
+00:01:10.510 --> 00:01:12.050
+Warum Portale im Unternehmens Maßstab scheitern?
+
+00:01:12.510 --> 00:01:14.550
+Das Portal wurde für die individuelle Konfiguration konzipiert.
+
+00:01:14.910 --> 00:01:17.670
+Ein Benutzer erstellen, eine Lizenz zuweisen, in einer Gruppe hinzufügen.
+
+00:01:17.850 --> 00:01:18.170
+Erledigen.
+
+00:01:18.470 --> 00:01:19.270
+Eine Aktion nach der anderen.
+
+00:01:19.570 --> 00:01:20.350
+Eine Person nach der anderen.
+
+00:01:20.770 --> 00:01:22.210
+Dieses Modell funktioniert, bis es nicht mehr funktioniert.
+
+00:01:22.210 --> 00:01:25.530
+In dem Moment, in dem Sie etwas für Hunderte oder Tausende von Ressourcen skalieren müssen,
+
+00:01:25.590 --> 00:01:26.550
+bricht das Portal zusammen.
+
+00:01:26.630 --> 00:01:27.370
+Bricht das Portal zusammen.
+
+00:01:27.470 --> 00:01:27.990
+Nicht technisch gesehen.
+
+00:01:28.350 --> 00:01:29.230
+Es funktioniert weiterhin.
+
+00:01:29.370 --> 00:01:33.470
+Aber operativ zerfällt es, weil manuelle Klicks in der Realität nicht skalierbar sind.
+
+00:01:33.950 --> 00:01:34.530
+Sie summieren sich.
+
+00:01:34.850 --> 00:01:37.910
+Jede Entscheidung, die Sie im Portal treffen, führt zu operativen Schulden, die Sie nicht sehen können.
+
+00:01:38.310 --> 00:01:40.150
+Ein Benutzer wird manuell der falschen Gruppe hinzugefügt.
+
+00:01:40.530 --> 00:01:43.150
+Eine Team-Website wird ohne korrekte Aufbewahrungseinstellungen bereitgestellt.
+
+00:01:43.410 --> 00:01:45.250
+Eine Berechtigung wird erteilt, die hätte eingeschränkt werden müssen.
+
+00:01:45.570 --> 00:01:46.710
+Das sind keine einmaligen Korrekturen.
+
+00:01:47.090 --> 00:01:48.350
+Es sind Probleme, die zu einer Lawine anwachsen.
+
+00:01:48.350 --> 00:01:50.430
+Lassen Sie mich Ihnen zeigen, wie Skalierung wirklich aussieht.
+
+00:01:50.670 --> 00:01:54.090
+Ein globaler Hersteller musste 20.000 Tablets in seinen Fabrikhallen verwalten.
+
+00:01:54.670 --> 00:01:55.330
+Sie hatten zwei Wege.
+
+00:01:55.730 --> 00:01:58.730
+Der erste Weg war, jedes Gerät manuell über das Intune-Portal bereitzustellen.
+
+00:01:59.270 --> 00:02:02.150
+Das bedeutet Klicks, Tausende von Stunden, überall Fehler.
+
+00:02:02.710 --> 00:02:06.170
+Der zweite Weg war die Automatisierung über Graph APIs, Zero-Touch-Registrierung,
+
+00:02:06.590 --> 00:02:08.910
+automatische Richtlinienzuweisung und Konfigurationsvalidierung.
+
+00:02:09.550 --> 00:02:10.270
+Dasselbe Ergebnis.
+
+00:02:10.510 --> 00:02:12.770
+20.000 vollständig bereitgestellte, konforme Geräte,
+
+00:02:13.130 --> 00:02:15.450
+aber in einem Bruchteil der Zeit und ohne menschliche Fehler.
+
+00:02:15.770 --> 00:02:18.010
+Aber das, was wichtiger ist als die Zeit, ist der Kontext.
+
+00:02:20.080 --> 00:02:22.660
+Wenn Sie mit dem Portal arbeiten, sehen Sie immer nur einen Benutzer,
+
+00:02:22.820 --> 00:02:24.400
+ein Gerät oder eine Einstellung zur gleichen Zeit.
+
+00:02:24.780 --> 00:02:26.140
+Sie erhalten keine Übersicht über Muster
+
+00:02:26.140 --> 00:02:28.960
+und keine Sichtbarkeit für Fehlkonfigurationen im gesamten Unternehmen.
+
+00:02:29.900 --> 00:02:31.100
+Sie können Fragen nicht beantworten wie,
+
+00:02:31.240 --> 00:02:33.480
+wie viele Standorte haben Inhalte, die zu umfassend geteilt werden.
+
+00:02:34.160 --> 00:02:36.100
+Oder welche Anwendungen haben übermäßige Berechtigungen?
+
+00:02:36.860 --> 00:02:38.540
+Oder wie sieht unsere tatsächliche Lizenzauslastung aus?
+
+00:02:38.960 --> 00:02:40.180
+Das Portal verbirgt diese Fragen.
+
+00:02:40.580 --> 00:02:42.860
+Es zwingt Sie dazu, jede Ressource manuell zu prüfen,
+
+00:02:42.940 --> 00:02:44.640
+manuell zu untersuchen und manuell zu kontrollieren.
+
+00:02:44.640 --> 00:02:47.720
+Berechtigungsprüfungen, die zwei Tage dauern sollten,
+
+00:02:48.200 --> 00:02:51.320
+brauchen drei Wochen, weil sie sich einzeln durch die Oberfläche klicken.
+
+00:02:52.020 --> 00:02:53.580
+Mit Graph laufen dieselben Audits in Stunden ab,
+
+00:02:53.640 --> 00:02:55.200
+automatisiert, kontinuierlich und transparent.
+
+00:02:55.760 --> 00:02:56.980
+Und dann ist da noch die Qualifikationslücke.
+
+00:02:57.660 --> 00:02:59.680
+Bis 2027, und das passiert bereits jetzt,
+
+00:03:00.060 --> 00:03:02.340
+werden reine Portaladministratoren nicht mehr wettbewerbsfähig sein.
+
+00:03:02.600 --> 00:03:03.880
+Sie können keine Lösungen konzipieren,
+
+00:03:04.100 --> 00:03:05.020
+nicht skalieren und nicht sehen,
+
+00:03:05.080 --> 00:03:06.740
+welche Daten ihre Systeme tatsächlich enthalten.
+
+00:03:06.740 --> 00:03:08.560
+Sie sind Bediener einer grafischen Oberfläche,
+
+00:03:08.660 --> 00:03:09.360
+keine Systemarchitekt.
+
+00:03:09.360 --> 00:03:10.900
+Unternehmen erkennen dies bereits.
+
+00:03:11.500 --> 00:03:12.620
+Sie bilden Automatisierungsteams.
+
+00:03:13.000 --> 00:03:15.240
+Sie betrachten Graph und PowerShell als Kernkompetenzen.
+
+00:03:15.680 --> 00:03:18.020
+Die Kluft zwischen Portal-Klickern und Graph-Denken-Architekten
+
+00:03:18.020 --> 00:03:19.360
+vergrößert sich jedes Quartal.
+
+00:03:19.940 --> 00:03:21.500
+Die wahren Kosten des Portals liegen nicht in der Zeit.
+
+00:03:21.820 --> 00:03:23.320
+Es sind die Entscheidungen, die sie nicht treffen können,
+
+00:03:23.500 --> 00:03:24.520
+die Risiken, die sie nicht sehen
+
+00:03:24.520 --> 00:03:25.980
+und die Optimierungen, die unmöglich sind,
+
+00:03:26.040 --> 00:03:28.680
+weil ihnen die Sicht auf den tatsächlichen Zustand ihrer Organisation fehlt.
+
+00:03:29.640 --> 00:03:31.180
+Diesen Fehler zu verstehen ist der erste Schritt.
+
+00:03:31.820 --> 00:03:33.700
+Lassen Sie uns nun darüber sprechen, was wirklich funktioniert
+
+00:03:33.700 --> 00:03:36.260
+und was Microsoft Graph über die Definition hinaus eigentlich ist.
+
+00:03:36.600 --> 00:03:38.360
+Hören Sie auf Microsoft Graph nur als API zu betrachten.
+
+00:03:38.360 --> 00:03:41.160
+Diese Einordnung ist technisch korrekt, aber strategisch nutzlos.
+
+00:03:42.840 --> 00:03:43.960
+Graph eine API zu nennen ist,
+
+00:03:44.020 --> 00:03:45.980
+als würde man das Internet als einen Haufen Kabel bezeichnen.
+
+00:03:46.520 --> 00:03:48.180
+Das stimmt zwar, aber der eigentliche Punkt wird völlig verfehlt.
+
+00:03:48.640 --> 00:03:50.860
+Graph ist das Betriebssystem für Microsoft 365.
+
+00:03:51.560 --> 00:03:53.560
+Es ist die einheitliche Ebene, über die jeder Benutzer,
+
+00:03:53.840 --> 00:03:55.600
+jede Datei, jedes Meeting und jede Sicherheitswarnung
+
+00:03:55.600 --> 00:03:56.720
+in ihrem Unternehmen verwaltet wird.
+
+00:03:57.480 --> 00:03:59.980
+Es konsolidiert über 700 Endpunkte aus Identität,
+
+00:04:00.240 --> 00:04:02.620
+Zusammenarbeit und Sicherheit in einer konsistenten Schnittstelle,
+
+00:04:03.080 --> 00:04:04.900
+einem Datenmodell, einem Berechtigungssystem
+
+00:04:04.900 --> 00:04:07.220
+an dem Ort, an dem ihr gesamter organisatorischer Graph lebt.
+
+00:04:07.220 --> 00:04:09.640
+Und hier ist der Punkt, den die meisten Administratoren nicht erkennen.
+
+00:04:10.040 --> 00:04:10.940
+Sie verwenden Graph bereits.
+
+00:04:11.340 --> 00:04:13.880
+Jedes Mal, wenn Sie das Microsoft 365 Admin Center öffnen
+
+00:04:13.880 --> 00:04:14.920
+und auf eine Schaltfläche klicken,
+
+00:04:15.000 --> 00:04:16.780
+führt das Portal im Hintergrund einen Graph-Aufruf aus.
+
+00:04:17.260 --> 00:04:18.860
+Das Admin Center ist nur ein Wrapper für Graph.
+
+00:04:19.360 --> 00:04:20.980
+Das Intune Portal ist ein Wrapper für Graph.
+
+00:04:21.940 --> 00:04:23.560
+Teams, Exchange, SharePoint, alle
+
+00:04:23.560 --> 00:04:25.480
+sind nur Benutzeroberflächen,
+
+00:04:25.480 --> 00:04:27.420
+die auf demselben zugrunde liegenden System basieren,
+
+00:04:27.500 --> 00:04:28.660
+das Sie direkt ansprechen könnten.
+
+00:04:29.580 --> 00:04:32.000
+Wenn Sie auf eine Schaltfläche klicken, um eine Lizenz zuzuweisen,
+
+00:04:32.080 --> 00:04:32.920
+führt Graph diese Aktion aus.
+
+00:04:33.440 --> 00:04:36.140
+Wenn Sie nach einem Benutzer suchen und dessen Details auf dem Bildschirm erscheinen,
+
+00:04:36.240 --> 00:04:37.240
+ruft Graph diese Daten ab.
+
+00:04:37.580 --> 00:04:38.500
+Sie sind bereits im System.
+
+00:04:38.920 --> 00:04:40.500
+Das Portal setzt lediglich eine langsamere,
+
+00:04:40.620 --> 00:04:42.740
+weniger leistungsfähige Schnittstelle zwischen Sie und die eigentliche ab.
+
+00:04:42.940 --> 00:04:45.040
+Die Frage ist nicht, ob Sie Graph verwenden, denn das tun Sie bereit.
+
+00:04:46.400 --> 00:04:49.680
+Die Frage ist, ob Sie es gezielt im großen Stil mit voller Kontrolle nutzen
+
+00:04:49.680 --> 00:04:53.460
+oder versehentlich Klick für Klick über eine GUI, die für Einzelvorgänge gedacht ist.
+
+00:04:54.680 --> 00:04:57.200
+Sie können nun auf zwei Arten direkt mit Graph interagieren.
+
+00:04:57.580 --> 00:04:59.260
+Über Restendpunkte und das PowerShell SDK.
+
+00:04:59.680 --> 00:05:02.020
+Beide rufen denselben Dienst auf, nutzen dieselben Endpunkte
+
+00:05:02.020 --> 00:05:03.900
+und authentifizieren sich über dasselbe Identitätsmodell.
+
+00:05:04.500 --> 00:05:07.700
+Das SDK verpackt diese Restaufrufe lediglich in PowerShell CMD-Lets,
+
+00:05:07.960 --> 00:05:10.160
+damit Sie HTTP-Anfragen nicht manuell erstellen müssen.
+
+00:05:10.840 --> 00:05:12.740
+Das SDK ist bei gängigen Vorgängen schneller.
+
+00:05:13.160 --> 00:05:14.680
+Aber rohes Rest bietet mehr Kontrolle,
+
+00:05:14.780 --> 00:05:16.660
+wenn das SDK neue Funktionen noch nicht unterstützt.
+
+00:05:17.040 --> 00:05:19.120
+Das führt zur Unterscheidung zwischen Beta und V1.0.
+
+00:05:19.680 --> 00:05:23.260
+Der V1.0 Endpunkt ist stabil und produktionsbereit.
+
+00:05:23.780 --> 00:05:26.200
+Der Beta-Endpunkt ist der Ort, an dem neue Funktionen zuerst erscheinen,
+
+00:05:26.260 --> 00:05:27.960
+oft Monate, bevor Sie V1.0 erreichen.
+
+00:05:28.620 --> 00:05:30.900
+Die Produktgruppen für Intune und Teams bauen auf Beta auf,
+
+00:05:30.960 --> 00:05:32.860
+weil dort der gesamte Funktionsumfang vorhanden ist.
+
+00:05:33.300 --> 00:05:35.300
+Die meist ernsthafte Automatisierungsarbeit findet in der Beta-Wertreise.
+
+00:05:35.740 --> 00:05:37.220
+Sie müssen nur verstehen, dass sich Beta-Endpunkte
+
+00:05:37.220 --> 00:05:38.400
+ohne Vorankündigung ändern können.
+
+00:05:39.160 --> 00:05:41.000
+Warum zwingt Microsoft alles durch Graph?
+
+00:05:41.660 --> 00:05:43.300
+Weil sie ihre gesamte Zukunft darauf aufbauen.
+
+00:05:43.940 --> 00:05:46.440
+Copilot nutzt Graph, um ihre Dokumente und E-Mails abzurufen.
+
+00:05:46.920 --> 00:05:49.540
+KI-Agenten nutzen Graph, um Aktionen in ihrem Tenant auszuführen.
+
+00:05:50.200 --> 00:05:52.200
+Der gesamte agentenbasierte Automatisierungsstapel,
+
+00:05:52.260 --> 00:05:54.600
+Agent 365, Copilot Studio, autonome Workflows.
+
+00:05:54.720 --> 00:05:56.420
+Alles basiert auf Graph als grundlegender Schicht.
+
+00:05:57.100 --> 00:05:59.300
+Jede Funktion, die Microsoft zukünftig veröffentlicht,
+
+00:05:59.380 --> 00:06:00.340
+landet zuerst in Graph.
+
+00:06:00.760 --> 00:06:02.120
+Legacy-APIs werden eingestellt,
+
+00:06:02.180 --> 00:06:03.620
+weil sie diese Zukunft nicht unterstützen können.
+
+00:06:04.020 --> 00:06:05.820
+EWS verschwindet, Azure Graph ist bereits weg.
+
+00:06:06.400 --> 00:06:07.600
+Das CMS-Online-Modul ist Geschichte.
+
+00:06:08.060 --> 00:06:09.180
+Diese Konsolidierung ist nicht optional.
+
+00:06:09.520 --> 00:06:10.940
+Graph ist der einzig gangbare Weg in die Zukunft.
+
+00:06:11.400 --> 00:06:12.680
+Nachdem Sie nun wissen, was Graph ist,
+
+00:06:12.800 --> 00:06:14.260
+müssen wir über das Berechtigungsmodell sprechen,
+
+00:06:14.260 --> 00:06:15.060
+das es ermöglicht.
+
+00:06:15.060 --> 00:06:19.100
+Authentifizierung, Berechtigungen und das Prinzip der geringsten Privilegien.
+
+00:06:19.540 --> 00:06:21.240
+Jeder Graph-Aufruf beginnt mit der Identität.
+
+00:06:21.780 --> 00:06:23.980
+Bevor Graph einen Benutzer liest oder eine Richtlinie ändert,
+
+00:06:24.040 --> 00:06:26.520
+muss es wissen, wer anfragt und was diese Person tun darf.
+
+00:06:27.200 --> 00:06:29.380
+Wenn Sie hier einen Fehler machen, können Sie entweder nichts automatisieren
+
+00:06:29.380 --> 00:06:30.940
+oder Sie schaffen eine Sicherheitslücke,
+
+00:06:31.020 --> 00:06:32.160
+die den gesamten Tenant gefährdet.
+
+00:06:33.160 --> 00:06:34.440
+Es gibt zwei Berechtigungsmodelle,
+
+00:06:34.440 --> 00:06:36.500
+Delegierte Berechtigungen und Anwendungsberechtigungen.
+
+00:06:36.860 --> 00:06:37.140
+Ähnlich.
+
+00:06:37.680 --> 00:06:38.580
+Sie sind grundlegend verschieden.
+
+00:06:39.200 --> 00:06:40.380
+Delegierte Berechtigungen bedeuten,
+
+00:06:40.480 --> 00:06:42.680
+dass die Anwendung im Namen eines angemeldeten Benutzers handelt.
+
+00:06:42.740 --> 00:06:44.240
+Der Benutzer meldet sich an, stimmt der App zu
+
+00:06:44.240 --> 00:06:46.360
+und die App kann genau das tun, wozu der Benutzer berechtigt ist.
+
+00:06:46.600 --> 00:06:46.840
+Nicht mehr.
+
+00:06:47.220 --> 00:06:48.820
+Wenn der Benutzer ein bestimmtes Postfach nicht lesen kann,
+
+00:06:48.860 --> 00:06:49.400
+kann es die App auch nicht.
+
+00:06:49.660 --> 00:06:51.480
+Die bestehenden Rechte des Benutzers binden dabei die Obergrenz.
+
+00:06:51.840 --> 00:06:53.420
+Dieses Modell ist für interaktive Tools sinnvoll.
+
+00:06:54.000 --> 00:06:55.800
+Zum Beispiel etwas, das ein Helpdesk-Admin ausführt,
+
+00:06:55.860 --> 00:06:56.900
+während er als er selbst angemeldet ist.
+
+00:06:57.860 --> 00:06:58.660
+Anwendungsberechtigungen funktionieren nicht.
+
+00:06:58.660 --> 00:07:00.440
+Es gibt keinen angemeldeten Benutzer.
+
+00:07:00.740 --> 00:07:03.020
+Die Anwendung authentifiziert sich als Dienstprinzipal,
+
+00:07:03.160 --> 00:07:04.800
+eine nichtmenschliche Identität in Enter-ID
+
+00:07:04.800 --> 00:07:06.420
+und handelt in eigener Verantwortung.
+
+00:07:07.140 --> 00:07:08.860
+Anwendungsberechtigungen gelten standardmäßig für den Gesamtmann.
+
+00:07:09.260 --> 00:07:11.260
+Wenn Sie eine App, das Lesen von E-Mails
+
+00:07:11.260 --> 00:07:12.500
+als Anwendungsberechtigung gewähren,
+
+00:07:12.580 --> 00:07:14.140
+kann Sie jedes Postfach im Unternehmen lesen,
+
+00:07:14.240 --> 00:07:16.920
+jedes einzelne, ohne dass ein Benutzerkontext dies einschränkt.
+
+00:07:17.620 --> 00:07:19.420
+Dies ist das Modell für Hintergrundautomatisierung,
+
+00:07:19.900 --> 00:07:21.140
+geplante Aufgaben, Runbooks
+
+00:07:21.140 --> 00:07:22.900
+und alles, was ohne menschliche Anwesenheit läuft.
+
+00:07:23.540 --> 00:07:24.640
+Diese Unterscheidung ist wichtig,
+
+00:07:24.640 --> 00:07:25.900
+denn bei Anwendungsberechtigungen
+
+00:07:25.900 --> 00:07:27.440
+bekommen die meisten Unternehmen Probleme.
+
+00:07:27.440 --> 00:07:30.600
+Sie gewähren bei der Ersteinrichtung umfassende Zugriffsrechte,
+
+00:07:30.880 --> 00:07:32.240
+vergessen diese wieder und wundern sich dann,
+
+00:07:32.340 --> 00:07:33.740
+warum ein kompromittierter Dienstprinzipal
+
+00:07:33.740 --> 00:07:34.460
+auf alles zugreifen kann.
+
+00:07:34.720 --> 00:07:36.360
+Die Microsoft Graph Berechtigungsreferenz
+
+00:07:36.360 --> 00:07:37.480
+ist das Dokument, das jede Aktion
+
+00:07:37.480 --> 00:07:39.180
+dem erforderlichen Gültigkeitsbereich zuordnet.
+
+00:07:39.420 --> 00:07:40.680
+Meiste Administratorien sind noch nie geöffnet.
+
+00:07:41.020 --> 00:07:41.620
+Das ist ein Problem.
+
+00:07:42.060 --> 00:07:43.920
+Die Berechtigungsreferenz ist nicht nur eine Dokumentation.
+
+00:07:44.280 --> 00:07:45.480
+Sie ist ihre Sicherheitsarchitektur.
+
+00:07:45.860 --> 00:07:47.500
+Sie zeigt Ihnen genau, welcher Gültigkeitsbereich
+
+00:07:47.500 --> 00:07:48.420
+welchen Zugriff gewährt
+
+00:07:48.420 --> 00:07:50.300
+und ob eine Administrator-Zustimmung erforderlich ist.
+
+00:07:50.520 --> 00:07:51.780
+Lesen Sie sie, setzen Sie ein Lesezeichen
+
+00:07:51.780 --> 00:07:53.340
+und nutzen Sie sie jedes Mal, wenn Sie etwas Neues erstellen.
+
+00:07:53.340 --> 00:07:54.820
+Das Prinzip der geringsten Rechte ist nicht Option.
+
+00:07:55.180 --> 00:07:56.260
+Es ist der strukturelle Unterschied
+
+00:07:56.260 --> 00:07:58.220
+zwischen einem sicheren Mandanten und einem kompromittierten,
+
+00:07:58.340 --> 00:08:00.500
+etwa ein Dienstprinzipal mit Directory.all und Mail.
+
+00:08:01.220 --> 00:08:03.420
+Lese-Schläge-Schreibzugriff entspricht effektiv einem Suboutman-Rum.
+
+00:08:03.660 --> 00:08:06.180
+Wenn dessen Anmeldedaten durch ein durchgesickertes Client-Secret
+
+00:08:06.180 --> 00:08:08.240
+oder eine falsch konfigurierte Pipeline gestohlen werden,
+
+00:08:08.360 --> 00:08:10.300
+erbt der Angreifer alles, was dieser Prinzipal tun kann.
+
+00:08:10.920 --> 00:08:13.140
+Und wenn Sie bei den Berechtigungen großzügig waren, ist das alles.
+
+00:08:13.680 --> 00:08:14.920
+Die Umgebung wird restriktiver.
+
+00:08:15.800 --> 00:08:19.160
+Ab Mitte 2026 ändert Microsoft das Standard-Zustimmungsverhalten
+
+00:08:19.160 --> 00:08:20.700
+für exchangebezogene Graph-Bereiche.
+
+00:08:20.700 --> 00:08:23.060
+Neue Apps, die Exchange-Berechtigungen anfordern,
+
+00:08:23.120 --> 00:08:25.280
+erfordern standardmäßig eine explizite Administrator-Zustimmung.
+
+00:08:25.920 --> 00:08:27.960
+Apps, die sich bisher auf die Selbstzustimmung des Benutzers verließen,
+
+00:08:28.260 --> 00:08:30.440
+werden nicht mehr funktionieren, sofern sie nicht explizit genehmigt wurden.
+
+00:08:30.940 --> 00:08:32.960
+Unternehmen, die ihre App-Registrierung nicht überprüft haben,
+
+00:08:33.040 --> 00:08:34.720
+werden in der Produktion 403 Fehler erhalten.
+
+00:08:35.140 --> 00:08:36.100
+Dann sollten Sie also Audits durchführen.
+
+00:08:36.420 --> 00:08:38.580
+Für Anwendungen mit hohem Risiko sollten Sie monatliche Audits durchführen.
+
+00:08:38.880 --> 00:08:40.780
+Für alles mit verzeichnenden Schreibzugriff oder E-Mail-Zugriff
+
+00:08:40.780 --> 00:08:42.940
+sollten Sie vierteljährliche Audits für Apps mit geringeren Berechtigungen
+
+00:08:42.940 --> 00:08:44.380
+und routinemäßigen Überprüfungen einplanen.
+
+00:08:44.380 --> 00:08:46.480
+Außerdem müssen Sie bei jeder Registrierung einer neuen App
+
+00:08:46.480 --> 00:08:47.880
+ereignisgesteuerte Audits durchführen.
+
+00:08:48.360 --> 00:08:50.140
+Neue App-Registrierungen und Zustimmungsereignisse
+
+00:08:50.140 --> 00:08:51.780
+sollten eine sofortige Überprüfung auslösen
+
+00:08:51.780 --> 00:08:53.620
+und nicht in einer vierteljährlichen Stapelverarbeitung untergehen.
+
+00:08:54.200 --> 00:08:56.860
+Und hier ist der Zusammenhang, den die meisten Unternehmen erst zu spät erkennen.
+
+00:08:57.420 --> 00:08:58.840
+Co-Pilot kann nicht sicher bereitgestellt werden,
+
+00:08:58.900 --> 00:09:00.420
+solange die Berechtigungshygiene nicht mehr hergestellt wird.
+
+00:09:00.760 --> 00:09:03.020
+Co-Pilot erbt die Berechtigungen des angemeldeten Benutzers.
+
+00:09:03.700 --> 00:09:06.060
+Wenn Benutzer Zugriff auf Inhalte haben, die sie nicht sehen sollten,
+
+00:09:06.260 --> 00:09:08.720
+weil Berechtigungen zu großzügig vergeben und nie überprüft wurden,
+
+00:09:08.720 --> 00:09:10.740
+zeigt Co-Pilot diese Inhalte sofort an.
+
+00:09:11.180 --> 00:09:13.120
+Die Berechtigungsschulden, die Sie über Jahre angehäuft haben,
+
+00:09:13.120 --> 00:09:15.020
+werden in dem Moment, in dem Sie Co-Pilot bereitstellen,
+
+00:09:15.080 --> 00:09:16.620
+zu einem aktiven Risiko für die Offenlegung durchkeiten.
+
+00:09:16.920 --> 00:09:17.720
+Das ist keine bloße Theorie.
+
+00:09:18.180 --> 00:09:19.880
+Das ist die Realität, die Unternehmen gerade jetzt
+
+00:09:19.880 --> 00:09:21.420
+bei ihren Bereitschaftsprüfungen entdecken.
+
+00:09:21.960 --> 00:09:23.080
+Das Berechtigungsmodell ist der Punkt,
+
+00:09:23.140 --> 00:09:25.140
+an dem Ihre Sicherheitsarchitektur entweder standhält oder versagt.
+
+00:09:25.640 --> 00:09:28.360
+Bauen Sie es von Anfang an auf dem Prinzip der geringsten Rechte auf.
+
+00:09:28.740 --> 00:09:31.500
+Überprüfen Sie es regelmäßig und betrachten Sie jede umfassende Berechtigung
+
+00:09:31.500 --> 00:09:34.020
+als bewusst akzeptiertes Risiko und nicht als vergessende Bequemlichkeit.
+
+00:09:34.500 --> 00:09:36.500
+Nachdem Authentifizierung und Berechtigung geklärt sind,
+
+00:09:36.580 --> 00:09:37.740
+können wir zur eigentlichen Arbeit übergehen,
+
+00:09:37.800 --> 00:09:39.040
+was Sie tatsächlich mit Graph tun können.
+
+00:09:39.420 --> 00:09:40.880
+Es geht um den Lebenszyklus des Benutzers,
+
+00:09:40.880 --> 00:09:41.920
+vom Eintritt bis zum Austritt.
+
+00:09:43.080 --> 00:09:44.040
+Identitätslebenszyklus ist der Bereich,
+
+00:09:44.140 --> 00:09:45.260
+in dem die meisten Unternehmen Zeit finden.
+
+00:09:45.480 --> 00:09:46.920
+Sie wissen oft nicht einmal, dass Sie diese Zeit verschwenden.
+
+00:09:47.300 --> 00:09:48.780
+Jemand wird eingestellt, ein Ticket wird erstellt.
+
+00:09:49.120 --> 00:09:51.120
+Ein Mensch öffnet das Admin-Center, erstellt das Konto,
+
+00:09:51.240 --> 00:09:53.200
+weist eine Lizenz, zufügt die Person zu Gruppen hinzu,
+
+00:09:53.280 --> 00:09:55.800
+richtet das Postfach ein, stellt den Arbeitsbereich des Teams bereit
+
+00:09:55.800 --> 00:09:57.160
+und gewährt SharePoint-Zugriff.
+
+00:09:57.380 --> 00:09:58.300
+Und gewährt SharePoint-Zugriff.
+
+00:09:58.400 --> 00:09:59.800
+Wenn alles glatt läuft, dauert es 30 Minuten.
+
+00:10:00.280 --> 00:10:01.240
+Wenn nicht, dauert es eine Stunde.
+
+00:10:02.020 --> 00:10:04.080
+Multiplizieren Sie das nun mit 50 oder 100 Einstellungen pro Monat.
+
+00:10:04.560 --> 00:10:05.740
+Sie leiten dann kein IT-Team mehr.
+
+00:10:06.060 --> 00:10:07.820
+Sie betreiben einen manuellen Dateneingabebetrieb.
+
+00:10:10.880 --> 00:10:13.020
+Ein einzelnes Skript kann ein Benutzer in Entere-ID erstellen
+
+00:10:13.020 --> 00:10:15.260
+und basierend auf der Abteilung in Sekunden schneller die richtige Lizenz.
+
+00:10:15.740 --> 00:10:17.840
+Dasselbe Skript fügt Sie zu Sicherheitsgruppen hinzu,
+
+00:10:18.060 --> 00:10:19.480
+stellt Ihren Team Arbeitsbereich bereit
+
+00:10:19.480 --> 00:10:22.640
+und konfiguriert das Postfach, ohne dass ein Mensch jemals eine Taste drücken muss.
+
+00:10:23.420 --> 00:10:24.340
+Einmalige Ausführung.
+
+00:10:24.680 --> 00:10:25.860
+Jedes Mal konsistentes Ergebnis.
+
+00:10:26.900 --> 00:10:28.360
+Das Skript, das für die erste Einstellung läuft,
+
+00:10:28.460 --> 00:10:30.300
+läuft exakt gleich für Einstellung Nummer 10.000,
+
+00:10:30.420 --> 00:10:31.980
+aber das Skript muss korrekt aufgebaut sein.
+
+00:10:32.080 --> 00:10:34.400
+Und das bedeutet, Sie müssen das Prinzip der Edimpotenz verstehen,
+
+00:10:34.400 --> 00:10:35.800
+bevor Sie eine einzige Zeile schreiben.
+
+00:10:37.200 --> 00:10:39.460
+Edimpotenz bedeutet, dass das Skript erst prüft, bevor es erstellt.
+
+00:10:39.460 --> 00:10:41.420
+Bevor es jemand zu einer Gruppe hinzufügt,
+
+00:10:41.480 --> 00:10:43.040
+verifiziert es, ob die Person nicht bereits Mitglied.
+
+00:10:43.400 --> 00:10:46.140
+Bevor es eine Lizenz zuweist, bestätigt es, dass noch keine vorhanden ist.
+
+00:10:46.500 --> 00:10:48.680
+Bevor es ein Postfach erstellt, prüft es, ob bereits eines existiert.
+
+00:10:48.980 --> 00:10:50.040
+Das Muster ist immer das gleiche.
+
+00:10:50.360 --> 00:10:52.560
+Sie verwenden zuerst GetMG, um den Status zu überprüfen
+
+00:10:52.560 --> 00:10:54.280
+und dann NewMG oder UpdateMG nur dann,
+
+00:10:54.340 --> 00:10:55.640
+wenn die Aktion tatsächlich erforderlich ist.
+
+00:10:55.920 --> 00:10:56.520
+Warum ist das wichtig?
+
+00:10:56.820 --> 00:10:58.460
+Weil Automatisierung wiederholt ausgeführt wird.
+
+00:10:58.980 --> 00:11:00.160
+Geplante Jobs starten nächtlich.
+
+00:11:00.620 --> 00:11:01.880
+Pipelines werden durch Ereignisse ausgewählt.
+
+00:11:01.880 --> 00:11:05.040
+Ohne Edimpotenz erstellt ein Skript, das zweimal läuft,
+
+00:11:05.120 --> 00:11:06.760
+zwei Konten, weist zwei Lizenzen zu
+
+00:11:06.760 --> 00:11:09.060
+und fügt den Benutzer mehrfach derselben Gruppe hinzu.
+
+00:11:09.720 --> 00:11:11.820
+Was als Automatisierung gedacht war, wird zum Aufräumprojekt.
+
+00:11:12.340 --> 00:11:14.780
+Edimpotente Skripte können sicher so oft ausgeführt werden, wie sie möchten.
+
+00:11:15.220 --> 00:11:16.820
+Das macht geplante Automatisierung erst möglich.
+
+00:11:17.460 --> 00:11:18.540
+Dann gibt es noch das Moverszenario.
+
+00:11:18.940 --> 00:11:19.920
+Jemand wechselt die Abteilung.
+
+00:11:20.820 --> 00:11:22.100
+Der Zugriff muss entsprechend angepasst werden.
+
+00:11:22.520 --> 00:11:24.220
+Alte Gruppen werden entfernt, neue hinzugefügt.
+
+00:11:24.580 --> 00:11:26.460
+Das Managerfeld muss im Verzeichnis aktualisiert werden.
+
+00:11:27.120 --> 00:11:29.480
+Im Portal muss jemand all das manuell erledigen.
+
+00:11:29.640 --> 00:11:31.420
+Man muss hoffen, dass kein Schritt vergessen wird.
+
+00:11:31.920 --> 00:11:33.200
+Man muss hoffen, dass das Ticket korrekt ist.
+
+00:11:33.200 --> 00:11:36.100
+Mit Graph lesen Sie die Änderung aus dem HR-System,
+
+00:11:36.480 --> 00:11:39.140
+gleichen Sie mit dem Ist-Zustand ab und führen die Differenz aus.
+
+00:11:39.960 --> 00:11:41.080
+Nur das, was sich ändert, wird angefasst.
+
+00:11:41.320 --> 00:11:42.580
+Alles andere bleibt exakt so, wie es ist.
+
+00:11:43.040 --> 00:11:46.140
+Das Lever-Szenario ist dort, wo die meisten Organisationen am verwundbarsten sind.
+
+00:11:46.700 --> 00:11:48.120
+Eine Kündigung ist kein bloßer Vorschlag.
+
+00:11:48.700 --> 00:11:50.080
+Der Zugriff muss sofort entzogen werden.
+
+00:11:50.300 --> 00:11:52.700
+Nicht am Ende des Tages, nicht wenn IT dazu kommt, sondern sofort.
+
+00:11:53.040 --> 00:11:53.420
+Sondern sofort.
+
+00:11:53.840 --> 00:11:55.200
+Graph-Automatisierung schließt diese Lücke.
+
+00:11:55.540 --> 00:11:57.460
+Ein Kündigungsauslöser aus dem HR startet am Rund.
+
+00:11:57.460 --> 00:11:58.680
+Es deaktiviert das Konto.
+
+00:11:59.140 --> 00:12:01.600
+Es widerruft aktive Sitzungen über Revoke Sign-in Sessions.
+
+00:12:01.600 --> 00:12:05.420
+Es entzieht Lizenzen und bewahrt Postfachinhalte mittels Beweissicherungspflicht.
+
+00:12:05.940 --> 00:12:08.200
+All dies geschieht noch, bevor die Person das Gebäude verlassen hat.
+
+00:12:08.660 --> 00:12:10.220
+Es gibt ein technisches Detail, das Sie kennen müssen.
+
+00:12:10.600 --> 00:12:11.740
+Die Erstellung von Teams erfolgt also.
+
+00:12:12.120 --> 00:12:15.720
+Wenn Sie ein UMG-Team aufrufen, gibt Graph eine 2-Hände-2-Accepted-Antwort zurück.
+
+00:12:16.100 --> 00:12:17.280
+Es gibt kein 200-OK zurück.
+
+00:12:17.740 --> 00:12:18.540
+Das Team ist noch nicht bereit.
+
+00:12:19.000 --> 00:12:21.400
+Ihr Skript muss den Vorgangs-Uri aus dieser Antwort erfassen.
+
+00:12:22.060 --> 00:12:25.820
+Dann muss es den Asynchron-Endpunkt für Teams abfragen, bis der Status Succeeded lautet.
+
+00:12:26.600 --> 00:12:30.520
+Wenn Sie das überspringen, versuchen Sie, Mitglieder oder Kanäle zu einem Team hinzuzufügen, das noch gar nicht existiert.
+
+00:12:30.520 --> 00:12:31.800
+Das Skript wird fehlschlagen.
+
+00:12:32.140 --> 00:12:36.100
+Wenn Sie dies korrekt handhaben, wird Ihr Bereitstellungsablauf vollautomatisiert und zuverlässig.
+
+00:12:36.580 --> 00:12:39.180
+Entra-ID-Governance geht mit Lebenszyklus-Workflows noch einen Schritt weiter.
+
+00:12:39.660 --> 00:12:42.400
+Dies sind vorgefertigte Vorlagen, die durch Identitätsereignisse ausgelöst werden.
+
+00:12:42.660 --> 00:12:44.320
+Sie nutzen Graph als Ihr Ausführungsrückgrad.
+
+00:12:44.780 --> 00:12:49.760
+Joiner, Mover, Lever-Vor-Konfiguriert, auditierbar und konsistent ist der Benutzer-Lebenszyklus grundlegend,
+
+00:12:49.860 --> 00:12:52.800
+aber die wahre Stärke zeigt sich bei der Skalierung über den gesamten Mandanten.
+
+00:12:53.680 --> 00:12:56.480
+Teams, SharePoint und OneDrive im großen Stil die Collaboration-Ebene.
+
+00:12:56.480 --> 00:13:00.680
+Teams und SharePoint sind keine separaten Produkte, die Graph zufällig berührt.
+
+00:13:01.300 --> 00:13:03.860
+Sie sind über Graph vollständig verfügbar, genau wie Benutzer und Lizenzen.
+
+00:13:04.380 --> 00:13:10.480
+Jede Website, jede Dokumentbibliothek, jede Berechtigungszuweisung ist erreichbar, lesbar und über dieselbe API änderbar.
+
+00:13:11.560 --> 00:13:16.620
+Das bedeutet, dass dieselbe Automatisierungsdisziplin gilt und dieselben Wildwuchsprobleme existieren, meist in viel größerem Ausmaß.
+
+00:13:17.260 --> 00:13:19.500
+Hier ist, was in den meisten Organisationen ohne Governance passiert.
+
+00:13:19.500 --> 00:13:21.420
+Ein Team wird für ein Projekt erstellt.
+
+00:13:21.860 --> 00:13:22.520
+Das Projekt endet.
+
+00:13:22.860 --> 00:13:23.320
+Das Team bleibt.
+
+00:13:24.020 --> 00:13:26.580
+Eine weitere Website wird für eine Abteilungsinitiative bereitgestellt.
+
+00:13:26.920 --> 00:13:27.700
+Die Initiative endet.
+
+00:13:28.020 --> 00:13:28.540
+Die Website bleibt.
+
+00:13:28.960 --> 00:13:30.680
+Rechnen Sie das auf 3R und 1.000 Mitarbeiter hoch.
+
+00:13:31.140 --> 00:13:32.920
+Nun haben Sie tausende verwaiste Teams-Arbeitsbereiche.
+
+00:13:33.360 --> 00:13:34.480
+Sie haben verwaiste SharePoint-Websites.
+
+00:13:34.880 --> 00:13:37.220
+Sie haben OneDrive-Bibliotheken voller Inhalte, die niemand verwaltet.
+
+00:13:37.560 --> 00:13:43.560
+Microsoft-Untersuchungen zeigen, dass eine automatisierte Bereinigung typischerweise 20 bis 30 Prozent der inaktiven Websites in unmanaged Tenants entfernt.
+
+00:13:44.060 --> 00:13:45.000
+Das ist kein Rundungsfehler.
+
+00:13:45.460 --> 00:13:47.080
+Das ist ein offensichtliches Governance-Versagen.
+
+00:13:47.260 --> 00:13:49.020
+Mit Graph können Sie dies systematisch beheben.
+
+00:13:49.020 --> 00:13:50.940
+Sie können jede Website im Tenant abfragen.
+
+00:13:51.300 --> 00:13:52.580
+Sie können Aktivitätsmetriken abrufen.
+
+00:13:52.820 --> 00:13:54.620
+Sie können ermitteln, wann jede Website zuletzt genutzt wurde.
+
+00:13:55.040 --> 00:13:57.000
+Sie markieren alles, was über Ihren Schwellenwert hinaus inaktiv ist.
+
+00:13:57.300 --> 00:13:58.640
+Dann benachrichtigen Sie die Besitzer automatisch.
+
+00:13:59.040 --> 00:13:59.900
+Sie warten auf eine Antwort.
+
+00:14:00.400 --> 00:14:02.200
+Sie archivieren oder löschen gemäß der Richtlinie.
+
+00:14:02.660 --> 00:14:05.260
+Der gesamte Lebenszyklus läuft ab und wenn man sich das Portal berühren muss.
+
+00:14:06.000 --> 00:14:08.680
+Die Automatisierung der Website-Bereitstellung löst die andere Seite des Problems.
+
+00:14:08.980 --> 00:14:12.580
+Anstatt jedem zu erlauben, einen Teams-Arbeitsbereich mit beliebigen Namen zu erstellen, leiden Sie dies über ein Skript.
+
+00:14:13.440 --> 00:14:14.440
+Namenskonventionen werden durchgesetzt.
+
+00:14:15.280 --> 00:14:16.740
+Aufbewahrungsrichtlinien werden bei der Erstellung angewendet.
+
+00:14:16.740 --> 00:14:19.560
+Vertraulichkeitsbezeichnungen werden basierend auf der Abteilung zugewiesen.
+
+00:14:19.880 --> 00:14:22.880
+Die externe Freigabe wird basierend auf der Klassifizierung entweder aktiviert oder blockiert.
+
+00:14:23.280 --> 00:14:25.680
+Jede Website, die erstellt wird, ist von der ersten Sekunde an konform.
+
+00:14:26.560 --> 00:14:29.380
+Die SharePoint-Struktur wird von den meisten Administratoren unterschätzt.
+
+00:14:29.960 --> 00:14:31.300
+Alles in SharePoint basiert auf IDs.
+
+00:14:31.720 --> 00:14:32.520
+Es basiert nicht auf Namen.
+
+00:14:32.800 --> 00:14:33.640
+Es basiert nicht auf Fahrten.
+
+00:14:34.060 --> 00:14:34.740
+Es basiert auf IDs.
+
+00:14:35.160 --> 00:14:41.080
+Wenn Sie mit einer Dokumentbibliothek interagieren wollen, benötigen Sie die Site-ID, dann die Drive-ID und dann die Item-IDs für Ordner und Dateien.
+
+00:14:41.080 --> 00:14:44.220
+Die Anzeigenamen, die Sie im Browser sehen, existieren auf API-Ebene nicht.
+
+00:14:45.040 --> 00:14:47.000
+Das sind nur Bezeichnungen über einer Hierarchie von Guids.
+
+00:14:47.500 --> 00:14:51.000
+Dies bringt Administratoren in Schwierigkeiten, die versuchen, Automatisierung über Ordnerpfade zu schreiben.
+
+00:14:51.400 --> 00:14:53.060
+Wenn sich der Pfad ändert, bricht das Skript ab.
+
+00:14:53.520 --> 00:14:55.180
+Wenn Sie IDs verwenden, bleibt das Skript stabil.
+
+00:14:55.720 --> 00:14:58.180
+Es spielt keine Rolle, ob die Website unbenannt oder neu organisiert wird.
+
+00:14:58.180 --> 00:15:01.520
+Die gute Nachricht ist, dass Graf die ID-Ermittlung unkompliziert macht.
+
+00:15:01.880 --> 00:15:04.420
+Sie fragen eine Website über das URL-Fragment ab, um Ihre Site-ID zu erhalten.
+
+00:15:04.780 --> 00:15:06.320
+Dann durchlaufen Sie von dort aus die Drives und Items.
+
+00:15:06.780 --> 00:15:09.760
+Sobald Sie diese ID-Hierarchie haben, ist die Automatisierung zuverlässig und schnell.
+
+00:15:10.080 --> 00:15:12.180
+Audits für externe Freigaben verdienen besondere Aufmerksamkeit.
+
+00:15:12.500 --> 00:15:14.480
+Das Portal zeigt Ihnen die Freigabe-Einstellungen aggregiert an.
+
+00:15:14.880 --> 00:15:15.840
+Graf zeigt Ihnen die tatsächlichen Links.
+
+00:15:16.280 --> 00:15:18.140
+Es zeigt Ihnen, welche Dokumente öffentliche Links haben.
+
+00:15:18.640 --> 00:15:21.020
+Es zeigt Ihnen, welche Websites anonymen Zugriff aktiviert haben.
+
+00:15:21.320 --> 00:15:25.920
+Es zeigt Ihnen, welche Benutzerexternen Parteien Zugriff gewährt haben, den die Organisation nicht beabsichtigt hatte.
+
+00:15:26.340 --> 00:15:27.380
+Diese Daten sind vorhanden.
+
+00:15:27.380 --> 00:15:30.040
+Das Portal stellt Sie nur nicht so dar, dass Sie sie im großen Stil nutzen können.
+
+00:15:30.380 --> 00:15:34.580
+Eine Graf-Abfrage über den gesamten Mandanten legt jede externe Freigabe-Konfiguration in einem einzigen Export.
+
+00:15:34.820 --> 00:15:38.280
+Dies macht aus einer Überprüfung, die wochenlange manuelle Arbeit erfordern würde, eine einzige Aufgabe.
+
+00:15:38.840 --> 00:15:41.460
+Es gibt eine entscheidende Einschränkung, wenn Sie Co-Pilot Connectors erstellen.
+
+00:15:41.840 --> 00:15:43.420
+Es ist das Antwortlimit von 500 Kilowatt.
+
+00:15:43.900 --> 00:15:48.260
+Co-Pilot Studio Connectors schlagen fehl, wenn eine einzelne Graf-Antwort etwa 500 Kilowatt überschreitet.
+
+00:15:48.540 --> 00:15:49.220
+Es ist nicht verhandelbar.
+
+00:15:49.740 --> 00:15:53.900
+Wenn Sie Datei, Metadaten oder Dokumentlisten abrufen und die Ergebnismenge groß ist, benötigen Sie Paginierung.
+
+00:15:53.900 --> 00:15:54.900
+Benötigen Sie Paginierung.
+
+00:15:54.900 --> 00:15:56.260
+Sie benötigen serverseitige Filterung.
+
+00:15:56.460 --> 00:15:57.900
+Sie benötigen einen selektiven Felderproben.
+
+00:15:58.140 --> 00:16:00.800
+Verwenden Sie Select, um nur die Eigenschaften zurückzugeben, die Sie tatsächlich bringen.
+
+00:16:00.980 --> 00:16:03.180
+Verwenden Sie Filter, um die Ergebnismenge einzugrenzen, bevor Sie sie arbeiten.
+
+00:16:03.840 --> 00:16:09.060
+Erwägen Sie bei hohem Datenaufkommen eine Middleware-Schicht, die die Daten aggregiert und komprimiert, bevor Sie an Co-Pilot übergeben werden.
+
+00:16:10.160 --> 00:16:12.700
+Vertraulichkeitsbezeichnungen und DAP-Richtlinien werden ebenfalls über Graf durchgesetzt.
+
+00:16:13.100 --> 00:16:13.900
+Sie sind nicht nur sichtbar.
+
+00:16:14.340 --> 00:16:15.660
+Sie lesen nicht nur Konfigurationen aus.
+
+00:16:16.020 --> 00:16:16.620
+Sie können sie anwenden.
+
+00:16:16.920 --> 00:16:17.480
+Sie können sie ändern.
+
+00:16:17.480 --> 00:16:20.680
+Sie können die Abdeckung im gesamten Mandantenprogramm gesteuert überprüfen.
+
+00:16:20.680 --> 00:16:24.400
+Das ist der Unterschied zwischen Governance als Bericht und Governance als Durchsetzungsmechanismus.
+
+00:16:24.920 --> 00:16:27.540
+Die Zusammenarbeit ist der Ort, an dem sich die meisten Organisationsdaten befinden.
+
+00:16:27.860 --> 00:16:30.080
+Sprechen wir nun über die Sicherheitsebene, die diese schützt.
+
+00:16:30.920 --> 00:16:31.700
+Das Sicherheitsgebot.
+
+00:16:32.260 --> 00:16:33.840
+Graf als Ihre Ebene zur Bedrohungserkennung.
+
+00:16:34.260 --> 00:16:35.700
+Sicherheitsteams haben ein Problem mit der Sichtbarkeit.
+
+00:16:36.180 --> 00:16:40.940
+Sie überwachen Firewalls, beobachten Endpunktwarnungen, prüfen Defender-Dashboards und übersehen dabei völlig,
+
+00:16:40.940 --> 00:16:44.740
+was auf der Anwendungsebene innerhalb Ihres Microsoft 365 Mandanten geschieht.
+
+00:16:45.840 --> 00:16:47.480
+Dienstprinzipale, die sich um drei Morgens authentifizieren.
+
+00:16:47.480 --> 00:16:50.780
+Apps mit Berechtigungen zum Lesen von E-Mails, die hunderte Postfücher abfragen.
+
+00:16:52.240 --> 00:16:54.300
+Konfigurationsänderungen durch Automatisierung, die niemand dokumentiert hat.
+
+00:16:54.680 --> 00:16:56.560
+All das ist unsichtbar, es sei denn, Sie wissen, wo Sie suchen.
+
+00:16:56.920 --> 00:16:57.760
+Ist der Ort, an dem Sie suchen.
+
+00:16:58.600 --> 00:17:02.180
+Die Microsoft Graph Security API konsolidiert Warnungen von Defender-for-Endpoint,
+
+00:17:02.320 --> 00:17:05.100
+Defender-for-Cloud-Apps und Defender-for-Identity zu einem einzigen Endpunkt.
+
+00:17:06.360 --> 00:17:08.720
+Sie bezieht auch Signale von Sentinel und Rittanbietern ein.
+
+00:17:09.220 --> 00:17:11.140
+Eine Abfrage, ein einheitliches Warnschema.
+
+00:17:12.220 --> 00:17:15.120
+Jedes Sicherheitssignal, das Ihr Mandant generiert, ist programmgesteuert zugänglich.
+
+00:17:15.120 --> 00:17:18.680
+Sie müssen nicht zwischen fünf separaten Dashboards hin- und herwechseln, die nicht miteinander kommunizieren.
+
+00:17:19.340 --> 00:17:23.020
+Sicherheitsteams, die Graph-gesteuerte Playbooks ausführen, können eine Warnung zu einer riskanten Anmeldung
+
+00:17:23.020 --> 00:17:26.700
+mit den App-Berechtigungen des Prinzipals, den kürzlich zugegriffenen Ressourcen und den Richtlinien
+
+00:17:26.700 --> 00:17:28.820
+für bedingten Zugriff korrelieren, die ihn hätten blockieren sollen.
+
+00:17:29.640 --> 00:17:31.560
+Dies geschieht in einer einzigen automatisierten Untersuchung,
+
+00:17:31.660 --> 00:17:33.120
+nicht durch eine manuelle Suche über verschiedene Tools.
+
+00:17:33.600 --> 00:17:36.540
+Das Aktivitätsprotokoll von Dienstprinzipalen ist der Ort, in dem das eigentliche Verborgene Resultat ist.
+
+00:17:36.780 --> 00:17:41.480
+Die meisten Unternehmen haben Dutzende, manchmal Hunderte von registrierten Anwendungen in ihrem Entra-ID-Mandanten.
+
+00:17:41.480 --> 00:17:45.860
+Einige wurden vor Jahren von Entwicklern erstellt, andere kamen durch Integration von Drittanbietern hinzu
+
+00:17:45.860 --> 00:17:48.020
+und viele haben Eigentümer, die das Unternehmen inzwischen verlassen haben.
+
+00:17:48.420 --> 00:17:50.720
+Jedes dieser Prinzipale authentifiziert sich gegenüber Graph.
+
+00:17:51.040 --> 00:17:53.000
+Sie fragen Daten ab, sie führen Aktionen aus.
+
+00:17:53.300 --> 00:17:56.160
+Und die meisten Sicherheitsteams haben keinen Einblick in ihre tatsächlichen Aktivitäten.
+
+00:17:56.540 --> 00:17:57.820
+Graph-Aktivitätsprotokoll haben es geändert.
+
+00:17:58.220 --> 00:18:02.840
+Sie wurden im April 2024 allgemein verfügbar und bieten etwas, das Azure AD Graph niemals konnte.
+
+00:18:03.360 --> 00:18:06.980
+Sie geben ihnen Einblick auf HTTP-Ebene in das, was Anwendungen innerhalb des Mandanten tun.
+
+00:18:07.380 --> 00:18:08.020
+Innerhalb des Mandanten.
+
+00:18:08.020 --> 00:18:11.840
+Sie sehen, welche Endpunkte aufgerufen werden, wie oft dies geschieht und welche Daten gelesen werden.
+
+00:18:12.300 --> 00:18:17.680
+Wenn ein Dienstprinzipal plötzlich beginnt, den Benutzerendpunkt für jedes Konto im Verzeichnis abzufragen, wird dies sichtbar.
+
+00:18:18.180 --> 00:18:22.260
+Wenn eine App, die normalerweise Kalenderdaten liest, auf E-Mails zugreift, wird dieses Muster erkennbar.
+
+00:18:23.000 --> 00:18:25.780
+Dies ist die Art von Verhaltensgrundlage, die Anomalieerkennung ermöglicht.
+
+00:18:26.140 --> 00:18:28.780
+Denn ohne sie fliegen sie bei Anwendungsaktivitäten blind.
+
+00:18:29.500 --> 00:18:33.160
+Bedingter Zugriff verdient mehr Aufmerksamkeit, als er in Automatisierungsdiskussionen normalerweise hält.
+
+00:18:33.160 --> 00:18:38.960
+Diese Richtlinien sind nicht nur Sicherheitskonfigurationen, sie sind die Durchsetzungsebene, die über Erfolg oder Misserfolg einer Authentifizierung entscheidet.
+
+00:18:39.700 --> 00:18:44.080
+Sie zu verstehen bedeutet, den tatsächlichen Sicherheitsstatus des Mandanten zu begreifen, nicht nur die erklärte Richtlinie.
+
+00:18:44.800 --> 00:18:50.460
+Graph legt jede Richtlinie für bedingten Zugriff, jeden benannten Standort, jede Compliance-Anforderung und jeden Ausschluss offen.
+
+00:18:50.460 --> 00:18:55.300
+Eine systematische Überprüfung mittels Graph bringt oft Konfigurationen ans Licht, die seit Jahren nicht mehr angefasst wurden.
+
+00:18:56.240 --> 00:18:59.020
+Sie finden Ausschlüsse, die für ein Pilotprojekt gewährt und nie bereinigt wurden.
+
+00:18:59.220 --> 00:19:03.780
+Verhaltete Authentifizierung für Apps, die moderne Auth unterstützen oder fehlende Compliance-Anforderungen für privilegierte Konten.
+
+00:19:05.320 --> 00:19:09.080
+MFA-Abdeckungsprüfungen und die Erkennung riskanter Anmeldungen sind ebenfalls Graph-gesteuerte Vorgänge.
+
+00:19:09.460 --> 00:19:15.680
+Sie können an Authentifizierungsmethoden für jeden Benutzer im Mandanten abfragen, um festzustellen, wer MFA registriert hat und welche Methoden verwendet werden.
+
+00:19:16.120 --> 00:19:19.480
+Dies ermöglicht es Ihnen, Konten ohne jegliche Stärke-Authentifizierung zu kennzeichnen.
+
+00:19:19.480 --> 00:19:25.340
+Wenn Sie dies mit Daten zu riskanten Anmeldungen aus dem Identitätsschutz abgleichen, erhalten Sie eine priorisierte Liste zur Fehlerbehebung.
+
+00:19:25.680 --> 00:19:28.340
+Es ist ein echter Datensatz, kein Bauchgefühl darüber, wo die Gefährdung liegt.
+
+00:19:28.700 --> 00:19:30.340
+Aber hier ist der Punkt aus der Sicht eines Angreifers.
+
+00:19:30.980 --> 00:19:34.180
+Angreifer bevorzugen aktiv veraltete APIs, weil ihnen modernes Logging fehlt.
+
+00:19:34.940 --> 00:19:39.660
+Vor der Einstellung generierte Azure AD Graph Anmelde-Ereignisse, aber keine Aktivitätsprotokolle auf IP-Ebene.
+
+00:19:40.480 --> 00:19:45.560
+Sicherheitsteams konnten zwar sehen, dass ein Token für Azure AD Graph ausgestellt wurde, aber nicht, welche Operationen damit durchgeführt wurden.
+
+00:19:46.120 --> 00:19:47.620
+Microsoft hat sich dazu explizit kursen.
+
+00:19:47.620 --> 00:19:53.440
+Sie erwarteten, dass Angreifer Azure AD Graph mit kompromittierten Anmeldeinformationen weiter nutzen würden, gerade die Aktivität schwer zu erkennen war.
+
+00:19:53.980 --> 00:19:56.020
+Der Wechsel zu Graph ist nicht nur eine technische Migration.
+
+00:19:56.320 --> 00:20:00.060
+Er verbessert Ihre Erkennungsfähigkeiten, da Sie Protokolle erhalten, die zuvor einfach nicht existierten.
+
+00:20:01.140 --> 00:20:05.060
+Monatliche Berechtigungsüberprüfungen für risikoreiche Anwendungen sind keine bloße Best-Practice-Empfehlung.
+
+00:20:05.300 --> 00:20:06.880
+Sie sind eine unverhandelbare Kontrollmaßnahme.
+
+00:20:07.200 --> 00:20:10.720
+Eine überprivilegierte App mit durchgesickerten Anmeldedaten bedeutet für einen Angreifer Zugriff auf den Gesamt.
+
+00:20:11.080 --> 00:20:13.480
+Der Überprüfungszyklus ist Ihre letzte strukturelle Verteidigung.
+
+00:20:13.480 --> 00:20:16.400
+Sicherheit ist grundlegend, aber nicht der einzige Grund, Graph zu beherrschen.
+
+00:20:16.980 --> 00:20:18.460
+Governance, Compliance und der Auditray.
+
+00:20:19.020 --> 00:20:20.140
+Governance hat ein Imageproblem.
+
+00:20:20.640 --> 00:20:22.400
+Die meisten Unternehmen betrachten sie als restriktive Eben.
+
+00:20:22.800 --> 00:20:26.920
+Sie sehen darin eine Reihe von Richtlinien, die den Arbeitsfluss, Bremsen und Compliance-Dokumentation erzeugen.
+
+00:20:27.300 --> 00:20:28.840
+Diese Sichtweise ist genau verkehrt.
+
+00:20:28.960 --> 00:20:32.640
+Bei Governance geht es nicht um Einschränkungen, sondern um Transparenz und konsequente Durchsetzung.
+
+00:20:33.220 --> 00:20:35.740
+Es ist der Unterschied zwischen dem Wissen über den Zustand Ihres Tennis und der Hoffnung ist.
+
+00:20:35.740 --> 00:20:40.180
+Unternehmen, die Governance richtig umsetzen, haben nicht die längsten Richtlinien-Dokumente.
+
+00:20:40.640 --> 00:20:46.360
+Sie zeichnen sich dadurch aus, dass Richtlinien automatisch, kontinuierlich und mit einem belegbaren Audit-Trail durchgesetzt werden.
+
+00:20:46.900 --> 00:20:50.140
+Sensitivity-Labels und Aufbewahrungsrichtlinien bilden den Ausgangspunkt dieser Durchsetzung.
+
+00:20:50.460 --> 00:20:54.320
+Ein Sensitivity-Label ist nicht nur ein farbiger Stempel auf einem Dokument, sondern ein Kontrollmechanismus.
+
+00:20:54.740 --> 00:20:58.160
+Markieren Sie eine Datei als vertraulich und Graph setzt diese Klassifizierung nachgelagert durch.
+
+00:20:58.900 --> 00:21:05.140
+DLP-Richtlinien begrenzen den Austausch von Inhalten, während Aufbewahrungsrichtlinien festlegen, wie lange Daten gespeichert und wann sie gelöscht werden.
+
+00:21:05.580 --> 00:21:09.040
+Erfordern ist rechtliche Schritte, setzen e-Discovery-Holds diese Löschung außer Kraft.
+
+00:21:09.580 --> 00:21:13.600
+Alle diese Kontrollen sind miteinander verbunden, konfigurierbar und über Graph prüfbar.
+
+00:21:14.320 --> 00:21:17.680
+Ohne diese programmatische Ebene wenden Sie Richtlinien manuell und inkonsistent an.
+
+00:21:18.300 --> 00:21:22.140
+Sie haben keine zuverlässige Methode, um die Abdeckung über tausende von Dokumenten und Websites hinweg zu verifizieren.
+
+00:21:22.880 --> 00:21:25.100
+e-Discovery ist der Bereich, in dem Governance Fehler teuer werden.
+
+00:21:25.980 --> 00:21:27.660
+Ein Legal-Hold auf dem falschen Postfach.
+
+00:21:28.020 --> 00:21:30.780
+Eine Aufbewahrungsrichtlinie, die vor Beginn einer Untersuchung abgelaufen ist.
+
+00:21:30.780 --> 00:21:34.120
+Oder Inhalte, die aufgrund fehlerhafter Lebenszyklusverwaltung gelöscht wurden.
+
+00:21:34.120 --> 00:21:39.400
+Dies sind keine hypothetischen Fehler, sondern Ereignisse, die zu Sanktionen und verpassten Offenlegungspflichten führen.
+
+00:21:39.960 --> 00:21:42.300
+Sie führen zu Vergleichen, die jedes IT-Budget bei Weitem übersteigen.
+
+00:21:43.060 --> 00:21:47.660
+Die Graph-Integration mit Microsoft Purview ermöglicht die programmatische Überprüfung der Legal-Hold-Abdeckung.
+
+00:21:48.440 --> 00:21:53.820
+Sie können die Anwendung von Aufbewahrungsrichtlinien über Workloads hinweg bestätigen und belegen, dass Ihre Informationsarchitektur rechtssicher ist.
+
+00:21:53.820 --> 00:21:57.040
+Das ist kein bloßes Abhaken von Compliance-Punkten, sondern Vorbereitung auf Rechtstätigung.
+
+00:21:57.980 --> 00:22:01.320
+Bei der Audit-Vorbereitung zeigt sich der finanzielle ROI von Graph deutlich.
+
+00:22:01.780 --> 00:22:03.720
+Die manuelle Vorbereitung auf Audits dauert üblicherweise wohl.
+
+00:22:04.040 --> 00:22:08.820
+Sie müssen Zugriffsprotokolle und Berechtigungszustände abrufen und Konfigurationsdaten über verschiedene Work exportieren.
+
+00:22:09.360 --> 00:22:15.260
+Teams werden mit dem Sammeln von Beweisen und dem Abgleich von Datensätzen beauftragt, um Berichte zu erstellen, die bei Ankunft des Auditors bereits teilweise veraltet sind.
+
+00:22:15.820 --> 00:22:18.180
+Die Automatisierung durch Graph verkürzt diesen Zeitrahmen erheblich.
+
+00:22:18.580 --> 00:22:22.980
+Die gleiche Datenerfassung, für die ein Team manuell drei Wochen benötigt, läuft mittels Script-Abfragen in Stunden ab.
+
+00:22:23.400 --> 00:22:29.980
+Die Nachweise sind aktuell, die Berichte werden programmatisch generiert und das Audit-Paket existiert als reproduzierbares Artefakt, nicht als einmalige Kraftanstrengung.
+
+00:22:30.220 --> 00:22:31.760
+Die Purview-Integration erweitert dies noch an.
+
+00:22:32.620 --> 00:22:40.060
+Graph macht Compliance-Richtlinien, Kommunikationskonfiguration innerhalb von Risikosignalen und Datenlebenszyklus-Richtlinien über dieselbe konsistente API-Oberfläche zugänglich.
+
+00:22:40.640 --> 00:22:43.140
+Sie verwalten Compliance nicht mehr über fünf verschiedene Admin-Portale.
+
+00:22:43.140 --> 00:22:47.800
+Sie steuern alles über ein Datenmodell mit einheitlicher Authentifizierung und konsistenter programmatischer Kontrolle.
+
+00:22:48.320 --> 00:22:55.240
+Die Kontrolle über Datenresidenz und grenzüberschreitende Übertragungen ist für die meisten Organisationen wichtiger, als sie ahnen, bis sie inmitten einer behördlichen Prüfung stehen,
+
+00:22:55.640 --> 00:23:00.180
+bei der Speicherort, Datenfluss und die Kontrollmechanismen für diese Bewegung kraftgestützte Konfigurationen sind.
+
+00:23:00.900 --> 00:23:06.660
+Für multinationale Unternehmen, die unter der DSGVO der vertraglichen Anforderungen zur Datenresidenz agieren, ist eine programmatische Verifizierung unerlässlich.
+
+00:23:07.060 --> 00:23:09.940
+Es ist der Unterschied zwischen nachweisbarer und bloß angenommener Compliance.
+
+00:23:09.940 --> 00:23:14.980
+Die kontinuierliche Zugriffsbewertung CAE fügt eine Echtzeitdimension hinzu, die Audit-Protokolle allein nicht bieten können,
+
+00:23:15.040 --> 00:23:18.920
+wenn sich das Risikoniveau eines Benutzers ändert, etwa durch ein Passwort-Reset oder ein Passwort-Reset oder eine Standautomalie.
+
+00:23:19.540 --> 00:23:22.020
+CAE ermöglicht es, graphaktive Token sofort zu widerrufen.
+
+00:23:22.440 --> 00:23:24.140
+Sie müssen nicht auf den nächsten regulären Ablauf warten.
+
+00:23:24.480 --> 00:23:26.840
+Der Zugriff wird nicht erst im Nachhinein als unzulässig protokolliert.
+
+00:23:27.160 --> 00:23:29.220
+Er wird in dem Moment beendet, in dem das Risiko erkannt wird.
+
+00:23:29.580 --> 00:23:30.660
+Governance schafft das Fundament.
+
+00:23:31.480 --> 00:23:34.200
+Lassen Sie uns nun über die operativen Erkenntnisse sprechen, die Geschäftsentscheidung vor.
+
+00:23:34.200 --> 00:23:41.620
+Die meisten Organisationen messen ihre Microsoft 300-Full-Unvestig-Umgebung so, wie sie sie verwalten.
+
+00:23:42.060 --> 00:23:46.080
+Manuell, inkonsistent und nur dann, wenn eine Führungskraft eine Frage stellt, die eine Antwort erfordert.
+
+00:23:46.620 --> 00:23:48.480
+Ein Direktor möchte wissen, wie viele aktive Teams es gibt.
+
+00:23:48.940 --> 00:23:50.140
+Ein Auditor benötigt Lizenzzahlen.
+
+00:23:50.480 --> 00:23:52.760
+Ein CFO fragt, ob sich die E5-Investitionen tatsächlich auszahlt.
+
+00:23:53.200 --> 00:23:54.620
+Was danach passiert, ist kein Prozess.
+
+00:23:55.080 --> 00:23:55.700
+Es ist eine Hektik.
+
+00:23:55.700 --> 00:24:03.120
+Jemand öffnet ein Portal, klickt sich durch, exportiert eine Tabelle und sendet eine Zahl, die bereits falsch war, bevor sie überhaupt im Posteingang landete.
+
+00:24:03.620 --> 00:24:04.240
+Das ist kein Reporting.
+
+00:24:04.820 --> 00:24:05.540
+Das ist Archäologie.
+
+00:24:06.440 --> 00:24:08.040
+Kraftbasiertes Reporting ändert dieses Modell.
+
+00:24:08.580 --> 00:24:12.440
+Statt reaktiver Datenabfragen bauen Sie eine Infrastruktur zur kontinuierlichen Messung auf,
+
+00:24:12.580 --> 00:24:17.320
+in der geplante Abfragen automatisch laufen und Daten in Dashboards fließen, die sich ohne Ihr Zutun aktualisieren.
+
+00:24:17.760 --> 00:24:20.680
+Der Zustand Ihres Tenants ist nichts, was Sie bei Bedarf rekonstruieren müssen.
+
+00:24:21.100 --> 00:24:22.320
+Es ist etwas, das Sie in Echtzeit beobachten.
+
+00:24:22.960 --> 00:24:25.300
+Bei der Lizenznutzung macht sich dies am schnellsten bezahlt.
+
+00:24:25.300 --> 00:24:30.280
+Da Kraft zugewiesene Lizenzen, aktive Servicepläne und Nutzungssignale für jeden Workload offenlegt.
+
+00:24:31.140 --> 00:24:36.260
+Wenn Sie zugewiesene Lizenzen mit der tatsächlichen Produktaktivität abgleichen, zeigt sich ein bekanntes Muster.
+
+00:24:36.940 --> 00:24:42.420
+Zwischen 5 und 15 Prozent der Lizenzen in einem typischen Tenant sind Konten zugewiesen, die keinerlei nennenswerte Nutzung aufweisen.
+
+00:24:42.920 --> 00:24:43.880
+Das gemeinsam.
+
+00:24:44.240 --> 00:24:47.380
+Genutzte Konten, Dienstkonten mit E5-Lizenzen, deren Grund niemand mehr kennt.
+
+00:24:47.720 --> 00:24:51.360
+Oder ehemalige Mitarbeiter, deren Konten zwar deaktiviert, aber nie wirklich entfernt wurden.
+
+00:24:52.060 --> 00:24:53.960
+Jedes davon stellt Kosten ohne jeden Gegenwert dar.
+
+00:24:53.960 --> 00:24:59.800
+Automatisches Graph-Reporting macht dies kontinuierlich sichtbar nicht als einmaliges Projekt, sondern als laufendes, operatives Signal.
+
+00:25:00.800 --> 00:25:02.100
+Adoptionsmetriken bilden die strategische Ebene.
+
+00:25:02.480 --> 00:25:07.700
+Die Lizenznutzung zeigt Ihnen, ob ein Platz belegt ist, aber Adoptionsmetriken verraten Ihnen, ob dieser Platz auch wirklich produktiv genutzt wird.
+
+00:25:08.300 --> 00:25:12.740
+Sie können sehen, welche Workloads die Leute verwenden und welche Teams aufgehört haben, Teams zu nutzen, um wieder zu E-Mail zurückzukennen.
+
+00:25:12.740 --> 00:25:18.940
+Sie können SharePoint-Websites identifizieren, auf denen aktiv zusammengearbeitet wird, im Gegensatz zu solchen, die nur als Dokumentenfriedhöfe existieren.
+
+00:25:18.940 --> 00:25:24.820
+Die Nutzungsberichte API stellt diese Daten für Exchange, Teams, SharePoint, OneDrive und Viva Workloads bereit.
+
+00:25:24.820 --> 00:25:28.800
+Wenn Sie diese Daten in Power BI einspeisen, erhalten Sie Transparenz auf Management.
+
+00:25:29.120 --> 00:25:35.060
+Sie sehen endlich, ob Ihre Microsoft 365 Investition die Arbeitsweise der Organisation verändert oder nur Rechnungen erzeugt.
+
+00:25:35.660 --> 00:25:38.400
+Die Unterscheidung zwischen operativen und strategischen Kennzahlen ist hierbei wichtig.
+
+00:25:38.940 --> 00:25:43.740
+Operative Kennzahlen, wie gelöste Tickets oder Bereitstellungszeiten, zeigen Ihnen, wie effizient das IT-Team arbeitet.
+
+00:25:44.400 --> 00:25:49.640
+Strategische Kennzahlen, wie Lizenz, ROI und Governance-Abdeckung, zeigen, welchen Mehrwert das Unternehmen aus der Technologie zieht.
+
+00:25:50.220 --> 00:25:50.820
+Beides ist wichtig.
+
+00:25:51.460 --> 00:25:55.320
+Die meisten Berichte enden jedoch auf operativer Ebene, da dies das ist, was IT-Teams messen können.
+
+00:25:55.840 --> 00:26:00.140
+Die strategische Ebene erfordert graphbasiertes Reporting, das im Standardportal nie vorgesehen war.
+
+00:26:00.640 --> 00:26:02.560
+Die Messung der Ausgangsbasis ist die Grundvoraussetzung für Hörders.
+
+00:26:02.960 --> 00:26:05.660
+Sie können keine Verbesserungen nachweisen, wenn Sie nicht wissen, wo sie angefangen haben.
+
+00:26:06.020 --> 00:26:12.100
+Bevor Sie eine neue Automatisierung bereitstellen, müssen Sie den aktuellen Stand, die Zeit pro Aufgabe, die Fehlerrate und die Lizenzverschwendung messen.
+
+00:26:12.700 --> 00:26:14.600
+Nach der Bereitstellung messen Sie dieselben Dinge erneut.
+
+00:26:15.060 --> 00:26:16.220
+Diese Differenz ist Ihr Nachweis.
+
+00:26:16.640 --> 00:26:19.180
+Ohne die Ausgangsbasis haben Sie nur eine Geschichte, aber mit ihr haben Sie Beweise.
+
+00:26:19.940 --> 00:26:23.100
+Vierteljährliche Geschäftsberichte, die auf Graph-Daten basieren, rechtfertigen mehr als nur ein Budget.
+
+00:26:23.840 --> 00:26:24.740
+Sie verändern das Gespräch.
+
+00:26:25.420 --> 00:26:29.980
+Anstatt zu berichten, was die IT getan hat, berichten Sie, was das Unternehmen erreicht hat und wonach Risiken bestehen.
+
+00:26:30.480 --> 00:26:31.560
+Das ist eine ganz andere Art von Meeting.
+
+00:26:31.820 --> 00:26:35.860
+Das ist das Meeting, in dem IT-Führungskräfte zu strategischen Partner werden, anstatt nur Ticketverarbeiter zu sein.
+
+00:26:36.280 --> 00:26:37.400
+Reporting zeigt Ihnen, was passiert.
+
+00:26:38.440 --> 00:26:41.500
+Jetzt müssen wir über die Automatisierungsmuster sprechen, die tatsächlich Veränderungen bewirken.
+
+00:26:42.620 --> 00:26:45.760
+Polling vs. Data Abfragen vs. Webhooks. Die Grenze der Leistungsfähigkeit.
+
+00:26:45.760 --> 00:26:50.420
+Die meisten Automatisierungen scheitern nicht an der Logik, sondern an einem falschen Muster für den Datenabruf.
+
+00:26:51.320 --> 00:26:57.060
+Sie können ein technisch korrektes Skript schreiben, das bei großer Skalierung die Tenant-Performance zerstört, nur durch ein falsches Synchronisationsmodell.
+
+00:26:57.060 --> 00:27:04.020
+Dies ist die Lücke zwischen einer Automatisierung, die in einer Testumgebung funktioniert, und einer, die einen Produktiv-Tinder mit 50.000 Benutzern überlebt.
+
+00:27:04.660 --> 00:27:07.120
+Fangen wir mit Polling an. Da lasst die meisten Leute zuerst bauen.
+
+00:27:07.600 --> 00:27:10.060
+Polling bedeutet, dass Ihr Skript einen Endpunkt nach einem Zeitplan überprüft.
+
+00:27:10.660 --> 00:27:16.900
+Jede Stunde wacht das Skript auf, ruft den Graph-Endpunkt auf, ruft die vollständige Ergebnismenge ab und vergleicht sie mit dem alten Zustand.
+
+00:27:17.160 --> 00:27:20.560
+Es ist einfach zu verstehen, einfach zu implementieren und bei großer Skalierung völlig falsch.
+
+00:27:21.040 --> 00:27:21.700
+Aber hier liegt das Problem.
+
+00:27:22.120 --> 00:27:23.840
+Wenn sich nichts geändert hat, läuft das Polling trotzdem weiter.
+
+00:27:23.840 --> 00:27:27.920
+Es verbraucht weiterhin Ihr Anfragenkontingent und generiert API-Traffic gegen dieselben Endpunkte.
+
+00:27:28.400 --> 00:27:31.640
+In einem großen Tennis skaliert Polling linear mit der Größe des Unternehmens.
+
+00:27:32.620 --> 00:27:35.820
+Je mehr Benutzer und Geräte Sie haben, desto schwerwiegender wird jede einzelne Abfrage.
+
+00:27:36.320 --> 00:27:41.640
+Da Polling unabhängig von tatsächlichen Änderungen konstanten Datenverkehr erzeugt, ist es einer der Hauptauslöser für Graph-Drosselungen.
+
+00:27:42.380 --> 00:27:43.720
+Microsoft ist in diesem Punkt sehr direkt.
+
+00:27:44.540 --> 00:27:48.900
+Kontinuierliches Polling und wiederholte vollständige Scans führen eher zu einer Drosselung als jedes andere Zugriffsmuster.
+
+00:27:49.420 --> 00:27:52.560
+Wenn Ihre Automatisierung auf eine 429 Antwort stößt, ist Polling wahrscheinlich der Grund.
+
+00:27:52.560 --> 00:27:54.340
+Delta-Abfragen lösen diese Ineffizienz.
+
+00:27:54.860 --> 00:27:59.740
+Anstatt jedes Mal alles abzurufen, gibt eine Delta-Abfrage nur das zurück, was sich seit der letzten Synchronisierung geändert hat.
+
+00:28:00.080 --> 00:28:02.400
+Der erste Aufruf verstellt eine Basislinie und gibt einen Delta-Token.
+
+00:28:02.760 --> 00:28:06.800
+Jeder darauf folgende Aufruf verwendet dieses Token, um nur die Hinzufügungen, Änderungen und Löschungen abzurufen.
+
+00:28:07.460 --> 00:28:12.480
+In einem Tenant, in dem über Nacht drei Benutzer die Abteilung wechseln, werden drei Datensätze zurückgegeben, nicht 50.000.
+
+00:28:13.000 --> 00:28:16.340
+Die Anfrage ist kleiner, schneller und führt weitaus weniger wahrscheinlich zu einer Drosselung.
+
+00:28:17.100 --> 00:28:19.600
+Delta-Abfragen sind für Benutzergruppen, Geräte und Teams verfügbar.
+
+00:28:19.600 --> 00:28:25.920
+Wenn Sie eine Automatisierung zur Änderungsverfolgung aufbauen, sind Delta-Abfragen keine Optimierung, sondern die richtige Architektur, sondern die Richtektur.
+
+00:28:26.320 --> 00:28:28.480
+Webhooks und Änderungsbenachrichtigungen gehen noch einen Schritt weiter.
+
+00:28:29.120 --> 00:28:33.000
+Anstatt dass Ihr System Graph fragt, was sich geändert hat, teilt Graph Ihrem System mit, sobald etwas passiert.
+
+00:28:33.400 --> 00:28:35.940
+Ein Ereignis wird ausgelöst, Ihr Endpunkt erhält eine Benachrichtigung.
+
+00:28:36.200 --> 00:28:39.060
+Und Ihre Automatisierung läuft nur dann, wenn tatsächlich etwas zu verarbeiten ist.
+
+00:28:39.600 --> 00:28:41.120
+Dies ist eine ereignisgesteuerte Architektur.
+
+00:28:41.600 --> 00:28:45.600
+Sie eliminiert leere Arbeit, also Anfragen, die Kontingente verbrauchen und Last erzeugen, ohne Daten zurückzugeben.
+
+00:28:45.600 --> 00:28:49.560
+In der Realität erfordern Webhooks jedoch mehr technischen Vorabaufwand.
+
+00:28:49.960 --> 00:28:51.860
+Ihr Benachrichtigungsendpunkt muss öffentlich erreichbar sein.
+
+00:28:52.180 --> 00:28:56.260
+Er muss Validierungsabfragen verarbeiten und die Wiederholungslogik bei verpassten Zustellungen verwalten.
+
+00:28:57.500 --> 00:29:01.520
+Abonnementverlängerungen sind eine häufige Fehlerquelle, die dazu führt, dass diese Systeme unbemerkt ausfallen.
+
+00:29:02.080 --> 00:29:07.580
+Wenn Ihr Webhook-Abonnement abläuft und Sie es nicht verlängern, sendet Graph keine Benachrichtigungen mehr und Ihre Automatisierung reagiert nicht mehr.
+
+00:29:08.220 --> 00:29:09.220
+Ich will wieder eine Fehlermeldung rein.
+
+00:29:09.220 --> 00:29:13.660
+Sie müssen die Abonnementverlängerung von Anfang an in Ihre Überwachung integrieren, wenn Sie auf Drosselung stoßen.
+
+00:29:13.740 --> 00:29:15.220
+Und das werden Sie irgendwann. Dann gibt es nur eine Lösung.
+
+00:29:15.720 --> 00:29:17.300
+Die einzige Antwort ist ein exponentielles Bekauf.
+
+00:29:17.620 --> 00:29:18.980
+Sie müssen den Reach-After-Header respektieren.
+
+00:29:19.440 --> 00:29:23.120
+Graph gibt diesen Header zurück, um Ihnen genau mitzuteilen, wie lange Sie warten müssen, bevor Sie es erneut versuchen.
+
+00:29:23.680 --> 00:29:28.480
+Wenn Sie ihn ignorieren und sofort einen erneuten Versuch unternehmen, zählt Ihre nächste Anfrage gegen dasselbe Kontingent, das gerade erschöpft war.
+
+00:29:28.620 --> 00:29:29.760
+Sofort die Wiederholungsversuche helfen.
+
+00:29:30.200 --> 00:29:30.820
+Sie machen es schon noch schlimmer.
+
+00:29:31.200 --> 00:29:32.980
+Sie können auch einen Noisy-Neighbor-Effekt erzeugen.
+
+00:29:32.980 --> 00:29:38.720
+Dabei erhöht das aggressive Wiederholungsverhalten eines Teams den Drosselungsdruck für alle anderen, die sich diese Dienstlimits teilen.
+
+00:29:39.300 --> 00:29:41.560
+Disziplin bei der Paginierung runde das Leistungsbild ab.
+
+00:29:42.240 --> 00:29:48.280
+Das Aufteilen großer Ergebnismengen in kleinere Seiten reduziert die Größe einzelner Antworten und hält jede Anfrage innerhalb der Grenzwerte.
+
+00:29:49.220 --> 00:29:54.860
+Kleine Datenblöcke wirken vielleicht sicherer, beeinträchtigen aber den Durchsatz bei Skalierung, da sie mehr Roundtrips und Overhead erzeugen.
+
+00:29:54.860 --> 00:30:00.100
+Da Sie müssen die Seitengröße an Ihre tatsächlichen Daten anpassen und die Ergebnisse messen, bevor Sie Annahmen treffen.
+
+00:30:00.100 --> 00:30:03.900
+Das Problem der Berechtigungsschulden, warum Co-Pilot Implementierung entscheidet.
+
+00:30:04.480 --> 00:30:06.380
+Hier ist das Gespräch, dass der den Vorstandsetagen geführt wird.
+
+00:30:06.900 --> 00:30:08.100
+Eine Führungskraft genehmigt Co-Pilot.
+
+00:30:08.520 --> 00:30:09.740
+Die IT stellt die Lizenzen bereit.
+
+00:30:10.280 --> 00:30:11.440
+Benutzer beginnt mit den ersten Punkten.
+
+00:30:12.100 --> 00:30:13.060
+Und dann passiert ein Fehler.
+
+00:30:13.780 --> 00:30:17.680
+Co-Pilot zeigt einem Mitarbeiter eine vertrauliche Gehaltstabelle, die er nie hätte sehen dürfen.
+
+00:30:18.440 --> 00:30:21.860
+Es fasst ein Dokument einer eingestellten Übernahme zusammen, das nie eingeschränkt wurde.
+
+00:30:22.500 --> 00:30:26.760
+Es findet Inhalte auf einer SharePoint-Seite von vor drei Jahren, die noch Standardberechtigungen haben.
+
+00:30:27.180 --> 00:30:28.300
+Die Bereitstellung wird pausiert.
+
+00:30:28.800 --> 00:30:29.740
+Der Vorfall wird eskaliert.
+
+00:30:30.480 --> 00:30:31.900
+Und jeder stellt dieselbe falsche Frage.
+
+00:30:32.660 --> 00:30:33.440
+Was hat Co-Pilot getan?
+
+00:30:34.080 --> 00:30:35.040
+Co-Pilot hat gar nichts getan.
+
+00:30:35.400 --> 00:30:36.980
+Es hat genau so funktioniert, wie es entworfen wurde.
+
+00:30:37.380 --> 00:30:39.280
+Das Problem existierte lange, bevor die KI kam.
+
+00:30:40.200 --> 00:30:44.520
+Berechtigungsschulden sind die Ansammlung von Zugriffen, die pauschal gewährt, nie überprüft und nie bereinigt wurden.
+
+00:30:44.940 --> 00:30:46.400
+Die bauen sich über Jahre hinweg stillschweigend auf.
+
+00:30:46.820 --> 00:30:51.700
+Vielleicht wurde eine SharePoint-Seite mit einer jeder Mitgliedschaft erstellt, weil das schneller ging, als eine korrekte Zielgruppe zu definieren.
+
+00:30:51.700 --> 00:30:56.080
+Oder ein Teams-Kanal wurde für die gesamte Organisation sichtbar gemacht, weil der Besitzer die Einstellung nicht verstand.
+
+00:30:56.520 --> 00:30:58.120
+Freigabelinks werden erstellt und dann vergessen.
+
+00:30:58.120 --> 00:31:01.360
+Gruppen behalten veraltete Mitgliedschaften aus Projekten, die vor zwei Jahren endeten.
+
+00:31:01.360 --> 00:31:05.080
+Nichts davon fühlte sich vorher wie ein Problem an, weil Menschen wissen mussten, wo sie suchen sollten.
+
+00:31:05.440 --> 00:31:07.860
+Inhalte, die technisch zugänglich waren, waren in der Praxis verborgen.
+
+00:31:08.540 --> 00:31:09.840
+Co-Pilot beseitigt diese Verborgenheit.
+
+00:31:11.100 --> 00:31:15.600
+Anfragen in natürlicher Sprache scheren sich nicht um organisatorische Konventionen oder darum, wo Dinge eigentlich sein sollten.
+
+00:31:16.140 --> 00:31:20.700
+Ein Benutzer, der eine Zusammenfassung der Führungskräftekommunikation anfordert, muss nicht wissen, welche Bibliothek diese Dateien enthält.
+
+00:31:21.000 --> 00:31:21.660
+Co-Pilot findet sie.
+
+00:31:21.660 --> 00:31:24.080
+Wenn die Berechtigung es zulassen, zeigt Co-Pilot sie an.
+
+00:31:25.260 --> 00:31:32.980
+Die Inhalte, die technisch zugänglich waren, von denen aber niemand wusste, werden sofort für jeden mit einer Lizenz und genügend Neugier auffindbar.
+
+00:31:33.780 --> 00:31:35.860
+Microsofts eigene Sicherheitsrichtlinien sind diesbezüglich ein.
+
+00:31:36.260 --> 00:31:37.940
+Co-Pilot ist kein Tool, das die Sicherheit gefährdet.
+
+00:31:38.480 --> 00:31:40.980
+Es ist ein Tool, das offenlegt, wo ihre Sicherheit bereits lückenhaft war.
+
+00:31:41.460 --> 00:31:42.740
+Die übermäßige Freigabe war schon mal wahr.
+
+00:31:43.080 --> 00:31:44.280
+Co-Pilot hat sie nur folgendreich gemacht.
+
+00:31:44.280 --> 00:31:48.700
+Um dies zu beheben, benötigen sie die Data Access Governance Berichte in SharePoint Advanced Management.
+
+00:31:49.260 --> 00:31:50.780
+Dies sind die Diagnose-Tools für das Problem.
+
+00:31:51.480 --> 00:31:57.760
+Sie identifizieren Websites, die mit jedem geteilt wurden, Seiten mit umfassenden anonymen Links und Bereiche, in denen Berechtigungen von ihrer Richtlinie abweichen.
+
+00:31:58.560 --> 00:32:01.000
+Das Ausführen dieser Berichte von der Bereitstellung von Co-Pilot ist keine Option.
+
+00:32:01.460 --> 00:32:02.400
+Es ist die Grundvoraussetzung.
+
+00:32:03.080 --> 00:32:06.960
+Die Ergebnisse zeigen ihnen genau, wo das Risiko konzentriert ist und wo sie zuerst ansetzen sollten.
+
+00:32:07.500 --> 00:32:10.440
+Für große Unternehmen dauert diese Bereinigung in der Regel vier bis acht Wochen.
+
+00:32:10.440 --> 00:32:14.620
+Die technischen Lösungen sind einfach, aber der Umfang ist gewaltig und die Zuständigkeiten sind weit verstreut.
+
+00:32:15.680 --> 00:32:22.800
+Datenverantwortliche müssen gefunden, Inhalte neu klassifiziert und Zugriffsstrukturen auf Basis des Lease-Privilege-Prinzips neu aufgebaut werden, statt sie nur punktuell zu flicken.
+
+00:32:23.620 --> 00:32:27.200
+Grafgestützte Berechtigungsprüfungen machen dies durch die Automatisierung der Erkennungsphase handhaben.
+
+00:32:27.460 --> 00:32:33.640
+Sie identifizieren Mitgliedschaftskonfigurationen und aktive Links, damit sich ihr Team auf Entscheidungen konzentrieren kann, statt nur Daten zu sammeln, statt nur Daten zu sammeln.
+
+00:32:34.080 --> 00:32:37.160
+Der Kontrast zwischen Organisationen, die diese Arbeit leisten und denen, die sie auslassen, ist ihr Klatter.
+
+00:32:37.500 --> 00:32:40.300
+Unternehmen streng Berechtigungen verzeichnen sofortige Produktivitätssteigerungen.
+
+00:32:40.580 --> 00:32:41.900
+Die Zeit für das Entwerfen von E-Mails sind.
+
+00:32:42.860 --> 00:32:43.980
+Besprechungszusammenfassungen kommen ohne Aufforderung.
+
+00:32:44.340 --> 00:32:45.680
+Die Dokumentensuche wird zum Dialog.
+
+00:32:46.260 --> 00:32:48.900
+Das Tool funktioniert, weil die zugrunde liegenden Daten ordnungsgemäß verwaltet werden.
+
+00:32:49.640 --> 00:32:53.700
+Organisationen, die das Audit auslassen, sind damit beschäftigt, Vorfälle zu bewältigen, statt einen Mehrwert zu schaffen.
+
+00:32:54.460 --> 00:32:55.820
+Und die Kosten für diese Verzögerung summieren sie.
+
+00:32:56.140 --> 00:33:01.160
+Jede Woche, in der Berechtigungsschulden bestehen, ist eine weitere Woche, in der die Implementierung blockiert ist und der ROI hypothetisch bleibt.
+
+00:33:01.700 --> 00:33:02.840
+Berechtigungsschulden sind ein strukturelles Punkt.
+
+00:33:03.220 --> 00:33:05.480
+Lassen Sie uns über die Architekturmuster sprechen, die dies verhindern.
+
+00:33:06.660 --> 00:33:09.560
+Policy as Code, das Betriebssystem für die Unternehmensführung.
+
+00:33:09.560 --> 00:33:12.680
+Es gibt einen bezeichnenden Unterschied zwischen zwei Arten von Organisationen.
+
+00:33:12.860 --> 00:33:14.380
+Die erste besitzt ein Governance-Richtlinien-Dokument.
+
+00:33:14.780 --> 00:33:15.780
+Es ist 50 Seiten lang.
+
+00:33:16.100 --> 00:33:18.300
+Es wurde von der Rechtsabteilung geprüft und vom SISU genehmigt.
+
+00:33:18.960 --> 00:33:22.580
+Es liegt auf einer SharePoint-Seite, wird einmal im Jahr aktualisiert und von fast niemandem gelesen.
+
+00:33:24.140 --> 00:33:27.080
+Die zweite Organisation hat Governance-Richtlinien, die als Code ausgeführt werden.
+
+00:33:27.460 --> 00:33:28.640
+Sie sind in einem Repository versioniert.
+
+00:33:28.900 --> 00:33:30.380
+Sie werden in einer Staging-Umgebung getestet.
+
+00:33:30.820 --> 00:33:34.820
+Sie werden über eine Pipeline bereitgestellt und ab dem Moment ihres Live-Gangs automatisch durchgesetzt.
+
+00:33:34.820 --> 00:33:37.540
+Nur eine dieser Organisationen besitzt tatsächlich eine Governance.
+
+00:33:37.740 --> 00:33:38.780
+Die erste hatte Dokumentation.
+
+00:33:39.300 --> 00:33:40.340
+Die zweite eine Infrastruktur.
+
+00:33:40.960 --> 00:33:45.140
+Policy as Code wendet Software-Engineering-Prinzipien auf ihr Microsoft 365-Setup an.
+
+00:33:46.500 --> 00:33:49.220
+Namenskonventionen, Aufbewahrungspläne und DEP-Regeln sind nicht mehr nur Einstellungen,
+
+00:33:49.300 --> 00:33:50.560
+die jemand in einem Portal angeklickt hat.
+
+00:33:51.120 --> 00:33:53.820
+Sie existieren als Skripte, die genau definieren, wie der Mandant aussehen soll.
+
+00:33:54.220 --> 00:33:54.980
+Das Skript wird ausgeführt.
+
+00:33:55.220 --> 00:33:56.220
+Die Konfiguration existiert.
+
+00:33:56.660 --> 00:33:57.580
+Das Skript wird erneut ausgeführt.
+
+00:33:57.900 --> 00:33:59.180
+Die Konfiguration wird validiert.
+
+00:33:59.180 --> 00:34:02.620
+Wenn jemand manuell eine Einstellung ändert und den Standardprozess umgeht,
+
+00:34:02.740 --> 00:34:04.860
+erkennt die nächste Pipeline-Ausführung diese Abweichungen.
+
+00:34:05.360 --> 00:34:08.240
+Sie alarmiert entweder das Team oder korrigiert die Einstellung automatisch.
+
+00:34:08.800 --> 00:34:12.420
+Diese Erkennung von Abweichungen unterscheidet Policy as Code von der bloßen Verwendung einiger Skripte.
+
+00:34:13.640 --> 00:34:16.020
+Konfigurationsabweichungen gehören zu den am meisten ignorierten Risiken im Unternehmen.
+
+00:34:16.560 --> 00:34:18.960
+Eine Einstellung wird für eine schnelle Lösung geändert und nie wieder zurückgezogen.
+
+00:34:19.580 --> 00:34:22.780
+Eine Ausnahme wird während eines Vorfalls gewährt und wird standardmäßig dauerhaft.
+
+00:34:23.300 --> 00:34:24.820
+Manuelle Abweichungen bauen sich stillschweigend auf.
+
+00:34:24.960 --> 00:34:28.080
+Der einzige Weg, sie ohne Code zu finden, ist eine vollständige manuelle Prüfung,
+
+00:34:28.080 --> 00:34:29.400
+die, wie wir wissen, Wochen dauert.
+
+00:34:30.060 --> 00:34:32.420
+Mit kodierten Richtlinien wird jede Abweichung täglich erkannt.
+
+00:34:33.040 --> 00:34:37.700
+Ihre Pipeline läuft jede Nacht und vergleicht den Ist-Zustand des Tenants mit dem von ihnen gewünschten Soll-Zustand.
+
+00:34:38.300 --> 00:34:41.000
+Jede Abweichung erzeugt einen Bericht oder eine automatische Korrektur.
+
+00:34:41.460 --> 00:34:43.820
+Der Tenant driftet nicht über Monate hinweg, bevor es jemand bemerkt.
+
+00:34:44.160 --> 00:34:46.260
+Er driftet nur für Stunden, bis die Automatisierung ist erkennt.
+
+00:34:47.160 --> 00:34:49.980
+CIC-D-Pipelines bringen zudem etwas ein, das der Governance immer fehlte.
+
+00:34:50.240 --> 00:34:50.560
+Tests.
+
+00:34:51.880 --> 00:34:55.340
+Wenn Sie eine neue DLP-Regel oder eine Änderung beim bedingten Zugriff vorschlagen,
+
+00:34:55.340 --> 00:34:58.780
+validiert die Pipeline dies in einer Testumgebung, bevor sie die Produktionsumgebung erreicht.
+
+00:34:59.320 --> 00:35:01.580
+Die Änderung wird mit derselben Sorgfalt geprüft und zusammengeführt,
+
+00:35:01.660 --> 00:35:03.240
+die ein Software-Team für ein Code-Release aufwendet.
+
+00:35:04.320 --> 00:35:05.800
+Richtlinienänderungen, die tausende Nutzer blockieren könnten,
+
+00:35:05.880 --> 00:35:08.140
+gelangen nicht mehr direkt aus dem Kopf eines Administrators in die Produktion.
+
+00:35:08.620 --> 00:35:10.160
+Sie durchlaufen zuerst eine Qualitätsprüfung.
+
+00:35:10.480 --> 00:35:12.900
+Dieses Modell bietet Ihnen zudem eine deterministische Rollback-Funktion.
+
+00:35:13.520 --> 00:35:15.380
+Wenn eine Richtlinienänderung ein Problem verursacht,
+
+00:35:15.380 --> 00:35:18.200
+kehren Sie einfach zur vorherigen Version im Repository zurück und führen die Pipeline aus.
+
+00:35:18.620 --> 00:35:20.160
+Der vorherige Zustand wird sofort wiederhergestellt.
+
+00:35:20.160 --> 00:35:22.000
+Es ist keine manuelle Rekonstruktion erforderlich.
+
+00:35:22.460 --> 00:35:24.620
+Sie müssen nicht versuchen, sich zu erinnern, wie die Einstellung früher war.
+
+00:35:25.040 --> 00:35:26.060
+Der Visionsverlauf ist direkt verfügbar.
+
+00:35:26.980 --> 00:35:30.640
+Der ROI für Policy as Code ist in regulierten Branchen am höchsten, gilt aber für alle.
+
+00:35:31.680 --> 00:35:35.240
+Sie erhalten weniger Audit-Beanstandungen, da Ihre Konfigurationen konsistent und verifiziert sind.
+
+00:35:35.700 --> 00:35:36.940
+Sie erzielen eine schnellere Behebung,
+
+00:35:37.160 --> 00:35:39.780
+da Korrekturen über die Pipeline statt durch manuelle Klicks bereitgestellt werden.
+
+00:35:39.900 --> 00:35:43.260
+Sie erhalten zudem prüfbereite Dokumentationen als Nebenprodukt des Prozesses.
+
+00:35:43.740 --> 00:35:47.640
+Ihr Repository-Verlauf ist der Nachweis darüber, was geändert wurde, wer es genehmigte und wann es geschah.
+
+00:35:47.640 --> 00:35:50.560
+Dieser Nachweis existiert in einer portalverwaltenden Umgebung nicht,
+
+00:35:50.760 --> 00:35:53.260
+es sei denn, jemand protokolliert jeden Klick, was niemand wirklich tut.
+
+00:35:53.800 --> 00:35:54.860
+Der kulturelle Wandel hier ist real.
+
+00:35:55.360 --> 00:35:57.940
+Governance wie Software zu behandeln, bedeutet sie auch, wie Software zu verantworten.
+
+00:35:58.200 --> 00:36:00.800
+Dies erfordert Versionskontrolle, Code-Reviews und Disziplin bei der Bereitstellung.
+
+00:36:01.480 --> 00:36:03.880
+Für IT-Teams, die an eine portalbasierte Verwaltung gewöhnt sind,
+
+00:36:04.000 --> 00:36:06.180
+kann dies wie Over-Engineering wirken, ist es aber nicht.
+
+00:36:06.680 --> 00:36:09.460
+Äh, es ist der Unterschied zwischen einer Governance, die skaliert,
+
+00:36:09.820 --> 00:36:11.480
+und einer, die bei Problemen sofort bricht.
+
+00:36:12.100 --> 00:36:14.100
+Policy as Coder setzt nicht das menschliche Urteil zwar mit.
+
+00:36:14.100 --> 00:36:16.980
+Entscheidungen müssen weiterhin von Personen getroffen werden, die das Geschäft verstehen.
+
+00:36:17.520 --> 00:36:20.320
+Was es ersetzt, ist die Lücke zwischen der Entscheidung, dass etwas gelten soll,
+
+00:36:20.420 --> 00:36:22.060
+und der Sicherstellung, dass es tatsächlich so ist.
+
+00:36:22.420 --> 00:36:23.840
+Policy as Coder ist die Infrastruktur eben.
+
+00:36:24.280 --> 00:36:26.600
+Lassen Sie uns nun über Automatisierungsmuster sprechen, die tatsächlich funktionieren.
+
+00:36:27.260 --> 00:36:30.100
+Das idempotente Prinzip, Skripte, die sicher wiederholt ausgeführt werden können.
+
+00:36:30.680 --> 00:36:32.080
+Policy as Coder ist ihr Rahmenwerk.
+
+00:36:32.560 --> 00:36:34.380
+Aber Idempotenz ist die technische Disziplin.
+
+00:36:35.320 --> 00:36:38.440
+Sie macht ein Skript sicher genug, um es auszuführen, ohne es ständig zu überwachen.
+
+00:36:39.400 --> 00:36:40.080
+Das Konzept ist simpel.
+
+00:36:40.660 --> 00:36:44.500
+Ein idempotentes Skript liefert exakt dasselbe Ergebnis, egal ob Sie es einmal oder mehrmals ausführen.
+
+00:36:44.980 --> 00:36:46.640
+Der erste Durchlauf baut den gewünschten Zustand auf.
+
+00:36:47.020 --> 00:36:50.840
+Jeder weitere Durchlauf bestätigt lediglich, dass der Status noch besteht und wird dann unauffällig beendet.
+
+00:36:51.280 --> 00:36:51.860
+Kein Nebeneffekt.
+
+00:36:52.020 --> 00:36:55.120
+Sie erhalten keine doppelten Lizenzzuweisungen.
+
+00:36:55.520 --> 00:36:57.560
+Sie sehen nicht, dass dieselbe Person zweier einer Gruppe hinzugefügt wird.
+
+00:36:57.880 --> 00:36:59.360
+Das Skript interessiert sich nicht für seine eigene Story.
+
+00:36:59.580 --> 00:37:04.720
+Sie achtet nur darauf, was jetzt wahr ist, vergleicht dies mit dem Sollzustand und reagiert nur auf die Differenz zwischen beidem.
+
+00:37:05.460 --> 00:37:07.200
+Im Graph PowerShell ist es musste immer dasselbe.
+
+00:37:07.200 --> 00:37:10.300
+Sie verwenden Get-Ed-User immer, bevor Sie überhaupt New-Ed-User anfassen.
+
+00:37:10.880 --> 00:37:13.140
+Sie prüfen, ob der Benutzer existiert, bevor Sie versuchen, ihn zu erstellen.
+
+00:37:13.580 --> 00:37:16.140
+Sie überprüfen die Gruppenzugehörigkeit, bevor Sie versuchen, sie hinzuzufügen.
+
+00:37:16.480 --> 00:37:18.940
+Sie bestätigen, dass die Lizenz vorhanden ist, bevor Sie versuchen, sie zu vergeben.
+
+00:37:19.320 --> 00:37:22.800
+Wenn die Bedingung bereits erfüllt ist, überspringen Sie die Aktion und protokollieren, dass Sie sie übersprungen haben.
+
+00:37:23.060 --> 00:37:25.740
+Wenn sie nicht erfüllt ist, führen Sie die Aktion aus und protokollieren, was Sie getan haben.
+
+00:37:26.120 --> 00:37:27.820
+Diese Unterscheidung in Ihren Protokollen ist tatsächlich wichtig.
+
+00:37:28.480 --> 00:37:33.600
+Bereits vorhanden, übersprungen und nicht vorhanden erstellt sind zwei sehr verschiedene Dinge.
+
+00:37:33.600 --> 00:37:36.660
+Sie zeigen Ihnen, wie Ihre Pipeline im Laufe der Zeit tatsächlich arbeitet.
+
+00:37:37.300 --> 00:37:38.640
+Dieser Wandel verändert Ihre Arbeitsweise.
+
+00:37:39.140 --> 00:37:41.600
+Er ermöglicht geplante Automatisierung ohne manuelle Überwachung.
+
+00:37:42.120 --> 00:37:44.720
+Ein Bereitstellungskript, das jede Nacht läuft, braucht keine menschliche Aufsicht,
+
+00:37:44.800 --> 00:37:46.540
+da es durch erneutes Ausführen nichts verschlechtern kann.
+
+00:37:47.280 --> 00:37:51.140
+Wenn der Lauf am Montag erfolgreich war, findet der Lauf am Dienstag alles am richtigen Platz vor und ist sofort fertig.
+
+00:37:51.140 --> 00:37:54.300
+Wenn der Lauf am Montag jedoch ein Netzwerk-Timeout oder eine Drosselung hatte,
+
+00:37:54.480 --> 00:37:57.000
+macht der Lauf am Dienstag genau dort weiter, wo der Letzte aufgehört hat.
+
+00:37:57.480 --> 00:37:58.120
+Es beendet die Arbeit.
+
+00:37:59.000 --> 00:38:01.940
+Der Endzustand ist korrekt, egal wie oft die Verbindung unterbrochen wurde.
+
+00:38:02.800 --> 00:38:04.860
+Die Fehlerbehandlung erfordert hier eine besondere Disziplin.
+
+00:38:05.560 --> 00:38:08.580
+Sie müssen unterscheiden zwischen dies wurde bereits erledigt und dies ist fehlgeschlagen.
+
+00:38:09.240 --> 00:38:10.540
+Auf Code-Ebene sehen Sie ähnlich aus.
+
+00:38:11.160 --> 00:38:15.300
+Keines von beiden führt zu einer neuen Aktion, aber operativ sind sie Gegenteile.
+
+00:38:15.300 --> 00:38:18.580
+Ein Konto, das bereits existiert, ist ein Erfolg.
+
+00:38:19.460 --> 00:38:23.180
+Eine Kontoerstellung, die einen 403-Fehler auslöst, ist ein Fehler, den sich ein Mensch ansehen muss.
+
+00:38:23.640 --> 00:38:26.020
+Wenn Sie diese in einen einzigen Überspringpfad zusammenfassen,
+
+00:38:26.100 --> 00:38:28.400
+verstecken Sie echte Fehler im erwarteten Verhalten und Verhalten.
+
+00:38:28.820 --> 00:38:30.100
+Dann gibt es noch die Behandlung von Teilfehlern.
+
+00:38:30.580 --> 00:38:34.760
+Wenn Sie 1000 Benutzer verarbeiten und Benutzer 400 aufgrund eines fehlenden Attributs fehlschlägt,
+
+00:38:35.040 --> 00:38:36.020
+sollte das Skript nicht stoppen.
+
+00:38:36.260 --> 00:38:39.780
+Es sollte den Fehler protokollierend zu Benutzer 401 weitergehen und den Lauf beenden.
+
+00:38:41.970 --> 00:38:45.110
+Am Ende verrät Ihnen Ihr Fehlerprotokoll genau, welche Datensätze korrigiert werden müssen.
+
+00:38:45.110 --> 00:38:49.470
+Die 990-Benutzer, bei denen es geklappt hat, sollten nicht auf den einen warten müssen, bei dem es nicht geklappt hat.
+
+00:38:49.950 --> 00:38:51.290
+Schließlich benötigen Sie Sicherheitslimits.
+
+00:38:51.550 --> 00:38:55.130
+Wenn ein Skript destruktive Aktionen ausführt, wie das Löschen von Konten oder das Entziehen von Lizenzen,
+
+00:38:55.190 --> 00:38:57.330
+muss es eine harte Obergrenze für die Änderung pro Durchlauf geben.
+
+00:38:57.930 --> 00:39:03.110
+Ein Skript zur Deaktivierung inaktiver Konten sollte niemals mehr als einen kleinen Prozentsatz Ihrer Benutzer in einem einzigen Lauf erfassen.
+
+00:39:03.570 --> 00:39:04.970
+Dabei spielt es keine Rolle, was die Abfrage besagt.
+
+00:39:05.350 --> 00:39:07.010
+Dieses Limit dient dazu, logische Fehler abzufangen.
+
+00:39:07.410 --> 00:39:10.030
+Es verhindert den Filterfehler, bei dem jeder plötzlich als inaktiv erscheint.
+
+00:39:10.430 --> 00:39:11.950
+Die Obergrenze stoppt nicht Ihre Automatisierung.
+
+00:39:11.950 --> 00:39:13.590
+Sie stoppt ein Automatisierungsdesaster.
+
+00:39:13.990 --> 00:39:15.010
+Indempotenz ist eine Disziplin.
+
+00:39:16.130 --> 00:39:18.450
+Lassen Sie uns nun betrachten, wo sich das in der Praxis wirklich auszahlt.
+
+00:39:18.890 --> 00:39:19.890
+Automatisierung, die sich bezahlt macht.
+
+00:39:20.610 --> 00:39:21.110
+Werfallstudien.
+
+00:39:21.770 --> 00:39:23.130
+Theorie ist gut, aber Zahlen sind besser.
+
+00:39:24.450 --> 00:39:28.530
+Betrachten wir drei Organisationen, die ihre Automatisierung auf Graph aufgebaut und die Auswirkungen gemessen haben.
+
+00:39:28.990 --> 00:39:31.670
+Zuerst ein globaler Hersteller mit 20.000 Werkstablets.
+
+00:39:31.670 --> 00:39:38.750
+Vor der Automatisierung brauchte jedes Gerät eine manuelle Einrichtung, ein Techniker, ein Ticket und eine physische Checkliste.
+
+00:39:40.030 --> 00:39:42.590
+In dieser Größenordnung war das Gerätemanagement kein IT-Job mehr.
+
+00:39:43.290 --> 00:39:44.670
+Es war ein riesiger logistischer Albtraum.
+
+00:39:45.270 --> 00:39:48.070
+Sie stellten auf Zero-Touch-Enrollment mit Intune und der Graph API um.
+
+00:39:48.910 --> 00:39:52.570
+Sie nutzten PowerShell-Skripte für die Konfiguration, die Apps und die Compliance-Berichte.
+
+00:39:53.330 --> 00:39:55.150
+Kein einziger Mitarbeiter musste die Geräte anfassen.
+
+00:39:55.590 --> 00:39:56.530
+Die Ergebnisse waren gewaltig.
+
+00:39:57.390 --> 00:39:59.930
+90 Prozent ihrer Verwaltungsaufgaben sind jetzt vollständig automatisiert.
+
+00:39:59.930 --> 00:40:02.510
+Sie haben jedes Jahr 15.000 Arbeitsstunden eingespart.
+
+00:40:03.070 --> 00:40:05.550
+Das ist seit die früheren manuellen Setups und Fehlerbehebungen verschwanden.
+
+00:40:06.350 --> 00:40:10.950
+Schwachstellen sanken um 65 Prozent, weil die Skripte das Patchen nicht vergaßen, wie es Menschen tun.
+
+00:40:11.670 --> 00:40:15.130
+Und die Prüfungsvorbereitung wurde von drei Wochen Stress auf zwei Tage Knöpfchen drücken reduziert.
+
+00:40:15.870 --> 00:40:17.750
+Die Beweiserhebung war nur noch ein geplantes Skript.
+
+00:40:18.370 --> 00:40:19.250
+Der Unterschied lag nicht an den Tools.
+
+00:40:19.690 --> 00:40:23.550
+Es war die Behandlung des Gerätemanagements als programmierbares System statt als Liste von Aufgaben.
+
+00:40:23.810 --> 00:40:24.950
+Die Skripte waren idempotent.
+
+00:40:25.430 --> 00:40:26.410
+Die Pipelines waren versioniert.
+
+00:40:26.810 --> 00:40:27.690
+Die Ergebnisse ungemessen.
+
+00:40:27.870 --> 00:40:29.290
+Deshalb hielten die Zahlen auch stand.
+
+00:40:29.930 --> 00:40:33.750
+Der zweite Fall ist ein Finanzunternehmen mit einem Problem, das die meisten von Ihnen wahrscheinlich kennen, wahrscheinlich kennen.
+
+00:40:34.470 --> 00:40:36.790
+Lizenzen lagen auf Konten, die seit Monaten nicht mehr genutzt wurden.
+
+00:40:37.430 --> 00:40:39.230
+Dienstkonten hielten eh fünf Lizenzen ohne jeden Grund.
+
+00:40:39.770 --> 00:40:42.270
+Mitarbeiter wechselten die Rollen, behielten aber ihre alten, teuren Lizenzen.
+
+00:40:42.670 --> 00:40:45.350
+Bei dieser Größenordnung blieb diese Verschwendung bei einer manuellen Prüfung umgemerkt.
+
+00:40:45.790 --> 00:40:47.610
+Sie erstellten ein graphgestütztes Optimierungsskript.
+
+00:40:48.170 --> 00:40:52.030
+Es glich zugewiesene Lizenzen mit tatsächlichen Nutzungssignalen aus der Reporting-API ab.
+
+00:40:52.030 --> 00:40:55.950
+Wenn ein Konto 90 Tage lang keine Logins oder Aktivitäten aufwies, wurde es markiert.
+
+00:40:56.390 --> 00:40:57.590
+Die Sitze erhielten eine Benachrichtigung.
+
+00:40:58.130 --> 00:41:00.210
+Lizenzen wurden nach einer Prüfphase zurückgefordert.
+
+00:41:00.750 --> 00:41:03.850
+Und da das Skript weiter lief, konnte sich die Verschwendung nicht unbemerkt wieder aufbauen.
+
+00:41:04.330 --> 00:41:09.050
+Das Ergebnis war eine Rückgewinnung der Lizenzkosten von etwa 15 Prozent für ein Unternehmen mit tausenden Arbeitsplätzen.
+
+00:41:09.490 --> 00:41:11.310
+Das sind Einsparungen in sechsstelliger Höhe jedes Einzelne.
+
+00:41:11.570 --> 00:41:13.890
+Die Automatisierung hat sich in weniger als zwölf Monaten amortisiert.
+
+00:41:13.890 --> 00:41:15.570
+Die Skripte waren nicht einmal besonders komplex.
+
+00:41:16.070 --> 00:41:18.650
+Das Problem war lediglich weit verbreitet und die Lösung lief ununterbrochen.
+
+00:41:19.170 --> 00:41:24.630
+Der dritte Fall ist eine Versicherung, die Coopilot einführen wollte, aber sie taten etwas Kluges, bevor sie eine einzige Lizenz vergaben.
+
+00:41:25.590 --> 00:41:27.570
+Sie führten vier Wochen lang ein Audit zur Datenbereitschaft durch.
+
+00:41:27.990 --> 00:41:30.890
+Sie nutzten Graph, um Berechtigungen in SharePoint und OneDrive zu prüfen.
+
+00:41:31.450 --> 00:41:34.330
+Sie erstellten Governance-Berichte, um Websites mit Zugriff für jeden zu finden.
+
+00:41:34.770 --> 00:41:37.370
+Sie kartierten externe Freigabelinks und Vertraulichkeitsbezeichnungen.
+
+00:41:37.970 --> 00:41:40.570
+Das Audit deckte nicht nur Probleme auf, es quantifizierte sie auch.
+
+00:41:40.570 --> 00:41:45.450
+Es ermöglichte ihnen die Bereinigung basierend auf dem tatsächlichen Geschäftsrisiko statt auf einem Bauchgefühl zu priorisieren.
+
+00:41:45.690 --> 00:41:46.990
+Die Bereinigung dauerte weitere vier Wochen.
+
+00:41:47.450 --> 00:41:49.050
+Sie strukturierten die unübersichtlichen Websites um.
+
+00:41:49.350 --> 00:41:52.090
+Sie wandten Bezeichnungen auf Inhalte an, die jahrelang unklassifiziert geblieben waren.
+
+00:41:52.510 --> 00:41:53.750
+Sie widerriefen die alten Freigabelinks.
+
+00:41:54.230 --> 00:41:56.790
+Erst nachdem das Haus geputzt war, wurden die Co-Pilot-Lizenzen ausgegeben.
+
+00:41:57.090 --> 00:41:58.930
+Das Ergebnis war eine Einführung, die tatsächlich funktionierte.
+
+00:41:59.230 --> 00:42:03.270
+Die Nutzer verzeichneten einen Rückgang von 30% bei der Zeit, die sie für das Entwerfen von E-Mails und Zusammenfassung aufwendeten.
+
+00:42:03.330 --> 00:42:07.610
+Und da sie vor Beginn eine Basismessung durchgeführt hatten, war der Arrow eher eine Tatsache und keine Vermutung.
+
+00:42:07.610 --> 00:42:09.610
+Die hatten etwas, das den meisten Co-Pilot-Anwendern fehlt.
+
+00:42:10.010 --> 00:42:10.590
+Die hatten Beweise.
+
+00:42:11.010 --> 00:42:12.610
+Drei Branchen, drei verschiedene Probleme.
+
+00:42:13.310 --> 00:42:14.210
+Aber das Muster ist dasselbe.
+
+00:42:15.170 --> 00:42:16.450
+Automatisierung auf Basis von Graph.
+
+00:42:17.050 --> 00:42:19.790
+Vom ersten Tag an gemessen und skaliert, weil das Fundament solide war.
+
+00:42:20.850 --> 00:42:22.030
+Das sind keine was für Event-Szenarien.
+
+00:42:22.430 --> 00:42:23.190
+Die passieren genau jetzt.
+
+00:42:23.590 --> 00:42:24.930
+Sprechen wir also darüber, wie es von hier ausweitet.
+
+00:42:25.490 --> 00:42:26.530
+Die Co-Pilot-Verbindung.
+
+00:42:26.930 --> 00:42:28.170
+Wie Graph KI-Agenten unterstützt.
+
+00:42:28.610 --> 00:42:29.550
+Co-Pilot ist kein Chatbot.
+
+00:42:29.970 --> 00:42:33.030
+Es ist kein separates Tool, das an Microsoft 365 angeflanscht wurde.
+
+00:42:33.310 --> 00:42:35.690
+Es ist eine Orchestrierungsebene, die direkt auf Graph aufbaut.
+
+00:42:35.690 --> 00:42:42.150
+Das bedeutet, dass alles, worüber wir gesprochen haben, Berechtigung, Lebenszyklus, Governance, darüber entscheidet, ob Co-Pilot gut funktioniert oder völlig versagt.
+
+00:42:42.630 --> 00:42:43.930
+Die Architektur ist einfach aber entscheidend.
+
+00:42:44.330 --> 00:42:47.010
+Wenn Sie ein Prompt absenden, schaut Co-Pilot nicht in eine private KI-Datenbank.
+
+00:42:47.330 --> 00:42:48.030
+Es ruft Graph auf.
+
+00:42:48.510 --> 00:42:52.290
+Es fragt den semantischen Index ab, der aus Ihren E-Mails, Ihren Dateien und den Nachrichten Ihres Teams erstellt wurde.
+
+00:42:52.710 --> 00:42:55.270
+Es findet die richtigen Inhalte und wendet dann eine Sicherheitsfilterung an.
+
+00:42:55.710 --> 00:42:58.930
+Es prüft Ihre tatsächlichen Graph-Berechtigungen, bevor die KI die Daten überhaupt sieht.
+
+00:42:59.350 --> 00:43:03.610
+Das Modell sieht niemals eine Datei auf, die Sie keinen Zugriff haben, da die Durchsetzung auf der Graph-Ebene erfolgt.
+
+00:43:03.610 --> 00:43:05.190
+Dies schafft jedoch zwei Probleme.
+
+00:43:05.770 --> 00:43:07.610
+Erstens ist Co-Pilot nur so intelligent wie Ihre Daten.
+
+00:43:08.270 --> 00:43:11.990
+Wenn Ihre Informationen unordentlich, fragmentiert oder falsch bezeichnet sind, wird die KI dies widerspiegelt.
+
+00:43:12.350 --> 00:43:13.150
+Müll rein, Müll raus.
+
+00:43:13.770 --> 00:43:17.810
+Zweitens, und das übersehen die meisten, Co-Pilot ist nur so sicher wie Ihre aktuellen Berechtigungen.
+
+00:43:18.490 --> 00:43:20.270
+Es gibt keine separate Sicherheitsebene für KI.
+
+00:43:20.770 --> 00:43:22.270
+Es gibt keine spezifischen Co-Pilot-Berechtigungen.
+
+00:43:22.710 --> 00:43:24.430
+Es übernimmt einfach das, was Sie bereits eingerichtet haben.
+
+00:43:24.890 --> 00:43:28.450
+Wenn Sie Ihre Berechtigungen vor der Bereitstellung bereinigt haben, sehen Sie den Nutzen sofort.
+
+00:43:28.990 --> 00:43:30.130
+Relevante Dateien werden angezeigt.
+
+00:43:30.430 --> 00:43:31.610
+Vertrauliche Daten bleiben verborgen.
+
+00:43:31.610 --> 00:43:34.810
+Das Tool gewinnt an Vertrauen, weil es genau so reagiert, wie Sie es erwarten.
+
+00:43:35.290 --> 00:43:38.630
+Doch wenn Sie die Governance-Arbeit ausgelassen haben, erfahren Sie das meist durch einen unangenehmen Vorfall.
+
+00:43:39.950 --> 00:43:42.550
+Vertraulichkeitsbezeichnungen und DLP-Richtlinien sind das Einzige, was die KI im Zaum hält.
+
+00:43:43.590 --> 00:43:47.910
+Wenn ein Dokument in Purview als vertraulich markiert ist, zeigt Co-Pilot es niemandem ohne die entsprechende Zugriffsebene.
+
+00:43:48.790 --> 00:43:50.170
+Das sind keine speziellen KI-Einstellungen.
+
+00:43:50.630 --> 00:43:52.670
+Es sind dieselben Kontrollen, die Sie für alles andere verwenden.
+
+00:43:52.790 --> 00:43:53.450
+Genau das ist der Punkt.
+
+00:43:54.070 --> 00:43:56.550
+Governance, die für einen Zweck entwickelt wurde, deckt jeden Zweck ab.
+
+00:43:57.090 --> 00:43:58.670
+Graph-Connectors erweitern dies noch weiter.
+
+00:43:58.670 --> 00:44:00.950
+Ihr Wissen befindet sich nicht nur in Microsoft 365.
+
+00:44:01.830 --> 00:44:03.850
+Es liegt auch in ServiceNow, Salesforce und SAP.
+
+00:44:04.910 --> 00:44:08.310
+Connectors ziehen diese externen Daten in den semantischen Index und machen sie für die KI verfügbar.
+
+00:44:08.710 --> 00:44:12.070
+Aber wenn Ihre Connector-Berechtigungen falsch sind, haben Sie gerade eine Überholspur für Datenex geschafft.
+
+00:44:12.590 --> 00:44:13.450
+Das Modell wandelt sich.
+
+00:44:13.890 --> 00:44:16.750
+Co-Pilot-Agents werden jetzt als erstklassige Objekte in Entra registriert.
+
+00:44:17.130 --> 00:44:17.830
+Sie haben Identitäten.
+
+00:44:18.310 --> 00:44:18.910
+Sie haben Berechtigungen.
+
+00:44:19.410 --> 00:44:21.470
+Sie steuern sie über Graph, genau wie ein Dienstprinzipal.
+
+00:44:21.470 --> 00:44:25.130
+Die Arbeit, die Sie heute in die Berechtigungsvigiene stecken, ist nicht nur Vorbereitung für die Zukunft.
+
+00:44:25.630 --> 00:44:28.250
+Sie ist die Voraussetzung für die KI, die Sie genau jetzt nutzen wollen.
+
+00:44:28.750 --> 00:44:29.690
+Die Arbeit liegt nicht erst vor Ihnen.
+
+00:44:30.050 --> 00:44:30.910
+Ist das, was Sie gerade blockiert.
+
+00:44:31.850 --> 00:44:32.770
+Co-Pilot ist die Gegenwart.
+
+00:44:33.890 --> 00:44:35.450
+Lassen Sie uns nun über die agentische Zukunft sprechen.
+
+00:44:35.910 --> 00:44:39.050
+Agent 365 und die agentische Zukunft, das autonome System auf Graph.
+
+00:44:39.630 --> 00:44:41.210
+Das Governance-Gespräch wird komplizierter.
+
+00:44:41.650 --> 00:44:43.870
+Nicht, weil sich die Regeln ändern, sondern weil sich die Akteure ändern.
+
+00:44:43.870 --> 00:44:47.470
+Derzeit haben Sie zwei Arten von Entitäten in Ihrem Tenant.
+
+00:44:47.650 --> 00:44:48.790
+Menschen und Anwendungen.
+
+00:44:49.330 --> 00:44:50.430
+Menschen melden sich an und arbeiten.
+
+00:44:50.810 --> 00:44:53.130
+Anwendungen laufen als Dienstprinzipale und folgen einem Script.
+
+00:44:53.470 --> 00:44:55.630
+Sie verwalten beide über EntraID und die Graph API.
+
+00:44:56.170 --> 00:44:57.270
+Es ist ein ausgereiftes Modell.
+
+00:44:57.570 --> 00:44:58.970
+Aber jetzt fügen wir eine dritte Kategorie hinzu.
+
+00:44:59.230 --> 00:44:59.970
+Autonome Agents.
+
+00:45:00.510 --> 00:45:02.050
+Das sind keine Apps, die einem festen Pfad folgen.
+
+00:45:02.490 --> 00:45:04.550
+Agents erhalten ein Ziel und planen die Schritte, um es zu erreichen.
+
+00:45:05.130 --> 00:45:07.470
+Wenn Sie einen Agenten bitten, einen Bericht für den Vorstand zu schreiben,
+
+00:45:07.470 --> 00:45:10.170
+führt er nicht nur ein Script aus, er entscheidet, welche Daten gesammelt werden,
+
+00:45:10.270 --> 00:45:12.970
+fragt Graph nach Dateien ab, erkennt Lücken und fragt nach weiteren Informationen.
+
+00:45:13.870 --> 00:45:16.730
+All dies geschieht, ohne dass ein Mensch jeden einzelnen Klick steuert.
+
+00:45:17.490 --> 00:45:19.430
+Microsoft baut die Infrastruktur, um dies zu kontrollieren.
+
+00:45:19.970 --> 00:45:23.370
+Agent 365 verlagert die Agentenverwaltung in eine einzige Steuerungsebene.
+
+00:45:24.070 --> 00:45:27.630
+Es bietet Ihnen dieselbe Transparenz über Agenten, die Sie heute für Dienstprinzipale haben.
+
+00:45:28.510 --> 00:45:30.130
+Agenten werden in Ihrem Verzeichnis registriert.
+
+00:45:30.210 --> 00:45:31.650
+Sie haben Identitäten und Berechtigungsumfänge.
+
+00:45:31.970 --> 00:45:33.170
+Sie tauchen in Ihren Audit-Protokollen.
+
+00:45:33.550 --> 00:45:36.550
+Sie können sie in Gruppen einteilen und genau definieren, wozu Sie autorisiert sind.
+
+00:45:36.750 --> 00:45:39.410
+Die entsprechenden Graph-Registrierungs-RPIs entwickeln sich schnell.
+
+00:45:39.790 --> 00:45:42.210
+Sie befanden sich Anfang 2026 in der Vorschau.
+
+00:45:42.210 --> 00:45:44.950
+Die vollständige Veröffentlichung ist für Juni 2020 geplant.
+
+00:45:45.430 --> 00:45:47.490
+Dies ermöglicht es Ihnen, Agenten in großem Umfang bereitzustellen.
+
+00:45:47.710 --> 00:45:51.810
+Sie können jeden in Ihrem Mandanten laufenden Agenten erfassen und diese Daten in Ihre Risikoberichte einspeisen.
+
+00:45:52.130 --> 00:45:54.830
+Die Grundlage für alles ist das Model-Context-Protokoll, kurz MCP.
+
+00:45:55.650 --> 00:45:58.210
+Dies ist die Ebene, die standardisiert, wie Agenten mit Tools kommunizieren.
+
+00:45:58.630 --> 00:46:01.530
+Wenn diese Server über Graph gesteuert werden, wird Graph zum Durchsetzungspunkt.
+
+00:46:02.070 --> 00:46:05.470
+Es entscheidet, welche Tools ein Agent verwenden und auf welche Datenquellen er zugreifen darf.
+
+00:46:05.990 --> 00:46:09.010
+Dass ein Agent andere an Agenten aufruft, um eine Aufgabe zu erledigen, ist keine Theorie mehr.
+
+00:46:09.010 --> 00:46:09.790
+Es steht auf der Roadmap.
+
+00:46:10.930 --> 00:46:13.430
+Die einzige Frage ist, ob Ihr Mandant bereit ist, dies zu kontrollieren.
+
+00:46:13.930 --> 00:46:18.070
+Für Architekten bedeutet dies, dass Graph PowerShell zu Ihrer DevOps-Oberfläche für KI wird,
+
+00:46:18.390 --> 00:46:21.370
+Registrierung von Agenten, Verwaltung Ihres Lebenszyklus und Prüfung Ihrer Arbeit.
+
+00:46:22.430 --> 00:46:23.290
+Alles läuft über Graph.
+
+00:46:23.670 --> 00:46:27.090
+Wenn Sie bereits eine Grundlage mit Policy as Code haben, werden Sie dies leicht integrieren.
+
+00:46:27.390 --> 00:46:31.350
+Falls nicht, werden Sie eine neue Kategorie und kontrollierte Akteure haben, die in Ihrem System im Unwesen treten.
+
+00:46:31.350 --> 00:46:32.850
+Die Skalierung ist die Herausforderung.
+
+00:46:33.150 --> 00:46:35.170
+Agenten unterscheiden sich nicht wesentlich von Dienstprinzipan.
+
+00:46:35.170 --> 00:46:39.410
+Sie benötigen weiterhin das Prinzip der geringsten Rechte, regelmäßige Überprüfungen und klare Verantwortliche.
+
+00:46:39.850 --> 00:46:41.990
+Das Einzige, was sich ändert, ist das Volumen und die Geschwindigkeit.
+
+00:46:42.550 --> 00:46:46.470
+Die Unternehmen, die jetzt die Graph Governance beherrschen, bauen den einzigen sicheren Weg zur Nutzung von KI.
+
+00:46:46.770 --> 00:46:49.570
+Diese Disziplin steht nicht im Gegensatz zur Zukunft, sie ist der einzige Weg dorthin.
+
+00:46:49.990 --> 00:46:51.950
+Agenten sind eine fundamentale Veränderung unserer Arbeitsweise.
+
+00:46:52.310 --> 00:46:53.830
+Lassen Sie uns darüber sprechen, was das für Ihre Karriere.
+
+00:46:54.510 --> 00:46:55.570
+Die Qualifikationslücke.
+
+00:46:55.810 --> 00:46:57.670
+Portal Admins im Vergleich zu Graph Architekten.
+
+00:46:58.570 --> 00:47:03.170
+Im Februar 2026 war das Microsoft 365 Admin Center für mehrere Stunden nicht verfügbar.
+
+00:47:03.170 --> 00:47:04.870
+Es war ein stiller Wendepunkt.
+
+00:47:05.650 --> 00:47:08.550
+Für die meisten IT-Teams ist das Portal die einzige Arbeitsweise, die sie kennen.
+
+00:47:08.890 --> 00:47:11.390
+Als die Schnittstelle verschwand, kamen ihre täglichen Abläufe zum Erliegen.
+
+00:47:11.530 --> 00:47:12.570
+Sie konnten keine Lizenzen verwalten.
+
+00:47:12.870 --> 00:47:13.950
+Sie konnten keine Benutzer bereitstellen.
+
+00:47:14.270 --> 00:47:15.870
+Sie waren aus ihrer eigenen Umgebung ausgesperrt.
+
+00:47:16.050 --> 00:47:19.850
+Doch für Unternehmen mit ausgereiften Graph- und PowerShell-Praktiken war es nur eine Unannehmlichkeit.
+
+00:47:20.290 --> 00:47:21.030
+Sie arbeiteten einfach weiter.
+
+00:47:21.370 --> 00:47:25.650
+Sie verwalteten Sicherheitsereignisse und bearbeiteten Benutzeranfragen über dieselbe API-Oberfläche, die sie täglich nutzen.
+
+00:47:26.010 --> 00:47:29.530
+Während der Rest der Welt darauf wartete, dass eine Webseite lädt, ließen diese Teams sich nicht aus dem Takt bringen.
+
+00:47:29.530 --> 00:47:33.250
+Dieser Vorfall hat eine Realität offenbart, die jeden Tag an Bedeutung gewinnt.
+
+00:47:33.890 --> 00:47:35.310
+Das Portal ist lediglich eine Darstellungssiegel.
+
+00:47:35.630 --> 00:47:36.870
+Die eigentliche Steuerungsebene ist Graph.
+
+00:47:37.250 --> 00:47:40.770
+Wer nur das Portal kennt, ist strukturell davon abhängig, was Microsoft einem zeigt.
+
+00:47:41.750 --> 00:47:44.930
+Sie sind eingeschränkt durch deren Oberfläche, Funktionsumfang und Datensichtbarkeit.
+
+00:47:45.250 --> 00:47:48.010
+Und wie wir 2026 sahen, sind sie von deren Verfügbarkeit abhängig.
+
+00:47:48.010 --> 00:47:51.650
+Die Kluft zwischen einem Portal-Administrator und einem Graph-Architekten ist nicht nur eine Frage technischer Fähigkeit.
+
+00:47:51.990 --> 00:47:52.770
+Es geht um die Hebelwirkung.
+
+00:47:53.110 --> 00:47:55.030
+Portal-Administratoren setzen um, was sie Schnittschiller laufen.
+
+00:47:55.430 --> 00:47:57.090
+Graph-Architekten sehen das gesamte Datenmodell.
+
+00:47:57.490 --> 00:47:58.390
+Sie bearbeiten nicht nur Tickets.
+
+00:47:58.850 --> 00:48:01.770
+Sie entwerfen programmatische Infrastrukturen, die Richtlinien automatisch durchsetzen.
+
+00:48:02.710 --> 00:48:04.150
+Dies sind nicht dieselben Jobs mit unterschiedlichen Titeln.
+
+00:48:04.710 --> 00:48:06.690
+Es sind verschiedene Rollen mit völlig unterschiedlichen Karrierewegen.
+
+00:48:07.550 --> 00:48:11.070
+Bis 2027 wird diese Lücke entscheiden, wer eingestellt wird und wer zurückbleibt.
+
+00:48:11.070 --> 00:48:14.250
+Wir sehen bereits, wie Unternehmen eigene Automatisierungsteams bilden.
+
+00:48:14.730 --> 00:48:18.890
+Dies sind kleine Gruppen graphkundiger Ingenieure, die Systeme zur massiven Ablösung manueller Arbeit bauen.
+
+00:48:19.590 --> 00:48:22.310
+Vor fünf Jahren existierten diese Rollen im mittelständischen Unternehmen kaum.
+
+00:48:22.850 --> 00:48:28.170
+Heute sind sie Standard für jeden, der Co-Pilot-Bereitstellungen oder Identitätsmanagement im großen Stil ernst nimmt.
+
+00:48:29.550 --> 00:48:31.990
+Der Markt zahlt einen Aufpreis dafür, weil die Rechnung einfach ist.
+
+00:48:32.750 --> 00:48:36.090
+Ein Architekt, der Richtlinien als Code implementiert, ersetzt die Arbeit mehrerer manueller Administratoren.
+
+00:48:36.810 --> 00:48:40.290
+Noch wichtiger, sie bieten Möglichkeiten, die ein manuelles Team niemals liefern könnte,
+
+00:48:40.290 --> 00:48:41.830
+egal wie viele Leute man einstellt.
+
+00:48:42.530 --> 00:48:44.530
+Was braucht es also wirklich, um graphkompetent zu werden?
+
+00:48:45.110 --> 00:48:48.910
+Die Lernkurve ist steiler als das Klicken in einem Portal, aber nicht so hoch, wie viele denken.
+
+00:48:49.350 --> 00:48:51.730
+Die Grundlagen lassen sich in wenigen Wochen gezielte Übungen lernen.
+
+00:48:52.470 --> 00:48:56.130
+Man muss das Datenmodell verstehen, Berechtigungen steuern und Endpunkte aufrufen können.
+
+00:48:56.670 --> 00:48:57.950
+Microsoft macht dies zugänglich.
+
+00:48:58.830 --> 00:49:03.830
+Sie können sofort den Graph Explorer nutzen und Live-Abfragen gegen ihren eigenen Tenant ausführen, ohne Zeile-Code zu schreiben.
+
+00:49:04.310 --> 00:49:05.550
+Die Dokumentation ist klar verständlich.
+
+00:49:05.890 --> 00:49:09.410
+Das Graph PowerShell SDK übernimmt die schwere Arbeit der zugrunde liegenden Mechanismen,
+
+00:49:09.410 --> 00:49:11.710
+hält sie aber nah genug am Modell, um die Vorgänge zu verstehen.
+
+00:49:12.350 --> 00:49:13.330
+Meisterschaft braucht natürlich länger.
+
+00:49:13.950 --> 00:49:18.510
+Es ist ein großer Unterschied, ob man einen Endpunkt aufruft oder weiß, wie man sie für komplexe Workflows verkettet.
+
+00:49:19.050 --> 00:49:22.630
+Man muss lernen, Skripte sicher in der Produktion auszuführen und Rosselungsereignisse zu vermeiden,
+
+00:49:22.690 --> 00:49:24.510
+die den gesamten Tenant beeinträchtigen könnten.
+
+00:49:25.270 --> 00:49:27.350
+Diese Tiefe erreicht man nur durch das Bauen echter Anwendung.
+
+00:49:28.150 --> 00:49:31.370
+Organisationen, die jetzt in diese Ausbildung investieren, kaufen mehr als nur einen technischen Vorsprung.
+
+00:49:31.870 --> 00:49:35.250
+Sie bauen institutionelles Wissen darüber auf, wie ihre Systeme tatsächlich verbunden sind.
+
+00:49:35.610 --> 00:49:36.870
+Sie schauen nicht auf eine Benutzeroberfläche.
+
+00:49:36.870 --> 00:49:40.230
+Sie betrachten die Quelle der Wahrheit. Dieses Wissen vervielfällt sich mit der Zeit.
+
+00:49:40.610 --> 00:49:44.590
+Wenn ihr Team dieses Jahr Graph-Kenntnisse aufbaut, wird es nächstes Jahr bereit sein, KI-Agenten zu verwalten.
+
+00:49:44.870 --> 00:49:47.130
+Die Muster sind identisch. Die Logik lässt sich selbst übertragen.
+
+00:49:47.530 --> 00:49:49.090
+Admins, die abwarten, bleiben nicht einfach nur stehen.
+
+00:49:49.590 --> 00:49:51.490
+Sie fallen hinter eine Kurve zurück, die immer steiler wird.
+
+00:49:51.930 --> 00:49:56.510
+Immer mehr kritische Funktionen erscheinen exklusiv im Graph und lassen das Portal hinter sich, unter sich.
+
+00:49:56.830 --> 00:49:58.990
+Fachwissen ist wichtig, weil die Zukunft gerade jetzt gestaltet wird.
+
+00:49:59.310 --> 00:50:01.290
+Und das bringt uns zu den Fristen, die sie nicht ignorieren dürfen.
+
+00:50:01.290 --> 00:50:04.970
+Die tickende Uhr. Kritische Deadlines, erzwungene Migrationen.
+
+00:50:05.650 --> 00:50:09.770
+Die strategischen Gründe für den Wechsel zu Graph sind klar, aber es gibt einen viel dringenderen Grund zum Handeln.
+
+00:50:10.370 --> 00:50:13.030
+Es hat nichts mit ihrer Karriere oder ihrem Wettbewerbsvorteil zu tun.
+
+00:50:13.790 --> 00:50:16.970
+Microsoft hat harte Fristen gesetzt, die ihre Umgebung zerstören, wenn sie sie verpassen.
+
+00:50:16.970 --> 00:50:19.770
+Keine Leistungsminderung, keine bloße Unannehmlichkeit.
+
+00:50:20.650 --> 00:50:23.410
+Sie werden ihre Tools unfähig machen. Die erste große Frist ist bereits verstrichen.
+
+00:50:24.230 --> 00:50:27.570
+Am 30. Juni 2025 wurde Azure AD Graph offiziell eingestellt.
+
+00:50:28.090 --> 00:50:31.650
+Dies war kein sanfter Ruhestand, bei dem nur die Dokumentation nicht mehr aktualisiert wurde.
+
+00:50:32.470 --> 00:50:35.610
+War ein harter Schnitt, bei dem IP-Aufrufe komplett aufhörten zu funktionieren.
+
+00:50:36.590 --> 00:50:41.550
+Wenn sie eine Anwendung oder ein Skript auf dem alten System hatten, das bis dahin nicht zu Microsoft Graph migriert war, war es am Ende.
+
+00:50:41.550 --> 00:50:48.230
+Microsoft führte im Sommer 2025 sogar geplante Ausfalltests durch, um Teams bei der Suche nach versteckten Abhängigkeiten zu helfen.
+
+00:50:48.690 --> 00:50:51.410
+Diese Tests waren eine Warnung. Die endgültige Abschaltung war keine.
+
+00:50:51.870 --> 00:50:53.750
+Die alten PowerShell-Module folgten demselben Weg.
+
+00:50:54.210 --> 00:50:57.030
+Azure AD und MS Online wurden bereits im März 2024 als weiterdrehen.
+
+00:50:57.310 --> 00:51:01.610
+Sie funktionierten nur noch aufgrund einer Kulanz-First-in-Backend, die mit der Einstellung der API selbst endete.
+
+00:51:01.990 --> 00:51:06.550
+Wenn sie heute noch versuchen, Bereitstellungsskripte mit diesen Modulen auszuführen, haben sie keine Zeit mehr geliehen.
+
+00:51:06.950 --> 00:51:07.970
+Ja, aber in der Basis, die nicht mehr ist.
+
+00:51:07.970 --> 00:51:11.950
+Der nächste große Schlag ist das Graph CLI, das am 28. August 2020 wird.
+
+00:51:12.270 --> 00:51:13.890
+Das wird viele Leute völlig unvorbereitet treffen.
+
+00:51:14.330 --> 00:51:16.230
+Das Graph CLI fühlte sich wie die moderne Wahl an.
+
+00:51:16.690 --> 00:51:19.170
+Es nutzte aktuelle Authentifizierungsmuster und rief die Graph IP auf.
+
+00:51:19.710 --> 00:51:24.370
+Es schien in die richtige Richtung zu sein, aber Microsoft hat entschieden, dass das offizielle Ziel des PowerShell SDK ist.
+
+00:51:25.150 --> 00:51:28.110
+Die Einstellung des CLI ist endgültig. Es gibt keinen erweiterten Zugriff.
+
+00:51:28.490 --> 00:51:32.650
+Wenn ihre Automatisierung darauf basiert, haben sie bis August 2026 Zeit für den Wechsel.
+
+00:51:33.010 --> 00:51:34.130
+Und das ist nicht verhandelbar.
+
+00:51:34.850 --> 00:51:36.830
+Dann kommt der 31. Dezember 2026.
+
+00:51:36.830 --> 00:51:39.770
+Dies ist das Datum für die Änderung der erweiterten Mailberechtigung.
+
+00:51:40.250 --> 00:51:44.570
+Derzeit erlaubt die Standardberechtigung, Mail-Read-Write-Apps viele verschiedene Nachrichteneigenschaften zu aktualisieren.
+
+00:51:45.330 --> 00:51:46.950
+Nach Ende 2026 ändert sich das.
+
+00:51:47.510 --> 00:51:53.870
+Wenn eine App sensible Felder wie die Betreffzeile den Text oder die Empfänger aktualisieren muss, ist die neue Berechtigungsgruppe Mail-Advanced erforderlich.
+
+00:51:54.690 --> 00:51:56.670
+Diese Gruppe erfordert eine zwingende Zustimmung durch den Administrat.
+
+00:51:56.670 --> 00:52:01.390
+Anwendungen, die versuchen, E-Mail-Eigenschaften ohne diese explizite Berechtigung zu ändern, werden einfach nicht mehr funktionieren.
+
+00:52:01.850 --> 00:52:03.150
+Sie werden Ihnen keine hilfreiche Warnung ausgeben.
+
+00:52:03.510 --> 00:52:08.290
+Sie werden lediglich drei oder vier Fehler werfen, deren Diagnose je Team-Tage kosten könnte, wenn Sie auf diese Umstellung nicht vorbereitet sind.
+
+00:52:08.730 --> 00:52:11.710
+Wir sehen zudem einen breiteren Trend zu Secure by Default Mitte 2016.
+
+00:52:11.710 --> 00:52:18.170
+Microsoft ändert die Standardrichtlinie dahingehend, dass viele Exchange-bezogene Berechtigungen standardmäßig eine Administrator-Zustimmung erfordern.
+
+00:52:18.830 --> 00:52:23.650
+Wenn Sie Apps haben, die sich darauf verließen, dass Benutzer selbst zustimmen, werden diese Apps in dem Moment ausfallen, in dem die Richtlinie umgestellt wird.
+
+00:52:24.150 --> 00:52:25.350
+Das Muster hier ist immer dasselbe.
+
+00:52:25.910 --> 00:52:28.310
+Microsoft macht eine Ankündigung. Unternehmen nehmen Sie zur Kenntnis.
+
+00:52:29.030 --> 00:52:31.290
+Dann erreicht uns die Frist und das hektische Suchen beginnt.
+
+00:52:31.770 --> 00:52:34.370
+Die Teams, die diese Termine als Planungsgrundlage betrachteten, sind feinrost.
+
+00:52:34.650 --> 00:52:40.110
+Die Teams, die Sie als Probleme für später betrachteten, bauen jetzt unter extremen Druck ihren gesamten Integrations-Stack um.
+
+00:52:40.110 --> 00:52:42.050
+Dies sind keine optionalen Upgrades.
+
+00:52:42.630 --> 00:52:46.590
+Die Plattform entwickelt sich weiter und lässt zu ganz bestimmten Zeitpunkten die Abwärtskompatibilität hinter sich.
+
+00:52:47.150 --> 00:52:47.850
+Der Kalender ist öffentlich.
+
+00:52:48.350 --> 00:52:51.070
+Die einzige Variable ist, ob Sie bereit sind, wenn das Datum erreicht ist.
+
+00:52:51.470 --> 00:52:52.370
+Fristen erzeugen Dringlichkeit.
+
+00:52:53.010 --> 00:52:55.590
+Lassen Sie uns also darüber sprechen, wie Sie tatsächlich eine echte Graph-Strategie aufbauen.
+
+00:52:56.430 --> 00:52:58.110
+Der Aufbau Ihrer Graph-Strategie, die Roadmap.
+
+00:52:58.710 --> 00:53:00.110
+Strategie ohne eine Abfolge ist nur Absichtserklärung.
+
+00:53:01.370 --> 00:53:04.610
+Organisationen, die die Lücke tatsächlich schließen, gehen in einer bestimmten Reihenfolge vor.
+
+00:53:04.930 --> 00:53:06.230
+Sie betreiben nicht einfach nur Automatisierung.
+
+00:53:06.990 --> 00:53:08.610
+Phase 1 ist die Erkundung und die Baseline.
+
+00:53:08.610 --> 00:53:10.390
+Dies dauert zwei Wochen, wenn man zielgerichtet vorgeht.
+
+00:53:10.630 --> 00:53:12.210
+Das Ziel ist es, noch nicht irgendetwas zu reparieren.
+
+00:53:12.550 --> 00:53:14.490
+Klar zu sehen. Sie müssen die Reibungspunkte finden.
+
+00:53:14.990 --> 00:53:16.990
+Welche Prozesse in Ihrer Umgebung sind noch manuell?
+
+00:53:17.710 --> 00:53:21.010
+Wo klicken Menschen durch Portale, um Arbeit zu erledigen, die ein Skript in Sekunden schaffen können?
+
+00:53:21.550 --> 00:53:22.850
+Erfassen Sie es. Quantifizieren Sie es.
+
+00:53:23.110 --> 00:53:25.270
+Berechnen Sie die Zeit pro Aufgabe und die Häufigkeit pro Monat.
+
+00:53:26.010 --> 00:53:28.710
+Diese Rechnung zeigt Ihnen, wo Automatisierung die schnellste Rendite liefert
+
+00:53:28.710 --> 00:53:31.650
+und verhindert, dass Sie Zeit mit Randfällen verschwenden, die keine Rolle spielen.
+
+00:53:32.130 --> 00:53:33.930
+Gleichzeitig müssen Sie eine Berechtigungsanalyse durchführen.
+
+00:53:34.370 --> 00:53:36.290
+Nutzen Sie Graph, um zu sehen, wer tatsächlich Zugriff hat.
+
+00:53:36.290 --> 00:53:39.230
+Listen Sie auf, welche Standorte eine weitreichende Mitgliedschaft haben
+
+00:53:39.230 --> 00:53:42.390
+und welche Dienstprinzipien Berechtigungen halten, die seit 90 Tagen nicht genutzt wurden.
+
+00:53:42.690 --> 00:53:44.790
+Suchen Sie nach App-Registrierungen, die Bereiche angesammelt haben,
+
+00:53:44.850 --> 00:53:46.430
+die weit über Ihren ursprünglichen Zweck hinausgehen.
+
+00:53:46.630 --> 00:53:47.590
+Sie sind noch nicht bei der Fehlerbehebung.
+
+00:53:47.910 --> 00:53:49.070
+Sie legen den Ausgangszustand fest.
+
+00:53:49.830 --> 00:53:52.370
+Diese Baseline macht aus zukünftigen Verbesserungen von Erzählungen Beweise.
+
+00:53:53.170 --> 00:53:56.110
+Organisationen, die diesen Schritt überspringen, können später keinen ROI nachweisen,
+
+00:53:56.170 --> 00:53:57.870
+weil sie keinen Referenzpunkt für einen Vergleich haben.
+
+00:53:59.210 --> 00:54:01.890
+Phase 2 ist die Pilotphase, die von Woche 3 bis Woche 8 läuft.
+
+00:54:01.890 --> 00:54:05.950
+Die Auswahlkriterien für Ihr erstes Projekt sind wichtiger als die technische Komplexität.
+
+00:54:06.890 --> 00:54:09.510
+Sie suchen etwas mit hoher Wirkung, geringem Risiko und Messbarkeit.
+
+00:54:10.070 --> 00:54:11.850
+Lizenz Reporting ist ein verlässlicher Ausgangspunkt.
+
+00:54:12.990 --> 00:54:15.770
+Es erfordert kaum Schreibzugriffe, liefert sofortigen Mehrwert
+
+00:54:15.770 --> 00:54:18.970
+und gibt Ihrem Team praktische Erfahrung mit der Graph Reporting API,
+
+00:54:19.190 --> 00:54:20.730
+bevor Sie mit Produktionskonten arbeiten.
+
+00:54:22.010 --> 00:54:25.030
+Die Benutzerbereitstellung für eine bestimmte Abteilung ist ein weiterer starker Kandidat.
+
+00:54:25.030 --> 00:54:28.710
+Sie hat einen begrenzten Umfang, klare Erfolgskriterien und einen Stakeholder,
+
+00:54:28.870 --> 00:54:30.290
+der die Verbesserung tatsächlich bemerken wird.
+
+00:54:30.670 --> 00:54:32.250
+Bauen Sie es vom ersten Tag an idempotent auf.
+
+00:54:32.590 --> 00:54:34.190
+Dies ist keine Best Practice, die man später anwendet.
+
+00:54:34.530 --> 00:54:37.970
+Es ist die strukturelle Vorgabe, die jedes Skript prägt, das Sie von nun an schreiben.
+
+00:54:38.930 --> 00:54:40.350
+Messen Sie die Leistung vor der Bereitstellung.
+
+00:54:40.950 --> 00:54:43.470
+Folgen Sie die Zeit pro Aufgabe und die Fehlerrate manueller Prozesse.
+
+00:54:44.110 --> 00:54:46.350
+Berechnen Sie die Kosten der Lizenzverschwendung, bevor die Bereinigung läuft.
+
+00:54:46.690 --> 00:54:48.730
+Messen Sie zwei Wochen nach der Bereitstellung dieselben Dinge neu.
+
+00:54:49.070 --> 00:54:49.910
+Dokumentieren Sie die Differenz.
+
+00:54:50.170 --> 00:54:51.710
+Diese Dokumentation ist die Argument für weitere Investitionen.
+
+00:54:52.050 --> 00:54:55.190
+Es ist das institutionelle Gedächtnis, das die nächste Phase rechtfertigt,
+
+00:54:55.250 --> 00:54:56.250
+wenn das Budget zur Debatte steht.
+
+00:54:56.250 --> 00:54:59.450
+Phase 3 ist der Governance-Rahmen für die Wochen 9 bis 16.
+
+00:55:00.430 --> 00:55:03.310
+Hier wird aus der Arbeit eine Infrastruktur, nicht nur eine Reihe von Projekten.
+
+00:55:04.670 --> 00:55:07.510
+Namenskonventionen werden kodifiziert, Aufbewahrungsfristen skriptbasiert,
+
+00:55:07.690 --> 00:55:11.090
+DLP-Richtlinien versioniert und die Überprüfung von Berechtigungen formalisiert.
+
+00:55:11.290 --> 00:55:13.670
+Sie gehen zu monatlichen Überprüfungen für risikoreiche Anwendungen
+
+00:55:13.670 --> 00:55:15.510
+und vierteljährlichen Überprüfungen für die Routine-Governance.
+
+00:55:15.770 --> 00:55:18.470
+Diese Überprüfungen laufen als automatisierte Berichte statt als manuelle Audits.
+
+00:55:18.470 --> 00:55:20.950
+Erstellen Sie Dashboards, die Graph-Daten nach dem Zeitplanerbruch.
+
+00:55:21.630 --> 00:55:24.030
+Stellen Sie die Kennzahlen dar, die für verschiedene Zielgruppen relevant sind.
+
+00:55:24.090 --> 00:55:27.890
+Der SISO möchte den Sicherheitsstatus kennen, der CFO, die Lizenzeffizienz und der CIO.
+
+00:55:28.450 --> 00:55:29.830
+Möchte Adoptionskurven sehen.
+
+00:55:30.770 --> 00:55:34.710
+Dies ist auch der Zeitpunkt, an dem Sie Ihre CICD-Pipeline für Konfigurationsänderungen einrichten.
+
+00:55:35.430 --> 00:55:39.150
+Jede Richtlinienänderung muss überprüft und getestet werden, bevor sie in die Produktion geht.
+
+00:55:39.890 --> 00:55:43.730
+Diese Disziplin schützt Sie vor der Art von Vorfall, die man der Führungsebene am schwersten erklären kann.
+
+00:55:43.730 --> 00:55:47.290
+Ein IT-induzierter Ausfall durch eine nicht-validierte Änderung.
+
+00:55:48.090 --> 00:55:50.970
+Phase 4 hat kein Enddatum. Es ist das fortlaufende Betriebsmodell.
+
+00:55:51.290 --> 00:55:53.790
+Erweitern Sie die Automatisierung, während Ihr Team immer sicherer mit Graph.
+
+00:55:54.170 --> 00:55:58.010
+Überwachen Sie Drosselungsmetriken, um Leistungsmuster zu erkennen, bevor Sie zu Betriebsproblemen werden.
+
+00:55:58.830 --> 00:56:02.210
+Bauen Sie Feedback-Schleifen zwischen Ihren Automatisierungsergebnissen und den zugrunde liegenden Richtlinien.
+
+00:56:02.630 --> 00:56:08.390
+Wenn eine neue Microsoft 365-Funktion startet, bewegt sich die Plattform so schnell, dass jedes Quartal etwas Bedeutendes erscheint.
+
+00:56:08.390 --> 00:56:14.110
+Die erste Frage Ihres Teams sollte sein, welche Graph-Endpunkte dies bereitstellen und welche Automatisierungsmuster dadurch ermöglicht werden.
+
+00:56:14.390 --> 00:56:17.450
+Der realistische Zeitrahmen für eine ausgereifte Infrastruktur liegt bei 6 bis 5 Uhr.
+
+00:56:17.710 --> 00:56:23.410
+Das dauert so lange nicht, weil die Teile komplex sind, sondern weil der Aufbau organisatorischer Disziplin bei Code-Reviews und Überwachung Zeit braucht.
+
+00:56:24.070 --> 00:56:24.830
+Starten Sie jetzt die Uhr.
+
+00:56:25.470 --> 00:56:29.230
+Jede Woche, die vergeht, bevor das erste Skript läuft, ist eine Woche, die nicht auf Ihren Fortschritt einzahlt.
+
+00:56:30.530 --> 00:56:33.150
+Authentifizierungsmuster, Zertifikate, verwaltete Identitäten und Geheimnisse.
+
+00:56:33.970 --> 00:56:36.730
+Authentifizierung ist der Punkt, an dem Sicherheitsziele auf die technische Realität treten.
+
+00:56:36.730 --> 00:56:39.390
+Das Berechtigungsmodell definiert, was eine Anwendung tun kann.
+
+00:56:40.070 --> 00:56:43.250
+Die Authentifizierung bestimmt, ob die Anwendung nachweisen kann, dass sie dazu autorisiert ist.
+
+00:56:43.830 --> 00:56:48.790
+Dies falsch anzugehen, schafft nicht nur eine Sicherheitslücke, sondern eine Lücke, die geschlossen aussieht, bis ein Anmeldeinformationssatz kompromittiert wird.
+
+00:56:49.690 --> 00:56:53.530
+An diesem Punkt wird der Schadensradius davon bestimmt, wie weitgehend diesem Anmeldeinformationssatz vertraut.
+
+00:56:54.070 --> 00:56:56.550
+Client-Geheimnisse sind der Ausgangspunkt für die meisten Teams, weil sie einfach sind.
+
+00:56:56.890 --> 00:56:59.130
+Sie generieren einen Wert, speichern ihn und übergeben ihn in der Anfrage.
+
+00:56:59.530 --> 00:57:00.790
+Genau diese Einfachheit ist das Problem.
+
+00:57:01.390 --> 00:57:03.010
+Ein Client-Geheimnis ist lediglich ein Passwort.
+
+00:57:03.290 --> 00:57:04.830
+Es hat dieselben Fehlermode wie jedes Passwort.
+
+00:57:04.830 --> 00:57:11.230
+Es kann in ein Repository übertragen, in einer Pipeline protokolliert oder in einer Konfigurationsdatei mit schlechten Zugriffskontrollen gespeichert werden.
+
+00:57:11.310 --> 00:57:12.110
+Geheimnisse laufen ab.
+
+00:57:12.390 --> 00:57:15.390
+Dies erzeugt den Druck, ihre Lebensdauer zu verlängern, statt sie ordnungsgemäß zu rotieren.
+
+00:57:15.750 --> 00:57:21.410
+Wenn ein Geheimnis kompromittiert wird, erstreckt sich das Expositionsfenster bis zur letzten Rotation zurück, nicht nur bis zum Zeitpunkt des Vorfalls.
+
+00:57:22.390 --> 00:57:25.710
+Die Rotationsdisziplin, die erforderlich ist, um Geheimnisse sicher zu machen, ist operativ aufwendig.
+
+00:57:26.170 --> 00:57:27.710
+Die meisten Organisationen halten diesen nicht ein.
+
+00:57:28.010 --> 00:57:29.710
+Geheimnisse sammeln stillschweigend lange Laufzeiten.
+
+00:57:29.710 --> 00:57:32.430
+Diejenigen, die in 90 Tagen ablaufen sollten, werden auf ein Jahr verlängert.
+
+00:57:32.730 --> 00:57:36.970
+Diejenigen, die nach einem Personalwechsel hätten rotiert werden müssen, wurden es nicht, weil sich niemand für den Prozess verantwortlich fühlt.
+
+00:57:37.330 --> 00:57:39.730
+Azure Key Vault ist zwingend erforderlich, wenn sie Client-Geheimnisse wenden.
+
+00:57:40.090 --> 00:57:43.830
+Es bietet Rotationsrichtlinien und Überwachungsprotokolle, die das Expositionsfenster sichtbar machen.
+
+00:57:44.210 --> 00:57:46.050
+Aber Key Vault beseitigt die grundlegende Schwachstelle nicht.
+
+00:57:46.530 --> 00:57:47.310
+Es verwaltet sie lediglich.
+
+00:57:47.830 --> 00:57:49.250
+Zertifikate legen die Messlatte deutlich höher.
+
+00:57:49.250 --> 00:57:53.390
+Zertifikatbasierte Authentifizierung ersetzt das gemeinsame Geheimnis durch einen asymmetrischen Schlüssel.
+
+00:57:53.850 --> 00:57:59.690
+Ihre Automatisierung hält den privaten Schlüssel und Microsoft validiert den öffentlichen Schlüssel, der für ihre Anwendung registriert ist, der für ihr registriert ist.
+
+00:57:59.870 --> 00:58:01.530
+Der private Schlüssel verlässt niemals ihre Umgebung.
+
+00:58:01.890 --> 00:58:04.050
+Er kann weder erraten noch durch Brutforce über die API geknackt werden.
+
+00:58:04.490 --> 00:58:08.990
+Die Zertifikatsrotation ist komplexer als die Geheimnisrotation, aber die Sicherheitsverbesserung rechtfertigt den Aufwand.
+
+00:58:09.250 --> 00:58:13.790
+Wenn Sie Skripte oder Governance-Workflows bereitstellen, führen Sie diese mit User.Retripe oder umfassenden Rechnung.
+
+00:58:14.190 --> 00:58:15.730
+Zertifikate sind das minimal akzeptable Muster.
+
+00:58:15.730 --> 00:58:19.270
+Verwaltete Identitäten sind die richtige Antwort für Automatisierung innerhalb von Azure.
+
+00:58:19.670 --> 00:58:23.750
+Wenn Ihr Runbook oder Ihre Funktion in Azure läuft, kann sie eine der Ressourcen zugewiesene Identität annehmen.
+
+00:58:24.330 --> 00:58:28.050
+Es gibt keine Anmeldinformationen zu verwalten, keine Geheimnisse zu rotieren und keine Zertifikate zu verfolgen.
+
+00:58:28.290 --> 00:58:30.430
+Die Identität ist an die Azure-Ressource selbst gebunden.
+
+00:58:30.810 --> 00:58:33.230
+Wenn die Ressource stillgelegt wird, verschwindet die Identität mit ihr.
+
+00:58:33.710 --> 00:58:37.910
+Sie können eine verwaltete Identität nicht versehentlich aktiv lassen, nachdem die Arbeitslast, die sie bediente, eingestellt wird.
+
+00:58:39.210 --> 00:58:44.010
+Für Graph-Automatisierung in Azure Automation oder Functions sollten verwaltete Identitäten die erste Wahl sein.
+
+00:58:44.010 --> 00:58:47.350
+Die Verwendung eines Client-Geheimnisses sollte eine dokumentierte Rechtfertigung erfordern.
+
+00:58:47.730 --> 00:58:51.790
+Das Verständnis des OAuth 2.0-Flows ist wichtig, da er bestimmt, was das Token repräsentiert.
+
+00:58:52.850 --> 00:58:57.150
+Der Client-Credentials-Flow erzeugt ein Token, das den vollen Berechtigungsumfang der Anwendung nutzt.
+
+00:58:58.010 --> 00:59:01.470
+Der Authorization-Code-Flow erzeugt Tokens, die auf die Rechte eines bestimmten Benutzers beschränkt sind.
+
+00:59:02.090 --> 00:59:07.070
+Continuous Access-Evaluation bedeutet, dass Graph-Tokens in Echtzeit wieder rufen kann, wenn sich Risikosignale ändern.
+
+00:59:07.870 --> 00:59:11.370
+Wenn ein Benutzerkonto deaktiviert oder eine Standortanomalie erkannt wird, endet der Zugriff.
+
+00:59:11.370 --> 00:59:16.090
+Kürzere Token-Lebensdauern verringern das Zeitfenster zwischen einem Risikoereignis und der Sperrung des Zugriffes.
+
+00:59:16.410 --> 00:59:19.750
+Die standardmäßige einstündige Lebensdauer ist ein Kompromiss zwischen Leistung und Sicherheit.
+
+00:59:20.430 --> 00:59:22.870
+Kein Optimierungsziel. Die Zusammenfassung ist weg.
+
+00:59:23.150 --> 00:59:25.490
+Verwenden Sie für die Produktionszertifikate oder verwaltete Identitäten.
+
+00:59:25.890 --> 00:59:28.510
+Verwenden Sie Geheimnisse nur mit Key Vault und strengen Rotationsrichtlinien.
+
+00:59:29.050 --> 00:59:31.830
+Halten Sie die Token-Lebensdauern für sensible Bereiche kurz.
+
+00:59:32.830 --> 00:59:36.330
+Operational Excellence – Überwachung, Alarmierung und Reaktion auf Vorfälle.
+
+00:59:36.850 --> 00:59:38.210
+Die Authentifizierung kontrolliert den Zugriff.
+
+00:59:38.610 --> 00:59:39.750
+Governance definiert die Regeln.
+
+00:59:40.650 --> 00:59:44.190
+Doch beides spielt keine Rolle, wenn niemand überwacht, was passiert, sobald Ihre Automatisierung und Produktion läuft.
+
+00:59:44.730 --> 00:59:49.610
+Operational Excellence in Graph-gesteuerten Umgebungen beginnt mit einer Frage, die die meisten Teams erst stellen, wenn etwas schief geht.
+
+00:59:49.970 --> 00:59:51.610
+Was macht Ihre Automatisierung an diesem Moment?
+
+00:59:52.070 --> 00:59:54.490
+Nicht, was Sie tun sollte. Nicht, was Sie letzte Woche beim Testen getan haben.
+
+00:59:54.850 --> 00:59:57.070
+Was tut Sie in diesem Augenblick in Ihrem Live-Tenant?
+
+00:59:58.330 --> 01:00:04.470
+Graph-Aktivitätsprotokolle wurden im April 2024 allgemein verfügbar und beantworten diese Frage mit einer Präzision, die es vorher einfach nicht gab.
+
+01:00:04.470 --> 01:00:09.630
+Jede HTTP-Anfrage an Microsoft Graph durch jede Anwendung in Ihrem Tenant wird aufgezeichnet.
+
+01:00:10.790 --> 01:00:14.530
+Der aufgerufene Endpunkt, die aufrufende Identität, der Antwortcode und der Zeitstempel.
+
+01:00:15.970 --> 01:00:19.350
+Dieser Logstream bildet die Diagnose eben unter Ihrem gesamten Automatisierungs-Stack.
+
+01:00:19.670 --> 01:00:22.150
+Der unmittelbare betriebliche Nutzen ist die Erkennung von Drosselung und Frutling.
+
+01:00:22.150 --> 01:00:31.030
+Wenn Ihre Skripte 429 Antworten erhalten, zeigen Ihnen die Aktivitätsprotokolle genau, welche Anwendung die Last erzeugt, welche Endpunkte sie überlastet und in welcher Häufigkeit.
+
+01:00:32.110 --> 01:00:36.250
+Sie können das Problem der lauten Nachbarn erkennen, bevor es von Leistungseinbußen zu Betriebsausfällen führt.
+
+01:00:36.890 --> 01:00:45.650
+Da Sie über diese Daten verfügen, können Sie Chunkgrößen anpassen, Batch-Verarbeitung einführen oder Arbeitslasten auf Basis tatsächlicher Telemetrie statt Vermutungen verteilen.
+
+01:00:46.410 --> 01:00:48.930
+Audit-Protokolle erfüllen eine andere, aber ebenso kritische Funktion.
+
+01:00:49.530 --> 01:00:56.730
+Wo Aktivitätsprotokolle zeigen, was Anwendungen getan haben, zeigen Audit-Protokolle, was Administratoren und Benutzer getan haben, wer wann eine Richtlinie für bedingt.
+
+01:00:56.810 --> 01:01:00.930
+Zugriff geändert hat, welches Konto eine Anwendungsberechtigung hinzufügte, die nicht der genehmigten Basislinien sprach,
+
+01:01:00.930 --> 01:01:04.170
+welche Admin einen Benutzer sonntags um zwei Uhr morgens aus einer privilegierten Rolle entfernte.
+
+01:01:04.910 --> 01:01:10.930
+Dies ist die Nachweisspur, auf die Governance-Frameworks angewiesen sind und es sind die Daten, auf die Incident-Response-Teams als erstes zugreifen, wenn etwas schief geht.
+
+01:01:10.930 --> 01:01:17.770
+Das Einspeisen von Audit-Protokollen in ein Siem, wie Microsoft Sentinel, schafft die Korrelationsfähigkeit, die aus einzelnen Ereignissen Muster macht.
+
+01:01:17.990 --> 01:01:19.830
+Eine einzelne ungewöhnliche Berechtigungsvergabe ist rauschen.
+
+01:01:20.290 --> 01:01:25.030
+Drei ungewöhnliche Berechtigungsvergaben von derselben Quelle in derselben Stunde sind ein Signal, das sofortige Aufmerksamkeit erfordert.
+
+01:01:25.550 --> 01:01:27.430
+Alarmierung muss spezifisch sein, um nützlich zu sein.
+
+01:01:27.950 --> 01:01:29.610
+Allgemeine, irgendetwas ist passiert.
+
+01:01:29.890 --> 01:01:33.390
+Alarme erzeugen Alarmmüdigkeit und trainieren Teams darauf, das Benachrichtigungssystem zu ignorieren.
+
+01:01:33.590 --> 01:01:34.930
+Effektive Alarmierung ist zielgerichtet.
+
+01:01:34.930 --> 01:01:39.830
+Massenlöschungen über einem definierten Schwellenwert, neue Admin-Zustimmungen außerhalb der Geschäftszeiten,
+
+01:01:40.230 --> 01:01:44.010
+Dienstprinzipale, die Berechtigungen erhalten, die nicht Teil ihrer registrierten Basislinie waren,
+
+01:01:44.290 --> 01:01:46.290
+Anmeldungen von Konten, die nur für Dienste sein sollten.
+
+01:01:46.710 --> 01:01:49.250
+Diese Bedingungen lassen sich als graphbasierte Erkennungsregeln erstellen.
+
+01:01:49.810 --> 01:01:55.490
+Die Logik läuft nach Zeitplan, vergleicht den aktuellen Status mit dem erwarteten Status und löst nur aus, wenn die Abweichung real ist.
+
+01:01:56.190 --> 01:02:00.650
+Fehlerverfolgung in ihrer Automatisierung verdient die gleiche Sorgfalt wie die Fehlerverfolgung in jedem produktiven Software-System.
+
+01:02:00.650 --> 01:02:08.970
+Vorübergehende Fehler wie ein 503 von einem kurzzeitig nicht verfügbaren Endpunkt oder ein Timeout bei einer großen Abfrage sind zu erwarten und mit richtiger Wiederholungslogik behebbar.
+
+01:02:09.510 --> 01:02:10.490
+Dauerhafte Fehler sind anders.
+
+01:02:11.310 --> 01:02:17.110
+Wiederholte 403 Fehler, die auf eine Berechtigungsänderung hindeuten, oder konsistente 400 Fehler, die auf eine fehlerhafte Anfrage nach einem LP-Update hinweisen,
+
+01:02:17.230 --> 01:02:20.270
+sind Signale dafür, dass etwas strukturelles Aufmerksamkeit erfordert.
+
+01:02:20.650 --> 01:02:26.790
+Ein Protokollierungsmuster, das diese beiden Kategorien unterscheidet, verwandelt ihren Fehlerstrom von Rauschen in ein operatives Dashboard.
+
+01:02:26.790 --> 01:02:34.290
+Sie sehen, welche Workflows sauber laufen, welche eine Anpassung der Wiederholungsrichtlinie benötigen und welche einen Menschen erfordern, um zu untersuchen, warum sie konsistent fehlschlagen.
+
+01:02:35.190 --> 01:02:38.130
+Runbooks bieten ihrem Team eine strukturierte Reaktion, wenn Vorfälle auftreten.
+
+01:02:38.530 --> 01:02:40.830
+Nicht jeder Alarm erfordert eine Untersuchung von Grund auf.
+
+01:02:41.310 --> 01:02:46.790
+Ein dokumentiertes Runbook für häufige Szenarien wie Drosselungsereignisse, Warnungen vor Zertifikatsablauf oder Erkennung von Berechtigungsabweichungen
+
+01:02:47.370 --> 01:02:51.270
+bedeutet, dass das Bereitschaftsteam einem bewährten Prozess folgt, anstatt unter Druck um drei morgens zu improvisieren.
+
+01:02:53.270 --> 01:02:54.870
+Schuldlose Postmortems schließen den Kreis.
+
+01:02:54.870 --> 01:03:02.730
+Wenn in der Produktion etwas fehlschlägt, sollte das Gespräch mit aktualisierten Runbooks, verbesserten Alarmschwellenwerten und besserer Testabdeckung für den aufgetretenen Fehlermodus enden.
+
+01:03:02.910 --> 01:03:05.250
+Es sollte nicht damit enden, dass jemand für eine Lücke verantwortlich gemacht wird.
+
+01:03:05.570 --> 01:03:06.690
+Der Prozess selbst hätte es abfangen.
+
+01:03:07.270 --> 01:03:08.490
+Betrieb hält Systeme am Laufen.
+
+01:03:09.030 --> 01:03:10.270
+Lassen Sie uns nun über den zukünftigen Start.
+
+01:03:11.030 --> 01:03:14.890
+Die Zukunft der M365-Administration 2027 und darüber hinaus.
+
+01:03:14.890 --> 01:03:22.610
+Stellen Sie sich die Rolle des M365-Administrators im Jahr 2027 vor, nicht wie sie heute existiert, reaktiv, ticketgesteuert, portalabhängig,
+
+01:03:22.770 --> 01:03:27.150
+sondern wie sie aktiv von den Organisationen neu definiert wird, die bereits an der Grenze dessen arbeiten, was Graph möglich macht.
+
+01:03:27.890 --> 01:03:28.850
+Das Portal verschwindet nicht.
+
+01:03:30.290 --> 01:03:33.090
+Es bleibt als Schnittstelle für einfache gelegentliche Aufgaben bestehen,
+
+01:03:33.090 --> 01:03:38.430
+wie das Überprüfen einer Einstellung, das Verifizieren einer Konfiguration oder das Untersuchen eines bestimmten Kontos während eines Vorfalls.
+
+01:03:38.430 --> 01:03:43.170
+Die ernsthafte Arbeit findet jedoch auf der API-Ebene statt, dort, wo die Arbeitsweise einer Organisation geprägt wird.
+
+01:03:44.070 --> 01:03:46.250
+Konfigurationen werden im Code deklariert und über Pipelines bereitgestellt.
+
+01:03:46.590 --> 01:03:49.530
+Governance wird durch Automatisierung erzwungen und kontinuierlich validiert.
+
+01:03:50.410 --> 01:03:54.770
+Der Sicherheitsstatus wird von Systemen überwacht, die bei Abweichungen Alarm schlagen, statt von Menschen, die sie irgendwann bemerken.
+
+01:03:55.450 --> 01:03:56.270
+Das ist keine Vorhersage.
+
+01:03:56.470 --> 01:04:00.470
+Es ist eine Beschreibung von Infrastrukturen, die bei Organisationen bereits im Einsatz sind,
+
+01:04:00.590 --> 01:04:03.970
+die vor drei oder vier Jahren damit begannen und diesen Vorsprung seitdem stetig ausgebaut haben.
+
+01:04:04.530 --> 01:04:08.070
+Die Frage ist nicht, ob diese Zukunft eintritt, sondern ob Ihre Organisation darauf hinarbeitet
+
+01:04:08.070 --> 01:04:10.390
+oder ob sie bei deren Eintreffen mit der Lücke konfrontiert wird.
+
+01:04:11.810 --> 01:04:15.750
+KI und Agenten werden in diesem Zeitraum die primären Nutzer von Mandantendaten sein,
+
+01:04:15.950 --> 01:04:18.790
+nicht Benutzer, die Dokumentenbibliotheken durchsuchen, nicht Administratoren,
+
+01:04:19.070 --> 01:04:22.730
+die Berichte erstellen, sondern autonome Systeme, die tausende Graph-Aufrufe pro Stunde tätigen,
+
+01:04:22.790 --> 01:04:25.250
+um Entscheidungen zu treffen, Workflows auszuführen und Dienste zu koordinieren.
+
+01:04:26.030 --> 01:04:28.270
+Die Governance-Implikationen dieses Wandels stellen alles in den Schatten,
+
+01:04:28.330 --> 01:04:30.650
+was wir derzeit mit dem Management von Anwendungsberechtigungen assoziieren.
+
+01:04:31.250 --> 01:04:35.430
+Ihr Mandant wird mit Systemen interagieren, die schneller agieren, als jeder menschliche Prüfungsprozess verfolgen kann.
+
+01:04:35.430 --> 01:04:38.290
+Was bedeutet, dass die Kontrollen strukturell und nicht prozedural sein müssen?
+
+01:04:39.070 --> 01:04:41.850
+Policy as Code ist kein Modernisierungsprojekt für 2027,
+
+01:04:42.250 --> 01:04:45.790
+sondern die Grundvoraussetzung für jede Organisation, die KI-Agenten einsetzen will,
+
+01:04:45.870 --> 01:04:47.310
+unkontrollierbare Risiken zu schaffen.
+
+01:04:47.610 --> 01:04:49.890
+Die Veränderung in der Wertschätzung von Administrationen spiegelt dies wider.
+
+01:04:50.710 --> 01:04:53.950
+Systemdenken wird zur Kernkompetenz, die Architekten von Operatoren unterscheidet.
+
+01:04:54.790 --> 01:04:59.210
+Die Fähigkeit, zu durchdringen, wie Identitäten, Berechtigungen, Datenflüsse und Automatisierungsmuster
+
+01:04:59.210 --> 01:05:01.430
+in großem Maßstab interagieren, gewinnt an Bedeutung,
+
+01:05:01.530 --> 01:05:04.610
+während das Wissen darüber, welches Portalblatt welche Einstellung enthält, an Wert verliert,
+
+01:05:04.610 --> 01:05:08.310
+da mehr diese Einstellungen programmgesteuert verwaltet werden, das Datenmodell unter dem Portal,
+
+01:05:08.750 --> 01:05:11.490
+die Berechtigungsgrenzen, die einschränken, was Automatisierung erreichen kann
+
+01:05:11.490 --> 01:05:15.410
+und die Leistungsmuster, die bestimmen, ob groß angelegte Vorgänge erfolgreich sind oder gedrosselt werden.
+
+01:05:16.430 --> 01:05:19.070
+Dieses Wissen baut sich auf eine Weise auf, wie es Gruar-Vertrautheit niemals könnte.
+
+01:05:19.750 --> 01:05:22.310
+Automatisierung hört auf, eine Ausnahme zu sein und wird zum erwarteten Standard.
+
+01:05:22.870 --> 01:05:25.850
+Die Frage, die sich Organisationen bei jedem wiederholbaren Verwaltungsprozess stellen werden,
+
+01:05:25.930 --> 01:05:27.310
+lautet nicht, sollten wir das automatisieren.
+
+01:05:28.230 --> 01:05:30.010
+Sie lautet, warum wurde das noch nicht automatisiert?
+
+01:05:30.010 --> 01:05:35.190
+Die Organisationen, die in den nächsten 18 Monaten idempotente, versionierte und überwachte
+
+01:05:35.190 --> 01:05:39.010
+Automatisierungsinfrastrukturen aufbauen, sind diejenigen, die diese Frage selbstbewusst beantworten können.
+
+01:05:39.390 --> 01:05:42.270
+Diejenigen, die gewartet haben, müssen unter Druck neu aufbauen und gleichzeitig versuchen,
+
+01:05:42.350 --> 01:05:44.330
+KI-Systeme zu verwalten, für die sie nicht geplant haben.
+
+01:05:44.930 --> 01:05:47.310
+Die Durchsetzung von Sicherheit und Compliance folgt deshalb im Flugbahn.
+
+01:05:47.970 --> 01:05:50.890
+Manuelle Richtlinienprüfungen werden durch kontinuierliche Drifterkennung ersetzt.
+
+01:05:51.890 --> 01:05:54.070
+Auditvorbereitung wird durch eine permanente Nachweiserfassung ersetzt.
+
+01:05:54.070 --> 01:05:57.830
+Die Reaktion auf Vorfälle wird schneller, da GARF-Aktivitätsprotokolle den zeitlichen
+
+01:05:57.830 --> 01:06:00.290
+Ablauf von Ereignissen in Stunden statt in Tagen rekonstruierbar machen.
+
+01:06:00.630 --> 01:06:02.990
+Der Wettbewerbsvorteil ist für diejenigen, die früh handeln, nicht von Dauer.
+
+01:06:03.850 --> 01:06:05.530
+Irgendwann werden diese Praktiken zum Standard.
+
+01:06:06.050 --> 01:06:09.770
+Aber die Organisationen, die sie zuerst meistern, haben institutionelles Wissen aufgebaut,
+
+01:06:09.850 --> 01:06:11.690
+das man nicht einfach kaufen oder so schnell aufholen kann.
+
+01:06:12.330 --> 01:06:14.490
+Das Zeitfenster, um sich diesen Vorteil zu verschaffen, ist jetzt offen.
+
+01:06:14.750 --> 01:06:15.430
+Die Zukunft ist klar.
+
+01:06:17.030 --> 01:06:19.050
+Lassen Sie uns nun darüber sprechen, was Sie ab heute tun sollen.
+
+01:06:19.050 --> 01:06:24.150
+Ab heute, Ihre ersten Schritte, die Roadmap, die Fallstudien, die Fristen.
+
+01:06:25.310 --> 01:06:27.710
+Nichts davon zählt, bis jemand aus Ihrem Team ein Terminal öffnet.
+
+01:06:28.250 --> 01:06:30.530
+Sie müssen eine Abfrage gegen Ihren tatsächlichen Mandanten ausführen.
+
+01:06:31.050 --> 01:06:33.490
+Dieser erste Schritt ist kleiner, als Sie denken, und hier beginnt der Wandel.
+
+01:06:34.370 --> 01:06:37.630
+Beginnen Sie mit einer ehrlichen Bestandsaufnahme Ihres Ist-Zustands, kein Strategie-Meeting.
+
+01:06:37.870 --> 01:06:38.730
+Eine echte Inventur.
+
+01:06:39.510 --> 01:06:40.710
+Öffnen Sie eine Tabelle, wenn Sie müssen.
+
+01:06:41.210 --> 01:06:43.290
+Listen Sie jede wiederkehrende Aufgabe auf, die Ihr Teammanual erledigt.
+
+01:06:43.650 --> 01:06:47.550
+Notieren Sie, wie lange sie dauert, wie oft sie anfällt und ob es überhaupt eine Automatisierung gibt.
+
+01:06:47.550 --> 01:06:49.210
+Die meisten Teams stellen das Gleiche fest.
+
+01:06:49.530 --> 01:06:52.530
+Der Großteil Ihrer Zeit fließt in Aufgaben, die vollständig automatisierbar sind.
+
+01:06:53.010 --> 01:06:55.010
+Und Ihre vorhandene Automatisierung wurde ad hoc erstellt.
+
+01:06:55.370 --> 01:06:57.870
+Sie wird nicht überwacht und war nicht auf Zuverlässigkeit ausgelegt.
+
+01:06:58.310 --> 01:06:59.570
+Diese Bestandsaufnahme ist Ihr Ausgangspunkt.
+
+01:06:59.910 --> 01:07:02.710
+Sie zeigt Ihnen, wo das Potenzial liegt, bevor Sie eine einzige Zeile kurzschreiben.
+
+01:07:03.330 --> 01:07:05.590
+Während Sie die Prozesse prüfen, prüfen Sie auch Ihre Berechtigung.
+
+01:07:06.530 --> 01:07:10.390
+Führen Sie eine Abfrage durch, um Dienstprinzipale mit Berechtigung zu finden, die Sie seit 90 Tagen nicht genutzt haben.
+
+01:07:10.950 --> 01:07:13.030
+Erstellen Sie eine Liste von SharePoint-Webseiten und Weiterschaften.
+
+01:07:13.570 --> 01:07:16.510
+Prüfen Sie, welche App-Registrierungsbereiche angesammelt haben, die Sie eigentlich nicht benötigen.
+
+01:07:16.510 --> 01:07:19.870
+Sie wissen bereits, was Berechtigungsschulden kosten, wenn Sie Co-Pilot bereit sind.
+
+01:07:20.110 --> 01:07:21.910
+Das Ausmaß Ihrer eigenen Schulden zu sehen, ist motiviert.
+
+01:07:22.310 --> 01:07:24.030
+Das abstrakte Argument führt zu einem konkreten Problem.
+
+01:07:24.450 --> 01:07:25.670
+Schritt 2 ist das Erlernen der Grundlage.
+
+01:07:26.070 --> 01:07:28.230
+Der Einstieg ist einfacher, als es die Dokumentation vermuten hätte.
+
+01:07:28.870 --> 01:07:31.350
+Gehen Sie auf graph.microsoft.com und öffnen Sie den Graph Explorer.
+
+01:07:31.770 --> 01:07:34.930
+Er ermöglicht es Ihnen, Abfragen gegen Ihren Live-Mandanten ohne lokale Einrichtungen auszuführen.
+
+01:07:35.170 --> 01:07:35.730
+Fangen Sie dort an.
+
+01:07:36.470 --> 01:07:38.470
+Geben Sie GetUsers ein und schauen Sie sich die Antwort an.
+
+01:07:38.990 --> 01:07:42.670
+Fügen Sie eine Select-Anweisung, Fernzeigenamen und E-Mails hinzu, um zu sehen, wie dies die Datenlast reduziert.
+
+01:07:42.830 --> 01:07:44.890
+Führen Sie eine Abfrage für Gruppen aus und filtern Sie dann.
+
+01:07:44.890 --> 01:07:46.270
+Dies sind keine Produktionsskripte.
+
+01:07:46.610 --> 01:07:47.950
+Es sind Unterhaltung mit dem Datenmodell.
+
+01:07:48.470 --> 01:07:49.430
+Zehn Minuten Erkundung.
+
+01:07:49.750 --> 01:07:52.290
+Lehren Sie mehr über das Graph-Schema als eine Stunde lesen.
+
+01:07:53.070 --> 01:07:55.430
+Gehen Sie von dort zum PowerShell SDK in einer Testumgebung über.
+
+01:07:56.470 --> 01:07:59.970
+Verbinden Sie sich mit Ihrem eigenen Konto, rufen Sie etwas ab, ändern Sie etwas, das nicht kritisch ist.
+
+01:08:00.390 --> 01:08:02.910
+Sehen Sie, wie eine Drosselungsantwort aussieht, bevor Sie in der Produktion darauf stoßen.
+
+01:08:03.670 --> 01:08:06.270
+Verstehen Sie, was der Antworttext Ihnen darüber sagt, wann Sie es erneut versuchen sollten.
+
+01:08:06.830 --> 01:08:08.770
+Es geht hier noch nicht um Meisterschaft, sondern um Orientierung.
+
+01:08:09.510 --> 01:08:12.690
+Und Orientierung ist das, was das erste echte Projekt schneller voranbringt.
+
+01:08:12.810 --> 01:08:14.530
+Schritt 3 ist die Auswahl des ersten Projekts.
+
+01:08:14.890 --> 01:08:17.110
+Die Kriterien sind wichtiger als der technische Schwierigkeitsgrad.
+
+01:08:17.550 --> 01:08:19.410
+Sie möchten eine hohe Sichtbarkeit bei geringem Schadensradio.
+
+01:08:20.110 --> 01:08:21.590
+Lizenzreporting ist der klassische Einstiegspunkt.
+
+01:08:22.010 --> 01:08:22.930
+Es gibt keine Schreibvorgänge.
+
+01:08:23.230 --> 01:08:24.270
+Es bietet sofortigen Mehrwert.
+
+01:08:24.330 --> 01:08:28.510
+Den Stakeholder auch wirklich bemerken, die Benutzerbereitstellung für eine einzelne Abteilung ist der nächste Schritt.
+
+01:08:28.830 --> 01:08:29.790
+Bauen Sie es idempotent auf.
+
+01:08:30.190 --> 01:08:31.770
+Messen Sie den Status quo vor der Bereitstellung.
+
+01:08:32.350 --> 01:08:33.650
+Messen Sie zwei Wochen später erneut.
+
+01:08:34.110 --> 01:08:34.550
+Dokumentarget.
+
+01:08:35.550 --> 01:08:37.190
+Schritt 4 ist das Teilen Ihrer Ergebnisse.
+
+01:08:37.730 --> 01:08:39.450
+Zeigen Sie ein Dashboard der zurückgewonnenen Lizenzen.
+
+01:08:39.910 --> 01:08:42.210
+Vergleichen Sie die Bereitstellungszeiten vor und nach der Änderung.
+
+01:08:42.690 --> 01:08:43.390
+Das sind nicht nur Kennzahlen.
+
+01:08:43.390 --> 01:08:45.950
+Es sind die Argumente für die nächste Investitionsphase.
+
+01:08:46.390 --> 01:08:47.790
+Ergebnisse werden zur Budgetbegründung.
+
+01:08:48.790 --> 01:08:50.970
+Budgetbegründungen führen zu dedizierten Automatisierungsteams.
+
+01:08:51.590 --> 01:08:54.510
+Und diese Teams bauen die Infrastruktur, die Graph braucht, um ihr volles Potenzial zu entfalten.
+
+01:08:54.930 --> 01:08:55.830
+Schritt 5 ist der Kalender.
+
+01:08:56.290 --> 01:08:59.250
+Wenn Azure AD Graph noch in Ihrer Umgebung ist, ist das ein Notfall.
+
+01:09:01.090 --> 01:09:03.510
+Die Graph CLI wird im August 2026 eingestellt.
+
+01:09:04.170 --> 01:09:06.650
+Änderungen an den Mailberechtigungen kommen im Dezember 2020.
+
+01:09:07.270 --> 01:09:08.750
+Tragen Sie diese Daten sofort in Ihren Tracker.
+
+01:09:09.050 --> 01:09:10.670
+Tun Sie es, bevor dieser Abschnitt endet.
+
+01:09:10.670 --> 01:09:12.050
+Tun Sie es, bevor die Episode zählen.
+
+01:09:12.050 --> 01:09:13.010
+Hangen Sie klein an.
+
+01:09:13.650 --> 01:09:14.210
+Messen Sie alles.
+
+01:09:14.650 --> 01:09:15.050
+Das funktioniert.
+
+01:09:15.850 --> 01:09:17.110
+Das Portal ist nur eine Komfortschicht.
+
+01:09:17.730 --> 01:09:18.610
+Graph ist Ihre Steuerungsebene.
+
+01:09:19.090 --> 01:09:21.810
+PowerShell ist der Motor, der es auf Unternehmensebene zum Laufen bringt.
+
+01:09:22.510 --> 01:09:26.410
+Alles, was wir heute besprochen haben, Benutzerlebenszyklen, Governance, Sicherheit und Co-Pilotbereitschaft,
+
+01:09:26.610 --> 01:09:27.750
+basiert auf diesem Fundament.
+
+01:09:28.610 --> 01:09:31.050
+Die Unternehmen, die jetzt darauf aufbauen, warten nicht ab, was passiert.
+
+01:09:31.590 --> 01:09:34.330
+Sie bauen sich einen Vorsprung auf, der jeden Monat schwerer einzuholen ist.
+
+01:09:34.610 --> 01:09:35.350
+Aber hier ist das Problem.
+
+01:09:35.350 --> 01:09:38.070
+Die Fristen sind real, die Qualifikationslücke ist real.
+
+01:09:38.350 --> 01:09:40.770
+Und die Berechtigungsschulden in Ihrem Tenant sind sehr real.
+
+01:09:41.610 --> 01:09:42.750
+Warten macht die Sache nicht einfacher.
+
+01:09:43.350 --> 01:09:45.350
+Was also tatsächlich passiert, ist ein Wandel in unserer Arbeitsweise.
+
+01:09:45.970 --> 01:09:46.970
+Daten Sie mit einem Audit.
+
+01:09:47.130 --> 01:09:48.050
+Wählen Sie ein Pilotprojekt.
+
+01:09:48.330 --> 01:09:49.070
+Messen Sie die Änderung.
+
+01:09:51.080 --> 01:09:52.760
+Jedes ernsthafte Graph-Programm hat genauso begonnen.
+
+01:09:53.260 --> 01:09:54.340
+Es begann nicht nur einer großen Initiative.
+
+01:09:54.880 --> 01:09:58.220
+Begann damit, dass jemand eine Abfrage ausführte und Daten sah, die das Portal nie zeigte.
+
+01:09:58.220 --> 01:10:02.360
+Wenn das Ihre Sicht auf MTRAM65 verändert hat, folgen Sie mir, Mirko Peters, auf LinkedIn
+
+01:10:02.360 --> 01:10:03.880
+und hinterlassen Sie eine Bewertung für den Podcast.
+
+01:10:04.200 --> 01:10:05.300
+Es hilft anderen, ihn zu finden.
+
+01:10:05.420 --> 01:10:07.480
+Und teilen Sie Ihre größte Herausforderung mit Graph in den Kommentaren.
+
+01:10:07.760 --> 01:10:08.400
+Lese jeden Einzelnen.
