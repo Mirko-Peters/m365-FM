@@ -218,8 +218,8 @@ class PlanAndReader(unittest.TestCase):
 
     def test_site_reader_renders_en_and_translated(self):
         import generate_site as GS
-        f = sorted(glob.glob(str(REPO / "data" / "articles" / "*.json")))[0]
-        real = json.load(open(f))
+        # erste Datei mit deutscher Fassung: der taegliche Artikel-Lauf legt neue Dateien zunaechst nur mit "en" an
+        real = next(r for r in (json.load(open(f)) for f in sorted(glob.glob(str(REPO / "data" / "articles" / "*.json")))) if "de" in r)
         de = real["de"]
         en = {**copy.deepcopy(de), "src": "sonnet"}   # keine echte englische Fassung vorhanden: echte Struktur als en
         for lang, art in (("en", en), ("de", de)):
