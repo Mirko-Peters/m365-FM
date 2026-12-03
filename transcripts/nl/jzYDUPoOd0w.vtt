@@ -1,0 +1,634 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.960
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.140 --> 00:00:09.580
+Azure Event Grid is het onderdeel van Azure dat je apps vertelt wat er al is gebeurd.
+
+00:00:09.760 --> 00:00:12.940
+Een bestand wordt opgeslagen, een apparaat maakt verbinding, een bestelling komt binnen,
+
+00:00:13.140 --> 00:00:16.540
+en in plaats van dat je code steeds opnieuw vragen stelt, levert Event Grid gewoon het nieuws.
+
+00:00:16.760 --> 00:00:21.320
+Veel mensen lopen vast omdat Event Grid, Service Bus en Event Hubs allemaal op elkaar lijken.
+
+00:00:21.580 --> 00:00:27.880
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:27.880 --> 00:00:32.920
+Vandaag bespreken we Azure Event Grid in begrijpelijke taal en bepalen we waar het thuis hoort ten opzichte van de andere twee.
+
+00:00:33.160 --> 00:00:35.180
+Waarom komt Event Driven steeds weer ter sprake?
+
+00:00:35.380 --> 00:00:37.980
+Denk eens aan hoe de meeste software controleert op wijzigingen.
+
+00:00:38.160 --> 00:00:41.580
+Het stelt steeds dezelfde vraag met een timer in de hoop dat er iets verandert.
+
+00:00:41.760 --> 00:00:46.280
+Een service wordt elke minuut wakker, controleert een database, vindt niets nieuws en gaat weer slapen.
+
+00:00:46.480 --> 00:00:51.780
+Dat werkt, maar je betaalt voor elke lege controle en je app loopt altijd een beetje achter op de werkelijkheid.
+
+00:00:51.960 --> 00:00:53.820
+Event gestuurd ontwerpen draait dat om.
+
+00:00:53.820 --> 00:00:57.680
+In plaats van te vragen of er iets is veranderd, krijg je app het direct te horen zodra het gebeurt.
+
+00:00:57.680 --> 00:01:00.720
+Je hoeft niet langer de deur in de gaten te houden, maar luistert naar een klop.
+
+00:01:00.820 --> 00:01:03.220
+In een druksysteem is dat verschil snel merkbaar.
+
+00:01:03.440 --> 00:01:10.780
+Elke minuut een dozijn services controleren kost veel tijd en geld, terwijl de verandering waar je echt om geeft pas bij de volgende controle opvalt.
+
+00:01:10.980 --> 00:01:14.080
+Het is daarom belangrijk om duidelijk te definiëren wat een gebeurtenis is.
+
+00:01:14.240 --> 00:01:18.800
+Een gebeurtenis is het kleinste stukje informatie dat volledig beschrijft wat er in het systeem is gebeurd.
+
+00:01:19.020 --> 00:01:26.820
+Elke gebeurtenis bevat een paar basisgegevens, zoals waar het vandaan komt, wanneer het is gebeurd en een unieke idee, samen met de details die relevant zijn voor die specifieke gebeurtenis.
+
+00:01:27.000 --> 00:01:32.660
+In Azure kan dat bijvoorbeeld een bestand zijn dat in een opslagaccount terechtkomt, wat in feite gewoon de plek is waar je bestanden in de cloud worden opgeslagen.
+
+00:01:32.840 --> 00:01:37.300
+Het kan ook een apparaat zijn dat verbinding maakt met IoT-hub of een bestelling die binnenkomt in een app die je zelf hebt gebouwd.
+
+00:01:37.440 --> 00:01:42.540
+De gebeurtenis zelf is klein, misschien een paar regels tekst, maar bevat genoeg informatie om je code te laten weten dat er iets is veranderd.
+
+00:01:42.540 --> 00:01:46.860
+En hier komt het belangrijke gedeelte. Een gebeurtenis voert geen taken uit, maar brengt nieuws over.
+
+00:01:47.040 --> 00:01:50.120
+Ergens anders leest een stuk code dat nieuws en bepaalt wat er vervolgens moet gebeuren.
+
+00:01:50.300 --> 00:01:57.660
+Die scheiding maakt de groei van gebeurtenisgestuurde systemen mogelijk, omdat het onderdeel dat een wijziging aankondigt en het onderdeel dat erop reageert nooit hetzelfde softwareprogramma hoeven te zijn.
+
+00:01:57.820 --> 00:02:01.460
+Als je gebeurtenissen op die manier bekijkt, wordt het ontbrekende onderdeel duidelijk.
+
+00:02:01.640 --> 00:02:07.140
+Iets moet al dat nieuws opvangen en doorgeven aan de juiste plek en die taak is weggelegd voor Azure Event Grid.
+
+00:02:07.840 --> 00:02:12.460
+Azure Event Grid is precies wat het doet, gebeurtenissen opvangen en doorgeven.
+
+00:02:12.660 --> 00:02:18.980
+Het is een volledig beheerde publish-subscribe-service voor het distribueren van berichten, speciaal ontwikkeld door Microsoft voor gebeurtenisgestuurde apps.
+
+00:02:19.200 --> 00:02:21.860
+Volledig beheerd betekent dat je er geen servers voor hoeft te draaien.
+
+00:02:22.020 --> 00:02:26.540
+Je maakt een paar resources aan en Azure zorgt ervoor dat de service op de achtergrond blijft draaien en schalen.
+
+00:02:26.720 --> 00:02:28.760
+Je kunt het vergelijken met een postkantoor.
+
+00:02:28.960 --> 00:02:34.280
+Uitgevers leveren nieuws aan, Event Grid sorteert het en abonnees ontvangen precies de items waarvoor ze zich hebben aangemeld.
+
+00:02:34.280 --> 00:02:38.420
+Niemand hoeft elkaars adres te weten, want het sorteercentrum regelt de overdracht.
+
+00:02:38.760 --> 00:02:40.580
+Gebeurtenissen komen via twee deuren binnen.
+
+00:02:40.800 --> 00:02:45.920
+Apps en services versturen ze meestal via HTTP, dezelfde taal die je browser gebruikt om met websites te communiceren.
+
+00:02:46.140 --> 00:02:52.960
+Apparaten zoals sensoren in een fabriek kunnen ze via MQTT versturen, een lichtgewicht protocol dat is ontworpen voor kleine berichten en onbetrouwbare verbindingen.
+
+00:02:53.100 --> 00:02:56.300
+In eerste instantie hoef je alleen te weten dat beide deuren naar hetzelfde sorteercentrum leiden.
+
+00:02:56.820 --> 00:02:57.860
+Er is ook een gedeelde taal.
+
+00:02:57.860 --> 00:03:06.760
+Event Grid ondersteunt cloudgebeurtenissen, een open standaard voor het beschrijven van gebeurtenissen, zodat een systeem dat door het ene team is gebouwd, een gebeurtenis kan doorgeven aan een systeem dat door een ander team is gebouwd en dat de gebeurtenis dan nog steeds begrijpelijk is.
+
+00:03:06.940 --> 00:03:11.940
+Dat is belangrijker dan het klinkt, want standaarden voorkomen dat elke integratie een op maat gemaakte vertauwklus wordt.
+
+00:03:12.120 --> 00:03:14.680
+Het schaalt ook automatisch, zonder dat je erover hoeft na te denken.
+
+00:03:14.680 --> 00:03:20.040
+Je hoeft geen servers te dimensioneren of de capaciteit te schatten, want de service regelt dat naarmate het aantal gebeurtenissen toeneemt.
+
+00:03:20.180 --> 00:03:23.020
+Dat is het soort klusje dat je pas merkt als je het handmatig hebt moeten doen.
+
+00:03:23.020 --> 00:03:25.720
+Zeg dit er maar meteen bij, want het voorkomt verwarring later.
+
+00:03:25.920 --> 00:03:29.500
+Event Grid is een bezorgservice, geen plek waar je bedrijfslogica zich bevindt.
+
+00:03:29.600 --> 00:03:34.860
+De enige taak is het transporteren van gebeurtenissen van de systemen die ze genereren naar de systemen die ze verwerken.
+
+00:03:35.040 --> 00:03:36.600
+De doorstuurregels die je nodig hebt.
+
+00:03:36.760 --> 00:03:39.280
+Om Event Grid te gebruiken heb je alleen doorstuurregels nodig.
+
+00:03:39.500 --> 00:03:42.640
+Zodra je deze begrijpt, voelt de meeste documentatie niet meer als een vreemde taal.
+
+00:03:42.780 --> 00:03:44.940
+De eerste is een gebeurtenis, die we al eerder hebben gezien.
+
+00:03:45.120 --> 00:03:48.600
+Het is de registratie van iets dat is gebeurd, met een bron, een tijdstip en een unieke idee.
+
+00:03:48.860 --> 00:03:50.120
+De tweede is een uitgever.
+
+00:03:50.120 --> 00:03:55.340
+Een uitgever is de applicatie die de gebeurtenis naar Event Grid stuurt en de gebeurtenisbron is de plek waar het daadwerkelijk is gebeurd.
+
+00:03:55.520 --> 00:03:57.000
+Vaak zijn dit dezelfde systemen.
+
+00:03:57.120 --> 00:04:01.100
+Een opslagaccount publiceert een gebeurtenis wanneer een bestand arriveert en is tevens de bron van die gebeurtenis.
+
+00:04:01.240 --> 00:04:02.880
+Dus de twee woorden verwijzen naar vrijwel hetzelfde.
+
+00:04:03.040 --> 00:04:04.280
+De derde is een onderwerp.
+
+00:04:04.380 --> 00:04:08.360
+Een onderwerp is het kanaal dat gerelateerde gebeurtenissen bevat en waarin je publiceert.
+
+00:04:08.540 --> 00:04:11.060
+Je maakt meestal één onderwerp voor een groep gerelateerde gebeurtenissen,
+
+00:04:11.300 --> 00:04:14.580
+zodat alles over je bestellingen op één plek terechtkomt en alles over je bestanden op een andere.
+
+00:04:14.580 --> 00:04:17.440
+De vierde is een gebeurtenisabonnement en dit doet het echte werk.
+
+00:04:17.600 --> 00:04:22.760
+Een abonnement is uw instructie aan Event Grid om aan te geven welke gebeurtenissen over een bepaald onderwerp u wilt ontvangen en waar ze naartoe moeten worden gestuurd.
+
+00:04:22.960 --> 00:04:26.880
+Filteren speelt hier ook een rol omdat een abonnement gebeurtenissen kan selecteren op type of onderwerp.
+
+00:04:27.000 --> 00:04:30.500
+Zo kan een handeler voor facturen alleen luisteren naar bestanden die in een bepaalde map terechtkomen.
+
+00:04:30.720 --> 00:04:33.760
+Vervolgens is er de handeler die simpelweg aangeeft waar de gebeurtenis terechtkomt.
+
+00:04:33.880 --> 00:04:36.740
+Een handeler kan een webhoek zijn, een URL die een verzoek accepteert,
+
+00:04:36.980 --> 00:04:40.760
+of een Azure service zoals functions, eventhubs, servicebus of een opslagwachtrij.
+
+00:04:40.760 --> 00:04:43.380
+Een voorbeeld laat zien hoe de woorden met elkaar verbonden zijn.
+
+00:04:43.600 --> 00:04:45.860
+Laten we een enkel bestand van begin tot eind volgen.
+
+00:04:46.040 --> 00:04:51.240
+Een bestand komt aan in een opslagaccount, waarna de opslagservice een gebeurtenis, blob created, publiceert naar een onderwerp.
+
+00:04:51.320 --> 00:04:56.040
+Een abonnement op dat onderwerp is zo ingesteld dat het alleen gebeurtenissen, blob created, accepteert en dus alle andere gebeurtenissen negeert.
+
+00:04:56.220 --> 00:04:58.040
+Dat abonnement verwijst naar een Azure functie.
+
+00:04:58.220 --> 00:05:01.760
+De functie wordt geactiveerd, leest de gebeurtenis en voert er door uw opgegeven actie uit met dat bestand.
+
+00:05:01.940 --> 00:05:03.860
+Dat zijn vier woorden en één duidelijke keten.
+
+00:05:04.100 --> 00:05:06.080
+Let op de scheiding tussen onderwerp en abonnement.
+
+00:05:06.080 --> 00:05:12.800
+Eén onderwerp kan meerdere abonnementen voeden, waardoor dezelfde gebeurtenis tegelijkertijd een database writer, een notificatieservice en een auditlogboek kan bereiken.
+
+00:05:12.960 --> 00:05:18.320
+De uitgever hoeft nooit te weten hoeveel apparaten geïnteresseerd zijn in zijn nieuws en elke abonnee kan zelf kiezen waarnaar hij luistert.
+
+00:05:18.480 --> 00:05:24.940
+Deze begrippen komen ook voor in gebeurtenissystemen die veel verder rijken dan Azure, dus de kennis die je hierop doet, is van toepassing op vrijwel elke gebeurtenisgestuurde tool die je gebruikt.
+
+00:05:25.080 --> 00:05:29.240
+Voordat we verder gaan, is er één belangrijk punt dat je moet benadrukken, omdat het de manier waarop je hiermee werkt verandert.
+
+00:05:29.400 --> 00:05:30.920
+Er zijn drie soorten onderwerpen.
+
+00:05:30.920 --> 00:05:36.460
+Hier komt de verrassing die ik noemde. Je hoeft het onderwerp niet altijd zelf te maken, omdat Azure er een aantal kanten klaar levert.
+
+00:05:37.060 --> 00:05:41.700
+Systeemonderwerpen zijn ingebouwde onderwerpen die gebeurtenissen vertegenwoordigen die door Azure services worden gepubliceerd.
+
+00:05:41.860 --> 00:05:50.160
+Als je wilt reageren op bestanden in een opslagaccount, berichten in eventhubs of sleutels in Key Vault, weet een systeemonderwerp al hoe die wijzigingen moeten worden aangekondigd.
+
+00:05:50.320 --> 00:05:56.260
+Meer dan twintig Azure services ondersteunen dit, wat een groot deel van de gebeurtenissen dekt waar een beginner ooit in geïnteresseerd zal zijn.
+
+00:05:56.260 --> 00:06:03.540
+Eén detail verrast mensen. Alleen Azure services kunnen publiceren naar een systeemonderwerp, dus er is geen eindpunt en geen toegangssleutel waarmee je kunt publiceren.
+
+00:06:03.720 --> 00:06:08.280
+Je publiceert niet rechtstreeks naar een systeemtopic. Je abonneert je erop en laat Azure de aankondigingen doen.
+
+00:06:08.900 --> 00:06:16.420
+Systeemtopics hebben ook een klein voordeel, omdat Azure ze beheert. Je kunt monitoring en waarschuwingen instellen voor publicatie- en leveringsfouten zonder dat je dat zelf hoeft te bouwen.
+
+00:06:16.740 --> 00:06:19.720
+Aangepaste topics zijn de topics die je voor je eigen applicaties maakt.
+
+00:06:19.900 --> 00:06:25.760
+Een aangepast topic is een eigen resource met een eigen eindpunt, zodat je app er gebeurtenissen naar kan publiceren en andere applicaties zich erop kunnen abonneren.
+
+00:06:25.760 --> 00:06:30.480
+Als je iets bouwt en je wilt dat andere onderdelen van je systeem daarop reageren, dan is dit de manier waarop je te werk gaat.
+
+00:06:30.780 --> 00:06:36.200
+Partnertopics behandelen in een derde geval gebeurtenissen die van buiten Microsoft komen via een functie genaamd partnergebeurtenissen.
+
+00:06:36.460 --> 00:06:44.240
+Providers zoals Outnul en Microsoft Graph kunnen hun gebeurtenissen publiceren naar Eventgrid en je abonneert je erop op dezelfde manier als op andere applicaties.
+
+00:06:44.940 --> 00:06:47.880
+Het patroon is eenvoudig. Systeemtopics komen van Azure.
+
+00:06:48.240 --> 00:06:52.080
+Aangepaste topics komen van je code en partnertopics komen van externe providers.
+
+00:06:52.080 --> 00:06:56.520
+Alle drie eindigen op dezelfde plek een gebeurtenisabonnement dat bepaalt waar de gebeurtenissen naartoe gaan.
+
+00:06:56.680 --> 00:06:58.820
+In de praktijk hoef je vaak helemaal niets te bouwen.
+
+00:06:58.980 --> 00:07:04.460
+Je zoekt het systeemonderwerp dat de wijziging waar je omgeeft al uitzendt, koppelt een abonnement aan je handler en gaat verder.
+
+00:07:04.680 --> 00:07:05.460
+Push of pull.
+
+00:07:05.700 --> 00:07:10.600
+Nu de gebeurtenissen binnenstromen, is de volgende beslissing hoe ze je app bereiken en Eventgrid biedt je twee antwoorden.
+
+00:07:11.000 --> 00:07:13.280
+Pushlevering is de standaard manier om erover na te denken.
+
+00:07:13.500 --> 00:07:18.640
+Je definieert een bestemming in een gebeurtenisabonnement en Eventgrid stuurt gebeurtenissen naar die bestemming zodra ze binnenkomen.
+
+00:07:18.640 --> 00:07:22.620
+Dit is meestal wat je wilt, omdat het het pollingproces waar we het eerder over hadden, overbodig maakt.
+
+00:07:22.760 --> 00:07:24.500
+Je stopt met vragen en begint met ontvangen.
+
+00:07:24.980 --> 00:07:26.100
+Pulllevering werkt andersom.
+
+00:07:26.280 --> 00:07:31.780
+In plaats van dat Eventgrid gebeurtenissen naar jou stuurt, maak je applicatie verbinding met Eventgrid en lees de gebeurtenissen wanneer deze klaar is.
+
+00:07:31.940 --> 00:07:35.640
+De app pakt een badge, bevestigt de voltooide gebeurtenissen en kan de rest later weer vrijgeven.
+
+00:07:36.360 --> 00:07:40.500
+Het is het verschil tussen post die door je brievenbus wordt gedeeld en een mailbox die je zelf controleert.
+
+00:07:40.740 --> 00:07:42.500
+Beide modi hebben dus hun eigen toepassing.
+
+00:07:42.700 --> 00:07:47.220
+Push is de beste keuze wanneer je app een verzoek kan ontvangen op een endpoint en je direct wilt reageren zodra je iets verandert.
+
+00:07:47.220 --> 00:07:53.760
+Pulllevering is geschikter wanneer uw app niet continu draait, wanneer u alleen op bepaalde momenten gebeurtenissen wilt verwerken of wanneer u een privé-netwerk nodig hebt.
+
+00:07:54.220 --> 00:07:58.420
+Privéverbindingen die het verkeer van het openbare internet weren, werken met Pulllevering en niet met Pushlevering.
+
+00:07:58.760 --> 00:08:03.840
+Pulllevering heeft nog een voordeel omdat consumenten verbinding maken met Eventgrid kunt u er meer toevoegen om sneller te lezen.
+
+00:08:04.020 --> 00:08:06.920
+Een enkel abonnement kan dus een kleine app of een hele vloot aan apps bedienen.
+
+00:08:07.560 --> 00:08:08.820
+Er is echter één aandachtspunt.
+
+00:08:09.120 --> 00:08:17.080
+Pulllevering werkt met onderwerpen binnen een Eventgrid namespace, een nieuwe resource model, dus de configuratie is iets anders dan de aangepaste en systeemonderwerpen die we zojuist hebben besproken.
+
+00:08:17.220 --> 00:08:21.320
+Als u net begint en uw app een endpoint kan aanbieden, is Pushlevering meestal de eenvoudigere optie.
+
+00:08:21.480 --> 00:08:23.440
+Als u twijfelt, kunt u een snelle test uitvoeren.
+
+00:08:23.640 --> 00:08:26.100
+Vraag uzelf af of uw app op elk moment een verzoek kan accepteren.
+
+00:08:26.260 --> 00:08:27.820
+Zo ja, dan is Pushlevering geschikt.
+
+00:08:28.020 --> 00:08:31.040
+Zo nee, of als u de controle wilt behouden, dan is Pulllevering de oplossing.
+
+00:08:31.280 --> 00:08:34.320
+Bij een mislukte levering zijn er herhaalpogingen en deadlettering verzoeken.
+
+00:08:34.320 --> 00:08:40.380
+De zorg die bijna elke beginner heeft, is terecht, wat gebeurt er als een handeler uitvalt op het exacte moment dat een event zich voordoet?
+
+00:08:40.480 --> 00:08:42.680
+Je zou dan kunnen denken dat het event gewoon verdwijnt.
+
+00:08:42.840 --> 00:08:46.620
+Het korte antwoord is nee, en die betrouwbaarheid is een belangrijke reden waarom mensen voor Eventgrid kiezen.
+
+00:08:46.920 --> 00:08:49.940
+Eventgrid levert minstens één keer en blijft het proberen als er iets misgaat.
+
+00:08:50.060 --> 00:08:56.480
+Het wacht 30 seconden op een reactie van je handeler en als er geen reactie komt, beschouwt het die levering als een mislukking en plaatst het het event in de wachtrij voor een nieuwe poging.
+
+00:08:56.640 --> 00:08:58.800
+De herhaalpogingen vinden niet allemaal tegelijk plaats.
+
+00:08:58.800 --> 00:09:02.480
+Ze vertragen in de loop van de tijd, net als kloppen op een deur dat steeds verder uit elkaar ligt.
+
+00:09:02.800 --> 00:09:13.340
+Eventgrid probeert het opnieuw na 10 seconden, dan na 30 seconden, dan na een minuut, dan na 5 minuten, dan na 10, dan na 30 minuten, dan na een uur, dan na 3 uur, dan na 6 uur en uiteindelijk elke 12 uur tot een hele dag.
+
+00:09:13.480 --> 00:09:15.380
+Je kunt dit gedrag op twee manieren aanpassen.
+
+00:09:15.600 --> 00:09:20.360
+De eerste is het maximale aantal pogingen, dat u kunt instellen tussen 1 en 30, met een standaardwaarde van 30.
+
+00:09:20.980 --> 00:09:24.520
+De tweede is de time to live, oftewel hoe lang een event in aanmerking komt voor aflevering.
+
+00:09:24.520 --> 00:09:29.600
+Deze kan worden ingesteld tussen 1 en 1440 minuten, met een standaardwaarde van 24 uur.
+
+00:09:29.760 --> 00:09:32.300
+De aflevering wordt gestopt zodra de limiet is bereikt.
+
+00:09:32.500 --> 00:09:38.260
+Een belangrijk detail is hier dat slechts een beperkt aantal reacties als succesvol wordt beschouwd, de codes 200 tot en met 204.
+
+00:09:38.880 --> 00:09:41.540
+Alles buiten dit bereik is een mislukking en wordt opnieuw geprobeerd.
+
+00:09:41.760 --> 00:09:44.000
+Sommige mislukkingen zijn het niet waard om opnieuw te proberen.
+
+00:09:44.140 --> 00:09:50.240
+Een ongeldig verzoek, een te grote payload of een verboden reactie zullen nooit slagen, dus eventgrid slaat de herhaalpogingen over en gaat direct door naar de volgende beslissing.
+
+00:09:50.440 --> 00:09:53.960
+Standaard is die beslissing om het event te laten vallen, vandaar dat het laatste punt belangrijk is.
+
+00:09:53.960 --> 00:09:55.420
+Dead lettering is het vangnet.
+
+00:09:55.600 --> 00:09:57.740
+Het is uitgeschakeld, tenzij u het inschakelt.
+
+00:09:57.900 --> 00:10:00.400
+Wanneer u het inschakelt, wijst u het naar een opslagcontainer.
+
+00:10:00.520 --> 00:10:07.540
+Elke gebeurtenis die niet kan worden afgeleverd, wordt daar geparkeerd in plaats van te verdwijnen, zodat u deze later kunt openen, kunt zien wat er mis is gegaan en deze opnieuw kunt afspelen zodra uw handeler weer functioneert.
+
+00:10:07.700 --> 00:10:11.960
+Dit vangnet gaat gepaard met een kleine vertraging van ongeveer 5 minuten voordat de gebeurtenis in de opslag terechtkomt.
+
+00:10:12.040 --> 00:10:14.920
+Als de container urenlang ontbreekt, wordt de gebeurtenis verwijderd.
+
+00:10:15.080 --> 00:10:16.820
+Stel dit de zin voordat u erop vertrouwt.
+
+00:10:16.820 --> 00:10:19.320
+Er zijn twee belangrijke kanttekeningen bij de configuratie.
+
+00:10:19.520 --> 00:10:24.060
+Eventgrid garandeert niet dat gebeurtenissen in de juiste volgorde aankomen, dus een latere gebeurtenis kan eerder verschijnen dan een eerdere.
+
+00:10:24.180 --> 00:10:29.680
+En minstens één keer afleveren betekent dat uw handeler dezelfde gebeurtenis mogelijk twee keer ziet, dus het is verstandig om uw handeler zo te ontwerpen dat deze meer dan eens kan worden uitgevoerd.
+
+00:10:29.820 --> 00:10:30.940
+De conclusie is simpel.
+
+00:10:31.140 --> 00:10:32.640
+U krijgt gratis herhaalpogingen.
+
+00:10:32.840 --> 00:10:38.220
+U kunt een vangnet toevoegen voor de harde fouten en u ontwerpt uw handeler zodat een dubbele gebeurtenis niets kapot maakt.
+
+00:10:38.220 --> 00:10:41.020
+Eventgrid vs. Servicebus vs. Eventhubs
+
+00:10:41.020 --> 00:10:49.500
+Met dit alles op zijn plaats kunnen we eindelijk de vraag beantwoorden die bijna iedereen bezighoudt, omdat deze drie services zo vaak samen worden genoemd dat ze op den duur door elkaar gaan lopen.
+
+00:10:49.720 --> 00:10:53.720
+De manier om ze van elkaar te onderscheiden is door ze niet langer te zien als drie versies van één service.
+
+00:10:53.960 --> 00:10:57.180
+Het zijn drie verschillende taken en elk is zeer goed in zijn eigen taak.
+
+00:10:57.280 --> 00:10:59.220
+Azure Eventgrid verzorgt reactieve gebeurtenisroutering.
+
+00:10:59.940 --> 00:11:05.080
+Het is er volledig op gericht om te reageren op een statuswijziging en het verwerkt gebeurtenissen, oftewel afzonderlijke meldingen.
+
+00:11:05.080 --> 00:11:11.920
+Je gebruikt Eventgrid wanneer er iets is gebeurd en je wilt dat de juiste code reageert, vooral in serverloze omgevingen waar je de service liever niet zelf beheert.
+
+00:11:12.100 --> 00:11:15.020
+Azure Eventhubs verzorgt big data streaming en verwerking.
+
+00:11:15.240 --> 00:11:21.200
+Het verwerkt gebeurtenisstromen, oftewel tijdgeordende reeksen van gebeurtenissen, en is ontworpen om miljoenen gebeurtenissen per seconde te verwerken.
+
+00:11:21.420 --> 00:11:27.840
+Eventhubs is de ideale oplossing wanneer je een stortvloed aan telemetriegegevens of sensorwaarden hebt die je in realtime wilt analyseren of later wilt opslaan.
+
+00:11:28.020 --> 00:11:31.700
+Dan is er nog Azure Servicebus dat transactionele berichten voor bedrijven verwerkt.
+
+00:11:31.700 --> 00:11:38.660
+Het verwerkt berichten met een hogere waarde en is ontworpen voor orderverwerking, financiële transacties en workflows waarbij een verloren bericht onacceptabel is.
+
+00:11:39.060 --> 00:11:44.820
+Servicebus is de tool die je nodig hebt wanneer het werk zelf betrouwbaar verwerkt moet worden en een notificatie alleen niet voldoende is.
+
+00:11:45.020 --> 00:11:46.560
+De verschillen zitten hem in de details.
+
+00:11:46.840 --> 00:11:51.640
+Eventgrid biedt geen garantie voor de volgorde van gebeurtenissen, terwijl Servicebus de first-in-first-out volgorde kan handhaven met behulp van sessies.
+
+00:11:51.860 --> 00:11:54.220
+Eventhubs daar een tegenordend gebeurtenissen binnen een partitie.
+
+00:11:54.220 --> 00:12:01.180
+Transacties en duplicatiedetecties zijn functies van Servicebus, terwijl de mogelijkheid om een stream terug te spoelen en opnieuw te verwerken, capture en replay, een functie van Eventhubs is.
+
+00:12:01.460 --> 00:12:04.700
+Deadlettering bestaat in Eventgrid en Servicebus, maar niet in Eventhubs.
+
+00:12:04.920 --> 00:12:06.940
+Ze spreken zelfs intern verschillende talen.
+
+00:12:07.140 --> 00:12:09.720
+Eventgrid gebruikt HTTP en MQTT.
+
+00:12:10.140 --> 00:12:13.800
+Eventhubs spreekt Kafka en HTTP en Servicebus spreekt ook HTTP.
+
+00:12:13.800 --> 00:12:20.380
+Je kiest zelden een service op basis van protocol, maar het verklaart wel waarom een tool die voor Kafka is ontwikkeld zo naadloos in Eventhubs past.
+
+00:12:20.560 --> 00:12:23.380
+Het belangrijkste is dat deze services geen concurrenten zijn.
+
+00:12:23.620 --> 00:12:25.560
+Ze zijn ontworpen om naast elkaar te bestaan.
+
+00:12:25.880 --> 00:12:33.800
+Microsoft's eigen voorbeeld is een webwinkel die Servicebus gebruikt om bestellingen te verwerken, Eventhubs om telemetriegegevens van de website vast te leggen en Eventgrid om te reageren op gebeurtenissen zoals de verzending van een artikel.
+
+00:12:34.000 --> 00:12:36.300
+Dat zijn drie services, drie taken en één systeem.
+
+00:12:36.420 --> 00:12:37.980
+De services voeden elkaar zelfs.
+
+00:12:38.100 --> 00:12:41.260
+Een abonnement kan gebeurtenissen rechtstreeks naar Eventhubs of Servicebus sturen.
+
+00:12:41.260 --> 00:12:45.280
+Eventgrid fungeert dus vaak als de toegangspoort die taken doorgeeft aan de service die ervoor is gebouwd.
+
+00:12:45.420 --> 00:12:49.700
+Dus de volgende keer dat iemand het over gebeurtenis gestuurde systemen heeft en deze drie noemt, kunt u ze plaatsen.
+
+00:12:50.040 --> 00:12:54.160
+Eventgrid kondigt Eventhubs streams aan en Servicebus levert de taken die moeten worden verwerkt.
+
+00:12:54.300 --> 00:12:55.900
+Een eenvoudig beeld om te onthouden.
+
+00:12:56.100 --> 00:12:58.080
+Hier is een afbeelding die het geheel samenvat.
+
+00:12:58.240 --> 00:13:01.780
+Een bestand komt in een opslagaccount terecht en Azure Storage publiceert een gebeurtenis.
+
+00:13:01.960 --> 00:13:03.920
+Een systeemtapik bewaart die gebeurtenis.
+
+00:13:04.120 --> 00:13:08.480
+Een abonnement filtert op gemaakte blobs en een Azure functie pakt deze op en voert de taak uit.
+
+00:13:08.480 --> 00:13:11.360
+Lees die keten nog eens en let op wat Eventgrid wel en niet heeft gedaan.
+
+00:13:11.560 --> 00:13:15.240
+Het heeft het nieuws doorgegeven dat er iets is gebeurd en het heeft het bestand zelf nooit aangeraakt.
+
+00:13:15.480 --> 00:13:16.320
+Dat is de hele rol.
+
+00:13:16.640 --> 00:13:20.480
+Eventgrid verplaatst gebeurtenissen van waar ze plaatsvinden naar waar ze nodig zijn en treedt vervolgens terug.
+
+00:13:20.680 --> 00:13:25.260
+Die keten is het patroon om te onthouden omdat bijna elke Eventgrid configuratie er een variant van is.
+
+00:13:25.440 --> 00:13:28.540
+De namen veranderen en de handler verandert, maar de structuur blijft hetzelfde.
+
+00:13:28.720 --> 00:13:30.220
+Hou ook het contrast goed in de gaten.
+
+00:13:30.440 --> 00:13:33.660
+Als je werk moet verzenden dat betrouwbaar verwerkt moet worden, dan is Servicebus de oplossing.
+
+00:13:33.660 --> 00:13:37.360
+Als je grote hoeveelheden data streamt om later te analyseren, dan zijn Eventhaps de oplossing.
+
+00:13:37.560 --> 00:13:42.520
+En als je simpelweg de juiste code nodig hebt om te reageren wanneer er iets verandert, dan is Eventgrid de oplossing.
+
+00:13:42.720 --> 00:13:44.400
+Even samenvatten en één vraag.
+
+00:13:44.660 --> 00:13:45.940
+Dus dit is waar we uitkomen.
+
+00:13:46.140 --> 00:13:49.420
+Azure Eventgrid is de roteringslaag die nieuws over wijzigingen doorgeeft.
+
+00:13:49.660 --> 00:13:54.640
+Onderwerpen bevatten die gebeurtenissen, abonnementen kiezen welke gebeurtenissen voor jou relevant zijn en handlers reageren erop.
+
+00:13:54.760 --> 00:13:58.580
+Wanneer de levering mislukt, zorgen herhaalpogingen en deadlettering ervoor dat de gebeurtenissen niet verloren gaan.
+
+00:13:58.580 --> 00:14:00.820
+Voordat je weggaat, denk eens naar overeenvraag.
+
+00:14:00.960 --> 00:14:05.420
+Kijk naar het werk dat je vandaag doet en zoek één ding dat je regelmatig controleert, voor het geval er iets is veranderd.
+
+00:14:05.540 --> 00:14:10.240
+Hoe zou je week eruit zien als je direct een melding kreeg wanneer er iets gebeurde, in plaats van dat je het zelf moet controleren?
+
+00:14:10.380 --> 00:14:16.320
+Als je de tools en de mindset die de toekomst van werk vormgeven wilt blijven beheersen, abonneer je dan op M365FM.
+
+00:14:16.580 --> 00:14:17.620
+Bedankt voor het luisteren.
+
+00:14:17.620 --> 00:14:47.600
+Bedankt voor het kijken.
