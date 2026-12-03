@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-08
 topics: [power-platform-center-of-excellence, power-platform-admin-center]
+video: gjXS0a34sVQ
+video_title: "I Audited 10 Power Platform CoEs – Here's Why They Fail"
+video_date: 2026-12-02
 keypoints:
   - "Learn says the CoE Starter Kit is no longer actively maintained and its core capabilities are now part of the Power Platform admin center. Issues are not reviewed."
   - "Use a Power Platform service admin or global tenant admin with roles and licenses assigned directly and permanently. Dynamics 365 service admin is not supported."
