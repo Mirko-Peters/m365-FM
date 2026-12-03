@@ -25,7 +25,7 @@ jobs:
           IN_LIMIT: ${{ inputs.limit }}
           IN_ARTICLE_DATE: ${{ inputs.article_date }}
         run: python3 tools/blog_release.py "$IN_DATE" "$IN_LIMIT" "$IN_ARTICLE_DATE"
-      - name: Speichern (auf die Website kommt es mit dem naechtlichen Seitenbau - Bot-Commits loesen keinen Bau aus)
+      - name: Speichern (Seiten entstehen mit dem Seitenbau, seit 26.11.2026 nur mittwochs; in die Datenbank kommen die Artikel ueber blog-index.yml - Bot-Commits loesen keinen Bau aus)
         run: |
           git config user.name "m365fm-bot"; git config user.email "bot@m365.fm"
           git add -A imports/blog imports/blog-queue data/sponsorships.json   # Reihen mit "sponsoring" (reihe.json) tragen ihre Artikel unter "posts" ein

@@ -200,7 +200,7 @@ def live_refs(ents):
 def publish(write, ents):
     """Schreibt blog-content/index.json (nur freigegebene, fehlerfreie Pakete) und blog-content/report.json."""
     items, rep = collect(ents)
-    write("blog-content/index.json", json.dumps({"version": 1, "items": items}, ensure_ascii=False, separators=(",", ":")))
+    write("blog-content/index.json", json.dumps({"version": 1, "built": int(time.time()), "items": items}, ensure_ascii=False, separators=(",", ":")))   # built: der Worker nimmt den juengeren von diesem und dem R2-Index (blog-index/index.json)
     write("blog-content/report.json", json.dumps(rep, ensure_ascii=False, indent=1))
     if items or rep["errors"] or rep["review"]:
         print(f"Content-Pakete Blog: {rep['approved']} freigegeben, {rep['review']} in Pruefung, {len(rep['errors'])} mit Fehlern")

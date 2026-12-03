@@ -1606,3 +1606,45 @@ test("d1 backup (D1-Kosten): Sicherung nur bei ausstehenden Migrationen, unklare
   assert.ok(src.indexOf('if (tokenOnly)') < src.indexOf('run(["d1", "migrations", "list"') && src.indexOf('run(["deploy"])') > src.indexOf("else {"), "TOKEN_ONLY: weder Liste noch Export noch Deploy");
   assert.match(src, /process\.env\.TOKEN_ONLY === "1"/);
 });
+
+test("contentblog: loadIndex nimmt den juengeren von Seitenbau-Index und R2-Index, jede Quelle darf ausfallen", async () => {
+  const { loadIndex, INDEX_KEY } = await import("../src/contentblog.js");
+  const old = globalThis.fetch;
+  const site = (o) => { globalThis.fetch = async () => (o === null ? { ok: false } : { ok: true, json: async () => o }); };
+  const r2 = (o) => ({ PAGES: { get: async (k) => { assert.equal(k, INDEX_KEY); if (o === "boom") throw new Error("R2 down"); return o === null ? null : { json: async () => o }; } } });
+  const ix = (built, ...slugs) => ({ version: 1, built, items: slugs.map((s) => ({ slug: s })) });
+  try {
+    site(ix(100, "a")); let r = await loadIndex({ SITE: "https://x", ...r2(ix(200, "a", "b")) });
+    assert.equal(r.src, "r2"); assert.equal(r.idx.items.length, 2, "R2 juenger: neuer Artikel schon vor dem Seitenbau");
+    site(ix(300, "a", "b", "c")); r = await loadIndex({ SITE: "https://x", ...r2(ix(200, "a", "b")) });
+    assert.equal(r.src, "site", "Seitenbau juenger: gilt");
+    site({ version: 1, items: [{ slug: "a" }] }); r = await loadIndex({ SITE: "https://x", ...r2(ix(5, "a", "b")) });
+    assert.equal(r.src, "r2", "Seitenbau-Index ohne built (alte Fassung) ist aelter");
+    site(null); r = await loadIndex({ SITE: "https://x", ...r2(ix(200, "b")) }); assert.equal(r.src, "r2", "Seite nicht erreichbar");
+    site(ix(100, "a")); r = await loadIndex({ SITE: "https://x", ...r2("boom") }); assert.equal(r.src, "site", "R2 faellt aus");
+    r = await loadIndex({ SITE: "https://x", ...r2(null) }); assert.equal(r.src, "site", "noch kein R2-Index");
+    r = await loadIndex({ SITE: "https://x" }); assert.equal(r.src, "site", "Staging ohne R2-Bindung");
+    site(null); r = await loadIndex({ SITE: "https://x", ...r2("boom") }); assert.deepEqual([r.src, r.idx], ["none", null], "beide aus: nichts importieren");
+  } finally { globalThis.fetch = old; }
+});
+
+test("contentblog: ein Artikel nur im R2-Index wird vor dem naechsten Seitenbau uebernommen (SQLite)", async () => {
+  const { DatabaseSync } = await import("node:sqlite");
+  const raw = new DatabaseSync(":memory:");
+  const dir = new URL("../migrations/", import.meta.url);
+  for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) raw.exec(readFileSync(new URL(f, dir), "utf-8"));
+  const db = { prepare(sql) { const st = raw.prepare(sql); let args = []; const o = { bind(...a) { args = a; return o; }, all: async () => ({ results: st.all(...args) }), first: async () => st.get(...args) ?? null, run: async () => st.run(...args) }; return o; } };
+  raw.exec(`INSERT INTO users(id,provider,sub,name,role,banned,created) VALUES(1,'g','1','Mirko','user',0,1);
+    INSERT INTO profiles(user_id,public,handle,headline,about,company,job,country,show_org,updated) VALUES(1,1,'mirko-p','','','','','',1,1)`);
+  const P = (slug) => ({ slug, lang: "en", title: "Titel " + slug, summary: "Kurz", html: "<p>Text</p>", author: "mirko-p", topics: [], faq: [], publish: true, published: 100, hash: "h-" + slug });
+  const old = globalThis.fetch; globalThis.fetch = async () => ({ ok: true, json: async () => ({ version: 1, built: 100, items: [P("alt")] }) });
+  const env = { DB: db, SITE: "https://x", PAGES: { get: async () => ({ json: async () => ({ version: 1, built: 200, items: [P("alt"), P("neu")] }) }) } };
+  try {
+    const { importContentBlog } = await import("../src/contentblog.js");
+    const r = await importContentBlog(env, () => 1000);
+    assert.equal(r.src, "r2"); assert.equal(r.created, 2);
+    assert.deepEqual(raw.prepare("SELECT slug,status FROM blog_posts ORDER BY slug").all().map((x) => x.slug + ":" + x.status), ["alt:live", "neu:live"]);
+    const again = await importContentBlog(env, () => 2000);
+    assert.deepEqual([again.created, again.updated], [0, 0], "zweiter Lauf: nichts doppelt");
+  } finally { globalThis.fetch = old; }
+});
