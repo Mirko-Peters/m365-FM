@@ -1,0 +1,1984 @@
+WEBVTT
+
+00:00:00.020 --> 00:00:04.720
+Hallo zusammen und herzlich willkommen zu einer weiteren Episode der Microsoft Knowledge Nuggets hier auf M365FM.
+
+00:00:05.040 --> 00:00:05.680
+Ich bin Mirko Peters.
+
+00:00:06.000 --> 00:00:08.220
+Stellen Sie sich vor, Sie benötigen eine virtuelle Maschine für eine kleine App.
+
+00:00:08.620 --> 00:00:11.480
+Sie wählen eine Region, eine VM-Größe, sehen den Preis und erstellen sie.
+
+00:00:12.040 --> 00:00:12.480
+Einfach, oder?
+
+00:00:12.900 --> 00:00:16.080
+Stellen Sie sich nun vor, dieselbe App benötigt plötzlich über Nacht 2000 VMs.
+
+00:00:16.640 --> 00:00:21.400
+Vielleicht führen Sie Simulationen aus, verarbeiten einen riesigen Datensatz oder testen Software mit tausenden kurzlebigen Workern.
+
+00:00:21.860 --> 00:00:24.440
+Plötzlich wird aus dieser einen einfachen VM-Wahl ein echtes Kopf zerbrechen.
+
+00:00:25.000 --> 00:00:27.400
+Die gewählte Größe hat in Ihrer Region möglicherweise nicht genügend Kapazität.
+
+00:00:27.500 --> 00:00:29.780
+Eine andere Größe könnte funktionieren, aber der Preis ändert sich.
+
+00:00:30.220 --> 00:00:32.720
+Bot-WM's kosten deutlich weniger, aber Azure kann sie jederzeit zurückführen.
+
+00:00:33.140 --> 00:00:37.480
+Sie könnten mehrere Virtual Machine Scale Sets erstellen und eigene Skripte schreiben, um nach Kapazität zu suchen.
+
+00:00:37.620 --> 00:00:39.440
+Aber das wird schnell zu einem Management-Alb-Traum.
+
+00:00:40.100 --> 00:00:42.500
+Hier ist die Frage, die Azure Compute Fleet beantworten soll.
+
+00:00:43.280 --> 00:00:46.420
+Warum sollte eine exakte VM-Größe eine große Bereitstellung komplett verhindern?
+
+00:00:47.000 --> 00:00:52.500
+Am Ende dieser Episode wissen Sie, was Compute Fleet tatsächlich tut, was es nicht tut und wo es sich neben Virtual Machine Scale Sets einfügt.
+
+00:00:53.640 --> 00:00:54.920
+Compute Fleet einfach erklärt.
+
+00:00:55.440 --> 00:00:59.940
+Azure Compute Fleet ist ein verwalteter Dienst, der Ihnen einen großen Pool an VRM-Rechenkapazität bereitstellt.
+
+00:01:00.860 --> 00:01:03.420
+Beachten Sie, dass ich nicht sagte, dass es eine spezifische Maschine erstellt.
+
+00:01:03.720 --> 00:01:11.740
+Sie sagen Azure, welche Art von Kapazität Sie nutzen können, wie viel Sie benötigen, wo Sie sie ausführen möchten und ob Sie Standard-On-Demand-VMs, kostengünstigere Spot-VMs, kostengünstigere Spot-VMs oder beides wünschen.
+
+00:01:12.440 --> 00:01:15.120
+Dann scannt Azure über diese akzeptablen Optionen hinweg nach Kapazität.
+
+00:01:15.120 --> 00:01:22.280
+Denken Sie an ein modernes Bürogebäude. Sie kommen nicht herein und fordern Schreibtisch 27 im achten Stock in einem exakten Raum mit einem exakten Fenster.
+
+00:01:23.040 --> 00:01:26.040
+Dadessen sagen Sie dem Gebäudemanager, ich brauche 500 Schreibtische für mein Team.
+
+00:01:26.580 --> 00:01:29.540
+Diese Etagen sind in Ordnung. Diese Raumanordnungen passen. Hier ist unser Budget.
+
+00:01:30.440 --> 00:01:32.280
+Der Manager schaut, was frei ist und bringt alle unter.
+
+00:01:32.780 --> 00:01:36.320
+Compute Fleet funktioniert genauso. Ihre Anfrage könnte lauten, ich brauche 1000 Worker.
+
+00:01:36.680 --> 00:01:38.180
+Sie benötigen diese Menge an CPU- und Arbeitsspeichern.
+
+00:01:38.500 --> 00:01:39.880
+Diese VM-Größen sind akzeptabel.
+
+00:01:39.880 --> 00:01:41.920
+Diese Verfügbarkeitszonen sind akzeptabel.
+
+00:01:42.300 --> 00:01:44.920
+Verwenden Sie On-Demand für einen Teil der Arbeitslast und Spot, wo es sinnvoll ist.
+
+00:01:45.800 --> 00:01:48.540
+Dieses breitere Netz macht es viel einfacher, verfügbare Kapazität zu finden.
+
+00:01:48.900 --> 00:01:51.400
+Eine VM-School ist einfach eine bestimmte Größe und Art einer virtuellen Maschine.
+
+00:01:52.260 --> 00:01:55.340
+Sie beschreibt Dinge wie CPU, Arbeitsspeicher, lokalen Speicher und Prozessor-Familie.
+
+00:01:55.740 --> 00:01:59.240
+Wenn Sie nur eine SKU anfordern, kann Azure nur nach dieser einen exakten Konfiguration suchen.
+
+00:01:59.700 --> 00:02:02.380
+Wenn die Kapazität belegt ist, wartet Ihre Bereitstellung oder schlägt fehl.
+
+00:02:02.680 --> 00:02:05.720
+Mit Compute Fleet listen Sie mehrere akzeptable VM-Größen auf.
+
+00:02:06.400 --> 00:02:08.680
+Azure kann Worker dann auf verschiedenen Größen verteilen,
+
+00:02:08.680 --> 00:02:10.680
+solange Ihre Workload auf beiden läuft.
+
+00:02:11.300 --> 00:02:14.020
+Bei großen Workloads ist genau diese Flexibilität der entscheidende Punkt.
+
+00:02:14.780 --> 00:02:17.540
+Compute Fleet kann bis zu 10.000 VMs in einer einzigen Bereitstellung verarbeiten.
+
+00:02:18.120 --> 00:02:20.260
+Sie müssen nicht länger Tausende von Maschinen einzeln erstellen
+
+00:02:20.260 --> 00:02:22.920
+oder separate Skripte für jede akzeptable VM-Größe schreiben.
+
+00:02:23.480 --> 00:02:25.020
+Stattdessen erstellen Sie eine einzige Fleet-Anforderung.
+
+00:02:25.320 --> 00:02:28.020
+Im Hintergrund prüft Azure die von Ihnen zugelassenen Kapazitätsoptionen,
+
+00:02:28.260 --> 00:02:29.320
+findet eine praktikale Mischung
+
+00:02:29.320 --> 00:02:31.500
+und erstellt die VM-Gruppen, aus denen die Fleet besteht.
+
+00:02:31.980 --> 00:02:35.220
+Sie müssen weiterhin das VM-Image, die Netzwerkkonfiguration und die Software bereitstellen,
+
+00:02:35.280 --> 00:02:35.960
+die jeder Worker ausführt.
+
+00:02:36.180 --> 00:02:38.500
+Fleet versteht Ihre geschäftliche Aufgabe nicht von selbst.
+
+00:02:38.940 --> 00:02:41.020
+Es weiß nicht, ob ein Worker ein finanzielles Risiko berechnet,
+
+00:02:41.440 --> 00:02:44.340
+ein Videoframe rendert, Software testet oder eine Genprobe verarbeitet.
+
+00:02:45.280 --> 00:02:47.340
+Leitet auch kein Web-Traffic weiter, ersetzt keinen Load-Balancer
+
+00:02:47.340 --> 00:02:49.060
+und repariert keinen Code innerhalb einer VM.
+
+00:02:50.100 --> 00:02:51.300
+Die Rolle von Fleet ist begeinst.
+
+00:02:51.680 --> 00:02:54.700
+Es hilft Ihnen beim Erwerb und der Verwaltung eines großen Pools an Rechenkapazität,
+
+00:02:54.760 --> 00:02:55.840
+wenn mehrere Wege zum Ziel führen.
+
+00:02:56.340 --> 00:02:57.100
+Das ist der entscheidende Wann.
+
+00:02:57.100 --> 00:03:00.280
+Anstatt Azure eine starre Einkaufsliste zu geben, die besagt,
+
+00:03:00.580 --> 00:03:03.200
+ich brauche tausend dieser exakten Maschine, stellen Sie eine praktische Anfrage,
+
+00:03:03.320 --> 00:03:06.260
+ich brauche diese Menge an Rechenleistung und das sind die Optionen, die funktionieren.
+
+00:03:08.430 --> 00:03:11.510
+Der nächste Teil macht diese Anfrage nützlich, denn Sie müssen entscheiden,
+
+00:03:11.610 --> 00:03:13.130
+wie viel Freiheit Sie Azure geben möchten.
+
+00:03:14.130 --> 00:03:15.970
+Die drei Entscheidungen, die Azure den nötigen Spielraum geben.
+
+00:03:15.970 --> 00:03:18.850
+Die erste Wahl ist die Liste der VM-Größen, die Sie akzeptieren.
+
+00:03:19.310 --> 00:03:22.530
+Die meisten fangen mit einem Namen wie D8 oder F16 an oder einer exakten SGU,
+
+00:03:22.650 --> 00:03:25.350
+was sinnvoll ist, wenn Sie einen Server betreiben und genau wissen, was er benötigt.
+
+00:03:25.770 --> 00:03:29.730
+Aber bei einer Fleet-Skalierung ist die bessere Frage nicht, welchen Prozessor-Namen möchte ich,
+
+00:03:30.770 --> 00:03:32.190
+sondern was braucht meine Arbeit eigentlich?
+
+00:03:33.350 --> 00:03:36.050
+Stellen Sie sich ein Risikomodell vor, das tausende einzelner Berechnungen durchführt.
+
+00:03:36.770 --> 00:03:40.010
+Jeder Worker benötigt genügend CPU und Speicher, um einen Datenteil zu verarbeiten.
+
+00:03:40.550 --> 00:03:43.270
+Es könnte genauso gut auf mehreren rechenorientierten VM-Familien laufen,
+
+00:03:43.350 --> 00:03:45.390
+selbst wenn der zugrunde liegende Prozessor ein anderer ist.
+
+00:03:45.970 --> 00:03:48.170
+Dem Job geht es darum, die Berechnungen korrekt abzuschließen.
+
+00:03:48.830 --> 00:03:51.210
+Es ist ihm egal, ob jeder Worker dasselbe Etikett auf der Verpackung hat.
+
+00:03:51.690 --> 00:03:54.910
+Anstatt also nur eine VM-Größe zuzulassen, können Sie mehrere Größen erlauben,
+
+00:03:54.950 --> 00:03:56.250
+die denselben praktischen Bedarf decken.
+
+00:03:56.590 --> 00:03:58.530
+Das gibt Azure mehr Kapazitätsoptionen zum Durchsuchen,
+
+00:03:58.610 --> 00:04:00.610
+während Ihre Worker dennoch die benötigten Ressourcen erhalten.
+
+00:04:01.090 --> 00:04:02.670
+Es gibt jedoch Grenzen für diese Flexibilität.
+
+00:04:03.190 --> 00:04:05.950
+Ihre Software muss auf jedem VM-Typ, den Sie zulassen, korrekt laufen.
+
+00:04:06.470 --> 00:04:08.850
+Wenn eine Familie einen speziellen Treiber, ein anderes Prozessordesign
+
+00:04:08.850 --> 00:04:10.550
+oder ein bestimmtes lokales Festplatten-Setup benötigt,
+
+00:04:10.610 --> 00:04:12.310
+fügen Sie sie nicht nur deshalb hinzu, weil sie günstiger aussieht.
+
+00:04:12.310 --> 00:04:15.510
+Eine breitere Liste ist nur hilfreich, wenn jede enthaltene Option auch eine echte Option ist.
+
+00:04:16.070 --> 00:04:18.990
+Die zweite Wahl betrifft das, was Azure bevorzugen soll, wenn es diese Option findet.
+
+00:04:19.590 --> 00:04:22.450
+Manchmal ist es wichtiger, die Arbeit zu beenden, als den niedrigsten Preis zu finden.
+
+00:04:23.330 --> 00:04:25.950
+Vielleicht muss ein Team eine nächtliche Berechnung vor Marktöffnung abschließen.
+
+00:04:26.690 --> 00:04:28.630
+In diesem Fall würden Sie eher eine kapazitierte Wahl treffen.
+
+00:04:29.450 --> 00:04:32.270
+Sie sagen Azure, finden Sie verfügbare Rechenleistungen, die meine Regeln erfüllen.
+
+00:04:32.690 --> 00:04:33.510
+Der Auftrag muss starten.
+
+00:04:34.310 --> 00:04:36.690
+Das bedeutet nicht, dass Azure Kapazität aus dem Nichts erschafft.
+
+00:04:36.690 --> 00:04:40.250
+Es bedeutet, dass Azure die von Ihnen erlaubten Größenzonen-Kaufoptionen durchsuchen
+
+00:04:40.250 --> 00:04:43.390
+und dann die Option mit der besten Chance auf einen Start Ihrer Worker bevorzugen kann.
+
+00:04:44.330 --> 00:04:45.470
+Andere Aufträge können einen anderen Weg.
+
+00:04:46.390 --> 00:04:49.430
+Vielleicht erstellen Sie Testumgebungen, führen eine große Simulation aus,
+
+00:04:49.490 --> 00:04:53.390
+die später wiederholt werden kann oder verarbeiten einen Dateirückstau ohne feste Friste.
+
+00:04:54.450 --> 00:04:56.750
+In diesen Fällen ist die Geschwindigkeit möglicherweise weniger wichtig, als die Kosten.
+
+00:04:57.190 --> 00:05:01.270
+Eine preisorientierte Wahl weist Azure an, kostengünstigere, zulässige Kapazitäten zu bevorzugen,
+
+00:05:01.330 --> 00:05:04.550
+was Ihre Rechnung senken kann, aber auch längere Wartezeiten auf genügend Worker bedeuten kann.
+
+00:05:04.550 --> 00:05:07.510
+Die günstigste Wahl ist nicht immer verfügbar, wenn Sie sie brauchen
+
+00:05:07.510 --> 00:05:10.470
+und bietet Ihnen möglicherweise nicht sofort die volle Kapazität.
+
+00:05:11.170 --> 00:05:12.310
+Das haben Sie sicher schon außerhalb von Azure.
+
+00:05:12.590 --> 00:05:14.810
+Ein günstiger Flug ist perfekt, wenn Ihr Zeitplan flexibel ist.
+
+00:05:15.590 --> 00:05:17.490
+Wenn Sie für ein wichtiges Meeting morgen früh irgendwo hin müssen,
+
+00:05:17.570 --> 00:05:20.070
+ist der niedrigste Tarif wahrscheinlich nicht die Entscheidung, die Ihnen hilft.
+
+00:05:20.450 --> 00:05:20.730
+Hilft.
+
+00:05:21.410 --> 00:05:23.550
+ComputeFleet lässt Sie bei der Rechenleistung denselben Kompromiss eingehen.
+
+00:05:23.950 --> 00:05:24.950
+Dann gibt es noch den Mittelweg.
+
+00:05:25.410 --> 00:05:27.990
+Viele Teams wollen nicht für jeden Worker den Höchstpreis zahlen,
+
+00:05:28.350 --> 00:05:31.330
+können aber auch keine Flotte akzeptieren, die nie eine nützliche Größe erreicht.
+
+00:05:31.330 --> 00:05:35.630
+Ein ausgewogener Ansatz gibt Azure Spielraum sowohl dem Preis als auch die verfügbare Exität zu berücksichtigen.
+
+00:05:35.790 --> 00:05:37.890
+Sie setzen die Grenzen und Azure arbeitet innerhalb dieser Vorgaben.
+
+00:05:38.110 --> 00:05:41.530
+Das ist ein wesentlich ehrlicherer Ansatz, als so zu tun, als hätte jede Arbeitslast ein einziges simples Ziel.
+
+00:05:42.050 --> 00:05:44.730
+Manche Aufträge brauchen eine Deadline, manche ein Budget, die meisten beides.
+
+00:05:45.910 --> 00:05:48.210
+Die dritte Wahl betrifft die Art und Weise, wie Sie die Maschinen selbst beschreiben.
+
+00:05:48.510 --> 00:05:52.770
+Sie können exakte SKUs auflisten, was gut funktioniert, wenn Sie bereits eine kleine Auswahl an Größen getestet haben,
+
+00:05:52.770 --> 00:05:56.250
+aber Azure bietet auch einen attributbasierten Ansatz an, der derzeit in der Vorschau verfügbar ist,
+
+00:05:56.310 --> 00:05:58.130
+bei dem Sie die Form der benötigten Rechenleistung beschreiben.
+
+00:05:58.130 --> 00:06:02.230
+Sie könnten beispielsweise einen Worker beschreiben, der eine bestimmte Menge an CPU, Arbeitsspeicher,
+
+00:06:02.310 --> 00:06:04.710
+lokalem Speicher oder einen Beschleuniger wie eine GPU benötigt.
+
+00:06:05.410 --> 00:06:07.830
+Azure kann dann VM-Größen finden, die diesen Anforderungen entsprechen.
+
+00:06:08.290 --> 00:06:09.210
+Denken Sie über den Unterschied nach.
+
+00:06:09.570 --> 00:06:11.910
+Eine SKU-Liste besagt, verwenden Sie diese benannten Modelle.
+
+00:06:12.430 --> 00:06:15.730
+Eine Attributanfrage besagt, finden Sie Maschinen mit diesen physischen Anforderungen.
+
+00:06:16.590 --> 00:06:19.710
+Der zweite Ansatz kann den Aufwand für die Aktualisierung Ihrer Flottenkonfiguration
+
+00:06:19.710 --> 00:06:21.770
+bei Verfügbarkeit neuerer VM-Generationen reduzieren.
+
+00:06:22.230 --> 00:06:25.550
+Doch Sie müssen Ihr Image und Ihre Software weiterhin auf den Maschinentypen testen, die Azure auswählen könnte.
+
+00:06:25.550 --> 00:06:28.430
+Verwechseln Sie Flexibilität nicht damit, jede Entscheidung aus der Hand zu.
+
+00:06:29.030 --> 00:06:31.710
+Sie definieren die sicheren Grenzen und Azure wählt innerhalb dieser aus.
+
+00:06:32.310 --> 00:06:33.530
+Das sind also die drei Entscheidungen.
+
+00:06:33.770 --> 00:06:37.050
+Welche VM-Größen oder Formen funktionieren, ob Kapazität oder Preis Vorrang hat
+
+00:06:37.050 --> 00:06:39.150
+und wie allgemein Sie die benötigte Rechenleistung beschreiben.
+
+00:06:40.210 --> 00:06:42.170
+Kostengünstigere Kapazität kann eine Flotte weitaus billiger machen.
+
+00:06:42.530 --> 00:06:44.330
+Aber es gibt eine Regel, die jedes Team einplanen muss.
+
+00:06:45.430 --> 00:06:46.750
+Manchmal kann Azure einen Worker entziehen.
+
+00:06:47.550 --> 00:06:49.910
+Hot- und On-Demand, günstige Plätze und reservierte Plätze.
+
+00:06:50.250 --> 00:06:53.110
+Lassen Sie uns also über die zwei Möglichkeiten sprechen, wie Sie für VMs in einer Flotte bezahlen.
+
+00:06:53.410 --> 00:06:54.710
+On-Demand-VMs sind die stabile Option.
+
+00:06:54.710 --> 00:06:57.970
+Sie fragen Azure nach einer VM, zahlen den normalen Preis während der Laufzeit
+
+00:06:57.970 --> 00:07:00.830
+und Azure fordert Sie nicht zurück, nur weil ein anderer Kunde diese Kapazität benötigt.
+
+00:07:01.390 --> 00:07:04.930
+Für Aufgaben, die kontinuierlich laufen müssen, bietet On-Demand-Kapazität eine verlässliche Basis.
+
+00:07:05.470 --> 00:07:08.770
+Stellen Sie es sich wie eine Buchung fester Plätze für Personen vor, die unbedingt bei der Veranstaltung sind.
+
+00:07:09.050 --> 00:07:11.930
+Ihr Job-Controller könnte dort laufen, Ihr Warteschlangendienst könnte davon abhängen
+
+00:07:11.930 --> 00:07:14.230
+oder Sie benötigen vielleicht eine Mindestanzahl an Workern, die die ganze Nacht laufen,
+
+00:07:14.310 --> 00:07:16.110
+weil ein Verpassen der Deadline am Morgen keine Option ist.
+
+00:07:16.650 --> 00:07:17.590
+Hot-VMs funktionieren anders.
+
+00:07:18.210 --> 00:07:20.950
+Azure verkauft ungenutzte Rechenkapazität zu einem niedrigeren Preis.
+
+00:07:20.950 --> 00:07:23.050
+Manchmal weit unter dem normalen On-Demand-Tarif.
+
+00:07:23.650 --> 00:07:27.270
+Das macht Spot nützlich, wenn Sie viel Arbeit zu erledigen haben und mit Unterbrechungen umgehen können.
+
+00:07:27.630 --> 00:07:29.410
+Doch der niedrige Preis ist an eine Bedingung geknüpft.
+
+00:07:29.810 --> 00:07:32.790
+Azure kann eine Spot-VM zurückfordern, wenn die Kapazität wieder benötigt wird.
+
+00:07:33.030 --> 00:07:34.570
+Die VM kann verschwinden, während sie arbeitet.
+
+00:07:34.970 --> 00:07:37.310
+Das bedeutet nicht, dass Spot in einem negativen Sinne unzuverlässig ist.
+
+00:07:37.530 --> 00:07:38.870
+Das bedeutet, dass Sie es zweckmäßig einsetzen.
+
+00:07:39.310 --> 00:07:42.330
+Eine Spot-VM ist nicht der Ort für die einzige Kopie einer wichtigen Datenbank,
+
+00:07:42.770 --> 00:07:46.610
+einen einzelnen benutzerseitigen Server oder einen Job, der stundenlangen Fortschritt verliert, wenn ein Worker stoppt.
+
+00:07:47.090 --> 00:07:48.290
+Sie planen das Ausscheiden des Worker sein.
+
+00:07:48.290 --> 00:07:50.350
+Deshalb ist eine gemischte Flotte oft sinnvoll.
+
+00:07:50.990 --> 00:07:53.870
+Sie behalten genügend On-Demand-VMs für die Arbeit, die weiterlaufen muss
+
+00:07:53.870 --> 00:07:56.310
+und fügen dann Spot-VMs für zusätzliche Rechenleistung hinzu.
+
+00:07:57.350 --> 00:08:00.450
+Wenn Spot-Kapazität verfügbar ist, kann die Flotte viel mehr Arbeit für weniger Geld verarbeiten.
+
+00:08:01.090 --> 00:08:04.410
+Wenn einige Spot-Worker verschwinden, laufen die grundlegenden On-Demand-Worker einfach weiter.
+
+00:08:04.890 --> 00:08:06.530
+Dieses Setup bietet Ihnen ein praktisches Gleichgewicht.
+
+00:08:07.030 --> 00:08:08.910
+Die stabilen Worker sichern ihren Mindestdurchsatz,
+
+00:08:09.110 --> 00:08:12.130
+während die Spot-Worker Ihnen helfen, früher fertig zu werden oder mehr Arbeit zu verarbeiten,
+
+00:08:12.250 --> 00:08:13.630
+wenn Azure freie Kapazitäten hat.
+
+00:08:14.690 --> 00:08:16.970
+Compute Fleet hilft dabei, die Kapazitätszeit dieser Mischung zu verwalten.
+
+00:08:16.970 --> 00:08:19.630
+Es kann die von Ihnen festgelegten Zuteilungsoptionen nutzen,
+
+00:08:19.750 --> 00:08:21.550
+nach geeigneten Spot- oder On-Demand-Optionen suchen
+
+00:08:21.550 --> 00:08:23.210
+und reagieren, wenn Spot-VMs entfernt werden.
+
+00:08:23.850 --> 00:08:26.770
+Dennoch kann die Flotte keine Arbeit schützen, die nur innerhalb einer VM existiert.
+
+00:08:27.250 --> 00:08:28.450
+Dafür muss Ihr Workload-Design sorgen.
+
+00:08:28.850 --> 00:08:30.090
+Denn Sie sich an Video-Renning auftrücken.
+
+00:08:30.410 --> 00:08:33.550
+Ein Worker rendert Frame 1 bis Frame 100, ein anderer übernimmt die nächste Gruppe.
+
+00:08:34.010 --> 00:08:35.870
+Wenn ein Spot-Worker mitten in einem Frame verschwindet,
+
+00:08:35.930 --> 00:08:39.150
+sollte das System diesen Frame als unvollständig markieren und an die Warteschlange zurücksenden.
+
+00:08:39.630 --> 00:08:40.870
+Der nächste Worker beginnt erneut damit.
+
+00:08:41.230 --> 00:08:42.550
+Kein Drama, kein verlorenes Projekt.
+
+00:08:42.550 --> 00:08:45.130
+Dasselbe Muster funktioniert für Simulationen,
+
+00:08:45.250 --> 00:08:47.190
+Datenextraktions- und Transformationsjobs,
+
+00:08:47.290 --> 00:08:48.870
+Software-Builds, automatisierte Tests,
+
+00:08:49.030 --> 00:08:50.730
+Entwicklungsumgebungen und Genomikverarbeitung,
+
+00:08:50.790 --> 00:08:52.290
+bei der viele Proben getrennt laufen können.
+
+00:08:53.090 --> 00:08:55.710
+Diese Jobs funktionieren gut, weil sie in kleinere Teile zerlegt werden können.
+
+00:08:56.090 --> 00:08:57.510
+Ein Worker kann eine Datei verarbeiten,
+
+00:08:57.610 --> 00:08:58.910
+ein Worker kann ein Szenario überrechnen,
+
+00:08:58.990 --> 00:09:00.170
+ein Worker kann ein Bild testen.
+
+00:09:00.830 --> 00:09:04.010
+Wenn der Worker ausfällt, kann ein anderer Worker diesen kleinen Teil später übernehmen.
+
+00:09:04.570 --> 00:09:06.690
+Ein einzelner Datenbank-Server ist jedoch eine ganz andere Aufgabe.
+
+00:09:06.690 --> 00:09:09.870
+Wenn die Datenbank ihre einzige Datenkopie auf einer Spot-VM speichert,
+
+00:09:09.930 --> 00:09:11.210
+kann eine Entfernung den Dienst unterbrechen
+
+00:09:11.210 --> 00:09:13.230
+und die Wiederherstellung gefährden und die Wiederherstellung gefährden.
+
+00:09:13.450 --> 00:09:15.190
+Dasselbe gilt für zustandsbehaftete Software,
+
+00:09:15.290 --> 00:09:16.430
+die nicht sauber neu starten kann,
+
+00:09:16.750 --> 00:09:18.230
+oder eine kundenorientierte Anwendung,
+
+00:09:18.290 --> 00:09:20.230
+die darauf angewiesen ist, dass eine VM online bleibt.
+
+00:09:20.950 --> 00:09:22.950
+Spot macht aus solchen Designs keine sicheren Designs.
+
+00:09:23.690 --> 00:09:25.270
+Speichern Sie für einen spotfreundlichen Workload
+
+00:09:25.270 --> 00:09:27.370
+den Fortschritt an einem dauerhaften Ort außerhalb der Workerfahrt.
+
+00:09:27.690 --> 00:09:30.470
+Das könnte ein Speicherkonto, eine Datenbank oder ein anderer Dienst sein,
+
+00:09:30.510 --> 00:09:32.550
+der aufzeichnet, was fertig ist und was noch Arbeit benötigt.
+
+00:09:32.830 --> 00:09:34.190
+Verwenden Sie eine dauerhafte Warteschlange,
+
+00:09:34.190 --> 00:09:35.370
+damit Worker Aufgaben nacheinander.
+
+00:09:35.370 --> 00:09:37.530
+Speichern Sie Prüfpunkte während langlaufender Jobs.
+
+00:09:38.030 --> 00:09:40.030
+Machen Sie jede Aufgabe sicher für einen erneuten Versuch,
+
+00:09:40.230 --> 00:09:41.970
+damit ein erneuter Lauf keine doppelten Ergebnisse
+
+00:09:41.970 --> 00:09:43.250
+oder korrupte Daten erzeugt.
+
+00:09:43.710 --> 00:09:45.850
+Auf diese Weise verlieren Sie bei der Rückforderung einer Spot-VM
+
+00:09:45.850 --> 00:09:47.750
+durch Azure nur den kleinen Teil, den Sie gerade verarbeitete,
+
+00:09:47.830 --> 00:09:48.590
+nicht den gesamten Job.
+
+00:09:49.130 --> 00:09:51.230
+Dies kann viel Geld sparen, aber die Kosten allein sagen Ihnen nicht,
+
+00:09:51.290 --> 00:09:52.770
+ob eine Compute-Flotte in Ihr Design gehört.
+
+00:09:53.370 --> 00:09:55.610
+Die nächste Frage ist, ob Sie überhaupt eine Flotte benötigen
+
+00:09:55.610 --> 00:09:58.350
+oder ob Virtual Machine Scale Sets besser für die Aufgabe geeignet sind.
+
+00:09:59.350 --> 00:10:01.350
+Compute-Flotte versus Virtual Machine Scale Sets.
+
+00:10:01.770 --> 00:10:02.830
+Sie fragen sich vielleicht,
+
+00:10:03.010 --> 00:10:04.630
+hat Azure nicht bereits einen Dienst namens
+
+00:10:04.630 --> 00:10:05.790
+Virtual Machine Scale Sets.
+
+00:10:06.470 --> 00:10:07.810
+Das stimmt und die beiden sind verwandt,
+
+00:10:07.850 --> 00:10:10.090
+da sie Ihnen beide dabei helfen, Gruppen von Azure VMs auszuführen,
+
+00:10:10.170 --> 00:10:11.590
+anstatt jede einzelne manuell zu verwalten.
+
+00:10:12.170 --> 00:10:12.930
+Aber hier ist der Punkt.
+
+00:10:13.090 --> 00:10:14.350
+Sie lösen unterschiedliche Probleme,
+
+00:10:14.470 --> 00:10:15.830
+die von unterschiedlichen Fragen ausgehen.
+
+00:10:16.130 --> 00:10:17.890
+Ein Virtual Machine Scale Set, kurz vorm SS,
+
+00:10:18.150 --> 00:10:19.190
+beginnt mit Ihrer Anwendung.
+
+00:10:20.070 --> 00:10:21.130
+Nehmen wir an, Sie haben eine Web-App,
+
+00:10:21.230 --> 00:10:23.070
+eine API oder einen internen Geschäftsdienst.
+
+00:10:23.750 --> 00:10:25.630
+Sie erstellen eine Gruppe von VMs mit ähnlicher Konfiguration,
+
+00:10:26.270 --> 00:10:27.710
+platzieren diese hinter einem Load-Balancer
+
+00:10:27.710 --> 00:10:29.770
+und lassen die Gruppe je nach Bedarf wachsen oder schrumpfen.
+
+00:10:29.770 --> 00:10:32.950
+Steigt der Datenverkehr, fügt das Scale Set weitere Anwendungs-Server hinzu.
+
+00:10:32.990 --> 00:10:35.110
+Sinkt der Datenverkehr, werden Server entfernt,
+
+00:10:35.230 --> 00:10:37.190
+damit Sie nicht für Maschinen bezahlen, die Sie nicht mehr benötigen.
+
+00:10:37.490 --> 00:10:39.790
+Dies ist ein sehr übliches Muster für eine langlebige Anwendungsebene.
+
+00:10:40.370 --> 00:10:42.970
+Ihre VMs verwenden normalerweise dasselbe Image, dieselbe Anwendung
+
+00:10:42.970 --> 00:10:44.530
+und eine eng verwandte VM-Konfiguration.
+
+00:10:45.210 --> 00:10:47.030
+Azure kann über Integritätsprüfungen feststellen,
+
+00:10:47.110 --> 00:10:50.030
+ob die App reagiert und Instanzen basierend auf CPU-Auslastung,
+
+00:10:50.110 --> 00:10:52.430
+Zeitplan oder anderen Metriken hinzufügen oder entfernen.
+
+00:10:53.350 --> 00:10:55.270
+Stellen Sie sich ein VM-Scale Set wie ein Filialleiter vor,
+
+00:10:55.330 --> 00:10:56.070
+der ein festes Team planen.
+
+00:10:56.070 --> 00:11:00.550
+Jeden Morgen benötigt der Manager Kassierer, Lagerpersonal und Mitarbeiter am Service-Schalter.
+
+00:11:00.910 --> 00:11:03.790
+Er kennt die Aufgaben, den Standort und die grundlegenden Werkzeuge, die jeder benötigt.
+
+00:11:04.310 --> 00:11:06.830
+Wenn das Geschäft voll wird, ruft er mehr Leute aus dem selben Team hinzu.
+
+00:11:07.310 --> 00:11:08.370
+Genau das macht VM-SS sehr gut.
+
+00:11:08.890 --> 00:11:10.630
+Es führt ein bekanntes Anwendungsmuster aus
+
+00:11:10.630 --> 00:11:12.630
+und passt die Anzahl der Worker je nach Bedarf an.
+
+00:11:13.350 --> 00:11:14.390
+ComputeFleet sitzt woanders an.
+
+00:11:15.590 --> 00:11:17.650
+Anstatt zu fragen, wie viele Web-Server meine App gerade braucht,
+
+00:11:17.650 --> 00:11:21.170
+fragt es, wie ich eine große Menge an akzeptabler Rechenkapazität für diese Aufgabe erhalte.
+
+00:11:22.410 --> 00:11:24.410
+Dieser Unterschied ändert die Art und Weise, wie sie die Anfrage gestalten.
+
+00:11:24.410 --> 00:11:29.050
+Bei einer Flotte kann die VM-Größe variieren, solange jeder Worker die Aufgabe erfüllen kann.
+
+00:11:30.110 --> 00:11:31.670
+Sie können mehrere Maschinenfamilien akzeptieren,
+
+00:11:31.950 --> 00:11:33.030
+verschiedene Kaufoptionen nutzen
+
+00:11:33.030 --> 00:11:35.910
+und Azure basierend auf ihren Regeln eine funktionierende Mischung wählen lassen.
+
+00:11:36.670 --> 00:11:38.450
+Denn Sie sich ComputeFleet wie eine Zeitarbeitsfirma vor,
+
+00:11:38.510 --> 00:11:40.310
+die versucht, Tausende von Schicht vor einer Frist zu besetzen.
+
+00:11:40.930 --> 00:11:43.670
+Der Agentur ist es egal, ob jeder Mitarbeiter die gleiche Schuhgröße trägt.
+
+00:11:44.050 --> 00:11:45.810
+Wichtig ist, ob jeder die Arbeit erledigen kann,
+
+00:11:45.910 --> 00:11:48.630
+ob genügend Leute pünktlich erscheinen und was die gesamte Schicht kostet.
+
+00:11:49.650 --> 00:11:51.130
+Dies eignet sich viel besser für Aufgaben,
+
+00:11:51.190 --> 00:11:53.090
+die sich auf viele unabhängige Worker verteilen lassen,
+
+00:11:53.090 --> 00:11:55.190
+wie Datenläufe, Simulationen, Rendering-Projekte
+
+00:11:55.190 --> 00:11:56.850
+oder umfangreiche automatisierte Tests.
+
+00:11:57.550 --> 00:11:59.370
+Der Unterschied ist nicht, dass ein Dienst besser ist als der andere.
+
+00:11:59.470 --> 00:12:00.610
+Sie lösen unterschiedliche Probleme.
+
+00:12:01.510 --> 00:12:02.830
+Wählen Sie also Virtual Machine Scale Sets,
+
+00:12:02.890 --> 00:12:05.150
+wenn Sie eine stabile Anwendungsebene betreiben, die Datenverkehr empfängt.
+
+00:12:05.550 --> 00:12:07.190
+Das kann eine kundenorientierte Website,
+
+00:12:07.290 --> 00:12:08.870
+eine API, eine Geschäftsanwendung
+
+00:12:08.870 --> 00:12:11.090
+oder eine Gruppe von App-Servern hinter einem Azure Load Balancer
+
+00:12:11.090 --> 00:12:12.290
+oder Application Gateway sein.
+
+00:12:12.930 --> 00:12:15.550
+In diesen Fällen geht es Ihnen normalerweise um den Anwendungszustand
+
+00:12:15.550 --> 00:12:16.390
+und die Verkehrssteuerung.
+
+00:12:16.670 --> 00:12:18.330
+Sie benötigen Instanzen mit einer Bekannungkonfigurung.
+
+00:12:18.690 --> 00:12:20.250
+Sie brauchen eine Möglichkeit, Server hinzuzufügen,
+
+00:12:20.250 --> 00:12:21.930
+wenn Nutzer kommen und sie zu entfernen, wenn die Nachfrage sind.
+
+00:12:21.930 --> 00:12:23.710
+VMSS passt genau in dieses Modell.
+
+00:12:24.250 --> 00:12:26.590
+ComputeFleet ist ideal, wenn die größte Herausforderung darin besteht,
+
+00:12:26.670 --> 00:12:28.150
+viel Rechenleistung für Verteilbare freizustellen.
+
+00:12:29.130 --> 00:12:30.850
+Die Arbeit kann Stunden oder Tage dauern
+
+00:12:30.850 --> 00:12:31.970
+oder nur ein kurzer Schub sein,
+
+00:12:32.050 --> 00:12:33.890
+hängt aber nicht von einem identischen Anwendungs-Server
+
+00:12:33.890 --> 00:12:34.830
+für Nutzeranfragen ab.
+
+00:12:36.130 --> 00:12:38.170
+Fleet funktioniert gut, wenn ein Worker eine Aufgabe übernehmen,
+
+00:12:38.270 --> 00:12:40.350
+abschließend das Ergebnis speichern und zunächst übergehen kann.
+
+00:12:40.630 --> 00:12:42.170
+Dies ist üblich bei High-Performance Computing,
+
+00:12:42.370 --> 00:12:43.870
+Batch-Verarbeitung, großen Simulationen,
+
+00:12:44.090 --> 00:12:45.790
+Datenverarbeitung und temporären Worker-Pools.
+
+00:12:46.150 --> 00:12:48.310
+Es gibt zudem einen praktischen Punkt, der oft für Verrungsaugt.
+
+00:12:48.610 --> 00:12:50.590
+ComputeFleet ersetzt nicht das Design ihrer Anwendung.
+
+00:12:50.590 --> 00:12:53.050
+Es ersetzt weder die Warteschlange für Aufgaben
+
+00:12:53.050 --> 00:12:54.530
+noch Checkpoints für den Fortschritt
+
+00:12:54.530 --> 00:12:56.470
+oder einen Load-Balancer für Web-Apps
+
+00:12:56.470 --> 00:12:59.110
+und macht keinen zustandsbehafteten Server-Ausfall sicher.
+
+00:12:59.950 --> 00:13:01.710
+Azure hilft bei der Bereitstellung der VMs,
+
+00:13:01.770 --> 00:13:04.170
+aber ihre Software muss wissen, was jede VM tun soll,
+
+00:13:04.390 --> 00:13:06.610
+wo Daten liegen und was bei einem Abbruch geschieht.
+
+00:13:07.950 --> 00:13:09.470
+Diese geteilte Verantwortung ist entscheidend.
+
+00:13:09.970 --> 00:13:11.290
+Azure verwaltet die physischen Server
+
+00:13:11.290 --> 00:13:12.710
+und die Kapazitätsregeln der Flotte.
+
+00:13:13.950 --> 00:13:15.170
+Sie gestalten die Workloads so,
+
+00:13:15.270 --> 00:13:16.950
+dass sie normale Cloud-Ereignisse übersteht,
+
+00:13:16.950 --> 00:13:18.950
+wie VM-Neustarts, fehlgeschlagene Aufgaben
+
+00:13:18.950 --> 00:13:20.850
+oder unterbrochene Worker.
+
+00:13:20.850 --> 00:13:22.590
+Ein einfacher Entscheidungsleitfaden sieht also so aus.
+
+00:13:22.790 --> 00:13:25.050
+Wenn Sie eine Anwendung aufgrund von Nutzerverkehr skalieren,
+
+00:13:25.250 --> 00:13:26.750
+beginnen Sie mit Virtual Machine Scale Sets.
+
+00:13:27.290 --> 00:13:29.510
+Wenn Sie eine große Menge flexibler Rechenleistung benötigen,
+
+00:13:29.610 --> 00:13:30.690
+weil ein Job viele Worker erfordert,
+
+00:13:30.750 --> 00:13:31.690
+schauen Sie sich ComputeFleet an.
+
+00:13:32.230 --> 00:13:33.930
+Und wenn Ihre Architektur beide Anforderungen enthält,
+
+00:13:34.010 --> 00:13:34.910
+können Sie beide Dienste nutzen.
+
+00:13:35.830 --> 00:13:38.830
+Ein VM-Scale Set kann die kundenorientierte Anwendungsebene ausführen,
+
+00:13:39.190 --> 00:13:40.670
+während ComputeFleet temporäre Worker
+
+00:13:40.670 --> 00:13:41.790
+für Hintergrundjobs bereitstellt.
+
+00:13:42.310 --> 00:13:43.170
+Stellen Sie sich ein Team vor,
+
+00:13:43.170 --> 00:13:44.750
+das über Nacht tausende von Workern benötigt,
+
+00:13:44.790 --> 00:13:46.550
+um eine Berechnung vor dem nächsten Arbeitstag abzuschließen.
+
+00:13:46.550 --> 00:13:48.910
+Hier werden diese Entscheidungen von Produktnamen zu Faktoren,
+
+00:13:48.970 --> 00:13:49.870
+die das Ergebnis beeinflusst.
+
+00:13:50.450 --> 00:13:51.490
+Ein Beispiel für eine Flotte.
+
+00:13:51.710 --> 00:13:52.690
+Einen großen Job abschließen,
+
+00:13:52.790 --> 00:13:54.450
+ohne auf eine einzige VM-Größe zu setzen.
+
+00:13:55.030 --> 00:13:56.170
+Stellen Sie sich ein Finanzteam vor,
+
+00:13:56.250 --> 00:13:57.730
+das jede Nacht Risikoberechnungen durchführt.
+
+00:13:58.110 --> 00:13:59.970
+Sie müssen enorme Marktdaten verarbeiten,
+
+00:14:00.350 --> 00:14:02.350
+tausende Ergebnisse testen und Resultate liefern,
+
+00:14:02.450 --> 00:14:03.930
+bevor am nächsten Morgen die Arbeit beginnt.
+
+00:14:04.870 --> 00:14:05.970
+Das Team hat ein klares Ziel.
+
+00:14:06.110 --> 00:14:07.330
+Berechnungen bis zum Morgen abschließen,
+
+00:14:07.510 --> 00:14:08.770
+ohne den regulären On-Demand-Preis
+
+00:14:08.770 --> 00:14:09.970
+für jeden einzelnen Worker zu zahlen.
+
+00:14:10.750 --> 00:14:11.770
+Ihr erster Versuch sieht einfach aus.
+
+00:14:12.110 --> 00:14:13.890
+Sie wählen eine rechenintensive VM-Größe,
+
+00:14:13.890 --> 00:14:15.590
+fordern eine große Anzahl an Workern an
+
+00:14:15.590 --> 00:14:16.490
+und starten den Job.
+
+00:14:16.810 --> 00:14:17.770
+Dann kann Asher nicht genügend
+
+00:14:17.770 --> 00:14:19.170
+dieser speziellen Größe in der Region finden.
+
+00:14:19.550 --> 00:14:21.470
+Es liegt kein Fehler bei der VM-Größe oder dem Code vor.
+
+00:14:22.070 --> 00:14:23.330
+Es ist schlicht nicht genügend Kapazität
+
+00:14:23.330 --> 00:14:24.790
+für diese eine spezifische Wahl verfügbar,
+
+00:14:24.850 --> 00:14:25.570
+wenn das Team sie braucht.
+
+00:14:26.170 --> 00:14:28.070
+Wenn das gesamte Design von dieser eines Go abhängt,
+
+00:14:28.150 --> 00:14:28.830
+beginnt der Job zu spät.
+
+00:14:29.250 --> 00:14:31.450
+Ein später Start bedeutet weniger Ergebnisse am Morgen
+
+00:14:31.450 --> 00:14:33.330
+oder einen überstürzenden und teuren Wechsel zu einem anderen.
+
+00:14:33.530 --> 00:14:34.930
+Also ändert das Team die Anfrage.
+
+00:14:35.410 --> 00:14:37.410
+Anstatt eine einzige VM-Größe zu verlangen,
+
+00:14:37.570 --> 00:14:39.950
+identifizieren Sie mehrere CPU-fokussierte Größen,
+
+00:14:40.110 --> 00:14:41.510
+die Ihre Risikosoftware nutzen kann.
+
+00:14:41.950 --> 00:14:44.050
+Jede Option bietet genug Arbeitsspeicher für eine Aufgabe,
+
+00:14:44.190 --> 00:14:45.310
+genug CPU für eine Berechnung
+
+00:14:45.310 --> 00:14:46.750
+und funktioniert mit demselben VM-Image.
+
+00:14:47.150 --> 00:14:49.010
+Sie erlauben außerdem mehr als eine Verfügbarkeitszone,
+
+00:14:49.110 --> 00:14:50.570
+in der Ihre Daten und Arbeitslasten laufen können.
+
+00:14:50.950 --> 00:14:52.570
+Das gibt Asher mehr Möglichkeiten, Worker zu finden.
+
+00:14:53.390 --> 00:14:54.590
+Als nächstes entscheidet das Team,
+
+00:14:54.670 --> 00:14:56.690
+wie viel Kapazität unter allen Umständen verfügbar bleiben muss.
+
+00:14:57.110 --> 00:14:58.690
+Sie wählen eine Gruppe von On-Demand-VMs
+
+00:14:58.690 --> 00:14:59.630
+als zuverlässige Basis.
+
+00:15:00.290 --> 00:15:01.630
+Diese Worker sorgen die ganze Nacht über
+
+00:15:01.630 --> 00:15:03.190
+für eine minimale Verarbeitungsrate des Job.
+
+00:15:03.730 --> 00:15:05.930
+Selbst wenn kostengünstigere Kapazitäten knapp werden,
+
+00:15:06.070 --> 00:15:06.830
+läuft der Prozess weiter.
+
+00:15:07.150 --> 00:15:08.570
+Über dieser Basis erlauben sich Spot-VMs.
+
+00:15:09.010 --> 00:15:10.610
+Diese Spot-Worker erledigen die zusätzliche Arbeit.
+
+00:15:10.610 --> 00:15:12.510
+Wenn Azure freie Kapazitäten hat,
+
+00:15:12.590 --> 00:15:14.170
+kann das Team vielmehr Berechnungen durchführen,
+
+00:15:14.230 --> 00:15:16.270
+ohne für jede Aufgabe On-Demand-VMs zu nutzen.
+
+00:15:16.990 --> 00:15:18.410
+Die Anfrage lautet nun in etwa so.
+
+00:15:19.050 --> 00:15:20.290
+Geben Sie uns genug stabile Worker,
+
+00:15:20.330 --> 00:15:21.590
+um ein Mindestergebnis zu garantieren
+
+00:15:21.590 --> 00:15:23.250
+und fügen Sie dann so viele kostengünstige Worker
+
+00:15:23.250 --> 00:15:25.330
+wie möglich aus dieser Liste genehmigter VM-Größen hinzu.
+
+00:15:26.210 --> 00:15:26.990
+Es ändert die Situation.
+
+00:15:27.570 --> 00:15:29.530
+Das Team setzt nicht mehr den gesamten nächtlichen Lauf
+
+00:15:29.530 --> 00:15:31.010
+auf eine einzige Größe, Zone oder Preis.
+
+00:15:31.390 --> 00:15:32.990
+Aber es gibt noch einen weiteren Teil des Designs,
+
+00:15:33.050 --> 00:15:34.630
+der genauso wichtig ist wie die Feed-Anfrage.
+
+00:15:35.130 --> 00:15:36.710
+Die Risikoberechnungen dürfen nicht nur
+
+00:15:36.710 --> 00:15:38.230
+innerhalb der Worker-VMs existieren.
+
+00:15:38.230 --> 00:15:40.870
+Vor die Flotte startet und verteilt ein Jobsystem
+
+00:15:40.870 --> 00:15:42.310
+die große Berechnung in kleine Teile.
+
+00:15:43.110 --> 00:15:44.650
+Eine Aufgabe berechnet vielleicht das Ergebnis
+
+00:15:44.650 --> 00:15:45.450
+für ein Marktszenario.
+
+00:15:45.610 --> 00:15:47.090
+Eine andere bearbeitet ein anderes Portfolio
+
+00:15:47.090 --> 00:15:48.030
+oder einen anderen Zeitraum.
+
+00:15:48.670 --> 00:15:49.870
+Jede Aufgabe kommt in eine Warteschlange.
+
+00:15:50.270 --> 00:15:51.470
+Ein Worker nimmt eine Aufgabe,
+
+00:15:51.790 --> 00:15:52.430
+verarbeitet sie,
+
+00:15:52.570 --> 00:15:54.250
+schreibt das Ergebnis in einen dauerhaften Speicher
+
+00:15:54.250 --> 00:15:56.030
+und fragt dann nach der nächsten Aufgabe.
+
+00:15:56.530 --> 00:15:57.870
+Der Fortschritt liegt außerhalb des Workers.
+
+00:15:58.250 --> 00:15:58.630
+Das bedeutet,
+
+00:15:58.690 --> 00:15:59.510
+ein Worker kann verschwinden,
+
+00:15:59.590 --> 00:16:00.770
+ohne den gesamten Job mitzunehmen.
+
+00:16:01.530 --> 00:16:01.830
+Angenommen,
+
+00:16:01.910 --> 00:16:03.530
+eine Spot-VM erhält mitten in einer Berechnung
+
+00:16:03.530 --> 00:16:04.550
+eine Räumungsbenachrichtigung.
+
+00:16:04.550 --> 00:16:05.750
+Die VM stoppt.
+
+00:16:06.250 --> 00:16:07.810
+Die unvollendete Aufgabe bleibt in der Warteschlange
+
+00:16:07.810 --> 00:16:08.730
+als unvollständig markiert.
+
+00:16:09.570 --> 00:16:10.370
+Ein anderer Worker,
+
+00:16:10.650 --> 00:16:11.650
+vielleicht eine neue Spot-VM
+
+00:16:11.650 --> 00:16:12.730
+oder einer der On-Demand-Worker
+
+00:16:12.730 --> 00:16:13.830
+kann diese Aufgabe übernehmen
+
+00:16:13.830 --> 00:16:14.630
+und erneut ausführen.
+
+00:16:15.450 --> 00:16:17.110
+Das Team verliert ein kleines Stück Arbeit,
+
+00:16:17.370 --> 00:16:19.170
+aber nicht die gesamte nächtliche Berechnung.
+
+00:16:19.730 --> 00:16:20.050
+Und bumm,
+
+00:16:20.070 --> 00:16:20.910
+das ist der wahre Vorteil
+
+00:16:20.910 --> 00:16:22.050
+eines fleetfreundlichen Designs.
+
+00:16:22.550 --> 00:16:23.330
+Azure kümmert sich um das
+
+00:16:23.330 --> 00:16:24.770
+Finden und Verwalten der Rechenkapazität.
+
+00:16:25.290 --> 00:16:26.270
+Das Jobsystem des Teams
+
+00:16:26.270 --> 00:16:27.030
+kümmert sich um die Arbeit,
+
+00:16:27.130 --> 00:16:28.470
+Wiederholungen und gespeicherte Ergebnisse.
+
+00:16:29.010 --> 00:16:30.430
+Keine Seite kann den Job der anderen übernehmen.
+
+00:16:30.430 --> 00:16:31.930
+Die Compute Fleet kann nicht entscheiden,
+
+00:16:32.010 --> 00:16:33.430
+ob das erneute Ausführen einer Berechnung
+
+00:16:33.430 --> 00:16:34.870
+zu einem falschen finanziellen Ergebnis führt.
+
+00:16:35.590 --> 00:16:36.490
+Das Team muss dafür sorgen,
+
+00:16:36.570 --> 00:16:37.970
+dass Aufgaben sicher wiederholt werden können
+
+00:16:37.970 --> 00:16:38.890
+und doppelte Verarbeitung wird.
+
+00:16:39.310 --> 00:16:40.410
+Gleichzeitig benötigt das Team
+
+00:16:40.410 --> 00:16:41.730
+keine benutzerdefinierten Skripte,
+
+00:16:41.790 --> 00:16:43.410
+die jede zugelassene VM-Größe durchsuchen
+
+00:16:43.410 --> 00:16:43.870
+und versuchen,
+
+00:16:43.990 --> 00:16:45.150
+Worker gruppenweise zu erstellen.
+
+00:16:45.890 --> 00:16:47.470
+Sie definieren die akzeptablen Optionen
+
+00:16:47.470 --> 00:16:49.090
+und lassen Azure innerhalb dieser Regeln arbeiten.
+
+00:16:49.770 --> 00:16:51.090
+Am Morgen kann sich die genaue Anzahl
+
+00:16:51.090 --> 00:16:51.810
+der Spot-Worker
+
+00:16:51.810 --> 00:16:52.950
+über Nacht verändert haben.
+
+00:16:53.750 --> 00:16:54.350
+Es ist zu erwarten.
+
+00:16:55.050 --> 00:16:55.730
+Die stabilen Worker
+
+00:16:55.730 --> 00:16:56.470
+haben weiterverarbeitet.
+
+00:16:56.830 --> 00:16:57.630
+Zusätzliche Spot-Worker
+
+00:16:57.630 --> 00:16:58.270
+erhöhten den Durchsatz,
+
+00:16:58.330 --> 00:16:59.330
+wenn Kapazität verfügbar war
+
+00:16:59.330 --> 00:17:00.550
+und derbrochene Arbeit
+
+00:17:00.550 --> 00:17:01.450
+kehrt in die Warteschlange zu.
+
+00:17:01.790 --> 00:17:03.330
+Die Endkosten blieben besser kontrollierbar
+
+00:17:03.330 --> 00:17:04.130
+als bei einer Ausführung
+
+00:17:04.130 --> 00:17:04.650
+nur mit On-Demand.
+
+00:17:04.890 --> 00:17:05.930
+Dies ist kein Versprechen,
+
+00:17:06.030 --> 00:17:06.570
+dass jede Aufgabe
+
+00:17:06.570 --> 00:17:07.690
+zum niedrigsten Preis abgeschlossen.
+
+00:17:07.990 --> 00:17:08.470
+Es ist ein Weg,
+
+00:17:08.550 --> 00:17:09.290
+um den gesamten Auftrag
+
+00:17:09.290 --> 00:17:09.950
+nicht an eine einzige
+
+00:17:09.950 --> 00:17:10.970
+enge Kapazität zwar zu binden.
+
+00:17:11.630 --> 00:17:12.230
+Das gleiche Muster
+
+00:17:12.230 --> 00:17:13.550
+zeigt sich in den Lebenswissenschaften.
+
+00:17:14.090 --> 00:17:14.730
+Ein Forschungsteam
+
+00:17:14.730 --> 00:17:15.330
+muss möglicherweise
+
+00:17:15.330 --> 00:17:16.730
+eine große Menge angenommen Proben verarbeiten.
+
+00:17:17.330 --> 00:17:18.290
+Jede Probe kann denselben
+
+00:17:18.290 --> 00:17:19.390
+Analyse-Workflow durchlaufen,
+
+00:17:19.510 --> 00:17:19.970
+aber jede Probe
+
+00:17:19.970 --> 00:17:20.970
+ist von der nächsten unabhängig.
+
+00:17:21.430 --> 00:17:22.710
+Das Team speichert Eingabedaten
+
+00:17:22.710 --> 00:17:23.190
+und Ergebnisse
+
+00:17:23.190 --> 00:17:24.190
+außerhalb der Worker-4Ms.
+
+00:17:24.850 --> 00:17:25.810
+Ein Worker verarbeitet
+
+00:17:25.810 --> 00:17:26.290
+eine Probe
+
+00:17:26.290 --> 00:17:27.390
+oder eine Stufe einer Probe,
+
+00:17:27.650 --> 00:17:28.390
+speichert das Ergebnis
+
+00:17:28.390 --> 00:17:29.010
+und macht weiter.
+
+00:17:29.730 --> 00:17:30.610
+Wenn dieser Worker anhält,
+
+00:17:30.810 --> 00:17:31.590
+setzt ein anderer Worker
+
+00:17:31.590 --> 00:17:32.730
+am letzten gespeicherten Punkt vor.
+
+00:17:33.230 --> 00:17:33.710
+Compute Fleet
+
+00:17:33.710 --> 00:17:34.230
+kann den großen,
+
+00:17:34.410 --> 00:17:35.570
+flexiblen Worker-Pool bereitstellen,
+
+00:17:35.670 --> 00:17:36.110
+aber der Workflow
+
+00:17:36.110 --> 00:17:36.970
+muss dennoch nachverfolgen,
+
+00:17:37.010 --> 00:17:37.470
+was fertig ist,
+
+00:17:37.510 --> 00:17:38.230
+was fehlgeschlagen ist
+
+00:17:38.230 --> 00:17:39.410
+und was erneut ausgeführt werden muss.
+
+00:17:40.030 --> 00:17:40.850
+Bevor Sie doch eine Flotte
+
+00:17:40.850 --> 00:17:41.970
+in ein echtes Design einbinden,
+
+00:17:42.050 --> 00:17:42.870
+gibt es ein paar Entscheidungen,
+
+00:17:42.930 --> 00:17:43.570
+die Sie davor bewahren,
+
+00:17:43.630 --> 00:17:44.270
+Sie für die falsche Art
+
+00:17:44.270 --> 00:17:45.110
+von Workload zu wählen.
+
+00:17:46.190 --> 00:17:46.810
+Wann man sie verwendet
+
+00:17:46.810 --> 00:17:47.830
+und was zuerst entschieden werden muss.
+
+00:17:48.490 --> 00:17:49.110
+Was genau ist ein
+
+00:17:49.110 --> 00:17:50.010
+Compute Fleet Workload?
+
+00:17:50.670 --> 00:17:51.150
+Es ist Arbeit,
+
+00:17:51.230 --> 00:17:51.630
+die sich auf viele
+
+00:17:51.630 --> 00:17:52.670
+unabhängige Worker verteilen lässt.
+
+00:17:53.010 --> 00:17:53.830
+Das ist der Ausgangspunkt.
+
+00:17:54.190 --> 00:17:54.890
+Hier ist die einfache Frage,
+
+00:17:54.970 --> 00:17:55.590
+die Sie beantworten müssen.
+
+00:17:56.270 --> 00:17:57.190
+Wenn ein Worker anhält,
+
+00:17:57.270 --> 00:17:58.090
+kann ein anderer übernehmen,
+
+00:17:58.190 --> 00:17:59.010
+ohne dass Sie den Auftrag
+
+00:17:59.010 --> 00:17:59.950
+manuell korrigieren müssen.
+
+00:18:00.690 --> 00:18:01.470
+Wenn die Antwort ja lautet,
+
+00:18:01.550 --> 00:18:01.990
+haben Sie wahrscheinlich
+
+00:18:01.990 --> 00:18:02.910
+einen guten Fleet Workload.
+
+00:18:03.450 --> 00:18:04.270
+DAPL-Verarbeitung,
+
+00:18:04.370 --> 00:18:04.830
+Test-Worker,
+
+00:18:04.910 --> 00:18:05.610
+Analyseaufträge
+
+00:18:05.610 --> 00:18:06.890
+und die Verarbeitung großer Dateien
+
+00:18:06.890 --> 00:18:07.530
+eignen sich oft,
+
+00:18:07.590 --> 00:18:08.790
+da die Arbeit in separate Einheiten
+
+00:18:08.790 --> 00:18:09.350
+aufgeteilt wird,
+
+00:18:09.410 --> 00:18:09.790
+die Paralleler.
+
+00:18:10.150 --> 00:18:11.490
+Beginnen Sie mit dem Workload-Verhalten,
+
+00:18:11.770 --> 00:18:12.590
+nicht mit dem VM-Namen.
+
+00:18:13.070 --> 00:18:13.730
+Stellen Sie sich wie ein Team
+
+00:18:13.730 --> 00:18:14.490
+von Freiberuflampfung.
+
+00:18:14.770 --> 00:18:15.490
+Wenn eine ausfällt,
+
+00:18:15.550 --> 00:18:16.590
+übernimmt ein anderer die Aufgabe,
+
+00:18:16.710 --> 00:18:17.450
+ohne dass Fortschritte verloren.
+
+00:18:18.030 --> 00:18:18.810
+Kann die Arbeit laufen,
+
+00:18:18.890 --> 00:18:19.490
+ohne Ihren Status
+
+00:18:19.490 --> 00:18:20.650
+innerhalb einer VM zu speichern?
+
+00:18:21.090 --> 00:18:22.090
+Falls Sie einen Status benötigt,
+
+00:18:22.130 --> 00:18:22.710
+kann Sie den Fortschritt
+
+00:18:22.710 --> 00:18:23.370
+dauerhaft speichern
+
+00:18:23.370 --> 00:18:24.390
+und von diesem Punkt aus neu starten.
+
+00:18:24.850 --> 00:18:25.550
+Kann dieselbe Aufgabe
+
+00:18:25.550 --> 00:18:26.590
+sicher erneut ausgeführt werden,
+
+00:18:26.650 --> 00:18:27.090
+falls ein Worker
+
+00:18:27.090 --> 00:18:27.670
+eine Rückmeldung gibt?
+
+00:18:28.070 --> 00:18:28.950
+Diese Antworten sagen Ihnen
+
+00:18:28.950 --> 00:18:30.090
+weit mehr als jede Preisseite
+
+00:18:30.090 --> 00:18:30.650
+es jemals könnte.
+
+00:18:31.850 --> 00:18:33.410
+Legen Sie die minimale Kapazität fest,
+
+00:18:33.470 --> 00:18:34.570
+die stets verfügbar bleiben muss.
+
+00:18:35.190 --> 00:18:36.170
+Dies ist der Teil der Arbeit,
+
+00:18:36.170 --> 00:18:37.590
+dessen Verlust Sie sich nicht leisten können,
+
+00:18:37.670 --> 00:18:39.010
+wenn kostengünstigere Kapazität
+
+00:18:39.010 --> 00:18:39.690
+nicht verfügbar ist
+
+00:18:39.690 --> 00:18:40.490
+oder unterbrochen wird.
+
+00:18:41.170 --> 00:18:42.910
+Nutzen Sie On-Demand-VMs als Basis
+
+00:18:42.910 --> 00:18:43.570
+und entscheiden Sie dann,
+
+00:18:43.650 --> 00:18:44.790
+wie viel zusätzliche Kapazität
+
+00:18:44.790 --> 00:18:46.210
+Sie über Spot-VMs hinzufügen möchten.
+
+00:18:46.970 --> 00:18:47.850
+Diese Zahl sollte sich
+
+00:18:47.850 --> 00:18:48.470
+aus Ihrer Deadline,
+
+00:18:48.570 --> 00:18:49.250
+Ihrem Arbeitsrückstand
+
+00:18:49.250 --> 00:18:50.030
+und Ihrem Budget ergeben,
+
+00:18:50.370 --> 00:18:51.010
+nicht aus der Annahme,
+
+00:18:51.110 --> 00:18:51.690
+dass Spot-Instanzen
+
+00:18:51.690 --> 00:18:52.390
+immer verfügbar sind.
+
+00:18:52.930 --> 00:18:53.610
+Definieren Sie danach
+
+00:18:53.610 --> 00:18:54.790
+Ihre VM-Auswahl sorgfältig.
+
+00:18:55.670 --> 00:18:56.730
+Sie können mehrere Verbande
+
+00:18:56.730 --> 00:18:57.710
+VM-Familien zulassen,
+
+00:18:57.790 --> 00:18:59.110
+die Ihre Software bereits unterstützt
+
+00:18:59.110 --> 00:19:00.690
+oder falls das Preview-Feature
+
+00:19:00.690 --> 00:19:01.490
+zu Ihrem Design passt,
+
+00:19:01.570 --> 00:19:02.670
+CPU, Speicher, Storage
+
+00:19:02.670 --> 00:19:04.130
+oder Beschleunigeranforderungen angeben
+
+00:19:04.130 --> 00:19:05.590
+und Azure-passende Maschinen wählen lassen.
+
+00:19:06.290 --> 00:19:07.450
+Halten Sie die Liste praxisnah.
+
+00:19:07.450 --> 00:19:08.190
+Eine zu enge Liste
+
+00:19:08.190 --> 00:19:08.850
+schränkt die Möglichkeiten
+
+00:19:08.850 --> 00:19:09.950
+von Azure bei der Suche ein.
+
+00:19:10.430 --> 00:19:11.550
+Eine zu breit gefasste Liste
+
+00:19:11.550 --> 00:19:12.350
+könnte Ihre Workload
+
+00:19:12.350 --> 00:19:13.030
+auf Maschinen bringen,
+
+00:19:13.130 --> 00:19:13.830
+die sich anders verhalten
+
+00:19:13.830 --> 00:19:14.770
+als die von Ihnen getestet.
+
+00:19:15.070 --> 00:19:16.070
+Jede zugelassene Option
+
+00:19:16.070 --> 00:19:16.850
+muss mit Ihrem Image,
+
+00:19:16.950 --> 00:19:17.850
+Ihrer Netzwerkkonfiguration
+
+00:19:17.850 --> 00:19:19.110
+und Ihrer Software funktionieren
+
+00:19:19.110 --> 00:19:20.090
+und Ihrer Software funktionieren.
+
+00:19:20.190 --> 00:19:20.830
+Sie benötigen außerdem
+
+00:19:20.830 --> 00:19:21.510
+eine klare Obergang.
+
+00:19:21.830 --> 00:19:22.770
+Legen Sie die Zielkapazität
+
+00:19:22.770 --> 00:19:23.310
+für den Job fest
+
+00:19:23.310 --> 00:19:24.730
+und setzen Sie ein maximales Kostenrisiko,
+
+00:19:24.810 --> 00:19:25.410
+bevor Sie starten.
+
+00:19:26.110 --> 00:19:26.830
+Große Compute-Jobs
+
+00:19:26.830 --> 00:19:27.470
+können schnell wachsen,
+
+00:19:27.570 --> 00:19:28.230
+wenn eine Warteschlange
+
+00:19:28.230 --> 00:19:29.370
+mehr Arbeit enthält als erwartet
+
+00:19:29.370 --> 00:19:30.850
+oder wenn eine Deadline
+
+00:19:30.850 --> 00:19:31.190
+mehr Arbeit
+
+00:19:31.190 --> 00:19:32.510
+auf die On-Demand-Kapazität verlagert.
+
+00:19:32.510 --> 00:19:34.210
+Ein Budget ist nicht nur
+
+00:19:34.210 --> 00:19:34.870
+eine Finanzvorgabe,
+
+00:19:34.970 --> 00:19:35.930
+sondern eine Design-Grenze.
+
+00:19:36.890 --> 00:19:37.650
+Wo es Ihre Workload
+
+00:19:37.650 --> 00:19:38.510
+und Region unterstützen,
+
+00:19:38.630 --> 00:19:39.330
+verteilen Sie die Flotte
+
+00:19:39.330 --> 00:19:40.470
+über Verfügbarkeitszonen.
+
+00:19:41.130 --> 00:19:41.630
+Dies gibt Azure
+
+00:19:41.630 --> 00:19:42.570
+mehr Platzierungsoptionen
+
+00:19:42.570 --> 00:19:43.470
+und verringert das Risiko,
+
+00:19:43.570 --> 00:19:44.950
+dass ein lokales Kapazitätsproblem
+
+00:19:44.950 --> 00:19:45.970
+alle Worker beeinträchtigt.
+
+00:19:46.630 --> 00:19:47.570
+Behalten Sie den Job im Auge,
+
+00:19:47.650 --> 00:19:48.650
+nicht nur die Anzahl der VMs.
+
+00:19:49.250 --> 00:19:50.230
+Bewachen Sie die Kapazität,
+
+00:19:50.310 --> 00:19:51.430
+die die Flotte tatsächlich erworben hat.
+
+00:19:51.930 --> 00:19:53.350
+Beobachten Sie den Warteschlangenrückstand,
+
+00:19:53.670 --> 00:19:54.490
+fehlgeschlagene Tasks,
+
+00:19:54.570 --> 00:19:55.230
+Wiederholungsversuche,
+
+00:19:55.330 --> 00:19:56.010
+eviktete Ereignisse,
+
+00:19:56.130 --> 00:19:57.090
+die Abschlussrate und die Kosten.
+
+00:19:57.610 --> 00:19:59.130
+Eine Flotte mit vielen intakten VMs
+
+00:19:59.130 --> 00:20:00.390
+kann das Geschäftsziel dennoch verfehlen,
+
+00:20:00.450 --> 00:20:01.290
+wenn die Warteschlange wächst
+
+00:20:01.290 --> 00:20:02.590
+oder Ergebnisse nicht gespeichert werden.
+
+00:20:02.850 --> 00:20:03.270
+Hier ist der Fehler,
+
+00:20:03.330 --> 00:20:03.850
+den die meisten machen.
+
+00:20:04.430 --> 00:20:05.450
+Sie betrachten Compute Fleet
+
+00:20:05.450 --> 00:20:06.930
+als automatische Anwendungswiederherstellung.
+
+00:20:07.330 --> 00:20:07.910
+Das ist nicht der Fall.
+
+00:20:08.270 --> 00:20:09.290
+Es verwaltet die Kapazitäten.
+
+00:20:09.590 --> 00:20:10.550
+Ihr Jobsystem muss die Arbeit
+
+00:20:10.550 --> 00:20:11.350
+weiterhin selbst wiederhören.
+
+00:20:11.950 --> 00:20:13.170
+Sobald diese Teile vorhanden sind,
+
+00:20:13.250 --> 00:20:14.290
+kann eine flexible Anfrage
+
+00:20:14.290 --> 00:20:15.670
+eine Menge an manueller SKU-Prüfungen,
+
+00:20:15.790 --> 00:20:16.990
+separater Spotpläne und Skripte
+
+00:20:16.990 --> 00:20:18.050
+die Kapazitäten VM-Gruppe
+
+00:20:18.050 --> 00:20:19.250
+für VM-Gruppeabfragen ersetzen.
+
+00:20:20.830 --> 00:20:21.870
+Wählen Sie also eine Workload,
+
+00:20:21.950 --> 00:20:23.110
+die bereits als Batch-Job läuft
+
+00:20:23.110 --> 00:20:24.890
+oder die Sie sicher erneut ausführen können.
+
+00:20:25.750 --> 00:20:27.250
+Notieren Sie fünf VM-Optionen,
+
+00:20:27.290 --> 00:20:28.790
+die diese Workload tatsächlich ausführen können.
+
+00:20:29.030 --> 00:20:30.110
+Nicht fünf Namen aus einer Liste,
+
+00:20:30.230 --> 00:20:31.390
+sondern fünf getestete Optionen,
+
+00:20:31.450 --> 00:20:32.410
+die Ihre Software unterstützt.
+
+00:20:33.350 --> 00:20:34.570
+Schreiben Sie dann neben diese Liste
+
+00:20:34.570 --> 00:20:35.430
+vier weitere Dinge.
+
+00:20:35.810 --> 00:20:37.750
+Die benötigte On-Demand-Mindestkapazität,
+
+00:20:38.150 --> 00:20:39.290
+zusätzliche Spot-Kapazität,
+
+00:20:39.370 --> 00:20:40.790
+die Sie bei gespeichertem Fortschritt nutzen können
+
+00:20:40.790 --> 00:20:41.170
+und genau,
+
+00:20:41.550 --> 00:20:42.390
+wie ein unfertiger Task
+
+00:20:42.390 --> 00:20:43.670
+für einen erneuten Versuch zurückkehrt.
+
+00:20:44.530 --> 00:20:45.550
+Fügen Sie ein Kostenlimit hinzu,
+
+00:20:45.630 --> 00:20:46.050
+bevor Sie stattfinden.
+
+00:20:46.410 --> 00:20:47.410
+Diese kleine Designübung
+
+00:20:47.410 --> 00:20:48.210
+macht aus Compute Fleet
+
+00:20:48.210 --> 00:20:48.950
+einen echten Plan
+
+00:20:48.950 --> 00:20:50.070
+statt nur einen Produktnamen.
+
+00:20:51.370 --> 00:20:52.470
+Es ändert die Anforderung von
+
+00:20:52.470 --> 00:20:53.890
+Ich brauche genau diese VM zu,
+
+00:20:53.950 --> 00:20:54.870
+ich muss diese Arbeit erledigen.
+
+00:20:54.890 --> 00:20:56.470
+Und diese Compute-Optionen sind sicher.
+
+00:20:57.650 --> 00:20:59.290
+Für langlebige Anwendungsebenen,
+
+00:20:59.330 --> 00:21:00.290
+die Benutzertraffic bedienen,
+
+00:21:00.450 --> 00:21:01.230
+fahren Sie als nächstes
+
+00:21:01.230 --> 00:21:02.630
+mit Virtual Machine Scale Sets fort.
+
+00:21:03.150 --> 00:21:04.310
+Azure kann die Worker finden,
+
+00:21:04.550 --> 00:21:05.690
+aber ihr Workload-Design bestimmt,
+
+00:21:05.790 --> 00:21:06.910
+was passiert, wenn einer ausfällt.
