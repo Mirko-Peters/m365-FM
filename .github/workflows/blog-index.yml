@@ -1,0 +1,40 @@
+name: Blog-Index nach R2 (taeglich nach der Freigabe)
+# Der Seitenbau laeuft nur mittwochs (site.yml). Damit freigegebene Artikel nicht erst dann in den Index und danach in die Datenbank kommen,
+# schreibt dieser Lauf den Index nach jeder Freigabe in den Bucket (blog-index/index.json); der Worker-Cron importContentBlog (06:00 UTC) nimmt den
+# juengeren von diesem und dem Index des Seitenbaus. Die Seiten selbst entstehen weiter mit dem Seitenbau (hoechstens ~7 Tage statt ~14).
+on:
+  workflow_run:
+    workflows: ["Blog-Queue freigeben (taeglich, Tagesbloecke)"]
+    types: [completed]
+  schedule:
+    - cron: "40 4 * * *"   # Sicherung: 04:40 UTC, falls der Folge-Lauf ausfaellt (vor dem Worker-Cron um 06:00 UTC)
+  workflow_dispatch:
+    inputs:
+      dry: { description: "true = nur bauen und pruefen, nichts hochladen", required: false, default: "false" }
+      force: { description: "true = auch hochladen, wenn der neue Index weniger Pakete hat als der gespeicherte (nur bewusst)", required: false, default: "false" }
+permissions:
+  contents: read
+concurrency:
+  group: blog-index
+  cancel-in-progress: false
+jobs:
+  index:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.ref }}
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3 pyyaml requests
+      - name: Index bauen und hochladen
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          IN_DRY: ${{ inputs.dry }}
+          IN_FORCE: ${{ inputs.force }}
+        run: python3 tools/blog_index_r2.py $([ "$IN_DRY" = "true" ] && echo --dry) $([ "$IN_FORCE" = "true" ] && echo --force)
