@@ -1,0 +1,9787 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.060
+Der Podcast, in dem wir die Technologien, Strategien und Menschen erkunden, die das moderne Microsoft-Ökosystem prägen.
+
+00:00:06.140 --> 00:00:10.140
+Microsoft 365 ist oft wie eine kleine Garagenband.
+
+00:00:10.820 --> 00:00:15.020
+Ein paar Leute arbeiten zusammen, jeder weiß, was die anderen tun.
+
+00:00:15.340 --> 00:00:17.420
+Und es ist kaum formale Koordination nötig.
+
+00:00:18.980 --> 00:00:23.500
+Aber die Organisation wächst, mehr Leute kommen dazu, neue Instrumente werden eingeführt.
+
+00:00:23.980 --> 00:00:25.720
+Und jeder ist in anderen Räumen.
+
+00:00:28.050 --> 00:00:29.450
+Teams werden mit Besitzern erstellt.
+
+00:00:29.450 --> 00:00:32.510
+SharePoint-Websites sammeln veraltete Inhalte an.
+
+00:00:33.650 --> 00:00:35.730
+Gäste behalten länger Zugriff als Praktikanten.
+
+00:00:36.670 --> 00:00:38.310
+Namenskonventionen werden inkonsistent.
+
+00:00:39.430 --> 00:00:40.430
+Anwendungen überschneiden sich.
+
+00:00:41.590 --> 00:00:49.290
+Niemand weiß, welcher Arbeitsbereich noch aktiv ist und Governance wird erst eingeführt, nachdem die Umgebung bereits schwer zu kontrollieren ist.
+
+00:00:51.550 --> 00:00:57.150
+Aber muss Governance mehr Einschränkungen, Genehmigungsprozesse und Bürokratie bedeuten?
+
+00:00:57.150 --> 00:01:03.110
+Oder bietet sie die Struktur, die es den Leuten ermöglicht, freier, sicherer und effektiver zusammenzuarbeiten?
+
+00:01:05.690 --> 00:01:15.330
+Mein heutiger Gast ist Heiko Blüm, Director of Product Marketing bei BCC, der Business Collaboration Company, wo er Organisationen dabei hilft, Governance, Sicherheit und Automatisierung in Microsoft 365 zu bringen.
+
+00:01:15.330 --> 00:01:20.710
+Heiko hat mehr als, wow, 30 Jahre Erfahrung in der IT.
+
+00:01:21.410 --> 00:01:21.670
+Äh.
+
+00:01:22.730 --> 00:01:28.370
+Im Laufe seiner Karriere arbeitete er als Administrator, Berater, Produktmanager und Technologie-Evangelist.
+
+00:01:28.370 --> 00:01:40.070
+Ich denke, das gibt ihm eine wirklich seltene Perspektive, die technische Finesse, geschäftliche Anforderungen, Produktstrategie und reale Implementierungen kombiniert.
+
+00:01:42.200 --> 00:01:46.900
+Er ist außerdem häufig Konferenzredner, Podcast-Host, leidenschaftlicher Schlagzeuger und Musikkomponist.
+
+00:01:46.900 --> 00:01:59.300
+Er nutzt Lektionen aus Tanz, Jam-Sessions und Orchestern, um zu erklären, warum eine erfolgreiche M365-Zusammenarbeit davon abhängt, das richtige Gleichgewicht zwischen Freiheit und Struktur zu finden.
+
+00:01:59.960 --> 00:02:10.360
+Heute diskutieren wir Governance, Reifegrad, Eigentümerschaft, Lebenszyklusmanagement, Automatisierung, PowerShell, Sicherheitsakzeptanz und wie Organisationen Microsoft 365 skalieren können, ohne die Zusammenarbeit ins Chaos zu stürzen.
+
+00:02:10.600 --> 00:02:12.040
+Ohne die Zusammenarbeit ins Chaos zu stürzen.
+
+00:02:12.180 --> 00:02:13.820
+Heiko, willkommen im M365-Podcast.
+
+00:02:13.820 --> 00:02:18.360
+Hey, Miko, danke, dass ich hier sein darf. Ich freue mich auf unser Gespräch.
+
+00:02:18.840 --> 00:02:20.320
+Ja, großartig.
+
+00:02:22.560 --> 00:02:35.580
+Also, Heiko, bevor wir über Microsoft 365 Governance sprechen, könntest du dich kurz vorstellen und uns erzählen, wie deine Reise in die IT begann und warum du dich für Microsoft entschieden hast?
+
+00:02:38.970 --> 00:02:40.410
+Ja, sicher. Sicher, absolut.
+
+00:02:41.310 --> 00:02:45.170
+Also ja, wie du erwähnt hast, bin ich seit mehr als 30 Jahren in der Branche.
+
+00:02:45.170 --> 00:02:53.790
+Als ich anfing, waren Dinge wie DOS 3.3 aktuell, was heutzutage kaum noch jemand kennt.
+
+00:02:53.790 --> 00:03:01.610
+Ich habe eigentlich mehr durch einen Zufall mit der IT angefangen, würde ich sagen.
+
+00:03:01.610 --> 00:03:13.080
+Ich habe eine Ausbildung bei einer Bank gemacht und sie suchten jemanden, der sich um die IT-Administration kümmert.
+
+00:03:13.080 --> 00:03:16.820
+Und ich sagte, naja, warum nicht?
+
+00:03:17.660 --> 00:03:18.320
+Ich mache das.
+
+00:03:18.800 --> 00:03:19.980
+Und damit habe ich angefangen.
+
+00:03:20.060 --> 00:03:21.640
+Wissen Sie, PCs, Drucker.
+
+00:03:22.140 --> 00:03:29.080
+Ich habe damals Escape-Sequenzen für Nadeldrucker programmiert.
+
+00:03:31.850 --> 00:03:33.150
+Okay, damit verrate ich, wo wir in der Alt.
+
+00:03:33.990 --> 00:03:35.210
+Das ist also schon eine lange Zeit her.
+
+00:03:35.210 --> 00:03:39.650
+Und ich kam das erste Mal mit Microsoft-Technologie in Kontakt, tatsächlich mit Exchange.
+
+00:03:40.710 --> 00:03:46.210
+Exchange 5.5 war mein erstes Microsoft-Produkt, für das ich verantwortlich war und ich liebte es.
+
+00:03:48.190 --> 00:03:51.270
+Exchange liegt mir also wirklich sehr am Herzen.
+
+00:03:52.190 --> 00:03:57.050
+Kann man sagen, es hat sich im Laufe der Zeit weiterentwickelt.
+
+00:03:57.050 --> 00:04:02.050
+Und war witzigerweise auch das erste Produkt, das PowerShell unterstützte.
+
+00:04:04.610 --> 00:04:06.010
+Und zwar mit Exchange 2007.
+
+00:04:07.650 --> 00:04:10.530
+Und ja, wie Sie erwähnten, ich habe die Administration gemacht.
+
+00:04:11.470 --> 00:04:13.010
+Ich war im Consulting tätig.
+
+00:04:14.230 --> 00:04:18.450
+Ich habe Migrationen von IBM-Infrastrukturen zu Exchange durchgeführt.
+
+00:04:19.450 --> 00:04:24.370
+Ich wurde Produktmanager, Produktmarketingmanager und ich, ja.
+
+00:04:24.370 --> 00:04:31.000
+Ja, wir waren für viele verschiedene Aspekte der IT verantwortlich.
+
+00:04:32.160 --> 00:04:34.000
+Hauptsächlich im Kontext von Softwareanbietern.
+
+00:04:36.300 --> 00:04:39.000
+Also in der B2-B-Softwarebranche.
+
+00:04:41.100 --> 00:04:46.000
+Darin bin ich jetzt seit mehr als 20 Jahren tätig und es macht Spaß.
+
+00:04:47.020 --> 00:04:53.000
+Es wandelt sich natürlich ständig und es ist etwas, das mich jeden Tag aufs Neue interessiert.
+
+00:04:53.000 --> 00:04:57.120
+Weil immer wieder etwas Neues aufkommt.
+
+00:04:59.990 --> 00:05:04.410
+Und ja, heute bin ich, wie Sie schon sagten bei BCC, als Director of Product Marketing.
+
+00:05:06.570 --> 00:05:10.990
+Ja, arbeite mit Microsoft 365 mit Governance Automatisierung.
+
+00:05:13.810 --> 00:05:17.110
+Das ist hauptsächlich mein geschäftlicher Bereich.
+
+00:05:17.490 --> 00:05:23.630
+Und was die Hobbys angeht, ist Musik meine große Leidenschaft.
+
+00:05:23.630 --> 00:05:30.010
+Und so kamen wir auf die Idee, in diesem Kontext darüber zu sprechen, oder?
+
+00:05:34.100 --> 00:05:39.330
+Das Wort Governance wird ständig verwendet.
+
+00:05:39.930 --> 00:05:43.550
+Aber verschiedene Leute meinen sehr unterschiedliche Dinge damit.
+
+00:05:44.570 --> 00:05:47.350
+Was bedeutet Microsoft 365 Governance für Sie?
+
+00:05:47.350 --> 00:06:00.930
+Für mich ist Governance eine Art Balance zwischen Kreativität, Freiheit und Struktur bzw. Regeln.
+
+00:06:02.170 --> 00:06:05.810
+Für viele klingt Governance sehr streng, wissen Sie?
+
+00:06:06.810 --> 00:06:09.110
+Man muss dies und jenes tun und dies ist nicht erlaubt.
+
+00:06:09.110 --> 00:06:18.120
+Und auch wenn das ein Teil davon sein mag, denke ich, dass die eigentliche Geschichte hinter Governance ist,
+
+00:06:18.940 --> 00:06:25.560
+den Leuten die Möglichkeit zu geben, kreativ zu sein, ihre Arbeit bestmöglich zu erledigen
+
+00:06:25.560 --> 00:06:37.870
+und den bürokratischen Teil so weit wie möglich im Hintergrund zu halten, damit er nicht stört,
+
+00:06:38.070 --> 00:06:44.430
+sondern den Leuten wirklich hilft, ihre Arbeit bestmöglich zu erledigen.
+
+00:06:44.950 --> 00:06:53.860
+Ich sehe viele Leute, die verschiedene Worte benutzen.
+
+00:06:56.900 --> 00:06:58.880
+Und ich glaube, sie haben ein wenig Schwierigkeiten damit,
+
+00:06:59.020 --> 00:07:03.140
+den Unterschied zwischen Governance, Administration, Sicherheit und Compliance zu unterscheiden.
+
+00:07:03.140 --> 00:07:07.000
+Können Sie uns das vielleicht ein wenig erklären?
+
+00:07:09.640 --> 00:07:14.340
+Also aus meiner Sicht hat Governance im Vergleich zu beispielsweise Sicherheit
+
+00:07:14.340 --> 00:07:18.060
+wirklich auch mit den Prozessen zu tun,
+
+00:07:19.340 --> 00:07:27.580
+mit dem, wie die Leute im Finanzwesen oder in der Personalabteilung arbeiten
+
+00:07:27.580 --> 00:07:38.910
+und welche Richtlinien sie benötigen, um ihre Arbeit bestmöglich zu erledigen
+
+00:07:38.910 --> 00:07:43.110
+und natürlich auch, um gesetzliche Anforderungen zu erfüllen.
+
+00:07:44.870 --> 00:07:51.990
+Und das ist meines Erachtens ein weiterer wichtiger Aspekt des gesamten Governance-Prozesses
+
+00:07:51.990 --> 00:07:57.690
+oder der Implementierung, denn es gibt natürlich keine Einheitslösung.
+
+00:07:58.690 --> 00:08:04.170
+Die Regeln müssen also je nach Bereich des Unternehmens angepasst werden.
+
+00:08:05.750 --> 00:08:14.650
+Bei HR und Recht müssen die Regeln natürlich viel strenger sein als vielleicht im Vertrieb oder Marketing.
+
+00:08:14.650 --> 00:08:19.970
+Und das ist für mich sozusagen der Governance-Teil der Dinge.
+
+00:08:22.480 --> 00:08:29.260
+Sicherheit sehe ich als das grundlegende Fundament im Sinne von, man braucht MFA,
+
+00:08:29.520 --> 00:08:35.740
+man muss alle Sicherheitsmaßnahmen und Anwendungen implementiert haben.
+
+00:08:35.740 --> 00:08:44.880
+Und Governance sitzt für mich obendrauf und konzentriert sich auf die Arbeit der Menschen,
+
+00:08:45.720 --> 00:08:54.480
+um sie so einfach wie möglich zu gestalten, aber dennoch innerhalb des vorgegebenen Rahmens,
+
+00:08:54.740 --> 00:08:58.740
+also im Einklang mit den Regeln und den Unternehmensrichtlinien.
+
+00:09:01.970 --> 00:09:06.510
+Würden Sie also sagen, dass es universelle Governance-Prinzipien gibt
+
+00:09:06.510 --> 00:09:09.550
+oder muss jede Organisation ihr eigenes Modell erstellen?
+
+00:09:09.550 --> 00:09:13.700
+Das ist eine gute Frage.
+
+00:09:14.960 --> 00:09:26.520
+Ich denke, es gibt einige grundlegende Bausteine, die meiner Meinung nach generell zur Governance gehören.
+
+00:09:28.790 --> 00:09:33.470
+Wie diese im Detail umgesetzt werden, mag für jedes Unternehmen unterschiedlich sein.
+
+00:09:34.210 --> 00:09:36.290
+Das sehen wir auch bei unseren Projekten.
+
+00:09:36.290 --> 00:09:46.950
+Aber wenn man sich Dinge wie Lebenszyklus, Automatisierung, zuständig, Berichterstattung, Vorlagen oder Richtlinien ansieht,
+
+00:09:47.810 --> 00:09:50.930
+oder Richtlinien ansieht,
+
+00:09:51.510 --> 00:09:54.750
+ich glaube, das ist etwas, das generell zur Governance gehört.
+
+00:09:54.750 --> 00:09:58.750
+Die interessante Frage ist dann, wie man das wirklich...
+
+00:09:59.470 --> 00:10:01.830
+Die Lottobahn Württemberg ist auf der Whitelist.
+
+00:10:03.450 --> 00:10:05.990
+Ja, das mit Leben zu füllen, wie ich vorhin erwähnte.
+
+00:10:06.250 --> 00:10:13.730
+Also, was ist die richtige Richtlinie für Teams oder für den Gastzugriff für die Rechtsabteilung und HR
+
+00:10:13.730 --> 00:10:17.550
+im Vergleich zu Vertriebentwicklung oder Marketing?
+
+00:10:18.190 --> 00:10:24.360
+Ich denke, es ist wichtig, wirklich sicherzustellen und deutlich zu machen,
+
+00:10:24.880 --> 00:10:31.260
+dass es aus meiner Perspektive und dem, was wir sehen, keine Einheitslösung gibt.
+
+00:10:31.260 --> 00:10:37.780
+Und hier wird es also wirklich interessant, auch das Geschäft jedes einzelnen Unternehmens zu verstehen,
+
+00:10:38.020 --> 00:10:47.140
+um dann die richtigen Regeln und Richtlinien zu definieren und entsprechend umzusetzen.
+
+00:10:48.420 --> 00:10:55.350
+Ein weiteres Thema, das viele Unternehmen diskutieren, ist die Frage,
+
+00:10:55.550 --> 00:10:58.530
+wer sollte für Governance verantwortlich sein?
+
+00:10:58.530 --> 00:11:05.630
+Ist es das IT-Team, das Sicherheitsteam, das Compliance-Team, die Rechtsabteilung, die Führungsebene
+
+00:11:05.630 --> 00:11:08.810
+oder eine funktionsübergreifende Gruppe?
+
+00:11:10.170 --> 00:11:12.070
+Wer sollte aus Ihrer Sicht verantwortlich sein?
+
+00:11:14.100 --> 00:11:19.060
+Also, aus meiner Sicht würde ich sagen, Governance ist allgemein ein Mannschaftssport.
+
+00:11:20.660 --> 00:11:25.340
+Es geht also wirklich darum, all die verschiedenen Bereiche einzubeziehen.
+
+00:11:25.440 --> 00:11:28.720
+Ich würde sagen, alles, was Sie erwähnt haben, ist Teil des Prozesses.
+
+00:11:28.720 --> 00:11:37.130
+Das bedeutet, wenn man Leute in der IT hat, die sehr leidenschaftlich bei der Sache sind
+
+00:11:37.130 --> 00:11:40.210
+und Governance implementieren wollen, aber keinen Sponsor auf C-Level haben,
+
+00:11:40.410 --> 00:11:45.070
+der sagt, okay, das ist eine wichtige Sache, das müssen wir tun, dann wird es nicht funktionieren.
+
+00:11:45.430 --> 00:11:48.050
+Ähm, dann wird es nicht funktionieren.
+
+00:11:49.310 --> 00:11:54.410
+Daher denke ich, dass verschiedene Rollen einbezogen werden müssen
+
+00:11:54.410 --> 00:11:57.610
+und jeder seine eigene Rolle spielt.
+
+00:11:57.610 --> 00:12:05.860
+Für mich fängt es idealerweise ganz oben an, wo es offensichtlich jemanden gibt,
+
+00:12:06.020 --> 00:12:07.100
+der die Verantwortung trägt.
+
+00:12:07.660 --> 00:12:11.720
+Und die Aufgabe hat zu sagen, wir brauchen auf Unternehmensebene eine Governance.
+
+00:12:14.030 --> 00:12:18.830
+Wir sind dafür verantwortlich, interne und externe Anforderungen regeln,
+
+00:12:18.830 --> 00:12:27.190
+Richtlinien, Gesetze, vielleicht ISO und EU-Vorschriften und Ähnliches zu erfüllen,
+
+00:12:27.810 --> 00:12:33.410
+sodass auf Vorstandsebene, auf Führungsebene jemand verantwortlich ist.
+
+00:12:33.410 --> 00:12:41.830
+Und dann bricht es natürlich auf die IT herunter, auf den IT-Leiter,
+
+00:12:42.950 --> 00:12:48.450
+auf die Sicherheitsverantwortlichen, die natürlich auch einbezogen werden müssen
+
+00:12:48.450 --> 00:12:57.550
+und besonders, wenn es um das Berichtswesen geht, eine sehr wichtige Rolle spielen.
+
+00:12:57.550 --> 00:13:05.180
+Und dann gibt es noch einen Aspekt, der manchmal nicht wirklich im Fokus steht,
+
+00:13:05.400 --> 00:13:07.120
+die Leute im operativen Geschäft.
+
+00:13:09.270 --> 00:13:17.490
+Wie ich eingangs schon erwähnte, denke ich, dass Governance idealerweise ihre Arbeit irgendwo im Hintergrund erledigt,
+
+00:13:18.270 --> 00:13:21.890
+sodass die Leute sie nicht wirklich bemerken.
+
+00:13:21.890 --> 00:13:28.980
+Sie sind sich dessen oft nicht wirklich bewusst, aber natürlich müssen sie es sein.
+
+00:13:29.100 --> 00:13:35.600
+Und ja, es gibt offensichtlich Technologien und wir bei BCC bieten eine Technologie, ein Werkzeug dafür an,
+
+00:13:35.680 --> 00:13:38.300
+aber man braucht auch die entsprechenden Leute.
+
+00:13:39.780 --> 00:13:47.600
+Diesen Leuten also zu vermitteln, warum das wichtig ist, ist etwas, das wir auch wirklich zu vermitteln versuchen,
+
+00:13:47.600 --> 00:13:55.380
+dass es eben nicht nur heißt, ich werfe ein Werkzeug über den Zaun und sage,
+
+00:13:55.880 --> 00:14:02.840
+okay, Governance, äh, äh, Governance erledigt.
+
+00:14:05.030 --> 00:14:06.810
+Also, so funktioniert das nicht, oder?
+
+00:14:08.230 --> 00:14:13.830
+Also, von oben bis unten, sozusagen, muss es für verschiedene Teile der Governance
+
+00:14:13.830 --> 00:14:19.010
+auch verschiedene Verantwortliche geben, äh, äh, geben.
+
+00:14:19.070 --> 00:14:24.190
+Und die Leute aus den Fachbereichen müssen auch mit im Boot sein,
+
+00:14:24.450 --> 00:14:31.690
+weil wir sicherstellen müssen, dass, um auf das zurückzukommen, was wir zuvor gesagt haben,
+
+00:14:31.750 --> 00:14:34.670
+es ist eine Kombination aus Freiheit, Kreativität und Struktur.
+
+00:14:36.010 --> 00:14:41.810
+Wir müssen also sicherstellen, dass wir genau die richtige Struktur implementieren,
+
+00:14:42.050 --> 00:14:46.450
+damit die Leute ihre Arbeit weiterhin bestmöglich erledigen können.
+
+00:14:46.450 --> 00:14:50.350
+Und ja, das ist großartig.
+
+00:14:50.890 --> 00:14:53.350
+Also, tauchen wir ein wenig in das heutige Thema ein.
+
+00:14:54.590 --> 00:14:59.590
+Wir werden ein wenig über Musik sprechen, Musik machen und Microsoft 365.
+
+00:15:02.860 --> 00:15:04.740
+Wo sehen Sie hier eine Analogie?
+
+00:15:08.210 --> 00:15:14.470
+Nun, ich denke, es gibt tatsächlich ein paar Metaphern zwischen Musik und Governance.
+
+00:15:14.470 --> 00:15:18.070
+In der Musik, und das haben Sie anfangs erwähnt,
+
+00:15:18.130 --> 00:15:22.150
+erstelle ich zum Beispiel Melodien mit Garageband auf meinem iPad.
+
+00:15:22.850 --> 00:15:26.770
+Es beginnt mit einem kreativen Prozess.
+
+00:15:26.910 --> 00:15:30.930
+Man erstellt, ich weiß nicht, einen Drumbeat oder eine Akkordfolge oder eine Melodie
+
+00:15:30.930 --> 00:15:35.230
+oder ich finde einen Titel, der mich dazu inspiriert, etwas zu tun.
+
+00:15:37.920 --> 00:15:41.240
+Und das ist großartig, aber das ist der kreative Teil
+
+00:15:41.240 --> 00:15:42.840
+und man erstellt diese verschiedenen Dinge.
+
+00:15:42.840 --> 00:15:46.580
+Aber natürlich muss das Lied auch eine Struktur haben.
+
+00:15:47.440 --> 00:15:50.320
+Es fängt irgendwo an, es hat ein Intro, eine Strophe vielleicht,
+
+00:15:51.020 --> 00:15:53.920
+eine Prechorus und ein Refrain und ein Outro und was auch immer.
+
+00:15:56.880 --> 00:16:00.240
+Denn ohne das verlieren sich die Leute, sie hören etwas
+
+00:16:00.240 --> 00:16:04.600
+und wenn es keine Struktur gibt, können sie dem Lied nicht folgen,
+
+00:16:04.860 --> 00:16:07.800
+weil es einfach verwirrend klingt.
+
+00:16:07.800 --> 00:16:12.940
+Und nun ja, vielleicht ist das für manche Leute in Ordnung,
+
+00:16:13.060 --> 00:16:15.040
+wie zum Beispiel Free Jazz.
+
+00:16:15.160 --> 00:16:16.940
+Wissen Sie, das ist etwas ganz Besonderes.
+
+00:16:17.480 --> 00:16:20.620
+Aber selbst da gibt es, ich bin kein Jazz-Experte,
+
+00:16:21.020 --> 00:16:25.440
+aber eine Struktur, weil die Leute zusammenspielen.
+
+00:16:26.540 --> 00:16:27.500
+Und das ist die andere Sache.
+
+00:16:28.560 --> 00:16:31.020
+Der erste Punkt ist also, dass man diese Kombination hat.
+
+00:16:31.600 --> 00:16:35.160
+Man erschafft etwas und fügt es dann in eine Struktur ein.
+
+00:16:35.160 --> 00:16:39.900
+Und wenn man es alleine macht, wie ich mit GarageBand,
+
+00:16:39.980 --> 00:16:40.760
+dann ist das in Ordnung.
+
+00:16:41.620 --> 00:16:43.060
+Ich habe die volle Kontrolle über alles.
+
+00:16:44.220 --> 00:16:45.720
+Aber wenn ich mit einer Band spiele,
+
+00:16:47.180 --> 00:16:49.900
+dann muss ich natürlich sicherstellen,
+
+00:16:50.040 --> 00:16:54.680
+dass der Schlagzeuger, der Keyboarder, der Sänger,
+
+00:16:54.940 --> 00:16:57.660
+der Gitarrist und der Bassist
+
+00:16:57.660 --> 00:17:00.600
+alle in der gleichen Tonart spielen.
+
+00:17:00.600 --> 00:17:07.280
+Im gleichen Tempo, damit das Ganze Sinn ergibt.
+
+00:17:09.820 --> 00:17:12.560
+Und genau so ist es doch auch bei Microsoft 365, oder?
+
+00:17:13.760 --> 00:17:15.480
+Wenn jeder seine eigenen Teams erstellt
+
+00:17:15.480 --> 00:17:18.540
+und wie verrückt Gäste einlädt
+
+00:17:18.540 --> 00:17:20.380
+und sich niemand darum kümmert,
+
+00:17:21.200 --> 00:17:22.560
+ob diese noch benötigt werden.
+
+00:17:23.160 --> 00:17:25.520
+Oder wenn jeder SharePoint-Seiten erstellt,
+
+00:17:25.740 --> 00:17:26.820
+wie es ihm gerade passt,
+
+00:17:27.520 --> 00:17:29.240
+weil es keine Richtlinien gibt.
+
+00:17:29.240 --> 00:17:32.280
+Dann entsteht Chaos.
+
+00:17:32.460 --> 00:17:35.660
+Und das ist wieder wie Musik ohne Struktur.
+
+00:17:35.900 --> 00:17:37.200
+Oder wie eine Band,
+
+00:17:37.380 --> 00:17:39.320
+in der jeder Musiker
+
+00:17:39.320 --> 00:17:42.860
+zwar super professionell sein mag
+
+00:17:42.860 --> 00:17:45.720
+und technisch brillant in seinem Spiel.
+
+00:17:49.080 --> 00:17:50.300
+Aber wenn sie nicht zusammenspielen
+
+00:17:50.300 --> 00:17:51.480
+und nicht aufeinander hören,
+
+00:17:51.640 --> 00:17:53.160
+dann entsteht nur Lärm.
+
+00:17:53.680 --> 00:17:53.880
+Oder?
+
+00:17:54.120 --> 00:17:55.680
+Das ist keine Musik.
+
+00:17:55.680 --> 00:18:00.040
+Und für mich gibt es da wirklich eine Analogie
+
+00:18:00.040 --> 00:18:01.460
+zwischen Microsoft,
+
+00:18:01.640 --> 00:18:05.920
+300 Pfund Firmware Governance und Musik.
+
+00:18:08.800 --> 00:18:12.140
+Und es gibt noch mehr, oder?
+
+00:18:13.480 --> 00:18:18.060
+Man könnte an einen einzelnen Musiker denken,
+
+00:18:18.220 --> 00:18:19.560
+dann vielleicht an eine Band
+
+00:18:19.560 --> 00:18:21.780
+und dann an ein Orchester
+
+00:18:21.780 --> 00:18:25.160
+mit, ich weiß nicht, 17 Musikern
+
+00:18:25.160 --> 00:18:28.160
+und einem Chor mit 100 Leuten.
+
+00:18:30.360 --> 00:18:31.800
+Und offensichtlich braucht man einen Dirigenten.
+
+00:18:32.180 --> 00:18:33.220
+Man braucht jemanden,
+
+00:18:33.560 --> 00:18:34.540
+der sich um den Klang,
+
+00:18:35.420 --> 00:18:36.300
+die Dynamik,
+
+00:18:37.280 --> 00:18:39.180
+den Rhythmus und das Tempo kümmert.
+
+00:18:39.600 --> 00:18:40.480
+Denn je größer
+
+00:18:40.480 --> 00:18:43.840
+diese musikalische Einheit wird,
+
+00:18:43.980 --> 00:18:45.100
+wie bei einem Orchester,
+
+00:18:45.940 --> 00:18:48.220
+das wirklich riesig ist,
+
+00:18:48.220 --> 00:18:50.260
+oder die Show
+
+00:18:50.260 --> 00:18:52.540
+wirklich riesig ist,
+
+00:18:52.620 --> 00:18:52.740
+oder?
+
+00:18:53.440 --> 00:18:55.460
+Es kann wirklich riesig sein.
+
+00:18:55.820 --> 00:18:57.040
+Und ohne einen Dirigenten
+
+00:18:57.040 --> 00:18:59.380
+endet das zwangsläufig
+
+00:18:59.380 --> 00:19:00.800
+im totalen Chaos.
+
+00:19:02.180 --> 00:19:03.160
+Und das ist wieder,
+
+00:19:03.580 --> 00:19:03.940
+denke ich,
+
+00:19:03.960 --> 00:19:04.380
+eine weitere
+
+00:19:04.380 --> 00:19:07.060
+großartige Analogie.
+
+00:19:08.500 --> 00:19:09.760
+Denn wenn man,
+
+00:19:10.220 --> 00:19:10.620
+sagen wir mal,
+
+00:19:10.680 --> 00:19:11.080
+anfängt
+
+00:19:11.080 --> 00:19:12.780
+oder in einem kleinen Unternehmen ist,
+
+00:19:13.960 --> 00:19:14.200
+ja,
+
+00:19:14.620 --> 00:19:15.860
+hat man vielleicht einen Bandleader,
+
+00:19:15.860 --> 00:19:16.380
+sozusagen,
+
+00:19:16.380 --> 00:19:19.400
+der die Regeln festlegt
+
+00:19:19.400 --> 00:19:21.000
+und sicherstellt,
+
+00:19:21.140 --> 00:19:22.620
+dass sie auch wirklich
+
+00:19:22.620 --> 00:19:23.660
+eingehalten werden.
+
+00:19:26.560 --> 00:19:27.940
+Und je größer das Unternehmen
+
+00:19:27.940 --> 00:19:29.460
+oder die Organisation wird,
+
+00:19:29.620 --> 00:19:30.720
+desto wichtiger ist es,
+
+00:19:30.880 --> 00:19:32.700
+einen Dirigenten zu haben,
+
+00:19:32.840 --> 00:19:33.220
+der sagt,
+
+00:19:33.340 --> 00:19:33.580
+okay,
+
+00:19:33.760 --> 00:19:34.780
+das sind unsere Regeln.
+
+00:19:34.880 --> 00:19:35.920
+Und innerhalb dieser Regeln
+
+00:19:35.920 --> 00:19:36.740
+können die Leute
+
+00:19:36.740 --> 00:19:38.020
+arbeiten
+
+00:19:38.020 --> 00:19:39.720
+und ihren Job machen.
+
+00:19:39.960 --> 00:19:41.040
+Aber es gibt Regeln,
+
+00:19:41.160 --> 00:19:42.720
+an die sie sich halten müssen.
+
+00:19:42.720 --> 00:19:44.420
+Weil wir sonst,
+
+00:19:44.520 --> 00:19:45.020
+wie gesagt,
+
+00:19:45.220 --> 00:19:47.400
+nur Lärm erzeugen,
+
+00:19:47.800 --> 00:19:48.520
+statt etwas,
+
+00:19:49.300 --> 00:19:51.560
+das wirklich Sinn ergibt.
+
+00:19:55.650 --> 00:19:56.210
+Ja,
+
+00:19:56.270 --> 00:19:56.950
+das ist interessant
+
+00:19:56.950 --> 00:19:58.730
+und man nennt es oft auch
+
+00:19:58.730 --> 00:20:00.790
+Orchestrierungsgovernance.
+
+00:20:01.290 --> 00:20:01.950
+Es steckt also ein bisschen
+
+00:20:01.950 --> 00:20:02.330
+das Wort
+
+00:20:02.330 --> 00:20:03.030
+Orchester
+
+00:20:03.030 --> 00:20:03.850
+darin.
+
+00:20:06.090 --> 00:20:07.090
+Aber ich denke da ein bisschen
+
+00:20:07.090 --> 00:20:08.030
+an KMUs.
+
+00:20:08.250 --> 00:20:09.150
+Sind das eher
+
+00:20:09.150 --> 00:20:10.550
+Garagenbands?
+
+00:20:10.550 --> 00:20:11.550
+Oder haben die
+
+00:20:11.550 --> 00:20:12.810
+auch alle
+
+00:20:12.810 --> 00:20:14.170
+einen Dirigenten?
+
+00:20:16.800 --> 00:20:18.000
+Sie legen die Regeln fest,
+
+00:20:18.080 --> 00:20:18.360
+sie alle.
+
+00:20:18.800 --> 00:20:19.220
+Ich weiß nicht.
+
+00:20:19.340 --> 00:20:20.680
+Oder können sie
+
+00:20:20.680 --> 00:20:22.220
+klein anfangen
+
+00:20:22.220 --> 00:20:23.440
+und dann größer werden?
+
+00:20:28.110 --> 00:20:29.010
+Auf die größte Chance
+
+00:20:29.010 --> 00:20:29.470
+des Jahres.
+
+00:20:30.650 --> 00:20:31.210
+Nun, ich denke,
+
+00:20:31.270 --> 00:20:32.170
+das ist eine gute Frage.
+
+00:20:33.530 --> 00:20:34.050
+Ich denke,
+
+00:20:34.130 --> 00:20:36.110
+die Größe der Organisation
+
+00:20:36.110 --> 00:20:37.650
+ist da ein Teil davon.
+
+00:20:40.770 --> 00:20:41.490
+Der andere Teil
+
+00:20:41.490 --> 00:20:42.190
+ist natürlich,
+
+00:20:42.390 --> 00:20:44.350
+ob es ein kleines Unternehmen ist,
+
+00:20:44.410 --> 00:20:45.230
+das in einer stark
+
+00:20:45.230 --> 00:20:46.070
+regulierten Branche
+
+00:20:46.070 --> 00:20:46.770
+tätig ist.
+
+00:20:47.450 --> 00:20:48.090
+Dann muss man,
+
+00:20:48.090 --> 00:20:49.290
+egal wie klein
+
+00:20:49.290 --> 00:20:50.670
+oder groß man ist,
+
+00:20:50.850 --> 00:20:51.310
+bestimmt
+
+00:20:51.310 --> 00:20:52.370
+Regeln
+
+00:20:52.370 --> 00:20:52.950
+befolgen.
+
+00:20:56.970 --> 00:20:57.270
+Aber
+
+00:20:57.270 --> 00:20:59.030
+meiner Erfahrung nach
+
+00:20:59.030 --> 00:20:59.750
+ist es so,
+
+00:21:00.090 --> 00:21:01.530
+dass bei kleineren Unternehmen
+
+00:21:01.530 --> 00:21:03.770
+die Richtlinien
+
+00:21:03.770 --> 00:21:05.090
+vielleicht nach dem Motto
+
+00:21:05.090 --> 00:21:06.050
+Denk groß,
+
+00:21:06.250 --> 00:21:07.010
+fang klein
+
+00:21:07.010 --> 00:21:09.350
+an Eul beginnen.
+
+00:21:12.890 --> 00:21:13.830
+Man implementiert
+
+00:21:13.830 --> 00:21:14.690
+seine ersten
+
+00:21:14.690 --> 00:21:15.810
+Richtlinien,
+
+00:21:16.390 --> 00:21:17.130
+seine ersten
+
+00:21:17.130 --> 00:21:18.650
+Governance-Regeln
+
+00:21:18.650 --> 00:21:19.770
+und wenn
+
+00:21:19.770 --> 00:21:21.370
+das Unternehmen
+
+00:21:21.370 --> 00:21:22.210
+wächst,
+
+00:21:22.530 --> 00:21:23.210
+wächst
+
+00:21:23.210 --> 00:21:24.290
+natürlich auch
+
+00:21:24.290 --> 00:21:25.790
+die Governance-
+
+00:21:25.790 --> 00:21:27.030
+Strategie
+
+00:21:27.030 --> 00:21:27.650
+mit.
+
+00:21:30.060 --> 00:21:31.320
+Ich würde also sagen,
+
+00:21:31.860 --> 00:21:32.360
+dass oft
+
+00:21:32.360 --> 00:21:33.300
+die Frage
+
+00:21:33.300 --> 00:21:33.920
+aufkommt,
+
+00:21:34.180 --> 00:21:34.480
+okay,
+
+00:21:34.700 --> 00:21:35.820
+wann sollte ich
+
+00:21:35.820 --> 00:21:37.300
+damit
+
+00:21:37.300 --> 00:21:37.980
+beginnen,
+
+00:21:38.980 --> 00:21:40.060
+meine Governance-
+
+00:21:40.060 --> 00:21:42.100
+Regeln zu planen,
+
+00:21:42.180 --> 00:21:43.480
+zu entwerfen
+
+00:21:43.480 --> 00:21:44.640
+und mit der Umsetzung
+
+00:21:44.640 --> 00:21:45.240
+zu starten.
+
+00:21:46.800 --> 00:21:48.020
+Und da würde ich sagen,
+
+00:21:48.480 --> 00:21:48.860
+wartet
+
+00:21:48.860 --> 00:21:50.180
+nicht so lange,
+
+00:21:50.340 --> 00:21:50.820
+fangt so früh
+
+00:21:50.820 --> 00:21:51.680
+wie möglich damit an,
+
+00:21:52.020 --> 00:21:52.560
+denn besonders,
+
+00:21:52.720 --> 00:21:53.100
+wenn ein
+
+00:21:53.100 --> 00:21:54.680
+kleines Unternehmen
+
+00:21:54.680 --> 00:21:55.440
+anfängt zu wachsen,
+
+00:21:55.560 --> 00:21:56.440
+wird es immer schwieriger,
+
+00:21:56.700 --> 00:21:57.220
+diese Regeln
+
+00:21:57.220 --> 00:21:58.120
+nachträglich zu
+
+00:21:58.120 --> 00:21:58.680
+implementieren.
+
+00:21:58.680 --> 00:22:00.320
+Ich würde
+
+00:22:00.320 --> 00:22:01.220
+definitiv schon
+
+00:22:01.220 --> 00:22:01.640
+in einem
+
+00:22:01.640 --> 00:22:01.940
+frühen
+
+00:22:01.940 --> 00:22:02.960
+Stadium
+
+00:22:02.960 --> 00:22:03.500
+anfangen,
+
+00:22:04.680 --> 00:22:05.040
+vielleicht
+
+00:22:05.040 --> 00:22:05.940
+mit etwas
+
+00:22:05.940 --> 00:22:06.600
+vereinfachten
+
+00:22:06.600 --> 00:22:07.020
+Regeln,
+
+00:22:07.280 --> 00:22:07.660
+aber
+
+00:22:07.660 --> 00:22:08.820
+man sollte
+
+00:22:08.820 --> 00:22:09.880
+schon etwas
+
+00:22:09.880 --> 00:22:10.260
+haben.
+
+00:22:11.480 --> 00:22:11.700
+Und
+
+00:22:11.700 --> 00:22:12.000
+nochmal,
+
+00:22:12.320 --> 00:22:12.720
+wenn es sich
+
+00:22:12.720 --> 00:22:13.040
+um eine
+
+00:22:13.040 --> 00:22:13.480
+regulierte
+
+00:22:13.480 --> 00:22:13.880
+Branche
+
+00:22:13.880 --> 00:22:14.340
+handelt,
+
+00:22:14.560 --> 00:22:15.080
+dann ist es
+
+00:22:15.080 --> 00:22:15.580
+natürlich,
+
+00:22:16.160 --> 00:22:16.560
+nun ja,
+
+00:22:17.100 --> 00:22:17.560
+dann ist es
+
+00:22:17.560 --> 00:22:18.120
+verpflichtend,
+
+00:22:18.200 --> 00:22:18.300
+oder?
+
+00:22:19.460 --> 00:22:19.940
+Es ist also
+
+00:22:19.940 --> 00:22:20.120
+nichts,
+
+00:22:20.180 --> 00:22:20.600
+was man einfach
+
+00:22:20.600 --> 00:22:20.980
+nur haben
+
+00:22:20.980 --> 00:22:21.300
+sollte,
+
+00:22:21.700 --> 00:22:21.900
+sondern
+
+00:22:21.900 --> 00:22:22.440
+definitiv
+
+00:22:22.440 --> 00:22:23.180
+ein absolutes
+
+00:22:23.180 --> 00:22:23.460
+Muss.
+
+00:22:23.460 --> 00:22:28.360
+Denke
+
+00:22:28.360 --> 00:22:28.900
+ein wenig
+
+00:22:28.900 --> 00:22:29.580
+darüber nach,
+
+00:22:29.700 --> 00:22:30.300
+was lehrt
+
+00:22:30.300 --> 00:22:30.660
+uns.
+
+00:22:31.180 --> 00:22:31.700
+Eine Jam
+
+00:22:31.700 --> 00:22:32.160
+Session
+
+00:22:32.160 --> 00:22:32.780
+über
+
+00:22:32.780 --> 00:22:33.580
+Kreativität
+
+00:22:33.580 --> 00:22:33.940
+und
+
+00:22:33.940 --> 00:22:34.580
+Self-Service.
+
+00:22:36.140 --> 00:22:36.340
+Und
+
+00:22:36.340 --> 00:22:36.660
+wie können
+
+00:22:36.660 --> 00:22:36.980
+wir diese
+
+00:22:36.980 --> 00:22:37.480
+Erkenntnisse
+
+00:22:37.480 --> 00:22:37.800
+auf das
+
+00:22:37.800 --> 00:22:37.980
+Thema
+
+00:22:37.980 --> 00:22:38.480
+Governance
+
+00:22:38.480 --> 00:22:39.060
+übertragen?
+
+00:22:41.700 --> 00:22:41.960
+Nun,
+
+00:22:42.620 --> 00:22:43.160
+eine Jam
+
+00:22:43.160 --> 00:22:43.560
+Session
+
+00:22:43.560 --> 00:22:43.980
+ist ein
+
+00:22:43.980 --> 00:22:44.200
+gutes
+
+00:22:44.200 --> 00:22:44.600
+Beispiel
+
+00:22:44.600 --> 00:22:44.960
+dafür,
+
+00:22:45.560 --> 00:22:45.940
+wenn eine
+
+00:22:45.940 --> 00:22:46.280
+Gruppe
+
+00:22:46.280 --> 00:22:46.840
+von Leuten
+
+00:22:46.840 --> 00:22:47.300
+zusammen
+
+00:22:47.300 --> 00:22:48.220
+anfängt
+
+00:22:48.220 --> 00:22:48.720
+zu spielen,
+
+00:22:48.960 --> 00:22:49.240
+vielleicht
+
+00:22:49.240 --> 00:22:49.800
+zum ersten
+
+00:22:49.800 --> 00:22:50.120
+Mal,
+
+00:22:50.200 --> 00:22:50.340
+oder?
+
+00:22:52.120 --> 00:22:52.980
+Da ist
+
+00:22:52.980 --> 00:22:53.100
+ein
+
+00:22:53.100 --> 00:22:53.700
+Schlagzeuger,
+
+00:22:53.800 --> 00:22:54.740
+dann kommt
+
+00:22:54.740 --> 00:22:55.120
+vielleicht ein
+
+00:22:55.120 --> 00:22:55.540
+Gitarrist
+
+00:22:55.540 --> 00:22:55.840
+dazu,
+
+00:22:55.940 --> 00:22:56.040
+ein
+
+00:22:56.040 --> 00:22:56.460
+Bassist,
+
+00:22:56.580 --> 00:22:56.920
+vielleicht
+
+00:22:57.460 --> 00:22:57.640
+länger,
+
+00:22:59.740 --> 00:22:59.980
+kann
+
+00:22:59.980 --> 00:23:00.160
+also
+
+00:23:00.160 --> 00:23:00.360
+ganz
+
+00:23:00.360 --> 00:23:00.760
+spontan
+
+00:23:00.760 --> 00:23:01.000
+sein.
+
+00:23:02.400 --> 00:23:02.580
+Jeder
+
+00:23:02.580 --> 00:23:02.800
+macht
+
+00:23:02.800 --> 00:23:03.040
+mit,
+
+00:23:03.480 --> 00:23:03.640
+jeder
+
+00:23:03.640 --> 00:23:03.800
+ist
+
+00:23:03.800 --> 00:23:04.240
+motiviert
+
+00:23:04.240 --> 00:23:04.380
+und
+
+00:23:04.380 --> 00:23:04.580
+bringt
+
+00:23:04.580 --> 00:23:04.820
+seine
+
+00:23:04.820 --> 00:23:05.200
+Ideen
+
+00:23:05.200 --> 00:23:05.520
+ein.
+
+00:23:09.440 --> 00:23:09.920
+Alle
+
+00:23:09.920 --> 00:23:10.200
+fangen
+
+00:23:10.200 --> 00:23:10.460
+an
+
+00:23:10.460 --> 00:23:10.660
+zu
+
+00:23:10.660 --> 00:23:11.520
+spielen
+
+00:23:11.520 --> 00:23:11.760
+und
+
+00:23:11.760 --> 00:23:11.980
+dann
+
+00:23:11.980 --> 00:23:12.120
+ist
+
+00:23:12.120 --> 00:23:12.240
+es
+
+00:23:12.240 --> 00:23:12.440
+wieder
+
+00:23:12.440 --> 00:23:12.680
+so,
+
+00:23:12.820 --> 00:23:12.920
+dass
+
+00:23:12.920 --> 00:23:13.140
+man
+
+00:23:13.140 --> 00:23:13.340
+an
+
+00:23:13.340 --> 00:23:13.580
+einem
+
+00:23:13.580 --> 00:23:14.020
+gewissen
+
+00:23:14.020 --> 00:23:14.600
+Punkt
+
+00:23:14.600 --> 00:23:14.980
+eine
+
+00:23:14.980 --> 00:23:15.240
+Art
+
+00:23:15.240 --> 00:23:15.840
+Struktur
+
+00:23:15.840 --> 00:23:17.420
+braucht.
+
+00:23:20.020 --> 00:23:20.600
+Nehmen wir
+
+00:23:20.600 --> 00:23:20.900
+mal an,
+
+00:23:20.960 --> 00:23:21.040
+die
+
+00:23:21.040 --> 00:23:21.380
+typische
+
+00:23:21.380 --> 00:23:21.640
+Jam
+
+00:23:21.640 --> 00:23:21.920
+Session
+
+00:23:21.920 --> 00:23:22.320
+beginnt
+
+00:23:22.320 --> 00:23:22.560
+so,
+
+00:23:23.180 --> 00:23:23.400
+wie ich
+
+00:23:23.400 --> 00:23:23.840
+es erlebe,
+
+00:23:24.280 --> 00:23:24.520
+lass
+
+00:23:24.520 --> 00:23:24.800
+uns
+
+00:23:24.800 --> 00:23:25.180
+einen
+
+00:23:25.180 --> 00:23:25.700
+Blues
+
+00:23:25.700 --> 00:23:26.260
+in,
+
+00:23:26.360 --> 00:23:26.580
+ich weiß
+
+00:23:26.580 --> 00:23:26.700
+nicht,
+
+00:23:26.760 --> 00:23:27.000
+D-Duo
+
+00:23:27.000 --> 00:23:27.400
+spielen,
+
+00:23:28.000 --> 00:23:28.320
+weil man
+
+00:23:28.320 --> 00:23:28.480
+dann
+
+00:23:28.480 --> 00:23:28.740
+ein
+
+00:23:28.740 --> 00:23:30.040
+Zwölf-Taktschema
+
+00:23:30.040 --> 00:23:30.280
+hat,
+
+00:23:30.480 --> 00:23:30.800
+das jeder
+
+00:23:30.800 --> 00:23:31.120
+kennt,
+
+00:23:33.800 --> 00:23:34.100
+selbst
+
+00:23:34.100 --> 00:23:34.980
+wenn man
+
+00:23:34.980 --> 00:23:35.580
+die Leute
+
+00:23:35.580 --> 00:23:35.880
+an den
+
+00:23:35.880 --> 00:23:36.440
+Instrumenten
+
+00:23:36.440 --> 00:23:36.900
+nicht kennt,
+
+00:23:37.000 --> 00:23:37.260
+wenn man
+
+00:23:37.260 --> 00:23:37.540
+sagt,
+
+00:23:37.660 --> 00:23:37.980
+lass uns
+
+00:23:37.980 --> 00:23:38.300
+einen
+
+00:23:38.300 --> 00:23:38.740
+Blues
+
+00:23:38.740 --> 00:23:39.340
+in D-Moll
+
+00:23:39.340 --> 00:23:39.860
+spielen,
+
+00:23:40.240 --> 00:23:40.860
+weiß jeder,
+
+00:23:41.580 --> 00:23:42.180
+was zu tun
+
+00:23:42.180 --> 00:23:42.420
+ist,
+
+00:23:42.500 --> 00:23:42.880
+wenn der
+
+00:23:42.880 --> 00:23:43.960
+Akkordwechsel
+
+00:23:43.960 --> 00:23:44.760
+ansteht
+
+00:23:44.760 --> 00:23:46.040
+und solche
+
+00:23:46.040 --> 00:23:46.360
+Dinge.
+
+00:23:47.320 --> 00:23:47.640
+Äh,
+
+00:23:47.640 --> 00:23:49.580
+das
+
+00:23:49.580 --> 00:23:49.880
+ist der
+
+00:23:49.880 --> 00:23:50.140
+Moment,
+
+00:23:50.220 --> 00:23:50.360
+in dem
+
+00:23:50.360 --> 00:23:50.480
+man
+
+00:23:50.480 --> 00:23:50.820
+anfängt
+
+00:23:50.820 --> 00:23:51.040
+zu
+
+00:23:51.040 --> 00:23:52.000
+Grooven
+
+00:23:52.000 --> 00:23:52.500
+sozusagen.
+
+00:23:53.960 --> 00:23:54.440
+Die
+
+00:23:54.440 --> 00:23:54.820
+Musiker
+
+00:23:54.820 --> 00:23:55.020
+spielen
+
+00:23:55.020 --> 00:23:55.400
+zusammen,
+
+00:23:55.480 --> 00:23:55.540
+sie
+
+00:23:55.540 --> 00:23:55.880
+Grooven
+
+00:23:55.880 --> 00:23:56.260
+zusammen
+
+00:23:56.260 --> 00:23:57.280
+und dann
+
+00:23:57.280 --> 00:23:57.520
+gibt
+
+00:23:57.520 --> 00:23:57.900
+vielleicht
+
+00:23:57.900 --> 00:23:58.380
+jemand
+
+00:23:58.380 --> 00:23:58.720
+ein
+
+00:23:58.720 --> 00:23:59.160
+Zeichen
+
+00:23:59.160 --> 00:24:00.040
+und
+
+00:24:00.040 --> 00:24:00.340
+sagt,
+
+00:24:00.460 --> 00:24:00.740
+okay,
+
+00:24:01.420 --> 00:24:01.820
+jetzt
+
+00:24:01.820 --> 00:24:02.280
+wechseln
+
+00:24:02.280 --> 00:24:02.480
+wir
+
+00:24:02.480 --> 00:24:04.160
+vielleicht
+
+00:24:04.160 --> 00:24:04.400
+die
+
+00:24:04.400 --> 00:24:05.060
+Tonart
+
+00:24:05.060 --> 00:24:05.460
+oder so
+
+00:24:05.460 --> 00:24:05.880
+etwas.
+
+00:24:07.320 --> 00:24:07.460
+Selbst
+
+00:24:07.460 --> 00:24:07.740
+dann
+
+00:24:07.740 --> 00:24:08.120
+braucht
+
+00:24:08.120 --> 00:24:08.300
+man
+
+00:24:08.300 --> 00:24:09.340
+jemanden
+
+00:24:09.340 --> 00:24:09.580
+wie
+
+00:24:09.580 --> 00:24:10.320
+einen
+
+00:24:10.320 --> 00:24:12.140
+Dirigenten
+
+00:24:12.140 --> 00:24:12.420
+oder
+
+00:24:12.420 --> 00:24:13.140
+Orchestrator,
+
+00:24:13.320 --> 00:24:13.420
+der
+
+00:24:13.420 --> 00:24:13.780
+sagt,
+
+00:24:14.000 --> 00:24:14.320
+okay,
+
+00:24:14.500 --> 00:24:14.680
+jetzt
+
+00:24:14.680 --> 00:24:14.940
+kommen
+
+00:24:14.940 --> 00:24:15.260
+wir
+
+00:24:15.260 --> 00:24:16.140
+zum
+
+00:24:16.140 --> 00:24:16.860
+Ende
+
+00:24:16.860 --> 00:24:17.220
+oder
+
+00:24:17.220 --> 00:24:17.520
+vielleicht
+
+00:24:17.520 --> 00:24:17.720
+ändern
+
+00:24:17.720 --> 00:24:17.900
+wir
+
+00:24:17.900 --> 00:24:18.060
+das
+
+00:24:18.060 --> 00:24:18.400
+Tempo
+
+00:24:18.400 --> 00:24:18.620
+ein
+
+00:24:18.620 --> 00:24:18.980
+wenig.
+
+00:24:21.420 --> 00:24:22.100
+Das
+
+00:24:22.100 --> 00:24:22.420
+ist
+
+00:24:22.420 --> 00:24:23.280
+meiner
+
+00:24:23.280 --> 00:24:23.740
+Meinung nach
+
+00:24:23.740 --> 00:24:24.660
+vergleichbar
+
+00:24:24.660 --> 00:24:25.280
+mit dem
+
+00:24:25.280 --> 00:24:25.760
+Gedanken
+
+00:24:25.760 --> 00:24:27.280
+an die
+
+00:24:27.280 --> 00:24:28.280
+Einführung
+
+00:24:28.280 --> 00:24:28.900
+von
+
+00:24:28.900 --> 00:24:29.420
+Microsoft
+
+00:24:29.420 --> 00:24:30.220
+365
+
+00:24:30.220 --> 00:24:32.260
+einschließlich
+
+00:24:32.260 --> 00:24:32.680
+der
+
+00:24:32.680 --> 00:24:34.060
+Governance
+
+00:24:34.060 --> 00:24:34.400
+Man
+
+00:24:34.400 --> 00:24:36.340
+fängt
+
+00:24:36.340 --> 00:24:36.640
+an
+
+00:24:36.640 --> 00:24:37.040
+mit
+
+00:24:37.040 --> 00:24:40.340
+der
+
+00:24:40.340 --> 00:24:40.900
+Implementierung
+
+00:24:40.900 --> 00:24:41.180
+einiger
+
+00:24:41.180 --> 00:24:41.500
+Teams,
+
+00:24:41.640 --> 00:24:41.860
+die Leute
+
+00:24:41.860 --> 00:24:42.080
+fangen
+
+00:24:42.080 --> 00:24:42.360
+an es
+
+00:24:42.360 --> 00:24:42.500
+zu
+
+00:24:42.500 --> 00:24:42.760
+nutzen
+
+00:24:42.760 --> 00:24:43.220
+und
+
+00:24:43.220 --> 00:24:43.960
+die
+
+00:24:43.960 --> 00:24:44.460
+Akzeptanz
+
+00:24:44.460 --> 00:24:44.600
+ist
+
+00:24:44.600 --> 00:24:45.220
+hervorragend.
+
+00:24:46.080 --> 00:24:46.660
+Die
+
+00:24:46.660 --> 00:24:46.840
+Leute
+
+00:24:46.840 --> 00:24:47.080
+mögen
+
+00:24:47.080 --> 00:24:47.240
+es.
+
+00:24:48.380 --> 00:24:48.660
+Dann
+
+00:24:48.660 --> 00:24:49.120
+kommen
+
+00:24:49.120 --> 00:24:49.280
+sie
+
+00:24:49.280 --> 00:24:49.400
+in
+
+00:24:49.400 --> 00:24:49.520
+die
+
+00:24:49.520 --> 00:24:49.780
+nächste
+
+00:24:49.780 --> 00:24:50.200
+Phase,
+
+00:24:50.480 --> 00:24:50.620
+in
+
+00:24:50.620 --> 00:24:50.780
+der
+
+00:24:50.780 --> 00:24:51.080
+es
+
+00:24:51.080 --> 00:24:51.360
+mehr
+
+00:24:51.360 --> 00:24:51.880
+Teams,
+
+00:24:52.060 --> 00:24:52.200
+mehr
+
+00:24:52.200 --> 00:24:52.980
+Standorte,
+
+00:24:53.360 --> 00:24:53.540
+mehr
+
+00:24:53.540 --> 00:24:53.860
+Gruppen
+
+00:24:53.860 --> 00:24:54.140
+gibt.
+
+00:24:55.760 --> 00:24:56.160
+Vielleicht
+
+00:24:56.160 --> 00:24:56.380
+weiß
+
+00:24:56.380 --> 00:24:56.660
+immer noch
+
+00:24:56.660 --> 00:24:56.800
+niemand
+
+00:24:56.800 --> 00:24:57.160
+so recht,
+
+00:24:57.220 --> 00:24:57.420
+was der
+
+00:24:57.420 --> 00:24:57.620
+andere
+
+00:24:57.620 --> 00:24:57.900
+gerade
+
+00:24:57.900 --> 00:24:58.160
+tut,
+
+00:24:58.300 --> 00:24:58.540
+aber es
+
+00:24:58.540 --> 00:24:59.080
+funktioniert
+
+00:24:59.080 --> 00:24:59.600
+irgendwie
+
+00:24:59.600 --> 00:24:59.840
+noch.
+
+00:25:00.500 --> 00:25:00.740
+Doch
+
+00:25:00.740 --> 00:25:01.480
+irgendwann
+
+00:25:01.480 --> 00:25:01.860
+müssen
+
+00:25:01.860 --> 00:25:02.100
+sie
+
+00:25:02.100 --> 00:25:02.500
+sagen,
+
+00:25:02.700 --> 00:25:02.960
+okay,
+
+00:25:03.200 --> 00:25:03.380
+jetzt
+
+00:25:03.380 --> 00:25:03.700
+brauchen
+
+00:25:03.700 --> 00:25:03.920
+wir
+
+00:25:03.920 --> 00:25:04.300
+wieder
+
+00:25:04.300 --> 00:25:05.020
+ein
+
+00:25:05.020 --> 00:25:06.840
+Regeln.
+
+00:25:09.080 --> 00:25:09.360
+Und
+
+00:25:09.360 --> 00:25:09.660
+für eine
+
+00:25:09.660 --> 00:25:10.020
+Jam-Session,
+
+00:25:10.100 --> 00:25:10.260
+wenn man
+
+00:25:10.260 --> 00:25:10.700
+anfängt,
+
+00:25:10.840 --> 00:25:11.060
+ist es
+
+00:25:11.060 --> 00:25:11.520
+typischerweise
+
+00:25:11.520 --> 00:25:11.740
+wie das
+
+00:25:11.740 --> 00:25:12.060
+Beispiel,
+
+00:25:12.160 --> 00:25:12.320
+dass man
+
+00:25:12.320 --> 00:25:12.540
+sagt,
+
+00:25:12.940 --> 00:25:13.220
+lass uns
+
+00:25:13.220 --> 00:25:13.500
+einen
+
+00:25:13.500 --> 00:25:13.880
+Blues
+
+00:25:13.880 --> 00:25:14.760
+in
+
+00:25:14.760 --> 00:25:15.100
+F-Dur
+
+00:25:15.100 --> 00:25:15.420
+spielen
+
+00:25:15.420 --> 00:25:15.580
+oder
+
+00:25:15.580 --> 00:25:15.840
+was auch
+
+00:25:15.840 --> 00:25:16.000
+immer.
+
+00:25:16.000 --> 00:25:18.790
+jeder
+
+00:25:18.790 --> 00:25:19.070
+weiß,
+
+00:25:19.190 --> 00:25:19.310
+was
+
+00:25:19.310 --> 00:25:19.530
+zu
+
+00:25:19.530 --> 00:25:19.730
+tun
+
+00:25:19.730 --> 00:25:19.930
+ist,
+
+00:25:20.030 --> 00:25:20.170
+aber
+
+00:25:20.170 --> 00:25:20.630
+wenn
+
+00:25:20.630 --> 00:25:20.810
+man
+
+00:25:20.810 --> 00:25:21.150
+wächst
+
+00:25:21.150 --> 00:25:21.410
+und
+
+00:25:21.410 --> 00:25:21.710
+vielleicht
+
+00:25:21.710 --> 00:25:21.990
+neue
+
+00:25:21.990 --> 00:25:22.430
+Musiker
+
+00:25:22.430 --> 00:25:23.070
+dazukommen,
+
+00:25:23.610 --> 00:25:23.830
+dann
+
+00:25:23.830 --> 00:25:25.110
+fangen
+
+00:25:25.110 --> 00:25:26.130
+Regeln
+
+00:25:26.130 --> 00:25:26.430
+an,
+
+00:25:27.870 --> 00:25:28.230
+sinnvoll
+
+00:25:28.230 --> 00:25:28.430
+zu
+
+00:25:28.430 --> 00:25:28.750
+werden.
+
+00:25:30.230 --> 00:25:30.330
+Und
+
+00:25:30.330 --> 00:25:30.550
+ich würde
+
+00:25:30.550 --> 00:25:30.790
+sagen,
+
+00:25:30.890 --> 00:25:31.090
+das ist
+
+00:25:31.090 --> 00:25:31.230
+bei
+
+00:25:31.230 --> 00:25:31.650
+Microsoft
+
+00:25:31.650 --> 00:25:32.490
+365
+
+00:25:32.490 --> 00:25:33.410
+genauso.
+
+00:25:36.570 --> 00:25:37.130
+Großartig.
+
+00:25:37.990 --> 00:25:38.450
+Ich denke,
+
+00:25:38.930 --> 00:25:39.070
+ein
+
+00:25:39.070 --> 00:25:39.430
+bisschen
+
+00:25:39.430 --> 00:25:40.350
+eine
+
+00:25:40.350 --> 00:25:41.230
+erfolgreiche
+
+00:25:41.230 --> 00:25:41.590
+Band
+
+00:25:41.590 --> 00:25:42.350
+braucht
+
+00:25:42.350 --> 00:25:42.590
+zwar
+
+00:25:42.590 --> 00:25:43.090
+Struktur,
+
+00:25:43.430 --> 00:25:43.830
+aber sie
+
+00:25:43.830 --> 00:25:44.170
+braucht
+
+00:25:44.170 --> 00:25:44.530
+auch
+
+00:25:44.530 --> 00:25:44.930
+Raum
+
+00:25:44.930 --> 00:25:45.450
+für
+
+00:25:45.450 --> 00:25:47.990
+Interpretationen.
+
+00:25:47.990 --> 00:25:50.660
+Wie kann
+
+00:25:50.660 --> 00:25:50.780
+die
+
+00:25:50.780 --> 00:25:51.220
+Microsoft
+
+00:25:51.220 --> 00:25:52.060
+365
+
+00:25:52.060 --> 00:25:52.720
+Governance
+
+00:25:52.720 --> 00:25:53.200
+diese
+
+00:25:53.200 --> 00:25:53.720
+Freiheit
+
+00:25:53.720 --> 00:25:54.200
+bewahren?
+
+00:25:57.770 --> 00:25:58.710
+Das ist
+
+00:25:58.710 --> 00:25:59.090
+natürlich
+
+00:25:59.090 --> 00:25:59.910
+wieder eine
+
+00:25:59.910 --> 00:26:00.230
+Frage
+
+00:26:00.230 --> 00:26:00.770
+danach,
+
+00:26:01.210 --> 00:26:01.950
+welche Art
+
+00:26:01.950 --> 00:26:02.370
+von
+
+00:26:02.370 --> 00:26:02.970
+Regeln
+
+00:26:02.970 --> 00:26:03.370
+sie
+
+00:26:03.370 --> 00:26:07.750
+tatsächlich
+
+00:26:07.750 --> 00:26:08.830
+benötigen,
+
+00:26:09.110 --> 00:26:09.650
+aus ihrer
+
+00:26:09.650 --> 00:26:10.410
+internen
+
+00:26:10.410 --> 00:26:10.650
+Sicht
+
+00:26:10.650 --> 00:26:11.010
+oder
+
+00:26:11.010 --> 00:26:12.470
+aufgrund
+
+00:26:12.470 --> 00:26:13.370
+externer
+
+00:26:13.370 --> 00:26:14.530
+Vorschriften,
+
+00:26:17.190 --> 00:26:17.470
+ich meine,
+
+00:26:17.570 --> 00:26:18.010
+was die
+
+00:26:18.010 --> 00:26:19.490
+integrierten
+
+00:26:19.490 --> 00:26:20.210
+Funktionen
+
+00:26:20.210 --> 00:26:20.390
+von
+
+00:26:20.390 --> 00:26:20.810
+Microsoft
+
+00:26:20.810 --> 00:26:21.470
+365
+
+00:26:21.470 --> 00:26:22.530
+angeht,
+
+00:26:22.870 --> 00:26:23.790
+natürlich
+
+00:26:23.790 --> 00:26:24.490
+sicherzustellen,
+
+00:26:25.150 --> 00:26:25.550
+dass
+
+00:26:25.550 --> 00:26:31.180
+vielleicht
+
+00:26:31.180 --> 00:26:31.420
+nicht
+
+00:26:31.420 --> 00:26:31.820
+jeder
+
+00:26:31.820 --> 00:26:32.740
+nach
+
+00:26:32.740 --> 00:26:33.120
+belieben
+
+00:26:33.120 --> 00:26:33.520
+Teams
+
+00:26:33.520 --> 00:26:34.120
+erstellen
+
+00:26:34.120 --> 00:26:34.480
+kann
+
+00:26:34.480 --> 00:26:35.140
+oder
+
+00:26:35.140 --> 00:26:35.400
+dass
+
+00:26:35.400 --> 00:26:35.620
+man
+
+00:26:35.620 --> 00:26:36.400
+vordefinierte
+
+00:26:36.400 --> 00:26:36.980
+Vorlagen
+
+00:26:36.980 --> 00:26:37.340
+für die
+
+00:26:37.340 --> 00:26:37.860
+verschiedenen
+
+00:26:37.860 --> 00:26:38.740
+Bereiche
+
+00:26:38.740 --> 00:26:39.440
+im
+
+00:26:39.440 --> 00:26:39.940
+Unternehmen
+
+00:26:39.940 --> 00:26:40.260
+hat,
+
+00:26:40.400 --> 00:26:40.680
+ist
+
+00:26:40.680 --> 00:26:41.160
+etwas,
+
+00:26:41.380 --> 00:26:41.600
+das
+
+00:26:41.600 --> 00:26:42.400
+wirklich
+
+00:26:42.400 --> 00:26:42.940
+hilft,
+
+00:26:43.020 --> 00:26:43.160
+eine
+
+00:26:43.160 --> 00:26:43.540
+Struktur
+
+00:26:43.540 --> 00:26:43.740
+zu
+
+00:26:43.740 --> 00:26:44.080
+bekommen,
+
+00:26:46.210 --> 00:26:46.370
+denn
+
+00:26:46.370 --> 00:26:46.690
+was
+
+00:26:46.690 --> 00:26:46.870
+wir
+
+00:26:46.870 --> 00:26:47.130
+oft
+
+00:26:47.130 --> 00:26:47.910
+sehen,
+
+00:26:48.070 --> 00:26:48.130
+ist,
+
+00:26:48.410 --> 00:26:48.430
+dass
+
+00:26:48.430 --> 00:26:48.790
+besonders
+
+00:26:48.790 --> 00:26:49.090
+in
+
+00:26:49.090 --> 00:26:49.430
+Teams
+
+00:26:49.430 --> 00:26:50.590
+es
+
+00:26:50.590 --> 00:26:50.810
+nun
+
+00:26:50.810 --> 00:26:50.990
+ja,
+
+00:26:51.070 --> 00:26:51.170
+vor
+
+00:26:51.170 --> 00:26:51.430
+ein paar
+
+00:26:51.430 --> 00:26:51.690
+Jahren
+
+00:26:51.690 --> 00:26:52.030
+haben
+
+00:26:52.030 --> 00:26:52.810
+die
+
+00:26:52.810 --> 00:26:53.130
+Leute,
+
+00:26:53.550 --> 00:26:53.630
+die
+
+00:26:53.630 --> 00:26:54.490
+Organisationen
+
+00:26:54.490 --> 00:26:54.930
+sozusagen
+
+00:26:54.930 --> 00:26:55.990
+einfach
+
+00:26:55.990 --> 00:26:56.170
+die
+
+00:26:56.170 --> 00:26:56.570
+Schleusen
+
+00:26:56.570 --> 00:26:57.030
+geöffnet
+
+00:26:57.030 --> 00:26:58.030
+oder
+
+00:26:58.030 --> 00:27:00.460
+jeder
+
+00:27:00.460 --> 00:27:00.720
+konnte
+
+00:27:00.720 --> 00:27:01.880
+Teams
+
+00:27:01.880 --> 00:27:02.220
+erstellen
+
+00:27:02.220 --> 00:27:02.440
+wie er
+
+00:27:02.440 --> 00:27:02.680
+wollte
+
+00:27:02.680 --> 00:27:02.980
+mit
+
+00:27:02.980 --> 00:27:03.280
+ich weiß
+
+00:27:03.280 --> 00:27:03.520
+nicht
+
+00:27:03.520 --> 00:27:04.380
+allen
+
+00:27:04.380 --> 00:27:04.780
+möglichen
+
+00:27:04.780 --> 00:27:04.940
+nein
+
+00:27:04.940 --> 00:27:05.680
+nun ja
+
+00:27:05.680 --> 00:27:05.960
+meist
+
+00:27:05.960 --> 00:27:06.180
+ohne
+
+00:27:06.180 --> 00:27:06.860
+Namenskonvention
+
+00:27:06.860 --> 00:27:09.600
+es ist
+
+00:27:09.600 --> 00:27:09.820
+also
+
+00:27:09.820 --> 00:27:10.860
+sehr
+
+00:27:10.860 --> 00:27:11.300
+schwierig
+
+00:27:11.300 --> 00:27:12.200
+Informationen
+
+00:27:12.200 --> 00:27:13.540
+zu
+
+00:27:13.540 --> 00:27:13.900
+finden
+
+00:27:13.900 --> 00:27:14.880
+und
+
+00:27:14.880 --> 00:27:15.540
+sicherzustellen
+
+00:27:15.540 --> 00:27:15.720
+und
+
+00:27:15.720 --> 00:27:16.400
+herauszufinden
+
+00:27:16.400 --> 00:27:16.720
+okay
+
+00:27:16.720 --> 00:27:17.540
+welches
+
+00:27:17.540 --> 00:27:17.860
+Team
+
+00:27:17.860 --> 00:27:18.420
+gehört
+
+00:27:18.420 --> 00:27:18.580
+zu
+
+00:27:18.580 --> 00:27:18.780
+welchem
+
+00:27:18.780 --> 00:27:19.020
+Teil
+
+00:27:19.020 --> 00:27:19.160
+der
+
+00:27:19.160 --> 00:27:19.600
+Organisation
+
+00:27:19.600 --> 00:27:21.990
+das
+
+00:27:21.990 --> 00:27:22.150
+sind
+
+00:27:22.150 --> 00:27:22.370
+also
+
+00:27:22.370 --> 00:27:22.610
+Dinge
+
+00:27:22.610 --> 00:27:22.990
+die
+
+00:27:22.990 --> 00:27:23.150
+als
+
+00:27:23.150 --> 00:27:23.750
+Ausgangspunkt
+
+00:27:23.750 --> 00:27:24.090
+wirklich
+
+00:27:24.090 --> 00:27:24.430
+helfen
+
+00:27:24.430 --> 00:27:24.770
+eine
+
+00:27:24.770 --> 00:27:25.010
+gewisse
+
+00:27:25.010 --> 00:27:25.490
+Struktur
+
+00:27:25.490 --> 00:27:26.250
+durch
+
+00:27:26.250 --> 00:27:27.870
+Namenskonventionen
+
+00:27:27.870 --> 00:27:28.490
+zu
+
+00:27:28.490 --> 00:27:28.950
+erhalten
+
+00:27:28.950 --> 00:27:29.330
+zu
+
+00:27:29.330 --> 00:27:29.590
+erhalten
+
+00:27:29.590 --> 00:27:31.810
+zum Beispiel
+
+00:27:31.810 --> 00:27:32.230
+auch
+
+00:27:32.230 --> 00:27:32.630
+und das
+
+00:27:32.630 --> 00:27:32.810
+gilt
+
+00:27:32.810 --> 00:27:32.990
+für
+
+00:27:32.990 --> 00:27:33.470
+Teams
+
+00:27:33.470 --> 00:27:34.150
+das gilt
+
+00:27:34.150 --> 00:27:34.290
+auch
+
+00:27:34.290 --> 00:27:34.470
+für
+
+00:27:34.470 --> 00:27:34.830
+Gäste
+
+00:27:34.830 --> 00:27:36.150
+und auch
+
+00:27:36.150 --> 00:27:36.470
+um
+
+00:27:36.470 --> 00:27:36.990
+ganz
+
+00:27:36.990 --> 00:27:37.330
+deutlich
+
+00:27:37.330 --> 00:27:37.550
+zu
+
+00:27:37.550 --> 00:27:37.730
+machen
+
+00:27:37.730 --> 00:27:38.250
+welche Art
+
+00:27:38.250 --> 00:27:38.490
+von
+
+00:27:38.490 --> 00:27:39.590
+Gästen
+
+00:27:39.590 --> 00:27:39.790
+zu
+
+00:27:39.790 --> 00:27:40.470
+welcher Art
+
+00:27:40.470 --> 00:27:40.730
+von
+
+00:27:40.730 --> 00:27:41.270
+Projekt
+
+00:27:41.270 --> 00:27:41.670
+gehören
+
+00:27:41.670 --> 00:27:42.230
+zum Beispiel
+
+00:27:42.230 --> 00:27:43.050
+ähm
+
+00:27:43.050 --> 00:27:45.620
+da Gäste
+
+00:27:45.620 --> 00:27:46.200
+normalerweise
+
+00:27:46.200 --> 00:27:46.680
+etwas sind
+
+00:27:46.680 --> 00:27:47.020
+das nur
+
+00:27:47.020 --> 00:27:47.520
+temporär
+
+00:27:47.520 --> 00:27:48.300
+genutzt
+
+00:27:48.300 --> 00:27:48.520
+wird
+
+00:27:48.520 --> 00:27:49.700
+nicht immer
+
+00:27:49.700 --> 00:27:50.300
+aber oft
+
+00:27:50.300 --> 00:27:51.140
+projektbasiert
+
+00:27:51.140 --> 00:27:51.420
+haben
+
+00:27:51.420 --> 00:27:52.220
+Anwender
+
+00:27:52.220 --> 00:27:53.560
+und
+
+00:27:53.560 --> 00:27:53.580
+und
+
+00:27:53.580 --> 00:27:54.480
+die
+
+00:27:54.480 --> 00:27:54.500
+die
+
+00:27:54.500 --> 00:27:55.300
+so
+
+00:27:55.300 --> 00:27:55.460
+die
+
+00:27:55.460 --> 00:27:55.760
+Chance
+
+00:27:55.760 --> 00:27:56.320
+beispielsweise
+
+00:27:56.320 --> 00:27:56.720
+Gäste
+
+00:27:56.720 --> 00:27:56.940
+zu
+
+00:27:56.940 --> 00:27:57.740
+identifizieren
+
+00:27:57.740 --> 00:27:58.000
+die
+
+00:27:58.000 --> 00:27:59.340
+nicht mehr
+
+00:27:59.340 --> 00:27:59.660
+nötig
+
+00:27:59.660 --> 00:27:59.880
+sind
+
+00:27:59.880 --> 00:28:00.240
+weil
+
+00:28:00.240 --> 00:28:01.660
+das
+
+00:28:01.660 --> 00:28:02.000
+Projekt
+
+00:28:02.000 --> 00:28:02.200
+schon
+
+00:28:02.200 --> 00:28:02.600
+beendet
+
+00:28:02.600 --> 00:28:02.820
+ist
+
+00:28:02.820 --> 00:28:03.300
+wie etwa
+
+00:28:03.300 --> 00:28:07.000
+vor
+
+00:28:07.000 --> 00:28:07.220
+drei
+
+00:28:07.220 --> 00:28:07.360
+oder
+
+00:28:07.360 --> 00:28:07.560
+sechs
+
+00:28:07.560 --> 00:28:07.960
+Monaten
+
+00:28:07.960 --> 00:28:11.000
+also
+
+00:28:11.000 --> 00:28:11.460
+das
+
+00:28:11.460 --> 00:28:11.640
+sind
+
+00:28:11.640 --> 00:28:11.880
+Dinge
+
+00:28:11.880 --> 00:28:12.180
+die
+
+00:28:12.180 --> 00:28:12.560
+denke
+
+00:28:12.560 --> 00:28:12.920
+ich
+
+00:28:12.920 --> 00:28:13.360
+ein
+
+00:28:13.360 --> 00:28:14.100
+einfacher
+
+00:28:14.100 --> 00:28:15.320
+Einstieg
+
+00:28:15.320 --> 00:28:15.560
+in
+
+00:28:15.560 --> 00:28:19.240
+Tavernens
+
+00:28:19.240 --> 00:28:19.780
+Richtlinien
+
+00:28:19.780 --> 00:28:20.040
+sind
+
+00:28:20.040 --> 00:28:20.260
+und
+
+00:28:20.260 --> 00:28:20.680
+natürlich
+
+00:28:20.680 --> 00:28:21.140
+ist das
+
+00:28:21.140 --> 00:28:21.460
+andere
+
+00:28:21.460 --> 00:28:21.760
+dann
+
+00:28:21.760 --> 00:28:22.460
+wirklich
+
+00:28:22.460 --> 00:28:24.120
+das
+
+00:28:24.120 --> 00:28:24.400
+Ganze
+
+00:28:24.400 --> 00:28:25.260
+durchzusetzen
+
+00:28:25.260 --> 00:28:26.240
+und
+
+00:28:26.240 --> 00:28:27.020
+sicherzustellen
+
+00:28:27.020 --> 00:28:27.320
+dass es
+
+00:28:27.320 --> 00:28:27.480
+auch
+
+00:28:27.480 --> 00:28:28.060
+angewendet
+
+00:28:28.060 --> 00:28:28.440
+wird
+
+00:28:28.440 --> 00:28:30.440
+das
+
+00:28:30.440 --> 00:28:30.600
+ist
+
+00:28:30.600 --> 00:28:30.740
+dann
+
+00:28:30.740 --> 00:28:30.920
+der
+
+00:28:30.920 --> 00:28:31.220
+nächste
+
+00:28:31.220 --> 00:28:32.400
+wichtige
+
+00:28:32.400 --> 00:28:32.900
+Punkt
+
+00:28:32.900 --> 00:28:33.200
+äh
+
+00:28:33.200 --> 00:28:33.440
+ist der
+
+00:28:33.440 --> 00:28:33.660
+Säbge
+
+00:28:33.660 --> 00:28:33.980
+Punkt
+
+00:28:33.980 --> 00:28:35.800
+und
+
+00:28:35.800 --> 00:28:36.480
+ja
+
+00:28:36.480 --> 00:28:36.920
+interessante
+
+00:28:36.920 --> 00:28:37.300
+Frage
+
+00:28:37.300 --> 00:28:38.000
+wie man
+
+00:28:38.000 --> 00:28:38.140
+das
+
+00:28:38.140 --> 00:28:38.540
+tatsächlich
+
+00:28:38.540 --> 00:28:40.100
+durchsetzt
+
+00:28:40.100 --> 00:28:43.240
+großart
+
+00:28:43.240 --> 00:28:45.440
+das
+
+00:28:45.440 --> 00:28:45.740
+ist
+
+00:28:45.740 --> 00:28:46.260
+eine
+
+00:28:46.260 --> 00:28:46.820
+Sache
+
+00:28:46.820 --> 00:28:47.280
+über die
+
+00:28:47.280 --> 00:28:47.480
+wir
+
+00:28:47.480 --> 00:28:47.880
+sprechen
+
+00:28:47.880 --> 00:28:48.260
+müssen
+
+00:28:48.260 --> 00:28:48.500
+der
+
+00:28:48.500 --> 00:28:49.060
+Dirigent
+
+00:28:49.060 --> 00:28:49.660
+und
+
+00:28:49.660 --> 00:28:49.880
+wir
+
+00:28:49.880 --> 00:28:50.080
+tun
+
+00:28:50.080 --> 00:28:50.280
+das
+
+00:28:50.280 --> 00:28:50.560
+in der
+
+00:28:50.560 --> 00:28:51.420
+MC65
+
+00:28:51.420 --> 00:28:51.880
+Show
+
+00:28:51.880 --> 00:28:52.320
+jede
+
+00:28:52.320 --> 00:28:52.620
+Show
+
+00:28:52.620 --> 00:28:52.840
+hat
+
+00:28:52.840 --> 00:28:53.160
+einen
+
+00:28:53.160 --> 00:28:53.560
+Song
+
+00:28:53.560 --> 00:28:53.780
+und
+
+00:28:53.780 --> 00:28:53.940
+wir
+
+00:28:53.940 --> 00:28:54.300
+nutzen
+
+00:28:54.300 --> 00:28:54.840
+Zuno
+
+00:28:54.840 --> 00:28:55.560
+dafür
+
+00:28:55.560 --> 00:28:59.730
+glaubst
+
+00:28:59.730 --> 00:28:59.810
+du
+
+00:28:59.810 --> 00:29:00.010
+dass
+
+00:29:00.010 --> 00:29:01.150
+der
+
+00:29:01.150 --> 00:29:01.670
+Dirigent
+
+00:29:01.670 --> 00:29:02.010
+in
+
+00:29:02.010 --> 00:29:02.270
+einer
+
+00:29:02.270 --> 00:29:03.210
+Governance
+
+00:29:03.210 --> 00:29:04.150
+Umgebung
+
+00:29:04.150 --> 00:29:04.390
+werden
+
+00:29:04.390 --> 00:29:04.670
+kann
+
+00:29:04.670 --> 00:29:09.070
+das
+
+00:29:09.070 --> 00:29:09.230
+ist
+
+00:29:09.230 --> 00:29:09.350
+eine
+
+00:29:09.350 --> 00:29:09.630
+weitere
+
+00:29:09.630 --> 00:29:10.170
+interessante
+
+00:29:10.170 --> 00:29:10.630
+Frage
+
+00:29:10.630 --> 00:29:12.490
+dass
+
+00:29:12.490 --> 00:29:12.750
+du
+
+00:29:12.750 --> 00:29:13.350
+Zuno
+
+00:29:13.350 --> 00:29:13.930
+erwähnst
+
+00:29:13.930 --> 00:29:14.090
+ist
+
+00:29:14.090 --> 00:29:14.270
+sehr
+
+00:29:14.270 --> 00:29:14.790
+interessant
+
+00:29:14.790 --> 00:29:15.110
+aber
+
+00:29:15.110 --> 00:29:15.590
+vielleicht
+
+00:29:15.590 --> 00:29:15.990
+in
+
+00:29:15.990 --> 00:29:16.570
+einem
+
+00:29:16.570 --> 00:29:17.610
+anderen
+
+00:29:17.610 --> 00:29:18.790
+Zusammenhang
+
+00:29:18.790 --> 00:29:21.070
+also
+
+00:29:21.070 --> 00:29:21.610
+ich glaube
+
+00:29:21.610 --> 00:29:21.930
+KI
+
+00:29:21.930 --> 00:29:22.270
+kann
+
+00:29:22.270 --> 00:29:22.710
+helfen
+
+00:29:22.710 --> 00:29:23.890
+und
+
+00:29:23.890 --> 00:29:25.050
+hilft
+
+00:29:25.050 --> 00:29:26.770
+bereits
+
+00:29:26.770 --> 00:29:27.070
+vielleicht
+
+00:29:27.070 --> 00:29:27.390
+nicht so
+
+00:29:27.390 --> 00:29:27.610
+sehr
+
+00:29:27.610 --> 00:29:28.310
+bei der
+
+00:29:28.310 --> 00:29:28.970
+Definition
+
+00:29:28.970 --> 00:29:30.390
+von
+
+00:29:30.390 --> 00:29:30.970
+Governance
+
+00:29:30.970 --> 00:29:31.290
+aber
+
+00:29:31.290 --> 00:29:35.990
+dabei
+
+00:29:35.990 --> 00:29:36.810
+sicherzustellen
+
+00:29:36.810 --> 00:29:37.270
+dass
+
+00:29:37.270 --> 00:29:37.690
+die
+
+00:29:37.690 --> 00:29:38.350
+definierte
+
+00:29:38.350 --> 00:29:39.070
+Struktur
+
+00:29:39.070 --> 00:29:39.250
+auch
+
+00:29:39.250 --> 00:29:39.490
+wirklich
+
+00:29:39.490 --> 00:29:40.050
+vorhanden
+
+00:29:40.050 --> 00:29:40.430
+ist
+
+00:29:40.430 --> 00:29:41.410
+durchgesetzt
+
+00:29:41.410 --> 00:29:41.750
+wird
+
+00:29:41.750 --> 00:29:42.510
+Anomalien
+
+00:29:42.510 --> 00:29:44.110
+identifiziert
+
+00:29:44.110 --> 00:29:44.550
+werden
+
+00:29:44.550 --> 00:29:45.110
+und
+
+00:29:45.110 --> 00:29:45.910
+man
+
+00:29:45.910 --> 00:29:46.350
+erkennt
+
+00:29:46.350 --> 00:29:46.750
+wo die
+
+00:29:46.750 --> 00:29:47.110
+Dinge
+
+00:29:47.110 --> 00:29:48.290
+vielleicht
+
+00:29:48.290 --> 00:29:48.730
+aus
+
+00:29:48.730 --> 00:29:49.350
+dem
+
+00:29:49.350 --> 00:29:49.710
+Ruder
+
+00:29:49.710 --> 00:29:50.310
+laufen
+
+00:29:50.310 --> 00:29:54.810
+weil
+
+00:29:54.810 --> 00:29:55.170
+vielleicht
+
+00:29:55.170 --> 00:29:55.450
+jemand
+
+00:29:55.450 --> 00:29:55.670
+aus
+
+00:29:55.670 --> 00:29:56.010
+irgendeinem
+
+00:29:56.010 --> 00:29:56.270
+Grund
+
+00:29:56.270 --> 00:29:56.530
+einen
+
+00:29:56.530 --> 00:29:56.750
+Weg
+
+00:29:56.750 --> 00:29:57.170
+findet
+
+00:29:57.170 --> 00:29:58.750
+Namenskonventionen
+
+00:29:58.750 --> 00:29:59.130
+zu umgehen
+
+00:29:59.130 --> 00:29:59.430
+und sagt
+
+00:29:59.430 --> 00:29:59.790
+okay
+
+00:29:59.790 --> 00:30:00.290
+ich habe
+
+00:30:00.290 --> 00:30:00.490
+jetzt
+
+00:30:00.490 --> 00:30:00.910
+eine andere
+
+00:30:00.910 --> 00:30:01.230
+Idee
+
+00:30:01.230 --> 00:30:01.870
+wie ich
+
+00:30:01.870 --> 00:30:02.110
+meine
+
+00:30:02.110 --> 00:30:02.490
+Teams
+
+00:30:02.490 --> 00:30:02.850
+nenne
+
+00:30:02.850 --> 00:30:03.670
+und das
+
+00:30:03.670 --> 00:30:03.870
+dann
+
+00:30:03.870 --> 00:30:04.030
+zu
+
+00:30:04.030 --> 00:30:04.950
+automatisieren
+
+00:30:04.950 --> 00:30:05.790
+sodass
+
+00:30:05.790 --> 00:30:06.410
+man
+
+00:30:06.410 --> 00:30:07.310
+sozusagen
+
+00:30:07.310 --> 00:30:07.950
+eine
+
+00:30:07.950 --> 00:30:08.550
+KI
+
+00:30:08.550 --> 00:30:09.470
+gestützte
+
+00:30:09.470 --> 00:30:10.590
+Governance
+
+00:30:10.590 --> 00:30:10.870
+hat
+
+00:30:10.870 --> 00:30:11.590
+oder
+
+00:30:11.590 --> 00:30:12.750
+ja
+
+00:30:12.750 --> 00:30:13.590
+ein
+
+00:30:13.590 --> 00:30:14.590
+Dirigenten
+
+00:30:14.590 --> 00:30:15.790
+wie du es
+
+00:30:15.790 --> 00:30:16.470
+erwähnt hast
+
+00:30:16.470 --> 00:30:19.960
+denke also
+
+00:30:19.960 --> 00:30:21.180
+das ist
+
+00:30:21.180 --> 00:30:22.100
+definitiv etwas
+
+00:30:22.100 --> 00:30:22.640
+das hilft
+
+00:30:22.640 --> 00:30:26.280
+die Analogie
+
+00:30:26.280 --> 00:30:26.840
+zu
+
+00:30:26.840 --> 00:30:27.240
+Zuno
+
+00:30:27.240 --> 00:30:28.020
+halte ich
+
+00:30:28.020 --> 00:30:28.440
+für etwas
+
+00:30:28.440 --> 00:30:28.980
+schwierig
+
+00:30:28.980 --> 00:30:29.460
+weil man
+
+00:30:29.460 --> 00:30:29.920
+hier
+
+00:30:29.920 --> 00:30:31.460
+äh
+
+00:30:31.460 --> 00:30:34.060
+nun
+
+00:30:34.060 --> 00:30:34.340
+ja
+
+00:30:34.340 --> 00:30:34.800
+nicht viel
+
+00:30:34.800 --> 00:30:35.240
+Kontrolle
+
+00:30:35.240 --> 00:30:35.760
+darüber
+
+00:30:35.760 --> 00:30:35.980
+hat
+
+00:30:35.980 --> 00:30:36.160
+was
+
+00:30:36.160 --> 00:30:36.520
+eigentlich
+
+00:30:36.520 --> 00:30:37.180
+im
+
+00:30:37.180 --> 00:30:37.540
+Hintergrund
+
+00:30:37.540 --> 00:30:37.960
+passiert
+
+00:30:37.960 --> 00:30:39.280
+ähm
+
+00:30:39.280 --> 00:30:39.760
+deshalb
+
+00:30:39.760 --> 00:30:41.000
+ähm
+
+00:30:41.000 --> 00:30:44.600
+aber
+
+00:30:44.600 --> 00:30:44.940
+KI
+
+00:30:44.940 --> 00:30:45.420
+ist
+
+00:30:45.420 --> 00:30:46.180
+definitiv
+
+00:30:46.180 --> 00:30:46.560
+etwas
+
+00:30:46.560 --> 00:30:46.880
+das
+
+00:30:46.880 --> 00:30:47.240
+äh
+
+00:30:47.240 --> 00:30:47.760
+und wenn man
+
+00:30:47.760 --> 00:30:49.180
+an
+
+00:30:49.180 --> 00:30:50.080
+Agenten
+
+00:30:50.080 --> 00:30:50.300
+denkt
+
+00:30:50.300 --> 00:30:50.740
+dann hat man
+
+00:30:50.740 --> 00:30:51.160
+natürlich
+
+00:30:51.160 --> 00:30:52.100
+ohnehin
+
+00:30:52.100 --> 00:30:52.460
+KI
+
+00:30:52.460 --> 00:30:52.940
+im
+
+00:30:52.940 --> 00:30:54.200
+Zentrum
+
+00:30:54.200 --> 00:30:54.780
+der
+
+00:30:54.780 --> 00:30:55.320
+Governance
+
+00:30:55.320 --> 00:30:57.870
+aber
+
+00:30:57.870 --> 00:30:58.410
+für den
+
+00:30:58.410 --> 00:30:59.230
+Kontrollaspekt
+
+00:30:59.230 --> 00:30:59.670
+würde ich
+
+00:30:59.670 --> 00:31:00.090
+sagen
+
+00:31:00.090 --> 00:31:00.510
+ja
+
+00:31:00.510 --> 00:31:01.550
+KI
+
+00:31:01.550 --> 00:31:02.010
+als
+
+00:31:02.010 --> 00:31:02.670
+Dirigenten
+
+00:31:02.670 --> 00:31:03.470
+einzusetzen
+
+00:31:03.470 --> 00:31:04.570
+oder
+
+00:31:04.570 --> 00:31:05.310
+in der
+
+00:31:05.310 --> 00:31:05.650
+Rolle
+
+00:31:05.650 --> 00:31:06.290
+die
+
+00:31:06.290 --> 00:31:07.770
+sozusagen
+
+00:31:07.770 --> 00:31:08.770
+in der
+
+00:31:08.770 --> 00:31:10.650
+Missionskontrolle
+
+00:31:10.650 --> 00:31:11.250
+sitzt
+
+00:31:11.250 --> 00:31:11.830
+und
+
+00:31:11.830 --> 00:31:13.130
+identifiziert
+
+00:31:13.130 --> 00:31:14.110
+wo Anomalien
+
+00:31:14.110 --> 00:31:15.170
+auftreten
+
+00:31:15.170 --> 00:31:16.790
+ergibt
+
+00:31:16.790 --> 00:31:17.310
+für mich
+
+00:31:17.310 --> 00:31:19.250
+absolut
+
+00:31:19.250 --> 00:31:20.690
+Sinn
+
+00:31:20.690 --> 00:31:22.370
+ja
+
+00:31:22.370 --> 00:31:27.950
+dachten sie
+
+00:31:27.950 --> 00:31:28.650
+ähm
+
+00:31:28.650 --> 00:31:29.090
+die
+
+00:31:29.090 --> 00:31:31.130
+Microsoft
+
+00:31:31.130 --> 00:31:32.230
+365
+
+00:31:32.230 --> 00:31:32.710
+Service
+
+00:31:32.710 --> 00:31:33.470
+Anforderungen
+
+00:31:33.470 --> 00:31:33.990
+für
+
+00:31:33.990 --> 00:31:34.610
+verschiedene
+
+00:31:34.610 --> 00:31:35.710
+musikalische
+
+00:31:35.710 --> 00:31:36.590
+Arrangements
+
+00:31:36.590 --> 00:31:37.150
+zum Beispiel
+
+00:31:37.150 --> 00:31:37.970
+für SharePoint
+
+00:31:37.970 --> 00:31:38.830
+und OneDrive
+
+00:31:38.830 --> 00:31:39.630
+hatten ihren
+
+00:31:39.630 --> 00:31:40.270
+eigenen
+
+00:31:40.270 --> 00:31:40.830
+Governance
+
+00:31:40.830 --> 00:31:41.330
+Rhythmus
+
+00:31:41.330 --> 00:31:46.860
+Nun
+
+00:31:46.860 --> 00:31:47.180
+ich würde
+
+00:31:47.180 --> 00:31:47.420
+sagen
+
+00:31:47.420 --> 00:31:47.740
+es kommt
+
+00:31:47.740 --> 00:31:48.140
+wiederum
+
+00:31:48.140 --> 00:31:49.120
+darauf
+
+00:31:49.120 --> 00:31:49.660
+an
+
+00:31:49.660 --> 00:31:52.950
+äh
+
+00:31:52.950 --> 00:31:53.270
+auf
+
+00:31:53.270 --> 00:31:53.550
+lassen
+
+00:31:53.550 --> 00:31:53.890
+sie uns
+
+00:31:53.890 --> 00:31:54.090
+wenn wir
+
+00:31:54.090 --> 00:31:54.430
+bei diesem
+
+00:31:54.430 --> 00:31:54.650
+Bild
+
+00:31:54.650 --> 00:31:54.930
+bleiben
+
+00:31:54.930 --> 00:31:55.270
+auf den
+
+00:31:55.270 --> 00:31:55.530
+Teil
+
+00:31:55.530 --> 00:31:55.710
+der
+
+00:31:55.710 --> 00:31:56.010
+von der
+
+00:31:56.010 --> 00:31:56.650
+jeweiligen
+
+00:31:56.650 --> 00:31:57.530
+Sektion
+
+00:31:57.530 --> 00:31:57.870
+des
+
+00:31:57.870 --> 00:31:58.770
+Orchesters
+
+00:31:58.770 --> 00:31:59.210
+abhängt
+
+00:31:59.210 --> 00:31:59.810
+sozusagen
+
+00:31:59.810 --> 00:32:01.390
+also
+
+00:32:01.390 --> 00:32:01.870
+es gibt
+
+00:32:01.870 --> 00:32:02.110
+vielleicht
+
+00:32:02.110 --> 00:32:02.510
+eine andere
+
+00:32:02.510 --> 00:32:02.750
+Regel
+
+00:32:02.750 --> 00:32:03.050
+für die
+
+00:32:03.050 --> 00:32:03.470
+Streicher
+
+00:32:03.470 --> 00:32:03.810
+und eine
+
+00:32:03.810 --> 00:32:04.110
+andere
+
+00:32:04.110 --> 00:32:04.710
+Richtlinie
+
+00:32:04.710 --> 00:32:04.950
+für die
+
+00:32:04.950 --> 00:32:05.210
+Bläser
+
+00:32:05.210 --> 00:32:05.670
+zum Beispiel
+
+00:32:05.670 --> 00:32:06.470
+und eine
+
+00:32:06.470 --> 00:32:06.730
+weitere
+
+00:32:06.730 --> 00:32:07.070
+für das
+
+00:32:07.070 --> 00:32:07.630
+gesamte
+
+00:32:07.630 --> 00:32:08.470
+Schlagwerk
+
+00:32:08.470 --> 00:32:09.390
+ähm
+
+00:32:09.390 --> 00:32:10.770
+weil sie
+
+00:32:10.770 --> 00:32:12.110
+unterschiedliche
+
+00:32:12.110 --> 00:32:12.610
+Rollen
+
+00:32:12.610 --> 00:32:13.030
+haben
+
+00:32:13.030 --> 00:32:14.170
+weil sie
+
+00:32:14.170 --> 00:32:15.310
+ähm
+
+00:32:15.310 --> 00:32:16.230
+unterschiedliche
+
+00:32:16.230 --> 00:32:17.530
+Verantwortlichkeiten
+
+00:32:17.530 --> 00:32:17.930
+haben
+
+00:32:17.930 --> 00:32:19.870
+was auf
+
+00:32:19.870 --> 00:32:20.370
+das
+
+00:32:20.370 --> 00:32:20.910
+zurückkommt
+
+00:32:20.910 --> 00:32:21.230
+was ich
+
+00:32:21.230 --> 00:32:21.490
+vorhin
+
+00:32:21.490 --> 00:32:21.950
+erwähnte
+
+00:32:21.950 --> 00:32:22.410
+wie
+
+00:32:22.410 --> 00:32:23.150
+ja
+
+00:32:23.150 --> 00:32:24.010
+äh
+
+00:32:24.010 --> 00:32:24.650
+es macht Sinn
+
+00:32:24.650 --> 00:32:25.370
+unterschiedliche
+
+00:32:25.370 --> 00:32:25.810
+Regeln
+
+00:32:25.810 --> 00:32:26.330
+für
+
+00:32:26.330 --> 00:32:27.970
+HR
+
+00:32:27.970 --> 00:32:28.330
+und die
+
+00:32:28.330 --> 00:32:28.810
+Rechtsabteilung
+
+00:32:28.810 --> 00:32:29.210
+zu haben
+
+00:32:29.210 --> 00:32:30.370
+weil diese
+
+00:32:30.370 --> 00:32:31.150
+viel strenger
+
+00:32:31.150 --> 00:32:31.790
+sein müssen
+
+00:32:31.790 --> 00:32:33.570
+wenn sie zum Beispiel
+
+00:32:33.570 --> 00:32:34.750
+einen Gast
+
+00:32:34.750 --> 00:32:35.810
+einladen
+
+00:32:35.810 --> 00:32:36.350
+ähm
+
+00:32:36.350 --> 00:32:37.570
+muss der
+
+00:32:37.570 --> 00:32:38.190
+Gast
+
+00:32:38.190 --> 00:32:38.850
+elektronisch
+
+00:32:38.850 --> 00:32:39.230
+eine
+
+00:32:39.230 --> 00:32:40.410
+Geheimhaltungsvereinbarung
+
+00:32:40.410 --> 00:32:41.590
+unterzeichnen
+
+00:32:41.590 --> 00:32:43.870
+das ist
+
+00:32:43.870 --> 00:32:44.250
+bei einem
+
+00:32:44.250 --> 00:32:45.090
+Marketingprojekt
+
+00:32:45.090 --> 00:32:45.570
+mit einer
+
+00:32:45.570 --> 00:32:46.150
+Agentur
+
+00:32:46.150 --> 00:32:47.390
+oder mit
+
+00:32:47.390 --> 00:32:47.650
+einem
+
+00:32:47.650 --> 00:32:48.630
+Interessenten
+
+00:32:48.630 --> 00:32:49.210
+äh
+
+00:32:49.210 --> 00:32:49.450
+im
+
+00:32:49.450 --> 00:32:50.230
+Vertriebsbereich
+
+00:32:50.230 --> 00:32:50.750
+vielleicht
+
+00:32:50.750 --> 00:32:51.890
+gar nicht
+
+00:32:51.890 --> 00:32:53.310
+nötig
+
+00:32:53.310 --> 00:32:56.310
+ähm
+
+00:32:56.310 --> 00:32:56.890
+ähm
+
+00:32:56.890 --> 00:32:58.370
+ich denke
+
+00:32:58.370 --> 00:32:58.870
+also
+
+00:32:58.870 --> 00:32:59.710
+diese
+
+00:32:59.710 --> 00:33:00.290
+Möglichkeit
+
+00:33:00.290 --> 00:33:01.310
+und diese
+
+00:33:01.310 --> 00:33:02.090
+Flexibilität
+
+00:33:02.090 --> 00:33:03.550
+zu haben
+
+00:33:03.550 --> 00:33:04.110
+ist besonders
+
+00:33:04.110 --> 00:33:04.670
+für größere
+
+00:33:04.670 --> 00:33:05.170
+Unternehmen
+
+00:33:05.170 --> 00:33:05.650
+wirklich
+
+00:33:05.650 --> 00:33:06.250
+entscheidend
+
+00:33:06.250 --> 00:33:07.450
+für
+
+00:33:07.450 --> 00:33:08.310
+eine
+
+00:33:08.310 --> 00:33:09.310
+erfolgreiche
+
+00:33:09.310 --> 00:33:09.890
+Implementierung
+
+00:33:09.890 --> 00:33:10.550
+der Governance
+
+00:33:10.550 --> 00:33:17.620
+auf die größte
+
+00:33:17.620 --> 00:33:17.880
+Chance
+
+00:33:17.880 --> 00:33:18.420
+des Jahres
+
+00:33:18.420 --> 00:33:19.400
+bei den
+
+00:33:19.400 --> 00:33:20.260
+Silvestermillionen
+
+00:33:20.260 --> 00:33:20.560
+gibt es
+
+00:33:20.560 --> 00:33:21.080
+14 mal
+
+00:33:21.080 --> 00:33:21.620
+eine Million
+
+00:33:21.620 --> 00:33:21.920
+Euro
+
+00:33:21.920 --> 00:33:22.400
+und viele
+
+00:33:22.400 --> 00:33:22.760
+weitere
+
+00:33:22.760 --> 00:33:23.140
+Gewinne
+
+00:33:23.140 --> 00:33:23.800
+im Gesamtwert
+
+00:33:23.800 --> 00:33:24.260
+von 7
+
+00:33:24.260 --> 00:33:24.700
+Miethild
+
+00:33:24.700 --> 00:33:27.350
+okay
+
+00:33:27.350 --> 00:33:27.870
+das ist
+
+00:33:27.870 --> 00:33:28.330
+eine gute
+
+00:33:28.330 --> 00:33:28.790
+Frage
+
+00:33:28.790 --> 00:33:31.680
+das
+
+00:33:31.680 --> 00:33:32.160
+interessante
+
+00:33:32.160 --> 00:33:32.400
+ist
+
+00:33:32.400 --> 00:33:32.680
+vor dem
+
+00:33:32.680 --> 00:33:33.180
+Soundcheck
+
+00:33:33.180 --> 00:33:33.460
+und das
+
+00:33:33.460 --> 00:33:33.780
+ist etwas
+
+00:33:33.780 --> 00:33:33.960
+das
+
+00:33:33.960 --> 00:33:34.140
+meiner
+
+00:33:34.140 --> 00:33:34.500
+Meinung nach
+
+00:33:34.500 --> 00:33:34.680
+auch
+
+00:33:34.680 --> 00:33:34.860
+Teil
+
+00:33:34.860 --> 00:33:34.980
+der
+
+00:33:34.980 --> 00:33:35.280
+ganzen
+
+00:33:35.280 --> 00:33:35.800
+Geschichte
+
+00:33:35.800 --> 00:33:36.040
+hier
+
+00:33:36.040 --> 00:33:36.300
+ist
+
+00:33:36.300 --> 00:33:39.080
+bevor
+
+00:33:39.080 --> 00:33:39.320
+also
+
+00:33:39.320 --> 00:33:39.660
+fähig
+
+00:33:39.660 --> 00:33:39.980
+zu sein
+
+00:33:39.980 --> 00:33:40.220
+wirklich
+
+00:33:40.220 --> 00:33:40.440
+einen
+
+00:33:40.440 --> 00:33:40.860
+Soundcheck
+
+00:33:40.860 --> 00:33:41.040
+zu
+
+00:33:41.040 --> 00:33:41.280
+machen
+
+00:33:41.280 --> 00:33:44.780
+muss
+
+00:33:44.780 --> 00:33:44.960
+die
+
+00:33:44.960 --> 00:33:45.220
+Bühne
+
+00:33:45.220 --> 00:33:45.580
+bereit
+
+00:33:45.580 --> 00:33:45.840
+sein
+
+00:33:45.840 --> 00:33:46.340
+das Licht
+
+00:33:46.340 --> 00:33:46.640
+muss
+
+00:33:46.640 --> 00:33:47.060
+bereit
+
+00:33:47.060 --> 00:33:47.300
+sein
+
+00:33:47.300 --> 00:33:47.780
+alles
+
+00:33:47.780 --> 00:33:49.540
+das
+
+00:33:49.540 --> 00:33:49.740
+ist
+
+00:33:49.740 --> 00:33:49.960
+also
+
+00:33:49.960 --> 00:33:50.540
+gewissermaßen
+
+00:33:50.540 --> 00:33:51.220
+der
+
+00:33:51.220 --> 00:33:51.660
+Job
+
+00:33:51.660 --> 00:33:53.040
+der
+
+00:33:53.040 --> 00:33:53.540
+Roadies
+
+00:33:53.540 --> 00:33:56.700
+wenn sie
+
+00:33:56.700 --> 00:33:56.880
+also
+
+00:33:56.880 --> 00:33:57.040
+ein
+
+00:33:57.040 --> 00:33:57.440
+Konzert
+
+00:33:57.440 --> 00:33:57.940
+besuchen
+
+00:33:57.940 --> 00:33:58.600
+stehen sie
+
+00:33:58.600 --> 00:33:58.900
+vor der
+
+00:33:58.900 --> 00:33:59.200
+Bühne
+
+00:33:59.200 --> 00:33:59.820
+und wissen
+
+00:33:59.820 --> 00:34:00.980
+die
+
+00:34:00.980 --> 00:34:01.280
+Show
+
+00:34:01.280 --> 00:34:02.080
+läuft
+
+00:34:02.080 --> 00:34:02.980
+und denken
+
+00:34:02.980 --> 00:34:03.740
+wow
+
+00:34:03.740 --> 00:34:04.140
+es klingt
+
+00:34:04.140 --> 00:34:04.440
+toll
+
+00:34:04.440 --> 00:34:04.740
+es sieht
+
+00:34:04.740 --> 00:34:04.960
+toll
+
+00:34:04.960 --> 00:34:05.240
+aus
+
+00:34:05.240 --> 00:34:08.690
+das
+
+00:34:08.690 --> 00:34:09.190
+Gegenteil
+
+00:34:09.190 --> 00:34:09.450
+sie haben
+
+00:34:09.450 --> 00:34:09.590
+einen
+
+00:34:09.590 --> 00:34:09.950
+Soundcheck
+
+00:34:09.950 --> 00:34:10.270
+gemacht
+
+00:34:10.270 --> 00:34:10.750
+und alles
+
+00:34:10.750 --> 00:34:11.090
+aber
+
+00:34:11.090 --> 00:34:11.630
+davor
+
+00:34:11.630 --> 00:34:12.010
+haben sich
+
+00:34:12.010 --> 00:34:12.290
+alle
+
+00:34:12.290 --> 00:34:13.090
+Roadies
+
+00:34:13.090 --> 00:34:13.490
+um den
+
+00:34:13.490 --> 00:34:14.350
+Bühnenaufbau
+
+00:34:14.350 --> 00:34:14.530
+die
+
+00:34:14.530 --> 00:34:15.230
+Verkabelung
+
+00:34:15.230 --> 00:34:15.690
+die
+
+00:34:15.690 --> 00:34:16.290
+Instrumente
+
+00:34:16.290 --> 00:34:16.730
+die
+
+00:34:16.730 --> 00:34:17.130
+technische
+
+00:34:17.130 --> 00:34:17.750
+Ausrüstung
+
+00:34:17.750 --> 00:34:17.930
+die
+
+00:34:17.930 --> 00:34:18.450
+Beleuchtung
+
+00:34:18.450 --> 00:34:18.730
+und so
+
+00:34:18.730 --> 00:34:18.970
+weiter
+
+00:34:18.970 --> 00:34:19.470
+gekümmert
+
+00:34:19.470 --> 00:34:22.760
+und das
+
+00:34:22.760 --> 00:34:22.960
+ist
+
+00:34:22.960 --> 00:34:23.440
+wirklich
+
+00:34:23.440 --> 00:34:23.680
+ein
+
+00:34:23.680 --> 00:34:24.480
+unsichtbarer
+
+00:34:24.480 --> 00:34:24.840
+System
+
+00:34:24.840 --> 00:34:25.060
+oder
+
+00:34:25.060 --> 00:34:27.240
+wenn sie
+
+00:34:27.240 --> 00:34:27.580
+ein
+
+00:34:27.580 --> 00:34:28.040
+Konzert
+
+00:34:28.040 --> 00:34:29.180
+besuchen
+
+00:34:29.180 --> 00:34:29.620
+sehen sie
+
+00:34:29.620 --> 00:34:29.780
+die
+
+00:34:29.780 --> 00:34:30.180
+Musiker
+
+00:34:30.180 --> 00:34:30.480
+auf der
+
+00:34:30.480 --> 00:34:30.740
+Bühne
+
+00:34:30.740 --> 00:34:32.400
+manchmal
+
+00:34:32.400 --> 00:34:32.720
+sieht man
+
+00:34:32.720 --> 00:34:32.920
+vielleicht
+
+00:34:32.920 --> 00:34:33.080
+ihre
+
+00:34:33.080 --> 00:34:33.400
+Roadies
+
+00:34:33.400 --> 00:34:33.820
+im Hintergrund
+
+00:34:33.820 --> 00:34:34.300
+etwas tun
+
+00:34:34.300 --> 00:34:34.440
+weil
+
+00:34:34.440 --> 00:34:34.660
+vielleicht
+
+00:34:34.660 --> 00:34:35.060
+eine
+
+00:34:35.060 --> 00:34:35.300
+Trommel
+
+00:34:35.300 --> 00:34:35.560
+von der
+
+00:34:35.560 --> 00:34:35.740
+Bühne
+
+00:34:35.740 --> 00:34:36.220
+gefallen ist
+
+00:34:36.220 --> 00:34:36.500
+und sie
+
+00:34:36.500 --> 00:34:37.500
+zurückbringen
+
+00:34:37.500 --> 00:34:37.780
+müssen
+
+00:34:37.780 --> 00:34:38.200
+oder was
+
+00:34:38.200 --> 00:34:38.380
+auch
+
+00:34:38.380 --> 00:34:38.660
+immer
+
+00:34:38.660 --> 00:34:40.880
+die
+
+00:34:40.880 --> 00:34:41.260
+Roadies
+
+00:34:41.260 --> 00:34:41.420
+sind
+
+00:34:41.420 --> 00:34:41.600
+also
+
+00:34:41.600 --> 00:34:41.820
+ein
+
+00:34:41.820 --> 00:34:42.080
+sehr
+
+00:34:42.080 --> 00:34:42.580
+wichtiger
+
+00:34:42.580 --> 00:34:42.960
+Teil
+
+00:34:42.960 --> 00:34:43.300
+dabei
+
+00:34:43.300 --> 00:34:44.440
+und
+
+00:34:44.440 --> 00:34:44.560
+dann
+
+00:34:44.560 --> 00:34:44.680
+gibt
+
+00:34:44.680 --> 00:34:44.800
+es
+
+00:34:44.800 --> 00:34:44.940
+den
+
+00:34:44.940 --> 00:34:45.340
+Soundcheck
+
+00:34:45.340 --> 00:34:46.760
+und
+
+00:34:46.760 --> 00:34:46.940
+der
+
+00:34:46.940 --> 00:34:47.360
+Soundcheck
+
+00:34:47.360 --> 00:34:47.560
+wäre
+
+00:34:47.560 --> 00:34:47.680
+für
+
+00:34:47.680 --> 00:34:47.940
+mich
+
+00:34:47.940 --> 00:34:49.360
+wenn
+
+00:34:49.360 --> 00:34:49.600
+wir
+
+00:34:49.600 --> 00:34:50.340
+wenn
+
+00:34:50.340 --> 00:34:50.480
+wir
+
+00:34:50.480 --> 00:34:50.620
+über
+
+00:34:50.620 --> 00:34:50.860
+das
+
+00:34:50.860 --> 00:34:51.440
+Äquivalent
+
+00:34:51.440 --> 00:34:51.760
+zu
+
+00:34:51.760 --> 00:34:52.400
+Microsoft
+
+00:34:52.400 --> 00:34:53.200
+365
+
+00:34:53.200 --> 00:34:53.960
+sprechen
+
+00:34:53.960 --> 00:34:55.080
+dann würde
+
+00:34:55.080 --> 00:34:55.220
+ich
+
+00:34:55.220 --> 00:34:55.480
+sagen
+
+00:34:55.480 --> 00:34:56.140
+das
+
+00:34:56.140 --> 00:34:56.280
+ist
+
+00:34:56.280 --> 00:34:56.440
+der
+
+00:34:56.440 --> 00:34:56.660
+Punkt
+
+00:34:56.660 --> 00:34:56.920
+an dem
+
+00:34:56.920 --> 00:34:57.080
+man
+
+00:34:57.080 --> 00:34:57.600
+Testläufe
+
+00:34:57.600 --> 00:34:57.860
+macht
+
+00:34:57.860 --> 00:34:58.140
+wenn man
+
+00:34:58.140 --> 00:34:58.560
+beginnt
+
+00:34:58.560 --> 00:34:59.000
+seine
+
+00:34:59.000 --> 00:34:59.700
+Governance
+
+00:34:59.700 --> 00:35:00.200
+Richtlinien
+
+00:35:00.200 --> 00:35:00.400
+zu
+
+00:35:00.400 --> 00:35:01.060
+implementieren
+
+00:35:01.060 --> 00:35:03.100
+und
+
+00:35:03.100 --> 00:35:03.460
+man
+
+00:35:03.460 --> 00:35:03.700
+sagt
+
+00:35:03.700 --> 00:35:03.960
+okay
+
+00:35:03.960 --> 00:35:04.580
+es gibt
+
+00:35:04.580 --> 00:35:04.760
+eine
+
+00:35:04.760 --> 00:35:05.540
+Testgruppe
+
+00:35:05.540 --> 00:35:06.380
+wir
+
+00:35:06.380 --> 00:35:06.640
+haben
+
+00:35:06.640 --> 00:35:07.320
+idealerweise
+
+00:35:07.320 --> 00:35:07.540
+aus
+
+00:35:07.540 --> 00:35:07.800
+jedem
+
+00:35:07.800 --> 00:35:08.200
+Bereich
+
+00:35:08.200 --> 00:35:08.380
+des
+
+00:35:08.380 --> 00:35:08.980
+Unternehmens
+
+00:35:08.980 --> 00:35:09.320
+Leute
+
+00:35:09.320 --> 00:35:09.660
+im
+
+00:35:09.660 --> 00:35:10.020
+Projekt
+
+00:35:10.020 --> 00:35:10.240
+im
+
+00:35:10.240 --> 00:35:10.640
+Projekt
+
+00:35:10.640 --> 00:35:10.940
+Team
+
+00:35:10.940 --> 00:35:11.920
+und
+
+00:35:11.920 --> 00:35:12.180
+wir
+
+00:35:12.180 --> 00:35:12.480
+beginnen
+
+00:35:12.480 --> 00:35:13.020
+damit
+
+00:35:13.020 --> 00:35:13.740
+die
+
+00:35:13.740 --> 00:35:14.440
+Richtlinien
+
+00:35:14.440 --> 00:35:15.620
+auszurollen
+
+00:35:15.620 --> 00:35:16.320
+und
+
+00:35:16.320 --> 00:35:16.860
+sie
+
+00:35:16.860 --> 00:35:17.940
+zu testen
+
+00:35:17.940 --> 00:35:18.360
+für
+
+00:35:18.360 --> 00:35:19.200
+eine
+
+00:35:19.200 --> 00:35:20.180
+äh
+
+00:35:20.180 --> 00:35:20.820
+eine
+
+00:35:20.820 --> 00:35:24.200
+einen
+
+00:35:24.200 --> 00:35:24.540
+gewissen
+
+00:35:24.540 --> 00:35:25.200
+Zeitraum
+
+00:35:25.200 --> 00:35:26.500
+vielleicht
+
+00:35:26.500 --> 00:35:26.780
+zwei
+
+00:35:26.780 --> 00:35:27.060
+drei
+
+00:35:27.060 --> 00:35:27.260
+vier
+
+00:35:27.260 --> 00:35:27.520
+Wochen
+
+00:35:27.520 --> 00:35:27.840
+manchmal
+
+00:35:27.840 --> 00:35:28.000
+auch
+
+00:35:28.000 --> 00:35:28.140
+ein paar
+
+00:35:28.140 --> 00:35:28.560
+Monate
+
+00:35:28.560 --> 00:35:29.820
+je nach
+
+00:35:29.820 --> 00:35:30.180
+Größe
+
+00:35:30.180 --> 00:35:30.340
+des
+
+00:35:30.340 --> 00:35:30.900
+Unternehmens
+
+00:35:30.900 --> 00:35:33.380
+das
+
+00:35:33.380 --> 00:35:33.540
+ist
+
+00:35:33.540 --> 00:35:33.680
+für
+
+00:35:33.680 --> 00:35:33.880
+mich
+
+00:35:33.880 --> 00:35:34.200
+also
+
+00:35:34.200 --> 00:35:34.840
+sozusagen
+
+00:35:34.840 --> 00:35:35.940
+die
+
+00:35:35.940 --> 00:35:36.780
+Soundcheck
+
+00:35:36.780 --> 00:35:37.220
+Phase
+
+00:35:37.220 --> 00:35:38.900
+und
+
+00:35:38.900 --> 00:35:39.220
+während
+
+00:35:39.220 --> 00:35:39.540
+dieser
+
+00:35:39.540 --> 00:35:39.900
+Zeit
+
+00:35:39.900 --> 00:35:40.200
+könnte
+
+00:35:40.200 --> 00:35:40.420
+man
+
+00:35:40.420 --> 00:35:41.280
+um
+
+00:35:41.280 --> 00:35:41.540
+auf die
+
+00:35:41.540 --> 00:35:41.820
+Roadies
+
+00:35:41.820 --> 00:35:42.480
+zurückzukommen
+
+00:35:42.480 --> 00:35:42.820
+natürlich
+
+00:35:42.820 --> 00:35:43.200
+sagen
+
+00:35:43.200 --> 00:35:43.420
+okay
+
+00:35:43.420 --> 00:35:43.780
+wir müssen
+
+00:35:43.780 --> 00:35:43.960
+hier
+
+00:35:43.960 --> 00:35:44.100
+noch
+
+00:35:44.100 --> 00:35:44.380
+etwas
+
+00:35:44.380 --> 00:35:44.880
+anpassen
+
+00:35:44.880 --> 00:35:45.160
+weißt
+
+00:35:45.160 --> 00:35:45.380
+du
+
+00:35:45.380 --> 00:35:45.800
+die
+
+00:35:45.800 --> 00:35:47.340
+die
+
+00:35:47.340 --> 00:35:47.820
+Lichter
+
+00:35:47.820 --> 00:35:48.120
+sind
+
+00:35:48.120 --> 00:35:48.300
+nicht
+
+00:35:48.300 --> 00:35:48.600
+richtig
+
+00:35:48.600 --> 00:35:49.360
+konfiguriert
+
+00:35:49.360 --> 00:35:49.840
+oder
+
+00:35:49.840 --> 00:35:50.620
+die
+
+00:35:50.620 --> 00:35:51.720
+Monitor
+
+00:35:51.720 --> 00:35:52.520
+boxen
+
+00:35:52.520 --> 00:35:52.940
+oder
+
+00:35:52.940 --> 00:35:53.860
+der
+
+00:35:53.860 --> 00:35:54.220
+In-Ear
+
+00:35:54.220 --> 00:35:54.620
+Sound
+
+00:35:54.620 --> 00:35:55.860
+stimmt
+
+00:35:55.860 --> 00:35:56.220
+nicht
+
+00:35:56.220 --> 00:35:57.720
+man
+
+00:35:57.720 --> 00:35:57.980
+fängt
+
+00:35:57.980 --> 00:35:58.480
+also an
+
+00:35:58.480 --> 00:35:58.680
+Dinge
+
+00:35:58.680 --> 00:35:59.320
+anzupassen
+
+00:35:59.320 --> 00:36:00.360
+damit beim
+
+00:36:00.360 --> 00:36:00.660
+Live
+
+00:36:00.660 --> 00:36:00.980
+Gang
+
+00:36:00.980 --> 00:36:01.480
+sozusagen
+
+00:36:01.480 --> 00:36:01.820
+wenn die
+
+00:36:01.820 --> 00:36:02.000
+Show
+
+00:36:02.000 --> 00:36:02.420
+beginnt
+
+00:36:02.420 --> 00:36:02.900
+hoffentlich
+
+00:36:02.900 --> 00:36:03.780
+alles
+
+00:36:03.780 --> 00:36:04.660
+perfekt
+
+00:36:04.660 --> 00:36:05.140
+ist
+
+00:36:05.140 --> 00:36:08.740
+interessant
+
+00:36:08.740 --> 00:36:09.100
+ja
+
+00:36:09.100 --> 00:36:09.620
+das ist
+
+00:36:09.620 --> 00:36:09.940
+cool
+
+00:36:09.940 --> 00:36:11.900
+lass uns
+
+00:36:11.900 --> 00:36:12.140
+über
+
+00:36:12.140 --> 00:36:12.440
+eines
+
+00:36:12.440 --> 00:36:12.700
+deiner
+
+00:36:12.700 --> 00:36:12.980
+Themen
+
+00:36:12.980 --> 00:36:13.420
+sprechen
+
+00:36:13.420 --> 00:36:14.220
+für das
+
+00:36:14.220 --> 00:36:14.420
+du
+
+00:36:14.420 --> 00:36:15.180
+glaube ich
+
+00:36:15.180 --> 00:36:15.500
+bekannt
+
+00:36:15.500 --> 00:36:15.800
+bist
+
+00:36:15.800 --> 00:36:16.200
+und zwar
+
+00:36:16.200 --> 00:36:16.440
+die
+
+00:36:16.440 --> 00:36:17.020
+Governance
+
+00:36:17.020 --> 00:36:17.480
+Reife
+
+00:36:17.480 --> 00:36:20.310
+wie sieht
+
+00:36:20.310 --> 00:36:21.110
+also eine
+
+00:36:21.110 --> 00:36:22.450
+reife
+
+00:36:22.450 --> 00:36:22.910
+Microsoft
+
+00:36:22.910 --> 00:36:23.370
+300
+
+00:36:23.370 --> 00:36:24.310
+von Umgebung
+
+00:36:24.310 --> 00:36:24.670
+aus
+
+00:36:24.670 --> 00:36:27.280
+ich weiß
+
+00:36:27.280 --> 00:36:27.560
+nicht
+
+00:36:27.560 --> 00:36:28.200
+kannst du das
+
+00:36:28.200 --> 00:36:29.020
+ein wenig
+
+00:36:29.020 --> 00:36:31.380
+erläutern
+
+00:36:31.380 --> 00:36:32.980
+wie du das
+
+00:36:32.980 --> 00:36:33.400
+siehst
+
+00:36:33.400 --> 00:36:37.290
+ja du meinst
+
+00:36:37.290 --> 00:36:38.010
+die verschiedenen
+
+00:36:38.010 --> 00:36:38.810
+Reifegrade
+
+00:36:38.810 --> 00:36:39.330
+die wir
+
+00:36:39.330 --> 00:36:40.670
+ja
+
+00:36:40.670 --> 00:36:40.970
+ja
+
+00:36:40.970 --> 00:36:41.570
+ja
+
+00:36:41.570 --> 00:36:43.730
+also ich meine
+
+00:36:43.730 --> 00:36:44.650
+es gibt
+
+00:36:44.650 --> 00:36:44.670
+es gibt
+
+00:36:44.670 --> 00:36:45.170
+verschiedene
+
+00:36:45.170 --> 00:36:45.910
+Reife
+
+00:36:45.910 --> 00:36:47.370
+Grad
+
+00:36:47.370 --> 00:36:48.250
+Modelle
+
+00:36:48.250 --> 00:36:49.050
+oder
+
+00:36:49.050 --> 00:36:50.130
+Frameworks
+
+00:36:50.130 --> 00:36:51.150
+um
+
+00:36:51.150 --> 00:36:52.330
+zu
+
+00:36:52.330 --> 00:36:53.570
+identifizieren
+
+00:36:53.570 --> 00:36:54.790
+äh
+
+00:36:54.790 --> 00:36:55.690
+wo stehe
+
+00:36:55.690 --> 00:36:56.590
+ich eigentlich
+
+00:36:56.590 --> 00:36:57.850
+als Unternehmen
+
+00:36:57.850 --> 00:36:59.050
+ja
+
+00:36:59.050 --> 00:37:00.970
+die
+
+00:37:00.970 --> 00:37:02.290
+ganz am
+
+00:37:02.290 --> 00:37:02.890
+Anfang
+
+00:37:02.890 --> 00:37:03.850
+oder ist
+
+00:37:03.850 --> 00:37:04.370
+schon alles
+
+00:37:04.370 --> 00:37:05.190
+vorhanden
+
+00:37:05.190 --> 00:37:05.790
+und ich muss
+
+00:37:05.790 --> 00:37:06.130
+nur noch
+
+00:37:06.130 --> 00:37:06.990
+messen
+
+00:37:06.990 --> 00:37:07.910
+überwachen
+
+00:37:07.910 --> 00:37:09.430
+und vielleicht
+
+00:37:09.430 --> 00:37:09.710
+die
+
+00:37:09.710 --> 00:37:11.990
+bestehenden
+
+00:37:11.990 --> 00:37:12.990
+Richtlinien
+
+00:37:12.990 --> 00:37:13.470
+anpassen
+
+00:37:13.470 --> 00:37:15.110
+in der
+
+00:37:15.110 --> 00:37:16.190
+Anfangsphase
+
+00:37:16.190 --> 00:37:16.710
+sehen wir
+
+00:37:16.710 --> 00:37:17.090
+oft
+
+00:37:17.090 --> 00:37:17.630
+wenn wir
+
+00:37:17.630 --> 00:37:18.390
+zu Kunden
+
+00:37:18.390 --> 00:37:18.690
+kommen
+
+00:37:18.690 --> 00:37:19.070
+dass sie
+
+00:37:19.070 --> 00:37:19.350
+sagen
+
+00:37:19.350 --> 00:37:19.710
+okay
+
+00:37:19.710 --> 00:37:20.310
+ja
+
+00:37:20.310 --> 00:37:20.970
+wir haben
+
+00:37:20.970 --> 00:37:21.730
+ein Problem
+
+00:37:21.730 --> 00:37:22.690
+mit der
+
+00:37:22.690 --> 00:37:23.830
+Team
+
+00:37:23.830 --> 00:37:24.610
+Wildwuchs
+
+00:37:24.610 --> 00:37:25.130
+mit dem
+
+00:37:25.130 --> 00:37:25.850
+Wildwuchs
+
+00:37:25.850 --> 00:37:27.090
+von
+
+00:37:27.090 --> 00:37:27.910
+Gastbenutzern
+
+00:37:27.910 --> 00:37:28.410
+wir haben
+
+00:37:28.410 --> 00:37:29.210
+keine
+
+00:37:29.210 --> 00:37:30.370
+konsistenten
+
+00:37:30.370 --> 00:37:31.070
+Zuständigkeiten
+
+00:37:31.070 --> 00:37:31.750
+für unsere
+
+00:37:31.750 --> 00:37:32.970
+Objekte
+
+00:37:32.970 --> 00:37:34.030
+in
+
+00:37:34.030 --> 00:37:34.710
+Microsoft
+
+00:37:34.710 --> 00:37:35.910
+365
+
+00:37:35.910 --> 00:37:37.450
+wie
+
+00:37:37.450 --> 00:37:38.350
+Sharepoint
+
+00:37:38.350 --> 00:37:38.710
+Seiten
+
+00:37:38.710 --> 00:37:39.050
+und so
+
+00:37:39.050 --> 00:37:39.330
+weiter
+
+00:37:39.330 --> 00:37:40.830
+äh
+
+00:37:40.830 --> 00:37:41.510
+äh
+
+00:37:41.510 --> 00:37:42.550
+also das ist
+
+00:37:42.550 --> 00:37:42.930
+der Bereich
+
+00:37:42.930 --> 00:37:43.210
+den wir
+
+00:37:43.210 --> 00:37:43.370
+als
+
+00:37:43.370 --> 00:37:44.010
+Anfangsphase
+
+00:37:44.010 --> 00:37:44.430
+sehen
+
+00:37:44.430 --> 00:37:47.220
+es gibt
+
+00:37:47.220 --> 00:37:47.440
+vielleicht
+
+00:37:47.440 --> 00:37:47.720
+einige
+
+00:37:47.720 --> 00:37:48.040
+Ad-Hoc
+
+00:37:48.040 --> 00:37:48.520
+Prozesse
+
+00:37:48.520 --> 00:37:49.360
+aber
+
+00:37:49.360 --> 00:37:50.180
+typischerweise
+
+00:37:50.180 --> 00:37:50.820
+herrscht
+
+00:37:50.820 --> 00:37:51.060
+ein
+
+00:37:51.060 --> 00:37:51.720
+extrem
+
+00:37:51.720 --> 00:37:53.760
+hoher
+
+00:37:53.760 --> 00:37:58.240
+Anteil
+
+00:37:58.240 --> 00:37:58.560
+an
+
+00:37:58.560 --> 00:37:59.160
+Wildwuchs
+
+00:37:59.160 --> 00:38:00.000
+und eine
+
+00:38:00.000 --> 00:38:01.000
+unorganisierte
+
+00:38:01.000 --> 00:38:01.520
+Art der
+
+00:38:01.520 --> 00:38:01.920
+Nutzung
+
+00:38:01.920 --> 00:38:02.140
+von
+
+00:38:02.140 --> 00:38:02.500
+Microsoft
+
+00:38:02.500 --> 00:38:03.120
+365
+
+00:38:03.120 --> 00:38:04.320
+und was
+
+00:38:04.320 --> 00:38:04.720
+wir dann
+
+00:38:04.720 --> 00:38:05.060
+tun
+
+00:38:05.060 --> 00:38:05.420
+hat
+
+00:38:05.420 --> 00:38:05.760
+wieder
+
+00:38:05.760 --> 00:38:07.460
+einmal
+
+00:38:07.460 --> 00:38:07.880
+nichts
+
+00:38:07.880 --> 00:38:08.220
+mit dem
+
+00:38:08.220 --> 00:38:08.500
+Tool
+
+00:38:08.500 --> 00:38:09.140
+zu tun
+
+00:38:09.140 --> 00:38:10.760
+es geht
+
+00:38:10.760 --> 00:38:11.020
+wirklich
+
+00:38:11.020 --> 00:38:11.180
+um
+
+00:38:11.180 --> 00:38:11.340
+den
+
+00:38:11.340 --> 00:38:11.800
+Prozess
+
+00:38:11.800 --> 00:38:12.180
+und das
+
+00:38:12.180 --> 00:38:12.500
+Konzept
+
+00:38:12.500 --> 00:38:12.780
+bei dem
+
+00:38:12.780 --> 00:38:13.120
+wir sagen
+
+00:38:13.120 --> 00:38:13.400
+okay
+
+00:38:13.400 --> 00:38:14.120
+wir müssen
+
+00:38:14.120 --> 00:38:14.660
+ihnen helfen
+
+00:38:14.660 --> 00:38:15.460
+ihre ersten
+
+00:38:15.460 --> 00:38:16.440
+grundlegenden
+
+00:38:16.440 --> 00:38:17.860
+Richtlinien
+
+00:38:17.860 --> 00:38:18.700
+zu implementieren
+
+00:38:18.700 --> 00:38:19.420
+die vorhanden
+
+00:38:19.420 --> 00:38:19.860
+sein müssen
+
+00:38:19.860 --> 00:38:21.040
+bevor wir
+
+00:38:21.040 --> 00:38:21.700
+den nächsten
+
+00:38:21.700 --> 00:38:23.000
+Schritt machen
+
+00:38:23.000 --> 00:38:23.900
+die Dinge
+
+00:38:23.900 --> 00:38:24.540
+beginnen also
+
+00:38:24.540 --> 00:38:24.920
+auf eine
+
+00:38:24.920 --> 00:38:25.540
+verwaltete
+
+00:38:25.540 --> 00:38:26.580
+Art und Weise
+
+00:38:26.580 --> 00:38:27.260
+zu laufen
+
+00:38:27.260 --> 00:38:29.280
+wir beginnen
+
+00:38:29.280 --> 00:38:29.620
+also
+
+00:38:29.620 --> 00:38:31.020
+mit Namens
+
+00:38:31.020 --> 00:38:31.840
+Konventionen
+
+00:38:31.840 --> 00:38:32.220
+und stellen
+
+00:38:32.220 --> 00:38:32.780
+sicher dass
+
+00:38:32.780 --> 00:38:33.420
+jeder Gast
+
+00:38:33.420 --> 00:38:34.180
+jedes Team
+
+00:38:34.180 --> 00:38:35.140
+einen Besitzer
+
+00:38:35.140 --> 00:38:35.420
+hat
+
+00:38:35.420 --> 00:38:38.220
+vielleicht
+
+00:38:38.220 --> 00:38:39.460
+definieren wir
+
+00:38:39.460 --> 00:38:40.060
+schon Dinge
+
+00:38:40.060 --> 00:38:41.120
+wie können
+
+00:38:41.120 --> 00:38:41.740
+wir etwas
+
+00:38:41.740 --> 00:38:42.640
+implementieren
+
+00:38:42.640 --> 00:38:43.140
+womit
+
+00:38:43.140 --> 00:38:44.080
+wir
+
+00:38:44.080 --> 00:38:44.760
+sicherstellen
+
+00:38:44.760 --> 00:38:45.100
+können
+
+00:38:45.100 --> 00:38:45.480
+dass
+
+00:38:45.480 --> 00:38:45.900
+ein
+
+00:38:45.900 --> 00:38:46.720
+Team
+
+00:38:46.720 --> 00:38:47.640
+das
+
+00:38:47.640 --> 00:38:48.320
+auf
+
+00:38:48.320 --> 00:38:48.900
+einem
+
+00:38:48.900 --> 00:38:49.540
+Projekt
+
+00:38:49.540 --> 00:38:50.240
+basiert
+
+00:38:50.240 --> 00:38:51.000
+bereits
+
+00:38:51.000 --> 00:38:52.220
+ein
+
+00:38:52.220 --> 00:38:58.110
+Mindesthaltbarkeitsdatum
+
+00:38:58.110 --> 00:38:58.270
+hat
+
+00:38:58.270 --> 00:38:58.590
+sozusagen
+
+00:38:58.590 --> 00:38:59.050
+also das
+
+00:38:59.050 --> 00:38:59.230
+ist
+
+00:38:59.230 --> 00:39:00.610
+es wird
+
+00:39:00.610 --> 00:39:01.590
+automatisch
+
+00:39:01.590 --> 00:39:01.890
+nach
+
+00:39:01.890 --> 00:39:02.510
+sechs
+
+00:39:02.510 --> 00:39:02.950
+Monaten
+
+00:39:02.950 --> 00:39:04.210
+archiviert
+
+00:39:04.210 --> 00:39:06.190
+also
+
+00:39:06.190 --> 00:39:06.710
+Schritt für
+
+00:39:06.710 --> 00:39:07.050
+Schritt die
+
+00:39:07.050 --> 00:39:07.890
+inkonsistenten
+
+00:39:07.890 --> 00:39:08.830
+Arbeitsweisen
+
+00:39:08.830 --> 00:39:10.030
+loswerden
+
+00:39:10.030 --> 00:39:12.910
+und dann
+
+00:39:12.910 --> 00:39:13.270
+wenn wir
+
+00:39:13.270 --> 00:39:13.830
+weitergehen
+
+00:39:13.830 --> 00:39:14.430
+kommt die
+
+00:39:14.430 --> 00:39:14.750
+nächste
+
+00:39:14.750 --> 00:39:15.330
+Ebene
+
+00:39:15.330 --> 00:39:16.930
+auf der
+
+00:39:16.930 --> 00:39:17.110
+wir
+
+00:39:17.110 --> 00:39:17.870
+anfangen
+
+00:39:17.870 --> 00:39:18.410
+so viel
+
+00:39:18.410 --> 00:39:18.630
+wie
+
+00:39:18.630 --> 00:39:19.690
+möglich
+
+00:39:19.690 --> 00:39:19.910
+zu
+
+00:39:19.910 --> 00:39:20.550
+standardisieren
+
+00:39:20.550 --> 00:39:21.730
+wo wir
+
+00:39:21.730 --> 00:39:22.490
+zum Beispiel
+
+00:39:22.490 --> 00:39:23.350
+auch das
+
+00:39:23.350 --> 00:39:25.210
+Lebenszyklus
+
+00:39:25.210 --> 00:39:25.670
+Management
+
+00:39:25.670 --> 00:39:26.210
+angehen
+
+00:39:26.210 --> 00:39:26.890
+indem wir
+
+00:39:26.890 --> 00:39:27.390
+verschiedene
+
+00:39:27.390 --> 00:39:28.530
+Richtlinien
+
+00:39:28.530 --> 00:39:29.370
+und Vorlagen
+
+00:39:29.370 --> 00:39:30.430
+für die
+
+00:39:30.430 --> 00:39:31.790
+verschiedenen
+
+00:39:31.790 --> 00:39:32.670
+Unternehmen
+
+00:39:32.670 --> 00:39:33.950
+teilhaben
+
+00:39:33.950 --> 00:39:34.910
+und anfangen
+
+00:39:34.910 --> 00:39:36.290
+die
+
+00:39:36.290 --> 00:39:37.010
+Aktivitäten
+
+00:39:37.010 --> 00:39:37.270
+zu
+
+00:39:37.270 --> 00:39:37.770
+überwachen
+
+00:39:37.770 --> 00:39:40.050
+damit
+
+00:39:40.050 --> 00:39:40.650
+wir
+
+00:39:40.650 --> 00:39:41.190
+oder der
+
+00:39:41.190 --> 00:39:41.490
+Kunde
+
+00:39:41.490 --> 00:39:42.690
+identifizieren
+
+00:39:42.690 --> 00:39:43.030
+können
+
+00:39:43.030 --> 00:39:43.630
+dass da
+
+00:39:43.630 --> 00:39:44.050
+etwas
+
+00:39:44.050 --> 00:39:45.210
+vor
+
+00:39:45.210 --> 00:39:45.470
+sich
+
+00:39:45.470 --> 00:39:45.870
+geht
+
+00:39:45.870 --> 00:39:48.090
+wie zum
+
+00:39:48.090 --> 00:39:48.510
+Beispiel
+
+00:39:48.510 --> 00:39:49.310
+normalerweise
+
+00:39:49.310 --> 00:39:50.230
+werden
+
+00:39:50.230 --> 00:39:50.550
+jede
+
+00:39:50.550 --> 00:39:50.830
+Woche
+
+00:39:50.830 --> 00:39:51.390
+50
+
+00:39:51.390 --> 00:39:52.550
+neue
+
+00:39:52.550 --> 00:39:52.810
+Teams
+
+00:39:52.810 --> 00:39:53.250
+erstellt
+
+00:39:53.250 --> 00:39:53.890
+und plötzlich
+
+00:39:53.890 --> 00:39:54.650
+werden es
+
+00:39:54.650 --> 00:39:55.090
+500
+
+00:39:55.090 --> 00:39:55.670
+das ist
+
+00:39:55.670 --> 00:39:56.010
+der
+
+00:39:56.010 --> 00:39:56.710
+Punkt
+
+00:39:56.710 --> 00:39:57.050
+an dem
+
+00:39:57.050 --> 00:39:57.210
+wir
+
+00:39:57.210 --> 00:39:57.390
+einen
+
+00:39:57.390 --> 00:39:57.890
+Schwellenwert
+
+00:39:57.890 --> 00:39:58.270
+erreicht
+
+00:39:58.270 --> 00:39:58.550
+haben
+
+00:39:58.550 --> 00:39:59.430
+bei dem
+
+00:39:59.430 --> 00:39:59.950
+jemand
+
+00:39:59.950 --> 00:40:01.090
+prüfen
+
+00:40:01.090 --> 00:40:01.490
+sollte
+
+00:40:01.490 --> 00:40:02.390
+warum
+
+00:40:02.390 --> 00:40:02.930
+das
+
+00:40:02.930 --> 00:40:03.670
+eigentlich
+
+00:40:03.670 --> 00:40:04.210
+passiert
+
+00:40:04.210 --> 00:40:08.940
+und dann
+
+00:40:08.940 --> 00:40:09.460
+Schritt für
+
+00:40:09.460 --> 00:40:09.640
+Schritt
+
+00:40:09.640 --> 00:40:10.080
+die
+
+00:40:10.080 --> 00:40:10.760
+Implementierung
+
+00:40:10.760 --> 00:40:11.220
+all dieser
+
+00:40:11.220 --> 00:40:12.100
+Regeln
+
+00:40:12.100 --> 00:40:12.720
+und Richtlinien
+
+00:40:12.720 --> 00:40:13.080
+auf
+
+00:40:13.080 --> 00:40:13.800
+unternehmensweiter
+
+00:40:13.800 --> 00:40:14.120
+Ebene
+
+00:40:14.120 --> 00:40:17.650
+und dann
+
+00:40:17.650 --> 00:40:17.950
+ja
+
+00:40:17.950 --> 00:40:18.490
+offensichtlich
+
+00:40:18.490 --> 00:40:18.970
+anfangen
+
+00:40:18.970 --> 00:40:19.550
+es zu messen
+
+00:40:19.550 --> 00:40:19.770
+und zu
+
+00:40:19.770 --> 00:40:20.210
+überwachen
+
+00:40:20.210 --> 00:40:21.810
+und dann
+
+00:40:21.810 --> 00:40:25.480
+in diesem
+
+00:40:25.480 --> 00:40:25.960
+Stadium
+
+00:40:25.960 --> 00:40:27.000
+geht es
+
+00:40:27.000 --> 00:40:27.560
+dann darum
+
+00:40:27.560 --> 00:40:28.100
+wenn das
+
+00:40:28.100 --> 00:40:28.720
+erst einmal
+
+00:40:28.720 --> 00:40:30.180
+etabliert
+
+00:40:30.180 --> 00:40:30.380
+ist
+
+00:40:30.380 --> 00:40:30.700
+dann sind
+
+00:40:30.700 --> 00:40:31.020
+sie auf
+
+00:40:31.020 --> 00:40:31.660
+der Ebene
+
+00:40:31.660 --> 00:40:32.140
+wo sie
+
+00:40:32.140 --> 00:40:32.660
+sagen können
+
+00:40:32.660 --> 00:40:33.040
+okay
+
+00:40:33.040 --> 00:40:33.740
+jetzt
+
+00:40:33.740 --> 00:40:34.680
+optimieren
+
+00:40:34.680 --> 00:40:34.940
+wir
+
+00:40:34.940 --> 00:40:35.320
+jetzt
+
+00:40:35.320 --> 00:40:35.760
+fallen
+
+00:40:35.760 --> 00:40:35.960
+wir
+
+00:40:35.960 --> 00:40:36.300
+an den
+
+00:40:36.300 --> 00:40:37.000
+Richtlinien
+
+00:40:37.000 --> 00:40:40.220
+das
+
+00:40:40.220 --> 00:40:40.500
+könnte
+
+00:40:40.500 --> 00:40:40.940
+dann auch
+
+00:40:40.940 --> 00:40:41.120
+die
+
+00:40:41.120 --> 00:40:41.400
+Phase
+
+00:40:41.400 --> 00:40:41.800
+sein
+
+00:40:41.800 --> 00:40:42.360
+in der
+
+00:40:42.360 --> 00:40:42.780
+je
+
+00:40:42.780 --> 00:40:43.460
+nach
+
+00:40:43.460 --> 00:40:44.100
+Organisation
+
+00:40:44.100 --> 00:40:44.700
+neue
+
+00:40:44.700 --> 00:40:45.320
+Unternehmen
+
+00:40:45.320 --> 00:40:45.860
+Teil
+
+00:40:45.860 --> 00:40:46.240
+der
+
+00:40:46.240 --> 00:40:47.640
+bestehenden
+
+00:40:47.640 --> 00:40:48.420
+Organisation
+
+00:40:48.420 --> 00:40:49.340
+werden
+
+00:40:49.340 --> 00:40:52.330
+wir müssen
+
+00:40:52.330 --> 00:40:52.990
+also die
+
+00:40:52.990 --> 00:40:53.990
+bestehenden
+
+00:40:53.990 --> 00:40:55.370
+Richtlinien
+
+00:40:55.370 --> 00:40:56.370
+auf neue
+
+00:40:56.370 --> 00:40:57.610
+Unternehmensteile
+
+00:40:57.610 --> 00:40:58.170
+anwenden
+
+00:40:58.170 --> 00:40:59.070
+damit wir
+
+00:40:59.070 --> 00:40:59.910
+eine
+
+00:40:59.910 --> 00:41:00.830
+wirklich
+
+00:41:00.830 --> 00:41:02.130
+dynamische
+
+00:41:02.130 --> 00:41:02.710
+Möglichkeit
+
+00:41:02.710 --> 00:41:03.270
+haben
+
+00:41:03.270 --> 00:41:04.150
+diese
+
+00:41:04.150 --> 00:41:05.190
+Richtlinien
+
+00:41:05.190 --> 00:41:06.130
+bei
+
+00:41:06.130 --> 00:41:07.130
+Bedarf
+
+00:41:07.130 --> 00:41:07.970
+anzupassen
+
+00:41:07.970 --> 00:41:11.230
+es geht
+
+00:41:11.230 --> 00:41:11.990
+also darum
+
+00:41:11.990 --> 00:41:12.470
+die
+
+00:41:12.470 --> 00:41:13.170
+Ausbreitung
+
+00:41:13.170 --> 00:41:13.770
+zu stoppen
+
+00:41:13.770 --> 00:41:14.290
+und
+
+00:41:14.290 --> 00:41:14.810
+sie
+
+00:41:14.810 --> 00:41:15.870
+insgesamter
+
+00:41:15.870 --> 00:41:17.170
+und
+
+00:41:17.170 --> 00:41:18.570
+konsistenter
+
+00:41:18.570 --> 00:41:18.770
+und
+
+00:41:18.770 --> 00:41:19.570
+kontrollierbarer
+
+00:41:19.570 --> 00:41:20.230
+zu machen
+
+00:41:20.230 --> 00:41:20.710
+well
+
+00:41:20.710 --> 00:41:24.070
+messbares
+
+00:41:24.070 --> 00:41:24.630
+Monitoring
+
+00:41:24.630 --> 00:41:24.890
+und die
+
+00:41:24.890 --> 00:41:25.450
+Fähigkeit
+
+00:41:25.450 --> 00:41:26.350
+bei Bedarf
+
+00:41:26.350 --> 00:41:26.930
+Änderungen
+
+00:41:26.930 --> 00:41:27.670
+vorzunehmen
+
+00:41:27.670 --> 00:41:33.080
+ich denke
+
+00:41:33.080 --> 00:41:34.160
+wenn man
+
+00:41:34.160 --> 00:41:35.400
+der Dirigent
+
+00:41:35.400 --> 00:41:35.700
+ist
+
+00:41:35.700 --> 00:41:36.180
+und das ist
+
+00:41:36.180 --> 00:41:36.880
+ein harter Job
+
+00:41:36.880 --> 00:41:37.500
+muss man
+
+00:41:37.500 --> 00:41:38.140
+wirklich gut
+
+00:41:38.140 --> 00:41:38.840
+auf alle
+
+00:41:38.840 --> 00:41:39.440
+Instrumente
+
+00:41:39.440 --> 00:41:40.280
+hören
+
+00:41:40.280 --> 00:41:40.940
+und
+
+00:41:40.940 --> 00:41:41.840
+heraushören
+
+00:41:41.840 --> 00:41:42.840
+wenn etwas
+
+00:41:42.840 --> 00:41:44.120
+nicht
+
+00:41:44.120 --> 00:41:44.540
+stimmt
+
+00:41:44.540 --> 00:41:46.600
+und viele
+
+00:41:46.600 --> 00:41:46.840
+Leute
+
+00:41:46.840 --> 00:41:47.120
+ich denke
+
+00:41:47.120 --> 00:41:47.540
+die meisten
+
+00:41:47.540 --> 00:41:47.960
+Leute
+
+00:41:47.960 --> 00:41:51.370
+hören das
+
+00:41:51.370 --> 00:41:51.610
+nicht
+
+00:41:51.610 --> 00:41:52.830
+sie sitzen
+
+00:41:52.830 --> 00:41:53.610
+im Konzertsaal
+
+00:41:53.610 --> 00:41:54.070
+aber sie hören
+
+00:41:54.070 --> 00:41:54.570
+nicht wenn etwas
+
+00:41:54.570 --> 00:41:55.130
+ein wenig falsch
+
+00:41:55.130 --> 00:41:55.470
+ist
+
+00:41:55.470 --> 00:41:57.960
+worauf
+
+00:41:57.960 --> 00:41:59.200
+müssen wir
+
+00:41:59.200 --> 00:41:59.900
+also bei der
+
+00:41:59.900 --> 00:42:00.440
+Governance
+
+00:42:00.440 --> 00:42:01.000
+achten
+
+00:42:01.000 --> 00:42:04.380
+was sind die
+
+00:42:04.380 --> 00:42:05.740
+wahren Signale
+
+00:42:05.740 --> 00:42:06.460
+wenn etwas
+
+00:42:06.460 --> 00:42:07.860
+anfängt
+
+00:42:07.860 --> 00:42:08.540
+schief
+
+00:42:08.540 --> 00:42:10.080
+zu laufen
+
+00:42:10.080 --> 00:42:11.620
+ja
+
+00:42:11.620 --> 00:42:11.980
+vielleicht
+
+00:42:11.980 --> 00:42:12.420
+was stimmt
+
+00:42:12.420 --> 00:42:14.000
+äh
+
+00:42:14.000 --> 00:42:14.300
+ja
+
+00:42:14.300 --> 00:42:14.840
+da
+
+00:42:14.840 --> 00:42:15.900
+äh
+
+00:42:15.900 --> 00:42:16.580
+das ist eine
+
+00:42:16.580 --> 00:42:17.400
+gute Frage
+
+00:42:17.400 --> 00:42:18.660
+es geht darum
+
+00:42:18.660 --> 00:42:19.200
+wenn man anfängt
+
+00:42:19.200 --> 00:42:19.820
+die falschen Töne
+
+00:42:19.820 --> 00:42:20.220
+zu hören
+
+00:42:20.220 --> 00:42:22.630
+denn
+
+00:42:22.630 --> 00:42:23.630
+wie du sagtest
+
+00:42:23.630 --> 00:42:24.370
+vielleicht merkt es
+
+00:42:24.370 --> 00:42:24.850
+am Anfang
+
+00:42:24.850 --> 00:42:25.250
+niemand
+
+00:42:25.250 --> 00:42:26.010
+weil es nur
+
+00:42:26.010 --> 00:42:27.330
+eine von
+
+00:42:27.330 --> 00:42:27.850
+18
+
+00:42:27.850 --> 00:42:29.210
+Entscheidungen ist
+
+00:42:29.210 --> 00:42:31.370
+aber wenn es
+
+00:42:31.370 --> 00:42:31.850
+plötzlich
+
+00:42:31.850 --> 00:42:33.150
+5 sind
+
+00:42:33.150 --> 00:42:33.990
+die anfangen
+
+00:42:33.990 --> 00:42:35.310
+die falschen
+
+00:42:35.310 --> 00:42:36.030
+Töne
+
+00:42:36.030 --> 00:42:36.510
+zu spielen
+
+00:42:36.510 --> 00:42:37.110
+dann ist
+
+00:42:37.110 --> 00:42:38.230
+offensichtlich
+
+00:42:38.230 --> 00:42:39.130
+etwas falsch
+
+00:42:39.130 --> 00:42:40.130
+und man
+
+00:42:40.130 --> 00:42:40.670
+muss
+
+00:42:40.670 --> 00:42:41.190
+handeln
+
+00:42:41.190 --> 00:42:44.900
+das ist es
+
+00:42:44.900 --> 00:42:45.700
+was wir sehen
+
+00:42:45.700 --> 00:42:46.660
+nehmen wir wieder
+
+00:42:46.660 --> 00:42:47.600
+das Beispiel
+
+00:42:47.600 --> 00:42:49.560
+der Namenskonventionen
+
+00:42:49.560 --> 00:42:50.340
+bei denen es
+
+00:42:50.340 --> 00:42:51.200
+wichtig ist
+
+00:42:51.200 --> 00:42:51.920
+die
+
+00:42:51.920 --> 00:42:54.120
+Abweichungen
+
+00:42:54.120 --> 00:42:55.480
+zu
+
+00:42:55.480 --> 00:42:56.280
+erkennen
+
+00:42:56.280 --> 00:42:56.800
+bei
+
+00:42:56.800 --> 00:42:57.160
+die
+
+00:42:57.160 --> 00:42:58.480
+zu erkennen
+
+00:42:58.480 --> 00:43:01.160
+ja es ist fast
+
+00:43:01.160 --> 00:43:01.540
+wie eine
+
+00:43:01.540 --> 00:43:03.240
+Sollkonfiguration
+
+00:43:03.240 --> 00:43:04.180
+bei der man sagt
+
+00:43:04.180 --> 00:43:04.520
+okay
+
+00:43:04.520 --> 00:43:05.080
+das sind
+
+00:43:05.080 --> 00:43:05.820
+unsere Regeln
+
+00:43:05.820 --> 00:43:06.420
+und wir
+
+00:43:06.420 --> 00:43:06.860
+müssen
+
+00:43:06.860 --> 00:43:08.320
+herausfinden
+
+00:43:08.320 --> 00:43:09.580
+ob jemand
+
+00:43:09.580 --> 00:43:10.480
+die Regeln
+
+00:43:10.480 --> 00:43:10.900
+nicht
+
+00:43:10.900 --> 00:43:11.700
+befolgt
+
+00:43:11.700 --> 00:43:12.100
+oder
+
+00:43:12.100 --> 00:43:13.060
+versucht
+
+00:43:13.060 --> 00:43:13.600
+sie zu
+
+00:43:13.600 --> 00:43:14.060
+umgehen
+
+00:43:14.060 --> 00:43:20.040
+Warnmechanismen
+
+00:43:20.040 --> 00:43:20.740
+oder vielleicht
+
+00:43:20.740 --> 00:43:21.220
+sogar die
+
+00:43:21.220 --> 00:43:21.760
+Möglichkeit
+
+00:43:21.760 --> 00:43:23.040
+zur
+
+00:43:23.040 --> 00:43:24.780
+Selbstheilung
+
+00:43:24.780 --> 00:43:25.500
+sozusagen
+
+00:43:25.500 --> 00:43:28.000
+so wie bei
+
+00:43:28.000 --> 00:43:28.540
+DSC
+
+00:43:28.540 --> 00:43:29.420
+wo bei einer
+
+00:43:29.420 --> 00:43:29.940
+erkannten
+
+00:43:29.940 --> 00:43:31.160
+Abweichung
+
+00:43:31.160 --> 00:43:32.200
+das System
+
+00:43:32.200 --> 00:43:33.500
+automatisch
+
+00:43:33.500 --> 00:43:34.800
+wieder in den
+
+00:43:34.800 --> 00:43:35.260
+Zustand
+
+00:43:35.260 --> 00:43:36.060
+zurückversetzt
+
+00:43:36.060 --> 00:43:36.360
+wird
+
+00:43:36.360 --> 00:43:36.380
+wird
+
+00:43:36.380 --> 00:43:37.080
+der
+
+00:43:37.080 --> 00:43:37.660
+den
+
+00:43:37.660 --> 00:43:38.500
+Governance
+
+00:43:38.500 --> 00:43:39.960
+Richtlinien
+
+00:43:39.960 --> 00:43:41.120
+entspricht
+
+00:43:41.120 --> 00:43:41.700
+der
+
+00:43:41.700 --> 00:43:42.580
+Ingenien
+
+00:43:42.580 --> 00:43:43.300
+entspricht
+
+00:43:43.300 --> 00:43:45.810
+um das
+
+00:43:45.810 --> 00:43:46.010
+zu
+
+00:43:46.010 --> 00:43:46.810
+identifizieren
+
+00:43:46.810 --> 00:43:48.150
+gibt es
+
+00:43:48.150 --> 00:43:48.650
+wie gesagt
+
+00:43:48.650 --> 00:43:49.190
+verschiedene
+
+00:43:49.190 --> 00:43:49.710
+Wege
+
+00:43:49.710 --> 00:43:54.700
+Namenskonventionen
+
+00:43:54.700 --> 00:43:55.060
+könnten
+
+00:43:55.060 --> 00:43:56.000
+ein Grund
+
+00:43:56.000 --> 00:43:56.280
+sein
+
+00:43:56.280 --> 00:43:56.900
+oder wie ich
+
+00:43:56.900 --> 00:43:57.320
+vorhin schon
+
+00:43:57.320 --> 00:43:57.600
+sagte
+
+00:43:57.600 --> 00:43:58.020
+plötzlich
+
+00:43:58.020 --> 00:43:58.880
+werden
+
+00:43:58.880 --> 00:44:00.080
+von unseren
+
+00:44:00.080 --> 00:44:00.680
+Teams
+
+00:44:00.680 --> 00:44:01.640
+oder vielleicht
+
+00:44:01.640 --> 00:44:02.100
+sogar von
+
+00:44:02.100 --> 00:44:02.560
+bestimmten
+
+00:44:02.560 --> 00:44:03.020
+Nutzern
+
+00:44:03.020 --> 00:44:04.040
+viel mehr
+
+00:44:04.040 --> 00:44:04.460
+Gäste
+
+00:44:04.460 --> 00:44:05.100
+angelegt
+
+00:44:05.100 --> 00:44:07.440
+hier wird
+
+00:44:07.440 --> 00:44:07.620
+das
+
+00:44:07.620 --> 00:44:08.280
+Monitoring
+
+00:44:08.280 --> 00:44:08.800
+wichtig
+
+00:44:08.800 --> 00:44:09.340
+um das
+
+00:44:09.340 --> 00:44:09.580
+zu
+
+00:44:09.580 --> 00:44:10.580
+identifizieren
+
+00:44:10.580 --> 00:44:11.360
+und
+
+00:44:11.360 --> 00:44:12.640
+automatisch
+
+00:44:12.640 --> 00:44:13.580
+benachrichtigt
+
+00:44:13.580 --> 00:44:14.140
+zu werden
+
+00:44:14.140 --> 00:44:14.900
+bevor
+
+00:44:14.900 --> 00:44:16.760
+aus einem
+
+00:44:16.760 --> 00:44:17.700
+falschen
+
+00:44:17.700 --> 00:44:18.120
+Ton
+
+00:44:18.120 --> 00:44:18.880
+plötzlich
+
+00:44:18.880 --> 00:44:20.520
+50
+
+00:44:20.520 --> 00:44:21.380
+oder
+
+00:44:21.380 --> 00:44:23.000
+100
+
+00:44:23.000 --> 00:44:24.100
+falsche
+
+00:44:24.100 --> 00:44:25.440
+Töne
+
+00:44:25.440 --> 00:44:26.500
+werden
+
+00:44:26.500 --> 00:44:27.540
+die da
+
+00:44:27.540 --> 00:44:29.080
+gespielt
+
+00:44:29.080 --> 00:44:29.620
+werden
+
+00:44:29.620 --> 00:44:31.680
+eine solche
+
+00:44:31.680 --> 00:44:32.300
+Möglichkeit
+
+00:44:32.300 --> 00:44:33.760
+zur
+
+00:44:33.760 --> 00:44:36.980
+Früherkennung
+
+00:44:36.980 --> 00:44:37.280
+ist hier
+
+00:44:37.280 --> 00:44:37.620
+wirklich
+
+00:44:37.620 --> 00:44:38.620
+wichtig
+
+00:44:38.620 --> 00:44:40.580
+und
+
+00:44:40.580 --> 00:44:41.500
+der Grund
+
+00:44:41.500 --> 00:44:41.840
+oder
+
+00:44:41.840 --> 00:44:42.560
+sagen wir
+
+00:44:42.560 --> 00:44:43.020
+die Quelle
+
+00:44:43.020 --> 00:44:43.480
+davon
+
+00:44:43.480 --> 00:44:44.660
+wenn etwas
+
+00:44:44.660 --> 00:44:45.920
+anfängt
+
+00:44:45.920 --> 00:44:47.060
+aus dem
+
+00:44:47.060 --> 00:44:47.860
+Ruder
+
+00:44:47.860 --> 00:44:49.180
+zu laufen
+
+00:44:49.180 --> 00:44:49.560
+kann
+
+00:44:49.560 --> 00:44:50.600
+alles
+
+00:44:50.600 --> 00:44:51.280
+mögliche
+
+00:44:51.280 --> 00:44:51.600
+sein
+
+00:44:51.600 --> 00:44:53.820
+es
+
+00:44:53.820 --> 00:44:54.640
+könnte
+
+00:44:54.640 --> 00:44:54.860
+die
+
+00:44:54.860 --> 00:44:55.440
+Anzahl
+
+00:44:55.440 --> 00:44:55.940
+der
+
+00:44:55.940 --> 00:44:57.060
+verstellten
+
+00:44:57.060 --> 00:44:57.500
+Objekte
+
+00:44:57.500 --> 00:44:57.800
+sein
+
+00:44:57.800 --> 00:44:58.360
+oder
+
+00:44:58.360 --> 00:44:58.880
+falsche
+
+00:44:58.880 --> 00:45:00.180
+Namenskonventionen
+
+00:45:00.180 --> 00:45:03.440
+oder
+
+00:45:03.440 --> 00:45:03.960
+wenn man
+
+00:45:03.960 --> 00:45:04.680
+beispielsweise
+
+00:45:04.680 --> 00:45:06.060
+die Größe
+
+00:45:06.060 --> 00:45:07.860
+seiner Sharepoint
+
+00:45:07.860 --> 00:45:08.620
+Seiten misst
+
+00:45:08.620 --> 00:45:09.600
+wo plötzlich
+
+00:45:09.600 --> 00:45:10.720
+sehr viele
+
+00:45:10.720 --> 00:45:11.960
+Daten
+
+00:45:11.960 --> 00:45:12.840
+gespeichert
+
+00:45:12.840 --> 00:45:13.340
+oder
+
+00:45:13.340 --> 00:45:14.320
+gelöscht
+
+00:45:14.320 --> 00:45:14.880
+werden
+
+00:45:14.880 --> 00:45:18.420
+vielleicht sogar
+
+00:45:18.420 --> 00:45:19.400
+noch interessanter
+
+00:45:19.400 --> 00:45:23.160
+dies
+
+00:45:23.160 --> 00:45:23.780
+ist auch
+
+00:45:23.780 --> 00:45:24.500
+im Kontext
+
+00:45:24.500 --> 00:45:24.780
+von
+
+00:45:24.780 --> 00:45:25.120
+User
+
+00:45:25.120 --> 00:45:25.900
+Offboardings
+
+00:45:25.900 --> 00:45:26.560
+manchmal
+
+00:45:26.560 --> 00:45:27.540
+ein Thema
+
+00:45:27.540 --> 00:45:28.220
+bei dem
+
+00:45:28.220 --> 00:45:28.940
+wir sehen
+
+00:45:28.940 --> 00:45:30.540
+dass dies
+
+00:45:30.540 --> 00:45:32.140
+vielleicht
+
+00:45:32.140 --> 00:45:32.760
+eine der
+
+00:45:32.760 --> 00:45:33.580
+kritischsten
+
+00:45:33.580 --> 00:45:34.620
+Phasen
+
+00:45:34.620 --> 00:45:35.440
+im
+
+00:45:35.440 --> 00:45:36.700
+Lebenszyklus
+
+00:45:36.700 --> 00:45:37.140
+eines
+
+00:45:37.140 --> 00:45:37.580
+Nutzers
+
+00:45:37.580 --> 00:45:37.880
+ist
+
+00:45:37.880 --> 00:45:39.840
+was
+
+00:45:39.840 --> 00:45:40.260
+passiert
+
+00:45:40.260 --> 00:45:40.620
+also
+
+00:45:40.620 --> 00:45:41.120
+in den
+
+00:45:41.120 --> 00:45:41.840
+letzten
+
+00:45:41.840 --> 00:45:44.860
+vier oder
+
+00:45:44.860 --> 00:45:45.100
+fünf
+
+00:45:45.100 --> 00:45:45.420
+Tagen
+
+00:45:45.420 --> 00:45:45.700
+eines
+
+00:45:45.700 --> 00:45:46.980
+Mitarbeiters
+
+00:45:46.980 --> 00:45:47.280
+in einem
+
+00:45:47.280 --> 00:45:48.620
+Unternehmen
+
+00:45:48.620 --> 00:45:50.120
+sich
+
+00:45:50.120 --> 00:45:50.880
+darum zu
+
+00:45:50.880 --> 00:45:51.200
+kümmern
+
+00:45:51.200 --> 00:45:51.580
+ist
+
+00:45:51.580 --> 00:45:52.040
+meiner
+
+00:45:52.040 --> 00:45:52.560
+Meinung nach
+
+00:45:52.560 --> 00:45:52.980
+ebenfalls
+
+00:45:52.980 --> 00:45:53.200
+ein
+
+00:45:53.200 --> 00:45:53.520
+wichtiger
+
+00:45:53.520 --> 00:45:53.980
+Punkt
+
+00:45:53.980 --> 00:45:56.340
+Lassen
+
+00:45:56.340 --> 00:45:56.480
+Lassen Sie
+
+00:45:56.480 --> 00:45:56.620
+uns
+
+00:45:56.620 --> 00:45:56.760
+über
+
+00:45:56.760 --> 00:45:56.900
+einen
+
+00:45:56.900 --> 00:45:57.280
+weiteren
+
+00:45:57.280 --> 00:45:57.780
+ich nenne
+
+00:45:57.780 --> 00:45:58.020
+ihn mal
+
+00:45:58.020 --> 00:45:58.600
+Modebegriff
+
+00:45:58.600 --> 00:45:59.540
+sprechen
+
+00:45:59.540 --> 00:46:00.380
+Microsoft
+
+00:46:00.380 --> 00:46:01.840
+365
+
+00:46:01.840 --> 00:46:02.480
+Governance
+
+00:46:02.480 --> 00:46:03.540
+Sprawl
+
+00:46:03.540 --> 00:46:04.000
+Governance
+
+00:46:04.000 --> 00:46:04.540
+Sprawl
+
+00:46:04.540 --> 00:46:05.740
+Was
+
+00:46:05.740 --> 00:46:06.140
+genau
+
+00:46:06.140 --> 00:46:06.520
+ist
+
+00:46:06.520 --> 00:46:06.880
+dieses
+
+00:46:06.880 --> 00:46:07.380
+Sprawl
+
+00:46:07.380 --> 00:46:07.740
+bei der
+
+00:46:07.740 --> 00:46:09.240
+Governance
+
+00:46:09.240 --> 00:46:09.840
+und
+
+00:46:09.840 --> 00:46:11.040
+wie
+
+00:46:11.040 --> 00:46:11.620
+würden Sie
+
+00:46:11.620 --> 00:46:12.060
+es als
+
+00:46:12.060 --> 00:46:12.760
+Musiker
+
+00:46:12.760 --> 00:46:13.700
+erklären
+
+00:46:13.700 --> 00:46:18.070
+Das
+
+00:46:18.070 --> 00:46:18.770
+Erste
+
+00:46:18.770 --> 00:46:19.490
+was mir
+
+00:46:19.490 --> 00:46:20.350
+dazu
+
+00:46:20.350 --> 00:46:20.890
+einfällt
+
+00:46:20.890 --> 00:46:21.710
+und wo es
+
+00:46:21.710 --> 00:46:22.270
+meiner Meinung
+
+00:46:22.270 --> 00:46:22.590
+nach
+
+00:46:22.590 --> 00:46:23.290
+angefangen
+
+00:46:23.290 --> 00:46:23.530
+hat
+
+00:46:23.530 --> 00:46:24.150
+ist das
+
+00:46:24.150 --> 00:46:24.710
+Team
+
+00:46:24.710 --> 00:46:26.170
+Sprawl
+
+00:46:26.170 --> 00:46:26.810
+man hat
+
+00:46:26.810 --> 00:46:27.330
+keine
+
+00:46:27.330 --> 00:46:28.390
+Richtlinien
+
+00:46:28.390 --> 00:46:29.090
+wer
+
+00:46:29.090 --> 00:46:30.990
+überhaupt
+
+00:46:30.990 --> 00:46:31.590
+Teams
+
+00:46:31.590 --> 00:46:33.090
+erstellen
+
+00:46:33.090 --> 00:46:33.970
+darf
+
+00:46:33.970 --> 00:46:36.150
+wieder die
+
+00:46:36.150 --> 00:46:36.350
+Frage
+
+00:46:36.350 --> 00:46:36.630
+Was ist
+
+00:46:36.630 --> 00:46:36.730
+die
+
+00:46:36.730 --> 00:46:37.310
+Namenskonvention
+
+00:46:37.310 --> 00:46:37.610
+Wie sieht
+
+00:46:37.610 --> 00:46:37.730
+das
+
+00:46:37.730 --> 00:46:38.130
+Lebenszyklus
+
+00:46:38.130 --> 00:46:38.410
+Management
+
+00:46:38.410 --> 00:46:38.670
+aus
+
+00:46:38.670 --> 00:46:38.890
+Welche
+
+00:46:38.890 --> 00:46:39.170
+Vorlagen
+
+00:46:39.170 --> 00:46:39.330
+werden
+
+00:46:39.330 --> 00:46:39.670
+benutzt
+
+00:46:39.670 --> 00:46:39.810
+Wie
+
+00:46:39.810 --> 00:46:40.130
+überwacht
+
+00:46:40.130 --> 00:46:40.250
+man
+
+00:46:40.250 --> 00:46:40.410
+das
+
+00:46:40.410 --> 00:46:40.830
+alles
+
+00:46:40.830 --> 00:46:42.570
+Ich
+
+00:46:42.570 --> 00:46:43.850
+würde
+
+00:46:43.850 --> 00:46:44.150
+sagen
+
+00:46:44.150 --> 00:46:44.630
+das ist
+
+00:46:44.630 --> 00:46:45.030
+für
+
+00:46:45.030 --> 00:46:45.230
+viele
+
+00:46:45.230 --> 00:46:46.050
+Organisationen
+
+00:46:46.050 --> 00:46:46.330
+immer noch
+
+00:46:46.330 --> 00:46:46.430
+ein
+
+00:46:46.430 --> 00:46:46.630
+echter
+
+00:46:46.630 --> 00:46:47.230
+Schwachpunkt
+
+00:46:47.230 --> 00:46:49.310
+Dasselbe
+
+00:46:49.310 --> 00:46:49.490
+gilt
+
+00:46:49.490 --> 00:46:49.610
+auch
+
+00:46:49.610 --> 00:46:49.750
+für
+
+00:46:49.750 --> 00:46:49.990
+Gäste
+
+00:46:49.990 --> 00:46:50.170
+würde
+
+00:46:50.170 --> 00:46:50.270
+ich
+
+00:46:50.270 --> 00:46:50.510
+sagen
+
+00:46:50.510 --> 00:46:51.990
+Also
+
+00:46:51.990 --> 00:46:52.170
+wenn
+
+00:46:52.170 --> 00:46:52.350
+ich
+
+00:46:52.350 --> 00:46:54.210
+Top
+
+00:46:54.210 --> 00:46:56.570
+5
+
+00:46:56.570 --> 00:46:56.970
+Liste
+
+00:46:56.970 --> 00:46:57.470
+erstellen
+
+00:46:57.470 --> 00:46:57.850
+müsste
+
+00:46:57.850 --> 00:46:58.330
+also
+
+00:46:58.330 --> 00:46:58.610
+was
+
+00:46:58.610 --> 00:46:59.730
+in
+
+00:46:59.730 --> 00:47:00.110
+den
+
+00:47:00.110 --> 00:47:01.450
+Charts
+
+00:47:01.450 --> 00:47:01.810
+an der
+
+00:47:01.810 --> 00:47:02.130
+Spitze
+
+00:47:02.130 --> 00:47:02.310
+des
+
+00:47:02.310 --> 00:47:02.690
+Scroll
+
+00:47:02.690 --> 00:47:03.190
+Charts
+
+00:47:03.190 --> 00:47:03.950
+sozusagen
+
+00:47:03.950 --> 00:47:04.550
+steht
+
+00:47:04.550 --> 00:47:05.170
+dann
+
+00:47:05.170 --> 00:47:05.550
+würde
+
+00:47:05.550 --> 00:47:05.690
+ich
+
+00:47:05.690 --> 00:47:05.990
+sagen
+
+00:47:05.990 --> 00:47:07.270
+Teams
+
+00:47:07.270 --> 00:47:07.510
+ist
+
+00:47:07.510 --> 00:47:07.750
+ganz
+
+00:47:07.750 --> 00:47:07.970
+weit
+
+00:47:07.970 --> 00:47:08.250
+oben
+
+00:47:08.250 --> 00:47:10.530
+Dann
+
+00:47:10.530 --> 00:47:10.830
+hat
+
+00:47:10.830 --> 00:47:11.030
+man
+
+00:47:11.030 --> 00:47:11.630
+auf
+
+00:47:11.630 --> 00:47:11.930
+jeden Fall
+
+00:47:11.930 --> 00:47:12.310
+Gäste
+
+00:47:12.310 --> 00:47:15.330
+Dann
+
+00:47:15.330 --> 00:47:15.450
+hat
+
+00:47:15.450 --> 00:47:16.210
+man
+
+00:47:16.210 --> 00:47:16.850
+auch
+
+00:47:16.850 --> 00:47:17.250
+seine
+
+00:47:17.250 --> 00:47:18.690
+Sharepoint
+
+00:47:18.690 --> 00:47:19.090
+Seiten
+
+00:47:19.090 --> 00:47:19.810
+Aber
+
+00:47:19.810 --> 00:47:21.250
+und
+
+00:47:21.250 --> 00:47:21.830
+dann
+
+00:47:21.830 --> 00:47:22.190
+Schritt
+
+00:47:22.190 --> 00:47:22.450
+für
+
+00:47:22.450 --> 00:47:22.950
+Schritt
+
+00:47:22.950 --> 00:47:23.250
+hat
+
+00:47:23.250 --> 00:47:23.550
+man
+
+00:47:23.550 --> 00:47:24.350
+die
+
+00:47:24.350 --> 00:47:25.450
+anderen
+
+00:47:25.450 --> 00:47:26.990
+Reihe
+
+00:47:26.990 --> 00:47:27.690
+65
+
+00:47:27.690 --> 00:47:31.170
+Objekte
+
+00:47:31.170 --> 00:47:31.710
+Aber
+
+00:47:31.710 --> 00:47:32.330
+die
+
+00:47:32.330 --> 00:47:33.550
+Top
+
+00:47:33.550 --> 00:47:33.770
+2
+
+00:47:33.770 --> 00:47:33.990
+sind
+
+00:47:33.990 --> 00:47:34.730
+definitiv
+
+00:47:34.730 --> 00:47:35.430
+Teams
+
+00:47:35.430 --> 00:47:35.790
+und
+
+00:47:35.790 --> 00:47:36.370
+Gäste
+
+00:47:36.370 --> 00:47:38.170
+und
+
+00:47:38.170 --> 00:47:38.430
+das
+
+00:47:38.430 --> 00:47:38.890
+Interessante
+
+00:47:38.890 --> 00:47:39.150
+ist
+
+00:47:39.150 --> 00:47:39.730
+oft
+
+00:47:39.730 --> 00:47:39.910
+denkt
+
+00:47:39.910 --> 00:47:40.010
+man
+
+00:47:40.010 --> 00:47:40.330
+vielleicht
+
+00:47:40.330 --> 00:47:40.670
+okay
+
+00:47:40.670 --> 00:47:40.950
+das
+
+00:47:40.950 --> 00:47:41.170
+ist
+
+00:47:41.170 --> 00:47:41.490
+ein
+
+00:47:41.490 --> 00:47:42.550
+Passwort
+
+00:47:42.550 --> 00:47:43.310
+und
+
+00:47:43.310 --> 00:47:43.470
+es
+
+00:47:43.470 --> 00:47:44.470
+sollte
+
+00:47:44.470 --> 00:47:44.730
+schon
+
+00:47:44.730 --> 00:47:45.110
+gelöst
+
+00:47:45.110 --> 00:47:45.450
+sein
+
+00:47:45.450 --> 00:47:49.440
+seit
+
+00:47:49.440 --> 00:47:49.660
+langer
+
+00:47:49.660 --> 00:47:49.860
+Zeit
+
+00:47:49.860 --> 00:47:51.600
+Aber
+
+00:47:51.600 --> 00:47:51.860
+das
+
+00:47:51.860 --> 00:47:52.400
+Interessante
+
+00:47:52.400 --> 00:47:52.580
+ist
+
+00:47:52.580 --> 00:47:52.740
+dass
+
+00:47:52.740 --> 00:47:53.060
+immer noch
+
+00:47:53.060 --> 00:47:53.320
+viele
+
+00:47:53.320 --> 00:47:54.080
+Organisationen
+
+00:47:54.080 --> 00:47:54.280
+damit
+
+00:47:54.280 --> 00:47:54.640
+kämpfen
+
+00:47:54.640 --> 00:47:57.940
+Dann
+
+00:47:57.940 --> 00:47:58.160
+sie
+
+00:47:58.160 --> 00:47:58.360
+und
+
+00:47:58.360 --> 00:47:58.740
+das
+
+00:47:58.740 --> 00:47:58.840
+ist
+
+00:47:58.840 --> 00:47:58.940
+der
+
+00:47:58.940 --> 00:47:59.260
+interessante
+
+00:47:59.260 --> 00:47:59.660
+Teil
+
+00:47:59.660 --> 00:48:03.910
+die
+
+00:48:03.910 --> 00:48:04.550
+die
+
+00:48:04.550 --> 00:48:04.830
+erste
+
+00:48:04.830 --> 00:48:05.070
+Woche
+
+00:48:05.070 --> 00:48:05.410
+als
+
+00:48:05.410 --> 00:48:05.510
+ich
+
+00:48:05.510 --> 00:48:05.630
+bei
+
+00:48:05.630 --> 00:48:05.970
+BCC
+
+00:48:05.970 --> 00:48:06.510
+anfing
+
+00:48:06.510 --> 00:48:06.870
+waren
+
+00:48:06.870 --> 00:48:07.010
+wir
+
+00:48:07.010 --> 00:48:07.150
+auf
+
+00:48:07.150 --> 00:48:07.350
+einer
+
+00:48:07.350 --> 00:48:07.650
+Messe
+
+00:48:07.650 --> 00:48:08.270
+und
+
+00:48:08.270 --> 00:48:08.390
+ich
+
+00:48:08.390 --> 00:48:08.570
+hatte
+
+00:48:08.570 --> 00:48:09.050
+einige
+
+00:48:09.050 --> 00:48:09.510
+Gespräche
+
+00:48:09.510 --> 00:48:09.670
+an
+
+00:48:09.670 --> 00:48:09.870
+unserem
+
+00:48:09.870 --> 00:48:10.170
+Stand
+
+00:48:10.170 --> 00:48:10.590
+und
+
+00:48:10.590 --> 00:48:10.690
+da
+
+00:48:10.690 --> 00:48:10.810
+war
+
+00:48:10.810 --> 00:48:11.010
+eine
+
+00:48:11.010 --> 00:48:11.790
+riesige
+
+00:48:11.790 --> 00:48:12.310
+Organisation
+
+00:48:12.310 --> 00:48:13.690
+die
+
+00:48:13.690 --> 00:48:14.570
+natürlich
+
+00:48:14.570 --> 00:48:14.970
+ungenannt
+
+00:48:14.970 --> 00:48:15.750
+bleiben
+
+00:48:15.750 --> 00:48:16.070
+soll
+
+00:48:16.070 --> 00:48:16.730
+sie
+
+00:48:16.730 --> 00:48:17.010
+sagten
+
+00:48:17.010 --> 00:48:17.130
+sie
+
+00:48:17.130 --> 00:48:17.330
+hätten
+
+00:48:17.330 --> 00:48:17.750
+beschlossen
+
+00:48:17.750 --> 00:48:19.490
+keine
+
+00:48:19.490 --> 00:48:20.970
+keine
+
+00:48:20.970 --> 00:48:23.690
+Richtlinien
+
+00:48:23.690 --> 00:48:24.130
+für
+
+00:48:24.130 --> 00:48:24.850
+Teams
+
+00:48:24.850 --> 00:48:25.190
+zu
+
+00:48:25.190 --> 00:48:25.870
+implementieren
+
+00:48:25.870 --> 00:48:30.080
+und
+
+00:48:30.080 --> 00:48:33.440
+der
+
+00:48:33.440 --> 00:48:33.700
+Grund
+
+00:48:33.700 --> 00:48:33.880
+und
+
+00:48:33.880 --> 00:48:34.340
+das
+
+00:48:34.340 --> 00:48:34.620
+ist
+
+00:48:34.620 --> 00:48:34.760
+der
+
+00:48:34.760 --> 00:48:34.920
+Punkt
+
+00:48:34.920 --> 00:48:35.140
+wo es
+
+00:48:35.140 --> 00:48:35.420
+irgendwie
+
+00:48:35.420 --> 00:48:36.000
+ich weiß
+
+00:48:36.000 --> 00:48:36.160
+nicht
+
+00:48:36.160 --> 00:48:36.280
+aber
+
+00:48:36.280 --> 00:48:37.440
+es ist
+
+00:48:37.440 --> 00:48:37.980
+nicht
+
+00:48:37.980 --> 00:48:38.700
+das
+
+00:48:38.700 --> 00:48:38.900
+was ich
+
+00:48:38.900 --> 00:48:39.040
+tun
+
+00:48:39.040 --> 00:48:39.240
+würde
+
+00:48:39.240 --> 00:48:39.800
+aber
+
+00:48:39.800 --> 00:48:39.920
+sie
+
+00:48:39.920 --> 00:48:40.080
+sagen
+
+00:48:40.080 --> 00:48:40.240
+nun
+
+00:48:40.240 --> 00:48:40.440
+wissen
+
+00:48:40.440 --> 00:48:40.660
+sie
+
+00:48:40.660 --> 00:48:41.140
+es
+
+00:48:41.140 --> 00:48:41.440
+war
+
+00:48:41.440 --> 00:48:41.560
+wie
+
+00:48:41.560 --> 00:48:41.660
+die
+
+00:48:41.660 --> 00:48:41.880
+Antwort
+
+00:48:41.880 --> 00:48:42.040
+war
+
+00:48:42.040 --> 00:48:42.160
+so
+
+00:48:42.160 --> 00:48:42.620
+ja
+
+00:48:42.620 --> 00:48:42.860
+wirklich
+
+00:48:42.860 --> 00:48:43.040
+das
+
+00:48:43.040 --> 00:48:43.180
+ist
+
+00:48:43.180 --> 00:48:43.460
+eigentlich
+
+00:48:43.460 --> 00:48:43.920
+egal
+
+00:48:43.920 --> 00:48:45.520
+und
+
+00:48:45.520 --> 00:48:45.620
+da
+
+00:48:45.620 --> 00:48:45.740
+denkt
+
+00:48:45.740 --> 00:48:45.860
+man
+
+00:48:45.860 --> 00:48:46.020
+wie
+
+00:48:46.020 --> 00:48:46.400
+kann
+
+00:48:46.400 --> 00:48:46.520
+einem
+
+00:48:46.520 --> 00:48:46.640
+das
+
+00:48:46.640 --> 00:48:46.960
+egal
+
+00:48:46.960 --> 00:48:47.260
+sein
+
+00:48:47.260 --> 00:48:48.860
+weil
+
+00:48:48.860 --> 00:48:49.700
+das
+
+00:48:49.700 --> 00:48:50.000
+könnte
+
+00:48:50.000 --> 00:48:50.740
+sehr
+
+00:48:50.740 --> 00:48:51.100
+riskant
+
+00:48:51.100 --> 00:48:51.500
+sein
+
+00:48:51.500 --> 00:48:52.320
+wenn
+
+00:48:52.320 --> 00:48:52.460
+man
+
+00:48:52.460 --> 00:48:52.640
+nicht
+
+00:48:52.640 --> 00:48:53.040
+weiß
+
+00:48:53.040 --> 00:48:53.320
+was
+
+00:48:53.320 --> 00:48:53.700
+innerhalb
+
+00:48:53.700 --> 00:48:54.120
+der
+
+00:48:54.120 --> 00:48:54.300
+eigenen
+
+00:48:54.300 --> 00:48:54.620
+Organisation
+
+00:48:54.620 --> 00:48:55.080
+passiert
+
+00:48:55.080 --> 00:48:56.640
+und
+
+00:48:56.640 --> 00:48:56.760
+dann
+
+00:48:56.760 --> 00:48:56.940
+sagt
+
+00:48:56.940 --> 00:48:57.060
+er
+
+00:48:57.060 --> 00:48:57.300
+ja
+
+00:48:57.300 --> 00:48:57.520
+okay
+
+00:48:57.520 --> 00:48:57.720
+wir
+
+00:48:57.720 --> 00:48:58.380
+teilen
+
+00:48:58.380 --> 00:48:58.600
+keine
+
+00:48:58.600 --> 00:48:59.100
+Informationen
+
+00:48:59.100 --> 00:48:59.320
+mit
+
+00:48:59.320 --> 00:48:59.960
+Externen
+
+00:48:59.960 --> 00:49:01.480
+sie
+
+00:49:01.480 --> 00:49:01.760
+haben
+
+00:49:01.760 --> 00:49:02.040
+sie
+
+00:49:02.040 --> 00:49:03.460
+waren
+
+00:49:03.460 --> 00:49:03.680
+sich
+
+00:49:03.680 --> 00:49:04.220
+dessen
+
+00:49:04.220 --> 00:49:04.520
+sicher
+
+00:49:04.520 --> 00:49:06.260
+aber
+
+00:49:06.260 --> 00:49:08.060
+das
+
+00:49:08.060 --> 00:49:08.340
+ist
+
+00:49:08.340 --> 00:49:08.820
+würde ich
+
+00:49:08.820 --> 00:49:09.000
+sagen
+
+00:49:09.000 --> 00:49:09.460
+wirklich
+
+00:49:09.460 --> 00:49:09.880
+etwas
+
+00:49:09.880 --> 00:49:10.100
+das
+
+00:49:10.100 --> 00:49:10.340
+ich
+
+00:49:10.340 --> 00:49:11.340
+noch
+
+00:49:11.340 --> 00:49:11.680
+nie
+
+00:49:11.680 --> 00:49:13.000
+zuvor
+
+00:49:13.000 --> 00:49:13.220
+und
+
+00:49:13.220 --> 00:49:13.380
+auch
+
+00:49:13.380 --> 00:49:13.640
+danach
+
+00:49:13.640 --> 00:49:13.960
+gehört
+
+00:49:13.960 --> 00:49:14.160
+habe
+
+00:49:14.160 --> 00:49:14.320
+denn
+
+00:49:14.320 --> 00:49:14.480
+das
+
+00:49:14.480 --> 00:49:14.640
+war
+
+00:49:14.640 --> 00:49:14.900
+wirklich
+
+00:49:14.900 --> 00:49:15.260
+so
+
+00:49:15.260 --> 00:49:15.720
+okay
+
+00:49:15.720 --> 00:49:16.920
+viel
+
+00:49:16.920 --> 00:49:17.180
+Glück
+
+00:49:17.180 --> 00:49:18.040
+weil
+
+00:49:18.040 --> 00:49:19.060
+ja
+
+00:49:19.060 --> 00:49:20.100
+also
+
+00:49:20.100 --> 00:49:24.940
+aus
+
+00:49:24.940 --> 00:49:25.560
+meiner Sicht
+
+00:49:25.560 --> 00:49:25.980
+sind das
+
+00:49:25.980 --> 00:49:26.400
+immer noch
+
+00:49:26.400 --> 00:49:26.620
+die
+
+00:49:26.620 --> 00:49:27.080
+Haupt
+
+00:49:27.080 --> 00:49:28.140
+Themen
+
+00:49:28.140 --> 00:49:28.540
+und
+
+00:49:28.540 --> 00:49:29.140
+immer noch
+
+00:49:29.140 --> 00:49:29.680
+für mich
+
+00:49:29.680 --> 00:49:30.100
+und für
+
+00:49:30.100 --> 00:49:30.420
+uns
+
+00:49:30.420 --> 00:49:30.900
+in der
+
+00:49:30.900 --> 00:49:31.600
+Organisation
+
+00:49:31.600 --> 00:49:33.340
+der
+
+00:49:33.340 --> 00:49:34.580
+Ausgangspunkt
+
+00:49:34.580 --> 00:49:34.840
+für
+
+00:49:34.840 --> 00:49:35.160
+viele
+
+00:49:35.160 --> 00:49:36.380
+Gespräche
+
+00:49:36.380 --> 00:49:36.920
+die wir
+
+00:49:36.920 --> 00:49:37.440
+über
+
+00:49:37.440 --> 00:49:38.240
+Governance
+
+00:49:38.240 --> 00:49:38.700
+führen
+
+00:49:38.700 --> 00:49:39.780
+denn
+
+00:49:39.780 --> 00:49:40.500
+hier
+
+00:49:40.500 --> 00:49:41.280
+könnte man
+
+00:49:41.280 --> 00:49:41.720
+auch
+
+00:49:41.720 --> 00:49:42.500
+sagen
+
+00:49:42.500 --> 00:49:46.110
+wenn man
+
+00:49:46.110 --> 00:49:46.610
+es richtig
+
+00:49:46.610 --> 00:49:47.150
+angeht
+
+00:49:47.150 --> 00:49:47.450
+ist es
+
+00:49:47.450 --> 00:49:47.650
+eine
+
+00:49:47.650 --> 00:49:48.330
+tiefhängende
+
+00:49:48.330 --> 00:49:48.750
+Frucht
+
+00:49:48.750 --> 00:49:49.150
+denn wenn
+
+00:49:49.150 --> 00:49:49.370
+man
+
+00:49:49.370 --> 00:49:50.650
+anfängt
+
+00:49:50.650 --> 00:49:51.690
+das zu
+
+00:49:51.690 --> 00:49:52.130
+lösen
+
+00:49:52.130 --> 00:49:53.530
+und
+
+00:49:53.530 --> 00:49:53.970
+das ist
+
+00:49:53.970 --> 00:49:54.490
+vielleicht etwas
+
+00:49:54.490 --> 00:49:54.870
+das wir noch
+
+00:49:54.870 --> 00:49:55.110
+gar nicht
+
+00:49:55.110 --> 00:49:55.390
+richtig
+
+00:49:55.390 --> 00:49:55.930
+angesprochen
+
+00:49:55.930 --> 00:49:56.250
+haben
+
+00:49:56.250 --> 00:49:56.530
+aber
+
+00:49:56.530 --> 00:49:56.990
+was ich
+
+00:49:56.990 --> 00:49:57.310
+hier
+
+00:49:57.310 --> 00:49:58.610
+als wichtiges
+
+00:49:58.610 --> 00:49:58.890
+Thema
+
+00:49:58.890 --> 00:50:00.150
+sehe
+
+00:50:00.150 --> 00:50:00.670
+ist
+
+00:50:00.670 --> 00:50:01.910
+dass man
+
+00:50:01.910 --> 00:50:03.250
+sobald
+
+00:50:03.250 --> 00:50:03.790
+diese
+
+00:50:03.790 --> 00:50:06.050
+Richtlinien
+
+00:50:06.050 --> 00:50:07.490
+vorhanden
+
+00:50:07.490 --> 00:50:07.870
+sind
+
+00:50:07.870 --> 00:50:09.070
+und man
+
+00:50:09.070 --> 00:50:09.250
+die
+
+00:50:09.250 --> 00:50:10.010
+Ausbreitung
+
+00:50:10.010 --> 00:50:11.990
+stoppt
+
+00:50:11.990 --> 00:50:14.190
+diese Aufgaben
+
+00:50:14.190 --> 00:50:14.730
+auch sicher
+
+00:50:14.730 --> 00:50:15.430
+an die
+
+00:50:15.430 --> 00:50:16.270
+Fachabteilungen
+
+00:50:16.270 --> 00:50:17.790
+delegieren
+
+00:50:17.790 --> 00:50:18.150
+kann
+
+00:50:18.150 --> 00:50:18.790
+äh
+
+00:50:18.790 --> 00:50:21.210
+es ist also
+
+00:50:21.210 --> 00:50:21.830
+nicht mehr nur
+
+00:50:21.830 --> 00:50:22.310
+IT
+
+00:50:22.310 --> 00:50:23.130
+sagen wir mal
+
+00:50:23.130 --> 00:50:24.070
+man braucht
+
+00:50:24.070 --> 00:50:24.530
+immer noch
+
+00:50:24.530 --> 00:50:24.890
+den
+
+00:50:24.890 --> 00:50:25.590
+Dirigenten
+
+00:50:25.590 --> 00:50:26.230
+im Hintergrund
+
+00:50:26.230 --> 00:50:26.570
+wenn die
+
+00:50:26.570 --> 00:50:27.190
+Richtlinien
+
+00:50:27.190 --> 00:50:27.830
+erst einmal
+
+00:50:27.830 --> 00:50:28.330
+stehen
+
+00:50:28.330 --> 00:50:31.700
+jeder weiß
+
+00:50:31.700 --> 00:50:32.280
+wie er
+
+00:50:32.280 --> 00:50:32.520
+sein
+
+00:50:32.520 --> 00:50:33.060
+Instrument
+
+00:50:33.060 --> 00:50:33.660
+zu spielen
+
+00:50:33.660 --> 00:50:34.000
+hat
+
+00:50:34.000 --> 00:50:35.140
+und man
+
+00:50:35.140 --> 00:50:35.380
+kann
+
+00:50:35.380 --> 00:50:35.680
+sogar
+
+00:50:35.680 --> 00:50:36.660
+jemanden
+
+00:50:36.660 --> 00:50:37.980
+einbeziehen
+
+00:50:37.980 --> 00:50:39.060
+der vielleicht
+
+00:50:39.060 --> 00:50:39.960
+äh
+
+00:50:39.960 --> 00:50:40.940
+nicht
+
+00:50:40.940 --> 00:50:41.780
+im
+
+00:50:41.780 --> 00:50:42.880
+Rampenlicht
+
+00:50:42.880 --> 00:50:43.120
+des
+
+00:50:43.120 --> 00:50:43.620
+Orchesters
+
+00:50:43.620 --> 00:50:43.900
+steht
+
+00:50:43.900 --> 00:50:44.300
+weil die
+
+00:50:44.300 --> 00:50:44.880
+Richtlinien
+
+00:50:44.880 --> 00:50:45.460
+klar sind
+
+00:50:45.460 --> 00:50:46.100
+und als
+
+00:50:46.100 --> 00:50:46.700
+Dirigent
+
+00:50:46.700 --> 00:50:47.780
+muss man
+
+00:50:47.780 --> 00:50:48.580
+sich
+
+00:50:48.580 --> 00:50:49.720
+weniger
+
+00:50:49.720 --> 00:50:51.200
+um
+
+00:50:51.200 --> 00:50:52.160
+diese
+
+00:50:52.160 --> 00:50:52.940
+Dinge
+
+00:50:52.940 --> 00:50:53.480
+kümmern
+
+00:50:53.480 --> 00:50:54.880
+weil man
+
+00:50:54.880 --> 00:50:55.880
+weiß
+
+00:50:55.880 --> 00:50:55.900
+weiß
+
+00:50:55.900 --> 00:50:57.620
+dass es
+
+00:50:57.620 --> 00:50:58.240
+organisiert
+
+00:50:58.240 --> 00:50:58.580
+ist
+
+00:50:58.580 --> 00:51:00.380
+wir haben
+
+00:51:00.380 --> 00:51:00.700
+unsere
+
+00:51:00.700 --> 00:51:01.320
+Leitplanken
+
+00:51:01.320 --> 00:51:01.780
+gesetzt
+
+00:51:01.780 --> 00:51:02.660
+und dann
+
+00:51:02.660 --> 00:51:03.760
+läuft es
+
+00:51:03.760 --> 00:51:04.460
+einfach
+
+00:51:04.460 --> 00:51:06.920
+durch die
+
+00:51:06.920 --> 00:51:07.220
+Leute
+
+00:51:07.220 --> 00:51:07.700
+die
+
+00:51:07.700 --> 00:51:08.000
+ihr
+
+00:51:08.000 --> 00:51:08.580
+Instrument
+
+00:51:08.580 --> 00:51:10.460
+beherrschen
+
+00:51:10.460 --> 00:51:10.840
+was in
+
+00:51:10.840 --> 00:51:11.360
+diesem Fall
+
+00:51:11.360 --> 00:51:11.860
+die
+
+00:51:11.860 --> 00:51:12.220
+Mitarbeiter
+
+00:51:12.220 --> 00:51:12.560
+aus den
+
+00:51:12.560 --> 00:51:13.300
+Fachabteilungen
+
+00:51:13.300 --> 00:51:14.020
+wären
+
+00:51:14.020 --> 00:51:18.050
+und ihr
+
+00:51:18.050 --> 00:51:18.630
+Unternehmen
+
+00:51:18.630 --> 00:51:18.970
+bei
+
+00:51:18.970 --> 00:51:19.710
+BCC
+
+00:51:19.710 --> 00:51:21.090
+welche Rolle
+
+00:51:21.090 --> 00:51:22.650
+spielt es
+
+00:51:22.650 --> 00:51:23.070
+bei
+
+00:51:23.070 --> 00:51:23.630
+einem
+
+00:51:23.630 --> 00:51:24.370
+Konzert
+
+00:51:24.370 --> 00:51:28.770
+meinen sie
+
+00:51:28.770 --> 00:51:28.950
+uns
+
+00:51:28.950 --> 00:51:29.090
+mit
+
+00:51:29.090 --> 00:51:29.410
+unserer
+
+00:51:29.410 --> 00:51:29.990
+Lösung
+
+00:51:29.990 --> 00:51:31.930
+ja
+
+00:51:31.930 --> 00:51:32.270
+also
+
+00:51:32.270 --> 00:51:33.090
+ich würde
+
+00:51:33.090 --> 00:51:33.490
+sagen
+
+00:51:33.490 --> 00:51:38.760
+wir sind
+
+00:51:38.760 --> 00:51:39.200
+generell
+
+00:51:39.200 --> 00:51:39.360
+der
+
+00:51:39.360 --> 00:51:39.940
+Dirigent
+
+00:51:39.940 --> 00:51:41.700
+der das
+
+00:51:41.700 --> 00:51:41.960
+Ganze
+
+00:51:41.960 --> 00:51:43.360
+organisiert
+
+00:51:43.360 --> 00:51:43.740
+aber
+
+00:51:43.740 --> 00:51:44.700
+auch
+
+00:51:44.700 --> 00:51:45.260
+weil ich
+
+00:51:45.260 --> 00:51:45.820
+die Rolle
+
+00:51:45.820 --> 00:51:46.440
+der
+
+00:51:46.440 --> 00:51:47.680
+Roadies
+
+00:51:47.680 --> 00:51:48.500
+erwähnt
+
+00:51:48.500 --> 00:51:48.960
+habe
+
+00:51:48.960 --> 00:51:49.500
+die
+
+00:51:49.500 --> 00:51:50.060
+oft
+
+00:51:50.060 --> 00:51:53.510
+tja man
+
+00:51:53.510 --> 00:51:54.030
+sieht sie nie
+
+00:51:54.030 --> 00:51:54.890
+aber ohne
+
+00:51:54.890 --> 00:51:55.170
+sie
+
+00:51:55.170 --> 00:51:55.890
+würde
+
+00:51:55.890 --> 00:51:56.170
+nichts
+
+00:51:56.170 --> 00:51:56.790
+funktionieren
+
+00:51:56.790 --> 00:51:58.750
+ich würde
+
+00:51:58.750 --> 00:51:58.950
+also
+
+00:51:58.950 --> 00:51:59.210
+sagen
+
+00:51:59.210 --> 00:51:59.570
+das ist
+
+00:51:59.570 --> 00:51:59.810
+etwas
+
+00:51:59.810 --> 00:52:00.170
+für die
+
+00:52:00.170 --> 00:52:00.590
+Arbeit
+
+00:52:00.590 --> 00:52:00.770
+im
+
+00:52:00.770 --> 00:52:01.310
+Hintergrund
+
+00:52:01.310 --> 00:52:02.470
+sozusagen
+
+00:52:02.470 --> 00:52:02.950
+sagen
+
+00:52:02.950 --> 00:52:03.750
+das
+
+00:52:03.750 --> 00:52:04.370
+definieren
+
+00:52:04.370 --> 00:52:05.250
+der
+
+00:52:05.250 --> 00:52:05.950
+Richtlinien
+
+00:52:05.950 --> 00:52:06.150
+die
+
+00:52:06.150 --> 00:52:06.970
+Automatisierung
+
+00:52:06.970 --> 00:52:07.150
+der
+
+00:52:07.150 --> 00:52:07.810
+Bereitstellung
+
+00:52:07.810 --> 00:52:08.050
+die
+
+00:52:08.050 --> 00:52:08.770
+automatisierten
+
+00:52:08.770 --> 00:52:09.550
+Überprüfungen
+
+00:52:09.550 --> 00:52:09.950
+das
+
+00:52:09.950 --> 00:52:11.550
+sicherstellen
+
+00:52:11.550 --> 00:52:11.890
+dass
+
+00:52:11.890 --> 00:52:12.510
+Teams
+
+00:52:12.510 --> 00:52:12.870
+nach der
+
+00:52:12.870 --> 00:52:13.130
+richtigen
+
+00:52:13.130 --> 00:52:13.410
+Zeit
+
+00:52:13.410 --> 00:52:13.970
+archiviert
+
+00:52:13.970 --> 00:52:14.450
+oder
+
+00:52:14.450 --> 00:52:14.850
+gelöscht
+
+00:52:14.850 --> 00:52:15.170
+werden
+
+00:52:15.170 --> 00:52:15.830
+dass
+
+00:52:15.830 --> 00:52:16.610
+Überprüfungen
+
+00:52:16.610 --> 00:52:19.800
+automatisch
+
+00:52:19.800 --> 00:52:20.040
+geplant
+
+00:52:20.040 --> 00:52:20.260
+werden
+
+00:52:20.260 --> 00:52:21.880
+das ist
+
+00:52:21.880 --> 00:52:22.220
+also der
+
+00:52:22.220 --> 00:52:22.520
+Punkt
+
+00:52:22.520 --> 00:52:22.860
+an dem
+
+00:52:22.860 --> 00:52:23.120
+der
+
+00:52:23.120 --> 00:52:23.920
+Roadie
+
+00:52:23.920 --> 00:52:24.200
+mit dem
+
+00:52:24.200 --> 00:52:24.580
+Aufbau
+
+00:52:24.580 --> 00:52:25.040
+beginnt
+
+00:52:25.040 --> 00:52:25.360
+und dann
+
+00:52:25.360 --> 00:52:26.320
+hat man
+
+00:52:26.320 --> 00:52:26.540
+den
+
+00:52:26.540 --> 00:52:27.140
+Dirigenten
+
+00:52:27.140 --> 00:52:27.380
+der
+
+00:52:27.380 --> 00:52:28.120
+sobald
+
+00:52:28.120 --> 00:52:28.560
+alles
+
+00:52:28.560 --> 00:52:28.920
+steht
+
+00:52:28.920 --> 00:52:29.300
+sagt
+
+00:52:29.300 --> 00:52:29.620
+okay
+
+00:52:29.620 --> 00:52:30.080
+wir
+
+00:52:30.080 --> 00:52:31.000
+sind
+
+00:52:31.000 --> 00:52:31.500
+bereit
+
+00:52:31.500 --> 00:52:31.740
+wir
+
+00:52:31.740 --> 00:52:31.940
+gehen
+
+00:52:31.940 --> 00:52:32.320
+live
+
+00:52:32.320 --> 00:52:32.620
+wir
+
+00:52:32.620 --> 00:52:33.320
+orchestrieren
+
+00:52:33.320 --> 00:52:33.480
+das
+
+00:52:33.480 --> 00:52:33.880
+Ganze
+
+00:52:33.880 --> 00:52:34.760
+und
+
+00:52:34.760 --> 00:52:35.160
+stellen
+
+00:52:35.160 --> 00:52:35.520
+sicher
+
+00:52:35.520 --> 00:52:35.980
+dass
+
+00:52:35.980 --> 00:52:36.240
+jedes
+
+00:52:36.240 --> 00:52:36.840
+Instrument
+
+00:52:36.840 --> 00:52:40.270
+die
+
+00:52:40.270 --> 00:52:40.610
+richtige
+
+00:52:40.610 --> 00:52:41.070
+Melodie
+
+00:52:41.070 --> 00:52:42.010
+spielt
+
+00:52:42.010 --> 00:52:42.590
+mit dem
+
+00:52:42.590 --> 00:52:43.030
+richtigen
+
+00:52:43.030 --> 00:52:43.430
+Tempo
+
+00:52:43.430 --> 00:52:43.690
+und der
+
+00:52:43.690 --> 00:52:44.070
+richtigen
+
+00:52:44.070 --> 00:52:44.950
+Dynamik
+
+00:52:44.950 --> 00:52:47.390
+Das ist
+
+00:52:47.390 --> 00:52:48.190
+meiner Meinung
+
+00:52:48.190 --> 00:52:48.410
+nach
+
+00:52:48.410 --> 00:52:48.770
+die Rolle
+
+00:52:48.770 --> 00:52:49.310
+von
+
+00:52:49.310 --> 00:52:50.210
+BCC
+
+00:52:50.210 --> 00:52:50.470
+und
+
+00:52:50.470 --> 00:52:50.970
+Affomatic
+
+00:52:50.970 --> 00:52:51.430
+in diesem
+
+00:52:51.430 --> 00:52:51.770
+Fall
+
+00:52:51.770 --> 00:52:52.390
+so heißt
+
+00:52:52.390 --> 00:52:53.030
+die
+
+00:52:53.030 --> 00:52:53.470
+Lösung
+
+00:53:37.360 --> 00:53:37.660
+zuerst
+
+00:53:37.660 --> 00:53:37.680
+zuerst
+
+00:53:37.680 --> 00:53:38.160
+self-service
+
+00:53:38.160 --> 00:53:38.500
+aber man
+
+00:53:38.500 --> 00:53:38.760
+braucht
+
+00:53:38.760 --> 00:53:38.980
+eine
+
+00:53:38.980 --> 00:53:39.560
+Genehmigung
+
+00:53:39.560 --> 00:53:42.060
+und
+
+00:53:42.060 --> 00:53:42.920
+Richtlinien
+
+00:53:42.920 --> 00:53:43.200
+oder
+
+00:53:43.200 --> 00:53:43.800
+Prinzipien
+
+00:53:43.800 --> 00:53:47.530
+Nun
+
+00:53:47.530 --> 00:53:48.150
+Richtlinien
+
+00:53:48.150 --> 00:53:48.450
+sind das
+
+00:53:48.450 --> 00:53:48.690
+Produkt
+
+00:53:48.690 --> 00:53:48.930
+von
+
+00:53:48.930 --> 00:53:49.810
+Prinzipien
+
+00:53:49.810 --> 00:53:51.010
+also
+
+00:53:51.010 --> 00:53:52.590
+erst
+
+00:53:52.590 --> 00:53:53.110
+Prinzipien
+
+00:53:53.110 --> 00:53:53.850
+und dann
+
+00:53:53.850 --> 00:53:54.630
+Richtlinien
+
+00:53:54.630 --> 00:53:57.090
+Schlagzeug
+
+00:53:57.090 --> 00:53:57.230
+oder
+
+00:53:57.230 --> 00:53:57.910
+Gitarre
+
+00:53:57.910 --> 00:53:59.390
+Schlagzeug
+
+00:53:59.390 --> 00:54:03.670
+Ja
+
+00:54:03.670 --> 00:54:07.680
+die
+
+00:54:07.680 --> 00:54:08.220
+Governance
+
+00:54:08.220 --> 00:54:08.800
+Kontrollen
+
+00:54:08.800 --> 00:54:09.560
+implementieren
+
+00:54:09.560 --> 00:54:10.640
+Organisationen
+
+00:54:10.640 --> 00:54:10.880
+zu
+
+00:54:10.880 --> 00:54:11.520
+zu spät
+
+00:54:11.520 --> 00:54:13.260
+Was denkst du
+
+00:54:13.260 --> 00:54:17.890
+Oftmals
+
+00:54:17.890 --> 00:54:18.230
+würde ich sagen
+
+00:54:18.230 --> 00:54:18.770
+das ist einer der
+
+00:54:18.770 --> 00:54:19.230
+größten Fehler
+
+00:54:19.230 --> 00:54:19.530
+wenn es um
+
+00:54:19.530 --> 00:54:19.890
+Governance
+
+00:54:19.890 --> 00:54:20.130
+geht
+
+00:54:20.130 --> 00:54:21.490
+Sie warten
+
+00:54:21.490 --> 00:54:22.030
+einfach zu lange
+
+00:54:22.030 --> 00:54:22.270
+und sagen
+
+00:54:22.270 --> 00:54:22.750
+ja das machen
+
+00:54:22.750 --> 00:54:23.290
+wir später
+
+00:54:23.290 --> 00:54:25.110
+Ja
+
+00:54:25.110 --> 00:54:25.810
+weil ich meine
+
+00:54:25.810 --> 00:54:26.230
+man hat
+
+00:54:26.230 --> 00:54:26.970
+das Management
+
+00:54:26.970 --> 00:54:29.190
+im Nacken
+
+00:54:29.190 --> 00:54:29.770
+das sagt
+
+00:54:29.770 --> 00:54:30.110
+okay
+
+00:54:30.110 --> 00:54:30.730
+wir müssen
+
+00:54:30.730 --> 00:54:31.470
+Teams
+
+00:54:31.470 --> 00:54:32.210
+ausrollen
+
+00:54:32.210 --> 00:54:33.830
+wir müssen
+
+00:54:33.830 --> 00:54:34.330
+OneDrive
+
+00:54:34.330 --> 00:54:34.810
+und Viva
+
+00:54:34.810 --> 00:54:35.290
+Engage
+
+00:54:35.290 --> 00:54:35.850
+und was auch
+
+00:54:35.850 --> 00:54:36.030
+immer
+
+00:54:36.030 --> 00:54:37.090
+ausrollen
+
+00:54:37.090 --> 00:54:38.450
+und
+
+00:54:38.450 --> 00:54:40.130
+dann ist jeder
+
+00:54:40.130 --> 00:54:40.530
+der sagt
+
+00:54:40.530 --> 00:54:41.530
+aber Moment mal
+
+00:54:41.530 --> 00:54:42.430
+wir sollten
+
+00:54:42.430 --> 00:54:43.730
+über Governance
+
+00:54:43.730 --> 00:54:44.350
+nachdenken
+
+00:54:44.350 --> 00:54:44.930
+so als ob
+
+00:54:44.930 --> 00:54:45.250
+okay
+
+00:54:45.250 --> 00:54:46.290
+das ist die Person
+
+00:54:46.290 --> 00:54:46.830
+die
+
+00:54:46.830 --> 00:54:48.430
+beim Projekt
+
+00:54:48.430 --> 00:54:49.490
+auf
+
+00:54:49.490 --> 00:54:50.630
+die Bremse
+
+00:54:50.630 --> 00:54:50.950
+tritt
+
+00:54:50.950 --> 00:54:53.070
+aber aus meiner Sicht
+
+00:54:53.070 --> 00:54:53.710
+würde ich sagen
+
+00:54:53.710 --> 00:54:54.230
+es ergibt
+
+00:54:54.230 --> 00:54:55.050
+absolut Sinn
+
+00:54:55.050 --> 00:54:56.070
+nicht nur über
+
+00:54:56.070 --> 00:54:57.590
+Governance
+
+00:54:57.590 --> 00:54:58.910
+nachzudenken
+
+00:54:58.910 --> 00:54:59.810
+bevor man das tut
+
+00:54:59.810 --> 00:55:01.010
+sondern wirklich
+
+00:55:01.010 --> 00:55:01.970
+anzufangen
+
+00:55:01.970 --> 00:55:03.270
+zumindest die
+
+00:55:03.270 --> 00:55:04.630
+grundlegenden
+
+00:55:04.630 --> 00:55:05.310
+Richtlinien
+
+00:55:05.310 --> 00:55:07.010
+zu implementieren
+
+00:55:07.010 --> 00:55:07.730
+bevor man mit dem
+
+00:55:07.730 --> 00:55:08.510
+Rollout beginnt
+
+00:55:08.510 --> 00:55:09.790
+denn wir sehen
+
+00:55:09.790 --> 00:55:10.870
+in vielen Gesprächen
+
+00:55:10.870 --> 00:55:11.590
+dass dieses
+
+00:55:11.590 --> 00:55:13.250
+wie du vorhin sagtest
+
+00:55:13.250 --> 00:55:13.710
+dieses
+
+00:55:13.710 --> 00:55:15.890
+Chaos in Teams
+
+00:55:15.890 --> 00:55:17.310
+und bei Gästen
+
+00:55:17.310 --> 00:55:17.810
+und so weiter
+
+00:55:17.810 --> 00:55:18.470
+real ist
+
+00:55:18.470 --> 00:55:19.390
+und genau deswegen
+
+00:55:19.390 --> 00:55:20.010
+entsteht
+
+00:55:20.010 --> 00:55:20.430
+oder
+
+00:55:20.430 --> 00:55:22.990
+weil wir einfach
+
+00:55:22.990 --> 00:55:24.290
+ausrollen müssen
+
+00:55:24.290 --> 00:55:24.530
+ja
+
+00:55:24.530 --> 00:55:25.470
+einfach starten
+
+00:55:25.470 --> 00:55:26.190
+auf den Knopf drücken
+
+00:55:26.190 --> 00:55:27.470
+und dann ist der Schaden
+
+00:55:27.470 --> 00:55:28.130
+bereits entstanden
+
+00:55:28.130 --> 00:55:30.610
+ja
+
+00:55:30.610 --> 00:55:32.770
+gute Governance
+
+00:55:32.770 --> 00:55:33.310
+in einem Satz
+
+00:55:33.310 --> 00:55:37.600
+es ist die perfekte Balance
+
+00:55:37.600 --> 00:55:38.860
+zwischen
+
+00:55:38.860 --> 00:55:42.640
+Freiheit
+
+00:55:42.640 --> 00:55:44.080
+Kreativität
+
+00:55:44.080 --> 00:55:45.640
+und Struktur
+
+00:55:45.640 --> 00:55:48.580
+okay großartig
+
+00:55:48.580 --> 00:55:49.720
+also ja
+
+00:55:49.720 --> 00:55:50.800
+dann ist mal
+
+00:55:50.800 --> 00:55:51.480
+eine letzte Frage
+
+00:55:51.480 --> 00:55:52.020
+wenn
+
+00:55:52.020 --> 00:55:56.880
+Leute eine Sache
+
+00:55:56.880 --> 00:55:57.860
+aus diesem Gespräch
+
+00:55:57.860 --> 00:55:58.380
+mitnehmen
+
+00:55:58.380 --> 00:56:00.460
+was sollte das sein
+
+00:56:00.460 --> 00:56:06.470
+ich würde
+
+00:56:06.470 --> 00:56:07.050
+ich würde sagen
+
+00:56:07.050 --> 00:56:08.430
+wenn wir zurück
+
+00:56:08.430 --> 00:56:09.390
+in die Musikszene gehen
+
+00:56:09.390 --> 00:56:10.150
+würde ich sagen
+
+00:56:10.150 --> 00:56:16.500
+die erfolgreichsten Bands
+
+00:56:16.500 --> 00:56:19.080
+sind nicht unbedingt
+
+00:56:19.080 --> 00:56:19.740
+die mit den besten
+
+00:56:19.740 --> 00:56:20.580
+einzelnen Musikern
+
+00:56:20.580 --> 00:56:21.000
+es sind die
+
+00:56:21.000 --> 00:56:21.700
+bei denen sie
+
+00:56:21.700 --> 00:56:23.660
+wirklich zusammen
+
+00:56:23.660 --> 00:56:24.500
+spielen
+
+00:56:24.500 --> 00:56:27.400
+um erfolgreich zu sein
+
+00:56:27.400 --> 00:56:28.020
+und ich glaube
+
+00:56:28.020 --> 00:56:28.320
+das ist
+
+00:56:28.320 --> 00:56:28.600
+das ist
+
+00:56:28.600 --> 00:56:29.200
+irgendwie der Zweck
+
+00:56:29.200 --> 00:56:29.700
+von
+
+00:56:29.700 --> 00:56:30.380
+von
+
+00:56:30.380 --> 00:56:31.660
+von Governance
+
+00:56:31.660 --> 00:56:34.810
+also um
+
+00:56:34.810 --> 00:56:37.750
+um auf die Musik
+
+00:56:37.750 --> 00:56:38.530
+zurückzukommen
+
+00:56:38.530 --> 00:56:39.770
+ein großartiges Lied
+
+00:56:39.770 --> 00:56:40.030
+mit
+
+00:56:40.030 --> 00:56:40.870
+mit allen Musikern
+
+00:56:40.870 --> 00:56:41.290
+zu spielen
+
+00:56:41.290 --> 00:56:41.990
+es toll klingen
+
+00:56:41.990 --> 00:56:42.430
+zu lassen
+
+00:56:42.430 --> 00:56:43.630
+erfolgreich zu sein
+
+00:56:43.630 --> 00:56:44.610
+und ich denke
+
+00:56:44.610 --> 00:56:44.850
+das
+
+00:56:44.850 --> 00:56:46.130
+sollte die Rolle
+
+00:56:46.130 --> 00:56:46.510
+von
+
+00:56:46.510 --> 00:56:48.090
+von Governance
+
+00:56:48.090 --> 00:56:48.550
+sein
+
+00:56:48.550 --> 00:56:53.550
+Großart
+
+00:56:53.550 --> 00:56:55.010
+ja dann ist
+
+00:56:55.010 --> 00:56:55.510
+meine letzte
+
+00:56:55.510 --> 00:56:56.250
+Frage
+
+00:56:56.250 --> 00:56:57.350
+wen sollte ich
+
+00:56:57.350 --> 00:56:58.030
+als nächstes
+
+00:56:58.030 --> 00:56:59.410
+einladen
+
+00:56:59.410 --> 00:56:59.910
+und welche
+
+00:56:59.910 --> 00:57:01.170
+geheime Frage
+
+00:57:01.170 --> 00:57:02.290
+sollte ich ihm stellen
+
+00:57:02.290 --> 00:57:11.430
+nur nicht
+
+00:57:11.430 --> 00:57:12.050
+ich überlege gerade
+
+00:57:12.050 --> 00:57:12.390
+hast du
+
+00:57:12.390 --> 00:57:12.950
+hast du
+
+00:57:12.950 --> 00:57:13.270
+hast du
+
+00:57:13.270 --> 00:57:13.290
+hast du
+
+00:57:13.290 --> 00:57:13.750
+schon Raphael
+
+00:57:13.750 --> 00:57:14.050
+Kuelner
+
+00:57:14.050 --> 00:57:14.650
+interviewt
+
+00:57:14.650 --> 00:57:18.340
+okay du
+
+00:57:18.340 --> 00:57:18.840
+du solltest
+
+00:57:18.840 --> 00:57:19.360
+das tun
+
+00:57:19.360 --> 00:57:22.500
+ähm
+
+00:57:22.500 --> 00:57:25.040
+eine geheime Frage
+
+00:57:25.040 --> 00:57:26.700
+ich weiß nicht
+
+00:57:26.700 --> 00:57:29.430
+welche Frage
+
+00:57:29.430 --> 00:57:30.090
+macht die nervös
+
+00:57:30.090 --> 00:57:31.150
+lass lass
+
+00:57:31.150 --> 00:57:31.970
+lass uns das ändern
+
+00:57:31.970 --> 00:57:35.880
+ich weiß nicht
+
+00:57:35.880 --> 00:57:36.940
+weiß nicht
+
+00:57:36.940 --> 00:57:38.640
+vielleicht was
+
+00:57:38.640 --> 00:57:39.340
+deine Lieblingsband ist
+
+00:57:39.340 --> 00:57:40.960
+ich weiß
+
+00:57:40.960 --> 00:57:41.440
+ich weiß es nicht
+
+00:57:41.440 --> 00:57:42.420
+oder
+
+00:57:42.420 --> 00:57:43.420
+oder wie er schläft
+
+00:57:43.420 --> 00:57:44.380
+denn sie haben
+
+00:57:44.380 --> 00:57:45.260
+Anfang des Jahres
+
+00:57:45.260 --> 00:57:46.360
+einen kleinen
+
+00:57:46.360 --> 00:57:47.340
+Sohn bekommen
+
+00:57:47.340 --> 00:57:48.040
+also kann er
+
+00:57:48.040 --> 00:57:48.420
+bestimmt
+
+00:57:48.420 --> 00:57:48.940
+kleine
+
+00:57:48.940 --> 00:57:49.440
+Geschichten
+
+00:57:49.440 --> 00:57:50.300
+darüber
+
+00:57:50.300 --> 00:57:51.480
+erzählen
+
+00:57:51.480 --> 00:57:56.730
+dann kann ich
+
+00:57:56.730 --> 00:57:56.970
+sagen
+
+00:57:56.970 --> 00:57:57.690
+Heiko danke
+
+00:57:57.690 --> 00:57:58.330
+dass du bei den
+
+00:57:58.330 --> 00:57:59.230
+M365
+
+00:57:59.230 --> 00:58:00.010
+dabei warst
+
+00:58:00.010 --> 00:58:00.570
+und uns gezeigt
+
+00:58:00.570 --> 00:58:00.790
+hast
+
+00:58:00.790 --> 00:58:01.050
+dass
+
+00:58:01.050 --> 00:58:01.730
+Microsoft
+
+00:58:01.730 --> 00:58:02.310
+365
+
+00:58:02.310 --> 00:58:03.170
+Governance
+
+00:58:03.170 --> 00:58:03.910
+kein
+
+00:58:03.910 --> 00:58:04.990
+bürokratisches
+
+00:58:04.990 --> 00:58:05.830
+System sein muss
+
+00:58:05.830 --> 00:58:06.910
+das die Leute
+
+00:58:06.910 --> 00:58:07.990
+an der Arbeit
+
+00:58:07.990 --> 00:58:09.170
+hindert
+
+00:58:09.170 --> 00:58:12.710
+die beste
+
+00:58:12.710 --> 00:58:13.130
+Governance
+
+00:58:13.130 --> 00:58:13.590
+Strategie
+
+00:58:13.590 --> 00:58:13.850
+schafft
+
+00:58:13.850 --> 00:58:14.370
+ähnlich wie
+
+00:58:14.370 --> 00:58:14.830
+die Struktur
+
+00:58:14.830 --> 00:58:15.690
+hinter großartiger
+
+00:58:15.690 --> 00:58:16.070
+Musik
+
+00:58:16.070 --> 00:58:17.030
+einen gemeinsamen
+
+00:58:17.030 --> 00:58:17.530
+Rhythmus
+
+00:58:17.530 --> 00:58:18.150
+legt klare
+
+00:58:18.150 --> 00:58:18.970
+Verantwortlichkeiten
+
+00:58:18.970 --> 00:58:19.230
+fest
+
+00:58:19.230 --> 00:58:19.690
+und gibt den
+
+00:58:19.690 --> 00:58:20.190
+Leuten genug
+
+00:58:20.190 --> 00:58:20.710
+Freiheit
+
+00:58:20.710 --> 00:58:21.810
+ihren Beitrag
+
+00:58:21.810 --> 00:58:22.310
+zu leisten
+
+00:58:22.310 --> 00:58:22.730
+ohne die
+
+00:58:22.730 --> 00:58:23.150
+Performance
+
+00:58:23.150 --> 00:58:24.070
+zu beeinträchtigen
+
+00:58:24.070 --> 00:58:25.970
+meine wichtigste
+
+00:58:25.970 --> 00:58:26.370
+Erkenntnis
+
+00:58:26.370 --> 00:58:26.690
+aus diesem
+
+00:58:26.690 --> 00:58:27.150
+Gespräch
+
+00:58:27.150 --> 00:58:27.350
+ist
+
+00:58:27.350 --> 00:58:27.770
+dass Probleme
+
+00:58:27.770 --> 00:58:28.350
+bei Microsoft
+
+00:58:28.350 --> 00:58:28.990
+365
+
+00:58:28.990 --> 00:58:29.730
+nicht durch die
+
+00:58:29.730 --> 00:58:30.170
+Governance
+
+00:58:30.170 --> 00:58:30.990
+selbst verursacht
+
+00:58:30.990 --> 00:58:31.290
+werden
+
+00:58:31.290 --> 00:58:34.250
+sie entstehen
+
+00:58:34.250 --> 00:58:34.770
+durch fehlende
+
+00:58:34.770 --> 00:58:35.430
+Eigentümerschaft
+
+00:58:35.430 --> 00:58:35.770
+klare
+
+00:58:35.770 --> 00:58:37.210
+Lebenszyklusprozesse
+
+00:58:37.210 --> 00:58:38.110
+und getrennte
+
+00:58:38.110 --> 00:58:38.550
+Kontrollen
+
+00:58:38.550 --> 00:58:38.890
+und manuelle
+
+00:58:38.890 --> 00:58:39.450
+Arbeitsschritte
+
+00:58:39.450 --> 00:58:41.050
+also
+
+00:58:41.050 --> 00:58:41.450
+ja
+
+00:58:41.450 --> 00:58:42.370
+das ist ja
+
+00:58:42.370 --> 00:58:43.050
+gar nicht
+
+00:58:43.050 --> 00:58:43.750
+länger
+
+00:58:43.750 --> 00:58:46.620
+mit der
+
+00:58:46.620 --> 00:58:47.060
+Organisation
+
+00:58:47.060 --> 00:58:47.760
+Schritt halten
+
+00:58:47.760 --> 00:58:48.760
+also ja
+
+00:58:48.760 --> 00:58:49.460
+Governance
+
+00:58:49.460 --> 00:58:50.300
+muss daher
+
+00:58:50.300 --> 00:58:50.760
+zu einer
+
+00:58:50.760 --> 00:58:51.440
+operativen
+
+00:58:51.440 --> 00:58:51.940
+Fähigkeit
+
+00:58:51.940 --> 00:58:52.320
+werden
+
+00:58:52.320 --> 00:58:54.300
+der
+
+00:58:54.300 --> 00:58:54.820
+Arbeitsplatz
+
+00:58:54.820 --> 00:58:55.080
+braucht
+
+00:58:55.080 --> 00:58:55.400
+klare
+
+00:58:55.400 --> 00:58:55.900
+Strukturen
+
+00:58:55.900 --> 00:58:56.620
+und
+
+00:58:56.620 --> 00:58:57.160
+verantwortliche
+
+00:58:57.160 --> 00:58:57.740
+Eigentümer
+
+00:58:57.740 --> 00:58:58.740
+externe
+
+00:58:58.740 --> 00:58:59.300
+Zugriffe
+
+00:58:59.300 --> 00:59:00.020
+müssen
+
+00:59:00.020 --> 00:59:00.540
+überprüft
+
+00:59:00.540 --> 00:59:01.280
+und inaktive
+
+00:59:01.280 --> 00:59:02.200
+Inhalte
+
+00:59:02.200 --> 00:59:02.420
+durch
+
+00:59:02.420 --> 00:59:03.180
+Lebenszyklen
+
+00:59:03.180 --> 00:59:03.580
+verwaltet
+
+00:59:03.580 --> 00:59:03.920
+werden
+
+00:59:03.920 --> 00:59:05.060
+und
+
+00:59:05.060 --> 00:59:05.500
+ja
+
+00:59:05.500 --> 00:59:05.740
+danke
+
+00:59:05.740 --> 00:59:06.000
+Paul
+
+00:59:06.000 --> 00:59:06.240
+dass du
+
+00:59:06.240 --> 00:59:06.600
+hier warst
+
+00:59:06.600 --> 00:59:06.840
+und für
+
+00:59:06.840 --> 00:59:06.980
+alle
+
+00:59:06.980 --> 00:59:07.340
+Nutzer
+
+00:59:07.340 --> 00:59:07.700
+alle
+
+00:59:07.700 --> 00:59:07.940
+Links
+
+00:59:07.940 --> 00:59:08.320
+von
+
+00:59:08.320 --> 00:59:08.700
+Heiko
+
+00:59:08.700 --> 00:59:09.220
+findet ihr
+
+00:59:09.220 --> 00:59:09.540
+auf der
+
+00:59:09.540 --> 00:59:09.960
+M3
+
+00:59:09.960 --> 00:59:11.300
+65FM
+
+00:59:11.300 --> 00:59:11.640
+Podcast
+
+00:59:11.640 --> 00:59:12.040
+Website
+
+00:59:12.040 --> 00:59:12.400
+zu dieser
+
+00:59:12.400 --> 00:59:12.780
+Episode
+
+00:59:12.780 --> 00:59:13.800
+und
+
+00:59:13.800 --> 00:59:14.240
+ja
+
+00:59:14.240 --> 00:59:14.960
+danke
+
+00:59:14.960 --> 00:59:15.480
+dass du
+
+00:59:15.480 --> 00:59:16.140
+bei mir
+
+00:59:16.140 --> 00:59:16.600
+geblieben
+
+00:59:16.600 --> 00:59:16.980
+bist
+
+00:59:16.980 --> 00:59:20.480
+Danke
+
+00:59:20.480 --> 00:59:20.840
+Heiko
+
+00:59:20.840 --> 00:59:21.480
+hat Spaß
