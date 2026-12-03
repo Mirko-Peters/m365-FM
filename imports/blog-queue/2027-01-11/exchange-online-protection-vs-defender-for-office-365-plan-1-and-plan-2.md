@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-11
 topics: [exchange-online-protection, defender-for-office-365]
+video: rQ0iLUUaL6M
+video_title: "Microsoft Defender for Office 365 – Simply Explained"
+video_date: 2026-12-01
 keypoints:
   - "EOP is built in and stops broad, known attacks. Plan 1 adds protection against zero-day malware, phishing and BEC. Plan 2 adds simulations, investigation, hunting and automation."
   - "Plan 1 adds anti-phishing with impersonation protection, Safe Attachments, Safe Links and real-time detections."
