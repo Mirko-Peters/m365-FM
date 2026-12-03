@@ -1,0 +1,658 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:06.080
+Willkommen beim M365FM-Podcast, in dem wir die Menschen Ideen und Technologien erkunden, die die Zukunft der Arbeit prägen.
+
+00:00:06.760 --> 00:00:11.900
+Fabric und SQL klingen nach zwei verschiedenen Dingen, aber Microsoft hat sie zu einer Einheit verschmolzen, der SQL-Datenbank in Fabric,
+
+00:00:12.360 --> 00:00:15.380
+unter der dieselbe Engine läuft, die auch Azure SQL-Datenbank antreibt.
+
+00:00:16.200 --> 00:00:20.480
+Man könnte meinen, es sei nur eine vertraute Datenbank in einer neuen Hülle, aber sie macht eigenständig etwas mit ihren Daten.
+
+00:00:21.020 --> 00:00:26.800
+Willkommen beim M365FM-Podcast, in dem wir die Menschen Ideen und Technologien erkunden, die die Zukunft der Arbeit prägen.
+
+00:00:26.800 --> 00:00:32.080
+Am Ende werden Sie wissen, was eine Fabric-SQL-Datenbank ist, wie sie im Vergleich zur Azure SQL-Datenbank abschneidet,
+
+00:00:32.400 --> 00:00:34.560
+wie sie ihre Fabric-Kapazität nutzt und wo ihre Grenzen liegen.
+
+00:00:36.620 --> 00:00:38.280
+Was eine Fabric-SQL-Datenbank wirklich ist?
+
+00:00:38.760 --> 00:00:41.880
+Beginnen wir mit der denkbar einfachsten Antwort, denn so simpel ist es wirklich.
+
+00:00:42.320 --> 00:00:46.940
+Eine SQL-Datenbank in Fabric ist ein organisierter Ort zur Speicherung von Datensätzen, und genau das ist eine Datenbank.
+
+00:00:48.520 --> 00:00:52.260
+Stellen Sie sich eine Kundentabelle mit einem Namen in der einen Spalte, einer E-Mail-Adresse in der zweiten oder dritten vor.
+
+00:00:52.260 --> 00:00:57.820
+Wenn man hunderte solcher Tabellen stapelt und sie so miteinander verknüpft, dass eine Tabelle auf die andere verweisen kann,
+
+00:00:57.920 --> 00:00:59.820
+erhält man eine sogenannte relationale Datenbank.
+
+00:01:00.500 --> 00:01:03.720
+Sie ist das stille Arbeitspferd hinter fast jeder Business-App, die Sie jemals angeklickt haben.
+
+00:01:04.680 --> 00:01:07.740
+Dann ist da noch der SQL-Teil im Namen, und der ist weniger beängstigend, als er klingt.
+
+00:01:08.200 --> 00:01:11.020
+SQL ist die Sprache, die Sie verwenden, um dieser Datenbank Fragen zu stellen.
+
+00:01:11.800 --> 00:01:15.720
+Eine einfache Anfrage wie, zeige mir alle Kunden, die letzte Woche bestellt haben, ist eine SQL-Abfrage.
+
+00:01:15.720 --> 00:01:20.220
+Wenn jemand sagt, er arbeite mit SQL-Datenbank, meint er eine Datenbank, mit der man in dieser Sprache kommuniziert.
+
+00:01:20.920 --> 00:01:23.480
+Auch das Wort transaktional verwirrt viele Leute, also gehen wir es langsam an.
+
+00:01:23.980 --> 00:01:29.500
+Eine transaktionale Datenbank erledigt die laufende Arbeit einer App, die gewöhnlichen Lese- und Schreibvorgänge, die den ganzen Tag stattfinden.
+
+00:01:29.880 --> 00:01:35.080
+Jemand klickt auf Kaufen, die App schreibt eine einzelne Datenzeile, und die Datenbank bestätigt dies in Sekundenbruchteilen.
+
+00:01:35.680 --> 00:01:40.360
+Dieser winzige Austausch wird Transaktion genannt, und eine gute Datenbank bewältigt Tausende davon, ohne ins Stocken zu geraten.
+
+00:01:40.360 --> 00:01:44.320
+Das ist ein Grund, warum Microsoft diese Datenbank in Fabric integriert hat, statt sie in Azure zu belassen.
+
+00:01:44.580 --> 00:01:45.880
+Und es hat mit einer alten Trennung zu tun.
+
+00:01:46.180 --> 00:01:50.580
+Die Datenbank, die ihre App ausführt und das Warehouse, das ihre Berichte erstellt, lebten schon immer in zwei verschiedenen Welten.
+
+00:01:51.000 --> 00:01:52.820
+Jahrelang war die einzige Brücke zwischen ihnen eine Kopie.
+
+00:01:53.260 --> 00:01:56.380
+Sie haben die Daten planmäßig kopiert, die Kopie repariert, wenn sie fehlerhaft war,
+
+00:01:56.460 --> 00:01:59.400
+und jemandem erklärt, warum die Zahlen von gestern Abend nicht mit denen von heute bereits stimmten.
+
+00:02:00.300 --> 00:02:02.000
+Diese Datenbank zielt genau auf diese Lücke ab.
+
+00:02:02.500 --> 00:02:03.800
+Und nun zu dem Teil, der sie beruhigen soll.
+
+00:02:04.300 --> 00:02:08.140
+Eine SQL-Datenbank in Fabric nutzt dieselbe SQL-Datenbank-Engine wie Azure SQL-Database,
+
+00:02:08.140 --> 00:02:10.760
+und diese Engine lässt sich bis zum SQL-Server zurückverfolgen.
+
+00:02:11.380 --> 00:02:13.640
+Die Befehle, die man für eines davon lernt, gelten auch für die anderen.
+
+00:02:14.040 --> 00:02:16.660
+Das TSQL, das Jammer-Schreiben, funktioniert also meist für alle drei.
+
+00:02:17.300 --> 00:02:21.420
+Es ist zudem ein verwalteter Dienst, was bedeutet, dass sie weder Server-Patchen noch Versionen installieren müssen.
+
+00:02:22.020 --> 00:02:25.280
+Sie öffnen einen Fabrik-Arbeitsbereich, erstellen die Datenbank wie jedes andere Element,
+
+00:02:25.380 --> 00:02:27.140
+vergeben einen Namen und sie ist sofort einsatzbereit.
+
+00:02:27.520 --> 00:02:28.860
+Die Kurzfassung des Namens ist also diese.
+
+00:02:29.420 --> 00:02:33.380
+Es ist eine Datenbank, mit der sie über SQL kommunizieren, entwickelt für die tägliche Arbeit eine Anordnung.
+
+00:02:33.840 --> 00:02:37.560
+Der Fabrik-Teil bezieht sich darauf, wo sie gespeichert ist und was sie anschließend mit ihren Daten machen.
+
+00:02:38.160 --> 00:02:40.040
+Beim Erstellen werden zwei Dinge erzeugt, nicht nur eines.
+
+00:02:40.480 --> 00:02:44.380
+Sie erhalten die Datenbank selbst und zudem ein zweites Element, den SQL-Analytics-Endpunkt.
+
+00:02:44.880 --> 00:02:48.180
+Merken Sie sich diesen Namen, denn dieser Endpunkt ermöglicht die Analyse-Seite der Geschichte
+
+00:02:48.180 --> 00:02:49.840
+und wir kommen in wenigen Minuten darauf zurück.
+
+00:02:50.700 --> 00:02:53.900
+Es ist zudem das Teil, das diese Datenbank interessanter macht, als sie auf dem ersten Blick erscheint.
+
+00:02:55.340 --> 00:02:57.480
+Warum Sie sich wie Azure SQL anfühlt und wo nicht?
+
+00:02:57.840 --> 00:03:01.660
+Wenn Sie bereits mit Azure SQL-Database gearbeitet haben, wird sich dies auf die bestmögliche Weise vertraut anfühlen.
+
+00:03:01.660 --> 00:03:04.160
+Es ist dieselbe Engine, dasselbe TSQL und dieselben Tools.
+
+00:03:04.160 --> 00:03:08.700
+Sie können sich mit SQL Server Management Studio, der MS SQL Erweiterung für Visual Studio Code
+
+00:03:08.700 --> 00:03:10.680
+oder der SQL CMD-Befehlszeile verbinden.
+
+00:03:11.120 --> 00:03:14.000
+Backups erfolgen automatisch und die Point-in-Time-Wiederherstellung funktioniert.
+
+00:03:14.300 --> 00:03:17.920
+Wie erwartet, Sie wählen einen Zeitpunkt in der Vergangenheit und erhalten die Datenbank genauso zurück, wie sie war.
+
+00:03:18.640 --> 00:03:21.740
+Die Portabilität ist ebenfalls wichtig, da sie bedeutet, dass Sie nicht an einen Anbieter gebunden sind.
+
+00:03:22.180 --> 00:03:27.180
+Ein Tool namens SQL Package kann eine gesamte Datenbank in eine einzelne Datei exportieren und später an anderer Stelle importieren.
+
+00:03:27.180 --> 00:03:30.780
+So verschieben Teams eine Datenbank zwischen Umgebungen, ohne sie manuell aufbauen zu müssen.
+
+00:03:31.540 --> 00:03:37.100
+Fabric lässt sich zudem mit Git verbinden, sodass die Struktur der Datenbank unter Quellcode-Verwaltung zusammen mit einem anderen steht, was Ihr Team nachverfolgt.
+
+00:03:37.620 --> 00:03:39.900
+Wo sich die beiden unterscheiden, ist der Aufwand, den Sie von ihm verlangen.
+
+00:03:40.680 --> 00:03:44.000
+Azure SQL Database bietet Ihnen mehr Kontrolle und Kontrolle bedeutet mehr Einrichtungsaufwand.
+
+00:03:45.000 --> 00:03:50.620
+Wenn die Daten dieser Datenbank in Fabric erscheinen sollen, aktivieren Sie das Spiegeln selbst und wählen aus, welche Tabellen kopiert werden sollen.
+
+00:03:50.620 --> 00:03:57.500
+Eine SQL-Datenbank in Fabric überspringt diesen Schritt komplett, da das Spiegeln aktiviert wird, sobald die Datenbank existiert und dauerhaft aktiv bleibt.
+
+00:03:58.060 --> 00:04:01.200
+Der Preis für diesen Komfort ist der Verzicht auf eine Handvoll Funktionen, die Sie auf der Azure-Seite finden.
+
+00:04:01.580 --> 00:04:07.360
+Es gibt zwar keinen Elastic Pool namentlich, aber eine einzelne Fabric-Kapazität über Arbeitsbereiche hinweg erzielt einen ähnlichen Effekt bei der Ressourcenteilung.
+
+00:04:07.620 --> 00:04:14.600
+Es gibt keinen SQL-Server-Agent zur Zeitplanung von Jobs, daher verweist Microsoft stattdessen auf Data Factory Pipelines oder Apache Airflow Jobs oder Apache Airflow Jobs.
+
+00:04:14.600 --> 00:04:19.800
+Diese Lücken sind für viele Anfänger unerheblich, fallen aber denjenigen auf, die annehmen, das gleiche Engine das gleiche für alles bedeutet.
+
+00:04:21.140 --> 00:04:22.320
+Nichts davon soll Sie abschrecken.
+
+00:04:23.360 --> 00:04:30.100
+Für Anfänger ist die nützliche Erkenntnis, dass die tägliche Arbeit beim Schreiben von Abfragen und Erhalten von Antworten fast identisch mit Azure SQL-Datenbanken ist
+
+00:04:30.100 --> 00:04:34.060
+und die Unterschiede eher in der Plattform um die Datenbank herum als in der Datenbank selbst liegen.
+
+00:04:35.780 --> 00:04:39.540
+Backups verdienen einen eigenen Satz, denn sie sind das, was sie rettet, wenn etwas schief geht.
+
+00:04:39.980 --> 00:04:42.260
+Sie laufen automatisch ab dem Moment, in dem die Datenbank existiert.
+
+00:04:42.260 --> 00:04:45.800
+Sie werden zur Sicherheit über separate Einrichtungen kopiert und bleiben sieben Tage lang erhalten.
+
+00:04:46.140 --> 00:04:49.040
+Die Point-in-Time-Wiederherstellung erlaubt es, die Uhr auf einen bestimmten Moment zurückzudrehen,
+
+00:04:49.040 --> 00:04:51.540
+was den Unterschied zwischen einem schlechten Nachmittag und einem Geschäftsverlust ausmacht.
+
+00:04:52.200 --> 00:04:56.860
+Die ehrliche Art, dies zu betrachten, ist, dass es kein Kampf zwischen zwei Produkten ist und keines von beiden verschwinden wird.
+
+00:04:57.300 --> 00:04:59.360
+Sie gehören zur gleichen Familie, sind aber für unterschiedliche Umgebungen mit.
+
+00:05:00.080 --> 00:05:03.500
+Die eine existiert in Azure als eigenständiger Dienst, den sie selbst konfigurieren,
+
+00:05:03.600 --> 00:05:06.960
+die andere in Fabric direkt neben ihrer Analytik die Kopie, die sie selbst erstellt.
+
+00:05:08.260 --> 00:05:11.660
+Sobald sie die Datenbank erstellen, beginnt Fabric damit, ihre Daten in OneLake zu kopieren.
+
+00:05:11.880 --> 00:05:14.760
+Und genau dieser Fakt ist der Grund, warum diese Datenbank überhaupt in Fabric existiert.
+
+00:05:14.760 --> 00:05:21.320
+OneLake ist Microsofts einheitliche Speicherschicht für Fabric, der zentrale Ort, an dem alle verschiedenen Fabric-Elemente ihre Daten speichern.
+
+00:05:21.580 --> 00:05:25.100
+Dieser Kopiervorgang wird als Mirroring bezeichnet und funktioniert kontinuierlich, während sie Zeilen speichern.
+
+00:05:25.520 --> 00:05:29.460
+Microsoft beschreibt die Verzögerung als nahezu in Echtzeit, was eine faire Beschreibung mit einem Vorbehalt ist.
+
+00:05:30.260 --> 00:05:35.080
+Ein Anwender, der es auf einer Testkapazität geprüft hat, maß etwa zwei bis drei Minuten, bis Änderungen sichtbar wurden,
+
+00:05:35.440 --> 00:05:37.100
+planen sie also eher mit schnell als mit sofort.
+
+00:05:37.640 --> 00:05:41.400
+Was dies von Mirroring unterscheidet, das sie vielleicht früher eingerichtet haben, ist, dass sie absolut nichts tun müssen.
+
+00:05:41.400 --> 00:05:46.900
+Es startet von selbst, wenn die Datenbank erstellt wird und jede unterstützte Tabelle wird gespiegelt, sobald sie sie anlegen.
+
+00:05:47.360 --> 00:05:49.860
+Sie wählen keine Tabellen aus und sie können nicht versehentlich eine vergessen.
+
+00:05:50.680 --> 00:05:53.560
+Die Kopie wird als Delta-Paket gespeichert, ein offenes Dateiformat.
+
+00:05:53.880 --> 00:05:57.300
+Und offen ist hier das entscheidende Wort, da die Daten in einem offenen Format vorliegen.
+
+00:05:57.740 --> 00:05:59.060
+Sie sind nicht in einem einzelnen Tool gefangen.
+
+00:05:59.620 --> 00:06:01.620
+Alles, was Delta lesen kann, kann auch ihre Kopie lesen.
+
+00:06:02.320 --> 00:06:05.220
+Zwei kleine Details sind wissenswert, da sie in echten Projekten immer wieder auftreten.
+
+00:06:05.520 --> 00:06:09.140
+Nur reguläre Tabellen werden gespiegelt, Views und temporäre Tabellen werden also nicht mit einbezogen.
+
+00:06:09.140 --> 00:06:15.800
+Die Kopie verbleibt innerhalb ihres eigenen Fabric-Tenants, was bedeutet, dass ihre Daten währenddessen nicht an Server eines anderen Unternehmens übertragen werden.
+
+00:06:16.440 --> 00:06:20.780
+Dann gibt es den SQL Analytics Endpunkt, das zweite Element, das Fabric neben ihrer Datenbank erstellt hat.
+
+00:06:21.300 --> 00:06:23.260
+Stellen Sie es sich als schreibgeschütztes Fenster zur Kopie vor.
+
+00:06:23.800 --> 00:06:28.040
+Wenn Sie eine Abfrage über diesen Endpunkt ausführen, lesen Sie die kopierten Daten anstatt der Live-Datenbank.
+
+00:06:28.560 --> 00:06:31.040
+Ein rechenintensiver Bericht kann die App, die die Leute benutzen, nicht ausbremsen.
+
+00:06:31.500 --> 00:06:33.020
+Schreibgeschützt ist ein zweischneidiges Schwert.
+
+00:06:33.020 --> 00:06:37.720
+Und das ist gut so, denn so kann niemand versehentlich in die Kopie schreiben und die Datensätze beschädigen, auf die ihre App angewiesen.
+
+00:06:38.380 --> 00:06:39.960
+Für Anfänger zahlt sich das besonders aus.
+
+00:06:40.380 --> 00:06:42.560
+Dies ist genau der Schritt, für den normalerweise eine Pipeline erforderlich ist.
+
+00:06:43.080 --> 00:06:48.300
+Die alte Methode bedeutete, Daten aus der App-Datenbank zu extrahieren, sie für das Berichtswesen anzupassen und sie nach einem Zeitplan vor Anlass zu laden.
+
+00:06:49.100 --> 00:06:51.060
+Diese Routine hat einen Namen, ETL.
+
+00:06:52.240 --> 00:06:54.900
+Bei unterstützten Tabellen ersetzt die automatische Kopie diese gesamte Arbeit.
+
+00:06:54.900 --> 00:06:59.320
+Wenn Sie jemals auf einen nächtlichen Job gewartet haben, um einen Bericht zu aktualisieren, wissen Sie bereits, warum das so wichtig ist.
+
+00:06:59.820 --> 00:07:04.940
+Die Daten, die Sie gerade gespeichert haben, sind bereits auf dem Weg zur Analyse-Seite, ohne dass jemand auch nur eine Zeile-Code schreiben musste.
+
+00:07:05.840 --> 00:07:09.660
+Für alle, die mit Power BI arbeiten, gibt es einen Bonus, denn die Kopie landet als Delta-Tabellen.
+
+00:07:10.320 --> 00:07:15.280
+Power BI kann Sie im Direct-Lake-Modus lesen, der die Daten abruft, ohne vorher eine separate Kopie importieren zu müssen.
+
+00:07:15.580 --> 00:07:18.020
+Überlegen Sie, was die Kopie für einen Bericht bedeutet, den Sie erstellen.
+
+00:07:18.260 --> 00:07:23.460
+Sie verweisen Power BI auf den SQL-Analytics-Endpunkt und es sieht Ihre Tabellen, als hätten Sie schon immer dort auf Sie gewartet.
+
+00:07:23.460 --> 00:07:29.200
+Es gibt keinen Exportschritt, kein zu planendes Aktualisierungsfenster und keine Tabellenkalkulation, die am Monatsernährung gemeldet wird.
+
+00:07:29.560 --> 00:07:31.500
+Die Kopie bewirkt jedoch etwas größeres, unseren Bericht zu füttern.
+
+00:07:31.840 --> 00:07:35.160
+Sie ändert eine Wahl, zu der Sie wahrscheinlich gezwungen waren und genau das sehen wir uns als nächstes an.
+
+00:07:35.680 --> 00:07:36.920
+Eine Datenbank, zwei Aufgaben.
+
+00:07:37.320 --> 00:07:40.980
+Es gibt ein Wort für das, was man erhält, wenn ein Datensatz beide Seiten des Unternehmens bedient, translütisch.
+
+00:07:41.300 --> 00:07:46.120
+Es klingt nach Marketing, ist aber nur eine Mischung aus transaktional und analytisch und beschreibt etwas Konkretes.
+
+00:07:46.720 --> 00:07:48.240
+Sehen Sie zu, wie es funktioniert, bevor ich es erkläre.
+
+00:07:48.620 --> 00:07:49.960
+Eine App speichert die Bestellung eines Kunden.
+
+00:07:49.960 --> 00:07:56.360
+Ein paar Minuten später zeigt ein auf dem SQL-Analytics-Endpunkt basierender Power BI-Bericht, wie die Bestellung dieser Woche nach oben klettern.
+
+00:07:56.860 --> 00:08:01.360
+Es sind durchgehend dieselben Daten ohne Übergabe und ohne separate Berichtsdatenbank, die synchron gehalten werden muss.
+
+00:08:02.100 --> 00:08:03.580
+Stellen Sie sich stattdessen ein kleines Support-Team vor.
+
+00:08:04.180 --> 00:08:10.000
+Ihre Ticketing-App schreibt jeden neuen Fall in die Datenbank und der Manager möchte ein Dashboard sehen, das anzeigt, wie viele Fälle noch offen sind.
+
+00:08:10.900 --> 00:08:15.180
+Im alten Setup benötigte dieses Dashboard eine eigene Datenkopie und einen eigenen Aktualisierungsplan.
+
+00:08:15.180 --> 00:08:21.200
+Ihr liest das Dashboard dieselben gespiegelten Tabellen, die auch die App befüllt und beide bleiben synchron, ohne dass jemand den Datenverkehr regeln muss.
+
+00:08:22.040 --> 00:08:23.540
+Die schreibgeschützte Kopie macht das Ganze sich.
+
+00:08:24.000 --> 00:08:26.820
+Der Bericht liest die Kopie, während die App weiterhin in das Original schreibt.
+
+00:08:27.240 --> 00:08:31.920
+Ein Dashboard, das Millionen von Zeilen durchsucht, konkurriert nicht mit der Checkout-Seite um dieselben Ressourcen und dieselben Rissum.
+
+00:08:32.260 --> 00:08:35.120
+Eines erledigt das aufwendige Lesen, während das andere für die Benutzer schnell bleibt.
+
+00:08:35.460 --> 00:08:37.120
+Sie können auch über eine einzelne Datenbank hinausgehen.
+
+00:08:37.120 --> 00:08:44.100
+Vom SQL-Analyse-Endpunkt aus können Sie Ihre gespiegelten Tabellen mit einem Warehouse oder Lakehouse in einer einzigen Abfrage verknüpfen, indem Sie dreiteilige Namen verwenden.
+
+00:08:44.380 --> 00:08:48.420
+Das ist eine schicke Umschreibung dafür, dass Sie mit dem vollständigen Namen auf eine Tabelle in einem anderen Verweisen können, verweisen können.
+
+00:08:48.640 --> 00:08:50.080
+Die Abfrage fügt die Teile zusammen.
+
+00:08:50.560 --> 00:08:52.780
+Dies korrigiert eine Annahme, die viele Anfänger mit sich herumtragen.
+
+00:08:52.780 --> 00:08:59.320
+Es ist leicht anzunehmen, dass eine App-Datenbank und eine Berichtsdatenbank zwei getrennte Dinge sein müssen, die durch einen Jobsynchron gehalten werden, jedes zweite Wochenende ausfällt.
+
+00:08:59.740 --> 00:09:00.980
+In diesem Muster müssen Sie das nicht.
+
+00:09:01.440 --> 00:09:02.520
+Der Gewinn für Anfänger ist einfach.
+
+00:09:03.120 --> 00:09:08.460
+Sie lernen eine Datenbank, nicht zwei, und hören auf, das Berichtswesen als separates Projekt mit eigener Infrastruktur zu behandeln.
+
+00:09:08.540 --> 00:09:12.280
+Das bedeutet weniger Aufbau, weniger Wartung und weniger Möglichkeiten für widersprüchliche Zahlen.
+
+00:09:13.020 --> 00:09:14.380
+Wie es Ihre Fabrik-Kapazität nutzt.
+
+00:09:15.000 --> 00:09:18.400
+Um die Kosten zu verstehen, benötigen Sie zuerst ein einfaches Konzept, die Kapazität.
+
+00:09:18.400 --> 00:09:24.040
+Fabrik läuft auf einem gemeinsamen Pool an Rechenleistung, den Sie in Einheiten kaufen, den sogenannten Capacity Units zu use.
+
+00:09:24.760 --> 00:09:27.900
+Jede Arbeitslast in Fabrik schöpft aus diesem Pool und diese Datenbank bildet da keine Ausnahmen.
+
+00:09:28.380 --> 00:09:33.780
+Das ist der Punkt, an dem Anfänger nervös werden, und das ist verständlich, da die Datenbank aus demselben Budget schöpft wie alles andere in Fabrik.
+
+00:09:34.200 --> 00:09:36.920
+Die Umrechnung zwischen Kapazität und Datenbankleistung sollte man einmal gesehen haben.
+
+00:09:37.380 --> 00:09:44.180
+Eine Capacity Unit entspricht etwa 0,383 Datenbank V-Cores, was umgekehrt bedeutet, dass ein V-Core 2,6 Alvern-Capacity Units entspricht.
+
+00:09:44.180 --> 00:09:50.180
+Eine F-64-Kapazität gibt Ihnen 64 Capacity Units, was für die Datenbank etwa 24,5 V-Cores entspricht.
+
+00:09:51.260 --> 00:09:56.760
+Sie müssen sich das alles nicht merken, aber wichtig ist, dass die Leistungsfähigkeit der Datenbank an die Kapazität gebunden ist, die Sie bereits besitzen.
+
+00:09:57.340 --> 00:09:59.380
+Die Datenbank ist serverlos, was die Abrechnung verändert.
+
+00:10:00.060 --> 00:10:03.040
+Sie skaliert hoch, wenn die Nachfrage steigt und wieder herunter, wenn die Nachfrage sinkt.
+
+00:10:03.740 --> 00:10:08.080
+Nach 15 Minuten ohne Aktivität gibt sie Ihre gesamte Rechenleistung frei und die Rechnung für die Rechenleistung sinkt auf 0.
+
+00:10:08.580 --> 00:10:13.340
+Die Speicherung wird durchgehend berechnet, da Ihre Daten weiterhin vorhanden sind, unabhängig davon, abhängig davon, ob jemand Sie abfragt oder nicht.
+
+00:10:13.340 --> 00:10:15.840
+Ein Beispiel von Microsoft verdeutlicht das Verhalten im Leerlauf.
+
+00:10:16.280 --> 00:10:18.940
+Angenommen, der Datenbank arbeitet zwei Minuten lang intensiv und ist danach inaktiv.
+
+00:10:19.300 --> 00:10:24.200
+Sie wird für diese zwei Minuten plus weitere 15 Minuten Online-Zeit berechnet, also insgesamt 17 Minuten Rechenleistung.
+
+00:10:24.560 --> 00:10:24.680
+Äh.
+
+00:10:25.340 --> 00:10:30.140
+Diese zusätzlichen Minuten sind beabsichtigt, um die Datenbank bereitzuhalten, damit der nächste Nutzer keinen Kaltstart erlebt.
+
+00:10:30.600 --> 00:10:32.080
+Der Speicherbereich ist einfacher und beständiger.
+
+00:10:32.640 --> 00:10:35.740
+Die Speicherkosten fallen für die volle Stunde an, egal ob die Datenbank ausgelastet oder im Ruhemodus ist.
+
+00:10:35.740 --> 00:10:39.580
+Der zugehörige Sicherungsspeicher ist bis zur Größe Ihrer Datenbank kostenlos.
+
+00:10:40.280 --> 00:10:44.200
+Und wenn Ihre Backups größer werden als die Datenbank selbst, zahlen Sie nur für den übersteigenden Teil.
+
+00:10:44.700 --> 00:10:46.080
+Es gibt Schutzmechanismen, falls Sie diese benötigen.
+
+00:10:46.560 --> 00:10:50.420
+Sie können ein maximales V-Core-Limit von zwei, vier oder 32 V-Cores festlegen, wobei 200 Einstellungen ist.
+
+00:10:51.120 --> 00:10:54.820
+Diese Obergrenze bestimmt, wie viel der gemeinsamen Kapazität eine Datenbank bei Lastspitzen beanspruchen kann.
+
+00:10:54.820 --> 00:10:58.020
+Niedrigere Limits bedeuten auch geringere Speicherobergrenzen.
+
+00:10:58.140 --> 00:11:04.840
+Zwei V-Cores bei 512 GB, vier V-Cores bei 756 GB, während der 32 V-Core-Standard bis zu 4 TB erlaubt.
+
+00:11:05.120 --> 00:11:06.880
+Die wichtigsten Grenzwerte sind leicht zu merken.
+
+00:11:07.300 --> 00:11:10.260
+Eine Datenbank kann 32 V-Cores und 4 TB Speicher erreichen.
+
+00:11:10.460 --> 00:11:12.720
+Und ein einzelner Arbeitsbereich kann bis zu 150 davon enthalten.
+
+00:11:13.140 --> 00:11:14.980
+Eine Testkapazität ist auf drei Datenbanken bekannt.
+
+00:11:15.420 --> 00:11:17.640
+Zwei Zahlen sind bei der Budgetplanung besonders wichtig.
+
+00:11:18.020 --> 00:11:21.920
+Die Rechenleistung ist der Teil, der je nach Nutzung schwankt, während die Speicherung konstant bleibt.
+
+00:11:21.920 --> 00:11:25.500
+Wenn Sie Ihren Speicherbedarf vorhersagen können, haben Sie bereits den größten Teil Ihrer Rechnung buchtet.
+
+00:11:25.980 --> 00:11:30.360
+Wenn Sie sehen möchten, wohin die Einheiten fließen, schlüsselt die Fabric Capacity Matrix App dies auf.
+
+00:11:30.620 --> 00:11:32.800
+Und die Datenbank erscheint als SQL-Datenbanktyp.
+
+00:11:33.660 --> 00:11:38.580
+Ihre Nutzung wird zudem im Microsoft Cost Management unter Ihrem Azure-Abonnement erfasst, wo auch die Rechnung eingeht, wo auch die Rechnung eingeht.
+
+00:11:38.680 --> 00:11:43.400
+Falls Sie schon einmal eine Cloud-Rechnung ohne Hinweis auf den verursachenden Dienst erhalten haben, liefert diese Ansicht die Antwort.
+
+00:11:44.880 --> 00:11:45.900
+Wo es passt und wo es aufhört.
+
+00:11:46.420 --> 00:11:49.200
+Microsoft nennt vier Einsatzgebiete, in denen diese Datenbank überzeugt.
+
+00:11:49.200 --> 00:11:50.760
+Und es lohnt sich, sie einfach erklärt zu bekommen.
+
+00:11:50.760 --> 00:11:56.380
+Das erste sind intelligente Apps und KI, wobei die Datenbank Vektordaten für Such- und Abrufverfahren speichern kann.
+
+00:11:56.980 --> 00:12:01.880
+Das zweite ist Reverse ETL, bei dem aufbereitete Analysen zurück in eine Anwendung fließen, damit diese darauf reagieren kann.
+
+00:12:02.520 --> 00:12:07.420
+Das dritte ist ein operativer Datenspeicher, in dem Daten aus verschiedenen Systemen für Berichte in nahezu Echtzeit zusammengeführt werden.
+
+00:12:07.940 --> 00:12:11.720
+Das vierte ist das translütische Konzept, das wir gerade besprochen haben, bei dem App und Analyst dieselben Daten nutzen.
+
+00:12:12.340 --> 00:12:14.000
+Die Entscheidung hängt von einer einzigen Frage ab.
+
+00:12:14.000 --> 00:12:20.520
+Wenn Sie Fabric bereits nutzen und Ihre operativen Daten dort speichern möchten, ist dies das natürliche Zuhause und die automatische Kopie ist der Grund dafür.
+
+00:12:21.120 --> 00:12:26.120
+Wenn Sie Fabric gar nicht nutzen, ist eine herkömmliche Azure SQL-Datenbank meist die einfachere und vertrautere Wahl.
+
+00:12:26.580 --> 00:12:27.680
+Das ist kein Kritikpunkt an dem Produkt.
+
+00:12:28.140 --> 00:12:29.120
+Es ist einfach die ehrlich einschätzung.
+
+00:12:29.620 --> 00:12:31.280
+Ein praktischer Hinweis, bevor Sie danach suchen.
+
+00:12:31.280 --> 00:12:35.580
+Das Feature muss sowohl in der Heimatregion Ihres Tenants als auch in der Region Ihrer Kapazität verfügbar sein.
+
+00:12:35.680 --> 00:12:37.200
+Daher erscheint es nicht überall gleichzeitig.
+
+00:12:38.280 --> 00:12:39.960
+Wenn die Option nicht angezeigt wird, ist das meiste der Grund.
+
+00:12:40.420 --> 00:12:41.460
+Die Einschränkungen sind real.
+
+00:12:41.760 --> 00:12:44.060
+Und sie zu kennen bewahrt Sie davor, das falsche Werkzeug zu wählen.
+
+00:12:44.600 --> 00:12:51.320
+Es gibt kein Always Encrypted zur Verschlüsselung einzelner Spalten, keine Ledger-Tabellen, keine In-Memory-Tabellen, kein Change-Data-Capture und keine verteilten Transaktionen über Systeme hinweg.
+
+00:12:51.800 --> 00:12:57.140
+Sie können sie nicht in Ihr eigenes virtuelles Netzwerk einbinden, da keine VNet-Integration vorhanden ist und keine Rollen auf Server-Ebene existieren.
+
+00:12:57.140 --> 00:13:01.860
+Die Planung von Aufträgen ist ebenfalls nicht integriert, weshalb der Vorschlag für Data Factory und Airflow immer wieder aufkommt.
+
+00:13:02.180 --> 00:13:03.360
+Nichts davor macht es zu einer Sackgasse.
+
+00:13:03.840 --> 00:13:07.680
+Private Links sind auf Tenant-Ebene verfügbar, während Links auf Workspace-Ebene noch in der Vorschau sind.
+
+00:13:08.100 --> 00:13:12.480
+Backups laufen automatisch und sind zonengebunden redundant, sodass ein Ausfall einer einzelnen Anlage Ihre Daten nicht gefährdet.
+
+00:13:12.740 --> 00:13:16.860
+Wenn Sie eine bestehende SQL-Server oder Azure SQL-Datenbank migrieren, gibt es auch dafür einen Pfad.
+
+00:13:17.240 --> 00:13:22.340
+Der Fabrik-Migrationsassistent übernimmt den Umzug und ersetzt die älteren Azure-Migrationsdienste, von denen Sie vielleicht gelesen haben.
+
+00:13:22.720 --> 00:13:24.980
+Es gibt eine einfache Methode, um zu bestimmen, für wen dies geeignet ist.
+
+00:13:24.980 --> 00:13:30.180
+Wenn Sie gerne Server optimieren und Netzwerkregeln verwalten, wird sich eine standardmäßige Azure-SQL-Datenbank wie gewohnt anfühlen.
+
+00:13:30.540 --> 00:13:36.240
+Wenn Sie sich darum nicht kümmern möchten und Ihre Daten einfach nahe bei Ihren Berichten haben wollen, wurde diese Datenbank für Sie entwickelt.
+
+00:13:36.780 --> 00:13:41.540
+Es ist die gleiche Arbeit, die Teams seit Jahren leisten, nur mit weniger Komponenten und einer Datenkopie weniger, um die man sich kümmern muss.
+
+00:13:42.760 --> 00:13:44.400
+Eine kurze Zusammenfassung und erfragen Sie.
+
+00:13:44.940 --> 00:13:45.860
+Hier also die Kurzfassung.
+
+00:13:45.860 --> 00:13:52.640
+Eine SQL-Datenbank in Fabrik ist eine normale, relationale Datenbank, die auf derselben Engine wie Azure SQL basiert und in Microsoft Fabrik integriert ist.
+
+00:13:53.600 --> 00:13:59.300
+Sie kopiert sich automatisch in das One-Lake-Format, sodass ein Datensatz gleichzeitig Ihre Anwendung und Ihre Analysten bedienen kann.
+
+00:14:00.200 --> 00:14:02.060
+Sie läuft serverlos auf Ihrer Fabrik-Kapazität.
+
+00:14:02.440 --> 00:14:06.120
+Die Berechnung der Rechenleistung stoppt nach 15 Minuten Inaktivität und sie hat tatsächliche Einschränkungen.
+
+00:14:06.680 --> 00:14:07.900
+Wägen Sie dies ab, bevor Sie sich festlegen.
+
+00:14:07.900 --> 00:14:10.560
+Die wirkliche Veränderung hier ist überhaupt keine neue Datenbank.
+
+00:14:11.080 --> 00:14:15.840
+Es geht darum, dass Sie aufhören, Daten zwischen Systemen hin und her zu schieben und sie an einem Ort speichern, auf dem beide Seiten zugreifen können.
+
+00:14:16.140 --> 00:14:20.660
+Wenn Sie mehr Microsoft Tools ohne Fachchinesisch erklärt haben möchten, abonnieren Sie M365FM.
+
+00:14:21.060 --> 00:14:22.440
+Und hier ist die Frage, die ich Ihnen zum Abschluss mitgebe.
+
+00:14:22.880 --> 00:14:27.940
+Wenn Sie eine solche Datenbank zuerst für eine einzige Aufgabe einsetzen müssten, wäre es die App, die die Daten schreibt oder der Bericht, der sie liest.
+
+00:14:27.940 --> 00:14:57.920
+Die Datenbank zuerst für eine solche Datenbank zuerst für eine solche Datenbank zuerstellen.
