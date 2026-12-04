@@ -1,0 +1,139 @@
+{
+ "en": {
+  "html": "<h2>Why Hardcoded Credentials Are a Security Problem</h2>\n<p>Embedding credentials in Azure apps is a bit like handing out your house keys at the bus stop. Yet plenty of applications still keep usernames and passwords in configuration files or app settings JSON, and somewhere, someone is still committing a password to a repository. The usual excuse is that hardcoding saves time. In reality, it trades a few minutes today for weeks of cleanup after a leak.</p>\n<p>The good news: you don't need to be a cryptography expert to fix this. Microsoft Entra ID and managed identities let you replace secrets with tokens, so there are no key rings to manage and no sticky notes under the keyboard. This article walks through how that works, step by step.</p>\n\n<h2>The Real Danger: Secrets Sprawl Across Environments</h2>\n<p>A common assumption is that credentials in a config file are harmless because they stay internal. Nothing ever stays internal. That configuration gets copied into dev, test and staging environments, multiple QA branches, backups and laptops that get forgotten on planes. At that point it is no longer a secret; it is a public broadcast. Add Git to the mix, where one accidental push can expose production passwords, and the incident queue practically writes itself.</p>\n<h3>Where secrets leak</h3>\n<ul>\n<li>Log files, because someone forgot to sanitize an exception</li>\n<li>Screenshots shared over Teams</li>\n<li>Unencrypted backups sitting in blob storage</li>\n<li>Public repositories scanned by bored attackers searching for obvious strings</li>\n<li>Old connection strings that were commented out instead of deleted</li>\n</ul>\n<p>Attackers don't need a zero-day or a Hollywood-style hacking montage. They run keyword scans, find connection strings and walk straight into production. Copy, paste, profit.</p>\n<h3>The sprawl problem</h3>\n<p>Every environment gets its own settings: one password for development, an admin string for staging, another for production. Nobody knows whether they are rotated, different teams keep slightly outdated copies, and contractors with read access to repositories take more than just the code. The real danger isn't a single leaked password; it is how credentials multiply across environments, backups, scripts and documentation. You can't patch that problem, and you can't contain it with clever obfuscation. You have to eliminate it. Microsoft has been clear that hardcoded credentials belong in the same drawer as Internet Explorer and Clippy: deprecated.</p>\n\n<h2>Why Tokens Beat Passwords Every Time</h2>\n<p>If passwords are car keys, tokens are valid tickets: used for one trip, then worthless. Passwords are static; tokens are temporary and purpose-bound. If one gets lost, the damage is minimal because the expiry clock is already ticking.</p>\n<h3>How an access token works</h3>\n<p>Your app asks Entra ID whether it may perform an action. Entra ID checks who or what is asking, handles the paperwork and hands back a signed package: the access token. It is valid only briefly, tied to the identity of the user or service, and limited in what it can access. When the time window closes, it is worthless. Nobody resets or rotates it; it simply disappears.</p>\n<h3>Tokens carry context</h3>\n<p>A token is like a boarding pass: it lists the flight, the seat row and the gate. Tokens store claims, roles, scopes, tenant IDs and basic user information. Your API doesn't just trust that someone is logged in. It can check whether that person is in the finance department, holds the payment role and was approved today. That lets you build much stricter rules into your app logic without managing ten different sets of passwords.</p>\n<h3>Scope limits the damage</h3>\n<p>Consider a company whose database was protected only by hardcoded SQL credentials with sysadmin rights. A contractor copied them into a tool, and the entire database became his playground. With tokens scoped to what the app actually needs, such as access to a single schema, a stolen token would only expose those records, and only until it expires. A nightmare becomes a minor annoyance.</p>\n<h3>\"But tokens will wreck my workflow\"</h3>\n<p>That is a myth. Nobody expects you to refresh tokens manually. The Microsoft identity libraries you already use in .NET or Node fetch, refresh and discard tokens for you, silently exchanging the refresh token and carrying on. You focus on your app logic. Think of Entra ID as a passport office: you show up, prove who you are and get a stamp that border guards trust. Expired stamp, no entry. Wrong stamp, rejected. Identity is centralized in one authority, and your APIs only check the stamp.</p>\n<p>For IT teams, the benefits are tangible: no more forced password changes every 90 days, no scripts running at 3 a.m. to reset service accounts, and fewer debates about where to store secrets. Token expiry is the safety net. If one leaks, it is already on its way to being useless.</p>\n\n<h2>Managed Identities: Azure Services Without Passwords</h2>\n<p>Tokens handle user sign-ins well, but the real test comes when apps talk to other apps, or services make requests at 3 a.m. with no human near a keyboard. That is where managed identities come in: service principals, only less painful.</p>\n<h3>The old way: service principals and secrets</h3>\n<p>You registered a service principal, created a client secret or certificate, stored it in Key Vault and handed the identity to the app so it could connect to SQL or storage. It sounded good on paper, but in practice you were passing around hot potatoes that expired every year or two. You set an Outlook reminder, forgot it anyway, and got the outage report on a Sunday. Rotation had to be done manually or scripted, and if it failed, the app died silently. Many teams never tested rotation in staging, so they simply waited for the day production refused to connect.</p>\n<h3>The new way: flip a switch</h3>\n<p>With a managed identity, you create a resource, such as an Azure App Service, a function or a VM, and enable the managed identity setting. Behind the scenes, Azure creates an identity object in Entra ID that your resource can use. There are no secret strings and no vault expiry dates. It is the app equivalent of being born with a driver's license.</p>\n<h3>What happens technically</h3>\n<p>Your app calls the instance metadata service, a special endpoint that exists only inside Azure VMs and services, and says it needs a token to talk to SQL. The service recognizes the identity because the app runs in an approved resource, and returns a signed, short-lived token straight from Entra ID. You send that JWT to SQL or storage, and the target validates it against Entra ID. No credentials to manage, no rotation, no vault.</p>\n<h3>A concrete example</h3>\n<p>Take a web app that needs to query a SQL database. In the old setup, you hide a SQL username and password in Key Vault and the app fetches it at runtime, leaving you to worry about rotation, Key Vault references in staging and whether the right policy was pushed. In the new setup, you enable the managed identity for the web app, add it to SQL as a database user with the required role, and you're done. The app requests a token from Azure, uses it in the connection string and never sees a password. There is nothing to rotate and nothing to leak into logs.</p>\n<ul>\n<li>Secrets disappear from repos and configurations entirely</li>\n<li>Rotation happens automatically because tokens expire on their own</li>\n<li>Identities are Entra ID objects, so you can grant least privilege, such as read access to one storage container instead of contributor access to the whole subscription</li>\n</ul>\n\n<h2>App Registrations Without Losing Your Mind</h2>\n<p>An identity is only useful if the directory knows it and knows what it may do. That is the job of app registrations, the vehicle licensing office of Entra ID. Nobody looks forward to them, but without the paperwork you're not driving anywhere.</p>\n<p>An app registration is essentially an identity card for an application. It defines how the app can sign in, whether users log in with their accounts or the app acts as a service identity. It also holds permissions and endpoints: scopes, roles, redirect URIs and just enough bureaucracy to make you roll your eyes. That bureaucracy is what lets Azure know whom to trust and lets APIs know when to deny access.</p>\n<h3>Scopes versus roles</h3>\n<p>Scopes are what an app can do on behalf of a user. Roles are what the app itself is allowed to do. Think of school: a scope is a permission slip letting Emily leave class to go to the library; a role is a job title, so Emily the librarian may work behind the desk. Mix them up and you've handed every student a staff badge.</p>\n<h3>Consent is your audit trail</h3>\n<p>When users and administrators sign in, they are asked to confirm what the application requests. Most people mentally check out here, but those consent prompts show what the app asks for and who approved it. If you skip them or train users to click Accept blindly, you are running a trust system with no real vault.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<ul>\n<li><strong>Getting a redirect URI wrong.</strong> The app suddenly stands open like a ride with no safety belt.</li>\n<li><strong>Confusing scopes with roles.</strong> A web portal that should only read profile info ends up writing to calendars and deleting contacts, which tends to alarm compliance officers.</li>\n<li><strong>Over-permissioning Microsoft Graph.</strong> Many apps get full read and write access when all they needed was profile read access, because nobody paused to check.</li>\n<li><strong>Relying on Easy Auth alone.</strong> Easy Auth enables authentication with almost no code, but it is only the front door. One company used it for an internal portal and skipped claims checks. When someone copied a user's token and called the APIs directly, nothing verified whether the caller was allowed to reach those endpoints, and by the time they noticed, half of their tenant data had been viewed. A simple role check would have stopped it. Combine Easy Auth with real claims checks in your APIs: inspect the scopes or roles in the token and enforce rules.</li>\n<li><strong>Forwarding tokens blindly.</strong> A token issued for App A to call Resource X is rejected when App A hands it to App B. Users end up with extra prompts, broken claims or repeated consent requests.</li>\n<li><strong>Logging tokens in plain text.</strong> Hand-built workarounds that push tokens through headers and log them for debugging, then forget to remove that logging, create a risk you shouldn't ignore.</li>\n</ul>\n\n<h2>Passing Tokens Along the Chain with the On-Behalf-Of Flow</h2>\n<p>Picture passing a note in class that gets rewritten three or four times before it reaches the teacher. Half the message is lost. Forwarding user tokens badly feels the same: by the last service, the identity is unrecognizable or rejected.</p>\n<p>The typical scenario: a user signs in through a frontend app, which calls a backend API to do the real work. The original user's identity has to travel with the request, otherwise the backend is just guessing who the request belongs to.</p>\n<h3>The right solution</h3>\n<p>Use the OAuth 2.0 on-behalf-of flow. Instead of forwarding the original token, each service takes the incoming token, proves itself to the identity provider and exchanges it for a fresh token valid for the next API in the chain. It is like handing a visitor badge to the first service, which swaps it at the front desk for the right badge for the next hallway. Each step gets a token tailored to its role.</p>\n<p>Building this by hand can feel like knife juggling: passing tokens, managing refresh, swapping them at the right time. Middleware such as Easy Oath makes it bearable by storing the token, refreshing it and offering a helper call to retrieve it when needed.</p>\n<h3>A clean end-to-end example</h3>\n<ol>\n<li>A user signs in to a frontend web app.</li>\n<li>The app calls a protected API, but instead of forwarding the raw access token, it uses the on-behalf-of flow to obtain a new token valid only for that API.</li>\n<li>The API needs data from SQL. This doesn't involve the user directly, so it forwards nothing and instead gets a system token via a managed identity.</li>\n<li>It queries SQL and sends back only the results needed.</li>\n</ol>\n<p>At every stage the identity context is unambiguous: user for app and API, system identity for the database. Each token is limited, short-lived and verifiable. Services chain together without corrupting the identity signal, users aren't bothered with extra consent requests, and APIs enforce the right claims without confusion.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Stop hiding secrets and stop using them where you can. Replace passwords with tokens issued by Entra ID.</li>\n<li>Let the Microsoft identity libraries handle fetching, refreshing and discarding tokens instead of building your own logic.</li>\n<li>Use managed identities for service-to-service communication in Azure, such as App Service to SQL or storage, and grant only the roles needed.</li>\n<li>Configure app registrations carefully: check redirect URIs, distinguish scopes from roles and request only the permissions you need, especially with Microsoft Graph.</li>\n<li>Treat consent prompts as your audit trail rather than something to click through.</li>\n<li>Combine Easy Auth with claims checks in your APIs so tokens are inspected for scopes and roles.</li>\n<li>Use the on-behalf-of flow, ideally via middleware, rather than forwarding raw tokens between services.</li>\n<li>Never log tokens in plain text.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Hardcoded credentials don't just risk exposure; over time they guarantee it, because they sprawl across environments, backups and scripts in ways you can't control. Tokens from Entra ID are short-lived, scoped and self-expiring, managed identities remove secrets from service-to-service calls entirely, and careful app registrations and the on-behalf-of flow keep the chain of trust intact from frontend to database. Replace the keys under the doormat with identities that vouch for themselves, and you get sensible security defaults without the cleanup work.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "From Passwords to Tokens in Azure",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Remove hardcoded secrets",
+     "text": "Get passwords out of config files, repos and app settings to stop secrets sprawl."
+    },
+    {
+     "kopf": "Use Entra ID tokens",
+     "text": "Short-lived, scoped, self-expiring tokens replace static passwords; the SDKs handle refresh."
+    },
+    {
+     "kopf": "Enable managed identities",
+     "text": "Azure resources get their own identity, so there are no secrets to store or rotate."
+    },
+    {
+     "kopf": "Configure app registrations",
+     "text": "Set redirect URIs, scopes and roles carefully and request only the permissions needed."
+    },
+    {
+     "kopf": "Check claims in APIs",
+     "text": "Combine Easy Auth with claims checks so APIs enforce scopes and roles."
+    },
+    {
+     "kopf": "Use on-behalf-of flow",
+     "text": "Exchange tokens per service instead of forwarding raw tokens along the chain."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Why are hardcoded credentials a security risk in Azure apps?",
+    "a": "Hardcoded credentials sprawl across dev, test and staging environments, backups, laptops and Git repositories. One accidental push or forgotten log file can expose production passwords. Attackers simply run keyword scans for connection strings, so the problem has to be eliminated, not obfuscated."
+   },
+   {
+    "q": "How do access tokens from Microsoft Entra ID improve security over passwords?",
+    "a": "Tokens are short-lived, signed and limited in scope. They carry claims, roles and scopes, so APIs can enforce precise rules. If one leaks, it expires on its own, and the damage is limited to what the token was scoped for."
+   },
+   {
+    "q": "What is a managed identity in Azure and how does it work?",
+    "a": "A managed identity is an Entra ID identity that Azure creates for a resource like an App Service, function or VM. The app requests a short-lived token from the instance metadata service and sends it to SQL or storage. No secrets, rotation or vault are needed."
+   },
+   {
+    "q": "What is the on-behalf-of flow and why use it instead of forwarding tokens?",
+    "a": "In the OAuth 2.0 on-behalf-of flow, each service exchanges the incoming user token for a new token valid for the next API. Forwarding raw tokens gets them rejected or breaks claims, while the exchange keeps user identity intact and each token properly scoped."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Hardcoded Secrets vs. Managed Identities",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Hardcoded Credentials & Secrets",
+     "punkte": [
+      "Static passwords sprawl across dev, test, staging, backups and laptops",
+      "Manual rotation is forgotten and often fails silently",
+      "One leaked connection string can expose production",
+      "Broad rights like sysadmin turn a leak into a disaster"
+     ]
+    },
+    "rechts": {
+     "titel": "Tokens & Managed Identities",
+     "punkte": [
+      "Short-lived tokens expire on their own and need no rotation",
+      "No secret strings in repos, configs or logs",
+      "Identity is an Entra ID object enabled with one switch",
+      "Least privilege, such as read access to a single container"
+     ]
+    }
+   },
+   {
+    "titel": "Common App Registration Pitfalls",
+    "typ": "checkliste",
+    "punkte": [
+     "Double-check redirect URIs so the app doesn't stand open",
+     "Keep scopes (on behalf of a user) separate from roles (app itself)",
+     "Request only the Microsoft Graph permissions the app really needs",
+     "Treat consent prompts as an audit trail, not something to click through",
+     "Add claims checks in APIs instead of relying on Easy Auth alone",
+     "Never forward raw tokens between services; use the on-behalf-of flow",
+     "Never log tokens in plain text"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "According to the article, what is the real danger of hardcoded credentials?",
+    "opts": [
+     "They slow down application startup because of encryption overhead",
+     "They multiply across environments, backups, scripts and documentation, becoming impossible to contain",
+     "They can only be read by administrators with elevated privileges",
+     "They prevent apps from using any form of token-based authentication"
+    ],
+    "a": 1,
+    "why": "The article stresses that the core problem is credential sprawl across environments, backups and scripts, which cannot be patched or obfuscated away."
+   },
+   {
+    "q": "How does a managed identity get a token to access SQL or storage?",
+    "opts": [
+     "The app reads a client secret from Key Vault and exchanges it",
+     "The app requests a token from the instance metadata service inside Azure",
+     "An administrator manually issues a certificate every year for the app",
+     "The app sends its username and password to the target service directly"
+    ],
+    "a": 1,
+    "why": "The app calls the instance metadata service, which recognizes the resource's identity and returns a short-lived signed token from Entra ID."
+   },
+   {
+    "q": "What is the difference between scopes and roles in an app registration?",
+    "opts": [
+     "Scopes apply only to administrators, while roles apply only to regular users",
+     "Scopes are what an app does on behalf of a user; roles are what the app itself may do",
+     "Scopes define redirect URIs, while roles define which tenant the app uses",
+     "Scopes expire after one hour, while roles never expire"
+    ],
+    "a": 1,
+    "why": "Scopes cover delegated actions on behalf of a user; roles define the app's own permissions, like a permission slip versus a job title."
+   },
+   {
+    "q": "What should a frontend's backend API do to call another API on behalf of the user?",
+    "opts": [
+     "Forward the original access token unchanged to the next API",
+     "Use the on-behalf-of flow to exchange the incoming token for a new one",
+     "Store the user's password and sign in again at each service",
+     "Log the token in plain text so the next service can reuse it"
+    ],
+    "a": 1,
+    "why": "With the on-behalf-of flow, each service exchanges the incoming token for a fresh token valid for the next API, instead of forwarding the original."
+   }
+  ],
+  "h": "1644db3d1cee41c5"
+ }
+}
