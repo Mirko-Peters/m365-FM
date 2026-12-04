@@ -9,7 +9,7 @@
 | Search intent | Practical: "How do I structure SharePoint (sites, hubs, metadata, labels) so Microsoft 365 Copilot finds the right, current content and nothing it should not?" Audience: SharePoint and Microsoft 365 admins, intranet owners, governance leads |
 | Secondary keywords | SharePoint information architecture Copilot, Copilot ready SharePoint, SharePoint hub sites Copilot, SharePoint content types metadata Copilot, container label vs file label, default sensitivity label document library, SharePoint sprawl Copilot, Copilot grounding checklist |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,242 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,298 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -130,7 +130,7 @@ Microsoft's guidance for content that agents and Copilot use says the same thing
 
 If you add only one column, add Status. Microsoft recommends you "Archive or delete duplicated or outdated content to ensure only one authoritative copy exists in the published library" and "Use metadata to mark 'current,' 'archived,' or 'superseded' status" [3]. It also suggests versioning with approval for published versions and expiry rules, for example HR policies that "autoexpire after one year unless renewed" [3].
 
-Why it matters for Copilot: when a request is scoped to a library or folder, Copilot can use library column metadata to narrow and rank results, according to a Microsoft blog on SharePoint as a knowledge platform [12]. A status column gives Copilot, and the people checking its citations, a visible signal.
+Why it matters for Copilot: when a user attaches a SharePoint library or folder to a prompt or gives its URL, Microsoft 365 Copilot can use that library's column metadata to make results more relevant, a feature Microsoft lists as generally available since late 2025 [12]. A status column gives Copilot, and the people checking its citations, a visible signal.
 
 Making columns searchable and refinable through the search schema is a separate step. The [unit 10 article on findability](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-search-findability/) covers managed properties and when to reindex. Microsoft's Copilot content guidance says to "always map important site columns to managed properties in the SharePoint Search Schema" [3].
 
@@ -145,7 +145,7 @@ Pages are content too. Microsoft's authoring advice for agent-ready SharePoint c
 
 ### Let AI help, but keep people in charge of the vocabulary
 
-Copilot in SharePoint (formerly called Knowledge Agent) can suggest schemas and autofill columns. The Microsoft blog cited above notes that people still need to validate the vocabulary, schema and classifications [12]. Use AI to fill columns at scale. Do not let it invent your content types. Autofill and document processing licensing are covered in the [unit 12 article](https://www.m365.fm/learn/course/m365-administration-professional/sharepoint-premium-document-processing/).
+Copilot in SharePoint (formerly called Knowledge Agent) can suggest metadata columns and autofill them from file content. Microsoft tells you to "review the suggested columns and the associated metadata to make sure they're appropriate for your content" and to test the instruction on a few files first [13]. Use AI to fill columns at scale. Do not let it invent your content types. Autofill and document processing licensing are covered in the [unit 12 article](https://www.m365.fm/learn/course/m365-administration-professional/sharepoint-premium-document-processing/).
 
 ## Protection: container labels versus file labels
 
@@ -239,7 +239,7 @@ Do not try to fix the whole tenant at once. Pick one area where Copilot answers 
 
 ### A second, smaller case: Business Premium
 
-A 90-person consultancy on Microsoft 365 Business Premium wants the same result. It can do steps 1 to 4, 6, 7, 8, 10 and 11 of the plan. It cannot use default library labels, because Business Premium is not on the licensing list for that feature [10]. Instead, it asks proposal authors to apply the label manually and keeps proposals in one site with a Confidential container label. If it buys at least one Microsoft Copilot license, SAM readiness features become available [9].
+A 90-person consultancy on Microsoft 365 Business Premium wants the same result. It can do steps 1 to 4, 6, 7, 8, 10 and 11 of the plan. It cannot use default library labels, because Business Premium is not on the licensing list for that feature [10]. Instead, it asks proposal authors to apply the label manually and keeps proposals in one site with a Confidential container label. If it buys a Microsoft Copilot license, it should check in the SharePoint admin center whether the SAM features appear, because Business Premium is not among the base licenses Microsoft lists for SAM (see unit 11) [9].
 
 ## A grounding checklist
 
@@ -304,7 +304,7 @@ As of December 2026, an E5-level license: Microsoft 365 E5/A5/G5, Office 365 E5/
 
 ### Will Copilot show content from archived SharePoint sites?
 
-Microsoft states that "Copilot isn't trained on archived content" and recommends Microsoft 365 Archive for inactive sites as part of Copilot readiness [8].
+No. Users cannot reach archived sites until an admin reactivates them, so Copilot cannot ground answers on them. Microsoft recommends Microsoft 365 Archive for inactive sites as part of Copilot readiness [8].
 
 ### How do I know if my information architecture work improved Copilot?
 
@@ -333,7 +333,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 
 1. Information architecture in modern SharePoint (last updated June 25, 2026). Microsoft Learn. https://learn.microsoft.com/sharepoint/information-architecture-modern-experience (S)
 2. Create a hub site in SharePoint (last updated June 24, 2026). Microsoft Learn. https://learn.microsoft.com/sharepoint/create-hub-site (S)
-3. Optimize SharePoint content (Employee Self-Service agent deployment guidance; last updated November 3, 2026). Microsoft Learn. https://learn.microsoft.com/microsoft-365/copilot/employee-self-service/optimization-sharepoint (S)
+3. Optimizing SharePoint content for Employee Self-Service agents (last updated November 3, 2026). Microsoft Learn. https://learn.microsoft.com/microsoft-365/copilot/employee-self-service/optimization-sharepoint (S)
 4. Use sensitivity labels to protect content in Microsoft Teams, Microsoft 365 groups, and SharePoint sites (last updated May 7, 2026). Microsoft Learn (Purview). https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites (S)
 5. Configure a default sensitivity label for a SharePoint document library (last updated November 23, 2026). Microsoft Learn (Purview). https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-default-label (S)
 6. Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat (last updated May 1, 2026). Microsoft Learn (Purview). https://learn.microsoft.com/en-us/purview/ai-m365-copilot (S)
@@ -342,18 +342,19 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 9. SharePoint Advanced Management licensing (last updated August 18, 2026). Microsoft Learn. https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-licensing (S)
 10. Microsoft Purview service description (licensing guidance; last updated November 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description (S)
 11. Updates to SharePoint home sites (SharePoint app in Teams; last updated November 2, 2026). Microsoft Learn. https://learn.microsoft.com/sharepoint/homesitesimprovements (S)
-12. SharePoint is becoming the knowledge platform for Copilot (published October 28, 2026). Microsoft Tech Community, Microsoft Mission Critical Blog. https://techcommunity.microsoft.com/blog/microsoftmissioncriticalblog/sharepoint-is-becoming-the-knowledge-platform-for-copilot/4568483 (S)
+12. Microsoft 365 roadmap item 516044: Metadata understanding support for queries scoped to SharePoint document libraries or folders (status Launched, GA November CY2025; last updated September 16, 2026). Microsoft 365 roadmap. https://www.microsoft.com/microsoft-365/roadmap?id=516044 (S, text read via the mc.merill.net roadmap mirror because the Microsoft page renders client-side)
+13. Create autofill columns (last updated September 25, 2026). Microsoft Learn. https://learn.microsoft.com/sharepoint/knowledge-agent-organize-files (S)
 
 Competitor pages read for the competitive analysis (not cited in the article): epcgroup.net "SharePoint information architecture before Copilot 2026" (S).
 
 # Editorial notes
 
 - Course: M365 Administration Professional (`m365-administration-professional`), unit 13 "Information architecture for Copilot". Videos: wLz028kf3Ys "Why AI Cannot Fix Your SharePoint Sprawl and How Governance, IA, and Labels Make Copilot Trustworthy" (40:58; advice current; hallucination numbers and retention tiers are illustrations and course advice) and _UlUwPDKVXA "Stop Feeding Copilot Lies: The Information Architecture Blueprint for Microsoft 365 Search and Copilot" (35:27; "Viva Connections" now SharePoint app in Teams [11]; "SharePoint Premium classifiers" now document processing, see unit 12; "80% fewer duplicate uploads" is illustrative). Both flagged in the text.
-- The second video also mentions result types that demote drafts. Result types are a classic search feature; not covered in the text and not verified. An editor may want to add a flag after watching the chapter.
+- The second video also mentions result types that demote drafts. Result types are a classic SharePoint search feature and are not used by modern search or Copilot; deliberately left out of the text (Round A).
 - Boundaries: search schema, managed properties and reindexing are unit 10; SAM setup is unit 11; document processing and autofill licensing are unit 12; retention and records are unit 14; Copilot permissions are unit 18. This article only links to them.
 - Deviation from `microsoft-365-governance-guide.md` (Unit 13): hub limits [2], authoring and status metadata guidance [3], default label limits (IRM, unsuitable label configurations, no inheritance from site label) [5], Copilot permission and semantic index quotes [7], SAM readiness steps incl. archive and attestation [8][9], SharePoint app in Teams rename [11]. Re-verified [1][4][5][6][10].
-- [12] is a Microsoft employee blog post, not Learn documentation. It is used only for "Copilot can use library column metadata to narrow and rank results when a request is scoped to a library or folder" and the autofill validation point. Recheck against Learn when a Learn page states it.
-- [3] is written for the Employee Self-Service agent; the article uses its general SharePoint authoring rules. Its exact page title was not captured; "Optimize SharePoint content" is descriptive.
+- [12] is a roadmap entry, not Learn documentation; it backs only the scoped-library metadata claim. No Learn page states it yet. Recheck when one does. The former Tech Community blog source was replaced in Round A.
+- [3] is written for the Employee Self-Service agent; the article uses its general SharePoint authoring rules. Exact title captured in Round A.
 - Our recommendation, not from a source: the order structure > metadata > labels, the minimal content model table, the 12-step plan, both worked examples (illustrative) and the five-test-question method.
 - Volatile: hub limits [2], default label licensing [10], SAM licensing via Copilot [9], SharePoint app in Teams branding [11]. Recheck quarterly.
 
@@ -365,3 +366,16 @@ Competitor pages read for the competitive analysis (not cited in the article): e
 - Internal links checked in repo data: course page (3x), units 4, 9, 10, 11, 12, 14, 18 (slugs from `artikel-slugs.txt`; units 11, 12, 14 and 18 are written in parallel); blog posts sharepoint-information-architecture-governance-guide, sharepoint-metadata-vs-folders-copilot-age, sensitivity-label-site-vs-file, default-sensitivity-labels-sharepoint-libraries-how-they-work (keys in `data/sidebar_related.json`); entities information-architecture, sharepoint-hub-sites, container-labels, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,242.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Replaced Tech Community blog [12] with roadmap item 516044 (scoped-library metadata, GA) and added Learn "Create autofill columns" [13] for the review-suggestions point; softened the ranking wording.
+- Fixed title of [3]. Re-checked [3] quotes and [5] (default label limits, "eligible premium subscription").
+- Result types: classic search only, kept out of the text.
+- SAM wording consistent with unit 11 (features that support Copilot).
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Prev/next links, About box, meta lengths (56/151), 7 FAQs and 2 course page links checked. No overlap with the Copilot course article on connectors; lifecycle section stays short and points to unit 11.
+- FAQ on archived sites now answers the question directly (users and Copilot cannot reach archived sites until reactivation) instead of only quoting "isn't trained".
+- Business Premium case: no longer promises SAM with a Copilot license, since Business Premium is not on Microsoft's SAM base license list (unit 11). Word count: 4,298.

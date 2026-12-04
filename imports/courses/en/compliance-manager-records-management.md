@@ -9,7 +9,7 @@
 | Search intent | Practical: "How do I track compliance in Microsoft Purview and keep records the right way, and which license do I need?" Audience: Microsoft 365 admins, compliance and records managers, consultants |
 | Secondary keywords | Purview Compliance Manager, compliance score, improvement actions, Compliance Manager premium templates, Purview records management, retention labels vs retention policies, regulatory record, disposition review, event-based retention, file plan |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,079 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,156 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -52,7 +52,7 @@ Governance is not only about who can see content. It is also about how long you 
 | Output | Assessment and compliance scores, exported evidence | Retained, locked and disposed items with audit history |
 | Owner | Compliance lead, control owners | Records manager, business owners of each label |
 
-The first video in this unit, "Microsoft Purview Compliance Manager: The Ultimate Beginner's Guide", explains assessments, improvement actions and the compliance score with the shared responsibility model. The second, "Microsoft Purview Records Management Simply Explained", walks through retention labels as the rulebook, record declaration, disposition review and audit history. Both match current Microsoft documentation in substance. One statement in the first video could not be confirmed: that premium template licenses are "usually valid for about a year". Microsoft's template page says premium regulations "may be purchased" and that some agreements include three for free [6]. Check terms with your licensing partner.
+The first video in this unit, "Microsoft Purview Compliance Manager: The Ultimate Beginner's Guide", explains assessments, improvement actions and the compliance score with the shared responsibility model. The second, "Microsoft Purview Records Management Simply Explained", walks through retention labels as the rulebook, record declaration, disposition review and audit history. Both match current Microsoft documentation in substance. One statement in the first video could not be confirmed: that premium template licenses are "usually valid for about a year". Microsoft's template page says premium regulations "may be purchased" and that some agreements include three for free, but names no term or validity period [6]. Check terms with your licensing partner.
 
 ## Compliance Manager in practice
 
@@ -267,9 +267,9 @@ This table is the reason many "records management" projects stall on E3. Plan th
 
 **Records management.**
 
-1. Retention label "Customer contract, 7 years after end": retain for seven years, start on the event type "Contract end", then start disposition review. Mark items as a record so signed contracts cannot be edited or deleted [8].
-2. The label is set as the default on the "Signed contracts" library of the Sales site, so every new contract is labeled [7].
-3. When a contract ends, the records manager creates a "Contract end" event matching the contract ID column. The seven-year clock starts.
+1. Retention label "Customer contract, 7 years after end": under **Define the period**, retain for seven years, and in **When should the period begin?** select **Create new event type** and name it "Contract end" [14]. At the end, start disposition review. Mark items as a record so signed contracts cannot be edited or deleted [8].
+2. The label is set as the default on the "Signed contracts" library of the Sales site, so every new contract is labeled [7]. Each contract gets its contract number in the **Asset ID** property (ComplianceAssetID in search) [14].
+3. When a contract ends, the records manager goes to **Records management > Events**, selects **+ Create**, picks the "Contract end" event type, enters the contract's asset ID and sets the event date to the contract end date [14]. The seven-year clock starts on that date; the date can take up to seven days to sync to the item [14].
 4. Disposition review has two stages: stage 1 legal (a mail-enabled security group of three people), stage 2 finance (two named users) [11]. Both groups get the Disposition Management role through the Records Management role group, and Content Explorer Content Viewer so they can read the items [11].
 
 **Proof.** After the final approval, items are deleted within 15 days [11]. The records manager exports the disposed items list and an audit log search for "Deleted file marked as a record", and uploads both as evidence to the improvement action [4][11]. The assessor marks the action Passed.
@@ -369,6 +369,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 11. Disposition of content (last updated July 22, 2026). Microsoft Learn (Purview). https://learn.microsoft.com/en-us/purview/disposition (S)
 12. Deploy Microsoft Purview data lifecycle and records management solutions (last updated February 27, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/purview/data-governance-solution (S)
 13. Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat (last updated May 1, 2026). Microsoft Learn (Purview). https://learn.microsoft.com/en-us/purview/ai-m365-copilot (S)
+14. Start retention when an event occurs (event-driven retention; last updated February 27, 2026). Microsoft Learn (Purview). https://learn.microsoft.com/en-us/purview/event-driven-retention (S)
 
 Competitor pages read for the competitive analysis (not cited in the article): Microsoft Tech Community "Microsoft Purview paint by numbers series, part 9a: Compliance Manager" (S).
 
@@ -379,7 +380,7 @@ Competitor pages read for the competitive analysis (not cited in the article): M
 - Deviation from `microsoft-365-governance-guide.md` (Unit 14): added Compliance Manager roles, testing settings, group rules, scoring table, evidence types [2][3][4][5]; template licensing incl. three free premium regulations and AI templates [6]; feature-level records licensing [7]; locked/unlocked record table and PowerShell for regulatory records [8][10]; disposition details (Content Explorer Content Viewer, auto-approval, emails) [11]; deployment order [12]. Re-verified [1][8][9][11][13].
 - The template count on [6] was counted by the fetch tool (about 365); the article uses Microsoft's own "over 360" from [1].
 - [4] has no file size limit for evidence; none stated in the article.
-- The worked example's event setup (event type "Contract end", matching by a contract ID column) is a simplified description of event-based retention; the event-driven retention article was not opened. Recheck the exact UI terms before publishing.
+- The worked example's event setup was checked against the event-driven retention page [14] in Round A (UI terms: When should the period begin?, Create new event type, Records management > Events > + Create, Asset ID / ComplianceAssetID, event date; up to seven days to sync; 1,000,000 events per tenant).
 - Our recommendation, not from a source: the two-tool comparison, the 11-step plan, the use-three-free-templates advice and both worked example variants (illustrative; date arithmetic checked).
 - Volatile: template licensing [6], records licensing [7], disposition limits [11]. Recheck quarterly.
 
@@ -391,3 +392,13 @@ Competitor pages read for the competitive analysis (not cited in the article): M
 - Internal links checked in repo data: course page (3x), units 13, 15, 16, 17, 18 (slugs from `artikel-slugs.txt`; written in parallel); blog posts retention-policy-vs-retention-label-sharepoint, mastering-the-disposition-review-process-in-microsoft-purview, microsoft-365-retention-vs-backup-what-every-it-manager-needs-to-know (keys in `data/sidebar_related.json`); entities compliance-manager, compliance-score, retention-labels, event-based-retention, microsoft-purview-records-management, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,079.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Worked example: event-based retention steps rewritten with the exact UI terms from the event-driven retention page, new source [14] (event type in "When should the period begin?", Asset ID, event date, up to seven days to sync).
+- Premium template validity: no term on Microsoft Learn [6][7]; text now says so, claim stays flagged as unconfirmed.
+- Re-checked records licensing table against [7] (record, event, disposition, default retention label: E5-level). No other changes.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Prev/next links, About box, meta lengths (52/152), 7 FAQs and 2 course page links checked. Retention vs backup stays a one-line pointer to unit 16. No changes needed. Word count: 4,156.

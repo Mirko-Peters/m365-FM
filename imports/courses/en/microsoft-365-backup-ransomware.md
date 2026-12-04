@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "Does Microsoft back up my Microsoft 365 data, can ransomware wipe SharePoint version history, and what do I need so I can restore after an attack?" Secondary: commercial investigation (what Microsoft 365 Backup costs). Audience: Microsoft 365 and SharePoint admins, security teams, IT leads |
 | Secondary keywords | does Microsoft back up Microsoft 365 data, Microsoft 365 Backup pricing, SharePoint version history ransomware, 500 version limit, version history limits PowerShell, Set-SPOTenant EnableAutoExpirationVersionTrim, OneDrive Files Restore, recycle bin 93 days, restore SharePoint site point in time, Microsoft Graph Data Connect, SharePoint permissions dataset |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 3,809 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 3,867 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -163,7 +163,7 @@ Other points from the same page [1]:
 
 ### Estimating cost
 
-The price is per GB of protected data per month, and restores are free [1]. A worked estimate: 4 TB of SharePoint and OneDrive data plus 2 TB of mailboxes is 6,000 GB. At $0.15 per GB, that is $900 per month or $10,800 per year as of December 2026. Protect what you cannot lose first: finance, legal, project sites, executive mailboxes and OneDrive accounts of key roles. You can add more later.
+The price is per GB of protected data per month, and restores are free [1]. **Illustrative example only** (our own numbers at the list price, before taxes, discounts or data growth): 4 TB of SharePoint and OneDrive data plus 2 TB of mailboxes is 6,000 GB. At $0.15 per GB, that is $900 per month or $10,800 per year as of December 2026. Check your own protected volume and price in the Microsoft 365 admin center. Protect what you cannot lose first: finance, legal, project sites, executive mailboxes and OneDrive accounts of key roles. You can add more later.
 
 ## In-tenant backup and the identity question
 
@@ -175,7 +175,7 @@ Whatever you choose, protect the recovery chain:
 
 - Assign the Microsoft 365 Backup admin role to a small group, separate from daily admin accounts.
 - Require phishing-resistant MFA and strict Conditional Access for those accounts (see [unit 4 on Conditional Access](https://www.m365.fm/learn/course/m365-administration-professional/conditional-access-sign-in-troubleshooting/)).
-- Alert on backup policy changes and offboarding attempts.
+- Turn on the multi-admin email notification, which alerts a preset group of admins "if a potentially harmful action is taken on the Backup tool" [1], and alert on backup policy changes and offboarding attempts.
 - Keep at least one break-glass account that is excluded from automation and stored offline.
 
 ## A restore runbook
@@ -223,7 +223,7 @@ Microsoft Graph Data Connect (MGDC) takes another route. It "provides secure, sc
 | SharePointFiles_v1 | Information about SharePoint files |
 | SharePointFileActions_v1 | SharePoint file actions |
 
-The permissions dataset covers OneDrive and SharePoint permissions "granted directly or through sharing links", per scope from site to file, with the role (Read, Contribute, Full Control), the link scope (specific people, organization, anyone) and every recipient [9]. That is the raw material for oversharing reports when Microsoft's data access governance reports are not enough.
+The permissions dataset includes "sharing links and permissions granted to sites, lists, folders and files", with the role (for example Read, Contribute, Full Control), the link scope (for example specific people or anyone) and every recipient, including internal and external users and groups [9]. That is the raw material for oversharing reports when Microsoft's data access governance reports are not enough.
 
 ### Setup outline
 
@@ -325,7 +325,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 6. Microsoft Services Agreement (published July 30, 2026; effective September 30, 2026). Microsoft. https://www.microsoft.com/en-GB/servicesagreement (S)
 7. Microsoft Graph Data Connect overview (last updated November 7, 2024). Microsoft Learn. https://learn.microsoft.com/en-us/graph/data-connect-concept-overview (S)
 8. Datasets, regions, and sinks supported by Microsoft Graph Data Connect (last updated November 7, 2024). Microsoft Learn. https://learn.microsoft.com/en-us/graph/data-connect-datasets (S)
-9. Barreto, J.: MGDC for SharePoint FAQ: What is in the Permissions dataset? (March 4, 2024; updated October 30, 2024). Microsoft Tech Community. https://techcommunity.microsoft.com/t5/microsoft-graph-data-connect-for/mgdc-for-sharepoint-faq-what-is-in-the-permissions-dataset/ba-p/4075447 (S)
+9. BasicDataSet_v0.SharePointPermissions_v1 dataset (dataset reference linked from Microsoft Learn [8]). Microsoft Graph, GitHub microsoftgraph/dataconnect-solutions. https://github.com/microsoftgraph/dataconnect-solutions/blob/main/Datasets/data-connect-dataset-sharepointpermissions.md (S)
 
 Competitor pages read for the competitive analysis (not cited in the article): spin.ai "Why native Microsoft 365 tools are not real backup" (S), veeam.com "Microsoft 365 ransomware guide" (S).
 
@@ -347,3 +347,14 @@ Competitor pages read for the competitive analysis (not cited in the article): s
 - Internal links checked in repo data: course page (3x), units 4, 9, 15, 17, 18; blog posts restore-deleted-sharepoint-files-beyond-recycle-bin, sharepoint-version-history-storage, microsoft-graph-data-connect-and-graph-permissions-explained (all `status: approved`, `publish: true`, author mirko-p); entities microsoft-365-backup, ransomware, immutable-backup, microsoft-graph-data-connect, mirko-peters (data/entities.json).
 - Word count (`wc -w`, H1 to end of conclusion): 3,809.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Re-checked [1] (November 21, 2026): $0.15 per GB per month, free restores, restore points, windows, Entra Premium preview ($0.025, 30 days), Standard 7 days, scale limits, 90-day grace, "immutable unless..." quote, file version restore still "coming soon". Added the multi-admin email notification to the recovery chain list.
+- Cost example now labelled as illustrative (list price, own numbers).
+- Re-checked cmdlets on [3][4] (Set-SPOSite -ApplyToExistingDocumentLibraries, Get-SPOSiteVersionPolicyJobProgress, PowerShell only, 24 hours) and MGDC claims on [7][8].
+- Replaced Tech Community blog [9] with Microsoft's dataset reference linked from [8]; permissions sentence reworded to its description (OneDrive not named there).
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Prev/next links (units 15 and 17), About box, meta lengths (54/145), 7 FAQs and 2 course page links checked. MGDC section points to unit 9 instead of repeating it. No changes needed. Word count: 3,867.

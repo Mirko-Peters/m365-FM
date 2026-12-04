@@ -9,7 +9,7 @@
 | Search intent | Informational and practical: "What is SharePoint Advanced Management, do I already have it, and which features do I switch on first to stop oversharing before Copilot and agents find it?" Audience: SharePoint and Microsoft 365 admins, governance leads, Copilot rollout owners |
 | Secondary keywords | SAM licensing Copilot, SharePoint Advanced Management features, Restricted Access Control, Restricted Content Discovery, block download policy SharePoint, inactive site policy, site ownership policy, site attestation, content management assessment, SharePoint Admin Agent, agent access insights, Restricted SharePoint Search retirement |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,599 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,597 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -28,7 +28,7 @@ Checked on December 4, 2026 with a web search for "SharePoint Advanced Managemen
 
 # SharePoint Advanced Management: What It Includes, Who Gets It and How to Use It Before Copilot
 
-*Updated: December 2026 · Reading time: about 17 minutes*
+*Updated: December 2026 · Reading time: about 18 minutes*
 
 > **Short answer:** SharePoint Advanced Management (SAM) is a set of governance tools in the SharePoint admin center that helps you manage content sprawl, manage the content lifecycle and prevent oversharing [1]. As of December 2026, your SharePoint admins get the SAM features that support Copilot as soon as at least one user in the tenant has a Microsoft Copilot license [2]. Use it in this order: run the content management assessment, fix ownership and inactive sites with lifecycle policies, then lock down the few sites that must stay closed with Restricted Access Control and hide the rest from Copilot with Restricted Content Discovery while owners clean up [4].
 
@@ -232,7 +232,7 @@ You can exclude Microsoft 365 groups or SharePoint groups, add read-only mode, o
 
 ## Restricted SharePoint Search: retired, replace it now
 
-Many guides from 2024 still recommend Restricted SharePoint Search: an allow list of up to 100 sites for organization-wide search and Copilot [11]. As of December 2026, Microsoft Learn says: "Restricted SharePoint Search is retiring. Starting July 31, 2026, new enablement is blocked" [11]. It points to Restricted Content Discovery for discoverability [11]. The page also says the feature "isn't a security boundary and doesn't change any permissions" [11]. It does not publish an end date for tenants that still run it [11].
+Many guides from 2024 still recommend Restricted SharePoint Search: an allow list of up to 100 sites for organization-wide search and Copilot [11]. As of December 2026, Microsoft Learn says: "Restricted SharePoint Search is retiring. Starting July 31, 2026, new enablement is blocked" [11]. It points to Restricted Content Discovery for discoverability [11]. The page also says the feature "isn't a security boundary and doesn't change any permissions" [11]. Message center post MC1395311 sets full retirement for January 31, 2027 [16].
 
 If your tenant still uses it, Microsoft's own process is: fix oversharing with SAM, apply Purview labels and DLP, then disable it with `Disable-SPORestrictedSearch` and tell agent owners that answers may change [11]. In practice, move truly sensitive sites from the allow list to RAC and large, messy sites to RCD before you switch it off.
 
@@ -246,9 +246,9 @@ Path: **Reports** > **Agent insights** > **Agent access** > **Create a report** 
 
 - It covers agents created in SharePoint, declarative agents, custom agents and other registered agents.
 - Ranges are 1, 7, 14 or 28 days. You can run a report once every 24 hours, and large tenants can wait up to 48 hours for data.
-- The portal shows the top 100 sites and the top 20 agents per site. A download can include up to 1 million rows.
+- The portal shows the top 100 sites and the top 20 agents per site. A download can include up to 1 million sites.
 - From the report you can apply RAC or RCD to a site directly.
-- It requires a SAM add-on or a Microsoft Copilot license. Without one, you enable data collection with `Start-SPOAuditDataCollectionForActivityInsights` first.
+- It requires a SAM add-on or a Microsoft Copilot license; without SAM, first run `Start-SPOAuditDataCollectionForActivityInsights`.
 
 Use the report to answer one question each month: which agents read sites that you consider sensitive? Each hit is a site to restrict or an agent to review in the [unit 20 process](https://www.m365.fm/learn/course/m365-administration-professional/agent-governance-multi-tenant/).
 
@@ -293,7 +293,7 @@ The page does not state a general availability status or list limits for the age
 | Lifecycle policy CSV scope | Up to 10,000 site URLs | [6][7] |
 | Content management assessment | 2 to 72 hours, rerun every 30 days | [5] |
 | Agent access report | 1 to 28 days, once every 24 hours, top 100 sites in the portal | [12] |
-| Restricted SharePoint Search | New enablement blocked since July 31, 2026 | [11] |
+| Restricted SharePoint Search | New enablement blocked since July 31, 2026; retires January 31, 2027 | [11][16] |
 | Microsoft 365 Archive | $0.05 per GB per month above included storage | [15] |
 
 Honest limits: SAM tells you where risk is and gives you blunt controls. It does not understand the meaning of a file. For that you need sensitivity labels and DLP, which are covered in the [unit 18 article on Copilot security and permissions](https://www.m365.fm/learn/course/m365-administration-professional/copilot-security-permissions/). Backup is covered in [unit 16 on Microsoft 365 Backup](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-backup-ransomware/).
@@ -362,7 +362,8 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 12. Monitor agent access to SharePoint and OneDrive sites (agent access insights; last updated May 13, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/insights-on-agent-access (S)
 13. SharePoint Admin Agent (last updated October 9, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/content-governance-agent (S)
 14. Get started with Copilot in SharePoint (last updated September 25, 2026). Microsoft Learn. https://learn.microsoft.com/sharepoint/knowledge-agent-get-started (S)
-15. Pay-as-you-go services and pricing (Microsoft 365 Archive price; last updated June 1, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/documentprocessing/syntex-pay-as-you-go-services?view=o365-worldwide (S)
+15. Pricing model for Microsoft 365 Archive (last updated October 22, 2026). Microsoft Learn. https://learn.microsoft.com/microsoft-365/archive/archive-pricing (S)
+16. MC1395311: Microsoft SharePoint Online: Retirement of Restricted SharePoint Search (published June 18, 2026). Microsoft 365 message center, Microsoft 365 admin center > Health > Message center (sign-in required). No public Microsoft Learn page states the 2027 dates yet; same source as unit 10.
 
 Competitor pages read for the competitive analysis (not cited in the article): softwareone.com "Five SharePoint Advanced Management features you should be using" (S). The techcommunity.microsoft.com healthcare blog on SAM returned only metadata and was not used.
 
@@ -372,7 +373,7 @@ Competitor pages read for the competitive analysis (not cited in the article): s
 - Boundaries: DAG reports and site access reviews in depth are unit 9; Copilot in SharePoint autofill is unit 12; labels and IA are unit 13; Purview DLP for Copilot is unit 18; agent registry and Agent 365 are unit 20. This article links to them.
 - Deviation from the governance guide (Unit 11): added prerequisites page with E7 route and the new SharePoint Advanced Management Administrator role [3], content management assessment details [5], lifecycle policy enforcement mechanics [6][7], block download cmdlets [10], agent access report [12], SharePoint Admin Agent [13]. Re-verified RAC, RCD, RSS and licensing facts [2][8][9][11].
 - Our recommendation, not from a source: the four baseline numbers, the decision table wording, the RSS replacement order, both worked examples (illustrative numbers).
-- Open: whether Copilot Business counts as "Microsoft Copilot license" for SAM [2][3] (no SKU named; text tells readers to check the admin center). SAM Plan 1 add-on price not on Microsoft Learn. RSS end date for existing tenants not published [11]. Several pages show metadata dates newer than the footer date; footer dates used.
+- Open: whether Copilot Business counts as "Microsoft Copilot license" for SAM [2][3] (no SKU named; text tells readers to check the admin center). SAM Plan 1 add-on price not on Microsoft Learn. RSS full retirement (January 31, 2027) only in MC1395311 [16], not on Learn [11]; consistent with unit 10. Several pages show metadata dates newer than the footer date; footer dates used.
 - Volatile: SAM licensing [2][3], RCD latency [9], RSS status [11], agent report limits [12], Archive price [15]. Recheck quarterly.
 
 ## Review log
@@ -383,3 +384,16 @@ Competitor pages read for the competitive analysis (not cited in the article): s
 - Word count (`wc -w`, H1 to end of conclusion): 4,599. Trimmed from 5,207 in the first pass.
 - Internal links checked in repo data: course page (3x), units 9, 10, 12, 13, 16, 18, 20 (slugs from artikel-slugs.txt); blog keys sharepoint-restricted-access-control-guide, restricted-content-discovery-sharepoint-guide, sharepoint-inactive-site-policy, why-copilot-turns-oversharing-into-an-urgent-problem (data/sidebar_related.json); entities sharepoint-advanced-management, oversharing, sharepoint-admin-agent, mirko-peters (data/entities.json).
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Re-opened [2][3][9][11][12] and the Archive pricing page. Licensing confirmed: Learn names only "Microsoft Copilot" (WW, GCC, GCC-H, DoD), no Copilot Business SKU and no Plan 1 price on Microsoft pages (reseller list prices not cited). Text unchanged; it already tells readers to check the admin center and price list.
+- Restricted SharePoint Search: added full retirement on January 31, 2027 from MC1395311 [16] in the body and limits table, consistent with unit 10. Learn [11] still shows only the July 31, 2026 enablement block.
+- Agent access [12]: download limit is 1 million sites, not rows; data collection is needed without a SAM license. Fixed.
+- [15] replaced with the Archive pricing page, which states $0.05/GB/month and that it is charged only when archived plus active storage exceeds the tenant quota.
+- RCD path, cmdlets, 500,000-item latency, prerequisites and roles confirmed. Word count (`wc -w`, H1 to end of conclusion): 4,597.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Prev/next links (units 10 and 12), About box, meta title (48) and description (146), 6 FAQs and 2 course page links checked; no overlap with unit 9 (DAG reports are only referenced).
+- Reading time corrected to about 18 minutes for 4,597 words, in line with unit 1. No text added. Word count unchanged: 4,597.

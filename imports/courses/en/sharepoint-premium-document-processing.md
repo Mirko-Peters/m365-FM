@@ -9,7 +9,7 @@
 | Search intent | Practical and commercial investigation: "What is left of SharePoint Premium and Syntex, how do I set up document processing, what does it cost per document, and how does it relate to Copilot in SharePoint?" Audience: Microsoft 365 and SharePoint admins, records and content managers, IT budget owners |
 | Secondary keywords | Syntex rename, document processing for Microsoft 365, SharePoint autofill columns, pay-as-you-go document processing pricing, prebuilt invoice model SharePoint, unstructured document processing, taxonomy tagging, content assembly, document translation SharePoint, Copilot in SharePoint autofill, Copilot Credits SharePoint |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 3,901 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 3,926 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -49,12 +49,12 @@ The naming is the first source of confusion, so start there. As the first video 
 | Former part of SharePoint Premium | What it is called and how it is licensed now |
 |---|---|
 | Pay-as-you-go AI services (autofill, models, OCR, translation, eSignature, content assembly, tagging) | "Document processing services", billed per use through Azure [1][4] |
-| SharePoint Advanced Management (oversharing reports, lifecycle policies, RAC, RCD) | Included when at least one Microsoft Copilot license is assigned, or as the SAM Plan 1 add-on [12] |
+| SharePoint Advanced Management (oversharing reports, lifecycle policies, RAC, RCD) | Copilot-related SAM features included when at least one Microsoft Copilot license is assigned; restricted site creation by apps needs the SAM Plan 1 add-on [12] |
 | AI features inside libraries for Copilot users | Copilot in SharePoint: everyday features in the Copilot license, advanced work in Copilot Credits [8] |
 
 The overview page on Microsoft Learn says: "The pay-as-you-go services previously offered under Microsoft Syntex are now referred to as document processing services. The features and functionality of these services remain unchanged" [1]. The Microsoft Learn overview does not mention SharePoint Premium at all [1].
 
-Both videos of this unit use the old name. "SharePoint Premium (Syntex): Document Processing, Governance, Copilot" explains the idea with a useful picture: content experiences as the brain, processing as the muscles, governance as the doorman. The picture still works. Its licensing chapter does not; treat it as historical. The video also mentions content experiences such as a business documents app and document portals; we could not find these on the current document processing pages, so check your tenant before you plan around them. "SharePoint Premium: AI-Ready Content for Copilot" builds three scenarios: an unstructured model for invoices and receipts, a freeform model with taxonomy tagging for contracts, and image tagging with content assembly. Those models still exist. Its licensing and prerequisites chapter is outdated, and its governance part (Restricted Access Control, restricted content discovery) is now covered in [unit 11 on SharePoint Advanced Management](https://www.m365.fm/learn/course/m365-administration-professional/sharepoint-advanced-management/).
+Both videos of this unit use the old name. "SharePoint Premium (Syntex): Document Processing, Governance, Copilot" explains the idea with a useful picture: content experiences as the brain, processing as the muscles, governance as the doorman. The picture still works. Its licensing chapter does not; treat it as historical. The video also mentions content experiences such as a Business Documents app in Teams and a Document Portal for external parties. Microsoft announced both with SharePoint Premium in November 2023 [13], but we could not find them on the current document processing pages, so check your tenant before you plan around them. "SharePoint Premium: AI-Ready Content for Copilot" builds three scenarios: an unstructured model for invoices and receipts, a freeform model with taxonomy tagging for contracts, and image tagging with content assembly. Those models still exist. Its licensing and prerequisites chapter is outdated, and its governance part (Restricted Access Control, restricted content discovery) is now covered in [unit 11 on SharePoint Advanced Management](https://www.m365.fm/learn/course/m365-administration-professional/sharepoint-advanced-management/).
 
 ## The document processing services at a glance
 
@@ -189,7 +189,7 @@ Since Copilot in SharePoint started its general availability rollout on Septembe
 | How you set it up | Admin center service settings per site [2] | Library > Copilot in SharePoint > **Create autofill columns** [7] |
 | Billing | $0.005 per page [4] | Everyday autofill included in the Copilot license; real-time or advanced autofill uses Copilot Credits [7][8] |
 | New files from users without Copilot | Charged per page | Processed and covered by the Copilot license; not charged at the pay-as-you-go rate [7] |
-| Limits | 10 columns, 65 pages, no encrypted files [6] | Same column and size limits; initial setup processes up to 20 files; only English files are processed [7] |
+| Limits | 10 columns, 65 pages, no encrypted files [6] | Column suggestions from up to 20 recent files; only English files are processed [7] |
 
 In Copilot in SharePoint, the AI analyzes up to 20 recent files and suggests columns. You can test on up to 10 files, then save and apply [7]. New uploads are processed automatically, even when the uploader has no Copilot license [7]. Advanced autofill uses Copilot Credits and needs usage-based billing: an admin creates a spending policy in the Microsoft 365 admin center under **Copilot** > **Cost management** and selects **Advanced work in SharePoint**, and a site admin turns it on under **Settings** > **Site AI** [7][8]. If credits run out, autofill falls back to the capacity included with each user's Copilot license [7].
 
@@ -219,7 +219,7 @@ Document processing is one way to add that metadata at scale. It is not a replac
 
 **Situation.** HR publishes 40 policies of about 25,000 characters each and needs German and French versions, updated twice a year.
 
-**Cost.** 40 × 25,000 = 1,000,000 characters per language. Two languages are 2 million characters. At $15 per million characters, one full run costs $30 [4]. The included capacity of 1 million characters per month covers half of a run until the end of December 2026 [5].
+**Cost.** 40 × 25,000 = 1,000,000 characters per language. Two languages are 2 million characters. At $15 per million characters, one full run costs $30 [4]. The included capacity of 1 million characters per month covers half of a run, but only in December 2026, the last month of the promotion [5].
 
 **Controls.** The translated copy keeps the format [1], but HR legal still reviews each translation before it is published. Translation status appears in the same processing status panel as autofill [10].
 
@@ -333,6 +333,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 10. Monitor the activity status of files processed for autofill and translation (last updated August 4, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/documentprocessing/processing-status-ai (S)
 11. Information architecture in modern SharePoint (last updated June 25, 2026). Microsoft Learn. https://learn.microsoft.com/sharepoint/information-architecture-modern-experience (S)
 12. SharePoint Advanced Management licensing (last updated August 18, 2026). Microsoft Learn. https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-licensing (S)
+13. Introducing SharePoint Premium: the future of AI-powered content management and experiences (November 15, 2023). Microsoft Tech Community, SharePoint blog. https://techcommunity.microsoft.com/blog/spblog/introducing-sharepoint-premium-%E2%80%93-the-future-of-ai-powered-content-management-and/3981076 (S)
 
 Competitor pages read for the competitive analysis (not cited in the article): inogic.com "Modernizing Document Management in SharePoint with Autofill Columns" (S).
 
@@ -354,3 +355,17 @@ Competitor pages read for the competitive analysis (not cited in the article): i
 - Internal links checked in repo data: course page (3x), units 11, 13, 17 (slugs from artikel-slugs.txt); blog keys mastering-the-three-pillars-of-sharepoint-premium-brain-muscle-and-bouncer, sharepoint-metadata-vs-folders-copilot-age, mastering-enterprise-rag-why-metadata-is-the-secret-to-better-ai-answers (data/sidebar_related.json); entities sharepoint-premium, sharepoint-autofill-columns, intelligent-document-processing, mirko-peters (data/entities.json).
 - Word count (`wc -w`, H1 to end of conclusion): 3,901.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Free capacity conflict re-checked: autofill overview [6] (footer April 23, 2026) still says "through June 2026"; promotion page [5] (July 15, 2026) says "through December 2026" and lists the same capacity table. Text keeps [5] and names the conflict; December 2026 is the offer's last month.
+- All ten prices, the "whether or not" billing rule and the AI Builder note confirmed on [4]. Naming quote [1] confirmed.
+- Business Documents app and Document Portal: sourced to the November 2023 SharePoint Premium announcement [13]; not found on current Learn pages, flag kept.
+- SAM row in the naming table aligned with unit 11 and [12]: Copilot gives the Copilot-related features, restricted site creation by apps needs Plan 1.
+- Copilot in SharePoint comparison: "same column and size limits" removed (not stated in [7]); GA date, billing, Credits fallback, Site AI and unsupported clouds confirmed [7][8].
+- Word count (`wc -w`, H1 to end of conclusion): 3,921.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Prev/next links, About box, meta lengths (50/151), 7 FAQs and 2 course page links checked. SAM is only mapped in one table row and points to unit 11.
+- Translation example: the free capacity now only applies in December 2026, so the sentence says so. Word count: 3,926.

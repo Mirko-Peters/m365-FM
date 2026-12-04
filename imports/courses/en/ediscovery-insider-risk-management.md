@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "How do I set up eDiscovery cases and legal holds in the new Purview experience, how do I find Copilot data for a legal matter, and how do I start insider risk management without breaking privacy rules?" Audience: Microsoft 365 admins, compliance admins, legal and HR partners who work with IT |
 | Secondary keywords | Purview eDiscovery legal hold, eDiscovery hold policy, new eDiscovery experience, eDiscovery standard vs premium, search Copilot prompts eDiscovery, Copilot activity item class, insider risk management policy templates, Risky AI usage policy, Risky Agents policy, insider risk pseudonymization, insider risk licensing |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,521 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,546 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -57,7 +57,7 @@ The first video in this unit, "Microsoft Purview eDiscovery: The Ultimate Beginn
 
 ## What changed in the new eDiscovery experience
 
-If you learned eDiscovery in the old compliance portal, several terms moved. Microsoft Learn lists the main changes [1]:
+If you learned eDiscovery in the old compliance portal, several terms moved. Microsoft retired all classic eDiscovery experiences, including classic Content Search, classic eDiscovery (Standard) and classic eDiscovery (Premium), on August 31, 2025 [9]. Microsoft Learn lists the main changes [1]:
 
 | Before | Now (as of December 2026) |
 |---|---|
@@ -282,7 +282,7 @@ Note every problem you hit: a missing role, a site without a title, a chat that 
 | Holding a group but not members' mailboxes | Chats and files in personal locations are not preserved [2] | Add each custodian's mailbox and OneDrive |
 | Assuming the hold is instant | It can take up to 24 hours [2] | Hold first, notify later |
 | Licensing only the investigator for premium | Both data subject and admin need the license [5] | Check licenses of custodians before you rely on premium |
-| Deleting Copilot data while a hold is active | Data is retained and the deletion fails silently [3] | Remove and record holds first, reapply afterwards |
+| Deleting Copilot data while a hold is active | The held data is kept, so the deletion has no effect [3] | Remove and record holds first, reapply afterwards |
 | Switching off pseudonymization | Loses trust with HR and the works council [6] | Keep it on; define a reveal process |
 | Turning on every indicator | Alert flood, privacy concerns [6] | Opt in to the indicators each policy needs |
 | Creating Risky AI usage without the browser extension | The policy has no browsing signals [7] | Deploy the Edge or Chrome extension first |
@@ -358,6 +358,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 6. Microsoft Purview Insider Risk Management and Communication Compliance privacy guide (last updated August 20, 2025). Microsoft Learn. https://learn.microsoft.com/purview/insider-risk-solution-privacy (S)
 7. Insider risk management policy templates (last updated November 21, 2025). Microsoft Learn (Purview). https://learn.microsoft.com/purview/insider-risk-management-policy-templates (S)
 8. Overview of version history limits for document libraries and OneDrive (last updated April 10, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/document-library-version-history-limits (S)
+9. Retirement of legacy eDiscovery tools (retirement notice; last updated February 12, 2025). Microsoft Learn (Purview). https://learn.microsoft.com/en-us/purview/ediscovery-legacy-retirement (S)
 
 Competitor pages read for the competitive analysis (not cited in the article): alwaysbeyond.com "Microsoft Purview eDiscovery: A Guide for IT Admins" (S), kloudvin.com "Deploying Microsoft Purview Insider Risk Management" (S).
 
@@ -379,3 +380,13 @@ Competitor pages read for the competitive analysis (not cited in the article): a
 - Internal links checked in repo data: course page (3x), units 14, 16, 18; blog posts what-is-ediscovery-in-microsoft-purview-cases-holds-export, ediscovery-hold-sharepoint-site, ediscovery-premium-indexing-and-teams-conversation-exports-purview, preservation-hold-library-sharepoint, audit-insider-risk-policies-departing-user-data-theft, purview-insider-risk-trainable-classifiers-retention-basics (all `status: approved`, `publish: true`, author mirko-p); entities ediscovery, ediscovery-review-sets, insider-risk-management, mirko-peters (data/entities.json).
 - Word count (`wc -w`, H1 to end of conclusion): 4,521.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Added the retirement of all classic eDiscovery experiences on August 31, 2025, new source [9].
+- Re-checked [1] (standard vs premium table, premium licenses, preview features, quotes), [7] (12 templates; Risky AI usage not labeled preview; Risky Agents, Risky browser usage, Patient data misuse in preview; Risky Agents applied by default) and [5] (eDiscovery standard in E3, premium both-users rule, IRM entitlements). No other corrections needed.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Prev/next links, About box, meta lengths (52/150), 7 FAQs and 2 course page links checked.
+- Common mistakes: removed the unsupported claim that Copilot deletion "fails silently"; now says held data is kept. Word count: 4,546.
