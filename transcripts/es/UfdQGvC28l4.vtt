@@ -1,0 +1,2227 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:06.160
+Bienvenido al podcast de M365FM, donde exploramos las personas, las ideas y las tecnologías que están dando forma al futuro del trabajo.
+
+00:00:06.980 --> 00:00:15.600
+Al abrir el lenguaje de consulta que hace que el ruido sea útil, tu equipo puede recopilar cada alerta, cada clic, cada señal del dispositivo y aún así perderse el cambio que requería una respuesta.
+
+00:00:16.560 --> 00:00:20.120
+Los datos siguen llegando, pero terminan como ruido porque nadie puede hacerles una pregunta clara.
+
+00:00:20.740 --> 00:00:24.820
+La mayoría de las personas cree que KQL es difícil porque no es SQL, pero la verdadera atención aquí es más simple.
+
+00:00:25.260 --> 00:00:29.320
+Los datos de eventos se mueren a través del tiempo y seguimos intentando tratarlos como una tabla de negocios.
+
+00:00:29.320 --> 00:00:35.360
+Bienvenido al podcast de M365FM, donde exploramos las personas, las ideas y las tecnologías que están dando forma al futuro del trabajo.
+
+00:00:36.100 --> 00:00:41.460
+Las bases de datos KQL en Fabric proporcionan esos datos en movimiento, un lugar donde aterrizar y KQL los convierte en respuestas.
+
+00:00:42.080 --> 00:00:43.840
+Entonces, primero, ¿dónde residen realmente todos estos datos?
+
+00:00:44.380 --> 00:00:46.740
+Casa de eventos, base de datos KQL y tablas.
+
+00:00:47.200 --> 00:00:50.180
+Dentro de un espacio de trabajo de Fabric, el primer objeto que encontrarás es una casa de eventos.
+
+00:00:50.180 --> 00:00:54.820
+Es el edificio donde se realiza el trabajo con datos en tiempo real, pero no contiene una pila gigante de datos en sí.
+
+00:00:55.260 --> 00:00:59.680
+En cambio, contiene bases de datos KQL y esas bases de datos contienen las tablas donde se encuentran los eventos.
+
+00:01:00.000 --> 00:01:02.840
+La estructura es simple, lo que ayuda cuando los nombres empiezan a sonar similares.
+
+00:01:03.700 --> 00:01:09.660
+Un espacio de trabajo de Fabric puede contener varias casas de eventos y cada casa de eventos puede contener varias bases de datos KQL.
+
+00:01:10.600 --> 00:01:13.020
+Luego, cada base de datos KQL puede contener varias tablas.
+
+00:01:13.020 --> 00:01:19.020
+Eso te permite separar los datos por equipo, carga de trabajo o propósitos sin volcar cada registro, métrica y evento en un lugar abarrotado.
+
+00:01:20.340 --> 00:01:24.840
+Supongamos que tu organización ejecuta una aplicación para clientes, una operación de almacén y una flota de dispositivos conectados.
+
+00:01:25.180 --> 00:01:30.140
+Podrías guardar los eventos de la aplicación en una base de datos, las lecturas de los dispositivos en otra y los eventos operativos en la tercera.
+
+00:01:30.500 --> 00:01:36.740
+Cada tabla contiene un tipo de registro, solicitudes de aplicaciones, lectura de temperatura, listas de página o inicios de sesión fallidos.
+
+00:01:37.180 --> 00:01:42.100
+Una tabla en una base de datos KQL describe eventos y cada fila registra algo que sucedió.
+
+00:01:43.020 --> 00:01:47.560
+Podría incluir una marca de tiempo, una de dispositivo, una de usuario, un código de estado, una ubicación o un mensaje.
+
+00:01:48.400 --> 00:01:51.360
+La marca de tiempo es importante porque te permite hacer un tipo diferente de pregunta.
+
+00:01:51.360 --> 00:01:55.640
+No solo qué pasó, sino cuándo comenzó, con qué frecuencia ocurrió y si el patrón está empeorando.
+
+00:01:56.500 --> 00:01:59.320
+Esto proviene del mundo de Azure Data Explorer, a menudo denominado ADX.
+
+00:01:59.880 --> 00:02:07.600
+KQL en Fabric utiliza la misma herencia del motor custo, pero ahora Fabric lo incorpora a una experiencia SaaS junto con el resto de tu trabajo de datos.
+
+00:02:08.440 --> 00:02:10.640
+No tienes que tratarlo como una isla separada con su propia historia.
+
+00:02:10.640 --> 00:02:15.220
+Se encuentra en Fabric, dentro de tu área de trabajo, cerca de las herramientas que tus equipos ya usan.
+
+00:02:16.100 --> 00:02:20.820
+Debajo, el motor almacena los datos por columnas en lugar de leer cada fila como lo haría un sistema de transacciones.
+
+00:02:21.300 --> 00:02:24.700
+Esto es importante cuando solo necesitas unos pocos campos, un gran volumen de registros de eventos.
+
+00:02:25.280 --> 00:02:28.720
+Si tu pregunta está relacionada con la marca de tiempo, el nombre del servicio y el código de error,
+
+00:02:28.980 --> 00:02:32.400
+el motor se centra en esas columnas en lugar de arrastrar cada detalle a través de la consulta.
+
+00:02:32.400 --> 00:02:38.300
+La compresión mantiene grandes volúmenes manejables y el almacenamiento en caché hace las consultas repetidas
+
+00:02:38.300 --> 00:02:41.700
+para que todo el sistema gestione los datos que llegan continuamente y te permite explorarlos rápidamente.
+
+00:02:42.220 --> 00:02:46.300
+No esperas a que se ejecute un proceso nocturno para poder consultar un patrón de interrupción que comenzó hace 10 minutos.
+
+00:02:46.440 --> 00:02:48.220
+También hay un hábito clave incorporado en esta estable.
+
+00:02:48.640 --> 00:02:49.440
+Son solo de anexión.
+
+00:02:49.840 --> 00:02:52.560
+Los registros nuevos llegan y los antiguos suelen permanecer como estaban.
+
+00:02:52.860 --> 00:02:55.340
+Eso se ajusta a los registros y la telemetría porque ya se produjo un evento.
+
+00:02:55.340 --> 00:02:58.740
+No editas la solicitud fallida de ayer para fingir que tuvo éxito.
+
+00:02:59.240 --> 00:03:00.900
+Añades el siguiente evento e investigas la secuencia.
+
+00:03:01.400 --> 00:03:02.640
+Ese diseño no es una limitación.
+
+00:03:03.180 --> 00:03:07.520
+Permite que la base de datos se centre en la ingesta y el análisis rápidos en un amplio historial de eventos.
+
+00:03:08.160 --> 00:03:10.860
+El objetivo no es ejecutar todos los procesos empresariales dentro de KQL.
+
+00:03:11.320 --> 00:03:13.520
+El objetivo es plantear preguntas claras sobre los datos en movimiento.
+
+00:03:14.280 --> 00:03:17.360
+El almacenamiento rápido solo ayuda cuando coincide con la pregunta que intentas responder.
+
+00:03:18.120 --> 00:03:20.660
+¿Cuál es el mayor error cuando KQL es la herramienta adecuada?
+
+00:03:21.300 --> 00:03:23.660
+Recurrir a KQL antes de haber formulado la pregunta correcta.
+
+00:03:23.660 --> 00:03:25.300
+Empieza por la pregunta, no por el nombre del club.
+
+00:03:25.620 --> 00:03:26.880
+¿Qué ha cambiado? ¿Cuándo ha cambiado?
+
+00:03:27.160 --> 00:03:27.840
+¿Sigue ocurriendo?
+
+00:03:28.240 --> 00:03:30.880
+¿Y quién necesita saberlo antes de que esto se convierta en un problema del cliente,
+
+00:03:31.000 --> 00:03:33.320
+un incidente de seguridad o una llamada de soporte muy larga?
+
+00:03:33.780 --> 00:03:36.660
+KQL es adecuado cuando las respuestas se encuentran dentro de un flujo constante de ventas.
+
+00:03:37.220 --> 00:03:39.660
+Piense en inicios de sesión fallidos, errores de aplicación,
+
+00:03:39.920 --> 00:03:42.380
+clics en páginas, lectores de dispositivos, escaneos de entrega,
+
+00:03:42.500 --> 00:03:44.180
+tiempos de respuesta de servicio, contadores operativos.
+
+00:03:44.580 --> 00:03:46.040
+Cada evento parece pequeño por sí solo.
+
+00:03:46.420 --> 00:03:48.320
+Una sola solicitud fallida no le dice casi nada,
+
+00:03:48.320 --> 00:03:52.680
+pero 10.000 solicitudes fallidas del mismo servicio en una hora le dicen exactamente dónde buscar.
+
+00:03:52.680 --> 00:03:54.120
+Tomemos la seguridad como ejemplo.
+
+00:03:54.660 --> 00:03:57.580
+Su sistema de identidad registra inicios de sesión todo el día incluidos al usuario,
+
+00:03:57.740 --> 00:04:00.100
+la hora, la ubicación, el dispositivo y el resultado.
+
+00:04:00.940 --> 00:04:02.960
+Es posible que deba encontrar intentos fallidos en un punto,
+
+00:04:03.100 --> 00:04:04.500
+detectar un aumento repentino en los errores
+
+00:04:04.500 --> 00:04:06.800
+o verificar si los inicios de sesión éxitos lo siguieron.
+
+00:04:07.260 --> 00:04:10.460
+Estas son preguntas de eventos en las que la secuencia importa tanto como un registro individual.
+
+00:04:10.980 --> 00:04:12.720
+La telemetría de aplicaciones funciona de la misma manera.
+
+00:04:13.180 --> 00:04:15.960
+Cada solicitud lleva una marca de tiempo, un punto final, una duración,
+
+00:04:15.960 --> 00:04:17.340
+un código de estado y un nombre de servicio.
+
+00:04:17.340 --> 00:04:20.960
+Si los clientes se quejan de que el pago parece lento, no desea un promedio mensual.
+
+00:04:21.580 --> 00:04:23.880
+Quiere ver exactamente cuándo aumentaron los tiempos de respuesta,
+
+00:04:24.040 --> 00:04:26.900
+qué punto final lo causó y si los errores aumentaron al mismo tiempo.
+
+00:04:27.780 --> 00:04:29.660
+Aquí es donde entran en escena los datos de series temporal.
+
+00:04:30.100 --> 00:04:32.600
+Una serie temporal es simplemente una medición rastreada a lo largo del día.
+
+00:04:33.120 --> 00:04:34.440
+Temperatura de un sensor cada minuto,
+
+00:04:34.560 --> 00:04:36.720
+bicicletas disponibles en una estación cada pocos minutos,
+
+00:04:36.980 --> 00:04:38.280
+solicitudes por segundo en aplicación,
+
+00:04:38.700 --> 00:04:39.840
+eventos de ventas a lo largo del día.
+
+00:04:40.180 --> 00:04:43.000
+La marca de tiempo le da a cada número un lugar en la historia.
+
+00:04:43.580 --> 00:04:44.720
+Los registros son ligeramente diferentes.
+
+00:04:45.240 --> 00:04:47.020
+Registran acciones o eventos con más detalle.
+
+00:04:47.800 --> 00:04:49.820
+Alguien inició sesión, un servicio se reinició,
+
+00:04:50.060 --> 00:04:52.400
+un paquete no se pudo escanear, un usuario hizo clic en un botón.
+
+00:04:53.220 --> 00:04:55.780
+A menudo se comienza con los registros para investigar un evento específico
+
+00:04:55.780 --> 00:04:58.120
+y luego se agrupan a lo largo del tiempo para ver el patrón más amplio.
+
+00:04:58.440 --> 00:05:01.340
+Ese cambio en registro una tendencia es donde KQL comienza a sentirse natural.
+
+00:05:02.120 --> 00:05:02.960
+Y aquí está la trampa.
+
+00:05:03.420 --> 00:05:05.180
+Podría pensar que KQL es para cada tabla en fabric,
+
+00:05:05.300 --> 00:05:06.720
+pero está diseñado para una tarea diferente.
+
+00:05:07.080 --> 00:05:09.660
+Si su carga de trabajo cambia constantemente registros individuales,
+
+00:05:09.740 --> 00:05:12.640
+administra pedidos, actualiza saldos de cuentas o depende de reglas de transacción,
+
+00:05:12.640 --> 00:05:15.840
+una base de datos transaccional tradicional se adapta de forma más natural.
+
+00:05:16.160 --> 00:05:17.140
+Se adapta de forma más natural.
+
+00:05:17.880 --> 00:05:19.740
+KQL funciona mejor cuando los eventos llegan,
+
+00:05:19.840 --> 00:05:21.740
+quedan registrados y necesitan un análisis rápido de escala.
+
+00:05:22.640 --> 00:05:25.600
+Dentro de la inteligencia en tiempo real de Fabric, el flujo se mantiene simple.
+
+00:05:26.060 --> 00:05:29.900
+Una fuente, una aplicación, un dispositivo IoT o un servicio de Azure producen datos.
+
+00:05:30.620 --> 00:05:32.400
+Un flujo de eventos se conecta a esa fuente,
+
+00:05:32.840 --> 00:05:36.520
+aplica cambios básicos como filtros o agregaciones y luego envía el resultado.
+
+00:05:37.080 --> 00:05:39.920
+Desde allí lo enrutas a un centro de eventos y a su base de datos KQL,
+
+00:05:39.920 --> 00:05:41.280
+donde tu equipo consulta los datos.
+
+00:05:41.620 --> 00:05:43.640
+Esa ruta es importante porque separa los trabajos de forma clara.
+
+00:05:43.640 --> 00:05:46.060
+El flujo de eventos gestiona los datos en movimiento y su ruta,
+
+00:05:46.180 --> 00:05:47.500
+mientras que KQL gestiona las preguntas.
+
+00:05:48.100 --> 00:05:50.680
+Un panel muestra el resultado de un equipo que supervisa las operaciones
+
+00:05:50.680 --> 00:05:52.920
+y Activator responde cuando se cumple una condición.
+
+00:05:53.300 --> 00:05:56.300
+Imagina que un sensor de almacén informa de una temperatura por encima de su rango seguro.
+
+00:05:56.520 --> 00:05:58.120
+Un gráfico te indica que la lectura ha aumentado,
+
+00:05:58.260 --> 00:06:00.040
+pero un gráfico no envía un mensaje a la persona de War.
+
+00:06:00.040 --> 00:06:03.140
+Activator puede estar atento a esa condición y activar un correo electrónico,
+
+00:06:03.220 --> 00:06:05.340
+un mensaje de Teams o una acción de Power Automate
+
+00:06:05.340 --> 00:06:07.400
+en el momento en que los datos cruzan la línea que estableciste.
+
+00:06:07.860 --> 00:06:10.080
+La verdadera tensión aquí es la velocidad frente a la tensión.
+
+00:06:10.360 --> 00:06:12.200
+Su equipo no necesita que todos los eventos se envíen a Teams.
+
+00:06:12.740 --> 00:06:15.700
+Necesitan que el patrón de eventos que merece la acción se envíe a la persona adecuada.
+
+00:06:16.360 --> 00:06:18.520
+Una vez que tus datos llegan a una base de datos KQL,
+
+00:06:18.700 --> 00:06:20.260
+no necesitas escribir una consulta gigante.
+
+00:06:20.920 --> 00:06:22.320
+Creas la respuesta en pequeños pasos
+
+00:06:22.320 --> 00:06:24.340
+y el símbolo de la tubería mantiene sus pasos legibles.
+
+00:06:24.340 --> 00:06:27.200
+KQL sin la sobrecarga de SQL
+
+00:06:27.200 --> 00:06:29.840
+KQL parece desconocido durante unos 5 minutos,
+
+00:06:29.960 --> 00:06:30.740
+luego el patrón encaja.
+
+00:06:31.280 --> 00:06:32.400
+Empiezas con el nombre de la tabla,
+
+00:06:32.460 --> 00:06:34.340
+sin cláusula from que envuelva la consulta con palabras adicionales.
+
+00:06:35.560 --> 00:06:37.000
+Si tu tabla se llama eventos de servicio,
+
+00:06:37.100 --> 00:06:37.780
+esa es tu primera línea.
+
+00:06:38.340 --> 00:06:39.560
+Luego agregas un símbolo de la rebelión.
+
+00:06:39.880 --> 00:06:41.640
+Cada línea toma el resultado de la línea anterior
+
+00:06:41.640 --> 00:06:43.700
+y lo reduce, lo reforma o lo agrupa.
+
+00:06:44.040 --> 00:06:44.160
+Y
+
+00:06:44.160 --> 00:06:46.060
+léelo de arriba abajo.
+
+00:06:46.820 --> 00:06:48.220
+Empieza con todos los eventos de servicio,
+
+00:06:48.340 --> 00:06:50.120
+conserva solo los fallos, cuenta sus fallos por hora,
+
+00:06:50.240 --> 00:06:51.740
+clasifica los servicios con más fallos.
+
+00:06:52.540 --> 00:06:53.440
+Ese es todo el modelo mental.
+
+00:06:53.440 --> 00:06:55.720
+Cuando abras por primera vez una tabla desconocida,
+
+00:06:55.800 --> 00:06:57.200
+no intentes escribir una consulta inteligente.
+
+00:06:57.600 --> 00:06:57.920
+Úsate.
+
+00:06:59.020 --> 00:07:00.380
+Los eventos de servicio de KQL.
+
+00:07:00.880 --> 00:07:01.320
+Toman 10.
+
+00:07:01.500 --> 00:07:04.000
+Eso te da una pequeña muestra de registros.
+
+00:07:04.740 --> 00:07:06.140
+Puedes ver los nombres de las columnas,
+
+00:07:06.300 --> 00:07:08.260
+reales, el formato de fecha, los valores de estado
+
+00:07:08.260 --> 00:07:09.860
+y si los datos tienen el aspecto que esperabas.
+
+00:07:10.460 --> 00:07:11.060
+Es un informe.
+
+00:07:11.500 --> 00:07:13.560
+Es una comprobación rápida antes de empezar a tomar decisión.
+
+00:07:13.920 --> 00:07:15.060
+No es que sepas lo que estás viendo.
+
+00:07:15.400 --> 00:07:17.020
+Usa Project para conservar solo las columnas
+
+00:07:17.020 --> 00:07:17.800
+que responden a tu pregunta.
+
+00:07:18.540 --> 00:07:19.800
+Los eventos de servicio de KQL.
+
+00:07:20.040 --> 00:07:20.620
+Toman 10.
+
+00:07:20.620 --> 00:07:22.400
+Mi necesario de marca de tiempo del proyecto.
+
+00:07:22.400 --> 00:07:24.240
+Nombre del servicio, código de estado y duración.
+
+00:07:25.100 --> 00:07:27.120
+Piensa en el proyecto como si eligiera lo que dice en la pantalla.
+
+00:07:27.800 --> 00:07:28.980
+Similar a seleccionar en SQL,
+
+00:07:29.400 --> 00:07:31.380
+pero aparece más adelante en el flujo donde tiene sentido.
+
+00:07:32.120 --> 00:07:33.500
+También puede cambiar el nombre de una columna
+
+00:07:33.500 --> 00:07:34.280
+a medida que la proyecta,
+
+00:07:34.320 --> 00:07:35.780
+lo que ayuda cuando los resultados van a alguien
+
+00:07:35.780 --> 00:07:36.580
+fuera del equipo de datos.
+
+00:07:36.820 --> 00:07:38.500
+Luego viene el operador que usará constantemente.
+
+00:07:38.940 --> 00:07:39.100
+Where.
+
+00:07:40.160 --> 00:07:40.760
+Filtra filas.
+
+00:07:41.320 --> 00:07:42.920
+Eventos de servicio KQL,
+
+00:07:43.140 --> 00:07:45.220
+donde el código de estado es igual a 500 milisitres.
+
+00:07:45.720 --> 00:07:46.940
+De marca de tiempo del proyecto,
+
+00:07:47.080 --> 00:07:49.020
+nombre del servicio, código de estado y duración.
+
+00:07:49.020 --> 00:07:51.340
+Esto solicita errores del lado del servidor
+
+00:07:51.340 --> 00:07:52.340
+y descarta todo lo demás.
+
+00:07:52.680 --> 00:07:54.760
+Coloque filtros cerca de inicio de su consulta cuando pueda.
+
+00:07:55.120 --> 00:07:57.260
+Reduce los datos que fluyen a través de pasos posteriores
+
+00:07:57.260 --> 00:07:59.300
+y hace que la pregunta sea más fácil de leer para otra persona.
+
+00:07:59.680 --> 00:08:00.600
+También puede filtrar por tiempo.
+
+00:08:02.340 --> 00:08:04.100
+Eventos de servicio KQL,
+
+00:08:04.300 --> 00:08:06.020
+donde la marca de tiempo es igual a AC.
+
+00:08:06.020 --> 00:08:08.620
+24 horas donde el código de estado es igual a 500.
+
+00:08:09.620 --> 00:08:10.780
+Sea consulta tiene un propósito claro,
+
+00:08:11.100 --> 00:08:12.120
+mostrar errores del día anterior.
+
+00:08:12.740 --> 00:08:14.340
+Tenga en cuenta que puede usar más de una línea where.
+
+00:08:14.740 --> 00:08:16.600
+Combinar condiciones en una línea también funciona,
+
+00:08:16.920 --> 00:08:18.420
+pero las líneas separadas a menudo facilitan
+
+00:08:18.420 --> 00:08:20.260
+el análisis de una consulta cuando la lógica crece.
+
+00:08:20.640 --> 00:08:22.120
+A veces los datos contienen lo que necesitas,
+
+00:08:22.220 --> 00:08:23.180
+pero no en la forma que necesitas.
+
+00:08:23.680 --> 00:08:24.680
+Ahí es donde entra en juego extend.
+
+00:08:25.320 --> 00:08:27.840
+Crea una columna calculada sin cambiar la tabla de origen.
+
+00:08:28.680 --> 00:08:30.260
+Eventos de servicio KQL extend.
+
+00:08:30.480 --> 00:08:31.960
+Es error igual a código de estado booleano.
+
+00:08:32.060 --> 00:08:33.360
+500 marca de tiempo del proyecto.
+
+00:08:33.360 --> 00:08:34.180
+Nombre del servicio.
+
+00:08:34.340 --> 00:08:35.680
+Código de estado es error.
+
+00:08:35.980 --> 00:08:36.080
+No.
+
+00:08:36.780 --> 00:08:38.200
+No has editado el evento subyacet.
+
+00:08:38.660 --> 00:08:40.800
+Has creado una etiqueta temporal dentro de esta consulta.
+
+00:08:41.320 --> 00:08:43.100
+Es útil para cálculos, limpieza de texto,
+
+00:08:43.260 --> 00:08:44.440
+extracción de un valor de un mensaje
+
+00:08:44.440 --> 00:08:47.000
+o creación de una categoría que facilita la agrupación posterior.
+
+00:08:47.840 --> 00:08:49.120
+El momento en que las filas sin procesar
+
+00:08:49.120 --> 00:08:50.640
+se convierten en una respuesta suele resumir.
+
+00:08:51.480 --> 00:08:52.520
+Eventos de servicio KQL,
+
+00:08:53.060 --> 00:08:53.800
+donde marca de tiempo.
+
+00:08:54.140 --> 00:08:56.920
+Hace 24 horas donde el código de estado es 500.
+
+00:08:57.060 --> 00:08:58.860
+Resume el recuento de errores
+
+00:08:58.860 --> 00:09:00.780
+es igual al recuento de errores por nombre de servicio.
+
+00:09:00.780 --> 00:09:04.020
+En lugar de miles de solicitudes individuales,
+
+00:09:04.120 --> 00:09:05.680
+ahora obtienes una fila para cada servicio
+
+00:09:05.680 --> 00:09:06.680
+y su recuento de errores.
+
+00:09:07.900 --> 00:09:09.060
+Puedes usar recuento,
+
+00:09:09.500 --> 00:09:10.020
+ABG,
+
+00:09:10.320 --> 00:09:10.600
+mínimo,
+
+00:09:10.740 --> 00:09:14.100
+máximo y suma dentro de resumir según la pregunta.
+
+00:09:15.140 --> 00:09:16.840
+Si quieres ver primero los servicios más afectados,
+
+00:09:16.960 --> 00:09:18.360
+agrega ordenar po o usa top.
+
+00:09:19.180 --> 00:09:21.160
+Los eventos de servicio KQL,
+
+00:09:21.560 --> 00:09:23.500
+donde la marca de tiempo hace 24 horas,
+
+00:09:23.920 --> 00:09:25.520
+donde el código de estado es 500.
+
+00:09:25.940 --> 00:09:26.220
+Resumen,
+
+00:09:26.220 --> 00:09:29.320
+el recuento de errores es como recuento por nombre de servicio K,
+
+00:09:29.600 --> 00:09:30.820
+top 5 por recuento de errores,
+
+00:09:31.080 --> 00:09:31.900
+desktop ordena
+
+00:09:31.900 --> 00:09:33.340
+y limita el resultado.
+
+00:09:34.800 --> 00:09:35.760
+Ordenar porque te da más control
+
+00:09:35.760 --> 00:09:37.300
+cuando quieres ordenar la salida completa.
+
+00:09:37.880 --> 00:09:39.960
+Está explícito con ASC o desk mientras aprende.
+
+00:09:40.380 --> 00:09:41.340
+Evita el clásico momento
+
+00:09:41.340 --> 00:09:42.960
+en el que el número más pequeño llega a la cima
+
+00:09:42.960 --> 00:09:44.640
+y te hace buscar el servicio equivocado.
+
+00:09:45.460 --> 00:09:47.020
+Ahora reúne esas piezas en una investigación.
+
+00:09:47.760 --> 00:09:48.720
+El equipo de soporte informa
+
+00:09:48.720 --> 00:09:50.220
+que los clientes no pueden completar los pagos.
+
+00:09:51.000 --> 00:09:52.180
+Empiezas leyendo cada solicitud.
+
+00:09:52.640 --> 00:09:53.780
+Filtras los eventos fallidos,
+
+00:09:53.860 --> 00:09:54.380
+los agrupas
+
+00:09:54.380 --> 00:09:56.380
+y lo encuentran los servicios que producen más errores.
+
+00:09:57.360 --> 00:09:58.600
+Los eventos de servicio KQL,
+
+00:09:59.000 --> 00:10:00.620
+donde la marca de tiempo hace 6 áreas,
+
+00:10:00.840 --> 00:10:01.900
+donde el código de estado es 500.
+
+00:10:02.040 --> 00:10:02.320
+Resumen,
+
+00:10:02.720 --> 00:10:03.420
+el recuento de errores,
+
+00:10:03.920 --> 00:10:05.740
+es igual al recuento por nombre de servicio
+
+00:10:05.740 --> 00:10:06.840
+top 10
+
+00:10:06.840 --> 00:10:09.140
+por recuento de errores desk.
+
+00:10:10.720 --> 00:10:12.460
+Eso no solucionará el servicio de pago por sí solo,
+
+00:10:12.800 --> 00:10:14.340
+pero le da al equipo un lugar centrado para empezar.
+
+00:10:15.360 --> 00:10:16.820
+Eso es mejor que buscar en un muro de registro
+
+00:10:16.820 --> 00:10:18.020
+mientras los clientes siguen esperando.
+
+00:10:19.120 --> 00:10:20.060
+Si ya conoces SQL,
+
+00:10:20.480 --> 00:10:21.860
+usa esa experiencia como un puente,
+
+00:10:21.860 --> 00:10:23.560
+no como una razón para evitar que cuele.
+
+00:10:23.560 --> 00:10:25.460
+Project mapea de cerca para seleccionar
+
+00:10:25.460 --> 00:10:26.480
+donde nos sentiremos familiarizados.
+
+00:10:26.940 --> 00:10:28.420
+Summarize maneja los cálculos agrupados
+
+00:10:28.420 --> 00:10:29.840
+que normalmente escribirías con Group By
+
+00:10:29.840 --> 00:10:31.340
+y te da una muestra limitada,
+
+00:10:31.420 --> 00:10:32.840
+aunque no promete un resultado clasificado
+
+00:10:32.840 --> 00:10:33.740
+a menos que órdenes primero.
+
+00:10:34.120 --> 00:10:34.900
+A menos que órdenes primero.
+
+00:10:35.120 --> 00:10:36.440
+Fabric también puede ayudarte a traducir
+
+00:10:36.440 --> 00:10:37.320
+tus primeras consultas.
+
+00:10:37.860 --> 00:10:38.540
+El comando Explain
+
+00:10:38.540 --> 00:10:39.760
+toma una sentencia SQL
+
+00:10:39.760 --> 00:10:41.560
+y devuelve una consulta que acuele equivalente.
+
+00:10:41.560 --> 00:10:43.180
+Úsalo para prender el patrón
+
+00:10:43.180 --> 00:10:44.680
+y luego lee la salida línea por línea.
+
+00:10:45.060 --> 00:10:46.420
+No te limites a pegarla y continuar
+
+00:10:46.420 --> 00:10:47.920
+porque las tuberías muestran la lógica
+
+00:10:47.920 --> 00:10:49.220
+en el orden en que la procesa el motor.
+
+00:10:50.100 --> 00:10:52.580
+Un pequeño detalle causa muchos errores tempranos.
+
+00:10:53.240 --> 00:10:54.800
+Los nombres de columna distinguen entre mayúsculas.
+
+00:10:55.480 --> 00:10:56.640
+El nombre del servicio y nombre del servicio
+
+00:10:56.640 --> 00:10:57.200
+no son una columna.
+
+00:10:57.740 --> 00:10:58.440
+Empieza con Take,
+
+00:10:58.760 --> 00:11:00.100
+copia el nombre de la columna directamente
+
+00:11:00.100 --> 00:11:01.400
+y usa nombres que hagan que la consulta
+
+00:11:01.400 --> 00:11:02.560
+sea elegible dentro de seis semanas.
+
+00:11:03.120 --> 00:11:04.880
+El filtrado te indica qué eventos merecen atención.
+
+00:11:05.420 --> 00:11:06.780
+La siguiente pregunta es si esos eventos
+
+00:11:06.780 --> 00:11:08.040
+forman un patrón a lo largo de tiempo.
+
+00:11:08.040 --> 00:11:09.880
+Si trabajas con series temporales
+
+00:11:09.880 --> 00:11:10.760
+y datos de registro,
+
+00:11:10.820 --> 00:11:12.040
+abre cualquier conjunto de datos de eventos
+
+00:11:12.040 --> 00:11:12.820
+y lo primero que debes hacer
+
+00:11:12.820 --> 00:11:13.640
+es encontrar la marcadilla.
+
+00:11:13.920 --> 00:11:14.720
+Esa columna te indica
+
+00:11:14.720 --> 00:11:16.440
+dónde encaja cada registro en la secuencia
+
+00:11:16.440 --> 00:11:16.960
+y sin ella,
+
+00:11:17.200 --> 00:11:18.200
+una larga lista de errores
+
+00:11:18.200 --> 00:11:19.180
+o lecturas de dispositivos
+
+00:11:19.180 --> 00:11:20.840
+es solo ruido sin sentido de dirección.
+
+00:11:21.660 --> 00:11:22.340
+Digamos que un servicio
+
+00:11:22.340 --> 00:11:23.840
+produce 500 fallos durante un día.
+
+00:11:24.280 --> 00:11:25.700
+Ese recuento te indica que hay un problema,
+
+00:11:25.900 --> 00:11:26.400
+pero no te indica
+
+00:11:26.400 --> 00:11:27.720
+si los fallos aparecieron lentamente
+
+00:11:27.720 --> 00:11:28.980
+y comenzaron a la hora del almuerzo
+
+00:11:28.980 --> 00:11:30.280
+o llegaron de forma repentina
+
+00:11:30.280 --> 00:11:31.340
+después de la implementación.
+
+00:11:32.080 --> 00:11:33.080
+Tiempo convierte un recuento
+
+00:11:33.080 --> 00:11:34.500
+en una secuencia que puedes investigar
+
+00:11:34.500 --> 00:11:35.920
+y ahí es donde empieza la verdad historia.
+
+00:11:35.920 --> 00:11:37.360
+KQL utiliza a BIN
+
+00:11:37.360 --> 00:11:38.360
+para agrupar marcas de tiempo
+
+00:11:38.360 --> 00:11:39.660
+en intervalos de tiempo regulares.
+
+00:11:40.400 --> 00:11:41.620
+Si quieres ver los fallos cada hora,
+
+00:11:41.760 --> 00:11:42.500
+puedes escribir esto.
+
+00:11:43.920 --> 00:11:45.160
+Eventos de servicio KQL
+
+00:11:45.160 --> 00:11:47.480
+donde timestamp ego24are
+
+00:11:47.480 --> 00:11:49.840
+donde statuscode class500
+
+00:11:49.840 --> 00:11:51.380
+resume
+
+00:11:51.380 --> 00:11:53.480
+el recuento de fallos de nosotros
+
+00:11:53.480 --> 00:11:54.360
+contar por
+
+00:11:54.360 --> 00:11:55.760
+BIN timestamp
+
+00:11:55.760 --> 00:11:56.580
+1are
+
+00:11:56.580 --> 00:11:58.120
+ordenar por timestamp
+
+00:11:58.120 --> 00:11:59.540
+ASC
+
+00:11:59.540 --> 00:12:00.880
+BIN timestamp
+
+00:12:00.880 --> 00:12:01.520
+1are
+
+00:12:01.520 --> 00:12:02.960
+redondea cada hora de evento
+
+00:12:02.960 --> 00:12:04.380
+en un intervalo de 1 hora.
+
+00:12:04.380 --> 00:12:06.240
+Por lo tanto,
+
+00:12:06.340 --> 00:12:07.220
+cualquier fallo entre las 10
+
+00:12:07.220 --> 00:12:07.900
+y las 10.59
+
+00:12:07.900 --> 00:12:08.880
+cae en la misma hora.
+
+00:12:09.300 --> 00:12:10.780
+El resultado es una cronología limpia
+
+00:12:10.780 --> 00:12:12.180
+no un revoltijo de filas individuales
+
+00:12:12.180 --> 00:12:12.880
+para cada solicitud.
+
+00:12:13.480 --> 00:12:14.620
+Cambia de 1are a 5 metros
+
+00:12:14.620 --> 00:12:15.520
+cuando necesites ampliar
+
+00:12:15.520 --> 00:12:16.320
+un incidente corto.
+
+00:12:16.620 --> 00:12:17.060
+Cambia un dado
+
+00:12:17.060 --> 00:12:17.820
+cuando estés rastreando
+
+00:12:17.820 --> 00:12:18.600
+una tendencia más larga.
+
+00:12:18.840 --> 00:12:19.760
+El tamaño del depósito
+
+00:12:19.760 --> 00:12:20.700
+cambia la historia por completo.
+
+00:12:21.100 --> 00:12:21.640
+Una vista diaria
+
+00:12:21.640 --> 00:12:22.540
+puede ocultar una interrupción
+
+00:12:22.540 --> 00:12:23.200
+de 5 minutos
+
+00:12:23.200 --> 00:12:24.340
+y una vista de 5 minutos
+
+00:12:24.340 --> 00:12:25.180
+puede hacer que una tendencia
+
+00:12:25.180 --> 00:12:25.620
+de 6 meses
+
+00:12:25.620 --> 00:12:26.520
+parezca ruido aleatorio.
+
+00:12:27.060 --> 00:12:27.900
+Así que empieza con la decisión
+
+00:12:27.900 --> 00:12:28.560
+que necesitas tomar
+
+00:12:28.560 --> 00:12:29.840
+y luego elige una ventana de tiempo
+
+00:12:29.840 --> 00:12:30.660
+que revele la señal.
+
+00:12:31.000 --> 00:12:31.620
+Este mismo patrón
+
+00:12:31.620 --> 00:12:32.760
+funciona para todo tipo de datos.
+
+00:12:33.240 --> 00:12:33.840
+Cuéntale las visitas
+
+00:12:33.840 --> 00:12:34.500
+a la página por hora.
+
+00:12:34.720 --> 00:12:35.300
+Agrupa los escáneres
+
+00:12:35.300 --> 00:12:35.800
+de entrega por día.
+
+00:12:35.920 --> 00:12:36.420
+Calcule el promedio
+
+00:12:36.420 --> 00:12:37.300
+de una lectura de temperatura
+
+00:12:37.300 --> 00:12:37.700
+de temperatura
+
+00:12:37.700 --> 00:12:38.300
+cada 15 minutos.
+
+00:12:38.560 --> 00:12:39.660
+La consulta sigue siendo la misma
+
+00:12:39.660 --> 00:12:40.500
+porque el tiempo siempre
+
+00:12:40.500 --> 00:12:41.760
+es uno de tus campos de agrupación.
+
+00:12:42.900 --> 00:12:43.840
+Lectura de dispositivos
+
+00:12:43.840 --> 00:12:45.000
+KQL
+
+00:12:45.000 --> 00:12:46.580
+donde timestamp
+
+00:12:46.580 --> 00:12:47.760
+hago 7D
+
+00:12:47.760 --> 00:12:48.940
+resume la temperatura promedio
+
+00:12:48.940 --> 00:12:50.180
+produce AVG Temperature
+
+00:12:50.180 --> 00:12:51.020
+by being timestamp
+
+00:12:51.020 --> 00:12:51.920
+un Aero Device ID.
+
+00:12:52.420 --> 00:12:52.620
+Sort
+
+00:12:52.620 --> 00:12:53.600
+by timestamp
+
+00:12:53.600 --> 00:12:55.020
+AS
+
+00:12:55.020 --> 00:12:57.320
+Ahora puedes comparar
+
+00:12:57.320 --> 00:12:58.400
+dispositivos a lo largo del tiempo
+
+00:12:58.400 --> 00:12:59.120
+sin tener que revisar
+
+00:12:59.120 --> 00:13:00.140
+filas de sensores sin procesar.
+
+00:13:00.140 --> 00:13:01.700
+Si un dispositivo
+
+00:13:01.700 --> 00:13:02.480
+se desvía hacia arriba
+
+00:13:02.480 --> 00:13:03.160
+mientras que los demás
+
+00:13:03.160 --> 00:13:03.940
+permanecen estables
+
+00:13:03.940 --> 00:13:04.780
+y el equipo de operaciones
+
+00:13:04.780 --> 00:13:05.740
+tiene una pregunta específica.
+
+00:13:06.040 --> 00:13:06.460
+Esa máquina
+
+00:13:06.460 --> 00:13:07.340
+se está sobrecalentando
+
+00:13:07.340 --> 00:13:07.660
+o el sensor
+
+00:13:07.660 --> 00:13:08.700
+está alimentando datos a Rona.
+
+00:13:09.020 --> 00:13:09.640
+Pero aquí está el truco.
+
+00:13:09.940 --> 00:13:10.700
+Un resumen regular
+
+00:13:10.700 --> 00:13:12.060
+omite periodos sin eventos.
+
+00:13:12.440 --> 00:13:13.200
+Esos huecos son importantes.
+
+00:13:13.700 --> 00:13:14.340
+Un área que falta
+
+00:13:14.340 --> 00:13:15.160
+podría significar
+
+00:13:15.160 --> 00:13:16.080
+que nadie visitó el sitio
+
+00:13:16.080 --> 00:13:16.760
+o que un dispositivo
+
+00:13:16.760 --> 00:13:17.480
+se quedó en silencio
+
+00:13:17.480 --> 00:13:18.580
+o que tu canalización de ingesta
+
+00:13:18.580 --> 00:13:19.240
+dejó de funcionar.
+
+00:13:19.540 --> 00:13:20.300
+Cada uno de estos casos
+
+00:13:20.300 --> 00:13:21.220
+cuenta una historia muy diferente.
+
+00:13:21.760 --> 00:13:22.380
+Usa Make Series
+
+00:13:22.380 --> 00:13:22.960
+cuando necesites
+
+00:13:22.960 --> 00:13:23.700
+una serie temporal
+
+00:13:23.700 --> 00:13:24.340
+continua con todos
+
+00:13:24.340 --> 00:13:25.160
+los intervalos presentes.
+
+00:13:25.540 --> 00:13:25.920
+Tú decides
+
+00:13:25.920 --> 00:13:26.700
+qué debería significar
+
+00:13:26.700 --> 00:13:27.440
+un intervalo que falta
+
+00:13:27.440 --> 00:13:28.100
+estableciendo un valor
+
+00:13:28.100 --> 00:13:28.760
+predeterminado.
+
+00:13:29.140 --> 00:13:29.820
+K-K-K-E-L-E
+
+00:13:29.820 --> 00:13:31.160
+Service Events
+
+00:13:31.160 --> 00:13:31.440
+where
+
+00:13:31.440 --> 00:13:32.220
+Timestamp
+
+00:13:32.220 --> 00:13:32.940
+Agot 24
+
+00:13:32.940 --> 00:13:34.220
+Ayes
+
+00:13:34.220 --> 00:13:34.540
+where
+
+00:13:34.540 --> 00:13:35.120
+Status Code
+
+00:13:35.120 --> 00:13:35.520
+Yield 5
+
+00:13:35.520 --> 00:13:35.880
+Enters
+
+00:13:35.880 --> 00:13:36.900
+Make Series
+
+00:13:36.900 --> 00:13:37.560
+Failure Count
+
+00:13:37.560 --> 00:13:38.400
+Yield Counter
+
+00:13:38.400 --> 00:13:38.800
+Default
+
+00:13:38.800 --> 00:13:39.520
+on Timestamp
+
+00:13:39.520 --> 00:13:40.100
+Step 1
+
+00:13:40.100 --> 00:13:40.340
+Ayes
+
+00:13:40.340 --> 00:13:41.460
+Esto crea una serie
+
+00:13:41.460 --> 00:13:41.980
+hora por hora
+
+00:13:41.980 --> 00:13:43.160
+y rellena las horas vacías
+
+00:13:43.160 --> 00:13:43.700
+con ceros
+
+00:13:43.700 --> 00:13:45.240
+pero solo usa ceros
+
+00:13:45.240 --> 00:13:45.940
+si tiene sentido.
+
+00:13:46.800 --> 00:13:47.160
+Para errores
+
+00:13:47.160 --> 00:13:47.880
+de una fuente fiable
+
+00:13:47.880 --> 00:13:49.060
+cero suele significar
+
+00:13:49.060 --> 00:13:49.560
+que no hay errores.
+
+00:13:50.220 --> 00:13:51.240
+Para lecturas de temperatura
+
+00:13:51.240 --> 00:13:52.420
+si un sensor se desconecta
+
+00:13:52.420 --> 00:13:53.120
+a conectar ceros
+
+00:13:53.120 --> 00:13:54.340
+crea una congelación falsa.
+
+00:13:55.080 --> 00:13:55.760
+Los datos que faltan
+
+00:13:55.760 --> 00:13:56.120
+no son solo
+
+00:13:56.120 --> 00:13:56.820
+un problema de gráfico.
+
+00:13:57.220 --> 00:13:58.320
+Apuntan a una pregunta real
+
+00:13:58.320 --> 00:13:59.300
+sobre el proceso empresarial
+
+00:13:59.300 --> 00:14:00.020
+y la fuente de datos
+
+00:14:00.020 --> 00:14:00.740
+que lo respalda.
+
+00:14:01.260 --> 00:14:02.020
+Antes de comprometerte
+
+00:14:02.020 --> 00:14:02.660
+a crear un informe
+
+00:14:02.660 --> 00:14:03.180
+prueba la historia
+
+00:14:03.180 --> 00:14:03.860
+con una representación.
+
+00:14:04.340 --> 00:14:05.020
+Agrupa tus eventos
+
+00:14:05.020 --> 00:14:05.740
+en intervalos de tiempo
+
+00:14:05.740 --> 00:14:06.260
+y en el gráfico
+
+00:14:06.260 --> 00:14:06.620
+directamente
+
+00:14:06.620 --> 00:14:07.080
+en el conjunto
+
+00:14:07.080 --> 00:14:07.940
+de consultas KQL.
+
+00:14:09.360 --> 00:14:10.480
+Evento de servicio KQL
+
+00:14:10.480 --> 00:14:11.780
+donde la marca de tiempo
+
+00:14:11.780 --> 00:14:12.700
+es hace 24 horas
+
+00:14:12.700 --> 00:14:13.640
+donde el código
+
+00:14:13.640 --> 00:14:14.360
+estado roja 500
+
+00:14:14.360 --> 00:14:14.740
+resumen
+
+00:14:14.740 --> 00:14:15.760
+el recuento de errores
+
+00:14:15.760 --> 00:14:16.460
+el recuento PLS
+
+00:14:16.460 --> 00:14:17.100
+por marca de tiempo.
+
+00:14:17.620 --> 00:14:18.100
+Devin 1H
+
+00:14:18.100 --> 00:14:19.140
+representa el gráfico de tiempo.
+
+00:14:21.120 --> 00:14:22.000
+Aún no estás creando
+
+00:14:22.000 --> 00:14:22.600
+el panel final.
+
+00:14:23.080 --> 00:14:23.700
+Estás comprobando
+
+00:14:23.700 --> 00:14:24.180
+si el resultado
+
+00:14:24.180 --> 00:14:24.960
+responde a tu pregunta.
+
+00:14:25.240 --> 00:14:25.860
+¿Te produjo un pico
+
+00:14:25.860 --> 00:14:26.160
+de errores
+
+00:14:26.160 --> 00:14:26.780
+después de una versión?
+
+00:14:27.140 --> 00:14:28.060
+¿Ocurren a la misma hora
+
+00:14:28.060 --> 00:14:28.520
+todos los días?
+
+00:14:29.080 --> 00:14:29.660
+Desaparece un pico
+
+00:14:29.660 --> 00:14:30.240
+de suma corrección.
+
+00:14:30.680 --> 00:14:31.460
+Un gráfico te muestra
+
+00:14:31.460 --> 00:14:32.320
+que más rápido
+
+00:14:32.320 --> 00:14:32.880
+que desplazarte
+
+00:14:32.880 --> 00:14:33.600
+por una cuadrícula
+
+00:14:33.600 --> 00:14:33.900
+de números
+
+00:14:33.900 --> 00:14:34.540
+una vez que tienes
+
+00:14:34.540 --> 00:14:35.180
+una serie limpia
+
+00:14:35.180 --> 00:14:36.120
+KQL puede detectar
+
+00:14:36.120 --> 00:14:36.820
+valores inusuales
+
+00:14:36.820 --> 00:14:37.260
+con anomalías
+
+00:14:37.260 --> 00:14:37.980
+de descomposición de serie.
+
+00:14:38.300 --> 00:14:39.060
+Guárdalo para más adelante.
+
+00:14:39.620 --> 00:14:40.140
+Primero concreta
+
+00:14:40.140 --> 00:14:40.720
+las marcas de tiempo
+
+00:14:40.720 --> 00:14:41.480
+el tamaño del depósito
+
+00:14:41.480 --> 00:14:41.960
+y lo que significan
+
+00:14:41.960 --> 00:14:42.520
+los valores faltando.
+
+00:14:42.820 --> 00:14:43.740
+Una función de anomalía
+
+00:14:43.740 --> 00:14:44.500
+marca un cambio
+
+00:14:44.500 --> 00:14:45.680
+pero no puede decirte
+
+00:14:45.680 --> 00:14:46.120
+si se trata
+
+00:14:46.120 --> 00:14:46.800
+de un sensor roto
+
+00:14:46.800 --> 00:14:47.660
+una campaña de marketing
+
+00:14:47.660 --> 00:14:48.540
+o un incidente real
+
+00:14:48.540 --> 00:14:49.660
+o un incidente real.
+
+00:14:49.980 --> 00:14:50.460
+Los registros
+
+00:14:50.460 --> 00:14:51.140
+a menudo necesitan
+
+00:14:51.140 --> 00:14:51.920
+contexto de tratado.
+
+00:14:52.160 --> 00:14:53.220
+Una solicitud sin procesar
+
+00:14:53.220 --> 00:14:54.320
+puede incluir una idea cliente
+
+00:14:54.320 --> 00:14:55.120
+mientras que otra tabla
+
+00:14:55.120 --> 00:14:55.860
+contiene el cliente
+
+00:14:55.860 --> 00:14:57.140
+o la región del cliente.
+
+00:14:57.200 --> 00:14:57.880
+Una unión te permite
+
+00:14:57.880 --> 00:14:58.380
+combinarlos
+
+00:14:58.380 --> 00:14:58.900
+para que puedas ver
+
+00:14:58.900 --> 00:14:59.600
+si un pico afecta
+
+00:14:59.600 --> 00:15:00.220
+a un grupo de clientes
+
+00:15:00.220 --> 00:15:00.880
+específico.
+
+00:15:01.280 --> 00:15:01.780
+Mantenga los datos
+
+00:15:01.780 --> 00:15:02.600
+del evento a la izquierda
+
+00:15:02.600 --> 00:15:03.180
+y a continuación
+
+00:15:03.180 --> 00:15:03.700
+extraiga solo
+
+00:15:03.700 --> 00:15:04.560
+los detalles empresariales
+
+00:15:04.560 --> 00:15:05.560
+para investigaciones
+
+00:15:05.560 --> 00:15:06.080
+más largas.
+
+00:15:06.340 --> 00:15:06.780
+Utilice LED
+
+00:15:06.780 --> 00:15:07.620
+para nombrar una parte
+
+00:15:07.620 --> 00:15:08.380
+de la lógica de consulta
+
+00:15:08.380 --> 00:15:09.040
+una vez y reutilice.
+
+00:15:09.360 --> 00:15:10.140
+Defina las últimas
+
+00:15:10.140 --> 00:15:11.320
+24 horas de fallos
+
+00:15:11.320 --> 00:15:12.460
+cuéntelos por servicio
+
+00:15:12.460 --> 00:15:13.140
+en un resultado
+
+00:15:13.140 --> 00:15:13.920
+y grafíquelos
+
+00:15:13.920 --> 00:15:15.000
+por hora en otro.
+
+00:15:15.680 --> 00:15:16.180
+De esta forma
+
+00:15:16.180 --> 00:15:17.280
+la consulta será elegible
+
+00:15:17.280 --> 00:15:17.780
+y se evitará
+
+00:15:17.780 --> 00:15:18.440
+que dos versiones
+
+00:15:18.440 --> 00:15:19.480
+del mismo filtro difieran.
+
+00:15:20.100 --> 00:15:20.960
+El análisis solo importa
+
+00:15:20.960 --> 00:15:21.620
+si alguien puede actuar
+
+00:15:21.620 --> 00:15:22.020
+en consecuencia.
+
+00:15:22.820 --> 00:15:23.940
+Un patrón en KQL
+
+00:15:23.940 --> 00:15:24.780
+solo adquiere valor
+
+00:15:24.780 --> 00:15:25.600
+cuando llega al equipo
+
+00:15:25.600 --> 00:15:26.280
+que puede investigar
+
+00:15:26.280 --> 00:15:26.780
+el servicio,
+
+00:15:27.020 --> 00:15:27.980
+inspeccionar el dispositivo
+
+00:15:27.980 --> 00:15:28.800
+o ponerse en contacto
+
+00:15:28.800 --> 00:15:29.260
+con el cliente
+
+00:15:29.260 --> 00:15:30.060
+antes de que se produzca
+
+00:15:30.060 --> 00:15:30.720
+el siguiente evento.
+
+00:15:32.820 --> 00:15:33.620
+Introducción a Fabric
+
+00:15:33.620 --> 00:15:34.400
+y puesta en práctica
+
+00:15:34.400 --> 00:15:34.980
+de la información.
+
+00:15:35.440 --> 00:15:36.580
+Para empezar a utilizar Fabric
+
+00:15:36.580 --> 00:15:37.680
+necesita un espacio de trabajo
+
+00:15:37.680 --> 00:15:38.460
+con capacidad habilitada
+
+00:15:38.460 --> 00:15:38.800
+para Fabric.
+
+00:15:39.040 --> 00:15:39.700
+Sin ella ni siquiera
+
+00:15:39.700 --> 00:15:40.340
+verá los elementos
+
+00:15:40.340 --> 00:15:40.900
+de inteligencia
+
+00:15:40.900 --> 00:15:41.340
+en tiempo real
+
+00:15:41.340 --> 00:15:41.720
+que necesite.
+
+00:15:42.000 --> 00:15:42.820
+Crea una casa de eventos
+
+00:15:42.820 --> 00:15:43.620
+en ese espacio de trabajo,
+
+00:15:43.860 --> 00:15:44.440
+abra el explorador
+
+00:15:44.440 --> 00:15:45.140
+de casas de eventos
+
+00:15:45.140 --> 00:15:46.340
+y añada una base de datos
+
+00:15:46.340 --> 00:15:47.380
+KQL desde el área
+
+00:15:47.380 --> 00:15:48.220
+de base de datos KQL.
+
+00:15:48.640 --> 00:15:49.300
+Así ni el nombre claro
+
+00:15:49.300 --> 00:15:49.860
+desde el primer día.
+
+00:15:50.140 --> 00:15:51.060
+Fabric permite letras,
+
+00:15:51.340 --> 00:15:52.360
+números, guiones bajos,
+
+00:15:52.480 --> 00:15:53.020
+puntos y guiones,
+
+00:15:53.220 --> 00:15:54.460
+pero no caracteres especiales.
+
+00:15:55.080 --> 00:15:55.520
+Un nombre como
+
+00:15:55.520 --> 00:15:56.320
+eventos de operaciones
+
+00:15:56.320 --> 00:15:57.000
+dice mucho más
+
+00:15:57.000 --> 00:15:57.580
+que base de datos
+
+00:15:57.580 --> 00:15:58.060
+de prueba 2,
+
+00:15:58.200 --> 00:15:59.260
+especialmente seis meses después
+
+00:15:59.260 --> 00:16:00.080
+cuando tu espacio de trabajo
+
+00:16:00.080 --> 00:16:00.700
+está lleno de cosas.
+
+00:16:01.160 --> 00:16:01.720
+Cuando la creas,
+
+00:16:01.800 --> 00:16:02.320
+Fabric te pregunta
+
+00:16:02.320 --> 00:16:03.180
+qué tipo de base de datos
+
+00:16:03.180 --> 00:16:03.480
+quieres.
+
+00:16:03.880 --> 00:16:04.300
+Para la mayoría
+
+00:16:04.300 --> 00:16:04.820
+de los equipos
+
+00:16:04.820 --> 00:16:06.200
+elige una base de datos
+
+00:16:06.200 --> 00:16:06.760
+que te proporciona
+
+00:16:06.760 --> 00:16:07.240
+una base de datos
+
+00:16:07.240 --> 00:16:07.640
+que reciba
+
+00:16:07.640 --> 00:16:08.500
+y almacene sus propios datos.
+
+00:16:08.940 --> 00:16:09.620
+Una base de datos
+
+00:16:09.620 --> 00:16:10.380
+de acceso directo
+
+00:16:10.380 --> 00:16:10.880
+es un seguidor
+
+00:16:10.880 --> 00:16:11.300
+que apunta
+
+00:16:11.300 --> 00:16:12.000
+a otra base de datos
+
+00:16:12.000 --> 00:16:12.760
+KQL en Fabric
+
+00:16:12.760 --> 00:16:13.820
+o Azure Data Explorer.
+
+00:16:14.640 --> 00:16:15.420
+Úsala cuando los datos
+
+00:16:15.420 --> 00:16:15.980
+ya se encuentren
+
+00:16:15.980 --> 00:16:16.460
+en otro lugar
+
+00:16:16.460 --> 00:16:16.860
+y tu equipo
+
+00:16:16.860 --> 00:16:17.720
+solo necesita acceder
+
+00:16:17.720 --> 00:16:18.740
+a ellos sin duplicarlos.
+
+00:16:19.540 --> 00:16:20.160
+Fabric también crea
+
+00:16:20.160 --> 00:16:21.140
+un conjunto de consultas
+
+00:16:21.140 --> 00:16:21.920
+KQL incrustado
+
+00:16:21.920 --> 00:16:22.520
+con la base de datos.
+
+00:16:23.180 --> 00:16:23.800
+Ábrelo y podrás
+
+00:16:23.800 --> 00:16:24.920
+ejecutar consultas inmediato.
+
+00:16:25.320 --> 00:16:25.900
+Cámbiale el nombre
+
+00:16:25.900 --> 00:16:26.320
+más tarde
+
+00:16:26.320 --> 00:16:27.240
+si el nombre predeterminado
+
+00:16:27.240 --> 00:16:28.000
+te resulta confuso,
+
+00:16:28.140 --> 00:16:28.660
+pero no esperes
+
+00:16:28.660 --> 00:16:29.060
+a que el nombre
+
+00:16:29.060 --> 00:16:29.640
+sea perfecto
+
+00:16:29.640 --> 00:16:30.260
+para empezar a aprender.
+
+00:16:30.880 --> 00:16:31.660
+Carga un pequeño conjunto
+
+00:16:31.660 --> 00:16:31.920
+de datos
+
+00:16:31.920 --> 00:16:32.640
+que te resulte familiar
+
+00:16:32.640 --> 00:16:33.420
+y haz una pregunta útil.
+
+00:16:34.080 --> 00:16:35.160
+Sus archivos CSV y JSON
+
+00:16:35.160 --> 00:16:35.760
+son perfectos
+
+00:16:35.760 --> 00:16:36.500
+para esta primera sesión.
+
+00:16:36.920 --> 00:16:37.480
+Te permiten ver
+
+00:16:37.480 --> 00:16:38.320
+la estructura de la tabla,
+
+00:16:38.500 --> 00:16:39.120
+confirmar los tipos
+
+00:16:39.120 --> 00:16:39.520
+de columna
+
+00:16:39.520 --> 00:16:40.160
+y familiarizarte
+
+00:16:40.160 --> 00:16:40.780
+antes de conectar
+
+00:16:40.780 --> 00:16:41.440
+una fuente activa.
+
+00:16:42.220 --> 00:16:43.260
+Una vez que el patrón encaja
+
+00:16:43.260 --> 00:16:44.140
+puedes incorporar datos
+
+00:16:44.140 --> 00:16:45.100
+a través de flujos de eventos,
+
+00:16:45.180 --> 00:16:45.780
+centros de eventos
+
+00:16:45.780 --> 00:16:46.860
+u otras fuentes compatibles.
+
+00:16:47.500 --> 00:16:48.500
+Mantén la primera ruta simple.
+
+00:16:48.840 --> 00:16:49.620
+Carga datos de muestra.
+
+00:16:50.000 --> 00:16:50.660
+Usa Tomal Pressure
+
+00:16:50.660 --> 00:16:50.980
+Armistice.
+
+00:16:51.220 --> 00:16:52.020
+Utilice donde centrarse
+
+00:16:52.020 --> 00:16:52.440
+en una condición.
+
+00:16:52.820 --> 00:16:53.720
+Utilice la función resumir
+
+00:16:53.720 --> 00:16:54.160
+para promediar.
+
+00:16:54.480 --> 00:16:55.340
+Utilice la función render
+
+00:16:55.340 --> 00:16:55.880
+para ver el patrón.
+
+00:16:56.100 --> 00:16:56.780
+Esta breve secuencia
+
+00:16:56.780 --> 00:16:57.840
+le enseña más que un entorno
+
+00:16:57.840 --> 00:16:58.760
+de demostración extenso
+
+00:16:58.760 --> 00:16:59.560
+con 10 configuraciones
+
+00:16:59.560 --> 00:17:00.160
+en cada pantalla.
+
+00:17:00.460 --> 00:17:00.940
+Después de eso
+
+00:17:00.940 --> 00:17:01.680
+averigüe dónde debe ir
+
+00:17:01.680 --> 00:17:02.060
+el resultado.
+
+00:17:02.640 --> 00:17:03.340
+Puede crear informes
+
+00:17:03.340 --> 00:17:03.820
+de Power BI
+
+00:17:03.820 --> 00:17:05.000
+a partir de tablas KQL
+
+00:17:05.000 --> 00:17:06.080
+o de una consulta guardada.
+
+00:17:06.600 --> 00:17:07.720
+Power BI funciona muy bien
+
+00:17:07.720 --> 00:17:08.340
+cuando las personas
+
+00:17:08.340 --> 00:17:09.320
+necesitan explorar números,
+
+00:17:09.480 --> 00:17:10.080
+comparar periodos
+
+00:17:10.080 --> 00:17:10.820
+y compartir informes
+
+00:17:10.820 --> 00:17:11.980
+más allá del equipo de operaciones.
+
+00:17:12.480 --> 00:17:13.460
+Poco está limitado a KQL.
+
+00:17:14.320 --> 00:17:15.280
+Fabric ofrece otras formas
+
+00:17:15.280 --> 00:17:16.140
+de trabajar con datos.
+
+00:17:16.520 --> 00:17:17.220
+Un punto de conexión
+
+00:17:17.220 --> 00:17:18.000
+de SQL Analytics,
+
+00:17:18.140 --> 00:17:18.660
+un blog de notas
+
+00:17:18.660 --> 00:17:19.600
+o un conjunto de consultas
+
+00:17:19.600 --> 00:17:20.440
+KQL independiente.
+
+00:17:20.860 --> 00:17:21.480
+La opción que elija
+
+00:17:21.480 --> 00:17:22.360
+dependerá de la persona
+
+00:17:22.360 --> 00:17:22.780
+en la tarea.
+
+00:17:23.320 --> 00:17:23.920
+Una lista de datos
+
+00:17:23.920 --> 00:17:25.040
+podría creer un informe
+
+00:17:25.040 --> 00:17:25.660
+o un ingeniero de datos
+
+00:17:25.660 --> 00:17:26.540
+podría creer un blog de notas
+
+00:17:26.540 --> 00:17:27.620
+o un responsable de operaciones
+
+00:17:27.620 --> 00:17:28.260
+podría necesitar
+
+00:17:28.260 --> 00:17:28.780
+solo un mosaico
+
+00:17:28.780 --> 00:17:29.280
+del paneliana.
+
+00:17:29.640 --> 00:17:30.440
+También hay una consideración
+
+00:17:30.440 --> 00:17:31.260
+más importante de Fabric.
+
+00:17:31.640 --> 00:17:32.580
+Si otras cargas de trabajo
+
+00:17:32.580 --> 00:17:33.660
+necesitan acceder a estos datos
+
+00:17:33.660 --> 00:17:34.480
+a través de OneLake,
+
+00:17:34.580 --> 00:17:35.520
+puede configurar la propiedad
+
+00:17:35.520 --> 00:17:36.280
+de la carpeta OneLake
+
+00:17:36.280 --> 00:17:36.960
+para exponer los datos
+
+00:17:36.960 --> 00:17:37.920
+de la base de datos KQL
+
+00:17:37.920 --> 00:17:38.520
+en formato de él.
+
+00:17:38.660 --> 00:17:39.480
+Pero no active esta opción
+
+00:17:39.480 --> 00:17:40.240
+solo porque sea opción.
+
+00:17:40.680 --> 00:17:41.440
+Actívalo solo cuando
+
+00:17:41.440 --> 00:17:42.200
+otra carga de trabajo
+
+00:17:42.200 --> 00:17:42.920
+de Fabric realmente
+
+00:17:42.920 --> 00:17:43.680
+necesite esos datos.
+
+00:17:44.020 --> 00:17:44.680
+Antes de que aumente
+
+00:17:44.680 --> 00:17:45.660
+el volumen de eventos en vivo,
+
+00:17:45.800 --> 00:17:46.660
+decide sobre la retención
+
+00:17:46.660 --> 00:17:47.840
+de datos, los permisos de consulta,
+
+00:17:47.900 --> 00:17:48.460
+la propiedad de la tabla,
+
+00:17:48.480 --> 00:17:49.400
+la propiedad de la tabla de datos.
+
+00:17:49.880 --> 00:17:50.600
+Una alerta que llega
+
+00:17:50.600 --> 00:17:51.500
+a un buzón desatendido
+
+00:17:51.500 --> 00:17:52.420
+no protege a nadie.
+
+00:17:58.780 --> 00:18:00.100
+¿Necesitas un informe
+
+00:18:00.100 --> 00:18:00.620
+de lo que sucedió
+
+00:18:00.620 --> 00:18:01.220
+la semana pasada
+
+00:18:01.220 --> 00:18:02.200
+o necesitas detectar un cambio
+
+00:18:02.200 --> 00:18:02.680
+mientras alguien
+
+00:18:02.680 --> 00:18:03.340
+todavía puede actuar?
+
+00:18:03.800 --> 00:18:04.780
+La respuesta determina
+
+00:18:04.780 --> 00:18:06.380
+si KQL pertenece a tu diseño.
+
+00:18:07.340 --> 00:18:07.740
+Conclusión.
+
+00:18:08.360 --> 00:18:09.120
+Empieza con una pregunta.
+
+00:18:09.520 --> 00:18:10.540
+Las bases de datos KQL
+
+00:18:10.540 --> 00:18:11.680
+te permiten rastrear eventos
+
+00:18:11.680 --> 00:18:12.320
+a lo largo del tiempo
+
+00:18:12.320 --> 00:18:12.980
+hasta que los patrones
+
+00:18:12.980 --> 00:18:13.780
+se convierten en decisiones
+
+00:18:13.780 --> 00:18:14.340
+sobre las que puedes hacer.
+
+00:18:14.580 --> 00:18:15.460
+Pero el engaño principal
+
+00:18:15.460 --> 00:18:16.560
+es que escribir las consultas
+
+00:18:16.560 --> 00:18:17.060
+es donde comienza
+
+00:18:17.060 --> 00:18:17.980
+el verdadero aprendizaje.
+
+00:18:18.540 --> 00:18:20.020
+Suscríbete a M365FM
+
+00:18:20.020 --> 00:18:21.020
+para obtener más información
+
+00:18:21.020 --> 00:18:22.060
+sobre Fabric Power Platform.
+
+00:18:22.380 --> 00:18:22.940
+A continuación,
+
+00:18:23.060 --> 00:18:23.720
+mira la siguiente sesión
+
+00:18:23.720 --> 00:18:24.840
+en la que escribimos consultas KQL
+
+00:18:24.840 --> 00:18:25.380
+para principiantes
+
+00:18:25.380 --> 00:18:26.380
+contra datos registro reales
+
+00:18:26.380 --> 00:18:26.920
+una tubería legal.

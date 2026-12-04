@@ -1,0 +1,805 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:06.720
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.880 --> 00:00:13.040
+Als je de querytaal opent die ruis nuttig maakt, kan je team elke waarschuwing, elke klik en elk apparaatsignaal verzamelen...
+
+00:00:13.040 --> 00:00:16.020
+...om vervolgens de enige verandering te missen die een reactie vereiste.
+
+00:00:16.240 --> 00:00:20.400
+De data blijft binnenkomen, maar belandt als ruis omdat niemand er een duidelijke vraag aan kan stellen.
+
+00:00:20.600 --> 00:00:25.120
+De meeste mensen denken dat KQL moeilijk is omdat het geen SQL is, maar de werkelijke spanning is eenvoudiger.
+
+00:00:25.680 --> 00:00:29.540
+Gebeurtenisdata beweegt door de tijd en we proberen het steeds te behandelen als een normale zakelijke tabel.
+
+00:00:29.540 --> 00:00:36.020
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:36.220 --> 00:00:41.840
+KQL databases in Fabric bieden die bewegende data een plek om te landen en KQL zet het om in antwoorden.
+
+00:00:42.080 --> 00:00:46.740
+Dus eerst, waar woont al deze data eigenlijk? Eventhouse, KQL database en tabellen.
+
+00:00:46.980 --> 00:00:50.360
+Binnen een Fabric werkruimte is het eerste object dat je tegenkomt een eventhouse.
+
+00:00:50.360 --> 00:00:55.040
+Het is het gebouw waar je real-time datawerk plaatsvindt, maar het bevat zelf geen gigantische stapeldata.
+
+00:00:55.040 --> 00:00:59.900
+In plaats daarvan bevat het KQL databases en die databases bevatten de tabellen waar je gebeurtenissen landen.
+
+00:01:00.060 --> 00:01:03.520
+De structuur is eenvoudig, wat helpt wanneer de namen op elkaar beginnen te lijken.
+
+00:01:03.720 --> 00:01:10.200
+Een Fabric werkruimte kan meerdere eventhouses bevatten en elk eventhouse kan meerdere KQL databases bevatten.
+
+00:01:10.400 --> 00:01:13.640
+Vervolgens kan elke KQL database meerdere tabellen bevatten.
+
+00:01:13.800 --> 00:01:19.980
+Hiermee kun je data scheiden per team, workload of doel zonder elke log, metriek en gebeurtenis op één drukke plek te dumpen.
+
+00:01:19.980 --> 00:01:24.980
+Stel dat je organisatie een klant-app, een magazijnoperatie en een vlootverbonden apparaten beheert.
+
+00:01:25.140 --> 00:01:30.580
+Je zou app-gebeurtenissen in de ene database kunnen bewaren, apparaatmetingen in de tweede en operationele gebeurtenissen in de derde.
+
+00:01:30.700 --> 00:01:37.260
+Elke tabel bevat dan één type record, applicatieverzoeken, temperatuurmetingen, paginaweergave of mislukte aanwoldingen.
+
+00:01:37.460 --> 00:01:42.560
+Een tabel in een KQL database beschrijft gebeurtenissen en elke rij legt vast wat er is gebeurd.
+
+00:01:42.780 --> 00:01:48.220
+Dit kan een tijdstempel, een apparaat-idee, een gebruikers-idee, een statuscode, een locatie of een bericht bevatten.
+
+00:01:48.220 --> 00:01:56.160
+De tijdstempel is belangrijk omdat je hiermee een ander soort vraag kunt stellen, niet alleen wat er gebeurde, maar wanneer het begon, hoe vaak het gebeurde en of het patroon erger wordt.
+
+00:01:56.380 --> 00:02:00.020
+Dit komt uit de wereld van Azure Data Explorer, vaak ADX genoemd.
+
+00:02:00.340 --> 00:02:07.540
+KQL in Fabric gebruikt dezelfde Custo Engine erfenis, maar nu brengt Fabric het naar een SaaS-ervaring naast de rest van je datawerk.
+
+00:02:07.780 --> 00:02:11.120
+Je hoeft het niet langer te behandelen als een apart eiland met een eigen verhaal.
+
+00:02:11.300 --> 00:02:15.540
+Het bevindt zich in Fabric binnen je werkruimte, dicht bij de tools die je team zal gebruiken.
+
+00:02:15.540 --> 00:02:21.000
+Onder huid slaat de engine gegevens per kolom op, in plaats van elke rij te lezen zoals een transactiesysteem zou doen.
+
+00:02:21.200 --> 00:02:25.400
+Dat is belangrijk wanneer je slechts enkele velden nodig hebt uit een enorme hoeveelheid gebeurtenisrecords.
+
+00:02:25.600 --> 00:02:32.940
+Als je vraag betrekking heeft op tijdstip, servicenaam en foutcode, focus de engine op die kolommen in plaats van elk detail door de query te slepen.
+
+00:02:33.540 --> 00:02:41.680
+Compressie houdt grote volumes beheersbaar en caching versnelt herhaalde queries, zodat het hele systeem continu binnenkomende data verwerkt en je deze snel kunt verkennen.
+
+00:02:41.680 --> 00:02:46.040
+Je hoeft niet te wachten op een nachtelijk proces voordat je naar een uitvalpatroon kunt kijken dat 10 minuten geleden begon.
+
+00:02:46.200 --> 00:02:48.540
+Er zit ook een belangrijke gewoonte in deze tabellen ingebakken.
+
+00:02:48.680 --> 00:02:49.740
+Ze zijn append-only.
+
+00:02:49.960 --> 00:02:52.660
+Nieuwe records komen binnen en oude records blijven meestal zoals ze waren.
+
+00:02:52.860 --> 00:02:55.720
+Dat past bij laks en telemetrie omdat een gebeurtenis al heeft plaatsgevonden.
+
+00:02:55.920 --> 00:02:58.900
+Je bewerkt de mislukte aanvraag van gisteren niet om te doen alsof deze geslaagd was.
+
+00:02:59.080 --> 00:03:01.400
+Je voegt de volgende gebeurtenis toe en onderzoekt de reeks.
+
+00:03:01.620 --> 00:03:03.060
+Dat ontwerp is geen beperking.
+
+00:03:03.280 --> 00:03:08.020
+Het laat de database focussen op snelle opname en snelle analyse over een grote geschiedenis van gebeurtenissen heen.
+
+00:03:08.020 --> 00:03:11.120
+Het doel is niet om elk bedrijfsproces in KQL te draaien.
+
+00:03:11.260 --> 00:03:14.080
+Het doel is om duidelijke vragen te stellen aan data in beweging.
+
+00:03:14.320 --> 00:03:17.720
+Snelle opslag helpt alleen als het aansluit bij de vraag die je probeert te beantwoorden.
+
+00:03:17.960 --> 00:03:20.700
+Wanneer KQL de juiste tool is, wat is dan de grootste fout?
+
+00:03:20.920 --> 00:03:23.340
+Naar KQL grijpen voordat je de juiste vraag hebt gesteld.
+
+00:03:23.580 --> 00:03:25.420
+Begin met de vraag, niet met de productnaam.
+
+00:03:25.500 --> 00:03:26.340
+Wat is er veranderd?
+
+00:03:26.480 --> 00:03:27.420
+Wanneer veranderde het?
+
+00:03:27.580 --> 00:03:28.520
+Gebeurt het nog steeds?
+
+00:03:28.720 --> 00:03:33.600
+En wie moet het weten voordat dit verandert in een klantprobleem, een beveiligingsincident of een erg lang supportgesprek?
+
+00:03:33.800 --> 00:03:37.160
+KQL past wanneer de antwoorden in een gestagen stroom van gebeurtenissen liggen.
+
+00:03:37.160 --> 00:03:41.860
+Denk aan mislukte aanmoldingen, applicatiefouten, paginaklikken, apparaatmetingen, bezorgscans,
+
+00:03:42.100 --> 00:03:44.300
+responstijden van services of operationele tellers.
+
+00:03:44.460 --> 00:03:46.260
+Elke gebeurtenis lijkt op zichzelf klein.
+
+00:03:46.480 --> 00:03:51.300
+Een enkele mislukte aanvraag vertelt je bijna niets, maar 10.000 mislukte aanvragen van dezelfde service in één uur,
+
+00:03:51.420 --> 00:03:52.860
+dat vertelt je precies waar je moet kijken.
+
+00:03:53.080 --> 00:03:54.400
+Neem beveiliging, bijvoorbeeld.
+
+00:03:54.740 --> 00:04:00.600
+Je identiteitssysteem registreert de hele dag aanmoldingen, inclusief de gebruiker, tijd, locatie, apparaat en resultaat.
+
+00:04:00.760 --> 00:04:06.920
+Misschien moet je mislukte pogingen op één plek vinden, een plotselinge stijging in fouten opmerken of controleren of er daarna succesvolle aanmoldingen volgden.
+
+00:04:06.920 --> 00:04:10.680
+Dat zijn gebeurtenisvragen waarbij de reeks net zo belangrijk is als het individuele record.
+
+00:04:11.580 --> 00:04:13.100
+Applicatietelemetrie werkt op dezelfde manier.
+
+00:04:13.320 --> 00:04:17.640
+Elke aanvraag bevat een tijdstip, eindpunt, deur, statuscode en servicenaam.
+
+00:04:17.760 --> 00:04:21.540
+Als klanten klagen dat het afrekenen traag aanvoelt, wil je geen maandelijks gemiddelde.
+
+00:04:21.700 --> 00:04:27.380
+Je wilt precies zien wanneer responstijden stegen, welk eindpunt dit veroorzaakte en of fouten tegelijkertijd toenamen.
+
+00:04:27.640 --> 00:04:29.680
+Dit is waar tijdreeksgegevens in beeld komen.
+
+00:04:29.880 --> 00:04:33.080
+Een tijdreeks is simpelweg een meting die in de loop van de tijd wordt bijgehouden.
+
+00:04:33.080 --> 00:04:40.400
+Temperatuur van een sensor per minuut, beschikbare fietsen bij een station elke paar minuten, verzoeken per seconde van een app, verkoopgebeurtenissen gedurende de dag.
+
+00:04:40.560 --> 00:04:43.280
+De tijdstempel geeft elk getal een plek in het verhaal.
+
+00:04:43.480 --> 00:04:44.820
+Laks zijn net even anders.
+
+00:04:45.100 --> 00:04:47.660
+Ze registreren acties of gebeurtenissen in meer detail.
+
+00:04:47.880 --> 00:04:52.880
+Iemand logde in, een service herstarte, een pakket kon niet worden gescand, een gebruiker klikte op een knop.
+
+00:04:52.880 --> 00:04:58.140
+Je begint vaak met laks om een specifieke gebeurtenis te onderzoeken en groepeert ze vervolgens in de tijd om het grotere patroon te zien.
+
+00:04:58.340 --> 00:05:01.840
+Die verschuiving van één record naar een trend is waar KQL natuurlijk begint aan te voelen.
+
+00:05:02.000 --> 00:05:03.120
+En hier komt de verrassing.
+
+00:05:03.360 --> 00:05:07.480
+Je denkt misschien dat KQL voor elke tabel in Fabric is, maar het is gebouwd voor een andere taak.
+
+00:05:07.480 --> 00:05:17.140
+Als je workload constant individuele records wijzigt, bestellingen beheert, rekeningssal die bijwerkt of afhankelijk is van transactieregels, past een traditionele transactionele database beter.
+
+00:05:17.140 --> 00:05:22.460
+KQL werkt het best wanneer gebeurtenissen binnenkomen, geregistreerd blijven en snelle analyse op schaal vereisen.
+
+00:05:22.720 --> 00:05:25.860
+Binnen Fabric Realtime Intelligence blijft de stroom eenvoudig.
+
+00:05:26.020 --> 00:05:30.320
+Een bron, een app, een IoT-apparaat of een Azure-service produceert gegevens.
+
+00:05:30.320 --> 00:05:36.600
+Een eventstream verbindt met die bron, past basiswijzigingen toe zoals filters of aggregaties en stuurt de output door.
+
+00:05:36.820 --> 00:05:41.420
+Van daaruit routeer je het naar een eventhouse en de bijbehorende KQL-database waar je team de gegevens bevraagt.
+
+00:05:41.640 --> 00:05:43.880
+Die route is belangrijk omdat de taken netjes schijt.
+
+00:05:43.880 --> 00:05:47.940
+Eventstream beheert de bewegende data en de route, terwijl KQL de vragen afhandelt.
+
+00:05:48.100 --> 00:05:52.980
+Een dashboard toont het resultaat aan een team dat de operatie bewaakt en activator reageert wanneer aan een voorwaarde is voldaan.
+
+00:05:53.220 --> 00:05:56.540
+Stel je een magazijnsensor voor die een temperatuur boven het veilige bereik rapporteert.
+
+00:05:56.540 --> 00:06:00.540
+Een grafiek vertelt je dat de waarde steeg, maar een grafiek stuurt geen bericht naar de persoon die dienst heeft.
+
+00:06:00.920 --> 00:06:07.580
+Activator kan die voorwaarde in de gaten houden en een e-mail, een teamsbericht of een power automate actie triggeren zodra de data de drempelwaarde overschrijdt.
+
+00:06:07.700 --> 00:06:09.920
+De echte spanning hier is snelheid versus aandacht.
+
+00:06:10.120 --> 00:06:12.560
+Teams hoeven niet elke gebeurtenis in teams gepust te krijgen.
+
+00:06:12.560 --> 00:06:16.460
+Ze hebben het patroon van gebeurtenissen nodig dat actie vereist, gepust naar de juiste persoon.
+
+00:06:16.660 --> 00:06:20.860
+Zodra je data een KQL database bereikt, hoef je geen gigantische query te schrijven.
+
+00:06:21.020 --> 00:06:24.580
+Je bouwt het antwoord in kleine stappen en het pipe-symbool houdt die stappen leesbaar.
+
+00:06:24.780 --> 00:06:27.480
+KQL zonder de overweldigende complexiteit van SQL.
+
+00:06:27.800 --> 00:06:31.160
+KQL ziet er ongeveer vijf minuten onbekend uit, daarna valt het kwartje.
+
+00:06:31.300 --> 00:06:35.160
+Je begint met de tabelnaam zonder een from-klausule die de query in extra woorden verpakt.
+
+00:06:35.340 --> 00:06:38.120
+Als je tabel service events heet, is dat je eerste regel.
+
+00:06:38.400 --> 00:06:40.000
+Daarna voeg je een pipe-symbool toe.
+
+00:06:40.000 --> 00:06:44.760
+Elke regel neemt het resultaat van de regel erboven en filtert, vervormt of groepeert het.
+
+00:06:44.960 --> 00:06:46.380
+Lees het van boven naar beneden.
+
+00:06:46.640 --> 00:06:52.140
+Begin met alle service events, behoud alleen de fouten, tel die fouten per uur, rangschik de services met de meeste fouten.
+
+00:06:52.320 --> 00:06:53.620
+Dat is het hele mentale model.
+
+00:06:53.900 --> 00:06:57.740
+Wanneer je voor het eerst een onbekende tabel opent, probeer dan geen ingewikkelde query te schrijven.
+
+00:06:57.980 --> 00:06:58.800
+Gebruik take.
+
+00:06:59.600 --> 00:07:01.460
+KQL service events take 10.
+
+00:07:02.400 --> 00:07:04.440
+Dat geeft je een kleine stakeproef van records.
+
+00:07:04.440 --> 00:07:09.960
+Je kunt de werkelijke kolom namen, de datennotatie, de statuswaarden en of de data is zoals je verwacht zien.
+
+00:07:10.140 --> 00:07:11.300
+Take is geen rapport.
+
+00:07:11.540 --> 00:07:13.920
+Het is een snelle controle voordat je beslissingen gaat nemen.
+
+00:07:14.140 --> 00:07:18.600
+Zodra je weet waar je naar kijkt, gebruik je project om alleen de kolommen te behouden die je vraagt beantwoorden.
+
+00:07:18.840 --> 00:07:21.580
+KQL service events take 10 project timestamp.
+
+00:07:21.780 --> 00:07:24.520
+Service namen, status code, duration MS.
+
+00:07:24.780 --> 00:07:27.400
+Zie project als het kiezen van wat je op het scherm wilt zien.
+
+00:07:27.620 --> 00:07:31.780
+Het lijkt op select in SQL, maar het verschijnt later in de stroom waar het logisch is.
+
+00:07:31.780 --> 00:07:36.680
+Je kunt ook een kolom hernoemen terwijl je deze projecteert, wat helpt als resultaten naar iemand buiten het datateam gaan.
+
+00:07:36.920 --> 00:07:39.880
+Vervolgens komt de operator die je constant zult gebruiken, where.
+
+00:07:40.060 --> 00:07:49.200
+Het filtert rijen, KQL service events where status code equals 500 project timestamp, service namen, status code, duration MS.
+
+00:07:49.480 --> 00:07:52.440
+Dat vraagt om server site fouten en laat al het andere weg.
+
+00:07:52.620 --> 00:07:54.940
+Plaats filters waar mogelijk aan het begin van je query.
+
+00:07:55.140 --> 00:07:59.560
+Je vermindert de data die door latere stappen stroomt en je maakt de vraag makkelijker leesbaar voor een ander.
+
+00:07:59.560 --> 00:08:01.560
+Je kunt ook op tijd filteren.
+
+00:08:02.420 --> 00:08:08.680
+KQL service events where timestamp equals ago 12 uur s'avonds where status code equals 500.
+
+00:08:09.140 --> 00:08:12.240
+Die query heeft een duidelijk doel, laat fouten van de afgelopen dag zien.
+
+00:08:12.480 --> 00:08:14.860
+Merk op dat je meer dan één where regel kunt gebruiken.
+
+00:08:15.060 --> 00:08:20.380
+Voorwaarden combineren in één regel werkt ook, maar aparte regels maken een query vaak makkelijker scambaar naarmate de logica groeit.
+
+00:08:20.580 --> 00:08:23.480
+Soms bevat de data wat je nodig hebt, maar niet in de vorm die je nodig hebt.
+
+00:08:23.720 --> 00:08:25.320
+Dat is waar Xtend van pas komt.
+
+00:08:25.520 --> 00:08:28.520
+Het creëert een berekende kolom zonder de brontabel te wijzigen.
+
+00:08:28.520 --> 00:08:36.180
+KQL service events extend is failure equals status code boolean 500 project timestamp, service namen, status code, is failure.
+
+00:08:36.400 --> 00:08:38.760
+Je hebt de onderliggende gebeurtenis niet gewijzigd.
+
+00:08:38.860 --> 00:08:41.040
+Je hebt een tijdelijk label in deze query gemaakt.
+
+00:08:41.280 --> 00:08:47.640
+Dat is handig voor berekeningen, het opschonen van tekst, het extraheren van een waarde uit een bericht of het maken van een categorie die later groeperen makkelijker maakt.
+
+00:08:47.820 --> 00:08:51.360
+Het moment waarop ruwe rijen veranderen in een antwoord wordt meestal samengevat.
+
+00:08:51.360 --> 00:09:00.980
+KQL service events where timestamp ago 12 uur s'avonds where status code is 500 summarize failure count equals to count by service namen.
+
+00:09:00.980 --> 00:09:07.400
+In plaats van duizenden individuele verzoeken krijg je nu één rij voor elke service en het aantal fouten.
+
+00:09:08.600 --> 00:09:14.220
+Je kunt count, AVG, min, max en sum gebruiken in summarize, afhankelijk van de vraag.
+
+00:09:14.220 --> 00:09:28.460
+Als je de zwaarst getroffen services eerst wilt zien, voeg dan sort by toe of gebruikt op KQL service events where timestamp ago 12 uur s'avonds where status code 500 summarize failure count equals count by service namen.
+
+00:09:28.820 --> 00:09:30.880
+Top 5 by failure count DSI.
+
+00:09:31.380 --> 00:09:33.660
+Top doet beide, sorteren en beperken.
+
+00:09:34.140 --> 00:09:37.560
+Sort by geeft je meer controle wanneer je de volledige output wilt ordenen.
+
+00:09:37.740 --> 00:09:40.320
+Wees expliciet met ASC of DSI terwijl je dit leert.
+
+00:09:40.320 --> 00:09:45.120
+Het voorkomt het klassieke moment dat het kleinste getal bovenaan staat en je naar de verkeerde service laat kijken.
+
+00:09:45.360 --> 00:09:47.440
+Breng die stukjes nu samen in één onderzoek.
+
+00:09:47.580 --> 00:09:50.660
+Het ondersteuningsteam meldt dat klanten geen betalingen kunnen voltooien.
+
+00:09:50.840 --> 00:09:52.580
+Je begint niet door elk verzoek te lezen.
+
+00:09:52.780 --> 00:09:57.540
+Je filtert op mislukte events, groepeert ze en vindt vervolgens de services die de meeste fouten produceren.
+
+00:09:58.020 --> 00:10:06.540
+KQL service events where timestamp ago 6 uur where status code is 500 summarize failure count equals count by service namen.
+
+00:10:07.320 --> 00:10:09.320
+Top 10 by failure count DSI.
+
+00:10:10.320 --> 00:10:14.700
+Dat lost de betaalservice niet direct op, maar het geeft het team een gericht startpunt.
+
+00:10:14.920 --> 00:10:18.660
+En dat is beter dan zoeken door een muur van logbestanden terwijl klanten blijven wachten.
+
+00:10:18.900 --> 00:10:23.740
+Als je al SQL kent, gebruik die ervaring dan als brug, niet als reden om KQL te vermijden.
+
+00:10:23.920 --> 00:10:26.660
+Project sluit nauw aan bij select en where zal bekend aanvoelen.
+
+00:10:26.940 --> 00:10:31.900
+Summarize verwerkt de gegroepeerde berekeningen die je normaal met group by zou schrijven en take geeft je een beperkt monster,
+
+00:10:32.120 --> 00:10:34.680
+al belooft het geen gerangschikt resultaat tenzij je eerst sorteert.
+
+00:10:34.880 --> 00:10:37.420
+Fabric kan je ook helpen bij het vertalen van je eerste queries.
+
+00:10:37.420 --> 00:10:41.900
+Het explain commando neemt een SQL statement en geeft een equivalente KQL query terug.
+
+00:10:42.040 --> 00:10:45.040
+Gebruik het om het patroon te leren en lees daarna de output regel voor regel.
+
+00:10:45.220 --> 00:10:50.220
+Plak het niet zomaar zonder erbij stil te staan, want de piepes tonen de logica in de volgorde waarin de engine deze verwerkt.
+
+00:10:50.360 --> 00:10:52.820
+Een klein detail veroorzaakt veel vroege fouten.
+
+00:10:53.280 --> 00:10:54.880
+Kolomnamen zijn hoofdletter gevoelig.
+
+00:10:55.300 --> 00:10:57.660
+Service namen en service namen zijn niet dezelfde kolom.
+
+00:10:57.880 --> 00:11:02.820
+Begin met take, kopieer de kolomnaam direct en gebruik namen die de query over zes weken nog leesbaar maken.
+
+00:11:03.040 --> 00:11:05.160
+Filteren vertelt je welke events aandacht verdienen.
+
+00:11:05.360 --> 00:11:08.500
+De volgende vraag is of die events in de loop van de tijd een patroon vormen.
+
+00:11:08.700 --> 00:11:13.820
+Bij het werken met tijdreeksen en loggegevens open je elke dataset en het eerste wat je moet doen is de timestamp vinden.
+
+00:11:14.040 --> 00:11:21.140
+Die kolom vertelt je waar elk record in de reeks past en zonder die kolom is een lange lijst met fouten of apparaatmetingen slechts ruis zonder enige richting.
+
+00:11:21.380 --> 00:11:24.320
+Stel dat een service gedurende een dag 500 fouten genereert.
+
+00:11:24.320 --> 00:11:31.760
+Dat aantal vertelt je dat er een probleem is, maar niet of de fouten langzaam verschenen, rond de lans begonnen of in één plotselingepiek na de implementatie kwamen.
+
+00:11:31.940 --> 00:11:36.060
+Tijd verandert een getal in een reeks die je kunt onderzoeken en daar begint het echte verhaal.
+
+00:11:36.260 --> 00:11:40.160
+KQL gebruikt BIN om tijdstempels te groeperen in regelmatige tijdsblokken.
+
+00:11:40.360 --> 00:11:43.360
+Als je het aantal fouten per uur wilt zien, kun je dit schrijven.
+
+00:11:43.360 --> 00:12:09.040
+Dus elke fout tussen 10 uur ochtends en 1 voor 11 ochtends valt in hetzelfde uur.
+
+00:12:09.040 --> 00:12:13.280
+Het resultaat is een overzichtelijke tijdlijn, geen weerwaar van individuele rijen voor elk verzoek.
+
+00:12:13.420 --> 00:12:16.320
+Verander 1 uur naar 5 meter wanneer je wilt inzoomen op een kort incident.
+
+00:12:16.580 --> 00:12:18.800
+Schakel over naar 1D wanneer je een langere trend volgt.
+
+00:12:18.960 --> 00:12:21.220
+De grootte van het tijdsblok verandert het verhaal volledig.
+
+00:12:21.340 --> 00:12:26.960
+Een dagelijks overzicht kan een storing van 5 minuten verbergen en een overzicht van 5 minuten kan een trend van 6 maanden op willekeurig ruis laten lijken.
+
+00:12:27.180 --> 00:12:30.720
+Begin dus bij de beslissing die je moet nemen en kies vervolgens een tijdvenster dat het signaal onthult.
+
+00:12:30.960 --> 00:12:33.100
+Dit patroon werkt voor allerlei soorten gegevens.
+
+00:12:33.100 --> 00:12:38.680
+Tel pagina bezoeken per uur, groep eer bezorgscans per dag, bereken het gemiddelde van een temperatuurmeting elke 15 minuten.
+
+00:12:38.840 --> 00:12:42.340
+De query blijft hetzelfde omdat tijd altijd een van je groep eervelden is.
+
+00:12:42.340 --> 00:13:00.480
+Nu kun je apparaten in de loop van de tijd vergelijken zonder door ruwe sensorrijen te spitten.
+
+00:13:00.480 --> 00:13:05.400
+Als één apparaat afwijkt terwijl de anderen stabiel blijven, heeft het operationele team een gerichte vraag.
+
+00:13:05.620 --> 00:13:08.400
+Raakt die machine oververhit of geeft de sensor foutieve gegevens door?
+
+00:13:08.540 --> 00:13:09.940
+Maar hier is de addertje onder het gras.
+
+00:13:10.100 --> 00:13:12.580
+Een standaard Summarize slaat perioden zonder gebeurtenissen over.
+
+00:13:12.780 --> 00:13:13.800
+Die gaten zijn van belang.
+
+00:13:13.980 --> 00:13:19.260
+Een ontbrekend uur kan betekenen dat niemand de site heeft bezocht, een apparaat stil is komen te staan of je datacollectiepijplijn is gestopt.
+
+00:13:19.440 --> 00:13:21.580
+Elk van die situaties vertelt een heel ander verhaal.
+
+00:13:21.760 --> 00:13:25.460
+Gebruik Make Series wanneer je een continu tijdreeks nodig hebt waarin elk interval aanwezig is.
+
+00:13:25.620 --> 00:13:29.080
+Je bepaalt zelf wat een ontbrekend interval moet betekenen door een standaardwaarde in te stellen.
+
+00:13:29.080 --> 00:13:35.080
+KQL Service liggend streepje events where timestamp ago 12 uur s'avonds where status liggend streepje code groter dan is 500.
+
+00:13:35.340 --> 00:13:40.420
+Make Series Failure liggend streepje count is count, default is 0 on timestamp step 1h.
+
+00:13:40.660 --> 00:13:43.980
+Dat bouwt een reeks van uur tot uur en vult lege uren met een 0.
+
+00:13:44.180 --> 00:13:46.340
+Maar gebruik 0 alleen als 0 logisch is.
+
+00:13:46.580 --> 00:13:50.000
+Bij fouten uit een betrouwbare bron betekent 0 meestal geen fouten.
+
+00:13:50.180 --> 00:13:54.580
+Bij temperatuurmetingen zorgt 0 invoeren voor een nep bevriezing als een sensor uitvalt.
+
+00:13:54.860 --> 00:13:57.260
+Ontbrekende gegevens zijn niet alleen een grafiek probleem.
+
+00:13:57.260 --> 00:14:01.200
+Het wijst op een echte vraag over het bedrijfsproces en de datastroom erachter.
+
+00:14:01.360 --> 00:14:04.040
+Test het verhaal met een render voordat je een rapport gaat bouwen.
+
+00:14:04.240 --> 00:14:08.860
+Groepeer je gebeurtenissen in tijdsblokken en voeg direct een grafiek toe in de KQL Query Set.
+
+00:14:10.460 --> 00:14:15.720
+KQL Service Events waarbij timestamp 24 uur geleden, statuscode 500,
+
+00:14:15.940 --> 00:14:18.840
+tel het aantal fouten per uur en render een tijdgrafiek.
+
+00:14:19.980 --> 00:14:22.760
+Je bent nog niet bezig met het bouwen van het uiteindelijke dashboard.
+
+00:14:22.760 --> 00:14:25.220
+Je controleert of het resultaat je vraag beantwoord.
+
+00:14:25.420 --> 00:14:26.920
+Waren er meer fouten na een release?
+
+00:14:27.120 --> 00:14:29.160
+Gebeuren ze elke dag op hetzelfde tijdstip?
+
+00:14:29.280 --> 00:14:30.900
+Verdween een piek na een reparatie?
+
+00:14:31.080 --> 00:14:34.320
+Een grafiek laat dat sneller zien dan scrollen door een tabel met cijfers.
+
+00:14:34.500 --> 00:14:37.920
+Met een schone reeks kan KQL ongebruikelijke waarden opsporen.
+
+00:14:38.200 --> 00:14:39.120
+Bewaar dat voor later.
+
+00:14:39.420 --> 00:14:43.400
+Zorg eerst voor de juiste tijdstempels, bak het grote en de betekenis van ontbrekende waarden.
+
+00:14:43.600 --> 00:14:49.040
+Een anomaliefunctie markeert een verandering, maar kan niet zeggen of het een kapotte sensor is of een incident.
+
+00:14:49.040 --> 00:14:52.040
+Logs hebben vaak context uit een andere tabel nodig.
+
+00:14:52.260 --> 00:14:57.100
+Een ruw verzoek bevat misschien een klant-idee, terwijl een andere tabel het segment of de regio van de klant bevat.
+
+00:14:57.300 --> 00:15:01.100
+Met een join combineer je ze om te zien of een piek een specifieke klantgroep treft.
+
+00:15:01.280 --> 00:15:04.820
+Hou de eventdata links en voeg alleen de benodigde bedrijfsdetails toe.
+
+00:15:05.000 --> 00:15:09.520
+Gebruik bij langere onderzoeken, let, om querylogica een naam te geven en te hergebruiken.
+
+00:15:09.860 --> 00:15:15.180
+Defineer de laatste 24 uur aan fouten, tel ze per service en breng ze per uur in kaart.
+
+00:15:15.180 --> 00:15:19.760
+Dat houdt je query leesbaar en voorkomt dat versies van hetzelfde filter uit elkaar lopen.
+
+00:15:19.960 --> 00:15:22.780
+Analyse is alleen nuttig als iemand er actie op kan ondernemen.
+
+00:15:23.720 --> 00:15:29.880
+Een patroon in KQL is pas waardevol als het het team bereikt dat actie kan ondernemen voor het volgende event.
+
+00:15:32.260 --> 00:15:35.240
+Aan de slag met Fabric en inzichten in de praktijk brengen.
+
+00:15:35.380 --> 00:15:38.960
+Om in Fabric te beginnen, heb je een werkruimte op een Fabric capaciteit nodig.
+
+00:15:39.220 --> 00:15:42.300
+Zonder dat zie je de real-time intelligence items niet die je nodig hebt.
+
+00:15:42.300 --> 00:15:47.680
+Maak een eventhouse in die werkruimte, open de Explorer en voeg een KQL-database toe.
+
+00:15:47.900 --> 00:15:49.980
+Geef het vanaf de eerste dag een duidelijke naam.
+
+00:15:50.200 --> 00:15:55.000
+Fabric staat letters, cijfers, underscores, punten en koppeltekens toe, maar geen speciale tekens.
+
+00:15:55.180 --> 00:16:00.780
+Een naam als Operations Event zegt veel meer dan Testdatabase 2, zeker zes maanden later als je werkruimte volstaat.
+
+00:16:00.940 --> 00:16:04.100
+Wanneer je er een aanmaakt, vraagt Fabric welk type database je wilt.
+
+00:16:04.300 --> 00:16:08.700
+Voor de meeste teams is een nieuwe database de beste keuze die ontvangt en slaat eigen data op.
+
+00:16:08.700 --> 00:16:14.360
+Een snelkoppelingsdatabase is een volger die naar een andere KQL-database in Fabric of Azure Data Explorer wijst.
+
+00:16:14.520 --> 00:16:19.100
+Gebruik dit als data al ergens anders staat en je team enkel toegang nodig heeft zonder deze te dupliceren.
+
+00:16:19.300 --> 00:16:22.960
+Fabric maakt ook automatisch een ingesloten KQL-queries set aan bij de database.
+
+00:16:23.200 --> 00:16:25.440
+Open deze en je kunt direct queries uitvoeren.
+
+00:16:25.660 --> 00:16:30.280
+Hernoem hem later als de standaardnaam verwarrend wordt, maar wacht niet op de perfecte naam om te beginnen.
+
+00:16:30.580 --> 00:16:33.700
+Laat een kleine, vertrouwde dataset en stel één nuttige vraag.
+
+00:16:34.000 --> 00:16:36.940
+CSV en JSON-bestanden zijn perfect voor die eerste sessie.
+
+00:16:36.940 --> 00:16:41.820
+Hiermee zie je de tabelstructuur, controleer je kolomtypes en raak je vertrouwd voordat je een live bron koppelt.
+
+00:16:42.020 --> 00:16:46.980
+Zodra je het patroon doorhebt, kun je data ophalen via eventstreams, eventhubs of andere ondersteunde bronnen.
+
+00:16:47.120 --> 00:16:48.320
+Hou je eerste pad simpel.
+
+00:16:48.580 --> 00:16:49.460
+Laat voorbeeld data.
+
+00:16:49.700 --> 00:16:51.040
+Gebruik take om er snel naar te kijken.
+
+00:16:51.260 --> 00:16:52.760
+Gebruik where om op een voorwaarde te filteren.
+
+00:16:52.920 --> 00:16:54.680
+Gebruik summarize om te tellen of gemiddelden te berekenen.
+
+00:16:54.840 --> 00:16:56.620
+Gebruik vervolgens render om het patroon te zien.
+
+00:16:56.780 --> 00:17:00.400
+Die korte reeks leert je meer dan een uitgestrekte demo-omgeving met tien instellingen op elk scherm.
+
+00:17:00.600 --> 00:17:02.500
+Bepaal daarna waar het resultaat naartoe moet.
+
+00:17:02.500 --> 00:17:06.400
+Je kunt Power BI rapporten bouwen vanuit KQL-tabellen of een opgeslagen query.
+
+00:17:06.580 --> 00:17:12.160
+Power BI werkt goed wanneer mensen getallen moeten verkennen, periodes vergelijken en rapporten delen buiten het operatieteam.
+
+00:17:12.280 --> 00:17:14.100
+Je zit bovendien niet vast aan KQL.
+
+00:17:14.340 --> 00:17:20.660
+Fabric biedt andere manieren om met data te werken, zoals een SQL-analyse-eindpunt, een notebook of een losse KQL-query-set.
+
+00:17:20.900 --> 00:17:23.180
+Welke je kiest, hangt af van de persoon en de taak.
+
+00:17:23.300 --> 00:17:29.300
+Een data-analyst wil misschien een rapport, een data-engineer een notebook, een operationeel leider slechts een dashboardtegel en een melding.
+
+00:17:29.480 --> 00:17:31.460
+Er is ook een grotere Fabric-overweging.
+
+00:17:31.460 --> 00:17:38.520
+Als andere workloads toegang nodig hebben tot deze data via OneLake, kun je de OneLake-map-instelling configureren om KQL-database materiaal in deltaformaat vrij te geven.
+
+00:17:38.700 --> 00:17:40.440
+Maar schakel dit niet in enkel omdat het kan.
+
+00:17:40.680 --> 00:17:43.880
+Doe dit alleen wanneer een andere Fabric-workload die data echt nodig heeft.
+
+00:17:44.100 --> 00:17:49.800
+Voordat het live-event volume toeneemt, moet je beslissen over dataretentie, query-machtigingen, tabeleigenaarschap en meldingsbestemmingen.
+
+00:17:49.900 --> 00:17:52.680
+Een melding die in een onbeheerde mailbox belandt, beschermt niemand.
+
+00:17:52.980 --> 00:17:56.640
+Een tabel zonder eigenaar verandert geleidelijk in een mysterie waar iedereen omheen loopt.
+
+00:17:56.880 --> 00:17:59.140
+Stel één praktische vraag voordat je begint met bouwen.
+
+00:17:59.140 --> 00:18:03.880
+Heb je een rapport nodig van wat er vorige week is gebeurd, of wil je een verandering opmerken terwijl er nog ingegrepen kan worden?
+
+00:18:04.060 --> 00:18:07.080
+Het antwoord bepaalt of KQL in jouw ontwerp thuishoort.
+
+00:18:07.480 --> 00:18:07.880
+Conclusie
+
+00:18:07.880 --> 00:18:09.220
+Begin met één vraag.
+
+00:18:09.420 --> 00:18:14.520
+Met KQL-databases kun je gebeurtenissen door de tijd heen volgen totdat patronen veranderen in beslissingen waar je naar kunt handelen.
+
+00:18:14.720 --> 00:18:18.240
+Maar de misvatting is dat het schrijven van de query het punt is waar het echte leren begint.
+
+00:18:18.440 --> 00:18:22.360
+Abonneer je op M365FM voor meer over Fabric, Power Platform en AI.
+
+00:18:22.360 --> 00:18:27.620
+Bekijk hierna de volgende sessie waarin we beginners KQL-query schrijven voor echte loggegevens, pijplijn voor pijplijn.

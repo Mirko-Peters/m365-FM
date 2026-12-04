@@ -1,0 +1,886 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:06.200
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang-orang, ide dan teknologi yang membentuk masa depan pekerjaan.
+
+00:00:06.920 --> 00:00:15.320
+Dengan membuka bahasa query yang membuat noise berguna, tim Anda dapat mengumpulkan setiap peringatan, setiap klik, setiap sinyal perangkat, lalu tetap melewatkan satu perubahan yang memerlukan respons.
+
+00:00:15.620 --> 00:00:20.260
+Lah, data terus berdatangan tetapi data tersebut menjadi noise karena tidak ada yang dapat mengajukan pertanyaan jelas.
+
+00:00:20.680 --> 00:00:24.680
+Kebanyakan orang menganggap KQL terasa sulit karena bukan SKL, tetapi ketegangan sebenarnya di sini lebih sederhana.
+
+00:00:25.320 --> 00:00:29.320
+Data peristiwa bergerak seiring waktu dan kami terus mencoba memperlakukannya seperti tabel bisnis biasa.
+
+00:00:29.320 --> 00:00:35.440
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang-orang, ide dan teknologi yang membentuk masa depan pekerjaan.
+
+00:00:36.120 --> 00:00:41.420
+Basis data KQL di fabrik menyediakan tempat bagi data yang bergerak tersebut untuk mendarat dan KQL mengubahnya menjadi jawaban.
+
+00:00:42.100 --> 00:00:43.660
+Jadi pertama-tama di mana sebenarnya semua data ini berada?
+
+00:00:44.400 --> 00:00:46.700
+Rumah acara, basis data KQL, dan tabel.
+
+00:00:47.200 --> 00:00:50.040
+Di dalam ruang kerja fabrik, objek pertama yang akan Anda temui adalah rumah acara.
+
+00:00:50.040 --> 00:00:54.900
+Ini adalah bangunan tempat pekerjaan data waktu nyata Anda berlangsung tetapi tidak menampung tumpukan data yang sangat besar.
+
+00:00:54.900 --> 00:00:59.640
+Sebaliknya, ia berisi basis data KQL, dan basis data tersebut menyimpan tabel tempat kejadian Anda berada.
+
+00:01:00.080 --> 00:01:02.660
+Struktur yang sederhana, yang membantu saat nama-nama mulai terdengar.
+
+00:01:03.260 --> 00:01:09.720
+Satu ruang kerja fabrik dapat berisi beberapa gedung acara, dan setiap gedung acara dapat berisi beberapa basis data KQL.
+
+00:01:10.560 --> 00:01:13.020
+Kemudian, setiap basis data KQL dapat berisi beberapa tabel.
+
+00:01:13.020 --> 00:01:19.780
+Itu memungkinkan Anda menisahkan data berdasarkan tim, beban kerja, atau tujuan tanpa membuang setiap log, metrik, dan kejadian ke satu tempat yang padat.
+
+00:01:20.320 --> 00:01:24.740
+Misalnya, organisasi Anda menjalankan aplikasi pelanggan operasi gudang dan armada perangkat yang terhubung.
+
+00:01:25.140 --> 00:01:30.300
+Anda dapat menyimpan kejadian aplikasi dalam satu basis data pembacaan perangkat di basis data lain dan kejadian operasional di basis data ketiga.
+
+00:01:30.300 --> 00:01:36.700
+Setiap tabel kemudian menyimpan satu jenis datatan, permintaan aplikasi, pembacaan suhu, tampilan halaman, atau kegagalan masuk.
+
+00:01:37.480 --> 00:01:42.120
+Tabel dalam basis data KQL menjelaskan kejadian, dan setiap baris mencatat sesuatu yang terjadi.
+
+00:01:43.020 --> 00:01:47.320
+Tabel tersebut dapat menyertakan stempel waktu, ID perangkat, ID pengguna, kode status, lokasi, atau pesan.
+
+00:01:48.280 --> 00:01:51.180
+Stempel waktu penting karena memungkinkan Anda mengajukan pertanyaan yang berbeda.
+
+00:01:51.480 --> 00:01:56.000
+Bukan hanya apa yang terjadi, tetapi kapan hal itu dimulai, seberapa sering hal itu terjadi, dan apakah polanya semakin memburuk.
+
+00:01:56.560 --> 00:01:59.060
+Ini berasal dari dunia Azure Data Explorer yang sering disebut ADX.
+
+00:01:59.700 --> 00:02:07.640
+KQL di Fabric menggunakan warisan mesin kusto yang sama, tetapi kini Fabric menghadirkannya ke dalam pengalaman saat bersama dengan pekerjaan data Anda yang lain.
+
+00:02:08.260 --> 00:02:10.560
+Anda tidak perlu memperlakukannya sebagai peluat terpisah dengan ceritanya.
+
+00:02:10.560 --> 00:02:15.200
+Stempel waktu berada di Fabric di dalam ruang kerja Anda, dekat dengan alat yang sudah digunakan timan.
+
+00:02:15.960 --> 00:02:20.860
+Di bawahnya, mesin menyimpan data berdasarkan kolom, bukan membaca setiap baris seperti yang dilakukan sistem transaksi.
+
+00:02:21.300 --> 00:02:24.800
+Itu penting ketika Anda hanya memerlukan beberapa bidang dari sejumlah besar rekaman peristiwa.
+
+00:02:24.800 --> 00:02:32.140
+Jika pertanyaan Anda menyangkut stempel waktu, nama layanan, dan kode kesalahan, mesin berfokus pada kolom-kolom tersebut bukan menyeret setiap detail melalui query.
+
+00:02:33.600 --> 00:02:41.780
+Kompresi membuat volume besar tetap dapat dikelola, dan cacing mempercepat query berulang, sehingga seluruh sistem menangani data yang datang terus menerus dan memungkinkan Anda menjelajahinya dengan cepat.
+
+00:02:41.780 --> 00:02:46.200
+Anda tidak perlu menunggu proses malam hari sebelum dapat melihat pola pemadaman yang dimulai 10 menit yang lalu.
+
+00:02:46.480 --> 00:02:48.320
+Ada juga kebiasaan utama yang tertentu dalam tabel-tabel ini.
+
+00:02:48.640 --> 00:02:52.320
+Tabel-tabel ditambahkan, catatan baru tiba dan catatan lama biasa yang tetap seperti semula.
+
+00:02:52.820 --> 00:02:55.440
+Itu sesuai dengan log dan telemetri karena suatu peristiwa telah terjadi.
+
+00:02:56.100 --> 00:02:58.860
+Anda tidak mengedit permintaan yang ngegal kemarin untuk berpura-pura berhasil.
+
+00:02:59.120 --> 00:03:00.980
+Anda menambahkan peristiwa berikutnya dan menyelidiki ulta.
+
+00:03:01.420 --> 00:03:02.580
+Desain itu bukanlah batasan.
+
+00:03:02.920 --> 00:03:07.660
+Desain itu memungkinkan basis data berfokus pada penyerapan cepat dan analisis cepat di seluruh riwayat peristiwa yang panjang.
+
+00:03:07.660 --> 00:03:10.900
+Sasarannya bukanlah untuk menjalankan setiap proses bisnis di dalam KQL.
+
+00:03:11.340 --> 00:03:13.760
+Sasarannya adalah untuk mengajukan pertanyaan yang jelas tentang data yang sangat.
+
+00:03:14.280 --> 00:03:17.340
+Penyimpanan cepat hanya membantu jika cocok dengan pertanyaan yang ingin Anda jawab.
+
+00:03:18.180 --> 00:03:20.640
+Ketika KQL adalah alat yang tepat, kesalahan terbesar.
+
+00:03:21.340 --> 00:03:23.500
+Menggunakan KQL sebelum Anda mengajukan pertanyaan yang tepat.
+
+00:03:23.780 --> 00:03:25.140
+Mulailah dengan pertanyaan bukan ngeprod.
+
+00:03:25.560 --> 00:03:27.940
+Apa yang berubah? Kapan berubah? Apakah masih terjadi?
+
+00:03:27.940 --> 00:03:33.280
+Dan siapa yang perlu tahu sebelum ini berubah menjadi masalah pelanggan, insiden keamanan, atau panggilan dukungan yang sangat lama?
+
+00:03:33.880 --> 00:03:36.460
+KQL cocok jika jawabannya berada di dalam aliran peristiwa yang stabil.
+
+00:03:36.460 --> 00:03:43.780
+Pikirkan kegagalan masuk, kesalahan aplikasi, klik halaman, pembacaan perangkat, pemindahan pengiriman, waktu respons layanan, atau penghitung operasional.
+
+00:03:44.520 --> 00:03:46.060
+Setiap peristiwa tampak kecil jika berdiri sendiri.
+
+00:03:46.380 --> 00:03:53.140
+Satu permintaan yang gagal hampir tidak memberitahu Anda apapun, tetapi 10.000 permintaan yang gagal dari layanan yang sama dalam satu jam memberitahu Anda dengan tepat di mana harus mencari.
+
+00:03:53.300 --> 00:03:54.080
+Ambil contoh keamanan.
+
+00:03:54.340 --> 00:04:00.060
+Sistem identitas Anda mencatat masuk sepanjang hari, termasuk pengguna waktu, lokasi, perangkat, dan hasil.
+
+00:04:00.060 --> 00:04:06.700
+Anda mungkin perlu menemukan upaya yang gagal terhadap satu tempat lanjakan kegagalan yang tiba-tiba, atau memeriksa apakah masuk yang berhasil mengikutinya.
+
+00:04:07.260 --> 00:04:10.460
+Itu adalah pertanyaan peristiwa di mana urutannya sama pentingnya dengan catatan individual.
+
+00:04:11.060 --> 00:04:12.360
+Telemetri aplikasi bekerja yang sama.
+
+00:04:13.260 --> 00:04:17.260
+Setiap permintaan membawa stempel waktu, titik akhir, durasi, kode status, dan nama layanan.
+
+00:04:17.260 --> 00:04:20.960
+Jika pelanggan mengeluh bahwa pembayaran terasa lambat, Anda tidak menginginkan rata-rata bulanan.
+
+00:04:21.480 --> 00:04:27.100
+Anda ingin melihat dengan tepat kapan waktu respons meningkat, titik akhir mana yang menyebabkannya, dan apakah kegagalan meningkat pada waktu yang sama.
+
+00:04:27.820 --> 00:04:29.500
+Disinilah data dari waktu berperan.
+
+00:04:30.140 --> 00:04:32.640
+Deret waktu hanyalah pengukuran yang dilacak dari waktu ke waktu.
+
+00:04:33.100 --> 00:04:36.360
+Suhu dari sensor setiap menit sepeda yang tersedia di stasiun setiap beberapa menit.
+
+00:04:36.920 --> 00:04:39.700
+Permintaan perdetik dari aplikasi, acara penjualan sepanjang hari.
+
+00:04:40.520 --> 00:04:42.960
+Tempel waktu memberi setiap angka tempat dalam cerita.
+
+00:04:43.360 --> 00:04:44.620
+Lok sedikit berbeda.
+
+00:04:45.140 --> 00:04:47.140
+Lok mencatat tindakan atau peristiwa secara lebih rinci.
+
+00:04:47.800 --> 00:04:52.120
+Seseorang masuk, layanan dimulai ulang, paket gagal dipindahi, pengguna mengeklik tombol.
+
+00:04:53.140 --> 00:04:58.260
+Anda seringkali memulai dengan lok untuk menyelidiki peristiwa tertentu, lalu mengelompokkannya dari waktu ke waktu untuk melihat pola yang lebih luas.
+
+00:04:58.520 --> 00:05:01.300
+Pergeseran dari satu catatan keterin adalah saat KKL mulai terasa alami.
+
+00:05:02.140 --> 00:05:02.940
+Dan inilah tipuannya.
+
+00:05:03.300 --> 00:05:06.900
+Anda mungkin mengira KKL cocok untuk setiap tabel di fabrik, tapi sebenarnya dibuat untuk pekerjaan yang berbeda.
+
+00:05:06.900 --> 00:05:14.020
+Jika beban kerja Anda terus-menerus mengubah catatan individual, mengelola pesanan, memperbarui saldo akun, atau bergantung pada aturan transaksi,
+
+00:05:14.500 --> 00:05:16.700
+basis data transaksional tradisional lebih cocok.
+
+00:05:17.820 --> 00:05:21.920
+KKL berfungsi paling baik saat peristiwa tiba, tetap tercatat dan memerlukan analisis cepat dalam skala besar.
+
+00:05:22.680 --> 00:05:25.420
+Di dalam kecerdasan waktunya atas fabrik, alurnya tetap sederhana.
+
+00:05:26.220 --> 00:05:29.840
+Sumber, aplikasi, perangkat IoT, atau layanan Azure menghasilkan data.
+
+00:05:29.840 --> 00:05:36.460
+Aliran peristiwa terhubung ke sumber tersebut menerapkan perubahan dasar seperti filter atau agregasi, lalu meneruskan hasilnya.
+
+00:05:37.180 --> 00:05:41.200
+Dari sana Anda mengarahkannya ke gedung acara dan basis data KKL tempat tim Anda menanyakan data.
+
+00:05:41.580 --> 00:05:43.460
+Rute tersebut penting karena memisahkan pekerjaan dengan rapi.
+
+00:05:43.460 --> 00:05:47.700
+Aliran peristiwa menangani data yang bergerak dan rutenya sementara KKL menangani pertanyaan.
+
+00:05:48.180 --> 00:05:52.800
+Daspor menunjukkan hasil kepada tim yang mengawasi operasi dan aktifator merespon saat suatu kondisi terpenuhi.
+
+00:05:52.800 --> 00:06:00.220
+Bayangkan sensor gudang melaporkan suhu di atas kisaran amannya, bagian memberi tahu Anda bahwa pembacaan meningkat, tetapi bagian tidak mengirim pesan kepada orang yang sedang bertukur.
+
+00:06:00.640 --> 00:06:07.220
+Aktifator dapat mengawasi kondisi tersebut dan memicu email, pesan tim, atau tindakan power automate saat data melewati batas yang Anda tetapkan.
+
+00:06:07.960 --> 00:06:10.060
+Ketegangan sebenarnya di sini adalah kecepatan versus perhatian.
+
+00:06:10.060 --> 00:06:12.260
+Tim tidak memerlukan setiap peristiwa yang dimasukkan ke tim.
+
+00:06:12.440 --> 00:06:16.000
+Mereka memerlukan pola peristiwa yang layak ditindak lanjuti dan diberikan kepada orang yang tepat.
+
+00:06:16.340 --> 00:06:20.220
+Setelah data Anda mencapai basis data KKL, Anda tidak perlu menulis satu query besar.
+
+00:06:20.220 --> 00:06:24.520
+Anda membangun jawaban dalam langkah-langkah kecil dan simbol pipa membuat langkah-langkah tersebut tetap mudah dibaca.
+
+00:06:25.480 --> 00:06:27.180
+KKL tanpa SKL yang membingungkan.
+
+00:06:27.920 --> 00:06:30.580
+KKL tampak asing selama sekitar 5 menit, lalu polanya cocok.
+
+00:06:31.220 --> 00:06:34.860
+Anda mulai dengan nama tabel tanpa klosofrom yang memungkus query dengan kata-kata tambah.
+
+00:06:35.520 --> 00:06:37.760
+Jika tabel Anda disebut peristiwa layanan, itu baris pertama.
+
+00:06:38.420 --> 00:06:39.800
+Lalu Anda menambahkan simbol pipa.
+
+00:06:39.800 --> 00:06:44.080
+Setiap baris mengambil hasil dari baris di atas dan mempersempit, membentuk ulang, atau mengelompokannya.
+
+00:06:45.200 --> 00:06:46.180
+Bacalah dari atas ke bawah.
+
+00:06:46.720 --> 00:06:49.140
+Mulailah dengan semua peristiwa layanan, simpan hanya kegagalan.
+
+00:06:49.140 --> 00:06:52.280
+Hitung kegagalan tersebut berdasarkan jam, rangking layanan dengan kegagalan terbanyak.
+
+00:06:52.560 --> 00:06:53.320
+Setelah keseluruhan mental.
+
+00:06:53.820 --> 00:06:57.080
+Saat pertama kali membuka tabel yang tidak dikenal, jangan mencoba menulis query yang pintar.
+
+00:06:57.620 --> 00:06:58.020
+Menekan tek.
+
+00:06:58.980 --> 00:07:00.260
+Peristiwa layanan KKL.
+
+00:07:00.880 --> 00:07:01.880
+Membutuhkan waktu 10.
+
+00:07:02.560 --> 00:07:04.020
+Itu memberi Anda sedikit contoh catatan.
+
+00:07:04.520 --> 00:07:09.780
+Anda dapat melihat nama kolom sebenarnya, format tanggal, nilai status, dan apakah data terlihat seperti yang Anda harapkan.
+
+00:07:10.480 --> 00:07:11.260
+Tek bukanlah laporan.
+
+00:07:11.600 --> 00:07:13.520
+Ini adalah pemeriksaan cepat sebelum Anda mulai membetulkan.
+
+00:07:13.840 --> 00:07:17.840
+Setelah Anda tahu apa yang Anda lihat, gunakan proyek untuk hanya menyimpan kolom yang menjawab pertanyaan Anda.
+
+00:07:17.840 --> 00:07:19.700
+Peristiwa layanan KKL.
+
+00:07:20.200 --> 00:07:20.780
+Membutuhkan 10.
+
+00:07:21.120 --> 00:07:24.120
+Stempel waktu proyek, nama layanan, kode status, durasi MS.
+
+00:07:25.140 --> 00:07:27.020
+Anggap proyek sebagai memilih apa yang Anda inginkan di layar.
+
+00:07:27.840 --> 00:07:31.320
+Mirip dengan memilih dalam SQL, tetapi muncul nanti dalam alur yang masuk akal.
+
+00:07:31.980 --> 00:07:36.760
+Anda juga dapat mengganti nama kolom saat Anda memproyeksikannya, yang membantu saat hasil diberikan kepada seseorang di luar tim data.
+
+00:07:36.860 --> 00:07:38.880
+Berikutnya adalah operator yang akan Anda gunakan terus menerus.
+
+00:07:39.840 --> 00:07:40.600
+Operator baris.
+
+00:07:40.600 --> 00:07:45.300
+Peristiwa layanan KKL, di mana kode status sama dengan 500 tempel.
+
+00:07:45.580 --> 00:07:49.300
+Waktu proyek, nama layanan, kode status, durasi MS.
+
+00:07:49.660 --> 00:07:52.280
+Operator ini menanyakan kegagalan sisi server dan mengabaikannya.
+
+00:07:52.660 --> 00:07:54.720
+Letakkan filter di dekat awal query Anda jika memungkinkan.
+
+00:07:55.140 --> 00:07:59.320
+Anda mengurangi data yang mengalir melalui langkah-langkah selanjutnya, dan Anda membuat pertanyaan lebih mudah dibaca.
+
+00:07:59.580 --> 00:08:00.480
+Anda juga dapat terseran waktu.
+
+00:08:00.480 --> 00:08:08.540
+Peristiwa layanan KKL, di mana setempa waktu sama dengan 24 jam yang lalu, di mana kode status sama dengan 500 query tersebut.
+
+00:08:09.620 --> 00:08:12.240
+Memiliki tujuan yang jelas, menunjukkan kegagalan dari hari sebelumnya.
+
+00:08:12.580 --> 00:08:14.500
+Perhatikan bahwa Anda dapat menggunakan lebih dari satu baris.
+
+00:08:14.840 --> 00:08:20.300
+Menggabungkan kondisi ke dalam satu baris juga berfungsi, tetapi baris terpisah seringkali membuat query lebih mudah dipindai saat logika berkembang.
+
+00:08:20.680 --> 00:08:23.360
+Terkadang data berisi apa yang Anda butuhkan, tetapi tidak dalam bentuk yang Anda butuhkan.
+
+00:08:23.740 --> 00:08:24.740
+Disitulah Extend berperan.
+
+00:08:25.420 --> 00:08:27.860
+Ia membuat kolom terhitung tanpa mengubah tabel sumber.
+
+00:08:27.860 --> 00:08:33.360
+Peristiwa layanan KKL Extend adalah kegagalan sama dengan kode status bulehan 500 tempel.
+
+00:08:33.600 --> 00:08:36.120
+Waktu proyek, nama layanan, kode status adalah kegagalan.
+
+00:08:36.900 --> 00:08:38.320
+Anda belum mengedit peristiwa yang berdasarinya.
+
+00:08:38.720 --> 00:08:40.700
+Anda telah membuat label sementara di dalam query ini.
+
+00:08:41.160 --> 00:08:44.520
+Itu berguna untuk perhitungan, pembersihan teks mengekstraksi nilai dari pesan,
+
+00:08:44.800 --> 00:08:47.100
+atau membuat kategori yang memudahkan pengelompokan nanti.
+
+00:08:47.940 --> 00:08:50.440
+Saat baris mentah berubah menjadi jawaban, biasanya diringkas.
+
+00:08:51.460 --> 00:08:54.880
+Peristiwa layanan KKL, di mana setempa waktu yang lalu 24 jam,
+
+00:08:54.880 --> 00:09:00.880
+di mana kode status adalah 500 meringkas jumlah kegagalan sama dengan jumlah aduh menurut nama layanan.
+
+00:09:01.760 --> 00:09:06.820
+Alih-alih ribuan permintaan individual, Anda sekarang mendapatkan satu baris untuk setiap layanan dan jumlah kegagalannya.
+
+00:09:08.080 --> 00:09:14.300
+Anda dapat menggunakan hitungan AVG, min, max, dan jumlah di dalam ringkasan tergantung pada pertanyaannya.
+
+00:09:14.300 --> 00:09:18.460
+Jika Anda menginginkan layanan yang paling terpengaruh terlebih dahulu, tambahkan sorti berdasarkan datuk.
+
+00:09:20.020 --> 00:09:23.820
+Peristiwa layanan KKL, dengan setempa waktu 24 jam yang lalu,
+
+00:09:24.680 --> 00:09:29.780
+dengan kode status 500 rangkum, jumlah kegagalan sebagai jumlah berdasarkan nama layanan kalimat teratas,
+
+00:09:29.900 --> 00:09:32.940
+berdasarkan jumlah kegagalan desktop mengurutkan dan membatasi hasilnya.
+
+00:09:34.780 --> 00:09:37.440
+Partir berdasarkan memberi Anda lebih banyak kendali saat Anda ingin mengurutkan keluaran.
+
+00:09:37.440 --> 00:09:44.760
+Ini mencegah momen klasik saat angka terkecil muncul di bagian atas dan membuat Anda melihat layanan yang salah.
+
+00:09:45.460 --> 00:09:47.100
+Sekarang bagian-bagian itu menjadi satu penyelidikan.
+
+00:09:47.820 --> 00:09:50.240
+Tim dukungan melaporkan bahwa pelanggan tidak dapat menyelesaikan pembayar.
+
+00:09:50.800 --> 00:09:52.320
+Anda tidak memulai dengan membaca setiap permintaan.
+
+00:09:52.740 --> 00:09:56.500
+Anda memfilter keperistiwa yang gagal mengelompokkannya lalu menemukan layanan yang menghasilkan kegagalan terbanyak.
+
+00:09:57.160 --> 00:10:03.380
+Peristiwa layanan KKL, dengan setempel waktu 6 jam yang lalu, dengan kode status 500 rangkum,
+
+00:10:03.380 --> 00:10:09.240
+jumlah kegagalan sama dengan jumlah berdasarkan nama layanan 10 teratas, berdasarkan jumlah kegagalan desktop.
+
+00:10:10.680 --> 00:10:14.540
+Itu tidak akan memperbaiki layanan pembayaran dengan sendirinya, tetapi memberitimu tempat yang terfokus untukmu.
+
+00:10:15.220 --> 00:10:18.300
+Dan itu lebih baik daripada mencari-mencari melalui tumpukan log sementara pelanggan terus menemukan.
+
+00:10:19.140 --> 00:10:23.600
+Jika Anda sudah menguasai SKL, gunakan pengalaman itu sebagai jembatan, bukan alasan untuk menghindari KKL.
+
+00:10:23.900 --> 00:10:26.480
+Tetapkan proyek dengan cermat untuk memilih bagian gitan yang akan terasa familiar.
+
+00:10:26.840 --> 00:10:29.860
+Summarize menangani kalkulasi yang dikelompokkan yang biasanya Anda tulis dengan group buy,
+
+00:10:29.860 --> 00:10:34.800
+dan tag memberi Anda sampel terbatas meskipun tidak menjanjikan hasil yang diberi peringkat, kecuali Anda menjanjikan hasil yang lebih dahulu.
+
+00:10:35.140 --> 00:10:37.240
+Pabrik juga dapat membantu Anda menerjemahkan query pertama Anda.
+
+00:10:37.860 --> 00:10:41.620
+Perintah explain, mengambil pernyataan SKL dan mengembalikan query KKL yang setara.
+
+00:10:42.100 --> 00:10:44.840
+Gunakan untuk mempelajari polanya, lalu baca output baris demi baris.
+
+00:10:45.040 --> 00:10:49.340
+Jangan hanya menempelkannya, dan melanjutkan karena pipa menunjukkan logika dalam urutan mesin memprosesnya.
+
+00:10:50.300 --> 00:10:52.680
+Satu detail kecil menyebabkan banyak kesalahan awal.
+
+00:10:53.320 --> 00:10:54.600
+Nama kolom pekah huruf besar pecil.
+
+00:10:55.500 --> 00:10:57.180
+Nama layanan dan nama layanan bukanlah kolom yang sama.
+
+00:10:57.180 --> 00:11:02.640
+Mulailah dengan tag, salin nama kolom secara langsung, dan gunakan nama yang membuat query dapat dibaca 6 minggu dari sekarang.
+
+00:11:03.160 --> 00:11:04.940
+Pemberitaan memberi tahu Anda peristiwa mana yang perlu diperhatikan.
+
+00:11:05.320 --> 00:11:08.120
+Pertanyaan berikutnya adalah apakah peristiwa tersebut membentuk pola dari waktuku.
+
+00:11:08.560 --> 00:11:11.520
+Saat bekerja dengan data direct waktu dan log, buka kumpulan data peristiwa apapun,
+
+00:11:11.580 --> 00:11:13.720
+dan hal pertama yang harus Anda lakukan adalah menemukan stepel walk.
+
+00:11:13.880 --> 00:11:17.560
+Kolom tersebut memberi tahu Anda di mana setiap rekaman berada dalam urutan tersebut,
+
+00:11:17.740 --> 00:11:21.140
+dan tanpanya daftar panjang kesalahan atau pembacaan perangkat hanyalah gangguan tanpa arah.
+
+00:11:21.340 --> 00:11:24.000
+Misalnya suatu layanan menghasilkan 500 kegagaran seharian.
+
+00:11:24.000 --> 00:11:29.180
+Jumlah tersebut memberi tahu Anda bahwa ada masalah, tetapi tidak memberi tahu Anda apakah kegagalan tersebut muncul secara perlahan,
+
+00:11:29.300 --> 00:11:31.340
+dimulai saat makan siang, atau terjadi dalam saat telah penerapan.
+
+00:11:32.060 --> 00:11:36.020
+Waktu mengubah jumlah tersebut menjadi urutan yang dapat Anda selidiki, dan disitulah cerita sebenarnya dimulai.
+
+00:11:36.420 --> 00:11:39.820
+KQL menggunakan BIN untuk mengelompokkan stepel waktu ke dalam kelompok waktu reguler.
+
+00:11:40.380 --> 00:11:42.620
+Jika Anda ingin melihat kegagalan setiap jam, Anda dapat menulis.
+
+00:11:42.620 --> 00:12:09.020
+Jadi setiap kegagalan antara pukul 10.10 dan 10.19 terjadi pada jam esat,
+
+00:12:09.020 --> 00:12:12.980
+hasilnya adalah garis waktu yang bersih, bukan kumpulan baris individual untuk setiap permintaan.
+
+00:12:13.600 --> 00:12:16.200
+Ganti satu jam menjadi lima menit saat Anda perlu memperbesarin singkat.
+
+00:12:16.820 --> 00:12:18.400
+Ganti ke satu hari saat Anda lebih panjang.
+
+00:12:18.940 --> 00:12:20.480
+Ukuran bakat mengubah cerita sepenuhnya.
+
+00:12:21.280 --> 00:12:26.360
+Tampilan harian dapat menyembunyikan pemadaman selama lima menit dapat membuat tren selama enam bulan tampak seperti gangguan ajak.
+
+00:12:26.960 --> 00:12:28.380
+Jadi, mulailah dengan keputusan.
+
+00:12:28.620 --> 00:12:30.560
+Yang perlu Anda buat, lalu pilih jendela waktu yang menunjukkan.
+
+00:12:30.720 --> 00:12:32.480
+Pola yang sama ini berlaku untuk semua jenis.
+
+00:12:32.480 --> 00:12:34.660
+Hitung kunjungan halaman berdasarkan jam.
+
+00:12:34.860 --> 00:12:36.400
+Kelompokan pembinaan pengiriman berdasarkan hari.
+
+00:12:36.580 --> 00:12:38.120
+Rata-rata pembacaan suhu setiap 15 menit.
+
+00:12:38.540 --> 00:12:41.740
+Pueri tetap sama karena waktu selalu menjadi salah satu bidang pengelompokan Anda.
+
+00:12:42.740 --> 00:12:43.900
+Pembacaan perangkat KKL
+
+00:12:43.900 --> 00:12:44.960
+Dengan stempel
+
+00:12:44.960 --> 00:12:46.320
+Waktu yang lalu
+
+00:12:46.320 --> 00:12:49.480
+7 hari meringkas suhu rata-rata menghasilkan suhu AVG
+
+00:12:49.480 --> 00:12:51.900
+Berdasarkan stempel waktu bin 1 jam ID
+
+00:12:51.900 --> 00:12:53.200
+Perangkat, urutkan
+
+00:12:53.940 --> 00:12:55.400
+Berdasarkan stempel waktu ASC
+
+00:12:55.400 --> 00:13:00.140
+Sekarang Anda dapat membandingkan perangkat dari waktu ke waktu tanpa mengalibar sensor mentah.
+
+00:13:00.140 --> 00:13:03.520
+Jika satu perangkat melayang ke atas sementara yang lain tetap datar,
+
+00:13:03.700 --> 00:13:05.320
+Tim operasi memiliki pertanyaan yang terfokus.
+
+00:13:06.020 --> 00:13:08.580
+Apakah mesin itu terlalu panas atau sensor memberikan data yang buruk?
+
+00:13:08.980 --> 00:13:09.520
+Namun ilah masalah.
+
+00:13:09.980 --> 00:13:12.160
+Ringkasan reguler melewatkan pakejadian, pakejadian.
+
+00:13:12.460 --> 00:13:13.100
+Kesenjangan tersebut
+
+00:13:13.100 --> 00:13:17.140
+Satu jam yang hilang mungkin berarti tidak ada yang mengunjungi situs atau perangkat menjadi senyap
+
+00:13:17.140 --> 00:13:19.040
+Atau alur penyerapan Anda berhenti berfungsi.
+
+00:13:19.640 --> 00:13:21.160
+Pasungan tersebut menceritakan kisah yang berbeda.
+
+00:13:21.500 --> 00:13:25.180
+Gunakan mic series saat Anda memerlukan rangkaian waktu berkelanjutan dengan setiap interval yang ada.
+
+00:13:25.560 --> 00:13:28.640
+Anda memutuskan apa arti interval yang hilang dengan menetapkan nilai default.
+
+00:13:28.640 --> 00:13:33.220
+K peristiwa layanan KKL di mana stempel waktu yang lalu 24 jam.
+
+00:13:33.960 --> 00:13:40.200
+Di mana kode status menghasilkan 500 membuat hitungan kegagalan rangkaian menghasilkan penghitung default pada stempel waktu langkah 1 jam.
+
+00:13:40.680 --> 00:13:43.660
+Itu membangun rangkaian jam demi jam dan mengisi jam kosong dengan 0.
+
+00:13:44.300 --> 00:13:45.980
+Namun gunakan 0 hanya jika 0 masuk akal.
+
+00:13:46.740 --> 00:13:49.600
+Untuk kesalahan dari sumber yang dapat diandalkan, 0 biasanya berarti tidak ada kesalahan.
+
+00:13:50.200 --> 00:13:54.400
+Untuk pembecaan suhu, jika sensor offline memasukkan 0 akan membuat pembekuan palsu.
+
+00:13:55.180 --> 00:13:56.720
+Data yang hilang bukan hanya masalah bagan.
+
+00:13:56.720 --> 00:14:00.720
+Ini menunjukkan pertanyaan nyata tentang proses bisnis dan umpan data di belakangnya.
+
+00:14:01.340 --> 00:14:03.840
+Sebelum Anda berkomitmen untuk membuat laporan uji cerita dengan Ren.
+
+00:14:04.260 --> 00:14:08.100
+Kelompokan kejadian Anda ke dalam kelompok waktu dan tambahkan bahkan langsung di set query KKL.
+
+00:14:08.100 --> 00:14:15.800
+Peristiwa layanan KKL dengan stempel waktu 24 jam yang lalu, dengan kode status menghasilkan 500 meringkas jumlah kegagalan,
+
+00:14:16.160 --> 00:14:19.720
+PLS menghitung berdasarkan stempel waktu bin 1H bagan waktu render.
+
+00:14:20.720 --> 00:14:22.360
+Anda belum membuat dashboard akhir.
+
+00:14:23.180 --> 00:14:26.760
+Anda memeriksa menjawab pertanyaan Anda, apakah kegagalan melonjak setelah rilis?
+
+00:14:27.100 --> 00:14:28.640
+Apakah kegagalan terjadi pada waktu yang sama setiap?
+
+00:14:28.980 --> 00:14:30.280
+Apakah keledakan menghilang setelah perbaikan?
+
+00:14:30.280 --> 00:14:33.620
+Bahkan menunjukkan kepada Anda bahwa lebih cepat daripada menggulikisi angka,
+
+00:14:33.760 --> 00:14:37.900
+setelah Anda memiliki rangkaian yang bersih, KKL dapat menemukan nilai yang tidak biasa dengan anomalisi ke posisi rangkaian.
+
+00:14:38.340 --> 00:14:39.100
+Simpan itu untuk nanti.
+
+00:14:39.620 --> 00:14:42.340
+Pertama, tentukan stempel waktu ukuran baket dan apa arti nilai yang nilai.
+
+00:14:43.180 --> 00:14:48.860
+Fungsi anomali menandai perubahan tetapi tidak dapat memberitahu Anda apakah itu sensor yang rusak, kampanye pemasaran, atau insiden nyata.
+
+00:14:50.040 --> 00:14:51.920
+Log seringkali memerlukan konteks dari tabel lain.
+
+00:14:52.340 --> 00:14:54.280
+Permintaan mentah mungkin menyertakan ID pelanggan,
+
+00:14:54.460 --> 00:14:56.660
+sementara tabel lain menyimpan tingkatan atau wilayah pelanggan.
+
+00:14:56.660 --> 00:15:01.280
+Kabungan memungkinkan Anda menggabungkannya sehingga Anda dapat melihat apakah lonjakan memengaruhi grup pelanggan tertentu.
+
+00:15:01.360 --> 00:15:04.480
+Simpan data kejadian di sebelah kiri, lalu tarik detail bisnis yang Anda perlukan saja.
+
+00:15:04.880 --> 00:15:09.340
+Untuk investigasi yang lebih panjang, gunakan net untuk memberi nama sepotong logika query sekali dan menggunakannya kemudian.
+
+00:15:09.360 --> 00:15:13.460
+Tentukan kegagalan 24 jam terakhir, lalu hitung berdasarkan layanan dalam satu hasil,
+
+00:15:13.620 --> 00:15:15.200
+dan buat bagian berdasarkan jam di hasil lainnya.
+
+00:15:15.660 --> 00:15:19.520
+Itu membuat query Anda tetap mudah dibaca dan mencegah dua versi filter yang sama terpisah.
+
+00:15:20.140 --> 00:15:22.020
+Analisis hanya penting jika seseorang dapat mendapatkan penyelanjutin.
+
+00:15:22.020 --> 00:15:27.140
+Pola dalam KQL menjadi berharga hanya jika pola tersebut sampai ke tim yang dapat menyelidiki layanan,
+
+00:15:27.540 --> 00:15:30.760
+memeriksa perangkat, atau menghubungi pelanggan sebelum kejadian berikutnya terjadi.
+
+00:15:32.860 --> 00:15:34.740
+Memulai di Fabrik dan menerapkan wawasan
+
+00:15:34.740 --> 00:15:38.780
+Untuk memulai di Fabrik, Anda memerlukan ruang kerja pada kapasitas yang diaktifkan Fabrik.
+
+00:15:38.940 --> 00:15:41.780
+Tanpa itu, Anda bahkan tidak akan melihat item intelijen waktu nyata yang Anda perlukan.
+
+00:15:42.100 --> 00:15:45.020
+Buat rumah kejadian di ruang kerja itu, buka penjerajah rumah kejadian,
+
+00:15:45.300 --> 00:15:48.080
+dan tambahkan basis data KQL dari area basis data KQL.
+
+00:15:48.080 --> 00:15:49.840
+Beri nama yang jelas sejak hari pertama.
+
+00:15:50.160 --> 00:15:54.180
+Fabrik mengizinkan huruf, angka garis bawah, titik, dan tanda hubung, tetapi tidak ada karakter khusus.
+
+00:15:54.720 --> 00:15:58.520
+Nama seperti operasi peristiwa mengatakan lebih banyak hal daripada basis data uji 2,
+
+00:15:58.640 --> 00:16:00.960
+terutama 6 bulan kemudian saat ruang kerja Anda penuh dengan berf.
+
+00:16:01.100 --> 00:16:03.600
+Saat Anda membuatnya, Fabrik menanyakan jenis basis data yang Anda ingin.
+
+00:16:03.940 --> 00:16:08.360
+Bagi sebagian besar tim, pilih basis data baru yang memberi Anda basis data yang menerima dan menyimpan datanya sendiri.
+
+00:16:09.100 --> 00:16:13.840
+Basis data pintasan adalah pengikut yang menunjuk ke basis data KQL lain di Fabrik atau Azure Data Explorer.
+
+00:16:13.840 --> 00:16:18.560
+Gunakan itu saat data sudah ada di tempat lain dan tim Anda hanya perlu akses tanpa menuplikasinya.
+
+00:16:19.520 --> 00:16:22.420
+Fabrik juga membuat kumpulan query KQL tertanam dengan basis data.
+
+00:16:23.160 --> 00:16:24.800
+Buka dan Anda dapat langsung menjalankan query.
+
+00:16:25.360 --> 00:16:30.200
+Ganti namanya nanti jika nama default membingungkan, tetapi jangan menunggu penamaan yang sempurna sebelum Anda mulai belajar.
+
+00:16:30.960 --> 00:16:33.540
+Buat kumpulan data kecil yang familiar dan ajukan satu pertanyaan yang berguna.
+
+00:16:34.120 --> 00:16:36.400
+File CSV dan JSON sangat cocok untuk sesi pertama.
+
+00:16:36.400 --> 00:16:41.700
+File tersebut memungkinkan Anda melihat struktur tabel, mengonfirmasi jenis kolom, dan merasa nyaman sebelum menghubungkan sumber langsung.
+
+00:16:42.180 --> 00:16:47.020
+Setelah pola diklik, Anda dapat memasukkan data melalui aliran peristiwa, hak peristiwa, atau sumber lain yang didukung.
+
+00:16:47.440 --> 00:16:48.480
+Buat jari pertama Anda tetap sedar.
+
+00:16:48.840 --> 00:16:49.480
+Buat data sampel.
+
+00:16:50.180 --> 00:16:50.700
+Gunakan tegna.
+
+00:16:51.100 --> 00:16:52.440
+Gunakan tempat untuk fokus pada suatu kuning.
+
+00:16:52.780 --> 00:16:54.000
+Gunakan kasam untuk membuat rat-rat.
+
+00:16:54.480 --> 00:16:55.740
+Lalu gunakan render untuk melihat polanya.
+
+00:16:56.160 --> 00:17:00.160
+Perhutuan singkat itu mengajarkan Anda lebih dari sekedar lingkungan demo yang luas dengan 10 pengaturan di setiap live.
+
+00:17:00.160 --> 00:17:02.140
+Setelah itu cari tahu di mana hasilnya harus ditempatkan.
+
+00:17:02.140 --> 00:17:05.980
+Anda dapat membuat laporan Power BI dari tabel KKL atau dari query yang disimpan.
+
+00:17:06.520 --> 00:17:12.040
+Power BI berfungsi dengan baik saat orang perlu menjelajahi angka, membandingkan periode, dan berbagi laporan di luar tim operasi.
+
+00:17:12.400 --> 00:17:13.600
+Anda juga tidak terbunji pada KKL.
+
+00:17:14.420 --> 00:17:20.360
+Fabrik menawarkan cara lain untuk bekerja dengan data, titik akhir, analitik, SQL, buku catatan, atau kumpulan query KKL mandiri.
+
+00:17:20.860 --> 00:17:22.740
+Yang mana yang Anda pilih bergantung pada orang dan tugasnya?
+
+00:17:23.420 --> 00:17:24.760
+Analis data mungkin menginginkan laporan.
+
+00:17:24.900 --> 00:17:26.420
+Teknisi data mungkin menginginkan buku catatan.
+
+00:17:26.420 --> 00:17:28.980
+Pemimpin operasi mungkin hanya memerlukan open dashboard dan peringatan.
+
+00:17:29.580 --> 00:17:31.140
+Ada juga pertimbangan Fabrik yang lebih besar.
+
+00:17:31.140 --> 00:17:38.400
+Jika beban kerja lain memerlukan akses ke data ini melalui satu danau, Anda dapat mengonfigurasi properti folder satu danau untuk mengekspos data basis data KKL dalam format data.
+
+00:17:38.580 --> 00:17:43.560
+Namun jangan aktifkan itu hanya karena itu merupakan aktifkan hanya jika beban kerja Fabrik lain benar-benar membutuhkan data tersebut.
+
+00:17:44.100 --> 00:17:49.300
+Sebelum volume acara langsung meningkat, tentukan penyimpanan data, izin query, kepemilikan tabel, dan tujuan peringatan.
+
+00:17:49.840 --> 00:17:52.580
+Peringatan yang masuk ke kotak surat tanpa pengawasan tidak akan melindungi siapapun.
+
+00:17:53.000 --> 00:17:56.220
+Tabel tanpa pemilik secara bertahap berubah menjadi misteri yang dihindari semua orang.
+
+00:17:56.980 --> 00:17:59.020
+Ajukan satu pertanyaan praktis sebelum Anda mulai membangun.
+
+00:17:59.020 --> 00:18:03.540
+Apakah Anda memerlukan laporan tentang apa yang terjadi minggu lalu atau apakah Anda perlu menangkap perubahan sementara seorang musuh dapat?
+
+00:18:03.820 --> 00:18:06.320
+Jawabannya menentukan apakah KKL termasuk dalam desain Anda.
+
+00:18:07.240 --> 00:18:07.680
+Kesimpulah.
+
+00:18:08.300 --> 00:18:09.160
+Lihat dengan satu pertanyaan.
+
+00:18:09.640 --> 00:18:14.320
+Basis data KKL mungkin kan Anda melacak peristiwa dari waktu ke waktu hingga pola berubah menjadi keputusan yang dapat Anda tindakan juga.
+
+00:18:14.700 --> 00:18:17.820
+Namun, tipuan utamanya adalah tempat pembelajaran yang sebenarnya dimulai.
+
+00:18:18.480 --> 00:18:21.980
+Perlangganan MTG65FM untuk informasi lebih lanjut tentang Fabrik Power Platform dan A.
+
+00:18:22.360 --> 00:18:26.860
+Selanjutnya, tonton sesi berikutnya tempat kami menulis query KKL pemula terhadap data log nyata satu BIPA pada satwa.
+
+00:18:26.860 --> 00:18:28.860
+Terima kasih.
+
+00:18:28.860 --> 00:18:29.860
+Terima kasih.

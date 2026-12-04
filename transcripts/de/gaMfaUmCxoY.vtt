@@ -1,0 +1,1060 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:04.080
+Willkommen zu einer weiteren Episode der Microsoft Knowledge Nuggets auf M365FM.
+
+00:00:04.480 --> 00:00:05.220
+Ich bin Mirko Peters.
+
+00:00:05.660 --> 00:00:09.040
+Das heutige Thema ist etwas, auf das sich jedes Unternehmen verlässt, worüber es aber selten nachdenkt.
+
+00:00:09.140 --> 00:00:09.800
+E-Mail-Sicherheit.
+
+00:00:10.120 --> 00:00:11.500
+Hier ist eine Zahl, die Sie aufheischen lassen sollen.
+
+00:00:11.860 --> 00:00:15.680
+90% aller Cyber-Angriffe auf Unternehmen beginnen an einem Ort, dem Posteingang.
+
+00:00:16.100 --> 00:00:18.800
+Kein gehackter Server, keine kompromittierte App, einfach nur einzige E-Mail.
+
+00:00:19.560 --> 00:00:21.900
+Und wenn es Ihnen wie den meisten geht, gehen Sie davon aus, dass Sie die E-Mails geschützt sind.
+
+00:00:22.120 --> 00:00:22.800
+Dann haben Sie recht, es sind Sie.
+
+00:00:23.360 --> 00:00:25.540
+Aber Sie wissen wahrscheinlich nicht genau, wo dieser Schutz endet.
+
+00:00:25.540 --> 00:00:31.840
+Am Ende dieser Folge werden Sie genau wissen, was Exchange Online Protection leistet, wo die Grenzen liegen und ob Sie mehr benötigen.
+
+00:00:32.640 --> 00:00:38.160
+Wir behandeln drei Filter-Ebenen, ein Sicherheitsnetz für durchgerutschte Nachrichten und die Upgrade-Entscheidung, die Ihr Unternehmen retten könnte.
+
+00:00:38.940 --> 00:00:39.980
+Hier ist die einfachste Definition.
+
+00:00:41.000 --> 00:00:42.380
+Was genau ist Exchange Online Protection?
+
+00:00:43.620 --> 00:00:49.260
+Exchange Online Protection, kurz EOP, ist die integrierte E-Mail-Sicherheitsebene, die in jedem Microsoft 365-Plan enthalten ist.
+
+00:00:49.800 --> 00:00:52.480
+Keine zusätzlichen Kosten, keine Einrichtung für den Basisschutz erforderlich.
+
+00:00:52.780 --> 00:00:53.340
+Es ist einfach da.
+
+00:00:53.340 --> 00:00:56.480
+Stellen Sie es sich wie den Sicherheitsdienst am Eingang Ihres Bürogebäudes vor.
+
+00:00:56.740 --> 00:01:00.480
+Der Wachmann kontrolliert jeden, der eintritt, prüft den Ausweis und verifiziert die Zugangsberechtigung.
+
+00:01:01.040 --> 00:01:03.360
+Aber sobald die Person durch die Tür ist, folgt dir der Wachmann nicht weiter.
+
+00:01:03.780 --> 00:01:04.700
+Und genau das macht EOP.
+
+00:01:05.460 --> 00:01:06.500
+Es hat drei Kernaufgaben.
+
+00:01:06.800 --> 00:01:09.160
+Spam stoppen, Malware blockieren und einfaches Phishing abfangen.
+
+00:01:09.680 --> 00:01:10.540
+Alles läuft in der Cloud.
+
+00:01:10.860 --> 00:01:12.940
+Sie müssen also keine Server warten oder Software aktualisieren.
+
+00:01:13.500 --> 00:01:14.280
+Hier ist der entscheidende Punkt.
+
+00:01:14.860 --> 00:01:18.080
+EOP ist immer aktiv, auch wenn Sie keine einzige Einstellung ändern.
+
+00:01:18.080 --> 00:01:23.960
+Sie könnten eine Microsoft 365-Lizenz kaufen, das Admin-Center nie öffnen und EOP würde dennoch Ihre E-Mails filtern.
+
+00:01:24.320 --> 00:01:25.720
+Es ist jedoch keine vollständige Sicherheits-Suite.
+
+00:01:26.040 --> 00:01:27.280
+Es ist das Fundament des absoluten Nebens.
+
+00:01:27.560 --> 00:01:30.740
+Und da Sie ohnehin dafür bezahlen, sollten Sie auch verstehen, was Sie damit bekommen haben.
+
+00:01:31.800 --> 00:01:32.300
+Ebene 1.
+
+00:01:32.420 --> 00:01:32.920
+Anti-Spam.
+
+00:01:32.920 --> 00:01:34.660
+Fangen wir mit der ersten Ebene an.
+
+00:01:34.860 --> 00:01:36.340
+Derjenigen, die das meiste Rauschen bewältigt.
+
+00:01:36.500 --> 00:01:36.780
+Spam.
+
+00:01:37.180 --> 00:01:38.120
+Spam ist eine Frage des Volumens.
+
+00:01:38.420 --> 00:01:40.820
+Etwa 99% der unerwünschten E-Mails sind Massenmüll.
+
+00:01:41.120 --> 00:01:42.420
+Newsletter, die Sie nie abonniert haben.
+
+00:01:43.080 --> 00:01:44.360
+Werbeangebote, zufälliger Kram.
+
+00:01:44.840 --> 00:01:45.920
+Aber Spam ist nicht nur lästig.
+
+00:01:46.700 --> 00:01:48.300
+Er ist auch die Tarnung, hinter der sich Angreifer versteckt.
+
+00:01:48.840 --> 00:01:50.280
+Wie filtert EOP das also?
+
+00:01:50.740 --> 00:01:51.240
+Auf drei Wegen.
+
+00:01:51.600 --> 00:01:52.600
+Erstens Verbindungsfilterung.
+
+00:01:53.280 --> 00:01:56.340
+EOP hilft die IP-Adresse des Send-in-Service anhand bekannter Reputationslisten.
+
+00:01:57.260 --> 00:02:02.200
+Wenn diese IP eine Vorgeschichte im Spam-Versand hat, wird die Nachricht blockiert, bevor sie überhaupt ihr Postfach erreicht.
+
+00:02:02.200 --> 00:02:03.800
+Zweitens Inhaltsfilterung.
+
+00:02:04.360 --> 00:02:08.540
+EOP scannt die tatsächlichen Wörter und Muster in der E-Mail, betrefft seinen Fließtext, eingebettete Links.
+
+00:02:08.940 --> 00:02:10.060
+Es sucht nach Anzeichen für Spam.
+
+00:02:10.600 --> 00:02:12.400
+Drittens Massenbeschwerde, Feedback schleifen.
+
+00:02:13.240 --> 00:02:17.280
+Wenn genügend Nutzer einen Absender als Spam markieren, lernt EOP dazu und blockiert diesen Absender für alle.
+
+00:02:17.740 --> 00:02:21.820
+Das Ziel ist einfach, Spam aus dem Posteingang fernhalten, ohne versehentlich legitime E-Mails zu löschen.
+
+00:02:22.180 --> 00:02:23.280
+Was passiert also mit markiertem Spam?
+
+00:02:23.620 --> 00:02:25.880
+Er landet in der Quarantäne oder im Junk-E-Mail-Ordner des Benutzers.
+
+00:02:26.180 --> 00:02:27.340
+Administratoren können festlegen, was er wird.
+
+00:02:27.340 --> 00:02:30.900
+Angenommen, ein Absender von einer bekannten Spam-Liste versucht, Ihnen ein Angebot zu senden.
+
+00:02:31.380 --> 00:02:35.000
+EOP erkennt die IP, identifiziert sie und blockiert die Nachricht, bevor Sie sie überhaupt sehen.
+
+00:02:35.980 --> 00:02:37.500
+Die meisten Benutzer bemerken dies gar nicht.
+
+00:02:37.840 --> 00:02:40.420
+Es arbeitet völlig unsichtbar, aber Administratoren haben die Kontrolle.
+
+00:02:41.100 --> 00:02:43.780
+Sie können anpassen, wie aggressiv der Filter ist, Standard oder streng.
+
+00:02:44.260 --> 00:02:46.020
+Sie können Listen für zugelassene und blockierte Absender.
+
+00:02:46.620 --> 00:02:50.780
+Sie können Quarantänebenachrichtigungen konfigurieren, damit Benutzer erfahren, wenn etwas zurückgehalten wurde.
+
+00:02:50.780 --> 00:02:52.200
+Warum ist das wichtig?
+
+00:02:52.480 --> 00:02:54.260
+Weil Spam den Großteil aller E-Mail-Angriffe ausmacht.
+
+00:02:54.900 --> 00:02:57.160
+Das Herausfiltern reduziert das Rauschen für die anderen Ebenen.
+
+00:02:57.500 --> 00:03:01.040
+So können sich die Anti-Malware- und Anti-Phishing-Systeme auf echte Bedrohungen konzentrieren,
+
+00:03:01.200 --> 00:03:02.160
+statt im Müll unterzugehen.
+
+00:03:03.100 --> 00:03:04.140
+Ebene 2, Anti-Malware.
+
+00:03:04.620 --> 00:03:07.040
+Spam ist meist lästig, Malware ist gefährlich.
+
+00:03:07.480 --> 00:03:09.580
+Sprechen wir also über die zweite Ebene, den Anti-Malware-Schutz.
+
+00:03:09.960 --> 00:03:13.060
+Dieser erkennt Viren, Ransomware und Trojaner, die in Anhängen verborgen sind.
+
+00:03:13.540 --> 00:03:14.160
+So funktioniert es.
+
+00:03:14.560 --> 00:03:19.580
+Wenn eine E-Mail mit Anhang eintrifft, prüft EOP diese Datei in Echtzeit anhand einer Datenbank bekannter Malware-Signaturen.
+
+00:03:19.580 --> 00:03:23.380
+Es nutzt auch Heuristiken, also Verhaltensmuster, die auf Unregelmäßigkeiten hinweisen.
+
+00:03:24.560 --> 00:03:25.500
+Was genau wird also blockiert?
+
+00:03:26.080 --> 00:03:29.400
+Standardmäßig blockiert EOP ausführbare Dateien wie EXE und SCR.
+
+00:03:29.960 --> 00:03:31.600
+Es blockiert Skripte wie VBS und JOS.
+
+00:03:32.380 --> 00:03:36.260
+Es blockiert Archive, die verdächtigen Code enthalten, eine ganze Liste gängiger gefährlicher Dateitypen.
+
+00:03:36.580 --> 00:03:37.820
+Aber hier liegt die entscheidende Einschränkung.
+
+00:03:38.220 --> 00:03:40.240
+EOP führt keine Sandbox-Analyse für unbekannte Dateien.
+
+00:03:40.520 --> 00:03:42.720
+Es kann nur Bedrohungen abfangen, die bereits identifiziert wurden.
+
+00:03:43.160 --> 00:03:46.300
+Wenn eine brandneue Malware im Posteingang landet, die noch niemand zuvor gesehen hat,
+
+00:03:46.300 --> 00:03:47.760
+hat EOP keine Signatur dafür.
+
+00:03:48.240 --> 00:03:49.240
+Also wird die Nachricht zugestellt.
+
+00:03:49.840 --> 00:03:53.280
+Um Zero-Day-Malware abzufangen, ist Defender for Office 365 erforderlich,
+
+00:03:53.340 --> 00:03:56.500
+dass unbekannte Dateien in einer isolierten Sandbox ausführt, um ihr Verhalten zu prüfen.
+
+00:03:57.480 --> 00:03:58.140
+Machen wir es konkret.
+
+00:03:58.820 --> 00:04:01.820
+Jemand schickt Ihnen ein PDF mit einem eingebetteten Makro, das als bösartig bekannt ist.
+
+00:04:02.100 --> 00:04:05.240
+EOP erkennt die Signatur, stellt die Nachricht unter Quarantäne und Sie sehen sie nie.
+
+00:04:05.720 --> 00:04:07.160
+Die Malware gelangt nie auf Ihrem Computer.
+
+00:04:07.540 --> 00:04:08.100
+Das ist die gute Nachricht.
+
+00:04:08.520 --> 00:04:09.560
+Was passiert mit der Kanter-Malware?
+
+00:04:10.020 --> 00:04:12.040
+Die Nachricht wird unter Quarantäne gestellt oder komplett abgelehnt.
+
+00:04:12.280 --> 00:04:13.260
+Sie erreicht nie Ihren Posteingang.
+
+00:04:13.320 --> 00:04:16.280
+Es gibt ein Backup-System namens Zero-Hour-Auto-Purge, kurz ZAP.
+
+00:04:16.280 --> 00:04:21.000
+Wenn ein schädlicher Anhang zugestellt wird und Microsoft's Threat Intelligence aktualisiert wird,
+
+00:04:21.360 --> 00:04:24.220
+kann ZAP diese Nachricht rückwirkend aus ihrem Posteingang entfernen.
+
+00:04:24.540 --> 00:04:27.600
+Wir gehen später im Detail auf ZAP ein, aber für den Moment ist dies der Grund, warum das für Sie wichtig.
+
+00:04:28.160 --> 00:04:30.360
+Die meisten Ransomware-Angriffe beginnen mit einer E-Mail voller Malware.
+
+00:04:30.360 --> 00:04:34.600
+Jemand öffnet einen Anhang und innerhalb weniger Minuten ist das gesamte Unternehmen von seinen Dateien ausgesperrt.
+
+00:04:35.260 --> 00:04:38.420
+EOP fängt die bekannten Dinge ab, was immer noch die große Mehrheit der Angriffe ausmacht.
+
+00:04:38.980 --> 00:04:41.660
+Zählt nicht alles auf, aber es verhindert genug, um einen echten Unterschied zu machen.
+
+00:04:42.540 --> 00:04:43.580
+Ebene 3 Anti-Phishing
+
+00:04:43.580 --> 00:04:46.300
+Wir kommen nun zu der Ebene, die Menschen am häufigsten täuschen.
+
+00:04:46.780 --> 00:04:48.380
+Phishing unterscheidet sich von Spam und Malware.
+
+00:04:49.080 --> 00:04:49.800
+Es geht nicht um Code.
+
+00:04:50.220 --> 00:04:50.920
+Es geht um Täuschung.
+
+00:04:51.340 --> 00:04:53.560
+Gefälschte Anmeldeseiten, die identisch mit dem Original aussehen.
+
+00:04:54.140 --> 00:04:55.940
+Dringende Anfragen, die sofortiges Handeln erfordert.
+
+00:04:55.940 --> 00:05:01.100
+Absenderadressen, die leicht falsch geschrieben sind, Microsoft.com statt Microsoft.com statt Microsoft.com.
+
+00:05:01.160 --> 00:05:03.220
+Das ist Social Engineering, kein technischer Exploit.
+
+00:05:03.720 --> 00:05:05.300
+Was tut EOP also tatsächlich gegen Phishing?
+
+00:05:05.800 --> 00:05:06.520
+Drei wesentliche Dinge.
+
+00:05:06.840 --> 00:05:07.840
+Erstens, Spoof-Intelligenz.
+
+00:05:08.540 --> 00:05:10.780
+EOP prüft, ob die Adresse des Absenders gefälscht wurde.
+
+00:05:11.380 --> 00:05:15.900
+Wenn eine E-Mail vorgibt, von ihrer Bank zu stammen, die zugrunde liegende Authentifizierung aber fehlt, schlägmarkiert EOP sie.
+
+00:05:16.740 --> 00:05:18.980
+Zweitens, Überprüfung von E-Mail-Authentifizierungsprotokollen.
+
+00:05:18.980 --> 00:05:20.780
+Das sind SPF, DKIM und DMACI.
+
+00:05:21.120 --> 00:05:24.720
+Dies sind technische Einträge im DNS, die bestätigen, dass der Absender eine Domain nutzen darf.
+
+00:05:25.380 --> 00:05:29.840
+Drittens, Nutzung von Machine-Learning-Modellen, die Verhaltensmuster von Absenderuntersuchungen, um Verdächtiges zu erkennen.
+
+00:05:30.620 --> 00:05:31.800
+Doch hier ist, was EOP nicht tut.
+
+00:05:32.320 --> 00:05:34.240
+Es erkennt keine Impersonation von spezifischen Personen.
+
+00:05:34.660 --> 00:05:39.040
+Wenn eine E-Mail so aussieht, als käme sie von ihrem CEO nach Geschenkarten fragt, wird EOP das wahrscheinlich nicht als gefährlich einstufen.
+
+00:05:39.420 --> 00:05:41.760
+Es kann nicht lernen, wer ihre Führungskräfte sind und sie direkt schützen.
+
+00:05:42.280 --> 00:05:43.740
+Das erfordert Defender for Office 365.
+
+00:05:44.340 --> 00:05:45.780
+Es kennt auch keine Links zum Zeitpunkt des Klicks.
+
+00:05:45.920 --> 00:05:51.240
+Wenn ein Link in einer E-Mail bei der Zustellung sicher aussieht, aber zwei Stunden später bösartig wird, erkennt EOP das nicht.
+
+00:05:52.080 --> 00:05:52.640
+Nehmen wir ein Beispiel.
+
+00:05:52.640 --> 00:05:55.100
+Sie erhalten eine E-Mail, die von ihrem Chef zu kommen scheint.
+
+00:05:55.720 --> 00:05:57.080
+Der Anzeigename lautet Sarah Johnson.
+
+00:05:57.480 --> 00:05:59.860
+Die Nachricht besagt, dass sie Geschenkkarten für einen Kunden benötigen.
+
+00:06:00.180 --> 00:06:03.300
+Aber die tatsächliche Absenderadresse ist sarajjohnson bei gmail.com.
+
+00:06:03.720 --> 00:06:04.560
+Eine Null statt einem O.
+
+00:06:04.980 --> 00:06:09.000
+EOP markiert dies eventuell, wenn die Domain verdächtig erscheint oder die Authentifizierung fehlschlägt.
+
+00:06:09.080 --> 00:06:13.420
+Aber es erkennt nicht, dass Sarah Johnson ihre tatsächliche Chefin ist und dies ein gezielter Identitätsdiebstahlangriff ist.
+
+00:06:14.360 --> 00:06:16.040
+Das sind große Lücke und genau hier kommt D-Mark-Spiel.
+
+00:06:16.040 --> 00:06:21.480
+D-Mark ist ein DNS-Eintrag, der empfangenen Mail-Servern mitteilt, was mit E-Mails zu tun ist, die die Authentifizierung nicht bestehen.
+
+00:06:21.960 --> 00:06:27.640
+Wenn Sie eine strikte D-Mark-E-Richtlinie für Ihre Domain veröffentlichen, wird es für Angreifer viel schwieriger, die E-Mail-Adressen Ihres Unternehmens zu fälschen.
+
+00:06:28.420 --> 00:06:32.020
+EOP nutzt D-Mark-Informationen, sofern verfügbar, kann diese jedoch nicht für Sie durchsetzen.
+
+00:06:32.340 --> 00:06:34.900
+Sie müssen dies selbst einrichten. Deshalb ist das Nutzerbewusstsein so wichtig.
+
+00:06:35.300 --> 00:06:38.640
+Selbst mit EOP kommen einige Phishing-Mails durch, insbesondere die gezielten Angriffe.
+
+00:06:39.740 --> 00:06:45.080
+EOP kann Sicherheitshinweise hinzufügen wie eine Warnung, dass der Absender nicht verifiziert ist, aber diese müssen aktiviert werden.
+
+00:06:45.640 --> 00:06:46.380
+Hier ist also das Fazit.
+
+00:06:46.840 --> 00:06:48.920
+Klassische Spam-Filter können Social Engineering nicht stoppen.
+
+00:06:49.440 --> 00:06:54.920
+Der Anti-Phishing-Schutz von EOP blockiert viele einfache Angriffe, hat aber klare Grenzen und genau darauf konzentrieren sich Angreifer.
+
+00:06:54.920 --> 00:06:58.840
+Das rückwirkende Sicherheitsnetz. Zero-Hour-Auto-Purge.
+
+00:06:59.280 --> 00:07:01.580
+Was passiert also, wenn eine schädliche E-Mail durch diese drei Ebenen schlüpft?
+
+00:07:01.900 --> 00:07:03.580
+Es wird passieren. Kein Filter ist perfekt.
+
+00:07:04.000 --> 00:07:05.460
+Hier kommt Zero-Hour-Auto-Purge ins Spiel.
+
+00:07:05.880 --> 00:07:07.840
+Godzap. Dies ist das Sicherheitsnetz von EOP.
+
+00:07:08.180 --> 00:07:08.840
+So funktioniert es.
+
+00:07:09.260 --> 00:07:12.100
+Zapp scannt kontinuierlich Nachrichten, die bereits in Posteingängen zugestellt wurden.
+
+00:07:12.640 --> 00:07:16.260
+Wenn Microsofts Threat Intelligence aktualisiert wird und ein neues Urteil vorliegt,
+
+00:07:16.340 --> 00:07:20.980
+etwa, dass eine vor zwei Stunden saubere Nachricht nun als malware markiert ist, entfernt Zapp sie automatisch.
+
+00:07:21.300 --> 00:07:23.000
+Ähm. Niemand muss einen Knopf drücken.
+
+00:07:23.000 --> 00:07:24.040
+Es passiert einfach.
+
+00:07:24.040 --> 00:07:26.420
+Das Zeitfenster beträgt 48 Stunden, hat er zu stehen.
+
+00:07:26.840 --> 00:07:29.460
+Das klingt vielleicht nicht nach viel, deckt aber die meisten verzögerten Erkennung an.
+
+00:07:30.200 --> 00:07:33.520
+Angreifer nutzen oft Tricks, bei denen eine Datei oder ein Link bei Ankunft harmlos ist,
+
+00:07:33.660 --> 00:07:34.940
+aber Stunden später bösartig wird.
+
+00:07:35.580 --> 00:07:36.460
+Zapp erkennt diese Änderung.
+
+00:07:36.940 --> 00:07:39.500
+Deckt Spam-Phishing, hochgradiges Phishing und Malware ab.
+
+00:07:40.120 --> 00:07:43.080
+Jedes Urteil löst basierend auf ihren bestehenden Richtlinien eine andere Aktion aus.
+
+00:07:43.360 --> 00:07:45.540
+Meisters verschieben in die Quarantäne oder den Junk-E-Mail-Ordner.
+
+00:07:46.120 --> 00:07:46.820
+Nun zu einer Neuerung.
+
+00:07:47.180 --> 00:07:50.180
+Seit Anfang 2026 wurde Zapp auf zwei zusätzliche Bereiche ausgeweitet.
+
+00:07:50.700 --> 00:07:52.320
+Erstens Microsoft Teams-Chat-Nachrichten.
+
+00:07:52.320 --> 00:07:55.740
+Wenn ein schädlicher Link oder eine Datei in einem Teams-Chat geteilt wird,
+
+00:07:55.880 --> 00:07:58.580
+kann Zapp sie rückwirkend für alle in der Unterhaltung entfernen.
+
+00:07:59.200 --> 00:08:00.620
+Zweitens der Ordner gelöschte Elemente.
+
+00:08:00.920 --> 00:08:01.740
+Das ist von großer Bedeutung.
+
+00:08:02.140 --> 00:08:05.740
+Früher hätte Zapp eine schädliche E-Mail, die ein Nutzer selbst gelöscht hatte, nicht angerührt.
+
+00:08:05.980 --> 00:08:06.520
+Nicht angerührt.
+
+00:08:06.700 --> 00:08:07.400
+Sie war bereits weg.
+
+00:08:07.760 --> 00:08:08.500
+Doch hier liegt das Problem.
+
+00:08:08.860 --> 00:08:10.300
+Gelöschte Elemente können wiederhergestellt werden.
+
+00:08:10.720 --> 00:08:13.020
+Daher scannt Zapp jetzt auch den Ordner gelöschte Elemente.
+
+00:08:13.400 --> 00:08:15.280
+Wenn nur das etwas gefährlich ist, wird es dort in Quarantäne verschoben.
+
+00:08:15.620 --> 00:08:18.680
+Das bedeutet, dass selbst E-Mails, die Nutzer als harmlos entsorgt haben, bereinigt werden.
+
+00:08:18.680 --> 00:08:19.760
+Und das Beste kommt noch.
+
+00:08:20.220 --> 00:08:21.380
+Keine Admin-Aktion erforderlich.
+
+00:08:21.760 --> 00:08:24.800
+Zapp ist standardmäßig für jedes einzelne Exchange-Online-Postfach aktiviert.
+
+00:08:25.320 --> 00:08:25.960
+Sie haben es hier eingeschaltet.
+
+00:08:26.320 --> 00:08:27.720
+Es war vom ersten Tag an einfach da.
+
+00:08:28.140 --> 00:08:29.360
+Lassen Sie mich ein konkretes Beispiel geben.
+
+00:08:29.680 --> 00:08:33.240
+Angenommen, ein bösartiges PDF passiert Ihrer anfänglichen Filter, weil es eine brandneue Variante ist.
+
+00:08:33.360 --> 00:08:35.580
+Es existiert noch keine Signatur dafür, also landet es in Ihrem Posteingang.
+
+00:08:35.980 --> 00:08:39.400
+Vrei Stunden später aktualisiert das Microsoft Threat Intelligence Team seine Signaturen.
+
+00:08:40.000 --> 00:08:41.760
+Sie haben die Datei nun als gefährlich eingestuft.
+
+00:08:42.480 --> 00:08:46.160
+Zapp scannt Ihren Posteingang, findet die E-Mail und verschiebt Sie unbemerkt in die Quarantäne.
+
+00:08:46.160 --> 00:08:48.640
+Sie haben nie erfahren, dass Sie da sind. Sie haben sie angeklickt.
+
+00:08:49.060 --> 00:08:51.260
+Und wenn Sie später Ihre E-Mails abrufen, ist sie bereits verschwunden.
+
+00:08:51.720 --> 00:08:52.380
+Was sieht der Benutzer?
+
+00:08:52.740 --> 00:08:54.380
+Die E-Mail verschwindet einfach aus dem Posteingang.
+
+00:08:54.480 --> 00:08:57.780
+Je nach Einstellung durch den Administrator erhalten Sie möglicherweise eine Quarantäne-Benachrichtigung.
+
+00:08:58.020 --> 00:08:59.180
+Meistens bleibt es jedoch unsichtbar.
+
+00:08:59.560 --> 00:09:00.640
+Die Bedrohung löst sich einfach auf.
+
+00:09:00.940 --> 00:09:01.500
+Warum ist das wichtig?
+
+00:09:01.780 --> 00:09:03.320
+Weil die Angriffserkennung nicht in Echtzeit erfolgt.
+
+00:09:03.640 --> 00:09:06.880
+Es gibt immer eine Zeitspanne zwischen dem Eintreffen einer Bedrohung und Ihrer Identifizierung.
+
+00:09:07.300 --> 00:09:08.100
+Zapp schließt diese Lücke.
+
+00:09:08.100 --> 00:09:17.140
+Es ist das Sicherheitsnetz für alle EOP-Kunden, egal ob Sie Freiberufler sind oder ein Unternehmen mit tausend Mitarbeitern, die Grenzen von EOP.
+
+00:09:17.700 --> 00:09:21.780
+Zapp ist hervorragend darin, das zu erfassen, was durchschlüpft, aber es hat Grenzen, ebenso wie EOP insgesamt.
+
+00:09:22.300 --> 00:09:24.840
+Lassen Sie uns offen darüber sprechen, was diese kostenlose Ebene leisten kann.
+
+00:09:25.320 --> 00:09:26.860
+EOP bewältigt Volumenfilterung sehr gut.
+
+00:09:27.280 --> 00:09:29.240
+Standard-Spam, bekannte Malware, einfaches Phishing.
+
+00:09:29.600 --> 00:09:30.960
+Es blockiert solche Dinge in großem Umfang.
+
+00:09:30.960 --> 00:09:37.040
+Laut Microsofts eigenem SLA werden über 90% aller Spam-Mails bei einer Falsch-Positiv-Rate von unter 1 zu 250.000 erkannt.
+
+00:09:37.720 --> 00:09:39.480
+Das sind solide Zahlen für alltägliche Bedrohungen.
+
+00:09:39.700 --> 00:09:42.280
+Aber für gezielte, ausgeklügelte Angriffe reicht EOP nicht aus.
+
+00:09:42.500 --> 00:09:43.360
+Ich stöße es an eine Grenze.
+
+00:09:43.640 --> 00:09:44.640
+Keine Sandbox-Detonation.
+
+00:09:45.040 --> 00:09:50.840
+Wenn ein Anhang brandneu ist und noch nie zuvor gesehen wurde, kann EOP ihn nicht in einer sicheren Umgebung öffnen, um sein Verhalten zu prüfen, um sein Verhalten zu prüfen.
+
+00:09:50.920 --> 00:09:52.660
+Es stellt die Nachricht einfach zu und hofft auf das Beste.
+
+00:09:53.040 --> 00:09:53.940
+Es sind große Sicherheitswürden.
+
+00:09:54.180 --> 00:09:55.100
+Keine Echtzeit-Link-Scan.
+
+00:09:55.100 --> 00:09:58.700
+EOP prüft URLs zwar beim Eintreffen der E-Mail, aber nicht erneut, wenn sie darauf klicken.
+
+00:09:59.000 --> 00:09:59.860
+Angreifer kennen diesen Trick.
+
+00:10:00.220 --> 00:10:03.780
+Sie senden einen sauberen Link, warten, bis er die Prüfung besteht und machen ihn erst nach der Zustellung bösartig.
+
+00:10:04.220 --> 00:10:05.160
+EOP erkennt das nicht.
+
+00:10:05.520 --> 00:10:06.600
+Kein Schutz vor Identitätswechsel.
+
+00:10:06.960 --> 00:10:14.300
+EOP kann gefälschte Domains wie Microsoft.com statt Microsoft.com erkennen, aber es lernt nicht, wer es CEO ist, um E-Mails zu markieren, die sich als diese ausgeben.
+
+00:10:15.440 --> 00:10:19.320
+Das erfordert ein völlig anderes Erkennungsniveau sowie automatisierte Untersuchungen und Reaktionen.
+
+00:10:19.800 --> 00:10:24.400
+Wenn eine Bedrohung dennoch durchdringt, kann EOP sie nicht in ihrer Umgebung verfolgen, andere betroffene Benutzer finden
+
+00:10:24.400 --> 00:10:26.060
+oder das System automatisch bereinigen.
+
+00:10:26.460 --> 00:10:27.840
+Dafür ist Defenderplan zwar erforderlich.
+
+00:10:28.380 --> 00:10:30.200
+Betrachten Sie nun die aktuelle Bedrohungslage.
+
+00:10:30.540 --> 00:10:35.020
+Aktuelle Untersuchungen zeigen, dass 50% der Angriffe reine Endpunktschutzsysteme vollständig umgehen können
+
+00:10:35.020 --> 00:10:38.220
+und Phishing-as-a-Service-Kids komplexe Angriffe billig und zugänglich machen.
+
+00:10:39.040 --> 00:10:44.220
+Für ein paar hundert Dollar können Kriminelle ein komplettes Phishing-Kit, gefälschte Webseiten, E-Mail-Vorlagen und sogar technischen Support kaufen.
+
+00:10:44.720 --> 00:10:45.880
+Das sind keine Script-Kitties mehr.
+
+00:10:46.220 --> 00:10:47.840
+Es ist organisiertes Verbrechen mit einem Abo-Modell.
+
+00:10:48.100 --> 00:10:48.760
+Hier ist ein reales Beispiel.
+
+00:10:49.280 --> 00:10:53.320
+Angenommen, ein Angreifer sendet ein Zero-Day-Mail-Beispiel, versteckt in einem Passwort geschützten Archiv.
+
+00:10:53.320 --> 00:10:54.740
+EOP kann dieses Archiv nicht.
+
+00:10:55.160 --> 00:10:56.780
+Es gibt keine Möglichkeit, den Inhalt zu überprüfen.
+
+00:10:57.160 --> 00:11:02.820
+Die Nachricht wird zugestellt, aber Defender for Office 365 kann die Datei in einer isolierten Sandbox ausführen,
+
+00:11:02.880 --> 00:11:05.200
+das Passwort eingeben und genau sehen, was die Malware tut.
+
+00:11:05.880 --> 00:11:06.480
+Das ist der Unterschied.
+
+00:11:07.200 --> 00:11:08.540
+Die realen Auswirkungen sind gravierend.
+
+00:11:08.980 --> 00:11:12.020
+Ein Unternehmen, das nur EOP nutzt, ist anfällig für Business-E-Mail-Compromise.
+
+00:11:12.840 --> 00:11:19.000
+BEC-Angriffe, bei denen sich jemand als Führungskraft ausgibt und ein Mitarbeiter dazu bringt, Geld zu überweisen oder sensible Daten zu teilen.
+
+00:11:19.000 --> 00:11:20.680
+Diese Angriffe nutzen keine Malware.
+
+00:11:21.040 --> 00:11:21.820
+Sie nutzen Psychologie.
+
+00:11:22.220 --> 00:11:23.680
+Und EOP hat keine Verteidigung dagegen.
+
+00:11:24.180 --> 00:11:25.100
+Aber hier ist die gute Nachricht.
+
+00:11:25.480 --> 00:11:27.760
+EOP stoppt immer noch die große Mehrheit der Standardangriffe.
+
+00:11:28.400 --> 00:11:32.620
+Drive-by-Phishing, Massen-Ransomware, offensichtlicher Spam, alles wird gefiltert, bevor Sie es überhaupt sehen.
+
+00:11:33.520 --> 00:11:36.160
+Für das durchschnittliche kleine Unternehmen ist EOP eine solide Basis.
+
+00:11:36.580 --> 00:11:37.520
+Es ist nur nicht das ganze Haus.
+
+00:11:38.160 --> 00:11:39.500
+Wann brauchen Sie Defender for Office 365?
+
+00:11:39.920 --> 00:11:41.300
+Wann müssen Sie also ein Upgrade durchführen?
+
+00:11:41.620 --> 00:11:45.160
+Sprechen wir über Defender for Office 365, denn hier werden die Lücken von EOP geschlossen.
+
+00:11:46.120 --> 00:11:48.520
+Defender Plan 1 kostet etwa 2 Dollar pro Benutzer pro Monat.
+
+00:11:49.000 --> 00:11:52.400
+Es ist in Microsoft 365 Business Premium und E5 Abonnements enthalten.
+
+00:11:53.100 --> 00:11:55.940
+Und ab August 2096 integriert Microsoft es auch in E3.
+
+00:11:56.340 --> 00:11:59.120
+Wenn Sie also E3 nutzen, prüfen Sie Ihre Lizenzierung, da Sie es vielleicht schon haben.
+
+00:11:59.560 --> 00:12:00.460
+Was fügt Plan 1 hinzu?
+
+00:12:00.860 --> 00:12:01.520
+Drei wichtige Dinge.
+
+00:12:01.900 --> 00:12:02.800
+Sichere Anlagen, Self-Attention.
+
+00:12:03.140 --> 00:12:05.220
+Dies ist die Sandbox-Ausführung, über die wir vorhin gesprochen haben.
+
+00:12:05.300 --> 00:12:09.880
+Wenn eine unbekannte Datei ankommt, öffnet Defender sie in einer isolierten Umgebung und beobachtet, was sie tut.
+
+00:12:10.360 --> 00:12:14.760
+Wenn sie versucht, Dateien zu verschlüsseln oder eine Verbindung zu einem Befehlserver aufzubauen, erkennt Defender dies und blockiert die Zustellung.
+
+00:12:15.160 --> 00:12:15.920
+EOP kann das nicht.
+
+00:12:16.320 --> 00:12:16.760
+Sichere Links.
+
+00:12:16.900 --> 00:12:17.260
+Safe Links.
+
+00:12:17.340 --> 00:12:20.160
+Dies scannt jede URL in dem Moment, in dem Sie darauf klicken, nicht nur beim eintreffenden E-Mail.
+
+00:12:20.740 --> 00:12:24.680
+Wenn ein Link bei der Zustellung Sicherware zwei Stunden später bösartig wird, erkennt Safe Links ihn.
+
+00:12:25.120 --> 00:12:26.740
+Es blockiert die Seite, bevor Sie sie überhaupt sehen.
+
+00:12:27.200 --> 00:12:29.520
+Dies schließt die Zeitlücke, die Angreifer gerne ausnutzen.
+
+00:12:29.880 --> 00:12:30.880
+Schutz vor Identitätsdiebstahl.
+
+00:12:31.500 --> 00:12:33.420
+Defender lernt, wer Ihre Führungskräfte sind.
+
+00:12:33.500 --> 00:12:35.900
+Ihr CEO, Ihr CFO, Ihr Personalleiter.
+
+00:12:36.520 --> 00:12:38.980
+Es erstellt eine Beziehungskarte der Person, den Sie normalerweise E-Mails schreiben.
+
+00:12:38.980 --> 00:12:45.760
+Wenn dann eine Nachricht eintrifft, die vorgibt, von einer dieser Personen zu stammen, markiert Defender sie, selbst wenn die sendende Domain aller Authentifizierungsprüfungen besteht.
+
+00:12:46.300 --> 00:12:50.640
+Das ist der Unterschied zwischen dem Erkennen einer gefälschten Domain und einem gezielten CEO-Betrugsversuch.
+
+00:12:50.920 --> 00:12:51.940
+Dann gibt es noch Defender Plan 2.
+
+00:12:52.280 --> 00:12:54.620
+Das kostet etwa 5 Dollar pro Benutzer pro Monat und ist in E5.
+
+00:12:54.840 --> 00:12:57.280
+Plan 2 fügt Untersuchungs- und Reaktionsfunktionen hinzu.
+
+00:12:57.680 --> 00:13:00.820
+Der Threat Explorer bietet Ihnen 30 Tage lang detaillierte Telemetriedaten zu machen.
+
+00:13:01.200 --> 00:13:03.480
+Sie können fragen wie, wer hat diese Phishing-Mail noch erhalten?
+
+00:13:03.900 --> 00:13:04.900
+Oder wer hat auf den Link geklickt?
+
+00:13:05.520 --> 00:13:06.800
+Ihr Minuten statt in Stunden beantwortet.
+
+00:13:06.800 --> 00:13:13.240
+Eine automatisierte Untersuchung und Reaktion, AIR, führt Playbooks automatisch aus, wenn ein Benutzer Phishing meldet.
+
+00:13:14.040 --> 00:13:20.680
+Sie findet alle betroffenen Empfänger, wertet Klicks aus und stellt Korrekturmaßnahmen zur Genehmigung bereit, was die Verweildauer von Tagen auf Minuten reduzieren kann.
+
+00:13:21.220 --> 00:13:21.980
+Wie entscheiden Sie sich also?
+
+00:13:22.420 --> 00:13:23.300
+Hier ist ein praktischer Leitfaden.
+
+00:13:23.840 --> 00:13:30.460
+Wenn Sie ein kleines Unternehmen in einer risikoarmen Branche mit grundlegenden Anforderungen sind, reicht EOP möglicherweise aus, aber ziehen Sie Defender Plan 1 dennoch ernsthaft in Betracht.
+
+00:13:30.900 --> 00:13:33.380
+Wie kosten Sie den Vergleich zu denen eine einzige Sicherheitsverletzung verschwindet?
+
+00:13:33.380 --> 00:13:39.400
+Wenn Ihr Unternehmen Führungskräfte hat, die sichtbare Ziele darstellen, und seien wir ehrlich, das ist meist der Fall, ist Defender Plan 1 fast zwingend erforderlich.
+
+00:13:39.400 --> 00:13:44.580
+Angriffe auf die geschäftliche E-Mail-Kommunikation ziehen auf Personen ab, die befugt sind, Gelder zu transferieren oder Zahlungen zu nehmen.
+
+00:13:44.760 --> 00:13:45.960
+EOP allein wird diese nicht aufhalten.
+
+00:13:46.400 --> 00:13:50.720
+Wenn Sie behördliche Anforderungen erfüllen müssen oder große Mengen sensibler E-Mails verarbeiten, ziehen Sie Plan 2 in Betracht.
+
+00:13:50.840 --> 00:13:54.880
+Die Automatisierungs- und Suchfunktionen machen einen echten Unterschied, wenn Sie Compliance-Nachweisen schnell reagieren müssen.
+
+00:13:55.100 --> 00:13:55.740
+Hier ist ein reales Beispiel.
+
+00:13:56.120 --> 00:14:01.980
+Ein Unternehmen mit 50 Mitarbeitern fiel letztes Jahr auf eine gefälschte Rechnung herein, eine E-Mail, die genau wie das Standardrechnungsformat Ihres Anbieters aussah.
+
+00:14:02.300 --> 00:14:03.080
+Das Finanzi bezahlt.
+
+00:14:03.540 --> 00:14:04.520
+20.000 Dollar waren weg.
+
+00:14:04.520 --> 00:14:09.860
+Der Identitätsschutz von Defender hätte diese E-Mail erkannt, da er bemerkt hätte, dass die Anbieter-Domain leicht abwich.
+
+00:14:10.300 --> 00:14:11.420
+EOP allein hat sie nicht markiert.
+
+00:14:11.960 --> 00:14:12.520
+Und das ist der Punkt.
+
+00:14:12.940 --> 00:14:19.900
+Die Kosten einer Sicherheitsverletzung, verlorene Daten, Ransomware-Zahlungen, Reputationsschäden und der Verlust von Kundenvertrauen übersteigen die Kosten für Defender pro Benutzer bei Weitem.
+
+00:14:20.460 --> 00:14:22.840
+2 Dollar pro Benutzer pro Monat sind weniger als eine Tasse Kapp.
+
+00:14:23.300 --> 00:14:25.440
+Ein einziger Ransomware-Angriff kann Hunderttausende kosten.
+
+00:14:26.600 --> 00:14:27.460
+Wie alles zusammenpasst.
+
+00:14:27.920 --> 00:14:29.980
+Hier erfahren Sie, wie diese Komponenten tatsächlich zusammenhängen.
+
+00:14:30.420 --> 00:14:31.820
+Daraus ergibt sich das wirkliche Verständnis.
+
+00:14:32.280 --> 00:14:33.180
+EOP ist die Basisschicht.
+
+00:14:33.180 --> 00:14:38.640
+Sie ist immer aktiv, übernimmt die Massenfilterung und stoppt etwa 99% des Rauschens, bevor es sie überhaupt erreicht.
+
+00:14:39.340 --> 00:14:39.940
+Das ist Fundament.
+
+00:14:41.160 --> 00:14:43.040
+Defender Plan 1 fügt die intelligente Schicht hinzu.
+
+00:14:43.960 --> 00:14:47.180
+Echtzeit-Link-Scan, Sandbox-Analyse für Anhänge, Erkennung von Identitätsmissbrauch.
+
+00:14:48.220 --> 00:14:49.960
+Hier werden diese gezielten Angriffe abgefangen.
+
+00:14:50.360 --> 00:14:56.120
+Defender Plan 2 baut darauf auf, mit Untersuchung und Automatisierung, Bedrohungssuche, automatisierter Reaktion und Kampagnenkorrelation.
+
+00:14:56.780 --> 00:14:59.380
+Dies führt Sie von reaktiver Bereinigung zu proaktiver Verteidigung.
+
+00:14:59.980 --> 00:15:02.280
+Zusammen bilden Sie den E-Mail-Sicherheits-Stack von Microsoft.
+
+00:15:02.280 --> 00:15:03.820
+Und hier ist der wichtige Punkt.
+
+00:15:04.240 --> 00:15:05.560
+Es sind keine drei separaten Tools.
+
+00:15:06.160 --> 00:15:07.320
+Es ist ein System mit drei Stufen.
+
+00:15:07.800 --> 00:15:08.820
+Sie kaufen, was Sie benötigen.
+
+00:15:09.080 --> 00:15:10.440
+Und die Integration ist bereits eingebaut.
+
+00:15:11.020 --> 00:15:12.340
+Denken Sie an die Analogie mit dem Bürogebäude.
+
+00:15:12.660 --> 00:15:15.120
+EOP ist der Wachmann am Haupteingang, der die Ausweise prüft.
+
+00:15:15.720 --> 00:15:20.680
+Defender Plan 1 sind die Sicherheitskameras und Ausweisleser im Inneren, die beobachten, was Leute nach dem Betreten tun.
+
+00:15:21.480 --> 00:15:26.380
+Defender Plan 2 ist das Security Operations Center, das alles überwacht, Signale verbindet und Einsatzkräfte entsendet.
+
+00:15:26.380 --> 00:15:29.480
+Integration ist wichtig, weil die einzelnen Komponenten miteinander kommunizieren.
+
+00:15:29.820 --> 00:15:34.320
+Wenn ein Benutzer eine Phishing-E-Mail meldet, verbindet Defender diesen Bericht automatisch mit anderen Signalen im gesamten Stack.
+
+00:15:34.760 --> 00:15:36.980
+Es prüft, ob derselbe Absender auch andere Benutzer ins Visier genommen.
+
+00:15:37.340 --> 00:15:39.020
+Es sucht nach ähnlichen Mustern im E-Mail-Verkehr.
+
+00:15:39.580 --> 00:15:42.080
+Es verknüpft Informationen, für die ein menschlicher Analyststunden bräuchte.
+
+00:15:42.620 --> 00:15:44.000
+Und SAP arbeitet über alle Ebenen hinweg.
+
+00:15:44.000 --> 00:15:49.180
+Geil, ob ein Urteil aus der Signaturdatenbank von EOP oder der Sandbox-Analyse von Defender stammt,
+
+00:15:49.400 --> 00:15:52.720
+ändert sich die Bewertung nach der Zustellung, entfernt SAP die Nachricht rückwirkend.
+
+00:15:53.600 --> 00:15:55.360
+Es ist das gemeinsame Sicherheitsnetz unter allen.
+
+00:15:55.920 --> 00:15:56.940
+Hier ist der eigentliche Kern der Sache.
+
+00:15:57.620 --> 00:16:00.320
+E-Mail-Sicherheit ist kein einzelnes Produkt, das man kauft und dann vergisst.
+
+00:16:00.620 --> 00:16:02.080
+Es sind Ebenen, die aufeinander aufbauen.
+
+00:16:03.120 --> 00:16:04.900
+Kaufen Sie, was Sie brauchen, aber kennen Sie die Lücken.
+
+00:16:05.040 --> 00:16:06.640
+Denn genau dort suchen Angreifer.
+
+00:16:07.940 --> 00:16:09.020
+Was sollten Sie also jetzt tun?
+
+00:16:09.380 --> 00:16:10.460
+Fangen Sie mit etwas Kostenlosem an.
+
+00:16:10.920 --> 00:16:13.500
+Prüfen Sie, ob Ihre Domain ein veröffentlichten DMA-C-Eintrag im DNS.
+
+00:16:13.500 --> 00:16:16.760
+Das allein verbessert die Effektivität von EOP gegen Spoofing-Angriffe.
+
+00:16:17.580 --> 00:16:21.100
+Zweitens, wenn Ihr Unternehmen sensible Daten verarbeitet oder exponierte Führungskräfte hat,
+
+00:16:21.200 --> 00:16:22.420
+probieren Sie Defender Plan 1.
+
+00:16:23.260 --> 00:16:25.260
+Die Kosten sind gering und der Schutz ist erheblich.
+
+00:16:25.740 --> 00:16:27.260
+Und denken Sie daran, kein Tool erkennt alle.
+
+00:16:27.660 --> 00:16:29.120
+Schulen Sie Ihre Benutzer darin, Phishing zu erkennen.
+
+00:16:29.320 --> 00:16:30.400
+Sie sind die letzte Verteidigungslinie?
+
+00:16:30.740 --> 00:16:33.440
+Abonnieren Sie für weiter einfach verständliche Erklärungen zu Microsoft Security
+
+00:16:33.440 --> 00:16:35.020
+und hinterlassen Sie einen Kommentar, falls Sie es kaufen.
+
+00:16:35.340 --> 00:16:35.740
+Ich lese Ihnen.
