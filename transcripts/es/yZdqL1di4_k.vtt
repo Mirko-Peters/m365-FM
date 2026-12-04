@@ -1,0 +1,1450 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:05.940
+Bienvenido al podcast M365FM, donde exploramos las personas, las ideas y las tecnologías que están dando forma al futuro del trabajo.
+
+00:00:06.200 --> 00:00:09.820
+Es probable que tu aplicación de Azure tenga una contraseña escrita en su configuración ahora mismo.
+
+00:00:10.320 --> 00:00:13.080
+Cada inicio de sesión de base de datos, clave de API secreto copiado,
+
+00:00:13.460 --> 00:00:17.520
+ese secreto configuración es una clave que se deja a la vista, y millones de ellos se filtran cada año.
+
+00:00:18.320 --> 00:00:21.980
+Microsoft crea una forma para que esa aplicación demuestre su identidad sin ninguna credencial almacenada.
+
+00:00:22.320 --> 00:00:28.300
+Se denomina identidad administrada y funciona en máquinas virtuales, servicios de aplicaciones, funciones y una larga lista de otros servicios de Azure.
+
+00:00:28.300 --> 00:00:35.420
+Bienvenido al podcast M365FM, donde exploramos las personas, las ideas y las tecnologías que están dando forma al futuro del trabajo.
+
+00:00:35.960 --> 00:00:40.300
+Hoy profundizaremos en las identidades administradas de Azure, y al final verás cómo tu aplicación obtiene un token,
+
+00:00:40.420 --> 00:00:43.660
+cómo se abre el almacén de claves y una contraseña, y las trampas en las que quedas principiando.
+
+00:00:44.800 --> 00:00:46.300
+¿Por qué los secretos en el código son un problema?
+
+00:00:46.920 --> 00:00:49.380
+Piense con la configuración, que meten problemas a casi todo el mundo.
+
+00:00:49.840 --> 00:00:53.280
+Tu aplicación necesita leer una base de datos, soltar un archivo en una cuenta de almacenamiento,
+
+00:00:53.440 --> 00:00:55.540
+o llamar a otro servicio, por lo que tiene que demostrar quién es.
+
+00:00:55.540 --> 00:01:00.600
+En algún momento del proceso se crea una contraseña, una clave o una cadena de conexión, y se entrega a la aplicación.
+
+00:01:01.460 --> 00:01:05.740
+Ese secreto suele acabar en un archivo de configuración, una variable de entorno, o directamente en el propio código.
+
+00:01:06.100 --> 00:01:08.980
+Funciona y durante un tiempo nadie piensa en ello, hasta que te pica la pata.
+
+00:01:09.260 --> 00:01:11.020
+Un secreto en tu código no permanece en tu código.
+
+00:01:11.320 --> 00:01:15.880
+Se confirma en el control de código fuente, e incluso si lo eliminas en la siguiente confirmación, permanece enterrado en la historia.
+
+00:01:16.280 --> 00:01:16.960
+Git lo conserva todo.
+
+00:01:17.540 --> 00:01:22.260
+El mismo secreto se captura en un chat, se pega en un ticket, o se incluye en una imagen de contenedor por accidente.
+
+00:01:22.260 --> 00:01:27.460
+Los investigadores de seguridad escanean los repositorios de código público a las 24 horas del día en busca exactamente de esto.
+
+00:01:27.980 --> 00:01:29.100
+La escala es difícil de ignorar.
+
+00:01:29.520 --> 00:01:38.880
+El informe State of Secrets Report de GitGuardian descubrió que cerca de 29 millones de nuevos secretos codificados se enviaron a GitHub público en un solo año, un 34% más que el año anterior.
+
+00:01:38.880 --> 00:01:44.460
+El propio equipo de seguridad de GitHub contabilizó 39 millones de filtraciones de secretos en 2024.
+
+00:01:44.640 --> 00:01:48.740
+Un estudio académico que analizó más de 80 millones de archivos descubrió que hasta un terceros proyecto estaban en riesgo.
+
+00:01:48.900 --> 00:01:51.880
+Tampoco se trata de un error pequeño y vergonzoso que solo cometen personas descuidadas.
+
+00:01:52.680 --> 00:01:57.500
+La filtración de Capital One implicó el robo de credenciales en la nube y terminó con un acuerdo de 190 millones de dólares.
+
+00:01:58.160 --> 00:02:01.160
+Por lo tanto, la versión honesta de la historia es que el secreto es el punto débil.
+
+00:02:01.800 --> 00:02:06.840
+Puedes moverlo en almacén y eso es mejor que dejarlo en el código, pero sigues teniendo un secreto que es recuperar, almacenar y rotar.
+
+00:02:07.600 --> 00:02:10.960
+Imagina una aplicación que nunca tuvo que tener una clave y que nunca tuvo que perderla.
+
+00:02:11.060 --> 00:02:12.980
+Eso es en realidad una identidad administrada.
+
+00:02:13.780 --> 00:02:17.920
+Como tu identidad administrada es una forma de que un recurso inicie sesión en otros servicios sin una contraseña.
+
+00:02:18.240 --> 00:02:21.080
+La activas para algo como una máquina virtual o una aplicación web.
+
+00:02:21.160 --> 00:02:26.940
+Y Azure crea una identidad para ella dentro de Microsoft Enter ID, el mismo directorio que contiene tus cuentas de usuario.
+
+00:02:26.940 --> 00:02:32.880
+A partir de ese momento, ese recurso es una identidad en el directorio y usted le otorgó acceso de la misma manera que le otorgaría acceso a una persona.
+
+00:02:33.500 --> 00:02:35.420
+Microsoft describe la ventaja en términos sencillos.
+
+00:02:35.840 --> 00:02:38.960
+No tiene que administrar credenciales y ni siquiera puede acceder a las credenciales.
+
+00:02:39.400 --> 00:02:43.600
+Esta última parte es importante porque un secreto que no puede ver es un secreto que no puede pegar accidentalmente en un chat.
+
+00:02:44.000 --> 00:02:45.880
+Por lo tanto, el cambio es fácil de decir y grande en la práctica.
+
+00:02:46.520 --> 00:02:50.180
+En lugar de que su aplicación conserve un secreto y demuestre que pertenece, la aplicación se convierte en la identidad.
+
+00:02:50.840 --> 00:02:54.100
+Se otorga acceso a la identidad en una clave compartida que cualquiera podría copiar.
+
+00:02:54.620 --> 00:02:55.740
+Hay unas cosas que importan de inmediato.
+
+00:02:55.740 --> 00:03:00.880
+Las identidades administradas son de uso gratuito y funcionan con cualquier cosa que acepte el inicio de sesión de Microsoft Enter.
+
+00:03:01.180 --> 00:03:06.320
+Segundo plano, Azure administra las credenciales por usted y les rota según la programación, por lo que no tiene que recordar ni renovar nada.
+
+00:03:06.800 --> 00:03:12.360
+La misma identidad que le es un secreto también puede leer una fila de la base de datos o colocar un archivo en el almacenamiento siempre que le haya otorgado el error correcto.
+
+00:03:12.960 --> 00:03:16.400
+Una cosa que la gente confunde es que una identidad administrada no es lo mismo que el registro de una aplicación.
+
+00:03:16.740 --> 00:03:21.120
+El registro de una aplicación tiene dos partes en el directorio, un objeto de aplicación y una entidad de servicio.
+
+00:03:21.120 --> 00:03:25.060
+Mientras que una identidad administrada solo tiene la entidad de servicio porque no hay ninguna aplicación que registra.
+
+00:03:25.060 --> 00:03:28.300
+Solo una identidad que Azure creó para tu recurso es la esencia.
+
+00:03:28.740 --> 00:03:32.540
+Tu aplicación tiene un nombre en el directorio y puedes solicitar acceso usando ese nombre en lugar de una contraseña.
+
+00:03:32.900 --> 00:03:34.300
+La siguiente pregunta es ¿qué tipo de identidad darle?
+
+00:03:34.400 --> 00:03:35.980
+Porque hay dos y no son intercambiables.
+
+00:03:36.360 --> 00:03:37.200
+Y no son intercambiables.
+
+00:03:37.560 --> 00:03:38.860
+Asignada por el sistema y asignada por el usuario.
+
+00:03:39.440 --> 00:03:41.180
+Azure te ofrece dos tipos de identidad administrada.
+
+00:03:41.280 --> 00:03:42.960
+Los nombres te dicen casi todo lo que necesitas saber.
+
+00:03:43.580 --> 00:03:46.360
+Una identidad asignada por el sistema se crea como parte del propio recurso.
+
+00:03:47.020 --> 00:03:49.020
+La activas para una máquina virtual o una aplicación.
+
+00:03:49.020 --> 00:03:51.360
+Y la identidad nace con ella y muere con ella.
+
+00:03:51.960 --> 00:03:54.900
+Elimina el recurso y Azure elimina la identidad automáticamente.
+
+00:03:55.700 --> 00:03:57.940
+El problema es que solo ese recurso puede usarla y su nombre.
+
+00:03:58.200 --> 00:03:59.940
+Siempre coincide con el nombre del recurso.
+
+00:04:01.140 --> 00:04:03.280
+Una identidad asignada por el usuario funciona de forma diferente.
+
+00:04:03.900 --> 00:04:07.820
+La creas por sí sola como algo independiente en Azure y luego la asocias a uno o más recursos.
+
+00:04:08.600 --> 00:04:09.320
+Tiene su propia vida.
+
+00:04:09.680 --> 00:04:13.180
+Por lo que no desaparece cuando lo hace un recurso y usted mismo lo elimina cuando termina de utilizarlo.
+
+00:04:13.600 --> 00:04:14.920
+Eso deja la duda de cuál elegir.
+
+00:04:14.920 --> 00:04:17.240
+Y Microsoft tiene una recomendación clara.
+
+00:04:17.640 --> 00:04:20.680
+Las identidades asignadas por el usuario son más eficientes en más situaciones
+
+00:04:20.680 --> 00:04:22.860
+y son el tipo recomendado para los servicios de Microsoft.
+
+00:04:23.500 --> 00:04:25.540
+La razón se reduce a la cantidad de contabilidad que cree.
+
+00:04:25.960 --> 00:04:29.000
+Imagine cuatro máquinas virtuales que necesitan acceder a dos cuentas de relacionamiento.
+
+00:04:29.560 --> 00:04:32.020
+Si cada máquina tiene su propia identidad asignada por el sistema,
+
+00:04:32.280 --> 00:04:34.020
+termina realizando ocho asignaciones de roles.
+
+00:04:34.480 --> 00:04:35.800
+Una para cada máquina en cada cuenta.
+
+00:04:36.200 --> 00:04:39.300
+Si las cuatro comparten una única identidad asignada por el usuario, realizará.
+
+00:04:39.900 --> 00:04:42.120
+Obtendrá el mismo acceso para una cuarta parte del trabajo,
+
+00:04:42.120 --> 00:04:45.180
+con mucho menos que controlar cuando las personas se van y las máquinas se reconstruyen.
+
+00:04:45.540 --> 00:04:47.880
+Hay situaciones en las que la identidad asignada por el usuario le opcionó.
+
+00:04:48.380 --> 00:04:51.600
+Si activa y desactiva recursos rápidamente, como entornos de prueba de corta duración,
+
+00:04:51.840 --> 00:04:55.000
+las identidades asignadas por el sistema pueden acumularse y alcanzar los límites de velocidad
+
+00:04:55.000 --> 00:04:56.400
+y Azure comenzará a rechazar su vista.
+
+00:04:56.680 --> 00:04:58.240
+Una identidad asignada por el usuario compartida evita.
+
+00:04:58.880 --> 00:05:01.700
+Lo mismo ocurre con recursos idénticos que necesitan los mismos permisos
+
+00:05:01.700 --> 00:05:04.780
+y en los casos en los que necesitas que la identidad exista antes que el recurso
+
+00:05:04.780 --> 00:05:06.640
+para poder otorgar acceso por adelantado.
+
+00:05:07.600 --> 00:05:09.120
+La asignación del sistema gana en dos aspectos.
+
+00:05:09.120 --> 00:05:12.120
+Si tu registro necesita mostrar qué recurso específico hizo algo,
+
+00:05:12.340 --> 00:05:13.940
+la asignación del sistema te lo proporciona,
+
+00:05:14.060 --> 00:05:15.620
+porque cada recurso tiene su propia identidad.
+
+00:05:16.280 --> 00:05:18.860
+Si quieres que los permisos desaparezcan en el momento en que se elimina el recurso,
+
+00:05:18.920 --> 00:05:21.020
+la asignación del sistema se encarga de ello por ti y ello por ti.
+
+00:05:21.400 --> 00:05:22.520
+Tampoco tienes que elegir para siempre.
+
+00:05:23.040 --> 00:05:26.100
+Un solo recurso puede tener tanto una identidad asignada por el sistema
+
+00:05:26.100 --> 00:05:29.100
+como una o más identidades asignadas por el usuario al mismo tiempo,
+
+00:05:29.200 --> 00:05:32.300
+lo que resulta útil cuando quieres una identidad compartida para las tareas comunes
+
+00:05:32.300 --> 00:05:34.060
+y una privada para las confidenciales.
+
+00:05:34.060 --> 00:05:37.720
+Por lo tanto, la regla práctica es comenzar con una identidad asignada por el usuario,
+
+00:05:37.780 --> 00:05:41.140
+a menos que tengas una razón específica para querer que la identidad viva y muera con un solo recurso.
+
+00:05:42.060 --> 00:05:43.440
+¿Cómo obtiene un token tu aplicación?
+
+00:05:43.800 --> 00:05:46.060
+Una identidad no hace nada hasta que tu aplicación la utiliza
+
+00:05:46.060 --> 00:05:49.000
+y la forma en que funciona tiene un giro que sorprende a casi todo el mundo.
+
+00:05:49.680 --> 00:05:51.980
+Hay cuatro pasos que vale la pena mencionar en voz alta.
+
+00:05:52.540 --> 00:05:55.680
+Primero, creas la identidad ya sea asignada por el sistema o por el usuario.
+
+00:05:56.160 --> 00:05:57.480
+Y segundo, si es asignada por el usuario,
+
+00:05:57.740 --> 00:06:00.920
+la asocias al recurso que la necesita, como una aplicación web o una máquina virtual.
+
+00:06:00.920 --> 00:06:02.340
+Luego vienen los dos últimos pasos.
+
+00:06:02.620 --> 00:06:05.200
+Tercero, le otorgas a esa identidad acceso a lo que necesite.
+
+00:06:05.260 --> 00:06:06.160
+Lo veremos en un momento.
+
+00:06:06.980 --> 00:06:09.320
+Cuarto, tu aplicación usa la identidad del código.
+
+00:06:09.800 --> 00:06:12.880
+Y ese paso es el que importa porque no hay contraseña en ninguna parte.
+
+00:06:13.760 --> 00:06:15.980
+Tu aplicación solicita un token a un punto de conexión local
+
+00:06:15.980 --> 00:06:18.340
+y la plataforma responde en función de dónde se ejecuta el código.
+
+00:06:18.620 --> 00:06:22.340
+En una máquina virtual, ese punto de conexión es Azure Instance Metadata Service
+
+00:06:22.340 --> 00:06:27.660
+que reside en una dirección especial 169-254-169-254.
+
+00:06:27.660 --> 00:06:30.840
+Solo se puede acceder a esa dirección desde dentro del recurso
+
+00:06:30.840 --> 00:06:32.800
+y la solicitud debe incluir un encabezado de metadatos
+
+00:06:32.800 --> 00:06:34.600
+que ayude a bloquear solicitudes falsificadas.
+
+00:06:35.660 --> 00:06:38.940
+En App Service y Azure Functions, la idea es la misma, pero la dirección es diferente.
+
+00:06:40.020 --> 00:06:42.160
+Azure entrega a la aplicación un punto de conexión de token local
+
+00:06:42.160 --> 00:06:43.600
+a través de un par de variables de entorno
+
+00:06:43.600 --> 00:06:45.660
+y la aplicación lo llama en su lugar y en su lugar.
+
+00:06:46.260 --> 00:06:47.640
+La dirección cambia, pero la idea no.
+
+00:06:47.760 --> 00:06:49.540
+Y en cualquier caso, la aplicación nunca va a una contraseña.
+
+00:06:50.000 --> 00:06:51.800
+En cualquier caso, la aplicación envía una solicitud
+
+00:06:51.800 --> 00:06:53.400
+en la que se indica el servicio al que quiera acceder
+
+00:06:53.400 --> 00:06:54.540
+y Azure responde con un token.
+
+00:06:54.540 --> 00:06:57.600
+Ese token es un token al portador, lo que significa que cualquiera que lo tenga
+
+00:06:57.600 --> 00:07:00.380
+puede usarlo y caduca en aproximadamente una u una hora.
+
+00:07:00.720 --> 00:07:02.540
+El propio ejemplo de Microsoft muestra una vida útil
+
+00:07:02.540 --> 00:07:04.260
+de aproximadamente 3600 segundos.
+
+00:07:04.780 --> 00:07:06.960
+La mayoría de los desarrolladores nunca tocan nada de esto manualmente.
+
+00:07:07.240 --> 00:07:09.280
+Utilizan una biblioteca como la biblioteca Azure Identity
+
+00:07:09.280 --> 00:07:10.900
+o la biblioteca de autenticación de Microsoft
+
+00:07:10.900 --> 00:07:13.960
+que gestiona la solicitud, el token y la actualización por ellos.
+
+00:07:14.560 --> 00:07:16.380
+El desarrollador escribe una línea de código que dice
+
+00:07:16.380 --> 00:07:18.580
+Use the Identity y la red desaparece.
+
+00:07:19.080 --> 00:07:20.760
+La parte que pilla desprevenida de la gente
+
+00:07:20.760 --> 00:07:22.460
+es que hay una credencial detrás de todo esto
+
+00:07:22.460 --> 00:07:23.360
+y nunca la ha visto.
+
+00:07:24.000 --> 00:07:25.680
+Azure lo administra como un certificado,
+
+00:07:25.820 --> 00:07:28.300
+caduca cada 90 días y se renueva después de 45.
+
+00:07:29.000 --> 00:07:30.980
+No se almacena, no se copia, ni se rota.
+
+00:07:31.600 --> 00:07:34.280
+Ese es el objetivo de otorgar acceso con asignaciones de roles.
+
+00:07:35.240 --> 00:07:37.280
+Obtener un token demuestra quién es tu aplicación,
+
+00:07:37.460 --> 00:07:38.860
+pero no decide qué puede hacer.
+
+00:07:39.460 --> 00:07:40.880
+Esa es la función de una asignación de roles
+
+00:07:40.880 --> 00:07:42.680
+y es el paso que los principiantes te saltan como afro.
+
+00:07:42.680 --> 00:07:43.920
+Piensa en ello en dos partes.
+
+00:07:44.400 --> 00:07:46.040
+El token es el identificador de la aplicación
+
+00:07:46.040 --> 00:07:47.260
+y la asignación de roles es el permiso.
+
+00:07:47.640 --> 00:07:50.000
+Toma la identidad y le asignas un rol en un recurso específico
+
+00:07:50.000 --> 00:07:51.440
+como reader en una cuenta de almacenamiento
+
+00:07:51.440 --> 00:07:52.680
+o un rol secrets en Key Vault.
+
+00:07:53.780 --> 00:07:54.540
+Eliges el ámbito,
+
+00:07:54.820 --> 00:07:56.560
+de modo que el rol se puede aplicar a un solo recurso,
+
+00:07:56.760 --> 00:07:58.620
+a todo un grupo de recursos o a toda una suscripción.
+
+00:07:59.620 --> 00:08:00.240
+Sin ese permiso,
+
+00:08:00.320 --> 00:08:02.720
+la aplicación puede aparecer con un identificador perfecto
+
+00:08:02.720 --> 00:08:03.900
+y aún así ser rechazada.
+
+00:08:04.420 --> 00:08:05.900
+Aquí es donde mucha gente se queda atascada
+
+00:08:05.900 --> 00:08:07.440
+porque habilitan la identidad administrada,
+
+00:08:07.740 --> 00:08:09.140
+ejecutan su código y ven que falla.
+
+00:08:09.140 --> 00:08:10.200
+No hay nada roto.
+
+00:08:10.640 --> 00:08:12.160
+La identidad simplemente aún no tiene acceso,
+
+00:08:12.260 --> 00:08:13.480
+por lo que Azure te niega la solicitud.
+
+00:08:14.020 --> 00:08:14.960
+Cuando otorgues ese acceso,
+
+00:08:15.080 --> 00:08:16.540
+asigna el rol más pequeño que haga el trabajo.
+
+00:08:16.920 --> 00:08:17.820
+Microsoft test al respecto.
+
+00:08:18.360 --> 00:08:19.700
+Si tu aplicación solo necesita leer
+
+00:08:19.700 --> 00:08:20.780
+desde una cuenta de almacenamiento,
+
+00:08:20.880 --> 00:08:22.040
+no le des también acceso a escritura.
+
+00:08:22.480 --> 00:08:23.340
+Y hagas lo que hagas,
+
+00:08:23.620 --> 00:08:25.300
+no conviertas a la identidad en colaboradora
+
+00:08:25.300 --> 00:08:26.640
+de una suscripción completa
+
+00:08:26.640 --> 00:08:28.960
+porque cada permiso adicional amplía el daño
+
+00:08:28.960 --> 00:08:31.240
+si esa identidad se ve comprometida.
+
+00:08:31.800 --> 00:08:33.660
+El personal de seguridad lo llama radio de acción
+
+00:08:33.660 --> 00:08:34.740
+y el objetivo es que sea pequeño.
+
+00:08:35.200 --> 00:08:36.560
+La buena noticia es que se trata principalmente
+
+00:08:36.560 --> 00:08:37.580
+de un trabajo de apuntar a Azure.
+
+00:08:37.580 --> 00:08:39.840
+En Azure Portal abres el recurso de destino,
+
+00:08:40.000 --> 00:08:41.000
+agregas una asignación de rol,
+
+00:08:41.200 --> 00:08:42.260
+eliges la identidad que creaste
+
+00:08:42.260 --> 00:08:43.320
+sin necesidad de código.
+
+00:08:43.820 --> 00:08:45.100
+De este modo el patrón se mantiene coherente.
+
+00:08:45.520 --> 00:08:46.240
+Crea la identidad,
+
+00:08:46.440 --> 00:08:47.040
+asígnale un rol
+
+00:08:47.040 --> 00:08:48.960
+y solo entonces permite que tu aplicación la use.
+
+00:08:49.380 --> 00:08:50.240
+El token es lo primero
+
+00:08:50.240 --> 00:08:51.120
+y el permiso es lo segundo.
+
+00:08:52.400 --> 00:08:53.640
+Acceder a Key Vault si no a contraseña.
+
+00:08:54.300 --> 00:08:55.520
+El ejemplo que hace que esto funcione
+
+00:08:55.520 --> 00:08:56.440
+para la mayoría de las personas
+
+00:08:56.440 --> 00:08:57.300
+es Azure Key Vault.
+
+00:08:57.580 --> 00:08:58.660
+Key Vault es donde los equipos
+
+00:08:58.660 --> 00:09:00.520
+guardan sus secretos, claves y certificado.
+
+00:09:01.040 --> 00:09:02.020
+Patrón habitual es el siguiente.
+
+00:09:02.520 --> 00:09:04.020
+Almacenas la contraseña de tu base de datos
+
+00:09:04.020 --> 00:09:04.520
+en el almacén,
+
+00:09:04.600 --> 00:09:05.220
+lo cual es inteligente,
+
+00:09:05.300 --> 00:09:06.580
+pero tu aplicación necesita una contraseña
+
+00:09:06.580 --> 00:09:07.300
+para acceder al almacén.
+
+00:09:07.800 --> 00:09:08.520
+Ha resuelto un problema
+
+00:09:08.520 --> 00:09:09.700
+y creado una copia más pequeña
+
+00:09:09.700 --> 00:09:10.800
+y ahora hay un secreto
+
+00:09:10.800 --> 00:09:11.820
+que protege tus secretos.
+
+00:09:12.220 --> 00:09:13.560
+Una identidad administrada rompe ese buque.
+
+00:09:14.000 --> 00:09:15.740
+Tu aplicación solicita un token para Key Vault
+
+00:09:15.740 --> 00:09:17.320
+y como le has dado a la identidad
+
+00:09:17.320 --> 00:09:18.340
+un rol en ese almacén,
+
+00:09:18.780 --> 00:09:19.800
+puede darle el secreto directamente.
+
+00:09:20.360 --> 00:09:21.100
+No hay contraseña,
+
+00:09:21.220 --> 00:09:21.980
+ni cadena de conexión,
+
+00:09:22.080 --> 00:09:22.700
+ni nada almacenado
+
+00:09:22.700 --> 00:09:23.580
+en la configuración del aplico.
+
+00:09:24.040 --> 00:09:25.440
+Hay un detalle que confunde a la gente
+
+00:09:25.440 --> 00:09:26.700
+y que merece la pena repetir.
+
+00:09:27.360 --> 00:09:28.680
+Un token válido por sí solo no es suficiente.
+
+00:09:29.520 --> 00:09:30.500
+Microsoft dice claramente
+
+00:09:30.500 --> 00:09:31.880
+que Key Vault rechaza tus llamadas
+
+00:09:31.880 --> 00:09:33.300
+incluso cuando usas un token válido
+
+00:09:33.300 --> 00:09:33.860
+si a la identidad
+
+00:09:33.860 --> 00:09:35.420
+no se le ha concedido acceso a ese almacén.
+
+00:09:36.380 --> 00:09:36.780
+Por lo tanto,
+
+00:09:36.840 --> 00:09:37.880
+el token y la asignación de rol
+
+00:09:37.880 --> 00:09:38.460
+deben coincidir.
+
+00:09:38.940 --> 00:09:39.860
+Y si no recuerdan nada más
+
+00:09:39.860 --> 00:09:40.440
+sobre el acceso,
+
+00:09:40.940 --> 00:09:41.380
+recuérdalo.
+
+00:09:41.880 --> 00:09:42.640
+Una vez que coinciden,
+
+00:09:42.760 --> 00:09:43.820
+la aplicación le hace su secreto
+
+00:09:43.820 --> 00:09:44.480
+y sigue con su día.
+
+00:09:44.620 --> 00:09:45.260
+No hay credenciales
+
+00:09:45.260 --> 00:09:46.100
+que nadie pueda filtrar.
+
+00:09:46.580 --> 00:09:47.680
+A un nuevo desarrollador de tu equipo
+
+00:09:47.680 --> 00:09:48.360
+nunca se le entrega
+
+00:09:48.360 --> 00:09:49.340
+la contraseña a base de datos
+
+00:09:49.340 --> 00:09:50.020
+porque para empezar
+
+00:09:50.020 --> 00:09:50.920
+la contraseña nunca estuvo
+
+00:09:50.920 --> 00:09:51.780
+guardar un portátil.
+
+00:09:52.360 --> 00:09:52.940
+Ese es el momento
+
+00:09:52.940 --> 00:09:53.680
+en el que toda la idea
+
+00:09:53.680 --> 00:09:54.640
+deja de ser abstracta
+
+00:09:54.640 --> 00:09:55.500
+en cuanto al funcionamiento
+
+00:09:55.500 --> 00:09:56.300
+de las identidades mismas.
+
+00:09:56.660 --> 00:09:57.240
+A estas alturas
+
+00:09:57.240 --> 00:09:58.120
+es posible que te preguntes
+
+00:09:58.120 --> 00:09:58.820
+si esto solo funciona
+
+00:09:58.820 --> 00:09:59.800
+para una configuración limitada.
+
+00:09:59.800 --> 00:10:00.440
+No es así
+
+00:10:00.440 --> 00:10:01.340
+porque la lista de servicios
+
+00:10:01.340 --> 00:10:02.700
+que admiten identidades administradas
+
+00:10:02.700 --> 00:10:03.100
+es larga.
+
+00:10:03.740 --> 00:10:04.700
+La propia lista de Microsoft
+
+00:10:04.700 --> 00:10:05.840
+incluye Azure App Service
+
+00:10:05.840 --> 00:10:06.540
+y Azure Functions,
+
+00:10:06.780 --> 00:10:07.460
+máquinas virtuales
+
+00:10:07.460 --> 00:10:08.160
+y conjuntos de escala
+
+00:10:08.160 --> 00:10:09.000
+de máquinas virtuales
+
+00:10:09.000 --> 00:10:09.920
+y Azure Kubernetes Server.
+
+00:10:10.820 --> 00:10:11.300
+También cubre
+
+00:10:11.300 --> 00:10:12.360
+aplicaciones de contenedor
+
+00:10:12.360 --> 00:10:13.540
+e instancias de contenedor,
+
+00:10:13.640 --> 00:10:14.420
+aplicaciones lógicas,
+
+00:10:14.500 --> 00:10:15.000
+Data Factory,
+
+00:10:15.380 --> 00:10:15.780
+Event Hub,
+
+00:10:15.900 --> 00:10:16.400
+Service Bus,
+
+00:10:16.660 --> 00:10:17.180
+Azure SQL
+
+00:10:17.180 --> 00:10:18.220
+y cuentas de almacenamiento,
+
+00:10:18.460 --> 00:10:19.120
+entre muchas otras.
+
+00:10:19.820 --> 00:10:21.000
+Si ejecutas casi cualquier cosa
+
+00:10:21.000 --> 00:10:21.360
+en Azure,
+
+00:10:21.420 --> 00:10:21.900
+es muy probable
+
+00:10:21.900 --> 00:10:22.340
+que pueda llevar
+
+00:10:22.340 --> 00:10:23.500
+a una identidad administrada.
+
+00:10:24.280 --> 00:10:24.980
+La regla que subyace
+
+00:10:24.980 --> 00:10:25.640
+a la lista es sencilla.
+
+00:10:25.980 --> 00:10:27.020
+Las identidades administradas
+
+00:10:27.020 --> 00:10:27.880
+funcionan con servicios
+
+00:10:27.880 --> 00:10:28.340
+que aceptan
+
+00:10:28.340 --> 00:10:29.000
+y el inicio de sesión
+
+00:10:29.000 --> 00:10:29.820
+de Microsoft entra
+
+00:10:29.820 --> 00:10:30.840
+y a medida que más servicios
+
+00:10:30.840 --> 00:10:31.220
+lo adoptan,
+
+00:10:31.300 --> 00:10:32.040
+la lista sigue creciendo.
+
+00:10:32.500 --> 00:10:33.160
+Así que consulta
+
+00:10:33.160 --> 00:10:34.000
+la documentación actual
+
+00:10:34.000 --> 00:10:34.620
+de lo que estés usando.
+
+00:10:35.300 --> 00:10:35.940
+Aquí hay una ventaja
+
+00:10:35.940 --> 00:10:36.560
+que los principiantes
+
+00:10:36.560 --> 00:10:37.580
+suelen pasar por alto
+
+00:10:37.580 --> 00:10:38.640
+y es que va más allá
+
+00:10:38.640 --> 00:10:39.380
+de llegar a los servicios
+
+00:10:39.380 --> 00:10:39.940
+de Microsoft.
+
+00:10:40.580 --> 00:10:41.300
+Tu propia aplicación
+
+00:10:41.300 --> 00:10:42.200
+también puede ser el objetivo,
+
+00:10:42.340 --> 00:10:43.180
+siempre y cuando acepte
+
+00:10:43.180 --> 00:10:44.400
+tokens de Microsoft entra.
+
+00:10:44.800 --> 00:10:45.280
+Esto significa
+
+00:10:45.280 --> 00:10:45.980
+que tu app interna
+
+00:10:45.980 --> 00:10:46.440
+puede confiar
+
+00:10:46.440 --> 00:10:47.460
+en una identidad administrada
+
+00:10:47.460 --> 00:10:47.980
+de la misma manera
+
+00:10:47.980 --> 00:10:48.500
+que confiaría
+
+00:10:48.500 --> 00:10:49.140
+en el inicio de sesión
+
+00:10:49.140 --> 00:10:49.560
+de un usuario
+
+00:10:49.560 --> 00:10:50.220
+sin que tengas que crear
+
+00:10:50.220 --> 00:10:51.020
+un sistema de contraseñas
+
+00:10:51.020 --> 00:10:51.760
+independiente para ella.
+
+00:10:52.260 --> 00:10:52.840
+También significa
+
+00:10:52.840 --> 00:10:53.640
+que no tienes que entregar
+
+00:10:53.640 --> 00:10:54.500
+contraseñas compartidas
+
+00:10:54.500 --> 00:10:55.180
+a otros equipos,
+
+00:10:55.260 --> 00:10:56.000
+lo que supone un secreto
+
+00:10:56.000 --> 00:10:56.700
+menos que circula
+
+00:10:56.700 --> 00:10:57.540
+por tu organización.
+
+00:10:58.260 --> 00:10:58.520
+Por tanto,
+
+00:10:58.580 --> 00:10:59.100
+el alcance es simple.
+
+00:10:59.500 --> 00:11:00.420
+Las máquinas virtuales,
+
+00:11:00.520 --> 00:11:01.380
+las aplicaciones web,
+
+00:11:01.480 --> 00:11:01.940
+las funciones,
+
+00:11:02.080 --> 00:11:02.640
+los contenedores
+
+00:11:02.640 --> 00:11:03.460
+y los servicios de datos
+
+00:11:03.460 --> 00:11:03.920
+que hay detrás
+
+00:11:03.920 --> 00:11:04.760
+pueden utilizarlo,
+
+00:11:04.860 --> 00:11:05.980
+razón por la que se ha convertido
+
+00:11:05.980 --> 00:11:07.040
+en la respuesta predeterminada
+
+00:11:07.040 --> 00:11:08.140
+a la forma en que las aplicaciones
+
+00:11:08.140 --> 00:11:08.560
+en la nube
+
+00:11:08.560 --> 00:11:09.600
+deben demostrar quiénes son.
+
+00:11:10.560 --> 00:11:11.440
+Las trampas a tener en cuenta.
+
+00:11:12.080 --> 00:11:12.720
+Nada está exento
+
+00:11:12.720 --> 00:11:13.340
+de concesiones
+
+00:11:13.340 --> 00:11:14.520
+y las identidades administradas
+
+00:11:14.520 --> 00:11:15.440
+tienen algunas aristas
+
+00:11:15.440 --> 00:11:16.160
+que conviene conocer
+
+00:11:16.160 --> 00:11:17.040
+antes de confiar en ellas.
+
+00:11:17.620 --> 00:11:18.680
+La primera es que el límite
+
+00:11:18.680 --> 00:11:19.160
+de seguridad
+
+00:11:19.160 --> 00:11:20.180
+es el propio recurso.
+
+00:11:20.820 --> 00:11:21.680
+En palabras de Microsoft,
+
+00:11:21.820 --> 00:11:22.340
+cualquier código
+
+00:11:22.340 --> 00:11:22.920
+que se ejecute
+
+00:11:22.920 --> 00:11:23.660
+en una máquina virtual
+
+00:11:23.660 --> 00:11:24.620
+puede solicitar tokens
+
+00:11:24.620 --> 00:11:25.320
+para cualquier identidad
+
+00:11:25.320 --> 00:11:26.160
+administrada de esa máquina.
+
+00:11:26.600 --> 00:11:26.900
+Por tanto,
+
+00:11:26.960 --> 00:11:27.640
+si alguien puede ejecutar
+
+00:11:27.640 --> 00:11:28.720
+su propio código en tu recurso,
+
+00:11:28.820 --> 00:11:29.680
+puede actuar como la identidad
+
+00:11:29.680 --> 00:11:30.680
+con todos sus permisos.
+
+00:11:31.280 --> 00:11:31.880
+Eso no es exactamente
+
+00:11:31.880 --> 00:11:32.400
+un defecto,
+
+00:11:32.440 --> 00:11:32.920
+es el diseño,
+
+00:11:33.100 --> 00:11:33.940
+pero significa que la identidad
+
+00:11:33.940 --> 00:11:34.440
+es tan segura
+
+00:11:34.440 --> 00:11:35.040
+como el recurso
+
+00:11:35.040 --> 00:11:35.660
+en el que reside.
+
+00:11:36.380 --> 00:11:37.240
+Eso nos lleva directamente
+
+00:11:37.240 --> 00:11:37.880
+a la segunda trampa
+
+00:11:37.880 --> 00:11:38.780
+que es la ruta de escalamiento.
+
+00:11:39.120 --> 00:11:40.460
+Si dejas que alguien ejecute código
+
+00:11:40.460 --> 00:11:41.100
+en un recurso
+
+00:11:41.100 --> 00:11:42.300
+que tiene una identidad administrada,
+
+00:11:42.560 --> 00:11:43.500
+le has entregado efectivamente
+
+00:11:43.500 --> 00:11:44.440
+todo lo que esa identidad
+
+00:11:44.440 --> 00:11:45.400
+puede alcanzar.
+
+00:11:45.800 --> 00:11:46.820
+Microsoft da un ejemplo, claro.
+
+00:11:47.520 --> 00:11:48.480
+Una identidad administrada
+
+00:11:48.480 --> 00:11:49.300
+con acceso de lectura
+
+00:11:49.300 --> 00:11:49.700
+y escritura
+
+00:11:49.700 --> 00:11:50.600
+a una cuenta de almacenamiento
+
+00:11:50.600 --> 00:11:51.080
+está asociada
+
+00:11:51.080 --> 00:11:51.960
+a una aplicación lógica
+
+00:11:51.960 --> 00:11:52.560
+y ahora cualquiera
+
+00:11:52.560 --> 00:11:53.400
+que pueda ejecutar código
+
+00:11:53.400 --> 00:11:54.300
+en esa aplicación lógica
+
+00:11:54.300 --> 00:11:55.060
+puede leer y escribir
+
+00:11:55.060 --> 00:11:55.940
+en esa aplicación lógica,
+
+00:11:56.060 --> 00:11:56.720
+puede leer y escribir
+
+00:11:56.720 --> 00:11:57.620
+en esa cuenta de almacenamiento.
+
+00:11:57.760 --> 00:11:58.260
+Y cuida con quién
+
+00:11:58.260 --> 00:11:59.080
+puede ejecutar el código en no.
+
+00:11:59.400 --> 00:12:00.060
+La tercera cuestión
+
+00:12:00.060 --> 00:12:01.020
+es que los cambios de permisos
+
+00:12:01.020 --> 00:12:01.560
+llevan tiempo
+
+00:12:01.560 --> 00:12:02.160
+y esto es lo que hace
+
+00:12:02.160 --> 00:12:02.780
+que la gente busque
+
+00:12:02.780 --> 00:12:03.760
+un error que no existe.
+
+00:12:04.560 --> 00:12:05.240
+Azure almacena
+
+00:12:05.240 --> 00:12:05.920
+en cache los tokens
+
+00:12:05.920 --> 00:12:06.920
+durante unas 24 horas
+
+00:12:06.920 --> 00:12:07.520
+por lo que si cambias
+
+00:12:07.520 --> 00:12:08.220
+una asignación de rol,
+
+00:12:08.280 --> 00:12:09.120
+el cambio puede tardar horas
+
+00:12:09.120 --> 00:12:09.700
+en surtir efecto.
+
+00:12:10.220 --> 00:12:11.340
+No puedes forzar una actualización,
+
+00:12:11.620 --> 00:12:12.040
+lo que significa
+
+00:12:12.040 --> 00:12:12.700
+que una corrección
+
+00:12:12.700 --> 00:12:13.300
+que acabas de hacer
+
+00:12:19.700 --> 00:12:20.700
+por lo que no puedes usar una
+
+00:12:20.700 --> 00:12:21.500
+para acceder a un recurso
+
+00:12:21.500 --> 00:12:22.500
+en el inquilino de otra persona.
+
+00:12:22.960 --> 00:12:23.940
+Y si mueves una suscripción
+
+00:12:23.940 --> 00:12:24.900
+a un nuevo directorio,
+
+00:12:25.060 --> 00:12:25.780
+las identidades
+
+00:12:25.780 --> 00:12:26.660
+no vienen con ella.
+
+00:12:27.200 --> 00:12:28.120
+Tienes que volver a crearlas
+
+00:12:28.120 --> 00:12:29.020
+y otorgar acceso a nudo.
+
+00:12:29.420 --> 00:12:29.820
+Por último,
+
+00:12:29.960 --> 00:12:30.540
+observa la limpieza.
+
+00:12:30.860 --> 00:12:32.200
+Eliminar una identidad administrada
+
+00:12:32.200 --> 00:12:33.480
+no elimina sus asignaciones
+
+00:12:33.480 --> 00:12:33.880
+de roles,
+
+00:12:34.020 --> 00:12:34.780
+por lo que verás entradas
+
+00:12:34.780 --> 00:12:35.600
+sobrantes que indican
+
+00:12:35.600 --> 00:12:36.600
+que no se encontró la identidad
+
+00:12:36.600 --> 00:12:38.060
+y que deben eliminarse manualmente.
+
+00:12:38.840 --> 00:12:39.640
+Eliminar una identidad
+
+00:12:39.640 --> 00:12:40.960
+tampoco instantáneamente
+
+00:12:40.960 --> 00:12:41.940
+los tokens que ya entregó
+
+00:12:41.940 --> 00:12:43.360
+porque estos siguen siendo válidos
+
+00:12:43.360 --> 00:12:44.080
+hasta que caducan.
+
+00:12:44.560 --> 00:12:45.260
+Ese plazo suele ser
+
+00:12:45.260 --> 00:12:46.260
+de aproximadamente una hora,
+
+00:12:46.400 --> 00:12:47.080
+pero ten en cuenta.
+
+00:12:47.080 --> 00:12:48.100
+También hay un par
+
+00:12:48.100 --> 00:12:49.020
+de pequeños inconvenientes.
+
+00:12:49.580 --> 00:12:50.560
+Las identidades administradas
+
+00:12:50.560 --> 00:12:51.280
+no están disponibles
+
+00:12:51.280 --> 00:12:52.420
+para aplicaciones implementadas
+
+00:12:52.420 --> 00:12:52.920
+en Azure Arc
+
+00:12:52.920 --> 00:12:53.960
+y la antigua plataforma clásica
+
+00:12:53.960 --> 00:12:54.760
+de Azure Cloud Services
+
+00:12:54.760 --> 00:12:55.700
+no las admite en absoluto.
+
+00:12:56.020 --> 00:12:57.200
+Nada de esto debería asustarte
+
+00:12:57.200 --> 00:12:58.060
+porque estos son los detalles
+
+00:12:58.060 --> 00:12:58.820
+que aprendes una vez
+
+00:12:58.820 --> 00:12:59.500
+y luego incorporas
+
+00:12:59.500 --> 00:13:00.500
+a tu forma de implementación
+
+00:13:00.500 --> 00:13:01.640
+y son mucho más baratos
+
+00:13:01.640 --> 00:13:02.440
+que una clave filtrada.
+
+00:13:03.400 --> 00:13:04.360
+Un rápido resumen.
+
+00:13:05.360 --> 00:13:05.760
+Aquí tienes todo
+
+00:13:05.760 --> 00:13:06.500
+en unas pocas frases.
+
+00:13:07.320 --> 00:13:08.180
+Una identidad administrada
+
+00:13:08.180 --> 00:13:09.000
+intercambia un secreto
+
+00:13:09.000 --> 00:13:10.020
+almacenado por una identidad
+
+00:13:10.020 --> 00:13:11.200
+que Azure Cree mantiene para ti.
+
+00:13:11.760 --> 00:13:12.680
+Eliges la opción asignada
+
+00:13:12.680 --> 00:13:13.200
+por el sistema
+
+00:13:13.200 --> 00:13:14.160
+cuando quieres que la identidad
+
+00:13:14.160 --> 00:13:15.260
+viva y muera con un recurso
+
+00:13:15.260 --> 00:13:15.920
+y la opción asignada
+
+00:13:17.080 --> 00:13:18.120
+y la administrada por separado.
+
+00:13:18.900 --> 00:13:19.480
+Otrares acceso
+
+00:13:19.480 --> 00:13:20.360
+con una asignación de rol
+
+00:13:20.360 --> 00:13:21.300
+y solo entonces
+
+00:13:21.300 --> 00:13:22.120
+tu aplicación solicita
+
+00:13:22.120 --> 00:13:22.980
+un punto de conexión local
+
+00:13:22.980 --> 00:13:23.960
+un token de corta duración
+
+00:13:23.960 --> 00:13:24.780
+que nunca almacena.
+
+00:13:25.500 --> 00:13:26.340
+La idea que vale la pena
+
+00:13:26.340 --> 00:13:27.000
+tener en cuenta
+
+00:13:27.000 --> 00:13:28.140
+es que la verdadera ventaja
+
+00:13:28.140 --> 00:13:29.060
+es eliminar el secreto
+
+00:13:29.060 --> 00:13:29.860
+no ocultarlo mejor
+
+00:13:29.860 --> 00:13:31.120
+para que no haya nada que filtrar
+
+00:13:31.120 --> 00:13:31.820
+nada que capturar
+
+00:13:31.820 --> 00:13:32.560
+y nada que capturar
+
+00:13:32.560 --> 00:13:33.360
+y nada que olvidar rotar.
+
+00:13:33.560 --> 00:13:33.840
+Ahora bien,
+
+00:13:33.940 --> 00:13:34.460
+esta es mi pregunta,
+
+00:13:34.600 --> 00:13:35.840
+si tu aplicación nunca más
+
+00:13:35.840 --> 00:13:37.040
+tuviera que guardar una contraseña
+
+00:13:37.040 --> 00:13:37.800
+¿qué sería lo primero
+
+00:13:37.800 --> 00:13:38.780
+de lo que dejaría de preocuparte?
+
+00:13:39.060 --> 00:13:39.760
+Si quieres más temas
+
+00:13:39.760 --> 00:13:41.220
+de Microsoft explicados sin jerga
+
+00:13:41.220 --> 00:13:43.120
+suscríbete a M365FM
+
+00:13:43.120 --> 00:13:44.140
+y nos vemos en la próxima.

@@ -1,0 +1,850 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:05.700
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:06.240 --> 00:00:09.700
+Votre application Azure contient probablement un mot de passe inscrit dans ses paramètres à l'heure actuelle.
+
+00:00:10.400 --> 00:00:17.640
+Chaque identifiant de base de données, clé API et secret, copié dans un fichier de configuration, est une clé laissée à découvert et des millions de fuites chaque année.
+
+00:00:18.340 --> 00:00:21.940
+Microsoft a créé un moyen pour que cette application prouve son identité sans aucun identifiant stocké.
+
+00:00:22.320 --> 00:00:28.200
+Cela s'appelle une identité gérée, et cela fonctionne sur les machines virtuelles, App Service, Functions et une longue liste d'autres services Azure.
+
+00:00:28.200 --> 00:00:35.460
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:35.980 --> 00:00:40.700
+Aujourd'hui, nous plongeons dans les identités gérées Azure, et à la fin, vous verrez comment votre application obtient un jeton,
+
+00:00:40.840 --> 00:00:43.660
+comment Key Vault s'ouvre sans mot de passe, et les pièges qui attendent les débutants.
+
+00:00:44.780 --> 00:00:46.940
+Pourquoi les secrets dans le code sans problème ?
+
+00:00:46.940 --> 00:00:49.200
+Commençons par la configuration qui met presque tout le monde dans l'embarras.
+
+00:00:49.920 --> 00:00:53.320
+Votre application doit lire dans une base de données, déposer un fichier dans un compte de stockage,
+
+00:00:53.360 --> 00:00:55.700
+ou appeler un autre service, elle doit prouver qui elle est, elle est.
+
+00:00:55.700 --> 00:01:00.680
+Quelque part en cours de route, un mot de passe, une clé, une chaîne de connexion est créée et transmise à l'application, et création.
+
+00:01:01.520 --> 00:01:05.740
+Ce secret finit généralement dans un fichier de configuration, une variable d'environnement, directement dans le code lui-même.
+
+00:01:06.120 --> 00:01:08.840
+Ça fonctionne, et pendant un moment personne n'y pense, puis cela finit par vous nuire.
+
+00:01:09.280 --> 00:01:10.840
+Un secret dans votre code ne reste pas dans votre code.
+
+00:01:11.340 --> 00:01:15.460
+Il est soumis au contrôle de source, et même si vous le supprimez au commis suivant, il reste enfoui dans l'historique.
+
+00:01:16.280 --> 00:01:16.820
+Git Cartoon
+
+00:01:16.820 --> 00:01:22.120
+Le même secret est accidentellement capturé dans une discussion, collé dans un ticket ou intégré dans une image de conteneur.
+
+00:01:22.800 --> 00:01:27.000
+Les chercheurs en sécurité scannent les dépôts de code public 24h34 à la recherche de cela, précisément.
+
+00:01:27.900 --> 00:01:29.020
+L'ampleur est difficile à ignorer.
+
+00:01:29.460 --> 00:01:35.900
+Le rapport Kagan State of Secrets Prolgue de GitGuardian a révélé que près de 29 millions de nouveaux secrets codés en dur ont été poussés sur GitHub public en une seule année,
+
+00:01:36.200 --> 00:01:38.360
+soit une hausse de 34% par rapport à l'année précédente.
+
+00:01:38.760 --> 00:01:39.540
+Par rapport à l'année précédente.
+
+00:01:39.540 --> 00:01:43.340
+L'équipe de sécurité de GitHub a elle-même comptabilisé 39 millions de fuites de secrets en 2020.
+
+00:01:43.960 --> 00:01:47.940
+Une étude universitaire portant sur plus de 80 millions de fichiers a révélé qu'un tiers des projets était à risque.
+
+00:01:48.680 --> 00:01:52.020
+Il ne s'agit pas non plus d'une petite erreur embarrassante, commise uniquement par des personnes négligentes.
+
+00:01:52.720 --> 00:01:57.440
+La violation de Capital One impliquait des identifiants cloud volés, et elle s'est terminée par un règlement de 190 millions de dollars.
+
+00:01:58.140 --> 00:02:00.840
+Donc la version honnête de l'histoire, c'est que le secret est le point faible.
+
+00:02:01.720 --> 00:02:06.080
+Vous pouvez le placer dans un coffre, c'est mieux que de le laisser dans le code, mais vous devez toujours récupérer, stocker et renouveler un secret.
+
+00:02:06.080 --> 00:02:12.980
+Imaginez une application qui n'a jamais eu besoin de détenir une clé, ni de risquer d'en perdre une, c'est précisément ce qu'est une identité gérée.
+
+00:02:13.820 --> 00:02:17.420
+Une identité gérée est un moyen pour une ressource de se connecter à d'autres services sans mot de passe.
+
+00:02:18.420 --> 00:02:26.080
+Vous l'activez pour une machine virtuelle ou une application web, et Azure crée une identité dans Microsoft entre ID, le même répertoire, que celui de vos utilisateurs.
+
+00:02:27.800 --> 00:02:32.600
+Dès lors, cette ressource devient une véritable identité dans l'annuaire, et vous lui accordez des accès comme vous le feriez pour une personne.
+
+00:02:33.560 --> 00:02:35.280
+Microsoft décrit cet avantage en des termes simples.
+
+00:02:35.280 --> 00:02:38.880
+Vous n'avez pas à gérer d'identifiant, et ces derniers ne sont même pas accessibles pour vous.
+
+00:02:39.420 --> 00:02:43.480
+Ce dernier point est crucial, car un secret que vous ne pouvez pas voir est un secret que vous ne pouvez pas coller par erreur dans une discussion.
+
+00:02:43.980 --> 00:02:46.000
+Le changement est donc simple à énoncer, mais considérable en pratique.
+
+00:02:46.580 --> 00:02:50.100
+Au lieu que votre application détienne un secret pour prouver sa légitimité, elle devient l'identité elle-même.
+
+00:02:50.800 --> 00:02:54.080
+L'accès est accordé à l'identité, et non à une clé partagée que n'importe qui pourrait copier.
+
+00:02:54.540 --> 00:02:55.700
+Quelques points importants sont notés immédiatement.
+
+00:02:55.700 --> 00:03:00.520
+Les identités gérées sont gratuites et fonctionnent avec tout service, acceptant la connexion via Microsoft Antra.
+
+00:03:01.140 --> 00:03:04.240
+En coulisses, Azure gère l'identifiant pour vous et le renouvelle, selon un calendrier.
+
+00:03:04.660 --> 00:03:06.260
+Vous n'avez donc rien à mémoriser ou à mettre à jour.
+
+00:03:06.700 --> 00:03:10.400
+La même identité qui lit un secret peut aussi lire une ligne de base de données ou déposer un fichier dans le stockage,
+
+00:03:10.580 --> 00:03:11.800
+si vous lui avez attribué le bon rôle.
+
+00:03:11.800 --> 00:03:16.420
+Une confusion fréquente est de croire qu'une identité gérée est identique à un enregistrement d'application.
+
+00:03:16.800 --> 00:03:21.240
+Un enregistrement d'application comporte deux parties dans l'annuaire, un objet d'application et un principal de service,
+
+00:03:21.340 --> 00:03:24.260
+alors qu'une identité gérée n'a que le principal de service.
+
+00:03:25.220 --> 00:03:27.400
+Il s'agit simplement d'une identité qu'Azure a créée pour votre ressource.
+
+00:03:27.760 --> 00:03:28.420
+C'est là tout l'essentiel.
+
+00:03:28.860 --> 00:03:32.480
+Votre application possède un nom dans l'annuaire et peut demander l'accès en utilisant ce nom au lieu d'un mot de passe.
+
+00:03:32.980 --> 00:03:36.800
+La question suivante est quel type d'identité choisir, car il en existe deux, qui ne sont pas interchangeables.
+
+00:03:37.480 --> 00:03:38.860
+Affectés par le système et affectés par l'utilisateur.
+
+00:03:38.860 --> 00:03:42.860
+Azure propose deux types d'identités gérées, et leur nom indique l'essentiel de ce qu'il faut savoir.
+
+00:03:43.620 --> 00:03:46.320
+Une identité affectée par le système est créée en tant que partie intégrante de la ressource elle-même.
+
+00:03:47.020 --> 00:03:51.400
+Vous l'activez pour une machine virtuelle ou une application, et l'identité naît et meurt avec elle.
+
+00:03:51.980 --> 00:03:54.980
+Supprimez la ressource, et Azure supprime automatiquement l'identité pour vous.
+
+00:03:55.620 --> 00:03:59.700
+Le piège est que seule cette ressource peut l'utiliser, et son nom correspond toujours à celui de la ressource.
+
+00:04:01.220 --> 00:04:03.280
+Une identité affectée par l'utilisateur fonctionne différemment.
+
+00:04:03.640 --> 00:04:07.900
+Vous la créez en tant qu'élément autonome dans Azure, puis vous l'attachez à une ou plusieurs ressources.
+
+00:04:07.900 --> 00:04:12.580
+Elle a sa propre vie, donc elle ne disparaît pas avec la ressource et vous la supprimez vous-même quand vous n'en avez plus besoin.
+
+00:04:12.780 --> 00:04:13.900
+Quand ?
+
+00:04:13.900 --> 00:04:17.300
+Cela soulève la question du choix, et Microsoft a une recommandation claire.
+
+00:04:17.440 --> 00:04:22.340
+Les identités affectées par l'utilisateur sont plus efficaces dans la plupart des situations, et sont recommandées pour les services Microsoft.
+
+00:04:23.480 --> 00:04:25.540
+La raison tient à la quantité de tâches administratives générées.
+
+00:04:25.540 --> 00:04:28.840
+Imaginez quatre machines virtuelles devront accéder à deux comptes de stockage.
+
+00:04:29.640 --> 00:04:33.900
+Si chaque machine a sa propre identité affectée par le système, vous devez créer huit attributions de rôle.
+
+00:04:34.420 --> 00:04:35.760
+Une pour chaque machine sur chaque compte.
+
+00:04:36.240 --> 00:04:39.260
+Si les quatre partagent une seule identité affectée par l'utilisateur, vous n'en créez que deux.
+
+00:04:39.980 --> 00:04:44.980
+Vous obtenez le même accès pour un quart du travail, avec bien moins de suivi lors des départs de collaborateurs ou de la recréation de machines.
+
+00:04:45.540 --> 00:04:47.820
+Il existe des situations où l'identité affectée par l'utilisateur est choix.
+
+00:04:47.820 --> 00:04:51.700
+Si vous créez et supprimez rapidement des ressources, comme pour des environnements de tests éphémères,
+
+00:04:51.920 --> 00:04:55.960
+les identités système peuvent s'accumuler, atteindre les limites de débit, et Azure rejettera les requêtes.
+
+00:04:56.600 --> 00:04:58.300
+Identité partagée affectée par l'utilisateur est vite cela.
+
+00:04:58.940 --> 00:05:01.640
+Il en va de même pour des ressources identiques nécessitant les mêmes permissions,
+
+00:05:01.820 --> 00:05:06.380
+ou lorsque l'identité doit exister avant la ressource pour accorder l'accès en amont.
+
+00:05:07.260 --> 00:05:09.060
+L'identité affectée par le système l'emporte sur deux points.
+
+00:05:09.660 --> 00:05:13.500
+Si vos journaux doivent montrer quelles ressources spécifiques a effectué une action, l'identité système le permet, car
+
+00:05:13.500 --> 00:05:15.580
+chaque ressource possède sa propre identité.
+
+00:05:15.580 --> 00:05:18.520
+Si vous voulez que les permissions disparaissent dès que la ressource est supprimée,
+
+00:05:18.600 --> 00:05:20.580
+l'identité affectée par le système gère cela pour vous.
+
+00:05:20.960 --> 00:05:22.620
+Vous n'êtes pas non plus obligé de choisir définition.
+
+00:05:23.020 --> 00:05:28.560
+Une même ressource peut porter à la fois une identité système et une ou plusieurs identités utilisateurs,
+
+00:05:28.840 --> 00:05:33.680
+ce qui est pratique pour combiner des tâches communes et des accès sensibles.
+
+00:05:34.760 --> 00:05:37.500
+La règle pratique est donc de commencer par une identité affectée par l'utilisateur,
+
+00:05:37.660 --> 00:05:40.840
+sauf si vous avez une raison spécifique de vouloir qu'elle soit liée au cycle de vie d'une seule ressource.
+
+00:05:42.020 --> 00:05:43.480
+Comment votre application retient un jeu ?
+
+00:05:43.480 --> 00:05:46.160
+Une identité ne fait rien tant que votre application ne l'utilise pas,
+
+00:05:46.380 --> 00:05:48.880
+et son fonctionnement comporte une subtilité qui surprend presque tout le monde.
+
+00:05:49.700 --> 00:05:51.920
+Il y a quatre étapes qui méritent d'être explicitées.
+
+00:05:52.500 --> 00:05:54.620
+Premièrement, vous créez l'identité système l'utilisateur,
+
+00:05:54.900 --> 00:05:56.740
+et deuxièmement, si elle est affectée par l'utilisateur,
+
+00:05:56.840 --> 00:05:59.160
+vous l'attachez à la ressource concernée, comme une application web,
+
+00:05:59.500 --> 00:06:01.220
+ou une machine virtuelle, ou une machine virtuelle.
+
+00:06:01.340 --> 00:06:02.400
+Viennent ensuite les deux dernières étapes.
+
+00:06:02.660 --> 00:06:04.960
+Troisièmement, vous accordez à cette identité l'accès à ce dont elle a besoin,
+
+00:06:05.040 --> 00:06:06.060
+nous y reviendrons dans un instant.
+
+00:06:06.060 --> 00:06:10.340
+Quatrièmement, votre application utilise cette identité dans le code,
+
+00:06:10.440 --> 00:06:12.920
+et c'est l'étape qui compte, car il n'y a aucun mot de passe.
+
+00:06:13.900 --> 00:06:16.160
+Votre application demande un jeton à un point de terminaison local,
+
+00:06:16.300 --> 00:06:18.240
+et la plateforme répond selon l'endroit où le code s'exécute.
+
+00:06:18.680 --> 00:06:22.200
+Sur une machine virtuelle, ce point de terminaison est le service de métadonnées d'instance Azure,
+
+00:06:22.340 --> 00:06:27.320
+situé à une adresse spéciale, 169 154 Watt, oui, 169 154.
+
+00:06:27.320 --> 00:06:31.060
+Cette adresse n'est accessible que depuis l'intérieur de la ressource,
+
+00:06:31.220 --> 00:06:34.280
+et la requête doit inclure un entête de métadonnées bloquant les fausses requêtes.
+
+00:06:35.700 --> 00:06:38.860
+Pour AppService et Azure Functions, le principe est identique, mais l'adresse diffère.
+
+00:06:40.660 --> 00:06:42.680
+Azure fournit à l'application un point de terminaison local,
+
+00:06:42.860 --> 00:06:44.900
+via des variables d'environnement, que l'application appelle ensuite.
+
+00:06:46.260 --> 00:06:47.640
+L'adresse change, mais le principe reste le même,
+
+00:06:47.780 --> 00:06:49.500
+et dans les deux cas, l'application ne voit jamais de mot de passe.
+
+00:06:50.060 --> 00:06:52.880
+Quoi qu'il arrive, l'application envoie une requête nommant le service qu'elle souhaite atteindre,
+
+00:06:53.260 --> 00:06:54.440
+et Azure répond avec un jeton.
+
+00:06:54.440 --> 00:06:58.140
+Ce jeton est un jeton porteur, ce qui signifie que son détenteur peut l'utiliser,
+
+00:06:58.300 --> 00:07:00.080
+et il expire en une heure environ.
+
+00:07:00.760 --> 00:07:04.100
+L'exemple de Microsoft montre une durée de vie d'environ 300-600 secondes.
+
+00:07:04.720 --> 00:07:06.860
+La plupart des développeurs ne manipulent jamais cela manuellement.
+
+00:07:07.280 --> 00:07:10.660
+Ils utilisent une bibliothèque comme Azure Identity ou Microsoft Authentication,
+
+00:07:10.800 --> 00:07:13.720
+qui gèrent la requête, le jeton et le renouvellement pour eux.
+
+00:07:14.520 --> 00:07:16.940
+Le développeur écrit une ligne de code indiquant d'utiliser l'identité,
+
+00:07:17.180 --> 00:07:18.460
+et la complexité technique disparaît.
+
+00:07:19.480 --> 00:07:22.100
+Ce qui surprend souvent, c'est qu'il existe une accréditation derrière tout cela,
+
+00:07:22.100 --> 00:07:23.160
+que vous ne voyez jamais.
+
+00:07:23.160 --> 00:07:26.500
+Azure la gère sous forme de certificat qui expire tous les 90 jours,
+
+00:07:26.620 --> 00:07:28.020
+et est renouvelée après 45 jours.
+
+00:07:28.940 --> 00:07:31.360
+Vous ne la stockez pas, vous ne la copiez pas, et vous ne la faites pas pivoter.
+
+00:07:31.620 --> 00:07:34.400
+C'est tout l'intérêt d'accorder l'accès via des attributions de rôle.
+
+00:07:35.200 --> 00:07:37.180
+Obtenir un jeton prouve l'identité de votre application,
+
+00:07:37.480 --> 00:07:38.860
+mais ne définit pas ce qu'elle peut faire.
+
+00:07:39.540 --> 00:07:40.580
+C'est le rôle de l'attribution de rôle,
+
+00:07:40.740 --> 00:07:42.500
+l'étape que les débutants sautent le plus souvent.
+
+00:07:43.080 --> 00:07:43.800
+Voyez cela en deux parties.
+
+00:07:44.360 --> 00:07:46.020
+Le jeton est la carte d'identité de l'application,
+
+00:07:46.100 --> 00:07:47.220
+et l'attribution de rôle est l'autorisation.
+
+00:07:47.220 --> 00:07:50.180
+Vous prenez l'identité et lui assignez un rôle sur une ressource spécifique,
+
+00:07:50.340 --> 00:07:51.520
+comme lecteur sur un compte de stockage,
+
+00:07:51.600 --> 00:07:52.820
+ou un rôle secret sur un coffre-fort.
+
+00:07:53.500 --> 00:07:54.720
+Vous choisissez également la portée,
+
+00:07:54.940 --> 00:07:56.780
+afin que le rôle puisse s'appliquer à une seule ressource,
+
+00:07:56.920 --> 00:07:58.520
+un groupe de ressources ou un abonnement complet.
+
+00:07:59.640 --> 00:08:00.460
+Sans cette autorisation,
+
+00:08:00.580 --> 00:08:02.540
+l'application peut se présenter avec une identité parfaite
+
+00:08:02.540 --> 00:08:03.820
+et se voir quand même refuser l'accès.
+
+00:08:04.460 --> 00:08:05.820
+C'est là que beaucoup de personnes restent bloquées,
+
+00:08:05.980 --> 00:08:07.300
+car elles activent l'identité gérée,
+
+00:08:07.580 --> 00:08:09.100
+exécutent leur code et le voient échouer.
+
+00:08:09.560 --> 00:08:10.140
+Rien n'est cassé.
+
+00:08:10.620 --> 00:08:12.140
+L'identité n'a tout simplement pas encore accès,
+
+00:08:12.320 --> 00:08:13.420
+donc Azure rejette la requête.
+
+00:08:14.100 --> 00:08:15.020
+Lorsque vous accordez cet accès,
+
+00:08:15.120 --> 00:08:16.420
+attribuez le rôle le plus restreint possible.
+
+00:08:16.880 --> 00:08:17.980
+Microsoft est très clair à ce sujet.
+
+00:08:18.400 --> 00:08:20.780
+Si votre application a seulement besoin de lire dans un compte de stockage,
+
+00:08:20.940 --> 00:08:22.080
+ne lui donnez pas d'accès en écriture.
+
+00:08:22.600 --> 00:08:23.420
+Et quoi que vous fassiez,
+
+00:08:23.700 --> 00:08:26.520
+ne faites pas de l'identité un contributeur sur tout un abonnement,
+
+00:08:26.640 --> 00:08:29.340
+car chaque permission supplémentaire aggrave les dommages.
+
+00:08:29.820 --> 00:08:31.160
+En cas de compromission,
+
+00:08:31.820 --> 00:08:33.640
+les experts en sécurité appellent cela le rayon d'impact
+
+00:08:33.640 --> 00:08:34.820
+et l'objectif est de le garder réduit.
+
+00:08:35.200 --> 00:08:37.460
+La bonne nouvelle, c'est qu'il s'agit principalement d'un travail de point and click.
+
+00:08:38.300 --> 00:08:40.300
+Dans le portail Azure, vous ouvrez la ressource accessible,
+
+00:08:40.480 --> 00:08:41.400
+ajoutez une attribution de rôle
+
+00:08:41.400 --> 00:08:43.000
+et choisissez l'identité créée sans aucun code.
+
+00:08:43.960 --> 00:08:44.940
+Ainsi, le modèle reste ouvert.
+
+00:08:45.400 --> 00:08:47.240
+Créez l'identité, attribuez-lui un relais seulement ensuite,
+
+00:08:47.480 --> 00:08:48.600
+laissez votre application l'utiliser.
+
+00:08:49.280 --> 00:08:51.400
+Le jeton vient en premier et l'autorisation en seconde.
+
+00:08:52.420 --> 00:08:53.660
+Accédez à Key Vault sans mot de passe.
+
+00:08:54.460 --> 00:08:57.200
+L'exemple qui fait comprendre cela à la plupart des gens est Azure Key Vault.
+
+00:08:57.600 --> 00:09:00.480
+Key Vault est l'endroit où les équipes conservent leurs secrets, clés et certificats.
+
+00:09:01.020 --> 00:09:02.140
+Le schéma habituel ressemble à ceci.
+
+00:09:02.460 --> 00:09:04.520
+Vous stockez le mot de passe de votre base de données dans le coffre,
+
+00:09:04.600 --> 00:09:05.220
+ce qui est judicieux,
+
+00:09:05.340 --> 00:09:07.260
+mais votre application a alors besoin d'un mot de passe pour y accéder.
+
+00:09:07.600 --> 00:09:10.080
+Vous avez résolu un problème et en avez créé une copie plus petite.
+
+00:09:10.260 --> 00:09:11.720
+Et maintenant, un secret protège vos secrets.
+
+00:09:11.720 --> 00:09:13.440
+Une identité gérée brille cette boucle.
+
+00:09:14.140 --> 00:09:15.700
+Votre application demande un jeton pour Key Vault
+
+00:09:15.700 --> 00:09:18.520
+et, comme vous avez attribué un rôle à l'identité sur ce coffre,
+
+00:09:18.860 --> 00:09:19.860
+elle peut lire le secret directement.
+
+00:09:20.340 --> 00:09:22.340
+Il n'y a pas de mot de passe, pas de chaîne de connexion et rien n'est stocké
+
+00:09:22.340 --> 00:09:23.260
+dans les paramètres de l'application.
+
+00:09:24.060 --> 00:09:26.680
+Un détail piège souvent les gens ici et il mérite d'être répété.
+
+00:09:27.360 --> 00:09:28.680
+Un jeton valide seul ne suffit pas.
+
+00:09:29.700 --> 00:09:32.140
+Microsoft indique clairement que Key Vault rejette vos appels,
+
+00:09:32.480 --> 00:09:33.420
+même avec un jeton valide,
+
+00:09:33.560 --> 00:09:35.280
+si l'identité n'a pas reçu d'accès à ce coffre.
+
+00:09:36.280 --> 00:09:38.400
+Le jeton et l'attribution de rôle doivent donc correspondre.
+
+00:09:38.920 --> 00:09:41.380
+Si vous ne devez retenir qu'une chose sur l'accès, retenez ceci.
+
+00:09:41.880 --> 00:09:43.660
+Une fois qu'il correspond, l'application lui son secret
+
+00:09:43.660 --> 00:09:46.100
+poursuit ses tâches sans aucune information d'identification à divulguer.
+
+00:09:46.620 --> 00:09:49.240
+Un nouveau développeur dans votre équipe ne reçoit jamais le mot de passe de la base de données,
+
+00:09:49.400 --> 00:09:51.620
+car celui-ci n'a jamais été présent sur un ordinateur portable.
+
+00:09:52.420 --> 00:09:54.220
+C'est le moment où le concept cesse d'être abstrait
+
+00:09:54.220 --> 00:09:56.040
+et où les identités gérées entrent en jeu.
+
+00:09:56.040 --> 00:09:59.740
+A ce stade, vous vous demandez peut-être si cela ne fonctionne que pour une configuration spécifique.
+
+00:10:00.060 --> 00:10:03.060
+N'est pas le cas, car la liste des services prenant en charge les identités gérées est longue.
+
+00:10:03.780 --> 00:10:06.660
+La propre liste de Microsoft inclut Azure App Service et Azure Functions,
+
+00:10:06.900 --> 00:10:09.620
+les machines virtuelles et leurs groupes identiques, ainsi qu'Azure Kubernetes Service.
+
+00:10:10.800 --> 00:10:13.400
+Elle couvre également les containers apps et containers instances,
+
+00:10:13.580 --> 00:10:19.180
+Logic Apps, Data Factory, Event Hubs, Service Bus, Azure SQL et les comptes de stockage, parmi tant d'autres.
+
+00:10:19.520 --> 00:10:21.540
+Si vous exécutez presque n'importe quoi sur Azure,
+
+00:10:21.740 --> 00:10:23.860
+il est fort probable que cela puisse utiliser une identité gérée.
+
+00:10:24.320 --> 00:10:25.600
+La règle sous-jacente à cette liste est simple.
+
+00:10:26.040 --> 00:10:29.300
+Les identités gérées fonctionnent avec les services acceptant la connexion Microsoft Entra
+
+00:10:29.300 --> 00:10:31.980
+et à mesure que les services l'adoptent, la liste s'allonge.
+
+00:10:32.500 --> 00:10:34.840
+Consultez donc la documentation actuelle pour tout ce que vous utilisez.
+
+00:10:35.380 --> 00:10:37.520
+Il y a ici un avantage que les débutants ignorent souvent,
+
+00:10:37.740 --> 00:10:39.660
+cela va au-delà de l'accès aux services Microsoft.
+
+00:10:40.660 --> 00:10:42.420
+Votre propre application peut également être la cible,
+
+00:10:42.580 --> 00:10:44.220
+tant qu'elle accepte les jetons Microsoft Entra.
+
+00:10:45.060 --> 00:10:47.640
+Cela signifie que votre API interne peut faire confiance à une identité gérée,
+
+00:10:47.640 --> 00:10:49.240
+comme elle le ferait pour une connexion utilisateur,
+
+00:10:49.460 --> 00:10:51.060
+sans que vous ayez créé un système de mots de passe distinct.
+
+00:10:52.020 --> 00:10:55.220
+Cela signifie aussi que vous n'avez pas à distribuer de mots de passe partagés aux autres équipes,
+
+00:10:55.220 --> 00:10:57.760
+ce qui fait un secret de moins en circulation dans votre organisation.
+
+00:10:58.240 --> 00:10:59.060
+La portée est donc vaste.
+
+00:11:00.060 --> 00:11:02.800
+Machine virtuelle, applications, web, fonctions, conteneurs
+
+00:11:02.800 --> 00:11:05.140
+et les services de données associés peuvent tous l'utiliser.
+
+00:11:05.280 --> 00:11:08.880
+C'est pourquoi c'est devenu la méthode par défaut pour l'authentification des applications cloud.
+
+00:11:08.880 --> 00:11:11.360
+Les pièges à éviter
+
+00:11:11.360 --> 00:11:14.900
+Rien n'est sans compromis, et les identités gérées présentent quelques risques
+
+00:11:14.900 --> 00:11:16.600
+dont il faut être conscient avant de s'y fier.
+
+00:11:17.560 --> 00:11:20.240
+Le premier est que la limite de sécurité est la ressource elle-même.
+
+00:11:20.840 --> 00:11:23.200
+Selon Microsoft, tout code exécuté sur une machine virtuelle
+
+00:11:23.200 --> 00:11:26.040
+peut demander des jetons pour toute identité gérée présente sur cette machine.
+
+00:11:26.680 --> 00:11:28.720
+Si quelqu'un peut exécuter son propre code sur votre ressource,
+
+00:11:28.800 --> 00:11:30.620
+il peut agir en tant qu'identité avec toutes ses autorisations.
+
+00:11:31.180 --> 00:11:32.820
+Ce n'est pas exactement une faille, c'est la conception même,
+
+00:11:32.920 --> 00:11:35.360
+et cela signifie que l'identité est aussi sûre que la ressource qu'il héberge.
+
+00:11:35.360 --> 00:11:38.820
+Cela mène directement au deuxième piège, le chemin d'escalade des privilèges.
+
+00:11:39.380 --> 00:11:42.540
+Si vous permettez à quelqu'un d'exécuter du code sur une ressource dotée d'une identité gérée,
+
+00:11:42.660 --> 00:11:44.940
+vous lui donnez accès à tout ce que cette identité peut atteindre.
+
+00:11:45.780 --> 00:11:47.040
+Microsoft en donne un exemple clair.
+
+00:11:47.640 --> 00:11:50.340
+Une identité gérée avec accès en lecture-écriture à un compte de stockage
+
+00:11:50.340 --> 00:11:51.460
+est associée à une logic app.
+
+00:11:51.980 --> 00:11:54.180
+Désormais, quiconque peut exécuter du code dans cette logic app
+
+00:11:54.180 --> 00:11:57.180
+peut lire et écrire sur ce compte de stockage, même sans accès direct.
+
+00:11:57.740 --> 00:11:59.200
+Soyez prudent quand à qui peut exécuter ou...
+
+00:11:59.200 --> 00:12:01.440
+Le troisième point est que les changements d'autorisation prennent du temps,
+
+00:12:01.580 --> 00:12:03.680
+et c'est celui qui pousse les gens à chercher un bug qui n'existe pas.
+
+00:12:03.680 --> 00:12:06.460
+Azure met les jetons en cache pendant environ 24 heures,
+
+00:12:06.520 --> 00:12:07.720
+donc si vous modifiez une attribution de rôle,
+
+00:12:07.780 --> 00:12:09.560
+il peut s'écouler des heures avant que le changement ne prenne effet.
+
+00:12:10.000 --> 00:12:11.300
+Vous ne pouvez pas forcer l'actualisation,
+
+00:12:11.520 --> 00:12:14.020
+ce qui signifie qu'une correction effectuée peut ne pas apparaître immédiatement,
+
+00:12:14.100 --> 00:12:15.540
+ce qui est déroutant si vous ne vous y attendez pas.
+
+00:12:16.400 --> 00:12:17.960
+Quatrièmement, les identités gérées ne traversent pas le cas.
+
+00:12:18.260 --> 00:12:19.620
+Elles ne fonctionnent pas entre différents répertoires,
+
+00:12:19.700 --> 00:12:22.640
+vous ne pouvez donc pas en utiliser une pour accéder à une ressource située dans le locataire d'un autre utilisateur.
+
+00:12:23.020 --> 00:12:24.800
+Si vous déplacez un abonnement vers un nouveau répertoire,
+
+00:12:24.920 --> 00:12:26.680
+les identités ne sont pas transférées avec lui.
+
+00:12:27.120 --> 00:12:29.060
+Vous devez les recréer et accorder à nouveau les accès.
+
+00:12:29.440 --> 00:12:30.400
+Enfin, faites attention au nettoyage.
+
+00:12:30.880 --> 00:12:33.480
+Supprimer une identité gérée ne supprime pas ses attributions de rôle.
+
+00:12:33.780 --> 00:12:36.480
+Vous verrez donc des entrées résiduelles indiquant que l'identité est introuvable
+
+00:12:36.480 --> 00:12:37.920
+et celles-ci doivent être supprimées manuellement.
+
+00:12:38.740 --> 00:12:41.620
+Supprimer une identité ne révoque pas non plus instantanément les jetons déjà émis,
+
+00:12:41.720 --> 00:12:42.480
+car ils restent valides.
+
+00:12:42.720 --> 00:12:44.260
+Jusqu'à leur expiration, QEAN.
+
+00:12:44.620 --> 00:12:47.120
+Cette fenêtre est généralement d'environ une heure, mais gardez-le à l'esprit.
+
+00:12:47.540 --> 00:12:49.080
+Il existe également quelques autres points de vigilance.
+
+00:12:49.620 --> 00:12:52.620
+Les identités gérées ne sont pas disponibles pour les applications déployées dans Azure Arc
+
+00:12:52.620 --> 00:12:55.380
+et l'ancienne plateforme Azure Cloud Services classique ne les prend pas du tout en charge.
+
+00:12:55.380 --> 00:12:57.400
+Et un de tous ceux-là ne devrait vous décourager,
+
+00:12:57.480 --> 00:13:00.260
+car ce sont des détails que l'on apprend une fois et que l'on intègre ensuite au déploiement,
+
+00:13:00.640 --> 00:13:02.340
+et c'est bien moins coûteux qu'une clé divulguée.
+
+00:13:03.540 --> 00:13:04.440
+Un rapide récapitulatif.
+
+00:13:05.160 --> 00:13:06.480
+Voici donc l'essentiel en quelques phrases.
+
+00:13:07.320 --> 00:13:11.120
+Une identité gérée remplace un secret stocké par une identité qu'Azure crée et maintient pour vous.
+
+00:13:11.840 --> 00:13:14.640
+Vous choisissez l'affectation par le système pour lire l'identité à une seule ressource
+
+00:13:14.640 --> 00:13:17.840
+et l'affectation par l'utilisateur pour la partager et la gérer séparément.
+
+00:13:18.840 --> 00:13:20.520
+Vous accordez l'accès via une attribution de rôle.
+
+00:13:20.520 --> 00:13:24.800
+Et c'est seulement alors que votre application demande à un point de terminaison local un jeton à courte durée de vie qu'elle ne stoppe jamais.
+
+00:13:25.680 --> 00:13:29.360
+L'idée à retenir avec la vraie victoire est de supprimer le secret plutôt que de mieux le cacher,
+
+00:13:29.520 --> 00:13:32.840
+afin qu'il n'y ait rien à divulguer, rien à capturer et rien à oublier de renouveler.
+
+00:13:33.540 --> 00:13:34.580
+Maintenant voici ma question pour vous.
+
+00:13:34.900 --> 00:13:36.920
+Si votre application n'avait plus jamais à conserver de mots de passe,
+
+00:13:37.280 --> 00:13:39.040
+quelle est la première chose dont vous cesseriez de vous soucier ?
+
+00:13:39.040 --> 00:13:41.580
+Si vous souhaitez que d'autres sujets Microsoft soient expliqués sans jargon,
+
+00:13:41.800 --> 00:13:44.180
+abonnez-vous à M365FM et je vous retrouve dans la prochaine vidéo.
+
+00:13:44.180 --> 00:14:14.160
+Merci d'avoir regardé cette vidéo !
