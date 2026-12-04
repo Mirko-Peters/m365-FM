@@ -2,6 +2,7 @@
 Testseiten (noindex), Fragen ohne Loesung, Namen ohne Pruefungscode, mindestens 20 Lerneinheiten, Daten konsistent."""
 import contextlib
 import io
+import html
 import json
 import re
 import sys
@@ -148,7 +149,7 @@ class Pages(unittest.TestCase):
     def test_course_page(self):
         for c in ALL():
             h = self.files[f"learn/course/{c['id']}/index.html"]
-            self.assertIn(f"Prep Course: {c['name']['en']}", h)
+            self.assertIn(f"Prep Course: {html.escape(c['name']['en'], quote=False)}", h)
             for v in C.module_videos(c): self.assertIn(v, h)
             self.assertIn(f'href="{BASE}/learn/course/{c["id"]}/test/"', h)
             for gd in C.guides(c): self.assertIn(f'href="{BASE}/learn/course/{c["id"]}/{gd["slug"]}/', h)
@@ -159,7 +160,7 @@ class Pages(unittest.TestCase):
                 self.assertIn(f'href="{BASE}/learn/course/{c["id"]}/{C.guides(c)[0]["slug"]}/#unit-1-', h)   # Einheit -> Abschnitt im Artikel
             self.assertNotIn("i.ytimg.com", h)   # Bilder nur aus img.m365.fm (CLAUDE.md)
             de = self.files[f"de/learn/course/{c['id']}/index.html"]
-            self.assertIn(f"Vorbereitungskurs: {c['name']['de']}", de)
+            self.assertIn(f"Vorbereitungskurs: {html.escape(c['name']['de'], quote=False)}", de)
             ld = self.pages[f"{BASE}/learn/course/{c['id']}/"]["ld"][0]
             self.assertEqual(ld["@type"], "Course"); self.assertTrue(ld["isAccessibleForFree"])
             self.assertFalse([x for x in ld.get("hasPart", []) if "@type" in x])   # Lernartikel nur als Verweis, kein Article ohne Pflichtfelder
