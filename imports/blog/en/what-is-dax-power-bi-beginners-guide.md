@@ -1,6 +1,6 @@
 ---
 title: "What Is DAX in Power BI? Beginner's Guide to Measures and Context"
-summary: "What is DAX in Power BI? A practical beginner's guide to measures vs calculated columns, row and filter context, CALCULATE, five functions to learn first and the mistakes that produce wrong totals."
+summary: "DAX is the formula language of Power BI. Beginner's guide to measures vs calculated columns, row and filter context, CALCULATE and mistakes behind wrong totals."
 status: approved
 publish: true
 author: mirko-p
@@ -20,27 +20,29 @@ keypoints:
 faq:
   - q: "What is DAX in Power BI in simple terms?"
     a: "DAX stands for Data Analysis Expressions. It's the formula language you use in Power BI Desktop to create new information from data that is already in your model, such as totals, ratios, prior-year comparisons and labels. The same language is used in Power Pivot in Excel and in Analysis Services."
-  - q: "Should I use a measure or a calculated column?"
-    a: "Use a measure for numbers in the Values area of a visual that should change as users filter the report. Use a calculated column when you need a value per row that you place on rows, axes, legends, slicers or groups. If both would work, prefer the measure, because a calculated column is computed for every row of the table."
-  - q: "What is the difference between row context and filter context?"
-    a: "Row context is the current row, for example while a calculated column or an iterator like SUMX walks through a table. Filter context is the set of filters that applies when a value is calculated, coming from slicers, visual fields, page filters and filters inside the formula. Both can apply at the same time."
-  - q: "Why is CALCULATE so important in DAX?"
-    a: "CALCULATE evaluates an expression in a modified filter context. It can add a filter, overwrite an existing filter on the same column, or remove filters with functions like REMOVEFILTERS. Most comparisons, such as share of total or prior-year sales, are built on it."
+  - q: "Why does my DAX total look wrong?"
+    a: "Usually because of context or a ratio stored as a calculated column. Summing or averaging row-level percentages gives wrong totals, while a measure divides the totals for whatever the cell covers. Ask which rows the formula sees in that cell."
+  - q: "How do I find slow DAX measures?"
+    a: "Open Optimize > Performance Analyzer in Power BI Desktop. It splits each visual's time into DAX query, visual display, other and, for DirectQuery tables, Direct query, and you can copy each query. Measure first, then rewrite."
+  - q: "Can I use a measure inside a CALCULATE filter?"
+    a: "Not in a Boolean filter such as 'Product'[Color] = \"Blue\". Such Boolean filters can reference columns from one table only and can't reference measures."
   - q: "Do I need a date table for DAX time intelligence?"
     a: "Yes. Microsoft Learn states that your model needs at least one date table to work with DAX time intelligence functions. The date column must hold unique dates with no blanks and no gaps, and it must span full years. The newer calendar-based time intelligence (currently in preview) relaxes the no-gaps rule, but beginners should start with a classic date table."
 ---
 
-DAX, short for Data Analysis Expressions, is the formula language behind every calculation in Power BI. So what is DAX in practice? This guide covers the concepts that matter first, five functions to learn, and the mistakes behind totals nobody trusts.
+DAX (Data Analysis Expressions) is the formula language of Power BI. You use it to create new information from data already in your model, such as totals, ratios, prior-year comparisons and labels, written as measures, calculated columns or calculated tables. This guide covers the concepts that matter first, five functions to learn, and the mistakes behind totals nobody trusts.
 
-## What is DAX in Power BI?
+## What is DAX in Power BI, and how is it different from Excel?
 
-[DAX](https://www.m365.fm/entity/dax/) is used in Analysis Services, [Power BI](https://www.m365.fm/entity/power-bi/) and Power Pivot in Excel, so you learn it once and reuse it in all three. Its functions fall into 14 categories, from aggregation and filter functions to time intelligence and text.
+DAX references whole columns and tables instead of cells, and it relies on relationships instead of lookups. [DAX](https://www.m365.fm/entity/dax/) is used in Analysis Services, [Power BI](https://www.m365.fm/entity/power-bi/) and Power Pivot in Excel, so you learn it once and reuse it in all three. Its functions fall into 14 categories, from aggregation and filter functions to time intelligence and text.
 
 The biggest change for Excel users is the reference model. A DAX function always references a complete column or a table, never a cell or a range. There is no A1. You write `Total Sales = SUM(Sales[SalesAmount])` once, and the same formula returns the right number for every region, month and product in a report.
 
 The second change is relationships. Where Excel needs a lookup, a model already relates sales and products. In a calculated column, `RELATED` fetches the related value.
 
-## Where DAX formulas live
+## Where do you write DAX formulas?
+
+In four places: measures, calculated columns, calculated tables and row-level security rules.
 
 | Object | What it does | Typical use |
 |---|---|---|
@@ -63,7 +65,7 @@ Margin % = DIVIDE(SUM(Sales[Profit]), SUM(Sales[SalesAmount]))
 
 My rule of thumb: if you need to slice by it, make it a column. If you need to show it as a number, make it a measure. If both would work, take the measure.
 
-## Row context and filter context
+## What are row context and filter context in DAX?
 
 Context decides which rows a formula sees. Change the context and the same formula returns a different answer.
 
@@ -74,7 +76,7 @@ Both can apply at once. In `SUMX(Sales, Sales[Quantity] * Sales[Price])` on a vi
 
 In a table visual with brands down the side, the Total Sales formula never changes. Each cell just carries its own brand filter.
 
-## CALCULATE: the function to learn first
+## What does CALCULATE do in DAX?
 
 [CALCULATE](https://www.m365.fm/entity/dax-calculate-function/) evaluates an expression in a modified filter context. For each filter argument, it adds a filter if the column isn't filtered yet, or overwrites the existing filter on that column.
 
@@ -89,7 +91,9 @@ Channel Share = DIVIDE(
 
 One limit and one behavior. The limit: a Boolean filter like `'Product'[Color] = "Blue"` can reference columns from one table only and can't reference measures. The behavior: in a calculated column or inside an iterator, CALCULATE turns row context into filter context. This is context transition. A Customer column `Customer Sales = CALCULATE(SUM(Sales[SalesAmount]))` returns each customer's own sales, not the grand total.
 
-## Five functions to start with
+## Which DAX functions should beginners learn first?
+
+SUM, SUMX, DIVIDE, CALCULATE and SAMEPERIODLASTYEAR.
 
 | Function | What it does | Watch out for |
 |---|---|---|
@@ -108,7 +112,7 @@ Sales YoY % = DIVIDE([Total Sales] - [Sales LY], [Sales LY])
 
 Classic time intelligence needs a date table marked as such, with unique dates, no blanks, no gaps, and full years. Calendar-based time intelligence (currently in preview) is the newer option and doesn't require complete dates. For a beginner that means: build a classic date table now, and switch once the feature is generally available.
 
-## Common beginner mistakes
+## Common DAX mistakes beginners make
 
 - **Mixing up row and filter context.** Totals that don't add up are usually a context question. Ask which rows the formula sees in that cell.
 - **Calculated columns for everything.** They feel familiar but are computed for every row. Move numeric logic to measures.

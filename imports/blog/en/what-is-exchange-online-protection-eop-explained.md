@@ -1,6 +1,6 @@
 ---
 title: "What Is Exchange Online Protection (EOP)? Filtering Explained"
-summary: "Exchange Online Protection (EOP) explained: the order in which Microsoft 365 filters mail, what the default policies do, how quarantine and ZAP work, standalone EOP, and what you only get with Defender for Office 365."
+summary: "Exchange Online Protection (EOP) is Microsoft 365's built-in mail filter. How it filters mail, default policies, quarantine and ZAP, and what needs Defender."
 status: approved
 publish: true
 author: mirko-p
@@ -47,7 +47,7 @@ A message that passes all four is delivered. The order matters when you troubles
 
 My rule of thumb: find out which layer acted before you change anything. Say a vendor invoice lands in Junk Email. Check message trace first, then look for a mail flow rule or spam verdict, and only then add an allow entry. Treat every rule that skips spam filtering as a hole you need to justify.
 
-## What the default policies do
+## What do the default EOP policies do?
 
 The default anti-malware, anti-spam and anti-phishing policies apply to all recipients. You can't turn them off, but you can override them with preset security policies or custom policies. The defaults are more lenient than many admins assume:
 
@@ -67,7 +67,7 @@ Microsoft describes Standard as a baseline suitable for most users and Strict as
 
 My recommendation: turn on Standard for all recipients and Strict for finance and executives. It moves phishing out of the Junk Email folder, where users look for lost mail.
 
-## Quarantine and ZAP
+## How do quarantine and ZAP work?
 
 Quarantine is where EOP holds messages instead of delivering them. Retention depends on why the message landed there:
 
@@ -89,7 +89,7 @@ ZAP also acts on messages in Deleted Items. It's on by default and needs no extr
 
 Organizations that keep their mailboxes on-premises, on Exchange Server or another mail server, can buy the same filtering as a standalone subscription. It's now called the Built-in security add-on for on-premises mailboxes. ZAP doesn't work for those mailboxes.
 
-## What EOP does not cover
+## What does EOP not cover?
 
 Microsoft describes EOP as protection against broad, volume-based, known email attacks. Defender for Office 365 targets zero-day malware, phishing and business email compromise.
 

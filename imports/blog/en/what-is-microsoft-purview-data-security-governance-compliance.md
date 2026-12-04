@@ -1,6 +1,6 @@
 ---
 title: "What Is Microsoft Purview? Data Security, Governance, Compliance"
-summary: "What is Microsoft Purview? A map of the portfolio: data security, data governance and compliance solutions, what problem each solves, which licenses include them, the data governance retirement, and a realistic order to start."
+summary: "Microsoft Purview is Microsoft's family of solutions to find, protect and govern data: data security, governance and compliance, licenses and where to start."
 status: approved
 publish: true
 author: mirko-p
@@ -26,11 +26,11 @@ faq:
     a: "No. Only the data governance part is: Unified Catalog and classic Purview data governance (formerly Azure Purview). New data governance accounts can't be created, and existing capabilities stay in maintenance mode through November 12, 2027. Data security and compliance are not affected."
   - q: "Do I need Microsoft 365 E5 for Purview?"
     a: "Not for the basics. E3 and Business Premium include manual sensitivity labels, DLP for Exchange, SharePoint and OneDrive, retention policies, Audit Standard and Compliance Manager, and E3 also includes eDiscovery Standard. Auto-labeling, Endpoint DLP, Teams DLP, Insider Risk Management and the Premium versions of Audit and eDiscovery need E5, Microsoft Purview Suite or an add-on."
-  - q: "Where should I start with Microsoft Purview?"
-    a: "Start with visibility: turn on audit, look at what sensitive data you have, publish a small set of sensitivity labels, then run DLP in simulation mode before you enforce. Retention and eDiscovery follow once you know what you need to keep."
+  - q: "How long does a DLP policy take to work?"
+    a: "Microsoft says policies take effect about an hour after you turn them on. Run new policies in simulation mode first, where actions aren't applied, and tune the rules before you enforce."
 ---
 
-What is Microsoft Purview? It's not one product. It's Microsoft's family of solutions to find, protect and govern data, wherever that data lives. Microsoft Learn describes it as "a comprehensive set of solutions that helps your organization govern, protect, and manage data in the era of AI." This article maps the portfolio, the licenses and an order to start in.
+What is Microsoft Purview? It's not one product. It's Microsoft's family of solutions to find, protect and govern data wherever it lives, grouped into data security, data governance and data compliance and managed in one portal. Microsoft Learn describes it as "a comprehensive set of solutions that helps your organization govern, protect, and manage data in the era of AI."
 
 ## What Is Microsoft Purview made of?
 
@@ -43,7 +43,11 @@ Microsoft groups Purview into three solution areas plus shared capabilities:
 
 The shared layer matters most. A sensitive information type defined once is reused by auto-labeling, DLP and Insider Risk Management. If your classification is weak, every solution on top of it is weak too.
 
-## The solutions at a glance
+Everything runs in the Microsoft Purview portal at purview.microsoft.com, which replaced the retired compliance portal and the classic governance portal. What you see depends on your permissions and your licenses.
+
+## Which Microsoft Purview solutions need which license?
+
+The basics come with Microsoft 365 E3 and Business Premium. Auto-labeling, Endpoint DLP, Insider Risk Management and the Premium tiers need E5, Microsoft Purview Suite or an add-on.
 
 | Solution | Problem it solves | Licensing (per Microsoft's service description) |
 |---|---|---|
@@ -61,7 +65,7 @@ The shared layer matters most. A sensitive information type defined once is reus
 
 Business Premium tenants can also buy add-ons such as Microsoft Purview Suite for Business Premium. The service description says these Business Premium add-ons are capped at 300 seats total.
 
-## The data governance retirement
+## What is retiring in Purview data governance?
 
 Microsoft is retiring Unified Catalog and classic Purview data governance (formerly Azure Purview) and consolidating data governance in Microsoft Fabric. New Purview data governance accounts can no longer be created. Existing capabilities stay in maintenance mode through November 12, 2027.
 
@@ -77,13 +81,9 @@ You find it under **Solutions** > **DSPM** in the Purview portal. You need a rol
 
 My rule of thumb: if you roll out Microsoft 365 Copilot, open DSPM before the pilot, not after. Oversharing that nobody noticed becomes visible the moment Copilot can summarize it.
 
-## The Microsoft Purview portal
+## Where should you start with Microsoft Purview?
 
-Everything runs in the Microsoft Purview portal at purview.microsoft.com. It replaced the retired compliance portal and the classic governance portal. What you see depends on your permissions and your licenses.
-
-## Where to start: a roadmap
-
-This order works in most tenants I see:
+Start with visibility, then labels and DLP in simulation mode, and add E5 features only once the basics are stable. This order works in most tenants I see:
 
 1. **Turn on visibility.** Confirm audit is running, then look at data explorer and activity explorer. Don't change anything yet.
 2. **Agree on a small label taxonomy.** Four or five sensitivity labels, written with the business. Publish them to a pilot group first.
@@ -95,7 +95,7 @@ This order works in most tenants I see:
 
 For Insider Risk Management: users are pseudonymized by default, and the departing-user template needs an HR connector. Involve HR and your works council before the first policy.
 
-## Common pitfalls
+## Common Microsoft Purview pitfalls
 
 - **Licensing per user.** Per the service description, any user benefiting from the service needs a license, including owners and members of shared sites.
 - **Too many labels.** Faced with twelve options, users pick the first one.

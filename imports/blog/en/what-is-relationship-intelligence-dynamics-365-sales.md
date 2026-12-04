@@ -1,6 +1,6 @@
 ---
 title: "What Is Relationship Intelligence in Dynamics 365 Sales?"
-summary: "Dynamics 365 relationship intelligence explained: relationship analytics KPIs, the Good/Fair/Poor health score, who knows whom, basic vs enhanced insights, licenses, setup prerequisites and privacy rules."
+summary: "Relationship intelligence in Dynamics 365 Sales turns emails, meetings and calls into KPIs, a health score and who knows whom suggestions. Licenses and setup."
 status: approved
 publish: true
 author: mirko-p
@@ -19,8 +19,8 @@ keypoints:
 faq:
   - q: "What is relationship intelligence in Dynamics 365 Sales?"
     a: "It is a set of Sales Insights features that turns emails, meetings and phone calls on leads, contacts, accounts and opportunities into KPIs, a relationship health score and suggestions for colleagues who can introduce you to a lead or contact."
-  - q: "Which license do I need for relationship intelligence?"
-    a: "Basic relationship analytics is included for Sales Hub users without setup. Enhanced insights need a specific Dynamics 365 Sales license. On Microsoft's pricing comparison, Sales Enterprise includes relationship analytics with included capacity, Sales Premium includes relationship analytics and who knows whom, and Sales Professional includes neither. Confirm against the current licensing guide."
+  - q: "Is who knows whom included in Sales Enterprise?"
+    a: "Not on Microsoft's pricing comparison. Sales Enterprise includes relationship analytics with included capacity only, Sales Premium includes relationship analytics and who knows whom, and Sales Professional includes neither. Confirm against the current licensing guide."
   - q: "How often is the relationship health score updated?"
     a: "Basic KPIs update in near real time when a related activity is marked complete in Dynamics 365. Enhanced KPIs, which include relationship health, update every 24 hours. A change to the health score grading can take up to 24 hours to apply."
   - q: "Does relationship intelligence still read Exchange mail directly?"
@@ -29,11 +29,11 @@ faq:
     a: "The widget shows up to five colleagues who have communicated with the lead or contact. Basic suggestions rank by email and appointment frequency, so a colleague who only phoned the person will not appear."
 ---
 
-Relationship intelligence in Dynamics 365 Sales answers a question the timeline cannot: is the customer still talking to us? Dynamics 365 relationship intelligence reads the emails, meetings and calls attached to your sales records and turns them into KPIs, a health score and introduction suggestions.
+Relationship intelligence in Dynamics 365 Sales is a set of Sales Insights features that reads the emails, meetings and calls attached to your leads, contacts, accounts and opportunities. It turns them into KPIs, a relationship health score and suggestions for colleagues who can introduce you. It answers a question the timeline cannot: is the customer still talking to us?
 
 The feature is current, but one part changed. Effective April 2025, Microsoft deprecated the native Exchange integration for relationship intelligence. If you want insights from Exchange emails and meetings, you now need server-side synchronization for Exchange. Without it, insights use only emails and data stored in Dynamics 365.
 
-## What relationship intelligence in Dynamics 365 Sales includes
+## What does relationship intelligence in Dynamics 365 Sales include?
 
 Microsoft groups three capabilities under the name:
 
@@ -41,9 +41,9 @@ Microsoft groups three capabilities under the name:
 - **Relationship health.** An enhanced widget with the overall health and its recent trend for contacts, leads and opportunities. Microsoft's overview also lists health on opportunity forms, list views and charts.
 - **Who knows whom.** Up to five colleagues who have communicated with the lead or contact, with a **Get introduced** button that sends a template email (the button appears only when server-side sync is set up).
 
-## Basic vs enhanced insights
+## Basic vs enhanced insights: what is the difference?
 
-The insight level is not something a seller switches on. It depends on the license and on admin setup.
+Basic insights work out of the box and update in near real time. Enhanced insights add more widgets and, with server-side sync, Exchange data. They refresh every 24 hours and depend on the license and admin setup, not on a seller switch.
 
 | | Basic insights | Enhanced insights |
 |---|---|---|
@@ -53,9 +53,9 @@ The insight level is not something a seller switches on. It depends on the licen
 | Extra widgets | None | Relationship health, hourly investment, similar won deals, response time |
 | Who knows whom | Ranks by email and appointment frequency in Dynamics 365 | Adds Exchange data. First suggestions within a day, complete after about four days. |
 
-## The KPIs worth reading
+## Which relationship analytics KPIs should you read first?
 
-I look at these first:
+These three:
 
 - **Email sent/received ratio.** "By them" compares customer emails with seller emails. A low value suggests a less responsive customer. "By us" works the other way and can point at a slow seller.
 - **Relationship activities.** A 60-day view of emails, meetings and calls by date and type.
@@ -63,7 +63,7 @@ I look at these first:
 
 My rule of thumb: never read one KPI alone. A low reply ratio plus a 60-day gap is a signal. A low reply ratio with regular meetings may just mean the customer prefers calls.
 
-## How the health score works
+## How does the relationship health score work?
 
 Relationship health looks at activity, recency, engagement and sentiment of activities between sellers and customers. Admins tune it in three places:
 
@@ -73,9 +73,9 @@ Relationship health looks at activity, recency, engagement and sentiment of acti
 
 **Example (my recommendation):** a team selling multi-month projects meets a buyer every few weeks, with little email in between. With a high expected communication frequency, those deals drop to Poor between meetings and sellers stop trusting the score. Set communication frequency to a lower level, and give appointments a low activity influence value (for example 3) so meetings count most.
 
-## Licenses
+## Which license do you need for relationship intelligence?
 
-Microsoft Learn says basic relationship analytics is included for Sales Hub users, and enhanced insights need a specific Dynamics 365 Sales license. Microsoft's pricing comparison table places the features like this:
+Basic relationship analytics is included for Sales Hub users. Enhanced insights need a specific Dynamics 365 Sales license, according to Microsoft Learn. Microsoft's pricing comparison table places the features like this:
 
 - **Sales Professional:** neither relationship analytics nor who knows whom.
 - **Sales Enterprise:** relationship analytics through the "Sales engagement" row, with included capacity only.
@@ -85,9 +85,9 @@ Microsoft also notes that Sales Insights licensing options have changed, so chec
 
 **My recommendation:** pilot with basic insights first. Buy Premium only once sellers log activities reliably, because enhanced insights can't fix missing data.
 
-## Setup prerequisites
+## How do you enable relationship intelligence?
 
-Before you click **Enable**, check this list:
+An admin enables it in Sales Hub under **Sales Insights settings**, once these prerequisites are in place:
 
 - **Advanced Sales Insights features enabled** under **Sales Insights settings**, including accepting the terms and conditions.
 - **Server-side synchronization for Exchange**, if you want Exchange emails and meetings in the insights. For the mail side, see [What Is Exchange Online?](https://www.m365.fm/community/u/mirko-p/blog/what-is-exchange-online-mailboxes-mail-flow-and-limits/).
@@ -108,7 +108,7 @@ Microsoft's terms set three limits:
 
 When server-side sync is on, Dynamics 365 stores the Exchange data, and that copy falls under the Dynamics 365 terms. Turning off relationship analytics hides the scores, but health data is still collected.
 
-## Limits to know
+## Limits of relationship intelligence
 
 - Basic who knows whom ignores phone calls and shows at most five colleagues. Every seller sees the same list.
 - Enhanced KPIs lag up to a day, so yesterday's reply may not show yet.

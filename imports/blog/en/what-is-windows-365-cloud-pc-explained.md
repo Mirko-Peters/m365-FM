@@ -1,6 +1,6 @@
 ---
 title: "What Is Windows 365? Cloud PC Plans, Prices and Limits Explained"
-summary: "Windows 365 explained: what a Cloud PC is, how Business, Enterprise, Flex and Reserve differ, which licenses Enterprise needs, current US list prices, default security settings and the limits to check before you buy."
+summary: "Windows 365 is a Microsoft service that runs a full Windows desktop, a Cloud PC, in Microsoft's cloud. Plans, US prices, licenses and limits explained."
 status: approved
 publish: true
 author: mirko-p
@@ -17,23 +17,23 @@ keypoints:
   - "Clipboard, drive, USB and printer redirection are disabled by default for Cloud PCs."
   - "You can't switch a subscription between plans and keep the Cloud PC data, so choose the plan before rollout."
 faq:
-  - q: "What is Windows 365 in simple terms?"
-    a: "Windows 365 is a Microsoft service that runs a full Windows desktop, called a Cloud PC, in Microsoft's cloud. In Business and Enterprise each user gets their own Cloud PC and connects to it from Windows, Mac, iOS, Android or a browser. Files, apps and settings stay on the Cloud PC, not on the device in front of them."
+  - q: "Why does a Windows 365 Business Cloud PC take longer to start?"
+    a: "Business Cloud PCs hibernate after more than an hour of inactivity, so the next sign-in takes longer. Tell users about it before they file a ticket."
   - q: "What is the difference between Windows 365 Business and Enterprise?"
     a: "Business is for up to 300 users, needs no other Microsoft licenses and offers no policy management, monitoring or troubleshooting tools. Enterprise has no user limit, is managed through Intune with policies, custom images and Endpoint analytics, and requires Windows Enterprise E3, Intune and Entra ID P1 licenses for each user."
-  - q: "How much does Windows 365 cost?"
-    a: "On Microsoft's US pricing pages, a Cloud PC with 2 vCPUs, 8 GB RAM and 128 GB storage costs $36 per user per month on Business and $41 on Enterprise. A 4 vCPU, 16 GB machine costs $56 on Business and $66 on Enterprise. Prices vary by region and agreement."
+  - q: "Is Windows 365 available in every country?"
+    a: "Windows 365 is available worldwide except China and embargoed countries. The Government plan is available in the United States only."
   - q: "Is Windows 365 the same as Azure Virtual Desktop?"
     a: "No. Windows 365 is a fixed per-user subscription with one dedicated Cloud PC per user, and Microsoft runs the infrastructure. Azure Virtual Desktop runs in your own Azure subscription, supports multi-session hosts shared by many users and is billed by consumption, but you manage more of the setup yourself."
   - q: "Can I upgrade from Windows 365 Business to Enterprise?"
     a: "Not in place. Microsoft's Windows 365 FAQ says customers can't change an existing subscription between plans and keep their data. Moving to another plan means buying a new subscription and provisioning new Cloud PCs."
 ---
 
-Windows 365 turns the PC into a subscription. Instead of a laptop that holds your apps and files, you get a Windows 365 Cloud PC: a complete Windows desktop that runs in a Microsoft data center and streams to whatever screen you're using. Close the session on your work laptop, open it again on an iPad, and the same desktop is waiting with the same document open.
+Windows 365 is a Microsoft service that turns the PC into a subscription. Instead of a laptop that holds your apps and files, you get a Windows 365 Cloud PC: a complete Windows desktop that runs in a Microsoft data center and streams to whatever screen you're using. Close the session on your work laptop, open it again on an iPad, and the same desktop is waiting with the same document open.
 
-This guide explains what a Cloud PC is, how the Windows 365 plans differ, what they cost, and which limits to check before you buy. Facts and prices come from Microsoft Learn and Microsoft's pricing pages, linked at the end.
+Below: how the Windows 365 plans differ, what they cost, and which limits to check before you buy. Facts and prices come from Microsoft Learn and Microsoft's pricing pages, linked at the end.
 
-## What a Windows 365 Cloud PC is
+## What is a Windows 365 Cloud PC?
 
 Microsoft describes Windows 365 as a cloud service that automatically creates Windows virtual machines, called Cloud PCs, for your users. Three properties matter in practice:
 
@@ -43,7 +43,7 @@ Microsoft describes Windows 365 as a cloud service that automatically creates Wi
 
 Because the desktop lives in the cloud, the device becomes replaceable. A lost or broken laptop no longer means lost work.
 
-## The Windows 365 plans
+## Which Windows 365 plan do you need?
 
 Which plan fits depends on how many users you have and how much control you need.
 
@@ -61,13 +61,13 @@ Which plan fits depends on how many users you have and how much control you need
 
 **Flex** fits workers who don't need a desktop all day. Only one session per license can be active at a time. Our comparison of [Windows 365 Frontline and Enterprise](https://www.m365.fm/community/u/mirko-p/blog/windows-365-frontline-vs-windows-365-enterprise-shift-work-and-cost/) goes into the cost model.
 
-## Licenses Enterprise needs
+## Which licenses does Windows 365 Enterprise need?
 
 The Windows 365 Enterprise license is not the whole bill. Microsoft Learn states that users must have licenses for **Windows Enterprise E3, Intune and Microsoft Entra ID P1** in addition to Windows 365. Flex has the same requirement.
 
 According to the Windows 365 FAQ, these prerequisites are included in Microsoft 365 Business Premium, F3, E3, E5, A3 and A5. Check what your users already have before you price a rollout.
 
-## What it costs
+## How much does Windows 365 cost?
 
 Windows 365 costs a flat monthly fee per user, and the size of the Cloud PC sets the price. These are the US list prices on Microsoft's compare pages (monthly, per user):
 
@@ -92,7 +92,7 @@ On Enterprise, you can apply Conditional Access policies in Microsoft Entra ID a
 - **Availability.** Windows 365 is available worldwide except China and embargoed countries, and the Government plan is US only.
 - **Offline work.** A Cloud PC needs a network connection. People who work offline or need local high-end graphics hardware still need a capable physical device.
 
-## Windows 365 or Azure Virtual Desktop
+## Windows 365 or Azure Virtual Desktop: which to choose?
 
 Both deliver Windows from Microsoft's cloud through the same Windows App. Windows 365 gives each user a dedicated machine at a predictable monthly price, and Microsoft runs the infrastructure. Azure Virtual Desktop runs in your own Azure subscription, supports multi-session hosts shared by several users and is billed by usage. That can cost less for pooled or shift-based work, but your team manages more of it. Our guide [AVD or Windows 365: how to choose](https://www.m365.fm/community/u/mirko-p/blog/avd-or-windows-365-how-to-choose-between-them/) compares both in detail.
 

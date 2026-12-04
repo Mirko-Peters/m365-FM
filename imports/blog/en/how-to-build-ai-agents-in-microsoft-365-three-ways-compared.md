@@ -1,6 +1,6 @@
 ---
 title: "How to Build AI Agents in Microsoft 365: 3 Ways Compared"
-summary: "How to build AI agents in Microsoft 365: Agent Builder, Copilot Studio or pro code with Foundry and the Agents SDK, compared by cost, hosting and governance."
+summary: "How to build AI agents in Microsoft 365: Agent Builder (no code), Copilot Studio (low code) or pro code with Foundry and the Agents SDK, and which to pick."
 status: approved
 publish: true
 author: mirko-p
@@ -30,15 +30,15 @@ faq:
     a: "C# on .NET 8.0, JavaScript on Node.js 18 and later, and Python 3.9 to 3.11. The SDK is AI-agnostic: you plug in the AI services and orchestration libraries you prefer."
 ---
 
-How to build AI agents in Microsoft 365 comes down to three paths: Agent Builder (no code), Copilot Studio (low code) and a pro-code route with Microsoft Foundry, the Microsoft 365 Agents SDK and the Agents Toolkit. The detailed choice between the first two is in [Copilot Agent Builder vs Copilot Studio](https://www.m365.fm/community/u/mirko-p/blog/copilot-agent-builder-vs-copilot-studio-which-to-choose/).
+How to build AI agents in Microsoft 365 comes down to three paths: Agent Builder (no code), Copilot Studio (low code) and a pro-code route with Microsoft Foundry, the Microsoft 365 Agents SDK and the Agents Toolkit. Start with the simplest one that meets the scenario: Agent Builder for instructions plus Microsoft 365 knowledge, Copilot Studio for connectors, workflows or external channels, pro code for your own model or orchestration. The detailed choice between the first two is in [Copilot Agent Builder vs Copilot Studio](https://www.m365.fm/community/u/mirko-p/blog/copilot-agent-builder-vs-copilot-studio-which-to-choose/).
 
-## AI agent vs chatbot
+## What counts as an AI agent, not a chatbot?
 
 A [chatbot](https://www.m365.fm/entity/chatbot/) waits for a question and answers inside the conversation. Microsoft Learn describes agents as specialized assistants with two building blocks: knowledge (instructions and data sources) and actions (actions, triggers and workflows that automate business processes). If the idea only needs answers from documents, it's a grounded Q&A assistant, which is the cheapest case.
 
-## Declarative vs custom engine agents
+## Declarative or custom engine agent: which type do you need?
 
-Pick the agent type before the tool. Learn defines two:
+Pick the agent type before the tool. Declarative agents run on Copilot, custom engine agents run on your own model and hosting. Learn defines them like this:
 
 - **Declarative agents** use Copilot's orchestrator and foundation models. No additional hosting is required, and they inherit Microsoft 365 compliance, Responsible AI and security standards. They rely on user-initiated interactions.
 - **Custom engine agents** bring their own orchestration and AI models. They can trigger actions without direct user input. They need hosting outside Microsoft 365, typically on Azure at extra cost, and compliance and security are on you.
@@ -81,7 +81,7 @@ Foundry bills per call for inference and tools, hosted agents add container comp
 | Governance | Microsoft 365 agent controls, data-source permissions | Power Platform environment and connector controls plus Microsoft 365 controls | Entra identity, RBAC, network isolation, your own compliance |
 | Publishing | Share in the org, org catalog | Teams, Microsoft Copilot, websites, mobile and more | Microsoft 365 Copilot, Teams; other channels via the SDK |
 
-## Decision guide
+## Which way to build AI agents should you choose?
 
 Answer in order and stop at the first yes:
 
@@ -91,7 +91,7 @@ Answer in order and stop at the first yes:
 
 My recommendation: prototype in Agent Builder even if you expect to need more. You learn quickly whether the knowledge is good enough, and you can copy the agent to Copilot Studio later. The copy is a separate snapshot, and some knowledge sources and capabilities need reconfiguration.
 
-## Common pitfalls
+## Common pitfalls when building agents
 
 - Picking the Copilot Studio harness after the design.
 - Treating license checks as one question. Learn says to confirm maker access separately from end-user access and consumption.
