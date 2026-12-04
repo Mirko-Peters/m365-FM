@@ -1,0 +1,1744 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.380
+Willkommen beim M345-Wechstich-FM-Podcast, wo wir die Menschen, Ideen und Technologien erkunden, die die Zukunft der Arbeit gestalten.
+
+00:00:05.920 --> 00:00:10.780
+Die meisten Unternehmen denken, eine Microsoft 365 Migration sei nur das Kopieren von Dateien von einem Konto auf ein anderes.
+
+00:00:10.900 --> 00:00:12.660
+Und genau diese Annahme lässt das Projekt scheitern.
+
+00:00:13.280 --> 00:00:19.120
+Wenn eine Fusion abgeschlossen oder ein Unternehmensteil verkauft wird, müssen zwei separate Microsoft-Konten zu einem verschmolzen werden und nichts wird von allein übertragen.
+
+00:00:19.480 --> 00:00:25.800
+Die Postfächer und Dateien ziehen meist mit um, doch bei Teams-Chats geteilten Planern und App-Verknüpfungen gerät der Prozess oft ins Stocken.
+
+00:00:25.800 --> 00:00:32.240
+Willkommen beim M345-Wechstich-FM-Podcast, wo wir die Menschen, Ideen und Technologien erkunden, die die Zukunft der Arbeit gestalten.
+
+00:00:32.880 --> 00:00:35.640
+Heute erklären wir die Tenant-zu-Tenant-Migration in einfachen Worten.
+
+00:00:36.580 --> 00:00:41.140
+Am Ende werden Sie verstehen, was umzieht, was kaputt geht und warum die Domain immer als letztes übertragen wird.
+
+00:00:42.720 --> 00:00:43.720
+Was ein Tenant wirklich ist.
+
+00:00:44.140 --> 00:00:47.700
+Bevor wir uns auch nur in die Nähe von Umzugswagen begeben, lassen Sie uns klären, was ein Tenant eigentlich ist.
+
+00:00:48.000 --> 00:00:49.460
+Das Wort klingt komplizierter, als es sein müsste.
+
+00:00:50.060 --> 00:00:53.060
+Ein Tenant ist der private Bereich, den Ihr Unternehmen in der Microsoft Cloud erhält.
+
+00:00:53.060 --> 00:00:59.020
+Stellen Sie es sich als ein großes Konto vor, das nur Ihrer Organisation gehört und in dem alles lebt, was Ihre Mitarbeiter nutzen.
+
+00:01:00.060 --> 00:01:03.020
+Ihre Postfächer, OneDrive-Dateien, SharePoint-Websites und jedes Team.
+
+00:01:03.300 --> 00:01:05.920
+In dem Sie arbeiten, befinden sich innerhalb dieser einen Grenze.
+
+00:01:06.480 --> 00:01:08.420
+Falls Sie das Wort noch nie gehört haben, Sie haben nichts verpasst.
+
+00:01:08.880 --> 00:01:12.380
+Die meisten Nutzer von Microsoft 365 wissen gar nicht, dass ein Tenant existiert,
+
+00:01:12.620 --> 00:01:16.360
+so wie die meisten Menschen Auto fahren, ohne darüber nachzudenken, wie der Kraftstoff zum Motor gelangt.
+
+00:01:16.860 --> 00:01:19.640
+Es ist die Infrastruktur, die erst dann sichtbar wird, wenn sich etwas ändern muss.
+
+00:01:20.020 --> 00:01:22.360
+Wenn Sie sich mit Ihrer geschäftlichen E-Mail-Adresse anmelden, betreten Sie ihn.
+
+00:01:23.060 --> 00:01:25.920
+Ihr Login, Ihr Passwort, Ihre Dateien und Ihre Chats gehören alle dazu,
+
+00:01:26.100 --> 00:01:30.000
+deshalb fühlt sich der Verlust des Zugangs zum Tenant an, wie der Verlust Ihres gesamten Arbeitslebens.
+
+00:01:30.760 --> 00:01:32.040
+Der Begriff stammt aus der Immobilienwelt.
+
+00:01:32.400 --> 00:01:35.680
+Wenn Sie ein Büro mieten, besitzen Sie nicht das Gebäude, sondern Sie mieten eine Einheit darin.
+
+00:01:36.200 --> 00:01:40.260
+Ein Microsoft-Tenant funktioniert genauso, denn Microsoft besitzt die Gebäude, das sind die Rechenzentren,
+
+00:01:40.440 --> 00:01:42.740
+und Ihr Unternehmen mietet eine sichere Einheit darin.
+
+00:01:42.740 --> 00:01:45.400
+Der Punkt, der für alles Folgende wichtig ist, ist einfach.
+
+00:01:46.180 --> 00:01:47.800
+Der Tenant ist der Behälter, nicht die Werkzeuge.
+
+00:01:49.000 --> 00:01:52.480
+Outlook, Teams, SharePoint und OneDrive sind nur die Räume innerhalb dieses Behälters,
+
+00:01:52.760 --> 00:01:55.820
+und Ihre E-Mail-Adresse, Dateien und Ihr Chatverlauf liegen innerhalb einer Grenze,
+
+00:01:56.180 --> 00:01:58.240
+die Microsoft als einen einzigen Kunden behandelt.
+
+00:01:58.920 --> 00:02:00.380
+An den meisten Tagen ist diese Grenze.
+
+00:02:00.600 --> 00:02:03.580
+Es hält Ihre Daten von jedem anderen Unternehmen auf der Welt getrennt
+
+00:02:03.580 --> 00:02:06.860
+und vereinfacht Sicherheit und Abrechnung, da alles an einem Ort verwaltet wird.
+
+00:02:07.640 --> 00:02:10.880
+Diese Grenze bedeutet jedoch auch, dass zwei Unternehmen standardmäßig nichts miteinander haben.
+
+00:02:10.880 --> 00:02:14.920
+Wenn sowohl Ihr Unternehmen als auch das Ihres Nachbarn Microsoft 365 nutzen,
+
+00:02:15.120 --> 00:02:17.580
+können Sie nicht auf deren Tenant zugreifen und Sie nicht auf Ihren.
+
+00:02:18.160 --> 00:02:20.280
+Die Boxen bleiben versiegelt, bis jemand beschließt, umzuziehen.
+
+00:02:20.780 --> 00:02:24.420
+Wenn also zwei Organisationen eins werden müssen oder sich eine Organisation in zwei aufteilen soll,
+
+00:02:24.640 --> 00:02:26.620
+kann man die Boxen nicht einfach per Zauberspruch zusammenführen.
+
+00:02:27.740 --> 00:02:30.260
+Jemand muss alles Stück für Stück von einer Box in die andere tragen.
+
+00:02:30.460 --> 00:02:33.160
+Und genau das ist die Idee hinter der Tenant-zu-Tenant-Migration.
+
+00:02:34.760 --> 00:02:36.580
+Warum verlassen Unternehmen einen Tenant für einen anderen?
+
+00:02:37.080 --> 00:02:39.120
+Eine Tenant-zu-Tenant-Migration beginnt fast nie,
+
+00:02:39.120 --> 00:02:41.180
+weil jemand in der IT aus Langeweile aufgewacht ist?
+
+00:02:41.780 --> 00:02:44.560
+Sie beginnt mit einer geschäftlichen Entscheidung, die auf dem Schreibtisch der IT landet,
+
+00:02:44.640 --> 00:02:45.560
+oft schon in einer festen Frist.
+
+00:02:45.960 --> 00:02:48.920
+Der häufigste Auslöser ist eine Fusion, bei der ein Unternehmen ein anderes kauft.
+
+00:02:49.500 --> 00:02:52.100
+Unternehmen A unterzeichnet den Vertrag, Unternehmen B wird Teil davon
+
+00:02:52.100 --> 00:02:54.980
+und plötzlich haben sie zwei getrennte Microsoft-Tenants, die wie einer fungieren müssen.
+
+00:02:55.680 --> 00:02:58.360
+Die Mitarbeiter auf beiden Seiten müssen E-Mails schreiben, Dateien teilen
+
+00:02:58.360 --> 00:02:59.880
+und an denselben Teams-Meetings teilnehmen.
+
+00:03:00.340 --> 00:03:02.340
+Und Separate Tenants machen all das kompliziert.
+
+00:03:02.980 --> 00:03:04.740
+Das Spiegelbild dazu erwischt die Leute ebenfalls unvorbereit.
+
+00:03:05.020 --> 00:03:08.120
+Eine Veräußerung findet statt, wenn ein Unternehmen eine seiner Geschäftseinheiten verkauft
+
+00:03:08.120 --> 00:03:09.580
+und ein Spin-off ist ein enger Verwandter,
+
+00:03:09.920 --> 00:03:11.960
+bei dem eine Einheit in ein eigenes Unternehmen ausgegliedert wird.
+
+00:03:12.040 --> 00:03:13.500
+In beiden Fällen muss eine Gruppe von Personen,
+
+00:03:13.540 --> 00:03:15.420
+die sich bisher ein Tenant mit der Muttergesellschaft teilte,
+
+00:03:15.520 --> 00:03:17.080
+diesen nun verlassen und auf eigenen Beinen stehen.
+
+00:03:17.160 --> 00:03:18.620
+Das bedeutet, man teilt eine Box in zwei,
+
+00:03:18.700 --> 00:03:20.740
+anstatt zwei eine Box in zwei, anstatt zwei in eine zu schmilzen.
+
+00:03:21.000 --> 00:03:23.120
+Rebranding funktioniert genauso, nur ohne das Traum eines Vertragsabschlusses.
+
+00:03:23.940 --> 00:03:26.540
+Vielleicht werden zwei Marken zu einer und benötigen einen gemeinsamen Tenant
+
+00:03:26.540 --> 00:03:27.820
+oder ein Unternehmen hat einen Unternehmen,
+
+00:03:27.900 --> 00:03:30.200
+hat einen unordentlichen alten Tenant aus einer früheren Übernahme geerbt
+
+00:03:30.200 --> 00:03:30.980
+und möchte nun anfangen.
+
+00:03:31.520 --> 00:03:34.800
+Es gibt keine Krise, nur die Entscheidung, dass das aktuelle Setup nicht mehr passt.
+
+00:03:35.240 --> 00:03:36.620
+Beachten Sie, was all dies gemeinsam hat.
+
+00:03:38.120 --> 00:03:41.460
+Die Anwälte und Führungskräfte bestimmen die Form des Deals
+
+00:03:41.460 --> 00:03:43.620
+und die IT bekommt die Aufgabe, ihn umzusetzen,
+
+00:03:43.740 --> 00:03:45.200
+meist mit einem festen Datum im Nacken.
+
+00:03:45.860 --> 00:03:47.960
+Am ersten Tag nach einem Abschluss erwarten die Leute,
+
+00:03:48.060 --> 00:03:49.360
+dass sie wie gewohnt zusammenarbeiten können.
+
+00:03:49.900 --> 00:03:50.620
+Das ist ja eigentlich die Warnungsjahr.
+
+00:03:51.200 --> 00:03:53.000
+Das Geschäft bewegt sich im Tempo einer Unterschrift
+
+00:03:53.000 --> 00:03:54.760
+und die Migration muss folgen, ohne dass der Montagmorgen
+
+00:03:54.760 --> 00:03:55.840
+für irgendjemanden zum Problem wird.
+
+00:03:56.760 --> 00:03:57.620
+Was wird eigentlich migriert?
+
+00:03:58.360 --> 00:04:00.120
+Nun zu der Frage, die wirklich jeden interessiert,
+
+00:04:00.200 --> 00:04:01.180
+ob ihre Sachen mitkommen.
+
+00:04:01.900 --> 00:04:04.780
+Die Antwort lautet, die wichtigen Dinge des Alltags ziehen tatsächlich mit um.
+
+00:04:04.780 --> 00:04:07.660
+Ihr Postfach zieht um, ebenso wie ihr Kalender und ihre Kontakte.
+
+00:04:08.120 --> 00:04:10.440
+Ihre persönlichen Dateien, Reise mit OneDrive mit
+
+00:04:10.440 --> 00:04:13.560
+und die geteilten Dokumente ihres Teams folgen über SharePoint.
+
+00:04:14.260 --> 00:04:16.380
+Diese drei Bereiche sind der gut erprobte Teil der Aufgabe
+
+00:04:16.380 --> 00:04:17.980
+und der Grund, warum die Migration überhaupt möglich ist.
+
+00:04:18.200 --> 00:04:19.840
+Es gibt eine strikte Reihenfolge, wie dies geschieht
+
+00:04:19.840 --> 00:04:20.720
+und diese Reihenfolge ist wichtig.
+
+00:04:21.280 --> 00:04:22.680
+Die Identität steht an erster Stelle,
+
+00:04:22.800 --> 00:04:24.840
+das heißt, die Benutzerkonten müssen im neuen Tenant existieren,
+
+00:04:24.900 --> 00:04:26.100
+bevor ihnen etwas zugeordnet werden kann.
+
+00:04:26.480 --> 00:04:27.840
+Stellen Sie sich ein neues Bürogebäude vor.
+
+00:04:27.960 --> 00:04:29.280
+Bevor man jemanden Schreibtisch hineinstellt,
+
+00:04:29.360 --> 00:04:31.180
+muss man die Schlüssel verteilen und Namen an die Türen anbringen.
+
+00:04:31.560 --> 00:04:33.180
+Sobald die Konten existieren, folgt der Inhalt.
+
+00:04:33.180 --> 00:04:35.700
+E-Mails werden normalerweise zuerst übertragen, dann Dateien.
+
+00:04:35.820 --> 00:04:37.400
+Und das passiert selten alles in einer einzigen Nacht.
+
+00:04:38.320 --> 00:04:40.480
+Die meisten echten Projekte verschieben Mitarbeiter in Wellen,
+
+00:04:40.540 --> 00:04:41.800
+eine Abteilung hier und eine Region dort,
+
+00:04:41.840 --> 00:04:42.980
+damit der Geschäftsbetrieb weiterläuft,
+
+00:04:43.060 --> 00:04:44.360
+während die Migration die Liste abarbeitet.
+
+00:04:45.200 --> 00:04:47.140
+Eine Welle kann ein Büro, eine Abteilung
+
+00:04:47.140 --> 00:04:48.580
+oder eine Gruppe von Postfächern sein,
+
+00:04:48.680 --> 00:04:50.260
+die alle dieselbe Frist haben.
+
+00:04:50.800 --> 00:04:52.880
+Microsoft hat für Teile davon eigene Tools entwickelt,
+
+00:04:53.060 --> 00:04:54.180
+die über die Jahre verbessert wurden.
+
+00:04:54.180 --> 00:04:55.760
+Es gibt eine native Methode,
+
+00:04:55.860 --> 00:04:58.140
+um Postfächer von einem Tenent zu einem anderen zu verschieben.
+
+00:04:58.240 --> 00:05:00.260
+Und Microsoft fügt kontinuierlich Tools hinzu,
+
+00:05:00.460 --> 00:05:03.580
+die das Postfach, OneDrive und die Teendaten einer einzelnen Person
+
+00:05:03.580 --> 00:05:05.840
+zusammen für einen reibungslosen Umzug bewegen,
+
+00:05:05.940 --> 00:05:07.680
+doch die Broschüren verschweigen etwas Wichtiges.
+
+00:05:08.060 --> 00:05:10.900
+Ah, die eigenen Tools von Microsoft decken nur Teile der Aufgabe ab,
+
+00:05:10.960 --> 00:05:11.320
+nicht alles.
+
+00:05:11.460 --> 00:05:12.560
+Und bei den meisten realen Projekten
+
+00:05:12.560 --> 00:05:14.600
+werden dennoch Migrationstools von Drittanbietern eingesetzt,
+
+00:05:14.640 --> 00:05:15.240
+um den Rest zu erdehnen.
+
+00:05:15.300 --> 00:05:16.860
+Diese Tools existieren aus einem Grund,
+
+00:05:17.100 --> 00:05:18.580
+nämlich dem, dass die Arbeitslasten,
+
+00:05:18.720 --> 00:05:19.640
+die leicht zu beschreiben sind,
+
+00:05:19.720 --> 00:05:20.500
+wie E-Mails und Dateien,
+
+00:05:20.600 --> 00:05:22.100
+tatsächlich die einfachen sind.
+
+00:05:22.100 --> 00:05:24.640
+Das Wort, das sie für den eigentlichen Wechsel hören werden,
+
+00:05:24.720 --> 00:05:25.160
+ist Cut-Over.
+
+00:05:25.540 --> 00:05:26.760
+Ein Cut-Over ist einfach der Moment,
+
+00:05:26.820 --> 00:05:28.160
+in dem eine Person den alten Tenent verlässt
+
+00:05:28.160 --> 00:05:29.080
+und beginnt, im neuen zu arbeiten.
+
+00:05:29.780 --> 00:05:30.980
+Alles davor ist Vorbereitung
+
+00:05:30.980 --> 00:05:32.480
+und alles danach ist Bereinigung.
+
+00:05:32.960 --> 00:05:34.000
+Die gute Nachricht ist also wirklich,
+
+00:05:34.100 --> 00:05:35.960
+dass ihre E-Mails und Dateien die Reise antreten werden.
+
+00:05:36.380 --> 00:05:37.520
+Aber das ist nur die halbe Geschichte.
+
+00:05:38.140 --> 00:05:40.440
+Denn Antinan enthält weit mehr als nur Postfächer und Ordner.
+
+00:05:40.600 --> 00:05:42.980
+Und genau, die Bereiche jenseits von Postfächern und Ordnern
+
+00:05:42.980 --> 00:05:44.080
+sind es, wo es schwierig wird.
+
+00:05:46.550 --> 00:05:47.230
+Das Teams-Problem
+
+00:05:47.230 --> 00:05:50.250
+Bei Teams fühlt sich eine Migration nicht mehr wie eine Kopie an,
+
+00:05:50.550 --> 00:05:51.770
+sondern wie ein Neuaufbau.
+
+00:05:52.290 --> 00:05:52.910
+Der Grund dafür ist,
+
+00:05:52.910 --> 00:05:53.950
+dass im Team nicht nur eine Sache ist.
+
+00:05:54.330 --> 00:05:55.070
+Das ist ein Gruppenchat,
+
+00:05:55.150 --> 00:05:55.910
+eine Reihe von Kanälen,
+
+00:05:56.010 --> 00:05:57.090
+ein Bereich für geteilte Dateien
+
+00:05:57.090 --> 00:05:57.930
+und eine Liste von Personen,
+
+00:05:57.990 --> 00:05:58.850
+die alle miteinander verknüpfen.
+
+00:05:59.350 --> 00:06:00.190
+Wenn sie ein Postfach verschieben,
+
+00:06:00.250 --> 00:06:00.870
+verschieben sie ein Objekt.
+
+00:06:01.270 --> 00:06:02.130
+Wenn sie ein Team verschieben,
+
+00:06:02.210 --> 00:06:03.350
+verschieben sie mehrere Objekte,
+
+00:06:03.390 --> 00:06:04.370
+die alle aufeinander verweisen.
+
+00:06:04.610 --> 00:06:05.310
+Und diese Verbindungen
+
+00:06:05.310 --> 00:06:06.870
+lassen sich nicht annähernd so sauber übertragen.
+
+00:06:07.070 --> 00:06:08.350
+Der Chatverlauf ist die klassische Frage.
+
+00:06:08.650 --> 00:06:09.610
+Ihre Einzel- und Gruppenchats
+
+00:06:09.610 --> 00:06:11.090
+sind an die Person und den Tenent gebunden,
+
+00:06:11.210 --> 00:06:12.090
+in dem sie sich befinden
+
+00:06:12.090 --> 00:06:13.370
+und lassen sich bei einem Umzug
+
+00:06:13.370 --> 00:06:14.470
+nicht immer problemlos übertragen.
+
+00:06:14.890 --> 00:06:15.410
+Eine Nachricht,
+
+00:06:15.470 --> 00:06:16.510
+die für die Ewigkeit bestimmt schien,
+
+00:06:16.570 --> 00:06:17.810
+kann sich als eines der Dinge herausstellen,
+
+00:06:17.810 --> 00:06:18.310
+wenn die zurückbleiben.
+
+00:06:18.690 --> 00:06:19.510
+Berechtigen Sie das nächste
+
+00:06:19.510 --> 00:06:20.150
+unterschätzte Problem.
+
+00:06:20.490 --> 00:06:21.730
+Im alten Tenent wurde festgelegt,
+
+00:06:21.790 --> 00:06:23.210
+wer welche Dateien und Kanäle sehen durfte.
+
+00:06:23.310 --> 00:06:24.610
+Nichts davon kopiert sich von selbst.
+
+00:06:24.770 --> 00:06:26.190
+Auf der anderen Seite
+
+00:06:26.190 --> 00:06:27.770
+muss jemand den Zugriff neu konfigurieren,
+
+00:06:27.870 --> 00:06:28.570
+sonst stehen die Leute
+
+00:06:28.570 --> 00:06:29.670
+vor einer vertrauten Website
+
+00:06:29.670 --> 00:06:30.510
+und sind ausgesperrt.
+
+00:06:31.090 --> 00:06:31.890
+Es gibt eine ganze Reihe
+
+00:06:31.890 --> 00:06:33.270
+von Microsoft 365 Apps,
+
+00:06:33.350 --> 00:06:34.610
+die von Teams und SharePoint abhängen.
+
+00:06:34.690 --> 00:06:35.850
+Plannerboards, Forms, Loop,
+
+00:06:35.990 --> 00:06:36.790
+Whiteboard und Tadusi.
+
+00:06:37.110 --> 00:06:38.630
+Alle gehen bei einem Tenent-zu-Tenent-Umzug
+
+00:06:38.630 --> 00:06:39.510
+bekanntermaßen kaputt
+
+00:06:39.510 --> 00:06:40.770
+oder erfordern manuelle Arbeit.
+
+00:06:41.350 --> 00:06:42.770
+Sie funktionieren aus strukturellen Gründen
+
+00:06:42.770 --> 00:06:43.190
+nicht mehr,
+
+00:06:43.250 --> 00:06:44.370
+da sie für einen bestimmten Tenent
+
+00:06:44.370 --> 00:06:45.010
+entwickelt wurden
+
+00:06:45.010 --> 00:06:46.550
+und nun in einem anderen leben sollen.
+
+00:06:47.390 --> 00:06:48.510
+Automatisierungen treffen fast jeden
+
+00:06:48.510 --> 00:06:49.310
+und zwar erst spät.
+
+00:06:49.990 --> 00:06:51.430
+Power Automate Flows und Power Apps
+
+00:06:51.430 --> 00:06:52.230
+sind kleine Programme
+
+00:06:52.230 --> 00:06:53.250
+zur Arbeitsautomatisierung.
+
+00:06:53.390 --> 00:06:54.670
+Sie sind an den alten Tenent gebunden,
+
+00:06:54.810 --> 00:06:55.750
+selbst wenn man sie verschieben kann,
+
+00:06:56.090 --> 00:06:56.950
+selbst wenn man sie verschieben kann.
+
+00:06:57.270 --> 00:06:57.730
+Die Verbindungen,
+
+00:06:57.810 --> 00:06:58.610
+auf die sie angewiesen sind,
+
+00:06:58.670 --> 00:06:59.510
+werden nicht mit übertragen,
+
+00:06:59.590 --> 00:07:00.570
+also muss sich jemand anmelden
+
+00:07:00.570 --> 00:07:01.350
+und sie auf der neuen Seite
+
+00:07:01.350 --> 00:07:01.910
+wiederherstellen.
+
+00:07:02.710 --> 00:07:03.930
+Wenn sich niemand an die Existenz
+
+00:07:03.930 --> 00:07:04.690
+dieser Flows erinnert,
+
+00:07:04.870 --> 00:07:05.770
+bleiben Sie am Tag des Umzugs
+
+00:07:05.770 --> 00:07:06.490
+einfach stillstehen.
+
+00:07:07.430 --> 00:07:08.470
+Wichtig ist die Erkenntnis,
+
+00:07:08.690 --> 00:07:09.190
+dass die Daten
+
+00:07:09.190 --> 00:07:10.110
+meist nicht verloren gehen,
+
+00:07:10.190 --> 00:07:11.230
+sondern die Verbindungen
+
+00:07:11.230 --> 00:07:12.530
+drumherum unterbrochen werden.
+
+00:07:13.110 --> 00:07:14.230
+Teams, Berechtigungen,
+
+00:07:14.230 --> 00:07:15.230
+Planer und Automatisierung
+
+00:07:15.230 --> 00:07:16.430
+sind allesamt solche Verbindungen
+
+00:07:16.430 --> 00:07:17.390
+und genau diese Trennung
+
+00:07:17.390 --> 00:07:18.650
+ist der Zweck einer Thema und Grenze.
+
+00:07:20.610 --> 00:07:21.210
+Der Domainumzug
+
+00:07:21.210 --> 00:07:22.210
+Jede Nachricht,
+
+00:07:22.270 --> 00:07:23.130
+über die wir gesprochen haben,
+
+00:07:23.210 --> 00:07:23.830
+braucht eine Adresse
+
+00:07:23.830 --> 00:07:25.030
+und diese Adresse ist die Domain.
+
+00:07:25.470 --> 00:07:26.430
+Dies ist der wichtigste Teil
+
+00:07:26.430 --> 00:07:27.230
+des gesamten Projekts,
+
+00:07:27.310 --> 00:07:28.170
+also gehen wir es langsam an
+
+00:07:28.170 --> 00:07:28.890
+und machen es richtig.
+
+00:07:29.690 --> 00:07:30.810
+Die benutzerdefinierte Domain
+
+00:07:30.810 --> 00:07:31.910
+ist der Teil nach dem A-Zeichen
+
+00:07:31.910 --> 00:07:32.690
+in jeder E-Mail-Adresse.
+
+00:07:33.350 --> 00:07:34.050
+Wenn Ihre Adresse
+
+00:07:34.050 --> 00:07:35.150
+ich-at-iure-firma.com
+
+00:07:35.150 --> 00:07:35.410
+lautet,
+
+00:07:35.530 --> 00:07:36.510
+dann ist ihre-firma.com
+
+00:07:36.510 --> 00:07:37.410
+Ihre Domain das Element,
+
+00:07:37.630 --> 00:07:39.050
+über das die Außenwelt sie findet.
+
+00:07:39.850 --> 00:07:40.330
+Wenn ein Kunde
+
+00:07:40.330 --> 00:07:40.950
+ihren Firmennamen
+
+00:07:40.950 --> 00:07:41.810
+in eine E-Mail eingibt,
+
+00:07:41.810 --> 00:07:42.910
+sorgt Ihre Domain dafür,
+
+00:07:43.010 --> 00:07:43.450
+dass die Nachricht
+
+00:07:43.450 --> 00:07:44.450
+in Ihrem Posteingang landet.
+
+00:07:45.090 --> 00:07:45.730
+Domains sind aus einem
+
+00:07:45.730 --> 00:07:46.650
+einfachen Grund kompliziert.
+
+00:07:47.510 --> 00:07:48.450
+Eine Domain kann immer nur
+
+00:07:48.450 --> 00:07:49.510
+in einem Tenant existieren,
+
+00:07:49.610 --> 00:07:50.450
+da sie wie eine einzelne
+
+00:07:50.450 --> 00:07:51.130
+Haustür funktioniert
+
+00:07:51.130 --> 00:07:52.050
+und man kann nicht dieselbe
+
+00:07:52.050 --> 00:07:52.930
+Haustür an zwei verschiedenen
+
+00:07:52.930 --> 00:07:53.530
+Häusern einbauen.
+
+00:07:54.190 --> 00:07:55.190
+Um eine Domain zu verschieben,
+
+00:07:55.270 --> 00:07:56.110
+müssen Sie sie also zuerst
+
+00:07:56.110 --> 00:07:57.290
+aus dem alten Tenant freigeben
+
+00:07:57.290 --> 00:07:58.230
+und erst dann können Sie
+
+00:07:58.230 --> 00:07:59.110
+sie dem neuen hinzufügen.
+
+00:07:59.510 --> 00:08:00.070
+Diese Reihenfolge
+
+00:08:00.070 --> 00:08:00.510
+ist kein Empfehlung.
+
+00:08:01.070 --> 00:08:01.710
+Wenn Sie versuchen,
+
+00:08:01.810 --> 00:08:02.490
+es hinzuzufügen,
+
+00:08:02.570 --> 00:08:03.810
+bevor der alte Tenant es freigibt,
+
+00:08:03.910 --> 00:08:04.910
+weist der neue Tenant es zurück,
+
+00:08:04.990 --> 00:08:05.710
+da der Name aus Sicht
+
+00:08:05.710 --> 00:08:07.070
+von Microsoft bereits vergeben ist.
+
+00:08:08.030 --> 00:08:08.790
+Dies ist auch der Moment,
+
+00:08:08.790 --> 00:08:09.470
+in dem die Außenwelt
+
+00:08:09.470 --> 00:08:10.150
+den Umzug bemerkt.
+
+00:08:10.630 --> 00:08:11.610
+Bis sich die Domäne ändert,
+
+00:08:11.690 --> 00:08:13.070
+schreiben alle an ihre alte Adresse
+
+00:08:13.070 --> 00:08:14.730
+und der alte Tenant antwortet noch.
+
+00:08:15.570 --> 00:08:16.010
+In dem Moment,
+
+00:08:16.090 --> 00:08:17.230
+in dem Sie die Domäne freigeben
+
+00:08:17.230 --> 00:08:18.450
+und auf der neuen Seite hinzufügen,
+
+00:08:18.650 --> 00:08:19.950
+zeigt Ihre öffentliche E-Mail-Adresse
+
+00:08:19.950 --> 00:08:20.950
+auf ein anderes Gebäude.
+
+00:08:21.690 --> 00:08:22.110
+Jede E-Mail,
+
+00:08:22.170 --> 00:08:23.190
+die in dieser Lücke gesendet wird,
+
+00:08:23.270 --> 00:08:24.510
+muss abgefangen und umgeleitet werden,
+
+00:08:24.590 --> 00:08:25.310
+sonst geht sie einfach verloren.
+
+00:08:25.610 --> 00:08:26.410
+Deshalb behandeln die Leute
+
+00:08:26.410 --> 00:08:27.030
+den Domänenumzug
+
+00:08:27.030 --> 00:08:27.450
+wie eine Operation.
+
+00:08:27.850 --> 00:08:29.110
+Sie planen die genaue Reihenfolge,
+
+00:08:29.310 --> 00:08:30.310
+wählen ein ruhiges Zeitfenster
+
+00:08:30.310 --> 00:08:30.970
+und sorgen dafür,
+
+00:08:31.050 --> 00:08:31.910
+dass die E-Mails abgefangen werden,
+
+00:08:31.970 --> 00:08:32.950
+die während der Operation eingehen.
+
+00:08:33.910 --> 00:08:34.910
+In vielen Projekten
+
+00:08:38.790 --> 00:08:39.410
+und für niemanden mehr
+
+00:08:39.410 --> 00:08:40.290
+zum Arbeitsalltag gehört,
+
+00:08:41.970 --> 00:08:43.130
+beide Tenants gleichzeitig betreiben.
+
+00:08:43.690 --> 00:08:44.950
+Eine Tatsache an diesen Projekten
+
+00:08:44.950 --> 00:08:45.650
+überrascht fast jeden.
+
+00:08:46.370 --> 00:08:47.650
+Das Unternehmen betreibt eine Zeit lang
+
+00:08:47.650 --> 00:08:49.130
+absichtlich beide Tenants gleichzeitig.
+
+00:08:49.910 --> 00:08:51.050
+Die Idee nennt sich Koexistenz
+
+00:08:51.050 --> 00:08:51.550
+und existiert,
+
+00:08:51.610 --> 00:08:52.550
+weil man nicht Tausende von Menschen
+
+00:08:52.550 --> 00:08:53.490
+in einer Nacht umziehen kann,
+
+00:08:53.790 --> 00:08:54.910
+ohne den Betrieb zu unterbrechen,
+
+00:08:55.030 --> 00:08:55.870
+ohne den Betrieb zu unterbrechen.
+
+00:08:56.070 --> 00:08:57.590
+Anstatt eines dramatischen Wechsels
+
+00:08:57.590 --> 00:08:59.030
+ziehen sie die Leute also in Gruppen um
+
+00:08:59.030 --> 00:09:00.030
+und während dieser Phasen
+
+00:09:00.030 --> 00:09:00.770
+bleiben sowohl der alte
+
+00:09:00.770 --> 00:09:02.650
+als auch der neue Tenant aktiv, aktiv.
+
+00:09:02.990 --> 00:09:04.330
+Die beiden Tenants werden miteinander verknüpft,
+
+00:09:04.390 --> 00:09:05.210
+sodass die grundlegende Funktion
+
+00:09:05.210 --> 00:09:05.870
+trotz der Trennung hat.
+
+00:09:06.310 --> 00:09:07.630
+Wenn jemand, der bereits umgezogen ist,
+
+00:09:07.630 --> 00:09:08.630
+eine E-Mail an jemanden sendet,
+
+00:09:08.670 --> 00:09:09.510
+der noch nicht umgezogen ist,
+
+00:09:09.570 --> 00:09:10.150
+muss diese ankommen.
+
+00:09:10.810 --> 00:09:11.870
+Wenn zwei Personen chatten müssen
+
+00:09:11.870 --> 00:09:12.990
+und sich auf verschiedenen Seiten befinden,
+
+00:09:13.090 --> 00:09:13.990
+muss auch das funktionieren.
+
+00:09:15.050 --> 00:09:15.910
+Koexistenz ist das Gerüst,
+
+00:09:15.990 --> 00:09:17.010
+das den Betrieb aufrechterhält,
+
+00:09:17.290 --> 00:09:18.170
+während das Gebäude darunter
+
+00:09:18.170 --> 00:09:18.870
+neu errichtet wird.
+
+00:09:19.410 --> 00:09:20.410
+E-Mails sind das deutlichste Beispiel.
+
+00:09:20.830 --> 00:09:21.750
+Während der Umzug läuft,
+
+00:09:22.250 --> 00:09:23.470
+werden E-Mails an die alte Adresse
+
+00:09:23.470 --> 00:09:24.550
+abgefangen und an die neue
+
+00:09:24.550 --> 00:09:25.570
+weitergeleitet, damit
+
+00:09:25.570 --> 00:09:26.550
+während des Übergangs
+
+00:09:26.550 --> 00:09:27.410
+nichts verloren geht.
+
+00:09:28.290 --> 00:09:29.450
+Adressen werden dabei umgeschrieben,
+
+00:09:29.530 --> 00:09:30.550
+was bedeutet, dass eine Nachricht
+
+00:09:30.550 --> 00:09:31.730
+einen Tenant verlassen im anderen Land
+
+00:09:31.730 --> 00:09:32.710
+und dennoch so aussehen kann,
+
+00:09:32.830 --> 00:09:34.090
+als käme sie von der richtigen Person.
+
+00:09:35.030 --> 00:09:35.890
+Der Kompromiss ist real.
+
+00:09:35.890 --> 00:09:37.410
+Koexistenz ermöglicht es
+
+00:09:37.410 --> 00:09:38.170
+allen weiterzuarbeiten,
+
+00:09:38.270 --> 00:09:38.830
+bedeutet aber auch,
+
+00:09:38.890 --> 00:09:39.470
+dass man eine Weile
+
+00:09:39.470 --> 00:09:40.250
+alles doppelt betreibt.
+
+00:09:40.350 --> 00:09:40.910
+Zwei Regelsätze,
+
+00:09:41.090 --> 00:09:41.850
+zwei Orte zum Prüfen
+
+00:09:41.850 --> 00:09:42.510
+und zwei Systeme,
+
+00:09:42.550 --> 00:09:43.550
+die synchron gehalten werden müssen.
+
+00:09:44.430 --> 00:09:45.150
+Es ist mehr Arbeit,
+
+00:09:45.250 --> 00:09:45.630
+nicht weniger.
+
+00:09:45.870 --> 00:09:46.570
+Und es ist der Preis dafür,
+
+00:09:46.630 --> 00:09:47.330
+das gesamte Unternehmen
+
+00:09:47.330 --> 00:09:47.970
+nicht lahmzulegen.
+
+00:09:48.710 --> 00:09:49.350
+Man kann es sich gut
+
+00:09:49.350 --> 00:09:50.230
+wie einen Umzug vorstellen,
+
+00:09:50.290 --> 00:09:51.070
+bei dem man die alte Wohnung
+
+00:09:51.070 --> 00:09:51.850
+noch einige Wochen lang
+
+00:09:51.850 --> 00:09:52.290
+möbliert lässt.
+
+00:09:52.830 --> 00:09:53.970
+Niemand muss auf dem Boden schlafen,
+
+00:09:54.050 --> 00:09:54.710
+aber sie zahlen Miete
+
+00:09:54.710 --> 00:09:55.470
+für zwei Adressen,
+
+00:09:55.530 --> 00:09:56.210
+bis der letzte Karton
+
+00:09:56.210 --> 00:09:56.790
+aus der Tür ist.
+
+00:09:57.670 --> 00:09:57.990
+Umstellungswochenern.
+
+00:09:58.930 --> 00:09:59.950
+Koexistenz wird nicht ewig
+
+00:09:59.950 --> 00:10:01.210
+und der Tag, an dem sie endet,
+
+00:10:01.210 --> 00:10:01.670
+hat einen Namen.
+
+00:10:02.330 --> 00:10:03.250
+Der Cutover ist der Moment,
+
+00:10:03.330 --> 00:10:03.930
+in dem das Unternehmen
+
+00:10:03.930 --> 00:10:04.870
+den alten Tenant verlässt
+
+00:10:04.870 --> 00:10:05.730
+und sich für den neuen entscheidet.
+
+00:10:06.290 --> 00:10:07.190
+Ein Cutover findet meist
+
+00:10:07.190 --> 00:10:07.870
+an einem Wochenende
+
+00:10:07.870 --> 00:10:08.610
+oder in der geschäftlich
+
+00:10:08.610 --> 00:10:09.390
+ruhigsten Zeit statt.
+
+00:10:09.790 --> 00:10:10.750
+Und der Grund dafür ist simpel.
+
+00:10:11.330 --> 00:10:11.870
+Dies ist der Punkt,
+
+00:10:11.930 --> 00:10:12.710
+an dem für einige Stunden
+
+00:10:12.710 --> 00:10:13.630
+Funkstille herrschen kann
+
+00:10:13.630 --> 00:10:14.670
+und man möchte so wenig Leute
+
+00:10:14.670 --> 00:10:15.790
+wie möglich beeinträchtigen.
+
+00:10:16.310 --> 00:10:16.950
+Ein Samstagabend
+
+00:10:16.950 --> 00:10:17.730
+ist wesentlich günstiger
+
+00:10:17.730 --> 00:10:18.710
+als ein Dienstagnachmittag.
+
+00:10:19.250 --> 00:10:20.270
+Wenn der Cutover ansteht,
+
+00:10:20.330 --> 00:10:20.970
+sind die meisten Daten
+
+00:10:20.970 --> 00:10:21.650
+bereits übertragen.
+
+00:10:21.750 --> 00:10:22.710
+Dieses Zeitfenster betrifft
+
+00:10:22.710 --> 00:10:23.570
+also nur die letzte Meile
+
+00:10:23.570 --> 00:10:24.110
+und den Wechsel,
+
+00:10:24.230 --> 00:10:25.050
+nicht die gesamte Reise.
+
+00:10:25.790 --> 00:10:26.610
+Die Abfolge der Schritte
+
+00:10:26.610 --> 00:10:27.490
+ist fast immer dieselbe
+
+00:10:27.490 --> 00:10:28.130
+und es lohnt sich,
+
+00:10:28.190 --> 00:10:28.910
+sie einmal zu betrachten.
+
+00:10:29.670 --> 00:10:30.810
+Das Team friert Änderungen ein,
+
+00:10:30.830 --> 00:10:31.190
+das bedeutet,
+
+00:10:31.270 --> 00:10:32.350
+niemand darf mehr Dateien bearbeiten
+
+00:10:32.350 --> 00:10:33.530
+oder über das alte System versenden,
+
+00:10:33.630 --> 00:10:34.450
+damit sich während des Umzugs
+
+00:10:34.450 --> 00:10:34.990
+nichts verschiebt.
+
+00:10:35.710 --> 00:10:36.910
+Die letzten Mails und Dateien
+
+00:10:36.910 --> 00:10:37.650
+werden übertragen,
+
+00:10:37.710 --> 00:10:39.270
+die Domain auf den neuen Tenant umgestellt
+
+00:10:39.270 --> 00:10:40.190
+und dann prüft jeder
+
+00:10:40.190 --> 00:10:41.410
+den beidseitigen E-Mail-Fluss,
+
+00:10:41.510 --> 00:10:42.290
+bevor man aufatmet.
+
+00:10:43.190 --> 00:10:44.010
+Dieser Einfrierzustand
+
+00:10:44.010 --> 00:10:44.210
+ist das,
+
+00:10:44.270 --> 00:10:45.150
+was die Nutzer tatsächlich bemerken.
+
+00:10:45.570 --> 00:10:46.430
+Für ein kurzes Zeitfenster
+
+00:10:46.430 --> 00:10:47.190
+werden die Leute gebeten,
+
+00:10:47.250 --> 00:10:48.330
+keine großen Änderungen vorzunehmen
+
+00:10:48.330 --> 00:10:49.310
+und mit etwas Turbulenzen zu errichten.
+
+00:10:49.690 --> 00:10:50.890
+Und wenn sie diese Anweisung befolgen,
+
+00:10:50.950 --> 00:10:51.990
+verläuft der Umzug reibungslos.
+
+00:10:52.350 --> 00:10:53.390
+Die Spannung liegt im Timing.
+
+00:10:53.850 --> 00:10:54.570
+Wenn die Domainumstellung
+
+00:10:54.570 --> 00:10:55.150
+und der Mail-Fluss
+
+00:10:55.150 --> 00:10:55.830
+nicht synchron laufen,
+
+00:10:55.950 --> 00:10:56.650
+kommen Nachrichten zurück
+
+00:10:56.650 --> 00:10:57.350
+und in einem Unternehmen
+
+00:10:57.350 --> 00:10:58.370
+ist eine abgewiesene E-Mail
+
+00:10:58.370 --> 00:10:59.050
+der lauteste Alarm,
+
+00:10:59.110 --> 00:10:59.450
+den es gibt.
+
+00:11:00.070 --> 00:11:00.930
+Jeder bemerkt es sofort
+
+00:11:00.930 --> 00:11:01.550
+und die Telefonen
+
+00:11:01.550 --> 00:11:02.330
+des Migrationsteams
+
+00:11:02.330 --> 00:11:02.930
+stehen nicht mehr still.
+
+00:11:03.570 --> 00:11:04.370
+Der Cutover ist also
+
+00:11:04.370 --> 00:11:05.270
+der Punkt ohne Wiederkehr.
+
+00:11:05.570 --> 00:11:06.390
+Er ist darauf ausgelegt,
+
+00:11:06.510 --> 00:11:07.410
+kurz und präzise zu sein,
+
+00:11:07.470 --> 00:11:08.470
+statt langwierig und sanft.
+
+00:11:09.170 --> 00:11:10.430
+Man erledigt die riskante Arbeit
+
+00:11:10.430 --> 00:11:10.990
+im Hintergrund,
+
+00:11:11.090 --> 00:11:12.070
+bestätigt, dass alles läuft
+
+00:11:12.070 --> 00:11:12.710
+und kommt am Ende
+
+00:11:12.710 --> 00:11:14.170
+mit einem Tenant statt zwei heraus.
+
+00:11:15.070 --> 00:11:15.830
+Was meist schief geht,
+
+00:11:16.190 --> 00:11:17.390
+selbst bei einem sorgfältigen Plan
+
+00:11:17.390 --> 00:11:17.870
+gibt es Dinge,
+
+00:11:17.870 --> 00:11:19.050
+die bei Tenant-zu-Tenant-Migrationen
+
+00:11:19.050 --> 00:11:19.950
+für Probleme bekannt sind
+
+00:11:19.950 --> 00:11:20.650
+und sie vorab zu kennen.
+
+00:11:20.950 --> 00:11:22.010
+Ist die halbe Miete.
+
+00:11:23.330 --> 00:11:24.010
+Fangen Sie mit den kleinen,
+
+00:11:24.130 --> 00:11:24.990
+unsichtbaren Dingen an,
+
+00:11:25.030 --> 00:11:25.450
+denn dort liegen
+
+00:11:25.450 --> 00:11:26.390
+die meisten Fehler verborgen.
+
+00:11:26.890 --> 00:11:27.870
+Freigabelinks sind ein gutes Beispiel.
+
+00:11:28.290 --> 00:11:29.190
+Ein Link zu einer Datei,
+
+00:11:29.290 --> 00:11:30.110
+den Nutzer im Alptenant
+
+00:11:30.110 --> 00:11:31.070
+täglich angeklickt haben,
+
+00:11:31.150 --> 00:11:32.170
+führt im Neuen nicht automatisch
+
+00:11:32.170 --> 00:11:32.910
+zu einem sinnvollen Ziel.
+
+00:11:33.590 --> 00:11:34.070
+Ein Zugriff,
+
+00:11:34.170 --> 00:11:34.810
+der dauerhaft erschien,
+
+00:11:34.890 --> 00:11:35.950
+war in Wahrheit nur eine Einstellung
+
+00:11:35.950 --> 00:11:36.770
+innerhalb eines Tenants,
+
+00:11:36.830 --> 00:11:37.530
+der nicht mehr existiert.
+
+00:11:38.910 --> 00:11:39.870
+Chat- und App-Daten
+
+00:11:39.870 --> 00:11:41.010
+sind der nächste Schwachpunkt.
+
+00:11:41.550 --> 00:11:42.310
+Teams, Chat-Verläufe
+
+00:11:42.310 --> 00:11:43.130
+und Inhalte in Tools
+
+00:11:43.130 --> 00:11:44.030
+wie Planner oder Forms
+
+00:11:44.030 --> 00:11:45.070
+können teilweise zurückbleiben,
+
+00:11:45.070 --> 00:11:46.330
+wenn niemand sie eingeplant hat,
+
+00:11:46.450 --> 00:11:47.350
+wenn niemand sie eingeplant hat.
+
+00:11:47.670 --> 00:11:48.270
+Die Daten sind nicht
+
+00:11:48.270 --> 00:11:49.030
+zwangsläufig gelöscht,
+
+00:11:49.090 --> 00:11:50.230
+aber sie können schwer zu finden sein,
+
+00:11:50.290 --> 00:11:51.710
+was sich für ein beschäftigtes Team anfühlt,
+
+00:11:51.790 --> 00:11:52.410
+als wären sie weg.
+
+00:11:53.970 --> 00:11:54.330
+Automatisierungen
+
+00:11:54.330 --> 00:11:55.430
+sind der stillste Fehler von allen.
+
+00:11:55.810 --> 00:11:56.770
+Ein Power-Automate-Flow,
+
+00:11:56.830 --> 00:11:57.990
+der jeden Morgen Dokumente ablegt
+
+00:11:57.990 --> 00:11:58.850
+oder Erinnerungen verschickt,
+
+00:11:58.910 --> 00:11:59.570
+bleibt einfach stehen,
+
+00:11:59.630 --> 00:12:00.210
+weil seine Verbindungen
+
+00:12:00.210 --> 00:12:01.210
+mit dem alten Tenant erloschen sind.
+
+00:12:01.810 --> 00:12:02.990
+Niemand bemerkt es wochenlang,
+
+00:12:03.230 --> 00:12:03.990
+bis jemand fragt,
+
+00:12:04.170 --> 00:12:04.870
+warum ein Prozess,
+
+00:12:04.990 --> 00:12:05.810
+der früher von selbst lief
+
+00:12:05.810 --> 00:12:06.750
+nun gar nicht mehr funktioniert.
+
+00:12:07.230 --> 00:12:07.950
+Lücken im E-Mail-Verkehr
+
+00:12:07.950 --> 00:12:08.830
+sind das sichtbarste Risiko.
+
+00:12:09.250 --> 00:12:10.150
+Wenn der Domänenwechsel
+
+00:12:10.150 --> 00:12:10.950
+und das E-Mail-Routing
+
+00:12:10.950 --> 00:12:12.470
+nicht perfekt aufeinander abgestimmt sind,
+
+00:12:12.570 --> 00:12:13.110
+kommen Nachrichten
+
+00:12:13.110 --> 00:12:14.030
+während der Umstellung zurück
+
+00:12:14.030 --> 00:12:15.010
+und eine abgewiesene E-Mail
+
+00:12:15.010 --> 00:12:15.970
+an einen Kunden ist der Fehler,
+
+00:12:16.050 --> 00:12:16.930
+an den man sich lange erinnert.
+
+00:12:17.370 --> 00:12:18.150
+Es gibt auch eine Grenze,
+
+00:12:18.190 --> 00:12:19.050
+bei der man ehrlich sein soll.
+
+00:12:19.630 --> 00:12:20.170
+Selbst die eigenen
+
+00:12:20.170 --> 00:12:20.970
+Umgebungsverschiebungen
+
+00:12:20.970 --> 00:12:21.590
+von Microsoft
+
+00:12:21.590 --> 00:12:22.290
+unterstützen nur
+
+00:12:22.290 --> 00:12:23.410
+bestimmte Arten von Umgebungen,
+
+00:12:23.530 --> 00:12:23.970
+was bedeutet,
+
+00:12:24.090 --> 00:12:24.450
+dass manches
+
+00:12:24.450 --> 00:12:25.870
+von Hand neu aufgebaut werden muss,
+
+00:12:25.910 --> 00:12:27.050
+anstatt es einfach zu übertragen.
+
+00:12:27.670 --> 00:12:28.370
+Kein Tool nimmt einem
+
+00:12:28.370 --> 00:12:29.110
+diese Arbeit ab
+
+00:12:29.110 --> 00:12:30.070
+und keiner dieser Fehler
+
+00:12:30.070 --> 00:12:30.670
+ist exotisch.
+
+00:12:31.330 --> 00:12:32.350
+Es sind die alltäglichen Lücken
+
+00:12:32.350 --> 00:12:32.850
+zwischen dem,
+
+00:12:32.930 --> 00:12:33.630
+was ein Plan abdeckt
+
+00:12:33.630 --> 00:12:33.990
+und dem,
+
+00:12:34.110 --> 00:12:34.950
+was ein normaler Dienstag
+
+00:12:34.950 --> 00:12:35.730
+tatsächlich erfordert.
+
+00:12:35.730 --> 00:12:37.590
+Deshalb führt eine sorgfältige Migration
+
+00:12:37.590 --> 00:12:38.830
+zunächst eine kleine Testgruppe durch.
+
+00:12:39.470 --> 00:12:40.590
+Man verschiebt eine Handvoll Leute,
+
+00:12:40.690 --> 00:12:40.970
+beobachtet,
+
+00:12:41.070 --> 00:12:41.530
+was schief geht
+
+00:12:41.530 --> 00:12:42.230
+und behebt das Muster,
+
+00:12:42.310 --> 00:12:42.970
+bevor man es auf tausende
+
+00:12:42.970 --> 00:12:44.070
+von Postfächern überträgt.
+
+00:12:44.390 --> 00:12:44.910
+Und dann ist da noch
+
+00:12:44.910 --> 00:12:45.630
+das menschliche Problem,
+
+00:12:45.730 --> 00:12:46.870
+das die IT nicht einfach beheben kann.
+
+00:12:47.290 --> 00:12:47.930
+Selbst eine technisch
+
+00:12:47.930 --> 00:12:48.690
+einwandfreie Umstellung
+
+00:12:48.690 --> 00:12:49.170
+stört die Grund.
+
+00:12:49.790 --> 00:12:50.570
+Wer am Montagmorgen
+
+00:12:50.570 --> 00:12:51.790
+eine vertraute Datei nicht findet,
+
+00:12:51.890 --> 00:12:52.790
+gibt der Migration die Schuld,
+
+00:12:52.990 --> 00:12:53.570
+nicht der Datei
+
+00:12:53.570 --> 00:12:54.250
+und dieses Gefühl
+
+00:12:54.250 --> 00:12:55.210
+verbreitet sich schneller
+
+00:12:55.210 --> 00:12:56.490
+als jedes Status-Update.
+
+00:12:57.270 --> 00:12:57.810
+Die Projekte,
+
+00:12:57.870 --> 00:12:58.370
+die gut laufen,
+
+00:12:58.470 --> 00:12:58.930
+sind selten die,
+
+00:12:58.970 --> 00:12:59.710
+bei denen die meisten Daten
+
+00:12:59.710 --> 00:13:00.230
+bewegt werden.
+
+00:13:00.710 --> 00:13:01.330
+Es sind diejenigen,
+
+00:13:01.330 --> 00:13:02.030
+die die langweiligen
+
+00:13:02.030 --> 00:13:02.590
+und sichtbaren Dinge
+
+00:13:02.590 --> 00:13:03.230
+eingeplant haben,
+
+00:13:03.290 --> 00:13:03.910
+über die man nachdenkt.
+
+00:13:04.630 --> 00:13:05.550
+Die Zusammenfassung
+
+00:13:05.550 --> 00:13:06.490
+fassen wir das Ganze
+
+00:13:06.490 --> 00:13:07.690
+also in wenigen Sätzen zusammen.
+
+00:13:08.470 --> 00:13:09.310
+Ein Tenant ist der eigene
+
+00:13:09.310 --> 00:13:10.210
+Bereich ihres Unternehmens
+
+00:13:10.210 --> 00:13:11.330
+innerhalb der Microsoft Cloud,
+
+00:13:11.490 --> 00:13:12.570
+abgeschottet von allen anderen.
+
+00:13:13.210 --> 00:13:14.250
+Ein geschäftliches Ereignis
+
+00:13:14.250 --> 00:13:14.770
+wie eine Fusion,
+
+00:13:14.930 --> 00:13:16.030
+ein Verkauf oder ein Rebranding
+
+00:13:16.030 --> 00:13:16.950
+zwingt die Mitarbeiter dazu,
+
+00:13:17.030 --> 00:13:17.530
+von einem Bereich
+
+00:13:17.530 --> 00:13:18.350
+in einen anderen umzuziehen.
+
+00:13:18.790 --> 00:13:19.770
+Zuerst erfolgt die Identität,
+
+00:13:19.850 --> 00:13:20.590
+dann E-Mail und Dateien
+
+00:13:20.590 --> 00:13:21.370
+und zuletzt wird die Benutzer
+
+00:13:21.370 --> 00:13:22.410
+definierte Dominum geschätzt.
+
+00:13:22.550 --> 00:13:23.170
+Währenddessen laufen
+
+00:13:23.170 --> 00:13:24.330
+beide Tenants nebeneinander,
+
+00:13:24.430 --> 00:13:25.210
+damit der Geschäftsbetrieb
+
+00:13:25.210 --> 00:13:25.830
+niemals stillsteht.
+
+00:13:26.070 --> 00:13:27.050
+E-Mails waren die ganze Zeit
+
+00:13:27.050 --> 00:13:27.650
+der einfache Teil.
+
+00:13:27.890 --> 00:13:28.710
+Das komplexe Geflecht
+
+00:13:28.710 --> 00:13:29.310
+drumherum ist es,
+
+00:13:29.350 --> 00:13:30.270
+was diese Projekte schwierig macht.
+
+00:13:30.850 --> 00:13:31.490
+Dieses Geflecht
+
+00:13:31.490 --> 00:13:32.430
+umfasst Teams-Chats,
+
+00:13:32.570 --> 00:13:33.110
+Berechtigungen,
+
+00:13:33.510 --> 00:13:34.790
+Planer und Automatisierungen,
+
+00:13:35.210 --> 00:13:36.010
+an die niemand denkt,
+
+00:13:36.090 --> 00:13:36.750
+bis sie ausfallen.
+
+00:13:37.310 --> 00:13:37.770
+Ich möchte sie also
+
+00:13:37.770 --> 00:13:38.650
+mit einer Frage zurücklassen.
+
+00:13:39.030 --> 00:13:39.910
+Wenn ihr eigenes Unternehmen
+
+00:13:39.910 --> 00:13:40.550
+im nächsten Quartal
+
+00:13:40.550 --> 00:13:41.390
+den Tenant wechseln müsste,
+
+00:13:41.470 --> 00:13:42.010
+bei welchem Teil
+
+00:13:42.010 --> 00:13:42.830
+würden Sie Ihrem Team vertrauen,
+
+00:13:42.890 --> 00:13:43.790
+dass es ihn richtig hinbekommt
+
+00:13:43.790 --> 00:13:44.250
+und welcher Teil
+
+00:13:44.250 --> 00:13:44.930
+würde Sie nachts wachhalten?

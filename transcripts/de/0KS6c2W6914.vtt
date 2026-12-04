@@ -1,0 +1,862 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.980
+Sie wissen bereits, wie Ihr eigenes Arbeitskonto funktioniert.
+
+00:00:02.600 --> 00:00:04.720
+Sie melden sich mit einem Passwort und vielleicht Windows Hello anbestätigen.
+
+00:00:04.780 --> 00:00:07.180
+Eine MFA-Aufforderung. Wenn Sie Ihr Passwort vergessen, setzen Sie es zurück.
+
+00:00:07.580 --> 00:00:11.740
+Aber Software benötigt ebenfalls Zugriff und niemand sitzt an einer Tastatur, um eine Aufforderung für eine laufende App zu bestätigen.
+
+00:00:12.060 --> 00:00:19.600
+So muss eine Logic-App vielleicht um zwei morgens ein Postfach lesen, eine App auf eine Datenbank zugreifen oder ein Backup-Job-Dateien speichern, während alle schlafen, während alle schlafen.
+
+00:00:19.680 --> 00:00:20.500
+Wer meldet sich also an?
+
+00:00:20.920 --> 00:00:23.320
+Und das bringt uns zu den Microsoft Entra Workload Identities.
+
+00:00:23.320 --> 00:00:32.160
+Am Ende dieser Folge werden Sie einen klaren Überblick über Benutzeridentitäten, Workload-Identitäten, App-Registrierungen, App-Registrierungen, Dienstprinzipale und verwaltete Identitäten haben.
+
+00:00:32.660 --> 00:00:36.660
+Das ist wichtig, da alte Apps oft Passwörter im Code in Konfigurationsdateien oder Build-Pipelines verstecken.
+
+00:00:37.260 --> 00:00:42.960
+Einige haben weitreichenden Zugriff, manche keinen klaren Besitzer und die sichere Wahl bedeutet oft, dass der Entwickler das Passwort gar nicht erst handhabt.
+
+00:00:43.720 --> 00:00:47.900
+Beginnen wir mit der Identität, die Sie bereits täglich nutzen und vergleichen Sie dann mit der, die Software verwendet.
+
+00:00:48.580 --> 00:00:50.280
+Benutzeridentitäten und Workload-Identitäten.
+
+00:00:50.280 --> 00:00:54.700
+Menschen und Software benötigen beide Zugriffe, aber sie beweisen ihre Identität auf sehr unterschiedliche Weise.
+
+00:00:55.060 --> 00:00:56.840
+Ihre Benutzeridentität ist Ihr digitaler Ausweis.
+
+00:00:57.240 --> 00:01:00.320
+Sie ist mit Ihrem Namen, Ihrem Arbeitskonto, Ihren Gruppen und Ihrer beruflichen Tätigkeit verknüpft.
+
+00:01:00.700 --> 00:01:05.300
+Wenn Sie sich bei Outlook, Teams, SharePoint oder einer anderen Arbeits-App anmelden, überprüft Microsoft Entra diesen Ausweis.
+
+00:01:05.560 --> 00:01:08.560
+Sie verwenden vielleicht ein Passwort, Ihr Telefon, einen Sicherheitsschlüssel oder Windows-App.
+
+00:01:08.900 --> 00:01:10.380
+Anschließend fügt MFN eine weitere Überprüfung.
+
+00:01:10.620 --> 00:01:13.260
+Entra fragt, ist das wirklich Mirko oder jemand, der vorgibt, Mirko zu sein?
+
+00:01:13.600 --> 00:01:18.420
+Das funktioniert, weil auf der anderen Seite eine Person ist, die ein Code eingeben, auf bestätigten Tippen oder einen Fingerabdruck oder ihr Gesicht verwenden kann.
+
+00:01:18.420 --> 00:01:20.020
+Eine Workload-Identität ist an.
+
+00:01:20.420 --> 00:01:21.700
+Es ist ein digitaler Ausweis für Software.
+
+00:01:22.300 --> 00:01:30.220
+Diese Software könnte eine von Ihrem Team erstellte App sein, eine geplante Automatisierung, ein Hintergrunddienst oder sogar ein KI-Agent, der Zugriff auf Unternehmensdaten für eine definierte Aufgabe benötigt.
+
+00:01:30.600 --> 00:01:31.020
+Hier ist der Punkt.
+
+00:01:31.020 --> 00:01:34.840
+Betrachten Sie Microsoft Entra-ID als den Empfangsschalter in einem modernen Bürogebäude.
+
+00:01:35.340 --> 00:01:41.860
+Wenn Sie das Gebäude betreten, zeigen Sie Ihren persönlichen Ausweis vor, damit er empfangen Sie, wer Sie sind, zu welchen Teams Sie gehören und welche Räume Sie betreten dürfen.
+
+00:01:42.740 --> 00:01:45.900
+Ein Workload bittet das Gebäude mit einem Ausweis, der seiner Aufgabe zugewiesen ist, nicht einer Pissung.
+
+00:01:45.900 --> 00:01:50.400
+Der Ausweis einer Logic-App könnte besagen, ich sende einen Alarm, wenn eine Support-Anfrage eingeht.
+
+00:01:51.080 --> 00:01:54.480
+Der Ausweis einer virtuellen Maschine könnte besagen, ich kann ein Geheimnis aus dem Unternehmensweser lesen.
+
+00:01:55.120 --> 00:01:58.460
+Ein Ausweis für einen Sicherungsdienst könnte besagen, ich darf Sicherungsdateien an diesen Ort schreiben.
+
+00:01:58.460 --> 00:02:03.580
+Und ein Ausweis für eine GitHub-Pipeline könnte sagen, ich darf diesen genehmigten Programmcode in diese Azure-Ressourcengruppe bereitstellen.
+
+00:02:04.160 --> 00:02:06.020
+Jeder Workload benötigt aus einem bestimmten Grundzugriff.
+
+00:02:06.800 --> 00:02:11.700
+Wenn man jedem eine eigene Identität gibt, können wir diesen Grund prüfen, Anmeldung aufzeichnen und steuern, worauf er zugreifen kann.
+
+00:02:12.260 --> 00:02:13.460
+Sie kennen wahrscheinlich den älteren Ansatz.
+
+00:02:13.800 --> 00:02:21.140
+Jemand erstellte ein normales Benutzerkonto, etwa servicemeansaccount.com.mois, vergibt ein Passwort, vielleicht ein Postfach und weitreichende Berechtigungen und mehrere Apps teilnäßig.
+
+00:02:21.380 --> 00:02:22.040
+Das führt zu Chaos.
+
+00:02:22.480 --> 00:02:23.860
+Welche App hat das Konto letzte Nacht benutzt?
+
+00:02:24.100 --> 00:02:25.000
+Wer verwaltet das Passwort?
+
+00:02:25.140 --> 00:02:26.560
+Was geht kaputt, wenn man es deaktiviert?
+
+00:02:26.900 --> 00:02:29.720
+Und wenn jemand das Passwort kopiert, kann er dann als jede App AG-Anläs nutzen?
+
+00:02:29.940 --> 00:02:31.600
+Eine Workload-Identität korrigiert dieses Modell.
+
+00:02:31.880 --> 00:02:32.980
+Sie gibt nicht vor, eine Person zu sein.
+
+00:02:33.320 --> 00:02:35.560
+Sie erhält ihre eigenen Berechtigungen und ihre eigenen Anmeldeprodukte.
+
+00:02:36.060 --> 00:02:38.760
+Diese Trennung liefert Ihnen eine viel klarere Antwort, wenn etwas schief geht.
+
+00:02:38.760 --> 00:02:41.000
+Es gibt jedoch eine Einschränkung, die Sie beachten müssen.
+
+00:02:41.480 --> 00:02:45.760
+Eine Workload-Identität kann keine MFA-Abfrage bestätigen, da eine App kein Telefon herausholen und auf die Nehmigung tippen.
+
+00:02:46.020 --> 00:02:51.380
+Daher schützen Sie sie auf andere Weise, indem Sie steuern, worauf sie zugreifen kann, wie sie ihre Identität beweist und woher ihre Anmeldungen kommen.
+
+00:02:51.800 --> 00:02:54.680
+Menschen verwenden persönliche Ausweise, weil sie an vielen Orten arbeiten und entscheiden.
+
+00:02:55.140 --> 00:03:00.380
+Software verwendet arbeitsbezogene Ausweise, weil sie eine eng definierte Aufgabe wiederholt ausführen soll, ohne ein Benutzerkonto zu brauchen.
+
+00:03:01.000 --> 00:03:05.320
+Sobald Sie einer Software jedoch einen eigenen Ausweis geben, verwendet Entra mehrere Bezeichnungen, die fast identisch klingen.
+
+00:03:05.320 --> 00:03:07.140
+Und genau da bleiben die meisten Anfänger stecken.
+
+00:03:08.260 --> 00:03:09.980
+Die drei Begriffe, die jeden verwirren.
+
+00:03:10.620 --> 00:03:12.460
+Sie werden in Entra immer wieder auf drei Begriffe stoßen.
+
+00:03:13.720 --> 00:03:16.440
+Anwendungsregistrierung, Dienstprinzipal und verwaltete Identität.
+
+00:03:16.920 --> 00:03:18.380
+Sie hängen alle zusammen, sind aber nicht dasselbe.
+
+00:03:18.940 --> 00:03:20.240
+Beginnen wir mit der Anwendungsregistrierung.
+
+00:03:20.740 --> 00:03:23.900
+Betrachten Sie eine Anwendungsregistrierung als Stammdatensatz für eine App.
+
+00:03:24.240 --> 00:03:26.940
+Es ist wie das Datenblatt, das erstellt wird, bevor die App überhaupt in ein Unternehmen kommt.
+
+00:03:27.580 --> 00:03:32.520
+Es beschreibt den Namen der App, wohin sie Benutzer nach der Anmeldung leitet und welche Art von Token sie bei Entra anfordern kann.
+
+00:03:32.520 --> 00:03:37.320
+Ein Token ist ein kurzlebiger digitaler Pass, mit dem Software bei einem anderen Dienstzugriff anfordern kann.
+
+00:03:37.840 --> 00:03:40.900
+Die Anwendungsregistrierung listet auch die Berechtigungen auf, die die App möglicherweise benötigt.
+
+00:03:41.420 --> 00:03:46.260
+Beispielsweise kann eine App anfordern, Kalenderdaten zu lesen, Microsoft Graph aufzurufen oder auf eine Geschäfts-API zuzugreifen.
+
+00:03:46.700 --> 00:03:51.560
+Microsoft Graph ist Microsofts Hauptschnittstelle für Apps, die mit Microsoft 365 Daten und Diensten arbeiten müssen.
+
+00:03:51.820 --> 00:03:52.520
+Aber hier ist der entscheidende Punkt.
+
+00:03:52.800 --> 00:03:56.520
+Die Registrierung bedeutet nicht, dass die App automatisch jede angeforderte Berechtigung erhält, erhält.
+
+00:03:56.760 --> 00:03:59.100
+Sie beschreibt lediglich die App und ihre möglichen Anfragen.
+
+00:03:59.720 --> 00:04:01.960
+Stellen Sie sich ein Softwareunternehmen vor, das eine Meeting-App entwickelt.
+
+00:04:02.600 --> 00:04:08.880
+Es gibt eine Anwendungsregistrierung für diese App und viele Kundenorganisationen können entscheiden, ob sie ihr vertrauen und sie in ihr eigenes Intra-Verzeichnis lassen.
+
+00:04:09.780 --> 00:04:14.660
+Ein App-Design kann viele Unternehmen erreichen, aber jedes Unternehmen bestimmt selbst, was die App innerhalb seiner eigenen Mauern tun darf.
+
+00:04:15.020 --> 00:04:16.960
+Diese lokale Entscheidung erfolgt über den Dienstprinzipal.
+
+00:04:17.320 --> 00:04:20.800
+Ein Dienstprinzipal ist die lokale Identität der App innerhalb eines Intra-Verzeichnisses.
+
+00:04:21.200 --> 00:04:25.620
+Es ist der Datensatz, der Berechtigungen in Ihrem Unternehmen erhält und sich als App anmeldet, wenn die App eigenständig arbeitet.
+
+00:04:25.620 --> 00:04:27.600
+Der Vergleich mit einem Aktenschrank hilft hier weiter.
+
+00:04:28.160 --> 00:04:30.260
+Die Anwendungsregistrierung ist das Design des leeren Formulars.
+
+00:04:30.780 --> 00:04:32.980
+Es listet die Felder auf und sagt Ihnen, wofür das Formular gedacht ist.
+
+00:04:33.740 --> 00:04:36.840
+Der Dienstprinzipal ist der ausgefüllte Ordner im Aktenschrank Ihres Unternehmens.
+
+00:04:37.460 --> 00:04:39.240
+Die Daten Ihres Unternehmens befinden sich in diesem Ordner.
+
+00:04:39.900 --> 00:04:43.440
+Ob die App zugelassen ist, welche Berechtigungen sie erhalten hat und welche Rollen sie nutzen kann.
+
+00:04:44.280 --> 00:04:50.080
+Ein Anbieter kann also eine Anwendungsregistrierung für seine Software erstellen, während Ihr Unternehmen einen eigenen Dienstprinzipal für diese Software erhält.
+
+00:04:50.640 --> 00:04:52.360
+Ein anderes Unternehmen erhält ein Anwendungsprinzipal.
+
+00:04:53.080 --> 00:04:56.000
+Ihre Entscheidung gewährt der App keinen Zugriff in jedem Unternehmen, das sie verwendet.
+
+00:04:56.520 --> 00:04:58.360
+Jede Organisation kontrolliert ihre eigene lokale Kopie.
+
+00:04:58.720 --> 00:04:59.720
+Das ist der, die Leute oft übersehen.
+
+00:05:00.160 --> 00:05:05.700
+Angenommen, eine App muss ein freigegebenes Postfach in Ihrem Intra-Verzeichnis lesen, kann Ihr Dienstprinzipal eine Berechtigung für diese Aufgabe erhalten.
+
+00:05:05.960 --> 00:05:08.100
+Oder sie muss Microsoft Graph aufrufen, um Daten zu lesen.
+
+00:05:08.100 --> 00:05:13.200
+Oder vielleicht benötigt sie eine Azure-Rolle, die es ihr ermöglicht, aus einem Speicherkonto zu lesen, die es ihr ermöglicht, aus einem Speicherkonto zu lesen.
+
+00:05:13.300 --> 00:05:16.020
+Diese Berechtigungen sind an den Dienstprinzipal in Ihrer Organisation gebunden.
+
+00:05:16.360 --> 00:05:17.720
+Die App-Registrierung beschreibt die App.
+
+00:05:17.720 --> 00:05:19.600
+Der Dienstprinzipal erledigt die Arbeit vor Ort.
+
+00:05:20.000 --> 00:05:22.000
+Fügen wir nun den dritten Namen zu, verwaltete Identität.
+
+00:05:22.500 --> 00:05:28.140
+Eine verwaltete Identität ist eine spezielle Art von Dienstprinzipal, die von Azure für eine Azure-Ressource erstellt und verwaltet wird.
+
+00:05:29.020 --> 00:05:32.860
+Diese Ressource könnte ein virtueller Computer, ein App-Dienst, eine Azure-Funktion oder eine Logik-App sein.
+
+00:05:32.860 --> 00:05:43.000
+Anstatt, dass Ihr Team eine App-Registrierung erstellt, ein Geheimnis generiert, es speichert, später rotiert und darauf hofft, dass niemand es an die falsche Stelle kopiert, übernimmt Azure die Identitätsanmelde-Informationen im Hintergrund.
+
+00:05:43.860 --> 00:05:45.900
+Ihre Azure-Ressource erhält trotzdem eine Identität in Indra.
+
+00:05:46.240 --> 00:05:49.780
+Sie kann weiterhin Berechtigungen erhalten, aber Ihre Entwickler müssen kein Passwort dafür mit sich herumtragen.
+
+00:05:50.200 --> 00:05:52.020
+Es gibt zweigängige Muster verwaltete Identitäten.
+
+00:05:52.480 --> 00:05:55.560
+Eine systemseitig zugewiesene verwaltete Identität gehört zu einer Azure-Ressource.
+
+00:05:55.560 --> 00:06:00.360
+Aktivieren Sie sie beispielsweise für eine Logik-App und Azure erstellt eine an diese Logik-App gebundene Identität.
+
+00:06:00.700 --> 00:06:03.240
+Löschen Sie die Logik-App und Azure entfernt diese Identität gleichmäßig.
+
+00:06:03.780 --> 00:06:05.940
+Das funktioniert gut, wenn eine Ressource eine Identität benötigt.
+
+00:06:06.620 --> 00:06:10.800
+Eine benutzerseitig zugewiesene verwaltete Identität hat ein eigenes Leben außerhalb einer einzelnen Ressource.
+
+00:06:10.800 --> 00:06:14.760
+Sie erstellen sie und weisen sie dann den Azure-Ressourcen zu, die Sie nutzen müssen.
+
+00:06:15.420 --> 00:06:18.280
+Zum Beispiel benötigen mehrere App-Services möglicherweise denselben genehmigten Zug.
+
+00:06:18.680 --> 00:06:24.920
+Anstatt für jeden eine eigene Identität einzurichten, können Sie denselben benutzerseitig zugewiesenen verwalteten Identitätstyp diesen ausgewählten Diensten zuordnen.
+
+00:06:25.560 --> 00:06:26.240
+Der Unterschied ist einfach.
+
+00:06:26.900 --> 00:06:30.280
+Systemseitig zugewiesen bedeutet, eine Ressource, eine Identität, miteinander verknüpft.
+
+00:06:30.860 --> 00:06:34.660
+Benutzerseitig zugewiesen bedeutet, eine Identität, die Sie mehreren ausgewählten Azure-Ressourcen zuordnen können.
+
+00:06:34.860 --> 00:06:36.780
+Wenn Sie diese Begriffe hören, behalten Sie diese Zuordnung im Kopf.
+
+00:06:37.080 --> 00:06:39.180
+Die Anwendungsregistrierung ist der Masterplan der App.
+
+00:06:39.440 --> 00:06:42.340
+Der Dienstprinzipal ist Ihre Arbeitsidentität innerhalb Ihres Unternehmens.
+
+00:06:42.800 --> 00:06:47.080
+Eine verwaltete Identität ist ein Dienstprinzipal, den Azure für eine Azure-Ressource erstellt und verwaltet.
+
+00:06:47.700 --> 00:06:51.240
+Es mag wie ein harmloses Namensdetail klingen, bis eine App ein Datenbankpasswort benötigt.
+
+00:06:51.240 --> 00:06:56.920
+Dann entscheiden diese Unterschiede, ob das Passwort in einer Code-Datei einer Pipeline-Einstellung oder nirgendwo landet.
+
+00:06:57.720 --> 00:07:01.700
+Verfolgen wir eine normale Anfrage einer Azure-Workload, die Zugriff auf den benötigten Dienst anfordert.
+
+00:07:03.240 --> 00:07:05.140
+Was macht eine Workload-Identität während einer Anfrage?
+
+00:07:05.660 --> 00:07:09.380
+Stellen Sie sich eine Logic-App vor, die jeden Morgen ausgeführt wird und einen Azure-Key Vault gespeichertes Passwort nimmt.
+
+00:07:09.960 --> 00:07:14.220
+Dieses Passwort könnte zu einer Datenbank, einem Partnersystem oder einem älteren Dienst gehören, der noch ein Passwort erfordert.
+
+00:07:14.220 --> 00:07:16.620
+Die Logic-App benötigt das Passwort, um Ihre Arbeit zu erledigen.
+
+00:07:16.880 --> 00:07:18.240
+Der alte Weg schafft ein unangenehmes Problem.
+
+00:07:18.720 --> 00:07:22.720
+Sie legen das Datenbankpasswort in den Logic-App-Workflow oder in eine Verbindungseinstellung.
+
+00:07:23.360 --> 00:07:25.180
+Doch nun muss der Workflow sein eigenes Geheimnis schützen.
+
+00:07:25.720 --> 00:07:30.800
+Jemand muss es erstellen, kopieren, speichern, rotieren und sicherstellen, dass es nie in einem Code-Repository oder Screenshot landet.
+
+00:07:31.740 --> 00:07:33.560
+Am Ende schützen Sie ein Passwort mit einem weiteren Passwort.
+
+00:07:34.200 --> 00:07:35.800
+Eine verwaltete Identität ändert diesen an.
+
+00:07:36.200 --> 00:07:39.540
+Die Logic-App startet und fordert bei Entra-ID ein kurzlebiges Zugriffstoken an.
+
+00:07:40.000 --> 00:07:40.840
+Sie gibt kein Passwort ein.
+
+00:07:41.320 --> 00:07:42.360
+Sie sucht kein Klein-Geimes nach.
+
+00:07:42.360 --> 00:07:46.860
+Azure erkennt die mit der Logic-App verbundene, verwaltete Identität und regelt den Nachweis im Hintergrund.
+
+00:07:47.580 --> 00:07:48.700
+Entra-ID prüft dann zwei Dinge.
+
+00:07:49.200 --> 00:07:50.240
+Erstens prüft es die Identität.
+
+00:07:50.700 --> 00:07:54.160
+Dammt diese Anfrage wirklich von der verwalteten Identität, die mit dieser Logic-App verknüpft ist?
+
+00:07:55.120 --> 00:07:57.600
+Zweitens prüft es, was diese Identität anfordern darf.
+
+00:07:58.160 --> 00:07:59.860
+Hat die Logic-App Zugriff auf den Key Vault erhalten?
+
+00:08:00.360 --> 00:08:04.260
+Wenn die Anfrage diese Prüfungen besteht, stellt Entra ein Zugriffstoken für den Key Vault aus.
+
+00:08:05.100 --> 00:08:09.880
+Betrachten Sie dieses Token als einen temporären Zugangspass für ein bestimmtes Ziel und nicht als allgemeinen Pass, der alles öffnet.
+
+00:08:10.260 --> 00:08:12.240
+Die Logic-App sendet dieses Token an den Key Vault.
+
+00:08:12.740 --> 00:08:15.000
+Key Vault liest das Token und prüft seine eigenen Zugriffsregeln.
+
+00:08:15.700 --> 00:08:16.740
+Es stellt eine präzisere Frage.
+
+00:08:17.180 --> 00:08:19.120
+Darf diese Identität dieses spezifische Geheimnis lesen?
+
+00:08:19.800 --> 00:08:22.040
+Ist die Antwort ja, gibt Key Vault das Geheimnis zurück?
+
+00:08:22.720 --> 00:08:24.380
+Ist die Antwort nein, blockiert Key Vault die Anfrage.
+
+00:08:24.980 --> 00:08:28.180
+Das ergibt zwei Begriffe, die technisch klingen, aber einfach sind, sobald man sie trennt.
+
+00:08:29.460 --> 00:08:30.820
+Authentifizierung beantwortet die Frage, wer ist das?
+
+00:08:31.200 --> 00:08:35.480
+In unserem Beispiel belegt die Authentifizierung, dass die Anfrage von der verwalteten Identität der Logic-App stammt.
+
+00:08:35.980 --> 00:08:37.540
+Autorisierung beantwortet die Frage, was darf sie tun?
+
+00:08:38.100 --> 00:08:41.600
+Die Autorisierung entscheidet, ob diese Logic-App das betreffende Geheimnis aus Key Vault lesen darf.
+
+00:08:41.600 --> 00:08:44.060
+Das sind separate Prüfungen und sie müssen getrennt bleiben.
+
+00:08:44.620 --> 00:08:48.180
+Eine Workload kann ihre Identität perfekt nachweisen und dennoch den Zugriff verweigert bekommen.
+
+00:08:48.420 --> 00:08:48.960
+Das ist kein Fehler.
+
+00:08:49.360 --> 00:08:50.580
+Das bedeutet, dass sie Sicherheitsgrenzen wurden.
+
+00:08:50.820 --> 00:08:52.240
+Hier stolpern Anfänger oft.
+
+00:08:52.980 --> 00:08:55.780
+Sie aktivieren eine verwaltete Identität, sehen, dass Azure sie erstellt hat,
+
+00:08:55.860 --> 00:08:58.020
+und erwarten, dass die App sofort auf jeden Dienst zugreifen kann.
+
+00:08:58.400 --> 00:09:00.200
+Doch eine Identität allein gewährt noch keinen Zugriff.
+
+00:09:00.460 --> 00:09:02.260
+Die Logic-App benötigt weiterhin Rolle oder Wichtigung.
+
+00:09:02.260 --> 00:09:07.520
+Jemand muss dieser Identität erlauben, das erforderliche Geheimnis zu lesen, die API zu nutzen oder die Ressource zu erreichen.
+
+00:09:08.500 --> 00:09:11.400
+Azure erstellt den Ausweis, aber Sie entscheiden, welche Türen dieser Ausweis öffnet.
+
+00:09:11.960 --> 00:09:13.140
+Vergleichen Sie das mit dem älteren System.
+
+00:09:13.540 --> 00:09:17.480
+Vielleicht haben Sie einen Verbindungsstring der Servernamen, Datenbanknamen, Benutzername und Passwort enthält.
+
+00:09:18.020 --> 00:09:19.980
+Vielleicht haben Sie ein Kleingeheimnis in einer App-Einstellung kopiert.
+
+00:09:20.540 --> 00:09:23.420
+Vielleicht haben Sie ein Zertifikat gespeichert, auf das eine Build-Pipeline zugreifen kann.
+
+00:09:24.000 --> 00:09:28.020
+Vielleicht haben Sie dasselbe Passwort in verschiedene Konfigurationsdateien kopiert, weil Apps miteinander kommunizieren.
+
+00:09:28.020 --> 00:09:30.260
+Jede Kopie ist eine weitere Schwachstelle.
+
+00:09:31.460 --> 00:09:34.180
+Jemand ändert das Passwort und ein nächtlicher Prozess schlägt fehl.
+
+00:09:34.660 --> 00:09:37.540
+Jemand lässt ein Geheimnis in einer Testdatei, die in die Versionsverwaltung erlagt.
+
+00:09:38.040 --> 00:09:39.920
+Jemand findet Zugangsdaten in einer alten Pipeline.
+
+00:09:40.240 --> 00:09:41.520
+Niemand weiß, ob sie noch gültig sind.
+
+00:09:42.120 --> 00:09:45.280
+Mit einer verwalteten Identität fragt die Logic-App ein Token an, wenn Sie eines benötigen.
+
+00:09:45.880 --> 00:09:47.440
+Das Token läuft nach kurzer Zeit ab.
+
+00:09:48.100 --> 00:09:52.360
+Die Logic-App muss sich nicht als Benutzer ausgeben und der Entwickler muss kein langlebiges Passwort im Workflow speichern.
+
+00:09:53.200 --> 00:09:55.360
+Das bedeutet nicht, dass das Token unbegrenzte Befugnisse hat.
+
+00:09:55.360 --> 00:10:02.420
+Das Token hilft der Workload nur, den zugewiesenen Dienst zu erreichen und der Dienst prüft weiterhin die der Identität zugewiesenen Berechtigungen, Derechtigungen.
+
+00:10:03.080 --> 00:10:07.340
+Ein temporärer Pass für einen eingeschränkten Zweck ist etwas völlig anderes als die Herausgabe eines permanenten Master-Passworts.
+
+00:10:07.740 --> 00:10:09.640
+Der moderne Ablauf löst also ein sehr praktisches Problem.
+
+00:10:10.440 --> 00:10:15.460
+Software kann auf Dienste zugreifen, ohne ein Benutzerkonto zu missbrauchen oder Passwörter in eigenen Dateien zu speichern.
+
+00:10:15.720 --> 00:10:22.360
+Doch dieser Zugangsweg kann gefährlich werden, wenn die Identität zu viele Rechte hat oder jemand ihre Identifikationsmethode stiehlt oder stiehlt.
+
+00:10:22.360 --> 00:10:26.040
+Deshalb benötigen Workload-Identitäten ihre eigenen Sicherheitsregeln.
+
+00:10:26.500 --> 00:10:30.880
+Token sind zwar eleganter als die Weitergabe von Passwörtern, aber eine Workload-Identität benötigt dennoch ernsthaften Schutz.
+
+00:10:31.520 --> 00:10:33.360
+Stellen Sie sich wie ein Roboter vor, der in Ihrem Büro arbeitet.
+
+00:10:33.720 --> 00:10:35.840
+Er kann nicht auf einem Smartphone genehmigen tippen oder ein Code eingehen.
+
+00:10:35.840 --> 00:10:42.660
+Manche Workloads laufen den ganzen Tag, rufen Dienste auf, verschieben Dateien, lesen Daten und stellen Code bereit, während niemand auf dem Bildschirm schaut.
+
+00:10:43.360 --> 00:10:46.960
+In manchen Fällen hat eine App Zugriff auf mehr Systeme, als ein einzelner Mitarbeiter jemals benötigt.
+
+00:10:47.600 --> 00:10:48.760
+Es schafft eine andere Art von Risiko.
+
+00:10:49.220 --> 00:10:52.580
+Sie können eine Person bitten, eine MFA-Anfrage zu bestätigen oder einen Sicherheitsschlüssel zu verwenden.
+
+00:10:52.880 --> 00:10:53.700
+Eine App kann beides nicht.
+
+00:10:54.300 --> 00:10:56.760
+Daher versucht ein Angreifer nicht, die App zum Tippen auf Genehmigen zu verleiten.
+
+00:10:57.080 --> 00:10:58.540
+Sie suchen stattdessen nach dem, was die App verwendet.
+
+00:10:58.540 --> 00:11:03.960
+Das kann ein Client-Geheimnis, ein Zertifikat, ein gestohlenes Token oder eine von Anfang an viel zu weitreichende Berechtigung sein.
+
+00:11:05.240 --> 00:11:08.560
+Stellen Sie sich einen Entwickler vor, der eine neue App-Registrierung für ein kleines internes Tool einrichtet.
+
+00:11:08.940 --> 00:11:15.180
+Er stellt ein Client-Geheimnis, fügt es in eine Konfigurationsdatei ein und fügt dasselbe Geheimnis einer Bild-Pipeline hinzu, damit die App automatisch bereitgestellt werden kann.
+
+00:11:15.800 --> 00:11:17.420
+Das Tool funktioniert und alle machen weiter wie bisher.
+
+00:11:18.180 --> 00:11:23.860
+Monate später landet diese Konfigurationsdatei in einem Quellcode-Repository oder jemand kopiert die Pipeline-Einstellung in ein anderes Projekt, IECT.
+
+00:11:24.140 --> 00:11:28.120
+Jeder, der dieses Geheimnis erhält, kann sich als die App anmelden, nicht als er selbst, bis das Geheimnis abläuft.
+
+00:11:28.120 --> 00:11:29.700
+Oder ein Administrator ist entfernt.
+
+00:11:30.240 --> 00:11:31.680
+Entra betrachtet die Anfrage als die App.
+
+00:11:32.080 --> 00:11:38.440
+Deshalb verdient ein Client-Geheimnis die gleiche Sorgfalt wie ein starkes Passwort und sollte die letzte Wahl sein, wenn eine bessere Anmeldemethode existiert.
+
+00:11:39.140 --> 00:11:43.460
+Für Workloads, die in Azure laufen, beginnen Sie mit einer verwalteten Identität, sofern der Dienst dies unterstützt.
+
+00:11:44.320 --> 00:11:49.240
+Für Code, der außerhalb von Azure läuft wie eine GitHub-Actions-Pipeline, schauen Sie sich die Workload-Identitätsföderation an.
+
+00:11:49.820 --> 00:11:51.880
+Dieser Begriff klingt kompliziert, aber das Konzept ist einfach.
+
+00:11:52.500 --> 00:11:57.340
+GitHub kann belegen, welcher Workflow ausgeführt wird, aus welchem Repository er stammt und unter welchen Bedingungen er gestartet wurde.
+
+00:11:58.120 --> 00:12:02.300
+Entra vertraut diesem Nachweis für ein definiertes Setup und stellt dann ein kurzlebiges Token für die Pipeline aus.
+
+00:12:03.000 --> 00:12:06.280
+Kein langlebiges Entra-Geheimnis muss in GitHub darauf warten, kopiert zu werden.
+
+00:12:07.080 --> 00:12:12.780
+Wenn weder eine verwaltete Identität noch Föderation für Ihre App funktioniert, ist ein Zertifikat meist eine bessere Wahl als ein Client-Geheimnis.
+
+00:12:12.780 --> 00:12:19.660
+Zertifikate benötigen zwar ebenfalls eine sichere Speicherung und geplante Erneuerung, sind aber schwerer beiläufig zu kopieren und zu verwenden als ein Client-Geheimnis.
+
+00:12:19.660 --> 00:12:22.120
+Client-Geheimnisse existieren weiterhin, da einige ältere Apps Sie benötigen.
+
+00:12:22.520 --> 00:12:25.680
+Behandeln Sie sie als Ausnahme, nicht als Standard. Die nächste Kontrolle ist sonst die Berichtung.
+
+00:12:26.040 --> 00:12:28.540
+Eine Identität sollte nur das erhalten, was Ihre Aufgabe erfordert.
+
+00:12:29.020 --> 00:12:32.300
+Wenn eine Reporting-App einen SharePoint-Ordner benötigt, geben Sie hier keinen Zugriff auf jede Website.
+
+00:12:32.800 --> 00:12:36.720
+Wenn eine Workload ein Geheimnis aus dem Key Vault benötigt, geben Sie hier nicht die Berechtigung, alle Geheimnisse zu lesen.
+
+00:12:36.720 --> 00:12:41.660
+Wenn eine Pipeline in eine Azure-Ressourcen-Gruppe bereitstellt, geben Sie hier nicht Besitzer Zugriff auf das gesamte Abonnement.
+
+00:12:42.420 --> 00:12:46.780
+Umfassender Zugriff wirkt bei der Einrichtung einfach, macht aber aus einer gestohlene Identität einen viel größeren Vorfall.
+
+00:12:47.700 --> 00:12:50.780
+Microsoft Entra kann auch bedingten Zugriff auf Workload-Identitäten anwenden.
+
+00:12:51.440 --> 00:12:53.340
+Dies sind Regeln, die Entra prüft, wenn es ein Token ausstellt.
+
+00:12:53.800 --> 00:12:58.240
+Zum Beispiel kann eine Richtlinie eine Workload auf erwartete Standorte beschränken oder auf Risikosignale reagieren.
+
+00:12:58.800 --> 00:13:03.740
+Die App erhält zwar keine MFA-Aufforderungen, aber Entra kann dennoch entscheiden, ob die Bedingungen der Anfrage akzeptabel sind.
+
+00:13:04.380 --> 00:13:05.460
+Protokolle sind genauso wichtig.
+
+00:13:05.460 --> 00:13:09.980
+Überprüfen Sie Workload-Anmeldungen auf wiederholte Fehler, Zugriffe von unerwarteten Orten,
+
+00:13:10.080 --> 00:13:14.740
+plötzliche Aktivitäten zu ungewöhnlichen Zeiten oder Apps, die Dienste aufrufen, die Sie normalerweise nie nutzen.
+
+00:13:15.800 --> 00:13:19.300
+Microsoft Entra-ID-Protection hilft dabei, riskante Workload-Aktivitäten aufzudecken,
+
+00:13:19.400 --> 00:13:21.880
+aber ein Tool kann nicht entscheiden, ob eine alte App noch geschäftlich relevant ist.
+
+00:13:22.360 --> 00:13:23.480
+Diese Antwort muss eine Person fahren.
+
+00:13:23.960 --> 00:13:26.160
+Jede Workload-Identität benötigt einen namentlich benannten Besitz.
+
+00:13:26.440 --> 00:13:30.960
+Der Besitzer sollte wissen, warum sie existiert, worauf sie zugreifen kann, wie sie sich anmeldet und wann sie erneut überprüft wird.
+
+00:13:31.280 --> 00:13:34.380
+Wenn die App verschwindet, sollten auch ihre Identität und ihre Berechtigung verschwinden.
+
+00:13:34.380 --> 00:13:37.780
+Viele Unternehmen betrachten App-Sicherheit als eine einmalige Einrichtungsaufgabe.
+
+00:13:38.340 --> 00:13:41.860
+Dienstprinzipal erstellen, Zugriff gewähren, Funktion bestätigen und vergessen.
+
+00:13:42.740 --> 00:13:46.940
+Aber alte Projekte bereinigen sich nicht von selbst und ungenutzte Dienstprinzipale können jahrelang Berechtigungen behalten.
+
+00:13:47.500 --> 00:13:49.300
+Ein vergessenes Zertifikat kann weiterhin gültig bleiben.
+
+00:13:49.860 --> 00:13:52.920
+Ein ehemaliges Team hinterlässt möglicherweise Automatisierungen, die niemand erklären kann,
+
+00:13:53.000 --> 00:13:54.660
+die aber niemand deaktivieren will, weil etwas kaputt gehen kann.
+
+00:13:54.900 --> 00:13:56.140
+Diese Unsicherheit ist das Risiko.
+
+00:13:56.240 --> 00:13:58.160
+Sie müssen also nicht jede äntere Einstellung auswendig lernen.
+
+00:13:58.160 --> 00:14:02.720
+Sie brauchen einen einfachen Weg, das richtige Muster zu wählen und den Zugriff zu prüfen, bevor eine Workload live geht.
+
+00:14:03.420 --> 00:14:05.240
+Das richtige Muster wählen, ohne es zu kompliziert zu machen.
+
+00:14:05.820 --> 00:14:07.900
+Sie müssen daraus kein großes Architekturprojekt machen.
+
+00:14:08.300 --> 00:14:09.140
+Beginnen Sie mit einer Frage.
+
+00:14:09.580 --> 00:14:10.480
+Wo wird die Workload ausgeführt?
+
+00:14:10.900 --> 00:14:14.440
+Wenn Sie innerhalb von Azure auf einem virtuellen Computer, App-Service, einer Funktion oder Logic-App läuft,
+
+00:14:14.560 --> 00:14:16.640
+prüfen Sie zuerst, ob eine verwaltete Identität möglich ist.
+
+00:14:17.400 --> 00:14:21.340
+Aktivieren Sie diese und weisen Sie der Identität dann die geringstmögliche Rolle oder Berechtigung zu, die die Workload will.
+
+00:14:21.340 --> 00:14:26.600
+Eine Funktion, die nur Blobs aus einem Speicherkonto liest, sollte Zugriff auf dieses Speicherkonto erhalten,
+
+00:14:26.740 --> 00:14:28.300
+nicht auf jedes Speicherkonto im Abonnement.
+
+00:14:29.760 --> 00:14:33.740
+Eine Logic-App, die ein Key Vault-Geheimnis benötigt, sollte Zugriff auf dieses eine Geheimnis erhalten,
+
+00:14:33.860 --> 00:14:34.680
+nicht auf den gesamten Tresor.
+
+00:14:35.000 --> 00:14:36.460
+Der Speicherort des Codes verrät Ihnen viel.
+
+00:14:36.920 --> 00:14:40.600
+Wenn der Code außerhalb von Azure läuft, etwa in GitHub Actions oder einer anderen Cloud-Plattform,
+
+00:14:40.880 --> 00:14:42.680
+nutzen Sie die Workload-Identitätsföderation.
+
+00:14:43.040 --> 00:14:46.140
+Die externe Plattform weist Ihre Identität mithilfe Ihres eigener vertrauenswürdigen Togens.
+
+00:14:46.460 --> 00:14:49.700
+Entra prüft dieses Vertrauen und stellt der Workload dann ein kurzlebiges Entra-Token aus,
+
+00:14:49.700 --> 00:14:53.380
+mit dem man eine Pipeline bereitstellen kann, ohne ein langlebiges Geheimnis in den Pipeline-Einstellungen zu speichern.
+
+00:14:54.320 --> 00:14:55.980
+Die dritte Frage bezieht sich auf Benutzerdefinierte.
+
+00:14:56.560 --> 00:14:58.000
+Muss ich die App als sie selbst anmelden,
+
+00:14:58.400 --> 00:15:01.920
+organisationsübergreifend arbeiten oder App-Berechtigungen für Microsoft 365
+
+00:15:01.920 --> 00:15:04.220
+oder einen anderen Entra-geschützten Dienst anfordern?
+
+00:15:05.040 --> 00:15:08.240
+Wenn ja, verwenden Sie normalerweise eine Anwendungsregistrierung und ein Dienstprinzipal.
+
+00:15:08.740 --> 00:15:10.380
+Die Anwendungsregistrierung beschreibt die App.
+
+00:15:10.880 --> 00:15:14.240
+Der Dienstprinzipal erhält den Zugriff innerhalb jeder Organisation, in der die App ausgeführt wird.
+
+00:15:14.960 --> 00:15:18.700
+Wenn die App Anmeldeinformationen benötigt, wählen Sie nach Möglichkeit ein Zertifikat anstelle eines Kleintgeheimnisses.
+
+00:15:18.700 --> 00:15:21.880
+Ein Zertifikat erfordert zwar ebenfalls einen sorgfältigen Umgang,
+
+00:15:21.980 --> 00:15:25.380
+bietet aber eine stärkere Option als ein Kleintex-Geheimnis, das zwischen Person und System kopiert wird.
+
+00:15:26.100 --> 00:15:27.240
+Denken Sie an ein einfaches Szenario.
+
+00:15:27.700 --> 00:15:29.760
+Ihre persönlichen Arbeitsdateien liegen normalerweise im Ordnung.
+
+00:15:30.400 --> 00:15:31.740
+Team-Dateien befinden sich meist in SharePoint.
+
+00:15:32.060 --> 00:15:35.600
+Das sagt Ihnen zwar, wo die Dateien hingehören, gewährt eine App aber noch keinen Zugriff auf diese Art.
+
+00:15:36.060 --> 00:15:37.660
+Die App benötigt weiterhin eine eigene Entity.
+
+00:15:38.260 --> 00:15:41.420
+Dann entscheiden Sie, ob Sie einen Ordner lesen, eine Datei hochladen oder gar nichts tun darf.
+
+00:15:42.260 --> 00:15:44.220
+Dateispeicherort und App-Zugriff sind zwei getrennte Entscheidungen.
+
+00:15:44.220 --> 00:15:46.960
+Bevor eine Workload live geht, stellen Sie fünf einfache Fragen.
+
+00:15:47.280 --> 00:15:48.140
+Ist Eigentümer dieser DTT?
+
+00:15:48.540 --> 00:15:49.400
+Worauf kann sie zugreifen?
+
+00:15:49.620 --> 00:15:50.280
+Wie meldet sie sich an?
+
+00:15:50.520 --> 00:15:51.780
+Wo wird jemand die Protokolle überprüfen?
+
+00:15:52.060 --> 00:15:53.200
+Und wann wird ihr Zugriff entzogen?
+
+00:15:53.580 --> 00:15:58.080
+Diese Fragen gelten für eine neue App, decken aber auch Risiken bei Apps auf, die bereits in Ihrem Verzeichnis vorhanden sind.
+
+00:15:58.500 --> 00:16:00.180
+Ein alter Dienstprinzipal ohne Eigentümer.
+
+00:16:00.360 --> 00:16:01.900
+Ein Kleintgeheimnis, an das sich niemand erinnert.
+
+00:16:02.240 --> 00:16:05.800
+Und weitreichende Berechtigungen, die niemand erklären kann, sollten nicht unsichtbar bleiben, nur weil die App noch existiert.
+
+00:16:06.240 --> 00:16:08.000
+Sie brauchen keinen tiefen Admin-Einstieg, um zu beginnen.
+
+00:16:08.000 --> 00:16:12.040
+Sie brauchen eine Bestandsaufnahme und die Bereitschaft zu fragen, was die jeweilige Workload tut.
+
+00:16:12.920 --> 00:16:15.320
+Hier führen Sie also eine Überprüfung der Workload-Identität durch.
+
+00:16:15.680 --> 00:16:21.560
+Listen Sie zunächst alle Ihre Anwendungen, dienstprinzipale und verwalteten Identitäten auf und weisen Sie jeder Einzelne einen echten Eigentümer zu.
+
+00:16:21.820 --> 00:16:22.380
+Das ist der erste Schritt.
+
+00:16:22.720 --> 00:16:26.460
+Suchen Sie als nächstes nach kleinen Geheimnissen, die sich in Code-Konfigurationsdateien und Build-Pipelines verwerben.
+
+00:16:26.740 --> 00:16:30.240
+Wenn eine Azure Workload eine verwaltete Identität verwenden kann, sollten Sie sie entsprechend umstellen.
+
+00:16:30.240 --> 00:16:36.740
+Überprüfen Sie dann die Berechtigungen, entfernen Sie ungenutzte Identitäten und überwachen Sie die Anmeldeprotokolle auf Aktivitäten, die zur Aufgabe passen.
+
+00:16:37.080 --> 00:16:39.680
+Eine unbeaufsichtigte App kann weiterhin Türen in Ihrem gesamten Unternehmen.
+
+00:16:40.040 --> 00:16:42.580
+Behandeln Sie sie mit derselben Sorgfalt wie ein hochprivilegiertes Konto.

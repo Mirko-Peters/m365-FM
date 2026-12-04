@@ -1,0 +1,574 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:06.440
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.600 --> 00:00:09.760
+Je Azure app heeft waarschijnlijk nu een wachtwoord in de instellingen staan.
+
+00:00:10.020 --> 00:00:14.560
+Elke database login, API-sleutel en geheim dat in een configuratiebestand is gekopieerd,
+
+00:00:14.700 --> 00:00:17.800
+is een sleutel die in het zicht ligt, en miljoenen daarvan lekken elk jaar.
+
+00:00:18.040 --> 00:00:22.300
+Microsoft heeft een manier ontwikkeld waarmee die app kan bewijzen wie hij is zonder dat er referenties zijn opgeslagen.
+
+00:00:22.560 --> 00:00:28.680
+Dit heet een beheerde identiteit en werkt op virtuele machines, app service, functions en een lange lijst met andere Azure services.
+
+00:00:28.680 --> 00:00:35.880
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:36.080 --> 00:00:40.440
+Vandaag duiken we in Azure beheerde identiteiten en aan het einde zie je hoe je app een token krijgt,
+
+00:00:40.640 --> 00:00:44.180
+hoe keyfold zonder wachtwoord wordt geopend en welke valkuilen beginners tegenkomen.
+
+00:00:44.420 --> 00:00:46.520
+Waarom geheimen in code een probleem vormen?
+
+00:00:46.660 --> 00:00:49.820
+We beginnen met de configuratie die bijna iedereen in de problemen brengt.
+
+00:00:49.820 --> 00:00:54.680
+Je app moet gegevens uit een database lezen, een bestand in een opslagaccount plaatsen of een andere service aanroepen,
+
+00:00:54.840 --> 00:00:56.020
+dus moet hij bewijzen wie hij is.
+
+00:00:56.020 --> 00:01:00.940
+Ergens in dat proces wordt een wachtwoord, een sleutel of een verbindingsreeks aangemaakt en aan de app doorgegeven.
+
+00:01:01.160 --> 00:01:05.820
+Dat geheim belandt meestal in een configuratiebestand, een omgevingsvariabele of rechtstreeks in de code zelf.
+
+00:01:05.980 --> 00:01:09.180
+Het werkt en een tijdje denkt niemand erover na, totdat het je parten speelt.
+
+00:01:09.320 --> 00:01:11.180
+Een geheim in je code blijft niet in je code.
+
+00:01:11.360 --> 00:01:16.160
+Het wordt vastgelegd in versiebeheer en zelfs als je het in de volgende commit verwijderd, blijft het verborgen in de geschiedenis.
+
+00:01:16.160 --> 00:01:17.280
+GIT bewaart alles.
+
+00:01:17.560 --> 00:01:22.560
+Datzelfde geheim wordt per ongeluk in een chatbericht geplakt, in een ticket gekopieerd of in een container-image opgenomen.
+
+00:01:22.560 --> 00:01:27.840
+Beveiligingsonderzoekers scannen 24 zevende openbare code-repositories op zoek naar precies dit soort geheimen.
+
+00:01:27.980 --> 00:01:29.420
+De omvang is moeilijk te negeren.
+
+00:01:29.600 --> 00:01:36.780
+Het State of Secret Sproul Report van Git Guardian toonde aan dat er in één jaar tijd bijna 29 miljoen nieuwe hardgecodeerde geheimen naar openbare GitHub-repositories werden gepushed.
+
+00:01:36.900 --> 00:01:39.580
+Een stijging van ongeveer 34% ten opzichte van het jaar ervoor.
+
+00:01:39.580 --> 00:01:43.720
+Het beveiligingsteam van GitHub zelf telde 39 miljoen gelekte geheime gegevens in 2024.
+
+00:01:44.440 --> 00:01:48.740
+Een academische studie die meer dan 80 miljoen bestanden analyseerde, wees uit dat tot een derde van de projecten risico liep.
+
+00:01:48.740 --> 00:01:52.300
+Dit is geen kleine, gênante fout die alleen onzorgvuldige mensen maken.
+
+00:01:52.500 --> 00:01:57.820
+De data lag bij Capital One betrof gestolen cloudgegevens en leidde tot een schikking van 190 miljoen dollar.
+
+00:01:58.060 --> 00:02:01.480
+De eerlijke versie van het verhaal is dus dat het geheim zelf het zwakke punt is.
+
+00:02:01.640 --> 00:02:07.500
+Je kunt het in een kluis plaatsen, wat beter is dan het in de code te laten staan, maar je hebt nog steeds een geheim dat je moet ophalen, opslaan en vernieuwen.
+
+00:02:07.720 --> 00:02:13.360
+Stel je een app voor die nooit een sleutel hoeft te bewaren en er ook nooit een kan verliezen, dat is wat een beheerde identiteit in feite is.
+
+00:02:13.540 --> 00:02:17.960
+Een beheerde identiteit is een manier voor een resource om zonder wachtwoord in te loggen op andere services.
+
+00:02:17.960 --> 00:02:27.200
+Je schakelt deze in voor bijvoorbeeld een virtuele machine of een webapp en Azure maakt er een identiteit voor aan in Microsoft Enterprise ID, dezelfde directory waar je gebruikersaccounts worden opgeslagen.
+
+00:02:27.460 --> 00:02:33.000
+Vanaf dat moment is die bron een echte identiteit in de directory en verleent u toegang op dezelfde manier als u toegang zou verlenen aan een persoon.
+
+00:02:33.300 --> 00:02:35.720
+Microsoft beschrijft het voordeel in eenvoudige bewoordingen.
+
+00:02:35.820 --> 00:02:39.200
+U hoeft geen referenties te beheren en de referenties zijn zelfs niet voor u toegankelijk.
+
+00:02:39.420 --> 00:02:43.780
+Dat laatste is belangrijk, want een geheim dat u niet kunt zien, is een geheim dat u niet per ongeluk in een chat kunt plakken.
+
+00:02:43.940 --> 00:02:46.460
+De verandering is dus makkelijk gezegd, maar groot in de praktijk.
+
+00:02:46.460 --> 00:02:50.460
+In plaats van dat uw app een geheim bewaart en moet bewijzen dat het van u is, wordt de app de identiteit.
+
+00:02:50.640 --> 00:02:54.400
+Toegang wordt verleend aan de identiteit, niet aan een gedeelde sleutel die iedereen kan kopiëren.
+
+00:02:54.580 --> 00:02:56.180
+Een paar dingen zijn meteen belangrijk.
+
+00:02:56.420 --> 00:03:01.500
+Beheerde identiteiten zijn gratis te gebruiken en werken met alles wat Microsoft Entra aanmelding accepteert.
+
+00:03:01.680 --> 00:03:06.440
+Azure beheert de referenties voor u en vervangt ze volgens een schema, dus u hoeft niets te onthouden of te vernieuwen.
+
+00:03:06.440 --> 00:03:12.600
+Dezelfde identiteit die een geheim kan lezen, kan ook een rij in een database lezen of een bestand in de opslag plaatsen, zolang u de juiste rol hebt toegekend.
+
+00:03:12.740 --> 00:03:16.580
+Een veel voorkomende misvatting is dat een beheerde identiteit niet hetzelfde is als een app-registratie.
+
+00:03:16.720 --> 00:03:20.860
+Een app-registratie bestaat uit twee onderdelen in de directory, een applicatie-object en een service-principle.
+
+00:03:21.040 --> 00:03:24.860
+Een beheerde identiteit heeft daarentegen alleen de service-principle, omdat er geen app is om te registreren.
+
+00:03:25.020 --> 00:03:27.720
+Het is simpelweg een identiteit die Azure voor uw resource heeft aangemaakt.
+
+00:03:27.720 --> 00:03:28.880
+Dat is de kern ervan.
+
+00:03:29.080 --> 00:03:32.880
+Uw app heeft een naam in de directory en kan toegang aanvragen met die naam in plaats van een wachtwoord.
+
+00:03:33.020 --> 00:03:39.140
+De volgende vraag is welk type identiteit u er aan moet toewijzen, want er zijn er twee en ze zijn niet uitwisselbaar, systeem toegewezen en gebruikers toegewezen.
+
+00:03:39.300 --> 00:03:43.160
+Azure biedt twee soorten beheerde identiteiten en de namen zeggen al het meeste wat u moet weten.
+
+00:03:43.340 --> 00:03:46.900
+Een systeem toegewezen identiteit wordt aangemaakt als onderdeel van de resource zelf.
+
+00:03:47.060 --> 00:03:51.660
+U schakelt deze in voor een virtuele machine of een app en de identiteit wordt ermee aangemaakt en verdwijnt ermee.
+
+00:03:51.920 --> 00:03:55.420
+Verwijder de resource en Azure verwijdert de identiteit automatisch voor u.
+
+00:03:55.420 --> 00:04:00.780
+Het nadeel is dat alleen die ene resource de identiteit kan gebruiken en dat de naam altijd overeenkomt met de naam van de resource.
+
+00:04:01.000 --> 00:04:03.380
+Een gebruikers toegewezen identiteit werkt anders.
+
+00:04:03.620 --> 00:04:08.320
+U maakt deze afzonderlijk aan als een zelfstandig object in Azure en koppelt deze vervolgens aan een of meer resources.
+
+00:04:08.620 --> 00:04:13.560
+Het heeft een eigen levensduur, dus het verdwijnt niet wanneer een resource verdwijnt en je het zelf verwijderd wanneer je klaar bent.
+
+00:04:13.780 --> 00:04:17.520
+Dat roept de vraag op welke je moet kiezen en Microsoft heeft een duidelijke aanbeveling,
+
+00:04:17.680 --> 00:04:22.740
+door de gebruiker toegewezen identiteit te zijn in meer situaties efficiënter en worden aanbevolen voor Microsoft Services.
+
+00:04:22.740 --> 00:04:25.760
+De reden hiervoor is de hoeveelheid administratie die je creëert.
+
+00:04:25.960 --> 00:04:29.640
+Stel je voor vier virtuele machines die allemaal toegang moeten hebben tot twee opslagaccounts.
+
+00:04:29.740 --> 00:04:35.740
+Als elke machine een eigen door het systeem toegewezen identiteit heeft, moet je acht roltowijzingen maken, één voor elke machine op elk account.
+
+00:04:35.960 --> 00:04:39.760
+Als ze alle vier één door de gebruiker toegewezen identiteit delen, hoef je er maar twee te maken.
+
+00:04:39.960 --> 00:04:45.000
+Je krijgt dezelfde toegang met een kwart van het werk en veel minder administratie wanneer mensen vertrekken en machines opnieuw worden opgebouwd.
+
+00:04:45.160 --> 00:04:48.480
+Er zijn situaties waarin door de gebruiker toegewezen identiteiten de voor de hand liggende keuze zijn.
+
+00:04:48.480 --> 00:04:56.260
+Als je resources snel opstart en afsluit, zoals in kortstondige testomgevingen, kunnen door het systeem toegewezen identiteiten zich ophopen en de limieten voor het aantal aanvragen bereiken, waardoor Azure aanvragen begint te weigeren.
+
+00:04:56.380 --> 00:04:59.040
+Een gedeelde door de gebruiker toegewezen identiteit voorkomt dit.
+
+00:04:59.200 --> 00:05:06.960
+Hetzelfde geldt voor identieke resources die dezelfde machtigingen nodig hebben en voor gevallen waarin de identiteit al moet bestaan voordat de resource bestaat, zodat je vooraf toegang kunt verlenen.
+
+00:05:06.960 --> 00:05:09.400
+Systeem toewijzing heeft op twee punten de overhand.
+
+00:05:09.560 --> 00:05:16.080
+Als je logboeken moeten laten zien welke specifieke resource iets heeft gedaan, biedt systeem toewijzing die mogelijkheid, omdat elke resource een eigen identiteit heeft.
+
+00:05:16.240 --> 00:05:21.260
+En als je wilt dat machtigingen verdwijnen zodra de resource wordt verwijderd, regelt systeem toewijzing dat voor je.
+
+00:05:21.420 --> 00:05:22.860
+Je hoeft ook niet voor altijd te kiezen.
+
+00:05:23.040 --> 00:05:34.240
+Een enkele resource kan tegelijkertijd een systeem toegewezen identiteit en een of meer door de gebruiker toegewezen identiteiten hebben, wat handig is als je een gedeelde identiteit wilt voor de meest voorkomende taken en een privé identiteit voor de gevoelige taken.
+
+00:05:34.240 --> 00:05:41.920
+De praktische regel is dus om te beginnen met een door de gebruiker toegewezen identiteit, tenzij je een specifieke reden hebt om de identiteit aan één enkele resource te koppelen.
+
+00:05:42.080 --> 00:05:43.480
+Hoe je app een token krijgt
+
+00:05:43.480 --> 00:05:49.260
+Een identiteit doet niets totdat je app deze gebruikt, en de manier waarop dit werkt heeft een verrassende wending die bijna iedereen raakt.
+
+00:05:49.400 --> 00:05:52.120
+Er zijn vier stappen en het is de moeite waard om ze hardop te benoemen.
+
+00:05:52.340 --> 00:05:55.560
+Eerst maak je de identiteit aan, ofwel door het systeem toegewezen ofwel door de gebruiker.
+
+00:05:55.720 --> 00:06:00.940
+Ten tweede, als het een door de gebruiker toegewezen identiteit is, koppel je deze aan de resource die deze nodig heeft, zoals een webapp of een virtuele machine.
+
+00:06:00.940 --> 00:06:02.620
+Dan volgen de laatste twee stappen.
+
+00:06:02.620 --> 00:06:07.020
+Ten derde, verleen je die identiteit toegang tot alles wat deze moet kunnen bereiken, daar komen we zo op terug.
+
+00:06:07.160 --> 00:06:13.360
+Ten vierde, gebruik je app de identiteit vanuit de code, en die stap is cruciaal omdat er nergens een wachtwoord in de code voorkomt.
+
+00:06:13.480 --> 00:06:18.480
+Je app vraagt een lokaal eindpunt om een token, en het platform antwoordt op basis van waar de code wordt uitgevoerd.
+
+00:06:18.660 --> 00:06:27.620
+Op een virtuele machine is dat eindpunt de Azure Instance Metadata Service, die zich bevindt op een speciaal adres 169.254.169.254.
+
+00:06:27.620 --> 00:06:35.020
+Dat adres is alleen bereikbaar vanuit de resource zelf, en het verzoek moet de metadata header bevatten die helpt om vervalsde verzoeken te blokkeren.
+
+00:06:35.280 --> 00:06:39.580
+In app Service en Azure Functions is het principe hetzelfde, maar het adres is anders.
+
+00:06:40.040 --> 00:06:45.420
+Azure geeft de app een lokaal token eindpunt via een paar omgevingsvariabelen, en de app roept dat aan.
+
+00:06:45.600 --> 00:06:49.940
+Het adres verandert, maar het idee blijft hetzelfde, en hoe dan ook, de app krijgt nooit een wachtwoord te zien.
+
+00:06:49.940 --> 00:06:54.760
+In beide gevallen stuurt de app een verzoek met de naam van de service die hij wil bereiken, en Azure antwoordt met een token.
+
+00:06:54.960 --> 00:07:00.500
+Dat token is een bearer token, wat simpelweg betekent dat degene die het bezit het kan gebruiken, en het verloopt na ongeveer een uur.
+
+00:07:00.940 --> 00:07:04.520
+Microsoft's eigen voorbeeld laat een levensduur van ongeveer 3600 seconden zien.
+
+00:07:04.740 --> 00:07:07.100
+De meeste ontwikkelaars hoeven dit nooit handmatig te doen.
+
+00:07:07.300 --> 00:07:14.200
+Ze gebruiken een bibliotheek zoals de Azure Identity Bibliotheek of de Microsoft Authentication Bibliotheek, die het verzoek, het token en de vernieuwing voor hen afhandelt.
+
+00:07:14.340 --> 00:07:18.960
+De ontwikkelaar schrijft een regelcode die aangeeft dat de identiteit moet worden gebruikt, en de rest van de onderliggende code verdwijnt.
+
+00:07:18.960 --> 00:07:23.800
+Wat mensen vaak overvalt, is dat er achter dit alles een authenticatiegegevensbestand schuil gaat, en dat je dat nooit ziet.
+
+00:07:23.960 --> 00:07:28.800
+Azure beheert het als een certificaat, dat elke 90 dagen verloopt en na 45 dagen wordt vernieuwd.
+
+00:07:28.900 --> 00:07:31.600
+Je slaat het niet op, je kopieert het niet en je roteert het niet.
+
+00:07:31.820 --> 00:07:35.160
+Dat is precies de bedoeling van toegang verlenen met roltoewijzingen.
+
+00:07:35.660 --> 00:07:38.780
+Een token bewijst wie je app is, maar bepaalt niet wat de app kan doen.
+
+00:07:39.000 --> 00:07:42.960
+Dat is de taak van een roltoewijzing, en dat is de stap die beginners het vaakst overslaan.
+
+00:07:43.160 --> 00:07:44.200
+Zie het als twee delen.
+
+00:07:44.360 --> 00:07:47.340
+Het token is de ID van de app en de roltoewijzing is de machtiging.
+
+00:07:47.340 --> 00:07:53.320
+Je neemt de identiteit en geeft deze een rol op een specifieke resource, zoals lezer op een opslagaccount of een geheime rol op een sleutelkluis.
+
+00:07:53.480 --> 00:07:59.500
+Je kiest ook het bereik, zodat de rol van toepassing kan zijn op een enkele resource, een hele resourcegroep of een volledig abonnement.
+
+00:07:59.720 --> 00:08:03.840
+Zonder die machtiging kan de app met een perfecte idee verschijnen en toch worden geweigerd.
+
+00:08:03.980 --> 00:08:09.240
+Dit is waar veel mensen vastlopen, omdat ze de beheerde identiteit inschakelen, hun code uitvoeren en zien dat het mislukt.
+
+00:08:09.360 --> 00:08:10.340
+Er is niets kapot.
+
+00:08:10.340 --> 00:08:13.860
+De identiteit heeft simpelweg nog geen toegang, dus Azure wijst het verzoek af.
+
+00:08:14.020 --> 00:08:16.680
+Wanneer u die toegang verleent, geef dan de kleinste rol die nodig is.
+
+00:08:16.940 --> 00:08:18.520
+Microsoft is hier heel duidelijk over.
+
+00:08:18.740 --> 00:08:22.600
+Als uw app alleen hoeft te lezen uit een opslagaccount, geef deze dan geen schrijftoegang.
+
+00:08:22.760 --> 00:08:26.720
+En wat u ook doet, maak van de identiteit geen bijdrager aan een volledig abonnement,
+
+00:08:26.980 --> 00:08:30.340
+want elke extra machtiging vergroot de schade als die identiteit ooit wordt gecompromitteerd.
+
+00:08:30.340 --> 00:08:35.160
+Beveiligingsdeskundigen noemen dat de explosieradius en het doel is om die zo klein mogelijk te houden.
+
+00:08:35.320 --> 00:08:37.780
+Het goede nieuws is dat dit grotendeels een kwestie van klikken is.
+
+00:08:37.960 --> 00:08:42.500
+In de Azure portal opent u de betreffende resource, voegt u een roltoewijzing toe en selecteert u de identiteit die u hebt gemaakt,
+
+00:08:42.680 --> 00:08:43.720
+zonder dat u code hoeft te schrijven.
+
+00:08:43.860 --> 00:08:45.300
+Het patroon blijft dus consistent.
+
+00:08:45.700 --> 00:08:49.340
+Maak de identiteit aan, geef deze een rol en laat uw app deze pas daarna gebruiken.
+
+00:08:49.520 --> 00:08:51.760
+Het token komt eerst en de machtiging daarna.
+
+00:08:52.020 --> 00:08:53.840
+Toegang tot Key Vault zonder wachtwoord.
+
+00:08:53.840 --> 00:08:57.220
+Het voorbeeld dat dit voor de meeste mensen duidelijk maakt is Azure Key Vault.
+
+00:08:57.220 --> 00:09:00.720
+Key Vault is de plek waar teams hun geheimen, sleutels en certificaten bewaren.
+
+00:09:00.820 --> 00:09:02.560
+Het gebruikelijke patroon is als volgt.
+
+00:09:02.720 --> 00:09:07.560
+Je slaat je database wachtwoord op in de kluis, wat slim is, maar je app heeft vervolgens een wachtwoord nodig om toegang te krijgen tot de kluis.
+
+00:09:07.700 --> 00:09:11.900
+Je hebt één probleem opgelost en er een kleinere kopie van gemaakt, en nu is er een geheim dat jouw geheimen bewaakt.
+
+00:09:12.040 --> 00:09:14.240
+Een beheerde identiteit doorbreekt die vicieuze cirkel.
+
+00:09:14.420 --> 00:09:20.000
+Je app vraagt een token aan voor Key Vault, en omdat je de identiteit een rol hebt gegeven in die kluis, kan de app het geheim direct lezen.
+
+00:09:20.000 --> 00:09:23.800
+Er is geen wachtwoord, geen verbindingsreeks en niets opgeslagen in de app-instellingen.
+
+00:09:23.800 --> 00:09:27.000
+Eén detail waar mensen hier vaak over struikelen, verdient herhaling.
+
+00:09:27.200 --> 00:09:29.000
+Een geldig token alleen is niet voldoende.
+
+00:09:29.240 --> 00:09:36.140
+Microsoft zegt het duidelijk, Key Vault weigert je aanvragen, zelfs als je een geldig token gebruikt, als de identiteit geen toegang heeft gekregen tot die kluis.
+
+00:09:36.280 --> 00:09:38.760
+Het token en de roltoewijzing moeten dus overeenkomen.
+
+00:09:38.940 --> 00:09:41.540
+En als je verder niets over toegang onthoudt, onthoud dan dit.
+
+00:09:41.760 --> 00:09:46.640
+Zodra ze overeenkomen, leest de app het geheim en kan verder, en is er geen inloginformatie die iemand kan lekken.
+
+00:09:46.640 --> 00:09:52.240
+Een nieuwe ontwikkelaar in je team krijgt nooit het database wachtwoord, omdat het wachtwoord überhaupt nooit op een laptop heeft gestaan.
+
+00:09:52.460 --> 00:09:56.380
+Dat is het moment waarop het hele concept van beheerde identiteiten niet langer abstract is.
+
+00:09:56.560 --> 00:09:59.700
+Je vraagt je nu misschien af of dit alleen werkt voor een beperkte configuratie.
+
+00:09:59.940 --> 00:10:03.620
+Dat is niet het geval, want de lijst met services die beheerde identiteiten ondersteunen is lang.
+
+00:10:03.780 --> 00:10:10.440
+De lijst van Microsoft zelf omvat Azure App Service en Azure Functions, virtuele machines en virtuele machine schaalzets, en Azure Kubernetes Service.
+
+00:10:10.440 --> 00:10:19.480
+Ook container apps en container instanties, Logic Apps, Data Factory, Event Hubs, Service Bus, Azure SQL en opslagaccounts vallen hieronder, naast vele andere.
+
+00:10:19.680 --> 00:10:24.120
+Als je bijna alles op Azure draait, is de kans groot dat het een beheerde identiteit kan ondersteunen.
+
+00:10:24.260 --> 00:10:32.200
+De regel achter de lijst is simpel, beheerde identiteiten werken met services die Microsoft Entra aanmelding accepteren, en naarmate meer services dit ondersteunen, groeit de lijst.
+
+00:10:32.420 --> 00:10:35.400
+Controleer dus de actuele documentatie van de service die je gebruikt.
+
+00:10:35.400 --> 00:10:40.020
+Er is een bonus die beginners vaak over het hoofd zien, het werkt niet alleen met Microsoft Services.
+
+00:10:40.020 --> 00:10:44.720
+Ook uw eigen applicatie kan het doelwit zijn, zolang deze Microsoft Entra tokens accepteert.
+
+00:10:44.900 --> 00:10:51.780
+Dit betekent dat uw interne API een beheerde identiteit kan vertrouwen op dezelfde manier als een gebruikersaanmelding, zonder dat u daarvoor een apart wachtwoordsysteem hoeft te bouwen.
+
+00:10:51.920 --> 00:10:57.940
+Het betekent ook dat u geen gedeelde wachtwoorden hoeft uit te delen aan andere teams, waardoor er één geheim minder rondzweeft binnen uw organisatie.
+
+00:10:58.100 --> 00:10:59.200
+Het bereik is dus breed.
+
+00:10:59.480 --> 00:11:05.040
+Virtuele machines, webapps, functies, containers en de datadiensten die daarachter schuil gaan, kunnen hier allemaal gebruik van maken.
+
+00:11:05.220 --> 00:11:09.860
+Daarom is het de standaardoplossing geworden voor hoe cloud-applicaties hun identiteit moeten bewijzen.
+
+00:11:10.240 --> 00:11:11.620
+De valkuilen om op te letten.
+
+00:11:11.880 --> 00:11:17.640
+Niets is zonder compromissen en beheerde identiteiten hebben een paar scherpe kantjes die het waard zijn om te kennen voordat u er volledig op vertrouwt.
+
+00:11:17.760 --> 00:11:20.400
+Ten eerste is de beveiligingsgrens de resource zelf.
+
+00:11:20.660 --> 00:11:26.080
+Volgens Microsoft kan elke code die op een virtuele machine draait, tokens aanvragen voor elke beheerde identiteit op die machine.
+
+00:11:26.300 --> 00:11:31.000
+Dus als iemand zijn eigen code op uw resource kan uitvoeren, kan die persoon zich voordoen als de identiteit met allebei behorende machtigingen.
+
+00:11:31.000 --> 00:11:36.340
+Dat is niet per se een fout, het is onderdeel van het ontwerp, maar het betekent wel dat de identiteit slecht zo veilig is als de resource waarop deze zich bevindt.
+
+00:11:36.400 --> 00:11:39.080
+Dat leidt direct tot de tweede valkuil, het escalatiepad.
+
+00:11:39.280 --> 00:11:45.500
+Als je iemand code laat uitvoeren op een resource met een beheerde identiteit, geef je die persoon in feite toegang tot alles waartoe die identiteit toegang heeft.
+
+00:11:45.500 --> 00:11:47.520
+Microsoft geeft een duidelijk voorbeeld.
+
+00:11:47.700 --> 00:11:57.340
+Een beheerde identiteit met lees- en schrijftoegang tot een opslagaccount is gekoppeld aan een logicapp en nu kan iedereen die code in die logicapp kan uitvoeren, lezen en schrijven naar dat opslagaccount, zelfs als ze er nooit directe toegang toe hebben gehad.
+
+00:11:57.500 --> 00:11:59.340
+Wees voorzichtig met wie waar code mag uitvoeren.
+
+00:11:59.520 --> 00:12:04.280
+Het derde punt is dat wijzigingen in machtigingen tijd kosten en dit is de reden waarom mensen op zoek gaan naar een bak die er niet is.
+
+00:12:04.280 --> 00:12:09.900
+Escher cachet tokens ongeveer 24 uur, dus als je een roltoewijzing wijzigt, kan het uren duren voordat de wijziging daadwerkelijk van kracht wordt.
+
+00:12:10.020 --> 00:12:15.820
+Je kunt geen vernieuwing afdwingen, wat betekent dat een oplossing die je net hebt doorgevoerd mogelijk pas later zichtbaar wordt en dat is verwarrend als je niet weet dat die eraan komt.
+
+00:12:15.960 --> 00:12:18.200
+Ten vierde werken beheerde identiteiten niet tussen tenants.
+
+00:12:18.440 --> 00:12:22.860
+Ze werken niet in verschillende directories, dus u kunt er geen gebruiken om toegang te krijgen tot een resource in de tenant van iemand anders.
+
+00:12:23.000 --> 00:12:26.840
+En als u een abonnement naar een nieuwe directory verplaatst, worden de identiteiten niet meegenomen.
+
+00:12:27.020 --> 00:12:29.320
+U moet ze opnieuw aanmaken en opnieuw toegang verlenen.
+
+00:12:29.320 --> 00:12:30.800
+Let ten slotte op het opruimen.
+
+00:12:30.980 --> 00:12:36.600
+Het verwijderen van een beheerde identiteit verwijdert niet de bijbehorende roltoewijzingen, dus u ziet nog vermeldingen die aangeven dat de identiteit niet is gevonden.
+
+00:12:36.820 --> 00:12:38.540
+Deze moeten handmatig worden verwijderd.
+
+00:12:38.700 --> 00:12:44.440
+Het verwijderen van een identiteit maakt de tokens die al zijn uitgegeven ook niet direct ongeldig, omdat deze geldig blijven tot ze verlopen.
+
+00:12:44.660 --> 00:12:47.240
+Dat is meestal ongeveer een uur, maar hou er rekening mee.
+
+00:12:47.420 --> 00:12:49.400
+Er zijn ook nog een paar kleinere aandachtspunten.
+
+00:12:49.620 --> 00:12:55.740
+Beheerde identiteiten zijn niet beschikbaar voor apps die zijn geïmplementeerd in Azure Arc en het oude klassieke Azure Cloud Services platform ondersteunt ze helemaal niet.
+
+00:12:55.740 --> 00:13:00.540
+Laat u hierdoor echter niet afschrikken, want dit zijn details die u één keer leert en vervolgens in uw implementatieproces integreert.
+
+00:13:00.760 --> 00:13:03.040
+Bovendien zijn ze veel goedkoper dan een gelekte sleutel.
+
+00:13:03.200 --> 00:13:05.200
+Even een korte samenvatting en één vraag.
+
+00:13:05.200 --> 00:13:07.140
+Hier is het in een paar zinnen uitgelegd.
+
+00:13:07.240 --> 00:13:11.500
+Een beheerde identiteit vervangt een opgeslagen geheim door een identiteit die Azure voor u aanmaakt en beheert.
+
+00:13:11.640 --> 00:13:15.600
+U kiest voor het systeem toegewezen wanneer u wilt dat de identiteit aan één resource is gekoppeld en niet meer wordt gebruikt,
+
+00:13:15.740 --> 00:13:18.780
+en voor het gebruiker toegewezen wanneer u de identiteit wilt delen en afzonderlijk wilt beheren.
+
+00:13:18.780 --> 00:13:24.940
+U verleent toegang met een roltoewijzing en pas daarna vraagt uw app een lokaal eindpunt om een kortstondig token dat nooit wordt opgeslagen.
+
+00:13:25.160 --> 00:13:29.760
+Het belangrijkste om te onthouden is dat de echte winst zit in het verwijderen van het geheim, niet in het beter verbergen ervan.
+
+00:13:29.920 --> 00:13:33.700
+Er is dus niets dat kan uitlekken, niets dat kan worden vastgelegd met screenshots en niets dat u kunt vergeten te vernieuwen.
+
+00:13:33.860 --> 00:13:38.680
+Nu mijn vraag aan u, als uw app nooit meer een wachtwoord hoeft te bewaren, waar zou u zich dan als eerste geen zorgen meer over hoeven te maken?
+
+00:13:38.920 --> 00:13:41.580
+Wilt u meer Microsoft-onderwerpen zonder jargon uitgelegd krijgen?
+
+00:13:41.580 --> 00:13:45.400
+Abonneer u dan op M365FM en ik zie u in de volgende aflevering.

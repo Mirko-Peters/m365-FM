@@ -1,0 +1,607 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.940
+Benvenuti al podcast M365FM in cui esploriamo le persone, le idee, le tecnologie che stanno
+
+00:00:04.940 --> 00:00:08.360
+plasmando il futuro del lavoro. Probabilmente la tua app Azure ha una password scritta nelle
+
+00:00:08.360 --> 00:00:13.160
+impostazioni in questo momento. Ogni accesso al database, chiave API e segreto copiato in
+
+00:00:13.160 --> 00:00:17.560
+un file di configurazione è una chiave lasciata aperta e milioni di esse trapelano ogni anno.
+
+00:00:18.240 --> 00:00:20.920
+Microsoft ha creato un modo per consentire a quell'app di mostrare la propria identità
+
+00:00:20.920 --> 00:00:24.900
+senza alcuna credenziale archiviata. Si chiama identità gestita e funziona su macchine virtuali,
+
+00:00:24.900 --> 00:00:28.040
+servizi app, funzioni e un lungo elenco di altri servizi Azure.
+
+00:00:28.040 --> 00:00:34.200
+Benvenuti al podcast M365FM in cui esploriamo le persone, le idee e le tecnologie che stanno
+
+00:00:34.200 --> 00:00:39.200
+plasmando il futuro del lavoro. Oggi approfondiremo l'identità gestita di Azure e alla fine scoprirai
+
+00:00:39.200 --> 00:00:42.620
+come la tua app ottiene un token, come l'archivio delle chiavi si apre senza una password e le
+
+00:00:42.620 --> 00:00:47.240
+trappole che catturano i principi anni. Perché i segreti nel codice sono un problema. Inizia
+
+00:00:47.240 --> 00:00:51.400
+con la configurazione che mette nei guai quasi tutti. La tua app deve leggere da un database,
+
+00:00:51.400 --> 00:00:55.120
+copiare un file in un account di archiviazione o chiamare un altro servizio quindi deve dimostrare
+
+00:00:55.120 --> 00:00:58.720
+di essere la tua. Da qualche parte lungo il percorso, una password, una chiave o una stringa
+
+00:00:58.720 --> 00:01:03.040
+di connessione vengono create e consegnate all'app. Quel segreto solitamente finisce in un file di
+
+00:01:03.040 --> 00:01:06.620
+configurazione, in una variabile di ambiente o direttamente nel codice stesso. Funziona,
+
+00:01:06.680 --> 00:01:11.200
+per un po' nessuno ci pensa, poi ti morde. Un segreto nel tuo codice non rimane nel tuo codice.
+
+00:01:11.440 --> 00:01:15.000
+Viene inviato al controllo del codice sorgente e anche se lo elimini nel commit successivo rimane
+
+00:01:15.000 --> 00:01:19.340
+sepolto nella cronologia. Kit conserva tu. Lo stesso segreto viene catturato in una chat,
+
+00:01:19.340 --> 00:01:23.240
+incollato in un ticket o inserito in un'immagine di un contenitore per sbaglio. I ricercatori
+
+00:01:23.240 --> 00:01:27.240
+di sicurezza esaminano i repository di codice pubblici 24 ore su 24 alla ricerca di esattamente
+
+00:01:27.240 --> 00:01:30.980
+questo. È difficile ignorare la portata di questo. Il rapporto sullo stato della proliferazione
+
+00:01:30.980 --> 00:01:34.620
+dei segreti di GitHub ha rilevato che circa 29 milioni di nuovi segreti codificati sono
+
+00:01:34.620 --> 00:01:37.960
+stati inviati a GitHub pubblico in un solo anno, circa il 34 pubblico in un solo anno,
+
+00:01:38.060 --> 00:01:43.060
+circa il 3 anno precedente. Il team di sicurezza di GitHub ha contato 39 milioni di perdite di
+
+00:01:43.060 --> 00:01:47.060
+dati segreti. Nel 2024 uno studio accademico che ha esaminato oltre 80 milioni di file ha rilevato
+
+00:01:47.060 --> 00:01:50.200
+che fino a un terzo dei progetti era a rischio. Questo non è un piccolo e imbarazzante errore
+
+00:01:50.200 --> 00:01:54.660
+che commettono solo le persone disattente. La violazione di Capital One ha coinvolto credenziali
+
+00:01:54.660 --> 00:01:58.780
+Cloud Rubat e si è conclusa con un risarcimento di 190 milioni di dollari. Quindi la versione
+
+00:01:58.780 --> 00:02:03.120
+onesta della storia è che il segreto è il punto debole. Puoi spostarlo in un vault ed è meglio
+
+00:02:03.120 --> 00:02:06.840
+che lasciarlo nel codice ma è comunque un segreto da recuperare, archiviare e ruotare.
+
+00:02:07.700 --> 00:02:11.060
+Immagina un'app che non ha mai dovuto contenere una chiave e non ne ha mai avuta una da perdere,
+
+00:02:11.140 --> 00:02:15.940
+ecco cos'è, è in realtà un'identità gestita. E poiché l'identità gestita è un modo per una risorsa
+
+00:02:15.940 --> 00:02:19.780
+di accedere ad altri servizi senza una password. La attivi per qualcosa come una macchina
+
+00:02:19.780 --> 00:02:24.560
+virtuale o un'app web e Azure crea un'identità per essa. All'interno di Microsoft Entry ID,
+
+00:02:24.820 --> 00:02:29.000
+la stessa directory, che contiene i tuoi account utente. Da quel momento in poi quella risorsa
+
+00:02:29.000 --> 00:02:31.980
+è una vera identità nella directory e hai concesso l'accesso nello stesso modo in cui
+
+00:02:31.980 --> 00:02:35.340
+concederesti l'accesso a una persona. Microsoft descrive il vantaggio in termini semplici.
+
+00:02:35.840 --> 00:02:39.080
+Non devi gestire le credenziali e le credenziali non sono nemmeno accessibili per te.
+
+00:02:39.380 --> 00:02:42.300
+Quest'ultima parte è importante perché è un segreto che non puoi vedere, è un segreto che non puoi
+
+00:02:42.300 --> 00:02:46.120
+incollare accidentalmente in una chiave. Quindi il cambiamento è facile a dirsi grande nella pratica.
+
+00:02:46.640 --> 00:02:49.500
+Invece di avere un segreto e dimostrare che appartiene alla tua app, l'app diventa
+
+00:02:49.500 --> 00:02:53.780
+l'identità. L'accesso viene concesso all'identità, non è una chiave condivisa che chiunque potrebbe
+
+00:02:53.780 --> 00:02:58.760
+copiare. Alcune cose contano subito. Le identità gestite sono gratuite e funzionano con qualsiasi
+
+00:02:58.760 --> 00:03:03.420
+cosa accetti l'accesso Microsoft Entry. Dietro le quinte, Azure gestisce le credenziali per te e le
+
+00:03:03.420 --> 00:03:06.220
+ruote in base a una pianificazione, quindi non c'è nulla che tu debba ricordare o rinnovare.
+
+00:03:06.780 --> 00:03:10.040
+La stessa identità che legge un segreto può anche leggere una riga del database o trascinare un file
+
+00:03:10.040 --> 00:03:14.240
+nell'archivio in condizione che tu le abbia concesso il ruolo giusto. Una cosa che le persone confondono è che
+
+00:03:14.240 --> 00:03:18.000
+un'identità gestita non è la stessa cosa nella registrazione dell'app. La registrazione di un'app è
+
+00:03:18.000 --> 00:03:22.300
+composta da due parti nella directory, un oggetto applicazione e un'entità servizio, mentre un'identità
+
+00:03:22.300 --> 00:03:26.060
+gestita è solo un'entità servizio perché non c'è un'app da registrare. È semplicemente un'identità
+
+00:03:26.060 --> 00:03:29.820
+creata da Azure per la tua risorsa. Questo è il noccello della questione. La tua app ha un nome nella
+
+00:03:29.820 --> 00:03:33.800
+directory e può richiedere accesso utilizzando quel nome anziché una password. La domanda successiva è
+
+00:03:33.800 --> 00:03:36.720
+quale tipo di identità assegnare perché ce ne sono due e non sono intercambiabili.
+
+00:03:36.720 --> 00:03:41.220
+assegnata dal sistema assegnata da Azure. Azure offre due tipi di identità gestite e non
+
+00:03:41.220 --> 00:03:44.820
+indicano la maggior parte delle informazioni necessarie. Un'identità assegnata dal sistema
+
+00:03:44.820 --> 00:03:48.860
+viene creata come parte della risorsa stessa. L'attivi per una macchina virtuale o un'app.
+
+00:03:49.240 --> 00:03:54.740
+L'identità nasce e muore con essa. Elimina la risorsa e Azure elimina automaticamente l'identità
+
+00:03:54.740 --> 00:03:59.040
+per te. Il problema è che solo quella risorsa può usarla e il suo nome corrisponde sempre al nome
+
+00:03:59.040 --> 00:04:04.660
+della risorsa. Un'identità assegnata dall'utente funziona in modo diverso. La crei autonomamente come
+
+00:04:04.660 --> 00:04:09.600
+elemento autonomo in Azure e quindi la colleghi a una o più risorse. Ha una sua vita quindi non
+
+00:04:09.600 --> 00:04:12.700
+scompare. Quando scompare una risorsa non la elimini tu stesso. Quando hai finito di usarla
+
+00:04:12.700 --> 00:04:17.560
+ciò lascia aperta la questione di quale scegliere e Microsoft ha una chiara raccomandazione ovvero
+
+00:04:17.560 --> 00:04:21.600
+che le identità assegnate dall'utente sono più efficienti in più situazioni e sono il tipo consigliato
+
+00:04:21.600 --> 00:04:26.620
+per i servizi Microsoft. Il motivo è dovuto alla quantità di contabilità che crei. Immagina quattro
+
+00:04:26.620 --> 00:04:30.540
+macchine virtuali che devono tutte raggiungere due account di archiviazione. Se ogni macchina ha la
+
+00:04:30.540 --> 00:04:34.320
+propria identità assegnata dal sistema finisci per assegnare otto ruoli, uno per ogni
+
+00:04:34.320 --> 00:04:38.380
+macchina, su ogni account. Se tutte e quattro condividono una singola identità assegnata
+
+00:04:38.380 --> 00:04:42.340
+dall'utente ne crei due. Ottieni lo stesso accesso per un quarto del lavoro con molto
+
+00:04:42.340 --> 00:04:45.500
+meno tempo per tenere tracce di quando le persone se ne vanno e le macchine vengono ricostruite.
+
+00:04:45.580 --> 00:04:49.260
+Ci sono situazioni in cui l'assegnazione dall'utente è la scelta ovvia. Se aumenti e diminuisce
+
+00:04:49.260 --> 00:04:52.760
+rapidamente le risorse come negli ambienti di test di breve durata, le identità assegnate
+
+00:04:52.760 --> 00:04:55.600
+dal sistema possono accumularsi e raggiungere i limiti di frequenza e ad aggiungere inizi di
+
+00:04:55.600 --> 00:05:00.220
+frequenza. Un'identità assegnata all'utente è condivisa. Lo stesso vale per risorse identiche
+
+00:05:00.220 --> 00:05:03.800
+che necessitano delle stesse autorizzazioni e per i casi in cui è necessario che l'identità
+
+00:05:03.800 --> 00:05:08.020
+esista prima della risorsa in modo da poter concedere l'accesso in anticipo. L'assegnazione
+
+00:05:08.020 --> 00:05:11.820
+del sistema vince in due casi. Se i registri devono mostrare quale risorsa specifica ha
+
+00:05:11.820 --> 00:05:14.800
+eseguito un'operazione, l'assegnazione al sistema te lo fornisce perché ogni risorsa
+
+00:05:14.800 --> 00:05:18.260
+ha la propria identità. E se desideri che le autorizzazioni scompaiano nel momento in
+
+00:05:18.260 --> 00:05:21.920
+cui la risorsa viene eliminata, l'assegnazione del sistema se ne occupa per te. Non devi nemmeno
+
+00:05:21.920 --> 00:05:26.060
+scegliere per sé. Una singola risorsa può contenere sia un'identità assegnata dal sistema,
+
+00:05:26.220 --> 00:05:29.720
+sia una o più identità assegnate dall'utente contemporaneamente, il che è utile quando
+
+00:05:29.720 --> 00:05:34.100
+si desidera un'identità condivisa per i lavori comuni e una privata per quelli sensibili.
+
+00:05:34.620 --> 00:05:37.880
+Quindi la regola pratica è iniziare con un'identità assegnata dall'utente, a meno
+
+00:05:37.880 --> 00:05:40.860
+che non si abbia una ragione specifica per volere che l'identità vi muoia con una singola
+
+00:05:40.860 --> 00:05:45.440
+risorsa. Come la tua app ottiere un token. Un'identità non fa nulla finché la tua app
+
+00:05:45.440 --> 00:05:48.960
+non la utilizza e il suo funzionamento è una particolarità che sorprende quasi tutti.
+
+00:05:49.660 --> 00:05:53.880
+Ci sono quattro passaggi e vale la pena di dirli ad altavoce. Innanzitutto crei l'identità
+
+00:05:53.880 --> 00:05:58.000
+assegnata dal sistema o dall'utente e in secondo luogo se assegnata dall'utente la colleghi
+
+00:05:58.000 --> 00:06:01.580
+alla risorsa che ne ha bisogno come un'app web o una macchina virtuale. Quindi arrivano
+
+00:06:01.580 --> 00:06:04.840
+gli ultimi due passaggi. Terzo concedi a quell'identità l'accesso a qualsiasi cosa debba
+
+00:06:04.840 --> 00:06:09.280
+raggiungere, ne parleremo tra un momento. Quarto la tua app usa l'identità dal codice
+
+00:06:09.280 --> 00:06:14.520
+e questo passaggio è quello che conta perché non contiene alcuna password. La tua app chiede
+
+00:06:14.520 --> 00:06:17.900
+un token a un endpoint locale e la piattaforma risponde in base a dove hai in esecuzione il
+
+00:06:17.900 --> 00:06:22.280
+codice. In una macchina virtuale tale endpoint è il servizio metadati stanza di Azure che si
+
+00:06:22.280 --> 00:06:30.320
+trova a un indirizzo speciale 169.154. Tale indirizzo è raggiungibile solo dall'interno
+
+00:06:30.320 --> 00:06:33.600
+della risorsa e alla richiesta deve includere un'intestazione di metadati che consenta di
+
+00:06:33.600 --> 00:06:38.040
+bloccare le richieste contraffate. In App Service e funzioni di Azure l'idea è la stessa ma
+
+00:06:38.040 --> 00:06:43.880
+l'indirizzo è diverso. Azure fornisce all'app un endpoint token locale tramite un paio di variabili
+
+00:06:43.880 --> 00:06:48.600
+di ambiente e l'app lo chiama. L'indirizzo cambia ma l'idea no è che in entrambi i casi l'app
+
+00:06:48.600 --> 00:06:52.400
+non vede mai una password. In entrambi i casi l'app invia una richiesta indicando il servizio
+
+00:06:52.400 --> 00:06:56.420
+che desidera raggiungere e Azure risponde con un token. Tale token è un token di tipo
+
+00:06:56.420 --> 00:06:59.520
+bearer il che significa semplicemente che chiunque lo detenga può utilizzarlo e scade
+
+00:06:59.520 --> 00:07:05.000
+dopo circa un'ora. L'esempio di Microsoft mostra una durata di circa 3600 secondi. La maggior
+
+00:07:05.000 --> 00:07:08.100
+parte dei sviluppatori non tocca a me nulla di tutto ciò ma da me. Utilizzano una libreria
+
+00:07:08.100 --> 00:07:12.380
+come la libreria Agile Identity o la libreria Microsoft Authentication che gestisce la richiesta,
+
+00:07:12.560 --> 00:07:16.840
+il token e l'aggiornamento per loro. Lo sviluppatore scrive una riga di codice che dice di utilizzare
+
+00:07:16.840 --> 00:07:21.160
+l'identità e il plumbing scompare. La parte che cogli le persone di sorpresa è che dietro
+
+00:07:21.160 --> 00:07:25.520
+tutto questo c'è una credenziale e non la vedi mai. Azure la gestisce come un certificato
+
+00:07:25.520 --> 00:07:30.700
+e scade ogni 90 giorni e viene rinnovata dopo 45. Non la memorizzi, non la copi e non
+
+00:07:30.700 --> 00:07:35.580
+la ruoti. Ecco perché è importante concedere l'accesso con le assegnazioni di ruolo. Ottenere
+
+00:07:35.580 --> 00:07:40.580
+un token dimostra chi è la tua app ma non decide cosa può fare. Questo è il compito di un'assegnazione
+
+00:07:40.580 --> 00:07:43.900
+di ruolo ed è il passaggio che i principianti saltano più spesso. Consideralo come diviso in due
+
+00:07:43.900 --> 00:07:48.220
+app. Il token è l'ID dell'app e l'assegnazione del ruolo è il permesso. Prendi l'identità
+
+00:07:48.220 --> 00:07:51.660
+e le assegni un ruolo su una risorsa specifica come lettore su un account di archiviazione
+
+00:07:51.660 --> 00:07:55.320
+o un ruolo segreti su un key vault. Scegli anche l'ambito in modo che il ruolo possa essere
+
+00:07:55.320 --> 00:07:58.940
+applicato a una singola risorsa, a un intero gruppo di risorse o a un intero abbonamento.
+
+00:07:59.640 --> 00:08:03.760
+Senza quel permesso l'app può presentarsi con un ID perfetto e comunque essere respinta.
+
+00:08:04.360 --> 00:08:07.980
+È qui che molte persone rimangono bloccate perché abilitano l'identità gestita, eseguono
+
+00:08:07.980 --> 00:08:12.000
+il codice e vedono che non funziona. Non c'è nulla di rotta. L'identità semplicemente non ha ancora
+
+00:08:12.000 --> 00:08:15.880
+l'accesso, quindi Azure nega la richiesta. Quando concedi quell'accesso assegna il ruolo più piccolo
+
+00:08:15.880 --> 00:08:19.560
+che svolge il lavoro. Microsoft è schietta su questo. Se la tua app deve solo leggere da un
+
+00:08:19.560 --> 00:08:23.540
+account di archiviazione, non concedere anche l'accesso in scrittura. E qualunque cosa tu faccia,
+
+00:08:23.640 --> 00:08:27.680
+non rendere l'identità un contributore su un intero abbonamento perché ogni autorizzazione
+
+00:08:27.680 --> 00:08:32.280
+aggiuntiva aumenta il danno se quell'identità dovesse mai essere compromessa. Gli esperti di
+
+00:08:32.280 --> 00:08:36.160
+sicurezza lo chiamano raggio di esplosione l'obiettivo e mantenerlo piccolo. La buona notizia è che si tratta
+
+00:08:36.160 --> 00:08:39.960
+principalmente di un lavoro di tipo punteclin. Nel portale di Azure apri le risorse di destinazione,
+
+00:08:39.960 --> 00:08:42.880
+aggiungi un'assegnazione di ruolo e scegli l'identità che hai creato senza bisogno di
+
+00:08:42.880 --> 00:08:47.440
+codice. In questo modo il modello rimane coerente. Crea l'identità, assegnano un ruolo e solo dopo
+
+00:08:47.440 --> 00:08:51.040
+consenti alla tua app di utilizzarlo. Il token viene prima e l'autorizzazione dopo.
+
+00:08:52.380 --> 00:08:56.260
+Raggiungere Kivolt senza una password. L'esempio che fa scattare l'operazione per la maggior parte
+
+00:08:56.260 --> 00:08:59.860
+delle persone è Azure Kivolt. Kivolt è il luogo in cui i team conservano i propri segreti,
+
+00:08:59.940 --> 00:09:04.440
+chiavi e certificati. Il modello usuale è seguente. Memorizzi la password e il database nell'archivio,
+
+00:09:04.580 --> 00:09:08.140
+il che è intelligente ma poi la tua app ha bisogno di una password per accedere all'archivio. Hai risolto
+
+00:09:08.140 --> 00:09:11.880
+un problema e ne hai creato una copia più piccola e ora c'è un segreto che protegge i tuoi segreti.
+
+00:09:12.160 --> 00:09:16.700
+Un'identità gestita interrompe questo ciclo. La tua app richiede un token per Kivolt e poiché
+
+00:09:16.700 --> 00:09:20.680
+hai assegnato all'identità un ruolo su tale Volt può leggere direttamente il segreto. Non ci sono
+
+00:09:20.680 --> 00:09:24.700
+password, stringhe di connessione, nulla archiviato nelle impostazioni dell'app. C'è un dettaglio che
+
+00:09:24.700 --> 00:09:28.680
+fa inciampare le persone e merita di essere ripetuto. Un token valido da solo non è sufficiente.
+
+00:09:29.380 --> 00:09:33.140
+Microsoft afferma chiaramente che Kivolt rifiuta le tue chiamate anche quando utilizzi un token
+
+00:09:33.140 --> 00:09:37.860
+valido se l'identità non è stato concesso l'accesso a tale Volt. Quindi il token e l'assegnazione del ruolo
+
+00:09:37.860 --> 00:09:42.360
+devono coincide. E se non ricordi nient'altro sull'accesso ricordatelo. Una volta che sono
+
+00:09:42.360 --> 00:09:45.760
+allineati l'app legge il suo segreto e continua la soggiornata e non ci sono credenziari che qualcuno
+
+00:09:45.760 --> 00:09:49.820
+possa divulgare. Un nuovo sviluppatore nel tuo team non riceve mai la password del database perché la
+
+00:09:49.820 --> 00:09:53.400
+password non è mai stata memorizzata su un laptop per cominciare. Questo è il momento in cui l'intera
+
+00:09:53.400 --> 00:09:57.560
+idea smette di essere astratta quando funzionano le identità gestite. A questo punto potresti
+
+00:09:57.560 --> 00:10:01.380
+chiederti se questo funziona solo per alcune configurazioni restrime. Non è così perché l'elenco dei servizi
+
+00:10:01.380 --> 00:10:06.500
+che supportano l'identità gestita è lungo. L'elenco di Microsoft include Azure App Service e Azure Functions,
+
+00:10:06.500 --> 00:10:11.320
+macchine virtuali e set di scalabilità di macchine virtuali e Azure Kubernetes. Copre anche app
+
+00:10:11.320 --> 00:10:16.740
+contenitori e istanze contenitore, app logiche, data factory, hub eventi, bus di servizio, Azure SQL
+
+00:10:16.740 --> 00:10:22.080
+e account di archiviazione insieme a molti altri. Se esegui quasi tutto su Azure è probabile che possa
+
+00:10:22.080 --> 00:10:26.740
+supportare un'identità gestita. A regola la base dell'elenco è semplice. Le identità gestite
+
+00:10:26.740 --> 00:10:30.700
+funzionano con servizi che accettano l'accesso a Microsoft entra e, man mano che sempre più servizi lo
+
+00:10:30.700 --> 00:10:34.540
+adottano, l'elenco continua a crescere. Quindi controlla la documentazione corrente per qualsiasi cosa
+
+00:10:34.540 --> 00:10:39.020
+c'è un vantaggio qui che spesso i principianti non notano, ovvero che va oltre il raggiungimento
+
+00:10:39.020 --> 00:10:43.240
+dei servizi Microsoft. Anche la tua applicazione può essere l'obiettivo, purché accetti i token
+
+00:10:43.240 --> 00:10:47.800
+Microsoft entra. Ciò significa che la tua app interna può fidarsi di un'identità gestita allo
+
+00:10:47.800 --> 00:10:50.820
+stesso modo in cui si fiderebbe di un accesso utente senza che tu debba creare un sistema di
+
+00:10:50.820 --> 00:10:55.580
+password. Significa anche che non devi distribuire password condivise ad altri team, il che è un
+
+00:10:55.580 --> 00:11:00.540
+segreto in meno che circola nella tua organizzazione. Quindi la portata è ampia. Macchine virtuali,
+
+00:11:00.540 --> 00:11:05.260
+app web, funzioni, container e i servizi dati dietro di essi possono tutti utilizzarlo, motivo
+
+00:11:05.260 --> 00:11:08.860
+per cui è diventato la risposta predefinita su come le app cloud dovrebbero dimostrare la propria
+
+00:11:08.860 --> 00:11:14.200
+identità. Insì, di cui prestare attenzione. Niente è privo di compromessi, le identità gestite hanno
+
+00:11:14.200 --> 00:11:18.440
+alcuni aspetti negativi che vale la pena conoscere prima di affidarsi a loro. Il primo è che il limite
+
+00:11:18.440 --> 00:11:23.200
+di sicurezza è la risorsa stessa. Nelle parole di Microsoft, qualsiasi codice in esecuzione su una
+
+00:11:23.200 --> 00:11:27.140
+macchina virtuale può richiedere token per qualsiasi identità gestita su tale macchina. Quindi se qualcuno
+
+00:11:27.140 --> 00:11:30.200
+può eseguire il proprio codice sulla tua risorsa, può agire come identità con tutte le relative
+
+00:11:30.200 --> 00:11:34.220
+autorizzazioni. Non è esattamente un difetto alla progettazione, ma significa che l'identità è
+
+00:11:34.220 --> 00:11:37.880
+sicura solo quanto la risorsa su cui risiede. Ciò porta direttamente alla seconda trappola,
+
+00:11:37.980 --> 00:11:41.420
+ovvero il percorso di scaletta. Se consenti a qualcuno di eseguire codice su una risorsa con
+
+00:11:41.420 --> 00:11:44.800
+un'identità gestita, gli ha effettivamente consegnato tutto ciò che quell'identità può
+
+00:11:44.800 --> 00:11:49.260
+raggiungere. Microsoft fornisce un esempio chiaro. Un'identità gestita con accesso in lettura e
+
+00:11:49.260 --> 00:11:52.840
+scrittura a un account di archiviazione è associata a un'app per la logica e ora chiunque possa
+
+00:11:52.840 --> 00:11:56.320
+eseguire codice in tale app per la logica può leggere e scrivere tale account di archiviazione
+
+00:11:56.320 --> 00:11:59.700
+anche se non abbiamo mai avuto accesso. Poi attenzione a chi può eseguire codice. La terza
+
+00:11:59.700 --> 00:12:02.540
+cosa è che le modifiche e le autorizzazioni richiedono tempo e questa è quella che spinge
+
+00:12:02.540 --> 00:12:06.680
+le persone a cercare un bug che non c'è. Azure memorizza nella cassa i token per circa 24 ore,
+
+00:12:06.760 --> 00:12:09.360
+quindi se modifica un'assegnazione di ruolo. Potrebbero volerci ore prima che la modifica
+
+00:12:09.360 --> 00:12:12.580
+abbia effettivamente effetto. Non puoi forzare un aggiornamento, il che significa che una correzione
+
+00:12:12.580 --> 00:12:15.600
+appena apportata potrebbe non essere visualizzata fino a un secondo momento e ciò crea confusione
+
+00:12:15.600 --> 00:12:19.400
+se non sai che rivela. Quarto, l'identità gestita e non attraversano i te. Non funzionano tra directory
+
+00:12:19.400 --> 00:12:23.120
+diverse, quindi non puoi usarne una per aggiungere una risorsa nel tenant di qualcun altro. E se
+
+00:12:23.120 --> 00:12:27.280
+esposti una sottoscrizione a una nuova directory, le identità non vengono fornite con essa. Devi
+
+00:12:27.280 --> 00:12:31.840
+ricrearle e concedere di nuovo l'accesso. Infine, osserva la polizia. L'eliminazione di un'identità
+
+00:12:31.840 --> 00:12:35.640
+gestita non elimina le relative assegnazioni di ruolo, quindi vedrai voci residue che indicano
+
+00:12:35.640 --> 00:12:39.760
+che l'identità non è stata trovata e che devono essere rimosse manualmente. L'eliminazione di un'identità
+
+00:12:39.760 --> 00:12:43.720
+non elimina immediatamente nemmeno i token che ha già distribuito perché rimangono validi fino alla
+
+00:12:43.720 --> 00:12:48.600
+scadenza. Tale finestra temporale in genere è di circa un'ora, ma tiene la mente. Ci sono anche un paio di piccoli
+
+00:12:48.600 --> 00:12:52.620
+inconvenienti. Le identità gestite non sono disponibili, però le app distribuite in Azure Arc
+
+00:12:52.620 --> 00:12:56.500
+e la vecchia piattaforma classica di Azure Cloud Services non le sopporta affatto. Niente di tutto
+
+00:12:56.500 --> 00:13:00.040
+ciò dovrebbe spaventarti perché questi sono dettagli che impari una volta e poi integri nel modo in cui
+
+00:13:00.040 --> 00:13:04.620
+esegui la distribuzione. Sono molto più economici di una chiave trapelata. Rapido ripilo una domanda.
+
+00:13:05.420 --> 00:13:09.980
+Ecco il concetto in poche frasi. Un'identità gestita sostituisce un segreto archiviato con un'identità
+
+00:13:09.980 --> 00:13:14.960
+che Azure crea e gestisce per te. Scegli l'assegnazione del sistema quando vuoi che l'identità duri e scompaia
+
+00:13:14.960 --> 00:13:18.340
+con una risorsa e l'assegnazione dell'utente quando vuoi condividerla e gestirla separatamente.
+
+00:13:19.000 --> 00:13:22.740
+Concedi l'accesso con un'assegnazione di ruolo e solo allora la tua app chiede un endpoint locale
+
+00:13:22.740 --> 00:13:26.700
+a un token di breve durata che non archivia mai. L'unica idea che vale la pena ricordare è che
+
+00:13:26.700 --> 00:13:29.660
+il vero vantaggio è rimuovere il segreto, non nasconderlo meglio in modo che non ci sia nulla
+
+00:13:29.660 --> 00:13:32.720
+da trapelare, non ci sia nulla da trapelare, nulla da catturare con uno screenshot e nulla da
+
+00:13:32.720 --> 00:13:36.480
+dimenticare di ruotare. Ora la mia domanda è per te. Se la tua app non dovesse mai più contenere una
+
+00:13:36.480 --> 00:13:39.900
+password, qual è la prima cosa di cui smetteresti di preoccuparti? Se vuoi che altri argomenti
+
+00:13:39.900 --> 00:13:44.140
+Microsoft vengano spiegati senza gergo tecnico, iscriviti a M365FM. Ci vediamo al prossimo.
