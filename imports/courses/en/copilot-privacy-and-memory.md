@@ -281,7 +281,7 @@ A German manufacturer with 3,000 users plans a Copilot rollout. The works counci
 - **Memory** is in preview and available to Copilot Chat users with and without a Microsoft 365 Copilot license [3]. Features and controls may change.
 - **Web search controls** require the Cloud Policy service for Microsoft 365 [2].
 - **DLP for prompts** with sensitive information types is in preview and rolling out [9]. Licensing for DLP and DSPM for AI follows the Microsoft 365 service descriptions; Microsoft's DLP page does not name a specific plan [9].
-- **Recall** needs a Copilot+ PC and Windows Hello [10].
+- **Recall** needs a Copilot+ PC and Windows Hello [10]. Microsoft announced its general availability on Copilot+ PCs on April 25, 2025, but still calls it "Recall (preview)" there and in its admin docs [12][13].
 - **Anthropic models** are excluded from the EU Data Boundary [1][7].
 
 ## FAQ
@@ -347,13 +347,15 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 9. Learn about the Microsoft 365 Copilot policy location (DLP; last updated November 10, 2026). Microsoft Learn (Purview). https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about (S)
 10. Privacy and control over your Recall experience. Microsoft Support. https://support.microsoft.com/windows/privacy-and-control-over-your-recall-experience-d404f672-7647-41e5-886c-a3c59680af15 (S)
 11. What is Microsoft Copilot? Copilot overview with license comparison (last updated November 30, 2026). Microsoft Learn. https://learn.microsoft.com/copilot/plan/copilot-overview (S)
+12. Copilot+ PCs are the most performant Windows PCs ever built, now with more AI features that empower you every day (April 25, 2025). Windows Experience Blog. https://blogs.windows.com/windowsexperience/2025/04/25/copilot-pcs-are-the-most-performant-windows-pcs-ever-built-now-with-more-ai-features-that-empower-you-every-day/ (S)
+13. Manage Recall (last updated December 10, 2025). Microsoft Learn (Windows). https://learn.microsoft.com/en-us/windows/client-management/manage-recall (S)
 
 # Editorial notes
 
 - Course: Copilot Productivity Professional (`copilot-productivity-professional`), unit 17 "Privacy and memory". Videos: 8XWScLBDfO4 (privacy risks for admins; "free in Outlook, Word ..." put into context, link to unit 1), hbBc_Y-7Axo (memory vs. Recall; three outdated claims flagged: "only what you tell it", audit trail via Purview, sensitive category filter not verifiable; Vision segment out of scope).
 - Boundary to unit 10: oversharing cleanup (DAG reports, RCD, RSS) only linked. Boundary to unit 18: agent controls only linked. DLP appears here only for prompts and labeled files.
 - Practical guidance without a source is our recommendation and worded as such: three-question table, five-minute check, decision table recommendations, works council example (illustrative company).
-- Volatile: memory preview and controls [3][4][6], web search policy options [2], Anthropic defaults and EUDB exclusion [7], DLP prompt preview [9], Recall preview [10].
+- Volatile: memory preview and controls [3][4][6], web search policy options [2], Anthropic defaults and EUDB exclusion [7], DLP prompt preview [9], Recall label ("Recall (preview)" despite the April 2025 GA announcement) [12][13].
 
 ## Review log
 
@@ -378,3 +380,8 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Expert fix: Windows Recall is no longer described as preview in the limits list (released on Copilot+ PCs in 2025); the editorial "volatile" note still asks for a recheck against the Windows docs.
 - Smoothed the admin-control sentence on memory. Meta title 50, description 143; FAQ 7; course page linked 2x.
 - Word count (`wc -w`, H1 to end of conclusion): 4501.
+
+### Recall status alignment 2026-12-04
+
+- Settled during the Round A fact check of the Data Security and Compliance Professional unit 17 article: Microsoft announced general availability of Recall on Copilot+ PCs on April 25, 2025 [12], but that post and the Manage Recall page (last updated December 10, 2025) [13] still call it "Recall (preview)". The limits list now says both, in the same words as the unit 17 article `windows-recall-vs-copilot-memory`. Sources [12] and [13] opened today.
+

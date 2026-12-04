@@ -1,7 +1,7 @@
 # Video-Vorbereitungskurse (m365.fm)
 
 Auftrag Mirko (04.12.2026): Jede YouTube-Kurs-Playlist von @m365-show mit mindestens 30 Sticky-Man-Videos (keine Podcast-Folgen) bekommt auf m365.fm
-einen eigenen Vorbereitungskurs mit **mindestens 20 Lerneinheiten** (je 2-3 Videos), **zwei großen Lernartikeln** (je 9.000+ Wörter, Einheiten 1-10 und 11-20, die Videos jeder Einheit stehen eingebettet unter ihrer Überschrift „Unit N: …“), Abschlusstest und eigenem Certopus-Zertifikat (Mirko 04.12.2026). Kurs- und Zertifikatsnamen enthalten **keine** Prüfungscodes
+einen eigenen Vorbereitungskurs mit **mindestens 20 Lerneinheiten** (je 2-3 Videos), **einem eigenen Lernartikel je Lerneinheit** (20 je Kurs, je etwa 4.000 Wörter, zwei Prüfrunden; die Videos der Einheit stehen vor der ersten H2, Mirko 04.12.2026), Abschlusstest und eigenem Certopus-Zertifikat (Mirko 04.12.2026). Kurs- und Zertifikatsnamen enthalten **keine** Prüfungscodes
 (AZ-104, AB-730 …) und keinen Bezug auf Microsoft-Zertifizierungen. Kurse wachsen mit: jeden Dienstag kommen neue passende Videos dazu.
 
 ## Bausteine
@@ -18,7 +18,7 @@ einen eigenen Vorbereitungskurs mit **mindestens 20 Lerneinheiten** (je 2-3 Vide
 ## Neuer Kurs (Reihenfolge)
 
 1. Namen vorschlagen, Mirkos OK abwarten. Eintrag in `data/courses.json` mit mindestens 20 Lerneinheiten (zuerst `"hold": true`).
-2. Zwei Lernartikel schreiben (H2 „Unit N: <Titel>“ je Einheit, keine YouTube-Linklisten) und mehrfach prüfen lassen (Faktencheck, Kritik/SEO, Fachexperte); `guides` mit Slug und Einheitenbereich.
+2. Je Lerneinheit einen Lernartikel schreiben (keine YouTube-Linklisten) und in zwei Runden prüfen lassen (Faktencheck; Kritik/SEO/Fachexperte); `guides` mit Slug und `units: [n, n]`.
 3. Certopus (Browser 1): Event eines bestehenden Kurses duplizieren (Vorlage nutzt `{credential.eventName}` und `{Name}`), Beschreibung, Skills,
    Fußzeile der Vorlage und Zertifikats-E-Mail anpassen. IDs mit `certopus-ids.yml` (Event-ID eingeben) auslesen, Eintrag in `CERTOPUS_PATHS`.
 4. `hold` entfernen, PR. Nach dem Merge: `course-quiz.yml` mode=run courses=<id> (Kosten im Log, Obergrenze `COURSE_QUIZ_RUN_EUR`), dann Seitenbau.
@@ -33,3 +33,5 @@ einen eigenen Vorbereitungskurs mit **mindestens 20 Lerneinheiten** (je 2-3 Vide
 | ai-agent-engineering-professional | PLPMCiKptJcew | e8881260-efca-11f1-b304-df6a044b1d6e | Completion e887eb50-efca-11f1-b304-df6a044b1d6e |
 | ai-transformation-leader | PLFr3WefRC-gA | 15e5bae0-efcc-11f1-8f6f-17f18921336f | Completion 15e593d0-efcc-11f1-8f6f-17f18921336f |
 | power-platform-foundations | PLUcGdcjAi6Nc | b92b1011-efcc-11f1-b56c-99c288806efa | Completion b92b1010-efcc-11f1-b56c-99c288806efa |
+| data-security-compliance-professional | PLZudZoZ18_1g | ee6e4181-f002-11f1-8403-c17d89be87a6 | Completion ee6e4180-f002-11f1-8403-c17d89be87a6 |
+| power-platform-developer-advanced | PLFQaliR4Zxfo | fa3f2881-f002-11f1-8403-c17d89be87a6 | Completion fa3f2880-f002-11f1-8403-c17d89be87a6 |
