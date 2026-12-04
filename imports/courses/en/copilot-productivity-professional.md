@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Meta title | How to Use Microsoft 365 Copilot: Prompts, Apps, Agents (55 characters; alternative: "Microsoft 365 Copilot Guide: From Prompts to Agents", 51 characters) |
-| Meta description | How to use Microsoft 365 Copilot at work: licenses, prompts, Teams, Pages, Notebooks, agents, Cowork, MCP, privacy and rollout, with templates. Free course. (156 characters) |
-| Slug | `/en/learn/how-to-use-microsoft-365-copilot/` (proposal; full URL: https://www.m365.fm/en/learn/how-to-use-microsoft-365-copilot/). The repo has no route for course pages yet. If the course gets its own route, use `/en/courses/copilot-productivity-professional/` for the course page and keep this guide at the `/learn/` slug, linked from the course page. Editor decision |
+| Meta description | How to use Microsoft 365 Copilot at work: which license you need, prompt templates, Teams, Pages, agents, Cowork, privacy and rollout. Free course guide. (153 characters) |
+| Slug | `/learn/course/copilot-productivity-professional/how-to-use-microsoft-365-copilot/` (published URL: https://www.m365.fm/learn/course/copilot-productivity-professional/how-to-use-microsoft-365-copilot/; English only). Course page: https://www.m365.fm/learn/course/copilot-productivity-professional/ |
 | Main keyword | how to use Microsoft 365 Copilot (variants: Microsoft 365 Copilot guide, how to use Copilot at work, Microsoft 365 Copilot tutorial) |
 | Secondary keywords | Microsoft 365 Copilot, Copilot Chat vs Microsoft 365 Copilot, Microsoft 365 Copilot license, Copilot prompts, Copilot prompt examples, Copilot in Teams meetings, Copilot in Outlook, Copilot Pages, Copilot Notebooks, Researcher agent, Analyst agent, Copilot agents, Agent Builder, Copilot Studio, SharePoint agents, Copilot connectors, Fabric data agent, Copilot Cowork, Autopilot (formerly Scout), Model Context Protocol (MCP), Copilot memory, Copilot privacy, Copilot oversharing, Agent 365, Copilot ROI, Copilot adoption, Copilot rollout plan, Copilot training |
 | Search intent | Informational and practical ("how do I use it, what can it do, what do I need"). Secondary: commercial investigation (which license, is it worth it) and training intent (free course, certificate). Audience: knowledge workers who just got Copilot, team leads, Copilot champions, and Microsoft 365 admins who prepare a rollout |
-| Target word count | 9,000 to 12,000 words (longest English competitor found on google.com: about 3,000 words). Actual H1 to end of "Conclusion and first steps" incl. tables, glossary and FAQ (`wc -w`): 11,901 |
+| Target word count | 9,000 to 12,000 words (longest English competitor found on google.com: about 3,000 words). Actual H1 to end of "Conclusion and first steps" incl. tables, glossary and FAQ (`wc -w`): 11,987 (after round 3; fact check 11,990; first draft 11,901) |
 | Language version | US English (`en-US`). New article, no German version yet: self-referencing canonical, no hreflang pair |
 
 # Competitive analysis (google.com SERP, December 2026)
@@ -37,7 +37,7 @@ Analyzed on December 4, 2026: English results for "how to use Microsoft 365 Copi
 
 *Updated: December 2026 · Reading time: about 45 minutes (quick start: short answer, "Key takeaways" and the prompt templates)*
 
-> **Short answer:** To use Microsoft 365 Copilot, sign in with your work account, open Copilot in the Microsoft Copilot app, Outlook, Teams, Word, Excel or PowerPoint, and describe the outcome you want with a goal, context, sources and expectations. Check every answer against its sources. What Copilot can read depends on your license and your permissions [1][4][13].
+> **Short answer:** To use Microsoft 365 Copilot, sign in with your work account, open Copilot in the Microsoft Copilot app, Outlook, Teams, Word, Excel or PowerPoint, and describe the outcome you want with a goal, context, sources and expectations. Check every answer against its sources. Copilot Chat is included with eligible Microsoft 365 plans. Copilot that reads your own mail, files and meetings needs the paid add-on license. Even then, it only sees what your permissions allow [1][4][13].
 
 > **Key takeaways**
 > - There are three license experiences. Copilot Chat (Basic) is included with eligible Microsoft 365 plans and mainly uses web data. Microsoft 365 Copilot (Basic) adds Copilot inside Word, Excel, PowerPoint and OneNote. Only the paid Microsoft 365 Copilot (Premium) reaches your mail, files, chats and meetings automatically through Microsoft Graph and Work IQ [1].
@@ -48,7 +48,7 @@ Analyzed on December 4, 2026: English results for "how to use Microsoft 365 Copi
 > - Cowork (generally available since June 16, 2026) carries out multi-step work and asks before sensitive actions. Autopilot, previously called Scout, is an always-on agent in preview. Both are billed by usage with Copilot Credits [7][9][10].
 > - Measure value with real workflows and outcomes, not with license counts [48][49].
 
-> **About the course:** This guide is the written companion to **Copilot Productivity Professional**, a free video course on m365.fm. It has 49 short "Sticky Man" explainer videos in ten modules, a final test and a certificate from M365.FM. The course is our own program. It is not a Microsoft certification and is not affiliated with a Microsoft exam.
+> **About the course:** This guide is the written companion to **[Copilot Productivity Professional](https://www.m365.fm/learn/course/copilot-productivity-professional/)**, a free video course on m365.fm. It has 49 short "Sticky Man" explainer videos in ten modules, a final test and a certificate from M365.FM. The course is our own program. It is not a Microsoft certification and is not affiliated with a Microsoft exam.
 
 ## Table of contents
 
@@ -84,7 +84,7 @@ The name "Copilot" covers several products. For a work or school account, Micros
 | What you pay | Included with eligible Microsoft 365 licenses | No add-on license | Microsoft 365 Copilot add-on license |
 | Data Copilot uses | Web data; your work content only when you provide it in the prompt | Web data; your work content only when you provide it | Web data and work data through Microsoft Graph and Work IQ, retrieved automatically |
 | Copilot in Word, Excel, PowerPoint, OneNote | No | Yes, without the full experience | Full experience |
-| Agents | Agents that use web data; pay-as-you-go agents for work data | Same as Copilot Chat (Basic) | Agents that use web and work data |
+| Agents | Declarative agents grounded in instructions and public websites; other agents pay-as-you-go | Agents that use web data; pay-as-you-go agents for work data | Agents that use web and work data |
 | Admin controls | Basic usage management and reporting | Basic usage management and reporting | Advanced management controls and analytics |
 
 Some features in every column are subject to fair use limits [1]. The fourth column in Microsoft's table covers usage-based billing: with the add-on license and usage-based billing turned on, people get Copilot Cowork, Copilot Code and Autopilot, billed by consumption [1].
@@ -100,8 +100,8 @@ Microsoft's US price page lists [3]:
 | Offer | Price (US, per user per month) | Conditions |
 |---|---|---|
 | Microsoft 365 Copilot (enterprise) | $30.00 paid yearly, or $31.50 paid monthly | Annual commitment; a qualifying Microsoft 365 plan is required |
-| Microsoft 365 Copilot Business | $18.00 paid yearly (list price $21.00) | Up to 300 users; discount offered July 1 to December 31, 2026, first year only |
-| Microsoft 365 Copilot Chat | Included | Entra account users with an eligible Microsoft 365 subscription; agents are metered and need an Azure subscription |
+| Microsoft 365 Copilot Business | $18.00 paid yearly or $18.90 paid monthly (list price from $21.00) | Up to 300 users; discount offered July 1 to December 31, 2026, first year only |
+| Microsoft 365 Copilot Chat | Included | No additional cost for Microsoft Entra account users; metered agents need an Azure subscription |
 
 Prices change and differ by country. Confirm eligibility in the Product Terms before purchase [2].
 
@@ -113,7 +113,7 @@ Prices change and differ by country. Confirm eligibility in the Product Terms be
 4. **The language model writes the response**, grounded in what was retrieved, and adds citations where it used sources.
 5. **You review and decide.** Microsoft's application card for Copilot states plainly that AI "could potentially generate nonsensical content or fabricate content that might sound reasonable but is factually inaccurate," even when grounded in business data [6].
 
-Two facts reassure most users. Copilot "only surfaces organizational data to which individual users have at least view permissions," and prompts, responses and Graph data "aren't used to train foundation LLMs" [4]. Module 9 covers what this does and does not protect.
+Module 9 covers what Microsoft promises about permissions and training data, and where those promises end.
 
 ### Which model is Copilot using?
 
@@ -130,14 +130,14 @@ In 2026 Microsoft split Copilot into layers that differ in how much work they do
 | **Code** | Builds small apps, dashboards and trackers from a description [7][11] | You | Usage-based [11] | Frontier program [11] |
 | **Autopilot** (previously Scout) | An always-on agent that works under its own identity and acts without being prompted each time [8] | Runs continuously toward goals you set | Usage-based [11] | Private preview and Frontier [7][8][11] |
 
-The two Scout videos describe the June 2, 2026 launch of "Microsoft's first Autopilot agent," built on the open-source OpenClaw technology, with each agent operating "under its own governed Entra identity" [8]. At launch it needed Frontier enrollment and a GitHub Copilot license for the desktop experience [8]. In September Microsoft renamed it: "Autopilot, previously called Scout" [7].
+Autopilot launched on June 2, 2026 as Microsoft Scout, built on the open-source OpenClaw technology, with each agent operating "under its own governed Entra identity" [8]. In September Microsoft renamed it: "Autopilot, previously called Scout" [7].
 
 ### Settings that change what Copilot does
 
 Two settings matter for every user:
 
-- **Web search.** Admins control it with the policy "Allow web search in Copilot" in the Cloud Policy service. If the policy is not configured, web search is on by default in commercial tenants; in GCC and DoD it is off by default [5]. Users can switch off the **Web content** toggle themselves unless the admin has disabled web search [5].
-- **Frontier.** Preview features such as Code and Autopilot reach a tenant only if an admin enrolls users in the Frontier program [52].
+- **Web search.** Admins control it with the policy "Allow web search in Copilot" in the Cloud Policy service. If the policy is not configured, web search is available in commercial tenants unless the policy for optional connected experiences in Office is disabled; in GCC and DoD it is off by default [5]. When web search is on, users can switch off the **Web content** toggle themselves in **Settings > Personalization > Advanced** [5].
+- **Frontier.** As of December 2026, Code and Autopilot are in Frontier [11]. Frontier features reach users only after an admin turns on Frontier for them, and only users with a Copilot license see them [52].
 
 **Watch in the course (Module 1):**
 - [GPT-5 in Copilot: Faster Outlook, Word and Excel Workflows](https://www.youtube.com/watch?v=w62cgI0EY3U). Model choice is now automatic (Auto); see above.
@@ -163,7 +163,7 @@ A complete version reads: *"I lead the Atlas project and meet the steering commi
 
 ### Why there is no perfect prompt
 
-The second video of Module 2 argues against the "mega prompt", one long instruction that tries to do everything. Short rounds work better because you can check each step. A practical loop:
+Avoid the "mega prompt", one long instruction that tries to do everything. Short rounds work better because you can check each step. A practical loop:
 
 1. **Ask for the raw material.** "List every decision and open question in this thread, with the date."
 2. **Shape it.** "Group these into budget, schedule and scope."
@@ -205,7 +205,7 @@ Prompts that work should be reused, not retyped. Prompt Gallery in Copilot holds
 
 ### Digital debt: when AI output slows you down
 
-Copilot makes text cheap, so the cost moves to checking it. Unverified summaries and duplicate drafts pile up. The course calls this digital debt. Four rules keep it in check:
+Copilot makes text cheap, so the cost moves to checking it. Unchecked summaries and duplicate drafts pile up: digital debt. Four rules keep it in check:
 
 - **Every AI summary that informs a decision names its sources.** No source, no decision.
 - **One document is the record.** Copilot drafts go into the existing file or a named Page, not into a new copy each time.
@@ -220,15 +220,13 @@ Copilot makes text cheap, so the cost moves to checking it. Unverified summaries
 
 ## Module 3: Copilot in your apps
 
-This module covers the places where most time is saved.
-
 ### Copilot in Outlook
 
 In classic and new Outlook, open a conversation and select **Summary by Copilot** (sometimes labeled "Summarize"). The summary appears at the top and may include numbered citations that jump to the message they came from. In new Outlook you can also summarize attached Word, PowerPoint and PDF files [17]. Copilot Chat in Outlook works with the message you have open; searching your whole mailbox for an answer needs the Premium license [1].
 
 ### Copilot in Teams meetings
 
-A licensed participant can ask Copilot during and after a meeting for a summary, open questions, decisions or action items. Prompts are private: they are "visible only to the user who asks them" [16].
+A licensed participant can ask Copilot during and after a meeting for a summary, open questions, decisions or action items. Prompts are private: licensed participants "can ask prompts that are only visible to them" [16].
 
 What Copilot can do depends on the meeting policy set by the admin and the option chosen by the organizer [16]:
 
@@ -236,7 +234,7 @@ What Copilot can do depends on the meeting policy set by the admin and the optio
 |---|---|---|---|
 | On with saved transcript required (default) | During and after the meeting | No | Copilot works during and after, but only with a transcript |
 | On with transcript saved by default | During and after the meeting | Yes, to "Only during" or Off | Flexible, transcript on by default |
-| On | Only during the meeting | Yes | Copilot works live without a saved transcript |
+| On | Only during the meeting | Yes, to "During and after" or Off | Copilot works live without a saved transcript |
 | Off | Off | Yes, to "Only during" or "During and after" | No Copilot by default |
 
 "Only during the meeting" uses speech-to-text data "that isn't saved after the meeting or event ends" [16]. This is the option for sensitive meetings where nobody wants a transcript. Copilot is not available in end-to-end encrypted meetings, and prompts and responses may be retained under Purview policies even without a transcript [16]. Only users with the Copilot add-on license can interact with Copilot in meetings [16].
@@ -268,7 +266,7 @@ Copilot Notebooks are "AI-powered workspaces" where you collect references. Copi
 
 ### Researcher and Analyst
 
-Two built-in agents handle heavier work. **Researcher** is "designed for deep, multi-step research tasks"; it uses Microsoft Graph, connectors and the Bing index, typically answers in under five minutes for simple queries and in 10 to 45 minutes for complex ones, and is limited to 25 queries per user per month [23]. **Analyst** is built for data: it calculates statistics, finds trends and outliers in Excel or CSV files and returns a report with charts and tables [24]. You find Analyst under **Agents** in the Copilot app [24]. Admins can block both agents [23].
+Two built-in agents handle heavier work. **Researcher** is built for deep, multi-step research with citations; it uses Microsoft Graph, connectors and the Bing index, typically answers in under five minutes for simple queries and in 10 to 45 minutes for complex ones, and is limited to 25 queries per user per month [23]. **Analyst** is built for data: it calculates statistics, finds trends and outliers in Excel or CSV files and returns a report with charts and tables [24]. You find Analyst under **Agents** in the Copilot app [24]. Admins can block both agents [23].
 
 Use Researcher for a cited report and Analyst for a number or chart.
 
@@ -308,16 +306,16 @@ Forms turns a blank page into a survey, poll or quiz in the browser. With a Copi
 
 ### Microsoft Places
 
-Microsoft Places is "an AI-powered workplace app that supports flexible work," with desk booking in Teams and Outlook and occupancy insights [28]. Most features depend on a complete hierarchy of buildings, floors, rooms and desks, so setup is an admin and facilities project [28]. Microsoft's overview page does not state the license requirements; check the Places licensing documentation before you plan a rollout [unverified: license requirements not stated on the overview page].
+Microsoft Places is "an AI-powered workplace app that supports flexible work," with desk booking in Teams and Outlook and occupancy insights [28]. Most features depend on a complete hierarchy of buildings, floors, rooms and desks, so setup is an admin and facilities project [28]. Since April 1, 2026, Places Finder and Places Explorer come with Microsoft 365 licenses that include Outlook and Teams calendar access, such as E3, E5 and the Business plans; desk booking and space analytics need the Teams Shared Space license [54].
 
 ### Enterprise search and knowledge: what replaced Viva Topics
 
-Viva Topics is retired. Microsoft announced it would retire Viva Topics in February 2025 "and will focus our efforts on building AI-powered knowledge experiences in Copilot." Published topic pages became standard SharePoint pages [29].
+Viva Topics was retired in February 2025, and Microsoft moved its focus to "building AI-powered knowledge experiences in Copilot." Published topic pages became standard SharePoint pages [29].
 
-The curation skills still matter, because the same problem now shows up in Copilot answers. Microsoft's recommendation is to "use SharePoint to publish and organize knowledge that can be discovered via Microsoft Search and leveraged via Microsoft Copilot" [29]. In practice:
+The curation skills still matter, because the same problem now shows up in Copilot answers. Microsoft recommends using SharePoint to publish and organize knowledge, so that Microsoft Search can find it and Copilot can use it [29]. In practice:
 
 - **Pick canonical pages** for the 20 questions people ask most, and give each an owner.
-- **Merge duplicates.** Two "Falcon project" pages, as in the video, produce mixed answers.
+- **Merge duplicates.** Two pages about the same project produce mixed answers.
 - **Retire stale content** or move it to an archive site that Copilot does not need.
 
 **Watch in the course (Module 4):**
@@ -346,7 +344,7 @@ There are two kinds [30]:
 | How it works | Ingests items into the Microsoft Graph index with content, metadata and an access control list | Uses the Model Context Protocol to fetch data in real time, without indexing it into Microsoft 365 |
 | Permissions | Copilot only shows items to users who have access in the source system | Respects source permissions and authentication (OAuth 2.0) |
 | Best for | Large, fairly stable content such as wikis, knowledge bases, document archives | Live, dynamic or sensitive data such as open tickets or current stock |
-| Access | Read-only search and grounding | Read-only |
+| Access | Read-only search and grounding | Read-only; write actions announced from October 2026 |
 
 The access control list is the important part. A connector that indexes Confluence pages without their permissions would show restricted pages to everyone. When you scope a first connector, follow the six-step logic of the connector video: one workflow, minimal data, identity-based access, a named business owner, a test group and a review of what users can now see.
 
@@ -354,7 +352,7 @@ The access control list is the important part. A connector that indexes Confluen
 
 Structured data in Microsoft Fabric can be made available to Copilot through a Fabric data agent. After you create and validate a data agent, you publish it with **Publish to Agent Store**; users then chat with it directly or attach it in Copilot by typing @ [31]. Supported sources include warehouses, lakehouses, Power BI semantic models, KQL databases, mirrored databases and ontologies [31]. Row-level and column-level security are respected [31].
 
-Requirements as of December 2026: a paid F2 or higher Fabric capacity (or Power BI Premium P1 or higher with Fabric enabled), cross-geo processing for AI enabled, and the data agent and Copilot in the same tenant [31]. Responses might leave Fabric's compliance boundary, and Copilot may rephrase the agent's results [31]. Check board-report numbers against the source.
+Requirements as of December 2026: a paid F2 or higher Fabric capacity (or Power BI Premium P1 or higher with Fabric enabled), cross-geo processing and storing for AI enabled, and the data agent and Copilot in the same tenant [31]. Responses might leave Fabric's compliance boundary, and Copilot may rephrase the agent's results [31]. Check board-report numbers against the source.
 
 ### Permissions decide what Copilot finds
 
@@ -377,7 +375,7 @@ Admins have tools for the tenant-wide version of this task. Microsoft's overshar
 
 **Watch in the course (Module 5):**
 - [Connect Your Own Data to Microsoft Copilot: Full Guide](https://www.youtube.com/watch?v=puF5F-2wXB0)
-- [Copilot Connectors for BizChat: Connect Your Business Data](https://www.youtube.com/watch?v=kSKdmMhPvcM). The Teams Toolkit shown in the video is now the Microsoft 365 Agents Toolkit [36].
+- [Copilot Connectors for BizChat: Connect Your Business Data](https://www.youtube.com/watch?v=kSKdmMhPvcM). The Teams Toolkit shown in the video is now the Microsoft 365 Agents Toolkit.
 - [Graph Connectors for Copilot: Fix Your Blind Enterprise AI](https://www.youtube.com/watch?v=dXLr4couMoo). "Graph connectors" are now called Copilot connectors.
 - [Copilot and Fabric Data Agents: One Chatbot for CRM, ERP](https://www.youtube.com/watch?v=2rojsAy6EnI)
 - [Fix Microsoft Copilot Results: SharePoint, Permissions, Metadata](https://www.youtube.com/watch?v=189l84VzEuQ)
@@ -394,7 +392,7 @@ A wrong agent can send an email or update a record. Start with agents that read 
 
 ### Three ways to build an agent
 
-Microsoft Learn recommends a starting point by role: a no-code builder starts with **Agent Builder**, a low-code maker who needs workflows and Power Platform integration starts with **Copilot Studio**, and a pro-code developer who needs manifest and package control uses the **Microsoft 365 Agents Toolkit** [36]. For agents that need their own models and hosting, developers use **Microsoft Foundry** (formerly Azure AI Studio and Azure AI Foundry) [37].
+Microsoft Learn recommends a starting point by role: a no-code builder starts with **Agent Builder**, a low-code maker who needs workflows and Power Platform integration starts with **Copilot Studio**, and a pro-code developer starts with **Work IQ Dev Tools** (preview as of December 2026) or, for lower-level manifest and package control, the **Microsoft 365 Agents Toolkit** [36]. For agents that need their own models and hosting, developers use **Microsoft Foundry** (formerly Azure AI Studio and Azure AI Foundry) [37].
 
 | Tool | Skill level | Builds | Typical use | Limits |
 |---|---|---|---|---|
@@ -427,7 +425,7 @@ If the agent later needs to create tasks or call another system, copy it to Copi
 
 ### Ready-made agents and the Agent Store
 
-Microsoft and partners offer prebuilt agents [34]. Hand off repeatable, checkable work with clear sources; keep judgment, commitments to customers and anything that cannot be undone.
+Microsoft and partners offer prebuilt agents [34]. In Copilot, published agents appear in the Agent Store [31]. Hand off repeatable, checkable work with clear sources; keep judgment, commitments to customers and anything that cannot be undone.
 
 **Watch in the course (Module 6):**
 - [What Is an AI Agent? How It Differs From a Chatbot](https://www.youtube.com/watch?v=N2F-P36BbX4)
@@ -448,11 +446,11 @@ A SharePoint agent on an overshared site answers too broadly. Clean the site fir
 
 The former Knowledge Agent is now documented as **Copilot in SharePoint**, which "brings agentic capabilities into SharePoint so teams can ask questions, run workflows, and create sites, pages, interactive reports, and Office files" from SharePoint content; PowerShell parameters still use the old `KnowledgeAgent` name [39]. General availability began rolling out on September 30, 2026 [39].
 
-As of December 2026, everyday capabilities are included with the Microsoft 365 Copilot license: asking questions, creating pages, libraries and lists, simple rules and approvals, and Autofill metadata. Work across large or unbounded content sets and real-time Autofill need Copilot Credits [39]. Site owners control the feature in **Settings > Site AI**, and Restricted Content Discovery hides it on a site [39]. Start with pilot libraries and review every suggested column.
+As of December 2026, everyday Copilot in SharePoint capabilities are included with the Microsoft 365 Copilot license at no extra cost. Advanced work, such as creating entire sites and solutions, real-time Autofill metadata and large-scale document review, uses usage-based billing and Copilot Credits [39]. Site owners control the feature in **Settings > Site AI**, and Restricted Content Discovery hides it on a site [39]. Start with pilot libraries and review every suggested column.
 
 ### A reporting agent for project status
 
-The plugin video calls Graph and SharePoint APIs to answer "Where are we on Project Apollo?". Today this is a declarative agent with custom actions, built with the Microsoft 365 Agents Toolkit [34][36]. Try a no-code agent on the project site plus the Planner Agent first.
+An agent that answers "Where are we on Project Apollo?" across Planner, SharePoint and mail is today a declarative agent with custom actions, built with the Microsoft 365 Agents Toolkit [34][36]. Try a no-code agent on the project site plus the Planner Agent first.
 
 ### Planner Agent and a Planner agent in Copilot Studio
 
@@ -465,7 +463,7 @@ The Copilot Studio video builds a custom alternative with three Planner tools. T
 
 ### Recurring work: from Copilot Actions to scheduled tasks
 
-The last video covers "Copilot Actions" from Ignite 2024. As of December 2026, recurring prompts in Copilot Chat are called **Scheduled tasks** and are managed in Task Hub; you can select "Schedule this" on a prompt, set time and frequency, and run, edit, pause or delete schedules from the Scheduled tab [15]. They need a Microsoft Copilot license and, in the initial release, run in Copilot Chat on the web and desktop, not in Teams, Outlook or mobile [15]. Whether Microsoft treats scheduled tasks as the direct successor of the Ignite 2024 "Copilot Actions" is our reading of the documentation [unverified: Microsoft does not state the lineage]. Cowork offers its own scheduled prompts, up to 25 per user [10].
+As of December 2026, recurring prompts in Copilot Chat are called **Scheduled tasks** and are managed in Task Hub; you can select "Schedule this" on a prompt, set time and frequency, and run, edit, pause or delete schedules from the Scheduled tab [15]. They need a Microsoft Copilot license and, in the initial release, run in Copilot Chat on the web and desktop, not in Teams, Outlook or mobile [15]. They are the closest current feature to the Copilot Actions shown at Ignite 2024. Cowork offers its own scheduled prompts, up to 25 per user [10].
 
 **Good candidates for scheduled tasks:** a Monday summary of open items from last week's meetings; a Friday list of emails still waiting for your reply; a daily digest of mentions in two key Teams channels.
 
@@ -477,8 +475,6 @@ The last video covers "Copilot Actions" from Ignite 2024. As of December 2026, r
 - [Microsoft Copilot Actions: How They Actually Work (Ignite 2024)](https://www.youtube.com/watch?v=rQWlfNUbmCs). Today: scheduled tasks in Copilot Chat and Cowork.
 
 ## Module 8: Cowork, context and MCP
-
-This module covers delegating whole jobs, giving agents the right context and connecting them to other systems.
 
 ### Copilot Cowork: delegate the job, approve the actions
 
@@ -517,7 +513,7 @@ For Copilot Studio agents, the course proposes four layers:
 | Tools | A small catalog of actions with least privilege | One flow that reads an application, one that updates status after approval |
 | Policy | DLP, sensitivity labels and Conditional Access around the agent | Block the agent from sending data to unmanaged connectors |
 
-The video's before-and-after metrics come from one demo build [unverified: figures from a single demo build, not independently measured]. What transfers is the method: separate development, test and production environments.
+Build and test such agents in separate development, test and production environments.
 
 ### Model Context Protocol (MCP)
 
@@ -533,7 +529,7 @@ An MCP server can change what it offers after you connect it. Review its tools, 
 
 ### The invisible employee: autonomous agents in IT support
 
-The last video imagines an agent with its own Entra identity that fixes IT problems before a ticket exists. The identity part is documented: Autopilot agents run under their own Entra identity [8], and Microsoft Entra Agent ID governs such nonhuman identities [47]. A self-healing service desk is a pattern you build yourself. Start with one low-risk workflow and require approval for anything that affects more than one person.
+The idea: an agent with its own Entra identity fixes IT problems before a ticket exists. The identity part is documented: Autopilot agents run under their own Entra identity [8], and Microsoft Entra Agent ID governs such nonhuman identities [47]. A self-healing service desk is a pattern you build yourself. Start with one low-risk workflow and require approval for anything that affects more than one person.
 
 **Watch in the course (Module 8):**
 - [Microsoft Copilot Cowork Explained: Agentic AI in M365](https://www.youtube.com/watch?v=OI_087U4bOc). Cowork is generally available since June 16, 2026; Frontier is no longer required for Cowork itself.
@@ -577,11 +573,13 @@ Four risks come up again and again:
 | Oversharing in SharePoint | SharePoint Advanced Management, included with the Copilot license [32] | Reports and controls for sharing, access and site governance |
 | A site that must not appear in Copilot | Restricted Content Discovery [39] | Hides the site's content from Copilot and AI actions on that site |
 | Short-term bridge during cleanup | Restricted SharePoint Search, up to 100 allowed sites [33] | Limits organization-wide search and Copilot to an allow list. It is "not a security boundary," and new enablement has been blocked since July 31, 2026 [33] |
+| Finding overshared content tenant-wide | Purview Data Security Posture Management (DSPM) data risk assessments [55] | A weekly default assessment flags overshared data so you can fix it before or during rollout |
+| Unlabeled sensitive files and copied output | Sensitivity labels [55] | New content that Copilot drafts in Word, PowerPoint or Outlook from a labeled file inherits the label and its protection. For encrypted files, users need the VIEW and EXTRACT usage rights before Copilot returns the data |
 | Labeled confidential files used in answers | Purview DLP with the Copilot policy location and a sensitivity label condition [45] | Copilot and Cowork "don't access or use the content of the item in the response," although it may still appear in citations [45] |
 | Sensitive data typed into prompts | DLP with sensitive information types (preview as of December 2026) [45] | Copilot returns no response when a prompt contains the sensitive data |
 | Agents nobody owns | Agent 365 and the agent registry [46] | One view of agents with owner, usage and risk; risky agents can be blocked |
 
-Many 2024 guides recommend Restricted SharePoint Search. Microsoft now calls it "a short-term solution" [33]. Fix permissions instead.
+Many 2024 guides recommend Restricted SharePoint Search. Microsoft now calls it "a short-term solution" [33]. Fix permissions instead. Labels only help if files carry them, so set default labels for sensitive libraries before you rely on DLP.
 
 ### Copilot memory vs. Windows Recall
 
@@ -589,11 +587,11 @@ Many 2024 guides recommend Restricted SharePoint Search. Microsoft now calls it 
 |---|---|---|
 | What it stores | Saved memories, chat history details and custom instructions [43] | Snapshots of the screen on a Copilot+ PC [44] |
 | Where | A hidden folder in the user's Exchange mailbox [43] | Locally on the device, always encrypted [44] |
-| Default | On by default through the "Enhanced personalization" control; admins can turn it off for the tenant or per user [43] | Off unless the user opts in [44] |
+| Default | Preview as of December 2026; on by default through the "Enhanced personalization" control; admins can turn it off for the tenant or per user [43] | Off unless the user opts in [44] |
 | User control | View and delete in **Settings > Personalization** [43] | Pause snapshots, filter apps and websites, delete snapshots [44] |
-| Compliance | Discoverable with eDiscovery; Purview retention policies don't apply; no audit log entries for memory actions [43] | Device-level feature; managed through Windows policies |
+| Compliance | Saved and inferred memories are discoverable with eDiscovery (custom instructions are not); Purview retention policies don't apply; no audit log entries for memory actions [43] | Device-level feature; managed through Windows policies |
 
-A correction to the video: memory is not only saved on request. Chat history details are "dynamic," and deleting a chat does not delete memories generated from it [43].
+Memory is not only saved on request. Chat history details are "dynamic," and deleting a chat does not delete memories generated from it [43].
 
 ### Keeping agents under control
 
@@ -602,7 +600,7 @@ A correction to the video: memory is not only saved on request. Chat history det
 - **Microsoft 365 admin center.** The agent registry "lists the agents in your organization," including Microsoft, partner and in-house agents, with owner, usage and risk [46]. Admins control agent access, org-wide sharing and catalog publishing for Agent Builder agents [35].
 - **Agent 365.** "The observability platform for AI," generally available per user for commercial customers [46].
 - **Microsoft Entra Agent ID.** Agent identities with owners, sponsors and Conditional Access; full Entra security for agents needs an Agent 365 license [47].
-- **Purview.** DLP, sensitivity labels, audit and eDiscovery apply to Copilot and Cowork interactions [45].
+- **Purview.** DLP, sensitivity labels, audit and eDiscovery apply to Copilot and Cowork interactions [45][55].
 
 **Agent governance checklist:**
 
@@ -612,8 +610,6 @@ A correction to the video: memory is not only saved on request. Chat history det
 - [ ] Human approval for actions that send, delete, pay or affect more than one person
 - [ ] Logs and a monthly review of usage, failures and complaints
 - [ ] A kill switch: who can block an agent today, and how fast
-
-The autonomous agents video names previews such as "Magma", Facilitator and Interpreter; treat these names as a snapshot [unverified: preview names in the video were not checked against current documentation].
 
 **Watch in the course (Module 9):**
 - [Microsoft Copilot Privacy Risks: Governance Guide for Admins](https://www.youtube.com/watch?v=8XWScLBDfO4)
@@ -628,9 +624,9 @@ Buying licenses is easy. Changing how people work is the product.
 
 ### Measure what Copilot changes
 
-Log-ins say little. Microsoft's Copilot Dashboard in Viva Insights offers four categories: readiness, adoption, impact and sentiment [48]. It needs no paid Viva Insights license; all features need 50 Copilot or Viva Insights licenses [48].
+Log-ins say little. Microsoft's Copilot Dashboard in Viva Insights offers four categories: readiness, adoption, impact and sentiment [48]. It needs no paid Viva Insights subscription; all features need at least 50 Copilot licenses or 50 Viva Insights licenses [48].
 
-Read one metric carefully. **Copilot assisted hours** is "a broad approximation, not a precise measurement": it multiplies Copilot actions by assistance factors, for example 6 minutes per search-and-summary action and 6 minutes per creation action, plus the length of each summarized meeting [48]. **Copilot assisted value** multiplies those hours by an hourly rate, $72 by default based on US Bureau of Labor Statistics data [48]. The number is a model. It does not tell you whether the work got better.
+Read one metric carefully. **Copilot assisted hours** are "broad approximations based on the best available research rather than precise calculations": the metric multiplies Copilot actions by assistance factors, for example 6 minutes per search-and-summary action and 6 minutes per creation action, plus the length of each summarized meeting [48]. **Copilot assisted value** multiplies those hours by an hourly rate, $72 by default based on US Bureau of Labor Statistics data [48]. The number is a model. It does not tell you whether the work got better.
 
 **A measurement set that holds up:**
 
@@ -649,8 +645,8 @@ Forrester's Total Economic Impact study commissioned by Microsoft (March 2025). 
 Read the fine print before you quote it [49]:
 
 - It is a **composite organization** of 25,000 employees, built from 16 interviews and a survey of 367 users, not one real deployment.
-- **Training and discovery** is the largest cost item ($6.9 million present value), larger than licenses ($5.8 million). Adoption costs more than the software.
-- Forrester "makes no claims about the ROI other organizations will achieve" and advises readers to use their own estimates.
+- **Training and discovery** is the largest cost item ($6.9 million present value), larger than licenses ($5.7 million). Adoption costs more than the software.
+- Forrester "makes no assumptions as to the potential ROI that other organizations will receive" and advises readers to use their own estimates.
 
 **A worked break-even example (illustrative).** A user with a fully loaded cost of $60 per hour needs to save 30 minutes per month to cover a $30 license ($30 / $60 = 0.5 hours). The bar is low; the open question is whether training and governance are budgeted.
 
@@ -672,7 +668,7 @@ Microsoft's adoption site organizes the journey into five phases: **Plan, Implem
 
 **Days 1 to 30: Plan and implement**
 - [ ] Pick three to five workflows per pilot group and measure today's time per case
-- [ ] Run the oversharing review on the sites these users work in [32]
+- [ ] Run the oversharing review on the sites these users work in, with SharePoint Advanced Management reports or a Purview data risk assessment [32][55]
 - [ ] Decide the web search policy and the Teams meeting Copilot policy [5][16]
 - [ ] Assign licenses to a pilot of 20 to 50 people chosen by use case, not hierarchy
 - [ ] Name champions (about one per 20 users) and set up a Teams channel for questions
@@ -717,7 +713,7 @@ The examples are illustrative and assume the Premium license.
 
 **Situation.** A team lead faces 60 unread emails, two Friday meetings and a status report due at noon.
 
-1. **Inbox (10 minutes).** In Copilot Chat: "Summarize my unread emails since Friday 3 pm in two lines each. Mark which need a reply from me today and why." She checks the citations with **Summary by Copilot** [17] and edits two drafted replies.
+1. **Inbox (10 minutes).** In Copilot Chat: "Summarize my unread emails since Friday 3 pm in two lines each. Mark which need a reply from me today and why." She opens the two threads that matter most, checks the details with **Summary by Copilot** in Outlook [17] and edits two drafted replies.
 2. **Meetings (10 minutes).** In the Friday meeting recap, she asks: "List decisions, action items with owners and due dates, and open risks." The items go into a Loop component in the team chat [25].
 3. **Status report (20 minutes).** In the project notebook, which contains the plan, the risk log and last week's report, she asks: "Draft this week's status report in the same structure as last week's. Use only the notebook sources. Mark anything that changed since last week." [19] She checks every number against the risk log and saves the result as a Page to share with her manager [18].
 4. **Follow-up (5 minutes).** She schedules a Friday prompt: "List emails I sent this week that have no reply yet" [15].
@@ -731,7 +727,7 @@ The examples are illustrative and assume the Premium license.
 1. HR owns a SharePoint site with the current policy pages. Before building anything, they delete two outdated PDFs and add a "Last reviewed" column (Module 5).
 2. In Agent Builder they describe the agent, add the site as knowledge, turn web content off and write the rule "If the answer is not in the policy pages, say so and link the HR contact page" [35].
 3. They test with the 30 real questions. Four answers are wrong because two pages contradict each other. HR fixes the pages, not the agent.
-4. They share the agent with an Entra security group for all employees and review the most frequent questions monthly.
+4. They share the agent with an Entra security group for all employees and review the most frequent questions monthly. Employees without the Copilot add-on can use an agent grounded on SharePoint only if pay-as-you-go billing is set up [1], so HR checks this with IT first.
 
 **Governance:** HR is the named owner. The agent is listed in the agent registry [46]. It reads only; it does not file requests. Leave requests stay in the HR system.
 
@@ -773,15 +769,14 @@ Copilot is useful. It is also oversold.
 
 **Productivity numbers are soft.** Assisted hours are an estimate built on assumed minutes per action [48]. Vendor-commissioned studies use composite organizations [49]. Neither replaces your own before-and-after measurement.
 
-**Some work should stay human.** Performance reviews, personnel matters and legally binding commitments need human accountability [27].
+**Some work should stay human.** Microsoft's Copilot in Forms FAQ rules out "employment-related situations such as evaluating performance" [27]. Personnel matters and legally binding commitments need human accountability.
 
 **Preview features carry different terms.** Frontier features "may be modified, suspended, or discontinued," are not covered by HIPAA Business Associate Agreement coverage and do not comply with ISO 27001, 27002 or 27018 requirements [52]. Do not build critical processes on them.
 
 ## Glossary: Copilot terms from A to Z
 
 - **Agent:** A specialized AI assistant that extends Copilot with instructions, knowledge and optionally actions [34].
-- **Agent 365:** Microsoft's observability and governance platform for agents, with a registry in the Microsoft 365 admin center [46].
-- **Auto (model selection):** Copilot setting that routes each request to a model by weighing accuracy, speed and cost [7].
+- **Agent 365:** Microsoft's "observability platform for AI" agents, with an agent registry in the Microsoft 365 admin center [46].
 - **Autopilot:** An always-on agent with its own identity that works toward goals without being prompted each time; previously called Scout [7][8].
 - **Copilot Chat (Basic):** The chat experience included with eligible Microsoft 365 licenses; mainly web data [1].
 - **Copilot connectors:** Connections that bring data from outside Microsoft 365 into Copilot and search, either synced into the Microsoft Graph index or federated through MCP [30].
@@ -791,7 +786,6 @@ Copilot is useful. It is also oversold.
 - **Enterprise data protection (EDP):** The contractual protection for prompts and responses when signed in with an Entra account [1].
 - **Frontier:** Microsoft's early-access program for preview features [52].
 - **MCP (Model Context Protocol):** Open standard for connecting AI applications to external systems [41].
-- **Microsoft Foundry:** Microsoft's platform for building AI agents, models and apps; formerly Azure AI Foundry [37].
 - **Skill:** A reusable instruction set with a name, a description of when to use it and steps [10][35].
 - **Work IQ:** "The intelligence layer that connects Copilot and agents to your organization's knowledge, context, people, and work" [12].
 
@@ -801,7 +795,7 @@ Copilot is useful. It is also oversold.
 
 Sign in with your work account at the Microsoft Copilot app or open Copilot in Outlook, Teams, Word, Excel or PowerPoint. Check for the "Work" label and green shield [1]. Start with one real task, such as summarizing a long email thread, and write the prompt with a goal, context, source and expectations [13].
 
-### Is Microsoft 365 Copilot free?
+### Is Microsoft 365 Copilot free, and which license do I need?
 
 Partly. Copilot Chat is included with eligible Microsoft 365 licenses and mainly uses web data. Microsoft 365 Copilot (Basic) gives Copilot in Word, Excel, PowerPoint and OneNote without the add-on. Automatic access to your mail, files and meetings needs the paid add-on [1]. As of December 2026 it costs $30.00 per user per month (annual, paid yearly) in the US [3].
 
@@ -855,11 +849,11 @@ It depends on your workflows. Break-even is low: at $60 per hour, 30 minutes sav
 
 ### How long does it take to learn Copilot?
 
-Basic prompting can be learned in a few hours of practice with your own tasks. Agents, connectors and governance take longer. This course has 49 short videos in ten modules; most learners plan one module per week [unverified: no completion-time data for the course yet].
+Basic prompting can be learned in a few hours of practice with your own tasks. Agents, connectors and governance take longer. This course has 49 short videos in ten modules. We have no completion-time data yet; one module per week is a realistic pace to plan with.
 
 ### Is the Copilot Productivity Professional course a Microsoft certification?
 
-No. It is a free course from m365.fm with a final test and a certificate from M365.FM. It is not affiliated with Microsoft and does not replace a Microsoft certification.
+No. It is a [free course from m365.fm](https://www.m365.fm/learn/course/copilot-productivity-professional/) with a final test and a certificate from M365.FM. It is not affiliated with Microsoft and does not replace a Microsoft certification.
 
 ## Conclusion and first steps
 
@@ -875,7 +869,7 @@ Use it where checking is cheaper than doing: summaries with citations, first dra
 - [ ] Create a notebook for your main project with no more than ten curated files [19]
 - [ ] Save your three best prompts in Prompt Gallery and schedule one recurring task [14][15]
 - [ ] Clean one SharePoint library you use daily: old versions out, final versions marked
-- [ ] Watch Module 1 of the course and take notes on which layer (Chat, Cowork, agents) fits your work
+- [ ] Watch [Module 1 of the course](https://www.m365.fm/learn/course/copilot-productivity-professional/) and take notes on which layer (Chat, Cowork, agents) fits your work
 - [ ] If you are an admin: review the web search policy, the Teams Copilot policy and your top 20 overshared sites [5][16][32]
 
 ---
@@ -915,10 +909,10 @@ Use it where checking is cheaper than doing: summaries with citations, first dra
 - [How Accurate Is Microsoft Copilot? What Shapes the Response It Gives You](https://www.m365.fm/community/u/mirko-p/blog/what-shapes-microsoft-copilot-answers-and-accuracy/)
 
 **Glossary terms (entities)**
-[Microsoft 365 Copilot](https://www.m365.fm/entity/copilot/) · [Copilot Chat](https://www.m365.fm/entity/copilot-chat/) · [Work IQ](https://www.m365.fm/entity/work-iq/) · [Copilot Cowork](https://www.m365.fm/entity/copilot-cowork/) · [Copilot Credits](https://www.m365.fm/entity/copilot-credits/) · [Frontier program](https://www.m365.fm/entity/frontier-program/) · [Prompt engineering](https://www.m365.fm/entity/prompt-engineering/) · [Copilot Prompt Gallery](https://www.m365.fm/entity/copilot-prompt-gallery/) · [Copilot Pages](https://www.m365.fm/entity/copilot-pages/) · [Copilot Notebooks](https://www.m365.fm/entity/copilot-notebooks/) · [Researcher agent](https://www.m365.fm/entity/copilot-researcher-agent/) · [Microsoft Loop](https://www.m365.fm/entity/microsoft-loop/) · [Microsoft Forms](https://www.m365.fm/entity/microsoft-forms/) · [Microsoft Places](https://www.m365.fm/entity/microsoft-places/) · [Copilot connectors](https://www.m365.fm/entity/copilot-connectors/) · [Fabric data agents](https://www.m365.fm/entity/fabric-data-agents/) · [Semantic index](https://www.m365.fm/entity/semantic-index/) · [Agent Builder](https://www.m365.fm/entity/copilot-agent-builder/) · [Copilot Studio](https://www.m365.fm/entity/copilot-studio/) · [Declarative agent](https://www.m365.fm/entity/declarative-agent/) · [SharePoint agents](https://www.m365.fm/entity/sharepoint-agents/) · [SharePoint Knowledge Agent](https://www.m365.fm/entity/sharepoint-knowledge-agent/) · [MCP](https://www.m365.fm/entity/mcp/) · [Copilot memory](https://www.m365.fm/entity/copilot-memory/) · [Oversharing](https://www.m365.fm/entity/oversharing/) · [SharePoint Advanced Management](https://www.m365.fm/entity/sharepoint-advanced-management/) · [Restricted SharePoint Search](https://www.m365.fm/entity/restricted-sharepoint-search/) · [Sensitivity labels](https://www.m365.fm/entity/sensitivity-labels/) · [DLP](https://www.m365.fm/entity/dlp/) · [Agent 365](https://www.m365.fm/entity/agent-365/) · [Entra Agent ID](https://www.m365.fm/entity/agent-id/) · [Copilot Analytics](https://www.m365.fm/entity/copilot-analytics/) · [Copilot adoption](https://www.m365.fm/entity/copilot-adoption/) · [AI hallucination](https://www.m365.fm/entity/ai-hallucination/)
+[Microsoft 365 Copilot](https://www.m365.fm/entity/copilot/) · [Copilot Chat](https://www.m365.fm/entity/copilot-chat/) · [Work IQ](https://www.m365.fm/entity/work-iq/) · [Copilot Cowork](https://www.m365.fm/entity/copilot-cowork/) · [Copilot Credits](https://www.m365.fm/entity/copilot-credits/) · [Copilot Pages](https://www.m365.fm/entity/copilot-pages/) · [Copilot Notebooks](https://www.m365.fm/entity/copilot-notebooks/) · [Copilot connectors](https://www.m365.fm/entity/copilot-connectors/) · [Agent Builder](https://www.m365.fm/entity/copilot-agent-builder/) · [Copilot Studio](https://www.m365.fm/entity/copilot-studio/) · [MCP](https://www.m365.fm/entity/mcp/) · [Copilot memory](https://www.m365.fm/entity/copilot-memory/) · [Oversharing](https://www.m365.fm/entity/oversharing/) · [SharePoint Advanced Management](https://www.m365.fm/entity/sharepoint-advanced-management/) · [Agent 365](https://www.m365.fm/entity/agent-365/) · [Copilot adoption](https://www.m365.fm/entity/copilot-adoption/)
 
 **The course**
-- Copilot Productivity Professional: 49 videos in ten modules, final test and certificate from M365.FM. [Editor: add the course page link once the course route exists.]
+- [Copilot Productivity Professional: free video course with final test and certificate](https://www.m365.fm/learn/course/copilot-productivity-professional/). 49 videos in ten modules, certificate from M365.FM (not a Microsoft certification).
 
 # Author box
 
@@ -981,6 +975,8 @@ All sources accessed December 4, 2026. Sources marked (S) were opened and checke
 51. Available today: GPT-5 in Microsoft 365 Copilot (August 7, 2025). Microsoft Tech Community. https://techcommunity.microsoft.com/blog/microsoft365copilotblog/available-today-gpt-5-in-microsoft-365-copilot/4441282 (S)
 52. Get started with the Microsoft Copilot Frontier program (last updated November 16, 2026). Microsoft Learn. https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier (S)
 53. Microsoft Work IQ overview (CLI and MCP server; last updated September 25, 2026). Microsoft Learn. https://learn.microsoft.com/microsoft-365-copilot/extensibility/workiq-overview (S)
+54. Licensing updates extend access to advanced capabilities in Microsoft Teams (Microsoft Places changes effective April 1, 2026). Microsoft Teams Blog, Microsoft Tech Community. https://techcommunity.microsoft.com/t5/microsoft-teams-blog/licensing-updates-extend-access-to-advanced-capabilities-in/ba-p/4488312 (S)
+55. Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat (label inheritance, VIEW and EXTRACT usage rights, DSPM data risk assessments; last updated May 1, 2026). Microsoft Learn (Purview). https://learn.microsoft.com/en-us/purview/ai-m365-copilot (S)
 
 # Editorial notes
 
@@ -992,8 +988,8 @@ All sources accessed December 4, 2026. Sources marked (S) were opened and checke
 
 **Open or still-to-verify items (as of December 4, 2026)**
 
-4. **Volatile facts to recheck before publication and monthly:** prices on [3] (the Copilot Business discount ends December 31, 2026; update the key takeaways, the price table and FAQ on January 1, 2027), Autopilot status [7][8][11], Code status [11], Cowork skills and limits [10], Copilot in SharePoint billing split [39], DLP for prompts (preview) [45], Agent 365 licensing [46][47], Restricted SharePoint Search retirement [33], Frontier compliance terms [52].
-5. **[unverified] in the text (4 places):** Places license requirements (not stated on the overview page [28]); the lineage from Ignite 2024 "Copilot Actions" to scheduled tasks; figures from the context-engineering demo video; preview product names in the autonomous agents video ("Magma", Facilitator, Interpreter). Plus one FAQ item: course completion time (no learner data yet).
+4. **Volatile facts to recheck before publication and monthly:** prices on [3] (the Copilot Business discount ends December 31, 2026; update the key takeaways, the price table and FAQ on January 1, 2027), Autopilot status [7][8][11], Code status [11], Cowork skills and limits [10], Copilot in SharePoint billing split [39], DLP for prompts (preview) [45], Agent 365 licensing [46][47], Restricted SharePoint Search retirement [33], Frontier compliance terms [52], write actions for federated connectors [30], Copilot memory preview status [43], Work IQ Dev Tools preview [36].
+5. **[unverified] items:** all five resolved in the round 2 fact check. Places licensing is now sourced [54]; the Copilot Actions lineage, the context-engineering demo figures, the preview agent names and the course completion time are worded as what they are (no claim of lineage, figures not repeated, names not repeated, no learner data yet). Recheck Places licensing when Microsoft updates its Places documentation.
 6. **Agent Builder walkthrough:** the Describe tab, Knowledge pane, Web content toggle, Try it tab and sharing rule are from [35]. The exact label of the entry point in the Copilot app ("Create agent" under Agents) was not confirmed on [35] and may differ by client; the text keeps it generic. Licensing for Agent Builder with SharePoint knowledge: [35] defers to licensing pages; the text assumes the Premium license for SharePoint grounding, consistent with [1] (Copilot Chat users have web-data agents and pay-as-you-go work-data agents).
 7. **Analyst license:** [24] does not state licensing. The text does not claim a license for Analyst; the Researcher limits come from [23].
 8. **Microsoft name inconsistency:** Learn now often says "Microsoft Copilot" where older pages say "Microsoft 365 Copilot", while table headings keep "Microsoft 365 Copilot (Basic/Premium)" [1][2]. The article uses "Microsoft 365 Copilot" as the main keyword and product name and quotes Microsoft's labels where it cites them.
@@ -1002,7 +998,7 @@ All sources accessed December 4, 2026. Sources marked (S) were opened and checke
 11. **Video titles:** taken from the course data (m365.fm video SEO titles). The title of e2tovymugPs in the raw YouTube list ends in "Kopie" (a German upload artifact); the article uses "Microsoft Copilot Pages Simply Explained". Fix the YouTube title.
 12. **Competitor word counts** are estimates from fetched main text (WebFetch), December 4, 2026. eweek.com and theknowledgeacademy.com could not be fetched and are not in the table. NEURONwriter quota was exhausted; rerun the analysis for "how to use microsoft 365 copilot" in project 7cbe1766c4d5d7d2 when the quota resets and compare term coverage.
 13. **Cannibalization:** several m365.fm blog posts target narrower Copilot keywords (license types, Copilot Chat vs Microsoft 365 Copilot, Cowork, Autopilot). This guide links to each of them and targets the broad "how to use" intent. Add a link from each of those posts back to this guide with the anchor "how to use Microsoft 365 Copilot". Watch Search Console for overlap on "Copilot Chat vs Microsoft 365 Copilot".
-14. **Slug:** no course route exists in the repo (no `/courses/` handler in the site code). Proposed `/en/learn/how-to-use-microsoft-365-copilot/`; editor decision together with the course page.
+14. **URL:** the guide is published at https://www.m365.fm/learn/course/copilot-productivity-professional/how-to-use-microsoft-365-copilot/ (English only, rendered by `site_courses.py`); the course page is https://www.m365.fm/learn/course/copilot-productivity-professional/. The About box, the certification FAQ, the first-steps checklist and "Further reading" link to the course page.
 15. **Jump links:** TOC anchors are generated from H2 text; check that the build produces identical anchors (for example "module-8-cowork-context-and-mcp").
 
 **Schema markup suggestion (JSON-LD)**
@@ -1011,7 +1007,7 @@ All sources accessed December 4, 2026. Sources marked (S) were opened and checke
 - `Course` for the course page (provider M365.FM, `isAccessibleForFree: true`, `hasCourseInstance` online, `educationalCredentialAwarded`: "Certificate of completion from M365.FM"), with this guide as `hasPart` or linked via `about`.
 - `VideoObject` for the 49 videos on the course page, not on this guide.
 - `FAQPage` with the 16 FAQ questions (answer text without [n] references); no rich result expected, but helps machine readers.
-- `BreadcrumbList`: Home > Learn > How to Use Microsoft 365 Copilot.
+- `BreadcrumbList`: Home > Learn > Copilot Productivity Professional > How to Use Microsoft 365 Copilot.
 
 **Recommended graphics**
 
@@ -1028,3 +1024,40 @@ All sources accessed December 4, 2026. Sources marked (S) were opened and checke
 
 - First complete draft written on December 4, 2026 from the course data (ten modules, 49 videos), English video summaries and German transcripts for the ten videos without English summaries, and 53 sources opened in this session. Word count H1 to the end of "Conclusion and first steps" (`wc -w`): 11,901. The assembled first version had about 15,400 words; it was cut to the 9,000-12,000 target by removing per-module "Further reading" lines (all posts remain in "Further reading on m365.fm"), three prompt templates, two FAQs (MCP, prompt writing; both answered in the modules), the agent-vs-chatbot table, four rows of "Common mistakes", 21 glossary terms already defined in the modules, and video-narration sentences.
 - Pending reviews: fact checker, critic, SEO specialist, subject-matter expert (Microsoft 365 Copilot practitioner).
+
+### Round 2: fact checker
+
+- **Checked online on December 4, 2026 (39 lookups, about 120 claims):** license comparison, Work label and green shield, fair use, EDP and usage-based column [1]; availability sentence, eligible plans and Copilot Business terms [2]; all US prices and promo dates [3]; privacy quotes, semantic index and EU Data Boundary with the Anthropic exclusion [4]; web search query handling, DPA, IP address, HIPAA/EUDB, policy options and defaults [5]; Home/Code/Autopilot post, Auto quote, Autopilot private preview [7]; Scout launch, OpenClaw, Entra identity, Frontier and GitHub Copilot requirement, rename banner [8]; Cowork GA date, $0.01 per Copilot Credit, off by default, spending controls [9]; Cowork description, 15 skills, SKILL.md path, 50 skills, 25 scheduled prompts, 250,000 characters, approval quotes [10]; Code and Autopilot in Frontier [11]; Work IQ definition [12]; Prompt Gallery [14]; scheduled tasks [15]; Teams meeting policy table, defaults, E2EE, Purview retention, license [16]; Outlook summary [17]; Pages [18]; Notebooks limits, eight languages, licensing [19]; Loop storage and the two-policy rule [20]; Create module [21]; Designer [22]; Researcher [23]; Analyst [24]; Forms FAQ [27]; Places [28]; Viva Topics [29]; connectors [30]; Fabric data agent [31]; oversharing blueprint and SAM [32]; Restricted SharePoint Search [33]; agents overview [34]; Agent Builder [35]; tool comparison [36]; SharePoint agents [38]; Copilot in SharePoint [39]; Planner Agent [40]; Copilot Studio MCP [42]; Copilot memory [43]; DLP for Copilot [45]; Agent 365 [46]; Entra Agent ID [47]; Copilot Dashboard [48]; Forrester TEI [49]; Frontier terms [52]; Work IQ CLI/MCP [53]. Not re-fetched (unchanged, low risk): [6], [13], [25], [26], [37], [41], [44], [50], [51].
+- **Exam codes and certification:** no Microsoft exam code in the file; the course is described as an M365.FM certificate, not a Microsoft certification (About box, FAQ, editorial note 1).
+- **Corrections (old -> new):**
+  - Comparison table, Agents row: Copilot Chat (Basic) "agents that use web data; pay-as-you-go agents for work data" -> "declarative agents grounded in instructions and public websites; other agents pay-as-you-go" (wording on [1]); the Basic column now carries the web-data wording instead of "Same as Copilot Chat (Basic)".
+  - Price table: Copilot Business adds "$18.90 paid monthly"; Copilot Chat condition "Entra account users with an eligible Microsoft 365 subscription" -> "no additional cost for Microsoft Entra account users" (wording on [3]).
+  - Web search default: "on by default in commercial tenants" -> available unless the optional connected experiences policy is disabled; user toggle location added (Settings > Personalization > Advanced) [5].
+  - Frontier bullet: claim that [52] names Code and Autopilot removed; status now cited to [11]; added that only Copilot-licensed users see Frontier features [52].
+  - Teams: the quote "visible only to the user who asks them" is not on [16] -> "can ask prompts that are only visible to them"; policy "On" row now states the organizer's options.
+  - Researcher: unverifiable quote "designed for deep, multi-step research tasks" replaced by a paraphrase.
+  - Connectors table: federated connectors are read-only, with write actions announced from October 2026 [30].
+  - Three ways to build: [36] now recommends Work IQ Dev Tools (preview) as the pro-code starting point for declarative agents; added. Removed [36] from the Teams Toolkit rename note ([36] does not state the rename).
+  - Copilot in SharePoint: the itemized "included" list was not on [39] -> "everyday capabilities included; advanced work (entire sites and solutions, real-time Autofill, large-scale document review) uses Copilot Credits".
+  - Places: [unverified] resolved with new source [54] (licensing changes effective April 1, 2026).
+  - Viva Topics: two quotes did not match [29] verbatim -> shorter exact fragment and a paraphrase.
+  - Fabric: "cross-geo processing" -> "cross-geo processing and storing for AI".
+  - Agent Store: [34] does not name the Agent Store; the sentence now cites [31].
+  - Copilot memory: marked as preview; eDiscovery covers saved and inferred memories, not custom instructions [43].
+  - Copilot Dashboard: quote "a broad approximation, not a precise measurement" is not on [48] -> exact quote "broad approximations based on the best available research rather than precise calculations"; license wording "no paid Viva Insights subscription; 50 Copilot or 50 Viva Insights licenses for all features".
+  - Forrester: license cost $5.8 million -> $5.7 million; disclaimer quote corrected to "makes no assumptions as to the potential ROI that other organizations will receive" [49].
+  - Limits section: [27] only covers performance evaluation in Forms; sentence now says exactly that, and the human-accountability point stands as our view.
+  - Glossary Agent 365: now uses the exact "observability platform for AI" wording [46].
+  - The other four [unverified] items (Copilot Actions lineage, demo figures, preview agent names "Magma"/Facilitator/Interpreter, course completion time) were reworded so that no unsupported claim remains; tags removed. Editorial notes 4 and 5 updated; source [54] added.
+  - To stay inside the 12,000-word target, removed the Module 3 intro sentence and tightened four new sentences. New count 11,990.
+- **Remaining open items:** Copilot Business discount ends December 31, 2026 (update on January 1, 2027); Autopilot and Code status change fast [7][11]; federated connector write actions not yet confirmed as live; Copilot memory and DLP for prompts are preview; Analyst license still not stated by Microsoft (note 7); Agent Builder entry-point label (note 6).
+- **Verdict:** approved after corrections. Fact checker, December 4, 2026.
+
+### Round 3: critic, SEO specialist, subject expert
+
+- **Critic (reader value):** the short answer now also answers the license question (Copilot Chat included, add-on needed for your own mail, files and meetings). Removed or rewrote sentences that retold videos (Scout launch details, "second video of Module 2", "Falcon project", plugin video, Copilot Actions video, demo metrics, IT-support video, preview agent names, "correction to the video"), the Module 8 filler intro and the Module 1 privacy paragraph that Module 9 and the FAQ repeat. Example 1 now says where the citation check happens (Outlook thread summary). No em dashes, no marketing claims added.
+- **SEO specialist:** meta description rewritten around the license question (153 characters); meta title unchanged (55 characters). The proposed `/en/learn/how-to-use-...` slug was replaced with the published URL https://www.m365.fm/learn/course/copilot-productivity-professional/how-to-use-microsoft-365-copilot/, and the "[Editor: ...]" course placeholder with the course page https://www.m365.fm/learn/course/copilot-productivity-professional/ (linked from the About box, the certification FAQ, the first-steps checklist and "Further reading"). Editorial note 14 and the BreadcrumbList suggestion updated. FAQ "Is Microsoft 365 Copilot free?" now reads "Is Microsoft 365 Copilot free, and which license do I need?". Entity links in "Further reading" cut from 34 to 16 core terms; the 30 blog posts stay. Glossary entries for Auto and Microsoft Foundry removed (defined in the modules). H1 > H2 > H3 hierarchy and TOC anchors unchanged.
+- **Subject expert (Microsoft 365 Copilot):** advice on governance, oversharing, Restricted SharePoint Search, Restricted Content Discovery, Agent Builder, Copilot Studio, MCP, Cowork approvals and the 90-day plan is sound. Gaps closed with one new source [55] (Purview for Microsoft 365 Copilot, checked online December 4, 2026): two control rows (DSPM data risk assessments for oversharing; sensitivity label inheritance and the VIEW and EXTRACT usage rights for encrypted files), a default-label tip, [55] added to the Purview control point and to the day 1 to 30 oversharing review (SAM reports or a Purview data risk assessment). Example 2 now warns that employees without the add-on can use a SharePoint-grounded agent only with pay-as-you-go billing [1]. One web lookup plus one page fetch.
+- **Exam codes and certification:** none in the file; the course is described as an M365.FM certificate, not a Microsoft certification.
+- **Word count:** `wc -w` on H1 through the end of "Conclusion and first steps": 11,987 (round 2: 11,990).
+- **Sign-off:** Critic: satisfied. SEO specialist: satisfied. Subject expert: satisfied. Open before publication: author bio placeholder in the author box; volatile facts in note 4 (Copilot Business discount ends December 31, 2026).
