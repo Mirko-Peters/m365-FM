@@ -156,7 +156,7 @@ The access type of a table permission decides which rows a role sees [9]:
 
 ### The 2026 change to authorization
 
-The second video says the 2026 release wave 1 "unifies" portal users with Dataverse identities: contacts get synced as Dataverse system users, and web roles map to Dataverse security roles. Microsoft's Power Platform developer blog describes this as **enhanced authorization**. Each web role is mapped to a Dataverse security role, table permissions become record filter privileges, and Dataverse enforces access at the data layer [22].
+The second video says the 2026 release wave 1 "unifies" portal users with Dataverse identities: contacts get synced as Dataverse system users, and web roles map to Dataverse security roles. Microsoft's Power Platform developer blog describes this as **enhanced authorization**, which Microsoft Learn labels preview [26]. Each web role is mapped to a Dataverse security role, table permissions become record filter privileges, and Dataverse enforces access at the data layer [22].
 
 One detail in the video needs a correction. The video says Microsoft synchronizes existing sites automatically. The blog says "Customers can opt in to this feature as they transition to the new model", and that the feature is turned on only after its migration completes [22]. Two side effects matter for old portals: plug-ins now run in the external user's mapped context and can fail, and secured Dataverse columns are protected by default [22]. Test both before you opt in.
 
@@ -369,6 +369,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 23. Manage and monitor capacity (Power Pages; ms.date March 17, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/power-pages/admin/capacity-management (S, read from Microsoft's published source file of the page)
 24. Power Apps Premium price update (published September 9, 2026; effective January 1, 2027). Microsoft Licensing News. https://www.microsoft.com/en-us/licensing/news/power-apps-premium-price-update (S)
 25. Important changes (deprecations) coming in Power Platform (ms.date November 23, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-platform/important-changes-coming (S, read from Microsoft's published source file of the page)
+26. Enable enhanced authorization (preview) (ms.date July 9, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-pages/security/unify-pages-security-with-dataverse (S, Round A of sibling course)
 
 Competitor pages for the competitive analysis: titles and snippets from web search only; the pages were not opened because the shared web-fetch budget was used up.
 

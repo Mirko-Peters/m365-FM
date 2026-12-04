@@ -188,7 +188,7 @@ The most common leak is a Global read permission on a table that holds customer 
 
 ### Enhanced authorization
 
-The video mentions "native Dataverse authorization" in public preview. In July 2026 Microsoft described the feature as Enhanced Authorization: "authorization for external users is now enforced natively in Dataverse" [13]. Each external user (a contact) is mapped to a Dataverse system user per site, and each web role is mapped to a Dataverse security role. These system users get no direct Dataverse access and need no extra license [13]. Makers opt in, the existing configuration is translated, and the feature is enabled only after migration completes [13]. Neither the blog post nor the table permissions page [9] states preview or GA status, so check the current state in your tenant before you design around it. The Custom access type requires a site with enhanced authorization [9].
+The video mentions "native Dataverse authorization" in public preview. In July 2026 Microsoft described the feature as Enhanced Authorization: "authorization for external users is now enforced natively in Dataverse" [13]. Each external user (a contact) is mapped to a Dataverse system user per site, and each web role is mapped to a Dataverse security role. These system users get no direct Dataverse access and need no extra license [13]. Makers opt in, the existing configuration is translated, and the feature is enabled only after migration completes [13]. Microsoft Learn labels the feature preview (July 2026) [19], so check the current state in your tenant before you design around it. The Custom access type requires a site with enhanced authorization [9].
 
 ## Power Pages licensing (as of December 2026)
 
@@ -324,6 +324,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 16. Power Pages pricing. Microsoft. https://www.microsoft.com/en-us/power-platform/products/power-pages/pricing (S)
 17. Power Platform licensing FAQs (last updated October 8, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq (S)
 18. Create a plan (last updated February 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-apps/maker/plan-designer/create-plan (S)
+19. Enable enhanced authorization (preview) (ms.date July 9, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-pages/security/unify-pages-security-with-dataverse (S, Round A of sibling course)
 
 # Editorial notes
 
