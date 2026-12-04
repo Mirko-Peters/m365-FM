@@ -64,9 +64,11 @@ class Run(unittest.TestCase):
             doc = Q.load_keys(Q.fernet())
             self.assertFalse((d / "o.json").exists())
             groups = pub["courses"][c["id"]]["groups"]
+            want = {}
+            for _, gid, _, _, keep in Q.sources(c): want[gid] = want.get(gid, 0) + keep   # Videos + Lernartikel der Einheit
             for i, m in enumerate(c["modules"]):
                 g = groups[f"{c['id']}-m{i + 1}"]
-                self.assertEqual(len(g["en"]), Q.VIDEO_KEEP * len(m["videos"]))
+                self.assertEqual(len(g["en"]), want[f"{c['id']}-m{i + 1}"])
                 self.assertEqual([x["id"] for x in g["en"]], [x["id"] for x in g["de"]])
                 self.assertEqual(len({x["id"] for x in g["en"]}), len(g["en"]))
             self.assertNotIn('"a"', json.dumps(pub)); self.assertNotIn("why", json.dumps(pub))
