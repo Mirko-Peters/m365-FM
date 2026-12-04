@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-27
 topics: [microsoft-365-lighthouse]
+video: nExLxjt9LPs
+video_title: "Microsoft 365 Lighthouse: The Free Tool You Aren't Using"
+video_date: 2026-11-28
 keypoints:
   - "Lighthouse is for partners enrolled in the Cloud Solution Provider program, both direct-bill partners and indirect resellers. Customers do not need to enroll in CSP."
   - "A customer tenant needs delegated access through GDAP or DAP, a qualifying subscription, no more than 2500 licensed users and the same geographic region as the partner."
