@@ -157,7 +157,7 @@ After saving, Copilot asks you to test in chat, or you select **Test** on the wo
 
 The second video was recorded with the Frontier version. Three points need care:
 
-- It says the agent works within a **100-second window** for responses from external actions. The support page states no time limits [1]. Treat it as the video's observation.
+- It says the agent works within a **100-second window** for responses from external actions. The support page states no time limits [1]. The figure matches Copilot Studio, where an agent flow used as a tool must respond "within the 100-second action limit" [12]; for the Workflows agent, treat it as the video's observation.
 - It says the agent uses **message-based** billing. Copilot Studio now bills in Copilot Credits [10], and the support page does not state a price for the Workflows agent [1].
 - It says your **DLP policies apply**. Microsoft says tenant and environment DLP policies don't apply to the workflows environment, which has its own fixed policy [11].
 
@@ -326,6 +326,7 @@ All sources accessed December 4, 2026. (S) = opened and checked by this author t
 9. Knowledge sources overview (Copilot Studio; last updated November 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio (S)
 10. Copilot Credits billing rates and management (last updated November 24, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management (S)
 11. Microsoft 365 Copilot workflows environment for Workflows agents (last updated September 1, 2026). Microsoft Learn. https://learn.microsoft.com/microsoft-365/copilot/workflows-environment-workflows-agents (S)
+12. Create an agent flow as a tool (last updated November 10, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create (S, opened December 4, 2026 during the Power Platform Developer Advanced fact check)
 
 # Editorial notes
 
@@ -359,3 +360,7 @@ All sources accessed December 4, 2026. (S) = opened and checked by this author t
 - Short answer covers the decision before the first H2; keyword in H1, intro and an H2; meta title character count corrected to 52, description to 147; course page linked 2x; prev (unit 15) and next (unit 17) links correct.
 - First person changed to "we". No wrong statements found; the three-option table and five-question test do not repeat units 14 and 15.
 - Word count (`wc -w`, H1 to end of conclusion): 4084.
+
+### Consistency fix 2026-12-04
+
+- Added [12]: the Copilot Studio tool page states a 100-second action limit for agent flows used as tools. One line in the video check now cites it; for the Workflows agent itself the figure stays unconfirmed.
