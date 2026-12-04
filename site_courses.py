@@ -302,6 +302,7 @@ def build(g, posts, ents):
     cx = PIL.Ctx(BASE, ents, en_posts, de_posts, g.get("episode_slugs"), {})
     _pv = g.get("pillar_videos") or {}
     pages, r2, dims = _pv.get("pages") or {}, _pv.get("r2") or {}, _pv.get("dims") or {}
+    vld = _pv.get("ld") or set()
     n = 0
     for c in cs:
         dt = c.get("date") or UPDATED
@@ -333,9 +334,11 @@ def build(g, posts, ents):
                    "url": gu, "mainEntityOfPage": gu, "datePublished": dt, "dateModified": dt, "wordCount": gd["words"],
                    "author": {"@type": "Person", "@id": f"{BASE}/community/u/{PIL.AUTHOR}/#person", "name": "Mirko Peters", "url": f"{BASE}/community/u/{PIL.AUTHOR}/"},
                    "publisher": {"@id": f"{BASE}/#org"},
-                   "video": [{"@type": "VideoObject", "name": vtitle(v), "embedUrl": f"https://www.youtube.com/embed/{v}", "url": f"https://www.youtube.com/watch?v={v}"}
-                             for n_ in range(a, min(z, len(c["modules"])) + 1) for v in c["modules"][n_ - 1]["videos"]][:60],
                    "isPartOf": {"@type": "Course", "@id": course_url(BASE, c, "en") + "#course", "name": title(c, "en"), "url": course_url(BASE, c, "en")}}
+            # Videos nur als Verweis auf die VideoObject-Knoten der Videoseiten (Pflichtfelder stehen dort), keine zweite unvollstaendige Beschreibung
+            vref = [{"@id": (pages.get(v) or {})["en"][0] + "#video"} for n_ in range(a, min(z, len(c["modules"])) + 1) for v in c["modules"][n_ - 1]["videos"]
+                    if (pages.get(v) or {}).get("en") and (pages.get(v) or {})["en"][0] in vld]
+            if vref: art["video"] = vref[:60]
             ld = [art, PIL._crumb_ld(BASE, crumbs)]
             faq = PIL.faq_of(d["article"])
             if faq: ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in faq]})
@@ -370,7 +373,7 @@ def build(g, posts, ents):
             b = PIL._shell(g, lang, f'{PIL.CSS}{PV.CSS}{CSS}{_crumbs_html(crumbs)}<h1>{esc(title(c, lang))}</h1><p class="cr-meta">{meta}</p><p>{esc(c["short"][lang])}</p>'
                            f'{how}{gcard}{mods}{quiz_box(c, lang, BASE, groups)}')
             alts = {l: course_url(BASE, c, l) for l in LANGS}
-            parts = [{"@type": "Article", "name": x["d"]["h1"], "url": guide_url(BASE, c, x["g"]), "inLanguage": "en"} for x in docs]
+            parts = [{"@id": guide_url(BASE, c, x["g"]) + "#article", "name": x["d"]["h1"], "url": guide_url(BASE, c, x["g"])} for x in docs]   # Verweis, kein Article-Knoten ohne Pflichtfelder
             ld = [{"@context": "https://schema.org", "@type": "Course", "@id": cu + "#course", "name": title(c, lang), "description": c["short"][lang], "inLanguage": lang, "url": cu,
                    "provider": {"@id": f"{BASE}/#org"}, "isAccessibleForFree": True, "educationalLevel": (c.get("level") or {}).get(lang, ""),
                    "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"},

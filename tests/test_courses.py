@@ -162,6 +162,7 @@ class Pages(unittest.TestCase):
             self.assertIn(f"Vorbereitungskurs: {c['name']['de']}", de)
             ld = self.pages[f"{BASE}/learn/course/{c['id']}/"]["ld"][0]
             self.assertEqual(ld["@type"], "Course"); self.assertTrue(ld["isAccessibleForFree"])
+            self.assertFalse([x for x in ld.get("hasPart", []) if "@type" in x])   # Lernartikel nur als Verweis, kein Article ohne Pflichtfelder
 
     def test_test_pages_noindex_without_answers(self):
         for c in ALL():
@@ -188,7 +189,7 @@ class Pages(unittest.TestCase):
                     for v in c["modules"][k - 1]["videos"]: self.assertIn(v, seg)
                 ld = self.pages[f"{BASE}/learn/course/{c['id']}/{gd['slug']}/"]["ld"]
                 self.assertEqual(ld[0]["isPartOf"]["@type"], "Course")
-                self.assertTrue(ld[0]["video"])
+                self.assertTrue(all(set(x) == {"@id"} for x in ld[0].get("video", [])))   # nur Verweise auf VideoObject der Videoseiten (check_schema.py)
 
     def test_without_quiz_and_guide(self):
         files, sm, pages = build_all(None, guide=False)
