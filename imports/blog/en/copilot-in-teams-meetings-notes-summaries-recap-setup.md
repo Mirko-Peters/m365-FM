@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-18
 topics: [copilot, teams, teams-meeting-transcription]
+video: wjYeCF-QRSs
+video_title: "Use Microsoft Copilot in Teams   Configuration Steps, Best Practices and Real Meeting Use Cases"
+video_date: 2026-10-30
 keypoints:
   - "Organizers choose Allow Copilot and Facilitator under Online meeting options > Copilot and other AI, with During and after the meeting, Only during the meeting or Off."
   - "Admins set the Copilot value in the meeting policy under Meetings > Meeting policies > Recording & transcription. The default is On with saved transcript required."
