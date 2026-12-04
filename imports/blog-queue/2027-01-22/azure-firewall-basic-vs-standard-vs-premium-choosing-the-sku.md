@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-22
 topics: [azure-firewall, azure-monitor]
+video: PoyYshLsGag
+video_title: "Azure Firewall SKUs: Basic vs Standard vs Premium Compared"
+video_date: 2026-10-21
 keypoints:
   - "Learn lists autoscale limits of up to 250 Mbps for Basic, up to 30 Gbps for Standard and up to 100 Gbps for Premium."
   - "Basic has no DNS proxy, no network-level FQDN filtering and no web categories, and its threat intelligence runs in alert mode only."
