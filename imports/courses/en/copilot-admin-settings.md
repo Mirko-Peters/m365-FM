@@ -9,7 +9,7 @@
 | Search intent | Practical: "Where do I configure Microsoft 365 Copilot for my tenant, which settings live outside the Copilot page, how do I control web search, and how do I avoid wasting Copilot licenses?" Audience: Microsoft 365 admins, AI administrators, license and billing owners |
 | Secondary keywords | Copilot settings admin center, AI Administrator role, Allow web search in Copilot policy, Copilot web search Cloud Policy, Copilot license assignment group, Copilot usage report, Get-MgSubscribedSku Copilot, Copilot pay-as-you-go billing policy, Copilot Frontier admin, Copilot in Edge admin, Copilot Teams meetings limited mode |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,526 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,544 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -35,7 +35,7 @@ Checked on December 4, 2026 with web searches for "Microsoft 365 Copilot admin s
 > - The Copilot settings page is the starting point, not the whole story. Thirteen features change in another service or policy [1].
 > - AI Administrator manages "all aspects of Microsoft Copilot" but "doesn't manage human user licensing" [5]. Plan a second role for seats.
 > - If you never configure **Allow web search in Copilot**, web search is on for Microsoft Copilot and Copilot Chat. The DPA, HIPAA and the EU Data Boundary do not apply to the generated search queries [2].
-> - As of December 2026, Microsoft 365 Copilot lists at $30.00 per user per month (paid yearly). Copilot Business is $18.00 until December 31, 2026, then $21.00 [4].
+> - As of December 2026, Microsoft 365 Copilot lists at $30.00 per user per month (paid yearly). Copilot Business is $18.00 paid yearly ($18.90 paid monthly) until December 31, 2026, then list price $21.00 [4].
 > - A pay-as-you-go budget only sends emails. "The system doesn't enforce the budget" [9].
 > - Frontier features are previews without HIPAA BAA coverage or ISO 27001 compliance [10]. Keep Frontier to a named pilot group.
 
@@ -148,7 +148,7 @@ Seats assigned by seniority sit unused while daily users wait. Both videos make 
 |---|---|---|
 | Microsoft 365 Copilot Chat | Included at no additional cost for eligible Entra account users; agents are metered [4] | Included |
 | Microsoft 365 Copilot | Add-on for eligible plans such as Microsoft 365 E5, E3, F1, F3 and the Business plans; included in Microsoft 365 E7 [3] | $30.00 per user per month, paid yearly, or $31.50 paid monthly on an annual commitment [4] |
-| Microsoft 365 Copilot Business | Add-on for organizations with eligible Business plans (Business Basic, Standard, Premium, Apps for Business, Teams Essentials), "up to 300 licensed users per tenant", annual commitment [3] | $18.00 per user per month, paid yearly, until December 31, 2026; regular price $21.00; promotional pricing "applies to the first year only" [4] |
+| Microsoft 365 Copilot Business | Add-on for organizations with eligible Business plans (Business Basic, Standard, Premium, Apps for Business, Teams Essentials), "up to 300 licensed users per tenant", annual commitment [3] | $18.00 per user per month paid yearly, or $18.90 paid monthly, until December 31, 2026; list price $21.00; promotional pricing "applies to the first year only" [4] |
 
 Two practical consequences. First, if you are a small business planning to buy Copilot Business, the discount window closes on December 31, 2026 [4]. Second, organizations above 300 users "should use Microsoft Copilot licensing options designed for enterprise environments" [3]. For the wider licensing picture, including CSP terms, see [unit 1 on Microsoft 365 licensing and CSP](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-licensing-csp/).
 
@@ -289,7 +289,7 @@ A 60-person accounting firm on Microsoft 365 Business Premium wants Copilot for 
 ## Limits and licensing (as of December 2026)
 
 - Many Copilot settings have no documented API; limited mode for Teams meetings is one that does [12].
-- Prices: Microsoft 365 Copilot $30.00 per user per month (paid yearly); Copilot Business $18.00 promotional until December 31, 2026, regular $21.00; Copilot Chat included, agents metered [4]. Prices are US list prices; your CSP or Enterprise Agreement price may differ.
+- Prices: Microsoft 365 Copilot $30.00 per user per month (paid yearly); Copilot Business $18.00 paid yearly or $18.90 paid monthly, promotional until December 31, 2026, list price $21.00; Copilot Chat included, agents metered [4]. Prices are US list prices; your CSP or Enterprise Agreement price may differ.
 - Microsoft 365 E7 includes Microsoft Copilot; Copilot Business supports up to 300 licensed users per tenant [3].
 - Pay-as-you-go needs an Azure subscription in the same tenant [9].
 - Web search queries are outside the DPA, HIPAA and the EU Data Boundary [2].
@@ -383,3 +383,16 @@ All sources opened on December 4, 2026. (S) = opened and checked in this session
 - Internal links: course page (3x), units 16 and 18 (previous, next), units 1, 3, 13, 20; Copilot course article `copilot-privacy-and-memory` (file exists in `imports/courses/en/`); blog `blog:mirko-p/mastering-microsoft-365-copilot-with-powershell` (key present in `data/sidebar_related.json`); entity `mirko-peters` (data/entities.json). Links not tested live.
 - Word count (`wc -w`, H1 to end of conclusion): 4,526.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Re-opened [4], [5], [9]. Confirmed: AI Administrator scope, consent exception and "doesn't manage human user licensing" [5]; pay-as-you-go roles, Azure subscription, budget alerts only and not enforced, two-hour stop, Cowork and Work IQ billed elsewhere [9]; US prices $30.00/$31.50 and Copilot Business $18.00 yearly, $18.90 monthly, list $21.00, promo July 1 to December 31, 2026, first year only [4].
+- Added the $18.90 monthly Copilot Business price in three places so prices match `which-microsoft-copilot-do-i-have.md`.
+- Final word count (`wc -w`, H1 to end of conclusion): 4,544.
+- `Get-MgSubscribedSku` example checked: properties `SkuPartNumber`, `ConsumedUnits`, `PrepaidUnits.Enabled` and scope `LicenseAssignment.Read.All` match [8]. No change.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Checked short answer against the main keyword, meta title (48) and description (151), 7 FAQs, two course page links, Updated line, About box and prev/next links (unit 16 microsoft-365-backup-ransomware, unit 18): all correct.
+- Overlap with unit 18 and the Copilot course: security, DLP and audit are linked, not repeated; the user side of web search links to `copilot-privacy-and-memory`. No text changes, so no net words added (close to the limit).
+- Word count unchanged: 4,544.

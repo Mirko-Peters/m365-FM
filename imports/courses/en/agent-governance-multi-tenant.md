@@ -9,7 +9,7 @@
 | Search intent | Practical and strategic: "We run several Microsoft 365 tenants. How do we keep Copilot settings and agents consistent across them, what can Microsoft's tools manage centrally today, and where are the gaps?" Audience: admins and architects in groups with several tenants, managed service providers, IT governance leads |
 | Secondary keywords | manage agents across tenants, All tenants Microsoft 365 admin center, Microsoft Entra Tenant Governance, multitenant organization Copilot, Copilot desired-state configuration baseline, Copilot Studio multitenant mode, Power Platform tenant isolation, agent sprawl Agent 365, Copilot in SharePoint admin controls, hub-and-spoke AI governance |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,288 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,403 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -36,7 +36,7 @@ Checked on December 4, 2026 with web searches for "multi-tenant Copilot governan
 > - Microsoft says Tenant Governance "isn't the same as Multitenant Collaboration (MTO) in Microsoft 365". MTO is for people working together; Tenant Governance is for admins [1][4].
 > - Viewing and managing agents across tenants needs no extra license. Seeing agent risk and activity needs Agent 365 licenses for end users [1].
 > - In each governed tenant, AI Administrator and Global Administrator can add, install and block agents; Global Reader can only view [1].
-> - Baselines cover only supported tenant-wide settings, and early testers report delegated-only APIs and gaps in audit logging [2][16].
+> - Baselines cover only supported tenant-wide settings, and delegated access alone doesn't grant every setting: each workload needs its own fine-grained permissions [2][3].
 > - Copilot Studio multitenant mode lets one tenant host an agent for users in another. It is in preview, has no end-user authentication yet, and the host pays [9].
 > - Copilot in SharePoint (formerly Knowledge Agent) is managed with Site AI settings and Restricted Content Discovery since November 1, 2026, tenant by tenant [12].
 > - Multiple account access, which let users bring Copilot from one account to another, is no longer available [8].
@@ -47,7 +47,7 @@ Checked on December 4, 2026 with web searches for "multi-tenant Copilot governan
 
 A tenant is the unit of almost every Copilot control. Web search policy, agent settings, connector permissions, sensitivity labels, DLP rules for Copilot and the agent registry are all configured inside one tenant. Many groups run several: after acquisitions, for legal entities in different countries, or for a separate test tenant.
 
-The third video in this unit, "The Multi Tenant Copilot Trap: Mastering Global AI Governance", makes three points. There is no global AI admin center. Cross-tenant identity is not cross-tenant governance. And manual per-tenant management multiplies drift. The second and third points still hold. The first is partly outdated: since mid-November 2026 there is an All tenants view in the Microsoft 365 admin center, in public preview for agents, baselines and AI cost [2][3]. It does not remove tenant boundaries, though. Microsoft says "centralized management does not remove tenant boundaries" [2], and the preview covers only part of what the video lists.
+The third video in this unit, "The Multi Tenant Copilot Trap: Mastering Global AI Governance", makes three points. There is no global AI admin center. Cross-tenant identity is not cross-tenant governance. And manual per-tenant management multiplies drift. The second and third points still hold. The first is partly outdated: since mid-November 2026 there is an All tenants view in the Microsoft 365 admin center, in public preview for agents, baselines and AI cost [2][3]. It does not remove tenant boundaries, though. Microsoft says "Centralized administration doesn't remove tenant boundaries" [2], and the preview covers only part of what the video lists.
 
 The first video, "Microsoft Agent 365: Stop AI Agent Sprawl in Your Company", explains why agents pile up and how Agent 365 acts as a registry and control room. The second, "Stop! The SharePoint Knowledge Agent Isn't What You Think", covers a feature that has since been renamed and moved to different admin controls. Both are updated below.
 
@@ -73,7 +73,7 @@ MTO itself adds little to Copilot. Three points are documented:
 
 ## The All tenants view in the Microsoft 365 admin center
 
-Microsoft announced the new experience in Message center post MC1558024 on November 17, 2026, with a public preview rollout from mid-November to early December 2026 [3]. The status of each part, as of December 2026 [2]:
+Microsoft announced the new experience on November 17, 2026 [2]. The status of each part, as of December 2026 [2]:
 
 | Capability | What it does | Status |
 |---|---|---|
@@ -116,15 +116,14 @@ The block rule matters in an incident. If your role in one subsidiary is Global 
 
 ### Honest limits of the preview
 
-Microsoft's own wording: baselines cover "only supported tenant-wide settings", agent actions are "limited to supported agents", and availability "may vary by eligibility, licensing", roles, geography and rollout status [2]. An early hands-on review by Vasil Michev adds, as of November 18, 2026 [16]:
+Microsoft's own wording: baselines cover "only supported tenant-wide settings", agent actions are limited to supported agents and your delegated permissions, and availability "may vary by eligibility, licensing", roles, geography and rollout status [2]. The configuration and cost pages add, as of December 2026 [3][16]:
 
-- Baselines cover a limited set of Copilot and Agent 365 settings that have Graph API support, and only one baseline can be assigned per tenant.
-- There are no bulk actions for agents and no bulk drift remediation. Agent Map and deleted agents are not available in the cross-tenant view.
-- The backend APIs support only delegated permissions, so automated remediation with an app identity is not possible yet.
-- Audit is split: operations are logged in the Lighthouse portal, and only drift remediations reach the unified audit log.
-- Assigning a baseline to a Lighthouse-managed tenant replaces its existing Lighthouse baselines.
+- The settings a baseline can hold "depend on the configuration resources that the service supports". Microsoft's examples include Copilot, Entra, Exchange, Intune, Security & Compliance and Teams, and a tenant can have several assigned baselines [3].
+- Delegated access through GDAP or Tenant Governance is not enough on its own. You also need the fine-grained permissions of each workload in the baseline [3].
+- Drift is fixed per tenant: you review expected and actual values, select settings and choose **Fix drifts** [3]. Status reflects the last monitoring run, and the monitoring cadence is not yet published [3].
+- AI cost templates are copied into an independent spending policy in each selected tenant. Later template edits don't reach existing policies, and an apply can succeed in some tenants and fail in others [16].
 
-These are one reviewer's findings on an early preview, not Microsoft statements. Treat them as a test list for your own pilot.
+Microsoft's pages don't yet describe bulk remediation across tenants, app-only automation or where these operations appear in the audit log. Test those points in your own pilot before you rely on them.
 
 ## Agent sprawl starts inside each tenant
 
@@ -132,7 +131,7 @@ Cross-tenant tools only show what each tenant already tracks. The first video's 
 
 In every tenant, the agent registry under **Agents** > **All agents** lists agents with filters for status, publisher type, channel, platform and data source, and can export the list to Excel or CSV with more than 30 details per agent [15]. Agent 365 adds owner, usage and risk per agent, Agent Map, a fast block and Copilot Credits cost management by user, group, agent and service [11]. As of December 2026, Agent 365 "is generally available for the Commercial segment on a per user basis", and "at least one user must be licensed with a qualifying Microsoft Agent 365 license to enable Agent 365" [11].
 
-The video quotes a standalone price per user and says Agent 365 is included in Microsoft 365 E7. Microsoft's overview page gives no price [11]. Check your agreement before you budget.
+The video quotes a standalone price per user and says Agent 365 is included in Microsoft 365 E7. Microsoft's licensing FAQ confirms both: Agent 365 is part of Microsoft 365 E7 (list price $99 per user per month) and is also sold standalone at a list price of $15 per user per month [17]. Your agreement price may differ.
 
 How to configure agent access, sharing, ownerless agent rules and Copilot Studio data policies in one tenant is covered in the Copilot course article [Copilot agent governance: how to control agents and their risks](https://www.m365.fm/learn/course/copilot-productivity-professional/control-copilot-agents-risks/). For multi-tenant work, the point is different: write those settings down once, as a standard, and apply the same values everywhere.
 
@@ -268,7 +267,7 @@ A manufacturing group runs four tenants: headquarters, two acquired companies an
 
 - All tenants view: tenant switching GA; agent management, desired-state configuration and AI cost management in public preview [2].
 - Cross-tenant agent management: no extra license; agent risk and activity need Agent 365 user licenses [1].
-- Agent 365: GA per user in the Commercial segment; at least one qualifying license enables it [11].
+- Agent 365: GA per user in the Commercial segment; at least one qualifying license enables it [11]; list price $15 per user per month standalone, included in Microsoft 365 E7 at $99 [17].
 - Tenant Governance: free, basic and premium capabilities; several features in preview [4].
 - MTO: up to 100 tenants, Entra ID P1 or higher in all tenants, same cloud only [5][6].
 - Copilot Studio multitenant mode: public preview, full Copilot Studio license in the host, no end-user authentication, single Dataverse region [9].
@@ -288,7 +287,7 @@ No. Microsoft says Tenant Governance "isn't the same as Multitenant Collaboratio
 
 ### Is there a global admin center for Microsoft 365 Copilot?
 
-Partly. The All tenants view gives central agent management, baselines and AI cost in preview, but Microsoft says it "does not remove tenant boundaries", and not every setting is supported [2].
+Partly. The All tenants view gives central agent management, baselines and AI cost in preview, but Microsoft says it "doesn't remove tenant boundaries", and not every setting is supported [2].
 
 ### What license do I need for multi-tenant agent management?
 
@@ -332,7 +331,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 
 1. Manage agents across multiple tenants in the Microsoft 365 admin center (public preview; last updated November 9, 2026). Microsoft Learn (Agent 365). https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-multi-tenant (S)
 2. Multi-tenant management: Tenants, agents, and AI spend in one place (November 17, 2026). Microsoft 365 Blog, Microsoft Tech Community. https://techcommunity.microsoft.com/blog/microsoft_365blog/multi-tenant-management-tenants-agents-and-ai-spend-in-one-place/4573372 (S)
-3. MC1558024: Microsoft 365 admin center: New multi-tenant management experiences (November 17, 2026). Microsoft 365 Message center, read via the mc.merill.net archive. https://mc.merill.net/message/MC1558024 (S)
+3. Manage configurations across multiple tenants (preview; last updated November 10, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/admin/multi-tenant/configure-multi-tenant (S)
 4. Microsoft Entra Tenant Governance FAQ (last updated November 17, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/faq (S)
 5. Plan for multitenant organizations in Microsoft 365 (last updated March 31, 2026). Microsoft Learn. https://learn.microsoft.com/microsoft-365/enterprise/plan-multi-tenant-org-overview (S)
 6. Multitenant organization FAQ. Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/enterprise/multitenant-org-faq (S)
@@ -345,16 +344,17 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 13. Implement a zoned governance strategy (Copilot Studio guidance; last updated January 20, 2026). Microsoft Learn. https://learn.microsoft.com/en-gb/microsoft-Copilot-studio/guidance/sec-gov-phase2 (S)
 14. Overview of Copilot insights in Microsoft 365 Lighthouse (last updated August 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/lighthouse/m365-lighthouse-copilot-insights-overview (S)
 15. Agent registry in the Microsoft 365 admin center (last updated November 6, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry (S)
-16. Michev, V.: Multi-tenant management for Agent 365, Copilot and Microsoft 365 (November 18, 2026). michev.info. https://michev.info/blog/post/8552/multi-tenant-management-for-agent-365-copilot-and-microsoft-365 (S)
+16. Manage Copilot costs across multiple tenants (last updated November 9, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/admin/multi-tenant/manage-costs-across-multiple-tenants (S)
+17. Licensing FAQ: Microsoft Agent 365 (list prices for Agent 365 standalone and Microsoft 365 E7; no date shown). Microsoft Licensing. https://www.microsoft.com/licensing/faqs/122 (S)
 
-Competitor pages read for the competitive analysis (not cited in the article): blog.admindroid.com "Multi-Tenant Agent Management in Microsoft 365 Admin Center" (S).
+Competitor pages read for the competitive analysis (not cited in the article): blog.admindroid.com "Multi-Tenant Agent Management in Microsoft 365 Admin Center", michev.info "Multi-tenant management for Agent 365, Copilot and Microsoft 365" (S).
 
 # Editorial notes
 
-- Course: M365 Administration Professional (`m365-administration-professional`), unit 20 "Agent governance across tenants", last unit; conclusion points to the final test `https://www.m365.fm/learn/course/m365-administration-professional/test/` instead of a next unit. Videos: oGyQASHkpko "Microsoft Agent 365: Stop AI Agent Sprawl in Your Company" (no English summary in repo; German transcript quotes a standalone per-user price and E7 inclusion; the price is not on Microsoft's overview page [11], so the article only says to check the agreement), Wj96s6123TY "Stop! The SharePoint Knowledge Agent Isn't What You Think" (Knowledge Agent preview in SharePoint Premium; now Copilot in SharePoint, GA rollout, credits split and post-November 1, 2026 controls [12]), CXbapDxGRmE "The Multi Tenant Copilot Trap Mastering Global AI Governance" ("no global AI admin center" partly outdated since the November 2026 All tenants preview [2][3]; hub-and-spoke and rollout gates still valid as advice).
+- Course: M365 Administration Professional (`m365-administration-professional`), unit 20 "Agent governance across tenants", last unit; conclusion points to the final test `https://www.m365.fm/learn/course/m365-administration-professional/test/` instead of a next unit. Videos: oGyQASHkpko "Microsoft Agent 365: Stop AI Agent Sprawl in Your Company" (no English summary in repo; German transcript quotes a standalone per-user price and E7 inclusion; confirmed with Microsoft's licensing FAQ [17]: $15 standalone, included in E7 at $99 list), Wj96s6123TY "Stop! The SharePoint Knowledge Agent Isn't What You Think" (Knowledge Agent preview in SharePoint Premium; now Copilot in SharePoint, GA rollout, credits split and post-November 1, 2026 controls [12]), CXbapDxGRmE "The Multi Tenant Copilot Trap Mastering Global AI Governance" ("no global AI admin center" partly outdated since the November 2026 All tenants preview [2]; hub-and-spoke and rollout gates still valid as advice).
 - Boundaries: single-tenant agent settings, ownerless rules, Copilot Studio data policies and Entra Agent ID are in the Copilot course article `control-copilot-agents-risks` (linked, not repeated). Connectors and lists in unit 19. GDAP setup in unit 2.
-- Deviation from the big guide (Unit 20): the guide says no cross-tenant control plane is described; corrected with the All tenants preview [1][2][3]. Added Tenant Governance vs MTO vs GDAP [1][4], MTO link redemption [6], Copilot for B2B members [7], Copilot Studio multitenant mode [9], tenant isolation [10], Lighthouse Copilot insights [14], registry export [15].
-- [16] is a third-party hands-on review of an early preview; flagged in the text as one reviewer's findings. [3] is a Message center post read through a third-party archive because the Message center needs sign-in.
+- Deviation from the big guide (Unit 20): the guide says no cross-tenant control plane is described; corrected with the All tenants preview [1][2][3][16]. Added Tenant Governance vs MTO vs GDAP [1][4], MTO link redemption [6], Copilot for B2B members [7], Copilot Studio multitenant mode [9], tenant isolation [10], Lighthouse Copilot insights [14], registry export [15].
+- All sources are Microsoft pages after Round A. The Message center post MC1558024 (read in Round 1 through a third-party archive) and the michev.info review were replaced by Microsoft Learn pages [3][16].
 - Our recommendation, not from a source: hub-and-spoke details, rollout gate table, five metrics, worked example (illustrative numbers), "public reference content only" advice for multitenant mode.
 - Volatile: preview status of all All tenants features [2]; Tenant Governance licensing tiers [4]; Agent 365 licensing [11]; multitenant mode limits [9]; Copilot in SharePoint rollout and billing [12]. Recheck at GA of multi-tenant management.
 - Dates: [7] body says February 12, 2025, metadata February 4, 2026. [6] showed no date in what was read.
@@ -368,3 +368,17 @@ Competitor pages read for the competitive analysis (not cited in the article): b
 - Internal links checked in repo data: course page (3x), final test URL (from the task brief), units 2, 11, 17, 18, 19; Copilot course unit 18 `control-copilot-agents-risks` (artikel-slugs.txt); blog keys in data/sidebar_related.json (microsoft-365-tenant-management-multiple-tenants, preventing-agent-sprawl-in-microsoft-365, agent-365-and-entra-agent-id-explained); entities microsoft-entra-tenant-governance, agent-365, power-platform-tenant-isolation, sharepoint-knowledge-agent, mirko-peters (data/entities.json).
 - Word count (`wc -w`, H1 to end of conclusion): 4,288.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Re-opened [1], [2]; new Microsoft sources [3], [16], [17]. Confirmed: tenant switching GA; agent management, desired-state configuration and AI cost management in public preview [2]; prerequisites, licensing, roles table and block behavior [1].
+- Corrected: tenant-boundary quote now matches [2] ("Centralized administration doesn't remove tenant boundaries"). Removed the third-party claim "one baseline per tenant": Microsoft says a tenant can have multiple assigned baselines [3].
+- Replaced sources: Message center archive (mc.merill.net) by the Learn configuration page [3]; michev.info review by the Learn cost management page [16]; the MC rollout window and the reviewer-only claims (delegated-only APIs, Lighthouse audit split, Lighthouse baseline replacement, no Agent Map) were dropped and turned into an open test list.
+- Agent 365 pricing added from Microsoft's licensing FAQ [17]: $15 per user per month standalone, included in Microsoft 365 E7 at $99 (list prices).
+- Word count (`wc -w`, H1 to end of conclusion): 4,403.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Checked short answer against the main keyword, meta title (58) and description (150), 7 FAQs, course page linked twice, Updated line, About box, previous link (unit 19) and the final test link in About box and conclusion: all correct.
+- Overlap with `control-copilot-agents-risks.md`: single-tenant agent settings are linked, this unit stays with the multi-tenant standard. No text changes.
+- Word count unchanged: 4,403.

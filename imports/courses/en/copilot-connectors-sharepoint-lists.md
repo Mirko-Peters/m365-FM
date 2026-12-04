@@ -9,7 +9,7 @@
 | Search intent | Practical, admin view: "Can an agent in Copilot Studio use our SharePoint lists directly, what are the limits and prerequisites, and how do I keep the tenant's Copilot connectors under control once more of them exist?" Audience: Microsoft 365 and Power Platform admins, AI administrators, SharePoint admins |
 | Secondary keywords | SharePoint list knowledge source, Copilot Studio list limit, 35,000 rows Copilot Studio, Dataverse search SharePoint list, Copilot connectors admin, connector access permissions everyone, connector staged rollout, self-serve sync connectors, connection state failed, Copilot connector inventory |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,458 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,546 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -190,7 +190,7 @@ Federated connectors are controlled at three levels [10]:
 
 "**Installed for** and agent sharing settings don't apply to federated connectors" [10]. If you rely on agent sharing settings to keep connectors away from people, that is a gap. Use staged rollout instead.
 
-Write, update and delete tools "default to **Needs approval**", and a new or changed write tool from the publisher is set back to **Needs approval** [10]. The connectors overview page still calls federated connectors read-only and says write actions "will be available starting early October 2026" [5]. The two pages disagree, so check what your tenant shows.
+Where the publisher provides them, federated connectors also have tools that create, update or delete data in the source system on the user's behalf. These tools "default to **Needs approval**", a new or changed write tool from the publisher is set back to **Needs approval**, and admins can audit the activity in Microsoft Purview [10]. Researcher doesn't support write actions, so connectors stay read-only there [10]. The older connectors overview still calls federated connectors read-only with a note that write actions "will be available starting early October 2026" [5]; the federated connectors page [10] is the current reference.
 
 If you build a custom federated connector on your own MCP server that filters by IP address, allow Microsoft 365 Copilot's static egress IPs [10].
 
@@ -279,7 +279,7 @@ During the quarterly review, the admin of a sales organization opens the Salesfo
 - Connector permissions can't be changed after creation [9].
 - Connector setup requires the AI administrator role [6].
 - Copilot grounding on connectors needs the Copilot add-on or E7; Copilot Studio license and pay-as-you-go give agents only [6].
-- Federated connector write tools: documented on one page, still announced as future on another [5][10].
+- Federated connector write tools: create, update and delete where the publisher provides them, approval required at first, not in Researcher [10].
 - Self-serve sync connectors: preview for a limited set of customers [11].
 
 ## FAQ
@@ -357,7 +357,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Boundaries: first-connector planning, user connect steps and full licensing table are in the Copilot course article `connect-your-data-to-copilot` (linked, not repeated). Agent admin settings, Agent 365 and Copilot Studio data policy baseline are in `control-copilot-agents-risks` and unit 20. Oversharing and RCD in units 11 and 18.
 - Deviation from the big guide (Unit 19): added Dataverse search prerequisite, guest and encryption limits, rename issue [3]; file size and tenant graph grounding [4]; connection states, Copilot visibility, 28-day removal [8]; unchangeable permissions [9]; federated control levels [10]; self-serve preview [11]; RSS retirement date [13].
 - Our recommendation, not from a source: quarterly review, both worked examples (illustrative), crawl frequency advice, "one environment per audience".
-- Volatile: list preview status and limits [1][2]; federated write tools (pages disagree [5][10]); self-serve preview [11]; licensing [6]; RSS end date for existing tenants not published [13].
+- Volatile: list preview status and limits [1][2]; federated write tools ([10] current, [5] still has the October 2026 note); self-serve preview [11]; licensing [6]; RSS end date for existing tenants not published [13].
 - Dates: [1] footer October 5, 2026, metadata November 5, 2026. [3], [6], [12], [14] showed no last-updated date in what was read.
 
 ## Review log
@@ -369,3 +369,15 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Internal links checked in repo data: course page (3x), units 18, 20, 13, 17; Copilot course unit 9 `connect-your-data-to-copilot` (artikel-slugs.txt); blog keys in data/sidebar_related.json (synced-vs-federated-microsoft-graph-connectors-which-should-you-choose, copilot-studio-sharepoint-knowledge-works-for-maker-not-users, conquering-the-5000-item-limit-sharepoint-list-architecture-that-scales); entities copilot-connectors, federated-connectors, knowledge-source, restricted-content-discovery, mirko-peters (data/entities.json).
 - Word count (`wc -w`, H1 to end of conclusion): 4,458.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Re-opened [1], [2], [5], [10]. Confirmed: 10 lists per selection and per agent, 35,000-row quality threshold, Dataverse ingestion, RSS block, guest limit [1] (page itself shows no preview label for lists); release plan still public preview May 2025, GA column empty [2].
+- Corrected: federated connector write tools. [10] (November 16, 2026) describes create, update and delete tools where the publisher provides them, Needs approval by default, Purview audit, read-only in Researcher; [5] still carries the "early October 2026" note. Text, limits list and editorial note now follow [10], consistent with `copilot-context-engineering-mcp.md`.
+- Word count (`wc -w`, H1 to end of conclusion): 4,546.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Checked short answer against the main keyword, meta title (60) and description (147), 7 FAQs, two course page links, Updated line, About box and prev/next links (units 18 and 20): all correct.
+- Overlap with `connect-your-data-to-copilot.md`: user setup and connector planning are linked, this unit stays with the tenant view. No text changes, so no net words added (close to the limit).
+- Word count unchanged: 4,546.

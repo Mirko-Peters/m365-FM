@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "What do I have to secure before I switch on Microsoft 365 Copilot, which Microsoft commitments can I rely on, and which Purview and identity controls do I configure with E3 or E5?" Audience: Microsoft 365 and security admins, compliance leads, data protection officers who sign off a Copilot rollout |
 | Secondary keywords | Copilot security checklist, secure Copilot before deployment, Purview DLP for Copilot, Copilot policy location DLP, Copilot sensitivity labels EXTRACT, Copilot audit log CopilotInteraction, DSPM for AI, Copilot EU Data Boundary Anthropic, Copilot Zero Trust, Copilot oversharing risk, Copilot E3 vs E5 security |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,248 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,285 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -45,7 +45,7 @@ Checked on December 4, 2026 with web searches for "Microsoft 365 Copilot securit
 
 The first video in this unit, "Microsoft Copilot Security: What You Must Know Before Deployment", walks through the Product Terms and the Data Protection Addendum, data residency, licenses and roles as "locks", data exposure through Microsoft Graph, sensitivity labels and compliance rules, and how the admin center, Purview and Defender fit together. It ends with three checks for your tenant this week. The principles are still correct. Two things to update while you watch: Purview now calls its central AI view Data Security Posture Management, with DSPM for AI marked "classic" [10][11], and DLP for Copilot has its own policy location with more rule types than when the video was made [3].
 
-The video also says Copilot licenses cannot be extended to cross-tenant guest accounts. I could not confirm that statement on a current Microsoft page, so treat it as unverified and check it against your licensing terms before you rely on it.
+The video also says Copilot licenses cannot be extended to cross-tenant guest accounts. A Microsoft Q&A forum answer says the same, but as of December 2026 no Microsoft Learn or licensing page states it, so treat it as unverified and check it against your licensing terms before you rely on it.
 
 The second video, "Microsoft Copilot Security: Why Your Data Permissions Are Dangerous", is a long episode of about 54 minutes on the permission risk itself. Its core message matches Microsoft's documentation: Copilot uses the permissions you already have [1].
 
@@ -111,7 +111,7 @@ Intune app protection deserves a sentence of its own. Microsoft says it "can pre
 
 For the setup steps, see [unit 4 on Conditional Access and sign-in troubleshooting](https://www.m365.fm/learn/course/m365-administration-professional/conditional-access-sign-in-troubleshooting/) and [unit 5 on Intune app protection policies](https://www.m365.fm/learn/course/m365-administration-professional/intune-app-protection-policies/).
 
-Admin roles belong here too. The AI Administrator can grant tenant-wide consent for apps and agents, but Microsoft Graph application permissions "continue to require Global Administrator approval" [13]. Keep that split: an agent that wants tenant-wide Graph read access should cross a Global Administrator's desk.
+Admin roles belong here too. The role split is in [unit 17](https://www.m365.fm/learn/course/m365-administration-professional/copilot-admin-settings/); the security point is that Graph application permissions "continue to require Global Administrator approval" [13], so an agent that wants tenant-wide Graph read access crosses a Global Administrator's desk.
 
 ## Layer 2: permissions, the real risk
 
@@ -168,7 +168,7 @@ From the Purview service description, as of December 2026 [4]:
 | Insider Risk Management | Not included | Included |
 | Communication compliance analysis of Copilot prompts and responses | Not included | E5 + Copilot or Purview Suite + Copilot |
 
-This table is the most common surprise in pre-rollout reviews. An E3 tenant can block sensitive prompts and audit Copilot, but it cannot use the label rule that keeps confidential files out of Copilot answers. On E3, the fallback is the permission layer: Restricted Content Discovery and real permission fixes [9].
+This table is the most common surprise in pre-rollout reviews. An E3 tenant can block sensitive prompts and audit Copilot, but it cannot use the label rule that keeps confidential files out of Copilot answers. On E3, the fallback is the permission layer: Restricted Content Discovery and real permission fixes [9]. Restricted Content Discovery is a SharePoint Advanced Management feature, and one assigned Copilot license gives your SharePoint admins the SAM features that support Copilot, not the full SAM set (unit 11).
 
 ## Layer 4: monitoring and audit
 
@@ -346,3 +346,16 @@ All sources opened on December 4, 2026. (S) = opened and checked in this session
 - Internal links: course page (3x), units 17 and 19 (previous, next), units 4, 5, 9, 11, 15; Copilot course article `copilot-business-data-permissions` (file exists in `imports/courses/en/`); blog `blog:mirko-p/copilot-audit-logs-explained` (key present in `data/sidebar_related.json`); entity `mirko-peters`. Links not tested live.
 - Word count (`wc -w`, H1 to end of conclusion): 4,248.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Re-opened [10], [11]. Confirmed: new DSPM GA in May 2026, partner sources and Data Security Posture Agent still in preview [11]; DSPM for AI page marked classic, replaced, no new improvements; Copilot license needed for Microsoft 365 Copilot, pay-as-you-go only for other AI apps [10].
+- Cross-tenant guest licensing: only a Microsoft Q&A moderator answer (no documentation cited) says guests cannot get Copilot licenses. Kept as unverified, wording updated.
+- Added a SAM licensing note next to Restricted Content Discovery on E3, consistent with unit 11 (a Copilot license unlocks the SAM features that support Copilot, not all of SAM).
+- Final word count (`wc -w`, H1 to end of conclusion): 4,289.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Checked short answer against the main keyword, meta title (52) and description (148), 6 FAQs, two course page links, About box and prev/next links (units 17 and 19): all correct.
+- Overlap: shortened the AI Administrator consent paragraph, which repeated unit 17, to a link plus the security point. Contracts, DLP and audit are not repeated in unit 17; oversharing tools link to units 9, 11 and the Copilot course article.
+- Word count (`wc -w`, H1 to end of conclusion, same method as before): 4,285.
