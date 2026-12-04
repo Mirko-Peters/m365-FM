@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Meta title | Microsoft 365 Administration Guide: Licensing to Search (55 characters; alternative: "Microsoft 365 Admin Guide: Licensing, Access, Devices", 53 characters) |
-| Meta description | Microsoft 365 administration guide: licensing, CSP, Graph permissions, Conditional Access, Intune, mail flow, OneDrive, Teams, audits and search. Free course. (158 characters) |
+| Meta description | Microsoft 365 administration guide for 2026: licensing, CSP, Graph permissions, Conditional Access, Intune, mail flow, OneDrive, Teams and search. (146 characters) |
 | Slug | `/learn/course/m365-administration-professional/microsoft-365-administration-guide/` (published URL: https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-administration-guide/; English only). Course page: https://www.m365.fm/learn/course/m365-administration-professional/ |
 | Main keyword | Microsoft 365 administration (variants: Microsoft 365 administration guide, Microsoft 365 admin guide, how to manage a Microsoft 365 tenant) |
 | Secondary keywords | Microsoft 365 licensing, group-based licensing, inactive licenses, new commerce experience (NCE), Cloud Solution Provider (CSP), Microsoft 365 Lighthouse, GDAP, Partner Center benefits, Microsoft Graph PowerShell, Graph API permissions, Sites.Selected, Conditional Access policies, report-only mode, break-glass account, AADSTS53003, security defaults, VPN split tunneling Microsoft 365, Intune compliance policy, Intune app protection policy, mail flow rules, transport rules limits, OneDrive deleted user retention, unlicensed OneDrive accounts, Teams policy precedence, Viva Engage vs Teams, Viva Learning, Loop workspaces admin, Microsoft Places, SharePoint permission audit, PnP PowerShell, governance debt, SharePoint search reindex, Viva Topics retirement |
 | Search intent | Informational and practical ("how do I run a Microsoft 365 tenant well, in which order, with which tools"). Secondary: training intent (free admin course, certificate) and commercial investigation (which license, CSP or direct). Audience: Microsoft 365 admins in small and mid-sized organizations, MSP technicians, IT generalists who inherited a tenant, and people preparing for an admin role |
-| Target word count | 9,000 to 12,000 words (longest English competitor found on google.com: about 4,000 words). Actual H1 to end of "Conclusion and next steps" incl. tables, glossary and FAQ (`wc -w`): see Review log |
+| Target word count | 9,000 to 12,000 words (longest English competitor found on google.com: about 4,000 words). Actual H1 to end of "Conclusion and next steps" incl. tables, glossary and FAQ (`wc -w`): 11,605 (after critic/SEO/expert review, December 4, 2026) |
 | Language version | US English (`en-US`). New article, no German version yet: self-referencing canonical, no hreflang pair |
 
 # Competitive analysis (google.com SERP, December 2026)
@@ -39,10 +39,10 @@ Analyzed on December 4, 2026: English results for "Microsoft 365 administration 
 
 > **Key takeaways**
 > - Overspending on Microsoft 365 is usually an assignment problem, not a price problem. Use group-based licensing, check `lastSuccessfulSignInDateTime` and usage reports, and reclaim seats before renewal. New commerce subscriptions can only be cancelled within seven calendar days of purchase [3][4][7].
-> - As of December 2026, US list prices changed on July 1, 2026. Microsoft 365 E3 went from $36.00 to $39.00 and E5 from $57.00 to $60.00. Business Premium stayed at $22.00 [1].
+> - US list prices changed on July 1, 2026. As of December 2026, Microsoft 365 E3 costs $39.00 (was $36.00) and E5 $60.00 (was $57.00). Business Premium stayed at $22.00 [1].
 > - Partners manage customers with least-privilege GDAP relationships (two years maximum, Global Administrator cannot auto-extend) and Microsoft 365 Lighthouse, which is free for CSP partners and covers tenants with up to 2,500 licensed users [10][11][13].
 > - The MSOnline module was retired on May 30, 2025. Use Microsoft Graph PowerShell or Microsoft Entra PowerShell. Prefer delegated permissions and `Sites.Selected` over tenant-wide application permissions [16][18][19].
-> - Build Conditional Access in report-only mode first, keep two emergency access accounts with passkeys, and read the Conditional Access tab in the sign-in log before you change a policy [22][24][25].
+> - Build Conditional Access (Microsoft Entra ID P1) in report-only mode first, keep two emergency access accounts with passkeys, and read the Conditional Access tab in the sign-in log before you change a policy [22][24][25].
 > - App protection policies protect work data in apps on personal phones without enrolling the device. Change "Mark devices with no compliance policy assigned as" to Not compliant when you use device compliance in Conditional Access [29][30].
 > - Unlicensed OneDrive accounts become read-only after 60 days and are archived after 93 days. Reactivation and storage cost money [35].
 > - Permission audits at scale need app-only authentication, throttling-aware code and a simple rule: grant to groups, not to people [46][47][48].
@@ -63,7 +63,7 @@ Analyzed on December 4, 2026: English results for "Microsoft 365 administration 
 9. [Unit 9: Permission audits and governance debt](#unit-9-permission-audits-and-governance-debt)
 10. [Unit 10: Findability and search](#unit-10-findability-and-search)
 11. [Three worked examples](#three-worked-examples)
-12. [Common mistakes and how to avoid them](#common-mistakes-and-how-to-avoid-them)
+12. [Common Microsoft 365 administration mistakes](#common-microsoft-365-administration-mistakes)
 13. [Limits and honest critique](#limits-and-honest-critique)
 14. [Glossary: Microsoft 365 admin terms](#glossary-microsoft-365-admin-terms)
 15. [FAQ: Microsoft 365 administration](#faq-microsoft-365-administration)
@@ -111,12 +111,13 @@ Direct assignment, one user at a time, does not scale and leaves no reason behin
 
 Know the limits before you design groups [3]:
 
+- Every user who benefits needs a license that includes group-based licensing, such as Microsoft Entra ID P1, Microsoft 365 Business Premium or Office 365 E3 and above.
 - You need at least the Groups Administrator, License Administrator or User Administrator role.
 - You can assign licenses to at most 20 groups at a time.
 - Nested groups are not supported. Only members of the first-level group receive licenses.
 - Users without a usage location inherit the tenant location.
 
-**Design choice: group per SKU or group per persona?** A group per SKU ("Lic-E3") mirrors what finance buys and is easy to report on. A group per persona ("Frontline-Retail", "Knowledge-Worker-Sales") carries the reason for the license. Our recommendation: use persona groups as dynamic groups built from HR attributes, and give each persona group the SKUs it needs. Keep one "Lic-Exceptions" group with an owner and an expiry review. This way a mover changes persona and the license follows.
+**Design choice: group per SKU or group per persona?** A group per SKU ("Lic-E3") mirrors what finance buys and is easy to report on. A group per persona ("Frontline-Retail", "Knowledge-Worker-Sales") carries the reason for the license. Our recommendation: use persona groups as dynamic groups built from HR attributes (dynamic membership also needs Entra ID P1), and give each persona group the SKUs it needs. Keep one "Lic-Exceptions" group with an owner and an expiry review. This way a mover changes persona and the license follows.
 
 **Migration from direct to group assignment** starts with an inventory. Each user's license assignment state shows whether a license came from a group or was assigned directly. Filter for the direct ones, add those users to the right group, confirm the group license is active, then remove the direct assignment. Never remove the direct license first, or users lose access for the time in between.
 
@@ -154,7 +155,7 @@ The video names five recurring shapes of waste. They are a good checklist for yo
 - [ ] **Shelf seats:** purchased but never assigned. Compare purchased and consumed units per SKU (`Get-MgSubscribedSku`).
 - [ ] **Over-tiering:** E5 for people who use E3 features, or E3 for frontline staff who need F3.
 - [ ] **Duplicate add-ons:** a standalone product bought before the suite included it (see the July 2026 changes above).
-- [ ] **Shared and service accounts with user licenses:** some need a license, many do not. Check each one.
+- [ ] **Shared and service accounts with user licenses:** some need a license, many do not. A shared mailbox needs no license up to 50 GB unless it needs an archive or a hold. Check each one.
 
 ### Reclaim without breaking things
 
@@ -163,7 +164,7 @@ A license removal is one click in the admin center. On the other side of that cl
 1. **Notify** the user and the manager with a date and a reply option.
 2. **Wait** a fixed period, such as 14 days.
 3. **Remove** the license, ideally by removing the user from the license group.
-4. **Retain** data deliberately. Removing a license does not start the OneDrive cleanup, but unlicensed OneDrive accounts become read-only after 60 days and are archived after 93 days, with fees to reactivate or keep them [34][35]. Unit 6 covers this in detail.
+4. **Retain** data deliberately. Mailbox data is deleted 30 days after the Exchange Online license is removed and cannot be recovered [54], so convert the mailbox to a shared mailbox or place it on hold first if you need it. Removing a license does not start the OneDrive cleanup, but unlicensed OneDrive accounts become read-only after 60 days and are archived after 93 days, with fees to reactivate or keep them [34][35]. Unit 6 covers this in detail.
 
 ### CSP, NCE and renewal
 
@@ -171,7 +172,7 @@ The licensing video describes three ways to buy. An Enterprise Agreement is a di
 
 Most CSP license subscriptions run under the new commerce experience (NCE). It supports monthly, annual and three-year terms and lets you schedule changes that take effect at the end of a term [8]. The rule that costs money: you get a prorated refund only "within seven calendar days of purchase" [7]. After that window, you are committed until the term ends. Two practical consequences:
 
-- Buy annual terms for your stable base and monthly terms for seasonal or uncertain seats.
+- Buy annual terms for your stable base and monthly terms for seasonal or uncertain seats. Monthly terms carry a price premium (around 20 percent over the annual term), so keep them for seats you really expect to drop.
 - Do the reclaim work before you receive the renewal quote. If you clean up after the quote, the quote is already wrong.
 
 **Governance rule:** decide who may buy, not only who may assign. Self-service purchases and trials create licenses that nobody planned. The License Administrator role lets people assign licenses and reprocess group-based licensing without broader rights [15].
@@ -199,7 +200,7 @@ Timing matters for expectations. It can take up to 48 hours for a new customer's
 
 ### GDAP: least privilege for partners
 
-Granular delegated admin privileges (GDAP) replace the old all-or-nothing delegated admin model. With GDAP, the customer explicitly grants specific roles for a limited time, and partners no longer receive Global Administrator by default [12]. Key rules from the GDAP FAQ [13]:
+Granular delegated admin privileges (GDAP) replace the old all-or-nothing delegated admin model. With GDAP, the customer explicitly grants specific roles for a limited time, and new customer relationships no longer get Global Administrator through DAP by default [12][13]. Key rules from the GDAP FAQ [13]:
 
 - The maximum relationship duration is two years.
 - Auto-extend adds six months at a time. Customer consent is not needed to turn it on.
@@ -216,9 +217,9 @@ There is a limit of 100 security groups per customer [12].
 | L2-Workloads | Exchange Administrator, SharePoint Administrator, Teams Administrator, Intune Administrator | second-line technicians |
 | Security-Ops | Security Reader, Security Operator | security analysts |
 | Licensing | License Administrator, Billing Administrator | account managers |
-| Break-fix-GA | Global Administrator, time-bound, no auto-extend | requested per incident with the customer |
+| Break-fix-GA | Global Administrator, in a separate short relationship without auto-extend | requested per incident with the customer |
 
-Microsoft explicitly advises against replacing Global Administrator with "all possible Microsoft Entra roles" [13]. Start small and add a role when a ticket proves the need.
+Keep Global Administrator out of the standing relationship: a relationship that contains it cannot auto-extend [13]. Microsoft also advises against replacing Global Administrator with "all possible Microsoft Entra roles" [13]. Start small and add a role when a ticket proves the need.
 
 ### Partner Center and benefits
 
@@ -258,7 +259,7 @@ The admin centers are good for single changes. PowerShell is how you make the sa
 | SharePoint and OneDrive | SharePoint Online Management Shell, PnP PowerShell | tenant settings, site-level work |
 | Teams | MicrosoftTeams | policies and teams |
 
-The old MSOnline module was retired on May 30, 2025. The AzureAD module was deprecated in March 2024 and received only critical security fixes until March 30, 2025 [18]. Microsoft publishes cmdlet maps for the migration [18]. If a script still starts with `Connect-MsolService`, it is broken or will break.
+The old MSOnline module was retired on May 30, 2025. The AzureAD module was deprecated in March 2024 and received only critical security fixes until March 30, 2025 [18]. Microsoft publishes cmdlet maps for the migration [18]. If a script still starts with `Connect-MsolService` or `Connect-AzureAD`, it is broken or will break.
 
 ### Three PowerShell habits that save time
 
@@ -299,7 +300,7 @@ Keep the certificate in a secure store, not on a file share. Where your automati
 
 ### Sites.Selected: one site, not all sites
 
-A script that reads one SharePoint site does not need Sites.Read.All for the whole tenant. The `Sites.Selected` scope grants nothing on its own. An admin must assign the app a role (read, write, owner or fullcontrol) on a specific site through Graph [19]. The same approach now works for lists, list items, folders and files, in delegated and application mode [19]. Note that granting on a list or item breaks permission inheritance on that resource [19].
+A script that reads one SharePoint site does not need Sites.Read.All for the whole tenant. The `Sites.Selected` scope grants nothing on its own. An admin must assign the app a role (read, write, owner or fullcontrol) on a specific site through Graph [19]. The same approach works for lists, list items, folders and files with the scopes `Lists.SelectedOperations.Selected`, `ListItems.SelectedOperations.Selected` and `Files.SelectedOperations.Selected`, in delegated and application mode [19]. Note that granting on a list or item breaks permission inheritance on that resource [19].
 
 ### Audit what your apps already hold
 
@@ -326,6 +327,8 @@ The app ID `00000003-0000-0000-c000-000000000000` is Microsoft Graph itself [16]
 - [ ] Can a `*.ReadWrite.All` permission become `*.Read.All`, or a tenant-wide scope become `Sites.Selected`?
 - [ ] Is the app still used? Unused apps with high privileges are attack surface.
 
+The script covers application permissions only. Delegated permissions that users or admins consented to are stored separately as OAuth2 permission grants; list them with `Get-MgOauth2PermissionGrant -All` and review tenant-wide grants (`ConsentType` AllPrincipals) the same way.
+
 ## Unit 4: Conditional Access and sign-ins
 
 Passwords and a single MFA prompt are no longer enough to decide who gets in. Conditional Access evaluates signals at every sign-in, such as user, app, location, device state and risk, and then grants, blocks or asks for more [21]. The first video explains the model and three baseline policies. The second shows how Copilot in Microsoft Entra helps read sign-in logs. The third asks whether you still need a VPN for Microsoft 365.
@@ -339,11 +342,11 @@ Every tenant starts with one of two models [21]:
 | License | none | at least Microsoft Entra ID P1 |
 | Customization | on or off | fully customizable |
 | Blocks legacy authentication | yes | if you create the policy |
-| Fits | very small tenants without P1 | everyone with P1 or P2 (Business Premium and E3 include P1 [10]) |
+| Fits | very small tenants without P1 | everyone with P1 or P2 (Business Premium and Microsoft 365 E3 include P1, E5 includes P2) |
 
 Microsoft says security defaults are "probably not right" for organizations with P1 or P2 licenses, and that you must disable security defaults to use Conditional Access policies that replace them [21]. Disable them only when your replacement policies are ready, and enable those policies immediately afterward [21].
 
-Mandatory MFA also applies regardless of your policies. Microsoft requires MFA for the Azure portal, the Entra admin center, the Intune admin center and the Microsoft 365 admin center, and since October 1, 2025 for create, update and delete operations through Azure CLI, Azure PowerShell and other Azure tools [20].
+Mandatory MFA also applies regardless of your policies. Microsoft requires MFA for the Azure portal, the Entra admin center, the Intune admin center and the Microsoft 365 admin center, and, in a gradual rollout from October 1, 2025 (tenants could postpone it to July 1, 2026), for create, update and delete operations through Azure CLI, Azure PowerShell and other Azure tools [20].
 
 ### The baseline policy set
 
@@ -358,7 +361,7 @@ Microsoft's Conditional Access templates list a secure foundation that it recomm
 7. Require compliant or Microsoft Entra hybrid joined device or multifactor authentication for all users
 8. Require compliant device
 
-The video's "three policies for day one" (MFA for admins, MFA for all users, block legacy authentication) is the minimum. The full list is the target.
+The video's "three policies for day one" (MFA for admins, MFA for all users, block legacy authentication) is the minimum. The full list is the target. The two device templates depend on Intune enrollment and compliance policies, so turn them on only after Unit 5. Policies based on sign-in risk or user risk need Microsoft Entra ID P2, which is part of Microsoft 365 E5.
 
 ### Report-only first, then enforce
 
@@ -400,7 +403,7 @@ Common error codes [25]:
 | Code | Meaning | Typical fix |
 |---|---|---|
 | AADSTS53000 | DeviceNotCompliant | check the device in Intune |
-| AADSTS53002 | ApplicationUsedIsNotAnApprovedApp | use an approved client app, such as Outlook mobile |
+| AADSTS53002 | ApplicationUsedIsNotAnApprovedApp | use a supported client app, such as Outlook mobile |
 | AADSTS53003 | BlockedByConditionalAccess | read the Conditional Access tab, check location and app conditions |
 | AADSTS53004 | ProofUpBlockedDueToRisk | user risk must be remediated before MFA registration |
 | AADSTS53009 | app must enforce Intune protection policies | use an app that supports app protection |
@@ -415,7 +418,7 @@ Security Copilot inside the Entra admin center answers questions such as "show s
 
 Sending all Microsoft 365 traffic through a corporate VPN often makes Teams and SharePoint slower. Microsoft recommends split tunneling for endpoints in the **Optimize** category. They are Microsoft-owned, have dedicated published IP addresses, include latency-sensitive Teams media and carry around 70 to 80% of Microsoft 365 traffic volume [27]. You route those IP ranges directly to the internet and keep the VPN for internal systems. Microsoft publishes the ranges through a web service and gives example scripts [27]. For users in China, Microsoft has separate guidance [27].
 
-Split tunneling does not reduce security for Microsoft 365, because identity-based controls such as Conditional Access protect the access, not the network path. That is the Zero Trust idea behind the third video.
+Split tunneling need not reduce security for Microsoft 365, because identity-based controls such as Conditional Access protect the access, not the network path. That is the Zero Trust idea behind the third video. One trap: if a Conditional Access policy trusts your VPN egress IP as a named location, Optimize traffic no longer comes from that address after the split. Review location conditions before you change routing.
 
 ## Unit 5: Intune and app protection
 
@@ -434,7 +437,7 @@ You can combine both, for example an enrolled company phone with app protection 
 
 ### Setup in the right order
 
-1. **Licenses:** each managed user or device needs an Intune license; admins can manage Intune without one [28]. Check which of your SKUs include Intune and which features came with the July 2026 changes [2].
+1. **Licenses:** each managed user or device needs an Intune license; admins can manage Intune without one [28]. Intune Plan 1 is included in Microsoft 365 Business Premium, E3 and E5, not in Office 365 E3. Check which of your SKUs include Intune and which features came with the July 2026 changes [2].
 2. **Enrollment:** decide per platform. Windows Autopilot for new company PCs, Apple Automated Device Enrollment for company iPhones and Macs, Android Enterprise for company Android.
 3. **Compliance policies:** define what "healthy" means (encryption, OS version, password, Defender state).
 4. **Tenant-wide compliance settings:** in the Intune admin center under **Endpoint security > Device compliance > Compliance policy settings** [29].
@@ -474,7 +477,7 @@ Microsoft publishes three configuration levels for app protection [31]:
 | 2 | Enterprise enhanced data protection | most users who see sensitive data | "Send org data to other apps" only to policy-managed apps, block backup and "Save copies", minimum OS versions |
 | 3 | Enterprise high data protection | high-risk users or targeted organizations | block printing, block receiving data from unmanaged apps, minimum PIN length 6, threat level checks |
 
-Each level includes the one below. Roll out in rings: test in preproduction, then a production pilot with IT, then everyone [31]. To check what reached a phone, open `about:Intunehelp` in Microsoft Edge [31]. Pair the policies with the Conditional Access grants "Require approved client app" and "Require app protection policy" [31]. Without that grant, a user can still open mail in an unprotected app.
+Each level includes the one below. Roll out in rings: test in preproduction, then a production pilot with IT, then everyone [31]. To check what reached a phone, open `about:Intunehelp` in Microsoft Edge [31]. Pair the policies with the Conditional Access grant "Require app protection policy" [31]. The older "Require approved client app" grant was retired on June 30, 2026: policies that use it became read-only, and new policies should use only "Require app protection policy" [55]. Without that grant, a user can still open mail in an unprotected app.
 
 **Starting point we recommend:** Level 2 for all users on iOS and Android, Level 3 for executives and finance. Level 1 alone rarely satisfies an auditor once data can be copied anywhere.
 
@@ -488,13 +491,18 @@ A mail flow rule (also called a transport rule) acts on messages while they are 
 
 **Order matters.** Rules run in the order shown in the list. Priority 0 is the highest [32]. If a matching rule has "Stop processing more rules", the rules below it never run for that message [32]. A rule written two years ago can therefore win over the one you added this morning.
 
-**Changes are not instant and not versioned.** A new or edited rule can take up to 30 minutes to apply. Rule history is not kept, so you cannot roll back [32]. Export your rules before you change them:
+**Changes are not instant and not versioned.** A new or edited rule can take up to 30 minutes to apply. Rule history is not kept, so you cannot roll back [32]. Export your rules before you change them: a readable CSV for review and the full rule collection as XML for recovery.
 
 ```powershell
 Connect-ExchangeOnline
 Get-TransportRule | Select-Object Name, Priority, State, Mode, Comments |
   Export-Csv ".\transport-rules-$(Get-Date -Format yyyyMMdd).csv" -NoTypeInformation
+
+$file = Export-TransportRuleCollection
+[System.IO.File]::WriteAllBytes("$PWD\transport-rules-$(Get-Date -Format yyyyMMdd).xml", $file.FileData)
 ```
+
+**Warning:** `Import-TransportRuleCollection` restores from that XML, but it replaces every existing rule in the organization, including rules added since the export. Use it only for a full rollback, and prefer re-creating a single rule by hand.
 
 **Test before you enforce.** Rules can run in test mode with or without Policy Tips, so you can see matches without affecting delivery [32]. In PowerShell that is the `-Mode` parameter with `Audit` or `AuditAndNotify`, then `Enforce`.
 
@@ -584,7 +592,7 @@ Microsoft recommends setting the Global policies first [40]. A common cause of "
 
 Viva Learning collects training from Microsoft Learn, LinkedIn Learning, SharePoint and other providers into one catalog in Teams. Viva Learning in Microsoft 365 includes SharePoint content, Microsoft Learn, Microsoft 365 courses and a selection of LinkedIn Learning courses [39]. As of December 2026, the paid Viva Learning license costs $4.00 per user per month (annual commitment) and adds external content sources and learning management systems, learning paths and academies, assignment syncing and tracking. Viva Suite costs $12.00 per user per month [39].
 
-For admins, the practical step is the SharePoint source. Create one curated SharePoint folder for internal training, give it an owner, and let Viva Learning surface it. Without curation, the catalog fills with outdated slides. The m365.fm courses, including [this one](https://www.m365.fm/learn/course/m365-administration-professional/), are videos that can sit in such a catalog as links.
+For admins, the practical step is the SharePoint source. Create one curated SharePoint folder for internal training, give it an owner, and let Viva Learning surface it. Without curation, the catalog fills with outdated slides. The m365.fm courses, including this one, are videos that can sit in such a catalog as links.
 
 ## Unit 8: Loop and Places
 
@@ -737,15 +745,15 @@ A manufacturer with 400 Microsoft 365 E3 seats bought through CSP renews in eigh
 
 1. **Week 1:** `Get-MgSubscribedSku` shows 400 purchased, 371 assigned: 29 shelf seats. The Unit 1 script finds 38 licensed users without a successful sign-in in 90 days.
 2. **Week 2:** usage reports (names shown for the audit, change logged) confirm that 31 of the 38 used no workload. Seven are service accounts; four of them do not need a license.
-3. **Weeks 3 to 5:** notify, wait 14 days, remove from the license group. Leavers' OneDrive content moves to team sites before the 60-day read-only mark [35].
+3. **Weeks 3 to 5:** notify, wait 14 days, remove from the license group. Mailboxes that must be kept become shared mailboxes or go on hold first [54]. Leavers' OneDrive content moves to team sites before the 60-day read-only mark [35].
 4. **Week 6:** 18 shop-floor users without mailboxes move to F3 persona groups.
-5. **Week 7:** the renewal goes out with 330 E3 seats on an annual term and 15 on a monthly term for seasonal staff [8].
+5. **Week 7:** 318 users still need E3. The renewal goes out with 330 E3 seats on an annual term (12 as headroom for joiners) and 15 on a monthly term for seasonal staff [8].
 
-Illustrative result at the July 2026 list price of $39.00 for E3 [1]: 345 instead of 400 E3 seats, 55 fewer, save $2,145 per month. The 18 F3 seats add $180 at $10.00 list [1]. Your partner price will differ. The key point is timing: after the seven-day window, the commitment is fixed [7].
+Illustrative result at the July 2026 list price of $39.00 for E3 [1]: 345 instead of 400 E3 seats, 55 fewer, save $2,145 per month before the monthly-term premium on the 15 seasonal seats. The 18 F3 seats add $180 at $10.00 list [1]. Your partner price will differ. The key point is timing: after the seven-day window, the commitment is fixed [7].
 
 ### Example 2: an MSP onboards a 60-user customer
 
-1. The customer accepts a GDAP relationship with the five groups from Unit 2, for 12 months with auto-extend. Global Administrator is not part of it [13].
+1. The customer accepts a GDAP relationship with the first four groups from Unit 2, for 12 months with auto-extend. Global Administrator is not part of it; the Break-fix-GA group gets its own short relationship only when an incident needs it [13].
 2. The customer appears in Lighthouse; the partner expects up to 48 hours before data shows [11].
 3. The technician creates two emergency access accounts with passkeys and an alert on their sign-ins [24].
 4. The secure foundation Conditional Access templates go in as report-only [23]. After 10 days, the log shows a scanner using SMTP with basic authentication. The team moves it to a supported method, then enforces the legacy-authentication block.
@@ -760,11 +768,11 @@ A sales manager reports that a OneDrive folder disappeared.
 3. A permission audit for the sales sites shows 1,900 unique permissions in one library and three sites with "Everyone except external users".
 4. The team fixes the largest library first: new groups for each region, inheritance restored, specific-people links for contracts. The quick scan from Unit 9 becomes a quarterly metric.
 
-## Common mistakes and how to avoid them
+## Common Microsoft 365 administration mistakes
 
 | Mistake | Why it hurts | Better |
 |---|---|---|
-| Removing licenses without a data plan | OneDrive goes read-only, then archived with fees [35] | notify, wait, remove, retain |
+| Removing licenses without a data plan | mailbox data is deleted after 30 days [54]; OneDrive goes read-only, then archived with fees [35] | notify, wait, remove, retain |
 | Buying in the first week "to be safe" | NCE refunds only within seven days [7] | monthly term for uncertain seats |
 | Global Administrator for everyone in IT | large blast radius | least-privilege roles [15] |
 | Scripts on MSOnline or a user service account | retired module, MFA blocks automation [18][20] | Graph PowerShell, app-only with certificate |
@@ -901,3 +909,121 @@ Good Microsoft 365 administration is mostly order and repetition. Know what you 
 
 **The course**
 - [M365 Administration Professional: free video course with final test and certificate](https://www.m365.fm/learn/course/m365-administration-professional/). 20 learning units, certificate from M365.FM (not a Microsoft certification). Article 2: [Microsoft 365 governance guide](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-governance-guide/).
+
+# Author box
+
+**[Mirko Peters](https://www.m365.fm/entity/mirko-peters/)** is the host of m365.fm and the M365 Show and works as a Microsoft 365 consultant. He publishes explainers and free video courses on Microsoft 365, Copilot and the Power Platform, and writes about running Microsoft 365 tenants with clear ownership, least privilege and governance that lasts.
+
+# Sources
+
+All sources accessed December 4, 2026. Sources marked (S) were opened and checked in this research session. Microsoft pages change often; the "last updated" dates noted were shown on the pages at the time of access.
+
+1. 2026 Microsoft 365 packaging and pricing updates (US list prices before and after July 1, 2026). Microsoft Licensing News. https://www.microsoft.com/en-us/licensing/news/2026-m365-packaging-pricing-updates (S)
+2. Advancing Microsoft 365: new capabilities and pricing update (December 4, 2025). Microsoft 365 Blog. https://microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update (S)
+3. What is group-based licensing in Microsoft Entra ID? (last updated October 15, 2026). Microsoft Learn. https://learn.microsoft.com/entra/fundamentals/concept-group-based-licensing (S)
+4. How to detect and investigate inactive user accounts (last updated February 23, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-manage-inactive-user-accounts (S)
+5. signInActivity resource type. Microsoft Graph documentation, Microsoft Learn. https://learn.microsoft.com/en-us/graph/api/resources/signinactivity (S)
+6. Microsoft 365 reports in the admin center (usage reports, concealed names, roles). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports (S)
+7. New commerce experience cancellation policy (last updated November 25, 2026). Microsoft Learn (Partner Center). https://learn.microsoft.com/en-us/partner-center/customers/new-commerce-cancellation-policy (S)
+8. New commerce experience for license-based services (last updated August 12, 2025). Microsoft Learn (Partner Center). https://learn.microsoft.com/partner-center/new-commerce-license-based (S)
+9. CSP authorization overview (last updated May 18, 2026). Microsoft Learn (Partner Center). https://learn.microsoft.com/en-us/partner-center/enroll/csp-overview (S)
+10. Requirements for Microsoft 365 Lighthouse (footer: last updated January 20, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/lighthouse/m365-lighthouse-requirements (S)
+11. Microsoft 365 Lighthouse frequently asked questions (last updated August 5, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/lighthouse/m365-lighthouse-faq (S)
+12. Introduction to granular delegated admin privileges (GDAP) (last updated April 28, 2026). Microsoft Learn (Partner Center). https://learn.microsoft.com/partner-center/customers/gdap-introduction (S)
+13. GDAP frequently asked questions (last updated October 28, 2026). Microsoft Learn (Partner Center). https://learn.microsoft.com/partner-center/gdap-faq (S)
+14. Partner benefits packages at a glance (last updated November 16, 2026). Microsoft Learn (Partner Center). https://learn.microsoft.com/en-us/partner-center/benefits/benefits-at-a-glance (S)
+15. About admin roles in the Microsoft 365 admin center (last updated October 7, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/about-admin-roles (S)
+16. Overview of Microsoft Graph permissions (last updated December 26, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/graph/permissions-overview (S)
+17. Use app-only authentication with the Microsoft Graph PowerShell SDK (last updated October 30, 2024). Microsoft Learn. https://learn.microsoft.com/en-us/powershell/microsoftgraph/app-only (S)
+18. Azure AD PowerShell and MSOnline migration FAQ (last updated June 24, 2025). Microsoft Learn. https://learn.microsoft.com/powershell/azure/active-directory/migration-faq (S)
+19. Overview of Selected permissions in OneDrive and SharePoint (last updated November 7, 2024). Microsoft Learn. https://learn.microsoft.com/graph/permissions-selected-overview (S)
+20. Planning for mandatory multifactor authentication for Azure and other admin portals (last updated April 3, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication (S)
+21. Security defaults in Microsoft Entra ID (last updated October 16, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults (S)
+22. Conditional Access report-only mode (last updated June 1, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only (S)
+23. Conditional Access templates (last updated July 2, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policy-common (S)
+24. Manage emergency access admin accounts (last updated June 5, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access (S)
+25. Troubleshooting sign-in problems with Conditional Access (last updated March 24, 2026). Microsoft Learn. https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access (S)
+26. Microsoft Copilot in Microsoft Entra (last updated May 13, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/copilot-security-entra (S)
+27. Implementing VPN split tunneling for Microsoft 365 (footer: last updated June 26, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/Office365/Enterprise/office-365-vpn-implement-split-tunnel (S)
+28. What is Microsoft Intune? (last updated May 21, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune (S)
+29. Device compliance overview in Microsoft Intune (last updated July 2, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/intune/device-security/compliance/overview (S)
+30. App protection policies overview (last updated April 14, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/intune/intune-service/apps/app-protection-policy (S)
+31. Data protection framework using app protection policies (last updated November 16, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/intune/app-management/protection/data-protection-framework (S)
+32. Mail flow rules (transport rules) in Exchange Online (last updated July 10, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rules (S)
+33. Exchange Online limits (last updated November 11, 2026). Microsoft Learn (service description). https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits (S)
+34. OneDrive retention and deletion (last updated June 23, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion (S)
+35. Manage unlicensed OneDrive user accounts (last updated August 26, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts (S)
+36. Redirect and move Windows known folders to OneDrive (last updated March 27, 2025). Microsoft Learn. https://learn.microsoft.com/sharepoint/redirect-known-folders (S)
+37. Restore deleted files or folders in OneDrive. Microsoft Support. https://support.microsoft.com/en-us/office/restore-deleted-files-or-folders-in-onedrive-949ada80-0026-4db3-a953-c99083e6a84f (S)
+38. Set up Viva Engage (last updated October 16, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/viva/engage/setup (S)
+39. Buy Microsoft Viva Learning (US prices). Microsoft. https://www.microsoft.com/en-us/microsoft-viva/buy-learning (S)
+40. Assign policies in Teams: getting started (footer: last updated February 15, 2023). Microsoft Learn. https://learn.microsoft.com/en-us/microsoftteams/policy-assignment-overview (S)
+41. Step 2: Review Microsoft 365 communication tools (last updated September 7, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/review-communication-apps (S)
+42. Loop requirements (last updated August 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/loop/loop-requirements (S)
+43. Manage Loop workspace experiences in SharePoint Embedded (last updated June 17, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/loop/loop-workspaces-configuration (S)
+44. Microsoft Places overview (last updated August 5, 2026). Microsoft Learn. https://learn.microsoft.com/microsoft-365/places/places-overview (S)
+45. Licensing updates extend access to advanced capabilities in Microsoft Teams (January 22, 2026; updated April 8, 2026). Microsoft Teams Blog. https://techcommunity.microsoft.com/t5/microsoft-teams-blog/licensing-updates-extend-access-to-advanced-capabilities-in/ba-p/4488312 (S)
+46. SharePoint limits (last updated October 6, 2026). Microsoft Learn (service description). https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits (S)
+47. Avoid getting throttled or blocked in SharePoint Online (last updated August 10, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online (S)
+48. Changes in PnP Management Shell registration in Microsoft 365 (August 21, 2024). PnP blog. https://pnp.github.io/blog/post/changes-pnp-management-shell-registration (S)
+49. Connector classification (Power Platform data policies) (last updated November 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-platform/admin/dlp-connector-classification (S)
+50. Frequently asked questions about changes coming to Topics. Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/topics/topics-changes-faq (S)
+51. Manage bookmarks (Microsoft Search) (last updated May 8, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoftsearch/manage-bookmarks (S)
+52. Manually request crawling and reindexing of a site, a library or a list (footer: last updated April 15, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/crawl-site-content (S)
+53. Make sure content can be found (footer: last updated October 3, 2022). Microsoft Learn. https://learn.microsoft.com/en-us/SharePoint/make-sure-content-can-be-found (S)
+54. Assign or unassign licenses for users in the Microsoft 365 admin center (last updated February 21, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/admin/manage/remove-licenses-from-users (S)
+55. Migrate approved client app to application protection policy in Conditional Access (last updated May 30, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/conditional-access/migrate-approved-client-app (S)
+
+Competitor pages read for the competitive analysis (not cited in the article): coreview.com tenant administration guide (S), learn.microsoft.com Microsoft 365 admin center overview (S), techtarget.com Microsoft 365 management pitfalls (S), blog.apps4.pro admin checklist (S), tmaestrini.github.io administration checklist (S). netwrix.com Microsoft 365 tutorial could not be fetched.
+
+# Editorial notes
+
+**Course context and update rule**
+
+1. This article is the written guide for units 1 to 10 of the free video course "M365 Administration Professional" (course data: id `m365-administration-professional`, playlist `PLPAefYcfc51k`, `guides` entry slug `microsoft-365-administration-guide`, units 1 to 10; the course is still `hold: true`). Units 11 to 20 are covered by `microsoft-365-governance-guide` (another writer). This article links to it six times and does not cover its topics beyond one-line pointers.
+2. Each unit H2 is exactly "Unit N: <title>" as in `admin-20-einheiten.txt` and `data/courses.json`; `site_courses.py` embeds the unit videos after each H2. The article contains no YouTube link lists. No Microsoft exam code is named; the course is described as our own program, not a Microsoft certification.
+3. **Video notes (flagged in the text):** U1IWw0bcBao ("The Search Tax") miscalculates (5,000 × 10 minutes a day is not 20,000 hours a year) and cites unsourced 95%/10% success rates; lnA-DiS1RSk covers Viva Topics (retired February 2025); HucrS2MAUHk predates the April 1, 2026 Places licensing change; uiVjifpxK38 is titled FY26 (benefit allocations change); Vh8y7T5HfmA still says "Azure AD"; Kpmzy47XNCk mentions study results not checked here. wWgSHcuqGS0 (1:30:20) contains a sponsor segment; its five waste patterns and four-step reclaim process are used as the video's framework, not as Microsoft facts. EVDp_wHO1kA's limits match [33]; qfBn8vzpANU's 93-day figure matches [37]; its "500 versions" figure was not verified and is not repeated. fJhmNpkRdYU (Graph permissions) has no transcript or summary in the repo; the text does not attribute specific claims to it. Video summaries for wWgSHcuqGS0, nExLxjt9LPs, fJhmNpkRdYU, wXNEIxFQDgA, -ZGgdwkXthc, EVDp_wHO1kA, qfBn8vzpANU, DDZc1BrxqUQ and U1IWw0bcBao are missing from `data/video_seo/en.json.gz`; German transcripts were used where present.
+
+**Open or still-to-verify items (as of December 4, 2026)**
+
+4. **Volatile facts to recheck monthly:** list prices [1] (the page tables do not state the unit; "per user per month" follows Microsoft's usual listing), E3/E5 contents and Security Copilot for E5 [2], NCE cancellation window [7], partner benefits [14], Lighthouse requirements (page footer dates conflict) [10], mandatory MFA phases [20], unlicensed OneDrive fees and the 365-day clock [35], Viva Learning prices [39], Places licensing [45], throttling limits [47].
+5. **Statements from general admin knowledge, not from an opened page:** module names ExchangeOnlineManagement and MicrosoftTeams (Unit 3 table); `-Mode Audit/AuditAndNotify/Enforce` values of `New-TransportRule` (Unit 6); `Get-MgSubscribedSku` and the license assignment state for direct vs group assignment (Unit 1); the GDAP role design table (our recommendation, role names are standard Entra roles). Fact check 2026-12-04: module names, `Get-MgSubscribedSku`, `Get-MgServicePrincipalAppRoleAssignedTo`, `Connect-MgGraph` certificate parameters and `-Mode` (shown as `[-Mode <RuleMode>]` in the `New-TransportRule` reference) are current; the value list Audit/AuditAndNotify/Enforce matches the EAC test modes but the value list itself could not be read on the reference page.
+6. **Scripts:** the inactive-user script and the Graph app-permission script were written for this guide and not executed in a tenant during research. Test both before publication.
+7. **Lighthouse "compliant" wording and the viral tenant warning** come from the course videos (nExLxjt9LPs, uiVjifpxK38), not from Microsoft Learn.
+8. **Loop priority conflict:** [43] states both "higher priority is applied" and "lower numbers are evaluated first". The article avoids describing priority numbers.
+9. **Cannibalization:** several m365.fm blog posts target narrower keywords (licensing explained, three Conditional Access policies, AADSTS53003, Intune setup). This guide links to them and targets the broad "Microsoft 365 administration" intent. Add links from those posts back to this guide.
+10. **Internal links:** 14 published blog posts (all `status: approved`, `publish: true` in `imports/blog/en/`) and 7 entity pages (IDs checked in `data/entities.json`), plus the course page (4x) and article 2 (6x).
+11. **Jump links:** TOC anchors follow `site_pillars.slugify` (for example `unit-7-teams-viva-engage-and-viva-learning`). Check in the build.
+
+**Schema markup suggestion (JSON-LD)**
+
+- `TechArticle` (headline = H1, `inLanguage` en-US, author Mirko Peters with `https://www.m365.fm/entity/mirko-peters/`, `about` Microsoft 365 administration, `mentions` Conditional Access, Intune, Lighthouse, Microsoft Graph permissions).
+- `Course` on the course page (provider M365.FM, `isAccessibleForFree: true`, certificate of completion from M365.FM), with both guides as `hasPart`.
+- `FAQPage` with the 16 FAQ questions (answer text without [n] references).
+- `BreadcrumbList`: Home > Learn > M365 Administration Professional > Microsoft 365 Administration Guide.
+
+## Review log
+
+### Round 1: draft
+
+- Draft written December 4, 2026 from the unit list, course data, video summaries and chapters, German transcripts and 53 sources opened in this session (Microsoft Learn first).
+- Structure follows the sister course article (`how-to-use-microsoft-365-copilot.md`): SEO metadata, competitive analysis, H1 with short answer, key takeaways, about box, TOC, ten unit H2s, worked examples, mistakes, limits, glossary, FAQ, conclusion with "Next: article 2", further reading, author box, sources, editorial notes.
+- Self-checks: no em dashes; no exam codes; every unit H2 matches the unit list; arithmetic in worked example 1 rechecked (400 to 345 E3 seats, 55 × $39.00 = $2,145; 18 × $10.00 = $180).
+- Word count (`wc -w`, H1 through the end of "Conclusion and next steps"): 11,184.
+- Open before publication: author bio placeholder, items in notes 4 to 6, test the two scripts.
+
+### Fact check 2026-12-04
+
+- Rechecked against the live sources: July 1, 2026 US list prices and new E3/E5 contents incl. Security Copilot for E5 [1]; group-based licensing limits [3]; NCE seven-day cancellation [7]; CSP direct-bill requirements [9]; Lighthouse requirements and limited features [10]; GDAP duration, auto-extend, GA rule, DAP end date, 100-group limit [12][13]; partner benefits packages [14]; Graph consent and least-privilege wording [16]; MSOnline (retired May 30, 2025), AzureAD dates and Entra PowerShell parity [18]; Selected scopes [19]; mandatory MFA phases [20]; report-only details [22]; secure foundation templates [23]; break-glass guidance [24]; AADSTS codes and sign-in log path [25]; Intune compliance settings [29]; Exchange Online limits [33]; OneDrive retention, unlicensed read-only/archive/fees and 365-day clock [34][35]; Viva Engage role and premium features [38]; Viva Learning and Viva Suite prices [39]; Loop licensing, policy names, propagation and `IsLoopEnabled` [42][43]; Places licensing from April 1, 2026 [45]; throttling resource units [47]; bookmarks and Microsoft Search in Bing [51].
+- Corrections: GDAP sentence now says DAP no longer grants Global Administrator by default (scope of [12] is narrower, [13] added); mandatory MFA phase 2 described as a gradual rollout from October 1, 2025 with postponement to July 1, 2026 [20]; Selected scopes for lists, items and files named [19]; `Connect-AzureAD` added next to `Connect-MsolService` as a broken script start.
+- Scripts reviewed for current cmdlets and scopes (no deprecated modules); still not executed in a tenant.
+
+### critic/SEO/expert 2026-12-04
+
+- SEO: meta description shortened to 146 characters (was 158); meta title unchanged (55); main keyword added to the mistakes H2 ("Common Microsoft 365 administration mistakes", TOC anchor updated); course page and article 2 links unchanged; author bio placeholder replaced with a neutral bio (host of m365.fm and the M365 Show, Microsoft 365 consultant).
+- Critic: takeaway on 2026 prices reworded (date logic was confusing); worked example 1 now states the 318 users still needing E3 and the 12-seat headroom, so the 345 seats add up.
+- Expert corrections: "Require approved client app" grant retired June 30, 2026, replaced by "Require app protection policy" [55]; GDAP contradiction fixed (Global Administrator in its own short relationship, example 2 uses four groups); mail flow rule backup now includes `Export-TransportRuleCollection` with a warning that `Import-TransportRuleCollection` replaces all rules; split tunneling note on VPN egress IPs used as named locations.
+- Expert additions: mailbox data deleted 30 days after license removal [54] (reclaim step, example 1, mistakes table); delegated OAuth2 grants (`Get-MgOauth2PermissionGrant`) next to the app permission audit; shared mailbox license rule; NCE monthly-term premium.
+- License notes added: group-based licensing and dynamic groups (Entra ID P1 or qualifying suites), Conditional Access P1 in takeaways, risk-based policies P2/E5, Intune Plan 1 in Business Premium/E3/E5 (not Office 365 E3), device templates depend on Intune; the wrong citation [10] for "Business Premium and E3 include P1" removed.
+- Sources 54 and 55 added (opened December 4, 2026). From general admin knowledge, not from an opened page: shared mailbox 50 GB license rule, NCE monthly-term premium of about 20 percent, `Export-TransportRuleCollection` usage, `Get-MgOauth2PermissionGrant`, Intune Plan 1 inclusion. Verify before publication.
+- Word count (`wc -w`, H1 through the end of "Conclusion and next steps"): 11,605.

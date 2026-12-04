@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Meta title | Microsoft 365 Governance Guide: SharePoint, Purview, Copilot (59 characters) |
-| Meta description | Microsoft 365 governance for admins: fix oversharing with SAM, keep records, run eDiscovery, plan backup, configure Copilot and govern agents. Free course guide. (159 characters) |
+| Meta description | Microsoft 365 governance for admins: fix oversharing with SAM, keep records, run eDiscovery, plan backup and govern Copilot and agents. Free course guide. (154 characters) |
 | Slug | `/learn/course/m365-administration-professional/microsoft-365-governance-guide/` (published URL: https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-governance-guide/; English only). Course page: https://www.m365.fm/learn/course/m365-administration-professional/ |
 | Main keyword | Microsoft 365 governance (variants: Microsoft 365 governance guide, M365 governance for admins, Microsoft 365 Copilot governance) |
 | Secondary keywords | SharePoint Advanced Management, oversharing, data access governance reports, site access review, Restricted Content Discovery, Restricted Access Control, Restricted SharePoint Search retirement, SharePoint Premium, document processing for Microsoft 365, autofill columns, Copilot in SharePoint, information architecture for Copilot, sensitivity labels for sites, default library label, Compliance Manager, records management, retention labels, disposition review, eDiscovery, legal hold, insider risk management, Risky AI usage, Microsoft 365 Backup, ransomware version history, Graph Data Connect, Copilot admin settings, web search in Copilot, Copilot license assignment, Copilot DLP, DSPM for AI, Copilot connectors, SharePoint lists in Copilot Studio, Agent 365, Entra Agent ID, agent registry, multitenant organization |
 | Search intent | Informational and practical ("what do I have to set up, where, and in which order"). Secondary: commercial investigation (which license includes SAM, what Microsoft 365 Backup and Agent 365 cost) and training intent (free admin course, certificate). Audience: Microsoft 365 and SharePoint admins, compliance and records managers, security teams and IT leads preparing a Copilot or agent rollout |
-| Target word count | 9,000 to 12,000 words (longest competitor found: about 2,200 words). Actual H1 to end of "Conclusion and first steps" incl. tables, glossary and FAQ (`wc -w`): 11,322 (round 1 draft) |
+| Target word count | 9,000 to 12,000 words (longest competitor found: about 2,200 words). Actual H1 to end of "Conclusion and first steps" incl. tables, glossary and FAQ (`wc -w`): 11,492 (after critic/SEO/expert review, December 4, 2026) |
 | Language version | US English (`en-US`). New article, no German version yet: self-referencing canonical, no hreflang pair |
 
 # Competitive analysis (google.com SERP, December 2026)
@@ -264,7 +264,7 @@ Sensitivity labels work at two levels, and admins mix them up often.
 | Applies to files inside? | No. "Items in these containers however, do not inherit the labels" [17] | Yes, per file |
 | Setup step | Enable label support for groups and run `Execute-AzureAdLabelSync` in Security & Compliance PowerShell [17] | Enable sensitivity labels for Office files in SharePoint and OneDrive |
 
-To label files by location, use a default sensitivity label on a document library. It applies to new files and to edited files without a label or with a lower-priority label. It does not override manual labels and does not touch files at rest [18]. Check prerequisites with `(Get-SPOTenant).EnableAIPIntegration`, which must return True [18]. The feature needs an eligible premium subscription [18].
+To label files by location, use a default sensitivity label on a document library. It applies to new files and to edited files without a label or with a lower-priority label. It does not override manual labels and does not touch files at rest [18]. Check prerequisites with `(Get-SPOTenant).EnableAIPIntegration`, which must return True [18]. The feature needs an eligible premium subscription [18]. As of December 2026 that means an E5-level license such as Microsoft 365 E5, Office 365 E5 or the E5 Information Protection and Governance add-on; Microsoft 365 E3 and Business Premium do not include it [53].
 
 Labels matter for Copilot in two ways. New content Copilot drafts in Word, PowerPoint or Outlook from a labeled file inherits that label and its protection [19]. And for encrypted files, users need both the VIEW and EXTRACT usage rights before Copilot returns the data [19].
 
@@ -340,7 +340,7 @@ Records management also includes file plans, event-based retention and export of
 
 Disposition review lets people confirm before records are deleted. Facts as of December 2026 [23]:
 
-- Reviewers need the **Disposition Management** role, which is in the Records Management role group. A global admin does not have it by default.
+- Reviewers need the **Disposition Management** role, which is in the Records Management role group. A Global Administrator does not have it by default.
 - Up to five review stages and up to 10 users or mail-enabled security groups per stage. Microsoft 365 groups are not supported.
 - Reviewers can approve, relabel or extend. On the final stage, approved items are deleted within 15 days.
 - Turn on auditing at least one day before the first disposition action.
@@ -351,7 +351,7 @@ Disposition review lets people confirm before records are deleted. Facts as of D
 - [ ] A file plan with label names that business users understand [21]
 - [ ] Retention labels published to the right locations [22]
 - [ ] Default labels on libraries that hold contracts or HR files (Unit 13)
-- [ ] Records Management role group populated, not just Global Admins [23]
+- [ ] Records Management role group populated, not just Global Administrators [23]
 - [ ] Disposition reviewers named for every label with review [23]
 - [ ] Regulatory records only after legal sign-off [21]
 
@@ -392,7 +392,7 @@ Holds also override library version limits. Versions under a retention policy or
 
 ### Insider risk management
 
-Insider risk management is built with privacy in mind. User names are pseudonymized by default for analysts and investigators, global admins have no access by default, admin actions are audited, and indicators are off until an admin opts in [26].
+Insider risk management is built with privacy in mind. User names are pseudonymized by default for analysts and investigators, Global Administrators have no access by default, admin actions are audited, and indicators are off until an admin opts in [26].
 
 Policy templates as of December 2026 include [27]:
 
@@ -462,9 +462,9 @@ Microsoft 365 Backup protects "all or select SharePoint sites, OneDrive accounts
 | Restore | Full site or account rollback to same or new URL | Mail, contacts, calendar and task items |
 | Price | $0.15 per GB per month, restores free | $0.15 per GB per month, restores free |
 
-Entra backup (Premium, preview for some parts) keeps daily snapshots for 30 days and costs $0.025 per protected object per month [28]. Microsoft says backups are "immutable unless expressly deleted by the Backup tool admin via product offboarding", with a 90-day grace period after offboarding [28]. Purview retention and deletion policies do not affect the backup window [28]. "Data never leaves the Microsoft 365 data trust boundary" [28].
+Microsoft Entra Backup and Recovery Premium (public preview as of December 2026) has a fixed 30-day recovery window and costs $0.025 per protected object per month [28]. Microsoft says backups are "immutable unless expressly deleted by the Backup tool admin via product offboarding", with a 90-day grace period after offboarding [28]. Purview retention and deletion policies do not affect the backup window [28]. "Data never leaves the Microsoft 365 data trust boundary" [28].
 
-Note the design question the ransomware video raises: Microsoft 365 Backup lives inside your tenant and uses your admin identities. If an attacker owns a Global Admin, your recovery plan must still hold. Protect the backup admin role with phishing-resistant MFA and Conditional Access (see Unit 4 in the [first guide](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-administration-guide/)). Some organizations add a partner backup in a separate tenant. Partners can build on the Microsoft 365 Backup Storage platform and bill through their own application [28].
+Note the design question the ransomware video raises: Microsoft 365 Backup lives inside your tenant and uses your admin identities. If an attacker controls a Global Administrator account, your recovery plan must still hold. Protect the backup admin role with phishing-resistant MFA and Conditional Access (see Unit 4 in the [first guide](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-administration-guide/)). Some organizations add a partner backup in a separate tenant. Partners can build on the Microsoft 365 Backup Storage platform and bill through their own application [28].
 
 **Checklist: recovery in 60 minutes**
 
@@ -502,7 +502,7 @@ In the Microsoft 365 admin center, expand **Copilot** and select **Settings** [3
 | Group | Examples |
 |---|---|
 | User access | Copilot Frontier, Copilot in Edge, Copilot pay-as-you-go billing, self-service purchases, Pin Microsoft Copilot Chat |
-| Data access | Agents, AI providers operating as subprocessors, Data security and compliance, Web search for Microsoft Copilot and Microsoft Copilot Chat |
+| Data access | Agents, AI providers operating as Microsoft subprocessors, Data security and compliance, Web search for Microsoft Copilot and Microsoft Copilot Chat |
 | Copilot actions | Copilot image generation, Copilot in Teams meetings, screen and camera sharing |
 | Other settings | Copilot custom dictionary, Copilot diagnostics logs |
 
@@ -520,7 +520,7 @@ As of December 2026 [36][38]:
 
 - Microsoft 365 Copilot is included in Microsoft 365 E7 and sold as an add-on for eligible plans, including E3, E5, F1, F3 and Business plans.
 - The US list price of the add-on is $30.00 per user per month, paid yearly.
-- Copilot Business, for up to 300 users with eligible Business plans, is listed at $18.00 per user per month (paid yearly) until December 31, 2026.
+- Copilot Business, for up to 300 users with eligible Business plans, is listed at a promotional $18.00 per user per month (paid yearly, regular $21.00) until December 31, 2026.
 - Copilot Chat is available at no additional cost for Entra account users with an eligible subscription. Agents there are metered.
 
 The license difference is not cosmetic. Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) "can't use organizational data via Microsoft Graph" in Copilot Chat. Only the Premium experience pulls work data automatically [37].
@@ -549,7 +549,7 @@ Microsoft's setup guide in the admin center walks through five steps: readiness 
 
 **Checklist: Copilot settings review (quarterly)**
 
-- [ ] AI Administrator role assigned; Global Admin not used for routine changes [34]
+- [ ] AI Administrator role assigned; Global Administrator not used for routine changes [34]
 - [ ] Web search decision documented per user group [35]
 - [ ] Pay-as-you-go and Frontier limited to named groups [34]
 - [ ] License report run and inactive seats reassigned [39]
@@ -557,7 +557,7 @@ Microsoft's setup guide in the admin center walks through five steps: readiness 
 
 ## Unit 18: Copilot security and permissions
 
-Microsoft's core promise is short: "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions" [41]. That is reassuring and alarming at the same time. Copilot does not leak beyond permissions. It makes every existing permission mistake easy to find.
+Microsoft's core promise is short: "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions" [41]. Copilot does not leak beyond permissions. It makes every existing permission mistake easy to find.
 
 The video "Microsoft Copilot Security: Contracts, Licenses and Controls" goes through product terms and the DPA, data residency, licenses and roles, Graph exposure, labels, and the admin center, Purview and Defender. It ends with three checks for your tenant. The long episode "Microsoft Copilot Security: Why Your Data Permissions Are Dangerous" (about 54 minutes) goes deeper into the permission risk. Both remain accurate on the principle. Check product names against the current Purview terms below (DSPM, the Copilot DLP location).
 
@@ -587,7 +587,7 @@ The Anthropic point is easy to miss. If you have strict EU Data Boundary require
 Microsoft lists 11 Purview capabilities for AI interactions [19]. The ones admins use first:
 
 - **DSPM and DSPM for AI** as the "front door" to discover and secure AI usage, including a default weekly data risk assessment for oversharing [19].
-- **DLP with the Copilot policy location.** With a sensitivity label condition, labeled files and emails still appear in citations, but "Copilot and Cowork don't access or use the content of the item in the response" [42]. With sensitive information types (preview as of December 2026), Copilot does not answer prompts that contain that data [42]. A third rule blocks web search when a prompt contains sensitive data [42].
+- **DLP with the Copilot policy location.** With a sensitivity label condition, labeled files and emails still appear in citations, but "Copilot and Cowork don't access or use the content of the item in the response" [42]. With sensitive information types (preview as of December 2026), Copilot does not answer prompts that contain that data [42]. A third rule blocks web search when a prompt contains sensitive data [42]. Licensing differs: the label rule that keeps files out of Copilot needs an E5-level license, while DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat [53].
 - **Audit.** "Prompts and responses are captured in the unified audit log" [19].
 - **Label inheritance** and the VIEW plus EXTRACT rule for encrypted files [19].
 
@@ -622,7 +622,7 @@ The three videos in this unit use names that changed. "Copilot Connectors: The M
 |---|---|---|
 | How it works | "Index data into Microsoft Graph for Copilot and search" [43] | Uses the Model Context Protocol "to fetch data in real time, without indexing content into Microsoft 365" [43] |
 | Permissions | Each item carries an access control list; Copilot shows items only to users who have access in the source [43] | Respects source permissions and authentication |
-| Write back | No | Read-only; Microsoft announced write actions from early October 2026 [43] |
+| Write back | No | Read-only; the overview still says write actions "will be available starting early October 2026", so check your tenant [43] |
 | Good for | Wikis, knowledge bases, document archives | Live data such as open tickets |
 
 Microsoft offers "over 100 prebuilt connectors", and admins set them up in the Microsoft 365 admin center [43]. Custom connectors are built with the Microsoft 365 Agents Toolkit or the Microsoft Graph connectors API [43].
@@ -649,7 +649,7 @@ What the documentation says as of December 2026 [44]:
 - Users need at least Read permission on the list. Otherwise the agent answers with "no response".
 - "If Restricted SharePoint Search is enabled, use of SharePoint is blocked."
 
-**Correction to the video:** it speaks of up to 15 lists, a 5,000-item limit and no data movement to Dataverse. The current documentation says up to 10 lists per agent, quality drops above 35,000 rows, and lists are ingested into Dataverse for indexing [44]. Permissions still follow the list's ACL [45]. The feature appeared as a public preview in May 2025 [45].
+**Correction to the video:** it speaks of up to 15 lists, a 5,000-item limit and no data movement to Dataverse. The current documentation says you select up to 10 lists at a time and recommends no more than 10 per agent, quality drops above 35,000 rows, and lists are ingested into Dataverse for indexing [44]. Permissions still follow the list's ACL [45]. The feature appeared as a public preview in May 2025, and the release plan still lists no general availability date [45].
 
 Govern list-based agents like any other agent (Unit 20): an owner, a purpose, a review date.
 
@@ -707,7 +707,7 @@ Tenant-level data policies in the Power Platform admin center can block unauthen
 
 ### Copilot in SharePoint
 
-The preview called Knowledge Agent in the video is now Copilot in SharePoint. Microsoft's page says general availability began rolling out on September 30, 2026 [14]. Everyday features are included with the Microsoft 365 Copilot license. Work across large content sets, whole sites, real-time autofill, image generation and analytics need Copilot Credits, set up under **Copilot** > **Cost management** > **Add spending policy** > **Advanced work in SharePoint** [14].
+The preview called Knowledge Agent in the video is now Copilot in SharePoint. Microsoft's page says general availability began rolling out on September 30, 2026, and that features might reach your tenant later as the rollout progresses [14]. Everyday features are included with the Microsoft 365 Copilot license. Work across large content sets, whole sites, real-time autofill, image generation and analytics need Copilot Credits, set up under **Copilot** > **Cost management** > **Add spending policy** > **Advanced work in SharePoint** [14].
 
 Admin controls changed on November 1, 2026. Before that date, `Set-SPOTenant -KnowledgeAgentScope` decided which sites had the feature. After it, availability is managed with Site AI settings and Restricted Content Discovery [14]. RCD always wins: on a site with RCD, Copilot in SharePoint and AI actions do not appear [14]. Site owners control the header agent and visitor access to the Copilot button under **Settings** > **Site AI** [14]. Treat suggested metadata and rules from the agent like any AI output: review before you rely on it.
 
@@ -747,10 +747,10 @@ For partners managing many customer tenants, the delegated admin and Lighthouse 
 
 1. **Week 1.** Assigning the first Copilot license unlocks SAM [2]. The admin runs the site permissions snapshot and the EEEU report [4]. Result: 23 sites with EEEU access, 6 with HR or salary files.
 2. **Week 2.** Site access reviews go to the owners of the 23 sites [5]. Nine sites have no owner; the site ownership policy in simulation lists them, and department heads take over. RAC goes on the HR site [6]. RCD goes on two finance sites that need a month of cleanup [7].
-3. **Week 3.** Labels are published and the HR library gets a default "Confidential" label [18]. One DLP rule for the Copilot location excludes "Highly confidential" content [42]. Web search stays on for most users, but is disabled in work mode for the legal team [35].
+3. **Week 3.** Labels are published and HR staff label salary files "Confidential" by hand. Business Premium includes neither default library labels nor the DLP rule that keeps labeled files out of Copilot, so RAC stays the main control on the HR site [53]. One DLP rule for the Copilot location blocks prompts that contain sensitive information types, which all Copilot users can get [42][53]. Web search stays on for most users, but is disabled in work mode for the legal team [35].
 4. **Week 4.** Pilot users ask Copilot ten real questions and report any surprising sources. Two more sites get fixed. RCD on finance is removed after cleanup, as planned.
 
-Cost: no extra license beyond Copilot; time about four admin days plus owner time.
+Cost: no extra license beyond Copilot; time about four admin days plus owner time. If HR needs label-based Copilot blocking later, budget an E5 compliance add-on for those users [53].
 
 ### Example 2: ransomware hits a project site
 
@@ -803,7 +803,7 @@ Without the backup, the team would have rebuilt the library from email attachmen
 
 **Multi-tenant governance is manual work.** Multitenant organizations solve collaboration, not Copilot policy [52]. Expect scripts, not a console.
 
-**Some preview features are in this guide.** DLP for sensitive data in prompts, Risky Agents and parts of Entra backup were preview as of December 2026 [27][28][42]. Test before you promise them to auditors.
+**Some preview features are in this guide.** DLP for sensitive data in prompts, Risky Agents and Entra Backup and Recovery Premium were preview as of December 2026 [27][28][42]. Test before you promise them to auditors.
 
 ## Glossary: Microsoft 365 governance terms
 
@@ -890,7 +890,7 @@ The order of work matters. Fix access first (Units 11 to 13). Decide on retentio
 
 1. Run the three DAG reports and send reviews for the top 20 sites [4][5].
 2. Put RAC on HR, legal and finance; RCD only with an end date [6][7].
-3. Publish labels and set default labels on two sensitive libraries [18].
+3. Publish labels and, where your license includes it, set default labels on two sensitive libraries [18][53].
 4. Create one Copilot DLP rule and the Risky AI usage policy [27][42].
 5. Check version limits and back up your ten most critical sites [28][30].
 6. Document the web search decision [35].
@@ -919,7 +919,7 @@ Then continue with the videos and the final test on the [course page](https://ww
 
 # Author box
 
-**[Mirko Peters](https://www.m365.fm/entity/mirko-peters/)** is the host of m365.fm and the m365 Show on YouTube, where he publishes animated explainers and free video courses on Microsoft 365, Copilot and the Power Platform. He writes about how admins keep SharePoint, Purview and AI agents under control. [Editor: add role, short bio and photo.]
+**[Mirko Peters](https://www.m365.fm/entity/mirko-peters/)** is the host of m365.fm and the M365 Show and works as a Microsoft 365 consultant. On m365.fm he publishes explainers and free video courses on Microsoft 365, Copilot and the Power Platform, and he writes about how admins keep SharePoint, Purview and AI agents under control.
 
 # Sources
 
@@ -977,6 +977,7 @@ All sources accessed December 4, 2026. Sources marked (S) were opened and checke
 50. Implement a zoned governance strategy (Copilot Studio security and governance guidance). Microsoft Learn. https://learn.microsoft.com/en-gb/microsoft-Copilot-studio/guidance/sec-gov-phase2 (S)
 51. Multiple account access to Copilot for work and school documents (feature no longer available; last updated November 13, 2026). Microsoft Learn. https://learn.microsoft.com/copilot/microsoft-365/multiple-account-access (S)
 52. Plan for multitenant organizations in Microsoft 365. Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview (S)
+53. Microsoft Purview service description (licensing for default library labels and the Copilot DLP location). Microsoft Learn. https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description (S)
 
 # Editorial notes
 
@@ -1018,3 +1019,17 @@ All sources accessed December 4, 2026. Sources marked (S) were opened and checke
 - Style: plain US English, no em dashes, no marketing claims; volatile facts dated "as of December 2026".
 - Word count (`wc -w`, H1 through the end of "Conclusion and first steps"): 11,322.
 - Pending reviews: fact checker, critic, SEO specialist, subject-matter expert (Microsoft 365 admin and Purview).
+
+### Fact check 2026-12-04
+
+- Re-opened 30 sources on December 4, 2026 and checked the volatile claims against them: [2][5][7][8][11][13][14][19][20][23][24][27][28][30][34][35][36][37][38][41][42][43][44][45][46][47][48][49][51][52]. Licensing (SAM via Copilot license, Copilot E7 inclusion, $30.00 and $18.00 prices, Copilot Business 300-seat cap, Agent 365 per user and E7/E5/A5/Business Premium), Backup prices and windows, RSS retirement date, RCD, RAC and site access review limits, disposition limits, version defaults, web search policy, DLP preview status, insider risk templates and agent admin settings all matched.
+- Corrections: federated connector write actions softened (page still says "will be available starting early October 2026"); Entra backup now named Entra Backup and Recovery Premium (public preview, fixed 30-day window); Copilot settings name "AI providers operating as Microsoft subprocessors"; Copilot Business $18.00 marked promotional (regular $21.00); Copilot Studio list limit reworded (10 per selection, 10 per agent recommended); release plan shows no GA date for lists; Copilot in SharePoint rollout may still be reaching tenants.
+- Open: whether Copilot Business counts for the SAM rule [2] (page names no SKUs); Restricted SharePoint Search end date for existing tenants not published [8]; Copilot Business price after January 1, 2027.
+
+### critic/SEO/expert 2026-12-04
+
+- SEO: meta description shortened to 154 characters; meta title 60 characters; keyword in H1, short answer, glossary and FAQ H2s; course page and first guide linked; actual word count updated.
+- Expert: licensing caveat added from the Purview service description [53]: default library labels and the label-based Copilot DLP rule need E5-level licensing (not E3 or Business Premium); DLP for prompts is available to all Copilot users. Example 1 (Business Premium) and the 30-day plan corrected accordingly.
+- Critic: "Global Administrator" used consistently; one filler sentence removed in Unit 18; author bio placeholder replaced with a neutral bio.
+- Word count (`wc -w`, H1 through the end of "Conclusion and first steps"): 11,492.
+- Open: Copilot Business and the SAM rule [2]; the two videos without transcripts (note 4); Restricted SharePoint Search end date for existing tenants [8].
