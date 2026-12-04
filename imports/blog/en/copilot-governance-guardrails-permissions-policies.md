@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-17
 topics: [copilot-governance, copilot, purview, sharepoint-advanced-management]
+video: 8XWScLBDfO4
+video_title: "Microsoft Copilot: The Hidden Privacy Risks You Need to Know"
+video_date: 2026-10-23
 keypoints:
   - "Copilot only surfaces organizational data that the user already has at least view permission for. Permissions are the first guardrail, so oversharing becomes a Copilot problem."
   - "Microsoft groups Copilot controls into three pillars: security and governance, management controls, and measurement and reporting."
