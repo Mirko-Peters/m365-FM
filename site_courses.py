@@ -1,15 +1,16 @@
 """Video-Vorbereitungskurse (data/courses.json): Kursseite, Kursleitfaden und Abschlusstest mit Certopus-Zertifikat je Kurs.
 
 Herkunft (Mirko 04.12.2026): Jede YouTube-Kurs-Playlist der M365 Show mit mindestens 30 Sticky-Man-Videos (keine Podcast-Folgen) bekommt auf m365.fm
-einen "Vorbereitungskurs" mit eigenem Namen (ohne Pruefungscode, ohne Microsoft-Zertifizierungsbezug), einem grossen Lernartikel (Kursleitfaden,
-gleiche Form wie die Pillar-Leitfaeden in imports/pillars) und einem Abschlusstest mit eigenem Zertifikat. Details: COURSES.md.
+einen "Vorbereitungskurs" mit eigenem Namen (ohne Pruefungscode, ohne Microsoft-Zertifizierungsbezug), mindestens 20 Lerneinheiten (je 2-3 Videos),
+grossen Lernartikeln (guides, gleiche Form wie die Pillar-Leitfaeden in imports/pillars; jeder Artikel behandelt einen Bereich der Lerneinheiten und bettet
+unter jeder Ueberschrift "Unit N: ..." die Videos der Einheit ein) und einem Abschlusstest mit eigenem Zertifikat. Details: COURSES.md.
 
 Adressen (en ohne Praefix, de mit /de):
-  /learn/course/<id>/               Kursseite: Module mit Videos (Vorschaubild aus img.m365.fm, Link auf die Videoseite von m365.fm, sonst YouTube),
+  /learn/course/<id>/               Kursseite: Lerneinheiten mit Videos (Vorschaubild aus img.m365.fm, Link auf die Videoseite von m365.fm, sonst YouTube),
                                     Kasten "Abschlusstest & Zertifikat"; Course-Schema (kostenlos, online)
-  /learn/course/<id>/<guide-slug>/  Kursleitfaden (nur Englisch, imports/courses/en/<id>.md, Aufbau wie ein Pillar-Leitfaden)
+  /learn/course/<id>/<slug>/        Lernartikel (nur Englisch, imports/courses/en/<slug>.md, Aufbau wie ein Pillar-Leitfaden)
   /learn/course/<id>/test/          Testseite (noindex), Ablauf wie beim Lernpfad: assets/learnquiz.js + Worker (worker/src/learnquiz.js) mit path = Kurs-ID
-Fragen: data/course_quiz.json (oeffentlich, ohne Loesungen; tools/course_quiz.py). Gruppen = "<id>-guide" (Kursleitfaden) und "<id>-m<n>" (Module).
+Fragen: data/course_quiz.json (oeffentlich, ohne Loesungen; tools/course_quiz.py). Gruppen = "<id>-g<k>" (Lernartikel k) und "<id>-m<n>" (Lerneinheit n).
 Ein Kurs mit "hold": true wird nicht gebaut (Vorbereitung, noch nicht freigegeben)."""
 import json
 import re
@@ -32,18 +33,21 @@ UI = {
     "prefix": ("Prep Course", "Vorbereitungskurs"),
     "course": ("Video prep course", "Video-Vorbereitungskurs"),
     "courses": ("Prep courses with certificate", "Vorbereitungskurse mit Zertifikat"),
-    "modules": ("modules", "Module"), "videos": ("videos", "Videos"), "hours": ("approx. {h} h of video", "ca. {h} Std. Video"),
-    "module": ("Module {n}", "Modul {n}"),
+    "modules": ("learning units", "Lerneinheiten"), "videos": ("videos", "Videos"), "hours": ("approx. {h} h of video", "ca. {h} Std. Video"),
+    "module": ("Unit {n}", "Lerneinheit {n}"),
     "level": ("Level", "Niveau"),
-    "guide": ("Course guide", "Kursleitfaden"),
-    "guide_lead": ("Start here: the written guide covers everything in this course in one place, with examples, checklists and sources.",
-                   "Hier beginnen: Der Leitfaden fasst den ganzen Kurs zusammen, mit Beispielen, Checklisten und Quellen."),
-    "guide_go": ("Read the course guide", "Zum Kursleitfaden"),
+    "guide": ("Learning article", "Lernartikel"),
+    "guides": ("Learning articles", "Lernartikel"),
+    "guide_lead": ("The written articles explain every unit in depth, with examples, checklists and sources. The videos of each unit are embedded in the article.",
+                   "Die Lernartikel erklären jede Lerneinheit ausführlich, mit Beispielen, Checklisten und Quellen. Die Videos jeder Einheit sind im Artikel eingebettet."),
+    "guide_go": ("Read the article", "Zum Artikel"),
+    "guide_units": ("Units {a} to {b}", "Lerneinheiten {a} bis {b}"),
+    "unit_read": ("Read this unit in the article", "Diese Einheit im Lernartikel lesen"),
     "guide_en": ("in English", "auf Englisch"),
     "start": ("Start the course", "Kurs starten"),
     "how": ("How the course works", "So funktioniert der Kurs"),
-    "how_1": ("Read the course guide, then watch the videos module by module. Each video is short and explains one topic with a Sticky Man animation.",
-              "Lesen Sie den Kursleitfaden und schauen Sie dann die Videos Modul für Modul. Jedes Video ist kurz und erklärt ein Thema mit einer Sticky-Man-Animation."),
+    "how_1": ("Work through the units in order: read the unit in the learning article and watch its videos. Each video explains one topic with a Sticky Man animation.",
+              "Arbeiten Sie die Lerneinheiten der Reihe nach durch: Lesen Sie die Einheit im Lernartikel und schauen Sie ihre Videos. Jedes Video erklärt ein Thema mit einer Sticky-Man-Animation."),
     "how_2": ("When you are ready, take the free final test. If you pass, you receive the certificate “{cert}” from M365.FM.",
               "Wenn Sie bereit sind, machen Sie den kostenlosen Abschlusstest. Wer besteht, erhält das Zertifikat „{cert}“ von M365.FM."),
     "how_3": ("New videos on the topic are added to the course every week.", "Neue Videos zum Thema kommen jede Woche dazu."),
@@ -55,16 +59,16 @@ UI = {
     # Abschlusstest: Texte des Lernpfads mit "Modul" statt "Leitfaden"
     "q_box_lead": ("Check what you have learned in this course and get a certificate for your profile.",
                    "Prüfen Sie, was Sie in diesem Kurs gelernt haben, und erhalten Sie ein Zertifikat für Ihr Profil."),
-    "q_count": ("{n} questions from the course guide and {g} modules", "{n} Fragen aus Kursleitfaden und {g} Modulen"),
-    "q_intro": ("The questions come from the course guide and the videos of each module. After you submit, you see your result for each module. Correct answers and explanations follow once you pass or have used all attempts.",
-                "Die Fragen stammen aus dem Kursleitfaden und den Videos der Module. Nach der Abgabe sehen Sie Ihr Ergebnis je Modul. Richtige Antworten und Erklärungen folgen, sobald Sie bestanden oder alle Versuche genutzt haben."),
+    "q_count": ("{n} questions from the learning articles and {g} units", "{n} Fragen aus den Lernartikeln und {g} Lerneinheiten"),
+    "q_intro": ("The questions come from the learning articles and the videos of each unit. After you submit, you see your result for each unit. Correct answers and explanations follow once you pass or have used all attempts.",
+                "Die Fragen stammen aus den Lernartikeln und den Videos der Lerneinheiten. Nach der Abgabe sehen Sie Ihr Ergebnis je Einheit. Richtige Antworten und Erklärungen folgen, sobald Sie bestanden oder alle Versuche genutzt haben."),
     "q_back": ("Back to the course", "Zurück zum Kurs"),
     "q_seo": ("Final test and certificate: {path}", "Abschlusstest und Zertifikat: {path}"),
     "q_desc": ("Free final test for the course {path}: {n} questions, certificate by email.", "Kostenloser Abschlusstest zum Kurs {path}: {n} Fragen, Zertifikat per E-Mail."),
-    "q_by_guide": ("Result by module", "Ergebnis je Modul"),
-    "q_reread": ("Watch the module again", "Modul wiederholen"),
-    "q_hidden": ("Correct answers and explanations for the questions you got wrong are shown once you pass or have used all attempts. Each module's result shows what to watch again.",
-                 "Richtige Antworten und Erklärungen zu falsch beantworteten Fragen sehen Sie, sobald Sie bestanden oder alle Versuche genutzt haben. Das Ergebnis je Modul zeigt, was Sie wiederholen sollten."),
+    "q_by_guide": ("Result by unit", "Ergebnis je Lerneinheit"),
+    "q_reread": ("Repeat the unit", "Einheit wiederholen"),
+    "q_hidden": ("Correct answers and explanations for the questions you got wrong are shown once you pass or have used all attempts. Each unit's result shows what to repeat.",
+                 "Richtige Antworten und Erklärungen zu falsch beantworteten Fragen sehen Sie, sobald Sie bestanden oder alle Versuche genutzt haben. Das Ergebnis je Einheit zeigt, was Sie wiederholen sollten."),
     "path": ("Course", "Kurs"),
     "cert": ("Certificate", "Zertifikat"),
 }
@@ -121,18 +125,28 @@ def test_url(BASE, c, lang):
     return course_url(BASE, c, lang) + "test/"
 
 
-def guide_file(c):
-    return GDIR / "en" / f"{c['id']}.md"
+def guides(c):
+    """Lernartikel des Kurses: [{slug, units: [von, bis]}] (Lerneinheiten 1-basiert, einschliesslich)."""
+    return list(c.get("guides") or [])
 
 
-def guide_url(BASE, c):
-    """Kursleitfaden (nur Englisch)."""
-    return f"{BASE}/learn/course/{c['id']}/{c['guide']['slug']}/" if c.get("guide") else ""
+def guide_file(gd):
+    return GDIR / "en" / f"{gd['slug']}.md"
+
+
+def guide_url(BASE, c, gd):
+    """Lernartikel (nur Englisch)."""
+    return f"{BASE}/learn/course/{c['id']}/{gd['slug']}/"
+
+
+def guide_of_unit(c, n):
+    """Lernartikel, der Lerneinheit n behandelt (oder None)."""
+    return next((x for x in guides(c) if x["units"][0] <= n <= x["units"][1]), None)
 
 
 def group_ids(c):
-    """Gruppen des Abschlusstests in Lernreihenfolge: Kursleitfaden, dann Module."""
-    return [f"{c['id']}-guide"] + [f"{c['id']}-m{i + 1}" for i in range(len(c["modules"]))]
+    """Gruppen des Abschlusstests in Lernreihenfolge: Lernartikel, dann Lerneinheiten."""
+    return [f"{c['id']}-g{k + 1}" for k in range(len(guides(c)))] + [f"{c['id']}-m{i + 1}" for i in range(len(c["modules"]))]
 
 
 def module_videos(c):
@@ -158,8 +172,10 @@ def quiz_doc():
     return d if isinstance(d, dict) and isinstance(d.get("courses"), dict) else {}
 
 
-def quiz_groups(c, lang, BASE, guide_ok=True):
-    """[{id, t, u, qs}] in Lernreihenfolge; Gruppen ohne Fragen fallen weg. u: Kursleitfaden bzw. Modul-Anker der Kursseite."""
+def quiz_groups(c, lang, BASE, guide_ok=()):
+    """[{id, t, u, qs}] in Lernreihenfolge; Gruppen ohne Fragen fallen weg. u: Lernartikel bzw. Anker der Einheit auf der Kursseite.
+    guide_ok: Slugs der Lernartikel, deren Seite gebaut wurde (sonst fallen ihre Fragen weg)."""
+    ng = len(guides(c))
     ql = "de" if lang == "de" else "en"
     d = ((quiz_doc().get("courses") or {}).get(c["id"]) or {}).get("groups") or {}
     out = []
@@ -167,12 +183,13 @@ def quiz_groups(c, lang, BASE, guide_ok=True):
         x = d.get(gid) or {}
         qs = [q for q in (PIL._clean_q(y) for y in (x.get(ql) or x.get("en") or [])) if q and q["id"].startswith(gid + "-")]
         if not qs: continue
-        if i == 0:
-            if not guide_ok: continue
-            name, u = t(lang, "guide"), guide_url(BASE, c)
+        if i < ng:
+            gd = guides(c)[i]
+            if gd["slug"] not in guide_ok: continue
+            name, u = f'{t(lang, "guide")}: {t(lang, "guide_units", a=gd["units"][0], b=gd["units"][1])}', guide_url(BASE, c, gd)
         else:
-            m = c["modules"][i - 1]
-            name, u = f'{t(lang, "module", n=i)}: {m["title"][lang]}', course_url(BASE, c, lang) + f"#m{i}"
+            m = c["modules"][i - ng]
+            name, u = f'{t(lang, "module", n=i - ng + 1)}: {m["title"][lang]}', course_url(BASE, c, lang) + f"#m{i - ng + 1}"
         out.append({"id": gid, "t": name, "u": u, "qs": qs})
     return out
 
@@ -184,7 +201,7 @@ def quiz_texts(lang):
 def quiz_box(c, lang, BASE, groups):
     ng = len(groups) or len(group_ids(c))
     n, need = PIL.quiz_numbers(groups) if groups else (PIL.per_group(ng) * ng, -(-PIL.per_group(ng) * ng * PIL.PASS_PCT // 100))
-    facts = [PIL.qx(lang, "q_free"), PIL.qx(lang, "q_login_need"), t(lang, "q_count", n=n, g=max(0, ng - 1)), PIL.qx(lang, "q_pass", pct=PIL.PASS_PCT, need=need, n=n),
+    facts = [PIL.qx(lang, "q_free"), PIL.qx(lang, "q_login_need"), t(lang, "q_count", n=n, g=len(c["modules"])), PIL.qx(lang, "q_pass", pct=PIL.PASS_PCT, need=need, n=n),
              PIL.qx(lang, "q_tries", m=PIL.MAX_TRIES), PIL.qx(lang, "q_certmail"), f'{t(lang, "cert")}: {cert_name(c, lang)}']
     act = (f'<p><a class="btn main" href="{test_url(BASE, c, lang)}">{esc(PIL.qx(lang, "q_go"))}</a></p>' if groups
            else f'<p class="pl-soon"><strong>{esc(PIL.qx(lang, "q_soon"))}</strong></p>')
@@ -198,6 +215,7 @@ CSS = """<style>
 .cr-mod{margin:2.2em 0 0;scroll-margin-top:5em}.cr-mod h2{margin-bottom:.2em}.cr-mod>p{margin:.2em 0 .6em}
 .pl-vgrid small .cr-d{white-space:nowrap}
 .cr-guide{display:block;text-decoration:none;color:inherit}.cr-guide b{display:block;font-size:1.1em}
+.cr-guides{list-style:none;padding:0;margin:.6em 0 0}.cr-guides li{margin:.7em 0}.cr-read{margin:.4em 0 0}.cr-uvids{margin:.6em 0 1.2em}
 .cr-how ol{padding-inline-start:1.3em}
 </style>"""
 
@@ -215,17 +233,32 @@ def _video_li(vid, lang, pages, r2, dims):
             f'<small>{esc(kind)}{" · <span class=" + chr(34) + "cr-d" + chr(34) + ">" + esc(d) + "</span>" if d else ""}</small></a></li>')
 
 
-def _guide_doc(c, BASE, cx):
-    """Kursleitfaden lesen und rendern -> dict oder None (Datei fehlt oder leer)."""
-    if not c.get("guide"): return None
-    d = PIL.parse_file(guide_file(c))
-    if not d or not d["h1"] or not d["article"]: print(f"Kurse: Kursleitfaden fehlt oder leer: imports/courses/en/{c['id']}.md"); return None
+UNIT_H2 = re.compile(r'(<h2 id="([^"]+)">Unit (\d+):[^<]*(?:<[^/][^>]*>[^<]*</[^>]+>[^<]*)*</h2>)')
+
+
+def _guide_doc(c, gd, BASE, cx, vli=None):
+    """Lernartikel lesen und rendern -> dict oder None (Datei fehlt oder leer). Unter jeder Ueberschrift "Unit N: ..." stehen die Videos der Einheit
+    (vli(video_id) -> <li>). units: {N: Anker}."""
+    d = PIL.parse_file(guide_file(gd))
+    if not d or not d["h1"] or not d["article"]: print(f"Kurse: Lernartikel fehlt oder leer: imports/courses/en/{gd['slug']}.md"); return None
     src_html, n_src, dropped = PIL.sources_html(d["sources"], "en", cx) if d["sources"] else ("", set(), set())
     body, heads = PIL.render(d["article"], "en", cx)
     body = PIL.fix_anchors(body, heads, cx)
     body = PIL.finish(body, n_src, "en", dropped)
+    units = {}
+
+    def emb(m):
+        k = int(m.group(3))
+        if not (gd["units"][0] <= k <= gd["units"][1]) or k > len(c["modules"]) or k in units:
+            cx.warn.append(f"{gd['slug']}: Unit {k} gehoert nicht zu diesem Artikel"); return m.group(1)
+        units[k] = m.group(2)
+        vs = c["modules"][k - 1]["videos"]
+        return m.group(1) + (f'<ul class="pl-vgrid cr-uvids">{"".join(vli(v) for v in vs)}</ul>' if vli and vs else "")
+    body = UNIT_H2.sub(emb, body)
+    miss = [k for k in range(gd["units"][0], gd["units"][1] + 1) if k not in units]
+    if miss: print(f"Kurse: {gd['slug']}: keine Ueberschrift fuer Lerneinheit {miss}")
     words = len(re.sub(r"<[^>]+>", " ", body).split())
-    return {"d": d, "body": body, "src": src_html, "words": words, "mins": max(1, round(words / 220)),
+    return {"d": d, "body": body, "src": src_html, "words": words, "mins": max(1, round(words / 220)), "units": units, "g": gd,
             "title": PIL.meta_value(d["meta"], "meta title", "meta-title") or d["h1"],
             "desc": PIL.meta_value(d["meta"], "meta description", "meta-description") or c["short"]["en"]}
 
@@ -246,55 +279,66 @@ def build(g, posts, ents):
     pages, r2, dims = _pv.get("pages") or {}, _pv.get("r2") or {}, _pv.get("dims") or {}
     n = 0
     for c in cs:
-        gd = _guide_doc(c, BASE, cx)
         dt = c.get("date") or UPDATED
         vids = module_videos(c)
         secs = sum(dur_s((videos().get(v) or {}).get("d")) for v in vids)
         hrs = max(1, round(secs / 3600))
         langs = []
-        # Kursleitfaden (en)
-        if gd:
-            d, gu = gd["d"], guide_url(BASE, c)
-            crumbs = [(t("en", "learn"), f"{BASE}/learn/"), (title(c, "en"), course_url(BASE, c, "en")), (t("en", "guide"), gu)]
+        docs = [x for x in (_guide_doc(c, gx, BASE, cx, vli=lambda v: _video_li(v, "en", pages, r2, dims)) for gx in guides(c)) if x]
+        # Lernartikel (en)
+        for k, gd in enumerate(docs):
+            d, gu = gd["d"], guide_url(BASE, c, gd["g"])
+            a, z = gd["g"]["units"]
+            crumbs = [(t("en", "learn"), f"{BASE}/learn/"), (title(c, "en"), course_url(BASE, c, "en")), (d["h1"], gu)]
             auth = PIL._author_html(d["author"], "en", cx, g.get("author_box")) if d["author"] else ""
-            b = PIL._shell(g, "en", f'{PIL.CSS}{CSS}{_crumbs_html(crumbs)}<article class="pl-art"><h1>{esc(d["h1"])}</h1><p class="pl-meta">{esc(t("en", "guide"))} · '
-                           f'{gd["mins"]} {esc(PIL.tx("en", "min"))} · {esc(PIL.tx("en", "updated"))} <time datetime="{dt}">{dt}</time> · {esc(t("en", "part"))} <a href="{course_url(BASE, c, "en")}">{esc(title(c, "en"))}</a></p>'
-                           f'{gd["body"]}</article><nav class="pl-step" aria-label="{esc(t("en", "course"))}"><a href="{course_url(BASE, c, "en")}" rel="up"><small>{esc(t("en", "back"))}</small><b>{esc(title(c, "en"))}</b></a></nav>'
+            nav = "".join(f'<a href="{guide_url(BASE, c, o["g"])}"><small>{esc(t("en", "guide"))}: {esc(t("en", "guide_units", a=o["g"]["units"][0], b=o["g"]["units"][1]))}</small><b>{esc(o["d"]["h1"])}</b></a>'
+                          for o in docs if o is not gd)
+            b = PIL._shell(g, "en", f'{PIL.CSS}{PV.CSS}{CSS}{_crumbs_html(crumbs)}<article class="pl-art"><h1>{esc(d["h1"])}</h1><p class="pl-meta">{esc(t("en", "guide"))} · '
+                           f'{esc(t("en", "guide_units", a=a, b=z))} · {gd["mins"]} {esc(PIL.tx("en", "min"))} · {esc(PIL.tx("en", "updated"))} <time datetime="{dt}">{dt}</time> · '
+                           f'{esc(t("en", "part"))} <a href="{course_url(BASE, c, "en")}">{esc(title(c, "en"))}</a></p>'
+                           f'{gd["body"]}</article><nav class="pl-step" aria-label="{esc(t("en", "course"))}"><a href="{course_url(BASE, c, "en")}" rel="up"><small>{esc(t("en", "back"))}</small><b>{esc(title(c, "en"))}</b></a>{nav}</nav>'
                            + (f'<section class="pl-author">{"" if g.get("author_box") else "<h2>" + esc(PIL.tx("en", "author")) + "</h2>"}{auth}</section>' if auth else "")
                            + (f'<section class="pl-sources" id="sources"><h2>{esc(PIL.tx("en", "sources"))}</h2>{gd["src"]}</section>' if gd["src"] else ""))
             art = {"@context": "https://schema.org", "@type": "Article", "@id": gu + "#article", "headline": d["h1"][:110], "description": gd["desc"], "inLanguage": "en",
                    "url": gu, "mainEntityOfPage": gu, "datePublished": dt, "dateModified": dt, "wordCount": gd["words"],
                    "author": {"@type": "Person", "@id": f"{BASE}/community/u/{PIL.AUTHOR}/#person", "name": "Mirko Peters", "url": f"{BASE}/community/u/{PIL.AUTHOR}/"},
                    "publisher": {"@id": f"{BASE}/#org"},
+                   "video": [{"@type": "VideoObject", "name": vtitle(v), "embedUrl": f"https://www.youtube.com/embed/{v}", "url": f"https://www.youtube.com/watch?v={v}"}
+                             for n_ in range(a, min(z, len(c["modules"])) + 1) for v in c["modules"][n_ - 1]["videos"]][:60],
                    "isPartOf": {"@type": "Course", "@id": course_url(BASE, c, "en") + "#course", "name": title(c, "en"), "url": course_url(BASE, c, "en")}}
             ld = [art, PIL._crumb_ld(BASE, crumbs)]
             faq = PIL.faq_of(d["article"])
-            if faq: ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
-            write(f"learn/course/{c['id']}/{c['guide']['slug']}/index.html", page("en", gd["title"], gd["desc"], gu, b, None, ld, og_type="article"))
+            if faq: ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in faq]})
+            write(f"learn/course/{c['id']}/{gd['g']['slug']}/index.html", page("en", gd["title"], gd["desc"], gu, b, None, ld, og_type="article"))
             sitemap.append((gu, dt, None))
             n += 1
         # Kursseiten (en, de)
         for lang in LANGS:
             cu = course_url(BASE, c, lang)
-            groups = quiz_groups(c, lang, BASE, guide_ok=bool(gd))
+            groups = quiz_groups(c, lang, BASE, guide_ok={x["g"]["slug"] for x in docs})
             crumbs = [(t(lang, "learn"), f"{BASE}{lp(lang)}/learn/"), (title(c, lang), cu)]
+            hl = "" if lang == "en" else ' hreflang="en"'
             gcard = ""
-            if gd:
-                gcard = (f'<section class="pl-box"><a class="cr-guide" href="{guide_url(BASE, c)}"{"" if lang == "en" else " hreflang=" + chr(34) + "en" + chr(34)}><b>{esc(t(lang, "guide"))}: {esc(gd["d"]["h1"])}</b></a>'
-                         f'<p>{esc(t(lang, "guide_lead"))}</p><p class="mut">{gd["mins"]} {esc(PIL.tx(lang, "min"))}{" · " + esc(t(lang, "guide_en")) if lang != "en" else ""}</p>'
-                         f'<p><a class="btn main" href="{guide_url(BASE, c)}">{esc(t(lang, "guide_go"))}</a></p></section>')
+            if docs:
+                gcard = (f'<section class="pl-box"><h2>{esc(t(lang, "guides"))}</h2><p>{esc(t(lang, "guide_lead"))}</p><ul class="cr-guides">'
+                         + "".join(f'<li><a class="cr-guide" href="{guide_url(BASE, c, x["g"])}"{hl}><b>{esc(x["d"]["h1"])}</b></a><span class="mut">'
+                                   f'{esc(t(lang, "guide_units", a=x["g"]["units"][0], b=x["g"]["units"][1]))} · {x["mins"]} {esc(PIL.tx(lang, "min"))}'
+                                   f'{" · " + esc(t(lang, "guide_en")) if lang != "en" else ""}</span></li>' for x in docs) + "</ul></section>")
+            uref = {k: guide_url(BASE, c, x["g"]) + "#" + anc for x in docs for k, anc in x["units"].items()}
             mods = ""
             for i, m in enumerate(c["modules"]):
                 li = "".join(_video_li(v, lang, pages, r2, dims) for v in m["videos"])
+                rd = (f'<p class="cr-read"><a href="{uref[i + 1]}"{hl}>{esc(t(lang, "unit_read"))}{" (" + esc(t(lang, "guide_en")) + ")" if lang != "en" else ""} →</a></p>'
+                      if i + 1 in uref else "")
                 mods += (f'<section class="cr-mod" id="m{i + 1}"><h2>{esc(t(lang, "module", n=i + 1))}: {esc(m["title"][lang])}</h2><p class="mut">{esc(m["text"][lang])}</p>'
-                         f'<ul class="pl-vgrid">{li}</ul></section>')
+                         f'<ul class="pl-vgrid">{li}</ul>{rd}</section>')
             how = (f'<section class="cr-how"><h2>{esc(t(lang, "how"))}</h2><ol><li>{esc(t(lang, "how_1"))}</li><li>{esc(t(lang, "how_2", cert=cert_name(c, lang)))}</li>'
                    f'<li>{esc(t(lang, "how_3"))}</li></ol></section>')
             meta = f'{esc(t(lang, "course"))} · {len(c["modules"])} {esc(t(lang, "modules"))} · {len(vids)} {esc(t(lang, "videos"))} · {esc(t(lang, "hours", h=hrs))}' + (f' · {esc(t(lang, "level"))}: {esc(c["level"][lang])}' if c.get("level") else "")
             b = PIL._shell(g, lang, f'{PIL.CSS}{PV.CSS}{CSS}{_crumbs_html(crumbs)}<h1>{esc(title(c, lang))}</h1><p class="cr-meta">{meta}</p><p>{esc(c["short"][lang])}</p>'
                            f'{how}{gcard}{mods}{quiz_box(c, lang, BASE, groups)}')
             alts = {l: course_url(BASE, c, l) for l in LANGS}
-            parts = [{"@type": "Article", "name": gd["d"]["h1"], "url": guide_url(BASE, c), "inLanguage": "en"}] if gd else []
+            parts = [{"@type": "Article", "name": x["d"]["h1"], "url": guide_url(BASE, c, x["g"]), "inLanguage": "en"} for x in docs]
             ld = [{"@context": "https://schema.org", "@type": "Course", "@id": cu + "#course", "name": title(c, lang), "description": c["short"][lang], "inLanguage": lang, "url": cu,
                    "provider": {"@id": f"{BASE}/#org"}, "isAccessibleForFree": True, "educationalLevel": (c.get("level") or {}).get(lang, ""),
                    "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"},

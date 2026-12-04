@@ -27,7 +27,7 @@ class Sync(unittest.TestCase):
         self.assertNotIn("PODPODPOD01", [v for m in c["modules"] for v in m["videos"]])
         self.assertEqual(vids["videos"]["NEWNEWNEW01"]["d"], "20:00")
         self.assertEqual(len(rep["new_playlists"]), 1)
-        self.assertEqual(rep["gone"], [])
+        self.assertEqual([x for x in rep["gone"] if x.startswith(c["id"] + ":")], [])
 
 
 if __name__ == "__main__":

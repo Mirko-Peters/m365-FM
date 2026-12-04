@@ -1,5 +1,5 @@
 {
- "_": "Video-Vorbereitungskurse (site_courses.py, COURSES.md). Ein Kurs je YouTube-Kurs-Playlist mit mindestens min_videos Sticky-Man-Videos (keine Podcast-Folgen). id = Adresse /learn/course/<id>/ und Lernpfad-ID im Worker (Test, Certopus: worker/wrangler.toml CERTOPUS_PATHS). name = Kurs- und Zertifikatsname OHNE Pruefungscode und ohne Microsoft-Zertifizierungsbezug (Mirko 04.12.2026). playlist = YouTube-Playlist-ID der Quelle. modules = Lernreihenfolge; videos = YouTube-IDs (Titel und Dauer: data/course_videos.json). guide.slug = Adresse des Kursleitfadens /learn/course/<id>/<slug>/ (Datei imports/courses/en/<id>.md). hold: true = vorbereitet, nicht gebaut. Neue Videos haengt tools/courses.py sync an (jeden Dienstag).",
+ "_": "Video-Vorbereitungskurse (site_courses.py, COURSES.md). Ein Kurs je YouTube-Kurs-Playlist mit mindestens min_videos Sticky-Man-Videos (keine Podcast-Folgen). id = Adresse /learn/course/<id>/ und Lernpfad-ID im Worker (Test, Certopus: worker/wrangler.toml CERTOPUS_PATHS). name = Kurs- und Zertifikatsname OHNE Pruefungscode und ohne Microsoft-Zertifizierungsbezug (Mirko 04.12.2026). playlist = YouTube-Playlist-ID der Quelle. modules = Lernreihenfolge; videos = YouTube-IDs (Titel und Dauer: data/course_videos.json). guides = Top-Lernartikel [{slug, units:[von, bis]}] unter /learn/course/<id>/<slug>/ (Datei imports/courses/en/<slug>.md); jeder Artikel behandelt die Lerneinheiten von-bis (H2 \"Unit N: ...\", dort bettet die Seite die Videos der Einheit ein). Mindestens 20 Lerneinheiten je Kurs (Mirko 04.12.2026). hold: true = vorbereitet, nicht gebaut. Neue Videos haengt tools/courses.py sync an (jeden Dienstag).",
  "min_videos": 30,
  "courses": [
   {
@@ -20,49 +20,85 @@
    "modules": [
     {
      "title": {
-      "en": "Copilot basics and the AI layers",
-      "de": "Copilot-Grundlagen und die KI-Ebenen"
+      "en": "Which Copilot do you have?",
+      "de": "Welches Copilot haben Sie?"
      },
      "text": {
-      "en": "What Copilot is, where it runs and how Copilot, Cowork and Scout differ.",
-      "de": "Was Copilot ist, wo es läuft und wie sich Copilot, Cowork und Scout unterscheiden."
+      "en": "Copilot Chat, the paid license and what Free really means in Outlook and Word.",
+      "de": "Copilot Chat, die bezahlte Lizenz und was „kostenlos“ in Outlook und Word wirklich bedeutet."
      },
      "videos": [
-      "w62cgI0EY3U",
       "rXjldOuFVYc",
-      "MqoGC0bgbr8",
-      "W0BdniGM_54",
+      "w62cgI0EY3U",
       "1YghO6lJGQY"
      ]
     },
     {
      "title": {
-      "en": "Prompting that works",
-      "de": "Prompts, die funktionieren"
+      "en": "Copilot, Cowork and Autopilot",
+      "de": "Copilot, Cowork und Autopilot"
      },
      "text": {
-      "en": "Prompt patterns for meetings, email and reports, and why there is no perfect prompt.",
-      "de": "Prompt-Muster für Meetings, E-Mail und Berichte und warum es den perfekten Prompt nicht gibt."
+      "en": "The AI layers in Microsoft 365 and when each one does the work.",
+      "de": "Die KI-Ebenen in Microsoft 365 und wann welche die Arbeit übernimmt."
+     },
+     "videos": [
+      "MqoGC0bgbr8",
+      "W0BdniGM_54"
+     ]
+    },
+    {
+     "title": {
+      "en": "Prompts that save time",
+      "de": "Prompts, die Zeit sparen"
+     },
+     "text": {
+      "en": "Ready prompts for meetings, email and reports, and why there is no perfect prompt.",
+      "de": "Fertige Prompts für Meetings, E-Mails und Berichte und warum es den perfekten Prompt nicht gibt."
      },
      "videos": [
       "H3N2ZGDpo8Y",
-      "UC3B8GTUmy8",
+      "UC3B8GTUmy8"
+     ]
+    },
+    {
+     "title": {
+      "en": "Work smarter, not just faster",
+      "de": "Klüger arbeiten, nicht nur schneller"
+     },
+     "text": {
+      "en": "Prioritize with Copilot and avoid the hidden time cost of checking AI output.",
+      "de": "Mit Copilot priorisieren und die versteckten Zeitkosten beim Prüfen von KI-Ergebnissen vermeiden."
+     },
+     "videos": [
       "VxU7QHltv_Y",
       "oounOkLiw8Y"
      ]
     },
     {
      "title": {
-      "en": "Copilot in your apps",
-      "de": "Copilot in Ihren Apps"
+      "en": "Copilot in Teams and Designer",
+      "de": "Copilot in Teams und Designer"
      },
      "text": {
-      "en": "Copilot in Teams, Designer, Pages and Notebooks.",
-      "de": "Copilot in Teams, Designer, Pages und Notebooks."
+      "en": "Set up Copilot for meetings and create visuals with Designer.",
+      "de": "Copilot für Meetings einrichten und Grafiken mit Designer erstellen."
      },
      "videos": [
       "wjYeCF-QRSs",
-      "CMUW-lUT36Y",
+      "CMUW-lUT36Y"
+     ]
+    },
+    {
+     "title": {
+      "en": "Pages and Notebooks",
+      "de": "Pages und Notebooks"
+     },
+     "text": {
+      "en": "Turn chat answers into shared pages and ground answers in your own notebook.",
+      "de": "Chat-Antworten in geteilte Pages verwandeln und Antworten auf ein eigenes Notebook stützen."
+     },
+     "videos": [
       "e2tovymugPs",
       "dH82ii6hVHI",
       "DTvI_G9q7oQ"
@@ -70,16 +106,28 @@
     },
     {
      "title": {
-      "en": "Collaboration tools around Copilot",
-      "de": "Zusammenarbeit rund um Copilot"
+      "en": "Loop, SharePoint or Teams?",
+      "de": "Loop, SharePoint oder Teams?"
      },
      "text": {
-      "en": "Loop, SharePoint, Teams, Forms, Places and enterprise search.",
-      "de": "Loop, SharePoint, Teams, Forms, Places und die Unternehmenssuche."
+      "en": "Choose the right place for shared work so Copilot finds it.",
+      "de": "Den richtigen Ort für gemeinsame Arbeit wählen, damit Copilot ihn findet."
      },
      "videos": [
       "tPPk0rPY3Hw",
-      "tfVN2VHxm9g",
+      "tfVN2VHxm9g"
+     ]
+    },
+    {
+     "title": {
+      "en": "Forms, Places and knowledge",
+      "de": "Forms, Places und Wissen"
+     },
+     "text": {
+      "en": "Surveys, hybrid work planning and turning topics into trusted knowledge.",
+      "de": "Umfragen, hybride Arbeitsplanung und Themen als verlässliches Wissen."
+     },
+     "videos": [
       "uiooCAvu_zo",
       "HucrS2MAUHk",
       "lnA-DiS1RSk"
@@ -87,33 +135,57 @@
     },
     {
      "title": {
-      "en": "Grounding Copilot in your data",
-      "de": "Copilot mit Ihren Daten verbinden"
+      "en": "Connect your own data",
+      "de": "Eigene Daten anbinden"
      },
      "text": {
-      "en": "Connectors, Graph connectors, data agents and why permissions decide what Copilot sees.",
-      "de": "Connectors, Graph-Connectors, Datenagenten und warum Berechtigungen bestimmen, was Copilot sieht."
+      "en": "Connectors bring data from outside Microsoft 365 into Copilot answers.",
+      "de": "Konnektoren bringen Daten außerhalb von Microsoft 365 in die Antworten von Copilot."
      },
      "videos": [
       "puF5F-2wXB0",
       "kSKdmMhPvcM",
-      "dXLr4couMoo",
+      "dXLr4couMoo"
+     ]
+    },
+    {
+     "title": {
+      "en": "Business data and permissions",
+      "de": "Geschäftsdaten und Berechtigungen"
+     },
+     "text": {
+      "en": "Data agents for CRM and ERP data, and why broken permissions break Copilot.",
+      "de": "Datenagenten für CRM- und ERP-Daten und warum kaputte Berechtigungen Copilot schaden."
+     },
+     "videos": [
       "2rojsAy6EnI",
       "189l84VzEuQ"
      ]
     },
     {
      "title": {
-      "en": "Your first agents",
-      "de": "Ihre ersten Agents"
+      "en": "What an agent is",
+      "de": "Was ein Agent ist"
      },
      "text": {
-      "en": "What an AI agent is and three no-code ways to build one.",
-      "de": "Was ein KI-Agent ist und drei Wege, ihn ohne Code zu bauen."
+      "en": "How an agent differs from a chatbot and the three ways to build one.",
+      "de": "Wie sich ein Agent von einem Chatbot unterscheidet und die drei Wege, einen zu bauen."
      },
      "videos": [
       "N2F-P36BbX4",
-      "4CQLtLp7Dh4",
+      "4CQLtLp7Dh4"
+     ]
+    },
+    {
+     "title": {
+      "en": "Build your first agent",
+      "de": "Den ersten Agenten bauen"
+     },
+     "text": {
+      "en": "Create agents without code in Agent Builder and automate daily tasks.",
+      "de": "Agenten ohne Code im Agent Builder erstellen und tägliche Aufgaben automatisieren."
+     },
+     "videos": [
       "mkCs5nGdZiI",
       "AYRpMmPiULE",
       "Sdpqv569A18"
@@ -121,16 +193,28 @@
     },
     {
      "title": {
-      "en": "Agents at work",
-      "de": "Agents im Arbeitsalltag"
+      "en": "SharePoint agents",
+      "de": "SharePoint-Agenten"
      },
      "text": {
-      "en": "SharePoint agents, the knowledge agent, reporting and Planner automation, Copilot Actions.",
-      "de": "SharePoint-Agents, Knowledge Agent, Berichte und Planner-Automatisierung, Copilot Actions."
+      "en": "Use the agents every SharePoint site already has, and what the Knowledge Agent is.",
+      "de": "Die Agenten nutzen, die jede SharePoint-Website schon hat, und was der Knowledge Agent ist."
      },
      "videos": [
       "cVbD91BILww",
-      "Wj96s6123TY",
+      "Wj96s6123TY"
+     ]
+    },
+    {
+     "title": {
+      "en": "Automate reports and tasks",
+      "de": "Berichte und Aufgaben automatisieren"
+     },
+     "text": {
+      "en": "Reporting agents, Planner automation with Copilot Studio and how actions work.",
+      "de": "Berichtsagenten, Planner-Automatisierung mit Copilot Studio und wie Aktionen funktionieren."
+     },
+     "videos": [
       "K6TsHy0-6oo",
       "13wP7hn5UOc",
       "rQWlfNUbmCs"
@@ -138,16 +222,28 @@
     },
     {
      "title": {
-      "en": "Cowork, context and MCP",
-      "de": "Cowork, Kontext und MCP"
+      "en": "Cowork in practice",
+      "de": "Cowork in der Praxis"
      },
      "text": {
-      "en": "Copilot Cowork, context engineering and the Model Context Protocol.",
-      "de": "Copilot Cowork, Context Engineering und das Model Context Protocol."
+      "en": "How Cowork runs multi-step work and the architecture behind it.",
+      "de": "Wie Cowork mehrstufige Arbeit ausführt und welche Architektur dahintersteckt."
      },
      "videos": [
       "OI_087U4bOc",
-      "jhGmUFD5lQs",
+      "jhGmUFD5lQs"
+     ]
+    },
+    {
+     "title": {
+      "en": "Context engineering and MCP",
+      "de": "Context Engineering und MCP"
+     },
+     "text": {
+      "en": "Give agents the right context, connect tools with MCP and plan agents as team members.",
+      "de": "Agenten den richtigen Kontext geben, Werkzeuge per MCP anbinden und Agenten wie Teammitglieder planen."
+     },
+     "videos": [
       "go3_7LRE8LM",
       "hVTqDRDGNFM",
       "FfeoKyDLqBQ"
@@ -155,16 +251,28 @@
     },
     {
      "title": {
-      "en": "Privacy, risk and agent control",
-      "de": "Datenschutz, Risiken und Kontrolle von Agents"
+      "en": "Privacy and memory",
+      "de": "Datenschutz und Gedächtnis"
      },
      "text": {
-      "en": "Privacy risks, Recall versus Copilot memory and how to keep agents under control.",
-      "de": "Datenschutzrisiken, Recall gegenüber Copilot-Gedächtnis und wie Agents unter Kontrolle bleiben."
+      "en": "What Copilot can see, what it remembers and how Recall differs from Copilot memory.",
+      "de": "Was Copilot sieht, was es sich merkt und wie sich Recall vom Copilot-Gedächtnis unterscheidet."
      },
      "videos": [
       "8XWScLBDfO4",
-      "hbBc_Y-7Axo",
+      "hbBc_Y-7Axo"
+     ]
+    },
+    {
+     "title": {
+      "en": "Control agents and their risks",
+      "de": "Agenten und ihre Risiken steuern"
+     },
+     "text": {
+      "en": "Security risks of agents in Teams, autonomous agents and how admins manage them.",
+      "de": "Sicherheitsrisiken von Agenten in Teams, autonome Agenten und wie Admins sie verwalten."
+     },
+     "videos": [
       "HXS9sGRD154",
       "ImCDkKgHO2c",
       "9ISwI2RYaAA"
@@ -172,16 +280,28 @@
     },
     {
      "title": {
-      "en": "Value, rollout and adoption",
-      "de": "Nutzen, Einführung und Akzeptanz"
+      "en": "Is Copilot worth it?",
+      "de": "Lohnt sich Copilot?"
      },
      "text": {
-      "en": "Measuring ROI, avoiding a failed rollout and building a governed learning center.",
-      "de": "ROI messen, eine gescheiterte Einführung vermeiden und ein gesteuertes Learning Center aufbauen."
+      "en": "Measure return on investment with real workflows instead of license counts.",
+      "de": "Den Nutzen mit echten Arbeitsabläufen statt mit Lizenzzahlen messen."
      },
      "videos": [
       "_yy1w6k_YuE",
-      "qXe1YBpiTGg",
+      "qXe1YBpiTGg"
+     ]
+    },
+    {
+     "title": {
+      "en": "Rollout and learning center",
+      "de": "Einführung und Lernzentrum"
+     },
+     "text": {
+      "en": "Why rollouts fail and how a governed learning center keeps users on track.",
+      "de": "Warum Einführungen scheitern und wie ein gesteuertes Lernzentrum Nutzer begleitet."
+     },
+     "videos": [
       "ZazMDzAuFDA",
       "judxzhunRio",
       "rec7hLyITmU"
@@ -189,9 +309,344 @@
     }
    ],
    "date": "2026-12-04",
-   "guide": {
-    "slug": "how-to-use-microsoft-365-copilot"
-   }
+   "guides": [
+    {
+     "slug": "how-to-use-microsoft-365-copilot",
+     "units": [
+      1,
+      10
+     ]
+    },
+    {
+     "slug": "microsoft-365-copilot-agents",
+     "units": [
+      11,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m365-administration-professional",
+   "hold": true,
+   "playlist": "PLPAefYcfc51k",
+   "name": {
+    "en": "M365 Administration Professional",
+    "de": "M365 Administration Professional"
+   },
+   "short": {
+    "en": "Free video course for Microsoft 365 admins: licensing, identity, devices, Exchange, SharePoint governance, Purview, backup and Copilot administration. Final test and certificate.",
+    "de": "Kostenloser Videokurs für Microsoft-365-Admins: Lizenzen, Identität, Geräte, Exchange, SharePoint-Governance, Purview, Backup und Copilot-Verwaltung. Mit Abschlusstest und Zertifikat."
+   },
+   "level": {
+    "en": "Intermediate",
+    "de": "Fortgeschrittene"
+   },
+   "date": "2026-12-04",
+   "guides": [
+    {
+     "slug": "microsoft-365-administration-guide",
+     "units": [
+      1,
+      10
+     ]
+    },
+    {
+     "slug": "microsoft-365-governance-guide",
+     "units": [
+      11,
+      20
+     ]
+    }
+   ],
+   "modules": [
+    {
+     "title": {
+      "en": "Licensing and CSP",
+      "de": "Lizenzen und CSP"
+     },
+     "text": {
+      "en": "Buy the right Microsoft 365 licenses and understand the Cloud Solution Provider model.",
+      "de": "Die richtigen Microsoft-365-Lizenzen kaufen und das Cloud-Solution-Provider-Modell verstehen."
+     },
+     "videos": [
+      "wWgSHcuqGS0",
+      "rD2YxxfsOa4"
+     ]
+    },
+    {
+     "title": {
+      "en": "Lighthouse and Partner Center",
+      "de": "Lighthouse und Partner Center"
+     },
+     "text": {
+      "en": "Manage many tenants with Lighthouse and use Partner Center benefits.",
+      "de": "Viele Tenants mit Lighthouse verwalten und die Vorteile im Partner Center nutzen."
+     },
+     "videos": [
+      "nExLxjt9LPs",
+      "uiVjifpxK38"
+     ]
+    },
+    {
+     "title": {
+      "en": "PowerShell and Graph permissions",
+      "de": "PowerShell und Graph-Berechtigungen"
+     },
+     "text": {
+      "en": "Automate admin work with PowerShell and keep Graph app permissions tight.",
+      "de": "Admin-Arbeit mit PowerShell automatisieren und Graph-App-Berechtigungen eng halten."
+     },
+     "videos": [
+      "WlL2O-Q7fYI",
+      "fJhmNpkRdYU"
+     ]
+    },
+    {
+     "title": {
+      "en": "Conditional Access and sign-ins",
+      "de": "Conditional Access und Anmeldungen"
+     },
+     "text": {
+      "en": "Build Conditional Access policies, fix sign-in errors and rethink VPN for Microsoft 365.",
+      "de": "Conditional-Access-Richtlinien bauen, Anmeldefehler beheben und VPN für Microsoft 365 überdenken."
+     },
+     "videos": [
+      "rF8syGvJUSU",
+      "Kpmzy47XNCk",
+      "wXNEIxFQDgA"
+     ]
+    },
+    {
+     "title": {
+      "en": "Intune and app protection",
+      "de": "Intune und App-Schutz"
+     },
+     "text": {
+      "en": "Manage devices with Intune and protect work data on personal phones.",
+      "de": "Geräte mit Intune verwalten und Firmendaten auf privaten Smartphones schützen."
+     },
+     "videos": [
+      "eC7soZy8O_0",
+      "Vh8y7T5HfmA",
+      "-ZGgdwkXthc"
+     ]
+    },
+    {
+     "title": {
+      "en": "Mail flow and OneDrive",
+      "de": "Mailfluss und OneDrive"
+     },
+     "text": {
+      "en": "Mail flow rules in Exchange Online and why OneDrive files seem to disappear.",
+      "de": "Mailflussregeln in Exchange Online und warum OneDrive-Dateien scheinbar verschwinden."
+     },
+     "videos": [
+      "EVDp_wHO1kA",
+      "qfBn8vzpANU"
+     ]
+    },
+    {
+     "title": {
+      "en": "Teams, Viva Engage and Viva Learning",
+      "de": "Teams, Viva Engage und Viva Learning"
+     },
+     "text": {
+      "en": "When to use Teams or Viva Engage and how Viva Learning brings training into the flow of work.",
+      "de": "Wann Teams oder Viva Engage passt und wie Viva Learning Schulungen in den Arbeitsalltag bringt."
+     },
+     "videos": [
+      "mXZG5kJcTnk",
+      "xHYwbaoM-jM"
+     ]
+    },
+    {
+     "title": {
+      "en": "Loop and Places",
+      "de": "Loop und Places"
+     },
+     "text": {
+      "en": "Loop workspaces for shared work and Places for hybrid office planning.",
+      "de": "Loop-Arbeitsbereiche für gemeinsame Arbeit und Places für die Planung hybrider Büros."
+     },
+     "videos": [
+      "tfVN2VHxm9g",
+      "HucrS2MAUHk"
+     ]
+    },
+    {
+     "title": {
+      "en": "Permission audits and governance debt",
+      "de": "Berechtigungsprüfung und Governance-Schulden"
+     },
+     "text": {
+      "en": "Audit SharePoint permissions at scale and stop quiet permission drift.",
+      "de": "SharePoint-Berechtigungen im großen Stil prüfen und schleichenden Berechtigungswildwuchs stoppen."
+     },
+     "videos": [
+      "ErwHNxsj1Nc",
+      "CdOrHNDx-m4"
+     ]
+    },
+    {
+     "title": {
+      "en": "Findability and search",
+      "de": "Auffindbarkeit und Suche"
+     },
+     "text": {
+      "en": "Make files findable, reduce the search tax and turn topics into trusted knowledge.",
+      "de": "Dateien auffindbar machen, Suchzeit senken und Themen zu verlässlichem Wissen machen."
+     },
+     "videos": [
+      "DDZc1BrxqUQ",
+      "U1IWw0bcBao",
+      "lnA-DiS1RSk"
+     ]
+    },
+    {
+     "title": {
+      "en": "SharePoint Advanced Management",
+      "de": "SharePoint Advanced Management"
+     },
+     "text": {
+      "en": "Stop oversharing before Copilot and SharePoint agents expose it.",
+      "de": "Übermäßiges Teilen stoppen, bevor Copilot und SharePoint-Agenten es sichtbar machen."
+     },
+     "videos": [
+      "sYLqzUVuwcU",
+      "Cmf3-Vf1lMs"
+     ]
+    },
+    {
+     "title": {
+      "en": "SharePoint Premium",
+      "de": "SharePoint Premium"
+     },
+     "text": {
+      "en": "Automate document processing and make unstructured content ready for AI.",
+      "de": "Dokumentverarbeitung automatisieren und unstrukturierte Inhalte KI-tauglich machen."
+     },
+     "videos": [
+      "E28PF-duA2M",
+      "j1VYFR6VE-0"
+     ]
+    },
+    {
+     "title": {
+      "en": "Information architecture for Copilot",
+      "de": "Informationsarchitektur für Copilot"
+     },
+     "text": {
+      "en": "Why AI cannot fix sprawl and how information architecture and labels make Copilot trustworthy.",
+      "de": "Warum KI Wildwuchs nicht behebt und wie Informationsarchitektur und Labels Copilot verlässlich machen."
+     },
+     "videos": [
+      "wLz028kf3Ys",
+      "_UlUwPDKVXA"
+     ]
+    },
+    {
+     "title": {
+      "en": "Compliance Manager and records",
+      "de": "Compliance Manager und Records"
+     },
+     "text": {
+      "en": "Track compliance with Purview Compliance Manager and keep records the right way.",
+      "de": "Compliance mit Purview Compliance Manager verfolgen und Aufzeichnungen richtig aufbewahren."
+     },
+     "videos": [
+      "V2zQpmsBuJA",
+      "vKfXBsLqiq8"
+     ]
+    },
+    {
+     "title": {
+      "en": "eDiscovery and insider risk",
+      "de": "eDiscovery und Insider-Risiken"
+     },
+     "text": {
+      "en": "Find content for legal cases and detect risky behavior with Purview.",
+      "de": "Inhalte für Rechtsfälle finden und riskantes Verhalten mit Purview erkennen."
+     },
+     "videos": [
+      "E4JnKzsY7xA",
+      "9hf0Ijh8ENA"
+     ]
+    },
+    {
+     "title": {
+      "en": "Backup, ransomware and data access",
+      "de": "Backup, Ransomware und Datenzugriff"
+     },
+     "text": {
+      "en": "What Microsoft does and does not back up, version-based ransomware and Graph Data Connect.",
+      "de": "Was Microsoft sichert und was nicht, versionsbasierte Ransomware und Graph Data Connect."
+     },
+     "videos": [
+      "PwD2CGvqrjw",
+      "OGB5MbeNn9c",
+      "bAkJW8LO4xE"
+     ]
+    },
+    {
+     "title": {
+      "en": "Copilot admin settings",
+      "de": "Copilot-Admin-Einstellungen"
+     },
+     "text": {
+      "en": "Where Copilot is really managed, web access and licensing pitfalls.",
+      "de": "Wo Copilot wirklich verwaltet wird, Webzugriff und Lizenzfallen."
+     },
+     "videos": [
+      "3FP6g4Q-Kjk",
+      "1YghO6lJGQY"
+     ]
+    },
+    {
+     "title": {
+      "en": "Copilot security and permissions",
+      "de": "Copilot-Sicherheit und Berechtigungen"
+     },
+     "text": {
+      "en": "What to secure before deployment and why data permissions are the real risk.",
+      "de": "Was vor der Einführung abgesichert sein muss und warum Datenberechtigungen das eigentliche Risiko sind."
+     },
+     "videos": [
+      "6SXvAuY8wJE",
+      "MkUG2b_OsVY"
+     ]
+    },
+    {
+     "title": {
+      "en": "Copilot connectors and lists",
+      "de": "Copilot-Konnektoren und Listen"
+     },
+     "text": {
+      "en": "Close Copilot's blind spots with connectors and use SharePoint lists with Copilot Studio.",
+      "de": "Blinde Flecken von Copilot mit Konnektoren schließen und SharePoint-Listen mit Copilot Studio nutzen."
+     },
+     "videos": [
+      "kSKdmMhPvcM",
+      "SrBSvmxQaYM",
+      "UDHqlFVqkx8"
+     ]
+    },
+    {
+     "title": {
+      "en": "Agent governance across tenants",
+      "de": "Agenten-Governance über Tenants"
+     },
+     "text": {
+      "en": "Stop agent sprawl with Agent 365, understand the Knowledge Agent and govern AI across tenants.",
+      "de": "Agenten-Wildwuchs mit Agent 365 stoppen, den Knowledge Agent verstehen und KI über Tenants hinweg steuern."
+     },
+     "videos": [
+      "oGyQASHkpko",
+      "Wj96s6123TY",
+      "CXbapDxGRmE"
+     ]
+    }
+   ]
   }
  ]
 }

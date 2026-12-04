@@ -2,13 +2,13 @@
 """Fragen fuer die Abschlusstests der Video-Vorbereitungskurse (data/courses.json, site_courses.py). Gleiche Pipeline wie tools/pillar_quiz.py:
 
   1. Sonnet (Message Batch) liest je Quelle den Text und schreibt Kandidaten [{q, opts[4], a, why, ref, topic}].
-     Quellen: der Kursleitfaden (imports/courses/en/<kurs>.md, Gruppe "<kurs>-guide") und jedes Video eines Moduls (Gruppe "<kurs>-m<n>"):
+     Quellen: jeder Lernartikel (imports/courses/en/<slug>.md, Gruppe "<kurs>-g<k>") und jedes Video einer Lerneinheit (Gruppe "<kurs>-m<n>"):
      englische Zusammenfassung und Kapitel (data/video_seo/en.json.gz) plus das Transkript der deutschen Synchronfassung (transcripts/de/<id>.vtt).
      Die richtige Option kommt auf eine geheime, wiederholbare Position (pillar_quiz.rebalance, HMAC aus CRON_KEY).
   2. Haiku (EIN Batch): Pruefung (beantwortet die Fragen nur mit dem Quelltext; abweichend oder unklar -> verworfen) und Uebersetzung ins Deutsche.
   3. Behalten: bis GUIDE_KEEP Fragen aus dem Leitfaden, bis VIDEO_KEEP je Video.
 
-Fragen gehoeren zur Quelle (Video-ID bzw. guide:<kurs>), nicht zum Kurs: Steht ein Video spaeter in einem zweiten Kurs, bekommt dieser Kurs dieselben
+Fragen gehoeren zur Quelle (Video-ID bzw. guide:<slug>), nicht zum Kurs: Steht ein Video spaeter in einem zweiten Kurs, bekommt dieser Kurs dieselben
 Fragen mit eigenen IDs, ohne neue Kosten. IDs: "<gruppe>-<n>" (n zaehlt je Gruppe hoch, nie umnummeriert; der Worker verlangt qid = "<gruppe>-...").
 Faellt ein Video aus einem Kurs, verschwinden seine Fragen aus der oeffentlichen Datei; der naechste Push legt sie im Worker still (active=0).
 
@@ -118,8 +118,8 @@ def video_text(vid, seo=None):
     return "\n\n".join(parts) if (tr or s) else ""
 
 
-def guide_text(c):
-    d = PIL.parse_file(CRS.guide_file(c))
+def guide_text(gd):
+    d = PIL.parse_file(CRS.guide_file(gd))
     if not d or not d["article"]: return ""
     t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", d["article"])
     t = re.sub(r"\[([^\]]+)\]\((?:https?://|/|#)[^)]*\)", r"\1", t)
@@ -130,8 +130,9 @@ def sources(c, seo=None):
     """[(quelle, gruppe, text, n_kand, n_keep)] eines Kurses in Lernreihenfolge."""
     seo = seo if seo is not None else _seo()
     out = []
-    g = guide_text(c)
-    if g: out.append((f"guide:{c['id']}", f"{c['id']}-guide", g, GUIDE_CAND, GUIDE_KEEP))
+    for k, gd in enumerate(CRS.guides(c)):
+        g = guide_text(gd)
+        if g: out.append((f"guide:{gd['slug']}", f"{c['id']}-g{k + 1}", g, GUIDE_CAND, GUIDE_KEEP))
     for i, m in enumerate(c["modules"]):
         for v in m["videos"]:
             out.append((v, f"{c['id']}-m{i + 1}", video_text(v, seo), VIDEO_CAND, VIDEO_KEEP))
@@ -182,7 +183,7 @@ def assign_ids(doc, courses):
 
 def sources_light(c):
     """Wie sources(), aber ohne Texte (fuer IDs und die oeffentliche Datei)."""
-    out = [(f"guide:{c['id']}", f"{c['id']}-guide")] if c.get("guide") else []
+    out = [(f"guide:{gd['slug']}", f"{c['id']}-g{k + 1}") for k, gd in enumerate(CRS.guides(c))]
     return out + [(v, f"{c['id']}-m{i + 1}") for i, m in enumerate(c["modules"]) for v in m["videos"]]
 
 
@@ -247,7 +248,7 @@ def todo(courses):
             if src in have or src in seen: continue
             seen.add(src)
             if not text: print(f"::notice::{src}: kein Text (weder Transkript noch Zusammenfassung) - keine Fragen"); continue
-            out.append({"src": src, "label": CRS.vtitle(src) if not src.startswith("guide:") else c["name"]["en"] + " (course guide)", "text": text, "nc": nc, "nk": nk})
+            out.append({"src": src, "label": CRS.vtitle(src) if not src.startswith("guide:") else c["name"]["en"] + " (learning article)", "text": text, "nc": nc, "nk": nk})
     return out
 
 
