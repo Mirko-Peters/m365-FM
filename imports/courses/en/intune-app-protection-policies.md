@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "How do I protect company data in Outlook, Teams and OneDrive on personal phones without enrolling the device, and how do I set it up correctly?" Audience: Microsoft 365 and Intune admins in small and mid-sized organizations, MSP technicians, IT generalists |
 | Secondary keywords | Intune MAM, app protection policy BYOD, MAM vs MDM, Intune data protection framework, Require app protection policy, approved client app retirement, about:intunehelp, app protection policy not applying, Intune compliance policy settings, MAM for Windows Edge |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4150 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,229 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -96,7 +96,7 @@ Extra requirements per app and platform [1]:
 - **Outlook:** an Exchange Online mailbox, or Exchange Server with hybrid modern authentication.
 - **Word, Excel and PowerPoint:** a Microsoft 365 Apps license, and a managed save location configured under "Save copies of org data". If that location is OneDrive, OneDrive must also be targeted by the policy.
 
-**Licensing as of December 2026.** Each managed user or device needs an Intune license; admins can manage Intune without one in tenants created after July 2021 [8][10]. Microsoft names Microsoft 365 E3, E5 and E7 as bundles that include Intune; check your own plan against the Intune plans page linked from the licensing article [10]. Conditional Access, which you need to enforce the policies, requires Microsoft Entra ID P1 or higher [10]. Microsoft also added Intune capabilities to EMS E3, Microsoft 365 E3 and Microsoft 365 E5: Remote Help, Advanced Analytics, Intune Plan 2, Privilege Management and Application Management, with a rollout scheduled to finish by August 1, 2026 [11]. The first video still presents this as a preview "coming in July 2026". As of December 2026 it should be in your tenant. App protection itself does not need any of these add-ons.
+**Licensing as of December 2026.** Each managed user or device needs an Intune license; admins can manage Intune without one in tenants created after July 2021 [8][10]. Microsoft names Microsoft 365 E3, E5 and E7 as bundles that include Intune [10], and Microsoft 365 Business Premium includes Microsoft Intune Plan 1 and Microsoft Entra ID P1 [12]. Check other plans against the Intune plans page linked from the licensing article [10]. Conditional Access, which you need to enforce the policies, requires Microsoft Entra ID P1 or higher [10]. Microsoft also added Intune capabilities to EMS E3, Microsoft 365 E3 and Microsoft 365 E5: Remote Help, Advanced Analytics, Intune Plan 2, Privilege Management and Application Management, with a rollout scheduled to finish by August 1, 2026 [11]. The first video still presents this as a preview "coming in July 2026". As of December 2026 it should be in your tenant. The standalone Intune Suite and add-ons remain on sale for customers without those suites [11]. App protection itself does not need any of these add-ons.
 
 For the full license picture, see the unit 1 article on [Microsoft 365 licensing and CSP](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-licensing-csp/).
 
@@ -265,7 +265,7 @@ A tax consultancy has 60 employees. Laptops are company-owned and enrolled. Phon
 - By default there can only be one Global policy per tenant, and the old OneDrive admin center settings for this are no longer updated [1].
 - Apps that have not checked in for 90 days may be deregistered from the MAM service [4].
 - Windows app protection is limited to Microsoft Edge on unenrolled devices, and not available in sovereign clouds [6].
-- Licensing: Intune license per user; Entra ID P1 for Conditional Access; the 2026 Intune additions to EMS E3, Microsoft 365 E3 and E5 are not needed for app protection [10][11].
+- Licensing: Intune license per user (Plan 1 is included in Business Premium [12]); Entra ID P1 for Conditional Access; the 2026 Intune additions to EMS E3, Microsoft 365 E3 and E5 are not needed for app protection [10][11].
 
 ## FAQ
 
@@ -335,6 +335,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 9. Device compliance overview in Microsoft Intune (last updated July 2, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/intune/device-security/compliance/overview (S)
 10. Microsoft Intune licensing (last updated August 6, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/intune/fundamentals/licensing (S)
 11. 2026 Microsoft 365 packaging and pricing updates FAQ. Microsoft Licensing. https://www.microsoft.com/en-us/licensing/news/2026-M365-Packaging-Pricing-Updates-FAQ (S)
+12. Microsoft 365 Business Premium. Microsoft. https://www.microsoft.com/en-us/security/business/microsoft365-business-premium (S)
 
 # Editorial notes
 
@@ -355,3 +356,11 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Word count (`wc -w`, H1 to end of conclusion, without the further-reading line): 4150.
 - No exam codes, no em dashes, no YouTube links.
 - Open: unit 4 and unit 6 articles not yet published (links use slugs from the list); Business Premium inclusion of Intune not stated on [10], so the article tells readers to check their plan; [11] names no per-SKU mapping and no prices.
+
+### Round A: fact check 2026-12-04
+
+- Approved client app grant: [5] confirms read-only state from June 30, 2026, disable/delete still possible, enabled policies still enforced. No change.
+- Business Premium: Microsoft's Business Premium page lists Intune Plan 1 and Entra ID P1; added with new source [12].
+- Intune Suite: [11] confirms Intune additions to EMS E3, M365 E3/E5 complete by August 1, 2026 and that standalone Intune Suite and add-ons remain on sale; sentence added.
+- Word count (`wc -w`, H1 to end of conclusion): 4,229.
+- No exam codes, no em dashes, no YouTube links added.

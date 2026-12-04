@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "How do mail flow rules work, why does a rule not do what I expect, and how do I manage them safely?" Second intent of the same unit: "Where did the OneDrive files go, and what happens to a OneDrive when a user leaves?" Audience: Microsoft 365 admins, help desk leads and MSP technicians |
 | Secondary keywords | transport rules Exchange Online, mail flow rule priority, stop processing more rules, test mail flow rules, Export-TransportRuleCollection, transport rule limits, OneDrive deleted user retention, unlicensed OneDrive accounts, OneDrive files disappeared, OneDrive personal vs work, Known Folder Move |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4051 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,104 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -178,7 +178,7 @@ These limits apply to Microsoft 365 Business, Enterprise and frontline plans [5]
 | Inbox rule size per mailbox | 256 KB |
 | Recipient rate limit | 10,000 recipients per day, rolling 24 hours |
 
-Values as of December 2026 [5]. For attachment content inspection, the same Microsoft page gives 2 MB of extracted text in the text and 1 MB in the table. Plan for the lower value.
+Values as of December 2026 [5]. For attachment content inspection, the same Microsoft page is inconsistent: its text says only the first 2 MB of text extracted from an attachment is inspected (extracted text, not file size), while its limits table says 1 MB [5]. Plan for the lower value.
 
 The 20 KB pattern budget is the one that surprises admins. A long list of blocked keywords or account number patterns in several rules uses it up quickly. Microsoft suggests keeping long keyword lists in a text file and building the rule with PowerShell [4], which also makes the list easier to review.
 
@@ -365,10 +365,10 @@ Mail flow and OneDrive tickets look like two topics, but they reward the same ha
 All sources opened and checked on December 4, 2026. (S) = opened in this session. "Last updated" dates as shown on the page where noted.
 
 1. Mail flow rules (transport rules) in Exchange Online (last updated July 10, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rules (S)
-2. Manage mail flow rules in Exchange Online. Microsoft Learn. https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/manage-mail-flow-rules (S)
+2. Manage mail flow rules in Exchange Online (last updated July 28, 2025). Microsoft Learn. https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/manage-mail-flow-rules (S)
 3. Test mail flow rules in Exchange Online (last updated June 30, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/test-mail-flow-rules (S)
 4. Best practices for configuring mail flow rules in Exchange Online (last updated July 28, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/configuration-best-practices (S)
-5. Exchange Online limits. Microsoft Learn (service description). https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits (S)
+5. Exchange Online limits (last updated November 11, 2026). Microsoft Learn (service description). https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits (S)
 6. OneDrive retention and deletion. Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion (S)
 7. Set the OneDrive retention for deleted users (last updated April 5, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/set-retention (S)
 8. Manage unlicensed OneDrive user accounts (last updated August 26, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts (S)
@@ -400,3 +400,11 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Word count (`wc -w`, H1 to end of conclusion, without the further-reading line): 4051.
 - No exam codes, no em dashes, no YouTube links.
 - Open: neighbouring unit articles not yet published (links use slugs from the list).
+
+### Round A: fact check 2026-12-04
+
+- `Import-TransportRuleCollection`: [2] still says "will be deprecated", no date; replacement script stops if rules exist and the page removes all rules first. Text correct.
+- Attachment inspection: [5] (last updated November 11, 2026) text says first 2 MB of extracted text, table says 1 MB; sentence clarified, lower value advice kept.
+- Unlicensed OneDrive: [8] re-checked (60/93 days, $0.60/GB, $0.05/GB/month, July 1, 2026 clock, July 1, 2027 earliest deletion, holds only with billing, EDU/GCC/DoD excluded). No change. Dates added to sources [2] and [5].
+- Word count (`wc -w`, H1 to end of conclusion): 4,104.
+- No exam codes, no em dashes, no YouTube links added.

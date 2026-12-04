@@ -9,7 +9,7 @@
 | Search intent | Informational and how-to: "What is Microsoft 365 Lighthouse, can I use it, and how do I set it up with GDAP to manage many customer tenants?" Secondary: "What do Partner Center benefits include?" Audience: MSP technicians and owners, partner account managers, customers who want to know what their partner can access |
 | Secondary keywords | Microsoft 365 Lighthouse requirements, Lighthouse GDAP templates, granular delegated admin privileges, GDAP auto-extend, Lighthouse roles, Lighthouse baselines, deployment plan, Partner Center benefits, Partner Launch Benefits, Partner Success Core, Partner Center MFA, Lighthouse 2500 users |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,019 (`wc -w`, H1 to end of "Conclusion and next steps") |
+| Actual word count | 4,054 (`wc -w`, H1 to end of "Conclusion and next steps") |
 
 # Competitive analysis
 
@@ -217,7 +217,7 @@ Benefits packages give partners licenses for their own use, Azure credits and su
 | Advisory hours | none listed | 5 | 10 |
 | Partner cloud support incidents | none listed | 2 | 5 |
 
-There is also a separate Partner Success Advanced package with its own allocations, such as 15 Business Premium plus Copilot Business users [10]. Prices are not on the page; they are shown in Partner Center [10]. Microsoft notes a mid-cycle refresh with 18 additions and increases, and that the quantities shown are totals, not amounts added to earlier allocations [10].
+There is also a separate Partner Success Advanced package that does not replace Core. Its allocations include a bundle of 15 Business Premium plus Copilot Business users, 10 standalone Business Premium users, 5 Microsoft 365 Copilot users and 25 Entra ID P2 users; its Azure credits are listed in the Benefits Guide, not on this page [10]. Prices are not on the page; they are shown in Partner Center [10]. Microsoft notes a mid-cycle refresh with 18 additions and increases, and that the quantities shown are totals, not amounts added to earlier allocations [10].
 
 The second video is titled "FY26". Allocations change between fiscal years, so check your Benefits workspace before you plan internal licenses around them.
 
@@ -387,3 +387,7 @@ All sources opened and checked on December 4, 2026 (S).
 - The customer-side path to view partner relationships is described generally ("partner relationships" in the Microsoft admin center); no source opened today states the exact menu path.
 - Checked: no exam codes, no certification wording, no em dashes, no YouTube links. Internal links: course page (3), previous unit 1 (3), next unit 3 (3), units 4, 5, 20; blog post `manage-multiple-tenant-accounts-in-microsoft-365` verified with `publish: true`; entities `microsoft-365-lighthouse`, `microsoft-partner-center`, `azure-lighthouse`, `mirko-peters` verified in `data/entities.json`.
 - Open: Lighthouse overview [1] and requirements [3] have old footer dates and conflicting metadata; recheck in Q1 2027. Recheck benefits allocations at the start of Microsoft's next fiscal year (July 2027).
+
+### Round A: fact check 2026-12-04
+
+- Re-opened [5], [6], [7], [10]. Confirmed: five default support roles in Lighthouse GDAP templates (the page does not map Entra roles to them, so the worked example is our design), JIT needs Entra ID P2 with approval in My Access, one template per tenant [7]; pending requests expire after 90 days, two-year maximum, six-month auto-extend, no auto-extend with Global Administrator [6]; 100 security groups per customer [5]. Fixed: Partner Success Advanced allocations made precise (15 Business Premium plus Copilot Business bundle, 10 Business Premium, 5 Copilot, 25 Entra ID P2) [10].

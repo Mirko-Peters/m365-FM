@@ -9,7 +9,7 @@
 | Search intent | Admin how-to: "which settings control Loop components and Loop workspaces, and what else do I have to set up so Loop and Places work in my tenant?" Audience: Microsoft 365, SharePoint and Exchange admins, workplace and facilities IT |
 | Secondary keywords | disable Loop workspaces, Create Loop workspaces in Loop policy, Set-SPOTenant IsLoopEnabled, Loop workspace compliance, ownerless Loop workspace, Microsoft Places setup, Initialize-Places, Places Administrator role, Places licensing 2026, Teams Shared Space desk license, workplace check-in Places |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,297 (`wc -w`, H1 to end of "Conclusion and next steps") |
+| Actual word count | 4,344 (`wc -w`, H1 to end of "Conclusion and next steps") |
 | Language version | US English (`en-US`) |
 
 # Competitive analysis
@@ -100,7 +100,7 @@ Three limits are easy to miss:
 
 1. **Existing content stays reachable.** "These admin controls don't restrict access to existing Loop files or workspaces" [2]. A policy stops creation, not access. To block access to existing Loop content or the Loop app, use Conditional Access. To restrict collaboration between groups, Microsoft points to Information Barriers [2][3]. Unit 4 covers [Conditional Access](https://www.m365.fm/learn/course/m365-administration-professional/conditional-access-sign-in-troubleshooting/).
 2. **Components are always editable.** Loop components are default on and "are always shared as editable by others", even if your default sharing link for other files is view-only [3]. Check your sharing defaults under **SharePoint admin center > Policies > Sharing** [3] and tell users that a pasted component is a live edit link.
-3. **One policy is not enough for the personal container.** Loop My workspace shares one user-owned SharePoint Embedded container with Copilot Pages and Copilot Notebooks. The container "can be created when either" the Loop workspace policy or the Copilot Pages and Notebooks policy allows it. To prevent it, disable both for the same user [1][2]. Copilot Notebooks are being renamed Copilot Workspaces, and Pages and Notebooks created since November 2025 are stored in OneDrive. Older ones stay in the shared container.
+3. **One policy is not enough for the personal container.** Loop My workspace shares one user-owned SharePoint Embedded container with Copilot Pages and Copilot Notebooks. The container "can be created when either" the Loop workspace policy or the Copilot Pages and Notebooks policy allows it. To prevent it, disable both for the same user [1][2]. Copilot Notebooks is now called Copilot Workspaces, rolling out in phases since late October 2026 [12]. Copilot Pages and Notebooks created since November 2025 are stored in OneDrive for Business; older ones stay in the user-owned SharePoint Embedded container next to Loop My workspace [13].
 
 ## Loop licensing and technical requirements
 
@@ -133,13 +133,13 @@ Loop components stored in OneDrive or SharePoint behave like other files there. 
 | Retention labels | Not for containers; use retention policies | Limited manual application |
 | Sensitivity labels | Per workspace, at container level | Available |
 | eDiscovery | Supported; add the container as a data source manually until the rollout is complete | Supported |
-| Legal hold on My workspace as custodian source | Rolling out, expected October 2026; until then add the container URL manually | Supported (Preservation Hold Library) |
+| Legal hold on My workspace as custodian source | Supported; picker selection listed as rolling out, expected October 2026; otherwise add the container URL manually | Supported (Preservation Hold Library) |
 | Information Barriers | Not supported | Enforced in SharePoint and OneDrive, not in SharePoint Embedded |
 | Guest sharing control per workspace | No admin setting; use container sensitivity labels | Follows OneDrive and SharePoint sharing |
 | End-user recycle bin | None | Available |
 | Versions | 50 major versions by default, configurable per application | Standard versioning |
 
-Read this table with your compliance team before a regulated department moves into Loop workspaces. The two gaps that most often block adoption are Information Barriers and the missing end-user recycle bin. If an admin restores a deleted workspace, the Loop app does not show it again; the user has to open a saved page link [4]. The legal hold item was expected in October 2026; check its status in your tenant. Retention and eDiscovery design are covered in unit 14, [Compliance Manager and records management](https://www.m365.fm/learn/course/m365-administration-professional/compliance-manager-records-management/), and unit 15, [eDiscovery and Insider Risk Management](https://www.m365.fm/learn/course/m365-administration-professional/ediscovery-insider-risk-management/).
+Read this table with your compliance team before a regulated department moves into Loop workspaces. The two gaps that most often block adoption are Information Barriers and the missing end-user recycle bin. If an admin restores a deleted workspace, the Loop app does not show it again; the user has to open a saved page link [4]. Microsoft's page (last updated July 6, 2026) still lists the custodian picker for My workspace as rolling out, expected October 2026; as of December 2026, check in Purview whether the container appears before you rely on it [4]. Retention and eDiscovery design are covered in unit 14, [Compliance Manager and records management](https://www.m365.fm/learn/course/m365-administration-professional/compliance-manager-records-management/), and unit 15, [eDiscovery and Insider Risk Management](https://www.m365.fm/learn/course/m365-administration-professional/ediscovery-insider-risk-management/).
 
 ### Ownership and leavers
 
@@ -377,6 +377,8 @@ Then continue with unit 9, [SharePoint permission audits](https://www.m365.fm/le
 9. Configure administrator roles (Microsoft Places) (last updated August 5, 2026). Microsoft Learn. https://learn.microsoft.com/microsoft-365/places/configure-admin-roles (S)
 10. Microsoft Places management overview (last updated August 5, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/places/managementoverview (S)
 11. Workplace check-in (auto-detect work location) in Microsoft Places. Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/places/configure-auto-detect-work-location (S)
+12. Copilot Notebooks is now Copilot Workspaces (updated November 6, 2026). Microsoft Support. https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces (S)
+13. Overview of Copilot Pages and Copilot Notebooks storage (last updated November 14, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-storage (S)
 
 All sources opened on December 4, 2026.
 
@@ -400,3 +402,7 @@ All sources opened on December 4, 2026.
 - Main keyword "Microsoft Loop admin settings" in meta title, meta description, H1, short answer, an H2 and the conclusion.
 - No em dashes, no exam codes, no YouTube links.
 - `wc -w` H1 to end of conclusion: 4,297.
+
+### Round A: fact check 2026-12-04
+
+- Opened [12], [13]; re-opened [4], [9]. Fixed: the Notebooks rename and OneDrive storage are now sourced. The rename comes from Microsoft Support (phased rollout from late October 2026) [12], not the Learn storage page, which does not mention it; [13] confirms OneDrive for Business storage and legacy content created before November 2025 staying in the container. Legal hold: [4] still says rolling out, expected October 2026; softened. Confirmed: Places Desk Administrator is assigned through Exchange Online; [9] gives no cmdlet, so none is stated.

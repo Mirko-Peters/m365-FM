@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "Which Graph permissions do my PowerShell scripts and apps need, how do I connect with the least privilege, and how do I find apps that hold too much?" Audience: Microsoft 365 admins moving off MSOnline and AzureAD scripts, MSP engineers, security reviewers |
 | Secondary keywords | Connect-MgGraph scopes, delegated vs application permissions, app-only authentication certificate, Find-MgGraphCommand permissions, Sites.Selected, audit Graph app permissions, MSOnline retirement, Microsoft Entra PowerShell |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,245 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,308 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -119,7 +119,17 @@ Find-MgGraphCommand -Uri '/users/{id}' -Method 'Get' -ApiVersion 'v1.0'
 
 Read the result with one caveat. The list shows every permission that works, and Microsoft notes it does not indicate privilege levels [4]. For `Get-MgUser` you see `User.Read.All` next to `Directory.Read.All` and `Directory.ReadWrite.All`. All of them work. Only the first one is the right choice for a user report. When in doubt, open the API reference page for the call, which lists permissions from least to most privileged.
 
-A separate cmdlet, `Find-MgGraphPermission`, searches the permission catalog itself, for example when you know a keyword such as "mail" and want to see the delegated and application options [4].
+A separate cmdlet, `Find-MgGraphPermission`, searches the permission catalog itself, for example when you know a keyword such as "mail" and want to see the delegated and application options [4][11]:
+
+```powershell
+# All permissions whose name contains "mail", application type only
+Find-MgGraphPermission mail -PermissionType Application
+
+# One exact permission with its ID and description
+Find-MgGraphPermission Mail.Read -ExactMatch | Format-List
+```
+
+`-PermissionType` accepts `Delegated`, `Application` or `Any`, and `-Online` refreshes the list from Microsoft Graph in a connected session [11].
 
 A simple working method for every new script:
 
@@ -141,7 +151,7 @@ Get-MgContext | Select-Object Account, AuthType, Scopes
 
 Three details save trouble:
 
-- **Consent accumulates.** The first time an admin asks for a new scope, Entra ID asks for consent. That consent is recorded on the enterprise app that the SDK uses for interactive sign-ins (app ID `14d82eec-204b-4c2f-b7e8-296a70dab67e`), and it stays there [10]. Over months, that app collects many scopes. It does not give users more rights than their roles allow, but it is worth reviewing like any other app (see the audit section).
+- **Consent accumulates.** The first time an admin asks for a new scope, Entra ID asks for consent. That consent is recorded on the enterprise app that the SDK uses for interactive sign-ins, which Microsoft lists as **Microsoft Graph Command Line Tools** (app ID `14d82eec-204b-4c2f-b7e8-296a70dab67e`) [10], and it stays there. Over months, that app collects many scopes. It does not give users more rights than their roles allow, but it is worth reviewing like any other app (see the audit section).
 - **Context scope.** `-ContextScope Process` keeps the sign-in to the current PowerShell process, while `CurrentUser` shares it with all sessions the user starts [3]. Use `Process` when you switch between tenants or accounts.
 - **No browser?** `-UseDeviceCode` signs in with a device code instead of a browser control [3].
 
@@ -275,7 +285,7 @@ Two limits to know [7]:
 - [ ] No app holds tenant-wide SharePoint access where `Sites.Selected` would do.
 - [ ] No unused app holds a high privilege. Check the last sign-in of the service principal before you delete.
 - [ ] Client secrets have an expiry date, and no app has a secret where a certificate or managed identity would work.
-- [ ] The SDK's own enterprise app has no scopes that no one uses anymore.
+- [ ] The SDK's own enterprise app (Microsoft Graph Command Line Tools) has no scopes that no one uses anymore.
 - [ ] The export is saved with a date so the next review can compare.
 
 ## Control new consents before they happen
@@ -398,14 +408,15 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 7. Review permissions granted to enterprise applications (last updated March 6, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions (S)
 8. Manage consent to applications and evaluate consent requests (last updated July 20, 2025). Microsoft Learn. https://learn.microsoft.com/entra/identity/enterprise-apps/manage-consent-requests (S)
 9. Planning for mandatory multifactor authentication for Azure and other admin portals (last updated April 3, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication (S)
-10. Tony Redmond: How to Figure Out What Microsoft Graph Permissions You Need (April 12, 2022, modified March 11, 2024). Practical365. https://practical365.com/?p=55808 (S)
+10. Verify first-party Microsoft applications in sign-in reports (last updated March 19, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in (S)
+11. Find-MgGraphPermission (Microsoft.Graph.Authentication) cmdlet reference. Microsoft Learn. https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/find-mggraphpermission (S)
 
 # Editorial notes
 
 - Course: M365 Administration Professional (`m365-administration-professional`), unit 3 "PowerShell and Graph permissions". Videos: WlL2O-Q7fYI "PowerShell vs CMD: Why Objects Change Everything" (locked-account example uses on-premises AD cmdlets; flagged as on-premises only), fJhmNpkRdYU "Microsoft Graph Permissions: How to Secure Your M365 Data" (no summary or transcript in repo; not quoted).
 - Boundary to unit 2: GDAP and partner access only implied via the previous-unit link. Boundary to unit 4: Conditional Access for admin tools only mentioned. Boundary to unit 9: site and file permission audits only linked.
 - Practical guidance without a direct source is our recommendation: request template, review checklist, legacy-module search, both worked examples (illustrative numbers), managed identity app role assignment script (standard Graph PowerShell cmdlets, not quoted from a Microsoft page opened today), delegated grant export script.
-- Source [10] is third party and used only for the SDK enterprise app ID and the observation that consents accumulate. Microsoft's current display name of that app was not verified, so the article avoids naming it.
+- Source [10] (Microsoft) confirms the SDK enterprise app name and ID. That consents accumulate on it is our observation of standard Entra consent behavior.
 - Volatile: module support status [5], mandatory MFA scope and dates [9], consent recommendations [8].
 
 ## Review log
@@ -418,3 +429,11 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Word count (`wc -w`, H1 to end of conclusion): 4,245.
 - No exam codes, no em dashes, no YouTube links.
 - Open: `Find-MgGraphPermission` syntax not shown because its own page was not opened; Sites.Selected page shows no visible last-updated date in today's fetch.
+
+### Round A: fact check 2026-12-04
+
+- Find-MgGraphPermission: syntax added from the cmdlet reference (new source [11]): positional search string, `-PermissionType`, `-ExactMatch`, `-Online`.
+- SDK enterprise app: Microsoft lists app ID 14d82eec-204b-4c2f-b7e8-296a70dab67e as "Microsoft Graph Command Line Tools"; name added. Practical365 source [10] replaced by Microsoft Learn "Verify first-party Microsoft applications in sign-in reports".
+- Re-checked [4]: permissions list does not indicate privilege levels (confirmed, last updated July 29, 2025).
+- Word count (`wc -w`, H1 to end of conclusion): 4,308.
+- No exam codes, no em dashes, no YouTube links added.

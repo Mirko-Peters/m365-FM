@@ -9,7 +9,7 @@
 | Search intent | Practical and commercial investigation: "How do I buy Microsoft 365 licenses through a CSP partner under new commerce, and how do I stop paying for seats nobody uses?" Audience: admins and IT leads in small and mid-sized organizations, finance owners of the Microsoft bill, MSP account managers |
 | Secondary keywords | new commerce experience, NCE cancellation policy 7 days, CSP direct bill vs indirect reseller, Microsoft 365 price increase July 2026, group-based licensing, inactive licenses Microsoft 365, lastSuccessfulSignInDateTime, license waste, reclaim Microsoft 365 licenses, Copilot Business price |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,517 (`wc -w`, H1 to end of "Conclusion and next steps") |
+| Actual word count | 4,595 (`wc -w`, H1 to end of "Conclusion and next steps") |
 
 # Competitive analysis
 
@@ -105,7 +105,7 @@ So a mistake on day eight lasts until the end of the term. If you order 50 seats
 
 New commerce subscriptions renew automatically by default, and auto-renew can be switched off [9]. Partners can schedule changes for the end of the term instead of making them immediately: seat reductions, upgrades, a different term or billing frequency [9]. Two conditions apply: the subscription must be active, and auto-renew must be on [9]. Scheduled changes are deleted if someone makes a mid-term change such as a quantity change or an upgrade [9].
 
-Microsoft has also published price lists for "extended service term" SKUs, which apply after a subscription ends without renewal. They have "slightly higher prices" but can be cancelled at any time; Microsoft has not published an enforcement date on the page opened for this article [10]. As of December 2026, the safe habit is simple: never let a subscription lapse by accident. Decide each renewal on purpose.
+Since May 4, 2026, Microsoft enforces "extended service terms" (EST) for eligible subscriptions, and the free grace period after expiry is gone [16]. At the end of the term the partner renews, cancels, or moves the subscription to an EST SKU. EST is a monthly term that can be cancelled at any time and costs 3 percent above the monthly rate of the SKU (23 percent if no monthly plan exists) [16]. A subscription with auto-renew off and no explicit cancel instruction also moves to EST [16]. As of December 2026, the safe habit is simple: never let a subscription lapse by accident. Decide each renewal on purpose.
 
 ### A practical term strategy (our recommendation)
 
@@ -143,7 +143,7 @@ The price change came with new contents [1]:
 
 Check whether you still pay for standalone add-ons that the suite now includes. After a price change, that is often the fastest saving.
 
-**Copilot Business:** Microsoft's US price page lists Microsoft 365 Copilot Business at $18.00 per user per month with an annual subscription, down from $21.00, and $25.20 with a monthly subscription [2]. The footnote says the discount offer runs from July 1, 2026, to December 31, 2026, applies to the first year only and requires an annual commitment [2]. If you plan a Copilot pilot for small business users, the decision date is this month. Copilot licensing itself is covered in [unit 17, Copilot admin settings](https://www.m365.fm/learn/course/m365-administration-professional/copilot-admin-settings/).
+**Copilot Business:** Microsoft's US price pages list Microsoft 365 Copilot Business at $18.00 per user per month paid yearly, or $18.90 paid monthly, both with an annual commitment (list price $21.00) [2][17]. A monthly-term subscription costs $25.20 [2]. The footnote says the discount offer runs from July 1, 2026, to December 31, 2026, applies to the first year only and requires an annual commitment [2]. If you plan a Copilot pilot for small business users, the decision date is this month. Copilot licensing itself is covered in [unit 17, Copilot admin settings](https://www.m365.fm/learn/course/m365-administration-professional/copilot-admin-settings/).
 
 ## Group-based licensing: the default design
 
@@ -277,21 +277,22 @@ Mail and OneDrive lifecycles are covered in depth in [unit 6, Exchange mail flow
 | Removing the license but not the seat | you keep paying for an unassigned unit | reduce the subscription count, or schedule it for renewal |
 | Direct assignments everywhere | no reason behind any license, no automatic leaver handling | persona groups, dynamic membership |
 | Using `lastSignInDateTime` only | failed attempts look like activity [14] | use `lastSuccessfulSignInDateTime` plus usage reports |
-| Letting a subscription lapse | the service may move to a different, more expensive term | decide every renewal on purpose [10] |
+| Letting a subscription lapse | the service moves to a paid extended service term at the monthly rate plus 3 percent [16] | decide every renewal on purpose |
 | Trusting promotional prices beyond their end date | the Copilot Business discount ends December 31, 2026 [2] | note promotion end dates in the renewal calendar |
 
 ## Limits and licensing as of December 2026
 
 - **Cancellation:** prorated refund within 7 calendar days for license-based subscriptions; seat reductions only in that window or at renewal [8][9].
 - **Prices:** US list prices from July 1, 2026, apply to existing subscribers at their next renewal [1]. Partner prices may differ.
-- **Copilot Business:** $18.00 per user per month annual (discount offer until December 31, 2026, first year only) or $25.20 monthly [2].
+- **Copilot Business:** $18.00 paid yearly or $18.90 paid monthly on an annual commitment (list price $21.00; discount offer until December 31, 2026, first year only), or $25.20 on a monthly term [2][17].
+- **Expiry:** no free grace period since May 4, 2026; eligible subscriptions move to EST at the monthly rate plus 3 percent [16].
 - **Group-based licensing:** 20 groups at a time, no nested groups, Reprocess in batches of 20 users [3].
 - **Sign-in data:** needs Entra ID P1 or P2 for Graph access; `lastSuccessfulSignInDateTime` only from December 1, 2023 [4][14].
 - **OneDrive:** 60/93/365-day lifecycle and archive fees [7].
 
 ## Notes on the unit videos
 
-The long licensing video (1:30:20) contains a sponsor segment. Its five waste patterns and its four-step reclaim idea are used here as a framework, not as Microsoft facts. Its industry estimates of 10 to 30 percent wasted license spend are not sourced and are not repeated as facts. The CSP video's figures on partner margins (8 to 15 percent), Enterprise Agreement discounts and three-year savings could not be confirmed on Microsoft pages and should be read as estimates. Its 20 percent premium for monthly terms matches Microsoft's own price pages for the products checked [2]. Its claim of a 3 percent surcharge after expiry could not be confirmed; Microsoft's current page only says extended service term SKUs have "slightly higher prices" [10].
+The long licensing video (1:30:20) contains a sponsor segment. Its five waste patterns and its four-step reclaim idea are used here as a framework, not as Microsoft facts. Its industry estimates of 10 to 30 percent wasted license spend are not sourced and are not repeated as facts. The CSP video's figures on partner margins (8 to 15 percent), Enterprise Agreement discounts and three-year savings could not be confirmed on Microsoft pages and should be read as estimates. Its 20 percent premium for monthly terms matches Microsoft's own price pages for the products checked [2]. Its claim of a 3 percent surcharge after expiry matches Microsoft's extended service terms page [16].
 
 ## FAQ
 
@@ -361,6 +362,8 @@ All sources opened and checked on December 4, 2026 (S).
 13. New commerce experience for license-based services (last updated August 12, 2025). Microsoft Learn (Partner Center). https://learn.microsoft.com/partner-center/new-commerce-license-based (S)
 14. signInActivity resource type. Microsoft Graph documentation, Microsoft Learn. https://learn.microsoft.com/en-us/graph/api/resources/signinactivity (S)
 15. Microsoft 365 reports in the admin center. Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports (S)
+16. Use Extended Service Terms (EST) for Cloud Solution Provider (CSP) subscriptions (last updated June 1, 2026). Microsoft Learn (Partner Center). https://learn.microsoft.com/en-us/partner-center/customers/extended-service-terms (S)
+17. Microsoft 365 Copilot Chat (US price page with Copilot Business prices). Microsoft. https://www.microsoft.com/en-us/microsoft-365-copilot/chat (S)
 
 # Editorial notes
 
@@ -378,3 +381,8 @@ All sources opened and checked on December 4, 2026 (S).
 - Statements from general admin knowledge: `Get-MgSubscribedSku`, `Connect-MgGraph`/`Get-MgUser` with `signInActivity` (property name confirmed in [14]).
 - Checked: no exam codes, no certification wording, no em dashes, no YouTube links. Internal links: course page (3), next unit 2 (2), units 3, 6, 17; blog posts verified in `imports/blog/en/` with `publish: true` (`fix-group-based-licensing-assignment-errors` not linked because it has `publish: false`); entities `new-commerce-experience`, `microsoft-365-e3`, `microsoft-365-e5`, `microsoft-365-business-premium`, `mirko-peters` verified in `data/entities.json`.
 - Open: (a) The Copilot Business footnote is not visibly tied to the price on the rendered page [2]; recheck in January 2027 when the offer has ended and update the price. (b) Recheck the extended service term enforcement date [10].
+
+### Round A: fact check 2026-12-04
+
+- Re-opened [2], [10] and opened new [16], [17]. Fixed: extended service terms are enforced since May 4, 2026 (no free grace period, monthly rate plus 3 percent, 23 percent without a monthly plan) [16]; the "no enforcement date" statement and the "3 percent not confirmed" note were outdated. Copilot Business now matches unit 1 of the Copilot course: $18.00 yearly / $18.90 monthly on an annual commitment, list $21.00 [2][17]; $25.20 kept as the monthly-term price [2]. Confirmed: 20 percent monthly-term premium ($23.50 vs $28.20) [2], discount window July 1 to December 31, 2026, first year only [2].
+- Open: recheck Copilot Business prices in January 2027.

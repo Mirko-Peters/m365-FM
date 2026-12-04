@@ -9,7 +9,7 @@
 | Search intent | Practical: "A user is blocked or prompted unexpectedly. How do I find the policy, fix it, and roll out Conditional Access so this happens less?" Audience: Microsoft 365 and Entra admins, help desk leads, MSP engineers |
 | Secondary keywords | AADSTS53003 blocked by Conditional Access, Conditional Access report-only mode, Conditional Access What If tool, Conditional Access templates, emergency access accounts, security defaults vs Conditional Access, Copilot in Microsoft Entra sign-in logs, VPN split tunneling Microsoft 365 |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,197 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,267 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -126,7 +126,7 @@ For a Microsoft support case, include "the request ID, time, and date from the s
 
 Microsoft documents these sign-in error codes for Conditional Access. They appear with an `AADSTS` prefix [1].
 
-| Code | Error string [1] | Typical cause | Where to look next |
+| Code | Error string [1] | Typical cause (field experience) | Where to look next (field experience) |
 |---|---|---|---|
 | AADSTS53000 | DeviceNotCompliant | device not enrolled, or failing a compliance policy | Intune device record, compliance policy result |
 | AADSTS53001 | DeviceNotDomainJoined | policy requires hybrid joined device, device is not | device join state in Entra ID |
@@ -229,7 +229,7 @@ The second video of this unit shows Copilot in Microsoft Entra answering sign-in
 
 Prerequisites [9]: at least Security Reader to use Copilot chat in the Entra admin center, and a Security Copilot setup with the Microsoft Entra plugin turned on. The Optimization Agent needs Entra ID P1 and security compute units [4].
 
-On licensing, Microsoft announced in December 2025 that Security Copilot "will be coming to all Microsoft 365 E5 customers", with a 30-day notice before activation [10]. Check your own tenant for the current state as of December 2026.
+On licensing, Microsoft announced in late 2025 that Security Copilot comes to Microsoft 365 E5 customers [10]. Microsoft's inclusion page says all Microsoft 365 E5 and E7 customers are eligible, with 400 security compute units per month for every 1,000 paid user licenses, up to 10,000 per month, and that the rollout started on November 18, 2025 and continues in phases [12]. Eligible tenants are notified in the Microsoft 365 admin center and activated without Azure setup [12]. As of December 2026, check the admin center to see whether your tenant is already activated.
 
 Three points to keep it honest:
 
@@ -304,7 +304,7 @@ Microsoft argues that with a similar or better security model at other layers, y
 - Security defaults are free and cannot run alongside your own Conditional Access policies [6].
 - Reading sign-in logs needs at least Reports Reader [1]. Policy impact needs at least Security Reader [3]. Disabling security defaults needs at least Conditional Access Administrator [6].
 - The Insights and Reporting workbook needs P1 and a Log Analytics workspace [3], which has its own Azure costs.
-- Copilot in Microsoft Entra needs Security Copilot and at least Security Reader [9]. Inclusion for Microsoft 365 E5 was announced in December 2025 [10]; check your tenant.
+- Copilot in Microsoft Entra needs Security Copilot and at least Security Reader [9]. Microsoft 365 E5 and E7 include a monthly allocation of security compute units, rolled out in phases [12]; check whether your tenant is activated.
 - What If does not test service dependencies [2]. Report-only cannot fully evaluate User Actions policies [3].
 
 ## FAQ
@@ -374,13 +374,14 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 9. Microsoft Copilot in Microsoft Entra. Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/copilot-security-entra (S)
 10. Advancing Microsoft 365: new capabilities and pricing update (December 4, 2025). Microsoft 365 Blog. https://microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update (S)
 11. Implementing VPN split tunneling for Microsoft 365. Microsoft Learn. https://learn.microsoft.com/en-us/Office365/Enterprise/office-365-vpn-implement-split-tunnel (S)
+12. Security Copilot inclusion in Microsoft 365 E5 and E7 (last updated June 19, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion (S)
 
 # Editorial notes
 
 - Course: M365 Administration Professional (`m365-administration-professional`), unit 4 "Conditional Access and sign-ins". Videos: rF8syGvJUSU "Microsoft 365 Conditional Access Explained (The Ultimate Guide)" (three day-one policies kept as minimum, Microsoft's eight templates presented as target), Kpmzy47XNCk "Microsoft Entra ID Copilot: Troubleshooting Sign-In Errors with AI" (study results flagged as context, licensing updated), wXNEIxFQDgA "Stop Using Your Work VPN for Microsoft 365? (The Truth)" (consumer VPN parts not used; admin guidance from [11]).
 - Boundary to unit 3: admin script permissions only linked. Boundary to unit 5: device compliance and app protection only referenced. Boundary to units 18 and 20: Copilot and agent identity controls only linked.
 - Practical guidance without a direct source is our recommendation: the "typical cause" and "where to look next" columns of the error table, step 5 and the exclusion rules, the rollout timing, both worked examples (illustrative), and the named location trap (Microsoft's split tunnel page does not cover it; stated in the text).
-- Source [9] shows no visible last-updated date in today's fetch and does not mention licensing; E5 inclusion is from the December 2025 announcement [10], whose rollout status as of December 2026 was not verified.
+- Source [9] shows no visible last-updated date in today's fetch and does not mention licensing; E5/E7 inclusion and SCU allocation are from [12], which still describes a phased rollout (no completion date).
 - Volatile: mandatory MFA phases [8], Security Copilot inclusion [10], policy impact preview [3], agent identity preview [2][4]. Recheck quarterly.
 
 ## Review log
@@ -393,3 +394,10 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Word count (`wc -w`, H1 to end of conclusion): 4,197.
 - No exam codes, no em dashes, no YouTube links.
 - Open: whether Security Copilot is active in all E5 tenants by now; source [9] and [11] last-updated dates not visible in today's fetch.
+
+### Round A: fact check 2026-12-04
+
+- Security Copilot: new source [12] (inclusion page, June 19, 2026): Microsoft 365 E5 and E7 eligible, 400 SCU per 1,000 paid licenses up to 10,000 per month, rollout from November 18, 2025 in phases, no completion date. Licensing paragraph and limits bullet rewritten; "30-day notice before activation" removed (the page ties the 30-day notice to overage billing, not activation).
+- Error table: cause and next-step column headers now labelled "(field experience)".
+- Word count (`wc -w`, H1 to end of conclusion): 4,267.
+- No exam codes, no em dashes, no YouTube links added.

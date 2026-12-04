@@ -9,7 +9,7 @@
 | Search intent | Decision and admin intent: "when should we use Viva Engage and when Teams, and what do I have to configure and license for each?" Audience: Microsoft 365 and Teams admins, internal communications leads, learning and development owners |
 | Secondary keywords | Teams policy assignment precedence, Teams group policy assignment ranking, Viva Engage licensing core vs premium, Engage administrator role, Viva Engage Microsoft 365 groups, Viva Learning admin setup, Viva Learning SharePoint content source, Viva Learning license price, app centric management Teams |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,574 (`wc -w`, H1 to end of "Conclusion and next steps") |
+| Actual word count | 4,594 (`wc -w`, H1 to end of "Conclusion and next steps") |
 | Language version | US English (`en-US`) |
 
 # Competitive analysis
@@ -228,7 +228,7 @@ Curation matters more than setup. Give the repository list a named owner and rev
 
 ### The learning agent
 
-Viva Learning now also feeds a **Learning agent** that "delivers personalized learning experiences by connecting to content from various sources" [11]. It offers role-play practice inside Microsoft Copilot and Viva Learning, with providers such as LinkedIn Learning and Skillsoft, and it can use SharePoint sources while keeping SharePoint permissions [11]. Microsoft's page does not state licensing or whether the feature is in preview, so check the Microsoft 365 admin center before you plan a rollout (as of December 2026). Copilot settings in general are covered in unit 17, [Copilot admin settings](https://www.m365.fm/learn/course/m365-administration-professional/copilot-admin-settings/).
+Viva Learning now also feeds a **Learning agent** that "delivers personalized learning experiences by connecting to content from various sources" [11]. It offers role-play practice inside Microsoft Copilot and Viva Learning, with providers such as LinkedIn Learning and Skillsoft, and it can use SharePoint sources while keeping SharePoint permissions [11]. Microsoft announced its general availability in Microsoft 365 Copilot in June 2026 [15]. It needs a Microsoft Copilot license; a Viva Learning or Viva Suite license is optional and adds academies and assignments [16]. Admins deploy it from the Agents page in the Microsoft 365 admin center [16]. Copilot settings in general are covered in unit 17, [Copilot admin settings](https://www.m365.fm/learn/course/m365-administration-professional/copilot-admin-settings/).
 
 Our post on [Viva Learning vs LinkedIn Learning](https://www.m365.fm/community/u/mirko-p/blog/microsoft-viva-learning-vs-linkedin-learning-which-is-right-for-your-team/) compares the two catalogs in more detail.
 
@@ -367,6 +367,8 @@ Then continue with unit 8, [Loop and Places administration](https://www.m365.fm/
 12. Step 2: Review Microsoft 365 communication tools (last updated September 7, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/review-communication-apps (S)
 13. SharePoint home site improvements (last updated November 2, 2026). Microsoft Learn. https://learn.microsoft.com/sharepoint/homesitesimprovements (S)
 14. Unpacking how Microsoft employees collaborate on Microsoft Teams and Viva Engage. Microsoft Inside Track. https://www.microsoft.com/insidetrack/blog/unpacking-how-microsoft-employees-collaborate-on-microsoft-teams-and-yammer/ (S)
+15. Learning Agent now generally available (modified June 25, 2026). Microsoft Copilot Blog, Microsoft Tech Community. https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/learning-agent-now-generally-available-%E2%80%94-personalized-ai-upskilling-for-every-em/4524571 (S)
+16. Learning agent (overview and deployment steps, last updated August 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/viva/learning/learning-agent-overview-deployment-steps (S)
 
 All sources opened on December 4, 2026.
 
@@ -391,3 +393,7 @@ All sources opened on December 4, 2026.
 - No em dashes, no exam codes, no YouTube links.
 - First count 4,929 words; cut the separate admin checklist section (kept the checklist in worked example 2), shortened limits, the decision test and two result paragraphs. `wc -w` H1 to end of conclusion: 4,574.
 - Internal link to unit 17 kept; the link count to unit 8 is 2 (About box, conclusion).
+
+### Round A: fact check 2026-12-04
+
+- Re-opened [7] and opened [15], [16]. Confirmed: Viva Learning "enabled by default for all Microsoft Teams users", basic features with Microsoft 365 or Office 365 Enterprise subscriptions; the page lists no Business SKUs, so the hedge for Business plans stays [7]. Resolved the open Learning agent item: GA in Microsoft 365 Copilot announced June 2026 [15]; Microsoft Copilot license mandatory, Viva Learning or Viva Suite optional for advanced features, deployment via Agents in the admin center [16]. The overview page still says Frontier private preview; recheck.

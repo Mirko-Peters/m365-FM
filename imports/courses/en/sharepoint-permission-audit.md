@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "How do I audit who has access to what across all SharePoint sites, and keep doing it without the audit breaking?" Audience: SharePoint and Microsoft 365 admins, governance leads, consultants |
 | Secondary keywords | SharePoint permissions report, audit SharePoint permissions PowerShell, PnP PowerShell permission report, Microsoft Graph driveItem permissions, SharePoint throttling 429, data access governance reports, site access review, governance debt, permission drift |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,346 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,369 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -50,7 +50,7 @@ The first video in this unit, "SharePoint Online Permission Auditing at Scale", 
 Two things make the audit urgent in 2026:
 
 1. **Copilot and agents use the permissions you have.** If a site is open to "Everyone except external users", every licensed user's Copilot can ground answers in it. Copilot did not create the problem. It makes it visible faster.
-2. **Microsoft now gives you native reports.** Tenants with at least one Microsoft Copilot license get access to SharePoint Advanced Management features, including permission state reports and site access reviews [11]. That changes the build-or-buy question.
+2. **Microsoft now gives you native reports.** Tenants with at least one Microsoft Copilot license get access to the subset of SharePoint Advanced Management features that supports Copilot, including permission state reports and site access reviews [11]. That changes the build-or-buy question.
 
 ## What a SharePoint permission audit has to answer
 
@@ -169,6 +169,8 @@ $rows = foreach ($s in $sites) {
 }
 $rows | Export-Csv .\pass1.csv -NoTypeInformation
 ```
+
+`Get-PnPList -Includes HasUniqueRoleAssignments` is the documented way to load that extra list property [13].
 
 What pass one should collect per site: owners and their count, SharePoint groups with members (expand Entra groups to their members only when you need it), the site's sharing setting, and the list of libraries and lists with broken inheritance. Libraries with unique permissions become the input for pass two.
 
@@ -385,6 +387,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 10. Initiate site access reviews for data access governance reports (last updated July 9, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/site-access-review (S)
 11. SharePoint Advanced Management licensing (last updated August 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-licensing (S)
 12. Connector classification (Power Platform data policies) (last updated November 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-platform/admin/dlp-connector-classification (S)
+13. Get-PnPList cmdlet reference. PnP PowerShell documentation. https://pnp.github.io/powershell/cmdlets/Get-PnPList.html (S)
 
 Competitor pages read for the competitive analysis (not cited in the article): syskit.com "SharePoint permissions audit" (S), orchestry.com "How to run a SharePoint permissions audit" (S).
 
@@ -393,7 +396,7 @@ Competitor pages read for the competitive analysis (not cited in the article): s
 - Course: M365 Administration Professional (`m365-administration-professional`), unit 9 "Permission audits and governance debt". Videos: ErwHNxsj1Nc "SharePoint Online Permission Auditing at Scale" (approach current; runtime and identity advice updated), CdOrHNDx-m4 "Microsoft 365 Governance Debt" (general guidance, not Microsoft documentation).
 - Boundaries: SharePoint Advanced Management configuration in depth is unit 11; Graph app permission audit is unit 3; Copilot permission risks are unit 18; findability is unit 10. This article only links to them.
 - Deviation from the big guide `microsoft-365-administration-guide.md` (Unit 9): added data access governance reports, site access reviews and SAM licensing via Copilot [8][9][10][11]; managed identity and PowerShell 7.6 runtime [5]; least-privilege `Files.Read.All` for driveItem permissions [6]; `inheritedFrom` handling [6]. The guide's "Sites.Selected" and throttling facts were re-verified [2][7].
-- The PowerShell sketch and the use of `Get-PnPList -Includes HasUniqueRoleAssignments` were written for this article and not executed in a tenant. Test before publication.
+- The PowerShell sketch was written for this article and not executed in a tenant. `Get-PnPList -Includes HasUniqueRoleAssignments` matches example 5 of the Get-PnPList reference [13]. Test before publication.
 - Our recommendation, not from a source: the seven-step pipeline shape, the flattened schema, the permission rules, the quick scan and both worked examples (illustrative numbers; arithmetic checked: 40,000 × 5 = 200,000; 200,000 ÷ 1,250 = 160; 400,000 × 5 = 2,000,000 > 1,200,000).
 - PnP documentation pages [3][4][5] show no last-updated date.
 - Volatile: throttling limits [2], SAM licensing [11], DAG report limits [8][9][10], PnP runtime support [5]. Recheck quarterly.
@@ -407,3 +410,11 @@ Competitor pages read for the competitive analysis (not cited in the article): s
 - Internal links checked in repo data: course page (3x), units 3, 8, 10, 11, 18; blog posts sharepoint-permissions-audit-checklist, permission-drift-how-access-grows-over-time, permission-inheritance-why-breaking-it-creates-debt, everyone-except-external-users-the-permission-that-exposes-more-than-you-think, sharepoint-unique-permissions-limit-guide (all `status: approved`, `publish: true`); entity governance-debt and mirko-peters (data/entities.json).
 - Word count (`wc -w`, H1 to end of conclusion): 4,346.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- `Get-PnPList -Includes HasUniqueRoleAssignments`: matches example 5 of the Get-PnPList reference; new source [13], editorial note updated.
+- SAM licensing [11]: Copilot license gives a subset of SAM features (permission state reports and site access review included; restricted site creation by apps needs SAM Plan 1); wording "subset" added.
+- DAG reports [8]: E5 without SAM gets no snapshot reports or remedial actions, activity reports up to 10,000 sites, 28-day window, quarterly/monthly cadence, 21Vianet excluded. Confirmed, no change.
+- Word count (`wc -w`, H1 to end of conclusion): 4,369.
+- No exam codes, no em dashes, no YouTube links added.

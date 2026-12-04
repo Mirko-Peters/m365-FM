@@ -9,7 +9,7 @@
 | Search intent | Practical: "People in my organization can't find files in SharePoint and Microsoft 365 search. Why, how do I measure it, and what do I fix first?" Audience: SharePoint and Microsoft 365 admins, intranet owners, knowledge managers |
 | Secondary keywords | SharePoint search not finding documents, Microsoft 365 search usage reports, abandoned queries, no result queries, reindex SharePoint site, managed properties refiners, Microsoft Search bookmarks, Viva Topics replacement, search tax |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 3,819 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 3,821 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -299,7 +299,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 10. Frequently asked questions about changes coming to Topics. Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/topics/topics-changes-faq (S)
 11. Manage bookmarks (Microsoft Search) (last updated May 8, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoftsearch/manage-bookmarks (S)
 12. Restricted SharePoint Search (footer: last updated July 6, 2026). Microsoft Learn. https://learn.microsoft.com/sharepoint/restricted-sharepoint-search (S)
-13. MC1395311: Microsoft SharePoint Online: Retirement of Restricted SharePoint Search. Microsoft 365 message center, via the mc.merill.net archive. https://mc.merill.net/message/MC1395311 (S)
+13. MC1395311: Microsoft SharePoint Online: Retirement of Restricted SharePoint Search (published June 18, 2026). Microsoft 365 message center, Microsoft 365 admin center > Health > Message center (sign-in required). Wording checked today in a public archive copy, because no public Microsoft Learn page states the 2027 dates yet. (S)
 14. Restricted Content Discovery (last updated October 11, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery (S)
 15. Overview of Microsoft 365 Archive (last updated October 6, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/microsoft-365/archive/archive-overview (S)
 
@@ -310,7 +310,7 @@ Competitor pages read for the competitive analysis (not cited in the article): p
 - Course: M365 Administration Professional (`m365-administration-professional`), unit 10 "Findability and search". Videos: DDZc1BrxqUQ "How to Fix SharePoint Findability" (three-layer model used, from the German transcript), U1IWw0bcBao "The Search Tax" (20,000-hour arithmetic wrong; 95%, 10%, 81% unsourced; flagged in the text; its "Cowork engine" and WorkIQ parts not used), lnA-DiS1RSk "Viva Topics curation" (product retired February 2025, flagged; curation habits kept).
 - Boundaries: permission audits are unit 9; SharePoint Advanced Management and Restricted Content Discovery in depth are unit 11; information architecture for Copilot is unit 13. This article links to them.
 - Deviation from the big guide `microsoft-365-administration-guide.md` (Unit 10): added usage reports [1][2][3], troubleshooting settings [4], search schema and refinable properties [8], Restricted SharePoint Search retirement dates [12][13], Restricted Content Discovery [14], Microsoft 365 Archive [15].
-- Source [13] is a third-party mirror of the Microsoft 365 message center (the message center itself requires sign-in). The dates match [12] (July 31, 2026) and need a recheck in the admin center before publication.
+- Source [13] is now cited as the Microsoft 365 message center post itself (sign-in required). No public Microsoft page carries the January 31, 2027 and February 28, 2027 dates as of December 4, 2026: [12], [14] and the Microsoft Learn training module on Restricted SharePoint Search only state the July 31, 2026 enablement block, and [12] still lists the cmdlets without a retirement notice. Recheck in the admin center before publication and swap in a Learn page once one exists.
 - [15] wording "end-user search" for archived sites is ambiguous; the article does not claim whether archived content appears in end-user search.
 - Arithmetic check: 5,000 × 10 = 50,000 minutes = 833.3 hours per day; × 230 days ≈ 191,700 hours; ÷ 2,000 ≈ 96 FTE.
 - Our recommendation, not from a source: the diagnosis order, the signal table, the four-step program and both worked examples (illustrative).
@@ -325,3 +325,10 @@ Competitor pages read for the competitive analysis (not cited in the article): p
 - Internal links checked in repo data: course page (3x), units 9, 11, 13; blog posts rot-data-sharepoint-find-and-retire, sharepoint-site-usage-report, restricted-sharepoint-search-a-bridge-not-a-fix, restricted-content-discovery-sharepoint-guide (all `status: approved`, `publish: true`); entities microsoft-search, viva-topics, mirko-peters (data/entities.json).
 - Word count (`wc -w`, H1 to end of conclusion): 3,819.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-04
+
+- Restricted SharePoint Search: [12] (Learn) and the Learn training module confirm only the July 31, 2026 enablement block. January 31, 2027 and February 28, 2027 are only in message center post MC1395311 (published June 18, 2026); [13] now cites the message center itself instead of the third-party mirror. Open: replace with a Learn page once one exists.
+- Viva Topics: [10] says February 2025 (no day); Topic Center and pages statements confirmed. No change.
+- Word count (`wc -w`, H1 to end of conclusion): 3,821.
+- No exam codes, no em dashes, no YouTube links added.
