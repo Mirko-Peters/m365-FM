@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-25
 topics: [copilot-studio, mcp]
+video: ZEJKL9Xjx9Y
+video_title: "Stop Using Copilot Studio MCP Wrong! Custom Connector Guide"
+video_date: 2026-10-25
 keypoints:
   - "Copilot Studio supports the Streamable transport type. It no longer supports SSE for MCP after August 2025."
   - "Use the agent's Tools page, Add a tool, New tool, then Model Context Protocol. Enter server name, description and URL, then choose the authentication."
