@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-16
 topics: [copilot, copilot-chat, outlook, copilot-prompt-gallery]
+video: H3N2ZGDpo8Y
+video_title: "Microsoft Copilot top prompts the exact prompts that cut meeting prep, email, and report time in M"
+video_date: 2026-10-30
 keypoints:
   - "Microsoft's prompt structure has four parts: goal, context, source and expectations. Only a clear goal is required."
   - "Teams meeting prompts quoted by Microsoft include 'What ideas were discussed?' and 'Where do we disagree on this topic?'"
