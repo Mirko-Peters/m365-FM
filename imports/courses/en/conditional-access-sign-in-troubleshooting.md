@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Meta title | Troubleshoot Conditional Access Sign-Ins: Logs and Fixes (55 characters) |
+| Meta title | Troubleshoot Conditional Access Sign-Ins: Logs and Fixes (56 characters) |
 | Meta description | Find which Conditional Access policy blocked a sign-in, fix AADSTS errors, roll out baseline policies in report-only mode and plan VPN split tunneling. (151 characters) |
 | Slug | `https://www.m365.fm/learn/course/m365-administration-professional/conditional-access-sign-in-troubleshooting/` |
 | Main keyword | troubleshoot Conditional Access sign-in |
 | Search intent | Practical: "A user is blocked or prompted unexpectedly. How do I find the policy, fix it, and roll out Conditional Access so this happens less?" Audience: Microsoft 365 and Entra admins, help desk leads, MSP engineers |
 | Secondary keywords | AADSTS53003 blocked by Conditional Access, Conditional Access report-only mode, Conditional Access What If tool, Conditional Access templates, emergency access accounts, security defaults vs Conditional Access, Copilot in Microsoft Entra sign-in logs, VPN split tunneling Microsoft 365 |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,267 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,292 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -28,6 +28,8 @@ Checked on December 4, 2026 with a web search for "Conditional Access sign-in tr
 
 # Troubleshoot Conditional Access Sign-Ins: From Error to Fix
 
+*Updated: December 2026 · Reading time: about 17 minutes*
+
 > **Short answer:** To troubleshoot a Conditional Access sign-in, get the error details from the user, open **Entra ID > Monitoring & health > Sign-in logs** in the Microsoft Entra admin center as at least Reports Reader, find the event and read its **Conditional Access** tab [1]. It lists the policy that interrupted the sign-in and which condition or control failed. Confirm the fix with the What If tool [2], and roll out new policies in report-only mode first so fewer sign-ins break at all [3].
 
 > **Key takeaways**
@@ -38,7 +40,7 @@ Checked on December 4, 2026 with a web search for "Conditional Access sign-in tr
 > - Keep at least two emergency access accounts, excluded from blocking policies and checked at least every 90 days [5].
 > - Conditional Access needs Microsoft Entra ID P1; sign-in risk and user risk policies need P2 [4] (as of December 2026).
 
-> **About this unit:** This article is the written companion to unit 4, "Conditional Access and sign-ins", of **[M365 Administration Professional](https://www.m365.fm/learn/course/m365-administration-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. The previous unit covers [Microsoft Graph PowerShell permissions](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-graph-powershell-permissions/). The next unit covers [Intune app protection policies](https://www.m365.fm/learn/course/m365-administration-professional/intune-app-protection-policies/).
+> **About this unit:** This is unit 4 of 20 in **[M365 Administration Professional](https://www.m365.fm/learn/course/m365-administration-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. This unit shows how to find out why a sign-in was blocked and how to roll out Conditional Access without locking people out. The previous unit covers [Microsoft Graph PowerShell permissions](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-graph-powershell-permissions/). The next unit covers [Intune app protection policies](https://www.m365.fm/learn/course/m365-administration-professional/intune-app-protection-policies/).
 
 ## How Conditional Access decides a sign-in
 
@@ -401,3 +403,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Error table: cause and next-step column headers now labelled "(field experience)".
 - Word count (`wc -w`, H1 to end of conclusion): 4,267.
 - No exam codes, no em dashes, no YouTube links added.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Added the Updated/reading-time line and rewrote the About box to the course standard ("This is unit 4 of 20"). Meta lengths, 8 FAQs, two course page links checked. Overlap with unit 5 (app protection grant) is limited to cross-references. Word count updated to 4,292.

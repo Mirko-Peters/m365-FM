@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "How do mail flow rules work, why does a rule not do what I expect, and how do I manage them safely?" Second intent of the same unit: "Where did the OneDrive files go, and what happens to a OneDrive when a user leaves?" Audience: Microsoft 365 admins, help desk leads and MSP technicians |
 | Secondary keywords | transport rules Exchange Online, mail flow rule priority, stop processing more rules, test mail flow rules, Export-TransportRuleCollection, transport rule limits, OneDrive deleted user retention, unlicensed OneDrive accounts, OneDrive files disappeared, OneDrive personal vs work, Known Folder Move |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,104 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,125 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -28,6 +28,8 @@ Checked on December 4, 2026 with web searches for "Exchange Online mail flow rul
 
 # Exchange Online Mail Flow Rules and OneDrive Admin: Where Mail and Files Really Go
 
+*Updated: December 2026 · Reading time: about 16 minutes*
+
 > **Short answer:** Exchange Online mail flow rules (transport rules) act on messages in transit, before delivery, for the whole organization. Inbox rules act after delivery in one mailbox [1]. Rules run in priority order, a matching rule can stop all rules below it, changes can take 30 minutes and there is no rule history [1]. On the OneDrive side, "missing" files are often in the other OneDrive account. When a user leaves, cleanup starts only when the account is deleted from Entra ID, and unlicensed OneDrive accounts become read-only after 60 days and are archived after 93 days [6][8].
 
 > **Key takeaways**
@@ -40,7 +42,7 @@ Checked on December 4, 2026 with web searches for "Exchange Online mail flow rul
 > - Removing a license or blocking sign-in does not start OneDrive cleanup. Deleting the user does [6].
 > - Since July 1, 2026, unpaid unlicensed OneDrive accounts run on a cumulative 365-day nonpayment clock [8].
 
-> **About this unit:** This article is the written companion to unit 6, "Mail flow and OneDrive", of **[M365 Administration Professional](https://www.m365.fm/learn/course/m365-administration-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. The previous unit covers [Intune app protection policies](https://www.m365.fm/learn/course/m365-administration-professional/intune-app-protection-policies/). The next unit covers [Teams, Viva Engage and Viva Learning administration](https://www.m365.fm/learn/course/m365-administration-professional/teams-viva-engage-viva-learning-admin/).
+> **About this unit:** This is unit 6 of 20 in **[M365 Administration Professional](https://www.m365.fm/learn/course/m365-administration-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. This unit covers Exchange Online mail flow rules and OneDrive administration, including what happens to files when a user leaves. The previous unit covers [Intune app protection policies](https://www.m365.fm/learn/course/m365-administration-professional/intune-app-protection-policies/). The next unit covers [Teams, Viva Engage and Viva Learning administration](https://www.m365.fm/learn/course/m365-administration-professional/teams-viva-engage-viva-learning-admin/).
 
 ## Two ticket types, one skill
 
@@ -407,4 +409,10 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Attachment inspection: [5] (last updated November 11, 2026) text says first 2 MB of extracted text, table says 1 MB; sentence clarified, lower value advice kept.
 - Unlicensed OneDrive: [8] re-checked (60/93 days, $0.60/GB, $0.05/GB/month, July 1, 2026 clock, July 1, 2027 earliest deletion, holds only with billing, EDU/GCC/DoD excluded). No change. Dates added to sources [2] and [5].
 - Word count (`wc -w`, H1 to end of conclusion): 4,104.
+- No exam codes, no em dashes, no YouTube links added.
+
+### Round B: critic/SEO/expert 2026-12-04
+- Added the "Updated: December 2026 · Reading time" line under the H1 and rewrote the About box to the course pattern ("This is unit 6 of 20") with a one-line unit summary.
+- Checked: short answer covers the search intent; meta title 49, description 141 characters; FAQ 8 questions; course page linked 2x; prev (unit 5) and next (unit 7) links correct; no overlap with unit 7.
+- Word count (`wc -w`, H1 to end of conclusion): 4,125.
 - No exam codes, no em dashes, no YouTube links added.

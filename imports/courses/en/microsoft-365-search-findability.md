@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Meta title | SharePoint Findability: Fix Search in Microsoft 365 (50 characters) |
-| Meta description | Why files go missing in SharePoint and Microsoft 365 search, how to measure findability with usage reports, and when to reindex. As of December 2026. (152 characters) |
+| Meta description | Why files go missing in SharePoint and Microsoft 365 search, how to measure findability with usage reports, and when to reindex. As of December 2026. (149 characters) |
 | Slug | `https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-search-findability/` |
 | Main keyword | SharePoint findability |
 | Search intent | Practical: "People in my organization can't find files in SharePoint and Microsoft 365 search. Why, how do I measure it, and what do I fix first?" Audience: SharePoint and Microsoft 365 admins, intranet owners, knowledge managers |
@@ -332,3 +332,10 @@ Competitor pages read for the competitive analysis (not cited in the article): p
 - Viva Topics: [10] says February 2025 (no day); Topic Center and pages statements confirmed. No change.
 - Word count (`wc -w`, H1 to end of conclusion): 3,821.
 - No exam codes, no em dashes, no YouTube links added.
+
+### Round B: critic/SEO/expert 2026-12-04
+- Fixed the meta description character count in the SEO table (149, not 152).
+- Checked: Updated/reading time line and About box (unit 10 of 20) present; short answer covers the search intent; meta title 50 characters; FAQ 7 questions; course page linked 2x; prev (unit 9) and next (unit 11) links correct; no repetition of the unit 9 permission scan.
+- Word count (`wc -w`, H1 to end of conclusion): 3,821. No change.
+- Open: 3,821 words is inside the 3,600 to 4,600 range but the shortest of the five.
+- No exam codes, no em dashes, no YouTube links.

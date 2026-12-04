@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "Which Graph permissions do my PowerShell scripts and apps need, how do I connect with the least privilege, and how do I find apps that hold too much?" Audience: Microsoft 365 admins moving off MSOnline and AzureAD scripts, MSP engineers, security reviewers |
 | Secondary keywords | Connect-MgGraph scopes, delegated vs application permissions, app-only authentication certificate, Find-MgGraphCommand permissions, Sites.Selected, audit Graph app permissions, MSOnline retirement, Microsoft Entra PowerShell |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,308 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,328 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -29,6 +29,8 @@ Checked on December 4, 2026 with a web search for "Microsoft Graph PowerShell pe
 
 # Microsoft Graph PowerShell Permissions: Least Privilege for Admin Scripts
 
+*Updated: December 2026 · Reading time: about 17 minutes*
+
 > **Short answer:** Microsoft Graph PowerShell permissions come in two types. Delegated permissions (scopes) let a script act as the signed-in admin and can never reach more than that admin can [1]. Application permissions let a script run with no user and reach any data the permission covers across the tenant [1]. Use delegated scopes for interactive work, app-only access with a certificate or managed identity for scheduled jobs, and the narrowest scope each cmdlet needs.
 
 > **Key takeaways**
@@ -39,7 +41,7 @@ Checked on December 4, 2026 with a web search for "Microsoft Graph PowerShell pe
 > - `Sites.Selected` grants nothing on its own. An admin must assign the app a role on each site [6]. Use it instead of `Sites.Read.All` when a job needs one site.
 > - Most tenants hold apps with more Graph rights than anyone can explain. Export them, give each one an owner and cut what is not needed.
 
-> **About this unit:** This article is the written companion to unit 3, "PowerShell and Graph permissions", of **[M365 Administration Professional](https://www.m365.fm/learn/course/m365-administration-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. The previous unit covers [Microsoft 365 Lighthouse and Partner Center](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-lighthouse-partner-center/) for partners who manage many tenants. The next unit covers [Conditional Access and sign-in troubleshooting](https://www.m365.fm/learn/course/m365-administration-professional/conditional-access-sign-in-troubleshooting/).
+> **About this unit:** This is unit 3 of 20 in **[M365 Administration Professional](https://www.m365.fm/learn/course/m365-administration-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. This unit shows how Graph PowerShell permissions work and how to give admin scripts only the rights they need. The previous unit, [Microsoft 365 Lighthouse and Partner Center](https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-lighthouse-partner-center/), covers partners who manage many tenants. The next unit covers [Conditional Access and sign-in troubleshooting](https://www.m365.fm/learn/course/m365-administration-professional/conditional-access-sign-in-troubleshooting/).
 
 ## Why permissions are the hard part of PowerShell in Microsoft 365
 
@@ -437,3 +439,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Re-checked [4]: permissions list does not indicate privilege levels (confirmed, last updated July 29, 2025).
 - Word count (`wc -w`, H1 to end of conclusion): 4,308.
 - No exam codes, no em dashes, no YouTube links added.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Added the Updated/reading-time line and rewrote the About box to the course standard ("This is unit 3 of 20", one-line unit summary, prev/next links). Meta lengths, 7 FAQs, two course page links and neighbour overlap checked. Word count updated to 4,328.

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Meta title | SharePoint Permission Audit at Scale: A 2026 Guide (50 characters) |
-| Meta description | Run a SharePoint permission audit that scales: native reports, PnP PowerShell, Graph, throttling budgets, Azure Automation and a governance debt scan. (151 characters) |
+| Meta description | Run a SharePoint permission audit that scales: native reports, PnP PowerShell, Graph, throttling budgets, Azure Automation and a governance debt scan. (150 characters) |
 | Slug | `https://www.m365.fm/learn/course/m365-administration-professional/sharepoint-permission-audit/` |
 | Main keyword | SharePoint permission audit |
 | Search intent | Practical and informational: "How do I audit who has access to what across all SharePoint sites, and keep doing it without the audit breaking?" Audience: SharePoint and Microsoft 365 admins, governance leads, consultants |
@@ -418,3 +418,9 @@ Competitor pages read for the competitive analysis (not cited in the article): s
 - DAG reports [8]: E5 without SAM gets no snapshot reports or remedial actions, activity reports up to 10,000 sites, 28-day window, quarterly/monthly cadence, 21Vianet excluded. Confirmed, no change.
 - Word count (`wc -w`, H1 to end of conclusion): 4,369.
 - No exam codes, no em dashes, no YouTube links added.
+
+### Round B: critic/SEO/expert 2026-12-04
+- Fixed the meta description character count in the SEO table (150, not 151).
+- Checked: Updated/reading time line and About box (unit 9 of 20) present; short answer covers the search intent; meta title 50 characters; FAQ 7 questions; course page linked 2x; prev (unit 8) and next (unit 10) links correct; data access governance stays here, search-side controls stay in unit 10.
+- Word count (`wc -w`, H1 to end of conclusion): 4,369. No change.
+- No exam codes, no em dashes, no YouTube links.

@@ -406,3 +406,8 @@ All sources opened on December 4, 2026.
 ### Round A: fact check 2026-12-04
 
 - Opened [12], [13]; re-opened [4], [9]. Fixed: the Notebooks rename and OneDrive storage are now sourced. The rename comes from Microsoft Support (phased rollout from late October 2026) [12], not the Learn storage page, which does not mention it; [13] confirms OneDrive for Business storage and legacy content created before November 2025 staying in the container. Legal hold: [4] still says rolling out, expected October 2026; softened. Confirmed: Places Desk Administrator is assigned through Exchange Online; [9] gives no cmdlet, so none is stated.
+
+### Round B: critic/SEO/expert 2026-12-04
+- Checked: Updated/reading time line and About box (unit 8 of 20) present; short answer covers the search intent; meta title 53, description 151 characters; FAQ 8 questions; course page linked 2x; prev (unit 7) and next (unit 9) links correct; no overlap with units 7 and 9.
+- Word count (`wc -w`, H1 to end of conclusion): 4,344. No change.
+- No exam codes, no em dashes, no YouTube links.

@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "How do I protect company data in Outlook, Teams and OneDrive on personal phones without enrolling the device, and how do I set it up correctly?" Audience: Microsoft 365 and Intune admins in small and mid-sized organizations, MSP technicians, IT generalists |
 | Secondary keywords | Intune MAM, app protection policy BYOD, MAM vs MDM, Intune data protection framework, Require app protection policy, approved client app retirement, about:intunehelp, app protection policy not applying, Intune compliance policy settings, MAM for Windows Edge |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,229 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,250 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -28,6 +28,8 @@ Checked on December 4, 2026 with web searches for "Intune app protection policie
 
 # Intune App Protection Policies: Protect Work Data on Personal Phones
 
+*Updated: December 2026 · Reading time: about 17 minutes*
+
 > **Short answer:** Intune app protection policies are rules that apply to the work account inside apps such as Outlook, Teams and OneDrive. They can require a PIN, block copy and paste into personal apps, encrypt work data and let you wipe only that data, without enrolling the phone [1]. Create them in the Intune admin center under **Apps > Protection** and assign them to user groups [3]. Then enforce them with the Conditional Access grant **Require app protection policy**, because a policy alone does not stop someone from using an unprotected app [1][5].
 
 > **Key takeaways**
@@ -39,7 +41,7 @@ Checked on December 4, 2026 with web searches for "Intune app protection policie
 > - A freshly assigned user without a policy retries every 12 hours. Changes for users already signed in may take up to 8 hours to appear [4][7].
 > - On Windows, app protection works in Microsoft Edge on devices that are not MDM enrolled [6].
 
-> **About this unit:** This article is the written companion to unit 5, "Intune and app protection", of **[M365 Administration Professional](https://www.m365.fm/learn/course/m365-administration-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. The previous unit covers [Conditional Access and sign-in troubleshooting](https://www.m365.fm/learn/course/m365-administration-professional/conditional-access-sign-in-troubleshooting/). The next unit covers [Exchange mail flow rules and OneDrive administration](https://www.m365.fm/learn/course/m365-administration-professional/exchange-mail-flow-onedrive-admin/).
+> **About this unit:** This is unit 5 of 20 in **[M365 Administration Professional](https://www.m365.fm/learn/course/m365-administration-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. This unit shows how to protect work data on personal phones with Intune app protection, without enrolling the device. The previous unit covers [Conditional Access and sign-in troubleshooting](https://www.m365.fm/learn/course/m365-administration-professional/conditional-access-sign-in-troubleshooting/). The next unit covers [Exchange mail flow rules and OneDrive administration](https://www.m365.fm/learn/course/m365-administration-professional/exchange-mail-flow-onedrive-admin/).
 
 ## What an app protection policy does
 
@@ -364,3 +366,7 @@ All sources opened and checked on December 4, 2026. (S) = opened in this session
 - Intune Suite: [11] confirms Intune additions to EMS E3, M365 E3/E5 complete by August 1, 2026 and that standalone Intune Suite and add-ons remain on sale; sentence added.
 - Word count (`wc -w`, H1 to end of conclusion): 4,229.
 - No exam codes, no em dashes, no YouTube links added.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- Added the Updated/reading-time line and rewrote the About box to the course standard ("This is unit 5 of 20"). Meta lengths, 8 FAQs, two course page links checked; report-only and sign-in logs deferred to unit 4 as intended. Word count updated to 4,250.

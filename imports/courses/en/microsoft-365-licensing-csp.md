@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Meta title | Microsoft 365 CSP Licensing: Buy Right, Stop Overpaying (54 characters) |
-| Meta description | Microsoft 365 CSP licensing in 2026: NCE terms, the 7-day window, July 2026 prices, group-based licensing and a safe way to reclaim unused seats. (146 characters) |
+| Meta title | Microsoft 365 CSP Licensing: Buy Right, Stop Overpaying (55 characters) |
+| Meta description | Microsoft 365 CSP licensing in 2026: NCE terms, the 7-day window, July 2026 prices, group-based licensing and a safe way to reclaim unused seats. (145 characters) |
 | Slug | https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-licensing-csp/ |
 | Main keyword | Microsoft 365 CSP licensing |
 | Search intent | Practical and commercial investigation: "How do I buy Microsoft 365 licenses through a CSP partner under new commerce, and how do I stop paying for seats nobody uses?" Audience: admins and IT leads in small and mid-sized organizations, finance owners of the Microsoft bill, MSP account managers |
@@ -386,3 +386,7 @@ All sources opened and checked on December 4, 2026 (S).
 
 - Re-opened [2], [10] and opened new [16], [17]. Fixed: extended service terms are enforced since May 4, 2026 (no free grace period, monthly rate plus 3 percent, 23 percent without a monthly plan) [16]; the "no enforcement date" statement and the "3 percent not confirmed" note were outdated. Copilot Business now matches unit 1 of the Copilot course: $18.00 yearly / $18.90 monthly on an annual commitment, list $21.00 [2][17]; $25.20 kept as the monthly-term price [2]. Confirmed: 20 percent monthly-term premium ($23.50 vs $28.20) [2], discount window July 1 to December 31, 2026, first year only [2].
 - Open: recheck Copilot Business prices in January 2027.
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- About box, Updated line, prev/next (course page as no previous unit) and 7 FAQs checked; correct. Corrected character counts in the SEO table. No text added (word count stays 4,595). No overlap with unit 2 beyond one cross-link.

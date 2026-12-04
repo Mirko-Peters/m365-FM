@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Meta title | Microsoft 365 Lighthouse: MSP Guide with GDAP (2026) (51 characters) |
-| Meta description | Microsoft 365 Lighthouse for MSPs: requirements, GDAP templates, roles, baselines, Partner Center benefits and a daily routine, as of December 2026. (147 characters) |
+| Meta title | Microsoft 365 Lighthouse: MSP Guide with GDAP (2026) (52 characters) |
+| Meta description | Microsoft 365 Lighthouse for MSPs: requirements, GDAP templates, roles, baselines, Partner Center benefits and a daily routine, as of December 2026. (148 characters) |
 | Slug | https://www.m365.fm/learn/course/m365-administration-professional/microsoft-365-lighthouse-partner-center/ |
 | Main keyword | Microsoft 365 Lighthouse |
 | Search intent | Informational and how-to: "What is Microsoft 365 Lighthouse, can I use it, and how do I set it up with GDAP to manage many customer tenants?" Secondary: "What do Partner Center benefits include?" Audience: MSP technicians and owners, partner account managers, customers who want to know what their partner can access |
@@ -391,3 +391,7 @@ All sources opened and checked on December 4, 2026 (S).
 ### Round A: fact check 2026-12-04
 
 - Re-opened [5], [6], [7], [10]. Confirmed: five default support roles in Lighthouse GDAP templates (the page does not map Entra roles to them, so the worked example is our design), JIT needs Entra ID P2 with approval in My Access, one template per tenant [7]; pending requests expire after 90 days, two-year maximum, six-month auto-extend, no auto-extend with Global Administrator [6]; 100 security groups per customer [5]. Fixed: Partner Success Advanced allocations made precise (15 Business Premium plus Copilot Business bundle, 10 Business Premium, 5 Copilot, 25 Entra ID P2) [10].
+
+### Round B: critic/SEO/expert 2026-12-04
+
+- About box, Updated line, prev/next links, 7 FAQs and two course page links checked; correct. Corrected character counts in the SEO table. Overlap with unit 1 limited to the renewal cross-reference. Word count 4,054.

@@ -397,3 +397,8 @@ All sources opened on December 4, 2026.
 ### Round A: fact check 2026-12-04
 
 - Re-opened [7] and opened [15], [16]. Confirmed: Viva Learning "enabled by default for all Microsoft Teams users", basic features with Microsoft 365 or Office 365 Enterprise subscriptions; the page lists no Business SKUs, so the hedge for Business plans stays [7]. Resolved the open Learning agent item: GA in Microsoft 365 Copilot announced June 2026 [15]; Microsoft Copilot license mandatory, Viva Learning or Viva Suite optional for advanced features, deployment via Agents in the admin center [16]. The overview page still says Frontier private preview; recheck.
+
+### Round B: critic/SEO/expert 2026-12-04
+- Checked: Updated/reading time line and About box (unit 7 of 20) present; short answer covers the search intent; meta title 53, description 152 characters; FAQ 8 questions; course page linked 2x; prev (unit 6) and next (unit 8) links correct; no overlap with units 6 and 8. No text added (word ceiling).
+- Word count (`wc -w`, H1 to end of conclusion): 4,594. No change.
+- No exam codes, no em dashes, no YouTube links.
