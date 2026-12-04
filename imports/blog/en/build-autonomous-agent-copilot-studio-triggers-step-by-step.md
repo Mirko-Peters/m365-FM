@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-26
 topics: [copilot-studio, autonomous-agent, generative-orchestration, ai-agent]
+video: ifcqYOHpbGk
+video_title: "Build an Autonomous AI Agent in Microsoft Copilot Studio"
+video_date: 2026-10-23
 keypoints:
   - "An autonomous agent in Copilot Studio is a normal agent with event triggers. The trigger sends a payload, and the agent decides which actions or topics to run."
   - "Generative orchestration must be on for the agent, and the environment must allow solution-aware cloud flow sharing and permit triggers in its data policies."
