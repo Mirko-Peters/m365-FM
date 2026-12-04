@@ -53,10 +53,10 @@ class FakeBatch:
 class Run(unittest.TestCase):
     def test_run_and_stable_ids(self):
         d = Path(tempfile.mkdtemp()); fb = FakeBatch()
-        c = C.courses()[0]
+        c = C.registry()["courses"][0]
         env = {"CRON_KEY": "test-key-123", "ANTHROPIC_API_KEY": "x", "GITHUB_REF_NAME": "branch", "COURSE_QUIZ_RUN_EUR": "100"}
         with mock.patch.dict(os.environ, env), mock.patch.object(Q, "PUBLIC", d / "p.json"), mock.patch.object(Q, "KEYS", d / "k.enc"), \
-                mock.patch.object(Q, "OPEN", d / "o.json"), mock.patch.object(Q, "RUN_EUR", 100.0), \
+                mock.patch.object(Q, "OPEN", d / "o.json"), mock.patch.object(Q, "RUN_EUR", 100.0), mock.patch.object(C, "courses", lambda: C.registry()["courses"]), \
                 mock.patch.object(PQ, "submit", fb.submit), mock.patch.object(PQ, "wait", lambda b: b), mock.patch.object(PQ, "results", fb.results), \
                 contextlib.redirect_stdout(io.StringIO()):
             Q.run("run", [c])

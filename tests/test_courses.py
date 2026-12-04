@@ -49,7 +49,7 @@ Mirko.
 
 def fixture():
     cs = {}
-    for c in C.courses():
+    for c in ALL():
         gr = {}
         for gid in C.group_ids(c):
             en = [{"id": f"{gid}-{i}", "q": f"EN question {i} for {gid}?", "opts": [f"opt {j}" for j in range(4)]} for i in range(1, 5)]
@@ -67,9 +67,12 @@ def build(quiz, guide=True):
     gdir = d / "courses"
     (gdir / "en").mkdir(parents=True)
     if guide:
-        for c in C.courses():
+        for c in ALL():
             for gd in C.guides(c):
-                u = "\n".join(f"## Unit {k}: {c['modules'][k - 1]['title']['en']}\n\nBody of unit {k}.\n" for k in range(gd["units"][0], gd["units"][1] + 1))
+                if gd["units"][0] == gd["units"][1]:   # Artikel je Einheit: keine "Unit N"-Ueberschrift, Videos vor der ersten H2
+                    u = f"## Step one\n\nBody of unit {gd['units'][0]}.\n"
+                else:
+                    u = "\n".join(f"## Unit {k}: {c['modules'][k - 1]['title']['en']}\n\nBody of unit {k}.\n" for k in range(gd["units"][0], gd["units"][1] + 1))
                 (gdir / "en" / f"{gd['slug']}.md").write_text(GUIDE.replace("{cid}", c["id"]).replace("{units}", u), "utf-8")
     files, sm, pages = {}, [], {}
 
@@ -81,6 +84,16 @@ def build(quiz, guide=True):
     with contextlib.redirect_stdout(io.StringIO()), mock.patch.object(C, "QUIZ_FILE", qf), mock.patch.object(C, "GDIR", gdir):
         C.build(g, [], set())
     return files, sm, pages
+
+
+def ALL():
+    """Alle Kurse der Registry, auch zurueckgehaltene (die Seiten-Tests sollen jeden Kurs pruefen)."""
+    return [c for c in C.registry()["courses"]]
+
+
+def build_all(quiz, guide=True):
+    with mock.patch.object(C, "courses", ALL):
+        return build(quiz, guide)
 
 
 class Data(unittest.TestCase):
@@ -115,7 +128,7 @@ class Data(unittest.TestCase):
         toml = (ROOT / "worker" / "wrangler.toml").read_text("utf-8")
         m = re.search(r"^CERTOPUS_PATHS = '(.*)'$", toml, re.M)
         paths = json.loads(m.group(1))
-        for c in C.courses():
+        for c in C.courses():   # freigegebene Kurse brauchen eine Certopus-Zuordnung
             self.assertIn(c["id"], paths, "Kurs ohne Certopus-Zuordnung")
             self.assertEqual(paths[c["id"]]["course"]["en"], c["name"]["en"])
             self.assertNotRegex(json.dumps(paths[c["id"]]), EXAM)
@@ -124,23 +137,26 @@ class Data(unittest.TestCase):
 class Pages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.files, cls.sm, cls.pages = build(fixture())
+        cls.files, cls.sm, cls.pages = build_all(fixture())
 
     def test_pages_written(self):
-        for c in C.courses():
+        for c in ALL():
             for rel in (f"learn/course/{c['id']}/index.html", f"de/learn/course/{c['id']}/index.html", f"learn/course/{c['id']}/test/index.html",
                         f"de/learn/course/{c['id']}/test/index.html", *[f"learn/course/{c['id']}/{gd['slug']}/index.html" for gd in C.guides(c)]):
                 self.assertIn(rel, self.files)
 
     def test_course_page(self):
-        for c in C.courses():
+        for c in ALL():
             h = self.files[f"learn/course/{c['id']}/index.html"]
             self.assertIn(f"Prep Course: {c['name']['en']}", h)
             for v in C.module_videos(c): self.assertIn(v, h)
             self.assertIn(f'href="{BASE}/learn/course/{c["id"]}/test/"', h)
-            for gd in C.guides(c): self.assertIn(f'href="{BASE}/learn/course/{c["id"]}/{gd["slug"]}/"', h)
+            for gd in C.guides(c): self.assertIn(f'href="{BASE}/learn/course/{c["id"]}/{gd["slug"]}/', h)
             self.assertIn('id="m20"', h)
-            self.assertIn(f'href="{BASE}/learn/course/{c["id"]}/{C.guides(c)[0]["slug"]}/#unit-1-', h)   # Einheit -> Abschnitt im Artikel
+            if C.unit_articles(c):   # jede Einheit verlinkt ihren eigenen Artikel
+                for gd in C.guides(c): self.assertIn(f'href="{BASE}/learn/course/{c["id"]}/{gd["slug"]}/"', h)
+            else:
+                self.assertIn(f'href="{BASE}/learn/course/{c["id"]}/{C.guides(c)[0]["slug"]}/#unit-1-', h)   # Einheit -> Abschnitt im Artikel
             self.assertNotIn("i.ytimg.com", h)   # Bilder nur aus img.m365.fm (CLAUDE.md)
             de = self.files[f"de/learn/course/{c['id']}/index.html"]
             self.assertIn(f"Vorbereitungskurs: {c['name']['de']}", de)
@@ -148,7 +164,7 @@ class Pages(unittest.TestCase):
             self.assertEqual(ld["@type"], "Course"); self.assertTrue(ld["isAccessibleForFree"])
 
     def test_test_pages_noindex_without_answers(self):
-        for c in C.courses():
+        for c in ALL():
             u = f"{BASE}/learn/course/{c['id']}/test/"
             self.assertTrue(self.pages[u]["noindex"])
             self.assertNotIn(u, [x[0] for x in self.sm])
@@ -163,20 +179,20 @@ class Pages(unittest.TestCase):
             self.assertEqual(cfg["t"]["q_by_guide"], "Result by unit")
 
     def test_guide_page(self):
-        for c in C.courses():
+        for c in ALL():
             for gd in C.guides(c):
                 h = self.files[f"learn/course/{c['id']}/{gd['slug']}/index.html"]
                 self.assertIn(f'href="{BASE}/learn/course/{c["id"]}/"', h)   # Link im Text und Weg zurueck zum Kurs
-                for k in range(gd["units"][0], gd["units"][1] + 1):   # Videos der Einheit direkt unter ihrer Ueberschrift
-                    seg = h.split(f">Unit {k}:", 1)[1].split("<h2", 1)[0]
+                for k in range(gd["units"][0], gd["units"][1] + 1):   # Videos der Einheit direkt unter ihrer Ueberschrift bzw. vor der ersten H2
+                    seg = h.split("<h1>", 1)[1].split("<h2", 1)[0] if C.unit_articles(c) else h.split(f">Unit {k}:", 1)[1].split("<h2", 1)[0]
                     for v in c["modules"][k - 1]["videos"]: self.assertIn(v, seg)
                 ld = self.pages[f"{BASE}/learn/course/{c['id']}/{gd['slug']}/"]["ld"]
                 self.assertEqual(ld[0]["isPartOf"]["@type"], "Course")
                 self.assertTrue(ld[0]["video"])
 
     def test_without_quiz_and_guide(self):
-        files, sm, pages = build(None, guide=False)
-        for c in C.courses():
+        files, sm, pages = build_all(None, guide=False)
+        for c in ALL():
             h = files[f"learn/course/{c['id']}/index.html"]
             self.assertIn(PIL.qx("en", "q_soon"), h)
             for gd in C.guides(c): self.assertNotIn(f"learn/course/{c['id']}/{gd['slug']}/index.html", files)

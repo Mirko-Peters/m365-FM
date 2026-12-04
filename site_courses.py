@@ -42,6 +42,10 @@ UI = {
                    "Die Lernartikel erklären jede Lerneinheit ausführlich, mit Beispielen, Checklisten und Quellen. Die Videos jeder Einheit sind im Artikel eingebettet."),
     "guide_go": ("Read the article", "Zum Artikel"),
     "guide_units": ("Units {a} to {b}", "Lerneinheiten {a} bis {b}"),
+    "guide_unit": ("Unit {a}", "Lerneinheit {a}"),
+    "unit_art": ("Learning article", "Lernartikel"),
+    "prev": ("Previous unit", "Vorherige Einheit"),
+    "next": ("Next unit", "Nächste Einheit"),
     "unit_read": ("Read this unit in the article", "Diese Einheit im Lernartikel lesen"),
     "guide_en": ("in English", "auf Englisch"),
     "start": ("Start the course", "Kurs starten"),
@@ -139,13 +143,26 @@ def guide_url(BASE, c, gd):
     return f"{BASE}/learn/course/{c['id']}/{gd['slug']}/"
 
 
+def unit_articles(c):
+    """True, wenn jede Lerneinheit einen eigenen Lernartikel hat (alle Artikel decken genau eine Einheit ab, Mirko 04.12.2026)."""
+    gs = guides(c)
+    return bool(gs) and all(x["units"][0] == x["units"][1] for x in gs)
+
+
+def units_label(lang, gd):
+    a, b = gd["units"]
+    return t(lang, "guide_unit", a=a) if a == b else t(lang, "guide_units", a=a, b=b)
+
+
 def guide_of_unit(c, n):
     """Lernartikel, der Lerneinheit n behandelt (oder None)."""
     return next((x for x in guides(c) if x["units"][0] <= n <= x["units"][1]), None)
 
 
 def group_ids(c):
-    """Gruppen des Abschlusstests in Lernreihenfolge: Lernartikel, dann Lerneinheiten."""
+    """Gruppen des Abschlusstests in Lernreihenfolge: Lernartikel, dann Lerneinheiten. Hat jede Einheit ihren eigenen Artikel,
+    gehoeren dessen Fragen zur Gruppe der Einheit (keine eigenen Artikel-Gruppen)."""
+    if unit_articles(c): return [f"{c['id']}-m{i + 1}" for i in range(len(c["modules"]))]
     return [f"{c['id']}-g{k + 1}" for k in range(len(guides(c)))] + [f"{c['id']}-m{i + 1}" for i in range(len(c["modules"]))]
 
 
@@ -175,7 +192,7 @@ def quiz_doc():
 def quiz_groups(c, lang, BASE, guide_ok=()):
     """[{id, t, u, qs}] in Lernreihenfolge; Gruppen ohne Fragen fallen weg. u: Lernartikel bzw. Anker der Einheit auf der Kursseite.
     guide_ok: Slugs der Lernartikel, deren Seite gebaut wurde (sonst fallen ihre Fragen weg)."""
-    ng = len(guides(c))
+    ng = 0 if unit_articles(c) else len(guides(c))
     ql = "de" if lang == "de" else "en"
     d = ((quiz_doc().get("courses") or {}).get(c["id"]) or {}).get("groups") or {}
     out = []
@@ -186,7 +203,7 @@ def quiz_groups(c, lang, BASE, guide_ok=()):
         if i < ng:
             gd = guides(c)[i]
             if gd["slug"] not in guide_ok: continue
-            name, u = f'{t(lang, "guide")}: {t(lang, "guide_units", a=gd["units"][0], b=gd["units"][1])}', guide_url(BASE, c, gd)
+            name, u = f'{t(lang, "guide")}: {units_label(lang, gd)}', guide_url(BASE, c, gd)
         else:
             m = c["modules"][i - ng]
             name, u = f'{t(lang, "module", n=i - ng + 1)}: {m["title"][lang]}', course_url(BASE, c, lang) + f"#m{i - ng + 1}"
@@ -255,6 +272,14 @@ def _guide_doc(c, gd, BASE, cx, vli=None):
         vs = c["modules"][k - 1]["videos"]
         return m.group(1) + (f'<ul class="pl-vgrid cr-uvids">{"".join(vli(v) for v in vs)}</ul>' if vli and vs else "")
     body = UNIT_H2.sub(emb, body)
+    a = gd["units"][0]
+    if a == gd["units"][1] and a not in units and a <= len(c["modules"]):
+        # Artikel zu genau einer Einheit: Videos vor der ersten Zwischenueberschrift (nach Kurzantwort/Einleitung)
+        vs = c["modules"][a - 1]["videos"]
+        grid = f'<ul class="pl-vgrid cr-uvids">{"".join(vli(v) for v in vs)}</ul>' if vli and vs else ""
+        i = body.find("<h2")
+        body = (body[:i] + grid + body[i:]) if i >= 0 else body + grid
+        units[a] = ""
     miss = [k for k in range(gd["units"][0], gd["units"][1] + 1) if k not in units]
     if miss: print(f"Kurse: {gd['slug']}: keine Ueberschrift fuer Lerneinheit {miss}")
     words = len(re.sub(r"<[^>]+>", " ", body).split())
@@ -289,12 +314,17 @@ def build(g, posts, ents):
         for k, gd in enumerate(docs):
             d, gu = gd["d"], guide_url(BASE, c, gd["g"])
             a, z = gd["g"]["units"]
+            ul = units_label("en", gd["g"])
             crumbs = [(t("en", "learn"), f"{BASE}/learn/"), (title(c, "en"), course_url(BASE, c, "en")), (d["h1"], gu)]
             auth = PIL._author_html(d["author"], "en", cx, g.get("author_box")) if d["author"] else ""
-            nav = "".join(f'<a href="{guide_url(BASE, c, o["g"])}"><small>{esc(t("en", "guide"))}: {esc(t("en", "guide_units", a=o["g"]["units"][0], b=o["g"]["units"][1]))}</small><b>{esc(o["d"]["h1"])}</b></a>'
-                          for o in docs if o is not gd)
+            if unit_articles(c):   # vorherige / naechste Einheit
+                nb = [(t("en", "prev"), docs[k - 1]) if k > 0 else None, (t("en", "next"), docs[k + 1]) if k + 1 < len(docs) else None]
+                nav = "".join(f'<a href="{guide_url(BASE, c, o["g"])}"><small>{esc(lb)}: {esc(units_label("en", o["g"]))}</small><b>{esc(o["d"]["h1"])}</b></a>' for lb, o in filter(None, nb))
+            else:
+                nav = "".join(f'<a href="{guide_url(BASE, c, o["g"])}"><small>{esc(t("en", "guide"))}: {esc(units_label("en", o["g"]))}</small><b>{esc(o["d"]["h1"])}</b></a>'
+                              for o in docs if o is not gd)
             b = PIL._shell(g, "en", f'{PIL.CSS}{PV.CSS}{CSS}{_crumbs_html(crumbs)}<article class="pl-art"><h1>{esc(d["h1"])}</h1><p class="pl-meta">{esc(t("en", "guide"))} · '
-                           f'{esc(t("en", "guide_units", a=a, b=z))} · {gd["mins"]} {esc(PIL.tx("en", "min"))} · {esc(PIL.tx("en", "updated"))} <time datetime="{dt}">{dt}</time> · '
+                           f'{esc(ul)} · {gd["mins"]} {esc(PIL.tx("en", "min"))} · {esc(PIL.tx("en", "updated"))} <time datetime="{dt}">{dt}</time> · '
                            f'{esc(t("en", "part"))} <a href="{course_url(BASE, c, "en")}">{esc(title(c, "en"))}</a></p>'
                            f'{gd["body"]}</article><nav class="pl-step" aria-label="{esc(t("en", "course"))}"><a href="{course_url(BASE, c, "en")}" rel="up"><small>{esc(t("en", "back"))}</small><b>{esc(title(c, "en"))}</b></a>{nav}</nav>'
                            + (f'<section class="pl-author">{"" if g.get("author_box") else "<h2>" + esc(PIL.tx("en", "author")) + "</h2>"}{auth}</section>' if auth else "")
@@ -319,16 +349,18 @@ def build(g, posts, ents):
             crumbs = [(t(lang, "learn"), f"{BASE}{lp(lang)}/learn/"), (title(c, lang), cu)]
             hl = "" if lang == "en" else ' hreflang="en"'
             gcard = ""
-            if docs:
+            if docs and not unit_articles(c):
                 gcard = (f'<section class="pl-box"><h2>{esc(t(lang, "guides"))}</h2><p>{esc(t(lang, "guide_lead"))}</p><ul class="cr-guides">'
                          + "".join(f'<li><a class="cr-guide" href="{guide_url(BASE, c, x["g"])}"{hl}><b>{esc(x["d"]["h1"])}</b></a><span class="mut">'
-                                   f'{esc(t(lang, "guide_units", a=x["g"]["units"][0], b=x["g"]["units"][1]))} · {x["mins"]} {esc(PIL.tx(lang, "min"))}'
+                                   f'{esc(units_label(lang, x["g"]))} · {x["mins"]} {esc(PIL.tx(lang, "min"))}'
                                    f'{" · " + esc(t(lang, "guide_en")) if lang != "en" else ""}</span></li>' for x in docs) + "</ul></section>")
-            uref = {k: guide_url(BASE, c, x["g"]) + "#" + anc for x in docs for k, anc in x["units"].items()}
+            uref = {k: guide_url(BASE, c, x["g"]) + ("#" + anc if anc else "") for x in docs for k, anc in x["units"].items()}
+            utit = {k: x["d"]["h1"] for x in docs for k in x["units"]} if unit_articles(c) else {}
             mods = ""
             for i, m in enumerate(c["modules"]):
                 li = "".join(_video_li(v, lang, pages, r2, dims) for v in m["videos"])
-                rd = (f'<p class="cr-read"><a href="{uref[i + 1]}"{hl}>{esc(t(lang, "unit_read"))}{" (" + esc(t(lang, "guide_en")) + ")" if lang != "en" else ""} →</a></p>'
+                rl = f'{t(lang, "unit_art")}: {utit[i + 1]}' if i + 1 in utit else t(lang, "unit_read")
+                rd = (f'<p class="cr-read"><a href="{uref[i + 1]}"{hl}>{esc(rl)}{" (" + esc(t(lang, "guide_en")) + ")" if lang != "en" else ""} →</a></p>'
                       if i + 1 in uref else "")
                 mods += (f'<section class="cr-mod" id="m{i + 1}"><h2>{esc(t(lang, "module", n=i + 1))}: {esc(m["title"][lang])}</h2><p class="mut">{esc(m["text"][lang])}</p>'
                          f'<ul class="pl-vgrid">{li}</ul>{rd}</section>')

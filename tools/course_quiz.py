@@ -118,6 +118,12 @@ def video_text(vid, seo=None):
     return "\n\n".join(parts) if (tr or s) else ""
 
 
+def guide_group(c, k):
+    """Testgruppe des k-ten Lernartikels: eigene Gruppe, bei einem Artikel je Lerneinheit die Gruppe der Einheit."""
+    gd = CRS.guides(c)[k]
+    return f"{c['id']}-m{gd['units'][0]}" if CRS.unit_articles(c) else f"{c['id']}-g{k + 1}"
+
+
 def guide_text(gd):
     d = PIL.parse_file(CRS.guide_file(gd))
     if not d or not d["article"]: return ""
@@ -132,7 +138,7 @@ def sources(c, seo=None):
     out = []
     for k, gd in enumerate(CRS.guides(c)):
         g = guide_text(gd)
-        if g: out.append((f"guide:{gd['slug']}", f"{c['id']}-g{k + 1}", g, GUIDE_CAND, GUIDE_KEEP))
+        if g: out.append((f"guide:{gd['slug']}", guide_group(c, k), g, GUIDE_CAND, GUIDE_KEEP))
     for i, m in enumerate(c["modules"]):
         for v in m["videos"]:
             out.append((v, f"{c['id']}-m{i + 1}", video_text(v, seo), VIDEO_CAND, VIDEO_KEEP))
@@ -183,7 +189,7 @@ def assign_ids(doc, courses):
 
 def sources_light(c):
     """Wie sources(), aber ohne Texte (fuer IDs und die oeffentliche Datei)."""
-    out = [(f"guide:{gd['slug']}", f"{c['id']}-g{k + 1}") for k, gd in enumerate(CRS.guides(c))]
+    out = [(f"guide:{gd['slug']}", guide_group(c, k)) for k, gd in enumerate(CRS.guides(c))]
     return out + [(v, f"{c['id']}-m{i + 1}") for i, m in enumerate(c["modules"]) for v in m["videos"]]
 
 
