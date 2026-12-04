@@ -1,6 +1,6 @@
 ---
 title: "What Is Microsoft Forms? Features, Limits and How to Use It"
-summary: "What Microsoft Forms is, what you can build with it (surveys, quizzes, polls), how sharing and Excel responses work, and the official limits for forms, questions, responses and characters, per Microsoft Support."
+summary: "Microsoft Forms is the survey, quiz and poll builder in Microsoft 365. What you can build, how sharing and Excel responses work, and the official limits."
 status: approved
 publish: true
 author: mirko-p
@@ -17,8 +17,8 @@ keypoints:
   - "Above 50,000 responses, Forms no longer shows summary charts or individual responses, but you can still export to Excel."
   - "Sharing to specific people allows up to 100 names or groups, of which at most 20 can be groups."
 faq:
-  - q: "What is Microsoft Forms used for?"
-    a: "Microsoft Forms is used to create surveys, quizzes and polls, share them with a link, QR code or email, and see the responses as charts or in Excel. Typical uses are feedback forms, event registrations, internal polls and graded quizzes."
+  - q: "Can several people edit the same Microsoft Form?"
+    a: "Yes. Share the form for collaboration, or create it as a group form so it belongs to a Microsoft 365 group instead of one person. Group forms also stay with the team when the original owner leaves."
   - q: "Is Microsoft Forms free?"
     a: "Forms is included in Microsoft 365 business, enterprise and education plans and is also available with a personal Microsoft account. Personal accounts have much lower response limits: Microsoft Support lists 200 responses for free accounts and 1,000 for paid personal subscriptions."
   - q: "How many responses can a Microsoft Form collect?"
@@ -29,11 +29,11 @@ faq:
     a: "Yes. When you share a form you choose who can respond, for example anyone with the link, only people in your organization or specific people. Microsoft Support says the specific-people option accepts up to 100 names or groups, with a maximum of 20 groups."
 ---
 
-Microsoft Forms is the survey and quiz builder that is already part of Microsoft 365. You build a form in the browser, share it with a link, a QR code or an email, and every answer lands in one place where you can read it as charts or open it in Excel. No extra license, no add-in and no IT ticket is needed for most everyday uses.
+Microsoft Forms is the survey, quiz and poll builder that is already part of Microsoft 365. You build a form in the browser, share it with a link, a QR code or an email, and every answer lands in one place where you can read it as charts or open it in Excel. No extra license, no add-in and no IT ticket is needed for most everyday uses.
 
-This guide explains what Forms is, what you can build with it, how sharing and responses work, and the official limits that matter once a form becomes popular. The limits come from Microsoft's support page and are listed in the sources at the end.
+Below: what you can build, how sharing and responses work, and the official limits from Microsoft Support that matter once a form becomes popular.
 
-## What Microsoft Forms is
+## What is Microsoft Forms?
 
 Forms is a web app at forms.office.com with three main object types:
 
@@ -43,16 +43,16 @@ Forms is a web app at forms.office.com with three main object types:
 
 You sign in with your work or school account, or with a personal Microsoft account. The app is the same, but the limits differ (see below).
 
-## What you can build
+## What can you build with Microsoft Forms?
 
-A form is a list of questions. Common question types are choice, text, rating, date, ranking, Likert and Net Promoter Score, plus sections to group questions. Two features turn a simple form into something useful:
+Surveys, quizzes and polls, built from a list of questions. Common question types are choice, text, rating, date, ranking, Likert and Net Promoter Score, plus sections to group questions. Two features turn a simple form into something useful:
 
 - **Branching** sends respondents to different questions depending on their answer. A "No" can skip a whole section.
 - **Quiz settings** let you mark correct answers, assign points and show results to respondents after they submit.
 
 Themes and a logo or background image make the form look like your organization. Templates are a quick start when you need a standard feedback or registration form.
 
-## Sharing a form
+## How do you share a form?
 
 When you select **Collect responses**, you decide who can respond. The typical choices are:
 
@@ -64,13 +64,13 @@ Microsoft Support limits the specific-people list to 100 names or groups, of whi
 
 If you need several people to edit the form or see the results, share it for collaboration or create it as a group form, so it belongs to a Microsoft 365 group instead of one person.
 
-## Where the responses go
+## Where do Microsoft Forms responses go?
 
-The **Responses** tab shows a summary with a chart per question and lets you step through individual responses. **Open results in Excel** gives you every answer as a row, which is where most real analysis happens.
+Responses collect in the form itself and can be opened in Excel. The **Responses** tab shows a summary with a chart per question and lets you step through individual responses. **Open results in Excel** gives you every answer as a row, which is where most real analysis happens.
 
 For automation, Power Automate has a Forms trigger that runs when a new response is submitted. A common pattern is: new response, get the response details, then write a row to a SharePoint list, post a Teams message or start an approval. If you want Forms inside Teams, see [How to Create and Use Microsoft Forms in Teams](https://www.m365.fm/community/u/mirko-p/blog/use-microsoft-forms-in-teams-polls-surveys-quizzes/).
 
-## Microsoft Forms limits
+## What are the Microsoft Forms limits?
 
 These are the limits Microsoft Support publishes for work and school accounts. Check the source page before you plan a large survey, because limits can change.
 

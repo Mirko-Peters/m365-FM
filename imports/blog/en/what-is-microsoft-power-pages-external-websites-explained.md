@@ -1,6 +1,6 @@
 ---
 title: "What Is Microsoft Power Pages? External Websites Explained"
-summary: "What is Microsoft Power Pages? The successor of Power Apps portals explained: how it differs from Power Apps, its building blocks, capacity-based licensing, the security defaults to check, and when it's the right choice."
+summary: "Microsoft Power Pages is a low-code SaaS platform for external business websites on Dataverse, the successor of Power Apps portals. Licensing and security."
 status: approved
 publish: true
 author: mirko-p
@@ -21,8 +21,8 @@ faq:
     a: "Power Pages is a low-code software as a service platform for building, hosting and administering external-facing business websites. It's part of Power Platform, stores its data in Dataverse and replaced Power Apps portals."
   - q: "What's the difference between Power Apps and Power Pages?"
     a: "Power Apps is for internal users who sign in with their organization account and need a Power Apps license. Power Pages is for customers, partners and the public, who sign in with external identity providers or browse anonymously. It's licensed by monthly user capacity per website."
-  - q: "How is Power Pages licensed?"
-    a: "By authenticated users per website per month and anonymous users per website per month. You buy prepaid capacity packs (100 authenticated or 500 anonymous users per pack) or use the pay-as-you-go meters. A user who logs in several times in a month counts once."
+  - q: "How are Power Pages users counted?"
+    a: "Authenticated users are unique contacts who log in during a calendar month, and anonymous users are unique visitors (cookie ID) on anonymous pages. A user who logs in several times in a month counts once, and one who visits anonymously and signs in on the same UTC day counts as authenticated only."
   - q: "Do internal users need a Power Pages license?"
     a: "Not if they have the right license in the same tenant. Power Apps per app users get one Power Pages website in the environment where the per app capacity is assigned. Power Apps per user users get unlimited websites, and so do Dynamics 365 enterprise users if the site maps to the licensed Dynamics 365 app and environment. They must sign in with their Entra ID through the built-in Microsoft Entra provider to be recognized."
   - q: "Is a new Power Pages site public?"
@@ -33,7 +33,7 @@ What is Microsoft Power Pages? It's Microsoft's low-code platform for websites t
 
 The site works directly on your Dataverse data. That is its biggest strength, and one wrong table permission can expose your CRM data to the internet.
 
-## What Is Microsoft Power Pages, in practice?
+## How does Microsoft Power Pages work?
 
 A Power Pages site lives in a Power Platform environment. Its forms and lists read and write Dataverse tables directly. A customer's support request lands in the same table your service team uses, and Power Automate can pick it up from there.
 
@@ -58,7 +58,7 @@ Both use Dataverse. The audience is the deciding difference.
 
 The two overlap for internal users. Power Apps per app covers one website in the environment holding the per app capacity. Power Apps per user and Dynamics 365 enterprise cover unlimited websites (for Dynamics 365, only sites mapped to the licensed app and its environment), and those users don't count against Power Pages capacity. The catch: they must sign in with their Entra ID through the built-in Microsoft Entra provider. Their license must also be in the same tenant as the site.
 
-## The building blocks
+## What are the building blocks of a Power Pages site?
 
 **Design studio.** The maker tool has five workspaces: Pages (content, forms, lists), Styling (themes and branding), Data (Dataverse tables, forms and views), Set up (identity providers, permissions, go-live settings) and Security (monitoring and protection of the site).
 
@@ -80,9 +80,9 @@ A table permission without a web role can't be saved, so every grant is tied to 
 
 **Identity providers.** Built in are Microsoft, LinkedIn, Facebook, Google and Twitter accounts. You can add SAML 2.0, OpenID Connect and WS-Federation providers. For customer sign-in at scale, [Microsoft Entra External ID](https://www.m365.fm/community/u/mirko-p/blog/entra-external-id-b2b-b2c-and-pricing-explained/) is the obvious match. The protocol basics are in [What Is OpenID Connect?](https://www.m365.fm/community/u/mirko-p/blog/what-is-openid-connect-microsoft-entra-sign-in-explained/).
 
-## Licensing: capacity, not seats
+## How much does Power Pages cost?
 
-Power Pages licensing is capacity based, per website per month, with two user types:
+Power Pages is licensed by capacity, not seats, per website per month. At tier 1 commercial list price, a pack of 100 authenticated users costs $200 and a pack of 500 anonymous users $75 per month, or you use the pay-as-you-go meters:
 
 | | Authenticated users | Anonymous users |
 |---|---|---|
@@ -96,7 +96,7 @@ Higher tiers lower the per-pack price at 100 and 1,000 authenticated packs, or 2
 
 My recommendation: size by active users per month, not by registered users. Unsure about traffic? Start on pay-as-you-go, then switch to packs.
 
-## Security basics before go-live
+## What should you check before a Power Pages site goes live?
 
 - **Visibility.** All new sites are private. Only makers, up to 50 organization users they invite, and system administrators can see them. Making a site public is an admin decision, and tenant admins can block it for non-production sites.
 - **WAF.** The Web Application Firewall only works on production sites. It's on by default when you convert a trial to production, but admins can opt out. Check it in the Power Platform admin center under **Performance & protection** > **Enable Web Application Firewall**.
@@ -105,7 +105,7 @@ My recommendation: size by active users per month, not by registered users. Unsu
 
 My rule of thumb: Global access plus the Anonymous Users role is the most dangerous combination in Power Pages. Use it only for reference data you would publish on a public website anyway.
 
-## When to choose Power Pages
+## When should you use Power Pages?
 
 Choose it when external users need to work with Dataverse data: case portals, partner onboarding, applications, registrations, supplier updates. It fits best if your organization already runs Dynamics 365 or model-driven apps on Dataverse.
 

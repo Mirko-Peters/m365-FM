@@ -1,6 +1,6 @@
 ---
-title: "Microsoft 365 Service Health Explained: Incidents, Advisories and Alerts"
-summary: "How to check Microsoft 365 service health: where to find it, who can see it, the difference between incidents and advisories, every status Microsoft uses, email alerts, issue history and when to use Message center instead."
+title: "Microsoft 365 Service Health: Incidents, Advisories and Alerts"
+summary: "Microsoft 365 service health shows known problems with Teams, Exchange and more. Find it in the admin center under Health > Service health, and set up alerts."
 status: approved
 publish: true
 author: mirko-p
@@ -17,29 +17,29 @@ keypoints:
   - "Email notifications go to up to two addresses per admin, for all issues or for a single issue you follow."
   - "Planned maintenance is not shown in Service health. It is announced in Message center."
 faq:
-  - q: "How do I check Microsoft 365 service health?"
-    a: "Sign in to the Microsoft 365 admin center at admin.microsoft.com and go to Health > Service health, or select the Service health card on the Home dashboard. The Overview tab lists every service, its health state and any active incidents or advisories."
-  - q: "What is the difference between an incident and an advisory?"
-    a: "According to Microsoft Learn, an advisory means Microsoft is aware of a problem that affects some users while the service is still available, often with a workaround. An incident is a critical issue where the service or a major function is unavailable, for example users can't send mail or sign in."
+  - q: "Does Service health show planned maintenance?"
+    a: "No. Planned maintenance and upcoming changes are announced in Message center, mainly in the Plan for change category. Service health is about what is broken now."
+  - q: "Can I see past Microsoft 365 incidents?"
+    a: "Yes. The Issue history tab shows resolved issues from the last 7 or 30 days. Once a post-incident report is published, the issue status shows it, with root cause and next steps."
   - q: "Who can see Microsoft 365 service health?"
     a: "Admins can view it in the Microsoft 365 admin center. Microsoft Learn notes that people with the Service Support admin and Helpdesk admin roles can view service health, so you don't need to give Global Administrator rights to helpdesk staff."
-  - q: "Can I get email alerts for Microsoft 365 outages?"
-    a: "Yes. On the Service health page select Customize > Email, turn on notifications and choose up to two email addresses, incidents or advisories, and the services you care about. You can also follow a single issue with Manage notifications for this issue."
+  - q: "What does Extended recovery mean in Service health?"
+    a: "Microsoft is rolling out the fix to most users, but it takes time to reach all systems, or a temporary fix is in place. Service restored follows once the underlying problem is resolved."
   - q: "What if I can't sign in to the admin center during an outage?"
     a: "Microsoft Learn points to the public service status page for issues that prevent sign-in to your tenant, and to the @MSFT365status account on X for information on certain events."
 ---
 
-It is Tuesday morning, Teams won't load for your whole floor and nobody knows whose fault it is. Is it your network, a bad update or Microsoft? Microsoft 365 Service health exists to answer exactly that question within a minute, before anyone opens a support ticket or starts rebooting laptops.
+Microsoft 365 Service health is the page in the Microsoft 365 admin center (Health > Service health) that shows whether Microsoft already knows about a problem with Teams, Exchange Online, SharePoint and other services. When Teams won't load for your whole floor, it answers the question "is it our network or Microsoft?" within a minute, before anyone opens a ticket or starts rebooting laptops.
 
-This guide explains where to find Service health, what the different issue types and statuses mean, how to get alerts, and when you should look at Message center instead. Everything here follows the Microsoft Learn article on checking service health, linked at the end.
+Everything here follows the Microsoft Learn article on checking service health, linked at the end.
 
-## What Service health is
+## What is Microsoft 365 Service health?
 
 Service health is a page in the Microsoft 365 admin center that shows the current state of Microsoft's cloud services for your tenant: Exchange Online, Microsoft Teams, SharePoint, OneDrive, Office on the web, Dynamics 365 and more. If Microsoft knows about a problem and is working on it, you see it here, together with a running log of updates.
 
 The point is speed. If the issue is already listed, you know it is not your configuration, you can tell users what is happening and you can stop troubleshooting something you cannot fix.
 
-## Where to find it and who can see it
+## How do you check Microsoft 365 service health?
 
 1. Sign in to the Microsoft 365 admin center at admin.microsoft.com with an admin account.
 2. In the left navigation, go to **Health** > **Service health**. Alternatively, select the **Service health** card on the Home dashboard.
@@ -56,7 +56,7 @@ You don't need Global Administrator rights. Microsoft Learn notes that people wi
 
 Select an issue title to open its details: ID, last update, estimated start time, affected services, issue type, origin, status, user impact and the full feed of updates.
 
-## Incidents and advisories
+## What is the difference between an incident and an advisory?
 
 Microsoft uses two levels of bad news:
 
@@ -79,7 +79,7 @@ Each issue carries a status that tells you where Microsoft is in the process:
 | False positive | The service is healthy, or the cause was outside the service. |
 | Post-incident report published | A report with root cause and next steps is available for the issue. |
 
-## Get alerts instead of refreshing the page
+## How do you get service health email alerts?
 
 Nobody should stare at a dashboard all day. On the Service health page, select **Customize** > **Email**, turn on **Send me email notifications about service health**, and choose:
 

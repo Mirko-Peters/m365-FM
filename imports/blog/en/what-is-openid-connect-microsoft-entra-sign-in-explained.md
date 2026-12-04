@@ -1,6 +1,6 @@
 ---
 title: "What Is OpenID Connect? Microsoft Entra Sign-In Explained"
-summary: "What is OpenID Connect? How OIDC adds sign-in on top of OAuth 2.0, ID token vs access token, the flows Microsoft Entra ID recommends, the discovery document and the mistakes app developers and admins should avoid."
+summary: "OpenID Connect (OIDC) adds sign-in on top of OAuth 2.0. How it works with Microsoft Entra ID: ID token vs access token, recommended flows and common mistakes."
 status: approved
 publish: true
 author: mirko-p
@@ -20,8 +20,8 @@ keypoints:
 faq:
   - q: "What is OpenID Connect in simple terms?"
     a: "OpenID Connect (OIDC) is an identity layer on top of OAuth 2.0. When an app shows a Sign in with Microsoft button, it sends the user to Microsoft Entra ID, which checks the credentials and returns a signed ID token that tells the app who the user is. The app never sees the password."
-  - q: "What is the difference between an ID token and an access token?"
-    a: "The ID token is proof of authentication and is read by the client app that requested sign-in. The access token is proof of authorization and is meant for the API it was issued to, named in its aud claim. Microsoft says not to call APIs with ID tokens, and clients should treat access tokens as opaque."
+  - q: "Can I call an API with an ID token?"
+    a: "No. The ID token proves authentication and is meant for the client app that requested sign-in; it grants nothing. Send access tokens to APIs, and have the API check aud, scopes and roles. Clients should treat access tokens as opaque strings."
   - q: "Which OIDC flow should I use with Microsoft Entra ID?"
     a: "For SPAs, server web apps and desktop or mobile apps, Microsoft recommends the authorization code flow with PKCE. PKCE is required for SPAs and recommended for all other app types. Microsoft recommends against the implicit flow, partly because its silent sign-in breaks in browsers that block third-party cookies."
   - q: "Where is the OpenID Connect discovery document for Entra ID?"
@@ -30,7 +30,7 @@ faq:
     a: "No. OIDC signs in a user. A daemon or service with no user present should use the OAuth 2.0 client credentials flow with application permissions and the .default scope. That flow returns an access token only."
 ---
 
-What is OpenID Connect? It is the protocol behind almost every Sign in with Microsoft button. Microsoft Learn describes it as an extension of OAuth 2.0 that adds authentication: the app hands sign-in to Microsoft Entra ID and receives a signed ID token that says who the user is. The app never sees the password, and MFA and Conditional Access run on Microsoft's side.
+OpenID Connect (OIDC) is the sign-in protocol behind almost every Sign in with Microsoft button. Microsoft Learn describes it as an extension of OAuth 2.0 that adds authentication: the app hands sign-in to Microsoft Entra ID and receives a signed ID token that says who the user is. The app never sees the password, and MFA and Conditional Access run on Microsoft's side.
 
 If you build apps, OIDC decides how you sign users in and which token you trust. If you run Entra, it decides what you check in an app registration. Most problems I see come from three things: the wrong token, the wrong flow, or hardcoded keys.
 
@@ -41,6 +41,8 @@ OAuth 2.0 answers one question: what may this app do on the user's behalf? It pr
 OpenID Connect standardizes the missing part. The app adds the `openid` scope to its request, which shows up on the consent page as the Sign you in permission, and the identity provider returns an ID token next to, or instead of, the access token. OIDC also standardizes discovery, the `profile` and `email` scopes, a UserInfo endpoint and sign-out. Because Microsoft 365 and many third-party apps all hand sign-in to the same Entra ID session, the user signs in once. That is [single sign-on](https://www.m365.fm/entity/single-sign-on/).
 
 ## ID token vs access token
+
+The ID token tells the client app who signed in. The access token lets the app call the API named in its `aud` claim, and only that API reads it.
 
 In code reviews, mixing these two up is the OIDC bug I see most.
 
@@ -55,9 +57,9 @@ In code reviews, mixing these two up is the OIDC bug I see most.
 
 An access token for Microsoft Graph is Graph's business. Your web app only needs the ID token to know who signed in. For lifetimes and the token lifetime policy, see [Entra ID SAML vs OIDC and token lifetime policies](https://www.m365.fm/community/u/mirko-p/blog/entra-id-saml-vs-oidc-and-token-lifetime-policies/).
 
-## What happens when a user clicks sign in
+## How does OpenID Connect sign-in work?
 
-With the recommended authorization code flow, a sign-in looks like this:
+In the recommended authorization code flow, the app sends the user to Entra ID, gets a short-lived authorization code back and exchanges it for the ID token. Step by step:
 
 1. The app redirects the browser to the `/oauth2/v2.0/authorize` endpoint with its client ID, a registered redirect URI, `scope=openid` (plus any API scopes), a random `state` and `nonce` (MSAL and middleware set these for you) and a PKCE `code_challenge`.
 2. The user signs in on Microsoft's page. MFA and Conditional Access are evaluated there.
@@ -82,7 +84,7 @@ The `{tenant}` value is also your audience decision:
 
 Key rollover is where hand-built integrations break. There is no set or guaranteed time between key rolls, and keys can be rolled immediately in an emergency. An app with a hardcoded key stops accepting sign-ins the day the key changes. Read keys from the `jwks_uri` and let the library cache and refresh them.
 
-## Mistakes I see in real apps
+## Common OpenID Connect mistakes in real apps
 
 - **Using the ID token as an API key.** It proves identity and grants nothing. Send access tokens to APIs, and have the API check `aud`, scopes and roles.
 - **Identifying users by email.** `preferred_username` is mutable and can't be used for authorization, and `email` isn't guaranteed to be correct. Use `oid` (same across apps in a tenant) or `sub` (unique per app), together with `tid`.
@@ -92,7 +94,7 @@ Key rollover is where hand-built integrations break. There is no set or guarante
 
 My recommendation: don't write protocol code at all. Use MSAL for token acquisition, caching and refresh, and your web framework's Entra ID middleware for ID token validation and signing key refresh. ADAL has ended support, so any app still on it needs to move to MSAL.
 
-## What admins should check
+## What should admins check in the app registration?
 
 Admins rarely touch the protocol, but they own the [app registration](https://www.m365.fm/entity/app-registration/). My review checklist:
 

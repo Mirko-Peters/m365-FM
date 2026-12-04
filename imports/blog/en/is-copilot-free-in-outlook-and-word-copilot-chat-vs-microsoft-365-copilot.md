@@ -1,6 +1,6 @@
 ---
-title: "Is Copilot Free in Outlook and Word? Copilot Chat vs Microsoft 365 Copilot"
-summary: "What you get without a Copilot license in Outlook, Word, Excel and Teams: Copilot Chat (Basic), Microsoft 365 Copilot (Basic) and the paid Premium experience compared, how data access works, and six things admins should check first."
+title: "Is Copilot Free in Outlook and Word? Chat vs Microsoft 365 Copilot"
+summary: "Is Copilot free in Outlook and Word? Partly: Copilot Chat and in-app help come with eligible Microsoft 365 licenses, but automatic answers from your work data need the paid add-on."
 status: approved
 publish: true
 author: mirko-p
@@ -17,23 +17,27 @@ keypoints:
   - "The paid Microsoft 365 Copilot (Premium) experience grounds answers in work data automatically through Microsoft Graph and Work IQ."
   - "Users signed in with Microsoft Entra accounts get Enterprise Data Protection in all three experiences."
 faq:
-  - q: "Is Microsoft Copilot free in Outlook and Word?"
-    a: "Partly. Copilot Chat (Basic) is included with eligible Microsoft 365 licenses at no extra cost and is available in Outlook and Teams. Microsoft Learn also describes a Microsoft 365 Copilot (Basic) experience for users without the add-on license that offers Copilot capabilities inside Word, Excel, PowerPoint and OneNote, subject to fair use limits. The full experience that uses all your work data automatically needs the paid add-on license."
+  - q: "How do users know which Copilot experience they have?"
+    a: "In Word, Excel, PowerPoint, OneNote and the Copilot app, an in-product label shows users which experience they have. When they are signed in with their work account, they also see a Work label and a green shield."
   - q: "Can free Copilot Chat read my emails and files?"
     a: "Not on its own. Microsoft Learn says Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users don't have access to Microsoft Graph. Work content is used only when you upload a file, work with content you have open in Outlook or Teams, or use a pay-as-you-go agent with access to organizational content."
   - q: "What does the paid Microsoft 365 Copilot license add?"
     a: "The Premium experience grounds answers in web and work data automatically through Microsoft Graph and Work IQ, gives the full Copilot experience in Word, Excel, PowerPoint and OneNote, includes agents that use work data and adds advanced management controls and analytics for admins."
   - q: "Is my company data protected when I use Copilot Chat?"
     a: "When users sign in with their Microsoft Entra work account, Copilot Chat (Basic), Microsoft 365 Copilot (Basic) and Premium are covered by Enterprise Data Protection. Microsoft Learn says prompts and responses are then protected by the same contractual terms as email in Exchange and files in SharePoint."
-  - q: "Which licenses are eligible for the Microsoft 365 Copilot add-on?"
-    a: "Microsoft Learn lists, among others, Microsoft 365 E3 and E5, Business Basic, Standard and Premium, Office 365 E1, E3 and E5, and several Exchange, SharePoint and Teams plans. Microsoft 365 E7 includes Copilot, and Microsoft Copilot Business is an add-on for organizations with up to 300 users."
+  - q: "Should admins block the Copilot Chat URL to stop personal accounts?"
+    a: "No. Microsoft advises against blocking the URL to stop personal accounts and recommends tenant restrictions instead. Make sure proxies, firewalls, Conditional Access and tenant restrictions don't block *.cloud.microsoft."
 ---
 
-"Copilot is now free" sounds simple, but in Microsoft 365 the answer depends on which Copilot you mean. There are three experiences with different data access: Copilot Chat (Basic), Microsoft 365 Copilot (Basic) and the paid Microsoft 365 Copilot (Premium). This article explains what each one can do in Outlook, Word and the other apps, how they use your data, and what admins should lock down before users start.
+Is Copilot free in Outlook and Word? Partly. Copilot Chat (Basic) is included with eligible Microsoft 365 licenses and works in Outlook, and Microsoft 365 Copilot (Basic) gives users without the add-on Copilot features inside Word. The experience that answers from all your work data through Microsoft Graph is the paid Microsoft 365 Copilot (Premium).
+
+Below: what each of the three experiences can do, how they use your data, and what admins should lock down before users start.
 
 The licensing details below follow Microsoft Learn's Copilot overview and license options pages as of December 2026, linked at the end. Licensing changes often, so check those pages before you buy or assign licenses.
 
-## The three Copilot experiences at a glance
+## What is free and what is paid in Copilot?
+
+Web-grounded chat and Enterprise Data Protection come with all three experiences. Automatic access to work data needs the Premium add-on.
 
 | | Copilot Chat (Basic) | Microsoft 365 Copilot (Basic) | Microsoft 365 Copilot (Premium) |
 |---|---|---|---|
@@ -46,15 +50,15 @@ The licensing details below follow Microsoft Learn's Copilot overview and licens
 
 Some features in all three are subject to fair use limits. In Word, Excel, PowerPoint, OneNote and the Copilot app, an in-product label shows users which experience they have.
 
-## Copilot in Outlook
+## Is Copilot free in Outlook?
 
-Copilot Chat is available in Outlook and Teams. In those apps it is aware of the content you have open, so you can open a long thread and ask it to summarize the decisions and open questions, or draft a reply in a more formal or shorter tone, without copying the text into a prompt.
+Yes, as Copilot Chat. It is available in Outlook and Teams. In those apps it is aware of the content you have open, so you can open a long thread and ask it to summarize the decisions and open questions, or draft a reply in a more formal or shorter tone, without copying the text into a prompt.
 
 What it does not do without the add-on is search your whole mailbox on its own. Questions like "what did the supplier promise last month" across all your mail need Microsoft Graph, and that is part of the Premium experience.
 
-## Copilot in Word
+## Is Copilot free in Word?
 
-With Microsoft 365 Copilot (Basic), users without the add-on license get Copilot capabilities inside Word, Excel, PowerPoint and OneNote, for example drafting, rewriting or summarizing the document in front of them. Microsoft notes that it does not include full chat integration. With Copilot Chat you can also upload a file into the prompt and work with it.
+Partly. With Microsoft 365 Copilot (Basic), users without the add-on license get Copilot capabilities inside Word, Excel, PowerPoint and OneNote, for example drafting, rewriting or summarizing the document in front of them. Microsoft notes that it does not include full chat integration. With Copilot Chat you can also upload a file into the prompt and work with it.
 
 The paid experience adds automatic grounding: Copilot can pull in a project plan from OneDrive or notes from SharePoint because it reaches your work data through Microsoft Graph and Work IQ.
 
@@ -66,7 +70,7 @@ The paid experience adds automatic grounding: Copilot can pull in a project plan
 
 Microsoft has renamed the Microsoft 365 Copilot Chat app to Microsoft Copilot Chat and is moving it to copilot.cloud.microsoft. Make sure proxies, firewalls, Conditional Access and tenant restrictions don't block *.cloud.microsoft. Microsoft advises against blocking the URL to stop personal accounts and recommends tenant restrictions instead.
 
-## How Copilot uses your data
+## How does Copilot use your data?
 
 All three experiences respect user permissions: Copilot can only work with content the signed-in user can open. When users sign in with their Microsoft Entra account, **Enterprise Data Protection** applies, which Microsoft Learn describes as the same contractual terms that cover email in Exchange and files in SharePoint. Tell users to sign in with their work account, not a personal Microsoft account. The work experience shows a "Work" label and a green shield.
 
@@ -83,7 +87,7 @@ This checklist is our recommendation, based on the controls Microsoft provides.
 5. **Decide on pay-as-you-go agents.** Copilot Chat users can reach work data through pay-as-you-go agents, so decide who may use them and set a budget.
 6. **Publish a short usage policy**: what users may ask Copilot to do, when output must be reviewed and what may be shared outside the company.
 
-## Which licenses can add Copilot
+## Which licenses can add Microsoft 365 Copilot?
 
 Microsoft Learn lists the eligible prerequisite plans for the add-on. Among them are Microsoft 365 E3 and E5, Business Basic, Standard and Premium, Apps for business and enterprise, F1 and F3, Office 365 E1, E3, E5 and F3, Teams Enterprise and Essentials, Exchange Online Plan 1 and 2 and Kiosk, and SharePoint and OneDrive plans. **Microsoft 365 E7 includes Copilot.** For organizations with up to 300 users, **Microsoft Copilot Business** is an add-on for eligible Business plans with an annual commitment.
 
