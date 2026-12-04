@@ -30,3 +30,6 @@ einen eigenen Vorbereitungskurs mit **mindestens 20 Lerneinheiten** (je 2-3 Vide
 | copilot-productivity-professional | PLTvgVVLIoRnc | 7c21ff20-efc3-11f1-b1be-550ffbcf5b25 | Completion 7c21d810-efc3-11f1-b1be-550ffbcf5b25 |
 | m365-administration-professional | PLPAefYcfc51k | db9ba611-efc6-11f1-a203-e189e00bfc84 | Completion db9ba610-efc6-11f1-a203-e189e00bfc84 |
 | power-platform-advanced | PLFzLS1lYP9uw | 00151551-efca-11f1-9c71-e57d6d460e75 | Completion 00151550-efca-11f1-9c71-e57d6d460e75 |
+| ai-agent-engineering-professional | PLPMCiKptJcew | e8881260-efca-11f1-b304-df6a044b1d6e | Completion e887eb50-efca-11f1-b304-df6a044b1d6e |
+| ai-transformation-leader | PLFr3WefRC-gA | 15e5bae0-efcc-11f1-8f6f-17f18921336f | Completion 15e593d0-efcc-11f1-8f6f-17f18921336f |
+| power-platform-foundations | PLUcGdcjAi6Nc | b92b1011-efcc-11f1-b56c-99c288806efa | Completion b92b1010-efcc-11f1-b56c-99c288806efa |
