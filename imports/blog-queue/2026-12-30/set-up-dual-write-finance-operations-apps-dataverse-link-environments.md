@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-30
 topics: [dual-write, dynamics-365, dataverse]
+video: _mJwG2OcARk
+video_title: "Dynamics 365 Dual-write: Sync F&O and Dataverse in Real Time"
+video_date: 2026-10-16
 keypoints:
   - "Dual-write is near-real-time, bidirectional integration. Any data change in finance and operations apps writes to Dataverse and any change in Dataverse writes back."
   - "Complete the Power Platform integration for a new or existing Dataverse instance first, then in Lifecycle Services use Dual-write application, Configure, and Link to Power Platform environment."
