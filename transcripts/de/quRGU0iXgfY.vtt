@@ -1,0 +1,946 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.160
+Azure Machine Learning ist eine Werkstatt, kein Roboter.
+
+00:00:02.580 --> 00:00:05.420
+Die meisten Leute hören Machine Learning und denken an einen Laborkittel und einen Doktortitel,
+
+00:00:05.540 --> 00:00:06.860
+weshalb sie sich gar nicht erst damit befassen.
+
+00:00:07.340 --> 00:00:10.200
+Microsoft hat die komplexe Aufgabe, Daten in Vorhersagen zu verwandeln,
+
+00:00:10.280 --> 00:00:12.580
+in einen Dienst verpackt, den auch Anfänger tatsächlich nutzen können,
+
+00:00:12.980 --> 00:00:13.480
+den...
+
+00:00:13.480 --> 00:00:16.560
+Der Name klingt, als würde man ein Gehirn bauen, aber die Realität ist unspektakulärer.
+
+00:00:16.900 --> 00:00:20.020
+Sie mieten eine Maschine, geben Daten ein und die Plattform erledigt den Rest.
+
+00:00:20.700 --> 00:00:22.780
+Willkommen zum M365FM-Podcast,
+
+00:00:23.380 --> 00:00:26.520
+wo wir Menschen, Ideen und Technologien erkunden, die die Zukunft der Arbeit gestalten.
+
+00:00:27.380 --> 00:00:29.580
+Heute nehmen wir Azure Machine Learning Stück für Stück auseinander
+
+00:00:29.580 --> 00:00:32.780
+und Sie werden sehen, warum die Plattform selbst keine zusätzlichen Kosten verursacht.
+
+00:00:33.980 --> 00:00:37.600
+Was Machine Learning wirklich ist, es ist ein Programm, das Muster und Beispiele findet,
+
+00:00:37.700 --> 00:00:40.020
+anstatt Regeln zu befolgen, die jemand von Hand geschrieben hat.
+
+00:00:40.780 --> 00:00:41.520
+Das ist das ganze Prinzip.
+
+00:00:42.420 --> 00:00:44.160
+Traditionelle Software funktioniert wie erwartet,
+
+00:00:44.540 --> 00:00:47.260
+da ein Entwickler die Regeln festlegt und der Computer sie exakt befolgt,
+
+00:00:47.320 --> 00:00:50.880
+aber Machine Learning dreht den Spieß um, indem es die Regeln aus den gezeigten Daten ableitet.
+
+00:00:52.100 --> 00:00:54.440
+Nehmen wir an, Sie möchten wissen, welche Kunden Ihr Abonnement kündigen werden.
+
+00:00:55.260 --> 00:00:58.340
+Sie schreiben keine Regel für jeden denkbaren Grund, warum jemand kündigen könnte, das ist unmöglich.
+
+00:00:58.340 --> 00:01:01.800
+Stattdessen füttern Sie das Modell mit hunderten vergangenen Beispielen,
+
+00:01:01.860 --> 00:01:03.560
+von Kunden, die blieben und solchen, die gingen.
+
+00:01:03.900 --> 00:01:05.580
+Und es lernt von selbst, was Sie unterscheidet.
+
+00:01:06.480 --> 00:01:08.660
+Jedes Machine Learning Projekt benötigt dieselben drei Dinge,
+
+00:01:08.900 --> 00:01:11.300
+Beispiele zum Lernen, eine klare Frage, die beantwortet werden soll,
+
+00:01:11.480 --> 00:01:13.160
+und Rechenleistung für die mathematischen Berechnungen.
+
+00:01:13.760 --> 00:01:16.900
+Fehlt eines davon, funktioniert nichts, egal wie clever das Werkzeug auch aussieht.
+
+00:01:17.380 --> 00:01:20.560
+Fast jeder Arbeitsplatz verfügt über ein Datenwerk, der eine echte Frage beantworten könnte.
+
+00:01:20.560 --> 00:01:23.920
+Das meiste davon wird nie genutzt, weil es immer so aussah, als wäre die Umwandlung
+
+00:01:23.920 --> 00:01:27.300
+roher Zahlen, in eine echte Antwort, eine Aufgabe für jemanden mit einem anderen Abschluss
+
+00:01:27.300 --> 00:01:28.060
+und einem größeren Budget.
+
+00:01:28.500 --> 00:01:29.440
+Die Daten sind nicht das Problem.
+
+00:01:29.720 --> 00:01:31.320
+Das Problem ist, dass einem Ort fehlt ein Indie-Arbeit-Editing.
+
+00:01:31.620 --> 00:01:34.400
+Das Wort Lernen ist deshalb passend, weil das Modell sich tatsächlich selbst anpasst.
+
+00:01:34.600 --> 00:01:37.700
+Es beginnt mit einer groben Schätzung, prüft anhand der Beispiele, wie falsch diese ist
+
+00:01:37.700 --> 00:01:39.740
+und korrigiert seine Werte, bis die Vorhersagen stimmen.
+
+00:01:40.160 --> 00:01:41.160
+Daran ist nichts bewusst.
+
+00:01:41.620 --> 00:01:42.440
+Und nichts magisch.
+
+00:01:43.140 --> 00:01:45.020
+Es ist Arithmetik, die ein paar Millionen Mal wiederholt wird.
+
+00:01:45.660 --> 00:01:48.780
+Das ist das Konzept in seiner einfachsten Form und es lohnt sich, daran festzuhalten.
+
+00:01:48.780 --> 00:01:51.280
+Denn das Tool, das wir uns gleich ansehen, ändert nichts daran.
+
+00:01:51.980 --> 00:01:54.340
+Azure Machine Learning macht die Umsetzung lediglich einfacher.
+
+00:01:54.980 --> 00:01:58.380
+Das Interessante ist, wie es das tut und am Ende werden Sie eine Handvoll Komponenten
+
+00:01:58.380 --> 00:02:01.200
+wiedererkennen, was Machine Learning tatsächlich bewirkt.
+
+00:02:01.820 --> 00:02:04.500
+Azure Machine Learning ist ein Cloud-Dienst, der dazu entwickelt wurde, das gesamte Machine
+
+00:02:04.500 --> 00:02:05.940
+Learning-Projekt von Anfang bis Ende auszuführen.
+
+00:02:06.500 --> 00:02:09.460
+Microsoft beschreibt ihn als einen Dienst, der den Projektlebenszyklus beschleunigt und
+
+00:02:09.460 --> 00:02:09.760
+verwaltet.
+
+00:02:10.120 --> 00:02:13.320
+Das ist eine förmliche Art zu sagen, dass er alles übernimmt vom Training eines Modells bis
+
+00:02:13.320 --> 00:02:14.520
+hin zu dessen Ausführungen live betrieb.
+
+00:02:15.060 --> 00:02:18.420
+Es ist kein Roboter, der künstliche Intelligenz für Sie erledigt und es ist auch keine einzelne
+
+00:02:18.420 --> 00:02:19.280
+App, die Sie installieren.
+
+00:02:19.640 --> 00:02:20.600
+Es ist eine verwaltete Werkstatt.
+
+00:02:20.940 --> 00:02:24.060
+Verwaltet bedeutet, dass die Plattform sich im Hintergrund um Speicher, Paketierung, Passwörter
+
+00:02:24.060 --> 00:02:26.520
+und Überwachung kümmert, damit Sie Ihre Zeit für die eigentliche Fragestellung statt
+
+00:02:26.520 --> 00:02:27.600
+für die Infrastruktur nutzen können.
+
+00:02:28.000 --> 00:02:31.060
+Sie können darin ein Modell von Grund auf neu erstellen oder eines importieren, das
+
+00:02:31.060 --> 00:02:33.940
+Sie bereits mit einem freien Framework wie PyChurch, TensorFlow oder SecondLearn entwickelt
+
+00:02:33.940 --> 00:02:34.160
+haben.
+
+00:02:34.920 --> 00:02:38.080
+Zudem unterstützt es auch XGBoost, LightGBM, Air und .NET.
+
+00:02:39.060 --> 00:02:40.820
+Alles, was Ihr Team bereits kennt, funktioniert weiterhin.
+
+00:02:41.280 --> 00:02:44.620
+Es gibt vier Türen zum selben Raum und sie führen alle zum gleichen Arbeitsbereich.
+
+00:02:45.300 --> 00:02:48.100
+Das Studio ist eine Website, es muss also nichts installiert werden und dort fangen die meisten
+
+00:02:48.100 --> 00:02:48.720
+Anfänger an.
+
+00:02:49.480 --> 00:02:52.560
+Das Python Software Development Kit und das Befehl Siren Tool sind für alle gedacht,
+
+00:02:52.620 --> 00:02:56.180
+die lieber programmieren, während eine Visual Studio Code Erweiterung den Mittelweg abdeckt.
+
+00:02:56.900 --> 00:02:58.760
+Keine dieser Türen ändert, was sich darunter befindet.
+
+00:02:58.880 --> 00:02:59.620
+Genau das ist der Punkt.
+
+00:03:00.000 --> 00:03:01.820
+Denn die Plattform bleibt gleich, egal welche Sie öffnen.
+
+00:03:02.140 --> 00:03:04.080
+Wählen Sie diejenige, die Ihre bevorzugten Arbeitsweise entspricht.
+
+00:03:04.400 --> 00:03:07.260
+Das Wort Cloud ist hier ebenfalls wichtig, da ist die Preisgestaltung erklärt, auf die Sie
+
+00:03:07.260 --> 00:03:07.900
+später treffen werden.
+
+00:03:08.240 --> 00:03:11.680
+Alles läuft auf Microsofts Maschinen, einem Microsoft Rechenzentrum, nicht auf Ihrem Laptop.
+
+00:03:11.760 --> 00:03:15.020
+Deshalb können Sie komplexe Modelle trainieren, ohne einen leistungsstarken Computer kaufen zu
+
+00:03:15.020 --> 00:03:15.220
+müssen.
+
+00:03:15.620 --> 00:03:16.400
+So sieht der Dienst aus.
+
+00:03:16.400 --> 00:03:19.840
+Ihr Projekt benötigt dennoch ein Zuhause und dieses Zuhause hat einen Namen, den Sie
+
+00:03:19.840 --> 00:03:21.300
+immer wieder hören werden, den Arbeitsbereich.
+
+00:03:22.020 --> 00:03:24.660
+Der Arbeitsbereich ist die übergeordnete Ressource in Azure Machine Learning.
+
+00:03:25.340 --> 00:03:27.360
+Einfach ausgedrückt ist er die Heimatbasis Ihres Projekts.
+
+00:03:27.740 --> 00:03:31.580
+Alles, was zu einem Projekt gehört, befindet sich darin, einschließlich Ihrer Experimente,
+
+00:03:31.840 --> 00:03:34.660
+Aufträge, Datensätze, Modelle und der Endpunkte, die diese bereitstellen.
+
+00:03:35.280 --> 00:03:37.060
+Das Feature, das sich wirklich auszahlt, ist das Gedächtnis.
+
+00:03:37.400 --> 00:03:40.940
+Der Arbeitsbereich führt einen Verlauf jedes Trainingsdurchlaufs mit den Protokollen, Metriken,
+
+00:03:41.080 --> 00:03:43.580
+Ausgaben und einem Snapshot der genauen Skripte, die ihn erzeugt haben.
+
+00:03:44.120 --> 00:03:45.060
+Das ist wichtiger, als es klingt.
+
+00:03:45.060 --> 00:03:48.740
+Jedes Team fragt irgendwann, welche Version des Codes ein bestimmtes Modell erzeugt hat
+
+00:03:48.740 --> 00:03:51.620
+und ohne Aufzeichnung lautet die ehrliche Antwort, niemand weiß es.
+
+00:03:52.440 --> 00:03:53.960
+Der Arbeitsbereich macht draußen einfache Suche.
+
+00:03:54.340 --> 00:03:57.420
+Wenn Sie einen Arbeitsbereich erstellen, richtet Azure Machine Learning im Hintergrund vier
+
+00:03:57.420 --> 00:04:00.220
+unterstützende Dienste ein, von denen jeder eine einfache Aufgabe hat.
+
+00:04:00.840 --> 00:04:04.420
+Ein Speicherkonto bewahrt Ihre Dateien auf und eine Container Registry speichert die verpackte
+
+00:04:04.420 --> 00:04:05.220
+Software in der Modelle.
+
+00:04:05.220 --> 00:04:09.180
+Ein Key Vault schützt Ihre Passwörter und Geheimnisse vor Ihren Skripten und ein Überwachungsdienst
+
+00:04:09.180 --> 00:04:11.640
+beobachtet Ihr Live-Modell und sammelt Diagnose-Informationen.
+
+00:04:12.180 --> 00:04:13.820
+Sie müssen nichts davon verstehen, um loszulegen.
+
+00:04:14.420 --> 00:04:17.600
+Diese Dienste existieren, damit Anfänger keine Systemadministratoren werden müssen, nur
+
+00:04:17.600 --> 00:04:18.460
+um ein Modell zu trainieren.
+
+00:04:18.560 --> 00:04:19.920
+Genau das soll verwaltet bedeuten.
+
+00:04:20.460 --> 00:04:23.740
+Sie können einen Arbeitsbereich über das Studio, das Azure-Portal oder direkt aus dem Code
+
+00:04:23.740 --> 00:04:25.720
+erstellen und alle drei führen zum gleichen Ergebnis.
+
+00:04:25.720 --> 00:04:29.400
+Die meisten Anfänger starten im Studio, da es eine Webseite ist und nichts installiert
+
+00:04:29.400 --> 00:04:29.580
+werden.
+
+00:04:30.220 --> 00:04:31.720
+Ein Arbeitsbereich ist auch für Teams konzipiert.
+
+00:04:32.320 --> 00:04:35.380
+So können ein Datenwissenschaftler, ein Ingenieur und ein Administrator jeweils den
+
+00:04:35.380 --> 00:04:37.820
+benötigten Zugriff erhalten, ohne sich einen Login teilen zu müssen.
+
+00:04:38.320 --> 00:04:41.980
+Microsoft empfiehlt, einen Arbeitsbereich pro Projekt zu verwenden, was die Kosten transparent
+
+00:04:41.980 --> 00:04:43.460
+hält und die Daten sauber trennt.
+
+00:04:43.960 --> 00:04:45.460
+Das sind kleine Gewohnheiten mit großem Nutzen.
+
+00:04:45.940 --> 00:04:48.640
+Der wichtigere Punkt ist, dass ein Machine Learning Projekt keine Datei ist, die man auf
+
+00:04:48.640 --> 00:04:49.360
+einem Laptop speichert.
+
+00:04:49.980 --> 00:04:52.320
+Es ist etwas Lebendiges mit Versionen, Besitzern und einer Historie.
+
+00:04:52.400 --> 00:04:54.040
+Im Arbeitsbereich wird diese Historie festgehalten.
+
+00:04:54.040 --> 00:04:56.180
+Wenn die Basis stimmt, wird der Rest einfacher.
+
+00:04:56.700 --> 00:04:59.380
+Sie wissen immer, wo alles gespeichert ist und können nachvollziehen, was es hervorgebracht hat.
+
+00:05:00.280 --> 00:05:01.120
+Daten und Rechenleistung.
+
+00:05:01.380 --> 00:05:04.580
+Zwei der Kernelemente sind Daten und Rechenleistung, das Material, aus dem gelernt wird und die
+
+00:05:04.580 --> 00:05:05.640
+Muskelkraft, die das Lernen ermöglicht.
+
+00:05:05.840 --> 00:05:08.900
+Fast alles andere auf der Plattform dient nur dazu, diese beiden Dinge zu bewegen.
+
+00:05:09.720 --> 00:05:12.800
+Auf der Datenseite ist ein Datenspeicher eine gesicherte Verbindung zu ihrem vorhandenen
+
+00:05:12.800 --> 00:05:15.280
+Speicher, sodass ihre Skripte keine Passwörter mitführen müssen.
+
+00:05:16.180 --> 00:05:19.960
+Ein Datenasset ist ein Alias für eine Datenmenge, den Microsoft mit einem Browser-Lesezeichen
+
+00:05:19.960 --> 00:05:20.380
+vergleicht.
+
+00:05:20.800 --> 00:05:21.500
+Das ist der praktische Teil.
+
+00:05:21.880 --> 00:05:23.700
+Beruhigend ist, dass das Registrieren von Daten nicht kopiert.
+
+00:05:24.400 --> 00:05:27.740
+Das Datenasset speichert eine Referenz und Metadaten, nicht die Daten selbst, damit sie
+
+00:05:27.740 --> 00:05:30.380
+ihre Speicherkosten beim Organisieren der Dateien nicht plötzlich verdoppeln.
+
+00:05:30.640 --> 00:05:31.380
+Nicht plötzlich verdoppeln.
+
+00:05:31.720 --> 00:05:34.280
+Rechenleistung ist der Ort, an dem die Arbeit stattfindet und es gibt drei Varianten, die
+
+00:05:34.280 --> 00:05:34.520
+Ihnen begehen.
+
+00:05:34.840 --> 00:05:37.880
+Eine Compute-Instanz ist eine einzelne Cloud-Maschine, an der Sie sitzen und kurzschreiben.
+
+00:05:38.580 --> 00:05:42.140
+Ein Compute-Cluster ist eine Gruppe von Maschinen, die bei einem Auftrag hochfahren und danach
+
+00:05:42.140 --> 00:05:43.160
+wieder herunterskalieren.
+
+00:05:44.160 --> 00:05:45.680
+Serverlose Rechenleistung geht noch einen Schritt weiter.
+
+00:05:46.300 --> 00:05:49.620
+Da Sie einen Auftrag erteilen, ohne sich um die Maschine zu kümmern, lassen sich diese drei
+
+00:05:49.620 --> 00:05:51.160
+am besten mit einer Baustelle vergleichen.
+
+00:05:51.160 --> 00:05:53.240
+Eine Instanz ist Ihre Werkbank.
+
+00:05:53.320 --> 00:05:56.920
+Ein Cluster ist das Team, das Sie hinzuholen und serverlos bedeutet, ein Team zu beauftragen,
+
+00:05:56.980 --> 00:05:57.600
+das Sie nie selbst folgen.
+
+00:05:58.000 --> 00:06:00.640
+Kommen wir nun zu dem Teil, der Ihre Sicht auf die Kosten verändert, der Kreis, den wir
+
+00:06:00.640 --> 00:06:01.560
+zu Beginn geschlossen haben.
+
+00:06:02.360 --> 00:06:04.360
+Azure Machine Learning selbst kostet nichts zusätzlich.
+
+00:06:04.480 --> 00:06:07.560
+Das ist keine Werbefloske, sondern steht so auf der Microsoft-Preisseite.
+
+00:06:08.460 --> 00:06:11.660
+Sie bezahlen die Maschinen, die Sie einschalten, sekundengenau abgerechnet, plus die üblichen
+
+00:06:11.660 --> 00:06:13.000
+Azure-Dienste, die Ihr Projekt nutzt.
+
+00:06:13.000 --> 00:06:15.960
+Da verbrennen sich Anfänger die Finger und es ist fast immer derselbe Fehler.
+
+00:06:16.500 --> 00:06:19.780
+Eine ungenutzte Maschine kostet trotzdem Geld, also setzen Sie die Mindestanzahl eines
+
+00:06:19.780 --> 00:06:23.060
+Clusters auf Null und aktivieren das Herunterfahren bei Inaktivität, damit sie schläft, wenn
+
+00:06:23.060 --> 00:06:23.380
+Sie gehen.
+
+00:06:24.040 --> 00:06:28.340
+Ein kostenloses Azure-Konto enthält Startguthaben, sodass Sie all dies ohne ernsthafte Verpflichtungen
+
+00:06:28.340 --> 00:06:29.080
+ausprobieren können.
+
+00:06:29.820 --> 00:06:33.080
+Wenn Sie diese zwei Einstellungen früh lernen, wirkt die gesamte Plattform gleich viel freundlicher.
+
+00:06:33.480 --> 00:06:35.780
+Es gibt einen Grund für diese Kostenstruktur und der ist ehrlich.
+
+00:06:36.340 --> 00:06:39.260
+Das Training und Ausführen eines Modells ist echte Arbeit echter Maschinen.
+
+00:06:39.260 --> 00:06:42.360
+Sie bezahlen alles für Strom und geliehene Hardware, nicht für eine Softwarelizenz.
+
+00:06:43.060 --> 00:06:45.220
+Die Plattform ist der Laden und die Maschinen sind das, was sie mieten.
+
+00:06:45.940 --> 00:06:49.700
+Wenn die Daten vorhanden und die Maschine bereit ist, stellt sich die Frage, wie ein Modell
+
+00:06:49.700 --> 00:06:50.900
+eigentlich erstellt wird.
+
+00:06:51.560 --> 00:06:54.460
+Dies ist der Schritt, bei dem die Angst vor dem Programmieren meist auftaucht, also lohnt
+
+00:06:54.460 --> 00:06:55.640
+es sich, diese Angst beim Namen zu nennen.
+
+00:06:56.020 --> 00:06:59.380
+Es gibt drei Wege, die vom manuellen bis zum automatisierten Ansatz reichen.
+
+00:07:00.020 --> 00:07:02.460
+Der erste Weg ist der Code, bei dem Sie in einem Notebook arbeiten.
+
+00:07:03.260 --> 00:07:06.500
+Ein Notebook ist ein ausführbares Dokument, das Notizen mit Code mischt, sodass Sie eine
+
+00:07:06.500 --> 00:07:08.880
+Zeile schreiben, ausführen und das Ergebnis sofort sehen können.
+
+00:07:08.880 --> 00:07:12.860
+Sie erreichen dies über das Python Software Development Kit oder das Befehlszeilen-Tool.
+
+00:07:13.380 --> 00:07:15.960
+Der zweite Weg ist der Designer, eine Drag-and-Drop-Oberfläche.
+
+00:07:16.520 --> 00:07:20.020
+Sie ziehen Daten auf die Seite, fügen Bausteine ein, verbinden sie mit der Maus und schreiben
+
+00:07:20.020 --> 00:07:21.180
+keine einzige Zeile Code.
+
+00:07:21.680 --> 00:07:24.540
+Jedes Mal, wenn Sie es ausführen, wird das Ganze als Job gespeichert, den Sie später
+
+00:07:24.540 --> 00:07:25.200
+prüfen oder klonen.
+
+00:07:25.200 --> 00:07:30.400
+Der dritte Weg ist automatisiertes maschinelles Lernen, kurz AutoML und genau das überrascht
+
+00:07:30.400 --> 00:07:31.260
+Anfänger am meisten.
+
+00:07:31.660 --> 00:07:31.960
+Am meisten.
+
+00:07:32.560 --> 00:07:35.980
+Sie zeigen auf Ihre Daten, sagen dem System, was Sie vorhersagen wollen und es führt viele
+
+00:07:35.980 --> 00:07:38.600
+Rezepte parallel aus, mit jeweils unterschiedlichen Einstellungen.
+
+00:07:39.360 --> 00:07:41.680
+Wenn es fertig ist, liefert es Ihnen das beste gefundene Ergebnis.
+
+00:07:42.400 --> 00:07:45.400
+Das Wort Rezept beschreibt es gut, stellen Sie sich einen Algorithmus als eine Reihe von
+
+00:07:45.400 --> 00:07:47.340
+Schritten vor, die der Computerbefolgung nach Mustern zu suchen.
+
+00:07:47.720 --> 00:07:51.620
+Es gibt viele davon, jeder ist für andere Probleme besser geeignet und AutoML nimmt Ihnen das
+
+00:07:51.620 --> 00:07:52.240
+Ausprobieren ab.
+
+00:07:52.600 --> 00:07:55.040
+Nun zu einer ehrlichen Einschränkung, denn AutoML ist kein Zauberknopf.
+
+00:07:55.620 --> 00:07:59.540
+Es benötigt weiterhin saubere Daten und eine klare Fragestellung, Microsofts eigene Dokumentation
+
+00:07:59.540 --> 00:08:02.440
+beschreibt es als Werkzeug für Anwender, unabhängig von ihrem Hintergrund, nicht als Ersatz
+
+00:08:02.440 --> 00:08:03.120
+für eigens Nachdenken.
+
+00:08:03.900 --> 00:08:06.600
+Füttern Sie es mit unsauberen Daten, erhalten Sie lediglich schneller ein unsauberes Modell.
+
+00:08:07.040 --> 00:08:08.480
+Was AutoML bewältigen kann, ist breit gefächert.
+
+00:08:08.960 --> 00:08:12.560
+Es sortiert Dinge in Kategorien, so erkennt man Betrug oder Handschrift und es prognostiziert
+
+00:08:12.560 --> 00:08:15.320
+Zahlen, wie etwa den Preis eines Autos basierend auf dessen Laufleistung.
+
+00:08:16.000 --> 00:08:19.760
+Es erstellt Zeitreinprognosen, um den Bedarf des nächsten Monats abzuschätzen und verarbeitet
+
+00:08:19.760 --> 00:08:20.760
+sowohl Bilder als auch Text.
+
+00:08:21.540 --> 00:08:23.980
+Stellt man die drei Pfade nebeneinander, ist der Unterschied offensichtlich.
+
+00:08:25.100 --> 00:08:28.080
+Herkömmliche Software erfordert das manuelle Schreiben von Regeln, maschinelles Lernen
+
+00:08:28.080 --> 00:08:31.000
+leitet Regeln aus Daten ab und AutoML probiert die Rezepte für Sie aus.
+
+00:08:31.680 --> 00:08:33.880
+Sie müssen sich nicht für immer auf einen Weg festlegen und die meisten tun das auch
+
+00:08:33.880 --> 00:08:33.960
+nicht.
+
+00:08:34.380 --> 00:08:37.700
+Es ist üblich, eine Idee im Designer zu skizzieren, zu einem Notebook zu wechseln, wenn Sie Kontrolle
+
+00:08:37.700 --> 00:08:40.400
+benötigen und auf AutoML zu setzen, wenn Sie einen starken Ausgangspunkt suchen.
+
+00:08:41.540 --> 00:08:46.180
+Es gibt zudem einen Modellkatalog im Studio, der hunderte fertige Modelle von Anbietern wie Azure
+
+00:08:46.180 --> 00:08:49.280
+OpenAI, Meta, Mistral, Kohäre und Huggingface enthält.
+
+00:08:50.280 --> 00:08:51.420
+Man muss nicht immer bei Null anfangen.
+
+00:08:51.900 --> 00:08:55.340
+Sie können ein Modell wählen, das bereits Text lesen oder Bilder sehen kann und darauf
+
+00:08:55.340 --> 00:08:57.860
+aufbauen, um daraus Vorhersagen abzuleiten.
+
+00:08:58.500 --> 00:09:00.780
+Ein Modell, das nur in Ihrem Arbeitsbereich liegt, hilft niemandem.
+
+00:09:00.860 --> 00:09:02.140
+Daher ist der letzte Schritt die Bereitstellung.
+
+00:09:02.220 --> 00:09:05.640
+Was bedeutet es, dort verfügbar zu machen, wo andere Personen oder Software darauf zugreifen
+
+00:09:05.640 --> 00:09:05.920
+können?
+
+00:09:06.640 --> 00:09:08.920
+In Azure Machine Learning nennt man diesen Ort einen Endpunkt.
+
+00:09:09.320 --> 00:09:10.500
+Ein Endpunkt ist eine stabile Webadresse.
+
+00:09:10.940 --> 00:09:14.380
+Sie senden Daten dorthin, erhalten eine Vorhersage zurück und das ist die gesamte Transaktion.
+
+00:09:14.580 --> 00:09:18.400
+Stellen Sie sich eine Telefonnummer für Ihr Modell vor, unter der jeder anrufen und eine Antwort erhalten kann.
+
+00:09:18.400 --> 00:09:20.700
+Es gibt zwei Varianten und der Unterschied liegt in der Geschwindigkeit.
+
+00:09:21.400 --> 00:09:24.880
+Ein Online-Endpunkt antwortet sofort während der Anfrage ideal für alles, was eine Live-Anwendung
+
+00:09:24.880 --> 00:09:25.660
+unmittelbar benötigt.
+
+00:09:26.240 --> 00:09:29.880
+Ein Batch-Endpunkt verarbeitet große Datenmengen im Hintergrund, was für Aufgaben geeignet
+
+00:09:29.880 --> 00:09:30.920
+ist, die über Nacht laufen.
+
+00:09:31.960 --> 00:09:34.840
+Unter dem Endpunkt liegt die Bereitstellung, die Gesamtheit der Ressourcen, die das Modell
+
+00:09:34.840 --> 00:09:35.620
+tatsächlich ausführt.
+
+00:09:36.300 --> 00:09:39.360
+Ein Endpunkt kann mehr als eine Bereitstellung enthalten, was Möglichkeiten eröffnet, die
+
+00:09:39.360 --> 00:09:40.280
+Anfänger oft nicht erwarten.
+
+00:09:40.280 --> 00:09:44.200
+Sie können einen kleinen Teil Ihres Datenverkehrs an eine neue Modellversion senden, deren Verhalten
+
+00:09:44.200 --> 00:09:46.340
+beobachten und erst dann alle Nutzer umstellen.
+
+00:09:46.920 --> 00:09:49.740
+Es ist eine Probefahrt vor der endgültigen Entscheidung, die eine riskante Umstellung in
+
+00:09:49.740 --> 00:09:50.720
+eine Reibungslose verwandt.
+
+00:09:51.060 --> 00:09:54.260
+Dies ist der Moment, in dem sich die Vorarbeit auszahlt, denn Ihr Modell ist kein Experiment
+
+00:09:54.260 --> 00:09:56.080
+mehr, sondern etwas, das ein Kollege nutzen kann.
+
+00:09:56.720 --> 00:10:00.020
+Ein Vertriebsteam kann Leads bewerten, eine App eine riskante Transaktion markieren und
+
+00:10:00.020 --> 00:10:02.740
+einem Bericht eine Prognose erstellen, ohne dass jemand die Berechnung manuell durchführen
+
+00:10:02.740 --> 00:10:02.920
+muss.
+
+00:10:03.480 --> 00:10:06.000
+Man sollte nicht vergessen, dass man das Rad nicht jedes Mal neu erfinden muss.
+
+00:10:06.000 --> 00:10:10.140
+Sobald der Endpunkt existiert, bedeutet ein Update lediglich den Austausch gegen eine
+
+00:10:10.140 --> 00:10:13.680
+neue Bereitstellung, weshalb dasselbe Setup für ein erstes Experiment und eine stark frequentierte
+
+00:10:13.680 --> 00:10:14.540
+Produktions-App dienen kann.
+
+00:10:15.160 --> 00:10:18.560
+Und da der Endpunkt eine einfache Webadresse ist, kann fast alles damit kommunizieren.
+
+00:10:19.200 --> 00:10:22.120
+Da ist es die verborgene Stärke hier, denn dem Modell ist es egal, ob die Anfrage von
+
+00:10:22.120 --> 00:10:24.920
+einer Website, einem Telefon oder einem anderen im Hintergrund laufenden Dienst kommt oder
+
+00:10:24.920 --> 00:10:25.400
+auf den Dienst kommt.
+
+00:10:25.840 --> 00:10:27.180
+Die Puzzleteile haben sich endlich zusammengeführt.
+
+00:10:27.620 --> 00:10:31.260
+An diesem Punkt flossen Daten in das Training, der Arbeitsbereich hat sie gespeichert und der Endpunkt
+
+00:10:31.260 --> 00:10:32.840
+ist der Ort, an dem all dies nützlich wird.
+
+00:10:33.600 --> 00:10:35.940
+Doch ein Modell, das heute funktioniert, kann morgen unbemerkt schlechter
+
+00:10:35.940 --> 00:10:38.300
+werden und das ist der Teil, von dem Anfänger fast nie hören.
+
+00:10:39.140 --> 00:10:39.800
+Bis am Laufen halt.
+
+00:10:40.280 --> 00:10:42.980
+Es gibt eine Tatsache über maschinelles Lernen, die fast jeden überrascht und zwar diese.
+
+00:10:43.640 --> 00:10:45.220
+Ein Modell ist nicht fertig, wenn es bereitgestellt wird.
+
+00:10:45.580 --> 00:10:48.760
+Die Welt verändert sich ständig, die Daten ändern sich und ein Modell, das letztes Jahr
+
+00:10:48.760 --> 00:10:50.660
+noch genau war, kann anfangen, das Ziel zu verfehlen.
+
+00:10:51.300 --> 00:10:54.600
+Dieser langsame Abfall hat einen Namen Drift und ihn zu erkennen ist die Aufgabe von MLOps.
+
+00:10:55.280 --> 00:10:59.180
+MLOps steht für Machine Learning Operations und basiert auf derselben Idee wie die Instandhaltung
+
+00:10:59.180 --> 00:11:01.720
+gewöhnlicher Software, nur eben für Modelle statt für Anwendungen.
+
+00:11:03.200 --> 00:11:04.720
+Azure Machine Learning bietet Ihnen hier zwei Dinge.
+
+00:11:04.720 --> 00:11:08.580
+Das erste sind wiederholbare Pipelines, also Arbeitsabläufe, die Sie einmal erstellen
+
+00:11:08.580 --> 00:11:10.740
+und dann nach einem Zeitplan oder bei Auslösung erneut ausführen.
+
+00:11:11.300 --> 00:11:14.200
+Die erneute Schulung ist keine manuelle Aufgabe mehr, sondern etwas, das einfach geschieht.
+
+00:11:14.580 --> 00:11:15.560
+Das zweite sind Protokollierung.
+
+00:11:15.940 --> 00:11:19.020
+Sie können das gesamte Leben eines Modells bis hin zum exakten Code und der Umgebung
+
+00:11:19.020 --> 00:11:22.020
+zurückverfolgen, was aus einer Vermutung eine Antwort macht, wenn niemand fragt, wie eine
+
+00:11:22.020 --> 00:11:23.160
+Entscheidung zustande kam.
+
+00:11:24.260 --> 00:11:26.180
+Diese Nachvollziehbarkeit ist auch außerhalb des IT-Dienstes wichtig.
+
+00:11:26.980 --> 00:11:30.000
+Wenn ein Modell jemals eine Entscheidung über eine Person trifft, wird irgendwann jemand wissen
+
+00:11:30.000 --> 00:11:33.280
+wollen, warum und ein aufgezeichneter Pfad ist der einzige ehrliche Weg, es Ihnen zu zeigen.
+
+00:11:33.280 --> 00:11:37.040
+Die Werkzeuge, die Sie bereits verwenden, bleiben nicht außen vor, da Azure Machine Learning
+
+00:11:37.040 --> 00:11:39.880
+eine Verbindung zu Ganging-Code und Bereitstellungstools herstellt, die IT möglicherweise nutzen.
+
+00:11:40.240 --> 00:11:42.420
+Dazu gibt es noch mehr zu sagen, aber vorerst ist der Punkt der Antwort.
+
+00:11:42.680 --> 00:11:44.920
+Es ist darauf ausgelegt, am Leben erhalten zu werden, nicht gebaut und vergessen zu.
+
+00:11:44.920 --> 00:11:47.020
+Betrachten Sie es eher wie ein Auto und nicht wie eine Trophäe.
+
+00:11:47.540 --> 00:11:50.500
+Man packt kein Auto für immer in der Garage und erwartet, dass es im nächsten Frühjahr
+
+00:11:50.500 --> 00:11:50.900
+anspringt.
+
+00:11:51.180 --> 00:11:54.900
+Und genauso wenig sollte man sein Modell behandeln, da sich die Straße darunter ständig verändert.
+
+00:11:55.540 --> 00:11:57.700
+Das ist der Unterschied zwischen der Demo und etwas, dem man bei der Arbeit wirklich
+
+00:11:57.700 --> 00:11:58.200
+vertrauen würde.
+
+00:11:58.560 --> 00:12:02.020
+Es ist die weniger glamouröse Hälfte, aber auch die, die das Modell lange nach der Startparty
+
+00:12:02.020 --> 00:12:02.720
+nützlich hält.
+
+00:12:03.840 --> 00:12:04.840
+Was man tatsächlich bauen würde.
+
+00:12:05.420 --> 00:12:08.220
+All das bleibt abstrakt, bis man sieht, welche Art von Fragen es beantwortet.
+
+00:12:08.740 --> 00:12:10.880
+Hier sind also die Beispiele, die in der Praxis am häufigsten vorkommen.
+
+00:12:11.600 --> 00:12:13.020
+Keines davon erfordert ein Forschungsloppen.
+
+00:12:13.960 --> 00:12:16.740
+Betrugserkennung ist ein Sortierproblem, bei dem das Modell entscheidet, ob eine Transaktion
+
+00:12:16.740 --> 00:12:17.780
+normal oder verdächtig aussieht.
+
+00:12:18.820 --> 00:12:21.680
+Nachfrageprognosen sind ein Vorhersageproblem, bei dem man schätzt, wie viel Lagerbestand,
+
+00:12:21.820 --> 00:12:23.660
+Personal oder Umsatz man nächsten Monat benötigt.
+
+00:12:24.320 --> 00:12:27.640
+Wartungshinweise sind ein Zeitproblem, bei dem Sensordaten anzeigen, dass eine Maschine
+
+00:12:27.640 --> 00:12:29.060
+aus dem Bereich läuft, bevor sie ausfällt.
+
+00:12:29.420 --> 00:12:31.460
+Dann gibt es noch alles, was mit Bildern oder Wörtern zu tun hat.
+
+00:12:31.840 --> 00:12:35.240
+Ein Modell kann verschiedene Bildarten unterscheiden, was man zur Überprüfung von Artikeln in einer
+
+00:12:35.240 --> 00:12:38.220
+Produktionslinie nutzt und es kann Text gut genug lesen, um Nachrichten zu sortieren
+
+00:12:38.220 --> 00:12:39.440
+oder Nachrichten zu extrahieren.
+
+00:12:39.440 --> 00:12:43.180
+Vorauszusagen, wer kurz vor dem Absprung steht, ist ein weiterer Klassiker, da man
+
+00:12:43.180 --> 00:12:44.880
+so jemanden kontaktieren kann, bevor der Kunde geht.
+
+00:12:45.840 --> 00:12:48.980
+Sieht man genau hin, erkennt man das Muster und es ist dasselbe wie zu Beginn dieser Folge.
+
+00:12:49.700 --> 00:12:53.180
+Jedes einzelne davon ist eine Frage mit Beispielen dahinter und das ist das Einzige, was Machine
+
+00:12:53.180 --> 00:12:54.280
+Learning schon immer gebraucht hat.
+
+00:12:54.900 --> 00:12:57.260
+Die Branchen ändern sich, aber die Struktur der Arbeit bleibt gleich.
+
+00:12:58.160 --> 00:13:00.260
+Ein Krankenhaus, das Patientenabsagen vorhersagt.
+
+00:13:00.360 --> 00:13:03.660
+Ein Geschäft, das den Bestseller der nächsten Woche prognostiziert und eine Fabrik, die eine
+
+00:13:03.660 --> 00:13:04.800
+ausfallende Pumpe vorhersieht.
+
+00:13:04.800 --> 00:13:07.260
+Sie alle tun dasselbe, nur mit anderen Daten und anderen Einsätzen.
+
+00:13:08.340 --> 00:13:11.260
+Ihre Version wird wieder anders klingen und sich wahrscheinlich gar nicht wie künstliche
+
+00:13:11.260 --> 00:13:12.240
+Intelligenz anfühlen.
+
+00:13:12.600 --> 00:13:15.400
+Es wird sie anfühlen, als bekäme Ihr Team endlich eine klare Antwort auf die Frage, die
+
+00:13:15.400 --> 00:13:16.220
+es schon seit Jahren stellt.
+
+00:13:16.980 --> 00:13:19.860
+Wählen Sie die Frage, die Ihnen bereits wichtig ist und die Werkzeuge werden sofort viel weniger
+
+00:13:19.860 --> 00:13:20.420
+einschüchternd.
+
+00:13:20.420 --> 00:13:21.680
+Nur nicht anfangen.
+
+00:13:22.460 --> 00:13:23.260
+Zusammenfassung einer Wort.
+
+00:13:23.840 --> 00:13:27.520
+Machine Learning findet Muster in Beispielen und Azure Machine Learning ist die verwaltete
+
+00:13:27.520 --> 00:13:28.560
+Werkstatt, in der das geschieht.
+
+00:13:29.240 --> 00:13:30.320
+Ein Arbeitsbereich merkt sich alle.
+
+00:13:30.780 --> 00:13:31.860
+Daten speisen den Prozess.
+
+00:13:32.280 --> 00:13:34.940
+Rechenleistung erledigt die schwere Arbeit und Endpunkte liefern das Ergebnis.
+
+00:13:35.480 --> 00:13:38.900
+MLOps hält alles lange nach dem Start am Leben und die Plattform selbst kostet keine
+
+00:13:38.900 --> 00:13:39.640
+zusätzliche Gebühr.
+
+00:13:40.800 --> 00:13:44.380
+Wenn Azure Machine Learning dadurch etwas weniger nach Fachchinesisch klingt, abonnieren Sie
+
+00:13:44.380 --> 00:13:48.760
+N3565FM, wo wir die Werkzeuge und die Denkweise für die Zukunft der Arbeit in einfache
+
+00:13:48.760 --> 00:13:53.200
+Worte fassen. Bevor Sie gehen, nehmen Sie eine Frage mit. Welche Frage in Ihrer eigenen
+
+00:13:53.200 --> 00:13:55.500
+Arbeit wartet seit Jahren darauf, dass sich jemand die Daten ansieht?
