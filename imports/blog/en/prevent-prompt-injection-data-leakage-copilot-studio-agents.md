@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-12-01
 topics: [copilot-studio, prompt-injection, dlp]
+video: RFZWknaGX8M
+video_title: "AI Prompt Injection: How to Protect Your Business Workflows"
+video_date: 2026-10-27
 keypoints:
   - "Microsoft says custom agents have built-in protection against user prompt injection (UPIA) and cross-domain prompt injection (XPIA). The pages I read do not list tuning options for it."
   - "External threat detection is an optional extra layer. It is called before each tool invocation and can allow or block it, and it only applies to generative agents."

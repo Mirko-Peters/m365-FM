@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-10
 topics: [power-bi-relationships, power-bi]
+video: Pka1unKvGvw
+video_title: "Power BI Star Schema: The Key to Faster Dashboards"
+video_date: 2026-11-06
 keypoints:
   - "A star schema classifies each table as a dimension table for filtering and grouping or a fact table for summarization. Power BI infers the type from the relationships."
   - "The one side of a one-to-many relationship is a dimension table and the many side is a fact table. Avoid mixing both types in one table."
