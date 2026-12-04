@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-24
 topics: [exchange-online]
+video: EVDp_wHO1kA
+video_title: "Microsoft 365 Mail Flow Rules: The Ultimate Guide for Admins"
+video_date: 2026-11-30
 keypoints:
   - "Open the new Exchange admin center at admin.exchange.microsoft.com, go to Mail flow > Rules and select Add a rule. Rules created in the EAC are disabled by default."
   - "A rule has conditions (Apply this rule if), actions (Do the following) and optional exceptions. Rule mode can be Enforce, Test with Policy Tips or Test without Policy Tips."

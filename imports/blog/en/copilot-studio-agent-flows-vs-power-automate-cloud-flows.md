@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-26
 topics: [copilot-studio, power-automate, agent-flows, ai-agent]
+video: "_eB7FTUh-N4"
+video_title: "Power Automate vs Agent Flows: Stop Overpaying for Licensing"
+video_date: 2026-10-26
 keypoints:
   - "Learn describes agent flows as deterministic: the same input always produces the same output. An agent decides when to call them."
   - "Agent flows are managed in Copilot Studio and billed through Copilot Studio capacity. Cloud flows stay in Power Automate and use its billing."

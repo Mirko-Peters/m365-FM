@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-11
 topics: [fabric-data-activator]
+video: 3glR-ezdLFA
+video_title: "Stop Watching Dashboards! Real-Time Automation with Data Activator"
+video_date: 2026-10-28
 keypoints:
   - "Fabric Activator is a no-code event detection engine that turns data streams into automated actions. It is part of Fabric Real-Time intelligence."
   - "Core concepts are events, objects, properties, rules, lookback period and actions. Rules are scoped to objects and are stateless or stateful."

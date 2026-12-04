@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-12-03
 topics: [power-automate, power-platform, application-insights]
+video: gq_07XgEPIc
+video_title: "Stop Power Automate Flows From Breaking in Silence"
+video_date: 2026-11-30
 keypoints:
   - "Wrap main actions in a Try scope and add a Catch scope whose Run after is set to has failed."
   - "result('ScopeName') returns the outcomes of actions inside a scope. workflow() returns run metadata you can use to build a link to the failed run."

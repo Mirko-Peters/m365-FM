@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-25
 topics: [dynamics-365-sales, predictive-lead-scoring, dynamics-365-sales-insights, sales-lead, business-process-flow]
+video: LsuItA5dzoo
+video_title: "Predictive Lead Scoring with Dynamics 365 Insights How Your Sales History and Buyer Behavior Turn"
+video_date: 2026-10-30
 keypoints:
   - "The model scores open leads from historical data, so sellers can prioritize them. A score of 80 beats a score of 50 in Learn's example."
   - "You need Advanced Sales Insights features enabled and at least 40 qualified and 40 disqualified leads created and closed in the training time frame, which ranges from three months to two years."
