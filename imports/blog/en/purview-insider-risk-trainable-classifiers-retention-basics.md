@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-21
 topics: [insider-risk-management, trainable-classifiers, retention-policies, purview]
+video: 9hf0Ijh8ENA
+video_title: "Microsoft Purview Insider Risk Management: The Ultimate Guide"
+video_date: 2026-12-01
 keypoints:
   - "Insider Risk Management correlates signals to find malicious or inadvertent insider risks such as IP theft, data leakage and security violations, in five stages from policy to action."
   - "Users in Insider Risk Management are pseudonymized by default, and role-based access controls and audit logs support user-level privacy."
