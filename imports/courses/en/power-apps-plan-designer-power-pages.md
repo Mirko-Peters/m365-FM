@@ -64,7 +64,7 @@ Plans describes itself as "a copilot-first development tool that lets you quickl
 Four details matter for admins and architects [1]:
 
 - **Dataverse is required.** The environment must include a Dataverse database.
-- **Developer environment routing.** If the current environment doesn't meet the requirements and the maker can use developer environments, they are routed to their own developer environment. Environment makers are redirected there when they save tables.
+- **Developer environment routing.** If the current environment doesn't meet the requirements and the maker can use developer environments, they are routed to their own developer environment. Environment makers are redirected there when they save tables. Since November 15, 2026, new developer environments must be managed, so this routing only works where your admin allows it.
 - **Roles.** System Administrator, System Customizer and Environment Maker see the entry point. Custom roles need specific privileges on the Plan, Publisher, Entity, Attribute, Solution and Relationship tables; sharing a plan needs the Share privilege on Plan.
 - **Plans can't be switched off by a setting.** Microsoft states that plans is generally available, enabled by default and "can't be turned off except through Microsoft Support".
 
@@ -103,7 +103,7 @@ Use vibe to explore ideas and to show stakeholders a working draft. Do not run a
 
 ### Copilot table creation: the smallest step
 
-The oldest route is still useful. From **Start with data** > **Create new data**, you describe the information to track, and Copilot generates Dataverse tables and relationships. You change them by typing short instructions such as "Add columns to track start and end time", then **Save and open app** [3]. If the maker lacks rights in the current environment, Power Apps asks them to build in their own environment and creates a developer environment if needed [3]. For a single app on two or three tables, this is often faster than a full plan.
+The oldest route is still useful. From **Start with data** > **Create new data**, you describe the information to track, and Copilot generates Dataverse tables and relationships. You change them by typing short instructions such as "Add columns to track start and end time", then **Save and open app** [3]. If the maker lacks rights in the current environment, Power Apps asks them to build in their own environment and creates a developer environment if needed, where your admin allows managed developer environments (required since November 15, 2026) [3]. For a single app on two or three tables, this is often faster than a full plan.
 
 ## Which route for which job
 
