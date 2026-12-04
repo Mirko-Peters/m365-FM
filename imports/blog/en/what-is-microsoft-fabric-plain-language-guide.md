@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-25
 topics: [fabric, onelake, power-bi, fabric-capacity]
+video: aCXA7BGaGdo
+video_title: "What is Microsoft Fabric? The Complete Data Platform Guide"
+video_date: 2026-10-20
 keypoints:
   - "Microsoft Fabric is a software-as-a-service analytics platform for ingestion, transformation, real-time processing, analytics and reporting."
   - "All Fabric workloads store and read data through OneLake, one logical data lake per tenant, so teams share data without copying it."

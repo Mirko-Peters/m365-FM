@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-22
 topics: [microsoft-graph-data-connect, microsoft-graph-permissions, graph]
+video: bAkJW8LO4xE
+video_title: "Microsoft Graph Data Connect   Simply Explained"
+video_date: 2026-10-31
 keypoints:
   - "Graph Data Connect extracts Microsoft 365 data in bulk to Azure storage for analytics. The Graph API suits small amounts of data from selected users and groups."
   - "Setup needs a Global Administrator to enable it, an Entra app registration, an Azure Storage account and an admin approval of the data access request."
