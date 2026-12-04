@@ -1,0 +1,67 @@
+name: Vorbereitungskurse - Testfragen erzeugen (Sonnet + Haiku, Batch)
+# tools/course_quiz.py: je Quelle (Kursleitfaden bzw. Video eines Moduls) schreibt Sonnet Kandidaten, Haiku prueft sie am Quelltext und uebersetzt sie ins Deutsche.
+# Ergebnis: data/course_quiz.json (oeffentlich, ohne Loesungen) und data/course_quiz_keys.enc (Loesungen, verschluesselt mit einem aus CRON_KEY abgeleiteten Schluessel).
+# Kosten: hoechstens COURSE_QUIZ_RUN_EUR (Standard 3 EUR) je Lauf; Quellen mit Fragen werden nie neu erzeugt (Fragen gehoeren zum Video, nicht zum Kurs).
+# Ausloeser: nur von Hand. Schluessel gehen nur von main an den Live-Worker (run auf main oder mode=push; nach dem Merge sendet worker.yml).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan = Quellen ohne Fragen und Kosten, run = erzeugen, pruefen, speichern, collect = offene Batches abholen, push = nur Schluessel an den Worker senden"
+        type: choice
+        options: [plan, run, collect, push]
+        default: plan
+      courses: { description: "Nur diese Kurse (IDs aus data/courses.json, kommagetrennt); leer = alle freigegebenen", required: false, default: "" }
+permissions:
+  contents: write
+concurrency: { group: course-quiz, cancel-in-progress: false }
+jobs:
+  quiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      AI_GATEWAY_ID: ${{ vars.AI_GATEWAY_ID || 'm365fm' }}
+      CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
+      COMMUNITY_API: https://api-dub.m365.fm
+      CRON_KEY: ${{ secrets.CRON_KEY }}
+      HAIKU_USD_PER_MTOK_IN: ${{ vars.HAIKU_USD_PER_MTOK_IN || '0.10' }}
+      HAIKU_USD_PER_MTOK_OUT: ${{ vars.HAIKU_USD_PER_MTOK_OUT || '0.50' }}
+      USD_PER_EUR: ${{ vars.USD_PER_EUR || '1.08' }}
+      COURSE_QUIZ_RUN_EUR: ${{ vars.COURSE_QUIZ_RUN_EUR || '3' }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install -q cryptography
+      - name: Fragen erzeugen bzw. Schluessel senden
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_SHOW }}
+          COURSES_IN: ${{ inputs.courses }}
+        run: |
+          set -o pipefail
+          if [ -z "$CRON_KEY" ] && [ "$MODE" != "plan" ]; then echo "::error::Secret CRON_KEY fehlt"; exit 1; fi
+          python tools/course_quiz.py "$MODE" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Ergebnis committen (auf den ausloesenden Zweig)
+        if: always() && (env.MODE == 'run' || env.MODE == 'collect')
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "m365-site-bot"; git config user.email "actions@users.noreply.github.com"
+          for f in data/course_quiz.json data/course_quiz_keys.enc data/course_quiz_open.json; do
+            if [ -e "$f" ] || git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git add -A -- "$f"; fi
+          done
+          if git diff --cached --quiet; then echo "Nichts Neues zu speichern" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git commit -q -m "Vorbereitungskurse: Testfragen (oeffentlich) und verschluesselte Antwortschluessel"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q origin "$BRANCH"; then
+              if git push -q origin "HEAD:$BRANCH"; then echo "Gespeichert auf $BRANCH" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i*7))
+          done
+          echo "::error::Push fehlgeschlagen (bezahlte Batches: data/course_quiz_open.json; mode=collect holt sie erneut ab)"; exit 1

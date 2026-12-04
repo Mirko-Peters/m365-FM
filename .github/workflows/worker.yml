@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["worker/**", ".github/workflows/worker.yml", "data/pillar_quiz_keys.enc"]
+    paths: ["worker/**", ".github/workflows/worker.yml", "data/pillar_quiz_keys.enc", "data/course_quiz_keys.enc"]
 concurrency: { group: worker, cancel-in-progress: false }
 permissions:
   contents: write
@@ -115,6 +115,12 @@ jobs:
             pip install -q cryptography && python3 tools/pillar_quiz.py push
           else
             echo "Kein Lernpfad-Schluessel einzuspielen (Werkzeug, data/pillar_quiz_keys.enc oder CRON_KEY fehlt)."
+          fi
+          # Vorbereitungskurse (tools/course_quiz.py, ein Lernpfad je Kurs)
+          if [ -f tools/course_quiz.py ] && [ -f data/course_quiz_keys.enc ] && [ -n "$CRON_KEY" ]; then
+            pip install -q cryptography && python3 tools/course_quiz.py push
+          else
+            echo "Kein Kurs-Schluessel einzuspielen (data/course_quiz_keys.enc oder CRON_KEY fehlt)."
           fi
       # Das Repo ist oeffentlich: Artefakte kann jeder angemeldete GitHub-Nutzer laden. Die D1-Sicherung enthaelt personenbezogene Daten
       # (Konten, Mail-Adressen, Nachrichten, Sponsor-Anfragen) und wird deshalb nur verschluesselt hochgeladen (Secret D1_BACKUP_KEY,

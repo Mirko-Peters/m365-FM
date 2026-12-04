@@ -1,0 +1,332 @@
+"""Video-Vorbereitungskurse (data/courses.json): Kursseite, Kursleitfaden und Abschlusstest mit Certopus-Zertifikat je Kurs.
+
+Herkunft (Mirko 04.12.2026): Jede YouTube-Kurs-Playlist der M365 Show mit mindestens 30 Sticky-Man-Videos (keine Podcast-Folgen) bekommt auf m365.fm
+einen "Vorbereitungskurs" mit eigenem Namen (ohne Pruefungscode, ohne Microsoft-Zertifizierungsbezug), einem grossen Lernartikel (Kursleitfaden,
+gleiche Form wie die Pillar-Leitfaeden in imports/pillars) und einem Abschlusstest mit eigenem Zertifikat. Details: COURSES.md.
+
+Adressen (en ohne Praefix, de mit /de):
+  /learn/course/<id>/               Kursseite: Module mit Videos (Vorschaubild aus img.m365.fm, Link auf die Videoseite von m365.fm, sonst YouTube),
+                                    Kasten "Abschlusstest & Zertifikat"; Course-Schema (kostenlos, online)
+  /learn/course/<id>/<guide-slug>/  Kursleitfaden (nur Englisch, imports/courses/en/<id>.md, Aufbau wie ein Pillar-Leitfaden)
+  /learn/course/<id>/test/          Testseite (noindex), Ablauf wie beim Lernpfad: assets/learnquiz.js + Worker (worker/src/learnquiz.js) mit path = Kurs-ID
+Fragen: data/course_quiz.json (oeffentlich, ohne Loesungen; tools/course_quiz.py). Gruppen = "<id>-guide" (Kursleitfaden) und "<id>-m<n>" (Module).
+Ein Kurs mit "hold": true wird nicht gebaut (Vorbereitung, noch nicht freigegeben)."""
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
+import site_pillars as PIL
+import site_pillar_videos as PV
+
+ROOT = Path(__file__).resolve().parent
+FILE = ROOT / "data" / "courses.json"
+VIDEOS = ROOT / "data" / "course_videos.json"
+QUIZ_FILE = ROOT / "data" / "course_quiz.json"
+GDIR = ROOT / "imports" / "courses"
+LANGS = ("en", "de")
+UPDATED = "2026-12-04"
+
+UI = {
+    "learn": ("Learn", "Lernen"),
+    "prefix": ("Prep Course", "Vorbereitungskurs"),
+    "course": ("Video prep course", "Video-Vorbereitungskurs"),
+    "courses": ("Prep courses with certificate", "Vorbereitungskurse mit Zertifikat"),
+    "modules": ("modules", "Module"), "videos": ("videos", "Videos"), "hours": ("approx. {h} h of video", "ca. {h} Std. Video"),
+    "module": ("Module {n}", "Modul {n}"),
+    "level": ("Level", "Niveau"),
+    "guide": ("Course guide", "Kursleitfaden"),
+    "guide_lead": ("Start here: the written guide covers everything in this course in one place, with examples, checklists and sources.",
+                   "Hier beginnen: Der Leitfaden fasst den ganzen Kurs zusammen, mit Beispielen, Checklisten und Quellen."),
+    "guide_go": ("Read the course guide", "Zum Kursleitfaden"),
+    "guide_en": ("in English", "auf Englisch"),
+    "start": ("Start the course", "Kurs starten"),
+    "how": ("How the course works", "So funktioniert der Kurs"),
+    "how_1": ("Read the course guide, then watch the videos module by module. Each video is short and explains one topic with a Sticky Man animation.",
+              "Lesen Sie den Kursleitfaden und schauen Sie dann die Videos Modul für Modul. Jedes Video ist kurz und erklärt ein Thema mit einer Sticky-Man-Animation."),
+    "how_2": ("When you are ready, take the free final test. If you pass, you receive the certificate “{cert}” from M365.FM.",
+              "Wenn Sie bereit sind, machen Sie den kostenlosen Abschlusstest. Wer besteht, erhält das Zertifikat „{cert}“ von M365.FM."),
+    "how_3": ("New videos on the topic are added to the course every week.", "Neue Videos zum Thema kommen jede Woche dazu."),
+    "min": ("min", "Min."),
+    "watch": ("Video", "Video"), "yt": ("YouTube", "YouTube"),
+    "back": ("Back to the course", "Zurück zum Kurs"),
+    "part": ("Part of the course", "Teil des Kurses"),
+    "overview": ("Course overview", "Kursübersicht"),
+    # Abschlusstest: Texte des Lernpfads mit "Modul" statt "Leitfaden"
+    "q_box_lead": ("Check what you have learned in this course and get a certificate for your profile.",
+                   "Prüfen Sie, was Sie in diesem Kurs gelernt haben, und erhalten Sie ein Zertifikat für Ihr Profil."),
+    "q_count": ("{n} questions from the course guide and {g} modules", "{n} Fragen aus Kursleitfaden und {g} Modulen"),
+    "q_intro": ("The questions come from the course guide and the videos of each module. After you submit, you see your result for each module. Correct answers and explanations follow once you pass or have used all attempts.",
+                "Die Fragen stammen aus dem Kursleitfaden und den Videos der Module. Nach der Abgabe sehen Sie Ihr Ergebnis je Modul. Richtige Antworten und Erklärungen folgen, sobald Sie bestanden oder alle Versuche genutzt haben."),
+    "q_back": ("Back to the course", "Zurück zum Kurs"),
+    "q_seo": ("Final test and certificate: {path}", "Abschlusstest und Zertifikat: {path}"),
+    "q_desc": ("Free final test for the course {path}: {n} questions, certificate by email.", "Kostenloser Abschlusstest zum Kurs {path}: {n} Fragen, Zertifikat per E-Mail."),
+    "q_by_guide": ("Result by module", "Ergebnis je Modul"),
+    "q_reread": ("Watch the module again", "Modul wiederholen"),
+    "q_hidden": ("Correct answers and explanations for the questions you got wrong are shown once you pass or have used all attempts. Each module's result shows what to watch again.",
+                 "Richtige Antworten und Erklärungen zu falsch beantworteten Fragen sehen Sie, sobald Sie bestanden oder alle Versuche genutzt haben. Das Ergebnis je Modul zeigt, was Sie wiederholen sollten."),
+    "path": ("Course", "Kurs"),
+    "cert": ("Certificate", "Zertifikat"),
+}
+
+
+def t(lang, k, **kw):
+    s = UI[k][1 if lang == "de" else 0]
+    return s.format(**kw) if kw else s
+
+
+def lp(lang):
+    return "" if lang == "en" else f"/{lang}"
+
+
+esc = PIL.esc
+
+
+@lru_cache(maxsize=1)
+def registry():
+    try: d = json.loads(FILE.read_text("utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"::warning::{FILE.name} nicht lesbar ({e}) - keine Vorbereitungskurse"); return {"courses": []}
+    return d if isinstance(d, dict) and isinstance(d.get("courses"), list) else {"courses": []}
+
+
+@lru_cache(maxsize=1)
+def videos():
+    try: return json.loads(VIDEOS.read_text("utf-8")).get("videos") or {}
+    except (OSError, ValueError): return {}
+
+
+def courses():
+    """Freigegebene Kurse (ohne "hold")."""
+    return [c for c in registry()["courses"] if not c.get("hold")]
+
+
+def by_id(cid):
+    return next((c for c in courses() if c["id"] == cid), None)
+
+
+def title(c, lang):
+    return f'{t(lang, "prefix")}: {c["name"].get(lang) or c["name"]["en"]}'
+
+
+def cert_name(c, lang="en"):
+    return c["name"].get(lang) or c["name"]["en"]
+
+
+def course_url(BASE, c, lang):
+    return f"{BASE}{lp(lang)}/learn/course/{c['id']}/"
+
+
+def test_url(BASE, c, lang):
+    return course_url(BASE, c, lang) + "test/"
+
+
+def guide_file(c):
+    return GDIR / "en" / f"{c['id']}.md"
+
+
+def guide_url(BASE, c):
+    """Kursleitfaden (nur Englisch)."""
+    return f"{BASE}/learn/course/{c['id']}/{c['guide']['slug']}/" if c.get("guide") else ""
+
+
+def group_ids(c):
+    """Gruppen des Abschlusstests in Lernreihenfolge: Kursleitfaden, dann Module."""
+    return [f"{c['id']}-guide"] + [f"{c['id']}-m{i + 1}" for i in range(len(c["modules"]))]
+
+
+def module_videos(c):
+    return [v for m in c["modules"] for v in m["videos"]]
+
+
+def dur_s(d):
+    p = [int(x) for x in str(d or "0").split(":") if x.isdigit()]
+    s = 0
+    for x in p: s = s * 60 + x
+    return s
+
+
+def vtitle(vid):
+    x = videos().get(vid) or {}
+    return re.sub(r"\s+Kopie$", "", x.get("t") or vid).strip()
+
+
+# ---------- Abschlusstest ----------
+def quiz_doc():
+    try: d = json.loads(QUIZ_FILE.read_text("utf-8"))
+    except (OSError, ValueError): return {}
+    return d if isinstance(d, dict) and isinstance(d.get("courses"), dict) else {}
+
+
+def quiz_groups(c, lang, BASE, guide_ok=True):
+    """[{id, t, u, qs}] in Lernreihenfolge; Gruppen ohne Fragen fallen weg. u: Kursleitfaden bzw. Modul-Anker der Kursseite."""
+    ql = "de" if lang == "de" else "en"
+    d = ((quiz_doc().get("courses") or {}).get(c["id"]) or {}).get("groups") or {}
+    out = []
+    for i, gid in enumerate(group_ids(c)):
+        x = d.get(gid) or {}
+        qs = [q for q in (PIL._clean_q(y) for y in (x.get(ql) or x.get("en") or [])) if q and q["id"].startswith(gid + "-")]
+        if not qs: continue
+        if i == 0:
+            if not guide_ok: continue
+            name, u = t(lang, "guide"), guide_url(BASE, c)
+        else:
+            m = c["modules"][i - 1]
+            name, u = f'{t(lang, "module", n=i)}: {m["title"][lang]}', course_url(BASE, c, lang) + f"#m{i}"
+        out.append({"id": gid, "t": name, "u": u, "qs": qs})
+    return out
+
+
+def quiz_texts(lang):
+    return {k: t(lang, k) for k in UI if k.startswith("q_")} | {"path": t(lang, "path")}
+
+
+def quiz_box(c, lang, BASE, groups):
+    ng = len(groups) or len(group_ids(c))
+    n, need = PIL.quiz_numbers(groups) if groups else (PIL.per_group(ng) * ng, -(-PIL.per_group(ng) * ng * PIL.PASS_PCT // 100))
+    facts = [PIL.qx(lang, "q_free"), PIL.qx(lang, "q_login_need"), t(lang, "q_count", n=n, g=max(0, ng - 1)), PIL.qx(lang, "q_pass", pct=PIL.PASS_PCT, need=need, n=n),
+             PIL.qx(lang, "q_tries", m=PIL.MAX_TRIES), PIL.qx(lang, "q_certmail"), f'{t(lang, "cert")}: {cert_name(c, lang)}']
+    act = (f'<p><a class="btn main" href="{test_url(BASE, c, lang)}">{esc(PIL.qx(lang, "q_go"))}</a></p>' if groups
+           else f'<p class="pl-soon"><strong>{esc(PIL.qx(lang, "q_soon"))}</strong></p>')
+    return (f'<section class="pl-box pl-quiz" aria-labelledby="pl-quiz-h"><h2 id="pl-quiz-h">{esc(PIL.qx(lang, "q_box"))}</h2><p>{esc(t(lang, "q_box_lead"))}</p>'
+            f'<ul>{"".join(f"<li>{esc(x)}</li>" for x in facts)}</ul>{act}</section>')
+
+
+# ---------- Seiten ----------
+CSS = """<style>
+.cr-meta{color:var(--mut,#667);font-size:.92em;margin:.2em 0 1em}
+.cr-mod{margin:2.2em 0 0;scroll-margin-top:5em}.cr-mod h2{margin-bottom:.2em}.cr-mod>p{margin:.2em 0 .6em}
+.pl-vgrid small .cr-d{white-space:nowrap}
+.cr-guide{display:block;text-decoration:none;color:inherit}.cr-guide b{display:block;font-size:1.1em}
+.cr-how ol{padding-inline-start:1.3em}
+</style>"""
+
+
+def _video_li(vid, lang, pages, r2, dims):
+    x = PV.pick(vid, lang, pages) if pages else None
+    if x:
+        u, ttl, l = x
+    else:
+        u, ttl, l = f"https://www.youtube.com/watch?v={vid}", vtitle(vid), "yt"
+    if l == "yt": ttl = vtitle(vid) or ttl
+    d = (videos().get(vid) or {}).get("d") or ""
+    kind = t(lang, "yt") if l == "yt" else t(lang, "watch")
+    return (f'<li><a href="{esc(u)}"{PV._attrs(l, lang)}><span class="pl-vth">{PV.thumb(vid, r2, dims)}</span><b>{esc(ttl)}</b>'
+            f'<small>{esc(kind)}{" · <span class=" + chr(34) + "cr-d" + chr(34) + ">" + esc(d) + "</span>" if d else ""}</small></a></li>')
+
+
+def _guide_doc(c, BASE, cx):
+    """Kursleitfaden lesen und rendern -> dict oder None (Datei fehlt oder leer)."""
+    if not c.get("guide"): return None
+    d = PIL.parse_file(guide_file(c))
+    if not d or not d["h1"] or not d["article"]: print(f"Kurse: Kursleitfaden fehlt oder leer: imports/courses/en/{c['id']}.md"); return None
+    src_html, n_src, dropped = PIL.sources_html(d["sources"], "en", cx) if d["sources"] else ("", set(), set())
+    body, heads = PIL.render(d["article"], "en", cx)
+    body = PIL.fix_anchors(body, heads, cx)
+    body = PIL.finish(body, n_src, "en", dropped)
+    words = len(re.sub(r"<[^>]+>", " ", body).split())
+    return {"d": d, "body": body, "src": src_html, "words": words, "mins": max(1, round(words / 220)),
+            "title": PIL.meta_value(d["meta"], "meta title", "meta-title") or d["h1"],
+            "desc": PIL.meta_value(d["meta"], "meta description", "meta-description") or c["short"]["en"]}
+
+
+def _crumbs_html(crumbs):
+    return '<nav aria-label="breadcrumb">' + " › ".join(f'<a href="{x}">{esc(n)}</a>' for n, x in crumbs[:-1]) + f" › {esc(crumbs[-1][0])}</nav>"
+
+
+def build(g, posts, ents):
+    """Schreibt Kursseiten, Kursleitfaeden und Testseiten aller freigegebenen Kurse. g: Kontext wie bei site_pillars.build."""
+    BASE, write, page, sitemap = g["BASE"], g["write"], g["page"], g["sitemap"]
+    cs = courses()
+    if not cs: return 0
+    en_posts = {x["slug"] for x in posts if (x.get("lang") or "en") == "en" and not x.get("tr_of")}
+    de_posts = {x["slug"] for x in posts if x.get("lang") == "de"}
+    cx = PIL.Ctx(BASE, ents, en_posts, de_posts, g.get("episode_slugs"), {})
+    _pv = g.get("pillar_videos") or {}
+    pages, r2, dims = _pv.get("pages") or {}, _pv.get("r2") or {}, _pv.get("dims") or {}
+    n = 0
+    for c in cs:
+        gd = _guide_doc(c, BASE, cx)
+        dt = c.get("date") or UPDATED
+        vids = module_videos(c)
+        secs = sum(dur_s((videos().get(v) or {}).get("d")) for v in vids)
+        hrs = max(1, round(secs / 3600))
+        langs = []
+        # Kursleitfaden (en)
+        if gd:
+            d, gu = gd["d"], guide_url(BASE, c)
+            crumbs = [(t("en", "learn"), f"{BASE}/learn/"), (title(c, "en"), course_url(BASE, c, "en")), (t("en", "guide"), gu)]
+            auth = PIL._author_html(d["author"], "en", cx, g.get("author_box")) if d["author"] else ""
+            b = PIL._shell(g, "en", f'{PIL.CSS}{CSS}{_crumbs_html(crumbs)}<article class="pl-art"><h1>{esc(d["h1"])}</h1><p class="pl-meta">{esc(t("en", "guide"))} · '
+                           f'{gd["mins"]} {esc(PIL.tx("en", "min"))} · {esc(PIL.tx("en", "updated"))} <time datetime="{dt}">{dt}</time> · {esc(t("en", "part"))} <a href="{course_url(BASE, c, "en")}">{esc(title(c, "en"))}</a></p>'
+                           f'{gd["body"]}</article><nav class="pl-step" aria-label="{esc(t("en", "course"))}"><a href="{course_url(BASE, c, "en")}" rel="up"><small>{esc(t("en", "back"))}</small><b>{esc(title(c, "en"))}</b></a></nav>'
+                           + (f'<section class="pl-author">{"" if g.get("author_box") else "<h2>" + esc(PIL.tx("en", "author")) + "</h2>"}{auth}</section>' if auth else "")
+                           + (f'<section class="pl-sources" id="sources"><h2>{esc(PIL.tx("en", "sources"))}</h2>{gd["src"]}</section>' if gd["src"] else ""))
+            art = {"@context": "https://schema.org", "@type": "Article", "@id": gu + "#article", "headline": d["h1"][:110], "description": gd["desc"], "inLanguage": "en",
+                   "url": gu, "mainEntityOfPage": gu, "datePublished": dt, "dateModified": dt, "wordCount": gd["words"],
+                   "author": {"@type": "Person", "@id": f"{BASE}/community/u/{PIL.AUTHOR}/#person", "name": "Mirko Peters", "url": f"{BASE}/community/u/{PIL.AUTHOR}/"},
+                   "publisher": {"@id": f"{BASE}/#org"},
+                   "isPartOf": {"@type": "Course", "@id": course_url(BASE, c, "en") + "#course", "name": title(c, "en"), "url": course_url(BASE, c, "en")}}
+            ld = [art, PIL._crumb_ld(BASE, crumbs)]
+            faq = PIL.faq_of(d["article"])
+            if faq: ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+            write(f"learn/course/{c['id']}/{c['guide']['slug']}/index.html", page("en", gd["title"], gd["desc"], gu, b, None, ld, og_type="article"))
+            sitemap.append((gu, dt, None))
+            n += 1
+        # Kursseiten (en, de)
+        for lang in LANGS:
+            cu = course_url(BASE, c, lang)
+            groups = quiz_groups(c, lang, BASE, guide_ok=bool(gd))
+            crumbs = [(t(lang, "learn"), f"{BASE}{lp(lang)}/learn/"), (title(c, lang), cu)]
+            gcard = ""
+            if gd:
+                gcard = (f'<section class="pl-box"><a class="cr-guide" href="{guide_url(BASE, c)}"{"" if lang == "en" else " hreflang=" + chr(34) + "en" + chr(34)}><b>{esc(t(lang, "guide"))}: {esc(gd["d"]["h1"])}</b></a>'
+                         f'<p>{esc(t(lang, "guide_lead"))}</p><p class="mut">{gd["mins"]} {esc(PIL.tx(lang, "min"))}{" · " + esc(t(lang, "guide_en")) if lang != "en" else ""}</p>'
+                         f'<p><a class="btn main" href="{guide_url(BASE, c)}">{esc(t(lang, "guide_go"))}</a></p></section>')
+            mods = ""
+            for i, m in enumerate(c["modules"]):
+                li = "".join(_video_li(v, lang, pages, r2, dims) for v in m["videos"])
+                mods += (f'<section class="cr-mod" id="m{i + 1}"><h2>{esc(t(lang, "module", n=i + 1))}: {esc(m["title"][lang])}</h2><p class="mut">{esc(m["text"][lang])}</p>'
+                         f'<ul class="pl-vgrid">{li}</ul></section>')
+            how = (f'<section class="cr-how"><h2>{esc(t(lang, "how"))}</h2><ol><li>{esc(t(lang, "how_1"))}</li><li>{esc(t(lang, "how_2", cert=cert_name(c, lang)))}</li>'
+                   f'<li>{esc(t(lang, "how_3"))}</li></ol></section>')
+            meta = f'{esc(t(lang, "course"))} · {len(c["modules"])} {esc(t(lang, "modules"))} · {len(vids)} {esc(t(lang, "videos"))} · {esc(t(lang, "hours", h=hrs))}' + (f' · {esc(t(lang, "level"))}: {esc(c["level"][lang])}' if c.get("level") else "")
+            b = PIL._shell(g, lang, f'{PIL.CSS}{PV.CSS}{CSS}{_crumbs_html(crumbs)}<h1>{esc(title(c, lang))}</h1><p class="cr-meta">{meta}</p><p>{esc(c["short"][lang])}</p>'
+                           f'{how}{gcard}{mods}{quiz_box(c, lang, BASE, groups)}')
+            alts = {l: course_url(BASE, c, l) for l in LANGS}
+            parts = [{"@type": "Article", "name": gd["d"]["h1"], "url": guide_url(BASE, c), "inLanguage": "en"}] if gd else []
+            ld = [{"@context": "https://schema.org", "@type": "Course", "@id": cu + "#course", "name": title(c, lang), "description": c["short"][lang], "inLanguage": lang, "url": cu,
+                   "provider": {"@id": f"{BASE}/#org"}, "isAccessibleForFree": True, "educationalLevel": (c.get("level") or {}).get(lang, ""),
+                   "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"},
+                   "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{hrs}H"},
+                   "educationalCredentialAwarded": cert_name(c, lang), **({"hasPart": parts} if parts else {})},
+                  {"@context": "https://schema.org", "@type": "ItemList", "name": title(c, lang), "itemListElement": [
+                      {"@type": "ListItem", "position": k + 1, "url": f"https://www.youtube.com/watch?v={v}", "name": vtitle(v)} for k, v in enumerate(vids)]},
+                  PIL._crumb_ld(BASE, crumbs)]
+            write(f"{lp(lang)[1:] + '/' if lang != 'en' else ''}learn/course/{c['id']}/index.html",
+                  page(lang, title(c, lang), c["short"][lang][:155], cu, b, alts, ld, xdefault=alts["en"], og_type="website"))
+            sitemap.append((cu, dt, alts))
+            langs.append((lang, groups, crumbs))
+            n += 1
+        # Testseiten (noindex)
+        pa = {"id": c["id"], "title": {l: title(c, l) for l in LANGS}}
+        for lang, groups, crumbs in langs:
+            write(f"{lp(lang)[1:] + '/' if lang != 'en' else ''}learn/course/{c['id']}/test/index.html",
+                  PIL.quiz_page(g, lang, groups, pa, crumbs, [l for l, _, _ in langs], urls=lambda l, _c=c: (test_url(BASE, _c, l), course_url(BASE, _c, l)),
+                                n_groups=len(group_ids(c)), texts=quiz_texts(lang)))
+    if cx.warn:
+        print(f"Kurse: {len(cx.warn)} Hinweise zu Links (Link entfällt, Text bleibt):")
+        for w in sorted(set(cx.warn))[:30]: print("  ", w)
+    print(f"Kurse: {len(cs)} Vorbereitungskurse, {n} Seiten")
+    return n
+
+
+def hub_cards(lang, BASE):
+    """Karten der Vorbereitungskurse fuer die Lern-Hubs (en: /learn/, de: /de/learn/)."""
+    if lang not in LANGS: return ""
+    return "".join(f'<a class="ln-card" href="{course_url(BASE, c, lang)}"><b>{esc(title(c, lang))}</b><span>{esc(c["short"][lang])}</span></a>' for c in courses())
+
+
+def hub_html(lang, BASE):
+    c = hub_cards(lang, BASE)
+    return f'<h2>{esc(t(lang, "courses"))}</h2><div class="ln-grid">{c}</div>' if c else ""

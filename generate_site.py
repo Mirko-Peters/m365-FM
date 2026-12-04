@@ -1716,6 +1716,11 @@ def build():
         print(f"::warning::Passende Videos: {type(_ex).__name__}: {_ex} - Leitfaeden ohne Karte")
         _ctx.pop("pillar_videos", None)
     PIL.build(_ctx, _posts, LRN.ENTS)
+    try:   # Video-Vorbereitungskurse (data/courses.json, site_courses.py): Kursseite, Kursleitfaden, Abschlusstest je Kurs
+        import site_courses as CRS
+        CRS.build(_ctx, _posts, LRN.ENTS)
+    except Exception as _ex:
+        print(f"::warning::Vorbereitungskurse: {type(_ex).__name__}: {_ex} - keine Kursseiten"); import traceback; traceback.print_exc()
     import site_library as LIB
     LIB.build(_ctx, LIB.fetch_items(COMMUNITY_API), _people, COMMUNITY_API)
     import site_guests as GST
