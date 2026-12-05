@@ -1,0 +1,154 @@
+{
+ "en": {
+  "html": "<p>Your customer data probably lives in several places right now, and nobody can say with confidence which copy is current. Sales figures sit in one cloud, marketing files in another, and the customer list in a Microsoft app. Microsoft Fabric shortcuts were built to solve exactly this problem, and they work in a way that surprises many newcomers.</p>\n<p>This article explains what a shortcut actually is, where it can live, what it can point to, and which trade-offs rarely get mentioned. It also covers how shortcuts fit with the Microsoft 365 and Azure tools you may already use.</p>\n\n<h2>What Is a Microsoft Fabric Shortcut?</h2>\n<p>Microsoft Fabric is Microsoft's all-in-one platform for working with data. Every Fabric setup includes a single storage layer called <strong>OneLake</strong>. Think of it as one large, organized drive for all of your company's analytics data. It is switched on automatically as soon as you get Fabric, so you don't create it, you can't delete it, and you can't accidentally create a second one. OneLake runs on Azure storage and keeps your tables in open formats, which means your data isn't trapped in a format that only one vendor can read.</p>\n<p>Inside that drive, a shortcut is simply a pointer. It is an object that says: the real data lives over there, so fetch it from there. Two terms appear throughout the documentation:</p>\n<ul>\n<li><strong>Target path:</strong> the place where the data actually lives.</li>\n<li><strong>Shortcut path:</strong> the place where the shortcut appears.</li>\n</ul>\n<p>When you create a shortcut in your lakehouse, you place a signpost at the shortcut path. It points to the target path, and the data itself never moves.</p>\n<p>A desktop icon that opens a photo stored in a folder elsewhere is a good comparison. The icon is not the photo, and it is not a copy of the photo. It is a reference that works because your computer knows where to look. Engineers describe shortcuts as symbolic links, which is the technical term for the same idea. Delete the icon and the photo is still there. In the same way, you can remove a shortcut without fear of losing the data behind it.</p>\n\n<h2>Why Copying Data Costs More Than You Think</h2>\n<p>Copying data is expensive and tedious. If two teams each store their own copy of the customer data, you pay for storage twice. Worse, you end up with two versions that drift apart the moment someone updates one copy and forgets the other.</p>\n<p>A shortcut avoids both problems. There is one copy in one place, and every team that needs it reaches it from there. When the source changes, the change is visible through the shortcut, so nobody has to run nightly synchronization jobs. Table definitions stay in sync as well: if someone adds a column at the source, the shortcut picks it up without you rebuilding anything.</p>\n<p>A shortcut is a reference, not a copy. Everything else follows from that principle.</p>\n\n<h2>Where a Shortcut Can Live: Tables vs. Files in a Lakehouse</h2>\n<p>You can currently create shortcuts in two main places, both inside Fabric. The first is a <strong>lakehouse</strong>, Fabric's workspace for storing and analyzing large amounts of data. The second is a KQL database for real-time data, which is a more advanced topic. If you are new to Fabric, the lakehouse is where you will work.</p>\n<p>A lakehouse has two main folders that behave differently, and where you create your shortcut determines how it behaves.</p>\n<h3>Shortcuts under Tables</h3>\n<p>Creating a shortcut under <strong>Tables</strong> tells Fabric that the target is a real table. Shortcuts in this folder must sit at the top level; you can't place them in a subfolder. If the data at the target is in Delta format, the lakehouse recognizes it as a table that you can use with SQL queries and in Power BI. The table definition synchronizes on its own, so new columns at the source appear without manual work.</p>\n<p>One small quirk is worth knowing: Delta doesn't allow spaces in table names. If you name a shortcut with a space, Fabric won't treat it as a Delta table.</p>\n<h3>Shortcuts under Files</h3>\n<p>Under <strong>Files</strong>, the rules are looser. You can place a shortcut at any level of the folder hierarchy and point it at any file format, from spreadsheets to images. The catch is that nothing automatically becomes a table here. File shortcuts are great for developers who want to read raw data with Spark, but they won't appear by themselves in your SQL queries or Power BI reports.</p>\n<p>A simple rule covers most cases: use Tables when you want to work with the data in SQL queries and reports, and use Files for raw data you still need to process.</p>\n\n<h2>What a Shortcut Can Point To: Internal and External Sources</h2>\n<p>The list of possible targets is long. Some live inside Fabric, others in the wider world outside.</p>\n<h3>Internal targets</h3>\n<p>Within Fabric, a shortcut can point to another lakehouse, a warehouse, a KQL database, a mirrored database, a mirrored Azure Databricks catalog, a SQL database, or a semantic model. The simple takeaway: if the data is already stored somewhere in Fabric, you can use it from another place in Fabric without copying it. One team's data appears in your workspace, and your users never need to know it actually sits next door.</p>\n<h3>External sources</h3>\n<p>This is the exciting part. External targets include Azure Data Lake Storage Gen2, Azure Blob Storage, Amazon S3 and S3-compatible storage, Google Cloud Storage, Dataverse, OneDrive and SharePoint, and even on-premises or network-restricted locations through a gateway. Your data doesn't have to move into the Microsoft world to be usable there. If your company keeps files in an Amazon bucket and a Google Cloud bucket, you can bring them together in Fabric without first transferring them over the internet.</p>\n<p>Once a shortcut exists, many tools can read it. Spark notebooks can read it, SQL can query it if it is a table, and real-time tools can use it too. Power BI can read it through a semantic model, including in Direct Lake mode. Even applications outside Fabric can access it through the OneLake API, because OneLake speaks the same storage language as Azure Data Lake Storage.</p>\n<h3>A word on Iceberg</h3>\n<p>Iceberg is another open table format, one that some companies, including Snowflake, rely on heavily. OneLake can generate so-called virtual metadata that lets Fabric read a supported Iceberg table like a normal table, without rewriting the underlying data. Snowflake can remain the leading system and main writer while Fabric reads the same data through a shortcut.</p>\n\n<h2>A Real-World Example: Four Workspaces, One Source of Truth</h2>\n<p>Picture a company with four separate Fabric workspaces. Sales owns the sales transactions. Finance owns the budgets. A shared workspace holds the master data everyone needs, such as customers, products, and dates. The fourth workspace, Executive Analytics, needs a bit of everything.</p>\n<p>The obvious move would be to copy all of that data into the executive workspace. It works, but it creates a second dataset to store, a second set of pipelines to maintain, and a second place where numbers can go stale.</p>\n<p>The better approach is to create shortcuts. Executive Analytics points to the authoritative sales tables, the finance tables, and the shared reference tables, and presents them together in its own lakehouse. To a report developer on that team, the result looks like a clean collection of tables. They may not know which tables are stored physically in the workspace and which are shortcuts leading elsewhere, and in a well-built system they don't need to. Fabric resolves those paths behind the scenes. A report gets built, the numbers match, and nobody moves a single file.</p>\n<p>There is a design lesson in this:</p>\n<ul>\n<li>Keep truly shared data, such as the customer list, the product list, and the date table, in one workspace that serves as the source of truth.</li>\n<li>Leave specialized data with the team that owns it, since they understand it best.</li>\n<li>Let everyone else point to what they need.</li>\n</ul>\n<p>The temptation to build one giant workspace containing everything is strong, but it usually ends in a mess nobody wants to maintain.</p>\n\n<h2>The Trade-offs Nobody Mentions: Speed, Dependency, and Control</h2>\n<p>Tidy doesn't mean free, and some trade-offs get glossed over in most introductions.</p>\n<h3>Speed</h3>\n<p>A shortcut neither copies nor preloads the data. Nothing happens until someone requests it, and then Fabric fetches it from where it actually lives. The first read can therefore be slower than reading a local copy, especially if the source sits in another cloud or behind an on-premises gateway. Performance depends on the distance to the source, the network latency in between, and how the files are organized. It also depends on whether the source is available at that moment and which engine performs the read.</p>\n<p>Microsoft offers a way to soften this: <strong>shortcut caching</strong>. When a lakehouse reads a file through a supported shortcut, it can store a copy in a cache for the workspace. Later requests are served from the cache instead of hitting the network again. You set how long cached files are kept, from 1 to 28 days, and the clock resets each time a file is accessed. Two limitations apply: files larger than 1 gigabyte are not cached, and the cache fills file by file as users access data, so it doesn't help the very first person who opens something. Caching is supported for Google Cloud Storage, Amazon S3-compatible storage, and shortcuts through the on-premises gateway. It is a real improvement for repeated reads and can reduce cross-cloud data transfer costs, but it doesn't turn a shortcut into a local table.</p>\n<h3>Dependency</h3>\n<p>A shortcut depends on the object it points to. If someone moves or deletes the target, the shortcut breaks, and so does any report built on it. If the source changes its structure, every downstream process is affected, which is usually what you want, but sometimes isn't. You also don't get the same control over table maintenance that you have with a table you fully own.</p>\n<h3>When to copy instead</h3>\n<p>Microsoft's own guidance describes clear cases where a copy is the better choice:</p>\n<ul>\n<li>You need extensive transformations before the data can be used.</li>\n<li>Regulations or policies require the data to stay in a specific region.</li>\n<li>You need full control over how the table evolves and is maintained.</li>\n</ul>\n<p>A shortcut is a wonderful default, but not always the right answer. Knowing the difference separates a solid setup from a fragile one.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<h3>1. Assuming deletes can't cascade</h3>\n<p>This is the one that can really hurt. Shortcuts don't cascade deletes, and that cuts both ways. If you delete the shortcut itself, the data at the target stays completely safe. But if you delete a file or folder inside a writable shortcut and you have delete permissions at the target, you delete it at the target as well. The shortcut was a door, and you just walked through it and knocked down a wall. Take care before cleaning up any folder that might contain a shortcut.</p>\n<h3>2. Treating files and tables as interchangeable</h3>\n<p>A folder full of plain Parquet files is not a Delta table, and a shortcut under Files doesn't appear as a table you can run SQL on. To query it, you need to transform the data or load it into Delta. It is easy to create a file shortcut, open Power BI, and wonder why the data isn't there.</p>\n<h3>3. Expecting raw files to become tables on their own</h3>\n<p>They won't, but Fabric offers a shortcut transformation that does. Point it at a folder of CSV, Parquet, JSON, or Excel files, and Fabric copies and converts them into a managed Delta table that stays in sync and checks the source every two minutes. That is handy, but it isn't entirely copy-free, since a Delta table is created. It is also a different tool from a simple shortcut and doesn't cover complex joins or business rules, which still belong in a proper pipeline.</p>\n<h3>4. Ignoring the limits</h3>\n<p>A single Fabric item can hold up to 100,000 shortcuts and up to 100 unique data connections. A single OneLake path can contain up to 10 shortcuts. Shortcut names can't contain percent or plus signs, and schema shortcuts only work in lakehouses with schemas enabled. None of this will bother you on day one, but it will as you scale.</p>\n<h3>5. Assuming your permissions carry over</h3>\n<p>Internal shortcuts use your own identity, so you need access to the target. External shortcuts use a stored connection identity instead, which means anyone with access to the lakehouse can read through them. When both a shortcut path and a target path are involved, the stricter of the two permissions wins. This is more of a design detail than a day-one problem, but it explains many confusing access errors.</p>\n\n<h2>How Shortcuts Fit with Microsoft 365 and Azure</h2>\n<p>On the Microsoft 365 side, the visible win is <strong>Power BI</strong>. When a shortcut sits in the Tables folder, it can feed a semantic model and a report. This even works in Direct Lake mode, which loads the data straight into the report's memory without a separate import step. You point at the data, and it appears where you already work.</p>\n<p>There is also a connection many people already know: <strong>OneDrive and SharePoint</strong>. Fabric lets you point a shortcut directly at files in SharePoint or OneDrive, which is convenient because that is where daily documents already live. If your team keeps a spreadsheet in SharePoint, it can appear in Fabric without anyone copying it.</p>\n<p>Then there is <strong>Dataverse</strong>. If your team builds applications with Power Apps or the broader Power Platform, that data likely lives in Dataverse, and a shortcut can reach it. This bridges Fabric to those business tools, so your business data can sit alongside everything else.</p>\n<p>The Azure side fits in the same way. OneLake is built on Azure Data Lake Storage, so Azure tools such as Synapse and Databricks can access it through the same APIs you already use. Fabric capacity is purchased through Azure and billed by the second with a one-minute minimum, with the option of an annual reservation to save money.</p>\n<h3>Licensing and cost</h3>\n<p>Fabric runs on a capacity, and a user license alone isn't enough. The good news is that there is a way to try it: the Fabric trial runs for 60 days and gives you the equivalent of an F64 capacity, which leaves plenty of room to explore. A free Fabric license is assigned automatically when you first sign in. You can only create lakehouses and notebooks if the workspace is backed by a capacity or a trial. A common stumbling block is that a Premium Per User license by itself doesn't include Fabric capacity and therefore doesn't unlock these workloads.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Treat a shortcut as a pointer, not a copy. Deleting the shortcut doesn't delete the source data.</li>\n<li>Create shortcuts under Tables for data you want to use in SQL and Power BI, and under Files for raw data you still need to process.</li>\n<li>Remember that Delta table names can't contain spaces, and that Tables shortcuts must sit at the top level.</li>\n<li>Keep truly shared data in one workspace as the source of truth, leave specialist data with its owners, and let other teams point to it.</li>\n<li>Expect slower first reads from distant or on-premises sources, and consider shortcut caching for repeated reads.</li>\n<li>Be careful when deleting files or folders inside writable shortcuts, since you can delete at the target too.</li>\n<li>Choose a copy instead when you need heavy transformation, regional data residency, or full control over table maintenance.</li>\n<li>Plan for the limits and permission rules before you scale, and remember that Fabric needs a capacity or a trial.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>A Fabric shortcut is a pointer, not a copy. It can reach data inside and outside Fabric, across Azure, Amazon, Google Cloud, Dataverse, and SharePoint, and it stays in sync with the source. That makes it a strong default for ending the cycle of duplicate datasets and stale numbers. It also brings real trade-offs in speed, dependency, and control, so weigh them before committing. Start by asking where your data lives today and whether a shortcut can reach it.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Microsoft Fabric Shortcuts at a Glance",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Pointer, not copy",
+     "text": "A shortcut points to the target path, so the data itself never moves."
+    },
+    {
+     "kopf": "Choose the location",
+     "text": "Use Tables for SQL and reports, Files for raw data you still need to process."
+    },
+    {
+     "kopf": "Pick your target",
+     "text": "Point to Fabric items or external sources like Azure, Amazon S3, Google Cloud, SharePoint."
+    },
+    {
+     "kopf": "Keep one source",
+     "text": "Store shared data once as the source of truth and let other teams point to it."
+    },
+    {
+     "kopf": "Weigh the trade-offs",
+     "text": "Expect slower first reads and dependency on the source; consider caching or a copy."
+    },
+    {
+     "kopf": "Avoid the pitfalls",
+     "text": "Deleting inside writable shortcuts can delete at the target; files are not tables."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is a Microsoft Fabric shortcut?",
+    "a": "A Microsoft Fabric shortcut is a pointer inside OneLake that references data stored elsewhere. The data itself never moves or gets copied. Engineers compare it to a symbolic link or desktop icon: deleting the shortcut doesn't delete the original data."
+   },
+   {
+    "q": "What is the difference between shortcuts under Tables and under Files in a Fabric lakehouse?",
+    "a": "Shortcuts under Tables must sit at the top level, and Delta-format targets are recognized as tables usable in SQL queries and Power BI. Shortcuts under Files can sit at any folder level and accept any format, but never become tables automatically."
+   },
+   {
+    "q": "Does deleting a Microsoft Fabric shortcut delete the original data?",
+    "a": "No, deleting the shortcut itself leaves the target data safe. However, if you delete a file or folder inside a writable shortcut and have delete permissions at the target, the data is also deleted at the source."
+   },
+   {
+    "q": "Are Fabric shortcuts slower than local data, and how can caching help?",
+    "a": "The first read can be slower because data is fetched from its source on request, especially across clouds or gateways. Shortcut caching stores accessed files for 1 to 28 days, speeding repeat reads, but doesn't cache files over 1 GB."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Shortcuts Under Tables vs. Files",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Tables folder",
+     "punkte": [
+      "Shortcuts must sit at the top level, no subfolders",
+      "Delta-format targets are recognized as real tables",
+      "Usable with SQL queries and in Power BI",
+      "Table definition synchronizes automatically",
+      "Table names with spaces are not treated as Delta"
+     ]
+    },
+    "rechts": {
+     "titel": "Files folder",
+     "punkte": [
+      "Shortcuts can sit at any level of the hierarchy",
+      "Any file format works, from spreadsheets to images",
+      "Nothing automatically becomes a table",
+      "Great for reading raw data with Spark",
+      "Won't appear by themselves in SQL or Power BI"
+     ]
+    }
+   },
+   {
+    "titel": "Shortcut Limits and Caching at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "100,000",
+      "text": "Maximum shortcuts a single Fabric item can hold"
+     },
+     {
+      "wert": "100",
+      "text": "Maximum unique data connections per Fabric item"
+     },
+     {
+      "wert": "10",
+      "text": "Maximum shortcuts within a single OneLake path"
+     },
+     {
+      "wert": "1–28 days",
+      "text": "Configurable retention period for cached shortcut files"
+     },
+     {
+      "wert": "1 GB",
+      "text": "Files larger than this are not cached"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What happens to the underlying data when you delete a Fabric shortcut itself?",
+    "opts": [
+     "The data at the target path is permanently deleted as well",
+     "The data moves back to the original source location",
+     "The data at the target path remains completely safe",
+     "The data is archived for 28 days before removal"
+    ],
+    "a": 2,
+    "why": "A shortcut is only a pointer, so deleting it leaves the target data untouched. Deleting files inside a writable shortcut, however, can delete them at the target."
+   },
+   {
+    "q": "Where must a shortcut be created for Fabric to recognize Delta data as a table?",
+    "opts": [
+     "At the top level of the Tables folder",
+     "In any subfolder of the Files folder",
+     "Inside a KQL database only",
+     "In a separate workspace named after the source"
+    ],
+    "a": 0,
+    "why": "Shortcuts under Tables must sit at the top level, not in subfolders. Delta data there is recognized as a table usable with SQL and Power BI."
+   },
+   {
+    "q": "What does shortcut caching do for shortcuts to sources like Amazon S3?",
+    "opts": [
+     "It permanently converts the source data into a local Delta table",
+     "It stores accessed files in the workspace cache for repeated reads",
+     "It automatically caches every file before any user requests it",
+     "It allows caching of files larger than 1 gigabyte"
+    ],
+    "a": 1,
+    "why": "Caching stores files in the workspace after they are first accessed, speeding up later reads and reducing cross-cloud transfer costs. Files over 1 GB aren't cached."
+   },
+   {
+    "q": "According to the article, when is copying data better than using a shortcut?",
+    "opts": [
+     "When the data is already stored in another Fabric lakehouse",
+     "When two teams need to read the same customer list",
+     "When you want changes at the source to appear immediately",
+     "When regulations require the data to remain in a specific region"
+    ],
+    "a": 3,
+    "why": "Microsoft's guidance lists extensive transformations, region-bound data requirements, and the need for full table control as cases where copying beats shortcuts."
+   }
+  ],
+  "h": "ea7ff309abd86d6c"
+ }
+}

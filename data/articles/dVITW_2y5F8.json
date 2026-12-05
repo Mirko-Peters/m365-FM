@@ -1,0 +1,150 @@
+{
+ "en": {
+  "html": "<p>Somewhere in your organization, an app is running that nobody remembers building. It still works, so nobody asks questions. That is exactly the kind of problem governance is meant to solve. Power Platform governance is the set of rules that keeps low-code projects from falling apart as they grow, and once you can name its parts, it stops being an abstract burden and becomes a set of decisions you can actually make.</p>\n\n<p>This guide explains the core building blocks in plain language: environments, data policies, a Center of Excellence, and monitoring. By the end, each of them should make practical sense, even if you have never touched an admin setting.</p>\n\n<h2>What Power Platform Governance Really Means</h2>\n\n<p>Governance is probably the least exciting word in the whole conversation, which is exactly why most people skip over it. Strip away the jargon and it means the rules and habits an organization uses to decide how a tool gets used. Microsoft describes Power Platform governance as the policies, practices and tools that keep the platform efficient, secure and compliant. The simple version is easier to hold onto: someone has to decide what belongs where, what is allowed to interact with what, and who to call when something breaks.</p>\n\n<p>Many beginners hear the word and assume it exists to slow them down. Badly implemented governance does exactly that. Good governance does the opposite. A guardrail on a mountain road does not make you slower; it is the reason you can take the curve at speed without ending up in the forest.</p>\n\n<h3>The tension at the heart of the platform</h3>\n\n<p>The Power Platform is deliberately easy to use. Anyone can build a working app in an afternoon without asking permission. That openness is also what makes it hard to keep things tidy six months later. The platform invites everyone in and leaves the cleanup to whoever notices the mess first.</p>\n\n<h3>Four concerns, one habit</h3>\n\n<p>Governance is not a single switch you flip. It is a habit an organization adapts as platform use grows, and it keeps circling the same four concerns:</p>\n\n<ul>\n<li>Your work needs a home.</li>\n<li>Your work needs boundaries.</li>\n<li>Someone must be responsible for the rules.</li>\n<li>Someone must watch for problems.</li>\n</ul>\n\n<p>Governance is also better understood as a relationship than as a department. It is the relationship between the people who build and the people who are responsible for the underlying platform. When that relationship is healthy, nobody notices governance, because nothing breaks and nobody gets locked out. You only hear about it when it is missing.</p>\n\n<h2>Why Ungoverned Low-Code Becomes a Business Risk</h2>\n\n<p>Without any governance, the everyday things people build start to collide. Two colleagues solve the same problem, build the same app, and now two versions circulate while nobody knows which one is correct. The bigger issue is where all this work quietly ends up.</p>\n\n<p>Microsoft offers a comparison that makes this tangible: imagine everyone in your company sharing a single OneDrive folder for all their documents. That is roughly what a single shared Power Platform environment looks like. It feels convenient until it doesn't.</p>\n\n<h3>A quick note on tenants</h3>\n\n<p>A tenant is your organization's private space inside the Microsoft cloud, and everything discussed here lives inside it. Within that space you find environments, and each environment is its own small container.</p>\n\n<h3>The orphaned app problem</h3>\n\n<p>The risk that keeps administrators awake at night is a human one. Someone builds an app, becomes the only person who understands it, and then changes jobs. Microsoft calls such resources ownerless and treats them as a genuine business continuity risk. That is a formal way of saying the thing keeps running, but nobody is left who can fix it.</p>\n\n<p>There is a quieter version of the same problem. An app built as a quick fix grows until an entire team depends on it, with no backup, no owner and no plan. By the time someone notices, the stakes are far higher than the afternoon it took to build.</p>\n\n<p>Governance, then, is not about order for its own sake. It is about making sure that things people rely on do not become unstable without anyone noticing. A useful exercise: think of the last useful thing you built, then ask what would happen if you simply disappeared. That is exactly the scenario governance is designed to survive.</p>\n\n<h2>Power Platform Environments: Separate Rooms for Your Work</h2>\n\n<p>An environment is exactly what it sounds like: a room where your apps, flows and their data live together. You can have as many rooms as you need, and each can have its own rules. The point of the rooms is separation, so that work on one project does not spill into another.</p>\n\n<p>This separation is enforced, not merely recommended. An app created in one environment can only reach data sources in that same environment. That surprises people who assume everything is connected. In Microsoft's own example, an app in a test environment simply cannot see the database in the development environment, even though both belong to the same company.</p>\n\n<h3>The different types of environments</h3>\n\n<ul>\n<li><strong>Default:</strong> provisioned automatically and shared by everyone in the organization. Microsoft notes that it offers no backup guarantees and should not be used for production workloads.</li>\n<li><strong>Production:</strong> built for lasting work you genuinely rely on.</li>\n<li><strong>Sandbox:</strong> a practice space you can copy and reset at any time.</li>\n<li><strong>Developer:</strong> your personal workspace.</li>\n<li><strong>Test:</strong> short-lived, and it deletes itself after a while.</li>\n</ul>\n\n<h3>Why the default environment is the riskiest room</h3>\n\n<p>The most dangerous room in a tenant is usually the default environment, and the reason is almost amusing: it is where everyone starts. Your first app is very likely sitting there right now. It is shared with the whole company, it cannot be deleted, and Microsoft says openly that it is not meant for things you depend on. Yet it is the default landing spot for every newcomer, so the place that feels safest is often the riskiest.</p>\n\n<p>Microsoft's recommended fix is gentler than you might expect. Rather than banning the shared room, you route new makers into their own personal environments when they create things, which keeps the shared space free for simple experiments. Anything serious moves into an environment with real safeguards. That is a much better ending than an app growing up in public.</p>\n\n<h3>Makers and environment admins</h3>\n\n<p>Every environment has people who can build in it, called makers, and people who manage it, called environment admins. Makers create apps and flows. Admins decide who gets access, which rules apply, and when an environment should be retired. Most beginners are makers, and that is perfectly fine: a maker's job is to build good things, not to worry about the underlying infrastructure.</p>\n\n<p>Newer capabilities even let admins apply one shared set of rules to a whole group of environments at once, so a policy cannot quietly drift in one place while another stays the same. For you as a builder, this mostly shows up as consistency: the rules you learn on day one still apply a year later.</p>\n\n<h2>Data Loss Prevention Policies: The Traffic Rules</h2>\n\n<p>Environments decide where your work lives, but they say nothing about what it is allowed to touch. That is the job of data policies. To understand them, you first need one small term: a connector is the plug that lets an app or flow talk to something else, whether that is Outlook, SharePoint or a service outside Microsoft. Every app you have ever built is really just a few of these plugs wired together.</p>\n\n<p>A data policy is a guardrail laid over those plugs. Microsoft describes data policies as a way to reduce the risk of users accidentally exposing organizational data, a polite way of saying they stop well-meaning people from moving sensitive information where it doesn't belong.</p>\n\n<h3>Three buckets for connectors</h3>\n\n<p>Every connector is sorted into one of three groups: a business bucket for work data, a non-business bucket for personal services, and a blocked bucket for anything nobody should use. Two of these buckets are open for work; one is permanently closed.</p>\n\n<h3>The rule that catches almost everyone</h3>\n\n<p>Two connectors that are each perfectly allowed can still be forbidden together. If you place SharePoint in the business bucket and a personal email service in the non-business bucket, you can no longer build a flow that uses both. Within a bucket you can combine freely. Across buckets, the door stays shut.</p>\n\n<p>A related detail: when a new policy is created, every connector lands in the non-business bucket by default, so nothing gets enabled by accident. The safest option is the one you get without doing anything.</p>\n\n<h3>Policy changes are not instant</h3>\n\n<p>Imagine a flow scheduled to run every morning at three. It runs flawlessly for months, and one day it fails with a message that the connection is broken. The maker did nothing wrong. The policy changed, and the flow relied on a combination that is no longer permitted.</p>\n\n<p>Microsoft is open about the fact that enforcement is not immediate. Most policy changes take effect within an hour, and in extreme cases it can take up to a day, depending on load. Worth knowing before you panic because a policy seems to have no effect yet.</p>\n\n<p>Admins can also be more precise than simply blocking. They can allow read access to a service while blocking changes to it, and they can target specific endpoints instead of whole services. You do not need that level of detail as a beginner, but it shows the system can be fine-tuned rather than just switched on and off.</p>\n\n<p>The rule of thumb that prevents the most confusion: if two tools need to work together in the same app, they must sit in the same bucket, and that is a deliberate admin decision you cannot override from inside a flow. The goal was never to obstruct you. It is to make sure the combination you choose is safe, so everything within a bucket keeps working exactly as before.</p>\n\n<h2>The Center of Excellence: Who Owns the Rules</h2>\n\n<p>Rules do not enforce themselves, so somebody has to be accountable. A Center of Excellence, or CoE, is a team within the organization that sets standards, shares best practices and supports makers. It is less a department than a small group with a clear job.</p>\n\n<p>Microsoft is refreshingly honest about what this means. Its documentation says a Center of Excellence needs people, communication and defined processes, with tools being only a means to an end. In other words, buying a toolkit is not governance. Having someone who genuinely cares is.</p>\n\n<h3>What happened to the CoE Starter Kit</h3>\n\n<p>Search for Power Platform governance and you will find the CoE Starter Kit everywhere. For years it was the answer to this question. Microsoft's own documentation now states clearly that the CoE Starter Kit is no longer actively maintained, and that its core capabilities have moved into the Power Platform admin center.</p>\n\n<p>The kit was a reference implementation built from the platform's own tools, with dashboards for an overview of the tenant, processes for cleanup, and a welcome for newcomers. It was never really a product; it was a very good example you could copy. The good news is that nothing useful was lost. The important parts now live in the product itself, where they are maintained for you.</p>\n\n<p>That built-in path has a name you will hear often: Managed Environments let admins set rules once and apply them across many environments without clicking through everything individually.</p>\n\n<p>The takeaway for a beginner is simple. Governance has an owner, usually a small team rather than a huge department. And there is a practical reason this matters even if you never run a Center of Excellence yourself: when you need something you don't have, such as a new connector or environment, there is a known place to send your request, so it doesn't disappear into nothing.</p>\n\n<h2>Monitoring and Analytics: Seeing What Is Actually Happening</h2>\n\n<p>Setting rules is one job; knowing what actually happens is another. Beginners rarely think about this part, yet it decides whether everything before it works. Without it, nobody would know an app exists, or that it stopped working six weeks ago.</p>\n\n<p>Tenant-level analytics brings activity from every environment in your tenant into a single view, so an administrator can see what is being created and what is actually being used. Microsoft notes that reports take a day or two to fill after being switched on, which is worth remembering before you assume nothing is happening.</p>\n\n<h3>Turning the orphaned app into a list entry</h3>\n\n<p>There is also a running list of items to look at. It surfaces resources whose owners have left the company, as well as resources nobody has touched in a long time. Suddenly the orphaned app is no longer an anecdote but an entry on a screen. The fix is pleasantly dull: you either find a new owner for the app or retire it. Either way, someone finally knows it exists.</p>\n\n<p>Alongside the reports, a short weekly summary flags apps and flows that have gone inactive, so problems are caught before a whole team depends on them. A healthy app has an owner, a home, and a safe path from the test environment into the real one without being rebuilt from scratch each time.</p>\n\n<h3>Who sees what</h3>\n\n<p>Who can see these reports matters too. Environment admins see the areas they are responsible for, while platform admins can see everything. That keeps visibility useful without handing everyone the keys to the whole building. One honest caveat: if you switch reporting off, the history is deleted, so it is something to enable deliberately and then leave on.</p>\n\n<p>Monitoring also shows you not only what is broken but what is popular, and that is often the same thing. The app everyone loves is usually the one everyone would miss, which makes it exactly the one to protect with an owner and a plan. None of this happens automatically. Someone has to switch the reports on, decide what counts as unused, and act on the list. It is the thankless part of governance, and it is often what saves an organization.</p>\n\n<h2>Finding the Balance: Control Without Killing Freedom</h2>\n\n<p>The real decision in governance is how tightly to turn the screw. Clamp down too hard and people quietly build on their laptops with tools you have never heard of. Let things go too loose and the shared space turns into a junk room. Both are governance failures, and both are common.</p>\n\n<p>The balance Microsoft recommends is more sensible than it sounds: keep the shared environment tight, make the production environment reasonable, and treat the rules as something you explain rather than spring on people. That last part matters more than the technology. A new policy introduced without telling anyone feels like a restriction, and users look for workarounds. A rule nobody understands is a rule people will route around.</p>\n\n<p>In practice, the balance usually shows up as a tiered structure rather than one blanket rule. The shared environment gets the strictest rules, since everyone has access to it. Team and production environments get more room, because people there are working with a purpose. None of this is complicated, and it mirrors how most sensible organizations already handle shared drives and meeting rooms.</p>\n\n<h3>Good habits for builders</h3>\n\n<p>Microsoft's guidance for makers is short and worth following: keep your workspace clean, share things carefully, and protect the data entrusted to you. Those three habits prevent most of the problems governance is meant to catch.</p>\n\n<h2>Common Pitfalls to Avoid</h2>\n\n<ul>\n<li><strong>Building important things in the default environment.</strong> It is shared with everyone, cannot be deleted, and offers no backup guarantees.</li>\n<li><strong>Leaving apps without an owner.</strong> When the only person who understands an app moves on, it becomes a continuity risk.</li>\n<li><strong>Combining connectors across buckets.</strong> Two individually allowed connectors can still be forbidden together.</li>\n<li><strong>Expecting policy changes to apply instantly.</strong> Most take effect within an hour, but it can take up to a day.</li>\n<li><strong>Buying a toolkit and calling it governance.</strong> People, communication and processes come first.</li>\n<li><strong>Turning off reporting.</strong> Doing so deletes the history.</li>\n<li><strong>Introducing rules without explanation.</strong> Unexplained restrictions invite workarounds.</li>\n<li><strong>Squeezing too tight or letting go too loose.</strong> Both extremes are governance failures.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Remember the four concerns: a home for your work, boundaries, an owner for the rules, and someone watching for problems.</li>\n<li>Build real work in a dedicated environment, not in the default one; use personal environments for experiments.</li>\n<li>Know which bucket your connectors sit in, and keep tools that must work together in the same bucket.</li>\n<li>If a flow suddenly fails, check whether a data policy changed recently, and allow time for changes to take effect.</li>\n<li>Make sure every app you build has an owner and a backup plan, and ask yourself whether someone else could explain it if you left.</li>\n<li>Know where to send requests for new connectors or environments.</li>\n<li>Explain rules instead of imposing them, and use tiered strictness rather than one blanket policy.</li>\n<li>Switch on tenant-level reporting, keep it on, and act on what it shows.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>Governance is the full set of rules that keeps the Power Platform usable. Environments are the rooms where your work happens, data policies are the traffic rules that decide which connectors can be combined, a Center of Excellence is the team that owns those rules, and monitoring is how you find out when something needs attention. None of these parts is complicated on its own; the trick is seeing how they fit together. Governance is not the price you pay for using the Power Platform. It is the reason you can keep using it as your work grows, and the reason what you built last year is still running next year. So here is a question to take with you: if you left your organization tomorrow, could someone else explain the apps and flows you created?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Power Platform Governance in Five Building Blocks",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Environments",
+     "text": "Separate rooms keep apps, flows and data of different projects apart and give work a proper home."
+    },
+    {
+     "kopf": "Data policies",
+     "text": "Connectors are sorted into business, non-business and blocked buckets; mixing buckets in one flow is not allowed."
+    },
+    {
+     "kopf": "Center of Excellence",
+     "text": "A small team sets standards, shares best practices and supports makers as the owner of the rules."
+    },
+    {
+     "kopf": "Monitoring",
+     "text": "Tenant-level analytics reveals what is built and used, and flags ownerless or inactive apps."
+    },
+    {
+     "kopf": "Balance",
+     "text": "Strict rules for the shared space, more freedom in production, and rules that are explained."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Power Platform governance?",
+    "a": "Power Platform governance is the set of policies, practices and tools that keep low-code projects efficient, secure and compliant as they grow. It decides what belongs where, what may interact with what, and who is responsible when something breaks."
+   },
+   {
+    "q": "Why is the default environment in Power Platform risky?",
+    "a": "The default environment is shared by everyone in the organization, cannot be deleted, and offers no backup guarantees. Microsoft says it should not be used for production workloads, yet it is where every new maker's first app usually lands."
+   },
+   {
+    "q": "How do data loss prevention (DLP) policies work in Power Platform?",
+    "a": "DLP policies sort connectors into three buckets: business, non-business and blocked. Connectors in the same bucket can be combined freely, but connectors from different buckets cannot be used together in one app or flow. New policies start with all connectors in non-business."
+   },
+   {
+    "q": "What happened to the CoE Starter Kit?",
+    "a": "Microsoft states that the CoE Starter Kit is no longer actively maintained. Its core capabilities have moved into the Power Platform admin center, including tools like Managed Environments, which let admins set rules once and apply them across many environments."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Governed vs. Ungoverned Low-Code",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Without governance",
+     "punkte": [
+      "Everyone shares one environment, like a single shared OneDrive folder",
+      "Duplicate apps circulate and nobody knows which version is correct",
+      "Ownerless apps keep running after their only builder has left",
+      "Quick-fix apps grow into team dependencies with no backup or plan",
+      "Problems surface only after the stakes have become high"
+     ]
+    },
+    "rechts": {
+     "titel": "With governance",
+     "punkte": [
+      "Work has a home: separate environments with their own rules",
+      "Data policies set boundaries for which connectors can be combined",
+      "A Center of Excellence owns the standards and supports makers",
+      "Monitoring lists orphaned and unused resources so someone can act",
+      "Serious apps move into environments with real safeguards"
+     ]
+    }
+   },
+   {
+    "titel": "Power Platform Governance at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "4 concerns",
+      "text": "Governance keeps circling home, boundaries, responsibility and watching for problems."
+     },
+     {
+      "wert": "3 buckets",
+      "text": "Connectors are sorted into business, non-business or blocked; mixing across buckets is forbidden."
+     },
+     {
+      "wert": "Up to 1 day",
+      "text": "Most policy changes apply within an hour; extreme cases can take up to a day."
+     },
+     {
+      "wert": "1–2 days",
+      "text": "Tenant analytics reports take a day or two to fill after being switched on."
+     },
+     {
+      "wert": "Default environment",
+      "text": "Shared by everyone, cannot be deleted and has no backup guarantees for production."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why does the article call the default environment the riskiest room in a tenant?",
+    "opts": [
+     "It is shared by everyone, cannot be deleted, and lacks backup guarantees",
+     "It blocks all connectors and prevents makers from building apps",
+     "It can only be accessed by platform administrators",
+     "It automatically deletes itself after a short period of time"
+    ],
+    "a": 0,
+    "why": "The default environment is where everyone starts, is shared company-wide, and Microsoft states it offers no backup guarantees and is not meant for production."
+   },
+   {
+    "q": "A flow combines SharePoint (business bucket) and a personal email service (non-business bucket). What happens?",
+    "opts": [
+     "The flow works, but only for environment admins",
+     "The flow runs normally, but with a security warning",
+     "The flow is forbidden because connectors from different buckets cannot be combined",
+     "The flow works only if both connectors are read-only"
+    ],
+    "a": 2,
+    "why": "Combining connectors is only allowed within one bucket. Across business and non-business buckets, the combination is blocked by the data policy."
+   },
+   {
+    "q": "What is the status of the CoE Starter Kit according to the article?",
+    "opts": [
+     "It replaced Managed Environments as Microsoft's main governance product",
+     "It is only available to organizations with a dedicated Center of Excellence",
+     "It was built exclusively for monitoring and cannot manage environments",
+     "It is no longer actively maintained; its core capabilities moved into the admin center"
+    ],
+    "a": 3,
+    "why": "Microsoft states the kit is no longer actively maintained, with its core capabilities now built into the Power Platform admin center."
+   },
+   {
+    "q": "What does the article identify as the typical cause of an orphaned (ownerless) app?",
+    "opts": [
+     "A data policy blocking the app's connectors permanently",
+     "The only person who understood the app changed jobs",
+     "The app was created in a sandbox environment by mistake",
+     "Tenant analytics reports were switched on too early"
+    ],
+    "a": 1,
+    "why": "An orphaned app arises when its sole builder leaves, so it keeps running while nobody is left who can fix it."
+   }
+  ],
+  "h": "7d619a27fb27569a"
+ }
+}

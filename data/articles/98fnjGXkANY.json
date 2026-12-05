@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Some teams ship new code to users several times a day without breaking a sweat. Others spend weeks preparing for a single release. The difference rarely comes down to talent. It comes down to how work flows from a developer's machine to the people who use the software.</p>\n<p>CI/CD is the practice behind that difference. The acronym shows up in countless job postings, yet it is rarely explained in plain language. This article walks through what each letter stands for, what actually happens inside a pipeline, and why shipping often turns out to be safer than shipping rarely.</p>\n\n<h2>What Do CI and CD Actually Mean?</h2>\n<h3>Continuous Integration (CI)</h3>\n<p>The key word is <em>integration</em>. When people build software together, everyone works on their own copy of the files. Sooner or later, all those copies have to be merged back together. That merging is integration, and it gets complicated because your copy and mine rarely agree on everything. The longer you wait to merge, the further the copies drift apart.</p>\n<p><strong>Continuous Integration</strong> is the habit of merging constantly instead of saving it all for the end. Every time someone finishes a small piece of work, it goes into the shared version. A machine then builds the whole project and runs the tests. If something breaks, you find out within minutes, while the change is still fresh in everyone's mind. That short gap between the mistake and the feedback is the real value, which is why teams describe CI as fast feedback rather than mere speed.</p>\n\n<h3>Continuous Delivery vs. Continuous Deployment</h3>\n<p>The \"CD\" part trips up many beginners because those two letters can mean two different things.</p>\n<ul>\n<li><strong>Continuous Delivery</strong> means the software is always in a state where it <em>could</em> be released, even if you decide to wait.</li>\n<li><strong>Continuous Deployment</strong> goes one step further: every change that passes the checks goes straight to real users, with nobody pressing a button.</li>\n</ul>\n<p>Same pipeline, same tests. The only difference is who gives the starting signal.</p>\n\n<h2>The Pipeline: An Assembly Line for Software</h2>\n<p>Underneath both ideas sits the pipeline, a word that scares people more than it should. A pipeline is an assembly line for software. Raw source code goes in at one end, and a tested, release-ready version comes out at the other. Nothing mysterious happens in between. It is simply a series of steps that a computer performs the same way every time. The value lies in tireless repetition, not in cleverness.</p>\n<p>The underlying vocabulary is small, and the logic behind it is smaller still. On paper it is simple, yet teams struggled for years without it, which shows how real the problem was.</p>\n\n<h2>Why Release Day Used to Hurt</h2>\n<p>Picture a team of eight people working on the same product and saving their work until the end of the month. Developers withdrew into their own branches for days or weeks, built features in isolation, and nobody saw the overall result until the very end. Every branch was a bet that the rest of the code would not change while they were away. It was a bet they usually lost.</p>\n<p>Then came release day. Someone had to merge everyone's separate work, and the combined version almost never worked on the first try. The further the branches drifted apart, the worse it got. Eventually, the time needed to untangle the mess could exceed the time it originally took to write the code. People gave this a name, and the name says it all: <strong>merge hell</strong>.</p>\n<p>The rest of the process was hardly better. Builds were made manually on someone's laptop with special tools nobody had documented. The build worked on that one machine but failed on the server, because laptop and server were never quite identical. \"It works on my machine\" became a running joke, and it was only funny because it hurt.</p>\n<p>Batching made everything worse. Collect a month of changes, release them all at once, and when something goes wrong in production, you stare at a mountain of possible causes with no idea which one is responsible. A rollback means throwing away good work along with the bad, and the blame game starts before the bug is even found. The bigger the batch, the more a single mistake gets amplified.</p>\n<p>Release night turned into a ritual: order food, stay late, hope. The fear was justified, because one faulty release could take a working product offline and put the whole team in the spotlight. Nobody on that team was lazy or careless. The process simply offered no way to spot problems early, so every problem arrived late, expensive, and all at once.</p>\n\n<h2>What Happens Inside a Pipeline?</h2>\n<p>The easiest way to understand a pipeline is to follow a small change on its journey. It is a shorter trip than you might think.</p>\n\n<h3>Trigger</h3>\n<p>Everything starts with a trigger. Someone finishes a change, pushes it to the shared repository, or opens a merge request, and the pipeline starts on its own. Nobody has to remember to run it, which matters, because people forget things and machines do not. From then on, everyone can see the status of the change, so nobody has to ask whether it is safe to build on.</p>\n\n<h3>Build</h3>\n<p>The first stop is the build, where the computer turns source code into an executable form. This used to happen on someone's laptop. Now it happens the same way every time, on a machine dedicated to the job. If the build fails, everyone sees it immediately and the change goes no further. A successful build produces the one version that travels all the way to production.</p>\n\n<h3>Tests</h3>\n<p>Next come the tests. Automated tests are small scripts that check whether the software behaves as intended, and they run without anyone watching. Unit tests check individual parts in isolation, while integration tests confirm that the components still work together smoothly. If a test fails, the pipeline stops and the faulty change reaches nobody. The tests you write after fixing a bug are among the most valuable, because they keep the same bug from returning months later.</p>\n\n<h3>Environments</h3>\n<p>Once the tests pass, the change moves through environments. Four terms come up again and again:</p>\n<ul>\n<li><strong>Development:</strong> where the work is created.</li>\n<li><strong>Test:</strong> where it is checked thoroughly.</li>\n<li><strong>Staging:</strong> a rehearsal room that mirrors reality as closely as possible.</li>\n<li><strong>Production:</strong> where the real users are, and the only environment that counts for them.</li>\n</ul>\n\n<h3>Branches, Triggers, and Feature Flags</h3>\n<p>Branches and triggers decide when all of this runs. The main branch holds the commonly agreed version of the truth, and most pipelines start when a change lands there or is proposed. Some teams also schedule a nightly run so that extensive test suites can finish without holding anyone up.</p>\n<p>One more element deserves a place here: the <strong>feature flag</strong>. A flag lets you ship code to production while the new feature stays switched off, then turn it on for some or all users when you choose. Shipping code and unlocking a feature are no longer the same event, which gives the team enormous breathing room.</p>\n<p>Put these pieces together and the pipeline stops looking like magic. It might seem to be about speed, but it is really about trust, because the whole team can see what is safe and what is not.</p>\n\n<h2>Delivery vs. Deployment: Who Presses the Button?</h2>\n<p>Many people use continuous delivery and continuous deployment interchangeably, but the difference comes down to one decision: who presses the button? Get this wrong and you only understand half of what the team is talking about.</p>\n<p>With <strong>continuous delivery</strong>, the pipeline keeps the software ready at all times, and a human decides when to release. The button is still there, and a person usually presses it for a specific reason, such as a marketing launch or a quiet Friday afternoon. The work of preparing a release disappears, but the decision about timing remains.</p>\n<p>With <strong>continuous deployment</strong>, the button disappears. Every change that passes the checks goes live automatically, and only a failing test can stop a release. That sounds reckless until you remember that the pipeline has already run the tests, so a release that would break something never leaves the house.</p>\n<p>A simple way to remember it: delivery is a car that always stands on the road fueled, washed, and ready to go. Deployment is the same car, except it also drives itself.</p>\n<p>The catch is that the next step costs more. With deployment, nobody stands at the gate anymore, so the tests must be reliable, the documentation must keep pace, and features need flags to stay controllable. Skip those, and you merely automate the process of breaking things faster than before.</p>\n<p>That is why many teams deliberately stop at delivery. If your software is regulated, distributed through an app store, or requires human sign-off, delivery is the sensible ceiling. Going further is not a badge of honor. It is a trade-off you make once test quality is strong enough to justify it. The useful question is a practical one: what can your team safely handle today?</p>\n\n<h2>Deployment Strategies: Rolling, Blue-Green, and Canary</h2>\n<p>Even with a clean pipeline, the new version has to reach real users without taking everyone offline. Three well-known patterns handle this, and you have almost certainly used software built with all three without noticing. A deployment strategy is just the plan for the swap, and every plan trades a little cost for a little safety.</p>\n\n<h3>Rolling Deployment</h3>\n<p>The simplest option. You replace the running instances one after another, so the app stays reachable while the new version comes up alongside the old one. Nothing goes dark, although for a short time two versions run side by side. If the new version misbehaves, you halt the rollout and the untouched copies keep running.</p>\n\n<h3>Blue-Green Deployment</h3>\n<p>Martin Fowler described this approach clearly back in 2010. You maintain two production environments that are as identical as possible, with only one live at a time. You deploy the new version to the idle environment and test it there. Then you flip the router so all traffic moves over. If something goes wrong, you flip back, and the rollback is almost instant.</p>\n<p>There is a small catch: you pay for two complete environments, which is the honest price of that instant switch. The usual culprit for trouble is the database. If a new version needs a different database structure, you cannot always switch both at once. Teams typically split the work into two steps: first make the database compatible with both versions, then update the application. It is more work up front, but it is the difference between a clean rollback and a mess nobody wants to touch.</p>\n\n<h3>Canary Release</h3>\n<p>Named after the canary in the coal mine. Instead of switching everyone at once, you route a small share of real traffic to the new version and watch what happens. If all goes well, you gradually increase the share until every user is on the new version. The canary is your early warning system: if it keels over, you abort the rollout before most users have noticed anything.</p>\n<p>Notice what all three have in common, because that is the real lesson. None of them promises that releases will never fail. They assume mistakes are normal and provide a fast way back. That turns a faulty deployment into a five-minute story instead of a five-hour ordeal.</p>\n\n<h2>Measuring Success: The Four DORA Metrics</h2>\n<p>Once you have the building blocks, you need a way to know whether they work. A research group called DORA offers teams four metrics. DORA produces the Accelerate State of DevOps Report, a survey that has reached over 32,000 professionals, and its findings have held up over the years.</p>\n<ul>\n<li><strong>Deployment frequency:</strong> how often you ship new versions.</li>\n<li><strong>Lead time for changes:</strong> the time from writing a line of code to it reaching users.</li>\n<li><strong>Change failure rate:</strong> the share of releases that cause a problem.</li>\n<li><strong>Time to restore service:</strong> how long it takes to return to normal after a failed deployment.</li>\n</ul>\n<p>The first two measure speed; the other two measure stability. The gap between the best teams and the rest is large. At the top, teams deploy on demand, ship several times a day, and see roughly 5% of their changes cause failures. At the bottom, teams deploy weekly or monthly and fail on nearly 64% of their changes. Recovery shows the same picture: the best teams are back up in under an hour, while the slowest need months.</p>\n<p>One warning keeps these numbers meaningful. DORA itself cautions against using them to compare teams, because once a metric becomes a target, people find ways to game it. The numbers are a mirror for your own team's development, not a scoreboard for putting other teams down.</p>\n<p>The practical step is smaller than it sounds: pick one metric, measure it honestly for a month, and try to improve it. Speed and stability often go together, since teams that ship frequently also recover fastest. You do not need all four numbers on day one. Tracking everything at once tends to end with gaming the numbers instead of improving the work.</p>\n\n<h2>Common Pitfalls: Where CI/CD Goes Wrong</h2>\n<p>So far CI/CD may sound like a solved problem. It is not. Nothing here runs automatically just because you bought a tool, and the same mistakes keep recurring.</p>\n<h3>Flaky Tests</h3>\n<p>A flaky test passes sometimes and fails other times on identical code, for no apparent reason. It seems harmless until people learn that a red pipeline just means \"run it again.\" From that point on, your early warning system is background noise. A pipeline nobody trusts is worse than none at all, because it feigns safety without providing it.</p>\n<h3>Slow Pipelines</h3>\n<p>If a pipeline run takes an hour, people stop waiting for it and sneak changes around it, quietly undermining its purpose. A build that takes too long is almost as bad as no build. It also tends to get slower as a project grows, unless someone keeps an eye on it.</p>\n<h3>Environments That Deceive</h3>\n<p>If your test environment does not match production, the dress rehearsal succeeds while reality falls apart. You paid for safety and did not get it.</p>\n<h3>Treating CI/CD as a Product Instead of a Practice</h3>\n<p>The biggest problem is subtler. Teams see CI/CD as something to install rather than something to practice. You can buy the most sophisticated platform and still fail, because habits matter more than you might hope. Merging frequently, testing conscientiously, and making small changes are daily decisions that no product page can make for you. The pipeline itself needs maintenance, just like any other shared asset.</p>\n<p>There is also a human layer no tool covers. The 2024 DORA report found that teams with weak foundations in continuous integration and automated testing barely benefited from new AI coding tools, while teams with strong foundations extended their lead. Documentation, clear ownership, and a culture where problems can be raised safely matter as much as the technology. Automation carries a good process a long way, but it will just as readily carry a flawed one.</p>\n\n<h2>Why CI/CD Matters Even If You Don't Code for a Living</h2>\n<p>If you do not program professionally, you might wonder why any of this is your concern. There are two honest answers.</p>\n<p>First, you are closer to it than you think. In the Microsoft world, this work typically happens in Azure Pipelines or GitHub Actions. If you build Power Apps or Power Automate flows, the Power Platform has its own pipelines for moving solutions from development through testing into production. It is the same idea in different clothing, and recognizing it means you are not lost the next time someone mentions a deployment.</p>\n<p>Second, the idea reaches far beyond software. Small, frequently verified, reversible changes make any project less frightening, whether it is a report, a migration, or a launch. Teams that release calmly are not braver than everyone else. They have simply made the steps small enough to handle. That habit is learnable, and it is one of the few skills in tech that travels with you from job to job.</p>\n<p>If career growth is part of your motivation, this vocabulary is now a baseline requirement. Job descriptions mention CI/CD constantly. Knowing what the letters mean and why the pipeline exists is the difference between nodding along in a meeting and actually following the conversation. You do not need to build a pipeline to speak about it with confidence, and that confidence opens doors.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li><strong>Integration</strong> means merging frequently, so problems surface within minutes instead of at the end.</li>\n<li><strong>Continuous delivery</strong> keeps software always ready to release; <strong>continuous deployment</strong> releases every passing change automatically.</li>\n<li>A <strong>pipeline</strong> is a repeatable assembly line: trigger, build, tests, then environments from development to production.</li>\n<li>Use <strong>feature flags</strong> to separate shipping code from switching on a feature.</li>\n<li>Choose a deployment strategy (<strong>rolling, blue-green, or canary</strong>) that provides a fast way back, because mistakes are normal.</li>\n<li>Track <strong>one DORA metric</strong> for a month and use it as a mirror for your own team, not as a scoreboard.</li>\n<li>Fix <strong>flaky tests</strong>, keep pipelines fast, and make test environments resemble production.</li>\n<li>Treat CI/CD as a <strong>practice</strong>, not a purchase: habits, documentation, and a safe culture matter as much as tooling.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>CI/CD is less about speed than about trust. Frequent integration, automated builds and tests, and a clear decision about who presses the release button give teams fast feedback and small, reversible changes. That is why teams that ship often tend to ship more safely than those that ship rarely. The tools help, but the real work lies in the daily habits around them. Start small, measure honestly, and keep every step small enough to handle.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "How a CI/CD Pipeline Works",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Trigger",
+     "text": "A pushed change or merge request starts the pipeline automatically, so nobody has to remember."
+    },
+    {
+     "kopf": "Build",
+     "text": "Source code is turned into an executable version the same way every time, on a dedicated machine."
+    },
+    {
+     "kopf": "Automated tests",
+     "text": "Unit and integration tests run unattended; a failure stops the pipeline before users are affected."
+    },
+    {
+     "kopf": "Environments",
+     "text": "The change moves through development, test, and staging before reaching production."
+    },
+    {
+     "kopf": "Safe release",
+     "text": "Rolling, blue-green, or canary strategies and feature flags keep rollbacks fast and releases calm."
+    },
+    {
+     "kopf": "Measure progress",
+     "text": "Track DORA metrics honestly as a mirror for your own team, not as a scoreboard."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between continuous delivery and continuous deployment?",
+    "a": "Both use the same pipeline and tests. With continuous delivery, the software is always ready to release, but a human decides when to press the button. With continuous deployment, every change that passes the checks goes live automatically, with no manual step."
+   },
+   {
+    "q": "What does CI/CD actually do inside a pipeline?",
+    "a": "A pipeline is an assembly line for software. A trigger, such as a push to the repository, starts it automatically. It builds the code, runs automated tests, and moves the change through development, test, staging, and production environments. If a build or test fails, the change goes no further."
+   },
+   {
+    "q": "What are rolling, blue-green, and canary deployments?",
+    "a": "Rolling deployment replaces running instances one after another so the app stays reachable. Blue-green keeps two identical production environments and flips traffic to the new one, allowing near-instant rollback. Canary sends a small share of real traffic to the new version first and increases it gradually."
+   },
+   {
+    "q": "What are the four DORA metrics for measuring CI/CD success?",
+    "a": "The four DORA metrics are deployment frequency, lead time for changes, change failure rate, and time to restore service. The first two measure speed, the other two stability. DORA warns against using them to compare teams, since targets invite gaming; they work best as a mirror for your own team."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Continuous Delivery vs. Continuous Deployment",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Continuous Delivery",
+     "punkte": [
+      "Software is always in a releasable state",
+      "A human decides when to release",
+      "The button remains, often pressed for a specific reason",
+      "Sensible ceiling for regulated or app-store software"
+     ]
+    },
+    "rechts": {
+     "titel": "Continuous Deployment",
+     "punkte": [
+      "Every change that passes the checks goes live",
+      "No human presses a button",
+      "Only a failing test can stop a release",
+      "Needs reliable tests, current docs, and feature flags"
+     ]
+    }
+   },
+   {
+    "titel": "The Four DORA Metrics",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Frequency",
+      "text": "Deployment frequency: how often you ship new versions"
+     },
+     {
+      "wert": "Lead time",
+      "text": "Time from writing a line of code to it reaching users"
+     },
+     {
+      "wert": "~5% vs. ~64%",
+      "text": "Change failure rate: top teams versus bottom teams"
+     },
+     {
+      "wert": "Under an hour",
+      "text": "Time to restore service for the best teams; the slowest need months"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the only difference between continuous delivery and continuous deployment?",
+    "opts": [
+     "Delivery skips automated tests, while deployment runs them on every change",
+     "Delivery requires a human to release, while deployment goes live automatically",
+     "Delivery works only for small teams, while deployment suits large teams",
+     "Delivery uses feature flags, while deployment relies on blue-green environments"
+    ],
+    "a": 1,
+    "why": "Both use the same pipeline and tests. With delivery a person decides when to release; with deployment every passing change goes live automatically."
+   },
+   {
+    "q": "Which drawback is the honest price of a blue-green deployment?",
+    "opts": [
+     "Rollbacks take several hours because both environments must be rebuilt",
+     "Users see two different versions of the app at the same time",
+     "Only a small share of traffic can ever reach the new version",
+     "You must pay for two complete, nearly identical production environments"
+    ],
+    "a": 3,
+    "why": "Blue-green keeps two production environments so you can flip traffic and roll back almost instantly, but running both costs extra."
+   },
+   {
+    "q": "Why does the article call a flaky test especially harmful to a pipeline?",
+    "opts": [
+     "It teaches people that a red pipeline just means rerunning, so warnings become noise",
+     "It makes the build step produce a different executable each time",
+     "It forces the team to deploy directly to production without staging",
+     "It prevents the main branch from receiving any new changes"
+    ],
+    "a": 0,
+    "why": "When tests fail randomly, people learn to ignore red results. The early warning system turns into background noise and only feigns safety."
+   },
+   {
+    "q": "How does the article say the DORA metrics should be used?",
+    "opts": [
+     "As a scoreboard for ranking teams against each other",
+     "As targets that every team must hit within the first month",
+     "As a mirror for your own team's development, not for comparing teams",
+     "As a replacement for automated tests in the pipeline"
+    ],
+    "a": 2,
+    "why": "DORA warns that once a metric becomes a target, people game it. The numbers should help a team improve itself, not compare teams."
+   }
+  ],
+  "h": "90bd7e85c62327b0"
+ }
+}
