@@ -1,0 +1,727 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.020
+Witamy w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:06.260 --> 00:00:08.060
+Luka w szyfrowaniu, dane i użytkowanie.
+
+00:00:08.300 --> 00:00:12.740
+Cześć wszystkim i witamy w kolejnym odcinku Microsoft Knowledge Nugget tutaj w M365FM.
+
+00:00:12.940 --> 00:00:14.640
+Jestem Waszym gospodarzem, Mirko Peters.
+
+00:00:14.900 --> 00:00:18.820
+Możesz zablokować plik, gdy jest przechowywany w pamięci masowej i chronić go podczas przesyłania przez sieć,
+
+00:00:18.900 --> 00:00:21.480
+ale gdy komputer zaczyna pracować z tym samym plikiem, ochrona się zmienia.
+
+00:00:21.640 --> 00:00:23.080
+Pomyśl o dokumencie bankowym.
+
+00:00:23.320 --> 00:00:25.040
+Jest zamknięty w szafce na dokumenty.
+
+00:00:25.040 --> 00:00:31.160
+Kurier nosi go w zapieczętowanej teczce, a następnie ktoś otwiera go na biurku, aby go przeczytać, sprawdzić lub wprowadzić liczby do systemu.
+
+00:00:31.240 --> 00:00:32.380
+To biurko jest luką.
+
+00:00:32.620 --> 00:00:38.080
+W przypadku firmy dokument może być dokumentacją pacjenta, danymi płatności, prywatnym komunikatem wysłanym do narzędzia,
+
+00:00:38.180 --> 00:00:40.300
+a i lub planami, które muszą pozostać w firmie.
+
+00:00:40.540 --> 00:00:45.800
+Zwykłe szyfrowanie chroni wiele rzeczy, ale nie może chronić danych, gdy procesor aktywnie odczytuje je z pamięci.
+
+00:00:46.060 --> 00:00:48.780
+Właśnie wtedy wkracza Azure Confidential Computing.
+
+00:00:48.780 --> 00:00:57.460
+W ciągu najbliższych kilku minut wyjaśnię to prostym językiem, co chroni, czym właściwie jest Trusted Execution Environment T i jakie miejsce zajmuje Azure.
+
+00:00:57.700 --> 00:01:03.420
+Zanim jednak przejdziemy do konkretów, przyjrzyjmy się, dlaczego standardowe zabezpieczenia chmury nie są w stanie samodzielnie wypełnić tej luki.
+
+00:01:03.700 --> 00:01:05.720
+Dlaczego chmura potrzebuje prywatnej serwerowni?
+
+00:01:05.920 --> 00:01:08.920
+Wyobraź sobie, że Twoja firma zarządza wszystkim z własnej serwerowni.
+
+00:01:09.100 --> 00:01:13.940
+Twój zespół kupił serwery, zainstalował je w szafach RAK, kontrolował, kto wchodzi do serwerowni i obsługiwał każdą aktualizację,
+
+00:01:13.940 --> 00:01:19.940
+co dało Ci bezpośredni kontakt z maszynami przechowującymi Twoje dane, choć oznaczało to również konieczność zakupu dodatkowego sprzętu wraz z rozwojem firmy.
+
+00:01:20.080 --> 00:01:21.660
+Chmura zmieniła tę konfigurację.
+
+00:01:21.900 --> 00:01:26.280
+Zamiast posiadać każdy fizyczny serwer, wynajmujesz moc obliczeniową od dostawcy, takiego jak Microsoft Azure,
+
+00:01:26.420 --> 00:01:32.020
+podczas gdy Azure zarządza centrami danych, sprzętem fizycznym, urządzeniami sieciowymi i systemami hosta, które obsługują Twoje obciążenia.
+
+00:01:32.280 --> 00:01:36.900
+Daje Ci to skalowalność bez konieczności wypełniania budynku serwerami, ale zmienia również kwestie zaufania.
+
+00:01:36.900 --> 00:01:41.220
+Nadal potrzebujesz ochrony przed hakerami, oddzielenia od innych klientów korzystających z tego samego centrum danych
+
+00:01:41.220 --> 00:01:46.360
+i musisz pomyśleć o osobach i oprogramowaniu z głębokim dostępem do platformy, takich jak administratorzy systemów i operatorzy chmury.
+
+00:01:46.580 --> 00:01:50.860
+W przypadku większości obciążeń Platforma Azure już teraz zapewnia wiele warstw zabezpieczeń chroniących przed tymi zagrożeniami.
+
+00:01:51.060 --> 00:01:57.580
+Wybierasz, kto może się zalogować, ustawiasz uprawnienia, chronisz sieć, a Platforma Azure chroni fizyczne centrum danych i systemy pod Twoją maszyną wirtualną.
+
+00:01:57.740 --> 00:02:00.680
+Te warstwy mają znaczenie i powinny pozostać na swoim miejscu.
+
+00:02:00.680 --> 00:02:03.540
+Mimo to wrażliwe obciążenia rodzą bardziej szczegółowe pytanie.
+
+00:02:03.540 --> 00:02:08.960
+Kiedy Twoja aplikacja odczytuje prywatne dane z pamięci, a procesor na nich pracuje, kto może zobaczyć te informacje w tym momencie?
+
+00:02:09.180 --> 00:02:12.040
+Prostym sposobem na zrozumienie tego jest trójkąt ochrony danych.
+
+00:02:12.340 --> 00:02:13.740
+Zacznijmy od danych w spoczynku.
+
+00:02:13.920 --> 00:02:19.260
+To dane przechowywane nieruchomo w pamięci masowej, takie jak plik w usłudze OneDrive, rekord bazy danych lub kopia zapasowa przechowywana w usłudze Azure.
+
+00:02:19.440 --> 00:02:25.460
+Szyfrowanie blokuje te dane w oczekiwaniu, więc ktoś, kto ukradnie dysk lub uzyska dostęp do systemu pamięci masowej bez uprawnień, nie będzie mógł ich po prostu odczytać.
+
+00:02:25.680 --> 00:02:27.020
+Następnie masz dane w tranzycie.
+
+00:02:27.020 --> 00:02:32.600
+Chodzi o dane przesyłane między miejscami, np. gdy przeglądarka łączy się ze stroną internetową lub aplikacja wysyła informacje do bazy danych.
+
+00:02:32.800 --> 00:02:38.160
+Szyfrowanie chroni połączenie, więc osoba obserwująca ruch sieciowy widzi zaszyfrowane informacje zamiast oryginalnych danych.
+
+00:02:38.420 --> 00:02:40.340
+Większość ludzi zna już te dwie części.
+
+00:02:40.640 --> 00:02:43.600
+Część, o której większość ludzi nie myśli, to dane w użyciu.
+
+00:02:43.900 --> 00:02:48.240
+Dzieje się tak, gdy aplikacja ładuje dane i kod do pamięci, a procesor zaczyna je przetwarzać.
+
+00:02:48.460 --> 00:02:53.620
+Może obliczać listę płac, sprawdzać płatności, przeszukiwać dokumenty prawne lub odpowiadać na prywatne pytania sztucznej inteligencji.
+
+00:02:53.620 --> 00:02:58.720
+Aby procesor działał w normalnej konfiguracji, dane muszą być wyświetlane w formacie, który może być używany przez obciążenie.
+
+00:02:58.900 --> 00:03:03.180
+Nie oznacza to, że każdy pracownik firmy Microsoft lub każdy administrator platformy Azure może przeglądać dane.
+
+00:03:03.360 --> 00:03:06.180
+Platforma Azure wdraża mechanizmy kontroli i stosuje rygorystyczne procedury dostępu,
+
+00:03:06.260 --> 00:03:09.760
+ale standardowa konfiguracja nadal obejmuje warstwy oprogramowania i platformy poniżej maszyny wirtualnej,
+
+00:03:09.820 --> 00:03:14.580
+a obciążenia o wysokim stopniu wrażliwości mogą wymagać silniejszej granicy niż ta, którą zapewniają same mechanizmy kontroli oprogramowania.
+
+00:03:14.740 --> 00:03:18.920
+To częsty błąd myślenie, że szyfrowanie automatycznie chroni każdą sekundę obciążenia.
+
+00:03:18.920 --> 00:03:20.280
+To nie działa w ten sposób.
+
+00:03:20.280 --> 00:03:23.040
+Szyfrowanie w stanie spoczynku chroni szafkę na dokumenty.
+
+00:03:23.220 --> 00:03:25.840
+Szyfrowanie w trakcie transportu chroni zapieczętowaną przesyłkę,
+
+00:03:25.980 --> 00:03:31.260
+ale gdy dane dotrą do procesora w celu wykonania aktywnej pracy, potrzebna jest inna forma ochrony, jeśli ryzyko tego wymaga.
+
+00:03:31.520 --> 00:03:33.540
+Zaufane środowisko wykonawcze po prostu.
+
+00:03:33.800 --> 00:03:36.180
+Czym właściwie jest zaufane środowisko wykonawcze?
+
+00:03:36.360 --> 00:03:38.540
+Pozwól, że przedstawię Ci najprostszą definicję.
+
+00:03:38.720 --> 00:03:41.200
+T to chroniony sprzętowo obszar roboczy wewnątrz procesora,
+
+00:03:41.200 --> 00:03:45.540
+w którym zatwierdzony kod może przetwarzać poufne dane bez ingerencji zewnętrznego oprogramowania.
+
+00:03:45.780 --> 00:03:48.420
+Wyobraź sobie centrum danych Azure jako duży biurowiec.
+
+00:03:48.420 --> 00:03:52.800
+Twoja maszyna wirtualna lub maszyna wirtualna jest jak biuro wynajmowane przez Twoją firmę w tym budynku.
+
+00:03:53.020 --> 00:03:56.900
+Ma ono swoją własną pracę, aplikację i pliki, ponieważ Azure nadal zarządza budynkiem wokół niego.
+
+00:03:57.160 --> 00:04:01.280
+Zasilanie, chłodzenie, zabezpieczenia fizyczne i systemy, które zapewniają funkcjonowanie wielu biur.
+
+00:04:01.440 --> 00:04:04.240
+Teraz T dodaje zamknięte pomieszczenie w wynajmowanym biurze.
+
+00:04:04.440 --> 00:04:06.600
+Tylko praca, którą zatwierdzasz, powinna tam być.
+
+00:04:06.600 --> 00:04:10.040
+Kod Twojej aplikacji jest wprowadzany, a poufne dane są szyfrowane.
+
+00:04:10.220 --> 00:04:15.160
+Następnie procesor przetwarza te zadania w chronionym pomieszczeniu, gdzie dane są chronione przed warstwami zewnętrznymi.
+
+00:04:15.340 --> 00:04:17.560
+Ta granica wynika z samego sprzętu procesora.
+
+00:04:17.780 --> 00:04:22.720
+Ma to znaczenie, ponieważ oprogramowanie może zawierać błędy, a oprogramowanie z wystarczającym dostępem często może sprawdzać inne oprogramowanie.
+
+00:04:22.940 --> 00:04:24.720
+Jednak procesor T zmienia reguły.
+
+00:04:24.900 --> 00:04:30.040
+Procesor wymusza, kto może odczytywać chronioną pamięć, zamiast żądać od systemu hosta poprawnego działania.
+
+00:04:30.040 --> 00:04:34.940
+Chroniona pamięć to część obszaru roboczego komputera, w której aplikacja przechowuje dane podczas działania.
+
+00:04:35.120 --> 00:04:39.020
+W standardowej konfiguracji maszyny wirtualnej pod aplikacją znajduje się kilka warstw.
+
+00:04:39.020 --> 00:04:41.160
+Jedną z nich jest system operacyjny hosta.
+
+00:04:41.340 --> 00:04:45.700
+Można go sobie wyobrazić jako system zarządzania budynkiem dla serwera fizycznego, a nie system operacyjny wewnątrz własnej maszyny wirtualnej.
+
+00:04:45.860 --> 00:04:47.340
+Kolejną warstwą jest hiperwizor.
+
+00:04:47.480 --> 00:04:50.020
+Ta nazwa brzmi bardziej skomplikowanie niż jest w rzeczywistości.
+
+00:04:50.200 --> 00:04:55.060
+Hiperwizor to po prostu oprogramowanie, które pozwala jednemu serwerowi fizycznemu uruchamiać wiele oddzielnych maszyn wirtualnych.
+
+00:04:55.060 --> 00:05:00.540
+Dzieli serwer na wynajmowane biura, przydziela każdej maszynie wirtualnej zasoby obliczeniowe i oddziela je od siebie.
+
+00:05:00.740 --> 00:05:04.160
+Platforma Azure potrzebuje tej warstwy do uruchamiania przetwarzania w chmurze na dużą skalę.
+
+00:05:04.160 --> 00:05:08.100
+W przypadku przetwarzania poufnego hiperwizor pozostaje poza chronionym pomieszczeniem procesora T.
+
+00:05:08.320 --> 00:05:14.000
+Może on pomóc w uruchomieniu maszyny wirtualnej, ale nie może po prostu otworzyć chronionej pamięci i odczytać danych, nad którymi pracuje aplikacja.
+
+00:05:14.140 --> 00:05:16.680
+Ta sama granica dotyczy systemu operacyjnego hosta.
+
+00:05:16.860 --> 00:05:19.120
+Ogranicza to dostęp na bardzo głębokim poziomie.
+
+00:05:19.120 --> 00:05:22.420
+Inni klienci Platformy Azure nie mogą inspekcji pamięci chronionej.
+
+00:05:22.520 --> 00:05:25.480
+Oprogramowanie na poziomie hosta również nie może jej swobodnie inspekcji.
+
+00:05:25.480 --> 00:05:33.320
+Pracownicy Platformy Azure zarządzający Platformą Chmurową nie mają prostego sposobu na przeglądanie danych w tym obszarze chronionym sprzętowo tylko dlatego, że zarządzają otaczającym go budynkiem.
+
+00:05:33.500 --> 00:05:35.060
+To zatem inny model zaufania.
+
+00:05:35.300 --> 00:05:39.480
+Nie ufasz tylko zasadom, kontrolom dostępu i warstwom oprogramowania w całym obciążeniu.
+
+00:05:39.480 --> 00:05:45.180
+Wymagasz od procesora wymuszenia sztywnej granicy wokół części obciążenia, która obsługuje najbardziej wrażliwe informacje.
+
+00:05:45.420 --> 00:05:48.320
+Wyobraź sobie system płac działający na poufnej maszynie wirtualnej.
+
+00:05:48.500 --> 00:05:52.920
+Aplikacja potrzebuje nazwisk wynagrodzeń, danych podatkowych i informacji bankowych, aby obliczyć wynagrodzenie.
+
+00:05:52.920 --> 00:06:00.760
+W obszarze chronionym może to zrobić, jednak otaczające warstwy platformy nie mogą po prostu inspekcji pamięci roboczej i wyodrębnienia tych informacji podczas wykonywania obliczeń.
+
+00:06:00.940 --> 00:06:02.940
+Ochrona obejmuje zarówno kod, jak i dane.
+
+00:06:02.940 --> 00:06:10.320
+Może to mieć znaczenie, gdy aplikacja zawiera prywatną logikę biznesową, taką jak reguła kontroli oszustw, model cenowy lub wewnętrzny proces sztucznej inteligencji.
+
+00:06:10.500 --> 00:06:14.460
+T pomaga utrzymać zarówno dane, jak i zatwierdzony kod w tym wewnętrznym obszarze.
+
+00:06:14.580 --> 00:06:16.040
+Ale nie traktuj T jak magii.
+
+00:06:16.280 --> 00:06:20.380
+Jeśli Twoja aplikacja zawiera lukę w zabezpieczeniach, oufne przetwarzanie nie naprawi kodu.
+
+00:06:20.380 --> 00:06:26.400
+Jeśli atakujący ukradnie hasło użytkownika, a ten użytkownik ma uprawnienia do przeglądania danych, T nie cofnie tych uprawnień.
+
+00:06:26.520 --> 00:06:31.160
+A jeśli Twój zespół udzieli szerokiego dostępu niewłaściwym osobom, procesor nie będzie mógł zmienić tej decyzji.
+
+00:06:31.360 --> 00:06:34.800
+Nadal potrzebujesz kontroli tożsamości, starannych uprawnień i bezpiecznego projektu aplikacji.
+
+00:06:35.020 --> 00:06:38.240
+Zamknięte pomieszczenie chroni przed niektórymi osobami i systemami spoza pomieszczenia.
+
+00:06:38.440 --> 00:06:42.380
+Nie powstrzymuje to osoby, którą zaprosiłeś do środka przed zrobieniem zdjęcia dokumentów leżących na stole.
+
+00:06:42.380 --> 00:06:43.980
+Jest jednak jeszcze jedno pytanie.
+
+00:06:44.280 --> 00:06:51.140
+Skąd wiesz, że pomieszczenie, do którego wysłałeś swoje poufne dane, jest rzeczywiście tym chronionym pomieszczeniem, którego się spodziewałeś uruchamiającym zatwierdzony przez Ciebie kod na zaufanym sprzęcie?
+
+00:06:51.300 --> 00:06:56.500
+Izolacja chroni pomieszczenie, ale zanim poufne dane do niego dostaną się, obciążenie musi mieć możliwość sprawdzenia zamka.
+
+00:06:56.740 --> 00:06:59.300
+Atestacja – sprawdzenie pomieszczenia, zanim mu zaufasz.
+
+00:06:59.480 --> 00:07:03.780
+Chroniony obszar pomaga tylko wtedy, gdy możesz udowodnić jego istnienie, zanim przekażesz poufne materiały.
+
+00:07:04.020 --> 00:07:07.420
+Wyobraź sobie, że musisz wysłać zamkniętą walizkę do bezpiecznego centrum przetwarzania.
+
+00:07:07.420 --> 00:07:10.500
+Nie przekazałbyś go komuś tylko dlatego, że twierdzi, że tam pracuje.
+
+00:07:10.720 --> 00:07:16.140
+Sprawdziłbyś numer pokoju, potwierdził, że zamek spełnia Twoje zasady i upewnił się, że osoba, która go otrzymuje, jest zatwierdzonym pracownikiem.
+
+00:07:16.280 --> 00:07:19.200
+Poświadczenie spełnia to zadanie w usłudze Azure Confidential Computing.
+
+00:07:19.400 --> 00:07:23.380
+Mówiąc prościej, poświadczenie to dowód ze strony sprzętu na temat uruchomionego, chronionego środowiska.
+
+00:07:23.640 --> 00:07:29.360
+Dostarcza systemowi informacji, które może sprawdzić przed ujawnieniem tajnego klucza, takiego jak klucz szyfrowania, hasło lub szczegóły połączenia.
+
+00:07:29.580 --> 00:07:32.720
+Obciążenie pyta, na czym pracujesz i co dokładnie zostało uruchomione?
+
+00:07:32.980 --> 00:07:34.860
+Sprzęt odpowiada podpisanym raportem.
+
+00:07:35.060 --> 00:07:42.640
+Raport ten może pokazać, że obciążenie zostało uruchomione na oczekiwanym poufnym sprzęcie, że odpowiednie ustawienia zabezpieczeń są aktywne i że kod jest zgodny z wersją zatwierdzoną przez Twój zespół.
+
+00:07:42.820 --> 00:07:45.460
+Pomaga również sprawdzić, czy nie ma zmian, których nie powinno tam być.
+
+00:07:45.660 --> 00:07:49.100
+Załóżmy, że Twoja firma przygotowuje poufną aplikację, która przetwarza dane płatności.
+
+00:07:49.360 --> 00:07:52.820
+Zanim aplikacja będzie mogła odczytać dane płatności, poprosi o klucz szyfrowania.
+
+00:07:52.820 --> 00:07:56.920
+Zamiast od razu udostępnić klucz, system kluczy najpierw sprawdza raport poświadczenia.
+
+00:07:57.100 --> 00:07:59.920
+Czy ten raport pochodzi z odpowiedniego rodzaju chronionego środowiska?
+
+00:08:00.100 --> 00:08:02.340
+Czy raport identyfikuje oczekiwany kod aplikacji?
+
+00:08:02.500 --> 00:08:05.400
+Czy obciążenie rozpoczęło się od reguł bezpieczeństwa wymaganych przez Twój zespół?
+
+00:08:05.580 --> 00:08:08.940
+Jeśli te kontrole zakończą się pomyślnie, system zwolni klucz do zatwierdzonego obciążenia.
+
+00:08:09.180 --> 00:08:10.820
+Jeśli nie, klucz pozostanie zablokowany.
+
+00:08:11.020 --> 00:08:13.260
+Porozmawiajmy teraz o kluczach zarządzanych przez klienta.
+
+00:08:13.260 --> 00:08:17.580
+Klucz zarządzany przez klienta oznacza, że Twoja firma kontroluje materiał odblokowujący zaszyfrowane dane.
+
+00:08:17.580 --> 00:08:24.560
+Microsoft może zarządzać platformą Azure i dostarczać chroniony sprzęt, ale to Twoja firma decyduje o regułach, kiedy klucz może opuścić swój bezpieczny magazyn.
+
+00:08:24.700 --> 00:08:28.100
+Pomyśl o kluczu jako o kombinacji w przypadku, nad którym masz pełną kontrolę.
+
+00:08:28.300 --> 00:08:33.760
+Możesz przechowywać te kombinacje w usłudze Azure Key Vault lub zarządzanym sprzętowym module zabezpieczeń, często nazywanym HSM.
+
+00:08:33.960 --> 00:08:40.160
+HSM to dedykowany sprzęt zaprojektowany w celu ochrony kluczy szyfrujących, zamiast pozostawiania ich w zwykłej aplikacji lub na serwerze.
+
+00:08:40.320 --> 00:08:43.840
+Przepływ pracy jest dość prosty, nawet jeśli praca w tle ma charakter techniczny.
+
+00:08:43.840 --> 00:08:49.600
+Najpierw platforma Azure uruchamia poufne obciążenie. Następnie obciążenie to żąda raportu atestacyjnego od sprzętu.
+
+00:08:49.780 --> 00:08:53.040
+Raport trafia do usługi, która może go sprawdzić pod kątem ustawionych reguł.
+
+00:08:53.200 --> 00:08:57.620
+Jeśli dowód jest zgodny z tymi regułami, system kluczy udostępnia sekret do chronionego obciążenia.
+
+00:08:57.880 --> 00:09:01.060
+Dopiero wtedy aplikacja może odblokować dane i rozpocząć ich przetwarzanie.
+
+00:09:01.300 --> 00:09:04.660
+Sekret nie musi pozostawać na szerszej platformie podczas uruchamiania aplikacji.
+
+00:09:04.860 --> 00:09:10.020
+Pojawia się po tym, jak chronione środowisko potwierdzi swoją tożsamość i trafia tam, gdzie może go wykorzystać zatwierdzony kod.
+
+00:09:10.020 --> 00:09:16.640
+To daje silniejszy punkt kontroli. Nie musisz już polegać tylko na tym, że nazwa maszyny wirtualnej wygląda znajomo lub że żądanie pochodzi z właściwej sieci.
+
+00:09:16.840 --> 00:09:20.640
+Twój system żąda dowodu od sprzętu, zanim udostępni element odblokowujący dane.
+
+00:09:20.880 --> 00:09:22.780
+Brak ważnego dowodu oznacza brak klucza.
+
+00:09:23.000 --> 00:09:29.060
+Brak klucza oznacza, że zaszyfrowane dane pozostają nieczytelne, nawet jeśli ktoś uruchomi obciążenie, które wygląda podobnie, ale nie spełnia Twoich reguł.
+
+00:09:29.200 --> 00:09:32.380
+Poufne przetwarzanie to nie tylko zablokowana przestrzeń obliczeniowa.
+
+00:09:32.620 --> 00:09:36.420
+Atestacja pozwala zweryfikować przestrzeń, zanim powierzysz jej swoje sekrety.
+
+00:09:36.420 --> 00:09:42.500
+Dzięki połączeniu chronionego przetwarzania i dowodu sprzętowego, Azure oferuje kilka praktycznych sposobów wdrożenia tego modelu.
+
+00:09:42.640 --> 00:09:45.820
+Bloki konstrukcyjne, maszyny wirtualne, kontenery i usługi Azure.
+
+00:09:46.040 --> 00:09:48.220
+Jak więc wygląda faktyczne tworzenie czegoś w Azure?
+
+00:09:48.440 --> 00:09:51.760
+Najbardziej bezpośrednim punktem wyjścia jest poufna maszyna wirtualna platformy Azure.
+
+00:09:52.000 --> 00:09:57.780
+Maszyna wirtualna to kompletny komputer wynajmowany w chmurze z własnym systemem operacyjnym, pamięcią, magazynem i aplikacjami.
+
+00:09:58.020 --> 00:10:01.300
+Jeśli aplikacja jest już uruchomiona na zwykłej maszynie wirtualnej platformy Azure,
+
+00:10:01.300 --> 00:10:05.760
+poufna maszyna wirtualna może zapewnić temu obciążeniu lepszą ochronę podczas przetwarzania poufnych informacji.
+
+00:10:05.900 --> 00:10:12.740
+To praktyczne rozwiązanie dla istniejących aplikacji biznesowych, ponieważ nie trzeba od nowa budować każdej aplikacji tylko dlatego, że dane wymagają ściślejszej granicy.
+
+00:10:12.960 --> 00:10:19.880
+Aplikacja do obsługi płac, wewnętrzne narzędzie finansowe lub prywatny system biznesowy mogą zostać przeniesione na poufną maszynę wirtualną, gdy oprogramowanie działa w obsługiwanej konfiguracji.
+
+00:10:20.040 --> 00:10:24.180
+Platforma Azure oferuje poufne maszyny wirtualne oparte na procesorach AMD i Intel.
+
+00:10:24.180 --> 00:10:29.440
+Możesz usłyszeć nazwy takie jak AMD, EV, SNP i Intel TDX, ale nie musisz ich zapamiętywać.
+
+00:10:29.600 --> 00:10:36.900
+Oba mają na celu ochronę pamięci maszyny wirtualnej poprzez izolację wymuszoną przez procesor, aby platforma nie mogła po prostu inspekcji prywatnych danych roboczych obciążenia.
+
+00:10:37.180 --> 00:10:42.120
+Wybór zazwyczaj zależy od rozmiaru maszyny wirtualnej, regionu, systemu operacyjnego i funkcji potrzebnych aplikacji.
+
+00:10:42.340 --> 00:10:45.300
+Dla wielu zespołów pierwszą rozmową nie jest wybór układu.
+
+00:10:45.420 --> 00:10:51.180
+Czy ta aplikacja może działać na poufnej maszynie wirtualnej i czy jej dane wymagają dodatkowej ochrony podczas działania?
+
+00:10:51.180 --> 00:10:54.680
+Niektóre nowoczesne aplikacje nie działają jako jedna duża maszyna wirtualna.
+
+00:10:54.900 --> 00:10:56.080
+Działają jako kontenery.
+
+00:10:56.220 --> 00:11:01.540
+Kontener to spakowana część aplikacji wraz z plikami i ustawieniami, których potrzebuje, aby działać w ten sam sposób w różnych miejscach.
+
+00:11:01.720 --> 00:11:06.320
+Jeden kontener może obsługiwać logowanie, inny może przetwarzać płatności, a trzeci może generować raporty.
+
+00:11:06.500 --> 00:11:09.740
+Pozostają one oddzielnymi elementami, ale razem tworzą pełną aplikację.
+
+00:11:09.900 --> 00:11:13.820
+Poufne kontenery platformy Azure stosują chronione przetwarzanie do tego typu aplikacji.
+
+00:11:14.080 --> 00:11:19.580
+Jeśli korzystasz z usługi Azure Kubernetes Service, zwanej również AKS, może ona uruchamiać obciążenia kontenerów na wielu maszynach.
+
+00:11:19.580 --> 00:11:27.540
+Poufne węzły zapewniają tym kontenerom bezpieczne miejsce do działania podczas przetwarzania poufnych danych, bez konieczności porzucania modelu kontenerów, z którego korzystają już programiści.
+
+00:11:27.780 --> 00:11:30.820
+Ma to znaczenie w przypadku aplikacji zbudowanych z wielu mniejszych usług.
+
+00:11:31.020 --> 00:11:38.160
+Zespół może chronić część, która obsługuje dane prywatne, podczas gdy inne części aplikacji działają normalnie, gdzie silniejsza granica sprzętowa nie jest potrzebna.
+
+00:11:38.320 --> 00:11:42.420
+Projekt zależy od przepływu danych, a nie od zasady, że każdy kontener musi działać poufnie.
+
+00:11:42.620 --> 00:11:44.700
+Proces dowodzenia nadal należy do konfiguracji.
+
+00:11:44.700 --> 00:11:50.740
+Usługa Azure Attent Station pomaga sprawdzić, czy poufne środowisko maszyny wirtualnej lub kontenera spełnia wymagania, zanim dotrze do niego klucz tajny.
+
+00:11:50.900 --> 00:11:57.540
+Jest to usługa, która współpracuje z raportem sprzętowym, który omówiliśmy wcześniej, dzięki czemu aplikacja lub system kluczy może sprawdzić chronione obciążenie przed otrzymaniem klucza.
+
+00:11:57.660 --> 00:12:00.280
+Kolejną usługą jest Azure Key Vault Managed HSM.
+
+00:12:00.480 --> 00:12:04.520
+Ta długa nazwa opisuje bezpieczne miejsce na klucze szyfrujące kontrolowane przez klienta.
+
+00:12:04.740 --> 00:12:11.320
+Managed HSM oznacza, że platforma Azure zapewnia dedykowany sprzęt do ochrony kluczy, a firma kontroluje, kto może ich używać i na jakich warunkach.
+
+00:12:11.320 --> 00:12:21.700
+Możesz połączyć te elementy. Gdy uruchamia się poufne obciążenie, usługa Azure Attent Station sprawdza chronione środowisko, a po pomyślnym sprawdzeniu zarządzany moduł HSM Key Vault może zwolnić klucz szyfrujący potrzebne obciążeniu.
+
+00:12:21.880 --> 00:12:25.380
+Aplikacja może następnie pracować z poufnymi danymi w ramach chronionej konfiguracji.
+
+00:12:25.580 --> 00:12:29.260
+Platforma Azure wprowadza również poufne przetwarzanie do usług, które być może już znasz.
+
+00:12:29.460 --> 00:12:36.360
+Zawsze szyfrowany kod SQL z bezpiecznymi enklawami pomaga bazom danych pracować z chronionymi danymi w sposób, który w przeciwnym razie wymagałby ich ujawnienia do przetwarzania.
+
+00:12:36.360 --> 00:12:41.400
+Baza danych może wykonywać zatwierdzone operacje w chronionym obszarze, jednocześnie chroniąc poufne wartości.
+
+00:12:41.560 --> 00:12:56.080
+Poufne wnioskowanie AI koncentruje się na momencie, w którym model AI przetwarza Twoje dane kontaktowe i biznesowe, aby uzyskać odpowiedź, która może mieć znaczenie, gdy firma wysyła wewnętrzne dokumenty, dane klientów lub prywatne pytania do usługi AI i chce silniejszej izolacji wokół etapu przetwarzania.
+
+00:12:56.280 --> 00:13:05.500
+Azure Virtual Desktop i Azure Databricks również zawierają elementy przetwarzania poufnego, przeznaczone dla przypadków, w których chronione pulpity lub przetwarzanie danych na dużą skalę wymagają ściślejszej kontroli.
+
+00:13:05.500 --> 00:13:18.640
+W tle Azure Boost pomaga w poszerzeniu granic platformy. Przenosi zadania takie jak magazynowanie, sieć i zarządzanie hostem na oddzielny sprzęt, zapewniając wyraźniejsze oddzielenie tych zadań platformy od obciążeń klientów działających na głównym sprzęcie komputerowym.
+
+00:13:18.880 --> 00:13:30.080
+Nie musisz samodzielnie zarządzać Azure Boost. Stanowi on część fundamentu, który pomaga Azure oddzielić działania platformy od poufnych obciążeń, jednocześnie umożliwiając tym obciążeniom korzystanie z potrzebnych im usług pamięci masowej i sieciowych.
+
+00:13:30.080 --> 00:13:37.400
+W tym momencie możesz pomyśleć, że każde obciążenie Azure powinno korzystać z przetwarzania poufnego. Niekoniecznie. Następne pytanie jest bardziej przydatne.
+
+00:13:37.600 --> 00:13:43.520
+Które obciążenia przenoszą dane wymagające ochrony podczas przetwarzania i kiedy standardowe mechanizmy bezpieczeństwa Azure są już dostosowane do ryzyka?
+
+00:13:43.780 --> 00:13:49.320
+Właściwy wybór zaczyna się od ryzyka, a nie od nazwy sprzętu. Gdzie jest miejsce na poufne przetwarzanie danych, a gdzie nie?
+
+00:13:49.500 --> 00:13:56.140
+Poufne przetwarzanie danych ma zastosowanie, gdy dane są na tyle wrażliwe, że trzeba mieć świadomość, kto może uzyskać do nich dostęp, gdy aplikacja aktywnie z nich korzysta.
+
+00:13:56.140 --> 00:14:04.260
+Przykładem jest system płac. System płacowy obsługuje nazwiska wynagrodzenia, dane podatkowe, konta bankowe, a czasem informacje medyczne lub emerytalne.
+
+00:14:04.420 --> 00:14:11.220
+Przetwarzanie płatności stwarza podobną sytuację, ponieważ dane kart i szczegóły transakcji przechodzą przez pamięć, podczas gdy system sprawdza i zatwierdza płatność.
+
+00:14:11.460 --> 00:14:17.880
+Dokumentacja prawna również może należeć do tej grupy. Kancelaria prawna może przetwarzać akta spraw, umowy lub dowody, które muszą być ściśle kontrolowane.
+
+00:14:18.140 --> 00:14:23.920
+Systemy tożsamości również przechowują poufne informacje, ponieważ pomagają decydować, kto może uzyskać dostęp do innych systemów i co mu wolno.
+
+00:14:23.920 --> 00:14:29.940
+Regulowane przepisy często wysuwają to pytanie na pierwszy plan. Zespół opieki zdrowotnej może potrzebować analizować informacje o pacjentach.
+
+00:14:30.100 --> 00:14:37.580
+Bank może potrzebować sprawdzać transakcje pod kątem oszustw, a jednostka rządowa może przetwarzać dane z zachowaniem ścisłych zasad dotyczących prywatności, lokalizacji i tego, kto może uzyskać do nich dostęp.
+
+00:14:37.780 --> 00:14:44.820
+W takich przypadkach szyfrowanie w pamięci masowej i w sieci nadal ma znaczenie, ale organizacja może również potrzebować jasnej odpowiedzi na trudniejsze pytanie.
+
+00:14:44.820 --> 00:14:51.340
+Co chroni dane podczas ich przetwarzania w chmurze? Istnieją również przypadki, w których kilka organizacji musi wspólnie pracować z danymi.
+
+00:14:51.540 --> 00:14:55.700
+Wyobraźmy sobie dwa banki próbujące znaleźć wzorce oszustw w swoich połączonych rejestrach transakcji.
+
+00:14:55.920 --> 00:14:59.040
+Żaden bank nie chce przekazywać sobie nawzajem surowych danych klientów.
+
+00:14:59.200 --> 00:15:05.880
+Albo wyobraźmy sobie kilka szpitali badających chorobę, w których każdy szpital musi chronić dokumentację pacjentów, jednocześnie przyczyniając się do analizy.
+
+00:15:06.000 --> 00:15:10.140
+Poufne obciążenie może stworzyć chronione miejsce do przetwarzania zatwierdzonych danych wejściowych.
+
+00:15:10.140 --> 00:15:18.820
+Celem nie jest upublicznienie wszystkich danych w grupie. Celem jest umożliwienie wykonania zatwierdzonych obliczeń, podczas gdy każda organizacja zachowuje ściślejszą kontrolę nad surowymi danymi, które się do nich przyczyniają.
+
+00:15:19.000 --> 00:15:21.980
+Sztuczna inteligencja wprowadza te same problemy do codziennej pracy biznesowej.
+
+00:15:22.180 --> 00:15:27.520
+Ktoś może wysłać prywatny monit do systemu sztucznej inteligencji wraz z raportami sprzedaży, notatkami prawnymi, danymi klientów lub planami wewnętrznymi.
+
+00:15:27.760 --> 00:15:30.420
+Model musi przetworzyć te informacje, aby odpowiedzieć na pytanie.
+
+00:15:30.620 --> 00:15:34.060
+Poufne przetwarzanie zapewnia silniejszą ochronę w obrębie tej granicy przetwarzania.
+
+00:15:34.060 --> 00:15:40.260
+Microsoft nadal obsługuje platformę Azure. Pracownicy Azure obsługują centra danych i usługi znajdujące się pod obciążeniem.
+
+00:15:40.440 --> 00:15:47.260
+Poufne przetwarzanie zmienia to, co może ujawnić dostęp do platformy, ponieważ chronione obciążenie utrzymuje swoje aktywne dane poza normalnym widokiem na poziomie hosta.
+
+00:15:47.480 --> 00:15:52.500
+Może to pomóc organizacjom, które muszą zmniejszyć zaufanie do operatora chmury, a nie tylko bronić się przed atakami z zewnątrz.
+
+00:15:52.660 --> 00:15:56.060
+Nie należy jednak traktować poufnego przetwarzania jako zamiennika pozostałych zabezpieczeń.
+
+00:15:56.720 --> 00:15:59.960
+Nie zastępuje ono EntraID, które kontroluje logowanie i tożsamość.
+
+00:15:59.960 --> 00:16:03.200
+Nie zastępuje też reguł sieciowych, które ograniczają dostęp do aplikacji.
+
+00:16:03.200 --> 00:16:09.060
+Nadal potrzebujesz kopii zapasowych, dzienników aktualizacji oprogramowania i bezpiecznej aplikacji, która poprawnie sprawdza wprowadzanie danych i uprawnienia.
+
+00:16:09.220 --> 00:16:11.920
+Chroniony obszar przetwarzania nie naprawi niedbałej konfiguracji.
+
+00:16:12.140 --> 00:16:14.740
+Przed jej wyborem zadaj sobie kilka bezpośrednich pytań.
+
+00:16:14.860 --> 00:16:17.920
+Czy to obciążenie przechowuje w pamięci wysoce poufne dane podczas działania?
+
+00:16:18.080 --> 00:16:22.040
+Czy potrzebujesz bardziej rygorystycznych reguł dotyczących dostępu operatora chmury lub systemu na poziomie hosta?
+
+00:16:22.160 --> 00:16:25.280
+Czy potrzebujesz zabezpieczenia sprzętowego, zanim klucz lub sekret dotrze do obciążenia?
+
+00:16:25.280 --> 00:16:29.220
+I czy Twoja aplikacja może działać na rozważanej poufnej maszynie wirtualnej lub konfiguracji kontenera?
+
+00:16:29.220 --> 00:16:35.000
+Wyobraź sobie firmę, która przetwarza prywatne dane finansowe. Zależy jej na szybkości i skali platformy Azure, ale jej zespół do spraw.
+
+00:16:35.240 --> 00:16:39.180
+Bezpieczeństwa nie może zaakceptować modelu, który opiera się jedynie na standardowym zaufaniu na poziomie hosta.
+
+00:16:39.360 --> 00:16:44.920
+Firma przenosi część przetwarzania swojej aplikacji na poufną maszynę wirtualną, zachowuje kontrolę nad kluczami szyfrującymi i ustala regułę.
+
+00:16:45.060 --> 00:16:49.100
+Klucz można zwolnić dopiero po poświadczeniu, że zatwierdzone obciążenie zostało uruchomione poprawnie.
+
+00:16:49.360 --> 00:16:52.020
+Skopiowana aplikacja w niewłaściwym środowisku nie otrzymuje klucza.
+
+00:16:52.020 --> 00:16:54.920
+Dane pozostają zablokowane, a aplikacja nie może ich przetworzyć.
+
+00:16:54.920 --> 00:17:01.700
+To jest praktyczne rozwiązanie. Nie każde obciążenie wymaga poufnego przetwarzania, ale obciążenia, które tego wymagają, często mają ku temu wyraźny powód.
+
+00:17:01.900 --> 00:17:03.980
+Ryzyko istnieje w momencie użycia danych.
+
+00:17:04.240 --> 00:17:07.940
+Załóż trzecią blokadę. Prześledźmy ponownie całą podróż poufnego pliku.
+
+00:17:08.200 --> 00:17:12.160
+Blokujesz go, gdy znajduje się w pamięci masowej i chronisz go, gdy jest przesyłany między systemami.
+
+00:17:12.320 --> 00:17:15.040
+Ale co z momentem, gdy procesor faktycznie przetwarza te dane?
+
+00:17:15.040 --> 00:17:24.320
+To właśnie tutaj pojawia się trzecia blokada, ponieważ poufne przetwarzanie tworzy chronioną enklawę wewnątrz procesora, zamkniętą w pomieszczeniu, do którego reszta platformy po prostu nie może zajrzeć.
+
+00:17:24.320 --> 00:17:27.640
+Nawet system operacyjny hosta jest zablokowany podczas pracy.
+
+00:17:27.840 --> 00:17:28.740
+Oto jak zacząć.
+
+00:17:28.900 --> 00:17:36.500
+Wybierz jedno obciążenie aplikację przechowującą prywatne informacje w pamięci, a następnie zdecyduj, czy poufna maszyna wirtualna lub poufny kontener pasuje do sposobu działania tej aplikacji.
+
+00:17:36.660 --> 00:17:42.440
+Połącz atestacje i klucze szyfrowania, aby obciążenie potwierdziło swoją tożsamość przed otrzymaniem kluczy do odblokowania danych.
+
+00:17:42.720 --> 00:17:44.200
+Zachowaj resztę zabezpieczeń.
+
+00:17:44.360 --> 00:17:49.600
+Nadal potrzebujesz identyfikatora Entra, dokładnych uprawnień, monitorowania, stosowania poprawek, kopii zapasowych i bezpiecznego kodu.
+
+00:17:49.600 --> 00:17:54.240
+Zaufane środowisko wykonawcze chroni jedną część systemu, a nie każdą decyzję dotyczącą jej zakresu.
+
+00:17:54.380 --> 00:17:57.140
+Podczas następnej analizy zadaj sobie jedno proste pytanie.
+
+00:17:57.420 --> 00:18:01.400
+Chociaż to obciążenie przetwarza poufne dane, kto faktycznie może je zobaczyć w pamięci?
+
+00:18:01.560 --> 00:18:06.400
+Po udzieleniu odpowiedzi na to pytanie możesz kontynuować korzystanie z usługi Azure Key Vault i kluczy zarządzanych przez klienta,
+
+00:18:06.460 --> 00:18:09.620
+ponieważ kontrola nad kluczem szyfrowania decyduje o tym, kto może odblokować dane.
+
+00:18:09.620 --> 00:18:39.600
+Dziękuje za oglądanie.
