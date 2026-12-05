@@ -1,0 +1,634 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.040
+Witamy w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy, co tak naprawdę sprawdza zasada zgodności.
+
+00:00:08.300 --> 00:00:11.620
+Jest poniedziałek rano, a Intune zablokował dostęp do pracy na Twoim laptopie.
+
+00:00:11.800 --> 00:00:15.120
+Nie otrzymujesz żadnego ostrzeżenia, tylko okno logowania, które ciągle odmawia dostępu.
+
+00:00:15.260 --> 00:00:21.500
+Tym strażnikiem jest zasada zgodności Microsoft Intune to lista kontrolna, którą urządzenie musi przejść, zanim firma powierzy mu dane.
+
+00:00:21.800 --> 00:00:25.860
+Sama lista kontrolna nigdy Cię nie blokuje, ponieważ zablokowanie odpowiada oddzielna warstwa.
+
+00:00:25.860 --> 00:00:31.800
+Pod koniec dowiesz się, co sprawdza zasada zgodności, co dzieje się, gdy urządzenie zawiedzie i gdzie cały system popełnia błędy.
+
+00:00:31.960 --> 00:00:35.600
+To wersja przystępna, bez żargonu i wycieczek po konsoli administratora.
+
+00:00:35.780 --> 00:00:41.480
+Zasada zgodności to zestaw reguł, które urządzenie musi spełnić, a Intune to usługa, która zadaje pytania.
+
+00:00:42.120 --> 00:00:47.980
+Zadaje je tylko urządzeniom, którymi zarządza, co oznacza urządzenia zarejestrowane lub zalogowane w firmie.
+
+00:00:48.280 --> 00:00:54.920
+Dla Ciebie zwykle wygląda to jak jednorazowe zalogowanie do aplikacji Portal Firmy lub odpowiedź na monit przy pierwszym otwarciu Outlooka na nowym telefonie.
+
+00:00:54.920 --> 00:00:58.300
+Po tym urządzenie trafia na listę i Intune może zacząć zadawać pytania.
+
+00:00:58.500 --> 00:01:08.620
+Intune sprawdza, czy system operacyjny ma najnowsze aktualizacje, czy dysk jest zaszyfrowany, czy ustawiono PIN lub hasło oraz czy ktoś nie ingerował w urządzenie w sposób nieprzewidziany przez producenta.
+
+00:01:09.320 --> 00:01:12.940
+Każda odpowiedź składa się na jeden werdykt, zgodny lub niezgodny.
+
+00:01:13.160 --> 00:01:18.500
+Ten werdykt decyduje, czy Twój laptop lub telefon może uzyskać dostęp do firmowego e-maila, Teams i plików.
+
+00:01:18.500 --> 00:01:22.240
+Więc gdy urządzenie nie spełnia wymagań, pierwszą rzeczą, którą zauważasz, nie jest lista zasad.
+
+00:01:22.440 --> 00:01:25.700
+Zauważasz, że skrzynka odbiorcza się nie ładuje, a Teams ciągle prosi o ponowne zalogowanie.
+
+00:01:25.920 --> 00:01:28.240
+Zasada pozostaje niewidoczna, ale jej konsekwencje nie.
+
+00:01:28.460 --> 00:01:30.260
+Firmy nie robią tego, by utrudniać życie.
+
+00:01:30.560 --> 00:01:34.320
+Jeden zgubiony laptop z niezapisanym dyskiem może narazić na wyciek dane klientów,
+
+00:01:34.420 --> 00:01:39.100
+a zasada zgodności to najtańszy sposób, by upewnić się, że laptop był chroniony, zanim opuścił biuro.
+
+00:01:39.100 --> 00:01:44.600
+W Intune jest ukryte jedno ustawienie, które ufa urządzeniom bez przypisanych zasad, a jest ono domyślnie włączone.
+
+00:01:44.820 --> 00:01:48.980
+Wrócimy do tego później, ponieważ wyjaśnia to wiele problemów, z którymi mierzą się początkujący.
+
+00:01:49.200 --> 00:01:50.800
+Dwie połowy zgodności w Intune.
+
+00:01:50.980 --> 00:01:55.760
+Pierwszym zaskoczeniem jest to, że zgodność w Intune to nie jedna lista, lecz dwie dzielące tę samą nazwę,
+
+00:01:55.820 --> 00:01:57.760
+a ich mylenie to najszybsza droga do zagubienia.
+
+00:01:57.960 --> 00:02:02.320
+Pierwsza lista dotyczy całego środowiska i można ją traktować jak zasady domu, które obowiązują każdego gościa,
+
+00:02:02.420 --> 00:02:04.080
+niezależnie od tego, czy wręczono mu regulamin.
+
+00:02:04.300 --> 00:02:06.620
+Znajdują się tam dwa ustawienia i oba są istotne.
+
+00:02:06.620 --> 00:02:09.600
+Pierwszy określa, jak długo urządzenie może nie zgłaszać się do systemu.
+
+00:02:09.660 --> 00:02:12.400
+Zanim Intune przestanie mu ufać, domyślnie jest to 30 dni.
+
+00:02:12.660 --> 00:02:16.460
+Drugie decyduje, co stanie się z urządzeniem, do którego nie przypisano żadnej polityki.
+
+00:02:16.620 --> 00:02:22.180
+To wspomniane przed chwilą ustawienie domyślne znajduje się właśnie na tej pierwszej liście i to ono wywołuje najwięcej zamieszania.
+
+00:02:22.440 --> 00:02:24.380
+Druga lista to ta, którą tworzysz samodzielnie.
+
+00:02:24.560 --> 00:02:28.220
+Są to polityki specyficzne dla danej platformy, które przypisujesz grupom użytkowników lub urządzeń.
+
+00:02:28.360 --> 00:02:30.020
+Windows ma swoją własną politykę.
+
+00:02:30.200 --> 00:02:32.040
+iPhone'y i iPady mają swoje własne.
+
+00:02:32.200 --> 00:02:35.020
+Android ma własną, podobnie jak systemy macOS i Linux.
+
+00:02:35.020 --> 00:02:40.080
+To tam znajdują się właściwe reguły, takie jak wymóg szyfrowania czy ustawienie minimalnej wersji systemu operacyjnego.
+
+00:02:40.260 --> 00:02:45.600
+Istnieje również wbudowana polityka, którą otrzymuje każde zarejestrowane urządzenie i która nigdy nie pojawia się na liście polityk niestandardowych.
+
+00:02:45.740 --> 00:02:47.280
+Po cichu sprawdza ona trzy rzeczy.
+
+00:02:47.480 --> 00:02:49.960
+Po pierwsze, czy do urządzenia przypisano politykę zgodności.
+
+00:02:50.220 --> 00:02:52.720
+Następnie, czy urządzenie jest aktywne i łączy się z Intune.
+
+00:02:52.880 --> 00:02:55.880
+Na koniec, czy zarejestrowany użytkownik istnieje i posiada ważną licencję.
+
+00:02:56.040 --> 00:02:59.380
+Ta baza istnieje po to, aby żadne urządzenie nie pozostało całkowicie niezauważone.
+
+00:02:59.380 --> 00:03:06.760
+Nawet jeśli nikt nie stworzy niestandardowej polityki dla nowego tabletu, wbudowana kontrola i tak sprawdzi, czy jest on online i czy korzystająca z niego osoba ma ważną licencję.
+
+00:03:06.900 --> 00:03:10.380
+Urządzenie musi przejść tę wbudowaną kontrolę oraz każdą przypisaną do niego politykę niestandardową.
+
+00:03:11.020 --> 00:03:13.400
+Niespełnienie któregokolwiek z tych wymogów oznacza brak zgodności.
+
+00:03:13.640 --> 00:03:17.140
+Mamy więc dwie listy oraz niewidoczną bazę, które wspólnie decydują o ostatecznym wyniku.
+
+00:03:17.340 --> 00:03:19.040
+Co właściwie może weryfikować polityka?
+
+00:03:19.200 --> 00:03:22.340
+Przejdźmy do samych reguł. Większość z nich brzmi bardziej technicznie niż jest w rzeczywistości.
+
+00:03:22.520 --> 00:03:24.240
+Weźmy pod uwagę regułę systemu operacyjnego.
+
+00:03:24.240 --> 00:03:28.880
+Informujesz w niej Intune o najstarszej akceptowanej wersji, dzięki czemu telefon, który od miesięcy nie otrzymał poprawek zabezpieczeń zostaje oznaczony.
+
+00:03:29.000 --> 00:03:34.300
+Istnieje również reguła dotycząca jailbreaker, która wykrywa telefony i tablety odblokowane w celu instalacji oprogramowania blokowanego przez producenta.
+
+00:03:34.440 --> 00:03:36.820
+W systemie Android to samo zjawisko nazywa się rutowaniem.
+
+00:03:37.060 --> 00:03:43.140
+Dalej mamy regułę szyfrowania, która sprawdza, czy dane na urządzeniu są zabezpieczone, aby w przypadku zgubienia lub kradzieży laptopa dostęp do nich był niemożliwy.
+
+00:03:43.340 --> 00:03:47.100
+Reguła kodu dostępu gwarantuje, że urządzenie nie pozostanie odblokowane i bez kodu PIN.
+
+00:03:47.100 --> 00:03:54.420
+Jeśli Twoja firma korzysta z oprogramowania do wykrywania zagrożeń, polityka może również sprawdzać poziom ryzyka zgłaszany przez telefon, przy czym raportowanie wykonuje oddzielna aplikacja zabezpieczająca na urządzeniu.
+
+00:03:54.580 --> 00:03:58.240
+Jeśli aplikacja ta wykryje złośliwe oprogramowanie, raport może samodzielnie zmienić status urządzenia na niezgodne.
+
+00:03:58.380 --> 00:04:03.120
+Urządzenia z systemem Windows mają dłuższą listę, a nazwy warto znać, ponieważ pojawiają się w komunikatach o błędach.
+
+00:04:03.300 --> 00:04:07.160
+BitLocker to szyfrowanie dysków firmy Microsoft, którego można wymagać za pomocą zasad.
+
+00:04:07.400 --> 00:04:12.940
+Bezpieczny rozruch zapewnia uruchomienie urządzenia w zaufanym stanie, dzięki czemu wykrywana jest każda ingerencja w proces startowy.
+
+00:04:12.940 --> 00:04:18.340
+Integralność kodu potwierdza, że sterowniki i pliki systemowe załadowane do pamięci są oryginalne i podpisane cyfrowo.
+
+00:04:18.520 --> 00:04:28.180
+Jest też moduł TPM, mały układ przechowujący klucze chroniące urządzenie, a także mechanizmy sprawdzające zapory, antywirus i ocenę ryzyka z Microsoft Defender for Endpoint.
+
+00:04:28.380 --> 00:04:32.100
+Tworzenie takich zasad bardziej przypomina wypełnianie formularza niż programowanie.
+
+00:04:32.340 --> 00:04:36.380
+Wybierasz platformę, rozwijasz kategorie i przełączasz ustawienia, aby wymagać ich lub ignorować.
+
+00:04:36.580 --> 00:04:38.160
+Nic nie kryje się za wierszem poleceń.
+
+00:04:38.340 --> 00:04:41.040
+Najważniejszą kwestią jest to, że nie jest to jeden wielki przełącznik.
+
+00:04:41.040 --> 00:04:44.900
+Każda platforma ma własne zasady, a Ty wybierasz te elementy, które pasują do Twojej organizacji.
+
+00:04:45.060 --> 00:04:51.080
+Tablet w recepcji, który nigdy nie opuszcza budynku, może potrzebować mniej reguł niż laptop handlowca, który co tydzień podróżuje po kraju.
+
+00:04:51.340 --> 00:04:53.820
+Niezaliczenie jednego z tych testów nie pozostaje bez echa.
+
+00:04:54.060 --> 00:04:57.300
+Wywołuje ono reakcję, a to właśnie te reakcje odczuwają użytkownicy.
+
+00:04:57.500 --> 00:04:59.640
+Co dzieje się, gdy urządzenie nie przejdzie testu?
+
+00:04:59.780 --> 00:05:03.660
+Każda zasada zgodności ma wbudowane jedno działanie, którego nie można usunąć.
+
+00:05:03.800 --> 00:05:07.840
+W chwili, gdy Intune uzna, że urządzenie jest niezgodne, oznacza je jako niezgodne.
+
+00:05:07.840 --> 00:05:11.140
+Jest to ustawienie domyślne, które uruchamia się natychmiast bez zwłoki.
+
+00:05:11.340 --> 00:05:14.380
+Cała reszta jest opcjonalna i to tutaj możesz być łagodny lub surowy.
+
+00:05:14.580 --> 00:05:19.820
+Możesz wysłać użytkownikowi e-mail z wyjaśnieniem problemu, a Intune może wysyłać go cyklicznie, aż sytuacja zostanie naprawiona.
+
+00:05:20.060 --> 00:05:23.240
+Możesz wysłać powiadomienie na urządzenie za pośrednictwem aplikacji Portal Firmy.
+
+00:05:23.460 --> 00:05:27.600
+Możesz nawet zdalnie zablokować urządzenie, wymuszając podanie kodu PIN lub hasła przed ponownym użyciem.
+
+00:05:27.720 --> 00:05:29.680
+Ten e-mail ma większe znaczenie niż się wydaje.
+
+00:05:29.680 --> 00:05:36.740
+Osoby zablokowane bez wyjaśnienia zakładają najgorsze, a krótka wiadomość wskazująca konkretny problem zmienia zgłoszenie do pomocy technicznej w dwuminutową naprawę.
+
+00:05:36.920 --> 00:05:40.120
+Jest też najbardziej zaawansowane narzędzie, które wymaga dokładnego wyjaśnienia.
+
+00:05:40.360 --> 00:05:42.560
+Zasada może dodać urządzenie do listy wycofania.
+
+00:05:42.800 --> 00:05:48.620
+Wycofanie brzmi dramatycznie i takie jest, ponieważ usuwa wszystkie dane firmowe z urządzenia i całkowicie usuwa je z zarządzania Intune.
+
+00:05:48.820 --> 00:05:51.400
+Pocieszeniem jest to, że nigdy nie dzieje się to samoistnie.
+
+00:05:51.660 --> 00:05:56.960
+Administrator musi otworzyć tę listę i zatwierdzić wycofanie jednego urządzenia lub wszystkich, zanim cokolwiek zostanie wymazane.
+
+00:05:56.960 --> 00:05:59.500
+Najbardziej przyjaznym elementem jest okres karencji.
+
+00:05:59.720 --> 00:06:05.820
+Każdą akcję można zaplanować na określoną liczbę dni po awarii urządzenia, a liczba ta może wynosić od zera do...
+
+00:06:05.820 --> 00:06:12.100
+Jeśli ustawisz e-mail na drugi dzień, a blokadę na siódmy, użytkownicy zyskają realną szansę na naprawę problemu, zanim cokolwiek zadziała.
+
+00:06:12.360 --> 00:06:16.720
+Zatem lista kontrolna zadaje pytanie, a te akcje decydują o sile od dźwięku odpowiedzi.
+
+00:06:16.880 --> 00:06:21.800
+Polityka nikogo nie blokuje, a teraz zwrot akcji, który zaskakuje niemal każdego początkującego.
+
+00:06:21.800 --> 00:06:27.900
+Zasady zgodności nigdy nie blokują dostępu samodzielnie. Wydają werdykt, a coś innego podejmuje działania na jego podstawie.
+
+00:06:28.040 --> 00:06:29.700
+Tym czymś jest dostęp warunkowy.
+
+00:06:29.940 --> 00:06:33.280
+Wyobraź sobie budynek z listą kontrolną w recepcji i ochroniarzem przy drzwiach.
+
+00:06:33.420 --> 00:06:37.080
+Intune tworzy listę kontrolną i ją sprawdza, a dostęp warunkowy to ochroniarz.
+
+00:06:37.200 --> 00:06:43.120
+Ochroniarz sprawdza werdykt i decyduje, czy wpuścić urządzenie do poczty e-mail, Teams, SharePoint i pozostałych zasobów firmy.
+
+00:06:43.380 --> 00:06:48.480
+Sama lista kontrolna nie zatrzyma nikogo, a ochroniarz bez niej nie ma czego sprawdzać, więc potrzebujesz obu, by system działał.
+
+00:06:48.480 --> 00:06:52.220
+Warto znać pewien szczegół licencyjny, ponieważ często wprawia on ludzi w zakłopotanie.
+
+00:06:52.440 --> 00:07:00.160
+Dostęp warunkowy to funkcja Microsoft EntraID, czyli usługi chmurowej Microsoft do zarządzania tożsamością, której użycie wymaga licencji EntraID P1 lub P2.
+
+00:07:00.420 --> 00:07:03.660
+Zgodność w Intune sama w sobie w ogóle nie wymaga usługi EntraID.
+
+00:07:03.920 --> 00:07:09.800
+Oznacza to, że można stworzyć staranny zestaw zasad zgodności i nie mieć mechanizmu ich egzekwowania, bo nie zatrudniono ochroniarza.
+
+00:07:10.020 --> 00:07:13.800
+Bez dostępu warunkowego zasada zgodności to tak naprawdę tylko świadectwo ocen.
+
+00:07:13.800 --> 00:07:21.480
+Mówi ci, które urządzenia są sprawne, a które nie i może wysłać e-mail do osób, które muszą coś naprawić, ale nie powstrzyma zainfekowanego urządzenia przed otwarciem skrzynki odbiorczej.
+
+00:07:21.620 --> 00:07:25.900
+Dlatego dwa zespoły mogą stworzyć niemal identyczne zasady i uzyskać zupełnie różne rezultaty.
+
+00:07:26.140 --> 00:07:29.160
+Jeden z nich zatrudnił ochroniarza, a drugi tylko napisał listę kontrolną.
+
+00:07:29.380 --> 00:07:32.040
+Istnieje drugi rodzaj dostępu warunkowego, o którym warto wiedzieć.
+
+00:07:32.260 --> 00:07:36.560
+Kontrole oparte na urządzeniu zakładają, że całe urządzenie jest zarządzane, co sprawdza się w przypadku laptopów firmowych.
+
+00:07:36.560 --> 00:07:42.340
+Kontrole oparte na aplikacjach chronią tylko samą aplikację, co jest sposobem firm na obsługę prywatnych telefonów, których użytkownicy nie chcą w pełni zarządzać.
+
+00:07:42.460 --> 00:07:44.720
+To ten sam ochroniarz stojący przy innych drzwiach.
+
+00:07:44.900 --> 00:07:47.300
+Gdy obie te rzeczy współpracują, proces jest prosty.
+
+00:07:47.480 --> 00:07:51.400
+Urządzenie zgłasza swój stan do Intune, a Intune przekazuje ten status do EntraID.
+
+00:07:51.640 --> 00:07:57.780
+Jeśli zasada dostępu warunkowego mówi, że urządzenie musi być oznaczone jako zgodne, sprawne urządzenie otrzymuje dostęp, a niesprawne zostaje zatrzymane.
+
+00:07:57.780 --> 00:08:02.720
+To to samo urządzenie, ta sama osoba i ta sama skrzynka odbiorcza, a jedyną rzeczą, która się zmieniła, był werdykt.
+
+00:08:02.840 --> 00:08:07.200
+To jest prawdziwy punkt kontrolny, znajdujący się o krok od zasad, o których wszyscy mówią.
+
+00:08:07.820 --> 00:08:10.520
+Zwyczajny poranek dla niezgodnego z wymogami laptopa.
+
+00:08:10.680 --> 00:08:13.540
+Przejdźmy do konkretów, bo w teorii ludzie łatwo się gubią.
+
+00:08:13.780 --> 00:08:16.060
+Wyobraźmy sobie menedżerkę marketingu o imieniu Dana.
+
+00:08:16.300 --> 00:08:19.540
+Dana otwiera służbowego laptopa we wtorek, a Outlook odmawia logowania.
+
+00:08:19.740 --> 00:08:21.440
+Teams stawia taką samą barierę.
+
+00:08:21.640 --> 00:08:25.460
+Laptop działa bez zarzutu w innych kwestiach, co czyni sprawę jeszcze bardziej zagadkową.
+
+00:08:25.460 --> 00:08:29.000
+Dana zakłada, że sieć nie działa, ale z siecią wszystko jest w porządku.
+
+00:08:29.180 --> 00:08:33.080
+W rzeczywistości w nocy wprowadzono aktualizację zabezpieczeń do polityki zgodności.
+
+00:08:33.360 --> 00:08:37.840
+Jej laptop działał wciąż na starszej wersji Windowsa, więc nie spełnia teraz minimalnych wymagań.
+
+00:08:38.040 --> 00:08:41.660
+Werdykt zmienił się na niezgodny, a dostęp warunkowy wykonał swoją pracę.
+
+00:08:41.820 --> 00:08:46.640
+Nie ma poczty, Teams ani plików, dopóki urządzenie nie będzie sprawne, rozwiązanie jest prostsze niż problem.
+
+00:08:46.920 --> 00:08:51.280
+Dana otwiera aplikację portalu firmowego, czyli pomocne narzędzie łączące jej urządzenie z firmą.
+
+00:08:51.280 --> 00:08:55.320
+Aplikacja wyjaśnia jej prostym językiem, dlaczego została zablokowana i kieruje do aktualizacji.
+
+00:08:55.520 --> 00:08:59.100
+Instaluje ją, laptop łączy się z Intune i dostęp zostaje przywrócony.
+
+00:08:59.240 --> 00:09:02.980
+Haczyk polega na tym, że synchronizacja nie następuje w chwili kliknięcia aktualizacji.
+
+00:09:03.160 --> 00:09:08.520
+Intune poznaje stan urządzenia podczas jego logowania, a raport administratora odzwierciedla ostatnie połączenie, nie stan bieżący.
+
+00:09:08.700 --> 00:09:13.480
+Microsoft zaznacza, że gdy urządzenie jest online, aktualizacja raportu o zgodności może potrwać do 24 godzin.
+
+00:09:13.660 --> 00:09:16.240
+W praktyce dzieje się to często szybciej, ale zasada pozostaje w mocy.
+
+00:09:16.500 --> 00:09:18.500
+Zgodność to migawka, a nie transmisja na żywo.
+
+00:09:18.500 --> 00:09:20.980
+Istnieje drugi haczyk w przypadku urządzeń współdzielonych.
+
+00:09:21.120 --> 00:09:27.540
+Raport pokazuje stan zgodności ostatniego użytkownika, więc współdzielony laptop może raportować status jednej osoby, podczas gdy siedzi przy nim ktoś inny.
+
+00:09:27.720 --> 00:09:32.400
+Jeśli kiedykolwiek widziałeś urządzenie, które dla ciebie wyglądało na sprawne, a dla działu it nie, to zwykle właśnie dlatego.
+
+00:09:32.660 --> 00:09:34.540
+Błędy, które ludzie popełniają na początku.
+
+00:09:34.840 --> 00:09:39.680
+Prawie każdy popełnia te same błędy w kwestii zgodności Intune, więc warto je wymienić, zanim sam na nie trafisz.
+
+00:09:39.680 --> 00:09:42.800
+Pierwszym jest to ustawienie domyślne, o którym wspominaliśmy wcześniej.
+
+00:09:43.020 --> 00:09:46.600
+Domyślnie Intune oznacza urządzenia bez przypisanej polityki zgodności jako zgodne.
+
+00:09:46.800 --> 00:09:50.200
+Jest to sprzeczne z tym, co zakłada większość ludzi, więc warto przeczytać to dwa razy.
+
+00:09:50.340 --> 00:09:53.460
+Urządzenie, któremu nie nadano żadnych zasad, jest traktowane jako sprawne.
+
+00:09:53.660 --> 00:09:59.800
+Microsoft zaleca zmianę tego ustawienia na niezgodne przy stosowaniu dostępu warunkowego, aby niezarządzane urządzenia nie miały swobodnego dostępu.
+
+00:09:59.980 --> 00:10:03.780
+Drugim błędem jest traktowanie pozytywnego wyniku jako dowodu, że urządzenie jest bezpieczne.
+
+00:10:03.980 --> 00:10:07.840
+Polityka zgodności to lista kontrolna, a ta zna tylko te pytania, które na niej umieściłeś.
+
+00:10:07.840 --> 00:10:12.220
+Urządzenie może spełniać wszystkie wymogi, a mimo to być narażone na zagrożenia, których polityka nie przewidziała.
+
+00:10:12.440 --> 00:10:16.420
+Zgodność obniża ryzyko, ale go nie eliminuje, wiara w coś przeciwnego prowadzi do przykrych niespodzianek.
+
+00:10:16.560 --> 00:10:19.320
+Trzecim błędem jest popadanie w skrajności w którąkolwiek ze stron.
+
+00:10:19.520 --> 00:10:23.260
+Jeśli zasady są zbyt luźne, tworzysz teatr bezpieczeństwa, który niczego nie powstrzymuje.
+
+00:10:23.460 --> 00:10:29.260
+Jeśli są zbyt surowe, w poniedziałek odetniesz dostęp połowie firmy, co jest szybkim sposobem na utratę zaufania, które chcesz chronić.
+
+00:10:29.440 --> 00:10:31.820
+Dobre polityki zaczynają się od małych kroków i ewoluują.
+
+00:10:32.020 --> 00:10:34.340
+Ostatnim błędem jest cicha pułapka o nudnej nazwie.
+
+00:10:37.840 --> 00:10:40.540
+Wygrywa polityka zgodności, nawet jeśli druga jest surowsza.
+
+00:10:40.760 --> 00:10:45.420
+Stara reguła w twojej polityce zgodności może więc po cichu nadpisać nowsze, ostrzejsze ustawienie w innym miejscu.
+
+00:10:45.600 --> 00:10:49.860
+Jeśli coś nie działa zgodnie z ustawieniami, taki konflikt to pierwsze miejsce, w którym należy szukać przyczyny.
+
+00:10:50.060 --> 00:10:53.140
+Jest jeszcze jeden błąd, który daje o sobie znać w najgorszym możliwym momencie.
+
+00:10:53.140 --> 00:10:58.980
+Jeśli każde konto administratora podlega najsurowszej polityce i coś pójdzie nie tak z samą polityką, nikt nie będzie mógł jej naprawić.
+
+00:10:59.160 --> 00:11:02.920
+Większość zespołów zachowuje jedno konto awaryjne poza zasięgiem reguł i celowo je testuje.
+
+00:11:03.140 --> 00:11:04.780
+Ograniczenia, o których nikt nie wspomina.
+
+00:11:04.780 --> 00:11:07.980
+Polityki zgodności robią wiele, warto więc uczciwie przyznać, gdzie kończy się ich działanie.
+
+00:11:08.160 --> 00:11:09.540
+Największym ograniczeniem jest czas.
+
+00:11:09.740 --> 00:11:11.160
+Nic nie dzieje się tutaj natychmiastowo.
+
+00:11:11.400 --> 00:11:16.060
+Status urządzenia to tylko ostatnie dane odebrane przez Intune, a raport może być opóźniony względem rzeczywistości o godziny.
+
+00:11:16.060 --> 00:11:23.200
+Ta przerwa sprawia, że użytkownik może naprawić laptopa, a mimo to nadal być blokowany, a administrator może widzieć urządzenie jako sprawne, mimo że takie już nie jest.
+
+00:11:23.380 --> 00:11:26.840
+Jeśli oczekujesz czasu rzeczywistego, stracisz mnóstwo energii na frustrację.
+
+00:11:27.060 --> 00:11:30.120
+Drugim ograniczeniem jest zawór bezpieczeństwa, który zmienia się w martwe pole.
+
+00:11:30.120 --> 00:11:36.900
+Gdy ustawienie nie może zostać ocenione i zwraca błąd, Intune zachowuje poprzedni stan zgodności urządzenia nawet przez 7 dni, zanim zmieni go na niezgodny.
+
+00:11:37.060 --> 00:11:39.860
+Ma to chronić użytkowników przed fałszywymi alarmami podczas awarii.
+
+00:11:39.980 --> 00:11:43.700
+Oznacza to również, że urządzenie może utrzymywać przestarzałą opinię o zgodności przez cały tydzień.
+
+00:11:43.840 --> 00:11:48.040
+Trzecie ograniczenie pojawia się w momencie, gdy chcesz sprawdzić coś, czego Intune nie oferuje w standardzie.
+
+00:11:48.280 --> 00:11:55.900
+Możesz napisać własne reguły, ale wymaga to pliku z zasadami i skryptu wykrywającego, a wynik skryptu jest ograniczony do 2048 roku znaków.
+
+00:11:55.900 --> 00:12:00.840
+Jeśli dodasz zbyt wiele własnych reguł, wynik zostanie ucięty, co zepsuje całą ocenę.
+
+00:12:01.020 --> 00:12:03.080
+Ostatnim ograniczeniem jest zmieniający się cel.
+
+00:12:03.300 --> 00:12:10.040
+Jedna ze starszych opcji zarządzania systemem Android, zwana administratorem urządzenia, jest przestarzała i nie jest już dostępna na urządzeniach z dostępem do usług mobilnych Google.
+
+00:12:10.280 --> 00:12:12.980
+Wiele starszych poradników wciąż prowadzi początkujących przez ten proces.
+
+00:12:12.980 --> 00:12:16.720
+Jeśli podążysz za jednym z nich, spędzisz popołudnie na szukaniu czegoś, co już nie istnieje.
+
+00:12:16.880 --> 00:12:18.900
+Jest jeszcze jedna luka, o której warto wspomnieć.
+
+00:12:19.060 --> 00:12:21.440
+Zgodność dotyczy tylko urządzeń zarządzanych przez Intune.
+
+00:12:21.440 --> 00:12:26.960
+Prywatny telefon używany do sprawdzania służbowej poczty w przeglądarce bez rejestracji może całkowicie wykraczać poza ten system.
+
+00:12:27.200 --> 00:12:30.520
+Właśnie dlatego zabezpieczenia oparte na aplikacjach stanowią drugą linię obrony.
+
+00:12:30.640 --> 00:12:32.760
+To wcale nie czyni zasad zgodności złym pomysłem.
+
+00:12:32.980 --> 00:12:37.220
+Oznacza to jedynie, że system jest narzędziem z ograniczeniami, a ich znajomość pozwala na jego skuteczne wykorzystanie.
+
+00:12:37.400 --> 00:12:44.540
+Jeśli chodzi o miejsce w Microsoft 365 i Azure, wszystko to funkcjonuje w środowisku Microsoft w prostszej formie niż sugeruje gąszcz akronimów.
+
+00:12:44.660 --> 00:12:47.820
+Intune to moduł zarządzania urządzeniami w ramach Microsoft 365.
+
+00:12:47.820 --> 00:12:53.120
+Obsługuje laptopy, telefony i tablety, a zazwyczaj jest dołączany w pakiecie zamiast kupowany osobno.
+
+00:12:53.280 --> 00:13:02.140
+Podstawowy plan Intune Plan 1 jest dostępny w Microsoft 365, E3, E5, F1 i F3, Biznes Premium oraz w pakietach Enterprise Mobility and Security.
+
+00:13:02.420 --> 00:13:05.760
+Istnieją też wyższe poziomy, ale dla początkującego wniosek jest prosty.
+
+00:13:05.960 --> 00:13:08.700
+Wiele organizacji już posiada Intune, nawet o tym nie wiedząc.
+
+00:13:08.860 --> 00:13:14.880
+Druga strona tej historii dotyczy tożsamości w Microsoft Entra ID usłudze Microsoftu, która zarządza tym, kim są użytkownicy i do czego mają dostęp.
+
+00:13:14.880 --> 00:13:19.080
+To tam znajduje się dostęp warunkowy i to tam zapada ostateczna decyzja, tak lub nie.
+
+00:13:19.280 --> 00:13:24.460
+Intune raportuje stan urządzenia Entra ID, podejmuje decyzję o dostępie i razem dają jeden wynik.
+
+00:13:24.660 --> 00:13:26.280
+Warto wspomnieć o szczególnym przypadku.
+
+00:13:26.600 --> 00:13:31.680
+Dla urządzeń współdzielonych, takich jak kioski czy tablety w recepcji, które nie należą do jednej osoby, istnieje licencja, tylko dla urządzenia.
+
+00:13:31.860 --> 00:13:33.960
+Kosztuje mniej, ale wiąże się z pewnym ograniczeniem.
+
+00:13:34.180 --> 00:13:38.900
+Takie urządzenia nie obsługują dostępu warunkowego, zasad ochrony aplikacji ani funkcji opartych na użytkowniku.
+
+00:13:38.900 --> 00:13:44.900
+Możesz zarządzać tabletem w lobby czy współdzielonym skanerem magazynowym, ale nie obejmiesz ich takimi samymi kontrolami dostępu jak reszty urządzeń.
+
+00:13:45.060 --> 00:13:47.860
+Wszystko to nie dzieje się wewnątrz Azure tak, jak ludzie sobie wyobrażają.
+
+00:13:48.040 --> 00:13:53.880
+Urządzenia raportują do Intune, decyzje dotyczące tożsamości zapadają w Entra ID, a Azure jest miejscem, gdzie działają bazowe usługi chmurowe.
+
+00:13:54.080 --> 00:13:57.580
+Dla początkującego najważniejsze jest zrozumienie, która usługa pełni jaką rolę.
+
+00:13:57.760 --> 00:14:05.400
+Domyślne ustawienie z początku odcinka, które ufa urządzeniom bez przypisanych zasad, sprawia, że cały system wydaje się lepiej chroniony niż jest w rzeczywistości.
+
+00:14:05.400 --> 00:14:08.440
+Jeśli zmienisz to na niezgodne, luka zostanie zamknięta.
+
+00:14:08.600 --> 00:14:10.800
+Krótkie podsumowanie i jedno pytanie do Ciebie.
+
+00:14:11.040 --> 00:14:12.340
+Złóżmy to wszystko w całość.
+
+00:14:12.580 --> 00:14:16.160
+Zasada zgodności w Microsoft Intune to lista kontrolna, którą urządzenie musi przejść.
+
+00:14:16.340 --> 00:14:20.080
+Składa się z dwóch części, reguł dla całego tenanta oraz zasad platformy, które sam tworzysz.
+
+00:14:20.280 --> 00:14:24.500
+Gdy urządzenie zawodzi, zestaw działań decyduje co się stanie, a okres karencji decyduje kiedy.
+
+00:14:24.760 --> 00:14:31.560
+Lista kontrolna nigdy nie blokuje nikogo samodzielnie, ponieważ dostęp warunkowy jest strażnikiem działającym na podstawie werdyktu, a cały system to migawka, a nie przekaz na żywo.
+
+00:14:31.560 --> 00:14:33.220
+Moje pytanie do Ciebie jest proste.
+
+00:14:33.400 --> 00:14:38.060
+Które urządzenie w Twoim życiu przechowuje pracę, której najbardziej nie chciałbyś stracić i czy przeszłoby ono dzisiaj tę listę kontrolną?
+
+00:14:38.240 --> 00:14:40.320
+Daj mi znać w komentarzach, ponieważ czytam wszystkie.
+
+00:14:40.600 --> 00:14:47.020
+Jeśli dzięki temu temat stał się mniej onieśmielający, zasubskrybuj M365FM, aby opanować narzędzia i sposób myślenia kształtujące przyszłość pracy.
