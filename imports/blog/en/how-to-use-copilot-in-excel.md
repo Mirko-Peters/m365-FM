@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-12
 topics: [copilot, excel]
+video: KWZU4Nwo-pU
+video_title: "Microsoft Copilot in Excel: 3 Modes to Master Your Data"
+video_date: 2026-12-04
 keypoints:
   - "Open Copilot in Excel from the Copilot icon in the lower-right corner of the workbook. On Windows, Alt+C also works, and F6 works on every platform."
   - "Copilot has three modes: Allow editing (the default), Plan, which shows a plan for you to confirm, and Chat only, which never changes the workbook."
