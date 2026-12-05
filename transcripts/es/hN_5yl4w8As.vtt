@@ -1,0 +1,865 @@
+WEBVTT
+
+00:00:00.340 --> 00:00:05.640
+Bienvenidos al podcast M3065FM, donde exploramos a las personas, ideas y tecnologías que definen el futuro de trabajo.
+
+00:00:06.440 --> 00:00:07.880
+¿Qué verifica realmente una política de cumplimiento?
+
+00:00:08.480 --> 00:00:11.600
+Es lunes por la mañana e Intune ha bloqueado el acceso a tu laptop de trabajo.
+
+00:00:11.920 --> 00:00:14.440
+No recibes ninguna advertencia, solo un cuadro de inicio de sesión que sigue diciendo.
+
+00:00:14.760 --> 00:00:17.100
+Ese guardián es una política de cumplimiento de Microsoft Intune.
+
+00:00:17.500 --> 00:00:21.300
+Es la lista de verificación que tu dispositivo debe aprobar antes de que tu empresa confíe en él con sus datos.
+
+00:00:22.040 --> 00:00:25.740
+La lista de verificación nunca te bloquea, ya que hay una capa separada que realiza el bloqueo.
+
+00:00:25.740 --> 00:00:31.580
+Al final, sabrás que verifica una política de cumplimiento, que sucede cuando un dispositivo falla y donde se equivoca todo el sistema.
+
+00:00:32.080 --> 00:00:35.100
+Esta es la versión sencilla, sin tecnicismos ni recorrido por la consola de místras.
+
+00:00:35.580 --> 00:00:40.680
+Una política de cumplimiento es un conjunto de reglas que un dispositivo debe satisfacer e Intune es el servicio que hace las preguntas.
+
+00:00:41.580 --> 00:00:48.060
+Solo las hace sobre dispositivo que administra lo que significa dispositivo, que han sido inscritos o registrados en la empresa.
+
+00:00:48.760 --> 00:00:54.920
+Para ti eso generalmente significa iniciar sesión en la aplicación del portal de empresa una vez o responder a una solicitud al abrir Outlook en un teléfono nuevo.
+
+00:00:54.920 --> 00:00:57.880
+Después de eso, el dispositivo está en la lista e Intune puede comenzar la pregunta.
+
+00:00:58.300 --> 00:01:03.780
+Intune verifica si el sistema operativo tiene las últimas actualizaciones, si la unidad está cifrada, si hay un pino o contraseña,
+
+00:01:04.400 --> 00:01:07.960
+y si alguien ha manipulado el dispositivo de forma no prevista por el fabricante.
+
+00:01:09.100 --> 00:01:13.080
+Cada respuesta se integra en un veredicto único, y ese veredicto es cumple o no cumple.
+
+00:01:13.800 --> 00:01:18.500
+Ese veredicto decide si tu laptop o teléfono tiene acceso al correo electrónico, Teams y archivos de la empresa.
+
+00:01:19.000 --> 00:01:22.140
+Así que cuando un dispositivo falla, lo primero que notas no es una lista de reglas.
+
+00:01:22.140 --> 00:01:25.480
+Notas que tu bandeja de entrada no carga y Teams sigue pidiéndote que inicie sesión.
+
+00:01:25.840 --> 00:01:27.880
+La regla permanece invisible, pero la consecuencia no.
+
+00:01:28.220 --> 00:01:29.760
+Las empresas no hacen esto por dificultar las cosas.
+
+00:01:30.220 --> 00:01:34.060
+Una sola laptop perdida, con una unidad sin cifrar, puede exponer registros de clientes.
+
+00:01:34.240 --> 00:01:38.940
+Y una política de cumplimiento es la forma más barata de asegurar que ese equipo estaba protegido antes de salir por la puerta.
+
+00:01:39.480 --> 00:01:42.860
+Hay una configuración oculta en Intune que confía en dispositivos a los que nadie signó una política,
+
+00:01:43.100 --> 00:01:44.420
+y está activada de forma predeterminada.
+
+00:01:44.960 --> 00:01:48.040
+Volveremos a esto más adelante porque explica mucha de la confusión que tienen los principiantes.
+
+00:01:48.040 --> 00:01:50.540
+Las dos mitades del cumplimiento de Intune
+
+00:01:50.540 --> 00:01:53.360
+La primera sorpresa es que el cumplimiento de Intune no es una lista,
+
+00:01:53.500 --> 00:01:55.520
+sino dos listas que comparten un nombre y confundirlas.
+
+00:01:55.580 --> 00:01:57.100
+Es la forma más rápida de perderse.
+
+00:01:58.340 --> 00:01:59.660
+La primera lista es para todo el inquilino,
+
+00:01:59.740 --> 00:02:02.400
+y puede considerarse como una regla de la casa que se aplica a todos los invitados,
+
+00:02:02.600 --> 00:02:04.180
+independientemente si les entrega una hoja impresa.
+
+00:02:04.660 --> 00:02:05.980
+Allí hay dos configuraciones y ambas son importantes.
+
+00:02:06.400 --> 00:02:10.580
+Una establece cuánto tiempo puede pasar un dispositivo sin reportarse antes de que Intune deje de confiar en él,
+
+00:02:10.800 --> 00:02:12.080
+y el valor predeterminado es de 30.
+
+00:02:12.080 --> 00:02:16.180
+La otra decide qué sucede con un dispositivo que no tiene ninguna política asignada.
+
+00:02:16.720 --> 00:02:19.820
+Ese valor predeterminado de hace un momento vive aquí, en esta primera lista,
+
+00:02:20.500 --> 00:02:23.940
+y es el que causa la mayor confusión, la segunda lista de la que usted consta.
+
+00:02:24.400 --> 00:02:28.060
+Estas son las políticas específicas de la plataforma que usted asigna a grupos de personas o dispositivos.
+
+00:02:28.580 --> 00:02:29.380
+Windows opte a política.
+
+00:02:30.080 --> 00:02:31.420
+Los iPhones y iPads obtienen la suya.
+
+00:02:32.000 --> 00:02:32.920
+Android obtiene la suya.
+
+00:02:33.280 --> 00:02:34.800
+Macro y Linux obtienen cada uno la propia.
+
+00:02:35.500 --> 00:02:36.940
+Ahí es donde residen las reglas reales,
+
+00:02:37.040 --> 00:02:39.740
+como requiere el cifrado establecer una versión mínima del sistema operativo.
+
+00:02:39.740 --> 00:02:43.160
+También hay una política integrada que recibe cada dispositivo inscrito
+
+00:02:43.160 --> 00:02:45.740
+y nunca aparece en su lista de políticas personalizadas.
+
+00:02:46.000 --> 00:02:47.180
+Verifica silenciosamente tres cosas.
+
+00:02:47.520 --> 00:02:49.780
+Primero, que el dispositivo tenga una política de cumplimiento asignado.
+
+00:02:50.160 --> 00:02:52.460
+Luego, el dispositivo debe estar activo y en contacto con Intune.
+
+00:02:53.000 --> 00:02:55.520
+Finalmente, el usuario inscrito debe existir con una licencia válida.
+
+00:02:56.140 --> 00:02:58.860
+Esa línea base existe para que un dispositivo no pueda ser completamente invisible.
+
+00:02:59.340 --> 00:03:02.040
+Incluso cuando nadie crea una política personalizada para una tableta nueva,
+
+00:03:02.460 --> 00:03:06.360
+la verificación integrada sigue preguntando si está en línea y si la persona que la usa tiene una licencia válida.
+
+00:03:06.360 --> 00:03:10.440
+Un dispositivo debe superar esta verificación integrada y cada política personalizada que le asigne.
+
+00:03:10.700 --> 00:03:13.420
+Y si falta alguna de ellas, el resultado total se marca como no conforme.
+
+00:03:13.920 --> 00:03:16.560
+Son dos listas más, una línea base que nadie ve, todas alimentando un solo grado.
+
+00:03:17.400 --> 00:03:19.000
+Lo que una política realmente puede examinar.
+
+00:03:19.460 --> 00:03:22.220
+Ahora, sobre las reglas en sí, la mayoría suena más técnica de lo que realmente es.
+
+00:03:22.540 --> 00:03:23.560
+Tomemos la regla del sistema operativo.
+
+00:03:24.060 --> 00:03:25.960
+Usted indica a Intune la versión más antigua que aceptará,
+
+00:03:26.120 --> 00:03:28.660
+por lo que un teléfono que ha omitido meses de actualizaciones de seguridad marcada.
+
+00:03:28.860 --> 00:03:30.260
+También existe una regla de jailbreak,
+
+00:03:30.340 --> 00:03:34.140
+que detecta teléfonos y tabletas que alguien ha desbloqueado para instalar software que el fabricante bloquea.
+
+00:03:34.140 --> 00:03:36.280
+En Android, la misma idea se llama routing.
+
+00:03:36.680 --> 00:03:40.100
+Luego tiene la regla de cifrado, que verifica que los datos en el dispositivo estén codificados,
+
+00:03:40.200 --> 00:03:42.960
+para que una computadora portátil perdida o robada no entregue todo lo que contiene.
+
+00:03:43.340 --> 00:03:46.680
+Una regla de código de acceso asegura que un dispositivo no puede estar desbloqueado sin un PIN.
+
+00:03:47.280 --> 00:03:49.340
+Si su empresa utiliza software de detección de amenazas,
+
+00:03:49.560 --> 00:03:52.280
+una política también puede verificar el nivel de riesgo que reporta el teléfono
+
+00:03:52.280 --> 00:03:54.720
+y una aplicación de seguridad separada del dispositivo realiza el reporte.
+
+00:03:54.980 --> 00:03:57.760
+Si esa aplicación encuentra malware, el informe puede cambiar el veredicto por sí solo.
+
+00:03:58.180 --> 00:04:00.180
+Los dispositivos Windows tienen una lista más larga
+
+00:04:00.180 --> 00:04:02.700
+y vale la pena aprender los nombres porque aparecen en los mensajes de error.
+
+00:04:02.700 --> 00:04:06.900
+PID Locker es el cifrado de unidades de Microsoft y una directiva puede exigirlo.
+
+00:04:07.300 --> 00:04:10.260
+El arranque seguro garantiza que la máquina se inicie en un estado de confianza,
+
+00:04:10.720 --> 00:04:12.760
+por lo que cualquier proceso de inicio manipulado es detectado.
+
+00:04:13.320 --> 00:04:16.180
+La integridad del código confirma que los controladores y archivos del sistema
+
+00:04:16.180 --> 00:04:17.860
+cargados en la memoria son los originales firmados.
+
+00:04:18.120 --> 00:04:19.580
+Luego está el módulo de plataforma segura,
+
+00:04:20.040 --> 00:04:22.520
+un pequeño chip que almacena las claves que protegen el dispositivo,
+
+00:04:22.740 --> 00:04:24.940
+junto con comprobaciones del firewall, antivirus
+
+00:04:24.940 --> 00:04:27.860
+y la puntuación de riesgo del dispositivo de Microsoft Defender for Endpoint.
+
+00:04:28.660 --> 00:04:32.140
+Crear una de estas directivas se parece menos a programar y más a rellenar un formulario.
+
+00:04:32.520 --> 00:04:36.380
+Eliges una plataforma, expandes una categoría, activas un interruptor para requerir ignorar cada configuración.
+
+00:04:36.740 --> 00:04:38.180
+Nada se oculta detrás de una línea de comando.
+
+00:04:38.460 --> 00:04:40.640
+La idea clave es que nada, esto es un único interruptor gigante.
+
+00:04:41.080 --> 00:04:44.120
+Cada plataforma tiene su propia directiva y tú eliges las líneas que se ajustan a tu organización.
+
+00:04:44.860 --> 00:04:48.000
+Una tableta de recepción que nunca sale del edificio puede necesitar menos reglas
+
+00:04:48.000 --> 00:04:50.600
+que una computadora portátil de ventas que viaja por el país cada semana.
+
+00:04:51.420 --> 00:04:53.840
+Fallar una de estas comprobaciones no se queda ahí sin hacer nada.
+
+00:04:53.840 --> 00:04:56.840
+Se encadenan respuestas y esa respuesta es lo que la gente realmente siente.
+
+00:04:57.720 --> 00:04:59.000
+¿Qué sucede cuando un dispositivo falla?
+
+00:04:59.740 --> 00:05:03.200
+Toda directiva de cumplimiento viene con una acción integrada que no se puede eliminar.
+
+00:05:03.860 --> 00:05:06.700
+En el momento en que Intune determina que un dispositivo no cumple con las normas,
+
+00:05:06.760 --> 00:05:07.800
+lo marca como no compatible.
+
+00:05:08.460 --> 00:05:10.900
+Esa es la configuración predeterminada y se activa inmediatamente los 010.
+
+00:05:11.300 --> 00:05:14.140
+Todo lo demás es opcional y aquí es donde puede ser flexible o estricto.
+
+00:05:14.480 --> 00:05:16.520
+Puedes enviar al usuario un correo electrónico explicando el problema.
+
+00:05:16.520 --> 00:05:19.700
+En Intune puedes seguir enviándolo según la programación hasta que todo se solucione.
+
+00:05:20.220 --> 00:05:23.060
+Puedes enviar una notificación al dispositivo a través de la aplicación del portal de empresa.
+
+00:05:23.280 --> 00:05:25.060
+Incluso puedes bloquear el dispositivo de forma remota,
+
+00:05:25.220 --> 00:05:27.760
+lo que obliga a introducir un PIN o código de acceso antes de poder usarlo de nuevo.
+
+00:05:27.940 --> 00:05:29.420
+Este correo electrónico es más importante de lo que aparece.
+
+00:05:29.580 --> 00:05:31.980
+Las personas que son bloqueadas sin explicación suponen lo peor.
+
+00:05:32.560 --> 00:05:36.540
+Y un mensaje breve que indique el problema exacto convierte un ticket de soporte en una solución de dos minutos.
+
+00:05:37.200 --> 00:05:39.840
+Luego está la herramienta más drástica y merece una explicación cuidadosa.
+
+00:05:40.200 --> 00:05:42.120
+Una directiva puede tener un dispositivo en una lista de retiro.
+
+00:05:42.660 --> 00:05:46.240
+Retirar suena dramático y lo es porque elimina todos los datos de la empresa del dispositivo
+
+00:05:46.240 --> 00:05:48.460
+y lo elimina por completo de la gestión de Intune.
+
+00:05:49.160 --> 00:05:50.880
+Lo bueno es que nunca sucede por sí solo.
+
+00:05:50.880 --> 00:05:54.740
+Un administrador debe ver esa lista y confirmar el retiro ya sea de un dispositivo
+
+00:05:54.740 --> 00:05:56.540
+o de todos ellos antes de que se borre nada.
+
+00:05:57.280 --> 00:05:58.780
+La parte más amigable es el periodo de gracia.
+
+00:05:59.480 --> 00:06:03.020
+Cada acción puede programarse para un número de días después de que el dispositivo falle
+
+00:06:03.020 --> 00:06:04.420
+y ese número puede ir desde cero hasta
+
+00:06:04.420 --> 00:06:08.980
+Si configura el correo electrónico para el día 2 y el bloqueo para el día 7,
+
+00:06:09.140 --> 00:06:11.860
+la gente tiene una oportunidad real de solucionar el problema antes de que algo suceda.
+
+00:06:12.100 --> 00:06:14.040
+Así que la lista de verificación hace la pregunta
+
+00:06:14.040 --> 00:06:16.280
+y estas acciones deciden qué tan contundente será la respuesta.
+
+00:06:17.140 --> 00:06:18.140
+La política no bloquea a nadie.
+
+00:06:18.140 --> 00:06:21.420
+Ahora viene el giro que confunde a casi todos los principiantes.
+
+00:06:22.000 --> 00:06:24.400
+La política de cumplimiento nunca bloquea su acceso por sí solo.
+
+00:06:25.040 --> 00:06:27.480
+Produce un veredicto y algo más se actúa sobre ese veredicto.
+
+00:06:27.940 --> 00:06:29.420
+Ese algo se llama acceso condicional.
+
+00:06:30.180 --> 00:06:32.760
+Imagina un edificio con una lista de verificación en la recepción y en la puerta.
+
+00:06:33.380 --> 00:06:37.000
+Intune escribe la lista de verificación y la revisa y el acceso condicional es el guardia.
+
+00:06:37.000 --> 00:06:40.800
+El guardia mira el veredicto y decide si permite que el dispositivo acceda al correo electrónico Teams,
+
+00:06:40.880 --> 00:06:42.880
+SharePoint y al resto de los recursos de la empresa.
+
+00:06:42.880 --> 00:06:47.080
+La lista de verificación por sí sola no puede impedirle el paso y el guardia por sí solo no tiene nada que revisar,
+
+00:06:47.140 --> 00:06:48.100
+así que necesita más funciones.
+
+00:06:48.700 --> 00:06:51.660
+Hay un detalle de licencia que vale la pena conocer aquí porque toma a la gente por sorpresa.
+
+00:06:52.240 --> 00:06:54.700
+El acceso condicional es una función de Microsoft Entry ID,
+
+00:06:54.820 --> 00:06:56.840
+que es el servicio en la nube de Microsoft para la identidad,
+
+00:06:57.160 --> 00:06:59.580
+y usarlo requiere una licencia Entry ID P1 o P2.
+
+00:07:00.520 --> 00:07:03.520
+El cumplimiento de Intune por sí solo no requiere Entry ID en absoluto.
+
+00:07:04.080 --> 00:07:07.380
+Eso significa que es totalmente posible crear un conjunto cuidadoso de políticas de cumplimiento
+
+00:07:07.380 --> 00:07:09.340
+y que nada las haga cumplir porque no le hace contrato el guardia.
+
+00:07:09.340 --> 00:07:13.540
+Sin acceso condicional, una política de cumplimiento es realmente solo una boleta de calificaciones.
+
+00:07:14.060 --> 00:07:16.040
+Le dice qué dispositivos están saludables y cuáles no,
+
+00:07:16.240 --> 00:07:18.520
+y puede enviar correos electrónicos a quienes necesitan arreglar algo,
+
+00:07:18.620 --> 00:07:20.980
+pero no puede evitar que un dispositivo infectado abra su bandeja de entrada.
+
+00:07:21.640 --> 00:07:25.860
+Es por eso que dos equipos van a crear políticas casi idénticas y obtener resultados completamente diferentes.
+
+00:07:26.380 --> 00:07:29.000
+Uno de ellos contrató el guardia y el otro solo escribió la lista de verificación.
+
+00:07:29.260 --> 00:07:31.720
+Hay un segundo estilo de acceso condicional que vale la pena conocer.
+
+00:07:32.080 --> 00:07:34.900
+Las verificaciones basadas en dispositivos asumen que todo dispositivo está administrado,
+
+00:07:34.900 --> 00:07:36.720
+lo que funciona bien para las computadoras portátiles de la empresa.
+
+00:07:36.720 --> 00:07:39.180
+Las verificaciones basadas en aplicaciones protegen sobre la aplicación,
+
+00:07:39.280 --> 00:07:42.260
+que es como las empresas manejan los teléfonos personales que la gente no quiere que estén completamente amistos.
+
+00:07:42.580 --> 00:07:44.260
+Es el mismo guardia parado en una puerta diferente.
+
+00:07:44.860 --> 00:07:46.820
+Cuando los dos trabajan juntos, el flujo es sensible.
+
+00:07:47.580 --> 00:07:49.080
+Dispositivo reporta su estado a Intune.
+
+00:07:49.280 --> 00:07:50.920
+Intune pasa ese estado a EntraID.
+
+00:07:51.700 --> 00:07:54.680
+La política de acceso condicional dice que un dispositivo está marcado como compatible,
+
+00:07:54.840 --> 00:07:57.660
+entonces un dispositivo saludable entra y uno no saludable entra y uno no saludable entra.
+
+00:07:57.980 --> 00:08:00.560
+Es el mismo dispositivo, la misma persona en la misma bandeja de entrada.
+
+00:08:00.560 --> 00:08:01.560
+Lo único que cambió fue el veredicto.
+
+00:08:02.640 --> 00:08:06.640
+Ese es el verdadero punto de control y se encuentra un paso de la política de la que todos hablan.
+
+00:08:07.720 --> 00:08:10.400
+Una mañana cualquiera para una computadora portátil que no cumple con las normas.
+
+00:08:10.680 --> 00:08:13.800
+Hagamos esto concreto porque es en la versión abstracta donde la gente se pierde.
+
+00:08:14.240 --> 00:08:15.660
+Imaginen a una gerente de marketing llamada Dan.
+
+00:08:16.220 --> 00:08:19.440
+Dan abre su computadora portátil de trabajo un martes y a Audux se nina a iniciar sesión.
+
+00:08:19.760 --> 00:08:20.960
+Teams levanta el mismo muro.
+
+00:08:21.420 --> 00:08:25.080
+La computadora funciona bien para todo lo demás, lo que hace que todo sea más confuso, no menos.
+
+00:08:25.900 --> 00:08:28.540
+Dan asume que la red está caída, pero la red funciona perfectamente.
+
+00:08:28.780 --> 00:08:32.880
+Lo que realmente sucedió es que una actualización de seguridad de la política de cumplimiento se aplicó durante la noche.
+
+00:08:32.880 --> 00:08:37.500
+Su computadora sigue ejecutando una versión antigua de Windows, por lo que ahora no cumple con el requisito de versión misma.
+
+00:08:38.200 --> 00:08:41.300
+El veredicto cambió a no conforme y el acceso condicional hizo su trabajo.
+
+00:08:42.000 --> 00:08:44.800
+No hay correo, ni Teams, ni archivos hasta que el dispositivo vuelva a estar sano.
+
+00:08:44.920 --> 00:08:46.320
+La solución es más silenciosa que el problema.
+
+00:08:47.080 --> 00:08:51.180
+Dana abre la aplicación del portal de empresa, que es esa pequeña utilidad que conecta su dispositivo con la compañía.
+
+00:08:51.780 --> 00:08:54.800
+Le explica por qué está bloqueada en lenguaje sencillo y la dirige a la actualización.
+
+00:08:55.260 --> 00:08:57.880
+Ella la instala, la computadora se comunica con Intune y el acceso regresa.
+
+00:08:57.880 --> 00:09:02.660
+Detalle honesto es que la comunicación ocurre en un instante en que ya se clica en Actualizar.
+
+00:09:03.200 --> 00:09:08.340
+Intune conoce el estado de un dispositivo cuando éste se comunica y el informe que ve el administrador refleja el último registro en un momento actual.
+
+00:09:08.920 --> 00:09:13.500
+Microsoft señala que cuando un dispositivo está en línea, puede tardar hasta 24 horas en aparecer en un informe de política.
+
+00:09:13.860 --> 00:09:16.140
+En la práctica suele ser más rápido, pero el punto sigue siendo válido.
+
+00:09:16.520 --> 00:09:18.120
+El cumplimiento es una instantánea, no una transmisión.
+
+00:09:18.420 --> 00:09:20.340
+Hay un segundo detalle con las máquinas compartidas.
+
+00:09:20.340 --> 00:09:23.400
+Un informe muestra el estado de cumplimiento del último usuario que se registró,
+
+00:09:23.500 --> 00:09:27.260
+por lo que una computadora compartida puede reportar el estado de una persona mientras otra la está usando.
+
+00:09:27.880 --> 00:09:31.880
+Si alguna vez han visto un dispositivo que les parece correcto a ustedes, pero incorrecto para TI, esa suele ser la razón.
+
+00:09:32.940 --> 00:09:34.060
+Los errores que la gente comete primero.
+
+00:09:34.560 --> 00:09:37.300
+Casi todo el mundo comete el mismo puñado de errores con el cumplimiento de Intune,
+
+00:09:37.420 --> 00:09:39.920
+así que vale la pena mencionarlos antes de que tropiecen con uno.
+
+00:09:40.380 --> 00:09:42.380
+El primer es esa configuración predeterminada que señalamos.
+
+00:09:42.880 --> 00:09:46.480
+De fábrica, Intune marca los dispositivos sin una política de cumplimiento asignada como conformes.
+
+00:09:46.980 --> 00:09:49.680
+Eso es lo contrario de lo que la mayoría asume, por lo que vale la pena leerlo dos veces.
+
+00:09:50.060 --> 00:09:53.000
+Un dispositivo al que nadie le asignó en una sola regla es tratado como si estuviera bien.
+
+00:09:53.000 --> 00:09:57.260
+Microsoft recomienda cambiar esa configuración a no conforme cuando se utilice el acceso condicional
+
+00:09:57.260 --> 00:09:59.640
+para que los dispositivos no administrados no pasen sin rastrición.
+
+00:10:00.160 --> 00:10:03.620
+El segundo error es tratar una calificación aprobatoria como prueba de que un dispositivo es seguro.
+
+00:10:04.020 --> 00:10:07.720
+Una política de cumplimiento es una lista de verificación y una lista solo conoce las preguntas que ustedes hicieron.
+
+00:10:08.060 --> 00:10:12.160
+Un dispositivo puede cumplir con todos los requisitos de aún así estar comprometido de formas que la política no contiene.
+
+00:10:12.500 --> 00:10:16.040
+El cumplimiento reduce el riesgo, no lo elimina y creer lo contrario que toma la gente por sorpresa.
+
+00:10:16.240 --> 00:10:18.880
+El tercer error es ir demasiado lejos en cualquiera de las direcciones.
+
+00:10:18.880 --> 00:10:22.840
+Si estableces reglas muy flexibles, has construido un teatro de seguridad que no detiene nada.
+
+00:10:23.420 --> 00:10:26.420
+Si las estableces demasiado estrictas, bloquearás a la mitad de la empresa un lunes,
+
+00:10:26.480 --> 00:10:29.180
+lo cual es una forma rápida de perder la confianza que intentas proteger.
+
+00:10:29.840 --> 00:10:31.300
+Las buenas políticas comienzan de forma sencilla.
+
+00:10:31.880 --> 00:10:33.800
+El último es una trampa silenciosa con un hombre aburrido.
+
+00:10:34.320 --> 00:10:37.680
+Cuando una política de cumplimiento y una política de configuración de dispositivo no coinciden,
+
+00:10:38.000 --> 00:10:40.880
+la de cumplimiento gana incluso si la otra es más estricta.
+
+00:10:40.880 --> 00:10:45.160
+Sí que una regla antigua en tu política de cumplimiento puede anular discretamente una configuración más nuestra parte.
+
+00:10:45.160 --> 00:10:49.720
+Si algo se niega a funcionar como lo configuraste, ese conflicto es un buen lugar para empezar a buscar.
+
+00:10:50.220 --> 00:10:52.540
+Hay un error más que surge en el peor momento posible.
+
+00:10:53.400 --> 00:10:57.360
+Si todas las cuentas de administradores están bajo la política más estricta y algo sale mal con la política misma,
+
+00:10:57.440 --> 00:10:58.560
+nadie puede entrar a solucionarlo.
+
+00:10:59.300 --> 00:11:02.820
+La mayoría de los equipos mantienen la cuenta de emergencia fuera de las reglas y la aprueban a propósito.
+
+00:11:03.740 --> 00:11:04.620
+Los límites de la escena de
+
+00:11:04.620 --> 00:11:07.820
+Las políticas de cumplimiento hacen mucho y es justo ser honesto sobre donde termino.
+
+00:11:08.320 --> 00:11:09.140
+El mayor límite es el tiempo.
+
+00:11:09.620 --> 00:11:10.400
+Ah, aquí es instantáneo.
+
+00:11:10.920 --> 00:11:13.100
+El estado de un dispositivo es lo último que Intune recibió,
+
+00:11:13.320 --> 00:11:15.220
+y un reporte puede estar ahora por detrás de la realidad.
+
+00:11:16.080 --> 00:11:19.920
+Esa brecha es la razón por la que un usuario puede reparar su laptop y aún así seguir bloqueado un tiempo,
+
+00:11:20.060 --> 00:11:22.920
+o por la que un administrador puede ver un equipo como correcto cuando ya no lo es.
+
+00:11:23.580 --> 00:11:26.520
+Si esperas tiempo real, gastarás mucha energía frustrándote.
+
+00:11:26.800 --> 00:11:29.580
+El segundo límite es una válvula de seguridad que se convierte en un punto ciego.
+
+00:11:29.580 --> 00:11:32.460
+Cuando una configuración no puede evaluar si reporta un error,
+
+00:11:32.700 --> 00:11:36.900
+Intune mantiene el estado de cumplimiento previo del dispositivo hasta por 7 días antes de cambiarlo a no conforme.
+
+00:11:37.280 --> 00:11:39.480
+Eso está diseñado para proteger a las personas de falsas alarmas.
+
+00:11:39.980 --> 00:11:43.140
+También significa que un dispositivo puede mantener un veredicto de saludable o obsoleto durante la semana.
+
+00:11:43.820 --> 00:11:47.440
+La tercera límite aparece en el momento en que quieres verificar algo que Intune ofrece de forma predeterminada.
+
+00:11:48.180 --> 00:11:51.800
+Puedes escribir reglas personalizadas, pero eso implica un archivo de reglas y un script de detección,
+
+00:11:52.000 --> 00:11:55.140
+y la salida del script tiene un límite de 2048 caracteres.
+
+00:11:56.340 --> 00:11:59.520
+Si acumulas demasiadas reglas personalizadas, la salida se corta.
+
+00:11:59.920 --> 00:12:01.140
+Lo que arruina toda la evaluación.
+
+00:12:01.520 --> 00:12:02.660
+El último límite es un blanco móvil.
+
+00:12:03.020 --> 00:12:06.420
+Una de las opciones antiguas de administración de Android llamada administrador de dispositivos
+
+00:12:06.420 --> 00:12:10.000
+está obsoleta y ya no está disponible en dispositivos con acceso a los servicios móviles de Google.
+
+00:12:10.520 --> 00:12:12.620
+Todavía hay muchas guías antiguas que orientan a los principiados.
+
+00:12:13.400 --> 00:12:16.740
+Si sigue una de esas, pasará la tarde buscando algo que ya no existe.
+
+00:12:17.140 --> 00:12:18.380
+Hay una brecha más que vale para mencionar.
+
+00:12:18.720 --> 00:12:20.700
+El cumplimiento solo llega a los dispositivos que administren.
+
+00:12:20.960 --> 00:12:25.020
+Un teléfono personal que alguien usa para revisar el correo de trabajo a través del navegador sin inscribirse
+
+00:12:25.020 --> 00:12:26.660
+puede quedar totalmente fuera de este sistema.
+
+00:12:26.660 --> 00:12:30.420
+Es exactamente por eso que las protecciones basadas en aplicaciones existen como una segunda.
+
+00:12:30.720 --> 00:12:32.600
+Nada de esto hace que las políticas de cumplimiento sean una mara.
+
+00:12:32.880 --> 00:12:34.640
+Solo significa que el sistema es una herramienta con límites.
+
+00:12:34.900 --> 00:12:36.380
+Y conocer esos límites es como se usa bien.
+
+00:12:37.340 --> 00:12:40.080
+¿Sobre dónde encaja esto en Microsoft 365 y Azure?
+
+00:12:40.080 --> 00:12:44.160
+Todo reside en su mundo Microsoft de una forma más simple de lo que sugiere la sopa de siglas.
+
+00:12:45.200 --> 00:12:47.660
+Intune es la pieza de gestión de dispositivos de Microsoft 365.
+
+00:12:48.180 --> 00:12:52.780
+Maneja las computadoras portátiles, teléfonos y tabletas y usualmente viene incluido en lugar de comprarse por separado.
+
+00:12:53.400 --> 00:12:58.460
+El plan base, llamado Intune Plan 1, viene con Microsoft 365 E3, E5, F1 y F3,
+
+00:12:58.580 --> 00:13:01.860
+con Business Premium y con los paquetes de Enterprise, Mobility and Security.
+
+00:13:02.680 --> 00:13:05.500
+También hay niveles superiores, pero para un principiante el titular es sencillo.
+
+00:13:06.040 --> 00:13:08.040
+Muchas organizaciones ya poseen Intune y no se dan cuenta.
+
+00:13:08.040 --> 00:13:11.560
+La mitad de la historia sobre la identidad reside en Microsoft EntraID,
+
+00:13:11.740 --> 00:13:14.600
+el servicio de Microsoft que gestiona quiénes son las personas y a qué pueden acceder.
+
+00:13:14.880 --> 00:13:18.540
+Ahí es donde reside el acceso condicional y donde se toma la decisión final de sí o no.
+
+00:13:19.540 --> 00:13:20.900
+Intune informa sobre el dispositivo.
+
+00:13:21.260 --> 00:13:23.920
+EntraID decide sobre el acceso y juntos producen un resultado.
+
+00:13:24.320 --> 00:13:25.980
+Ah, hay un caso especial que merece un amigo.
+
+00:13:26.560 --> 00:13:30.100
+Para dispositivos compartidos como kioscos y tabletas de recepción que no pertenecen a una persona,
+
+00:13:30.240 --> 00:13:31.700
+existe una licencia solo para dispositivos.
+
+00:13:32.080 --> 00:13:33.260
+Cuesta menos si viene con una contraparte.
+
+00:13:33.780 --> 00:13:37.300
+Esos dispositivos no admiten acceso condicional, políticas de protección de aplicaciones
+
+00:13:37.300 --> 00:13:38.680
+ni funciones basadas en el usuario.
+
+00:13:39.160 --> 00:13:42.140
+Aún puede administrar una tableta de recepción o un escáner de almacén compartido,
+
+00:13:42.240 --> 00:13:44.700
+pero no puede ponerlo bajo las mismas verificaciones de acceso que los demás.
+
+00:13:45.380 --> 00:13:47.380
+Esto no sucede dentro de Azure de la forma en que la gente imagina.
+
+00:13:47.960 --> 00:13:49.240
+Los dispositivos reportan a Intune,
+
+00:13:49.440 --> 00:13:53.520
+las decisiones de identidad ocurren en EntraID y Azure es donde se ejecutan los servicios en nubes subyacentes.
+
+00:13:54.180 --> 00:13:56.900
+Para un principiante la parte útil es simplemente saber qué servicio hace que trabaje.
+
+00:13:56.900 --> 00:14:00.060
+Esa configuración predeterminada del inicio de este episodio,
+
+00:14:00.260 --> 00:14:01.780
+la que confía en dispositivos sin política,
+
+00:14:02.040 --> 00:14:05.360
+es la razón por la que el panorama completo puede parecer más protegido de lo que realmente está.
+
+00:14:05.840 --> 00:14:07.900
+Si lo cambian o conforme, la brecha se cierre.
+
+00:14:09.080 --> 00:14:10.500
+La versión corta y una pregunta para usted.
+
+00:14:11.160 --> 00:14:11.900
+Vamos a resumirlo todo.
+
+00:14:12.240 --> 00:14:15.680
+Una política de cumplimiento de Microsoft Intune es una lista de verificación que su dispositivo
+
+00:14:15.680 --> 00:14:17.300
+debe superar y consta de dos partes,
+
+00:14:17.400 --> 00:14:19.780
+las reglas de todo el inquilino y las políticas de plataforma que usted crea.
+
+00:14:20.240 --> 00:14:22.980
+Cuando un dispositivo falla, una serie de acciones decide qué sucede
+
+00:14:22.980 --> 00:14:24.620
+y un periodo de gracia decide cuándo.
+
+00:14:24.620 --> 00:14:26.980
+La lista de verificación nunca bloquea a nadie por sí sola
+
+00:14:26.980 --> 00:14:29.340
+porque el exceso condicional es el guardián que actúa según el veredicto
+
+00:14:29.340 --> 00:14:31.280
+y todo el sistema es una captura en una transmisión en vivo.
+
+00:14:31.840 --> 00:14:32.740
+Mi pregunta para ti es en sí.
+
+00:14:33.420 --> 00:14:36.060
+¿Qué dispositivo en tu vida contiene el trabajo que más odiarías perder
+
+00:14:36.060 --> 00:14:37.920
+y pasaría esta lista de verificación hoy mismo?
+
+00:14:38.260 --> 00:14:39.900
+Dime en los comentarios porque los leo todos.
+
+00:14:40.400 --> 00:14:42.080
+Si esto hizo que el tema se sienta menos intimidante,
+
+00:14:42.280 --> 00:14:45.080
+suscríbete a M365FM para dominar las herramientas y la mentalidad
+
+00:14:45.080 --> 00:14:46.140
+que dan forma al futuro trabajo.
