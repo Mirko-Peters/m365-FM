@@ -1,0 +1,4258 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:03.500
+Stel je voor dat je fabriek halverwege een shift de internetverbinding verliest,
+
+00:00:03.760 --> 00:00:07.380
+terwijl de inspectiewachtrij blijft groeien en de volgende shift al bij de poort aankomt.
+
+00:00:07.460 --> 00:00:09.300
+De productielijn moet gewoon blijven draaien.
+
+00:00:09.520 --> 00:00:12.140
+Ben je de toegang tot de cloud of de productiecapaciteit kwijt?
+
+00:00:12.280 --> 00:00:15.000
+We zullen dit onderscheid per workload bekijken aan de hand van fabrieksfouten
+
+00:00:15.560 --> 00:00:18.160
+om te bepalen wat bij de machine hoort en wat in Azure kan draaien.
+
+00:00:18.280 --> 00:00:20.560
+Te beginnen met de productiebeslissing die op het spel staat.
+
+00:00:20.800 --> 00:00:22.660
+Voordat ik vraag waar een applicatie moet draaien,
+
+00:00:22.840 --> 00:00:26.540
+vraag ik me af wat er gebeurt als het resultaat niet op tijd binnenkomt of een verkeerd antwoord geeft.
+
+00:00:26.760 --> 00:00:28.120
+Dat geeft ons een startpunt.
+
+00:00:28.120 --> 00:00:32.000
+Een vertraagd productierapport kan ervoor zorgen dat de manager tot morgenochtend moet wachten.
+
+00:00:32.200 --> 00:00:36.160
+Een vertraagd inspectieresultaat kan ervoor zorgen dat een defecte verpakking verderop in het proces terechtkomt,
+
+00:00:36.240 --> 00:00:39.700
+waar iemand deze moet vinden, isoleren en moet uitzoeken welke andere verpakkingen gecontroleerd moeten worden.
+
+00:00:39.920 --> 00:00:41.740
+Deze fouten vereisen een andere aanpak.
+
+00:00:41.920 --> 00:00:44.460
+Als beide fouten in de dataverwerking van een projectplanner voorkomen,
+
+00:00:44.680 --> 00:00:47.340
+heb je het verschil verborgen dat de basis zou moeten vormen voor de plaatsingsbeslissing
+
+00:00:47.340 --> 00:00:49.080
+voordat iemand hardware of een Azure service kiest.
+
+00:00:49.260 --> 00:00:52.240
+Laten we gedurende deze discussie één hypothetische fabriek gebruiken.
+
+00:00:52.400 --> 00:00:54.620
+Het bedrijf heeft een verpakkingslijn met inspectiecamera's,
+
+00:00:54.620 --> 00:00:58.800
+gedeelde faciliteiten en Azure-analyses waarmee engineers de prestaties van verschillende productierands
+
+00:00:58.800 --> 00:01:00.940
+kunnen beoordelen en terugkerende verliezen kunnen vergelijken.
+
+00:01:01.080 --> 00:01:04.640
+Aan de lijn controleert een camera elke verpakking voordat deze de inspectie verlaat.
+
+00:01:04.760 --> 00:01:07.340
+Elders analyseert een productieingenieur defect trends,
+
+00:01:07.580 --> 00:01:13.260
+terwijl een supervisor de actuele productiegegevens gebruikt om te bepalen of de shift aandacht nodig heeft of volgens plan kan doorgaan.
+
+00:01:13.460 --> 00:01:15.920
+Deze taken delen data, maar de gevolgen verschillen.
+
+00:01:16.060 --> 00:01:20.620
+Het cameraresultaat ondersteunt een beslissing over een specifieke verpakking die een fysiek proces doorloopt,
+
+00:01:20.620 --> 00:01:25.360
+terwijl de trendanalyse een beslissing ondersteunt over hoe dat proces in de loop van de tijd kan worden verbeterd.
+
+00:01:25.460 --> 00:01:27.440
+Laten we beginnen met de inspectiebeslissing.
+
+00:01:27.620 --> 00:01:30.320
+Als het resultaat te laat binnenkomt om de verpakking te beïnvloeden,
+
+00:01:30.560 --> 00:01:32.360
+schiet het juiste antwoord alsnog zijn doel voorbij,
+
+00:01:32.560 --> 00:01:35.700
+omdat de productie het punt al gepasseerd is waarop dat antwoord nuttig zou kunnen zijn.
+
+00:01:35.940 --> 00:01:37.700
+Neem nu het trendrapport van de engineer.
+
+00:01:37.920 --> 00:01:39.520
+Een vertraging kan het onderzoek uitstelen,
+
+00:01:39.700 --> 00:01:43.040
+maar het betekent niet automatisch dat de verpakkingen van vandaag de inspectie ontlopen
+
+00:01:43.040 --> 00:01:45.800
+of dat de verpakkingsapparatuur moet stoppen totdat het rapport is verwerkt.
+
+00:01:45.960 --> 00:01:48.180
+Dat is de eerste plaatsingsregel die ik zou hanteren.
+
+00:01:48.180 --> 00:01:51.400
+Beschrijf de gevolgen voor de productie voordat u het voorkeursplatform beschrijft,
+
+00:01:51.540 --> 00:01:55.220
+want anders is het gemakkelijk om een rapport dezelfde beschikbaarheidseisen te geven als een inspectie
+
+00:01:55.220 --> 00:01:57.720
+of een inspectie dezelfde tolerantie voor vertraging als een rapport.
+
+00:01:57.940 --> 00:02:01.000
+We moeten ook onderscheid maken tussen onjuiste en ontbrekende antwoorden.
+
+00:02:01.180 --> 00:02:03.960
+Een service die duidelijk aangeeft dat een resultaat niet beschikbaar is,
+
+00:02:04.100 --> 00:02:06.460
+geeft de productie een bekende situatie om mee om te gaan,
+
+00:02:06.680 --> 00:02:09.060
+terwijl een service die een plausibel maar onjuist antwoord geeft,
+
+00:02:09.260 --> 00:02:11.680
+een verkeerde beslissing in de normale bedrijfsvoering kan duwen.
+
+00:02:11.680 --> 00:02:13.320
+De reactie hangt af van de taak.
+
+00:02:13.500 --> 00:02:15.860
+Ontbrekende gegevens kunnen duiden op een hiaat in een analyse,
+
+00:02:15.860 --> 00:02:20.240
+een vastgehouden pakket, een gepauseerd proces of een situatie die de ontwerpcontroles van de apparatuur
+
+00:02:20.240 --> 00:02:22.600
+moeten afhandelen zonder te wachten op een externe aanbeveling.
+
+00:02:22.800 --> 00:02:24.240
+Wees specifiek over die grens.
+
+00:02:24.860 --> 00:02:26.360
+Gegevensverzameling registreert wat er gebeurt.
+
+00:02:26.540 --> 00:02:28.340
+Inferentie past een model toe op nieuwe input.
+
+00:02:28.860 --> 00:02:30.600
+Operatoradvies ondersteunt een menselijke beslissing
+
+00:02:30.600 --> 00:02:34.040
+en machinebesturing handelt in op de apparatuur binnen de gedefinieerde operationele regels.
+
+00:02:34.340 --> 00:02:37.340
+Inferentie betekent simpelweg het toepassen van een reeds getraind model.
+
+00:02:37.340 --> 00:02:41.680
+In onze hypothetische fabriek zou dat kunnen betekenen dat de model wordt gevraagd een camerabeeld te klassificeren,
+
+00:02:41.900 --> 00:02:45.040
+waarbij het resultaat vervolgens wordt gebruikt door een ander onderdeel van het inspectieproces.
+
+00:02:45.040 --> 00:02:48.180
+Laat de naam van de applicatie deze verantwoordelijkheden niet vertroebelen.
+
+00:02:48.340 --> 00:02:50.920
+Door het geheel een industrieel AI-inspectiesysteem te noemen,
+
+00:02:51.140 --> 00:02:53.580
+weten we weinig over welke taak vertraging kan tolereren,
+
+00:02:53.800 --> 00:02:57.460
+welke taak de hele productie beïnvloedt en wie verantwoordelijk is voor de reactie als er iets misgaat.
+
+00:02:57.580 --> 00:03:00.280
+Ik zou de productieverantwoordelijke vroegtijdig bij dit gesprek betrekken,
+
+00:03:00.460 --> 00:03:04.420
+de kwaliteitsmanager vragen wat een niet beschikbaar inspectieresultaat betekent voor de productvrijgave
+
+00:03:04.420 --> 00:03:08.200
+en de lijnverantwoordelijke vragen wat een ontbrekende aanbeveling betekent voor de volgende productiestap.
+
+00:03:08.320 --> 00:03:10.440
+Hun antwoorden bepalen de kosten van een mislukking.
+
+00:03:10.440 --> 00:03:15.340
+Die kosten omvatten afval, herstelwerkzaamheden, verloren productie en gemiste leveringsafspraken,
+
+00:03:15.500 --> 00:03:19.800
+maar ook een onveilige handeling die een behandeling vereist die verder gaat dan een normale vergelijking van hostingkosten.
+
+00:03:20.020 --> 00:03:22.500
+Vraag vervolgens wanneer het resultaat niet langer nuttig is.
+
+00:03:22.660 --> 00:03:27.920
+Een deadline die gekoppeld is aan een bewegende productielijn creëert een andere plaatsingsvereisten dan advies dat nodig is voor de volgende ploegendienst,
+
+00:03:28.060 --> 00:03:30.260
+zelfs als beide taken dezelfde productiegegevens gebruiken.
+
+00:03:30.420 --> 00:03:32.500
+We hebben nog geen keuze gemaakt voor Edge of Azure.
+
+00:03:32.500 --> 00:03:40.380
+We hebben vastgesteld wat elke workload moet beschermen, hoe lang de productie kan wachten en welke storing de fabriek moet afhandelen als het antwoord niet binnenkomt of niet betrouwbaar is.
+
+00:03:40.560 --> 00:03:44.140
+Dat is voldoende om één enkele plaatsing voor de hele applicatie ter discussie te stellen.
+
+00:03:44.360 --> 00:03:48.140
+Onze verpakkingsfabriek heeft verschillende taken met verschillende deadlines en kosten bij mislukking.
+
+00:03:48.320 --> 00:03:51.320
+De volgende stap is om die taken te scheiden voordat we ze een bestemming geven.
+
+00:03:51.580 --> 00:03:54.140
+Laten we een enkele verpakking door het inspectiesysteem volgen.
+
+00:03:54.360 --> 00:04:01.760
+Voordat iemand dit één applicatie noemt, laten we de afzonderlijke taken in kaart brengen die een camerabeeld omzetten in een productieactie en vervolgens in bewijsmateriaal dat later gebruikt kan worden.
+
+00:04:01.760 --> 00:04:04.120
+Eerst moet de camera een bruikbaar beeld vastleggen.
+
+00:04:04.280 --> 00:04:07.620
+Die taak is afhankelijk van de trigger, de belichting en de positie van de verpakking.
+
+00:04:07.780 --> 00:04:11.220
+Het apparatuurteam moet dus definiëren wat als een succesvolle opname geldt.
+
+00:04:11.320 --> 00:04:13.500
+Het beeld komt vervolgens bij de defectcontrole terecht.
+
+00:04:13.780 --> 00:04:20.160
+Degene die verantwoordelijk is voor die controle moet de verwachte input en output specificeren, inclusief hoe een beeld wordt gerapporteerd dat niet met voldoende zekerheid kan worden beoordeeld.
+
+00:04:20.340 --> 00:04:21.940
+Daarna volgt het afkeuringsverzoek.
+
+00:04:22.080 --> 00:04:28.920
+Een apart stukje logica koppelt het inspectieresultaat aan de juiste verpakking en dient het verzoek in via de interface die is afgesproken met het apparatuurteam.
+
+00:04:28.920 --> 00:04:31.620
+Het opslaan van bewijsmateriaal volgt een ander pad.
+
+00:04:31.760 --> 00:04:40.160
+Het beeld en het inspectieresultaat moeten mogelijk beschikbaar blijven voor een kwaliteitscontrole, maar het opslaan ervan hoeft niet per se te zijn voltooid voordat de verpakking de inspectie verlaat.
+
+00:04:40.560 --> 00:04:42.840
+Modeltraining bevindt zich verder van die directe volgorde.
+
+00:04:43.160 --> 00:04:49.460
+Ingenieurs kunnen beelden van voltoide productieruns gebruiken om een nieuw model te bouwen en te beoordelen, zonder dat elk product op de lijn hoeft te wachten op dat werk.
+
+00:04:49.620 --> 00:04:52.700
+We hebben de inspectie nu opgesplitst in taken die we afzonderlijk kunnen toewijzen.
+
+00:04:52.700 --> 00:05:00.340
+Elke taak heeft een eigen deadline en verantwoordelijke, omdat de verantwoordelijkheid voor het maken van camerabeelden niet automatisch de verantwoordelijkheid voor de opslag van bewijsmateriaal of de volgende trainingsrun omvat.
+
+00:05:01.760 --> 00:05:03.500
+Overdrachten in duidelijke taal te beschrijven.
+
+00:05:03.680 --> 00:05:11.000
+Het camerateam belooft een bruikbaar beeld dat aan een product is gekoppeld, terwijl het inspectieteam een resultaat belooft dat de volgende taak kan interpreteren zonder te hoeven gissen.
+
+00:05:11.200 --> 00:05:12.660
+Die beloftes moeten grenzen hebben.
+
+00:05:12.920 --> 00:05:22.260
+Als de camera geen beeld levert of de defectcontrole een onzeker resultaat oplevert, heeft de ontvangende taak een overeengekomen reactie nodig in plaats van een aanname die verborgen zit in de applicatiecode.
+
+00:05:22.260 --> 00:05:24.760
+Dit verandert de manier waarop je hosting bespreekt.
+
+00:05:24.760 --> 00:05:32.360
+In plaats van te vragen of inspectie in Azure thuishoort, kun je vragen welke taken lokaal moeten worden uitgevoerd en welke taken baat hebben bij toegang tot gegevens van verschillende fabrieken.
+
+00:05:32.520 --> 00:05:36.020
+Onze hypothetische fabriek zou de directe inspectiereeks lokaal kunnen houden.
+
+00:05:36.200 --> 00:05:43.780
+Het goedgekeurde model wordt in de buurt van de productielijn uitgevoerd, terwijl beelden die voor engineering werk zijn geselecteerd naar Azure worden gestuurd voor latere training en vergelijking met resultaten van andere lijnen.
+
+00:05:43.940 --> 00:05:46.140
+Die splitsing geeft het cloudwerk een duidelijk doel.
+
+00:05:46.140 --> 00:05:53.360
+Het kan engineers helpen patronen te vinden in productierands en modelwijzigingen te beoordelen terwijl het lokale systeem de versie toepast die al is goedgekeurd voor productiegebruik.
+
+00:05:53.440 --> 00:05:56.380
+Maar afzonderlijke taken kunnen nog steeds een verborgen afhankelijkheid delen.
+
+00:05:56.560 --> 00:06:03.280
+Stel dat de lokale defectcontrole en externe service vraagt welk modelbestand moet worden geladen wanneer de applicatie start, ook al vindt de beeldverwerking zelf plaats in de fabriek.
+
+00:06:03.360 --> 00:06:06.400
+Stel je nu voor dat die applicatie opnieuw moet opstarten zonder toegang tot de cloud.
+
+00:06:06.580 --> 00:06:14.420
+De verwerkingscode en het modelbestand bevinden zich mogelijk bij de lokaal, maar de opstartsequentie kan niet worden voltooid omdat niemand de modelselectie heeft gescheiden van de configuratie op afstand.
+
+00:06:14.420 --> 00:06:17.160
+Bewijsopslag kan hetzelfde soort koppeling creëren.
+
+00:06:17.320 --> 00:06:25.900
+Een ontwikkelaar kan bevestiging van een extern archief vereisen voordat het inspectieresultaat wordt vrijgegeven, waardoor een latere archiveringstaak een voorwaarde wordt voor de onmiddellijke productieactie.
+
+00:06:26.100 --> 00:06:29.340
+Geen van beide afhankelijkheden wordt duidelijk uit de namen van de services.
+
+00:06:29.660 --> 00:06:36.700
+Je ontdekt ze door te vragen waar elke taak op moet wachten voordat deze start, voordat deze een resultaat retourneert en voordat deze het volgende pakket kan accepteren.
+
+00:06:36.860 --> 00:06:39.020
+Betrek gedeelde componenten bij die discussie.
+
+00:06:39.020 --> 00:06:48.360
+Twee applicaties kunnen als afzonderlijke processen draaien, maar toch afhankelijk zijn van dezelfde configuratieservice, database of applicatiebibliotheek om hun werk in elke cyclus te voltooien.
+
+00:06:48.500 --> 00:06:51.240
+De praktische output is een beschrijving van de overdrachten.
+
+00:06:51.500 --> 00:06:59.540
+Noteer voor elke taak wat erin komt, wat eruit gaat, wie de output accepteert en welke andere service moet reageren voordat de taak zijn eigen werk kan voltooien.
+
+00:06:59.540 --> 00:07:02.000
+Beoordeel vervolgens elk vereist gewicht kritisch.
+
+00:07:02.220 --> 00:07:10.240
+Sommige gewichten horen thuis in de productievolgorde, terwijl anderen er alleen zijn omdat de software is ontstaan rond een handige gedeelde service waarvan niemand verwachtte dat de productie ervan afhankelijk zou zijn.
+
+00:07:10.400 --> 00:07:14.080
+U kunt nu locaties toewijzen aan taken in plaats van applicatielabels.
+
+00:07:14.300 --> 00:07:15.940
+De volgende vraag wordt preciezer.
+
+00:07:16.180 --> 00:07:21.400
+Wanneer we kiezen voor lokale uitvoering, hoe dicht bij de apparatuur moet elke taak zich dan daadwerkelijk bevinden?
+
+00:07:21.640 --> 00:07:23.500
+En wat betekent Edge in die keuze?
+
+00:07:23.500 --> 00:07:25.140
+Edge vereist een locatie.
+
+00:07:25.140 --> 00:07:35.080
+Wanneer iemand een Edge-implementatie voorstelt, wil ik weten of ze een computer in een machinekast bedoelen, een server naast de productielijn of gedeelde infrastructuur elders in de fabriek.
+
+00:07:35.200 --> 00:07:38.060
+Deze locaties creëren verschillende paden naar de apparatuur.
+
+00:07:38.260 --> 00:07:45.240
+Een computer kan zich op uw locatie bevinden en toch afhankelijk zijn van meerdere netwerkverbindingen voordat deze een enkel bericht kan uitwisselen met de machine die hij ondersteunt.
+
+00:07:45.420 --> 00:07:47.540
+Ik zou de locaties benoemen voordat ik ze vergelijk.
+
+00:07:47.540 --> 00:07:55.000
+Voor onze verpakkingsfabriek maken we onderscheid tussen machine-Edge, line-Edge en fabriek-Edge en beschrijven we vervolgens hoe elke locatie verbinding maakt met services die op afstand in Azure draaien.
+
+00:07:55.140 --> 00:07:57.900
+Machine-Edge bevindt zich naast of in een specifiek apparaat.
+
+00:07:58.080 --> 00:08:05.200
+Dat kan bijvoorbeeld een industriele computer zijn die in het inspectiestation is geïnstalleerd met een directe verbinding naar de camera en een interface naar de verpakkingsapparatuur.
+
+00:08:05.380 --> 00:08:07.300
+Het bereik blijft dicht bij die apparatuur.
+
+00:08:07.520 --> 00:08:14.800
+De computer behoort tot een specifiek station, dus de bekabeling, beschikbare ruimte en bedrijfsomstandigheden volgen de machine in plaats van de behoefte van een gedeelde serverruimte.
+
+00:08:14.800 --> 00:08:17.360
+Fysieke omstandigheden spelen hier een belangrijke rol.
+
+00:08:17.540 --> 00:08:25.200
+Een kast naast verpakkingsapparatuur kan de computer blootstellen aan hitte, trillingen, stof- of reinigingspraktijken die absoluut niet thuishoren op een normale kantoordesktop.
+
+00:08:25.380 --> 00:08:26.800
+Line-Edge verlegt de grens iets.
+
+00:08:27.020 --> 00:08:34.800
+In plaats van een aparte computer bij elk station te plaatsen, wordt de computerruimte dicht bij één productielijn geplaatst en worden de relevante stations via het netwerk van die lijn verbonden.
+
+00:08:35.000 --> 00:08:37.840
+Dat creëert een gedeelde locatie voor werkzaamheden op lijnniveau.
+
+00:08:37.840 --> 00:08:45.540
+In onze fabriek kunnen verschillende inspectiestations verbonden zijn met een lijnserver, terwijl elk station nog steeds zijn eigen cameraverbinding en apparatuurinterface behoudbaar nodig.
+
+00:08:45.760 --> 00:08:48.460
+Dichtbij beschrijft zowel de verbinding als de vloeroppervlakte.
+
+00:08:48.620 --> 00:08:55.040
+Een server op 20 meter van een camera kan verkeer vereisen dat via gedeelde netwerkapparatuur elders in het gebouw loopt voordat het de bestemming bereikt.
+
+00:08:55.220 --> 00:08:56.960
+PlantEdge bestrijkt een groter gebied.
+
+00:08:57.180 --> 00:09:04.960
+Dit betreft computergebruik, opslag en integratie op locatieniveau ter ondersteuning van apparatuur in de hele fabriek, vaak vanuit een speciale serverruimte in plaats van een serverkast in de buurt van de productie.
+
+00:09:04.960 --> 00:09:07.660
+De grenzen van de fabriek bepalen het bereik van deze services.
+
+00:09:07.940 --> 00:09:16.140
+Een applicatie op locatie kan bijvoorbeeld informatie verzamelen van verschillende verpakkingslijnen en deze beschikbaar stellen aan andere applicaties binnen de fabriek via verbindingen die worden beheerd als onderdeel van het fabrieksnetwerk.
+
+00:09:16.280 --> 00:09:18.860
+Je hoeft niet elke lokale server een edge-apparaat te noemen.
+
+00:09:19.080 --> 00:09:26.220
+Als de fabriekserver het onderhoudsteam precies vertelt waar een service draait, is dat vaak een duidelijkere benaming dan een algemene aanduiding in het architectuurdocument.
+
+00:09:26.520 --> 00:09:28.440
+Azure reikt verder dan die locatiegrens.
+
+00:09:28.440 --> 00:09:36.900
+Je applicatie maakt gebruik van externe services die bereikbaar zijn via de externe verbinding van de fabriek, met toegang tot infrastructuur en beheerde services die niet per se in elke fabriek hoeven te staan.
+
+00:09:36.900 --> 00:09:39.200
+Dat grotere bereik verandert wat je kunt delen.
+
+00:09:39.320 --> 00:09:48.140
+Technici die in verschillende fabrieken werken, kunnen een gemeenschappelijke externe service gebruiken zonder dat elke fabriek een eigen kopie hoeft te hosten, mits de verbindingen en het applicatieontwerp die opstelling ondersteunen.
+
+00:09:48.140 --> 00:09:50.640
+Beheerde infrastructuur verandert de taakverdeling.
+
+00:09:50.880 --> 00:09:58.740
+Afhankelijk van de Azure service die je kiest, beheert Microsoft delen van het onderliggende platform, terwijl je tiende applicatiekeuzes en de verbindingen met de productie behoudt.
+
+00:09:58.860 --> 00:10:01.560
+Deze locaties kunnen naast elkaar bestaan binnen één fabriek.
+
+00:10:01.560 --> 00:10:09.980
+Je hebt misschien een computer bij een inspectiestation, een server die de verpakkingslijn bedient, gedeelde infrastructuur op locatie en Azure services, elk met een duidelijk omschreven rol.
+
+00:10:10.160 --> 00:10:12.600
+De namen alleen vertellen je niet hoe een taak zich gedraagt.
+
+00:10:12.780 --> 00:10:20.700
+Een computer aan de machinezijde die voor elk verzoek via een fabriekserver communiceert, heeft een ander werkingspad dan een computer die rechtstreeks informatie uitwisselt met de apparatuur.
+
+00:10:20.700 --> 00:10:31.360
+Traceer de daadwerkelijke verbindingen tussen die locaties, vraag welke netwerksegmenten een bericht doorkruist, welke tussenliggende service het ontvangt en of het antwoord dezelfde route terug naar de applicatie volgt die erop wacht.
+
+00:10:31.560 --> 00:10:34.440
+Afstand op de plattegrond beantwoordt slechts een deel van de vraag.
+
+00:10:34.620 --> 00:10:43.480
+Een server in de buurt kan een lange of variabele belasting introduceren via gedeelde services, terwijl een verder gelegen service snel kan reageren tijdens normaal gebruik via een goed presterende verbinding.
+
+00:10:43.720 --> 00:10:46.620
+Vervang daarom draait aan de rand door een concrete beschrijving.
+
+00:10:46.620 --> 00:10:54.980
+Benoem de locatie van de computer, de apparatuur die deze bedient en elke verbinding die nodig is en vraag vervolgens hoelang het volledige pad duurt om een bruikbaar resultaat te retourneren.
+
+00:10:55.140 --> 00:10:57.560
+Real-time geeft ons geen vereisten die we kunnen testen.
+
+00:10:57.760 --> 00:11:04.860
+Wanneer een team die term gebruikt, vraag ik ze om de fysieke gebeurtenis te benoemen die de deadline bepaalt in het uiterste moment waarop het resultaat die deadline nog kan beïnvloeden.
+
+00:11:05.080 --> 00:11:07.860
+Bij inspectie volgt die gebeurtenis de beweging van de verpakking.
+
+00:11:08.040 --> 00:11:13.940
+De beschikbare tijd begint wanneer het systeem de afbeelding vastlegt en eindigt voordat de apparatuur de actie voor die specifieke verpakking moet uitvoeren.
+
+00:11:13.940 --> 00:11:23.940
+Dat interval is ons respons tijdstip. We moeten dit bepalen op basis van het daadwerkelijke proces, inclusief de positie en snelheid van de verpakking, in plaats van een rond getal te kiezen omdat een applicatie meestal binnen dat tijdsbestek reageert.
+
+00:11:24.100 --> 00:11:26.600
+De deadline is voor de productie, niet voor het software team.
+
+00:11:26.760 --> 00:11:33.940
+Een applicatieontwikkelaar kan uitleggen hoe lang de verwerking duurt, maar de eigenaren van de apparatuur en het proces moeten bepalen wanneer het ontvangende systeem het resultaat moet accepteren.
+
+00:11:34.700 --> 00:11:37.200
+Laten we dat tijdstip eens bekijken in onze verpakkingslijn.
+
+00:11:37.200 --> 00:11:45.040
+Na het vastleggen van de afbeelding moet deze beschikbaar komen voor de inspectieapplicatie, die vervolgens de invoer voorbereidt, de defectcontrole uitvoert en het resultaat doorgeeft.
+
+00:11:45.220 --> 00:11:47.640
+De verwerking gebruikt slechts een deel van de beschikbare tijd.
+
+00:11:47.800 --> 00:11:56.280
+Het overdragen van de afbeelding, het wachten op computerbronnen en het doorgeven van het resultaat via de ontvangende interface kosten allemaal tijd voordat de apparatuur een actie voor die verpakking kan accepteren.
+
+00:11:56.560 --> 00:11:58.500
+Acceptatie moet hier een precieze betekenis hebben.
+
+00:11:58.740 --> 00:12:06.260
+Dat een bericht een netwerkverbinding bereikt, betekent niet automatisch dat de ontvangende applicatie het heeft gecontroleerd, aan het juiste pakket heeft gekoppeld en voor gebruik heeft geaccepteerd.
+
+00:12:06.260 --> 00:12:08.700
+Ik definieer beide uiteinden van de meting schriftelijk.
+
+00:12:08.860 --> 00:12:17.060
+Anders zou de ene leverancier de verwerkingstijd kunnen opgeven vanaf een afbeelding die al in het geheugen is geladen, terwijl een andere meet tot het resultaat de applicatie verlaat, waardoor er hiëten ontstaan waar niemand verantwoordelijk voor is.
+
+00:12:17.240 --> 00:12:18.260
+Geef het proces nu wat speelruimte.
+
+00:12:19.020 --> 00:12:28.060
+Als het beschikbare responsbudget nauwelijks groter is dan het gemeten verwerkingspad, kunnen normale veranderingen in de bedrijfsomstandigheden die ruimte opvullen voordat iemand een verandering in de gemiddelde prestaties opmerkt.
+
+00:12:28.200 --> 00:12:29.700
+De speelruimte moet een reden hebben.
+
+00:12:29.700 --> 00:12:37.360
+Het moet de variatie weerspiegelen die u observeert en de omstandigheden die de fabriek verwacht te ondersteunen, in plaats van een willekeurig percentage dat wordt toegevoegd om de eisen voorzichtig te laten klinken.
+
+00:12:37.520 --> 00:12:40.260
+De lijnsnelheid kan ook van invloed zijn op het beschikbare budget.
+
+00:12:40.480 --> 00:12:48.760
+Als de productie een hogere snelheid goedkeurt, bereiken de pakketten het actiepunt eerder, waardoor een timing vereisten die bij de lagere snelheid wordt geaccepteerd, het proces mogelijk niet langer beschermt.
+
+00:12:48.760 --> 00:12:51.040
+Specificeer het werkingsbereik met de deadline.
+
+00:12:51.260 --> 00:12:59.240
+Een verklaring zoals resultaat geaccepteerd voordat dit pakket de actiegrens bereikt, moet waar blijven voor alle snelheden en productomstandigheden die door het inspectieontwerp worden gedekt.
+
+00:12:59.420 --> 00:13:01.880
+De gemiddelde respons tijd zal die vraag niet beantwoorden.
+
+00:13:01.880 --> 00:13:10.920
+Een applicatie kan de meeste resultaten snel leveren, terwijl een kleiner deel veel langer duurt, vooral wanneer andere taken concurreren om dezelfde computerbronnen of wanneer berichten zich ophopen.
+
+00:13:11.580 --> 00:13:14.440
+De productie ondervindt die tragere resultaten per pakket.
+
+00:13:14.440 --> 00:13:22.560
+Een gemiddelde prestatie per shift kan er goed uitzien, zelfs als individuele antwoorden herhaaldelijk de deadline overschrijden, waardoor de ontvangende apparatuur geen bruikbare beslissing heeft wanneer die nodig is.
+
+00:13:22.760 --> 00:13:27.300
+Neem bijvoorbeeld een correct defect resultaat dat binnenkomt nadat het pakket het afkeuringspunt is gepasseerd.
+
+00:13:27.300 --> 00:13:33.580
+Het model heeft de afbeelding correct geclassificeerd, maar de inspectieprocedure heeft die klassificatie niet binnen de procestijd geleverd.
+
+00:13:33.680 --> 00:13:36.500
+De kwaliteitscontrole heeft nu een probleem met de productafhandeling.
+
+00:13:36.700 --> 00:13:43.560
+Het late resultaat kan niet zomaar aan het volgende pakket worden gekoppeld, omdat dat een gemiste deadline zou veranderen in een onjuiste actie tegen een ander fysiek product.
+
+00:13:43.560 --> 00:13:46.500
+Timing hoort thuis in de definitie van een bruikbaar resultaat.
+
+00:13:46.640 --> 00:13:53.440
+Voor deze taak omvat correctheid het identificeren van het juiste pakket en het leveren van het antwoord voor de deadline, niet alleen het toewijzen van het juiste label aan de afbeelding.
+
+00:13:53.660 --> 00:13:55.700
+Dat levert onze nuttigere plaatsingsvraag op.
+
+00:13:55.880 --> 00:14:03.780
+Kan het volledige uitvoeringspad de proces deadline halen met voldoende marge voor verwachte variatie onder de bedrijfsomstandigheden die we hebben afgesproken dat de lijn moet ondersteunen?
+
+00:14:03.900 --> 00:14:05.860
+Er ligt nog een strengere grens in het verschiet.
+
+00:14:05.860 --> 00:14:16.640
+Het voltooien van een inspectieverzoek voor een vastgestelde deadline betekent niet automatisch dat dezelfde computer of applicatie geschikt is voor de aansturing van apparatuur, waarbij timingvereisten kunnen gelden voor herhaalde uitvoering volgens een gecontroleerd schema.
+
+00:14:16.940 --> 00:14:18.620
+Dat is een andere technische vereiste.
+
+00:14:18.880 --> 00:14:27.980
+Voordat we de lokale plaatsing als vanzelfsprekend beschouwen en daarmee de aansturing van een machine impliceren, moeten we deadlinegebonden analyses scheiden van de bestuuringsfuncties die verantwoordelijk zijn voor het daadwerkelijke gedrag van de apparatuur.
+
+00:14:27.980 --> 00:14:33.480
+Een programmeerbare logische controller, PLC, voert de aansturing van apparatuur dicht bij het proces uit.
+
+00:14:33.640 --> 00:14:42.820
+In onze verpakkingsfabriek leest de PLC de input van de apparatuur en voert besturingslogica uit die bepaalt hoe de machine reageert, met behulp van timing en interfaces die voor die apparatuur zijn geselecteerd.
+
+00:14:42.980 --> 00:14:46.280
+De rol van de PLC gaat verder dan alleen het ontvangen van een inspectieantwoord.
+
+00:14:46.440 --> 00:14:53.580
+De controller beheert ook de machinevolgorde, wat betekent dat een externe applicatie er niet van uit kan gaan dat een verzoek automatisch een actie wordt omdat het de controller bereikt.
+
+00:14:53.800 --> 00:14:56.600
+Neem bijvoorbeeld een afkeurmechanisme dat al bezig is met een beweging.
+
+00:14:56.600 --> 00:15:04.440
+De besturingslogica moet die beweging binnen de regels van de machine beheren, in plaats van een nieuw verzoek te accepteren dat conflicteert met de huidige status van de apparatuur of de actuatorlimieten.
+
+00:15:04.660 --> 00:15:07.740
+Geef de inspectieapplicatie een afgebakende manier om een verzoek in te dienen.
+
+00:15:07.940 --> 00:15:15.200
+Die interface moet de toegestane aanvraag definiëren, de voorwaarden waaronder de controller deze kan accepteren en de reactie wanneer de aanvraag niet aan die voorwaarden voldoet.
+
+00:15:15.340 --> 00:15:18.220
+De controller behoudt de controle over de volgorde van de apparatuur.
+
+00:15:18.220 --> 00:15:26.400
+Een inspectietoepassing kan een defect resultaat leveren, maar het ontwerp van de apparatuur bepaalt hoe dat resultaat in de volgorde terechtkomt en welke operationele limieten lokaal van kracht blijven.
+
+00:15:26.600 --> 00:15:30.380
+Over die grens moet overeenstemming worden bereikt met de machinebouwer of de besturingstechnicus.
+
+00:15:30.600 --> 00:15:39.760
+Het verbinden van een toepassing via een beschikbaar industrieel protocol biedt een communicatieroute, maar garandeert niet dat de ontvangende logica elk verzonden bericht veilig kan interpreteren.
+
+00:15:40.360 --> 00:15:42.620
+Veiligheidsfuncties vereisen een eigen technische aanpak.
+
+00:15:42.620 --> 00:15:51.740
+Wanneer een functie mensen beschermt tegen een gevaar van een machine, hoort deze thuis in een veiligheidssysteem dat is ontworpen en gevalideerd voor de vereiste risicoreductie met behulp van geschikte apparatuur en technische methode.
+
+00:15:51.920 --> 00:15:54.620
+Een veiligheidscontroller kan deel uitmaken van dat systeem.
+
+00:15:54.620 --> 00:16:03.820
+Andere onderdelen kunnen beveiligingsinrichtingen en middelen om gevaarlijke bewegingen te stoppen omvatten, waarbij de volledige functie wordt beoordeeld in plaats van de veiligheid af te leiden uit de naam van een enkel onderdeel.
+
+00:16:04.820 --> 00:16:07.240
+Houd dit onderscheid duidelijk tijdens een AI-project.
+
+00:16:07.240 --> 00:16:16.500
+Een cameramodel dat een beschadigde doos detecteert, krijgt niet automatisch toestemming om een functie voor personeelsbescherming uit te voeren, alleen omdat het beelden snel verwerkt of naast de machine draait.
+
+00:16:16.720 --> 00:16:18.720
+Scheidt die verantwoordelijkheden in het ontwerp.
+
+00:16:18.920 --> 00:16:28.440
+De inspectietoepassing voert de gedefinieerde kwaliteitscontrole uit, terwijl de beschermingsfuncties van de machine blijven functioneren binnen de veiligheidsarchitectuur die is vastgesteld voor de gevaren en bedrijfsmodi van die apparatuur.
+
+00:16:28.440 --> 00:16:41.200
+Als een nieuwe toepassing het werkingsgedrag kan veranderen, moeten de verantwoordelijke engineers beoordelen of die verandering van invloed is op bestaande beschermingsmaatregelen voordat de toepassing in productie wordt genomen.
+
+00:16:41.500 --> 00:16:44.460
+Lokale computing biedt niet automatisch gecontroleerde timing.
+
+00:16:44.740 --> 00:16:53.780
+Een algemene edge-server kan achtergrondtaken plannen, wachten op opslag of resources delen tussen toepassingen, zelfs wanneer de netwerkverbinding met de machine kort en snel is.
+
+00:16:54.220 --> 00:16:58.940
+Deterministische timing betekent dat de uitvoering binnen gedefinieerde, betrouwbare timing grenzen blijft.
+
+00:16:58.940 --> 00:17:06.960
+Voor een controletaak moeten die grenzen mogelijk standhouden gedurende herhaalde cycli onder gespecificeerde bedrijfsomstandigheden die worden ondersteund door het volledige hardware- en softwareontwerp.
+
+00:17:07.020 --> 00:17:09.740
+Een gewone containerimplementatie biedt die garantie niet.
+
+00:17:10.320 --> 00:17:19.280
+Gespecialiseerde platforms kunnen tijdgevoelige controle ondersteunen, maar dat vereist een ontworpen systeem en bewijs voor het timinggedrag ervan, niet een beslissing om software in de buurt van de productie te installeren.
+
+00:17:19.460 --> 00:17:23.140
+Ik zou eerst de besturingsvereisten opvragen voordat ik het over vervangende hardware heb.
+
+00:17:23.140 --> 00:17:28.120
+Als iemand voorstelt om een PLC-functie naar een edge-computer te verplaatsen, moet de beoordeling ingaan op de uitvoeringstiming.
+
+00:17:28.120 --> 00:17:32.400
+De interface is met de apparatuur, de foutafhandeling en wie het ontwerp van de wijziging zal valideren.
+
+00:17:32.560 --> 00:17:34.440
+Dat sluit nuttige edge-analyses niet uit.
+
+00:17:34.620 --> 00:17:43.340
+Een lokale applicatie kan de conditie van de apparatuur beoordelen of een procesaanbeveling berekenen en vervolgens een goedgekeurd verzoek doorgeven via een interface die de operationele limieten van de controller intact laat.
+
+00:17:43.540 --> 00:17:46.460
+Neem bijvoorbeeld een voorgestelde aanpassing van een verpakkingsparameter.
+
+00:17:46.460 --> 00:17:53.840
+De ontvangende besturingslogica kan de gevraagde waarden controleren aan de hand van toegestane grenzen en de wijziging alleen toestaan in een operationele toestand die is goedgekeurd door het ontwerp van de apparatuur.
+
+00:17:53.980 --> 00:17:55.660
+Toestemming moet duidelijk zijn toegewezen.
+
+00:17:55.860 --> 00:17:58.900
+De procesingenieur definieert welke aanpassing acceptabel is.
+
+00:17:59.100 --> 00:18:07.120
+Het besturingsteam voert de ontvangende controles uit en het applicatieteam blijft binnen dat overeengekomen contract in plaats van rechtstreeks te schrijven waar toegang bestaat.
+
+00:18:07.280 --> 00:18:10.200
+Advies van de operator geeft ons meer vrijheid bij de plaatsing.
+
+00:18:10.200 --> 00:18:18.700
+Als een applicatie een instelling voorstelt die iemand moet controleren voor de volgende productie run, kan deze buiten de directe besturingssequentie werken onder een andere set vereisten.
+
+00:18:18.980 --> 00:18:21.500
+Dat onderscheid biedt meer keuzevrijheid bij de plaatsing.
+
+00:18:21.760 --> 00:18:30.520
+Zodra de apparatuur zijn ontwerp- en veiligheidsverantwoordelijkheden behoudt, kunnen we advieswerk op zichzelf beoordelen zonder elke nuttige berekening als onderdeel van de machinebesturing te beschouwen.
+
+00:18:30.680 --> 00:18:33.580
+Ik zou die beoordeling vastleggen in een werkbelastingsoverzicht.
+
+00:18:33.580 --> 00:18:42.860
+Dit is een kort werkdocument dat een specifieke productiebehoefte koppelt aan een voorgestelde locatie, met voldoende details zodat een andere engineer de beslissing kan betwisten zonder elke projectvergadering te hoeven herhalen.
+
+00:18:42.960 --> 00:18:45.080
+Begin met de taak en de productieverantwoordelijke.
+
+00:18:45.280 --> 00:18:53.120
+Beschrijf wat de werkbelasting oplevert, wie ervan afhankelijk is en wie wijzigingen in de operationele vereisten kan goedkeuren wanneer de productieomstandigheden of bedrijfsprioriteiten veranderen.
+
+00:18:53.280 --> 00:18:56.420
+Benoem een persoon of een verantwoordelijke rol, niet alleen een afdeling.
+
+00:18:56.420 --> 00:19:05.120
+De engineering afdeling zal een meningsverschil over acceptabele downtime niet oplossen als het applicatieteam en de ploegleider elk verwachten dat iemand anders het productierisico accepteert.
+
+00:19:05.320 --> 00:19:07.180
+Geef het overzicht een beperkte rijkwijte.
+
+00:19:07.400 --> 00:19:16.220
+In onze hypothetische fabriek verdient de inspectiebewijsdienst een eigen overzicht, omdat de opslagverijsten en herstelbehoeften kunnen verschillen van die van de applicatie die inspectieresultaten genereert.
+
+00:19:16.360 --> 00:19:18.600
+Koppel vervolgens een deadline aan de beloofde output.
+
+00:19:18.600 --> 00:19:26.380
+Leg de voorwaarden vast waaronder die deadline geldt, samen met de gevolgen voor de productie als de output te laat aankomt, verdwijnt of niet betrouwbaar is voor het beoogde gebruik.
+
+00:19:26.540 --> 00:19:29.680
+Zorg ervoor dat de gevolgen specifiek genoeg zijn om een beslissing te kunnen nemen.
+
+00:19:29.880 --> 00:19:36.540
+Verminder de beschikbaarheid zegt een architect niet veel, terwijl de kwaliteitscontrole de betreffende badge pas kan vrijgeven als het ontbrekende bewijsmateriaal is teruggevonden.
+
+00:19:36.800 --> 00:19:39.620
+Beschrijf een bedrijfsbeperking waarmee het ontwerp rekening moet houden.
+
+00:19:39.860 --> 00:19:42.880
+Beschrijf vervolgens de gegevens die de workload binnenkomen en verlaten.
+
+00:19:42.880 --> 00:19:51.360
+Leg de verwachte snelheid en de drukste ondersteunde bedrijfsomstandigheden vast, met behulp van metingen waar beschikbaar, en duidelijk gelabelde schattingen waar de apparatuur of applicatie nog niet in productie is.
+
+00:19:51.360 --> 00:20:00.980
+Een schatting is een vraag die op bewijs wacht. Als de beeldgrootte per product varieert, noteer die variatie dan in plaats van een stille testeren te laten uitgroeien tot de veronderstelde vraag voor elk product dat de fabriek later mogelijk introduceert.
+
+00:20:01.140 --> 00:20:03.500
+De tolerantie voor uitval verdient een aparte vermelding.
+
+00:20:03.500 --> 00:20:12.360
+Geef aan hoe lang de workload elke vereiste verbinding mag verliezen voordat de beloofde service verandert en laat de productie-eigenaar die limiet goedkeuren in plaats van het als een infrastructuurvoorkeur te beschouwen.
+
+00:20:12.540 --> 00:20:14.200
+Herstel verdient een aparte doelstelling.
+
+00:20:14.440 --> 00:20:18.680
+De toegestane onderbreking en de tijd die nodig is om de normale dienstverlening te herstellen, beschrijven verschillende vereisten.
+
+00:20:18.940 --> 00:20:23.580
+Leg daarom vast hoe snel de werkbelasting moet terugkeren en hoeveel ontbrekende dataproductie acceptabel is.
+
+00:20:24.380 --> 00:20:26.560
+Beveiligingsvereisten horen bij deze operationele limieten.
+
+00:20:26.560 --> 00:20:34.740
+Leg de gevoeligheid van de informatie vast, de toegestane gebruikers en services en eventuele beperkingen op waar data verwerkt of bewaard mag worden volgens het goedgekeurde beleid van de fabriek.
+
+00:20:34.860 --> 00:20:36.960
+Maak van dit document geen beveiligingshandleiding.
+
+00:20:37.180 --> 00:20:45.540
+Het doel ervan is om beperkingen aan het licht te brengen die de plaatsing kunnen beïnvloeden, zoals bewijsmateriaal dat binnen een bepaald rechtsgebied moet blijven of toegangbaar voor goedgekeuring van de eigenaar van de apparatuur vereist is.
+
+00:20:45.760 --> 00:20:48.120
+Geef aan wat de lokale werking daadwerkelijk vereist.
+
+00:20:48.120 --> 00:20:58.040
+Vermeld de applicatiebronnen en afhankelijkheden die nodig zijn om de beloofde output te leveren en maak vervolgens onderscheid tussen wat al binnen de fabriek aanwezig moet zijn en wat gedurende een overeengekomen periode niet beschikbaar mag zijn.
+
+00:20:58.300 --> 00:21:00.740
+Benoem elke vereiste cloud service expliciet.
+
+00:21:00.920 --> 00:21:10.840
+Een algemene opmerking over de vereiste connectiviteit laat de beoordelaar in het ongewisse of verloren toegang de productie direct onderbreekt of slechts een ondersteunende taak vertraagt die kan wachten.
+
+00:21:11.420 --> 00:21:14.020
+Beschrijf nu de voorgestelde plaatsing en de reden daarvoor.
+
+00:21:14.020 --> 00:21:23.080
+Een fabriekserver, onder voorbehoud van bevestigde opslag, prestaties en overeengekomen herstelondersteuning, geeft het team een beslissing onder voorwaarden in plaats van een locatie die als vaststaand feit wordt gepresenteerd.
+
+00:21:23.300 --> 00:21:26.100
+Schrijf bewijsmateriaal van aannames in hetzelfde document.
+
+00:21:26.320 --> 00:21:33.860
+Een gemeten resultaat, een verklaring van de leverancier en een technische raming wegen verschillend, beschreef aan welke bron elke eis ondersteunt en wie deze nog moet verifiëren.
+
+00:21:33.860 --> 00:21:44.440
+Wijs onopgeloste aannames een eigenaar en een beoordelingsdatum toe, anders kan een voorlopige keuze stilletjes de productiestandaard worden zonder dat iemand zich herinnert dat de acceptatie ervan afhing van een test die het project voor de overdracht nooit heeft voltooid.
+
+00:21:44.580 --> 00:21:46.820
+Het document moet ook een trigger voor herziening bevatten.
+
+00:21:46.980 --> 00:21:54.020
+Een snellere productielijn, een nieuw product of een gewijzigde serviceafhankelijkheid moet aanleiding geven tot een herbeoordeling wanneer dit de voorwaarden beïnvloedt die werden gebruikt om de oorspronkelijke plaatsing goed te keuren.
+
+00:21:54.020 --> 00:21:55.740
+Koppel herzieningen aan de beslissing.
+
+00:21:55.920 --> 00:22:04.600
+Wanneer iemand vraagt waarom een workload lokaal wordt uitgevoerd, moet u de eis die eraan ten grondslag lag en het bewijsmateriaal dat die keuze ondersteunt kunnen noemen, in plaats van te vertrouwen op wie zich de workshop herinnert.
+
+00:22:04.800 --> 00:22:06.760
+Dat geeft ons iets concreets om te testen.
+
+00:22:06.940 --> 00:22:15.180
+Voor elke workload waarvan de voorgestelde locatie afhankelijk is van netwerkcommunicatie, is de volgende stap te controleren of het volledige pad de belofte in het document ondersteunt.
+
+00:22:15.340 --> 00:22:18.300
+Een netwerktest kan slagen, terwijl het productiepad faalt.
+
+00:22:18.300 --> 00:22:25.240
+Een snelle reactie tussen twee computers zegt weinig over de tijd die een inspectieverzoek wacht in de applicaties die via die computers verbonden zijn.
+
+00:22:25.640 --> 00:22:27.300
+Instrumenteer de daadwerkelijke inspectietransactie.
+
+00:22:28.080 --> 00:22:35.180
+Geef een testafbeelding een track eerbare referentie en registreer wanneer elk ontvangend component deze accepteert en wanneer dat component de uitvoer doorgeeft aan de volgende taak in de reeks.
+
+00:22:35.400 --> 00:22:38.060
+Gebruik deze gegevens om te achterhalen waar tijd verloren gaat.
+
+00:22:38.320 --> 00:22:46.320
+Maak bij de camera gateway bijvoorbeeld onderscheid tussen de tijd die wordt besteed aan het overdragen van een afbeelding en de tijd die wordt besteed aan het wachten tot de gateway die afbeelding verzamelt, voorbereid of vrijgeeft.
+
+00:22:46.320 --> 00:22:50.320
+Een gateway kan afbeeldingen in batches verzenden, wat de overdrachtsefficiëntie kan verbeteren.
+
+00:22:50.940 --> 00:22:56.700
+Maar de eerste afbeelding in elke batch wacht op de resterende afbeeldingen voordat een downstream applicatie er zelfs maar aan begint te werken.
+
+00:22:56.900 --> 00:22:58.680
+Wachtrijen vereisen hun eigen metingen.
+
+00:22:59.020 --> 00:23:06.820
+Registreer hoe lang een verzoek wacht voordat de verwerking begint, omdat een snelle foutcontrole lang genoeg achter eerdere verzoeken kan blijven staan om de productiedeadline te missen.
+
+00:23:07.000 --> 00:23:09.380
+Controleer ook de ontvangende bestuuringsinterface.
+
+00:23:09.380 --> 00:23:18.680
+De inspectieapplicatie kan snel klaar zijn, terwijl de service die het resultaat aan de controller doorgeeft wacht op de volgende geplande uitwisseling of een verzoek opnieuw probeert dat geen bevestiging heeft ontvangen.
+
+00:23:18.920 --> 00:23:21.380
+Meet de verstreken tijd bij elke overdracht waar mogelijk.
+
+00:23:21.620 --> 00:23:26.680
+Als afzonderlijke computers tijdstempels leveren, controleer dan of een kloksynchronisatie klopt voordat u die tijdstempels aftrekt.
+
+00:23:26.860 --> 00:23:30.540
+Anders rapporteert u mogelijk een vertraging die te wijten is aan een klokfout in plaats van aan de verwerking zelf.
+
+00:23:30.760 --> 00:23:34.200
+Begin met een rustige basislijn en introduceer vervolgens een representatieve vraag.
+
+00:23:34.200 --> 00:23:42.980
+In onze hypothetische fabriek voert u het inspectiepad uit terwijl de andere goedgekeurde applicaties computerbronnen verbruiken en het gedeelde netwerk het verwachte productieverkeer verwerkt.
+
+00:23:43.200 --> 00:23:45.220
+Wijzig waar mogelijk één conditie tegelijk.
+
+00:23:45.420 --> 00:23:53.880
+Als aanvragen vertragen wanneer een andere applicatie grote bestanden leest, hebt u voldoende bewijs nodig om opslagcongestie te onderscheiden van netwerkcongestie voordat u de voorgestelde plaatsing wijzigt.
+
+00:23:54.060 --> 00:23:57.440
+Observeer wat er gebeurt wanneer meerdere camera's kort na elkaar activeren.
+
+00:23:57.440 --> 00:24:05.260
+Een test die beelden met gelijkmatige tussenpozen aanlevert, kan de korte pieken missen die optreden wanneer afzonderlijke stations hetzelfde punt in hun cyclus bereiken.
+
+00:24:05.620 --> 00:24:08.420
+Herhaalpogingen verdienen bijzondere aandacht tijdens deze tests.
+
+00:24:08.640 --> 00:24:16.580
+Een aanvraag die geen onmiddellijk antwoord krijgt, kan een nieuwe poging activeren, waardoor er meer werk bij komt, juist wanneer de ontvangende service al moeite heeft om aan de bestaande vraag te voldoen.
+
+00:24:16.720 --> 00:24:19.080
+Tel zowel aanvragen als voltooide resultaten.
+
+00:24:19.080 --> 00:24:26.880
+Anders kan een service snel lijken omdat de meting alleen succesvolle antwoorden omvat, terwijl aanvragen die een time-out krijgen volledig uit het prestatierapport verdwijnen.
+
+00:24:26.880 --> 00:24:29.440
+Rapporteer het percentage gemiste deadlines direct.
+
+00:24:29.680 --> 00:24:36.720
+Dat is het percentage verzoeken dat binnen de afgesproken tijd geen bruikbaar resultaat opleverde, gemeten ten opzichte van alle verzoeken die het inspectiepad had moeten verwerken.
+
+00:24:36.920 --> 00:24:39.100
+Bekijk vervolgens de langzaamste responstijden.
+
+00:24:39.340 --> 00:24:46.500
+Ingenieurs noemen dit vaak staartlatentie, oftewel de vertragingen die optreden bij de langzamere verzoeken in plaats van bij de gemiddelde verzoeken die door het te testen systeem gaan.
+
+00:24:46.500 --> 00:24:49.400
+Een percentiel helpt om die langzaamste responstijden te beschrijven.
+
+00:24:49.560 --> 00:24:56.740
+Als u het 99ste percentiel rapporteert, geeft u de responstijd aan waarbij 99% van de gemeten verzoeken tijdens die specifieke test is voltooid.
+
+00:24:56.880 --> 00:24:59.720
+Dat cijfer laat nog steeds langzamere verzoeken buiten beschouwing.
+
+00:24:59.920 --> 00:25:07.660
+Voor een productiebeslissing met een strakke deadline is het beter om de individuele missers en hun operationele omstandigheden te registreren in plaats van een percentiel als acceptatiecriterium te gebruiken.
+
+00:25:07.880 --> 00:25:11.180
+Voer de test lang genoeg uit om routinematige achtergrondtaken te detecteren.
+
+00:25:11.180 --> 00:25:20.280
+Geplande scans, applicatieonderhoud en andere goedgekeurde taken hebben mogelijk slechts af- en toe invloed op het resourcegebruik, dus een korte demonstratie kan juist de omstandigheden vermijden die u wilt meten.
+
+00:25:20.740 --> 00:25:23.200
+Gebruik de productieomgeving voor acceptatietesten.
+
+00:25:23.380 --> 00:25:33.120
+Een test op een kantoornetwerk kan helpen bij het controleren van de instrumentatie, maar vertegenwoordigt niet de goedgekeurde routes, gateway-instellingen, apparatuur-interfaces en concurrerend verkeer die daadwerkelijk in de productieomgeving zullen worden gebruikt.
+
+00:25:33.120 --> 00:25:44.520
+Houd testen beperkt tot de omgeving van de operationele apparatuur, coördineer met de productie- en het besturingsteam, gebruik testmodi of een geschikte testomgeving waar nodig en vermijdt het creëren van congestie op een actief besturingsnetwerk alleen om metingen te verzamelen.
+
+00:25:44.680 --> 00:25:47.120
+De resultaten moeten een specifieke plaatsingsbeslissing ondersteunen.
+
+00:25:47.800 --> 00:25:54.580
+U kunt bijvoorbeeld ontdekken dat de voorgestelde fabrieksurfer aan de vereisten voldoet of dat een tussenliggende service zoveel tijd in beslag neemt dat een ander uitvoeringspad nodig is.
+
+00:25:54.720 --> 00:25:57.260
+Koppel de geteste omstandigheden aan die conclusie.
+
+00:25:57.260 --> 00:26:07.420
+Het slagen onder representatieve belasting levert bewijs voor die omstandigheden, maar het toont niet aan hoe de workload zich gedraagt wanneer een vereiste verbinding wegvalt of een reagerende service onbereikbaar wordt.
+
+00:26:07.600 --> 00:26:11.760
+Het loskoppelen van de fabriek creëert een operationele situatie die eigen regels vereist.
+
+00:26:11.960 --> 00:26:18.700
+Voor elke workload moet de productieverantwoordelijke goedkeuren welke service beschikbaar blijft zonder de externe verbinding en welke veranderingen de medewerkers in dienst kunnen verwachten.
+
+00:26:18.920 --> 00:26:20.280
+Bepaal dat gedrag voor de storing.
+
+00:26:20.280 --> 00:26:28.680
+Een werklast kan normaal doorgaan, een beperkte service leveren, pauzeren totdat een vereiste verbinding hersteld is of de apparatuur vragen om de ontworpen veilige stopprocedure te starten.
+
+00:26:28.880 --> 00:26:30.900
+Deze keuzes vereisen duidelijke voorwaarden.
+
+00:26:31.160 --> 00:26:40.780
+Doorgaan betekent dat de werklast nog steeds voldoet aan de goedgekeurde eisen, terwijl een beperkte service betekent dat de productie een gedefinieerd verlies aan capaciteit accepteert binnen grenzen die voor alle betrokkenen vooraf duidelijk zijn.
+
+00:26:40.780 --> 00:26:43.300
+Een beperkte service vereist een praktische beschrijving.
+
+00:26:43.440 --> 00:26:52.300
+In onze verpakkingsfabriek kan inspectie beschikbaar blijven voor het product dat al in productie is, terwijl de overschakeling naar een ander product geblokkeerd blijft totdat de goedgekeurde productieinformatie beschikbaar is.
+
+00:26:52.500 --> 00:26:54.680
+Dit geeft de supervisor een bruikbare grens.
+
+00:26:54.840 --> 00:27:02.140
+De lijn kan de huidige productie run onder overeengekomen voorwaarden afmaken, maar niemand beschouwt het ontbreken van een verbinding als een vrijbrief om een recept voor de volgende order te improviseren.
+
+00:27:02.320 --> 00:27:04.600
+Ook pauzeren vereist een gedefinieerde rijkwijte.
+
+00:27:04.600 --> 00:27:12.940
+Een technische beoordeling kan wachten zonder de verpakking te onderbreken, terwijl een ontbrekende productievoorwaarde kan voorkomen dat de volgende productie run start, zelfs als de huidige run kan worden afgemaakt.
+
+00:27:13.080 --> 00:27:16.800
+De beslissing om te stoppen ligt bij de verantwoordelijke apparatuur- en procesingenieurs.
+
+00:27:17.000 --> 00:27:25.800
+Hun ontwerp moet specificeren hoe het proces een acceptabele toestand bereikt wanneer een vereiste service wegvalt, in plaats van het applicatieteam een oplossing voor de storing te laten bedenken.
+
+00:27:25.980 --> 00:27:28.760
+Bedenk nu wat de ploegendienst lokaal daadwerkelijk nodig heeft.
+
+00:27:28.760 --> 00:27:37.260
+De fabriek moet toegang hebben tot het goedgekeurde recept, het geaccepteerde inspectiemodel en de instructies waarmee operators het werk kunnen uitvoeren dat is toegestaan tijdens de periode van offline verbinding.
+
+00:27:37.680 --> 00:27:40.840
+Beschikbaarheid alleen is niet voldoende om te bepalen of deze materialen bruikbaar zijn.
+
+00:27:41.040 --> 00:27:48.800
+Elke lokale kopie moet een duidelijke goedkeuringsstatus en een gedefinieerde rijkwijte hebben, zodat operators weten welk product en welke bedrijfsomstandigheden worden ondersteund zonder een onbereikbare service te hoeven raadplegen.
+
+00:27:48.800 --> 00:27:51.080
+Productwisselingen verdienen een aparte controle.
+
+00:27:51.320 --> 00:28:01.180
+Als de volgende bestelling andere instellingen of inspectiecriteria vereist, moet worden vastgesteld of de goedgekeurde materialen de fabriek moeten bereiken voordat de vorige productie run is voltooid of voordat de externe verbinding wordt verbroken.
+
+00:28:01.540 --> 00:28:04.100
+Instructies kunnen een onverwachte afhankelijkheid verbergen.
+
+00:28:04.100 --> 00:28:12.100
+Een werkstation kan de huidige procedure perfect weergeven tijdens normaal gebruik, maar alleen een externe documentreferentie openen wanneer iemand de stappen voor fout herstel nodig heeft tijdens een storing.
+
+00:28:12.100 --> 00:28:21.720
+Geef operators de instructies voor het toegestane werk tijdens offline verbinding, inclusief de beperkingen voor het voortzetten van de productie en het punt waarop ze moeten pauseren, met een formulering die geen interpretatie van een infrastructuur alarm vereist.
+
+00:28:21.880 --> 00:28:24.640
+De minder voor de hand liggende afhankelijkheden vereisen meer aandacht.
+
+00:28:24.640 --> 00:28:33.420
+Een applicatie kan contact opnemen met een externe service om de licentie te bevestigen, de configuratie te vernieuwen of een vereiste referentiewaarde te verkrijgen, zelfs als de hoofdverwerking lokaal plaatsvindt.
+
+00:28:33.500 --> 00:28:35.880
+Vraag bij elk contactmoment of er een externe service is.
+
+00:28:36.120 --> 00:28:41.340
+Sommige controles vinden plaats op basis van een timer of na een lokale wijziging, waardoor een korte test met een verbroken verbinding kan slagen,
+
+00:28:41.340 --> 00:28:44.340
+terwijl een langere storing een situatie creëert die de test nooit heeft gesimuleerd.
+
+00:28:45.020 --> 00:28:47.860
+Identiteitscontroles kunnen een vergelijkbare vertraging en storing veroorzaken.
+
+00:28:47.860 --> 00:28:55.460
+Iemand die al een applicatie gebruikt, kan doorwerken, terwijl iemand die later arriveert geen nieuwe sessie kan starten omdat de vereiste identiteitsservice niet bereikbaar is.
+
+00:28:55.620 --> 00:28:57.560
+Een ploegwissel maakt dit verschil concreet.
+
+00:28:57.820 --> 00:29:05.280
+Stel je voor dat de externe verbinding uitvalt tegen het einde van de middagdienst en de nieuwe operator zich moet aanmelden voordat hij de verantwoordelijkheid voor de verpakkingslijn op zich neemt.
+
+00:29:05.380 --> 00:29:07.840
+Het scherm van de vertrekkende operator werkt nog steeds.
+
+00:29:07.840 --> 00:29:17.280
+Dat bewijst niet dat de nieuwe operator de goedgekeurde instructies kan bereiken of de volgende taak kan bevestigen met zijn eigen toegang en het lenen van een open sessie is geen acceptabel werkplan.
+
+00:29:17.620 --> 00:29:19.940
+Test de daadwerkelijke workflow van de nieuwe ploeg.
+
+00:29:20.100 --> 00:29:27.780
+Vraag jezelf af of een geautoriseerde persoon die nog niet was aangemeld, het werk kan uitvoeren dat het storingsplan toestaat met behulp van de toegangsregelingen die voor die specifieke situatie zijn goedgekeurd.
+
+00:29:27.780 --> 00:29:37.940
+De duur van de storing is ook belangrijk om te testen. Een werklast die doorloopt tijdens een korte onderbreking kan later veranderen wanneer een routine controle moet worden uitgevoerd of wanneer informatie die nodig is voor een productiebeslissing de goedgekeurde verouderingstermijn bereikt.
+
+00:29:38.160 --> 00:29:40.020
+Maak die wijzigingen zichtbaar voor de ploegendienst.
+
+00:29:40.260 --> 00:29:48.660
+Operators moeten weten welke functies beschikbaar blijven en welke acties geblokkeerd zijn met duidelijke instructies voor wanneer de voortzetting van de werkzaamheden niet langer voldoet aan de overeengekomen voorwaarden.
+
+00:29:48.660 --> 00:29:52.520
+Een verbroken verbinding zorgt er ook voor dat records blijven wachten om de fabriek te verlaten.
+
+00:29:52.700 --> 00:30:02.320
+Als het verpakken doorgaat terwijl Azure onbereikbaar blijft, blijven inspectiegegevens en productiegebeurtenissen lokaal binnenkomen, waardoor een opslagverplichting ontstaat die groeit zolang de verbinding verbroken blijft.
+
+00:30:02.520 --> 00:30:05.500
+Store & Forward geeft die wachtende records een vaste locatie.
+
+00:30:05.740 --> 00:30:15.120
+De applicatie schrijft ze naar tijdelijke lokale opslag en stuurt ze vervolgens door wanneer de bestemming beschikbaar komt, waarbij elk record wordt bewaard totdat de overeengekomen leveringsvoorwaarden verwijdering toestaat.
+
+00:30:15.120 --> 00:30:24.660
+Die opslag heeft een limiet. De instructie om lokaal te bufferen maakt het ontwerp onafgewerkt, tenzij u specificeert hoeveel gegevens erin passen, hoelang ze daar moeten blijven en wat er gebeurt als de ruimte opraakt.
+
+00:30:24.860 --> 00:30:28.060
+Bepaal de grootte op basis van de werkelijke opslagcapaciteit van de workload.
+
+00:30:28.260 --> 00:30:35.960
+Meet voor onze inspectiegegevens-service het aantal geschreven bytes tijdens de drukste ondersteunde productieomstandigheden, inclusief de records en de opslag overhead die bij elke opgeslagen image horen.
+
+00:30:36.160 --> 00:30:39.040
+Hou vervolgens rekening met het door de fabriek goedgekeurde onderhoudsvenster.
+
+00:30:39.040 --> 00:30:46.480
+De beginberekening is de opslagcapaciteit vermenigvuldigd met de tijd zonder levering, met extra capaciteit voor de variatie en de operationele marge die uit uw metingen blijkt.
+
+00:30:46.640 --> 00:30:49.920
+Gebruik de bruikbare ruimte, niet de capaciteit die op de schijf staat vermeld.
+
+00:30:50.120 --> 00:30:58.660
+Het besturingssysteem, applicatiebestanden, lokale logbestanden en opslagonderhoud hebben allemaal ruimte nodig, dus de buffertoewijzing moet de ruimte uitsluiten die deze andere functies nodig hebben om te blijven draaien.
+
+00:30:58.900 --> 00:31:01.260
+Controleer of de productie die capaciteit kan verhogen.
+
+00:31:01.420 --> 00:31:09.020
+Een tweede camera of een product dat grotere afbeeldingen vereist, kan de ondersteunde uitvalperiode verkorten zonder de schijf te hoeven vervangen, zelfs als niemand de bufferapplicatie zelf heeft aangepast.
+
+00:31:09.180 --> 00:31:10.920
+De buffer heeft een opslagcontract nodig.
+
+00:31:11.240 --> 00:31:19.040
+Specificeer welke records erin worden opgeslagen, hun bewaartermijnen en de voorwaarden waaronder ruimte wordt vrijgegeven, in plaats van ervan uit te gaan dat het schrijven van een bestand betekent dat iemand anders het uiteindelijk zal beheren.
+
+00:31:19.220 --> 00:31:21.600
+Levering en bewaring zijn niet altijd dezelfde verplichting.
+
+00:31:21.600 --> 00:31:29.780
+Een record kan de doorstuurwachtrij verlaten na bevestigde levering, maar nog steeds een lokale kopie nodig hebben volgens het kwaliteitsbeleid, waardoor opslagruimte buiten de tijdelijke buffertoewijzing wordt gebruikt.
+
+00:31:29.880 --> 00:31:41.740
+Scheid deze toewijzingen in de capaciteitsberekening, anders kan een wachtrij die ogenschijnlijk succesvol wordt geleegd, ervoor zorgen dat de schijf zich gestaag vult met bewaard bewijsmateriaal totdat een latere storing veel minder vrije capaciteit blootlegt dan verwacht.
+
+00:31:42.000 --> 00:31:44.360
+Niet elk wachtend record verdient dezelfde behandeling.
+
+00:31:44.360 --> 00:31:52.360
+Het kwaliteitsteam kan eisen dat inspectiebewijs intact blijft, terwijl de fabriek toestaat dat routinematige telemetrie na een kortere periode vervalt volgens een gedocumenteerde bewaarregel.
+
+00:31:53.260 --> 00:31:55.360
+Reserveer ruimte op basis van deze goedgekeurde prioriteiten.
+
+00:31:56.200 --> 00:32:05.740
+Als kwaliteitsbewijs en alarmen een onbeperkte wachtrij delen met routinematige telemetrie, kan een drukke stroomrecords met lage prioriteit de capaciteit opslokken die nodig is voor informatie die de fabriek zich niet kan veroorloven te verliezen.
+
+00:32:06.040 --> 00:32:08.980
+Prioriteit moet zowel van invloed zijn op de acceptatie als op de verwijdering.
+
+00:32:08.980 --> 00:32:18.140
+Een systeem dat belooft alarmen te beschermen, moet nog steeds een alarm accepteren wanneer het routinematige verkeer zijn eigen limiet heeft bereikt, wat betekent dat er aparte toleranties of een andere beproefde reserveringsmethode moeten worden toegepast.
+
+00:32:18.380 --> 00:32:20.560
+Stel drempelwaarden in voordat de buffer vol is.
+
+00:32:20.800 --> 00:32:28.920
+Defineer bij elke drempelwaarde de waarschuwing, de verantwoordelijke persoon en eventuele toegestane wijzigingen in de gegevensacceptatie, zodat de ploeg voldoende tijd heeft om te handelen voordat records beginnen te verdwijnen.
+
+00:32:29.240 --> 00:32:30.900
+Waarschuwingen moeten een tijdsaanduiding hebben.
+
+00:32:30.900 --> 00:32:38.340
+Alleen vrije ruimte vertelt een operator weinig, terwijl een schatting op basis van de huidige schrijfsnelheid kan aangeven hoe lang de buffer onder de huidige omstandigheden nog records kan accepteren.
+
+00:32:38.500 --> 00:32:41.520
+Deze schatting moet met de nodige voorzichtigheid worden benaderd wanneer de vraag verandert.
+
+00:32:41.680 --> 00:32:50.060
+Het systeem moet een overeengekomen reactie ondersteunen in plaats van een vaste resterende looptijd te beloven, omdat een wijziging in het product of de inspectieactiviteit de snelheid kan beïnvloeden terwijl de waarschuwing actief blijft.
+
+00:32:50.060 --> 00:32:52.460
+Het gedrag bij een volle schijf moet wel overwogen zijn.
+
+00:32:52.640 --> 00:33:01.300
+Afhankelijk van de goedgekeurde vereisten kan de service nieuwe records met een lage prioriteit weigeren, records verwijderen waarvan de bewaartermijn is verlopen of aangeven dat het de vereiste bewijsstukken niet langer kan accepteren.
+
+00:33:01.600 --> 00:33:05.120
+Stilzwijgend overschrijven is geen acceptabele standaardprocedure voor vereiste records.
+
+00:33:05.300 --> 00:33:14.520
+Als kwaliteitscontrole bewijs vereist voor vrijgaven, moet het verlies van de mogelijkheid om dat bewijs op te slaan de overeengekomen reactie voor productafhandeling activeren, waarbij de getroffen productie duidelijk wordt geïdentificeerd voor de betreffende shift.
+
+00:33:14.800 --> 00:33:17.200
+Controleer ook wat een volle buffer doet in de upstream-omgeving.
+
+00:33:17.200 --> 00:33:25.040
+Tegendruk betekent dat een downstream-service de acceptatie van werk vertraagt of stopt, waardoor de verzender moet wachten, het opnieuw moet proberen of zijn eigen records moet vasthouden in plaats van de normale overdracht te voltooien.
+
+00:33:25.200 --> 00:33:27.180
+Die druk kan verder rijken dan de opslagservice.
+
+00:33:27.440 --> 00:33:33.580
+Als de inspectietoepassing oneindig lang wacht op een bufferschrijfbewerking, kan een probleem met de bewijsopslag nieuwe inspectiewerkzaamheden blokkeren.
+
+00:33:33.840 --> 00:33:38.080
+Daarom heeft elke ontvangende grens een begrensde weging en een expliciete foutreactie nodig.
+
+00:33:38.080 --> 00:33:49.720
+Test dat gedrag met de toegewezen ruimte bijna uitgeput, bevestigt dat de vereiste waarschuwingen verschijnen, dat de gereserveerde ruimte beschikbaar blijft en dat de applicatie de goedgekeurde regel volgt in plaats van onvoorspelbaar te falen wanneer de volgende schrijfbewerking meer ruimte nodig heeft.
+
+00:33:49.900 --> 00:33:52.400
+Een volle buffer is niet de enige lastige situatie.
+
+00:33:52.660 --> 00:34:00.480
+Wanneer de levering wordt hervat, produceert de fabriek nog steeds nieuwe records en moet de wachtlijst op een gecontroleerde manier worden weggewerkt zonder de resources te verbruiken die nodig zijn voor de huidige productie.
+
+00:34:00.480 --> 00:34:03.680
+De verbinding wordt hersteld, maar de normale service keert niet terug.
+
+00:34:03.840 --> 00:34:12.260
+Onze verpakkingsfabriek ontvangt nu inspectie records naast opgeslagen records die wachten op levering en beide stromen concurreren om dezelfde verzendcapaciteit en downstream verwerking.
+
+00:34:12.440 --> 00:34:14.520
+Herstel vereist een eigen operationeel plan.
+
+00:34:14.740 --> 00:34:23.680
+Als elke lokale verzender onmiddellijk op volle snelheid verzendt, kunnen de ontvangende services de aanvragen vertragen of weigeren, waardoor de fabriek verbonden blijft, maar de wachtlijst records niet betrouwbaar kan wegwerken.
+
+00:34:23.680 --> 00:34:33.820
+Geef het huidige verkeer een expliciet deel van de beschikbare capaciteit en beperk vervolgens de levering van de wachtlijst tot een geteste snelheid die ruimte laat voor de huidige productie en pas die snelheid aan wanneer de bestemming druk meldt of de levering accepteert.
+
+00:34:33.960 --> 00:34:36.400
+Er is nog een manier om de overdrachtslast te verminderen.
+
+00:34:36.600 --> 00:34:37.900
+Kies wat er verzonden moet worden.
+
+00:34:38.140 --> 00:34:45.720
+Voordat de verbinding wordt uitgebreid, moet worden onderzocht of elk camerabeeld en elke trillingsmeting de fabriek moet verlaten om de ontvangende taak te kunnen uitvoeren.
+
+00:34:45.960 --> 00:34:48.200
+Begin met de vraag die de gegevens moeten beantwoorden.
+
+00:34:48.200 --> 00:34:57.540
+Een engineer die defect percentages vergelijkt over voltoide productie runs, heeft mogelijk inspectieresultaten nodig in geselecteerde beelden in plaats van elk beeld dat de camera's hebben vastgelegd tijdens die runs.
+
+00:34:57.740 --> 00:35:00.240
+Een trillingsbelasting biedt een vergelijkbare keuze.
+
+00:35:00.420 --> 00:35:10.300
+Een conditiebewakingsapplicatie kan berekende waarden verzenden die het signaal over een interval beschrijven, terwijl de gedetailleerde goalform lokaal wordt bewaard voor onderzoek dat de originele metingen nodig heeft.
+
+00:35:10.520 --> 00:35:12.700
+De reductie komt voort uit lokale verwerking.
+
+00:35:12.700 --> 00:35:20.860
+In plaats van de volledige invoerstroom te verzenden, extra heert een lokale applicatie het resultaat of de meting die nodig is voor een volgende taak, waardoor het dataverkeer wordt verminderd voordat de verzending begint.
+
+00:35:21.040 --> 00:35:23.720
+Maar elke reductie verandert wat iemand later kan onderzoeken.
+
+00:35:23.940 --> 00:35:33.080
+Een samenvatting kan aantonen dat de trillingen zijn toegenomen, maar een engineer kan dan geen onderscheid maken tussen mogelijke oorzaken die de frequenties en timing in de originele goalform vereisen.
+
+00:35:33.620 --> 00:35:36.000
+Beschouw elke reductie als een technische beslissing.
+
+00:35:36.000 --> 00:35:44.580
+Vraag het ontvangende team welke vragen de gereduceerde gegevens ondersteunen, welke vragen ruwe gegevens vereisen en of het verlies van die gegevens een onderzoek zou belemmeren dat ze moeten voltooien.
+
+00:35:44.780 --> 00:35:47.080
+Filteren verwijdert records volgens een bepaalde regel.
+
+00:35:47.300 --> 00:35:55.060
+Een applicatie kan bijvoorbeeld herhaalde camerabeelden uitsluiten die niet bijdragen aan een inspectieverslag, mits de regel de beelden bewaart die nodig zijn voor de kwaliteitscontrole.
+
+00:35:55.060 --> 00:35:58.680
+Compressie verandert de weergave in plaats van alleen maar beelden te selecteren.
+
+00:35:58.900 --> 00:36:07.540
+Las-les compressie maakt het mogelijk om de originele gegevens exact te reconstrueren, terwijl lossie compressiedetails verwijdert om de bestandsgrootte te verkleinen, wat van invloed kan zijn op wat een ingenieur of model kan detecteren.
+
+00:36:07.780 --> 00:36:10.140
+Valideer de compressie aan de hand van het beoogde gebruik.
+
+00:36:10.140 --> 00:36:18.860
+Een afbeelding die er voor een persoon acceptabel uitziet, kan een subtiel oppervlakte kenmerk verliezen dat van belang is voor defectdetectie, dus de visuele indruk alleen is geen garantie dat een gecomprimeerde kopie geschikt blijft.
+
+00:36:19.000 --> 00:36:21.860
+Op gebeurtenissen gebaseerde vastlegging biedt een andere mogelijkheid.
+
+00:36:21.860 --> 00:36:30.480
+Een lokale applicatie kan gedetailleerde gegevens rond een gedefinieerde gebeurtenis bewaren in plaats van continu ruwe data te verzenden van apparatuur waarvan het gedrag zelden voldoende verandert om onderzoek te rechtvaardigen.
+
+00:36:30.700 --> 00:36:32.640
+Leg zowel de aanloop als de gebeurtenis vast.
+
+00:36:32.640 --> 00:36:41.620
+Als abnormale trillingen bewaring vereisen, kan een continu lokale opname samples van voor de trigger bewaren, waardoor ingenieurs kunnen onderzoeken hoe de situatie zich heeft ontwikkeld in plaats van alleen de nasleep ervan.
+
+00:36:41.800 --> 00:36:44.100
+De trigger beperkt echter nog steeds wat er bewaard wordt.
+
+00:36:44.100 --> 00:36:53.000
+Een regel die alleen afbeeldingen opslaat wanneer het inspectiemodel een defect meldt, geeft technici voorbeelden van gedetecteerde defecten, maar sluit de gemiste defecten uit die ze juist het meest nodig hebben om te begrijpen.
+
+00:36:53.220 --> 00:36:56.360
+Stel je een later onderzoek voor in onze hypothetische verpakkingsfabriek.
+
+00:36:56.480 --> 00:37:03.860
+Een controle verderop in het proces vindt verpakkingen met een vaag defect in de sluiting en de kwaliteitsafdeling vraagt de technische afdeling om de afbeeldingen te bekijken van het inspectiestation dat deze verpakkingen heeft goedgekeurd.
+
+00:37:03.860 --> 00:37:06.800
+Het archief bevat alleen afbeeldingen van afgekeurde verpakkingen.
+
+00:37:06.900 --> 00:37:14.680
+Het team heeft voor dit filter gekozen om de hoeveelheid data te verminderen, maar nu kan het beschikbare bewijsmateriaal niet aantonen of het gemiste defect wel of niet op de vastgelegde afbeeldingen te zien was.
+
+00:37:14.920 --> 00:37:17.660
+Deze mogelijkheden vereisen verschillende corrigerende maatregelen.
+
+00:37:17.860 --> 00:37:21.340
+Als de afbeelding het defect bevat, kunnen technici de inspectiemethode onderzoeken.
+
+00:37:21.520 --> 00:37:27.420
+Als de afbeelding het defect niet duidelijk heeft vastgelegd, moeten ze de belichting, de positionering of een ander aspect van de beeldopname onderzoeken.
+
+00:37:27.580 --> 00:37:29.460
+Het filter heeft dit onderscheid weggenomen.
+
+00:37:29.460 --> 00:37:37.400
+Technici moeten de situatie mogelijk reproduceren voordat ze een van beide verklaringen kunnen testen, terwijl de kwaliteitsafdeling met minder bewijsmateriaal over de getroffen productiewerk dan verwacht.
+
+00:37:37.580 --> 00:37:40.880
+Hou rekening met deze mogelijkheid bij het instellen van het vastleggingsbeleid.
+
+00:37:41.080 --> 00:37:49.960
+Afhankelijk van de onderzoeksbehoefte kunt u een steekproef van goedgekeurde verpakkingsafbeeldingen bewaren, ruwe data opslaan tijdens producttesten of de vastlegging verhogen wanneer een nieuw defect zich voordoet.
+
+00:37:50.360 --> 00:37:52.580
+Modelontwikkeling vereist ook een weloverwogen steekproef.
+
+00:37:52.580 --> 00:38:01.600
+Een verzameling die voornamelijk bestaat uit overduidelijke afwijzingen kan ertoe leiden dat de trainings- en evaluatiewerkzaamheden onvoldoende rekening houden met normale variatie, grensgevallen en defecten die de huidige inspectiemethode niet herkent.
+
+00:38:02.020 --> 00:38:07.900
+Kwaliteitseisen stellen bepaalde grenzen voordat bandbreedte ter sprake komt, waar een goedgekeurde procedure specifiek bewijs vereist.
+
+00:38:08.100 --> 00:38:15.360
+Het overdrachtsontwerp moet dat bewijs in een geaccepteerde vorm en op een geaccepteerde locatie bewaren, in plaats van het te verwijderen om een verkeersdoel te halen.
+
+00:38:16.040 --> 00:38:17.740
+Bandbreedtebesparingen zijn meetbaar.
+
+00:38:17.740 --> 00:38:20.380
+Verloren vragen zijn gemakkelijker over het hoofd te zien.
+
+00:38:20.600 --> 00:38:28.920
+Ik zou een reductieregel alleen goedkeuren nadat de mensen die de data gebruiken hebben aangegeven wat ze nog kunnen onderzoeken en welk bewijs ze niet meer hebben wanneer er iets onverwachts gebeurt.
+
+00:38:29.260 --> 00:38:33.000
+Een opgeslagen meting moet nog steeds een duidelijke betekenis hebben voor de productie.
+
+00:38:33.140 --> 00:38:41.560
+Een inspectiewaarde die Azure bereikt zonder de bijbehorende productiecontext kan perfect leesbaar blijven, terwijl de ontvangende applicatie weinig informatie krijgt over het werk dat er daadwerkelijk mee wordt beschreven.
+
+00:38:41.560 --> 00:38:44.800
+Denk bijvoorbeeld aan een temperatuurmeting van de siel van onze verpakkingslijn.
+
+00:38:44.800 --> 00:38:52.880
+Voordat een engineer de meting kan interpreteren, moet het meetrecord de volgende informatie bevatten, het object, de meeteenheid, het tijdstip van de meting en of de bron de meting als geldig beschouwden.
+
+00:38:53.080 --> 00:38:55.260
+Alleen het getal laat te veel ruimte voor interpretatie.
+
+00:38:55.440 --> 00:39:04.200
+Een temperatuur die aan het verkeerde plafondstation is gekoppeld, kan een onderzoek naar apparatuur leiden die de betreffende pakketten nooit heeft aangeraakt, ook al is de waarde zelf foutloos overgedragen.
+
+00:39:04.440 --> 00:39:06.280
+Geef het object een stabiele identiteit.
+
+00:39:06.520 --> 00:39:14.480
+Lokale controlernamen en onderhoudslabels kunnen nuttig blijven, maar de ontvangende systemen hebben een overeengekomen koppeling nodig die de verschillende fysieke resources in de fabriek van elkaar onderscheidt.
+
+00:39:14.480 --> 00:39:16.560
+Eenheden vereisen dezelfde zorgvuldigheid.
+
+00:39:16.760 --> 00:39:25.060
+Als de ene bron graden Celsius rapporteert en de andere een geschaald geheel getal gebruikt, heeft de ontvangende applicatie de opgegeven eenheid- en conversieregel nodig voordat de waarden worden vergeleken.
+
+00:39:25.220 --> 00:39:27.800
+Een tijdstempel moet ook een gedefinieerde betekenis hebben.
+
+00:39:27.800 --> 00:39:36.680
+Registreer voor een machine-meting of deze het meetmoment of een andere gebeurtenis beschrijft, zodat downstream applicaties de waarden kunnen koppelen aan de productieactiviteit die op dat moment plaatsvindt.
+
+00:39:36.780 --> 00:39:38.740
+De kwaliteitsstatus hoort bij die meting.
+
+00:39:38.920 --> 00:39:46.860
+Een waarde die is opgeslagen van een eerdere meting omdat de bron geen nieuwe meting kon verkrijgen, mag niet zomaar in een analyse worden opgenomen alsof deze de huidige procesconditie beschrijft.
+
+00:39:46.860 --> 00:39:48.780
+Koppel de meting nu aan de werkzaamheden.
+
+00:39:49.000 --> 00:40:00.640
+Het Enterprise Resource Planning Systeem, ofwel ERP, levert bedrijfscontexten zoals productieorders en materiaalbehoeften, terwijl het Manufacturing Execution System, ofwel MES, uitvoeringscontexten vanuit de werkvloer levert.
+
+00:40:00.880 --> 00:40:03.660
+Deze systemen beschrijven verschillende onderdelen van de productie.
+
+00:40:03.840 --> 00:40:12.580
+Uw integratie moet vaststellen welke records elk contextonderdeel leveren, in plaats van te laten bepalen wat een gebeurtenis betekent voor de ontvangende applicatie door het systeem dat als eerste reageert.
+
+00:40:12.580 --> 00:40:15.680
+Onze zegelmeting kan bijvoorbeeld bij een specifieke order horen.
+
+00:40:15.680 --> 00:40:22.200
+Die order identificeert het te produceren product, terwijl het uitvoeringsrecord de bewerking en de betrokken resources identificeert toen de meting plaatsvond.
+
+00:40:22.400 --> 00:40:26.440
+Dit geeft de engineering-afdeling een manier om de meting te interpreteren in relatie tot die werkzaamheden.
+
+00:40:26.900 --> 00:40:29.040
+Omschakelingen leggen zwakke koppelingen snel bloot.
+
+00:40:29.220 --> 00:40:37.060
+Als een applicatie de order koppelt die op dat moment actief is wanneer een meting wordt verwerkt, kan een vertraagd record van de voorriggeran de identiteit van de volgende order overnemen.
+
+00:40:37.280 --> 00:40:39.880
+Hou de koppeling daarom gekoppeld aan de productiegebeurtenis.
+
+00:40:39.880 --> 00:40:45.260
+Wanneer context afzonderlijk binnenkomt, heeft het systeem een betrouwbare manier nodig om de gebeurtenis te koppelen aan het bijbehorende uitvoeringsrecord
+
+00:40:45.260 --> 00:40:48.140
+en om onopgelost overeenkomsten te signaleren in plaats van ze stilletjes te verzinnen.
+
+00:40:48.340 --> 00:40:51.320
+Lokale en cloud-applicaties hebben compatibele definities nodig.
+
+00:40:51.560 --> 00:40:58.400
+Als de fabriek een order als voltooid beschouwt zodra de verpakking klaar is, maar een cloudberekening ervan uitgaat dat voltooiing ook een kwaliteitscontrole omvat,
+
+00:40:58.540 --> 00:41:02.240
+kan dezelfde status twee verschillende beslissingen ondersteunen zonder dat iemand het merkt.
+
+00:41:02.480 --> 00:41:04.800
+Leg deze definities vast in het datacontract.
+
+00:41:04.800 --> 00:41:10.920
+Dat is de overeenkomst die beschrijft wat elk record betekent, inclusief hoe product-, proces- en resource-identificaties zich tot elkaar verhouden
+
+00:41:10.920 --> 00:41:13.680
+en hoe wijzigingen in die definities de applicaties bereiken die ze gebruiken.
+
+00:41:13.680 --> 00:41:15.680
+Een vervangende machine maakt dit praktisch.
+
+00:41:15.860 --> 00:41:19.140
+De nieuwe apparatuur kan dezelfde werkplek innemen en hetzelfde product produceren,
+
+00:41:19.280 --> 00:41:24.320
+maar engineers moeten nog steeds onderscheid kunnen maken tussen metingen van de oude resource bij het vergelijken van prestaties over de vervangingsdatum.
+
+00:41:24.520 --> 00:41:27.080
+Sommige relaties passen in gewone referentietabellen.
+
+00:41:27.080 --> 00:41:30.120
+Als u elk evenement alleen hoeft te koppelen aan een asset en een order,
+
+00:41:30.260 --> 00:41:34.400
+kan een onderhouden mapping het probleem oplossen zonder een nieuw modelleringsplatform te introduceren.
+
+00:41:34.560 --> 00:41:37.340
+Meer samenhangende vragen kunnen een kennisgrafiek rechtvaardigen.
+
+00:41:37.600 --> 00:41:41.920
+Deze modelleert relaties expliciet, zodat een applicatie een order kan volgen naar het vereiste proces
+
+00:41:41.920 --> 00:41:46.580
+en vervolgens kan identificeren welke resources dat proces voor het gespecificeerde product kunnen uitvoeren.
+
+00:41:46.820 --> 00:41:51.300
+Een digitale tweeling kan context organiseren rond gemodelleerde assets en processen.
+
+00:41:51.300 --> 00:41:55.440
+De bruikbaarheid ervan hangt af van de relaties en de status die uw team onderhoudt,
+
+00:41:55.520 --> 00:42:00.180
+dus kies voor deze aanpak wanneer de vragen erom vragen en niet omdat het label industrieel klinkt.
+
+00:42:00.260 --> 00:42:03.360
+Geen van beide benaderingen levert automatisch het fabrieksmodel op.
+
+00:42:03.720 --> 00:42:06.880
+Productieteams moeten nog steeds definiëren wat elke relatie betekent,
+
+00:42:06.880 --> 00:42:12.280
+welke bron deze onderhoudt en hoe applicaties herkennen dat een relatie is gewijzigd sinds een eerdere productie run.
+
+00:42:12.440 --> 00:42:15.920
+Plaatsing omvat nu de verantwoordelijkheid voor de betekenis in de productieomgeving.
+
+00:42:16.100 --> 00:42:20.180
+Een lokale service en een Azure-applicatie kunnen verschillende kopieën van dezelfde records verwerken,
+
+00:42:20.360 --> 00:42:25.380
+maar ze hebben voldoende gedeelde context nodig om tot compatibele interpretaties te komen van de productie die die records beschrijven.
+
+00:42:25.540 --> 00:42:28.160
+Die context definieert ook wat elke ontvanger kan leren.
+
+00:42:28.420 --> 00:42:31.460
+Zodra records het gedrag van apparatuur koppelen aan producten en orders,
+
+00:42:31.460 --> 00:42:36.640
+is de volgende ontwerpvraag welke systemen die gekoppelde informatie moeten ontvangen en waar de vertrouwensgrens zich bevindt.
+
+00:42:36.740 --> 00:42:40.420
+Gekoppelde productie records moeten worden beschermd, ongeacht waar de workload wordt uitgevoerd.
+
+00:42:40.580 --> 00:42:43.640
+Het verplaatsen van een applicatie binnen de fabriek verandert de blootstelling ervan,
+
+00:42:43.840 --> 00:42:47.620
+maar u moet nog steeds controleren welke systemen er toegang toe hebben en wat die systemen kunnen doen.
+
+00:42:48.620 --> 00:42:52.520
+Informatietechnologie IT beheert vaak bedrijfsapplicaties en toegang tot de onderneming.
+
+00:42:52.520 --> 00:42:57.560
+Operationele technologie OT beheert systemen waarvan het gedrag de fysieke productie beïnvloedt,
+
+00:42:57.600 --> 00:43:01.820
+dus een beveiligingswijziging kan de beschikbaarheid van apparatuur en de toegang tot informatie beïnvloeden.
+
+00:43:02.020 --> 00:43:04.600
+Herstel brengt andere uitdagingen met zich mee voor deze teams.
+
+00:43:04.800 --> 00:43:07.660
+Het herstellen van een werkstation voor zakelijk gebruik kan een standaardprocedure volgen,
+
+00:43:07.800 --> 00:43:11.300
+terwijl het herstellen van een productiecomputer mogelijk de betrokkenheid van de leverancier en controles vereist
+
+00:43:11.300 --> 00:43:13.140
+voordat de aangesloten apparatuur weer kan functioneren.
+
+00:43:13.320 --> 00:43:15.800
+Dit verschil moet bepalend zijn voor het beveiligingsontwerp.
+
+00:43:15.800 --> 00:43:19.340
+Voordat u een scanner, agent of netwerkbeperking in de buurt van de productieomgeving plaatst,
+
+00:43:19.340 --> 00:43:22.380
+moet u afspreken hoe u het effect ervan op de ondersteunde apparatuur zult beoordelen
+
+00:43:22.380 --> 00:43:24.380
+en goedkeuring verkrijgen van de verantwoordelijke engineers.
+
+00:43:24.640 --> 00:43:27.640
+Begin met netwerkzones en de toegestane communicatie daartussen.
+
+00:43:27.880 --> 00:43:31.340
+In onze verpakkingsfabriek mag een analyse-service die inspectiegegevens verzamelt
+
+00:43:31.340 --> 00:43:33.200
+geen onbeperkte toegang tot apparatuur krijgen,
+
+00:43:33.460 --> 00:43:36.860
+simpelweg omdat beide services verbonden zijn met dezelfde lokale infrastructuur.
+
+00:43:37.080 --> 00:43:38.880
+Geef elke verbinding een duidelijk doel.
+
+00:43:39.060 --> 00:43:41.460
+Beschrijf welke applicatie de verbinding initieert,
+
+00:43:41.460 --> 00:43:44.260
+welke bestemming deze ontvangt en welk verkeer is toegestaan.
+
+00:43:44.540 --> 00:43:48.120
+Configureer vervolgens de netwerkkontroles om die specifieke route af te dwingen
+
+00:43:48.120 --> 00:43:49.720
+in plaats van brede bereikbaarheid.
+
+00:43:50.080 --> 00:43:53.400
+Een grensservice kan de verzameling scheiden van de externe levering.
+
+00:43:53.600 --> 00:43:56.820
+Een goedgekeurde tussenpersoon in een gedemilitariseerde industriele zone,
+
+00:43:57.040 --> 00:44:00.040
+bijvoorbeeld, kan via een netwerksegment tussen beveiligde omgevingen
+
+00:44:00.040 --> 00:44:02.800
+geselecteerde gegevens uitwisselen zonder externe applicaties
+
+00:44:02.800 --> 00:44:04.740
+direct de toegang te geven tot productieapparatuur.
+
+00:44:04.920 --> 00:44:06.780
+Ook de tussenpersoon heeft bescherming nodig.
+
+00:44:07.000 --> 00:44:09.760
+De toegestane verbindingen moeten overeenkomen met de toegewezen taak,
+
+00:44:09.760 --> 00:44:12.380
+omdat een server die omgevingen met brede toegang overbrugt,
+
+00:44:12.440 --> 00:44:15.220
+een omweg kan vormen om de scheiding die u wilde creëren te omzeilen.
+
+00:44:15.880 --> 00:44:18.080
+Applicatierechten moeten eveneens strikt beperkt zijn.
+
+00:44:18.300 --> 00:44:21.380
+Geef de service voor het doorsturen van bewijsmateriaal een eigen identiteit
+
+00:44:21.380 --> 00:44:23.840
+en alleen de toegang die nodig is om goedgekeurde records te lezen
+
+00:44:23.840 --> 00:44:25.700
+en deze naar de toegewezen bestemming te verzenden,
+
+00:44:25.900 --> 00:44:28.080
+zonder toestemming om apparatuurinstellingen te wijzigen.
+
+00:44:28.380 --> 00:44:31.000
+Gescheiden identiteiten maken onderzoek nauwkeuriger.
+
+00:44:31.240 --> 00:44:33.680
+Als meerdere applicaties één krachtig account delen,
+
+00:44:33.720 --> 00:44:37.120
+vertelt een onverwachte verbinding u minder over welke workload deze heeft geïnitieerd
+
+00:44:37.120 --> 00:44:39.860
+en het beperken van dat account kan niet gerelateerde services verstoren.
+
+00:44:40.060 --> 00:44:42.360
+Uitgaande verbindingen kunnen de blootstelling verminderen.
+
+00:44:42.360 --> 00:44:46.620
+Een plantservice die de levering naar Azure initieert, kan een extern bereikbare listener vermijden,
+
+00:44:46.780 --> 00:44:50.960
+maar de verbinding transporteert nog steeds informatie en ontvangt reacties die de juiste controles vereisen.
+
+00:44:51.120 --> 00:44:53.180
+Uitgaand betekent niet automatisch veilig.
+
+00:44:53.580 --> 00:44:57.840
+Gecompromitteerde software kan een toegestaan externe verbinding gebruiken om productieinformatie elders te verzenden.
+
+00:44:58.020 --> 00:45:02.600
+Beperk daarom bestemmingen waar mogelijk en onderzoek wat elke toegestaan stroom over de grens kan transporteren.
+
+00:45:02.600 --> 00:45:04.320
+Controleer ook de ontvangende kant.
+
+00:45:04.320 --> 00:45:09.720
+De applicatie moet de identiteit van de bestemming verifiëren via correct geconfigureerde certifica ad validatie
+
+00:45:09.720 --> 00:45:13.960
+in plaats van elk eindpunt te accepteren dat antwoord op een verwacht adres of een bekende naam presenteert.
+
+00:45:14.160 --> 00:45:18.540
+Lokale apparatuur heeft fysieke kwetsbaarheden die in discussies over cloud-architectuur vaak over het hoofd worden gezien.
+
+00:45:18.680 --> 00:45:22.380
+Een computer naast de productielijn kan toegankelijke poorten of verwijderbare opslagmedia hebben.
+
+00:45:22.540 --> 00:45:26.760
+Toegang tot de serverkast en onderhoudsprocedures horen daarom thuis in de beveiligingsbeoordeling van de workload.
+
+00:45:26.980 --> 00:45:29.500
+Beperk de toegang zonder geautoriseerd onderhoud te blokkeren.
+
+00:45:29.700 --> 00:45:33.780
+Bepaal wie servicetools mag aansluiten, welke media ze mogen gebruiken en hoe deze acties worden vastgelegd
+
+00:45:33.780 --> 00:45:37.460
+op basis van de ondersteuningsbehoeften van de apparatuur en de goedgekeurde procedures van de fabriek.
+
+00:45:37.540 --> 00:45:39.940
+Geheimen moeten op een gedefinieerde manier worden opgeslagen.
+
+00:45:40.180 --> 00:45:44.740
+Wachtwoorden, toegangstokens en privésleutels van certificaten mogen niet in platte tekstconfiguratie bestanden,
+
+00:45:45.000 --> 00:45:49.620
+gekopieerde installatiemappen of gedeelde onderhoudsnotices staan die toegang verlenen aan anderen dan de gebruiker.
+
+00:45:49.780 --> 00:45:53.120
+Kies voor beveiliging die het geïmplementeerde platform daadwerkelijk ondersteunt.
+
+00:45:53.120 --> 00:45:57.300
+Gebruik waar mogelijk beperkte opslag van geheimen en passende hardware-matige beveiliging,
+
+00:45:57.560 --> 00:46:02.780
+terwijl u beperkt welke processen en beheerders de aan elke workload toegewezen referenties kunnen ophalen of gebruiken.
+
+00:46:03.200 --> 00:46:05.160
+Softwarelevering vormt een extra toegangspunt.
+
+00:46:05.340 --> 00:46:08.480
+Een legitiem implementatie-account kan een gecompromitteerd pakket installeren.
+
+00:46:08.660 --> 00:46:13.820
+Controleer daarom waar applicatie-images en updates vandaan komen en verifieer hun herkomst voordat ze de productie-infrastructuur bereiken.
+
+00:46:14.020 --> 00:46:16.060
+Hou bij welke componenten u implementeert.
+
+00:46:16.260 --> 00:46:20.320
+Bekende versies, een software-bill of materials en een inventaris van de meegeleverde componenten
+
+00:46:20.320 --> 00:46:24.780
+helpen het team te bepalen of een gemelde kwetsbaarheid de daadwerkelijk draaiende workload in de fabriek beïnvloedt.
+
+00:46:25.560 --> 00:46:27.620
+Beveiligingsmaatregelen vereisen een operationele test.
+
+00:46:27.820 --> 00:46:31.060
+Bevestig dat toegestaan werk nog steeds succesvol is en verboden toegang mislukt,
+
+00:46:31.180 --> 00:46:33.700
+zonder ingrijpende tests uit te voeren op actieve apparatuur,
+
+00:46:33.880 --> 00:46:36.620
+tenzij het verantwoordelijke team de methode en voorwaarde heeft goedgekeurd.
+
+00:46:36.780 --> 00:46:39.260
+Er is één toegangsvoorwaarde die het waard is om apart te behandelen.
+
+00:46:39.420 --> 00:46:42.040
+Controles die werken zolang alle ondersteunende services bereikbaar blijven,
+
+00:46:42.200 --> 00:46:44.080
+kunnen zich anders gedragen tijdens een onderbreking van de verbinding.
+
+00:46:44.320 --> 00:46:46.680
+Dit betekent dat de fabriek ook een goedgekeurde manier nodig heeft
+
+00:46:46.680 --> 00:46:49.000
+om de toegang te beschermen wanneer die services niet bereikbaar zijn.
+
+00:46:49.140 --> 00:46:51.420
+Toegang zonder verbinding begint met twee afzonderlijke vragen,
+
+00:46:51.560 --> 00:46:54.000
+wie mag een persoon autoriseren om te werken en wat maakt het mogelijk
+
+00:46:54.000 --> 00:46:55.920
+dat de ene applicatie met de andere communiceert
+
+00:46:55.920 --> 00:46:58.820
+wanneer de normale identiteitsservices niet bereikbaar zijn van buiten de fabriek.
+
+00:46:59.420 --> 00:47:01.580
+Deze toegangspaden vereisen afzonderlijke ontwerpen.
+
+00:47:01.760 --> 00:47:04.680
+Een operator heeft mogelijk toestemming nodig om een kwaliteitsblokkering te bevestigen,
+
+00:47:04.880 --> 00:47:06.580
+terwijl een achtergrondservice toestemming nodig heeft
+
+00:47:06.580 --> 00:47:09.720
+om bewijsmateriaal te schrijven zonder de sessie of het account van die operator te gebruiken.
+
+00:47:09.920 --> 00:47:12.220
+Begin met de machtigingen die nodig zijn tijdens een storing.
+
+00:47:12.220 --> 00:47:17.200
+Geef elke toegestane taak een toegangsmethode die werkt gedurende de overeengekomen periode zonder verbinding,
+
+00:47:17.360 --> 00:47:20.580
+terwijl wijzigingen in machtigingen onder de controle blijven van een bevoegde instantie.
+
+00:47:20.800 --> 00:47:23.620
+Opgeslagen machtigingen brengen een specifieke afweging met zich mee.
+
+00:47:23.800 --> 00:47:27.180
+Ze stellen een lokale applicatie in staat om een eerdere autorisatiebeslissing te gebruiken,
+
+00:47:27.300 --> 00:47:30.360
+maar die applicatie komt er mogelijk niet achter dat iemands toegang inmiddels is ingetrokken
+
+00:47:30.360 --> 00:47:31.640
+zolang de verbinding niet beschikbaar is.
+
+00:47:31.860 --> 00:47:34.140
+Stel een maximale geldigheidsduur in voor die beslissing.
+
+00:47:34.280 --> 00:47:37.300
+De beveiligingsverantwoordelijke en de productieverantwoordelijke moeten overeenkomen
+
+00:47:37.300 --> 00:47:39.420
+hoe lang opgeslagen machtigingen acceptabel blijven,
+
+00:47:39.420 --> 00:47:42.120
+welke taken ze dekken en welke acties een nieuwe autorisatie vereisen.
+
+00:47:42.280 --> 00:47:44.200
+Erken de intrekkingskloof expliciet.
+
+00:47:44.360 --> 00:47:46.400
+Als onmiddellijke intrekking van toegang een vereiste is,
+
+00:47:46.580 --> 00:47:49.680
+heeft de fabriek een goedgekeurde lokale methode nodig om die persoon te blokkeren
+
+00:47:49.680 --> 00:47:52.740
+in plaats van volledig afhankelijk te zijn van een onbereikbare centrale service.
+
+00:47:52.940 --> 00:47:55.200
+Toegang tot machines volgt een andere tijdspanne.
+
+00:47:55.400 --> 00:47:58.640
+Een service kan records blijven uitwisselen totdat het certificaat verloopt
+
+00:47:58.640 --> 00:48:00.400
+of een vereist token moet worden vernieuwd,
+
+00:48:00.460 --> 00:48:03.420
+zelfs als niemand de applicatie of de lokale configuratie heeft gewijzigd.
+
+00:48:04.060 --> 00:48:06.880
+De vervaldatum wordt niet gepauzeerd wanneer de verbinding wegvalt.
+
+00:48:06.880 --> 00:48:11.220
+Controleer de resterende geldigheidsduur van de referenties ten opzichte van de ondersteunde uitvalduur,
+
+00:48:11.400 --> 00:48:13.640
+inclusief of vernieuwing een externe identiteitsprovider,
+
+00:48:13.800 --> 00:48:16.840
+certificeringsinstantie of een andere service buiten de locatie vereist.
+
+00:48:17.660 --> 00:48:19.860
+Certificaatcontroles vereisen aandacht na de vervaldatum.
+
+00:48:20.080 --> 00:48:24.060
+Afhankelijk van de implementatie kan validatie ook toegang tot intrekkingsinformatie vereisen.
+
+00:48:24.300 --> 00:48:26.460
+Stel daarom vast hoe de geïmplementeerde software zich gedraagt
+
+00:48:26.460 --> 00:48:29.060
+wanneer die informatie niet kan worden vernieuwd tijdens een onderbreking van de verbinding.
+
+00:48:29.300 --> 00:48:31.520
+Los dit probleem niet op door validatie uit te schakelen.
+
+00:48:31.740 --> 00:48:33.600
+Kies een goedgekeurd validatie- en vernieuwingsontwerp
+
+00:48:33.600 --> 00:48:36.300
+voor het vereiste onderhoudsvenster en test de daadwerkelijke applicaties,
+
+00:48:36.480 --> 00:48:39.300
+omdat verschillende clients een controle op onbeschikbaarheid anders kunnen verwerken.
+
+00:48:39.440 --> 00:48:42.260
+Ook voor het roteren van inloggegevens is een overlappingsplan nodig.
+
+00:48:42.460 --> 00:48:44.820
+Als een vervangende inloggegeven één applicatie bereikt,
+
+00:48:44.980 --> 00:48:47.460
+maar niet de lokale tegenhanger voor de onderbreking van de verbinding,
+
+00:48:47.620 --> 00:48:50.440
+kunnen beide applicaties blijven functioneren terwijl hun verbinding mislukt,
+
+00:48:50.520 --> 00:48:51.980
+omdat ze elkaar niet langer accepteren.
+
+00:48:52.160 --> 00:48:54.900
+Test de vernieuwingsgrenzen, niet alleen de gewone toegang.
+
+00:48:55.100 --> 00:48:58.820
+Doorloop in een gecontroleerde omgeving de situaties waarin inloggegevens verlopen
+
+00:48:58.820 --> 00:49:02.140
+of machtigingen moeten worden vernieuwd en controleer vervolgens of elke workload
+
+00:49:02.140 --> 00:49:05.240
+de goedgekeurde toegangsregels volgt zonder onverwachte uitzonderingen.
+
+00:49:05.420 --> 00:49:07.740
+Noodtoegang hoort buiten het reguliere inlogpad.
+
+00:49:07.920 --> 00:49:11.760
+Een gecontroleerd lokaal noodaccount kan nauwkeurig gedefinieerde hersteltaken ondersteunen
+
+00:49:11.760 --> 00:49:14.520
+wanneer normale toegang mislukt, met goedkeuringsregels en beperkingen
+
+00:49:14.520 --> 00:49:16.580
+die zijn vastgesteld voordat iemand het account hoeft te gebruiken.
+
+00:49:16.760 --> 00:49:18.560
+Hou dat account buiten het dagelijkse werk,
+
+00:49:18.820 --> 00:49:20.060
+bescherm de inloggegevens,
+
+00:49:20.300 --> 00:49:23.580
+beperk wat het kan wijzigen en registreer wie het gebruik heeft geautoriseerd
+
+00:49:23.580 --> 00:49:27.420
+en wie de acties heeft uitgevoerd, zelfs als het account zelf niet individueel is benoemd.
+
+00:49:28.820 --> 00:49:30.020
+De storing overleven
+
+00:49:30.020 --> 00:49:32.480
+Registreer geslaagde en mislukte toegangspogingen,
+
+00:49:32.740 --> 00:49:35.840
+noodacties en wijzigingen in machtigingen lokaal met beveiligde opslag
+
+00:49:35.840 --> 00:49:39.400
+en voldoende tijdsinformatie om een latere controle van de reeks mogelijk te maken.
+
+00:49:39.620 --> 00:49:43.200
+Herverbinding moet een reconciliatie in gang zetten, geen stille opschoning.
+
+00:49:43.520 --> 00:49:46.700
+Draag de bewaarde auditlogboeken over via de goedgekeurde route,
+
+00:49:47.000 --> 00:49:50.060
+controleer de noodtoegang en vervang blootgestolde noodgegevens
+
+00:49:50.060 --> 00:49:53.360
+volgens de procedure voordat u dat toegangspad weer als gereed beschouwt.
+
+00:49:53.500 --> 00:49:56.580
+De locatie van de toegang heeft ook invloed op de gegevensopslag.
+
+00:49:56.580 --> 00:49:59.500
+Een database binnen de fabriek bepaalt niet waar de inhoud naartoe kan gaan
+
+00:49:59.500 --> 00:50:02.920
+als beheerders diagnostische bestanden exporteren, ondersteuningstools gebruiken,
+
+00:50:03.120 --> 00:50:05.940
+blogboeken uploaden of backup services records elders kopiëren.
+
+00:50:06.140 --> 00:50:08.820
+Volg de informatie tijdens deze ondersteuningsactiviteiten.
+
+00:50:09.200 --> 00:50:12.600
+Identificeer welke records de locatie mogen verlaten waar elke kopie wordt verwerkt
+
+00:50:12.600 --> 00:50:15.720
+en bewaard en welke contractuele of wettelijke beperkingen van toepassing zijn
+
+00:50:15.720 --> 00:50:17.060
+op de personen die er toegang toe hebben.
+
+00:50:17.360 --> 00:50:19.520
+Bewaarregels moeten ook secundaire kopieën omvatten.
+
+00:50:19.660 --> 00:50:22.020
+Een productierecord dat is verwijderd volgens een goedgekeurd beleid
+
+00:50:22.020 --> 00:50:24.620
+kan nog steeds bestaan in een ondersteuningsbestand of diagnostisch archief.
+
+00:50:24.620 --> 00:50:27.060
+Daarom hebben deze locaties hun eigen gedocumenteerde regels
+
+00:50:27.060 --> 00:50:28.340
+voor verwerking en verwijdering nodig.
+
+00:50:28.580 --> 00:50:31.120
+Ondersteuning op afstand verdient een afgebakend toegangsvenster.
+
+00:50:31.340 --> 00:50:34.300
+Geef de bevoegde persoon toegang tot de systemen die nodig zijn voor de taak,
+
+00:50:34.480 --> 00:50:36.820
+registreer de activiteit en sluit die toegang daarna weer af,
+
+00:50:36.960 --> 00:50:39.620
+in plaats van een permanente toegangsweg open te laten voor het gemak.
+
+00:50:39.780 --> 00:50:41.920
+Neem deze beslissingen op in de werkprocedure.
+
+00:50:42.120 --> 00:50:44.560
+De volgende ploeg heeft een werkbare toegangsmethode nodig,
+
+00:50:44.780 --> 00:50:47.720
+terwijl de persoon die verantwoordelijk is voor de beveiliging bewijs nodig heeft
+
+00:50:47.720 --> 00:50:50.220
+dat offlineproductie niet stilletjes een uitzondering is geworden
+
+00:50:50.220 --> 00:50:51.720
+op elke normale toegangsgrens.
+
+00:50:51.880 --> 00:50:55.660
+Een toegangsprocedure vereist nog steeds iemand die beschikbaar is om deze uit te voeren.
+
+00:50:55.860 --> 00:50:59.760
+Om twee uur heeft onze hypothetische verpakkingsfabriek een ondersteuningsregeling nodig
+
+00:50:59.760 --> 00:51:03.180
+die de persoon naast de apparatuur verbindt met iemand die bevoegd en uitgerust is
+
+00:51:03.180 --> 00:51:04.300
+om de storing op te lossen.
+
+00:51:04.480 --> 00:51:07.340
+Begin met het toewijzen van het eigenaarschap aan de fysieke computer.
+
+00:51:07.600 --> 00:51:10.000
+Iemand moet verantwoordelijk zijn voor de stroomvoorziening, koeling,
+
+00:51:10.260 --> 00:51:14.060
+opslag en reserveonderdelen, inclusief het praktische werk van het vinden van een defecte unit
+
+00:51:14.060 --> 00:51:15.600
+en het regelen van toegang tot de behuizing.
+
+00:51:15.860 --> 00:51:18.880
+Wijs het besturingssysteem en de applicatie waar nodig afzonderlijk toe.
+
+00:51:18.880 --> 00:51:22.780
+Het team dat een schijf vervangt, weet mogelijk niet of de inspectie software correct opnieuw
+
+00:51:22.780 --> 00:51:23.400
+kan opstarten.
+
+00:51:23.620 --> 00:51:26.980
+Daarom is een expliciete acceptatiecontrole nodig bij de overdracht tussen deze teams.
+
+00:51:27.200 --> 00:51:29.520
+Ook de impact op de productie vereist een verantwoordelijke.
+
+00:51:29.680 --> 00:51:33.060
+Een support engineer kan bevestigen dat een service weer reageert, maar de aangewezen
+
+00:51:33.060 --> 00:51:36.440
+productieverantwoordelijke beslist of het herstelde gedrag de productielijn in staat stelt
+
+00:51:36.440 --> 00:51:37.640
+het betreffende werk te hervatten.
+
+00:51:37.820 --> 00:51:41.100
+Stel het escalatiepad op rond beslissingen, niet alleen rond telefoonnummers.
+
+00:51:41.280 --> 00:51:43.960
+De dienstdoende medewerker moet weten met wie hij, zij als eerste contact moet opnemen,
+
+00:51:44.140 --> 00:51:47.040
+hoe langer op een reactie moet worden gewacht en wie het overneemt als die contactpersoon niet reageert.
+
+00:51:47.040 --> 00:51:50.160
+Vermijd het contact opnemen met de leverancier als laatste instructie.
+
+00:51:50.360 --> 00:51:54.860
+Controleer of de support overeenkomst de bedrijfshuren dekt, welke informatie de leverancier nodig
+
+00:51:54.860 --> 00:51:58.380
+heeft en of er iemand op locatie aanwezig moet zijn voordat de diagnose kan worden gesteld.
+
+00:51:58.560 --> 00:52:01.460
+Een reservecomputer is alleen nuttig als deze klaar is voor gebruik.
+
+00:52:01.620 --> 00:52:04.920
+De aansluitingen, ondersteunde software en configuratie moeten overeenkomen met de
+
+00:52:04.920 --> 00:52:08.700
+beoogde vervangingsrol, met een gedocumenteerde methode voor het herstellen van de fabriekspecifieke
+
+00:52:08.700 --> 00:52:10.960
+instellingen die geen deel uitmaken van een standaardinstallatie.
+
+00:52:11.180 --> 00:52:13.240
+Controleer waar die reservecomputer zich bevindt.
+
+00:52:13.240 --> 00:52:16.300
+Een vervanging in een ander gebouw achter een afgesloten winkelbalie voldoet niet aan
+
+00:52:16.300 --> 00:52:19.780
+dezelfde herstelverwachtingen als een voorbereide unit die de geautoriseerde onderhoudstechnieken
+
+00:52:19.780 --> 00:52:21.020
+tijdens de nachtdienst kan bereiken.
+
+00:52:21.780 --> 00:52:23.840
+Vervangingswerkzaamheden moeten ook duidelijk worden afgebakend.
+
+00:52:24.160 --> 00:52:27.980
+Specificeer welke taken getraind personeel ter plaatse kan uitvoeren en welke een specialist
+
+00:52:27.980 --> 00:52:31.560
+vereisen, zodat niemand tijdens een storing ontdekt dat het vervangen van de unit vaardigheden
+
+00:52:31.560 --> 00:52:33.600
+vereist die pas de volgende ochtend beschikbaar zijn.
+
+00:52:33.840 --> 00:52:37.560
+Ondersteuning op afstand vereist een lokale partner wanneer fysieke controles nodig zijn.
+
+00:52:37.560 --> 00:52:41.180
+Spreek af wie de juiste kast kan identificeren, een indicator kan aflezen of een kabel kan
+
+00:52:41.180 --> 00:52:44.540
+controleren volgens de goedgekeurde procedures van de locatie, zonder een operator te vragen
+
+00:52:44.540 --> 00:52:46.260
+om bekende elektrische werkzaamheden uit te voeren.
+
+00:52:46.480 --> 00:52:49.120
+Regel toegang tot de locatie voordat de storing zich voordoet.
+
+00:52:49.280 --> 00:52:52.800
+Een externe technicus heeft mogelijk begeleiding, een introductie of toestemming nodig om een
+
+00:52:52.800 --> 00:52:56.840
+beperkt productiegebied te betreden en deze afspraken kunnen bepalen wanneer de reparatiewerkzaamheden
+
+00:52:56.840 --> 00:52:57.620
+daadwerkelijk beginnen.
+
+00:52:57.820 --> 00:53:01.520
+Patchvensters vereisen overeenstemming met de productieafdeling in plaats van een handig tijdslot
+
+00:53:01.520 --> 00:53:02.100
+op de kalender.
+
+00:53:02.100 --> 00:53:05.900
+Het onderhoudsplan moet de onderbroken werkzaamheden, de benodigde personen voor het werk en de
+
+00:53:05.900 --> 00:53:08.640
+controles die moeten worden doorstaan voordat het venster sluit, specificeren.
+
+00:53:08.840 --> 00:53:11.480
+Geef voldoende tijd om een mislukte wijziging omgedaan te maken.
+
+00:53:11.720 --> 00:53:15.540
+Als een update een applicatie verstort, heeft het team een goedgekeurde herstelprocedure nodig
+
+00:53:15.540 --> 00:53:19.000
+en voldoende tijd om deze te volgen voordat de productie de apparatuur terugverwacht.
+
+00:53:19.220 --> 00:53:21.880
+Lokale statusinformatie moet deze mensen ondersteunen.
+
+00:53:22.080 --> 00:53:24.840
+Wanneer cloud monitoring niet bereikbaar is, moet de locatie nog steeds een manier hebben
+
+00:53:24.840 --> 00:53:28.360
+om de service status, de belasting van de resources en recente storingen te controleren via een
+
+00:53:28.360 --> 00:53:29.860
+interface die binnen de fabriek beschikbaar is.
+
+00:53:29.860 --> 00:53:32.920
+Zorg ervoor dat deze signalen bruikbaar zijn voor de eerste hulpverlener.
+
+00:53:33.140 --> 00:53:36.280
+Applicatie gestopt en applicatie draait maar produceert geen nieuwe resultaten.
+
+00:53:36.420 --> 00:53:39.720
+Beschrijven verschillende situaties, dus een simpele indicator voor een draaiend proces
+
+00:53:39.720 --> 00:53:42.120
+mag niet de enige maatstaf zijn om te bepalen of de service werkt.
+
+00:53:42.600 --> 00:53:44.160
+Statusberichten moeten een actie vereisen.
+
+00:53:44.400 --> 00:53:48.560
+Vertel de technicus welke observaties hij moet verzamelen en welke situaties escalatie vereisen,
+
+00:53:48.780 --> 00:53:52.380
+in plaats van een lange foutcode te presenteren die alleen de afwezige applicatieontwikkelaar
+
+00:53:52.380 --> 00:53:53.200
+kan interpreteren.
+
+00:53:53.320 --> 00:53:56.340
+Herstel instructies moeten ook voor een vermoeide lezer begrijpelijk zijn.
+
+00:53:56.340 --> 00:53:59.940
+Gebruik de namen en labels van de apparatuur die op de locatie aanwezig zijn, geef de
+
+00:53:59.940 --> 00:54:03.040
+toegestane acties in de juiste volgorde aan en vermeld waar de persoon moet stoppen als
+
+00:54:03.040 --> 00:54:04.240
+de verwachte reactie uitblijft.
+
+00:54:04.420 --> 00:54:07.100
+Laat een daadwerkelijk ploegenteam deze instructies uitproberen.
+
+00:54:07.220 --> 00:54:10.660
+Een gecontroleerde oefening kan ontbrekende tools, ontoegankelijke logboeken of een veronderstelde
+
+00:54:10.660 --> 00:54:13.180
+vaardigheid aan het licht brengen waarvan de auteur zich niet realiseerde dat de persoon
+
+00:54:13.180 --> 00:54:15.200
+die de procedure volgt deze nodig heeft om de taak te voltooien.
+
+00:54:15.400 --> 00:54:17.580
+Meet de herstelwerkzaamheden inclusief de wachttijd.
+
+00:54:17.580 --> 00:54:20.820
+Tijd besteedt aan het vinden van de juiste persoon of het verkrijgen van een kastsleutel
+
+00:54:20.820 --> 00:54:24.300
+hoort bij de operationele realiteit, ook al is dit niet terug te vinden in de herstarttijd
+
+00:54:24.300 --> 00:54:25.260
+van de applicatie zelf.
+
+00:54:25.480 --> 00:54:28.620
+Deze operationele inspanning moet worden meegenomen in de plaatsingsbeslissing.
+
+00:54:28.800 --> 00:54:32.240
+Voordat u de kosten van een lokale server vergelijkt met Azure, moet u rekening houden met de
+
+00:54:32.240 --> 00:54:35.920
+mensen, de ondersteuning en de benodigde apparatuur om die server gedurende de werkuren van de
+
+00:54:35.920 --> 00:54:37.140
+fabriek operationeel te houden.
+
+00:54:37.280 --> 00:54:39.980
+Een aanschafprijs geeft geen volledig beeld van de plaatsingskosten.
+
+00:54:40.220 --> 00:54:43.440
+Vergelijk de kosten voor het leveren van dezelfde goedgekeurde servers over een gemeenschappelijke
+
+00:54:43.440 --> 00:54:47.480
+periode, inclusief de werkzaamheden en capaciteit die elke optie nodig heeft om aan de productieverijsten
+
+00:54:47.480 --> 00:54:47.900
+te voldoen.
+
+00:54:48.080 --> 00:54:49.660
+Zorg voor een eerlijke vergelijking.
+
+00:54:49.900 --> 00:54:54.200
+Als het lokale voorstel herstelcapaciteit omvat, maar de Azure-schatting alleen normale
+
+00:54:54.200 --> 00:54:58.520
+verwerking, dan berekent u verschillende service-niveaus en noemt u het verschil een besparing.
+
+00:54:58.880 --> 00:55:02.860
+Spreid voor lokale computing de initiële investering over de verwachte levensduur.
+
+00:55:02.860 --> 00:55:06.180
+Neem de installatie en inbedrijfstelling mee in de berekening van de hardware en hou vervolgens
+
+00:55:06.180 --> 00:55:09.480
+rekening met stroom, koeling, supportcontracten en de benodigde reservecapaciteit volgens het
+
+00:55:09.480 --> 00:55:10.780
+goedgekeurde operationele ontwerp.
+
+00:55:10.780 --> 00:55:13.240
+Vernieuwingskosten verdienen ook een plaats in die berekening.
+
+00:55:13.400 --> 00:55:17.200
+Een servicevervanging kan applicatietesten, leverancierscontroles en migratiewerkzaamheden
+
+00:55:17.200 --> 00:55:20.200
+ontvatten, waardoor de uiteindelijke kosten verder rijken dan alleen het bestellen van
+
+00:55:20.200 --> 00:55:22.660
+een andere computer met ongeveer dezelfde verwerkingscapaciteit.
+
+00:55:22.860 --> 00:55:25.160
+Gedeelde infrastructuur compliceert de toewijzing.
+
+00:55:25.340 --> 00:55:27.960
+Als onze workload voor verpakkingsinspectie gebruik maakt van een bestaande fabriekserver,
+
+00:55:27.960 --> 00:55:30.660
+is het berekenen van de volledige serverkosten een overschatting van de werkelijke kosten,
+
+00:55:30.840 --> 00:55:33.260
+terwijl het beschouwen van het gebruik ervan als gratis het verbruik maskeert dat een eerdere
+
+00:55:33.260 --> 00:55:34.460
+uitbreiding noodzakelijk zou kunnen maken.
+
+00:55:34.460 --> 00:55:36.960
+Bereken zowel de directe als de lange termijn-effecten.
+
+00:55:37.080 --> 00:55:40.500
+Er is een verschil tussen het inpassen van een extra workload in de reservecapaciteit van
+
+00:55:40.500 --> 00:55:43.420
+vandaag en het verplichten van de fabriek om meer capaciteit aan te schaffen wanneer
+
+00:55:43.420 --> 00:55:45.320
+meerdere projecten de komende jaren samengroeien.
+
+00:55:45.480 --> 00:55:46.960
+Azure vereist dezelfde discipline.
+
+00:55:47.280 --> 00:55:51.000
+Schat de rekenkracht op basis van het daadwerkelijke uitvoeringspatroon en neem vervolgens opslag,
+
+00:55:51.000 --> 00:55:54.500
+data invoer en de beheerde services die de applicatie nodig heeft mee, gebruikmakend
+
+00:55:54.500 --> 00:55:58.080
+van de geselecteerde serviceniveaus en implementatieregio's in plaats van algemene aannames.
+
+00:55:58.080 --> 00:56:00.800
+Netwerkkosten zijn afhankelijk van de route en de service.
+
+00:56:01.100 --> 00:56:04.840
+Controleer de toepasselijke prijzen voor overdrachten tussen locaties en services, inclusief
+
+00:56:04.840 --> 00:56:08.060
+data die Azure verlaat en waarvoor kosten in rekening worden gebracht, in plaats van
+
+00:56:08.060 --> 00:56:10.560
+één tarief toe te passen op elke bike die de applicatie verwerkt.
+
+00:56:10.760 --> 00:56:13.960
+Opgeslagen data blijven geld kosten, ook nadat de verwerking is voltooid.
+
+00:56:13.960 --> 00:56:17.940
+Onze verpakkingsfabriek genereert mogelijk eenmalig inspectiebewijs, maar betaalt vervolgens
+
+00:56:17.940 --> 00:56:21.640
+om dit gedurende de goedgekeurde periode te bewaren, het op te halen tijdens onderzoeken en
+
+00:56:21.640 --> 00:56:23.820
+extra kopieën te bewaren die nodig zijn voor het herstelplan.
+
+00:56:24.040 --> 00:56:26.760
+Gebruik een representatieve productiecyclus voor de schatting.
+
+00:56:26.760 --> 00:56:30.860
+Een rustige inbedrijfstellingsweek is geen goede weergave van een jaar met producttesten,
+
+00:56:31.080 --> 00:56:35.240
+verhoogde productie en technische onderzoeken die tijdelijk de hoeveelheid data die de workload
+
+00:56:35.240 --> 00:56:36.860
+genereert en bewaart, beïnvloeden.
+
+00:56:37.120 --> 00:56:40.500
+De engineering tijd kan een kleine besparing op de infrastructuur te niet doen.
+
+00:56:40.500 --> 00:56:44.000
+Neem de inspanning mee die nodig is om de applicatie op elke locatie te bouwen, te
+
+00:56:44.000 --> 00:56:47.480
+testen, te implementeren en te onderhouden, vooral wanneer de keuze voor een bepaalde optie
+
+00:56:47.480 --> 00:56:49.980
+aangepaste componenten vereist die de andere optie niet nodig heeft.
+
+00:56:50.160 --> 00:56:52.440
+Tel dubbel werk mee waar dat daadwerkelijk voorkomt.
+
+00:56:52.560 --> 00:56:56.560
+Een hybride ontwerp kan zowel lokale apparatuur als cloud services vereisen met aparte
+
+00:56:56.560 --> 00:57:00.280
+test en operationele taken, dus het splitsen van de uitvoering leidt niet automatisch tot
+
+00:57:00.280 --> 00:57:01.780
+een nette verdeling van de totale kosten.
+
+00:57:01.980 --> 00:57:05.360
+De blootstelling aan downtime moet zorgvuldig worden behandeld in plaats van een dramatisch
+
+00:57:05.360 --> 00:57:05.660
+getal.
+
+00:57:05.660 --> 00:57:09.340
+Vraag de productie en financiële afdeling welke verliezen er optreden na een specifieke
+
+00:57:09.340 --> 00:57:12.960
+onderbreking en maak onderscheid tussen verloren productie die later kan worden teruggewonnen
+
+00:57:12.960 --> 00:57:15.560
+en afval of gemiste afspraken die leiden tot onherstelbare kosten.
+
+00:57:15.800 --> 00:57:17.700
+Hou de onzekerheid in die schatting zichtbaar.
+
+00:57:17.920 --> 00:57:21.580
+Als de waarschijnlijkheid van een onderbreking niet wordt ondersteund door bewijs, vergelijk dan
+
+00:57:21.580 --> 00:57:25.400
+verschillende scenario's in plaats van een exact jaarlijks verlies te presenteren dat afhangt van
+
+00:57:25.400 --> 00:57:27.080
+een waarschijnlijkheid die niemand kan verdedigen.
+
+00:57:27.260 --> 00:57:29.300
+De vorm van de vraag kan het antwoord beïnvloeden.
+
+00:57:29.500 --> 00:57:32.520
+Een constante werkbelasting die gedurende de hele productieperiode loopt kan de ingekochte
+
+00:57:32.520 --> 00:57:35.580
+lokale capaciteit goed benutten, terwijl een grote analyse die af en toe wordt uitgevoerd
+
+00:57:35.580 --> 00:57:37.720
+dure lokale resources tussen de taken ongebruikt kan laten.
+
+00:57:37.900 --> 00:57:40.660
+Cloud capaciteit kan deze incidentele pieken opvangen.
+
+00:57:40.920 --> 00:57:45.240
+Waar de gekozen service het schalen of stoppen van resources ondersteunt, kunt u de geprovisioneerde
+
+00:57:45.240 --> 00:57:49.800
+rekenkracht beter afstemmen op het analysevenster, mits de applicatie en de bijbehorende afhankelijkheden
+
+00:57:49.800 --> 00:57:51.580
+dit operationele patroon ondersteunen.
+
+00:57:51.580 --> 00:57:54.400
+Ongebruikte uitgaven vereisen nog steeds actieve controle.
+
+00:57:54.640 --> 00:57:59.260
+Een tijdelijke analyseomgeving kan kosten blijven genereren nadat de engineer klaar is en het
+
+00:57:59.260 --> 00:58:04.140
+stoppen van rekenkracht verwijdert niet noodzakelijkerwijs de opslag of andere services die ernaast geprovisioneerd
+
+00:58:04.140 --> 00:58:04.520
+blijven.
+
+00:58:04.720 --> 00:58:07.220
+Lokale capaciteit kent zijn eigen verspillingspatroon.
+
+00:58:07.380 --> 00:58:10.320
+Het aanschaffen van voldoende apparatuur voor een uitzonderlijke piek kan ertoe leiden dat
+
+00:58:10.320 --> 00:58:12.300
+resources ongebruikt blijven tijdens de normale productie.
+
+00:58:12.500 --> 00:58:16.540
+Test daarom of die piek daadwerkelijk onmiddellijke uitvoering vereist voordat u de permanente installatie
+
+00:58:16.540 --> 00:58:17.240
+daarop afstemt.
+
+00:58:17.240 --> 00:58:19.280
+Geef een prijsbereik aan bij de voorkeursoptie.
+
+00:58:19.480 --> 00:58:23.140
+Laat zien hoe de kosten veranderen met het productievolume, de klantretentie en de servicevraag.
+
+00:58:23.480 --> 00:58:26.500
+Identificeer vervolgens de aanname die de beslissing waarschijnlijk zal herzien naarmate deze
+
+00:58:26.500 --> 00:58:28.140
+omstandigheden in de loop van de tijd veranderen.
+
+00:58:28.260 --> 00:58:31.700
+De prijs moet een keuze zijn tussen opties die voldoen aan de operationele vereisten.
+
+00:58:31.960 --> 00:58:35.720
+Zodra die vereisten en kosten een plaatsing rechtvaardigen, kunnen we de tools selecteren
+
+00:58:35.720 --> 00:58:39.680
+om deze te beheren en uit te voeren, zonder dat een voorkeursplatform een reeds gefinancierde
+
+00:58:39.680 --> 00:58:40.960
+beslissing hoeft te rechtvaardigen.
+
+00:58:40.960 --> 00:58:44.960
+Zodra u voor lokale uitvoering hebt gekozen, blijft er nog een vraag over hoe houdt het
+
+00:58:44.960 --> 00:58:48.260
+centrale team de infrastructuur in de gaten en beheert het goedgekeurde wijzigingen op
+
+00:58:48.260 --> 00:58:51.540
+verschillende locaties, zonder elke fabriek als een apart project te behandelen.
+
+00:58:51.740 --> 00:58:53.500
+Dat is waar Azure Arc van pas kan komen.
+
+00:58:53.700 --> 00:58:57.240
+Azure Arc breidt Azure gebaseerd beheer uit naar ondersteunde infrastructuur buiten
+
+00:58:57.240 --> 00:58:57.560
+Azure.
+
+00:58:57.820 --> 00:59:02.060
+Afhankelijk van de betrokken resources en services, kan dit fysieke of virtuele servers en
+
+00:59:02.060 --> 00:59:05.060
+Kubernetes-clusters omvatten die in uw fabriek of een andere omgeving draaien.
+
+00:59:05.060 --> 00:59:07.840
+Het woord beheer moet hier duidelijk worden afgebakend.
+
+00:59:08.040 --> 00:59:12.520
+Het verbinden van een fabrieksurfer met Azure Arc verplaatst de applicatie niet naar Azure
+
+00:59:12.520 --> 00:59:16.140
+en maakt Azure niet de route waar elke productietransactie doorheen moet.
+
+00:59:16.320 --> 00:59:19.140
+Ik schijt beheeractiviteiten van de uitvoering van de workload.
+
+00:59:19.400 --> 00:59:24.360
+Het beheervlak behandelt taken zoals het registreren van resources, het controleren van de gerapporteerde
+
+00:59:24.360 --> 00:59:28.800
+configuratie en het coördineren van ondersteunde beheeracties, terwijl de workload blijft draaien
+
+00:59:28.800 --> 00:59:30.300
+op de toegewezen infrastructuur.
+
+00:59:30.540 --> 00:59:33.240
+Neem bijvoorbeeld de gedeelde server van onze verpakkingsfabriek.
+
+00:59:33.240 --> 00:59:37.520
+Een geautoriseerde beheerder kan de Arc-resource in Azure gebruiken om de machine te identificeren
+
+00:59:37.520 --> 00:59:41.880
+en te organiseren naast ondersteunde resources op andere locaties, zonder dat de verwerkingslocatie
+
+00:59:41.880 --> 00:59:43.140
+van de applicaties verandert.
+
+00:59:43.340 --> 00:59:45.920
+Dit geeft het centrale team een consistente inventaris.
+
+00:59:46.380 --> 00:59:49.400
+Resourcenamen, tags en groeperingen kunnen helpen om een installatie te koppelen aan
+
+00:59:49.400 --> 00:59:52.760
+de locatie en het verantwoordelijke team, mits iemand deze informatie bijhoudt wanneer
+
+00:59:52.760 --> 00:59:54.140
+eigendom of apparatuur verandert.
+
+00:59:54.300 --> 00:59:56.300
+De inventaris moet nog steeds actueel zijn.
+
+00:59:56.500 --> 01:00:00.220
+Een resource die zichtbaar is in Azure geeft aan dat er een geregistreerde vertegenwoordiging
+
+01:00:00.220 --> 01:00:04.120
+is, maar de weergegeven informatie beschrijft mogelijk niet de huidige situatie als de
+
+01:00:04.120 --> 01:00:06.480
+beheerverbinding recent geen gegevens heeft gerapporteerd.
+
+01:00:06.920 --> 01:00:11.460
+Beleid voegt een extra beheerfunctie toe voor ondersteunde resource, typen en configuraties.
+
+01:00:11.660 --> 01:00:15.560
+Azure beleid en gerelateerde mogelijkheden kunnen helpen bij het beoordelen van specifieke
+
+01:00:15.560 --> 01:00:19.820
+vereisten met handhaving of herstel, afhankelijk van het specifieke beleid en de services die
+
+01:00:19.820 --> 01:00:20.580
+u implementeert.
+
+01:00:20.580 --> 01:00:22.900
+Beoordeling is niet hetzelfde als correctie.
+
+01:00:22.900 --> 01:00:26.480
+Een constatering dat een server niet aan een vereisten voldoet, kan een beheerder informeren,
+
+01:00:26.680 --> 01:00:30.400
+terwijl het wijzigen van die server een toegestaan mechanisme en een operationele procedure vereist
+
+01:00:30.400 --> 01:00:31.420
+die geschikt is voor productie.
+
+01:00:31.900 --> 01:00:34.160
+Implementatie is ook afhankelijk van het type resource.
+
+01:00:34.440 --> 01:00:38.620
+Met ondersteunde ARC-compatibele Kubernetes configuraties kan GitOps gebaseerd beheerde
+
+01:00:38.620 --> 01:00:42.320
+gedeclareerde configuratie afstemmen op het cluster, maar die mogelijkheid mag geen
+
+01:00:42.320 --> 01:00:46.020
+algemene claim worden dat alles op elke met ARC verbonden machine kan worden geïmplementeerd.
+
+01:00:46.220 --> 01:00:50.400
+GitOps betekent dat de beoogde configuratie in een versiebeheerde repository wordt bewaard.
+
+01:00:50.600 --> 01:00:54.140
+Software in het cluster haalt die configuratie op en werkt toe naar de gedeclareerde status,
+
+01:00:54.380 --> 01:00:58.440
+afhankelijk van de machtigingen, connectiviteit en het gedrag van de geïmplementeerde componenten.
+
+01:00:58.660 --> 01:01:01.300
+Dat onderscheid is van invloed op hoe u wijzigingen goedkeurt.
+
+01:01:01.480 --> 01:01:04.840
+Het publiceren van een configuratie kan werkzaamheden in gang zetten aan de infrastructuur die de
+
+01:01:04.840 --> 01:01:08.100
+productie ondersteunt, dus toegang tot de repository en implementatiemachtigingen vereisen
+
+01:01:08.100 --> 01:01:10.240
+dezelfde zorgvuldigheid als bij elke andere beheerdersrechten.
+
+01:01:10.420 --> 01:01:12.880
+ARC vervangt het goedkeuringsproces voor wijzigingen niet.
+
+01:01:12.880 --> 01:01:17.120
+Uw team beslist nog steeds welke wijzigingen de productieomgeving mogen bereiken, wanneer ze zijn toegestaan
+
+01:01:17.120 --> 01:01:20.340
+en welk bewijs bevestigt dat de resulterende installatie overeenkomt met de goedgekeurde
+
+01:01:20.340 --> 01:01:23.200
+versie in plaats van simpelweg een succesvolle beheeractie te accepteren.
+
+01:01:23.320 --> 01:01:25.540
+Onderzoek nu wat er gebeurt zonder de beheerverbinding.
+
+01:01:25.760 --> 01:01:29.760
+Een applicatie die al op een lokale server draait, stopt niet per se omdat de ARC-agent
+
+01:01:29.760 --> 01:01:33.560
+geen contact kan maken met Azure, maar die observatie is geen garantie voor het gedrag
+
+01:01:33.560 --> 01:01:36.240
+bij een verbroken verbinding voor elke ARC-gerelateerde service.
+
+01:01:36.240 --> 01:01:38.860
+Controleer elke functionaliteit afzonderlijk.
+
+01:01:38.860 --> 01:01:43.160
+De server-agent, een cluster-uitbreiding, een monitoring-component en een service die op
+
+01:01:43.160 --> 01:01:47.580
+die infrastructuur is geïmplementeerd, kunnen verschillende verbindingsvereisten, rapportagegedrag
+
+01:01:47.580 --> 01:01:49.960
+en ondersteunde periodes zonder externe toegang hebben.
+
+01:01:49.960 --> 01:01:52.820
+Scheidt de voortgezette uitvoering van nieuwe beheertaken.
+
+01:01:52.820 --> 01:01:57.200
+Bestaande software kan blijven werken terwijl een nieuwe implementatie, configuratieherstel
+
+01:01:57.200 --> 01:02:01.240
+of beheeractie op afstand niet beschikbaar is en het exacte resultaat hangt af van welke
+
+01:02:01.240 --> 01:02:03.120
+componenten de voorgestelde actie vereist.
+
+01:02:03.280 --> 01:02:05.860
+Herstel kan een andere afhankelijkheid aan het licht brengen.
+
+01:02:05.860 --> 01:02:09.800
+Een actieve installatie kan een verbroken verbinding tolereren, terwijl het opnieuw opbouwen
+
+01:02:09.800 --> 01:02:12.900
+van die installatie toegang vereist tot een pakketbron of beheer-eindpunt.
+
+01:02:12.900 --> 01:02:16.620
+Controleer daarom zowel het ondersteunde herstelpad als de normale werking.
+
+01:02:16.620 --> 01:02:21.300
+Gebruik de actuele documentatie voor de daadwerkelijke implementatie, bevestig de ondersteunde versies,
+
+01:02:21.300 --> 01:02:25.020
+vereist de eindpunten en eventuele vermelde verbindingsvoorwaarden voor elke geselecteerde
+
+01:02:25.020 --> 01:02:28.340
+ARC-service en test vervolgens het gedrag in plaats van het resultaat van één component
+
+01:02:28.340 --> 01:02:30.100
+te extrapoleren naar de gehele installatie.
+
+01:02:30.100 --> 01:02:32.900
+Leg vast wat de beheerder niet langer kan observeren.
+
+01:02:32.900 --> 01:02:37.580
+Als de cloud-rapportage stopt, moet het centrale team een niet-beschikbare beheerverbinding onderscheiden
+
+01:02:37.580 --> 01:02:41.900
+van een bevestigde workload-fout, zonder een oude, gezonde status als bewijs van een actieve
+
+01:02:41.900 --> 01:02:42.900
+werking te beschouwen.
+
+01:02:42.900 --> 01:02:44.900
+ARC speelt dan een rol in de beheerbeslissing.
+
+01:02:44.900 --> 01:02:48.900
+Het kan ondersteunde lokale infrastructuur onder Azure gebaseerd toezicht brengen, terwijl
+
+01:02:48.900 --> 01:02:53.900
+het productieontwerp bepaalt of die infrastructuur de workload onafhankelijk van de beschikbare
+
+01:02:53.900 --> 01:02:54.900
+beheerfuncties kan leveren.
+
+01:02:54.900 --> 01:02:57.900
+Het beheren van de host laat nog een andere taak onopgelost.
+
+01:02:57.900 --> 01:03:01.900
+We moeten nog steeds kiezen hoe industriële informatie de lokale omgeving binnenkomt en
+
+01:03:01.900 --> 01:03:03.900
+de toegestane bestemmingen bereikt.
+
+01:03:03.900 --> 01:03:06.900
+Omdat infrastructuurbeheer en het verplaatsen van industriële data verschillende verantwoordelijkheden
+
+01:03:06.900 --> 01:03:07.900
+met zich meebrengen.
+
+01:03:07.900 --> 01:03:11.900
+De volgende plaatsingskeuze betreft de services die industriële data in onze verpakkingsfabriek
+
+01:03:11.900 --> 01:03:12.900
+verwerken.
+
+01:03:12.900 --> 01:03:16.900
+Dat betekent het ontvangen van apparatuurmetingen, deze beschikbaar maken voor lokale applicaties
+
+01:03:16.900 --> 01:03:20.900
+en het doorsturen van geselecteerde records naar de bestemmingen die technici kunnen gebruiken.
+
+01:03:20.900 --> 01:03:23.900
+Aangezien uw IoT-activiteiten in dat deel van het systeem passen, betreft het een set
+
+01:03:23.900 --> 01:03:27.900
+industriële data-services die zijn geïmplementeerd op ondersteunde Azure Arc-compatibele Kubernetes
+
+01:03:27.900 --> 01:03:31.900
+infrastructuur met lokale berichtuitwisseling, connectiviteit en dataflows die zijn geconfigureerd
+
+01:03:31.900 --> 01:03:32.900
+voor de installatie.
+
+01:03:32.900 --> 01:03:35.900
+De implementatie vereiste verdient aandacht voor de protocolbespreking.
+
+01:03:35.900 --> 01:03:40.900
+U installeert geen klein desktopprogramma op een willekeurige reservecomputer die toevallig in de
+
+01:03:40.900 --> 01:03:42.900
+van de productielijn staat.
+
+01:03:42.900 --> 01:03:45.900
+U introduceert services die afhankelijk zijn van een ondersteunde Kubernetes-omgeving.
+
+01:03:45.900 --> 01:03:48.900
+Kubernetes beheert applicaties die in containers zijn verpakt.
+
+01:03:48.900 --> 01:03:52.900
+Het plant deze applicaties in op beschikbare computerbronnen en zorgt ervoor dat een opgegeven
+
+01:03:52.900 --> 01:03:55.900
+operationele status behouden blijft binnen de capaciteit en configuratie van het cluster
+
+01:03:55.900 --> 01:03:56.900
+dat u hebt opgegeven.
+
+01:03:56.900 --> 01:03:58.900
+Dit creëert een vereiste voor platformondersteuning.
+
+01:03:58.900 --> 01:04:02.900
+Uw gekozen installatie heeft voldoende rekenkracht, geheugen en opslag nodig voor de services
+
+01:04:02.900 --> 01:04:05.900
+en het verwachte verkeer, evenals mensen die problemen in het onderliggende cluster kunnen
+
+01:04:05.900 --> 01:04:06.900
+diagnostiseren.
+
+01:04:06.900 --> 01:04:09.900
+Kies de gewenste configuratie uit de ondersteunde implementatie-opties.
+
+01:04:09.900 --> 01:04:14.900
+Controleer de huidige vereisten van Microsoft voor de Kubernetes-distributie, infrastructuur
+
+01:04:14.900 --> 01:04:18.900
+en componentversies die u wilt gebruiken, omdat ondersteuning voor de ene configuratie geen
+
+01:04:18.900 --> 01:04:19.900
+ondersteuning voor een andere garandeert.
+
+01:04:19.900 --> 01:04:22.900
+Begin voor het datatraject met een meting van een apparaat.
+
+01:04:22.900 --> 01:04:28.900
+Stel dat de verpakkingsmachine plafondtemperaturen doorgeeft via een OPC UA server en een lokale
+
+01:04:28.900 --> 01:04:32.900
+applicatie deze metingen nodig heeft zonder een eigen verbinding met die server tot stand te
+
+01:04:32.900 --> 01:04:33.900
+brengen.
+
+01:04:33.900 --> 01:04:36.900
+OPC UA staat voor Open Platform Communications Unified Architecture.
+
+01:04:36.900 --> 01:04:40.900
+Het is een industriële communicatiestandaard waarmee software toegang kan krijgen tot
+
+01:04:40.900 --> 01:04:44.900
+apparaatinformatie, inclusief waarden en bijbehorende beschrijvingen, met behulp van
+
+01:04:44.900 --> 01:04:46.900
+de mogelijkheden die de betreffende server biedt.
+
+01:04:46.900 --> 01:04:49.900
+Azure IoT-bewerkingen bieden connectiviteit voor OPC UA-bronnen.
+
+01:04:49.900 --> 01:04:53.900
+U configureert met welke ondersteunde bron uw verbinding wilt maken en welke informatie
+
+01:04:53.900 --> 01:04:56.900
+u wilt verzamelen, in plaats van te verwachten dat het platform de relevantie van elke weergegeven
+
+01:04:56.900 --> 01:04:58.900
+waarde voor de productieomgeving automatisch ontdekt.
+
+01:04:58.900 --> 01:05:01.900
+De verbinding vereist nog steeds een bewuste configuratie.
+
+01:05:01.900 --> 01:05:05.900
+Eindpuntinstellingen, certificaten en de selectie van te verzamelen informatie moeten overeenkomen
+
+01:05:05.900 --> 01:05:09.900
+met de apparatuur-server, waarbij de compatibiliteit wordt geverifieerd met de gebruikte server- en
+
+01:05:09.900 --> 01:05:10.900
+connector-versies.
+
+01:05:10.900 --> 01:05:13.900
+Verzamelde metingen kunnen naar de lokale berichtenservice worden verzonden.
+
+01:05:13.900 --> 01:05:19.900
+Azure IoT Operations omvat een MQTT-broker die gepubliceerde berichten ontvangt en deze distribueert
+
+01:05:19.900 --> 01:05:23.900
+naar geautoriseerde abonnees op basis van hun abonnementen en de configuratie van de
+
+01:05:23.900 --> 01:05:24.900
+broker.
+
+01:05:24.900 --> 01:05:27.900
+MQTT is een publicatie- en abonnementsprotocol.
+
+01:05:27.900 --> 01:05:31.900
+De langere naam, Message Queuing Telemetry Transport, is hier minder belangrijk dan de
+
+01:05:31.900 --> 01:05:32.900
+functie ervan.
+
+01:05:32.900 --> 01:05:36.900
+Verzenders publiceren berichten onder benoemde onderwerpen en ontvangers abonneren zich op
+
+01:05:36.900 --> 01:05:37.900
+de onderwerpen die ze nodig hebben.
+
+01:05:37.900 --> 01:05:40.900
+De broker scheidt uitgevers van individuele ontvangers.
+
+01:05:40.900 --> 01:05:44.900
+Een temperatuuruitgever heeft geen aparte verbinding nodig met elke consumerende toepassing,
+
+01:05:44.900 --> 01:05:47.900
+hoewel die toepassingen nog steeds een overeengekomen onderwerpsstructuur en berichtindeling nodig
+
+01:05:47.900 --> 01:05:49.900
+hebben om de uitvoer te interpreteren.
+
+01:05:49.900 --> 01:05:51.900
+Een onderwerp geeft het bericht een routeringsnaam.
+
+01:05:51.900 --> 01:05:54.900
+De temperatuurmetingen van de verpakkingslijn kunnen bijvoorbeeld gebruik maken van een gedefinieerd
+
+01:05:54.900 --> 01:05:58.900
+onderwerp waarop een geautoriseerde lokale gebruiker zich abonneert, zonder dat alle andere
+
+01:05:58.900 --> 01:06:00.900
+berichten die door de broker worden verwerkt, openbaar worden gemaakt.
+
+01:06:00.900 --> 01:06:03.900
+Berichtenverkeer en verwerking voeren verschillende taken uit.
+
+01:06:03.900 --> 01:06:06.900
+De broker verzorgt de berichtenuitwisseling, terwijl geconfigureerde data flows ondersteunde
+
+01:06:06.900 --> 01:06:10.900
+transformaties kunnen uitvoeren en gegevens tussen geselecteerde bronnen en bestemmingen kunnen
+
+01:06:10.900 --> 01:06:12.900
+verplaatsen, afhankelijk van de geïmplementeerde flow.
+
+01:06:12.900 --> 01:06:16.900
+Dat flow kan velden selecteren en een bericht herschikken, zodat u lokaal een geschikt record
+
+01:06:16.900 --> 01:06:20.900
+kunt voorbereiden voordat u het verder verzendt, mits de vereiste verwerking binnen de ondersteunde
+
+01:06:20.900 --> 01:06:22.900
+data flow bewerkingen voor die implementatie valt.
+
+01:06:22.900 --> 01:06:24.900
+Hou de verwerkingsclaim specifiek.
+
+01:06:24.900 --> 01:06:27.900
+Een configureerbare transformatie die velden converteert of selecteert voert niet automatisch
+
+01:06:27.900 --> 01:06:29.900
+een willekeurige industriele applicatie uit.
+
+01:06:29.900 --> 01:06:33.900
+Controleer daarom de ondersteunde bewerkingen voordat u een berekening aan dat onderdeel van
+
+01:06:33.900 --> 01:06:34.900
+het systeem toewijst.
+
+01:06:34.900 --> 01:06:36.900
+Deze bestemmingen vereisen dezelfde controle.
+
+01:06:36.900 --> 01:06:40.900
+Afhankelijk van de ondersteunde connector en configuratie kan een flow gegevens verzenden
+
+01:06:40.900 --> 01:06:44.900
+naar services zoals Azure Event Hubs of opslag in Azure Data Lake Storage met behulp van
+
+01:06:44.900 --> 01:06:46.900
+de vereiste toegangsinstellingen.
+
+01:06:46.900 --> 01:06:49.900
+Werk terug vanuit de beoogde ontvangende service.
+
+01:06:49.900 --> 01:06:53.900
+Controleer de ondersteunde verbindingsmethode, het verwachte formaat en de authenticatie vereisten
+
+01:06:53.900 --> 01:06:58.900
+in plaats van ervan uit te gaan dat elke Azure bestemming dezelfde stroomconfiguratie accepteert
+
+01:06:58.900 --> 01:07:00.900
+of de binnenkomende records identiek interpreteert.
+
+01:07:00.900 --> 01:07:04.900
+Een lokale consument kan ook berichten via de broker ontvangen, waardoor de fabriek de
+
+01:07:04.900 --> 01:07:08.900
+verzamelde informatie binnen de locatie kan verspreiden, terwijl een apart geconfigureerde
+
+01:07:08.900 --> 01:07:11.900
+stroom de records verwerkt die bestemd zijn voor een externe bestemming.
+
+01:07:11.900 --> 01:07:14.900
+Het resultaat is een gedefinieerd industrieel datapad.
+
+01:07:14.900 --> 01:07:18.900
+U kunt vaststellen waar de verzameling begint, waar berichten lokaal circuleren en waar geconfigureerde
+
+01:07:18.900 --> 01:07:22.900
+verwerking ze naartoe stuurt, maar dat pad moet nog steeds worden geïntegreerd met de applicaties
+
+01:07:22.900 --> 01:07:24.900
+die verantwoordelijk zijn voor het gebruik van die records.
+
+01:07:24.900 --> 01:07:27.900
+Een afgeleverd bericht bepaalt niet wie de productiebeslissing neemt.
+
+01:07:27.900 --> 01:07:32.900
+Wanneer dat bericht een applicatie bereikt, moet iemand nog steeds definiëren wat de applicatie
+
+01:07:32.900 --> 01:07:35.900
+eruit mag afleiden en welke productieregels van toepassing zijn op de reactie.
+
+01:07:35.900 --> 01:07:39.900
+Ik stel die verantwoordelijkheden vast voordat ik het geïntegreerde systeem accepteer.
+
+01:07:39.900 --> 01:07:43.900
+Anders kan elke leverancier aantonen dat zijn component werkt, terwijl de fabriek nog steeds
+
+01:07:43.900 --> 01:07:47.900
+geen verantwoordelijke eigenaar heeft voor het gedrag dat die componenten verbindt tot een productieservice.
+
+01:07:47.900 --> 01:07:51.900
+Microsoft levert functionaliteiten met gedocumenteerde technische grenzen.
+
+01:07:51.900 --> 01:07:55.900
+De acceptatiecriteria moeten die functionaliteiten koppelen aan de beoogde productietaak,
+
+01:07:55.900 --> 01:08:00.900
+zonder een ondersteunde verbinding te beschouwen als bewijs dat de hele taak nu voldoet aan de productieverrijste.
+
+01:08:00.900 --> 01:08:03.900
+Stel je voor dat je een ander product wilt gaan verpakken.
+
+01:08:03.900 --> 01:08:08.900
+De infrastructuur kan dat verzoek succesvol afhandelen zonder te hoeven vaststellen of het benodigde materiaal beschikbaar is,
+
+01:08:08.900 --> 01:08:12.900
+of het recept is goedgekeurd, of dat de apparatuur dat product ondersteunt.
+
+01:08:12.900 --> 01:08:19.900
+Die antwoorden komen van de productieverantwoordelijkheden, het bedrijfssysteem, het uitvoeringssysteem, het receptbeheerproces en de apparatuurtechniek.
+
+01:08:19.900 --> 01:08:24.900
+Elk van deze afdelingen levert een deel van de bevoegdheid om te bepalen of die productiewijziging in deze fabriek is toegestaan.
+
+01:08:24.900 --> 01:08:27.900
+Leg deze bevoegdheden expliciet vast in de integratie overeenkomst.
+
+01:08:27.900 --> 01:08:33.900
+Als een bronssysteem een receptrevisie aanlevert, moet de ontvangende applicatie weten of die revisie alleen is opgeslagen,
+
+01:08:33.900 --> 01:08:36.900
+goedgekeurd voor testen of vrijgegeven voor productiegebruik.
+
+01:08:36.900 --> 01:08:39.900
+Het platform kan dat onderscheid niet voor je organisatie maken.
+
+01:08:39.900 --> 01:08:45.900
+Mensen die verantwoordelijk zijn voor het proces moeten definiëren welke status welk gebruik toestaat en ervoor zorgen dat de integratie dat onderscheid behoudt,
+
+01:08:45.900 --> 01:08:47.900
+ongeacht waar de informatie tussen applicaties wordt uitgewisseld.
+
+01:08:47.900 --> 01:08:50.900
+Jouw team is verantwoordelijk voor de verbanden tussen die betekenissen.
+
+01:08:50.900 --> 01:08:53.900
+Dat omvat het bepalen hoe een apparatuur-idee een applicatiereferentie wordt,
+
+01:08:53.900 --> 01:08:58.900
+wie die mapping goedkeurt en hoe een gewijzigde mapping de applicaties bereikt die ervan afhankelijk zijn.
+
+01:08:58.900 --> 01:09:01.900
+Beschouw dit werk als een te onderhouden technische oplevering.
+
+01:09:01.900 --> 01:09:04.900
+Een asset-mapping die verborgen zit in het installatiescript van een leverancier,
+
+01:09:04.900 --> 01:09:11.900
+is moeilijk te inspecteren of te corrigeren wanneer de apparatuur verandert en niemand zich meer herinnert welk project de koppeling oorspronkelijk heeft gemaakt.
+
+01:09:11.900 --> 01:09:15.900
+Datacontracten vereisen acceptatietests, niet alleen schriftelijke beschrijvingen.
+
+01:09:15.900 --> 01:09:20.900
+Stuur voorbeelden met ontbrekende velden, onbekende product-identificaties en revisies.
+
+01:09:20.900 --> 01:09:26.900
+Als de ontvanger dit niet ondersteunt, bevestig dan dat de ontvanger elk geval afhandelt volgens het overeengekomen contract.
+
+01:09:26.900 --> 01:09:29.900
+Foutgedrag vereist dezelfde gezamenlijke afspraken.
+
+01:09:29.900 --> 01:09:32.900
+De organisatie moet bepalen welk team een onbruikbare overdracht detecteert,
+
+01:09:32.900 --> 01:09:38.900
+welk team de impact op de productie rapporteert en wie de bevoegdheid heeft om de volgende operationele stap goed te keuren wanneer de normale uitwisseling mislukt.
+
+01:09:38.900 --> 01:09:41.900
+Verantwoordelijkheid mag niet stoppen bij de grens van een leverancier.
+
+01:09:41.900 --> 01:09:51.900
+Als twee componenten het oneens zijn over de status van een order, wijst dan iemand aan om de oplossing te coördineren in plaats van de ploegleider te vragen te bepalen welke interpretatie van de leverancier leidend is voor de volgende productie run.
+
+01:09:51.900 --> 01:09:54.900
+Gespecialiseerde productietechnologie heeft weer een andere verantwoordelijkheid.
+
+01:09:54.900 --> 01:10:00.900
+Een leverancier van industriele vision systemen kan de inspectiemethoden en tools leveren die nodig zijn om een lastig oppervlak te beoordelen,
+
+01:10:00.900 --> 01:10:06.900
+terwijl uw team verantwoordelijk blijft voor het valideren van de prestaties ten opzichte van de producten en effecten die onder het beoogde gebruik vallen.
+
+01:10:06.900 --> 01:10:09.900
+Een algemeen data platform vervangt die beoordeling niet.
+
+01:10:09.900 --> 01:10:17.900
+Het kan de omliggende informatieverwerking ondersteunen door de juiste verlichting te kiezen, acceptabele inspectieprestaties vast te stellen en onzekere klassificaties te verwerken.
+
+01:10:17.900 --> 01:10:21.900
+Dit vereist expertise in het daadwerkelijke inspectieprobleem dat moet worden opgelost.
+
+01:10:21.900 --> 01:10:23.900
+Planning vereist een eigen specialistische aanpak.
+
+01:10:23.900 --> 01:10:27.900
+Een tool voor productieoptimalisatie kan planningen evalueren aan de hand van modelbeperkingen,
+
+01:10:27.900 --> 01:10:33.900
+maar de fabriek moet geloofwaardige resourcecapaciteiten en operationele regels aanleveren voordat de resulterende planning in aanmerking komt voor uitvoering.
+
+01:10:33.900 --> 01:10:36.900
+Simulatie is ook afhankelijk van een geaccepteerd productiemodel.
+
+01:10:36.900 --> 01:10:40.900
+Software kan berekenen hoe het gemodelleerde proces zich gedraagt onder de voorgestelde omstandigheden,
+
+01:10:40.900 --> 01:10:45.900
+terwijl procesingenieurs bepalen of die omstandigheden en aannames de fabriek voldoende nauwkeurig vertegenwoordigen voor de beslissing.
+
+01:10:45.900 --> 01:10:48.900
+Gevalideerde besturing blijft een aparte technische verantwoordelijkheid.
+
+01:10:48.900 --> 01:10:53.900
+Een cloud integratie provider mag niet per ongeluk de verantwoordelijkheid voor het gedrag van apparatuur overnemen
+
+01:10:53.900 --> 01:10:58.900
+en een machineleverancier mag niet stilletjes verantwoordelijk worden voor elke externe applicatie die op zijn apparatuur is aangesloten.
+
+01:10:58.900 --> 01:11:01.900
+Betrek deze verantwoordelijkheden bij de inkoop- en inbedrijfstelling.
+
+01:11:01.900 --> 01:11:07.900
+Vraag elke leverancier om de ondersteunde interfaces, vereis de inputs, uitsluitingen en diagnostische verplichtingen te specificeren
+
+01:11:07.900 --> 01:11:12.900
+en wijs de resterende integratiewerkzaamheden vervolgens toe aan een team met de vaardigheden en bevoegdheid om deze te voltooien.
+
+01:11:12.900 --> 01:11:19.900
+De hiëten zijn belangrijker dan het aantal producten. Je kunt wel degelijke infrastructuur, berichten, inspectie en productie software aanschaffen,
+
+01:11:19.900 --> 01:11:25.900
+maar toch het technische werk missen dat ervoor zorgt dat een gecombineerde werking acceptabel is voor de mensen die elke ploegendienst de productie draaiende houden.
+
+01:11:25.900 --> 01:11:28.900
+Dat geeft lokaal ontwerpen een praktisch uitgangspunt.
+
+01:11:28.900 --> 01:11:33.900
+We kunnen de services samenstellen rondom benoemde verantwoordelijkheden met een gedefinieerd productieproces binnen de fabriek
+
+01:11:33.900 --> 01:11:36.900
+en ondersteunen de services die daar verbonden zijn waar hun rol dat toelaat,
+
+01:11:36.900 --> 01:11:40.900
+in plaats van te verwachten dat één leverancier impliciet de eigenaar van de fabriek is.
+
+01:11:40.900 --> 01:11:43.900
+Laten we die verantwoordelijkheden concreet implementeren.
+
+01:11:43.900 --> 01:11:48.900
+Voor onze hypothetische verpakkingslijn plaatst het eerste patroon de inspectiebeslissing naast de productie
+
+01:11:48.900 --> 01:11:52.900
+en gebruikt Azure om te analyseren wat die beslissingen onthullen over voltooide productierands.
+
+01:11:52.900 --> 01:11:54.900
+Noem het lokale uitvoering met cloud-analyse.
+
+01:11:54.900 --> 01:11:58.900
+De lokale installatie verdient zijn plaats door te voldoen aan het budget voor inspectieresponse,
+
+01:11:58.900 --> 01:12:04.900
+terwijl de externe services hun plaats verdienen door vragen te beantwoorden die verder gaan dan de verpakking die op dat moment de camera passeert.
+
+01:12:04.900 --> 01:12:08.900
+Implementeer dit patroon rondom een complete productietransactie.
+
+01:12:08.900 --> 01:12:12.900
+Tijdens de acceptatie moet het team aantonen dat een vastgelegde afbeelding een inspectieresultaat oplevert
+
+01:12:12.900 --> 01:12:18.900
+en de goedgekeurde apparatuurinterface bereikt binnen het budget dat is vastgesteld voor de ondersteunde bedrijfsomstandigheden.
+
+01:12:18.900 --> 01:12:21.900
+Hou het acceptatiebewijs gekoppeld aan de geïnstalleerde versie.
+
+01:12:21.900 --> 01:12:27.900
+Dat betekent dat de applicatie de geaccepteerde modelapparatuurinterface en configuratie die tijdens de test is gebruikt moet identificeren,
+
+01:12:27.900 --> 01:12:32.900
+zodat een latere softwarewijziging niet stilletjes goedkeuring overneemt van een andere installatie.
+
+01:12:32.900 --> 01:12:39.900
+De lokale applicatie heeft dan een precieze verantwoordelijkheid. Deze evalueert de verpakking en dient het goedgekeurde resultaat in via de overeengekomen interface,
+
+01:12:39.900 --> 01:12:43.900
+terwijl de ontvangende besturingslogica bepaalt of dat resultaat in de machine volgorde kan worden opgenomen.
+
+01:12:43.900 --> 01:12:50.900
+Een uitwisseling vereist een duidelijk eindpunt. De applicatie moet een verzoek dat zij heeft verzonden onderscheiden van een verzoek dat de apparatuurinterface heeft geaccepteerd,
+
+01:12:50.900 --> 01:12:54.900
+met behulp van het bevestigingsgedrag dat met het besturingsteam voor deze installatie is overeengekomen.
+
+01:12:54.900 --> 01:12:57.900
+Dat onderscheid helpt de mensen die de lijn in bedrijf stellen.
+
+01:12:57.900 --> 01:13:05.900
+Zij kunnen de overdracht aan beide kanten verifiëren in plaats van een applicatielogboek te accepteren waarin staat dat een verzoek is verzonden als bewijs dat de beoogde verpakking de vereiste behandeling heeft gekregen.
+
+01:13:05.900 --> 01:13:08.900
+Het analysepad begint bij het resulterende productierecord.
+
+01:13:08.900 --> 01:13:15.900
+Samen met geselecteerd bewijsmateriaal kan dat record het inspectieresultaat en de bijbehorende productiecontext naar Azure sturen,
+
+01:13:15.900 --> 01:13:19.900
+zonder dat een succesvolle analyse op afstand een voorwaarde wordt voor het voltooien van de lokale inspectie.
+
+01:13:19.900 --> 01:13:22.900
+Geef die scheiding een expliciet acceptatiecriterium.
+
+01:13:22.900 --> 01:13:26.900
+Een engineer die een rapport opent, een dataset vernieuwt of een historische query uitvoert,
+
+01:13:26.900 --> 01:13:31.900
+mag geen nieuw gewicht toevoegen aan de lokale volgorde die verantwoordelijk is voor de inspectie van de volgende verpakking.
+
+01:13:31.900 --> 01:13:34.900
+Microsoft Fabric kan het bredere analytische werk ondersteunen.
+
+01:13:34.900 --> 01:13:39.900
+Een team kan bijvoorbeeld een Fabric Lakehouse gebruiken om inspectiegegevens samen te brengen met productiedata
+
+01:13:39.900 --> 01:13:43.900
+en vervolgens informatie voor te bereiden die engineers via Power BI kunnen analyseren.
+
+01:13:43.900 --> 01:13:45.900
+De nuttige vraag komt voor het rapport.
+
+01:13:45.900 --> 01:13:48.900
+In plaats van alleen te vragen hoeveel verpakkingen de inspectie niet hebben doorstaan,
+
+01:13:48.900 --> 01:13:51.900
+kan een engineer vergelijken waar fouten optreden binnen productierans
+
+01:13:51.900 --> 01:13:53.900
+en of een bepaalde productrevisie dat patroon verandert.
+
+01:13:53.900 --> 01:13:56.900
+Die vergelijking vereist meer dan alleen de inspectieuitkomst.
+
+01:13:56.900 --> 01:14:00.900
+Door de uitkomst te koppelen aan de relevante uitvoeringsgegevens kan de engineer een verandering in de productmix
+
+01:14:00.900 --> 01:14:04.900
+onderscheiden van een verandering in de inspectieprestaties voordat hij werkzaamheden aan de lijn voorstelt.
+
+01:14:04.900 --> 01:14:07.900
+Geselecteerde afbeeldingen kunnen dat onderzoek ondersteunen.
+
+01:14:07.900 --> 01:14:10.900
+Een rapport kan het productieinterval identificeren dat aandacht vereist,
+
+01:14:10.900 --> 01:14:13.900
+terwijl de goedgekeurde locatie voor bewijsmateriaal de bijbehorende afbeeldingen levert
+
+01:14:13.900 --> 01:14:16.900
+die een kwaliteitsingenieur kan bekijken volgens de vastgestelde toegangsregels.
+
+01:14:16.900 --> 01:14:19.900
+Fabric hoeft de directe inspectieberekening niet te hosten.
+
+01:14:19.900 --> 01:14:24.900
+De rol ervan in dit patroon is om mensen te helpen werken met verzamelde productieinformatie
+
+01:14:24.900 --> 01:14:29.900
+met het daarvoor gekozen ontwerp voor gegevensinvoer en analyse en niet voor de timing van machinecycli.
+
+01:14:29.900 --> 01:14:32.900
+U kunt de scheiding nu testen tijdens normale bedrijfsactiviteiten.
+
+01:14:32.900 --> 01:14:36.900
+Vraag een analist om een veel eisende query uit te voeren terwijl de productielijn doorgaat met inspecteren
+
+01:14:36.900 --> 01:14:41.900
+en controleer vervolgens of de externe analytische vraag geen resources verbruikt die gereserveerd zijn voor het lokale productiepad.
+
+01:14:41.900 --> 01:14:44.900
+Toegang tot rapporten verdient een aparte controle.
+
+01:14:44.900 --> 01:14:49.900
+Als Power B niet beschikbaar is, moet de supervisor de analytische weergave die door die service wordt gedekt,
+
+01:14:49.900 --> 01:14:53.900
+verliezen in plaats van te ontdekken dat hetzelfde rapport een waarde levert die voor elke inspectie nodig is.
+
+01:14:53.900 --> 01:14:56.900
+De omgekeerde controle is net zo belangrijk.
+
+01:14:56.900 --> 01:14:58.900
+Wanneer de inspectie geen nieuwe records meer produceert,
+
+01:14:58.900 --> 01:15:01.900
+moet de analytische weergave de ouderdom van de meest recente informatie kunnen aangeven.
+
+01:15:01.900 --> 01:15:05.900
+Een goed functionerende rapportageservice impliceert dus niet automatisch een goed functionerende inspectie op de productielijn.
+
+01:15:05.900 --> 01:15:07.900
+Goedkeuring moet beide uitkomsten benoemen.
+
+01:15:07.900 --> 01:15:10.900
+Productie accepteert het aangetoonde lokale inspectiegedrag,
+
+01:15:10.900 --> 01:15:14.900
+terwijl engineering de beschikbaarheid en bruikbaarheid van de historische informatie accepteert,
+
+01:15:14.900 --> 01:15:17.900
+zonder dat een van beide de eisen van het andere team vertegenwoordigt.
+
+01:15:17.900 --> 01:15:20.900
+Dit patroon beperkt ook de rijkwijdte van een rapportagewijziging.
+
+01:15:20.900 --> 01:15:25.900
+Het analyse-team kan een vergelijking herzien of een weergave toevoegen zonder het geaccepteerde inspectiepad te wijzigen,
+
+01:15:25.900 --> 01:15:29.900
+mits de overeengekomen scheiding behouden blijft en het gebruik binnen de toegestaande dataservices blijft.
+
+01:15:29.900 --> 01:15:32.900
+Meer productielijnen brengen een andere plaatsingsvraag met zich mee.
+
+01:15:32.900 --> 01:15:36.900
+Zodra meerdere lokale installaties dezelfde ondersteunende diensten nodig hebben,
+
+01:15:36.900 --> 01:15:40.900
+moet de fabriek beslissen of het delen van die diensten de operationele werkzaamheden voldoende vermindert
+
+01:15:40.900 --> 01:15:42.900
+om de afhankelijkheid van meerdere productielijnen te rechtvaardigen.
+
+01:15:42.900 --> 01:15:46.900
+Het delen van fabrieksdiensten verandert welke storingen zich tussen de lijnen kunnen verspreiden.
+
+01:15:46.900 --> 01:15:49.900
+In onze verpakkingsfabriek plaatst het tweede model de verzameling,
+
+01:15:49.900 --> 01:15:54.900
+tijdelijke opslag en geselecteerde applicaties op de lokale infrastructuur die door meerdere lijnen wordt gebruikt,
+
+01:15:54.900 --> 01:15:56.900
+terwijl de directe inspectiebeslissingen gescheiden blijven.
+
+01:15:56.900 --> 01:15:59.900
+Kies wat gedeeld moet worden door de gebruikers te analyseren.
+
+01:15:59.900 --> 01:16:03.900
+Een fabriekservice voor gegevensverzameling kan productie evenementen van meerdere lijnen ontvangen,
+
+01:16:03.900 --> 01:16:07.900
+terwijl een gedeelde context service goedgekeurde asset- en productreferenties levert aan applicaties
+
+01:16:07.900 --> 01:16:09.900
+die consistente lokale informatie nodig hebben,
+
+01:16:09.900 --> 01:16:12.900
+waardoor het aantal te onderhouden installaties kan worden verminderd.
+
+01:16:12.900 --> 01:16:15.900
+In plaats van naast elke lijn een aparte referentieservice te onderhouden,
+
+01:16:15.900 --> 01:16:18.900
+beheert het fabrieksteam een gemeenschappelijke service met voldoende capaciteit
+
+01:16:18.900 --> 01:16:21.900
+voor de overeengekomen gebruikers en een ondersteunde vraag.
+
+01:16:21.900 --> 01:16:24.900
+Delen concentreert ook de verantwoordelijkheid voor de capaciteit.
+
+01:16:24.900 --> 01:16:26.900
+Als een lijn veel grotere records gaat publiceren,
+
+01:16:26.900 --> 01:16:30.900
+mag de toegenomen vraag de opslag- of verwerkingscapaciteit die een andere lijn nodig heeft
+
+01:16:30.900 --> 01:16:32.900
+om haar goedgekeurde service te leveren, niet opgebruiken.
+
+01:16:32.900 --> 01:16:35.900
+Stel resource beperkingen in voor de gedeelde werklasten,
+
+01:16:35.900 --> 01:16:38.900
+reserveer capaciteit waar nodig en meet het verbruik per bron,
+
+01:16:38.900 --> 01:16:41.900
+zodat het team kan vaststellen welke producent druk uitoefent
+
+01:16:41.900 --> 01:16:44.900
+voordat meerdere applicaties ogenschijnlijk ongerelateerde fouten gaan melden.
+
+01:16:44.900 --> 01:16:47.900
+Oudere apparatuur heeft een toegangsweg tot deze configuratie nodig.
+
+01:16:47.900 --> 01:16:50.900
+Een verouderde controller kan nuttige productieinformatie beschikbaar stellen
+
+01:16:50.900 --> 01:16:52.900
+via een leverancierspecifieke interface,
+
+01:16:52.900 --> 01:16:55.900
+waardoor een geschikte gateway tussen die apparatuur en de centrale service
+
+01:16:55.900 --> 01:16:58.900
+voor gegevensverzameling nodig is in plaats van een directe verbinding.
+
+01:16:58.900 --> 01:17:01.900
+Hou de taak van die gateway beperkt en ondersteun deze.
+
+01:17:01.900 --> 01:17:04.900
+Controleer welke waarde de gateway leest, hoe vaak deze worden opgevraagd
+
+01:17:04.900 --> 01:17:06.900
+en of deze verzoeken extra werk opleveren voor een controller
+
+01:17:06.900 --> 01:17:09.900
+die al verantwoordelijk is voor de aansturing van de apparatuur.
+
+01:17:09.900 --> 01:17:12.900
+Gegevensverzameling moet de bestaande netwerkgrenzen respecteren.
+
+01:17:12.900 --> 01:17:15.900
+De goedgekeurde route kan geselecteerde records van een lijn gateway
+
+01:17:15.900 --> 01:17:19.900
+naar de centrale service transporteren zonder die centrale service toestemming te geven
+
+01:17:19.900 --> 01:17:22.900
+om door elk aangesloten apparatuurnetwerk te bladeren of te schrijven.
+
+01:17:22.900 --> 01:17:28.900
+Een gedeelde service mag geen plat netwerk vereisen waarbij verschillende lijnen zich in aparte zones bevinden
+
+01:17:28.900 --> 01:17:31.900
+die grenzen behouden en de toegestane uitwisselingen individueel regelen,
+
+01:17:31.900 --> 01:17:35.900
+zelfs als de ontvangende applicatie op één gemeenschappelijke installatie draait.
+
+01:17:35.900 --> 01:17:39.900
+De plaatsing van de service brengt nu grotere gevolgen met zich mee.
+
+01:17:39.900 --> 01:17:42.900
+Het verlies van een dedicated lijnservice heeft gevolgen voor de toegewezen lijn,
+
+01:17:42.900 --> 01:17:45.900
+terwijl het verlies van gedeelde opslag de gegevensverzameling over meerdere lijnen
+
+01:17:45.900 --> 01:17:48.900
+kan onderbreken die anders wel in staat blijven om datapakketten te produceren.
+
+01:17:48.900 --> 01:17:51.900
+Beoordeel deze gevolgen voordat u het herstelontwerp kiest.
+
+01:17:51.900 --> 01:17:54.900
+Sommige gedeelde applicaties kunnen een onderbreking tolereren,
+
+01:17:54.900 --> 01:17:56.900
+terwijl andere alternatieve capaciteit nodig hebben
+
+01:17:56.900 --> 01:17:59.900
+omdat meerdere productiegebieden afhankelijk zijn van hun continu beschikbaarheid
+
+01:17:59.900 --> 01:18:01.900
+gedurende dezelfde operationele periode.
+
+01:18:01.900 --> 01:18:03.900
+Redundantie moet de daadwerkelijke afhankelijkheid dekken.
+
+01:18:03.900 --> 01:18:08.900
+Twee applicatie-instanties beschermen een service niet als beide afhankelijk zijn van één opslagsysteem,
+
+01:18:08.900 --> 01:18:12.900
+netwerk switch of stroombron waarvan de uitval hun vermogen om de fabriek te bedienen te niet doet.
+
+01:18:12.900 --> 01:18:14.900
+Afzonderlijke hosts kunnen nog steeds een storing delen.
+
+01:18:14.900 --> 01:18:18.900
+Vraag waar hun stroomvoorziening, netwerkpaden en opgeslagen staten samenkomen.
+
+01:18:18.900 --> 01:18:22.900
+Identificeer vervolgens welke afzonderlijke storingen de voorgestelde configuratie daadwerkelijk overleeft
+
+01:18:22.900 --> 01:18:25.900
+in plaats van het aantal actieve kopieën van de applicatie te tellen.
+
+01:18:25.900 --> 01:18:28.900
+Veelover vereist ook een duidelijke autoriteit voor het accepteren van rechten.
+
+01:18:28.900 --> 01:18:31.900
+Als beide kopieën denken dat ze dezelfde gewijzigde gegevens bezitten na een netwerksplitsing,
+
+01:18:31.900 --> 01:18:35.900
+kan herstel een conflicterende status opleveren in plaats van de betrouwbare service die de fabriek verwachten.
+
+01:18:35.900 --> 01:18:38.900
+Gebruikers ondersteunt beschikbaarheidsontwerp voor het gekozen platform.
+
+01:18:38.900 --> 01:18:43.900
+Controleer hoe het conflicterende updates voorkomt en wat het doet wanneer het niet kan bepalen welke instantie actief moet blijven,
+
+01:18:43.900 --> 01:18:47.900
+inclusief eventuele onderbrekingen die nodig zijn om opgeslagen informatie te beschermen.
+
+01:18:47.900 --> 01:18:49.900
+Herstel van de opslag vereist een praktische oefening.
+
+01:18:49.900 --> 01:18:56.900
+Herstel de gedeelde service in een gecontroleerde omgeving en controleer vervolgens of de gegevens, configuratie en verwijzingen voldoende overeenkomen,
+
+01:18:56.900 --> 01:19:00.900
+zodat de consumerende applicaties hun toegestaande werk zonder giswerk kunnen hervatten.
+
+01:19:00.900 --> 01:19:03.900
+Het herstellen van bestanden is niet de definitieve acceptatiecontrole.
+
+01:19:03.900 --> 01:19:09.900
+Een applicatie kan succesvol opstarten terwijl de herstelde context verwijst naar een eerdere apparatuurconfiguratie,
+
+01:19:09.900 --> 01:19:14.900
+waardoor verschillende lijnen records uitwisselen met mappings die de geïnstalleerde installatie niet langer beschrijven.
+
+01:19:14.900 --> 01:19:17.900
+Test het lokale netwerk parallel aan het herstel van de applicatie.
+
+01:19:17.900 --> 01:19:21.900
+Verbreek de verbinding met een goedgekeurd testpad en controleer welke lijnen de verbinding verliezen,
+
+01:19:21.900 --> 01:19:26.900
+of het alternatieve pad hun verkeer daadwerkelijk transporteert en of het herstelde beoogde netwerkbeperkingen behoudt.
+
+01:19:26.900 --> 01:19:28.900
+Neem gelijktijdige vraag mee in deze test.
+
+01:19:28.900 --> 01:19:31.900
+Wanneer meerdere lijngateways tegelijkertijd verbinding maken,
+
+01:19:31.900 --> 01:19:38.900
+moet de gedeelde service hun terugkeer kunnen opvangen zonder dat eendrukken producer andere lijnen verhindert hun overeengekomen uitwisselingen te herstellen.
+
+01:19:38.900 --> 01:19:41.900
+De beslissing hangt af van de service die de installatie kan leveren.
+
+01:19:41.900 --> 01:19:47.900
+Gedeelde infrastructuur is gerechtvaardigd wanneer de vermindering van afzonderlijke installaties de bredere impact van een storing rechtvaardigt,
+
+01:19:47.900 --> 01:19:52.900
+ondersteunt door bewezen capaciteit en herstelmogelijkheden in plaats van ongebruikte poorten op een bestaande server.
+
+01:19:52.900 --> 01:19:55.900
+Sommige werkzaamheden rechtvaardigen die investering op locatieniveau niet.
+
+01:19:55.900 --> 01:20:00.900
+Zodra u hebt vastgesteld welke services daadwerkelijk gedeelde lokale capaciteit nodig hebben,
+
+01:20:00.900 --> 01:20:05.900
+kunt u de resterende workloads voor uitvoering op afstand beoordelen op basis van hoelang de gebruikers kunnen wachten op een bruikbaar resultaat.
+
+01:20:05.900 --> 01:20:10.900
+Een onderhoudsaanbeveling kan nuttig blijven, zelfs als deze niet tijdens de machinecyclus wordt uitgevoerd.
+
+01:20:10.900 --> 01:20:16.900
+Dat maakt het een geschikte kandidaat voor ons derde patroon, verwerking in Azure met een gedefinieerde lokale respons wanneer het resultaat op afstand niet beschikbaar is.
+
+01:20:16.900 --> 01:20:19.900
+De fallback heeft een specifiekere doelstelling dan de cloud service.
+
+01:20:19.900 --> 01:20:28.900
+Het behoudt een goedgekeurde werkwijze tijdens een onderbreking in plaats van te beloven dat een kleine lokale applicatie elke berekening die door de service op afstand wordt uitgevoerd, kan reproduceren.
+
+01:20:28.900 --> 01:20:32.900
+Neem bijvoorbeeld een hypothetische onderhoudsbeoordeling van de aandrijfapparatuur van de verpakkingslijn.
+
+01:20:32.900 --> 01:20:41.900
+Technici vergelijken recente conditiemetingen met historisch gedrag en vergelijkbare apparatuur elders en geven vervolgens advies over welke onderdelen aandacht verdienen tijdens het volgende onderhoudsvenster.
+
+01:20:41.900 --> 01:20:44.900
+Die beoordeling kan een gedefinieerde weging hebben.
+
+01:20:44.900 --> 01:20:51.900
+De deadline wordt bepaald door het moment waarop het onderhoudsteam zijn werkzaamheden moet kiezen, dus verwerking op afstand blijft een redelijke optie als het resultaat binnenkomt voor die beslissing.
+
+01:20:51.900 --> 01:20:55.900
+Historische analyses en vergelijkingen tussen fabrieken volgen een vergelijkbare redenering.
+
+01:20:55.900 --> 01:21:03.900
+De gebruikers kunnen vaak wachten op een voltoide berekening, mits de applicatie aangeeft welke productieperiode deze omvat en geen onvolledige analyse presenteert als een voltoide beoordeling.
+
+01:21:03.900 --> 01:21:07.900
+Azure Functions kan geschikte gebeurtenisgestuurde onderdelen van deze regeling afhandelen.
+
+01:21:07.900 --> 01:21:16.900
+Een binnenkomende conditiesamenvatting kan bijvoorbeeld een functie activeren die de vereisde velden controleert, een afgebakende berekening uitvoert en een resultaat voor de onderhoudsapplicatie schrijft.
+
+01:21:16.900 --> 01:21:19.900
+Kies het uitvoeringsplan dat bij die specifieke taak past.
+
+01:21:19.900 --> 01:21:28.900
+Time-out-limieten voor functies, beschikbare resources en schaalgedrag zijn afhankelijk van de hostingoptie en configuratie, dus controleer deze voordat u een grote historische berekening aan één aanroep toewijst.
+
+01:21:28.900 --> 01:21:31.900
+Het leveringsgedrag is ook afhankelijk van de trigger.
+
+01:21:31.900 --> 01:21:41.900
+Sommige triggers ondersteunen herhaalpogingen onder specifieke voorwaarden, wat betekent dat de functie een nieuwe poging moet afhandelen zonder tegenstrijdige aanbevelingen te genereren of herhaalde invoer elke keer als nieuw bewijs te behandelen.
+
+01:21:41.900 --> 01:21:45.900
+Een succesvolle aanroep voltooit niet noodzakelijkerwijs de onderhoudscontrole.
+
+01:21:45.900 --> 01:21:53.900
+Als de functie een langere berekening elders delegeert, heeft de applicatie een aparte status, voltooid resultaat, nodig voordat iemand het resulterende advies als gereed voor gebruik kan presenteren.
+
+01:21:53.900 --> 01:21:56.900
+Stel nu dat Azure onbereikbaar wordt voor de volgende controle.
+
+01:21:56.900 --> 01:22:06.900
+De lokale applicatie zou de meest recente goedgekeurde onderhoudsaanbeveling kunnen bewaren, samen met de bromperiode, de goedkeuringsstatus en de voorwaarden waaronder onderhoud deze nog steeds mag gebruiken.
+
+01:22:06.900 --> 01:22:09.900
+Deze kopie zorgt voor continuïteit binnen een gedefinieerde limiet.
+
+01:22:09.900 --> 01:22:18.900
+Het stelt het team in staat om reeds geaccepteerd advies voor de betreffende apparatuur te raadplegen zonder te doen alsof het adviesmetingen of operationele wijzigingen bevat die na de berekening hebben plaatsgevonden.
+
+01:22:18.900 --> 01:22:29.900
+Een andere mogelijkheid is om een beperkte lokale regel te gebruiken. Een door de technische dienst goedgekeurde regel kan bijvoorbeeld een meting markeren voor handmatige controle wanneer deze een bepaalde limiet overschrijdt zonder de bredere vergelijking uit Azure uit te voeren.
+
+01:22:29.900 --> 01:22:41.900
+Houd de bevoegdheid van de regels beperkt. Een melding om een asset te inspecteren geeft niet automatisch toestemming voor voortgezet gebruik, stelt een bestaande onderhoudsvereiste niet uit en heft geen beperking op die de verantwoordelijke technicus al op de apparatuur heeft ingesteld.
+
+01:22:41.900 --> 01:22:53.900
+De operator moet weten welke service hij ontvangt en moet kunnen zien of het advies afkomstig is van een actuele beoordeling op afstand, een eerder goedgekeurd resultaat of de beperkte lokale regel, met behulp van termen die het onderhoudsteam begrijpt.
+
+01:22:53.900 --> 01:23:07.900
+Actualiteit vereist meer dan alleen een tijdstempel. Defineer de maximaal acceptabele leeftijd en de wijzigingen die het advies ongeldig maken, omdat het vervangen van een lager de beoordeling van gisteren ongeschikt kan maken, zelfs als de leeftijd binnen de normale limiet blijft.
+
+01:23:07.900 --> 01:23:21.900
+Deze ongeldigmakingsvoorwaarden horen thuis in de ontvangende applicatie. Als de relevante configuratie van de apparatuur verandert, moet de applicatie adviezen intrekken die niet langer van toepassing zijn, in plaats van de operator te laten afleiden dat de beperking elders in een onderhoudsrapport ligt.
+
+01:23:21.900 --> 01:23:32.900
+Sommige verlopen adviezen moeten niet meer beschikbaar zijn voor actie wanneer het gebruik van een oude aanbeveling tot een onaanvaardbare beslissing zou leiden. Het operationele gebruik ervan zou blokkeren en de persoon in plaats daarvan zou verwijzen naar de goedgekeurde handmatige controleprocedure.
+
+01:23:32.900 --> 01:23:40.900
+Behoud het onderscheid tussen geschiedenis en toestemming. Een oude beoordeling kan beschikbaar blijven voor onderzoek, terwijl deze duidelijk geen gezag heeft voor de huidige onderhoudsbeslissing.
+
+01:23:40.900 --> 01:23:56.900
+Dat een beoordeling is opgenomen, impliceert geen goedkeuring om ernaar te handelen. Het herstellen van de connectiviteit mag niet direct het vertrouwen in elke aanbeveling herstellen. De externe service heeft de relevante actuele input en een voltoide beoordeling nodig voordat de lokale applicatie de terugvalstatus vervangt door nieuw geaccepteerd advies voor die apparatuur.
+
+01:23:56.900 --> 01:24:07.900
+Test de overdracht bij de onderhoudsbeslissing zelf. Vraag of de persoon die de werkzaamheden selecteert, kan aangeven wat goedgekeurd blijft, wat herziening behoeft en welke actie moet wachten totdat een geschikte beoordeling beschikbaar is.
+
+01:24:07.900 --> 01:24:21.900
+Industriële AI voegt nog een plaatsingsmogelijkheid toe binnen dit patroon. We moeten onderscheid maken tussen werk dat een voorspellend model ontwikkelt en werk dat een geaccepteerd model toepast op binnenkomende productiedata, omdat deze taken verschillende locaties kunnen rechtvaardigen.
+
+01:24:21.900 --> 01:24:33.900
+Training wijzigt het model. Inferentie gebruikt een specifieke modelversie. Deze scheiding stelt u in staat te kiezen waar de ontwikkeling plaatsvindt zonder de productie te binden aan dezelfde locatie, hardware of release planning die door de ontwikkelaars wordt gebruikt.
+
+01:24:33.900 --> 01:24:45.900
+Tijdens de training leert de software patronen uit historische voorbeelden. Voor onze inspectietaak gebruiken engineers gelabelde afbeeldingen om het model aan te passen en beoordelen ze vervolgens de prestaties aan de hand van aparte voorbeelden die niet zijn gebruikt om de geleerde patronen te testen.
+
+01:24:45.900 --> 01:24:57.900
+Azure kan rekenkracht leveren voor dit ontwikkelingswerk. Als goedgekeurde trainingsdata daar al aanwezig zijn, kunnen engineers geschikte resources voor experimenten toewijzen zonder dat ze in elke fabriek die het model uiteindelijk zal gebruiken, dezelfde ontwikkelingscapaciteit hoeven te installeren.
+
+01:24:57.900 --> 01:25:05.900
+Toegang tot data kan die keuze beïnvloeden. Indien nodig moeten de afbeeldingen op locatie blijven, anders zou het overzetten ervan de ontwikkeling vertragen tot buiten het nuttige tijdsbestek.
+
+01:25:05.900 --> 01:25:13.900
+Lokale training kan het overwegen waard zijn, ondanks de aantrekkingskracht van remote computing. Kies resources op basis van het experiment, niet op basis van de label AI.
+
+01:25:13.900 --> 01:25:22.900
+Sommige trainingstaken vereisen grafische processoren, GPU's, terwijl andere taken geschikt zijn voor minder kostbare hardware, afhankelijk van het model, de dataset en de beschikbare tijd.
+
+01:25:22.900 --> 01:25:36.900
+Productie inferentie kent een ander resource profiel. Zodra engineers een model hebben geaccepteerd, kan het toepassen ervan op binnenkomende afbeeldingen veel minder rekenkracht vereisen dan training, hoewel de daadwerkelijke behoefte nog steeds moet worden gemeten op de beoogde productie hardware.
+
+01:25:36.900 --> 01:25:49.900
+Dat verschil maakt een edge implementatie in sommige gevallen praktisch. Reactietermijnen, het volume van de beeldoverdracht en de vereiste werking zonder externe connectiviteit kunnen lokale inferentie rechtvaardigen, zelfs wanneer de ontwikkeling afhankelijk is van een veel grotere computeromgeving in Azure.
+
+01:25:49.900 --> 01:26:01.900
+Acceptatie gaat vooraf aan de implementatie in de productielijn. Een nieuw model moet worden beoordeeld op basis van de defect typen en bedrijfsomstandigheden van het product, met speciale aandacht voor defecten die het mist en acceptabele verpakkingen die het afwijst.
+
+01:26:01.900 --> 01:26:14.900
+Een algemene nauwkeurigheidsscore lost deze afwegingen niet op. Kwaliteits- en proces-eigenaren hebben resultaten nodig die zodanig zijn uitgesplitst dat onacceptabele faalpatronen aan het licht komen, in plaats van een model goed te keuren omdat de gemiddelde prestaties beter zijn dan die van een eerdere versie.
+
+01:26:14.900 --> 01:26:28.900
+Verbruik een gecontroleerde dataset voor de beoordeling en bewaar de identiteit ervan. Als engineers het model herhaaldelijk afstemmen op dezelfde beoordelingsvoorbeelden, lopen ze het risico die voorbeelden indirect te leren kennen, waardoor het gerapporteerde resultaat minder representatief wordt voor onbekende productieinput.
+
+01:26:28.900 --> 01:26:43.000
+De geaccepteerde release omvat meer dan alleen het modelbestand. Leg de beslissingsdrempels voor de beeldvoorbereiding, de vereiste software en de toepasselijke productomstandigheden vast naast de modelversie, omdat het wijzigen van een van deze factoren het resultaat van een identieke afbeelding kan veranderen.
+
+01:26:43.400 --> 01:26:57.460
+Productiehardware vereist een eigen compatibiliteitstest. Een model dat is ontwikkeld met een bepaalde software, bibliotheek of accelerator, moet mogelijk worden geconverteerd voor een ander apparaat. Deze conversie kan van invloed zijn op de ondersteunde bewerkingen, het numerieke gedrag, de geheugenbehoefte of de uitvoeringstijd.
+
+01:26:57.460 --> 01:26:59.900
+Compressie van het model moet ook worden beoordeeld.
+
+01:27:00.220 --> 01:27:10.800
+Quantisatie, waarbij berekeningen met een lagere numerieke precisie worden uitgevoerd, kan de benodigde resources verminderen, maar engineers moeten controleren of het geconverteerde model nog steeds voldoet aan de inspectie- en acceptatie-eisen van de beoogde hardware.
+
+01:27:11.040 --> 01:27:13.940
+Test met een continu productiebelasting, niet met een enkele image.
+
+01:27:14.420 --> 01:27:18.800
+Geheugengebruik, beschikbaarheid van de accelerator en warmteontwikkeling kunnen de installatie tijdens een run beïnvloeden.
+
+01:27:19.020 --> 01:27:23.880
+Controleer daarom of het geaccepteerde model werkt onder de omstandigheden die de computer daadwerkelijk moet ondersteunen.
+
+01:27:23.880 --> 01:27:26.760
+Voer releases uit via een gecontroleerde productieprocedure.
+
+01:27:26.760 --> 01:27:35.460
+Controleer voordat de nieuwe versie wordt geactiveerd of de beoogde installatie het volledige geaccepteerde pakket bevat en of de gerapporteerde identiteit engineers in staat stelt latere resultaten te herleiden tot die release.
+
+01:27:35.620 --> 01:27:37.600
+Hou een getest rollback pakket beschikbaar.
+
+01:27:37.820 --> 01:27:48.860
+Als de nieuwe versie onacceptabel gedrag vertoont, moet het geautoriseerde team een manier hebben om de vorige geaccepteerde release te herstellen, inclusief de compatibele instellingen en software, in plaats van alleen een ouder bestand te selecteren.
+
+01:27:48.860 --> 01:27:52.800
+Monitoring controleert vervolgens of het geaccepteerde gedrag nog steeds geldt.
+
+01:27:52.860 --> 01:28:02.040
+Drift betekent dat de productieinput of de relatie daarvan tot het verwachte resultaat is veranderd, bijvoorbeeld doordat verpakkingsmateriaal, verlichting of het uiterlijk van een defect in de loop van de tijd verandert.
+
+01:28:02.200 --> 01:28:06.240
+Een veranderde inputverdeling verdient nader onderzoek geen automatische hurttraining.
+
+01:28:06.460 --> 01:28:15.300
+Vergelijk deze met gecontroleerde productievoorbeelden en kwaliteitsbevindingen, omdat een statistische verandering onschadelijk kan zijn, terwijl een gemist effect actie kan vereisen zonder een duidelijke verschuiving in de verdeling te veroorzaken.
+
+01:28:15.300 --> 01:28:18.780
+Wijs verantwoordelijkheid toe voor die controle en de operationele reactie daarop.
+
+01:28:18.860 --> 01:28:26.180
+Het team moet weten wanneer bewijs aanleiding geeft tot een herziening van het model, wanneer een ander onderdeel van de inspectie aandacht vereist en wie het gebruik van de betreffende versie kan beperken.
+
+01:28:26.360 --> 01:28:29.320
+Lokale inferentie kan nu een track eerbare voorspelling opleveren.
+
+01:28:29.520 --> 01:28:36.580
+Wanneer die voorspelling een bredere productiebeslissing ondersteunt, moet bij de plaatsing ook rekening worden gehouden met de informatie en beperkingen die nodig zijn om er een geaccepteerde handelwijze van te maken.
+
+01:28:36.760 --> 01:28:40.780
+Een voorspelling over de conditie van de apparatuur kan bepalen welke orders de productie kan voltooien.
+
+01:28:40.780 --> 01:28:47.360
+Planning heeft een breder bereik, omdat het verplaatsen van werk van de ene resource de eisen aan andere resources en de daaraan verbonden verplichtingen verandert.
+
+01:28:47.500 --> 01:28:50.020
+Planning vereist meer dan alleen de beschikbaarheid van een machine.
+
+01:28:50.480 --> 01:28:59.640
+Geavanceerde planning en scheduling, ofwel APS, bouwt plannen en schema's op rondproductiebeperkingen, inclusief de beschikbare capaciteit om de vereiste bewerkingen binnen de toegestaande tijd uit te voeren.
+
+01:28:59.820 --> 01:29:03.080
+Neem bijvoorbeeld een planningsbeslissing in onze hypothetische verpakkingsfabriek.
+
+01:29:03.080 --> 01:29:11.360
+Een verpakkingslijn valt uit en de planner moet beoordelen of het verplaatsen van de resterende orders naar een andere lijn de leveringen kan garanderen zonder de reeds geplande werkzaamheden te verstoren.
+
+01:29:11.540 --> 01:29:14.280
+Een beschikbare lijn is niet per se een geschikte vervanger.
+
+01:29:14.480 --> 01:29:22.360
+De gereedschappen op die lijn ondersteunen mogelijk slechts bepaalde verpakkingsformaten en het verplaatsen van een order kan een onsteltijd vereisen die capaciteit verbruikt die de planner juist voor de productie wilde gebruiken.
+
+01:29:22.540 --> 01:29:24.580
+Ook de volgorde van de orders kan van invloed zijn.
+
+01:29:24.580 --> 01:29:32.260
+Het gelijktijdig verwerken van compatibele producten kan de onsteltijd verkorten, terwijl het plaatsen van een spoedorder als eerste een levering kan garanderen ten koste van meerdere orders die erop volgen.
+
+01:29:32.400 --> 01:29:35.120
+Het planningssysteem heeft deze regels expliciet nodig.
+
+01:29:35.420 --> 01:29:43.820
+Het resultaat is afhankelijk van de aangeleverde beperkingen en prioriteiten, dus het planningsteam moet bepalen welke limieten vaststaan en welke voorkeuren tegen elkaar kunnen worden afgewogen.
+
+01:29:44.040 --> 01:29:47.240
+ERP en MES-systemen leveren verschillende input voor die berekening.
+
+01:29:47.240 --> 01:29:57.360
+ERP kan orderverijsten en planningsgegevens leveren, terwijl MES-uitvoeringscontext biedt die helpt vast te stellen wat er nog moet worden voltooid en welke resources momenteel dat werk ondersteunen.
+
+01:29:57.620 --> 01:30:00.600
+Geen van beide inputs alleen is voldoende voor een haalbare planning.
+
+01:30:00.840 --> 01:30:09.300
+Een bedrijfsrecord kan een openstaande hoeveelheid tonen, terwijl de productie al een deel ervan heeft voltooid, waardoor de berekening tijd reserveert voor werk dat niet langer nodig is.
+
+01:30:09.460 --> 01:30:12.180
+Planning vereist daarom een gedefinieerde beginsituatie.
+
+01:30:12.180 --> 01:30:21.400
+Voordat een berekening wordt gestart, moet worden vastgesteld welke uitvoeringsupdates erin zijn opgenomen, welke orders nog openstaan en hoe rekening wordt gehouden met reeds lopend werk dat de planner niet zomaar kan verplaatsen.
+
+01:30:21.560 --> 01:30:23.600
+Die beginsituatie moet een tijdslimiet hebben.
+
+01:30:23.840 --> 01:30:33.580
+Als de berekening wordt uitgevoerd terwijl de productie doorgaat, moet de output de gebruikte status aangeven, zodat de planner kan controleren of latere gebeurtenissen de voorgestelde wijzigingen ongeldig maken.
+
+01:30:33.580 --> 01:30:48.220
+Omdat berekeningen meerdere productielijnen of fabrieken kunnen ontvatten, kan een planningsapplicatie alternatieve toewijzingen vergelijken met behulp van remote computing, mits de implementatie, gegevenstoegang en beslissingsvensterondersteuning dit toelaten, en deze vergelijkingen voltooien voordat de planneractie moet ondernemen.
+
+01:30:48.720 --> 01:30:50.840
+Rekensnelheid alleen is niet voldoende voor de plaatsing.
+
+01:30:51.020 --> 01:31:00.040
+Een snelle berekening op basis van de resterende hoeveelheden van gisteren kan een minder bruikbaar schema opleveren dan een langzamere berekening die rekening houdt met de productiestatus die nodig is voor de beslissing van vandaag.
+
+01:31:00.040 --> 01:31:12.060
+Meet de actualiteit van elke belangrijke input. De beschikbaarheid van materialen en de status van apparatuur kunnen met verschillende snelheden worden bijgewerkt, dus een recente tijdstempel in de planningsdataset mag niet impliceren dat elke beperking de omstandigheden op datzelfde moment weerspiegelt.
+
+01:31:12.240 --> 01:31:24.300
+Het beslissingsvenster omvat ook menselijke controle. Als de planner een goedgekeurd schema nodig heeft voor de volgende verzendperiode, zorg er dan voor dat er voldoende tijd is om de voorgestelde wijzigingen te inspecteren in plaats van het hele venster te besteden aan het zoeken naar een beter wiskundig resultaat.
+
+01:31:24.300 --> 01:31:36.200
+Definiëer wat een retourschema acceptabel maakt. De planningsverantwoordelijke moet vaststellen of een haalbaar resultaat binnen de beschikbare tijd voldoende is en hoe om te gaan met een berekening die eindigt zonder te voldoen aan de vereiste planningsvoorwaarden.
+
+01:31:36.320 --> 01:31:48.020
+Deze verbinding wordt dan een kwestie van uitvoeringscontinuïteit. De fabriek moet lokaal toegang hebben tot het laatst goedgekeurde schema, inclusief de revisie en de toepasselijke scope, zodat de ploegendienst niet afhankelijk is van het heropenen van een externe planningssessie om goedgekeurd werk te vinden.
+
+01:31:48.020 --> 01:31:59.540
+Een goedgekeurd schema heeft ook tijdens een stilstand beperkingen. Als apparatuur uitvalt of materiaal niet meer beschikbaar is, heeft de ploegen methode nodig om wijzigingen vast te leggen en te bepalen welke onderdelen van het schema niet langer haalbaar zijn.
+
+01:31:59.760 --> 01:32:03.080
+Geef lokale wijzigingen een benoemde bevoegdheid en een toegestane rijkwijte.
+
+01:32:03.260 --> 01:32:12.740
+Een supervisor kan bijvoorbeeld gemachtigd zijn om gereedstaande orders op één lijn opnieuw te rangschikken, terwijl het verplaatsen van werk tussen fabrieken en planningsbeslissing blijft die informatie vereist die niet beschikbaar is op de locatie waar de verbinding is verbroken.
+
+01:32:12.740 --> 01:32:25.520
+Bewaar deze lokale beslissingen voor latere afstemming. Wanneer de planning op afstand wordt hervat, moet de beginsituatie de daadwerkelijk voltooide werkzaamheden en lokaal reeds geaccepteerde wijzigingen bevatten, in plaats van te berekenen op basis van het schema dat voor de onderbreking is uitgegeven.
+
+01:32:25.680 --> 01:32:28.160
+De output bevat nu een operationele verplichting.
+
+01:32:28.400 --> 01:32:38.780
+Zodra een planner een herzien schema accepteert, is de volgende vraag hoe de instructies de fabriek bereiken en toegestane uitvoeringsverzoeken worden zonder een berekend plan als directe bevoegdheid over de apparatuur te beschouwen.
+
+01:32:38.780 --> 01:32:42.680
+Het accepteren van een schema autoriseert niet elke instructie die het kan genereren.
+
+01:32:42.840 --> 01:32:51.140
+De verbinding die productiegegevens naar Azure verzendt, mag geen automatisch recht hebben om instructies terug te sturen naar de apparatuur, zelfs niet wanneer beide uitwisselingen dezelfde applicatie betreffen.
+
+01:32:51.360 --> 01:32:53.840
+Scheidt het rapportagepad van de opdracht bevoegdheid.
+
+01:32:54.000 --> 01:33:02.460
+Een service die gemachtigd is om de lijn status te lezen, heeft een aparte, expliciet goedgekeurde machtiging nodig voordat deze een verzoek kan indienen dat de volgende stappen van de productie wijzigt.
+
+01:33:02.800 --> 01:33:05.640
+Definiëert toegestane verzoeken als specifieke bewerkingen.
+
+01:33:05.640 --> 01:33:15.580
+Het klaarzetten van deze goedgekeurde taak voor beoordeling door de operator geeft de ontvanger een afgebakende taak, terwijl het schrijven van deze waarde naar dit adres een veel bredere mogelijkheid biedt met minder productie gerelateerde betekenis.
+
+01:33:15.740 --> 01:33:28.580
+Het verzoek moet voldoende informatie bevatten voor een beslissing, waaronder de beoogde ontvanger, de gevraagde bewerking, de relevante productierevisie, de identiteit van de afzender en een unieke verzoekidee die ongewijzigd blijft als de afzender de levering herhaalt.
+
+01:33:28.580 --> 01:33:40.660
+Toegangscontroles horen ook bij de ontvangende partij thuis. Een verzoek kan via een geauthenticeerde verbinding binnenkomen, maar toch een bewerking aanvragen die de versedende service niet mag uitvoeren voor die specifieke lijn of productiezone.
+
+01:33:40.660 --> 01:33:52.580
+Controleer het verzoek op basis van de beoogde rijkwijten. Een identiteit die gemachtigd is om werk klaar te zetten op één verpakkingslijn, mag geen toestemming krijgen om werk elders vrij te geven, alleen omdat beide lijnen instructies ontvangen via dezelfde fabriekstoepassing.
+
+01:33:53.000 --> 01:34:03.920
+Tijdlimieten moeten met de instructie meer reizen. Een verzoek moet aangeven wanneer het verloopt en de ontvanger heeft een voldoende betrouwbare tijdreferentie nodig om instructies te weigeren waarvan de toegestane periode is verstreken voordat ze worden uitgevoerd.
+
+01:34:03.920 --> 01:34:11.920
+Een oude instructie kan onjuist worden zonder dat de inhoud ervan verandert. Stel dat een planner een order intrekt terwijl het eerdere verzoek om de taak klaar te zetten nog op levering wacht.
+
+01:34:12.100 --> 01:34:17.600
+De ontvanger moet de toepasselijke order revisie controleren in plaats van de ontvangst te accepteren als bewijs van voortdurende goedkeuring.
+
+01:34:17.860 --> 01:34:29.220
+Controleer de huidige machine en productiestatus voor acceptatie van een verzoek voor taakvoorbereiding. Dit kan onder andere inhouden of de productielijn nog steeds is toegewezen aan de opgegeven order en of een tussentijdse lokale beslissing de vervolgstappen heeft gewijzigd.
+
+01:34:29.220 --> 01:34:40.160
+Afwijzing vereist een expliciet resultaat. Geef een reden terug die de verzedende applicatie kan interpreteren, zoals een verlopen verzoek of een conflicterende productierevisie, in plaats van de verzender te laten gissen of een nieuwe afleveringspoging wel zal slagen.
+
+01:34:40.340 --> 01:34:47.340
+Herhaalde levering vereist een andere reactie dan herhaalde actie. Als een verzender de bevestiging verliest, kan deze hetzelfde verzoek opnieuw verzenden.
+
+01:34:47.540 --> 01:34:52.320
+De ontvanger moet deze identificatie herkennen in plaats van een tweede fysieke bewerking uit te voeren.
+
+01:34:52.540 --> 01:34:55.780
+Bewaar een duurzaam register van geaccepteerde verzoekidentificaties.
+
+01:34:55.780 --> 01:35:04.660
+Dit register moet bestand zijn tegen de onderbrekingen die in het ontwerp zijn opgenomen, anders kan het herstarten van de ontvangende applicatie het geheugen wissen en een herhaalde instructie opnieuw als nieuw laten verschijnen.
+
+01:35:04.820 --> 01:35:07.600
+De identificatie moet ook een consistente payload hebben.
+
+01:35:07.840 --> 01:35:17.620
+Als een verzender een bestaande identificatie hergebruikt met andere instructies, wijst dit conflict dan af in plaats van toe te staan dat een ogenschijnlijk bekend verzoek stilletjes verandert wat de ontvanger eerder heeft geaccepteerd.
+
+01:35:17.620 --> 01:35:20.900
+Fysieke voltooiing kan nog steeds een onzekere uitkomst opleveren.
+
+01:35:21.060 --> 01:35:29.720
+Als apparatuur een actie uitvoert, maar de bevestiging verdwijnt voordat de ontvangende applicatie deze registreert, kan het herhalen van de actie onacceptabel zijn, zelfs als de software de voltooiing niet kan bewijzen.
+
+01:35:29.940 --> 01:35:32.000
+Zorg voor een manier om deze onzekerheid op te lossen.
+
+01:35:32.000 --> 01:35:39.980
+De ontvanger moet mogelijk een transactierecord van de apparatuur raadplegen of een geautoriseerde lokale controle uitvoeren, waarbij verdere uitvoering wordt uitgesteld totdat het daadwerkelijke resultaat voldoende duidelijk is om verder te gaan.
+
+01:35:40.180 --> 01:35:43.000
+Maak onderscheid tussen acceptatie en voltooiing in de geretourneerde status.
+
+01:35:43.460 --> 01:35:53.620
+Apostrof, geaccepteerd voor beoordeling, uitvoering gestart en, voltooid, beschrijven verschillende verplichtingen, dus de externe applicatie mag de eerste bevestiging niet beschouwen als een bevestiging dat de productie de instructie heeft uitgevoerd.
+
+01:35:53.760 --> 01:35:56.280
+De lokale autoriteit heeft een aangewezen eigenaar nodig.
+
+01:35:56.280 --> 01:36:06.120
+In onze verpakkingsfabriek kan de overeengekomen procedure bijvoorbeeld inhouden dat de ploegleider een voorbereide taak goedkeurt, terwijl de ontvangende dienst controleert of de goedkeuring nog steeds van kracht is voordat het goedgekeurde verzoek wordt vrijgegeven.
+
+01:36:06.880 --> 01:36:09.080
+Registreer de beslissing samen met de instructie.
+
+01:36:09.260 --> 01:36:20.580
+Het addedspoor moet het oorspronkelijke verzoek, de uitgevende instantie, lokale controles, de vereiste goedkeuring van de operator en het uiteindelijke resultaat met elkaar verbinden, zonder dat aparte teams later de relatie hoeven te reconstrueren.
+
+01:36:20.580 --> 01:36:32.460
+Conflicterende lokale beslissingen moeten zichtbaar blijven. Als de supervisor een verzoek afwijst omdat de lijn opnieuw is toegewezen, retourneer dan die uitkomst en verrijs een nieuwe geautoriseerde instructie in plaats van geautomatiseerde herhaalpogingen de afwijzing te laten overroelen.
+
+01:36:32.660 --> 01:36:35.860
+Dit geeft de communicatie tussen de cloud en de fabriek een gedefinieerd contract.
+
+01:36:35.860 --> 01:36:45.840
+De externe applicatie stelt een toegestaande bewerking voor en de fabriek accepteert, wijst deze af of houdt deze in de wacht op basis van de huidige bevoegdheid en status, waarbij onzekerheid wordt behandeld als een voorwaarde die moet worden opgelost.
+
+01:36:46.060 --> 01:36:47.840
+Deze beloftes moeten nu worden bewezen.
+
+01:36:48.080 --> 01:36:59.000
+Voordat dit pad in productie wordt gebruikt, moet het team aantonen dat onderbroken uitwisselingen en herhaalde verzoeken het beoogde fysieke resultaat behouden en niet alleen dat berichten uiteindelijk hun bestemming bereiken.
+
+01:37:00.000 --> 01:37:04.240
+Maak van elke operationele belofte een oefening met een waarneembaar productieresultaat.
+
+01:37:04.240 --> 01:37:11.620
+Begin bij het werkbelastingsoverzicht, kies de vereiste die wordt uitgedaagd en noteer wat als een geslaagde test geldt voordat iemand de fout introduceert.
+
+01:37:11.840 --> 01:37:14.200
+Hou de eerste oefeningen buiten de live productie.
+
+01:37:14.420 --> 01:37:25.020
+Gebruik een representatieve testinstallatie, simulatie of goedgekeurd onderhoudsvenster, waarbij de verantwoordelijke engineers overeen komen welke fouten kunnen worden geïntroduceerd zonder mensen, apparatuur of vrijgegeven producten aan schade bloot te stellen.
+
+01:37:25.240 --> 01:37:28.300
+Wijs iemand aan om de oefening te begeleiden en deze indien nodig te stoppen.
+
+01:37:28.300 --> 01:37:39.700
+Wijs waarnemers specifieke verantwoordelijkheden toe, zoals het observeren van de inspectieprocedure, het controleren van opgeslagen bewijsmateriaal en het vastleggen van wat het team daadwerkelijk ervaart, in plaats van volledig te vertrouwen op applicatielogboeken.
+
+01:37:39.880 --> 01:37:51.680
+Begin met het verlies van de externe verbinding, verbreek de goedgekeurde testroute terwijl de inspectie actief is en probeer vervolgens de bewerkingen uit te voeren die vallen onder het operationele plan voor een verbroken verbinding, inclusief een herstart als voortgezet herstel zonder die route onderdeel is van de vereiste.
+
+01:37:51.680 --> 01:37:55.600
+Beoordeel de oefening aan de hand van geïnspecteerde pakketten niet op de uptime van de server.
+
+01:37:55.820 --> 01:38:04.760
+Controleer of elk testpakket de vereiste verwerking krijgt en of een niet beschikbaar resultaat de goedgekeurde, verslechterde respons oplevert, waarbij de getroffen items achteraf identificeerbaar zijn.
+
+01:38:04.920 --> 01:38:07.500
+Een defecte node stelt een andere aanname ter discussie.
+
+01:38:07.700 --> 01:38:17.680
+Stop een aangewezen computernood via een goedgekeurde methode en observeer vervolgens of de workloads ervan herstellen op de beoogde infrastructuur en of dat herstel binnen de door de records toegestane onderbreking blijft.
+
+01:38:18.080 --> 01:38:20.340
+Let tijdens deze oefening op gedeeltelijk herstel.
+
+01:38:20.340 --> 01:38:29.700
+Een vervangende instantie kan nieuw verkeer accepteren terwijl de configuratie of opgeslagen status nog niet aanwezig is om het correct te verwerken, dus controleer de uitvoer voordat u de service als hersteld verklaart.
+
+01:38:29.860 --> 01:38:32.920
+Verbruik vervolgens de toegewezen bufferruimte in de testomgeving.
+
+01:38:33.200 --> 01:38:36.660
+Voer gecontroleerde records in totdat de geconfigureerde limieten van kracht worden.
+
+01:38:36.880 --> 01:38:43.720
+Controleer vervolgens of het vereiste bewijsmateriaal beschermd blijft en of de resulterende productiebeperking verschijnt waar de ploeg deze kan toepassen.
+
+01:38:43.960 --> 01:38:46.360
+Traceer de getroffen test items via de records.
+
+01:38:46.360 --> 01:38:56.580
+Het team moet in staat zijn om succesvol bewaard bewijsmateriaal te onderscheiden van bewijsmateriaal dat nooit is geaccepteerd, zonder ongerelateerde logbestanden te doorzoeken om te bepalen welke productie een kwaliteitscontrole nodig heeft.
+
+01:38:56.760 --> 01:38:59.360
+Een fout met de inloggegevens vereist ook een gecontroleerde testcase.
+
+01:39:00.180 --> 01:39:09.000
+Gebruik een testreferentie met een geplande vervaldatum, laat deze verlopen tijdens de oefening en bevestig dat de applicatie de goedgekeurde toegangsreactie volgt in plaats van stilletjeswerk te laten vallen.
+
+01:39:09.220 --> 01:39:13.020
+Vertraag vervolgens een downstream service zonder deze volledig ontoegankelijk te maken.
+
+01:39:13.020 --> 01:39:21.440
+Introduceer een gecontroleerde reactievertraging en observeer of wachtende verzoeken resources verbruiken totdat een andere workload eronder leidt of dat de ontworpen limieten de verstoring beperken.
+
+01:39:21.640 --> 01:39:23.800
+Dat onderscheid kan bepalend zijn voor de plaatsing.
+
+01:39:23.980 --> 01:39:33.920
+Een service die een schone ontkoppeling overleeft, kan falen tijdens intermitterende reacties, dus test het gedrag dat de productie zou kunnen ondervinden in plaats van alleen fouten te kiezen die eenvoudige, onmiddellijke foutmeldingen opleveren.
+
+01:39:33.920 --> 01:39:45.580
+Hou de herstelfase in de gaten. Zodra de fout is verholpen, meet u of de achterstand binnen de gestelde termijn wordt weggewerkt, terwijl de huidige inspectie blijft voldoen aan de verrijste in plaats van de oefening te beëindigen bij de eerste succesvolle verbinding.
+
+01:39:45.860 --> 01:39:47.920
+Gebruik een bekende set test records voor reconciliatie.
+
+01:39:48.820 --> 01:39:52.260
+Vergelijk wat het systeem is binnengekomen met wat de geaccepteerde bestemming heeft bereikt.
+
+01:39:52.260 --> 01:39:57.880
+Identificeer ontbrekende of dubbele records en bevestig dat herhaalde levering geen extra productieproblemen heeft veroorzaakt.
+
+01:39:58.040 --> 01:40:01.260
+Controleer de configuratieconsistentie voordat de oefening wordt afgesloten.
+
+01:40:01.480 --> 01:40:11.740
+Vergelijk de actieve versies en instellingen op herstelde componenten met de goedgekeurde release, inclusief alle instanties die opnieuw zijn opgestart terwijl configuratie-services niet beschikbaar waren of terwijl een update gedeeltelijk was voltooid.
+
+01:40:11.960 --> 01:40:14.700
+Geef een beperkte werking een eigen acceptatiecriterium.
+
+01:40:14.940 --> 01:40:19.340
+Waarnemers moeten bevestigen dat de applicatie alleen het werk toestaat dat voor die conditie is goedgekeurd,
+
+01:40:19.340 --> 01:40:24.780
+Beperkingen correct communiceert en elke volgende stap blokkeert die de geaccepteerde operationele grens zou overschrijden.
+
+01:40:25.100 --> 01:40:27.020
+Registreer hoe lang elke conditie duurt.
+
+01:40:27.260 --> 01:40:33.280
+Vermeld het interval voor detectie, de tijd die nodig is voor de geautoriseerde reactie en de periode tot geverifieerd herstel,
+
+01:40:33.480 --> 01:40:37.880
+omdat de werkbelasting meer beperkingen kan opleggen dan alleen de herstartduur van de applicatie zelf.
+
+01:40:38.060 --> 01:40:40.740
+Een mislukte oefening moet een technische beslissing veranderen.
+
+01:40:40.740 --> 01:40:44.060
+Als het inspectiepad vastloopt omdat gedeelde opslag niet meer reageert,
+
+01:40:44.060 --> 01:40:50.900
+identificeer dan de verantwoordelijke afhankelijkheid en herzie het ontwerp of de gekleende operationele capaciteit voordat dezelfde acceptatietest wordt herhaald.
+
+01:40:51.100 --> 01:40:53.900
+Vers zoepel de acceptatiecriteria daarna niet stilletjes.
+
+01:40:54.100 --> 01:40:57.700
+Elke voorgestelde wijziging van de verrijste moet worden goedgekeurd door de productieverantwoordelijke,
+
+01:40:57.940 --> 01:40:59.720
+waarbij de herziene consequentie duidelijk moet zijn.
+
+01:40:59.880 --> 01:41:04.440
+Een teleurstellend testresultaat mag niet worden beschouwd als toestemming om een groter risico te accepteren.
+
+01:41:04.440 --> 01:41:07.140
+Bewaar het bewijsmateriaal bij het plaatsingsverslag.
+
+01:41:07.320 --> 01:41:15.460
+De locatie heeft nu een getest operationeel bereik en elke onopgeloste fout geeft precies aan welke aanname nog steeds verhindert dat de plaatsing productiegoedkeuring krijgt.
+
+01:41:15.620 --> 01:41:18.980
+De resultaten van de oefening stellen ons in staat een fabrieksbrede toezegging te doen.
+
+01:41:19.160 --> 01:41:21.360
+In plaats van geïsoleerde installaties goed te keuren,
+
+01:41:21.540 --> 01:41:26.840
+kunnen we nu bepalen welke productiecapaciteiten de locatie gezamenlijk ondersteunt en welke afhankelijkheden ertussen worden geaccepteerd.
+
+01:41:26.980 --> 01:41:29.620
+Ik zou de verpakkingsfabriek per productiegebied beoordelen.
+
+01:41:29.620 --> 01:41:35.080
+Vraag voor elk gebied of de goedgekeurde werkbelastingen nog steeds aan de vereis te voldoen wanneer het aan grenzende gebied bezet,
+
+01:41:35.280 --> 01:41:39.540
+losgekoppeld of in onderhoud is, aan de hand van het bewijsmateriaal dat tijdens de tests is verzameld.
+
+01:41:39.760 --> 01:41:44.120
+Deze beoordeling kan incompatibele aannames tussen anderszins acceptabele ontwerpen aan het licht brengen.
+
+01:41:44.260 --> 01:41:48.580
+Het ene team heeft mogelijk inspectie goedgekeurd op basis van de aanname dat de opslag in de fabriek altijd reageert,
+
+01:41:48.780 --> 01:41:53.140
+terwijl het opslagteam onderhoudsonderbrekingen heeft goedgekeurd op basis van de aanname dat inspectie nooit op op opslag wacht.
+
+01:41:53.360 --> 01:41:56.440
+Los dit conflict op voordat de gecombineerde installatie wordt goedgekeurd.
+
+01:41:56.440 --> 01:42:01.520
+Beide teams hebben dezelfde operationele overeenkomst nodig, inclusief welke service mogelijk niet beschikbaar is
+
+01:42:01.520 --> 01:42:05.240
+en wat de productie tijdens de onderbreking nog kan doen zonder de geaccepteerde limieten te overschrijden.
+
+01:42:05.420 --> 01:42:08.940
+Voor goedkeuring door de inspectie moet de lokale grens nauwkeurig worden gedefinieerd.
+
+01:42:09.160 --> 01:42:12.840
+Dit kan bijvoorbeeld betrekking hebben op één station en de bijbehorende apparatuurinterface,
+
+01:42:13.080 --> 01:42:19.480
+waarbij veiligheid en beweging onder de eigen besturingssystemen blijven vallen in plaats van de verantwoordelijkheid te worden van het gedeelde industriële dataplatform.
+
+01:42:19.700 --> 01:42:23.040
+Vervolgens moeten de services die productiegebieden overstijgen worden onderzocht.
+
+01:42:23.040 --> 01:42:26.920
+Plant Buffering en Context Services vereisen een goedgekeurde gebruikerslijst,
+
+01:42:27.080 --> 01:42:32.320
+omdat het toevoegen van een extra lijn de vraag verandert en de afhankelijkheid van de productie van één installatie kan vergroten.
+
+01:42:32.540 --> 01:42:36.420
+Nieuwe gebruikers en technische wijzigingen moeten worden doorgevoerd, geen informele verbinding.
+
+01:42:36.640 --> 01:42:39.260
+Een project mag geen toestemming krijgen om een gedeelde service te gebruiken,
+
+01:42:39.500 --> 01:42:42.920
+simpelweg omdat het het eindpunt kan bereiken en de eerste berichten succesvol lijken aan te komen.
+
+01:42:43.120 --> 01:42:46.360
+De Azure workloads hebben eveneens duidelijke acceptatiegrenzen nodig.
+
+01:42:46.360 --> 01:42:49.660
+Historische analyses en floatleren kunnen meerdere fabrieken bedienen,
+
+01:42:49.860 --> 01:42:56.540
+terwijl geschikte planningswerkzaamheden alleen op afstand kunnen worden uitgevoerd binnen de door de gebruikers goedgekeurde actualiteits- en beslissingsvensters.
+
+01:42:56.840 --> 01:43:00.420
+Delen op afstand heft de operationele beperkingen van elke locatie niet op.
+
+01:43:00.500 --> 01:43:03.100
+Als de ene fabriek langer kan wachten op een planningsresultaat dan de andere,
+
+01:43:03.260 --> 01:43:07.840
+moet de gemeenschappelijke service aan beide verrijsten voldoen of de werkzaamheden die niet kunnen worden ondersteund expliciet uitsluiten.
+
+01:43:08.080 --> 01:43:09.640
+Vergelijk nu de plaatsingen met elkaar.
+
+01:43:09.640 --> 01:43:15.760
+Een keuze die economisch lijkt voor de ene workload, kan bandbreedte, opslagruimte of ondersteuningscapaciteit verbruiken die elders al is gereserveerd.
+
+01:43:15.900 --> 01:43:20.520
+De fabriek moet daarom de gecombineerde vraag evalueren in plaats van elk project afzonderlijk goed te keuren.
+
+01:43:20.740 --> 01:43:23.460
+Gebruik productie prioriteiten om conflicten op te lossen.
+
+01:43:23.620 --> 01:43:25.980
+Als twee workloads tijdens het herstelproces met elkaar concurreren,
+
+01:43:26.220 --> 01:43:28.800
+moeten de eigenaren een overeengekomen toewijzing hebben voor de implementatie
+
+01:43:28.800 --> 01:43:33.340
+en mag er geen wedstrijd plaatsvinden waarbij de applicatie de meeste verbindingen opent of de meest agressieve gegevens ophaalt.
+
+01:43:33.580 --> 01:43:35.420
+Hetzelfde geldt voor de verantwoordelijkheid.
+
+01:43:35.420 --> 01:43:39.980
+Elke afhankelijkheid die door teams wordt gedeeld, moet een verantwoordelijke hebben voor het oplossen van meningsverschillen,
+
+01:43:40.120 --> 01:43:46.320
+inclusief de bevoegdheid om de productieautoriteit te betrekken wanneer een technische reparatie alleen de beloofde operationele functionaliteit niet kan herstellen.
+
+01:43:46.540 --> 01:43:48.940
+Leg ook vast wat een workload later zou kunnen verplaatsen.
+
+01:43:49.080 --> 01:43:53.460
+Een gewijzigde deadline, een ander gegevensbeleid of verlies van ondersteuningsdekking kunnen een nieuwe plaatsing rechtvaardigen,
+
+01:43:53.660 --> 01:43:56.300
+zelfs als de applicatie zelf geen enkele nieuwe functionaliteit heeft gekregen.
+
+01:43:56.500 --> 01:43:59.220
+Zo wordt voorkomen dat de locatie een vaststaand gegeven wordt.
+
+01:43:59.220 --> 01:44:03.700
+De beslissing om dit lokaal uit te voeren, moet gebaseerd blijven op de huidige vereisten en bewijzen,
+
+01:44:03.860 --> 01:44:08.540
+in plaats van een permanent antwoord dat wordt bewaard omdat een verplaatsing een ongemakkelijke discussie zou heropenen.
+
+01:44:08.740 --> 01:44:11.520
+Voordat u akkoord gaat, doorloop één volledige productiewijziging,
+
+01:44:11.680 --> 01:44:16.300
+neem een goedgekeurde volgende order en controleer of de fabriek aan alle vereisten kan voldoen om deze te starten
+
+01:44:16.300 --> 01:44:20.080
+onder de omstandigheden van de verbroken verbindingen die het operationeel plan claimt te ondersteunen.
+
+01:44:20.200 --> 01:44:22.040
+Kijk verder dan het werk dat al gaande is.
+
+01:44:22.220 --> 01:44:24.740
+Een productielijn kan het product van vandaag succesvol afronden,
+
+01:44:24.980 --> 01:44:27.520
+terwijl er iets ontbreekt dat nodig is voor de eerste productie run van morgen.
+
+01:44:27.520 --> 01:44:32.300
+Continuiteit moet daarom zowel de volgende toegestane overgang als de huidige cyclus omvatten.
+
+01:44:32.500 --> 01:44:35.820
+Eén onopgeloste vereisten kan de claim van de hele fabriek beperken.
+
+01:44:36.020 --> 01:44:40.340
+Als de volgende order nog steeds een externe goedkeuring vereist, legt die beperking dan duidelijk vast,
+
+01:44:40.580 --> 01:44:44.360
+zelfs als alle productiecomputers gezond blijven en alle huidige inspectietests slagen.
+
+01:44:44.580 --> 01:44:47.680
+Lokale hardware garandeert geen volledig lokaal productieproces.
+
+01:44:47.880 --> 01:44:51.640
+Een gezonde edge-server kan de volgende productie run alsnog blokkeren als een vereiste goedkeuring
+
+01:44:51.640 --> 01:44:54.940
+of opstartcontrole afhankelijk is van Azure en niemand een alternatief heeft goedgekeurd.
+
+01:44:54.940 --> 01:44:57.700
+Benoem die afhankelijkheid voordat de storing dat voor u doet.
+
+01:44:57.900 --> 01:45:02.260
+Welke workload in uw fabriek zou de eerste vereiste functionaliteit verliezen zonder Azure toegang
+
+01:45:02.260 --> 01:45:05.520
+en welke fallback heeft u daadwerkelijk goedgekeurd voor dat specifieke faalpunt?

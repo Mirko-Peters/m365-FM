@@ -1,0 +1,4555 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.680
+10 urządzeń działa. Obserwujesz, jak przechodzą przez autopilota, logujesz się, czekasz, pulpit.
+
+00:00:03.800 --> 00:00:09.280
+Wszyscy są zadowoleni, więc skalujesz i 10 tysięcy urządzeń zaczyna zachowywać się w sposób, którego nikt się nie spodziewał.
+
+00:00:09.460 --> 00:00:12.260
+Jeśli chcesz zrozumieć, dlaczego tak się dzieje, zasubskrybuj ten podcast.
+
+00:00:12.540 --> 00:00:16.480
+Wyjaśniamy, dlaczego wdrożenia Intune i autopilota kończą się niepowodzeniem po pilotażu i co z tym zrobić.
+
+00:00:16.660 --> 00:00:17.800
+Oto dzisiejsze twierdzenie.
+
+00:00:18.060 --> 00:00:21.760
+Autopilot nie zawodzi z powodu błędów, zawodzi z powodu modelu, na którym stoi.
+
+00:00:21.980 --> 00:00:26.080
+Założenia, że urządzenie to element, który konfigurujesz, a nie sekwencja, którą organizujesz.
+
+00:00:26.080 --> 00:00:27.620
+Przejdziemy przez to po kolei.
+
+00:00:27.760 --> 00:00:34.920
+Ścieżki rejestracji, kolejność aplikacji, strona ze stanem rejestracji, pierścienie aktualizacji, rozwiązywanie problemów, raportowanie i nawyki, które utrzymują flotę w dobrym stanie.
+
+00:00:35.120 --> 00:00:37.100
+Ale najpierw krótka uwaga od sponsora.
+
+00:00:37.360 --> 00:00:39.960
+Segment sponsora Stella Migrator for Exchange.
+
+00:00:40.200 --> 00:00:42.440
+Wdrażanie urządzeń rzadko odbywa się w pojedynkę.
+
+00:00:42.660 --> 00:00:47.720
+W większości organizacji, podczas gdy jeden zespół przeprowadza laptopy przez autopilota, inny zespół przenosi skrzynki pocztowe.
+
+00:00:47.720 --> 00:00:51.440
+Ci sami użytkownicy, te same tygodnie, ta sama pomoc techniczna odbierająca połączenia.
+
+00:00:51.620 --> 00:00:55.680
+A kiedy obie fale trafiają na tę samą osobę, nikt nie jest w stanie stwierdzić, która zmiana zepsuła im poranek.
+
+00:00:55.860 --> 00:00:59.300
+Stella Migrator for Exchange został stworzony z myślą o skrzynce pocztowej w tym problemie.
+
+00:00:59.440 --> 00:01:06.680
+To narzędzie do migracji, które przenosi skrzynki pocztowe między środowiskami Exchange, w tym do Microsoft 365, i umożliwia planowanie partii oraz kontrolę nad uruchomieniem każdej z nich.
+
+00:01:06.820 --> 00:01:08.140
+Ta kontrola ma tutaj znaczenie.
+
+00:01:08.420 --> 00:01:11.560
+Możesz zaplanować przeniesienie skrzynek pocztowych wokół fal urządzeń, a nie na nie.
+
+00:01:11.560 --> 00:01:14.420
+Wróćmy teraz do sedna problemu, dlaczego program pilotażowy kłamie?
+
+00:01:14.580 --> 00:01:16.180
+Dlaczego program pilotażowy kłamie tobie?
+
+00:01:16.320 --> 00:01:18.540
+Pomyśl o tym, gdzie tak naprawdę działa program pilotażowy.
+
+00:01:18.700 --> 00:01:24.920
+Czysta sieć, sprzęt, który sam wybrałeś użytkownicy, którzy się zgłosili, którzy znają twoje imię i którzy cierpliwie poczekają, aż ekran pozostanie tam przez 20 minut.
+
+00:01:25.060 --> 00:01:26.140
+To nie jest twoja flota.
+
+00:01:26.320 --> 00:01:28.180
+To najlepsza możliwa wersja twojej floty.
+
+00:01:28.400 --> 00:01:29.040
+I jest mała.
+
+00:01:29.180 --> 00:01:30.440
+50 urządzeń, może 100.
+
+00:01:30.740 --> 00:01:32.020
+Co testuje grupa tej wielkości?
+
+00:01:32.240 --> 00:01:33.160
+Ścieżka szczęścia.
+
+00:01:33.380 --> 00:01:36.740
+Jedna trasa przez sekwencję przebyta 50 razy z warunkami, które kontrolowałeś.
+
+00:01:36.740 --> 00:01:39.860
+Nie testuje rozkładu awarii, ponieważ awaria nie jest jednością.
+
+00:01:39.980 --> 00:01:40.720
+To rozproszenie.
+
+00:01:40.920 --> 00:01:45.080
+Kilka urządzeń ze starą wersją oprogramowania układowego, kilka za serwerem Proxy, który nadpisuje certyfikaty.
+
+00:01:45.200 --> 00:01:49.920
+Kilku użytkowników, którzy zamknęli pokrywę w niewłaściwym momencie lub odłączyli kabel sieciowy, ponieważ ekran wyglądał na zamrożony.
+
+00:01:50.100 --> 00:01:51.280
+Każda przyczyna jest rzadka.
+
+00:01:51.520 --> 00:01:53.440
+Żadna z nich nie pojawia się w 50 urządzeniach.
+
+00:01:53.580 --> 00:01:54.920
+Teraz spójrz, co dodaje skala.
+
+00:01:55.160 --> 00:01:55.940
+Modele sprzętu.
+
+00:01:56.100 --> 00:01:56.980
+Twój pilot miał dwa.
+
+00:01:57.180 --> 00:01:57.960
+Twoja flota ma 11.
+
+00:01:57.960 --> 00:02:02.580
+Kupione w ciągu 4 lat od 3 dostawców, każdy z własnym oprogramowaniem układowym i własnymi dziwactwami sterowników.
+
+00:02:02.700 --> 00:02:03.000
+Sieci.
+
+00:02:03.140 --> 00:02:04.440
+Twój pilot korzystał z biura.
+
+00:02:04.660 --> 00:02:10.700
+Twoja flota loguje się z oddziałów routerów domowych, hotelowego Wi-Fi i magazynów, gdzie połączenie zrywa się co kilka minut.
+
+00:02:10.960 --> 00:02:15.940
+Lokalizacje, różne regiony, różne języki, różne strefy czasowe, różne lokalne zasady i użytkownicy.
+
+00:02:16.220 --> 00:02:17.520
+Niektórzy czekają, inni nie.
+
+00:02:17.720 --> 00:02:21.340
+Niektórzy restartują urządzenie w połowie, ponieważ tak ludzie robią, gdy ekran przestaje się poruszać.
+
+00:02:21.540 --> 00:02:24.320
+Każda z tych rzeczy jest wariancją, a pilot usunął prawie wszystko.
+
+00:02:24.320 --> 00:02:27.580
+Oto założenie leżące u podstaw większości planów wdrożeniowych.
+
+00:02:27.740 --> 00:02:30.340
+Jeśli zadziała 10 razy, zadziała 10 tysięcy razy.
+
+00:02:30.440 --> 00:02:34.300
+To założenie jest błędne, nie dlatego, że narzędzia są zawodne, ale z powodu arytmetyki.
+
+00:02:34.520 --> 00:02:36.940
+Załóżmy, że twój wskaźnik awaryjności wynosi 1%.
+
+00:02:36.940 --> 00:02:37.620
+Brzmi dobrze.
+
+00:02:37.860 --> 00:02:40.000
+W pilotażu 50 oczekujesz połowy awarii.
+
+00:02:40.180 --> 00:02:42.240
+Możesz nie zobaczyć żadnej i ogłosić zwycięstwo.
+
+00:02:42.420 --> 00:02:50.180
+Przy 10 tysięcy urządzeń, 1% to 100 urządzeń, 100 osób bez działającego laptopa, 100 zgłoszeń, 100 rozmów, w których ktoś pyta, dlaczego pilotaż poszedł tak dobrze.
+
+00:02:50.380 --> 00:02:52.440
+A 1% to optymistyczny przypadek.
+
+00:02:52.440 --> 00:02:57.080
+Wiele wdrożeń ma więcej, gdy druga i trzecia fala dotkną sprzętu i witryn, których pilot nigdy nie dotknął.
+
+00:02:57.180 --> 00:02:58.460
+Pilot nie skłamał celowo.
+
+00:02:58.760 --> 00:03:01.480
+Odpowiedział na zadane pytanie, czy szczęśliwa ścieżka działa?
+
+00:03:01.700 --> 00:03:01.940
+Tak.
+
+00:03:02.200 --> 00:03:04.360
+Nigdy nie twierdził, że odpowiada na trudniejsze pytanie.
+
+00:03:04.600 --> 00:03:05.940
+Jak wygląda reszta rozkładu?
+
+00:03:06.120 --> 00:03:07.360
+Jak więc widzisz ten rozkład?
+
+00:03:07.560 --> 00:03:10.360
+Nie możesz go znaleźć, testując więcej urządzeń na tej samej ścieżce.
+
+00:03:10.620 --> 00:03:12.420
+Znajdziesz to, patrząc na samą ścieżkę.
+
+00:03:12.620 --> 00:03:18.300
+Każdy krok, jaki wykonuje urządzenie, każde przekazanie, każda zależność i każde miejsce, w którym 1 na 100 urządzeń może się zepsuć.
+
+00:03:18.300 --> 00:03:20.300
+Oznacza to, że musisz zobaczyć sekwencję.
+
+00:03:20.520 --> 00:03:22.140
+Sekwencję, której nikt nie rysuje.
+
+00:03:22.300 --> 00:03:24.920
+Poproś zespół o narysowanie procesu autopilota na tablicy.
+
+00:03:25.120 --> 00:03:29.760
+Większość z nich rysuje jedno pole z napisem autopilot, może strzałkę do drugiego pola z napisem pulpit.
+
+00:03:29.900 --> 00:03:30.660
+To jest problem.
+
+00:03:31.000 --> 00:03:33.120
+Autopilot to nie funkcja, którą włączasz.
+
+00:03:33.260 --> 00:03:35.920
+To łańcuch zdarzeń, a każde z nich zależy od poprzedniego.
+
+00:03:36.140 --> 00:03:38.280
+Jeśli łącze się zerwie, łańcuch się nie zgina.
+
+00:03:38.580 --> 00:03:39.300
+Zatrzymuje się.
+
+00:03:39.540 --> 00:03:42.220
+Narysujmy to więc powoli, ponieważ kolejność ma znaczenie.
+
+00:03:42.220 --> 00:03:52.920
+Najpierw hasz sprzętowy odcisk palca urządzenia pobrany z samej maszyny, następnie rejestracja, w której ten odcisk palca jest przesyłany do dzierżawcy, a następnie przypisanie profilu, w którym dzierżawca decyduje, czym to urządzenie powinno się stać.
+
+00:03:53.080 --> 00:04:02.120
+Następnie urządzenie włącza się i potrzebuje sieci, następnie dołącza do intrad, następnie rejestruje się w Intune jako urządzenie zarządzane, następnie uruchamia się strona ze stanem rejestracji i urządzenie pobiera zasady, a następnie aplikację.
+
+00:04:02.360 --> 00:04:05.780
+Dopiero po tym użytkownik widzi ekran logowania, z którego może faktycznie korzystać.
+
+00:04:05.780 --> 00:04:08.620
+10 łączy, 10 miejsc, w których coś może pójść nie tak.
+
+00:04:08.620 --> 00:04:15.040
+Teraz sprawdź, kto jest właścicielem każdego z nich. Skrót sprzętowy często należy do zespołu zaopatrzenia, dostawcy lub osoby, która rozpakowała urządzenie.
+
+00:04:15.240 --> 00:04:18.080
+Rejestracja należy do osoby, która ma w danym tygodniu odpowiednią rolę administratora.
+
+00:04:18.200 --> 00:04:19.860
+Przypisanie profilu należy do zespołu do spraw.
+
+00:04:20.020 --> 00:04:20.800
+Punktów końcowych.
+
+00:04:21.020 --> 00:04:22.180
+Sieć należy do zespołu do spraw.
+
+00:04:22.380 --> 00:04:23.920
+Sieci, który może nie wiedzieć o istnieniu autopilota.
+
+00:04:24.100 --> 00:04:25.580
+Dołączenie entra należy do zespołu do spraw.
+
+00:04:25.940 --> 00:04:26.340
+Tożsamości.
+
+00:04:26.580 --> 00:04:29.500
+Rejestracja i zasady ponownie należą do punktu końcowego, ale być może do innej osoby.
+
+00:04:29.620 --> 00:04:32.420
+Aplikacje należą do osoby, która je spakowała i mogła odejść z firmy.
+
+00:04:32.560 --> 00:04:36.620
+6 lub 7 właścicieli, 1 użytkownik czekający przy ekranie, a każde łącze działa według własnego zegara.
+
+00:04:36.860 --> 00:04:38.520
+Rejestracja może trwać minuty lub godziny.
+
+00:04:38.700 --> 00:04:40.960
+Członkostwo w grupie aktualizuje się według własnego harmonogramu.
+
+00:04:41.080 --> 00:04:43.180
+Żądanie sieciowe przekroczenie limitu czasu wynosi kilka sekund.
+
+00:04:43.320 --> 00:04:45.500
+Instalacja aplikacji trwa tak długo, jak długo ona działa.
+
+00:04:45.700 --> 00:04:49.540
+Nic w łańcuchu nie czeka grzecznie na zakończenie najwolniejszej części, chyba że jej tak nakażesz.
+
+00:04:49.720 --> 00:04:51.640
+Każde łącze również zawodzi na swój sposób.
+
+00:04:51.940 --> 00:04:54.040
+Zły hash wygląda tak, jakby nic się nie działo.
+
+00:04:54.040 --> 00:04:55.660
+Zła sieć wygląda jak spinner.
+
+00:04:55.920 --> 00:04:57.540
+Złe dołączenie wygląda jak kod błędu.
+
+00:04:57.740 --> 00:05:00.020
+Zła aplikacja wygląda jak ekran, który utknął na 60%.
+
+00:05:00.020 --> 00:05:02.180
+Ten sam użytkownik, ta sama skarga, 4 różne przyczyny.
+
+00:05:02.340 --> 00:05:03.380
+Oto, co się zazwyczaj dzieje.
+
+00:05:03.560 --> 00:05:04.980
+Każdy zespół jest właścicielem jednego łącza.
+
+00:05:05.140 --> 00:05:06.060
+Testują swoje łącze.
+
+00:05:06.300 --> 00:05:07.680
+Działa i zakładają, że inne też.
+
+00:05:07.860 --> 00:05:08.520
+Zespół do spraw.
+
+00:05:08.700 --> 00:05:09.780
+Tożsamości sprawdził dołączenie.
+
+00:05:10.020 --> 00:05:10.640
+Zespół do spraw.
+
+00:05:10.800 --> 00:05:12.040
+Punktów końcowych sprawdził profil.
+
+00:05:12.220 --> 00:05:12.920
+Zespół do spraw.
+
+00:05:13.100 --> 00:05:14.420
+Pakowania sprawdził aplikację.
+
+00:05:14.420 --> 00:05:19.060
+Każdy ma rację co do swojego fragmentu, a urządzenie nadal nie dociera do pulpitu, ponieważ nikt nie jest właścicielem sekwencji.
+
+00:05:19.180 --> 00:05:22.460
+To właśnie tam następuje awaria, a nie w żadnym pojedynczym łączu w przekazywaniu między nimi.
+
+00:05:22.680 --> 00:05:24.920
+Chcę więc dać Ci prosty sposób, abyś to sobie zapamiętał.
+
+00:05:25.060 --> 00:05:25.660
+Trzy słowa.
+
+00:05:25.900 --> 00:05:27.560
+Zdarzenie, rozumowanie, orkiestracja.
+
+00:05:27.800 --> 00:05:29.020
+Zdarzenie to to, co się dzieje.
+
+00:05:29.220 --> 00:05:30.200
+Urządzenie się uruchamia.
+
+00:05:30.420 --> 00:05:31.500
+Skrót zostaje dopasowany.
+
+00:05:31.720 --> 00:05:32.980
+Żądanie dołączenia jest wysyłane.
+
+00:05:33.120 --> 00:05:34.520
+To są fakty, które można zaobserwować.
+
+00:05:34.700 --> 00:05:36.580
+Rozumowanie jest powodem, dla którego dzieje się następna rzecz.
+
+00:05:36.740 --> 00:05:39.220
+Najemca widzi pasujący hash, więc szuka przypisanego profilu.
+
+00:05:44.420 --> 00:06:10.820
+To są bardzo różne dokumenty.
+
+00:06:11.020 --> 00:06:13.640
+Jeden z nich mówi, jak urządzenie powinno wyglądać po zakończeniu.
+
+00:06:13.640 --> 00:06:16.860
+Drugi mówi, co musi być prawdą w każdym momencie drogi do tego celu.
+
+00:06:17.000 --> 00:06:23.880
+Przejdźmy więc przez łańcuch od początku, ponieważ pierwsze ogniwo to miejsce, w którym urządzenie w ogóle trafia do systemu, a jest więcej niż jedne drzwi.
+
+00:06:24.180 --> 00:06:30.060
+Ścieżki rejestracji, wybór drzwi, cztery drzwi do autopilota, sterowania przez użytkownika, samodzielnego wdrażania,
+
+00:06:30.300 --> 00:06:33.800
+wstępne udostępnianie, które większość ludzi nadal nazywa białą rękawiczką
+
+00:06:33.800 --> 00:06:37.400
+i istniejące urządzenia, te już w terenie, które przynosisz bez czyszczenia.
+
+00:06:37.660 --> 00:06:39.420
+Każde z nich odpowiada na inne pytanie.
+
+00:06:39.680 --> 00:06:41.020
+Kto dotyka urządzenia i kiedy?
+
+00:06:41.280 --> 00:06:43.140
+Zacznijmy od sterowania przez użytkownika.
+
+00:06:43.140 --> 00:06:45.500
+Urządzenie jest wysyłane do osoby lub na biurko.
+
+00:06:45.700 --> 00:06:48.980
+Otwierają pudełko, łączą się z siecią i logują się na swoje konto służbowe.
+
+00:06:49.200 --> 00:06:51.400
+Urządzenie dowiaduje się, do kogo należy w tym momencie.
+
+00:06:51.680 --> 00:06:52.520
+W tym tkwi urok.
+
+00:06:52.720 --> 00:06:54.340
+Nikt w IT nie musi się tym zajmować.
+
+00:06:54.520 --> 00:06:59.040
+Kosztem jest to, że każdy krok konfiguracji przebiega teraz przed użytkownikiem w jego sieci, w jego czasie.
+
+00:06:59.320 --> 00:07:01.620
+Jeśli coś jest powolne, obserwują, że jest powolne.
+
+00:07:01.620 --> 00:07:03.280
+Samodzielne wdrażanie to odwraca.
+
+00:07:03.520 --> 00:07:04.900
+Żaden użytkownik się nie loguje.
+
+00:07:05.100 --> 00:07:09.320
+Urządzenie uruchamia się, łączy się z chmurą, łączy się i konfiguruje bez żadnych dodatkowych urządzeń.
+
+00:07:09.520 --> 00:07:13.640
+Działa to w przypadku kiosków, maszyn współdzielonych i wszystkiego, co należy do miejsca, a nie do osoby.
+
+00:07:13.880 --> 00:07:16.300
+Problem polega na tym, że rezygnujesz z kontekstu użytkownika.
+
+00:07:16.540 --> 00:07:18.980
+Brak użytkownika oznacza brak polityk ukierunkowanych na użytkownika.
+
+00:07:18.980 --> 00:07:23.220
+Brak aplikacji osobistych i surowsze wymagania sprzętowe, ponieważ urządzenie musi samo udowodnić swoją tożsamość.
+
+00:07:23.220 --> 00:07:26.160
+Wstępne przygotowanie przenosi najtrudniejszą część na wcześniejszy etap.
+
+00:07:26.340 --> 00:07:30.900
+Technik lub partner w magazynie przeprowadza konfigurację urządzenia, zanim dotrze ono do użytkownika.
+
+00:07:31.160 --> 00:07:33.260
+Najpierw trafiają ciężkie aplikacje i polityki.
+
+00:07:33.460 --> 00:07:36.220
+Kiedy użytkownik w końcu zrozumie, wykonuje tylko ostatnią część.
+
+00:07:36.480 --> 00:07:41.220
+Mniej czekania na niego, więcej pracy i więcej odpowiedzialności dla osoby, która uruchamia tę pierwszą fazę.
+
+00:07:41.220 --> 00:07:43.560
+I to są drzwi, o których ludzie zapominają.
+
+00:07:43.760 --> 00:07:48.220
+Maszyny, które zostały już wdrożone, dołączyły w stary sposób, który chcesz uzyskać w ramach Intune, bez resetowania.
+
+00:07:48.220 --> 00:07:53.600
+To ścieżka migracji, a nie ścieżka nowego urządzenia i ma ona własne zasady dotyczące tego, co jest przenoszone, a co nie.
+
+00:07:53.780 --> 00:07:54.660
+Oto więc schemat.
+
+00:07:54.860 --> 00:07:57.200
+Każde drzwi zamieniają kontrolę na szybkość lub odwrotnie.
+
+00:07:57.400 --> 00:08:00.060
+Napędzany przez użytkownika system szybko się uruchamia i jest trudny do kontrolowania.
+
+00:08:00.280 --> 00:08:02.800
+Wstępne udostępnianie jest powolne w uruchomieniu i łatwe do kontrolowania.
+
+00:08:03.040 --> 00:08:06.120
+Samodzielne wdrażanie jest bardzo kontrolowane, ale tylko dla wąskiego rodzaju urządzeń.
+
+00:08:06.280 --> 00:08:08.120
+Nie ma drzwi, które dają ci jedno i drugie.
+
+00:08:08.300 --> 00:08:10.900
+Dlatego prawdziwa decyzja brzmi, którą funkcję włączamy.
+
+00:08:10.900 --> 00:08:16.880
+To pytanie o osoby, które fizycznie lub cyfrowo dotkną tego urządzenia, zanim będzie ono użyteczne i w którym momencie sekwencji.
+
+00:08:17.040 --> 00:08:21.680
+Odpowiedz na to pytanie, a ścieżka w większości przypadków wybiera się sama, ale w rzeczywistości większość zespołów o to nie pyta.
+
+00:08:21.880 --> 00:08:22.880
+Zwykle dzieje się tak.
+
+00:08:23.040 --> 00:08:27.260
+Budują jedną ścieżkę, zwykle napędzaną przez użytkownika, ponieważ jest ona opisana w przewodniku szybkiego startu.
+
+00:08:27.460 --> 00:08:31.900
+Działa w wersji pilotarzowej, więc staje się standardem, a następnie jest kierowana na każdy rodzaj urządzenia w firmie.
+
+00:08:32.040 --> 00:08:33.200
+W tym miejscu się psuje.
+
+00:08:33.460 --> 00:08:36.140
+Skaner magazynowy nie ma osoby przy biurku z szybkim Wi-Fi.
+
+00:08:36.140 --> 00:08:39.140
+Kiosk recepcyjny nie ma użytkownika, który mógłby się zalogować.
+
+00:08:39.360 --> 00:08:44.360
+Sprzedawca, który wysyła laptopa do siedziby klienta, nie chce spędzać 40 minut na konfiguracji w pokoju hotelowym.
+
+00:08:44.580 --> 00:08:50.240
+Jedna ścieżka, 4 bardzo różne populacje i ten sam bilet awarii otwierany w kółko, więc przyporządkuj drzwi do ludzi.
+
+00:08:50.440 --> 00:08:54.840
+Pracownicy biurowi, ci z biurkiem i stabilną siecią często mogą wybrać rozwiązanie sterowane przez użytkownika.
+
+00:08:55.020 --> 00:08:56.720
+To proste, a waga jest do przyjęcia.
+
+00:08:56.980 --> 00:09:00.260
+Jeśli konfiguracja jest ciężka, wstępne przygotowanie przyspiesza pierwszy dzień.
+
+00:09:00.260 --> 00:09:05.920
+Urządzenia współdzielone, te, które zmieniają użytkowników na zmianie, zazwyczaj pasują do samodzielnego wdrażania lub profilu urządzenia współdzielonego.
+
+00:09:06.020 --> 00:09:08.200
+Urządzenie należy do lokalizacji, a nie do osoby.
+
+00:09:08.420 --> 00:09:10.620
+Kioski to najczystszy przypadek samodzielnego wdrażania.
+
+00:09:10.860 --> 00:09:13.100
+Stały cel, brak użytkownika, brak danych osobowych.
+
+00:09:13.280 --> 00:09:15.180
+Skonfiguruj sekwencję raz i pozwól jej działać.
+
+00:09:15.280 --> 00:09:16.960
+Pracownicy terenowi są najtrudniejsi.
+
+00:09:17.160 --> 00:09:20.480
+Nieprzewidywalne sieci, brak IT w pobliżu, brak cierpliwości do długiego pierwszego uruchomienia.
+
+00:09:20.640 --> 00:09:22.720
+To właśnie tutaj wstępne przygotowanie opłaca się.
+
+00:09:22.720 --> 00:09:26.500
+Wykonaj długą część w kontrolowanym miejscu i prześlij im urządzenie, które jest prawie gotowe.
+
+00:09:26.640 --> 00:09:29.020
+Cztery populacje, często troje lub czworo różnych drzwi.
+
+00:09:29.160 --> 00:09:30.680
+To nie jest dodatkowa złożoność.
+
+00:09:30.780 --> 00:09:33.240
+To rzeczywisty kształt twojej floty, uczciwie narysowany.
+
+00:09:33.420 --> 00:09:37.360
+A gdy już wybierzesz drzwi, zaraz za nimi pojawi się nowe pytanie, ponieważ żadna ścieżka nie zadziała.
+
+00:09:37.480 --> 00:09:41.100
+Chyba, że urządzenie już istnieje w twojej dzierżawie z tożsamością rozpoznawaną przez chmurę.
+
+00:09:41.320 --> 00:09:43.560
+Rejestracja skrótu sprzętowego i dryft tożsamości.
+
+00:09:43.760 --> 00:09:45.900
+Autopilot nie może działać na urządzeniu, którego nie zna.
+
+00:09:45.900 --> 00:09:48.920
+Zanim więc jakiekolwiek drzwi się otworzą, urządzenie potrzebuje rekordu w twojej dzierżawie.
+
+00:09:49.040 --> 00:09:51.140
+Ten rekord jest tworzony na podstawie skrótu sprzętowego.
+
+00:09:51.380 --> 00:09:56.820
+Długi ciąg znaków pobrany z samej maszyny, składający się ze szczegółów takich jak numer seryjny, konstrukcja sprzętu i identyfikatory w nim zawarte.
+
+00:09:57.000 --> 00:09:59.460
+Chmura odczytuje ten ciąg znaków i mówi, znam to.
+
+00:09:59.700 --> 00:10:00.760
+Skąd pochodzi skrót?
+
+00:10:00.880 --> 00:10:01.620
+Trzy miejsca.
+
+00:10:01.820 --> 00:10:02.980
+Po pierwsze, producent.
+
+00:10:03.220 --> 00:10:08.180
+Wielu producentów OEM może zarejestrować urządzenia w punkcie sprzedaży, więc rekord istnieje przed wysyłką urządzenia.
+
+00:10:08.340 --> 00:10:09.800
+Po drugie, reseller lub partner.
+
+00:10:09.800 --> 00:10:13.820
+Robią to samo w twoim imieniu, zazwyczaj za pośrednictwem portalu i zamówienia zakupu.
+
+00:10:13.920 --> 00:10:15.700
+Po trzecie, ręczne zbieranie danych.
+
+00:10:15.920 --> 00:10:20.320
+Ktoś uruchamia skrypt na maszynie, która już jest w posiadaniu, eksportuje plik i przesyła go ręcznie.
+
+00:10:20.560 --> 00:10:22.960
+Każde źródło ma swój własny harmonogram i jakość.
+
+00:10:23.160 --> 00:10:27.700
+Ścieżka dostawcy jest czysta, gdy działa, ale zależy to od prawidłowego otagowania zamówienia podczas zakupu.
+
+00:10:27.880 --> 00:10:30.560
+Ścieżka partnera zależy od osoby pamiętającej o przesłaniu.
+
+00:10:30.820 --> 00:10:33.360
+Ścieżka ręczna zależy od osoby pamiętającej o wszystkim.
+
+00:10:33.600 --> 00:10:35.040
+I oto, co zazwyczaj się dzieje.
+
+00:10:35.040 --> 00:10:38.360
+Rekordy gromadzą się ze wszystkich trzech przez lata i nikt ich nie uzgadnia.
+
+00:10:38.520 --> 00:10:39.620
+Powstają duplikaty.
+
+00:10:39.800 --> 00:10:45.320
+Ten sam numer seryjny pojawia się dwa razy raz od dostawcy, a raz z ręcznego przesłania, które ktoś wykonał dla bezpieczeństwa.
+
+00:10:45.500 --> 00:10:51.640
+Powstają nieaktualne rekordy urządzenia, które zostały wycofane z użytku i poddane recyklingowi dwa lata temu, wciąż widnieją na liście z dołączonym profilem.
+
+00:10:51.780 --> 00:10:56.820
+Pojawiają się również błędnie otagowane rekordy, w których urządzenie zostało zarejestrowane z niewłaściwą etykietą, więc po cichu ląduje w niewłaściwym miejscu.
+
+00:10:56.980 --> 00:10:58.540
+Żaden z tych błędów nie powoduje błędu.
+
+00:10:58.540 --> 00:11:00.380
+Po prostu tam leżą, wyglądając dobrze.
+
+00:11:00.580 --> 00:11:03.160
+Teraz dodaj ponowne użycie, ponieważ floty nie stoją w miejscu.
+
+00:11:03.300 --> 00:11:05.320
+Laptop wraca od pracownika, który odszedł.
+
+00:11:05.460 --> 00:11:08.940
+Czyści go, przekazuje komuś nowemu i oczekuje, że sekwencja zacznie się od nowa.
+
+00:11:09.100 --> 00:11:14.240
+Często tak się dzieje, ale czasami stary rekord nadal wskazuje na stare przeznaczenie, a urządzenie zachowuje się jak osoba, która je miała ostatnio.
+
+00:11:14.360 --> 00:11:15.920
+Potem następuje naprawa sprzętu.
+
+00:11:16.100 --> 00:11:17.560
+Technik wymienia płytę główną.
+
+00:11:17.780 --> 00:11:21.820
+Dla użytkownika to ten sam laptop, ta sama pokrywa, ta sama naklejka, ten sam tak zasobu.
+
+00:11:21.820 --> 00:11:26.780
+Dla chmury to inna maszyna, ponieważ skrót został zbudowany z komponentów, które właśnie się zmieniły.
+
+00:11:26.980 --> 00:11:32.000
+Stary rekord opisuje teraz urządzenie, które już nie istnieje, a prawdziwe urządzenie w ogóle nie ma rekordu.
+
+00:11:32.180 --> 00:11:33.200
+To dryf tożsamości.
+
+00:11:33.440 --> 00:11:38.660
+Przedmiot w Twojej dłoni powoli przestaje pasować do przedmiotu w Twoim dzierżawcy i łatwo to przeoczyć, ponieważ każdy element wygląda sensownie.
+
+00:11:38.840 --> 00:11:42.600
+Urządzenie się włącza, rekord istnieje, po prostu nie są już ze sobą powiązane.
+
+00:11:42.780 --> 00:11:45.340
+Jak więc chmura decyduje, czym powinno stać się zarejestrowane urządzenie?
+
+00:11:45.540 --> 00:11:47.000
+Głównie za pomocą tagów grupowych.
+
+00:11:47.000 --> 00:11:49.700
+Tag grupowy to krótka etykieta, którą dołącza się do rekordu.
+
+00:11:49.700 --> 00:11:53.100
+Wygląda niepozornie, prawie jak notatka, ale to prawdziwy mechanizm routingu.
+
+00:11:53.320 --> 00:11:58.260
+Grupy dynamiczne odczytują ten tag, a przynależność do tych grup decyduje, który profil wdrożenia otrzyma urządzenie.
+
+00:11:58.440 --> 00:12:00.960
+Oznacz je tagiem sprzedaż, a trafi do grupy sprzedaży.
+
+00:12:01.140 --> 00:12:03.420
+Oznacz je tagiem kiosk, a trafi do grupy kiosków.
+
+00:12:03.600 --> 00:12:06.140
+Oznacz je tagiem nieprawidłowo lub zapomnij o oznaczeniu, a trafi do grupy.
+
+00:12:06.300 --> 00:12:07.660
+Zatem tag nie jest metadanymi.
+
+00:12:07.780 --> 00:12:15.040
+To instrukcja, a ponieważ jest to po prostu tekst wpisany przez osobę rejestrującą urządzenie, jest to jedno z miejsc, w których sekwencja może najłatwiej ulec awarii.
+
+00:12:15.040 --> 00:12:19.240
+Wielka litera, spacja na końcu, tak zapisany starą metodą po zmianie konwencji nazewnictwa.
+
+00:12:19.440 --> 00:12:22.040
+Każdy z tych elementów oznacza urządzenie, które nie pasuje do żadnej reguły.
+
+00:12:22.240 --> 00:12:25.700
+Moment, w którym to się nie udaje, to moment, w którym urządzenie istnieje, ale nic nie jest do niego przypisane.
+
+00:12:25.900 --> 00:12:27.680
+Wyobraź to sobie z perspektywy użytkownika.
+
+00:12:28.000 --> 00:12:30.820
+Rozpakowuje laptopa, łączy się z Wi-Fi i oczekuje konfiguracji.
+
+00:12:31.060 --> 00:12:35.560
+Zamiast tego widzi zwykłą konfigurację systemu Windows, wersję konsumencką z prośbą o utworzenie konta osobistego.
+
+00:12:35.560 --> 00:12:41.280
+Nic w sekwencji nigdy się nie rozpoczęło, ponieważ z punktu widzenia użytkownika nikt nie powiedział temu urządzeniu, czym ono ma być.
+
+00:12:41.480 --> 00:12:45.400
+Żadnego błędu, żadnego wpisu w dzienniku informującego o błędnym tagu, po prostu nieobecność.
+
+00:12:45.600 --> 00:12:50.260
+Dlatego rejestracja zasługuje na właściciela, nie jako jednorazowy import, ale jako zapis, który weryfikujesz z rzeczywistością.
+
+00:12:50.420 --> 00:12:53.360
+Czy numery seryjne w dzierżawie odpowiadają urządzeniom, które faktycznie posiadasz?
+
+00:12:53.460 --> 00:12:55.460
+Czy tagi odpowiadają twojemu obecnemu nazewnictwu?
+
+00:12:55.620 --> 00:12:57.140
+Czy wycofane urządzenia są usuwane?
+
+00:12:57.280 --> 00:12:59.420
+Ponieważ rejestracja odpowiada tylko na jedno pytanie.
+
+00:12:59.620 --> 00:13:01.500
+Czy chmura wie, że to urządzenie istnieje?
+
+00:13:05.560 --> 00:13:12.480
+Druga odpowiedź znajduje się w profilu wdrożenia, a dodanie urządzenia do tego profilu zależy od zegara, który większość zespołów zakłada, że działa szybciej niż w rzeczywistości.
+
+00:13:12.640 --> 00:13:15.120
+Profile wdrożenia i opóźnienia grup dynamicznych.
+
+00:13:15.280 --> 00:13:17.280
+Profil wdrożenia to zestaw instrukcji.
+
+00:13:17.520 --> 00:13:23.280
+Dołącz do Entra, pomiń te ekrany, nazwij urządzenie w ten sposób, ustaw język, region i typ konta użytkownika.
+
+00:13:23.280 --> 00:13:30.000
+Ale profil nie jest bezpośrednio powiązany z urządzeniem, lecz z grupą, a urządzenie otrzymuje profil tylko wtedy, gdy jest członkiem tej grupy.
+
+00:13:30.160 --> 00:13:34.820
+Łańcuch wygląda więc tak, rekord ma tak, grupa dynamiczna odczytuje tak, grupa dodaje urządzenie jako członka,
+
+00:13:34.820 --> 00:13:40.260
+profil widzi członka i stosuje trzy przeskoki, a ostatnie dwa są realizowane zgodnie z harmonogramem dzierżawcy, a nie twoim.
+
+00:13:40.380 --> 00:13:42.400
+To założenie przysparza zespołom problemów.
+
+00:13:42.600 --> 00:13:44.940
+Myślą, że grupy dynamiczne aktualizują się natychmiast.
+
+00:13:45.140 --> 00:13:45.540
+Nie są.
+
+00:13:45.840 --> 00:13:47.380
+Członkostwo jest przetwarzane w tle.
+
+00:13:47.600 --> 00:13:50.200
+Czasami problem pojawia się w ciągu kilku minut, czasami znacznie dłużej,
+
+00:13:50.200 --> 00:13:55.060
+zwłaszcza gdy użytkownik ma wiele dynamicznych grup lub gdy ktoś właśnie zmienił regułę i cała grupa jest przeliczana.
+
+00:13:55.060 --> 00:14:00.940
+Nie ma gwarancji, że urządzenie zarejestrowane o dziewiątej będzie członkiem o dziewiątej pięć i to jest w porządku, dopóki urządzenie nie zostanie włączone.
+
+00:14:01.140 --> 00:14:02.280
+Wyobraź sobie ten moment.
+
+00:14:02.520 --> 00:14:07.860
+Ktoś przesyła partię skrótów rano, oznacza je i wysyła kilka laptopów tego samego popołudnia, ponieważ użytkownicy czekają.
+
+00:14:08.120 --> 00:14:11.340
+Laptopy docierają, użytkownik łączy się z siecią i rozpoczyna konfigurację.
+
+00:14:11.520 --> 00:14:12.640
+Ale grupa nie nadąża.
+
+00:14:12.780 --> 00:14:17.160
+Użytkownik patrzy na urządzenie i mówi, że nie ma tu profilu, więc użytkownik otrzymuje standardową konfigurację systemu Windows,
+
+00:14:17.160 --> 00:14:19.840
+monity o konto osobiste, bez brandingu firmy, bez żadnej kolejności.
+
+00:14:20.000 --> 00:14:21.020
+To sytuacja wyścigu.
+
+00:14:21.220 --> 00:14:24.340
+Dwie rzeczy działają jednocześnie, a wynik zależy od tego, która z nich zakończy się pierwsza.
+
+00:14:24.480 --> 00:14:26.340
+Urządzenie uruchamia się lub grupa aktualizuje.
+
+00:14:26.580 --> 00:14:27.940
+Gdy grupa wygrywa, wszystko działa.
+
+00:14:28.200 --> 00:14:29.980
+Gdy urządzenie wygrywa, otrzymujesz bilet.
+
+00:14:30.180 --> 00:14:32.460
+Diagnozowanie jest irytujące, ponieważ nie jest to spójne.
+
+00:14:32.600 --> 00:14:33.980
+Połowa partii działa, połowa nie.
+
+00:14:34.200 --> 00:14:38.840
+Następnie sprawdzasz godzinę później, każde urządzenie pokazuje właściwą grupę i właściwy profil i nie możesz niczego odtworzyć.
+
+00:14:39.040 --> 00:14:41.320
+Dowody zniknęły, ponieważ samo opóźnienie minęło.
+
+00:14:41.320 --> 00:14:42.700
+Zwykle naprawa jest cicha.
+
+00:14:42.900 --> 00:14:44.780
+Ktoś resetuje urządzenie i próbuje ponownie.
+
+00:14:45.000 --> 00:14:45.960
+Działa za drugim razem.
+
+00:14:46.240 --> 00:14:47.420
+Nikt nie zapisuje przyczyny.
+
+00:14:47.600 --> 00:14:50.180
+Załóżmy teraz, że czas jest w porządku, profil jest stosowany.
+
+00:14:50.420 --> 00:14:53.680
+Jest jeszcze drugi zestaw niespodzianek, które mieszkają w ustawieniach profilu.
+
+00:14:53.840 --> 00:14:55.100
+Szablony nazw dla jednego.
+
+00:14:55.340 --> 00:14:59.400
+Ustawiasz wzór, aby każde urządzenie miało nazwę taką jak prefiks firmy i numer seryjny.
+
+00:14:59.640 --> 00:15:04.440
+Brzmi prosto, ale nazwy komputerów mają ograniczenia długości, a numery seryjne w niektórych modelach są długie.
+
+00:15:04.640 --> 00:15:05.820
+Szablon zostaje skrócony.
+
+00:15:05.820 --> 00:15:11.080
+Nazwa nie działa lub dwa urządzenia od różnych dostawców wyglądają na niepowiązane, mimo że chciałeś, aby były takie same.
+
+00:15:11.300 --> 00:15:14.800
+Nikt tego nie zauważa, dopóki ktoś nie wyszuka komputera po nazwie i nic nie znajdzie.
+
+00:15:15.000 --> 00:15:16.300
+Język i region dla innego.
+
+00:15:16.520 --> 00:15:19.360
+Profil może ustawić oba lub może pozwolić użytkownikowi wybrać.
+
+00:15:19.520 --> 00:15:26.980
+Jeśli pozostawisz to otwarte we flocie obejmującej wiele krajów, użytkownik w jednym kraju może skończyć z niewłaściwym układem klawiatury i niewłaściwym formatem daty i nie wiedzieć, jak to naprawić.
+
+00:15:27.140 --> 00:15:31.800
+Jeśli to wymusisz, możesz dać użytkownikowi w innym kraju język, którego nie będzie w stanie odczytać na pierwszym ekranie.
+
+00:15:31.800 --> 00:15:37.520
+Do tego dochodzą pomijanie ustawień, ukrywanie ekranów prywatności, pomijanie warunków licencji, ukrywanie opcji zmiany konta.
+
+00:15:37.680 --> 00:15:40.440
+Każda z tych czynności usuwa ekran, który użytkownik by widział.
+
+00:15:40.600 --> 00:15:44.400
+To dobre dla szybkości, ale jednocześnie pozbawia użytkownika możliwości poprawienia błędu.
+
+00:15:44.580 --> 00:15:48.360
+Jeśli urządzenie trafi do niewłaściwej osoby, nie pozostanie żaden ekran, na którym ktokolwiek mógłby je zatrzymać.
+
+00:15:48.500 --> 00:15:49.940
+Żaden z tych błędów nie jest błędem.
+
+00:15:50.140 --> 00:15:52.560
+Każdy jest ustawieniem, które robi dokładnie to, co mu kazałeś.
+
+00:15:52.740 --> 00:15:54.680
+Taki jest schemat w całym tym ogniwie łańcucha.
+
+00:15:54.940 --> 00:15:56.120
+Zachowanie jest prawidłowe.
+
+00:15:56.340 --> 00:15:58.200
+Założenia, na których się opiera, są błędne.
+
+00:15:58.400 --> 00:15:59.600
+Gdzie więc znajduje się ta wiedza?
+
+00:15:59.760 --> 00:16:03.280
+Nie w rozmowie na korytarzu, nie w głowie administratora, który był obecny, gdy urządzenie się zepsuło.
+
+00:16:03.460 --> 00:16:04.760
+Powinno być w podręczniku.
+
+00:16:04.920 --> 00:16:05.900
+Zapisz to jako czas.
+
+00:16:06.140 --> 00:16:08.860
+Jak długo po rejestracji czekamy przed wysyłką urządzenia?
+
+00:16:09.040 --> 00:16:11.900
+Jak sprawdzić, czy grupa ma urządzenie, zanim opuści budynek?
+
+00:16:12.060 --> 00:16:14.400
+Kto potwierdza przypisanie profilu i gdzie go sprawdza?
+
+00:16:14.580 --> 00:16:17.880
+Jaka jest zasada dotycząca szablonu nazewnictwa i kto zatwierdza jego zmianę?
+
+00:16:18.000 --> 00:16:20.660
+To drobne pytania, ale zamieniają wyścig w listę kontrolną.
+
+00:16:20.960 --> 00:16:21.880
+Opóźnienie nie znika.
+
+00:16:22.080 --> 00:16:28.260
+Po prostu przestajesz obstawiać, ponieważ nawet gdy urządzenie jest zarejestrowane, otagowane, zgrupowane i ma przypisany profil, nic się jeszcze nie wydarzyło.
+
+00:16:28.580 --> 00:16:29.680
+Instrukcje są w chmurze.
+
+00:16:29.860 --> 00:16:34.160
+Urządzenie wciąż jest pudełkiem na biurku i aby wykonać którąkolwiek z nich, musi najpierw dotrzeć do chmury.
+
+00:16:34.320 --> 00:16:37.060
+Tak więc rzeczywistość sieciowa – cicha przyczyna większości awarii.
+
+00:16:37.220 --> 00:16:40.720
+Większość awarii autopilota, które wyglądają na problemy z dostrojeniem, to problemy z siecią.
+
+00:16:40.940 --> 00:16:43.340
+Nie wszystkie, ale częściej niż ktokolwiek się spodziewa.
+
+00:16:43.340 --> 00:16:51.960
+Powód jest prosty. Urządzenie wielokrotnie łączy się z chmurą podczas konfiguracji, a każde z tych żądań musi przejść przez to, co znajduje się między maszyną a internetem.
+
+00:16:52.100 --> 00:16:53.980
+W sieci laboratoryjnej nic tam nie jest.
+
+00:16:54.160 --> 00:16:55.940
+W sieci rzeczywistej wiele rzeczy tam jest.
+
+00:16:56.160 --> 00:16:57.360
+Zacznij od serwera proxy.
+
+00:16:57.640 --> 00:17:02.980
+Wiele firm kieruje ruch przez jeden z nich, a urządzenie musi wiedzieć, jak się z nim komunikować, zanim jakikolwiek użytkownik się zaloguje.
+
+00:17:03.180 --> 00:17:09.020
+Jeśli serwer proxy potrzebuje loginu lub ustawienia, które przychodzi tylko wraz z polityką, urządzenie nie może dotrzeć do usługi, która miałaby mu tę politykę wysłać.
+
+00:17:09.020 --> 00:17:16.140
+To pętla bez możliwości wejścia. Następnie inspekcja SSL. Zapora otwiera zaszyfrowany ruch, odczytuje go i ponownie podpisuje własnym certyfikatem.
+
+00:17:16.340 --> 00:17:20.180
+Nowe urządzenie nigdy nie słyszało o tym certyfikacie, więc analizuje odpowiedź i stwierdza, że coś jest nie tak.
+
+00:17:20.300 --> 00:17:23.980
+Połączenie zostaje zerwane. Z punktu widzenia użytkownika ekran po prostu pozostaje włączony.
+
+00:17:24.120 --> 00:17:24.880
+Proszę czekać.
+
+00:17:25.000 --> 00:17:26.340
+I ogólnie zapory sieciowe.
+
+00:17:26.560 --> 00:17:29.960
+Ktoś w pewnym momencie napisał regułę, która blokuje ruch, którego nie rozpoznał.
+
+00:17:30.120 --> 00:17:32.820
+Ruch autopilota wygląda nieznajomo, więc został przechwycony.
+
+00:17:32.980 --> 00:17:34.380
+Następnie portal uwierzytelniający.
+
+00:17:34.380 --> 00:17:37.160
+Strona, która prosi o zaakceptowanie warunków, zanim Wi-Fi zadziała.
+
+00:17:37.400 --> 00:17:38.680
+Użytkownik to widzi i klika.
+
+00:17:38.880 --> 00:17:42.000
+Urządzenie przy pierwszym uruchomieniu nic nie widzi, ponieważ nie ma jeszcze przeglądarki.
+
+00:17:42.180 --> 00:17:44.440
+Jest podłączone bez faktycznego dostępu do internetu.
+
+00:17:44.560 --> 00:17:46.380
+I tutaj właśnie zespoły popełniają błąd.
+
+00:17:46.460 --> 00:17:50.080
+Istnieje lista punktów końcowych, których potrzebuje autopilot, opublikowana szczegółowa i długa.
+
+00:17:50.300 --> 00:17:54.760
+Nazwy usługi rejestracji, logowania entra, dostarczania aktualizacji, pobierania aplikacji, usługi czasu.
+
+00:17:54.940 --> 00:17:58.140
+Ale w rzeczywistości to, co jest dozwolone, to zazwyczaj krótsza lista.
+
+00:17:58.140 --> 00:18:03.060
+Ktoś otworzył główne adresy Microsoft, przetestował urządzenie, zobaczył, że działa i zamknął zgłoszenie.
+
+00:18:03.280 --> 00:18:05.140
+Urządzenie przeszło pierwsze kilka kroków.
+
+00:18:05.340 --> 00:18:13.100
+Brakujące punkty końcowe mają znaczenie dopiero później, gdy pobierana jest konkretna aplikacja, stosowana jest konkretna polityka lub przeprowadzane jest konkretne sprawdzenie, więc awaria nie pojawia się od razu.
+
+00:18:13.280 --> 00:18:16.720
+Pojawia się na poziomie 60% na jednym modelu urządzenia w jednym budynku.
+
+00:18:16.900 --> 00:18:21.160
+To różnica między punktami końcowymi wymaganymi przez dostawcę, a punktami końcowymi, na które ktoś zezwolił.
+
+00:18:21.160 --> 00:18:28.600
+Pokrywają się, nie są na tej samej liście i nikt nie odpowiada za lukę między nimi, ponieważ zespół sieciowy nigdy nie widział wymagań, a zespół punktów końcowych nigdy nie widział zapory sieciowej.
+
+00:18:28.740 --> 00:18:29.980
+Teraz przenieś urządzenie.
+
+00:18:30.180 --> 00:18:32.520
+Nie każde pierwsze uruchomienie ma miejsce w Twoim budynku.
+
+00:18:32.740 --> 00:18:34.680
+Ktoś wysyła laptopa nowemu pracownikowi.
+
+00:18:34.880 --> 00:18:37.340
+Podłącza go w domu, w hotelu lub w siedzibie klienta.
+
+00:18:37.540 --> 00:18:40.960
+Łączą się z gościnnym Wi-Fi, takim ze stroną powitalną i limitem czasowym.
+
+00:18:41.180 --> 00:18:43.440
+Urządzenie nie ma możliwości zaakceptowania tej strony.
+
+00:18:43.660 --> 00:18:48.640
+Provisioning rozpoczyna się, zatrzymuje, a następnie cicho zawodzi, gdy połączenie resetuje się w połowie długiego pobierania.
+
+00:18:48.640 --> 00:18:53.620
+Nawet w domu nie jest czysto. Tani router, zatłoczony sygnał, dziecko streamujące w sąsiednim pokoju.
+
+00:18:53.820 --> 00:18:58.660
+Autopilot pobiera dużo, a słabe połączenie zamienia 20-minutową konfigurację w 2 godziny lub w limit czasu.
+
+00:18:58.860 --> 00:19:04.760
+A co z VPN? Wiele firm zakłada, że użytkownik się z nim połączy, ale przy pierwszym uruchomieniu nie ma jeszcze klienta VPN.
+
+00:19:05.000 --> 00:19:14.220
+To jedna z aplikacji, która wciąż czeka na instalację, więc urządzenie próbuje dotrzeć do zasobów wewnętrznych przez tunel, który nie istnieje, a sekwencja czeka na coś, co może dotrzeć dopiero później.
+
+00:19:14.480 --> 00:19:17.100
+Jeszcze jedna warstwa i jest to najcichsza warstwa czas.
+
+00:19:17.100 --> 00:19:22.480
+Certyfikaty działają tylko w oknie dat. Urządzenie sprawdza zegar, aby upewnić się, że certyfikat jest ważny.
+
+00:19:22.620 --> 00:19:26.780
+Jeśli ten zegar jest błędny, nawet nieznacznie wszystko, co zbudowano na zaufaniu, zaczyna zawodzić.
+
+00:19:26.860 --> 00:19:33.860
+Podpisy i tokeny są odrzucane, bezpieczne połączenia odmawiają otwarcia, a nowe urządzenie prosto z półki z rozładowaną baterią może obudzić się z myślą, że to zły dzień.
+
+00:19:34.080 --> 00:19:38.720
+Błąd mówi o problemie z certyfikatem. Przyczyną jest zegar, dwie różne warstwy, jeden mylący komunikat.
+
+00:19:38.720 --> 00:19:43.680
+Co więc z tym wszystkim zrobić? Traktujesz sieć jako część sekwencji, a nie jako podstawę, na której stoi.
+
+00:19:43.900 --> 00:19:50.120
+Najpierw przetestuj rozruch z sieci gościnnej, przetestuj z połączenia domowego, przetestuj za prawdziwym proxy z włączoną prawdziwą inspekcją.
+
+00:19:50.320 --> 00:19:57.000
+Porównaj reguły zapory z pełną opublikowaną listą wiersz po wierszu, ponieważ gdy urządzenie nie może połączyć się z chmurą, nic po tym kroku nie ma znaczenia.
+
+00:19:57.000 --> 00:20:04.780
+Bez profilu, bez polityki, bez aplikacji. Ale załóżmy, że sieć jest czysta, urządzenie jest online, osiągnęło usługę i jest gotowe na kolejną decyzję.
+
+00:20:04.980 --> 00:20:09.900
+Do kogo należy to urządzenie? Typy połączeń, połączenie entra, połączenie hybrydowe i koszt hybrydy.
+
+00:20:10.120 --> 00:20:14.460
+Dwa sposoby na odpowiedź na to pytanie, tylko chmura lub hybryda. Połączenie tylko z chmurą jest czyste.
+
+00:20:14.640 --> 00:20:19.340
+Urządzenie łączy się bezpośrednio z entra, komunikuje się z chmurą, chmura odpowiada i nic w Twoim budynku nie jest w to zaangażowane.
+
+00:20:19.560 --> 00:20:23.360
+Laptop na kuchennym stole w innym kraju zachowuje się tak samo jak laptop w Twojej centrali.
+
+00:20:23.360 --> 00:20:27.560
+Jeden szef, a szef mieszka w chmurze. Dołączenie hybrydowe jest inne. To most.
+
+00:20:27.780 --> 00:20:31.680
+Urządzenie najpierw dołącza do lokalnej usługi Active Directory, a następnie rejestruje się również w entra.
+
+00:20:31.880 --> 00:20:33.760
+Istnieje więc w dwóch katalogach jednocześnie.
+
+00:20:33.980 --> 00:20:39.200
+Firmy wybierają to rozwiązanie, ponieważ nadal mają rzeczy zależne od starego systemu, udziały plików uwierzytelniane za pomocą danych domnowych,
+
+00:20:39.320 --> 00:20:43.700
+aplikacje odczytujące zasady grupy, serwery, które ufają tylko maszynom, które widzą w usłudze Active Directory.
+
+00:20:43.940 --> 00:20:46.760
+To prawdziwy powód, ale most wymaga wsparcia z obu stron.
+
+00:20:46.760 --> 00:20:50.700
+Oto wymagania hybrydowe, a lista jest dłuższa niż większość ludzi się spodziewa.
+
+00:20:50.820 --> 00:20:53.860
+Urządzenie potrzebuje linii wzroku do kontrolera domeny, a nie docelowo.
+
+00:20:54.080 --> 00:20:59.580
+Podczas konfiguracji laptop na domowym kuchennym stole bez VPN nie widzi kontrolera domeny i dołączenie nie może się zakończyć.
+
+00:20:59.760 --> 00:21:03.260
+Ten sam problem z VPN z sekcji sieciowej teraz w kroku tożsamości.
+
+00:21:03.500 --> 00:21:10.140
+Następnie mamy łącznik Intune, oprogramowanie na serwerze w Twoim środowisku, które tworzy obiekt komputera w usłudze Active Directory w imieniu urządzenia.
+
+00:21:10.140 --> 00:21:12.680
+Bez niego chmura nie ma dostępu do Twojego katalogu.
+
+00:21:12.840 --> 00:21:17.100
+Serwer musi być zaktualizowany i mieć dostęp do obu stron oraz do planowania jednostki organizacyjnej OU.
+
+00:21:17.260 --> 00:21:20.820
+Łącznik musi wiedzieć, która jednostka organizacyjna otrzyma nowy obiekt komputera.
+
+00:21:21.040 --> 00:21:26.320
+Wybór niewłaściwej jednostki lub jednostki z dołączoną błędną polityką spowoduje, że urządzenie trafi w miejsce z ustawieniami, których nikt nie powinien był używać.
+
+00:21:26.520 --> 00:21:33.100
+Wybór jednostki, do której konto usługi nie może zapisywać spowoduje, że obiekt nigdy nie zostanie utworzony, co spowoduje błąd, który pojawia się częściej niż jakikolwiek inny.
+
+00:21:33.100 --> 00:21:37.100
+Konto usługi łącznika, hasła wygasają, uprawnienia są przycinane podczas czyszczenia zabezpieczeń.
+
+00:21:37.820 --> 00:21:42.580
+Ktoś zmienia nazwę jednostki organizacyjnej OU lub ją przenosi, a konto traci swoje uprawnienia bez zauważenia.
+
+00:21:42.820 --> 00:21:48.940
+Łącznik działa, więc serwer wygląda na sprawny, ale każde żądanie dołączenia po cichu kończy się niepowodzeniem, a objaw dotyka użytkownika.
+
+00:21:49.160 --> 00:21:54.520
+Urządzenie, które znajduje się na etapie dołączenia generuje kod błędu, który prawie nic nie mówi o uprawnieniach usługi Active Directory.
+
+00:21:54.800 --> 00:21:55.640
+Taki jest schemat.
+
+00:21:55.860 --> 00:21:58.380
+Hybryda nie dodaje niczego nowego, co mogłoby się zepsuć.
+
+00:21:58.380 --> 00:22:06.480
+Dodaje cały drugi łańcuch obok pierwszego, kontroler domeny, ścieżkę sieciową, łącznik, konto usługi, jednostkę organizacyjną OU, cykl synchronizacji między dwoma katalogami.
+
+00:22:06.640 --> 00:22:10.460
+To, dlaczego hybryda podwaja liczbę elementów, które mogą się zepsuć, to prosta arytmetyka.
+
+00:22:10.660 --> 00:22:19.400
+Każde ogniwo w łańcuchu chmurowym nadal istnieje, a teraz istnieje pasujący zestaw lokalnych systemów, należących do różnych osób, działających na różnych zegarach i mających odmienne poglądy na to, co uznaje się za sprawne.
+
+00:22:19.540 --> 00:22:23.100
+Tak więc prawdziwe pytanie nie brzmi, który model jest lepszy, ale dlaczego go wybierasz?
+
+00:22:23.100 --> 00:22:32.620
+Wybierz hybrydę ze względu na zależności, konkretna aplikacja, która wymaga maszyny podłączonej do domeny, konkretna usługa, która sprawdza ad, konkretna polityka, której nie możesz jeszcze zastąpić, zapisz zależność z nazwą obok.
+
+00:22:32.800 --> 00:22:35.240
+Następnie zastanów się, co byłoby potrzebne, aby ją usunąć.
+
+00:22:35.420 --> 00:22:38.400
+Nie wybieraj hybrydy z przyzwyczajenia, ponieważ zazwyczaj tak się dzieje.
+
+00:22:38.600 --> 00:22:46.320
+Firma już ma ad, wszyscy wiedzą, jak dołączyć do niego maszynę, więc hybryda staje się domyślnym rozwiązaniem i nikt nie pyta, czy zależność nadal istnieje.
+
+00:22:46.540 --> 00:22:51.020
+Lata później zależność zniknęła, a flota nadal płaci za most, który nigdzie nie prowadzi.
+
+00:22:51.020 --> 00:22:55.140
+Jeśli możesz przejść na chmurę tylko dla populacji, zrób to najpierw dla tej populacji.
+
+00:22:55.340 --> 00:22:58.000
+Utrzymuj hybrydę tylko tam, gdzie coś realnego ją utrzymuje.
+
+00:22:58.180 --> 00:23:00.360
+Tak czy inaczej, urządzenie ma teraz tożsamość.
+
+00:23:00.560 --> 00:23:04.260
+Należy do kogoś, jest zarejestrowane i wkrótce zostanie poinformowane, co ma zainstalować.
+
+00:23:04.440 --> 00:23:07.460
+I właśnie tutaj rejestracja wkracza w tę część, której wszyscy się boją.
+
+00:23:07.720 --> 00:23:10.500
+Strona ze statusem rejestracji, czyli to, co ona właściwie robi.
+
+00:23:10.740 --> 00:23:12.820
+Większość ludzi nazywa ją ekranem postępu.
+
+00:23:12.960 --> 00:23:13.860
+To pierwszy błąd.
+
+00:23:14.000 --> 00:23:17.700
+Strona ze statusem rejestracji nie służy do pokazywania postępów, lecz do trzymania drzwi zamkniętych.
+
+00:23:17.700 --> 00:23:21.520
+Brama, która pozostaje zamknięta, dopóki rzeczy oznaczone jako wymagane nie zostaną ukończone.
+
+00:23:21.680 --> 00:23:25.180
+Pasek procentowy i mała lista kroków to uprzejmość namalowana na kłódce.
+
+00:23:25.380 --> 00:23:29.060
+Kiedy postrzegasz to jako kłódkę, wiele mylących zachowań zaczyna nabierać sensu.
+
+00:23:29.240 --> 00:23:30.260
+Czego więc ona pilnuje?
+
+00:23:30.500 --> 00:23:35.200
+Urządzenia, które wciąż jest w trakcie tworzenia polityki są wdrażane, certyfikaty są dostarczane, aplikacje są instalowane.
+
+00:23:35.420 --> 00:23:39.380
+Gdyby użytkownik dostał się do pulpitu w trakcie tego, pracowałby na maszynie, która nie jest jeszcze gotowa.
+
+00:23:39.580 --> 00:23:42.640
+Nie ma jeszcze agenta bezpieczeństwa, klienta VPN, mapowanych dysków.
+
+00:23:42.640 --> 00:23:46.240
+Więc strona mówi, aby poczekać, aż konfiguracja się zakończy, a potem można kontynuować.
+
+00:23:46.360 --> 00:23:48.120
+To oczekiwanie odbywa się w dwóch fazach.
+
+00:23:48.300 --> 00:23:49.420
+Najpierw faza urządzenia.
+
+00:23:49.660 --> 00:23:51.800
+Jest ona uruchamiana, zanim ktokolwiek się zaloguje.
+
+00:23:52.020 --> 00:23:56.120
+Urządzenie identyfikuje się, dołącza i pobiera wszystko, co należy do maszyny, a nie do osoby.
+
+00:23:56.380 --> 00:24:00.840
+Zasady ukierunkowane na urządzenie, aplikacje ukierunkowane na urządzenie, certyfikaty, narzędzia bezpieczeństwa.
+
+00:24:00.980 --> 00:24:04.020
+To jest część, która ma miejsce nawet na kiosku bez żadnego użytkownika.
+
+00:24:04.300 --> 00:24:05.540
+Następnie faza użytkownika.
+
+00:24:05.780 --> 00:24:08.780
+Rozpoczyna się po zalogowaniu osoby i obsługuje wszystko, co jest z nią powiązane.
+
+00:24:12.640 --> 00:24:15.780
+Dwa zestawy rzeczy, na które trzeba czekać i dwie oddzielne szanse na utknięcie.
+
+00:24:15.940 --> 00:24:16.960
+Tutaj robi się jaśniej.
+
+00:24:17.220 --> 00:24:19.840
+Zespoły często nie wiedzą, do której fazy należy dany element.
+
+00:24:20.040 --> 00:24:24.060
+Przypisują aplikację do grupy użytkowników i oczekują, że zostanie zainstalowana podczas konfiguracji,
+
+00:24:24.180 --> 00:24:26.780
+ale faza urządzenia jest już zakończona, zanim użytkownik się pojawi.
+
+00:24:26.960 --> 00:24:30.240
+Aplikacja ląduje więc później w fazie użytkownika lub po otwarciu bramki.
+
+00:24:30.400 --> 00:24:34.640
+Ta sama aplikacja, inny czas, w zależności od wyboru docelowego, którego ktoś dokonał miesiące temu.
+
+00:24:34.840 --> 00:24:38.640
+Teraz najważniejsza część, brama blokuje użytkownika, niedelikatnie, naprawdę tak jest.
+
+00:24:38.640 --> 00:24:42.980
+Dopóki każdy element, który oznaczyłeś jako wymagany, się nie skończy, użytkownik nie może iść dalej.
+
+00:24:43.240 --> 00:24:47.500
+Nie może go pominąć, nie może otworzyć przeglądarki, nie może sprawdzić poczty e-mail na telefonie i wrócić.
+
+00:24:47.760 --> 00:24:50.180
+Stoi przed ekranem, który mówi, że nad nim pracuje.
+
+00:24:50.360 --> 00:24:53.180
+I dlatego jedna powolna aplikacja staje się problemem wdrażania.
+
+00:24:53.380 --> 00:24:55.440
+Pomyśl o tym, czego strona nie może Ci powiedzieć.
+
+00:24:55.680 --> 00:24:57.240
+Nie mówi, dlaczego coś jest powolne.
+
+00:24:57.420 --> 00:25:01.440
+Nie oddziela pobierania, które jest indeksowane od instalatora, który zawiesił się na polityce, która nigdy nie dotarła.
+
+00:25:01.440 --> 00:25:04.640
+Po prostu pokazuje ten sam ekran w tym samym procencie tak długo, jak to konieczne.
+
+00:25:04.820 --> 00:25:07.180
+Więc dla użytkownika każde opóźnienie wygląda identycznie.
+
+00:25:07.320 --> 00:25:09.040
+Pasek się nie porusza, więc jest zepsuty.
+
+00:25:09.220 --> 00:25:11.720
+A dla działu pomocy technicznej, który odbiera tylko połączenia telefoniczne,
+
+00:25:11.860 --> 00:25:14.420
+duża aplikacja na wolnym łączu jest nie do odróżnienia od prawdziwej awarii.
+
+00:25:14.520 --> 00:25:15.300
+To jest pułapka.
+
+00:25:15.540 --> 00:25:17.640
+Strona sprawia, że pacjenci wyglądają na awarię.
+
+00:25:17.740 --> 00:25:19.260
+A ludzie reagują tak, jak reagują.
+
+00:25:19.460 --> 00:25:21.880
+Czekają 10 minut, a potem naciskają przycisk zasilania.
+
+00:25:22.100 --> 00:25:25.800
+Następnie próbują ponownie i rozpoczynają całą sekwencję od początku, co prowadzi nas do timera.
+
+00:25:25.900 --> 00:25:28.800
+Strona ze statusem rejestracji ma limit czasu, wybraną liczbę minut.
+
+00:25:28.800 --> 00:25:32.640
+Jeśli wymagane elementy nie zostaną wykonane do tego czasu, strona przerywa oczekiwanie i wykonuje inne czynności.
+
+00:25:32.820 --> 00:25:34.680
+To, co się stanie, zależy od tego, jak to ustawisz.
+
+00:25:34.880 --> 00:25:36.780
+Możesz mimo wszystko pozwolić użytkownikowi kontynuować.
+
+00:25:37.000 --> 00:25:39.240
+Możesz wyświetlić błąd i pozwolić mu zresetować urządzenie.
+
+00:25:39.460 --> 00:25:42.500
+Możesz też całkowicie go zablokować i pozostawić go z samym komunikatem o błędzie.
+
+00:25:42.720 --> 00:25:44.060
+Każda opcja ma swoją cenę.
+
+00:25:44.240 --> 00:25:47.460
+Pozwól mu kontynuować, a otrzyma urządzenie, które jest tylko częściowo zbudowane.
+
+00:25:47.720 --> 00:25:50.420
+Brak aplikacji, brak zasad i brak wyraźnego znaku braku.
+
+00:25:50.420 --> 00:25:54.700
+Wyświetl błąd resetem, a powolna instalacja zamieni się w ponowne uruchomienie od zera.
+
+00:25:54.940 --> 00:25:57.200
+Zablokuj go całkowicie, a masz gwarancję zgłoszenia.
+
+00:25:57.440 --> 00:26:00.200
+Domyślny limit czasu jest krótszy, niż zakłada wiele zespołów.
+
+00:26:00.380 --> 00:26:02.200
+Został on dostosowany do konfiguracji LIN.
+
+00:26:02.380 --> 00:26:06.320
+Dodaj kilkanaście wymaganych aplikacji, kilka dużych instalatorów i wolne połączenie z gałęzią,
+
+00:26:06.380 --> 00:26:08.640
+a limit czasu upłynie, zanim praca w ogóle się zakończy.
+
+00:26:08.860 --> 00:26:13.420
+Limit czasu nie mierzy więc awarii, lecz to, czy sekwencja mieści się w liczbie wybranej przez kogoś.
+
+00:26:13.620 --> 00:26:15.660
+Zauważ jednak, od czego to wszystko zależy.
+
+00:26:15.660 --> 00:26:19.840
+Sama bramka jest prosta, czeka na listę, a lista to to, co na niej umieścisz.
+
+00:26:20.040 --> 00:26:24.700
+Strona, która czeka na 10 małych elementów, zachowuje się zupełnie inaczej niż strona, która czeka na 40 dużych.
+
+00:26:24.800 --> 00:26:27.460
+Bramka ma znaczenie tylko ze względu na to, co za nią umieścisz.
+
+00:26:27.620 --> 00:26:29.680
+Awarie ESP i anatomia limitu czasu.
+
+00:26:29.920 --> 00:26:32.160
+Każda awaria ESP zaczyna się w ten sam sposób.
+
+00:26:32.380 --> 00:26:36.140
+Ekran przestaje się poruszać, a ten ekran dokładnie informuje, na którym etapie się zatrzymał.
+
+00:26:36.300 --> 00:26:40.400
+Większość zespołów ignoruje tę wskazówkę, ale to pierwsza przydatna informacja, jaką posiadasz.
+
+00:26:40.400 --> 00:26:45.180
+Utknięte w identyfikacji urządzenie próbuje ustalić, kim jest i który profil ma zastosowanie.
+
+00:26:45.400 --> 00:26:48.460
+To odsyła do wcześniejszych linków, rekordu, grupy, sieci.
+
+00:26:48.680 --> 00:26:53.980
+Nic jeszcze nie zostało zainstalowane, więc strona nie ma na co czekać, poza rozmową, która nigdy się nie zakończyła.
+
+00:26:54.160 --> 00:27:02.100
+Utknął na konfiguracji urządzenia, komputer jest podłączony i zarejestrowany, a teraz pobiera wszystko, co należy do urządzenia, zasady, certyfikaty, aplikacje oznaczone jako wymagane.
+
+00:27:02.100 --> 00:27:05.320
+To najdłuższy etap i to właśnie na nim większość użytkowników się poddaje.
+
+00:27:05.320 --> 00:27:09.820
+Utknął na konfiguracji konta, użytkownik się zalogował, a strona czeka na wszystko, co jest z nim powiązane.
+
+00:27:10.020 --> 00:27:15.240
+Zazwyczaj jest to kilka elementów, ale zależą one od tokena użytkownika, jego licencji i faktycznego zakończenia fazy urządzenia.
+
+00:27:15.420 --> 00:27:19.740
+Trzy etykiety, trzy różne miejsca do sprawdzenia, ale użytkownik zgłasza wszystkie trzy w ten sam sposób.
+
+00:27:20.020 --> 00:27:20.640
+Zawiesił się.
+
+00:27:20.820 --> 00:27:23.000
+Teraz porozmawiajmy o przekroczeniu limitu czasu.
+
+00:27:23.220 --> 00:27:27.020
+Po przekroczeniu limitu czasu strona wyświetla błąd, który wydaje się być odpowiedzią.
+
+00:27:27.260 --> 00:27:30.140
+Mówi, że konfiguracja nie powiodła się lub coś trwało zbyt długo.
+
+00:27:30.380 --> 00:27:33.740
+Zespół zaczyna więc pytać, co poszło nie tak w momencie przekroczenia limitu czasu.
+
+00:27:33.960 --> 00:27:34.960
+To niewłaściwe pytanie.
+
+00:27:35.240 --> 00:27:37.540
+Przekroczenie limitu czasu nie jest przyczyną, lecz objawem.
+
+00:27:37.740 --> 00:27:41.760
+Informuje, że sekwencja nie zakończyła się w ciągu określonej liczby minut, ale nie mówi nic o przyczynie.
+
+00:27:41.920 --> 00:27:46.100
+Pobieranie mogło być powolne, instalator mógł się zawiesić, polityka mogła w ogóle nie dotrzeć.
+
+00:27:46.240 --> 00:27:48.740
+Wszystkie trzy kończą się tym samym komunikatem w tej samej minucie.
+
+00:27:48.920 --> 00:27:51.860
+Prawdziwa praca zaczyna się więc przed przekroczeniem limitu czasu, a nie w jego trakcie.
+
+00:27:52.060 --> 00:27:53.840
+Na co strona czekała, gdy czas się skończył?
+
+00:27:53.960 --> 00:27:55.640
+Który element zgłosił się jako ostatni?
+
+00:27:55.640 --> 00:27:57.440
+To wątek, który należy pociągnąć.
+
+00:27:57.580 --> 00:27:58.980
+I tu tkwi ukryty błąd.
+
+00:27:59.020 --> 00:28:02.480
+ESP czeka na elementy, które przypisałeś, a nie na te, które chciałeś.
+
+00:28:02.660 --> 00:28:04.300
+Brzmią tak samo, ale tak nie jest.
+
+00:28:04.520 --> 00:28:12.780
+Możesz myśleć, że strona śledzi pięć aplikacji, pięć, na których ci zależało, ale strona śledzi wszystko, co jest faktycznie skierowane do danego urządzenia lub użytkownika i oznaczone jako blokujące.
+
+00:28:12.960 --> 00:28:14.000
+Z czasem lista rośnie.
+
+00:28:14.260 --> 00:28:16.640
+Ktoś dodaje wymaganą aplikację dla jednego zespołu.
+
+00:28:16.840 --> 00:28:20.480
+Inna osoba przypisuje narzędzie do szerokiej grupy, ponieważ było szybsze niż tworzenie nowego.
+
+00:28:20.480 --> 00:28:24.140
+Agent bezpieczeństwa jest rozsyłany na wszystkie urządzenia i nikt o tym nie wspomina.
+
+00:28:24.360 --> 00:28:28.680
+Teraz strona czeka na piętnaście rzeczy, a osoba, która utworzyła profil, myśli, że czeka na pięć.
+
+00:28:28.820 --> 00:28:30.440
+Zdarza się również sytuacja odwrotna.
+
+00:28:30.620 --> 00:28:35.860
+Oczekiwałeś, że aplikacja zostanie zainstalowana podczas konfiguracji, ale nie została ona ustawiona jako blokująca lub została skierowana do niewłaściwej fazy.
+
+00:28:35.980 --> 00:28:40.400
+Więc brama otwiera się bez niej, użytkownik trafia na pulpit, a aplikacja pojawia się dwadzieścia minut później.
+
+00:28:40.680 --> 00:28:42.980
+Nikt nie potrafi powiedzieć, dlaczego jej tam początkowo nie było.
+
+00:28:43.200 --> 00:28:44.860
+Oba przypadki mają tę samą przyczynę.
+
+00:28:44.860 --> 00:28:49.580
+Lista docelowa znajduje się w czyjejś głowie, przypisana lista znajduje się w dzierżawie, a tylko jedna z nich kontroluje bramę.
+
+00:28:49.800 --> 00:28:51.280
+Następnie pojawia się kod błędu.
+
+00:28:51.460 --> 00:28:56.020
+Gdy coś się nie powiedzie, pojawia się kod, zazwyczaj liczba szesnastkowa z krótką wiadomością i wydaje się precyzyjny.
+
+00:28:56.220 --> 00:29:00.140
+Zespół przeszukuje więc kod, znajduje stronę i zaczyna naprawiać to, co strona opisuje.
+
+00:29:00.380 --> 00:29:05.120
+Jednak kod często wskazuje na warstwę, na której zauważono awarię, a nie na warstwę, na której się zaczęła.
+
+00:29:05.120 --> 00:29:11.700
+Błąd certyfikatu może być błędnym zegarem, błąd zasad może być zablokowanym punktem końcowym, błąd aplikacji może być zależnością, która nigdy nie została zainstalowana.
+
+00:29:11.860 --> 00:29:14.320
+Kod określa powierzchnię, ale przyczyna leży głębiej.
+
+00:29:14.540 --> 00:29:19.320
+Można spędzić całe popołudnie na naprawianiu problemu opisanego w kodzie, a urządzenie i tak ulegnie awarii w ten sam sposób.
+
+00:29:19.540 --> 00:29:21.380
+Tymczasem użytkownik robi to, co zawsze.
+
+00:29:21.600 --> 00:29:23.180
+Pasek się nie porusza, więc czeka.
+
+00:29:23.440 --> 00:29:25.120
+Następnie naciska przycisk zasilania.
+
+00:29:25.340 --> 00:29:29.580
+Następnie, w zależności od profilu, urządzenie albo wznawia działanie od miejsca, w którym się zatrzymało, albo zaczyna od nowa.
+
+00:29:29.580 --> 00:29:36.380
+Jeśli zacznie od nowa, zegar się resetuje, aplikacje, które zostały zakończone, mogą zostać ponownie zainstalowane, a sekwencja, którą próbujesz zdiagnozować, staje się teraz zupełnie inna.
+
+00:29:36.520 --> 00:29:42.460
+Niektórzy próbują drugiego urządzenia, inni dzwonią do pomocy technicznej, jeszcze inni odłączają kabel sieciowy, ponieważ ekran wyglądał na zablokowany podczas pobierania.
+
+00:29:42.620 --> 00:29:44.100
+Każda czynność zmienia dowody.
+
+00:29:44.280 --> 00:29:48.540
+Tak więc, zanim technik się temu przyjrzy, pierwotna awaria została nadpisana przez trzy ponowne próby.
+
+00:29:48.780 --> 00:29:50.400
+Zwróć jednak uwagę na pewien schemat.
+
+00:29:50.400 --> 00:29:55.720
+Kiedy prześledzisz te problemy, większość z nich nie kończy się na złej polityce lub złym certyfikacie, ale w tym samym miejscu.
+
+00:29:55.920 --> 00:30:01.420
+Strona czekała na aplikację, a coś w tej aplikacji lub kolejności jej uruchomienia zablokowało całą bramę.
+
+00:30:01.600 --> 00:30:06.400
+Kolejność wdrażania aplikacji, problem z zależnościami, kolejność wdrażania aplikacji, problem z zależnościami.
+
+00:30:07.240 --> 00:30:10.120
+Intune nie rozumie Twoich zależności, dopóki mu ich nie powiesz.
+
+00:30:10.340 --> 00:30:13.060
+Wiesz, że klient VPN najpierw potrzebuje środowiska uruchomieniowego.
+
+00:30:13.300 --> 00:30:16.240
+Wiesz, że agent bezpieczeństwa powinien się uruchomić, zanim cokolwiek dotrze do sieci.
+
+00:30:16.240 --> 00:30:19.600
+Wiesz, że narzędzie biznesowe potrzebuje VPN, aby dotrzeć do swojego serwera.
+
+00:30:19.740 --> 00:30:22.460
+Wszystko to siedzi w Twojej głowie lub w dokumencie, którego nikt nie otwiera.
+
+00:30:22.680 --> 00:30:26.180
+Najemca widzi listę aplikacji przypisanych do urządzenia, listę, bez kolejności, bez uzasadnienia.
+
+00:30:26.360 --> 00:30:27.060
+I to jest wada.
+
+00:30:27.300 --> 00:30:31.140
+Ludzie zakładają, że jeśli przypiszą rzeczy w rozsądnej kolejności, zainstalują je w tej kolejności.
+
+00:30:31.400 --> 00:30:32.020
+Nie robią tego.
+
+00:30:32.260 --> 00:30:34.540
+Kolejność instalacji nie jest kolejnością przypisania.
+
+00:30:34.800 --> 00:30:38.240
+Przypisując aplikację, mówisz najemcy, co powinno znajdować się na urządzeniu.
+
+00:30:38.460 --> 00:30:39.880
+Nie mówisz mu, kiedy ani po czym.
+
+00:30:40.120 --> 00:30:43.040
+Urządzenie melduje się, pobiera listę i zaczyna ją przetwarzać.
+
+00:30:43.040 --> 00:30:45.940
+Niektóre aplikacje działają obok siebie, inne czekają na swoją kolej.
+
+00:30:46.140 --> 00:30:52.300
+Które aplikacje zostaną pobrane jako pierwsze, mogą się zmieniać między urządzeniami w zależności od prędkości pobierania, rozmiaru i sposobu, w jaki agent zarządzający decyduje o ich grupowaniu.
+
+00:30:52.440 --> 00:30:55.780
+To samo zadanie może więc dać dwa różne wyniki na dwóch identycznych laptopach.
+
+00:30:55.960 --> 00:30:57.400
+Jeden miał szczęście, drugi nie.
+
+00:30:57.620 --> 00:31:00.180
+Dodajmy teraz fakt, że aplikacje nie są jednym rodzajem rzeczy.
+
+00:31:00.400 --> 00:31:05.660
+Aplikacje WIN32 to ciężkie dźwigi, spakowane instalatory z regułami wykrywania, kodami powrotu i poleceniami instalacji.
+
+00:31:05.660 --> 00:31:09.800
+Aplikacje biznesowe to zazwyczaj pojedynczy plik MSI lub MSX, który przesyłasz samodzielnie.
+
+00:31:09.960 --> 00:31:13.600
+Aplikacje sklepowe pochodzą z katalogu i aktualizują się według własnego harmonogramu.
+
+00:31:13.660 --> 00:31:20.120
+Są też instalatory mieszane, te, które pakują plik MSI w plik EXE, uruchamiając drugi instalator, który po cichu pobiera coś innego.
+
+00:31:20.380 --> 00:31:26.760
+Każdy typ przebiega inną ścieżką na urządzeniu, każdy raportuje status inaczej i każdy ma własną koncepcję tego, co oznacza zakończenie.
+
+00:31:26.980 --> 00:31:29.720
+Więc umieszczając je na jednej liście, nie układasz podobnych rzeczy.
+
+00:31:29.940 --> 00:31:33.000
+Układasz cztery różne mechanizmy i masz nadzieję, że będą współpracować.
+
+00:31:33.000 --> 00:31:35.580
+Potem pojawia się część, która powoduje najwięcej szkód.
+
+00:31:35.720 --> 00:31:38.840
+Wymagania wstępne, środowisko wykonawcze, którego potrzebują trzy inne aplikacje.
+
+00:31:39.000 --> 00:31:43.420
+Klient VPN, który musi być uruchomiony przed pierwszym logowaniem, próbującym połączyć się z serwerem wewnętrznym.
+
+00:31:43.600 --> 00:31:46.040
+Agent bezpieczeństwa, który musi być obecny przed uruchomieniem kontroli zgodności.
+
+00:31:46.160 --> 00:31:49.460
+W przeciwnym razie urządzenie zostanie uznane za niezgodne pierwszego dnia i zostanie zablokowane z poczty e-mail.
+
+00:31:49.660 --> 00:31:51.060
+Żadne z tych elementów nie jest egzotyczne.
+
+00:31:51.160 --> 00:31:52.340
+To zwykłe elementy konstrukcyjne.
+
+00:31:52.480 --> 00:31:55.540
+Ale jeśli aplikacja, która ich potrzebuje, zainstaluje się pierwsza, nie powiedzie się.
+
+00:31:55.540 --> 00:31:59.440
+Albo, co gorsza, zainstaluje się, wygląda dobrze, ale psuje się przy pierwszym uruchomieniu.
+
+00:31:59.580 --> 00:32:01.120
+Awaria pojawia się gdzie indziej.
+
+00:32:01.320 --> 00:32:05.800
+Brakowało środowiska wykonawczego, ale błąd pojawia się w aplikacji, która potrzebowała go w innej fazie, innego dnia.
+
+00:32:06.020 --> 00:32:07.540
+Jakie więc narzędzia faktycznie masz?
+
+00:32:07.700 --> 00:32:09.340
+Dwa, zależności i supercesja.
+
+00:32:09.580 --> 00:32:12.740
+Zależność nakazuje zainstalować tę aplikację dopiero po pojawieniu się innej.
+
+00:32:12.960 --> 00:32:17.040
+Dołączasz wymaganie wstępne do aplikacji, która go potrzebuje, a Intune instaluje je najpierw.
+
+00:32:17.040 --> 00:32:20.000
+To najbliższe rzeczywistemu porządkowaniu, jakie oferuje platforma.
+
+00:32:20.360 --> 00:32:21.880
+Supercesja obsługuje wymianę.
+
+00:32:22.060 --> 00:32:24.100
+Mówi, że ta nowa wersja zastępuje starą.
+
+00:32:24.300 --> 00:32:27.780
+Stara aplikacja zostaje zaktualizowana lub usunięta, a nowa trafia do systemu.
+
+00:32:27.960 --> 00:32:30.800
+Dzięki temu nie musisz przenosić trzech wersji tego samego narzędzia w całej flocie.
+
+00:32:31.000 --> 00:32:32.980
+Oba są przydatne, ale oba mają swoje ograniczenia.
+
+00:32:33.200 --> 00:32:35.380
+Zależności działają tylko z aplikacjami WIN32.
+
+00:32:35.640 --> 00:32:38.960
+Aplikacje sklepowe i instalatory Twojej linii biznesowej nie mogą być częścią łańcucha.
+
+00:32:39.220 --> 00:32:41.280
+Relacje pozostają również płytkie w praktyce.
+
+00:32:41.280 --> 00:32:48.160
+Łańcuch czterech lub pięciu zależności jest trudny do odczytania i debugowania, ponieważ awaria na dole łańcucha zatrzymuje wszystkie powyżej bez podania przyczyny.
+
+00:32:48.340 --> 00:32:50.060
+Zależność kontroluje tylko kolejność.
+
+00:32:50.280 --> 00:32:53.460
+Nie gwarantuje ona prawidłowego działania warunku wstępnego, a jedynie jego uruchomienia.
+
+00:32:53.700 --> 00:32:55.820
+Supersedany mają swoje własne przypadki skrajne.
+
+00:32:55.980 --> 00:32:59.380
+Usunięcie starej wersji w niewłaściwym momencie spowoduje awarię czegoś, co nadal było w użyciu.
+
+00:32:59.560 --> 00:33:03.180
+Pominięcie de-instalacji spowoduje, że dwie wersje będą walczyć o to samo skojarzenie plików.
+
+00:33:03.300 --> 00:33:04.740
+Te narzędzia są więc pomocne.
+
+00:33:04.740 --> 00:33:09.520
+Nie zastępują one znajomości własnej kolejności, ponieważ nawet przy prawidłowej kolejności kryje się za nią drugi problem.
+
+00:33:09.740 --> 00:33:12.240
+Aplikacje nie tylko zależą od siebie, ale wręcz konkurują.
+
+00:33:12.420 --> 00:33:21.640
+Każdy instalator chce tego samego w tym samym momencie, przepustowości, dysku, procesora, ponownego uruchomienia, blokady tego samego silnika instalacyjnego, awarii aplikacji W i N32, reguł wykrywania i instalacji cichych.
+
+00:33:21.840 --> 00:33:24.440
+Konkurowanie o te same zasoby to tylko połowa historii.
+
+00:33:24.700 --> 00:33:27.420
+Wiele awarii aplikacji nie ma nic wspólnego z kolejnością.
+
+00:33:27.680 --> 00:33:31.280
+Sama aplikacja została źle spakowana, a najemca jedynie raportuje to, co widzi.
+
+00:33:31.280 --> 00:33:38.700
+Zacznij od reguły wykrywania. To jeden wiersz, który dokładnie określa, czy aplikacja jest zainstalowana, ścieżkę do pliku, klucz rejestru, numer wersji.
+
+00:33:38.840 --> 00:33:42.740
+Po uruchomieniu instalatora urządzenie sprawdza tę regułę, a odpowiedź decyduje o wszystkim.
+
+00:33:43.040 --> 00:33:45.900
+Jeśli reguła jest błędna w jednym kierunku, powstaje nieskończona pętla.
+
+00:33:46.100 --> 00:33:48.960
+Aplikacja instaluje się poprawnie, ale reguła szuka w niewłaściwym miejscu.
+
+00:33:49.100 --> 00:33:51.640
+Urządzenie sprawdza, nic nie znajduje i instaluje ją ponownie.
+
+00:33:51.820 --> 00:33:57.240
+Z drugiej strony użytkownicy widzą ten sam instalator wyskakujący co godzinę, a logi są wypełnione komunikatami o powodzeniu, w które system nie wierzy.
+
+00:33:57.240 --> 00:34:00.440
+Jeśli błąd występuje w drugim kierunku, otrzymujesz fałszywy komunikat o powodzeniu.
+
+00:34:00.640 --> 00:34:04.460
+Reguła sprawdza folder, który został już pozostawiony przez starą wersję lub nieudaną instalację.
+
+00:34:04.640 --> 00:34:07.300
+Urządzenie twierdzi, że aplikacja jest zainstalowana, mimo że tak nie jest.
+
+00:34:07.500 --> 00:34:10.640
+Strona otwiera bramę, użytkownik trafia na pulpit, a aplikacji tam nie ma.
+
+00:34:10.800 --> 00:34:14.160
+Ten sam błąd, dwa przeciwstawne objawy i oba wyglądają na problem z dostrojeniem.
+
+00:34:14.380 --> 00:34:15.900
+Następnie mamy cichą instalację.
+
+00:34:16.100 --> 00:34:19.580
+Każdy pakiet WIN32 wymaga polecenia, które uruchamia się bez zadawania pytań.
+
+00:34:19.580 --> 00:34:23.720
+Nikt nie klika, dalej, więc dodajesz przełącznik, taki jak flaga, cichy i testujesz go raz.
+
+00:34:23.900 --> 00:34:25.840
+Jednak wiele instalatorów go nie respektuje.
+
+00:34:26.140 --> 00:34:29.180
+Przełącznik działa w wersji czwartej i jest ignorowany w wersji piątej.
+
+00:34:29.320 --> 00:34:35.060
+Albo ukrywa okno główne, ale nadal otwiera monit o licencję, ostrzeżenie o sterowniku lub małe okno dialogowe za wszystkim innym.
+
+00:34:35.240 --> 00:34:37.360
+Na komputerze testowym zobaczysz go i klikniesz.
+
+00:34:37.560 --> 00:34:41.900
+Na urządzeniu w trakcie instalacji nikt go nie widzi, więc instalacja czeka tak długo, jak pozwala limit czasu.
+
+00:34:42.080 --> 00:34:43.940
+To cicha instalacja, która nie jest cicha.
+
+00:34:43.940 --> 00:34:49.780
+Polecenie nic nie zwraca, strona pokazuje 60%, a prawdziwą odpowiedzią jest okno dialogowe na ekranie, do którego nikt nie ma dostępu.
+
+00:34:49.980 --> 00:34:50.980
+Następnie kontekst.
+
+00:34:51.100 --> 00:34:56.400
+Aplikacje WIN32 instalują się albo jako system, albo jako użytkownik, a wybór zmienia to, co instalator może zrobić.
+
+00:34:56.560 --> 00:35:04.820
+Po zainstalowaniu systemu aplikacja może zapisywać w chronionych miejscach, dodawać usługi i uzyskiwać dostęp do ustawień całego komputera, ale nie widzi profilu użytkownika, jego dysków ani rejestru.
+
+00:35:05.080 --> 00:35:09.380
+Instalacja jako użytkownik może dotknąć profilu, ale może nie mieć uprawnień do zainstalowania czegoś dużego.
+
+00:35:09.380 --> 00:35:10.860
+Oto, co zazwyczaj się dzieje.
+
+00:35:10.860 --> 00:35:15.120
+Pakiet działa idealnie, gdy administrator kliknie go dwukrotnie, ponieważ administrator ma oba uprawnienia.
+
+00:35:15.320 --> 00:35:20.480
+Następnie uruchamia się na koncie systemowym podczas instalacji i nie może znaleźć folderu, który istnieje dopiero po zalogowaniu się użytkownika.
+
+00:35:20.700 --> 00:35:22.160
+Błąd informuje o braku pliku.
+
+00:35:22.360 --> 00:35:23.580
+Przyczyną jest kontekst.
+
+00:35:23.720 --> 00:35:25.160
+Kody zwrotne są równie ważne.
+
+00:35:25.380 --> 00:35:27.280
+Po zakończeniu instalacji zwraca liczbę.
+
+00:35:27.460 --> 00:35:28.900
+Zero zazwyczaj oznacza sukces.
+
+00:35:29.140 --> 00:35:33.260
+Inne oznaczają sukces z wymaganym ponownym uruchomieniem, oczekiwanym ponownym uruchomieniem lub poważną awarią.
+
+00:35:33.460 --> 00:35:36.020
+Intune ma tabelę dla tych przypadków i możesz dodać własną.
+
+00:35:36.020 --> 00:35:40.360
+Jeśli tabela nie zgadza się z tym, co faktycznie zwraca instalator, najemca błędnie odczytuje wynik.
+
+00:35:40.500 --> 00:35:43.960
+Instalator, który wyświetla komunikat wymagany restart jest rejestrowany jako błąd.
+
+00:35:44.000 --> 00:35:47.080
+Instalator, który zawiesza się z nietypowym kodem jest rejestrowany jako prawidłowy.
+
+00:35:47.280 --> 00:35:49.240
+Na to nakłada się zachowanie ponownego uruchomienia.
+
+00:35:49.480 --> 00:35:56.040
+Jeśli aplikacja poprosi o ponowne uruchomienie w trakcie instalacji, urządzenie może uruchomić się ponownie w sekwencji, która jest teraz w połowie wykonywania innego zadania.
+
+00:35:56.240 --> 00:35:57.360
+Jak więc temu zapobiec?
+
+00:35:57.520 --> 00:36:00.300
+Przede wszystkim dyscypliną, a pierwszą zasadą jest testowanie.
+
+00:36:00.300 --> 00:36:06.520
+Testuj na czystym urządzeniu, na nowym obrazie, bez instalacji, bez poprawek, nie na swoim komputerze, na którym środowisko uruchomieniowe zostało zainstalowane lata temu.
+
+00:36:06.660 --> 00:36:09.800
+Serwer proxy jest skonfigurowany, a Twoje konto ma uprawnienia, których nikt inny nie ma.
+
+00:36:09.980 --> 00:36:12.600
+Dostrojona maszyna ukrywa wszystkie brakujące wymagania wstępne.
+
+00:36:12.760 --> 00:36:14.980
+Czysta maszyna znajduje je już przy pierwszym uruchomieniu.
+
+00:36:15.160 --> 00:36:19.680
+Przetestuj ją tak, jak flota ją zrealizuje, na koncie systemowym, bez zalogowanego użytkownika w normalnej sieci.
+
+00:36:19.900 --> 00:36:23.900
+Jeśli przejdzie test, pakiet prawdopodobnie działa, ale pakiet działający nadal może ulec awarii.
+
+00:36:23.900 --> 00:36:28.040
+Czasami aplikacja jest idealna, a to, co ją psuje, to wszystko, co dzierżawca do niej doda.
+
+00:36:28.260 --> 00:36:34.760
+Zasady przesyłane z innych źródeł, nakładające się ustawienia, reguły, które po cichu się znoszą, konflikty zasad i rozrost konfiguracji.
+
+00:36:35.000 --> 00:36:41.920
+Załóżmy, że aplikacja jest idealna, pakiet jest czysty, poprawnie wykryty, zainstalowana po cichu, a mimo to może się zepsuć, a przyczyna leży poza aplikacją,
+
+00:36:42.000 --> 00:36:46.340
+ponieważ urządzenie z systemem Windows w Intune nie pobiera ustawień z jednego miejsca, a z kilku jednocześnie.
+
+00:36:46.540 --> 00:36:49.180
+Profile konfiguracji, te starsze, oparte na szablonach.
+
+00:36:49.180 --> 00:36:53.140
+Katalog ustawień, nowszy sposób, w którym wybierasz poszczególne ustawienia z długiej listy.
+
+00:36:53.280 --> 00:37:01.420
+Podstawowe ustawienia zabezpieczeń, które zawierają setki ustawień w jednym pakiecie, a pod tym wszystkim, czasami starsze zasady grupy nadal pochodzą z domeny na maszynie hybrydowej.
+
+00:37:01.620 --> 00:37:04.080
+Cztery źródła, jedno urządzenie i dużo nakładania się.
+
+00:37:04.340 --> 00:37:06.440
+Weźmy coś małego, limit czasu blokady ekranu.
+
+00:37:06.600 --> 00:37:08.440
+Poziom podstawowy ustawia go na pięć minut.
+
+00:37:08.640 --> 00:37:10.720
+Profil utworzony w zeszłym roku ustawia go na piętnaście.
+
+00:37:11.060 --> 00:37:13.360
+Obiekt zasad grupy ze starych czasów ustawia go na dziesięć.
+
+00:37:13.360 --> 00:37:15.840
+Trzech właścicieli, trzy odpowiedzi, jedno ustawienie.
+
+00:37:16.020 --> 00:37:17.440
+Więc które rozwiązanie wygrywa?
+
+00:37:17.580 --> 00:37:18.900
+Tu zaczyna być niewygodnie.
+
+00:37:19.120 --> 00:37:20.680
+Intune nie mówi ci tego wprost.
+
+00:37:20.880 --> 00:37:25.000
+Otrzymujesz status oczekujący, ponieważ urządzenie nie potwierdziło zastosowania ustawienia.
+
+00:37:25.220 --> 00:37:29.760
+Albo błąd, ponieważ dwa profile zażądały różnych wartości, a urządzenie nie mogło spełnić obu.
+
+00:37:29.900 --> 00:37:31.340
+Albo konflikt w dobry dzień.
+
+00:37:31.500 --> 00:37:32.680
+To jest całe przesłanie.
+
+00:37:32.940 --> 00:37:36.960
+Nigdy nie mówi, że ten poziom podstawowy nie zgadza się z tamtym profilem, a oto ten, który przegrał.
+
+00:37:37.160 --> 00:37:38.860
+Status pokazuje objaw na urządzeniu.
+
+00:37:39.100 --> 00:37:42.860
+Wyjaśnienie kryje się gdzieś, gdzie musisz szukać ustawienie po ustawieniu, profil po profilu.
+
+00:37:43.360 --> 00:37:44.560
+Uczekujące jest najgorsze z nich.
+
+00:37:44.780 --> 00:37:46.540
+Może to oznaczać, że urządzenie się nie zameldowało.
+
+00:37:46.720 --> 00:37:48.440
+Może to oznaczać, że ustawienie nie powiodło się po cichu.
+
+00:37:48.620 --> 00:37:50.160
+Może to oznaczać, że czeka na ponowne uruchomienie.
+
+00:37:50.320 --> 00:37:51.760
+To samo słowo, trzy różne problemy.
+
+00:37:51.900 --> 00:37:52.680
+Teraz priorytet.
+
+00:37:52.860 --> 00:37:54.180
+Które źródło ma wyższą rangę?
+
+00:37:54.380 --> 00:37:57.860
+Domyślnie jest to oczywista polityka grupy, a ustawienia MDM mają własną regułę dotyczącą tego,
+
+00:37:57.960 --> 00:38:01.220
+kto wygrywa na urządzeniu hybrydowym i zależy to od ustawienia, na które większość ludzi nigdy nie patrzy.
+
+00:38:01.220 --> 00:38:03.900
+W samej usłudze Intune nie ma rankingu między profilami.
+
+00:38:03.900 --> 00:38:07.800
+Dwa profile, które ustawiają tę samą wartość inaczej, nie ustawiają się grzecznie w kolejce.
+
+00:38:07.960 --> 00:38:11.240
+Kolizje, a kiedy kolidują, urządzenie często nie stosuje żadnej z nich.
+
+00:38:11.380 --> 00:38:16.100
+Tak więc oczekiwana kolejność, najnowsze wygrane lub najsurowsze wygrane, nie istnieje, dopóki jej nie zbudujesz.
+
+00:38:16.300 --> 00:38:18.220
+Priorytet to coś, co projektujesz celowo.
+
+00:38:18.420 --> 00:38:22.300
+Platforma tego nie zrobi za ciebie, co prowadzi do pytania, jak najemca tak kończy.
+
+00:38:22.500 --> 00:38:24.080
+Nikt nie ma zamiaru tworzyć bałaganu.
+
+00:38:24.240 --> 00:38:26.140
+Rozwija się on po jednej rozsądnej decyzji na raz.
+
+00:38:26.360 --> 00:38:27.260
+Zdarza się incydent.
+
+00:38:27.440 --> 00:38:29.040
+Drukowanie przerywa zespół finansowy.
+
+00:38:29.260 --> 00:38:33.680
+Ktoś znajduje ustawienie, a najszybszym rozwiązaniem jest nowy zakres profilu w dziale finansowym, który je włącza.
+
+00:38:33.900 --> 00:38:34.940
+Zgłoszenie zamknięte.
+
+00:38:34.940 --> 00:38:38.120
+Nikt nie sprawdza, czy istniejący profil już dotykał tego ustawienia.
+
+00:38:38.300 --> 00:38:42.220
+Miesiąc później przegląd bezpieczeństwa wymaga surowszych zasad logowania nowego profilu.
+
+00:38:42.380 --> 00:38:45.800
+Następnie do firmy dołącza nowy region i wymaga innych ustawień językowych.
+
+00:38:45.800 --> 00:38:49.140
+Nowy profil. Następnie dostawca zaleca poprawkę sterownika.
+
+00:38:49.360 --> 00:38:56.160
+Kolejny incydent. Każdy incydent dodaje profil i nic nigdy go nie usuwa, ponieważ usuwanie profilu wydaje się ryzykowne, a jego zachowanie wydaje się darmowe.
+
+00:38:56.320 --> 00:39:03.040
+Po dwóch latach masz 140 nazw profili, takich jak test 2, poprawka finansowa, tymczasowy nieusuwalny i nowa polityka 1.
+
+00:39:03.340 --> 00:39:05.960
+Nikt nie pamięta, dlaczego połowa z nich istnieje.
+
+00:39:06.140 --> 00:39:08.840
+Nikt nie odważy się ich dotknąć, ponieważ nikt nie wie, co się psuje.
+
+00:39:09.000 --> 00:39:11.040
+To rozrost konfiguracji i nie jest to problem z konfiguracją.
+
+00:39:11.820 --> 00:39:12.900
+To problem z pamięcią.
+
+00:39:13.140 --> 00:39:15.560
+Najemca pamięta każdą poprawkę i zapomina o każdym powodzie.
+
+00:39:15.560 --> 00:39:16.680
+Co więc ją zastępuje?
+
+00:39:16.880 --> 00:39:18.820
+Jedna reguła, jedno ustawienie, jeden właściciel.
+
+00:39:18.960 --> 00:39:21.480
+Każde ważne ustawienie jest ustawiane dokładnie w jednym miejscu.
+
+00:39:21.640 --> 00:39:23.740
+Jeden profil, jedna linia bazowa, jedno źródło.
+
+00:39:23.920 --> 00:39:27.220
+Jeśli limit czasu blokady ekranu znajduje się w linii bazowej, nie pojawia się nigdzie indziej.
+
+00:39:27.440 --> 00:39:31.040
+Jeśli zespół potrzebuje wyjątku, nie dodajesz drugiego profilu, który blokuje pierwszy.
+
+00:39:31.340 --> 00:39:33.800
+Zmieniasz właściciela lub zmieniasz zakres właściciela.
+
+00:39:33.900 --> 00:39:35.140
+A właściciel oznacza dwie rzeczy.
+
+00:39:35.260 --> 00:39:38.100
+Miejsce, które ustawia wartość i osobę, która za nią odpowiada.
+
+00:39:38.100 --> 00:39:41.280
+Gdy coś koliduje, powinno być jedno nazwisko, o które należy zapytać, a nie 140.
+
+00:39:42.080 --> 00:39:43.040
+Wymaga to pracy na początku.
+
+00:39:43.260 --> 00:39:48.880
+Audytujesz to, co istnieje, znajdujesz pokrywające się elementy i wybierasz zwycięzcę dla każdego, ale to zmienia konflikt z tajemnicy w wyszukiwanie.
+
+00:39:49.020 --> 00:39:51.880
+A ta dyscyplina ma większe znaczenie, gdy flota zmienia kształt.
+
+00:39:52.040 --> 00:39:55.020
+Dzierżawca pełen identycznych laptopów może przetrwać pewien rozrost.
+
+00:39:55.220 --> 00:39:58.940
+Dzierżawca pełen różnych urządzeń, różnych ról, różnych sposobów rejestracji nie może.
+
+00:39:58.940 --> 00:40:02.740
+Każdy nowy rodzaj urządzenia mnoży miejsca, w których ustawienia mogą kolidować.
+
+00:40:02.900 --> 00:40:05.640
+Wstępne udostępnianie i scenariusze współdzielonego sprzętu.
+
+00:40:05.840 --> 00:40:09.360
+Do tej pory każda awaria, którą omówiliśmy, dotykała osoby trzymającej laptopa.
+
+00:40:09.560 --> 00:40:11.620
+Wstępne udostępnianie zmienia tożsamość tej osoby.
+
+00:40:11.860 --> 00:40:13.700
+Microsoft nazywa to wstępnym udostępnianiem.
+
+00:40:13.900 --> 00:40:15.700
+Większość ludzi nadal mówi białe rękawiczki.
+
+00:40:15.860 --> 00:40:16.860
+Pomysł jest prosty.
+
+00:40:17.040 --> 00:40:20.300
+Technik uruchamia fazę konfiguracji urządzenia, zanim użytkownik zobaczy pudełko.
+
+00:40:20.480 --> 00:40:25.000
+Ciężka część, zasady dotyczące urządzeń, certyfikaty i duże wymagane aplikacje kończy się przy biurku.
+
+00:40:25.000 --> 00:40:29.940
+Użytkownik wykonuje jedynie fazę konfiguracji konta, która jest krótka i która przesuwa awarię, a nie ją minimalizuje, tylko ją przesuwa.
+
+00:40:30.120 --> 00:40:34.180
+Zawieszona instalacja kiedyś oznaczała nowo zatrudnionego pracownika wpatrującego się w zamrożony ekran pierwszego ranka.
+
+00:40:34.340 --> 00:40:39.520
+Teraz to technik wpatrujący się w ten sam ekran we wtorek po południu, mając pod ręką zapasowe urządzenie i kolejkę zgłoszeń, którą kontroluje.
+
+00:40:39.640 --> 00:40:40.920
+To lepsze miejsce na porażkę.
+
+00:40:41.120 --> 00:40:45.740
+Publiczność jest mniejsza, stawka niższa, a pierwsze wrażenie o firmie nie jest niczym innym jak paskiem postępu.
+
+00:40:45.920 --> 00:40:47.120
+Gdzie pracuje ten technik?
+
+00:40:47.260 --> 00:40:48.640
+Często wcale nie w budynku.
+
+00:40:48.640 --> 00:40:51.880
+Wiele firm powierza ten etap partnerowi lub producentowi.
+
+00:40:52.100 --> 00:40:58.520
+Gdzieś w magazynie sprzęt jest odbierany, pracownik skanuje każde urządzenie, podłącza je do sieci przewodowej i rozpoczyna proces wstępnego przygotowania.
+
+00:40:58.760 --> 00:41:01.860
+Setki laptopów, jeden po drugim, na półce z kablem Ethernet.
+
+00:41:02.020 --> 00:41:05.340
+To, co się tam dzieje, jest bardziej delikatne niż sugeruje broszura.
+
+00:41:05.580 --> 00:41:09.640
+Sieć magazynowa to osobna sieć z własnym serwerem proxy i własnymi regułami zapory sieciowej.
+
+00:41:09.840 --> 00:41:13.340
+Twoja starannie przetestowana lista punktów końcowych może nie istnieć po tej stronie ściany.
+
+00:41:13.340 --> 00:41:18.900
+Pracownik postępuje zgodnie z listą kontrolną, a gdy urządzenie się zawiesza, lista kontrolna zazwyczaj wskazuje zresetuj i ponów próbę.
+
+00:41:19.040 --> 00:41:23.600
+W ten sposób zawieszony instalator jest po cichu ponawiany aż do momentu, gdy przejdzie pomyślnie i nikt nie odnotowuje, że się zawiesił.
+
+00:41:23.780 --> 00:41:27.860
+Następnie urządzenia są wysyłane, leżą w ciężarówce, potem w szufladzie, a potem na biurku.
+
+00:41:28.020 --> 00:41:29.340
+I oto szczegół, o którym ludzie zapominają.
+
+00:41:30.040 --> 00:41:33.020
+Praca została wykonana w jednym momencie, a użytkownik loguje się w innym.
+
+00:41:33.260 --> 00:41:36.300
+Mogą minąć tygodnie, zasady uległy zmianie, aplikacje mają nowe wersje.
+
+00:41:36.300 --> 00:41:40.140
+Urządzenie wydaje się być gotowe do pracy z najemcą, który już nie istnieje w dokładnie takiej formie.
+
+00:41:40.280 --> 00:41:41.620
+Teraz ograniczenia sprzętowe.
+
+00:41:41.860 --> 00:41:44.760
+Wstępne udostępnianie wymaga nie tylko sieci, ale także modułu TPM.
+
+00:41:44.960 --> 00:41:47.360
+TPM to układ zabezpieczający na płycie głównej.
+
+00:41:47.560 --> 00:41:51.660
+Podczas wstępnego udostępniania urządzenie udowadnia chmurze, że ma prawdziwy, działający układ.
+
+00:41:51.840 --> 00:41:53.560
+Ten dowód nazywa się atestacją.
+
+00:41:53.740 --> 00:41:58.460
+To powstrzymuje kogoś przed podrobieniem tożsamości urządzenia i zawodzi częściej niż ktokolwiek się spodziewa.
+
+00:41:58.460 --> 00:42:02.620
+Starszy sprzęt jest dostarczany z modułem TPM w niewłaściwej wersji lub wyłączonym w oprogramowaniu sprzętowym.
+
+00:42:02.800 --> 00:42:06.100
+Niektóre modele wymagają aktualizacji oprogramowania sprzętowego, zanim atestacja zadziała.
+
+00:42:06.340 --> 00:42:09.260
+Maszyny wirtualne w ogóle tego nie potrafią, co niweczy testy laboratoryjne.
+
+00:42:09.400 --> 00:42:11.280
+A błąd, gdy się pojawi, jest niejasny.
+
+00:42:11.440 --> 00:42:15.480
+Kod, który mówi, że atestacja się nie powiodła, nie mówi nic o tym, który układ, które ustawienie lub który model.
+
+00:42:15.660 --> 00:42:19.000
+Więc dowiadujesz się o jednym urządzeniu na raz, zazwyczaj o trzecim modelu w zamówieniu zakupu.
+
+00:42:19.160 --> 00:42:21.940
+Istnieje drugi tryb, który warto znać, stworzony dla innego problemu.
+
+00:42:21.940 --> 00:42:26.040
+W trybie samodzielnego wdrażania żaden użytkownik się nie loguje.
+
+00:42:26.200 --> 00:42:29.440
+Urządzenie rejestruje się samo, stosuje swoje zasady i jest gotowe do pracy.
+
+00:42:29.720 --> 00:42:33.800
+Właśnie tego potrzebujesz w przypadku kiosków, cyfrowych tabliczek i współdzielonych maszyn na hali fabrycznej.
+
+00:42:34.020 --> 00:42:38.500
+Nikt ich nie jest właścicielem, więc nikt nie powinien się logować, aby je zbudować, ale wymaga to więcej od sprzętu.
+
+00:42:38.700 --> 00:42:43.220
+Atestacja TPM jest wymagana bez żadnych obejść, a bez użytkownika nikt nie zauważy przestoju.
+
+00:42:43.220 --> 00:42:47.780
+Kiosk może stać i konfigurować się godzinami w zapleczu, podczas gdy wszyscy zakładają, że wszystko jest w porządku.
+
+00:42:47.920 --> 00:42:49.500
+Kiedy więc to wszystko faktycznie pomaga?
+
+00:42:49.500 --> 00:42:54.640
+Wstępne przygotowanie systemu oszczędza godziny, gdy faza urządzenia jest długa, gdy użytkownicy pracują zdalnie i gdy liczy się pierwszy dzień.
+
+00:42:54.760 --> 00:42:58.120
+40-minutowa instalacja przenosi się z zegara użytkownika na technika.
+
+00:42:58.320 --> 00:43:01.640
+Ukrywa problemy, gdy środowisko technika jest czystsze niż rzeczywiste.
+
+00:43:01.840 --> 00:43:05.960
+Urządzenie podłączone kablem Ethernet z magazynu nie dowodzi niczego w kwestii domowego routera.
+
+00:43:06.200 --> 00:43:09.200
+Awaria nie zniknęła, po prostu czeka u drzwi użytkownika.
+
+00:43:09.200 --> 00:43:12.040
+Tak czy inaczej, urządzenie jest zbudowane i dzieje się to raz.
+
+00:43:12.220 --> 00:43:15.580
+System Windows nie będzie stał bezczynnie, ponieważ aktualizacje rozpoczynają się tego samego dnia.
+
+00:43:15.580 --> 00:43:18.420
+Aktualizacje są powtarzane, wdrażanie odbywa się w ramach wdrażania.
+
+00:43:18.740 --> 00:43:22.560
+Aktualizacje to drugie wdrożenie, ta sama flota, to samo ryzyko i prawie nikt nie traktuje ich w ten sposób.
+
+00:43:22.780 --> 00:43:25.000
+Narzędziem do tego jest usługa Windows Update dla firm.
+
+00:43:25.180 --> 00:43:26.520
+Nie wdraża ona poprawek ręcznie.
+
+00:43:26.760 --> 00:43:29.660
+Umożliwia ustawienie reguł, których każde urządzenie przestrzega samodzielnie.
+
+00:43:29.840 --> 00:43:32.500
+Reguły te dzielą się na trzy części, pierścienie, odroczenia i terminy.
+
+00:43:32.660 --> 00:43:35.360
+Pierścień to grupa urządzeń, które otrzymują te same ustawienia aktualizacji.
+
+00:43:35.540 --> 00:43:36.580
+Odroczenie to opóźnienie.
+
+00:43:36.780 --> 00:43:39.820
+Nakazujesz pierścieniowi odczekać określoną liczbę dni, zanim zaoferuje aktualizację.
+
+00:43:39.980 --> 00:43:41.800
+Termin to punkt, w którym kończy się oczekiwanie.
+
+00:43:41.960 --> 00:43:45.320
+Po tej dacie urządzenie instaluje się i uruchamia ponownie, niezależnie od tego, czy użytkownik tego chce, czy nie.
+
+00:43:45.520 --> 00:43:46.640
+Schemat jest więc prosty.
+
+00:43:46.800 --> 00:43:49.600
+Wczesne pierścienie otrzymują aktualizację jako pierwsze, późniejsze pierścienie czekają.
+
+00:43:49.800 --> 00:43:53.040
+Jeśli aktualizacja coś zepsuje, dowiesz się o tym na kilkuset komputerach, a nie na wszystkich.
+
+00:43:53.240 --> 00:43:55.040
+Ale najpierw musisz wiedzieć, co opóźniasz.
+
+00:43:55.040 --> 00:43:57.460
+System Windows nie dostarcza jednego rodzaju aktualizacji.
+
+00:43:57.460 --> 00:44:01.580
+Aktualizacje jakościowe to comiesięczne poprawki, poprawki zabezpieczeń, poprawki błędów i drobne zmiany.
+
+00:44:01.700 --> 00:44:04.100
+Pojawiają się często i nie można ich długo ignorować.
+
+00:44:04.340 --> 00:44:07.660
+Aktualizacje funkcji to te duże, nowa wersja systemu Windows raz w roku.
+
+00:44:07.940 --> 00:44:11.120
+Zmieniają ustawienia, przenoszą menu i zastępują pliki systemowe.
+
+00:44:11.300 --> 00:44:14.100
+Aktualizacja funkcji jest bliższa ponownej instalacji niż łatce.
+
+00:44:14.280 --> 00:44:15.120
+Następnie są sterowniki.
+
+00:44:15.120 --> 00:44:19.240
+Oprogramowanie sprzętowe i sterowniki sprzętowe mogą dotrzeć tym samym kanałem i to one są cichymi sprawcami problemów.
+
+00:44:19.360 --> 00:44:21.520
+Wadliwy sterownik nie powoduje awarii aktualizacji.
+
+00:44:21.680 --> 00:44:25.840
+Tydzień później powoduje awarię jednego modelu sprzętu, a błąd w ogóle nie mówi o aktualizacji.
+
+00:44:26.000 --> 00:44:29.920
+Trzy typy, trzy poziomy ryzyka, a mimo to wielu użytkowników stosuje jeden harmonogram to samo opóźnienie,
+
+00:44:30.020 --> 00:44:35.020
+ten sam termin, ten sam pierścień, niewielką miesięczną poprawkę i pełną aktualizację systemu operacyjnego traktowaną na równi.
+
+00:44:35.180 --> 00:44:36.780
+Jak więc powinny wyglądać pierścienie?
+
+00:44:37.020 --> 00:44:37.960
+Zacznijmy od małych.
+
+00:44:38.140 --> 00:44:40.600
+Pierścień testowy może 50 urządzeń, głównie IT.
+
+00:44:40.780 --> 00:44:43.840
+Aktualizacje są pobierane niemal natychmiast, a ich zadaniem jest najpierw się zepsuć.
+
+00:44:43.840 --> 00:44:48.080
+Następnie pierścień pilotażowy, kilkaset urządzeń nieco później, z prawdziwymi użytkownikami wykonującymi rzeczywistą pracę,
+
+00:44:48.140 --> 00:44:52.480
+a nie pierścień szeroki, stanowiący większość floty, który czeka, aż wcześniejsze pierścienie udowodnią bezpieczeństwo aktualizacji.
+
+00:44:52.620 --> 00:44:55.360
+I na koniec ostatni pierścień dla tych, których najbardziej się boisz.
+
+00:44:55.540 --> 00:45:00.240
+Laptopy dla kadry kierowniczej, maszyny obsługujące fabrykę, wszystko, gdzie nieudany restart kosztuje prawdziwe pieniądze.
+
+00:45:00.400 --> 00:45:02.800
+Cztery pierścienie, każdy kolejny to brama dla następnego.
+
+00:45:02.980 --> 00:45:05.400
+Oto błąd, który pojawia się u prawie każdego użytkownika.
+
+00:45:05.600 --> 00:45:07.660
+Pierścienie zawierają ten sam typ użytkownika.
+
+00:45:07.660 --> 00:45:12.440
+Tworzy pierścień testowy z działu IT, a następnie wypełnia pierścień pilotażowy od osób, które się zgłosiły.
+
+00:45:12.560 --> 00:45:18.940
+Ci ludzie są tego samego typu, techniczni, cierpliwi, korzystają z tego samego modelu laptopa w sieci biurowej z tą samą krótką listą aplikacji.
+
+00:45:19.340 --> 00:45:22.120
+Aktualizacja przechodzi więc przez dwa pierścienie i nic się nie psuje.
+
+00:45:22.360 --> 00:45:29.500
+Następnie dociera do szerokiego pierścienia i napotyka zespół finansowy ze starszą wtyczką, ekipę terenową na innym sterowniku i magazyn z 10-letnimi skanerami.
+
+00:45:29.700 --> 00:45:30.940
+Awarie pojawiały się zawsze.
+
+00:45:31.180 --> 00:45:33.920
+Pierścienie po prostu nigdy nie zawierały niczego, co mogłoby je wywołać.
+
+00:45:33.920 --> 00:45:38.520
+Pierścień, który nie wygląda jak flota, nie jest siatką bezpieczeństwa. To próba dla innej grupy odbiorców.
+
+00:45:38.720 --> 00:45:43.960
+Buduj więc pierścienie z wariantów, różnych modeli sprzętu, różnych lokalizacji, różnych aplikacji, różnych rodzajów sieci.
+
+00:45:44.140 --> 00:45:52.720
+Mały pierścień, który odzwierciedla bałagan we flocie, wychwyci więcej niż duży pierścień, który odzwierciedla Twoje własne biurko, co rodzi prawdziwe pytanie, co decyduje o tym, kiedy aktualizacja przenosi się z jednego pierścienia do następnego?
+
+00:45:52.920 --> 00:45:56.640
+Zazwyczaj kalendarz. Minęło 14 dni, więc otwiera się kolejny pierścień.
+
+00:45:56.640 --> 00:45:58.320
+To licznik czasu, a nie decyzja.
+
+00:45:58.540 --> 00:45:59.740
+Lepszą bramą jest dowód.
+
+00:45:59.740 --> 00:46:07.180
+Wskaźniki powodzenia instalacji, nieudane restarty, raporty o awariach, zgłoszenia do pomocy technicznej, które wspominają o aktualizacji, rzeczywiste dane telemetryczne z pierścienia, który właśnie ukończyłeś.
+
+00:46:07.340 --> 00:46:08.840
+Sprawdź przed uruchomieniem kolejnego.
+
+00:46:09.080 --> 00:46:11.060
+Jeśli liczby wyglądają normalnie, brama się otwiera.
+
+00:46:11.300 --> 00:46:14.020
+Jeśli nie, pozostaje zamknięta, a reszta floty nigdy nie widzi problemu.
+
+00:46:14.140 --> 00:46:16.140
+Ale to działa tylko wtedy, gdy potrafisz odczytać liczby.
+
+00:46:16.300 --> 00:46:19.700
+Pierścień, który przechodzi bezgłośnie, wygląda dokładnie tak samo jak pierścień, który uległ awarii bezgłośnie.
+
+00:46:19.700 --> 00:46:21.920
+Oba nie wyświetlają żadnych zgłoszeń przez jakiś czas.
+
+00:46:21.920 --> 00:46:24.860
+Pierścienie chronią cię tylko wtedy, gdy widzisz, co się w nich dzieje.
+
+00:46:25.040 --> 00:46:28.240
+Niepowodzenia aktualizacji, restarty, terminy i zaufanie użytkowników.
+
+00:46:28.560 --> 00:46:29.960
+Aktualizacje nie zawodzą głośno.
+
+00:46:30.200 --> 00:46:31.480
+Zawodzą w trakcie spotkania.
+
+00:46:31.720 --> 00:46:32.700
+Wyobraź sobie termin.
+
+00:46:32.940 --> 00:46:37.940
+Ustawiasz go na 7 dni po udostępnieniu aktualizacji, a 7 dnia urządzenie instaluje się i restartuje.
+
+00:46:38.160 --> 00:46:40.040
+Nie pyta, czy teraz jest odpowiedni moment.
+
+00:46:40.260 --> 00:46:42.580
+Nie ma pojęcia, że ktoś dzieli ekran z klientem.
+
+00:46:42.580 --> 00:46:45.640
+Laptop po prostu odlicza dni, osiąga limit i restartuje się.
+
+00:46:45.860 --> 00:46:46.820
+Na tym polega termin.
+
+00:46:47.040 --> 00:46:50.640
+Obietnica dla floty, że czekanie się skończy, ale użytkownik nigdy jej nie zobaczył.
+
+00:46:50.640 --> 00:46:52.640
+Czuje się więc, jakby maszyna się na niego rzuciła.
+
+00:46:52.860 --> 00:46:55.740
+Dwa ustawienia łagodzą ten problem, a większość użytkowników celowo nie ustawia żadnego z nich.
+
+00:46:55.940 --> 00:46:58.620
+Godziny aktywności informują system Windows, kiedy użytkownik prawdopodobnie pracuje.
+
+00:46:58.800 --> 00:47:00.920
+W tym czasie urządzenie nie uruchomi się ponownie samoczynnie.
+
+00:47:01.100 --> 00:47:03.840
+Ustaw je na rzeczywisty dzień roboczy, a większość restartów nastąpi w nocy.
+
+00:47:04.040 --> 00:47:06.500
+Pozostaw ustawienia domyślne, a otrzymasz laptopa, który zgaduje.
+
+00:47:06.660 --> 00:47:08.220
+Okresy karencji działają inaczej.
+
+00:47:08.220 --> 00:47:09.900
+Dodają czas po upływie terminu.
+
+00:47:10.020 --> 00:47:13.060
+Aktualizacja instaluje się, ale wymuszony restart odczekuje określoną liczbę godzin,
+
+00:47:13.160 --> 00:47:15.420
+aby użytkownik mógł zapisać pracę i wybrać odpowiedni moment.
+
+00:47:15.560 --> 00:47:17.700
+Krótki okres karencji kosztuje trochę szybkości.
+
+00:47:17.940 --> 00:47:20.020
+Brak okresu karencji oznacza utratę dokumentu.
+
+00:47:20.160 --> 00:47:22.720
+Użytkownik wie więc, że restart jest bliski i ma wpływ na jego termin.
+
+00:47:22.920 --> 00:47:24.100
+Na tym polega cała różnica.
+
+00:47:24.360 --> 00:47:26.520
+Teraz awarie, które nie mają nic wspólnego z czasem.
+
+00:47:26.680 --> 00:47:29.360
+Niektóre aktualizacje po prostu się nie instalują, a powody są nudne.
+
+00:47:29.560 --> 00:47:31.100
+Miejsce na dysku jest najważniejsze.
+
+00:47:31.340 --> 00:47:33.880
+Aktualizacja funkcji wymaga wielu gigabajtów wolnego miejsca na nowe pliki
+
+00:47:33.880 --> 00:47:36.620
+i kopię starego systemu na wypadek konieczności przywrócenia poprzedniej wersji.
+
+00:47:36.620 --> 00:47:39.200
+Komputer z prawie zapełnionym dyskiem pobiera aktualizację,
+
+00:47:39.320 --> 00:47:42.320
+rozpoczyna instalację i kończy się niepowodzeniem przy 60%.
+
+00:47:42.320 --> 00:47:44.940
+Następnie próbuje ponownie następnej nocy i tak w kółko.
+
+00:47:45.140 --> 00:47:46.680
+Sterowniki są na drugim miejscu.
+
+00:47:46.880 --> 00:47:49.000
+Stary sterownik nie pasuje do nowej wersji systemu Windows,
+
+00:47:49.140 --> 00:47:51.600
+a aktualizacja odmawia kontynuacji zamiast uszkodzić sprzęt.
+
+00:47:51.720 --> 00:47:55.060
+Niektóre urządzenia są całkowicie blokowane i przez miesiące korzystają ze starej kompilacji,
+
+00:47:55.200 --> 00:47:57.620
+podczas gdy nikt tego nie zauważa, ponieważ nic nie zgłasza błędu.
+
+00:47:57.740 --> 00:47:58.860
+Po prostu się nie poruszają.
+
+00:47:59.120 --> 00:48:01.020
+Zablokowane usługi są na trzecim miejscu.
+
+00:48:01.020 --> 00:48:05.640
+Dostarczanie aktualizacji zależy od kilku usług działających w tle i ścieżek sieciowych do serwerów aktualizacji.
+
+00:48:05.860 --> 00:48:07.780
+Narzędzie zabezpieczające, które wyłącza jedną z nich,
+
+00:48:07.880 --> 00:48:10.780
+lub reguła zapory, która blokuje pobieranie, powoduje zablokowanie urządzenia.
+
+00:48:11.000 --> 00:48:14.440
+Sprawdza dostępność aktualizacji, nie znajduje żadnych, do których może dotrzeć i raportuje, że wszystko jest w porządku.
+
+00:48:14.560 --> 00:48:15.080
+Trzy przyczyny.
+
+00:48:15.200 --> 00:48:16.760
+Żadna z nich nie dotyczy samej aktualizacji.
+
+00:48:16.940 --> 00:48:17.860
+Poprawka była dobra.
+
+00:48:18.040 --> 00:48:20.900
+Urządzenie nie było na nią gotowe, ale czasami nie można czekać na pierścienie.
+
+00:48:20.900 --> 00:48:23.280
+Poważna luka jest obecnie wykorzystywana w atakach.
+
+00:48:23.280 --> 00:48:26.520
+Zazwyczaj zakłada się, że pierścień Broad Ring otrzyma poprawkę w ciągu dwóch tygodni.
+
+00:48:26.720 --> 00:48:27.800
+Dwa tygodnie to za długo.
+
+00:48:28.020 --> 00:48:29.700
+Do tego służą zasady przyspieszenia.
+
+00:48:29.940 --> 00:48:34.160
+Zasady przyspieszenia nakazują urządzeniom jak najszybszą instalację określonej aktualizacji wysokiej jakości,
+
+00:48:34.260 --> 00:48:35.500
+pomijając ustawione opóźnienie.
+
+00:48:35.720 --> 00:48:39.380
+Działają przy następnym zameldowaniu i restartują się wcześniej, niż pozwalają na to standardowe reguły.
+
+00:48:39.540 --> 00:48:40.440
+Używaj ich rzadko.
+
+00:48:40.660 --> 00:48:42.400
+Nadpisują one wbudowane zabezpieczenia.
+
+00:48:42.480 --> 00:48:47.060
+Przyspieszona aktualizacja trafia do wszystkich użytkowników bez żadnych dowodów, które normalnie zebrałbyś jako pierwsze.
+
+00:48:47.060 --> 00:48:52.280
+Zachowaj ją więc na wypadek realnych zagrożeń, ostrożnie ją uruchamiaj i z wyprzedzeniem informuj użytkowników o zbliżającym się restartsie.
+
+00:48:52.420 --> 00:48:56.400
+Używanie jej dla wygody zmienia zawór bezpieczeństwa w nawyk, ponieważ to właśnie chroni.
+
+00:48:56.640 --> 00:48:57.160
+Zaufanie.
+
+00:48:57.400 --> 00:49:00.400
+Dziesięciu aktualizacji instaluje się w tle, a nikt ich za to nie zauważa.
+
+00:49:00.560 --> 00:49:01.480
+Nikt za to nie dziękuję.
+
+00:49:01.800 --> 00:49:04.260
+Następnie jeden restart kasuje niebezpieczną prezentację.
+
+00:49:04.420 --> 00:49:05.740
+To właśnie ludzie zapamiętują.
+
+00:49:05.960 --> 00:49:11.820
+Informują o tym swój zespół i pamiętają słowo aktualizacja przy następnym wyświetleniu go na ekranie, a to wspomnienie zmienia ich zachowanie.
+
+00:49:11.820 --> 00:49:17.560
+Ludzie zaczynają odkładać wszystko na później, zamykając monity o restart i usypiając laptopy, aby aktualizacje nie mogły się uruchomić.
+
+00:49:17.600 --> 00:49:21.620
+Flota ma opóźnienia w poprawkach, co jest dokładnym wynikiem, któremu pierścienie zostały zbudowane, aby zapobiec.
+
+00:49:21.820 --> 00:49:25.060
+Jeden zły restart kosztuje więcej niż 10 dobrych aktualizacji może odzyskać.
+
+00:49:25.180 --> 00:49:29.640
+Więc kiedy awarie się zdarzają, a będą się zdarzać, pierwszym instynktem jest otwarcie logów i rozpoczęcie czytania.
+
+00:49:29.800 --> 00:49:32.300
+Ten instynkt kieruje większość zespołów w złym kierunku.
+
+00:49:32.580 --> 00:49:35.420
+Zanim zaczniesz szukać jakichkolwiek dowodów, musisz wiedzieć, gdzie szukać.
+
+00:49:35.560 --> 00:49:37.080
+Metoda rozwiązywania problemów.
+
+00:49:37.080 --> 00:49:39.040
+Zacznij od warstwy, a nie od błędu.
+
+00:49:39.200 --> 00:49:40.260
+Przychodzi zgłoszenie.
+
+00:49:40.540 --> 00:49:42.400
+Autopilot zawiódł na moim laptopie.
+
+00:49:42.600 --> 00:49:46.460
+Większość inżynierów otwiera log, wyszukuje kod błędu lub prosi użytkownika o ponowną próbę.
+
+00:49:46.640 --> 00:49:47.900
+Wszystkie trzy pomijają krok.
+
+00:49:48.100 --> 00:49:49.380
+Przed tym wszystkim jedno pytanie.
+
+00:49:49.640 --> 00:49:50.780
+Która warstwa się zepsuła?
+
+00:49:50.980 --> 00:49:51.760
+Jest ich cztery.
+
+00:49:52.000 --> 00:49:54.100
+Tożsamość, sieć, polityka, aplikacja.
+
+00:49:54.340 --> 00:49:56.840
+Tożsamość to tożsamość urządzenia i użytkownika.
+
+00:49:57.100 --> 00:50:00.340
+Rekord sprzętowy, znacznik grupy, dołączenie, token, licencja.
+
+00:50:00.340 --> 00:50:03.900
+Jeśli ta warstwa zawiedzie, urządzenie nie będzie mogło udowodnić, że należy do kogokolwiek.
+
+00:50:04.060 --> 00:50:05.220
+Nic innego nie ma znaczenia.
+
+00:50:05.480 --> 00:50:08.840
+Sieć to kwestia, czy urządzenie może dotrzeć do tego, czego potrzebuje, kiedy tego potrzebuje.
+
+00:50:08.980 --> 00:50:11.900
+Punkty końcowe, serwery proxy, DNS, czas, certyfikaty w sieci.
+
+00:50:12.100 --> 00:50:13.660
+Ta warstwa ulega awarii bezgłośnie.
+
+00:50:13.860 --> 00:50:16.420
+Urządzenie, które nie może połączyć się z chmurą, nie zawsze potrafi powiedzieć dlaczego.
+
+00:50:16.660 --> 00:50:18.880
+Polityka to to, co najemca nakazał urządzeniu stać się.
+
+00:50:19.040 --> 00:50:22.260
+Profile, linie bazowe, reguły zgodności, ustawienia bramy na stronie rejestracji.
+
+00:50:22.260 --> 00:50:28.400
+Gdy ta warstwa ulega awarii, urządzenie jest osiągalne i znane, ale otrzymało instrukcje, których nie może wykonać, lub dwa zestawy, które się ze sobą nie zgadzają.
+
+00:50:28.680 --> 00:50:33.540
+Aplikacja to samo oprogramowanie, pakiet, reguła wykrywania, kolejność instalacji, zależność.
+
+00:50:33.700 --> 00:50:36.300
+Ta warstwa głośno zawodzi w logach i to jest pułapka.
+
+00:50:36.520 --> 00:50:38.300
+Odciąga uwagę od warstw poniżej.
+
+00:50:38.500 --> 00:50:39.260
+Cztery warstwy.
+
+00:50:39.480 --> 00:50:41.640
+Każdy bilet w całej serii trafia do jednej z nich.
+
+00:50:41.800 --> 00:50:42.740
+I oto dyscyplina.
+
+00:50:42.980 --> 00:50:45.800
+Najpierw nazwij warstwę, a potem przeczytaj log, a nie odwrotnie.
+
+00:50:46.020 --> 00:50:47.300
+Dlaczego kolejność ma znaczenie?
+
+00:50:47.300 --> 00:50:50.220
+Ponieważ log jest duży i pełen rzeczy, które wyglądają na problemy.
+
+00:50:50.340 --> 00:50:52.440
+Urządzenie w konfiguracji ciągle zapisuje ostrzeżenia.
+
+00:50:52.620 --> 00:50:54.100
+Ponowna próba, która w końcu działa.
+
+00:50:54.280 --> 00:50:55.900
+Ustawienie, które nie było jeszcze gotowe.
+
+00:50:56.100 --> 00:50:59.960
+Jeśli otworzysz dziennik bez teorii, znajdziesz coś czerwonego i zdecydujesz, że to jest przyczyną.
+
+00:51:00.140 --> 00:51:01.100
+Często tak nie jest.
+
+00:51:01.240 --> 00:51:03.760
+To szum, który akurat znajdował się w pobliżu awarii.
+
+00:51:03.960 --> 00:51:05.620
+Warstwa zadaje pytanie do dziennika.
+
+00:51:05.880 --> 00:51:06.120
+Sieć.
+
+00:51:06.280 --> 00:51:10.620
+Następnie szukasz nieudanych połączeń i błędów certyfikatów, ignorując komunikaty aplikacji.
+
+00:51:10.860 --> 00:51:11.340
+Tożsamość.
+
+00:51:11.460 --> 00:51:12.820
+Patrzysz na połączenie i token.
+
+00:51:13.100 --> 00:51:14.920
+Dziennik przestaje być ścianą tekstu.
+
+00:51:15.120 --> 00:51:16.860
+Staje się odpowiedzią na konkretne pytanie.
+
+00:51:17.160 --> 00:51:19.420
+Dlaczego więc zespoły zamiast tego ścigają kody błędów?
+
+00:51:19.540 --> 00:51:21.200
+Ponieważ kod sprawia wrażenie postępu.
+
+00:51:21.300 --> 00:51:21.820
+To liczba.
+
+00:51:22.060 --> 00:51:22.960
+Można ją wyszukać.
+
+00:51:23.140 --> 00:51:24.520
+Strona zwraca tytuł i poprawkę.
+
+00:51:24.680 --> 00:51:25.980
+To sprawia wrażenie odpowiedzi.
+
+00:51:26.140 --> 00:51:30.840
+Ale jak widzieliśmy w przypadku limitu czasu, kod często wskazuje miejsce, w którym zauważono awarię, a nie miejsce, w którym się rozpoczęła.
+
+00:51:30.960 --> 00:51:33.960
+Traktuj to jako wskaźnik do warstwy, a nie jako samą diagnozę.
+
+00:51:34.220 --> 00:51:36.460
+Błąd certyfikatu wskazuje na sieć lub zegar.
+
+00:51:36.460 --> 00:51:38.900
+Błąd zasad może być zablokowanym punktem końcowym.
+
+00:51:39.060 --> 00:51:41.420
+Przeczytaj kod jako wskazówkę, którą warstwę sprawdzić.
+
+00:51:41.580 --> 00:51:44.280
+Oto kolejność triażu, która działa w przypadku prawie każdego zgłoszenia.
+
+00:51:44.460 --> 00:51:45.620
+Po pierwsze, tożsamość.
+
+00:51:45.740 --> 00:51:49.140
+Czy urządzenie działa w trybie autopilota z odpowiednim tagiem grupy i ma przypisany profil?
+
+00:51:49.240 --> 00:51:51.400
+To najtańsze sprawdzenie i eliminuje najwięcej.
+
+00:51:51.560 --> 00:51:52.420
+Po drugie, sieć.
+
+00:51:52.620 --> 00:51:54.420
+Gdzie znajdowało się urządzenie, gdy wystąpiła awaria?
+
+00:51:54.620 --> 00:51:56.560
+Jaka sieć, jaki serwer proxy był potrzebny do połączenia VPN?
+
+00:51:56.760 --> 00:51:58.600
+Czy w ogóle mogło nawiązać połączenie z usługami rejestracji?
+
+00:51:58.720 --> 00:51:59.640
+Po trzecie, polityka.
+
+00:51:59.780 --> 00:52:01.980
+Czy urządzenie zarejestrowało się i rozpoczęło pobieranie ustawień?
+
+00:52:01.980 --> 00:52:04.500
+Czy coś jest w toku, powoduje konflikt lub blokuje bramę?
+
+00:52:04.580 --> 00:52:05.760
+Po czwarte, aplikacja.
+
+00:52:05.960 --> 00:52:08.260
+Na którą aplikację strona czekała, gdy się zatrzymała?
+
+00:52:08.400 --> 00:52:09.940
+I czy jej własne reguły działały?
+
+00:52:10.120 --> 00:52:13.380
+Zawsze w tej kolejności, ponieważ każda warstwa znajduje się na poprzedniej.
+
+00:52:13.560 --> 00:52:16.940
+Uszkodzona aplikacja nie może być przyczyną, jeśli urządzenie nigdy nie dotarło do chmury.
+
+00:52:17.180 --> 00:52:19.400
+Następnie kolejny krok, którego prawie nikt nie robi.
+
+00:52:19.620 --> 00:52:22.980
+Zapisz warstwę na zgłoszeniu, jedno słowo, tożsamość, sieć, polityka lub aplikacja.
+
+00:52:23.760 --> 00:52:27.600
+Zajmuje to 5 sekund, a po kilku miesiącach staje się najprzydatniejszymi danymi, jakie posiadasz.
+
+00:52:27.600 --> 00:52:31.560
+Możesz je policzyć. 60% sieci to problem nie jest dostrojony.
+
+00:52:31.720 --> 00:52:32.900
+To łączność z oddziałem.
+
+00:52:33.120 --> 00:52:37.240
+Klaster awarii tożsamości po każdym zamówieniu sprzętu, twój proces rejestracji przecieka.
+
+00:52:37.460 --> 00:52:39.400
+Bilety przestają być pojedynczymi zdarzeniami.
+
+00:52:39.660 --> 00:52:41.120
+Zaczynają pokazywać pewien kształt.
+
+00:52:41.240 --> 00:52:43.180
+Bez tej etykiety każda awaria jest nowa.
+
+00:52:43.340 --> 00:52:45.280
+Z nią te same awarie wciąż się pojawiają.
+
+00:52:45.480 --> 00:52:46.980
+Ale warstwa to tylko kierunek.
+
+00:52:47.180 --> 00:52:48.440
+Nadal musisz to udowodnić.
+
+00:52:48.620 --> 00:52:51.500
+Wymaga to dowodów, a pytanie brzmi, które dowody zebrać najpierw?
+
+00:52:51.640 --> 00:52:52.580
+Dzienniki i dowody.
+
+00:52:52.780 --> 00:52:53.840
+Co zebrać najpierw?
+
+00:52:54.000 --> 00:52:54.920
+Nazwałeś warstwę.
+
+00:52:54.920 --> 00:52:58.780
+Teraz potrzebujesz dowodu, a pierwszą rzeczą, którą musisz wiedzieć jest to, gdzie dowód się znajduje?
+
+00:52:58.880 --> 00:53:00.100
+Na samym urządzeniu, a nie w portalu.
+
+00:53:00.240 --> 00:53:02.460
+Portal pokazuje, co zdaniem dzierżawcy się wydarzyło.
+
+00:53:02.640 --> 00:53:04.700
+Urządzenie przechowuje to, co faktycznie się wydarzyło.
+
+00:53:04.900 --> 00:53:06.900
+Zacznij od gromadzenia danych wbudowanego w Intune.
+
+00:53:07.120 --> 00:53:10.280
+Ze strony urządzenia w centrum administracyjnym możesz zażądać diagnostyki.
+
+00:53:10.480 --> 00:53:13.520
+Dzierżawca prosi urządzenie o spakowanie własnych dzienników i przesłanie ich.
+
+00:53:13.700 --> 00:53:15.500
+Nikt nie musi podchodzić z pamięcią USB.
+
+00:53:15.800 --> 00:53:18.000
+Czekasz kilka minut, a następnie pobierasz plik zip.
+
+00:53:18.180 --> 00:53:22.160
+Wewnątrz tego pliku zip najbardziej przydatne elementy pochodzą z rozszerzenia Intune Management Extension.
+
+00:53:22.160 --> 00:53:25.160
+To agent na urządzeniu, który obsługuje aplikacje i skrypty WIN32.
+
+00:53:26.000 --> 00:53:29.700
+Jego logi rejestrują każdą napotkaną aplikację, każdą uruchomioną regułę wykrywania,
+
+00:53:29.860 --> 00:53:32.820
+każde uruchomione polecenie instalacji i każdy zwrócony kod zwrotny.
+
+00:53:32.960 --> 00:53:36.040
+Jeśli Twoja selekcja wskazywała na warstwę aplikacji, to właśnie tam znajduje się odpowiedź,
+
+00:53:36.120 --> 00:53:39.620
+zapisana w kolejności ze znacznikami czasu, dzięki czemu można ją odczytać tak, jak odczytuje się potwierdzenie.
+
+00:53:39.800 --> 00:53:43.940
+Która aplikacja została uruchomiona o której godzinie, jak długo działała, co powiedziała później reguła wykrywania.
+
+00:53:44.120 --> 00:53:47.740
+40-minutowa przerwa między dwoma wierszami mówi więcej niż jakikolwiek komunikat o błędzie,
+
+00:53:47.740 --> 00:53:52.740
+ale rozszerzenie obejmuje tylko aplikacje i skrypty. Sama rejestracja pozostawia swój ślad gdzie indziej.
+
+00:53:52.900 --> 00:53:57.500
+Tym miejscem jest podgląd zdarzeń. Ścieżki są ukryte i nikt ich nie pamięta, więc je zapisz.
+
+00:53:57.700 --> 00:54:03.080
+W dziennikach aplikacji i usług, następnie Microsoft, a następnie Windows znajdziesz dziennik diagnostyki aprowizacji.
+
+00:54:03.280 --> 00:54:06.480
+Ten rejestruje pakiety aprowizacji i wczesne etapy konfiguracji.
+
+00:54:06.720 --> 00:54:11.840
+Obok znajduje się dziennik diagnostyki przedsiębiorstwa zarządzania urządzeniami, który pokazuje samą konwersację rejestracji.
+
+00:54:12.020 --> 00:54:16.000
+Przychodzące zasady, stosowane ustawienia, błędy, gdy ustawienie nie może zostać zaakceptowane.
+
+00:54:16.000 --> 00:54:20.200
+Dwa logi, dwa pytania. Funkcja provisioning informuje o tym, jak urządzenie zostało uruchomione.
+
+00:54:20.400 --> 00:54:23.420
+Dziennik diagnostyki przedsiębiorstwa informuje o tym, co tenant powiedział mu później.
+
+00:54:23.680 --> 00:54:27.300
+W przypadku błędu tożsamości lub polityki te dwa elementy zazwyczaj rozstrzygają spór.
+
+00:54:27.480 --> 00:54:32.120
+Oto dwa widoki, które oszczędzają czas i które większość zespołów pomija, ponieważ wyglądają jak dekoracja.
+
+00:54:32.320 --> 00:54:34.460
+Pierwszy to strona diagnostyki autopilota.
+
+00:54:34.700 --> 00:54:41.280
+Na urządzeniu można otworzyć widok z listą otrzymanego profilu, trybu wdrożenia, typu dołączenia i faz, przez które przeszło.
+
+00:54:41.280 --> 00:54:46.100
+To krótka odpowiedź na długie pytanie. Czym to urządzenie myślało, że powinno się stać?
+
+00:54:46.280 --> 00:54:50.820
+Jeśli to nie zgadza się z przypisanym parametrem, problem z tożsamością pojawia się w ciągu około 30 sekund.
+
+00:54:51.020 --> 00:54:56.520
+Drugi to widok diagnostyki ESP. Wyświetla on wszystkie elementy, na które czekała strona rejestracji oraz ich stan.
+
+00:54:56.940 --> 00:54:58.680
+Zainstalowane, nieudane, wciąż w toku.
+
+00:54:58.860 --> 00:55:02.300
+Pamiętaj o luce między aplikacjami, które zamierzałeś zainstalować, a aplikacjami, które przypisałeś.
+
+00:55:02.400 --> 00:55:04.180
+To właśnie tutaj ta luka pojawia się w tekście.
+
+00:55:04.440 --> 00:55:07.240
+Zobaczysz 15 elementów, zamiast 5, a jeden z nich utknął.
+
+00:55:07.240 --> 00:55:10.840
+Oba można usunąć za pomocą skrótu klawiaturowego podczas konfiguracji lub wyeksportować później.
+
+00:55:11.020 --> 00:55:14.720
+Użyj ich najpierw. Są szybkie i podpowiadają, gdzie skierować cięższe narzędzia.
+
+00:55:14.880 --> 00:55:17.340
+Teraz decyzja, która brzmi jak drobnostka, a taka nie jest.
+
+00:55:17.480 --> 00:55:20.340
+Czy pobierać dane z zablokowanego urządzenia, czy próbować odtworzyć problem?
+
+00:55:20.540 --> 00:55:23.160
+Pobierać dane z zablokowanego urządzenia zawsze, jeśli to możliwe.
+
+00:55:23.320 --> 00:55:25.200
+Odtworzenie problemu wydaje się atrakcyjne.
+
+00:55:25.360 --> 00:55:27.960
+Czyste urządzenie, kontrolowana sieć, technik obserwujący.
+
+00:55:28.100 --> 00:55:29.840
+Ale odtwarzanie to inna sekwencja.
+
+00:55:30.100 --> 00:55:32.360
+Sprzęt się różni, sieć się różni, czas się różni.
+
+00:55:32.360 --> 00:55:34.980
+Jeśli awaria się nie powtórzy, niczego się nie nauczyłeś.
+
+00:55:35.080 --> 00:55:37.380
+A jeśli zawiedzie inaczej, nauczyłeś się złej rzeczy.
+
+00:55:37.600 --> 00:55:40.780
+Co gorsza, spędziłeś już godzinę na potwierdzaniu, że twoje laboratorium działa.
+
+00:55:41.040 --> 00:55:44.400
+Zablokowane urządzenie jest jedynym świadkiem pierwotnego zdarzenia i jest nietrwałe.
+
+00:55:44.560 --> 00:55:46.840
+Ponowna próba nadpisuje logi, reset je czyści.
+
+00:55:47.080 --> 00:55:49.360
+Użytkownik, który restartuje maszynę, usuwa stan, którego potrzebowałeś.
+
+00:55:50.080 --> 00:55:52.580
+Więc powiedz o sobie po drugiej stronie, zanim cokolwiek innego zrobisz.
+
+00:55:52.680 --> 00:55:54.460
+Nie restartuj jej, nie resetuj jej, nie próbuj ponownie.
+
+00:55:54.700 --> 00:55:55.460
+Następnie zbierz.
+
+00:55:55.460 --> 00:55:59.080
+Gdy już zdobędziesz dowody, nie pozwól, by zniknęły w czyimś folderze z pobranymi plikami.
+
+00:55:59.300 --> 00:56:03.880
+Dołącz je do zgłoszenia, logi, warstwę, którą wskazałeś i jedno zdanie o tym, co znalazłeś.
+
+00:56:04.020 --> 00:56:08.160
+Nie w wiadomości czatu, nie na dysku osobistym, w zgłoszeniu, gdzie zajrzy kolejny inżynier.
+
+00:56:08.320 --> 00:56:14.160
+Ponieważ personel się zmienia, osoba, która rozwiązała tę samą awarię zeszłej wiosny, może zniknąć, a wraz z nią odeszła pamięć o niej.
+
+00:56:14.360 --> 00:56:16.420
+Zgłoszenie z dołączonymi logami to akta sprawy.
+
+00:56:16.580 --> 00:56:19.280
+Zgłoszenie, które mówi, że naprawa została uruchomiona ponownie, to luka.
+
+00:56:19.280 --> 00:56:24.240
+Miesiące później, gdy ta sama awaria powróci w innym modelu, ktoś może wyszukać, porównać i zobaczyć, że to to samo.
+
+00:56:24.420 --> 00:56:28.740
+W ten sposób pojedyncze poprawki stają się schematem, ale tylko w skali jednej maszyny na raz.
+
+00:56:28.960 --> 00:56:30.520
+Logi wyjaśniają jedno urządzenie.
+
+00:56:30.740 --> 00:56:33.620
+Nie powiedzą ci, czy to urządzenie jest wypadkiem, czy pierwszym z wielu.
+
+00:56:33.840 --> 00:56:35.560
+W tym celu musisz przyjrzeć się flocie.
+
+00:56:35.860 --> 00:56:38.580
+Raportowanie, które pokazuje problemy, zanim zrobią to użytkownicy.
+
+00:56:38.820 --> 00:56:40.620
+Zacznij od tego, co portal już ci daje.
+
+00:56:40.800 --> 00:56:44.840
+Trzy wbudowane raporty, a większość zespołów otwiera je dopiero, gdy coś już jest zepsute.
+
+00:56:44.840 --> 00:56:52.120
+Raport wdrożenia autopilota zawiera listę wszystkich urządzeń, które przeszły proces, kto je otrzymał, jakiego profilu używało, ile czasu to trwało i czy zostało zakończone.
+
+00:56:52.320 --> 00:56:57.000
+Raport o niepowodzeniu rejestracji zawęża to do tych, które nie przeszły wraz z dołączonym etapem i kodem błędu.
+
+00:56:57.220 --> 00:57:02.280
+Stan instalacji aplikacji pokazuje dla każdej aplikacji, ile urządzeń zakończyło się powodzeniem, niepowodzeniem lub nadal czeka.
+
+00:57:02.440 --> 00:57:03.900
+Trzy widoki tego samego zdarzenia.
+
+00:57:04.160 --> 00:57:05.880
+Każdy z nich odpowiada na inne pytanie.
+
+00:57:06.180 --> 00:57:10.400
+Raport wdrożenia pyta o czas, raport o niepowodzeniu pyta o miejsce, status aplikacji pyta o które.
+
+00:57:10.400 --> 00:57:14.600
+A gdy czytasz je razem, może pojawić się wzorzec, którego nie pokazałby żaden pojedynczy bilet.
+
+00:57:14.720 --> 00:57:18.760
+40 niepowodzeń na etapie konfiguracji urządzenia, wszystkie na jednym modelu sprzętu, wszystkie w jednej aplikacji.
+
+00:57:18.900 --> 00:57:20.660
+To nie jest 40 problemów, to jeden.
+
+00:57:20.840 --> 00:57:23.960
+Ale jest jeszcze jeden raport, któremu większość zespołów ufa zbyt mocno zgodność.
+
+00:57:24.180 --> 00:57:26.040
+Stan zgodności wygląda jak stan zdrowia.
+
+00:57:26.220 --> 00:57:30.760
+Urządzenie jest albo zgodne, albo nie, zielone lub czerwone, a procent znajduje się bezpośrednio na pulpicie.
+
+00:57:30.960 --> 00:57:33.380
+Liderzy odczytują to więc jako wynik sprawności floty.
+
+00:57:33.580 --> 00:57:34.200
+Oto problem.
+
+00:57:34.400 --> 00:57:35.480
+To opóźniony sygnał.
+
+00:57:35.480 --> 00:57:38.680
+Zanim urządzenie zostanie oznaczone jako niezgodne, coś już się zepsuło.
+
+00:57:38.800 --> 00:57:40.160
+A zepsuło się kilka dni temu.
+
+00:57:40.400 --> 00:57:44.160
+Musi nastąpić check-in, musi zostać przeprowadzona ocena, wynik musi zostać zsynchronizowany.
+
+00:57:44.360 --> 00:57:48.540
+W tym czasie użytkownik pracuje na zepsutej maszynie, rezygnuje z niej lub dzwoni do pomocy technicznej.
+
+00:57:48.720 --> 00:57:51.880
+Co gorsza, zgodność mierzy tylko to, co zdecydujesz się przetestować.
+
+00:57:52.040 --> 00:57:57.140
+Urządzenie może przejść każdą regułę, a mimo to jego zbudowanie zajęło 90 minut i dotarło z połową aplikacji.
+
+00:57:57.380 --> 00:57:59.520
+Zielony kolor oznacza, że reguły zostały spełnione.
+
+00:57:59.680 --> 00:58:00.900
+Nie mówi nic o doświadczeniu.
+
+00:58:01.140 --> 00:58:02.320
+Skąd więc biorą się trendy?
+
+00:58:02.320 --> 00:58:07.400
+Z przechowywania danych, raporty portalu to głównie migawki i sięgają tylko krótkiego okresu wstecz.
+
+00:58:07.540 --> 00:58:12.500
+Jeśli chcesz zobaczyć miesiąc lub porównać te fale z poprzednią, musisz wysłać te dane gdzieś, gdzie zostaną zapamiętane.
+
+00:58:12.700 --> 00:58:14.220
+Do tego służy analiza logów.
+
+00:58:14.360 --> 00:58:16.880
+Przenosisz urządzenie i dane rejestracyjne do obszaru roboczego.
+
+00:58:17.100 --> 00:58:18.660
+Przechowuje je tak długo, jak zdecydujesz.
+
+00:58:18.860 --> 00:58:20.040
+Następnie wysyłasz zapytanie.
+
+00:58:20.260 --> 00:58:21.160
+Ile awarii tygodniowo?
+
+00:58:21.340 --> 00:58:22.660
+Które modele zawodzą najczęściej?
+
+00:58:22.800 --> 00:58:23.400
+Które witryny?
+
+00:58:23.600 --> 00:58:24.380
+Na jakim etapie?
+
+00:58:24.600 --> 00:58:25.920
+Skoro szyty znajdują się na górze.
+
+00:58:26.120 --> 00:58:30.720
+Zamieniają zapytania w wykresy, które można otworzyć bez pisania czegokolwiek i udostępnić osobom, które nigdy nie dotykają zapytania.
+
+00:58:30.920 --> 00:58:33.660
+Menedżer może spojrzeć na jedną stronę i zobaczyć kształt floty.
+
+00:58:33.860 --> 00:58:41.080
+Koszt konfiguracji i przechowywania jest niewielki, ale to różnica między tym, że ostatnio jest gorzej, a liczbą awarii podwoiła się w tygodniu, w którym pojawił się nowy model.
+
+00:58:41.300 --> 00:58:46.400
+Teraz metryka, którą większość zespołów pomija, to czas do produktywnego pulpitu, a nie czas rejestracji, nie czas na dokończenie strony,
+
+00:58:46.400 --> 00:58:53.400
+ale czas od momentu, gdy użytkownik naciśnie przycisk zasilania, do momentu, w którym może faktycznie wykonać swoją pracę ze swoimi aplikacjami, plikami i działającym logowaniem.
+
+00:58:53.560 --> 00:58:55.440
+To jest liczba, którą odczuwa użytkownik.
+
+00:58:55.680 --> 00:58:58.360
+Możesz zbudować wersję roboczą na podstawie danych, które już masz.
+
+00:58:58.520 --> 00:59:01.100
+Weź początek procesu autopilota i koniec fazy konta.
+
+00:59:01.300 --> 00:59:04.360
+Dodaj minuty, które następują po sobie, aż do wylądowania ostatniej wymaganej aplikacji.
+
+00:59:04.560 --> 00:59:08.260
+Nie jest to idealne, ale przybliżona liczba, którą śledzisz, przewyższa idealną liczbę, której nie masz.
+
+00:59:08.340 --> 00:59:09.080
+I jest uczciwa.
+
+00:59:09.080 --> 00:59:13.340
+Flota może wykazać 98% wskaźnik sukcesu, podczas gdy mediana użytkowników czeka 2 godziny.
+
+00:59:13.500 --> 00:59:14.380
+Oba są prawdziwe.
+
+00:59:14.540 --> 00:59:18.440
+Tylko jeden z nich jest problemem, o którym słyszałbyś od ludzi, co prowadzi do pytania, jak to wszystko pokazać.
+
+00:59:18.560 --> 00:59:21.200
+Pulpit nawigacyjny, który pokazuje dzisiejszą sumę, mówi bardzo niewiele.
+
+00:59:21.360 --> 00:59:22.540
+8% niepowodzeń.
+
+00:59:22.680 --> 00:59:23.160
+Czy to źle?
+
+00:59:23.340 --> 00:59:24.420
+Nie można tego stwierdzić.
+
+00:59:24.660 --> 00:59:27.640
+Zależy to od tego, co było wczoraj, w zeszłym tygodniu i przed ostatnią zmianą.
+
+00:59:27.780 --> 00:59:28.940
+Pokaż więc zmianę w czasie.
+
+00:59:29.220 --> 00:59:30.160
+Linia, nie liczba.
+
+00:59:30.160 --> 00:59:36.160
+Awarie dziennie przedstawione na wykresie tygodniowym z zaznaczonymi na niej własnymi zmianami, nową aplikacją, z aktualizowanym profilem, drugą falą sprzętu.
+
+00:59:36.340 --> 00:59:38.940
+Gdy linia się wygina, możesz zobaczyć, co jest obok niej wygięte.
+
+00:59:39.140 --> 00:59:40.600
+Migawki mówią ci, gdzie jesteś.
+
+00:59:40.780 --> 00:59:43.860
+Linie pokazują, w którą stronę się poruszasz i to jest część, na którą możesz zareagować.
+
+00:59:44.020 --> 00:59:46.620
+Ale możesz zbudować to wszystko idealnie i nadal nic się nie stanie.
+
+00:59:46.880 --> 00:59:49.600
+Wykres, którego nikt nie otwiera, jest tym samym, co brak wykresu.
+
+00:59:49.600 --> 00:59:56.140
+Dane są, trend rośnie, a jedyne, czego brakuje, to osoba, której zadaniem jest przeglądanie ich w poniedziałkowy poranek i pytanie, co się zmieniło.
+
+00:59:56.320 --> 00:59:57.420
+Nawyki operacyjne.
+
+00:59:57.600 --> 00:59:59.400
+Kto jest właścicielem floty codziennie?
+
+00:59:59.560 --> 01:00:01.680
+Kto więc czyta raport w poniedziałkowy poranek?
+
+01:00:01.820 --> 01:00:07.440
+W większości organizacji szczerą odpowiedzią jest ten, kto to zauważy, co oznacza, że nikt, dopóki zgłoszenie, nie wymusi pytania.
+
+01:00:07.700 --> 01:00:09.700
+Sprawna flota nie powstaje z lepszego portalu.
+
+01:00:09.900 --> 01:00:14.360
+Powstaje z niewielkiego zestawu kontroli, które odbywają się według harmonogramu zapisanego z nazwą obok każdej z nich.
+
+01:00:14.360 --> 01:00:15.860
+Zacznij od codziennej kontroli.
+
+01:00:15.860 --> 01:00:18.200
+Powinno to zająć 15 minut, a nie 2 godziny.
+
+01:00:18.320 --> 01:00:20.180
+Czy jakieś urządzenia nie zarejestrowały się w nocy?
+
+01:00:20.320 --> 01:00:22.700
+Czy jakaś aplikacja odnotowała gwałtowny wzrost liczby błędów instalacji?
+
+01:00:22.840 --> 01:00:24.740
+Czy coś utknęło w stanie oczekiwania dłużej niż powinno?
+
+01:00:24.860 --> 01:00:26.520
+3 pytania, 3 liczby, 1 osoba.
+
+01:00:26.680 --> 01:00:28.580
+Jeśli wszystkie 3 wyglądają normalnie, kontrola się kończy.
+
+01:00:28.720 --> 01:00:29.440
+O to właśnie chodzi.
+
+01:00:29.660 --> 01:00:31.800
+Następnie cotygodniowa kontrola, która sięga o poziom głębiej.
+
+01:00:31.920 --> 01:00:33.160
+Linie trendu zamiast sum.
+
+01:00:33.360 --> 01:00:34.660
+Który model sprzętu dryfuje?
+
+01:00:34.880 --> 01:00:37.280
+Która strona ma wolniejsze kompilacje niż w zeszłym tygodniu?
+
+01:00:37.280 --> 01:00:40.820
+Który pierścień aktualizacji wkrótce się otworzy i co mówią dowody z ostatniego pierścienia?
+
+01:00:40.940 --> 01:00:46.480
+Ten dostaje 30 minut i powtarzający się slot kalendarza, ponieważ sprawdzenie, którego nie ma w kalendarzu, zostaje pominięte w pierwszym pracowitym tygodniu.
+
+01:00:46.560 --> 01:00:48.520
+I zapisane ma większe znaczenie niż się wydaje.
+
+01:00:48.820 --> 01:00:53.700
+Lista kontrolna na udostępnionej stronie z dokładnym raportem do otwarcia i dokładną liczbą, która jest uznawana za problem.
+
+01:00:53.940 --> 01:00:58.280
+Nie patrz na stan aplikacji, raczej otwórz stan instalacji aplikacji posortowany według nieudanych.
+
+01:00:58.520 --> 01:01:00.460
+Wszystko powyżej 2% otrzymuje bilet.
+
+01:01:00.660 --> 01:01:03.060
+Nowy inżynier powinien być w stanie uruchomić to pierwszego dnia.
+
+01:01:03.060 --> 01:01:07.540
+Teraz własność, ponieważ jedna osoba obserwująca wszystko to jedna osoba, która niczego nie obserwuje dokładnie.
+
+01:01:07.660 --> 01:01:09.120
+Podziel to według warstwy pracy.
+
+01:01:09.360 --> 01:01:15.080
+Ktoś jest właścicielem rejestracji, skróty sprzętowe, tagi, grup, profile, pierwsze doświadczenie rozruchowe.
+
+01:01:15.300 --> 01:01:20.480
+Ktoś jest właścicielem aplikacji, pakowania, reguł wykrywania, kolejności i zainstalowanego raportu o stanie.
+
+01:01:20.780 --> 01:01:29.860
+Ktoś jest właścicielem aktualizacji, pierścieni, terminów, dowodów między nimi, a ktoś jest właścicielem zgodności, reguł, wyjątków i powodów, dla których urządzenie zostaje zablokowane.
+
+01:01:29.860 --> 01:01:34.980
+W przypadku właścicieli w małym zespole jeden człowiek może nosić wszystkie cztery kapelusze i to jest w porządku.
+
+01:01:35.200 --> 01:01:41.060
+Ważne jest, aby każdy kapelusz miał na sobie nazwę, więc awaria w aplikacjach nie była przedmiotem dyskusji przez godzinę, zanim ktokolwiek ją podniesie.
+
+01:01:41.240 --> 01:01:46.100
+Kiedy coś się psuje, pierwsze pytanie brzmi, czy ja to jest, a odpowiedź powinna zająć 5 sekund.
+
+01:01:46.220 --> 01:01:48.180
+Ale właściciele również stwarzają ryzyko.
+
+01:01:48.380 --> 01:01:51.340
+Każdy zaczyna zmieniać rzeczy, a zmiany lądują na tej samej flocie.
+
+01:01:51.560 --> 01:01:58.440
+Więc daj zmianom okno, stały czas, kiedy zmiany profilu i aplikacji są publikowane, powiedzmy we wtorek i czwartek rano, a nie wtedy, gdy ktoś skończy pisać.
+
+01:01:58.440 --> 01:02:06.420
+Ludzie się do tego przyzwyczajają, wsparcie wie, kiedy spodziewać się hałasu, a nic nie jest wysyłane w piątkowe popołudnie, co jest regułą, z którą wszyscy się zgadzają, a połowa branży się psuje.
+
+01:02:06.580 --> 01:02:10.660
+Każda zmiana w tym oknie ma notatkę o wycofaniu, jeden wiersz napisany przed publikacją zmiany.
+
+01:02:10.820 --> 01:02:14.340
+Jeśli ta aplikacja się zepsuje, usuń przypisanie i przywróć poprzednią wersję.
+
+01:02:14.560 --> 01:02:18.720
+Jeśli ten profil powoduje konflikt, usuń przypisanie go do grupy pilotażowej i przywróć ustawienie.
+
+01:02:18.720 --> 01:02:27.620
+Brzmi to jak papierkowa robota, ale tak naprawdę to właśnie zmienia kiepskie popołudnie w 10-minutową awarię, ponieważ osoba naprawiająca problem o czwartej nie musi pamiętać, co osoba, która wprowadzała zmianę, myślała o dziesiątej.
+
+01:02:27.720 --> 01:02:30.080
+I oto zmiana, która łączy to ze wszystkim wcześniej.
+
+01:02:30.380 --> 01:02:34.760
+Zmiana profilu lub aplikacji nie jest edycją, to małe wdrożenie, więc otrzymuje własny pierścień.
+
+01:02:34.880 --> 01:02:38.340
+Przypisz je najpierw do grupy testowej, potem do pilota, a potem do wszystkich pozostałych.
+
+01:02:38.540 --> 01:02:41.460
+Obserwuj liczby między każdym krokiem, tak jak śledziłbyś aktualizację.
+
+01:02:41.460 --> 01:02:49.000
+Nowa linia bazowa zabezpieczeń wprowadzona do całej floty naraz to ten sam błąd, co aktualizacja funkcji wprowadzona do całej floty naraz, tylko cichsza, ponieważ nie wygląda jak wdrożenie.
+
+01:02:49.240 --> 01:02:54.920
+Większość awarii w zarządzanej flocie nie pochodzi z Microsoftu, ale od inżyniera wprowadzającego rozsądną zmianę dla wszystkich w tym samym czasie.
+
+01:02:55.140 --> 01:02:58.500
+Teraz nic z tego nie jest ekscytujące i to jest ta część, której ludzie się opierają.
+
+01:02:58.740 --> 01:03:03.160
+Nie ma tu żadnego sprytnego triku, to te same kontrole, te same okna, te same notatki tydzień po tygodniu.
+
+01:03:03.340 --> 01:03:08.440
+Zespół, który robi to przez rok, dostrzega problemy, gdy są jeszcze małe i rozwiązuje je, zanim ktokolwiek zgłosi zgłoszenie.
+
+01:03:08.440 --> 01:03:12.140
+Zespół, który to pomija, spędza rok na gaszeniu pożarów i nazywa to doświadczeniem.
+
+01:03:12.340 --> 01:03:15.600
+Nawykiem, który utrzymuje flotę w dobrej kondycji, jest nudne powtarzanie, nic więcej.
+
+01:03:15.780 --> 01:03:20.140
+Ale nudne powtarzanie ma swój warunek, działa tylko wtedy, gdy istnieje coś stabilnego, co można powtórzyć.
+
+01:03:20.280 --> 01:03:26.640
+Lista kontrolna w dzierżawie, gdzie nikt nie wie, która grupa się czym zajmuje, gdzie nazwy profili nic nie znaczą, a gdzie stare zadania piętrzą się w nieskończoność.
+
+01:03:26.740 --> 01:03:28.700
+To zamienia się w codzienne ćwiczenie w zamieszaniu.
+
+01:03:28.940 --> 01:03:31.200
+Nawyki nie zawodzą, ponieważ ludzie przestają się nimi przejmować.
+
+01:03:31.420 --> 01:03:33.580
+Zawodzą, ponieważ struktura pod nimi jest chaotyczna.
+
+01:03:33.580 --> 01:03:36.220
+Zarządzanie, grupy, nazewnictwo i higiena zadań.
+
+01:03:36.400 --> 01:03:37.120
+Zacznij od grup.
+
+01:03:37.240 --> 01:03:42.420
+To one są podstawą niemal wszystkiego, co omówiliśmy, a większość dzierżawców buduje je tak, jak buduje rozrost, jeden po drugim.
+
+01:03:42.600 --> 01:03:45.240
+Za każdym razem, gdy pojawia się żądanie, następuje uporządkowany podział.
+
+01:03:45.440 --> 01:03:47.460
+Grupy urządzeń odpowiadają za stronę provisioningową.
+
+01:03:47.700 --> 01:03:52.980
+Decydują, która maszyna profilująca autopilota otrzyma dostęp, które ustawienia strony rejestracji zostaną zastosowane, który sprzęt otrzyma jaką obsługę.
+
+01:03:53.120 --> 01:03:54.580
+Opierają się na rodzaju urządzenia.
+
+01:03:54.580 --> 01:03:56.960
+Grupy użytkowników odpowiadają za stronę aplikacji.
+
+01:03:57.160 --> 01:04:01.140
+Decydują, kto otrzyma narzędzie finansowe, kto oprogramowanie do projektowania, a kto klienta VPN.
+
+01:04:01.440 --> 01:04:03.200
+Opierają się na tym, co robi dana osoba.
+
+01:04:03.360 --> 01:04:04.300
+Po co ich rozdzielać?
+
+01:04:04.440 --> 01:04:07.200
+Ponieważ urządzenie i użytkownik zmieniają się w różnych godzinach.
+
+01:04:07.380 --> 01:04:11.980
+Laptop zostaje przydzielony nowemu pracownikowi, a aplikacje powinny podążać za osobą, a nie za sprzętem.
+
+01:04:12.200 --> 01:04:16.060
+Osoba zmienia dział, a zasady provisioningu dla jej starego komputera nie powinny się tym przejmować.
+
+01:04:16.060 --> 01:04:20.000
+Połącz te dwie rzeczy w jedną grupę, a każdy ruch stworzy mały bałagan, którego nikt nie zauważy.
+
+01:04:20.160 --> 01:04:20.880
+Teraz nazwy.
+
+01:04:21.060 --> 01:04:23.700
+Otwórz dowolną dzierżawę, która ma 3 lata, a znajdziesz je.
+
+01:04:23.700 --> 01:04:25.580
+Test numer 2. Poprawka finansowa.
+
+01:04:25.820 --> 01:04:26.820
+Nowa grupa numer 1.
+
+01:04:27.020 --> 01:04:30.300
+Każda nazwa coś znaczyła dla osoby, która ją wpisała w dniu, w którym ją wpisała.
+
+01:04:30.520 --> 01:04:31.920
+Dobra nazwa mówi sama za siebie.
+
+01:04:32.200 --> 01:04:34.080
+Bez wyszukiwania, bez pytania współpracownika.
+
+01:04:34.240 --> 01:04:37.400
+Czytasz ją i wiesz, do czego służy, do kogo jest skierowana i czego dotyczy.
+
+01:04:37.580 --> 01:04:43.400
+Coś takiego jak DEW AP Corp. Win11 mówi Ci o grupie urządzeń, autopilocie, korporacyjnym, systemie Windows 11.
+
+01:04:44.260 --> 01:04:45.620
+Konwencja nie musi być sprytna.
+
+01:04:45.860 --> 01:04:47.980
+Musi być nudna i przestrzegana przez wszystkich.
+
+01:04:48.240 --> 01:04:50.520
+Najpierw typ, potem cel, a na końcu zakres.
+
+01:04:50.520 --> 01:04:53.900
+Następnie zapisz wzór, w którym nowi użytkownicy faktycznie go znajdą.
+
+01:04:54.060 --> 01:04:55.680
+Oto, co zazwyczaj dzieje się dalej.
+
+01:04:55.860 --> 01:04:57.180
+Pojawia się nowe wymaganie.
+
+01:04:57.380 --> 01:05:02.060
+Tylko laptopy w Niemczech, tylko urządzenia z określonym rozmiarem dysku, tylko komputery ze starszą wersją.
+
+01:05:02.260 --> 01:05:03.260
+I szybka odpowiedź.
+
+01:05:03.360 --> 01:05:04.040
+Kolejna grupa.
+
+01:05:04.220 --> 01:05:06.860
+Każda z tych grup jest tania w utworzeniu i droga w utrzymaniu.
+
+01:05:07.080 --> 01:05:09.840
+100 grup oznacza 100 miejsc, w których członkostwo może się zmieniać.
+
+01:05:09.900 --> 01:05:12.560
+I 100 odpowiedzi na pytanie, dlaczego to urządzenie się tu znajduje.
+
+01:05:12.760 --> 01:05:14.780
+Filtry przypisania zmieniają tę matematykę.
+
+01:05:15.020 --> 01:05:16.820
+Filtr znajduje się na samym przypisaniu.
+
+01:05:16.820 --> 01:05:20.080
+Utrzymujesz jedną grupę, a filtr zawęża ją w momencie dostarczenia.
+
+01:05:20.320 --> 01:05:23.400
+Wersja systemu operacyjnego, producent, model, typ własności.
+
+01:05:23.620 --> 01:05:28.180
+Profil trafia do jednej grupy, a filtr decyduje, które urządzenia w jej obrębie faktycznie go otrzymają.
+
+01:05:28.380 --> 01:05:32.800
+Zamiast trzech grup dla trzech warunków, otrzymujesz jedną grupę i trzy małe reguły, które możesz odczytać po kolei.
+
+01:05:32.920 --> 01:05:34.480
+A filtry mają dodatkową zaletę.
+
+01:05:34.660 --> 01:05:36.920
+Możesz podejrzeć, co filtr pasuje, zanim go zastosujesz.
+
+01:05:37.120 --> 01:05:38.640
+Grupa każe Ci czekać i obserwować.
+
+01:05:38.860 --> 01:05:41.520
+Następnie czyszczenie, ponieważ nawet czysty najemca gnije.
+
+01:05:41.720 --> 01:05:44.180
+Urządzenia są wycofywane z użytku, a ich rekordy pozostają.
+
+01:05:44.400 --> 01:05:47.540
+Laptop jest ponownie obrazowany, rejestrowany dwukrotnie, a stary wpis pozostaje.
+
+01:05:47.760 --> 01:05:50.000
+Ludzie odchodzą, a ich grupy zachowują swoje nazwy.
+
+01:05:50.180 --> 01:05:55.380
+Profile są zastępowane, a stare pozostają nieprzypisane, nieszkodliwe, dopóki ktoś nie przypisze ich przez przypadek.
+
+01:05:55.540 --> 01:05:58.000
+Wszystko to dodaje szumu, a szum ukrywa prawdziwe awarie.
+
+01:05:58.220 --> 01:05:59.240
+Zaplanuj więc czyszczenie.
+
+01:05:59.460 --> 01:06:01.520
+Kwartalne jest wystarczające dla większości zespołów.
+
+01:06:01.520 --> 01:06:04.020
+Szukaj urządzeń, które nie logowały się przez 90 dni.
+
+01:06:04.240 --> 01:06:06.200
+Znajdź profile i aplikacje bez przypisań.
+
+01:06:06.200 --> 01:06:09.380
+Znajdź grupy bez członków lub członków, których nikt nie potrafi wyjaśnić.
+
+01:06:09.540 --> 01:06:12.600
+Najpierw archiwizuj, usuń po okresie karencji i zapisz datę na liście kontrolnej,
+
+01:06:12.660 --> 01:06:15.700
+ponieważ czyszczenie, które zależy od motywacji użytkownika, nigdy się nie zdarza.
+
+01:06:15.880 --> 01:06:18.500
+Teraz zrób krok w tył, ponieważ wszystko to wskazuje na jedno piętro.
+
+01:06:18.740 --> 01:06:21.380
+Model większości najemców mówi, że najemca to stos ustawień.
+
+01:06:21.560 --> 01:06:23.500
+Dodajesz jedno, potem kolejne, a stos rośnie.
+
+01:06:23.740 --> 01:06:26.260
+Jeśli coś jest nie tak, dodajesz odpowiednie ustawienie, aby to ukryć.
+
+01:06:26.260 --> 01:06:30.900
+Nikt nie pyta, czy stos nadal ma sens jako całość, ale najemca to nie stos, to system.
+
+01:06:31.100 --> 01:06:35.200
+Grupy zasilają profile, profile zasilają urządzenia, a urządzenia zasilają raporty.
+
+01:06:35.400 --> 01:06:37.500
+Zmiana w jednym miejscu przenosi coś do innego,
+
+01:06:37.620 --> 01:06:42.140
+a system potrzebuje projektu z nazwanymi częściami, jasnymi granicami i właścicielem dla każdej z nich.
+
+01:06:42.360 --> 01:06:44.860
+Bez tego każde nowe ustawienie działa wbrew poprzednim.
+
+01:06:45.020 --> 01:06:47.660
+Tak więc prawdziwa praca nad zarządzaniem ma charakter strukturalny.
+
+01:06:47.860 --> 01:06:52.760
+Mniej grup z jasno określonymi zadaniami, znaczące nazwy, filtry zamiast duplikatów, porządkowanie kalendarza.
+
+01:06:52.760 --> 01:06:56.440
+Jednak nawet dobrze zbudowana struktura zawodzi, jeśli ludzie boją się jej dotknąć.
+
+01:06:56.600 --> 01:06:59.600
+Jeśli każda edycja wydaje się, że może coś zepsuć, nikt nie edytuje,
+
+01:06:59.600 --> 01:07:02.440
+a struktura zamarza w ten sam bałagan, któremu miała zapobiegać.
+
+01:07:02.620 --> 01:07:05.780
+Zarządzanie działa tylko wtedy, gdy ludzie mogą bezpiecznie wprowadzać zmiany.
+
+01:07:05.900 --> 01:07:08.000
+Testowanie i kontrola zmian bez spowalniania.
+
+01:07:08.220 --> 01:07:11.060
+Bezpieczna zmiana wymaga miejsca, w którym najpierw może się pomylić.
+
+01:07:11.200 --> 01:07:15.100
+Oznacza to stałe środowisko testowe, najlepiej oddzielny najemca testowy z własnymi grupami,
+
+01:07:15.240 --> 01:07:17.680
+własnymi profilami i własną konfiguracją rejestracji.
+
+01:07:17.900 --> 01:07:19.380
+Nic w nim nie wpływa na produkcję.
+
+01:07:19.380 --> 01:07:21.700
+Jeśli dany najemca jest zbyt trudny do uruchomienia,
+
+01:07:21.820 --> 01:07:25.740
+dedykowany pierścień testowy wewnątrz produkcji stanowi rozwiązanie awaryjne małą grupę urządzeń,
+
+01:07:25.740 --> 01:07:29.660
+która zawsze otrzymuje każdą zmianę jako pierwsza i której jedynym zadaniem jest znalezienie awarii.
+
+01:07:29.820 --> 01:07:31.220
+Ważne jest słowo trwały.
+
+01:07:31.460 --> 01:07:36.320
+Konfiguracja testowa, która jest budowana dla jednego projektu, a następnie demontowana, to jednorazowa próba.
+
+01:07:36.580 --> 01:07:41.200
+Stała konfiguracja jest aktualizowana równolegle do produkcji, dzięki czemu zachowuje poprawność i historię.
+
+01:07:41.380 --> 01:07:46.060
+Kiedy więc coś zachowuje się nietypowo, można porównać to z bazą, która nigdy nie była zmieniana, na potrzeby demonstracji.
+
+01:07:46.260 --> 01:07:49.920
+Środowisko testowe pomaga jednak tylko wtedy, gdy urządzenia w nim zawarte wyglądają jak cała flota.
+
+01:07:50.160 --> 01:07:53.020
+Widzieliśmy, co się dzieje, gdy pierścienie obejmują jeden typ użytkowników.
+
+01:07:53.020 --> 01:07:58.180
+To samo dotyczy sprzętu. Pierścień testowy wykonany z najnowszego modelu laptopa dowodzi, że zmiana działa na najnowszym modelu laptopa.
+
+01:07:58.300 --> 01:08:00.380
+Przetestuj więc tę złotą ścieżkę na prawdziwym sprzęcie.
+
+01:08:00.580 --> 01:08:02.600
+Wybierz jedno urządzenie z każdego posiadanego modelu.
+
+01:08:02.760 --> 01:08:06.240
+Uruchom pełną sekwencję od przycisku zasilania do pulpitu produkcyjnego tak, jak zrobiłby to użytkownik.
+
+01:08:06.440 --> 01:08:10.060
+Rejestracja, profil, dołączenie do sieci, strona rejestracji, aplikacje, pierwsze logowanie.
+
+01:08:10.300 --> 01:08:15.360
+Następnie powtórz na najstarszym modelu we flocie, ponieważ tam oprogramowanie układowe jest nieaktualne, a sterowniki dziwne.
+
+01:08:15.360 --> 01:08:22.520
+Maszyny wirtualne są dobre do szybkiego sprawdzenia, ale nie mogą udowodnić zachowania modułu TPM, ani nie mogą udowodnić, jak działa konkretny dysk lub karta sieciowa.
+
+01:08:22.680 --> 01:08:25.360
+Krótka lista rzeczywistych urządzeń jest lepsza od długiej listy wirtualnych.
+
+01:08:26.140 --> 01:08:29.120
+Dziesięć modeli, jedno popołudnie, jeden zapisany wynik dla każdego.
+
+01:08:29.300 --> 01:08:31.800
+Teraz ścieżka, która zawsze jest przesuwana zbyt późno.
+
+01:08:32.100 --> 01:08:34.940
+Dokumentacja traktowana jako część zmiany, a nie czyszczenia po niej.
+
+01:08:35.080 --> 01:08:40.140
+Kiedy ktoś wysyła nową aplikację lub nowy profil, zmiana nie jest wprowadzona, dopóki nie zostaną zapisane trzy rzeczy.
+
+01:08:40.140 --> 01:08:42.780
+Co robi, kto jest jej właścicielem, jak ją cofnąć?
+
+01:08:42.860 --> 01:08:46.140
+To pięć linijek i zajmuje to dziesięć minut, dopóki szczegóły są jeszcze aktualne.
+
+01:08:46.300 --> 01:08:49.060
+Napisane w przyszłym miesiącu zajmie to półtorej godziny, z czego to zgadywanie.
+
+01:08:49.220 --> 01:08:51.160
+Umieść te notatki tam, gdzie znajduje się zmiana.
+
+01:08:51.400 --> 01:08:53.960
+W zgłoszeniu, w opisie profilu, w notatkach aplikacji.
+
+01:08:54.240 --> 01:08:59.000
+Gdziekolwiek zmęczony inżynier znajdzie ich o szesnastej, gdy coś pójdzie nie tak, a autor jest na urlopie.
+
+01:08:59.140 --> 01:09:02.740
+I to otwiera drogę do wycofania, które wymaga osobnego planu dla każdego rodzaju zmiany.
+
+01:09:02.740 --> 01:09:09.540
+W przypadku aplikacji wycofanie oznacza usunięcie przypisania lub ponowne przypisanie poprzedniej wersji i wiedzę o tym, co dzieje się na urządzeniach, na których zainstalowano już wadliwą wersję.
+
+01:09:09.680 --> 01:09:11.060
+Czy stara wersja ją nadpisuje?
+
+01:09:11.240 --> 01:09:12.700
+Czy wymaga najpierw odinstalowania?
+
+01:09:12.980 --> 01:09:14.400
+Sprawdź, zanim będzie to potrzebne.
+
+01:09:14.580 --> 01:09:18.940
+W przypadku profili oznacza to anulowanie przypisania do szerokiej grupy i potwierdzenie, że ustawienie faktycznie zostanie przywrócone.
+
+01:09:19.120 --> 01:09:21.820
+Niektóre ustawienia pozostają zmienione po usunięciu profilu.
+
+01:09:21.980 --> 01:09:22.700
+Inne wracają.
+
+01:09:22.940 --> 01:09:25.900
+Chcesz wiedzieć, które ustawienia są w pierścieniu testowym, zanim dowiesz się tego w środowisku produkcyjnym.
+
+01:09:25.900 --> 01:09:27.960
+W przypadku pierścieni aktualizacji oznacza to wstrzymanie.
+
+01:09:28.120 --> 01:09:30.080
+Większość kontrolek aktualizacji ma ustawienie wstrzymania.
+
+01:09:30.280 --> 01:09:32.560
+Powinieneś wiedzieć, gdzie ono jest i kto ma prawo je uruchomić.
+
+01:09:32.740 --> 01:09:36.020
+Aktualizacja, która jest już zainstalowana, jest trudniejsza do cofnięcia niż ta, która jeszcze nie dotarła.
+
+01:09:36.160 --> 01:09:38.600
+Każdy plan powinien być na tyle krótki, aby można go było przeczytać w minutę.
+
+01:09:38.760 --> 01:09:40.560
+Jeśli wymaga spotkania, to nie jest planem.
+
+01:09:40.680 --> 01:09:41.640
+Teraz oczywisty zarzut.
+
+01:09:41.760 --> 01:09:42.720
+Wszystko to brzmi wolno.
+
+01:09:42.920 --> 01:09:44.180
+Nie, jeśli zrobisz to dobrze.
+
+01:09:44.480 --> 01:09:46.240
+Szybkość nie wynika z pomijania kontroli.
+
+01:09:46.460 --> 01:09:47.920
+Wynika z wprowadzania małych zmian.
+
+01:09:47.920 --> 01:09:52.520
+Niewielka zmiana przetestowana na kilku urządzeniach z notatką o cofnięciu może zostać wprowadzona w jedno popołudnie.
+
+01:09:52.720 --> 01:09:58.180
+Gigantyczna zmiana obejmująca sześć edycji i nową aplikację wymaga tygodnia nerwowych analiz, ponieważ nikt nie jest w stanie przewidzieć, która część może zawieść.
+
+01:09:58.320 --> 01:10:00.960
+Małe zmiany są szybkie, ponieważ łatwo je racjonalnie uzasadnić.
+
+01:10:01.060 --> 01:10:02.840
+Kiedy jedna się zepsuje, dokładnie wiesz, która.
+
+01:10:03.020 --> 01:10:05.400
+Kiedy trzeba ją cofnąć, jest tylko jedna rzecz do cofnięcia.
+
+01:10:05.600 --> 01:10:07.980
+Zespoły, które działają szybko, to nie te, które testują mniej.
+
+01:10:07.980 --> 01:10:11.140
+To te, które nigdy nie pozwalają, aby zmiana stała się na tyle duża, by wywołać strach.
+
+01:10:11.140 --> 01:10:13.240
+Ale oto, co sprawia, że to wszystko jest trudne.
+
+01:10:13.380 --> 01:10:16.480
+Procesy są projektowane w spokojnych tygodniach i wykorzystywane w tych złych.
+
+01:10:16.700 --> 01:10:21.180
+Nadchodzi termin, kierownik potrzebuje poprawki, a runda testowa zostaje pominięta tylko raz.
+
+01:10:21.420 --> 01:10:26.440
+Dobry proces pod presją ma tendencję do psucia się w ten sam sposób w tych samych momentach w niemal każdej organizacji.
+
+01:10:26.680 --> 01:10:31.640
+Dlatego zamiast kolejnej listy kontrolnej, warto przyjrzeć się schematowi, w jaki sposób rzeczywiste wdrożenie przebiega w czasie.
+
+01:10:31.640 --> 01:10:34.900
+W przypadku tego schematu, wdrożenie zatrzymało się w trzecim miesiącu.
+
+01:10:35.120 --> 01:10:39.580
+W większości organizacji pierwsze tysiąc urządzeń przebiega pomyślnie, nieidealnie, ale wystarczająco dobrze.
+
+01:10:39.580 --> 01:10:44.960
+Zespół tworzy profile, pakuje aplikacje i wysyła laptopy do centrali i dwóch lub trzech pobliskich lokalizacji.
+
+01:10:45.140 --> 01:10:48.420
+To samo zamówienie na sprzęt, ta sama sieć, ten sam typ użytkownika.
+
+01:10:48.660 --> 01:10:51.420
+Zgłoszenia napływają, są rozwiązywane i zamykane.
+
+01:10:51.720 --> 01:10:55.160
+Kierownictwo widzi płynny start i ktoś mówi na spotkaniu, sukces.
+
+01:10:55.620 --> 01:11:03.920
+Drugi miesiąc wygląda tak samo, potem nadchodzi trzeci z drugą falą, a ta druga fala to inna flota, nowszy model sprzętu, ponieważ pierwsze zamówienie zostało wyprzedane.
+
+01:11:04.100 --> 01:11:07.060
+Partia od innego dostawcy wysłana ze starszym oprogramowaniem.
+
+01:11:07.060 --> 01:11:12.360
+Cztery biura regionalne, każde z własnym dostawcą internetu i własną koncepcją blokowania zapory sieciowej.
+
+01:11:12.560 --> 01:11:15.820
+Magazyn, w którym jedyną siecią jest współdzielone połączenie gościnne.
+
+01:11:16.020 --> 01:11:17.360
+Nic w tym nie było tajemnicą.
+
+01:11:17.620 --> 01:11:20.420
+Wszystko było w planie projektu pod wierszem z napisem faza druga.
+
+01:11:20.600 --> 01:11:25.900
+Sekwencja jest taka sama, jak ta, którą przeszliśmy, ale teraz każde łącze przechodzi przez warunki, których pilot nigdy nie uwzględnił.
+
+01:11:26.020 --> 01:11:27.120
+Więc liczby się zmieniają.
+
+01:11:27.340 --> 01:11:30.100
+W pierwszej fali mniej więcej jedno urządzenie na sto wymagało pomocy.
+
+01:11:30.280 --> 01:11:32.800
+To wskaźnik awaryjności, z którym zespół nauczył się żyć.
+
+01:11:32.800 --> 01:11:35.920
+W trzecim tygodniu drugiej fali wskaźnik ten zbliża się do 8 na 100.
+
+01:11:36.080 --> 01:11:37.400
+8% brzmi mało.
+
+01:11:37.580 --> 01:11:42.820
+Uruchom to na fali 2000 urządzeń, a okaże się, że 160 osób nie otrzymało działającego laptopa pierwszego dnia.
+
+01:11:43.040 --> 01:11:46.520
+Niektórzy to nowi pracownicy, inni pracują zdalnie i nie mają biura, do którego mogliby wejść.
+
+01:11:46.720 --> 01:11:50.320
+Każdy z nich potrzebuje technika do odczytania logów, zbudowania zamiennika lub wysłania paczki w obie strony.
+
+01:11:50.520 --> 01:11:53.340
+I oto szczegół, który sprawia, że ten schemat jest tak trudny do wychwycenia.
+
+01:11:53.520 --> 01:11:54.740
+Najpierw pojawiają się zgłoszenia.
+
+01:11:54.980 --> 01:11:56.720
+Dział pomocy technicznej odczuwa to w poniedziałek.
+
+01:11:56.720 --> 01:12:00.100
+Więcej telefonów o zablokowanych ekranach, brakujących aplikacjach, laptopach, które po prostu stoją.
+
+01:12:00.420 --> 01:12:02.220
+Inżynierowie zaczynają o tym wspominać na czacie.
+
+01:12:02.400 --> 01:12:05.300
+Ktoś mówi, że ostatnio jest gorzej, ale pulpit nadal wygląda dobrze.
+
+01:12:05.640 --> 01:12:07.100
+Zgodność jest w większości zielona.
+
+01:12:07.320 --> 01:12:12.180
+Raport wdrożeniowy zlicza tylko urządzenia, które zostały ukończone, więc te, które się poddały i zostały wymienione, ledwo się rejestrują.
+
+01:12:12.340 --> 01:12:18.600
+Portal twierdzi, że wszystko jest w porządku, podczas gdy telefon wskazuje co innego, co oznacza, że zespół spędza dwa tygodnie, wspierając się o to, czy w ogóle istnieje problem.
+
+01:12:18.800 --> 01:12:21.340
+Jedna strona wskazuje na kolejkę zgłoszeń, druga na raporty.
+
+01:12:21.340 --> 01:12:25.340
+Obie strony mają rację. Mierzą różne rzeczy i tylko jedna z nich została stworzona, aby wykrywać problemy na wczesnym etapie.
+
+01:12:25.520 --> 01:12:26.880
+Zespół robi więc to, co robią zespoły.
+
+01:12:27.060 --> 01:12:27.960
+Szuka, co się zmieniło.
+
+01:12:28.120 --> 01:12:29.220
+Nowa kompilacja systemu Windows.
+
+01:12:29.440 --> 01:12:30.700
+Ostatnia aktualizacja aplikacji.
+
+01:12:30.880 --> 01:12:32.500
+Ktoś zmodyfikował profil w zeszły czwartek.
+
+01:12:32.700 --> 01:12:37.100
+Badają każdą teorię przez dzień lub dwa i każda z nich ujawnia drobne odkrycie, które nie wyjaśnia 8%.
+
+01:12:37.100 --> 01:12:41.260
+Następnie sortują awarie według modelu sprzętu, lokalizacji i sieci, a obraz się wyjaśnia.
+
+01:12:41.440 --> 01:12:42.640
+Awarie nie były losowe.
+
+01:12:42.880 --> 01:12:43.560
+Były skupione.
+
+01:12:43.560 --> 01:12:53.960
+Jeden model z usterką oprogramowania układowego, która przerwała etap atestacji, dwie lokalizacje, w których serwer proxy zablokował punkt końcowy rejestracji, magazyn, w którym sieć gościnna zerwała sesję po 10 minutach w trakcie pobierania dużej aplikacji.
+
+01:12:54.180 --> 01:12:55.620
+Żadna z tych przyczyn nie była nowa.
+
+01:12:55.880 --> 01:12:57.520
+Oprogramowanie układowe zawsze było stare.
+
+01:12:57.780 --> 01:12:59.840
+Serwer proxy zawsze blokował ten punkt końcowy.
+
+01:13:00.060 --> 01:13:01.820
+Sieć gościnna zawsze zerwała sesję.
+
+01:13:01.980 --> 01:13:04.200
+Te warunki panowały we flocie od pierwszego dnia.
+
+01:13:04.440 --> 01:13:08.000
+Pierwsza fala po prostu ich nie napotkała, ponieważ pierwsza fala ich nie uwzględniała.
+
+01:13:08.140 --> 01:13:10.760
+To jest główna przyczyna niemal każdego wstrzymanego wdrożenia.
+
+01:13:10.760 --> 01:13:16.220
+Nie nowy błąd, nie zła aktualizacja, nie zarządzana odchyłka, która zawsze czekała na urządzenie, które ją wykryje.
+
+01:13:16.440 --> 01:13:25.000
+Zespół nie mógł jej zauważyć wcześniej, ponieważ nikt nie miał listy odchyleń, nie miał spisu modeli i oprogramowania sprzętowego, mapy lokalizacji i sieci, ani zapisu, które warunki zostały faktycznie przetestowane.
+
+01:13:25.160 --> 01:13:30.440
+Pilotaż udowodnił, że sekwencja działa w jednym zestawie warunków i wszyscy po cichu traktowali to jako dowód dla wszystkich.
+
+01:13:30.700 --> 01:13:33.220
+Lekcja nie jest więc taka, że trzeci miesiąc jest niebezpieczny.
+
+01:13:33.380 --> 01:13:39.080
+Trzeci miesiąc to właśnie wtedy, gdy flota w końcu pokazuje pełny rozkład, a historia taka jak ta jest przydatna z jednego konkretnego powodu.
+
+01:13:40.760 --> 01:13:44.800
+Korzec może być wykorzystany przez liderów, jeśli zostanie przedstawiony w strukturze, którą można odczytać na jednym posiedzeniu.
+
+01:13:45.000 --> 01:13:47.420
+Perspektywa kierownictwa, co mierzyć i co finansować.
+
+01:13:47.640 --> 01:13:50.320
+Jeśli kierujesz ludźmi, którzy to realizują, nie potrzebujesz logów.
+
+01:13:50.500 --> 01:13:51.540
+Potrzebujesz trzech liczb.
+
+01:13:51.660 --> 01:13:55.180
+Pierwszym jest czas do pierwszego produktywnego logowania, a nie czas na zakończenie rejestracji.
+
+01:13:55.400 --> 01:13:58.180
+Minuty między otwarciem pudełka a rozpoczęciem rzeczywistej pracy.
+
+01:13:58.380 --> 01:14:02.760
+To liczba, którą odczuwa każdy pracownik i która zmienia proces techniczny w wynik biznesowy.
+
+01:14:02.760 --> 01:14:06.780
+Nowy pracownik, który czeka dwie godziny pierwszego dnia, nie obwinia o przekroczenie limitu czasu.
+
+01:14:07.000 --> 01:14:07.760
+Obwinia firmę.
+
+01:14:07.760 --> 01:14:12.420
+Drugim jest liczba zgłoszeń do pomocy technicznej, a konkretnie udział w kosztach konfiguracji i aktualizacji.
+
+01:14:12.580 --> 01:14:13.600
+To sygnał kosztów.
+
+01:14:13.780 --> 01:14:18.280
+Każdy zawieszony laptop to godzina technika plus wysłana część zamienna plus osoba, która nie pracuje.
+
+01:14:18.460 --> 01:14:24.260
+Policz to, wyceń, a następnie obserwuj kolejkę, ponieważ, jak widzieliśmy w trzecim miesiącu, zgłoszenia są przenoszone przed jakimkolwiek pulpitem nawigacyjnym.
+
+01:14:24.420 --> 01:14:26.080
+Trzecim jest koszt cyklu odświeżania.
+
+01:14:26.320 --> 01:14:29.580
+Ile kosztuje przeniesienie laptopa ze stacji dokującej na biurko w przeliczeniu na urządzenie?
+
+01:14:29.800 --> 01:14:31.080
+Sprzęt to widoczna część.
+
+01:14:31.280 --> 01:14:33.960
+Ukryta część to robocizna, drzewa aktualizacyjne i poprawki.
+
+01:14:33.960 --> 01:14:37.560
+Kiedy ta liczba spada, odświeżanie staje się tańsze i ludzie przestają je opóźniać.
+
+01:14:37.660 --> 01:14:42.160
+Teraz pytanie, które zawsze zadają liderzy, to czy potrzebujemy innej licencji, lepszego poziomu lub innego narzędzia?
+
+01:14:42.320 --> 01:14:43.000
+Prawie nigdy.
+
+01:14:43.280 --> 01:14:44.840
+Licencja zapewnia Ci możliwości.
+
+01:14:45.060 --> 01:14:46.120
+To nie daje rezultatu.
+
+01:14:46.360 --> 01:14:50.580
+Dwie firmy mogą posiadać identyczną subskrypcję, a jedna tworzy ją w 40 minut, a druga potrzebuje dnia.
+
+01:14:50.820 --> 01:14:52.340
+Różnica tkwi w ludziach i procesie.
+
+01:14:52.520 --> 01:14:53.580
+Kto pakuje aplikację?
+
+01:14:53.760 --> 01:14:55.200
+Kto testuje na prawdziwym sprzęcie?
+
+01:14:55.380 --> 01:14:56.700
+Kto czyta raport w poniedziałek?
+
+01:14:56.860 --> 01:14:58.460
+Do kogo należy każdy link w sekwencji?
+
+01:14:58.460 --> 01:15:01.100
+Sukces autopilota to kwestia obsady i dyscypliny.
+
+01:15:01.280 --> 01:15:04.840
+Nie można go kupić ulepszając plan, który pokazuje, gdzie tak naprawdę powinny trafić pieniądze.
+
+01:15:05.000 --> 01:15:06.780
+Trafiają one do mało efektownych części.
+
+01:15:07.060 --> 01:15:09.840
+Nikt nie dostaje awansu za nich i to oni decydują o prawie wszystkim.
+
+01:15:10.040 --> 01:15:11.720
+Pakowanie jest na pierwszym miejscu.
+
+01:15:11.880 --> 01:15:14.560
+Ktoś musi poprawnie zbudować każdą aplikację z prawdziwą regułą wykrywania,
+
+01:15:14.660 --> 01:15:16.860
+czystą, cichą instalacją i przetestowanym odinstalowaniem.
+
+01:15:17.000 --> 01:15:19.920
+To wykwalifikowana, powolna praca, a niedofinansowane zespoły spieszą się z nią.
+
+01:15:20.120 --> 01:15:22.660
+Koszty pojawiają się później jako zatrzymana strona rejestracji.
+
+01:15:22.840 --> 01:15:24.440
+Testowanie jest na drugim miejscu.
+
+01:15:24.440 --> 01:15:28.840
+Stały pierścień testowy, półka prawdziwego sprzętu i czas na uruchomienie pełnej ścieżki na każdym modelu.
+
+01:15:29.020 --> 01:15:33.600
+Wygląda to na narzut aż do pierwszej zmiany, która osiągnęłaby 10 tysięcy urządzeń, a zamiast tego nastąpiła.
+
+01:15:33.920 --> 01:15:35.540
+Raportowanie jest na trzecim miejscu.
+
+01:15:35.700 --> 01:15:40.500
+Przestrzeń robocza, skoro szyty osoba poświęcająca 30 minut tygodniowo na ich czytanie tanie i prawie zawsze pomijane.
+
+01:15:40.660 --> 01:15:42.300
+Te trzy rzeczy mają wspólną cechę.
+
+01:15:42.520 --> 01:15:43.880
+Kiedy działają, nic się nie dzieje.
+
+01:15:44.060 --> 01:15:46.020
+Bez incydentów, bez eskalacji, bez historii.
+
+01:15:46.240 --> 01:15:49.460
+Są więc pierwszymi rzeczami, które się tnie w trudnym roku i pierwszymi, na które się zrzuca w złym.
+
+01:15:49.460 --> 01:15:51.960
+Dlatego ujmuj ryzyko w kategoriach, których liderzy już używają.
+
+01:15:52.120 --> 01:15:54.040
+Opóźnione aktualizacje to pierwszy koszt.
+
+01:15:54.180 --> 01:15:57.460
+Gdy konfiguracja jest bolesna, zespoły odkładają wymiany starych maszyn.
+
+01:15:57.640 --> 01:16:01.060
+Stare maszyny są wolniejsze, mniej bezpieczne i droższe w utrzymaniu.
+
+01:16:01.220 --> 01:16:03.340
+A opóźnienia narastają z każdym kwartałem.
+
+01:16:03.580 --> 01:16:05.720
+Drugim jest narażenie na zagrożenia bezpieczeństwa.
+
+01:16:05.900 --> 01:16:09.200
+Flota, która ma opóźnienia w poprawkach, ponieważ ludzie ciągle odkładają restarty,
+
+01:16:09.260 --> 01:16:11.540
+niesie ze sobą otwarte luki w zabezpieczeniach przez tygodnie.
+
+01:16:11.700 --> 01:16:16.080
+Urządzenia, które nigdy nie kończą rejestracji, mogą nigdy nie otrzymać zabezpieczeń, które zakładasz.
+
+01:16:16.080 --> 01:16:20.140
+Zaufanie użytkowników to trzeci czynnik, najtrudniejszy do zmierzenia i najwolniejszy w odzyskiwaniu.
+
+01:16:20.380 --> 01:16:23.320
+Gdy pracownicy spodziewają się awarii laptopa, starają się ją obejść.
+
+01:16:23.540 --> 01:16:27.140
+Zachowują prywatne urządzenia, unikają aktualizacji i pomijają pomoc techniczną.
+
+01:16:27.360 --> 01:16:29.080
+Każde obejście to luka w kontroli.
+
+01:16:29.240 --> 01:16:31.280
+O co więc lider powinien pytać co kwartał?
+
+01:16:31.440 --> 01:16:35.220
+Która warstwa spowodowała najwięcej naszych awarii w zeszłym kwartale i co z tego powodu zmieniliśmy?
+
+01:16:35.460 --> 01:16:38.840
+Jaki jest nasz średni czas do uzyskania produktywnego pulpitu i czy rośnie, czy spada?
+
+01:16:39.040 --> 01:16:41.560
+Które modele sprzętu i witryny najczęściej ulegają awariom?
+
+01:16:41.560 --> 01:16:44.080
+Kiedy ostatnio testowaliśmy na naszym najstarszym urządzeniu?
+
+01:16:44.240 --> 01:16:46.820
+Kto czyta raport z rejestracji i co odkrył w tym tygodniu?
+
+01:16:46.900 --> 01:16:50.580
+A gdyby ten zespół stracił jutro swojego najlepszego inżyniera, co nadal byłoby zapisane?
+
+01:16:50.740 --> 01:16:52.320
+Te sześć pytań nic nie kosztuje.
+
+01:16:52.540 --> 01:16:55.280
+Odpowiedzi mówią, czy zarządzasz systemem, czy masz nadzieję.
+
+01:16:55.600 --> 01:16:56.820
+Zauważ, co je łączy.
+
+01:16:57.080 --> 01:16:58.340
+Żadne nie dotyczy funkcji.
+
+01:16:58.580 --> 01:17:01.000
+Wszystkie pytają o sekwencję i kto ją obserwuje.
+
+01:17:01.180 --> 01:17:03.700
+To jest wątek przewodni wszystkiego, co omówiliśmy.
+
+01:17:04.000 --> 01:17:09.120
+Zanim więc zakończymy, warto skompresować wszystko do jednego krótkiego modelu, który można zabrać ze sobą.
+
+01:17:09.120 --> 01:17:12.960
+Nowy model od konfigurowania urządzeń po organizowaniu sekwencji.
+
+01:17:13.120 --> 01:17:15.120
+Oto stary model przedstawiony wprost.
+
+01:17:15.300 --> 01:17:16.240
+Urządzenie to rzecz.
+
+01:17:16.600 --> 01:17:17.280
+Konfigurujesz je.
+
+01:17:17.500 --> 01:17:20.000
+Wybierasz ustawienia, przypisujesz aplikację i wdrażasz zasady.
+
+01:17:20.180 --> 01:17:22.000
+Potem masz nadzieję, że ustawienia się utrzymają.
+
+01:17:22.160 --> 01:17:24.120
+To założenie leży u podstaw większości wdrożeń.
+
+01:17:24.260 --> 01:17:26.680
+Traktuje się laptopa jak gotowy obiekt, który nadaje się raz.
+
+01:17:26.860 --> 01:17:29.460
+Jeśli coś pójdzie nie tak, modyfikuje się kształt i próbuje ponownie.
+
+01:17:29.620 --> 01:17:31.120
+Ale urządzenie nie jest dostarczane skonfigurowane.
+
+01:17:31.880 --> 01:17:33.340
+Jest dostarczane jako sekwencja.
+
+01:17:33.560 --> 01:17:37.160
+Sieć rejestracji, dołączenie do strony rejestracji, zasady aplikacji, pierwsze logowanie.
+
+01:17:37.160 --> 01:17:41.840
+Każdy krok zależy od poprzedniego i każdy ma swojego właściciela oraz swój własny sposób na niepowodzenie.
+
+01:17:42.160 --> 01:17:44.200
+Konfigurowanie urządzenia to to, co robisz na końcu.
+
+01:17:44.380 --> 01:17:45.760
+To nie jest to, czym zarządzasz.
+
+01:17:45.940 --> 01:17:48.880
+Dlatego nowy model jest prosty do powiedzenia, ale trudniejszy do zrealizowania.
+
+01:17:49.200 --> 01:17:52.360
+Zaprojektuj sekwencję, obserwuj każde ogniwo, zawłaszcz każdy wynik.
+
+01:17:52.500 --> 01:17:56.220
+Projekt oznacza, że rysujesz go, a nie w głowie na papierze, gdzie każde ogniwo ma swoją nazwę.
+
+01:17:56.360 --> 01:17:58.640
+Co musi być spełnione, zanim ten krok zostanie uruchomiony?
+
+01:17:58.820 --> 01:18:00.100
+Co przekazuje następnemu?
+
+01:18:00.280 --> 01:18:01.540
+Gdzie może czekać, a gdzie nie?
+
+01:18:01.860 --> 01:18:06.140
+Obserwacja oznacza, że każde ogniwo generuje sygnał, który możesz odczytać, a nie tylko ostatnie.
+
+01:18:06.360 --> 01:18:12.060
+Jeśli jedyne, co widzisz, to urządzenie gotowe lub urządzenie uszkodzone, tracisz cały środek, w którym kryje się odpowiedź.
+
+01:18:12.240 --> 01:18:15.840
+Własne oznacza, że obok każdego łącza znajduje się nazwa, a nie zespół, osoba.
+
+01:18:16.040 --> 01:18:18.320
+Kiedy coś się zatrzymuje, nikt nie pyta, czy ja to jest.
+
+01:18:18.500 --> 01:18:20.340
+Teraz jeden pomysł łączy sekwencję.
+
+01:18:20.540 --> 01:18:22.020
+Kontekst przy pierwszym uruchomieniu.
+
+01:18:22.200 --> 01:18:24.520
+Pomyśl o tym, co jest prawdą w pierwszej minucie życia urządzenia.
+
+01:18:24.520 --> 01:18:27.420
+Nie ma ono historii, profilu użytkownika, niczego w pamięci podręcznej.
+
+01:18:27.560 --> 01:18:29.820
+I w tej minucie najemca musi odpowiedzieć na trzy pytania.
+
+01:18:29.980 --> 01:18:31.060
+Kim jest ten użytkownik?
+
+01:18:31.240 --> 01:18:32.240
+Czym jest to urządzenie?
+
+01:18:32.440 --> 01:18:34.920
+I co musi być gotowe, zanim ta osoba będzie mogła rozpocząć pracę?
+
+01:18:35.040 --> 01:18:37.880
+Każda omówiona przez nas awaria jest brakiem odpowiedzi na jedno z tych pytań.
+
+01:18:38.060 --> 01:18:40.620
+Nieprawidłowy tak grupy oznacza, że urządzenie nigdy nie zostało poinformowane.
+
+01:18:40.720 --> 01:18:41.120
+Czym ono jest?
+
+01:18:41.300 --> 01:18:43.680
+Brak licencji oznacza, że użytkownik nigdy nie został poinformowany.
+
+01:18:43.760 --> 01:18:44.060
+Kim jest?
+
+01:18:44.220 --> 01:18:46.980
+Aplikacja, która tłumaczy, oznacza, że lista gotowych do użycia była błędna.
+
+01:18:47.200 --> 01:18:51.720
+Sekwencja istnieje po to, aby dostarczyć ten kontekst w odpowiedniej kolejności, zanim użytkownik dotknie klawiatury.
+
+01:18:51.940 --> 01:18:55.580
+Stare myślenie zaczyna się od nawigacji, menu, ustawień, długiej listy rzeczy do poprawienia.
+
+01:18:55.820 --> 01:18:57.520
+Nowe myślenie zaczyna się od kontekstu.
+
+01:18:57.700 --> 01:19:01.340
+Zdecyduj, co urządzenie musi wiedzieć przy pierwszym uruchomieniu, a następnie buduj wstecz od tego momentu.
+
+01:19:01.560 --> 01:19:02.360
+Następnie dzwoni.
+
+01:19:02.520 --> 01:19:06.760
+Poświęciliśmy czas na pierścienie aktualizacji, a następnie zobaczyliśmy tę samą logikę zastosowaną do profili i aplikacji.
+
+01:19:06.760 --> 01:19:07.480
+Oto zmiana.
+
+01:19:07.720 --> 01:19:09.520
+Małe pierścienie nie są funkcją aktualizacji.
+
+01:19:09.680 --> 01:19:11.460
+To sposób, w jaki powinna przebiegać każda zmiana.
+
+01:19:11.680 --> 01:19:13.480
+Nowy profil trafia najpierw do pierścienia testowego.
+
+01:19:13.720 --> 01:19:16.000
+Nowa aplikacja trafia do pilota, a następnie do szerszego grona.
+
+01:19:16.280 --> 01:19:18.180
+Aktualizacja funkcji przechodzi przez cztery bramy.
+
+01:19:18.380 --> 01:19:23.100
+Każdy pierścień to małe wdrożenie z własnymi dowodami, a kolejny pierścień otwiera się tylko wtedy, gdy ostatni wygląda na sprawny.
+
+01:19:23.300 --> 01:19:24.340
+Zauważ, co to robi.
+
+01:19:24.580 --> 01:19:26.980
+Zamienia flotę we własny system wczesnego ostrzegania.
+
+01:19:27.220 --> 01:19:30.660
+Awaria pojawia się na kilku urządzeniach, gdy jest jeszcze tania, zamiast na wszystkich.
+
+01:19:30.660 --> 01:19:33.880
+I to prowadzi do ostatniej części modelu sposobu postępowania z awarią.
+
+01:19:34.060 --> 01:19:35.840
+W starym modelu awaria jest wyjątkiem.
+
+01:19:36.040 --> 01:19:38.660
+Coś poszło nie tak, więc ktoś naprawia urządzenie i przechodzi dalej.
+
+01:19:38.880 --> 01:19:40.260
+Zgłoszenie zostaje zamknięte.
+
+01:19:40.460 --> 01:19:41.180
+Nic się nie uczy.
+
+01:19:41.420 --> 01:19:43.000
+W nowym modelu awaria to dane.
+
+01:19:43.260 --> 01:19:47.840
+Każda wstrzymana rejestracja wskazuje, która warstwa się zepsuła, w którym modelu, w której lokalizacji.
+
+01:19:48.100 --> 01:19:50.620
+Nazwij warstwę, dołącz logi, policz je w czasie.
+
+01:19:51.100 --> 01:19:55.720
+Wtedy awarie przestają być niespodziankami, a zaczynają być mapą miejsc, w których sekwencja jest słaba.
+
+01:19:55.720 --> 01:20:02.000
+Dlatego flota, która trochę zawodzi i starannie to rejestruje, kończy w lepszym stanie niż flota, która nie zgłasza żadnych problemów i niczego nie sprawdza.
+
+01:20:02.180 --> 01:20:06.900
+Tak więc praktyczne pytanie nie brzmi, które ustawienie zmienić, ale co zrobić dalej, zaczynając od teraz.
+
+01:20:06.900 --> 01:20:08.840
+Wniosek, co zrobić w poniedziałek.
+
+01:20:09.020 --> 01:20:10.220
+Zacznij od pustej strony.
+
+01:20:10.500 --> 01:20:16.880
+Narysuj sekwencję bieżącego łącza wdrożeniowego według łącza od skrótu sprzętowego do pierwszego logowania, a następnie umieść jedną nazwę obok każdego łącza.
+
+01:20:17.080 --> 01:20:19.600
+Jeśli łącze nie ma nazwy, właśnie znalazłeś swój pierwszy problem.
+
+01:20:19.860 --> 01:20:21.740
+Następnie spójrz wstecz na ostatni kwartał.
+
+01:20:21.740 --> 01:20:24.060
+Wybierz warstwę, która spowodowała najwięcej awarii.
+
+01:20:24.240 --> 01:20:26.140
+Tożsamość, sieć, zasady lub aplikacja.
+
+01:20:26.340 --> 01:20:28.520
+Nie naprawiaj urządzenia, popraw model, który za nim stoi.
+
+01:20:28.740 --> 01:20:31.360
+Założenie, które pozwoliło, aby ta awaria zdarzała się wielokrotnie.
+
+01:20:31.520 --> 01:20:35.480
+A jeśli to zmieni twój sposób myślenia o wdrożeniach Intune i autopilocie, zostaw recenzję tego podcastu.
+
+01:20:35.640 --> 01:20:38.300
+Pomoże on większej liczbie zespołów zajmujących się punktami końcowymi go znaleźć.
+
+01:20:38.460 --> 01:20:45.460
+Następnie skontaktuj się ze mną, Mirko Petersem, na LinkedIn i powiedz mi, który temat należy omówić jako następny, ponieważ pilot zawsze pracuje, a flota zawsze mówi prawdę.
+
+01:20:45.460 --> 01:21:15.440
+Dziękuje za oglądanie.
