@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>In most organizations, the real delay in a business process isn't the work itself. It's the gap between one team finishing a task and the next team finding out about it. An order gets confirmed, a payment is posted, an approval is completed, and then someone has to check a screen, send an email, or ask whether it has happened yet.</p>\n<p>Business events in Dynamics 365 close that gap. Think of them as Dynamics 365 raising its hand the moment a piece of work is done. This article explains what triggers a business event, what the message contains, where it can be sent, and how other teams and systems can act on it.</p>\n\n<h2>Why Business Events Exist: Replacing Polling with Event-Driven Work</h2>\n<p>Picture a warehouse system that is waiting for confirmed purchase orders. Without business events, that system may keep asking Dynamics 365 whether there is anything new. A few minutes later it asks again, and then again all day long. This pattern is called polling.</p>\n<p>Polling isn't always wrong. Sometimes a system has no other way to detect changes. But it creates a lot of pointless conversation when nothing has happened. Background batch processes run to perform the check, and someone has to set them up, monitor them, and investigate when they stop working. Meanwhile, the warehouse may wait for the next scheduled check even though the order was confirmed moments ago. It's like phoning a shop every five minutes to ask whether the delivery has arrived, when most calls end with the same answer: not yet.</p>\n<p>Business events follow a different pattern. Instead of an external system constantly asking, Dynamics 365 sends a message when the business action actually takes place:</p>\n<ul>\n<li>An order is confirmed, so a message is sent.</li>\n<li>A workflow approval is completed, so a message is sent.</li>\n<li>A payment is posted, so a message is sent.</li>\n</ul>\n<p>This is event-driven work in plain terms. The event is the completed business action, and it acts as a signal telling another system or process that it can now do its part.</p>\n\n<h2>What a Business Event Is (and What It Is Not)</h2>\n<p>A business event is a structured message that tells another system a business action has been completed. The phrase \"completed business action\" matters because it keeps the meaning focused. The message doesn't try to describe your entire purchasing, finance, or production process. It reports one specific moment within it: a workflow approval finishes, a purchase order is confirmed, an invoice is posted, or a production order changes status.</p>\n<p>A delivery note is a good comparison. It doesn't send the full contents of the warehouse. It says which delivery arrived and when, with just enough detail for the right person or system to find the related records.</p>\n<h3>Not a data export tool</h3>\n<p>Business events don't move all your Dynamics 365 data into another system. They don't replace a full data export and aren't meant for sending large volumes of information. If another system needs a complete copy of thousands of orders, large files, or an entire customer list, you need a different kind of integration. A business event is a small, timely message that lets the next process start immediately.</p>\n<h3>Not a user notification</h3>\n<p>A business event is also different from an ordinary notification in Dynamics 365. A user notification is meant for a person working in the application, for example to tell them a task needs attention or that a workflow item has landed in their queue.</p>\n<p>A business event speaks outward. Its audience is an external service, another application, or an automated process. This changes the question you ask. Instead of \"How do I remind someone to check this?\", you can ask \"What should happen automatically when this business action is complete?\" A confirmed order might tell the warehouse to prepare for goods receipt. An approved request might create a task in another system. A posted payment might notify a customer service team without anyone copying details into an email. Human work doesn't vanish, but the repeated checking, chasing, and manual handoffs can.</p>\n\n<h2>Finding Business Events in the Catalog and Activating Them</h2>\n<p>You start in the business events catalog, found under System administration, then Setup, then Business events. The catalog lists the business events available in your finance and operations environment, along with a description and the fields each event can send. You can filter by category, event ID, or name. Workflow events sit in the Workflow category, while events from other parts of Dynamics 365 are stored under their related module.</p>\n<p>A practical approach: when someone asks, \"Can we send a message when this happens?\", start with the business action and then search the catalog for it.</p>\n<h3>Events are inactive by default</h3>\n<p>An event appearing in the catalog doesn't mean Dynamics 365 immediately starts sending it. Events are inactive by default, which keeps you in control. You select the event and activate it for the companies it belongs to. In Dynamics 365 Finance and Operations, a legal entity is typically a company in your environment. Your UK company might need an event for confirmed purchase orders while your US company follows a different process. You can activate the event for selected legal entities, or for all of them if every company follows the same process.</p>\n\n<h2>The Payload: What a Business Event Message Contains</h2>\n<p>Once an event is activated, Dynamics 365 can prepare a message each time that business action occurs in the chosen company or companies. This message is called the payload. Think of an envelope with a form inside: the envelope travels to the receiving system, and the form contains named fields that system can read.</p>\n<p>Dynamics 365 sends this information in JSON (JavaScript Object Notation). You don't need to write JSON by hand to understand the concept. JSON labels each piece of information so another application can tell one value from another. A message can include the event name, the legal entity, a time, an order reference, and a control number that helps the receiving app detect duplicate delivery.</p>\n<p>The exact fields depend on the event, which is why you can download a JSON schema from the catalog. A schema is the agreed format that tells a connected app which fields can arrive and how the message is built. A Power Automate flow, a custom app, or an Azure-based process can use the schema to read the incoming message properly instead of hoping an order number or approval ID shows up where expected. The event supplies the fact, and the payload supplies the details needed to process that fact.</p>\n\n<h2>Choosing an Endpoint: Power Automate, Azure Messaging, or HTTPS</h2>\n<p>A message is only useful if it reaches the right place. An endpoint is the delivery address for a business event, much like a shipping label telling a courier which door a package goes to. The package carries the same order number and event details, but the door changes depending on who needs to act.</p>\n<h3>Power Automate for people and Microsoft tools</h3>\n<p>For many teams, Power Automate is the easiest first door. It connects Dynamics 365 to tools already in use, such as Outlook, Teams, SharePoint, and approval requests. When a purchase order is confirmed and the purchasing lead needs to know right away, a flow can receive the business event and post a message in a Teams channel, send an email, create a task, or start an approval. A workflow event from Dynamics 365 can trigger an approval card to a manager, who replies through Teams or email so the process continues without anyone hunting through Dynamics 365 menus.</p>\n<h3>Azure messaging for system-to-system delivery</h3>\n<p>Some connections need a stronger delivery path because they link business systems rather than people. Azure Service Bus offers queues and topics. A queue works like a single line: Dynamics 365 places a message in it, and the receiving application picks it up when ready. That helps when a warehouse system or supplier portal needs time to process each message without losing any. A topic lets one incoming message reach more than one interested receiver. One system can watch purchasing events while another listens for finance events, and each receives only the messages it needs.</p>\n<p>Azure Event Grid helps distribute event notifications to services that react to them, and it can route events based on filters, such as a specific legal entity or business event type. Azure Event Hubs handles large volumes of incoming event data for services that need to read a stream of messages. You don't need it for a Teams alert. You choose it only when the volume and speed of messages call for a service built for that kind of traffic.</p>\n<h3>HTTPS for custom applications</h3>\n<p>An HTTPS endpoint lets a custom application receive a message directly over the web. If your company has its own supplier portal, warehouse app, or internal service, developers can build an address that accepts the business event message. This route offers flexibility to developers, but it also means that application must be available whenever Dynamics 365 sends.</p>\n<h3>One event, several endpoints</h3>\n<p>A business event isn't limited to one door. A confirmed purchase order can send a Teams notification through Power Automate and, at the same time, a message through Azure Service Bus to a warehouse system. By default, Dynamics 365 allows up to 10 endpoints to subscribe to the same business event within a legal entity.</p>\n\n<h2>A Real-World Example: From Confirmed Purchase Order to Automated Action</h2>\n<p>Imagine a purchasing team finishes reviewing a purchase order: supplier, quantities, prices, delivery. When everything is in order, someone confirms it in Dynamics 365 Finance and Operations. That confirmation turns the order from a draft into something the business can act on. The warehouse needs to plan space, and the supplier portal should show the new order.</p>\n<p>Before business events, the handoff looked like this: a buyer confirms the order and emails the warehouse, perhaps copying the supplier or forgetting to because the day was too busy. The warehouse team checks Dynamics 365 later or waits for a scheduled job to find the order. Nothing changes about the order itself, only how long it takes others to learn of it.</p>\n<p>With a business event enabled for purchase order confirmation, Dynamics 365 notices the completed confirmation and creates a message for the endpoints connected to that event. The buyer isn't asked to write a note. They confirm the order as usual, and in the background Dynamics 365 sends the message to the destinations you configured.</p>\n<p>One destination could be Power Automate, where the flow receives the event, reads the details, and posts a Teams alert in the warehouse channel saying the order has been confirmed. The same flow could instead start an approval task if the order exceeds an internal spending threshold and finance needs to review it. Dynamics 365 reported the confirmation, and Power Automate chose the follow-up human action. Those are separate jobs, which makes the process easier to understand.</p>\n<p>Another destination could be an Azure messaging endpoint feeding a supplier portal or a warehouse system outside Dynamics 365. That system doesn't need a Teams message. It needs a reliable system message it can process at its own pace. It reads the notification, finds the purchase order, and carries out its own next step, such as showing the order in the portal or creating a goods receipt task.</p>\n<p>Dynamics 365 doesn't dictate those rules. It simply announces a fact: this order was confirmed. The message carries enough detail for the receiving system to identify the right record, such as the order reference, the legal entity, the event type, the time, and a control number. It doesn't contain the whole purchasing process. If the warehouse system needs more information, it can retrieve it using the order reference through its own connection. A short message starts the handoff, and the receiving system owns its response.</p>\n\n<h2>Activation, Reliability, and Security: What to Know Before You Build</h2>\n<h3>Activate with purpose</h3>\n<p>Don't treat the catalog as a list of things to switch on. Choose events tied to a real business need, one someone can explain in a single clear sentence. If a production order changes, production needs to know. If a report is ready, managers need a message. If nobody can name the person or system that will react to an event, leave it inactive. That spares you noise that gets ignored later.</p>\n<p>Think about legal entities too. Separate companies often follow different rules. One may send confirmed orders to an external warehouse while another handles goods receipt inside Dynamics 365. Activate the event only for the company that needs the external handoff, unless every company follows the same process.</p>\n<h3>Test before you build</h3>\n<p>Set up the destination and test the message before building a large receiving process around it. Activate a suitable event, connect the endpoint, trigger a real test action, and confirm the receiving service gets the expected message. Only then build the Power Automate steps, custom app logic, or broader Azure process that responds to it. You want proof the message arrives before you rely on it.</p>\n<h3>Reliability</h3>\n<p>Messages can fail for ordinary reasons: a service goes offline, a permission is missing, or the receiving app rejects a message because it doesn't understand a field. Dynamics 365 doesn't give up after one failed attempt. By default it tries three times to send the business event, waiting one second between attempts. That can resolve a transient network issue without anyone stepping in.</p>\n<p>Retries don't solve everything. For an HTTPS endpoint, Dynamics 365 waits up to 10 seconds by default for the receiving service to respond. If your custom app takes longer, the call can time out even if the work eventually finishes. The receiving app should accept the message quickly and handle longer tasks after responding.</p>\n<p>If all delivery attempts fail, treat the failure as useful information. Check the availability of the endpoint, its permissions, and whether the receiver accepts the message format and processes the payload correctly. Dynamics 365 stores failures in its logs, and you can resend a failed event once the problem is fixed. You can also download the payload to inspect what the receiver should have received.</p>\n<h3>Security</h3>\n<p>Role-based security for business events exists but is disabled by default. Once you enable and configure it, you control who can view the catalog, activate events, manage endpoints, and subscribe through services such as Power Automate. Not everyone who uses Dynamics 365 should be able to control where business messages go. For custom HTTPS connections, sensitive details are stored in a key vault, so endpoint secrets don't sit openly in a setup field.</p>\n\n<h2>Common Mistakes: Choosing the Right First Use Case</h2>\n<p>Start with a handoff that someone repeats every day: a person confirms work and then sends an email, a manager keeps checking whether a report is ready, or a production update sits in Dynamics 365 while shop-floor staff wait for someone to pass it on. That gap between systems is exactly where the delay lives, and it's where business events make sense. Approval notifications, production updates, report-ready alerts, and even a credit check that requires intervention fit this pattern.</p>\n<p>The most common mistake is activating an event simply because it appears in the catalog. Begin with what people actually need, and ask three simple questions:</p>\n<ol>\n<li>What happened?</li>\n<li>Who needs to know?</li>\n<li>What action should they take?</li>\n</ol>\n<p>If the answers are clear, begin with Power Automate. Build a small proof of concept, such as a Teams alert or an approval request, and let the people doing the work test whether it actually helps. Keep the first version narrow. Once another business system needs to pick up the message and react on its own, Azure messaging is the better choice, especially when a warehouse system, supplier portal, or internal app needs a reliable handoff without a person in between.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use business events to replace polling and manual follow-up with a message sent at the moment a business action completes.</li>\n<li>Remember what an event is: a short, structured announcement of a completed action, not a data export and not a command.</li>\n<li>Browse the catalog under System administration, Setup, Business events, and download the JSON schema to understand each payload.</li>\n<li>Events are inactive by default; activate only those with a clear business need and only for the legal entities that require them.</li>\n<li>Use Power Automate when people need an alert or approval, Azure messaging when a business system needs reliable processing, and HTTPS when a custom app must receive the message directly.</li>\n<li>Test with a real action before building the full receiving process.</li>\n<li>Have receiving apps respond quickly, and use the logs, resend option, and downloadable payload to troubleshoot failures.</li>\n<li>Consider enabling role-based security so only the right people manage events and endpoints.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Business events turn completed Dynamics 365 actions into messages that people and connected systems can react to the moment the work changes. They don't replace your processes; they let those processes talk to each other. Start with one repeated handoff, prove the message arrives, and let each receiving team or system own its own response.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Dynamics 365 Business Events at a Glance",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Pick a handoff",
+     "text": "Start with a repeated handoff and ask: what happened, who needs to know, what action follows?"
+    },
+    {
+     "kopf": "Find the event",
+     "text": "Search the business events catalog by category, event ID, or name; download the JSON schema."
+    },
+    {
+     "kopf": "Activate it",
+     "text": "Events are inactive by default; activate them only for the legal entities that need them."
+    },
+    {
+     "kopf": "Choose an endpoint",
+     "text": "Power Automate for people, Azure messaging for systems, HTTPS for custom apps."
+    },
+    {
+     "kopf": "Test the message",
+     "text": "Trigger a real action and confirm the receiver gets the expected payload before building further."
+    },
+    {
+     "kopf": "Monitor and secure",
+     "text": "Use logs and resend for failures; enable role-based security to control who manages events."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is a business event in Dynamics 365?",
+    "a": "A business event is a structured message Dynamics 365 sends to another system when a specific business action is completed, such as a confirmed purchase order, a posted payment, or a finished workflow approval. It replaces polling by announcing the fact immediately."
+   },
+   {
+    "q": "How are business events different from polling and user notifications?",
+    "a": "Polling means an external system repeatedly asks Dynamics 365 whether anything changed. Business events push a message the moment the action completes. Unlike user notifications, which alert people in the application, business events target external services, applications, or automated processes."
+   },
+   {
+    "q": "Where can Dynamics 365 business events be sent?",
+    "a": "Business events can go to Power Automate for Teams, Outlook, or approval flows; to Azure messaging services such as Service Bus, Event Grid, or Event Hubs for system-to-system delivery; or to a custom HTTPS endpoint. By default, up to 10 endpoints can subscribe to one event per legal entity."
+   },
+   {
+    "q": "How do I activate a business event in Dynamics 365 Finance and Operations?",
+    "a": "Open the business events catalog under System administration, Setup, Business events, and find the event by category, ID, or name. Events are inactive by default, so you select the event and activate it for specific legal entities or all of them."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Polling vs. Business Events",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Polling",
+     "punkte": [
+      "External system keeps asking Dynamics 365 whether anything is new",
+      "Most checks end with the same answer: not yet",
+      "Needs background batch processes that must be set up and monitored",
+      "Receiver may wait for the next scheduled check despite a confirmed order"
+     ]
+    },
+    "rechts": {
+     "titel": "Business Events",
+     "punkte": [
+      "Dynamics 365 sends a message when the business action actually happens",
+      "Signal is the completed action, such as a confirmed order",
+      "Receiving system can start its part immediately",
+      "No repeated checking, chasing, or manual handoffs"
+     ]
+    }
+   },
+   {
+    "titel": "Business Events at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Inactive",
+      "text": "Events are inactive by default and must be activated per legal entity."
+     },
+     {
+      "wert": "JSON",
+      "text": "The payload is sent as JSON, with a downloadable schema in the catalog."
+     },
+     {
+      "wert": "10",
+      "text": "Default maximum number of endpoints subscribed to one event within a legal entity."
+     },
+     {
+      "wert": "3 attempts",
+      "text": "Dynamics 365 retries sending three times, waiting one second between attempts."
+     },
+     {
+      "wert": "10 seconds",
+      "text": "Default wait for an HTTPS endpoint to respond before the call times out."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the main problem with the polling pattern described in the article?",
+    "opts": [
+     "It creates many pointless checks and delays when nothing has actually changed.",
+     "It sends too much data to external systems at once.",
+     "It only works with Power Automate and no other tools.",
+     "It permanently deletes records after every scheduled check."
+    ],
+    "a": 0,
+    "why": "Polling repeatedly asks whether anything is new, requiring batch jobs and monitoring, while the receiving system may still wait for the next scheduled check."
+   },
+   {
+    "q": "What is the default status of a business event after it appears in the catalog?",
+    "opts": [
+     "Active for every legal entity automatically",
+     "Inactive until you activate it for chosen companies",
+     "Active only for the Workflow category",
+     "Inactive until a developer writes a custom schema"
+    ],
+    "a": 1,
+    "why": "Events are inactive by default, which keeps you in control. You activate them for selected legal entities or for all companies."
+   },
+   {
+    "q": "What is the purpose of the JSON schema you can download from the catalog?",
+    "opts": [
+     "It encrypts the message before delivery to an endpoint.",
+     "It lists which users may activate each business event.",
+     "It tells connected apps which fields can arrive and how the message is built.",
+     "It increases the number of endpoints allowed per event."
+    ],
+    "a": 2,
+    "why": "The schema is the agreed format that lets a flow, custom app, or Azure process read incoming payloads properly instead of guessing field locations."
+   },
+   {
+    "q": "By default, how does Dynamics 365 handle a failed business event delivery?",
+    "opts": [
+     "It gives up immediately and deletes the message.",
+     "It retries indefinitely until the receiving service responds.",
+     "It tries ten times, waiting ten seconds between attempts.",
+     "It tries three times, waiting one second between attempts."
+    ],
+    "a": 3,
+    "why": "By default, Dynamics 365 tries three times to send the event with one second between attempts, which can resolve transient network issues."
+   }
+  ],
+  "h": "82d54fab32ebb988"
+ }
+}

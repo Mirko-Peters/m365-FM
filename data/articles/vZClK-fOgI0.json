@@ -1,0 +1,145 @@
+{
+ "en": {
+  "html": "<h2>How LINQ to SQL Works in EF Core: The Query Pipeline Explained</h2>\n<p>Have you ever written a LINQ query that worked perfectly in C#, only to look at the generated SQL and wonder how on earth it got there? Entity Framework Core can feel like a black box, but the truth is closer to architecture than magic.</p>\n<p>EF Core processes every query through a layered pipeline: capture, translation, gatekeeping, caching, null handling, SQL generation and materialization. This article walks through each stage so you can predict what your queries will do and diagnose them when they misbehave.</p>\n\n<h2>From LINQ to Expression Trees: How EF Core Captures Your Query</h2>\n<p>When you write a LINQ query, your code does not magically speak SQL. LINQ is just C#. It knows nothing about databases or tables. When you add <strong>Where</strong> or <strong>Select</strong>, you are calling methods in C#, not issuing commands to a database.</p>\n<p>EF Core's job is to capture those calls in a form it can analyze before deciding how to translate or execute them. That capture happens through <strong>expression trees</strong>. Instead of hitting the database immediately, EF Core records your query as a structure of objects, each describing one part of it.</p>\n<h3>Structure before meaning</h3>\n<p>A Where clause does not filter rows at this point. It becomes a node in the tree that says: here is a method call, here is the property being compared, and here is the constant value. Nothing has been executed yet. Think of it like breaking a sentence into subject and verb before attempting a translation: joins, filters, projections and orderings all become nodes.</p>\n<p>A condition such as a customer's city equalling \"Paris\" becomes a branch with a left and a right side, one pointing to the City property and the other to the constant string. By walking this tree, EF Core can work out which parts of your query can be mapped to SQL and which cannot.</p>\n<h3>Why this matters in practice</h3>\n<p>These trees are not abstract concepts. They are real objects in memory, and each node represents a method call, a property or a constant value that EF Core can inspect and categorize. Internally, EF Core treats the tree as a model and decides which constructs can be sent to SQL and which must be handled in memory.</p>\n<p>This explains why some queries behave one way in LINQ to Objects and fail in EF Core. If you drop a custom helper function into a lambda filter, LINQ to Objects simply runs it. With EF Core, the expression tree now contains a node referencing your custom method, and EF Core has no SQL equivalent for it.</p>\n\n<h2>The Query Provider: EF Core's Gatekeeper</h2>\n<p>Not every query you write in C# is destined to become SQL. In the middle of the pipeline sits a checkpoint implemented by EF Core's query provider component. It evaluates whether the nodes of the expression tree can be mapped to SQL or must be processed in memory.</p>\n<p>Think of the provider as a bouncer at a club: anyone can join the line, but only queries dressed in SQL-compatible patterns get in. The rest are turned away or redirected to client-side processing. This is not arbitrary pickiness. LINQ can express far more than relational databases will ever understand, so EF Core walks the tree and asks of every node whether SQL can handle it.</p>\n<h3>Pattern matching, not magic</h3>\n<p>The provider does not invent SQL on the fly. It compares the expression tree against a library of translation patterns it understands. Recognized shapes are mapped to SQL templates; unrecognized ones are deferred to client-side execution or rejected. The decision is deterministic: either a given pattern has a known, valid SQL output or it does not.</p>\n<p>Support is uneven. Constructs like <strong>Select</strong> and <strong>OrderBy</strong> usually translate without trouble. Others are harder. <strong>GroupBy</strong>, for example, can be more difficult to translate and, depending on the provider and scenario, may fail outright or produce SQL that is not very efficient. The exact behavior depends on the provider's translation rules.</p>\n<h3>Client-side evaluation and its hidden cost</h3>\n<p>If part of a query cannot be translated, EF Core may still evaluate it in memory after fetching the data. That sounds convenient: SQL delivers the data, .NET handles the rest. But the cost can be immense when the database hands over thousands or even millions of rows that .NET then filters. A query that looked harmless against a small local test database can stall badly in production as data volumes grow.</p>\n<p>This is also why runtime errors sometimes appear immediately instead of confusing results appearing later. In many cases, getting an error is safer than letting EF Core quietly do something inefficient.</p>\n\n<h2>Query Caching in EF Core: The Hidden Performance Engine</h2>\n<p>Every LINQ query starts life as an expression tree that must be analyzed, validated and prepared for SQL translation. That work is costly. If EF Core had to repeat it from scratch on every execution, even simple queries would drag once they run frequently.</p>\n<p>Imagine the same query executing thousands of times per second in a production app. Without caching, EF Core would run a full analysis and translation on every call. The database would not necessarily be the problem; your CPU usage would climb just from repeating the preparation work. Caching is therefore not an optional optimization but the foundation that makes EF Core practical.</p>\n<h3>How the cache helps</h3>\n<p>EF Core uses caching to recognize when a query shape it has already processed shows up again. Instead of re-analyzing the tree node by node, it reuses the earlier work. If you filter by a customer ID, the first execution takes longer because EF Core must figure out how to map that filter to SQL. Later executions with different parameter values are fast because the heavy lifting is already stored. The first run builds the plan; later runs reuse it.</p>\n<p>The details of how the cache is structured vary by EF Core version and provider, but the principle is consistent. If the model changes, for instance when you add a property to an entity, the cached items are no longer valid, which prevents mismatched SQL from ever being reused. Implementation details such as multiple cache layers or eviction rules are tied to version and configuration and should be checked in the official EF Core documentation.</p>\n<h3>When caching becomes a liability</h3>\n<p>Caching is not free. Every cache entry occupies memory, and applications that generate a high number of unique query shapes can see memory usage grow. If you rely heavily on dynamically built queries, string-built predicates, projections generated at runtime, or code that produces slightly different shapes on each call, you create many entries that are never reused. In that case the cache becomes a burden instead of a benefit.</p>\n<p>The practical lesson: consistent query shapes make the best use of caching and avoid wasted memory. If you see memory pressure while database load looks normal, consider whether a large number of cached query shapes might be a quiet contributing factor. Tuning query patterns can matter as much as tuning the database.</p>\n\n<h2>Null Semantics: When \"Nothing\" Means Two Different Things</h2>\n<p>In everyday C#, null is a simple concept: a missing object reference, an unassigned string, a property that was never set. SQL works differently. It treats null more like an unknown value, which changes how comparisons behave. Writing a comparison of a column to null in SQL does not behave like a null test in C#; it requires special handling.</p>\n<p>Consider a query for customers whose name equals null. Run in memory against a list of customer objects, it reliably returns those whose name is actually null. Translate the same logic naively into SQL as \"name equals null\" and, in practice, no rows would come back at all. The correct SQL form is \"name IS NULL\".</p>\n<h3>How EF Core bridges the gap</h3>\n<p>To reduce this risk, EF Core does not simply pass your null comparisons through. It applies rules to align LINQ and SQL behavior. Equality checks are typically adapted into proper null-aware conditions, and for more complex predicates the pipeline often applies compensating transformations so database results stay in sync with .NET runtime logic. The exact internals depend on version and provider, but the guiding principle is consistent: preserve developer expectations by normalizing null logic.</p>\n<p>That alignment has a price. Compensating transformations can make SQL longer and more complex than what you wrote. EF Core prioritizes correctness over simplicity, sometimes at the expense of efficiency. If a generated query contains extra conditions that do not match your LINQ statement, this is usually why.</p>\n<h3>The real danger</h3>\n<p>The real danger is assuming that harmless-looking null checks behave the same in both worlds. They do not, and the result can be bugs that only appear with production data rather than in a tidy test dataset. A filter you assumed excluded nulls may turn out to be missing certain records in mysterious ways. Validate the generated SQL against realistic data volumes and patterns.</p>\n\n<h2>SQL Generation and Materialization: From Rows Back to Objects</h2>\n<p>The final phase is where all the preparation pays off or falls apart. EF Core must turn the validated intent into a SQL command your database understands, then reshape flat results into rich objects your code can use. Two moving parts handle this: the SQL generator and the materializer. They solve opposite problems but depend on each other.</p>\n<h3>Provider-aware SQL generation</h3>\n<p>SQL generation is provider-aware. The framework does not hard-code every syntax detail; providers supply the logic for your database. That means the same query may render slightly different SQL in different environments, with different bracket styles in SQL Server, different identifier quoting in PostgreSQL, or different type conversions elsewhere. Such variations determine whether the query is actually valid for the target database, so check the EF Core documentation for your specific version and provider.</p>\n<h3>Materialization</h3>\n<p>The database returns only rows and columns. You expect entities with navigation properties, typed values and intact relationships. If you query an order with its order lines, you do not want to stitch together half a dozen partial rows by hand. You expect an order object with a populated collection of order lines. That is materialization in action: EF Core reconstructs a full object graph from sets of rows.</p>\n<p>It must also match database column types to .NET types, apply conversions where needed and fix up foreign keys so relationships point to real objects. Projections add another layer: a query that requests a DTO or an anonymous type must be assembled directly from the result set without ever creating a full entity. Features such as shadow properties or lazy loading hooks also play a role here, but they vary by EF Core version and provider, so verify them in the documentation for your target environment.</p>\n\n<h2>Common Pitfalls with LINQ and EF Core</h2>\n<ul>\n<li><strong>Untranslatable constructs:</strong> custom helper methods inside lambda filters have no SQL equivalent and lead to errors, warnings or silent fallbacks to client-side evaluation.</li>\n<li><strong>Client-side evaluation at scale:</strong> a query that looks fine against a few hundred local rows may pull tens of thousands of records in production and filter them on the application server.</li>\n<li><strong>Dynamic query shapes:</strong> many unique shapes fill the cache with entries that are never reused and inflate memory usage.</li>\n<li><strong>Naive null comparisons:</strong> assuming null checks behave identically in C# and SQL can cause silently missing records that only show up with real data.</li>\n<li><strong>Duplicate or missing navigation values:</strong> these often trace back to how joins were shaped and how results were materialized; revisit the query structure, especially Include or projection choices.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Remember that LINQ is captured as an expression tree first; nothing runs until EF Core has analyzed that structure.</li>\n<li>Test queries against real or representative data volumes, not just small local datasets.</li>\n<li>Treat sudden performance drops under load as a hint that part of your logic moved to client-side evaluation.</li>\n<li>Keep query shapes consistent for hot paths so the cache can reuse earlier work.</li>\n<li>If memory grows while database load looks normal, check how many unique query shapes your application generates.</li>\n<li>Inspect the generated SQL whenever your query depends on null comparisons.</li>\n<li>If a null-related query looks oddly long or slow, check for compensating rewrites before assuming a bug.</li>\n<li>Consult the official EF Core documentation for version- and provider-specific behavior.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>EF Core is not magic but a well-defined pipeline: your LINQ becomes an expression tree, the query provider decides what can become SQL, caching reuses earlier work, null semantics are reconciled between two systems, and finally SQL generation and materialization turn rows back into .NET objects. Once you understand these stages, surprising behavior, from untranslatable queries to odd SQL and memory growth, becomes far easier to predict and fix.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "How a LINQ Query Travels Through EF Core",
+   "typ": "prozess",
+   "punkte": [
+    {
+     "kopf": "LINQ becomes expression tree",
+     "text": "EF Core records your query as a tree of objects without executing anything.",
+     "art": "start"
+    },
+    {
+     "kopf": "Provider checks translatability",
+     "text": "The query provider matches tree nodes against known SQL translation patterns.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Translatable to SQL?",
+     "text": "Unrecognized parts are rejected or evaluated client-side in memory, which can be costly.",
+     "art": "entscheidung"
+    },
+    {
+     "kopf": "Cache and null handling",
+     "text": "Query shapes are cached for reuse; null comparisons are adapted to SQL semantics.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "SQL generation",
+     "text": "A provider-specific SQL command is produced for your database dialect.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Materialization",
+     "text": "Returned rows are rebuilt into entities, navigation properties and projections.",
+     "art": "ende"
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "How does EF Core turn a LINQ query into SQL?",
+    "a": "EF Core captures your LINQ query as an expression tree, a structure of objects describing each method call, property and constant. The query provider then checks which nodes can be mapped to SQL, after which the SQL generator builds provider-specific commands and the materializer rebuilds objects from the returned rows."
+   },
+   {
+    "q": "Why does my LINQ query work in LINQ to Objects but fail in EF Core?",
+    "a": "In LINQ to Objects, custom helper methods inside a lambda simply run in memory. In EF Core, the expression tree contains a node referencing your method, and EF Core has no SQL equivalent for it, so it throws an error or falls back to client-side evaluation."
+   },
+   {
+    "q": "What is client-side evaluation in EF Core and why is it risky?",
+    "a": "When part of a query cannot be translated to SQL, EF Core may fetch the data and evaluate that part in memory. This is risky because the database may return thousands or millions of rows for .NET to filter, causing queries that seem fine on small test data to stall in production."
+   },
+   {
+    "q": "How does EF Core handle null comparisons differently from C#?",
+    "a": "SQL treats null as an unknown value, so a naive \"name equals null\" comparison returns no rows; the correct form is \"IS NULL\". EF Core adapts equality checks and applies compensating transformations to match C# behavior, which can make the generated SQL longer and more complex."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Null Semantics: C# vs. SQL",
+    "typ": "vergleich",
+    "links": {
+     "titel": "C# / LINQ to Objects",
+     "punkte": [
+      "Null is a simple missing object reference",
+      "Comparing a name to null returns actual null entries",
+      "Behavior is predictable in memory",
+      "Unassigned strings and unset properties count as null"
+     ]
+    },
+    "rechts": {
+     "titel": "SQL",
+     "punkte": [
+      "Null behaves like an unknown value",
+      "Naive \"name equals null\" returns no rows at all",
+      "Correct form requires \"name IS NULL\"",
+      "EF Core adds compensating conditions, making SQL longer"
+     ]
+    }
+   },
+   {
+    "titel": "Common EF Core Query Pitfalls",
+    "typ": "checkliste",
+    "punkte": [
+     "Avoid custom helper methods inside lambda filters; they have no SQL equivalent",
+     "Test against realistic data volumes, not small local datasets",
+     "Watch for client-side evaluation pulling thousands of rows into memory",
+     "Keep query shapes consistent on hot paths so the cache can reuse work",
+     "Inspect generated SQL whenever queries depend on null comparisons",
+     "Revisit Include and projection choices when navigation values are duplicated or missing",
+     "Check how many unique query shapes exist if memory grows while database load looks normal"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does EF Core create when it captures your LINQ query before any translation or execution?",
+    "opts": [
+     "A cached SQL string ready to be sent to the database",
+     "An expression tree describing each part of the query",
+     "A temporary in-memory copy of the database tables",
+     "A compiled delegate that runs the filter in C#"
+    ],
+    "a": 1,
+    "why": "EF Core records method calls, properties and constants as nodes in an expression tree, which it then analyzes before translating or executing anything."
+   },
+   {
+    "q": "Why can a custom helper method inside a Where lambda cause problems in EF Core?",
+    "opts": [
+     "EF Core forbids lambdas that contain more than one method call",
+     "Custom methods always force the entire table to be cached",
+     "The expression tree contains a node with no SQL equivalent",
+     "Custom methods cannot be used outside of LINQ to Objects at all"
+    ],
+    "a": 2,
+    "why": "LINQ to Objects simply runs the method, but EF Core's tree contains a node for it that has no SQL translation, causing errors or client-side evaluation."
+   },
+   {
+    "q": "Which situation is most likely to make EF Core's query cache a memory liability?",
+    "opts": [
+     "Running the same query with different parameter values",
+     "Adding a property to an entity in the model",
+     "Filtering by a customer ID on every request",
+     "Generating many slightly different query shapes at runtime"
+    ],
+    "a": 3,
+    "why": "Dynamically built queries create many unique shapes that are never reused, filling the cache with entries and inflating memory usage."
+   },
+   {
+    "q": "Why does EF Core adapt null comparisons instead of translating 'name equals null' directly?",
+    "opts": [
+     "SQL treats null as unknown, so a naive equality comparison returns no rows",
+     "SQL does not support null values in string columns",
+     "C# null checks are always slower than SQL null checks",
+     "The database provider rejects any query containing the null keyword"
+    ],
+    "a": 0,
+    "why": "In SQL, null means unknown, so equality with null yields nothing. EF Core rewrites such checks, for example to IS NULL, to match C# expectations."
+   }
+  ],
+  "h": "7494aed54c59a6a0"
+ }
+}

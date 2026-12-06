@@ -1,0 +1,158 @@
+{
+ "en": {
+  "html": "<p>Most software finds out about changes the slow way: it asks, again and again, whether anything new has happened. Azure Event Grid turns that pattern around. It is the part of Azure that tells your applications what has already happened: a file lands in storage, a device connects, an order comes in. Instead of your code constantly asking, Event Grid simply delivers the message.</p>\n<p>Many people get stuck on Event Grid because Event Grid, Service Bus and Event Hubs all sound alike. This guide explains Azure Event Grid in plain terms, covers the vocabulary you need, and shows where it fits compared with the other two services.</p>\n\n<h2>Why Event-Driven Design Beats Polling</h2>\n<p>Think about how most software checks for changes. A service wakes up every minute, queries a database, finds nothing new and goes back to sleep. That works, but you pay for every one of those empty checks, and your app always lags a little behind reality.</p>\n<p>Event-driven design reverses the logic. Instead of asking whether something has changed, your app is notified at the moment it happens. You stop watching the door and start listening for a knock. In a busy system the difference shows up quickly: polling every minute across a dozen services adds up, with each check costing money and time while the change you actually care about waits for the next cycle.</p>\n\n<h2>What Counts as an Event?</h2>\n<p>An event is the smallest unit of information that fully describes something that happened in a system. Each event carries a few basics: where it came from, when it happened, a unique ID, and the details that matter for that specific occurrence.</p>\n<p>In Azure, that could be a file landing in a storage account (essentially a place in the cloud for your files), a device connecting to IoT Hub, or an order arriving in a custom-built app. The event itself is small, perhaps just a few lines of text, but it contains enough to tell your code that something just changed.</p>\n<p>One detail is worth remembering: an event does no work. It delivers news. Somewhere else, a piece of code reads that message and decides what to do next. This separation is what lets event-driven systems grow, because the component that reports a change and the component that reacts to it never have to be the same piece of software.</p>\n\n<h2>What Azure Event Grid Actually Is</h2>\n<p>Azure Event Grid captures events and routes them to where they are needed. It is a fully managed publish-subscribe message distribution service built by Microsoft for event-driven applications. \"Fully managed\" means you don't run any servers for it. You create a few resources, and Azure keeps the service running and scaling in the background.</p>\n<p>A post office is a useful picture. Publishers hand in messages, Event Grid sorts them, and subscribers receive exactly the items they signed up for. Nobody needs to know anyone else's address, because the sorting office handles the handover.</p>\n<p>Events enter through two doors:</p>\n<ul>\n<li><strong>HTTP:</strong> apps and services usually send events this way, the same language your browser uses to talk to websites.</li>\n<li><strong>MQTT:</strong> devices such as sensors in a factory can send events through this lightweight protocol, designed for small messages and unstable connections.</li>\n</ul>\n<p>Both doors lead into the same sorting office. Event Grid also supports CloudEvents, an open standard for describing events, so a system built by one team can hand an event to another and it remains understandable. Standards like this keep every integration from turning into a custom translation job.</p>\n<p>Finally, Event Grid scales without you thinking about it. You don't size servers or estimate capacity; the service handles growing event volume for you. One point is worth stating early because it prevents confusion later: Event Grid is a delivery service, not a place where your business logic lives. Its only job is to carry events from producing systems to consuming systems.</p>\n\n<h2>The Core Vocabulary: Events, Topics, Subscriptions and Handlers</h2>\n<p>You need only a handful of terms to use Event Grid. Once they are clear, the documentation stops feeling like a foreign language.</p>\n<h3>The Building Blocks</h3>\n<ul>\n<li><strong>Event:</strong> the record that something happened, with a source, a time and a unique ID.</li>\n<li><strong>Publisher and event source:</strong> the publisher is the application that sends the event to Event Grid; the event source is where it actually occurred. Often they are the same system. A storage account publishes an event when a file arrives and is also the source of that event.</li>\n<li><strong>Topic:</strong> the channel that bundles related events and receives what publishers send. Typically you create one topic for a group of related events, so everything about your orders goes to one place and everything about files goes to another.</li>\n<li><strong>Event subscription:</strong> your instruction to Event Grid about which events in a topic matter to you and where they should be sent. Filtering happens here, since a subscription can select events by type or subject. A handler for invoices, for example, can watch only for files landing in a specific folder.</li>\n<li><strong>Handler:</strong> the place where the event arrives. It can be a webhook (simply a URL that accepts a request) or an Azure service such as Functions, Event Hubs, Service Bus or a storage queue.</li>\n</ul>\n<h3>A Single File, Start to Finish</h3>\n<p>Follow one file through the chain. A file arrives in a storage account, so the storage service publishes a blob-created event to a topic. A subscription on that topic is configured to accept only blob-created events and ignore everything else. It points to an Azure Function, which wakes up, reads the event and does with the file exactly what you told it to do.</p>\n<p>Notice the separation between topic and subscription. One topic can feed many subscriptions, so the same event can reach a database writer, a notification service and an audit log at the same time. The publisher never needs to know how many recipients care about its messages, and each subscriber chooses what to watch for. These terms also appear in event systems far beyond Azure, so what you learn here transfers to almost any event-driven tool.</p>\n\n<h2>Three Kinds of Topics: System, Custom and Partner</h2>\n<p>You don't always have to create the topic yourself, because Azure ships some of them ready to use.</p>\n<p><strong>System topics</strong> are built-in topics that represent events published by Azure services. If you want to react to files in a storage account, messages in Event Hubs or keys in Key Vault, a system topic already knows how to announce those changes. More than 20 Azure services support this, covering most of the events relevant to beginners. A detail that surprises people: only Azure services can publish to a system topic, so there is no endpoint or access key for publishing yourself. You don't publish to a system topic; you subscribe to it and let Azure handle the announcement. Because Azure manages them, you can also set up monitoring and alerts for publish or delivery failures without building that yourself.</p>\n<p><strong>Custom topics</strong> are the ones you create for your own application. A custom topic is its own resource with its own endpoint, so your app can publish events into it and anything else can subscribe. If you are building something and want other parts of your system to react to it, this is the gateway you will use.</p>\n<p><strong>Partner topics</strong> cover a third case: events coming from outside Microsoft through a feature called partner events. Providers such as Auth0 and Microsoft Graph can publish their events into Event Grid, and you subscribe to them like anything else.</p>\n<p>The pattern is simple: system topics come from Azure, custom topics from your code, and partner topics from external providers. All three end up in the same place, an event subscription that decides where events go. In practice, you often build nothing at all. You find the system topic that already announces the change you care about, point a subscription at your handler, and move on.</p>\n\n<h2>Push or Pull: How Events Reach Your App</h2>\n<p>Once events are flowing, the next decision is how they reach your application. Event Grid offers two answers.</p>\n<h3>Push Delivery</h3>\n<p>Push is the default way to think about it. You define a destination in an event subscription, and Event Grid sends events to that destination as they arrive. This is usually what you want, since it removes the polling discussed earlier. You stop asking and start receiving. Push is the choice when your app can receive a request at an endpoint and you want to act the moment something changes.</p>\n<h3>Pull Delivery</h3>\n<p>Pull works the other way around. Instead of Event Grid sending events to you, your application connects to Event Grid and reads events when it is ready. The app takes a batch, acknowledges the events it has handled and can release the rest for later. It is the difference between mail thrown through your letterbox and a mailbox you check on your own schedule.</p>\n<p>Pull suits cases where you want to process events only at certain times or need private networking: private links, which keep traffic off the public internet, work with pull delivery. It has another advantage: because consumers connect to Event Grid, you can add more of them to read faster, so a single subscription can serve a small app or a whole fleet.</p>\n<p>One catch matters here. Pull delivery works with topics inside an Event Grid namespace, a newer resource model that requires a slightly different setup than the custom and system topics described above. If you are just starting out and your app can expose an endpoint, push is usually the simpler path. When in doubt, ask yourself whether your app can accept a request at any time. If yes, push fits. If not, or if you want control over timing, pull is the answer.</p>\n\n<h2>Retries and Dead-Lettering: What Happens When Delivery Fails</h2>\n<p>Almost every beginner worries about the same thing: what happens if a handler is down at the exact moment an event arrives? It is natural to assume the event simply vanishes. It doesn't, and this reliability is a major reason people choose Event Grid.</p>\n<p>Event Grid guarantees at-least-once delivery and keeps trying when something goes wrong. It waits 30 seconds for a response. If nothing comes back, that counts as a failure and the event is queued for another attempt. The retries don't all happen at once; they slow down over time, like a knock on the door that becomes less frequent. Event Grid retries after 10 seconds, then 30 seconds, 1 minute, 5 minutes, 10 minutes, 30 minutes, 1 hour, 3 hours, 6 hours and finally every 12 hours, up to a full day.</p>\n<h3>Tuning the Retry Policy</h3>\n<ul>\n<li><strong>Maximum number of attempts:</strong> adjustable between 1 and 30, with a default of 30.</li>\n<li><strong>Event time to live:</strong> how long an event remains eligible for delivery, adjustable between 1 and 1,140 minutes, with a default of 24 hours.</li>\n</ul>\n<p>Whichever limit is reached first stops delivery. Only a narrow range of responses counts as success: status codes 200 to 204. Anything outside that range is treated as a failure and retried. Some failures aren't worth retrying at all. A malformed request, an oversized payload or a forbidden response will never succeed, so Event Grid skips the retries and moves straight to its next decision. By default, that decision is to drop the event.</p>\n<h3>Dead-Lettering as a Safety Net</h3>\n<p>That is why dead-lettering matters. It is disabled by default. When you enable it, you point it at a storage container. Every event that cannot be delivered is parked there instead of disappearing, so you can open it later, inspect the cause of the failure and resend it once your handler is back. The safety net comes with a delay of around 5 minutes before the event lands in storage, and if the container is missing for hours, the event is dropped. Set it up before you depend on it.</p>\n\n<h2>Common Pitfalls to Keep in Mind</h2>\n<p>Two limitations deserve attention when you design around Event Grid:</p>\n<ul>\n<li><strong>No ordering guarantee.</strong> Event Grid does not promise that events arrive in the right order, so a later event can arrive before an earlier one.</li>\n<li><strong>Possible duplicates.</strong> Because delivery is at-least-once, your handler might see the same event twice. It is wise to design the handler so it can safely run multiple times for the same event.</li>\n</ul>\n<p>Another frequent source of confusion is expecting to publish to a system topic yourself. You can't; only Azure services publish there. And the default behavior of dropping undeliverable events catches people out, so enable dead-lettering early rather than after the first lost event.</p>\n\n<h2>Event Grid vs. Service Bus vs. Event Hubs</h2>\n<p>This is the question almost everyone trips over, because the three services are mentioned together so often that they blur. Don't think of them as three versions of one service. They are three different jobs, and each is very good at its own.</p>\n<ul>\n<li><strong>Azure Event Grid</strong> handles reactive event routing. It works with events, which are discrete notifications. Reach for it when something has happened and you want the right code to react, especially in serverless setups where you don't want to manage services.</li>\n<li><strong>Azure Event Hubs</strong> handles big data streaming and ingestion. It works with event streams, time-ordered series of events, and is built to take in millions of events per second. It is the right choice for huge volumes of telemetry, logs or sensor data that you want to analyze in real time or store for later.</li>\n<li><strong>Azure Service Bus</strong> handles transactional enterprise messaging. It works with messages, which are higher-value payloads, and is designed for order processing, financial transactions and workflows where losing a message is not acceptable. It is the right tool when the work itself must be processed reliably and a mere notification isn't enough.</li>\n</ul>\n<h3>The Differences in Detail</h3>\n<p>Event Grid offers no ordering guarantee. Service Bus can preserve FIFO order through sessions, while Event Hubs orders events within a partition. Transactions and duplicate detection are Service Bus features, whereas capture and replay, the ability to rewind a stream and process it again, belong to Event Hubs. Dead-lettering exists in Event Grid and Service Bus, but not in Event Hubs. Under the hood they also speak different languages: Event Grid uses HTTP and MQTT, Event Hubs speaks Kafka and HTTP, and Service Bus speaks HTTP as well. You rarely choose a service by protocol, but it explains why a tool built for Kafka fits so smoothly with Event Hubs.</p>\n<h3>Working Together</h3>\n<p>These services are not competitors; they are designed to coexist. Microsoft's own example is an online shop that uses Service Bus for order processing, Event Hubs for capturing telemetry and Event Grid for reacting to events such as an item being shipped. The services even feed each other: a subscription can send events directly to Event Hubs or Service Bus, so Event Grid often acts as the front door that hands work to the specialized service.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Replace scheduled polling with event notifications wherever you can; you stop paying for empty checks and your app reacts at the moment of change.</li>\n<li>Remember the chain: an event source publishes to a topic, a subscription filters, and a handler reacts.</li>\n<li>Check whether a system topic already announces the change you care about before building a custom topic.</li>\n<li>Use custom topics for your own applications and partner topics for external providers.</li>\n<li>Choose push when your app can accept requests at an endpoint; choose pull for control over timing, private networking or scaling consumers.</li>\n<li>Enable dead-lettering to a storage container before you rely on it, since undeliverable events are dropped by default.</li>\n<li>Design handlers to tolerate duplicates and out-of-order events.</li>\n<li>Keep the contrast in mind: Event Grid for reacting to changes, Event Hubs for high-volume streams, Service Bus for work that must be processed reliably.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Azure Event Grid is the routing layer that delivers news about changes. Topics collect events, subscriptions select the ones that matter, and handlers react to them. When delivery fails, retries and dead-lettering keep events from being lost, and the neighboring services Service Bus and Event Hubs take over where reliable work processing or massive streaming is needed. Look at your own daily work and find one thing you keep checking on a schedule just in case something moved. How different would your week look if something simply told you the moment it happened?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Azure Event Grid at a Glance",
+   "typ": "prozess",
+   "punkte": [
+    {
+     "kopf": "Event occurs",
+     "text": "A file lands in a storage account and the service publishes an event.",
+     "art": "start"
+    },
+    {
+     "kopf": "Topic collects it",
+     "text": "A system, custom or partner topic bundles related events.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Subscription filters",
+     "text": "It selects events by type or subject and sets the destination.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Delivery succeeds?",
+     "text": "Push or pull; a 200 to 204 response counts as success.",
+     "art": "entscheidung"
+    },
+    {
+     "kopf": "Handler reacts",
+     "text": "An Azure Function or other handler reads the event and does the work.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Retry or dead-letter",
+     "text": "Failures are retried; dead-lettering parks undeliverable events in storage.",
+     "art": "ende"
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Azure Event Grid and what does it do?",
+    "a": "Azure Event Grid is a fully managed publish-subscribe service from Microsoft for event-driven applications. It captures events, such as a file landing in storage or a device connecting, and routes them to the handlers that need them. Instead of your code polling for changes, Event Grid delivers the message."
+   },
+   {
+    "q": "What is the difference between Azure Event Grid, Service Bus and Event Hubs?",
+    "a": "They do three different jobs. Event Grid routes discrete event notifications reactively. Event Hubs ingests huge event streams, such as telemetry and logs, at millions of events per second. Service Bus handles transactional enterprise messaging where losing a message is unacceptable, such as orders and financial transactions."
+   },
+   {
+    "q": "What happens if an Event Grid handler is down when an event arrives?",
+    "a": "Event Grid guarantees at-least-once delivery and retries with growing delays: 10 seconds, 30 seconds, 1 minute, and so on up to every 12 hours, for up to 24 hours. If delivery still fails, the event is dropped unless dead-lettering to a storage container is enabled."
+   },
+   {
+    "q": "What is the difference between system, custom and partner topics in Event Grid?",
+    "a": "System topics are built-in topics for events published by Azure services, and only Azure can publish to them. Custom topics are ones you create so your own application can publish events. Partner topics carry events from external providers such as Auth0 and Microsoft Graph."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Push vs. Pull Delivery",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Push Delivery",
+     "punkte": [
+      "Event Grid sends events to your endpoint as they arrive",
+      "Removes polling: you stop asking and start receiving",
+      "Best when your app can accept a request at any time",
+      "Usually the simpler path for beginners"
+     ]
+    },
+    "rechts": {
+     "titel": "Pull Delivery",
+     "punkte": [
+      "Your app connects and reads events when it is ready",
+      "App acknowledges handled events and releases the rest",
+      "Works with private links, keeping traffic off the public internet",
+      "Requires topics inside an Event Grid namespace"
+     ]
+    }
+   },
+   {
+    "titel": "Event Grid Retry & Dead-Letter Facts",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "30 seconds",
+      "text": "Wait time for a response before the attempt counts as failed"
+     },
+     {
+      "wert": "1–30",
+      "text": "Adjustable maximum delivery attempts, with a default of 30"
+     },
+     {
+      "wert": "24 hours",
+      "text": "Default event time to live, adjustable from 1 to 1,140 minutes"
+     },
+     {
+      "wert": "200–204",
+      "text": "Only these status codes count as successful delivery"
+     },
+     {
+      "wert": "Disabled",
+      "text": "Dead-lettering is off by default; undeliverable events are dropped"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Who is allowed to publish events to an Azure Event Grid system topic?",
+    "opts": [
+     "Any application that holds the topic's access key",
+     "Only Azure services themselves",
+     "Partner providers such as Auth0 only",
+     "Custom code using the HTTP endpoint"
+    ],
+    "a": 1,
+    "why": "System topics have no publishing endpoint or access key. Only Azure services publish there; you subscribe and let Azure announce changes."
+   },
+   {
+    "q": "What happens to an undeliverable event if dead-lettering is not enabled?",
+    "opts": [
+     "It is dropped by default",
+     "It is retried forever until it succeeds",
+     "It is stored automatically in a default container",
+     "It is sent to the publisher again"
+    ],
+    "a": 0,
+    "why": "Dead-lettering is disabled by default, so events that cannot be delivered are dropped instead of being parked in storage."
+   },
+   {
+    "q": "Which delivery mode should you choose if your app wants to control when it reads events?",
+    "opts": [
+     "Push delivery to a webhook endpoint",
+     "Push delivery to an Azure Function",
+     "Pull delivery from a namespace topic",
+     "Pull delivery from a system topic"
+    ],
+    "a": 2,
+    "why": "With pull delivery, the app connects and reads events when ready. It works with topics inside an Event Grid namespace and supports private links."
+   },
+   {
+    "q": "Which service is built for ingesting millions of telemetry events per second?",
+    "opts": [
+     "Azure Service Bus",
+     "Azure Event Grid",
+     "Azure Functions",
+     "Azure Event Hubs"
+    ],
+    "a": 3,
+    "why": "Event Hubs handles big data streaming and ingestion of logs, telemetry and sensor data, while Event Grid routes discrete notifications and Service Bus handles transactional messaging."
+   }
+  ],
+  "h": "0a8cd4a834b3b456"
+ }
+}
