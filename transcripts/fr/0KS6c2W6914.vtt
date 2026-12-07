@@ -1,0 +1,2512 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.620
+Vous savez déjà comment fonctionne votre propre compte professionnel ?
+
+00:00:02.620 --> 00:00:04.300
+Vous vous connectez avec un mot de passe ou peut-être Windows Hello,
+
+00:00:04.380 --> 00:00:07.140
+vous approuvez une demande MFA et si vous oubliez votre mot de passe, vous le réinitialisez.
+
+00:00:07.560 --> 00:00:08.860
+Mais les logiciels ont aussi besoin d'accès,
+
+00:00:08.940 --> 00:00:11.820
+et personne n'est assis devant un clavier pour valider une invite pour une application en cours d'exécution.
+
+00:00:12.140 --> 00:00:14.860
+Une application logique peut avoir besoin de lire une boîte aux lettres à 2h du matin,
+
+00:00:14.960 --> 00:00:16.820
+une application peut avoir besoin d'accéder à une base de données,
+
+00:00:16.960 --> 00:00:19.460
+ou une tâche de sauvegarde peut devoir enregistrer des fichiers pendant que tout le monde dort.
+
+00:00:19.820 --> 00:00:20.840
+Alors qui se connecte ?
+
+00:00:20.840 --> 00:00:23.880
+C'est là qu'interviennent les identités de charge de travail Microsoft Antra ?
+
+00:00:23.880 --> 00:00:27.140
+A la fin de cet épisode, vous aurez une vision claire des identités utilisateurs,
+
+00:00:27.320 --> 00:00:29.700
+des identités de charge de travail, des inscriptions d'applications,
+
+00:00:29.800 --> 00:00:31.960
+des principaux de services et des identités gérées.
+
+00:00:32.740 --> 00:00:35.380
+C'est important car les anciennes applications cachent souvent les mots de passe dans le code,
+
+00:00:35.500 --> 00:00:36.760
+les fichiers de configuration ou les PPLP.
+
+00:00:37.260 --> 00:00:39.960
+Certaines ont un accès large, d'autres n'ont aucun propriétaire clair,
+
+00:00:40.220 --> 00:00:43.140
+et le choix le plus sûr signifie souvent que le développeur ne manipule jamais le mot de passe.
+
+00:00:43.720 --> 00:00:45.840
+Commençons par l'identité que vous utilisez déjà quotidiennement,
+
+00:00:46.080 --> 00:00:47.860
+puis comparons-la avec celle utilisée par les logiciels.
+
+00:00:48.640 --> 00:00:50.240
+Identité utilisateur, identité de charge de travail
+
+00:00:50.240 --> 00:00:52.580
+Les personnes et les logiciels ont tous deux besoin d'accès,
+
+00:00:52.580 --> 00:00:54.680
+mais ils prouvent leur identité de manière très différente.
+
+00:00:55.100 --> 00:00:56.860
+Votre identité utilisateur et votre badge numérique.
+
+00:00:57.180 --> 00:01:00.040
+Elle est liée à votre nom, votre compte professionnel, vos groupes et votre fonction.
+
+00:01:00.820 --> 00:01:03.840
+Lorsque vous vous connectez à Outlook, Teams, SharePoint ou une autre application professionnelle,
+
+00:01:03.940 --> 00:01:05.200
+Microsoft Antra vérifie ce badge.
+
+00:01:05.620 --> 00:01:08.480
+Vous pouvez utiliser un mot de passe, votre téléphone, une clé de sécurité ou Windows élo.
+
+00:01:08.800 --> 00:01:10.520
+Ensuite, le MF ajoute une vérification supplémentaire.
+
+00:01:10.620 --> 00:01:11.120
+Antra demande.
+
+00:01:11.360 --> 00:01:13.820
+Est-ce vraiment Mirko ou quelqu'un qui se fait passer pour Mirko ?
+
+00:01:13.820 --> 00:01:16.300
+Cela fonctionne parce qu'il y a une personne à l'autre bout capable de taper un code,
+
+00:01:16.360 --> 00:01:18.500
+d'appuyer sur approuver ou d'utiliser une empreinte digitale ou son visa.
+
+00:01:18.900 --> 00:01:20.100
+Identité de charge de travail différente.
+
+00:01:20.100 --> 00:01:21.820
+C'est un badge numérique pour les logiciels.
+
+00:01:22.420 --> 00:01:24.820
+Ce logiciel pourrait être une application créée par votre équipe,
+
+00:01:24.900 --> 00:01:26.800
+une automatisation planifiée, un service en arrière-plan
+
+00:01:26.800 --> 00:01:29.900
+ou même un agent IA ayant besoin d'accéder aux données de l'entreprise.
+
+00:01:30.540 --> 00:01:31.140
+Voici le point de clé.
+
+00:01:31.400 --> 00:01:34.760
+Considérez Microsoft Antra ID comme la réception d'un immeuble de bureau moderne.
+
+00:01:35.480 --> 00:01:37.820
+Lorsque vous entrez dans le bâtiment, vous présentez votre badge personnel
+
+00:01:37.820 --> 00:01:40.220
+pour que la réception sache qui vous êtes, à quelles équipes vous appartenez
+
+00:01:40.220 --> 00:01:41.740
+et quelles salles vous pouvez visiter.
+
+00:01:42.900 --> 00:01:45.540
+Une charge de travail entre avec un badge assigné à sa tâche et non à une personne.
+
+00:01:45.540 --> 00:01:48.520
+Le badge d'une application logique pourrait dire
+
+00:01:48.520 --> 00:01:51.100
+« J'envoie une alerte lorsqu'une demande de support arrive. »
+
+00:01:51.100 --> 00:01:52.520
+Le badge d'une machine virtuelle pourrait dire
+
+00:01:52.520 --> 00:01:55.200
+« Je peux lire un secret spécifique dans le coffre-fort de l'entreprise. »
+
+00:01:55.200 --> 00:01:56.740
+Un badge de service de sauvegarde pourrait être indiqué
+
+00:01:56.740 --> 00:01:58.780
+« Je peux écrire des fichiers de sauvegarde à cet emplacement. »
+
+00:01:58.780 --> 00:02:00.540
+Et un badge de pipeline GitHub pourrait indiquer
+
+00:02:00.540 --> 00:02:04.260
+« Je peux déployer ce code approuvé dans ce groupe de ressources Azure et Gable. »
+
+00:02:04.260 --> 00:02:06.120
+Chaque charge de travail a besoin d'un accès pour une raison précise.
+
+00:02:06.120 --> 00:02:08.260
+Attribuer une identité propre à chacune
+
+00:02:08.260 --> 00:02:10.740
+permet de vérifier cette raison, d'enregistrer ses connexions
+
+00:02:10.740 --> 00:02:11.860
+et de contrôler ce à quoi elle accède.
+
+00:02:12.300 --> 00:02:13.540
+Vous avez probablement déjà vu l'ancienne approche.
+
+00:02:13.840 --> 00:02:15.040
+Quelqu'un crée un compte utilisé en normal,
+
+00:02:15.160 --> 00:02:17.120
+type case-service-account-compagnie.com
+
+00:02:17.120 --> 00:02:19.240
+Aigu, lui attribue un mot de passe, peut-être une boîte mail
+
+00:02:19.240 --> 00:02:21.220
+et de larges autorisations, puis plusieurs applications le partagent.
+
+00:02:21.540 --> 00:02:22.320
+Cela crée un viré des ordres.
+
+00:02:22.540 --> 00:02:24.140
+Quelle application a utilisé le compte l'année dernière ?
+
+00:02:24.140 --> 00:02:25.240
+Qui possède le mot de passe ?
+
+00:02:25.240 --> 00:02:26.840
+Qu'est-ce qui tombe en panne si vous le désactivez ?
+
+00:02:26.840 --> 00:02:27.820
+Si quelqu'un copie ce mot de passe,
+
+00:02:27.900 --> 00:02:30.000
+peut-il se faire passer pour toutes les applications qui le partagent ?
+
+00:02:30.000 --> 00:02:31.600
+Une identité de charge de travail corrige ce modèle.
+
+00:02:31.920 --> 00:02:32.880
+Elle ne prétend pas être une personne.
+
+00:02:33.260 --> 00:02:35.420
+Elle reçoit ses propres autorisations et ses propres journaux de connexion.
+
+00:02:36.120 --> 00:02:37.960
+Cette séparation vous apporte une réponse bien plus claire
+
+00:02:37.960 --> 00:02:38.920
+lorsque quelque chose se tourne en main.
+
+00:02:39.200 --> 00:02:40.740
+Maintenant, il y a une limite à garder à l'esprit.
+
+00:02:41.220 --> 00:02:43.140
+Une identité de charge de travail ne peut pas répondre à une invitée MFA,
+
+00:02:43.380 --> 00:02:44.580
+car une application ne peut pas sortir un téléphone
+
+00:02:44.580 --> 00:02:46.160
+et appuyer sur un téléphone et appuyer sur T-approuver together.
+
+00:02:46.300 --> 00:02:47.560
+Vous la protégez donc par d'autres moyens,
+
+00:02:47.760 --> 00:02:50.140
+comme le contrôle de ses accès, la vérification de son identité
+
+00:02:50.140 --> 00:02:51.540
+et l'origine de ses connexions,
+
+00:02:52.040 --> 00:02:53.840
+car elle travaille à personnel, car elle travaille à plusieurs endroits
+
+00:02:53.840 --> 00:02:54.340
+et font des choix.
+
+00:02:54.340 --> 00:02:56.720
+Les logiciels utilisent des badges de fonction,
+
+00:02:56.860 --> 00:02:59.080
+car ils doivent accomplir une tâche spécifique de manière répétée,
+
+00:02:59.240 --> 00:03:00.240
+sans emprunter un compte humain.
+
+00:03:01.220 --> 00:03:02.940
+Cependant, une fois que vous donnez un badge à un logiciel,
+
+00:03:03.080 --> 00:03:05.120
+ENTRA commence à utiliser plusieurs noms qui se ressemblent presque,
+
+00:03:05.280 --> 00:03:07.000
+et c'est là que la plupart des débutants sont bloqués.
+
+00:03:08.540 --> 00:03:10.000
+Les trois noms qui déconcertent tout le monde.
+
+00:03:10.660 --> 00:03:12.300
+Vous verrez ces trois noms dans ENTRA encore et encore.
+
+00:03:13.160 --> 00:03:14.120
+Inscription d'application,
+
+00:03:14.340 --> 00:03:16.340
+principal de service et identité gérée.
+
+00:03:16.960 --> 00:03:18.480
+Ils sont tous liés, mais ce ne sont pas les mêmes choses.
+
+00:03:18.940 --> 00:03:20.140
+Commençons par l'inscription d'application.
+
+00:03:20.800 --> 00:03:21.980
+Considérez l'inscription d'application
+
+00:03:21.980 --> 00:03:23.700
+comme le registre principal d'une application.
+
+00:03:23.700 --> 00:03:25.300
+C'est comme la fiche de conception créée
+
+00:03:25.300 --> 00:03:26.880
+avant même que l'application n'entend une entreprise.
+
+00:03:27.580 --> 00:03:28.740
+Elle décrit le nom de l'application,
+
+00:03:29.000 --> 00:03:30.320
+l'endroit où elle redirige les utilisateurs
+
+00:03:30.320 --> 00:03:31.520
+après la connexion et le type de jeton
+
+00:03:31.520 --> 00:03:32.540
+qu'elle peut demander à ENTRA d'émettre.
+
+00:03:33.280 --> 00:03:34.860
+Un jeton est un pass numérique de courte durée
+
+00:03:34.860 --> 00:03:37.120
+qui permet à un logiciel de demander un accès à un autre service.
+
+00:03:37.920 --> 00:03:39.180
+L'inscription d'application liste également
+
+00:03:39.180 --> 00:03:41.200
+les autorisations que l'application pourrait souhaiter.
+
+00:03:41.300 --> 00:03:42.700
+Par exemple, une application peut demander
+
+00:03:42.700 --> 00:03:43.620
+à lire des données de calendrier,
+
+00:03:43.840 --> 00:03:44.680
+appeler Microsoft Graph
+
+00:03:44.680 --> 00:03:46.160
+ou accéder à une API métier, métier.
+
+00:03:46.680 --> 00:03:48.680
+Microsoft Graph est la porte d'entrée principale de Microsoft
+
+00:03:48.680 --> 00:03:50.060
+pour les applications qui doivent travailler
+
+00:03:50.060 --> 00:03:51.540
+avec les données et services Microsoft 365.
+
+00:03:51.780 --> 00:03:52.520
+Voici le point crucial.
+
+00:03:52.880 --> 00:03:54.260
+L'inscription ne signifie pas que l'application
+
+00:03:54.260 --> 00:03:56.200
+obtient automatiquement toutes les autorisations qu'elle demande.
+
+00:03:57.120 --> 00:03:59.040
+Elle décrit uniquement l'application et ses requêtes possibles.
+
+00:03:59.920 --> 00:04:01.020
+Imaginez une société de logiciels
+
+00:04:01.020 --> 00:04:01.940
+créant une application d'Araignan.
+
+00:04:02.340 --> 00:04:04.000
+Il crée une inscription d'application pour celle-ci
+
+00:04:04.000 --> 00:04:05.420
+puis de nombreuses entreprises clientes
+
+00:04:05.420 --> 00:04:06.740
+peuvent choisir de lui faire confiance
+
+00:04:06.740 --> 00:04:09.420
+et de l'autoriser dans leur propre répertoire ENTRA.
+
+00:04:09.840 --> 00:04:11.400
+La conception d'une application peut être déployée
+
+00:04:11.400 --> 00:04:12.260
+dans de nombreuses entreprises
+
+00:04:12.260 --> 00:04:13.300
+mais chacune décide toujours
+
+00:04:13.300 --> 00:04:14.640
+de ce que l'application peut faire en son sein.
+
+00:04:15.100 --> 00:04:16.200
+Cette décision locale s'effectue
+
+00:04:16.200 --> 00:04:17.060
+via le principal de service.
+
+00:04:17.380 --> 00:04:18.260
+Un principal de service
+
+00:04:18.260 --> 00:04:20.640
+est l'identité locale de l'application dans un répertoire ENTRA.
+
+00:04:21.280 --> 00:04:21.880
+C'est l'enregistrement
+
+00:04:21.880 --> 00:04:23.460
+qui reçoit les autorisations dans votre entreprise
+
+00:04:23.460 --> 00:04:24.560
+et se connecte en tant qu'application
+
+00:04:24.560 --> 00:04:25.680
+lorsque celle-ci fonctionne seule.
+
+00:04:26.200 --> 00:04:27.760
+La comparaison avec un classeur est utile ici.
+
+00:04:28.240 --> 00:04:29.100
+L'inscription de l'application
+
+00:04:29.100 --> 00:04:30.340
+correspond au modèle de formulaire vierge.
+
+00:04:30.900 --> 00:04:31.560
+Il liste les champs
+
+00:04:31.560 --> 00:04:32.860
+et indique à quoi sert le formulaire.
+
+00:04:33.760 --> 00:04:34.680
+Le principal de service
+
+00:04:34.680 --> 00:04:36.680
+est le dossier rempli dans le classeur de votre entreprise.
+
+00:04:37.500 --> 00:04:38.460
+Les détails de votre entreprise
+
+00:04:38.460 --> 00:04:39.200
+se trouvent dans ce dossier.
+
+00:04:40.000 --> 00:04:41.000
+Si l'application est autorisée,
+
+00:04:41.320 --> 00:04:42.360
+les autorisations qu'elle a reçues
+
+00:04:42.360 --> 00:04:43.420
+et les rôles qu'elle peut utiliser.
+
+00:04:44.320 --> 00:04:45.360
+Ainsi, un fournisseur peut créer
+
+00:04:45.360 --> 00:04:46.820
+l'inscription d'application pour son logiciel
+
+00:04:46.820 --> 00:04:47.700
+tandis que votre entreprise
+
+00:04:47.700 --> 00:04:49.460
+obtient son propre principal de service
+
+00:04:49.460 --> 00:04:50.120
+pour ce logiciel.
+
+00:04:50.620 --> 00:04:51.160
+Une autre entreprise
+
+00:04:51.160 --> 00:04:52.400
+obtient un principal de service différent.
+
+00:04:53.160 --> 00:04:54.500
+Votre décision ne donne pas à l'application
+
+00:04:54.500 --> 00:04:55.980
+un accès dans chaque entreprise qu'il utilise.
+
+00:04:56.560 --> 00:04:57.540
+Chaque organisation contrôle
+
+00:04:57.540 --> 00:04:58.420
+sa propre copie locale.
+
+00:04:58.780 --> 00:04:59.700
+C'est l'aspect que les gens oublient souvent.
+
+00:05:00.220 --> 00:05:01.020
+Supposons qu'une application
+
+00:05:01.020 --> 00:05:01.840
+doit lire une boîte
+
+00:05:01.840 --> 00:05:03.280
+aux lettres partagées dans votre répertoire.
+
+00:05:03.540 --> 00:05:04.560
+ENTRA, son principal de service
+
+00:05:04.560 --> 00:05:06.080
+peut recevoir l'autorisation pour cette tâche
+
+00:05:06.080 --> 00:05:06.660
+ou elle peut avoir besoin
+
+00:05:06.660 --> 00:05:07.440
+d'appeler Microsoft Graph
+
+00:05:07.440 --> 00:05:08.020
+pour lire des données
+
+00:05:08.020 --> 00:05:09.960
+ou peut-être a-t-elle besoin d'un rôle Azure
+
+00:05:09.960 --> 00:05:10.560
+qui lui permette de lire
+
+00:05:10.560 --> 00:05:11.540
+depuis un compte de stockage
+
+00:05:11.540 --> 00:05:12.300
+qui lui permette de lire
+
+00:05:12.300 --> 00:05:13.240
+depuis un compte de stockage.
+
+00:05:13.380 --> 00:05:14.320
+Ces autorisations sont liées
+
+00:05:14.320 --> 00:05:15.200
+au principal de service
+
+00:05:15.200 --> 00:05:16.000
+dans votre organisation.
+
+00:05:16.340 --> 00:05:17.160
+L'inscription de l'application
+
+00:05:17.160 --> 00:05:17.820
+décrit l'application.
+
+00:05:18.100 --> 00:05:18.880
+Le principal de service
+
+00:05:18.880 --> 00:05:19.780
+effectue le travail localement.
+
+00:05:20.160 --> 00:05:21.320
+Ajoutons maintenant le troisième terme
+
+00:05:21.320 --> 00:05:22.060
+l'identité gérée.
+
+00:05:22.500 --> 00:05:23.320
+Une identité gérée
+
+00:05:23.320 --> 00:05:24.200
+est un type spécial
+
+00:05:24.200 --> 00:05:25.560
+de principal de service créé
+
+00:05:25.560 --> 00:05:26.700
+et géré par Azure
+
+00:05:26.700 --> 00:05:27.940
+pour une ressource Azure.
+
+00:05:29.080 --> 00:05:29.700
+Cette ressource peut être
+
+00:05:29.700 --> 00:05:30.420
+une machine virtuelle,
+
+00:05:30.560 --> 00:05:31.260
+un service d'application,
+
+00:05:31.360 --> 00:05:31.940
+une fonction Azure
+
+00:05:31.940 --> 00:05:32.780
+ou une application logique.
+
+00:05:33.300 --> 00:05:34.060
+Au lieu que votre équipe
+
+00:05:34.060 --> 00:05:35.200
+crée une inscription d'application,
+
+00:05:35.360 --> 00:05:35.880
+génère un secret,
+
+00:05:36.000 --> 00:05:37.280
+le stock, le renouvelle plus tard
+
+00:05:37.280 --> 00:05:38.480
+et espère que personne
+
+00:05:38.480 --> 00:05:39.760
+ne l'a copiée au mauvais endroit.
+
+00:05:40.120 --> 00:05:41.480
+Azure gère les informations
+
+00:05:41.480 --> 00:05:43.140
+d'identification en arrière-plan.
+
+00:05:43.920 --> 00:05:44.680
+Votre ressource Azure
+
+00:05:44.680 --> 00:05:45.160
+obtient toujours
+
+00:05:45.160 --> 00:05:45.880
+une identité d'entre.
+
+00:05:46.240 --> 00:05:47.020
+Elle peut toujours recevoir
+
+00:05:47.020 --> 00:05:47.620
+des autorisations
+
+00:05:47.620 --> 00:05:48.220
+mais vos développeurs
+
+00:05:48.220 --> 00:05:48.880
+n'ont pas besoin de gérer
+
+00:05:48.880 --> 00:05:49.740
+un mot de passe pour cela.
+
+00:05:50.240 --> 00:05:50.980
+Il existe deux modèles
+
+00:05:50.980 --> 00:05:51.940
+courants d'identité gérée.
+
+00:05:52.520 --> 00:05:53.320
+Une identité gérée
+
+00:05:53.320 --> 00:05:54.200
+affectée par le système
+
+00:05:54.200 --> 00:05:55.440
+appartient à une seule ressource Azure.
+
+00:05:56.240 --> 00:05:57.500
+Activez-la pour une application logique
+
+00:05:57.500 --> 00:05:57.920
+par exemple
+
+00:05:57.920 --> 00:05:59.040
+et Azure crée une identité
+
+00:05:59.040 --> 00:06:00.280
+liée à cette application logique.
+
+00:06:00.760 --> 00:06:01.800
+Supprimez l'application logique
+
+00:06:01.800 --> 00:06:02.440
+et Azure supprime
+
+00:06:02.440 --> 00:06:03.260
+cette identité avec elle.
+
+00:06:03.840 --> 00:06:04.440
+Cela fonctionne bien
+
+00:06:04.440 --> 00:06:04.980
+lorsqu'une ressource
+
+00:06:04.980 --> 00:06:05.920
+nécessite une seule identité.
+
+00:06:08.480 --> 00:06:09.400
+a sa propre vie
+
+00:06:09.400 --> 00:06:10.500
+en dehors d'une ressource unique.
+
+00:06:11.080 --> 00:06:11.680
+Vous la créez
+
+00:06:11.680 --> 00:06:12.620
+puis vous l'attachez
+
+00:06:12.620 --> 00:06:13.360
+aux ressources Azure
+
+00:06:13.360 --> 00:06:14.280
+qui doivent l'utiliser.
+
+00:06:15.240 --> 00:06:15.880
+Par exemple,
+
+00:06:16.000 --> 00:06:16.780
+plusieurs services d'application
+
+00:06:16.780 --> 00:06:17.340
+peuvent nécessiter
+
+00:06:17.340 --> 00:06:18.100
+le même accès approuvé.
+
+00:06:18.900 --> 00:06:19.740
+Plutôt que de configurer
+
+00:06:19.740 --> 00:06:20.660
+une identité distincte
+
+00:06:20.660 --> 00:06:21.060
+pour chacun,
+
+00:06:21.360 --> 00:06:21.840
+vous pouvez attacher
+
+00:06:21.840 --> 00:06:22.720
+la même identité gérée
+
+00:06:22.720 --> 00:06:23.740
+affectée par l'utilisateur
+
+00:06:23.740 --> 00:06:24.620
+à ces services choisis.
+
+00:06:25.520 --> 00:06:26.300
+La différence est simple.
+
+00:06:26.860 --> 00:06:27.600
+Affectée par le système
+
+00:06:27.600 --> 00:06:28.460
+signifie une ressource
+
+00:06:28.460 --> 00:06:29.100
+et une identité
+
+00:06:29.100 --> 00:06:30.180
+liées ensemble.
+
+00:06:30.960 --> 00:06:31.860
+Affectée par l'utilisateur
+
+00:06:31.860 --> 00:06:32.600
+signifie une identité
+
+00:06:32.600 --> 00:06:33.280
+que vous pouvez attacher
+
+00:06:33.280 --> 00:06:34.440
+à plusieurs ressources Azure choisies.
+
+00:06:34.900 --> 00:06:35.860
+Donc quand vous entendez ces noms,
+
+00:06:35.960 --> 00:06:36.720
+gardez ce schéma en tête.
+
+00:06:38.480 --> 00:06:39.220
+maîtresse de l'application.
+
+00:06:39.780 --> 00:06:40.620
+Le principal de service
+
+00:06:40.620 --> 00:06:41.680
+est son identité opérationnelle
+
+00:06:41.680 --> 00:06:42.360
+au sein de votre entreprise.
+
+00:06:42.860 --> 00:06:43.560
+Une identité gérée
+
+00:06:43.560 --> 00:06:44.600
+est un principal de service
+
+00:06:44.600 --> 00:06:45.160
+qu'Azure crée
+
+00:06:45.160 --> 00:06:46.800
+et gère pour une ressource Azure.
+
+00:06:47.520 --> 00:06:48.300
+Cela peut sembler être
+
+00:06:48.300 --> 00:06:49.260
+un détail de nomenclature anodin
+
+00:06:49.260 --> 00:06:49.980
+jusqu'à ce qu'une application
+
+00:06:49.980 --> 00:06:50.720
+nécessite un mot de passe
+
+00:06:50.720 --> 00:06:51.220
+de base de données.
+
+00:06:51.900 --> 00:06:52.960
+Alors ces différences déterminent
+
+00:06:52.960 --> 00:06:53.580
+si ce mot de passe
+
+00:06:53.580 --> 00:06:54.580
+finit dans un fichier de code,
+
+00:06:54.740 --> 00:06:55.580
+un paramètre de pipeline
+
+00:06:55.580 --> 00:06:56.640
+ou nulle part.
+
+00:06:57.760 --> 00:06:58.760
+Suivons une requête normale
+
+00:06:58.760 --> 00:06:59.920
+depuis une charge de travail Azure
+
+00:06:59.920 --> 00:07:00.960
+demandant l'accès au service
+
+00:07:00.960 --> 00:07:01.600
+dont elle a besoin.
+
+00:07:03.200 --> 00:07:03.860
+Que fait une identité
+
+00:07:03.860 --> 00:07:04.540
+de charge de travail
+
+00:07:04.540 --> 00:07:05.700
+lors d'une requête ?
+
+00:07:05.700 --> 00:07:06.740
+Imaginez une application logique
+
+00:07:06.740 --> 00:07:07.640
+qui s'exécute chaque matin
+
+00:07:07.640 --> 00:07:08.460
+et a besoin d'un mot de passe
+
+00:07:08.460 --> 00:07:09.200
+stocké dans Azure qui vole.
+
+00:07:10.020 --> 00:07:11.040
+Ce mot de passe peut appartenir
+
+00:07:11.040 --> 00:07:11.600
+à une base de données,
+
+00:07:11.740 --> 00:07:12.460
+un système partenaire
+
+00:07:12.460 --> 00:07:13.140
+ou un ancien service
+
+00:07:13.140 --> 00:07:14.200
+nécessitant encore un mot de passe.
+
+00:07:14.520 --> 00:07:15.240
+L'application logique
+
+00:07:15.240 --> 00:07:15.960
+a besoin d'un mot de passe
+
+00:07:15.960 --> 00:07:16.500
+pour faire son travail.
+
+00:07:16.840 --> 00:07:17.520
+L'ancienne méthode
+
+00:07:17.520 --> 00:07:18.340
+crée un problème délicat.
+
+00:07:18.660 --> 00:07:19.360
+Vous placez le mot de passe
+
+00:07:19.360 --> 00:07:19.980
+de la base de données
+
+00:07:19.980 --> 00:07:20.660
+dans le flux de travail
+
+00:07:20.660 --> 00:07:21.500
+de l'application logique
+
+00:07:21.500 --> 00:07:22.760
+ou dans un paramètre de connexion.
+
+00:07:23.340 --> 00:07:23.640
+Mais maintenant,
+
+00:07:23.700 --> 00:07:24.340
+le flux de travail a besoin
+
+00:07:24.340 --> 00:07:25.300
+que son propre secret soit protégé.
+
+00:07:25.580 --> 00:07:26.240
+Quelqu'un doit le créer,
+
+00:07:26.340 --> 00:07:27.160
+le copier, le stocker,
+
+00:07:27.220 --> 00:07:27.820
+le faire pivoter
+
+00:07:35.700 --> 00:07:37.280
+L'application logique démarre
+
+00:07:37.280 --> 00:07:38.140
+et demande à EntraID
+
+00:07:38.140 --> 00:07:38.860
+un jeton d'accès
+
+00:07:38.860 --> 00:07:39.540
+de courte durée.
+
+00:07:40.140 --> 00:07:40.900
+Elle ne saisit pas de notre passe.
+
+00:07:41.360 --> 00:07:41.780
+Elle ne cherche pas
+
+00:07:41.780 --> 00:07:42.260
+de secret client.
+
+00:07:43.080 --> 00:07:44.260
+Azure reconnaît l'identité gérée
+
+00:07:44.260 --> 00:07:45.540
+connectée à cette application logique
+
+00:07:45.540 --> 00:07:46.180
+et gère la preuve
+
+00:07:46.180 --> 00:07:46.880
+en arrière-plan.
+
+00:07:47.640 --> 00:07:48.900
+EntraID vérifie ensuite deux choses.
+
+00:07:49.260 --> 00:07:49.580
+Premièrement,
+
+00:07:49.640 --> 00:07:50.280
+il vérifie l'identité.
+
+00:07:50.820 --> 00:07:51.240
+Cette requête
+
+00:07:51.240 --> 00:07:51.940
+provient-elle vraiment
+
+00:07:51.940 --> 00:07:52.820
+de l'identité gérée
+
+00:07:52.820 --> 00:07:55.140
+attachée à cette application logique ?
+
+00:07:55.140 --> 00:07:55.560
+Deuxièmement,
+
+00:07:55.760 --> 00:07:56.800
+il vérifie ce que cette identité
+
+00:07:56.800 --> 00:07:57.520
+peut demander.
+
+00:07:58.140 --> 00:07:58.840
+L'application logique
+
+00:07:58.840 --> 00:08:00.280
+a-t-elle reçu l'accès à KeyVolt ?
+
+00:08:00.280 --> 00:08:01.800
+Si la requête réussit ses contrôles,
+
+00:08:01.800 --> 00:08:03.700
+Entra émette un jeton d'accès
+
+00:08:03.700 --> 00:08:04.280
+pour KeyVolt.
+
+00:08:05.020 --> 00:08:05.780
+Considérez ce jeton
+
+00:08:05.780 --> 00:08:06.800
+comme un laissé-passé temporaire
+
+00:08:06.800 --> 00:08:08.260
+créé pour une destination spécifique
+
+00:08:08.260 --> 00:08:09.380
+plutôt que comme un pass général
+
+00:08:09.380 --> 00:08:10.020
+qui ouvre tout.
+
+00:08:10.680 --> 00:08:11.420
+L'application logique
+
+00:08:11.420 --> 00:08:12.400
+envoie ce jeton à KeyVolt.
+
+00:08:12.780 --> 00:08:13.740
+KeyVolt lit le jeton
+
+00:08:13.740 --> 00:08:15.000
+et vérifie ses propres règles d'accès.
+
+00:08:15.760 --> 00:08:16.780
+Pose une question plus précise.
+
+00:08:17.180 --> 00:08:17.660
+Cette identité
+
+00:08:17.660 --> 00:08:19.840
+peut-elle lire ce secret spécifique ?
+
+00:08:19.840 --> 00:08:20.620
+Si la réponse est oui,
+
+00:08:20.780 --> 00:08:21.980
+KeyVolt renvoie le secret.
+
+00:08:22.760 --> 00:08:23.540
+Si la réponse est non,
+
+00:08:23.620 --> 00:08:24.500
+KeyVolt bloque la requête.
+
+00:08:25.060 --> 00:08:26.300
+Cela nous donne deux termes techniques
+
+00:08:26.300 --> 00:08:27.240
+mais faciles à comprendre
+
+00:08:27.240 --> 00:08:28.020
+une fois séparés.
+
+00:08:29.040 --> 00:08:31.420
+L'authentification répond à qui est-ce ?
+
+00:08:31.420 --> 00:08:32.140
+Dans notre exemple,
+
+00:08:32.240 --> 00:08:33.100
+l'authentification prouve
+
+00:08:33.100 --> 00:08:34.040
+que la requête provient bien
+
+00:08:34.040 --> 00:08:34.860
+de l'identité managée
+
+00:08:34.860 --> 00:08:35.460
+de la logic app.
+
+00:08:36.020 --> 00:08:36.880
+L'autorisation répond à
+
+00:08:36.880 --> 00:08:38.080
+que peut-elle faire ?
+
+00:08:38.080 --> 00:08:39.000
+L'autorisation décide
+
+00:08:39.000 --> 00:08:39.840
+si cette logic app
+
+00:08:39.840 --> 00:08:41.100
+peut lire ce secret spécifique
+
+00:08:41.100 --> 00:08:41.740
+dans KeyVolt.
+
+00:08:42.280 --> 00:08:43.380
+Ce sont des contrôles distincts
+
+00:08:43.380 --> 00:08:44.060
+qui doivent le rester.
+
+00:08:44.680 --> 00:08:45.280
+Une charge de travail
+
+00:08:45.280 --> 00:08:46.100
+peut prouver parfaitement
+
+00:08:46.100 --> 00:08:46.660
+son identité
+
+00:08:46.660 --> 00:08:47.540
+et se voir tout de même
+
+00:08:47.540 --> 00:08:48.160
+refuser l'accès.
+
+00:08:48.500 --> 00:08:49.040
+Ce n'est pas un défaut.
+
+00:08:49.380 --> 00:08:50.560
+Cela signifie que les limites fonctionnent.
+
+00:08:50.780 --> 00:08:51.560
+C'est ici que les débutants
+
+00:08:51.560 --> 00:08:52.380
+se font souvent piéger.
+
+00:08:53.080 --> 00:08:54.300
+Ils activent une identité managée,
+
+00:08:54.560 --> 00:08:55.340
+voient qu'Azure l'a créée
+
+00:08:55.340 --> 00:08:56.580
+et s'attendent à ce que l'application
+
+00:08:56.580 --> 00:08:57.920
+accède immédiatement à tout.
+
+00:08:58.440 --> 00:08:59.280
+Mais une identité seule
+
+00:08:59.280 --> 00:09:00.040
+n'accorde pas d'accès.
+
+00:09:00.400 --> 00:09:01.360
+La logic app a toujours besoin
+
+00:09:01.360 --> 00:09:02.220
+d'un rôle et d'une autorisation.
+
+00:09:02.760 --> 00:09:04.400
+Quelqu'un doit autoriser cette identité
+
+00:09:04.400 --> 00:09:05.180
+à lire le secret requis,
+
+00:09:05.400 --> 00:09:06.140
+utiliser l'API
+
+00:09:06.140 --> 00:09:07.780
+ou atteindre la ressource nécessaire.
+
+00:09:08.600 --> 00:09:09.360
+Azure crée le badge,
+
+00:09:09.520 --> 00:09:10.260
+mais c'est vous qui décidez
+
+00:09:10.260 --> 00:09:11.300
+quelle porte ce badge ouvre.
+
+00:09:11.820 --> 00:09:12.280
+Comparez cela
+
+00:09:12.280 --> 00:09:13.020
+avec l'ancienne configuration.
+
+00:09:13.540 --> 00:09:14.060
+Vous pouviez avoir
+
+00:09:14.060 --> 00:09:14.840
+une chaîne de connexion
+
+00:09:14.840 --> 00:09:15.800
+contenant un nom de serveur,
+
+00:09:15.860 --> 00:09:16.360
+de base de données,
+
+00:09:16.480 --> 00:09:17.220
+un nom d'utilisateur
+
+00:09:17.220 --> 00:09:17.720
+et un mot de passe.
+
+00:09:18.020 --> 00:09:18.460
+Vous pouviez avoir
+
+00:09:18.460 --> 00:09:19.220
+un secret client copié
+
+00:09:19.220 --> 00:09:19.740
+dans les paramètres
+
+00:09:19.740 --> 00:09:20.140
+d'une application.
+
+00:09:20.480 --> 00:09:20.780
+Vous pouviez avoir
+
+00:09:20.780 --> 00:09:21.580
+un certificat stocké
+
+00:09:21.580 --> 00:09:22.460
+là où un pipeline de build
+
+00:09:22.460 --> 00:09:23.100
+pouvait y accéder,
+
+00:09:23.200 --> 00:09:23.660
+pouvait y accéder.
+
+00:09:23.980 --> 00:09:24.460
+Vous pouviez avoir
+
+00:09:24.460 --> 00:09:25.080
+le même mot de passe
+
+00:09:25.080 --> 00:09:26.040
+copié dans plusieurs fichiers
+
+00:09:26.040 --> 00:09:26.600
+de configuration
+
+00:09:26.600 --> 00:09:27.320
+pour faire communiquer
+
+00:09:27.320 --> 00:09:27.820
+des applications.
+
+00:09:28.400 --> 00:09:29.120
+Chaque copie devient
+
+00:09:29.120 --> 00:09:30.440
+un risque de perte de contrôle.
+
+00:09:31.720 --> 00:09:32.620
+Quelqu'un change le mot de passe
+
+00:09:32.620 --> 00:09:33.480
+et un traitement nocturne
+
+00:09:33.480 --> 00:09:34.240
+cesse de fonctionner.
+
+00:09:34.780 --> 00:09:35.540
+Quelqu'un oublie un secret
+
+00:09:35.540 --> 00:09:36.380
+dans un fichier de test
+
+00:09:36.380 --> 00:09:37.500
+et il finit dans le contrôle de source.
+
+00:09:38.100 --> 00:09:39.100
+Quelqu'un trouve des identifiants
+
+00:09:39.100 --> 00:09:39.860
+dans un vieux pipeline
+
+00:09:39.860 --> 00:09:40.740
+et personne ne sait
+
+00:09:40.740 --> 00:09:41.500
+s'il fonctionne encore.
+
+00:09:42.140 --> 00:09:43.240
+Avec une identité managée,
+
+00:09:43.420 --> 00:09:44.120
+la logic app demande
+
+00:09:44.120 --> 00:09:45.160
+un jeton au moment opportun.
+
+00:09:45.160 --> 00:09:46.520
+Le jeton expire
+
+00:09:46.520 --> 00:09:47.360
+après une courte période.
+
+00:09:47.960 --> 00:09:48.860
+La logic app n'a plus besoin
+
+00:09:48.860 --> 00:09:49.860
+d'usurper un utilisateur
+
+00:09:49.860 --> 00:09:50.480
+et le développeur
+
+00:09:50.480 --> 00:09:51.180
+n'a plus à conserver
+
+00:09:51.180 --> 00:09:52.040
+de mot de passe permanent.
+
+00:09:53.060 --> 00:09:54.020
+Cela ne signifie pas
+
+00:09:54.020 --> 00:09:55.440
+que le jeton a un pouvoir illimité.
+
+00:09:56.340 --> 00:09:57.140
+Le jeton aide juste
+
+00:09:57.140 --> 00:09:57.820
+la charge de travail
+
+00:09:57.820 --> 00:09:59.060
+à atteindre le service prévu
+
+00:09:59.060 --> 00:10:00.520
+et le service vérifie
+
+00:10:00.520 --> 00:10:01.220
+les permissions liées
+
+00:10:01.220 --> 00:10:01.920
+à cette identité.
+
+00:10:03.220 --> 00:10:04.280
+Un laisser-passer temporaire
+
+00:10:04.280 --> 00:10:04.920
+à usage restreint
+
+00:10:04.920 --> 00:10:05.480
+est très différent
+
+00:10:05.480 --> 00:10:06.020
+de la distribution
+
+00:10:06.020 --> 00:10:06.520
+d'un mot de passe
+
+00:10:06.520 --> 00:10:07.180
+maître permanent.
+
+00:10:07.720 --> 00:10:08.260
+Le flux moderne
+
+00:10:08.260 --> 00:10:09.020
+résout donc un problème
+
+00:10:09.020 --> 00:10:09.560
+très concret.
+
+00:10:10.500 --> 00:10:11.540
+Un logiciel peut accéder
+
+00:10:11.540 --> 00:10:12.220
+au bon service
+
+00:10:12.220 --> 00:10:13.420
+sans emprunter un compte humain
+
+00:10:13.420 --> 00:10:14.500
+ou stocker un mot de passe
+
+00:10:14.500 --> 00:10:15.140
+mais ce chemin
+
+00:10:15.140 --> 00:10:16.280
+devient dangereux
+
+00:10:16.280 --> 00:10:17.460
+si l'identité a trop
+
+00:10:17.460 --> 00:10:18.040
+de permissions
+
+00:10:18.040 --> 00:10:18.980
+ou si quelqu'un
+
+00:10:18.980 --> 00:10:20.580
+vole son moyen
+
+00:10:20.580 --> 00:10:22.000
+d'authentification.
+
+00:10:23.660 --> 00:10:24.340
+Pourquoi les identités
+
+00:10:24.340 --> 00:10:24.920
+de charge de travail
+
+00:10:24.920 --> 00:10:25.560
+ont besoin de leur propre
+
+00:10:25.560 --> 00:10:26.480
+règle de sécurité ?
+
+00:10:26.480 --> 00:10:27.440
+Certes, les jetons sont plus propres
+
+00:10:27.440 --> 00:10:28.260
+que le partage de mot de passe
+
+00:10:28.260 --> 00:10:29.240
+mais une identité de charge
+
+00:10:29.240 --> 00:10:30.160
+de travail nécessite tout de même
+
+00:10:30.160 --> 00:10:30.980
+une protection sérieuse.
+
+00:10:31.640 --> 00:10:32.560
+Imaginez cela comme un robot
+
+00:10:32.560 --> 00:10:33.340
+qui travaille dans votre bureau.
+
+00:10:33.760 --> 00:10:34.260
+Il ne peut pas appuyer
+
+00:10:34.260 --> 00:10:34.740
+sur un téléphone
+
+00:10:34.740 --> 00:10:35.420
+ou saisir un code.
+
+00:10:36.580 --> 00:10:37.400
+Certaines charges de travail
+
+00:10:37.400 --> 00:10:38.320
+fonctionnent toute la journée
+
+00:10:38.320 --> 00:10:39.060
+appelant des services,
+
+00:10:39.180 --> 00:10:39.920
+déplaçant des fichiers,
+
+00:10:40.020 --> 00:10:40.580
+lisant des données
+
+00:10:40.580 --> 00:10:41.560
+et déployant du code
+
+00:10:41.560 --> 00:10:42.180
+sans que personne
+
+00:10:42.180 --> 00:10:42.880
+ne regarde l'écran.
+
+00:10:43.320 --> 00:10:43.820
+Dans certains cas,
+
+00:10:43.820 --> 00:10:44.560
+une application a accès
+
+00:10:44.560 --> 00:10:45.220
+à plus de systèmes
+
+00:10:45.220 --> 00:10:45.680
+qu'un employé
+
+00:10:45.680 --> 00:10:46.620
+n'en aura jamais besoin.
+
+00:10:47.520 --> 00:10:48.200
+Cela crée un type
+
+00:10:48.200 --> 00:10:48.780
+de risque différent.
+
+00:10:49.240 --> 00:10:49.680
+Vous pouvez demander
+
+00:10:49.680 --> 00:10:50.120
+à une personne
+
+00:10:50.120 --> 00:10:51.120
+d'approuver une invite MFA
+
+00:10:51.120 --> 00:10:52.320
+ou d'utiliser une clé de sécurité.
+
+00:10:52.820 --> 00:10:53.240
+Une application
+
+00:10:53.240 --> 00:10:53.880
+ne peut faire ni l'ordre.
+
+00:10:54.200 --> 00:10:54.660
+Par conséquent,
+
+00:10:54.700 --> 00:10:55.380
+un attaquant n'essaiera pas
+
+00:10:55.380 --> 00:10:56.060
+de piéger l'application
+
+00:10:56.060 --> 00:10:56.780
+pour qu'elle appuie sur approuve.
+
+00:10:57.060 --> 00:10:57.680
+Il cherchera plutôt
+
+00:10:57.680 --> 00:10:58.520
+ce que l'application utilise.
+
+00:10:58.960 --> 00:10:59.380
+Il peut s'agir
+
+00:10:59.380 --> 00:11:00.060
+d'un secret client,
+
+00:11:00.200 --> 00:11:00.880
+d'un certificat,
+
+00:11:00.980 --> 00:11:01.600
+d'un jeton volé
+
+00:11:01.600 --> 00:11:02.240
+ou d'autorisation
+
+00:11:02.240 --> 00:11:03.140
+bien trop large
+
+00:11:03.140 --> 00:11:03.800
+dès le départ.
+
+00:11:05.380 --> 00:11:06.120
+Imaginez un développeur
+
+00:11:06.120 --> 00:11:07.040
+configurant une nouvelle inscription
+
+00:11:07.040 --> 00:11:07.500
+d'application
+
+00:11:07.500 --> 00:11:08.440
+pour un petit outil interne.
+
+00:11:09.040 --> 00:11:09.840
+Il crée un secret client,
+
+00:11:09.920 --> 00:11:10.520
+le colle dans un fichier
+
+00:11:10.520 --> 00:11:11.040
+de configuration
+
+00:11:11.040 --> 00:11:12.400
+et ajoute le même secret
+
+00:11:12.400 --> 00:11:13.140
+à un pipeline de build
+
+00:11:13.140 --> 00:11:13.760
+pour que l'application
+
+00:11:13.760 --> 00:11:15.100
+puisse se déployer automatiquement.
+
+00:11:15.800 --> 00:11:16.440
+L'outil fonctionne
+
+00:11:16.440 --> 00:11:16.840
+et tout le monde
+
+00:11:16.840 --> 00:11:17.460
+passe à autre zone.
+
+00:11:18.120 --> 00:11:18.600
+Des mois plus tard,
+
+00:11:18.660 --> 00:11:19.540
+ce fichier de configuration
+
+00:11:19.540 --> 00:11:20.420
+se retrouve dans un dépôt
+
+00:11:20.420 --> 00:11:20.860
+de code source
+
+00:11:20.860 --> 00:11:21.540
+où quelqu'un copie
+
+00:11:21.540 --> 00:11:22.420
+les paramètres du pipeline
+
+00:11:22.420 --> 00:11:23.340
+dans un autre projet,
+
+00:11:23.500 --> 00:11:24.060
+dans un autre projet.
+
+00:11:24.320 --> 00:11:25.240
+Quiconque obtient ce secret
+
+00:11:25.240 --> 00:11:25.740
+peut se connecter
+
+00:11:25.740 --> 00:11:26.380
+en tant qu'application
+
+00:11:26.380 --> 00:11:27.140
+et non en tant que lui-même
+
+00:11:27.140 --> 00:11:28.240
+jusqu'à ce que le secret expire
+
+00:11:28.240 --> 00:11:29.160
+ou qu'un administrateur
+
+00:11:29.160 --> 00:11:29.640
+le supprime.
+
+00:11:30.300 --> 00:11:30.920
+Entrevois la requête
+
+00:11:30.920 --> 00:11:31.760
+comme provenant de l'application.
+
+00:11:32.240 --> 00:11:33.180
+C'est pourquoi un secret client
+
+00:11:33.180 --> 00:11:33.980
+mérite la même attention
+
+00:11:33.980 --> 00:11:34.680
+qu'un mot de passe fort
+
+00:11:34.680 --> 00:11:35.700
+et pourquoi il devrait être
+
+00:11:35.700 --> 00:11:36.280
+le dernier choix
+
+00:11:36.280 --> 00:11:37.080
+lorsqu'une meilleure méthode
+
+00:11:37.080 --> 00:11:38.120
+de connexion existe.
+
+00:11:39.200 --> 00:11:39.900
+Pour une charge de travail
+
+00:11:39.900 --> 00:11:40.880
+qui s'exécute dans Azure,
+
+00:11:41.040 --> 00:11:42.120
+commencez par une identité gérée
+
+00:11:42.120 --> 00:11:42.660
+lorsque le service
+
+00:11:42.660 --> 00:11:43.240
+le prend en charge.
+
+00:11:44.260 --> 00:11:45.220
+Pour le code qui s'exécute
+
+00:11:45.220 --> 00:11:45.780
+en dehors d'Azure,
+
+00:11:45.900 --> 00:11:47.140
+comme un pipeline GitHub Actions,
+
+00:11:47.380 --> 00:11:48.180
+examinez la fédération
+
+00:11:48.180 --> 00:11:49.160
+d'identité de charge de travail.
+
+00:11:49.880 --> 00:11:51.120
+Cette expression semble compliquée
+
+00:11:51.120 --> 00:11:51.940
+mais l'idée est simple.
+
+00:11:52.800 --> 00:11:53.480
+GitHub peut prouver
+
+00:11:53.480 --> 00:11:54.900
+quel workflow est en cours d'exécution,
+
+00:11:55.020 --> 00:11:55.980
+de quel dépôt il provient
+
+00:11:55.980 --> 00:11:56.820
+et dans quelles conditions
+
+00:11:56.820 --> 00:11:57.400
+il a démarré.
+
+00:11:57.400 --> 00:11:58.780
+Entra fait confiance
+
+00:11:58.780 --> 00:11:59.280
+à cette preuve
+
+00:11:59.280 --> 00:12:00.420
+pour une configuration définie
+
+00:12:00.420 --> 00:12:01.020
+puis met un jeton
+
+00:12:01.020 --> 00:12:01.600
+à courte durée de vie
+
+00:12:01.600 --> 00:12:02.180
+vers le pipeline.
+
+00:12:03.000 --> 00:12:03.720
+Aucun secret entra
+
+00:12:03.720 --> 00:12:04.340
+à longue durée de vie
+
+00:12:04.340 --> 00:12:05.420
+n'a besoin de rester dans GitHub
+
+00:12:05.420 --> 00:12:06.320
+en attendant d'être copié.
+
+00:12:07.240 --> 00:12:08.220
+Si ni l'identité gérée
+
+00:12:08.220 --> 00:12:09.240
+ni la fédération
+
+00:12:09.240 --> 00:12:10.380
+ne fonctionnent pour votre application,
+
+00:12:10.560 --> 00:12:11.560
+un certificat est généralement
+
+00:12:11.560 --> 00:12:12.120
+un meilleur choix
+
+00:12:12.120 --> 00:12:12.780
+qu'un secret client.
+
+00:12:13.180 --> 00:12:14.220
+Les certificats nécessitent
+
+00:12:14.220 --> 00:12:15.320
+toujours un stockage sécurisé
+
+00:12:15.320 --> 00:12:16.260
+et un renouvellement planifié
+
+00:12:16.260 --> 00:12:17.080
+mais ils sont plus difficiles
+
+00:12:17.080 --> 00:12:17.800
+à copier et à utiliser
+
+00:12:17.800 --> 00:12:18.220
+par hasard
+
+00:12:18.220 --> 00:12:19.140
+qu'un secret en texte clair.
+
+00:12:19.740 --> 00:12:20.840
+Les secrets clients existent toujours
+
+00:12:20.840 --> 00:12:21.880
+car certaines anciennes applications
+
+00:12:21.880 --> 00:12:22.140
+en ont.
+
+00:12:22.540 --> 00:12:23.460
+Traitez-les comme une exception
+
+00:12:23.460 --> 00:12:24.260
+pas comme la norme.
+
+00:12:24.260 --> 00:12:25.680
+Le contrôle suivant est l'autorisation.
+
+00:12:26.040 --> 00:12:27.300
+Une identité ne devrait recevoir
+
+00:12:27.300 --> 00:12:28.440
+que ce que sa fonction exige.
+
+00:12:29.100 --> 00:12:30.080
+Si une application de reporting
+
+00:12:30.080 --> 00:12:31.160
+a besoin d'un dossier SharePoint,
+
+00:12:31.280 --> 00:12:31.860
+ne lui donnez pas accès
+
+00:12:31.860 --> 00:12:32.360
+à tous les sites.
+
+00:12:32.960 --> 00:12:33.660
+Si une charge de travail
+
+00:12:33.660 --> 00:12:34.800
+a besoin d'un secret dans Key Vault,
+
+00:12:34.980 --> 00:12:35.700
+ne lui donnez pas la permission
+
+00:12:35.700 --> 00:12:36.480
+de lire tous les secrets.
+
+00:12:37.260 --> 00:12:38.300
+Si un pipeline déploie
+
+00:12:38.300 --> 00:12:39.420
+vers un groupe de ressources Azure,
+
+00:12:39.520 --> 00:12:40.140
+ne lui accordez pas
+
+00:12:40.140 --> 00:12:40.960
+un accès propriétaire
+
+00:12:40.960 --> 00:12:41.620
+sur tout l'abonnement.
+
+00:12:42.440 --> 00:12:42.940
+Un accès large
+
+00:12:42.940 --> 00:12:44.080
+semble simple lors de la configuration
+
+00:12:44.080 --> 00:12:45.480
+mais transforme une identité volée
+
+00:12:45.480 --> 00:12:46.500
+en un incident bien plus grave.
+
+00:12:47.720 --> 00:12:48.320
+Microsoft Entra
+
+00:12:48.320 --> 00:12:49.040
+peut aussi appliquer
+
+00:12:49.040 --> 00:12:49.800
+l'accès conditionnel
+
+00:12:49.800 --> 00:12:50.940
+aux identités de charge de travail.
+
+00:12:51.440 --> 00:12:52.020
+Il s'agit de règles
+
+00:12:52.020 --> 00:12:52.600
+qu'Entra vérifie
+
+00:12:52.600 --> 00:12:53.380
+lorsqu'il émet un jeton.
+
+00:12:53.820 --> 00:12:54.280
+Par exemple,
+
+00:12:54.680 --> 00:12:55.640
+une stratégie peut limiter
+
+00:12:55.640 --> 00:12:56.320
+une charge de travail
+
+00:12:56.320 --> 00:12:57.220
+aux emplacements prévus
+
+00:12:57.220 --> 00:12:58.120
+ou réagir aux signaux de risque.
+
+00:12:58.780 --> 00:12:59.620
+L'application ne recevra
+
+00:12:59.620 --> 00:13:00.480
+pas de demande MFA
+
+00:13:00.480 --> 00:13:01.540
+mais Entra peut décider
+
+00:13:01.540 --> 00:13:02.440
+si les conditions de la requête
+
+00:13:02.440 --> 00:13:03.180
+semblent acceptables.
+
+00:13:04.480 --> 00:13:05.480
+Les journaux sont tout aussi importants.
+
+00:13:06.080 --> 00:13:07.100
+Examiner les connexions,
+
+00:13:07.340 --> 00:13:08.540
+surveiller les échecs répétés,
+
+00:13:08.940 --> 00:13:09.900
+les accès inhabituels,
+
+00:13:10.140 --> 00:13:11.460
+l'activité soudaine
+
+00:13:11.460 --> 00:13:12.500
+à des heures étranges
+
+00:13:12.500 --> 00:13:13.700
+ou l'appel de services
+
+00:13:13.700 --> 00:13:14.460
+inconnu.
+
+00:13:15.980 --> 00:13:16.660
+Microsoft Entra
+
+00:13:16.660 --> 00:13:17.280
+ID Protection
+
+00:13:17.280 --> 00:13:18.120
+aide à identifier
+
+00:13:18.120 --> 00:13:19.020
+les activités risquées
+
+00:13:19.020 --> 00:13:19.960
+mais aucun outil
+
+00:13:19.960 --> 00:13:20.300
+ne peut dire
+
+00:13:20.300 --> 00:13:21.080
+si une ancienne application
+
+00:13:21.080 --> 00:13:21.740
+est toujours utile.
+
+00:13:22.420 --> 00:13:23.200
+Une personne doit détenir
+
+00:13:23.200 --> 00:13:23.640
+cette réponse.
+
+00:13:24.020 --> 00:13:25.060
+Chaque identité de charge de travail
+
+00:13:25.060 --> 00:13:26.320
+doit avoir un propriétaire désigné.
+
+00:13:26.560 --> 00:13:27.440
+Ce propriétaire doit savoir
+
+00:13:27.440 --> 00:13:28.100
+pourquoi elle existe,
+
+00:13:28.200 --> 00:13:28.760
+ce qu'elle peut accéder,
+
+00:13:28.860 --> 00:13:29.520
+comment elle se connecte
+
+00:13:29.520 --> 00:13:30.880
+et quand elle sera réévaluée.
+
+00:13:31.640 --> 00:13:32.640
+Lorsque l'application disparaît,
+
+00:13:32.760 --> 00:13:33.660
+son identité et ses permissions
+
+00:13:33.660 --> 00:13:34.440
+doivent disparaître aussi.
+
+00:13:35.080 --> 00:13:35.880
+De nombreuses entreprises
+
+00:13:35.880 --> 00:13:37.120
+traitent la sécurité des applications
+
+00:13:37.120 --> 00:13:37.880
+comme une tâche ponctueuse.
+
+00:13:38.280 --> 00:13:39.460
+Créer le principal de service,
+
+00:13:39.700 --> 00:13:40.380
+accorder l'accès,
+
+00:13:40.680 --> 00:13:41.560
+vérifier que l'app fonctionne
+
+00:13:41.560 --> 00:13:42.280
+et l'oublier.
+
+00:13:42.780 --> 00:13:43.360
+Mais les vieux projets
+
+00:13:43.360 --> 00:13:44.120
+ne se nettoient pas seuls
+
+00:13:44.120 --> 00:13:45.720
+et un principal de service inutilisé
+
+00:13:45.720 --> 00:13:46.400
+peut conserver ses droits
+
+00:13:46.400 --> 00:13:46.920
+pendant des années.
+
+00:13:47.580 --> 00:13:48.480
+Un certificat oublié
+
+00:13:48.480 --> 00:13:49.180
+peut rester valide.
+
+00:13:50.120 --> 00:13:50.720
+Une ancienne équipe
+
+00:13:50.720 --> 00:13:51.720
+peut laisser une automatisation
+
+00:13:51.720 --> 00:13:52.700
+inexpliquée que personne
+
+00:13:52.700 --> 00:13:53.340
+n'ose désactiver
+
+00:13:53.340 --> 00:13:54.200
+par peur de tout casser.
+
+00:13:55.120 --> 00:13:56.100
+Cette incertitude est le risque,
+
+00:13:56.180 --> 00:13:56.620
+vous n'avez pas besoin
+
+00:13:56.620 --> 00:13:57.980
+de mémoriser chaque paramètre intra.
+
+00:13:58.460 --> 00:13:59.360
+Il vous faut une méthode simple
+
+00:13:59.360 --> 00:14:00.220
+pour choisir le bon modèle
+
+00:14:00.220 --> 00:14:01.140
+puis vérifier l'accès
+
+00:14:01.140 --> 00:14:02.440
+avant la mise en service.
+
+00:14:03.580 --> 00:14:04.360
+Choisir le bon modèle
+
+00:14:04.360 --> 00:14:05.160
+sans trop réfléchir
+
+00:14:05.160 --> 00:14:06.320
+n'est pas nécessaire
+
+00:14:06.320 --> 00:14:07.180
+d'en faire un énorme projet
+
+00:14:07.180 --> 00:14:07.860
+d'architecture.
+
+00:14:08.360 --> 00:14:09.060
+Commencez par une question
+
+00:14:09.060 --> 00:14:10.540
+où la charge de travail s'exécute.
+
+00:14:11.040 --> 00:14:12.200
+Si elle tourne dans Azure VM,
+
+00:14:12.560 --> 00:14:14.080
+App Service, Function, Logic App,
+
+00:14:14.180 --> 00:14:15.040
+commencez par vérifier
+
+00:14:15.040 --> 00:14:16.520
+l'identité managée.
+
+00:14:17.560 --> 00:14:18.040
+Activez-la,
+
+00:14:18.200 --> 00:14:19.200
+puis accordez à cette identité
+
+00:14:19.200 --> 00:14:20.060
+le rôle ou la permission
+
+00:14:20.060 --> 00:14:20.920
+minimale requise.
+
+00:14:22.140 --> 00:14:22.900
+Une fonction qui lit
+
+00:14:22.900 --> 00:14:23.720
+uniquement des blobs
+
+00:14:23.720 --> 00:14:24.620
+d'un compte de stockage
+
+00:14:24.620 --> 00:14:26.060
+doit accéder à ce compte,
+
+00:14:26.200 --> 00:14:27.520
+pas à tous les comptes
+
+00:14:27.520 --> 00:14:28.120
+de l'abonnement.
+
+00:14:30.070 --> 00:14:30.610
+Une Logic App
+
+00:14:30.610 --> 00:14:31.470
+nécessitant un secret
+
+00:14:31.470 --> 00:14:32.530
+Key Vault doit accéder
+
+00:14:32.530 --> 00:14:33.030
+à ce secret
+
+00:14:33.030 --> 00:14:34.350
+et non à l'ensemble du coffre.
+
+00:14:34.850 --> 00:14:35.910
+L'emplacement du code
+
+00:14:35.910 --> 00:14:36.330
+en dit long.
+
+00:14:37.130 --> 00:14:38.250
+Si le code tourne hors d'Azure,
+
+00:14:38.370 --> 00:14:39.310
+comme dans GitHub Actions
+
+00:14:39.310 --> 00:14:40.070
+ou un autre cloud,
+
+00:14:40.270 --> 00:14:41.090
+utilisez la fédération
+
+00:14:41.090 --> 00:14:42.470
+d'identité de charge de travail.
+
+00:14:43.110 --> 00:14:43.890
+La plateforme externe
+
+00:14:43.890 --> 00:14:44.710
+prouve son identité
+
+00:14:44.710 --> 00:14:45.730
+à l'aide de son propre jeton
+
+00:14:45.730 --> 00:14:46.010
+à prouver.
+
+00:14:46.430 --> 00:14:47.530
+Entra vérifie cette confiance,
+
+00:14:47.530 --> 00:14:48.350
+puis fournit à la charge
+
+00:14:48.350 --> 00:14:49.070
+de travail un jeton
+
+00:14:49.070 --> 00:14:50.050
+Entra à courte durée de vie
+
+00:14:50.050 --> 00:14:50.770
+qui permet à un pipeline
+
+00:14:50.770 --> 00:14:51.770
+de déployer sans conserver
+
+00:14:51.770 --> 00:14:52.650
+de secret à longue durée de vie
+
+00:14:52.650 --> 00:14:53.230
+dans ses paramètres.
+
+00:14:54.490 --> 00:14:55.050
+La troisième question
+
+00:14:55.050 --> 00:14:55.730
+s'applique aux applications
+
+00:14:55.730 --> 00:14:56.230
+personnalisées.
+
+00:14:56.470 --> 00:14:57.210
+L'application doit-elle
+
+00:14:57.210 --> 00:14:58.250
+se connecter en son nom propre,
+
+00:14:58.390 --> 00:14:59.030
+fonctionner dans plusieurs
+
+00:14:59.030 --> 00:15:00.070
+organisations ou demander
+
+00:15:00.070 --> 00:15:00.670
+des autorisations
+
+00:15:00.670 --> 00:15:01.870
+pour Microsoft 365
+
+00:15:01.870 --> 00:15:02.890
+ou un autre service
+
+00:15:02.890 --> 00:15:04.490
+protégé par Entra ?
+
+00:15:04.490 --> 00:15:05.170
+Oh !
+
+00:15:05.170 --> 00:15:05.910
+Si oui, vous utiliserez
+
+00:15:05.910 --> 00:15:06.790
+généralement une inscription
+
+00:15:06.790 --> 00:15:07.330
+d'application
+
+00:15:07.330 --> 00:15:08.270
+et un principal de service.
+
+00:15:08.750 --> 00:15:09.770
+L'inscription de l'application
+
+00:15:09.770 --> 00:15:10.450
+décrit l'application.
+
+00:15:10.890 --> 00:15:11.670
+Le principal de service
+
+00:15:11.670 --> 00:15:12.350
+reçoit l'accès au sein
+
+00:15:12.350 --> 00:15:13.030
+de chaque organisation
+
+00:15:13.030 --> 00:15:14.090
+où l'application s'exécute.
+
+00:15:15.050 --> 00:15:15.730
+Préfication nécessite
+
+00:15:15.730 --> 00:15:16.610
+une information d'identification,
+
+00:15:16.730 --> 00:15:17.550
+privilégie un certificat
+
+00:15:17.550 --> 00:15:18.250
+plutôt qu'un secret client
+
+00:15:18.250 --> 00:15:18.870
+dans la mesure du possible.
+
+00:15:19.650 --> 00:15:20.650
+Un certificat nécessite
+
+00:15:20.650 --> 00:15:21.330
+toujours une manipulation
+
+00:15:21.330 --> 00:15:21.850
+prudente,
+
+00:15:21.930 --> 00:15:22.490
+mais il offre une option
+
+00:15:22.490 --> 00:15:23.290
+plus robuste qu'un secret
+
+00:15:23.290 --> 00:15:24.130
+en texte clair copié
+
+00:15:24.130 --> 00:15:24.630
+entre les personnes
+
+00:15:24.630 --> 00:15:25.210
+et les systèmes.
+
+00:15:26.130 --> 00:15:26.730
+Pensez à un scénario
+
+00:15:26.730 --> 00:15:27.310
+de fichier simple.
+
+00:15:27.770 --> 00:15:28.330
+Vos fichiers de travail
+
+00:15:28.330 --> 00:15:29.050
+personnel commencent
+
+00:15:29.050 --> 00:15:29.890
+généralement dans OneDrive.
+
+00:15:30.250 --> 00:15:30.790
+Les fichiers d'équipe
+
+00:15:30.790 --> 00:15:31.330
+résident généralement
+
+00:15:31.330 --> 00:15:31.690
+dans SharePoint.
+
+00:15:32.150 --> 00:15:32.650
+Cela vous indique
+
+00:15:32.650 --> 00:15:33.370
+où se trouvent les fichiers,
+
+00:15:33.430 --> 00:15:33.950
+mais cela ne donne pas
+
+00:15:33.950 --> 00:15:34.450
+à une application
+
+00:15:34.450 --> 00:15:35.230
+l'accès à l'un ou l'autre
+
+00:15:35.230 --> 00:15:35.750
+et ses emplacements.
+
+00:15:36.050 --> 00:15:36.990
+L'application a toujours besoin
+
+00:15:36.990 --> 00:15:37.970
+de sa propre identité en train.
+
+00:15:38.350 --> 00:15:39.090
+Ensuite, vous déterminez
+
+00:15:39.090 --> 00:15:39.930
+si elle peut lire un dossier,
+
+00:15:40.090 --> 00:15:40.710
+télécharger un fichier
+
+00:15:40.710 --> 00:15:41.430
+ou ne rien faire du tout.
+
+00:15:42.030 --> 00:15:42.730
+L'emplacement du fichier
+
+00:15:42.730 --> 00:15:43.450
+et l'accès de l'application
+
+00:15:43.450 --> 00:15:44.310
+sont deux décisions distinctes.
+
+00:15:44.690 --> 00:15:45.370
+Avant qu'une charge de travail
+
+00:15:45.370 --> 00:15:46.130
+ne soit opérationnelle,
+
+00:15:46.290 --> 00:15:47.150
+posez cinq questions simples.
+
+00:15:47.470 --> 00:15:48.510
+Qui possède l'identité ?
+
+00:15:48.510 --> 00:15:49.630
+A quoi peut-elle accéder ?
+
+00:15:49.630 --> 00:15:50.510
+Comment se connecte-t-elle ?
+
+00:15:50.510 --> 00:15:51.390
+Ou quelqu'un examinera-t-il
+
+00:15:51.390 --> 00:15:51.990
+ses journaux ?
+
+00:15:51.990 --> 00:15:52.530
+Et quand son accès
+
+00:15:52.530 --> 00:15:53.570
+sera-t-il supprimé ?
+
+00:15:53.570 --> 00:15:54.330
+Ces questions sont valables
+
+00:15:54.330 --> 00:15:55.030
+pour une nouvelle application,
+
+00:15:55.450 --> 00:15:56.110
+mais elles exposent aussi
+
+00:15:56.110 --> 00:15:56.850
+les risques des applications
+
+00:15:56.850 --> 00:15:57.990
+déjà présentes dans votre annuaire.
+
+00:15:58.530 --> 00:15:59.210
+Un ancien principal
+
+00:15:59.210 --> 00:16:00.270
+de service sans propriétaire,
+
+00:16:00.390 --> 00:16:00.850
+un secret client
+
+00:16:00.850 --> 00:16:01.590
+dont personne ne souvient
+
+00:16:01.590 --> 00:16:02.690
+et des autorisations étendues
+
+00:16:02.690 --> 00:16:03.470
+que personne ne peut justifier
+
+00:16:03.470 --> 00:16:04.350
+ne pourraient pas rester invisibles
+
+00:16:04.350 --> 00:16:04.930
+simplement parce que
+
+00:16:04.930 --> 00:16:05.750
+l'application existe encore.
+
+00:16:06.210 --> 00:16:06.630
+Vous n'avez pas besoin
+
+00:16:06.630 --> 00:16:07.430
+d'une expertise approfondie
+
+00:16:07.430 --> 00:16:08.270
+en administration provenance.
+
+00:16:08.630 --> 00:16:09.670
+Vous avez besoin d'un inventaire,
+
+00:16:09.870 --> 00:16:10.550
+de la volonté de demander
+
+00:16:10.550 --> 00:16:11.430
+ce que chaque charge de travail
+
+00:16:11.430 --> 00:16:12.130
+fait réellement.
+
+00:16:12.950 --> 00:16:13.610
+Alors, comment effectuer
+
+00:16:13.610 --> 00:16:14.530
+un contrôle de l'identité
+
+00:16:14.530 --> 00:16:15.730
+des charges de travail ?
+
+00:16:15.730 --> 00:16:16.390
+Commencez par lister
+
+00:16:16.390 --> 00:16:17.230
+toutes vos applications,
+
+00:16:17.430 --> 00:16:18.170
+principaux de service
+
+00:16:18.170 --> 00:16:19.050
+et identités gérées,
+
+00:16:19.190 --> 00:16:20.810
+puis assigner un véritable propriétaire
+
+00:16:20.810 --> 00:16:21.390
+à chacune d'elles.
+
+00:16:21.750 --> 00:16:22.390
+C'est la première étape.
+
+00:16:22.850 --> 00:16:23.750
+Ensuite, traquez les secrets
+
+00:16:23.750 --> 00:16:24.590
+qui est encaché dans le code,
+
+00:16:24.690 --> 00:16:25.450
+les fichiers de configuration
+
+00:16:25.450 --> 00:16:26.310
+et les pipelines de build.
+
+00:16:26.830 --> 00:16:27.770
+Si une charge de travail Azure
+
+00:16:27.770 --> 00:16:28.970
+peut utiliser une identité gérée,
+
+00:16:29.150 --> 00:16:30.030
+orientez-la dans cette direction.
+
+00:16:30.630 --> 00:16:31.830
+Puis, examinez les autorisations,
+
+00:16:32.010 --> 00:16:33.390
+supprimez les identités inutilisées
+
+00:16:33.390 --> 00:16:34.830
+et surveillez les journaux de connexion
+
+00:16:34.830 --> 00:16:36.370
+pour repérer toute activité inhabituelle.
+
+00:16:37.130 --> 00:16:38.110
+Une application sans surveillance
+
+00:16:38.110 --> 00:16:38.950
+peut toujours ouvrir des portes
+
+00:16:38.950 --> 00:16:39.670
+dans toute votre entreprise.
+
+00:16:40.170 --> 00:16:41.050
+Traitez-la avec le même soin
+
+00:16:41.050 --> 00:16:41.590
+que vous accorderiez
+
+00:16:41.590 --> 00:16:42.610
+à un compte hautement privilégié.

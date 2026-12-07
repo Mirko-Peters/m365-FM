@@ -1,0 +1,595 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.120
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.280 --> 00:00:08.200
+Het inloggen waar je nooit bij stilstaat.
+
+00:00:08.320 --> 00:00:12.540
+Je hebt deze week vaker OpenID Connect gebruikt dan je beseft zonder de naam te kennen.
+
+00:00:12.780 --> 00:00:15.600
+Het beantwoordt één simpele vraag die elke app moet stellen.
+
+00:00:15.800 --> 00:00:16.760
+Wie is deze persoon?
+
+00:00:17.120 --> 00:00:21.500
+Het zit achter de Microsoft-aanmeldingen die je elke ochtend doet en het is er al jaren.
+
+00:00:21.760 --> 00:00:27.960
+Dit is de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:27.960 --> 00:00:35.140
+Aan het eind ken je het volledige inlogproces in begrijpelijke taal, hoe het verschijnt in Microsoft 365 en Azure en de beperkingen waar mensen tegenaan lopen.
+
+00:00:35.320 --> 00:00:40.220
+OpenID Connect is een gedeelde set regels waarmee de ene app de andere kan vertrouwen om jouw identiteit te bevestigen.
+
+00:00:40.460 --> 00:00:42.700
+Dat is het hele idee, al het andere is slechts detail.
+
+00:00:42.940 --> 00:00:48.980
+Wanneer een website een inloggen met Microsoft knoptoont, besteed deze die taak uit aan Microsoft in plaats van jou om weer een wachtwoord te vragen.
+
+00:00:49.160 --> 00:00:53.480
+De app krijgt nooit je wachtwoord te zien en dat hoeft ook niet, omdat Microsoft voor je garant staat.
+
+00:00:53.480 --> 00:00:57.880
+Een standaard is in deze context simpelweg een afspraak die veel bedrijven kiezen te volgen.
+
+00:00:58.060 --> 00:01:03.580
+Het is hetzelfde idee als elke telefoonlader met dezelfde stekker, zodat je niet voor elk apparaat een andere kabel nodig hebt.
+
+00:01:03.820 --> 00:01:09.360
+Wanneer iedereen instemt met de regels voor identiteit, kan een app van het ene team een inlogproces vertrouwen dat door een ander wordt beheerd.
+
+00:01:09.580 --> 00:01:13.740
+Dat vertrouwen is wat het mogelijk maakt op een schaal die geen enkel bedrijf alleen zou kunnen beheren.
+
+00:01:13.880 --> 00:01:17.260
+Er is één zin die de rest van deze aflevering makkelijker te volgen maakt.
+
+00:01:17.480 --> 00:01:21.760
+OAuth 2.0 regelt wat je mag doen en OpenID Connect regelt wie je bent.
+
+00:01:21.760 --> 00:01:28.220
+De meeste verwarring rond identiteit ontstaat door die twee taken te mengen, dus hou ze gescheiden en de rest valt op zijn plek.
+
+00:01:28.360 --> 00:01:32.320
+Je hebt vast wel eens van de term single sign-on gehoord en daar komt het vandaan.
+
+00:01:32.480 --> 00:01:36.560
+Eén keer inloggen geeft je toegang tot vele apps zonder dat je ooit opnieuw je wachtwoord hoeft in te voeren.
+
+00:01:36.740 --> 00:01:39.220
+Twee namen zijn het waard om te kennen voordat we verder gaan.
+
+00:01:39.220 --> 00:01:45.040
+De dienst die je identiteit controleert heet de identiteitsprovider en de app die die controle vertrouwt heet de Relying Party.
+
+00:01:45.260 --> 00:01:50.700
+In de Microsoft wereld is de identiteitsprovider Microsoft en de Relying Party is de app waarbij je op dat moment inlogt.
+
+00:01:50.880 --> 00:01:55.640
+Die twee rollen komen in elk gesprek over dit onderwerp voor, dus ze zijn de 10 seconden die het kost om ze te leren waard.
+
+00:01:55.840 --> 00:01:58.460
+Stel je een projecttool voor die je team vorige maand heeft ingevoerd.
+
+00:01:58.640 --> 00:02:02.340
+In plaats van nog een login aan te maken, klik je op inloggen met Microsoft en je bent erin.
+
+00:02:02.520 --> 00:02:08.960
+Niemand stuurt je een bevestigingsmail, niemand vraagt je om een wachtwoord met een cijfer en een symbool te kiezen en niemand bewaart een kopie van je inloggegevens.
+
+00:02:08.960 --> 00:02:13.940
+Dat kleine gemak is het topje van een veel grotere machine en die machine is de moeite waard om te begrijpen.
+
+00:02:14.120 --> 00:02:17.660
+Het verhaal over waarom het bestaat begint bij een andere standaard die er eerder was.
+
+00:02:17.900 --> 00:02:20.360
+Waarom OAuth 2.0 op zichzelf niet genoeg was.
+
+00:02:20.560 --> 00:02:24.400
+OAuth 2.0 kwam als eerste en het doel ervan had nooit met identiteit te maken.
+
+00:02:24.640 --> 00:02:30.200
+Het liet een app bij je gegevens zonder ooit je wachtwoord te hebben en dat deed het met iets genaamd een access token.
+
+00:02:30.420 --> 00:02:34.640
+Je kunt dat token zien als een toestemmingsbriefje met een vervaldatum en niets meer dan dat.
+
+00:02:34.820 --> 00:02:37.940
+Het beschrijft wat de app mag doen en zegt niets over wie jij bent.
+
+00:02:37.940 --> 00:02:41.440
+Dat gat werd een echt probleem toen apps zich begonnen te vermenigvuldigen.
+
+00:02:41.580 --> 00:02:48.200
+Elk bedrijf dat jouw identiteit wilde weten bouwde zijn eigen versie op OAuth en die versies kwamen zelden met elkaar overeen.
+
+00:02:48.380 --> 00:02:54.440
+Schakelen tussen tools betekende telkens opnieuw inloggen en elke nieuwe app betekende weer een wachtwoord om te onthouden en uiteindelijk te vergeten.
+
+00:02:54.640 --> 00:02:59.920
+Mensen gingen overal hetzelfde zwakke wachtwoord gebruiken en dat is precies de gewoonte die een enkel datalek zo schadelijk maakt.
+
+00:03:00.120 --> 00:03:05.040
+Open ID Connect loste dat op door een tweede token toe te voegen aan de uitwisseling en die heeft één enkel doel.
+
+00:03:05.040 --> 00:03:10.080
+Het ID token dient om je identiteit te bewijzen, terwijl het access token nog steeds aangeeft wat je mag doen.
+
+00:03:10.280 --> 00:03:14.460
+Het splitsen van die twee taken is wat Single Sign-On liet werken tussen veel verschillende apps.
+
+00:03:14.660 --> 00:03:19.420
+Een app kon eindelijk je identiteit achterhalen zonder te doen alsof een toestemmingsbriefje een identiteitskaart was.
+
+00:03:19.620 --> 00:03:23.280
+Het regelde ook de onderdelen die OAuth aan elk bedrijf zelf had overgelaten.
+
+00:03:23.540 --> 00:03:27.540
+Scopes, die beschrijven wat een app vraagt, werden consistent bij alle aanbieders.
+
+00:03:27.800 --> 00:03:32.220
+Discovery, waarmee een app zelf de adressen van een aanbieder kan vinden, werd ook consistent.
+
+00:03:32.220 --> 00:03:38.100
+Wanneer iedereen dezelfde regels volgt, kan een ontwikkelaar tussen aanbieders wisselen zonder telkens de basis opnieuw te leren.
+
+00:03:38.340 --> 00:03:39.980
+Dit was geen kleine opruimactie.
+
+00:03:40.200 --> 00:03:45.440
+Voor deze standaard werd identiteit app voor app aan elkaar gestikt en elke steek was een plek waar het mis kon gaan.
+
+00:03:45.680 --> 00:03:52.000
+De nieuwe laag gaf iedereen één gedeelde manier om dezelfde simpele vraag te stellen en die consistentie maakt modern inloggen moeiteloos.
+
+00:03:52.180 --> 00:03:56.660
+De beloning voor jou als gebruiker komt op één moment en dat is het moment waarop je op inloggen klikt.
+
+00:03:56.660 --> 00:04:02.460
+Wat gebeurt er eigenlijk als je op inloggen klikt? De klik duurt ongeveer een seconde, maar er gebeurt verrassend veel in die tijd.
+
+00:04:02.720 --> 00:04:05.920
+Volg de reis één keer en de hele standaard voelt niet langer abstract aan.
+
+00:04:06.080 --> 00:04:11.040
+Je app stuurt je door naar de identiteitsaanbieder met een kleine markering en die markering is het woord open ID.
+
+00:04:11.360 --> 00:04:16.020
+Het is het signaal dat aangeeft dat deze app moet weten wie deze persoon is en niet alleen waar die bij kan.
+
+00:04:16.380 --> 00:04:17.860
+Microsoft neemt het vanaf daarover.
+
+00:04:18.100 --> 00:04:21.160
+Je voert je wachtwoord in op de pagina van Microsoft in plaats van die van de app.
+
+00:04:21.360 --> 00:04:24.900
+En als je organisatie een tweede factor vereist, vindt die controle hier ook plaats.
+
+00:04:24.900 --> 00:04:26.400
+De app ziet hier helemaal niets van.
+
+00:04:26.600 --> 00:04:31.120
+Wanneer je klaar bent, stuurt Microsoft je terug naar de app met een kortstondige code in plaats van je inloggegevens.
+
+00:04:31.320 --> 00:04:33.860
+De app ruilt die code achter de schermen in voor tokens.
+
+00:04:34.180 --> 00:04:37.820
+Zo komt de app aan het bewijs van je identiteit zonder ooit je wachtwoord aan te raken.
+
+00:04:38.040 --> 00:04:41.160
+Twee kleine waarden reizen mee om de uitwisseling betrouwbaar te houden.
+
+00:04:41.360 --> 00:04:44.780
+De N is een willekeurige reeks genaamd de Nonse en de Andere Heetstaten.
+
+00:04:45.080 --> 00:04:48.320
+Beide fungeren als een ontvangstnummer dat bij terugkomst moet overeenkomen.
+
+00:04:48.560 --> 00:04:53.900
+Wanneer de nummers niet overeenkomen, weigert de app de reactie omdat die mismatch precies is hoe een replayaanval eruit ziet.
+
+00:04:53.900 --> 00:04:58.940
+Dit ontwerp is de reden waarom een lek bij één website niet je Microsoft wachtwoord kan prijsgeven.
+
+00:04:59.120 --> 00:05:05.840
+De app houdt tokens vast en tokens kunnen worden ingetrokken, wat een veel betere positie is dan een gestolen wachtwoord dat alles tegelijk opent.
+
+00:05:06.020 --> 00:05:10.240
+De aanbevolen versie van de stroom voegt nog één beveiliging toe, genaamd PKCE.
+
+00:05:10.560 --> 00:05:16.180
+Deze gebruikt een willekeurige waarde die de app bewaart en later presenteert, zodat een gestolen code nutteloos is voor iemand anders die hem onderschept.
+
+00:05:16.360 --> 00:05:18.660
+Er is nog één stil gemak dat het vermelde waard is.
+
+00:05:18.660 --> 00:05:24.860
+De provider publiceert een openbare lijst met zijn eigen adressen en een app kan die lijst lezen in plaats van alles in de code vast te leggen.
+
+00:05:25.020 --> 00:05:29.860
+Die lijst is de reden waarom een ontwikkelaar een app naar Microsoft kan wijzen en de rest van het proces automatisch kan laten verlopen.
+
+00:05:30.060 --> 00:05:33.780
+Het is ook de reden waarom later wisselen van provider minder pijnlijk is dan het klinkt.
+
+00:05:33.900 --> 00:05:42.120
+Als Microsoft zijn onder tekeningssleutels roteert wat het volgens schema doet, kan de app de nieuwe ophalen uit diezelfde lijst zonder dat iemand de code hoeft aan te passen.
+
+00:05:42.260 --> 00:05:45.820
+Eén detail is gemakkelijk te missen en het verklaart veel van wat je op het scherm ziet.
+
+00:05:45.820 --> 00:05:49.840
+Dit alles gebeurt via omleidingen, wat betekent dat je de app kort verlaat en weer terugkeert.
+
+00:05:50.020 --> 00:05:53.800
+Die kleine sprong is de reden waarom bij het inloggen soms heel even de Microsoft pagina flitst.
+
+00:05:53.960 --> 00:05:58.860
+Het is ook de reden waarom de app een geregistreerd retouradres nodig heeft, zodat je gegevens niet naar de verkeerde plek worden gestuurd.
+
+00:05:59.040 --> 00:06:03.780
+Het bewijs komt terug als een token, dus de volgende stap is om het te openen en te zien wat er daadwerkelijk in zit.
+
+00:06:03.940 --> 00:06:05.160
+Wat zit er in het ID token?
+
+00:06:05.380 --> 00:06:10.580
+Het ID token is een klein pakketje met feiten over jou en de indeling ervan heeft een naam die moeilijker klinkt dan hij is.
+
+00:06:10.580 --> 00:06:15.120
+Het heet een JSON web token, meestal afgekoord tot JWT en uitgesproken als JOT.
+
+00:06:15.400 --> 00:06:19.160
+Wat je ziet is een lange reeks letters en punten en dat is waarom mensen het intimiderend vinden.
+
+00:06:19.340 --> 00:06:20.880
+De inhoud is simpel en beperkt.
+
+00:06:21.040 --> 00:06:23.280
+Een provider ondertekent het pakket met een privé sleutel.
+
+00:06:23.440 --> 00:06:27.720
+Elke app kan die handtekening controleren met de bijbehorende publieke sleutel voordat er ook maar iets van wordt vertrouwd.
+
+00:06:27.940 --> 00:06:31.660
+Binnenin vind je een handvol standaard items die elke basisvraag beantwoorden.
+
+00:06:31.880 --> 00:06:35.940
+Eén item noemt de uitgever, de provider die het token in eerste instantie heeft aangemaakt.
+
+00:06:35.940 --> 00:06:41.740
+Een ander item, genaamd SAP, is een unieke identificatiecode voor jou en dat is bewust niet je e-mailadres of je naam.
+
+00:06:41.860 --> 00:06:44.800
+Een ander item noemt de doelgroep, oftewel de app waarvoor het token is gemaakt.
+
+00:06:44.980 --> 00:06:47.840
+Een token dat bedoeld is voor de ene app kan niet ongemerkt door een andere worden hergebruikt.
+
+00:06:48.000 --> 00:06:50.240
+Dat laatste item is een klein detail met een grote taak.
+
+00:06:50.360 --> 00:06:53.360
+Het voorkomt dat een geldig token wordt gebruikt op een plek waar het nooit voor bedoeld was.
+
+00:06:53.560 --> 00:06:55.140
+De rest gaat over tijd en context.
+
+00:06:55.420 --> 00:07:00.440
+Eén item zegt wanneer het token verloopt, één wanneer het is uitgegeven en één wanneer je daadwerkelijk bent ingelogd.
+
+00:07:00.440 --> 00:07:02.420
+De nonce van eerder komt hier ook terug.
+
+00:07:02.640 --> 00:07:06.420
+Zo bevestigt de app dat dit token hoort bij de aanmelding die hij zelf is gestart en niet bij een andere.
+
+00:07:06.620 --> 00:07:09.100
+Een app die al deze zaken controleert, verricht echt werk.
+
+00:07:09.320 --> 00:07:12.000
+Vanaf jouw kant van het scherm lijkt het alsof er helemaal niets is gebeurd.
+
+00:07:12.440 --> 00:07:14.800
+Ondertekening is wat dit verandert van een notitie in een bewijsstuk.
+
+00:07:15.020 --> 00:07:18.500
+Zonder handtekening zou een ID-token een papiertje zijn dat iedereen kan schrijven.
+
+00:07:18.680 --> 00:07:21.620
+De app zou geen manier hebben om een echte van een vervalsing te onderscheiden.
+
+00:07:21.820 --> 00:07:24.520
+Het eerlijke verhaal is dat de app het sowieso moet controleren.
+
+00:07:24.660 --> 00:07:29.260
+Een token dat binnenkomt en wordt vertrouwd zonder die controle is niet meer dan een zelfverzekerd ogende reeks.
+
+00:07:29.260 --> 00:07:32.480
+Die fout komt in echte systemen veel vaker voor dan je zou verwachten.
+
+00:07:32.680 --> 00:07:36.280
+Het is een van de redenen waarom beveiligingsteams nerveus worden van zelfgebouwde inlogcode.
+
+00:07:36.460 --> 00:07:39.740
+Er is hier een beperking die het benoemen waard is, omdat het de verwachtingen realistisch houdt.
+
+00:07:39.840 --> 00:07:41.740
+Een ID-token vertelt een app wie je bent.
+
+00:07:41.920 --> 00:07:45.680
+Het heeft geen oordeel over of je een bepaald record mag zien of op een bepaalde knop mag klikken.
+
+00:07:45.840 --> 00:07:50.260
+De app moet die beslissingen nog steeds zelf nemen, met de verkregen identiteit als uitgangspunt.
+
+00:07:51.060 --> 00:07:54.420
+Dit is waar de Microsoft Tools die je al dagelijks opent in beeld komen.
+
+00:07:54.420 --> 00:08:04.440
+Waar dit voorkomt in Microsoft 365 en Azure, heet de identiteitsdienst van Microsoft Microsoft Entra ID en de meeste mensen kennen het nog bij de oude naam, Azure Active Directory.
+
+00:08:04.800 --> 00:08:08.520
+Microsoft kondigde die naamswijziging aan op 11 juli 2023.
+
+00:08:08.920 --> 00:08:11.440
+De naam veranderde, maar de werking erachter bleef hetzelfde.
+
+00:08:11.640 --> 00:08:15.160
+Als je aanmelding voor die datum werkte, werkte deze daarna op precies dezelfde manier.
+
+00:08:15.420 --> 00:08:18.700
+Daarom kom je de oude naam nog steeds tegen in oudere artikelen en vacatures.
+
+00:08:18.700 --> 00:08:23.480
+De service achter Entra ID gebruikt OpenID Connect en dat is de verbinding die je moet onthouden.
+
+00:08:23.680 --> 00:08:28.520
+Dit betekent dat hetzelfde mechanisme achter de aanmelden met Microsoft knop op willekeurige websites zit.
+
+00:08:28.780 --> 00:08:32.460
+Datzelfde mechanisme meld je aan bij Teams, SharePoint en OneDrive.
+
+00:08:32.720 --> 00:08:37.440
+Je meldt je ochtends eenmaal aan en al die tools accepteren die ene aanmelding voor de rest van de dag.
+
+00:08:38.020 --> 00:08:42.960
+Voor jou voelt het alsof de apps je al kennen, maar daaronder doet deze standaard stilletjes zijn werk.
+
+00:08:43.300 --> 00:08:48.240
+Dat is Single Sign-On en het werkt omdat de provider een sessie kan hergebruiken die hij al vertrouwt.
+
+00:08:48.240 --> 00:08:54.040
+Je organisatie krijgt ook een privédeel van dit systeem, een tenant genaamd, dat bepaalt wie er naar binnen mag.
+
+00:08:54.220 --> 00:09:01.000
+Een app kan worden gericht op alleen jouw organisatie, op elke organisatie of op persoonlijke Microsoft-accounts, afhankelijk van de doelgroep.
+
+00:09:01.160 --> 00:09:07.080
+Door die ene instelling kan een werk-app buitenstaanders weren, terwijl een consument een app iedereen met een Microsoft-account verwelkomt.
+
+00:09:07.240 --> 00:09:10.520
+Dit gaat verder dan alleen aanmeldpagina's en beginners horen er zelden over.
+
+00:09:10.720 --> 00:09:16.860
+Als je een PowerPages site bouwt, kun je OpenID Connect met Entra ID koppelen en bezoekers laten inloggen met hun werk-account.
+
+00:09:16.860 --> 00:09:23.460
+Aangepaste connectors werken hetzelfde, zodat een app die je bouwt de identiteit van je organisatie kan vertrouwen zonder dat je zelfcode voor identiteit hoeft te schrijven.
+
+00:09:23.660 --> 00:09:27.300
+Voor een maker die nog nooit met authenticatie heeft gewerkt, is dat een echte kortere weg.
+
+00:09:27.480 --> 00:09:30.940
+Het moeilijkste onderdeel van het bouwen van een app is vaak het bewijzen wie mensen zijn.
+
+00:09:31.180 --> 00:09:34.800
+Hiervoor hoef je geen ontwikkelaar te zijn en het vraagt niet van je om iets te beheren.
+
+00:09:35.060 --> 00:09:37.820
+Het draait al en het nuttigste wat je kunt doen is het herkennen.
+
+00:09:37.820 --> 00:09:43.700
+Als je het eenmaal bij naam kunt noemen, weet je de volgende keer dat een aanmelding vreemd doet, in ieder geval naar welke laag je moet kijken.
+
+00:09:43.900 --> 00:09:53.240
+Een eerlijke kanttekening voordat we verder gaan OpenID Connect is slechts één laag binnen een Microsoft-aanmelding en eromheen zitten veel andere zaken zoals multifactor-vragen, apparaatregels en licenties.
+
+00:09:53.500 --> 00:09:59.700
+Deze standaard regelt identiteit, maar niet alles daaromheen, dus zie het als een belangrijk onderdeel in plaats van als het hele systeem.
+
+00:09:59.820 --> 00:10:02.500
+Omdat dit overal is, zijn de fouten ook overal.
+
+00:10:02.640 --> 00:10:05.220
+De fouten die mensen maken en de eerlijke beperkingen.
+
+00:10:05.220 --> 00:10:08.340
+De eerste fout is het ID-token behandelen als een sleutel.
+
+00:10:08.480 --> 00:10:13.880
+Het bewijst wie je bent en het geeft je niets, dus een app die erop leunt voor rechten haalt de twee tokens door elkaar.
+
+00:10:14.080 --> 00:10:17.920
+Het toegangstoken opent deuren, terwijl het ID-token degene is die je naam vertelt.
+
+00:10:18.120 --> 00:10:22.560
+Ze door elkaar halen lijkt onschadelijk in een snelle demo, maar wordt een echt lek zodra de app op internet verschijnt.
+
+00:10:22.700 --> 00:10:25.720
+De tweede fout is het accepteren van een ID-token zonder dit te controleren.
+
+00:10:25.900 --> 00:10:29.580
+Dat is als iemand een gebouw binnenlaten omdat ze je een briefje gaven waarop staat dat ze daar werken.
+
+00:10:29.580 --> 00:10:35.060
+De handtekening en de standaardgegevens zijn allemaal controleerbaar, die stap overslaan maakt van een sterke garantie een gok.
+
+00:10:35.220 --> 00:10:39.480
+Veel apps ontvangen een token en accepteren het direct omdat de bibliotheek het proces automatisch laat lijken.
+
+00:10:39.620 --> 00:10:41.680
+De controle ontbrak de hele tijd stilletjes.
+
+00:10:41.900 --> 00:10:45.120
+De derde fout is OpenID-connect gebruiken waar geen persoon bij betrokken is.
+
+00:10:45.360 --> 00:10:49.960
+Wanneer twee servers met elkaar moeten praten zonder dat er een mens aanwezig is, is OpenID-connect de verkeerde tool.
+
+00:10:50.160 --> 00:10:52.440
+De juiste is de all-out client credentials flow.
+
+00:10:52.620 --> 00:10:57.000
+Het is een veel voorkomende verwarring omdat de twee protocollen er aan de oppervlakte bijna identiek uitzien.
+
+00:10:57.000 --> 00:11:00.240
+Het verschil komt pas naar voren als je vraagt wie er wordt ingelogd.
+
+00:11:00.240 --> 00:11:04.120
+Als het eerlijke antwoord niemand is, dan gebruik je de verkeerde standaard.
+
+00:11:04.320 --> 00:11:08.640
+De vierde fout is teruggrijpen naar een oudere flow die de moderne wereld al is gepasseerd.
+
+00:11:08.840 --> 00:11:12.880
+De implicit flow bestaat voornamelijk voor gevallen die het aanbevolen pad niet kunnen gebruiken.
+
+00:11:13.100 --> 00:11:17.180
+Dat pad is de authorization code flow met een beveiligingszat aangenaamd PKCE.
+
+00:11:17.440 --> 00:11:21.100
+Een tutorial die nog steeds de oude manier leert, is meestal een teken dat deze verouderd is.
+
+00:11:21.100 --> 00:11:23.700
+Het volgen ervan kan een app zwakker maken dan nodig is.
+
+00:11:23.860 --> 00:11:26.820
+Dan zijn er nog de eerlijke beperkingen en die zijn belangrijker dan de fouten.
+
+00:11:26.820 --> 00:11:32.260
+OpenID Connect bepaalt niet wat je kunt doen als je eenmaal binnen bent en vertelt niemand hoe je je identiteit moet bewijzen.
+
+00:11:32.440 --> 00:11:37.380
+Het draagt een identiteit over tussen systemen en de regels die de toegang bepalen, staan ergens anders.
+
+00:11:37.660 --> 00:11:42.700
+Verwachten dat deze standaard rechten regelt, is een beetje als verwachten dat een paspoort elke deur in het land opent.
+
+00:11:42.880 --> 00:11:47.560
+Het is ook geen magie, want het is een afspraak en een afspraak geldt alleen als beide partijen zich eraan houden.
+
+00:11:47.560 --> 00:11:52.780
+Een provider die slordig ondertekent of een app die niets controleert, kan van een goede standaard een zwakke deur maken.
+
+00:11:52.780 --> 00:11:57.320
+Geen enkel protocol kan dat van binnenuit repareren, daarom zijn de details belangrijker dan de naam.
+
+00:11:57.480 --> 00:12:02.600
+De standaard geeft je een sterk fundament en het gebouw hangt nog steeds af van hoe zorgvuldig beide kanten daarop voortbouwen.
+
+00:12:02.800 --> 00:12:07.960
+Zodra je die beperkingen ziet, is het makkelijker te begrijpen waarom deze standaard won van de oudere manier om hetzelfde te doen.
+
+00:12:08.120 --> 00:12:09.840
+Hoe het zich verhoudt tot de oudere manier.
+
+00:12:10.060 --> 00:12:14.100
+De oudere manier is SAML en die streeft hetzelfde doel na met een heel andere toolkit.
+
+00:12:14.360 --> 00:12:19.300
+Het besteed inloggen ook uit aan een vertrouwde provider en laat één lag in je ook over vele apps heen brengen.
+
+00:12:19.300 --> 00:12:24.080
+Het verschil zit in de verpakking. SAML is geschreven in XML, wat zwaarder is om mee te werken.
+
+00:12:24.260 --> 00:12:28.640
+Het werd voornamelijk gebouwd voor webpagina's in een tijdperk voordat telefoons en apps de wereld overnamen.
+
+00:12:28.800 --> 00:12:34.720
+Open ID Connect is lichter en gebouwd op JSON, een formaat dat voor moderne software makkelijker is om te lezen en schrijven.
+
+00:12:34.960 --> 00:12:38.600
+Daarom werkt het net zo goed in een mobiele app of desktop tool als in een browser.
+
+00:12:38.900 --> 00:12:44.980
+Het geeft ook een toegangstoken terug naast het identiteitsbewijs, dus één uitwisseling dekt zowel je identiteit als je toegangsrechten.
+
+00:12:45.440 --> 00:12:47.560
+SAML is nooit gebouwd voor die tweede taak.
+
+00:12:47.560 --> 00:12:51.300
+Dat is deels de reden waarom het als een blok aan het been voelde toen APIs het middelpunt van alles werden.
+
+00:12:51.660 --> 00:12:55.460
+SAML is niet verdwenen en veel grote organisaties gebruiken het nog steeds voor oudere systemen.
+
+00:12:55.620 --> 00:13:00.200
+Open ID Connect is de nieuwere standaard en degene die je het meest zult tegenkomen in alles wat dit decennium is gebouwd.
+
+00:13:00.440 --> 00:13:04.060
+Beide namen kennen helpt, want je zult ze allebei tegenkomen, afhankelijk van waar je werkt.
+
+00:13:04.220 --> 00:13:10.460
+Als je van baan wisselt, tref je misschien een bedrijf aan dat SAML intern gebruikt en Open ID Connect aan de buitenkant en die mix is volkomen normaal.
+
+00:13:10.460 --> 00:13:18.120
+Het praktische punt is simpel. Wanneer je SAML ziet, kijk je naar het verleden dat stand houdt en wanneer je Open ID Connect ziet, kijk je naar de standaard voor de toekomst.
+
+00:13:18.300 --> 00:13:22.180
+Dus laten we dit terugbrengen naar je eigen dag en wat dit feitelijk betekent voor je eigen werk.
+
+00:13:22.320 --> 00:13:26.800
+Je hoeft dit niet zelf te bouwen om ervan te profiteren en dat is het meest bevrijdende deel van het hele verhaal.
+
+00:13:27.000 --> 00:13:32.200
+Open ID Connect draait al onder de aanmeldingen die je elke ochtend gebruikt en nu kun je het herkennen terwijl het werkt.
+
+00:13:32.200 --> 00:13:36.400
+Wanneer een aanmelding volledig onzichtbaar aanvoelt, is dat meestal het teken dat het zijn werk goed doet.
+
+00:13:36.540 --> 00:13:38.260
+Het hele punt is om niet in de weg te staan.
+
+00:13:38.500 --> 00:13:40.640
+De korte versie is de moeite waard om te onthouden.
+
+00:13:40.840 --> 00:13:44.900
+Een vraag, wie ben jij? En één token, het ID token dat die vraag beantwoordt.
+
+00:13:45.000 --> 00:13:50.020
+Een flow draagt dat antwoord tussen systemen en één plek waar het in jouw wereld leeft, namelijk Microsoft en Traide.
+
+00:13:50.260 --> 00:13:55.120
+Als je niets anders onthoudt, onthoud dan dat de standaard een manier is om veilig één simpele vraag te beantwoorden.
+
+00:13:55.360 --> 00:13:57.980
+Dat doet het keer op keer tussen systemen die elkaar nog niet kennen.
+
+00:13:57.980 --> 00:14:03.580
+Dat is belangrijker dan het klinkt, omdat we tientallen keren per dag onze identiteit aan software geven zonder erbij na te denken.
+
+00:14:03.840 --> 00:14:07.640
+Zodra je de mechanisme kunt zien, begin je op te merken waar het solide is en waar het dun is.
+
+00:14:07.880 --> 00:14:09.880
+Dat bewustzijn is waar echt begrip begint.
+
+00:14:10.060 --> 00:14:15.340
+Je hoeft geen identiteitsexpert te worden om een betere vraag te stellen de volgende keer dat er iets niet klopt bij het inloggen.
+
+00:14:15.500 --> 00:14:27.100
+Hier is een vraag om daarna bij stil te staan.
+
+00:14:27.360 --> 00:14:29.420
+Vertrouw je in je eigen werk en inlogt die je.

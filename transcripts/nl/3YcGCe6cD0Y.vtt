@@ -1,0 +1,5125 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:02.460
+Maandag brengt het beveiligingsteam een baseline uit.
+
+00:00:02.640 --> 00:00:04.960
+Woensdag staan de telefoons bij de helpdesk grootgroeiend.
+
+00:00:05.140 --> 00:00:07.820
+Vrijdag wordt het beleid teruggedraaid en wil niemand er meer over praten.
+
+00:00:08.040 --> 00:00:09.960
+Dat patroon ligt niet aan verkeerde instellingen.
+
+00:00:10.100 --> 00:00:11.780
+Het ligt aan het uitrolmodel erachter.
+
+00:00:11.920 --> 00:00:16.860
+Als je afleveringen over endpointbeveiliging wilt die systemen uitleggen in plaats van functies op te sommen, abonneer je dan.
+
+00:00:17.080 --> 00:00:23.400
+Vandaag, Baselines, ASR, BitLocker, Labs, Compliance, Ringen, Uitzonderingen en Monitoring.
+
+00:00:24.340 --> 00:00:26.900
+Maar eerst, waarom het oude model instort.
+
+00:00:27.520 --> 00:00:29.780
+Sponsorsegment, Stella Migrator for Exchange.
+
+00:00:29.780 --> 00:00:33.280
+Een kort woordje van de sponsor van vandaag, Stella Migrator for Exchange.
+
+00:00:33.500 --> 00:00:35.860
+Dit is waarom het in een endpoint-aflevering thuishoort.
+
+00:00:36.060 --> 00:00:38.660
+De meeste hardeningprojecten beginnen niet op een schone tenant.
+
+00:00:38.920 --> 00:00:42.940
+Daaronder zit meestal een identiteitsschoonmaak of een mailboxverhuizing die niemand heeft afgemaakt.
+
+00:00:43.140 --> 00:00:51.360
+Stella Migrator for Exchange verplaatst mailboxen tussen exchange-omgevingen, on-premises naar exchange online, tenant naar tenant, of tussen servers tijdens een consolidatie.
+
+00:00:51.520 --> 00:00:57.880
+Het regelt de mailbox-data, de migratie-batches en de queue-tover-stappen, zodat je dat niet zelf met de hand hoeft samen te voegen.
+
+00:00:57.880 --> 00:00:59.580
+Waarom is dat belangrijk voor intoen?
+
+00:00:59.720 --> 00:01:04.740
+Omdat baselines en compliance-beleid ervan uitgaan dat je gebruikers, groepen en apparaten in een bekende staat zijn.
+
+00:01:04.920 --> 00:01:11.040
+Als de helft van de mailboxen in een outforest staat en de gebruikersobjecten niet overeen komen met wat Entra ID denkt dat er bestaat, zullen je ringen niet werken.
+
+00:01:11.200 --> 00:01:12.500
+Je groepen zullen tegen je liegen.
+
+00:01:12.720 --> 00:01:17.040
+Een schone tenant maakt uitrol makkelijker, minder verrassingen, minder apparaten die van niemand zijn.
+
+00:01:17.040 --> 00:01:21.280
+Dus als er een migratie onder je endpoint-project ligt, kijk dan naar Stella Migrator for Exchange.
+
+00:01:21.480 --> 00:01:22.840
+De link staat in de beschrijving.
+
+00:01:23.020 --> 00:01:24.340
+Goed, terug naar het endpoint.
+
+00:01:24.580 --> 00:01:26.840
+Het oude model, beveiliging als een schakelaar.
+
+00:01:27.020 --> 00:01:29.420
+De meeste van ons leerde hardening via group policy.
+
+00:01:29.620 --> 00:01:35.460
+Je opent de console, zoekt de instelling, koppelt deze aan en hoe, en bij de volgende verversing geldt het voor iedereen tegelijk.
+
+00:01:35.660 --> 00:01:41.040
+Die gewoonte was logisch on-premises, domein gekoppelde machines, een snel netwerk en een wijzigingsvenster op zaterdagavond.
+
+00:01:41.880 --> 00:01:44.040
+Eén grote verandering, één grote dag.
+
+00:01:44.040 --> 00:01:46.900
+Toen gingen we naar de cloud en namen we die gewoonte mee.
+
+00:01:47.120 --> 00:01:48.620
+Dit is de aanname die erin zit.
+
+00:01:48.820 --> 00:01:50.760
+De instellingen zijn voor iedereen aan of uit.
+
+00:01:50.960 --> 00:01:53.220
+Het beleid bestaat, dus de controle bestaat.
+
+00:01:53.400 --> 00:01:55.060
+Het audit selectievakje wordt groen.
+
+00:01:55.260 --> 00:01:56.560
+Wat er meestal gebeurt is dit.
+
+00:01:56.720 --> 00:02:01.940
+Het beveiligingsteam kiest een framework, CIS, een Microsoft Baseline, wat er ook gevraagd wordt.
+
+00:02:02.140 --> 00:02:06.440
+Ze bouwen het beleid, wijzen het toe aan alle apparaten en wachten tot de compliance score stijgt.
+
+00:02:06.560 --> 00:02:07.520
+En hij stijgt ook.
+
+00:02:07.700 --> 00:02:09.780
+De audit slaagt, maar dan leiden de gebruikers.
+
+00:02:09.780 --> 00:02:14.080
+Een financieel analist opent een spreadsheet met een macro die ze al negen jaar gebruikt, geblokkeerd.
+
+00:02:14.200 --> 00:02:16.640
+Een technieke sluit een labelprinter aan, geblokkeerd.
+
+00:02:16.800 --> 00:02:22.440
+Een verkoper kan geen verbinding maken met een oude gedeelde map omdat SMB-ondertekening nu vereist is en de oude NAS dit niet ondersteunt.
+
+00:02:22.620 --> 00:02:26.680
+Elk van deze gevallen is een ticket en elk ticket is een persoon die zojuist iets over beveiliging heeft geleerd.
+
+00:02:26.900 --> 00:02:28.120
+Ze leerde dat het in de weg zit.
+
+00:02:28.300 --> 00:02:29.840
+En hier is wat mensen over het hoofd zien.
+
+00:02:30.060 --> 00:02:31.320
+In Toen verandert de mechanica.
+
+00:02:31.540 --> 00:02:32.860
+Het verandert de denkwijze niet.
+
+00:02:33.040 --> 00:02:35.500
+In In Toen kun je nog steeds een profiel toewijzen aan alle apparaten.
+
+00:02:35.660 --> 00:02:37.840
+Je kunt nog steeds honderd instellingen in één keer pushen.
+
+00:02:37.840 --> 00:02:39.260
+De portal houdt je niet tegen.
+
+00:02:39.420 --> 00:02:44.440
+Er is geen wijzigingsvenster ingebouwd in het product en niemand vraagt of de pilotgroep representatief was voor je echte gebruikers.
+
+00:02:44.600 --> 00:02:46.480
+De cloud geeft je dus een snellere schakelaar.
+
+00:02:46.720 --> 00:02:47.680
+Sneller, niet slimmer.
+
+00:02:47.860 --> 00:02:49.180
+En dat is het kernprobleem.
+
+00:02:49.360 --> 00:02:50.240
+Ik noem het het model.
+
+00:02:50.460 --> 00:02:53.480
+Het model is het geloof dat harden een gebeurtenis is iets wat je doet.
+
+00:02:53.660 --> 00:02:56.560
+Je plant het, je verzendt het, je vinkt het vakje aan en je gaat door.
+
+00:02:56.720 --> 00:02:57.920
+Maar harden is geen gebeurtenis.
+
+00:02:58.120 --> 00:03:00.960
+Het is een proces, want hetgeen je aan het harden bent, blijft veranderen.
+
+00:03:01.120 --> 00:03:03.260
+Nieuwe hardware arriveert, applicaties updaten.
+
+00:03:03.560 --> 00:03:05.240
+Microsoft brengt een nieuwe basisversie uit.
+
+00:03:05.240 --> 00:03:08.320
+Een afdeling koopt een tool die zich gedraagt als malware en niemand vertelt het je.
+
+00:03:08.440 --> 00:03:12.700
+Een gebeurtenis gaat uit van een vast doel, een proces gaat uit van verloop en je float verloopt elke dag opnieuw.
+
+00:03:12.840 --> 00:03:14.840
+Kijk naar wat het gebeurtenismodel daadwerkelijk meet.
+
+00:03:14.980 --> 00:03:15.900
+Het meet de levering.
+
+00:03:16.140 --> 00:03:17.480
+Heeft het beleid het apparaat bereikt?
+
+00:03:17.680 --> 00:03:18.820
+Is de instelling toegepast?
+
+00:03:19.040 --> 00:03:21.500
+Groen betekent klaar, maar levering is niet het resultaat.
+
+00:03:21.640 --> 00:03:25.180
+Het resultaat is een apparaat dat moeilijker aan te vallen is en waarmee iemand nog steeds zijn werk kan doen.
+
+00:03:25.380 --> 00:03:29.360
+Die twee doelen werken elkaar tegen en de schakelaar kan ze niet in balans houden omdat een schakelaar maar twee standen heeft.
+
+00:03:29.540 --> 00:03:31.180
+Dus wat gebeurt er als de schakelaar pijn doet?
+
+00:03:31.180 --> 00:03:33.160
+Mensen grijpen naar de enige hendel die ze hebben.
+
+00:03:33.360 --> 00:03:34.180
+Ze zetten hem uit.
+
+00:03:34.400 --> 00:03:35.780
+Dat is de rollback tegen vrijdag.
+
+00:03:35.920 --> 00:03:39.020
+En zodra dat gebeurt ben je meer dan alleen het beleid kwijt, je bent het argument kwijt.
+
+00:03:39.140 --> 00:03:42.880
+De volgende keer dat beveiliging om een strengere controle vraagt, herinnert de business zich de vorige keer.
+
+00:03:43.080 --> 00:03:45.920
+Maar de werkelijke kosten van dit model verschijnen niet in de compliance score.
+
+00:03:46.120 --> 00:03:47.840
+Ze verschijnen ergens waar je niet meet.
+
+00:03:48.040 --> 00:03:49.500
+Waar harde daadwerkelijk breekt.
+
+00:03:49.700 --> 00:03:51.640
+Laten we praten over waar de schade terecht komt.
+
+00:03:51.840 --> 00:03:53.860
+Het komt niet terecht in de beveiligingsconsole.
+
+00:03:54.120 --> 00:03:55.100
+Daar wordt niets rood.
+
+00:03:55.100 --> 00:03:59.560
+Het beleid toont succes op 10.000 apparaten en het dashboard ziet er prima uit.
+
+00:03:59.740 --> 00:04:02.780
+Maar dit is niet echt een beveiligingsfale, het is een vertrouwensfale.
+
+00:04:02.960 --> 00:04:06.980
+Een gebruiker denkt niet na over het aanvalsoppervlak, ze denken na over of hun werk nog steeds werkt.
+
+00:04:07.120 --> 00:04:10.860
+En wanneer een controle iets blokkeert wat ze nodig hebben, concluderen ze niet, dit beschermt mij.
+
+00:04:11.040 --> 00:04:13.400
+Ze concluderen, dit beveiligingsteam blokkeert mijn werk.
+
+00:04:13.620 --> 00:04:15.360
+Dat is het moment waarop vertrouwen verdwijnt.
+
+00:04:15.520 --> 00:04:18.960
+En zodra dat gebeurt, stoppen mensen met samenwerken en gaan ze het systeem omzeilen.
+
+00:04:19.140 --> 00:04:21.820
+In de meeste organisaties zien die omwegen er hetzelfde uit.
+
+00:04:21.820 --> 00:04:23.680
+Ten eerste, het persoonlijke apparaat.
+
+00:04:23.820 --> 00:04:28.060
+De zakelijke laptop draait de tool niet, dus opent de gebruiker hetzelfde bestand op een privé-pc.
+
+00:04:28.300 --> 00:04:31.600
+Nu staat de data die je beschermt op een machine die je niet ziet, niet versleuteld en niet wist.
+
+00:04:31.740 --> 00:04:33.120
+Ten tweede, schaduwtools.
+
+00:04:33.300 --> 00:04:37.340
+Een gratis converter, een browser-extensie, een files-haring-site die niemand heeft goedgekeurd.
+
+00:04:37.520 --> 00:04:42.440
+Als het officiële pad is geblokkeerd, wordt het officieuze gebruikt, want deadlines trekken zich niets aan van je beleid.
+
+00:04:42.580 --> 00:04:44.780
+Ten derde, het verzoek om lokale beheerdersrechten.
+
+00:04:45.000 --> 00:04:48.040
+Iets werkte niet meer, een leverancier zei dat adminrechten het zouden oplossen,
+
+00:04:48.220 --> 00:04:50.360
+en nu vraagt de manager een uitzondering aan voor de gebruiker.
+
+00:04:50.360 --> 00:04:54.960
+Vermenigvuldig dat met een paar honderd mensen, en je hebt precies het probleem herbouwd dat je probeerde weg te nemen.
+
+00:04:55.180 --> 00:04:56.280
+Merk op wat daar gebeurde.
+
+00:04:56.460 --> 00:04:58.420
+De controle maakte de omgeving niet veiliger.
+
+00:04:58.620 --> 00:05:01.020
+Het verplaatste het risico naar een plek met minder zichtbaarheid.
+
+00:05:01.160 --> 00:05:02.920
+En dit is het deel dat beveiligingsteams verrast.
+
+00:05:03.120 --> 00:05:04.420
+Zij komen er vaak als laatste achter.
+
+00:05:04.640 --> 00:05:05.620
+Wie komt er als eerste achter?
+
+00:05:05.800 --> 00:05:06.500
+De helpdesk.
+
+00:05:06.660 --> 00:05:08.680
+De helpdesk wordt de sensor die niemand heeft ontworpen.
+
+00:05:08.860 --> 00:05:13.540
+Niemand ging zitten en zei ons vroegtijdige waarschuwingssysteem voor slecht beleid wordt de persoon die de telefoon opneemt.
+
+00:05:13.620 --> 00:05:14.360
+Maar dat is het wel.
+
+00:05:14.360 --> 00:05:18.980
+Elke geblokkeerde macro, elke printer die ermee ophield, elke inlogmelding die uit het niets verscheen.
+
+00:05:19.100 --> 00:05:20.940
+Het komt allemaal eerst als een ticket binnen.
+
+00:05:21.140 --> 00:05:22.720
+En die sensor is rumoerig.
+
+00:05:22.840 --> 00:05:24.480
+Een ticket zegt, Excel is stuk.
+
+00:05:24.620 --> 00:05:30.060
+Er staat niet ASR-regel blokkeerde office bij het maken van onderliggende processen op 340 apparaten in de financiële ring.
+
+00:05:30.220 --> 00:05:31.840
+Iemand moet die punten met elkaar verbinden.
+
+00:05:32.100 --> 00:05:33.160
+Meestal doet niemand dat.
+
+00:05:33.340 --> 00:05:37.760
+De tickets worden stuk voor stuk gesloten, elk een klein brandje, en het patroon erachter blijft onzichtbaar.
+
+00:05:37.980 --> 00:05:39.720
+Ondertussen heeft de helpdesk ook iets geleerd.
+
+00:05:39.920 --> 00:05:42.200
+Zij leren dat beveiligingswijzigingen slechte weken betekenen.
+
+00:05:42.360 --> 00:05:44.620
+Dus beginnen ze er al tegenop te zien voordat de volgende uitrol begint.
+
+00:05:44.740 --> 00:05:46.680
+Kijk nu eens naar het patroon dat uit dit alles voortkomt.
+
+00:05:46.780 --> 00:05:49.080
+Hoe strenger het beleid, hoe luider de wachtrij voor uitzonderingen.
+
+00:05:49.260 --> 00:05:50.120
+Denk na over waarom.
+
+00:05:50.280 --> 00:05:53.160
+Een strikte controle zonder ontwerp treft elke gebruiker op dezelfde manier.
+
+00:05:53.360 --> 00:05:56.080
+De meeste gebruikers hebben een legitieme reden om iets nodig te hebben wat wordt geblokkeerd.
+
+00:05:56.260 --> 00:05:57.360
+Dus komen de verzoeken binnen.
+
+00:05:57.560 --> 00:05:59.420
+Eén uitzondering, dan vijf, dan een groep.
+
+00:05:59.420 --> 00:06:03.540
+Tijdelijke beveiligingsuitzonderingen die iemand haastig heeft aangemaakt en die niemand ooit heeft gecontroleerd.
+
+00:06:03.700 --> 00:06:05.100
+Die groep is het echte signaal.
+
+00:06:05.260 --> 00:06:08.300
+Het vertelt je dat het beleid is geschreven voor een immachinair gebruiker.
+
+00:06:08.520 --> 00:06:12.700
+Iemand die geen verouderde apps gebruikt, geen scripts draait, niets inplucht en nooit offline werkt.
+
+00:06:12.900 --> 00:06:14.200
+Die gebruiker bestaat niet.
+
+00:06:14.360 --> 00:06:19.140
+Je float zit vol echte mensen, een ingenieur met een zelfgebouwde tool, een financieel team met 10 jaar aan macro's,
+
+00:06:19.140 --> 00:06:21.660
+een magazijn met scanners die ouder zijn dan je IT-afdeling,
+
+00:06:21.820 --> 00:06:25.300
+een laboratorium dat software draait die de leverancier jaren geleden al niet meer ondersteunt.
+
+00:06:25.440 --> 00:06:28.180
+En als het model geen ruimte voor hen heeft, verdwijnen ze niet.
+
+00:06:28.180 --> 00:06:34.300
+Ze duiken op als uitzonderingen, als workarounds of als de persoon die maandagochtend om vijf over acht aan de telefoon hangt.
+
+00:06:34.340 --> 00:06:38.060
+Dus hoe strenger je bent zonder ruimte voor het echte werk, hoe zwakker je uiteindelijk staat.
+
+00:06:38.240 --> 00:06:44.580
+De lijst met uitzonderingen groeit, het vertrouwen slinkt en de daadwerkelijke beveiliging wordt stilletjes weg onderhandeld, ticket voor ticket.
+
+00:06:44.880 --> 00:06:48.720
+Dat is hoe een sterke baseline een zwakker wordt zonder dat iemand ooit het beleid wijzigt.
+
+00:06:48.960 --> 00:06:52.340
+Wat een vraag oproept die we gebruiken alsof iedereen het over het antwoord eens is.
+
+00:06:52.560 --> 00:06:53.760
+Wat is een baseline eigenlijk?
+
+00:06:54.080 --> 00:06:56.100
+Wat een beveiligingsbaseline werkelijk is.
+
+00:06:56.100 --> 00:06:58.660
+Een beveiligingsbaseline in Intune is een profiel.
+
+00:06:58.880 --> 00:07:04.580
+Dat is alles een schabloon met instellingen, verpakt door Microsoft op basis van wat hun beveiligingsteams aanbevelen voor een bepaald product.
+
+00:07:04.740 --> 00:07:10.460
+Je kiest de baseline, je maakt er een profiel van, je wijst het toe aan een groep en het woord dat daar telt is aanbevolen.
+
+00:07:10.580 --> 00:07:12.460
+Het is geen mandaat, het is geen wet.
+
+00:07:12.640 --> 00:07:18.840
+Het is de mening van Microsoft over een verstandig uitgangspunt, gebouwd voor een algemene omgeving die in de details totaal niet op die van jou lijkt.
+
+00:07:18.840 --> 00:07:22.180
+Mensen vergeten dat, ze zien baseline en horen vereisten.
+
+00:07:22.400 --> 00:07:24.480
+Nu is er niet één baseline, maar zijn er meerdere.
+
+00:07:24.620 --> 00:07:26.580
+Elke baseline heeft betrekking op een ander product.
+
+00:07:26.760 --> 00:07:33.540
+De Windows baseline dekt het besturingssysteem zelf, wachtwoordregels, referentiebeveiliging, netwerkgedrag, externe toegang en een lange lijst met lokaal beleid.
+
+00:07:33.540 --> 00:07:41.380
+De Microsoft Defender for Endpoint Baseline dekt de beveiligingstack, antivirusgedrag, cloudbeveiliging, standaardinstellingen voor ASR-regels en hoe scans worden uitgevoerd.
+
+00:07:41.520 --> 00:07:46.860
+De Microsoft Edge Baseline dekt de browser, smartscreen, extensiebeheer, site-isolatie en dat soort zaken.
+
+00:07:47.060 --> 00:07:57.340
+En de Microsoft 365 Apps Baseline dekt office-macrogedrag, bestandsvalidatie, beveiligde weergave, invoegtoepassingsregels, vier producten, vier profielen, vier afzonderlijke beslissingen over wie wat krijgt en wanneer.
+
+00:07:57.460 --> 00:07:59.420
+De meeste teams behandelen ze als één project.
+
+00:07:59.420 --> 00:08:04.740
+Dat zijn ze niet. De Edge Baseline komt misschien moeiteloos door een pilot, terwijl de Office Baseline op de tweede dag de financiële afdeling platlegt.
+
+00:08:04.920 --> 00:08:08.500
+Met aparte profielen kun je de risico's scheiden. Dit is iets waar mensen over struikelen.
+
+00:08:08.760 --> 00:08:12.940
+Baselines hebben versies. Microsoft brengt een nieuwe versie uit wanneer de aanbevelingen veranderen.
+
+00:08:13.080 --> 00:08:18.200
+Er verschijnen nieuwe instellingen, oude worden verwijderd, standaardwaarden wijzigen en je bestaande profiel werkt zichzelf niet bij.
+
+00:08:18.380 --> 00:08:22.280
+Het blijft op de versie waarvan je het hebt gemaakt, dus je patcht geen baseline, je vergelijkt.
+
+00:08:22.280 --> 00:08:27.020
+In Toen laat je een nieuwere versie kiezen, beoordelen wat er veranderd is en het profiel vervolgens bewust bijwerken.
+
+00:08:27.020 --> 00:08:32.340
+Dat is eigenlijk een goed ontwerp. Niets verandert voor je gebruiker zonder dat jij het kiest, maar het betekent ook iets stillers.
+
+00:08:32.500 --> 00:08:36.260
+Een baseline die je twee jaar geleden hebt geïmplementeerd, dwingt nog steeds je oude advies af.
+
+00:08:36.420 --> 00:08:42.160
+Niemand vertelde het je, niets ging kapot. Het profiel blijft daar gewoon staan, verouderd, en de kloof tussen het profiel en het huidige advies blijft groeien.
+
+00:08:42.360 --> 00:08:44.260
+Dat is ook drift, alleen de langzame variant.
+
+00:08:44.520 --> 00:08:46.740
+Wat veronderstelt een baseline nu over je omgeving?
+
+00:08:46.940 --> 00:08:49.840
+Het veronderstelt dat je moderne, ondersteunde software draait.
+
+00:08:49.980 --> 00:08:52.000
+Het veronderstelt dat je applicaties zich gedragen.
+
+00:08:52.000 --> 00:08:57.700
+Het veronderstelt dat je niet afhankelijk bent van verouderde protocollen, oude authenticatiemethoden of niet-ondertekende scripts op de achtergrond.
+
+00:08:57.880 --> 00:08:59.740
+Sommige van die aannames kloppen, velen niet.
+
+00:08:59.940 --> 00:09:01.760
+Neem verouderde authenticatie, bijvoorbeeld.
+
+00:09:02.080 --> 00:09:04.280
+De baseline stapt daarvan af omdat het zwak is.
+
+00:09:04.500 --> 00:09:04.860
+Redelijk.
+
+00:09:05.080 --> 00:09:09.160
+Maar als je magazijn nog een scanner gebruikt die alleen een oud protocol spreekt, weet de baseline dat niet.
+
+00:09:09.360 --> 00:09:10.560
+Die kan de scanner niet zien.
+
+00:09:10.760 --> 00:09:12.680
+Het ziet alleen een instelling die strenger moet.
+
+00:09:12.860 --> 00:09:14.960
+De baseline weet wat in het algemeen veilig is.
+
+00:09:15.140 --> 00:09:17.420
+Het heeft geen idee wat in jouw ten ente werkelijkheid is.
+
+00:09:17.420 --> 00:09:25.540
+Die kloof is waar elk verhaal over uitval begint, niet omdat Microsoft de aanbeveling fout had, maar omdat de aanbeveling voor niemand in het bijzonder was geschreven en jij bent iemand in het bijzonder.
+
+00:09:25.720 --> 00:09:28.540
+Een baseline is dus geen afgewerkt ontwerp, het is ruw materiaal.
+
+00:09:28.720 --> 00:09:30.900
+Denk na over wat dat betekent voor hoe je ermee omgaat.
+
+00:09:31.020 --> 00:09:34.400
+Je zou geen ontwerp dat je niet zelf hebt geschreven op 10.000 machines toepassen en maar hopen.
+
+00:09:34.540 --> 00:09:38.640
+Je zou het eerst lezen, vragen wat elk onderdeel voor onderstelt en het testen tegen wat je daadwerkelijk draait.
+
+00:09:38.800 --> 00:09:41.760
+En de manier waarop de baseline is gebouwd, vertelt je hoe je dat moet doen.
+
+00:09:41.760 --> 00:09:52.040
+Het is geen enkele schakelaar, het zijn honderden aparte instellingen gegroepeerd in categorieën, elk individueel configureerbaar, wat betekent dat je erin kunt kijken, per instelling kunt beslissen en dingen bewust ongewijzigd kunt laten.
+
+00:09:52.300 --> 00:09:57.440
+Dat is het deel dat de meeste teams nooit gebruiken, dus voordat we het over uitrollen hebben, laten we er een openen en lezen.
+
+00:09:57.660 --> 00:10:02.300
+Voordat je een baseline implementeert, open je de Windows baseline in Intune en bekijk je de lijst met instellingen.
+
+00:10:02.440 --> 00:10:06.740
+Het is lang, honderden instellingen gegroepeerd in categorieën, elk met een waarde die Microsoft om een reden heeft gekozen.
+
+00:10:06.940 --> 00:10:09.320
+De meeste mensen scrollen er één keer doorheen en klikken op volgende.
+
+00:10:09.320 --> 00:10:13.880
+Doe dat niet. Elke instelling in die lijst heeft twee kanten, een reden van bestaan en een mogelijke kostprijs.
+
+00:10:14.020 --> 00:10:18.240
+De reden is meestal overduidelijk. Blokkeer dit zwakke protocol, verrijs die strengere controle.
+
+00:10:18.440 --> 00:10:22.160
+De kostprijs is wat niemand opschrijft en het is het deel dat bepaalt of je vrijdag goed verloopt.
+
+00:10:22.360 --> 00:10:25.060
+Beschouw de lijst dus als een ontwerpdocument, niet als een checklist.
+
+00:10:25.340 --> 00:10:26.960
+Een checklist vraagt, staat dit aan?
+
+00:10:27.080 --> 00:10:30.980
+Een ontwerpdocument vraagt, wat neemt dit aan en wat gebeurt er met de mensen voor wie dit niet past?
+
+00:10:31.180 --> 00:10:32.740
+Dat is een andere manier van lezen.
+
+00:10:33.060 --> 00:10:35.440
+Langzamer, je stopt bij een instelling en stelt drie vragen.
+
+00:10:35.440 --> 00:10:37.740
+Wat blokkeert dit? Wie gebruikt wat het blokkeert?
+
+00:10:37.740 --> 00:10:40.960
+En hoe weet ik of ik het mis heb? Die derde vraag is het belangrijkst.
+
+00:10:41.080 --> 00:10:44.620
+Als je niet kunt zeggen hoe je een probleem detecteert, ben je niet klaar om de instelling af te dwingen.
+
+00:10:44.740 --> 00:10:48.200
+Je hebt niet de tijd om ze allemaal gelijk te onderzoeken, dus ga naar waar het risico zit.
+
+00:10:48.360 --> 00:10:50.640
+Een paar categorieën veroorzaken de meeste problemen.
+
+00:10:50.900 --> 00:10:56.100
+Verouderde authenticatie, oudere protocollen zoals NTLM en sommige basisauthenticatiepaden worden aangescherpt of geblokkeerd.
+
+00:10:56.280 --> 00:11:01.740
+Goed voor de beveiliging, pijnlijk als een oude applicatie of apparaat er nog van afhankelijk is en die afhankelijkheden op vreemde plekken verstopt zitten.
+
+00:11:01.740 --> 00:11:09.140
+Een scanner, een rapportagetool, een script dat iemand in 2014 schreef, SMB, ondertekeningsverrijste, versiebeperkingen, gastoegang.
+
+00:11:09.300 --> 00:11:12.300
+Dit is degene die de oude bestandserver raakt waar niemand aan wil komen.
+
+00:11:12.500 --> 00:11:16.440
+De share werkte gisteren, vandaag vraagt hij om inloggegevens of werkt hij simpelweg niet meer.
+
+00:11:16.620 --> 00:11:22.920
+Afhandeling van inloggegevens, instellingen rondom gekachte aanmeldingen, opslag van inloggegevens en hoe het systeem geheimen in het geheugen beschermt.
+
+00:11:22.920 --> 00:11:30.360
+Waardevolle bescherming, maar ze hebben invloed op single sign-on, VP en clients en sommige externe tools op manieren die lastig te voorspellen zijn aan de hand van de instellingsnaam.
+
+00:11:30.480 --> 00:11:33.660
+Printen, beperkingen op stuurprogramma, installatie en printgedrag.
+
+00:11:33.880 --> 00:11:39.160
+Deze lijken onschuldig totdat een technicus geen labelprinter kan toevoegen of een vestiging na een herstart zijn standaardprinter kwijt is.
+
+00:11:39.340 --> 00:11:40.400
+En Office Macros.
+
+00:11:40.620 --> 00:11:44.280
+De Microsoft 365 Apps Baseline is hier streng en dat moet ook.
+
+00:11:44.440 --> 00:11:49.980
+Macros van internet zijn een favoriete ingang voor aanvallers, maar een financieel team kan een macro draaien die elke maand echt werk verzet.
+
+00:11:49.980 --> 00:11:53.040
+En de baseline ziet het verschil niet tussen dat bestand en een kwaadaardig exemplaar.
+
+00:11:53.220 --> 00:11:54.240
+Vijf categorieën.
+
+00:11:54.380 --> 00:11:56.440
+Als je maar een middag hebt, besteed die dan hier aan.
+
+00:11:56.640 --> 00:11:57.440
+Dit is de methode.
+
+00:11:57.720 --> 00:12:01.020
+Neem elke risicovolle instelling en koppel deze aan iets dat je daadwerkelijk gebruikt.
+
+00:12:01.160 --> 00:12:09.740
+Pak een lijst met bedrijfsapplicaties, vraag het aan de eigenaren van de vreemde systemen, die met scanners, labs en oude shares, en controleer vervolgens elke instelling tegen die lijst waar een conflict is, heb je een beslissing gevonden?
+
+00:12:09.920 --> 00:12:10.460
+Geen probleem.
+
+00:12:10.580 --> 00:12:13.420
+En je hebt hier een optie die de meeste teams negeren, niet geconfigureerd.
+
+00:12:13.580 --> 00:12:16.080
+Elke instelling in een baseline stelt je in staat om het ongewijzig te laten.
+
+00:12:16.080 --> 00:12:19.140
+In Toon zal het niet aanpassen. Het blijft zoals het apparaat het al heeft.
+
+00:12:19.380 --> 00:12:21.980
+Mensen behandelen dat als een falen, alsof ze hun huiswerk hebben overgeslagen.
+
+00:12:22.220 --> 00:12:22.820
+Dat is het niet.
+
+00:12:22.980 --> 00:12:26.280
+Het is een wel overwogen beslissing en een goede ook, wanneer je deze met een reden neemt.
+
+00:12:26.380 --> 00:12:32.500
+Als je weet dat de oude NAS geen SMB-signing aan kan, laat je die instelling ongeconfigureerd, schrijf je op waarom en plan je een datum om de NAS te repareren.
+
+00:12:32.660 --> 00:12:36.720
+Het risico blijft bestaan, maar nu is er iemand verantwoordelijk in plaats van dat iedereen het op een woensdag ontdekt.
+
+00:12:37.020 --> 00:12:38.500
+Vergelijk dat eens met het alternatief.
+
+00:12:38.500 --> 00:12:42.860
+Je dwingt de instelling af, de share werkt niet meer en de druk om het hele profiel terug te draaien neemt toe.
+
+00:12:43.040 --> 00:12:46.680
+Eén instelling die je vooraf had kunnen afhandelen, verpest uiteindelijk de hele baseline.
+
+00:12:46.940 --> 00:12:52.360
+Dus een ongeconfigureerde instelling met een naam, een eigenaar en een datum is sterker dan een afgedwongen instelling die in paniek wordt teruggedraaid.
+
+00:12:52.500 --> 00:12:54.620
+En dat is de verschuiving in hoe je naar deze zaken kijkt.
+
+00:12:54.760 --> 00:12:57.000
+Je vraagt je niet af hoeveel instellingen je kunt inschakelen.
+
+00:12:57.140 --> 00:13:00.140
+Je vraagt je af welke je kunt behouden zodra echte mensen gaan tegenstribbelen.
+
+00:13:00.260 --> 00:13:02.880
+En terwijl je die beslissingen neemt, is er nog iets om op te letten.
+
+00:13:03.040 --> 00:13:06.080
+De baseline is niet het enige dat instellingen naar je apparaten schrijft.
+
+00:13:08.500 --> 00:13:11.320
+En wanneer ze overlappen, worden de resultaten snel verwarrend.
+
+00:13:11.740 --> 00:13:13.360
+Beleidstypen en het conflictprobleem.
+
+00:13:13.500 --> 00:13:15.200
+Hier is een vraag die simpel klinkt.
+
+00:13:15.360 --> 00:13:16.980
+Waar komt een Windows-instelling vandaan?
+
+00:13:17.080 --> 00:13:19.840
+Op een apparaat dat door Intune wordt beheerd, zijn er tenminste vijf antwoorden.
+
+00:13:20.060 --> 00:13:22.020
+Security baselines, die hebben we net besproken.
+
+00:13:22.180 --> 00:13:26.160
+De settings-ketalab, dat is de grote doorzoekbare lijst van elke configureerbare Windows-instelling.
+
+00:13:26.360 --> 00:13:28.880
+De lijst waar Microsoft mensen steeds naartoe probeert te leiden.
+
+00:13:28.880 --> 00:13:35.880
+Endpoint security-beleid, gerichte profielen voor specifieke taken, antivirus, firewall, schijfersleuteling, aanvalsoppervlakverkleining, accountbeveiliging.
+
+00:13:36.640 --> 00:13:38.040
+Elk heeft zijn eigen schabloon.
+
+00:13:39.040 --> 00:13:43.320
+Apparaatconfiguratieprofielen, de oudere schablonen die er nog steeds zijn, nog steeds worden gebruikt en nog steeds instellingen schrijven.
+
+00:13:43.480 --> 00:13:48.320
+En groepsbeleid, als het apparaat hybride is gekoppeld of gezamenlijk wordt beheerd en het oude domein nog steeds actief is.
+
+00:13:48.540 --> 00:13:50.920
+Vijf bronnen, en geen van hen weet wat de anderen doen.
+
+00:13:51.160 --> 00:13:52.460
+Dat is het conflictprobleem.
+
+00:13:52.660 --> 00:13:57.700
+Niet dat één bron fout is, maar dat er meerdere tegelijkertijd dezelfde waarden kunnen instellen met verschillende antwoorden.
+
+00:13:57.760 --> 00:14:02.880
+Stel het je voor, de baseline zegt het dan over een firewall-regel, een endpoint security-beleid zegt iets anders.
+
+00:14:03.080 --> 00:14:05.740
+Een profiel dat iemand drie jaar geleden heeft gemaakt, zegt een derde.
+
+00:14:05.740 --> 00:14:08.820
+Alle drie toegewezen aan dezelfde groep en het apparaat moet er één kiezen.
+
+00:14:08.980 --> 00:14:10.080
+In Toen laat je dit wel zien.
+
+00:14:10.260 --> 00:14:13.920
+In de apparaatconfiguratie-rapporten kan een instelling terugkomen met de status, conflict.
+
+00:14:14.200 --> 00:14:17.880
+Dat is de portal die aangeeft dat twee beleidsregels dezelfde instelling bereiken en het niet met elkaar eens zijn.
+
+00:14:18.020 --> 00:14:20.080
+Het is nuttig, maar kijk eens naar hoe het wordt gebruikt.
+
+00:14:20.280 --> 00:14:24.940
+De meeste teams openen dat rapport pas nadat iemand klaagt en tegen die tijd is het conflict al wekenlang gaande.
+
+00:14:25.160 --> 00:14:26.700
+Dit is waar mensen vaak verrast worden.
+
+00:14:27.300 --> 00:14:27.660
+Prioriteit.
+
+00:14:27.660 --> 00:14:33.220
+Je zou een duidelijke regel verwachten, zoals de nieuwste of de strengste wint, of de baseline die altijd wint omdat het de baseline is.
+
+00:14:33.440 --> 00:14:34.220
+Zo werkt het niet.
+
+00:14:34.420 --> 00:14:38.740
+Wanneer twee in Toen beleidsregels dezelfde instelling op verschillende waarden zetten, is er vaak geen winnaar.
+
+00:14:38.860 --> 00:14:39.840
+Je krijgt een conflict.
+
+00:14:40.080 --> 00:14:43.480
+Het apparaat past mogelijk geen van beide waarden toe of behoud wat er al stond.
+
+00:14:43.680 --> 00:14:45.680
+Het resultaat is niet de strengste instelling.
+
+00:14:45.900 --> 00:14:47.000
+Het is onvoorspelbaar.
+
+00:14:47.280 --> 00:14:49.840
+Sommige instellingen gedragen zich anders, sommige worden samengevoegd.
+
+00:14:49.960 --> 00:14:53.540
+Anderen nemen de meest restrictieve waarde, afhankelijk van de instelling zelf en niet van het beleidstype.
+
+00:14:53.540 --> 00:14:57.200
+Je kunt dus niet één regel uit je hoofd leren en die overal vertrouwen, en dat is het echte gevaar.
+
+00:14:57.320 --> 00:14:58.700
+Je denkt dat je iets hebt afgedwongen.
+
+00:14:58.840 --> 00:15:03.440
+Het dashboard toont een toegewezen baseline, maar op het apparaat staat de instelling op een waarde die niemand heeft gekozen.
+
+00:15:03.580 --> 00:15:06.920
+De baseline die je zorgvuldig hebt gecontroleerd, is dus misschien niet wat het apparaat gebruikt.
+
+00:15:07.100 --> 00:15:09.720
+Dan is er nog het groepsbeleid, dat voor een extra complicatie zorgt.
+
+00:15:09.920 --> 00:15:14.520
+Als een apparaat instellingen krijgt van zowel een domein-GPO als Intune, heb je een tweede prioriteitslaag.
+
+00:15:14.640 --> 00:15:18.760
+De regel daar geeft vaak de voorkeur aan het domein, afhankelijk van hoe het apparaat is geconfigureerd.
+
+00:15:18.760 --> 00:15:22.540
+Een Intune-instelling kan de stilletjes verliezen van een oud groepsbeleid dat niemand zich meer herinnert.
+
+00:15:22.720 --> 00:15:24.800
+Dat is het meest zichtbaar bij co-managed apparaten.
+
+00:15:25.000 --> 00:15:28.480
+Dit zijn machines die tegelijkertijd door Configuration Manager en Intune worden beheerd.
+
+00:15:28.620 --> 00:15:31.360
+Wat bepaalt wie de leiding heeft, is de workload-schuifregelaar.
+
+00:15:31.500 --> 00:15:35.440
+De schuifregelaar verplaatst individuele workloads van Configuration Manager naar Intune.
+
+00:15:35.620 --> 00:15:38.680
+Nail Vingsbeleid, apparaatconfiguratie, endpointbeveiliging.
+
+00:15:38.840 --> 00:15:41.600
+Verplaatst de schuifregelaar en Intune neemt het eigendom van dat gebied over.
+
+00:15:41.800 --> 00:15:43.880
+Laat hem staan en Configuration Manager behoudt het beheer.
+
+00:15:44.020 --> 00:15:46.140
+Klinkt overzichtelijk, maar dit is het probleem.
+
+00:15:46.140 --> 00:15:51.560
+Als je een Intune-endpoint beveiligingsbeleid maakt en de schuifregelaar voor die workload wijst nog steeds naar Configuration Manager,
+
+00:15:51.800 --> 00:15:54.480
+wordt je beleid mogelijk als toegewezen getoond, maar doet het niets.
+
+00:15:54.700 --> 00:15:58.000
+Geen foutmelding, geen rode vlag, alleen een profiel dat wacht op toestemming.
+
+00:15:58.180 --> 00:16:03.880
+Ik heb teams dagen zien besteden aan het zoeken naar een instelling die nooit toegepast zou worden omdat de eigenaar van de workload ergens anders lag.
+
+00:16:04.040 --> 00:16:07.940
+Dus voordat je iets uitholt, breng de bronnen in kaart voor elke instelling die belangrijk voor je is.
+
+00:16:08.160 --> 00:16:12.200
+Vraag welk beleidstype het schrijft, welke tools het ook kunnen schrijven en wie de workload beheert,
+
+00:16:12.420 --> 00:16:15.680
+want een schone baseline bovenop een rommelige overlap is geen schone baseline.
+
+00:16:15.680 --> 00:16:19.160
+En conflicten kondigen zich ten minste aan in een rapport als je goed kijkt.
+
+00:16:19.320 --> 00:16:24.680
+De lastigere gevallen zijn de situaties waarin er helemaal geen conflicten zijn omdat het echte probleem ouder is dan Intune.
+
+00:16:25.080 --> 00:16:27.280
+Groepsbeleid, analyses en de migratie valstrik.
+
+00:16:27.500 --> 00:16:30.780
+De meeste omgevingen hebben een tweede probleem dat onder het eerste verborgen zit.
+
+00:16:31.000 --> 00:16:32.560
+Dat is het groepsbeleid dat je al hebt.
+
+00:16:32.760 --> 00:16:34.540
+Op sommige plekken al 15 jaar oud.
+
+00:16:34.540 --> 00:16:37.660
+Instellingen toegevoegd voor een project dat in 2012 eindigde.
+
+00:16:37.920 --> 00:16:40.920
+Instellingen toegevoegd om een incident op te lossen dat niemand meer kan beschrijven.
+
+00:16:41.260 --> 00:16:43.660
+Instellingen toegevoegd door iemand die vertrok zonder toelichting.
+
+00:16:43.820 --> 00:16:46.800
+En wanneer de overstap naar Intune begint, is het eerste instinct simpel.
+
+00:16:47.020 --> 00:16:48.660
+Neem alles mee, zet het allemaal over.
+
+00:16:48.860 --> 00:16:50.880
+Intune heeft een tool die dat redelijk laat lijken.
+
+00:16:51.060 --> 00:16:52.420
+Het heet groepsbeleid analyse.
+
+00:16:52.680 --> 00:16:55.880
+Je exporteert een GPO als XML bestand, upload het en Intune leest het.
+
+00:16:56.080 --> 00:16:57.480
+Daarna vertelt het je wat het heeft gevonden.
+
+00:16:57.700 --> 00:16:59.260
+Voor elke instelling krijg je een oordeel.
+
+00:16:59.260 --> 00:17:00.900
+Koppelt dit aan een bekend MDM-beleid?
+
+00:17:01.100 --> 00:17:02.280
+Wordt het ondersteund in de cloud?
+
+00:17:02.460 --> 00:17:03.240
+Is het verouderd?
+
+00:17:03.400 --> 00:17:05.140
+Sommige instellingen zijn klaar om te migreren.
+
+00:17:05.340 --> 00:17:07.000
+Sommige komen terug zonder enig equivalent.
+
+00:17:07.280 --> 00:17:11.100
+En sommige zijn gemarkeerd als legacy, gekoppeld aan functies die Microsoft al jaren uitfaseert.
+
+00:17:11.280 --> 00:17:14.100
+Dat rapport is oprecht nuttig, maar kijk hoe het meestal wordt gebruikt.
+
+00:17:14.260 --> 00:17:17.660
+Teams lezen de kolom Klaar voor migratie en zien het als een takenlijst.
+
+00:17:17.800 --> 00:17:19.120
+Groen betekent verplaatsen.
+
+00:17:19.280 --> 00:17:20.900
+Verplaats genoeg groen en je bent klaar.
+
+00:17:21.080 --> 00:17:25.800
+Dat is de migratieval, want dat deze instelling in Intune kan worden nagemaakt, zegt niets over of dat ook zou moeten.
+
+00:17:25.800 --> 00:17:27.740
+De tool beantwoordt een technische vraag.
+
+00:17:27.880 --> 00:17:28.800
+Kan het gekoppeld worden?
+
+00:17:28.980 --> 00:17:30.700
+Het kan de ontwerpvraag niet beantwoorden.
+
+00:17:30.920 --> 00:17:32.040
+Heeft iemand dit nog wel nodig?
+
+00:17:32.240 --> 00:17:35.720
+En wanneer je elke koppelbare instelling kopieert, krijg je geen moderne omgeving.
+
+00:17:35.920 --> 00:17:37.840
+Je krijgt de oude, herbouwd in een nieuwe console.
+
+00:17:38.080 --> 00:17:41.400
+Dezelfde wildgroei, dezelfde overlappingen, dezelfde instellingen die niemand kan uitleggen.
+
+00:17:41.560 --> 00:17:44.600
+Nu met het extra plezier van conflicten met je baselines, waar we het net over hadden.
+
+00:17:44.760 --> 00:17:46.600
+Draai dus de manier waarop je het rapport gebruikt om.
+
+00:17:46.760 --> 00:17:48.380
+Gebruik het niet om te bepalen wat je migreert.
+
+00:17:48.560 --> 00:17:50.120
+Gebruik het om te bepalen wat je verwijdert.
+
+00:17:50.360 --> 00:17:52.120
+Begin met de instellingen die geen equivalent hebben.
+
+00:17:52.120 --> 00:17:55.760
+Dat zijn vaak reliquieën, een besturingselement voor een functie die niet meer bestaat.
+
+00:17:55.880 --> 00:17:58.780
+Een tijdelijke oplossing voor een Windows-versie die je lang geleden hebt beëindigd.
+
+00:17:58.880 --> 00:18:01.240
+Als het niet kan koppelen, vraag je dan af of dat ooit nodig was.
+
+00:18:01.440 --> 00:18:03.640
+Kijk daarna naar de instellingen die de baseline al dekt.
+
+00:18:03.780 --> 00:18:07.640
+Als het aanbevolen profiel van Microsoft dezelfde waarde instelt, voegt de GPO-kopie niets toe.
+
+00:18:07.800 --> 00:18:09.940
+Het creëert alleen een plek waar de twee het oneens kunnen zijn.
+
+00:18:10.140 --> 00:18:11.360
+Kijk dan naar wat er overblijft.
+
+00:18:11.560 --> 00:18:14.640
+Vraag bij elke resterende instelling wie erom vroeg en wat er kapot gaat als het verdwijnt.
+
+00:18:14.800 --> 00:18:17.160
+Als niemand antwoord kan geven, is dat geen reden om het te behouden.
+
+00:18:17.160 --> 00:18:19.500
+Dat is een reden om het verwijderen te testen in een pilotgroep.
+
+00:18:19.660 --> 00:18:21.440
+Waar je uiteindelijk mee eindigt is veel kleiner.
+
+00:18:21.620 --> 00:18:24.300
+En elke instelling heeft een reden die je hardop kunt uitspreken.
+
+00:18:24.540 --> 00:18:28.160
+Dit is de vergelijking die ertoe doet geërfde complexiteit versus beoogd ontwerp.
+
+00:18:28.300 --> 00:18:31.460
+Geërfde complexiteit is wat zich opstapelt wanneer niemand iets verwijdert.
+
+00:18:31.640 --> 00:18:33.140
+Elke instelling was ooit logisch.
+
+00:18:33.400 --> 00:18:34.780
+Samen slaan ze nergens meer op.
+
+00:18:34.940 --> 00:18:37.080
+Bedacht ontwerp is precies het tegenovergestelde.
+
+00:18:37.220 --> 00:18:40.140
+Je begint bij wat het apparaat moet doen en voegt alleen toe wat daarbij helpt.
+
+00:18:40.300 --> 00:18:41.780
+De eerste groeit standaard mee.
+
+00:18:41.980 --> 00:18:43.700
+De tweede bestaat alleen als je ervoor kiest.
+
+00:18:43.700 --> 00:18:46.340
+En de cloud is de eerste kans in jaren om die keuze te maken.
+
+00:18:46.540 --> 00:18:49.380
+Een nieuw platform, een nieuw beleidsmodel, een frisse start.
+
+00:18:49.540 --> 00:18:53.240
+Het verspillen aan kopiëren en plakken is als verhuizen naar een nieuw huis en het afval inpakken.
+
+00:18:53.420 --> 00:18:58.680
+Draai dus de analyses, lees de resultaten, maar zie het als een addit van je verleden, niet als blauwdruk voor de toekomst.
+
+00:18:58.860 --> 00:19:03.800
+Want zodra de wildgroei aan beleid onder controle is, kun je eindelijk kijken waartegen dat beleid moet beschermen.
+
+00:19:03.920 --> 00:19:06.720
+En de eerste echte beheersmaatregel is helemaal geen instelling.
+
+00:19:06.920 --> 00:19:08.660
+Het is een manier om gedrag te monitoren.
+
+00:19:08.880 --> 00:19:11.260
+Attack Surface Reduction, het idee achter de regels.
+
+00:19:11.260 --> 00:19:13.760
+Attack Surface Reduction regels kijken niet naar bestanden.
+
+00:19:13.980 --> 00:19:15.380
+Ze kijken naar wat een programma doet.
+
+00:19:15.620 --> 00:19:17.860
+Dat klinkt als een klein verschil, maar het is de hele essentie.
+
+00:19:18.000 --> 00:19:20.700
+Een ASR-regel vraagt niet, is dit bestand al schadelijk bekend?
+
+00:19:20.860 --> 00:19:23.360
+Hij vraagt, zou dit programma dit überhaupt wel moeten doen?
+
+00:19:23.760 --> 00:19:24.300
+Neem Word.
+
+00:19:25.140 --> 00:19:26.500
+Word opent documenten.
+
+00:19:27.040 --> 00:19:27.940
+Dat is zijn taak.
+
+00:19:28.340 --> 00:19:34.080
+Maar moet Word een command shell starten, power shell openen of een uitvoerbaar bestand in een temp map plaatsen en uitvoeren?
+
+00:19:34.280 --> 00:19:35.920
+In bijna elke omgeving, nee.
+
+00:19:36.180 --> 00:19:39.960
+Niemand met legitieme bedoelingen heeft dat nodig, maar een kwaadaardige macro heeft precies dat nodig.
+
+00:19:39.960 --> 00:19:43.660
+Dus is er een regel voor, blokkeer Office applicaties bij het maken van onderliggende processen.
+
+00:19:43.780 --> 00:19:46.740
+Het maakt niet uit welk document, het maakt niet uit wie de macro schreef.
+
+00:19:46.880 --> 00:19:49.300
+Het blokkeert het gedrag, want het gedrag is de aanval.
+
+00:19:49.480 --> 00:19:52.100
+En dit is waarom dat belangrijker is dan het op het eerste gezicht lijkt.
+
+00:19:52.300 --> 00:19:54.440
+Denken in signaturen kent een ingebouwde vertraging.
+
+00:19:54.640 --> 00:19:57.240
+Iemand moet de malware zien, analyseren en een detectie schrijven.
+
+00:19:57.400 --> 00:19:59.320
+Totdat dat gebeurt, lijkt het bestand veilig.
+
+00:19:59.640 --> 00:20:00.500
+Aanvallers weten dit.
+
+00:20:00.660 --> 00:20:03.880
+Ze verpakken, verhullen en passen een payload aan tot de signatuur het mist.
+
+00:20:04.080 --> 00:20:06.520
+Maar ze kunnen niet makkelijk veranderen wat de aanval moet doen.
+
+00:20:06.520 --> 00:20:09.400
+Een macro die code wil uitvoeren, moet een proces starten.
+
+00:20:09.520 --> 00:20:12.220
+Een inloggegevensdief moet geheugen lezen waar hij niet bij mag.
+
+00:20:12.360 --> 00:20:13.840
+De vermomming verandert elke week.
+
+00:20:14.000 --> 00:20:17.100
+Het gedrag verandert nauwelijks, dus gedrag blokkeren is duurzamer.
+
+00:20:17.300 --> 00:20:18.480
+Je jaagt niet op het bestand.
+
+00:20:18.680 --> 00:20:20.540
+Je sluit de deur die het bestand nodig heeft.
+
+00:20:20.700 --> 00:20:25.560
+Er zijn nu veel regels, ongeveer 18 afhankelijk van de versie en een paar categorieën doen het meeste werk.
+
+00:20:25.780 --> 00:20:27.740
+Office-app-processen, dat hebben we net behandeld.
+
+00:20:27.940 --> 00:20:29.840
+Office-apps die andere programma's opstarten.
+
+00:20:30.080 --> 00:20:30.820
+Script-verhulling.
+
+00:20:31.040 --> 00:20:34.500
+Dit blokkeert scripts die opzettelijk onleesbaar zijn gemaakt om hun werking te verbergen.
+
+00:20:34.500 --> 00:20:36.300
+Normale beheerscripts zijn leesbaar.
+
+00:20:36.580 --> 00:20:39.840
+Kwaadaardige scripts zijn dat vaak niet omdat de auteur probeert scans te omzeilen.
+
+00:20:40.060 --> 00:20:42.260
+Diefstal van inloggegevens uit LSASS.
+
+00:20:42.880 --> 00:20:46.040
+LSASS is het Windows-proces dat inloggegevens in het geheugen bewaart.
+
+00:20:46.200 --> 00:20:49.260
+Tools die dit proces dumpen, zijn een klassieke stap bij het verplaatsen door een netwerk.
+
+00:20:49.440 --> 00:20:52.060
+Deze regel voorkomt dat andere processen dit proces uitlezen.
+
+00:20:52.420 --> 00:20:53.860
+Uitvoerbare inhoud uit e-mail.
+
+00:20:54.240 --> 00:20:59.960
+Programma's en scripts die via een mailclient of webmail binnenkomen, worden geblokkeerd omdat de gebruiker niets wilde installeren.
+
+00:21:00.160 --> 00:21:04.220
+Kortom, elke regel beschermt tegen een techniek, niet tegen een specifiek stuk malware.
+
+00:21:04.220 --> 00:21:06.560
+Hoe verhoudt dit zich tot de tools die je al hebt?
+
+00:21:06.780 --> 00:21:08.060
+Denk eerst aan antivirus.
+
+00:21:08.300 --> 00:21:09.800
+Het is van nature reactief.
+
+00:21:09.940 --> 00:21:11.920
+Het vergelijkt wat het ziet met wat het al kent.
+
+00:21:12.180 --> 00:21:14.620
+Sterk tegen bekende bedreigingen, zwakker tegen nieuwe.
+
+00:21:15.400 --> 00:21:17.160
+Applicatiecontrole bevindt zich aan het andere uiterste.
+
+00:21:17.360 --> 00:21:19.060
+Het bepaalt wat er überhaupt mag draaien.
+
+00:21:19.260 --> 00:21:21.000
+Zeer sterk, maar ook zeer veel eisend.
+
+00:21:21.180 --> 00:21:24.060
+Je moet elk programma in je omgeving kennen en die lijst actueel houden.
+
+00:21:24.300 --> 00:21:26.000
+ASR bevindt zich daar precies tussenin.
+
+00:21:26.140 --> 00:21:31.400
+Het heeft geen volledige inventaris van je software nodig zoals bij een lauw listing en wacht niet op een handtekening zoals antivirus.
+
+00:21:31.400 --> 00:21:35.480
+Het pakt een handvol gedragingen die bijna nooit een goede reden hebben en schakelt ze uit.
+
+00:21:35.660 --> 00:21:39.420
+Voor veel organisaties levert dit het beste resultaat op in de hele beveiligingstapel.
+
+00:21:39.620 --> 00:21:44.420
+Lage inspanning vergeleken met applicatiecontrole, maar echte bescherming tegen technieken die daadwerkelijk worden gebruikt.
+
+00:21:44.580 --> 00:21:46.260
+Maar let op de bewoording die ik gebruikte.
+
+00:21:46.520 --> 00:21:47.840
+Bijna nooit een goede reden.
+
+00:21:48.140 --> 00:21:49.580
+Bijna, dat is het hiaat.
+
+00:21:49.740 --> 00:21:54.380
+Want hoewel een regelgedrag blokkeert dat bijna altijd slecht is, heeft jouw omgeving zijn eigen uitzonderingen.
+
+00:21:54.380 --> 00:22:00.520
+Een financiële macro die een script start, een installatieprogramma dat een hulp KK proces opent, een beheertool die geheugen leest dat eigenlijk niet zou moeten.
+
+00:22:00.720 --> 00:22:03.000
+De regel kan het verschil niet zien tussen die acties en een aanval.
+
+00:22:03.200 --> 00:22:04.080
+Het ziet het gedrag.
+
+00:22:04.280 --> 00:22:05.440
+Het ziet de intentie niet.
+
+00:22:05.620 --> 00:22:09.120
+En een regel die op dag 1 het verkeerde blokkeert, is een regel die op dag 3 wordt uitgeschakeld.
+
+00:22:09.260 --> 00:22:11.020
+Je kunt deze dus niet zomaar blind inschakelen.
+
+00:22:11.220 --> 00:22:13.060
+Rol ASR eerst uit in Addit Modus.
+
+00:22:13.220 --> 00:22:14.880
+Elke ASR regel heeft een modus.
+
+00:22:15.040 --> 00:22:16.040
+Vier stuk zelfs.
+
+00:22:16.200 --> 00:22:18.220
+Niet geconfigureerd, addit, blokkeren en waarschuwen.
+
+00:22:18.380 --> 00:22:20.200
+Niet geconfigureerd betekent dat de regel niets doet.
+
+00:22:20.420 --> 00:22:22.140
+Blokkeren betekent dat het gedrag wordt gestopt.
+
+00:22:22.140 --> 00:22:23.340
+Zonder vragen te stellen.
+
+00:22:23.700 --> 00:22:24.700
+Waarschuwen is de middenweg.
+
+00:22:24.880 --> 00:22:28.360
+De gebruiker krijgt een melding, ziet wat er wordt geblokkeerd en kan doorklikken om het alsnog toe te staan.
+
+00:22:28.560 --> 00:22:33.040
+En addit betekent dat de regel draait, toekijkt en registreert wanneer iets geblokkeerd zou zijn, maar zonder iets te stoppen.
+
+00:22:33.220 --> 00:22:37.380
+Die laatste is de modus die ertoe doet, want de addit modus beantwoordt de vraag die de baseline niet kan beantwoorden.
+
+00:22:37.580 --> 00:22:39.240
+Wat raakt deze regel in mijn omgeving?
+
+00:22:39.420 --> 00:22:40.320
+Je hoeft niet te gokken.
+
+00:22:40.500 --> 00:22:43.660
+Je vraagt het financiële team niet om elke macro te onthouden die ze ooit hebben geschreven.
+
+00:22:43.840 --> 00:22:46.880
+Je zet de regel op addit, je wacht en de apparaten vertellen het je.
+
+00:22:46.880 --> 00:22:50.900
+Elke hit wordt geregistreerd met de regel, het proces, het best NS-pad en het apparaat.
+
+00:22:51.060 --> 00:22:55.200
+Dat is je bewijsmateriaal, verzameld tijdens echt werk, zonder dat iemand buitengesloten wordt terwijl je het verzamelt.
+
+00:22:55.340 --> 00:22:59.400
+Dus de eerste stap voor elke regel is hetzelfde, addit, niet blokkeren met het plan om het later te versoepelen.
+
+00:22:59.580 --> 00:23:01.060
+Addit met het plan om het aan te scherpen.
+
+00:23:01.260 --> 00:23:03.940
+Dat klinkt vergelijkbaar, maar ze leiden naar heel andere resultaten.
+
+00:23:04.200 --> 00:23:07.000
+Beginnen in blokkeermodus betekent dat je eerste gegevens als tickets binnenkomen.
+
+00:23:07.240 --> 00:23:09.680
+Beginnen in addit modus betekent dat het als een rapport binnenkomt.
+
+00:23:09.840 --> 00:23:10.920
+Waar lees je dat rapport nu?
+
+00:23:10.920 --> 00:23:15.280
+In Microsoft Defender 4 Endpoint is er een rapportageweergave voor het verkleinen van het aanvalsoppervlak.
+
+00:23:15.400 --> 00:23:20.420
+Het toont regelditectisch op je apparaten, onderverdeeld per regel, per addit versus blokkering en per apparaat.
+
+00:23:20.580 --> 00:23:23.740
+Advanced hunting geeft je de ruwe gebeurtenissen als je ze zelf wilt opvragen.
+
+00:23:23.980 --> 00:23:25.980
+Bekijk het eerst per regel, niet per apparaat.
+
+00:23:26.060 --> 00:23:27.900
+Je vraagt je af welke regels ruis veroorzaken.
+
+00:23:28.080 --> 00:23:30.320
+Een regel met een handvol hits is waarschijnlijk in orde.
+
+00:23:30.500 --> 00:23:34.120
+Een regel met duizenden hits van één proces is een gesprek dat gevoerd moet worden.
+
+00:23:34.340 --> 00:23:37.840
+Zoom vervolgens in welk programma heeft het getriggerd, welk pad, hoeveel apparaten.
+
+00:23:37.840 --> 00:23:41.720
+Eén machine die een regel vijfhonderd keer raakt, betekent meestal één vreemde tool.
+
+00:23:41.960 --> 00:23:46.020
+Vijfhonderd machines die het elk één keer raken, betekent meestal iets dat je hele afdeling gebruikt.
+
+00:23:46.160 --> 00:23:48.100
+En dat verschil vertelt je wat je vervolgens moet doen.
+
+00:23:48.320 --> 00:23:49.420
+Geef het ook voldoende tijd.
+
+00:23:49.620 --> 00:23:51.160
+Een week aan gegevens is zelden genoeg.
+
+00:23:51.280 --> 00:23:53.440
+Een eindejaarsmacro wordt pas aan het eind van de maand uitgevoerd.
+
+00:23:53.600 --> 00:23:56.100
+Een drimaandelijk script wordt pas uitgevoerd als het kwartaal voorbij is.
+
+00:23:56.260 --> 00:23:59.680
+Als je addit venster die mist, vertonen je gegevens precies daar een gat waar het risico zit.
+
+00:23:59.840 --> 00:24:00.900
+Dus wat komt er naar voren?
+
+00:24:01.100 --> 00:24:04.120
+De meeste omgevingen zien dezelfde drie patronen, bedrijfsmacro's,
+
+00:24:04.120 --> 00:24:08.760
+een spreadsheet of document dat iets start wat niet zou moeten, als onderdeel van een proces waar het bedrijf afhankelijk van is.
+
+00:24:08.960 --> 00:24:11.600
+Deze activeren meestal de office onderliggende procesregel.
+
+00:24:11.800 --> 00:24:16.060
+Beheer scripts, versluierde of gecodeerde PowerShell die je eigen tien jaren geleden heeft geschreven.
+
+00:24:16.240 --> 00:24:19.280
+Het ziet er verdacht uit omdat het lelijk is, niet omdat het kwaadaardig is.
+
+00:24:19.480 --> 00:24:22.560
+De regel voor scriptversluiering vangt deze en installatiegedrag op.
+
+00:24:22.720 --> 00:24:27.180
+Software implementatie tools, updaters en installatieprogramma's doen vaak dingen die er precies zo uitzien als een aanval.
+
+00:24:27.380 --> 00:24:30.540
+Ze plaatsen bestanden, starten processen en worden uitgevoerd vanaf vreemde locaties.
+
+00:24:30.720 --> 00:24:32.640
+Je beheertools zelf kunnen in het rapport verschijnen.
+
+00:24:32.640 --> 00:24:36.000
+Merk op wat deze met elkaar gemeen hebben. Elk result is een echte, legitieme treffer.
+
+00:24:36.200 --> 00:24:38.740
+De regel werkte. Hij werkte alleen op iets dat je nodig hebt.
+
+00:24:38.900 --> 00:24:42.720
+Je hebt nu gegevens en moet een beslissing nemen, en die beslissing is per regel niet voor de hele set.
+
+00:24:42.900 --> 00:24:45.120
+Voor elke regel kom je op een van de drie plekken uit.
+
+00:24:45.360 --> 00:24:49.400
+Nu blokkeren. De audit toont bijna niets of alleen treffers die je kunt herleiden naar iets onschadelijks.
+
+00:24:49.600 --> 00:24:53.120
+Zet deze op blokkeren. Dit is meestal het grootste deel van de regels en een makkelijke winst.
+
+00:24:53.320 --> 00:24:56.200
+Langer all the ten. De treffers zijn echt, maar je begrijpt ze nog niet.
+
+00:24:56.420 --> 00:25:00.980
+Blijf kijken. Zoek de eigenaar van het proces. Vraag wat het doet en beslis met meer informatie.
+
+00:25:00.980 --> 00:25:05.920
+Of uitsluiten. Het gedrag is legitiem. Je hebt bevestigd wie de eigenaar is en dat het bedrijf het nodig heeft.
+
+00:25:06.080 --> 00:25:09.700
+Je houdt de regel in blokkeermodus voor iedereen, behalve voor die ene specifieke uitzondering.
+
+00:25:09.900 --> 00:25:12.820
+Elke regel krijgt een van deze antwoorden en elk antwoord wordt genoteerd.
+
+00:25:13.020 --> 00:25:16.420
+Regel, besluit, reden, eigenaar. Die tabel wordt je uitrolplan.
+
+00:25:16.680 --> 00:25:19.100
+Regels uit de eerste groep gaan naar de pilot ring in blokkeermodus.
+
+00:25:19.400 --> 00:25:21.400
+Regels uit de tweede groep blijven in audit modus.
+
+00:25:21.640 --> 00:25:24.380
+Regels uit de derde groep gaan door met hun bijbehorende uitzonderingen.
+
+00:25:24.480 --> 00:25:28.300
+En als je een zachtere landing wilt voor een regel die bijna klaar is, helpt waarschuwingsmodus.
+
+00:25:28.300 --> 00:25:31.300
+Gebruikers zien de blokkering, begrijpen deze en kunnen hem overroelen.
+
+00:25:31.440 --> 00:25:35.060
+Het is een manier om te leren hoe echte mensen reageren voordat je de keuze wegneemt.
+
+00:25:35.180 --> 00:25:36.960
+Maar let op waar die derde groep toe leidt.
+
+00:25:37.060 --> 00:25:38.920
+Een uitsluiting voelt als iets kleins.
+
+00:25:39.120 --> 00:25:41.460
+Eén regel, één pad, één probleem opgelost.
+
+00:25:41.640 --> 00:25:43.860
+Het is ook de plek waar je beveiliging begint te lekken.
+
+00:25:44.160 --> 00:25:46.380
+ASR uitsluitingen zonder schuldgevoel of gaten.
+
+00:25:46.540 --> 00:25:47.920
+Een uitsluiting is geen falen.
+
+00:25:48.120 --> 00:25:50.160
+Bepaalde gedragingen in je omgeving zijn legitiem.
+
+00:25:50.300 --> 00:25:52.380
+De regel kan dat niet weten, dus vertel je het hem.
+
+00:25:52.380 --> 00:25:54.940
+De vraag is hoe je het vertelt, want daar ontstaan de gaten.
+
+00:25:55.140 --> 00:25:56.340
+Begin met de rijkwijten.
+
+00:25:56.580 --> 00:25:58.440
+Maak deze zo klein als het probleem toelaat.
+
+00:25:58.680 --> 00:26:01.160
+ASR geeft je een paar manieren om een uitzondering te maken.
+
+00:26:01.380 --> 00:26:04.860
+Je kunt hem best een S-pad uitsluiten, een proces uitsluiten en in sommige opstellingen
+
+00:26:04.860 --> 00:26:08.160
+kun je de uitsluiting aan slechts één regel koppelen in plaats van aan alle regels tegelijk.
+
+00:26:08.300 --> 00:26:10.560
+Die laatste optie is degene die je als eerste moet kiezen.
+
+00:26:10.760 --> 00:26:15.140
+Als de financiële macro de Office Child Process regel triggert, sluit hem dan uit van die regel.
+
+00:26:15.400 --> 00:26:19.960
+Sluit het niet uit van ELSA-beveiliging, de E-mail-regel of iets anders dat er niets mee te maken heeft.
+
+00:26:19.960 --> 00:26:21.980
+Eén regel, één pad, één reden.
+
+00:26:22.140 --> 00:26:24.680
+Een brede uitsluiting bezorgt elke regel een blinde vlek.
+
+00:26:24.820 --> 00:26:26.680
+Een smalle uitsluiting kost je bijna niets.
+
+00:26:26.860 --> 00:26:28.100
+En wees voorzichtig met mappen.
+
+00:26:28.300 --> 00:26:30.380
+Het uitsluiten van een enkel bestand is veilig.
+
+00:26:30.520 --> 00:26:33.980
+Een hele map uitsluiten betekent dat alles wat in die map terechtkomt, wordt toegestaan,
+
+00:26:34.100 --> 00:26:36.200
+inclusief zaken die een aanvaller daar opzettelijk plaatst.
+
+00:26:36.340 --> 00:26:38.240
+Dus, hoe specifieker het pad, hoe beter.
+
+00:26:38.460 --> 00:26:42.160
+Een specifiek uitvoerbaar bestand op een vaste locatie is altijd beter dan een joker-teken.
+
+00:26:42.340 --> 00:26:45.100
+Nu het onderdeel dat de meeste teams overslaan, het documenteren ervan.
+
+00:26:45.100 --> 00:26:49.480
+Elke uitsluiting moet drie zaken bevatten, een eigenaar, een reden en een beoordelingsdatum.
+
+00:26:49.640 --> 00:26:53.980
+De eigenaar is een persoon, geen team, iemand die kan zeggen, ja, dit hebben we nog steeds nodig.
+
+00:26:54.180 --> 00:26:58.860
+De reden is een zin die een vreemde over een jaar nog kan begrijpen en de beoordelingsdatum beschermt je echt.
+
+00:26:59.000 --> 00:27:00.800
+Want uitsluitingen verlopen niet vanzelf.
+
+00:27:01.040 --> 00:27:02.780
+Denk eens aan wat er gebeurt als dat ontbreekt.
+
+00:27:02.940 --> 00:27:06.160
+Een engineer voegt tijdens een drukke week een pad toe om een implementatie werkend te krijgen.
+
+00:27:06.360 --> 00:27:06.960
+Het werkt.
+
+00:27:07.160 --> 00:27:08.040
+Iedereen gaat verder.
+
+00:27:08.280 --> 00:27:13.520
+Twee jaar later is de engineer vertrokken, is de applicatie weg en de uitsluiting staat er nog steeds en laat stilletjes iets door.
+
+00:27:13.520 --> 00:27:16.040
+Niemand weet waar het voor was, niemand durft het te verwijderen.
+
+00:27:16.200 --> 00:27:18.960
+Zo verandert een kleine beslissing in een permanent beveiligingslek.
+
+00:27:19.120 --> 00:27:21.220
+Met een beoordelingsdatum verandert de discussie.
+
+00:27:21.420 --> 00:27:24.500
+Elke paar maanden kijkt iemand naar de lijst en stelt per regel één vraag.
+
+00:27:24.680 --> 00:27:25.820
+Is dit nog steeds actueel?
+
+00:27:25.960 --> 00:27:28.440
+Als de eigenaar dit bevestigt, wordt de datum voor uitgeschoven.
+
+00:27:28.600 --> 00:27:31.080
+Als niemand antwoordt, test je het verwijderen in de pilotring.
+
+00:27:31.320 --> 00:27:32.540
+Stilte is geen goedkeuring.
+
+00:27:32.780 --> 00:27:36.140
+Nu, het gevaar dat ik boven alle andere rang schik, de globale uitsluitingslijst.
+
+00:27:36.300 --> 00:27:41.100
+Defender staat toe dat u uitsluitingen instelt die gelden voor de gehele ASR-configuratie, één lijst voor alles.
+
+00:27:41.100 --> 00:27:46.260
+Het is handig. Het is ook precies de kortere weg die mensen onder druk nemen omdat het ticket daarmee in een minuut is opgelost.
+
+00:27:46.420 --> 00:27:49.380
+Maar een globale vermelding zegt niet, sta dit toe voor de macro-regel.
+
+00:27:49.500 --> 00:27:51.800
+Het zegt, negeer dit pad voor elke regel die ik heb.
+
+00:27:51.920 --> 00:27:56.720
+Een onvoorzichtige regel daar kan alles ongedaan maken waar je weken aan hebt gesleuteld en het verschijnt nergens als foutmelding.
+
+00:27:56.860 --> 00:27:58.040
+Het dashboard blijft groen.
+
+00:27:58.220 --> 00:28:00.140
+De beveiliging heeft simpelweg een achterdeur gekregen.
+
+00:28:00.360 --> 00:28:02.920
+Behandel de globale lijsten zoals je een domeinbeheerdersaccount behandelt.
+
+00:28:03.100 --> 00:28:07.740
+Hou hem kort, zorg voor rechtvaardiging en laat iedereen die iets wil toevoegen uitleggen waarom een specifieke regeluitsluiting niet werkt.
+
+00:28:07.740 --> 00:28:10.800
+Er is nog één vraag die het waard is om te stellen voordat je überhaupt iets uitsluit.
+
+00:28:10.940 --> 00:28:12.900
+Kun je in plaats daarvan de applicatie aanpassen?
+
+00:28:13.120 --> 00:28:15.680
+Soms is het antwoord ja en het is goedkoper dan het lijkt.
+
+00:28:15.840 --> 00:28:19.660
+Een macro die een script opstart kan vaak worden herschreven om het werk binnen Excel te doen.
+
+00:28:19.860 --> 00:28:23.660
+Een beheerderscript volgecodeerde commando's kan worden opgeslagen in een leesbare vorm.
+
+00:28:23.820 --> 00:28:27.720
+Een installatieprogramma kan worden uitgevoerd vanaf een ondertekende, beheerde locatie in plaats van vanuit een tijdelijke map.
+
+00:28:27.860 --> 00:28:29.820
+Stuk voor stuk nemen deze de bron van het conflict weg.
+
+00:28:30.000 --> 00:28:32.200
+Geen uitzondering, geen beoordelingsdatum, geen lek.
+
+00:28:32.200 --> 00:28:36.580
+Soms is het antwoord nee, de leverancier is weg, de code is bevroren, het bedrijf kan niet wachten.
+
+00:28:36.780 --> 00:28:40.540
+Dan sluit je gericht uit met een eigenaar en een datum en ga je zonder schuldgevoel verder.
+
+00:28:40.760 --> 00:28:42.940
+Het doel was nooit een lege uitsluitingslijst.
+
+00:28:43.120 --> 00:28:48.540
+Het is een lijst waarin elke regel wel overwogen is en ASR dekt, wat een draaiende machine beschermt tegen aanvallen,
+
+00:28:48.720 --> 00:28:50.780
+maar een machine kan ook simpelweg de deur uitlopen.
+
+00:28:50.960 --> 00:28:53.220
+En daar helpen deze regels helemaal niets bij.
+
+00:28:54.580 --> 00:28:56.440
+Bitlocker, wat het beschermt en wat niet.
+
+00:28:56.740 --> 00:28:57.980
+Bitlocker heeft één taak.
+
+00:28:58.140 --> 00:29:01.720
+Het maakt gegevens op een schijf onleesbaar voor iedereen die de sleutel niet heeft.
+
+00:29:01.720 --> 00:29:05.520
+Dat is een beperkte belofte en het helpt om precies te zijn over welke dreiging het aanpakt,
+
+00:29:05.620 --> 00:29:08.040
+omdat mensen, versleuteling, horen en aannemen dat het alles dekt.
+
+00:29:08.220 --> 00:29:10.600
+De dreiging is een apparaat dat niet langer in jouw bezit is.
+
+00:29:10.760 --> 00:29:15.280
+Een laptop die in een taxi blijft liggen, een tas uit een auto, een machine uit een ladena vertrekt.
+
+00:29:15.380 --> 00:29:18.860
+In elk geval heeft de aanvaller de hardware en de hardware bevat een schijf.
+
+00:29:19.060 --> 00:29:23.560
+Zonder versleuteling kunnen ze die schijf eruit halen, in een andere computer steken en elk bestand lezen.
+
+00:29:23.780 --> 00:29:24.800
+Geen wachtwoord nodig.
+
+00:29:25.040 --> 00:29:27.220
+De Windows-aanmelding komt er niet eens aan te pas.
+
+00:29:27.520 --> 00:29:28.620
+Bitlocker sluit die deur.
+
+00:29:28.620 --> 00:29:33.520
+De schijfinhoud is versleuteld en de sleutel blijft vergrendeld totdat de machine bewijst dat deze in een vertrouwde staat is.
+
+00:29:33.720 --> 00:29:34.840
+Dat is offline toegang.
+
+00:29:35.020 --> 00:29:36.280
+Dat is de volledige rijkwijte.
+
+00:29:36.480 --> 00:29:37.780
+Wat het niet doet is even belangrijk.
+
+00:29:38.020 --> 00:29:41.260
+Zodra een gebruiker zich aanmeldt en de schijf ontgrendelt, treedt Bitlocker op de achtergrond.
+
+00:29:41.440 --> 00:29:43.740
+Mowair die in die sessie draait, leest de bestanden als normaal.
+
+00:29:43.860 --> 00:29:47.280
+Een gefishte gebruiker die zijn inloggegevens prijs geeft, raakt nog steeds zijn data kwijt.
+
+00:29:47.360 --> 00:29:50.160
+Een gestolen laptop die aanstaat en ontgrendeld is, geeft de dief alles.
+
+00:29:50.380 --> 00:29:52.000
+Dus Bitlocker beschermt tegen verlies.
+
+00:29:52.180 --> 00:29:53.580
+Het beschermt niet tegen aanvallen.
+
+00:29:53.840 --> 00:29:56.900
+Daarom staat het naast ASR in een beveiligingsplan en niet in plaats daarvan.
+
+00:29:57.060 --> 00:29:59.100
+Hoe wordt het nu ingeschakeld zonder iemand lastig te vallen?
+
+00:29:59.240 --> 00:30:02.700
+Op apparaten die zijn gekoppeld aan Entra ID kan in toen de schijf stilletjes versleutelen.
+
+00:30:02.700 --> 00:30:03.960
+De gebruiker ziet niets.
+
+00:30:04.200 --> 00:30:06.140
+Geen wizard, geen melding, geen keuze.
+
+00:30:06.300 --> 00:30:07.220
+Het beleid wordt toegepast.
+
+00:30:07.380 --> 00:30:10.460
+Windows begint op de achtergrond met versleutelen en de sleutel wordt automatisch gebackupt.
+
+00:30:10.640 --> 00:30:13.260
+Dat klinkt eenvoudig en dat is het ook, zolang aan de vereisten is voldaan.
+
+00:30:13.420 --> 00:30:14.940
+Het apparaat heeft een TPM nodig.
+
+00:30:15.200 --> 00:30:18.080
+Dat is de chip die het sleutelmateriaal opslaat en de opstartstatus controleert.
+
+00:30:18.240 --> 00:30:21.000
+Het vereist uw EFI firmware met Secure Boat ingeschakeld
+
+00:30:23.580 --> 00:30:26.060
+Mis je er een, dan faalt het beleid niet opvallend.
+
+00:30:26.220 --> 00:30:27.740
+Het kan simpelweg niet voltooien.
+
+00:30:27.920 --> 00:30:30.340
+Het apparaat toont in afwachting of vraagt om actie van de gebruiker,
+
+00:30:30.340 --> 00:30:31.940
+wat het doel van stille installatie teniet doet.
+
+00:30:32.480 --> 00:30:34.900
+Hardwaregereedheid bepaalt dus de uitkomst lang voordat het beleid dat doet.
+
+00:30:35.100 --> 00:30:37.360
+Denk eens na over wat dat betekent voor een echt wagenpark aan apparaten.
+
+00:30:37.540 --> 00:30:38.980
+Je hebt zelden maar één type machine.
+
+00:30:39.220 --> 00:30:42.200
+Je hebt nieuwe laptops die prima zijn en dan de ouderen uit de voorrige ronde
+
+00:30:42.200 --> 00:30:45.020
+waar Secure Boat misschien uitstaat of de TPM een oude versie heeft.
+
+00:30:45.180 --> 00:30:47.980
+En dan nog een paar vreemde modellen waarvan niemand weet wie ze heeft gekocht.
+
+00:30:48.180 --> 00:30:50.320
+Voordat je iets toewijst, moet je dat inventariseren.
+
+00:30:50.480 --> 00:30:54.960
+TPM aanwezig en gereed, Secure Boat aan, firmware in uw EFI-modus, niet verouderde BIOS.
+
+00:30:55.120 --> 00:30:58.700
+Die lijst vertelt je welke apparaten stilletjes versleutelen en voor welke een mens nodig is.
+
+00:30:58.880 --> 00:31:00.780
+Volgende beslissing, de versleutelingsmethode.
+
+00:31:00.940 --> 00:31:03.980
+De standaardkeuze van vandaag is XTS-AES-256.
+
+00:31:04.200 --> 00:31:07.860
+Dit is de sterkere optie en waar de meeste moderne richtlijnen naar wijzen voor vast te schrijven.
+
+00:31:08.020 --> 00:31:09.640
+De afweging is klein, maar reëel.
+
+00:31:09.880 --> 00:31:12.840
+Sterkere versleuteling kost iets meer rekenkracht bij elke lees- en schrijfactie.
+
+00:31:12.980 --> 00:31:14.800
+Op huidige hardware zul je daar niets van merken.
+
+00:31:14.960 --> 00:31:17.480
+Op oudere machines met tragere opslag kan een gebruiker dat wel merken.
+
+00:31:17.480 --> 00:31:21.560
+Er is ook een compatibiliteitspunt. De versleuteling wordt ingesteld zodra de encryptie begint.
+
+00:31:21.700 --> 00:31:25.720
+Als een apparaat zichzelf al versleutelde met een zwakkere methode, zorgt het aanpassen van het beleid achteraf niet voor opnieuw versleutelen.
+
+00:31:25.860 --> 00:31:27.780
+Je zou moeten ontsleutelen en opnieuw moeten beginnen.
+
+00:31:28.020 --> 00:31:31.320
+Bepaal dus de methode voordat het eerste apparaat versleutelt, niet daarna.
+
+00:31:31.500 --> 00:31:32.640
+En let op nog één ding.
+
+00:31:32.840 --> 00:31:37.060
+Een beleid dat de methode instelt, werkt alleen goed op een apparaat dat nog niet versleuteld is.
+
+00:31:37.220 --> 00:31:41.180
+Als gebruikers zelf bitlocker al hadden aangezet op een oude image, heb je dan een gemengd park.
+
+00:31:41.180 --> 00:31:46.140
+Sommige schrijven met één cijfer, andere met een ander, of ze staan als versleuteld in een rapport dat het verschil niet aangeeft.
+
+00:31:46.320 --> 00:31:47.540
+Dat is een onzichtbaar gat.
+
+00:31:47.700 --> 00:31:49.920
+Het selectievakje zegt ja, de kracht zegt misschien.
+
+00:31:50.140 --> 00:31:52.380
+Toch is het versleutelen van een schijf het makkelijke deel.
+
+00:31:52.540 --> 00:31:54.800
+Windows doet het werk, Intune vraagt er alleen om.
+
+00:31:54.800 --> 00:32:00.680
+Het moeilijke deel is de dag dat er iets misgaat en de gebruiker naar een blauw scherm staart dat om een 48-cijferig nummer vraagt.
+
+00:32:00.900 --> 00:32:02.520
+Dat is het deel dat je echt moet ontwerpen.
+
+00:32:02.760 --> 00:32:04.980
+Bitlocker herstel, ontwerpen voor de slechte dag.
+
+00:32:05.140 --> 00:32:07.480
+Een herstelsleutel is een 48-cijferig nummer.
+
+00:32:07.480 --> 00:32:12.040
+Dat is alles wat het is. 48-cijfers die een schijf ontgrendelen wanneer het normale pad faalt.
+
+00:32:12.180 --> 00:32:15.660
+En de hele vraag over herstel komt neer op waar dat nummer leeft en wie erbij kan.
+
+00:32:15.900 --> 00:32:20.820
+Wanneer stille versleuteling draait, vertelt Intune het apparaat om de sleutel naar Entra ID te backuppen.
+
+00:32:20.820 --> 00:32:24.480
+Dit gebeurt tijdens de versleuteling voordat de schijf als beveiligd wordt beschouwd.
+
+00:32:24.640 --> 00:32:28.100
+Elke sleutel wordt opgeslagen bij het apparaatobject samen met een sleutel ID.
+
+00:32:28.440 --> 00:32:31.560
+Dat ID is de korte reeks die de gebruiker op het blauwe scherm ziet.
+
+00:32:31.820 --> 00:32:35.700
+Zo vind je de juiste sleutel, want één apparaat kan er in zijn levensduur meerdere hebben.
+
+00:32:35.700 --> 00:32:38.680
+Escrow is dus geen bijzaak, maar een onderdeel van het beleid.
+
+00:32:38.840 --> 00:32:44.260
+En je wilt bevestigen dat het werkte, want een versleutelde schijf zonder escrow sleutel is de slechtst mogelijke situatie.
+
+00:32:44.480 --> 00:32:47.140
+De gegevens zijn vergrendeld en de enige weg terug is verdwenen.
+
+00:32:47.420 --> 00:32:48.940
+Controleer dat voordat je gaat opschalen.
+
+00:32:49.140 --> 00:32:53.000
+Kies een pilotapparaat, zoek de herstelsleutel op in de portal en zorg dat deze er staat.
+
+00:32:53.260 --> 00:32:55.000
+Doe dit voor elk hardware model in de ring.
+
+00:32:55.180 --> 00:32:58.160
+Een ontbrekende sleutel die in de tweede week wordt gevonden, is eenvoudig op te lossen.
+
+00:32:58.300 --> 00:33:00.400
+Eén die tijdens een incident wordt ontdekt, betekent dataverlies.
+
+00:33:00.600 --> 00:33:01.960
+Wie kan deze sleutels eigenlijk inzien?
+
+00:33:02.140 --> 00:33:03.620
+Standaard zijn dat meer mensen dan je zou willen.
+
+00:33:03.620 --> 00:33:05.160
+Global administrators kunnen dat.
+
+00:33:05.340 --> 00:33:06.800
+Sommige ingebouwde rollen kunnen dat ook.
+
+00:33:06.900 --> 00:33:09.840
+En elke gebruiker kan de sleutels van zijn eigen apparaten inzien, tenzij je dat uitschakelt.
+
+00:33:09.980 --> 00:33:12.000
+Die laatste instelling verdient een wel overwogen besluit.
+
+00:33:12.180 --> 00:33:14.220
+Gebruikers hun eigen sleutel laten zien is handig.
+
+00:33:14.400 --> 00:33:17.540
+Dat scheelt een telefoontje, maar een sleutel op een scherm kan gefotografeerd,
+
+00:33:17.760 --> 00:33:20.460
+doorgestuurd of voorgelezen worden aan iemand die zich voordoet als IT.
+
+00:33:20.760 --> 00:33:23.280
+Veel organisaties schakelen dit precies daarom uit.
+
+00:33:23.520 --> 00:33:25.840
+Gebruik voor alle anderen op rollengebaseerde toegang.
+
+00:33:26.040 --> 00:33:31.820
+In Toen en Entra hebben rollen die specifiek toestemming geven om bitlockers sleutels te lezen zonder ruimere beheerdersrechten toe te kennen.
+
+00:33:31.820 --> 00:33:35.760
+Geef dit alleen aan de helpdeskmedewerkers die daadwerkelijk herstelwerkzaamheden uitvoeren.
+
+00:33:35.900 --> 00:33:37.420
+Minder mensen, minder risico.
+
+00:33:37.620 --> 00:33:39.500
+En elke raadpleging laat een spoor achter.
+
+00:33:39.760 --> 00:33:44.940
+Wanneer iemand een herstelsleutel bekijkt, logt Entra dit in het added logboek, wie keek, welk apparaat en wanneer.
+
+00:33:45.120 --> 00:33:47.440
+Dat logboek is later je antwoord op een lastige vraag.
+
+00:33:47.620 --> 00:33:52.060
+Een sleutel wordt gebruikt, toegang tot een laptop wordt verkregen en iemand vraagt wie het geheim heeft vrijgegeven.
+
+00:33:52.260 --> 00:33:54.600
+Dat kun je zeggen, maar alleen als iemand het logboek leest.
+
+00:33:54.780 --> 00:33:56.700
+Een spoor dat niemand controleert is slechts opslag.
+
+00:33:56.820 --> 00:33:59.540
+Dit brengt ons bij de workflow, want de technologie is het makkelijke deel.
+
+00:33:59.540 --> 00:34:04.560
+Stel je dat telefoontje voor. Een gebruiker is haastig buitengesloten en zegt de eigenaar van de machine te zijn.
+
+00:34:04.720 --> 00:34:07.600
+De helpdesk kan de sleutel zien. De gebruiker wil hem nu hebben.
+
+00:34:07.840 --> 00:34:10.640
+Wat houdt een social engineer tegen om precies dat telefoontje te plegen?
+
+00:34:10.800 --> 00:34:12.820
+Alleen het proces. Stel er dus een op.
+
+00:34:13.660 --> 00:34:18.120
+Verifieer de identiteit voordat de sleutel wordt vrijgegeven met iets wat een aanvaller niet kan raden.
+
+00:34:18.260 --> 00:34:22.680
+Een terugbelverzoek naar een bekend nummer, goedkeuring van de manager of een controle in de directory.
+
+00:34:23.000 --> 00:34:26.460
+Kies een methode en gebruik die altijd, zelfs voor de directieleden die geïrriteerd raken.
+
+00:34:26.460 --> 00:34:30.880
+Geef daarna de sleutel vrij en maak een notitie in het ticket. En hier is een detail dat vaak wordt gemist.
+
+00:34:31.060 --> 00:34:34.860
+Nadat een sleutel is gebruikt en als blootgesteld wordt beschouwd, moet het apparaat overstappen op een nieuwe.
+
+00:34:35.060 --> 00:34:39.120
+Intune kan dit automatisch doen wanneer de sleutel voor herstel is gebruikt en u moet dit inschakelen.
+
+00:34:39.280 --> 00:34:42.740
+Anders blijft het oude nummer geldig en moet het hardop via de telefoon worden voorgelezen.
+
+00:34:42.980 --> 00:34:44.540
+Waarom vindt herstel eigenlijk plaats?
+
+00:34:44.780 --> 00:34:48.740
+Meestal is er geen sprake van diefstal. Het is een wijziging die de TPM heeft opgemerkt.
+
+00:34:48.920 --> 00:34:53.260
+BitLocker koppelt de sleutel aan de status van de machine, firmware, opstartbestanden en hardwareconfiguratie.
+
+00:34:53.260 --> 00:34:59.420
+Als een van deze verandert op een manier die de TPM niet verwacht, weigert deze de sleutel vrij te geven en belandt de gebruiker in het herstelscherm.
+
+00:35:00.040 --> 00:35:06.980
+Herstelgebeurtenissen nemen dus toe naar specifieke zaken, een BIOS of firmware update, een DAC firmware update, een hardware wissel zoals een moederbord of een nieuwe schijfcontroller,
+
+00:35:07.220 --> 00:35:10.320
+en soms een wijziging in opstartinstellingen of de status van beveiligd opstarten.
+
+00:35:10.520 --> 00:35:15.400
+Elk van deze is routine werk. Elk is ook een ringbrede gebeurtenis als u het tegelijkertijd naar een heelwagenpark uitrolt.
+
+00:35:15.600 --> 00:35:17.220
+Dat is het patroon waar u omheen moet plannen.
+
+00:35:17.440 --> 00:35:20.840
+Firmware updates en BitLocker beleid zouden niet in dezelfde week in dezelfde ring moeten vallen.
+
+00:35:20.840 --> 00:35:24.220
+Als het aantal hersteloproepen stijgt, wilt u weten welke wijziging dit heeft veroorzaakt.
+
+00:35:24.340 --> 00:35:26.840
+Als u ze opstapelt, zult u het antwoord nooit achterhalen.
+
+00:35:26.960 --> 00:35:28.680
+U kunt het risico ook direct verkleinen.
+
+00:35:28.920 --> 00:35:34.220
+Sommige firmware tools kunnen BitLocker beveiliging voor één herstart opschorten, zodat de update wordt toegepast zonder herstel te activeren.
+
+00:35:34.340 --> 00:35:38.180
+Het vereist wat instelwerk, maar het verandert een voorspelbare storm aan tickets in een non-event.
+
+00:35:38.380 --> 00:35:41.620
+En dezelfde logica geldt voor hoe de machine in de eerste plaats opstart.
+
+00:35:41.820 --> 00:35:46.080
+Hoeveel de gebruiker moet doen bij het opstarten bepaalt hoe vaak ze dat blauwe scherm te zien krijgen.
+
+00:35:46.420 --> 00:35:49.060
+BitLocker preboot pincodes en de gebruikerservaring.
+
+00:35:49.060 --> 00:35:53.820
+Er zijn twee manieren waarop een BitLocker machine kan opstarten, alleen TPM of TPM plus een pincode.
+
+00:35:54.020 --> 00:35:58.820
+Bij alleen TPM controleert de chip de opstartstatus en als alles er goed uitziet, geeft hij de sleutel zelf vrij.
+
+00:35:59.000 --> 00:36:03.060
+De gebruiker zet de machine aan, ziet het Windows-aanmeldscherm en weet nooit dat er versleuteling bij kwam kijken.
+
+00:36:03.300 --> 00:36:04.360
+Snel, onzichtbaar.
+
+00:36:04.600 --> 00:36:06.560
+Dat is waarom het de standaard is voor de meeste floten.
+
+00:36:06.780 --> 00:36:11.520
+Met een pincode moet de gebruiker iets typen voor dat Windows zelfs, maar laat een korte code ingesteld door de gebruiker of door beleid.
+
+00:36:11.700 --> 00:36:13.140
+Geen pincode, geen sleutel.
+
+00:36:13.280 --> 00:36:15.160
+Dus wat levert die extra stap u eigenlijk op?
+
+00:36:15.220 --> 00:36:16.600
+Het dicht een specifiek gat.
+
+00:36:16.600 --> 00:36:21.900
+Een machine met alleen TPM geeft zijn sleutel aan iedereen die hem aanzet, zolang de hardware onaangehoerd lijkt.
+
+00:36:22.100 --> 00:36:29.040
+Dat betekent dat een aanvaller met een gestolen laptop deze kan opstarten en sommige fysieke aanvallen, zoals het onderscheppen van verkeer tussen de chip en de processor, worden mogelijk.
+
+00:36:29.180 --> 00:36:30.380
+Een pincode doorbreekt dat.
+
+00:36:30.520 --> 00:36:33.300
+De sleutel blijft afgesloten totdat de mens die het geheim kent, verschijnt.
+
+00:36:33.500 --> 00:36:34.480
+Dat is een echte winst.
+
+00:36:34.640 --> 00:36:37.620
+Het is ook een echte kostenpost en die kosten liggen elke ochtend bij elke gebruiker.
+
+00:36:37.860 --> 00:36:40.200
+Denk na over wat een tweede code betekent in het dagelijkse werk.
+
+00:36:40.420 --> 00:36:44.400
+Weer iets om te onthouden, weer iets om te vergeten, weer een reden om de helpdesk te bellen na een vakantie.
+
+00:36:44.400 --> 00:36:47.800
+En een pincode verzoek voor het aanmelden betekent geen heur starts op afstand.
+
+00:36:47.960 --> 00:36:52.960
+Een machine die s'nachts opnieuw opstart voor updates, blijft nu hangen in een preboot scherm totdat iemand langskomt en typt.
+
+00:36:53.120 --> 00:36:56.380
+Je patchvenster is nu afhankelijk van mensen, dus pas je dit niet op iedereen toe.
+
+00:36:56.520 --> 00:36:58.920
+Je past het toe waar het risico de frictie rechtvaardigt.
+
+00:36:59.080 --> 00:37:00.680
+Twee groepen schieten als eerste te binnen.
+
+00:37:00.900 --> 00:37:06.060
+Rollen met een hoog risico, zoals directieleden, financiële leiders en iedereen met gegevens die schade zouden berokkenen als ze het pand verlaten.
+
+00:37:06.200 --> 00:37:12.980
+En mobiele apparaten, de laptops in tassen, in treinen en in hotelkamers, waar diefstal een realistische gebeurtenis is en geen gedachte-experiment.
+
+00:37:12.980 --> 00:37:16.560
+Een kantoordesktop die aan een bureau vastzit, heeft niet dezelfde behandeling nodig.
+
+00:37:16.720 --> 00:37:19.640
+Het dreigingsmodel is anders, dus de beheersmaatregel moet dat ook zijn.
+
+00:37:19.820 --> 00:37:22.420
+Nu de lastige gevallen, gedeelde apparaten en kiosken.
+
+00:37:22.600 --> 00:37:25.600
+Een gedeeld werkstation heeft geen eigenaar die een pincode kan onthouden.
+
+00:37:25.780 --> 00:37:29.040
+Een kiosk moet soms opnieuw opstarten en herstellen zonder dat er iemand aanwezig is.
+
+00:37:29.220 --> 00:37:32.720
+Preboot authenticatie op die machines creëert een blokkade die niemand kan opheffen.
+
+00:37:32.880 --> 00:37:37.800
+Hiervoor is TPM Only meestal de eerlijke keuze, gecombineerd met fysieke beveiliging en strikte aanmeldregels.
+
+00:37:37.800 --> 00:37:41.620
+Een pincodebeleid op hen forceren maakt ze niet veiliger, het zorgt ervoor dat ze stoppen met werken.
+
+00:37:41.740 --> 00:37:44.460
+Nog iets wat de moeite waard is om te controleren, is de lengte van de pincode.
+
+00:37:44.640 --> 00:37:47.140
+Kort en nummeriek is makkelijk te onthouden en makkelijk te raden.
+
+00:37:47.320 --> 00:37:51.960
+Langere, uitgebreide pincodes staan letters en symbolen toe, maar gebruikers typen ze op een kaal preboot scherm,
+
+00:37:52.200 --> 00:37:54.200
+soms met een toetsenbordindeling die afwijkt van Windows.
+
+00:37:54.400 --> 00:37:55.680
+Test het eerst met echte gebruikers.
+
+00:37:55.780 --> 00:37:58.900
+Een sterke pincode die mensen niet kunnen invoeren is gewoon een ander soort uitval.
+
+00:37:59.100 --> 00:38:00.620
+Dan is er nog verwijderbare media.
+
+00:38:00.620 --> 00:38:06.480
+USB-sticks en externe schijven verlaten voortdurend het pand en vormen vaak de zwakste schakel in de gegevensbeveiliging.
+
+00:38:06.860 --> 00:38:10.920
+BitLocker2Go kan versleuteling vereisen voordat een gebruiker naar een externe schijf schrijft.
+
+00:38:11.100 --> 00:38:13.680
+Goed uitgevoerd is dat bescherming die met de gegevens meer eist.
+
+00:38:13.840 --> 00:38:17.440
+Maar als je het bot weg afdwingt, blokkeer je mensen die een schijf aansluiten om een presentatie te verplaatsen.
+
+00:38:17.600 --> 00:38:19.540
+Ze kunnen niet opslaan, ze kunnen niet kopiëren.
+
+00:38:19.700 --> 00:38:22.440
+Plotseling is het beleid de reden dat de verkoopvergadering te laat begint.
+
+00:38:22.620 --> 00:38:23.880
+Een zachtere aanpak helpt.
+
+00:38:23.880 --> 00:38:30.680
+Sta lezen toe op niet-versleutelde schijven, vereis alleen versleuteling voor schrijfrechten en geef gebruikers een duidelijke melding die uitlegt wat er gebeurt.
+
+00:38:30.860 --> 00:38:35.380
+Op die manier richt de maatregel zich op wat je controle verlaat, zonder het werk te stoppen dat nooit het probleem was.
+
+00:38:35.580 --> 00:38:37.740
+Elk van deze keuzes volgt dezelfde logica.
+
+00:38:37.980 --> 00:38:42.780
+Kies de sterkste beveiliging die de gebruiker accepteert, want de maatregel die men omzeilt, beschermt niets.
+
+00:38:42.980 --> 00:38:46.960
+En dat brengt ons bij het account dat elke machine heeft, of je er nu bij stilstaat of niet.
+
+00:38:47.120 --> 00:38:49.560
+Het lokale admin-probleem dat niemand wil oplossen.
+
+00:38:49.780 --> 00:38:52.880
+Elke Windows-machine wordt geleverd met een ingebouwd administrator-account.
+
+00:38:52.880 --> 00:38:56.000
+Dat is er vanaf dag 1, met volledige controle over het apparaat.
+
+00:38:56.120 --> 00:38:59.880
+En in veel te veel omgevingen heeft dat account op elke machine hetzelfde wachtwoord.
+
+00:39:00.080 --> 00:39:01.540
+Niet vergelijkbaar, identiek.
+
+00:39:01.680 --> 00:39:03.300
+Het begint meestal met een goede reden.
+
+00:39:03.500 --> 00:39:07.120
+Iemand maakt een image en die image heeft een lokale admin nodig zodat de technicus erbij kan.
+
+00:39:07.320 --> 00:39:08.580
+Ze stellen een wachtwoord in.
+
+00:39:08.720 --> 00:39:11.700
+De image wordt op 200 laptops ingezet, daarna op 2000.
+
+00:39:12.060 --> 00:39:16.100
+Niemand verandert het, want dat betekent elk apparaat langsgaan en daar heeft niemand tijd voor.
+
+00:39:16.300 --> 00:39:19.800
+Dus het wachtwoord blijft jaren staan, bekend bij meer mensen dan men kan tellen.
+
+00:39:19.800 --> 00:39:24.500
+De helpdesk kent het, het deployment team kent het, een contractant die in 2019 vertrok kent het.
+
+00:39:24.640 --> 00:39:28.840
+Het staat waarschijnlijk in een gedeelde spreadsheet, een wikipagina of een notitie in een ticket.
+
+00:39:29.120 --> 00:39:31.180
+Denk nu eens na over wat dat een aanvaller geeft.
+
+00:39:31.420 --> 00:39:36.700
+Ze hoeven niet je hele netwerk te hacken, slechts één machine, één geviste gebruiker, één ongepatchte laptop.
+
+00:39:37.020 --> 00:39:41.140
+Zodra ze adminrechten hebben op die bak, halen ze de inloggegevens van het lokale account eruit
+
+00:39:41.140 --> 00:39:44.640
+en omdat elke andere machine hetzelfde geheim gebruikt, zijn ze nu overal admin.
+
+00:39:44.640 --> 00:39:49.720
+Dat is laterale beweging en identieke lokale inloggegevens zijn de beste brandstof die er is.
+
+00:39:49.900 --> 00:39:55.200
+Eén voet tussen de deur wordt het hele wagenpark zonder extra moeite, omdat je de sleutel van elke deur tegelijk hebt gegeven.
+
+00:39:55.400 --> 00:39:56.800
+Het is een stil soort risico.
+
+00:39:57.020 --> 00:39:58.760
+Er is niets daarvan te zien op een dashboard.
+
+00:39:58.980 --> 00:40:04.600
+De machines zijn versleuteld, gepatcht en compliant en toch delen ze allemaal een geheim waarmee een indringer door het hele netwerk kan wandelen.
+
+00:40:04.800 --> 00:40:05.920
+Dus waarom blijft het bestaan?
+
+00:40:06.160 --> 00:40:07.560
+Waarom heeft niet iedereen het opgelost?
+
+00:40:07.720 --> 00:40:09.700
+Omdat het gedeelde wachtwoord niet echt het probleem is.
+
+00:40:09.860 --> 00:40:11.200
+Het is het symptoom van iets anders.
+
+00:40:11.200 --> 00:40:13.720
+Gebruikers hebben lokale adminrechten omdat ze die nodig hebben.
+
+00:40:13.920 --> 00:40:14.860
+Wees daar eerlijk over.
+
+00:40:15.100 --> 00:40:17.180
+Ze installeren software die het bedrijf niet aanbiedt.
+
+00:40:17.280 --> 00:40:19.080
+Ze updaten drivers voor een dak of een printer.
+
+00:40:19.340 --> 00:40:22.440
+Ze draaien een VP en client die bij elke verbinding verhoogde rechten vereist.
+
+00:40:22.620 --> 00:40:25.500
+Een ontwikkelaar moet een tool draaien die naar een beveiligde map schrijft.
+
+00:40:25.660 --> 00:40:28.600
+Een verkoper moet een plugin installeren voor een demo over 10 minuten.
+
+00:40:28.840 --> 00:40:32.380
+Neem adminrechten weg zonder die zaken op te lossen en je hebt de beveiliging niet verbeterd.
+
+00:40:32.480 --> 00:40:35.280
+Je hebt een wachtrij bij de helpdesk en een rij boze mensen gecreëerd.
+
+00:40:35.440 --> 00:40:36.320
+En wat doen mensen dan?
+
+00:40:36.500 --> 00:40:37.620
+Ze vinden een andere weg.
+
+00:40:37.620 --> 00:40:40.040
+Ze vragen een collega met beheerdersrechten om voor hen in te loggen.
+
+00:40:41.200 --> 00:40:46.340
+Ze zoeken naar een draagbare versie van de tool of ze drammen door tot de manager een uitzondering ondertekent
+
+00:40:46.340 --> 00:40:49.100
+en die uitzondering verandert in een vast beheerdersrecht voor het hele team.
+
+00:40:49.280 --> 00:40:52.460
+De oplossing bestaat dus uit twee delen en teams proberen meestal slechts één deel.
+
+00:40:52.620 --> 00:40:55.480
+Het eerste deel is het verwijderen van beheerdersrechten van dagelijkse accounts.
+
+00:40:55.840 --> 00:40:57.600
+Gebruikers loggen in als standaardgebruikers.
+
+00:40:57.820 --> 00:41:01.560
+Dat alleen al blokkeert een enorme klas aan aanvallen omdat malware die als standaardgebruiker draait
+
+00:41:01.560 --> 00:41:04.180
+niet bij het systeem kan op de manier waarop dat met beheerdersrechten wel zou kunnen.
+
+00:41:04.340 --> 00:41:07.000
+Het tweede deel is ervoor zorgen dat het werk nog steeds gedaan kan worden.
+
+00:41:07.000 --> 00:41:10.300
+Dat betekent de apps verpakken die mensen echt nodig hebben en ze via Intune uitrollen,
+
+00:41:10.400 --> 00:41:11.980
+zodat niemand ze handmatig hoeft te installeren.
+
+00:41:12.140 --> 00:41:14.880
+Het betekent driver updates pushen via beheerde kanalen.
+
+00:41:15.060 --> 00:41:19.020
+Het betekent de VP en client op een manier uitrollen die niet afhankelijk is van gebruikersrechten.
+
+00:41:19.280 --> 00:41:22.100
+Doe eerst het tweede deel, dan wordt het eerste deel geen strijd meer.
+
+00:41:22.300 --> 00:41:24.580
+Maar zelfs in een schone omgeving blijft er iets over.
+
+00:41:24.780 --> 00:41:28.120
+Iemand heeft af en toe een lokale beheerder nodig, een technicus die een machine repareert die
+
+00:41:28.120 --> 00:41:30.060
+niet kan inloggen, een reparatie die niet op afstand kan.
+
+00:41:30.240 --> 00:41:32.660
+Het ingebouwde account moet voor die momenten blijven bestaan.
+
+00:41:32.660 --> 00:41:35.700
+Dus het account blijft. Wat moet veranderen is het geheim.
+
+00:41:35.880 --> 00:41:38.500
+In plaats van één wachtwoord dat over het hele netwerk wordt gedeeld,
+
+00:41:38.660 --> 00:41:41.700
+heeft elk apparaat een eigen, uniek, lang en willekeurig wachtwoord nodig,
+
+00:41:41.900 --> 00:41:45.400
+dat volgens schema wordt gewijzigd zodat een vandaag gestolen wachtwoord volgende maand niet meer werkt.
+
+00:41:45.580 --> 00:41:47.140
+Dat is lastig om handmatig te doen.
+
+00:41:47.380 --> 00:41:51.760
+Niemand kan met een spreadsheet op elke machine elke 30 dagen een uniek wachtwoord genereren,
+
+00:41:52.000 --> 00:41:54.420
+opslaan en roteren, maar Windows kan het voor je doen.
+
+00:41:55.060 --> 00:41:56.600
+Windows Labs, hoe het werkt.
+
+00:41:56.800 --> 00:42:00.020
+De tool heet Windows Labs Local Administrator Password Solution.
+
+00:42:00.020 --> 00:42:03.820
+En het idee is simpel. Elk apparaat krijgt een eigen lokaal beheerders wachtwoord,
+
+00:42:03.980 --> 00:42:06.020
+uniek, willekeurig en geroteerd volgens een schema.
+
+00:42:06.260 --> 00:42:10.000
+Het apparaat genereert het, slaat het veilig op en verandert het weer wanneer de tijd daar is.
+
+00:42:10.220 --> 00:42:12.940
+Niemand typt het, niemand onthoudt het, niemand plakt het in een ticket.
+
+00:42:13.220 --> 00:42:15.280
+Dat verwijdert het gedeelde geheim volledig.
+
+00:42:15.440 --> 00:42:18.720
+Een wachtwoord dat van één machine is gestolen, opent die machine en niets anders.
+
+00:42:18.940 --> 00:42:21.960
+En wanneer de rotatie plaatsvindt, werkt zelfs dat wachtwoord niet meer.
+
+00:42:22.160 --> 00:42:24.920
+Waar gaat het wachtwoord naartoe nadat het apparaat het heeft aangemaakt?
+
+00:42:25.080 --> 00:42:28.340
+Er zijn twee plekken, Entra ID of On-Premises Active Directory.
+
+00:42:28.340 --> 00:42:31.920
+Voor apparaten die zijn gekoppeld aan Entra ID, gaat de backup naar Entra.
+
+00:42:32.120 --> 00:42:36.720
+Het wachtwoord wordt opgeslagen bij het apparaatobject en je leest het uit via de portal of de Graph API.
+
+00:42:37.000 --> 00:42:38.340
+Geen domeincontroller nodig.
+
+00:42:38.620 --> 00:42:43.120
+Voor apparaten die domeingekoppeld of hybride gekoppeld zijn, kun je dit in plaats daarvan naar Active Directory sturen.
+
+00:42:43.320 --> 00:42:46.780
+Het komt terecht in een kenmerk van het computerobject en het schema moet eerst worden uitgebreid.
+
+00:42:46.980 --> 00:42:48.800
+Dat is een eenmalige stap, maar wel een stap.
+
+00:42:48.980 --> 00:42:51.520
+Het verschil is van belang voor wie het wachtwoord kan bereiken en hoe.
+
+00:42:51.740 --> 00:42:54.340
+Entra gebruikt Entrarollen en het audit logboek dat je al kent.
+
+00:42:54.340 --> 00:42:58.320
+Active Directory gebruikt machtigingen op het computerobject en zijn eigen auditmogelijkheden.
+
+00:42:58.480 --> 00:43:01.540
+Kies degene die overeenkomt met waar je apparaten zich bevinden en kies er één.
+
+00:43:01.700 --> 00:43:04.100
+Een apparaat maakt telkens een backup naar slechts één map.
+
+00:43:04.300 --> 00:43:05.420
+Nu, het beleid zelf.
+
+00:43:05.640 --> 00:43:11.720
+In Intune configureer je dit met een accountbeveiligingsbeleid of via de instellingen catalogus en een handvol instellingen doet het meeste werk.
+
+00:43:12.180 --> 00:43:12.580
+Accountnaam.
+
+00:43:12.780 --> 00:43:18.020
+Standaard beheert Labs de ingebouwde administrator, maar je kunt het ook naar een aangepaste account wijzen, wat een goed idee is.
+
+00:43:18.200 --> 00:43:20.860
+De ingebouwde heeft een bekende naam waar aanvallers naar op zoek gaan.
+
+00:43:20.860 --> 00:43:23.680
+Een hernoemd account is een kleine hindernis, maar wel een gratis één.
+
+00:43:24.260 --> 00:43:24.700
+Wachtwoordleeftijd.
+
+00:43:24.860 --> 00:43:26.520
+Hoeveel dagen voordat het wachtwoord wordt vernieuwd?
+
+00:43:26.660 --> 00:43:28.000
+30 is een gebruikelijke keuze.
+
+00:43:28.160 --> 00:43:30.220
+Korter betekent dat een gestolen wachtwoord sneller verloopt.
+
+00:43:30.440 --> 00:43:32.320
+Langer betekent minder wijzigingen om bij te houden.
+
+00:43:32.500 --> 00:43:35.000
+De meeste teams kiezen voor iets tussen de 15 en 30 dagen.
+
+00:43:35.500 --> 00:43:36.440
+Complexiteit en lengte.
+
+00:43:36.640 --> 00:43:39.120
+Je kiest de tekentypen en hoe lang het wachtwoord moet zijn.
+
+00:43:39.320 --> 00:43:39.960
+Kies voor lang.
+
+00:43:40.180 --> 00:43:44.080
+Machines hebben geen moeite met 14 willekeurige tekens en niemand typt het toch uit het hoofd.
+
+00:43:44.160 --> 00:43:45.620
+En acties na authenticatie.
+
+00:43:45.620 --> 00:43:48.720
+Deze bepaalt wat er gebeurt nadat iemand het wachtwoord daadwerkelijk heeft gebruikt.
+
+00:43:48.840 --> 00:43:53.100
+Je kunt Labset laten resetten en optioneel het account laten afmelden of het apparaat opnieuw laten opstarten na een bepaalde vertraging.
+
+00:43:53.240 --> 00:43:55.060
+We komen later terug op waarom dat belangrijk is.
+
+00:43:55.260 --> 00:43:55.860
+Nog één ding.
+
+00:43:56.060 --> 00:43:58.660
+Het beleid moet zijn toegepast voordat het apparaat iets kan doen.
+
+00:43:58.840 --> 00:44:01.480
+Totdat het is toegepast behoudt de machine het wachtwoord dat het had.
+
+00:44:01.660 --> 00:44:05.880
+Dus een apparaat dat te laat incheckt is een apparaat dat nog steeds het oude gedeelde wachtwoord gebruikt.
+
+00:44:06.060 --> 00:44:08.720
+Nu, een vraag die in bijna elke omgeving naar voren komt.
+
+00:44:08.880 --> 00:44:10.160
+Hoe zit het met de oudere tool?
+
+00:44:10.160 --> 00:44:14.420
+Voor Windows Labs was er een afzonderlijke download die nu Legacy Microsoft Labs heet.
+
+00:44:14.560 --> 00:44:19.000
+Het werkte met Active Directory, gebruikte eigen kenmerken en vereiste een agent op elke machine.
+
+00:44:19.260 --> 00:44:21.060
+Veel organisaties gebruiken het nog steeds.
+
+00:44:21.280 --> 00:44:23.300
+Windows Labs is ingebouwd in het besturingssysteem.
+
+00:44:23.480 --> 00:44:24.300
+Geen agent nodig.
+
+00:44:24.580 --> 00:44:28.140
+Ondersteunt op huidige Windows 10 en 11 beelds en op recente Windows Server versies.
+
+00:44:28.340 --> 00:44:31.520
+Het gebruikt nieuwe kenmerken en voegt de entra-backup toe die de oude nooit had.
+
+00:44:31.680 --> 00:44:34.020
+Migreren is dus niet zomaar een kwestie van een schakelaar omzetten.
+
+00:44:34.200 --> 00:44:37.460
+De twee tools gebruiken verschillende opslag en kunnen op hetzelfde apparaat botsen.
+
+00:44:37.460 --> 00:44:41.020
+Als ze beide actief zijn en naar hetzelfde account wijzen, zullen ze om het wachtwoord vechten.
+
+00:44:41.200 --> 00:44:42.620
+Het schone pad is uitgezet.
+
+00:44:42.940 --> 00:44:45.100
+Controleer of de apparaten een ondersteunde beeld hebben.
+
+00:44:45.320 --> 00:44:47.920
+Schakel het oude beleid voor een pilotgroep uit of verwijder het.
+
+00:44:48.060 --> 00:44:50.460
+Pas het Windows Labs beleid toe op diezelfde apparaten.
+
+00:44:50.740 --> 00:44:54.440
+Bevestig vervolgens dat het nieuwe wachtwoord in de directory verschijnt voordat u de groep uitbreidt.
+
+00:44:54.520 --> 00:44:58.760
+Er is ook een emulatie modus waarmee Windows Labs de oude beleidsinstellingen kan lezen tijdens de overstap,
+
+00:44:58.940 --> 00:45:00.740
+maar zie dat als een brug, niet als eindbestemming.
+
+00:45:00.900 --> 00:45:02.440
+De instellingen zijn het makkelijke deel.
+
+00:45:02.660 --> 00:45:04.140
+Vijf of zes keuzes in een beleid.
+
+00:45:04.140 --> 00:45:06.600
+Waar echt over nagedacht moet worden, is alles daaromheen.
+
+00:45:06.760 --> 00:45:07.940
+Wie mag het wachtwoord lezen?
+
+00:45:08.160 --> 00:45:11.800
+Hoe weet u wanneer ze dat deden en wat gebeurt er als het apparaat helemaal niet bereikbaar is?
+
+00:45:12.140 --> 00:45:13.080
+Labs in de praktijk?
+
+00:45:13.280 --> 00:45:14.660
+Wie krijgt het wachtwoord en wanneer?
+
+00:45:14.820 --> 00:45:16.000
+Dit is de harde waarheid.
+
+00:45:16.240 --> 00:45:20.460
+Zodra Labs draait, staan uw lokale admin wachtwoorden in uw directory en iedereen die ze kan lezen,
+
+00:45:20.680 --> 00:45:21.860
+kan admin worden op die machines.
+
+00:45:22.120 --> 00:45:24.020
+Dus de echte beveiligingsvraag verschuift.
+
+00:45:24.220 --> 00:45:25.860
+Het gaat niet meer om het wachtwoord zelf.
+
+00:45:26.100 --> 00:45:27.520
+Het gaat om wie het mag opvragen.
+
+00:45:27.520 --> 00:45:31.300
+In Entra ID vereist het lezen van een Labs wachtwoord een specifieke machtiging.
+
+00:45:31.440 --> 00:45:33.140
+Een paar ingebouwde rollen hebben deze.
+
+00:45:33.320 --> 00:45:36.360
+Cloud-apparaat beheerder, Intune beheerder, globale beheerder.
+
+00:45:36.520 --> 00:45:37.440
+Kijk naar die lijst.
+
+00:45:37.640 --> 00:45:40.460
+Sommige van die rollen zijn veel breder dan iemand nodig heeft voor één taak.
+
+00:45:40.600 --> 00:45:42.120
+Maak daarom liever een aangepaste rol.
+
+00:45:42.300 --> 00:45:46.240
+Entra laat u er een maken die alleen de machtiging bevat om lokale admin gegevens te lezen en niets anders.
+
+00:45:46.500 --> 00:45:48.880
+Wijs deze toe aan de groep die fysieke reparaties uitvoert.
+
+00:45:49.100 --> 00:45:50.480
+Misschien is dat tweede lijn support.
+
+00:45:50.720 --> 00:45:52.360
+Misschien is het de desktop engineering team.
+
+00:45:52.520 --> 00:45:54.240
+Het is bijna nooit de hele helpdesk.
+
+00:45:54.340 --> 00:45:55.680
+En beperk het bereik als dat kan.
+
+00:45:55.680 --> 00:45:58.980
+Met administratieve eenheden kunt u een rol beperken tot een deel van de apparaten.
+
+00:45:59.140 --> 00:46:03.220
+Een regionaal team leest wachtwoorden voor de machines in hun eigen regio, niet voor de hele tenant.
+
+00:46:03.420 --> 00:46:04.740
+Elke lezing wordt gelogd.
+
+00:46:04.900 --> 00:46:08.040
+Wanneer iemand een wachtwoord opvraagt, schrijft Entra een added item.
+
+00:46:08.260 --> 00:46:09.860
+Wie, welk apparaat en wanneer.
+
+00:46:10.060 --> 00:46:11.620
+Dat is de tweede helft van de controle.
+
+00:46:12.000 --> 00:46:13.300
+Machtigingen bepalen wie het kon.
+
+00:46:13.480 --> 00:46:15.040
+Het logboek vertelt u wie het deed.
+
+00:46:15.220 --> 00:46:16.440
+Hier gaan teams de mist in.
+
+00:46:16.620 --> 00:46:20.640
+Ze schakelen labs in, bevestigen dat wachtwoorden worden opgeslagen en openen het logboek daarna nooit meer.
+
+00:46:20.640 --> 00:46:25.300
+Dan, maanden later, vraagt iemand waarom een apparaat om twee uur werd benaderd en niemand weet waar hij moet kijken.
+
+00:46:25.560 --> 00:46:26.680
+Stel er een melding voor in.
+
+00:46:26.840 --> 00:46:30.840
+Het lezen van een wachtwoord buiten kantooruren of een reeks opvragingen door één account moet een melding naar een persoon sturen.
+
+00:46:31.020 --> 00:46:32.080
+Het kost niet veel moeite.
+
+00:46:32.340 --> 00:46:34.460
+Het vereist alleen dat iemand besluit dat het belangrijk is.
+
+00:46:34.660 --> 00:46:37.560
+Nu de instelling waar we op terug zouden komen, acties na authenticatie.
+
+00:46:37.800 --> 00:46:40.800
+Denk na over wat er gebeurt wanneer een technicus een labs wachtwoord gebruikt.
+
+00:46:41.020 --> 00:46:45.380
+Ze lezen het, ze loggen in, ze repareren de machine en nu is dat wachtwoord op een scherm getoond,
+
+00:46:45.640 --> 00:46:47.980
+door iemand getypt en mogelijk uitgesproken over een bureau.
+
+00:46:47.980 --> 00:46:49.320
+Het is blootgesteld.
+
+00:46:49.520 --> 00:46:53.800
+Als het nog twintig dagen geldig blijft, heb je een kleine versie van het gedeelde geheimprobleem gecreëerd.
+
+00:46:53.960 --> 00:46:55.720
+Dus een labs kan handelen na het gebruik.
+
+00:46:55.820 --> 00:47:00.880
+Je stelt een respijtperiode in, zeg acht uur, en wanneer die verloopt, reset het apparaat het wachtwoord vanzelf.
+
+00:47:01.060 --> 00:47:03.820
+Je kunt het ook het beheerde account laten uitloggen of de machine laten herstarten,
+
+00:47:04.000 --> 00:47:06.140
+zodat er geen sessie overblijft met de oude inloggegevens.
+
+00:47:06.380 --> 00:47:08.440
+Dat maakt van elk gebruik een eenmalige gebeurtenis.
+
+00:47:08.600 --> 00:47:11.420
+Het wachtwoord werkte één keer voor één taak en daarna was het niet meer bruikbaar.
+
+00:47:11.620 --> 00:47:13.280
+Kies de actie die bij het wagenpark past.
+
+00:47:13.280 --> 00:47:15.880
+Een reset alleen is mild en bijna overal veilig.
+
+00:47:16.000 --> 00:47:21.660
+Een geforceerde herstart is krachtiger, maar denk aan de gebruiker wiens laptop midden in een vergadering herstart omdat een technicus vroeg klaar was.
+
+00:47:21.840 --> 00:47:24.100
+Voor gedeelde of onbeheerde machines is dit vaak prima.
+
+00:47:24.340 --> 00:47:26.280
+Voor iemands primaire apparaat waarschijnlijk niet.
+
+00:47:26.460 --> 00:47:28.560
+Dan de gevallen die niet in het ideale scenario passen.
+
+00:47:28.680 --> 00:47:30.360
+Ten eerste, het offline apparaat.
+
+00:47:30.540 --> 00:47:34.760
+Labs slaat het wachtwoord op in de directory, maar het apparaat moet de directory bereiken om het te roteren.
+
+00:47:34.940 --> 00:47:38.720
+Een laptop die drie maanden in een lade heeft gelegen, heeft een wachtwoord dat drie maanden oud is.
+
+00:47:38.920 --> 00:47:40.980
+Wanneer hij eindelijk online komt, roteert het.
+
+00:47:40.980 --> 00:47:44.060
+Tot die tijd is het laatst bekende wachtwoord degene die in het register staat.
+
+00:47:44.380 --> 00:47:47.500
+Controleer dus de tijdstempel bij elke opvraging en ga niet uit van een recente waarde.
+
+00:47:47.660 --> 00:47:49.920
+Ten tweede, het apparaat dat helemaal niet kan inloggen.
+
+00:47:50.100 --> 00:47:53.700
+Misschien is het netwerkprofiel beschadigd of is de machine de verbinding met de directory verloren.
+
+00:47:53.920 --> 00:47:56.140
+Het opgeslagen wachtwoord werkt nog steeds lokaal.
+
+00:47:56.340 --> 00:47:57.500
+Dat is het hele doel ervan.
+
+00:47:57.680 --> 00:48:00.580
+Maar als het apparaat het nooit heeft kunnen backuppen, is er niets op te halen.
+
+00:48:00.660 --> 00:48:01.680
+Dat is het breken het glas.
+
+00:48:01.880 --> 00:48:02.240
+Probleem.
+
+00:48:02.400 --> 00:48:03.620
+Test het voordat je het nodig hebt.
+
+00:48:03.820 --> 00:48:06.660
+Kies een machine, haal het wachtwoord op en log in als het beheerdeaccount.
+
+00:48:06.660 --> 00:48:09.620
+Als het mislukt op een rustig moment, heb je iets goedkoops geleerd.
+
+00:48:09.760 --> 00:48:12.180
+Alles tot nu toe ging over het configureren van apparaten.
+
+00:48:12.520 --> 00:48:16.380
+Instellingen gaan omlaag, wachtwoorden omhoog, maar configuratie is slechts het halve verhaal.
+
+00:48:16.560 --> 00:48:19.860
+De andere helft is beslissen welke apparaten je überhaupt wilt vertrouwen.
+
+00:48:20.460 --> 00:48:22.940
+Nailvingsbeleid, het definiëren van een gezond apparaat.
+
+00:48:23.060 --> 00:48:25.820
+Een configuratiebeleid push instellingen naar een apparaat.
+
+00:48:25.980 --> 00:48:27.620
+Een nalevingsbeleid doet iets anders.
+
+00:48:27.860 --> 00:48:30.620
+Het stelt het apparaat een vraag en legt vervolgens het antwoord vast.
+
+00:48:30.800 --> 00:48:32.920
+Is deze machine in een staat die we bereid zijn te vertrouwen?
+
+00:48:33.060 --> 00:48:34.460
+Dat is alles wat naleving is.
+
+00:48:34.620 --> 00:48:36.020
+Het verandert niets op het apparaat.
+
+00:48:36.020 --> 00:48:39.460
+Het leest de staat, vergelijk deze met de regels die je hebt geschreven en geeft een oordeel,
+
+00:48:39.640 --> 00:48:40.660
+compliant of niet compliant.
+
+00:48:40.880 --> 00:48:42.940
+Twee uitkomsten en één daarvan heeft consequenties,
+
+00:48:43.120 --> 00:48:44.760
+en dat onderscheid brengt veel teams in verwarring.
+
+00:48:44.960 --> 00:48:47.980
+Ze gaan ervan uit dat het inschakelen van een compliancebeleid apparaten veiliger maakt.
+
+00:48:48.160 --> 00:48:48.800
+Dat is niet zo.
+
+00:48:48.960 --> 00:48:50.820
+Een compliancebeleid kan een schijf niet versleutelen.
+
+00:48:50.980 --> 00:48:52.500
+Het kan, secure boat, niet inschakelen.
+
+00:48:52.660 --> 00:48:54.520
+Het kan je alleen vertellen of iemand anders dat al heeft gedaan.
+
+00:48:54.700 --> 00:48:55.800
+Dus wat neem je op in de vragen?
+
+00:48:55.940 --> 00:48:58.280
+De algemene signalen zijn de signalen waar we al naartoe hebben gewerkt.
+
+00:48:58.440 --> 00:49:00.340
+Is bitlocker ingeschakeld op de systeemschijf?
+
+00:49:00.460 --> 00:49:01.740
+Staat, secure boat, aan?
+
+00:49:01.740 --> 00:49:04.480
+Heeft het besturingssysteem de minimale versie of hoger?
+
+00:49:04.660 --> 00:49:07.860
+Draait de vendor met real-time beveiliging en zijn de definities up-to-date?
+
+00:49:08.040 --> 00:49:11.900
+En als je de vendor voor endpoint hebt gekoppeld, wat is dan het risiconiveau van het apparaat?
+
+00:49:12.020 --> 00:49:15.300
+Die laatste is nuttig omdat het live dreigingsgegevens meeneemt in het oordeel.
+
+00:49:15.460 --> 00:49:18.960
+Een machine die versleutelt en gepatcht is, maar tekenen van een actief compromis vertoont,
+
+00:49:19.120 --> 00:49:20.860
+kan alsnog als onbetrouwbaar worden gemarkeerd.
+
+00:49:21.080 --> 00:49:22.520
+Merk op wat ze allemaal gemeen hebben.
+
+00:49:22.720 --> 00:49:25.120
+Het zijn feiten over de status, niet over de intentie.
+
+00:49:25.280 --> 00:49:27.620
+Het apparaat heeft die eigenschap op dit moment, of niet?
+
+00:49:27.800 --> 00:49:29.220
+Nu is dit waar het model ertoe doet.
+
+00:49:29.220 --> 00:49:31.660
+Het oordeel staat niet in een rapport dat niemand leest.
+
+00:49:31.820 --> 00:49:32.680
+Het reist rond.
+
+00:49:32.880 --> 00:49:36.940
+In Toen geeft het compliance-resultaat door aan entra-idee en voorwaardelijke toegang leest dit.
+
+00:49:37.120 --> 00:49:38.540
+Dat is waar de consequenties leven.
+
+00:49:38.760 --> 00:49:42.160
+Een regel ergens zegt dat om Exchange Online te openen, het apparaat compliant moet zijn.
+
+00:49:42.320 --> 00:49:45.180
+Dus wanneer het oordeel verandert naar niet-compliant, krijgt de gebruiker geen waarschuwingsbanner.
+
+00:49:45.380 --> 00:49:46.800
+Ze worden geblokkeerd bij het aanmelden.
+
+00:49:47.000 --> 00:49:47.680
+Dat is krachtig.
+
+00:49:47.800 --> 00:49:49.740
+Het is ook de reden waarom het beleidszorgvuldigheid vereist.
+
+00:49:49.900 --> 00:49:50.840
+Je schrijft geen checklist.
+
+00:49:51.120 --> 00:49:53.640
+Je schrijft de voorwaarden waaronder iemand zijn werk wel of niet kan doen.
+
+00:49:53.820 --> 00:49:54.760
+Dus wat moet het bevatten?
+
+00:49:54.760 --> 00:49:57.180
+Er is hier een valkuil in het ontwerp en het is de moeite waard om die te benoemen.
+
+00:49:57.380 --> 00:50:00.040
+Veel teams schrijven het compliance-beleid door de baseline te kopiëren.
+
+00:50:00.220 --> 00:50:03.300
+Elke instelling die de baseline afdwingt, wordt gespiegeld als een compliance-check.
+
+00:50:03.440 --> 00:50:04.460
+Het voelt grondig aan.
+
+00:50:04.640 --> 00:50:08.020
+Het is eigenlijk redundant en creëert een tweede plek waar de twee uit elkaar kunnen gaan lopen.
+
+00:50:08.300 --> 00:50:08.940
+Denk aan de rollen.
+
+00:50:09.060 --> 00:50:10.180
+De baseline configureert.
+
+00:50:10.420 --> 00:50:11.420
+Compliance verifieert.
+
+00:50:11.580 --> 00:50:15.580
+Als de baseline bitlocker inschakelt, moet compliance bevestigen dat bitlocker aanstaat.
+
+00:50:15.700 --> 00:50:20.160
+Het hoeft niet ook nog eens 40 andere zaken te controleren die de baseline al regelt en zelf kan herstellen.
+
+00:50:20.160 --> 00:50:21.120
+Hou het dus klein.
+
+00:50:21.360 --> 00:50:25.640
+Vraag alleen naar de eigenschappen waarvan je, als ze zouden falen, echt wilt dat het apparaat wordt afgesloten.
+
+00:50:26.000 --> 00:50:36.040
+Versleuteling, secure boat, een minimale OS-versie die overeenkomt met je patchbeleid, een gezonde defender, een acceptabel risiconiveau, een handvol checks, elk gekoppeld aan een reden die je kunt uitleggen aan de persoon die zojuist geblokkeerd is.
+
+00:50:36.280 --> 00:50:38.240
+Stel daarna een tweede vraag over elk punt.
+
+00:50:38.400 --> 00:50:39.920
+Kan de gebruiker dit zelf oplossen?
+
+00:50:40.140 --> 00:50:44.280
+Als het apparaat faalt omdat het besturingssysteem twee maanden verouderd is, kan de gebruiker een update uitvoeren.
+
+00:50:44.460 --> 00:50:47.420
+Als het faalt omdat de TPM ontbreekt, helpt geen enkele inspanning.
+
+00:50:47.420 --> 00:50:50.120
+Het eerste type fout hoort thuis in een nalevingsregel.
+
+00:50:50.280 --> 00:50:56.120
+Het tweede hoort thuis in uw hardwareplan, want een regel waaraan niemand kan voldoen creëert slechts een permanente blokkade met een beleefd label.
+
+00:50:56.300 --> 00:50:59.280
+Er is nog één gedrag om te begrijpen, omdat dit mensen vaak verrast.
+
+00:50:59.600 --> 00:51:01.600
+Naleving is niet zo continu als men vaak denkt.
+
+00:51:01.840 --> 00:51:04.220
+Apparaten evalueren op basis van een planning en een check-in.
+
+00:51:04.360 --> 00:51:07.860
+Een apparaat dat een uur geleden van status veranderde, kan nog steeds het oude oordeel dragen.
+
+00:51:08.000 --> 00:51:14.240
+En een apparaat dat nooit heeft ingecheckt, heeft geen oordeel, wat in toen als conform of niet kan behandelen, afhankelijk van een tenantinstelling die u kiest.
+
+00:51:14.240 --> 00:51:17.100
+Het oordeel kent dus timing, hiaten en een standaardinstelling.
+
+00:51:17.100 --> 00:51:21.020
+Elk aspect beïnvloedt wie wordt buitengesloten en wanneer, wat een lastiger probleem oproept.
+
+00:51:21.160 --> 00:51:25.780
+Een apparaat kan op elk moment van gezond naar ongezond veranderen om redenen die de gebruiker nooit heeft gezien.
+
+00:51:25.980 --> 00:51:30.960
+Als dat oordeel direct en zonder waarschuwing of reactietijd valt, hebt u geen beveiligingscontrole gebouwd.
+
+00:51:31.120 --> 00:51:34.820
+U hebt een manier gebouwd om uw eigen personeel op een vrijdagavond buiten te sluiten.
+
+00:51:35.460 --> 00:51:37.560
+Nalevingsacties en het ontwerp van de respijtperiode.
+
+00:51:37.820 --> 00:51:41.040
+Elk nalevingsbeleid heeft een sectie waar de meeste mensen overheen lezen.
+
+00:51:41.220 --> 00:51:42.420
+Acties bij niet-naleving.
+
+00:51:42.420 --> 00:51:44.460
+Het is een kleine tabel binnen het beleid.
+
+00:51:44.620 --> 00:51:48.440
+Een lijst met acties die in toen uitvoert wanneer een apparaat faalt en wanneer het die uitvoert.
+
+00:51:48.600 --> 00:51:50.920
+En standaard bevat deze precies één vermelding.
+
+00:51:51.180 --> 00:51:53.240
+Markeer het apparaat direct als niet-conform.
+
+00:51:53.520 --> 00:51:54.060
+0 uur.
+
+00:51:54.200 --> 00:51:55.720
+0 uur is de vrijdagblokkade.
+
+00:51:55.900 --> 00:51:58.860
+Een apparaat faalt voor een controle om tien over half vijf s middags in de middag.
+
+00:51:59.000 --> 00:51:59.880
+Het oordeel verandert.
+
+00:52:00.180 --> 00:52:01.280
+Voorwaardelijke toegang ziet het.
+
+00:52:01.460 --> 00:52:04.540
+En de gebruiker ligt uit Outlook voordat ze het bericht hebben gelezen dat niets uitlegt.
+
+00:52:04.720 --> 00:52:07.260
+De eerste ontwerpstap is dus om die standaardinstelling te wijzigen.
+
+00:52:07.260 --> 00:52:10.000
+U kunt een vertraging toevoegen aan de actie, markeren als niet-conform.
+
+00:52:10.180 --> 00:52:11.720
+Een dag, drie dagen, een week.
+
+00:52:11.880 --> 00:52:14.480
+Tijdens dat venster wordt het apparaat nog steeds als conform beschouwd.
+
+00:52:14.600 --> 00:52:15.660
+Er gaat niets kapot.
+
+00:52:15.860 --> 00:52:19.080
+Maar in toen weet dat de klok loopt en kan andere dingen doen terwijl deze tikt.
+
+00:52:19.300 --> 00:52:23.100
+Dat venster is de respijtperiode en het werkt als een veiligheidsklep voor uw gehele uitrol.
+
+00:52:23.320 --> 00:52:24.720
+Denk na over wat het opvangt.
+
+00:52:24.740 --> 00:52:28.820
+Een nieuwe nalevingsregel wordt in een ring uitgerold en sommige apparaten falen om redenen die u niet had voorzien.
+
+00:52:28.980 --> 00:52:31.680
+Een ouder model rapporteert dat Secure Boat is uitgeschakeld.
+
+00:52:31.820 --> 00:52:35.380
+Een laptop die sinds de feestdagen niet is bijgewerkt voldoet niet aan de minimale OS-versie.
+
+00:52:35.380 --> 00:52:38.080
+Zonder respijtperiode wordt elk van deze gevallen een storing.
+
+00:52:38.320 --> 00:52:40.080
+Met een respijtperiode worden ze een lijst.
+
+00:52:40.220 --> 00:52:43.760
+U ziet wie er faalt, u corrigeert het patroon en de meeste gebruikers merken nooit dat het is gebeurd.
+
+00:52:43.900 --> 00:52:45.500
+En nu, wat komt er in het venster te staan?
+
+00:52:45.880 --> 00:52:46.200
+Meldingen.
+
+00:52:46.360 --> 00:52:50.100
+In toen kan een e-mail naar de gebruikers sturen en een bericht naar de bedrijfsportal pushen.
+
+00:52:50.260 --> 00:52:51.560
+Je kunt er meerdere inplannen.
+
+00:52:51.800 --> 00:52:55.520
+Eén aan het begin van de non-compliance, één halverwege en één de dag voor de blokkering.
+
+00:52:55.760 --> 00:52:59.340
+Elke melding is een kans voor de persoon om het probleem op te lossen voordat toegang wordt ontzegd.
+
+00:52:59.440 --> 00:53:01.680
+Maar het bericht zelf is waar de meeste teams de mist in gaan.
+
+00:53:01.680 --> 00:53:05.240
+Het standaard schabloon zegt zoiets als je apparaat voldoet niet aan de bedrijfsvereisten.
+
+00:53:05.480 --> 00:53:06.980
+Dat vertelt de gebruiker helemaal niets.
+
+00:53:07.200 --> 00:53:09.060
+Ze weten niet aan welke vereisten niet wordt voldaan.
+
+00:53:09.280 --> 00:53:12.120
+Ze weten niet wat ze moeten doen, dus negeren ze het of bellen ze de helpdesk.
+
+00:53:12.220 --> 00:53:12.960
+En die weet het ook niet.
+
+00:53:13.200 --> 00:53:14.180
+Schrijf het als een mens.
+
+00:53:14.460 --> 00:53:15.340
+Benoem het probleem.
+
+00:53:15.500 --> 00:53:17.240
+Je laptop heeft een Windows-update nodig.
+
+00:53:17.540 --> 00:53:18.380
+Zeg wat ze moeten doen.
+
+00:53:18.580 --> 00:53:21.820
+Open instellingen, kies Windows-update, installeer, start opnieuw op.
+
+00:53:21.940 --> 00:53:24.820
+Geef een deadline in duidelijke dagen en geef een contactpersoon als het niet lukt.
+
+00:53:25.060 --> 00:53:27.620
+Vier zinnen en geen jargon over pasture of beleid.
+
+00:53:27.620 --> 00:53:31.400
+Je kunt de tekst aanpassen en je eigen huistijl en een ondersteuningslink toevoegen.
+
+00:53:31.620 --> 00:53:34.480
+Dat is 20 minuten werk waarmee je honderden telefoontjes voorkomt.
+
+00:53:34.640 --> 00:53:36.340
+Dan is er nog de derde actie, de zware.
+
+00:53:36.560 --> 00:53:39.780
+Het apparaat dat niet voldoet buiten gebruik stellen of uit het beheer verwijderen.
+
+00:53:39.960 --> 00:53:41.100
+Gebruik dit spaarzaam.
+
+00:53:41.300 --> 00:53:45.680
+Het is bedoeld voor apparaten die al lang niet meer voldoen en waarschijnlijk van niemand meer zijn.
+
+00:53:45.880 --> 00:53:48.740
+Een laptop in een lade, een machine van iemand die uit dienst is.
+
+00:53:48.920 --> 00:53:52.480
+Een actie voor buiten gebruik stellen na 30 of 60 dagen helpt de inventaris op te schonen.
+
+00:53:52.640 --> 00:53:56.340
+Als je dit per ongeluk op actieve gebruikers toepast, wist je bedrijfsgegevens van een werkend apparaat.
+
+00:53:56.340 --> 00:53:57.680
+Bepaal de timing dus bewust.
+
+00:53:57.840 --> 00:53:59.360
+Een redelijke opzet ziet er zo uit.
+
+00:53:59.600 --> 00:54:02.060
+Dag 0, het apparaat faalt en de gebruiker krijgt een melding.
+
+00:54:02.280 --> 00:54:03.380
+Dag 3, een herinnering.
+
+00:54:03.620 --> 00:54:05.860
+Dag 5, een waarschuwing dat de toegang morgen eindigt.
+
+00:54:06.080 --> 00:54:07.780
+Dag 6, markeer als non-compliant.
+
+00:54:08.000 --> 00:54:11.520
+En weken later, als het apparaat nog steeds niet is teruggekeerd, neemt een ander proces het over.
+
+00:54:11.720 --> 00:54:14.780
+Elke stap geeft de persoon een reden om actie te ondernemen en een manier om dat te doen.
+
+00:54:15.000 --> 00:54:17.280
+Nog één punt, en dat betreft een ander soort timing.
+
+00:54:17.540 --> 00:54:19.780
+Voorkom dat blokkeringen aan het einde van de week vallen.
+
+00:54:19.780 --> 00:54:23.260
+De respijtperiode telt dagen vanaf het moment dat het apparaat voor het eerst faalt.
+
+00:54:23.260 --> 00:54:28.760
+Dus een fout op dinsdag met een venster van 5 dagen leidt tot een blokkering op zondag, en zondag wordt maandagochtend.
+
+00:54:28.940 --> 00:54:31.680
+Dat is geen ramp, maar wel een patroon om in de gaten te houden.
+
+00:54:31.880 --> 00:54:38.180
+Verkoort of verleng indien mogelijk het venster, zodat handhaving vroeg in de week plaatsvindt wanneer de helpdesk volledig bemand is en mensen iemand kunnen bereiken.
+
+00:54:38.400 --> 00:54:39.780
+Niets hiervan verzwakt de controle.
+
+00:54:40.020 --> 00:54:42.300
+Het apparaat dat effect blijft, wordt nog steeds geblokkeerd.
+
+00:54:42.460 --> 00:54:44.580
+Het enige wat je hebt weggenomen, is de verrassing.
+
+00:54:44.580 --> 00:54:50.340
+Maar een compliance-oordeel is alleen krachtig door wat het uitleest, en wat het uitleest kan al je cloudapps tegelijk afsluiten.
+
+00:54:50.660 --> 00:54:52.440
+Koppeling met voorwaardelijke toegang.
+
+00:54:52.640 --> 00:54:53.680
+De blessed radius.
+
+00:54:54.220 --> 00:54:57.460
+Voorwaardelijke toegang is waar een compliance-oordeel verandert in een besluit.
+
+00:54:57.660 --> 00:54:59.580
+Eén beleid, één toekenningscontrole.
+
+00:54:59.840 --> 00:55:04.800
+Verrijst dat een apparaat als compliant wordt gemarkeerd, en dat ene vinkje doet iets wat makkelijk te onderschatten is.
+
+00:55:04.980 --> 00:55:06.780
+Het is niet van toepassing op slechts één app.
+
+00:55:06.920 --> 00:55:09.840
+Het is op hetzelfde moment van toepassing op elke app die het beleid dekt.
+
+00:55:10.040 --> 00:55:13.360
+Exchange, SharePoint, Teams, de hele set cloudapps waar je het op hebt gericht.
+
+00:55:13.360 --> 00:55:15.220
+Denk dus eens na over de omvang daarvan.
+
+00:55:15.360 --> 00:55:18.980
+Een apparaat wordt niet compliant en de gebruiker verliest e-mail, bestanden en chat in één klap.
+
+00:55:19.060 --> 00:55:20.760
+Er is geen sprake van gedeeltelijk falen.
+
+00:55:20.940 --> 00:55:24.540
+Alles wat ze vanaf dat apparaat openen stelt dezelfde vraag en krijgt hetzelfde antwoord.
+
+00:55:24.740 --> 00:55:30.020
+Dat is de blessed radius en daarom is dit de stap waarop hardening geen IT-kwestie meer is, maar een werkgerelateerde kwestie.
+
+00:55:30.180 --> 00:55:34.600
+De veiligste functie in het hele proces is tevens de meest overgeslagen functie, de rapportagemodus.
+
+00:55:34.800 --> 00:55:40.280
+Voor waardelijke toegang laat je een beleid maken dat elke aanmelding evalueert, vastlegt wat het zou hebben gedaan en niets blokkeert.
+
+00:55:40.280 --> 00:55:43.900
+Je zet het aan, wacht en leest daarna de resultaten in de aanmeldingslogboeken.
+
+00:55:44.060 --> 00:55:48.340
+Elk item toont of het beleid die gebruiker op dat apparaat voor die app zou hebben toegelaten of geweigerd.
+
+00:55:48.400 --> 00:55:52.840
+Dat is de auditmodus, hetzelfde idee dat we voor ASR gebruikten, eerst bewijs, daarna handhaving.
+
+00:55:53.040 --> 00:55:54.020
+En wat vertelt je dat?
+
+00:55:54.020 --> 00:56:01.580
+Meestal vindt het de mensen die je vergat, het gedeelde vergaderuimteapparaat, de aannemer op een onbeheerde laptop, de mobiele app die inlogt vanaf een telefoon die je nooit hebt aangemeld.
+
+00:56:01.760 --> 00:56:06.040
+Elk item verschijnt als zou hebben gefaald en bij elk gesprek kun je ingrijpen voordat het een ticket wordt.
+
+00:56:06.260 --> 00:56:08.760
+Laat het lang genoeg draaien om een volledige werkcyclus te dekken.
+
+00:56:08.920 --> 00:56:09.780
+Een week is te kort.
+
+00:56:10.000 --> 00:56:14.160
+Twee of drie weken laat je de mensen zien die reizen, degene die met verlof zijn en degene die alleen aan het eind van de maand inloggen.
+
+00:56:14.300 --> 00:56:16.780
+Dan is er nog de lijst met zaken die nooit door dit beleid mogen worden getroffen.
+
+00:56:17.240 --> 00:56:18.920
+Breakblas accounts komen op de eerste plaats.
+
+00:56:18.920 --> 00:56:22.920
+Dit zijn de noodbeheerdersaccounts die je bewaart voor de dag dat er iets misgaat met voorwaardelijke toegang zelf.
+
+00:56:23.060 --> 00:56:28.040
+Als een slecht beleid iedereen buitensluit, inclusief de beheerders die het kunnen herstellen, heb je een val zonder uitgang gebouwd.
+
+00:56:28.220 --> 00:56:34.360
+Sluit daarom twee noodaccounts uit van het beleid, bescherm ze met sterke aparte controles en stel een waarschuwing in voor elke aanmelding die ze doen.
+
+00:56:34.600 --> 00:56:36.580
+Service identiteiten vormen de tweede groep.
+
+00:56:37.580 --> 00:56:41.580
+Automatiseringsaccounts, service principles en alles wat inlogt zonder een persoon achter een toetsenbord.
+
+00:56:41.760 --> 00:56:43.940
+Een compliance-eis betekent niets voor een script.
+
+00:56:43.940 --> 00:56:49.580
+Het heeft geen apparaat om te controleren, dus het faalt simpelweg en elk proces dat ervan afhing, stopt geruisloos.
+
+00:56:49.760 --> 00:56:53.660
+Beperk het beleid tot gebruikers en behandel workload-identiteiten met hun eigen regels.
+
+00:56:53.860 --> 00:56:55.420
+En nog een categorie, gasten.
+
+00:56:55.640 --> 00:57:00.100
+Externe gebruikers brengen hun eigen apparaten mee en uw compliance-beleid weet daar niets van.
+
+00:57:00.460 --> 00:57:04.700
+Beslis bewust of het beleid hen dekt, want het standaard antwoord is zelden wat u wilde.
+
+00:57:04.880 --> 00:57:07.880
+Vervolgens het timing-probleem waar bijna iedereen tegenaan loopt.
+
+00:57:08.040 --> 00:57:11.100
+Een apparaat dat nog nooit is aangemeld, heeft helemaal geen compliance-oordeel.
+
+00:57:11.100 --> 00:57:14.880
+Een gloednieuwe laptop die net is ingeschreven, is nog bezig zijn eerste beleidsregels op te halen.
+
+00:57:15.000 --> 00:57:17.940
+Intune kan niet zeggen dat het compliant is, want het heeft nog geen tijd gehad om te kijken.
+
+00:57:18.140 --> 00:57:19.680
+Er is een tenant-instelling hiervoor.
+
+00:57:19.940 --> 00:57:24.780
+Deze bepaalt hoe apparaten zonder toegewezen beleid worden behandeld, standaard compliant of niet compliant.
+
+00:57:25.080 --> 00:57:30.460
+De veilige keuze is niet compliant, maar dat betekent dat een net ingeschreven apparaat wordt geblokkeerd tot de eerste evaluatie is voltooid.
+
+00:57:30.600 --> 00:57:34.460
+En tijdens het provisioneren is dat precies het moment waarop een gebruiker voor het eerst probeert in te loggen.
+
+00:57:34.600 --> 00:57:35.360
+Plan dit dus goed.
+
+00:57:35.600 --> 00:57:38.840
+Laat het inschrijvingsproces voltooien voor de eerste echte sessie van de gebruiker.
+
+00:57:38.840 --> 00:57:44.300
+Gebruik de inschrijvingstatuspagina of de autopilotflow om het apparaat bij de setup vast te houden tot het beleid is toegepast.
+
+00:57:44.480 --> 00:57:49.180
+Anders worden uw nieuwste werknemers op dag één al geconfronteerd met een blokkeringsscherm door uw beveiligingsinstellingen.
+
+00:57:49.340 --> 00:57:51.640
+Hetzelfde gat treft apparaten die stil zijn gevallen.
+
+00:57:51.840 --> 00:57:56.160
+Een laptop die drie weken dicht is geweest, heeft een verouderd oordeel en dit ververst pas na verbinding.
+
+00:57:56.380 --> 00:58:00.520
+Al deze gevallen leiden terug naar één vraag, wie krijgt dit beleid en in welke volgorde?
+
+00:58:00.520 --> 00:58:04.720
+Want de strengste controle in de tenant zou niet iedereen op dezelfde dag moeten bereiken.
+
+00:58:05.480 --> 00:58:08.020
+Ringen, gefaseerde uitrol als de kerncontrole.
+
+00:58:08.200 --> 00:58:09.160
+Hier is de omslag.
+
+00:58:09.400 --> 00:58:12.360
+Alles tot nu toe was een instelling, een regel, een beleid.
+
+00:58:12.520 --> 00:58:17.140
+Maar de controle die bepaalt of een van die zaken overleeft bij contact met echte gebruikers, is helemaal geen instelling.
+
+00:58:17.340 --> 00:58:19.100
+Het is de volgorde waarin u ze uitrolt.
+
+00:58:19.240 --> 00:58:21.260
+Een ringmodel is de eenvoudigste versie daarvan.
+
+00:58:21.440 --> 00:58:25.180
+U splitst uw float in groepen en u verstuurt elke wijziging één voor één door de groepen.
+
+00:58:25.180 --> 00:58:28.160
+Eerst klein, daarna groter, en als laatste de meest gevoelige.
+
+00:58:28.320 --> 00:58:34.500
+Vier ringen dekken de meeste omgevingen, een pilot, een groep early adapters, de brede populatie en dan de kritieke apparaten.
+
+00:58:34.740 --> 00:58:41.980
+Die laatste ring vergeten mensen vaak te benoemen, laptops van leidinggevende, machines die productielijnen aansturen, apparaten waarbij een storing geld kost per minuut.
+
+00:58:42.160 --> 00:58:47.280
+Zij komen als laatste, niet omdat ze minder belangrijk zijn, maar omdat u tegen die tijd de verrassingen al ergens anders hebt gevonden.
+
+00:58:47.480 --> 00:58:48.920
+Elke ring is een veiligheidsmarge.
+
+00:58:49.140 --> 00:58:52.140
+De pilot vangt de voor de hand liggende fouten op, de fouten die iedereen zouden hebben getroffen.
+
+00:58:52.320 --> 00:58:54.260
+De early adapters vangen de bijzondere gevallen op.
+
+00:58:54.260 --> 00:58:56.360
+De app die slechts door één afdeling wordt gebruikt.
+
+00:58:56.500 --> 00:59:01.080
+En tegen de tijd dat je de brede ring bereikt, heeft het beleid al wekenlang op echte machines met echte mensen gedraaid.
+
+00:59:01.240 --> 00:59:02.120
+Hoe bouw je die dan op?
+
+00:59:02.280 --> 00:59:05.200
+In Intune is een ring simpelweg een groep waaraan je beleid toewijst.
+
+00:59:05.380 --> 00:59:08.560
+Entra beveiligingsgroepen doen het werk en je kunt ze op twee manieren vullen.
+
+00:59:08.760 --> 00:59:16.540
+Statische groepen waarbij je handmatig leden toevoegt, of dynamische groepen waarbij een regel ze voor je vult op basis van apparaateigenschappen zoals model, afdeling of besturingssysteemversie.
+
+00:59:16.800 --> 00:59:19.920
+Dynamische groepen besparen moeite, maar er zit een addertje onder het gras.
+
+00:59:19.920 --> 00:59:28.380
+Lidmaatschapsupdates lopen vertraging op, soms minuten, soms langer, en een apparaat dat naar een andere ring is verplaatst, blijft het oude beleid ontvangen totdat de evaluatie is bijgewerkt.
+
+00:59:28.540 --> 00:59:32.840
+Voor een pilot die precies dezelfde omvang moet houden, is een statische groep de rustigere keuze.
+
+00:59:33.040 --> 00:59:33.920
+Dan zijn er nog toewijzingsfilters.
+
+00:59:34.880 --> 00:59:38.040
+Een filter verfijnt een toewijzing verder zonder een nieuwe groep aan te maken.
+
+00:59:38.340 --> 00:59:42.920
+Stel dat je wilt dat beleid alle Windows 11 laptops in de early adoptergroep bereikt en virtuele machines overslaat.
+
+00:59:42.920 --> 00:59:45.220
+Eén groep, één filter, klaar.
+
+00:59:45.360 --> 00:59:48.160
+Het houdt je groepenlijst kort, wat belangrijker is dan het klinkt.
+
+00:59:48.280 --> 00:59:51.900
+Een tenant met zestig overlappende groepen is een tenant waar niemand kan zeggen wie wat krijgt.
+
+00:59:52.060 --> 00:59:53.200
+Dus wie gaat er in de pilot?
+
+00:59:53.440 --> 00:59:53.920
+IT, uiteraard.
+
+00:59:54.700 --> 00:59:58.920
+Zij begrijpen de tools, ze vergeven ruwe randjes en ze lezen een foutmelding in plaats van iemand te bellen.
+
+00:59:59.020 --> 01:00:01.400
+Maar een pilot die alleen uit IT bestaat, is geen test.
+
+01:00:01.560 --> 01:00:03.660
+Het is een repetitie onder gunstige onstandigheden.
+
+01:00:03.880 --> 01:00:07.400
+Voeg power users toe, de mensen die hun machines zwaar belasten en merken wanneer er iets verandert.
+
+01:00:07.400 --> 01:00:11.960
+Voeg een paar sceptici toe, degene die het beleid niet wilden en luid zullen klagen zodra het misgaat.
+
+01:00:12.100 --> 01:00:13.060
+Dat is geen gebrek.
+
+01:00:13.180 --> 01:00:17.480
+Een scepticus met een echt probleem meldt het sneller dan een supporter die ervan uitgaat dat het zijn eigen schuld is.
+
+01:00:17.660 --> 01:00:19.600
+We gaan zo dieper in op het kiezen van die mensen.
+
+01:00:19.820 --> 01:00:22.680
+Eerste vraag die bepaalt of de ringen ook echt iets betekenen.
+
+01:00:22.860 --> 01:00:23.720
+Hoe lang duurt een ring?
+
+01:00:23.920 --> 01:00:25.700
+De meeste teams antwoorden met een datum.
+
+01:00:25.840 --> 01:00:28.800
+Pilot voor twee weken, early adapters voor twee weken extra en dan iedereen.
+
+01:00:29.000 --> 01:00:30.160
+Het voelt georganiseerd.
+
+01:00:30.340 --> 01:00:33.600
+Het is eigenlijk een gok vermomd als plan, want het verstrijken van de tijd bewijst niets.
+
+01:00:33.600 --> 01:00:38.500
+Twee rustige weken kunnen betekenen dat het beleid werkt of dat niemand de ene app heeft geopend die kapot gaat.
+
+01:00:38.680 --> 01:00:40.840
+Vervang de kalender daarom door exit criteria.
+
+01:00:41.140 --> 01:00:43.900
+Voorwaarden waaraan de ring moet voldoen voordat de volgende wordt geopend.
+
+01:00:44.480 --> 01:00:48.300
+Beleidslevering boven 95% zonder onverklaarde fouten of conflicten.
+
+01:00:48.440 --> 01:00:51.280
+Tik het volume vanuit die ring op of onder de normale basislijn.
+
+01:00:51.480 --> 01:00:53.620
+Elke ASR-hit beoordeeld en afgehandeld.
+
+01:00:53.840 --> 01:00:55.680
+Geen openstaande pieken in BitLocker herstel.
+
+01:00:55.840 --> 01:00:57.560
+Een aangewezen persoon die goedkeuring gaf.
+
+01:00:57.700 --> 01:00:59.940
+Als de criteria op dag 4 zijn gehaald, ga door.
+
+01:01:00.100 --> 01:01:02.140
+Als ze op dag 20 niet zijn gehaald, blijf.
+
+01:01:02.140 --> 01:01:05.100
+De ring eindigt wanneer de feiten dat aangeven, niet de kalender.
+
+01:01:05.340 --> 01:01:07.140
+Dat verandert ook het gesprek met het management.
+
+01:01:07.440 --> 01:01:09.840
+Niemand hoeft een vertraging te verdedigen als onderbuikgevoel.
+
+01:01:09.980 --> 01:01:13.140
+Je wijst naar het getal dat niet is vrijgegeven en de discussie gaat over dat getal.
+
+01:01:13.280 --> 01:01:15.420
+Maar er is een afhankelijkheid die hierin verborgen zit.
+
+01:01:15.620 --> 01:01:18.600
+Exit criteria werken alleen als je de resultaten ook echt ziet.
+
+01:01:18.780 --> 01:01:23.400
+Een ring die je niet kunt observeren is geen veiligheidsmarge, maar een kleine groep die in het donker faalt.
+
+01:01:23.800 --> 01:01:26.100
+Pilot gebruikers kiezen die je de waarheid vertellen.
+
+01:01:26.280 --> 01:01:27.040
+Heeft één doel.
+
+01:01:27.200 --> 01:01:29.140
+Het moet een afspiegeling zijn van je machinepark.
+
+01:01:29.140 --> 01:01:33.840
+Dat klinkt logisch, maar de meeste pilots bestaan uit wie er maar, ja, zij, en die mensen zijn zelden representatief.
+
+01:01:33.960 --> 01:01:38.000
+Het zijn de nieuwsgierigen, de mensen met nieuwe hardware, degene die al weten waar de instellingen staan.
+
+01:01:38.240 --> 01:01:40.120
+Begin daarom met representativiteit.
+
+01:01:40.340 --> 01:01:43.200
+Haal een apparaat en inventaris op en kijk wat je daadwerkelijk hebt.
+
+01:01:43.400 --> 01:01:47.000
+Hardware modellen, firmware versies, welke bedrijfsapplicaties waar draaien,
+
+01:01:47.200 --> 01:01:51.780
+welke locaties de vreemde netwerkconfiguratie hebben en welke rollen de tool gebruiken die nog een macro nodig heeft.
+
+01:01:52.020 --> 01:01:54.720
+Stel vervolgens de pilot zo samen dat deze de hele breedte dekt.
+
+01:01:54.720 --> 01:01:59.020
+Eén of twee apparaten van elk hoofdmodel, één gebruiker van elke afdeling die iets ongebruikelijks draait,
+
+01:01:59.140 --> 01:02:01.940
+iemand van het kantoor op afstand met de trage verbinding, en iemand die reist.
+
+01:02:02.140 --> 01:02:03.140
+Waarom is dit zo belangrijk?
+
+01:02:03.440 --> 01:02:05.160
+Omdat defecten zich in de hoekjes verschuilen.
+
+01:02:05.380 --> 01:02:08.280
+BitLocker herstelpieken op één laptopmodel na een firmware update.
+
+01:02:08.440 --> 01:02:12.180
+Een ASR-regel blokkeert een financieel spreadsheet dat niemand in IT ooit heeft geopend.
+
+01:02:12.340 --> 01:02:15.340
+Een compliance check faalt op een TPM van twee generaties oud.
+
+01:02:15.580 --> 01:02:19.100
+Niets daarvan komt naar boven als elk pilotapparaat een nieuwe machine is bij het technische team.
+
+01:02:19.260 --> 01:02:21.400
+Een All Light Pilot is het duidelijkste voorbeeld.
+
+01:02:21.400 --> 01:02:26.040
+Die slaagt elke keer omdat IT-beheerders lokale tools, geduld en tijdelijke oplossingen hebben,
+
+01:02:26.220 --> 01:02:28.600
+en ze problemen stilletjes oplossen zonder iemand in te lichten.
+
+01:02:28.820 --> 01:02:33.320
+Dus ga je de brede ring in met een groen scoreboard en een machinepark dat zich totaal anders gedraagt dan je testgroep.
+
+01:02:33.440 --> 01:02:36.560
+Geef de pilotgebruikers vervolgens een manier om te communiceren en zorg dat het snel gaat.
+
+01:02:36.720 --> 01:02:39.600
+Een ticketformulier met zes verplichte velden is geen communicatiekanaal.
+
+01:02:39.720 --> 01:02:43.900
+Een gedeelde teamschat is één plek, één naam en één persoon die je de eerste week in de gaten houdt.
+
+01:02:44.000 --> 01:02:46.180
+Vertel de pilotgroep in begrijpelijke taal wat er verandert,
+
+01:02:46.360 --> 01:02:48.580
+waar ze op moeten letten en precies waar ze hun feedback kwijt kunnen.
+
+01:02:48.580 --> 01:02:53.380
+En zeggen dat een kort berichtje prima is, Excel sloot toen ik het budgetbestand opende, is voldoende.
+
+01:02:53.540 --> 01:02:54.800
+De rest kun je zelf vinden.
+
+01:02:55.100 --> 01:02:57.800
+Reageer ook snel, zelfs als het antwoord is dat we ernaar kijken.
+
+01:02:57.960 --> 01:03:01.080
+Een proefgebruiker die een probleem meldt en niets hoort, stopt met rapporteren.
+
+01:03:01.220 --> 01:03:03.280
+Nu het moeilijkere deel, niet iedereen rapporteert.
+
+01:03:03.520 --> 01:03:05.260
+Sommige fouten bereiken je nooit als klachten.
+
+01:03:05.520 --> 01:03:06.860
+Ze komen aan als afwezigheid.
+
+01:03:07.000 --> 01:03:09.920
+Een gebruiker loopt tegen een blokkade aan, haalt zijn schouders op en stopt met die functie.
+
+01:03:10.100 --> 01:03:11.780
+Ze stoppen met printen vanuit een bepaalde app.
+
+01:03:11.900 --> 01:03:13.660
+Ze stoppen met het openen van de gedeelde schijf.
+
+01:03:13.660 --> 01:03:17.160
+Ze beginnen bestanden via een persoonlijk e-mailaccount te sturen omdat het werkaccount lastig werd.
+
+01:03:17.320 --> 01:03:22.080
+Geen ticket, geen foutmelding, alleen een stille gedragsverandering die er vanaf jouw kant uitziet als een groep zonder problemen.
+
+01:03:22.220 --> 01:03:23.180
+Dus vraag het direct.
+
+01:03:23.420 --> 01:03:27.000
+Neem aan het eind van de eerste week contact op met proefgebruikers en vraag niet of er problemen zijn.
+
+01:03:27.180 --> 01:03:28.440
+Op die vraag krijg je een nee.
+
+01:03:28.680 --> 01:03:29.920
+Vraag waar ze mee gestopt zijn.
+
+01:03:30.140 --> 01:03:31.520
+Vraag wat langzamer aanvoelde.
+
+01:03:31.740 --> 01:03:34.160
+Vraag of dingen die ze normaal doen nu een extra stap vereisen.
+
+01:03:34.420 --> 01:03:37.560
+Mensen beantwoorden een specifieke vraag die ze uit zichzelf nooit zouden stellen.
+
+01:03:37.740 --> 01:03:39.960
+En beschouw stilte als data, niet als bewijs.
+
+01:03:39.960 --> 01:03:45.940
+Een groep met nul tickets is misschien gezond of hij zit vol mensen die het hebben opgegeven en daarom kan de pilot niet je enige bron van waarheid zijn.
+
+01:03:46.140 --> 01:03:48.040
+Wat gebruikers zeggen is één signaal.
+
+01:03:48.220 --> 01:03:53.780
+De rest moet uit de systemen zelf komen die rapporteren of het beleid is aangekomen en of er daarna iets kapot ging.
+
+01:03:54.180 --> 01:03:56.780
+De status van de Intune implementatie monitoren.
+
+01:03:57.020 --> 01:03:59.540
+Begin met de simpelste vraag die je over een beleid kunt stellen.
+
+01:03:59.720 --> 01:04:00.540
+Is het aangekomen?
+
+01:04:00.740 --> 01:04:02.900
+Intune beantwoordt dat met een status bij elke toewijzing.
+
+01:04:03.120 --> 01:04:04.360
+Vijf daarvan zijn belangrijk.
+
+01:04:04.660 --> 01:04:07.440
+Geslaagd, fout, conflict, niet van toepassing en in afwachting.
+
+01:04:07.440 --> 01:04:11.760
+Elk betekent iets anders en ze verwarren is hoe teams een week lang achter het verkeerde probleem aanjagen.
+
+01:04:11.980 --> 01:04:15.360
+Geslaagd betekent dat het apparaat het beleid heeft ontvangen en de instellingen heeft toegepast.
+
+01:04:15.560 --> 01:04:18.820
+Fout betekent dat het is geprobeerd en mislukt en er is meestal een code bijgevoegd.
+
+01:04:18.920 --> 01:04:22.980
+Conflict betekent dat twee beleidsregels dezelfde waarde anders instellen en in toen geen winnaar kon kiezen.
+
+01:04:23.180 --> 01:04:25.580
+Niet van toepassing betekent dat het beleid niet op dat apparaat past.
+
+01:04:25.800 --> 01:04:28.620
+Misschien de verkeerde OS-editie of een hardware-regel die niet overeenkwam.
+
+01:04:28.820 --> 01:04:29.860
+Dat is meestal in orde.
+
+01:04:30.040 --> 01:04:33.140
+Het is het systeem dat vertelt dat de toewijzing terechtkwam op iets waar het niet op had moeten staan.
+
+01:04:37.440 --> 01:04:40.160
+In Toen push wijzigingen niet op de seconde dat je ze opslaat.
+
+01:04:40.400 --> 01:04:45.560
+Apparaten checken volgens een schema in ongeveer elke acht uur als ze eenmaal stabiel zijn en vaker direct na aanmelding.
+
+01:04:45.760 --> 01:04:49.680
+Een apparaat dat offline is, slaapt of in een tas in de trein zit, heeft het beleid niet gemist.
+
+01:04:49.840 --> 01:04:51.560
+Het heeft er simpelweg nog niet van gehoord.
+
+01:04:51.740 --> 01:04:56.540
+Een ring die een uur na toewijzing op 70% geslaagd en 30% in behandeling staat, is een normale ring.
+
+01:04:56.720 --> 01:04:59.280
+In behandeling wordt pas een bevinding als het in behandeling blijft.
+
+01:04:59.440 --> 01:05:02.200
+Een dag later, een week later, wacht datzelfde apparaat nog steeds.
+
+01:05:02.460 --> 01:05:04.660
+Dan is het een apparaatprobleem, geen timing kwestie.
+
+01:05:04.660 --> 01:05:08.100
+Gevaalde inschrijving, geen netwerkpad of een machine die een maand lang uitstond.
+
+01:05:08.280 --> 01:05:09.600
+Je kunt het proces forceren.
+
+01:05:09.760 --> 01:05:15.160
+De bedrijfsportal en de instellingen-app hebben beide een synchronisatieknop en in Toen kan een externe synchronisatie naar een apparaat sturen.
+
+01:05:15.320 --> 01:05:17.380
+Handig voor de pilot waar je vandaag antwoorden wilt.
+
+01:05:17.620 --> 01:05:19.840
+Bouw er geen proces omheen voor het hele wagenpark.
+
+01:05:20.060 --> 01:05:21.700
+Ga nu een niveau dieper dan het beleid.
+
+01:05:21.880 --> 01:05:26.760
+Een baseline bevat honderden instellingen en een foutmelding op het hele profiel vertelt je niet welke is mislukt.
+
+01:05:26.900 --> 01:05:28.680
+De weergave per instelling doet dat wel.
+
+01:05:28.680 --> 01:05:33.300
+Open het apparaatconfiguratie rapport, kies het profiel en je ziet het resultaat per instelling op elk apparaat.
+
+01:05:33.300 --> 01:05:36.060
+Misschien slagen er 300 en faalt één instelling op 40 machines.
+
+01:05:36.300 --> 01:05:37.900
+Die ene regel is je aanknopingspunt.
+
+01:05:38.120 --> 01:05:39.100
+Lees het op patronen.
+
+01:05:39.260 --> 01:05:41.540
+Volg de fout een hardware model of een OS-beeld.
+
+01:05:41.760 --> 01:05:42.400
+Eén locatie.
+
+01:05:42.540 --> 01:05:44.760
+Patronen veranderen een hoop fouten in een oorzaak.
+
+01:05:44.980 --> 01:05:49.880
+En een conflictrijd toont beide beleidsregels die botsten, wat je precies vertelt welke instelling je moet wijzigen.
+
+01:05:50.120 --> 01:05:52.780
+Wanneer de portal niet genoeg is, ga dan naar het apparaat.
+
+01:05:52.780 --> 01:06:01.120
+Intunes agent op Windows heet de Intune Management Extension en houdt logboeken bij in een map onder Programmedata in de Microsoft Intune Management Extension Directory.
+
+01:06:01.120 --> 01:06:05.500
+Ze zijn uitgebreid en lastig te lezen, maar ze laten zien wat het apparaat probeerde en wanneer.
+
+01:06:05.660 --> 01:06:09.560
+Voor instellingen die via het MDM-kanaal binnenkomen, heeft logboeken het antwoord.
+
+01:06:09.760 --> 01:06:17.220
+Kijk onder Logboeken voor toepassingen en services, dan Microsoft Windows & Device Management Enterprise Diagnostics Provider in het beheerlogboek.
+
+01:06:17.380 --> 01:06:21.920
+Elke toegepaste instelling laat daar een vermelding achter en fouten bevatten een foutcode waarop je kunt zoeken.
+
+01:06:22.100 --> 01:06:27.840
+Er is ook een diagnoseverzameling die je op afstand vanuit de portal kunt activeren, waarmee je die logboeken ophoudt zonder dat iemand de machine aanraakt.
+
+01:06:28.040 --> 01:06:30.380
+Gebruik dat voordat je een gebruiker vraagt bestanden te sturen.
+
+01:06:30.380 --> 01:06:32.360
+Twee gewoontes maken dit allemaal sneller.
+
+01:06:32.620 --> 01:06:37.060
+Controleer dezelfde weergave op hetzelfde moment voor elke ring, zodat je vergelijkbare zaken vergelijkt.
+
+01:06:37.200 --> 01:06:42.840
+En noteer hoe het normaal eruit ziet voor een wijziging, want 94% geslaagd betekent niets tenzij je het cijfer van vorige week kent.
+
+01:06:43.000 --> 01:06:44.520
+Maar let op wat dit alles je vertelt.
+
+01:06:44.720 --> 01:06:47.800
+Het vertelt je dat het beleid is aangekomen en dat de instelling is toegepast.
+
+01:06:47.980 --> 01:06:51.180
+Het zegt niets over wat er daarna gebeurde met de persoon achter dat apparaat.
+
+01:06:51.340 --> 01:06:54.580
+Een ring kan 100% succes tonen en nog steeds vol kapotte workflows zitten.
+
+01:06:54.800 --> 01:06:56.540
+Aflevering is slechts een ontvangstbevestiging.
+
+01:06:56.540 --> 01:07:00.740
+Het was nooit een resultaat. Monitoren op signalen van defecten buiten in Toon.
+
+01:07:00.920 --> 01:07:03.240
+Dus waar wordt de impact zichtbaar? Niet in In Toon.
+
+01:07:03.400 --> 01:07:06.440
+Het verschijnt op de plekken waar mensen al naartoe gaan als er iets niet meer werkt.
+
+01:07:06.600 --> 01:07:11.400
+De eerste is de helpdesk. Elk ticket is een gratis sensorwaarneming en bijna niemand gebruikt het op die manier.
+
+01:07:11.640 --> 01:07:14.620
+Label tickets op categorie en label ze op ring en vergelijk ze vervolgens.
+
+01:07:14.820 --> 01:07:19.000
+Als het aantal printtickets in de early adoptergroep stijgt in de week nadat een baseline is uitgerold, is dat geen toeval.
+
+01:07:19.200 --> 01:07:21.020
+Dat is een aanknopingspunt met een datum eraan vast.
+
+01:07:21.020 --> 01:07:23.340
+Het addertje onder het gras is dat ticketsystemen rommelig zijn.
+
+01:07:23.540 --> 01:07:26.400
+Mensen schrijven, computer kapot en de categorie staat op overig.
+
+01:07:26.520 --> 01:07:29.760
+Geef de helpdesk dus een korte lijst met labels die gekoppeld zijn aan je wijzigingen.
+
+01:07:29.940 --> 01:07:35.080
+Inloggen, printen, office macro's, bitlocker, herstel, geblokkeerde app, vijf minuten training.
+
+01:07:35.340 --> 01:07:37.500
+Het verandert een stapel klachten in een grafiek.
+
+01:07:37.700 --> 01:07:41.400
+De tweede plek is Endpoint Analytics die in het In Toon beheer centrum staat.
+
+01:07:41.640 --> 01:07:44.840
+Het meet wat gebruikers ervaren in plaats van wat beleidsregels rapporteren.
+
+01:07:44.980 --> 01:07:48.500
+Op start prestaties vertellen je hoe lange machine nodig heeft om een bruikbaar bureaublad te krijgen.
+
+01:07:48.500 --> 01:07:51.320
+Applicatie betrouwbaarheid telt crashes en vastlopers per app.
+
+01:07:51.600 --> 01:07:53.800
+Inlogtijden laten zien hoe lang mensen moeten wachten bij de poort.
+
+01:07:54.000 --> 01:07:55.280
+Waarom is dat belangrijk voor hardening?
+
+01:07:55.460 --> 01:07:57.760
+Omdat sommige defecten geen blokkade zijn, maar een vertraging.
+
+01:07:57.920 --> 01:08:01.960
+Een nieuwe instelling voor referentiebeveiliging, een extra opstart script, een scan die nu bij elke aanmelding draait.
+
+01:08:02.160 --> 01:08:03.840
+Niets faalt, dus niets geeft een waarschuwing.
+
+01:08:03.980 --> 01:08:06.840
+Maar de opstartscore daalt zes punten in één ring en blijft gelijk in de andere.
+
+01:08:07.040 --> 01:08:08.740
+En nu weet je naar welke wijziging je moet kijken.
+
+01:08:08.980 --> 01:08:11.480
+Bekijk de trend per ring, niet het gemiddelde van het hele wagenpark.
+
+01:08:11.600 --> 01:08:13.980
+Een gemiddelde vlak precies de groep af die je aan het testen bent.
+
+01:08:13.980 --> 01:08:15.860
+Ten derde, Defender for Endpoint.
+
+01:08:16.020 --> 01:08:19.160
+We hebben gesproken over de auditmodus voor ASR en hier bevinden die gegevens zich.
+
+01:08:19.280 --> 01:08:21.580
+Elke gecontroleerde of geblokkeerde regel laat een gebeurtenis achter.
+
+01:08:21.840 --> 01:08:24.440
+Welke regel, welk proces, welk best en S-pad, welk apparaat.
+
+01:08:24.560 --> 01:08:26.440
+De ingebouwde rapporten geven je de samenvatting.
+
+01:08:26.620 --> 01:08:28.120
+Advanced Hunting geeft je de details.
+
+01:08:28.380 --> 01:08:31.300
+Advanced Hunting is een queryvenster over je apparaatgebeurtenissen.
+
+01:08:31.480 --> 01:08:33.980
+Je schrijft een korte query voor de tabel met ASR-gebeurtenissen,
+
+01:08:34.820 --> 01:08:37.520
+filtert op regel en groepeert op het proces dat het actief eerde.
+
+01:08:37.660 --> 01:08:43.140
+Een paar regels en je ziet dat één regel 900 keer werd geactiveerd en 800 daarvan kwamen van één financiële applicatie.
+
+01:08:43.140 --> 01:08:45.580
+Dat is geen aanval, dat is een beslissing die op je wacht.
+
+01:08:45.780 --> 01:08:48.220
+Sla die queries op en voer ze uit aan het einde van elke ring.
+
+01:08:48.400 --> 01:08:50.940
+De eerste keer kost een uur, de tiende keer kost een minuut.
+
+01:08:51.080 --> 01:08:54.140
+Je kunt ook zoeken naar het tegengestelde signaal, blokkades die zijn gestopt.
+
+01:08:54.320 --> 01:08:59.140
+Als een dagelijkse regel ineens stilvalt na een wijziging, is de dreiging verdwenen of stopt de rapportage.
+
+01:08:59.560 --> 01:09:00.720
+Controleer welke van de twee.
+
+01:09:00.920 --> 01:09:04.880
+De vierde laag is correlatie en hier bouwen teams iets nuttigs op of verdrinken ze.
+
+01:09:05.100 --> 01:09:08.600
+Stuur je in Toon logboeken en Defender data naar een log-analytics werkruimte.
+
+01:09:08.600 --> 01:09:14.000
+In Toon kan appara ad compliance, inschrijvingen en audit gebeurtenissen exporteren via diagnostische instellingen.
+
+01:09:14.180 --> 01:09:19.480
+Zodra die naast je aanmeldingslogboeken en helpdesk data staan, kun je betere vragen stellen dan wat er kapot is.
+
+01:09:19.660 --> 01:09:22.120
+Je kunt vragen wat er precies veranderde voordat het misging.
+
+01:09:22.320 --> 01:09:24.580
+Het auditlogboek is wat mensen vaak over het hoofd zien.
+
+01:09:24.800 --> 01:09:28.620
+Elke wijziging in beleid en toewijzing wordt vastgelegd met tijdstip en de naam van de beheerder.
+
+01:09:28.860 --> 01:09:34.900
+Leg die tijdlijn over een incidentgrafiek en het verschil tussen een beleidswijziging en het ontstaan van tickets is vaak minutenwerk.
+
+01:09:34.900 --> 01:09:42.780
+Een werkmap maakt dat inzichtelijk. Eén pagina per ring, beleidswijzigingen onderaan, ticketvolumes, crashpercentages en ASR-meldingen daarboven gestapeld.
+
+01:09:42.920 --> 01:09:44.340
+Je hebt niets ingewikkelds nodig.
+
+01:09:44.560 --> 01:09:49.160
+Je hebt één overzicht nodig dat het endpointteam, het securityteam en de helpdesk op dezelfde manier kunnen lezen.
+
+01:09:49.440 --> 01:09:51.620
+Stel daarna drempelwaarden in voordat je ze nodig hebt.
+
+01:09:51.840 --> 01:09:56.520
+Bepaal dat een ticketvolume boven een bepaald veelvoud van het normale gemiddelde in een ring de uitrol pauzeert.
+
+01:09:56.720 --> 01:09:57.340
+Leg het vast.
+
+01:09:57.540 --> 01:10:00.620
+Een drempelwaarde die je tijdens een incident bedenkt, is onderhandelbaar.
+
+01:10:00.620 --> 01:10:05.300
+Een vooraf vastgelegde drempel is een regel en die regel leidt tot het onderdeel dat niemand wil oefenen.
+
+01:10:05.460 --> 01:10:10.560
+Een signaal gaat af, de ring pauzeert en iemand moet beslissen of het zojuist uitgevoerde proces moet worden teruggedraaid.
+
+01:10:10.700 --> 01:10:14.880
+Als je dat pad niet hebt getest, zal het antwoord niet snel komen en is het misschien niet eens mogelijk.
+
+01:10:15.140 --> 01:10:16.380
+Rollback and kill switches.
+
+01:10:16.700 --> 01:10:18.600
+De meeste beheerders geloven in een knop.
+
+01:10:18.680 --> 01:10:21.160
+Wijs het beleid toe en het apparaat keert terug naar hoe het was.
+
+01:10:21.420 --> 01:10:24.440
+Schoon, simpel, een antwoord van één regel voor elke slechte dag.
+
+01:10:24.600 --> 01:10:27.060
+Maar in de werkelijkheid geldt dat slechts voor een aantal instellingen.
+
+01:10:27.060 --> 01:10:28.720
+In toen beleid werkt op twee manieren.
+
+01:10:28.720 --> 01:10:30.520
+Sommige instellingen worden afgedwongen.
+
+01:10:30.660 --> 01:10:33.140
+Het apparaat behoudt de waarde alleen zolang het beleid dat aangeeft.
+
+01:10:33.340 --> 01:10:36.000
+Verwijder de toewijzing en de volgende check-in zetten terug naar de standaardwaarde.
+
+01:10:36.200 --> 01:10:37.200
+Die worden teruggedraaid.
+
+01:10:37.400 --> 01:10:41.880
+Anderen worden eenmalig weggeschreven in het register of het systeem zelf en niets in het beleid instrueert het apparaat om ze ongedaan te maken.
+
+01:10:42.100 --> 01:10:42.920
+Die blijven behouden.
+
+01:10:43.120 --> 01:10:44.120
+Het beleid verdwijnt.
+
+01:10:44.280 --> 01:10:45.360
+De instelling blijft staan.
+
+01:10:45.540 --> 01:10:47.920
+Een basislijn kan dus worden verwijderd, maar niet altijd ongedaan worden gemaakt.
+
+01:10:48.120 --> 01:10:50.320
+Je weet niet met welke soort je te maken hebt door alleen het profiel te lezen.
+
+01:10:50.520 --> 01:10:51.620
+Dat ontdekt je door te testen.
+
+01:10:51.620 --> 01:10:55.580
+Neem een pilotapparaat, pas het beleid toe, bevestig de instelling, verwijder dan de toewijzing en synchroniseer.
+
+01:10:55.680 --> 01:10:56.780
+Kijk wat erover blijft.
+
+01:10:57.000 --> 01:10:59.080
+Doe dat voor de instellingen waar je je de meeste zorgen over maakt.
+
+01:10:59.240 --> 01:11:02.400
+Behandeling van inloggegevens, firewallregels, alles wat verandert hoe een gebruiker inlogt.
+
+01:11:02.560 --> 01:11:04.700
+Sommige onderdelen vereisen een ander soort terugdraaiing.
+
+01:11:04.880 --> 01:11:07.400
+BitLocker versleutelt niet zomaar omdat je een beleid verwijderd.
+
+01:11:07.500 --> 01:11:09.660
+Een schijf blijft versleuteld en dat is maar goed ook.
+
+01:11:09.820 --> 01:11:14.440
+Maar een gewijzigde versleutelingsmethode of een opstartpingcode vereist wellicht een bewuste actie om terug te draaien.
+
+01:11:14.440 --> 01:11:18.800
+Een verlopen beleid dat van een apparaat wordt verwijderd, laat het achter met het wachtwoord waar het laatst naar is geroteerd.
+
+01:11:18.940 --> 01:11:23.920
+En een ASR-regel die op blokkeren staat, keert pas terug naar de standaard nadat het beleid is verwijderd en het apparaat is gesynchroniseerd.
+
+01:11:24.080 --> 01:11:28.820
+Dus een rollback daar vereist een volledige aanmeldcyclus om iedereen te bereiken, wat betekent dat snelheid een ondergrens heeft.
+
+01:11:28.980 --> 01:11:32.540
+Je kunt een wijziging niet sneller omgedaan maken dan apparaten er bericht over kunnen krijgen.
+
+01:11:32.740 --> 01:11:35.380
+Plan dus de rollback voor de uithol en doe dit per ring.
+
+01:11:35.620 --> 01:11:42.600
+Schrijf voor elke ring drie dingen op, wat wordt teruggedraaid en hoe, welke instellingen niet terugkeren en een script of handmatige fix nodig hebben,
+
+01:11:42.600 --> 01:11:46.900
+en hoe lang het geheel duurt, gemeten van het besluit tot het laatste apparaat dat is bijgewerkt.
+
+01:11:47.200 --> 01:11:52.820
+Als het eerlijke antwoord ongeveer een dag is, dan weet je nu dat elke wijziging die je doorvoert een dag aan blootstelling met zich meebrengt.
+
+01:11:52.960 --> 01:11:54.780
+Dat getal zou moeten bepalen hoe dapper je bent.
+
+01:11:55.040 --> 01:11:57.860
+Sommige teams gaan verder en bereiden het omgekeerde beleid alvast voor.
+
+01:11:58.020 --> 01:12:01.240
+Een tweede profiel dat al klaar staat en de oude waarden expliciet instelt.
+
+01:12:01.460 --> 01:12:05.200
+In plaats van de baseline te verwijderen en te hopen op het beste, wijs je de terugdraaien toe.
+
+01:12:05.360 --> 01:12:08.440
+Het staat niet toegewezen in de tenant, duidelijk benoemd, te wachten.
+
+01:12:08.720 --> 01:12:11.180
+Wanneer je het nodig hebt, hoef je niets onder druk te ontwerpen.
+
+01:12:11.180 --> 01:12:12.880
+Je wijst een groep toe en wacht af.
+
+01:12:13.040 --> 01:12:15.400
+Dan komt het pad dat over mensen gaat, niet over beleid.
+
+01:12:15.580 --> 01:12:16.900
+Wie mag de stekker eruit trekken?
+
+01:12:17.040 --> 01:12:19.120
+In veel organisaties is het antwoord een commissie.
+
+01:12:19.320 --> 01:12:20.760
+Security wil voet bij stuk houden.
+
+01:12:20.940 --> 01:12:22.760
+Endpoint Engineering wil vooruit repareren.
+
+01:12:22.920 --> 01:12:24.680
+De helpdeskmanager wil nu direct verlichting.
+
+01:12:24.800 --> 01:12:26.860
+En terwijl zij overleggen, blijven de tickets binnenstromen.
+
+01:12:27.020 --> 01:12:28.540
+Beslist daarom vooraf en leg het vast.
+
+01:12:28.720 --> 01:12:31.120
+Eén rol heeft de autoriteit om een ring te pauseren of terug te draaien.
+
+01:12:31.320 --> 01:12:33.080
+Misschien is het de leider van Endpoint Engineering.
+
+01:12:33.360 --> 01:12:34.740
+Misschien is het de beheerder van dienst.
+
+01:12:34.860 --> 01:12:36.880
+En de trigger is de drempelwaarde die je eerder hebt ingesteld,
+
+01:12:36.880 --> 01:12:39.860
+het ticketvolume boven de limiet of een kritieke app die plat ligt voor een bepaalde groep.
+
+01:12:39.920 --> 01:12:41.980
+En die persoon handelt eerst en rapporteert achteraf.
+
+01:12:42.160 --> 01:12:43.720
+Geen stemming, geen goedkeuringsketen.
+
+01:12:43.920 --> 01:12:44.940
+Pauzeren is goedkoop.
+
+01:12:45.180 --> 01:12:46.820
+Terugdraaien is goedkoop als je voorbereid bent.
+
+01:12:47.180 --> 01:12:49.320
+Debatteren kost het meest en een rollback is geen mislukking.
+
+01:12:49.460 --> 01:12:51.060
+Het is de controle die zijn werk doet.
+
+01:12:51.260 --> 01:12:53.240
+De ring heeft de schade beperkt tot een kleine groep.
+
+01:12:53.400 --> 01:12:56.320
+Je hebt ingegrepen en nu heb je een reden en een oplossing om verder mee te gaan.
+
+01:12:56.500 --> 01:12:58.320
+Maar soms is het signaal helemaal geen fout.
+
+01:12:58.540 --> 01:13:02.120
+Het beleid werkte precies zoals ontworpen en toch brak het iets dat moet blijven werken.
+
+01:13:02.340 --> 01:13:03.800
+Dat is geen terugdraai-probleem.
+
+01:13:03.800 --> 01:13:05.000
+Dat is een uitzondering.
+
+01:13:05.500 --> 01:13:06.880
+Uitzonderingen als ontwerpsysteem.
+
+01:13:07.020 --> 01:13:08.080
+Elke tenant heeft ze.
+
+01:13:08.260 --> 01:13:10.580
+De labmachines die niet ondertekende testtools draaien.
+
+01:13:10.720 --> 01:13:14.480
+Het engineering werkstation met een compiler die voor de vendor precies op malware lijkt.
+
+01:13:14.660 --> 01:13:19.640
+De financiële desktop die nog steeds een spreadsheet uit 2011 opent gebaseerd op macro's die niemand meer begrijpt.
+
+01:13:19.800 --> 01:13:21.620
+Je had deze apparaten niet ingepland.
+
+01:13:21.860 --> 01:13:24.200
+Ze waren er al en de baseline weet niet dat ze bestaan.
+
+01:13:24.420 --> 01:13:27.200
+Dus uitzonderingen zijn geen teken dat je beleid heeft gefaald.
+
+01:13:27.400 --> 01:13:30.240
+Ze zijn het teken dat je float niet uniform is en dat nooit is geweest.
+
+01:13:30.240 --> 01:13:33.480
+De enige vraag is of je hiervoor ontwerpt of het je laat overkomen.
+
+01:13:33.480 --> 01:13:35.320
+Dit is wat er gebeurt als je dat niet doet.
+
+01:13:35.500 --> 01:13:36.640
+Een gebruiker klaagt.
+
+01:13:36.820 --> 01:13:40.080
+Een beheerder die wil helpen, sleept het apparaat uit de beleidsgroep.
+
+01:13:40.240 --> 01:13:42.400
+Geen notitie, geen reden, geen datum.
+
+01:13:42.600 --> 01:13:46.660
+Drie maanden later draait die machine zonder versleutelingsvereisten en niemand kan zeggen waarom.
+
+01:13:47.060 --> 01:13:50.340
+Vermenigvuldig dat met 40 apparaten over twee jaar en je hebt geen baseline meer.
+
+01:13:50.520 --> 01:13:51.860
+Je hebt slechts een gerucht ervan.
+
+01:13:52.120 --> 01:13:55.560
+Dat is de stille opt-out en het is de meest voorkomende manier waarop hardening sterft.
+
+01:13:55.720 --> 01:13:58.640
+De oplossing is om de uitzondering een echt object in je tenant te maken.
+
+01:13:58.640 --> 01:14:01.180
+Geen gunst, geen eenmalig geval, maar een groep.
+
+01:14:01.320 --> 01:14:04.280
+Maak een uitzonderingsgroep voor elke controle die er een nodig heeft.
+
+01:14:04.520 --> 01:14:06.360
+Geef het een naam zodat het doel duidelijk is.
+
+01:14:06.700 --> 01:14:09.500
+Uitzondering, ASR Office Macro's, Finance Legacy.
+
+01:14:09.800 --> 01:14:12.460
+Wijs vervolgens de beleidsregels toe aan iedereen behalve die groep.
+
+01:14:12.640 --> 01:14:14.540
+Nu is het apparaat dat vrijgesteld is zichtbaar.
+
+01:14:14.740 --> 01:14:17.820
+Je kunt het vermelden, tellen en bevragen, maar een groep alleen is niet genoeg.
+
+01:14:17.960 --> 01:14:21.060
+Een groep zonder context is slechts een stillere versie van hetzelfde probleem.
+
+01:14:21.220 --> 01:14:25.200
+Dus elke uitzondering bevat vier feiten, geschreven waar de volgende beheerder ze zal vinden.
+
+01:14:25.200 --> 01:14:28.920
+Een eigenaar, een persoon die verantwoordelijk is voor dat apparaat of die workflow.
+
+01:14:29.160 --> 01:14:33.360
+Geen team, een persoon, een reden, één zin die specifiek genoeg is om te testen.
+
+01:14:33.540 --> 01:14:37.980
+Legacy Facturatie Tool vereist niet ondertekende macro's, niet zakelijke behoeften.
+
+01:14:38.120 --> 01:14:40.700
+Een scope, welke controle versoepeld is en alleen die.
+
+01:14:40.860 --> 01:14:44.480
+Een apparaat dat is vrijgesteld van de ASR Macro-regel slaat niet ook BitLocker over.
+
+01:14:44.700 --> 01:14:47.860
+En een verloopdatum, een datum waarop de uitzondering eindigt tenzij iemand deze vernieuwt.
+
+01:14:47.980 --> 01:14:49.260
+Die laatste doet het meeste werk.
+
+01:14:49.520 --> 01:14:51.580
+Zonder verloopdatum groeien uitzonderingen alleen maar.
+
+01:14:51.580 --> 01:14:55.160
+Met een verloopdatum dwingt elke uitzondering een kleine vraag op een vast schema af.
+
+01:14:55.280 --> 01:14:56.240
+Is dit nog steeds waar?
+
+01:14:56.400 --> 01:15:01.420
+Je kunt deze feiten opslaan in de groepsbeschrijving, in een trackinglijst, in SharePoint of in een ticketsysteem.
+
+01:15:01.560 --> 01:15:04.780
+Wat telt is dat het record ergens leeft buiten het geheugen van één beheerder.
+
+01:15:04.980 --> 01:15:07.340
+Een uitzondering zou nu niet moeten betekenen, geen beveiliging.
+
+01:15:07.500 --> 01:15:09.400
+Dit moet een andere vorm van beveiliging betekenen.
+
+01:15:09.580 --> 01:15:13.160
+Als de financiële computer het macro-blok niet toestaat, vraag dan wat het risico nog meer verkleint.
+
+01:15:13.340 --> 01:15:15.800
+Misschien staat het apparaat achter strengere netwerkregels.
+
+01:15:15.800 --> 01:15:20.880
+Misschien krijgt het een strakker defender-cloud-beveiligingsniveau of verliest het internettoegang, behalve voor de nodige tools.
+
+01:15:21.100 --> 01:15:24.740
+Misschien zijn macro-bestanden beperkt tot één vertrouwde map en kan er niets anders worden uitgevoerd.
+
+01:15:24.920 --> 01:15:26.480
+Dit zijn compenserende maatregelen.
+
+01:15:26.680 --> 01:15:29.960
+Ze komen niet overeen met de basislijn, maar dekken dezelfde dreiging vanaf een andere kant af.
+
+01:15:30.120 --> 01:15:33.480
+Noteer de compenserende maatregel in het uitzonderingsrecord, direct naast de reden.
+
+01:15:33.660 --> 01:15:36.380
+Een uitzondering zonder compenserende maatregel is geen besluit.
+
+01:15:36.520 --> 01:15:38.500
+Het is een gat dat je hebt afgesproken te negeren.
+
+01:15:38.500 --> 01:15:40.960
+Dan komt het onderdeel dat het hele proces eerlijk houdt.
+
+01:15:40.960 --> 01:15:45.200
+Evalueer elk kwartaal, open de lijst, loop elke uitzondering na en vraag de eigenaar drie dingen.
+
+01:15:45.400 --> 01:15:46.480
+Moet dit nog steeds bestaan?
+
+01:15:46.680 --> 01:15:49.300
+Is de applicatie hersteld, vervangen of buitengebruik gesteld?
+
+01:15:49.480 --> 01:15:51.560
+Is de compenserende maatregel nog steeds van kracht?
+
+01:15:51.720 --> 01:15:53.120
+De antwoorden zullen je verbazen.
+
+01:15:53.260 --> 01:15:56.660
+Een verouderde tool werd afgelopen voorjaar vervangen en niemand vertelde het aan security.
+
+01:15:56.880 --> 01:15:59.080
+Een lab sloot en de machines kregen een nieuwe bestemming.
+
+01:15:59.300 --> 01:16:01.860
+Sommige uitzonderingen verdwijnen zodra iemand ernaar kijkt.
+
+01:16:01.860 --> 01:16:05.680
+De uitzonderingen die blijven, worden vernieuwd met een nieuwe datum en een verse handtekening.
+
+01:16:05.680 --> 01:16:10.000
+Dat is de prijs voor het behoud ervan en het moet bewust wat kosten, want zonder deze
+
+01:16:10.000 --> 01:16:12.640
+lus groeit de uitzonderingenlijst langzaam en daarna snel.
+
+01:16:12.860 --> 01:16:16.700
+En op een dag is de groep met uitzonderingen groter dan de pilotgroep en dekt de basislijn
+
+01:16:16.700 --> 01:16:18.340
+slechts een minderheid van het wagenpark.
+
+01:16:18.520 --> 01:16:20.300
+Zo wordt een uitzondering het nieuwe normaal.
+
+01:16:20.480 --> 01:16:22.600
+Maar het systeem ontwerpen is pas het halve werk.
+
+01:16:22.800 --> 01:16:27.220
+De lastigere vraag is of het bedrijf het zal gebruiken of omzeilen door het uitzonderingsproces
+
+01:16:27.220 --> 01:16:28.860
+te beheren zonder de blokkade te worden.
+
+01:16:29.120 --> 01:16:31.880
+Denk aan de laatste keer dat je op je werk iets goedgekeurd moest krijgen.
+
+01:16:32.100 --> 01:16:35.200
+Je vulde een formulier in, het belandde in een wachtrij, iemand stelde een vraag.
+
+01:16:35.200 --> 01:16:36.040
+Jij antwoordde.
+
+01:16:36.160 --> 01:16:39.000
+Twee weken later kreeg je een ja of je gaf het op en vond een andere manier.
+
+01:16:39.240 --> 01:16:41.400
+Zo zien de meeste uitzonderingsprocessen eruit.
+
+01:16:41.540 --> 01:16:43.400
+En dat is precies waarom mensen ze omzeilen.
+
+01:16:43.600 --> 01:16:45.520
+Dus de eerste ontwerpregel is snelheid.
+
+01:16:45.700 --> 01:16:48.180
+Het aanvraagtraject moet minuten duren, geen weken.
+
+01:16:48.360 --> 01:16:52.360
+Eén formulier, vijf velden, welk apparaat of groep, welke controle, waarom, voor hoe
+
+01:16:52.360 --> 01:16:53.380
+lang en wie is de eigenaar.
+
+01:16:53.540 --> 01:16:54.700
+Dat is genoeg om te beginnen.
+
+01:16:54.880 --> 01:16:57.980
+Een kort verzoek dat vandaag wordt beantwoord is beter dan een uitgebreid verzoek dat een maand
+
+01:16:57.980 --> 01:17:00.060
+blijft liggen, want de gebruiker met een deadline wacht niet.
+
+01:17:00.240 --> 01:17:01.500
+Ze vinden hun eigen oplossing.
+
+01:17:01.500 --> 01:17:04.640
+Ze gebruiken een persoonlijke laptop, vragen een vriend om beheerdersrechten of stoppen
+
+01:17:04.640 --> 01:17:05.920
+gewoon met het gebruik van de beheerde machine.
+
+01:17:06.160 --> 01:17:07.960
+Stel een reactietijd in en hou je daaraan.
+
+01:17:08.120 --> 01:17:11.000
+Dezelfde dag voor een pilotvraag, twee dagen voor een standaardverzoek.
+
+01:17:11.200 --> 01:17:13.480
+Publiceer het aantal zodat de business weet wat ze kan verwachten.
+
+01:17:13.700 --> 01:17:15.360
+Nu het moeilijkere deel, wie beslist er?
+
+01:17:15.520 --> 01:17:18.180
+In veel bedrijven keurt IT zijn eigen uitzonderingen goed.
+
+01:17:18.520 --> 01:17:21.280
+Security zegt ja of nee en de business hoort het achteraf.
+
+01:17:21.440 --> 01:17:23.560
+Maar denk eens na wat een uitzondering echt is.
+
+01:17:23.740 --> 01:17:27.500
+Het is een risico dat iemand kiest te dragen en diegene moet er ook voor tekenen.
+
+01:17:27.500 --> 01:17:32.120
+Dus de business owner tekent het hoofd financiën voor de financiële macro-uitzondering,
+
+01:17:32.360 --> 01:17:34.800
+de engineering director voor het compiler werkstation.
+
+01:17:35.000 --> 01:17:39.360
+IT en security leveren de feiten wat de controle voorkomt, wat zonder blootgesteld wordt
+
+01:17:39.360 --> 01:17:42.060
+en welke compenserende maatregel ervoor in de plaats komt.
+
+01:17:42.300 --> 01:17:44.440
+Dan leest de eigenaar dat en zet er zijn naam onder.
+
+01:17:44.680 --> 01:17:45.900
+Dat verandert het gesprek.
+
+01:17:46.720 --> 01:17:48.700
+Plotseling wordt, kun je het gewoon uitzetten?
+
+01:17:48.920 --> 01:17:52.840
+Veranderd in, ben je bereid dit risico schriftelijk te accepteren voor 90 dagen?
+
+01:17:52.840 --> 01:17:54.480
+De meeste mensen aarzelen dan.
+
+01:17:54.700 --> 01:17:57.020
+Velen besluiten dat ze de uitzondering toch niet nodig hebben
+
+01:17:57.020 --> 01:18:00.100
+en degenen die het wel nodig hebben, hebben er een zakelijke beslissing van gemaakt.
+
+01:18:00.360 --> 01:18:02.040
+Geen stilletjes verkregen gunst van een beheerder.
+
+01:18:02.280 --> 01:18:04.840
+Meet vervolgens het systeem, want een ongeveer meet de proces verwatert.
+
+01:18:05.600 --> 01:18:07.120
+Drie getallen dekken het meeste af.
+
+01:18:07.300 --> 01:18:10.060
+Tel hoeveel actieve uitzonderingen er per controle bestaan.
+
+01:18:10.300 --> 01:18:13.620
+Leeftijd, hoe lang elk openstaat en hoeveel er over de vervaldatum heen zijn.
+
+01:18:13.820 --> 01:18:15.500
+En het percentage van het machinepark.
+
+01:18:15.760 --> 01:18:18.660
+Welk deel van de apparaten valt buiten de baseline voor elke instelling?
+
+01:18:18.940 --> 01:18:21.180
+Zet ze op één pagina en bekijk ze maandelijks.
+
+01:18:21.180 --> 01:18:25.560
+Een constant aantal van 12 waarbij elk item binnen de datum valt, is een gezond systeem.
+
+01:18:25.680 --> 01:18:28.100
+Een aantal dat elke maand stijgt, vertelt je iets.
+
+01:18:28.320 --> 01:18:32.380
+Net als een leeftijdskolom vol achterstallige items, want dat betekent dat de evaluatiecyclus is gestopt.
+
+01:18:32.520 --> 01:18:34.960
+En let op bij welke controle de uitzonderingen zich groeperen.
+
+01:18:35.160 --> 01:18:36.420
+Dit deel is het belangrijkst.
+
+01:18:36.540 --> 01:18:40.960
+Als 40 uitzonderingen allemaal naar dezelfde ASR-regel wijzen, heb je geen 40 lastige gebruikers.
+
+01:18:41.120 --> 01:18:43.500
+Je hebt één regel die niet past bij hoe de business werkt.
+
+01:18:43.700 --> 01:18:46.500
+Hetzelfde geldt voor een compliance check die de helft van het engineering team niet haalt,
+
+01:18:46.640 --> 01:18:48.940
+of een bitlocker-instelling die vastloopt op één hardware-model.
+
+01:18:48.940 --> 01:18:53.380
+Een hoog aantal uitzonderingen op één controle is feedback over het beleid, niet over de mensen die erom vragen.
+
+01:18:53.560 --> 01:18:54.580
+Behandel het dus ook zo.
+
+01:18:54.800 --> 01:18:56.780
+Wanneer er een cluster ontstaat, ga terug naar de controle.
+
+01:18:57.020 --> 01:18:58.780
+Misschien heeft de regel een nauwere rijkwijte nodig.
+
+01:18:59.000 --> 01:19:00.660
+Misschien moet de applicatie worden aangepast.
+
+01:19:00.860 --> 01:19:02.240
+Misschien moet de hardware worden vervangen.
+
+01:19:02.480 --> 01:19:05.580
+Los de oorzaak één keer op en een dozijn uitzonderingen sluit tegelijkertijd.
+
+01:19:05.800 --> 01:19:08.720
+Dat is het verschil tussen een proces dat blokkeert en een proces dat leert.
+
+01:19:08.920 --> 01:19:13.280
+Elk verzoek, elke handtekening, elke beoordeling voert informatie terug naar de basislijn,
+
+01:19:13.280 --> 01:19:17.180
+en die feedback is het onderdeel dat alles met elkaar verbindt, omdat niets hiervan eenmalig is.
+
+01:19:17.320 --> 01:19:18.780
+Het blijft allemaal binnenkomen.
+
+01:19:18.980 --> 01:19:21.420
+Het nieuwe model, dat uithart als een continuus.
+
+01:19:21.660 --> 01:19:25.400
+Dit is wat er verandert zodra je de ringen, de uitzonderingen en de monitoring hebt opgebouwd.
+
+01:19:25.520 --> 01:19:29.580
+Je stopt met uitharding te zien als iets dat je afrondt, want niets in dit systeem staat stil.
+
+01:19:29.860 --> 01:19:33.820
+Microsoft publiceert een nieuwe basislijnversie en je bestaande profiel wordt niet bijgewerkt.
+
+01:19:33.980 --> 01:19:36.720
+Het blijft liggen en veroudert totdat iemand besluit het te verplaatsen.
+
+01:19:36.880 --> 01:19:39.680
+Defender for Endpoint blijft ASR-auditgegevens verzamelen.
+
+01:19:39.680 --> 01:19:43.580
+Dus een regel die je vorige maand op audit hebt gezet, heeft nu vier weken extra bewijslast achter zich.
+
+01:19:43.780 --> 01:19:47.500
+Apparaten raken uit compliance naarmate updates vertragen en gebruikersinstellingen wijzigen.
+
+01:19:47.680 --> 01:19:49.560
+Nieuwe hardware arriveert met andere firmware.
+
+01:19:49.820 --> 01:19:52.400
+Een afdeling koopt een tool waar niemand in IT ooit van heeft gehoord.
+
+01:19:52.560 --> 01:19:53.920
+Het komt allemaal continu binnen.
+
+01:19:54.180 --> 01:19:57.380
+Niets ervan wacht op je volgende projectvenster en dat is waar het model definitief breekt.
+
+01:19:57.540 --> 01:20:00.400
+Als uitharding een evenement is, is elk van die binnenkomende zaken een onderbreking.
+
+01:20:00.580 --> 01:20:02.580
+Als het een lus is, zijn het slechts invoergegevens.
+
+01:20:02.780 --> 01:20:03.900
+Dus hoe ziet die lus eruit?
+
+01:20:04.060 --> 01:20:05.800
+Hij heeft vijf stappen en die herhalen zich.
+
+01:20:05.800 --> 01:20:10.800
+Observeren, testen in de pilot, uitbreiden via de ringen, meten en verwijderen wat je niet meer nodig hebt.
+
+01:20:11.120 --> 01:20:13.860
+Observeren betekent dat je de signalen leest voordat je iets aanpast.
+
+01:20:14.000 --> 01:20:18.740
+Een nieuwe basislijnversie, een piek in ASR-meldingen, een cluster van uitzonderingen rond één beheeroptie.
+
+01:20:18.920 --> 01:20:20.600
+Iets vertelt je dat het tijd is voor verandering.
+
+01:20:20.820 --> 01:20:25.180
+Testen in de pilot betekent dat de verandering eerst echte apparaten bereikt met gebruikers die je de waarheid vertellen.
+
+01:20:25.340 --> 01:20:27.200
+Klein, gecontroleerd en omkeerbaar.
+
+01:20:27.460 --> 01:20:32.900
+Uitbreiden betekent dat de verandering ring voor ring beweegt en elke ring pas opent wanneer aan de exit criteria is voldaan.
+
+01:20:33.120 --> 01:20:34.520
+Geen datum, maar bewijs.
+
+01:20:34.520 --> 01:20:37.060
+Meten betekent dat je kijkt naar wat er na de implementatie is gebeurd.
+
+01:20:37.200 --> 01:20:40.120
+Tickets, crash percentages, compliance cijfers, herstelgebeurtenissen.
+
+01:20:40.320 --> 01:20:43.040
+Heeft de verandering gedaan wat je bedoelde en kostte het wat je verwachtte?
+
+01:20:43.200 --> 01:20:45.760
+En verwijderen is de stap die de meeste teams nooit bereiken.
+
+01:20:46.160 --> 01:20:48.800
+Uitzonderingen die zijn verlopen, instellingen die niet meer van toepassing zijn,
+
+01:20:49.020 --> 01:20:51.920
+oude beleidsprofielen die nog steeds in de tenant staan en aan niemand zijn toegewezen,
+
+01:20:52.080 --> 01:20:53.640
+wat de volgende beheerder in verwarring brengt.
+
+01:20:53.720 --> 01:20:56.380
+Een lus die alleen maar dingen toevoegt, wordt bij elke cyclus zwaarder.
+
+01:20:56.500 --> 01:20:59.400
+Een lus die dingen verwijdert, blijft iets waar je daadwerkelijk over kunt redeneren.
+
+01:20:59.400 --> 01:21:02.120
+Dan begint de lus opnieuw omdat er alweer iets nieuws is binnengekomen.
+
+01:21:02.300 --> 01:21:03.840
+Nu heeft zo'n lus eigenaren nodig.
+
+01:21:04.080 --> 01:21:05.200
+Anders is het slechts een diagram.
+
+01:21:05.600 --> 01:21:06.980
+Security bepaalt de intentie.
+
+01:21:07.200 --> 01:21:09.320
+Zij beslissen wat de organisatie probeert te voorkomen.
+
+01:21:09.520 --> 01:21:13.000
+Diefstal van inloggegevens, dataverlies door een gestolen laptop, ransomware via een macro.
+
+01:21:13.260 --> 01:21:15.320
+Dat is een taak en het is een serieuze verantwoordelijkheid.
+
+01:21:15.460 --> 01:21:16.900
+Maar intentie is geen uitvoering.
+
+01:21:17.120 --> 01:21:18.940
+Endpoint engineering bepaalt de levering.
+
+01:21:19.160 --> 01:21:21.080
+Zij kiezen hoe een controle een apparaat bereikt,
+
+01:21:21.280 --> 01:21:24.320
+in welke volgorde, via welke ring, met welke rollback paraat.
+
+01:21:24.320 --> 01:21:27.800
+Zij beheren de beleidsobjecten, de groepen, de filters en de rapporten.
+
+01:21:27.880 --> 01:21:29.220
+De helpdesk levert het signaal.
+
+01:21:29.380 --> 01:21:30.760
+Dit wordt vaak over het hoofd gezien.
+
+01:21:30.960 --> 01:21:33.920
+De mensen aan de telefoon zien de impact eerder dan welk dashboard dan ook.
+
+01:21:34.060 --> 01:21:37.160
+Als zij geen deel uitmaken van de lus, heb je je snelste sensor afgesneden.
+
+01:21:37.380 --> 01:21:39.040
+Drie groepen, drie verschillende vragen.
+
+01:21:39.260 --> 01:21:40.280
+Wat moeten we voorkomen?
+
+01:21:40.460 --> 01:21:41.780
+Hoe leveren we het veilig uit?
+
+01:21:41.960 --> 01:21:43.580
+En wat doet het op dit moment met de mensen?
+
+01:21:43.820 --> 01:21:46.380
+Wanneer die groepen apart werken, krijg je het oude patroon.
+
+01:21:46.680 --> 01:21:48.700
+Security goot een baseline over de schutting.
+
+01:21:48.860 --> 01:21:52.300
+De helpdesk vangt de klappen op en endpoint engineering krijgt voor beide de schuld.
+
+01:21:52.300 --> 01:21:56.860
+Wanneer ze de lus delen, gaat dezelfde wijziging door alle drie de perspectieven voordat deze de brede ring bereikt.
+
+01:21:57.060 --> 01:21:57.960
+Nog één onderdeel.
+
+01:21:58.080 --> 01:21:59.640
+Hoe je hierover rapporteert naar boven.
+
+01:21:59.980 --> 01:22:02.480
+Directieleden hoeven niet te horen dat je 400 instellingen hebt uitgerold.
+
+01:22:02.660 --> 01:22:04.320
+Dat is activiteit en het zegt ze niet.
+
+01:22:04.560 --> 01:22:05.880
+Ze hebben resultaten nodig.
+
+01:22:06.140 --> 01:22:08.560
+Minder beveiligingsincidenten door zwakke plekken in eindpunten.
+
+01:22:08.720 --> 01:22:10.540
+Minder buitensluitingen door compliance-wijzigingen.
+
+01:22:10.780 --> 01:22:13.800
+Sneller herstel bij verlies van een apparaat of wanneer een bitlookersleutel nodig is.
+
+01:22:13.900 --> 01:22:16.360
+Een steeds kortere lijst met uitzonderingen waar namen aan verbonden zijn.
+
+01:22:16.540 --> 01:22:18.100
+Die cijfers doen ook nog iets anders.
+
+01:22:18.100 --> 01:22:21.080
+Ze laten zien dat beveiliging en productiviteit geen tegenpolen zijn.
+
+01:22:21.240 --> 01:22:25.140
+Een dalend aantal buitensluitingen bij een stijgende dekking is het bewijs dat het uitrolmodel werkt.
+
+01:22:25.320 --> 01:22:26.300
+Dus dat is de structuur.
+
+01:22:26.640 --> 01:22:29.140
+Observeren, testen, uitbreiden, meten, beëindigen.
+
+01:22:29.380 --> 01:22:32.840
+Drie eigenaren, één lus en cijfers die betekenis hebben voor de mensen die het financieren.
+
+01:22:33.020 --> 01:22:34.740
+Maar een lus is alleen zinvol als hij start.
+
+01:22:34.980 --> 01:22:36.820
+En starten is een ander probleem dan begrijpen.
+
+01:22:37.000 --> 01:22:38.820
+Dus hoe ziet de eerste maand er eigenlijk uit?
+
+01:22:39.020 --> 01:22:40.620
+Een praktische eerste 30 dagen.
+
+01:22:40.960 --> 01:22:43.000
+Begin met een week kijken, niet veranderen.
+
+01:22:43.180 --> 01:22:44.620
+Week 1 is inventarisatie.
+
+01:22:44.800 --> 01:22:45.500
+Twee lijsten.
+
+01:22:45.780 --> 01:22:47.420
+Beiden zullen erger zijn dan je verwacht.
+
+01:22:47.420 --> 01:22:49.440
+De eerste lijst is beleidsconflicten.
+
+01:22:49.560 --> 01:22:56.820
+Open elk profiel dat is toegewezen aan Windows-apparaten, baselines, instellingscatalogusbeleid, endpoint securitybeleid, oude configuratieprofielen.
+
+01:22:57.060 --> 01:22:59.080
+Controleer daarna de conflict- en foutweergave.
+
+01:22:59.280 --> 01:23:02.500
+Alles wat een conflict vertoont, wordt genoteerd met de namen van beide beleidsregels.
+
+01:23:02.720 --> 01:23:07.100
+Voeg je rapport over groepsbeleidsanalyses daarnaast en markeer de instellingen die je verwijderd in plaats van migreert.
+
+01:23:07.280 --> 01:23:10.600
+Vrijdag zou je moeten weten welk beleid wint voor elke instelling die voor jou van belang is.
+
+01:23:10.760 --> 01:23:12.580
+De tweede lijst is hardwaregereedheid.
+
+01:23:12.580 --> 01:23:16.800
+Haal elk apparaat op met model, firmware-versie, TPM-versie en Secureboat-status.
+
+01:23:16.800 --> 01:23:19.360
+Markeer de machine zonder TPM of met een oude versie.
+
+01:23:19.560 --> 01:23:20.860
+Dat zijn je bitlocker-problemen.
+
+01:23:21.020 --> 01:23:22.260
+Dat zijn je compliance-fouten.
+
+01:23:22.400 --> 01:23:23.960
+En je hebt nog geen enkele regel geschreven.
+
+01:23:24.120 --> 01:23:26.220
+Het is veel goedkoper om dat nu te leren dan tijdens een uithoering.
+
+01:23:26.400 --> 01:23:28.180
+In de tweede week begint het verzamelen van bewijslast.
+
+01:23:28.400 --> 01:23:30.420
+Zet de ASR-regels in de auditmodus voor de pilotgroep.
+
+01:23:30.520 --> 01:23:31.720
+Niet blokkeren, alleen audit-en.
+
+01:23:31.920 --> 01:23:32.900
+Laat ze daarna hun werk doen.
+
+01:23:33.140 --> 01:23:33.820
+Blijf er vanaf.
+
+01:23:34.000 --> 01:23:36.140
+Controleer in dezelfde week de bitlocker-herstelsleutels.
+
+01:23:36.340 --> 01:23:39.300
+Kies een aantal pilot-apparaten en bevestig dat elke sleutel in entra-ID staat.
+
+01:23:39.300 --> 01:23:40.720
+Doe daarna de volledige oefening.
+
+01:23:40.940 --> 01:23:43.980
+Laat een servicedesk-medewerker erin opzoeken, de gebruiker verifiëren en de sleutel voorlezen.
+
+01:23:44.140 --> 01:23:46.180
+Je test hiermee het proces net zo goed als de opslag.
+
+01:23:46.340 --> 01:23:49.660
+Een sleutel die wel bestaat, maar niet binnen twee minuten gevonden kan worden, is nutteloos.
+
+01:23:49.860 --> 01:23:51.480
+Week drie brengt twee nieuwe onderdelen.
+
+01:23:51.740 --> 01:23:53.240
+Start een labs-pilot in een kleine groep.
+
+01:23:53.440 --> 01:23:57.840
+Bevestig dat wachtwoorden hoe leren, dat de juiste rol ze kan lezen en dat de lezing in het auditlogboek verschijnt.
+
+01:23:58.060 --> 01:24:03.460
+Bouw daarna je compliance-beleid, wijs dit toe aan de pilot en koppel het aan voor waardelijke toegang in de rapportage-modus.
+
+01:24:03.600 --> 01:24:07.080
+Niets blokkeert je om te zien wat er gebeurd zou zijn en wie je bent vergeten.
+
+01:24:07.080 --> 01:24:10.260
+Schrijf in week drie ook de tekst voor de meldingen.
+
+01:24:10.460 --> 01:24:11.680
+Vier eenvoudige zinnen.
+
+01:24:11.940 --> 01:24:15.520
+Noem het probleem, geef de oplossing, noem de deadline, voeg een contact toe.
+
+01:24:15.680 --> 01:24:19.820
+Het is weinig werk, maar het bepaalt of gebruikers hun apparaten zelf repareren of jou bellen.
+
+01:24:19.980 --> 01:24:25.100
+Week vier is de eerste echte uitbreiding, maar definieer eerst de exit-criteria op papier voordat je de volgende ring opent.
+
+01:24:25.300 --> 01:24:27.900
+Levering boven 95% tickets op normaal niveau.
+
+01:24:28.100 --> 01:24:29.600
+Elke ASR had het hit beoordeeld.
+
+01:24:29.600 --> 01:24:30.540
+Geen pieken in herstel.
+
+01:24:30.660 --> 01:24:32.120
+Eén aangewezen persoon geeft goedkeuring.
+
+01:24:32.280 --> 01:24:35.120
+Toets de cijfers daarna aan die lijst en ga pas verder als ze voldoen.
+
+01:24:35.120 --> 01:24:37.180
+Sta bij één ding stil voordat je begint.
+
+01:24:37.380 --> 01:24:41.160
+Schrijf het rollback, plan voor de ring waar je aan begint en benoem de persoon die aan de noodrem kan trekken.
+
+01:24:41.320 --> 01:24:44.260
+Als je die twee vragen niet kunt beantwoorden, ben je nog niet klaar voor week vier.
+
+01:24:44.440 --> 01:24:45.900
+Je bent klaar voor een langere week drie.
+
+01:24:46.120 --> 01:24:47.040
+Dat is de hele maand.
+
+01:24:47.560 --> 01:24:49.520
+Inventarisatie, bewijslast, proef, uitbreiding.
+
+01:24:49.700 --> 01:24:52.460
+Er is geen grote aankondiging nodig en geen weekendwerk vereist.
+
+01:24:52.660 --> 01:24:55.220
+Na 30 dagen heb je nog geen volledig beveiligd machinepark.
+
+01:24:55.340 --> 01:24:56.540
+Je hebt iets wat nuttiger is.
+
+01:24:56.720 --> 01:24:59.440
+Een cyclus die wordt ondersteund door data bij elke stap.
+
+01:24:59.440 --> 01:25:00.900
+Conclusie
+
+01:25:00.900 --> 01:25:03.020
+Beveiliging die gebruikers niet opmerken.
+
+01:25:03.540 --> 01:25:06.840
+Hardeningsprocessen slagen wanneer de levering gefaseerd, geobserveerd en omkeerbaar is.
+
+01:25:07.020 --> 01:25:08.800
+De instellingen waren nooit het lastige deel.
+
+01:25:09.040 --> 01:25:11.040
+Microsoft heeft het meeste al voor je geschreven.
+
+01:25:11.260 --> 01:25:14.920
+Wat de uitkomst bepaalt, is hoe ze mensen bereiken en of je kunt zien wat er daarna gebeurt.
+
+01:25:15.060 --> 01:25:18.380
+Want het strengste beleid in je tenant is waardeloos als het op vrijdag wordt teruggedraaid.
+
+01:25:18.540 --> 01:25:21.320
+Als dit je manier van denken heeft veranderd, laat dan een beoordeling achter.
+
+01:25:21.320 --> 01:25:28.480
+Het helpt meer endpointbeheerders om deze aflevering te vinden, dus maak verbinding met mij, Mirko Peters, op LinkedIn en stuur het onderwerp in dat je de volgende keer wilt zien.
