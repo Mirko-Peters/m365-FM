@@ -104,7 +104,7 @@ async function checkBuild(env, url) {
 // Umgesetzt 24.11.2026 (src=r2direct, R2_ONLY_PAGE): ohne gueltige Kennung (cold, oder "nicht bereit" waehrend des Spiegelns) holt der Worker solche
 // Seiten gleich ueber r2Page (Schluessel /__r2c<pfad>, den Schritt 1 von tools/purge_changed.py nach dem Deploy leert - nie /__r2f und nie eine
 // erfundene Bau-Kennung). Fehlt die Seite im Bucket, geht es wie bisher ueber GitHub Pages. Messung: je Seitenaufruf dieser Pfade eine JSON-Zeile
-// im Log (logR2Page, Workers Logs in sitewrk/wrangler.toml).
+// im Log (logPage, Workers Logs in sitewrk/wrangler.toml; seit 8.12.2026 fuer alle Seiten).
 // READY_TTL NICHT einfach verlaengern: nach einem Deploy gaelte die alte Kennung weiter, und r2First laese unter /__r2c/@<alter Bau>/ bis zu 4 h alte Seiten.
 const READY_KEY = "/__r2c/~ready", READY_WAIT = 50;
 async function sharedReady(url, wait = READY_WAIT) {
@@ -284,21 +284,25 @@ function feedGone(request, p) {
 }
 
 // Je Isolate 5 Minuten gemerkt: die Tabelle hat ~10.000 Eintraege, vorher wurde sie bei jeder alten Adresse neu gelesen und geparst
+// meas (optional, Messung): rmap = Dauer in ms (Abruf und Parsen, summiert ueber die Aufrufe dieser Anfrage), rmapSrc = mem (Isolat), fetch, err (HTTP-Fehler).
+// Nur gemessen, das Verhalten (kein Zeitlimit, Fehler wie bisher) bleibt.
 let RMAP = { t: -1e15, v: null };
-async function redirectMap() {
-  if (RMAP.v && Date.now() - RMAP.t < 300000) return RMAP.v;
+async function redirectMap(meas) {
+  if (RMAP.v && Date.now() - RMAP.t < 300000) { if (meas) { meas.rmap = meas.rmap || 0; meas.rmapSrc = meas.rmapSrc || "mem"; } return RMAP.v; }
+  const t0 = Date.now();
   const r = await fetch("https://www.m365.fm/show/redirects.json", { cf: { cacheTtl: 3600, cacheEverything: true } });
   const v = r.ok ? await r.json().catch(() => ({})) : {};
   if (r.ok) RMAP = { t: Date.now(), v };
+  if (meas) { meas.rmap = (meas.rmap || 0) + (Date.now() - t0); meas.rmapSrc = r.ok ? "fetch" : "err"; }
   return v;
 }
 // T8: nur Pfade, die alte Podpage-Adressen sein koennen, fragen die Weiterleitungstabelle ab (keine Dateien, keine Assets);
 // unter /show nur die frueheren Blog-Adressen /show/blog/... (dort liegen sonst nur Meta-Refresh-Seiten).
 const MAPPABLE = (p) => p !== "/" && !/\.[a-z0-9]{2,5}$/i.test(p) && !/^\/(assets|og|covers|fonts|\.well-known)(\/|$)/i.test(p)
   && (!/^\/shows?(\/|$)/.test(p) || p === "/show/blog" || p.startsWith("/show/blog/"));   // nur /show und /shows selbst ausnehmen, nicht Slugs wie /showback-…
-async function legacyTarget(p0) {
+async function legacyTarget(p0, meas) {
   if (!MAPPABLE(p0)) return "";
-  const map = await redirectMap();
+  const map = await redirectMap(meas);
   if (map[p0] || map[p0.toLowerCase()]) return map[p0] || map[p0.toLowerCase()];
   const m = /^\/m365-fm-podcast\/([a-z0-9-]+)$/.exec(p0);   // T8: Podpage-Folgenadressen unter dem Shownamen
   if (m) return "/show/episodes/" + m[1] + "/";
@@ -462,14 +466,29 @@ async function searchIndex(request, env, ctx, url, p) {
   ctx.waitUntil(caches.default.put(sk, new Response(buf.slice(0), { headers: { "content-type": sh["content-type"], "cache-control": "public, max-age=600" } })).catch(() => {}));
   return new Response(request.method === "HEAD" ? null : buf, { headers: { ...sh, "x-m365-cache": "MISS" } });
 }
-// Messung (Workers Logs): eine JSON-Zeile je Seitenaufruf einer R2-only-Seite - Weg (src), Herkunft der Bau-Kennung (ready), Kanten-Cache des
-// R2-Wegs (cache = x-m365-cache), Dauern in ms, Rechenzentrum und Land. Keine Query, keine IP, kein User-Agent; kein zusaetzlicher Abruf.
-function logR2Page(request, p, src, ready, res, r2, origin) {
+// Messung (Workers Logs, Freigabe Mirko 8.12.2026 fuer alle Seiten): eine JSON-Zeile je Seitenantwort des Hauptwegs (src = r2, r2direct, r2fallback,
+// pages; auch 404 von GitHub Pages) - m = "r2page" fuer R2-only-Seiten (R2_ONLY_PAGE, Format wie seit 24.11.2026), sonst "page". Felder: Weg (src),
+// Herkunft der Bau-Kennung (ready), Status (st), Kanten-Cache des R2-Wegs (cache = x-m365-cache HIT/MISS), cf-cache-status (edge), Dauern in ms:
+// r2 (Bucket bzw. Kanten-Cache), origin (GitHub Pages), rdy (Bau-Kennung ermitteln), rmap (show/redirects.json, null = nicht gebraucht), rmapsrc
+// (mem/fetch/err), w (Gesamtzeit im Worker bis zu den Kopfzeilen); Rechenzentrum (colo) und Land (country). Keine Query, keine IP, kein User-Agent,
+// kein zusaetzlicher Abruf. Dazu Server-Timing "rmap;dur=…" (wenn gebraucht) und "w;dur=…" auf denselben Antworten.
+function logPage(request, m, res, w) {
   try {
     const cf = request.cf || {};
-    console.log(JSON.stringify({ m: "r2page", p, src, ready, st: res.status, cache: res.headers.get("x-m365-cache") || "", edge: res.headers.get("cf-cache-status") || "",
-      r2: r2 ?? null, origin: origin ?? null, colo: cf.colo || "", country: cf.country || "" }));
+    console.log(JSON.stringify({ m: m.r2only ? "r2page" : "page", p: m.p, src: m.src, ready: m.ready, st: res.status, cache: res.headers.get("x-m365-cache") || "",
+      edge: res.headers.get("cf-cache-status") || "", r2: m.r2 ?? null, origin: m.origin ?? null, rdy: m.rdy ?? null, rmap: m.rmap ?? null,
+      rmapsrc: m.rmapSrc || "", w, colo: cf.colo || "", country: cf.country || "" }));
   } catch { /* Messung darf nie eine Antwort verhindern */ }
+}
+// Seitenantwort fertig (nach withPreload/withSpeculation): Server-Timing ergaenzen und Messzeile schreiben. Nur Seiten mit Weg (m.src).
+function finishPage(request, m, res, w) {
+  if (!m || !m.page || !m.src || !res) return res;
+  try {
+    const st = (m.rmap != null ? [`rmap;dur=${m.rmap};desc="${m.rmapSrc || ""}"`] : []).concat(`w;dur=${w}`).join(", ");
+    res.headers.append("server-timing", st);
+  } catch { /* unveraenderliche Kopfzeilen: ohne Ergaenzung weiter */ }
+  logPage(request, m, res, w);
+  return res;
 }
 const INVITE = /^\/einladung\/([a-z0-9][a-z0-9-]{1,38})\/?$/;   // Profilkuerzel wie im Community-Worker (worker/src/inviter.js)
 // Eigene Seite eines Events, Profils oder einer Firma (site_events.py, site_members.py): entsteht erst mit dem naechsten Seitenbau. Listen zeigen nur
@@ -477,19 +496,19 @@ const INVITE = /^\/einladung\/([a-z0-9][a-z0-9-]{1,38})\/?$/;   // Profilkuerzel
 export const EVENT_PAGE = /^(\/[a-z]{2})?\/community\/events\/([a-z0-9][a-z0-9-]{2,39})\/?$/;
 export const PROFILE_PAGE = /^(\/[a-z]{2})?\/community\/(u|c)\/([a-z0-9][a-z0-9-]{1,38})\/?$/;   // nur die Profilseite selbst (Unterseiten wie /blog/ nicht)
 // Reine Adressregeln (ohne Ursprung) - ein Schritt: Ziel oder "". site_links.py rule_target() ist der Nachbau.
-async function ruleStep(p, migrated) {
+async function ruleStep(p, migrated, meas) {
   const p0 = p.replace(/\/+$/, "") || "/";
-  if (migrated) { const to = await legacyTarget(p0); if (to) return to; }
+  if (migrated) { const to = await legacyTarget(p0, meas); if (to) return to; }
   const mp = MIRKO.exec(p); if (mp) return (mp[1] || "") + "/community/u/mirko-p" + (mp[2] || "/");   // alter Name des Blog-Profils
   if (GONE_LANG.test(p)) return "/";   // diese Sprachen gibt es nicht mehr (Punjabi, Hindi, Malayalam, Tamil, Telugu)
   const me = EN_PREFIX.exec(p); if (me) return me[1] || "/";   // Englisch liegt ohne Sprachpfad unter "/" (/en/ gab es nie)
   return "";
 }
 // Alle Regeln hintereinander bis zum Endziel (A -> C statt A -> B -> C); "" = keine Weiterleitung. Schleife: letzter Stand vor der Wiederholung.
-export async function finalTarget(p, migrated) {
+export async function finalTarget(p, migrated, meas) {   // meas: optionale Messung (s. redirectMap)
   let cur = p, n = 0; const seen = new Set([p]);
   while (n < 6) {
-    const nx = await ruleStep(cur, migrated);
+    const nx = await ruleStep(cur, migrated, meas);
     if (!nx || seen.has(nx)) break;
     seen.add(nx); cur = nx; n++;
   }
@@ -823,12 +842,14 @@ export async function withPreload(request, env, res) {
 
 const worker = {
   async fetch(request, env, ctx) {
-    return withSpeculation(request, env, await withPreload(request, env, await site.fetch(request, env, ctx)));
+    const t0 = Date.now(), meas = {};   // Messung dieser Anfrage (site.fetch fuellt sie, s. logPage)
+    const res = withSpeculation(request, env, await withPreload(request, env, await site.fetch(request, env, ctx, meas)));
+    return finishPage(request, meas, res, Date.now() - t0);
   },
 };
 // Auslieferung ohne den Vorabruf-Header (partnerRequest ruft sie direkt auf: partner.m365.fm bekommt ihn nie)
 const site = {
-  async fetch(request, env, ctx) {
+  async fetch(request, env, ctx, meas = {}) {   // meas: Messung (nur von worker.fetch ausgewertet; partnerRequest uebergibt keine)
     const url = new URL(request.url);
     if (isStaging(env)) return stagingFetch(request, env);   // Testumgebung: eigener, abgeschlossener Pfad (oben); Live-Verhalten unveraendert
     const fh = foreignHost(env, request, url);   // BYOD: Fremd-Domain eines Mitglieds (nur mit Schalter)
@@ -859,8 +880,8 @@ const site = {
     const migrated = env.MIGRATED === "1";
     const oldHost = migrated && (url.hostname === "dub.m365.fm" || url.hostname === "m365.fm");
     {
-      let to = await finalTarget(url.pathname, migrated);
-      if (oldHost && !to && /^(\/[a-z]{2})?\/show\/episodes\/[a-z0-9-]+\/?$/.test(url.pathname)) to = (await redirectMap())[url.pathname.replace(/\/+$/, "")] || "";   // T12: umbenannte Folge auch vom alten Host in einem Schritt
+      let to = await finalTarget(url.pathname, migrated, meas);
+      if (oldHost && !to && /^(\/[a-z]{2})?\/show\/episodes\/[a-z0-9-]+\/?$/.test(url.pathname)) to = (await redirectMap(meas))[url.pathname.replace(/\/+$/, "")] || "";   // T12: umbenannte Folge auch vom alten Host in einem Schritt
       if (oldHost) return redirect(request, "https://www.m365.fm", to || url.pathname, url.search);
       if (url.protocol === "http:" && /(^|\.)m365\.fm$/.test(url.hostname)) return redirect(request, "https://" + url.hostname, to || url.pathname, url.search);
       if (to) return redirect(request, url.origin, to, url.search);
@@ -880,24 +901,25 @@ const site = {
     let ready = "off", r2miss = false, r2tried = false;   // r2miss: R2 zuerst mit gueltiger Bau-Kennung fand das Objekt nicht; r2tried: R2-only-Seite schon direkt gefragt -> die R2-Rueckfaelle nach dem 404 lesen es nicht noch einmal
     const r2only = page && R2_ONLY_PAGE.test(p);   // nur im Bucket (s. R2_ONLY_PAGE): im kalten Zustand gleich aus R2, Messzeile im Log
     const r2file = !page && r2OnlyFile(p);   // Datei nur im Bucket (s. r2OnlyFile): im kalten Zustand gleich aus R2
+    meas.page = page; meas.r2only = r2only; meas.p = p;   // Messung (logPage): src/ready/Dauern werden unten am jeweiligen Weg gesetzt
     if (env.R2_PRIMARY === "1" && env.PAGES && !isImg && (request.method === "GET" || request.method === "HEAD") && !p.startsWith("/search/") && p !== "/r2-build.txt" && (page || !request.headers.has("range"))) {
       let dp = p; try { dp = decodeURIComponent(p); } catch { /* ungueltige Kodierung: wie angefragt */ }   // Schluessel im Bucket sind UTF-8 (z. B. /ru/tag/облако/)
       const key = r2Key(dp);
       if (key) {
-        const rd = await r2Ready(env, url, ctx);
-        ready = rd.src;
+        const tr = Date.now(), rd = await r2Ready(env, url, ctx);
+        ready = rd.src; meas.rdy = Date.now() - tr;
         if (rd.v) {
           const t0 = Date.now(), st = {}, r2 = await r2First(rq, env, ctx, url, p, key, rd.v, st);
           const d = Date.now() - t0;
           const zc = st.zc ? `, zc;desc="${st.zc}"` : "";   // Zonen-Cache (R2_ZONE_CACHE): cf-cache-status bzw. Grund des Rueckfalls
-          if (r2) { r2.headers.set("server-timing", `src;desc="r2", ready;desc="${ready}", r2;dur=${d}${zc}`); if (r2only) logR2Page(request, p, "r2", ready, r2, d); return r2; }
+          if (r2) { r2.headers.set("server-timing", `src;desc="r2", ready;desc="${ready}", r2;dur=${d}${zc}`); Object.assign(meas, { src: "r2", ready, r2: d }); return r2; }
           r2miss = !!st.miss;   // der Bucket enthaelt genau den Bau von GitHub Pages: was dort fehlt, fehlt ueberall
         } else if (r2only) {
           // Keine gueltige Kennung (cold oder "nicht bereit"): R2-only-Seite gleich aus dem Bucket statt GitHub Pages (404) -> R2-Rueckfall.
           // r2Page mit dem Schluessel /__r2c<pfad> wie der Rueckfall (geleert in Schritt 1 nach dem Deploy), nie /__r2f. null: weiter wie bisher.
           const t0 = Date.now(), r2 = await r2Page(rq, env, ctx, url, p), d = Date.now() - t0;
           r2tried = true;
-          if (r2) { r2.headers.set("server-timing", `src;desc="r2direct", ready;desc="${ready}", r2;dur=${d}`); logR2Page(request, p, "r2direct", ready, r2, d); return r2; }
+          if (r2) { r2.headers.set("server-timing", `src;desc="r2direct", ready;desc="${ready}", r2;dur=${d}`); Object.assign(meas, { src: "r2direct", ready, r2: d }); return r2; }
         } else if (r2file) {
           // Ebenso Dateien nur im Bucket (Sitemaps ausser en/de, Exporte, Transkripte): gleich r2File (dieselbe gone/src-Pruefung wie der Rueckfall);
           // null -> GitHub Pages wie bisher, ohne den Bucket nach dem 404 noch einmal zu lesen
@@ -928,8 +950,8 @@ const site = {
     }
     // Seiten aus dem R2-Bucket (Paket 20): uebersetzte Seiten (Blog-Sprachfassungen, Sprachfassungen der Folgen) liegen unter pages/<pfad>/index.html im Bucket statt in GitHub Pages - gleiche Adressen, indexierbar
     if (res.status === 404 && env.MIGRATED === "1" && /^(\/[a-z]{2})?\/show\/episodes\/[a-z0-9-]+\/?$/.test(p)) {   // T12: umbenannte Folge (show/redirects.json), vor dem R2-Rueckfall mit der alten Seite
-      const to = (await redirectMap())[p.replace(/\/+$/, "")];
-      if (to) return redirect(request, url.origin, (await finalTarget(to, migrated)) || to, url.search);
+      const to = (await redirectMap(meas))[p.replace(/\/+$/, "")];
+      if (to) return redirect(request, url.origin, (await finalTarget(to, migrated, meas)) || to, url.search);
     }
     // Sitemap, Datenexport oder Transkript aus dem R2-Bucket (pages/<datei>, s. r2File) - nicht, wenn R2 zuerst das Objekt mit gueltiger Kennung schon
     // vermisst hat oder es im kalten Zustand schon direkt gefragt wurde (r2tried)
@@ -950,11 +972,11 @@ const site = {
     if (res.status === 404 && env.PAGES && !IMG.test(p) && isHtmlPath(p) && (request.method === "GET" || request.method === "HEAD")) {
       const t1 = Date.now(), r2 = r2miss || r2tried ? null : await r2Page(rq, env, ctx, url, p), d = Date.now() - t1;
       if (r2 && page) r2.headers.set("server-timing", `src;desc="r2fallback", ready;desc="${ready}", origin;dur=${tOrigin}, r2;dur=${d}`);
-      if (r2 && r2only) logR2Page(request, p, "r2fallback", ready, r2, d, tOrigin);
+      if (r2 && page) Object.assign(meas, { src: "r2fallback", ready, r2: d, origin: tOrigin });
       if (r2 && !p.endsWith("/") && !/\.[a-z0-9]{1,8}$/i.test(p)) return new Response(null, { status: 301, headers: { ...SEC, location: url.origin + p + "/" + url.search, "cache-control": "public, max-age=600" } });   // wie GitHub Pages: Verzeichnis ohne "/" -> 301 auf "/"
       if (r2) return r2;
       const m = LANG_EP.exec(p);   // noch nicht hochgeladen: englisches Original statt 404 - umbenannt gleich auf den neuen Slug (ein Schritt)
-      if (m) return Response.redirect(url.origin + ((migrated && (await redirectMap())["/show/episodes/" + m[2]]) || "/show/episodes/" + m[2] + "/") + url.search, 301);
+      if (m) return Response.redirect(url.origin + ((migrated && (await redirectMap(meas))["/show/episodes/" + m[2]]) || "/show/episodes/" + m[2] + "/") + url.search, 301);
     }
     if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) {   // nach dem R2-Rueckfall: eine Sprachfassung im Bucket gilt
       const pm = LIVE_PROFILE_PAGE.exec(p);   // Profil eines neuen Mitglieds vor dem naechsten Seitenbau (s. profileLive); sonst die 302 unten
@@ -969,7 +991,7 @@ const site = {
     finishHeaders(h, p, res.status);
     if (page) h.append("server-timing", `src;desc="pages", ready;desc="${ready}", origin;dur=${tOrigin}`);
     const out = new Response(request.method === "HEAD" ? null : res.body, { status: res.status, statusText: res.statusText, headers: h });
-    if (r2only) logR2Page(request, p, "pages", ready, out, null, tOrigin);
+    if (page) Object.assign(meas, { src: "pages", ready, origin: tOrigin });
     return out;
   },
 };
