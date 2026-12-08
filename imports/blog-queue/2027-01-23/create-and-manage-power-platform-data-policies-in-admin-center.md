@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-23
 topics: [power-platform-admin-center, power-platform]
+video: ovdnnVjclQw
+video_title: "Is Your Microsoft Copilot Leaking Data? Fix It Now!"
+video_date: 2026-10-26
 keypoints:
   - "Data policies define which connectors can share business data in Power Apps and Power Automate. Connectors sit in Business, Non-business or Blocked, and only one group at a time."
   - "Tenant-level policies need the Power Platform Administrator role. Environment-level policies need Environment Admin, or System Administrator if the environment has a Dataverse database."

@@ -1,0 +1,154 @@
+{
+ "en": {
+  "html": "<p>Somewhere in your Microsoft 365 tenant, a Power Platform environment is quietly filling up with apps and flows nobody planned. Microsoft creates this environment automatically for every tenant, and every licensed user can build in it from day one. That is exactly why the Power Platform Admin Center exists.</p>\n<p>This guide explains what the portal is, who gets access, what you actually do there, and how it fits alongside the Microsoft 365 admin center and the Azure portal. You don't need to be an IT administrator to follow along, because everything rests on a handful of simple ideas.</p>\n\n<h2>What the Power Platform Admin Center Is</h2>\n<p>The Power Platform Admin Center is a website that manages the Power Platform part of Microsoft 365. It brings environments, security, Copilot, monitoring, deployments, licensing and support together in one place. You can reach it through its own web address, through the Microsoft 365 admin center, or through the gear icon in the portal where users build their apps. It also gives access to some Dynamics 365 apps, which belong to Microsoft's family of business software.</p>\n<p>The real work happens in the navigation on the left, which is organized into eight areas:</p>\n<ul>\n<li><strong>Action:</strong> recommendations that make your setup safer and more stable</li>\n<li><strong>Environments:</strong> your environments and tenant settings</li>\n<li><strong>Security, Copilot, Monitoring, Deployment, Licensing and Support:</strong> each with one clear job</li>\n</ul>\n<p>The promise is simple: everything your company builds on the Power Platform can be seen in a single window. None of it makes sense, however, until you understand one word: environment.</p>\n\n<h2>Power Platform Environments Explained</h2>\n<p>An environment is a container. Microsoft's own documentation describes it as a space to store, manage and share your organization's business data, apps, chatbots and flows. You could create one environment for testing and another for real operations, each keeping its own data. An app built in the test environment can only touch test data, so a half-finished idea never comes into contact with live numbers.</p>\n<p>Every environment is created under a Microsoft Entra tenant, the identity layer that holds your company's user accounts. Only people inside the tenant can access it, and each environment is tied to a geographic region, so an app sends its traffic to data centers in that region.</p>\n\n<h3>Dataverse in a Nutshell</h3>\n<p>Dataverse is the shared data foundation for many Power Platform apps. Each environment can contain zero or one of these databases. If you build a flow that needs a table of customer records, that table normally lives in Dataverse.</p>\n\n<h3>Environment Types</h3>\n<p>The type of an environment tells you what it is meant for:</p>\n<ul>\n<li><strong>Production:</strong> handles real work you depend on</li>\n<li><strong>Default:</strong> intended for experimentation and simple app testing</li>\n<li><strong>Sandbox:</strong> for development and testing, with features such as copy and reset</li>\n<li><strong>Trial:</strong> runs for 30 days</li>\n<li><strong>Developer:</strong> belongs to a single owner</li>\n</ul>\n\n<h3>The Default Environment</h3>\n<p>Here is the part that surprises beginners. Every tenant already has a default environment. Microsoft creates it automatically, and you cannot delete it. Everyone shares it, and it comes with a small starter amount of storage rather than a large pool. There are no backup guarantees, which is why Microsoft recommends not running production workloads there. At the same time, every licensed user gets maker access by default, so apps and flows can appear without anyone having decided to build a platform. This single environment explains most of the surprises people run into later.</p>\n\n<h2>Who Has Access: Admin Roles Matter More Than Licenses</h2>\n<p>Access to the admin center does not come from a Power Apps or Power Automate license. It comes from an administrator role in Microsoft 365, which relies on the same identity system that manages your work accounts. Three roles matter most:</p>\n<ul>\n<li><strong>Global administrator:</strong> can do anything in the Microsoft cloud, which is why many companies lock this role away for day-to-day Power Platform work</li>\n<li><strong>Power Platform administrator:</strong> the specialized role that can manage environments, data policies, analytics and support tickets</li>\n<li><strong>Dynamics 365 administrator:</strong> covers environments that contain Dynamics 365 itself</li>\n</ul>\n<p>A practical rule for newcomers: reach for the Power Platform administrator role when the task concerns the Power Platform, and keep the global administrator role for the rare moments it is truly needed. This is the principle of least privilege, and it makes the difference between a small mistake and a very large one.</p>\n\n<h3>Role Quirks Worth Knowing</h3>\n<p>Administrator roles must be assigned to a person directly, because inheritance through a security group is not fully supported. A Power Platform administrator keeps management access even without membership in an environment's security group, while a Dynamics 365 administrator can be locked out of an environment if they are not part of the security group in use.</p>\n<p>The role also has a clear boundary. A Power Platform administrator cannot create users, assign licenses or change settings for services such as Exchange and SharePoint, because those tasks belong to Microsoft 365. The portal is powerful within its own layer, but its authority ends there.</p>\n\n<h3>Roles Inside an Environment</h3>\n<p>Within a single environment, two roles do the daily work. An environment admin manages the environment and sets data policies that control what it can access. An environment maker creates apps, connections and flows. Picture a small team: one person builds a flow that tracks open invoices, which makes them a maker. Another person decides which systems that flow may reach, which makes them an environment admin.</p>\n\n<h2>The Tasks You Perform in the Portal</h2>\n<p>The easiest way to learn the admin center is to think in tasks rather than screens. There are roughly eight, and each answers a question a real team faces.</p>\n<h3>Environments</h3>\n<p>This is the task you will perform most often. Here you create, rename, back up, copy, reset a sandbox or delete an environment you no longer need. An environment history also gives you a timeline of events, including who started an action and whether it succeeded.</p>\n<h3>Security</h3>\n<p>The portal shows a security score on a simple scale from low to medium to high, along with recommendations to improve it. A few honest caveats apply: the score is a preview feature, it requires tenant-wide analytics to be enabled, and it can take up to a day to refresh.</p>\n<h3>Monitoring</h3>\n<p>Monitoring keeps problems from going unnoticed. You use it to track the health of the apps and flows in your organization, so a broken automation doesn't sit failing for a week. Imagine a nightly flow that syncs orders and fails on a Tuesday. Without monitoring, nobody finds out until a customer complains.</p>\n<h3>Deployment</h3>\n<p>Deployment covers the whole lifecycle of an app. When something moves from development through testing into production, someone has to steer that process, and this area lets administrators monitor and approve those steps at scale.</p>\n<h3>Copilot</h3>\n<p>The newest area shows how AI features are being used and offers governance controls to switch capabilities on or off.</p>\n<h3>Licensing</h3>\n<p>Licensing answers the question of cost. It points to environments that need attention and shows where your licenses are going, turning a vague worry into a clear overview.</p>\n<h3>Support</h3>\n<p>When something doesn't work, search for a self-help answer or open a support ticket. One detail surprises many people: support for Power BI is requested here, even though Power BI is managed elsewhere.</p>\n<h3>Action</h3>\n<p>Finally, Action is Microsoft's reminder column. It flags risks you may have missed so you don't depend on memory alone.</p>\n\n<h2>Guardrails, Not Handcuffs: Data Policies and Managed Environments</h2>\n<p>A growing platform creates real tension. The same tools that make a company fast can also let data travel where it doesn't belong, and nobody wants to choose between speed and safety. Guardrails resolve that tension.</p>\n\n<h3>Data Policies</h3>\n<p>The first guardrail is the data policy, often called a DLP policy. In plain terms, it controls which connectors a maker can use together. A connector is a prebuilt bridge to another service, such as SharePoint, Outlook or a database, and data policies decide which bridges may work side by side. A rule can, for example, prevent a flow from pulling records out of a business system and pushing them into a private email account. The maker doesn't have to remember the rule, because the platform enforces it.</p>\n<p>Enforcement is real but not instant. When a policy changes, the platform scans every app, flow and chatbot. Anything that violates the rule can be paused or quarantined, and a blocked connection is disabled. In the worst case full enforcement can take up to a day, though it is usually much faster.</p>\n\n<h3>Managed Environments</h3>\n<p>The second guardrail is the managed environment, which unlocks stronger governance features. Turning it on carries no extra charge, because it is included as an entitlement in premium licenses such as Power Apps Premium, Power Automate Premium and Copilot Studio.</p>\n\n<h3>Environment Groups</h3>\n<p>Environment groups are the third piece. Think of an environment group as a folder for your environments: you place related environments in one folder and publish a rule, which then applies to every environment inside. A published rule locks the setting, so a local administrator cannot change it on their own. That lock is the point. A company with hundreds of environments avoids setting the same policy hundreds of times and prevents configuration drift, where environments slowly diverge from one another.</p>\n<p>There are limits. An environment group can only contain managed environments, each environment can belong to only one group, and per-environment exceptions are currently not supported.</p>\n\n<h2>Capacity, Licensing and Cost</h2>\n<p>Every platform eventually produces a bill, and the admin center lets you see it coming instead of being surprised by it.</p>\n\n<h3>How Capacity Works</h3>\n<p>In the Power Platform, capacity is a shared pool of storage measured in three ways: database, file and log. Database stores structured records and tables, file stores attachments and documents, and log stores things like audit history. Each tenant receives a starting allocation. Not everything counts against the pool, since trial and developer environments are excluded.</p>\n\n<h3>Early Warnings</h3>\n<p>The useful part is the warning system. Administrators are notified when storage falls below 15 percent and again below 5 percent, so a shortage arrives as an early warning rather than an outage. This matters because capacity problems rarely announce themselves. They usually creep up until a routine operation suddenly can't run.</p>\n\n<h3>Allocating Capacity and Buying More</h3>\n<p>In the licensing area you can assign capacity to specific environments, which helps when one team's app grows faster than the rest. If you need more room, you can buy capacity add-ons or choose a pay-as-you-go plan for environments that grow in bursts. A licensing page also compares environments that need attention with the licenses actually in use, which answers the cost question directly.</p>\n<p>Consider a sales team whose app logs every customer conversation. The log storage grows month after month. The administrator spots this trend in the portal and starts a conversation long before it becomes a problem.</p>\n\n<h3>Honest Limits</h3>\n<p>Capacity is an entitlement based on what your organization has purchased, not a hard technical ceiling. Some environment operations, such as creating or copying an environment, require at least one gigabyte of free space in the right storage type.</p>\n\n<h2>Common Pitfalls and Honest Limits</h2>\n<p>Every tool has its quirks, and the admin center has a few that beginners should know before they trip over them.</p>\n<ul>\n<li><strong>The default environment:</strong> people treat it like a scratch pad, then discover everyone in the tenant uses it. It cannot be deleted and has no backup guarantees, which makes it a fine place to experiment and a poor place to depend on.</li>\n<li><strong>Role assignment:</strong> you cannot grant the Power Platform administrator role through a security group, because each role must be assigned to a person directly.</li>\n<li><strong>Licensing impact:</strong> enabling managed environments sounds like flipping a switch, but it also changes which users need a paid license. For a team that assumed the feature was free, that is a big deal.</li>\n<li><strong>Timing:</strong> a new data policy doesn't take effect the moment you save it and can take up to a day to be fully enforced. If you expect an instant block, the delay can be confusing.</li>\n<li><strong>Prerequisites:</strong> environment groups were built to tame larger numbers of environments, but they accept only managed environments. The tool that simplifies scale first requires you to use managed environments.</li>\n</ul>\n<p>Some limits are simply part of the landscape. The security score is still a preview, and Microsoft recommends using it for evaluation only, so don't treat the number as a final verdict. The interface also changes constantly, so screens and menus will look different in a year, while the concepts you learn here will outlast any screenshot. Microsoft also retires features on published schedules. Unmanaged developer environments, for example, can no longer be created after November 15, 2026. If you build on the Power Platform, watching such announcements is part of the job.</p>\n<p>None of this is a reason to avoid the platform. The same portal that enforces these rules also warns you before a rule starts to matter.</p>\n\n<h2>How It Fits Alongside Microsoft 365 and Azure</h2>\n<p>One of the most confusing things about the Microsoft cloud is that it has several admin portals, each protecting a different layer. The Power Platform Admin Center is one of the three you will hear about most.</p>\n<ul>\n<li><strong>Microsoft 365 admin center:</strong> where you manage people and everyday productivity services. You create user accounts, assign subscriptions and look after services such as Exchange and SharePoint.</li>\n<li><strong>Azure portal:</strong> where you manage cloud infrastructure, such as virtual machines, networks or databases your team runs in the cloud.</li>\n<li><strong>Power Platform Admin Center:</strong> where you manage the layer that holds your apps, automations, chatbots and their data. It is the middle layer, closer to the business than raw infrastructure and more specialized than general productivity tools.</li>\n</ul>\n<p>A simple example shows the split. You add a new employee's account in the Microsoft 365 admin center and manage the environment where their apps run through the Power Platform Admin Center. The employee appears in one portal, and the workspace they use appears in the other.</p>\n<p>These portals are not walled off from each other. The Power Platform Admin Center is linked to the Microsoft 365 admin center and the Microsoft Entra admin center, and all of them sit under the same tenant identity. That shared identity is why a role you hold in one place can affect what you are allowed to do in another. There is one notable exception: Power BI is managed in a separate portal, even though you request support for it through the Power Platform Admin Center. Once you see these three layers, the whole Microsoft cloud stops feeling like a maze.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Learn the word \"environment\" first: it is a container with a region, a group of users and sometimes a Dataverse database.</li>\n<li>Remember that every tenant already has an undeletable default environment, shared by everyone and without backup guarantees. Avoid running production workloads there.</li>\n<li>Use the Power Platform administrator role for Power Platform work and reserve the global administrator role for rare occasions.</li>\n<li>Assign administrator roles to individuals directly, since security group inheritance isn't fully supported.</li>\n<li>Use data policies to control which connectors can be combined, and allow up to a day for full enforcement.</li>\n<li>Check licensing consequences before enabling managed environments, and use environment groups to apply rules consistently across many environments.</li>\n<li>Watch capacity trends and the warnings at 15 and 5 percent remaining so shortages never arrive as surprises.</li>\n<li>Keep an eye on Microsoft's published retirement schedules, and treat the security score as a preview.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>The Power Platform Admin Center is the control room for the layer of Microsoft 365 where apps, flows and data live. Environments are the containers that hold this work, and you already have a default one whether you asked for it or not. Roles decide who gets in, data policies and managed environments set the guardrails, and capacity and licensing keep the whole thing healthy. It sits between the Microsoft 365 admin center and the Azure portal and protects its own layer. A good first step is to find out which environments your company's existing apps and flows live in, and who can see them.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Power Platform Admin Center at a Glance",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Understand environments",
+     "text": "Environments are containers for apps, flows and data, tied to a region and sometimes a Dataverse database."
+    },
+    {
+     "kopf": "Know the default environment",
+     "text": "Every tenant has one that cannot be deleted, has no backup guarantees and is open to all makers."
+    },
+    {
+     "kopf": "Assign the right roles",
+     "text": "Use the Power Platform administrator role for daily work and keep global administrator for rare cases."
+    },
+    {
+     "kopf": "Set guardrails",
+     "text": "Data policies, managed environments and environment groups keep data safe and rules consistent."
+    },
+    {
+     "kopf": "Watch capacity and cost",
+     "text": "Track database, file and log storage; warnings arrive below 15 and 5 percent."
+    },
+    {
+     "kopf": "Know the bigger picture",
+     "text": "The portal sits between the Microsoft 365 admin center and the Azure portal, sharing one tenant identity."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the Power Platform Admin Center used for?",
+    "a": "It is a website for managing the Power Platform part of Microsoft 365. It brings environments, security, Copilot, monitoring, deployment, licensing and support together in one place, so everything your company builds on the Power Platform is visible in a single window."
+   },
+   {
+    "q": "Who can access the Power Platform Admin Center?",
+    "a": "Access comes from a Microsoft 365 administrator role, not from a Power Apps or Power Automate license. The key roles are Global administrator, Power Platform administrator and Dynamics 365 administrator. For Power Platform tasks, the Power Platform administrator role is recommended to follow least privilege."
+   },
+   {
+    "q": "What is the default environment in Power Platform and can it be deleted?",
+    "a": "The default environment is created automatically for every tenant and cannot be deleted. Everyone shares it, every licensed user gets maker access, storage is small and there are no backup guarantees. Microsoft recommends not running production workloads there."
+   },
+   {
+    "q": "What is a data policy (DLP) in Power Platform?",
+    "a": "A data policy controls which connectors a maker can use together, such as SharePoint, Outlook or a database. It can prevent a flow from moving business data into a private email account. Enforcement can take up to a day, and violating apps may be paused or quarantined."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Power Platform Admin Roles: Who Can Do What",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Power Platform Administrator",
+     "punkte": [
+      "Manages environments, data policies, analytics and support tickets",
+      "Keeps management access without environment security group membership",
+      "Best default role for Power Platform tasks (least privilege)",
+      "Cannot create users or assign licenses",
+      "Cannot change Exchange or SharePoint settings"
+     ]
+    },
+    "rechts": {
+     "titel": "Global Administrator",
+     "punkte": [
+      "Can do anything in the Microsoft cloud",
+      "Often locked away for day-to-day Power Platform work",
+      "Reserved for rare moments when it is truly needed",
+      "Must be assigned to a person directly, not via a group",
+      "Larger mistakes possible without least privilege"
+     ]
+    }
+   },
+   {
+    "titel": "Power Platform Capacity & Environments: Key Facts",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "3 types",
+      "text": "Capacity is measured as database, file and log storage."
+     },
+     {
+      "wert": "15% / 5%",
+      "text": "Administrators are warned when storage falls below these thresholds."
+     },
+     {
+      "wert": "30 days",
+      "text": "Trial environments run for 30 days."
+     },
+     {
+      "wert": "Up to 1 day",
+      "text": "A new data policy can take up to a day to be fully enforced."
+     },
+     {
+      "wert": "Nov 15, 2026",
+      "text": "Unmanaged developer environments can no longer be created after this date."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why does Microsoft recommend against running production workloads in the default environment?",
+    "opts": [
+     "It cannot be accessed by licensed users",
+     "It has no backup guarantees and is shared by everyone",
+     "It only supports Dataverse databases",
+     "It is deleted after 30 days automatically"
+    ],
+    "a": 1,
+    "why": "The default environment is shared by everyone in the tenant, comes with little storage, and has no backup guarantees, so it suits experimenting, not production."
+   },
+   {
+    "q": "How must the Power Platform administrator role be assigned?",
+    "opts": [
+     "Through membership in any security group",
+     "Automatically to every licensed Power Apps user",
+     "Directly to a person, not through a security group",
+     "Only by Microsoft support through a ticket"
+    ],
+    "a": 2,
+    "why": "Administrator roles must be assigned directly to a person, because inheritance through a security group is not fully supported."
+   },
+   {
+    "q": "What is the main purpose of a data policy (DLP policy)?",
+    "opts": [
+     "It controls which connectors makers can use together",
+     "It automatically backs up all environments nightly",
+     "It assigns storage capacity to individual environments",
+     "It creates user accounts and assigns licenses"
+    ],
+    "a": 0,
+    "why": "Data policies decide which connectors may work side by side, preventing flows from moving data to places where it doesn't belong."
+   },
+   {
+    "q": "At what remaining storage levels are administrators notified about capacity?",
+    "opts": [
+     "Below 50 percent and below 25 percent",
+     "Below 30 percent and below 10 percent",
+     "Below 20 percent and below 2 percent",
+     "Below 15 percent and below 5 percent"
+    ],
+    "a": 3,
+    "why": "Administrators receive early warnings when storage falls below 15 percent and again below 5 percent, before a shortage becomes an outage."
+   }
+  ],
+  "h": "ac68e403a2baebfc"
+ }
+}

@@ -1,0 +1,1603 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.380
+Cześć wszystkim, witajcie w kolejnym odcinku podcastu VM365FM.
+
+00:00:05.580 --> 00:00:10.260
+Nazywam się Marko Peters i dziś zagłębiamy się w jeden z najgorętszych tematów w ekosystemie Microsoft,
+
+00:00:10.520 --> 00:00:12.640
+czyli sztuczną inteligencję w przedsiębiorstwach.
+
+00:00:13.780 --> 00:00:19.240
+Przez ostatnie dwa lata wszyscy rozmawiamy o szag, kopilocie i generatywnej sztucznej inteligencji.
+
+00:00:20.180 --> 00:00:24.580
+Jednak budowanie AI, które rzeczywiście tworzy wartość biznesową w organizacji,
+
+00:00:24.780 --> 00:00:27.440
+wymaga znacznie więcej niż tylko świetnych promptów.
+
+00:00:27.440 --> 00:00:31.220
+Dzisiejszy gość dokładnie wie, co dzieje się za kulisami.
+
+00:00:31.900 --> 00:00:37.580
+Dołącza do mnie szabangi Goyal, Microsoft MVP, międzynarodowa prelegentka, ekspertka do spraw.
+
+00:00:39.120 --> 00:00:44.780
+Danych i AI, która od ponad dekady pomaga organizacjom przekształcać dane w inteligentne decyzje.
+
+00:00:46.140 --> 00:00:49.020
+Przyjrzymy się Microsoft AI foundry Azure OpenAI,
+
+00:00:49.020 --> 00:00:53.440
+nauce o danych odpowiedzialnej sztucznej inteligencji, adopcji w przedsiębiorstwach,
+
+00:00:53.440 --> 00:00:58.720
+przyszłości inteligentnych agentów oraz temu, dlaczego dobra AI zawsze zaczyna się od dobrych danych.
+
+00:00:59.060 --> 00:01:01.840
+Szabangi, witaj w MC65FM.
+
+00:01:02.160 --> 00:01:03.800
+Fantastycznie, że jesteś z nami.
+
+00:01:04.040 --> 00:01:05.740
+Dziękuję, wspaniale tu być.
+
+00:01:06.040 --> 00:01:09.980
+Cieszę się, że będę mogła podzielić się swoimi spostrzeżeniami w tym obszarze.
+
+00:01:12.390 --> 00:01:15.790
+Oczywiście, a i naprawdę rozkwitło w ostatnich latach i widzimy,
+
+00:01:15.790 --> 00:01:19.490
+że staje się częścią wszystkiego, co tylko możemy sobie wyobrazić.
+
+00:01:22.300 --> 00:01:23.220
+Tak, zgadza się.
+
+00:01:23.220 --> 00:01:26.740
+Na początek gratuluję odnowienia nagrody MVP.
+
+00:01:29.460 --> 00:01:31.300
+Czy możesz nam opowiedzieć trochę o sobie?
+
+00:01:35.970 --> 00:01:41.810
+Jak trafiłaś do świata danych i nauki o danych i dlaczego przeszłaś do AI oraz dlaczego właśnie Microsoft?
+
+00:01:46.330 --> 00:01:48.310
+Och, to dość interesujące.
+
+00:01:49.250 --> 00:01:52.750
+Myślę, że około 10 lat temu, a właściwie to nawet 13.
+
+00:01:54.050 --> 00:01:57.490
+Studiowałam inżynierię informatyczną i był to mój pierwszy kierunek.
+
+00:01:57.490 --> 00:02:06.060
+Kiedy kończyłam studia, nauka o danych była jedną z najszybciej rozwijających się ścieżek kariery.
+
+00:02:10.200 --> 00:02:14.520
+Gdy podjęłam swoją pierwszą pracę w Indiach, miałam okazję pracować przy projektach,
+
+00:02:14.660 --> 00:02:17.540
+które naprawdę rozbudziły moje zainteresowanie tym obszarem.
+
+00:02:17.540 --> 00:02:24.260
+Doprowadziło mnie to do pracy nad projektami, które polegały głównie na budowaniu modeli uczenia maszynowego,
+
+00:02:24.440 --> 00:02:27.960
+analizowaniu danych i sprawdzaniu, jak działa modelowanie predykcyjne.
+
+00:02:29.180 --> 00:02:33.980
+W ten sposób wkroczyłam do świata danych i stało się to czymś, z czym naprawdę lubię pracować.
+
+00:02:33.980 --> 00:02:42.260
+Widzę, jak efektywne wykorzystanie tego w biznesie może wywierać wpływ i pozwala dostrzegać nowe możliwości.
+
+00:02:44.580 --> 00:02:49.500
+Około 7 lat temu przeprowadziłem się do Wielkiej Brytanii i ukończyłem University of Bath.
+
+00:02:49.720 --> 00:02:51.500
+Tam zrobiłem studia magisterskie.
+
+00:02:52.300 --> 00:02:57.360
+Przeprowadziłem się więc, powiedzmy, z Azji do Europy, a moja pierwsza praca była w startupie AI.
+
+00:02:59.900 --> 00:03:05.640
+Tam przeszedłem z analizy danych do świata sztucznej inteligencji, a reszta, jak to mówią, jest historią.
+
+00:03:05.640 --> 00:03:13.200
+Jedną z ciekawszych rzeczy w tej pracy było to, że dowiedziałem się znacznie więcej o tym, czym naprawdę jest AI.
+
+00:03:16.420 --> 00:03:20.900
+Gdy zaczynałem, myślałem, że to kwestia kilku lat, ale stało się to o wiele wcześniej.
+
+00:03:24.370 --> 00:03:30.430
+Pracowałem nad projektami, które już wtedy istniały, na przykład nad asystentami głosowymi czy tworzeniem czatów internetowych.
+
+00:03:33.200 --> 00:03:37.900
+A kiedy pojawiło się AI, wszystko to znacznie się rozwinęło i tak właśnie znalazłem się w tym miejscu.
+
+00:03:37.900 --> 00:03:46.900
+Pracowałem dużo z technologiami Microsoftu w ich ekosystemie, a także z samym Microsoftem jako klientem w mojej pierwszej pracy.
+
+00:03:50.280 --> 00:03:56.800
+Korzystałem z całego ekosystemu, pracując na Azjur, używając narzędzi platformy danych, a teraz pracuję w Foundry.
+
+00:03:59.260 --> 00:04:01.580
+Tak właśnie w zasadzie zaczęła się moja podróż.
+
+00:04:02.060 --> 00:04:05.380
+Myślę, że nie nazwałbym tego celowym wkroczeniem w świat AI.
+
+00:04:05.380 --> 00:04:14.010
+Po prostu tak się złożyło, a podobało mi się to na tyle, że postanowiłem zostać w tej branży tak długo, jak będę chciał.
+
+00:04:16.810 --> 00:04:18.270
+Więc tak to się skończyło.
+
+00:04:18.510 --> 00:04:19.110
+Tak, tak.
+
+00:04:21.320 --> 00:04:25.600
+Wspomniałeś, że zaczynałeś w startupie, a teraz jesteś w świecie korporacyjnym.
+
+00:04:29.540 --> 00:04:31.880
+Jak bardzo różni się praca w tych dwóch światach?
+
+00:04:33.940 --> 00:04:39.740
+Oczywiście, jeśli porównamy pracę w wielkich korporacjach do pracy w startupach, styl działania jest zupełnie inny.
+
+00:04:39.740 --> 00:04:44.540
+Startupy mają zdecydowanie szybsze tempo, niezależnie od tego, gdzie pracujesz.
+
+00:04:46.240 --> 00:04:55.820
+A przedsiębiorstwa działają w taki sposób, że muszą, no wiesz, muszą być niezwykle ostrożne z faktem, że kiedy wprowadzamy zmiany, jaki ma to wpływ na całą organizację?
+
+00:04:58.180 --> 00:05:03.860
+Z kolei pracując w startupach, masz dostęp do znacznie bardziej, powiedziałbym, nowatorskich technologii, co nadal mam.
+
+00:05:03.860 --> 00:05:08.640
+Ale myślę, że startupy, ponieważ mogą działać szybciej, mogą o wiele szybciej eksperymentować.
+
+00:05:08.860 --> 00:05:10.460
+Przynajmniej tyle mogę powiedzieć.
+
+00:05:11.340 --> 00:05:20.680
+W większych korporacjach musisz upewnić się, na przykład, nawet jeśli przeprowadzasz migrację, jak ta migracja wpłynie na całą strukturę projektu, który zbudowałeś?
+
+00:05:22.320 --> 00:05:26.640
+Jak, jak to się zmieni? I jaki jest ostateczny cel, który próbujemy osiągnąć?
+
+00:05:27.340 --> 00:05:40.400
+Więc powiedziałbym, że sztuczna inteligencja w przedsiębiorstwach ewoluowała znacznie bardziej, w tym sensie, że wcześniej ludzie z nią eksperymentowali, ale teraz osiągnęła etap dojrzałości, gdzie organizacje aktywnie chcą czerpać z niej wartość.
+
+00:05:41.340 --> 00:05:48.380
+Mając to na uwadze, wiem, że toczy się wiele dyskusji na temat tego, że wiele osób nie widzi korzyści i tak dalej.
+
+00:05:48.880 --> 00:05:53.860
+Ale myślę, że zaczyna się od rozpoznania odpowiedniego przypadku użycia, gdzie można wdrożyć AI.
+
+00:05:53.860 --> 00:06:09.100
+Czy starasz się dążyć do tego, że ok, mam ten produkt, który stworzę przy użyciu AI, ale oczekuję na przykład takiego zwrotu z inwestycji, albo oczekuję, że wysiłek lub proces, którego obecnie używam, zostanie zoptymalizowany lub ulepszony?
+
+00:06:09.100 --> 00:06:25.410
+Myślę więc, że myślenie o AI w przedsiębiorstwie zaczyna się od nastawienia, że ok, to jest przypadek użycia, a także od bycia nieco realistycznym, czy ostatecznie mamy wystarczająco dużo zasobów, czasu, właściwych ludzi i odpowiednią platformę, by to zbudować?
+
+00:06:25.410 --> 00:06:42.350
+Ponieważ solidny projekt jest naprawdę ważny, kiedy budujesz takie systemy. Nie chodzi tylko o posiadanie dużego modelu językowego. Chodzi również o posiadanie solidnego projektu, który faktycznie zaspokaja potrzeby tego, jaki jest Twój cel w związku z tą aplikacją AI, którą próbujesz zbudować.
+
+00:06:44.680 --> 00:06:48.140
+Tak, mówię, że każda firma, wszyscy, wszyscy chcą dziś AI.
+
+00:06:51.520 --> 00:06:57.780
+Ale jak ważna jest jakość danych i co powinienem zrobić z danymi, zanim kupię narzędzia lub zacznę edycję?
+
+00:06:57.780 --> 00:07:04.440
+Więc jakość danych jest zdecydowanie bardzo istotną częścią tego procesu.
+
+00:07:04.600 --> 00:07:09.780
+Jeśli dziś projektujesz, na przykład budujesz agenta AI lub wchodzisz w świat agentowej sztucznej inteligencji, prawda?
+
+00:07:10.080 --> 00:07:15.440
+Nadal opiera się to na jakiegoś rodzaju danych, danych firmowych, danych klientów, czy jakichkolwiek danych organizacyjnych.
+
+00:07:15.440 --> 00:07:23.720
+Nie jest tak, że możesz po prostu wziąć duży model językowy, podłączyć go do aplikacji, zbudować interfejs i to zadziała. W ten sposób to nie zadziała.
+
+00:07:23.720 --> 00:07:35.080
+Często dane nie są ustrukturyzowane albo ich jakość nie jest dostosowana do potrzeb AI, co prowadzi do halucynacji lub uzyskiwania nieodpowiednich wyników i procesów.
+
+00:07:38.080 --> 00:07:42.780
+Dlatego tak ważne jest, aby zadbać o to, co obecnie nazywa się inżynierią kontekstu.
+
+00:07:42.780 --> 00:07:46.640
+Myślę, że powiedziałbym, iż występuje tu pewne nakładanie się pojęć.
+
+00:07:47.300 --> 00:07:54.960
+Musisz zadbać o to, aby odpowiedni kontekst został dostarczony do aplikacji AI, żeby była ona użyteczna i wiarygodna dla użytkownika.
+
+00:07:54.960 --> 00:08:00.320
+Budując dzisiaj aplikację obsługujesz zróżnicowane grono klientów.
+
+00:08:02.280 --> 00:08:11.520
+Mogą to być studenci, osoby w średnim wieku lub starsza populacja musisz zapewnić, by aplikacja była przystępna dla tak szerokiego odbiorcy i przyjazna dla użytkownika.
+
+00:08:13.640 --> 00:08:21.160
+Powiedziałbym, że świetne doświadczenie użytkownika buduje zaufanie od samego początku, a tu w grę wchodzi odpowiedzialna sztuczna inteligencja.
+
+00:08:21.160 --> 00:08:30.160
+W większości przypadków, jeśli prowadzisz firmę B2B, inne przedsiębiorstwa kupią Twój produkt, ponieważ chcą najpierw zrozumieć, jak go zbudowałeś.
+
+00:08:32.800 --> 00:08:38.840
+Potem będą chciały wiedzieć, jak Twoje AI podejmuje decyzję, co nazywa się wyjaśnialną sztuczną inteligencją.
+
+00:08:40.180 --> 00:08:45.180
+Jeśli nie potrafisz wyjaśnić, jak to działa, nie sądzę, by mogli w pełni zaufać takiemu rozwiązaniu.
+
+00:08:45.180 --> 00:08:49.260
+Dlatego te drobne aspekty są niezwykle ważne podczas budowania systemu.
+
+00:08:49.560 --> 00:08:51.820
+Jakość danych to kolejny kluczowy obszar.
+
+00:08:52.860 --> 00:08:59.080
+Na przykład, jeśli zadaję podobny zestaw pytań za każdym razem lub testuję system, czy otrzymam podobne rezultaty?
+
+00:08:59.440 --> 00:09:01.860
+Czy to się zmieni? I jak duża będzie ta zmiana?
+
+00:09:02.580 --> 00:09:05.480
+A ja, jako klient, czy jestem zadowolony z tej zmiany?
+
+00:09:06.120 --> 00:09:12.440
+Myślę, że to niuanse, które poznasz dopiero wtedy, gdy przetestujesz to wystarczająco dokładnie, nawet już po zbudowaniu.
+
+00:09:12.440 --> 00:09:18.200
+Powiedziałbym więc, że zapewnienie odpowiedniej jakości danych wiąże się z całym procesem.
+
+00:09:19.020 --> 00:09:19.360
+Mym.
+
+00:09:21.140 --> 00:09:26.420
+A kiedy już mamy jakość danych, co jeszcze firma musi zrobić, aby osiągnąć gotowość na AI?
+
+00:09:29.340 --> 00:09:35.080
+Cóż, gotowość na AI to bardzo szerokie pojęcie, pod ten termin podpada mnóstwo różnych rzeczy.
+
+00:09:35.080 --> 00:09:45.160
+Patrz, są różne aspekty, z jednej strony budujesz pewne rozwiązania, bo chcesz, aby twoja firma lub organizacja efektywnie korzystała ze sztucznej inteligencji.
+
+00:09:45.160 --> 00:09:56.400
+Druga strona to chęć, by pracownicy również z niej korzystali, co nazywa się adaptacją AI, żeby wszyscy byli na bieżąco, na przykład z najnowszymi narzędziami na rynku.
+
+00:09:57.420 --> 00:10:08.460
+Załóżmy, że używasz kopilota powinieneś wiedzieć, jak go obsługiwać albo przynajmniej jak pisać świetne prompti, bo czasem można usłyszeć, dałem taki prompt, ale wynik jest inny niż oczekiwałem.
+
+00:10:08.460 --> 00:10:17.430
+Pamiętam kilka sesji, podczas których z ciekawości pytałem wiele osób, ile z nich potrafi powiedzieć, że pisze świetne prompti.
+
+00:10:17.790 --> 00:10:28.370
+To całkiem zabawne, bo za każdym razem widzę, jak tylko jedna lub dwie osoby podnoszą ręce, więc nawet dziś, mimo że minęły 3-4 lata, można by oczekiwać, że ludzie już to potrafią.
+
+00:10:29.110 --> 00:10:36.450
+Obecnie jednak, gdy ludzie mówią o gotowości na AI, nie chodzi tylko o budowanie, ale też o to, jak cała firma posuwa się do przodu.
+
+00:10:36.450 --> 00:10:44.450
+Czy wszyscy mają dostęp do najnowszych narzędzi? W jaki sposób te narzędzia są wykorzystywane? W jaki sposób można, no wiesz, poprawić produktywność?
+
+00:10:45.590 --> 00:10:47.650
+Może słyszałeś o token maxingu?
+
+00:10:49.190 --> 00:10:56.450
+To jedno ze zjawisk, o których czytałem w artykułach, ludzie próbują to wykorzystać, aby zmaksymalizować użycie tokenów i wykazać się produktywnością.
+
+00:10:56.450 --> 00:11:10.550
+Więc dzieje się naprawdę wiele rzeczy. A więc, kiedy mówimy o gotowości na AI, to po pierwsze, jeśli patrzymy z perspektywy twórcy, musimy upewnić się, że używamy właściwego modelu językowego.
+
+00:11:10.550 --> 00:11:16.250
+Mamy odpowiedni przypadek użycia dla niego. Jaki cel próbujesz osiągnąć dzięki temu zastosowaniu?
+
+00:11:16.490 --> 00:11:23.790
+Właściwe narzędzie, które pasuje do Twojego stosu technologicznego. No i oczywiście dane dobrej jakości, które możesz do niego wprowadzić.
+
+00:11:24.570 --> 00:11:27.550
+I to nie musi być baza wiedzy. Mogą to być dane historyczne.
+
+00:11:28.870 --> 00:11:33.610
+Mogą to być instrukcje lub dane testowe. W zasadzie wszystko, co możesz wykorzystać.
+
+00:11:33.610 --> 00:11:43.870
+Druga część gotowości to zapewnienie, że każdy w organizacji ma dostęp do tych narzędzi i bez względu na etap kariery potrafi skutecznie wykorzystać je w swojej pracy.
+
+00:11:45.110 --> 00:11:48.510
+Wiesz, ponieważ wszystko, co się powtarza, można zautomatyzować.
+
+00:11:49.590 --> 00:11:57.630
+Jeśli masz taki sposób myślenia, możesz zaoszczędzić czas na zadania wymagające więcej wysiłku, bo wiem, że zawsze towarzyszy nam pewien dług techniczny.
+
+00:11:57.630 --> 00:12:06.040
+I wiesz, zawsze jest tak, że musimy coś zrobić, ale nie możemy, bo najpierw trzeba nadać priorytet innym rzeczom.
+
+00:12:06.600 --> 00:12:11.160
+Może więc to jest obszar, o którym ludzie mogą pomyśleć, rozważając gotowość na AI.
+
+00:12:11.420 --> 00:12:16.460
+Okej, to zadanie możemy zautomatyzować za pomocą AI. Zobaczmy, czy sprawdzi się w tej roli.
+
+00:12:16.980 --> 00:12:21.780
+Tak. Czy powiedziałbyś, że AI może zrekompensować słabą jakość danych?
+
+00:12:26.840 --> 00:12:32.740
+Mówiąc zrekompensować, masz na myśli użycie AI do analizy lub sprawdzenia, czy wszystko jest w porządku?
+
+00:12:35.630 --> 00:12:37.910
+Tak, albo żeby po prostu ulepszyć te dane.
+
+00:12:41.410 --> 00:12:47.950
+Myślę trochę o co pilocie w fabrik, który może ujednolicić formaty dat i nie wiem, spróbujmy stworzyć zdanie w tym stylu.
+
+00:12:54.380 --> 00:13:00.060
+Czy uważasz, że AI też może tu pomóc? Czy to jednak ręczna praca człowieka, żeby uzyskać dobre wyniki?
+
+00:13:00.640 --> 00:13:08.760
+Jeśli chodzi o jakość danych, uważam, że AI może pomóc w poszukiwaniu nowych możliwości.
+
+00:13:12.070 --> 00:13:22.030
+Ale czuję, że choć wiele platform oferuje teraz funkcje wspierające, to wciąż trzeba wykonać przynajmniej część pracy, aby upewnić się, że jakość danych jest na odpowiednim poziomie.
+
+00:13:22.030 --> 00:13:27.120
+Więc myślę, że będzie to raczej forma współpracy.
+
+00:13:27.120 --> 00:13:31.720
+To nie będzie tylko jedno albo drugie, ale jeśli użyjesz tego we właściwy sposób, może Ci to pomóc.
+
+00:13:31.880 --> 00:13:36.560
+Myślę jednak, że postrzegam to raczej jako współpracę człowieka z AI, zamiast pytać, czy AI może to zrobić?
+
+00:13:36.760 --> 00:13:38.000
+Czy człowiek może to zrobić?
+
+00:13:38.220 --> 00:13:44.540
+Jeśli idą one w parze, istnieje większa szansa na osiągnięcie użytecznych rezultatów, zwłaszcza w obszarze jakości danych.
+
+00:13:44.760 --> 00:13:47.060
+Więc nie sądzę, żeby to było tylko jedno albo drugie.
+
+00:13:47.280 --> 00:13:49.760
+Myślę, że może to pomóc w zidentyfikowaniu wielu możliwości.
+
+00:13:49.760 --> 00:13:52.220
+To raczej współpraca między tymi dwiema stronami.
+
+00:13:53.440 --> 00:13:58.420
+Wydaje mi się, że przed erą AI dane lub analityka danych były wielką, wielką rzeczą.
+
+00:14:06.050 --> 00:14:11.470
+Jak myślisz, jak zmieniła się analityka od czasów przed erą AI do świata, w którym obecnie żyjemy?
+
+00:14:18.590 --> 00:14:24.110
+To bardzo dobre pytanie, ponieważ analityka danych to oczywiście zespoły danych, zwłaszcza w analityce.
+
+00:14:24.330 --> 00:14:28.110
+Współpracują one z biznesem, a ich zadaniem jest wspieranie biznesu.
+
+00:14:28.110 --> 00:14:36.730
+Znaczna część pracy polega na tworzeniu raportów, analizowaniu dużych zbiorów danych, czy pisaniu zapytań SQL, aby pobrać dane z używanej platformy.
+
+00:14:38.900 --> 00:14:46.640
+Teraz, kiedy mówimy o wdrażaniu AI, ludzie zmierzają w stronę konwersacyjnej sztucznej inteligencji, gdzie chcą analityki wspomaganej przez AI.
+
+00:14:46.640 --> 00:14:56.320
+W zasadzie widzę to tak, że nadal korzystasz z tego samego zestawu danych, ale AI staje się Twoim asystentem, który ułatwia Ci osiągnięcie celu.
+
+00:14:57.980 --> 00:15:00.980
+Kiedy mówimy na przykład o budowaniu pulpitów nawigacyjnych?
+
+00:15:01.720 --> 00:15:07.860
+Może Ci pomóc, jeśli chcesz napisać wyrażenie DAX, a nie jesteś w tym ekspertem, możesz skorzystać ze wsparcia AI.
+
+00:15:07.860 --> 00:15:19.310
+Na przykład możesz wykorzystać pewne pomysły do zaprojektowania wizualizacji, więc chodzi o to, że budujesz to sam, ale AI wspiera Cię w szerszym ujęciu.
+
+00:15:21.520 --> 00:15:34.260
+Z drugiej strony, jeśli chcesz analizować dane, możesz zbudować agenta AI, ale do tego nadal będziesz potrzebować danych, które wykorzystasz do analizy, a następnie będziesz musiał je zweryfikować, chyba że masz automatyczne kontrole, które zrobią to za Ciebie.
+
+00:15:34.260 --> 00:15:45.240
+Cóż, powiedzmy, że prowadzisz testy AB lub dane kampanii i zbudowałeś agenta AI, który ma dawać rekomendacje albo, powiedzmy, tworzyć raport, który musisz gdzieś zaprezentować.
+
+00:15:46.020 --> 00:15:49.980
+Okej, zadziałało, wykonało całość, ale i tak musisz to sprawdzić, prawda?
+
+00:15:51.080 --> 00:16:01.640
+Co się dzieje, chyba że zbudowałeś jakieś zautomatyzowane testy, bo uważam, że większa część całego procesu polega na tym, że nie możesz być pewien w wyniku, dopóki nie masz jakiegoś punktu kontrolnego.
+
+00:16:01.640 --> 00:16:09.920
+Uważam, że analityka konwersacyjna to obszar, który jest zdecydowanie dużo omawiany i niektórzy aktywnie nad nim pracują.
+
+00:16:10.180 --> 00:16:18.280
+Oczywiście tworzenie pulpitów nawigacyjnych stało się takie, że widać wielu ludzi używających AI w połączeniu z pulpitami, żeby, no wiesz, budować je szybciej.
+
+00:16:19.840 --> 00:16:29.620
+Myślę też, że są oczywiście inne obszary, o których wiem i w których uczestniczyłem, gdzie ludzie faktycznie myślą, że AI może wykonać znacznie więcej pracy analitycznej, bo po prostu może.
+
+00:16:29.620 --> 00:16:33.960
+Ale myślę, że na przykład projektowanie makiet.
+
+00:16:34.200 --> 00:16:39.360
+Wiem, że wielu ludzi używa teraz projektowania w chmurze, na przykład, ponieważ może to zrobić za Ciebie.
+
+00:16:39.540 --> 00:16:43.080
+A wcześniej wielu ludzi używało innych narzędzi do budowania makiet.
+
+00:16:43.740 --> 00:16:46.080
+Więc odtwarza to wiele rzeczy dość szybko.
+
+00:16:47.300 --> 00:16:51.820
+Możesz na przykład zobaczyć je w ciągu, powiedziałbym, sekund, a może mniej niż minuty.
+
+00:16:52.960 --> 00:16:56.820
+Więc tak, są obszary, musisz zidentyfikować, do czego chcesz go użyć.
+
+00:16:56.820 --> 00:17:01.960
+Może burza mózgów to jeden z obszarów, gdy projektujesz pulpity nawigacyjne.
+
+00:17:02.160 --> 00:17:12.980
+Więc analityka konwersacyjna to zdecydowanie jedna rzecz, nad którą, jak sądzę, wielu ludzi aktywnie pracuje, aby zapewnić, że AI może ich wspierać i, wiesz, przyspieszyć proces analizy danych.
+
+00:17:12.980 --> 00:17:13.980
+Tak.
+
+00:17:16.320 --> 00:17:20.320
+Myślę, że od, nie wiem, 20 lat wielu ludzi mówi, że Excel umarł.
+
+00:17:23.230 --> 00:17:29.470
+Wygląda na to, że wciąż istnieje w wielu firmach, ale gdzie naprawdę utknął, zastanawiam się, co stało się z Power BI.
+
+00:17:32.700 --> 00:17:36.260
+Był tak przereklamowany, a teraz prawie nikt nie pisze o Power BI.
+
+00:17:36.260 --> 00:17:44.890
+Chodzi mi o to, że myślę, że Excel wciąż jest, w sensie, ja nadal używam Excela, więc nie powiedziałbym, że zniknął.
+
+00:17:47.030 --> 00:17:49.870
+Więc myślę, że to kwestia różnych perspektyw.
+
+00:17:49.870 --> 00:17:59.990
+Powiedziałbym, że, no wiesz, Power BI to świetne narzędzie, sam używałem go wielokrotnie w przeszłości i nie wiem, jakie zdanie mają inni.
+
+00:18:03.190 --> 00:18:08.690
+Ale myślę, że dzięki możliwościom, jakie daje Kopilot, można tworzyć w Power BI naprawdę świetne rzeczy.
+
+00:18:09.390 --> 00:18:15.090
+Widziałem mnóstwo przykładów w mediach społecznościowych, na LinkedIn i innych, gdzie ludzie publikują swoje raporty.
+
+00:18:15.230 --> 00:18:22.310
+I myślę, że skoro Kopilot staje się coraz bardziej rozbudowany, to produkt ten ciągle się rozwija i zyskuje na znaczeniu.
+
+00:18:22.310 --> 00:18:29.270
+Myślę, że będzie to szło w parze z tym, jak Power BI stanie się prawdopodobnie jeszcze większym narzędziem, niż jest teraz.
+
+00:18:29.490 --> 00:18:31.670
+Więc uważam, że to jeden z tych obszarów.
+
+00:18:31.850 --> 00:18:34.410
+Myślę, że ludzie mają na ten temat różne opinie.
+
+00:18:34.650 --> 00:18:40.670
+Osobiście uważam, że oba te produkty są bardzo użyteczne, sam korzystałem z nich często i nadal z nich obu korzystam.
+
+00:18:40.950 --> 00:18:41.530
+Więc tak.
+
+00:18:42.710 --> 00:18:49.470
+Tak, jesteś też ekspertem w dziedzinie Microsoft AI Foundry Azure, AI Foundry, AI Foundry Azure Foundry.
+
+00:18:49.470 --> 00:18:53.330
+Sam nie wiem, którą nazwę powinniśmy wybrać.
+
+00:18:54.330 --> 00:18:56.870
+Wydaje mi się, że każdy używa innej nazwy.
+
+00:18:57.610 --> 00:18:59.470
+Ale czym to właściwie dokładnie jest?
+
+00:19:00.270 --> 00:19:03.410
+Cóż, Microsoft Foundry, tak, zostało to przemianowane.
+
+00:19:03.670 --> 00:19:06.150
+Wydaje mi się, że wcześniej było to Azure AI Foundry.
+
+00:19:06.350 --> 00:19:09.530
+Więc Microsoft Foundry to w zasadzie taka korporacyjna platforma AI.
+
+00:19:09.750 --> 00:19:15.890
+Jeśli jesteś programistą, inżynierem AI lub analitykiem danych, możesz jej użyć do budowania aplikacji klasy korporacyjnej.
+
+00:19:15.890 --> 00:19:19.830
+Oferuje ona wiele możliwości, na przykład posiada katalog modeli.
+
+00:19:20.130 --> 00:19:27.370
+Możesz tam zobaczyć wszystkie oferowane modele, a platforma dostarcza zestawienia pod kątem kosztów, przepustowości, benchmarków i tak dalej.
+
+00:19:27.770 --> 00:19:33.290
+Dzięki temu możesz sprawdzić, który model działa najlepiej, czyli który jest modelem o najwyższej wydajności.
+
+00:19:33.630 --> 00:19:39.070
+Możesz tam budować agentów, mechanizmy ochronne, guardrails, pamięć, a także dostrajać swoje modele.
+
+00:19:39.510 --> 00:19:43.570
+Na pewno musisz wdrożyć jeden z modeli, zanim będziesz mógł z niego skorzystać.
+
+00:19:43.570 --> 00:19:47.810
+Oferuje to również możliwości w zakresie obserwowalności i śledzenia procesów.
+
+00:19:47.970 --> 00:19:51.930
+W zasadzie to cały pakiet, powiedziałbym, który ma bardzo wiele do zaoferowania.
+
+00:19:55.050 --> 00:19:57.650
+I powiedziałbym, że korzystałem z tego całkiem sporo.
+
+00:19:57.810 --> 00:20:01.410
+Oczywiście ciągle dochodzą nowe funkcje i platforma ta stale się rozwija.
+
+00:20:04.630 --> 00:20:11.290
+Myślę też, że jeśli spróbujesz zbudować coś z użyciem tego produktu, to przekonasz się, że korzystanie z niego jest dość łatwe.
+
+00:20:11.290 --> 00:20:20.950
+Jest bardzo przyjazny dla użytkownika, w tym sensie, że można szybko zacząć tworzyć rzeczy, testować je, a nowe funkcje pojawiają się niemal codziennie.
+
+00:20:22.650 --> 00:20:32.810
+Jeśli więc jesteś programistą lub dopiero odkrywasz tę dziedzinę, polecam wypróbować to narzędzie, ponieważ pomaga zrozumieć, jak wdrażać sztuczną inteligencję i budować własne agenty.
+
+00:20:32.810 --> 00:20:37.210
+Możesz zarządzać swoim agentem i przeprowadzać jego ewaluację.
+
+00:20:37.990 --> 00:20:41.810
+Wszystko znajduje się w jednym miejscu, co uważam za naprawdę świetne rozwiązanie.
+
+00:20:45.160 --> 00:20:48.540
+A w jaki sposób Microsoft Fabric wpisuje się w tę historię?
+
+00:20:52.240 --> 00:20:56.980
+Kiedy musisz stworzyć bazę wiedzy, czyli rodzaj danych lub informacji, które dostarczasz.
+
+00:20:58.160 --> 00:21:00.080
+Możesz wtedy skorzystać z Fabric IQ.
+
+00:21:00.380 --> 00:21:03.780
+Istnieje bowiem Fabric IQ, Work IQ oraz Foundry IQ.
+
+00:21:03.780 --> 00:21:07.560
+Te trzy rozwiązania mogą w pewnym sensie współpracować ze sobą.
+
+00:21:08.060 --> 00:21:15.440
+Jeśli używasz lub budujesz ontologię bądź warstwę semantyczną w Fabric, możesz również wykorzystać to w połączeniu z agentami Foundry.
+
+00:21:16.520 --> 00:21:19.800
+W zasadzie to właśnie tam można połączyć te wszystkie elementy.
+
+00:21:20.040 --> 00:21:23.120
+Są one więc niezależne, ale mogą ze sobą współpracować.
+
+00:21:23.640 --> 00:21:24.560
+Można tak powiedzieć.
+
+00:21:26.100 --> 00:21:28.520
+Mamy też inne narzędzie, Copilot Studio.
+
+00:21:31.260 --> 00:21:34.300
+Gdzie widzisz różnicę między AI Foundry a Copilot Studio?
+
+00:21:34.300 --> 00:21:48.170
+Oba narzędzia są świetne, ale w przypadku Foundry, z którego dużo korzystam, czuję, że oba mają dość podobne możliwości.
+
+00:21:57.500 --> 00:22:06.880
+Jednak dla mnie osobiście budowanie w Foundry IQ było naprawdę łatwe i użyteczne, ponieważ tworzenie tych aplikacji wiąże się w dużej mierze z efektywnym wykorzystaniem danych.
+
+00:22:06.880 --> 00:22:16.420
+Myślę też, że zrozumienie tych modeli daje mi znacznie większe możliwości ich wykorzystania.
+
+00:22:16.420 --> 00:22:17.860
+Harcmistrz
+
+00:22:17.860 --> 00:22:26.460
+Czy uważasz, że AI Foundry jest również dla małych i średnich firm, czy to produkt dla przedsiębiorstw?
+
+00:22:29.060 --> 00:22:30.780
+Ii, tak, dobra, sekundkę.
+
+00:22:31.980 --> 00:22:32.900
+Daj mi sekundę.
+
+00:22:34.240 --> 00:22:35.560
+Więc przepraszam.
+
+00:22:37.620 --> 00:22:46.680
+Ii, myślę, że Microsoft Foundry to oczywiście bardziej rozwiązanie klasy Enterprise AI, które pomaga zapewnić, że Ii tworzy lub daje Ci wszystkie potrzebne możliwości.
+
+00:22:46.680 --> 00:23:03.540
+Ii, Ii, Ii, Gdy mówimy np. o budowaniu Foundry IQ, możesz również wdrożyć Azure AI Search w backendzie, albo możesz też wdrożyć np. Ii, rzeczy takie jak Workday IQ, a także możesz tworzyć na tym dodatkowe funkcje.
+
+00:23:04.640 --> 00:23:08.240
+Więc myślę, że jeśli próbujesz to budować, to widzisz, są dwie rzeczy.
+
+00:23:08.520 --> 00:23:11.400
+Są narzędzia i jest coś w rodzaju Twojej bazy wiedzy.
+
+00:23:11.600 --> 00:23:15.800
+W sekcji narzędzi możesz tylko przesyłać pliki, więc jest to szybkie i sprawne.
+
+00:23:15.800 --> 00:23:20.400
+Ale jeśli budujesz agenta dla przedsiębiorstwa, będziesz potrzebować bardziej solidnej bazy wiedzy.
+
+00:23:20.560 --> 00:23:25.200
+I w ramach tych możliwości ważne jest, aby upewnić się, że masz większy zestaw danych.
+
+00:23:26.180 --> 00:23:31.780
+Możesz efektywnie przetwarzać dane i upewnić się, że można je skutecznie wykorzystać w Twojej aplikacji.
+
+00:23:33.420 --> 00:23:41.180
+Więc niezależnie od tego, czego używasz, jeśli zbudowałeś ontologię semantycznie, efektywnie powinno to dać się podłączyć do głównego narzędzia.
+
+00:23:41.180 --> 00:23:44.180
+To w zasadzie czyni Twoją pracę znacznie łatwiejszą.
+
+00:23:44.960 --> 00:23:51.060
+Ale tak, to proces, wiesz, budowanie tego, musisz wiedzieć, jakie masz dane i co chcesz wprowadzić, a czego nie chcesz.
+
+00:23:54.690 --> 00:23:57.110
+A jakie modele są dostępne w iFoundry?
+
+00:23:58.650 --> 00:24:00.870
+I, powiedziałbym, że jest ich mnóstwo.
+
+00:24:01.150 --> 00:24:04.690
+Wydaje mi się, że wczoraj widziałem, że jest ich chyba ponad 180.
+
+00:24:05.650 --> 00:24:09.150
+Więc ma w zasadzie wszystko od Cloud do Cloud Opus, Cloud Sonnet.
+
+00:24:09.150 --> 00:24:15.030
+Ma też Fable, które ii w zasadzie pojawiło się i zniknęło z dobrze znanych powodów.
+
+00:24:16.330 --> 00:24:26.150
+ii ma grog, a także ii Mistral i w zasadzie wszystkie najnowsze modele, wszystkie modele GPT ma czwarte jedne, pięć i czwarta zero, w zasadzie wszystko.
+
+00:24:26.890 --> 00:24:33.110
+Ale myślę, że widzisz, chodzi o to, że wielu ludzi uważa, iż muszą używać najnowszego modelu do budowania swoich aplikacji,
+
+00:24:33.110 --> 00:24:41.310
+ale myślę, że bardzo ważne jest zrozumienie, że niekoniecznie potrzebujesz cały czas najnowszego modelu, jeśli zamierzasz go dostroić lub zbudować, powiedzmy, rak, prawda?
+
+00:24:41.550 --> 00:24:49.010
+Musisz więc upewnić się, jaki koszt jesteś skłonny ponieść za aplikację, a następnie zdecydować, który model chcesz wykorzystać do jej zbudowania.
+
+00:24:49.330 --> 00:24:55.510
+Drugą rzeczą, którą również warto ustalić, jest to, jakich danych użyjesz do dostrojenia modelu lub zbudowania aplikacji typu rak.
+
+00:24:55.510 --> 00:25:02.650
+Uważam, że to ważne. Wiem, że niektórzy twierdzą, iż rak umarł z powodu dostępności większych okien kontekstowych,
+
+00:25:02.830 --> 00:25:07.810
+ale według mnie, jeśli nie masz lepszego rozwiązania, to jak najbardziej można z tego korzystać.
+
+00:25:09.960 --> 00:25:16.440
+Tak. Myślę, że obecnie wielu ludzi korzysta, jak zauważyłem, ze sztucznej inteligencji.
+
+00:25:19.710 --> 00:25:25.890
+Mamy też jednak Azure Machine Learning i, nie wiem, wyszukiwanie wektorowe ma sens, zwłaszcza dla przedsiębiorstw,
+
+00:25:25.890 --> 00:25:32.450
+aby sprawdzić, gdzie wydaję, powiedzmy, drogie tokeny, a gdzie mogę użyć innych rozwiązań, jak wyszukiwanie wektorowe.
+
+00:25:36.670 --> 00:25:37.150
+Dobrze.
+
+00:25:38.490 --> 00:25:43.590
+Jak myślisz, w jaki sposób AI Foundry będzie ewoluować w ciągu najbliższych miesięcy?
+
+00:25:46.810 --> 00:25:52.710
+Cóż, to stale ewoluuje, najwyraźniej wciąż będą pojawiać się nowe modele, więc to na pewno będzie nam towarzyszyć.
+
+00:25:53.710 --> 00:25:56.690
+Myślę więc, że to jedna z tych rzeczy, która będzie obecna.
+
+00:25:56.690 --> 00:26:02.950
+Kolejną jest zarządzanie pamięcią, ponieważ wiesz, twoje agenty nie mogą pracować efektywnie bez niej.
+
+00:26:05.420 --> 00:26:10.500
+To coś, co prawdopodobnie pojawi się z czasem, ponieważ powiedziałbym, że to również prawdziwy przełom,
+
+00:26:10.620 --> 00:26:14.500
+jeśli twoja sztuczna inteligencja nie pamięta niczego z poprzedniej rozmowy,
+
+00:26:14.620 --> 00:26:18.380
+to pewnie będzie to jedna z tych rzeczy, które resetują się za każdym razem.
+
+00:26:18.380 --> 00:26:22.540
+Więc nie jest to w pewnym sensie adaptacyjne.
+
+00:26:22.760 --> 00:26:26.960
+Wymaga to więc pamiętania wszystkich rzeczy, o które zasadniczo pytałeś ją wcześniej.
+
+00:26:27.740 --> 00:26:31.940
+Załóżmy na przykład, że pracujesz w sektorze publicznym i chcesz zapłacić podatek,
+
+00:26:32.060 --> 00:26:35.520
+jesteś osobą fizyczną, a jeśli twoje dane nie zostaną podane,
+
+00:26:35.640 --> 00:26:41.460
+a i nie poda ci właściwych danych konta ani informacji, jak opłacić podatek lub czy przysługuje ci zwrot.
+
+00:26:43.720 --> 00:26:47.820
+Bardzo ważne jest zrozumienie, że to może być coś, co naprawdę wiele zmieni.
+
+00:26:47.820 --> 00:26:52.260
+Myślę, że to również duża część inżynierii kontekstu.
+
+00:26:52.380 --> 00:26:58.320
+Termin ten pojawił się chyba jeszcze w 2023, może na początku 2024 roku.
+
+00:26:58.860 --> 00:27:02.400
+Teraz jednak bardzo się rozwinął i stał się niezwykle ważnym elementem.
+
+00:27:04.840 --> 00:27:08.940
+Słyszałem też sporo o inżynierii zabezpieczeń, o której ludzie teraz dyskutują
+
+00:27:08.940 --> 00:27:13.040
+i myślę, że to obszar, który z pewnością będzie się rozwijał z biegiem czasu.
+
+00:27:16.800 --> 00:27:17.120
+Mym.
+
+00:27:19.500 --> 00:27:23.480
+A jaką rolę odgrywają bezpieczeństwo i zgodność w ramach AI Foundry,
+
+00:27:23.480 --> 00:27:25.240
+czy może wewnątrz AI Foundry?
+
+00:27:26.440 --> 00:27:30.360
+Oczywiście możesz budować mechanizmy ochronne, tak zwany guardrails.
+
+00:27:30.740 --> 00:27:34.840
+Widziałem, że ludzie dużo mówią o guardrails, ale wielu z nich niekoniecznie rozumie
+
+00:27:34.840 --> 00:27:37.040
+lub wie, co one tak naprawdę oznaczają.
+
+00:27:39.760 --> 00:27:43.920
+Guardrails w zasadzie chronią i zapewniają, że twój agent nie wykazuje żadnych
+
+00:27:43.920 --> 00:27:45.380
+niezamierzonych zachowań, prawda?
+
+00:27:46.860 --> 00:27:49.140
+Taki jest właśnie cel guardrails.
+
+00:27:49.140 --> 00:27:55.140
+Domyślnie w Foundry są wbudowane pewne mechanizmy, ale oczywiście możesz tworzyć nowe.
+
+00:27:57.850 --> 00:28:03.890
+Na przykład, jeśli twoja aplikacja nie wymaga żadnych określonych treści, materiałów chronionych czy wrażliwych danych.
+
+00:28:07.680 --> 00:28:11.640
+Pomaga to zapewnić, że dana aplikacja nie będzie omijać tych ograniczeń.
+
+00:28:11.640 --> 00:28:15.180
+Nie powinna, ale znajdziemy sposób, by sobie z tym poradzić.
+
+00:28:15.400 --> 00:28:20.360
+Albo na przykład, jeśli wprowadziłeś jakieś dane osobowe PII, co większość ludzi nie zrobi,
+
+00:28:20.540 --> 00:28:22.420
+ale załóżmy hipotetycznie, że tak.
+
+00:28:22.600 --> 00:28:24.500
+W jaki sposób zostanie to obsłużone?
+
+00:28:25.600 --> 00:28:31.760
+Myślę, że guardrails zapewniają kontrolowane ramy, dzięki którym aplikacja nie wykazuje niezamierzonych zachowań.
+
+00:28:31.760 --> 00:28:35.500
+Istnieje również opcja tworzenia redteamingu.
+
+00:28:35.700 --> 00:28:40.280
+Możesz stworzyć zespół redteam i przetestować swojego agenta pod kątem wytrzymałości,
+
+00:28:40.480 --> 00:28:43.600
+tworząc scenariusze sprawdzające, kiedy system się zawiesi.
+
+00:28:45.280 --> 00:28:51.480
+Zawsze powtarzam, że powinno się przeprowadzać jak najwięcej testów negatywnych podczas tworzenia takich rozwiązań,
+
+00:28:51.580 --> 00:28:56.740
+ponieważ dzięki temu w każdej przewidywalnej sytuacji agent zachowa się dokładnie tak, jak powinien.
+
+00:28:56.740 --> 00:29:02.700
+Nie powinno być tak, że mówi tak, podczas gdy poprawna odpowiedź brzmi nie.
+
+00:29:03.360 --> 00:29:08.460
+Dzięki temu proaktywnie testujesz rozwiązanie, nie czekając, aż ktoś inny wskaże Ci błędy.
+
+00:29:09.400 --> 00:29:11.620
+Wyobraź sobie, że budujesz produkt, prawda?
+
+00:29:11.940 --> 00:29:14.800
+Jesteś firmą, idziesz do klienta, a on go testuje.
+
+00:29:16.100 --> 00:29:20.860
+Jeśli to on znajdzie te wady, może nie być przekonany, nawet jeśli skutecznie je naprawisz,
+
+00:29:20.980 --> 00:29:24.840
+ponieważ teraz w jego umyśle pojawi się wątpliwość, czy chce w to inwestować.
+
+00:29:24.840 --> 00:29:31.610
+To proaktywne podejście, by sprawdzać te rzeczy i testować jak najwięcej scenariuszy,
+
+00:29:31.730 --> 00:29:34.670
+upewniając się, że dochowałem należytej staranności.
+
+00:29:35.830 --> 00:29:37.610
+Wiem, że te scenariusze zawiodą.
+
+00:29:37.830 --> 00:29:39.050
+Ten scenariusz zadziała.
+
+00:29:39.390 --> 00:29:44.270
+Znasz już więc wszystkie wady i zalety swojego produktu i wiesz, jak je ostatecznie naprawić,
+
+00:29:44.370 --> 00:29:46.370
+bo inaczej byś ich nie zidentyfikował.
+
+00:29:47.630 --> 00:29:54.250
+Cóż, uważam, że to kolejny interesujący obszar, w którym trzeba praktykować odpowiedzialną sztuczną inteligencję
+
+00:29:54.250 --> 00:29:58.150
+nie tylko budujesz coś, ale budujesz coś, co jest faktycznie użyteczne.
+
+00:30:03.560 --> 00:30:09.380
+Cóż, myślę, że wydajemy mnóstwo pieniędzy na AI, na tokeny, na budowanie sztucznej inteligencji.
+
+00:30:14.950 --> 00:30:19.990
+Dochodzi do tego bezpieczeństwo i inne koszty, a często pojawia się dyrektor finansowy i pyta,
+
+00:30:20.110 --> 00:30:21.970
+jaki jest zwrot z tej inwestycji?
+
+00:30:26.010 --> 00:30:31.130
+Czy masz może jakieś rady, jak firma może podnieść zwrot z inwestycji w sztuczną inteligencję?
+
+00:30:31.130 --> 00:30:34.080
+To dobre pytanie.
+
+00:30:35.120 --> 00:30:41.000
+Myślę, że wiele osób teraz o tym dyskutuje i jestem pewien, że ktoś właśnie pisze o tym post na LinkedInie.
+
+00:30:44.350 --> 00:30:50.150
+Sądzę, że inwestycje w AI, każdy chce z niej korzystać, bo wie, że to coś, co może ułatwić nam pracę
+
+00:30:50.150 --> 00:30:52.070
+lub zwiększyć naszą produktywność.
+
+00:30:56.340 --> 00:31:00.580
+Kiedy mówimy o używaniu AI, często ludzie nie wiedzą, gdzie chcą ją zastosować.
+
+00:31:02.320 --> 00:31:07.200
+Jaki problem próbuje rozwiązać za pomocą tego narzędzia, jakim jest duży model językowy?
+
+00:31:07.200 --> 00:31:18.030
+Jeśli jesteś firmą z dużym centrum obsługi klienta, prawdopodobnie Twoim zadaniem jest upewnienie się,
+
+00:31:18.210 --> 00:31:24.150
+że podstawowe zapytania obsługuje AI, a dopiero w przypadku bardzo skomplikowanych kwestii włączasz agenta.
+
+00:31:28.040 --> 00:31:29.920
+Przyjmijmy, że to Twój przypadek.
+
+00:31:30.560 --> 00:31:32.920
+Próbujesz może zaoszczędzić czas połączeń.
+
+00:31:35.590 --> 00:31:40.990
+Właśnie tam musisz dostrzec, gdzie możesz rozwiązać problem i upewnić się, że AI jest skuteczna,
+
+00:31:40.990 --> 00:31:46.130
+bo może się okazać, że dany przypadek nie jest odpowiedni do wdrożenia sztucznej inteligencji.
+
+00:31:49.320 --> 00:31:53.840
+Myślę więc, że zaczyna się od zidentyfikowania odpowiedniego zastosowania i zrozumienia,
+
+00:31:54.080 --> 00:31:58.520
+jaki jest mój obecny koszt tego procesu w porównaniu z tym, co może zrobić dla mnie AI.
+
+00:32:00.820 --> 00:32:07.460
+A potem trzeba podejść do tego realistycznie, porównując sytuację, że np. płacę tutaj x milionów funtów.
+
+00:32:07.700 --> 00:32:12.980
+Jeśli tego nie zapłacę i przeniosę te inwestycje gdzie indziej, czy przyniesie mi to zwrot w dłuższej perspektywie?
+
+00:32:12.980 --> 00:32:18.660
+Trzeba też o tym myśleć nie w kategoriach, że zwrot przyjdzie po miesiącu czy dwóch,
+
+00:32:18.800 --> 00:32:22.600
+ale raczej mieć plan, w jakim czasie przewidujesz odzyskanie tych pieniędzy.
+
+00:32:22.960 --> 00:32:27.560
+Np. to nie jest tak, że w ciągu jednego miesiąca otrzymasz pełny zwrot z inwestycji, prawda?
+
+00:32:27.780 --> 00:32:31.080
+To zależy od tego, jak duża lub mała jest to inwestycja.
+
+00:32:31.080 --> 00:32:35.940
+I myślę, że od tego momentu rozpoczyna się faza tworzenia produktu.
+
+00:32:36.940 --> 00:32:44.720
+W tej fazie budowania produktu musisz, tak jak mówiłem, stworzyć solidny projekt, który będzie odpowiadał tej inwestycji, którą realizujesz.
+
+00:32:44.720 --> 00:32:54.940
+Od tego momentu musisz zacząć dostrzegać, że istnieje możliwość, iż ta sztuczna inteligencja pozwoli mi zaoszczędzić powiedzmy 30% inwestycji,
+
+00:32:54.940 --> 00:33:02.640
+którą przeznaczałem na proces A w porównaniu z procesem B, więc myślę, że chodzi o to, że zwrot z inwestycji pojawi się w określonym czasie.
+
+00:33:03.640 --> 00:33:07.580
+Dlatego uważam, że zrozumienie, czy ten zwrot nastąpi, jest kluczowe.
+
+00:33:07.580 --> 00:33:16.040
+To nie będzie tak, że w tydzień, czy może w miesiąc odzyskam całą wartość, więc to jest jedna kwestia, a druga to identyfikacja właściwego przypadku użycia.
+
+00:33:16.040 --> 00:33:21.760
+Myślę, że to są te 4 lub 5 rzeczy, które są niezwykle ważne, gdy jako organizacja próbujecie wdrożyć AI.
+
+00:33:21.980 --> 00:33:29.260
+I oczywiście posiadanie świetnego, odpowiedniego zespołu, ponieważ zatrudnienie właściwych ludzi, którzy budują odpowiednią architekturę jest ważne, bo przecież wiesz, jak to wygląda, prawda?
+
+00:33:29.480 --> 00:33:32.060
+Na przykład, jeśli jesteś architektem platformy danych, prawda?
+
+00:33:32.320 --> 00:33:37.100
+Jeśli zaprojektujesz odpowiednią architekturę obsługującą na przykład 5 różnych produktów, prawda?
+
+00:33:37.100 --> 00:33:40.360
+W niektórych obszarach opóźnienie lub koszt są ważniejsze.
+
+00:33:40.580 --> 00:33:46.120
+W innych przypadkach kluczowe jest przesyłanie danych w czasie rzeczywistym i nie można stosować tych samych rozwiązań w obu.
+
+00:33:46.280 --> 00:33:48.660
+Musisz myśleć o każdym pojedynczym segmencie.
+
+00:33:50.100 --> 00:33:51.220
+To samo dotyczy AI.
+
+00:33:51.420 --> 00:34:01.200
+Twoja architektura, projekt i wszelkie inwestycje, które poczynisz w ten cały produkt lub aplikację, którą budujesz, są kluczem do zapewnienia, że rozwiąże ona konkretny problem.
+
+00:34:01.200 --> 00:34:15.280
+Więc dzisiaj decydujesz, że to będzie coś w rodzaju asystenta kodowania dla Ciebie albo może asystent, który pomoże Ci tworzyć zgłoszenia DevOps czy na przykład zadania w Irze.
+
+00:34:18.910 --> 00:34:22.430
+Jaki jest mój obecny wysiłek w porównaniu do tego, co będzie potem?
+
+00:34:23.110 --> 00:34:24.590
+Ile czasu inwestuję teraz?
+
+00:34:25.410 --> 00:34:27.310
+Ile czasu zajmie to po wdrożeniu AI?
+
+00:34:27.310 --> 00:34:34.010
+Ile pieniędzy przeznaczano na ten produkt wcześniej, a ile planuję odzyskać w ciągu roku lub trzech lat?
+
+00:34:35.410 --> 00:34:40.310
+I w ten sposób powinni do tego podchodzić, zamiast oczekiwać, że wszystko stanie się za jednym zamachem.
+
+00:34:41.430 --> 00:34:42.310
+A także proces doskonalenia.
+
+00:34:43.270 --> 00:34:45.030
+Trzeba ciągle ulepszać aplikację.
+
+00:34:45.270 --> 00:34:48.690
+Często jest tak, że coś po prostu zostaje zbudowane i tak sobie leży.
+
+00:34:48.870 --> 00:34:53.230
+Ale wiesz, duże modele językowe muszą być monitorowane, bo czasem się zmieniają.
+
+00:34:53.390 --> 00:34:56.430
+Mogą halucynować nawet wtedy, gdy wszystko zrobiłeś dobrze.
+
+00:34:56.430 --> 00:34:59.910
+Więc musisz stale monitorować i śledzić, jak działają.
+
+00:35:00.090 --> 00:35:06.430
+A jeśli uznasz, że w pewnym momencie możesz zrobić coś lepiej, bo wiesz, kwestia kontekstu, który dostarczasz modelom, prawda?
+
+00:35:06.750 --> 00:35:09.570
+Musisz usuwać stare dane, jeśli już ich nie używasz.
+
+00:35:09.770 --> 00:35:14.170
+W przeciwnym razie trudno będzie komukolwiek sprawdzić każdy aspekt tej aplikacji.
+
+00:35:16.960 --> 00:35:24.720
+Uważam więc, że budowanie takiego produktu ma tak wiele etapów, że zespół produktowy musi dopilnować, aby działał on dokładnie tak, jak powinien.
+
+00:35:24.720 --> 00:35:34.200
+I to w zasadzie moment, w którym zaczyna się zwrot z inwestycji, bo to cały cykl, powiedziałbym, od początku do końca.
+
+00:35:34.340 --> 00:35:36.080
+Tak, mówisz o halucynacjach.
+
+00:35:39.560 --> 00:35:47.620
+Myślę, że widzę, iż modele stają się coraz lepsze, ale żyjemy teraz w świecie agentów, a gdzie jeden agent mówi drugiemu, co ma robić i tak dalej.
+
+00:35:47.620 --> 00:36:00.510
+Więc jest wielu, powiedziałbym, specjalistów czy ekspertów, myślę, że pomysł budowania różnych ekspertów wywodzi się z modelu Mistral.
+
+00:36:04.480 --> 00:36:10.060
+Ale jak możemy monitorować wyniki i upewnić się, że w tych systemach nie ma uprzedzeń ani halucynacji?
+
+00:36:10.060 --> 00:36:15.640
+Więc kiedy mówimy o halucynacjach, prawda?
+
+00:36:17.280 --> 00:36:25.240
+Wiem, że najnowsze modele, które otrzymaliśmy od różnych firm zajmujących się AI, są nieco lepsze, ale oczywiście problem nadal istnieje.
+
+00:36:26.260 --> 00:36:27.940
+Halucynacje wciąż się zdarzają.
+
+00:36:28.180 --> 00:36:30.520
+Obecnie ludzie używają ustawień temperatury.
+
+00:36:30.780 --> 00:36:35.040
+Mają do dyspozycji różne ustawienia, które mogą wykorzystać do kontrolowania halucynacji.
+
+00:36:35.260 --> 00:36:39.900
+Uważam jednak, że podczas testowania aplikacji powinna istnieć pewna baza odniesienia.
+
+00:36:39.900 --> 00:36:45.660
+Jakie zachowanie mojej aplikacji jest akceptowalne oraz jakie jest zamierzone zachowanie?
+
+00:36:45.940 --> 00:36:56.740
+Jeśli mój agent ma halucynować i wykazywać odchylenia np. rzędu od 5 do 10%, to prawdopodobnie uznam, że nie jest gotowy na wdrożenie, ponieważ po prostu nie mógłbym tego zaakceptować.
+
+00:36:56.900 --> 00:37:08.860
+Uważam więc, że przy tworzeniu aplikacji, zwłaszcza w kontekście halucynacji, należy uwzględnić różne przypadki, w których testuje się te halucynacje, częstotliwość ich występowania i ustalić bazę odniesienia.
+
+00:37:08.860 --> 00:37:22.830
+Jeśli np. wynik pewności, confidence score odnośnie halucynacji wskazuje na niewielkie odchylenie, powiedzmy rzędu 0,1, czyli bardzo małe, a odpowiedź jest poprawna.
+
+00:37:22.830 --> 00:37:34.470
+Myślę, że to jedna z tych rzeczy, które trzeba sprawdzać za każdym razem, a następnie przetestować wielokrotnie, aby ustalić bazę odniesienia i akceptowalny procentowy poziom.
+
+00:37:34.470 --> 00:37:46.810
+Można również stworzyć wyniki pewności, np. jeśli aplikacja za każdym razem daje mi powyżej 90% pewności, wiem, że będzie poprawna, a do tego zautomatyzować pewne kontrole na każdym kroku.
+
+00:37:48.130 --> 00:37:52.370
+Nie w trakcie całej konwersacji, ale w każdej turze, przy każdej interakcji.
+
+00:37:52.370 --> 00:37:58.730
+To również uważam za bardzo ważne, a jeśli wynik spada poniżej tej bazy, to musimy się temu przyjrzeć.
+
+00:37:58.930 --> 00:38:00.750
+Musi więc istnieć odpowiedni proces.
+
+00:38:01.010 --> 00:38:05.610
+Uważam, że ten proces można częściowo zautomatyzować, ale ktoś i tak będzie musiał to sprawdzać.
+
+00:38:05.810 --> 00:38:11.710
+Konieczny jest udział człowieka, zwłaszcza jeśli pracujesz w branżach bardzo wrażliwych, np. w ochronie zdrowia.
+
+00:38:11.710 --> 00:38:20.220
+Musisz mieć pewność, że ktoś stale monitoruje te rzeczy, ponieważ nie można pozwolić sobie na błędy w wynikach.
+
+00:38:22.310 --> 00:38:26.210
+Zawsze podkreślam, że nie można ryzykować w kwestii tego, co tworzy system.
+
+00:38:26.510 --> 00:38:30.870
+Musimy więc upewnić się, że zawsze sprawdzamy te rzeczy krok po kroku w każdym procesie.
+
+00:38:30.870 --> 00:38:40.430
+Warto więc budować ewaluacje sprawdzające np. trafność, dokładność, spójność wyników, czy jest zachowana zgodność z zadaniem, co oznacza, że wykonuje ono to, co powinno,
+
+00:38:40.430 --> 00:38:50.230
+a następnie przekazywać pewien rodzaj informacji zwrotnej, swego rodzaju pętlę sprzężenia, aby model językowy mógł się doskonalić i szukać lepszych sposobów rozwiązywania tego samego problemu.
+
+00:38:50.410 --> 00:38:53.870
+Być może, jeśli dostanie lepszy, odpowiednio ustrukturyzowany prompt.
+
+00:38:53.870 --> 00:38:59.370
+Myślę, że takie rzeczy pomagają zrozumieć, skąd biorą się halucynacje i jak możemy je naprawić.
+
+00:39:00.070 --> 00:39:04.870
+Nie chodzi tylko o ustawienia, ale także o to, jak podchodzisz do wyników, gdy już je otrzymasz.
+
+00:39:05.050 --> 00:39:12.000
+Myślę, że teraz widzimy, że każdy produkt w domu zawiera AI.
+
+00:39:16.900 --> 00:39:21.720
+Mój odkurzacz, mój ekspres do kawy, wszystkie mają teraz w sobie sztuczną inteligencję.
+
+00:39:23.990 --> 00:39:25.810
+Widzę, że to nowy, modny termin.
+
+00:39:26.810 --> 00:39:30.230
+Widzę monitor i widzę napis odpowiedzialna sztuczna inteligencja.
+
+00:39:31.670 --> 00:39:37.010
+Nie wiem, co to robi, ale odpowiedzialna AI to nowe hasło na LinkedInie jest wszędzie.
+
+00:39:39.450 --> 00:39:41.230
+Co to właściwie oznacza w praktyce?
+
+00:39:42.230 --> 00:39:43.170
+Odpowiedzialna AI
+
+00:39:43.170 --> 00:39:54.010
+Odpowiedzialna AI oznacza zasadniczo używanie aplikacji sztucznej inteligencji w taki sposób, aby faktycznie wypełniały zadania, które im wyznaczyłeś.
+
+00:39:57.830 --> 00:40:07.110
+Jeśli na przykład na początku, gdy pojawił się szak, wiem, że wielu ludzi po prostu wrzucało tam dane, myśląc, że system po prostu przetworzy wszystkie informacje i na tym koniec.
+
+00:40:07.110 --> 00:40:15.570
+Ale nie można wprowadzać byle jakich, przypadkowych danych do aplikacji, bo to w końcu duże modele językowe.
+
+00:40:20.600 --> 00:40:28.580
+Efektywne korzystanie z AI jest ważne, by mieć pewność, że kiedy otrzymujesz odpowiedź, jako użytkownik wiesz, czy jest ona poprawna, czy błędna.
+
+00:40:33.510 --> 00:40:39.730
+Chodzi mi o to, skąd ludzie mają wiedzieć, że AI daje błędną odpowiedź, jeśli nie są ekspertami w danej dziedzinie.
+
+00:40:39.730 --> 00:40:44.310
+Więc zrozumienie, czy mogę polegać na tym wyniku i czy mogę mu zaufać.
+
+00:40:45.130 --> 00:40:51.930
+Jeśli więc generujesz jakieś treści, na przykład używasz AI do burzy mózgów, czy uważasz, że ten pomysł będzie praktyczny?
+
+00:40:52.890 --> 00:40:57.130
+I na przykład, jeśli pytasz lub szukasz informacji, czy te linki są wiarygodne?
+
+00:40:58.170 --> 00:41:01.050
+Czy to właściwe linki i czy te informacje są poprawne?
+
+00:41:01.050 --> 00:41:08.510
+Niedawno testowałem jeden z przykładów, próbowałem zbudować agenta, który zajmowałby się na przykład płaceniem mojego podatku lokalnego, rozumiesz?
+
+00:41:08.510 --> 00:41:12.090
+Chciałem sprawdzić, w jaki sposób pobierze on dane.
+
+00:41:12.330 --> 00:41:20.550
+Na początku podał mi jakąś zmyśloną stronę, więc pomyślałem, ten link prowadzi donikąd, to nawet nie jest właściwa witryna, a zawarte tam informacje były błędne.
+
+00:41:21.050 --> 00:41:29.250
+Zatem mierzenie i porównywanie tego, jaki wynik otrzymuje, z tym, jaki powinien być realistyczny wynik, to podstawa odpowiedzialnego korzystania z narzędzia.
+
+00:41:29.250 --> 00:41:39.950
+Szczególnie, żeby nie ufać ślepo wszystkiemu, co dostajemy, bo nawet na tych platformach, na dole paska, w którym wpisujesz polecenie, jest napisane, że mogą generować nieprawdziwe odpowiedzi.
+
+00:41:41.330 --> 00:41:46.170
+Myślę więc, że wszystko zaczyna się od zrozumienia, że przed użyciem trzeba wszystko sprawdzić.
+
+00:41:46.170 --> 00:41:57.990
+Nawet jeśli nie jest to aplikacja firmowa, zwłaszcza jeśli używasz na przykład szag lub jakiegokolwiek innego narzędzia, a i dostępnego na rynku, a jest ich teraz całe mnóstwo.
+
+00:42:00.360 --> 00:42:05.200
+Myślę też o używaniu tego na przykład w telefonie, w codziennym życiu czy w innych sprawach.
+
+00:42:05.200 --> 00:42:09.220
+Załóżmy więc, że planujesz trasę podróży, prawda?
+
+00:42:10.080 --> 00:42:13.680
+To chyba jeden z najczęstszych przypadków użycia, o jakich słyszałem.
+
+00:42:14.720 --> 00:42:21.080
+Trzeba upewnić się, że podaję właściwe opcje lotów, a potem sprawdzić, czy te linki do lotów są rzeczywiście aktywne.
+
+00:42:21.080 --> 00:42:37.270
+Wszystko zaczyna się od tych małych kroków, a na poziomie korporacyjnym oczywiście wiemy, że potrzebujemy więcej testów, więcej ocen, wykorzystania modelu LLM jako sędziego i upewnienia się, że wszystko to współgra, by zapewnić większą odpowiedzialność.
+
+00:42:38.710 --> 00:42:50.590
+Jeśli pracujesz w organizacji i zauważysz, że w jakimś momencie narzędzie daje błędne odpowiedzi, podziel się tym z innymi, żeby byli świadomi, bo być może zidentyfikowałeś przypadek, z którym inni jeszcze się nie zetknęli.
+
+00:42:50.590 --> 00:42:56.170
+Dzięki temu będą też świadomi, że może się tak zdarzyć i że można otrzymać błędny wynik w takiej sytuacji.
+
+00:42:56.390 --> 00:43:02.490
+Myślę więc, że zaczyna się to od dzielenia się wiedzą, a potem oczywiście od organizowania spotkań społeczności, tak jak to robimy.
+
+00:43:02.730 --> 00:43:06.750
+Wiele osób przychodzi tam, dzieli się swoimi projektami i rzeczami, które odkryli.
+
+00:43:06.970 --> 00:43:14.590
+Myślę też, że słuchanie innych ludzi i uczenie się od nich na tej drodze pomaga, bo na przykład mogli oni napotkać przypadek użycia, którego ty nie znasz.
+
+00:43:14.590 --> 00:43:28.030
+Więc teraz będziesz wiedzieć, okej, może pomyślę o tym następnym razem, gdy będę budować coś nowego, że mogę trafić na ten sam scenariusz i postaram się nie wpaść w sytuację, w której muszę wykonać czarną robotę, by to zinterpretować.
+
+00:43:28.230 --> 00:43:33.910
+Uważam więc, że zaczyna się od wielu praktyk, aby upewnić się, że korzystasz ze sztucznej inteligencji w sposób odpowiedzialny.
+
+00:43:34.050 --> 00:43:34.310
+Tak.
+
+00:43:36.010 --> 00:43:40.270
+Cóż, właściwie wiele firm sprzedaje ramy zarządzania sztuczną inteligencją.
+
+00:43:40.270 --> 00:43:43.170
+Jest tego mnóstwo.
+
+00:43:44.250 --> 00:43:49.110
+Czy firma naprawdę potrzebuje ram zarządzania AI? Czy wystarczą ramy zarządzania IT-I danymi?
+
+00:43:49.870 --> 00:43:51.830
+Jakie jest Twoje zdanie na ten temat?
+
+00:43:52.250 --> 00:43:58.850
+Uważam, że zarządzanie sztuczną inteligencją powinno, w szerszej perspektywie, być wbudowane w proces od samego początku.
+
+00:44:00.030 --> 00:44:05.430
+Ponieważ myślę, że czasami budujemy wszystko, a dopiero potem myślimy o zarządzaniu, powiedziałbym.
+
+00:44:05.430 --> 00:44:12.330
+Więc uważam, że powinno być obecne na starcie i jest to jeden z powodów, dla których Twoja sztuczna inteligencja jest naprawdę gotowa.
+
+00:44:13.090 --> 00:44:21.910
+Bo jeśli Twoje wszystkie różne procesy, które są ważne, na przykład pracujesz dla firmy, która jest bardzo wrażliwa ze względu na dane lub kwestie prawne, jak na przykład
+
+00:44:21.910 --> 00:44:26.270
+umowy o zachowaniu poufności, NDA i tak dalej.
+
+00:44:26.930 --> 00:44:30.070
+Więc jest bardzo ważne, abyś zadbał o zarządzanie.
+
+00:44:31.350 --> 00:44:42.410
+Bo byłoby dość zaskakujące, gdyby ktoś zaczął z tego korzystać, wiesz, mając tego rodzaju informacje, a Ty nie zadbałeś o etykę i upewnienie się, że wszystkie wrażliwe dane są odpowiednio traktowane.
+
+00:44:42.410 --> 00:44:47.010
+Uważam, że kładzie się na to duży nacisk.
+
+00:44:48.930 --> 00:44:53.930
+Myślę więc, że powinieneś uczynić to częścią samej architektury już na początku procesu.
+
+00:44:55.370 --> 00:44:59.010
+Nie powinno to być coś, o czym pomyślimy dopiero po zbudowaniu produktu.
+
+00:44:59.190 --> 00:45:01.890
+Powinno to być wbudowane w proces od samego początku.
+
+00:45:01.890 --> 00:45:19.240
+Cóż, myślę, że jeśli jesteś firmą B2B lub B2C, to bez odpowiedniego nadzoru nie jestem pewien, czy uda się przekonać ludzi do zakupu czegokolwiek, ponieważ muszą oni przejść przez weryfikację, aby upewnić się, że produkt jest rzeczywiście gotowy do użycia przez użytkowników.
+
+00:45:23.220 --> 00:45:25.480
+Więc tak uważam, że to niezwykle ważne.
+
+00:45:26.080 --> 00:45:30.100
+Jeśli chodzi o ramy, to wiele firm sprzedaje gotowe struktury zarządzania.
+
+00:45:30.100 --> 00:45:33.980
+To, czy faktycznie z nich korzystają, zależy już od każdej organizacji z osobna.
+
+00:45:33.980 --> 00:45:42.180
+Powiedziałbym, że najlepiej jest wdrożyć je od samego początku i sprawdzić, czy dane ramy będą faktycznie wartościowe lub przydatne dla Twojego produktu bądź firmy, w której pracujesz.
+
+00:45:42.340 --> 00:45:50.820
+Jeśli masz na przykład własne wewnętrzne zespoły do spraw, zarządzania, powiedzmy zespoły do spraw, zarządzania sztuczną inteligencją, mogą one wesprzeć Cię w tym procesie, więc to zależy.
+
+00:45:51.080 --> 00:45:56.180
+Jeśli nie masz wewnętrznych zespołów, które mogą Ci pomóc, możesz poszukać wsparcia z zewnątrz, ale wszystko zależy od konkretnej firmy.
+
+00:45:56.180 --> 00:46:00.920
+Nie sądzę więc, aby jedno rozwiązanie pasowało do wszystkich. Myślę, że trzeba do tego podchodzić indywidualnie, przypadek po przypadku.
+
+00:46:00.920 --> 00:46:11.020
+Mniejsze firmy mogą nie mieć dużego zespołu do spraw zarządzania, więc mogą potrzebować zewnętrznego wsparcia, ale niektóre firmy dysponują dużymi zespołami, które mogą wspierać je w tych procesach.
+
+00:46:11.620 --> 00:46:14.120
+Tak. Co sądzisz o regulacjach prawnych?
+
+00:46:14.400 --> 00:46:24.560
+Myślę, że mamy tu również dwa obozy. Z jednej strony są ci, którzy twierdzą, że spowalniają one innowacje, a z drugiej ci, którzy uważają, że budują zaufanie. Co o tym sądzisz?
+
+00:46:24.560 --> 00:46:38.880
+Sądzę, że istnieją branże, w których jest to istotne. W pewnym sensie chodzi też o zapewnienie, że to, co tworzysz, jest niezawodne i godne zaufania, tak jak wspomniałem.
+
+00:46:38.880 --> 00:46:42.700
+To dwie strony tego samego medalu.
+
+00:46:42.700 --> 00:46:51.520
+Uważam jednak, że jeśli w Twojej branży obowiązują takie zasady i trzeba spełnić wszystkie te kryteria, to po prostu musisz przez to przejść.
+
+00:46:55.530 --> 00:47:03.810
+Lepiej sprawdzić wszystko wcześniej, niż po prostu wypuszczać produkt na rynek. Innowacja jest dobra tylko wtedy, gdy jest używana odpowiedzialnie i jest bezpieczna.
+
+00:47:03.810 --> 00:47:19.920
+Więc myślę, że to faktycznie dwie strony tego samego medalu. Tak, myślę, że niektóre branże będą musiały upewnić się, że pokonają wszystkie te bariery, zanim faktycznie osiągną punkt, w którym ich produkt będzie naprawdę gotowy do użycia przez konsumentów.
+
+00:47:24.180 --> 00:47:30.400
+I cóż, to jest niesamowite, jak ważna jest według Ciebie ta społeczność w tym obszarze sztucznej inteligencji?
+
+00:47:30.400 --> 00:47:44.630
+O, społeczności. Mam na myśli to, że jest ich teraz mnóstwo. Uważam, że społeczności są ważne i myślę, że warto też słuchać tego, co wnoszą inni, na przykład co budują.
+
+00:47:45.370 --> 00:47:58.290
+Ponieważ myślę, że współpraca i dzielenie się wiedzą to jeden z najlepszych sposobów na naukę nowej technologii, czy w zasadzie jakiejkolwiek technologii i myślę, że na wielu wydarzeniach, w których uczestniczyłem, nauczyłem się wielu rzeczy stworzonych przez innych.
+
+00:47:58.290 --> 00:48:04.290
+Wzbudziło to również moje zainteresowanie w tym sensie, że można porozmawiać z tymi ludźmi o podejściach, które zastosowali.
+
+00:48:05.110 --> 00:48:08.570
+Tworzy to więc platformę dla ludzi, aby mogli podnosić swoje kwalifikacje.
+
+00:48:08.790 --> 00:48:18.290
+Na przykład ktoś wywodzi się z inżynierii, powiedzmy inżynierii oprogramowania, więc znakodowanie wie, jak budować architekturę oprogramowania, SDLC i całą resztę.
+
+00:48:18.450 --> 00:48:28.170
+Ale może chce zrozumieć więcej na temat AI, czyli na przykład generatywnej sztucznej inteligencji, dużych modeli językowych, tego jak są budowane i jak przetwarzają informacje.
+
+00:48:28.470 --> 00:48:35.710
+Oczywiście w sieci jest wiele kursów, ale spotkania społeczności stanowią swego rodzaju centralne miejsce, do którego można się udać.
+
+00:48:35.930 --> 00:48:44.090
+Zazwyczaj mówię ludziom, że nie trzeba chodzić wszędzie, trzeba wybierać te wydarzenia, na których można się najwięcej nauczyć, bo każde z nich oferuje coś innego.
+
+00:48:44.090 --> 00:48:52.130
+Na przykład niektóre wydarzenia dotyczą zaawansowanej AI, inne obejmują tematy pośrednie, a jeszcze inne są na bardzo wczesnym etapie.
+
+00:48:54.320 --> 00:49:04.200
+Wybierasz więc to, czego naprawdę chcesz się nauczyć lub to, co jest bardziej istotne w Twojej pracy, a następnie możesz wziąć udział w tych wydarzeniach, uczyć się z nich i zadawać pytania.
+
+00:49:04.200 --> 00:49:09.240
+Ponieważ ciekawość jest czymś niezwykle ważnym, zwłaszcza w dzisiejszym świecie.
+
+00:49:09.460 --> 00:49:16.240
+Aby dowiedzieć się i zrozumieć więcej, powinieneś zadawać pytania, jeśli masz jakiekolwiek wątpliwości lub niejasności, aby uczyć się na bieżąco.
+
+00:49:16.240 --> 00:49:24.560
+Uważam, że spotkania społeczności są zdecydowanie bardzo, bardzo ważne, ponieważ zapewniają taką wolną przestrzeń, w której można się naprawdę uczyć od innych ludzi.
+
+00:49:24.920 --> 00:49:33.340
+Niezależnie od tego, czy jesteś uczestnikiem, prelegentem, czy może organizatorem, dużo się nauczysz, ponieważ poznasz różne i zróżnicowane perspektywy.
+
+00:49:33.620 --> 00:49:44.340
+Jeśli jestem analitykiem danych, będę patrzeć przez pryzmat analizy danych, jeśli ktoś inny jest inżynierem oprogramowania, będzie patrzeć przez pryzmat inżynierii, a ktoś z analityki będzie patrzeć przez pryzmat analityczny.
+
+00:49:44.340 --> 00:49:49.280
+Każdy używa innych narzędzi i to będzie wszędzie, więc dobrze jest wiedzieć, co się dzieje.
+
+00:49:49.620 --> 00:50:02.460
+Na przykład w analityce widzimy, że sztuczna inteligencja konwersacyjna jest jednym z omawianych tematów, a w inżynierii oprogramowania bardziej chodzi o to, że możemy używać AI do pisania kodu lub tworzenia asystentów programowania.
+
+00:50:02.660 --> 00:50:13.640
+A jeśli jesteś analitykiem danych, pomyślisz na przykład używam teraz ML Ops, może zacznę używać LLM Ops, albo wykorzystam duże modele językowe do modelowania predykcyjnego, jak mogą mnie tam wesprzeć.
+
+00:50:13.640 --> 00:50:18.680
+Albo jeśli zajmujesz się finansami, marketingiem lub sprzedażą, zastanawiasz się, jak mogę wykorzystać AI.
+
+00:50:18.900 --> 00:50:24.140
+Na przykład, czy AI będzie w stanie pomóc mi tworzyć raporty, kampanie i analizować dane z moich kampanii?
+
+00:50:24.520 --> 00:50:30.720
+Myślę więc, że istnieją różne perspektywy, więc warto je wszystkie poznać i dowiedzieć się, jak ludzie z nich korzystają.
+
+00:50:30.840 --> 00:50:35.080
+A jeśli masz coś do przekazania, zdecydowanie powinieneś się tą wiedzą podzielić.
+
+00:50:35.080 --> 00:50:51.000
+Tak, Women in Data to organizacja non-profit, która powstała w 2015 roku w Stanach Zjednoczonych,
+
+00:50:51.000 --> 00:50:54.600
+a nasz oddział liczy obecnie, myślę, prawie 900 członkiń.
+
+00:50:54.920 --> 00:50:58.080
+Jestem częścią tej społeczności od dawna i prowadzę ten oddział.
+
+00:50:58.420 --> 00:51:06.760
+Zorganizowałam już chyba 35 lub 40 wydarzeń w ciągu ostatnich kilku lat i oczywiście społeczność urosła teraz o od 40 do 50%.
+
+00:51:06.760 --> 00:51:14.100
+Mamy wiele różnych kobiet z różnych środowisk i organizujemy wydarzenia, aby pomóc im w mentoringu, na przykład w znajdowaniu ról zawodowych.
+
+00:51:14.340 --> 00:51:18.040
+Myślę, że mamy teraz oddziały w 57 krajach, czy coś koło tego.
+
+00:51:18.260 --> 00:51:23.500
+I oczywiście jest to jeden z największych oddziałów w Europie, ten, który mamy obecnie w Wielkiej Brytanii.
+
+00:51:23.660 --> 00:51:27.900
+Tak, to bardzo wspierające i fajne miejsce, do którego każdy może dołączyć.
+
+00:51:28.520 --> 00:51:31.500
+Każdy, niezależnie od tego, czy jest kobietą, czy nie.
+
+00:51:32.320 --> 00:51:36.780
+Mogą być częścią społeczności, prowadzić własne sesje i być mentorami dla innych.
+
+00:51:37.140 --> 00:51:40.740
+Organizujemy też dataton, myślę, że w ciągu najbliższych kilku miesięcy.
+
+00:51:40.740 --> 00:51:46.140
+Więc jeśli ktoś chce stworzyć zespół i wziąć udział, jestem pewna, że będzie tam jakiś temat związany z AI.
+
+00:51:46.440 --> 00:51:49.060
+Myślę, że tematem przewodnim tym razem jest gotowanie.
+
+00:51:49.340 --> 00:51:52.860
+Wszystkie dane będą dotyczyć gotowania, ale każdy stworzy coś własnego.
+
+00:51:53.280 --> 00:51:54.660
+Są też projekty poboczne.
+
+00:51:54.900 --> 00:51:58.860
+Jeśli ktoś chce połączyć siły i zbudować projekt, taka opcja również istnieje.
+
+00:51:59.100 --> 00:52:01.000
+Jest więc wiele rzeczy, które oferujemy.
+
+00:52:01.000 --> 00:52:03.200
+I tak, to organizacja non-profit.
+
+00:52:04.680 --> 00:52:08.180
+Możesz dołączyć za darmo i korzystać z wartości, które oferujemy.
+
+00:52:10.320 --> 00:52:12.660
+Myślę, że masz też inną społeczność.
+
+00:52:13.520 --> 00:52:14.760
+To Builders Foundry.
+
+00:52:15.540 --> 00:52:15.840
+Tak.
+
+00:52:17.520 --> 00:52:21.840
+Zaczęłam Builders Foundry w tym roku i mamy już ponad 150 członków.
+
+00:52:23.740 --> 00:52:29.100
+W tym roku zorganizowaliśmy tylko dwa lub trzy wydarzenia, bo zależało nam na ich wysokiej jakości.
+
+00:52:29.100 --> 00:52:32.100
+Budujemy je krok po kroku.
+
+00:52:33.600 --> 00:52:35.160
+Robię to razem z innym MVP.
+
+00:52:36.420 --> 00:52:38.200
+Wspólnie tworzymy tę społeczność.
+
+00:52:40.800 --> 00:52:49.440
+Skupiamy się głównie na inżynierii oprogramowania, architekturze, AI i startupach, bo w Londynie jest ich teraz znacznie więcej niż kiedyś, zwłaszcza przez AI.
+
+00:52:49.440 --> 00:52:56.620
+Szukamy ludzi, którzy chcą dzielić się swoją praktyczną wiedzą i doświadczeniem.
+
+00:52:56.860 --> 00:52:59.940
+Nie szkodzi, jeśli coś nie zadziałało, to też jest w porządku.
+
+00:53:00.180 --> 00:53:02.440
+Chcemy po prostu wiedzieć, co działa, a co nie.
+
+00:53:03.060 --> 00:53:05.320
+To społeczność prowadzona przez praktyków.
+
+00:53:06.120 --> 00:53:09.200
+Szukamy więc osób, które działają aktywnie w tej dziedzinie.
+
+00:53:09.200 --> 00:53:12.940
+Wydarzenie inaugurujące mieliśmy w kwietniu.
+
+00:53:14.120 --> 00:53:17.740
+Kolejne było w zeszłym miesiącu, a następne planujemy we wrześniu.
+
+00:53:18.940 --> 00:53:22.460
+Okej, świetnie. Przejdźmy teraz do szybkiej rundy pytań.
+
+00:53:23.540 --> 00:53:25.620
+Powiedz pierwsze, co przyjdzie Ci do głowy.
+
+00:53:25.620 --> 00:53:31.060
+Więc kawa, herbata czy napój energetyczny podczas pracy nad projektem?
+
+00:53:35.840 --> 00:53:38.460
+Okej, uch trzecie, uch napoje energetyczne.
+
+00:53:39.700 --> 00:53:42.180
+Okej. Uch Power BI czy Excel?
+
+00:53:43.020 --> 00:53:43.580
+Uch oba.
+
+00:53:46.690 --> 00:53:47.830
+Uch Python czy SQL?
+
+00:53:49.450 --> 00:53:52.830
+O, myślę, że oba, ponieważ korzystam z obu, więc...
+
+00:53:53.510 --> 00:53:56.170
+Tak. Uch Prodigy czy Fine Tuning?
+
+00:53:56.170 --> 00:54:08.350
+Ja, uch to znaczy, to zależy od przypadku, więc nie mogę wybrać jednego lub drugiego, ale jeśli miałabym się na coś zdecydować, to jeśli to proste, wybrałabym Fine Tuning.
+
+00:54:08.550 --> 00:54:11.670
+Jeśli to nie jest prosty przypadek użycia, wybrałabym to drugie.
+
+00:54:11.830 --> 00:54:14.470
+Tak. Twój największy trik na produktywność?
+
+00:54:15.810 --> 00:54:16.290
+Skupienie.
+
+00:54:17.490 --> 00:54:19.090
+Ulubiony produkt Microsoftu?
+
+00:54:19.370 --> 00:54:24.430
+Ulubiony produkt Microsoftu? O, jest ich tak wiele. Nie sądzę, bym mogła wybrać jeden.
+
+00:54:24.430 --> 00:54:32.310
+Uch, gdyby Microsoft przyszedł do Ciebie i powiedział, że dostaniesz wszystkie pieniądze i zasoby, których potrzebujesz, jaką funkcję byś rozwinęła?
+
+00:54:35.770 --> 00:54:40.190
+Uch, myślę, że prawdopodobnie byłoby to w Fast Track, ponieważ z tego korzystam, wiesz.
+
+00:54:40.710 --> 00:54:46.810
+Uch, tak, prawdopodobnie rozszerzyłabym funkcję zarządzania pamięcią, żeby oferowała znacznie więcej możliwości, tak.
+
+00:54:48.980 --> 00:54:51.600
+Um, tak, teraz uch, przejdę do moich głównych pytań.
+
+00:54:53.900 --> 00:54:55.820
+Um, pierwsze pytanie, co jest uch, tak?
+
+00:55:02.470 --> 00:55:05.090
+Tak największym nieporozumieniem ludzi na temat AI?
+
+00:55:05.090 --> 00:55:08.640
+Uch, że AI jak?
+
+00:55:11.330 --> 00:55:16.230
+Że może rozwiązać wiele problemów, ale to nie jest tak, że musi być wszędzie i we wszystkim.
+
+00:55:16.530 --> 00:55:20.630
+Musisz zidentyfikować przypadek użycia, żeby rozwiązało ten problem za Ciebie.
+
+00:55:22.860 --> 00:55:28.620
+Więc pomoże Ci tylko wtedy, gdy wiesz, gdzie użyć go efektywnie i w jaki sposób chcesz go efektywnie używać.
+
+00:55:28.780 --> 00:55:32.180
+Tak, świetnie. Dziękuję, że uch dołączyłaś do mnie dzisiaj.
+
+00:55:32.180 --> 00:55:39.540
+Bardzo podoba mi się ta uch rozmowa, ponieważ pokazuje, że sukces w AI to nie tylko duże modele językowe czy najnowsze ogłoszenia.
+
+00:55:39.540 --> 00:55:46.760
+Chodzi o połączenie zaufanych danych, odpowiedzialnego zarządzania, solidnej inżynierii i odpowiedniego nastawienia biznesowego.
+
+00:55:46.760 --> 00:55:49.120
+Więc tak, dziękuję za bycie tutaj.
+
+00:55:50.540 --> 00:55:56.320
+I uch tak, wszystkich słuchaczy odsyłam do linków w opisie odcinka, żebyście mogli skontaktować się z Szragwi.
+
+00:55:59.420 --> 00:56:04.980
+Um i tak, jeśli podobał Wam się ten odcinek, zostawcie recenzję i powiedzcie o nim swoim kolegom.
+
+00:56:05.660 --> 00:56:09.320
+I tak, dziękuję za słuchanie i dziękuję Szragwi, że uch byłaś tutaj.
+
+00:56:09.580 --> 00:56:11.120
+Dziękuję, że mnie zaprosiłeś.
+
+00:56:11.260 --> 00:56:13.140
+Tak, wspaniale się z Tobą rozmawiało.
+
+00:56:13.300 --> 00:56:14.120
+Tak, do widzenia.
+
+00:56:14.340 --> 00:56:15.500
+Ciao, na zdrowie.
+
+00:56:15.640 --> 00:56:15.760
+Pa.
+
+00:56:15.760 --> 00:56:15.880
+Pa.

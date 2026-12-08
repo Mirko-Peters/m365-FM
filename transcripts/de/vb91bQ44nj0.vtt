@@ -1,0 +1,1672 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:04.260
+Ob Sie IT-Profi, Entwickler oder Führungskraft sind, wir haben die passenden Sessions für Sie.
+
+00:00:04.640 --> 00:00:04.800
+Sie!
+
+00:00:06.100 --> 00:00:10.600
+An zehn vollen Tagen können Sie zahlreiche Technologien entdecken und sich mit einer globalen Community vernetzen.
+
+00:00:11.540 --> 00:00:14.760
+Seien Sie live dabei und nehmen Sie praktische Erkenntnisse für Ihr Unternehmen mit.
+
+00:00:15.820 --> 00:00:21.180
+Januar 2027. Zehn Tage. Eine Microsoft-Community. Die Anmeldung ist jetzt geöffnet.
+
+00:00:22.500 --> 00:00:26.160
+Gehen Sie auf m35mo60conf.net und sichern Sie sich noch heute Ihren Platz.
+
+00:00:26.760 --> 00:00:29.020
+Das ist m35mo60conf.net.
+
+00:00:30.180 --> 00:00:35.140
+Melden Sie sich jetzt unter m35mo60conf.net an. Wir sehen uns im Januar live.
+
+00:00:38.130 --> 00:00:40.230
+Willkommen zurück beim m63m-Podcast.
+
+00:00:41.050 --> 00:00:46.530
+Heute sprechen wir über etwas, von dem jedes Unternehmen abhängt, worüber aber nur wenige wirklich nachdenken wollen.
+
+00:00:46.870 --> 00:00:47.390
+Integration.
+
+00:00:49.670 --> 00:00:54.490
+Anwendungen müssen kommunizieren, Daten müssen fließen, APIs müssen sich verbinden,
+
+00:00:54.870 --> 00:00:57.390
+Geschäftsprozesse müssen Systemgrenzen überschreiten.
+
+00:00:57.390 --> 00:01:11.570
+Und irgendwo dahinter muss jemand sicherstellen, dass alles nicht zusammenbricht, wenn sich APIs ändern, Systeme ausfallen oder das Unternehmen entscheidet, dass die Prozesse von gestern nicht mehr ausreichen.
+
+00:01:11.570 --> 00:01:23.680
+Mein Gast heute ist Sonny Gilson, Microsoft-MVP, der auf Azure Integration Services spezialisiert ist, mit besonderem Fokus auf Azure Logic Apps.
+
+00:01:26.000 --> 00:01:30.120
+Sonny beschreibt seine Mission ganz einfach. Komplexe Integration. Einfach machen.
+
+00:01:30.120 --> 00:01:38.060
+Aber die Idee, die wir heute untersuchen, geht weit über das bloße Verbinden von System A mit System B hinaus.
+
+00:01:40.760 --> 00:01:44.440
+Sonny beschreibt, wie KI-Integration in Organism as a Service verwandelt.
+
+00:01:44.440 --> 00:01:49.420
+Das ist ein interessantes Konzept, denn ein Organismus ist nicht statisch.
+
+00:01:50.940 --> 00:01:57.200
+Er nimmt seine Umgebung wahr, reagiert auf Veränderungen, passt sich an und kann sie beeinflussen.
+
+00:01:59.060 --> 00:02:04.200
+Was also passiert, wenn wir diese Ideen auf Unternehmensintegration anwenden?
+
+00:02:04.200 --> 00:02:10.600
+Also, ja, willkommen Sonny. Ich glaube, wir haben heute ein wirklich sehr interessantes Thema.
+
+00:02:11.060 --> 00:02:11.320
+Das Thema.
+
+00:02:12.220 --> 00:02:15.280
+Ja, danke Mirko und danke für die Einladung.
+
+00:02:16.180 --> 00:02:24.900
+Und nun ja, du hast es bereits perfekt erklärt, denn Integration ist mittlerweile zu einer Selbstverständlichkeit geworden.
+
+00:02:24.900 --> 00:02:34.200
+Jeder denkt einfach, sie ist da und funktioniert automatisch, wie wenn man den Wasserhahn aufdreht und Wasser fließt, oder?
+
+00:02:35.620 --> 00:02:36.560
+Es ist einfach.
+
+00:02:38.080 --> 00:02:41.140
+Aber niemand sieht wirklich, was im Hintergrund alles passiert.
+
+00:02:44.470 --> 00:02:54.810
+Ja, Sonny, bevor wir auf KI und Organismen zu sprechen kommen, wie bist du bei deinem Hintergrund eigentlich ursprünglich zu Integration gekommen?
+
+00:02:54.810 --> 00:03:06.260
+Ich bin da zufällig hineingeraten, weil ich bei einem früheren Arbeitgeber Teil eines sogenannten Microsoft-Teams war.
+
+00:03:07.580 --> 00:03:09.020
+Ich dachte mir, okay, das ist cool.
+
+00:03:09.600 --> 00:03:19.880
+Ich bin Microsoft-Fan, also werde ich Dinge mit Microsoft machen und ich dachte, das wären SharePoint-Forms-Listen und all diese M3-Trammen-65-Themen.
+
+00:03:22.900 --> 00:03:28.300
+Bevor ich mich versah, arbeitete ich bereits mit Azure Logic Apps an der Integration mit SAP.
+
+00:03:28.300 --> 00:03:39.300
+Es war immer noch hauptsächlich auf M3-Trammen-65 fokussiert, da wir SharePoint als UI nutzten, um den Prozess zu visualisieren.
+
+00:03:39.500 --> 00:03:42.960
+Aber meine Hauptarbeit war zu diesem Zeitpunkt die Integration.
+
+00:03:45.980 --> 00:03:54.320
+Und nun ja, im Laufe der Zeit merkte ich, dass das wirklich etwas ist, das in meinen Adern, in meiner DNA steckt.
+
+00:03:54.320 --> 00:04:05.100
+Ich integriere natürlich gerne Systeme, aber ich habe gemerkt, dass Integration weit über Systeme hinausgeht, weil wir hier eigentlich Menschen miteinander verbinden.
+
+00:04:05.100 --> 00:04:08.740
+Ja, ja.
+
+00:04:10.830 --> 00:04:15.050
+Was ich wirklich interessant fand, du beschreibst dich selbst als jemanden, der komplexe Integration einfach macht.
+
+00:04:17.600 --> 00:04:20.940
+Was macht Unternehmensintegration überhaupt so komplex?
+
+00:04:24.090 --> 00:04:29.790
+Nun, meiner Meinung nach liegt es grundsätzlich daran, dass Unternehmen dazu neigen, Prozesse komplex zu gestalten.
+
+00:04:29.790 --> 00:04:43.890
+Besonders wenn ERP involviert ist, denn anfangs dachte ich, SAP macht die Dinge komplex, aber das stimmt eigentlich nicht, denn auch Microsoft Dynamics ERP macht die Dinge komplex, weil ERP ein komplexer Prozess ist.
+
+00:04:43.890 --> 00:04:51.530
+Und es gibt viele Bewegungen und alles muss geprüft werden, da es sich im Grunde nur um Finanztransaktionen oder sagen wir Transaktionen handelt.
+
+00:04:53.270 --> 00:04:57.250
+Es ist also nachvollziehbar, warum es komplex ist.
+
+00:05:00.150 --> 00:05:07.350
+Und vor diesem Hintergrund sind viele verschiedene Abteilungen beteiligt und jeder hat sein eigenes Bauchgefühl, was tatsächlich zählt.
+
+00:05:07.350 --> 00:05:11.590
+Da viel Information und Wissen immer noch in den Köpfen gespeichert ist.
+
+00:05:11.590 --> 00:05:22.030
+Wenn man das berücksichtigt, merkt man einfach, dass die Integration ebenfalls komplex wird, weil die Prozesse komplex sind.
+
+00:05:22.670 --> 00:05:30.830
+Und meine Idee hinter der Aussage, komplexe Integration einfach zu machen, ist, es auf die Grundfrage herunterzubrechen.
+
+00:05:30.830 --> 00:05:38.810
+Im Grunde das, was jeder Berater tut oder meiner Meinung nach tun sollte, nicht die Frage beantworten, die gestellt wird, sondern tiefer graben.
+
+00:05:38.810 --> 00:05:48.790
+Was wollt ihr eigentlich? Was ist eure Frage? Und wie können wir euch helfen, besser zu werden und eure Arbeit besser zu erledigen?
+
+00:05:53.040 --> 00:06:03.240
+Wird die Komplexität meist durch die Technologie selbst verursacht oder durch jahrelange architektonische Entscheidungen, die sich übereinander aufgetürmt haben?
+
+00:06:03.240 --> 00:06:14.210
+Ich glaube, Letzteres, denn heutzutage ist Technik im Grunde etwas, das jeder lernen kann.
+
+00:06:16.320 --> 00:06:23.280
+Und mit KI, wir kommen gleich auf das Thema zu sprechen, aber mit KI im Hinterkopf ist die Technik nicht mehr der komplexe Teil.
+
+00:06:24.920 --> 00:06:25.940
+Jeder kann das.
+
+00:06:25.940 --> 00:06:34.120
+Aber der Kniff besteht darin, sicherzustellen, dass wir als Menschen im Grunde das bekommen, was wir wollen.
+
+00:06:35.220 --> 00:06:40.660
+Das ist das Einzige, denn wir hatten früher eine IT-Landschaft, in der die IT einfach diktiert hat, was man braucht.
+
+00:06:42.500 --> 00:06:46.160
+Und wenn die IT eine Anwendung installierte, sollte man sie als Geschäftsbereich einfach nutzen.
+
+00:06:46.160 --> 00:06:57.620
+Aber das gehört mittlerweile der Vergangenheit an, denn heutzutage möchten wir, dass die Fachabteilung der IT sagen, was sie brauchen und wir unterstützen sie dabei GAME.
+
+00:07:01.080 --> 00:07:05.820
+Das stimmt. Wir haben jetzt all diese Low-Code, No-Code und My-Code-Integrationen.
+
+00:07:06.960 --> 00:07:07.160
+Ja.
+
+00:07:08.500 --> 00:07:16.880
+Aber was trennt eine gute Integrationsarchitektur von einer, die selten funktioniert?
+
+00:07:16.880 --> 00:07:26.110
+Es gibt mehrere Punkte, die eine gute Integration ausmachen.
+
+00:07:28.130 --> 00:07:31.770
+Einer der wichtigsten ist, dass die Wiederverwendbarkeit hoch ist.
+
+00:07:33.290 --> 00:07:40.830
+Und heute sprechen wir von komprimierbarer Architektur, sodass man einfach einen Teil nimmt und für seinen eigenen Zweck verwenden kann.
+
+00:07:40.830 --> 00:07:54.750
+Das ist die eine Sache, denn einfach alles immer wieder neu zu durchdenken, das bringt keinen Fortschritt, zumindest nicht so schnell, wie Unternehmen es heute sollten.
+
+00:07:55.150 --> 00:07:56.070
+Besonders mit KI.
+
+00:07:56.070 --> 00:08:08.970
+Das ist also das eine und natürlich gibt es die Sicherheit, denn man weiß ja, die Verfügbarkeit einer Integration wird auch durch das Sicherheitsniveau bestimmt, das man hinzufügt.
+
+00:08:08.970 --> 00:08:25.170
+Denn wenn man eine Sicherheitsverletzung hat oder zumindest man möchte Sicherheitsverletzungen vermeiden, denke also, das sind die zwei wohl interessantesten Themen, um eine gute von einer vielleicht nicht ganz so guten Integration zu unterscheiden.
+
+00:08:25.170 --> 00:08:30.200
+Ja, ja, das ist das Fundament.
+
+00:08:32.120 --> 00:08:38.080
+Microsoft verwendet den Begriff Azure Integration Services, aber das umfasst verschiedene Technologien.
+
+00:08:40.720 --> 00:08:45.280
+Wenn Sie von Integrationsdienst sprechen, was genau fällt unter diesen Begriff?
+
+00:08:45.280 --> 00:08:47.660
+Das ist eine gute Frage.
+
+00:08:49.240 --> 00:08:54.900
+Grundsätzlich hat man damit Azure Logic Apps, äh, das ist eine, also die Low-Code-Perspektive.
+
+00:08:56.660 --> 00:09:01.580
+Man hat API-Management, denn das ist das Gateway zu allem, was man gebaut hat, auch für KI.
+
+00:09:05.630 --> 00:09:16.830
+Es gibt eine Debatte darüber, ob Azure Functions, weil man es breiter einsetzen kann, auch unter das Dach der Azure Integration Services fällt, da man es integrieren kann und irgendwann auch sollte.
+
+00:09:16.830 --> 00:09:28.070
+Denn Logic Apps, Low-Code ist super cool, aber es stößt an Grenzen, wo Pro-Code ein Problem einfach, ja nun, besser oder schneller lösen kann.
+
+00:09:29.810 --> 00:09:34.530
+Das ist also der eine Punkt und wir haben Azure Service Bus, deren Integration entkoppelt.
+
+00:09:36.050 --> 00:09:45.790
+Man hat also keine A zu Verbindungen mehr, sondern A zu Service Bus zu B, um sicherzustellen, dass es immer entkoppelt ist und die Integration.
+
+00:09:45.790 --> 00:09:53.030
+Wiederholbar und verarbeitbar macht an dem Punkt, an dem man wieder in die, in die Integration einhaken möchte.
+
+00:09:55.410 --> 00:09:56.910
+Dann haben wir noch Event Grid, was ist?
+
+00:09:58.010 --> 00:10:07.490
+Etwas ist vielleicht mit oder ohne Event Hub, da das im Grunde Telemetriedaten sind, die auch für IoT verwendet werden können.
+
+00:10:07.490 --> 00:10:14.550
+Aber in gewisser Weise ist IoT vielleicht auch Integration, weil wir einfach wieder Verbindungen herstellen.
+
+00:10:15.050 --> 00:10:20.120
+Ah, ich glaube, das sind die wichtigsten. Ich überlege gerade, vergesse ich etwas?
+
+00:10:21.860 --> 00:10:23.360
+Ich glaube nicht, dass ich etwas Großes vergessen.
+
+00:10:25.900 --> 00:10:30.420
+Ich denke, wir hatten Azure Logic Apps, Azure Functions, Azure Service Bus, Azure Event Grid und...
+
+00:10:32.320 --> 00:10:32.860
+API Management.
+
+00:10:34.000 --> 00:10:35.080
+Ich glaube, das sind die großen Firmen.
+
+00:10:35.080 --> 00:10:36.500
+Ich weiß es nicht.
+
+00:10:39.530 --> 00:10:46.950
+Gibt es denn ein einfaches, mentales Modell, das Architekten nutzen können, um zu entscheiden, welcher Dienst, welches Problem lösen soll?
+
+00:10:50.880 --> 00:10:51.060
+Ja.
+
+00:10:54.780 --> 00:10:58.320
+Das hängt von Ihrem Unternehmen ab und ich weiß, das ist eine typische Beraterantwort.
+
+00:10:58.740 --> 00:11:02.960
+Denn in der Beratung gibt es nicht immer eine Universallösung oder vielleicht sogar fast nie.
+
+00:11:02.960 --> 00:11:15.560
+Denn wenn Ihr Unternehmen voll auf Low-Code setzt und Entwickler hat, die Low-Code tatsächlich lieben, dann ist es sinnvoll, Azure Logic Apps zu verwenden.
+
+00:11:17.520 --> 00:11:21.600
+Und API Management hat vordefinierte Richtlinien, die in gewisser Weise auch Low-Code sind.
+
+00:11:22.700 --> 00:11:24.520
+Es sieht aus wie XML, ist es aber eigentlich nicht.
+
+00:11:25.680 --> 00:11:29.740
+Aus dieser Perspektive, wenn Ihr Unternehmen so aufgestellt ist, dann wäre das eine Entscheidung, die Sie treffen können.
+
+00:11:29.740 --> 00:11:44.720
+Andererseits, wenn Sie ein Unternehmen mit einer Gruppe von .NET-Entwicklern haben, die Pro-Code bevorzugen, dann ist es vielleicht am besten, Azure Functions zusammen mit Azure API Management zu verwenden.
+
+00:11:46.300 --> 00:11:51.500
+Auch wenn es vordefinierte Vorlagen sind, können Sie auch C-Shack verwenden.
+
+00:11:52.460 --> 00:11:56.580
+Es ist kein vollständiges C-Shack, also nicht der gesamte Stack, aber man kann trotzdem Code hinzufügen.
+
+00:11:56.580 --> 00:12:00.960
+Ich denke, Azure Service Bus sollte meiner Meinung nach nie zur Debatte stehen.
+
+00:12:02.420 --> 00:12:05.460
+Zumindest nicht für die, sagen wir, Backend-Verarbeitung.
+
+00:12:06.000 --> 00:12:15.740
+Wenn Sie einen Synchronaufruf haben möchten, bei dem Sie eine API aufrufen und eine Antwort erhalten, dann ist Service Bus vielleicht nicht gut geeignet,
+
+00:12:15.800 --> 00:12:20.580
+weil es die Geschwindigkeit Ihrer Integration verringert und somit natürlich die UX verschlechtert.
+
+00:12:20.580 --> 00:12:29.380
+Aber für entkoppelte Zwecke und Backend-Verarbeitung würde ich immer den Service Bus empfehlen, wer fehlt.
+
+00:12:29.380 --> 00:12:34.630
+Ja, das ist interessant.
+
+00:12:36.190 --> 00:12:37.630
+Oh je, das ist eine gute Frage.
+
+00:12:39.930 --> 00:12:44.510
+Ich glaube hauptsächlich, weil ich im Herzen kein Entwickler bin.
+
+00:12:44.510 --> 00:12:50.750
+Ich kann C-Shack-Code lesen und schreiben, aber nicht so schnell, wie es ein Entwickler tun würde.
+
+00:12:52.250 --> 00:12:56.090
+Das ist ein Grund, warum Low-Code für mich besser verständlich ist.
+
+00:12:56.610 --> 00:13:00.210
+Ich kann wie eine Anwendung denken, denn das ist es, was man für Logic-Apps braucht.
+
+00:13:00.930 --> 00:13:04.430
+Aber ich kann sie nicht im Pro-Code in einer guten Geschwindigkeit schreiben.
+
+00:13:04.430 --> 00:13:12.000
+Das ist die eine Sache, aber andererseits muss man beim Programmieren einer Funktion zum Beispiel sicherstellen,
+
+00:13:12.080 --> 00:13:14.960
+dass das Monitoring steht und man an den richtigen Stellen protokolliert.
+
+00:13:15.040 --> 00:13:16.840
+Es ist einfach nicht protokolliert.
+
+00:13:17.400 --> 00:13:18.720
+Es ist einfach nicht sichtbar, macht.
+
+00:13:20.480 --> 00:13:22.340
+Und bei einer Azure Logic-App ist es einfach eine Arbeitsfläche.
+
+00:13:22.860 --> 00:13:29.200
+Sobald man seine erste Logic-App ausführt, kann man sehen, was sie getan hat, warum sie es getan hat und was das Ergebnis ist.
+
+00:13:29.200 --> 00:13:33.680
+Und sie bietet im Grunde schon automatische Optionen zur Fehlerbehebung.
+
+00:13:33.680 --> 00:13:40.040
+Man muss also weniger an den Programmieraufwand denken und mehr an den Prozess, den man eigentlich unterstützt.
+
+00:13:45.020 --> 00:13:50.760
+Was missverstehen Entwickler typischerweise bei Logic-Apps?
+
+00:13:53.150 --> 00:14:00.090
+Ich denke und ich weiß, ich muss vorsichtig sein mit dem, was ich jetzt sage.
+
+00:14:03.090 --> 00:14:08.370
+Aber die meisten Entwickler wollen einfach Code schreiben und haben das Gefühl, dass sie schneller sind.
+
+00:14:08.830 --> 00:14:14.850
+Wenn sie ihren eigenen Code schreiben und in manchen Punkten glaube ich sogar, dass sie damit Recht haben.
+
+00:14:16.950 --> 00:14:22.470
+Allerdings für schnelle Integration und für das Einrichten von Dingen und um den Aufwand zu verringern,
+
+00:14:22.590 --> 00:14:26.110
+kann eine Logic-App in diesem Teil helfen.
+
+00:14:27.570 --> 00:14:30.670
+Aber es ist auch eine Frage dessen, was man gewohnt ist zu verwenden, oder?
+
+00:14:30.670 --> 00:14:43.330
+Denn wenn man, sagen wir mal, früher habe ich Anwendungen, wie man es nennt, mit Excel, Info-Path und mit Access erstellt.
+
+00:14:43.330 --> 00:14:48.890
+Und das ist auch eine Art Low-Code-Weg, um Anwendungen einzurichten.
+
+00:14:49.350 --> 00:14:54.170
+Oh, von Natur aus passe ich also schon in die Logic-App-Perspektive.
+
+00:14:55.190 --> 00:14:57.770
+Und Programmierer tun das nicht, weil die Syntax anders ist.
+
+00:14:58.410 --> 00:15:00.330
+Man hat vordefinierte Funktionen anstelle der eigenen Funktionen.
+
+00:15:00.330 --> 00:15:04.090
+Das vermittelt also ein Gefühl von Einschränkung.
+
+00:15:05.690 --> 00:15:08.210
+Mittlerweile gibt es jedoch auch Codeful-Workflows.
+
+00:15:09.010 --> 00:15:15.590
+Und Codeful-Workflows versuchen diese Lücke zu schließen, indem man die Logic-App-Perspektive in einer Code-Umgebung nutzen kann.
+
+00:15:20.510 --> 00:15:21.670
+Ähm, interessant.
+
+00:15:22.830 --> 00:15:23.790
+Ähm, ja.
+
+00:15:23.790 --> 00:15:40.570
+Ähm, ich denke ein bisschen darüber nach, was ich, was, was ich meine, sollten Logic-Apps immer als Code behandelt und per CI und CD bereitgestellt werden?
+
+00:15:41.330 --> 00:15:42.910
+Oder wie funktioniert das?
+
+00:15:45.540 --> 00:15:55.130
+Ich denke, das wäre der beste Ansatz, weil man, äh, äh, seine Logic-App zum Beispiel in einer Entwicklungsumgebung erstellen,
+
+00:15:55.230 --> 00:15:58.690
+dann die ARM-Vorlage exportieren und sie wieder in seine Azure-Umgebung importieren kann.
+
+00:15:58.690 --> 00:16:00.950
+Äh, äh, sei es durch CI-CD.
+
+00:16:02.950 --> 00:16:08.630
+Aber es gibt immer diesen einen Moment, in dem man tatsächlich vergessen hat, es zu kopieren.
+
+00:16:09.510 --> 00:16:11.710
+Und dann hat man Unterschiede zwischen den Umgebungen.
+
+00:16:12.010 --> 00:16:15.930
+Und, äh, das kann im Grunde gefährlich, äh, für den gesamten Betrieb sein.
+
+00:16:18.470 --> 00:16:21.850
+Also meiner Meinung nach ist es am besten, immer mit CI-CD zu arbeiten.
+
+00:16:23.210 --> 00:16:27.490
+Aber wenn man jetzt Logic-App-Consumption verwendet, also das nutzungsabhängige Modell,
+
+00:16:27.490 --> 00:16:34.870
+dann muss man berücksichtigen, dass, äh, die lokale Entwicklung zum Beispiel etwas schwieriger ist,
+
+00:16:34.970 --> 00:16:39.850
+während Logic-App-Standard einen Designer aus 4S-Code bietet.
+
+00:16:42.310 --> 00:16:45.190
+Das sind also Punkte, die man berücksichtigen sollte, sollte.
+
+00:16:47.910 --> 00:16:48.130
+Okay.
+
+00:16:48.710 --> 00:16:48.850
+Ähm.
+
+00:16:52.800 --> 00:16:59.780
+Ich, ich glaube, oder wie haben sich die Azure-Logic-Apps, ich glaube, eines der Infrastruktur-Themen,
+
+00:16:59.780 --> 00:17:04.160
+über die ich oft spreche, ist Infrastructure-as-Code.
+
+00:17:07.160 --> 00:17:09.900
+Welche Rolle spielen Logic-Apps hierbei?
+
+00:17:11.060 --> 00:17:17.520
+Nun, Logic-Apps sind im Grunde der Teil von Azure, den man über Infrastructure-as-Code bereitstellt.
+
+00:17:17.520 --> 00:17:22.800
+Nicht ganz, nun, lassen ich es aus der Suche.
+
+00:17:23.500 --> 00:17:26.940
+Es könnte die Bereitstellung von Infrastructure-as-Code unterstützen,
+
+00:17:27.140 --> 00:17:31.520
+man könnte also eine Logic-App für Schritte vor oder nach der Bereitstellung verwenden,
+
+00:17:32.320 --> 00:17:35.440
+die API nutzen und sie in den Infrastructure-as-Code-Ablauf einbinden.
+
+00:17:37.060 --> 00:17:39.520
+Aber so wie wir es jetzt sehen, sehe ich hauptsächlich Umgebungen,
+
+00:17:40.640 --> 00:17:44.540
+in denen Logic-Apps einfach als Infrastructure-as-Code bereitgestellt werden.
+
+00:17:44.540 --> 00:17:57.830
+Und welche Rolle spielen Dinge wie Bicep, Terraform und ARM-Templates in Azure-Logic-App-Projekten?
+
+00:17:58.770 --> 00:18:03.570
+Ja, nun, sie machen im Grunde ihre Integration aus, weil das die deterministische Sprache ist, die,
+
+00:18:06.130 --> 00:18:08.210
+ja, nun, deshalb nennen sie es deterministisch Baby.
+
+00:18:09.250 --> 00:18:12.250
+Sie bestimmt, wie ihre Logic-App aussieht.
+
+00:18:12.250 --> 00:18:17.870
+Sie gibt die SKU an, den Standort und die Ressourcengruppen, äh, et.
+
+00:18:19.310 --> 00:18:24.090
+All diese Informationen werden entweder in Bicep gespeichert, das im Hintergrund in ARM übersetzt wird.
+
+00:18:26.540 --> 00:18:27.820
+Das sind also...
+
+00:18:28.660 --> 00:18:29.140
+Verwandt?
+
+00:18:29.440 --> 00:18:34.060
+Ich würde nicht sagen, dass sie dasselbe sind, aber Bicep reduziert die Duplizierung, die ARM nativ aufweist.
+
+00:18:34.060 --> 00:18:39.060
+Und Terraform ist ebenfalls eine Methode, um Infrastruktur als Code bereitzustellen.
+
+00:18:41.060 --> 00:18:44.060
+Es unterstützt also im Grunde die Bereitstellung...
+
+00:18:49.740 --> 00:18:53.520
+Die haben vorhin gesagt, wir müssen über Consumption und Logic-App-Standard sprechen.
+
+00:18:53.520 --> 00:19:02.150
+Ich glaube, ja, das...
+
+00:19:02.150 --> 00:19:06.830
+Für Leute wie mich wird es ein bisschen verwirrend, wenn wir uns das ansehen.
+
+00:19:08.530 --> 00:19:09.750
+Viele Nutzer fragen.
+
+00:19:10.550 --> 00:19:14.870
+Wir erklären sie Logic-App-Consumption im Vergleich zu Logic-App-Standard.
+
+00:19:15.670 --> 00:19:15.790
+Uh.
+
+00:19:18.570 --> 00:19:23.190
+Es ist eigentlich ziemlich einfach und ich kann verstehen, dass es manchmal verwirrend klingen mag,
+
+00:19:23.290 --> 00:19:25.610
+aber das Consumption-Modell ist nutzungsabhängig.
+
+00:19:25.610 --> 00:19:28.450
+Lacey, ähm...
+
+00:19:28.450 --> 00:19:32.610
+Das läuft also auf einer verwalteten Plattform, die von Microsoft betrieben wird, äh...
+
+00:19:33.230 --> 00:19:37.610
+Man erstellt dort also seine Workflows und zahlt nur so viel, wie man sie nutzt.
+
+00:19:38.130 --> 00:19:39.610
+Äh...
+
+00:19:39.610 --> 00:19:44.070
+Und natürlich gibt es eine Abstufung bei den Kosten, denn wenn man SAP aufruft, ist das teurer,
+
+00:19:44.190 --> 00:19:46.310
+als wenn man zum Beispiel einen HTTP-Trigger verwendet.
+
+00:19:47.770 --> 00:19:49.070
+Das sind also die Teile.
+
+00:19:49.350 --> 00:19:53.130
+Aber wir sprechen von Bruchteilen von Cents pro Ausführung
+
+00:19:53.130 --> 00:19:56.550
+und letztendlich summiert sich das auf zehn oder hunderte Euro im Monat.
+
+00:19:58.130 --> 00:20:02.450
+Man weiß jedoch nie so genau, wie die Rechnung am Ende des Monats aussehen wird.
+
+00:20:04.030 --> 00:20:08.970
+Standard ist eine im Grunde reservierte Kapazität.
+
+00:20:10.190 --> 00:20:11.810
+Läuft also auf Ihrem eigenen Serviceplan.
+
+00:20:11.910 --> 00:20:15.250
+Sie haben Ihre eigene Rechenleistung und innerhalb dieser fühlen Sie Ihre Workflows aus.
+
+00:20:15.250 --> 00:20:23.470
+Also, im Grunde bauen Sie nicht mehr nur Ihre Workflows wie beim Verbrauchsmodell,
+
+00:20:23.670 --> 00:20:28.010
+sondern verwalten in gewisser Weise auch einen Server, da Sie sicherstellen müssen,
+
+00:20:28.490 --> 00:20:33.350
+dass Ihre Rechenleistung für die angestrebten Workloads ausreicht.
+
+00:20:35.250 --> 00:20:35.670
+Äh...
+
+00:20:35.670 --> 00:20:36.730
+Und das ist der Unterschied zwischen den beiden.
+
+00:20:36.730 --> 00:20:43.550
+Um es noch komplexer zu machen, haben wir jetzt auch Logic App Automation in der öffentlichen Vorschau.
+
+00:20:45.470 --> 00:20:50.190
+Und Logic App Automation ist im Grunde die Stärke von Logic App Consumption, dem Pay-as-you-go-Modell,
+
+00:20:50.490 --> 00:20:55.030
+kombiniert mit der Stärke von Logic App Standard, der reservierten Rechenleistung,
+
+00:20:55.090 --> 00:20:58.730
+sowie der Netzwerkisolierung und der gesamten Infrastrukturseite.
+
+00:20:58.730 --> 00:21:04.230
+Und obendrein haben Sie KI integriert, um Ihre Workflows erstellen zu lassen.
+
+00:21:04.710 --> 00:21:07.990
+Sie müssen Ihren Workflow also nicht mehr mühsam zusammenklicken.
+
+00:21:08.650 --> 00:21:09.250
+Hm...
+
+00:21:09.250 --> 00:21:13.410
+Sie können einfach Ihr Ziel beschreiben und Logic App Automation erstellt es für Sie, für Sie.
+
+00:21:17.250 --> 00:21:17.810
+Ähm...
+
+00:21:17.810 --> 00:21:27.190
+Ja, ich denke, ein größeres Thema ist, dass Logic App einerseits einerseits eine Superkraft ist,
+
+00:21:27.190 --> 00:21:30.630
+aber andererseits auch eine Art Falle sein kann.
+
+00:21:31.830 --> 00:21:40.530
+Und, äh, ich denke, einer der größten Pluspunkte von Logic App ist aus meiner Sicht das Connector-Ökosystem.
+
+00:21:43.470 --> 00:21:47.150
+Wie wichtig sind diese Konnektoren für den Erfolg von Logic Apps?
+
+00:21:47.630 --> 00:21:53.230
+Ich halte sie für extrem wichtig, äh...
+
+00:21:53.230 --> 00:21:58.890
+Und obendrein hat Microsoft beschlossen, die Konnektoren aus Logic Apps herauszulösen.
+
+00:22:00.530 --> 00:22:03.650
+Früher und mit, äh, früher meine ich vor einem Monat, oder?
+
+00:22:03.650 --> 00:22:08.690
+Mussten sie eine Logic App erstellen, um diese Konnektoren zu nutzen, nutzen.
+
+00:22:09.390 --> 00:22:15.890
+Diese Konnektoren werden von Microsoft verwaltet, sodass sie sich nicht um API-Versionen oder Aufrufe kümmern müssen.
+
+00:22:16.850 --> 00:22:22.190
+Das wird alles von Microsoft erledigt, wodurch sie weniger Aufwand haben, da Microsoft sich darum kümmert.
+
+00:22:22.190 --> 00:22:30.590
+Aber heutzutage gibt es den Azure Connector Namespace, der im Grunde der Logic App Connector ist,
+
+00:22:30.690 --> 00:22:40.510
+aber jetzt als Separator Ressource in Azure bereitgestellt wird, sodass sie ihn auch in ihrer Funktion oder in ihrem eigenen Code in einer Web App oder wo auch immer nutzen können.
+
+00:22:40.510 --> 00:22:43.050
+Sie können ihn überall innerhalb von Azure verwenden.
+
+00:22:43.550 --> 00:22:48.870
+Du nutzt also im Grunde die Stärke dieses verwalteten Connectors jetzt außerhalb von Logic Apps?
+
+00:22:51.740 --> 00:22:53.460
+Ja, ja, das ist...
+
+00:22:54.060 --> 00:22:55.460
+Es klingt...
+
+00:22:59.100 --> 00:22:59.960
+Ja, es klingt...
+
+00:22:59.960 --> 00:23:04.500
+Sie sehen einfach aus, äh, aber die Connectors sind manchmal...
+
+00:23:04.500 --> 00:23:09.560
+Ja, ähm...
+
+00:23:09.560 --> 00:23:10.060
+Äh, ich...
+
+00:23:10.060 --> 00:23:10.480
+Ich weiß nicht.
+
+00:23:16.040 --> 00:23:16.660
+Ist es...
+
+00:23:16.660 --> 00:23:17.360
+Ist es...
+
+00:23:17.360 --> 00:23:18.520
+Gibt es etwas?
+
+00:23:18.600 --> 00:23:21.340
+Ich denke, hier ist mein Connector.
+
+00:23:21.500 --> 00:23:22.780
+Ein Klick und ich bin fertig.
+
+00:23:24.540 --> 00:23:28.920
+Ist es also wirklich so oder sieht es nur so aus, als sei das nur das Einfache?
+
+00:23:31.310 --> 00:23:32.370
+Es ist im Grunde beides.
+
+00:23:34.520 --> 00:23:37.740
+Und der Grund, warum ich das so sage, ist, äh, ja, man kann klicken, klicken und dann ist man fertig.
+
+00:23:41.080 --> 00:23:42.380
+Das ist also ein Teil der Geschichte.
+
+00:23:42.380 --> 00:23:47.980
+Aber wie du richtig erwähnt hast, äh, Logic Apps klingen wie eine Superkraft, wie ein Superheld.
+
+00:23:48.500 --> 00:23:52.860
+Und ich weiß nicht mehr, wer es gesagt hat, aus großer Kraft folgt große Verantwortung.
+
+00:23:55.030 --> 00:23:58.990
+Und das ist bei Logic Apps mit den Connector Namespaces, USB, im Grunde genauso.
+
+00:23:59.850 --> 00:24:06.950
+Denn, und damit kommen wir zurück zum Anfang dieses Podcasts, wo wir darüber gesprochen haben, was eine gute Integration ausmacht, ähm, zah.
+
+00:24:06.950 --> 00:24:14.850
+Sicherheit zum Beispiel ist eine wichtige Sache, über die man, man muss wirklich gründlich nachdenken, wie man das einrichtet.
+
+00:24:14.950 --> 00:24:21.410
+Denn, klar, wir können einer Verbindung Zugriff auf ein System geben und dann kann sie alles beliebig tun.
+
+00:24:21.950 --> 00:24:23.970
+Üff, aber ist das wirklich das, was wir wollen?
+
+00:24:24.330 --> 00:24:25.490
+Oder ist damit ein Risiko verbunden?
+
+00:24:25.910 --> 00:24:30.590
+Und wenn wir zum Beispiel Zugriff auf eine Tabelle haben, wollen wir, dass die gesamte Tabelle offengelegt wird?
+
+00:24:30.690 --> 00:24:33.810
+Oder wollen wir nur bestimmte Felder dieser Tabelle freigeben?
+
+00:24:33.810 --> 00:24:41.860
+Ähm, in dieser Hinsicht muss man also wirklich durchdenken, was ich hier eigentlich erreichen will.
+
+00:24:42.620 --> 00:24:45.680
+Was sind die Risiken? Und wie kann ich die Lücke zwischen diesen Punkten schließen?
+
+00:24:47.080 --> 00:24:56.530
+Denn das ist immer noch, auch wenn es nur Klick-Klick ist, muss man wirklich über sein Setup und seine Infrastruktur nachdenken.
+
+00:24:57.350 --> 00:25:00.710
+Wir sind, also in Azure, wir sind in der Cloud, das ist super cool.
+
+00:25:00.990 --> 00:25:03.290
+Aber es ist trotzdem auch ein Infrastrukturprojekt.
+
+00:25:03.290 --> 00:25:09.300
+Ähm, ähm, ähm, gibt es Architekt?
+
+00:25:09.600 --> 00:25:15.780
+Tonische Einschränkungen, die man vor der Verwendung verwalteter Connectors bewerten sollte?
+
+00:25:15.780 --> 00:25:19.080
+Ja, es gibt einige.
+
+00:25:20.380 --> 00:25:29.940
+Je nach Connector muss man sicherstellen, dass, äh, ein einfaches Beispiel dafür ist, nutzt er einen Benutzer für die Verbindung?
+
+00:25:30.100 --> 00:25:32.240
+Oder nutzt er eine App für die Verbindung?
+
+00:25:32.240 --> 00:25:49.400
+Denn wenn ich mich als Benutzer verbinde, sagen wir mal, ich benutze den Benutzer Mirko, dann würde das bedeuten, dass, wenn es in diesem System auch eine andere Spur gibt, meine Integration in deinem Namen handelt, wodurch jede andere Spur auf dich zurückführt.
+
+00:25:49.400 --> 00:25:59.290
+Aber da andere Leute diese Integration nutzen, bist du es vielleicht gar nicht selbst, äh, und es könnte jemand an einem Schreibtisch irgendwo im Unternehmen sein?
+
+00:25:59.890 --> 00:26:08.910
+Und das ist ein Sicherheitsrisiko, da sie von der Sicherheit belangt werden für Änderungen, die sie gar nicht vorgenommen haben, weil es jemand anderes in der Integration getan hat.
+
+00:26:08.910 --> 00:26:12.230
+Das sind also Punkte, die sie ebenfalls durchdenken müssen.
+
+00:26:13.570 --> 00:26:23.290
+Mit Blick auf KI müssen sie wieder über Benutzerberechtigung nachdenken, denn die KI agiert als Benutzer, wenn sie Zugriff darauf haben, dann kann auch die KI Zugriff darauf haben.
+
+00:26:24.410 --> 00:26:25.790
+Aber wenn nicht, dann ist es nicht gut.
+
+00:26:25.890 --> 00:26:32.410
+Wenn ihre KI sich als App verbindet und ihnen alles bereitstellt, was die App sehen kann, wissen sie, wir verlagern also wieder die Perspektive darauf.
+
+00:26:32.410 --> 00:26:48.470
+Sie müssen sich also wirklich überlegen, welche anderen Beziehungen ich brauche, wie ich diese einbette und wie ich sicherstelle, dass es immer auf den richtigen, sagen wir, Fehlerpunkt zurückfällt, den wir haben.
+
+00:26:52.380 --> 00:27:02.900
+Ich glaube, wir haben vier Wege, um zu integrieren, ja, für Integration.
+
+00:27:02.900 --> 00:27:11.920
+Wann sollten Sie einen integrierten Connector, einen verwalteten Connector, einen benutzerdefinierten Connector verwenden oder einfach die API direkt aufrufen?
+
+00:27:16.400 --> 00:27:31.360
+Unser Hauptziel ist es, immer integrierte Connectoren zu verwenden, wenn möglich, da die integrierten Connectoren innerhalb der Logic App Runtime laufen und somit im Grunde Teil ihrer Integration sind, während der verwaltete Connector von Microsoft verwaltet wird.
+
+00:27:31.360 --> 00:27:35.940
+Er verlässt also immer ihre Umgebung und bei einem integrierten ist das nicht der Fall.
+
+00:27:38.700 --> 00:27:44.600
+Normalerweise und besonders an diesem Punkt könnte er potenziell eine bessere Unterstützung für die Connectoren bieten, auf die sie abzielen.
+
+00:27:47.550 --> 00:28:00.830
+Und wenn sie sich mit einem unbekannten System verbinden oder ihr eigenes API-Management verwenden, da es eine Best Practice von Microsoft ist, ihre API im Grunde als zentrales Gateway für alle ihre Verbindungen zu nutzen, dann könnte das ein perfekter, benutzerdefinierter Connector sein.
+
+00:28:00.830 --> 00:28:15.140
+Wie würden wir die Authentifizierung und das Anmeld-Informationsmanagement in den Logic Apps korrekt handhaben?
+
+00:28:15.140 --> 00:28:23.450
+Ja, nun grundsätzlich müssen Sie darauf schauen und Sie meinen, was die Logic App verwendet.
+
+00:28:24.310 --> 00:28:28.250
+Richtig, nicht derjenige, der die Logic App aufruft, denn da gibt es auch einen Unterschied.
+
+00:28:28.250 --> 00:28:35.610
+Die beste Praxis wäre immer, dass wir immer das Prinzip der geringsten Berechtigung verfolgen.
+
+00:28:38.520 --> 00:28:45.480
+Stellen Sie also sicher, dass Sie nur die Zugriffe und Autorisierungen bereitstellen, die für diese Logic App notwendig sind.
+
+00:28:45.480 --> 00:28:53.180
+Und ich sage explizit diese Logic App, weil Sie dieselben Anmeldeinformationen auch für andere Logic Apps wiederverwenden könnten.
+
+00:28:55.580 --> 00:29:05.600
+Aber es sollte so granular wie möglich sein, denn im Falle eines Sicherheitsverstoßes, wenn Sie eine Verbindung kappen und diese in jeder Integration wiederverwenden, legen Sie Ihre gesamte Integration lahm.
+
+00:29:08.260 --> 00:29:13.060
+Du solltest also sicherstellen, dass du es isolieren kannst und nur die Rechte vergibst, die du wirklich brauchst.
+
+00:29:13.060 --> 00:29:22.820
+Und wie wichtig sind Managed Identities in modernen Logic App Architekturen?
+
+00:29:24.820 --> 00:29:25.660
+Extrem wichtig.
+
+00:29:27.990 --> 00:29:35.870
+Meiner Meinung nach, und ich weiß, dass es dazu unterschiedliche Ansichten gibt, ist das Tolle an einer Managed Identity, dass sie Teil deiner Ressource ist.
+
+00:29:37.430 --> 00:29:40.470
+Wenn du die Ressource also löschst, ist auch die Identität weg.
+
+00:29:42.110 --> 00:29:45.250
+Und da die Identität mit einer Ressource verknüpft ist, arbeitest du.
+
+00:29:45.250 --> 00:29:53.370
+Und gewissermaßen auch mit dem Prinzip der geringsten Rechte, da nur deine Ressource darauf zugreifen kann, weil du den Zugriff explizit für diese spezielle Ressource freigeben musst.
+
+00:29:55.960 --> 00:29:58.040
+Es gibt auch benutzerseitig verwaltete Identitäten.
+
+00:29:58.300 --> 00:30:08.060
+Und ich verstehe, warum man sie nutzen sollte, denn eine benutzerseitig verwaltete Identität folgt im Grunde dem gleichen Prinzip, ist aber nicht an eine Ressource gebunden, sondern man kann mehrere Ressourcen damit verbinden.
+
+00:30:08.060 --> 00:30:19.790
+Aber damit einher geht natürlich ein potenzielles Sicherheitsrisiko, da zum Beispiel verweist die Ressourcen weiterhin Zugriff über diese benutzerseitig verwaltete Identität haben können.
+
+00:30:23.060 --> 00:30:33.780
+Meiner Meinung nach gilt, wenn du Managed Identities nutzen kannst und deine Umgebung dies zulässt, wäre das immer meine, nun ja, meine Empfehlung.
+
+00:30:34.920 --> 00:30:36.340
+Hä? Ah, cool.
+
+00:30:40.290 --> 00:30:45.170
+Sollten Passwörter und Verbindungszeichenfolgen eigentlich aus modernen Integrationsdesigns verschwinden?
+
+00:30:45.170 --> 00:30:49.240
+Äh, idealerweise ja.
+
+00:30:50.020 --> 00:31:00.440
+Ähm, natürlich streben wir immer die bestmögliche Option an, äh, aber wir wissen auch, dass wir es mit all Systemen zu tun haben und manche Systeme.
+
+00:31:00.440 --> 00:31:09.380
+Nehmen wir zum Beispiel SAP, insbesondere ältere ERP-Versionen, ähm, verwenden immer noch einfache Benutzernamen und Passwortanmeldedaten.
+
+00:31:11.610 --> 00:31:17.890
+Und ich weiß, es gibt Dinge wie Secure Network Connections und man kann es mit Kerberos einrichten, aber es ist ohnehin schon mühsam,
+
+00:31:17.890 --> 00:31:22.630
+die Verbindung überhaupt herzustellen und noch viel mühsamer, sie im laufenden Betrieb zu warten.
+
+00:31:24.920 --> 00:31:31.680
+Ja, man kann es damit etwas besser absichern, aber es hängt wirklich davon ab, wie stabil man seine Verbindungen haben möchte.
+
+00:31:31.680 --> 00:31:49.240
+Heutzutage stellt zum Glück auch SAP immer mehr auf OAuth um zum Beispiel und OAuth könnte eine App nutzen, aber man sollte sich gut überlegen, ob man eine App einsetzt oder nicht, besonders bei ERP-Systemen wie SAP, da dort viele Informationen abgegriffen werden könnten, da dort viele Informationen abgegriffen werden könnten, dann, ähm.
+
+00:31:49.240 --> 00:31:57.240
+Aber ja, wenn es eine Möglichkeit gibt, die Notwendigkeit von Schlüsseln zu vermeiden, äh, dann wäre das idealerweise die beste Lösung.
+
+00:32:00.620 --> 00:32:10.760
+Ja, ähm, du sagst Observability, ähm, ich denke, ja, die Integration zu bauen ist nur die halbe Miete, wenn es dann an den Betrieb geht.
+
+00:32:11.640 --> 00:32:18.540
+Ähm, wie sieht eine gute Observability für Azure Integration Services aus?
+
+00:32:18.540 --> 00:32:45.860
+Äh, nun, wie wir das jetzt angehen, ist, dass man fast schon wieder am Programmieren ist, äh, wir arbeiten zum Beispiel mit Try-Catch-Blöcken, wir versuchen also, eine Integration auszuführen und wenn sie fehlschlägt, haben wir einen Catch-Block, der prüft, welcher Fehler aufgetreten ist und das sollte natürlich protokolliert werden, denn Observability ist weit mehr als nur Logging.
+
+00:32:45.860 --> 00:32:52.300
+Es geht auch darum, die sogenannten Track-Properties in Logic-Apps zu nutzen, zu nutzen.
+
+00:32:52.300 --> 00:33:02.680
+Ähm, eine Track-Property unterscheidet sich vom Logging insofern, als man die Standard-Diagnose hat, die für Azure-Logic-Apps an Log Analytics gesendet wird.
+
+00:33:05.620 --> 00:33:19.260
+Das ist etwas, das man verwenden kann, aber wenn man es um Track-Properties erweitert, fügt man dem Standard-Azure eigene Geschäftsinfone zu und dann hat man den vollständigen End-to-End-Überblick.
+
+00:33:19.260 --> 00:33:24.720
+Dann kann man sehen, welcher Connector fehlgeschlagen ist, für welchen Auftrag, für welchen Benutzer oder für welchen Kunden das war.
+
+00:33:26.080 --> 00:33:36.930
+Und dann hat man den vollen Überblick, um die Observability dann zu einer runden Sache zu machen.
+
+00:33:36.930 --> 00:33:42.310
+Muss man natürlich auch sicherstellen, dass man seine Dashboards und Metriken hat und das Ganze auch vernünftig einsehen kann.
+
+00:33:43.730 --> 00:33:46.170
+Im Grunde möchte man also wissen, ist meine Integration gelaufen?
+
+00:33:46.650 --> 00:33:51.250
+Äh, gab es Fehler, wenn sie fehlgeschlagen ist? Warum ist sie fehlgeschlagen?
+
+00:33:51.250 --> 00:33:58.510
+Und dieses Warum ist meiner Meinung nach kein technischer 500-Internal-Server-Error.
+
+00:33:58.630 --> 00:34:04.250
+Denn dann denkt jeder nur, na toll, super, äh, es sollte eher so etwas sein wie...
+
+00:34:06.510 --> 00:34:08.830
+Konnte diese Rechnung nicht verarbeiten, weil keine Rechnungsnummer vorhanden war?
+
+00:34:08.830 --> 00:34:24.200
+Ja, es sollte meiner Meinung nach also eher geschäftsorientierte Daten sein, damit man die Verantwortung für die Überwachung der gesamten Umgebung vom eigenen Schreibtisch auf das Fachpersonal verlagern kann, das den Betrieb tatsächlich durchführt.
+
+00:34:24.200 --> 00:34:34.440
+Und was mir als erstes in den Sinn kommt, ist Azure Monitor.
+
+00:34:34.980 --> 00:34:38.870
+Ja, das ist tatsächlich eine Sache, die man verwenden kann.
+
+00:34:41.250 --> 00:34:50.260
+Ähm, wie passen Application Insights und Log Analytics eigentlich in dieses Bild?
+
+00:34:52.920 --> 00:34:56.780
+Wie können wir das nutzen, um es aus ihrer Perspektive perfekt umzusetzen?
+
+00:34:57.240 --> 00:34:57.460
+Dö?
+
+00:34:57.460 --> 00:35:15.270
+Ja nun, wenn man die Standard Azure-Diagnose verwendet, protokolliert man bereits in Log Analytics und man kann es mit eigenem Logging erweitern. Es gibt auch einen Connector, um eine Verbindung zu einem Log Analytics Workspace herzustellen.
+
+00:35:15.270 --> 00:35:33.070
+Und meiner Meinung nach sollte man sicherstellen, dass das Logging einem sagen kann, was passiert ist und warum es passiert ist. Es erklärt also ein wenig und Track Properties kommen noch obendrauf, um einem zu sagen, was und wo es passiert ist.
+
+00:35:33.070 --> 00:35:43.970
+Und wissen Sie, Sie können immer nachverfolgen. Nehmen wir das Beispiel der Rechnung, warum die Rechnung nicht verarbeitet wurde und warum die Nummer fehlt.
+
+00:35:45.870 --> 00:35:49.970
+Und dann können Sie in Ihre Logic Apps eintauchen, was wieder zu dem Punkt führt, warum ich Logic Apps so liebe.
+
+00:35:50.210 --> 00:35:58.130
+Denn man hat den vollständigen Ausführungsverlauf und kann sich einfach durch die Aktion klicken und sehen, oh da ist es. Ich habe hier ein Mapping, aber das Mapping fällt.
+
+00:35:58.130 --> 00:36:23.330
+Ja, ich glaube, warten Sie, warten Sie, es ist etwas anders. Aber ich denke, als ich in der Cybersicherheit gearbeitet habe, bekamen wir diese Tausenden von, von Hunderttausenden von Warnmeldungen, auf die niemand wirklich achtet, weil es einfach zu viel ist.
+
+00:36:24.830 --> 00:36:32.030
+Jetzt haben wir den Security Co-Pilot selbst. Gibt es noch etwas für die Logic Apps?
+
+00:36:32.030 --> 00:36:39.400
+Ja, nun im Grunde genommen, weil Sie in Log Analytics protokollieren zumindest, ist das sozusagen der Standard.
+
+00:36:40.020 --> 00:36:43.160
+Sie können natürlich auch andere Protokollierungs- und Überwachungslösungen verwenden.
+
+00:36:44.340 --> 00:36:54.260
+Sie könnten Sentinel verwenden und der Trick ist, dass die meisten Unternehmen meiner Meinung nach versuchen, alles so weit wie möglich zu protokollieren,
+
+00:36:54.260 --> 00:37:05.180
+weil wir dann die Informationen haben, warben. Das Einzige, was Sie dabei vergessen, ist, dass man durch das Protokollieren von allem auch sicherstellt, dass das Rauschen zunimmt.
+
+00:37:05.180 --> 00:37:11.780
+Und es gibt so viele Informationen. Im Grunde, das, was Sie sagten, ist es so viel, dass wir uns nicht alles ansehen können.
+
+00:37:13.540 --> 00:37:15.900
+Stellen Sie also sicher, dass Sie nur das protokollieren, was Sie wirklich brauchen.
+
+00:37:18.800 --> 00:37:31.480
+In unserer Best Practice zum Beispiel haben wir, wie erwähnt, den Try-Catch-Block und protokollieren nur einmal am Anfang und einmal am Ende, um sicherzustellen, dass wir den Start des Laufs haben.
+
+00:37:31.480 --> 00:37:40.660
+Wir haben das Ende des Laufs, denn dann können wir zum Beispiel die Ausführungszeit messen und wir wissen, ob es erfolgreich ausgeführt wurde oder fehlgeschlagen ist.
+
+00:37:41.100 --> 00:37:44.380
+Und falls es fehlgeschlagen ist, warum es fehlgeschlagen ist. Und das ist auch schon alles.
+
+00:37:45.500 --> 00:37:49.000
+Sie können mehrere Aktionen hinzufügen und alles protokollieren, aber das ergibt einfach keinen Sinn.
+
+00:37:51.140 --> 00:38:00.620
+Sie müssen wirklich darüber nachdenken, was Sie protokollieren sollten, denn auch der Security Co-Pilot und im Grunde jede KI-Anwendung liefern aufgeblähte Ergebnisse,
+
+00:38:00.620 --> 00:38:02.680
+wenn man Ihnen zu viel Kontext gibt.
+
+00:38:05.490 --> 00:38:07.470
+Ja, oft über die Ersteller hinaus.
+
+00:38:09.250 --> 00:38:18.120
+Also, aus meiner Sicht, wenn ich die Logic App erfolgreich protokolliere, ist das genug.
+
+00:38:20.620 --> 00:38:24.980
+Sie meinen, wenn Sie protokollieren, ob die Logic App erfolgreich lief, ist das genug?
+
+00:38:28.440 --> 00:38:29.300
+Kommt darauf an.
+
+00:38:29.660 --> 00:38:32.180
+Wenn Sie die Ausführungszeit nicht messen wollen, dann ja, ja.
+
+00:38:32.640 --> 00:38:35.400
+Wenn das in Ihrer Situation weiterhilft, dann natürlich ist das auch wieder eine.
+
+00:38:35.400 --> 00:38:41.430
+Sie müssen protokollieren, was zu Ihrer Situation passt.
+
+00:38:42.950 --> 00:38:52.320
+Und wenn Ihre Situation mit nur einer einzigen Protokollregel gelöst ist, solange es Ihren Betrieb nicht stört, ist es völlig in Ordnung.
+
+00:38:52.320 --> 00:39:06.680
+Und wenn ich an Monitoring denke, haben wir ja, haben wir beide, oder wir haben beide zwei große Monitorings.
+
+00:39:07.740 --> 00:39:11.520
+Wir haben ein Monitoring auf geschäftlicher Ebene und das technische Monitoring.
+
+00:39:11.520 --> 00:39:16.000
+Sollten wir es trennen oder sollten wir es zusammenlegen?
+
+00:39:16.000 --> 00:39:21.520
+Äh, das ist eine interessante Debatte und ich denke, wir sollten es trennen, trennen.
+
+00:39:22.960 --> 00:39:30.420
+Weil, ähm, zunächst sollte das Geschäft informiert werden, dass mit der Integration etwas passiert ist, das Sie beheben können.
+
+00:39:33.350 --> 00:39:40.170
+Wenn das Geschäft nicht involviert werden soll, weil ein technischer Fehler vorliegt, dann sollte das Geschäft vielleicht nur informiert werden mit,
+
+00:39:40.170 --> 00:39:44.730
+Hey, wir haben bemerkt, dass die Integration fehlgeschlagen ist, aber Ihr technischer Kollege schaut sich das bereits an.
+
+00:39:46.960 --> 00:39:49.640
+Deshalb halte ich eine Aufgabentrennung dort für sehr hilfreich.
+
+00:39:49.860 --> 00:39:50.220
+Was er?
+
+00:39:50.220 --> 00:40:03.390
+Ja, ich denke, ähm, oft ETL-Pipelines in der Vergangenheit, ähm, und was wir oft haben, ist, ähm, dass die ETL-Pipelines technisch einwandfrei funktionieren.
+
+00:40:03.850 --> 00:40:10.790
+Ähm, äh, es ist erfolgreich, aber die geschäftliche Seite sagt, auf Ihrer Seite schlägt es fehl.
+
+00:40:13.020 --> 00:40:17.920
+Äh, haben Sie gesehen, dass das auch ein mögliches Logikproblem sein könnte?
+
+00:40:17.920 --> 00:40:27.740
+Ja, die Sache ist, ähm, Ihre Logic-App kann einen grünen Haken im Durchlauf anzeigen, was bei ETL genauso ist.
+
+00:40:28.140 --> 00:40:32.060
+Denn ich, ich glaube, Sie ziehen zum Beispiel auf eine Data Factory ab und da ist es dasselbe.
+
+00:40:33.760 --> 00:40:40.580
+Wenn Ihre Fehlerbehandlung korrekt eingerichtet ist, schlägt Ihre Logic-App möglicherweise nicht fehl, weil der Durchlauf abgeschlossen wurde.
+
+00:40:40.800 --> 00:40:48.040
+Aber während des Durchlaufs ist ein Fehler aufgetreten, den Sie irgendwo erfasst oder anderweitig behandelt oder im Grunde ignoriert haben,
+
+00:40:48.040 --> 00:40:50.120
+weil ich diese Situation manchmal auch sehe.
+
+00:40:50.160 --> 00:40:53.920
+Und dann scheint Ihr Durchlauf völlig in Ordnung zu sein.
+
+00:40:54.320 --> 00:40:55.720
+Nichts ist passiert. Alles ist grün.
+
+00:40:56.960 --> 00:41:01.740
+Aber dennoch auf der geschäftlichen Seite ist diese einfache Rechnung, die wir vorhin als Beispiel genommen haben, immer noch nicht verarbeitet.
+
+00:41:01.820 --> 00:41:03.740
+Immer noch nicht verarbeitet. Und das ist ein Problem.
+
+00:41:05.680 --> 00:41:10.040
+Also, ja, und, ähm, es wird, es wird noch interessanter mit KI im Spiel.
+
+00:41:10.040 --> 00:41:24.150
+Ähm, denn wenn man auf dieses Thema eingeht, ist es natürlich, ähm, Sie fingen damit an, dass, ähm, Ihre Logic-Apps wie ein System laufen.
+
+00:41:24.150 --> 00:41:29.010
+Richtig, äh, ist von oben nach unten. Es führt einfach aus, was ihm gesagt wird.
+
+00:41:29.010 --> 00:41:39.250
+Aber wenn man von einem Organismus spricht, bedeutet das im Grunde, dass er auf die Umgebung reagiert, dass er ein Gefühl für etwas oder eine Art davon hat.
+
+00:41:39.250 --> 00:41:46.390
+Und das ist im Grunde das, was, äh, KI mit einer Logic-App macht.
+
+00:41:46.830 --> 00:41:52.130
+Denn früher hatten Sie einen Top-Down-Workflow, der früher perfekt lief oder auch nicht.
+
+00:41:52.130 --> 00:41:58.950
+Und jetzt mit KI, wenn die Ob-oder-nicht-Situation eintritt, müssen Sie nicht mehr speziell darüber nachdenken.
+
+00:41:59.950 --> 00:42:05.110
+Okay, ist das ein 500R-Fehler? Ist es ein 503? Ist es ein 429?
+
+00:42:05.930 --> 00:42:07.350
+Darüber müssen Sie sich keine Gedanken machen.
+
+00:42:07.870 --> 00:42:10.090
+KI kann analysieren. Was passiert ist?
+
+00:42:10.850 --> 00:42:14.450
+Weitere Informationen sammeln und mit diesen Informationen selbst entscheiden.
+
+00:42:14.590 --> 00:42:18.810
+Soll ich mich an das Unternehmen wenden? Oder an meine technischen Kollegen?
+
+00:42:18.810 --> 00:42:31.810
+Und von diesem Punkt an wird aus Ihrer Logic-App, die eine Integration-as-a-Service war, plötzlich ein Organism-as-a-Service, weil sie im Grunde reagiert und antwortet.
+
+00:42:32.110 --> 00:42:43.460
+Ich spreche gerne über die KI-Themen. Aber vorher müssen wir wohl den unangenehmen Teil erledigen.
+
+00:42:45.660 --> 00:42:53.710
+Ähm, was ich oft sehe, ich weiß es nicht. Das ist nur meine Perspektive.
+
+00:42:53.710 --> 00:43:00.970
+Ist das Integrationsplattformen oft außerordentlich weitgehenden Zugriff im gesamten Unternehmen haben?
+
+00:43:04.640 --> 00:43:12.560
+Ist die Integrationsschicht manchmal einer der am meisten privilegierten Teile einer Unternehmensarchitektur?
+
+00:43:15.820 --> 00:43:19.900
+Ähm, das ist sie tatsächlich. Aber meiner Meinung nach sollte sie das nicht sein.
+
+00:43:19.900 --> 00:43:24.580
+Um auf die Authentifizierung zurückzukommen, über die wir vorhin sprachen.
+
+00:43:24.780 --> 00:43:33.900
+Wenn Ihre Integrationsplattform privilegierte Zugriffe auf die Anwendungen hat, auf die sie zugreifen sollte, dann haben Sie möglicherweise ein großes Sicherheitsrisiko.
+
+00:43:34.880 --> 00:43:37.900
+Denn dann gibt es einen Single Point of Failure Ihrer Integrationsplattform.
+
+00:43:39.060 --> 00:43:47.960
+Und wenn Sie sie abschalten müssen, weil eine Sicherheitsverletzung vorliegt, legen Sie Ihre gesamte Integrationsplattform lahm, die möglicherweise Ihre primären Prozesse steuert, die mehr in Prozesse steuert.
+
+00:43:47.960 --> 00:43:52.700
+Und das bedeutet im Grunde, dass Ihr Unternehmen zum Stillstand kommt.
+
+00:43:53.340 --> 00:44:01.600
+Und ich denke, für eine, sagen wir, gesunde Arbeitsweise, gerade in der heutigen Zeit, kann man das einfach nicht mehr so machen.
+
+00:44:01.740 --> 00:44:11.940
+Denn Ihre Integration, nicht Ihre Plattform, sondern Ihre Integration sollte nur die Berechtigungen haben, das auszuführen, was sie ausführen muss.
+
+00:44:11.940 --> 00:44:24.990
+Ich denke, wir haben angefangen mit Integrationen von, ich weiß nicht, Tool A zu Tool B.
+
+00:44:24.990 --> 00:44:35.770
+Okay. Und jetzt haben wir Fachabteilungen. Und manche Abteilungen haben Hunderte oder Tausende von Integrationen.
+
+00:44:39.240 --> 00:44:47.100
+Wie sollten Unternehmen die Identitäten verwalten, besonders wenn wir diese hohe Anzahl an Integrationen erreichen?
+
+00:44:47.100 --> 00:44:56.880
+Ja, und um das noch weiterzuführen, die Abteilungen, die Tausende davon haben, könnten möglicherweise sogar ihre eigenen Integrationen gebaut haben.
+
+00:44:56.880 --> 00:45:02.880
+Es wird also nicht einmal mehr von unserer eigenen Abteilung verwaltet hatten.
+
+00:45:04.400 --> 00:45:09.640
+Das verlagert das Sicherheitsrisiko. Also im Grunde auch auf den Schreibtisch des Benutzers, der damit arbeitet.
+
+00:45:11.900 --> 00:45:21.600
+Da ist Governance der Schlüssel, denn Sie müssen sicherstellen, welche Abteilungen, welche Berechtigungen, auf welcher Ebene, für welche Integrationen anfordern darf.
+
+00:45:21.600 --> 00:45:27.550
+Sie müssen das wirklich auf einen spezifischen Zweck herunterbrechen, der unterstützt wird.
+
+00:45:28.470 --> 00:45:37.050
+Wenn dann irgendwann eine neue Integration hinzukommt und sagt, sie möchte Ähnliches tun, erhalten Sie mit der neuen Integration auch neue Zugriffsrechte.
+
+00:45:38.830 --> 00:45:43.430
+So sehe ich das zumindest. Es sei denn, man kann sagen, okay, das ist im Grunde derselbe Prozess.
+
+00:45:43.430 --> 00:45:57.750
+Denn dann könnte man eventuell sagen, wenn wir diesen Prozess zum Stillstand bringen müssen, weil es beispielsweise eine Sicherheitsverletzung gibt, sollte der gesamte Prozess stoppen, dann ergibt es Sinn, dieselbe Autorisierung zu verwenden.
+
+00:45:57.870 --> 00:46:06.180
+Aber auch hier müssen Sie sicherstellen, dass Ihre Logic App nicht mehr Berechtigungen hat, als sie tatsächlich benötigt.
+
+00:46:09.370 --> 00:46:12.530
+Nun, und da müssen wir auch über das Prinzip der geringsten Rechte sprechen.
+
+00:46:12.530 --> 00:46:21.120
+Ja, das Prinzip der geringsten Rechte ist im Grunde die Best Practice, die auch Microsoft jedes Mal anstrebt.
+
+00:46:25.250 --> 00:46:31.950
+Es besagt im Grunde, und ich weiß, es ist nicht immer zu 100% setzbar aufgrund der Unterstützung von Anwendungen.
+
+00:46:32.310 --> 00:46:38.710
+Zum Beispiel weiß ich, dass der Graph Connector, die Microsoft Graph API, die im Grunde das Herzstück einer Microsoft-Umgebung ist,
+
+00:46:42.150 --> 00:46:46.250
+nicht immer ein wirklich granulares Berechtigungsset bietet, bietet.
+
+00:46:46.250 --> 00:46:55.330
+Von diesem Punkt an kann man also das Prinzip der geringsten Rechte anstreben, aber das Prinzip der geringsten Rechte, vielleicht kennen das alle aus Ihren Microsoft-Prüfungen, oder?
+
+00:46:55.950 --> 00:47:00.130
+Dort wird immer gefragt, ich möchte diese Aufgabe erreichen, aber ich möchte das Prinzip der geringsten Rechte anwenden.
+
+00:47:00.910 --> 00:47:02.750
+Und dann lautet die Antwort, Sie müssen globale Administrator sein.
+
+00:47:04.780 --> 00:47:06.140
+Andere Rollen gehen einfach nicht, wissen Sie.
+
+00:47:06.640 --> 00:47:07.740
+Das ist immer noch so ein Thema.
+
+00:47:08.380 --> 00:47:13.280
+Das Prinzip der geringsten Rechte bedeutet also nicht immer, dass man die niedrigste Rolle oder das niedrigste Regelwerk wählen muss,
+
+00:47:13.280 --> 00:47:21.350
+aber es muss sicher sein, dass die Aufgabe erledigt werden kann und idealerweise nicht mehr als diese Aufgabe.
+
+00:47:25.180 --> 00:47:33.460
+Und wenn ich an Azure Pipelines denke, ist das ja ein Sicherheitsthema, das wirklich einer der zentralen Sicherheitsaspekte ist.
+
+00:47:36.440 --> 00:47:43.760
+Es ist der Azure Key Vault, der auch ein Thema für Logic Apps ist, oder wird das komplett anders gehandhabt?
+
+00:47:43.760 --> 00:47:58.840
+Nein, das ist ein Hauptanliegen bei Logic Apps, denn zum Beispiel haben Sie bei der Logic App Standard Ihren eigenen Serviceplan und Ihre eigene Rechenleistung richtig, wie wir vorhin erwähnt haben.
+
+00:48:00.200 --> 00:48:06.120
+Und sie hat auch Ihre eigenen App-Einstellungen und auf die App-Einstellungen kann zum Beispiel ein Key Vault verwiesen werden.
+
+00:48:06.120 --> 00:48:19.550
+Und es läuft auch auf Ihre Infrastructure S-Code hinaus, denn wenn Sie Code für Ihre Logic App schreiben und dieser Code Geheimnisse enthält, dann haben wir auch dort ein hohes Sicherheitsrisiko.
+
+00:48:22.040 --> 00:48:30.460
+Also die Verwendung eines Key Vaults ergibt Sinn und meiner Meinung nach sollte alles, was man in Azure tut, natürlich mit der nötigen Differenzierung unterstützt werden.
+
+00:48:30.460 --> 00:48:40.780
+Jede Anwendung, mit der ich bisher zu tun hatte, unterstützt mittlerweile Key Vaults und auch bei Logic App Consumption kann man zum Beispiel den verwalteten Key Vault Connector nutzen.
+
+00:48:42.320 --> 00:48:48.180
+Und dann verbindet sich die verwaltete Identität des Key Vaults mit der Identität des Key Vaults, ruft die Geheimnisse ab und verwendet sie im Workflow.
+
+00:48:48.840 --> 00:48:50.600
+Und es wird auch bereinigt.
+
+00:48:51.120 --> 00:48:54.840
+Wenn man sich also den Ausführungsverlauf ansieht, sieht man nicht, was tatsächlich abgerufen wurde.
+
+00:48:54.840 --> 00:49:01.930
+Ja, ja. Und wie sieht es mit Private Endpoints und Netzwerkisolierung aus? Was?
+
+00:49:03.370 --> 00:49:08.910
+Ja, das ist bei Consumption schwierig oder zumindest nicht machbar, da es eine verwaltete Plattform ist.
+
+00:49:10.130 --> 00:49:15.710
+Man kann seine eigene Netzwerkisolierung dort nicht verwalten, aber mit Standard und mit Logic App Automation geht das.
+
+00:49:18.990 --> 00:49:21.190
+Und man kann es tatsächlich isolieren.
+
+00:49:21.190 --> 00:49:37.050
+Denn ich weiß zum Beispiel von API Management, dass es den Basic V2 Tarif gibt, der VNet Injection beherrscht oder den Premium VNet Tarif, der Netzwerkisolierung ermöglicht.
+
+00:49:39.700 --> 00:49:51.790
+Der Unterschied zwischen den beiden ist, dass man beim Standardtarif das API Management zwar in sein Netzwerk injiziert, es aber immer noch öffentlich zugänglich ist.
+
+00:49:51.790 --> 00:50:07.670
+Während es bei der Isolierung tatsächlich vom Internet abgeschnitten ist und das gilt genauso für Azure Logic Apps, wenn man eine Netzwerkisolierung vornimmt, sollte man immer daran denken, den Zugriff komplett zu trennen, da es dann sinnvoll ist, ein API Management hervorzuschalten, um sich mit der Logic App zu verbinden.
+
+00:50:09.410 --> 00:50:16.750
+Ja, cool. Oh, uns läuft ein wenig die Zeit davon. Also kommen wir direkt zum Kernpunkt dieses Gesprächs.
+
+00:50:16.750 --> 00:50:23.130
+Dein Vortragskonzept lautet, wie KI-Integration in Organism as a Service verwandelt, verwandelt.
+
+00:50:25.510 --> 00:50:32.480
+Kannst du, ja, kannst du kurz erklären, was das wirklich bedeutet?
+
+00:50:32.480 --> 00:50:40.490
+Ja, ich hatte einen Vortrag bei der Mewgi, der Microsoft Integration User Group, hier in den Niederlanden, wo ich ansässig bin.
+
+00:50:41.690 --> 00:50:49.010
+Es war eine, die mir in den Sinn kam und ich dachte mir einfach, okay, lass uns dem etwas Aufmerksamkeit schenken und daraus eine Session machen.
+
+00:50:49.010 --> 00:51:01.470
+Dort haben wir die Idee weiter vertieft, denn im Grunde hatten wir früher Infrastructure as Code, wir hatten Integration as a Service, wir haben Software as a Service.
+
+00:51:02.970 --> 00:51:04.670
+Ich meine, heutzutage ist alles as a Service.
+
+00:51:07.040 --> 00:51:12.140
+Aber Integration as a Service bestand schon immer aus den Komponenten, über die wir bereits gesprochen haben.
+
+00:51:12.140 --> 00:51:16.140
+Und sie taten genau das, was man ihnen befohlen hat.
+
+00:51:17.920 --> 00:51:20.240
+Dasselbe gilt für normalen Code oder nennen wir es Pro-Code.
+
+00:51:22.340 --> 00:51:27.260
+Du sagst ihm, was es tun soll und es läuft von oben nach unten genau das ab, was du ihm vorgegeben hast.
+
+00:51:29.600 --> 00:51:34.900
+Statt ich gehe von A nach B, außer wenn C, dann gehe ich nach D, U ist es eher, ich gebe A ein.
+
+00:51:35.320 --> 00:51:39.840
+Und abhängig vom Input bei A entscheidet es, ob es C oder D sein sollte.
+
+00:51:40.960 --> 00:51:44.620
+Es überlegt selbst, welchen Weg es einschlagen muss.
+
+00:51:45.760 --> 00:51:48.560
+Es begründet zudem, warum es diesen Ansatz wählt.
+
+00:51:51.200 --> 00:51:54.120
+Wenn eine unerwartete Situation eintritt, kann es auch darauf reagieren.
+
+00:51:56.800 --> 00:52:04.540
+Statt also nur deinen Code von oben nach unten abzuarbeiten, beginnt es jetzt zu denken und zu reagieren.
+
+00:52:04.660 --> 00:52:10.320
+Es denkt mit dir mit und ist im Grunde keine bloße Integration mehr.
+
+00:52:11.480 --> 00:52:12.440
+Es ist quasi dein Begleiter.
+
+00:52:15.250 --> 00:52:19.710
+Also alles, woran du selbst nicht gedacht hast, könnte die KI möglicherweise handhaben.
+
+00:52:22.980 --> 00:52:24.280
+Lass uns das mal praktisch machen.
+
+00:52:25.860 --> 00:52:28.660
+Stell dir eine klassische Logik-App vor.
+
+00:52:30.200 --> 00:52:34.300
+Ein Ereignis tritt ein, der Workflow startet, es gibt Bedingungen, Aktionen oder Ergebnisse.
+
+00:52:35.860 --> 00:52:39.920
+Alles wurde effektiv von einem Entwickler vordefiniert.
+
+00:52:39.920 --> 00:52:45.000
+Wo kommt die KI in dieses Modell ins Spiel?
+
+00:52:45.000 --> 00:52:48.420
+Im Grunde, bei der Bedingung zum Beispiel.
+
+00:52:49.860 --> 00:52:57.160
+Denn nehmen wir an, wir haben eine Logik-App, die einen Input erhält und basierend darauf einen Endpunkt aufruft.
+
+00:52:57.160 --> 00:53:14.650
+Wenn dieser Endpunkt fehlschlagen würde, könnte man eine Bedingung mit einem Run-After hinzufügen, wie wir es in Logic-Apps nennen, und sagen, okay, wenn es erfolgreich war, führen wir Ablauf A aus und melden dem Benutzer beispielsweise Erfolg zurück.
+
+00:53:14.650 --> 00:53:27.750
+Und wenn es mit einem 500R-Fehler fehlschlug, um es mal ganz konkret zu machen, dann sollten wir dem Benutzer antworten, dass etwas schiefgelaufen ist und wir müssen zum Beispiel etwas im Monitor protokollieren.
+
+00:53:27.750 --> 00:53:31.930
+Oder wir sollten eine E-Mail an das Technik-Team senden.
+
+00:53:34.440 --> 00:53:39.480
+Was du mit diesem Ablauf nicht abgedeckt hast, ist, was ist, wenn es kein 500R-Fehler ist?
+
+00:53:40.740 --> 00:53:42.580
+Was ist, wenn es ein 429er ist?
+
+00:53:43.040 --> 00:53:47.960
+Ein 500R-Fehler ist ein interner Serverfehler und ein 429 bedeutet zu viele Anfragen.
+
+00:53:49.380 --> 00:53:53.540
+Das heißt im Grunde, deine AP war noch beschäftigt, überlastet oder was auch immer.
+
+00:53:55.060 --> 00:53:55.840
+Was machst du dann?
+
+00:53:55.840 --> 00:54:03.380
+Du kannst die KI in die Schleife einbinden und sagen, okay, bitte prüfe die Art des Fehlers.
+
+00:54:04.820 --> 00:54:07.980
+Wenn die API zu beschäftigt ist, warte einen Moment und rufe sie dann erneut auf.
+
+00:54:09.140 --> 00:54:14.680
+Du musst nicht wirklich erklären, dass es ein 429 ist und dass es einen Retreat-Header mit Sekundenangabe gibt und wie lange man warten sollte und wie lange man warten sollte.
+
+00:54:15.120 --> 00:54:15.920
+Das musst du ihnen nicht sagen.
+
+00:54:16.300 --> 00:54:21.720
+Du sagst einfach, okay, wenn ein Fehler vorliegt und die API zu beschäftigt ist, warte und versuche es erneut.
+
+00:54:22.380 --> 00:54:24.020
+In manchen Fällen reicht das aus.
+
+00:54:24.020 --> 00:54:26.860
+Das ist offensichtlich hin zum Kontext, aber warum ist es wirklich einfach zu halten?
+
+00:54:27.160 --> 00:54:32.720
+Oder, äh, wenn es fehlgeschlagen ist, schicken Sie eine E-Mail an die Techniker.
+
+00:54:32.880 --> 00:54:37.480
+Aber wenn es ein geschäftsdatenbasierter Fehler war, senden Sie es an die Fachabteilung.
+
+00:54:40.340 --> 00:54:41.540
+Und wenn es erfolgreich war, sagen Sie einfach, okay,
+
+00:54:43.600 --> 00:54:49.580
+und an diesem Punkt interpretiert die KI Ihre Texteingabe, also Ihre Absicht, was möchten Sie mit dieser Integration erreichen.
+
+00:54:49.580 --> 00:55:00.810
+Und sie erledigt das im Grunde selbst, sodass Sie sich keine Sorgen um das Einrichten von Bedingungen oder das Design des gesamten Workflows für die Fehlerbehandlung machen müssen.
+
+00:55:02.210 --> 00:55:06.270
+Sie fügen einfach eine Agentschleife hinzu, sagen ihr, dies ist die Situation und los geht's.
+
+00:55:06.270 --> 00:55:15.010
+Also, also, also kann die KI eingehende Informationen klassifizieren und dann den passenden Workflow wählen?
+
+00:55:18.310 --> 00:55:23.870
+Nein, sie erstellt nicht den Workflow, aber sie kann tatsächlich den Input prüfen, ähm, das ist eine der Möglichkeiten.
+
+00:55:24.370 --> 00:55:26.670
+Sie kann auch den Output einer Aktion prüfen.
+
+00:55:26.670 --> 00:55:34.610
+Zum Beispiel bei einem HTTP-Aufruf kann sie prüfen, ob er erfolgreich war und wenn nicht, warum er fehlgeschlagen ist und so weiter und so weiter.
+
+00:55:35.830 --> 00:55:37.030
+Das ist also eine Möglichkeit.
+
+00:55:38.310 --> 00:55:47.850
+Sie kann sich also mit verschiedenen Teilen Ihres Prozesses verbinden, wo Sie zusätzliche Hilfe benötigen, sagen wir, wo Sie das Unerwartete erwarten könnten.
+
+00:55:50.750 --> 00:55:53.990
+Und an diesem Punkt kann KI einen echten Mehrwert bieten.
+
+00:55:53.990 --> 00:56:01.070
+Denn die unerwarteten Dinge kann man nicht alle vorhersehen, auch wenn man es noch so sehr will.
+
+00:56:03.270 --> 00:56:06.790
+Und wenn man es deterministisch gestaltet, sollte man alles so klar wie möglich definieren.
+
+00:56:07.090 --> 00:56:09.270
+Ah, mit KI ist das nicht nötig.
+
+00:56:09.330 --> 00:56:13.690
+Denn man kann seinen Agenten auch anweisen, wenn du es wirklich nicht weißt, schick mir eine E-Mail.
+
+00:56:14.210 --> 00:56:26.330
+Und ich glaube, was es eigentlich ist, ich nenne es ein Modewort, es wird viel über selbstheilende Integration gesprochen.
+
+00:56:26.330 --> 00:56:35.630
+Können Sie ein wenig erklären, was das ist und wie es wirklich funktioniert?
+
+00:56:38.510 --> 00:56:39.430
+Entschuldigung, welche meinen Sie?
+
+00:56:40.130 --> 00:56:41.090
+Die selbstheilende Integration.
+
+00:56:43.050 --> 00:56:44.170
+Die selbstheilende Integration?
+
+00:56:44.750 --> 00:56:44.890
+Ja.
+
+00:56:47.420 --> 00:56:53.820
+Ja, nun, ich denke, KI ist im Grunde das, was eine selbstheilende Integration ermöglichen könnte.
+
+00:56:53.820 --> 00:57:00.940
+Denn man hat sein Flow und alles ist bestimmt und von oben herab wissen wir genau, was wir für diesen unerwarteten Teil erwarten.
+
+00:57:00.940 --> 00:57:07.320
+Und dann könnte die KI sich zum Beispiel auch selbst erneut verarbeiten.
+
+00:57:08.360 --> 00:57:11.300
+Nehmen wir also das Beispiel einer API, die zu stark ausgelastet ist.
+
+00:57:12.200 --> 00:57:15.260
+An diesem Punkt müssen Sie über Ihr Wiederholungsmuster nachdenken.
+
+00:57:15.660 --> 00:57:20.240
+Denn der Standard in der Microsoft-Umgebung ist, dass exponentiell gewartet wird.
+
+00:57:20.580 --> 00:57:20.920
+Wie hat?
+
+00:57:21.460 --> 00:57:24.560
+Sie wartet also, ich glaube, zuerst 10 Sekunden, dann 20 USB.
+
+00:57:24.560 --> 00:57:29.840
+Aber ist das die Idee der API, die Sie aufrufen?
+
+00:57:31.260 --> 00:57:34.300
+Denn vielleicht sagt dieser API, ich bin jetzt zu beschäftigt, kommen Sie in 5 Minuten wieder.
+
+00:57:35.420 --> 00:57:37.800
+Und genau diese Interpretation ist etwas, das KI leisten kann.
+
+00:57:38.640 --> 00:57:40.520
+Und das ist im Grunde schon selbstheilend.
+
+00:57:40.640 --> 00:57:45.160
+Denn anstatt selbst über Wiederholungsmuster nachzudenken, sagt man der KI einfach, warte.
+
+00:57:45.160 --> 00:57:49.860
+Und sie interpretiert dann, wie lange sie warten soll.
+
+00:57:50.540 --> 00:57:54.200
+Was erwartet der aufrufende Endpunkt von mir und wie kann ich darauf reagieren?
+
+00:57:55.020 --> 00:57:59.000
+Und man kann es so, ja, im Grunde ist intelligent machen, wie man möchte.
+
+00:58:00.380 --> 00:58:06.000
+Aber dennoch, und das ist natürlich mein Motto, muss man sicherstellen, dass es einfach ist und auch einfach bleibt.
+
+00:58:07.100 --> 00:58:11.880
+Denn je komplexer man es gestaltet, desto eher läuft man Gefahr, eine Kontextüberlastung zu verursachen.
+
+00:58:11.880 --> 00:58:14.240
+Und dann könnte die KI wieder unerwartete Antworten liefern.
+
+00:58:14.240 --> 00:58:17.270
+Ja, cool.
+
+00:58:18.450 --> 00:58:27.490
+Ich glaube, ich könnte stundenlang mit dir reden, aber ich habe in jeder Runde eine Schnellfragerunde.
+
+00:58:29.330 --> 00:58:32.070
+Ich stelle dir eine kurze Frage und du gibst eine kurze Antwort.
+
+00:58:34.110 --> 00:58:34.750
+Also bereit?
+
+00:58:35.610 --> 00:58:35.870
+Klar.
+
+00:58:36.810 --> 00:58:37.630
+Logic Apps oder Functions?
+
+00:58:38.690 --> 00:58:39.330
+Logic Apps.
+
+00:58:39.970 --> 00:58:40.270
+Ja, von.
+
+00:58:42.450 --> 00:58:43.310
+Entschuldigung, was hast du da gesagt?
+
+00:58:44.210 --> 00:58:45.030
+Etwas langweilig.
+
+00:58:45.030 --> 00:58:48.370
+Kommt darauf an, aber ich denke asynchron.
+
+00:58:49.710 --> 00:58:50.890
+Visueller Design oder Code?
+
+00:58:51.730 --> 00:58:52.310
+Visuelle sein.
+
+00:58:53.750 --> 00:58:55.750
+Der am meisten unterschätzte Azure Integration Service?
+
+00:58:57.350 --> 00:58:58.690
+Azure Logic Apps.
+
+00:58:58.690 --> 00:59:04.030
+Eine Logic App Funktion, die mehr Entwickler kennen sollten.
+
+00:59:06.370 --> 00:59:07.810
+Im Moment sind es Agentenschleifen.
+
+00:59:11.000 --> 00:59:22.300
+Wenn Satya Nadella plötzlich zu dir käme und sagte, okay, ich gebe dir das ganze Geld und alle Ressourcen, um dein Traum Feature zu bauen, was wäre das?
+
+00:59:22.300 --> 00:59:33.380
+Ich glaube, das Automatisierungsangebot von Logic Apps weiter auszubauen, denn es ist zwar jetzt schon cool, aber ich glaube, es könnte noch cooler sein, wenn das Unternehmen auch eingebunden ist.
+
+00:59:36.290 --> 00:59:40.550
+Wen soll ich als nächstes zum Podcast einladen und welche geheime Frage soll ich stellen?
+
+00:59:41.090 --> 00:59:41.370
+Äh.
+
+00:59:41.370 --> 00:59:43.950
+Oh, das ist eine gute Frage.
+
+00:59:46.600 --> 00:59:51.240
+Wenn du mehr über Logic Apps erfahren willst, dann solltest du definitiv Wagner Silvera von Microsoft einladen.
+
+00:59:53.000 --> 01:00:00.240
+Und ich glaube, die geheime Frage ist dieselbe, die du mir gestellt hast, wenn du unbegrenzte Ressourcen und Leute hättest, was würdest du mit dem System tun?
+
+01:00:00.240 --> 01:00:04.860
+Ja, beende den Satz.
+
+01:00:05.220 --> 01:00:13.050
+Die Integrationsplattform der Zukunft wird nicht nur mitdenken, sondern im Grunde mit dir agieren.
+
+01:00:15.910 --> 01:00:25.050
+Ja, Sony, ich denke, das war eine faszinierende Erkenntnis heute, dass Integration weit über das reine Verbinden von Systemen hinausgeht.
+
+01:00:28.040 --> 01:00:31.620
+Ja, jahrzehntelang war Integration weitgehend deterministisch.
+
+01:00:31.960 --> 01:00:34.160
+Wenn das passiert, dann tu das.
+
+01:00:35.680 --> 01:00:40.060
+Aber das Hinzufügen von KI kann dieses Modell grundlegend verändern.
+
+01:00:40.320 --> 01:00:44.940
+Die Integrationsschicht kann Kontext interpretieren und Muster erkennen und Muster erkennen.
+
+01:00:45.160 --> 01:00:46.540
+Das ist wirklich absolut fantastisch.
+
+01:00:47.400 --> 01:00:53.840
+Und ja, für alle, die mehr wissen möchten, insbesondere über ihr Konzept Organismus als Dienstleistung,
+
+01:00:54.160 --> 01:01:00.180
+alle Links finden sich in den Shownotes auf der Podcast-Seite.
+
+01:01:00.680 --> 01:01:01.020
+It's.
+
+01:01:02.100 --> 01:01:03.900
+Also ja, dort finden Sie alles.
+
+01:01:04.760 --> 01:01:08.420
+Und ja, vielen Dank, da du bei mir geblieben bist.
+
+01:01:08.420 --> 01:01:09.960
+Sony, danke.
+
+01:01:10.800 --> 01:01:11.860
+Ja, danke, dass ich wieder hier sein durfte.
+
+01:01:12.300 --> 01:01:13.620
+Und ich habe es wirklich genossen.

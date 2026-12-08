@@ -1,0 +1,4999 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.620
+Migracja telefonii w zespole to nie jest projekt telefoniczny.
+
+00:00:02.720 --> 00:00:06.960
+To projekt routingowy, tożsamościowy i związany z bezpieczeństwem, który przy okazji obsługuje głos.
+
+00:00:07.160 --> 00:00:08.560
+Większość planów tak nie wygląda.
+
+00:00:08.800 --> 00:00:14.380
+Obejmują licencje, obejmują aparaty telefoniczne, potem pomijają przenoszenie numerów, adresy alarmowe i centrum kontaktu.
+
+00:00:14.600 --> 00:00:15.920
+Właśnie tam pojawiają się problemy.
+
+00:00:16.080 --> 00:00:17.700
+Niespodzianki nie pochodzą od Microsoftu.
+
+00:00:17.860 --> 00:00:20.820
+Pochodzą z założeń, które Twoja centrala PBX skrywała przez 15 lat.
+
+00:00:20.980 --> 00:00:26.100
+Jeśli planujesz tę zmianę, zasubskrybuj podcast M365FM już teraz, przed weekendem wdrożenia, a nie po nim.
+
+00:00:26.100 --> 00:00:29.800
+Zanim jednak cokolwiek zaprojektujemy, musimy zobaczyć, co stary model faktycznie robił.
+
+00:00:30.000 --> 00:00:32.060
+Segment sponsorski, lokowanie edukacyjne.
+
+00:00:32.200 --> 00:00:34.060
+Krótkie słowo od sponsora tego odcinka.
+
+00:00:34.240 --> 00:00:35.620
+Postaram się, by było pożyteczne.
+
+00:00:35.860 --> 00:00:40.040
+Sponsor tworzy narzędzia do migracji dla Microsoft 365, skrzynek pocztowych, plików i danych Teams.
+
+00:00:40.260 --> 00:00:43.320
+Wspominam o nich, ponieważ stoją za zasadą każdego dobrego narzędzia migracyjnego.
+
+00:00:43.500 --> 00:00:45.300
+Ta sama zasada dotyczy numerów telefonów.
+
+00:00:45.480 --> 00:00:46.500
+Najpierw inwentaryzacja.
+
+00:00:46.720 --> 00:00:48.440
+Nie możesz przenieść tego, czego nie policzyłeś.
+
+00:00:48.600 --> 00:00:52.340
+Migracja skrzynki pocztowej kończy się porażką, gdy nikt nie wiedział o wspólnej skrzynce z 40 delegatami.
+
+00:00:52.340 --> 00:00:56.320
+Migracja numerów kończy się porażką, gdy nikt nie wiedział o linii obsługującej centralę alarmową.
+
+00:00:56.500 --> 00:00:58.320
+Ta sama porażka, inne obciążenie.
+
+00:00:58.540 --> 00:01:03.240
+Więc jeśli oceniasz jakiekolwiek narzędzie lub partnera do migracji, zadaj kilka prostych pytań przed podpisaniem umowy.
+
+00:01:03.440 --> 00:01:04.920
+Jak odkrywają to? Co istnieje?
+
+00:01:05.040 --> 00:01:08.140
+Czy ufają Twojej liście? Czy sprawdzają ją względem rzeczywistych danych użycia?
+
+00:01:08.300 --> 00:01:10.320
+Co dzieje się z rzeczami, których nie mogą przenieść?
+
+00:01:10.460 --> 00:01:11.440
+Każdy projekt je ma.
+
+00:01:11.680 --> 00:01:13.060
+Dobry partner mówi o tym wcześniej.
+
+00:01:13.400 --> 00:01:17.360
+Słaby informuje o tym przy wdrożeniu, kto odpowiada za wycofanie, a nie tylko o samym pomyśle wycofania.
+
+00:01:17.580 --> 00:01:20.200
+Konkretne kroki, wyznaczona osoba, limit czasowy.
+
+00:01:20.360 --> 00:01:22.060
+I co Ci przekazują, gdy odchodzą?
+
+00:01:22.260 --> 00:01:24.380
+Narzędzie jest przydatne tylko podczas projektu.
+
+00:01:24.380 --> 00:01:27.160
+Rejestr tego, co przeniosłeś i dlaczego jest przydatny przez lata.
+
+00:01:27.340 --> 00:01:29.880
+Te pytania dotyczą danych, dotyczą też numerów.
+
+00:01:30.040 --> 00:01:31.560
+Wróćmy teraz do głównego problemu.
+
+00:01:31.660 --> 00:01:33.660
+A zaczyna się on od samej centrali PBX.
+
+00:01:33.880 --> 00:01:36.140
+Stary model, czyli co tak naprawdę robi centrala PBX.
+
+00:01:36.300 --> 00:01:38.480
+Twoja centrala PBX to nie był tylko system telefoniczny.
+
+00:01:38.600 --> 00:01:39.760
+To był system zamknięty.
+
+00:01:39.960 --> 00:01:42.640
+Linie, numery wewnętrzne, łącza magistralne, plan numeracji.
+
+00:01:42.880 --> 00:01:47.260
+Wszystko to znajdowało się w jednej skrzynce, w jednym pokoju i w głowie jednego zespołu, czasem w głowie jednej osoby.
+
+00:01:47.440 --> 00:01:48.740
+To właśnie nazywam modelem.
+
+00:01:49.020 --> 00:01:53.960
+Założenie, że telefonia to aktywo trwałe, coś co posiadasz, co stoi na miejscu i zostaje tam, gdzie je postawisz.
+
+00:01:54.120 --> 00:01:55.900
+Przez dekady to założenie się sprawdzało.
+
+00:01:56.080 --> 00:01:59.860
+Telefon był fizycznym przedmiotem podłączonym do fizycznego portu, przypisanym do fizycznego biurka.
+
+00:02:00.020 --> 00:02:02.960
+Przenieś osobę, przełóż kabel, dodaj użytkownika, dodaj kartę linii.
+
+00:02:03.100 --> 00:02:05.220
+Cały projekt zakładał, że lokalizacja jest stała.
+
+00:02:05.400 --> 00:02:06.900
+Telefon w Teams nie działa w ten sposób.
+
+00:02:07.120 --> 00:02:08.860
+W Teams telefonia przestaje być zasobem.
+
+00:02:09.060 --> 00:02:11.620
+Staje się obciążeniem roboczym, a to obciążenie wiąże się z trzema rzeczami.
+
+00:02:11.820 --> 00:02:12.900
+Tożsamością, polityką i siecią.
+
+00:02:12.900 --> 00:02:15.980
+Tożsamość decyduje o tym, kim jest użytkownik i jaki numer do niego należy.
+
+00:02:16.180 --> 00:02:19.240
+Polityka decyduje o tym, co użytkownik może robić i dokąd mogą trafiać jego połączenia.
+
+00:02:19.420 --> 00:02:22.200
+A sieć decyduje o tym, czy cokolwiek z tego brzmi jak ludzki głos.
+
+00:02:22.380 --> 00:02:23.400
+Więc pytanie się zmienia.
+
+00:02:23.580 --> 00:02:26.880
+To już nie jest, gdzie jest podłączony telefon, lecz kim jest ta osoba?
+
+00:02:27.040 --> 00:02:27.780
+Co może robić?
+
+00:02:27.960 --> 00:02:30.140
+I jaką ścieżką biegnie teraz jej dźwięk?
+
+00:02:30.140 --> 00:02:30.900
+To inny model.
+
+00:02:31.140 --> 00:02:31.840
+I oto problem.
+
+00:02:32.080 --> 00:02:34.840
+Twoja centrala PBX wykonała mnóstwo pracy, której nigdy nie zapisałeś.
+
+00:02:34.960 --> 00:02:36.300
+Pomyśl o grupach wywoławczych.
+
+00:02:36.300 --> 00:02:40.400
+Ktoś skonfigurował je lata temu, więc gdy dział sprzedaży dostaje połączenie, pięć telefonów dzwoni w określonej kolejności.
+
+00:02:40.600 --> 00:02:43.220
+Nikt nie pamięta, dlaczego w takiej, ale firma jest od tego uzależniona.
+
+00:02:43.380 --> 00:02:44.620
+Pomyśl o trybach nocnych.
+
+00:02:44.760 --> 00:02:46.560
+O 18 centrala przełącza tryb.
+
+00:02:46.720 --> 00:02:49.640
+Połączenia trafiają na nagraną wiadomość, na komórkę lub do ochrony.
+
+00:02:49.800 --> 00:02:53.180
+Ktoś to ustawił, może kierownik obiektu, który odszedł w 2016 roku.
+
+00:02:53.380 --> 00:02:54.580
+Pomyśl o klasie usług.
+
+00:02:54.800 --> 00:02:59.820
+PBX decydowała, kto może dzwonić międzynarodowo, kto na numery premium, a kto tylko na numery wewnętrzne.
+
+00:02:59.960 --> 00:03:00.740
+To była zasada.
+
+00:03:00.740 --> 00:03:30.720
+Pomyśl o klasie usług.
+
+00:03:30.740 --> 00:03:32.880
+Przenosisz funkcji, przekładasz zachowania.
+
+00:03:33.140 --> 00:03:37.860
+Funkcja to pozycja na liście, grupa wywoławcza, poczta głosowa, przekierowanie połączeń.
+
+00:03:38.060 --> 00:03:40.840
+Możesz je dopasować do listy funkcji Teams w jedno popołudnie.
+
+00:03:41.100 --> 00:03:43.440
+Zachowanie jest tym, na czym firma faktycznie polega.
+
+00:03:43.680 --> 00:03:47.060
+Gdy recepcja jest zajęta, połączenie przechodzi do biura po czterech sygnałach.
+
+00:03:47.180 --> 00:03:49.380
+A jeśli nikt nie odbiera, trafia na komórkę.
+
+00:03:49.520 --> 00:03:50.440
+To nie jest funkcja.
+
+00:03:50.640 --> 00:03:53.000
+To nawyk, który organizacja zbudowała wokół maszyny.
+
+00:03:53.000 --> 00:03:56.900
+Teams zazwyczaj potrafi odtworzyć ten nawyk, ale tylko wtedy, gdy ktoś go wcześniej opisał.
+
+00:03:57.040 --> 00:03:57.980
+Na tym polega zmiana.
+
+00:03:58.220 --> 00:03:59.980
+W starym modelu wiedzę posiadał system.
+
+00:03:59.980 --> 00:04:01.940
+W nowym modelu musisz ją posiadać ty.
+
+00:04:02.160 --> 00:04:05.300
+Musisz ją spisać, wyznaczyć właściciela i zdecydować o sposobie przebudowy,
+
+00:04:05.400 --> 00:04:08.740
+bo zespoły zrobią dokładnie to, co skonfigurujesz, a nie to, o czym zapomnisz.
+
+00:04:08.900 --> 00:04:13.840
+Nie da się przenieść czegoś, czego nie policzyłeś, co oznacza, że pierwszym krokiem nie jest projekt, lecz rozpoznanie.
+
+00:04:14.200 --> 00:04:17.600
+Rozpoznanie, czyli inwentaryzacja zasobów, o których istnieniu nie masz pojęcia.
+
+00:04:17.840 --> 00:04:21.740
+Zacznij od policzenia wszystkiego, nie tylko numerów, o których ludzie wiedzą, ale wszystkiego.
+
+00:04:21.740 --> 00:04:31.260
+Numery DID, numery wewnętrzne, linie analogowe, telefony w windach, faksy, dialery alarmowe, domofony, adaptery analogowe ukryte za szafą na klatce schodowej.
+
+00:04:31.460 --> 00:04:34.360
+Każdy z nich jest zależnością i każdy w końcu się ujawni.
+
+00:04:34.580 --> 00:04:38.680
+Masz tylko wybór, czy pojawi się w arkuszu kalkulacyjnym, czy o 7 rano w poniedziałek przełączenia.
+
+00:04:38.920 --> 00:04:40.160
+Skąd więc wziąć taką listę?
+
+00:04:40.300 --> 00:04:42.660
+Nie od administratora centrali PBX, a przynajmniej nie tylko od niego.
+
+00:04:43.020 --> 00:04:44.500
+Administrator wie, co jest skonfigurowane.
+
+00:04:44.720 --> 00:04:47.540
+Nie zawsze jednak wie, co jest nadal używane, a to dwie zupełnie różne listy.
+
+00:04:47.720 --> 00:04:50.620
+Dlatego pobierasz szczegółowe rejestry połączeń, co najmniej z 90 dni.
+
+00:04:50.840 --> 00:04:56.120
+Każde połączenie przychodzące, wychodzące i wewnętrzne, a potem porównujesz to, co według systemu istnieje, z tym, co ludzie faktycznie wybierają.
+
+00:04:56.120 --> 00:05:00.640
+Znajdziesz numery wewnętrzne z zerową liczbą połączeń, słuchawki, których nikt nie dotknął, odkąd zespół przeniósł się na inne piętro.
+
+00:05:00.640 --> 00:05:03.840
+Znajdziesz jednak również coś przeciwnego i to jest bardziej przydatne odkrycie.
+
+00:05:04.060 --> 00:05:12.180
+Numer, który wygląda na martwy, z jednym połączeniem przychodzącym miesięcznie tym od dostawcy uruchamiającego płatność linii nadzorcy lub firmy ochroniarskiej sprawdzającej stan.
+
+00:05:12.400 --> 00:05:17.080
+90 dni pozwala wychwycić większość takich zdarzeń, choć aktywność kwartalna i roczna może ukryć się poza tym oknem.
+
+00:05:17.080 --> 00:05:19.560
+Dlatego zapytaj biznes, co zdarza się tylko raz w roku.
+
+00:05:19.780 --> 00:05:20.800
+Ktoś zawsze o tym wie.
+
+00:05:20.980 --> 00:05:23.260
+Teraz masz już listę numerów, ale pojawia się problem.
+
+00:05:23.540 --> 00:05:24.800
+Sam numer nie mówi ci nic.
+
+00:05:25.000 --> 00:05:29.520
+Każdy numer ma powód istnienia, stoi za nim osoba lub proces, a wiele z nich nie ma ani jednego, ani drugiego.
+
+00:05:29.520 --> 00:05:34.120
+To sieroty. Ktoś je założył, odszedł z firmy, a linia działała dalej, bo nikt nie odważył się jej wyłączyć.
+
+00:05:34.320 --> 00:05:35.580
+Musisz więc znaleźć właścicieli.
+
+00:05:35.820 --> 00:05:37.280
+Dla każdego numeru zadaj jedno pytanie.
+
+00:05:37.500 --> 00:05:39.120
+Kto ucierpi, jeśli to przestanie działać?
+
+00:05:39.240 --> 00:05:40.360
+Wypowiedz odpowiedź na głos.
+
+00:05:40.580 --> 00:05:42.260
+Jeśli to imię i nazwisko, zapisz je.
+
+00:05:42.460 --> 00:05:44.460
+Jeśli to dział, znajdź w nim odpowiednią osobę.
+
+00:05:44.460 --> 00:05:48.420
+Jeśli odpowiedzią jest nikt, to też jest decyzja, ale podejmij ją świadomie i uzyskaj akceptację.
+
+00:05:48.580 --> 00:05:49.700
+Ten etap jest powolny.
+
+00:05:49.940 --> 00:05:52.020
+Wymaga wymiany maili i niezręcznych spotkań.
+
+00:05:52.140 --> 00:05:54.300
+To jednocześnie najtańsza część całego projektu.
+
+00:05:54.460 --> 00:05:57.840
+Każda osierocona sprawa, którą teraz rozwiążesz, to jedna niespodzianka mniej podczas przenoszenia.
+
+00:05:58.080 --> 00:06:00.880
+Następnie integrację, ponieważ centrala PBX nie działała w izolacji.
+
+00:06:01.140 --> 00:06:04.800
+Komunikowała się z innymi systemami, a te powiązania nigdy nie były dokumentowane jako takie.
+
+00:06:04.980 --> 00:06:05.860
+Po prostu działały.
+
+00:06:06.100 --> 00:06:08.680
+System CRM wyświetla rekord klienta, gdy nadchodzi połączenie.
+
+00:06:08.680 --> 00:06:11.080
+Ktoś zbudował to za pomocą łącza CT i przedlaty.
+
+00:06:11.200 --> 00:06:14.540
+Poczta głosowa trafia do skrzynki jako plik audio, a zespół jest od niej zależny.
+
+00:06:14.760 --> 00:06:17.900
+System przywoławczy w magazynie otrzymuje sygnał z platformy telefonicznej.
+
+00:06:18.060 --> 00:06:20.740
+Apteka, klinika, recepcja hotelowa, brama bezpieczeństwa.
+
+00:06:20.740 --> 00:06:23.340
+Każde z nich ma dyskretne połączenie z centralą PBX.
+
+00:06:23.540 --> 00:06:28.360
+Zapytaj trzy grupy, osoby obsługujące aplikacje, osoby zarządzające obiektami oraz osoby odbierające telefony.
+
+00:06:28.480 --> 00:06:30.640
+Każda z nich wymieni coś, o czym dwie pozostałe zapomniały.
+
+00:06:30.840 --> 00:06:36.400
+Zapytaj też dostawcę, pobierz listę integracji z umowy PBX, sprawdź licencjonowane moduły, dodatki i wszystko, co posiada klucz API.
+
+00:06:36.400 --> 00:06:39.080
+Jeśli licencja o tym wspomina, oznacza to, że coś z tego korzysta.
+
+00:06:39.260 --> 00:06:40.960
+Teraz masz w rękach mnóstwo dokumentacji.
+
+00:06:41.160 --> 00:06:44.200
+Numery, właściciele, statystyki użycia, integracje, nietypowe urządzenia.
+
+00:06:44.420 --> 00:06:47.080
+Jeśli pozostanie to rozproszone, zginie w trzecim tygodniu.
+
+00:06:50.740 --> 00:06:53.640
+Numer lub zakres i krótki zestaw kolumn, który się nie zmienia.
+
+00:06:53.860 --> 00:07:05.840
+Numer, typ czy to linia użytkownika, wspólna, kolejka, urządzenie analogowe, czy coś specjalnego, właściciel, przeznaczenie, wolumen połączeń z rekordów, podpięta integracja oraz cel w Teams, który na razie pozostaje pusty.
+
+00:07:05.840 --> 00:07:10.300
+Ta ostatnia kolumna ma znaczenie, ponieważ później każda decyzja projektowa trafia do tego rejestru.
+
+00:07:10.480 --> 00:07:15.320
+Jaki model obsługuje numer, z jaką lokalizacją jest przenoszony, w której fali się znajduje, jaki test potwierdza jego działanie.
+
+00:07:15.320 --> 00:07:24.420
+Ten dokument przetrwa cały projekt, zasila wniosek o przeniesienie, plan przejścia i listę kontrolną wycofania z eksploatacji, gdy na końcu musisz dowieść, że nic nie zależy od starej centrali.
+
+00:07:24.560 --> 00:07:27.440
+Traktuj go więc jak źródło prawdy, a nie jako notatkę na marginesie.
+
+00:07:27.580 --> 00:07:30.580
+I zasada dla niego, jeśli numeru nie ma w rejestrze, nie jest przenoszony.
+
+00:07:30.820 --> 00:07:34.800
+Brzmi surowo, ale wymusza odpowiedź na pytania odpowiednio wcześnie, póki jest na to czas.
+
+00:07:35.020 --> 00:07:41.620
+Mając policzony zasób, wiesz co łączysz, co prowadzi do pierwszej dużej decyzji projektowej, jak Teams w ogóle łączy się z publiczną siecią telefoniczną.
+
+00:07:41.620 --> 00:07:46.860
+Trzy modele łączności w skrócie. Teams nie może samodzielnie zadzwonić na telefon komórkowy, może dzwonić tylko do innych użytkowników Teams.
+
+00:07:47.020 --> 00:07:50.280
+To wszystko. Aby dotrzeć do kogokolwiek w publicznej sieci telefonicznej, potrzebuje mostu.
+
+00:07:50.460 --> 00:07:54.960
+Microsoft oferuje trzy sposoby, by to zbudować. Plany taryfowe, operator connect, direct routing.
+
+00:07:55.180 --> 00:07:57.780
+Trzy nazwy, trzy strony produktów, trzy zestawy marketingu.
+
+00:07:57.880 --> 00:08:00.320
+Pomińmy strony produktów i spójrzmy na strukturę pod spodem.
+
+00:08:00.500 --> 00:08:02.560
+Każdy model odpowiada na te same cztery pytania inaczej.
+
+00:08:02.740 --> 00:08:06.060
+Kto jest właścicielem numeru? Kto jest właścicielem łącza? Kto zarządza SBC?
+
+00:08:06.060 --> 00:08:08.080
+I kto odbiera zgłoszenie, gdy otwierasz bilet serwisowy?
+
+00:08:11.620 --> 00:08:17.500
+Od Microsoftu. Łącze należy do Microsoftu. Nie musisz zarządzać żadnym SBC, ponieważ cała ścieżka znajduje się w ich chmurze.
+
+00:08:17.700 --> 00:08:20.220
+Gdy coś się zepsuje, otwierasz bilet tylko u jednej firmy.
+
+00:08:20.400 --> 00:08:23.460
+Teraz operator connect. Operatorem jest partner zewnętrzny.
+
+00:08:23.620 --> 00:08:26.920
+Ten operator posiada certyfikat Microsoftu, a ty aktywujesz go w panelu Teams.
+
+00:08:27.160 --> 00:08:30.260
+Numery pojawiają się w twoim środowisku, przypisane i zarządzane z tego samego portalu.
+
+00:08:30.440 --> 00:08:34.080
+Łącze należy do operatora. SBC również należy do operatora i to on je obsługuje.
+
+00:08:34.080 --> 00:08:37.060
+Ty odpowiadasz za relację handlową, a operator za techniczne zaplecze.
+
+00:08:37.260 --> 00:08:41.180
+Następnie direct routing. Sam wybierasz operatora, dowolnego, gdziekolwiek chcesz
+
+00:08:41.180 --> 00:08:45.060
+i dostarczasz własne SBC Session Border Controller, czyli urządzenie pośredniczące
+
+00:08:45.060 --> 00:08:47.580
+między operatorem a serwerami proxy SIP Microsoftu.
+
+00:08:47.720 --> 00:08:50.020
+Ty odpowiadasz za logikę routingu i certyfikaty.
+
+00:08:50.300 --> 00:08:53.940
+Gdy połączenie zawiedzie, musisz najpierw ustalić, u której z czterech firm leży problem.
+
+00:08:54.160 --> 00:08:55.440
+Teraz porównajmy to wszystko.
+
+00:08:55.680 --> 00:08:59.000
+Przy planach taryfowych nie zarządzasz prawie niczym i zależysz od jednego dostawcy.
+
+00:08:59.200 --> 00:09:03.280
+W operator connect odpowiadasz za umowę i zasady, a operator za infrastrukturę.
+
+00:09:03.280 --> 00:09:06.480
+W direct routing odpowiadasz za projekt, urządzenie i ryzyko.
+
+00:09:06.620 --> 00:09:09.780
+Tak naprawdę wygląda ten wybór. To nie jest porównanie funkcji.
+
+00:09:09.780 --> 00:09:13.880
+Jeśli odrzucisz język marketingowy, pozostaje kompromis między kontrolą a wygodą.
+
+00:09:14.080 --> 00:09:16.780
+Każdy krok w stronę większej kontroli daje Ci więcej możliwości,
+
+00:09:16.960 --> 00:09:19.540
+ale każda z nich staje się czymś, co musisz stale utrzymywać.
+
+00:09:19.720 --> 00:09:21.440
+Oto pytanie, które warto sobie zadać.
+
+00:09:21.540 --> 00:09:23.080
+Niektóry model ma najlepsze funkcje.
+
+00:09:23.280 --> 00:09:24.340
+To błędne podejście.
+
+00:09:24.620 --> 00:09:27.980
+Lepszym pytaniem jest, za jak dużą część usług głosowych chcesz odpowiadać?
+
+00:09:28.080 --> 00:09:30.500
+Plany taryfowe zdejmują z Ciebie odpowiedzialność.
+
+00:09:30.500 --> 00:09:32.700
+Direct routing celowo nakłada ją na Ciebie.
+
+00:09:32.880 --> 00:09:35.360
+Operator connect znajduje się pomiędzy, przejmując techniczne ciężary,
+
+00:09:35.440 --> 00:09:36.960
+podczas gdy Ty zachowujesz kontrolę handlową.
+
+00:09:36.960 --> 00:09:38.720
+Jeszcze jedna kwestia, często pomijana.
+
+00:09:38.920 --> 00:09:40.360
+Nie musisz wybierać tylko jednej opcji.
+
+00:09:40.600 --> 00:09:42.540
+Wielu klientów korzysta z dwóch lub więcej rozwiązań jednocześnie.
+
+00:09:42.660 --> 00:09:44.180
+To nie jest znak bałaganu w projekcie.
+
+00:09:44.420 --> 00:09:46.160
+Zazwyczaj to znak uczciwego podejścia.
+
+00:09:46.360 --> 00:09:50.300
+Pomyśl o firmie z centralą, kilkoma oddziałami i działalnością w sześciu krajach.
+
+00:09:50.460 --> 00:09:52.980
+Plany taryfowe mogą wystarczyć dla małego biura w kraju,
+
+00:09:53.140 --> 00:09:56.240
+gdzie Microsoft sprzedaje numery i nikt nie wymaga niczego nietypowego.
+
+00:09:56.440 --> 00:09:58.560
+Operator connect może obsłużyć główne regiony,
+
+00:09:58.620 --> 00:10:00.360
+w których operator ma już zawartą umowę.
+
+00:10:00.580 --> 00:10:03.620
+Direct routing może sprawdzić się w placówce ze starym sprzętem lub w kraju,
+
+00:10:03.620 --> 00:10:05.240
+gdzie nie ma certyfikowanego operatora.
+
+00:10:05.360 --> 00:10:07.940
+Każdy region otrzymuje model dopasowany do swoich ograniczeń.
+
+00:10:08.080 --> 00:10:11.220
+Ten sam najemca, ci sami użytkownicy, ten sam klient Teams na ekranie.
+
+00:10:11.400 --> 00:10:14.200
+Różnica tkwi pod spodem w sposobie, w jaki połączenie opuszcza budynek.
+
+00:10:14.320 --> 00:10:14.980
+To w porządku.
+
+00:10:15.160 --> 00:10:17.060
+Teams kieruje połączenia zgodnie z polityką.
+
+00:10:17.260 --> 00:10:19.400
+Użytkownik w jednym kraju może używać jednego modelu,
+
+00:10:19.440 --> 00:10:22.200
+a użytkownik w innym innego bez żadnych widocznych zmian dla nich.
+
+00:10:22.400 --> 00:10:25.260
+Mieszanie modeli ma jednak swoją cenę i warto o tym wspomnieć na początku.
+
+00:10:25.560 --> 00:10:27.420
+Każdy dodatkowy model to kolejna ścieżka wsparcia,
+
+00:10:27.420 --> 00:10:30.540
+kolejny zestaw limitów i kolejne miejsce do sprawdzenia, gdy połączenie zawiedzie.
+
+00:10:30.680 --> 00:10:32.400
+Mieszaj modele, bo wymagają tego fakty,
+
+00:10:32.520 --> 00:10:35.220
+a nie dlatego, że każdy zespół regionalny miał swoje preferencje.
+
+00:10:35.380 --> 00:10:36.020
+To nasza mapa.
+
+00:10:36.280 --> 00:10:39.400
+Trzy modele, jedno pytanie o własność, zadane na cztery sposoby.
+
+00:10:39.660 --> 00:10:42.340
+Możliwość łączenia ich, o ile potrafisz wyjaśnić dlaczego.
+
+00:10:42.600 --> 00:10:44.220
+Przejdźmy teraz przez nie po kolei.
+
+00:10:44.460 --> 00:10:47.360
+Zaczynamy od najprostszego, bo jego ograniczenia wiele mówią o tym,
+
+00:10:47.480 --> 00:10:48.860
+dlaczego istnieją pozostałe dwa.
+
+00:10:49.060 --> 00:10:51.840
+Plany taryfowe, prostota i miejsce, w którym się kończy.
+
+00:10:52.020 --> 00:10:54.360
+Plany taryfowe to model o najkrótszej ścieżce.
+
+00:10:54.360 --> 00:10:58.020
+Kupujesz licencję, Microsoft daje użytkownikowi numer i pulę minut.
+
+00:10:58.160 --> 00:10:59.060
+To cały zamysł.
+
+00:10:59.300 --> 00:11:02.300
+Żadnego SBC, umowy z operatorem, ani certyfikatów do odnawiania.
+
+00:11:02.500 --> 00:11:04.940
+Jeśli połączenie zawiedzie, otwierasz jedno zgłoszenie u jednego dostawcy
+
+00:11:04.940 --> 00:11:06.480
+i nikt nie może wskazać palcem na innego.
+
+00:11:06.700 --> 00:11:08.880
+Dla wielu lokalizacji to dokładnie to, czego potrzebujesz.
+
+00:11:09.020 --> 00:11:11.260
+Ale prawdziwym ograniczeniem nie jest produkt, lecz mapa.
+
+00:11:11.500 --> 00:11:14.360
+Microsoft sprzedaje plany taryfowe w ograniczonej liczbie krajów.
+
+00:11:14.560 --> 00:11:17.660
+Wewnątrz każdego kraju oferuje ograniczony zestaw typów numerów.
+
+00:11:17.840 --> 00:11:21.300
+Może numery lokalne, czasem numery bezpłatne, inne typy wcale.
+
+00:11:21.300 --> 00:11:26.380
+Zanim cokolwiek zaprojektujesz, sprawdź dwie listy, gdzie Microsoft dostarcza numery i jakiego rodzaju.
+
+00:11:26.600 --> 00:11:30.500
+Jeśli twój kraj lub typ numeru nie znajduje się na liście, rozmowa kończy się w tym miejscu.
+
+00:11:30.680 --> 00:11:32.300
+Żadne planowanie tego nie naprawi.
+
+00:11:32.560 --> 00:11:33.420
+Są też minuty.
+
+00:11:33.640 --> 00:11:37.780
+Plany taryfowe mają pulę krajową, a w niektórych regionach również międzynarodową.
+
+00:11:38.000 --> 00:11:40.900
+Pule te są wspólne dla najemcy i przydzielane na licencję.
+
+00:11:41.080 --> 00:11:42.880
+Ciche biuro nigdy nie zbliży się do limitu.
+
+00:11:43.060 --> 00:11:44.120
+Aktywny zespół do spraw.
+
+00:11:44.300 --> 00:11:45.920
+Połączeń wychodzących szybko je wyczerpie.
+
+00:11:46.060 --> 00:11:48.060
+Pobierasz dane o wykorzystaniu ze swoich rejestrów połączeń,
+
+00:11:48.060 --> 00:11:50.800
+zebranych podczas analizy i porównujesz je z tym, co zapewniają licencję.
+
+00:11:50.920 --> 00:11:54.160
+Jeśli liczby się nie zgadzają, dokupujesz licencję albo wybierasz inny model.
+
+00:11:54.380 --> 00:11:57.400
+Jeśli chodzi o przenoszenie, możesz włączyć istniejące numery do planów połączeń,
+
+00:11:57.500 --> 00:12:00.600
+ale Microsoft akceptuje tylko określone typy numerów, a pozostałe odrzuca.
+
+00:12:00.780 --> 00:12:03.860
+Zwykłe numery geograficzne na czystym koncie zazwyczaj przechodzą bez problemu.
+
+00:12:04.040 --> 00:12:06.440
+W przypadku specjalnych zakresów, nietypowych formatów i numerów
+
+00:12:06.440 --> 00:12:09.340
+objętych skomplikowanymi umowami z operatorem, wnioski są odrzucane.
+
+00:12:09.580 --> 00:12:10.480
+Sprawdź rejestr.
+
+00:12:10.480 --> 00:12:13.220
+Każdy numer musi mieć swój typ, a każdy typ musi zostać potwierdzony,
+
+00:12:13.300 --> 00:12:14.880
+zanim komukolwiek obiecasz konkretny termin.
+
+00:12:15.120 --> 00:12:16.300
+Gdzie więc pasuje ten model?
+
+00:12:16.540 --> 00:12:20.700
+W małych placówkach, dziesięcioosobowych oddziałach potrzebujących tylko numeru i sygnału,
+
+00:12:20.840 --> 00:12:24.400
+w krajach z kilkoma użytkownikami, bez potrzeby podpisywania lokalnych umów,
+
+00:12:24.500 --> 00:12:28.320
+w nowych lokalizacjach, bez starej centrali PBX oraz w fazach pilotażowych,
+
+00:12:28.420 --> 00:12:31.540
+ponieważ w jedno popołudnie użytkownik może już dzwonić na zewnątrz,
+
+00:12:31.620 --> 00:12:34.900
+co pozwala szybko przetestować klienta, sieć i wygodę użytkowania
+
+00:12:34.900 --> 00:12:36.640
+przed podjęciem większych zobowiązań.
+
+00:12:36.640 --> 00:12:39.260
+W ten sposób zauważysz również, gdzie ten model zawodzi.
+
+00:12:39.460 --> 00:12:42.020
+Zawodzi, gdy starszy sprzęt musi pozostać podłączony.
+
+00:12:42.240 --> 00:12:45.420
+Ścieżka planów połączeń nie oferuje miejsca na podpięcie bramy analogowej
+
+00:12:45.420 --> 00:12:46.900
+czy zachowanej centrali PBX.
+
+00:12:47.120 --> 00:12:49.840
+Zawodzi przy numerach specjalnych, kodach skróconych i liniach serwisowych,
+
+00:12:49.980 --> 00:12:51.420
+które może udostępnić tylko operator.
+
+00:12:51.700 --> 00:12:53.120
+Zawodzi przy nietypowych wzorcach połączeń,
+
+00:12:53.200 --> 00:12:55.980
+jak placówka wysyłająca serię połączeń w tej samej minucie każdego ranka.
+
+00:12:56.160 --> 00:12:57.840
+Zawodzi przy dużym natężeniu połączeń wychodzących,
+
+00:12:57.920 --> 00:13:00.580
+gdy pakiet minut przestaje być tylko liczbą na stronie, a staje się rachunkiem.
+
+00:13:00.820 --> 00:13:02.180
+Zauważ, co mają wspólnego.
+
+00:13:02.180 --> 00:13:05.000
+W każdym z tych przypadków musisz ukształtować ścieżkę połączenia,
+
+00:13:05.120 --> 00:13:06.680
+a plany połączeń na to nie pozwalają.
+
+00:13:06.860 --> 00:13:07.940
+To cena za prostotę.
+
+00:13:08.140 --> 00:13:11.400
+Rezygnujesz z kontroli i w zamian otrzymujesz jedno zgłoszenie do wsparcia.
+
+00:13:11.660 --> 00:13:13.560
+Dla wielu organizacji to uczciwa wymiana.
+
+00:13:13.820 --> 00:13:15.560
+Dla innych sprawdza się to tylko częściowo,
+
+00:13:15.680 --> 00:13:17.060
+co rodzi kolejne oczywiste pytanie.
+
+00:13:17.280 --> 00:13:18.920
+Jeśli Microsoft nie ma być twoim operatorem,
+
+00:13:19.000 --> 00:13:21.700
+czy może nim być ktoś inny, bez konieczności budowania infrastruktury samodzielnie?
+
+00:13:21.880 --> 00:13:23.300
+Do tego służy operator Connect.
+
+00:13:23.500 --> 00:13:25.960
+Operator Connect to integracja zarządzana przez operatora.
+
+00:13:26.120 --> 00:13:28.880
+Operator Connect przekazuje infrastrukturę komuś, kto już ją posiada.
+
+00:13:28.880 --> 00:13:29.880
+Oto jak to działa.
+
+00:13:30.120 --> 00:13:31.820
+Microsoft certyfikuje operatora.
+
+00:13:31.820 --> 00:13:34.520
+Operator ten pojawia się na liście w panelu administracyjnym Teams.
+
+00:13:34.720 --> 00:13:35.940
+Wybierasz go, akceptujesz warunki,
+
+00:13:36.020 --> 00:13:37.820
+a operator wykonuje resztę pracy po swojej stronie.
+
+00:13:38.040 --> 00:13:39.840
+Ich numery pojawiają się w twoim środowisku.
+
+00:13:40.020 --> 00:13:41.820
+Przypisujesz je użytkownikom z tego samego portalu,
+
+00:13:41.920 --> 00:13:43.220
+którego używasz do wszystkiego innego.
+
+00:13:43.440 --> 00:13:45.880
+Brak konfiguracji łączy SIP i uganiania się za certyfikatami.
+
+00:13:46.080 --> 00:13:47.800
+Z perspektywy administratora wygląda to jak funkcja,
+
+00:13:47.900 --> 00:13:48.700
+którą po prostu włączasz.
+
+00:13:48.860 --> 00:13:51.220
+Jednak za tym przełącznikiem stoi operator, który kontroluje wiele elementów.
+
+00:13:51.380 --> 00:13:52.440
+Oni obsługują SBC.
+
+00:13:52.740 --> 00:13:54.720
+Budują łącza do chmury Microsoftu i decydują,
+
+00:13:54.720 --> 00:13:56.620
+jak utrzymać je w działaniu podczas awarii.
+
+00:13:56.620 --> 00:13:58.240
+Zarządzają też cyklem życia numerów,
+
+00:13:58.360 --> 00:14:00.000
+zamawianiem, przenoszeniem, zwalnianiem
+
+00:14:00.000 --> 00:14:01.480
+i przenoszeniem między lokalizacjami.
+
+00:14:01.720 --> 00:14:03.400
+Często obsługują również ścieżki mediów,
+
+00:14:03.520 --> 00:14:05.820
+w tym bypass, by dźwięk przesyłany był krótszą trasą
+
+00:14:05.820 --> 00:14:07.080
+niż przez centralny węzeł.
+
+00:14:07.220 --> 00:14:08.940
+Na tym polega przekazanie odpowiedzialności.
+
+00:14:09.100 --> 00:14:10.980
+Ty zachowujesz polityki i użytkowników.
+
+00:14:11.140 --> 00:14:12.800
+Operator zachowuje infrastrukturę.
+
+00:14:12.980 --> 00:14:15.900
+Teraz kwestie handlowe, bo często to one o wszystkim decydują.
+
+00:14:16.160 --> 00:14:18.260
+Większość organizacji ma już operatora,
+
+00:14:18.260 --> 00:14:19.940
+kontrakt, cennik, opiekuna
+
+00:14:19.940 --> 00:14:21.560
+i lata historii na fakturach.
+
+00:14:21.700 --> 00:14:23.680
+Operator Connect pozwala utrzymać te relacje,
+
+00:14:23.820 --> 00:14:25.560
+jeśli twój operator jest certyfikowany.
+
+00:14:25.560 --> 00:14:27.700
+Ta sama firma, te same warunki handlowe,
+
+00:14:27.880 --> 00:14:28.900
+nowy punkt integracji.
+
+00:14:29.140 --> 00:14:30.560
+Jeśli działasz w wielu krajach,
+
+00:14:30.700 --> 00:14:32.520
+lokalny operator często obsłuży je
+
+00:14:32.520 --> 00:14:35.420
+w ramach jednej umowy z lokalnymi numerami i wsparciem.
+
+00:14:35.560 --> 00:14:37.720
+To ma większe znaczenie niż mogłoby się wydawać.
+
+00:14:37.880 --> 00:14:40.380
+Lokalny operator zna lokalne zasady przenoszenia numerów.
+
+00:14:40.560 --> 00:14:42.300
+Wie, które zakresy numerów sprawiają problemy
+
+00:14:42.300 --> 00:14:44.120
+i który regulator wymaga konkretnych formularzy.
+
+00:14:44.280 --> 00:14:46.180
+Płacisz za tę wiedzę równie mocno jak za minuty,
+
+00:14:46.180 --> 00:14:48.280
+ale istnieją ograniczenia, które przejmujesz.
+
+00:14:48.560 --> 00:14:50.260
+Dostosowujesz się do tempa pracy operatora.
+
+00:14:50.420 --> 00:14:52.120
+Jeśli Microsoft udostępnia nową funkcję dzwonienia,
+
+00:14:52.120 --> 00:14:54.340
+operator musi ją wesprzeć, zanim będziesz mógł z niej skorzystać.
+
+00:14:54.480 --> 00:14:56.700
+Niektórzy robią to szybko, innym zajmuje to całe kwartały.
+
+00:14:56.900 --> 00:14:58.880
+Dostajesz zestaw funkcji oferowany przez operatora.
+
+00:14:59.040 --> 00:15:01.100
+Nie każdy certyfikowany operator oferuje wszystko,
+
+00:15:01.220 --> 00:15:03.500
+a różnice rzadko widnieją na pierwszej stronie oferty.
+
+00:15:03.680 --> 00:15:06.440
+Pytaj więc wprost, jakie typy numerów możesz udostępnić,
+
+00:15:06.580 --> 00:15:08.500
+jakie opcje połączeń alarmowych wspierasz,
+
+00:15:08.700 --> 00:15:10.360
+jak postępujesz w przypadku awarii łącza.
+
+00:15:10.580 --> 00:15:12.560
+Dostajesz też listę krajów obsługiwanych przez operatora.
+
+00:15:12.740 --> 00:15:15.100
+Certyfikacja dotyczy operatora, a zasięg poszczególnych krajów.
+
+00:15:15.280 --> 00:15:18.240
+Dostawca może być silny w Europie, a nie obecny w Azji południowo-wschodniej.
+
+00:15:18.480 --> 00:15:19.880
+Sprawdź więc mapę pod kątem swoich biur,
+
+00:15:20.000 --> 00:15:21.040
+lokalizacja po lokalizacji,
+
+00:15:21.160 --> 00:15:22.900
+zanim zbudujesz plan w oparciu o jedną nazwę.
+
+00:15:23.060 --> 00:15:25.480
+Istnieją też ograniczenia, bo to operator zarządza SBC.
+
+00:15:25.720 --> 00:15:27.560
+Nie możesz dowolnie kształtować ścieżki połączenia.
+
+00:15:27.800 --> 00:15:30.020
+Musisz podłączyć stary system PBX do tego samego łącza?
+
+00:15:30.180 --> 00:15:31.400
+Potrzebujesz nietypowego formatu numeru
+
+00:15:31.400 --> 00:15:33.660
+lub niestandardowej reguły routingu dla jednego specyficznego oddziału?
+
+00:15:33.660 --> 00:15:36.560
+To zazwyczaj moment, w którym możliwości operator connect się kończą.
+
+00:15:36.780 --> 00:15:38.620
+Działasz w ramach projektu operatora,
+
+00:15:38.680 --> 00:15:41.500
+a ten jest stworzony dla ogółu, nie dla Ciebie konkretnie.
+
+00:15:41.680 --> 00:15:43.140
+Kiedy więc to rozwiązanie wygrywa?
+
+00:15:43.320 --> 00:15:44.900
+Wygrywa, gdy masz oddziały w wielu krajach
+
+00:15:44.900 --> 00:15:46.660
+i potrzebujesz wsparcia na poziomie operatora
+
+00:15:46.660 --> 00:15:48.180
+bez zatrudniania własnego zespołu SIP.
+
+00:15:48.360 --> 00:15:50.660
+Wygrywa, gdy ufasz już certyfikowanemu operatorowi,
+
+00:15:50.740 --> 00:15:52.620
+a Twoje potrzeby są typowe użytkownicy,
+
+00:15:52.760 --> 00:15:55.080
+kolejki, automatyczne recepcje i standardowe numery.
+
+00:15:55.320 --> 00:15:57.340
+Wygrywa też wtedy, gdy osobami obsługującymi telefonie na co dzień
+
+00:15:57.340 --> 00:15:58.920
+są administratorzy Microsoft 365,
+
+00:15:59.180 --> 00:16:00.260
+a nie inżynierowie telekomunikacji.
+
+00:16:00.260 --> 00:16:01.580
+A to całkiem spora grupa.
+
+00:16:01.760 --> 00:16:04.220
+Wiele organizacji pasuje do tego opisu, ale niektóre nie.
+
+00:16:04.460 --> 00:16:06.000
+Niektóre mają zachowaną centralę PBX,
+
+00:16:06.140 --> 00:16:07.740
+która musi współistnieć z Teams przez dwa lata.
+
+00:16:07.960 --> 00:16:10.240
+Niektóre działają w kraju, w którym nie ma certyfikowanego operatora.
+
+00:16:10.400 --> 00:16:12.960
+Niektóre mają zasady routingu, których żaden standardowy produkt nie obsłuży.
+
+00:16:13.160 --> 00:16:15.320
+Dla nich oddanie kontroli nad infrastrukturą nie wchodzi w grę.
+
+00:16:15.480 --> 00:16:16.680
+Musisz zarządzać nią samodzielnie,
+
+00:16:16.760 --> 00:16:18.020
+a tym właśnie jest Direct Routing.
+
+00:16:18.240 --> 00:16:20.200
+Direct Routing – kontrola i cena tej kontroli.
+
+00:16:20.400 --> 00:16:22.940
+Direct Routing to model, w którym jesteś właścicielem ścieżki połączenia.
+
+00:16:23.140 --> 00:16:23.960
+Oto definicja.
+
+00:16:24.160 --> 00:16:26.160
+Masz SBC, masz co najmniej jeden trunk SIP
+
+00:16:26.160 --> 00:16:28.080
+od wybranego operatora oraz logikę routingu,
+
+00:16:28.240 --> 00:16:30.100
+która decyduje, dokąd trafia każde połączenie.
+
+00:16:30.320 --> 00:16:32.940
+Twoje SBC łączy się z serwerami proxy SIP firmy Microsoft,
+
+00:16:33.140 --> 00:16:34.860
+a Teams przekazuje połączenia przez to łącze.
+
+00:16:35.020 --> 00:16:35.780
+To cały projekt.
+
+00:16:36.000 --> 00:16:38.300
+Trzy elementy pod Twoją kontrolą, połączone protokołem SIP.
+
+00:16:38.440 --> 00:16:39.920
+Co więc zyskujesz dzięki tej kontroli?
+
+00:16:40.060 --> 00:16:41.520
+Po pierwsze, niestandardowy routing.
+
+00:16:41.780 --> 00:16:43.600
+Możesz kierować połączenia do różnych operatorów
+
+00:16:43.600 --> 00:16:45.500
+w zależności od celu pory dnia lub kosztów.
+
+00:16:45.620 --> 00:16:46.900
+Po drugie, współistnienie.
+
+00:16:47.140 --> 00:16:49.760
+Zachowana centrala PBX może łączyć się z tym samym SBC,
+
+00:16:49.760 --> 00:16:53.660
+co oznacza, że Teams i stary system mogą współdzielić numery podczas długiej migracji.
+
+00:16:53.660 --> 00:16:56.200
+Po trzecie, nietypowe formaty numerów, specjalne kody usług
+
+00:16:56.200 --> 00:16:58.980
+i dziwne wzorce wybierania, których standardowy produkt nie obsługuje.
+
+00:16:59.120 --> 00:17:01.100
+I po czwarte, ścisła polityka bezpieczeństwa.
+
+00:17:01.300 --> 00:17:03.900
+Sam decydujesz, co przekracza granicę, a co zostaje na niej zablokowane.
+
+00:17:04.080 --> 00:17:07.460
+Każdy z tych punktów to miejsce, w którym plany połączeń i operator connect mówią nie.
+
+00:17:07.680 --> 00:17:09.880
+Direct Routing mówi tak, jeśli potrafisz to skonfigurować,
+
+00:17:09.980 --> 00:17:11.160
+a to jeśli jest właśnie ceną.
+
+00:17:11.400 --> 00:17:12.800
+Zacznijmy od certyfikatów.
+
+00:17:12.940 --> 00:17:15.800
+SBC potrzebuje publicznego certyfikatu od zatwierdzonego urzędu,
+
+00:17:15.880 --> 00:17:18.340
+dopasowanego do nazwy, którą Microsoft może zweryfikować.
+
+00:17:18.540 --> 00:17:19.760
+Wygasa on, ktoś musi go odnowić,
+
+00:17:19.760 --> 00:17:22.360
+a jeśli nikt tego nie zrobi, połączenia przestają działać niestopniowo,
+
+00:17:22.480 --> 00:17:23.720
+lecz dokładnie w momencie wygaśnięcia.
+
+00:17:23.900 --> 00:17:25.280
+Następnie impulsy, heartbeat.
+
+00:17:25.540 --> 00:17:28.580
+Serwery proxy Microsoftu wysyłają zapytania SIP Options do twojego SBC,
+
+00:17:28.740 --> 00:17:29.560
+a ono na nie odpowiada.
+
+00:17:29.760 --> 00:17:32.180
+Jeśli te pakiety nie dotrą, Teams oznaczy trasę jako nieaktywną,
+
+00:17:32.240 --> 00:17:33.860
+a połączenia trafią gdzie indziej lub nigdzie.
+
+00:17:34.060 --> 00:17:36.240
+Dlatego Firewall musi przepuszczać odpowiedni ruch
+
+00:17:36.240 --> 00:17:38.040
+z odpowiednich adresów w obu kierunkach.
+
+00:17:38.240 --> 00:17:40.220
+Jedna błędna reguła i trunk wygląda na martwy,
+
+00:17:40.360 --> 00:17:42.400
+podczas gdy reszta działa, a potem dochodzi patchowanie.
+
+00:17:42.640 --> 00:17:45.560
+SBC to granica bezpieczeństwa wystawiona na publiczny internet.
+
+00:17:45.560 --> 00:17:48.460
+Wymaga aktualizacji firmwareu, one wymagają okna serwisowego,
+
+00:17:48.580 --> 00:17:50.340
+a okna serwisowe wymagają kogoś, kto wie,
+
+00:17:50.500 --> 00:17:52.580
+jak wygląda nieudana aktualizacja o drugiej w nocy.
+
+00:17:52.740 --> 00:17:54.680
+I to właśnie wskazuje na prawdziwy koszt.
+
+00:17:54.840 --> 00:17:56.340
+Potrzebujesz ludzi, którzy znają SIP,
+
+00:17:56.440 --> 00:17:58.760
+nie administratorów Teams, nie sieciowców od wszystkiego,
+
+00:17:58.860 --> 00:18:00.560
+lecz osoby potrafiące czytać ślady SIP,
+
+00:18:00.680 --> 00:18:02.800
+znaleźć błędny nagłówek i wyjaśnić operatorowi,
+
+00:18:02.920 --> 00:18:04.500
+dlaczego ich zaproszenie jest odrzucane.
+
+00:18:04.700 --> 00:18:06.660
+Jeśli ich nie masz, zatrudniasz ich lub wynajmujesz,
+
+00:18:06.760 --> 00:18:08.860
+co prowadzi do wyboru, którego nikt nie lubi podejmować
+
+00:18:08.860 --> 00:18:11.300
+na początku SBC Hostowain czy samodzielnie zarządzane.
+
+00:18:11.300 --> 00:18:14.940
+Przy SBC zarządzanym samodzielnie urządzenie jest Twoje fizyczne lub wirtualne
+
+00:18:14.940 --> 00:18:16.680
+w Twoim centrum danych lub Twojej chmurze.
+
+00:18:16.800 --> 00:18:20.380
+Odpowiadasz za konfigurację, certyfikaty, poprawki i planowanie pojemności.
+
+00:18:20.660 --> 00:18:23.160
+Zyskujesz największą swobodę, ale i najwięcej pracy.
+
+00:18:23.400 --> 00:18:26.300
+Przy SBC Hostowanym dostawca obsługuje urządzenie za Ciebie,
+
+00:18:26.460 --> 00:18:29.440
+często w swojej chmurze, zazwyczaj z usługą zarządzaną w pakiecie.
+
+00:18:29.680 --> 00:18:32.380
+Nadal odpowiadasz za decyzję o routingu i wybór operatora,
+
+00:18:32.500 --> 00:18:35.260
+ale ktoś inny odnawia certyfikat i instaluje poprawki.
+
+00:18:35.440 --> 00:18:37.960
+Ten sam Direct Routing, zupełnie inne weekendy.
+
+00:18:37.960 --> 00:18:41.580
+A teraz pułapka. Nazywa się współdzieloną odpowiedzialnością i chwyta zespoły,
+
+00:18:41.660 --> 00:18:45.480
+które zakładają, że wsparcie Microsoft oznacza, iż cała ścieżka jest objęta opieką.
+
+00:18:45.640 --> 00:18:49.460
+Tak nie jest. Microsoft wspiera Teams, Microsoft wspiera własne proxy SIP.
+
+00:18:49.660 --> 00:18:52.680
+Microsoft nie wspiera Twojego SBC i nie wspiera Twojego operatora.
+
+00:18:52.800 --> 00:18:54.900
+Więc kiedy połączenie zawiedzie o to, co dzieje się naprawdę,
+
+00:18:55.100 --> 00:18:58.120
+otwierasz zgłoszenie u Microsoftu, oni sprawdzają swoją stronę i wszystko jest w porządku.
+
+00:18:58.280 --> 00:19:00.200
+Uprzejmie informują, że problem leży gdzie indziej.
+
+00:19:00.360 --> 00:19:02.020
+Otwierasz zgłoszenie u dostawcy SBC.
+
+00:19:02.240 --> 00:19:04.440
+Proszą o logi. Logi wskazują na operatora.
+
+00:19:04.440 --> 00:19:07.320
+Operator twierdzi, że połączenie nigdy nie dotarło w odpowiednim formacie.
+
+00:19:07.500 --> 00:19:10.480
+Cztery strony i każda ma rozsądną odpowiedź, która kończy się na to nie my.
+
+00:19:10.680 --> 00:19:14.560
+Ktoś musi odpowiadać za całą ścieżkę, wyznaczony zespół z dostępem do każdego logu i autorytetem,
+
+00:19:14.640 --> 00:19:15.680
+by ścigać każdego dostawcę.
+
+00:19:15.880 --> 00:19:19.700
+Jeśli taka osoba nie istnieje pierwszego dnia, zostanie wykreowana podczas pierwszej poważnej awarii.
+
+00:19:19.800 --> 00:19:21.260
+To szczery obraz Direct Routing.
+
+00:19:21.440 --> 00:19:24.500
+To najbardziej elastyczny model i jedyny, który pasuje do każdego nietypowego przypadku.
+
+00:19:24.740 --> 00:19:26.300
+Ale elastyczność nie jest darmowa.
+
+00:19:26.480 --> 00:19:29.100
+Płacisz za nią umiejętnościami, narzędziami i odpowiedzialnością.
+
+00:19:29.100 --> 00:19:32.600
+Masz więc trzy modele i trzy różne odpowiedzi na pytanie, kto ponosi ryzyko.
+
+00:19:32.720 --> 00:19:35.820
+Pytanie brzmi teraz, jak wybrać między nimi, nie zgadując.
+
+00:19:37.020 --> 00:19:38.740
+Wybór modelu, ramy decyzyjne.
+
+00:19:38.960 --> 00:19:40.400
+Cztery pytania o tym decydują.
+
+00:19:40.640 --> 00:19:42.140
+Zadawaj je w odpowiedniej kolejności.
+
+00:19:42.380 --> 00:19:43.380
+Kolejność ma znaczenie.
+
+00:19:43.560 --> 00:19:45.180
+Pytanie pierwsze, gdzie są użytkownicy?
+
+00:19:45.400 --> 00:19:47.880
+Nie gdzie jest główna siedziba, ale gdzie siedzą ludzie, kraj po kraju.
+
+00:19:48.060 --> 00:19:49.840
+Połóż swój rejestr obok list zasięgu.
+
+00:19:49.980 --> 00:19:51.640
+Czy Microsoft może dostarczyć tam numery?
+
+00:19:51.800 --> 00:19:53.280
+Czy działa tam certyfikowany operator?
+
+00:19:53.560 --> 00:19:56.300
+Niektóre kraje mają obie opcje, niektóre jedną, a nieliczne nie mają żadnej.
+
+00:19:56.300 --> 00:19:59.100
+To jedno sprawdzenie eliminuje opcje, zanim w ogóle zaczniesz dyskusję.
+
+00:19:59.240 --> 00:20:02.700
+Kraj bez planów taryfowych i certyfikowanego operatora to kraj dla routingu bezpośredniego.
+
+00:20:02.860 --> 00:20:04.040
+Mapa podejmuje decyzję.
+
+00:20:04.180 --> 00:20:05.640
+Pytanie drugie, co wymieniasz?
+
+00:20:05.820 --> 00:20:07.380
+Spójrz na wyniki swojej analizy.
+
+00:20:07.540 --> 00:20:11.140
+Jeśli Twoje zasoby to użytkownicy, kolejki i standardowe numery, masz elastyczność.
+
+00:20:11.280 --> 00:20:14.100
+Ale jeśli obejmują sprzęt analogowy, zachowaną centralę PBX,
+
+00:20:14.220 --> 00:20:17.340
+nietypowe formaty numerów lub platformy Kontakt Center wymagającą łącza SIP,
+
+00:20:17.460 --> 00:20:18.600
+pole wyboru już się zawęziło.
+
+00:20:18.720 --> 00:20:20.460
+Te elementy muszą mieć gdzie się wpiąć.
+
+00:20:20.560 --> 00:20:22.360
+Plany taryfowe nie oferują takiego miejsca.
+
+00:20:22.360 --> 00:20:25.360
+Operator Connect ma je tylko wtedy, gdy operator zgodzi się je zbudować.
+
+00:20:25.540 --> 00:20:28.360
+Routing bezpośredni pozwala im się połączyć bez proszenia o pozwolenie.
+
+00:20:28.500 --> 00:20:30.600
+Pytanie trzecie, kto zarządza głosem na co dzień?
+
+00:20:30.860 --> 00:20:31.700
+Bądź tutaj szczery.
+
+00:20:31.900 --> 00:20:35.520
+Nie kto powinien, ale kto faktycznie to zrobi we wtorek o 8 rano, gdy padnie łącze?
+
+00:20:35.700 --> 00:20:38.260
+Jeśli odpowiedź brzmi, administratorzy Microsoft 365,
+
+00:20:38.580 --> 00:20:40.720
+mogą oni obsługiwać plany taryfowe i Operator Connect.
+
+00:20:40.920 --> 00:20:44.000
+Jeśli odpowiedź brzmi, zespół telekomunikacyjny, który czyta ślady SIP dla rozrywki,
+
+00:20:44.080 --> 00:20:45.440
+routing bezpośredni pasuje idealnie.
+
+00:20:45.580 --> 00:20:49.740
+A jeśli odpowiedź brzmi, jakoś to będzie, to wykryłeś ryzyko, którego nie rozwiąże żaden model.
+
+00:20:49.740 --> 00:20:55.280
+Pytanie czwarte, co musi integrować platformy nagrań, linki CRM, przywoływanie, kontrole oszustw.
+
+00:20:55.380 --> 00:20:58.660
+Każde z nich to wymóg z właścicielem i każdy ponownie zawęża opcje.
+
+00:20:58.960 --> 00:21:02.280
+Niektóre działają w każdym modelu, niektóre tylko tam, gdzie kontrolujesz SBC.
+
+00:21:02.520 --> 00:21:04.180
+Teraz ułóż te odpowiedzi w kolejności.
+
+00:21:04.420 --> 00:21:08.960
+Kraj pierwszy, bo to sztywne ograniczenie, sprzęt drugi, bo to limit techniczny, umiejętności trzecie,
+
+00:21:09.080 --> 00:21:12.420
+bo to limit ludzki, ryzyko ostatnie, bo zostaje po przeanalizowaniu reszty.
+
+00:21:12.680 --> 00:21:14.160
+Zauważ, co daje ta kolejność.
+
+00:21:14.360 --> 00:21:16.480
+Powstrzymuje ona wygraną najgłośniejszej opinii.
+
+00:21:16.480 --> 00:21:21.340
+Nikt nie może powiedzieć, że powinniśmy użyć routingu bezpośredniego, bo jest najbardziej elastyczny, zanim nie sprawdzimy mapy.
+
+00:21:21.660 --> 00:21:22.880
+Przeanalizujmy kilka wzorców.
+
+00:21:23.100 --> 00:21:24.360
+Biznes regulowany, na przykład.
+
+00:21:24.640 --> 00:21:25.700
+Bankowość lub służba zdrowia.
+
+00:21:25.820 --> 00:21:26.840
+Nagrywanie jest obowiązkowe.
+
+00:21:26.940 --> 00:21:28.160
+Lokalizacja danych jest audytowana.
+
+00:21:28.300 --> 00:21:30.340
+Ścieżki połączeń muszą pozostawać w określonych granicach.
+
+00:21:30.480 --> 00:21:33.860
+To kieruje w stronę routingu bezpośredniego lub operatora w ramach operator Connect,
+
+00:21:34.020 --> 00:21:36.160
+który potrafi udowodnić te same kontrole na piśmie.
+
+00:21:36.360 --> 00:21:40.880
+Plany taryfowe mogą działać dla użytkowników, którzy nie potrzebują nagrywania, ale rzadko dla wszystkich.
+
+00:21:40.880 --> 00:21:46.220
+Sieć handlowa, setki małych placówek, każda z linią analogową dla terminala płatniczego lub alarmu,
+
+00:21:46.280 --> 00:21:49.260
+plus garść biur korporacyjnych ze zwykłymi stanowiskami pracy.
+
+00:21:49.480 --> 00:21:50.980
+Tutaj podział jest naturalny.
+
+00:21:51.160 --> 00:21:57.280
+Operator Connect lub plany taryfowe dla biur, routing bezpośredni lub bramka dla sklepów, które obsługują urządzenia analogowe.
+
+00:21:57.480 --> 00:22:03.520
+Globalny producent, fabryki w kilkunastu krajach, każda z własną historią operatorów, własnym systemem przywoływania, własnymi telefonami w windach.
+
+00:22:03.700 --> 00:22:05.620
+Żaden pojedynczy model nie obejmuje wszystkiego.
+
+00:22:05.620 --> 00:22:11.300
+Należy spodziewać się miksu bezpośredniego routingu w trudniejszych lokalizacjach oraz certyfikowanego operatora w regionach, gdzie wystarczą standardowe połączenia.
+
+00:22:11.480 --> 00:22:13.760
+A teraz ujęcie tematu dla kadry zarządzającej.
+
+00:22:13.920 --> 00:22:14.800
+Nie kupujecie minut.
+
+00:22:15.040 --> 00:22:16.860
+Minuty to tylko pozycja na fakturze.
+
+00:22:17.060 --> 00:22:20.260
+Decydujecie o tym, kto ponosi ryzyko operacyjne związane z obsługą głosu.
+
+00:22:20.460 --> 00:22:24.160
+W planach taryfowych większość ryzyka bierze na siebie Microsoft, a Wy akceptujecie ich limity.
+
+00:22:24.360 --> 00:22:28.260
+W modelu Operator Connect to operator odpowiada za infrastrukturę, a Wy akceptujecie ich warunki.
+
+00:22:28.520 --> 00:22:32.340
+W przypadku bezpośredniego routingu to Wy ponosicie ryzyko i akceptujecie związane z tym koszty.
+
+00:22:32.340 --> 00:22:37.100
+Przedstawcie to kierownictwu w tych kategoriach, a rozmowa zmieni się z ceny na odpowiedzialność.
+
+00:22:37.300 --> 00:22:38.000
+Ostatni krok.
+
+00:22:38.200 --> 00:22:39.160
+Spiszcie te decyzje.
+
+00:22:39.380 --> 00:22:41.100
+Jaki model, dla których krajów i dlaczego?
+
+00:22:41.400 --> 00:22:43.020
+Następnie określcie ścieżkę wyjścia.
+
+00:22:43.200 --> 00:22:46.140
+Jeśli za trzy lata ten wybór przestanie się sprawdzać, jak będzie wyglądać odejście od niego.
+
+00:22:46.360 --> 00:22:47.540
+Które numery można przenieść?
+
+00:22:47.700 --> 00:22:49.160
+Które umowy mają okresy wypowiedzenia?
+
+00:22:49.360 --> 00:22:51.160
+Które elementy są przypisane do jednego dostawcy?
+
+00:22:51.340 --> 00:22:53.040
+Decyzja bez ścieżki wyjścia to hazard.
+
+00:22:53.280 --> 00:22:54.800
+Decyzja z taką ścieżką to plan.
+
+00:22:54.800 --> 00:22:57.900
+I niezależnie od wybranego modelu, jedna rzecz czeka na każdy z nich.
+
+00:22:57.900 --> 00:23:01.720
+Numer to element, który użytkownicy odczują najpierw i ten, nad którym macie najmniejszą kontrolę.
+
+00:23:01.860 --> 00:23:03.360
+Zatem kolejnym etapem jest przenoszenie.
+
+00:23:03.580 --> 00:23:04.520
+Przenoszenie numerów.
+
+00:23:04.700 --> 00:23:06.060
+Dlaczego jest to ścieżka krytyczna?
+
+00:23:06.260 --> 00:23:07.820
+Każdy plan projektu ma swój harmonogram.
+
+00:23:08.040 --> 00:23:09.360
+Przenoszenie numerów ma swój własny.
+
+00:23:09.540 --> 00:23:11.160
+Przeniesienie numeru to proces regulacyjny.
+
+00:23:11.320 --> 00:23:15.720
+Odbywa się między operatorami zgodnie z zasadami ustalonymi przez krajowe organy regulacyjne, a wasz kierownik projektu nie ma wpływu na termin.
+
+00:23:15.920 --> 00:23:17.040
+Nie można tego przyspieszyć.
+
+00:23:17.260 --> 00:23:18.380
+Nie można dodać zasobów.
+
+00:23:18.560 --> 00:23:22.260
+Składacie wniosek, a potem czekacie aż dwie firmy uzgodnią, że numer może zmienić właściciela.
+
+00:23:22.260 --> 00:23:23.860
+To pierwsza rzecz do zaakceptowania.
+
+00:23:24.080 --> 00:23:27.980
+Przenoszenie znajduje się na ścieżce krytycznej i jest to jedyne zadanie na tej ścieżce, którego nie kontrolujecie.
+
+00:23:28.160 --> 00:23:28.900
+Ile to więc trwa?
+
+00:23:29.060 --> 00:23:31.360
+To zależy od kraju, operatora i rodzaju numeru.
+
+00:23:31.500 --> 00:23:34.220
+W niektórych miejscach poprawny wniosek jest rozpatrywany w kilka dni.
+
+00:23:34.440 --> 00:23:38.440
+W innych zajmuje to tygodnie, a w przypadku określonych rodzajów numerów może trwać dłużej.
+
+00:23:38.640 --> 00:23:43.540
+Jednak deklarowany czas realizacji rzadko jest rzeczywistym, ponieważ zakłada wniosek, który przechodzi za pierwszym razem.
+
+00:23:43.820 --> 00:23:44.760
+Wiele z nich nie przechodzi.
+
+00:23:45.040 --> 00:23:47.080
+Wnioski wydłużają się z tych samych kilku powodów.
+
+00:23:47.080 --> 00:23:49.800
+Dane konta nie zgadzają się z tymi, które posiada dotychczasowy operator.
+
+00:23:50.080 --> 00:23:51.400
+Upoważnienie zostaje odrzucone.
+
+00:23:51.620 --> 00:23:53.960
+Regionalne przepisy wprowadzają krok, o którym nikt nie wspomniał.
+
+00:23:54.140 --> 00:23:57.320
+Każde odrzucenie resetuje licznik i dwutygodniowy proces po cichu zmienia się w 6 tygodni.
+
+00:23:57.520 --> 00:24:01.420
+Dlatego planuje się czas na podstawie najdłuższego realistycznego terminu, a nie najkrótszego podanego w ofercie.
+
+00:24:01.600 --> 00:24:04.380
+Poproście operatora o ich rzeczywiste dane, a nie o te z broszury.
+
+00:24:04.560 --> 00:24:06.780
+Te z odrzuconych wniosków z ostatniego kwartału.
+
+00:24:06.980 --> 00:24:08.520
+Czego tak naprawdę wymaga wniosek?
+
+00:24:08.660 --> 00:24:10.760
+Czterech rzeczy i wszystkie cztery muszą być poprawne.
+
+00:24:10.760 --> 00:24:15.160
+Szczegółów konta, numeru konta oraz wszelkich kodów PIN lub odniesień na rachunku obecnego operatora.
+
+00:24:15.340 --> 00:24:18.560
+Dotychczasowy operator sprawdza to w pierwszej kolejności, a literówka kończy sprawę.
+
+00:24:18.760 --> 00:24:19.780
+Zgodności adresu.
+
+00:24:19.940 --> 00:24:24.980
+Adres świadczenia usługi we wniosku musi być zgodny z adresem na istniejącym koncie nie mniej więcej, a dokładnie.
+
+00:24:25.200 --> 00:24:28.560
+Numer lokalu w jednym miejscu, a jego brak w drugim wystarczy do odrzucenia wniosku.
+
+00:24:28.760 --> 00:24:33.560
+Upoważnionego sygnatariusza, czyli osoby z prawem do zatwierdzenia przeniesienia, która podpisuje list autoryzacyjny.
+
+00:24:33.560 --> 00:24:39.060
+Jeśli konto założyła osoba, która odeszła w 2014 roku, musisz teraz udowodnić swoje uprawnienia w inny sposób.
+
+00:24:39.060 --> 00:24:44.060
+Oraz listy numerów. Każdy numer musi być wypisany lub określony jako zakres przypisany do właściwego konta.
+
+00:24:44.240 --> 00:24:46.260
+Zwróć uwagę, skąd pochodzą te cztery elementy.
+
+00:24:46.420 --> 00:24:52.180
+Z Twojego rejestru. Jeśli w procesie weryfikacji ustalono właściciela konta i przeznaczenie każdej linii, wypełnienie papierów, to kwestia popołudnia.
+
+00:24:52.400 --> 00:24:54.340
+Jeśli nie, to właśnie tutaj się o tym przekonasz.
+
+00:24:54.520 --> 00:24:56.520
+Następnie jest sam rodzaj przeniesienia numerów.
+
+00:24:56.700 --> 00:24:57.740
+Ważne są trzy typy.
+
+00:24:57.880 --> 00:24:59.980
+Pełne przeniesienie obejmuje każdy numer na koncie.
+
+00:25:00.180 --> 00:25:02.200
+Proste, ponieważ nic nie zostaje w starym miejscu.
+
+00:25:02.280 --> 00:25:05.580
+Częściowe przeniesienie obejmuje wybrane numery, a resztę zostawia u starego operatora.
+
+00:25:05.580 --> 00:25:11.100
+To częste przy migracjach falowych i to tutaj rodzą się błędy, bo ktoś musi dokładnie śledzić, które numery odeszły, a które zostały.
+
+00:25:11.260 --> 00:25:15.720
+Przeniesienie zakresu obejmuje blok kolejnych numerów, czyli zakres deed, który firma posiada od lat.
+
+00:25:15.940 --> 00:25:17.700
+Zakresy wyglądają schludnie na papierze.
+
+00:25:17.880 --> 00:25:19.160
+W praktyce ulegają podziałom.
+
+00:25:19.320 --> 00:25:23.580
+Załóżmy, że Twój zakres obejmuje numery od 100 do 199, a pierwsze 50 należy do biura, które przenosi się w tym miesiącu.
+
+00:25:23.760 --> 00:25:27.000
+Pozostałe 50 obejmuje magazyn i linię alarmową, które przenoszą się później.
+
+00:25:27.300 --> 00:25:32.260
+Dzielisz więc zakres, a każdy fragment staje się oddzielnym wnioskiem z własną datą i własnym ryzykiem odrzucenia.
+
+00:25:32.260 --> 00:25:38.600
+Każdy podział to kolejna rzecz do upilnowania, który fragment przenosi się kiedy, który przypisany jest do jakich użytkowników, który ma kopię zapasową.
+
+00:25:38.820 --> 00:25:40.480
+Dlatego rejestr ma tak duże znaczenie.
+
+00:25:40.740 --> 00:25:45.620
+Zakres, który w dokumentach operatora wygląda jak jeden zasób, w Twoich jest w rzeczywistości 12 różnymi celami.
+
+00:25:45.820 --> 00:25:47.480
+Proces sam w sobie jest więc jasny.
+
+00:25:47.640 --> 00:25:51.220
+To formalności prowadzone przez operatorów w ich czasie, z Twoimi danymi jako wkładem.
+
+00:25:51.400 --> 00:25:54.340
+Czego nie widać, dopóki się tego nie przeżyje, to sposób, w jaki to zawodzi.
+
+00:25:54.500 --> 00:25:56.260
+A zawodzi na kilka przewidywalnych sposobów.
+
+00:25:56.900 --> 00:25:59.280
+Tryby niepowodzenia przeniesienia i okna przełączeniowe.
+
+00:25:59.280 --> 00:26:02.380
+Większość odrzuceń wniosków wygląda nudno i w tym tkwi problem.
+
+00:26:02.660 --> 00:26:04.980
+Najczęstszym z nich jest niezgodność nazwy lub adresu.
+
+00:26:05.160 --> 00:26:09.020
+We wniosku widnieje Contoso Limited, a w systemie operatora również Contoso Limited.
+
+00:26:09.280 --> 00:26:12.140
+Lub adres zawiera numer piętra w jednym systemie, a w drugim nie.
+
+00:26:12.380 --> 00:26:13.540
+Nikt z tym nie dyskutuje.
+
+00:26:13.780 --> 00:26:16.920
+Wniosek wraca tylko z krótkim kodem przyczyny, a licznik bije od nowa.
+
+00:26:17.120 --> 00:26:19.520
+Drugim powodem są numery przypisane do niewłaściwego konta.
+
+00:26:19.700 --> 00:26:22.900
+Z biegiem lat numery trafiały na dowolne konto rozliczeniowe, które było pod ręką.
+
+00:26:23.160 --> 00:26:26.860
+Numer oddziału widnieje w umowie, którą dział finansowy otworzył w 2012 roku.
+
+00:26:26.860 --> 00:26:31.220
+Wniosek wskazuje główne konto. Operator nie znajduje tam numeru, więc wniosek zostaje odrzucony.
+
+00:26:31.360 --> 00:26:33.240
+Trzecim powodem jest oczekujące zamówienie.
+
+00:26:33.480 --> 00:26:41.880
+Jeśli ktoś zlecił zmianę jednego z tych numerów, przeniesienie, dodanie funkcji czy anulowanie, przeniesienie nie ruszy, dopóki sprawa się nie wyjaśni, a nikt nie pamięta, że składał zamówienie.
+
+00:26:42.060 --> 00:26:43.740
+Cichsza awaria, zapomniana linia.
+
+00:26:43.940 --> 00:26:50.260
+Przenosisz zakres deed i wymieniasz numery, o których wiesz, ale zakres zawierał kilka, o których nie wiedziałeś, linię faksową czy numer alarmowy.
+
+00:26:50.440 --> 00:26:53.480
+Tych numerów nie ma we wniosku, więc zostają u starego operatora.
+
+00:26:53.480 --> 00:26:59.120
+Potem stara usługa wygasa i te linie milkną wraz z nią. Częściowe przeniesienie, które wcale nie miało być częściowe.
+
+00:26:59.320 --> 00:27:04.840
+Dlatego przed wysłaniem wniosku należy sprawdzić go z rejestrem linia po linii, a potem porównać z danymi operatora.
+
+00:27:05.020 --> 00:27:07.560
+Jeśli listy są rozbieżne, lepiej dowiedzieć się o tym teraz.
+
+00:27:07.740 --> 00:27:11.180
+Kolejna sprawa to termin. Gdy operator potwierdzi datę przeniesienia, zablokuj ją.
+
+00:27:11.380 --> 00:27:13.020
+Cała reszta planu zależy od tej daty.
+
+00:27:13.180 --> 00:27:16.000
+Testy routingu, przeszkolenie użytkowników, wsparcie techniczne na miejscu.
+
+00:27:16.180 --> 00:27:18.340
+Jeśli zmienisz ją od niechcenia, przesuwasz wszystko inne.
+
+00:27:18.340 --> 00:27:22.040
+Jeśli przenosisz numery falami, ustal kolejność tak, by jedna data nie obejmowała całości.
+
+00:27:22.280 --> 00:27:24.540
+Na początku przenieś najprostsze, najmniej ryzykowne numery.
+
+00:27:24.780 --> 00:27:27.780
+Sprawdź, jak operator zachowuje się w dniu przeniesienia, a potem przejdź do trudniejszych.
+
+00:27:27.980 --> 00:27:29.960
+Dla każdej fali miej przygotowany plan awaryjny.
+
+00:27:30.180 --> 00:27:34.020
+Wiedz, czy numery można skierować z powrotem do starego operatora, ile to potrwa i kto musi o to wystąpić.
+
+00:27:34.140 --> 00:27:36.200
+Oto pytanie, które często zaskakuje zespoły.
+
+00:27:36.340 --> 00:27:41.020
+Co dzieje się z połączeniem przychodzącym w momencie między zakończeniem przeniesienia, a gotowością Teams do jego odebrania?
+
+00:27:41.280 --> 00:27:42.320
+Zazwyczaj dzieje się to.
+
+00:27:42.480 --> 00:27:43.580
+Przeniesienie dochodzi do skutku.
+
+00:27:43.700 --> 00:27:47.320
+Numer należy już do nowego operatora, ale jeśli routing nie jest gotowy i przetestowany,
+
+00:27:47.480 --> 00:27:51.100
+dzwoniący słyszy ciszę, sygnał zajętości lub komunikat z niewłaściwego systemu.
+
+00:27:51.240 --> 00:27:52.860
+Z przeniesieniem wszystko jest w porządku.
+
+00:27:53.040 --> 00:27:55.700
+Po prostu zakończyło się, zanim cokolwiek było gotowe, by je odebrać.
+
+00:27:55.860 --> 00:27:58.140
+Dlatego nie traktuj zakończenia przeniesienia jako mety.
+
+00:27:58.320 --> 00:28:00.440
+Traktuj je jako moment przejęcia obciążenia.
+
+00:28:00.440 --> 00:28:06.260
+Przed tą datą użytkownicy trasy głosowe, kolejki i automatyczne sekretarki muszą być skonfigurowane i przetestowane dla nowych numerów.
+
+00:28:06.260 --> 00:28:09.120
+Niektórzy operatorzy pozwalają najpierw przetestować usługę na tymczasowych numerach.
+
+00:28:09.280 --> 00:28:10.960
+Jeśli oferują taką opcję, skorzystaj z niej.
+
+00:28:11.120 --> 00:28:13.040
+Drugą połowę siatki bezpieczeństwa stanowi przekierowanie.
+
+00:28:13.260 --> 00:28:17.200
+Do czasu przeniesienia numeru możesz przekierowywać połączenia ze starej centrali PBX na nowe numery w usłudze Teams.
+
+00:28:17.400 --> 00:28:21.020
+Dzwoniący wybiera stary numer centrala, przekazuje połączenie, a Teams je odbiera.
+
+00:28:21.260 --> 00:28:25.200
+Użytkownicy mogą pracować w Teams jeszcze przed przeniesieniem numeru, co pozostaje niezauważone na zewnątrz,
+
+00:28:25.200 --> 00:28:27.900
+ale przekierowania mają ograniczenia, które warto wcześniej zdefiniować.
+
+00:28:27.900 --> 00:28:32.180
+Każde przekierowane połączenie zajmuje dwa kanały w starym systemie, jeden przychodzący i jeden wychodzący.
+
+00:28:32.360 --> 00:28:35.560
+Dlatego w ruchliwej lokalizacji można szybciej niż oczekiwano wyczerpać przepustowość łączy.
+
+00:28:35.740 --> 00:28:39.620
+Identyfikator dzwoniącego może ulec zmianie podczas przekazywania, w zależności od tego, jak prezentuje go centrala PBX.
+
+00:28:39.760 --> 00:28:42.800
+Poza tym uzależniasz się od starego systemu, którego nie możesz teraz wyłączyć.
+
+00:28:43.100 --> 00:28:44.220
+Przekierowanie to tylko most.
+
+00:28:44.380 --> 00:28:45.800
+To nie jest docelowe rozwiązanie.
+
+00:28:45.980 --> 00:28:47.000
+Traktuj je w ten sposób.
+
+00:28:47.240 --> 00:28:51.860
+Ustal datę zakończenia przekierowania, powiąż ją z przeniesieniem numeru i wyznacz osobę odpowiedzialną za jego usunięcie.
+
+00:28:51.860 --> 00:28:54.700
+Reguła przekierowania, którą nikt się nie opiekuje, potrafi działać latami.
+
+00:28:54.840 --> 00:28:57.300
+Tak właśnie wygląda proces starannie przeprowadzonego przenoszenia numerów.
+
+00:28:57.420 --> 00:29:02.080
+Uzgodnij listę, ustal datę, przygotuj konfigurację przed przeniesieniem numeru i przekierowuj połączenia, aż proces dobiegnie końca.
+
+00:29:02.280 --> 00:29:06.320
+Gdy numery są już gotowe, pozostaje warstwa poniżej, od której zależy każde pojedyncze połączenie.
+
+00:29:06.580 --> 00:29:09.360
+Sieć, gotowość sieci, element, który wszyscy nie doceniają.
+
+00:29:09.640 --> 00:29:11.480
+Głos to obciążenie działające w czasie rzeczywistym.
+
+00:29:11.680 --> 00:29:13.360
+Twoja sieć została stworzona do czegoś innego.
+
+00:29:13.560 --> 00:29:14.880
+E-mail może dotrzeć sekundę później.
+
+00:29:15.100 --> 00:29:16.820
+Pobieranie pliku może zostać wstrzymane i wznowione.
+
+00:29:16.820 --> 00:29:19.600
+Strona internetowa może się przyciąć i nikt nie zgłosi z tego powodu awarii.
+
+00:29:19.740 --> 00:29:24.120
+Jednak pakiet głosowy, który dotrze z opóźnieniem, jest stracony, a dzwoniący słyszy dziurę w miejscu słowa.
+
+00:29:24.260 --> 00:29:26.140
+To podstawa większości planów gotowości.
+
+00:29:26.360 --> 00:29:27.940
+Traktują sieć jak zwykłe medium.
+
+00:29:28.220 --> 00:29:29.460
+Jest, działa, odhaczone.
+
+00:29:29.680 --> 00:29:33.380
+Sieć zaprojektowano w modelu Best Effort, a głos wymaga czegoś, co jest bardziej jak gwarancja.
+
+00:29:33.600 --> 00:29:34.640
+Zacznij więc od podstaw.
+
+00:29:35.160 --> 00:29:35.640
+Przepustowość.
+
+00:29:35.800 --> 00:29:37.660
+Pojedyncze połączenie w Teams nie wymaga wiele.
+
+00:29:37.940 --> 00:29:42.680
+Sam dźwięk to zaledwie dziesiątki kilobitów na sekundę, a dokładne wartości znajdziesz w wytycznych planowania firmy Microsoft.
+
+00:29:42.680 --> 00:29:44.480
+Dlatego ludzie lekceważą ten aspekt.
+
+00:29:44.700 --> 00:29:46.460
+Jedno połączenie, mała wartość, żaden problem.
+
+00:29:46.660 --> 00:29:48.300
+Ale przecież nie planujesz dla jednego połączenia.
+
+00:29:48.480 --> 00:29:50.140
+Planujesz pod kątem szczytowego obciążenia.
+
+00:29:50.380 --> 00:29:53.820
+Ile osób będzie prowadzić rozmowę w tym samym momencie w najbardziej obciążonym punkcie najruchliwszego dnia?
+
+00:29:54.060 --> 00:29:59.840
+Weź liczbę połączeń, pomnóż przez wartość dla jednego połączenia i dodaj wideo oraz udostępnianie ekranu, które teraz odbywają się na tym samym łączu.
+
+00:30:00.040 --> 00:30:02.720
+Następnie sprawdź to z tym, co faktycznie ma dana lokalizacja.
+
+00:30:02.880 --> 00:30:05.840
+I okaże się, że niektóre lokalizacje są gotowe, a inne nie.
+
+00:30:06.080 --> 00:30:08.100
+Najpierw zazwyczaj obrywa się niecentrali.
+
+00:30:08.100 --> 00:30:16.020
+Oberwie się małym oddziałom działającym na cienkiej nici między terminalem płatniczym, kopią zapasową, a dwudziestką ludzi, którzy właśnie odkryli rozmowy wideo.
+
+00:30:16.200 --> 00:30:19.220
+Znajdź te lokalizacje w rejestrze i umieść je na liście ryzyka.
+
+00:30:19.480 --> 00:30:23.020
+A teraz część, która psuje się po cichu porty, adresy i kanały przesyłu mediów.
+
+00:30:23.160 --> 00:30:28.460
+Teams wymaga przepuszczenia określonego ruchu, konkretnych zakresów IP oraz portów UDP i TCP w obu kierunkach.
+
+00:30:28.640 --> 00:30:30.840
+Microsoft publikuje tę listę, a ona ulega zmianom.
+
+00:30:30.960 --> 00:30:32.760
+I tu pojawia się problem z zaporami sieciowymi.
+
+00:30:32.920 --> 00:30:34.480
+Nie informują one o tym, co blokują.
+
+00:30:34.480 --> 00:30:39.760
+Połączenie zostaje nawiązane, bo sygnalizacja używa otwartego portu, ale dźwięk, który korzysta z innego, zostaje odrzucony.
+
+00:30:39.920 --> 00:30:47.400
+Efektem jest rozmowa, w której jedna osoba nic nie słyszy, albo telefon, który dzwoni, ale nigdy się nie łączy, bądź taki, który działa w poniedziałek, a w czwartek już nie, po zmianie reguł, z którą nikt z działu głosowego się nie skontaktował.
+
+00:30:47.600 --> 00:30:49.920
+Zespół odpowiedzialny za firewall nie zrobił nic złego.
+
+00:30:50.140 --> 00:30:58.060
+Chronili sieć tak, jak ich poproszono, ale nikt nie wyjaśnił im, jak wygląda ścieżka transmisji mediów w czasie rzeczywistym, więc reguła sensowna dla ruchu www po cichu zdławiła dźwięk.
+
+00:30:58.060 --> 00:31:05.300
+Dlatego sprawdź ścieżkę mediów celowo od urządzenia użytkownika, przez przełącznik firewall, ewentualne proxy, aż do punktu styku z siecią Microsoftu.
+
+00:31:05.480 --> 00:31:11.320
+Na każdym etapie zadaj to samo pytanie, czy cokolwiek tutaj traktuje ten ruch inaczej niż zwykły ruch internetowy?
+
+00:31:11.480 --> 00:31:18.740
+Proxy i urządzenia do głębokiej inspekcji pakietów to zazwyczaj winowajcy, bo dodają opóźnienia, a opóźnienie to jedyna rzecz, której głos nie wybaczy, nie zgaduj, przetestuj.
+
+00:31:18.740 --> 00:31:24.660
+Microsoft udostępnia narzędzie do oceny sieci dokładnie w tym celu. Uruchamiasz je na maszynie w lokalizacji, którą zamierzasz migrować.
+
+00:31:24.880 --> 00:31:31.020
+Symuluje ono rzeczywisty ruch rozmów, mierzy utratę pakietów, jitter i czas odpowiedzi, sprawdzając, czy ścieżka spełnia wymagania Teams.
+
+00:31:31.240 --> 00:31:36.660
+Uruchamiaj je o różnych porach dnia. Sieć, która przechodzi test o 6 rano, może zawieść o 10, gdy wszyscy już pracują.
+
+00:31:36.880 --> 00:31:44.500
+Idź o krok dalej. Zanim użytkownicy dotkną słuchawek, wykonaj połączenia testowe prawdziwe z prawdziwych lokalizacji, przez prawdziwe łączana prawdziwe telefony komórkowe i stacjonarne.
+
+00:31:44.500 --> 00:31:49.600
+Posłuchaj ich. Wykres może pokazywać, że liczby są w porządku, a ludzkie ucho wciąż wyłapie problem, którego wykres nie zauważył.
+
+00:31:49.720 --> 00:31:58.880
+Umieść te dowody w planie. Dla każdej lokalizacji zapisz wynik pomiaru i datę, ponieważ gdy ktoś powie, że jakość głosu po migracji była słaba, będziesz mógł od razu odpowiedzieć na jedno pytanie.
+
+00:31:59.100 --> 00:32:04.340
+Czy było źle już wcześniej? Na tym właśnie polega gotowość, a nie na twierdzeniu, że sieć pewnie jest w porządku.
+
+00:32:04.340 --> 00:32:10.540
+Pomiar zestawiony z przejrzystą listą elementów wymagających poprawy, jednak zaliczenie testu przepustowości mówi jedynie o tym, że droga jest wystarczająco szeroka.
+
+00:32:10.540 --> 00:32:17.320
+Nie mówi jednak, co dzieje się, gdy ruch staje się duży lub kto ma pierwszeństwo. To właśnie jakość usług, która jest odrębną dziedziną.
+
+00:32:17.900 --> 00:32:22.980
+Jakość połączeń z założenia COS, Wi-Fi i VPN. Jakość usług zaczyna się od etykiety.
+
+00:32:23.220 --> 00:32:29.540
+Każdy pakiet głosowy może przenosić oznaczenie. Nazywa się to DSCP, mała wartość w nagłówku pakietu, która mówi traktuj mnie jak transmisję czasu rzeczywistego.
+
+00:32:29.540 --> 00:32:35.380
+Teams pozwala ustawić te wartości dla poszczególnych obciążeń. Dźwięk otrzymuje jedno oznaczenie, wideo inne, a udostępnianie ekranu jeszcze inne.
+
+00:32:35.380 --> 00:32:40.120
+Pomysł jest prosty. Gdy łącze staje się przeciążone, urządzenia odczytują etykietę i przepuszczają głos w pierwszej kolejności.
+
+00:32:40.300 --> 00:32:43.440
+Ale etykieta działa tylko wtedy, gdy każde urządzenie na ścieżce ją respektuje.
+
+00:32:43.660 --> 00:32:46.600
+W tym tkwi haczyk. Oznaczasz ruch u źródła poprzez zasady.
+
+00:32:46.860 --> 00:32:54.200
+Następnie przechodzi on przez przełącznik dostępowy, warstwę dystrybucji, rdzeń, brzegłan, zaporę sieciową i wystarczy jeden przeskok, który resetuje wartość do zera.
+
+00:32:54.380 --> 00:32:58.960
+Port przełącznika z domyślnym ustawieniem obwód, w którym operator nie honoruje Twoich oznaczeń.
+
+00:32:58.960 --> 00:33:04.780
+W tym momencie etykieta znika. Głos konkuruje z zadaniem tworzenia kopii zapasowej, jakby nikt nigdy nie prosił o priorytet.
+
+00:33:04.900 --> 00:33:09.800
+Więc śledzisz to od końca do końca. Rejestrujesz połączenie przy biurku, sprawdzasz oznaczenie, rejestrujesz ponownie na brzegu.
+
+00:33:09.980 --> 00:33:12.620
+Jeśli wartość zmieniła się między nimi, znalazłeś ten przeskok.
+
+00:33:12.840 --> 00:33:15.860
+Zazwyczaj jest to jedno urządzenie, którego nikt nie dotykał od lat.
+
+00:33:16.060 --> 00:33:19.220
+Jedna szczera uwaga, oznaczenia pomagają tylko w sieciach, które kontrolujesz.
+
+00:33:19.420 --> 00:33:22.320
+Gdy ruch opuszcza sieć i trafia do internetu, nikt nie musi ich respektować.
+
+00:33:22.500 --> 00:33:24.940
+Dlatego część wewnątrz Twoich ścian ma tak duże znaczenie.
+
+00:33:24.940 --> 00:33:30.780
+To jedyny obszar, na który masz wpływ. Teraz Wi-Fi, ponieważ spora część Twoich połączeń zacznie się na łączu radiowym, a nie kablowym.
+
+00:33:30.940 --> 00:33:32.880
+A sygnał radiowy zachowuje się zupełnie inaczej.
+
+00:33:33.100 --> 00:33:36.220
+Laptop na biurku ze stacją dokującą i połączeniem przewodowym ma stałą ścieżkę.
+
+00:33:36.380 --> 00:33:39.640
+Ten sam laptop na Wi-Fi w sali konferencyjnej dwa piętra niżej korzysta ze współdzielonej.
+
+00:33:39.780 --> 00:33:42.020
+Inne urządzenia na tym samym kanale muszą czekać na swoją kolej.
+
+00:33:42.260 --> 00:33:47.720
+Ściany powodują straty, a kiedy ktoś przechodzi z jednego pokoju do drugiego, urządzenie musi porzucić jeden punkt dostępowy i połączyć się z następnym.
+
+00:33:47.840 --> 00:33:48.600
+To właśnie roaming.
+
+00:33:48.940 --> 00:33:50.540
+Dla sesji danych jest to niewidoczne.
+
+00:33:50.540 --> 00:33:53.660
+Dla połączenia głosowego może to oznaczać pół sekundy ciszy w środku zdania.
+
+00:33:53.860 --> 00:33:56.920
+Dlatego połączenie, które brzmi idealnie przy biurku, może zerwać się w drodze do windy.
+
+00:33:57.140 --> 00:33:58.000
+Nic się nie zepsuło.
+
+00:33:58.200 --> 00:34:00.000
+Warunki się zmieniły, a połączenie głosowe to odczuło.
+
+00:34:00.140 --> 00:34:01.320
+Więc zaprojektuj to odpowiednio.
+
+00:34:01.560 --> 00:34:04.200
+Sprawdź zasięg tam, gdzie ludzie faktycznie chodzą, a nie tylko tam, gdzie siedzą.
+
+00:34:04.340 --> 00:34:06.460
+Klatki schodowe, korytarze, strefy załadunku.
+
+00:34:06.660 --> 00:34:12.060
+Utrzymuj rozsądną szerokość kanałów, bo szersze kanały brzmią lepiej w specyfikacji, ale pozostawiają mniej miejsca w zatłoczonym budynku.
+
+00:34:12.060 --> 00:34:15.980
+Używaj pasma 5 GHz, a tam, gdzie masz taką możliwość, także 6 GHz do obsługi głosu.
+
+00:34:16.080 --> 00:34:19.860
+Ustaw progi roamingu tak, aby urządzenia przełączały się, zanim sygnał osłabnie, a nie po fakcie.
+
+00:34:20.060 --> 00:34:21.880
+Mobilni użytkownicy utrudniają sprawę.
+
+00:34:22.020 --> 00:34:26.420
+Ktoś rozmawiający przez telefon idący z lobby hotelowego do taksówki przełącza się między trzema rodzajami sieci w 10 minut.
+
+00:34:26.600 --> 00:34:28.200
+Nie da się zaprojektować takiej ścieżki.
+
+00:34:28.440 --> 00:34:32.380
+Możesz jednak określić oczekiwania i upewnić się, że klient płynnie obsługuje przełączanie sieci.
+
+00:34:32.600 --> 00:34:33.480
+Następnie VPN.
+
+00:34:33.700 --> 00:34:35.520
+To tutaj dobre projekty często upadają.
+
+00:34:35.680 --> 00:34:36.900
+Oto co zazwyczaj się dzieje.
+
+00:34:36.900 --> 00:34:40.860
+Zdalny użytkownik łączy się z firmowym VPN do wszystkiego, włącznie z Teams.
+
+00:34:41.080 --> 00:34:45.980
+Cały ruch wchodzi i wędruje do centralnej bramy, jest sprawdzany, a następnie kierowany do internetu.
+
+00:34:46.160 --> 00:34:50.900
+Dźwięk, który mógł trafić prosto do Microsoftu, robi teraz objazd przez centrum danych, być może w innym kraju.
+
+00:34:51.040 --> 00:34:52.120
+To zwiększa opóźnienia.
+
+00:34:52.360 --> 00:34:57.040
+Dodaje urządzenie, które może gubić pakiety i obciąża każdą rozmową bramę, która była przewidziana do obsługi poczty e-mail.
+
+00:34:57.280 --> 00:34:58.800
+Rozwiązaniem jest split tunneling.
+
+00:34:58.980 --> 00:35:03.120
+Ruch multimedialny Teams omija tunel i idzie bezpośrednio do Microsoftu przez własne połączenie użytkownika.
+
+00:35:03.120 --> 00:35:05.140
+Cała reszta pozostaje chroniona wewnątrz.
+
+00:35:05.280 --> 00:35:09.140
+Microsoft publikuje konkretne zakresy adresów oznaczone jako te do przesyłania bezpośredniego.
+
+00:35:09.280 --> 00:35:11.500
+Kierujesz te wybrane, a resztę zostawiasz w spokoju.
+
+00:35:11.720 --> 00:35:12.520
+Zespoły do spraw.
+
+00:35:12.780 --> 00:35:16.920
+Bezpieczeństwa czasem się temu sprzeciwiają, co jest zrozumiałe, więc przedstaw sprawy z konkretami.
+
+00:35:17.100 --> 00:35:18.500
+Nie otwierasz całego internetu.
+
+00:35:18.700 --> 00:35:23.320
+Wysyłasz jeden wąski, ściśle zdefiniowany zestaw adresów prosto do zaufanego dostawcy dla ruchu, który już jest szyfrowany.
+
+00:35:23.520 --> 00:35:25.140
+Jeszcze jedna rzecz, którą warto wiedzieć.
+
+00:35:25.340 --> 00:35:26.280
+Teams się adaptuje.
+
+00:35:26.280 --> 00:35:31.080
+Gdy połączenie słabnie, klient obniża bitrate, zmienia kodeki i maskuje drobne luki w dźwięku.
+
+00:35:31.280 --> 00:35:35.100
+Dlatego wiele problemów brzmi jak lekko zrobotyzowany głos, a nie jak zerwane połączenie.
+
+00:35:35.280 --> 00:35:35.980
+To przydatne.
+
+00:35:36.180 --> 00:35:41.500
+Dlatego też użytkownicy często znoszą słabą jakość przez tygodnie, zanim ktokolwiek zgłosi problem, co prowadzi do sedna sprawy.
+
+00:35:41.620 --> 00:35:42.940
+Projekt to tylko hipoteza.
+
+00:35:43.160 --> 00:35:45.000
+Zakłada on, że połączenia powinny brzmieć dobrze.
+
+00:35:45.240 --> 00:35:47.460
+Monitorowanie pozwala sprawdzić, czy tak jest w rzeczywistości.
+
+00:35:47.700 --> 00:35:49.560
+Monitorowanie i operacje dotyczące jakości.
+
+00:35:49.760 --> 00:35:52.600
+Microsoft daje Ci do tego dwa narzędzia, które odpowiadają na dwa różne pytania.
+
+00:35:52.820 --> 00:35:54.820
+Analiza połączeń przygląda się jednej konkretnej rozmowie.
+
+00:35:54.820 --> 00:35:57.520
+Użytkownik mówi, moja rozmowa była słabej jakości o dziesiątej dwie.
+
+00:35:57.680 --> 00:36:04.680
+Otwierasz tego użytkownika, znajdujesz rozmowę i sprawdzasz, co się stało, na jakim urządzeniu, w jakiej sieci, na jakiej ścieżce, czy dźwięk się pogorszył i w którym miejscu.
+
+00:36:04.820 --> 00:36:07.480
+Pulpit nawigacyjny jakości połączeń patrzy na wszystko.
+
+00:36:07.740 --> 00:36:11.880
+Tysiące połączeń pogrupowanych według budynku, podsieci, typu urządzenia i pory dnia.
+
+00:36:12.140 --> 00:36:14.600
+Nie mówi Ci to, co przydarzyło się Marii o dziesiątej dwie.
+
+00:36:14.880 --> 00:36:18.700
+Mówi Ci to, że każde połączenie z trzeciego piętra biura kierownika brzmi gorzej po lunchu.
+
+00:36:18.700 --> 00:36:20.920
+Więc jedno to mikroskop, a drugie to mapa.
+
+00:36:20.920 --> 00:36:26.680
+Potrzebujesz obu, ponieważ pojedyncza skarga może być przypadkiem, a wzorzec w danych może ukrywać się za średnią, która wygląda dobrze.
+
+00:36:26.880 --> 00:36:28.080
+Które liczby mają znaczenie?
+
+00:36:28.280 --> 00:36:29.920
+Trzy z nich wykonują większość pracy.
+
+00:36:30.180 --> 00:36:32.220
+Jitter, utrata pakietów, czas odpowiedzi, RTT.
+
+00:36:32.380 --> 00:36:34.260
+Jitter to nierównomierność przybywania pakietów.
+
+00:36:34.400 --> 00:36:36.740
+Utrata pakietów to informacja, ile z nich w ogóle nie dotarło.
+
+00:36:36.940 --> 00:36:39.660
+Czas odpowiedzi to okres, w jakim pakiet dociera do celu i wraca.
+
+00:36:39.900 --> 00:36:44.740
+Microsoft publikuje wartości docelowe dla każdego z nich, a Teams oznacza połączenie jako słabe, gdy je przekracza.
+
+00:36:44.740 --> 00:36:46.580
+Nie musisz zapamiętywać tych progów.
+
+00:36:46.780 --> 00:36:53.000
+Musisz patrzeć, gdzie skupiają się słabe połączenia, bo to jest użyteczny wniosek, a nie średnia dla całego najemcy, która wszystko wygładza.
+
+00:36:53.200 --> 00:36:54.540
+Wzorzec na poziomie budynku.
+
+00:36:54.780 --> 00:36:59.200
+Jedna lokalizacja, gdzie straty rosną o tej samej godzinie każdego dnia, prawdopodobnie zadanie kopii zapasowej.
+
+00:36:59.420 --> 00:37:03.120
+Jedna podsieć z wysokim dżiterem, prawdopodobnie uszkodzony port przełącznika lub strefa Wi-Fi.
+
+00:37:03.340 --> 00:37:06.660
+Jedna grupa użytkowników określonego modelu zestawu słuchawkowego z problemami z echem.
+
+00:37:06.880 --> 00:37:11.160
+Każde skupisko wskazuje przyczynę, którą można naprawić, ale nic to nie znaczy bez punktu odniesienia.
+
+00:37:11.160 --> 00:37:17.500
+Więc ustal bazę podczas pilotażu. Zanim przeniesiesz lokalizację, zarejestruj jakość połączeń dla użytkowników pilotażowych w tej sieci.
+
+00:37:17.740 --> 00:37:19.660
+Następnie, po przełączeniu, porównaj wyniki.
+
+00:37:19.920 --> 00:37:23.660
+Bez tego usłyszysz zdanie typu, jakość głosu wydaje się gorsza i nie będziesz mieć jak tego sprawdzić.
+
+00:37:23.880 --> 00:37:26.440
+Dzięki temu będziesz wiedzieć, czy liczby się zmieniły i o ile.
+
+00:37:26.680 --> 00:37:31.240
+Czasem odpowiedzią jest to, że jakość jest taka sama jak wcześniej, a skarga dotyczy zmiany słuchawki.
+
+00:37:31.400 --> 00:37:32.480
+To również warto wiedzieć.
+
+00:37:32.780 --> 00:37:36.480
+Następnie zbuduj ścieżkę segregacji zgłoszeń przed uruchomieniem, a nie podczas pierwszej awarii.
+
+00:37:36.480 --> 00:37:42.480
+Słabe połączenie ma pięciu potencjalnych właścicieli, sieć, SBC, operatora, punkt końcowy lub środowisko użytkownika, na przykład.
+
+00:37:42.780 --> 00:37:43.960
+Słabe połączenie domowe.
+
+00:37:44.180 --> 00:37:47.760
+Każdy z nich potrzebuje przypisanego zespołu, a każdy zespół musi znać kolejność pytań.
+
+00:37:47.940 --> 00:37:48.840
+Zacznij od zakresu.
+
+00:37:48.940 --> 00:37:51.020
+Czy dotyczy to jednego użytkownika, jednej lokalizacji, czy wszystkich?
+
+00:37:51.220 --> 00:37:53.300
+Jeden użytkownik wskazuje na punkt końcowy lub jego połączenie.
+
+00:37:53.540 --> 00:37:55.320
+Jedna lokalizacja wskazuje na sieć lokalną.
+
+00:37:55.560 --> 00:37:58.300
+Wszyscy z danego zakresu numerów wskazują na operatora lub SBC.
+
+00:37:58.600 --> 00:38:00.540
+Wszyscy wszędzie wskazują na coś centralnego.
+
+00:38:00.840 --> 00:38:01.780
+Następnie kierunek.
+
+00:38:01.780 --> 00:38:04.080
+Czy dźwięk zawodzi w obie strony, czy tylko w jedną?
+
+00:38:04.260 --> 00:38:07.500
+Dźwięk w jedną stronę to prawie zawsze problem z firewolem lub ścieżką przesyłania mediów.
+
+00:38:07.640 --> 00:38:10.720
+Problemy dwukierunkowe ze zrobotyzowanym dźwiękiem to zazwyczaj utrata pakietów lub jitter.
+
+00:38:10.880 --> 00:38:12.940
+Potem czas, stały lub w określonych godzinach.
+
+00:38:13.100 --> 00:38:14.880
+Stały problem oznacza błąd w konfiguracji.
+
+00:38:15.080 --> 00:38:16.780
+Określone godziny oznaczają przeciążenie.
+
+00:38:17.020 --> 00:38:20.720
+Zapisz te trzy pytania na jednej kartce i daj ją każdemu, kto przyjmuje pierwsze zgłoszenie.
+
+00:38:20.960 --> 00:38:25.700
+Serwis desk, który potrafi w dwie minuty przypisać zgłoszenie do odpowiedniej kategorii, oszczędza wszystkim godziny pracy,
+
+00:38:25.700 --> 00:38:30.040
+bo alternatywą jest przerzucanie biletu między czterema zespołami, z których każdy twierdzi, to nie u nas.
+
+00:38:30.240 --> 00:38:32.340
+Wyznacz też jednego opiekuna dla całej ścieżki.
+
+00:38:32.500 --> 00:38:35.780
+Kogoś, kto ma dostęp do wszystkich dashboardów i może ścigać każdego dostawcę.
+
+00:38:35.980 --> 00:38:42.360
+W modelu Direct Routing ma to kluczowe znaczenie, ponieważ kolejny komponent ten, w którym ląduje większość takich zgłoszeń, należy do Ciebie SBC.
+
+00:38:42.620 --> 00:38:45.300
+Projektowanie SBC, czyli do czego naprawdę służy to urządzenie.
+
+00:38:45.540 --> 00:38:48.200
+Ludzie nazywają to pudełkiem, bliżej mu jednak do granicy.
+
+00:38:48.460 --> 00:38:53.560
+Session Border Controller znajduje się na brzegu Twojej sieci głosowej, między operatorem, starymi systemami, a chmurą Microsoftu.
+
+00:38:53.560 --> 00:38:55.280
+Wykonuje cztery zadania jednocześnie.
+
+00:38:55.420 --> 00:38:57.140
+Po pierwsze, translacja sygnalizacji.
+
+00:38:57.320 --> 00:38:59.220
+Twój operator używa SIP w jednym dialekcie.
+
+00:38:59.400 --> 00:39:00.560
+Teams używa go w innym.
+
+00:39:00.740 --> 00:39:02.700
+Twoja stara centrala PBX używa trzeciego.
+
+00:39:02.840 --> 00:39:07.460
+SBC znajduje się po środku i przepisuje nagłówki, formaty numerów oraz kodeki, aby każda strona słyszała to, czego oczekuje.
+
+00:39:07.600 --> 00:39:10.780
+Kiedy ludzie mówią, że trunk po prostu działa, to jest właśnie praca, której nie widzą.
+
+00:39:10.940 --> 00:39:12.340
+Po drugie, obsługa mediów.
+
+00:39:12.460 --> 00:39:13.440
+Kotwiczy ruch audio.
+
+00:39:13.660 --> 00:39:17.280
+W niektórych projektach dokonuje transkodowania między kodekami, co zużywa moc obliczeniową.
+
+00:39:17.480 --> 00:39:18.780
+Po trzecie, bezpieczeństwo.
+
+00:39:18.780 --> 00:39:26.080
+Ukrywa wewnętrzną adresację, odrzuca nieprawidłowy ruch oraz blokuje skanowanie i oszustwa telefoniczne, które dotykają każdą usługę SIP wystawioną na publiczny internet.
+
+00:39:26.220 --> 00:39:28.880
+Po czwarte, współpraca z tym, czego nie chcesz wycofywać.
+
+00:39:29.080 --> 00:39:30.040
+Bramka analogowa.
+
+00:39:30.280 --> 00:39:31.800
+Pozostawiona centrala PBX.
+
+00:39:31.980 --> 00:39:33.440
+Platforma do nagrywania rozmów.
+
+00:39:33.600 --> 00:39:37.560
+Więc kiedy ktoś pyta, czy potrzebujesz SBC, właściwe pytanie brzmi, ile z tych zadań wymaga twój projekt?
+
+00:39:37.760 --> 00:39:39.480
+W przypadku Direct Routing wszystkie cztery.
+
+00:39:39.660 --> 00:39:41.080
+A teraz, które urządzenie wybrać?
+
+00:39:41.200 --> 00:39:45.900
+Microsoft certyfikuje SBC od wybranej listy dostawców, powiązane z konkretnymi modelami i wersjami oprogramowania.
+
+00:39:45.900 --> 00:39:47.980
+Ta lista ma większe znaczenie, niż się wydaje.
+
+00:39:48.220 --> 00:39:52.880
+Certyfikowany model na nieobsługiwanej wersji oprogramowania układowego jest z punktu widzenia wsparcia urządzeniem niecertyfikowanym.
+
+00:39:53.040 --> 00:39:55.720
+Microsoft nie będzie go diagnozował, a dostawca może również odmówić pomocy.
+
+00:39:55.880 --> 00:39:57.260
+A firmware ma tendencję do zmian.
+
+00:39:57.460 --> 00:39:59.900
+Ktoś instaluje aktualizację, żeby naprawić inny błąd.
+
+00:40:00.020 --> 00:40:03.940
+Wersja wypada z certyfikowanej listy i nikt nie zwraca na to uwagi aż do pierwszego poważnego zgłoszenia.
+
+00:40:04.160 --> 00:40:07.340
+Wtedy odpowiedź brzmi, zaktualizuj lub przywróć poprzednią wersję i zadzwoń ponownie.
+
+00:40:07.340 --> 00:40:11.680
+Dlatego zapisz certyfikowaną wersję w dokumentacji budowy systemu i sprawdź ją ponownie przed każdą poprawką.
+
+00:40:11.840 --> 00:40:14.880
+A teraz część, która wstrzymuje więcej projektów niż cokolwiek innego.
+
+00:40:15.100 --> 00:40:16.220
+Nazwy i certyfikaty.
+
+00:40:16.440 --> 00:40:22.500
+Twój SBC potrzebuje w pełni kwalifikowanej nazwy domeny, która musi znajdować się w domenie zweryfikowanej w Twoim dzierżawcy Microsoft 365.
+
+00:40:22.980 --> 00:40:27.380
+Potrzebuje również certyfikatu publicznego wystawionego przez urząd zaufany przez Microsoft obejmującego tę nazwę.
+
+00:40:27.580 --> 00:40:28.760
+Samo podpisany nie zadziała.
+
+00:40:28.980 --> 00:40:30.900
+Prywatny urząd wewnętrzny również nie zadziała.
+
+00:40:31.120 --> 00:40:34.880
+Teams sprawdza certyfikat przy każdym połączeniu i jeśli weryfikacja się nie powiedzie, trunk pozostaje nieaktywny.
+
+00:40:34.880 --> 00:40:36.740
+Zaplanuj nazewnictwo na wczesnym etapie.
+
+00:40:36.940 --> 00:40:40.520
+Zdecyduj, czy użyjesz jednej nazwy na SBC, czy nazwy współdzielonej z wieloznacznikiem.
+
+00:40:40.700 --> 00:40:45.320
+Następnie wpisz datę wygaśnięcia do wspólnego kalendarza z dwoma właścicielami i przypomnieniem z dużym wyprzedzeniem.
+
+00:40:45.560 --> 00:40:49.200
+Większość awarii certyfikatów to nie błędy techniczne, lecz błędy w kalendarzu.
+
+00:40:49.400 --> 00:40:54.960
+Konfigurujesz SBC do komunikacji z serwerami proxy SIP firmy Microsoft, zestawem punktów końcowych w różnych regionach.
+
+00:40:55.120 --> 00:40:57.180
+Teams wysyła połączenia na nazwę Twojego SBC.
+
+00:40:57.400 --> 00:40:59.660
+Twój SBC przesyła połączenia z powrotem do serwerów proxy.
+
+00:40:59.660 --> 00:41:05.140
+Obie strony uruchamiają mechanizm heartbeat wymiany komunikatów SIP options, o której mówiliśmy wcześniej i obie muszą widzieć, że przebiega pomyślnie.
+
+00:41:05.300 --> 00:41:09.660
+W Teams rejestrujesz SBC, tworzysz trasy głosowe i łączysz je z zasadami za pomocą użyć PSTN.
+
+00:41:10.440 --> 00:41:16.780
+W tym łańcuchu SBC, trasa użycie zasada użytkownik, konfiguruje się wiele rzeczy, ale jeśli nic się nie dzieje, to właśnie tam ukrywają się problemy.
+
+00:41:16.960 --> 00:41:19.300
+Jedno brakujące ogniwo i połączenie nie ma gdzie trafić.
+
+00:41:19.500 --> 00:41:21.640
+Na koniec obejście mediów i lokalna optymalizacja mediów.
+
+00:41:21.740 --> 00:41:24.580
+Obie funkcje brzmią jak łatwe wygrane, ale obie mogą przysporzyć problemów.
+
+00:41:24.580 --> 00:41:33.320
+Obejście mediów pozwala dźwiękowi pominąć procesory mediów Microsoftu i płynąć bezpośrednio między klientem a SBC, skracając ścieżkę, co zmniejsza opóźnienia i liczbę przeskoków.
+
+00:41:33.520 --> 00:41:40.680
+Działa to jednak tylko wtedy, gdy klient może bezpośrednio dotrzeć do adresu mediów SBC, więc reguły zapory, certyfikaty i lokalizacja sieci muszą być ze sobą zgodne.
+
+00:41:40.860 --> 00:41:44.620
+Jeśli coś z tego zawiedzie, połączenia będą nieudane w sposób, który wygląda na niezwiązany z przyczyną.
+
+00:41:44.620 --> 00:41:49.920
+Lokalna optymalizacja mediów idzie o krok dalej w lokalizacjach, gdzie SBC znajduje się daleko od brzegów sieci Microsoftu.
+
+00:41:50.080 --> 00:41:57.020
+Zatrzymuje dźwięk wewnątrz regionu, gdy obie strony są lokalne, wysyłając do chmury tylko sygnalizacje, przydatne w dużych projektach wielooddziałowych mylące w małych.
+
+00:41:57.260 --> 00:41:58.480
+Zasada jest więc prosta.
+
+00:41:58.720 --> 00:42:02.340
+Włączaj je tylko wtedy, gdy potrafisz nazwać problem, który rozwiązują, a nie dlatego, że są w menu.
+
+00:42:02.540 --> 00:42:04.960
+A wszystko to zakłada, że jeden SBC działa idealnie.
+
+00:42:05.180 --> 00:42:07.940
+Jeden SBC to pojedynczy punkt awarii czekający na odpowiedni moment.
+
+00:42:08.200 --> 00:42:09.740
+Odporność i topologia SBC.
+
+00:42:09.740 --> 00:42:11.800
+Ilu SBC tak naprawdę potrzebujesz?
+
+00:42:11.800 --> 00:42:14.360
+Zacznij od pierwszej decyzji, gdzie mają się znajdować.
+
+00:42:14.560 --> 00:42:19.220
+Masz dwa wzorce, parę w każdej lokalizacji lub parę w kilku regionalnych węzłach obsługujących wiele lokalizacji.
+
+00:42:19.420 --> 00:42:21.780
+Para w każdej lokalizacji utrzymuje ruch audiolokalnie.
+
+00:42:21.940 --> 00:42:26.900
+Oddział wykonuje połączenia przez urządzenie we własnym budynku, więc ścieżka jest krótka, a jedna awaria nie przerywa połączeń lokalnych.
+
+00:42:27.020 --> 00:42:28.580
+Ale teraz masz mnóstwo urządzeń.
+
+00:42:28.780 --> 00:42:32.080
+Każde wymaga certyfikatu okna serwisowego i kogoś, kto zna jego specyfikę.
+
+00:42:32.280 --> 00:42:36.080
+Regionalne węzły odwracają tę zależność, mniej urządzeń, mniej certyfikatów, mniej łatania.
+
+00:42:36.080 --> 00:42:40.060
+Ale połączenia z małej lokalizacji biegną teraz do węzła i z powrotem, co zwiększa opóźnienia.
+
+00:42:40.280 --> 00:42:43.240
+Dla węzła oddalonego o kilkaset kilometrów prawie tego nie zauważysz.
+
+00:42:43.420 --> 00:42:46.840
+Przy węźle na innym kontynencie użytkownicy i ich rozmówcy to odczują.
+
+00:42:47.080 --> 00:42:53.460
+Pytanie nie brzmi, który model jest lepszy, lecz jak daleko to za daleko dla Twoich lokalizacji, co wykażą pomiary czasu odpowiedzi sieci.
+
+00:42:53.660 --> 00:42:57.520
+Teraz, wewnątrz każdej pary, drugi wybór Active Active lub Active Standby.
+
+00:42:57.720 --> 00:43:01.200
+W trybie Active Standby jedno urządzenie przejmuje ruch, a drugie czeka.
+
+00:43:01.200 --> 00:43:07.320
+Proste do zrozumienia, ale kupujesz urządzenie, które nic nie robi aż do krytycznego momentu i dowiesz się, czy działa dopiero gdy będzie potrzebne.
+
+00:43:07.540 --> 00:43:11.720
+Przetestuj to. Odłącz zasilanie celowo w oknie serwisowym i obserwuj, co się stanie.
+
+00:43:11.980 --> 00:43:15.320
+W trybie Active Active oba urządzenia obsługują połączenia jednocześnie.
+
+00:43:15.600 --> 00:43:20.000
+Wykorzystujesz to, za co zapłaciłeś, a awaria kosztuje Cię połowę wydajności zamiast całej redendencji.
+
+00:43:20.240 --> 00:43:23.760
+Działa to jednak tylko wtedy, gdy każde urządzenie samodzielnie udźwignie pełne obciążenie szczytowe.
+
+00:43:23.760 --> 00:43:27.940
+Jeśli nie, zbudowałeś parę, która przetrwa awarię w spokojny dzień, ale padnie w dzień dużego ruchu.
+
+00:43:27.940 --> 00:43:34.060
+I tu pojawia się element, który zaskakuje ludzi. To nie para SBC decyduje, dokąd trafi połączenie po awarii jednego z nich, lecz Teams.
+
+00:43:34.320 --> 00:43:38.060
+Definiujesz trasy głosowe, a każda lista SBC zawiera je w kolejności priorytetów.
+
+00:43:38.240 --> 00:43:41.500
+Gdy połączenie ma zostać nawiązane, Teams próbuje użyć pierwszego SBC z listy.
+
+00:43:41.720 --> 00:43:45.720
+Jeśli jest wyłączony z powodu braku sygnału kontrolnego lub odrzucenia połączenia, Teams próbuje kolejnego.
+
+00:43:45.920 --> 00:43:47.780
+Dlatego sygnał kontrolny, hardbeat jest tak ważny.
+
+00:43:47.780 --> 00:43:49.880
+Dzięki niemu Teams wie, że urządzenie przestało działać.
+
+00:43:50.000 --> 00:43:52.300
+Zatem projekt Twoich tras to projekt systemu przełączania awaryjnego.
+
+00:43:52.300 --> 00:43:55.720
+Wymień SBC w pożądanej kolejności i sprawdź, czy każda trasa ma drugą opcję.
+
+00:43:55.960 --> 00:44:00.420
+Ważna uwaga, gdy Teams przełącza się na kolejne SBC, trwające połączenie na uszkodzonym urządzeniu zostaje przerwane,
+
+00:44:00.540 --> 00:44:03.540
+dzwoniący musi wybrać ponownie, a nowe połączenie przechodzi przez drugie urządzenie.
+
+00:44:03.720 --> 00:44:06.380
+Przełączanie awaryjne chroni kolejne połączenie, a nie bieżące.
+
+00:44:06.540 --> 00:44:09.020
+Ustaw takie oczekiwania wobec osób zarządzających telefonami.
+
+00:44:09.220 --> 00:44:11.320
+Kolejna sprawa łącza za urządzeniami SBC.
+
+00:44:11.320 --> 00:44:16.880
+Wiele łączy to standard, ale wiele łączy od tego samego operatora, biegnących tym samym światłowodem do tej samej centrali,
+
+00:44:16.880 --> 00:44:18.920
+to jedno łącze z dodatkową papierkową robotą.
+
+00:44:19.100 --> 00:44:23.960
+Prawdziwa dywersyfikacja operatorów oznacza drugiego dostawcę lub przynajmniej inną fizyczną ścieżkę i inny punkt styku.
+
+00:44:24.180 --> 00:44:26.300
+Zastanów się, jak właściwie wygląda awaria operatora.
+
+00:44:26.480 --> 00:44:28.680
+Zwykle nie jest to całkowity brak usług, lecz usterka częściowa.
+
+00:44:28.860 --> 00:44:30.860
+Niektóre połączenia nie działają, podczas gdy inne są sprawne.
+
+00:44:31.040 --> 00:44:32.820
+Rozmowy łączą się, a następnie zrywają po minucie.
+
+00:44:32.980 --> 00:44:34.940
+Identyfikacja dzwoniącego dociera w formie błędnych znaków.
+
+00:44:34.940 --> 00:44:37.820
+Grupa łączy jest aktywna, ale określony zakres numerów zwraca błędy.
+
+00:44:37.980 --> 00:44:42.420
+Routing musi to obsłużyć, co oznacza reguły oparte na kodach błędów, a nie tylko na statusie łącza.
+
+00:44:42.620 --> 00:44:46.340
+Jeśli pierwszy operator odrzuci połączenie SBC, powinien ponowić próbę przez drugiego.
+
+00:44:46.540 --> 00:44:49.200
+W przeciwnym razie pierwszym sygnałem problemów będzie skarga użytkownika.
+
+00:44:49.440 --> 00:44:50.420
+Następnie pojemność.
+
+00:44:50.560 --> 00:44:52.900
+To obszar, w którym projekty są często po cichu niedoszacowane.
+
+00:44:53.160 --> 00:44:56.000
+Zacznij od szczytowej liczby jednoczesnych połączeń, nie od liczby użytkowników.
+
+00:44:56.000 --> 00:45:00.480
+Weź dane z godziny największego ruchu, dodaj wzrost i połączenia przeniesione ze starej centrali PBX.
+
+00:45:00.480 --> 00:45:03.680
+Następnie sprawdź wydajność każdego urządzenia przy założeniu awarii jednego z nich.
+
+00:45:03.800 --> 00:45:04.460
+Kolejny punkt.
+
+00:45:04.800 --> 00:45:05.360
+Transkodowanie.
+
+00:45:05.580 --> 00:45:11.200
+Jeśli operator używa innego kodeka niż Teams, SBC konwertuje każde połączenie, co zużywa moc obliczeniową.
+
+00:45:11.420 --> 00:45:15.520
+Urządzenie obsługujące setki połączeń bez transkodowania może obsłużyć ich znacznie mniej z nim.
+
+00:45:15.700 --> 00:45:19.680
+Poproś dostawcę o dane dla Twojej kombinacji kodeków, a nie główną liczbę z karty katalogowej.
+
+00:45:19.840 --> 00:45:20.700
+I licencjonowanie.
+
+00:45:20.960 --> 00:45:23.940
+Wiele systemów SBC ogranicza liczbę sesji licencją, a nie sprzętem.
+
+00:45:24.140 --> 00:45:27.680
+Urządzenie mogłoby obsłużyć więcej, ale licencja na to nie pozwala i połączenie zostaje odrzucone.
+
+00:45:27.680 --> 00:45:31.660
+Zapisz limit obok szczytowego obciążenia i umieść odnowienie w kalendarzu certyfikatów.
+
+00:45:31.820 --> 00:45:34.780
+Zrób to wszystko, a zyskasz ścieżkę głosową, która przetrwa ciężki dzień.
+
+00:45:34.980 --> 00:45:38.060
+Jednak ścieżka, która przesyła rozmowy, to jeszcze nie gwarancja bezpieczeństwa.
+
+00:45:38.260 --> 00:45:41.940
+Istnieje jeden rodzaj połączeń, gdzie błąd ma konsekwencje prawne – połączenia alarmowe.
+
+00:45:42.100 --> 00:45:44.600
+Połączenia alarmowe warstwa niepodlegająca negocjacjom.
+
+00:45:44.800 --> 00:45:47.800
+Każda inna funkcja w tym projekcie może zawieść i ktoś będzie tylko poirytowany.
+
+00:45:47.980 --> 00:45:49.800
+Ta może zawieść i ktoś może ucierpieć.
+
+00:45:50.000 --> 00:45:51.400
+Zacznij od obowiązków prawnych.
+
+00:45:51.400 --> 00:45:56.140
+Gdy ktoś dzwoni pod numer alarmowy, połączenie musi trafić do właściwego dyspozytora, który musi wiedzieć, gdzie jest dzwoniący.
+
+00:45:56.320 --> 00:45:58.640
+Nie w przybliżeniu dokładnie tam, gdzie ma pojechać karetka.
+
+00:45:58.780 --> 00:46:03.220
+Ta druga część – lokalizacja – jest kluczowa w przepisach, a te różnią się w zależności od kraju.
+
+00:46:03.400 --> 00:46:06.560
+W niektórych miejscach przepisy różnią się w zależności od stanu lub regionu.
+
+00:46:06.740 --> 00:46:09.980
+Niektóre wymagają lokalizacji przypisanej do konkretnego piętra lub pokoju.
+
+00:46:10.200 --> 00:46:13.680
+Niektóre wymagają łączenia z lokalnym centrum dyspozytorskim, a nie krajowym.
+
+00:46:13.920 --> 00:46:17.000
+Niektóre kraje wciąż ustalają zasady dotyczące telefonii w chmurze.
+
+00:46:17.000 --> 00:46:19.100
+Dlatego nie ma jednego uniwersalnego standardu.
+
+00:46:19.240 --> 00:46:22.740
+Istnieje standard dla każdego miejsca prowadzenia działalności i Twój rejestr musi go uwzględniać.
+
+00:46:22.900 --> 00:46:25.180
+Dlaczego Teams utrudnia to bardziej niż system PBX?
+
+00:46:25.340 --> 00:46:27.440
+Ponieważ PBX miał przypisany stały adres.
+
+00:46:27.640 --> 00:46:30.520
+Telefon stacjonarny był podłączony do gniazdka w pokoju, w budynku.
+
+00:46:30.720 --> 00:46:35.120
+Ktoś przypisał ten port do lokalizacji lata temu i każde połączenie z niego niosło tę samą informację.
+
+00:46:35.360 --> 00:46:37.740
+Telefon się nie przemieszczał, więc lokalizacja też nie musiała.
+
+00:46:37.960 --> 00:46:39.200
+Teams zrywa to powiązanie.
+
+00:46:39.440 --> 00:46:42.020
+Numer użytkownika podąża za jego tożsamością, a nie za gniazdkiem.
+
+00:46:42.020 --> 00:46:47.840
+Ta sama osoba może zadzwonić z biurka o 9, z sali spotkań o 11, z biura klienta o 14 i z kuchennego stołu o 18.
+
+00:46:48.100 --> 00:46:51.540
+Ten sam numer, 4 lokalizacje, a dyspozytor otrzymuje tylko te, w którą wierzy system.
+
+00:46:51.700 --> 00:46:53.940
+To jest fundament, wokół którego trzeba budować rozwiązanie.
+
+00:46:54.060 --> 00:46:56.220
+Pytanie nigdy nie brzmiało, jaki jest adres użytkownika?
+
+00:46:56.440 --> 00:46:59.180
+Brzmi ono, gdzie ten użytkownik znajduje się teraz i skąd Teams o tym wie?
+
+00:46:59.340 --> 00:47:01.320
+Teams ma kilka sposobów, aby na to odpowiedzieć.
+
+00:47:01.500 --> 00:47:02.840
+Po pierwsze, adresy alarmowe.
+
+00:47:03.080 --> 00:47:05.940
+Są to zweryfikowane adresy, które tworzysz w panelu administracyjnym Teams.
+
+00:47:06.140 --> 00:47:08.280
+Mogą one zawierać piętro lub pokój, a także ulicę.
+
+00:47:08.280 --> 00:47:12.220
+Przypisujesz taki adres do użytkownika lub numeru, aby podróżował wraz z połączeniem.
+
+00:47:12.360 --> 00:47:14.360
+Po drugie, lokalizacja oparta na sieci.
+
+00:47:14.600 --> 00:47:20.200
+Budujesz mapę swojej sieci używając pod sieci przełączników portów i punktów dostępu Wi-Fi, łącząc każdy z nich z adresem.
+
+00:47:20.420 --> 00:47:25.440
+Gdy klient łączy się z mapowanej pod sieci, Teams rozpoznaje, gdzie ona jest i używa dopasowanego adresu.
+
+00:47:25.620 --> 00:47:30.740
+Nieważne, czy i to laptop, ktoś podłącza się w innym budynku, a lokalizacja zmienia się wraz z nim automatycznie.
+
+00:47:30.900 --> 00:47:33.300
+Po trzecie, to, co użytkownik przekazuje klientowi.
+
+00:47:33.300 --> 00:47:37.800
+Jeśli klient nie znajdzie dopasowania, użytkownik może zostać poproszony o potwierdzenie lub wpisanie, gdzie się znajduje.
+
+00:47:37.920 --> 00:47:41.840
+To najsłabsza opcja, ponieważ zależy od tego, czy człowiek zachowa się właściwie w trudnym momencie.
+
+00:47:42.140 --> 00:47:44.820
+Zatem hierarchia zaufania biegnie od sieci aż po jednostkę.
+
+00:47:45.020 --> 00:47:48.120
+Cały projekt zależy od tego, jak kompletna jest Twoja mapa sieci.
+
+00:47:48.300 --> 00:47:51.420
+Podsieć, której nikt nie zmapował, to lokalizacja, o której nikt nie wie.
+
+00:47:51.660 --> 00:47:54.580
+Sieć Wi-Fi dla gości, nowy oddział, pula adresów VPN.
+
+00:47:54.900 --> 00:48:01.660
+Każde z nich to miejsce, w którym połączenie alarmowe wraca do domyślnego adresu, który może być błędny, niebrakujący, lecz błędny i przekazany z pełną pewnością.
+
+00:48:01.660 --> 00:48:04.520
+Teraz część, która zmienia się w zależności od modelu łączności.
+
+00:48:04.700 --> 00:48:06.660
+To samo połączenie może przebyć bardzo różne drogi.
+
+00:48:06.880 --> 00:48:09.080
+W przypadku planów taryfowych Microsoft jest operatorem.
+
+00:48:09.260 --> 00:48:13.700
+Microsoft zajmuje się kierowaniem do odpowiedniego centrum dyspozytorskiego w obsługiwanych krajach oraz obsługą przekazania lokalizacji.
+
+00:48:13.840 --> 00:48:16.420
+Ty konfigurujesz adresy, a Microsoft realizuje połączenie.
+
+00:48:16.640 --> 00:48:21.900
+W modelu Operator Connect to operator wykonuje tę pracę, co oznacza, że jakość obsługi alarmowej zależy od tego, co zbudował dany operator.
+
+00:48:22.120 --> 00:48:25.580
+Niektóre przekazują pełne dane o lokalizacji do operatora, inne przekazują ich mniej.
+
+00:48:25.580 --> 00:48:30.680
+Poproś ich więc, aby pokazali, jak połączenie od Twojego najemcy trafia do centrum powiadamiania i jakie informacje do niego docierają.
+
+00:48:30.840 --> 00:48:32.160
+Uzyskaj tę odpowiedź na piśmie.
+
+00:48:32.340 --> 00:48:34.440
+Przy bezpośrednim routingu to Ty za to odpowiadasz.
+
+00:48:34.600 --> 00:48:40.120
+Twój SBC i Twoje łącza przenoszą połączenie, co oznacza, że odpowiadasz również za routing do właściwych służb ratunkowych,
+
+00:48:40.320 --> 00:48:43.500
+format danych o lokalizacji oraz zdolność operatora do ich przesłania.
+
+00:48:43.780 --> 00:48:49.940
+Wiele projektów bezpośredniego routingu dodaje usługę informacji o lokalizacji lub dostawce routingu alarmowego, aby właściwie wykonać tę część.
+
+00:48:49.940 --> 00:48:53.420
+To kolejna rzecz do zakupu i kolejna, która musi być stale aktualizowana.
+
+00:48:53.680 --> 00:48:54.700
+Zauważ ten schemat.
+
+00:48:54.960 --> 00:48:59.140
+Każdy model zapewnia działające połączenie na numer alarmowy już pierwszego dnia.
+
+00:48:59.580 --> 00:49:02.800
+Różnica tkwi w tym, co widzi operator, gdy połączenie dotrze na miejsce.
+
+00:49:03.060 --> 00:49:06.940
+To właśnie odróżnia sprawdzony projekt systemu alarmowego od takiego, który został tylko założony.
+
+00:49:07.100 --> 00:49:08.880
+A ramy prawne określają jedynie cel.
+
+00:49:09.100 --> 00:49:11.680
+Liczy się to, co skonfigurujesz i jak udowodnisz, że to działa.
+
+00:49:11.940 --> 00:49:13.960
+Projektowanie i testowanie połączeń alarmowych.
+
+00:49:14.240 --> 00:49:15.580
+Zacznij od polityki alarmowej.
+
+00:49:15.580 --> 00:49:18.980
+Teams oferuje dwie polityki, które mają tutaj znaczenie i pełnią różne funkcje.
+
+00:49:18.980 --> 00:49:23.840
+Polityka połączeń decyduje o tym, co dzieje się, gdy ktoś wybierze numer alarmowy, kto zostanie powiadomiony i w jaki sposób.
+
+00:49:24.100 --> 00:49:30.340
+Możesz powiadomić ochronę, wybraną grupę lub listę dystrybucyjną i wybrać, czy te osoby otrzymają tylko wiadomość, czy będą mogły podsłuchiwać.
+
+00:49:30.560 --> 00:49:35.840
+Jest to przydatne na kampusie, gdzie najszybszą pomocą jest często ochroniarz na korytarzu, a nie załoga na drodze.
+
+00:49:36.040 --> 00:49:43.200
+Polityka routingu decyduje, dokąd trafia połączenie, które numery są alarmowe, która trasa je przenosi i który SBC lub operator je obsługuje.
+
+00:49:43.400 --> 00:49:46.460
+Oto zasada warta powtórzenia każdemu inżynierowi w projekcie.
+
+00:49:46.460 --> 00:49:49.520
+Trasy alarmowe mają własny wpis przed wszystkimi innymi.
+
+00:49:49.760 --> 00:49:52.580
+Nigdy nie dzielą trasy z ogólną regułą, która mogłaby je przechwycić.
+
+00:49:52.760 --> 00:49:54.560
+Następnie mamy lokalizację dyspozytorską.
+
+00:49:54.780 --> 00:49:57.180
+Oznacza to lokalizację, według której ratownik może podjąć działanie.
+
+00:49:57.400 --> 00:49:59.420
+Sam adres ulicy to za mało w wysokim budynku.
+
+00:49:59.600 --> 00:50:02.540
+Połączenie musi wskazywać piętro, a najlepiej także skrzydło budynku.
+
+00:50:02.780 --> 00:50:06.800
+Stwórz więc adresy na tym poziomie i traktuj brak piętra jako błąd, a nie szczegół.
+
+00:50:06.800 --> 00:50:14.660
+Teraz osoby, których nie ma w twoich budynkach, pracownicy zdalni, użytkownik domowy dzwoni z kuchni, a mapa sieci nic o tej kuchni nie wie.
+
+00:50:14.860 --> 00:50:17.800
+Więc klient albo wraca do przypisanego adresu, albo pyta użytkownika.
+
+00:50:18.540 --> 00:50:21.020
+I w tym miejscu polityka musi być wobec nich uczciwa.
+
+00:50:21.020 --> 00:50:24.840
+Poinformuj ich wprost, że lokalizacja przesyłana przez zespół to ta, którą potwierdzili.
+
+00:50:25.040 --> 00:50:27.060
+Jeśli się przeprowadzili, muszą ją zaktualizować.
+
+00:50:27.260 --> 00:50:29.200
+Jeśli podróżują, obowiązuje ta sama zasada.
+
+00:50:29.380 --> 00:50:36.840
+Umieść to w wiadomości powitalnej i ponownie w krótkim wyskakującym okienku, które faktycznie przeczytają, ponieważ pracownik, który podał adres przy zatrudnieniu, a potem się przeprowadził, ma numer wskazujący na niewłaściwe miasto.
+
+00:50:37.060 --> 00:50:38.720
+Niektóre organizacje idą o krok dalej.
+
+00:50:38.960 --> 00:50:42.200
+Ograniczają możliwość dzwonienia użytkownikom, którzy nie potwierdzili swojej lokalizacji.
+
+00:50:42.200 --> 00:50:45.140
+To słuszny, choć poważny wybór, więc należy go podjąć świadomie.
+
+00:50:45.300 --> 00:50:46.460
+Kolejny krok to testy.
+
+00:50:46.600 --> 00:50:49.020
+I to właśnie tutaj zespoły popełniają cichy, poważny błąd.
+
+00:50:49.120 --> 00:50:51.720
+Nie można testować połączeń alarmowych, wybierając numer alarmowy.
+
+00:50:51.900 --> 00:50:56.340
+Prawdziwe połączenie z centrum dyspozytorskim angażuje prawdziwego ratownika, a w wielu miejscach jest to niezgodne z prawem.
+
+00:50:56.540 --> 00:50:59.520
+Nawet rozłączenie się może wywołać wysłanie służb, więc nie improwizuj.
+
+00:50:59.740 --> 00:51:01.420
+Zamiast tego skorzystaj z usług dostawcy.
+
+00:51:01.640 --> 00:51:04.800
+Większość operatorów i usług rutingu alarmowego oferuje usankcjonowany sposób testowania.
+
+00:51:04.800 --> 00:51:07.480
+Niektórzy dają numer testowy, który naśladuje ścieżkę połączenia.
+
+00:51:07.480 --> 00:51:11.140
+Inni ustalają okno czasowe z centrum dyspozytorskim, aby spodziewali się Twojego telefonu.
+
+00:51:11.260 --> 00:51:14.680
+Poproś o to z wyprzedzeniem, ponieważ czas realizacji często wynosi tydzień lub więcej.
+
+00:51:14.980 --> 00:51:20.860
+Następnie przetestuj z każdego rodzaju miejsca przypisanego biurka, sali spotkań, sieci gościnnej, sesji VPN, adresu domowego.
+
+00:51:21.120 --> 00:51:25.680
+Dla każdego z nich sprawdź rekord zwrócony przez dostawcę, ponieważ dowodem nie jest fakt, że połączenie zostało nawiązane.
+
+00:51:25.880 --> 00:51:28.300
+Dowodem jest to, że wraz z nim dotarł właściwy adres.
+
+00:51:28.480 --> 00:51:32.080
+Ponownie wykonaj te testy po każdej zmianie w mapie sieci, SBC lub u operatora.
+
+00:51:32.080 --> 00:51:38.320
+Projekt systemu alarmowego, który przeszedł testy w marcu, nie mówi nic o czerwcu, a teraz ścieżka, której nikt nie chce pisać, plan działania w razie awarii.
+
+00:51:38.420 --> 00:51:39.980
+Co się dzieje, gdy SBC nie działa?
+
+00:51:40.160 --> 00:51:43.920
+Czy trasa przełącza się na drugi system, na plan awaryjny operatora, czy na nic?
+
+00:51:44.080 --> 00:51:45.580
+Co się dzieje, gdy zawodzi operator?
+
+00:51:45.860 --> 00:51:47.380
+Kto się o tym dowiaduje i jak szybko?
+
+00:51:47.560 --> 00:51:51.740
+Co się dzieje, gdy lokalizacja użytkownika jest błędna, ponieważ mapa jest nieaktualna lub osoba jej nie zaktualizowała?
+
+00:51:51.880 --> 00:51:55.160
+Kto to poprawia i skąd ktokolwiek ma wiedzieć, że była błędna, zanim nadejdzie krytyczny dzień?
+
+00:51:55.160 --> 00:51:58.560
+Zapisz każdą odpowiedź, wskazując osobę odpowiedzialną i sposób powiadamiania jej.
+
+00:51:58.720 --> 00:52:02.580
+Następnie dodaj do planu jeszcze jedną rzecz, proste instrukcje awaryjne dla użytkowników.
+
+00:52:02.740 --> 00:52:06.180
+Jeśli Teams nie może nawiązać połączenia, użyj telefonu komórkowego o to numer.
+
+00:52:06.420 --> 00:52:09.800
+Ludzie zapominają, że telefon w kieszeni nadal działa, gdy wszystko inne zawodzi.
+
+00:52:09.960 --> 00:52:14.600
+To dobrze zaprojektowany system alarmowy, zmapowany, przetestowany za zgodą i przygotowany na najgorszy scenariusz,
+
+00:52:14.720 --> 00:52:17.500
+co sprowadza nas do urządzeń, które ludzie trzymają w dłoniach każdego dnia.
+
+00:52:17.680 --> 00:52:20.320
+Urządzenia, telefony stacjonarne, zestawy słuchawkowe i sale.
+
+00:52:20.320 --> 00:52:21.840
+Zacznij od prostego pytania.
+
+00:52:22.000 --> 00:52:24.380
+Co ludzie będą faktycznie trzymać w rękach w poniedziałek rano?
+
+00:52:24.520 --> 00:52:29.260
+Urządzenia Teams dzielą się na cztery grupy, telefony biurkowe, zestawy słuchawkowe, zestawy głośnomówiące i systemy salowe.
+
+00:52:29.440 --> 00:52:32.080
+Każda z nich ma certyfikowaną listę i ta lista ma znaczenie.
+
+00:52:32.400 --> 00:52:37.800
+Certyfikowane urządzenie zostało przetestowane z Teams, loguje się kodem lub dotknięciem i jest zarządzane z centrum administracyjnego.
+
+00:52:38.100 --> 00:52:42.300
+Niecertyfikowane urządzenie może dzwonić, ale sprawiać problemy przy zawieszaniu, przekazywaniu połączeń lub poczcie głosowej.
+
+00:52:42.300 --> 00:52:45.220
+Kupuj więc produkty z listy i sprawdzaj numer modelu, a nie tylko markę.
+
+00:52:45.220 --> 00:52:48.140
+Zacznijmy od telefonów stacjonarnych, bo to tam pojawiają się największe emocje.
+
+00:52:48.300 --> 00:52:50.380
+Ktoś używał tego samego aparatu przez 12 lat.
+
+00:52:50.580 --> 00:52:52.460
+Zna położenie przycisku przekazywania bez patrzenia.
+
+00:52:52.740 --> 00:52:57.740
+Wie, co oznacza dana kontrolka, a potem dajesz mu nowe urządzenie z ekranem dotykowym i innym sposobem parkowania połączeń.
+
+00:52:57.920 --> 00:53:00.480
+Nic nie jest zepsute, ale pamięć mięśniowa przestaje działać.
+
+00:53:00.640 --> 00:53:02.940
+Dla tej osoby cały projekt stał się sprawą osobistą.
+
+00:53:03.120 --> 00:53:05.680
+Traktuj więc wymianę aparatu jak zmianę, a nie tylko podmianę sprzętu.
+
+00:53:05.680 --> 00:53:08.040
+Daj im nowe urządzenie do ręki już na etapie pilotażu.
+
+00:53:08.040 --> 00:53:12.020
+Przygotuj jednostronicową kartę z trzema czynnościami, które wykonują cały dzień odbieranie, przekazywanie i zawieszanie.
+
+00:53:12.200 --> 00:53:13.660
+Nie tłumacz działania każdego przycisku.
+
+00:53:13.860 --> 00:53:16.020
+Skup się na tym, czego faktycznie używają, a resztę zostaw na później.
+
+00:53:16.280 --> 00:53:18.360
+Bądź szczery w kwestii tego, kto w ogóle potrzebuje telefonu stacjonarnego.
+
+00:53:18.600 --> 00:53:19.840
+Wielu ludziom nie jest on potrzebny.
+
+00:53:20.060 --> 00:53:22.440
+Zestaw słuchawkowy i laptop wystarczą, a kosztują mniej.
+
+00:53:22.600 --> 00:53:27.880
+Ale niektóre stanowiska wymagają słuchawki, recepcja, magazyn czy praca w miejscu, gdzie laptop nie zawsze jest otwarty.
+
+00:53:28.040 --> 00:53:29.260
+Przeanalizuj rejestry połączeń.
+
+00:53:29.380 --> 00:53:32.600
+Sprawdź, kto naprawdę odbiera telefony cały dzień i dopasuj sprzęt do tej grupy.
+
+00:53:32.600 --> 00:53:39.960
+Zestawy słuchawkowe są ważniejsze niż zakłada większość planów, bo jakość dźwięku, po której użytkownicy oceniają cały projekt, zależy od mikrofonu tak samo jak od sieci.
+
+00:53:40.120 --> 00:53:47.180
+Tani zestaw ze słabym mikrofonem sprawi, że idealne połączenie będzie brzmieć kiepsko, a wbudowany mikrofon laptopa w otwartym biurze to gotowy przepis na skargi.
+
+00:53:47.380 --> 00:53:51.660
+Wybierz więc kilka certyfikowanych zestawów przewodowych i bezprzewodowych i pozwól ludziom wybrać coś z tej krótkiej listy.
+
+00:53:51.840 --> 00:53:54.960
+Zbyt wiele modeli sprawi, że dział wsparcia technicznego nie będzie w stanie obsłużyć żadnego z nich.
+
+00:53:55.140 --> 00:53:59.680
+Teraz przestrzenie współdzielone to urządzenia, za które nikt nie odpowiada i które zawodzą po cichu.
+
+00:53:59.680 --> 00:54:03.460
+Telefon w miejscu ogólnodostępnym znajduje się na korytarzu, w pokoju socjalnym lub laboratorium.
+
+00:54:03.680 --> 00:54:08.940
+Nikt się do niego nie loguje. Ma własny numer i własne zasady, zazwyczaj z surowymi limitami połączeń wychodzących.
+
+00:54:09.160 --> 00:54:11.240
+Stanowisko recepcyjne to jeszcze inna sprawa.
+
+00:54:11.600 --> 00:54:15.700
+Recepcjonista musi widzieć, kto dzwoni, obsługiwać kilka połączeń naraz i szybko je przekazywać.
+
+00:54:15.860 --> 00:54:20.660
+W Teams często oznacza to połączenie delegowania, kolejek połączeń i aparatu z panelem przycisków zajętości.
+
+00:54:20.900 --> 00:54:23.140
+Buduj taką konfigurację z recepcjonistą w pokoju.
+
+00:54:23.380 --> 00:54:25.040
+W 10 minut znajdą wszystkie braki.
+
+00:54:25.040 --> 00:54:27.360
+Wzorce współdzielonych linii pojawiają się również tutaj.
+
+00:54:27.360 --> 00:54:30.440
+W starym świecie trzy osoby odbierały tę samą linię na trzech biurkach.
+
+00:54:30.600 --> 00:54:33.340
+Teams robi to inaczej, a sposób wyjaśnimy w sekcji funkcji.
+
+00:54:33.540 --> 00:54:35.600
+Jeśli chodzi o urządzenia, sprawa jest prostsza.
+
+00:54:35.800 --> 00:54:40.240
+Zdecyduj wcześniej, które słuchawki są osobiste, a które współdzielone, ponieważ model logowania jest dla nich inny.
+
+00:54:40.440 --> 00:54:42.200
+Sale konferencyjne to osobna kategoria.
+
+00:54:42.480 --> 00:54:45.520
+Systemy pokojowe z ekranem, kamerą i głośnikiem są stworzone do spotkań.
+
+00:54:45.720 --> 00:54:49.260
+Mogą wykonywać połączenia, ale większość zespołów nie chce, aby ludzie dzwonili ze stołu konferencyjnego.
+
+00:54:49.260 --> 00:54:53.620
+Dlatego zdecyduj, czy urządzenia pokojowe otrzymają licencję telefoniczną, a jeśli tak, to na jakie połączenia mogą pozwalać.
+
+00:54:53.720 --> 00:54:56.560
+Teraz część, która decyduje, czy w ogóle możesz to uruchomić zarządzanie.
+
+00:54:56.740 --> 00:54:59.300
+Każde urządzenie powinno być widoczne w centrum administracyjnym Teams.
+
+00:54:59.540 --> 00:55:02.620
+Widzisz model, oprogramowanie układowe, stan logowania i czy urządzenie działa poprawnie.
+
+00:55:02.920 --> 00:55:04.380
+Oprogramowanie układowe wymaga planu.
+
+00:55:04.540 --> 00:55:08.120
+Aktualizacje pojawiają się zgodnie z harmonogramem producenta, a zła aktualizacja może unieruchomić całe piętro.
+
+00:55:08.280 --> 00:55:12.800
+Więc najpierw zaktualizuj małą grupę, poczekaj kilka dni, a potem wdrażaj szerzej, tak samo jak w przypadku każdego innego oprogramowania.
+
+00:55:12.800 --> 00:55:14.780
+Inicjowanie obsługi również wymaga planu.
+
+00:55:14.940 --> 00:55:17.380
+Niektóre urządzenia loguje się ręcznie za pomocą kodu na ekranie.
+
+00:55:17.500 --> 00:55:20.040
+To w porządku przy 10 telefonach, ale uciążliwe przy 600.
+
+00:55:20.340 --> 00:55:24.260
+Wielu dostawców obsługuje konfigurację Zero Touch, gdzie urządzenie znajduje dzierżawce po uruchomieniu.
+
+00:55:24.440 --> 00:55:27.800
+Zapytaj o to przed złożeniem zamówienia, co dotyczy urządzeń stworzonych dla Teams.
+
+00:55:27.800 --> 00:55:33.060
+Ale wiele z tego, co jest podłączone do systemu telefonicznego, powstało na długo przed nim i nie obsługuje tych standardów.
+
+00:55:33.200 --> 00:55:35.760
+Urządzenia analogowe, starszego typu i specjalne.
+
+00:55:35.940 --> 00:55:40.580
+Każdy budynek ma kilka telefonów, o których nikt nie wspomina na starcie projektu Fax w dziale finansów,
+
+00:55:40.580 --> 00:55:44.700
+panel domofonowy dzwoniący na biurko, telefon w windzie wybierający numer w razie awarii,
+
+00:55:44.800 --> 00:55:49.120
+dialer alarmowy wzywający firmę monitorującą w razie wykrycia dymu czy nagłośnienie w magazynie.
+
+00:55:49.340 --> 00:55:50.700
+Żadne z nich nie jest osobą.
+
+00:55:50.920 --> 00:55:57.580
+Żadne z nich nie ma licencji Teams i wszystkie zostały podłączone do starej centrali PBX na portach analogowych lata przed dołączeniem obecnego zespołu.
+
+00:55:57.580 --> 00:56:00.720
+Nie obchodzi ich Twoja migracja. Po prostu przestają działać.
+
+00:56:00.860 --> 00:56:02.480
+Jakie są więc obsługiwane elementy?
+
+00:56:02.620 --> 00:56:09.540
+Pierwszym jest analogowy adapter telefoniczny, czyli ata małe pudełko, które znajduje się między urządzeniem analogowym a siecią i po drugiej stronie porozumiewa się przez SIP.
+
+00:56:09.540 --> 00:56:16.620
+Teams obsługuje niektóre certyfikowane adaptery ATA, a w takiej konfiguracji urządzenie rejestruje się jako przedłużenie analogowe powiązane z kątem Teams.
+
+00:56:16.800 --> 00:56:20.760
+To obejmuje wiele prostych przypadków, podstawową słuchawkę w magazynie czy telefon w laboratorium.
+
+00:56:21.040 --> 00:56:24.060
+Drugim jest bramka analogowa, która jest stworzona do obsługi wielu połączeń.
+
+00:56:24.060 --> 00:56:28.400
+Zamiast jednego portu dostajesz ich dziesiątki, a urządzenie łączy się z SBC lub znajduje się za nim.
+
+00:56:28.540 --> 00:56:32.800
+To typowe rozwiązanie, gdy masz 40 linii analogowych w budynku i wolisz nie kupować 40 adapterów.
+
+00:56:32.960 --> 00:56:34.740
+Ale jest pewne, ale i to całkiem spore.
+
+00:56:34.920 --> 00:56:36.680
+Analog to nie jest jedna, konkretna rzecz.
+
+00:56:36.680 --> 00:56:39.860
+Fax wymaga czystego, stabilnego łącza i określonego protokołu.
+
+00:56:40.020 --> 00:56:43.860
+Telefon w windzie oczekuje konkretnego sygnału i określonego zachowania po rozłączeniu.
+
+00:56:44.120 --> 00:56:50.000
+Wybierak alarmowy wysyła sygnały danych, które mogą zostać zniekształcone przez kodek lub przeskok sieciowy działający poprawnie w przypadku mowy.
+
+00:56:50.000 --> 00:56:52.720
+Głos przetrwa kompresję, sygnały danych często nie.
+
+00:56:52.960 --> 00:56:54.620
+Dlatego fax to klasyczna pułapka.
+
+00:56:54.880 --> 00:57:01.180
+Ludzie zakładają, że zadziała na nowej ścieżce, bo połączenie zostaje nawiązane, a potem strony docierają zniekształcone, wysłane częściowo lub wcale.
+
+00:57:01.440 --> 00:57:07.760
+Jeśli musisz zachować fax, przetestuj go na prawdziwym urządzeniu, na właściwej trasie i z prawdziwym dokumentem, a potem oceń, czy jest to warte wysiłku.
+
+00:57:07.980 --> 00:57:12.680
+Wiele zespołów odkrywa, że może przejść na bezpieczną usługę e-mailową i całkowicie zrezygnować z urządzenia.
+
+00:57:12.860 --> 00:57:14.600
+Urządzenia bezpieczeństwa to co innego.
+
+00:57:14.820 --> 00:57:21.300
+Telefon w windzie, dialer alarmu przeciwpożarowego, czy punkt pomocy mają swoje zasady i często certyfikat potwierdzający, że system został przetestowany i zatwierdzony.
+
+00:57:21.500 --> 00:57:26.380
+Zmień ścieżkę, a certyfikat może przestać obowiązywać, więc nie ruszaj ich według własnego harmonogramu.
+
+00:57:26.560 --> 00:57:33.480
+Zaangażuj zespół techniczny, instalatora i osobę odpowiedzialną za zgodność, a następnie wspólnie uzgodnij plan, co prowadzi do decyzji, przed którą broni się wiele zespołów.
+
+00:57:33.640 --> 00:57:35.800
+Niektóre urządzenia powinny zostać tam, gdzie są.
+
+00:57:35.800 --> 00:57:40.400
+Jeśli kilka linii analogowych obsługuje alarmy i domofony, nie musisz przepychać ich na siłę przez Teams.
+
+00:57:40.400 --> 00:57:44.220
+Możesz zachować małą centralę PBX lub samodzielną bramkę tylko dla nich.
+
+00:57:44.420 --> 00:57:49.620
+Łączy się ona z operatorem przez własne linie lub z Twoim SBC przez trunk SIP i działa cicho w koncie.
+
+00:57:49.880 --> 00:57:55.200
+Może mniej elegancko, owszem, ale taniej niż przebudowywanie 20 urządzeń i o wiele bezpieczniej niż zgadywanie.
+
+00:57:55.360 --> 00:57:57.340
+To jest współistnienie i wymaga planu.
+
+00:57:57.480 --> 00:58:01.760
+Które numery zostają, które urządzenie je obsługuje, kto się tym zajmuje i kiedy będzie to weryfikowane.
+
+00:58:01.760 --> 00:58:08.800
+W przeciwnym razie tymczasowa pozostałość stanie się trwałym, niczyim systemem, a za 5 lat ktoś znajdzie go buczącego w szafie, co prowadzi do głównej zasady.
+
+00:58:08.800 --> 00:58:11.000
+Wycofywanie z eksploatacji wymaga dyscypliny.
+
+00:58:11.200 --> 00:58:14.480
+Każde urządzenie w Twoim rejestrze musi mieć przypisane trzy rzeczy, zanim cokolwiek wyłączysz.
+
+00:58:14.760 --> 00:58:16.500
+Właściciela, ścieżkę zastępczą i datę.
+
+00:58:16.680 --> 00:58:19.600
+Właściciel to osoba lub zespół, który zauważy, jeśli urządzenie przestanie działać.
+
+00:58:19.760 --> 00:58:21.860
+Ścieżka zastępcza określa, co przejmie obsługę.
+
+00:58:22.040 --> 00:58:27.380
+Nowy adapter, a ta port bramki, inna technologia lub świadoma decyzja o wycofaniu, a data to termin przeniesienia.
+
+00:58:27.380 --> 00:58:29.200
+Brak właściciela, brak wyłączenia.
+
+00:58:29.420 --> 00:58:32.080
+Jeśli nikt nie zgłasza linii, sprawdź dlaczego, zanim ją odetniesz.
+
+00:58:32.260 --> 00:58:34.180
+Czasami odpowiedź brzmi, nikt jej nie potrzebuje.
+
+00:58:34.360 --> 00:58:36.580
+Czasami to linia, od której zależy cały budynek.
+
+00:58:36.720 --> 00:58:41.800
+To są te nietypowe urządzenia obsługiwane celowo, co utrwala nawyki, z których ludzie korzystają bez zastanowienia,
+
+00:58:41.900 --> 00:58:43.700
+dopóki pewnego dnia przycisk nie znika.
+
+00:58:43.920 --> 00:58:46.920
+Funkcje połączeń, mapowanie zachowania centrali PBX na Teams.
+
+00:58:47.180 --> 00:58:49.520
+Nikt nigdy nie składał wniosku o parkowanie połączeń.
+
+00:58:49.520 --> 00:58:50.620
+Po prostu istniało.
+
+00:58:50.820 --> 00:58:55.180
+Ktoś użył tego w 2014 roku, pokazał koledze i teraz połowa magazynu jest od tego zależna.
+
+00:58:55.360 --> 00:58:58.620
+Tym właśnie są funkcje w centrali PBX, nawykami z przypisanym przyciskiem.
+
+00:58:58.620 --> 00:59:02.940
+Zadaniem nie jest więc lista kontrolna funkcji, lecz pytanie przy każdym nawyku, co robi w zamian Teams.
+
+00:59:03.160 --> 00:59:05.420
+Zacznij od wejścia, menu i grup wywoławczych.
+
+00:59:05.600 --> 00:59:09.740
+W starym systemie dzwoniący wybierał numer główny, słyszał, naciśnij 1, aby połączyć się ze sprzedażą,
+
+00:59:09.820 --> 00:59:11.960
+a grupa wywoławcza dzwoniła na listę telefonów po kolei.
+
+00:59:12.120 --> 00:59:13.680
+W Teams zastępują to dwie rzeczy.
+
+00:59:14.120 --> 00:59:16.620
+Autoattendant obsługuje menu, powitanie i godziny pracy.
+
+00:59:16.620 --> 00:59:19.940
+Kolejka połączeń obsługuje oczekiwanie i decyduje, kto odbiera i w jaki sposób.
+
+00:59:20.240 --> 00:59:22.800
+Autoattendant to miejsce, do którego trafia twój stary tryb nocny.
+
+00:59:23.000 --> 00:59:27.080
+Godziny otwarcia, zamknięcia, harmonogramy świąt, każde z własnym powitaniem i własną trasą.
+
+00:59:27.320 --> 00:59:31.400
+Buduj te harmonogramy w oparciu o to, co faktycznie robiła centrala PBX, a nie o to, co ktoś pamięta.
+
+00:59:31.540 --> 00:59:32.560
+Pobierz konfigurację.
+
+00:59:32.800 --> 00:59:34.820
+Ludzie zapominają o zasadzie piątkowego popołudnia.
+
+00:59:35.020 --> 00:59:38.400
+Kolejka połączeń zastępuje grupę wywoławczą i ma opcje, których stary system nie miał.
+
+00:59:38.620 --> 00:59:41.780
+Dzwoń do wszystkich naraz, dzwoń kolejno lub dzwoń do tego, kto był najdłużej bezczynny.
+
+00:59:41.780 --> 00:59:44.720
+Ustaw limit czasu i zdecyduj, dokąd trafi połączenie, gdy nikt nie odpowie.
+
+00:59:44.860 --> 00:59:46.880
+Poczta głosowa, kolejna kolejka, telefon komórkowy.
+
+00:59:47.000 --> 00:59:49.460
+To ostatnie bywa pomijane, a jest tym, co dzwoniący zauważają.
+
+00:59:49.620 --> 00:59:50.360
+Ale chwileczkę.
+
+00:59:50.540 --> 00:59:54.240
+Kolejka połączeń jest stworzona dla małych zespołów dzielących numer, a nie dla centrum obsługi klienta.
+
+00:59:54.420 --> 00:59:55.940
+Wkrótce zajmiemy się tą różnicą.
+
+00:59:56.140 --> 00:59:59.080
+Teraz wzorzec, który ma każde biuro kierownicze, szef i asystent.
+
+00:59:59.220 --> 01:00:05.980
+W centrali PBX linia szefa dzwoniła również na telefonie asystenta, który mógł ją odebrać, przesiać połączenie lub zadzwonić w imieniu szefa.
+
+01:00:05.980 --> 01:00:07.560
+W Teams jest to delegowanie.
+
+01:00:07.560 --> 01:00:12.940
+Szef wskazuje asystenta, asystent otrzymuje uprawnienia do odbierania i wykonywania połączeń za niego, a telefony dzwonią u obu osób.
+
+01:00:13.120 --> 01:00:16.160
+Dodaj jednoczesne dzwonienie na telefon komórkowy i masz większość dawnych funkcji.
+
+01:00:16.380 --> 01:00:19.080
+Współdzielone linie, shared line, epirensys, to bliski kuzyn tego rozwiązania.
+
+01:00:19.280 --> 01:00:22.800
+Linia recepcyjna, która pojawia się na trzech biurkach lub linia zespołowa, którą każdy może odebrać.
+
+01:00:22.900 --> 01:00:27.340
+Teams obsługuje współdzieloną linię dla małej grupy, a delegat może odebrać ją ze swojego urządzenia.
+
+01:00:27.340 --> 01:00:32.700
+Działa, ale to nie to samo, co fizyczny przycisk linii z lampką, a użytkownicy przyzwyczajeni do lampki dadzą temu głośno wyraz.
+
+01:00:32.920 --> 01:00:34.480
+Następnie te mniej oczywiste funkcje.
+
+01:00:34.680 --> 01:00:37.740
+Poczta głosowa trafia do chmury i przychodzi w formie transkrypcji w wiadomości e-mail.
+
+01:00:37.960 --> 01:00:40.040
+Większości osób się to podoba, gdy już to zauważą.
+
+01:00:40.140 --> 01:00:43.720
+Ale stare powitanie, stary kod PIN, stare wiadomości, nic z tego nie przeniesie się samo.
+
+01:00:43.980 --> 01:00:47.760
+Zdecyduj, co migrujesz i poinformuj ludzi, zanim zapytają, gdzie podziały się ich wiadomości.
+
+01:00:47.980 --> 01:00:52.260
+Muzyka na wstrzymaniu jest konfigurowalna i stanowi dobry przykład drobiazgu, który wywołuje wielkie zamieszanie.
+
+01:00:57.340 --> 01:00:59.720
+To jest rozmowę, którą każdy współpracownik może odebrać za pomocą kodu.
+
+01:00:59.900 --> 01:01:00.480
+Teams to ma.
+
+01:01:00.660 --> 01:01:05.100
+Kod, zakres i metoda odbioru różnią się od centrali PBX, więc w magazynie trzeba powiesić nową instrukcję.
+
+01:01:05.300 --> 01:01:08.960
+Grupowe odbieranie połączeń to nawyk odbierania dzwoniącego telefonu kolegi z własnego aparatu.
+
+01:01:09.100 --> 01:01:13.440
+Teams posiada grupy wywoławcze i opcje odbierania, ale opiera się na osobach, a nie na numerach wewnętrznych.
+
+01:01:13.620 --> 01:01:19.520
+Jeśli więc w biurze działało krzyczenie, przez salę odbieram, zbuduj to ponownie na prawdziwych grupach i przetestuj z właściwym zespołem.
+
+01:01:19.780 --> 01:01:22.320
+Bądźmy szczerzy, nie wszystko ma bezpośredni odpowiednik.
+
+01:01:22.320 --> 01:01:32.720
+Kilka rzeczy będzie działać inaczej lub zniknie. Wskaźniki zajętości, przyciski linii systemowych, nietypowe reguły przekierowań czy funkcje dodane przez dostawcę PBX w 2009 roku, których nikt nie potrafi nazwać.
+
+01:01:32.960 --> 01:01:34.320
+Dla każdej z nich masz trzy rozwiązania.
+
+01:01:35.160 --> 01:01:43.260
+Zbuduj to inaczej, zastąp lepszym nawykiem lub wycofaj za wiedzą właściciela i wyjaśnij zmianę językiem korzyści, a nie technicznym żargonem grup Teams.
+
+01:01:43.460 --> 01:01:47.160
+Powiedz, gdy komuś dzwoni telefon i chcesz go odebrać, zrobisz to teraz w ten sposób.
+
+01:01:47.340 --> 01:01:49.060
+Pokaż działanie, pomiń architekturę.
+
+01:01:49.060 --> 01:01:53.500
+Jeszcze jedna kwestia warta odnotowania. Testuj funkcje z osobami, które korzystają z nich codziennie.
+
+01:01:53.680 --> 01:01:55.480
+Dział IT potwierdzi, że kolejka dzwoni.
+
+01:01:55.860 --> 01:02:02.720
+Recepcjonistka powie, że dzwoni w złej kolejności, co prowadzi nas do miejsca, gdzie to rozwiązanie przestaje wystarczać tam, gdzie rozmowy nie są udogodnieniem, lecz samym biznesem.
+
+01:02:02.840 --> 01:02:05.500
+Centrum obsługi klienta, gdzie sam Teams Phone nie daje rady.
+
+01:02:05.660 --> 01:02:09.240
+Teams Phone stworzono dla pracownika umysłowego, kogoś z imieniem, biurkiem i numerem telefonu.
+
+01:02:09.400 --> 01:02:11.600
+Taka osoba wykonuje połączenia, odbiera je i pracuje dalej.
+
+01:02:11.820 --> 01:02:13.440
+Taki jest projekt i sprawdza się w tym dobrze.
+
+01:02:13.440 --> 01:02:15.360
+Centrum obsługi klienta to coś innego.
+
+01:02:15.520 --> 01:02:20.660
+To grupa ludzi obsługująca tysiące połączeń na godzinę, gdzie sama rozmowa jest produktem i nikogo w tym pomieszczeniu nie obchodzi.
+
+01:02:20.820 --> 01:02:22.280
+Jak ładnie Teams obsługuje transfer.
+
+01:02:22.540 --> 01:02:24.460
+Zależy im na tym, aby kolejka się przesuwała.
+
+01:02:24.600 --> 01:02:25.520
+Oto nasze założenie.
+
+01:02:25.800 --> 01:02:27.660
+Sam Teams Phone nie jest centrum kontaktu.
+
+01:02:27.820 --> 01:02:29.400
+Kolejki połączeń po prostu dzwonią w zespole.
+
+01:02:29.600 --> 01:02:30.960
+Nie służą do zarządzania pracą działu.
+
+01:02:31.080 --> 01:02:32.060
+Czego potrzebuje taki dział?
+
+01:02:32.260 --> 01:02:34.300
+Zacznijmy od routingu opartego na umiejętnościach.
+
+01:02:34.460 --> 01:02:36.640
+Dzwoniący chce omówić spór o rachunek po niemiecku.
+
+01:02:36.640 --> 01:02:40.440
+System musi znaleźć agenta, który zajmuje się rozliczeniami, mówi po niemiecku i jest wolny.
+
+01:02:40.600 --> 01:02:42.540
+Nie pierwszą osobę z listy, lecz tę odpowiednią.
+
+01:02:42.700 --> 01:02:44.260
+Kolejka połączeń może wywołać grupę.
+
+01:02:44.400 --> 01:02:46.980
+Nie potrafi jednak dopasować połączenia do umiejętności ani uwzględnić czasu oczekiwania.
+
+01:02:47.120 --> 01:02:48.740
+Kolejna kwestia to raportowanie kolejek.
+
+01:02:48.860 --> 01:02:53.480
+Przełożony musi na żywo widzieć, ilu dzwoniących czeka, jak długo czekał najdłuższy z nich i ilu agentów jest dostępnych.
+
+01:02:53.620 --> 01:02:57.120
+A później historie, poziomy obsługi, wskaźniki porzuceń, średni czas obsługi.
+
+01:02:57.120 --> 01:03:01.320
+To nie są miłe dodatki, to sposób, w jaki centrum kontaktu udowadnia, że wywiązuje się z umów.
+
+01:03:01.500 --> 01:03:02.360
+Następnie nadzór.
+
+01:03:02.500 --> 01:03:06.660
+Team leader musi mieć możliwość podsłuchania rozmowy, podpowiedzenia agentowi lub przejęcia połączenia.
+
+01:03:06.920 --> 01:03:09.660
+W ten sposób uczą się nowi agenci i wyłapywane są problemy.
+
+01:03:09.820 --> 01:03:10.740
+Kolejno nagrywanie.
+
+01:03:10.940 --> 01:03:15.180
+Każda rozmowa zapisana, przeszukiwalna, powiązana z rekordem klienta i przechowywana przez określony czas.
+
+01:03:15.380 --> 01:03:19.440
+Oraz zarządzanie personelem, prognozowanie liczby połączeń, tworzenie grafików, śledzenie przerw.
+
+01:03:19.520 --> 01:03:22.980
+Brzmi nudno, dopóki w poniedziałek nie brakuje sześciu agentów, a nikt się tego nie spodziewał.
+
+01:03:27.120 --> 01:03:30.060
+Platforma Contact Center do niego dołączona, po cichu to obsługiwały.
+
+01:03:30.220 --> 01:03:32.340
+Teraz ktoś musi zdecydować, co je zastąpi.
+
+01:03:32.540 --> 01:03:33.660
+Masz trzy główne opcje.
+
+01:03:33.880 --> 01:03:36.860
+Pierwszą jest certyfikowane rozwiązanie Contact Center dla Teams.
+
+01:03:37.080 --> 01:03:43.440
+Integruje się z Teams, więc agenci pracują w znanej aplikacji, a platforma zajmuje się routingiem, raportowaniem i nagrywaniem.
+
+01:03:43.660 --> 01:03:49.600
+Wielu dostawców oferuje takie rozwiązania, a różnią się one znacząco, więc poproś o prezentację na żywo z własnymi przepływami połączeń, a nie slajdami.
+
+01:03:49.800 --> 01:03:51.620
+Drugą jest opcja oparta na Dynamics.
+
+01:03:51.620 --> 01:03:57.580
+Jeśli korzystasz już z Dynamics 365 for Customer Service, własny produkt Contact Center Microsoftu jest blisko tego rozwiązania.
+
+01:03:57.780 --> 01:04:00.800
+Rekordy klientów, zgłoszenia i rozmowy znajdują się w jednym miejscu.
+
+01:04:00.920 --> 01:04:02.740
+To atrakcyjne, gdy dane już tam są.
+
+01:04:02.980 --> 01:04:08.000
+Trzecią jest platforma zewnętrzna połączona z Twoją ścieżką głosową poprzez Direct Routing lub Operator Connect.
+
+01:04:08.200 --> 01:04:10.620
+To wybór wielu dużych organizacji, ponieważ już z niej korzystają.
+
+01:04:11.400 --> 01:04:15.100
+Contact Center pozostaje bez zmian, a łącze głosowe zostaje przeniesione pod nie.
+
+01:04:15.320 --> 01:04:18.320
+Mniej zmian dla agentów, a więcej pracy integracyjnej dla Ciebie.
+
+01:04:18.540 --> 01:04:20.320
+Żadne z tych rozwiązań nie jest błędne.
+
+01:04:20.320 --> 01:04:23.300
+Każde z nich inaczej balansuje koszty, zmiany i kontrole.
+
+01:04:23.560 --> 01:04:27.500
+Liczy się to, by dokonać wyboru świadomie i wcześnie, ponieważ zazwyczaj dzieje się tak.
+
+01:04:27.680 --> 01:04:32.180
+W większości organizacji Contact Center traktuje się jako jeden z 20 strumieni prac.
+
+01:04:32.460 --> 01:04:35.200
+Jeden punkt w planie – migracja kolejek połączeń.
+
+01:04:35.320 --> 01:04:40.040
+A potem w piątym miesiącu ktoś pyta o routing według umiejętności i w pokoju zapada cisza.
+
+01:04:40.260 --> 01:04:44.040
+Dlatego jest to najczęstsza przeszkoda w takich migracjach nie dlatego, że jest to technicznie niemożliwe,
+
+01:04:44.120 --> 01:04:48.640
+ale dlatego, że wiąże się z kontraktami, zasadami zgodności i zespołem agentów, których codzienna praca od tego zależy.
+
+01:04:48.640 --> 01:04:50.740
+Nie można przenieść tego w spokojną sobotę.
+
+01:04:50.920 --> 01:04:54.260
+Zła migracja w tym obszarze oznacza nieodebrane połączenia klientów i nagłówki w gazetach.
+
+01:04:54.420 --> 01:04:59.180
+Dlatego należy nadać temu osobny harmonogram, wyznaczyć właściciela i przeprowadzić osobny pilotaż z prawdziwymi agentami i realnym ruchem,
+
+01:04:59.280 --> 01:05:00.820
+niezależnie od wdrożenia dla pracowników biurowych.
+
+01:05:01.020 --> 01:05:05.100
+Zacznij wybór dostawcy, zanim projekt będzie ostateczny, ponieważ same zakupy mogą zająć miesiące.
+
+01:05:05.260 --> 01:05:08.460
+I spodziewaj się, że w przypadku Contact Center termin zakończenia będzie inny niż dla reszty.
+
+01:05:08.620 --> 01:05:09.600
+To nie jest opóźnienie.
+
+01:05:09.760 --> 01:05:10.700
+To działający plan.
+
+01:05:10.920 --> 01:05:12.620
+Jeszcze jedna rzecz do ustalenia na początku.
+
+01:05:12.620 --> 01:05:14.960
+Kto w programie reprezentuje Contact Center?
+
+01:05:15.200 --> 01:05:15.600
+Nie IT.
+
+01:05:15.800 --> 01:05:19.280
+Szef obsługi klienta lub osoba, która odpowiada za złamanie kontraktów.
+
+01:05:19.440 --> 01:05:22.820
+Jeśli ich nie ma w pokoju, nikt nie określi, co jest dobre dla ich agentów.
+
+01:05:22.920 --> 01:05:25.580
+A niezależnie od wybranej platformy, wiążą się z nią dwie rzeczy.
+
+01:05:25.800 --> 01:05:28.880
+Każda rozmowa może wymagać nagrania ze względu na przepisy lub szkolenia.
+
+01:05:29.060 --> 01:05:32.360
+Platforma musi też łączyć się z systemami, których agenci już używają.
+
+01:05:32.580 --> 01:05:34.520
+Obie te kwestie mają własne wymagania.
+
+01:05:34.820 --> 01:05:40.500
+Nagrywanie, zgodność i integrację zaczynają się od nagrywania, ponieważ to wymóg, który zawsze przyciąga prawników.
+
+01:05:40.500 --> 01:05:42.360
+Niektóre role muszą być nagrywane.
+
+01:05:42.540 --> 01:05:47.260
+Traderzy, doradcy finansowi, każdy, czyje rozmowy stanowią dowód tego, co obiecano.
+
+01:05:47.560 --> 01:05:50.540
+Dla tych osób zasada nie brzmi, nagrywaj, kiedy to wygodne.
+
+01:05:50.700 --> 01:05:54.940
+To każda rozmowa przechowywana przez określony czas i dostępna na żądanie regulatora.
+
+01:05:55.100 --> 01:05:57.020
+Teams ma wbudowaną funkcję nagrywania.
+
+01:05:57.300 --> 01:06:00.660
+Służy ona do spotkań i szkoleń, a kontroluje ją osoba nagrywająca.
+
+01:06:00.820 --> 01:06:01.900
+I tu pojawia się problem.
+
+01:06:02.160 --> 01:06:05.200
+Nagrywanie zgodne z przepisami nie może zależeć od naciśnięcia przycisku.
+
+01:06:05.200 --> 01:06:11.880
+Dlatego Teams oferuje osobny model, politykę przypisaną do użytkownika, która włącza certyfikowanego partnera nagrywającego do każdej rozmowy.
+
+01:06:11.980 --> 01:06:13.180
+Użytkownik nie ma tu wyboru.
+
+01:06:13.480 --> 01:06:14.800
+Rejestrator po prostu tam jest.
+
+01:06:14.960 --> 01:06:18.600
+Ten partner to produkt zewnętrzny i musi znajdować się na liście certyfikowanej przez Microsoft,
+
+01:06:18.840 --> 01:06:23.440
+co oznacza nowy kontrakt, nowego bota na ścieżce połączenia i nowe miejsce przechowywania najbardziej wrażliwych nagrań.
+
+01:06:23.560 --> 01:06:25.900
+Traktuj to jak system podstawowy, a nie dodatek.
+
+01:06:25.980 --> 01:06:27.200
+A potem zasady retencji.
+
+01:06:27.460 --> 01:06:32.180
+7 lat w jednym sektorze, 5 w innym, krócej tam, gdzie przepisy o prywatności wymuszają coś innego.
+
+01:06:32.180 --> 01:06:35.480
+Przy każdej roli wpisz okres jej trwania oraz osobę odpowiedzialną.
+
+01:06:35.660 --> 01:06:41.000
+Ktoś musi umieć określić, kto może słuchać nagrań, jak logowany jest dostęp i jak są one usuwane po upływie czasu.
+
+01:06:41.260 --> 01:06:44.100
+Teraz druga warstwa, czyli miejsce, gdzie fizycznie znajdują się dane.
+
+01:06:44.360 --> 01:06:49.620
+Dane audio, metadane połączeń, poczta głosowa, transkrypcje, każde z nich ma swoją lokalizację i nie zawsze jest to ten sam kraj.
+
+01:06:49.800 --> 01:06:52.940
+Niektóre regulowane organizacje muszą przechowywać dane głosowe w obrębie danego regionu.
+
+01:06:53.120 --> 01:06:55.960
+Inne podlegają przepisom określającym, kto może mieć do nich dostęp z zewnątrz.
+
+01:06:56.160 --> 01:06:58.280
+Zadaj więc 3 pytania każdemu elementowi w ścieżce.
+
+01:06:58.280 --> 01:07:03.320
+Gdzie przechowywane są dane? Kto może uzyskać do nich dostęp? Czy mogą być utrzymywane w regionie wymaganym przez przepisy?
+
+01:07:03.500 --> 01:07:07.000
+Dotyczy to operatora logów SBC i partnera od nagrywania, nie tylko firmy Microsoft.
+
+01:07:07.260 --> 01:07:09.380
+Twoje zobowiązania nie kończą się na granicy tenanta.
+
+01:07:09.560 --> 01:07:12.400
+W tej dyskusji musi pojawić się również kwestia prawnego przechwytywania danych.
+
+01:07:12.600 --> 01:07:15.980
+W niektórych krajach operatorzy muszą być w stanie przekazać rozmowy organom na żądanie.
+
+01:07:16.220 --> 01:07:18.300
+W ramach planu taryfowego zajmuje się tym Microsoft.
+
+01:07:18.560 --> 01:07:20.360
+W modelu Operator Connect robi to operator.
+
+01:07:20.600 --> 01:07:23.960
+W modelu Direct Routing możesz mieć własne zobowiązania, zależnie od miejsca działalności.
+
+01:07:23.960 --> 01:07:28.320
+Nie zakładaj niczego z góry. Zapytaj swój zespół prawny oraz operatora i uzyskaj odpowiedź na piśmie.
+
+01:07:28.500 --> 01:07:30.760
+Teraz integracje, te, o których nikt nie wspomniał na liście.
+
+01:07:30.920 --> 01:07:33.080
+Pamiętasz rejestr, który stworzyliśmy podczas analizy?
+
+01:07:33.220 --> 01:07:34.440
+Właśnie tutaj się to opłaca.
+
+01:07:34.720 --> 01:07:39.940
+Gdzieś w nim jest CRM wyświetlający rekord klienta przy połączeniu przycisk kliknij, aby zadzwonić w narzędziu do zgłoszeń,
+
+01:07:40.100 --> 01:07:44.900
+skrypt wysyłający pocztę głosową na współdzieloną skrzynkę czy system przywoławczy uruchamiany danym numerem wewnętrznym.
+
+01:07:44.900 --> 01:07:49.060
+Każde z nich było po cichu podłączone do PBX i każde z nich zaraz straci swoje połączenie.
+
+01:07:49.300 --> 01:07:51.120
+Masz kilka sposobów, aby je odbudować.
+
+01:07:51.340 --> 01:07:57.740
+Wiele systemów CRM i aplikacji biznesowych ma teraz złącza kompatybilne z Teams, więc kliknij, aby zadzwonić i wyskakujące okna działają przez klienta Teams.
+
+01:07:57.920 --> 01:08:06.020
+Inne wymagają API i programisty, a niektóre zależą od własnego protokołu PBX, którego Teams nie obsługuje, więc wymagają mostka, wymiany lub wycofania.
+
+01:08:06.300 --> 01:08:08.280
+Dla każdego z nich zadaj te same dwa pytania.
+
+01:08:08.480 --> 01:08:09.880
+Czy biznes nadal tego potrzebuje?
+
+01:08:09.880 --> 01:08:12.260
+A jeśli tak, jaka jest wspierana ścieżka realizacji?
+
+01:08:12.420 --> 01:08:19.080
+Nie obiecuj odbudowy, dopóki ktoś nie udowodni w testach na rzeczywistych danych, że to działa, co sprowadza nas do kwestii, która łączy to wszystko w całość odpowiedzialności.
+
+01:08:19.260 --> 01:08:27.920
+Każdy wymóg w tej sekcji musi mieć przypisane nazwisko, nagrywanie, przechowywanie, lokalizacja danych, przechwytywanie, każda integracja nie zespół, a osoba, bo awaria rzadko wynika tu z przyczyn technicznych.
+
+01:08:28.120 --> 01:08:35.220
+Chodzi o to, że nikt nie pamiętał o wymogu, dopóki w weekend przed wdrożeniem specjalista do spraw zgodności nie zapyta, gdzie trafiają nagrania i w pokoju zapada cisza.
+
+01:08:35.220 --> 01:08:43.060
+Dlatego przed pilotażem przeanalizujcie rejestr punkt po punkcie. Wyznaczcie właściciela dla każdego wymogu, a potem zadajcie mu jedno pytanie, co sprawdzisz, żeby mieć pewność, że to działa?
+
+01:08:43.220 --> 01:08:53.920
+To koniec prac projektowych. Komponenty są wybrane, ryzyka nazwane, a plan ma solidne podstawy. Brakuje mu jeszcze kształtu, a sposobem na jego uzyskanie jest celowe rozpoczęcie od małego pilotażu.
+
+01:08:54.660 --> 01:08:56.720
+Projekt pilotażu – celowe uczenie się.
+
+01:08:56.920 --> 01:09:01.840
+Pilotaż ma tylko jedno zadanie – ma ujawnić błędy, póki ich naprawienie jest jeszcze tanie.
+
+01:09:01.840 --> 01:09:06.500
+Większość zespołów traktuje go jako coś innego – demonstracje, dowód, że projekt idzie zgodnie z planem.
+
+01:09:06.660 --> 01:09:12.140
+Więc wybierają ludzi, którzy powiedzą – tak, czyli zazwyczaj dział IT – kilku przyjaznych menedżerów i każdego, kto ma dobry zestaw słuchawkowy.
+
+01:09:12.280 --> 01:09:15.620
+Połączenia przechodzą, wszyscy się uśmiechają, a pilotaż jest oznaczany na zielono.
+
+01:09:15.820 --> 01:09:22.500
+Potem właściwe wdrożenie trafia do magazynu, recepcji i zespołu finansowego, który wciąż wysyła faksy, a pilotaż nie nauczył Cię niczego o żadnym z nich.
+
+01:09:22.500 --> 01:09:26.040
+W tym tkwi wada. Grupę pilotażową wybrano dla wygody, nie dla pokrycia potrzeb.
+
+01:09:26.040 --> 01:09:30.720
+Wybierajcie więc ludzi według wzorców połączeń. Spójrzcie na dane z etapu analizy i znajdźcie te wzorce.
+
+01:09:30.880 --> 01:09:35.320
+Kogoś, kto odbiera 40 krótkich połączeń dziennie, kogoś, kto żyje z telefonem w ręku i rzadko siada.
+
+01:09:35.580 --> 01:09:40.000
+Asystenta, który odbiera za trzech dyrektorów, recepcjonistę, osobę pracującą przy kuchennym stole.
+
+01:09:40.260 --> 01:09:45.520
+Każdy z nich obciąża inną część projektu, a chcecie, aby wszystkie te części zostały sprawdzone, zanim ktokolwiek inny odczuje skutki.
+
+01:09:45.600 --> 01:09:49.920
+Celujcie w grupę na tyle małą, by można ją było wspierać ręcznie i na tyle różnorodną, by Was zaskoczyła.
+
+01:09:49.920 --> 01:09:55.340
+Od 20 do 50 osób to typowy zakres, choć właściwa liczba zależy od tego, jak bardzo zróżnicowana jest Wasza organizacja.
+
+01:09:55.480 --> 01:10:03.260
+Teraz kryteria sukcesu, zasada jest prosta. Spiszcie je, zanim zacznie się pilotaż, bo gdy połączenia ruszą, każdy wynik można interpretować na dwa sposoby.
+
+01:10:03.480 --> 01:10:10.420
+Kilka zerwanych połączeń stanie się albo chorobami wieku dziecięcego, albo poważną wadą, zależnie od tego, kto jest na spotkaniu i jak bardzo chce zakończyć projekt.
+
+01:10:10.420 --> 01:10:24.800
+Ustal poprzeczkę z góry, cel jakościowy mierzony narzędziami monitoringu, o których mówiliśmy, listę niezbędnych funkcji zmapowania procesów oraz badanie opinii w formie prostej ankiety z dwoma pytaniami po pierwszym i trzecim tygodniu i gdzie się da, stosuj kryteria binarne.
+
+01:10:24.960 --> 01:10:28.320
+Testowe połączenia alarmowe wskazały właściwy adres, tak czy nie.
+
+01:10:28.500 --> 01:10:31.920
+Połączenia przychodzące na przeniesione numery testowe dotarły, tak czy nie.
+
+01:10:32.140 --> 01:10:35.020
+Zachowanie kolejki było zgodne ze starą grupą odbiorców, tak czy nie.
+
+01:10:35.200 --> 01:10:38.660
+Pilotaż, który kończy się stwierdzeniem, w sumie jest okej, wcale się nie skończył.
+
+01:10:38.660 --> 01:10:41.020
+Następnie przygotuj w grupie kilka celowych pułapek.
+
+01:10:41.180 --> 01:10:47.260
+Po pierwsze, jedna lokalizacja z trudną siecią, oddział ze słabym łączem, piętro ze starymi przełącznikami, budynek, w którym Wi-Fi zawsze było tylko mitem.
+
+01:10:47.440 --> 01:10:52.380
+Każda inna lokalizacja będzie miała lepszą sieć niż ta, więc jeśli głos działa tutaj, dowiedziałeś się czegoś konkretnego.
+
+01:10:52.580 --> 01:10:55.880
+Jeśli nie działa, dowiedziałeś się o tym teraz przy 20 użytkownikach, a nie później przy 2000.
+
+01:10:56.320 --> 01:10:58.540
+Po drugie, jedna osoba z nietypowym przebiegiem pracy.
+
+01:10:58.600 --> 01:11:03.280
+Ktoś, kto przekierowuje połączenia w trzy miejsca, współdzieli linię z kolegą i ma skrypt, którego nikt nie pamięta, jak napisał.
+
+01:11:03.280 --> 01:11:05.840
+To właśnie taki użytkownik znajdzie funkcję, która nie działa zgodnie z planem.
+
+01:11:06.000 --> 01:11:07.200
+Musisz znaleźć taką osobę.
+
+01:11:07.360 --> 01:11:09.620
+Idź i zapytaj, kto w każdym dziale ma tak skonfigurowaną obsługę.
+
+01:11:09.820 --> 01:11:10.740
+Ludzie zazwyczaj wiedzą.
+
+01:11:10.920 --> 01:11:15.480
+Po trzecie, wykonaj prawdziwy test połączeń alarmowych zgodnie z ustaleniami z operatorem, o których mówiliśmy, nie odkładaj tego na później.
+
+01:11:15.700 --> 01:11:19.080
+Pilotaż to najtańszy moment, by odkryć, że dane lokalizacyjne docierają błędnie.
+
+01:11:19.220 --> 01:11:21.220
+A teraz, jak rejestrować to? Czego się dowiesz?
+
+01:11:21.220 --> 01:11:22.900
+Jeden rejestr, jedno miejsce.
+
+01:11:23.180 --> 01:11:42.080
+Każdy problem, czy to zerwane połączenie, brakujący przycisk, czy skarga na słuchawkę trafia na tę samą listę z właścicielem i statusem, nie w wątki mailowe czy czaty, które uciekają w górę, lecz do jednego wspólnego rejestru, który cały projekt może czytać i przeglądać co tydzień z ludźmi, którzy faktycznie mogą coś naprawić działem sieci, głosowym, helpdeskiem i biznesowym opiekunem każdego zespołu.
+
+01:11:42.280 --> 01:11:43.540
+Niech spotkanie będzie krótkie.
+
+01:11:43.760 --> 01:11:45.580
+Dla każdej otwartej sprawy zadaj trzy pytania.
+
+01:11:45.580 --> 01:11:47.800
+Czy to usterka, luka w procesie, czy kwestia przyzwyczajenia?
+
+01:11:47.800 --> 01:11:51.320
+Kto odpowiada za poprawkę i czy blokuje ona skalowanie? To ostatnie pytanie jest najważniejsze.
+
+01:11:51.520 --> 01:11:53.440
+Niektóre problemy są irytujące, a inne są blokerami.
+
+01:11:53.620 --> 01:11:55.060
+Narzekanie na dzwonek nie jest blokerem.
+
+01:11:55.300 --> 01:11:57.060
+Błędnie przekierowany adres alarmowy już tak.
+
+01:11:57.200 --> 01:12:00.780
+Uszereguj je uczciwie i miej krótką listę tego, co musi zostać zamknięte przed kolejną turą.
+
+01:12:01.020 --> 01:12:02.380
+Obserwuj też punkt odniesienia.
+
+01:12:02.620 --> 01:12:08.040
+Użytkownicy pilotażowi to twoje próbki przed i po, więc zapisz ich wskaźniki jakości wcześniej, jak ustaliliśmy, a potem porównaj po migracji.
+
+01:12:08.240 --> 01:12:11.340
+Jeśli dane i opowieści są ze sobą sprzeczne, nie ufaj żadnym z nich w pojedynkę.
+
+01:12:11.340 --> 01:12:13.160
+Idź i usiądź razem z użytkownikiem.
+
+01:12:13.340 --> 01:12:19.640
+Gdy kryteria zostaną spełnione, rejestr zawiera już tylko elementy nieblokujące, a grupa pilotażowa twierdzi, że nie chce wracać, to oznacza, że coś osiągnąłeś.
+
+01:12:19.800 --> 01:12:25.660
+Nie jest to pozwolenie na relaks, lecz na skalowanie, a skalowanie to osobna decyzja z własnym ryzykiem, niezależnie czy trwa jeden weekend, czy wiele.
+
+01:12:25.880 --> 01:12:29.940
+Wszystkie numery naraz lub w grupach, nagłe zakończenie starego systemu, czy powolne nakładanie się.
+
+01:12:30.100 --> 01:12:31.980
+Ten wybór to twoja strategia przełączenia.
+
+01:12:32.260 --> 01:12:37.140
+Strategia przełączenia, wielki wybuch fale lub koegzystencja trzy sposoby na przeniesienie użytkowników z systemu telefonicznego.
+
+01:12:37.140 --> 01:12:39.780
+Wszystko inne to tylko wariacja na jeden z tych tematów.
+
+01:12:39.900 --> 01:12:44.900
+Przenosisz wszystkich naraz, przenosisz ich w grupach albo przenosisz część, a resztę celowo zostawiasz w starym systemie.
+
+01:12:45.100 --> 01:12:47.620
+Zacznijmy od wielkiego wybuchu, jeden weekend, jedna migracja.
+
+01:12:47.820 --> 01:12:50.540
+W piątek wieczorem stara centrala PBX działa, a w poniedziałek rano już nie.
+
+01:12:50.740 --> 01:12:53.540
+Każdy użytkownik, każdy numer, każda kolejka ląduje w Teams w tym samym czasie.
+
+01:12:53.780 --> 01:12:55.460
+Argumenty za tym rozwiązaniem są realne.
+
+01:12:55.620 --> 01:12:59.280
+Uruchamiasz dwa systemy przez bardzo krótki czas, więc płacisz za dwa systemy przez bardzo krótki czas.
+
+01:12:59.280 --> 01:13:05.260
+Nie ma niezręcznego okresu przejściowego, w którym połowa firmy dzwoni do drugiej połowy tylko dzięki łączom i nadziei, a projekt ma linię mety, którą ludzie widzą.
+
+01:13:05.460 --> 01:13:08.100
+Jednak ceną jest ryzyko, a wszystko kumuluje się w jednym punkcie.
+
+01:13:08.320 --> 01:13:11.060
+Jeśli zakres numerów nie został przeniesiony, jest źle dla wszystkich.
+
+01:13:11.300 --> 01:13:18.940
+Jeśli sieć dławi się w najbardziej obciążonym miejscu, to tym miejscem jest cała firma, a wsparcie techniczne musi zmierzyć się z każdym pytaniem od każdego użytkownika w tej samej godzinie.
+
+01:13:19.140 --> 01:13:23.980
+Wielki wybuch sprawdza się w małych firmach, pojedynczych lokalizacjach oraz organizacjach z czystym rejestrem i przetestowanym projektem.
+
+01:13:23.980 --> 01:13:26.140
+Kończy się porażką dla każdego, kto tylko żywi nadzieję.
+
+01:13:26.340 --> 01:13:26.900
+Teraz fale.
+
+01:13:27.120 --> 01:13:29.360
+Grupujesz użytkowników i przenosisz jedną grupę po drugiej.
+
+01:13:29.600 --> 01:13:32.100
+Grupowanie to wybór projektowy, a istnieją trzy powszechne metody.
+
+01:13:32.340 --> 01:13:34.800
+Według lokalizacji jeden budynek się przenosi, a kolejny czeka.
+
+01:13:35.020 --> 01:13:37.780
+Według działów najpierw finanse, potem sprzedaż, a na końcu operacje.
+
+01:13:37.980 --> 01:13:42.260
+Lub według wzorców połączeń najpierw łatwi pracownicy umysłowi, a linie współdzielone i kolejki na samym końcu.
+
+01:13:42.460 --> 01:13:44.800
+Fale dają coś, czego wielki wybuch nigdy nie zapewni.
+
+01:13:44.940 --> 01:13:46.000
+Uczysz się pomiędzy nimi.
+
+01:13:46.200 --> 01:13:49.620
+Pierwsza fala wykrywa problem, naprawiasz go, a druga fala już na niego nie trafia.
+
+01:13:49.620 --> 01:13:53.860
+Obciążenie wsparcia jest rozłożone, a jeśli coś pójdzie nie tak, szkody mają ograniczony zasięg.
+
+01:13:53.900 --> 01:13:56.640
+Jednak fale niosą ze sobą własną pułapkę, zakresy numerów.
+
+01:13:56.820 --> 01:14:01.760
+Blok 100 numerów prawdopodobnie został przydzielony według działów, a nie lokalizacji, a ludzie przez lata zmieniali biurka.
+
+01:14:01.960 --> 01:14:05.980
+Osoba w pierwszej fali może więc znajdować się w środku zakresu, który należy do fali czwartej.
+
+01:14:06.080 --> 01:14:10.440
+Nie można od tak przenieść połowy zakresu, więc trzeba go ostrożnie podzielić z operatorem numer po numerze,
+
+01:14:10.520 --> 01:14:13.800
+jeśli trzeba i sprawdzić, czy podział jest dozwolony, zanim obieca się terminy.
+
+01:14:13.800 --> 01:14:16.720
+To właśnie tutaj rejestr z etapu odkrywania zaczyna się zwracać.
+
+01:14:16.720 --> 01:14:20.400
+Każdy numer ma swoje przeznaczenie i właściciela, więc wiesz dokładnie, kto trafia do której fali.
+
+01:14:20.580 --> 01:14:23.600
+Dochodzą też koszty okresu przejściowego trwającego tygodnie lub miesiące.
+
+01:14:23.840 --> 01:14:25.760
+Dwa systemy obsługują tę samą firmę.
+
+01:14:25.960 --> 01:14:30.440
+Użytkownicy Teams dzwonią do użytkowników starej centrali PBX przez łącze i musi ono działać dobrze,
+
+01:14:30.540 --> 01:14:36.040
+bo pierwszą rzeczą, którą ludzie porównują, jest wygoda dzwonienia do kolegi, co prowadzi nas do trzeciego wzorca – koegzystencji.
+
+01:14:36.220 --> 01:14:38.560
+W tym przypadku PBX nie jest etapem przejściowym.
+
+01:14:38.560 --> 01:14:39.940
+Część z niego pozostaje.
+
+01:14:40.160 --> 01:14:44.240
+Łącze SIP łączy zachowaną centralę PBX z SBC, a połączenia są kierowane według zakresów numerów.
+
+01:14:46.720 --> 01:14:48.600
+PBX zachowuje zakresy, które nie zostały przeniesione.
+
+01:14:48.780 --> 01:14:50.960
+SBC znajduje się po środku i decyduje, kto co otrzymuje.
+
+01:14:51.140 --> 01:14:54.500
+W ten sposób organizacje zachowują centrum kontaktu, dopóki jego własny projekt nie będzie gotowy.
+
+01:14:54.680 --> 01:14:57.600
+W ten sposób utrzymują linie alarmowe i domofony, o których wspominaliśmy.
+
+01:14:57.760 --> 01:15:01.920
+To również sposób, w jaki firma z trzyletnim kontraktem na PBX unika kar za wcześniejsze zerwanie umowy
+
+01:15:01.920 --> 01:15:05.140
+i pozwala wycofywać stary system częściami, gdy każda z nich stanie się bezpieczna.
+
+01:15:05.340 --> 01:15:06.500
+Ryzykiem jest trwałość.
+
+01:15:06.500 --> 01:15:10.500
+Plan koegzystencji bez daty końcowej to po prostu drugi system telefoniczny, któremu zapomniałeś nadać nazwę.
+
+01:15:10.640 --> 01:15:13.680
+Więc zapisz, co zostaje, kto za to odpowiada i kiedy będzie to weryfikowane.
+
+01:15:13.880 --> 01:15:14.700
+Jak więc wybrać?
+
+01:15:14.920 --> 01:15:16.080
+Decydują trzy kwestie.
+
+01:15:16.220 --> 01:15:17.880
+Po pierwsze, tolerancja na ryzyko.
+
+01:15:18.080 --> 01:15:21.060
+Jeśli nieudany poniedziałek oznacza realne koszty lub zagrożenie bezpieczeństwa,
+
+01:15:21.140 --> 01:15:22.680
+nie ryzykuj całym systemem w jeden weekend.
+
+01:15:22.900 --> 01:15:24.360
+Po drugie, daty kontraktów.
+
+01:15:24.500 --> 01:15:28.380
+Kontrakt na PBX lub usługi operatora kończący się za cztery miesiące zmusza do pośpiechu,
+
+01:15:28.440 --> 01:15:30.160
+a kończący się za trzy lata daje swobodę.
+
+01:15:30.160 --> 01:15:32.500
+Po trzecie, wielkość zbioru przenoszonych numerów.
+
+01:15:32.680 --> 01:15:34.120
+Dziesięć numerów to drobne zadanie.
+
+01:15:34.280 --> 01:15:36.400
+Pięć tysięcy numerów u sześciu operatorów to cała kampania
+
+01:15:36.400 --> 01:15:39.180
+i nie zmieści się w jeden weekend bez względu na to, jak odważny jest to plan.
+
+01:15:39.380 --> 01:15:42.060
+W praktyce większość organizacji decyduje się na rozwiązanie mieszane.
+
+01:15:42.280 --> 01:15:45.960
+Fale dla głównego systemu, koegzystencja dla centrum kontaktu i urządzeń specjalnych
+
+01:15:45.960 --> 01:15:49.140
+oraz mały, wielki wybuch dla pojedynczej, czystej lokalizacji na start.
+
+01:15:49.380 --> 01:15:53.220
+Niezależnie od wybranego modelu, zapisz go wraz z datami, właścicielami i kolejnością.
+
+01:15:53.580 --> 01:15:57.180
+Strategia, której ludzie nie potrafią powtórzyć z pamięci, nie jest jeszcze strategią.
+
+01:15:57.400 --> 01:16:00.020
+Nadchodzi właściwy dzień, w którym wszystko, co przygotowałeś,
+
+01:16:00.020 --> 01:16:02.960
+jest krok po kroku odczytywany na głos przez wyznaczoną osobę.
+
+01:16:03.140 --> 01:16:05.940
+Dzień przełączenia, scenariusz wykonawczy i procedura wycofywania.
+
+01:16:06.160 --> 01:16:07.860
+Do piątku decyzje są już podjęte.
+
+01:16:08.080 --> 01:16:10.660
+Dzień przełączenia to tylko realizacja odczytywana po kolei na głos.
+
+01:16:10.900 --> 01:16:12.400
+Zacznij więc, zanim nadejdzie ten dzień.
+
+01:16:12.600 --> 01:16:14.980
+Lista kontrolna przed przełączeniem to brama, a nie formalność.
+
+01:16:15.140 --> 01:16:17.680
+Przy każdej linii musi znaleźć się potwierdzenie imię i nazwisko oraz czas.
+
+01:16:17.800 --> 01:16:20.600
+Portowanie jest potwierdzone na piśmie wraz z datą i oknem czasowym operatora.
+
+01:16:20.740 --> 01:16:24.180
+Routing został przetestowany w pełnym zakresie przy użyciu prawdziwych połączeń w obu kierunkach.
+
+01:16:24.180 --> 01:16:26.940
+Połączenia alarmowe dla przenoszonych dziś obiektów zostały zweryfikowane,
+
+01:16:27.040 --> 01:16:29.760
+załączono wyniki testów dostawcy, a personel został poinstruowany.
+
+01:16:29.920 --> 01:16:33.500
+Pracownicy na hali, recepcja helpdesku i wszyscy odbierający telefony w centrum obsługi.
+
+01:16:33.700 --> 01:16:36.580
+Jeśli przy jakiejkolwiek linii widnieje, nie, odpowiedzią nie jest, będziemy obserwować.
+
+01:16:36.720 --> 01:16:38.080
+Odpowiedzią jest zmiana terminu.
+
+01:16:38.200 --> 01:16:40.160
+Przełożone przełączenie kosztuje Cię jedynie wpis w kalendarzu.
+
+01:16:40.300 --> 01:16:41.920
+Nieudane przełączenie kosztuje Cię cały poniedziałek.
+
+01:16:42.040 --> 01:16:43.340
+Teraz czas na scenariusz wykonawczy.
+
+01:16:43.480 --> 01:16:45.820
+To dokument, którego przestrzegają wszyscy i ma jedną zasadę.
+
+01:16:45.960 --> 01:16:47.760
+Żaden krok bez wyznaczonego właściciela.
+
+01:16:47.760 --> 01:16:51.000
+Nie zespół, lecz osoba z numerem telefonu zapisanym obok nazwiska.
+
+01:16:51.180 --> 01:16:54.260
+Pracuj wstecz od okna portowania i wypełniaj go godzina po godzinie.
+
+01:16:54.440 --> 01:16:57.780
+Wczesnym wieczorem operator potwierdza, że portowanie przebiega zgodnie z planem.
+
+01:16:57.980 --> 01:17:01.860
+Następnie inżynier głosu wykonuje końcową kopię konfiguracji centrali PBX i SBC.
+
+01:17:02.120 --> 01:17:03.280
+Potem zamrażasz zmiany.
+
+01:17:03.420 --> 01:17:05.840
+Od tego momentu nikt nie edytuje trasy, kolejki ani polityki,
+
+01:17:05.900 --> 01:17:09.740
+ponieważ ta jedna poprawka wprowadzona o 22 to ta, której nikt nie potrafi wyjaśnić o północy.
+
+01:17:09.900 --> 01:17:11.400
+Wtedy otwiera się okno portowania.
+
+01:17:11.660 --> 01:17:14.120
+Operator przełącza numery, a inżynier głosu obserwuje SBC,
+
+01:17:14.120 --> 01:17:15.840
+gdy docierają pierwsze połączenia na żywo.
+
+01:17:15.960 --> 01:17:18.720
+W ciągu kilku minut wykonujesz połączenia testowe ze swojej listy.
+
+01:17:18.820 --> 01:17:21.440
+Połączenie przychodzące na przeniesiony numer, wychodzące na komórkę,
+
+01:17:21.560 --> 01:17:24.660
+połączenie do kolejki, połączenie z Teams do kolegi na nieprzeniesionej linii.
+
+01:17:24.840 --> 01:17:27.460
+Jedno połączenie alarmowe poprowadzone przez autoryzowaną ścieżkę testową.
+
+01:17:27.640 --> 01:17:29.300
+Po tym następuje rozszerzenie zakresu kontroli.
+
+01:17:29.420 --> 01:17:31.440
+Czy identyfikacja dzwoniącego przy połączeniach wychodzących jest poprawna?
+
+01:17:31.540 --> 01:17:34.060
+Czy automatyczna sekretarka odpowiada odpowiednim powitaniem dla danej pory dnia?
+
+01:17:34.200 --> 01:17:36.120
+Czy poczta głosowa trafia do właściwej skrzynki?
+
+01:17:36.120 --> 01:17:40.540
+Każda kontrola kończy się wypowiedzeniem na głos, potwierdzone, a osoba prowadząca log notuje czas.
+
+01:17:40.660 --> 01:17:42.300
+To część, którą zespoły pomijają.
+
+01:17:42.500 --> 01:17:44.660
+Prowadź aktywny log, czas, działanie, właściciel, wynik.
+
+01:17:44.800 --> 01:17:46.860
+O dziewięciu wieczorem wydaje się to zbędną biurokracją.
+
+01:17:47.020 --> 01:17:50.180
+O trzech nad ranem to jedyna rzecz, która powstrzymuje zmęczonych ludzi przed kłótniami.
+
+01:17:50.320 --> 01:17:51.260
+Oto, co się już wydarzyło.
+
+01:17:51.420 --> 01:17:53.360
+Teraz najtrudniejsza część, wycofanie zmian.
+
+01:17:53.580 --> 01:17:55.700
+Oto główna wada większości planów przełączenia.
+
+01:17:55.960 --> 01:18:00.440
+Szczegółowo opisują, jak iść naprzód, a powrót kwitują jednym zdaniem, wycofać w razie potrzeby.
+
+01:18:00.440 --> 01:18:02.500
+Kto o tym decyduje i na jakiej podstawie?
+
+01:18:02.680 --> 01:18:04.100
+I czy w ogóle jest to możliwe?
+
+01:18:04.260 --> 01:18:08.100
+Ustalcie to z wyprzedzeniem i zapiszcie jako wyzwalacz czas i warunek, a nie odczucie.
+
+01:18:08.300 --> 01:18:12.540
+Na przykład, jeśli połączenia przychodzące na główne numery nie docierają o wyznaczonej porze wycofanie.
+
+01:18:12.740 --> 01:18:16.320
+Jeśli testowe połączenia alarmowe nie wskazują właściwej lokalizacji wycofanie.
+
+01:18:16.520 --> 01:18:21.620
+Jeśli wskaźnik błędów połączeń wychodzących utrzymuje się powyżej ustalonego poziomu przez 30 minut wycofanie.
+
+01:18:21.860 --> 01:18:27.180
+Wybierzcie własne liczby, ale zróbcie to teraz, gdy wszyscy są wypoczęci i nikt nie jest emocjonalnie związany z wynikiem.
+
+01:18:27.180 --> 01:18:31.940
+Następnie wyznaczcie osobę, która podejmie decyzję jedną osobę, nie komitet i nie tego, kto najgłośniej krzyczy.
+
+01:18:32.140 --> 01:18:35.940
+Gdy wyzwalacz zadziała, ta osoba decyduje w ciągu kilku minut, a reszta zespołu się podporządkowuje.
+
+01:18:36.180 --> 01:18:38.300
+Sprawdźcie też, czy wycofanie jest fizycznie możliwe.
+
+01:18:38.420 --> 01:18:41.580
+Czy operator może przenieść numery z powrotem lub przekierować je na starą centralę PBX?
+
+01:18:41.740 --> 01:18:42.700
+Jak długo to potrwa?
+
+01:18:42.860 --> 01:18:45.960
+Często uczciwa odpowiedź brzmi, pełne odwrócenie procesu nie jest szybkie.
+
+01:18:45.960 --> 01:18:51.880
+Zatem waszym rzeczywistym wycofaniem może być przekierowanie od operatora do starego systemu lub zmiana trasy na SBC, podczas gdy przeniesienie numeru pozostaje.
+
+01:18:51.880 --> 01:18:55.460
+Wiedzcie, na czym stoicie, zanim zacznie się noc i przetestujcie to podczas próby.
+
+01:18:55.600 --> 01:18:57.160
+A skoro o tym mowa, róbcie próby.
+
+01:18:57.340 --> 01:19:00.900
+Przeprowadźcie cały scenariusz operacyjny na małej grupie, choćby na kilku numerach testowych.
+
+01:19:01.080 --> 01:19:05.320
+Próba wykaże brakujący krok właściciela procesu, który jest na urlopie, czy numer wpisany z błędem.
+
+01:19:05.460 --> 01:19:08.520
+Poniedziałek rano Hypercar zaczyna się w momencie, gdy ludzie przychodzą do pracy.
+
+01:19:08.720 --> 01:19:12.440
+Umieśćcie w budynkach pracowników wsparcia, widocznych dzięki identyfikatorom lub kolorowym koszulkom.
+
+01:19:12.640 --> 01:19:15.220
+Ludzie nie dzwonią do helpdesku, gdy ich słuchawka działa dziwnie.
+
+01:19:15.220 --> 01:19:17.260
+Zwracają się do osoby stojącej obok.
+
+01:19:17.480 --> 01:19:23.420
+Skierujcie najlepszych specjalistów do recepcji, centrum kontaktu i na piętro zarządu, bo tam mały problem urasta do rangi wielkiego.
+
+01:19:23.680 --> 01:19:26.720
+Zdecydujcie też, kto odbierze pierwszy telefon od zdenerwowanego użytkownika.
+
+01:19:26.960 --> 01:19:32.140
+Nieprzypadkowa osoba, lecz inżynier z odpowiednimi uprawnieniami, odbierający bezpośrednią linię przez pierwsze godziny.
+
+01:19:32.360 --> 01:19:37.580
+Ktoś, kto może powiedzieć, zajmę się tym teraz i naprawdę to zrobi, bo samo przełączenie kończy się w niedzielę.
+
+01:19:37.720 --> 01:19:44.260
+Prawdziwy test to moment, gdy pierwsza osoba podnosi słuchawkę i stwierdza, że wszystko działa jak dawniej, osiągnięcie tego wymaga innego rodzaju pracy.
+
+01:19:44.260 --> 01:19:52.040
+Po przełączeniu HyperCare, adopcji i wyłączeniu starych systemów, to właśnie pierwsze dwa tygodnie decydują o tym, jak ludzie zapamiętają projekt, nie projekt techniczny, nie przeniesienie numerów.
+
+01:19:52.140 --> 01:19:55.940
+Te dwa tygodnie po wszystkim, gdy prawdziwi ludzie korzystają z prawdziwych telefonów w prawdziwe wtorki.
+
+01:19:56.080 --> 01:19:58.680
+Traktuj HyperCare jak operację, a nie gest dobrej woli.
+
+01:19:58.920 --> 01:20:01.620
+Jedna kolejka dla każdego zgłoszenia, triaż dwa razy dziennie.
+
+01:20:01.780 --> 01:20:06.240
+Podziel każdy element na trzy kategorie, jakość, brakujące funkcje i błędne przekierowania.
+
+01:20:06.480 --> 01:20:08.680
+Problemy z jakością przychodzą w formie opowieści.
+
+01:20:08.940 --> 01:20:10.780
+Moje rozmowy brzmią, jakbym był pod wodą.
+
+01:20:10.780 --> 01:20:15.300
+Nie odpowiadaj na opowieść, wyciągnij rejestr połączeń, znajdź budynek, urządzenie i godzinę.
+
+01:20:15.400 --> 01:20:19.540
+Jak widzieliśmy w monitoringu, jedna skarga użytkownika to szum, ale trzy z tego samego piętra to wzorzec.
+
+01:20:19.700 --> 01:20:21.920
+Zgłoś ten wzorzec zespołowi sieciowemu tego samego dnia.
+
+01:20:22.160 --> 01:20:24.160
+Brakujące funkcje objawiają się brakiem przycisku.
+
+01:20:24.360 --> 01:20:26.040
+Asystent nie może odebrać linii szefa.
+
+01:20:26.280 --> 01:20:27.900
+Magazyn nie może zaparkować połączenia.
+
+01:20:28.180 --> 01:20:32.880
+Większość z nich to luki w mapowaniu, które załatwisz w jedno popołudnie, a kilka to realne różnice, które musisz wyjaśnić.
+
+01:20:32.880 --> 01:20:36.700
+Tak czy inaczej, reaguj szybko, bo luka pozostawiona na tydzień zamienia się w plotkę.
+
+01:20:36.900 --> 01:20:42.800
+Błędne numery są ciche, bezpośrednia linia dzwoniąca do niewłaściwej osoby, dzwoniący trafiający do zamkniętej kolejki w południe.
+
+01:20:43.060 --> 01:20:49.280
+Znajdziesz je, sprawdzając rejestr numerów z rzeczywistym działaniem linijka po linijce i pytając recepcję, na co skarżą się klienci.
+
+01:20:49.500 --> 01:20:50.900
+Recepcja zawsze wie pierwsza.
+
+01:20:51.100 --> 01:20:53.840
+Teraz adopcja i tutaj plany szkoleniowe zwykle zawodzą.
+
+01:20:54.040 --> 01:20:57.820
+Uczą narzędzia, 40 minut o każdym menu, każdym ustawieniu, każdej opcji.
+
+01:20:57.820 --> 01:21:00.060
+Ludzie kiwają głowami i nic nie pamiętają.
+
+01:21:00.280 --> 01:21:04.900
+Skuteczniejsze jest mniejsze podejście, krótki przewodnik dla każdej roli, oparty na tym, co robi ona przez cały dzień.
+
+01:21:05.080 --> 01:21:08.500
+Przedstawiciel handlowy otrzymuje odbieranie, przekierowanie i odzwanianie z poczty głosowej.
+
+01:21:08.700 --> 01:21:10.220
+Asystent otrzymuje delegowanie.
+
+01:21:10.480 --> 01:21:15.880
+Magazyn dostaje kartę parkowania, jedna strona, może krótki film, bez zbędnych funkcji, których nigdy nie użyją.
+
+01:21:16.120 --> 01:21:22.740
+Recepcja wymaga najwięcej uwagi, jednostronicowa karta przypięta przy biurku, kto jest w jakiej kolejce, jak przekierować na komórkę,
+
+01:21:22.740 --> 01:21:28.360
+co robić, gdy dzwoniący jest zły, a przekierowanie zawiodło oraz numer osoby odbierającej linii Hypercare.
+
+01:21:28.600 --> 01:21:30.560
+Napisz to z recepcjonistką, nie dla niej.
+
+01:21:30.740 --> 01:21:33.180
+Wyrzuci połowę tego, co przygotowałeś i będzie miała rację.
+
+01:21:33.340 --> 01:21:34.760
+I nawyk, który nic nie kosztuje.
+
+01:21:34.940 --> 01:21:37.320
+Pytaj ludzi, co spodziewali się, że będzie inaczej, a nie jest.
+
+01:21:37.460 --> 01:21:39.540
+Tam znajdziesz nawyk, którego nigdy nie uwzględniłeś.
+
+01:21:39.660 --> 01:21:42.500
+A teraz część, która wydaje się rundą zwycięstwa, a w rzeczywistości jest ryzykiem.
+
+01:21:42.680 --> 01:21:43.660
+Wycofywanie centrali PBX.
+
+01:21:43.780 --> 01:21:45.880
+Nie wyłączaj jej tylko dlatego, że plan projektu wskazuje piątek.
+
+01:21:46.060 --> 01:21:48.180
+Wyłącz ją wtedy, gdy dowody wskazują, że jest cicho.
+
+01:21:48.180 --> 01:21:49.200
+Zacznij od ruchu.
+
+01:21:49.360 --> 01:21:53.560
+Wyciągnij rejestry połączeń ze starego systemu z ostatnich 30 dni i sprawdź, czy cokolwiek jeszcze go używa.
+
+01:21:53.720 --> 01:21:55.500
+Połączenia przychodzące na numer, którego nikt nie zna.
+
+01:21:55.620 --> 01:21:57.240
+Wychodzące z urządzenia, którego nikt nie posiada.
+
+01:21:57.360 --> 01:21:59.560
+Faks, który wciąż próbuje wysłać wiadomość o drugiej nad ranem.
+
+01:21:59.740 --> 01:22:04.200
+Każda linia szczątkowego ruchu to pytanie bez odpowiedzi i każda wymaga właściciela, zanim przejdziesz dalej.
+
+01:22:04.460 --> 01:22:05.800
+Następnie odcinaj etapami.
+
+01:22:06.020 --> 01:22:09.120
+Najpierw odizoluj centralę PBX od operatora, ale pozostaw ją włączoną.
+
+01:22:09.320 --> 01:22:12.440
+Jeśli przez kilka tygodni nic się nie zepsuje, wyłącz ją, ale zachowaj.
+
+01:22:12.440 --> 01:22:17.240
+Dopiero po pełnym cyklu biznesowym, wliczając koniec miesiąca i szczyty sezonowe, usuń ją.
+
+01:22:17.440 --> 01:22:18.260
+Brzmi to powoli.
+
+01:22:18.500 --> 01:22:22.120
+Jest to jednak tańsze niż tłumaczenie, dlaczego alarm w marcu przestał wysyłać raporty.
+
+01:22:22.240 --> 01:22:23.880
+I dopiero wtedy zajmij się umowami.
+
+01:22:24.080 --> 01:22:28.760
+Anuluj stare łącza umowy serwisowe i wsparcie techniczne w tej właśnie kolejności i z zapisanymi datami.
+
+01:22:28.960 --> 01:22:34.240
+Uważaj na okresy wypowiedzenia, ponieważ niektóre odnawiają się automatycznie, o czym nikt nie pamięta, dopóki nie wpłynie faktura.
+
+01:22:34.420 --> 01:22:37.300
+Na koniec wróć do rejestru, który stworzyłeś podczas fazy rozpoznania.
+
+01:22:37.460 --> 01:22:39.220
+Otwórz go i przeanalizuj linia po linii.
+
+01:22:39.220 --> 01:22:42.920
+Każdy numer otrzymuje stan końcowy, przeniesiony, wycofany lub celowo zachowany.
+
+01:22:43.100 --> 01:22:45.260
+Każde urządzenie otrzymuje potwierdzenie zastąpienia.
+
+01:22:45.460 --> 01:22:48.800
+Każda otwarta sprawa zostaje zamknięta lub przekazana konkretnej osobie w dziale operacyjnym.
+
+01:22:48.960 --> 01:22:51.040
+Ten rejestr był początkowo tylko inwentaryzacją.
+
+01:22:51.260 --> 01:22:55.040
+Teraz jest zapisem tego, co naprawdę robił stary system i dowodem na to, że go zastąpiłeś.
+
+01:22:55.180 --> 01:22:58.440
+Jednak zamknięty projekt to nie to samo, co system, za który ktoś odpowiada.
+
+01:22:58.600 --> 01:23:00.840
+I w tej luce zaczynają się kolejne problemy.
+
+01:23:01.020 --> 01:23:03.460
+Ryzyko i zarządzanie, perspektywa kadry kierowniczej.
+
+01:23:03.700 --> 01:23:05.580
+Na chwilę odejdź od procedur operacyjnych.
+
+01:23:05.580 --> 01:23:07.900
+Spójrz na projekt tak, jak patrzy na niego sponsor.
+
+01:23:08.140 --> 01:23:09.980
+Sponsora nie obchodzą znaczniki DSCP.
+
+01:23:10.260 --> 01:23:13.640
+Interesuje go to, co może zaszkodzić firmie, kto ponosi odpowiedzialność i jakie są koszty utrzymania.
+
+01:23:13.840 --> 01:23:15.000
+Więc przedstaw mu właśnie to.
+
+01:23:15.200 --> 01:23:16.400
+Istnieje pięć obszarów ryzyka.
+
+01:23:16.640 --> 01:23:18.300
+Wszystko, co omówiliśmy, mieści się w jednym z nich.
+
+01:23:18.480 --> 01:23:19.360
+Przenoszenie numerów.
+
+01:23:19.520 --> 01:23:21.980
+Jeśli numery nie zostaną przeniesione płynnie klienci, nie będą mogli się z tobą skontaktować.
+
+01:23:22.180 --> 01:23:25.440
+Ryzykiem są utracone połączenia, a odpowiada za nie osoba zarządzająca relacjami z operatorem.
+
+01:23:25.640 --> 01:23:26.580
+Połączenia alarmowe.
+
+01:23:26.580 --> 01:23:29.640
+Jeśli lokalizacja jest błędna, ktoś w potrzebie otrzyma pomoc za późno.
+
+01:23:29.760 --> 01:23:34.240
+To oznacza odpowiedzialność prawną i koszt ludzki, więc wymagany jest właściciel, który wskaże datę ostatniego testu.
+
+01:23:34.520 --> 01:23:34.920
+Jakość.
+
+01:23:35.080 --> 01:23:38.840
+Jeśli połączenia brzmią źle, ludzie przestają ufać systemowi i wracają do telefonów komórkowych.
+
+01:23:39.000 --> 01:23:42.640
+A gdy to się stanie, twoje nagrania, routing i polityki przestają mieć znaczenie.
+
+01:23:42.860 --> 01:23:43.840
+Centrum kontaktowe.
+
+01:23:44.020 --> 01:23:48.480
+Tutaj ryzykiem jest utrata przychodów i kary umowne, ponieważ agenci nie mogą pracować w niesprawnym środowisku,
+
+01:23:48.480 --> 01:23:52.840
+co wymaga nadzoru operacyjnego, któremu poświęca się najmniej uwagi, a który powoduje największe straty.
+
+01:23:52.980 --> 01:23:57.320
+Pomyśl o tym, co miała centrala PBX, zespół, osobę lub dostawcę na stałym kontrakcie, który odpowiadał za głos.
+
+01:23:57.500 --> 01:23:58.900
+Każdy wiedział, do kogo zadzwonić.
+
+01:23:59.120 --> 01:24:00.940
+Spójrz teraz na infrastrukturę telefoniczną zespołu.
+
+01:24:01.100 --> 01:24:03.240
+Licencjami zajmują się administratorzy Microsoft 365.
+
+01:24:03.720 --> 01:24:05.240
+Siecią zarządza dział infrastruktury.
+
+01:24:05.420 --> 01:24:08.260
+SBC należy do inżyniera telekomunikacji lub usług zarządzanych.
+
+01:24:08.420 --> 01:24:09.820
+Operator ma swój własny portal.
+
+01:24:10.060 --> 01:24:12.180
+Centrum obsługi klienta należy do działu obsługi klienta.
+
+01:24:12.180 --> 01:24:14.660
+Pięć grup obsługuje każde połączenie i żadna z nich nie odpowiada za nie w całości.
+
+01:24:14.820 --> 01:24:15.980
+To luka w odpowiedzialności.
+
+01:24:16.200 --> 01:24:18.000
+Pozostaje niewidoczna, dopóki wszystko działa.
+
+01:24:18.000 --> 01:24:22.340
+Wtedy użytkownik mówi, moje połączenia są zrywane, a zgłoszenie odbija się między czterema kolejkami przez dwa dni.
+
+01:24:22.540 --> 01:24:23.860
+Więc zamknij tę lukę celowo.
+
+01:24:24.120 --> 01:24:27.300
+Wyznacz jednego odpowiedzialnego właściciela za usługę głosową, a nie komisję.
+
+01:24:27.520 --> 01:24:32.080
+Jedna osoba lub zespół, który odpowiada za wynik, może zaangażować innych i odpowiada przed kierownictwem.
+
+01:24:32.300 --> 01:24:36.180
+Daj im władzę nad procedurami, monitoringiem oraz relacjami z operatorem i SBC.
+
+01:24:36.480 --> 01:24:40.280
+Jeśli nie mogą podejmować decyzji ponad tymi podziałami, są właścicielami tylko z nazwy.
+
+01:24:40.500 --> 01:24:42.900
+Następnie zaplanuj budżet, bo jego struktura zaskakuje.
+
+01:24:42.900 --> 01:24:48.280
+Koszty jednorazowe są oczywiste urządzenia, SBC lub opłata za wdrożenie usługi zarządzanej oraz nakłady projektowe.
+
+01:24:48.440 --> 01:24:55.140
+Jednak stałe wydatki to miejsce, gdzie plany zawodzą licencje dla każdego użytkownika miesięcznie, minuty połączeń lub opłaty operatora zależne od użycia.
+
+01:24:55.320 --> 01:24:59.600
+SBC jako utrzymanie sprzętu i certyfikaty lub jako opłata za usługę zarządzaną.
+
+01:24:59.840 --> 01:25:06.940
+Wymiana urządzeń co kilka lat i ciągły monitoring, czyli narzędzia i czas pracy personelu przedstawione jako koszt operacyjny na użytkownika, nie jako suma projektu.
+
+01:25:07.120 --> 01:25:09.880
+Suma projektu wygląda jak kwota, którą wydajesz i o niej zapominasz.
+
+01:25:09.880 --> 01:25:13.180
+Wskaźnik na użytkownika pokazuje, co będziesz finansować przez następne pięć lat.
+
+01:25:13.380 --> 01:25:17.620
+Jest to kwota, którą stary system PBX cicho ukrywał w budżetach administracyjnych i telekomunikacyjnych.
+
+01:25:17.800 --> 01:25:19.440
+Uważaj też na deklarowane oszczędności.
+
+01:25:19.680 --> 01:25:26.440
+Umowa na PBX wygasa i to jest realne, ale część oszczędności przechodzi w licencję i opłaty operatora, a część na zespół, którego teraz potrzebujesz.
+
+01:25:26.580 --> 01:25:29.580
+Pokaż obie strony, inaczej roczny przegląd zamieni się w kłótnie.
+
+01:25:29.820 --> 01:25:32.620
+Jak teraz raportować to kierownictwu, gdy system już działa?
+
+01:25:32.800 --> 01:25:35.520
+Poprzez wyniki, a nie wdrożone funkcje czy przeniesione numery.
+
+01:25:35.740 --> 01:25:37.440
+Cztery miary mają największe znaczenie.
+
+01:25:37.440 --> 01:25:39.320
+Wskaźnik skuteczności połączeń.
+
+01:25:39.480 --> 01:25:42.440
+Ile z prób nawiązania lub odebrania połączeń zakończyło się sukcesem?
+
+01:25:42.580 --> 01:25:46.640
+Oceny jakości, czyli odsetek połączeń spełniających normy z podziałem na lokalizację.
+
+01:25:46.940 --> 01:25:51.940
+Liczba incydentów, ile było awarii głosowych, jak długo trwały i czy ta sama przyczyna wraca.
+
+01:25:52.400 --> 01:25:58.020
+Oraz koszt na użytkownika, rzeczywisty koszt operacyjny w porównaniu z tym, ile cicho kosztował stary system.
+
+01:25:58.020 --> 01:26:03.900
+Dodaj jeden wiersz o gotowości awaryjnej, data ostatniego testu, wynik i data następnego.
+
+01:26:04.060 --> 01:26:07.640
+To krótki wiersz, który członek zarządu zapamięta, jeśli coś pójdzie nie tak.
+
+01:26:07.840 --> 01:26:10.560
+Raport ogranicz do jednej strony z trendami, a nie migawkami.
+
+01:26:10.720 --> 01:26:12.320
+Pojedynczy słaby tydzień niewiele znaczy.
+
+01:26:12.540 --> 01:26:15.060
+Trzy miesiące pogarszających się wyników witryny oznaczają decyzję.
+
+01:26:15.180 --> 01:26:17.020
+To sprowadza nas z powrotem do punktu wyjścia.
+
+01:26:17.220 --> 01:26:19.020
+Projekt nigdy nie dotyczył samego telefonu.
+
+01:26:19.160 --> 01:26:22.480
+Projekt polegał na ustaleniu, kto ponosi ryzyko za routing, tożsamość i bezpieczeństwo,
+
+01:26:22.540 --> 01:26:24.620
+a potem na comiesięcznym udowadnianiu, że ktoś je ponosi.
+
+01:26:24.620 --> 01:26:27.660
+Przejście z modelu PBX na połączenia oparte na kontekście.
+
+01:26:27.840 --> 01:26:29.000
+Oto, gdzie to nas prowadzi.
+
+01:26:29.220 --> 01:26:32.760
+Stary model traktował telefon jak trwały środek, pudełko, zestaw linii i zespół,
+
+01:26:32.880 --> 01:26:34.280
+który wiedział, gdzie wszystko się znajduje.
+
+01:26:34.460 --> 01:26:36.660
+Nowy model traktuje dzwonienie jako obciążenie pracą.
+
+01:26:36.840 --> 01:26:38.180
+Podąża ono za użytkownikiem.
+
+01:26:38.420 --> 01:26:41.780
+Zależy od tożsamości i zasad, a działa tylko tak dobrze, jak sieć, na której bazuje.
+
+01:26:41.980 --> 01:26:43.720
+Ta zmiana to sedno całego projektu.
+
+01:26:43.900 --> 01:26:45.440
+Wszystko inne to kwestia kolejności.
+
+01:26:45.720 --> 01:26:48.400
+Najpierw inwentaryzacja, żeby wiedzieć, co stary system naprawdę robił.
+
+01:26:48.520 --> 01:26:50.880
+Potem model łączności, bo decyduje on, kto ponosi ryzyko.
+
+01:26:50.880 --> 01:26:53.740
+Potem przenoszenie numerów, bo działa według zegara, którego nie kontrolujesz.
+
+01:26:53.840 --> 01:26:55.860
+Potem sieć, połączenia alarmowe i centrum kontaktu,
+
+01:26:55.940 --> 01:26:57.940
+a następnie pilotaż stworzony, by wykryć problemy
+
+01:26:57.940 --> 01:27:01.380
+oraz wdrożenie z możliwością wycofania, które faktycznie możesz wykonać w tej kolejności,
+
+01:27:01.500 --> 01:27:02.880
+ponieważ każdy krok chroni następny.
+
+01:27:03.020 --> 01:27:05.600
+Pomiń jeden, a napotkasz go w najgorszym możliwym momencie.
+
+01:27:05.940 --> 01:27:07.580
+Zauważ, jak wygląda dobry wynik.
+
+01:27:07.740 --> 01:27:08.540
+Nikt nie świętuje.
+
+01:27:08.740 --> 01:27:10.840
+Nikt nie wysyła wiadomości, że telefony działają świetnie.
+
+01:27:11.040 --> 01:27:13.460
+Ludzie w poniedziałek po prostu podnoszą słuchawkę i połączenie jest realizowane.
+
+01:27:13.660 --> 01:27:16.240
+Migracja kończy się sukcesem, gdy nikt nie zauważa zmiany telefonu.
+
+01:27:16.240 --> 01:27:17.260
+To wymaga planowania.
+
+01:27:17.500 --> 01:27:19.740
+Większość zespołów je pomija, nie dlatego, że są nieostrożne,
+
+01:27:19.820 --> 01:27:22.360
+ale dlatego, że telefon zawsze wydawał się czymś, co po prostu działało.
+
+01:27:22.520 --> 01:27:24.800
+Jeśli uratowało cię to przed nieudanym weekendem wdrożeniowym,
+
+01:27:24.940 --> 01:27:26.100
+zostaw recenzję podcastu.
+
+01:27:26.260 --> 01:27:28.620
+Pomaga to innym zespołom znaleźć go przed ich własną migracją
+
+01:27:28.620 --> 01:27:29.380
+i o to właśnie chodzi.
+
+01:27:29.560 --> 01:27:32.380
+A jeśli chcesz kontynuować, połącz się ze mną, Mirko Petersem, na LinkedIn.
+
+01:27:32.640 --> 01:27:34.600
+Powiedz mi, co mam omówić w następnej kolejności.
+
+01:27:34.860 --> 01:27:36.820
+Projektowanie SBC, platformy Kontakt Center,
+
+01:27:36.960 --> 01:27:39.240
+połączenia alarmowe w danym kraju przyślij swoje propozycje,
+
+01:27:39.340 --> 01:27:40.880
+a zbuduje wokół nich kolejny odcinek.
+
+01:27:40.880 --> 01:27:42.100
+Jeszcze jedna uwaga.
+
+01:27:42.100 --> 01:27:45.380
+Wszystko w tym odcinku sprowadza się do jednego nawyku.
+
+01:27:45.700 --> 01:27:48.340
+Policz to, przypisz odpowiedzialność, przetestuj to.
+
+01:27:48.580 --> 01:27:50.780
+Dotyczy to numerów urządzeń, skrzynek pocztowych
+
+01:27:50.780 --> 01:27:52.820
+i każdej innej rzeczy, którą przenosisz.
+
+01:27:52.960 --> 01:27:55.100
+Jeśli potrzebujesz pomocy w zbudowaniu tej dyscypliny
+
+01:27:55.100 --> 01:27:57.340
+przy kolejnej migracji, sprawdź dzisiejszego sponsora
+
+01:27:57.340 --> 01:27:59.420
+i zadaj im pytania, które omówiliśmy na początku.
+
+01:27:59.760 --> 01:28:00.800
+Dzięki za wysłuchanie.
+
+01:28:01.040 --> 01:28:02.580
+Do zobaczenia w kolejnym odcinku.

@@ -1,0 +1,1096 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:06.120
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.240 --> 00:00:08.360
+Om te beginnen, waarom zou je een hele server huren?
+
+00:00:08.560 --> 00:00:13.400
+Waarom zou je een complete fysieke server in Azure huren als je ook gewoon een virtuele machine kunt maken en daarvoor kunt betalen?
+
+00:00:13.560 --> 00:00:15.320
+Je kunt het zo simpel mogelijk uitleggen.
+
+00:00:15.500 --> 00:00:16.780
+Stel je een kantoorgebouw voor.
+
+00:00:16.960 --> 00:00:19.860
+Een normale Azure virtuele machine is als het huren van één kantoor.
+
+00:00:20.020 --> 00:00:24.060
+Je werkt achter een afgesloten deur, maar andere bedrijven huren ook kantoren in hetzelfde gebouw.
+
+00:00:24.220 --> 00:00:28.120
+Een dedicated host is meer alsof je een hele verdieping reserveert voor je eigen bedrijf.
+
+00:00:28.120 --> 00:00:30.440
+Dat klinkt comfortabel, maar het kost ook meer.
+
+00:00:30.620 --> 00:00:35.480
+Aan het einde van deze podcast begrijp je de redenen achter isolatie, onderhoudscontrole en licenties.
+
+00:00:35.660 --> 00:00:40.420
+En ook de dure fout die mensen maken wanneer ze een host reserveren en het grootste deel ervan leeg laten staan.
+
+00:00:40.620 --> 00:00:42.720
+Het probleem dat een dedicated host oplost.
+
+00:00:42.960 --> 00:00:46.620
+De meeste Azure virtuele machines draaien op gedeelde fysieke hardware.
+
+00:00:46.960 --> 00:00:50.040
+Jouw VM blijft gescheiden van de VM van een ander bedrijf.
+
+00:00:50.180 --> 00:00:56.420
+Azure gebruikt virtualisatie om het besturingssysteem, de bestanden, het geheugen en het netwerkverkeer van elke klant gescheiden te houden.
+
+00:00:56.420 --> 00:00:58.980
+Voor de meeste workloads is dat precies wat je nodig hebt.
+
+00:00:59.140 --> 00:01:04.660
+Je maakt een virtuele machine, VM, kiest de grote, installeert je app en Azure plaatst deze op beschikbare hardware in een van de datacenters.
+
+00:01:04.820 --> 00:01:06.220
+Je ziet de fysieke server niet.
+
+00:01:06.440 --> 00:01:10.440
+Meestal is dat ook niet nodig, maar sommige organisaties hebben meer nodig dan alleen logische scheiding.
+
+00:01:10.660 --> 00:01:14.740
+Ze moeten er zeker van zijn dat geen andere klant virtuele machines op dezelfde fysieke server draait als zij.
+
+00:01:14.980 --> 00:01:15.860
+Waarom is dat belangrijk?
+
+00:01:16.240 --> 00:01:20.060
+Soms komt het neer op een bedrijfsregel, een branchevoorschrift of een klantcontract.
+
+00:01:20.060 --> 00:01:27.400
+Een bank, zorgverlener, overheidsinstantie of bedrijf dat gevoelige informatie verwerkt, heeft mogelijk hardware isolatie nodig als onderdeel van de beveiligingsbeoordeling.
+
+00:01:27.620 --> 00:01:31.640
+Ze moeten kunnen aantonen waar een workload draait en bewijzen dat de host alleen van hun organisatie is.
+
+00:01:31.800 --> 00:01:33.000
+Maar er is ook een probleem.
+
+00:01:33.220 --> 00:01:34.780
+Soms is software licenties een rol.
+
+00:01:35.040 --> 00:01:39.700
+Sommige Windows Server en SQL Server licenties werken anders wanneer je een fysieke host licentieert.
+
+00:01:39.860 --> 00:01:45.380
+Als een bedrijf al over de juiste licenties beschikt, kan het plaatsen van meerdere VM's op één dedicated host de kostenberekening beïnvloeden.
+
+00:01:45.380 --> 00:01:47.500
+Dat betekent niet dat het altijd geld bespaart.
+
+00:01:47.660 --> 00:01:51.040
+De host zelf kost nog steeds geld, maar het biedt wel een optie die gedeelde VM's niet hebben.
+
+00:01:51.180 --> 00:01:53.780
+En dan zijn er nog workloads waarbij de plaatsing van de VM van belang is.
+
+00:01:54.000 --> 00:02:00.220
+Stel je voor dat een bedrijf meerdere drukke applicatie-VM's draait op normale, gedeelde Azure hardware, waarbij Azure de host voor elke VM kiest.
+
+00:02:00.440 --> 00:02:05.560
+Dat houdt Azure flexibel, wat handig is, maar het bedrijf kiest niet zelf welke fysieke server die VM's host.
+
+00:02:05.780 --> 00:02:10.100
+Met een dedicated host kan de organisatie bepalen welke VM's een fysieke server delen.
+
+00:02:10.100 --> 00:02:17.060
+Dat kan handig zijn wanneer een applicatie constante toegang nodig heeft tot het geheugen en de opslagbronnen van de host, of wanneer een team meer controle wil over waar workloads zich bevinden.
+
+00:02:17.280 --> 00:02:18.020
+Zie je het verschil?
+
+00:02:18.200 --> 00:02:20.860
+Een normale Azure VM geeft je een virtuele computer.
+
+00:02:21.080 --> 00:02:25.460
+Een dedicated host geeft je controle over de fysieke server waarop een groep virtuele computers draait.
+
+00:02:25.700 --> 00:02:34.860
+Voor de cloud kochten bedrijven servers, installeerden ze in hun eigen serverruimtes, vervingen defecte onderdelen, blenden de stroomvoorziening en koeling en wachten op nieuwe hardware wanneer de ruimte opera akte.
+
+00:02:35.020 --> 00:02:37.740
+Dat gaf controle, maar het bracht ook veel werk met zich mee.
+
+00:02:37.740 --> 00:02:41.060
+Azure verandert dat. Azure is nog steeds eigenaar van het datacenter.
+
+00:02:41.240 --> 00:02:46.100
+Azure zorgt voor het gebouw, de stroomvoorziening, de koeling, hardware-reparaties en het platform waarop de VM's draaien.
+
+00:02:46.240 --> 00:02:49.920
+Je organisatie ontvangt geen server per post en hoeft niet midden in de nacht schijven te wisselen.
+
+00:02:50.080 --> 00:02:54.080
+In plaats daarvan reserveert u de capaciteit van een fysieke Azure server voor uw eigen workloads.
+
+00:02:54.340 --> 00:02:55.760
+Dat is een belangrijk compromis.
+
+00:02:55.920 --> 00:03:01.580
+U krijgt meer controle dan bij een gewone gedeelde VM, terwijl Azure het fysieke datacenter op de achtergrond blijft beheren.
+
+00:03:02.160 --> 00:03:05.500
+Wat krijgt u precies wanneer u een Azure Dedicated Host aanmaakt?
+
+00:03:05.500 --> 00:03:07.980
+Wat is een Azure Dedicated Host eigenlijk?
+
+00:03:08.260 --> 00:03:09.940
+Hier is de eenvoudigste definitie.
+
+00:03:10.060 --> 00:03:15.440
+Een Azure Dedicated Host is een fysieke server in een Azure datacenter die Azure reserveert voor één abonnement.
+
+00:03:15.700 --> 00:03:17.860
+Slechts één, dat is de simpele uitleg.
+
+00:03:18.020 --> 00:03:22.980
+U maakt nog steeds normale Azure virtuele machines aan en deze draaien nog steeds op een virtualisatielaag.
+
+00:03:23.100 --> 00:03:28.460
+U logt niet rechtstreeks in op een fysieke server en installeert ook niet zelf een besturingssysteem op de fysieke machine.
+
+00:03:28.460 --> 00:03:35.160
+In plaats daarvan geeft Azure uw abonnement een privépool met fysieke capaciteit en kan geen enkele andere klant zijn virtuele machines op die host plaatsen.
+
+00:03:35.320 --> 00:03:39.740
+Zie het minder als het bezitten van het gebouw en meer als het reserveren van een privéverdieping in een volledig beheerd kantoorgebouw.
+
+00:03:39.860 --> 00:03:41.200
+Azure is eigenaar van het gebouw.
+
+00:03:41.340 --> 00:03:45.900
+Azure verzorgt de stroomvoorziening, koeling, het netwerk, de beveiliging bij de hoofdingang en voert reparaties uit wanneer hardware uitvalt.
+
+00:03:46.100 --> 00:03:49.780
+Uw bedrijf reserveert die verdieping en bepaalt vervolgens welke teams de ruimtes daarop gebruiken.
+
+00:03:49.980 --> 00:03:51.940
+Die privéverdieping is de Dedicated Host.
+
+00:03:51.940 --> 00:03:53.620
+Het belangrijke woord is host.
+
+00:03:53.800 --> 00:03:58.860
+Een host is de fysieke machine die processorkernen, geheugen en andere resources levert voor virtuele machines.
+
+00:03:59.160 --> 00:04:02.600
+Bij een standaard Azure VM kiest Azure op de achtergrond een geschikte host.
+
+00:04:02.820 --> 00:04:07.640
+Met een Dedicated Azure host maakt u de host aan als een Azure resource en plaatst u er compatibele VM's op.
+
+00:04:07.760 --> 00:04:11.760
+Zo krijgt u inzicht in de fysieke laag zonder de taken van een datacenter over te nemen.
+
+00:04:11.960 --> 00:04:13.800
+Eén host kan meerdere VM's bevatten.
+
+00:04:13.960 --> 00:04:19.720
+U kunt bijvoorbeeld meerdere applicaties, servers, een database server en een testserver op dezelfde Dedicated Host plaatsen.
+
+00:04:19.720 --> 00:04:25.720
+Zolang de host voldoende ruimte heeft, kunnen die VM's verschillende groottes hebben, maar ze moeten wel afkomstig zijn uit de VM-grote familie die de host ondersteunt.
+
+00:04:25.880 --> 00:04:27.580
+Dat laatste punt is vaak een struikelblok.
+
+00:04:27.740 --> 00:04:31.720
+U kunt niet zomaar één Dedicated Host maken en ervan uitgaan dat elke Azure VM-grote erop kan draaien.
+
+00:04:31.880 --> 00:04:36.840
+Een host SKU, de naam die Azure gebruikt voor een hosttype, komt overeen met een specifieke VM-familie en hardwaretype.
+
+00:04:37.040 --> 00:04:41.240
+Als uw host één familie ondersteunt, kiest u VM-grotes uit die familie wanneer u de host vult.
+
+00:04:41.480 --> 00:04:44.180
+Stel u een parkeergarage voor die is gebouwd voor gewone auto's.
+
+00:04:44.180 --> 00:04:49.460
+Compacte auto's, sedan en SUV's kunt u parkeren in de daarvoor bestemde ruimtes, mits ze voldoen aan de regels van de betreffende garage.
+
+00:04:49.700 --> 00:04:52.820
+Maar u kunt geen bestelwagen in een garage rijden die daar niet voor gebouwd is.
+
+00:04:53.080 --> 00:04:54.400
+Hetzelfde principe geldt hier.
+
+00:04:54.580 --> 00:04:57.980
+U benut de resterende capaciteit van de host door virtuele machines, VM's, te plaatsen.
+
+00:04:58.100 --> 00:05:01.160
+Als er nog ruimte op de host is, kan er een andere compatibele VM worden gestart.
+
+00:05:01.320 --> 00:05:07.540
+Als de host geen beschikbare processor of geheugencapaciteit meer heeft, kan Azure er geen VM meer op plaatsen, zelfs als u er een zou willen toevoegen.
+
+00:05:07.720 --> 00:05:12.000
+Een Dedicated Host betekent ook niet dat één VM automatisch alle resources op de server krijgt.
+
+00:05:12.000 --> 00:05:15.000
+U kiest zelf hoe u de hostcapaciteit verdeelt over uw VM's.
+
+00:05:15.160 --> 00:05:17.940
+Een bedrijf kan bijvoorbeeld een paar grote VM's op een host plaatsen.
+
+00:05:18.100 --> 00:05:20.740
+Een ander bedrijf kan een groot aantal kleinere VM's draaien.
+
+00:05:20.960 --> 00:05:26.000
+Beide benaderingen gebruiken hetzelfde basismodel één fysieke server verdeeld in virtuele machines voor één organisatie.
+
+00:05:26.780 --> 00:05:30.800
+Voordat u de fysieke hosts aanmaakt, maakt u normaal gesproken een zogenaamde hostgroep aan.
+
+00:05:30.960 --> 00:05:33.480
+Een hostgroep is een container voor Dedicated Hosts.
+
+00:05:33.680 --> 00:05:38.900
+Deze vertelt Azure waar die hosts thuishoren, zoals de Azure-regio die u kiest en de beschikbaarheidszone waar u erin gebruikt.
+
+00:05:38.900 --> 00:05:43.760
+Je kunt een hostgroep zien als een label op een set gereserveerde verdiepingen binnen één Azure-locatie.
+
+00:05:43.940 --> 00:05:49.700
+Het houdt gerelateerde hosts bij elkaar vanuit een beheersperspectief en geeft Azure de informatie die het nodig heeft over waar ze moeten worden geplaatst.
+
+00:05:49.840 --> 00:05:54.480
+De hostgroep voert je app niet uit, dat doet de host, en de VM voert je besturingssysteem en applicatie uit.
+
+00:05:54.680 --> 00:05:57.560
+Dat klinkt als veel lager, maar het is duidelijker als je de volgorde ziet.
+
+00:05:57.760 --> 00:05:59.060
+Eerst maak je een hostgroep aan.
+
+00:05:59.300 --> 00:06:01.660
+Binnen die hostgroep maak je een of meer Dedicated Hosts aan.
+
+00:06:01.940 --> 00:06:04.880
+Vervolgens maak je compatibele VM's aan en plaats je ze op die hosts.
+
+00:06:04.880 --> 00:06:11.300
+Je kunt een specifieke host voor een VM kiezen of in sommige configuraties Azure een beschikbare host binnen de hostgroep laten kiezen.
+
+00:06:11.500 --> 00:06:16.280
+Dat betekent dat een Dedicated Host je controle geeft over de plaatsing, maar Azure blijft een belangrijke rol spelen.
+
+00:06:16.500 --> 00:06:20.900
+Azure blijft het platform beheren, de gezondheid van de host bewaken en het datacenter operationeel houden.
+
+00:06:21.060 --> 00:06:24.980
+Je kiest zelf waar je VM's terechtkomen binnen de capaciteit die je al hebt gereserveerd.
+
+00:06:24.980 --> 00:06:33.220
+Laten we nu de verschillende onderdelen samenvoegen, want hostgroepen, hosts, VM's, zones en foutdomijnen lossen elk een ander deel van het probleem op.
+
+00:06:33.480 --> 00:06:35.260
+Hoe de bouwstenen in elkaar passen.
+
+00:06:35.420 --> 00:06:39.320
+Hoe configureert u dit op een manier die bestand is tegen een probleem met één hardware component.
+
+00:06:39.680 --> 00:06:40.800
+Begin met de hostgroep.
+
+00:06:41.020 --> 00:06:45.040
+Wanneer u een hostgroep maakt, kiest u een Azure-regio, zoals West-Europa of Oost-VS.
+
+00:06:45.280 --> 00:06:49.640
+Daarmee wordt de groep geplaatst in de bredere Azure-locatie waar uw VM's en ondersteunende services worden uitgevoerd.
+
+00:06:49.800 --> 00:06:51.560
+U kunt ook een beschikbaarheidszone kiezen.
+
+00:06:51.560 --> 00:06:55.460
+Een beschikbaarheidszone is een aparte fysieke locatie binnen één Azure-regio.
+
+00:06:55.600 --> 00:06:58.660
+Elke zone gebruikt zijn eigen stroomvoorziening, koeling en netwerkapparatuur.
+
+00:06:58.800 --> 00:07:01.680
+Als een probleem één zone treft, kan een andere zone gewoon blijven werken.
+
+00:07:01.900 --> 00:07:04.040
+Dat betekent dat een hostgroep tot één zone behoort.
+
+00:07:04.240 --> 00:07:07.680
+Wanneer u zoneplaatsing kiest, kunt u één hostgroep niet over meerdere zones verspreiden.
+
+00:07:07.880 --> 00:07:11.760
+Als u toepassing in zone 1 en zone 2 moet draaien, maakt u aparte hostgroepen.
+
+00:07:11.920 --> 00:07:14.480
+De ene groep komt in zone 1, de andere in zone 2.
+
+00:07:14.720 --> 00:07:17.800
+Vervolgens voegt u hosts toe aan elke groep en verdeelt u uw VM's erover.
+
+00:07:17.800 --> 00:07:23.940
+Dat klinkt als extra configuratie, en dat is het ook, maar u bepaalt waar de fysieke grenzen liggen voordat een storing zich voordoet.
+
+00:07:24.100 --> 00:07:27.800
+Nadat de hostgroep is aangemaakt, maakt u er dedicated hosts in aan.
+
+00:07:28.000 --> 00:07:34.220
+Elke host wordt gekoppeld aan een fysieke server in een Azure datacenter en Azure reserveert die capaciteit wanneer de host wordt gemaakt.
+
+00:07:34.420 --> 00:07:37.460
+U selecteert het hosttype op basis van de VM-familie die u wilt gebruiken.
+
+00:07:37.620 --> 00:07:40.660
+Azure wijst u vervolgens een server toe waarop compatibele VM's kunnen worden uitgevoerd.
+
+00:07:40.660 --> 00:07:42.140
+Plan in deze fase vooruit.
+
+00:07:42.320 --> 00:07:51.580
+Als uw toepassing vandaag een bepaalde VM-familie gebruikt, maar later een andere familie nodig heeft die mogelijk een ander type dedicated host vereist, verandert een host niet in een ander hardware type nadat u deze hebt gemaakt.
+
+00:07:51.780 --> 00:07:55.640
+De keuze voor het hosttype begint dus met de VM-groottes die uw workloads daadwerkelijk nodig hebben.
+
+00:07:55.860 --> 00:07:58.240
+Zodra de hosts gereed zijn, plaatst u de VM's erop.
+
+00:07:58.320 --> 00:08:01.440
+U kunt een specifieke host selecteren als u de plaatsing direct wilt beheren.
+
+00:08:01.440 --> 00:08:06.220
+U kunt bijvoorbeeld besluiten dat de ene applicatie VM op host A hoort en de andere op host B.
+
+00:08:06.320 --> 00:08:11.040
+Azure kan VM's ook automatisch in een hostgroep plaatsen wanneer automatische plaatsing is ingeschakeld.
+
+00:08:11.200 --> 00:08:16.300
+In dat geval geeft u Azure aan welke hostgroep u wilt gebruiken en kiest Azure een beschikbare host met voldoende capaciteit.
+
+00:08:16.520 --> 00:08:20.700
+U blijft binnen uw gereserveerde hardware, maar Azure neemt de uiteindelijke plaatsingskeuze voor u uit handen.
+
+00:08:20.900 --> 00:08:22.060
+Beide benaderingen werken.
+
+00:08:22.260 --> 00:08:25.420
+Handmatige plaatsing geeft u een duidelijk beeld van waar elke VM precies draait.
+
+00:08:25.700 --> 00:08:29.440
+Automatische plaatsing kan het werk vereenvoudigen wanneer u meerdere hosts en compatibele VM's hebt,
+
+00:08:29.440 --> 00:08:31.640
+maar nog steeds voldoende vrije ruimte op die hosts nodig hebt.
+
+00:08:31.780 --> 00:08:34.480
+Azure controleert de capaciteit bij het opstarten van elke VM.
+
+00:08:34.660 --> 00:08:39.600
+Een host heeft mogelijk wel processorcapaciteit, maar de VM moet ook passen binnen de ondersteunde grote familie van de host.
+
+00:08:39.760 --> 00:08:42.080
+Plaatsing gaat dus niet alleen over het vinden van vrije ruimte.
+
+00:08:42.240 --> 00:08:44.980
+De VM moet overeenkomen met het type server dat u hebt gereserveerd.
+
+00:08:45.220 --> 00:08:47.480
+Zones beschermen u tegen een groter probleem op de site.
+
+00:08:47.840 --> 00:08:49.920
+Foutdomeinen helpen bij een kleiner hardwareprobleem.
+
+00:08:50.140 --> 00:08:52.520
+Denk aan de rijen server racks in een datacenter.
+
+00:08:52.740 --> 00:08:55.740
+Een foutdomein scheidt hosts over verschillende fysieke rackgroepen,
+
+00:08:55.740 --> 00:08:59.760
+waardoor de kans kleiner is dat een probleem op rackniveau elke host in uw ontwerp beïnvloedt.
+
+00:08:59.880 --> 00:09:03.380
+Wanneer u een hostgroep maakt, kiest u het aantal foutdomeinen dat u nodig hebt.
+
+00:09:03.660 --> 00:09:07.200
+Vervolgens wijst u elke host toe aan een foutdomein wanneer u hosts maakt.
+
+00:09:07.380 --> 00:09:10.080
+Uw VM's hoeven geen eigen foutdomeininstelling te hebben.
+
+00:09:10.260 --> 00:09:11.720
+De host bepaalt die plaatsing.
+
+00:09:11.920 --> 00:09:13.200
+Eén detail is hier belangrijk.
+
+00:09:13.440 --> 00:09:16.920
+Twee hosts die aan verschillende foutdomeinen zijn toegewezen, krijgen meer scheiding,
+
+00:09:17.120 --> 00:09:20.440
+maar hosts met hetzelfde foutdomein worden niet automatisch naast elkaar geplaatst.
+
+00:09:20.600 --> 00:09:23.480
+Een foutdomein is bedoeld om het risico op gedeelde storingen te verminderen,
+
+00:09:23.480 --> 00:09:25.220
+niet om machines dicht bij elkaar te plaatsen.
+
+00:09:25.400 --> 00:09:26.940
+Laten we een eenvoudig voorbeeld nemen.
+
+00:09:27.200 --> 00:09:29.620
+Stel dat uw bedrijf een interne bestelapplicatie gebruikt.
+
+00:09:29.820 --> 00:09:32.660
+Deze applicatie heeft twee virtuele machines, VM's, die hetzelfde werk doen,
+
+00:09:32.760 --> 00:09:35.320
+en een load balancer stuurt gebruikers naar de VM die op dat moment beschikbaar is.
+
+00:09:35.460 --> 00:09:37.040
+U maakt twee dedicated hosts aan.
+
+00:09:37.220 --> 00:09:38.500
+Host A komt in foutdomein 1.
+
+00:09:38.860 --> 00:09:40.140
+Host B komt in foutdomein 2.
+
+00:09:40.560 --> 00:09:42.960
+Vervolgens plaatst u één applicatie VM op elke host.
+
+00:09:43.120 --> 00:09:45.340
+Als Azure hardware problemen op host A moet oplossen,
+
+00:09:45.540 --> 00:09:47.500
+kan de VM op host A tijdelijk niet beschikbaar zijn,
+
+00:09:47.620 --> 00:09:49.540
+maar de tweede VM op host B blijft operationeel,
+
+00:09:49.660 --> 00:09:51.560
+zodat medewerkers bestellingen kunnen blijven plaatsen.
+
+00:09:51.560 --> 00:09:52.940
+Dat is het doel van het ontwerp.
+
+00:09:53.020 --> 00:09:55.960
+U koopt geen twee hosts omdat u het prettig vindt om voor twee hosts te betalen.
+
+00:09:56.120 --> 00:09:59.320
+U gebruikt aparte hosts omdat een tweede kopie van de applicatie alleen nuttig is
+
+00:09:59.320 --> 00:10:01.420
+als deze niet afhankelijk is van dezelfde fysieke machine.
+
+00:10:01.760 --> 00:10:04.020
+Hetzelfde principe geldt voor beschikbaarheidszones.
+
+00:10:04.360 --> 00:10:07.960
+Als u één applicatie VM in een hostgroep in zone 1 plaatst
+
+00:10:07.960 --> 00:10:10.000
+en een andere in een hostgroep in zone 2,
+
+00:10:10.160 --> 00:10:12.660
+bent u beschermd tegen problemen die een hele zone treffen.
+
+00:10:12.880 --> 00:10:16.800
+Het vereist meer planning en uw applicatie moet op meer dan één locatie kunnen draaien,
+
+00:10:16.940 --> 00:10:18.780
+maar het creëert bredere scheidingsgrenzen.
+
+00:10:18.780 --> 00:10:21.220
+De bouwstenen volgen dus een eenvoudige volgorde.
+
+00:10:21.420 --> 00:10:23.540
+Kies de regio, maak een of meer hostgroepen aan,
+
+00:10:23.700 --> 00:10:27.120
+gebruik zones wanneer uw app scheiding nodig heeft tussen fysieke Azure locaties,
+
+00:10:27.300 --> 00:10:29.960
+voeg dedicated hosts toe en plaats deze hosts in foutdomeinen
+
+00:10:29.960 --> 00:10:31.820
+wanneer u scheiding op rackniveau nodig hebt
+
+00:10:31.820 --> 00:10:35.440
+en spreid vervolgens uw VMs zodat niet één host alle kopieën van de applicatie bevat.
+
+00:10:35.600 --> 00:10:37.880
+Een private host geeft u meer controle over de plaatsing,
+
+00:10:38.000 --> 00:10:39.960
+maar hardware kan nog steeds reparatie nodig hebben.
+
+00:10:40.320 --> 00:10:42.500
+Isolatie, beveiliging en onderhoudscontrole.
+
+00:10:42.740 --> 00:10:45.780
+Laten we het hebben over wat fysieke isolatie daadwerkelijk verandert.
+
+00:10:45.780 --> 00:10:51.000
+Uw VMs op een dedicated host delen die fysieke server niet met de VMs van andere Azure-klanten.
+
+00:10:51.220 --> 00:10:53.700
+Als uw team regels heeft over hardware voor één tenant,
+
+00:10:53.840 --> 00:10:55.780
+geeft dit u een duidelijk antwoord tijdens een beveiligingscontrole.
+
+00:10:56.600 --> 00:11:00.080
+Die workloads draaien op capaciteit die speciaal voor uw organisatie is gereserveerd.
+
+00:11:00.220 --> 00:11:01.880
+Het is een schone lei waar u naar kunt verwijzen
+
+00:11:01.880 --> 00:11:04.860
+wanneer een contactbedrijfsbeleid of toezichthouder omscheiding op hostniveau vraagt.
+
+00:11:05.020 --> 00:11:06.300
+Maar er is iets belangrijks om te weten,
+
+00:11:06.460 --> 00:11:09.680
+dedicated hardware is niet hetzelfde als volledige controle over alles wat eronder ligt.
+
+00:11:09.860 --> 00:11:12.520
+Azure beheert nog steeds het datacenter en het fysieke platform.
+
+00:11:12.520 --> 00:11:16.600
+Microsoft regelt de stroomvoorziening, koeling, netwerken, defecte componenten
+
+00:11:16.600 --> 00:11:19.100
+en de virtualisatielaag die ervoor zorgt dat uw VMs draaien.
+
+00:11:19.220 --> 00:11:22.640
+U kunt de host voor uw workloads kiezen, maar u wordt niet de datacenterbeheerder.
+
+00:11:22.840 --> 00:11:24.120
+Dat is een belangrijk verschil.
+
+00:11:24.320 --> 00:11:26.580
+Uw beveiligingsverantwoordelijkheden blijven ook hetzelfde.
+
+00:11:26.720 --> 00:11:29.240
+U moet nog steeds het besturingssysteem in elke VM beschermen.
+
+00:11:29.360 --> 00:11:32.760
+U beheert nog steeds identiteiten, netwerkregels en updates in het gastbesturingssysteem.
+
+00:11:32.900 --> 00:11:35.040
+U beheert nog steeds de toegang tot uw apps en gegevens.
+
+00:11:35.240 --> 00:11:37.700
+Een dedicated host verandert de locatie waar de VM draait.
+
+00:11:37.700 --> 00:11:39.740
+Het patcht geen onbeveiligde VM voor u.
+
+00:11:39.940 --> 00:11:40.840
+Dat blijft uw taak.
+
+00:11:41.040 --> 00:11:43.720
+Sommige workloads hechten echter veel waarde aan de timing van onderhoud.
+
+00:11:43.900 --> 00:11:46.700
+Azure werkt het platform onder uw VMs periodiek bij om de betrouwbaarheid,
+
+00:11:46.880 --> 00:11:50.400
+prestaties en beveiliging te verbeteren of ondersteuning voor nieuwe functionaliteiten toe te voegen.
+
+00:11:50.580 --> 00:11:53.180
+Het meeste onderhoud veroorzaakt weinig tot geen verstoring,
+
+00:11:53.440 --> 00:11:55.840
+maar sommige applicaties merken zelfs een korte pauze.
+
+00:11:56.000 --> 00:12:00.700
+Een handelssysteem, een fabrieksysteem of een strak getimed bedrijfsproces kan dit merken.
+
+00:12:00.900 --> 00:12:04.660
+Een dedicated host geeft u controle over het onderhoud van het ondersteunde platform.
+
+00:12:04.660 --> 00:12:08.280
+U kunt een reguliere update uitstelen en deze uitvoeren wanneer uw team dat wil,
+
+00:12:08.400 --> 00:12:10.880
+binnen een doorlopend onderhoudsvenster van 35 dagen.
+
+00:12:11.120 --> 00:12:12.780
+Dat geeft je de ruimte om je voor te bereiden.
+
+00:12:13.000 --> 00:12:14.400
+Misschien breng je gebruikers eerst op de hoogte,
+
+00:12:14.560 --> 00:12:16.400
+misschien verplaats je het verkeer naar een andere kopie van de app,
+
+00:12:16.600 --> 00:12:18.340
+misschien plan je het werk in tijdens een rustigere periode.
+
+00:12:18.500 --> 00:12:20.300
+Het punt is niet dat het onderhoud verdwijnt.
+
+00:12:20.460 --> 00:12:23.720
+Het punt is dat je de timing kunt kiezen binnen het tijdsvenster dat Azure toestaat.
+
+00:12:23.900 --> 00:12:27.040
+Zodra dat venster is afgelopen, voert Azure het geplande onderhoud uit.
+
+00:12:27.240 --> 00:12:30.520
+Zie je het dus als gecontroleerde planning, niet als een permanente knop om het over te slaan.
+
+00:12:30.520 --> 00:12:33.160
+Er is nog een detail dat van invloed is op hoe je de app ontwerpt.
+
+00:12:33.360 --> 00:12:36.180
+Azure Dedicated Host ondersteunt geen live migratie.
+
+00:12:36.360 --> 00:12:40.380
+Bij sommige gedeelde Azure configuraties kan Azure een draaiende VM naar andere hardware verplaatsen
+
+00:12:40.380 --> 00:12:41.900
+met weinig of geen zichtbare onderbreking.
+
+00:12:42.140 --> 00:12:43.700
+Dedicated Hosts werken anders.
+
+00:12:43.940 --> 00:12:45.840
+Als de onderliggende host een storing vertoont,
+
+00:12:46.040 --> 00:12:49.680
+kan Azure deze herstellen door de host en de VM's naar gezonde hardware te verplaatsen
+
+00:12:49.680 --> 00:12:51.480
+en de VM's vervolgens opnieuw op te starten.
+
+00:12:51.660 --> 00:12:54.280
+Dit proces brengt een korte periode van downtime met zich mee.
+
+00:12:54.280 --> 00:12:58.740
+De host keert terug met dezelfde basisinstellingen, regio, hostgroep, foutdomein en hosttype,
+
+00:12:58.900 --> 00:13:01.620
+maar je VM's moeten opnieuw worden opgestart als onderdeel van het herstel.
+
+00:13:01.760 --> 00:13:05.660
+Je kunt er bij het aanmaken van de host ook voor kiezen of Azure deze automatisch vervangt
+
+00:13:05.660 --> 00:13:06.200
+na een storing.
+
+00:13:06.480 --> 00:13:10.280
+Teams met strikte compliance-eisen kiezen er mogelijk voor om Azure de host niet automatisch
+
+00:13:10.280 --> 00:13:13.640
+te laten vervangen, omdat ze een sterkere verbinding nodig hebben tussen hun host resource
+
+00:13:13.640 --> 00:13:14.640
+en de onderliggende machine.
+
+00:13:14.880 --> 00:13:17.160
+Die keuze brengt echter ook meer verantwoordelijkheid met zich mee.
+
+00:13:17.340 --> 00:13:20.900
+Als de host niet kan herstellen, moet u mogelijk een andere host aanmaken en de VM's zelf verplaatsen.
+
+00:13:20.900 --> 00:13:23.480
+Ga er dus niet vanuit dat één Dedicated Host nooit uitvalt.
+
+00:13:23.480 --> 00:13:26.060
+Zorg ervoor dat de applicatie een hoststoring kan overleven.
+
+00:13:26.240 --> 00:13:28.600
+Draai kopieën van belangrijke workloads op aparte hosts.
+
+00:13:28.860 --> 00:13:30.240
+Gebruik loadbalancing waar nodig.
+
+00:13:30.500 --> 00:13:32.460
+Test of een app probleemloos opnieuw kan opstarten.
+
+00:13:32.720 --> 00:13:36.160
+Zorg dat u backups en herstelplannen paraat hebt, want fysieke isolatie neemt de normale
+
+00:13:36.160 --> 00:13:37.820
+risico's van draaiende software niet weg.
+
+00:13:37.980 --> 00:13:42.180
+En zodra u een volledige fysieke server reserveert, wordt de volgende vraag heel praktisch.
+
+00:13:42.400 --> 00:13:45.160
+Waar betaalt u voor en hoeveel van die servers zult u daadwerkelijk gebruiken?
+
+00:13:45.640 --> 00:13:48.100
+Prijzen, licenties en de capaciteitsvalkuil.
+
+00:13:48.100 --> 00:13:51.280
+Bij een normale Azure VM denkt u meestal in VM-prijzen.
+
+00:13:51.280 --> 00:13:55.220
+U kiest een grote, gebruikt deze zolang als nodig is en betaalt voor het rekengebruik
+
+00:13:55.220 --> 00:13:55.740
+van die VM.
+
+00:13:55.960 --> 00:13:57.880
+Een Dedicated Host draait dat idee om.
+
+00:13:58.020 --> 00:14:02.360
+Je betaalt voor de fysieke host zelf, ongeacht of er één VM, tien compatibele VM's of helemaal
+
+00:14:02.360 --> 00:14:03.440
+geen VM's op draaien.
+
+00:14:03.620 --> 00:14:07.480
+Azure factureert de host zolang deze is toegewezen, omdat Azure die fysieke capaciteit voor jouw
+
+00:14:07.480 --> 00:14:08.760
+organisatie heeft gereserveerd.
+
+00:14:08.940 --> 00:14:10.360
+Dat is de valkuil van capaciteit.
+
+00:14:10.600 --> 00:14:13.260
+Stel je voor dat je een grote vergaderruimte voor een hele dag reserveert, maar daar komen
+
+00:14:13.260 --> 00:14:14.080
+maar twee mensen opdagen.
+
+00:14:14.260 --> 00:14:15.760
+De ruimte kost nog steeds hetzelfde.
+
+00:14:15.920 --> 00:14:17.880
+Een Dedicated Host werkt ongeveer hetzelfde.
+
+00:14:17.880 --> 00:14:21.380
+Ongebruikte processorcapaciteit en geheugen verlagen de factuur van de host niet.
+
+00:14:21.520 --> 00:14:25.240
+De VM's die je op die host plaatst, verschijnen nog steeds op je Azure factuur, maar de rekenkosten
+
+00:14:25.240 --> 00:14:28.060
+ervan worden als nul weergegeven, omdat je al voor de host hebt betaald.
+
+00:14:28.180 --> 00:14:30.300
+Het gebruik van de VM's kan nog steeds geld kosten.
+
+00:14:30.560 --> 00:14:32.720
+Software licenties kunnen ook nog steeds geld kosten.
+
+00:14:33.000 --> 00:14:35.940
+Lees een rekenkostenprijs van nul voor een VM dus niet als nul kosten.
+
+00:14:36.180 --> 00:14:39.460
+Het betekent alleen dat de rekenkosten van elke VM naar de host zijn verplaatst.
+
+00:14:39.660 --> 00:14:42.520
+Voordat je een host aanmaakt, maak je een lijst van de VM's die je daar wilt draaien.
+
+00:14:42.520 --> 00:14:46.460
+Kijk naar hun VM-familie, hun processorbehoeften en de totale capaciteit die ze zullen gebruiken.
+
+00:14:46.460 --> 00:14:49.800
+Vergelijk dat abonnement vervolgens met de capaciteit van het hosttype dat beschikbaar
+
+00:14:49.800 --> 00:14:50.820
+is in jouw Azure-regio.
+
+00:14:51.060 --> 00:14:52.820
+Dit is geen aankoop die je zomaar even doet.
+
+00:14:53.000 --> 00:14:57.120
+Een host ondersteunt VM's uit de bijbehorende VM-familie en heeft een vaste capaciteit.
+
+00:14:57.320 --> 00:15:01.140
+Je kunt verschillende compatibele VM-formaten combineren, maar elke VM die je toevoegt neemt
+
+00:15:01.140 --> 00:15:02.120
+een deel van de host in beslag.
+
+00:15:02.340 --> 00:15:04.660
+Zodra de capaciteit op is, past er geen VM meer op.
+
+00:15:04.800 --> 00:15:06.220
+Er is nog een ander planningsaspect.
+
+00:15:06.380 --> 00:15:09.200
+Je kunt een dedicated host niet meer aanpassen nadat je deze hebt aangemaakt.
+
+00:15:09.200 --> 00:15:12.580
+Als je later een ander hosttype of een andere hardwaregeneratie nodig hebt, moet je een nieuwe
+
+00:15:12.580 --> 00:15:14.360
+host aanmaken en de migratie voor je VM's plannen.
+
+00:15:14.360 --> 00:15:17.880
+Dat betekent dat de hostkeuze moet aansluiten op zowel je huidige workload als je verwachte
+
+00:15:17.880 --> 00:15:19.120
+behoeften in de nabije toekomst.
+
+00:15:19.280 --> 00:15:22.220
+Een dedicated host is vaak geschikt voor workloads die constant draaien.
+
+00:15:22.420 --> 00:15:25.400
+Misschien heb je een groep Windows-server VM's die de hele dag doordraaien.
+
+00:15:25.560 --> 00:15:29.240
+Of misschien heb je SQL-server workloads die al een vaste capaciteit nodig hebben.
+
+00:15:29.400 --> 00:15:32.620
+Als die VM's een groot deel van een host kunnen vullen, kan prijsstelling op hostniveau
+
+00:15:32.620 --> 00:15:33.380
+een goede optie zijn.
+
+00:15:33.540 --> 00:15:37.200
+Maar als je workload wekelijks verandert of slechts voor korte periodes draait, is een reguliere
+
+00:15:37.200 --> 00:15:38.760
+Azure-VM wellicht een betere keuze.
+
+00:15:39.020 --> 00:15:42.040
+Reguliere VM's bieden meer flexibiliteit om te groeien en te krimpen zonder de kosten
+
+00:15:42.040 --> 00:15:43.240
+van ongebruikte fysieke ruimte.
+
+00:15:43.500 --> 00:15:45.340
+Licenties kunnen de berekening echter veranderen.
+
+00:15:45.480 --> 00:15:49.000
+Azure Hybrid Benefit stelt in aanmerking komende klanten in staat om bestaande Windows-server
+
+00:15:49.000 --> 00:15:51.100
+en SQL-server licenties in Azure te gebruiken.
+
+00:15:51.260 --> 00:15:55.120
+Voor een dedicated host kan dit het softwaregedeelte van de kosten verlagen, mits uw licenties voldoen
+
+00:15:55.120 --> 00:15:56.080
+aan de huidige voorwaarden.
+
+00:15:56.280 --> 00:15:58.180
+Het woord in aanmerking komend is belangrijk.
+
+00:15:58.520 --> 00:16:02.580
+Licenties zijn afhankelijk van de producteditie, het licentietype, software assurance of gelijkwaardige
+
+00:16:02.580 --> 00:16:05.100
+abonnementsrechten en de regels die van toepassing zijn op uw organisatie.
+
+00:16:05.100 --> 00:16:08.480
+Ga er niet vanuit dat elke oude licentie op dezelfde manier naar een dedicated host kan
+
+00:16:08.480 --> 00:16:09.240
+worden overgezet.
+
+00:16:09.380 --> 00:16:14.100
+Voor sommige organisaties kunnen Windows-server datacenter licenties of SQL-server enterprise
+
+00:16:14.100 --> 00:16:18.160
+licenties met de vereiste rechten onbeperkte virtualisatierechten bieden op een dedicated
+
+00:16:18.160 --> 00:16:21.560
+host, nadat de beschikbare fysieke cores op die host zijn gelicentieerd.
+
+00:16:21.860 --> 00:16:26.640
+Simpel gezegd, in plaats van elke Windows-server of SQL-server VM afzonderlijk te licentieren,
+
+00:16:26.840 --> 00:16:30.960
+kunnen ze de fysieke cores van de host licentieren en zoveel in aanmerking komende VM's draaien
+
+00:16:30.960 --> 00:16:32.020
+als de host fysiek aan kan.
+
+00:16:32.020 --> 00:16:36.260
+Dit kan een groot verschil maken wanneer één host veel Windows-server of SQL-server VM's
+
+00:16:36.260 --> 00:16:36.480
+host.
+
+00:16:36.780 --> 00:16:39.140
+Licenties creëren echter geen extra capaciteit.
+
+00:16:39.320 --> 00:16:42.920
+U kunt onbeperkte virtualisatierechten hebben onder de juiste licentievoorwaarden, maar de
+
+00:16:42.920 --> 00:16:46.020
+host voert alleen de VM's uit die binnen de daadwerkelijke processor- en geheugenlimieten
+
+00:16:46.020 --> 00:16:46.340
+passen.
+
+00:16:46.480 --> 00:16:48.880
+De licentieregel wijzigt het softwarekostenmodel.
+
+00:16:49.080 --> 00:16:51.440
+Het maakt van één server geen onbeperkte server.
+
+00:16:51.700 --> 00:16:54.180
+Azure biedt ook reserveringen voor dedicated hosts.
+
+00:16:54.400 --> 00:16:57.980
+Een reservering is een langere verbintenis voor een passend hosttype en locatie.
+
+00:16:57.980 --> 00:17:01.920
+Dit kan de hostkosten verlagen voor stabiele, langdurige behoeften, maar het betekent ook
+
+00:17:01.920 --> 00:17:04.060
+dat u erop gokt dat u die capaciteit blijft gebruiken.
+
+00:17:04.240 --> 00:17:06.260
+Dat is verstandig wanneer de workload stabiel is.
+
+00:17:06.440 --> 00:17:10.080
+Het is riskant wanneer de workload mogelijk verdwijnt, van VM-familie veranderd of binnenkort
+
+00:17:10.080 --> 00:17:11.340
+naar een andere regio verhuisd.
+
+00:17:11.500 --> 00:17:15.620
+Gebruik de Azure Price Calculator voor de regio en het hosttype dat u wilt gebruiken.
+
+00:17:15.840 --> 00:17:20.580
+Controleer de huidige prijslijst voor dedicated hosts en vraag vervolgens uw Microsoft licentiecontact
+
+00:17:20.580 --> 00:17:23.600
+persoon of partner om te bevestigen wat uw bestaande licenties toestaan.
+
+00:17:23.600 --> 00:17:29.020
+U hebt een volledig overzicht nodig, hostprijs, opslag, netwerkgebruik, backup, software licenties,
+
+00:17:29.220 --> 00:17:32.980
+gereserveerde capaciteit en de kosten van capaciteit waarvoor u betaalt maar die u niet gebruikt.
+
+00:17:33.140 --> 00:17:36.400
+Een dedicated host kan de kosten verlagen, mits correct geconfigureerd.
+
+00:17:36.540 --> 00:17:41.040
+Het kan ook een kleine groep VM's veranderen in een zeer dure privéserver, dus plan zorgvuldig
+
+00:17:41.040 --> 00:17:43.140
+en je weet aan welke kant van die vergelijking je staat.
+
+00:17:43.480 --> 00:17:45.880
+Wanneer is een dedicated host geschikt en wanneer niet?
+
+00:17:46.120 --> 00:17:51.020
+Laten we het vandaag hebben over wanneer een Azure dedicated host daadwerkelijk zinvol is en wanneer niet.
+
+00:17:51.020 --> 00:17:56.400
+Stel je voor, je bedrijf heeft een regel die zegt dat je servers fysiek gescheiden moeten zijn van die van anderen
+
+00:17:56.400 --> 00:17:58.460
+of misschien vereist een klant contract dat.
+
+00:17:58.620 --> 00:18:00.400
+Een dedicated host biedt je die scheiding.
+
+00:18:00.600 --> 00:18:03.120
+Het is alsof je een heel huis huurt in plaats van een appartement.
+
+00:18:03.320 --> 00:18:08.380
+Je krijgt volledige controle over het gebouw, maar je betaalt voor de hele ruimte, ongeacht of je elke kamer gebruikt of niet.
+
+00:18:08.720 --> 00:18:11.160
+Licenties kunnen je ook richting een dedicated host sturen.
+
+00:18:11.160 --> 00:18:16.020
+Als je al licenties hebt voor Windows Server of SQL Server en je een constant aantal VM's draait,
+
+00:18:16.120 --> 00:18:18.560
+kan de prijs op hostniveau je een aanzienlijk bedrag besparen.
+
+00:18:18.720 --> 00:18:20.300
+Maar er is een addertje onder het gras.
+
+00:18:20.300 --> 00:18:24.260
+Je moet genoeg VM's draaien om de server te vullen, anders klopt de berekening niet.
+
+00:18:24.400 --> 00:18:27.540
+En bovendien moet je applicatie onderhoud soepel kunnen afhandelen.
+
+00:18:27.740 --> 00:18:30.480
+Met een dedicated host kunt u zelf bepalen wanneer de host wordt bijgewerkt,
+
+00:18:30.600 --> 00:18:33.800
+maar als uptime belangrijk is, zou uw applicatie op minstens twee hosts moeten draaien.
+
+00:18:33.940 --> 00:18:36.800
+Een host wordt offline gehaald voor updates, de andere blijft gewoon draaien.
+
+00:18:36.940 --> 00:18:39.660
+Aan de andere kant is een dedicated host niet voor elk scenario geschikt.
+
+00:18:39.660 --> 00:18:43.600
+Als u slechts één of twee kleine VM's hebt die vaak veranderen, is het waarschijnlijk overbodig.
+
+00:18:43.740 --> 00:18:46.440
+Hetzelfde geldt voor kortlopende projecten die snel komen en gaan.
+
+00:18:46.440 --> 00:18:52.260
+In die gevallen zijn reguliere Azure VM's eenvoudiger en goedkoper, omdat u betaalt voor de capaciteit die u gebruikt, niet voor de hele server.
+
+00:18:52.460 --> 00:18:53.720
+Hier is een korte checklist.
+
+00:18:54.020 --> 00:18:55.140
+Stel uzelf drie vragen.
+
+00:18:55.300 --> 00:18:58.280
+Heeft u echt een fysieke server nodig die exclusief voor u is bedoeld?
+
+00:18:58.520 --> 00:19:01.700
+Gebruiken uw VM's daadwerkelijk voldoende van de host om de kosten te rechtvaardigen?
+
+00:19:01.840 --> 00:19:04.580
+Kan uw applicatie blijven draaien als één host niet beschikbaar is?
+
+00:19:04.580 --> 00:19:07.940
+Als het antwoord op de eerste vraag nee is, begin dan met reguliere VM's.
+
+00:19:08.060 --> 00:19:10.600
+Als het antwoord op de tweede vraag nee is, wees dan voorzichtig.
+
+00:19:10.800 --> 00:19:14.340
+U lost mogelijk een technische vereiste op, maar creëert tegelijkertijd een budgetprobleem.
+
+00:19:14.480 --> 00:19:16.500
+Kortom, kies het juiste niveau van controle.
+
+00:19:16.780 --> 00:19:18.020
+Dit is de kern van de zaak.
+
+00:19:18.180 --> 00:19:23.340
+Hoewel een dedicated host je een privé-fysieke server in de cloud biedt, betaal je voor die server ongeacht of je hem volledig benut.
+
+00:19:23.500 --> 00:19:26.460
+Kies daarom de juiste tool die aansluit bij je workload, niet andersom.
+
+00:19:26.600 --> 00:19:28.740
+Bedankt voor het luisteren naar Microsoft Knowledge Nuggets.
+
+00:19:28.920 --> 00:19:29.920
+Ik ben Mirko Peters.
+
+00:19:30.160 --> 00:19:33.000
+Als dit je geholpen heeft, abonneer je dan op M365FM.
+
+00:19:33.000 --> 00:19:37.700
+In de volgende aflevering bespreken we hoe je de Azure Compute optie kiest die daadwerkelijk bij je workload past,
+
+00:19:37.920 --> 00:19:39.900
+zodat je niet betaalt voor ongebruikte serverruimte.

@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-24
 topics: [fabric-data-agents, copilot, power-bi, fabric]
+video: 2rojsAy6EnI
+video_title: "The AI Chatbot That Knows All Your Data How Copilot and Fabric Data Agents Unify CRM, ERP and Data"
+video_date: 2026-10-29
 keypoints:
   - "Two routes exist: built-in Power BI data answering in Copilot Chat, and a Fabric data agent that you publish to the Agent Store."
   - "A data agent needs a paid F2 or higher Fabric capacity (or Power BI Premium P1 or higher with Fabric enabled) and a Copilot license for each user."
@@ -81,7 +84,7 @@ From the concept page:
 
 - The agent is read-only. It generates read queries only and cannot change data.
 - It works with structured data. Unstructured files such as PDF or Word are not supported unless ingested as tables.
-- Responses are capped at 25 rows and 25 columns, and English gives the best results.
+- Responses are capped at 25 rows and 25 columns, and Learn says non-English languages are not currently supported, so write questions, instructions and examples in English.
 - Queries fail if the data source's capacity and the agent's capacity are in different regions.
 - Purview policies can block queries or produce incomplete answers.
 

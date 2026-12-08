@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>Your accounting system is the last place you should expect to answer the big questions about your business. That sounds backwards, because Business Central already holds all the important numbers. But a system built to record what happened was never built to explain why it happened. That explanation belongs in Microsoft Fabric, and moving Business Central data there is far less mysterious than it sounds.</p>\n<p>This article walks through what Business Central actually is, what Fabric and OneLake add, why analytics should live outside your ERP, the three practical ways to move the data, and the pitfalls that trip up real projects.</p>\n\n<h2>What Business Central Really Is: The System of Record</h2>\n<p>Business Central is Microsoft's ERP platform. ERP stands for Enterprise Resource Planning, which sounds heavy, but the job is simple to describe: it is the software a company uses for daily management, so finance, sales, inventory and purchasing live in one place. When someone in the warehouse books a delivery, that record lands in Business Central. When a customer pays an invoice, that information lands there too. Everything the business does leaves a trace in the system.</p>\n<p>The list of what Business Central captures is longer than most people expect:</p>\n<ul>\n<li>Customers and vendors</li>\n<li>Items and inventory levels</li>\n<li>Purchase and sales orders</li>\n<li>Invoices and payments</li>\n<li>The general ledger, where all the money is tied together</li>\n</ul>\n<p>The key word is <strong>transactions</strong>. Business Central is designed to capture what happens, quickly and accurately, even when hundreds of people work in it at the same time. Think of it as your system of record: the place you trust when you want to know what actually happened.</p>\n<p>That design decision shapes everything else. A system tuned for recording transactions is tuned for one kind of work, and that work does not extend to analysis.</p>\n\n<h2>Why Business Central's Built-In Reporting Eventually Falls Short</h2>\n<p>Analysis asks different questions. It combs through years of history, adds up thousands of rows and compares them across departments and regions. Business Central can answer some of these questions and ships with reports that cover many everyday needs. Push further, though, and you are asking a recording tool to behave like a research tool.</p>\n<p>Most companies notice the gap in the same way. The built-in reports cover the basics, and that is enough for a while. Then the questions get sharper. Teams want to know how margins developed over three years, which region is losing money, and what happens to cash flow if the biggest customer pays late. These questions cut across every area of the ERP system, and they get harder the moment someone has to pull the numbers by hand.</p>\n<p>So Business Central keeps running the business, and the big questions need a home somewhere else.</p>\n\n<h2>What Are Microsoft Fabric and OneLake?</h2>\n<p>Microsoft Fabric is Microsoft's analytics platform. It brings data integration, data engineering, data science, real-time analytics and business intelligence together in one place. For a beginner, the useful way to think about it is this: Fabric is where a company collects its data, prepares it and turns it into reports and answers.</p>\n<h3>OneLake: one copy, many tools</h3>\n<p>Underneath Fabric sits OneLake, and this is the part worth understanding. A data lake stores large amounts of data in files rather than in a database. Every Fabric tenant automatically gets one, so there is nothing extra to buy or set up. It is built on Azure Data Lake Storage and stores tables in open formats such as Delta Parquet, so other tools can read them without special connectors.</p>\n<p>The core idea of a data lake is that it holds a single copy of your data. In older setups, teams copied the same information into different systems so every tool could use it, and each copy drifted a little further from the truth. With a data lake it works the other way around. Multiple engines read the same files in the same place, so Power BI, a SQL query and a data science notebook all work from one version of the numbers.</p>\n<p>A second idea matters later. Power BI can read data from a data lake in a mode that loads and refreshes large volumes quickly without creating yet another copy. The data stays where it is, and the reports reach into it. If you have ever waited for a report while the whole system crawled, you know the problem this solves.</p>\n<h3>Capacity and cost</h3>\n<p>You will also hear the word <strong>capacity</strong>. Fabric runs on shared computing power that a company purchases, and that capacity does the heavy lifting when data is moved or reports are refreshed. Keep this term in mind, because costs come back to it.</p>\n\n<h2>Why Analytics Belongs Outside Your ERP System</h2>\n<p>The real tension is that Business Central is very good at running a business, while analytics is a different job with different demands. If you direct heavy analytical queries at a transactional system, you ask it to do two things at once, and both get worse. Reports slow down, and so does day-to-day work.</p>\n<p>You might assume the fix is a bigger database or a faster server. The problem is usually simpler. When a Business Central report drags, it is often one of two things: an inefficient report, or an analytical workload that never belonged in a transactional system in the first place. These two problems need very different solutions, and mixing them up wastes a lot of money.</p>\n<p>It also matters for your bottom line, because the ERP system is where the work gets done. Every minute it spends on a long query is a minute it is not serving the people booking orders and closing the books. Separating the two jobs keeps the transactional system fast and gives analytical work room to breathe.</p>\n<h3>Where Microsoft draws the line</h3>\n<p>Microsoft takes the same view. It points to Business Central's own reports and to Excel and Power BI reports built on its APIs as everyday options, and it positions Fabric for cases that need heavier data analysis or that combine Business Central with other systems. If your question lives inside Business Central, you can often answer it right there. If it spans several systems or needs substantial reworking, you have outgrown the built-in tools.</p>\n<p>There is a catch: most teams reach for a new platform before they have named the question they want to answer. A clear question could have saved the whole project.</p>\n<p>The separation also protects the numbers. When reporting runs against a copy, a slow or poorly written report cannot harm the system your accountants depend on. That safety margin is why the pattern appears everywhere, from two-person firms to large enterprises, and why Fabric exists as a product at all. The books close on time because nothing heavy competes for the system's attention, and analysts get their answers from a copy built for exactly that kind of work.</p>\n\n<h2>Three Ways to Get Business Central Data into Fabric</h2>\n<p>The data has to move, and there is more than one way to do it. Choose the wrong path and projects quietly go off the rails. Three practical paths exist, and each suits a different scale.</p>\n<h3>1. REST APIs and OData</h3>\n<p>Business Central exposes its data through web services in two flavors: REST APIs and OData. An API is an access point through which another program asks Business Central for specific data. OData is a related standard that returns data in a shape tools like Power BI and Excel already understand.</p>\n<p>Pulling data through an API works well when the scope is small. You ask for the customers you need or last quarter's invoices and leave the rest of the database alone. Microsoft's own recommendation is to build these access points as API pages or API queries rather than exposing regular pages, because regular pages carry extra logic that slows them down.</p>\n<p>The catch appears as requirements grow. APIs are doorways, not fire hoses. Business Central Online limits the traffic you can push through, and a request that arrives too fast is rejected with an error instead of a result.</p>\n<h3>2. The open-source export to Azure Data Lake</h3>\n<p>The second path grew out of that limitation. Years ago, Microsoft published an open-source project that exported Business Central data directly into an Azure Data Lake. It pushed only the changes into the lake instead of querying everything from the ERP system. Microsoft archived the original project in 2023 and announced that it would receive no further updates. A community fork keeps it alive.</p>\n<p>For a team already running it and happy with it, there is no reason to start over. For a new project, you take on responsibility for open-source software sitting in the middle of your architecture, and someone has to own it.</p>\n<h3>3. Mirroring</h3>\n<p>The third path is the one Microsoft now manages for you. It is called mirroring, and the idea is to keep an analytical copy of your Business Central data in a lake. You select the companies and tables you want, and the system copies an initial snapshot and keeps it current by syncing only later changes. In Fabric, that copy lands in a lake in the open Delta Parquet format, so the rest of the platform can read it without calling Business Central again.</p>\n<p>Mirroring supports multiple companies and up to a thousand selected tables. Microsoft also ships a configuration package with a curated set of standard tables as a starting point.</p>\n<h3>Comparing the three</h3>\n<p>The first option gives you the most control and the least help. The second relies on a community project you have to maintain. The third trades some control for a managed pipeline that keeps the copy up to date on its own. None of them is wrong; they simply answer different questions, and the question you are actually asking decides which one fits.</p>\n<p>The same discipline applies on the receiving side: ask only for the columns you need, filter at the source, and let the system page through the results instead of pulling every field from every record and sorting later. The choice is not final either. Teams start with an API, outgrow it and move to mirroring once the volume justifies the change.</p>\n\n<h2>How the Data Flow Works from Start to Finish</h2>\n<p>Line the pieces up in a row, because the shape is easier to hold than the individual parts. At one end sits Business Central with the live records of all business activity. At the other end is a report, a dashboard or an AI assistant that needs to analyze that history. In between sits a copy, and the copy is the real subject: it gives analysis something to read without touching the live system.</p>\n<ol>\n<li><strong>Load the history.</strong> You capture everything you need at a single point in time. For Business Central Online, the fastest and least disruptive way is to export the database as a backup file and restore it somewhere built for reading. It may sound clumsy, but it is a one-time step nobody has to repeat.</li>\n<li><strong>Switch to changes only.</strong> Every record in Business Central carries a stamp showing when it was last modified, so the pipeline can query only the rows that changed since the last successful read. Instead of copying the entire dataset every night, you copy the small slice that actually moved. That is the difference between a pipeline that finishes in minutes and one that never quite catches up.</li>\n<li><strong>Land the copy in a lake.</strong> Reporting happens from there. Power BI reads the tables in place, and because the format is open, other tools can read the same tables without a separate export.</li>\n</ol>\n<p>The history load happens once, and everything after it is incremental, so the expensive part of the job is almost immediately behind you. The steady state is small, quiet and cheap to run.</p>\n<p>Once the copy is flowing, adding a new report means pointing a tool at tables that already exist rather than asking the ERP for a favor each time. You can also see where the roles split. Setting up the copy and choosing the important tables is one job. Watching it and fixing problems when a sync fails is another. Building the reports on top is a third. In a small company, one person often wears all three hats, which is fine as long as you know there are three.</p>\n\n<h2>Common Pitfalls and Stumbling Blocks</h2>\n<p>The picture above is clean, and real projects rarely stay that way.</p>\n<h3>Moving data does not fix meaning</h3>\n<p>The first stumbling block has nothing to do with technology. If two departments disagree about what a customer is, or what counts as revenue this month, a copy in a lake will reproduce that disagreement faithfully, only faster and more reliably. Fabric can give you a better data platform, but it cannot decide what gross margin means in your company. If your chart of accounts was built for the reporting the business wanted ten years ago and nobody has revisited it since, no new architecture will rescue the numbers. The fix starts with definitions, not pipelines.</p>\n<h3>Technical limits</h3>\n<p>APIs have limits. Business Central Online throttles incoming traffic that arrives too fast and returns an error your pipeline must handle and retry. Throughput matters too: a single API call can move roughly 2 MB per second, and even with several calls running in parallel, the first copy of a 100 GB database can take nearly a full day. That is a one-time cost, but it is real and shapes how you plan the initial load.</p>\n<h3>The homemade replication trap</h3>\n<p>Once a team starts writing extraction logic by hand, it is easy to keep extending it until you have accidentally built a homemade replication platform: dozens of tables, multiple companies, custom retry logic, and nobody remembers why half of it exists. If you reach that point, look at mirroring instead of writing more code.</p>\n<h3>Ownership and cost</h3>\n<p>Someone has to own the pipeline and know what happens when either Business Central or Fabric changes underneath it. And because Fabric runs on the capacity you pay for, costs grow with data volume and with how often you pull data. A good partner asks three questions before you buy capacity:</p>\n<ul>\n<li>Why is Fabric needed?</li>\n<li>How will data be retrieved without disturbing the live system?</li>\n<li>What does it cost when it runs normally, not just when the first dashboard goes live?</li>\n</ul>\n<p>If you cannot answer those three questions, you are not ready to start building. None of this is a reason to avoid the work. It simply gives the work a shape, and knowing that shape is the main task.</p>\n\n<h2>When You Need Fabric and When You Don't</h2>\n<p>One question saves the most money here: do you actually need Fabric, or is it just the tool everyone keeps mentioning? If you only need a handful of Power BI reports on your Business Central data, you may not need Fabric at all. Business Central already connects to Power BI and offers apps that build ready-made dashboards for you. With limited reporting needs, that is often the whole answer. Adding a platform on top simply gives you an architecture to manage.</p>\n<p>Fabric starts to make sense when:</p>\n<ul>\n<li>You need to combine Business Central with data from other sources, such as a point-of-sale system, a warehouse tool or another company.</li>\n<li>Data volume and the number of questions exceed what the built-in tools handle comfortably.</li>\n<li>You want one central place where your tools, including AI, work from the same trusted copy.</li>\n</ul>\n<p>The decision should not begin with the platform. It should begin with requirements: what you need from Business Central, how often it must change, what else has to be added and who will use it. Then pick the smallest setup that answers those questions. Sometimes that is an API, sometimes mirroring into a lake, and sometimes the right answer is to leave the architecture alone and fix the reporting you already have. That last option is easy to skip, but it is the most likely to be right.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Name the question you want to answer before you choose a platform, and check whether a simple tool can already handle it today.</li>\n<li>Treat Business Central as the system of record for transactions and Fabric as the place for analysis; keep the two jobs separate so the ERP stays fast.</li>\n<li>Remember that OneLake keeps one shared copy that Power BI, SQL queries and data science notebooks can all read.</li>\n<li>Use APIs or OData for small, well-scoped needs, and respect the throttling limits of Business Central Online.</li>\n<li>For new projects, prefer mirroring over a self-maintained open-source export, since the managed pipeline keeps the copy current for you.</li>\n<li>Load the history once, then move only the changes.</li>\n<li>Settle definitions such as customer, revenue and gross margin before building pipelines.</li>\n<li>Before buying capacity, answer three questions: why Fabric, how data is retrieved without disturbing the live system, and what it costs in normal operation.</li>\n<li>Choose the smallest setup that answers your questions, even if that means fixing existing reports.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Business Central runs your business and records every transaction as it happens. Microsoft Fabric is where analysis comes together, and OneLake is the shared storage underneath, holding a copy that every tool can read. Separating these two jobs keeps your ERP system fast, and the method you choose to move the data should follow the problem you actually have. So ask yourself honestly: is your reporting problem really a reporting problem, or is it a question you have not yet named?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "From Business Central to Fabric",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Name the question",
+     "text": "Define what you want to answer before choosing a platform or tool."
+    },
+    {
+     "kopf": "Separate the jobs",
+     "text": "Keep transactions in Business Central and move analysis to Fabric."
+    },
+    {
+     "kopf": "Pick a transfer path",
+     "text": "Choose APIs/OData, the open-source export, or mirroring based on scale."
+    },
+    {
+     "kopf": "Load history once",
+     "text": "Copy the full history a single time, then sync only changes."
+    },
+    {
+     "kopf": "Report from OneLake",
+     "text": "Power BI and other tools read one shared copy without extra exports."
+    },
+    {
+     "kopf": "Check cost and ownership",
+     "text": "Clarify who owns the pipeline and what capacity costs in normal operation."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Why should analytics be kept outside Business Central?",
+    "a": "Business Central is built to record transactions quickly, not to run heavy analysis. Analytical queries slow down both reports and daily work. Running analytics on a separate copy in Microsoft Fabric keeps the ERP fast and protects the numbers accountants depend on."
+   },
+   {
+    "q": "What is OneLake in Microsoft Fabric?",
+    "a": "OneLake is the data lake underneath Fabric, included automatically with every Fabric tenant. It stores tables in open formats like Delta Parquet and holds a single copy of your data, so Power BI, SQL queries and notebooks all work from the same version."
+   },
+   {
+    "q": "What are the ways to get Business Central data into Fabric?",
+    "a": "There are three: REST APIs and OData for small, targeted data pulls; an open-source export to Azure Data Lake that Microsoft archived in 2023 and a community fork maintains; and mirroring, a Microsoft-managed approach that copies a snapshot and then syncs only changes."
+   },
+   {
+    "q": "How does mirroring Business Central data to Fabric work?",
+    "a": "You select companies and tables, up to a thousand, and the system copies an initial snapshot into a lake in Delta Parquet format. It then keeps the copy current by syncing only later changes, so Fabric can read the data without querying Business Central again."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Business Central vs. Microsoft Fabric",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Business Central (System of Record)",
+     "punkte": [
+      "Captures transactions quickly and accurately",
+      "Holds customers, inventory, orders, invoices and the general ledger",
+      "Handles hundreds of simultaneous users",
+      "Built-in reports cover everyday needs"
+     ]
+    },
+    "rechts": {
+     "titel": "Microsoft Fabric (Analytics)",
+     "punkte": [
+      "Collects, prepares and analyzes data in one platform",
+      "OneLake keeps a single copy of the data",
+      "Power BI, SQL and notebooks share one version of the numbers",
+      "Handles multi-year, multi-system analysis"
+     ]
+    }
+   },
+   {
+    "titel": "Key Facts on Moving Business Central Data",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "2 MB/s",
+      "text": "Roughly what a single API call can move"
+     },
+     {
+      "wert": "~1 day",
+      "text": "Initial copy of a 100 GB database via API, even in parallel"
+     },
+     {
+      "wert": "1,000 tables",
+      "text": "Maximum a mirroring setup can select across multiple companies"
+     },
+     {
+      "wert": "2023",
+      "text": "Year Microsoft archived the open-source export project"
+     },
+     {
+      "wert": "Delta Parquet",
+      "text": "Open format in which mirrored data lands in the lake"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why does the article say analytics should live outside Business Central?",
+    "opts": [
+     "Business Central cannot store more than one year of data",
+     "Heavy analytical queries on a transactional system slow down both reporting and daily work",
+     "Business Central lacks any APIs for exporting data",
+     "Fabric is legally required for financial reporting"
+    ],
+    "a": 1,
+    "why": "Business Central is tuned for recording transactions. Running heavy analysis on it makes reports and day-to-day work worse, so analytics belongs on a separate copy."
+   },
+   {
+    "q": "What is the main benefit of OneLake's single-copy approach?",
+    "opts": [
+     "Data is automatically encrypted twice for extra security",
+     "Each tool needs its own dedicated copy of the data",
+     "Power BI, SQL queries and notebooks all work from one version of the numbers",
+     "It removes the need to purchase any Fabric capacity"
+    ],
+    "a": 2,
+    "why": "OneLake holds one copy in open formats, so multiple engines read the same files instead of drifting copies in different systems."
+   },
+   {
+    "q": "What happened to Microsoft's open-source export of Business Central data to Azure Data Lake?",
+    "opts": [
+     "It became the only supported method for Business Central Online",
+     "It was replaced by OData in 2020",
+     "It was archived in 2023 with no further updates, though a community fork continues",
+     "It was merged directly into Power BI as a built-in feature"
+    ],
+    "a": 2,
+    "why": "Microsoft archived the project in 2023 and announced no further updates, but a community fork keeps it alive."
+   },
+   {
+    "q": "How does mirroring keep the analytical copy up to date after the initial snapshot?",
+    "opts": [
+     "It re-copies the entire database every night",
+     "It syncs only the changes made after the snapshot",
+     "It requires analysts to manually upload new files weekly",
+     "It queries Business Central through regular pages for every report"
+    ],
+    "a": 1,
+    "why": "Mirroring copies an initial snapshot and then keeps it current by syncing only later changes, so the pipeline stays small and cheap."
+   }
+  ],
+  "h": "e1686bc5e0ad4307"
+ }
+}

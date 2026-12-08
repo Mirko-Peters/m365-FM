@@ -1,11 +1,14 @@
 ---
 title: "SharePoint Advanced Management: what it covers and what it does not"
 summary: "SharePoint Advanced Management adds governance tools for content sprawl, lifecycle and oversharing, but it does not replace the policies, roles and ownership an organization still has to define itself."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-11-28
 topics: [sharepoint-advanced-management, sharepoint-governance, oversharing]
+video: sYLqzUVuwcU
+video_title: "Stop Copilot Data Leaks: SharePoint Advanced Management Guide"
+video_date: 2026-10-29
 faq:
   - q: "What is SharePoint Advanced Management?"
     a: "SharePoint Advanced Management (SAM) is a set of governance and lifecycle tools for SharePoint, such as site access reviews, inactive site policies, restricted access control and oversharing reports. According to Microsoft's prerequisites, it needs a qualifying base license plus either at least one Microsoft 365 Copilot license or a SharePoint Advanced Management add-on; other qualifying options exist. Check Microsoft Learn for the current licensing details that apply to your tenant."

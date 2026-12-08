@@ -1,5 +1,5 @@
 // T15: Content-Pakete (imports/blog/<sprache>/<slug>.md, im Seitenbau geprueft und gerendert) in blog_posts uebernehmen.
-// Quelle: SITE/blog-content/index.json (site_content_blog.py, nur freigegebene Pakete). Neue Beitraege: publish=true -> 'live',
+// Quelle: der juengere von SITE/blog-content/index.json (Seitenbau) und R2 blog-index/index.json (taeglich, loadIndex; site_content_blog.py, nur freigegebene Pakete). Neue Beitraege: publish=true -> 'live',
 // sonst 'pending' (Freigabe in der Verwaltung, Blog-Pruefung). Geaenderte Pakete (anderer hash) erneuern nur Beitraege, die seit der
 // letzten Uebernahme niemand im Editor geaendert hat; ein spaeter gesetztes publish-Flag schaltet einen wartenden Beitrag live.
 // Nichts wird geloescht: ein Paket, das aus dem Index verschwindet, laesst den Beitrag unveraendert.
@@ -11,11 +11,23 @@ const vals = (p) => [clean(p.title, 140), clean(p.summary, 300), clean(p.html, 9
   JSON.stringify((p.faq || []).filter((q) => q && q.q && q.a).slice(0, 10).map((q) => ({ q: clean(q.q, 200), a: clean(q.a, 600) })))];
 const SLUG = /^[a-z0-9][a-z0-9-]{1,100}$/, LANG = /^[a-z]{2}$/;
 
+// Zwei Quellen fuer denselben Index: SITE/blog-content/index.json (schreibt der Seitenbau, nur mittwochs) und R2 blog-index/index.json (taeglich nach der
+// Freigabe, tools/blog_index_r2.py). Es gilt der mit dem juengeren "built"; faellt eine Quelle aus oder fehlt (Staging: kein R2), gilt die andere.
+export const INDEX_KEY = "blog-index/index.json";
+const ok = (x) => (Array.isArray(x?.items) ? x : null);
+export async function loadIndex(env) {
+  const site = fetch(env.SITE + "/blog-content/index.json", { cf: { cacheTtl: 60 } }).then((r) => (r.ok ? r.json() : null)).then(ok).catch(() => null);
+  const r2 = (async () => (env.PAGES ? ok(await (await env.PAGES.get(INDEX_KEY))?.json()) : null))().catch(() => null);
+  const [a, b] = await Promise.all([site, r2]);
+  if (a && b) return Number(b.built) > (Number(a.built) || 0) ? { idx: b, src: "r2" } : { idx: a, src: "site" };
+  return b ? { idx: b, src: "r2" } : { idx: a, src: a ? "site" : "none" };
+}
+
 export async function importContentBlog(env, now = () => Math.floor(Date.now() / 1000)) {
   const db = env.DB; await ensureSectionCols(db);
-  const idx = await fetch(env.SITE + "/blog-content/index.json", { cf: { cacheTtl: 60 } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const { idx, src } = await loadIndex(env);
   const items = Array.isArray(idx?.items) ? idx.items : [];
-  const res = { created: 0, updated: 0, published: 0, skipped: 0 };
+  const res = { created: 0, updated: 0, published: 0, skipped: 0, src };
   const owners = new Map();
   // Ein Abfrage-Satz statt einer Abfrage je Paket: bekannte Pakete (content_import + Beitrag) einmal laden. Bei ueber 200 Paketen sparte das
   // im Cron-Lauf hunderte D1-Anfragen (D1 meldete "overloaded", der Lauf blieb in cron_runs auf "laeuft"). Unveraenderte Pakete kosten jetzt nichts.

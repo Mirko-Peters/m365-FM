@@ -1,0 +1,1456 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:05.760
+Benvenuti al podcast M365FM, dove esploriamo le persone, le idee e le tecnologie che plasmano il futuro del lavoro.
+
+00:00:06.140 --> 00:00:09.340
+Azure Event Grid è la parte di Azure che comunica alle vostre app ciò che è già accaduto.
+
+00:00:09.680 --> 00:00:12.800
+Un file arriva nello storage, un dispositivo si connette, un ordine viene ricevuto,
+
+00:00:12.860 --> 00:00:15.880
+invece di far chiedere continuamente al vostro codice Event Grid vi porta la notizia.
+
+00:00:16.460 --> 00:00:21.140
+Molti si bloccano quando lo incontrano, perché Event Grid, Service Bus ed Event Hub sembrano tutti la stessa cosa.
+
+00:00:22.020 --> 00:00:27.700
+Benvenuti al podcast M365FM, dove esploriamo le persone, le idee e le tecnologie che plasmano il futuro del lavoro.
+
+00:00:27.700 --> 00:00:32.580
+Oggi analizziamo Azure Event Grid in parole semplici e chiariamo la sua posizione rispetto agli altri due.
+
+00:00:33.320 --> 00:00:34.780
+Perché si parla sempre più di approccio per sugli app?
+
+00:00:35.220 --> 00:00:37.860
+Pensate a come la maggior parte dei software verifica i cambiamenti.
+
+00:00:37.860 --> 00:00:41.200
+Pone la stessa domanda a intervalli regolari aspettando che qualcosa sia diverso.
+
+00:00:41.820 --> 00:00:45.400
+Un servizio si sveglia ogni minuto, controlla un database, non trova nulla di nuovo e torna a dormire.
+
+00:00:46.220 --> 00:00:51.340
+Funziona, ma pagate per ogni controllo a vuoto e la vostra app è sempre leggermente indietro rispetto alla realtà.
+
+00:00:52.000 --> 00:00:53.920
+La progettazione basata sugli eventi ribalta la situazione.
+
+00:00:54.320 --> 00:00:57.680
+Invece di chiedere se qualcosa è cambiato, la vostra app viene avvisata nel momento esatto in cui accade.
+
+00:00:57.980 --> 00:01:00.420
+Smette di sorvegliare la porta e inizia ad ascoltare se qualcuno...
+
+00:01:00.420 --> 00:01:02.700
+In un sistema trafficato questa differenza emerge rapidamente.
+
+00:01:03.200 --> 00:01:07.440
+Il polling ogni minuto su una dozzina di servizi incide e ogni controllo costa tempo e denaro
+
+00:01:07.440 --> 00:01:10.820
+mentre il cambiamento che vi interessa attende il prossimo ciclo per essere notato.
+
+00:01:11.640 --> 00:01:13.120
+È utile chiarire cosa conti come evento.
+
+00:01:13.960 --> 00:01:18.380
+Un evento è la più piccola unità di informazione che descrive completamente qualcosa accaduto nel sistema.
+
+00:01:19.200 --> 00:01:23.140
+Ogni evento porta con sé alcuni dati di base, come la provenienza, l'orario, un ID univoco
+
+00:01:23.140 --> 00:01:25.800
+insieme ai dettagli rilevanti per quello specifico accadimento.
+
+00:01:27.120 --> 00:01:30.020
+In Azure potrebbe trattarsi di un file che arriva in uno storage account
+
+00:01:30.020 --> 00:01:32.300
+che è semplicemente il luogo in cui i file risiedono nel cloud.
+
+00:01:32.900 --> 00:01:36.840
+Potrebbe essere un dispositivo che si connette all'IoT Hub o un ordine che arriva in un'app creata da V.
+
+00:01:37.240 --> 00:01:40.800
+L'evento in sé è breve, magari poche righe di testo, ma contiene abbastanza informazioni
+
+00:01:40.800 --> 00:01:42.620
+per dire al codice che qualcosa ha appena cambiato.
+
+00:01:42.880 --> 00:01:44.120
+Ecco il punto fondamentale da ricordare.
+
+00:01:44.460 --> 00:01:47.760
+Un evento non svolge alcun lavoro, trasporta una notizia, altrove una parte di codice,
+
+00:01:47.820 --> 00:01:49.360
+legge quella notizia e decide cosa fare dopo.
+
+00:01:49.360 --> 00:01:53.100
+Questa separazione è ciò che permette ai sistemi basati su eventi di crescere,
+
+00:01:53.180 --> 00:01:57.060
+perché chi annuncia il cambiamento e chi vi reagisce non devono necessariamente essere lo stesso software.
+
+00:01:58.100 --> 00:02:00.600
+Una volta visti gli eventi in questo modo, il pezzo mancante è ovvio.
+
+00:02:01.380 --> 00:02:05.320
+Qualcosa deve raccogliere tutte queste notizie e trasmetterle nel posto giusto a questo compito
+
+00:02:05.320 --> 00:02:06.520
+spetta ad Azure Event Grid.
+
+00:02:07.280 --> 00:02:08.600
+Cos'è effettivamente Azure Event Grid?
+
+00:02:08.780 --> 00:02:12.660
+Quel compito, ovvero raccogliere eventi e inoltrarli, è esattamente ciò che fa Azure Event Grid.
+
+00:02:13.220 --> 00:02:16.800
+È un servizio di pubblicazione e sottoscrizione completamente gestito per la distribuzione di messaggi
+
+00:02:16.800 --> 00:02:18.600
+creato da Microsoft per le app basate su eventi.
+
+00:02:19.360 --> 00:02:21.420
+Completamente gestito significa che non devi gestire alcun server.
+
+00:02:21.800 --> 00:02:25.740
+Crea alcune risorse e Azure mantiene il servizio attivo e scalabile dietro le quinte.
+
+00:02:26.360 --> 00:02:28.560
+Se vuoi un'immagine per visualizzarlo, pensa a un ufficio postale.
+
+00:02:29.200 --> 00:02:34.140
+Gli editori depositano le notizie, Event Grid le smista e gli abbonati ricevono esattamente ciò per cui si sono registrati.
+
+00:02:34.420 --> 00:02:38.360
+Nessuno deve conoscere l'indirizzo di qualcun altro, perché l'ufficio di smistamento gestisce il passaggio.
+
+00:02:38.960 --> 00:02:40.520
+Gli eventi arrivano attraverso due porti.
+
+00:02:40.600 --> 00:02:42.800
+Le app e i servizi di solito li inviano tramite HTTP,
+
+00:02:43.060 --> 00:02:45.520
+che è lo stesso linguaggio che il tuo browser usa per comunicare con i siti web.
+
+00:02:45.520 --> 00:02:49.840
+Dispositivi come i sensori in una fabbrica possono inviarli tramite MQTT,
+
+00:02:50.020 --> 00:02:52.880
+un protocollo leggero creato per piccoli messaggi e connessioni instabili.
+
+00:02:53.260 --> 00:02:56.720
+Per una prima panoramica devi solo sapere che entrambe le porte portano allo stesso ufficio di smistamento.
+
+00:02:57.340 --> 00:02:58.520
+C'è anche un linguaggio condiviso alla base.
+
+00:02:59.080 --> 00:03:02.920
+Event Grid supporta i Cloud Event, uno standard aperto per descrivere gli eventi,
+
+00:03:02.980 --> 00:03:06.180
+così un sistema creato da un team può passare un evento a un altro e renderlo comprensibile.
+
+00:03:06.180 --> 00:03:08.400
+Questo è più importante di quanto sembri,
+
+00:03:08.520 --> 00:03:12.200
+perché gli standard impediscono che ogni integrazione diventi un lavoro di traduzione personalizzata.
+
+00:03:12.520 --> 00:03:14.180
+Si scala anche senza che tu debba pensarci.
+
+00:03:14.780 --> 00:03:17.160
+Non devi dimensionare server o indovinare la capacità,
+
+00:03:17.440 --> 00:03:20.080
+perché il servizio gestisce tutto mentre i tuoi eventi crescono
+
+00:03:20.080 --> 00:03:22.600
+e quel tipo di lavoro che noti solo dopo averlo dovuto fare a mano.
+
+00:03:23.360 --> 00:03:25.360
+Diciamo subito questo aspetto perché risparmia confusione in seguito.
+
+00:03:25.840 --> 00:03:27.260
+Event Grid è un servizio di consegna,
+
+00:03:27.320 --> 00:03:29.040
+non il posto dove risiedere la tua logica di business.
+
+00:03:29.180 --> 00:03:34.340
+Il suo unico compito è trasportare gli eventi dai sistemi che riproducono a quelli che riconsumano.
+
+00:03:34.340 --> 00:03:36.580
+I concetti che ti servono
+
+00:03:36.580 --> 00:03:38.980
+Per usare Event Grid ti servono solo pochi concetti chiari.
+
+00:03:39.280 --> 00:03:40.280
+Una volta compresi questi,
+
+00:03:40.360 --> 00:03:42.800
+gran parte della documentazione smetterà di sembrare una lingua straniera.
+
+00:03:43.100 --> 00:03:44.420
+Primo l'evento che abbiamo già incontrato.
+
+00:03:44.820 --> 00:03:46.420
+È la registrazione che qualcosa è accaduto,
+
+00:03:46.520 --> 00:03:47.940
+con una fonte, un orario, un idio, un ivo.
+
+00:03:48.760 --> 00:03:49.920
+Secondo l'editore Publisher
+
+00:03:49.920 --> 00:03:52.660
+Un editore è l'applicazione che invia l'evento a Event Grid,
+
+00:03:52.800 --> 00:03:55.080
+mentre la fonte dell'evento è il luogo in cui è realmente accaduto.
+
+00:03:55.660 --> 00:03:56.660
+Spesso sono lo stesso sistema.
+
+00:03:56.660 --> 00:03:59.580
+Un account di archiviazione pubblica un evento quando arriva un file
+
+00:03:59.580 --> 00:04:00.780
+ed è anche la fonte di quell'evento,
+
+00:04:00.840 --> 00:04:02.520
+quindi due termini indicano quasi la stessa cosa.
+
+00:04:02.520 --> 00:04:03.860
+Terzo è l'argomento Topic.
+
+00:04:04.280 --> 00:04:05.380
+Un argomento è il canale,
+
+00:04:05.500 --> 00:04:07.960
+che contiene eventi correlati e nel quale pubblichi.
+
+00:04:08.800 --> 00:04:11.140
+Di solito creerai un argomento per un gruppo di eventi correlati,
+
+00:04:11.240 --> 00:04:12.740
+così tutto ciò che riguarda i tuoi ordini in post
+
+00:04:12.740 --> 00:04:14.200
+è tutto ciò che riguarda i tuoi file in un altro.
+
+00:04:14.680 --> 00:04:16.000
+Il quarto è la sottoscrizione di eventi
+
+00:04:16.000 --> 00:04:17.300
+ed è questo che svolge il lavoro vero e proprio.
+
+00:04:17.680 --> 00:04:19.580
+Una sottoscrizione è la tua istruzione per Event Grid,
+
+00:04:19.680 --> 00:04:22.260
+che indica quali eventi di quell'argomento sei interessato e dove inviarli.
+
+00:04:22.820 --> 00:04:24.160
+Anche il filtraggio risiede qui,
+
+00:04:24.280 --> 00:04:26.800
+perché una sottoscrizione può selezionare eventi per tipo oggetto,
+
+00:04:26.880 --> 00:04:27.860
+quindi un gestore per le fatture
+
+00:04:27.860 --> 00:04:30.260
+può ascoltare solo i file che arrivano in una specifica cartella,
+
+00:04:30.680 --> 00:04:32.980
+poi c'è il gestore che è semplicemente il luogo in cui l'evento approda.
+
+00:04:33.380 --> 00:04:34.620
+Un gestore può essere un webbook,
+
+00:04:34.800 --> 00:04:36.520
+ovvero un URL che accetta una richiesta,
+
+00:04:36.940 --> 00:04:38.800
+o un servizio Azure come functions, event, hubs,
+
+00:04:38.940 --> 00:04:40.880
+service bus, service bus o una coda di archiviazione.
+
+00:04:41.140 --> 00:04:42.960
+Un esempio mostra come questi termini si collegano.
+
+00:04:43.720 --> 00:04:45.340
+Seguiamo un singolo file all'inizio e alla fine.
+
+00:04:46.100 --> 00:04:47.940
+Un file arriva in un account di archiviazione,
+
+00:04:48.040 --> 00:04:49.620
+quindi il servizio di archiviazione pubblica
+
+00:04:49.620 --> 00:04:51.040
+un evento di creazione blog su un argomento.
+
+00:04:51.500 --> 00:04:53.320
+Una sottoscrizione su quell'argomento è impostata
+
+00:04:53.320 --> 00:04:54.920
+per accettare solo eventi di creazione blog,
+
+00:04:54.920 --> 00:04:55.840
+ignorando tutto il resto.
+
+00:04:55.840 --> 00:04:57.960
+Quella sottoscrizione punta a una funzione a Azure,
+
+00:04:58.060 --> 00:04:59.560
+la funzione si attiva, legge l'evento
+
+00:04:59.560 --> 00:05:01.360
+ed esegue ciò che l'hai detto di fare con quel file.
+
+00:05:01.900 --> 00:05:03.480
+Questi sono quattro termini in catena vedefine.
+
+00:05:03.780 --> 00:05:05.540
+Nota la separazione tra argomento e sottoscrizione.
+
+00:05:06.020 --> 00:05:07.840
+Un argomento può alimentare molte sottoscrizioni,
+
+00:05:08.120 --> 00:05:09.940
+quindi lo stesso evento può raggiungere contemporaneamente
+
+00:05:09.940 --> 00:05:11.580
+uno scrittore di database, un servizio di notifica,
+
+00:05:11.660 --> 00:05:12.420
+un registro di notifica.
+
+00:05:12.980 --> 00:05:14.560
+Il publisher non deve mai sapere quanti elementi
+
+00:05:14.560 --> 00:05:15.800
+sono interessati alle sue notizie
+
+00:05:15.800 --> 00:05:17.880
+e ogni sottoscrittore può scegliere cosa ascoltare.
+
+00:05:18.580 --> 00:05:19.680
+Questi stessi termini si ritrovano
+
+00:05:19.680 --> 00:05:21.480
+in sistemi di eventi ben oltre Azure,
+
+00:05:21.480 --> 00:05:23.420
+quindi imparali qui è utile per quasi un strumento
+
+00:05:23.420 --> 00:05:24.600
+basato su eventi che userai.
+
+00:05:25.280 --> 00:05:26.960
+Prima di procedere c'è una cosa da segnalare
+
+00:05:26.960 --> 00:05:28.840
+perché cambia il modo in cui lavorerai con tutto questo.
+
+00:05:29.840 --> 00:05:30.500
+Tre tipi di argomi.
+
+00:05:31.000 --> 00:05:32.140
+Ecco la particolarità condizionata.
+
+00:05:32.620 --> 00:05:34.100
+Non sempre costruisci argomento da solo
+
+00:05:34.100 --> 00:05:35.860
+perché Azure ne fornisce alcuni già pronti.
+
+00:05:36.780 --> 00:05:38.760
+Gli argomenti di sistema sono argomenti integrati
+
+00:05:38.760 --> 00:05:40.920
+che rappresentano eventi pubblicati dai servizi Azure.
+
+00:05:41.660 --> 00:05:44.160
+Se vuoi reagire a file in un account di archiviazione,
+
+00:05:44.380 --> 00:05:46.100
+messaggi in event hubs o chiavi in key vault,
+
+00:05:46.220 --> 00:05:49.540
+un argomento di sistema sa già come annunciare tali cambiamenti.
+
+00:05:49.540 --> 00:05:52.720
+Più di 20 servizi Azure supportano tutto ciò,
+
+00:05:53.360 --> 00:05:54.600
+coprendo una gran parte degli eventi
+
+00:05:54.600 --> 00:05:55.760
+che interessano a un principiante.
+
+00:05:56.460 --> 00:05:57.380
+Un dettaglio si apprende spesso.
+
+00:05:57.960 --> 00:05:59.580
+Solo i servizi Azure possono pubblicare
+
+00:05:59.580 --> 00:06:00.420
+su un argomento di sistema,
+
+00:06:00.560 --> 00:06:01.400
+quindi non c'è un endpoint
+
+00:06:01.400 --> 00:06:03.300
+né una chiave di accesso con cui tu possa pubblicare.
+
+00:06:04.040 --> 00:06:05.340
+Tu non pubblichi su un argomento di sistema.
+
+00:06:05.680 --> 00:06:07.660
+Ti iscrivi e lasci che sia Azure a gestire l'annuncio.
+
+00:06:08.100 --> 00:06:10.460
+Gli argomenti di sistema offrono anche un piccolo vantaggio
+
+00:06:10.460 --> 00:06:11.560
+perché Azure li gestisce,
+
+00:06:11.680 --> 00:06:13.640
+puoi impostare monitoraggio e avvisi su pubblicazione
+
+00:06:13.640 --> 00:06:16.020
+e mancata consegna senza costruire nulla da solo.
+
+00:06:16.740 --> 00:06:17.780
+Gli argomenti personalizzati
+
+00:06:17.780 --> 00:06:19.240
+sono quelli che crei per le tue applicazioni.
+
+00:06:19.540 --> 00:06:21.180
+Un argomento personalizzato
+
+00:06:21.180 --> 00:06:22.880
+è una risorsa a sé stante con il proprio endpoint
+
+00:06:22.880 --> 00:06:24.340
+così la tua app può pubblicarvi eventi
+
+00:06:24.340 --> 00:06:25.380
+e chiunque altro può iscriversi.
+
+00:06:25.840 --> 00:06:26.940
+Se stai costruendo qualcosa
+
+00:06:26.940 --> 00:06:28.860
+e vuoi che altre parti del tuo sistema reagiscano,
+
+00:06:29.020 --> 00:06:30.140
+questa è la porta che userai.
+
+00:06:30.580 --> 00:06:32.360
+Gli argomenti di partner gestiscono un terzo caso,
+
+00:06:32.440 --> 00:06:33.920
+eventi provenienti dall'esterno di Microsoft
+
+00:06:33.920 --> 00:06:35.720
+tramite una funzionalità chiamata Eventi Partner.
+
+00:06:36.440 --> 00:06:38.260
+Provider come OutZero e Microsoft Graph
+
+00:06:38.260 --> 00:06:39.960
+possono pubblicare i loro eventi in Event Grid
+
+00:06:39.960 --> 00:06:41.200
+e tu ti iscrivi a essi
+
+00:06:41.200 --> 00:06:43.400
+nello stesso modo in cui faresti con qualsiasi altra cosa.
+
+00:06:44.640 --> 00:06:45.880
+Tra i tre il modello è semplice.
+
+00:06:46.780 --> 00:06:48.660
+Gli argomenti di sistema provengono da Azure,
+
+00:06:48.660 --> 00:06:50.260
+quelli personalizzati dal tuo codice
+
+00:06:50.260 --> 00:06:52.040
+e quelli dei partner da provider esterni.
+
+00:06:52.700 --> 00:06:54.020
+Tutti e tre terminano nello stesso posto,
+
+00:06:54.080 --> 00:06:55.080
+la sottoscrizione agli eventi
+
+00:06:55.080 --> 00:06:56.160
+che decide dove vanno gli eventi.
+
+00:06:56.620 --> 00:06:58.080
+In pratica spesso non costruisci nulla.
+
+00:06:58.600 --> 00:06:59.580
+Trovi l'argomento di sistema
+
+00:06:59.580 --> 00:07:01.320
+che trasmette già il cambiamento che ti interessa
+
+00:07:01.320 --> 00:07:02.880
+e indirizzi una sottoscrizione al tuo gestore
+
+00:07:02.880 --> 00:07:04.220
+e vai avanti e vai avanti.
+
+00:07:04.840 --> 00:07:05.320
+Push o pull.
+
+00:07:05.920 --> 00:07:06.960
+Ora che gli eventi fruiscono,
+
+00:07:07.040 --> 00:07:08.900
+la decisione successiva è come raggiungono la tua app
+
+00:07:08.900 --> 00:07:10.360
+ed Event Grid ti offre due risposte.
+
+00:07:10.980 --> 00:07:12.880
+La consegna Push è il modo predefinito di pensarci.
+
+00:07:12.880 --> 00:07:14.320
+Definisce una destinazione
+
+00:07:14.320 --> 00:07:15.600
+in una sottoscrizione agli eventi
+
+00:07:15.600 --> 00:07:17.020
+ed Event Grid invia gli eventi
+
+00:07:17.020 --> 00:07:18.580
+a quella destinazione non appena arrivano.
+
+00:07:19.140 --> 00:07:20.680
+È ciò che desideri nella maggior parte dei casi
+
+00:07:20.680 --> 00:07:22.440
+perché elimina il polling di cui abbiamo parlato prima.
+
+00:07:22.840 --> 00:07:24.040
+Smetti di chiedere e inizia a ricevere.
+
+00:07:24.480 --> 00:07:25.760
+La consegna Pull funziona all'opposto.
+
+00:07:26.320 --> 00:07:27.920
+Invece di Event Grid che invia eventi a te,
+
+00:07:28.100 --> 00:07:29.720
+la tua applicazione si connette a Event Grid
+
+00:07:29.720 --> 00:07:31.080
+e legge gli eventi quando è pronta.
+
+00:07:31.660 --> 00:07:32.680
+L'app preleva un batch,
+
+00:07:32.820 --> 00:07:33.960
+conferma quelli completati
+
+00:07:33.960 --> 00:07:35.660
+e può rilasciare i restanti per dopo.
+
+00:07:36.300 --> 00:07:38.200
+È la differenza tra la posta imbucata alla tua porta
+
+00:07:38.200 --> 00:07:39.220
+e una casella postale
+
+00:07:39.220 --> 00:07:40.520
+che controlla i secondi tuoi tempi.
+
+00:07:40.940 --> 00:07:42.200
+Ogni modalità ha un suo impiego naturale.
+
+00:07:42.580 --> 00:07:43.520
+Il Push è la scelta ideale
+
+00:07:43.520 --> 00:07:45.000
+quando la tua app può ricevere una richiesta
+
+00:07:45.000 --> 00:07:45.420
+a un endpoint
+
+00:07:45.420 --> 00:07:47.020
+e vuoi sfruttare il momento in cui qualcosa cambia.
+
+00:07:47.320 --> 00:07:48.120
+Il Pool è più adatto
+
+00:07:48.120 --> 00:07:49.800
+quando la tua app non è sempre in esecuzione
+
+00:07:49.800 --> 00:07:51.640
+quando vuoi elaborare eventi solo in certi momenti
+
+00:07:51.640 --> 00:07:53.280
+o quando ti serve una rete privata.
+
+00:07:53.920 --> 00:07:54.840
+I collegamenti privati
+
+00:07:54.840 --> 00:07:56.520
+che mantengono il traffico fuori dalla rete pubblica
+
+00:07:56.520 --> 00:07:57.520
+funzionano con la consegna Pull
+
+00:07:57.520 --> 00:07:58.100
+e non con quella Push.
+
+00:07:58.440 --> 00:08:00.000
+La consegna Pull ha un ulteriore vantaggio.
+
+00:08:00.140 --> 00:08:01.700
+Poiché i consumer si connettono a Event Grid
+
+00:08:01.700 --> 00:08:03.600
+puoi aggiungerne altri per leggere più velocemente.
+
+00:08:03.600 --> 00:08:05.340
+Quindi una singola sottoscrizione
+
+00:08:05.340 --> 00:08:07.100
+può servire una piccola app o un'intera flotta.
+
+00:08:07.460 --> 00:08:08.340
+Un dettaglio importante qui.
+
+00:08:08.740 --> 00:08:10.240
+La consegna Pull funziona con argomenti
+
+00:08:10.240 --> 00:08:11.900
+all'interno di uno spazio dei nomi di Event Grid
+
+00:08:11.900 --> 00:08:13.260
+che è un modello di risorsa più recente
+
+00:08:13.260 --> 00:08:14.800
+quindi la configurazione è leggermente diversa
+
+00:08:14.800 --> 00:08:16.700
+dagli argomenti personalizzati di sistema
+
+00:08:16.700 --> 00:08:17.320
+che abbiamo appena visto.
+
+00:08:17.700 --> 00:08:18.720
+Se sei agli inizi e la tua app
+
+00:08:18.720 --> 00:08:19.560
+puoi esporre un endpoint
+
+00:08:19.560 --> 00:08:21.600
+il Push è solitamente la strada più semplice.
+
+00:08:21.940 --> 00:08:23.300
+Quando sei incerto c'è un test rapido.
+
+00:08:23.640 --> 00:08:25.180
+Chiediti se la tua app può accettare una richiesta
+
+00:08:25.180 --> 00:08:25.820
+in qualsiasi momento.
+
+00:08:26.160 --> 00:08:27.320
+Se può il Push è adatto.
+
+00:08:27.820 --> 00:08:29.160
+Se non può o se vuoi maggiore controllo
+
+00:08:29.160 --> 00:08:29.980
+il Pull è la risposta.
+
+00:08:30.980 --> 00:08:32.260
+Quando la consegna fallisce
+
+00:08:32.260 --> 00:08:33.760
+nuovi tentativi e dead lettering.
+
+00:08:34.360 --> 00:08:35.900
+Il timore che quasi ogni principiante ha
+
+00:08:35.900 --> 00:08:37.860
+è lecito riguardo a cosa succede
+
+00:08:37.860 --> 00:08:38.940
+quando un gestore è offline
+
+00:08:38.940 --> 00:08:40.360
+proprio nel momento in cui arriva un evento.
+
+00:08:40.960 --> 00:08:42.940
+È naturale supporre che l'evento svanisca nel nulla.
+
+00:08:43.020 --> 00:08:43.840
+La risposta breve è no
+
+00:08:43.840 --> 00:08:45.340
+e questa affidabilità è un motivo importante
+
+00:08:45.340 --> 00:08:46.140
+per cui si sceglie Event Grid.
+
+00:08:46.620 --> 00:08:47.980
+Event Grid consegna almeno una volta
+
+00:08:47.980 --> 00:08:49.660
+e continua a riprovare quando qualcosa va storto.
+
+00:08:50.000 --> 00:08:52.300
+Attende 30 secondi una risposta dal tuo gestore
+
+00:08:52.300 --> 00:08:53.340
+e se non arriva nulla
+
+00:08:53.340 --> 00:08:54.920
+considera la consegna come fallita
+
+00:08:54.920 --> 00:08:56.460
+e accoda l'evento per un altro tentativo.
+
+00:08:57.040 --> 00:08:58.480
+I tentativi non avvengono tutti insieme.
+
+00:08:58.480 --> 00:09:00.540
+rallentano nel tempo come bussate a una porta
+
+00:09:00.540 --> 00:09:01.820
+che diventano sempre più distanziati.
+
+00:09:02.340 --> 00:09:04.280
+Event Grid riprova dopo 10 secondi
+
+00:09:04.280 --> 00:09:05.800
+poi 30, poi un minuto
+
+00:09:05.800 --> 00:09:07.020
+poi 5 minuti, poi 10
+
+00:09:07.020 --> 00:09:08.460
+poi 30 minuti, poi un'ora
+
+00:09:08.460 --> 00:09:09.620
+poi 3 ore, poi 6
+
+00:09:09.620 --> 00:09:13.120
+e infine ogni 12 ore fino a un giorno intero.
+
+00:09:13.580 --> 00:09:15.140
+Puoi regolare due parametri di questo comportamento.
+
+00:09:15.640 --> 00:09:17.380
+Il primo è il numero massimo di tentativi
+
+00:09:17.380 --> 00:09:18.700
+che puoi impostare da 1 a 30
+
+00:09:18.700 --> 00:09:20.260
+con un valore predefinito di 30.
+
+00:09:21.020 --> 00:09:22.600
+Il secondo è la durata time to live
+
+00:09:22.600 --> 00:09:25.000
+ovvero per quanto tempo un evento rimane idone alla consegna
+
+00:09:25.000 --> 00:09:27.480
+impostabile tra 1 e 1440 minuti
+
+00:09:27.480 --> 00:09:29.180
+con un valore predefinito di 24 ore.
+
+00:09:29.820 --> 00:09:31.200
+Qualunque limite venga raggiunto per primo
+
+00:09:31.200 --> 00:09:31.960
+interrompe la consegna.
+
+00:09:32.500 --> 00:09:33.400
+Un dettaglio importante qui.
+
+00:09:34.360 --> 00:09:35.740
+Solo un ristretto insieme di risposte
+
+00:09:35.740 --> 00:09:38.220
+conta come è successo i codici da 200-204.
+
+00:09:39.020 --> 00:09:40.300
+Tutto ciò che è al di fuori di questo intervallo
+
+00:09:40.300 --> 00:09:41.480
+è un fallimento, viene riprovato.
+
+00:09:41.860 --> 00:09:42.760
+Alcuni fallimenti non valgono
+
+00:09:42.760 --> 00:09:43.720
+fatto la pena di essere riprovati.
+
+00:09:43.980 --> 00:09:44.740
+Una richiesta errata,
+
+00:09:44.780 --> 00:09:45.660
+un payload troppo grande,
+
+00:09:45.760 --> 00:09:46.640
+una risposta di divieto,
+
+00:09:46.700 --> 00:09:47.480
+una risposta di divieto
+
+00:09:47.480 --> 00:09:48.320
+non avranno mai successo
+
+00:09:48.320 --> 00:09:48.940
+quindi i venti relativi
+
+00:09:48.940 --> 00:09:50.360
+passa direttamente alla decisione successiva.
+
+00:09:50.480 --> 00:09:51.480
+Per impostazione predefinita
+
+00:09:51.480 --> 00:09:52.320
+quella decisione consiste
+
+00:09:52.320 --> 00:09:53.060
+a non scartare l'evento
+
+00:09:53.060 --> 00:09:54.200
+il motivo per cui l'ultimo elemento è importante.
+
+00:09:54.300 --> 00:09:55.580
+Dead lettering è la rete di sicurezza.
+
+00:09:55.960 --> 00:09:57.220
+È disattivato a meno che non lo attivi
+
+00:09:57.220 --> 00:09:57.820
+e quando lo fai
+
+00:09:57.820 --> 00:09:59.560
+lo indirizzi verso un contenitore di archiviazione.
+
+00:10:00.300 --> 00:10:01.480
+Qualsiasi evento non recapitato
+
+00:10:01.480 --> 00:10:02.820
+viene parcheggiato lì invece di sparire
+
+00:10:02.820 --> 00:10:03.900
+così puoi aprirlo in seguito
+
+00:10:03.900 --> 00:10:05.000
+vedere cosa è andato storto
+
+00:10:05.000 --> 00:10:05.780
+e riprodurre una volta
+
+00:10:05.780 --> 00:10:07.200
+che il tuo gestore è di nuovo operativo.
+
+00:10:07.760 --> 00:10:08.580
+Questa rete di sicurezza
+
+00:10:08.580 --> 00:10:09.580
+comporta un breve ritardo
+
+00:10:09.580 --> 00:10:10.460
+di circa 5 minuti
+
+00:10:10.460 --> 00:10:11.700
+prima che l'evento venga archiviato.
+
+00:10:12.300 --> 00:10:13.380
+Se il contenitore manca per ore
+
+00:10:13.380 --> 00:10:14.520
+l'evento viene eliminato
+
+00:10:14.520 --> 00:10:16.520
+quindi configuralo prima di farci affidamento.
+
+00:10:17.060 --> 00:10:18.620
+La configurazione comporta due oneste avverte.
+
+00:10:18.620 --> 00:10:20.200
+Event Grid non garantisce
+
+00:10:20.200 --> 00:10:21.300
+che gli eventi arrivino in ordine
+
+00:10:21.300 --> 00:10:22.260
+quindi un evento successivo
+
+00:10:22.260 --> 00:10:23.640
+può apparire prima di uno precedente
+
+00:10:23.640 --> 00:10:25.160
+e la consegna almeno una volta
+
+00:10:25.160 --> 00:10:26.020
+significa che il tuo gestore
+
+00:10:26.020 --> 00:10:27.440
+potrebbe vedere lo stesso evento due volte
+
+00:10:27.440 --> 00:10:28.580
+quindi è intelligente rendere il gestore
+
+00:10:28.580 --> 00:10:29.640
+in grado di stare in grado di gestare.
+
+00:10:29.860 --> 00:10:30.620
+Il succo è semplice
+
+00:10:30.620 --> 00:10:32.100
+ottieni tentativi di miocrato?
+
+00:10:32.540 --> 00:10:33.880
+Puoi aggiungere una rete di sicurezza
+
+00:10:33.880 --> 00:10:34.860
+per i fallimenti critici
+
+00:10:34.860 --> 00:10:35.820
+e progettare il gestore
+
+00:10:35.820 --> 00:10:37.020
+in modo che un evento duplicato
+
+00:10:37.020 --> 00:10:37.760
+non rompa nulla.
+
+00:10:38.480 --> 00:10:39.840
+Event Grid contro Service Bus
+
+00:10:39.840 --> 00:10:40.660
+contro Event Hubs
+
+00:10:40.660 --> 00:10:42.260
+Con tutto ciò a posto
+
+00:10:42.260 --> 00:10:44.020
+possiamo finalmente rispondere alla domanda
+
+00:10:44.020 --> 00:10:45.440
+che mette in difficoltà quasi tutti
+
+00:10:45.440 --> 00:10:46.640
+poiché questi tre servizi
+
+00:10:46.640 --> 00:10:48.140
+vengono menzionati insieme così spesso
+
+00:10:48.140 --> 00:10:49.140
+che iniziano a confondersi.
+
+00:10:49.980 --> 00:10:51.260
+Il modo per distinguerli
+
+00:10:51.260 --> 00:10:52.180
+è smettere di pensarli
+
+00:10:52.180 --> 00:10:53.640
+come tre versioni di un unico servizio.
+
+00:10:54.340 --> 00:10:55.380
+Sono tre lavori diversi
+
+00:10:55.380 --> 00:10:56.780
+e ognuno è molto bravo nel proprio compito.
+
+00:10:57.280 --> 00:10:57.940
+Azure Event Grid
+
+00:10:57.940 --> 00:10:59.520
+gestisce l'inseradamento reattivo degli eventi.
+
+00:11:00.020 --> 00:11:00.700
+Il suo intero scopo
+
+00:11:00.700 --> 00:11:01.800
+è reagire a un cambio di stato
+
+00:11:01.800 --> 00:11:02.720
+e si occupa di eventi
+
+00:11:02.720 --> 00:11:03.920
+che sono notifiche discrete.
+
+00:11:05.160 --> 00:11:05.780
+Scegli Event Grid
+
+00:11:05.780 --> 00:11:06.880
+quando è successo qualcosa
+
+00:11:06.880 --> 00:11:08.240
+e vuoi che il codice giusto risponda
+
+00:11:08.240 --> 00:11:09.780
+specialmente in configurazioni serverless
+
+00:11:09.780 --> 00:11:11.260
+dove preferiresti non gestire i servizi.
+
+00:11:12.360 --> 00:11:12.980
+Azure Event Hubs
+
+00:11:12.980 --> 00:11:13.820
+gestisce lo streaming
+
+00:11:13.820 --> 00:11:14.960
+e l'ingestione di big data.
+
+00:11:14.960 --> 00:11:16.840
+Si occupa di flussi di eventi
+
+00:11:16.840 --> 00:11:17.720
+che sono serie di eventi
+
+00:11:17.720 --> 00:11:18.560
+ordinati nel tempo
+
+00:11:18.560 --> 00:11:19.580
+ed è costruito per ricevere
+
+00:11:19.580 --> 00:11:20.620
+milioni di eventi al secondo.
+
+00:11:21.320 --> 00:11:22.680
+Event Hubs guadagna il suo posto
+
+00:11:22.680 --> 00:11:23.560
+quando hai un flusso enorme
+
+00:11:23.560 --> 00:11:24.380
+di loghe di telemetria
+
+00:11:24.380 --> 00:11:25.180
+o letture di sensori
+
+00:11:25.180 --> 00:11:26.380
+che vuoi analizzare in tempo reale
+
+00:11:26.380 --> 00:11:27.260
+o archiviare per dopo.
+
+00:11:28.140 --> 00:11:29.180
+Poi c'è Azure Service Bus
+
+00:11:29.180 --> 00:11:30.360
+che gestisce la messaggistica
+
+00:11:30.360 --> 00:11:31.300
+transazionale aziendale.
+
+00:11:31.740 --> 00:11:32.500
+Si occupa di messaggi
+
+00:11:32.500 --> 00:11:33.880
+che sono payload di valore superiore
+
+00:11:33.880 --> 00:11:34.960
+ed è costruito per l'elaborazione
+
+00:11:34.960 --> 00:11:35.420
+degli ordini,
+
+00:11:35.520 --> 00:11:36.360
+le transazioni finanziarie
+
+00:11:36.360 --> 00:11:36.900
+e i flussi di lavoro
+
+00:11:36.900 --> 00:11:38.060
+in cui un messaggio perso non acceta.
+
+00:11:38.780 --> 00:11:39.500
+Service Bus
+
+00:11:39.500 --> 00:11:40.060
+è lo strumento
+
+00:11:40.060 --> 00:11:40.840
+quando il lavoro stesso
+
+00:11:44.960 --> 00:11:46.600
+le differenze emergono nei dettagli.
+
+00:11:46.960 --> 00:11:48.260
+Event Grid non garantisce l'ordine
+
+00:11:48.260 --> 00:11:49.040
+mentre Service Bus
+
+00:11:49.040 --> 00:11:49.860
+può mantenere l'ordine
+
+00:11:49.860 --> 00:11:50.840
+primo entrato o primo uscito
+
+00:11:50.840 --> 00:11:51.580
+usando le sessioni
+
+00:11:51.580 --> 00:11:52.380
+mentre Event Hubs ordina
+
+00:11:52.380 --> 00:11:53.320
+gli eventi a una partizione.
+
+00:11:53.660 --> 00:11:54.560
+Le transazioni e il rilevamento
+
+00:11:54.560 --> 00:11:55.060
+dei duplicati
+
+00:11:55.060 --> 00:11:56.140
+sono funzionalità di Service Bus
+
+00:11:56.140 --> 00:11:57.340
+mentre l'acquisizione e la riproduzione
+
+00:11:57.340 --> 00:11:58.540
+ovvero la capacità di rivolgere un flusso
+
+00:11:58.540 --> 00:11:59.140
+appartengono a un flusso
+
+00:11:59.140 --> 00:11:59.720
+appartengono a un flusso
+
+00:11:59.720 --> 00:12:00.420
+appartengono a un flusso
+
+00:12:00.420 --> 00:12:01.300
+appartengono a Event Hubs.
+
+00:12:01.420 --> 00:12:02.840
+La gestione dei messaggi non recapitabili
+
+00:12:02.840 --> 00:12:04.080
+esiste in Event Grid e Service Bus
+
+00:12:04.080 --> 00:12:04.800
+ma non in Event Hubs.
+
+00:12:05.140 --> 00:12:06.740
+Parlano persino lingue diverse sotto il cofano.
+
+00:12:06.740 --> 00:12:09.160
+Event Grid usa HTTP e MQTT
+
+00:12:09.160 --> 00:12:11.780
+Event Hubs parla Kafka e HTTP
+
+00:12:11.780 --> 00:12:13.700
+e anche Service Bus parla HTTP.
+
+00:12:14.420 --> 00:12:15.620
+Raramente si sceglie un servizio
+
+00:12:15.620 --> 00:12:16.440
+in base al protocollo
+
+00:12:16.440 --> 00:12:18.080
+ma spiega perché uno strumento per Kafka
+
+00:12:18.080 --> 00:12:19.960
+si integra così bene in Event Hubs.
+
+00:12:20.520 --> 00:12:21.560
+La cosa più utile da sapere
+
+00:12:21.560 --> 00:12:23.320
+è che questi servizi non sono concorrenti.
+
+00:12:23.780 --> 00:12:25.440
+Sono progettati per lavorare fianco a fianco.
+
+00:12:25.500 --> 00:12:26.580
+L'esempio stesso di Microsoft
+
+00:12:26.580 --> 00:12:27.460
+è un negozio online
+
+00:12:27.460 --> 00:12:29.280
+che usa Service Bus per elaborare gli ordini
+
+00:12:29.280 --> 00:12:30.960
+Event Hubs per i dati di telemetria
+
+00:12:30.960 --> 00:12:32.540
+e Event Grid per reagire a eventi
+
+00:12:32.540 --> 00:12:33.740
+come la spedizione di un articolo.
+
+00:12:34.260 --> 00:12:35.420
+Sono tre servizi, tre compiti
+
+00:12:35.420 --> 00:12:36.020
+e un unico sistema.
+
+00:12:36.020 --> 00:12:37.760
+I servizi si alimentano persino a vicenda.
+
+00:12:38.040 --> 00:12:39.420
+Una sottoscrizione può inviare eventi
+
+00:12:39.420 --> 00:12:40.920
+direttamente in Event Hubs o Service Bus.
+
+00:12:41.340 --> 00:12:42.540
+Quindi Event Grid diventa spesso
+
+00:12:42.540 --> 00:12:43.240
+la porta d'accesso
+
+00:12:43.240 --> 00:12:44.820
+che passa al lavoro al servizio più adatto.
+
+00:12:45.320 --> 00:12:46.100
+Così la prossima volta
+
+00:12:46.100 --> 00:12:47.560
+che qualcuno parlerà di Event Driven
+
+00:12:47.560 --> 00:12:48.380
+citandoli tutti e tre
+
+00:12:48.380 --> 00:12:49.040
+saprai collocarlo.
+
+00:12:49.780 --> 00:12:51.480
+Event Grid annuncia i flussi di Event Hubs
+
+00:12:51.480 --> 00:12:52.800
+e Service Bus consegna il lavoro
+
+00:12:52.800 --> 00:12:53.740
+che deve essere gestito.
+
+00:12:54.680 --> 00:12:55.980
+Un'immagine semplice da ricordare.
+
+00:12:56.380 --> 00:12:57.700
+Ecco un quadro che unisce tutto.
+
+00:12:58.220 --> 00:13:00.080
+Un file arriva in un account di archiviazione
+
+00:13:00.080 --> 00:13:01.380
+Azure Storage pubblico in Event.
+
+00:13:01.840 --> 00:13:02.640
+Un argomento di sistema
+
+00:13:02.640 --> 00:13:03.800
+quanti nuovi eventi.
+
+00:13:03.800 --> 00:13:05.180
+Una sottoscrizione filtra per
+
+00:13:05.180 --> 00:13:06.000
+blob creato
+
+00:13:06.000 --> 00:13:06.960
+e ha una funzione di Azure
+
+00:13:06.960 --> 00:13:08.160
+lo prende ed esegue il lavoro.
+
+00:13:08.820 --> 00:13:09.560
+Rileggi quella catena
+
+00:13:09.560 --> 00:13:10.680
+e nota cosa Event Grid ha fatto
+
+00:13:10.680 --> 00:13:11.380
+e cosa non ha fatto.
+
+00:13:11.780 --> 00:13:13.080
+Ha comunicato che è successo qualcosa
+
+00:13:13.080 --> 00:13:14.780
+ma non ha mai toccato il file in sé.
+
+00:13:15.480 --> 00:13:16.160
+Sul ruolo è tutto qui.
+
+00:13:16.440 --> 00:13:17.480
+Event Grid sposta gli eventi
+
+00:13:17.480 --> 00:13:18.600
+da dove accadono, dove servono
+
+00:13:18.600 --> 00:13:19.500
+poi si fa da parte.
+
+00:13:20.440 --> 00:13:22.340
+Quella catena è il modello da ricordare
+
+00:13:22.340 --> 00:13:23.600
+perché quasi ogni configurazione
+
+00:13:23.600 --> 00:13:25.200
+di Event Grid ne è una variante.
+
+00:13:25.760 --> 00:13:26.960
+I nomi cambiano, il gestore cambia
+
+00:13:26.960 --> 00:13:28.260
+ma la struttura resta la stessa.
+
+00:13:28.740 --> 00:13:29.880
+Tieni presente anche il contrasto.
+
+00:13:29.880 --> 00:13:31.320
+Se devi inviare il lavoro
+
+00:13:31.320 --> 00:13:32.540
+da elaborare in modo affidabile
+
+00:13:32.540 --> 00:13:33.360
+c'è Service Bus.
+
+00:13:33.800 --> 00:13:34.540
+Se stai trasmettendo
+
+00:13:34.540 --> 00:13:35.340
+grandi volumi di dati
+
+00:13:35.340 --> 00:13:36.100
+da analizzare in seguito
+
+00:13:36.100 --> 00:13:36.620
+c'è Event Hubs.
+
+00:13:37.420 --> 00:13:38.140
+E se hai solo bisogno
+
+00:13:38.140 --> 00:13:39.240
+che il codice giusto reagisca
+
+00:13:39.240 --> 00:13:40.140
+quando qualcosa cambia
+
+00:13:40.140 --> 00:13:40.880
+c'è Event Grid.
+
+00:13:40.880 --> 00:13:44.280
+Riepilogo è una domanda.
+
+00:13:44.900 --> 00:13:45.740
+Ecco dove siamo arrivati.
+
+00:13:46.220 --> 00:13:47.480
+Azure Event Grid è il livello
+
+00:13:47.480 --> 00:13:48.400
+di routing che comunica
+
+00:13:48.400 --> 00:13:49.100
+i cambiamenti.
+
+00:13:49.680 --> 00:13:50.940
+Gli argomenti contengono gli eventi
+
+00:13:50.940 --> 00:13:51.900
+le sottoscrizioni scelgono
+
+00:13:51.900 --> 00:13:52.640
+quelli di tuo interesse
+
+00:13:52.640 --> 00:13:53.580
+i gestori reagiscono
+
+00:13:53.580 --> 00:13:54.420
+e reagiscono.
+
+00:13:54.800 --> 00:13:55.540
+Se la consegna fallisce
+
+00:13:55.540 --> 00:13:56.260
+i tentativi di invio
+
+00:13:56.260 --> 00:13:56.880
+e le code di messaggi
+
+00:13:56.880 --> 00:13:57.500
+non recapitabili
+
+00:13:57.500 --> 00:13:58.460
+impediscono gli eventi di andare per.
+
+00:13:58.840 --> 00:13:59.440
+Prima di andare
+
+00:13:59.440 --> 00:14:00.300
+rifletti su una domanda.
+
+00:14:00.840 --> 00:14:01.880
+Guarda il lavoro che svolgi oggi
+
+00:14:01.880 --> 00:14:02.400
+e trova una cosa
+
+00:14:02.400 --> 00:14:03.700
+che continui a controllare a intervalli
+
+00:14:03.700 --> 00:14:04.980
+solo per vedere se è successo qualcosa.
+
+00:14:05.620 --> 00:14:06.680
+Come sarebbe la tua settimana
+
+00:14:06.680 --> 00:14:07.640
+se qualcuno ti avvisasse
+
+00:14:07.640 --> 00:14:08.760
+nel momento esatto in cui succede
+
+00:14:08.760 --> 00:14:09.800
+invece di dover controllare tu.
+
+00:14:10.280 --> 00:14:11.400
+Se vuoi continuare a padroneggiare
+
+00:14:11.400 --> 00:14:12.380
+gli strumenti e la mentalità
+
+00:14:12.380 --> 00:14:13.580
+che plasmano il futuro del lavoro
+
+00:14:13.580 --> 00:14:15.740
+iscriviti a M365FM.
+
+00:14:16.300 --> 00:14:16.860
+Grazie per la scuola.

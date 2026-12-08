@@ -1,0 +1,4654 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.820
+Dit is een probleem dat ik steeds weer zie in de productiesector.
+
+00:00:03.120 --> 00:00:08.860
+Een team verstuurt fabriekstelemetrie naar Azure via de dienst die in de eerste workshop logisch leek...
+
+00:00:08.860 --> 00:00:13.540
+...om er zes maanden later achter te komen dat de datapad niet aansluit bij hoe de fabriek echt werkt.
+
+00:00:14.520 --> 00:00:17.360
+Zowel IoT Hub als Event Hubs kunnen events ontvangen.
+
+00:00:17.600 --> 00:00:21.000
+Daar begint de verwarring, maar de inhoudt zich bezig met een bekend apparaat en zijn levensloop...
+
+00:00:21.560 --> 00:00:24.240
+...terwijl de ander grote datastromen verplaatst voor veel lezers.
+
+00:00:24.520 --> 00:00:28.380
+Laten we dus apparaatbeheer scheiden van streamverwerking en ze vervolgens samenvoegen...
+
+00:00:28.380 --> 00:00:30.380
+...en een fabrieksarchitectuur die echt schaalbaar is.
+
+00:00:30.540 --> 00:00:34.020
+We beginnen bij het probleem op de werkvloer, niet bij een Azure productpagina.
+
+00:00:34.200 --> 00:00:36.740
+De fabriek die zijn eigen datapad niet kan uitleggen.
+
+00:00:36.920 --> 00:00:41.020
+Stel je een normale fabriek voor geen Greenfield, demo site met drie sensoren op een werkbank.
+
+00:00:41.200 --> 00:00:46.080
+Je hebt PLC's uit verschillende tijdperken, een Edge Gateway bij elke lijn, een mes voor productietracking...
+
+00:00:46.080 --> 00:00:49.900
+...een ERP voor werkorders en materiaalgegevens, een historian die de operators vertrouwen...
+
+00:00:49.900 --> 00:00:52.160
+...en Power BI-rapporten die cijfers naar vergaderingen halen.
+
+00:00:52.280 --> 00:00:53.840
+Ergens daarbuiten is er Azure.
+
+00:00:54.120 --> 00:00:58.360
+Meestal is er ook een data lake, een stream processor, misschien Microsoft Fabric...
+
+00:00:58.360 --> 00:01:00.640
+...en een paar cloudapps voor onderhoud of kwaliteit.
+
+00:01:00.820 --> 00:01:02.700
+Elk onderdeel werkt misschien op zichzelf prima.
+
+00:01:02.920 --> 00:01:07.300
+De problemen beginnen wanneer iemand vraagt hoe een enkel machinesignaal van de productielijn in een rapport terecht is gekomen.
+
+00:01:07.520 --> 00:01:09.560
+Neem een temperatuur-tech van een oven op lijn 4.
+
+00:01:09.740 --> 00:01:13.520
+De PLC stelt deze beschikbaar, een Gateway leest hem en misschien legt de historian hem lokaal vast.
+
+00:01:13.720 --> 00:01:15.340
+De Gateway stuurt deze ook naar Azure.
+
+00:01:15.580 --> 00:01:19.560
+Vervolgens toont het ene dashboard een gemiddelde over vijf minuten, een ander rapport een maximumwaarde...
+
+00:01:19.560 --> 00:01:22.540
+...en een derde systeem geeft een alarm op basis van een kopie van datzelfde signaal.
+
+00:01:22.540 --> 00:01:24.480
+Niemand liegt, dat is nog erger.
+
+00:01:24.680 --> 00:01:30.280
+Elk team kan naar data wijzen, maar ze kunnen niet wijzen naar één overeengekomen pad, één overeengekomen betekenis en één duidelijke eigenaar.
+
+00:01:30.400 --> 00:01:34.160
+De onderhoudsmonteur ziet een temperatuurtrend en vraagt of de sensor nog wel werkt.
+
+00:01:34.300 --> 00:01:37.340
+Het datateam vraagt welk cloud-eindpunt het event heeft ontvangen.
+
+00:01:37.620 --> 00:01:40.360
+Operations vraagt welke waarde de kwaliteitsbeslissing bepaalt.
+
+00:01:40.540 --> 00:01:42.760
+Tegen die tijd gaat de vergadering niet meer over de oven.
+
+00:01:42.980 --> 00:01:44.200
+Het gaat over vertrouwen.
+
+00:01:44.440 --> 00:01:49.680
+Dit wordt extra lastig wanneer de fabriekapparatuur heeft verbonden via een mix van directe apparaten en edge-gateways.
+
+00:01:49.680 --> 00:01:51.860
+Een gateway kan een hele lijn vertegenwoordigen.
+
+00:01:52.040 --> 00:01:57.560
+Hij kan data verzamelen van 20 PLC's, sommige tags normaliseren, andere negeren en een subset doorsturen naar de cloud.
+
+00:01:57.780 --> 00:02:06.080
+Dat kan een verstandig ontwerp zijn, maar alleen als iemand kan uitleggen welke identiteit die gateway gebruikt, welke apparatuur erachter zit en wat er gebeurt als de gateway zelfverdacht lijkt.
+
+00:02:06.380 --> 00:02:10.440
+Operations stelt meestal een praktische vraag, wie is de eigenaar van deze machineverbinding?
+
+00:02:10.660 --> 00:02:14.600
+Het stelt een andere, even terechte vraag, wie is de eigenaar van het identiteitsbewijs?
+
+00:02:14.740 --> 00:02:16.920
+Die vragen zouden tot hetzelfde antwoord moeten leiden.
+
+00:02:16.920 --> 00:02:22.860
+In veel fabrieken is dat niet zo. Het OT-team kent het fysieke bedrijfsmiddel, de locatie en de techniek is die het kan vervangen.
+
+00:02:23.040 --> 00:02:31.360
+Het cloud-team weet dat er een verbindingsreeks in een configuratiebestand staat, maar ze weten misschien niet of deze bij een lijn gateway hoort, een testeenheid of iemands tijdelijke integratie van vorig jaar.
+
+00:02:31.560 --> 00:02:33.740
+Die opzet werkt prima, totdat dat niet meer zo is.
+
+00:02:34.000 --> 00:02:37.780
+Stel je voor dat een gateway onjuiste gegevens begint te sturen of dat de inloggegevens zijn gelekt.
+
+00:02:37.940 --> 00:02:41.040
+Het beveiligingsteam wil die ene bron afsluiten terwijl ze het onderzoeken.
+
+00:02:41.220 --> 00:02:43.380
+De fabriek wil dat de rest van de lijn online blijft.
+
+00:02:43.380 --> 00:02:50.140
+Toch is de enige optie wellicht het roteren van een gedeelde toegangsleutel die door meerdere gateways wordt gebruikt, waardoor er meer wordt afgesloten dan alleen het apparaat onder onderzoek.
+
+00:02:50.260 --> 00:02:53.020
+Nu heb je een identiteitskwestie veranderd in een productieprobleem.
+
+00:02:53.180 --> 00:02:54.960
+Je kunt dit probleem ook zien in dashboards.
+
+00:02:55.160 --> 00:02:59.120
+Een rapport kan er netjes uitzien, op tijd verversen en toch op een zwakke architectuur rusten.
+
+00:02:59.240 --> 00:03:01.820
+Het visuele aspect vertelt je dat er gegevens zijn binnengekomen.
+
+00:03:02.000 --> 00:03:05.960
+Het vertelt je niet of de bron geautoriseerd blijft of een apparaat een configuratiewijziging kan ontvangen,
+
+00:03:06.180 --> 00:03:09.940
+of dat een andere consument dezelfde telemetrie opnieuw kan afspelen nadat de logica is gewijzigd.
+
+00:03:09.940 --> 00:03:12.520
+Een dashboard is de laatste paar meter van een lange pijpleiding.
+
+00:03:12.700 --> 00:03:17.480
+Het kan de pijp niet repareren, dus voordat we Azure services gaan vergelijken, moeten we de fout duidelijk benoemen.
+
+00:03:17.640 --> 00:03:20.940
+Teams behandelen alle inkomende machinegegevens als hetzelfde soort verkeer.
+
+00:03:21.100 --> 00:03:24.280
+Ze zien een gebeurtenis, kiezen een hap met event in de naam en gaan door.
+
+00:03:24.480 --> 00:03:28.340
+Maar een machine die een apparaatidentiteit leest en een stream voor analyses zijn verwant.
+
+00:03:28.480 --> 00:03:29.860
+Het zijn niet dezelfde taken.
+
+00:03:30.100 --> 00:03:31.140
+De verkeerde vraag.
+
+00:03:31.520 --> 00:03:32.800
+Welke hap moeten we gebruiken?
+
+00:03:33.040 --> 00:03:37.020
+Zodra het gesprek Azure bereikt, vraagt iemand meestal, welke hap moeten we gebruiken?
+
+00:03:37.020 --> 00:03:40.720
+Het klinkt verstandig, maar het begint de architectuurbeoordeling op de verkeerde plek.
+
+00:03:40.880 --> 00:03:42.900
+Begin bij het verkeer, niet bij de servicenaam.
+
+00:03:43.020 --> 00:03:45.240
+Een fabriek stuurt niet één soort gegevens naar de cloud.
+
+00:03:45.440 --> 00:03:47.780
+Het verstuurt verschillende soorten informatie die zich anders gedragen,
+
+00:03:48.040 --> 00:03:51.180
+verschillende risico's met zich meebrengen en na aankomst een verschillende behandeling vereisen.
+
+00:03:51.340 --> 00:03:53.240
+Als je alles als generieke telemetrie behandelt,
+
+00:03:53.420 --> 00:03:58.200
+kies je een service op basis van een lijst met functies om vervolgens het komende jaar gaten te dichten met aangepaste code.
+
+00:03:58.400 --> 00:03:59.360
+Denk eerst aan de bron.
+
+00:03:59.560 --> 00:04:01.840
+Is dit een beheerd veldapparaat dat een bekende identiteit,
+
+00:04:01.840 --> 00:04:05.120
+een gecontroleerde verbinding en een manier om configuratie te ontvangen nodig heeft?
+
+00:04:05.260 --> 00:04:09.620
+Of is het een vertrouwde lijn gateway die al binnen je OT-grens zit en een dichte, genormaliseerde feed stuurt?
+
+00:04:09.760 --> 00:04:14.000
+Of is het beide, waarbij de gateway beheer nodig heeft, maar de gegevensbrede streamverwerking vereisen?
+
+00:04:14.240 --> 00:04:15.960
+Die leiden tot verschillende ontwerpen.
+
+00:04:16.220 --> 00:04:18.040
+Neem een gateway naast een verpakkingslijn.
+
+00:04:18.320 --> 00:04:20.620
+Deze leest OPC UA-data van meerdere machines,
+
+00:04:20.900 --> 00:04:23.660
+past een lokaal datacontract toe en publiceert cyclusaantallen,
+
+00:04:23.880 --> 00:04:25.860
+alarmen, energiemetingen en kwaliteitssignalen.
+
+00:04:25.860 --> 00:04:28.260
+Als je moet weten welke gateway verbinding heeft gemaakt,
+
+00:04:28.400 --> 00:04:30.760
+die specifieke gateway wilt uitschakelen bij een incident,
+
+00:04:30.940 --> 00:04:33.740
+of rapportage instellingen wilt wijzigen terwijl deze offline is,
+
+00:04:33.840 --> 00:04:37.340
+heb je een behoefte aan apparaatbeheer die niet verdwijnt omdat de gateway ook veel data verstuurt.
+
+00:04:37.540 --> 00:04:40.160
+Neem nu een centrale dataservice binnen je cloud platform.
+
+00:04:40.440 --> 00:04:43.860
+Deze ontvangt genormaliseerde productie-events van verschillende vertrouwde site-integraties
+
+00:04:43.860 --> 00:04:44.860
+en verstuurt deze naar analysesystemen.
+
+00:04:45.600 --> 00:04:47.360
+Niemand hoeft de firmware ervan bij te werken.
+
+00:04:47.560 --> 00:04:50.640
+Niemand heeft een cloud-gebaseerd overzicht van de gewenste configuratie nodig.
+
+00:04:50.840 --> 00:04:52.720
+De aandacht gaat uit naar doorvoer, parallele lasers,
+
+00:04:53.000 --> 00:04:54.800
+retentie en herstel nadat een consumer uitvalt.
+
+00:04:54.800 --> 00:04:56.120
+Dat is een stream-probleem.
+
+00:04:56.260 --> 00:04:58.400
+Je begrijpt nu waarom het woord hub voor problemen zorgt.
+
+00:04:58.680 --> 00:05:00.560
+Beide services accepteren inkomende data.
+
+00:05:00.840 --> 00:05:02.920
+Beide kunnen deel uitmaken van een real-time architectuur.
+
+00:05:03.160 --> 00:05:05.020
+Beide kunnen verbinding maken met downstream-verwerking,
+
+00:05:05.200 --> 00:05:06.800
+maar gedeelde invoer betekent niet gedeelde verantwoordelijkheid,
+
+00:05:07.600 --> 00:05:09.660
+net zo min als een netwerk-switch en een productie-database
+
+00:05:09.660 --> 00:05:11.960
+hetzelfde probleem oplossen omdat er data door beide stroomt.
+
+00:05:12.060 --> 00:05:14.140
+De service-naam is een implementatie-detail.
+
+00:05:14.320 --> 00:05:15.880
+Het berichtpatroon komt eerst.
+
+00:05:16.060 --> 00:05:18.260
+Dus wanneer ik een productie-architectuur beoordeel,
+
+00:05:18.400 --> 00:05:21.520
+vraag ik het team om de stromen te scheiden voordat iemand het Azure-portaal opent.
+
+00:05:21.520 --> 00:05:25.980
+Zet telemetrie in de ene kolom, opdrachten in de andere, configuratiestatus in een derde
+
+00:05:25.980 --> 00:05:30.880
+en plaats business workflowberichten elders omdat ze vaak een heel ander leverings- en eigendomsmodel vereisen.
+
+00:05:31.100 --> 00:05:33.780
+Telemetrie beschrijft iets dat is gebeurd, een cyclus is voltooid,
+
+00:05:33.960 --> 00:05:35.640
+een trillingsmeting overschreet een limiet,
+
+00:05:35.840 --> 00:05:38.520
+een motor verbruikt op een bepaald moment een bepaalde hoeveelheid stroom.
+
+00:05:38.680 --> 00:05:43.340
+Telemetrie kan vaak binnenkomen en verschillende systemen moeten mogelijk dezelfde stream lezen om uiteenlopende redenen.
+
+00:05:43.500 --> 00:05:45.220
+Opdrachten werken in de andere richting.
+
+00:05:45.380 --> 00:05:49.760
+Een cloud-applicatie vraagt om een actie van een apparaat of gateway en verwacht een vorm van antwoord.
+
+00:05:49.760 --> 00:05:54.840
+In een fabriek mag zo'n verzoek nooit het veiligheidsmodel van de fabriek omzeilen of de autoriteit van de PLC overnemen.
+
+00:05:55.000 --> 00:05:57.240
+Toch hoort een verzoek om een gateway-verbinding te verversen,
+
+00:05:57.440 --> 00:06:01.920
+diagnostiek te verzamelen of een gecontroleerde software-taak te starten bij een ander pad dan een temperatuurmeting.
+
+00:06:02.480 --> 00:06:03.880
+Configuratiestatus is weer anders.
+
+00:06:04.200 --> 00:06:06.800
+Stel dat een gateway een goedgekeurde softwareversie moet rapporteren,
+
+00:06:06.980 --> 00:06:10.300
+een gedefinieerde samplingregel moet gebruiken of een benoemde recepttoewijzing moet toepassen.
+
+00:06:10.480 --> 00:06:14.480
+De cloud kan die status opvragen terwijl de gateway rapporteert wat er daadwerkelijk draait.
+
+00:06:14.640 --> 00:06:17.860
+Die uitwisseling moet een tijdelijk verlies van connectiviteit overleven.
+
+00:06:17.860 --> 00:06:21.180
+Het is geen continu event-stream en het is geen onmiddellijke opdracht.
+
+00:06:21.380 --> 00:06:23.280
+Business workflow heeft zijn eigen regels.
+
+00:06:23.480 --> 00:06:27.920
+Een kwaliteitstop, een onderhoudsaanvraag of een productiebevestiging is niet zomaar een ander sensor-event.
+
+00:06:28.100 --> 00:06:29.640
+Iemand is verantwoordelijk voor het werk.
+
+00:06:29.800 --> 00:06:33.580
+Het systeem moet bijhouden of het werk is voltooid, mislukt of aandacht vereist.
+
+00:06:33.920 --> 00:06:38.120
+Onbewerkte tech-wijzigingen rechtstreeks naar het erp sturen omdat alles event-driven is,
+
+00:06:38.260 --> 00:06:41.640
+klinkt modern totdat een dubbelbericht voor een operationele chaos zorgt.
+
+00:06:41.920 --> 00:06:45.780
+Breng dus de bron, het type informatie, de richting en het gewenste resultaat in kaart.
+
+00:06:45.780 --> 00:06:47.440
+Vraag wie de producent beheert.
+
+00:06:47.640 --> 00:06:50.040
+Vraag wie die producent kan uitschakelen als er iets misgaat.
+
+00:06:50.200 --> 00:06:52.100
+Vraag of de cloud moet terugcommuniceren.
+
+00:06:52.340 --> 00:06:57.620
+Vraag hoeveel onafhankelijke systemen de data moeten verwerken en of ze deze later opnieuw moeten verwerken met gecorrigeerde logica.
+
+00:06:57.800 --> 00:06:59.860
+Pas na die antwoorden moet je je diensten selecteren.
+
+00:07:00.100 --> 00:07:02.120
+Dit vertraagt het besluitvormingsproces niet.
+
+00:07:02.280 --> 00:07:03.800
+Het verwijdert vroegtijdig schijn een fout.
+
+00:07:03.960 --> 00:07:08.680
+Wat goedkoper is dan het opnieuw opbouwen van identiteitsreplay of controlepaden nadat de fabriek ervan afhankelijk is.
+
+00:07:08.800 --> 00:07:11.480
+En het geeft iedereen dezelfde taal voor de volgende stap.
+
+00:07:11.480 --> 00:07:14.520
+Wat telt precies als een gebeurtenis op een werkvloer?
+
+00:07:14.940 --> 00:07:17.220
+Gebeurtenissen, berichten, status en opdrachten.
+
+00:07:17.480 --> 00:07:20.380
+Geef elk stukje verkeer een eigen naam voordat je een dienst kiest.
+
+00:07:20.600 --> 00:07:24.020
+Dat klinkt bijna te eenvoudig, maar dit is waar architecturen uit elkaar gaan lopen.
+
+00:07:24.240 --> 00:07:28.580
+Een stroomgetallen lijkt op een stroomgetallen totdat iemand het voor de verkeerde taak probeert te gebruiken.
+
+00:07:28.780 --> 00:07:31.140
+Een gebeurtenis is een feit gekoppeld aan een tijdstip.
+
+00:07:31.300 --> 00:07:34.400
+De pers voltooide een cyclus om 10 uur 3 minuten en 14 seconden.
+
+00:07:34.540 --> 00:07:36.900
+Een trailingswaarde van een motor bereikte een bepaalde waarde.
+
+00:07:36.900 --> 00:07:38.760
+Een barcodescanner las een pallet-ID.
+
+00:07:39.060 --> 00:07:40.820
+Een overtemperatuur-overscheten limiet.
+
+00:07:41.000 --> 00:07:45.020
+Zodra een gebeurtenis heeft plaatsgevonden, pas je deze niet aan om deze aan te passen aan je huidige beeld van de fabriek.
+
+00:07:45.060 --> 00:07:49.440
+Je registreert het, voegt context toe en laat stroomafwaartse systemen bepalen wat het betekent.
+
+00:07:49.820 --> 00:07:51.460
+Gebeurtenissen beantwoorden een simpele vraag.
+
+00:07:51.640 --> 00:07:52.720
+Wat is er gebeurd en wanneer?
+
+00:07:52.840 --> 00:07:56.560
+Die formulering is belangrijk omdat een gebeurtenis niet noodzakelijkerwijs een verzoek om actie is.
+
+00:07:56.720 --> 00:08:02.240
+Een trailingsmeting kan later leiden tot een onderhoudsregel, maar de meting zelf rapporteert alleen wat de sensor heeft waargenomen.
+
+00:08:02.240 --> 00:08:09.900
+Als je die grens vervaagt, gaan ruwe metingen fungeren als zakelijke beslissingen en beginnen mensen alarmen, werkorders en controles te bouwen op basis van data zonder duidelijk contract.
+
+00:08:10.100 --> 00:08:13.260
+Stel je een verpakkingsmachine voor die elke paar seconden zijn cyclus telling doorgeeft.
+
+00:08:13.440 --> 00:08:14.820
+Elke telling is een gebeurtenis.
+
+00:08:15.000 --> 00:08:19.600
+De telling kan een OEE-berekening, een lifeline-dashboard en een data-opslag voor latere analyse voeden.
+
+00:08:19.800 --> 00:08:25.740
+Die consumenten kunnen de gebeurtenis elk voor hun eigen doel interpreteren, maar niemand mag stilletjes herschrijven wat de machine rapporteerde.
+
+00:08:25.880 --> 00:08:27.520
+Een opdracht werkt de andere kant op.
+
+00:08:27.680 --> 00:08:29.840
+Het vertelt een apparaat of gateway om iets te doen.
+
+00:08:29.840 --> 00:08:32.180
+Misschien vraagt de cloud om een diagnostisch pakket.
+
+00:08:32.340 --> 00:08:36.720
+Misschien vraagt het een gateway om een dataverzamelaar opnieuw op te starten tijdens een gepland onderhoudsvenster.
+
+00:08:36.920 --> 00:08:41.580
+Misschien vraagt het de gateway om te testen of een verbinding met een OPC UA-server nog reageert.
+
+00:08:41.840 --> 00:08:49.100
+Een commando heeft een intentie en de zender verwacht een actie aan de kant van het apparaat, een reactie of tenminste een duidelijk bewijs dat het apparaat het verzoek heeft ontvangen.
+
+00:08:49.340 --> 00:08:51.500
+Commando's brengen verantwoordelijkheid met zich mee.
+
+00:08:51.500 --> 00:08:58.000
+Als een commando faalt, moet iemand weten of het apparaat het nooit heeft ontvangen, heeft geweigerd, een time-out gaf of het met een fout heeft voltooid.
+
+00:08:58.000 --> 00:09:02.540
+Dat maakt een commando heel anders dan een sensorgebeurtenis die te laat of helemaal niet aankwam.
+
+00:09:02.700 --> 00:09:08.900
+Je kunt verschillend faalgedrag tolereren omdat de twee stromen iets anders betekenen en in de productie is er een harde grens hieromheen.
+
+00:09:09.100 --> 00:09:12.860
+Een cloud-commando wordt niet zomaar machinebesturing omdat het een edge gateway bereikt.
+
+00:09:13.060 --> 00:09:19.760
+De PLC, het veiligheidssysteem en de lokale besturingslogica blijven verantwoordelijk voor elke actie die mensen, apparatuur of producten kan beïnvloeden.
+
+00:09:19.940 --> 00:09:24.520
+De cloud kan een besturingstaak aanvragen, maar de edge laag moet afdwingen wat dat verzoek wel en niet kan doen.
+
+00:09:24.520 --> 00:09:30.580
+Dan is er nog de status. Status beschrijft de huidige bekende toestand van iets in plaats van de geschiedenis van alles wat ermee is gebeurd.
+
+00:09:30.800 --> 00:09:37.280
+Denk aan een gateway die software versie 4.2 draait, elke 30 seconden rapporteert en momenteel de goedgekeurde mapping voor lijn 2 gebruikt.
+
+00:09:37.480 --> 00:09:44.080
+Dat zijn statuswaarden. Als je vraagt wat deze gateway op dit moment draait, wil je het laatst bekende antwoord, niet 10.000 eerdere updates.
+
+00:09:44.380 --> 00:09:48.620
+Status verandert in de loop van de tijd, maar je hebt niet elke oude versie nodig om de huidige te begrijpen.
+
+00:09:48.620 --> 00:09:54.700
+Dat maakt status nuttig voor instellingen, gezondheid, versiegegevens en operationele feiten die bekend moeten blijven, zelfs als het apparaat de verbinding verbreekt.
+
+00:09:54.840 --> 00:09:58.820
+Een apparaat kan rapporteren wat het op dit moment ziet. De cloud kan een doelinstelling aanvragen.
+
+00:09:59.100 --> 00:10:04.420
+Wanneer het apparaat opnieuw verbinding maakt, kan het de gevraagde status vergelijken met de lokale status en handelen volgens zijn eigen regels.
+
+00:10:04.640 --> 00:10:06.020
+Beschouw nu een zakelijk bericht.
+
+00:10:06.260 --> 00:10:11.960
+Dit is waar veel fabrieksprogramma's problemen veroorzaken, omdat zakelijk werk vaak als telemetrie de pijplijn binnenkomt.
+
+00:10:12.060 --> 00:10:15.820
+Een zakelijk bericht vertelt een systeem dat er werk moet worden verricht en moet worden gevolgd.
+
+00:10:15.820 --> 00:10:21.700
+Maak een onderhoudsaanvraag aan, zet deze partij in quarantaine, bevestig dat een productieorder een bepaalde stap heeft bereikt.
+
+00:10:21.880 --> 00:10:25.080
+Dit zijn geen passieve feiten die een lezer kan inzien wanneer het uitkomt.
+
+00:10:25.200 --> 00:10:27.780
+Ze creëren een verplichting, een eigenaar en een status.
+
+00:10:28.040 --> 00:10:29.380
+Iemand moet dat werk verwerken.
+
+00:10:29.620 --> 00:10:32.960
+Stel dat een kwaliteitsregel herhaaldelijk waarde buiten het bereik van een oven detecteert.
+
+00:10:33.140 --> 00:10:34.540
+De metingen blijven gebeurtenissen.
+
+00:10:34.760 --> 00:10:38.020
+Een latere instructie om een kwaliteitscontrole te openen, wordt zakelijk werk.
+
+00:10:38.180 --> 00:10:42.040
+Het mes, het kwaliteitssysteem of het onderhoudsplatform heeft hiervoor een gedefinieerd proces nodig,
+
+00:10:42.040 --> 00:10:45.860
+inclusief het opnieuw proberen, dubbele afhandeling, eigenaarschap en bewijs van voltooiing.
+
+00:10:46.020 --> 00:10:51.140
+Die verwerking daarvan als een ruwe telemetriestroom zorgt voor verwarring wanneer een consument herstart en dezelfde data opnieuw ziet.
+
+00:10:51.340 --> 00:10:52.820
+Gebruik de woorden dus zorgvuldig.
+
+00:10:53.120 --> 00:10:54.600
+Gebeurtenissen vertellen je wat er is gebeurd.
+
+00:10:54.840 --> 00:10:56.100
+Commando's vragen om een actie.
+
+00:10:56.320 --> 00:10:58.140
+Status legt vast wat er op dit moment bekend is.
+
+00:10:58.340 --> 00:11:00.660
+Zakelijke berichten creëren werk dat iemand moet voltooien.
+
+00:11:00.860 --> 00:11:03.520
+Zowel IoT Hub als Event Hubs kunnen gebeurtenissen ontvangen.
+
+00:11:03.520 --> 00:11:08.720
+Ze gaan alleen uit van heel andere aannames over wat er moet gebeuren voor en nadat die gebeurtenis de cloud binnenkomt.
+
+00:11:08.840 --> 00:11:12.340
+Het eerste mentale model identiteitspoort versus datasnelweg.
+
+00:11:12.560 --> 00:11:15.540
+Gebruik dit mentale model voordat je Azure functies vergelijkt.
+
+00:11:15.720 --> 00:11:18.500
+IoT Hub is de gecontroleerde port voor verbonden apparatuur.
+
+00:11:18.720 --> 00:11:20.980
+Event Hubs is de datasnelweg voorbij de poort.
+
+00:11:21.160 --> 00:11:23.500
+Een gecontroleerde poort laat niet zomaar verkeer door.
+
+00:11:23.720 --> 00:11:28.220
+Het controleert wie er toegang vraagt, of die bron daar hoort en of de toegang mag blijven bestaan.
+
+00:11:28.220 --> 00:11:34.300
+In een industriële omgeving kan die bron een sensor, een edge computer of een gateway zijn die data verzamelt van een groep PLCs.
+
+00:11:34.500 --> 00:11:39.240
+IoT Hub behandelt die verbinding als een apparaatrelatie, niet slechts als een payload die aankomt op een eindpunt.
+
+00:11:39.460 --> 00:11:41.120
+Dat onderscheid verandert het ontwerp.
+
+00:11:41.280 --> 00:11:45.700
+Wanneer een gateway verbinding maakt via IoT Hub, kan de cloud deze behandelen als een bekende deelnemer in het systeem.
+
+00:11:45.860 --> 00:11:47.300
+De gateway heeft een identiteit.
+
+00:11:47.500 --> 00:11:48.220
+Hij kan zich authenticeren.
+
+00:11:49.040 --> 00:11:52.240
+De toegang kan apart worden beheerd van een andere gateway op een andere lijn.
+
+00:11:52.360 --> 00:11:57.200
+De cloud kan een relatie met dat apparaat onderhouden in plaats van alleen een reeks anonieme berichten te zien.
+
+00:11:57.200 --> 00:11:59.580
+Denk aan een fabriek met 10 verpakkingslijnen.
+
+00:11:59.720 --> 00:12:03.860
+Elke lijn heeft een edge gateway en elke gateway stuurt productiegegevens stroomopwaarts.
+
+00:12:04.060 --> 00:12:09.020
+Als één gateway zich op een manier gedraagt die je niet vertrouwt, wil je niet het hele telemetriepad voor de fabriek afsluiten.
+
+00:12:09.220 --> 00:12:10.840
+Je wilt die ene verbinding aanpakken.
+
+00:12:11.060 --> 00:12:12.200
+Dat is het portprobleem.
+
+00:12:12.500 --> 00:12:14.280
+Eventhubs begint bij een andere vraag.
+
+00:12:14.460 --> 00:12:17.340
+Het vraagt niet wat de levenscyclus van dit veldapparaat is.
+
+00:12:17.520 --> 00:12:23.900
+Het vraagt hoe ik veel inkomende gebeurtenissen verwerk, in beweging hou en door verschillende systemen laat lezen zonder elkaar te blokkeren.
+
+00:12:24.220 --> 00:12:25.620
+Dat is het snelwegprobleem.
+
+00:12:25.620 --> 00:12:31.600
+Het maakt een snelweg niet uit of een voertuig temperatuurmetingen, applicatielax, stroomgegevens of genormaliseerde productiegebeurtenissen vervoert.
+
+00:12:31.720 --> 00:12:36.540
+Het heeft rijstroken, toegangskapaciteit en een manier nodig om het verkeer te laten doorstromen als veel producenten tegelijk sturen.
+
+00:12:36.820 --> 00:12:38.220
+Eventhubs werkt op dezelfde manier.
+
+00:12:38.500 --> 00:12:42.720
+Producenten schrijven gebeurtenissen naar een stroom en downstream consumenten lezen die stroom volgens hun eigen schema.
+
+00:12:42.980 --> 00:12:45.660
+De ene consument berekent misschien OEE in bijna realtime.
+
+00:12:45.840 --> 00:12:48.520
+Een andere stuurt misschien geselecteerde gebeurtenissen naar een lakehouse.
+
+00:12:48.700 --> 00:12:50.800
+Een derde zoekt misschien naar patronen in conditiedata.
+
+00:12:50.800 --> 00:12:55.800
+Ze hebben allemaal dezelfde operationele feiten nodig, maar hoeven niet als één applicatie te draaien of op elkaar te wachten.
+
+00:12:56.000 --> 00:12:57.320
+De stream biedt hen die scheiding.
+
+00:12:57.580 --> 00:13:00.680
+Neem nu een sensorwaarde, bijvoorbeeld de trillingswaarde van een motor.
+
+00:13:00.920 --> 00:13:05.640
+Die waarde kan door beide services in één architectuur gaan, maar elke service behandelt een ander aspect.
+
+00:13:05.880 --> 00:13:11.680
+Bij de IOT-hub grens is de vraag of de gateway of het apparaat dat de waarde verstuurt toestemming heeft om verbinding te maken.
+
+00:13:11.680 --> 00:13:20.020
+In de streamlaag wordt de vraag of meerdere afnemers de waarde op schaal kunnen verwerken, herstellen na een fout en recente historie kunnen inzien zonder de producent te vertragen.
+
+00:13:20.240 --> 00:13:22.040
+Dezelfde waarde, een andere taak.
+
+00:13:22.200 --> 00:13:24.480
+Dit is waar teams vaak een valse keuze afdwingen.
+
+00:13:24.660 --> 00:13:30.160
+Ze vragen of de trillingswaarde in IOT-hub of event-hubs thuishoort, alsof de data maar op één plek kan bestaan.
+
+00:13:30.380 --> 00:13:32.420
+Die vraag mist het pad dat de data aflegt.
+
+00:13:32.660 --> 00:13:40.620
+Als de bron een beheerde cloud-identiteit, een gecontroleerde relatie en een manier nodig heeft om interactie vanuit de cloud te ontvangen, hoort IOT-hub bij de verbindingsgrens.
+
+00:13:40.620 --> 00:13:47.460
+Als de telemetrie vervolgens brede distributie nodig heeft voor analyse, rapportage, opslag en streamprocessen, hoort event-hubs in de streaming laag.
+
+00:13:47.580 --> 00:13:51.460
+Je hebt wellicht beide nodig, en dat is geen dubbel werk, het is een scheiding van verantwoordelijkheden.
+
+00:13:51.640 --> 00:13:54.660
+Het ene deel van het systeem beheert het vertrouwen aan de rand van de cloud.
+
+00:13:54.860 --> 00:13:58.140
+Het andere deel verplaatst operationele data door het bredere platform.
+
+00:13:58.380 --> 00:14:07.080
+Proberen één service beide taken te laten doen kan werken in een klein proef of concept, vooral omdat niemand nog moeilijke vragen heeft gesteld over schaal, incident, respons of een tweede afnemer.
+
+00:14:07.940 --> 00:14:09.940
+Productiesystemen stellen die vragen uiteindelijk wel.
+
+00:14:09.940 --> 00:14:12.220
+Er zit ook een nuttige waarschuwing in dit model.
+
+00:14:12.420 --> 00:14:18.160
+Een datacapaciteit snelweg wordt geen apparaatbeheer platform omdat je een apparaatidee aan elk bericht toevoegt.
+
+00:14:18.340 --> 00:14:22.440
+Je kunt een Activa-naam in een payload schrijven, maar dat bewijst niet wie er verbinding maakte.
+
+00:14:22.660 --> 00:14:24.700
+Het geeft je geen cloud relatie met de bron.
+
+00:14:24.900 --> 00:14:28.240
+Het geeft je downstream code alleen maar een extra veld om te inspecteren.
+
+00:14:28.240 --> 00:14:33.660
+Even zo wordt een gecontroleerde apparaatpoort niet automatisch de juiste plek voor elke stream in de onderneming.
+
+00:14:33.880 --> 00:14:40.880
+Back-end services, applicatielaks en grote genormaliseerde feeds hebben mogelijk streamingcapaciteit nodig zonder dat daar een apparaatrelatie achter zit.
+
+00:14:41.020 --> 00:14:46.500
+Alles IoT-verkeer noemen, alleen omdat het uit een fabriek komt, is hoe één eindpunt verandert in een bak zonder duidelijke eigenaar.
+
+00:14:46.500 --> 00:14:47.700
+Hou het grensvlak aan.
+
+00:14:47.880 --> 00:14:50.300
+IoT-hub is verantwoordelijk voor de relatie met het apparaat.
+
+00:14:50.460 --> 00:14:52.900
+Event-hubs is verantwoordelijk voor de verplaatsing van de event-stream.
+
+00:14:53.120 --> 00:14:56.420
+Zodra je die splitsing ziet, is IoT-hub logischer vanuit de kant van het apparaat.
+
+00:14:56.560 --> 00:14:59.100
+IoT-hub begint met een apparaat, niet met een payload.
+
+00:14:59.320 --> 00:15:04.480
+IoT-hub begint met een vraag die Event-hubs niet probeert te beantwoorden, welk apparaat maakt er op dit moment verbinding.
+
+00:15:04.720 --> 00:15:10.480
+Voordat een veldapparaat of beheerde gateway verbinding kan maken, moet er een vermelding zijn in het identiteitsregister van de IoT-hub.
+
+00:15:10.620 --> 00:15:12.620
+Die vermelding geeft de bron een apparaat-idee.
+
+00:15:12.620 --> 00:15:17.400
+Het bevat ook de authenticatie, instellingen en een status die bepaalt of die bron überhaupt verbinding kan maken.
+
+00:15:17.580 --> 00:15:19.940
+De payload komt pas nadat die relatie is gelegd.
+
+00:15:20.120 --> 00:15:22.900
+Denk aan een lijn gateway genaamd lijn 4-gateway-02.
+
+00:15:23.280 --> 00:15:29.220
+Die cloud-apparaat-idee hoeft niet overeen te komen met elk label op de fysieke box, de Windows-hostnaam of het Activa-nummer in uw CMMS.
+
+00:15:29.460 --> 00:15:33.400
+Die identificatiegegevens kunnen allemaal bestaan en ze horen gekoppeld te zijn via uw datamodel.
+
+00:15:33.600 --> 00:15:36.400
+Maar de IoT-hub apparaat-idee heeft één specifieke taak.
+
+00:15:36.540 --> 00:15:39.640
+Het identificeert de verbinding die Azure accepteert en beheert.
+
+00:15:39.640 --> 00:15:40.860
+Hou die taak duidelijk.
+
+00:15:40.860 --> 00:15:43.360
+Een gateway kan één fysiek apparaat vertegenwoordigen.
+
+00:15:43.540 --> 00:15:47.660
+Het kan ook een cel vertegenwoordigen met verschillende PLC's, aandrijvingen en sensoren erachter.
+
+00:15:47.820 --> 00:15:52.560
+IoT-hub leert niet op magische wijze elk actievem onder die gateway kennen alleen omdat de telemetrie ontvangt.
+
+00:15:52.660 --> 00:15:57.900
+U hebt nog steeds een goed actieve model nodig dat uitlegt welke bron welk signaal produceerde, waar het zich bevindt en wie de eigenaar is.
+
+00:15:58.100 --> 00:16:01.580
+Wat IoT-hub u biedt, is een beheerde identiteit op het verbindingspunt.
+
+00:16:01.800 --> 00:16:03.840
+Dat wordt heel snel nuttig in een echte fabriek.
+
+00:16:03.840 --> 00:16:10.980
+U kunt voor elke Edge gateway een identiteit aanmaken, configureren hoe deze zich authenticeert en elke verbinding gescheiden houden van de rest van het wagenpark.
+
+00:16:11.080 --> 00:16:16.720
+Een nieuwe gateway die aan een verpakkingslijn wordt toegevoegd, heeft geen toegang nodig via hetzelfde gedeelde geheim als elke andere gateway op de locatie.
+
+00:16:16.880 --> 00:16:18.440
+Elke verbinding heeft zijn eigen record.
+
+00:16:18.640 --> 00:16:22.260
+Het register houdt ook een ingeschakelde of uitgeschakelde status bij voor die apparaatidentiteit.
+
+00:16:22.440 --> 00:16:24.180
+Op papier klinkt dat als een kleine controle.
+
+00:16:24.460 --> 00:16:26.460
+Bij een incident verandert het de hele situatie.
+
+00:16:26.460 --> 00:16:33.120
+Stel dat uw monitoring een gateway detecteert, die plotseling misvormde berichten verstuurt of het team vermoedt dat de inloggegevens op de verkeerde plek zijn verschenen.
+
+00:16:33.240 --> 00:16:37.420
+U wilt niet dat de reactie is, laten we het site brede geheim roteren en kijken wie er uitvalt.
+
+00:16:37.660 --> 00:16:44.420
+Die aanpak beschermt misschien het cloud-eindpunt, maar het creëert een tweede probleem voor de fabriek omdat niet gerelateerde gateways ook hun verbinding verliezen.
+
+00:16:44.620 --> 00:16:48.480
+Met een apparaatgeoriënteerd model kunt u de ene identiteit die wordt onderzocht uitschakelen.
+
+00:16:48.660 --> 00:16:54.680
+De rest van het netwerk kan gegevens blijven versturen terwijl u het apparaat inspecteert, de inloggegevens vervangt of de gateway buiten gebruik stelt.
+
+00:16:54.680 --> 00:17:02.940
+Operations krijgt een kleinere impact, beveiliging krijgt een duidelijke actie en de architectuur is niet afhankelijk van iemand die moet onthouden welke machine zijn tekenreeks deelde die in een oud-implementatiescript stond.
+
+00:17:03.120 --> 00:17:05.780
+Dat controleniveau is belangrijker naarmate het netwerk groeit.
+
+00:17:05.920 --> 00:17:09.600
+Een pilot begint vaak met één gateway en één verbindingsreeks in eigendom van de ontwikkelaar.
+
+00:17:09.760 --> 00:17:12.340
+Niemand maakt zich veel zorgen omdat iedereen weet waar de hardware staat.
+
+00:17:12.580 --> 00:17:16.940
+Dan groeit de pilot uit naar vier lijnen, twee fabrieken, diverse ondersteuningsteams en een mix van leveranciersapparatuur.
+
+00:17:17.080 --> 00:17:21.400
+De oorspronkelijke gedeelde verbindingsinstelling blijft bestaan omdat deze werkt, totdat een incident bewijst van niet.
+
+00:17:21.400 --> 00:17:24.780
+IoT Hub behandelt de veldverbinding als iets met een eigen leven in het systeem.
+
+00:17:24.900 --> 00:17:29.160
+Het kan worden geregistreerd, geverifieerd, in- of uitgeschakeld en beheerd als een afzonderlijke deelnemer.
+
+00:17:29.380 --> 00:17:34.000
+Dat past beter bij industriële apparatuur dan elk inkomend bericht als bewijs zien dat de afzender erbij hoort.
+
+00:17:34.160 --> 00:17:37.700
+Omdat een bericht elke gewenste apparaatnaam kan bevatten, moet de verbinding het bewijzen.
+
+00:17:37.860 --> 00:17:39.840
+Er is hier ook sprake van een praktische grens.
+
+00:17:40.000 --> 00:17:45.360
+Je hebt geen IoT Hub identiteit nodig voor elk label in een PLC of elke waarde in een gateway payload.
+
+00:17:45.360 --> 00:17:51.360
+Duizenden cloud-identiteiten aanmaken voor zaken die nooit zelfstandig verbinden, levert alleen een extra register op.
+
+00:17:51.460 --> 00:17:55.440
+Modelleer de identiteit op het niveau waar connectiviteit en verantwoordelijkheid samenkomen.
+
+00:17:55.660 --> 00:17:58.980
+Voor sommige locaties betekent dit één identiteit per beheerde Edge Gateway.
+
+00:17:59.220 --> 00:18:02.940
+In andere gevallen heeft een direct met de cloud verbonden apparaat een eigen identiteit nodig,
+
+00:18:03.100 --> 00:18:06.200
+omdat het zelfstandig verbindt, authenticeert en cloud-interactie ontvangt.
+
+00:18:06.320 --> 00:18:10.460
+De architectuur moet de werkelijke vertrouwensgrens volgen, niet een diagram dat er netjes uitziet.
+
+00:18:10.680 --> 00:18:12.220
+Dit verandert ook het floatbeheer.
+
+00:18:12.220 --> 00:18:19.100
+Wanneer je de exacte bron kunt benoemen die verbinding maakte, bouw je een schoner proces voor onboarding, ondersteuning, vervanging en incidentresponse.
+
+00:18:19.300 --> 00:18:21.800
+Het cloud-team weet welke identiteit ze moeten inspecteren.
+
+00:18:22.000 --> 00:18:25.260
+Het OT-team weet aan welke fysieke gateway die identiteit is gekoppeld.
+
+00:18:25.460 --> 00:18:29.360
+Geen van beide kanten hoeft te gissen vanuit een stroom berichten met een lijnaam verborgen in JSON.
+
+00:18:29.720 --> 00:18:32.720
+Dat gedeelde beeld helpt bij het leggen van de verbinding tussen IT en OT.
+
+00:18:32.960 --> 00:18:36.160
+IoT Hub neemt het werk van het actueel houden van assetgegevens niet weg.
+
+00:18:36.320 --> 00:18:38.500
+Het geeft dat werk een concreet aanknopingspunt.
+
+00:18:38.500 --> 00:18:45.200
+Als de fabriek een cloud-apparaatidentiteit niet kan herleiden naar een fysiek asset, locatie en eigenaar, is het register slechts weer een lijst.
+
+00:18:45.320 --> 00:18:49.720
+Maar als die koppelingen bestaan, kun je een float beheren zonder elke bron als anoniem verkeer te beschouwen.
+
+00:18:49.860 --> 00:18:55.580
+En zodra je met identiteit begint, wordt de discussie over beveiliging veel specifieker per apparaat in een industrieel netwerk.
+
+00:18:55.780 --> 00:18:59.600
+Zodra elke verbinding een identiteit heeft, kun je deze een eigen beveiligingsgrens geven.
+
+00:18:59.840 --> 00:19:07.240
+Dat verandert hoe je een fabrieksincident afhandelt, omdat je niet langer de bron probeert af te leiden uit een label in een payload nadat de data al in je cloud-omgeving is beland.
+
+00:19:07.240 --> 00:19:14.880
+IoT Hub ondersteunt apparaat-authenticatie via SAS-tokens op basis van symmetrische sleutels of via X509 certificaten over TLS.
+
+00:19:15.200 --> 00:19:21.360
+Beide benaderingen kunnen werken, maar ze stellen verschillende eisen aan het apparaat, de gateway-software en het team dat de float beheert.
+
+00:19:21.580 --> 00:19:24.120
+Bij een symmetrische sleutel bezit het apparaat een geheim.
+
+00:19:24.320 --> 00:19:27.140
+Het gebruikt dat geheim om een SAS-token met een tijdslimiet aan te maken.
+
+00:19:27.380 --> 00:19:31.280
+En IoT Hub controleert het token wanneer het apparaat verbinding maakt of een bewerking uitvoert.
+
+00:19:31.280 --> 00:19:36.840
+Dit kan geschikt zijn voor beperkte hardware en gateways waarbij certificaatbeheer meer operationeel werk zou toevoegen dan de use case rechtvaardigt.
+
+00:19:36.980 --> 00:19:38.940
+Maar wees duidelijk over wat je precies beschermt.
+
+00:19:39.120 --> 00:19:46.320
+Als iemand die symmetrische sleutel van een veldapparaat haalt, kunnen ze nieuwe SAS-tokens aanmaken totdat je de apparaatidentiteit uitschakelt of de sleutel vervangt.
+
+00:19:46.440 --> 00:19:49.360
+Een korte token levensduur beperkt hoe lang een gestolen token werkt.
+
+00:19:49.520 --> 00:19:51.460
+Het beschermt echter niet de onderliggende sleutel.
+
+00:19:51.640 --> 00:19:56.080
+Het geheim vereist nog steeds veilige opslag, idealiter in hardware die is ontworpen om het te beschermen,
+
+00:19:56.240 --> 00:20:00.100
+niet in een platte tekstconfiguratiebestand op een Edge-PC waar meerdere mensen op kunnen inloggen.
+
+00:20:00.100 --> 00:20:03.060
+Dat onderscheid raakt vaak verloren in beveiligingsdiagrammen.
+
+00:20:03.180 --> 00:20:08.920
+Een SAS-token dat elke paar uur verloopt klinkt geruststellend, maar een gekopieerde apparaatsleutel kan telkens nieuwe tokens blijven produceren.
+
+00:20:09.060 --> 00:20:13.120
+Je hebt nog steeds een proces nodig dat het getroffen apparaat kan identificeren, de toegang kan uitschakelen,
+
+00:20:13.300 --> 00:20:17.020
+het legitimatiebewijs kan vervangen en kan bevestigen dat de vervanging het beoogde fysieke actievem is.
+
+00:20:17.360 --> 00:20:18.880
+Beveiliging is niet het tokenformaat.
+
+00:20:19.180 --> 00:20:23.120
+Beveiliging omvat wat je team kan doen om twee uur ochtends wanneer een gateway zich vreemd begint te gedragen.
+
+00:20:23.860 --> 00:20:25.900
+X509 certificaten bieden je een ander model.
+
+00:20:25.900 --> 00:20:33.180
+Het apparaat bewijst zijn identiteit via een certificaat tijdens de TLS-verbinding en certificaatketens kunnen het apparaat koppelen aan een vertrouwde certificaatautoriteit.
+
+00:20:33.400 --> 00:20:39.080
+Voor grotere floten en omgevingen met een hoger risico biedt dit vaak een schonere weg voor apparaatidentiteit en certificaat-aadrotatie.
+
+00:20:39.260 --> 00:20:40.720
+Het zorgt ook voor extra werk.
+
+00:20:40.900 --> 00:20:45.600
+Je hebt een plan nodig voor het uitgeven van certificaten, het beschermen van privésleutels, het bijhouden van vervaldata,
+
+00:20:45.780 --> 00:20:49.800
+het roteren van certificaten voordat ze verlopen en het herstellen van een apparaat dat zijn rotatievenster mist.
+
+00:20:50.380 --> 00:20:51.920
+Certificaten nemen vlootbeheer niet weg.
+
+00:20:52.140 --> 00:20:55.180
+Ze dwingen je om vlootbeheer serieus te nemen, wat meestal ook de bedoeling is.
+
+00:20:55.180 --> 00:20:58.440
+Met IoT-hub kun je de legitimatie beperken tot één apparaatidentiteit.
+
+00:20:58.660 --> 00:20:59.880
+Die rijkwijte is van belang.
+
+00:21:00.080 --> 00:21:05.780
+Een gateway op lijn 4 kan verifiëren als lijn 4 gateway 02, terwijl een gateway in een ander gebouw zijn eigen legitimatie gebruikt.
+
+00:21:05.920 --> 00:21:10.900
+Als de eerste gateway verdacht wordt, kun je die identiteit in het register uitschakelen en die ene verbinding verbreken.
+
+00:21:11.080 --> 00:21:13.760
+Je hoeft niet de stekker uit het hele datapad van de fabriek te trekken.
+
+00:21:13.960 --> 00:21:17.380
+Denk aan een incident waarbij een HPC is blootgesteld tijdens ondersteuning door een leverancier.
+
+00:21:17.380 --> 00:21:20.860
+Je weet wellicht nog niet of iemand toegang heeft gehad tot het legitimatiebewijs van het apparaat.
+
+00:21:20.960 --> 00:21:26.740
+Met toegang per apparaat kun je de gateway in quarantaine plaatsen terwijl het OT10 de impact op de machinezijde controleert en IT het systeem beoordeelt.
+
+00:21:26.900 --> 00:21:28.840
+Andere lijnen behouden hun dataverbinding.
+
+00:21:29.060 --> 00:21:32.780
+De respons blijft beperkt omdat de rijkwijte van de legitimatie beperkt bleef.
+
+00:21:32.960 --> 00:21:37.020
+Dat is veel moeilijker wanneer veel producenten één toegangssleutel van een eventhub delen.
+
+00:21:37.320 --> 00:21:45.200
+Eventhubs kan een stream beveiligen via gedeeld toegangsbeleid of Microsoft entra-ID-rechten, wat goed werkt voor vertrouwde applicaties en beheerde cloud services.
+
+00:21:45.200 --> 00:21:51.060
+Maar als veel veldbronnen afhankelijk zijn van hetzelfde gedeelde producentengeheim, heeft het roteren van dat geheim invloed op allemaal.
+
+00:21:51.320 --> 00:21:56.560
+Je hebt dan een coördinatieprobleem voor elke gateway die het gebruikt, en die worden zelden in hetzelfde tempo bijgewerkt.
+
+00:21:56.700 --> 00:21:59.820
+Een gedeeld geheim is eenvoudig totdat het een gedeelde verantwoordelijkheid wordt.
+
+00:21:59.980 --> 00:22:03.980
+Het apparaatregister van IoT Hub geeft je controle over toestaan en blokkeren op verbindingsniveau.
+
+00:22:04.120 --> 00:22:06.120
+Je kunt de identiteiten inschrijven die je verwacht.
+
+00:22:06.280 --> 00:22:08.060
+Je kunt degene die je niet vertrouwt uitschakelen.
+
+00:22:08.220 --> 00:22:11.020
+Je kunt de inloggegevens roteren zonder elke andere bron aan te raken.
+
+00:22:11.020 --> 00:22:17.860
+Dit garandeert niet dat de data achter een geldige gateway correct is en vervangt geen netwerksegmentatie, endpointbeveiliging of OT-beveiligingscontroles.
+
+00:22:18.040 --> 00:22:20.440
+Het geeft je een helder controlepunt aan de cloudzijde.
+
+00:22:21.120 --> 00:22:22.300
+Transportbeveiliging is ook belangrijk.
+
+00:22:22.500 --> 00:22:27.900
+TLS beschermt data terwijl het zich verplaatst tussen het apparaat en Azure, en de nieuwere TLS 1.3 ondersteuning verbetert de basis van het protocol.
+
+00:22:28.120 --> 00:22:29.240
+Dat is een goede verandering.
+
+00:22:29.240 --> 00:22:36.540
+Het is geen magisch schild rond een oude gateway met zwakke lokale toegangscontroles, ongepatchte software of een privé sleutel gekopieerd naar drie backup mappen.
+
+00:22:36.720 --> 00:22:41.460
+Dezelfde voorzichtigheid geldt voor nieuwere opties voor certificaatbeheer en de richting van Azure Device Registry.
+
+00:22:41.700 --> 00:22:47.140
+Betere tools kunnen handmatig certificaatwerk verminderen en teams helpen een groter machinepark consistenter te beheren.
+
+00:22:47.300 --> 00:22:51.860
+Beschouw preview mogelijkheden als iets om zorgvuldig te beoordelen voordat je ze in productie gebruikt.
+
+00:22:51.860 --> 00:22:58.880
+De architectuur heeft nog steeds benoemd eigenaarschap, gedocumenteerde vervangingstappen en een manier nodig om de cloud-identiteit terug te leiden naar apparatuur op de werkvloer.
+
+00:22:59.100 --> 00:23:01.880
+Beveiliging wordt pas nuttig als het normale operaties overleeft.
+
+00:23:02.080 --> 00:23:06.280
+Apparaten falen, gateways worden vervangen, certificaten verlopen en mensen veranderen van rol.
+
+00:23:06.440 --> 00:23:13.000
+De volgende vraag is of je apparaatmodel dat allemaal kan doorstaan zonder dat elke routinematige wijziging leidt tot een storing in de hele fabrie.
+
+00:23:13.120 --> 00:23:17.060
+Apparaat at levenscyclus, inschrijving, wijziging, uitschakeling, vervanging.
+
+00:23:17.060 --> 00:23:21.060
+Een apparaatidentiteit helpt alleen als het past bij de manier waarop apparatuur verandert op een echte productielijn.
+
+00:23:21.740 --> 00:23:24.280
+Nieuwe gateways arriveren, edge-pc's vallen uit.
+
+00:23:24.460 --> 00:23:26.980
+Een leverancier vervangt een eenheid tijdens een weekend stop.
+
+00:23:27.160 --> 00:23:32.740
+Sommige apparatuur wordt buitengebruik gesteld, terwijl de oude cloud-verbinding probeert te communiceren omdat niemand het uit het integratieplan heeft verwijderd.
+
+00:23:32.840 --> 00:23:34.260
+Dat is het normale fabrieksleven.
+
+00:23:34.520 --> 00:23:36.600
+Neem een nieuwe gateway die wordt toegevoegd aan lijn 4.
+
+00:23:36.820 --> 00:23:43.660
+Voordat er productiedata wordt verstuurd, moet iemand weten wat het vertegenwoordigt, wie de eigenaar is, waar het draait en welke cloud-identiteit het zal gebruiken.
+
+00:23:43.660 --> 00:23:46.660
+De gateway krijgt goedgekeurde toegang via die identiteit.
+
+00:23:46.840 --> 00:23:50.440
+Vervolgens legt het team de koppeling vast tussen het cloud-record en de fysieke apparatuur.
+
+00:23:50.440 --> 00:23:53.280
+Dat klinkt eenvoudig, maar het voorkomt later een hoop opruimwerk.
+
+00:23:53.480 --> 00:23:58.060
+Zonder een gedefinieerd registratieproces zijn teams geneigd instellingen te kopiëren van de dichtstbijzijnde werkende gateway.
+
+00:23:58.300 --> 00:24:03.360
+De nieuwe eenheid neemt een oude inloggegevens, een oude naam en soms oude aannames over over welke machines erachter zitten.
+
+00:24:03.540 --> 00:24:09.740
+Hij komt snel online, wat voelt als vooruitgang, maar later kan niemand zien of een dataprobleem bij de nieuwe gateway hoort of bij de bron die hij kopieerde.
+
+00:24:09.880 --> 00:24:14.260
+Een goed registratiepad geeft de nieuwe gateway vanaf dag 1 zijn eigen cloud-identiteit.
+
+00:24:14.260 --> 00:24:16.960
+Het biedt het OT-team ook een duidelijk overdrachtspunt.
+
+00:24:17.180 --> 00:24:24.120
+Zij kunnen bevestigen dat de apparatuur op de beoogde lijn staat en de beoogde bronnen uitleest, terwijl IT kan bevestigen dat de verbinding alleen de benodigde toegang heeft.
+
+00:24:24.300 --> 00:24:27.240
+Je wilt beide controles voordat de eerste ploeg ervan afhankelijk is.
+
+00:24:27.460 --> 00:24:29.380
+Vervanging is waar dit ontwerp zich bewijst.
+
+00:24:29.600 --> 00:24:32.280
+Stel je voor dat een Edge-computer uitvalt na een stroomstoring.
+
+00:24:32.540 --> 00:24:41.320
+De technicus vervangt de hardware, herstelt de gateway software en moet het datapad terug hebben zonder elk downstream team te vragen rapporten, pijplijnen of asset-mappings te wijzigen.
+
+00:24:41.320 --> 00:24:44.420
+De fysieke box is veranderd, de productierol niet.
+
+00:24:44.580 --> 00:24:50.720
+Je architectuur moet bepalen welke identiteit de rol volgt en welke identiteit alleen bij dat specifieke stuk hardware hoort.
+
+00:24:50.880 --> 00:24:52.760
+Er is niet één antwoord voor elke fabriek.
+
+00:24:52.880 --> 00:24:56.100
+Wat telt is dat het proces wel overwogen, gedocumenteerd en veilig is.
+
+00:24:56.300 --> 00:25:02.320
+De gateway-rol van lijn 4 kan bijvoorbeeld constant blijven in je datamodel omdat het dezelfde bron blijft voor telemetrie op lijnniveau.
+
+00:25:02.480 --> 00:25:08.060
+Toch heeft de vervangende hardware een ander serienummer, ander lokaal beveiligingsmateriaal en een ander onderhoudsrecord.
+
+00:25:08.060 --> 00:25:15.560
+Als de nieuwe eenheid simpelweg de oude cloudapparaat ID overneemt, heb je een gecontroleerde wijziging van inloggegevens en een audit trail nodig die de vervanging vastlegt.
+
+00:25:15.900 --> 00:25:22.280
+Als je in plaats daarvan een nieuwe cloudapparaat ID toewijst, moet je integratie de relatie tussen de oude en nieuwe apparaat records behouden.
+
+00:25:22.440 --> 00:25:27.780
+Anders kunnen dashboards en datapijplijnen een hardware wissel behandelen als een nieuwe productielijn die uit het niets verschijnt.
+
+00:25:28.020 --> 00:25:31.280
+Daarom zijn namen belangrijk, maar ze lossen identiteit op zichzelf niet op.
+
+00:25:31.360 --> 00:25:34.380
+Een asset-identiteit beschrijft de operationele rol van de apparatuur.
+
+00:25:34.380 --> 00:25:38.940
+Het kan een lijn gateway, een verpakkingcel of een specifieke machine in je asset-hierarchie identificeren.
+
+00:25:39.100 --> 00:25:42.700
+Een fysiek serienummer identificeert de hardware-eenheid die de leverancier heeft gebouwd.
+
+00:25:42.840 --> 00:25:45.960
+Een cloudapparaat ID identificeert de verbinding die Azure herkent.
+
+00:25:46.160 --> 00:25:49.340
+Die drie waarden kunnen gedurende een korte periode naar hetzelfde ding verwijzen.
+
+00:25:49.520 --> 00:25:51.000
+Na verloop van tijd scheiden ze vaak.
+
+00:25:51.160 --> 00:25:52.860
+Een gateway kan naar een andere lijn verhuizen.
+
+00:25:53.020 --> 00:25:54.560
+Een defecte eenheid kan worden vervangen.
+
+00:25:54.760 --> 00:25:56.920
+Een gateway kan gegevens van vele assets verzamelen.
+
+00:25:57.080 --> 00:25:59.980
+Een serienummer kan veranderen terwijl de productierol hetzelfde blijft.
+
+00:25:59.980 --> 00:26:05.220
+Als je één idee dwingt om elke taak uit te voeren, creëer je records die er netjes uitzien tot het eerste vervangings- of revisieproject.
+
+00:26:05.380 --> 00:26:07.300
+Hou de koppelingen in plaats daarvan expliciet.
+
+00:26:07.480 --> 00:26:10.600
+Hetzelfde geldt wanneer een apparaat verdacht wordt of het einde van zijn levensduur bereikt.
+
+00:26:10.780 --> 00:26:14.000
+Je moet de cloudtoegang kunnen uitschakelen zonder alle andere lijnen te verstoren.
+
+00:26:14.180 --> 00:26:19.600
+Een buitengebruik gestelde gateway mag geen verouderde berichten blijven sturen omdat de oude configuratie ergens in een kast is blijven staan.
+
+00:26:19.800 --> 00:26:24.380
+Een gateway onder onderzoek mag geen site-breder reset van inloggegevens afdwingen om slechts één verbinding te stoppen.
+
+00:26:24.540 --> 00:26:26.560
+De operationele actie moet beperkt blijven.
+
+00:26:26.560 --> 00:26:30.180
+Dat betekent dat je proces voor buitenbedrijfstelling beide kanten van de relatie moet omvatten.
+
+00:26:30.340 --> 00:26:33.860
+De cloudidentiteit wordt uitgeschakeld of verwijderd volgens je bewaar- en auditregels,
+
+00:26:34.080 --> 00:26:37.700
+terwijl het activa-record laat zien dat de fysieke eenheid uit dienst is of elders is geplaatst.
+
+00:26:37.840 --> 00:26:40.840
+Als een vervanger de rol overneemt, leg die verbinding dan duidelijk vast.
+
+00:26:41.060 --> 00:26:44.600
+Laat geen twee records achter die beiden beweren dezelfde actieve gateway te vertegenwoordigen.
+
+00:26:44.780 --> 00:26:46.780
+Dit is geen administratie om de administratie.
+
+00:26:46.980 --> 00:26:52.020
+Wanneer een kwaliteitsingenieur een gat in productiegegevens ziet of beveiliging vraagt welk apparaat er gisteravond verbinding maakte,
+
+00:26:52.220 --> 00:26:53.640
+heeft het team een traceerbaar antwoord nodig.
+
+00:26:53.640 --> 00:26:57.760
+Een schoon levenscyclus model verandert een hardwarewijziging in een gecontroleerde update
+
+00:26:57.760 --> 00:27:00.920
+in plaats van in een mysterie dat begraven blijft totdat het een rapport verstoort.
+
+00:27:01.140 --> 00:27:05.720
+En zodra het apparaat op een gecontroleerde manier kan deelnemen, veranderen, vertrekken en terugkeren,
+
+00:27:05.880 --> 00:27:10.640
+heeft het ook een bekende configuratiestatus nodig, device twins, gewenste status en gerapporteerde status.
+
+00:27:10.960 --> 00:27:14.180
+Zodra een gateway een stabiele identiteit en een levenscyclusrecord heeft,
+
+00:27:14.300 --> 00:27:16.800
+heb je een manier nodig om de huidige bedrijfstoestand te beschrijven
+
+00:27:16.800 --> 00:27:21.200
+zonder elke wijziging in instellingen tot een support ticket of aangepaste database workflow te maken.
+
+00:27:21.200 --> 00:27:23.040
+Daar is een device twin voor bedoeld.
+
+00:27:23.200 --> 00:27:26.920
+Het is een persistent cloud document dat aan een apparaatidentiteit is gekoppeld en metadata
+
+00:27:26.920 --> 00:27:30.920
+en de laatst bekende status bevat waar zowel de cloudkant als de apparaatkant mee kunnen werken.
+
+00:27:31.160 --> 00:27:35.860
+Zie het als een gedeeld record met twee schrijvers, maar niet twee mensen die tegelijkertijd dezelfde regel bewerken.
+
+00:27:36.060 --> 00:27:38.240
+De cloud legt vast wat het apparaat moet gebruiken.
+
+00:27:38.440 --> 00:27:40.820
+Het apparaat rapporteert wat het daadwerkelijk gebruikt.
+
+00:27:41.040 --> 00:27:46.840
+Die zijn gerelateerd, hoewel ze gescheiden moeten blijven omdat een gevraagde instelling en een toegepaste instelling niet hetzelfde feit zijn.
+
+00:27:46.840 --> 00:27:52.640
+IOT Hub noemt de door de cloud gevraagde kant Desired Properties en de door het apparaat waargenomen kant Reported Properties.
+
+00:27:52.880 --> 00:27:57.980
+Stel dat het engineering team wil dat elke gatewaylijn een nieuw b-monsteringsinterval gebruikt voor een set energiesignalen.
+
+00:27:58.200 --> 00:28:00.820
+Ze schrijven het doelinterval in de Desired Properties.
+
+00:28:01.020 --> 00:28:08.660
+De gateway ziet dat verzoek, controleert of de wijziging in zijn lokale regels past, past het toe indien toegestaan en schrijft dan zijn actieve interval terug als Reported Property.
+
+00:28:08.880 --> 00:28:10.900
+Je kunt nu beide kanten van het gesprek zien.
+
+00:28:11.120 --> 00:28:14.900
+De Desired Property kan zeggen, bemonster dit signaal elke 10 seconden.
+
+00:28:14.900 --> 00:28:21.580
+De gerapporteerde eigenschap kan zeggen dat ik nu elke 10 seconden sample of de reden aangeven waarom de gateway de vorige instelling heeft behouden.
+
+00:28:21.780 --> 00:28:24.120
+Misschien ondersteunt de lokale bron die snelheid niet.
+
+00:28:24.300 --> 00:28:26.480
+Misschien heeft de gateway een geplande herstart nodig.
+
+00:28:26.740 --> 00:28:29.320
+Misschien is het configuratiepakket niet door de validatie gekomen.
+
+00:28:29.520 --> 00:28:31.060
+Dat verschil is nuttige informatie.
+
+00:28:31.340 --> 00:28:38.720
+Zonder die informatie kan een cloudteam aannemen dat een instelling is gewijzigd omdat een implementatietool succes meldt, terwijl de apparatuur op de werkvloer met het oude gedrag doorgaat.
+
+00:28:38.820 --> 00:28:42.140
+Een twin geeft je een plek om de intentie te vergelijken met de geobserveerde toestand.
+
+00:28:42.300 --> 00:28:44.180
+Het dwingt het apparaat niet om te gehoorzamen.
+
+00:28:44.180 --> 00:28:45.800
+Het maakt het verschil zichtbaar.
+
+00:28:46.020 --> 00:28:48.160
+Dit is vooral nuttig bij intermitterende verbindingen.
+
+00:28:48.300 --> 00:28:53.380
+Een gateway kan zijn pad naar de cloud verliezen tijdens een netwerkstoring, een onderhoudsvenster of een lokale herstart.
+
+00:28:53.580 --> 00:28:58.360
+De cloud kan de gewenste configuratie nog steeds in de doeltoestand schrijven terwijl de gateway offline is.
+
+00:28:58.600 --> 00:29:03.180
+Wanneer de gateway opnieuw verbinding maakt, leest deze de doeltoestand en vergelijkt deze met wat er momenteel draait.
+
+00:29:03.380 --> 00:29:07.740
+Dat is anders dan het versturen van een eenmalige instructie naar een verbinding die op dat moment misschien niet bestaat.
+
+00:29:07.900 --> 00:29:09.600
+De gewenste toestand blijft behouden.
+
+00:29:09.800 --> 00:29:13.320
+De gateway kan deze verwerken zodra deze terugkeert en vervolgens rapporteren wat er is gebeurd.
+
+00:29:13.320 --> 00:29:16.440
+Voor routine configuratie is dat meestal het gedrag dat je wilt.
+
+00:29:16.580 --> 00:29:18.980
+Een paar voorbeelden uit de productie maken dit concreet.
+
+00:29:19.160 --> 00:29:23.340
+Je kunt gewenste eigenschappen gebruiken om de goedgekeurde Edge software versie voor een gateway groep aan te geven,
+
+00:29:23.540 --> 00:29:28.460
+een recepttoewijzingsversie die een dataverzamelaar moet toepassen of het toegestane sampling interval voor een bepaalde dataset.
+
+00:29:28.460 --> 00:29:31.700
+Gerapporteerde eigenschappen kunnen de daadwerkelijk geïnstalleerde versie registreren,
+
+00:29:31.700 --> 00:29:37.320
+de momenteel actieve recepttoewijzing, het tijdstip van de laatste succesvolle configuratiecontrole en een overzicht van de gateway gezondheid,
+
+00:29:37.500 --> 00:29:40.060
+zoals beschikbare schijfruimte of de status van een lokale verzamelaar.
+
+00:29:40.320 --> 00:29:41.460
+Hou die waarde praktisch.
+
+00:29:42.460 --> 00:29:49.000
+Een twin is nuttig wanneer iemand zich afvraagt, wat draait deze gateway nu, of heeft het de versie toegepast die we hebben aangevraagd?
+
+00:29:49.080 --> 00:29:53.580
+Het is niet de plek om elke machinewaarde te begraven, alleen omdat het document JSON accepteert.
+
+00:29:53.580 --> 00:29:56.660
+Plaats geen telemetrie met een hoge frequentie in een device twin.
+
+00:29:57.400 --> 00:30:04.880
+Temperatuursamples, cyclestellingen, stroommetingen, trailingswaarden en ruwe statuswijzigingen horen thuis in een eventpad dat is gebouwd voor tijdgebaseerde gegevens.
+
+00:30:05.080 --> 00:30:08.760
+Een twin heeft alleen de huidige toestand nodig die je helpt het apparaat te beheren.
+
+00:30:08.900 --> 00:30:14.320
+En als je het bijwerkt voor elke sensorwaarde, verander je toestandsynchronisatie in een ruisachtige statistieke opslag,
+
+00:30:14.440 --> 00:30:17.620
+voeg je onnodige bewerkingen toe en maak je de huidige toestand moeilijker leesbaar.
+
+00:30:17.620 --> 00:30:23.340
+Stel je een gateway voor die zijn gezondheid in de twin rapporteert, de softwareversie, de laatste configuratiesynchronisatie,
+
+00:30:23.580 --> 00:30:26.380
+de status van lokale opslag en of elke verzamelaar draait.
+
+00:30:26.580 --> 00:30:27.300
+Dat is nuttig.
+
+00:30:27.520 --> 00:30:31.040
+Stel je nu voor dat het elke keer dat een PLC-tech verandert een nieuwe twin-update schrijft.
+
+00:30:31.220 --> 00:30:36.380
+Al snel wordt de twin een slecht ontworpen historicus, wat een dure manier is om te leren dat een statusdocument geen tijdsopslag is.
+
+00:30:36.560 --> 00:30:37.860
+De splitsing is eenvoudig.
+
+00:30:38.080 --> 00:30:40.980
+Gebruik de twin voor de laatstbekende status en de gewenste doelstatus.
+
+00:30:41.200 --> 00:30:43.680
+Gebruik telemetrie voor de stroom aan feiten in de loop van de tijd.
+
+00:30:43.680 --> 00:30:46.540
+Dat houdt ook het werk aan recepten en configuratie betrouwbaar.
+
+00:30:46.660 --> 00:30:50.400
+Een gewenste receptversie in de cloud bewijst niet dat de machine dat recept uitvoert.
+
+00:30:50.400 --> 00:30:54.000
+De gerapporteerde status geeft de gateway een manier om te bevestigen wat is toegepast,
+
+00:30:54.180 --> 00:30:57.520
+terwijl het lokale controlesysteem verantwoordelijk blijft voor de regels aan de machinekant.
+
+00:30:57.720 --> 00:31:01.520
+Status beschrijft wat waar zou moeten zijn en wat het apparaat op dit moment als waar rapporteert.
+
+00:31:01.880 --> 00:31:03.620
+Commando's lossen een ander probleem op.
+
+00:31:03.800 --> 00:31:06.100
+Ze vragen het apparaat om een actie uit te voeren.
+
+00:31:07.140 --> 00:31:10.280
+Bidirectionele communicatie zonder te doen alsof het de machine bestuurt.
+
+00:31:10.460 --> 00:31:13.560
+Een verbonden gateway doet meer dan alleen telemetrie naar boven sturen.
+
+00:31:13.740 --> 00:31:15.600
+Hij kan ook berichten uit de cloud ontvangen,
+
+00:31:15.600 --> 00:31:19.560
+reageren op directe methoden en wijzigingen in zijn configuratie afstemmen.
+
+00:31:19.560 --> 00:31:23.940
+Die paden liggen naast elkaar, maar ze moeten niet als één generiek kanaal worden behandeld.
+
+00:31:24.240 --> 00:31:27.380
+Telemetrie van apparaat naar cloud rapporteert wat de gateway ziet.
+
+00:31:27.720 --> 00:31:32.080
+Communicatie van cloud naar apparaat vraagt de gateway om iets te doen of maakt hem ergens van bewust.
+
+00:31:32.260 --> 00:31:35.820
+De richting verandert en daarmee ook de verantwoordelijkheid voor het afhandelen van het bericht.
+
+00:31:36.040 --> 00:31:39.740
+Neem een support case waarbij een gateway stopt met het publiceren van een subset-signalen.
+
+00:31:39.740 --> 00:31:42.320
+Het cloud team moet wellicht een diagnostisch pakket verzamelen,
+
+00:31:42.520 --> 00:31:46.460
+een lokale service controleren of de status van OPC-UA-verbindingen rapporteren.
+
+00:31:46.580 --> 00:31:48.040
+Dat verzoek is geen telemetrie.
+
+00:31:48.260 --> 00:31:50.780
+Het is een gericht verzoek aan één specifiek apparaat.
+
+00:31:50.940 --> 00:31:52.740
+Een directe methode past bij dat soort interactie.
+
+00:31:53.480 --> 00:31:56.680
+Met een directe methode roept een cloud applicatie een benoemde operatie aan
+
+00:31:56.680 --> 00:31:58.620
+op een verbonden apparaat en ontvangt een antwoord.
+
+00:31:58.780 --> 00:32:03.200
+Het apparaat kan het verzoek accepteren, weigeren, een fout rapporteren of een resultaat terugsturen.
+
+00:32:03.380 --> 00:32:05.860
+Het geeft het support team een direct gesprek met de gateway
+
+00:32:05.860 --> 00:32:09.220
+in plaats van een verzoek in een kanaal te droppen in de hoop dat iemand het ooit ziet.
+
+00:32:09.220 --> 00:32:11.920
+Dat betekent niet dat de actie zelf direct is voltooid.
+
+00:32:12.080 --> 00:32:14.980
+Een verzoek om diagnostische bestanden te verzamelen kan snel beginnen,
+
+00:32:15.200 --> 00:32:16.960
+terwijl het verzamelen van de bestanden langer duurt.
+
+00:32:17.120 --> 00:32:20.600
+Een verzoek om een verbinding te valideren kan een basisresultaat teruggeven
+
+00:32:20.600 --> 00:32:22.940
+terwijl diepere foutcontroles lokaal doorgaan.
+
+00:32:23.060 --> 00:32:26.880
+Het antwoord op de methode moet de cloud vertellen wat de gateway met het verzoek heeft gedaan,
+
+00:32:27.120 --> 00:32:30.020
+niet doen alsof elke echte taak binnen één rondgang is voltooid.
+
+00:32:30.240 --> 00:32:32.240
+Dat onderscheid houdt de interface eerlijk.
+
+00:32:32.480 --> 00:32:35.480
+Directe methoden werken het best voor acties waarbij het apparaat online is
+
+00:32:35.480 --> 00:32:37.620
+en de aanroeper een bijna onmiddellijk antwoord nodig heeft.
+
+00:32:37.620 --> 00:32:40.180
+Vraag de gateway om een veilige lokale mapping opnieuw te laden,
+
+00:32:40.380 --> 00:32:43.280
+vraag hem een gezondheidscheck uit te voeren of zijn collector status terug te sturen.
+
+00:32:43.440 --> 00:32:47.420
+Het apparaat is eigenaar van de implementatie en kan zijn lokale regels afdwingen voordat er iets verandert.
+
+00:32:47.600 --> 00:32:50.380
+Als de gateway offline is, kan een directe methode deze niet bereiken.
+
+00:32:50.600 --> 00:32:51.420
+Dat is geen fout.
+
+00:32:51.640 --> 00:32:54.840
+Het is simpelweg het verkeerde interactiepatroon voor een wijziging die moet wachten.
+
+00:32:55.080 --> 00:32:58.780
+Gebruik voor instellingen die een verbreking moeten overleven, gewenste eigenschappen.
+
+00:32:58.940 --> 00:33:04.160
+De cloud registreert de beoogde configuratie en het apparaat controleert die configuratie bij herverbinding.
+
+00:33:04.160 --> 00:33:12.060
+Dit werkt goed voor een nieuw rapportagebeleid, een goedgekeurd softwaredoel of een verzoek om een diagnostische modus in te schakelen tijdens het volgende onderhoudsvenster.
+
+00:33:12.240 --> 00:33:13.680
+De cloud bepaalt de intentie.
+
+00:33:13.880 --> 00:33:16.020
+De gateway beslist hoe dit veilig wordt toegepast.
+
+00:33:16.240 --> 00:33:18.260
+Dat laatste is van groot belang in de productie.
+
+00:33:18.460 --> 00:33:22.880
+Mensen zien soms cloud naar apparaatberichten en nemen aan dat ze nu een machine kunnen aansturen vanaf een dashboard.
+
+00:33:23.120 --> 00:33:25.260
+Technisch gezien kunnen ze wellicht een verzoek sturen.
+
+00:33:25.840 --> 00:33:28.900
+Architectonisch gezien geeft dat de cloud geen autoriteit over het proces.
+
+00:33:28.900 --> 00:33:31.780
+De PLC blijft de lokale controle autoriteit.
+
+00:33:32.480 --> 00:33:35.060
+Veiligheidscontrollers blijven verantwoordelijk voor veiligheidsfuncties.
+
+00:33:35.260 --> 00:33:43.020
+Machine interlocks, hardwired circuits en goedgekeurde besturingslogica worden niet optioneel omdat een Azure dienst een bericht naar een edge-apparaat kan sturen.
+
+00:33:43.200 --> 00:33:44.260
+Hou de grens strikt.
+
+00:33:44.460 --> 00:33:53.100
+Een cloud applicatie kan een gateway verzoeken een configuratie te vernieuwen, een goedgekeurde dataset te verzamelen of het lokale systeem vragen een toegestaande bewerking te evalueren.
+
+00:33:53.100 --> 00:33:59.040
+De gateway moet dat verzoek valideren tegen lokale onstandigheden, gebruikersrechten en de afgesproken limieten met OT.
+
+00:33:59.280 --> 00:34:07.560
+Als de lijn een kritieke productiestap uitvoert, kan de gateway het verzoek afwijzen, in een wachtrij plaatsen voor een gepland venster of slechts een veilige subset doorgeven aan de machine logica.
+
+00:34:07.760 --> 00:34:09.320
+Dat is hoe het ontwerp hoort te werken.
+
+00:34:09.580 --> 00:34:13.440
+Stel je een onderhoudsdashboard voor met een knop genaamd Herstart Data Verzameling.
+
+00:34:13.680 --> 00:34:17.100
+Achter die knop verzoekt de cloud om een herstart via de beheerde gateway.
+
+00:34:17.100 --> 00:34:25.640
+De gateway controleert of de collector kan herstarten zonder vereiste gegevens te verliezen, of het lokale proces dit toestaat en of een technicus het systeem in de juiste onderhoudstatus heeft geplaatst.
+
+00:34:25.760 --> 00:34:28.640
+De knop reikt niet in een PLC om uitgangen te schakelen.
+
+00:34:28.860 --> 00:34:30.440
+Goed zo, dat zou ook niet moeten.
+
+00:34:30.720 --> 00:34:33.260
+Dit gaat er niet om cloud integratie minder nuttig te maken.
+
+00:34:33.480 --> 00:34:37.500
+Het maakt het bruikbaar in een fabriek waar uptime, veiligheid en proceseigenaarschap belangrijk zijn.
+
+00:34:38.020 --> 00:34:41.520
+Bidirectionele communicatie geeft je een gecontroleerde manier om de digitale edge te beheren.
+
+00:34:41.660 --> 00:34:44.820
+Het vervangt niet het besturingssysteem dat het fysieke proces aanstuurt.
+
+00:34:44.820 --> 00:34:51.600
+Zodra de apparaatrelatie telemetrie, verzoeken en persistente configuratie ondersteunt, moeten de gegevens nog steeds voorbij de apparaatgrens bewegen.
+
+00:34:51.820 --> 00:34:53.940
+IOT-hub telemetrie, ingress en routing.
+
+00:34:54.240 --> 00:34:58.700
+Zodra de gateway telemetrie verstuurt, ontvangt IOT-hub deze via een apparaatbewust eindpunt.
+
+00:34:58.900 --> 00:35:07.520
+Die bewoording is belangrijk omdat de inkomende gebeurtenis binnenkomt in de context van de apparaatidentiteit die verbinding maakte, niet als een pakket van een onbekende producent met een naam getypt in de payload.
+
+00:35:07.720 --> 00:35:14.240
+De telemetrie kan nog steeds de asset-id, lijn-id, signaalnaam, bron-tijdstempel, eenheid en kwaliteitsstatus bevatten die uw downstream-systemen nodig hebben.
+
+00:35:14.240 --> 00:35:17.600
+Maar IOT-hub weet al welk geregistreerd apparaat deze heeft ingediend.
+
+00:35:17.760 --> 00:35:21.520
+Dat geeft u een schone verbinding tussen het gegevenspad en de beheerdebron aan de edge.
+
+00:35:21.740 --> 00:35:25.300
+Vanaf daar bepaalt IOT-hub routering waar verschillende berichten naartoe moeten gaan.
+
+00:35:25.460 --> 00:35:30.400
+U definieert regels die bericht-eigenschappen, toepassingseigenschappen en apparaat-context inspecteren,
+
+00:35:30.640 --> 00:35:36.800
+en stuurt vervolgens elke categorie naar het juiste downstream-pad in plaats van elk evenement naar één gedeelde bestemming door te sturen.
+
+00:35:37.060 --> 00:35:40.160
+Stel dat een gateway genormaliseerde evenementen van een lijn publiceert.
+
+00:35:40.160 --> 00:35:43.260
+Een cyclus-voltooid evenement kan naar een stream-verwerkingspad gaan.
+
+00:35:43.400 --> 00:35:47.000
+Een diagnostisch bericht van de gateway kan naar een OPS-lagpad gaan voor ondersteuningsbeoordeling.
+
+00:35:47.180 --> 00:35:50.240
+Een apparaat-gerelateerd evenement kan een aparte downstream-actie activeren.
+
+00:35:50.380 --> 00:35:53.300
+Het punt is niet om voor elke denkbare conditie een routeringsregel te maken.
+
+00:35:53.500 --> 00:35:55.860
+Het punt is om de route zichtbaar en wel overwogen te maken.
+
+00:35:56.120 --> 00:36:00.520
+Zonder routering belandt telemetrie vaak in één grote emmer en moet elke consument deze later filteren.
+
+00:36:00.680 --> 00:36:04.420
+Dat klinkt flexibel, maar het dwingt de betekenis van de fabriek af in elke downstream-toepassing.
+
+00:36:04.420 --> 00:36:10.140
+Het ene team filtert op lijn, een ander op asset-type, een derde team gaat ervan uit dat een ontbrekende eigenschap iets anders betekent.
+
+00:36:10.280 --> 00:36:11.940
+Al snel heb je geen datacontract meer.
+
+00:36:12.120 --> 00:36:13.920
+Je hebt een verzameling persoonlijke aannames.
+
+00:36:14.180 --> 00:36:17.380
+Met routering kunt u de eerste splitsing dicht bij het ingangspunt van het apparaat houden.
+
+00:36:17.580 --> 00:36:19.420
+De gateway verstuurt een gedefinieerde evenementstructuur.
+
+00:36:20.140 --> 00:36:23.000
+IOT Hub identificeert de bron en past het routeringsbeleid toe.
+
+00:36:23.220 --> 00:36:27.420
+Downstream-services ontvangen verkeer dat bedoeld is voor hun taak met de context die ze nodig hebben om het te interpreteren.
+
+00:36:28.120 --> 00:36:32.700
+Dat creëert schonere paden naar duurzame opslag, streamverwerking en operationele consumenten.
+
+00:36:32.700 --> 00:36:39.900
+Voor opslag kunt u telemetrie routeren naar een data-platform dat de evenementgeschiedenis intact houdt met de brontijd, ontvangstijd en apparatuurcontext.
+
+00:36:40.120 --> 00:36:45.100
+Dat pad ondersteunt latere analyse, traceerbaarheid en afstemming wanneer een dashboard iets vreemds laat zien.
+
+00:36:45.300 --> 00:36:50.680
+Voor streamverwerking kunt u geselecteerde evenementen naar een stroom routeren waar verschillende services onafhankelijk kunnen reageren.
+
+00:36:50.800 --> 00:36:53.720
+De ene consument kan een bijna-realtime productiemaatstaf berekenen.
+
+00:36:53.860 --> 00:36:55.860
+Een andere kan conditiegegevens inspecteren.
+
+00:36:56.060 --> 00:36:58.900
+Een derde kan een beheerde feed voorbereiden voor een rapportagelaag.
+
+00:36:58.900 --> 00:37:02.780
+Geen van deze lezers zou direct de toegang nodig moeten hebben tot de apparaatverbinding zelf.
+
+00:37:02.960 --> 00:37:07.080
+Die scheiding voorkomt dat de edge-relatie een integratie-eindpunt voor de hele onderneming wordt.
+
+00:37:07.240 --> 00:37:10.380
+Het betekent ook dat u berichten moet klassificeren voordat u ze routeert.
+
+00:37:10.520 --> 00:37:14.020
+Als een gateway elke waarde als generieke JSON verstuurt zonder stabiele eigenschappen,
+
+00:37:14.140 --> 00:37:17.620
+kan de route alleen gokken op basis van payloadvelden die zonder waarschuwing kunnen veranderen.
+
+00:37:17.780 --> 00:37:20.700
+Geef het evenement voldoende structuur zodat routering betrouwbaar werkt.
+
+00:37:20.900 --> 00:37:24.600
+Voeg een berichttype toe, voeg broncontext toe, voeg de kwaliteitsmarkering toe.
+
+00:37:24.600 --> 00:37:30.960
+Wanneer de gateway weet dat de bronwaarde veroudert, vervangen of ongeldig is, moet de data zijn eigen operationele context dragen.
+
+00:37:31.120 --> 00:37:35.820
+IoT Hub stelt ook een Event Hub-compatibel eindpunt bloot voor apparaat naar cloud telemetrie.
+
+00:37:36.040 --> 00:37:42.260
+Dit kan verwarrend zijn omdat Event Hubs stijl consumenten telemetrie kunnen lezen met vertrouwde streamingpatronen en SDK's.
+
+00:37:42.400 --> 00:37:48.420
+Een data engineering team kan een consument verbinden en de stroom verwerken zonder dat het apparaat zelf ooit direct verbinding maakt met Event Hubs.
+
+00:37:48.660 --> 00:37:49.400
+Dat is nuttig.
+
+00:37:49.560 --> 00:37:53.700
+Het laat de apparaatzijde en de consumentenzijde de tools gebruiken die bij hun werk passen.
+
+00:37:53.700 --> 00:37:56.960
+Maar compatibiliteit laat de diensten niet samensmelten tot één geheel.
+
+00:37:57.080 --> 00:38:01.760
+Het apparaat verbindt nog steeds via IoT Hub onder het identiteits- en communicatiemodel dat je daar hebt ingesteld.
+
+00:38:01.960 --> 00:38:06.020
+De stroomafwaartse consument leest een telemetriestroom via een Event Hub-compatibele interface.
+
+00:38:06.240 --> 00:38:10.620
+De ene kant houdt zich bezig met de apparaatrelatie, de andere kant houdt zich bezig met het consumeren van events.
+
+00:38:10.860 --> 00:38:13.460
+Denk aan een productierecord dat door een gecontroleerde overdracht beweegt.
+
+00:38:13.620 --> 00:38:18.220
+Het ontvangende team kan het record in eigen systeem verwerken, maar dat betekent niet dat zij de machine bezitten die het produceerde.
+
+00:38:18.360 --> 00:38:21.700
+De interface geeft toegang tot de data, niet het eigenaarschap van de apparaatlevenscyclus.
+
+00:38:21.700 --> 00:38:31.700
+Je kunt ook telemetrie naar een Event Hub-instantie routeren wanneer het bredere platform een aparte stroomgrens, een eigen consumentenopzet of een bredere set producentenbuitenbeheerde apparaten nodig heeft.
+
+00:38:31.940 --> 00:38:38.640
+Die keuze hangt af van hoe je het platform wilt opsplitsen, niet van het idee dat de telemetrie halverwege de reis van identiteit moet veranderen.
+
+00:38:38.800 --> 00:38:42.460
+Dit is waar veel teams aannemen dat IoT Hub en Event Hub identiek zijn.
+
+00:38:42.460 --> 00:38:50.700
+Ze zien events in één dienst binnenkomen, zien die events vervolgens geconsumeerd worden met Event Hub's patronen en concluderen dat beide diensten vanaf het begin hetzelfde werk hadden kunnen doen.
+
+00:38:50.900 --> 00:38:51.760
+Dat zouden ze niet.
+
+00:38:51.960 --> 00:38:53.780
+Nou, wat IoT Hub niet vervangt.
+
+00:38:53.900 --> 00:38:57.940
+IoT Hub biedt je een beheerde apparaatgrens en een schoon pad voor apparaattelemetrie.
+
+00:38:58.240 --> 00:39:02.380
+Wordt niet het antwoord op elk dataprobleem dat toevallig op een fabrieksvloer begint.
+
+00:39:02.740 --> 00:39:10.840
+Dat klinkt voor de hand liggend totdat een fabriek één IoT Hub aanmaakt, een paar gateways verbindt en vervolgens elk beschikbaar signaal er doorheen stuurt omdat het pad al bestaat.
+
+00:39:10.840 --> 00:39:17.360
+Al snel komen machine data, gateway locks, batch records, app events, testberichten en misschien een paar mysterieuze payloads allemaal op dezelfde plek binnen.
+
+00:39:17.520 --> 00:39:18.860
+De dienst ontvangt ze nog steeds.
+
+00:39:19.120 --> 00:39:21.040
+Dat betekent niet dat het ontwerp nog logisch is.
+
+00:39:21.180 --> 00:39:24.380
+Een producent met een hoge snelheid heeft wellicht helemaal geen apparaatrelatie nodig.
+
+00:39:24.640 --> 00:39:30.640
+Denk aan een vertrouwd Edge platform dat al onder lokale controle draait en een dichte stroom genormaliseerde data naar cloud analytics push.
+
+00:39:30.800 --> 00:39:38.840
+Als niemand die producent als cloudapparaat hoeft te beheren, de instellingen via een twin hoeft te wijzigen of ermee hoeft te communiceren, voegt IoT Hub functies toe die de stroom misschien nooit gebruikt.
+
+00:39:38.840 --> 00:39:42.620
+Beschouw device away ingress niet als een standaard belasting voor elke eventstream.
+
+00:39:42.820 --> 00:39:45.260
+Dit wordt duidelijker wanneer de datasnelheid toeneemt.
+
+00:39:45.440 --> 00:39:50.780
+Sommige data hoort bij de machine omdat het lokale besturing, snelle beveiliging of reactie van de operator ondersteunt.
+
+00:39:50.980 --> 00:39:53.100
+Sommige data moet aan de Edge worden geaggregeerd.
+
+00:39:53.340 --> 00:39:58.640
+Sommige data hoeft de locatie alleen te verlaten als het verandert, een limietoverschrijd of een gedefinieerde zakelijke vraag ondersteunt.
+
+00:39:58.840 --> 00:40:01.960
+Elk ruw datapunt naar de cloud sturen zorgt niet voor realtime inzicht.
+
+00:40:02.120 --> 00:40:03.160
+Het zorgt voor verkeer.
+
+00:40:03.160 --> 00:40:06.020
+Neem een typische PLC met een uitgebreide taglijst.
+
+00:40:06.140 --> 00:40:13.480
+Je hebt wellicht actuele waarden, setpoints, interne tellers, tussenstaten, heartbeat tags en waarden die tijdens een normale machinecyclus meerdere keren veranderen.
+
+00:40:13.600 --> 00:40:20.380
+Als de gateway alles continu verstuurt zonder na te denken over betekenis of nut, ontvangt de cloud een vloed aan records die later niemand kan verklaren.
+
+00:40:20.560 --> 00:40:22.480
+Het probleem is niet de Azure capaciteit.
+
+00:40:22.680 --> 00:40:25.440
+Het probleem is dat niemand heeft besloten waar elk signaal voor dient.
+
+00:40:25.640 --> 00:40:27.500
+IoT Hub is bovendien niet je historian.
+
+00:40:27.500 --> 00:40:36.120
+Een historian bewaart industriele tijdreeks data voor operationeel gebruik, vaak met eigen verzamelregels, compressiegedrag, broncontext en toegangspatronen op de werkvloer.
+
+00:40:36.240 --> 00:40:41.040
+Het heeft een andere rol dan een apparaatverbindingsservice, zelfs als beide hetzelfde temperatuur signaal verwerken.
+
+00:40:41.220 --> 00:40:42.960
+Evenzo is IoT Hub geen mes.
+
+00:40:43.160 --> 00:40:50.200
+Het beheert geen productieuitvoering, werkinstructies, genealogie, kwaliteitsprocessen of de definitie van wat voltooid betekent voor een werkorder.
+
+00:40:50.440 --> 00:40:55.140
+Telemetrie naar Azure sturen verplaatst die verantwoordelijkheden niet uit het mes en het is ook geen dataleek.
+
+00:40:55.140 --> 00:40:58.760
+Een event van apparaat naar cloud komt binnen met een payload en een verbindingscontext.
+
+00:40:58.940 --> 00:41:06.860
+Een lakehouse of dataleek vereist beheerde opslag, schema afhandeling, retentiebesluiten, datakwaliteitsregels en een manier om productiedata met bedrijfscontext te verbinden.
+
+00:41:07.040 --> 00:41:10.260
+Als je stopt bij het ingestiepunt, heb je geen data platform gebouwd.
+
+00:41:10.380 --> 00:41:11.600
+Je hebt een inbox gebouwd.
+
+00:41:11.800 --> 00:41:14.260
+Dezelfde waarschuwing geldt voor de term digital twin.
+
+00:41:14.460 --> 00:41:18.200
+Een device twin in IoT Hub houdt de status en configuratie van een apparaat bij.
+
+00:41:18.400 --> 00:41:20.240
+Het modeleert niet de gehele fabriek.
+
+00:41:20.240 --> 00:41:29.000
+Het begrijpt geen productstroom, materiaalots, machine-relaties, procesbeperkingen of de betekenis van een OEE-verliescategorie, tenzij je die modellen elders bouwt.
+
+00:41:29.140 --> 00:41:34.760
+Een device twin in Factory Digital Twin noemen is een snelle manier om verwarring te creëren met een duurdere naam.
+
+00:41:34.920 --> 00:41:38.420
+De edge laag moet dus echt werk verrichten voordat data de cloud bereikt.
+
+00:41:38.640 --> 00:41:49.560
+Het moet de bron veilig uitlezen, een helder datacontract toepassen, de brontijdstempel en kwaliteitsstatus toevoegen en beslissen of er een ruw sample, een aggregaat, een event of helemaal niets wordt verstuurd.
+
+00:41:49.560 --> 00:41:51.580
+Die beslissing moet de use case volgen.
+
+00:41:51.740 --> 00:41:56.880
+Als onderhoud een trillingstrend nodig heeft, definieer dan de frequentie, eenheden en kwaliteitsregels die die trend ondersteunen.
+
+00:41:57.000 --> 00:42:02.140
+Als productie cyclusstellingen nodig heeft voor OEE, verstuur dan de cyclusfeiten en de context die nodig is om deze te interpreteren.
+
+00:42:02.260 --> 00:42:07.340
+Als een signaal niet is veranderd en niemand actie kan ondernemen op een kopie ervan, is er mogelijk geen reden om het opnieuw te versturen.
+
+00:42:07.560 --> 00:42:09.180
+Filteren is geen gegevens verbergen.
+
+00:42:09.360 --> 00:42:11.220
+Het is het definiëren van nuttige gegevens.
+
+00:42:11.420 --> 00:42:15.680
+Je hebt ook een contract nodig dat stabiel blijft naarmate gateway software en machine integraties veranderen.
+
+00:42:15.680 --> 00:42:27.460
+Een downstream team zou geen ongedocumenteerde JSON payload moeten reverse-engineeren om te achterhalen of een temperatuurwaarde in Celsius is, of de tijdstempel van de PLC of de gateway komt, of dat een foutieve sensorwaarde al is vervangen.
+
+00:42:27.660 --> 00:42:31.280
+Die details bepalen of de gebeurtenis een operationele beslissing kan ondersteunen.
+
+00:42:31.280 --> 00:42:33.460
+IoT Hub kan een beheerde verbinding afdwingen.
+
+00:42:33.600 --> 00:42:37.140
+Het kan geen zwak edge-ontwerp herstellen of betekenis verzinnen voor een stroom aan text.
+
+00:42:37.340 --> 00:42:40.960
+Je hebt nog steeds technisch inzicht nodig op de grens tussen het machine-netwerk en de cloud.
+
+00:42:41.220 --> 00:42:46.720
+Zodra die grens beheerde telemetrie produceert, kunnen we overstappen van de enkele verbonden bron naar het volgende probleem.
+
+00:42:46.900 --> 00:42:51.960
+Hoeveel onafhankelijke systemen moeten tegelijkertijd dezelfde stroom lezen zonder op elkaar te wachten?
+
+00:42:52.380 --> 00:42:53.980
+Event Hub begint bij de stroom.
+
+00:42:54.200 --> 00:42:56.520
+Event Hub vertrekt vanuit een ander zwaartepunt.
+
+00:42:56.740 --> 00:42:59.980
+Je begint niet met het registreren van een apparaat en het beschrijven van de status.
+
+00:42:59.980 --> 00:43:03.920
+Je begint met een stroom aan gebeurtenissen die producenten continu moeten publiceren,
+
+00:43:04.120 --> 00:43:07.520
+terwijl andere systemen die stroom moeten lezen zonder zich te koppelen aan de producent.
+
+00:43:07.700 --> 00:43:09.980
+Dat verschil klinkt klein. Dat is het niet.
+
+00:43:10.300 --> 00:43:13.700
+Een producent schrijft gebeurtenissen naar Event Hub zodra ze zich voordoen.
+
+00:43:13.900 --> 00:43:18.040
+Dit kan een edge-gateway zijn die genormaliseerde machinegegevens en applicatie-publicatielogboeken verstuurt,
+
+00:43:18.220 --> 00:43:20.140
+een webservice die gebruikersactiviteit vastlegt,
+
+00:43:20.300 --> 00:43:23.060
+of een integratieservice die gebeurtenissen uit een bedrijfsplatform publiceert.
+
+00:43:23.240 --> 00:43:26.060
+Event Hub vereist niet dat al die producenten er hetzelfde uitzien.
+
+00:43:26.060 --> 00:43:29.940
+Het vereist dat ze gebeurtenissen in een stroom plaatsen die downstream-systemen kunnen verwerken.
+
+00:43:30.100 --> 00:43:31.800
+De gebeurtenisstroom is alleen toevoegen.
+
+00:43:31.960 --> 00:43:36.140
+Een producent stuurt een gebeurtenis, Event Hub accepteert deze en lezers verbruiken deze vanuit de stroom.
+
+00:43:36.320 --> 00:43:39.440
+De producent wacht niet terwijl een OEE-service een getal berekent.
+
+00:43:39.640 --> 00:43:43.200
+Hij wacht niet tot een data-engineering-taak de gebeurtenis in de opslag plaatst.
+
+00:43:43.340 --> 00:43:46.680
+Hij wacht niet tot een conditiebewakingsproces dezelfde meting inspecteert.
+
+00:43:46.860 --> 00:43:48.480
+Elke consument werkt onafhankelijk.
+
+00:43:48.740 --> 00:43:52.420
+Stel je een side-gateway voor die een gestage stroom genormaliseerde productiegebeurtenissen verstuurt.
+
+00:43:52.420 --> 00:43:57.520
+De ene consument leest de stroom voor een live operationeel overzicht, de andere leest deze voor gegevensvoorbereiding een latere analyse.
+
+00:43:57.700 --> 00:44:00.260
+Een derde controleert op patronen in de staat van de apparatuur.
+
+00:44:00.440 --> 00:44:05.540
+Een lezer kan even achterop raken, herstarten en doorgaan met verwerken terwijl de andere lezers doorgaan.
+
+00:44:05.740 --> 00:44:06.740
+Dat is het stroommodel.
+
+00:44:06.980 --> 00:44:09.500
+De producent heeft één taak, gebeurtenissen publiceren.
+
+00:44:09.700 --> 00:44:13.460
+De consument heeft een eigen taak, gebeurtenissen lezen en bepalen wat er mee moet gebeuren.
+
+00:44:13.460 --> 00:44:19.220
+Event Hub houdt die taken gescheiden, wat helpt wanneer verschillende teams diverse systemen bouwen op basis van dezelfde operationele gegevens.
+
+00:44:19.380 --> 00:44:26.940
+U hoeft geen aparte producentverbinding te bouwen voor elke relevante downstream use case in de productie, omdat één productiefeit vaak meerdere consumenten heeft.
+
+00:44:27.160 --> 00:44:33.620
+Een line-stop gebeurtenis kan dienen als input voor een OEE-overzicht, een onderhoudsanalyse, een ploegenrapport en een data-platform voor de lange termijn.
+
+00:44:33.780 --> 00:44:38.360
+Die consumenten draaien niet altijd op dezelfde snelheid, worden niet tegelijkertijd ingezet en falen niet op dezelfde manier.
+
+00:44:38.360 --> 00:44:44.580
+Als ze allemaal afhankelijk zijn van één directe integratie, begint de traagste of minst stabiele consument invloed te hebben op alle anderen.
+
+00:44:44.760 --> 00:44:50.060
+Event Hub vermijdt dat patroon door de gebeurtenisstroom beschikbaar te houden voor consumenten om op hun eigen tempo te lezen.
+
+00:44:50.240 --> 00:44:51.880
+Het is gebouwd voor continu verkeer.
+
+00:44:52.040 --> 00:44:56.560
+Telemetrie past hier natuurlijk bij, omdat sensoren en gateways herhaaldelijk tijdsgebonden feiten produceren.
+
+00:44:56.740 --> 00:45:00.300
+Lux passen hierbij omdat applicaties een constant verslag bijhouden van wat ze zien en doen.
+
+00:45:00.500 --> 00:45:03.820
+Klikstromen passen hierbij omdat gebruikersacties als een doorlopende reeks binnenkomen.
+
+00:45:03.820 --> 00:45:09.560
+Gateway output past hierbij omdat een edge lagen gecontroleerde, grootschalige stroom kan publiceren zonder elke downstream laser te hoeven kennen.
+
+00:45:09.740 --> 00:45:12.600
+Het gemeenschappelijke punt is niet dat de gegevens van een apparaat afkomstig zijn.
+
+00:45:12.800 --> 00:45:15.460
+Het gemeenschappelijke punt is dat de gegevens zich als een stroom gedragen.
+
+00:45:15.680 --> 00:45:20.220
+Een gateway kan elke paar seconden één gebeurtenis publiceren of een veel dichtere stroom van een groep machines versturen.
+
+00:45:20.420 --> 00:45:23.880
+Een cloud-applicatie kan zijn eigen gebeurtenissen naar hetzelfde bredere platform sturen.
+
+00:45:24.100 --> 00:45:29.340
+Event Hub behandelt dit als producent verkeer en richt zich vervolgens op het accepteren van het volume en het beschikbaar maken van de stroom voor consumenten.
+
+00:45:29.480 --> 00:45:31.540
+Het verandert de stroom niet in een apparaatvloot.
+
+00:45:31.540 --> 00:45:40.540
+Dit betekent dat Event Hubs niet bijhoudt of een gateway een nieuwe configuratie nodig heeft, of een veldeenheid is vervangen, of dat een cloud-applicatie een statusdocument moet bijhouden.
+
+00:45:40.760 --> 00:45:45.260
+Die zaken kunnen bestaan in de bredere architectuur, maar ze vallen buiten de kerntaak van de streaming service.
+
+00:45:45.540 --> 00:45:47.220
+Dit kan precies zijn wat u nodig heeft.
+
+00:45:47.500 --> 00:45:52.720
+Stel dat een vertrouwd edge-platform al lokale connectiviteit, lokale certificaten en operaties op locatie afhandelt.
+
+00:45:52.880 --> 00:45:57.920
+Het moet een grote hoeveelheid data naar cloud-analyse sturen waar verschillende teams onafhankelijke toegang nodig hebben.
+
+00:45:57.920 --> 00:46:04.300
+Voor die producent is de hoofdvraag wellicht hoeveel verkeer het platform kan verwerken en hoe lezers dit kunnen verwerken zonder elkaar in de weg te zitten.
+
+00:46:04.520 --> 00:46:08.920
+Event Hubs past daar goed bij, maar verwar brede acceptatie niet met een gebrek aan discipline.
+
+00:46:09.220 --> 00:46:15.080
+De stroom heeft nog steeds gebeurtenistypes, broncontext, tijdstempels en een datacontract nodig waar downstream teams op kunnen vertrouwen.
+
+00:46:15.260 --> 00:46:17.200
+Event Hubs verplaatst gebeurtenissen efficiënt.
+
+00:46:17.340 --> 00:46:21.260
+Het bepaalt niet of de status van je machine draaiend, inactief, geblokkeerd of wachtend op materiaal is.
+
+00:46:21.260 --> 00:46:24.200
+De producent moet nog steeds data publiceren waar mensen niets aan hebben.
+
+00:46:24.320 --> 00:46:28.540
+Dus wanneer je Event Hubs in een fabrieksarchitectuur ziet, denk dan minder aan apparaten en meer aan stromen.
+
+00:46:28.860 --> 00:46:31.300
+Producenten publiceren een doorlopende reeks gebeurtenissen.
+
+00:46:31.660 --> 00:46:33.620
+Consumenten lezen die reeks onafhankelijk van elkaar.
+
+00:46:33.820 --> 00:46:39.080
+De service verwerkt de druk van datatransport door het platform, terwijl de teams eromheen bepalen wat elke gebeurtenis betekent.
+
+00:46:39.280 --> 00:46:42.420
+Dat ontwerp hangt af van hoe de splitsing van de stroom werkt over parallele paden.
+
+00:46:42.600 --> 00:46:44.160
+Partities verklaren dat als volgende.
+
+00:46:44.500 --> 00:46:47.200
+Partities, parallele rijstroken voor fabriekstelemetrie.
+
+00:46:47.200 --> 00:46:52.020
+Event Hubs kan een grote stroom accepteren omdat het de hele stroom niet als één geordende reeks behandelt.
+
+00:46:52.180 --> 00:46:56.780
+Het verdeelt de stroom in partities en elke partitie bevat een geordende reeks gebeurtenissen.
+
+00:46:57.040 --> 00:46:59.880
+Zie een partitie als één rijstrook met zijn eigen geschiedenis.
+
+00:47:00.220 --> 00:47:02.420
+Gebeurtenissen binnen die rijstrook behouden hun volgorde.
+
+00:47:02.620 --> 00:47:08.880
+Als een gateway gebeurtenis A en daarna gebeurtenis B naar dezelfde partitie publiceert, ziet een consument die die partitie leest A voor B.
+
+00:47:09.520 --> 00:47:11.140
+Die garantie blijft binnen de partitie.
+
+00:47:11.340 --> 00:47:12.880
+Dit geldt niet voor de hele Event Hub.
+
+00:47:13.040 --> 00:47:15.920
+Dit is waar mensen de fout in gaan wanneer ze voor het eerst een fabriekstroom ontwerpen.
+
+00:47:15.920 --> 00:47:22.160
+Ze zien een stopgebeurtenis van lijn 2 en een cyclusgebeurtenis van lijn 5 en nemen dan aan dat het systeem hen één exacte globale volgorde kan geven voor beide.
+
+00:47:22.360 --> 00:47:25.040
+Dat kan niet en in de meeste gevallen zou het dat ook niet moeten proberen.
+
+00:47:25.220 --> 00:47:30.540
+Die gebeurtenissen kwamen van aparte bronnen via aparte netwerkpaden met aparte klokken en aparte lokale vertragingen.
+
+00:47:30.660 --> 00:47:33.000
+Een fabriek produceert geen universele tijdlijn.
+
+00:47:33.240 --> 00:47:37.540
+Zelfs binnen één fabriek kunnen een bron tijdstempel en het tijdstip waarop Azure de gebeurtenis ontvangt verschillen.
+
+00:47:37.660 --> 00:47:40.260
+Een gateway kan data bufferen tijdens een korte netwerkstoring.
+
+00:47:40.460 --> 00:47:42.080
+Een PLC-klok kan afwijken.
+
+00:47:42.260 --> 00:47:45.240
+Een edge-proces kan een batch enkele seconden na een andere publiceren.
+
+00:47:45.240 --> 00:47:52.020
+Dus elke gebeurtenis door één partitie dwingen om alleen een enkele reeks te krijgen, creëert een knelpunt terwijl het echte probleem niet wordt opgelost.
+
+00:47:52.140 --> 00:47:55.180
+Wat je nodig hebt is volgorde waar volgorde zakelijke betekenis heeft.
+
+00:47:55.380 --> 00:47:59.020
+Voor een enkele machine kun je de machine of asset-idee kiezen als partitiesleutel.
+
+00:47:59.320 --> 00:48:06.520
+Gebeurtenissen van die machine blijven dan in dezelfde partitie, zodat consumenten de cyclusstart, cyclusvoltooiing, fout- en resetgebeurtenissen op volgorde kunnen verwerken.
+
+00:48:06.520 --> 00:48:09.300
+Voor berekeningen op lijnniveau kun je de lijn-idee kiezen.
+
+00:48:09.520 --> 00:48:17.200
+Dat houdt gerelateerde gebeurtenissen van dezelfde lijn bij elkaar, wat kan helpen wanneer de consument de status berekent over meerdere machines die tot één productiestroom behoren.
+
+00:48:17.380 --> 00:48:19.040
+Een gateway-idee kan ook werken.
+
+00:48:19.260 --> 00:48:24.860
+Dit past bij gevallen waarin de gateway een genormaliseerde stroom creëert en de gateway zelf de volgorde van de gepubliceerde data beheert.
+
+00:48:25.040 --> 00:48:27.520
+De keuze hangt af van waar je datacontractenbrongrens definieert.
+
+00:48:28.260 --> 00:48:30.960
+Kies geen partitiesleutel alleen omdat het er netjes uitziet in JSON.
+
+00:48:31.300 --> 00:48:34.480
+Vraag jezelf af welke volgorde een downstream-proces werkelijk moet behouden.
+
+00:48:34.480 --> 00:48:40.740
+Als een OEE-proces de beschikbaarheid per machine berekent, is de volgorde op machinenniveau wellicht belangrijker dan die op fabrieksbreedniveau.
+
+00:48:40.860 --> 00:48:45.160
+Als een gateway totale voor een hele cel verstuurt, is de gateway wellicht de juiste grens.
+
+00:48:45.300 --> 00:48:50.540
+Als een kwaliteitsproces een batch door één lijn volgt, horen de lijn-of-batch-context wellicht bij de partitiebeslissing.
+
+00:48:50.720 --> 00:48:52.620
+Elke keuze brengt een compromis met zich mee.
+
+00:48:52.880 --> 00:49:00.060
+Zet alles van één locatie in een enkele partitie en je waarborgt de volgorde voor die locatie, maar je beperkt de paralleliteit van de verwerking door de consumenten.
+
+00:49:00.060 --> 00:49:07.720
+Splits gebeurtenissen te breed en consumenten krijgen meer parallele paden, maar logica die één geordende reeks vereist over gerelateerde gebeurtenissen wordt lastiger.
+
+00:49:07.940 --> 00:49:10.920
+Het antwoord is niet het maximale of minimale aantal partities.
+
+00:49:11.200 --> 00:49:14.100
+Het antwoord komt voort uit de werkeenheid die geordend moet blijven.
+
+00:49:14.320 --> 00:49:16.540
+Stel je een verpakkingslijn voor met verschillende machines.
+
+00:49:16.860 --> 00:49:21.800
+Je hoeft niet te zorgen dat de trillingswaarde van de kappa voor de energiewaarde van de vuller in de hele fabriekstroom aankomt,
+
+00:49:21.800 --> 00:49:28.820
+maar als je de kappa-status berekent op basis van een run-event, een korte stop en een food-reset, moeten die gebeurtenissen een stabiele volgorde hebben voor die machine.
+
+00:49:29.040 --> 00:49:31.340
+Dat is waar de partitiegrens zijn waarde bewijst.
+
+00:49:31.560 --> 00:49:35.000
+Partities bepalen ook een praktisch plafond voor de paralleliteit van consumenten.
+
+00:49:35.140 --> 00:49:42.500
+Een consumententoepassing kan werk over partities verdelen, maar kan voor één consumentengroep geen nuttige parallele lezers creëren boven het aantal beschikbare partities.
+
+00:49:42.800 --> 00:49:47.880
+Als je te weinig partities aanmaakt, stuit een groeiende analytische werklast op een limiet die je met code alleen niet kunt oplossen.
+
+00:49:47.880 --> 00:49:53.680
+Meer rekenkracht creëert geen extra geordende banen. Daarom hoort partitieplanning vroeg in de architectuurbeoordeling thuis.
+
+00:49:53.900 --> 00:50:00.720
+Schat het volume in, ja, maar identificeer ook hoe het werk zich verdeelt, welke assets het verkeer genereren, welke groepen gebeurtenissen lokale volgorde vereisen
+
+00:50:00.720 --> 00:50:06.040
+en hoeveel parallelle verwerkingspaden de drukste consument nodig zal hebben wanneer de fabriek uitbreidt of een tweede locatie zich bij het platform voegt.
+
+00:50:06.200 --> 00:50:08.240
+Je hoeft niet elk toekomstig programma te voorspellen.
+
+00:50:08.440 --> 00:50:12.660
+Je moet wel voorkomen dat je een stroom ontwerpt op basis van de aanname dat een consument altijd klein zal blijven.
+
+00:50:12.800 --> 00:50:14.740
+Er is nog een detail om rekening mee te houden.
+
+00:50:14.740 --> 00:50:23.060
+Een partitiesleutel moet stabiel blijven als dezelfde machine de ene keer publiceert onder zijn asset ID, dan onder een gatewaynaam en dan weer zonder partitiesleutel,
+
+00:50:23.220 --> 00:50:25.280
+verlies je het ordeningsgedrag dat je voor ogen had.
+
+00:50:25.440 --> 00:50:29.580
+Het eventcontract moet vermelden welk bronveld de partitionering aanstuurt en waarom.
+
+00:50:29.780 --> 00:50:31.900
+Dat is architectuur, geen transportinstelling.
+
+00:50:32.180 --> 00:50:38.000
+Zodra de stroom is gesplitst in geordende banen, moet elke downstream laser bijhouden waar deze zich binnen die banen bevindt.
+
+00:50:38.600 --> 00:50:40.240
+Consumentengroepen, checkpoints en replay.
+
+00:50:40.240 --> 00:50:43.440
+Partities bepalen hoe de stroom wordt verdeeld in geordende banen.
+
+00:50:43.800 --> 00:50:46.560
+Consumergroepen bepalen wie een eigen overzicht van die banen krijgt.
+
+00:50:46.740 --> 00:50:49.660
+Denk aan dezelfde productiegebeurtenissen die een lijn gateway verlaten.
+
+00:50:49.840 --> 00:50:53.580
+De OEE-service heeft ze nodig voor runtime, stoptijd en productieaantallen.
+
+00:50:53.740 --> 00:50:57.740
+Een conditiebewakingsservice leest geselecteerde signalen voor de gezondheid van apparatuur.
+
+00:50:57.920 --> 00:51:01.040
+Een dataleekopname-job heeft de volledige beheerde feed nodig.
+
+00:51:01.040 --> 00:51:05.040
+De kwaliteitsanalyse kan dezelfde stroom lezen met andere logica en timing.
+
+00:51:05.280 --> 00:51:08.320
+Die systemen horen niet te concurreren om één leespositie.
+
+00:51:08.480 --> 00:51:12.720
+Een consumergroep geeft elke downstream applicatie een eigen positie in de eventstroom.
+
+00:51:12.920 --> 00:51:16.280
+De OEE-consumergroep kan events verwerken zodra ze binnenkomen.
+
+00:51:16.440 --> 00:51:19.320
+De dataleek-consumergroep kan een grotere batch verwerken.
+
+00:51:19.480 --> 00:51:24.380
+Het kwaliteitsteam kan logica wijzigen of een job pauzeren zonder de OEE-berekening te stoppen.
+
+00:51:24.540 --> 00:51:27.060
+Dezelfde brongegevens, gescheiden verantwoordelijkheid.
+
+00:51:27.060 --> 00:51:30.740
+Dit klinkt als een kleine technische instelling, maar voorkomt een veelvoorkomende ontwerpfout.
+
+00:51:30.740 --> 00:51:35.360
+Iemand maakt één consumergroep en koppelt daar meerdere applicaties aan omdat ze allemaal data nodig hebben.
+
+00:51:35.540 --> 00:51:37.360
+Nu delen die applicaties de voortgang.
+
+00:51:37.560 --> 00:51:45.220
+Het ene proces leest de fans, het andere vindt niets en het team ruziet over ontbrekende data terwijl de architectuur slechts één gedeelde cursor gaf.
+
+00:51:45.400 --> 00:51:48.060
+Dat is geen fan-out, dat is onbedoelde concurrentie.
+
+00:51:49.120 --> 00:51:52.560
+Geef elk onafhankelijk verwerkingspad een eigen consumergroep.
+
+00:51:52.560 --> 00:52:00.820
+Als de OEE-berekening en kwaliteitsanalyse verschillende eigenaren, release, cycli of herstelbehoefte hebben, mogen ze geen leespositie delen.
+
+00:52:01.020 --> 00:52:05.120
+Hetzelfde geldt voor een operationeel dashboard versus een beheerd data in Amipad.
+
+00:52:05.260 --> 00:52:08.000
+Je wilt dat een fout in het ene pad beperkt blijft tot dat pad.
+
+00:52:08.200 --> 00:52:10.360
+Elke consumer moet ook zijn voortgang bijhouden.
+
+00:52:10.600 --> 00:52:12.160
+Dat is waar checkpoints van pas komen.
+
+00:52:12.340 --> 00:52:18.720
+Een checkpoint legt vast waar een consumer events veilig heeft verwerkt in elke partitie, zodat hij na een herstart vanaf een bekende plek kan hervatten.
+
+00:52:18.720 --> 00:52:23.380
+Het woord veilig is hierbij essentieel. Maak geen checkpoint op het moment dat een event binnenkomt.
+
+00:52:23.740 --> 00:52:29.880
+Verwerk eerst het event volgens je regels, schrijf het resultaat weg, bevestig de voltooiing en checkpoint dan de positie.
+
+00:52:30.480 --> 00:52:34.520
+Als de server voor dat punt stopt, kan hij het event opnieuw lezen bij het herstarten.
+
+00:52:34.780 --> 00:52:38.480
+Dat betekent dat downstream systemen herhaalde verwerking moeten tolereren.
+
+00:52:38.480 --> 00:52:50.100
+Een stream consumer kan een event vaker zien rondom een fout, dus je OEE logica of OPS lachpad moet idempotent zijn, zodat een dubbel event geen foutieve extra productie of records geeft.
+
+00:52:50.940 --> 00:52:53.420
+Dit is normale stream verwerking, geen defect.
+
+00:52:53.700 --> 00:52:56.580
+Stel je een analytics job voor die events van een nachtdienst leest.
+
+00:52:56.780 --> 00:53:02.680
+Hij verwerkt enkele minuten data, schrijft resultaten, maar het rekenproces faalt voordat het laatste checkpoint is vastgelegd.
+
+00:53:02.820 --> 00:53:07.140
+Wanneer het opnieuw start, hervat het vanaf het eerdere controlepunt en leest het een deel van diezelfde periode opnieuw.
+
+00:53:07.140 --> 00:53:08.780
+De producent hoeft dit niet te weten.
+
+00:53:09.040 --> 00:53:10.820
+De gateway hoeft niets opnieuw te verzenden.
+
+00:53:11.020 --> 00:53:13.360
+Het herstel blijft in de consumentenlaag waar het hoort.
+
+00:53:13.560 --> 00:53:16.760
+Die scheiding is erg nuttig wanneer teams hun eigen logica corrigeren.
+
+00:53:16.960 --> 00:53:21.440
+Misschien ontdekt de kwaliteitsafdeling dat een statusclassificatie een korte stop van de machine als fout zag.
+
+00:53:21.640 --> 00:53:25.200
+Misschien heeft de OEE-berekening een gecorrigeerde toewijzing nodig voor een geplande stop.
+
+00:53:25.320 --> 00:53:30.940
+Als de gebeurtenissen nog binnen het retentievenster van de stream vallen, kan het team de relevante periode opnieuw afspelen met bijgewerkte logica.
+
+00:53:31.140 --> 00:53:36.240
+Ze kunnen de correctie testen tegen de daadwerkelijk binnengekomen gebeurtenissen in plaats van te gokken op basis van een screenshot van het dashboard.
+
+00:53:36.240 --> 00:53:38.640
+Opnieuw afspelen betekent geen onbeperkte historie.
+
+00:53:38.780 --> 00:53:44.220
+Het betekent dat de stream gebeurtenissen bewaart voor een geconfigureerde periode en consumenten terug kunnen gaan binnen dat beschikbare venster.
+
+00:53:44.460 --> 00:53:48.500
+Zodra die periode eindigt, fungeert EventHubs niet langer als de bron voor een backfill.
+
+00:53:48.660 --> 00:53:54.620
+Je consumentenontwerp moet dit weten voordat iemand belooft dat elke gebeurtenis uit het verleden op verzoek kan worden herberekend.
+
+00:53:54.820 --> 00:53:57.620
+Retentie ondersteunt herstel en verwerking op korte termijn.
+
+00:53:57.800 --> 00:54:00.440
+Het vervangt geen duurzaam archief van de productiegeschiedenis.
+
+00:54:00.440 --> 00:54:03.040
+Er is ook een praktische discipline rondom opnieuw afspelen.
+
+00:54:03.240 --> 00:54:07.440
+Richt een gecorrigeerde consument niet op een groot tijdsbereik en laat deze niet zonder plan live output overschrijven.
+
+00:54:08.220 --> 00:54:15.700
+Gebruik een aparte consumentengroep of een gecontroleerd verwerkingspad, label de replay output, valideer het resultaat en beslist dan hoe dit het operationele record beïnvloedt.
+
+00:54:15.780 --> 00:54:21.260
+Anders kan een correctie voor één klassificatieregel stilletjes cijfers herschrijven die mensen al in ploegrapporten hebben gebruikt.
+
+00:54:21.260 --> 00:54:28.380
+Consumentengroepen, controlepunten en replay geven elk team de ruimte om dezelfde telemetrie te verwerken zonder hun succes afhankelijk te maken van elk ander team.
+
+00:54:28.540 --> 00:54:32.600
+Maar de stream behoudt die ruimte slechts voor een beperkte tijd, wat leidt tot het volgende onderscheid.
+
+00:54:32.760 --> 00:54:36.560
+Tijdelijke gebeurtenisretentie is geen permanente vastlegging van productiegegevens.
+
+00:54:36.820 --> 00:54:38.100
+Retentie is geen historian.
+
+00:54:38.100 --> 00:54:45.580
+Een eventhub stream bewaart gebeurtenissen lang genoeg voor consumenten om ze te verwerken, te herstellen van een fout of een periode opnieuw af te spelen nadat je logica hebt gecorrigeerd.
+
+00:54:45.780 --> 00:54:46.500
+Dat is nuttig.
+
+00:54:46.640 --> 00:54:49.540
+Het is niet hetzelfde als het jarenlang bijhouden van een industrieel archief.
+
+00:54:49.540 --> 00:54:51.220
+Retentie biedt je een werkvenster.
+
+00:54:51.400 --> 00:54:58.440
+Een historian geeft operations een beheerd archief van verwerkte gegevens over tijd, vaak met verzamelregels en ophalpatronen gebouwd rond fabrieksgebruik.
+
+00:54:58.440 --> 00:55:08.160
+Een lakehouse bewaart data voor bredere analyse, governance en koppelingen met andere bronnen en mes houdt uitvoeringsfeiten bij zoals welke order draaide, welk materiaal bewoog en wat het systeem als voltooid accepteerde.
+
+00:55:08.340 --> 00:55:11.380
+Die taken overlappen aan de randen, maar ze zijn niet uitwisselbaar.
+
+00:55:11.620 --> 00:55:16.320
+Stel je een kwaliteitsingenieur voor die zes maanden later probeert uit te leggen waarom een batch een proceslimiet overschreet.
+
+00:55:16.500 --> 00:55:19.180
+De ingenieur heeft meer nodig dan een replaybare eventstream.
+
+00:55:19.180 --> 00:55:29.000
+Ze hebben de bronwaarde nodig, de tijd bij de bron, de kwaliteitsconditie van die waarde, het actieven dat deze heeft geproduceerd en voldoende productiecontext om de meting te koppelen aan de batch en processtap.
+
+00:55:29.120 --> 00:55:33.680
+Als de enige kopie in de stream retentie stond, eindigt dat onderzoek zodra de retentie verloopt.
+
+00:55:33.880 --> 00:55:37.280
+Sla beheerde telemetrie vroeg in het datapad op in duurzame opslag.
+
+00:55:37.340 --> 00:55:40.580
+Dat betekent niet dat je elk bericht in bestanden dumpt en het werk als gedaan beschouwt.
+
+00:55:40.580 --> 00:55:45.520
+De opgeslagen data heeft een bekend schema nodig, versiebeheerregels en een contract dat het volgende team vertelt hoe het gelezen moet worden.
+
+00:55:45.660 --> 00:55:47.540
+Een getal zonder context is slechts een getal.
+
+00:55:47.760 --> 00:55:49.020
+Neem een temperatuurmeting.
+
+00:55:49.240 --> 00:55:54.220
+Sla de bron tijdstempel van de PLC of Edge Collector op, want die vertelt je wanneer de fysieke meting plaatsvond.
+
+00:55:54.440 --> 00:56:00.300
+Bewaar ook de ontvangstijd in de cloud, omdat dit laat zien wanneer het platform de gebeurtenis zag en het helpt bij het blootleggen van buffering of verbindingse jaten.
+
+00:56:00.540 --> 00:56:05.800
+Draag de identiteit van het actieve mover die de waarde koppelt aan de machine of proceslocatie, niet alleen aan de gateway die het transporteerde.
+
+00:56:05.800 --> 00:56:11.460
+Bewaar vervolgens de kwaliteitsstatus. Een waarde kan te laat aankomen. Deze kan afkomstig zijn uit een bron die al slecht is gemarkeerd.
+
+00:56:11.660 --> 00:56:14.520
+De gateway kan na een verbindingsfout een laatst bekende waarde invullen.
+
+00:56:14.760 --> 00:56:19.780
+Dat zijn verschillende condities en die mogen niet verdwijnen alleen omdat ze alle drie in een nummeriek veld in het dashboard passen.
+
+00:56:20.000 --> 00:56:23.480
+Zonder kwaliteitscontext kan een gladde grafiek een kapotte sensor verbergen.
+
+00:56:23.720 --> 00:56:26.180
+Dit is waar teams ongemerkt een datamoeras creëren.
+
+00:56:26.400 --> 00:56:32.080
+Ze verzamelen een groot volume aan telemetrie, bewaren het op een goedkope plek en gaan ervan uit dat toekomstige analyses het wel uitzoeken.
+
+00:56:32.080 --> 00:56:41.520
+Dan probeert iemand de lijn output te vergelijken met het energieverbruik, koppelt gebeurtenissen via een inconsistente machinenaam en ontdekt dat de helft van de tijdstempels de ontvangstijd betekent en de andere helft de brontijd.
+
+00:56:41.720 --> 00:56:45.140
+Het platform heeft niet gefaald. Het datacontract heeft nooit bestaan.
+
+00:56:45.380 --> 00:56:48.120
+Hou de historian gericht op operationele tijdreeksbehoeften.
+
+00:56:48.280 --> 00:56:51.660
+Hou het lakehouse gericht op beheerde data voor de lange termijn en bredere analyses.
+
+00:56:52.000 --> 00:56:55.800
+Hou het mes verantwoordelijk voor uitvoeringsrecords en de zakelijke betekenis van productie.
+
+00:56:55.980 --> 00:57:00.640
+Elk systeem kan feiten uit dezelfde fabriek ontvangen, maar elk systeem moet de feiten bezitten die bij zijn rol passen.
+
+00:57:00.640 --> 00:57:03.460
+Je hebt geen gigantisch systeem nodig dat beweert alles te weten.
+
+00:57:03.680 --> 00:57:09.660
+Een eventstream kan bijvoorbeeld een feit over een voltooide cyclus naar duurzame opslag sturen, waar het later productie analyses kan ondersteunen.
+
+00:57:09.800 --> 00:57:14.760
+Het mes kan nog steeds bepalen of die cyclus bij een specifieke werkorder hoort en of het als geaccepteerde productie telt.
+
+00:57:14.940 --> 00:57:20.020
+Een historian kan gedetailleerde machinesignalen behouden die operators en ingenieurs nodig hebben voor procesbeoordeling.
+
+00:57:20.220 --> 00:57:23.760
+Eens service dwingen om dat allemaal te bezitten zorgt voor verwarring, geen integratie.
+
+00:57:23.960 --> 00:57:28.760
+Het ontwerpdoel is traceerbaarheid van de opgeslagen gebeurtenis terug naar de bron, het tijdstip en de kwaliteitsconditie.
+
+00:57:28.760 --> 00:57:36.080
+Wanneer iemand een getal in Power BI in twijfel trekt, moet het team dit kunnen herleiden via het duurzame datarecord, het eventcontract en het bronsysteem dat het heeft geproduceerd.
+
+00:57:36.280 --> 00:57:39.040
+Dat is real-time inzicht met een geauditeerd pad erachter.
+
+00:57:39.260 --> 00:57:44.000
+Event Hubs kan verkeer van vele producenten accepteren, maar weet niet welke machine een event heeft verzonden.
+
+00:57:44.200 --> 00:57:47.120
+Uw authenticatie zonder apparaatidentiteit in Event Hubs.
+
+00:57:47.320 --> 00:57:52.900
+Event Hubs kan producenten veilig authenticeren, maar behandelt niet elke producent als een beheerd industrieel apparaat.
+
+00:57:52.900 --> 00:58:00.120
+Dat onderscheid verandert het soort beveiligingsvraag dat u kunt beantwoorden wanneer een event binnenkomt vanaf een locatie, een gateway of een back-end systeem.
+
+00:58:00.260 --> 00:58:08.180
+Een producent kan verbinding maken via een gedeeld toegangsbeleid, vaak met een Shared Access Signature, of via Microsoft Entra ID met op rollen gebaseerd toegangsbeheer.
+
+00:58:08.400 --> 00:58:15.840
+Beide benaderingen kunnen goed werken wanneer de producent een vertrouwde applicatie, een beheerd gateway platform of een cloudienst is die al onder een bedrijfsidentiteit draait.
+
+00:58:16.000 --> 00:58:18.780
+De toegangsgrens bevindt zich rond de resource van de Event Hub.
+
+00:58:18.780 --> 00:58:22.780
+Een gedeeld toegangsbeleid kan rechten verlenen, zoals het verzenden of beluisteren van events.
+
+00:58:22.980 --> 00:58:28.640
+Dat beleid kan van toepassing zijn op het namespace niveau van de Event Hub of op een specifieke Event Hub, afhankelijk van hoe u dit instelt.
+
+00:58:28.840 --> 00:58:39.560
+Entra ID biedt een betere aansluiting voor services die managed identities kunnen gebruiken, omdat de service toestemming krijgt via Azure holtoewijzingen in plaats van een breed gedeeld geheim in applicatie instellingen te beheren.
+
+00:58:39.740 --> 00:58:42.180
+Voor back-end systemen is dat vaak het juiste model.
+
+00:58:42.180 --> 00:58:46.880
+Stel dat een cloud integratieservice genormaliseerde productiegegevens publiceert in een eventstream.
+
+00:58:47.140 --> 00:58:52.560
+Deze draait in Azure, gebruikt een managed identity en heeft alleen toestemming nodig om naar één specifieke Event Hub te verzenden.
+
+00:58:52.720 --> 00:59:00.080
+U kunt die rol toewijzen, de service identiteit olten en de toegang intrekken zonder een vervangend geheim te hoeven verspreiden naar elk systeem dat de stream leest.
+
+00:59:00.320 --> 00:59:02.980
+Dat is een logische grens tussen applicatie en platform.
+
+00:59:03.220 --> 00:59:10.000
+Een vertrouwde Edge Gateway kan ook direct naar Event Hubs verzenden wanneer de locatie de gateway al beheert als onderdeel van zijn eigen beveiligingsmodel.
+
+00:59:10.000 --> 00:59:12.820
+Misschien draait de gateway onder centraal beheerde software.
+
+00:59:13.100 --> 00:59:21.280
+Het netwerkpad bevindt zich binnen een goedgekeurde zone en het locatieteam beheert al de lokale authenticatie, certificaatverwerking, vervanging en incidentresponse.
+
+00:59:21.480 --> 00:59:25.760
+In dat geval kan Event Hubs de telemetriestroom ontvangen zonder te proberen de vlootbeheerder te worden.
+
+00:59:25.960 --> 00:59:30.980
+Maar het autorisatiemodel van Event Hubs vertelt u niet welk individueel veldapparaat zich achter die gateway bevindt.
+
+00:59:31.100 --> 00:59:33.460
+Het kent de client die is geauthenticeerd bij de stream.
+
+00:59:33.460 --> 00:59:42.840
+Het onderhoudt niet standaard een apart inschrijvingsrecord, status van ingeschakelde inloggegevens en levenscycluspad voor elke sensor, PLC connector, collector of machine adapter achter de verbinding.
+
+00:59:43.080 --> 00:59:44.800
+Dat is geen ontbrekend selectievakje.
+
+00:59:44.980 --> 00:59:46.460
+Het is een ander ontwerpprincipe.
+
+00:59:46.780 --> 00:59:51.080
+Stel dat 10 gateways 1 verzendbeleid delen omdat dat er tijdens de installatie eenvoudig uitzag.
+
+00:59:51.220 --> 00:59:56.400
+1 gateway wordt verdacht na een HPC blootstelling en u moet alleen die bron stoppen terwijl het onderzoek loopt.
+
+00:59:56.620 --> 01:00:00.760
+Met een gedeeld legitimatiebewijs kunt u niet zomaar 1 gateway intrekken via Event Hubs zelf.
+
+01:00:00.760 --> 01:00:04.300
+Het roteren van het legitimatiebewijs beïnvloedt elke gateway die ervan afhankelijk is.
+
+01:00:04.440 --> 01:00:05.780
+Nu breidt het incident zich uit.
+
+01:00:05.940 --> 01:00:13.960
+U moet het vervangende legitimatiebewijs verspreiden, bevestigen dat elke gateway het heeft opgehaald, letten op mislukte herverbindingen en omgaan met wat er gebeurt als een externe locatie het updatevenster mist.
+
+01:00:14.140 --> 01:00:21.480
+Een enkele twijfelachtige bron verandert in een brede wijziging over verschillende productietrajecten omdat de beveiligingsscoop nooit overeen kwam met de operationele scope.
+
+01:00:21.660 --> 01:00:23.980
+Dat is gedeelde toegang die precies werkt zoals ontworpen.
+
+01:00:23.980 --> 01:00:35.580
+Zelfs wanneer elke gateway zijn eigen producent legitimatiebewijs buiten Event Hubs krijgt bent u nog steeds verantwoordelijk voor het register, inschrijvingsregels, uitschakelingsproces, rotatie van legitimatiebewijzen en de koppeling tussen dat bewijs en de echte apparatuur.
+
+01:00:35.760 --> 01:00:38.680
+U kunt die controles bouwen en sommige platformteams hebben ze al.
+
+01:00:38.880 --> 01:00:42.720
+Ga er alleen niet vanuit dat Event Hubs ze levert omdat het geauthenticeerde gebeurtenis en accepteert.
+
+01:00:42.880 --> 01:00:44.840
+Het modeleert geen vloot van apparaten voor u.
+
+01:00:44.840 --> 01:00:51.320
+Microsoft Entra ID kan de afhankelijkheid van gedeelde sleutels verminderen, vooral voor beheerde workloads die tokens kunnen verkrijgen via een service-identiteit.
+
+01:00:51.500 --> 01:00:58.280
+Dit werkt zeer goed voor cloud-native applicaties, integratiediensten en gateways waarbij Entra-authenticatie past in het runtime- en netwerkontwerp.
+
+01:00:58.380 --> 01:01:01.800
+Een klein onbeheerd veldapparaat past meestal niet netjes in dat patroon.
+
+01:01:01.880 --> 01:01:05.000
+Veel industriële apparaten kunnen geen Entra-bewuste client draaien.
+
+01:01:05.220 --> 01:01:08.360
+Sommigen bevinden zich achter machine-netwerken met beperkte uitgaande paden.
+
+01:01:08.500 --> 01:01:12.300
+Anderen worden vervangen door technici die een eenvoudig, gecontroleerd onboardingproces nodig hebben.
+
+01:01:12.300 --> 01:01:22.600
+Belangrijker nog, die apparaten hebben vaak geïsoleerde levenscycluscontrole nodig, een manier om één eenheid goed te keuren, één eenheid op te schorten, één eenheid te vervangen en precies bij te houden welke eenheid verbinding heeft gemaakt.
+
+01:01:22.820 --> 01:01:30.280
+Event Hubs biedt dat apparaatcontrolepaneel niet, dus gebruik Event Hubs authenticatie waar het goed in is, het beveiligen van producent- en consumententoegang tot een stroom.
+
+01:01:30.540 --> 01:01:36.840
+Gebruik beleid voor gedeelde toegang met zorg, hou machtigingen beperkt en geef de voorkeur aan beheerde identiteiten waar uw producent deze ondersteunt.
+
+01:01:36.840 --> 01:01:44.160
+Bepaal vervolgens afzonderlijk of de gebeurtenisproducent echt een vertrouwd platformonderdeel is of een veldapparaat dat individueel eigenaarschap aan de cloudkant vereist.
+
+01:01:44.360 --> 01:01:48.840
+Die beslissing begint meestal bij de gateway, directe apparaten, edge gateways en vertrouwensgrenzen.
+
+01:01:49.580 --> 01:01:51.720
+De gatewaybeslissing komt voor de hubbeslissing.
+
+01:01:51.880 --> 01:02:01.360
+U moet eerst beslissen wat er überhaupt verbinding moet maken met de cloud, omdat een PLC, een sensor en een industriële edge gateway niet dezelfde netwerkcapaciteit, beveiligingscontroles of operationeel eigenaarschap hebben.
+
+01:02:01.360 --> 01:02:07.640
+Een directe cloudverbinding kan werken, maar alleen waar het apparaat, netwerk, protocol en beveiligingsstatus dit ondersteunen.
+
+01:02:07.760 --> 01:02:16.420
+Als een apparaat een goedgekeurde uitgaande verbinding kan onderhouden, zijn inloggegevens kan beschermen, herverbindingen kan afhandelen en past binnen de OT beveiligingsregels van de locatie, dan kan directe connectiviteit redelijk zijn.
+
+01:02:16.640 --> 01:02:18.980
+Dat is in veel fabrieken een beperkte set voorwaarden.
+
+01:02:19.220 --> 01:02:26.840
+Neem een oudere machine met een PLC die MatBas TCP spreekt of een productiecel met een OPC UA server binnen een gesegmenteerd machinenetwerk.
+
+01:02:26.840 --> 01:02:34.220
+Die systemen waren er niet voor ontworpen om cloud-inloggegevens te bewaren, certificaat rotatie te beheren of zichzelf direct buiten de locatiegrens bloot te stellen.
+
+01:02:34.380 --> 01:02:39.980
+Proberen om van elke controller een cloud-client te maken, creëert meestal een ondersteuningsprobleem dat niemand wil oplossen.
+
+01:02:40.180 --> 01:02:42.060
+De machine moet het machinewerk blijven doen.
+
+01:02:42.240 --> 01:02:45.720
+Een edge gateway bevindt zich dicht bij de apparatuur en gaat om met die lokale realiteit.
+
+01:02:45.900 --> 01:02:54.320
+Het kan OPC UA data verzamelen van nieuwere systemen, MatBas bronnen ophalen, goedgekeurde interfaces van verouderde PLCs lezen en die invoer samenbrengen in één beheerd edge proces.
+
+01:02:54.320 --> 01:02:58.080
+Dat betekent niet dat de gateway een andere ongecontroleerde dataverzamelaar moet worden.
+
+01:02:58.260 --> 01:03:00.800
+Het is zijn taak om te beslissen wat de self-lijn verlaat.
+
+01:03:00.980 --> 01:03:07.120
+Ruwe machinesignalen bevatten vaak snelle veranderingen, interne statussen, dubbele waarden en waarden die buiten de lokale besturing geen nut hebben.
+
+01:03:07.300 --> 01:03:14.040
+De gateway kan die ruwe invoer omzetten in beheerde telemetrie met bekende namen, eenheden, bron tijden, kwaliteitscodes en een duidelijke bronkoppeling.
+
+01:03:14.280 --> 01:03:16.960
+Dat is waar je de punten tussen IT en OT met elkaar verbindt.
+
+01:03:17.120 --> 01:03:20.240
+Stel dat een PLC verschillende tags met betrekking tot de motor blootstelt.
+
+01:03:20.240 --> 01:03:28.080
+Eén tech toont de huidige bedrijfstatus, een andere rapporteert een foutcode, weer een andere registreert een looptijdteller en diverse andere helpen de PLC alleen bij het uitvoeren van lokale logica.
+
+01:03:28.260 --> 01:03:32.080
+Een cloud-analyse dienst heeft niet elke interne bit nodig alleen omdat deze bestaat.
+
+01:03:32.260 --> 01:03:35.580
+De gateway moet de feiten publiceren die een gedefinieerde beslissing ondersteunen.
+
+01:03:35.700 --> 01:03:38.920
+Het kan een statusverandering event sturen wanneer de motor van draaien naar gestopt gaat.
+
+01:03:39.100 --> 01:03:41.660
+Het kan een periodiek totaaloverzicht voor energieverbruik sturen.
+
+01:03:41.860 --> 01:03:45.600
+Het kan een foutmelding sturen met de code, de machinecontext en de tijd bij de bron.
+
+01:03:45.600 --> 01:03:49.960
+Elk bericht heeft een reden om te bestaan, waardoor de gegevensstroom afwaarts makkelijker te vertrouwen zijn.
+
+01:03:50.180 --> 01:03:52.400
+Dit creëert ook een duidelijke vertrouwensgrens.
+
+01:03:52.580 --> 01:03:58.840
+Aan de ene kant heb je machineprotocollen, fabriekszones, lokale controleregels en apparatuur die vele jaren in gebruik kan blijven.
+
+01:03:59.000 --> 01:04:04.860
+Aan de andere kant heb je cloud-identiteit, dataverwerking en bedrijfsconsumenten die real-time inzicht nodig hebben.
+
+01:04:05.080 --> 01:04:06.600
+De gateway is niet alleen protocolconversie.
+
+01:04:07.340 --> 01:04:13.400
+Het is verantwoordelijk voor de overdracht wanneer de gateway zijn eigen cloud-identiteit, configuratie op afstand en een beheerde apparaatrelatie nodig heeft.
+
+01:04:13.400 --> 01:04:15.160
+IOTH past hier natuurlijk bij.
+
+01:04:15.340 --> 01:04:20.640
+Het kan nodig zijn om het datacollectiebeleid te wijzigen, de gerapporteerde software status te inspecteren of de toegang tijdens een incident te verwijderen.
+
+01:04:20.800 --> 01:04:25.840
+Dit zijn behoeften voor apparaatbeheer, zelfs als de gateway een volledige productiecel vertegenwoordigt in plaats van één sensor.
+
+01:04:26.100 --> 01:04:28.160
+De fysieke bron kan achter de gateway blijven.
+
+01:04:28.380 --> 01:04:30.360
+De gateway wordt het beheerde cloud-apparaat.
+
+01:04:30.540 --> 01:04:31.800
+Overweeg nu een ander geval.
+
+01:04:32.000 --> 01:04:35.260
+Een locatie gebruikt al een vertrouwd edge-platform onder centraal beheer...
+
+01:04:35.260 --> 01:04:39.540
+...en dat platform produceert een dichte, genormaliseerde telemetriestroom voor diverse analyse-teams.
+
+01:04:39.780 --> 01:04:42.040
+Niemand heeft een cloud-twin nodig voor de producent.
+
+01:04:42.040 --> 01:04:46.380
+Niemand heeft directe methoden of apparaatconfiguratie via de cloud-verbinding nodig.
+
+01:04:46.600 --> 01:04:50.360
+De voornaamste zorg is het verplaatsen van een grote, continu stroom naar de analytics.
+
+01:04:50.620 --> 01:04:55.120
+Event Hubs past in dat traject omdat de producent al binnen een vertrouwde operationele grens valt.
+
+01:04:55.340 --> 01:05:00.820
+Het kan verifiëren als het gateway-platform of de service en vervolgens de telemetriestroom publiceren voor downstream lasers.
+
+01:05:01.080 --> 01:05:05.640
+De cloud hoeft niet te doen alsof elke bron achter die gateway als een onafhankelijk Azure-apparaat verbinding maakt.
+
+01:05:05.840 --> 01:05:08.320
+Die keuze moet eigenaarschap volgen, geen mode.
+
+01:05:08.320 --> 01:05:12.640
+Een directe apparaatverbinding is logisch wanneer het apparaat die relatie veilig kan beheren.
+
+01:05:12.760 --> 01:05:17.880
+Een edge-gateway is logisch wanneer deze de machinezijde moet beschermen en normaliseren voordat data de locatie verlaat.
+
+01:05:18.020 --> 01:05:20.360
+IoT Hub past bij het beheerde gateway-patroon.
+
+01:05:20.540 --> 01:05:23.000
+Event Hubs past bij het vertrouwde streaming-patroon.
+
+01:05:23.240 --> 01:05:26.560
+En in een echte fabriek zie je vaak beide patronen in dezelfde architectuur.
+
+01:05:26.720 --> 01:05:29.240
+Een productielijn-architectuur die beide gebruikt.
+
+01:05:29.480 --> 01:05:34.480
+Neem een productielijn met een beheerde edge-gateway die zich tussen het machine-netwerk en Azure bevindt.
+
+01:05:34.480 --> 01:05:42.980
+De gateway leest de goedgekeurde machine-interfaces, zet die invoer om in een gedefinieerde eventvorm en maakt verbinding met IoT Hub als bekend cloud-apparaat.
+
+01:05:43.540 --> 01:05:47.220
+Die gateway kan één machine, een cel of de hele lijn vertegenwoordigen.
+
+01:05:47.540 --> 01:05:50.800
+De omvang hangt af van hoe je het beheert, vervangt en ondersteunt.
+
+01:05:51.060 --> 01:05:57.980
+Wat telt is dat de cloud een beheerde relatie heeft met de gateway, terwijl de PLC's en machine-componenten binnen hun normale OT-grens blijven.
+
+01:05:57.980 --> 01:06:06.020
+De apparaatidentiteit bevindt zich in IoT Hub, evenals de device twin die de huidige softwareversie, de status van de collector en de actieve configuratie van de gateway vastlegt.
+
+01:06:06.200 --> 01:06:14.260
+Als engineering een goedgekeurde mapping wijzigt of de rapportageregel aanpast, verloopt de gevraagde instelling via de twin en rapporteert de gateway terug wat deze daadwerkelijk heeft toegepast.
+
+01:06:14.440 --> 01:06:17.200
+Dat geeft operaties en IT een gedeeld referentiepunt.
+
+01:06:17.420 --> 01:06:21.120
+Stel je een lijn voor waar een gateway-update een nieuwe productieteller van een verpakker toevoegt.
+
+01:06:21.320 --> 01:06:23.900
+De cloud registreert de doelconfiguratie voor die gateway.
+
+01:06:23.900 --> 01:06:29.680
+Tijdens de volgende synchronisatie valideert de gateway de mapping tegen de lokale interface, laat deze en rapporteert de actieve versie.
+
+01:06:29.820 --> 01:06:33.900
+Als de wijziging niet kan worden toegepast, blijft het verschil zichtbaar in plaats van te verdwijnen in een implementatielogboek.
+
+01:06:34.600 --> 01:06:37.900
+Ondertussen stroomt de beheerde telemetrie vanuit IoT Hub naar Event Hubs.
+
+01:06:38.120 --> 01:06:43.640
+Dit creëert een afzonderlijke stroomgrens voor de datateams en operationele gebruikers die dezelfde gebeurtenissen parallel moeten verwerken.
+
+01:06:43.800 --> 01:06:49.520
+De enige gebruiker leest productiestatussen, cyclusgegevens en context over fabriekstaps om de OEE bijna in real-time te berekenen.
+
+01:06:49.520 --> 01:06:53.540
+Het vertaalt ruwe lijngegevens naar maatstaven die tijdens de ploegvergadering besproken kunnen worden.
+
+01:06:53.900 --> 01:06:58.040
+Beschikbaarheid, prestaties en kwaliteit op basis van definities waar de fabriek het over eens is.
+
+01:06:58.220 --> 01:07:02.000
+Een andere gebruiker plaatst de beheerde gebeurtenissen in duurzame opslag voor analyse.
+
+01:07:02.280 --> 01:07:13.060
+Dat pad houdt de telemetrie beschikbaar voor latere analyse, waar het gecombineerd kan worden met kwaliteitsgegevens, energiegegevens, onderhoudshistorie of productieplannen, zonder dat het live OEE-proces alles tegelijk hoeft te doen.
+
+01:07:13.240 --> 01:07:15.740
+Die twee gebruikers lezen dezelfde operationele feiten.
+
+01:07:15.980 --> 01:07:18.340
+Ze hoeven geen code, timing of eigenaarschap te delen.
+
+01:07:18.340 --> 01:07:21.040
+U kunt meer lezers toevoegen wanneer er een concrete use case is.
+
+01:07:21.040 --> 01:07:24.040
+Een conditiebewakingsproces kan apparatuur-signalen inspecteren.
+
+01:07:24.220 --> 01:07:30.460
+En een energie-team kan een gedefinieerde set metergebeurtenissen gebruiken, maar de gateway heeft geen aparte verbinding nodig voor elk team.
+
+01:07:30.660 --> 01:07:35.180
+En de IoT-hub-apparaatrelatie wordt geen direct integratiepunt voor elke applicatie in de onderneming.
+
+01:07:35.340 --> 01:07:38.420
+De bedrijfssystemen zouden een andere klasse gegevens moeten ontvangen.
+
+01:07:38.620 --> 01:07:42.380
+MES heeft bedrijfsrelevante productiegevens nodig in een beheerd integratiepad.
+
+01:07:42.380 --> 01:07:49.300
+Bijvoorbeeld een bevestigd aantal, een machine-status die past bij het uitvoeringsmodel van de fabriek of een track-eerbare gebeurtenis gekoppeld aan de juiste werkordercontext.
+
+01:07:49.480 --> 01:07:52.000
+ERP heeft nog minder nodig van de ruwe stroom van de werkvloer.
+
+01:07:52.160 --> 01:07:56.540
+Het heeft mogelijk verbruik, voltooiing, uitval of voorraadmutaties nodig op een bedrijfsmatige grens.
+
+01:07:56.740 --> 01:08:00.380
+Geen van beide systemen heeft elke PLC-tech nodig die op cloudsnelheid binnenkomt.
+
+01:08:00.520 --> 01:08:07.820
+Als u ruwe telemetrie rechtstreeks in MES of ERP invoert, dwingt u die systemen om ruis op machineniveau te interpreteren waarvoor ze nooit zijn gebouwd.
+
+01:08:07.820 --> 01:08:15.160
+Dan wordt een tijdelijke signaalwijziging een zakelijke gebeurtenis en besteedt iemand de volgende week aan het uitleggen waarom een werkorder drie keer voltooid lijkt te zijn.
+
+01:08:15.340 --> 01:08:16.740
+Hou de vertaling expliciet.
+
+01:08:16.940 --> 01:08:19.180
+De Edge Gateway produceert beheerde telemetrie.
+
+01:08:19.340 --> 01:08:22.180
+IoT Hub beheert de gateway relatie en configuratie.
+
+01:08:22.400 --> 01:08:25.620
+Event Hubs distribueert de stroom naar onafhankelijke gebruikers.
+
+01:08:25.780 --> 01:08:34.860
+Een productiedataservice zet geselecteerde operationele gebeurtenissen om in feite die overeen komen met MES of ERP regels met validatie en context voordat er iets naar die systemen gaat.
+
+01:08:34.860 --> 01:08:37.980
+Dat is integratie die daadwerkelijk van begin tot eind werkt.
+
+01:08:38.120 --> 01:08:42.900
+Elke laag heeft een duidelijke taak en geen enkele laag hoeft te doen alsof hij de belangen van elke andere laag begrijpt.
+
+01:08:43.060 --> 01:08:47.520
+Een lijn kan dit patroon draaien zonder een valse keuze af te dwingen tussen IoT Hub en Event Hubs.
+
+01:08:47.720 --> 01:08:50.560
+De gateway heeft beheer, identiteit en configuratie nodig.
+
+01:08:50.760 --> 01:08:54.200
+Het bredere platform heeft een stroom nodig die door meer dan één gebruiker gelezen kan worden.
+
+01:08:54.460 --> 01:08:56.120
+Beide behoeften bestaan tegelijkertijd.
+
+01:08:56.340 --> 01:09:00.860
+De datasnelheid alleen kiest de service niet, maar het verandert de druk op elke ontwerpbeslissing.
+
+01:09:01.540 --> 01:09:03.960
+Telemetrie, volume, verstuur minder, zeg meer.
+
+01:09:03.960 --> 01:09:09.280
+Een hoge datasnelheid verandert de ontwerpdruk, maar bepaalt niet welke data de fabriek mag verlaten.
+
+01:09:09.640 --> 01:09:12.360
+Die beslissing begint bij de vraag die niemand graag stelt.
+
+01:09:12.500 --> 01:09:16.000
+Wie gaat dit signaal gebruiken en wat doen ze anders omdat ze het hebben ontvangen?
+
+01:09:16.240 --> 01:09:18.600
+Niet elk signaal hoort in dezelfde categorie thuis.
+
+01:09:18.800 --> 01:09:21.960
+Een snelruws signaal kan lokale analyse of een kort diagnostisch venster ondersteunen.
+
+01:09:22.700 --> 01:09:27.120
+Een aggregaat kan energieverbruik, productieaantallen of de gemiddelde belasting over een bepaalde periode beschrijven.
+
+01:09:27.260 --> 01:09:33.220
+Een uitzonderingsgebeurtenis legt iets vast dat is veranderd en aandacht vereist, zoals een foutcode, een overschrijding van kwaliteitslimieten of een verandering in machine status.
+
+01:09:33.220 --> 01:09:35.100
+Dat zijn verschillende dataproducten.
+
+01:09:35.260 --> 01:09:36.200
+Behandel ze ook zo.
+
+01:09:36.420 --> 01:09:37.800
+Neem een snelle verpakkingsmachine.
+
+01:09:38.020 --> 01:09:42.740
+Een stroomsignaal kan vele malen per seconde veranderen, terwijl de relevante vraag voor de cloud veel eenvoudiger kan zijn.
+
+01:09:42.960 --> 01:09:48.060
+Bleef de motorbelasting de afgelopen minuut binnen de normale bandbreedte en is er op enig moment een bepaalde limiet overschreden?
+
+01:09:48.200 --> 01:09:50.220
+Je hebt niet elk monster nodig voor dat antwoord.
+
+01:09:50.400 --> 01:09:55.300
+De edge laag kan een gemiddelde, minimum, maximum of andere afgesproken maatstaf over een tijdsvenster berekenen.
+
+01:09:55.300 --> 01:10:01.720
+Het kan ook een uitzonderingsgebeurtenis sturen wanneer het signaal een limiet overschrijdt, van status veranderd of lang genoeg buiten een bereik blijft om betekenisvol te zijn.
+
+01:10:01.940 --> 01:10:08.640
+Dat geeft downstream gebruikers data waar ze iets mee kunnen, in plaats van een stroom vol kortstondige variaties die alleen zinvol zijn binnen de lokale regelkring.
+
+01:10:09.020 --> 01:10:11.200
+Bemonstering volgt de beslissing, niet de taglijst.
+
+01:10:11.360 --> 01:10:17.500
+Voor een conditiebewakingscase kun je een signaal met een hogere frequentie aanhouden voor specifieke apparatuur, omdat de analyse dat detail vereist.
+
+01:10:17.500 --> 01:10:20.800
+Voor ploegenrapportages kan een periodiek aggregaat veel beter werken.
+
+01:10:20.960 --> 01:10:27.560
+Voor een OEE-berekening hebben een verandering in machine-status en een bevestigd productiefeit vaak meer betekenis dan een herhaalde scan van dezelfde, running, bit.
+
+01:10:27.700 --> 01:10:29.620
+De vorm van het bericht moet passen bij de taak.
+
+01:10:29.800 --> 01:10:32.080
+Dit is waar fabrieken per ongeluk dure ruis creëren.
+
+01:10:32.240 --> 01:10:34.500
+Een gateway ontdekt een grote OPC UA-adresruimte.
+
+01:10:35.240 --> 01:10:41.220
+Iemand besluit dat meer data wel beter moet zijn en het platform begint duizenden onveranderde waarden met een vast interval naar boven door te sturen.
+
+01:10:41.420 --> 01:10:44.980
+De cloud kan ze ontvangen, opslag kan ze bewaren, een dashboard kan ze weergeven.
+
+01:10:44.980 --> 01:10:47.040
+Niets daarvan bewijst dat de data nuttig is.
+
+01:10:47.040 --> 01:10:51.900
+Als een tag urenlang dezelfde waarde behoudt, verbetert het versturen ervan per seconde de real-time zichtbaarheid niet.
+
+01:10:52.040 --> 01:10:56.980
+Het creëert alleen meer records die netwerkverbindingen, berichtendiensten, stream-processors en opslagpaden moeten verwerken.
+
+01:10:57.180 --> 01:11:01.580
+Later moet het datateam herhaalde waarden filteren voordat ze de veranderingen kunnen vinden die er werkelijk toededen.
+
+01:11:01.720 --> 01:11:03.280
+De verspilling reist mee met de data.
+
+01:11:03.540 --> 01:11:08.300
+Deadband regels, veranderingsdetectie, event-based publicatie en verstandige bemonsteringsfrequenties helpen dit te stoppen.
+
+01:11:08.440 --> 01:11:10.300
+Je past niet één regel toe op elk signaal.
+
+01:11:10.300 --> 01:11:16.500
+Een tankniveau heeft wellicht een dode zone nodig, een machine-status- en wijzigingsgebeurtenis, een productieteller wellicht een delta plus de relevante brontijd.
+
+01:11:17.040 --> 01:11:22.520
+De kwaliteitssignaal heeft wellicht een korte reeks gedetailleerde metingen nodig, alleen wanneer een gerelateerde procesgebeurtenis plaatsvindt.
+
+01:11:22.660 --> 01:11:26.500
+Dat is een veel nuttiger gesprek dan vragen of de cloud meer berichten kan verwerken.
+
+01:11:26.700 --> 01:11:31.340
+Elke gebeurtenis heeft ook voldoende context nodig om buiten de gateway die deze produceerde te overleven.
+
+01:11:31.580 --> 01:11:36.260
+Neem de eenheid mee met de waarde, neem de brontijdstempel mee, neem een stabiele activum-idee mee,
+
+01:11:36.260 --> 01:11:42.760
+niet enkel de hostnaam van de Edge-PC, neem een kwaliteitscode mee wanneer de bron een slechte, verouderde of vervangen waarde rapporteert.
+
+01:11:42.760 --> 01:11:47.440
+Anders arriveert de gebeurtenis als een getal losgekoppeld van de apparatuur en condities die het betekenis gaven.
+
+01:11:47.640 --> 01:11:50.580
+Stel je twee temperatuurmetingen voor die in dezelfde stroom binnenkomen.
+
+01:11:50.780 --> 01:11:55.400
+De een heeft een brontijd van de PLC en een kwaliteitsstatus die deze als ongeldig markeert na een sensorfout.
+
+01:11:55.580 --> 01:11:58.080
+De ander heeft enkel een ontvangstijd van de cloud en geen eenheid.
+
+01:11:58.320 --> 01:12:00.120
+Beiden zien er wellicht prima uit in een basisgrafiek.
+
+01:12:00.320 --> 01:12:02.620
+Slechts één kan een serieuze technische beoordeling ondersteunen.
+
+01:12:02.780 --> 01:12:04.320
+Context is onderdeel van de telemetrie.
+
+01:12:04.520 --> 01:12:07.120
+Diensten met een hoge doorvoer zijn gebouwd om veel gebeurtenissen te verwerken.
+
+01:12:07.120 --> 01:12:09.900
+Goed, dat neemt de noodzaak voor datadiscipline niet weg.
+
+01:12:10.040 --> 01:12:14.720
+Het verhoogt de kosten van het overslaan ervan, omdat een zwak gebeurteniscontract sneller verspreidt en meer consumenten bereikt.
+
+01:12:14.920 --> 01:12:16.980
+Verzend minder wanneer minder de vraag beantwoordt.
+
+01:12:17.100 --> 01:12:20.960
+Verzend alleen meer wanneer de use case het detail nodig heeft en het datacontract dit kan verklaren.
+
+01:12:21.180 --> 01:12:25.960
+Zodra je de berichtvorm en het verkeerspatroon definieert, wordt het kostenmodel veel gemakkelijker te begrijpen.
+
+01:12:26.120 --> 01:12:29.000
+Kosten, apparaatoperaties versus doorvoercapaciteit.
+
+01:12:29.240 --> 01:12:33.860
+Zodra je de berichtvorm en het verkeerspatroon definieert, kun je het ontwerp begroten zonder te gissen.
+
+01:12:33.860 --> 01:12:39.900
+De fout is zoeken naar één simpele prijsvergelijking, omdat IoT Hub en Event Hub's verschillende soorten werk meten.
+
+01:12:40.040 --> 01:12:43.340
+IoT Hub prijzen volgen apparaatoperaties en berichteenheden.
+
+01:12:43.520 --> 01:12:46.880
+In de betaalde lagen telt een bericht van apparaat naar cloud in blokken van grootte,
+
+01:12:47.120 --> 01:12:51.260
+dus een kleine payload kan nog steeds één berichteenheid verbruiken en een grotere payload meer dan één.
+
+01:12:51.420 --> 01:12:56.640
+Verkeer van cloud naar apparaat telt ook mee en de exacte impact hangt af van de lagen en de operaties die je gebruikt.
+
+01:12:56.840 --> 01:12:59.620
+Dat betekent dat het payloadontwerp terug te zien is op de rekening.
+
+01:12:59.620 --> 01:13:07.820
+Een gateway die een compacte, betekenisvolle gebeurtenis stuurt, gedraagt zich heel anders dan in die elke paar seconden een groot JSON-document vol ongewijzigde waarden stuurt.
+
+01:13:07.980 --> 01:13:14.820
+De cloud ontvangt beide wellicht zonder problemen, maar het eerste ontwerp besteedt berichtcapaciteit aan operationele feiten, terwijl het tweede het besteedt aan herhaling.
+
+01:13:14.980 --> 01:13:17.560
+IoT Hub verwerkt ook werk buiten telemetrie om.
+
+01:13:17.760 --> 01:13:24.800
+Device Twin Lees, Schrijf en Opvragingen hebben hun eigen meetgedrag, net als acties die gekoppeld zijn aan apparaatbeheer en tweerichtingscommunicatie.
+
+01:13:24.800 --> 01:13:32.720
+Als uw team grote twin-documenten van een breed scala aan apparaten poolt omdat dit eenvoudiger lijkt dan event-driven updates, wordt die keuze kostbaar en belastend.
+
+01:13:32.900 --> 01:13:35.420
+De twin-status moet veranderen wanneer de status verandert.
+
+01:13:35.600 --> 01:13:37.500
+Event Hubs werkt vanuit een ander kostenmodel.
+
+01:13:37.680 --> 01:13:42.500
+U plant op basis van streamcapaciteit, pretentie van het opnamevolume en de hoeveelheid data die consumenten lezen.
+
+01:13:42.700 --> 01:13:47.640
+In de standaardlagen bepaalt de doorvoercapaciteit hoeveel data er in de loop van de tijd de stream in en uit kan gaan.
+
+01:13:47.820 --> 01:13:53.440
+Een hoger volume, meer consumentenactiviteit en langer bewaarde data veranderen wat het platform moet verwerken.
+
+01:13:53.440 --> 01:13:56.500
+Dit is waarom het aantal events alleen u op het verkeerde been kan zetten.
+
+01:13:56.660 --> 01:14:00.440
+Een miljoen kleine events en een miljoen grote events creëren niet hetzelfde verkeersprofiel
+
+01:14:00.440 --> 01:14:04.580
+en één lezer gedraagt zich ook niet als vijf afzonderlijke consumentengroepen die dezelfde stream verwerken.
+
+01:14:04.760 --> 01:14:10.240
+Als een OEE-service, een data-opnametaak en een conditiebewakingsproces allemaal onafhankelijk dezelfde telemetrie lezen,
+
+01:14:10.480 --> 01:14:12.560
+moet het streamontwerp rekening houden met die leespaden.
+
+01:14:12.700 --> 01:14:15.560
+Het capaciteitsplan moet eerst uitgaan van de normale werking.
+
+01:14:15.800 --> 01:14:21.040
+Meet wat een lijn, cel of locatie verzendt tijdens een normale dienst en kijk vervolgens naar de gebeurtenissen die het beeld veranderen.
+
+01:14:21.040 --> 01:14:25.660
+Op starten, herstel na een netwerkonderbreking, een gateway die opnieuw verbinding maakt met gebufferde data
+
+01:14:25.660 --> 01:14:28.100
+of verschillende locaties die tegelijkertijd publiceren.
+
+01:14:28.280 --> 01:14:30.460
+De gemiddelde belasting verklaart zelden het probleem.
+
+01:14:30.620 --> 01:14:32.940
+Een systeem kan er in een testomgeving goedkoop en rustig uitzien,
+
+01:14:33.040 --> 01:14:36.300
+maar onder druk komen te staan wanneer een locatie opnieuw verbinding maakt en een achterstand verstuurt
+
+01:14:36.300 --> 01:14:37.980
+terwijl downstream consumenten ook moeten bijbenen.
+
+01:14:38.140 --> 01:14:41.420
+Dat betekent niet dat u elke stream moet overdimensioneren voor de ergst denkbare dag.
+
+01:14:41.580 --> 01:14:45.300
+Het betekent dat u moet weten waar pieken vandaan komen en wat het systeem moet doen wanneer ze zich voordoen.
+
+01:14:45.300 --> 01:14:47.480
+Retentie vereist dezelfde soort overweging.
+
+01:14:47.700 --> 01:14:50.820
+Bewaar genoeg eventhistorie voor herstel van consumenten en geplande herhaling,
+
+01:14:51.040 --> 01:14:53.620
+maar kies geen retentieperiode alleen omdat iemand zoveel mogelijk wil.
+
+01:14:53.780 --> 01:14:55.480
+Bewaar de streamdata heeft een functie.
+
+01:14:55.700 --> 01:15:00.040
+Definiëer die functie en bepaalde omvang op basis van het herstelvenster en de manier waarop uw teams daadwerkelijk werken.
+
+01:15:00.200 --> 01:15:04.120
+Het argument op basis van prijs begint meestal met een grafiek die de opnamekosten vergelijkt.
+
+01:15:04.320 --> 01:15:08.700
+Eventhubs lijkt misschien goedkoper voor een dichte telemetry feed en soms is het inderdaad de betere keuze.
+
+01:15:08.700 --> 01:15:17.440
+Maar als hetzelfde ontwerp ook inschrijving per apparaat, geïsoleerde inloggegevens, uitschakelbesturing, configuratiestatus en cloud naar apparaatcommunicatie vereist,
+
+01:15:17.640 --> 01:15:20.200
+verdwijnen die behoeften niet omdat het stream-eindpunt minder kost.
+
+01:15:20.400 --> 01:15:22.700
+Ze verschuiven naar aangepaste code- en ondersteuningsprocessen.
+
+01:15:23.440 --> 01:15:34.840
+U bouwt wellicht een apparaatregister, u bouwt tokenuitgifte, rotatie van inloggegevens, externe configuratie, auditrecords en een incidentprocedure die één gecompromitteerde gateway kan isoleren zonder de rest van de fabriek te verstoren.
+
+01:15:34.840 --> 01:15:39.580
+Niets daarvan staat in de initiële schatting voor Eventhub, maar iemand zal het na livegang moeten beheren.
+
+01:15:39.680 --> 01:15:44.460
+Kosten zijn niet alleen de maandelijkse Azure-factuur, het is ook het operationele werk rondom de dienst.
+
+01:15:44.640 --> 01:15:48.520
+De juiste vergelijking kijkt naar wat elke dienst wegneemt uit je eigen platform-backlog.
+
+01:15:48.840 --> 01:15:52.120
+Iothub is zijn kosten waard wanneer je de apparaatfuncties ervan nodig hebt.
+
+01:15:52.360 --> 01:15:57.100
+Eventhubs is zijn kosten waard wanneer je duurzame streaming-capaciteit en onafhankelijke consumers nodig hebt.
+
+01:15:57.280 --> 01:16:01.740
+Een gemengde architectuur is beide waard wanneer elke laag het werk doet waarvoor hij is gebouwd.
+
+01:16:01.740 --> 01:16:10.820
+Het dure deel komt vaak na aanschaf als het team ontdekt welke ontbrekende functies ze zelf moeten bouwen en beheren en wat de verborgen kosten zijn van het zelfbouwen van Iothub.
+
+01:16:11.100 --> 01:16:13.160
+Eventhubs lijkt misschien het goedkopere startpunt.
+
+01:16:13.340 --> 01:16:18.100
+Je maakt een namespace, geeft een producer toestemming om te verzenden, wijst een gateway naar het eindpunt en de events gaan stromen.
+
+01:16:18.300 --> 01:16:20.580
+Voor een pure stream kan dat precies de juiste aanpak zijn.
+
+01:16:20.760 --> 01:16:24.660
+Maar als die gateway echt een beheerd veldapparaat is, is het werk dat je hebt overgeslagen niet verdwenen.
+
+01:16:24.800 --> 01:16:26.820
+Je hebt er enkel het eigenaarschap van geaccepteerd.
+
+01:16:26.820 --> 01:16:28.940
+Je hebt nu ergens anders een apparaatregister nodig.
+
+01:16:29.160 --> 01:16:31.920
+Dat register moet basisvragen beantwoorden voor elke verbonden eenheid.
+
+01:16:32.140 --> 01:16:32.980
+Wat is deze gateway?
+
+01:16:33.300 --> 01:16:34.460
+Wie heeft deze goed gekeurd?
+
+01:16:34.640 --> 01:16:36.200
+Bij welke locatie en lijn hoort deze?
+
+01:16:36.380 --> 01:16:37.980
+Welke inloggegevens mag deze gebruiken?
+
+01:16:38.120 --> 01:16:39.680
+En of deze nog wel verbinding mag maken?
+
+01:16:39.920 --> 01:16:43.700
+Zodra het wagenpark groeit, zijn een spreadsheet en een map met verbindingsreeksen geen systeem meer.
+
+01:16:43.840 --> 01:16:46.140
+Dan heb je inloggegevens nodig die bij dat register passen.
+
+01:16:46.300 --> 01:16:48.180
+Misschien krijgt elke gateway zijn eigen geheim.
+
+01:16:48.360 --> 01:16:49.780
+Prima, maar waar sla je dat op?
+
+01:16:49.860 --> 01:16:50.720
+Hoe geef je dat uit?
+
+01:16:50.900 --> 01:16:55.500
+En hoe haalt een vervangende gateway dit op zonder dat een technicus een inloggegeven via een externe desktop sessie kopieert?
+
+01:16:55.500 --> 01:16:57.200
+Misschien gebruik je certificaten.
+
+01:16:57.440 --> 01:17:06.240
+Dat verbetert het vertrouwensmodel, maar je hebt nog steeds inschrijving, vernieuwing, vertrouwensketens, verloopchecks en een proces nodig voor een apparaat dat terugkeert van een lange storing met een verlopen certificaat.
+
+01:17:06.440 --> 01:17:07.800
+Niets hiervan is onmogelijk.
+
+01:17:08.000 --> 01:17:08.600
+Het is werk.
+
+01:17:09.400 --> 01:17:13.280
+Hetzelfde patroon verschijnt wanneer de cloud terug moet communiceren naar de edge.
+
+01:17:13.700 --> 01:17:23.300
+Een stream-eindpunt accepteert producer-events, maar een beheerde gateway kan ook configuratiewijzigingen, diagnoseverzoeken of een manier nodig hebben om zijn huidige software en collector-status te rapporteren.
+
+01:17:23.300 --> 01:17:32.480
+Als je dit bouwt rondom alleen event-hubs, heb je een commando-pad nodig, een manier om commando's naar de juiste gateway te routeren en een manier om te weten of de gateway het verzoek heeft ontvangen of toegepast.
+
+01:17:32.640 --> 01:17:36.460
+Een bericht dat de cloud verlaat is geen bewijs dat er aan de machinekant een actie heeft plaatsgevonden.
+
+01:17:36.660 --> 01:17:38.200
+Je hebt ook statusopslag nodig.
+
+01:17:38.440 --> 01:17:46.420
+Iemand zal vragen welke collector-versie er op elke lijn draait of een gateway de huidige tag mapping heeft toegepast of dat de lokale buffer vol loopt na een netwerkprobleem.
+
+01:17:46.420 --> 01:17:52.900
+Op dat punt heb je een opslag nodig voor de gewenste status, gerapporteerde status, versiegeschiedenis en regels voor conflicten daartussen.
+
+01:17:53.080 --> 01:17:55.240
+De stream beantwoordt die vragen niet uit zichzelf.
+
+01:17:55.420 --> 01:17:58.060
+Hij registreert alleen gebeurtenissen die door een producent zijn verzonden.
+
+01:17:58.300 --> 01:18:00.320
+Dit verandert in permanent operationeel werk.
+
+01:18:00.600 --> 01:18:03.020
+Denk aan een gateway die midden in een productieweek uitvalt.
+
+01:18:03.240 --> 01:18:11.340
+De vervangende eenheid komt aan, de technicus installeert deze, en nu heeft het zijn goedgekeurde identiteit, de juiste configuratie en toegang beperkt tot zijn eigen rol in het datapad nodig.
+
+01:18:11.340 --> 01:18:16.960
+Zonder een apparaatbeheerlaag moet iemand elk van die stappen uitvoeren via aangepaste tools of een handmatige procedure.
+
+01:18:17.320 --> 01:18:22.500
+Als dat proces niet betrouwbaar is, wordt vervanging een integratiegebeurtenis in plaats van een onderhoudstaak.
+
+01:18:23.300 --> 01:18:25.620
+Beveiligingsincidenten creëren hetzelfde probleem onder meer druk.
+
+01:18:25.780 --> 01:18:31.200
+Een gateway kan tekenen van blootstelling vertonen en het team moet alleen die eenheid afsluiten terwijl de rest van de site online blijft.
+
+01:18:31.380 --> 01:18:33.660
+Je aangepaste register moet die beslissing ondersteunen.
+
+01:18:33.820 --> 01:18:35.940
+Je instelling van inloggegevens moet dit afdwingen.
+
+01:18:35.940 --> 01:18:40.720
+Je ondersteuningsteam moet weten hoe ze kunnen bewijzen dat de gateway de toegang heeft verloren en niet opnieuw kan verbinden met een oud token.
+
+01:18:40.720 --> 01:18:43.620
+Dat proces moet voor een incident worden getest, niet tijdens.
+
+01:18:43.780 --> 01:18:45.760
+Al dit vereiste groeien mee met het wagenpark.
+
+01:18:45.940 --> 01:18:48.440
+In het begin vragen mensen alleen of gegevens aankomen.
+
+01:18:48.700 --> 01:18:58.520
+Later vragen ze welke gateway verbinding maakte, onder welke identiteit, vanaf welke site, met welke rechten en of een configuratiewijziging afkomstig was van een goedgekeurde service of het tijdelijke script van een ingenieur.
+
+01:18:58.780 --> 01:19:00.040
+Dat zijn terechte vragen.
+
+01:19:00.340 --> 01:19:04.360
+In een productiesysteem is, we denken dat het van die gateway kwam, geen nuttig antwoord.
+
+01:19:04.360 --> 01:19:06.300
+Je kunt het audit traject zelf bouwen.
+
+01:19:06.460 --> 01:19:13.600
+Je kunt verbindingslogs koppelen aan een aangepast register, uitgegeven inloggegevens volgen, wijzigingsgoedkeuringen registreren en bewijs bewaren voor vervanging en intrekking van apparaten.
+
+01:19:13.840 --> 01:19:19.580
+Sommige organisaties gebruiken al zo'n platform buiten Azure en als ze dat doen, kunnen eventhubs naadloos in hun architectuur passen.
+
+01:19:19.780 --> 01:19:21.200
+Dat is de voorwaarde die ertoe doet.
+
+01:19:21.420 --> 01:19:25.820
+Vertrouwen in de producent en de levenscyclus bevinden zich al ergens anders onder echt operationeel eigendom.
+
+01:19:25.820 --> 01:19:34.340
+Een centraal beheerd edge platform kan bijvoorbeeld al gateways inschrijven, inloggegevens roteren, configuraties distribueren, softwareversies volgen en een mislukt knooppunt isoleren.
+
+01:19:34.520 --> 01:19:41.360
+Als dat platform een beheerde telemetriestroom publiceert, kunnen eventhubs het overnemen bij de streaminggrens zonder te doen alsof het de edge float moet beheren.
+
+01:19:41.520 --> 01:19:45.220
+Gebruik eventhubs direct wanneer dat besturingsvlak al bestaat en mensen het kunnen draaien.
+
+01:19:45.420 --> 01:19:49.160
+Kies het niet omdat het ontbrekende besturingsvlak onzichtbaar lijkt in het eerste architectuurdiagram.
+
+01:19:49.400 --> 01:19:51.000
+En er is nog een spiegelbeelde gevoud.
+
+01:19:51.000 --> 01:19:56.880
+IoT Hub kan ook een verkeerde keuze zijn wanneer teams het als een universele pijplijn behandelen voor elk evenement dat het bedrijf produceert.
+
+01:19:57.060 --> 01:19:59.980
+De verborgen kosten van het dwingen van elke stroom door IoT Hub.
+
+01:20:00.140 --> 01:20:02.600
+De omgekeerde fout veroorzaakt net zoveel problemen.
+
+01:20:02.760 --> 01:20:08.640
+Een team ontdekt dat IoT Hub telemetrie kan accepteren, berichten stroom afwaarts kan routeren en verbinding kan maken met apparaatgerichte services.
+
+01:20:08.980 --> 01:20:14.640
+Vervolgens begint elke stroom in het bedrijf richting één IoT Hub te gaan, omdat het veiliger voelt om één voordeur te hebben.
+
+01:20:14.860 --> 01:20:17.000
+Die voordeur verandert in een overvol laadperron.
+
+01:20:17.000 --> 01:20:22.780
+Neem een vertrouwd gateway platform dat al verantwoordelijk is voor lokale beveiliging, software-uitrol en site-operaties.
+
+01:20:22.960 --> 01:20:28.380
+Het publiceert een dichte stroom van genormaliseerde telemetrie voor een conditiemodel of een centraal data-platform.
+
+01:20:28.560 --> 01:20:33.340
+Als niemand de cloud nodig heeft om die gateway te beheren via zijn IoT Hub identiteit, twin- of opdrachtpad,
+
+01:20:33.560 --> 01:20:39.000
+verspilt het verzenden van Elkobite via IoT Hub de capaciteit voor apparaatberichten zonder de apparaatfuncties te gebruiken die de keuze rechtvaardigden.
+
+01:20:39.740 --> 01:20:41.740
+Het gateway-verkeer kan nog steeds werken.
+
+01:20:41.960 --> 01:20:42.920
+Dat is niet de test.
+
+01:20:42.920 --> 01:20:47.920
+De vraag is of de architectuur er iets nuttigs voor terugkrijgt door die stroom door de apparaatlaag te leiden.
+
+01:20:48.140 --> 01:20:51.780
+Als het antwoord nee is, heb je een stream-probleem veranderd in een probleem met apparaatberichten
+
+01:20:51.780 --> 01:20:55.340
+en vervolgens betaald voor de extra stap omdat de servicenaam het woord IoT bevatte.
+
+01:20:55.480 --> 01:20:57.880
+Dat wordt ook op minder voor de hand liggende manieren duur.
+
+01:20:58.040 --> 01:21:01.500
+Een grote gateway-payload telt anders dan een kleine, gerichte gebeurtenis.
+
+01:21:01.680 --> 01:21:04.640
+Een piek na een site-storing kan snel capaciteit verbruiken.
+
+01:21:04.860 --> 01:21:09.240
+Als de gateway veel hoogfrequente gebeurtenissen verzendt alleen omdat de pijplijn naar IoT Hub wijst,
+
+01:21:09.240 --> 01:21:12.940
+kan het team telemetrie gaan vormen rond een factureringsgrens in plaats van rond de use case.
+
+01:21:13.160 --> 01:21:14.600
+Dat is de omgekeerde wereld.
+
+01:21:14.860 --> 01:21:17.120
+Applicatie-lugs creëren een andere vorm van verwarring.
+
+01:21:17.320 --> 01:21:19.000
+Een cloud-service schrijft een fout record.
+
+01:21:19.200 --> 01:21:21.440
+Een datapijplijn verzendt een verwerkingsevenement.
+
+01:21:21.620 --> 01:21:24.780
+Een integratieservice registreert een mislukte aanroep naar een mesh-interface.
+
+01:21:25.000 --> 01:21:29.000
+Geen van die zaken is apparaat-telemetrie, zelfs niet als de gebeurtenis betrekking heeft op een machine of productielijn.
+
+01:21:29.180 --> 01:21:30.240
+Ze zijn afkomstig van applicaties.
+
+01:21:31.040 --> 01:21:32.700
+Behandel ze als applicatie-events.
+
+01:21:32.940 --> 01:21:35.700
+Ze in IoT Hub plaatsen maakt het platform moeilijker leesbaar.
+
+01:21:35.700 --> 01:21:42.400
+Iemand die naar apparaatverkeer kijkt, ziet nu een mix van echte gateway-telemetrie, implementatie-lugs, bekend fouten en interne service-events.
+
+01:21:42.560 --> 01:21:48.260
+De berichten bereiken misschien allemaal de cloud, maar hun bron, eigendom, beveiligingsmodel en operationele betekenis verschillen.
+
+01:21:48.400 --> 01:21:51.820
+Een verzamelbak verbergt die verschillen totdat iemand een fout moet onderzoeken.
+
+01:21:52.060 --> 01:21:55.140
+Stel je voor dat een productiedashboard ontbrekende machine data toont.
+
+01:21:55.300 --> 01:22:01.360
+Het team opent de IoT Hub statistieken en ziet een piek in berichten, maar veel van die berichten kwamen voort uit een retry-storm van een applicatie.
+
+01:22:01.360 --> 01:22:08.320
+De gateway-feed kan in orde zijn, het datapad kan in orde zijn, maar de gedeelde hub heeft ongerelateerd verkeer gemengd tot één operationeel signaal,
+
+01:22:08.480 --> 01:22:11.240
+waardoor niemand zonder verder graven kan zien wat aandacht nodig heeft.
+
+01:22:11.460 --> 01:22:14.280
+Dat is geen centrale controle, dat is centrale verwarring.
+
+01:22:14.500 --> 01:22:18.720
+Een hub wordt ook moeilijk te beheren wanneer elke producent deze om een andere reden gebruikt.
+
+01:22:18.900 --> 01:22:22.460
+Het ene team verstuurt gateway-telemetrie, een ander push-applicatie-traces,
+
+01:22:22.700 --> 01:22:27.060
+een derde verstuurt integratie-gebeurtenissen omdat hun bestaande code al weet hoe naar het eindpunt te schrijven.
+
+01:22:27.060 --> 01:22:32.040
+Als snel lopen NA-aangevingsregels uiteen, schema's wijken af, toegangsregels verspreiden zich
+
+01:22:32.040 --> 01:22:35.140
+en niemand kan uitleggen welke berichten een behandeling op apparaatniveau verdienen.
+
+01:22:35.280 --> 01:22:36.940
+De hub wordt een vage centrale bak.
+
+01:22:37.100 --> 01:22:39.300
+Je wilt grenzen die overeen komen met eigenaarschap.
+
+01:22:39.460 --> 01:22:45.000
+Verkeer van beheerde apparaten hoort op een pad waar apparaatidentiteit, configuratie en cloud-naar-edgecommunicatie belangrijk zijn.
+
+01:22:45.200 --> 01:22:49.920
+Vertrouwde back-end services en analyse-platforms moeten hun eigen streams publiceren waar applicatie-identiteit,
+
+01:22:50.120 --> 01:22:52.100
+door voor een onafhankelijk verbruik het vraagstuk bepalen.
+
+01:22:52.300 --> 01:22:55.600
+Hetzelfde fabrieksplatform kan beide gebruiken zonder alles te dupliceren.
+
+01:22:55.600 --> 01:23:02.300
+Bijvoorbeeld, een Edge Gateway kan verbinding maken via een IoT-hap omdat de fabriek de goedgekeurde configuratie en de huidige software-status moet kennen.
+
+01:23:02.500 --> 01:23:07.760
+De operationele telemetrie van die gateway kan vervolgens downstream-stream consumenten voeden via het geplande pad.
+
+01:23:08.100 --> 01:23:14.740
+Tegelijkertijd kan een cloud-integratieservice zijn eigen procesgebeurtenissen direct naar EventHap schrijven onder zijn eigen service-identiteit.
+
+01:23:14.980 --> 01:23:17.400
+Die producenten hebben niet dezelfde toegangspoort nodig.
+
+01:23:17.640 --> 01:23:21.940
+Hou de scheiding zichtbaar in namen, toegangsregels, eventcontracten en eigenaarschap.
+
+01:23:22.020 --> 01:23:24.300
+Een gateway-team moet weten welk verkeer het beheert.
+
+01:23:24.300 --> 01:23:27.300
+Een data-platform-team moet weten welke streams het beheert.
+
+01:23:27.460 --> 01:23:32.320
+Een applicatie-team zou niet hoeven te doen alsof zijn laks van een veldapparaat kwamen om deel te nemen aan het platform.
+
+01:23:32.600 --> 01:23:36.740
+Duidelijke grenzen verminderen de hoeveelheid aangepaste uitleg die mensen nodig hebben tijdens een incident.
+
+01:23:37.020 --> 01:23:42.220
+Kies dus niet voor IoT-hap als een universele leiding, net zoals je EventHaps niet moet dwingen een apparaatbeheerplatform te worden.
+
+01:23:42.460 --> 01:23:44.800
+Plaats beheerde apparaten waar apparaatfuncties ertoe doen.
+
+01:23:45.000 --> 01:23:47.960
+Plaats vertrouwde producenten met een hoog volume waar streamfuncties ertoe doen.
+
+01:23:47.960 --> 01:23:51.340
+Vergelijk vervolgens de algemene fabriekscenario's één beslissing per keer.
+
+01:23:51.540 --> 01:23:54.700
+Use case beslissingen, machineconnectiviteit en configuratie op afstand.
+
+01:23:54.920 --> 01:23:57.380
+Laten we de beslissing toepassen op een echt operationeel scenario.
+
+01:23:57.660 --> 01:24:01.040
+Je hebt een machine-gateway op een lijn en deze verzamelt goedgekeurde gegevens van de apparatuur,
+
+01:24:01.300 --> 01:24:03.960
+publiceert telemetrie en heeft ondersteuning nodig gedurende zijn volledige werksamenleven.
+
+01:24:04.840 --> 01:24:07.460
+Die gateway heeft zijn eigen identiteit in de cloud nodig.
+
+01:24:07.700 --> 01:24:12.180
+Hij heeft ook instellingen nodig die kunnen veranderen zonder dat iemand met een laptop naast de kast hoeft te staan.
+
+01:24:12.180 --> 01:24:13.780
+Dat wijst naar IoT Hub.
+
+01:24:13.920 --> 01:24:18.740
+De gateway moet mogelijk zijn softwareversie, zijn actieve collectorregels, zijn lokale schijfgebruik rapporteren
+
+01:24:18.740 --> 01:24:21.500
+of of hij de machine-interface is waarvan hij afhankelijk is nog kan bereiken.
+
+01:24:21.680 --> 01:24:24.820
+Engineering kan een nieuwe bemonsteringsregel of een bijgewerkte tech-toewijzing aanvragen,
+
+01:24:25.020 --> 01:24:27.700
+terwijl de gateway rapporteert welke versie deze daadwerkelijk heeft toegepast.
+
+01:24:27.900 --> 01:24:30.760
+Dat zijn geen stroomvragen, maar vragen over beheerde apparaten.
+
+01:24:31.000 --> 01:24:34.000
+Denk aan het vervangen van een gateway nadat een Edge-PC is uitgevallen.
+
+01:24:34.180 --> 01:24:39.340
+De vervangende eenheid mag niet aankomen met een gekopieerde verbindingsreeks van de oude eenheid en vage handmatige instructies.
+
+01:24:39.340 --> 01:24:43.700
+Deze moet zich inschrijven als de goedgekeurde vervanger, de juiste identiteit en instellingen ontvangen
+
+01:24:43.700 --> 01:24:46.820
+en daarna rapporteren dat de verbinding is gemaakt en de configuratie is toegepast.
+
+01:24:46.960 --> 01:24:49.400
+Dat proces moet werken tijdens een drukke productieweek.
+
+01:24:49.540 --> 01:24:52.260
+IoT Hub biedt u een geschikte plek om die relatie te beheren.
+
+01:24:52.440 --> 01:24:58.500
+De cloud kan de gateway identificeren, bepalen of deze verbinding mag maken en de beoogde configuratie behouden terwijl de eenheid online komt.
+
+01:24:58.680 --> 01:25:03.780
+Als het netwerk ter plaatse even wegvalt, verdwijnt de gevraagde configuratie niet alleen omdat de gateway een bericht heeft gemist.
+
+01:25:04.020 --> 01:25:07.140
+Wanneer deze opnieuw verbinding maakt, kan hij synchroniseren met de huidige gewenste status.
+
+01:25:07.140 --> 01:25:09.280
+Dat maakt offline periodes beheersbaar.
+
+01:25:10.160 --> 01:25:11.960
+Certificatrotatie volgt hetzelfde patroon.
+
+01:25:12.120 --> 01:25:17.620
+Een gateway identiteit mag niet afhangen van één langdurig geheim dat jaren meegaat omdat vervanging onhandig lijkt.
+
+01:25:17.820 --> 01:25:22.260
+Met een beheerd apparaat-traject kunt u referentierotatie plannen rond de levenscyclus van het apparaat,
+
+01:25:22.440 --> 01:25:25.500
+testen, monitoren en problemen isoleren tot de betreffende eenheid.
+
+01:25:25.680 --> 01:25:29.280
+Een veldapparaat zal uiteindelijk vervanging, reparatie of quarantaine nodig hebben.
+
+01:25:29.460 --> 01:25:31.320
+Uw architectuur moet dat als normaal werk behandelen,
+
+01:25:31.560 --> 01:25:34.580
+niet als een uitzondering die wijzigingen in het hele telemetrieplatform afdwingt.
+
+01:25:34.980 --> 01:25:37.380
+Configuratie op afstand heeft ook een duidelijke grens nodig.
+
+01:25:37.380 --> 01:25:41.060
+Een cloudservice kan verzoeken dat een gateway het rapportage-interval wijzigt,
+
+01:25:41.220 --> 01:25:45.620
+een nieuw goedgekeurd datapunt inschakelt of voor een beperkte periode diagnostische laks verzamelt.
+
+01:25:45.800 --> 01:25:51.080
+De gateway ontvangt dat verzoek, valideert het tegen het lokale beleid en past het alleen toe als het veilig en geldig is.
+
+01:25:51.260 --> 01:25:53.780
+De gateway blijft het handhavingspunt dicht bij de apparatuur.
+
+01:25:54.000 --> 01:25:57.280
+Dit is vooral belangrijk wanneer mensen termen als commando en controle gaan gebruiken.
+
+01:25:57.460 --> 01:25:59.400
+Azure kan een actie aanvragen bij een gateway.
+
+01:25:59.680 --> 01:26:02.760
+Dat betekent niet dat een cloud workflow de veiligheidslogica van de fabriek mag omzeilen
+
+01:26:02.760 --> 01:26:06.880
+om een PLC direct opdracht te geven een motor te starten, een instelpunt te wijzigen of een blokkering op te heffen.
+
+01:26:07.040 --> 01:26:10.640
+De PLC beheert de machine besturing, veiligheidssystemen beheren de veiligheid.
+
+01:26:10.820 --> 01:26:16.200
+Een cloudcommando moet door edgelogica gaan die de machine status, de lokale machtigingen en de regels voor die actie kent.
+
+01:26:16.360 --> 01:26:19.160
+Een verzoek om een diagnostische trace te verzamelen is één ding.
+
+01:26:19.320 --> 01:26:24.760
+Een verzoek dat het productiegedrag verandert, vereist een veel strikter lokaal goedkeuringstraject als het thuishoort in de ontwerptool.
+
+01:26:24.760 --> 01:26:29.880
+U heeft een traceerbaar besluitvormingspad nodig, van cloudintensie naar edgevalidatie tot elk neveffect op de machine.
+
+01:26:30.080 --> 01:26:34.720
+Anders heeft u IT met OT verbonden zonder vast te leggen wie de autoriteit behoudt als er iets misgaat.
+
+01:26:34.860 --> 01:26:38.640
+Ondertussen raakt de telemetrie van de gateway niet verstrikt in het apparaatbeheerpad.
+
+01:26:38.820 --> 01:26:44.020
+Het kan nog steeds streamconsumenten bereiken via IoT-hap routering of via het compatibele eindpunt van de eventhap.
+
+01:26:44.120 --> 01:26:47.040
+Het OEE-proces kan de benodigde productiegevens uitlezen.
+
+01:26:47.220 --> 01:26:50.060
+Een data-platform kan de beheerde feed opslaan voor latere analyse.
+
+01:26:50.300 --> 01:26:54.000
+Een conditiebewakingsdienst kan geselecteerde signalen volgens eigen schema verwerken.
+
+01:26:54.000 --> 01:26:57.200
+De apparaatrelatie en de datastroom kunnen netjes worden gescheiden.
+
+01:26:57.420 --> 01:26:59.760
+Dat is het patroon voor een beheerde machine gateway.
+
+01:27:00.000 --> 01:27:04.520
+IoT-hap beheert de cloudidentiteit, configuratie, status en levenscyclus.
+
+01:27:04.740 --> 01:27:10.000
+De telemetrie kan vervolgens naar de bredere streaming laag vloeien zonder dat elke consument apparaatbeheer hoeft te ondersteunen.
+
+01:27:10.660 --> 01:27:14.620
+Het volgende scenario neemt de meeste levenscyclusbehoeften weg en verlegt de druk naar elders.
+
+01:27:14.920 --> 01:27:20.080
+Stroomvolume handhaven, beslissingen over use cases, telemetrie en analyses met hoge frequentie.
+
+01:27:20.260 --> 01:27:22.160
+Neem nu het andere type productieomgeving.
+
+01:27:22.160 --> 01:27:24.760
+U gebruikt al een vertrouwd Edge-platform op de locatie.
+
+01:27:24.940 --> 01:27:30.540
+Het beheert de lokale verbinding met de apparatuur en heeft als takend dichte, genormaliseerde feed naar de cloud te sturen voor analyse.
+
+01:27:30.800 --> 01:27:32.360
+Dat wijst richting Event Hubs.
+
+01:27:32.600 --> 01:27:43.280
+Misschien verbindt het platform OPC UA PubSAP data van verschillende lijnen, past het het tech-model van de site toe en stuurt het een continu stroommachine statusen, proceswaarde, alarmen en gateway-diagnostiek.
+
+01:27:43.280 --> 01:27:51.780
+Of misschien verstuurt het ook applicatielaks van de Edge Runtime, omdat die laks het ondersteuningsteam helpen begrijpen waarom een collector achterliep of de verbinding verloor.
+
+01:27:52.000 --> 01:27:53.220
+Dat zijn stream workloads.
+
+01:27:53.540 --> 01:27:55.920
+De producent heeft al een operationele thuisbasis.
+
+01:27:56.120 --> 01:27:58.040
+Het draait onder bekende site-controles.
+
+01:27:58.260 --> 01:28:04.000
+Het Edge-team beheert de configuratie en de cloud hoeft niet elke bron via een apart apparaatrecord te beheren.
+
+01:28:04.000 --> 01:28:11.840
+Wat u van Azure nodig heeft, is een plek waar de stream stabiel kan aankomen, waar meer dan één team deze kan lezen en waar één consument de andere niet vertraagt.
+
+01:28:12.180 --> 01:28:14.020
+Event Hubs handelt dat patroon goed af.
+
+01:28:14.240 --> 01:28:16.660
+Denk na over wat er gebeurt nadat de data zijn aangekomen.
+
+01:28:16.820 --> 01:28:22.220
+Een conditiebewakingsproces kan gedetailleerdere trillings, belasting- en temperatuurgegevens voor geselecteerde assets lezen.
+
+01:28:22.400 --> 01:28:27.660
+De regels kunnen vaak veranderen omdat de techniek leert welke signalen van belang zijn en welke valse alarmen veroorzaken.
+
+01:28:28.000 --> 01:28:32.560
+Tegelijkertijd kan een OEE-dienst productiestatusgebeurtenissen en bevestigde telgegevens lezen.
+
+01:28:32.560 --> 01:28:40.980
+Het heeft niet elke diagnostische waarde van het Edge-platform nodig, maar wel een stabiel eventcontract en een betrouwbaar overzicht van de gebeurtenissen die runtime, stoptijd en output definiëren.
+
+01:28:41.180 --> 01:28:43.620
+Dat zijn verschillende leespatronen van dezelfde bron.
+
+01:28:43.820 --> 01:28:50.360
+Een energieanalyseproces kan metergegevens en machine statuscontext consumeren om stroomverbruik te vergelijken met de werking van de lijn.
+
+01:28:50.480 --> 01:28:56.660
+Een opslagconsument kan de bredere beheerde feed ontvangen en deze voor latere analyse opslaan in een lakehouse of ander duurzaam gegevensarchief.
+
+01:28:56.840 --> 01:28:59.840
+Geen van deze consumenten hoeft hun tempo met elkaar af te stemmen.
+
+01:28:59.840 --> 01:29:02.760
+Het conditiemodel kan na een update tijdelijk achterlopen.
+
+01:29:02.940 --> 01:29:06.480
+Het OEE-proces moet tijdens elke dienst wellicht bijna realtime blijven.
+
+01:29:06.640 --> 01:29:08.280
+Opslag kan in batches verwerken.
+
+01:29:08.500 --> 01:29:15.220
+Eventhubs laat die workloads dezelfde eventstream lezen via afzonderlijke consumentengroepen, elk met hun eigen voortgangs- en herstelpad.
+
+01:29:15.400 --> 01:29:21.300
+Die scheiding laat teams hun eigen verwerking aanpassen zonder het volledige datapad van de fabriek in een gedeelde releasekalender te veranderen.
+
+01:29:21.300 --> 01:29:24.860
+Iedereen die wel in zo'n kalender heeft geprobeerd te plannen, weet waarom dat belangrijk is.
+
+01:29:25.080 --> 01:29:26.980
+Schaal vereist nog steeds een goed ontwerp.
+
+01:29:27.220 --> 01:29:32.400
+Eventhubs creëert geen onbeperkt parallelwerk alleen omdat het woord streaming in het architectuurdiagram staat.
+
+01:29:32.840 --> 01:29:39.160
+U kiest partities als de geordende banen waarmee producenten en consumenten de last verdelen en die beslissing moet het eventpatroon volgen.
+
+01:29:39.340 --> 01:29:44.220
+Een partitiesleutel op basis van een asset of lijn kan gerelateerde events bijvoorbeeld op volgorde houden voor die bron.
+
+01:29:44.220 --> 01:29:50.660
+Een sleutel op basis van de gateway past wellicht beter wanneer de gateway een coherente reeks publiceert die downstream logica op volgorde moet lezen.
+
+01:29:50.840 --> 01:29:53.680
+De juiste keuze hangt af van wat uw consumenten moeten reconstrueren.
+
+01:29:53.880 --> 01:29:55.700
+Beloof geen fabrieksbrede event volgorde.
+
+01:29:55.940 --> 01:29:56.920
+Die is er namelijk niet.
+
+01:29:57.100 --> 01:30:02.520
+Een productielijn kan tegelijk met een andere lijn events produceren en consumenten verwerken afzonderlijke partities parallel.
+
+01:30:02.820 --> 01:30:08.060
+Als een berekening volgorde vereist voor één asset, ontwerp dan voor volgorde binnen het partitiepad van die asset.
+
+01:30:08.060 --> 01:30:15.060
+Als het een totale volgorde over elke machine vereist, vraagt u de stream wellicht om een probleem op te lossen dat in een latere verwerkingslaag thuishoort.
+
+01:30:15.960 --> 01:30:17.640
+Herstel volgt hetzelfde principe.
+
+01:30:17.920 --> 01:30:26.360
+Elke consument heeft checkpointlogica nodig die voltooid werk vastlegt, zodat een herstart kan hervatten vanaf het juiste punt zonder aan te nemen dat elk event het doel precies één keer bereikt.
+
+01:30:26.580 --> 01:30:32.660
+Dat is vooral belangrijk voor opslag- en productieberekeningen waarbij herhaalde verwerking geen dubbele tellingen of records mag creëren.
+
+01:30:32.880 --> 01:30:35.520
+Streaming systemen belonen zorgvuldige consumenten.
+
+01:30:35.520 --> 01:30:44.180
+Event Hubs past wanneer de bron al fungeert als een vertrouwd publicatieplatform en het kernprobleem duurzame ingestie, parallele leesacties en gecontroleerd herstel is.
+
+01:30:44.380 --> 01:30:52.080
+Het werkt goed voor dichte telemetrie, genormaliseerde industriële events, edge locks en datafeets die verschillende analyse teams met verschillende snelheden nodig hebben.
+
+01:30:52.260 --> 01:30:57.480
+Voeg IoT Hub past toe aan dat pad wanneer de producent zelf een door de cloud-beheerde apparaatrelatie vereist.
+
+01:30:57.480 --> 01:31:08.640
+Als de cloud die gateway moet registreren, de gewenste configuratie moet bewaren, de gerapporteerde status tijdens een incident moet volgen of een beheerdverzoek moet sturen, dan heeft IoT Hub een aparte taak.
+
+01:31:08.800 --> 01:31:12.920
+Voeg anders geen apparaatbeheer toe alleen omdat een stream toevallig bij een machine ontstaat.
+
+01:31:12.920 --> 01:31:22.420
+Een stream kan beschrijven wat er is gebeurd, maar wanneer die gebeurtenis vereist dat een systeem gevolgd werk uitvoert met eigenaarschap en een resultaat, is een ander messagingpatroon nodig.
+
+01:31:23.140 --> 01:31:30.180
+Waar Event Grid en Service Bus in het plaatje passen, een stream kan beschrijven wat er is gebeurd, maar mag niet automatisch een bedrijfsproces starten.
+
+01:31:30.380 --> 01:31:38.460
+Die grens brengt Event Grid en Service Bus in beeld, omdat zij twee verschillende taken afhandelen die nog IoT Hub, nog Event Hub zouden moeten opvangen.
+
+01:31:38.460 --> 01:31:42.800
+Event Grid is geschikt wanneer een discrete wijziging één of meer systemen moet informeren.
+
+01:31:42.920 --> 01:31:51.240
+Denk aan het voltooien van een apparaatregistratie, een verandering in de verbindingstatus, of een update van de device twin die meldt dat een gateway een nieuwe configuratieversie heeft toegepast.
+
+01:31:51.460 --> 01:31:56.920
+Dit zijn geen continu telemetriestromen. Het zijn benoemde gebeurtenissen die andere systemen vertellen dat er iets is veranderd.
+
+01:31:57.040 --> 01:32:02.640
+Een registratiegebeurtenis kan een assetbeheerproces activeren om te controleren of de nieuwe gateway bij een goedgekeurde locatie hoort.
+
+01:32:02.640 --> 01:32:09.140
+De twinwijzigingsgebeurtenis kan een operationeel overzicht bijwerken, zodat het supportteam kan zien dat een collector nu de verwachte softwareversie draait.
+
+01:32:09.140 --> 01:32:15.200
+Een andere abonnee kan een beoordelingstaak openen wanneer de gerapporteerde configuratie afwijkt van de gevraagde configuratie.
+
+01:32:15.380 --> 01:32:19.920
+De gebeurtenis zegt, kijk hier eens naar. Het bevat geen volledig werkproces in zich.
+
+01:32:20.120 --> 01:32:22.400
+Dat onderscheid houdt de architectuur overzichtelijk.
+
+01:32:22.600 --> 01:32:25.460
+Event Grid verspreidt een melding naar geïnteresseerde abonnees.
+
+01:32:25.680 --> 01:32:28.080
+Elke abonnee kan reageren binnen zijn eigen domein.
+
+01:32:28.080 --> 01:32:34.280
+Het apparaatplatform hoeft niet te weten hoe een onderhoudstrol, assetsysteem of rapportagedienst de wijziging afhandelt na ontvangst.
+
+01:32:34.440 --> 01:32:36.000
+Beschouw nu een andere situatie.
+
+01:32:36.180 --> 01:32:44.400
+Een kwaliteitsproces bevestigt dat een batch beoordeeld moet worden of een MS-integratie moet een productiebevestiging plaatsen en moet weten of het ontvangende systeem het werk heeft voltooid.
+
+01:32:44.560 --> 01:32:45.840
+Dat is niet zomaar een melding.
+
+01:32:46.060 --> 01:32:49.380
+Het is werk met een eigenaar, een processtatus en een resultaat dat ertoe doet.
+
+01:32:49.700 --> 01:32:51.160
+Servicebus past bij dat type flow.
+
+01:32:51.360 --> 01:32:54.980
+Een servicebusbericht kan een bedrijfsactie vertegenwoordigen die duurzame afhandeling vereist.
+
+01:32:54.980 --> 01:32:59.420
+De consument ontvangt het, verwerkt het en rond het pas af wanneer het gedefinieerde werk is voltooid.
+
+01:32:59.560 --> 01:33:08.280
+Als de verwerking mislukt, kan het bericht beschikbaar blijven voor een nieuwe poging of naar een dead letter, pad gaan voor onderzoek, in plaats van te verdwijnen in een stroom van niet gerelateerde gebeurtenissen.
+
+01:33:08.520 --> 01:33:13.000
+Stel je een onderhoudsworkflow voor die een goedgekeurd storingsfeit ontvangt van een productiedataservice.
+
+01:33:13.280 --> 01:33:19.300
+De workflow moet een werkaanvraag aanmaken, deze toewijzen volgens fabrieksregels en registreren of die aanvraag het onderhoudssysteem heeft bereikt.
+
+01:33:19.480 --> 01:33:22.140
+Elke stap kan mislukken om een reden die aandacht vereist.
+
+01:33:22.140 --> 01:33:29.200
+Een niet beschikbare interface, ontbrekende stamgegevens van assets of een regelconflict vereist een wachtrij voor werk, geen telemetriestroom.
+
+01:33:29.420 --> 01:33:31.640
+Hetzelfde geldt voor erp en mesintegratie.
+
+01:33:31.840 --> 01:33:41.060
+Een bevestigde voltooiing van de productie, een registratie van materiaalverbruik of een kwaliteitsstop kan een gecontroleerd berichtbad vereisen met correlatie, herhalingsgedrag en een duidelijk antwoord op een simpele vraag.
+
+01:33:41.280 --> 01:33:43.960
+Heeft het doelsysteem deze zakelijke gebeurtenis verwerkt?
+
+01:33:44.180 --> 01:33:44.880
+Ja of nee?
+
+01:33:44.880 --> 01:33:47.680
+Event Hubs beantwoordt die vraag niet uit zichzelf.
+
+01:33:47.860 --> 01:33:52.940
+Het behoudt gebeurtenissen zodat consumenten ze kunnen lezen of opnieuw afspelen, wat nuttig is voor analyses en herstel.
+
+01:33:53.120 --> 01:33:58.040
+Maar een consument kan achterop raken, opnieuw opstarten of een gebeurtenis meer dan eens verwerken, afhankelijk van het ontwerp.
+
+01:33:58.160 --> 01:33:59.340
+Dat is normaal voor een stream.
+
+01:33:59.540 --> 01:34:01.300
+Een werkrij heeft andere regels nodig.
+
+01:34:01.560 --> 01:34:05.380
+Dit is waar teams een slechte koppeling creëren tussen OT-data en bedrijfssystemen.
+
+01:34:05.380 --> 01:34:12.720
+Ze richten mes of erp direct op ruwe telemetrie en behandelen vervolgens elke statusverandering of herhaalt fout signaal als een opdracht om zakelijk werk te starten.
+
+01:34:12.860 --> 01:34:15.260
+Een PLC-signaal flikkert tijdens een overgang.
+
+01:34:15.460 --> 01:34:21.400
+De gateway maakt opnieuw verbinding en speelt gebufferde gebeurtenissen opnieuw af, waardoor het onderhoudsysteem plotseling meerdere verzoeken voor hetzelfde probleem ontvangt.
+
+01:34:21.460 --> 01:34:22.780
+De data was niet onjuist.
+
+01:34:22.960 --> 01:34:24.540
+Het berichtpatroon was onjuist.
+
+01:34:24.740 --> 01:34:29.060
+Ruwe telemetrie moet eerst een operationeel feit worden met context, validatie en een gedefinieerde betekenis.
+
+01:34:29.060 --> 01:34:33.740
+Een verwerkingslaag kan besluiten dat een aanhoudende fout conditie voldoet aan de regel van de fabriek voor onderhoudsacties.
+
+01:34:33.920 --> 01:34:39.960
+Het kan één zakelijk bericht creëren met de asset, foutcontext, tijd, ernst en correlatie informatie die de workflow nodig heeft.
+
+01:34:40.180 --> 01:34:42.200
+Vervolgens kan dat bericht de servicebus ingaan.
+
+01:34:42.420 --> 01:34:45.400
+Dezelfde aanpak beschermt mes en erp tegen ruis op machineniveau.
+
+01:34:45.580 --> 01:34:48.940
+Een verhoging van de productieteller staat niet automatisch gelijk aan een eindproduct.
+
+01:34:49.200 --> 01:34:52.300
+Een korte stop staat niet automatisch gelijk aan downtime voor een werkorder.
+
+01:34:52.300 --> 01:34:56.960
+De systemen die verantwoordelijk zijn voor zakelijke uitvoering hebben feiten nodig die via afgesproken regels zijn vertaald.
+
+01:34:56.960 --> 01:35:00.460
+Niet een directe feat van elke verandering op elektrisch of protocolniveau vanaf de werkvloer.
+
+01:35:00.600 --> 01:35:05.800
+Event Grid, Service Bus en Event Hubs kunnen allemaal in hetzelfde fabrieksplatform voorkomen zonder overlappende taken.
+
+01:35:06.020 --> 01:35:08.280
+Event Grid kondigt een discrete verandering aan.
+
+01:35:08.500 --> 01:35:10.980
+Service Bus draagt zakelijk werk dat voltooid moet worden.
+
+01:35:11.180 --> 01:35:15.980
+Event Hubs draagt een afspeelbaar stroom van gebeurtenissen voor consumenten die een stream in de loop van de tijd verwerken.
+
+01:35:16.160 --> 01:35:19.780
+IoT Hub beheert de apparaatrelatie wanneer de bron die behandeling nodig heeft.
+
+01:35:19.920 --> 01:35:26.580
+Zodra die verantwoordelijkheden duidelijk zijn, kunt u stoppen met het selecteren van services op productnaam en de architectuur omvormend tot een praktische selectiemethode.
+
+01:35:26.580 --> 01:35:29.300
+Een besluitvormingsmethode voor architectuurbeoordelingen.
+
+01:35:29.420 --> 01:35:32.360
+Begin een architectuurbeoordeling bij de bron, niet bij de Azure Service.
+
+01:35:32.600 --> 01:35:38.820
+Vraag wie de eigenaar is van het ding dat de gebeurtenis produceert, want dat antwoord neemt meestal de helft van de verwarring weg voordat iemand een prijzenpagina opent.
+
+01:35:39.000 --> 01:35:42.880
+Is het een veldapparaat dat iemand op de werkvloer installeert, vervangt en onderhoudt?
+
+01:35:42.960 --> 01:35:45.600
+Is het een Edge Gateway die een cel of een lijn vertegenwoordigt?
+
+01:35:45.780 --> 01:35:51.480
+Is het een applicatie die in een fabrieks-DMZ draait of is het een back-end platform dat al onder een Enterprise Service identiteit draait?
+
+01:35:51.480 --> 01:35:54.180
+Die bronnen dragen verschillende verantwoordelijkheden met zich mee.
+
+01:35:54.360 --> 01:36:00.160
+Een veldapparaat of beheerde gateway heeft een aangewezen eigenaar nodig voor zijn identiteit, configuratie en vervangingsproces.
+
+01:36:00.360 --> 01:36:05.300
+Een applicatie-producent heeft een aangewezen eigenaar nodig voor de implementatie, machtigingen en het eventcontract.
+
+01:36:05.480 --> 01:36:08.960
+Een back-end service erft zijn identiteit wellicht al via het cloud-platform.
+
+01:36:09.160 --> 01:36:14.120
+Als je ze allemaal IoT noemt, verliest het ontwerp de grens die aangeeft hoe elke producent verbinding moet maken.
+
+01:36:14.360 --> 01:36:15.560
+Schrijf de bron-typen op.
+
+01:36:15.560 --> 01:36:20.680
+Hou het simpel. Vraag daarna wie elke producent authenticeert en wie deze kan stoppen tijdens een incident.
+
+01:36:21.040 --> 01:36:27.180
+Niet in theorie. Vraag wie die actie uitvoert op een dinsdagochtend terwijl de productie doorloopt en een Edge Gateway gecompromitteerd lijkt.
+
+01:36:27.360 --> 01:36:31.560
+Als het antwoord is dat jullie de gedeelde verbindingsreeks roteren, heb je de bron niet geïsoleerd.
+
+01:36:31.740 --> 01:36:34.720
+Je hebt een bredere uitval geplant en er een beveiligingslabel op geplakt.
+
+01:36:34.880 --> 01:36:40.660
+Als één gateway de toegang moet verliezen zonder de andere negen te beïnvloeden, moet de authenticatieomvang aansluiten bij die operationele behoefte.
+
+01:36:40.840 --> 01:36:44.600
+Deze vraag legt vaak een kloof bloot tussen IT-eigenaarschap en OT-eigenaarschap.
+
+01:36:44.600 --> 01:36:49.100
+Het OT-team weet misschien precies waar de gateway staat, wat hij leest en wie toegang heeft tot de kast.
+
+01:36:49.240 --> 01:36:55.480
+Het cloud-team weet misschien welke service de berichten accepteert, maar niet of het referentiegegeven bij één gateway, één locatie of een hele float hoort.
+
+01:36:55.700 --> 01:36:58.880
+Beide visies zijn onvolledig totdat ze samenkomen in de architectuurbeoordeling.
+
+01:36:59.080 --> 01:37:01.440
+Vraag vervolgens of de cloud moet terugcommuniceren.
+
+01:37:01.720 --> 01:37:03.080
+Dat betekent niet of het kan.
+
+01:37:03.320 --> 01:37:06.540
+Bijna alles kan ergens iets naartoe sturen als er genoeg code omheen zit.
+
+01:37:06.760 --> 01:37:10.460
+Vraag of de oplossing een persistente configuratiestatus, een verzoek voor diagnostiek,
+
+01:37:10.460 --> 01:37:14.900
+een software-uitrolstatus of een gecontroleerde respons van de edge nodig heeft bij herverbinding na een uitval.
+
+01:37:15.040 --> 01:37:20.200
+Als het antwoord ja is, heb je een beheerd communicatiepad nodig met duidelijk gedrag voor verbonden en niet-verbonden apparatuur.
+
+01:37:20.360 --> 01:37:25.620
+Een commando dat alleen werkt terwijl een gateway toevallig online is, lost een veel kleiner probleem op dan de meeste teams verwachten.
+
+01:37:25.820 --> 01:37:30.820
+Een gewenste configuratie die wacht op het apparaat en het gerapporteerde resultaat vastlegt, lost een ander probleem op.
+
+01:37:30.820 --> 01:37:32.180
+Wees precies over de actie.
+
+01:37:32.400 --> 01:37:34.660
+Commando's naar de machine sturen is geen vereiste.
+
+01:37:34.860 --> 01:37:36.400
+Het is meestal een alarmsignaal.
+
+01:37:36.580 --> 01:37:42.520
+Defineer of de cloud een rapport aanvraagt, een gegevensverzamelingsregel wijzigt of een edge-proces vraagt om een lokale diagnose uit te voeren.
+
+01:37:42.680 --> 01:37:48.440
+Hoe meer het verzoek het machinegedrag nadert, hoe meer de lokale autoriteit, veiligheidslogica en goedkeuringspad zichtbaar moeten blijven.
+
+01:37:48.600 --> 01:37:50.280
+Kijk daarna naar de streamconsumers.
+
+01:37:50.460 --> 01:37:52.440
+Hoeveel systemen hebben dezelfde events nodig?
+
+01:37:52.660 --> 01:38:00.300
+Een OEE-proces heeft ze misschien bijna direct nodig, terwijl een analyse-job ze later leest en een kwaliteitsteam de tijdsperiode opnieuw verwerkt na het wijzigen van een regel.
+
+01:38:00.300 --> 01:38:04.400
+Die lezers zouden geen cursor, release-cyclus of herstelplan hoeven te delen.
+
+01:38:04.540 --> 01:38:06.880
+Vraag jezelf af of opnieuw afspelen belangrijk is.
+
+01:38:07.060 --> 01:38:09.460
+Opnieuw afspelen betekent niet alles voor eeuwig bewaren.
+
+01:38:09.560 --> 01:38:17.900
+Het betekent dat een consument bewaarde gebeurtenissen opnieuw kan bekijken na een fout, een codewijziging of een correctie en vervolgens zijn eigen beeld kan opbouwen zonder de werkvloer te vragen het verleden opnieuw te verzenden.
+
+01:38:18.080 --> 01:38:24.580
+Als dat belangrijk is, heeft de stroomretentie, partities, voortgang van consumenten en consumenten die veilig met herhaalde gebeurtenissen ongaan nodig.
+
+01:38:24.760 --> 01:38:26.900
+Een dashboard alleen zal die vraag niet beantwoorden.
+
+01:38:26.900 --> 01:38:30.080
+Het bewijst alleen dat één leespad momenteel een beeld produceert.
+
+01:38:30.260 --> 01:38:34.180
+Vraag ten slotte waar het duurzame record leeft nadat de retentieperiode van de stroom is verstreken.
+
+01:38:34.360 --> 01:38:37.220
+Een stroom geeft consumenten de tijd om te verwerken en te herstellen.
+
+01:38:37.460 --> 01:38:43.840
+Het wordt niet automatisch je productierecord, je historian of de plek waar ingenieurs maanden later een kwaliteitsprobleem onderzoeken.
+
+01:38:44.040 --> 01:38:49.340
+Bepaal welke data in duurzame opslag terechtkomt, inclusief bron tijd, context, schema en eigenaarschap.
+
+01:38:49.460 --> 01:38:52.280
+Bepaal wat alleen een kortstondig operationeel signaal blijft.
+
+01:38:52.280 --> 01:38:57.600
+Als niemand het recordsysteem voor de data kan noemen, eindigt de eventpipeline nog steeds in een tijdelijke buffer met een betere naam.
+
+01:38:57.740 --> 01:38:59.520
+Gebruik deze vragen in deze volgorde.
+
+01:38:59.740 --> 01:39:00.880
+Wie produceert de data?
+
+01:39:01.140 --> 01:39:02.400
+Wie vertrouwt die producent?
+
+01:39:02.600 --> 01:39:04.300
+Moet de cloud een beheerd retourpad hebben?
+
+01:39:04.500 --> 01:39:05.400
+Wie leest de stroom?
+
+01:39:05.600 --> 01:39:06.900
+Is opnieuw afspelen nodig?
+
+01:39:07.140 --> 01:39:08.840
+En waar hoort het duurzame record thuis?
+
+01:39:08.840 --> 01:39:13.200
+Die evaluatie legt de faalmodi bloot die steeds weer opduiken in fabrieksprogramma's.
+
+01:39:13.380 --> 01:39:15.340
+De fouten die steeds blijven terugkeren.
+
+01:39:15.600 --> 01:39:19.960
+Dezelfde fouten blijven opduiken omdat teams beginnen met het woord event en daar stoppen.
+
+01:39:20.100 --> 01:39:25.340
+Een temperatuurmeting, een trailingsmonster, een lijnstopsignaal en een applicatielogboek kunnen allemaal als events binnenkomen,
+
+01:39:25.520 --> 01:39:30.100
+maar die gedeelde vorm betekent niet dat ze hetzelfde verbindingsmodel of dezelfde operationele controles nodig hebben.
+
+01:39:30.260 --> 01:39:33.920
+Kiezen voor eventhubs omdat alle telemetrie op events lijkt, is de eerste fout.
+
+01:39:34.100 --> 01:39:36.320
+Het ziet de payload, maar negeert de producent.
+
+01:39:36.320 --> 01:39:42.980
+Als de bron een field gateway is die zijn eigen goedkeuring, configuratie, vervangingspad en incidentresponseproces nodig heeft,
+
+01:39:43.160 --> 01:39:46.040
+laat een high-volume endpoint alleen het moeilijke deel buiten het ontwerp.
+
+01:39:46.120 --> 01:39:48.540
+Dat betekent niet dat eventhubs een slechte keuze is.
+
+01:39:48.740 --> 01:39:53.840
+Het betekent dat het team moet aantonen waar het apparaatvertrouwen ligt voordat de gateway als zomaar een andere producent wordt behandeld.
+
+01:39:54.000 --> 01:39:58.420
+De tegenovergestelde fout komt voort uit het IoT, noemen van elk met Azure verbonden asset,
+
+01:39:58.560 --> 01:40:00.920
+een cloud integratieservice die een verwerkingstatus post,
+
+01:40:01.060 --> 01:40:05.820
+een edge-platform dat sitelux verstuurt en een beheerde gateway naast de machine kunnen allemaal productiedata aanraken.
+
+01:40:05.820 --> 01:40:12.200
+Toch hebben ze niet allemaal device-twins, cloud-na-device-methoden of een identiteitsrecord gebouwd rondom levenscycluswerk in het veld.
+
+01:40:12.400 --> 01:40:14.320
+Woorden kunnen een slechte grens verbergen.
+
+01:40:14.560 --> 01:40:16.800
+Zodra iemand een bron als IoT bestempelt,
+
+01:40:17.040 --> 01:40:21.560
+kan IoT-habit standaard antwoord worden voordat iemand vraagt of de cloud die bron wel moet beheren.
+
+01:40:21.680 --> 01:40:26.080
+Een bekend service met een beheerde identiteit is geen apparaat, alleen omdat deze een werkorder verwerkt.
+
+01:40:26.220 --> 01:40:30.660
+Een betrouwbaar edge-platform heeft geen apart cloud-apparaatrecord nodig voor elk intern proces dat het uitvoert.
+
+01:40:30.660 --> 01:40:33.840
+Geef de bron de juiste naam en kies daarna het bijpassende verbindingspatroon.
+
+01:40:33.960 --> 01:40:36.760
+Een andere fout begint lager in de PLC-taglijst.
+
+01:40:36.920 --> 01:40:42.020
+Iemand exporteert de beschikbare adresruimte, richt er een connector op en behandelt elke waarde als cloud-data.
+
+01:40:42.220 --> 01:40:48.120
+Dat creëert een stroom zonder contract, zonder duidelijke betekenis en zonder afspraak over wat een waarde buiten het machine-netwerk vertegenwoordigt.
+
+01:40:48.280 --> 01:40:52.160
+Een tagnaam lijkt wellicht logisch voor de besturingstechnicus die de logica jaren geleden heeft gebouwd.
+
+01:40:52.360 --> 01:40:56.940
+Voor de data-engineer, het kwaliteitsteam of iemand die twee locaties vergelijkt, betekent het vaak niets.
+
+01:40:56.940 --> 01:41:03.280
+Erger nog, tagwaarden kunnen van betekenis veranderen na een PLC-update, terwijl de cloud-pijplijn ze zonder klachten blijft accepteren.
+
+01:41:03.420 --> 01:41:06.140
+De data stroomt nog steeds, maar de betekenis gaat verloren.
+
+01:41:06.360 --> 01:41:10.320
+Een edge-data-contract lost dit op door vast te leggen wat de apparatuurgrens verlaat en waarom.
+
+01:41:10.480 --> 01:41:17.760
+Het definieert een stabiele asset-referentie, een leesbare maatstaf, eenheid, bron, tijd, kwaliteitsstatus en de gebeurtenisregel die tot publicatie leiden.
+
+01:41:17.920 --> 01:41:22.360
+Het scheidt ook machine-interna van operationele feiten die andere systemen veilig kunnen verwerken.
+
+01:41:22.540 --> 01:41:25.160
+Je hebt geen enorme bedrijfsstandaard nodig voordat je begint.
+
+01:41:25.160 --> 01:41:31.480
+Je hebt genoeg discipline nodig zodat een productietelling morgen hetzelfde betekent en een data-gebruiker deze kan herleiden naar de goedgekeurde bron.
+
+01:41:31.660 --> 01:41:33.540
+Dan is er nog het probleem met de device twin.
+
+01:41:33.740 --> 01:41:39.120
+Teams zien een JSON-document met gewenste en gerapporteerde eigenschappen en noemen het direct een digitale tweeling.
+
+01:41:39.380 --> 01:41:40.060
+Dat is het niet.
+
+01:41:40.360 --> 01:41:43.700
+Een device twin legt de beheerde status van één apparaatrelatie vast.
+
+01:41:43.900 --> 01:41:47.120
+Het kan je vertellen dat een gateway collector versie 4.2 rapporteert.
+
+01:41:47.280 --> 01:41:51.640
+Het heeft mapping revisie 18 toegepast en rapporteert momenteel een verminderde verbinding met één lokale bron.
+
+01:41:51.760 --> 01:41:54.600
+Dat is nuttige statusinformatie voor het beheren van een float apparaten.
+
+01:41:54.600 --> 01:41:58.320
+Maar een digitale tweeling van een fabriek vereist relaties voorbij één enkel apparaat.
+
+01:41:58.440 --> 01:42:05.160
+Het moet apparatuur, lijnen, materialen, werkorders, processtappen, kwaliteitsregels en fysieke of logische hiërarchieën verbinden.
+
+01:42:05.340 --> 01:42:12.420
+Een graaf gaat verder door die verbindingen doorzoekbaar te maken, zodat je kunt vragen welke assets, orders en kwaliteitsrecords bij een bepaalde conditie horen.
+
+01:42:12.600 --> 01:42:15.820
+Het toevoegen van meer velden aan een device twin creëert dat model niet.
+
+01:42:15.980 --> 01:42:20.260
+Het creëert een grotere device twin, wat een typisch Azure-manier is om datamodellering uit te stellen.
+
+01:42:20.260 --> 01:42:22.940
+De laatste fout is het te vroeg vertrouwen op het dashboard.
+
+01:42:23.140 --> 01:42:27.300
+Een power be-weergave kan live-lijn-statussen, doorvoertrends en alarmen tonen.
+
+01:42:27.420 --> 01:42:36.960
+Dat ziet er overtuigend uit totdat iemand vraagt of een late gebeurtenis de berekening heeft veranderd, of een gateway replay voor dubbele productietellingen zorgde, of waarom twee schermen verschillen over dezelfde dienst.
+
+01:42:37.100 --> 01:42:40.920
+Een dashboard bewijst alleen dat een query gegevens heeft opgeleverd, niets meer.
+
+01:42:40.920 --> 01:42:46.460
+Operationele architectuur bewijst zijn waarden bij uitval, vervanging, replay, schemawijzigingen en audits.
+
+01:42:46.620 --> 01:42:48.100
+Kun je een getal herleiden naar de bron?
+
+01:42:48.240 --> 01:42:50.720
+Kun je uitleggen wat er gebeurt wanneer een locatie opnieuw verbinding maakt?
+
+01:42:50.860 --> 01:42:53.940
+Kun je identificeren welke versie van een dataregel een bedrijfsfeit heeft geproduceerd?
+
+01:42:54.120 --> 01:42:56.200
+Die antwoorden zijn belangrijker dan een groene grafiek.
+
+01:42:56.340 --> 01:42:58.540
+Hou dus één operationele regel in gedachte.
+
+01:42:58.780 --> 01:43:06.900
+IoT Hub hoort daar waar je de producent als beheertapparaat moet aansturen, terwijl Event Hubs hoort waar je de data als een gedeelde, grootschalige stroom moet verwerken.
+
+01:43:06.900 --> 01:43:13.380
+De architectuurregel is om het onderscheid simpel genoeg te houden zodat het een echte architectuurbeoordeling overleeft.
+
+01:43:13.540 --> 01:43:16.400
+IoT Hub beheert de relatie met een apparaat of gateway.
+
+01:43:16.720 --> 01:43:26.400
+Dat betekent vertrouwen bij verbinding, levenscyclusbeheer bij vervanging en buitengebruikstelling, configuratie die het apparaat kan afstemmen en een twerichtingspad wanneer de cloud iets moet aanvragen bij dat beheerde eindpunt.
+
+01:43:26.580 --> 01:43:30.340
+Event Hubs beheert de stroom nadat de producent de vertrouwensgrens is overschreden.
+
+01:43:30.340 --> 01:43:35.740
+Het ontvangt een constante stroomgebeurtenissen en laat afzonderlijke consumenten die stroom op hun eigen voorwaarden verwerken.
+
+01:43:35.740 --> 01:43:43.120
+Het ene team kan een operationeel overzicht bouwen terwijl het andere data opslaat voor later gebruik, zonder dat een van beide teams de gateway verbinding of configuratie beheert.
+
+01:43:43.340 --> 01:43:47.840
+Dat zijn afzonderlijke verantwoordelijkheden, zelfs als ze naast elkaar in hetzelfde Azure-diagram staan.
+
+01:43:48.080 --> 01:43:50.880
+Denk na over het ontwerp in termen van twee eigenaarsvraagstukken.
+
+01:43:51.000 --> 01:43:55.240
+Wie bezit het ding dat de data produceert en wie beheert het gebruik van de data nadat deze is aangekomen?
+
+01:43:55.460 --> 01:44:03.260
+Wanneer een gateway-inschrijving, een softwareversie, een configuratie, revisie en een manier nodig heeft om goedgekeurde verzoeken te ontvangen, biedt IoT Hub die relatie een vaste plek.
+
+01:44:03.260 --> 01:44:07.600
+Zodra die gateway-beheerde telemetrie naar het bredere platform stuurt, verandert de vraag.
+
+01:44:07.800 --> 01:44:14.620
+Nu heb je consumenten nodig die de data onafhankelijk kunnen lezen, herstellen na een fout en de feed verwerken zonder dat apparaatoperaties een gedeelde afhankelijkheid worden.
+
+01:44:14.840 --> 01:44:16.540
+Dat is de taak die Event Hub ze uitvoert.
+
+01:44:16.700 --> 01:44:19.460
+De services komen samen wanneer beide behoeften tegelijkertijd bestaan.
+
+01:44:19.620 --> 01:44:25.380
+Een beheerde gateway kan verbinding maken met IoT Hub omdat de identiteit, status en configuratie ervan belangrijk zijn voor de mensen die de fabriek beheren.
+
+01:44:25.380 --> 01:44:34.540
+De telemetrie kan vervolgens naar een Event Hub pad stromen omdat OEE, conditiebewaking, energieanalyse en duurzame opslag afzonderlijke manieren nodig hebben om dezelfde operationele feiten te verbruiken.
+
+01:44:34.720 --> 01:44:37.580
+Je hoeft niet voor één kant te kiezen en het bestaan van de andere te ontkennen.
+
+01:44:37.820 --> 01:44:40.340
+Deze verdeling voorkomt ook dat verantwoordelijkheden vervagen.
+
+01:44:40.520 --> 01:44:46.060
+Het team dat verantwoordelijk is voor edge-connectiviteit kan de gateway-relatie beheren zonder de helpdesk te worden voor elke dataconsument.
+
+01:44:46.240 --> 01:44:51.340
+Het data-platform-team kan de stroom schalen en beheren zonder bevoegdheid te krijgen om apparaatinstellingen te wijzigen.
+
+01:44:51.340 --> 01:44:56.100
+IT en OT kunnen de punten tussen hun systemen verbinden zonder te doen alsof ze nu elkaars werk overnemen.
+
+01:44:56.320 --> 01:44:58.480
+Die scheiding is van belang wanneer er iets kapot gaat.
+
+01:44:58.680 --> 01:45:03.520
+Als een data-verbruiker achterop raakt, kan het streamteam dit herstellen zonder de gateway-configuratie te wijzigen.
+
+01:45:03.700 --> 01:45:09.760
+Als een gateway-isolatie of een configuratiewijziging vereist, kan het apparaat-team handelen zonder andere analyse-werklasten te verstoren.
+
+01:45:09.920 --> 01:45:15.060
+Een duidelijke grens verandert defecten in beheersbare problemen in plaats van een troubleshooting-sessie in de hele fabriek.
+
+01:45:15.140 --> 01:45:17.440
+Maar Azure services redden geen zwak fundament.
+
+01:45:17.440 --> 01:45:21.880
+Het data-model bepaalt of een event nog iets betekent nadat het het machine-netwerk verlaat.
+
+01:45:21.980 --> 01:45:26.880
+Edge-regels bepalen welke signalen vertrekken, wanneer ze vertrekken en welke context ermee meerijst.
+
+01:45:27.020 --> 01:45:32.000
+OT-veiligheidsgrenzen bepalen wat een cloud-verzoek mag vragen en wat onder lokaal machinebeheer moet blijven.
+
+01:45:32.180 --> 01:45:34.460
+Die beslissingen wegen zwaarder dan de namen van de services.
+
+01:45:34.780 --> 01:45:37.860
+Je kunt een apparaat perfect aansluiten en toch nutteloze data versturen.
+
+01:45:38.060 --> 01:45:41.740
+Je kunt een stream met hoge capaciteit bouwen en toch cijfers produceren die niemand vertrouwt.
+
+01:45:41.740 --> 01:45:47.200
+Je kunt een retourpad naar de edge toevoegen en nog steeds risico's creëren als niemand de lokale controles op machinegedrag definieert.
+
+01:45:47.540 --> 01:45:51.080
+Architectuur die echt schalt, begint voordat het eerste event Azure bereikt.
+
+01:45:51.320 --> 01:45:55.060
+Gebruik dus IoT-hub wanneer je de producent als een beheerd apparaat wilt aansturen.
+
+01:45:55.300 --> 01:45:58.540
+Gebruik event-hubs wanneer je de data als een gedeelde stream wilt verwerken.
+
+01:45:58.800 --> 01:46:02.640
+Breng ze samen wanneer het beheerde apparaat ook brede analysebehoeften voedt...
+
+01:46:02.640 --> 01:46:05.700
+...en hou het datacontract en de veiligheidsgrens constant zichtbaar.
+
+01:46:05.960 --> 01:46:08.480
+Vervolgens moeten we kijken naar de laag boven de stream.
+
+01:46:08.480 --> 01:46:15.460
+Hoe die operationele events een OEE- en productiedatamodel worden dat mensen kunnen gebruiken zonder te discussiëren over wat elk getal betekent.
+
+01:46:15.460 --> 01:46:17.860
+Conclusie, kies de taak, dan pas de service.
+
+01:46:18.260 --> 01:46:22.820
+Apparaatbeheer en streamverwerking zijn aparte taken, zelfs als dezelfde telemetrie door beide gaat.
+
+01:46:23.000 --> 01:46:29.680
+Als je werkt aan OT- en IT-integratie en deze grenzen in je eigen fabriek verkent, laten we dan linken op LinkedIn en ervaringen uitwisselen.
+
+01:46:29.680 --> 01:46:36.960
+Bekijk dan de volgende aflevering waarin ik telemetrie omzet in een OEE- en productiedatamodel, want de aankomst van het event in Azure is pas het begin.

@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Somewhere in your Azure environment, an app is probably holding a password right now. Every database login, API key, and connection string copied into a configuration file is a key left lying around, and millions of them leak every year. Microsoft built a way for an app to prove who it is without storing any credentials at all: the managed identity.</p>\n\n<p>This article explains how Azure managed identities work, how an app gets a token, how Key Vault opens without a password, and which pitfalls catch beginners out.</p>\n\n<h2>Why Secrets in Code Are a Problem</h2>\n\n<p>The typical setup looks like this: your app needs to read from a database, drop a file into a storage account, or call another service, so it has to prove its identity. Someone creates a password, key, or connection string and hands it to the app. That secret usually ends up in a configuration file, an environment variable, or directly in the code. It works, and for a while nobody thinks about it.</p>\n\n<p>But a secret in your code does not stay in your code. It gets committed to version control, and even if you delete it in the next commit, it remains in the history. Git keeps everything. The same secret can end up as a screenshot in a chat, copied into a ticket, or baked into a container image. Security researchers and attackers alike scan public code repositories looking for exactly this.</p>\n\n<p>The scale is hard to ignore. GitGuardian's State of Secrets Sprawl report found that almost 29 million new hardcoded secrets were published on public GitHub in a single year, an increase of roughly 34 percent over the previous year. A study of more than 80 million files found that up to a third of projects were at risk. And this is not just a mistake careless people make: the Capital One breach involved stolen cloud credentials and ended in a settlement of 190 million.</p>\n\n<p>The honest version of the story is that the secret itself is the weak point. Moving it into a vault is better than leaving it in code, but you still have to retrieve, store, and rotate the key. A managed identity removes that burden by giving the app something it never has to hold and can never lose.</p>\n\n<h2>What Is a Managed Identity in Azure?</h2>\n\n<p>A managed identity lets a resource sign in to other services without a password. You enable it for something like a virtual machine or a web app, and Azure creates an identity for it in Microsoft Entra ID, the same directory that holds your user accounts. From that point on, the resource is a real identity in the directory, and you grant it access the same way you would grant access to a person.</p>\n\n<p>Microsoft describes the benefit simply: you don't have to manage credentials, and they aren't even accessible to you. That matters, because a secret you can't see is a secret you can't accidentally paste into a chat.</p>\n\n<p>In practice, the shift is this: instead of the app holding a secret and proving it belongs to it, the app itself becomes the identity. Access is granted to that identity rather than to a shared key anyone could copy. A few facts are worth knowing right away:</p>\n\n<ul>\n<li>Managed identities are free and work with anything that supports Microsoft Entra sign-in.</li>\n<li>Behind the scenes, Azure handles the credentials and rotates them on a schedule, so there is nothing for you to remember or renew.</li>\n<li>The same identity can read a secret, read a database row, or write a file to storage, provided you assign it the right role.</li>\n</ul>\n\n<h3>Managed identity vs. app registration</h3>\n\n<p>These two are often confused. An app registration has two parts in the directory: an application object and a service principal. A managed identity has only the service principal, because there is no app to register. It is simply an identity that Azure created for your resource. Your app has a name in the directory and can request access under that name instead of using a password.</p>\n\n<h2>System-Assigned vs. User-Assigned Managed Identities</h2>\n\n<p>Azure offers two types of managed identity, and they are not interchangeable.</p>\n\n<h3>System-assigned</h3>\n\n<p>A system-assigned identity is created as part of the resource itself. You enable it on a virtual machine or app, and the identity is born with it and dies with it. Delete the resource, and Azure deletes the identity automatically. The catch is that only that one resource can use it, and its name always matches the resource name.</p>\n\n<h3>User-assigned</h3>\n\n<p>A user-assigned identity is created on its own as an independent object in Azure, and you then attach it to one or more resources. It has its own lifecycle: it does not disappear when a resource is deleted, and you remove it yourself when you no longer need it.</p>\n\n<h3>Which one should you choose?</h3>\n\n<p>Microsoft's recommendation is clear: user-assigned identities are more efficient in more situations and are the recommended type for Microsoft services. The reason is lower administrative overhead. Imagine four virtual machines that all need access to two storage accounts. If each machine has its own system-assigned identity, you need eight role assignments, one per machine for each account. If all four share one user-assigned identity, you make only two. You get the same access with a quarter of the effort, and there is less to track when staff change or machines are rebuilt.</p>\n\n<p>User-assigned identities are the obvious choice in several situations:</p>\n\n<ul>\n<li>You create and delete resources quickly, as with short-lived test environments. System-assigned identities can pile up, hit rate limits, and Azure starts rejecting requests.</li>\n<li>Several identical resources need the same permissions.</li>\n<li>The identity must exist before the resource does, so that access can be granted in advance.</li>\n</ul>\n\n<p>System-assigned identities win in two areas. If your logs need to show which specific resource performed an action, a system-assigned identity delivers that, since each resource carries its own. And if permissions should vanish the moment the resource is deleted, system-assigned handles that for you.</p>\n\n<p>You don't have to decide forever. A single resource can carry both a system-assigned identity and one or more user-assigned identities at the same time, which is handy when you want a shared identity for routine tasks and a private one for sensitive work. The practical rule: start with a user-assigned identity unless there is a specific reason the identity should be inseparable from a single resource.</p>\n\n<h2>How Your App Gets a Token</h2>\n\n<p>An identity does nothing until your app uses it, and the way this works has a twist that surprises almost everyone. There are four steps:</p>\n\n<ol>\n<li>Create the identity, either system-assigned or user-assigned.</li>\n<li>For a user-assigned identity, attach it to the resource that needs it, such as a web app or virtual machine.</li>\n<li>Grant the identity access to whatever it needs.</li>\n<li>Have your app use the identity from code. No password appears anywhere in this step.</li>\n</ol>\n\n<p>Your app requests a token from a local endpoint, and the platform answers based on where the code is running. On a virtual machine, that endpoint is the Azure Instance Metadata Service, reachable at a special address that can only be reached from inside the resource. The request must include a metadata header to fend off forged requests. For App Service and Azure Functions, the principle is the same but the address differs: Azure exposes a local token endpoint to the app through environment variables. Either way, the app never sees a password.</p>\n\n<p>The app sends a request naming the service it wants, and Azure replies with a token. This is a bearer token, meaning whoever holds it can use it, and it expires after roughly an hour. Microsoft's own example shows a lifetime of around 3,000 seconds.</p>\n\n<p>Most developers never touch any of this manually. They use a library such as the Azure Identity library or the Microsoft Authentication Library, which handles the request, the token, and the refresh. The developer writes a single line of code that uses the identity, and the plumbing stays hidden.</p>\n\n<p>Behind all of it sits a credential you will never see. Azure manages it as a certificate that expires after 90 days and is renewed after 45. You don't store it, copy it, or rotate it. That is exactly the point.</p>\n\n<h2>Granting Access with Role Assignments</h2>\n\n<p>Getting a token proves who your app is, but it does not determine what the app may do. That is the job of a role assignment, and it is the step beginners skip most often. Think of it in two parts: the token is the app's ID card, and the role assignment is the permission slip.</p>\n\n<p>You take the identity and assign it a role on a specific resource, such as a read role on a storage account or a secrets role on a Key Vault. You also choose the scope, so the role can apply to a single resource, an entire resource group, or a whole subscription. Without the permission slip, the app can show up with a perfect ID and still be turned away at the door.</p>\n\n<p>This is where many people get stuck. They enable the managed identity, run their code, and watch it fail. Nothing is broken: the identity simply has no access yet, so Azure rejects the request.</p>\n\n<p>When you hand out access, pick the smallest role that does the job. If your app only needs to read from a storage account, don't give it write access. And whatever you do, don't make the identity a contributor on an entire subscription, because every extra permission increases the damage if that identity is ever compromised. Security people call this the blast radius, and the goal is to keep it small.</p>\n\n<p>The good news is that this is mostly done with a few clicks. In the Azure portal, you open the target resource, add a role assignment, and select the identity you created, with no code required. The pattern stays consistent: create the identity, assign a role, and only then let your app use it. The token comes first, the permission second.</p>\n\n<h2>Accessing Azure Key Vault Without a Password</h2>\n\n<p>The example that makes it click for most people is Azure Key Vault, where teams store their secrets, keys, and certificates. The usual pattern goes like this: you put your database password in the vault, which is smart, but then your app needs a password to get into the vault. You solved one problem and created a smaller copy of it, a secret that protects your secrets.</p>\n\n<p>A managed identity breaks that loop. Your app requests a token for Key Vault, and because you gave the identity a role on that vault, it can read the secret directly. There is no password, no connection string, and nothing stored in the app settings.</p>\n\n<p>One detail trips people up and is worth repeating: a valid token alone is not enough. Microsoft is explicit that Key Vault rejects your calls, even with a valid token, if the identity has not been granted access to that vault. The token and the role assignment have to match. If you remember nothing else about access, remember that.</p>\n\n<p>Once they match, the app reads its secret and carries on, with no credentials that could leak. A new developer on your team never receives the database password, because it was never stored on a laptop in the first place. That is when the abstract idea becomes tangible.</p>\n\n<h2>Which Azure Services Support Managed Identities?</h2>\n\n<p>You might wonder whether this only works in special setups. It doesn't, because the list of supported services is long. Microsoft's own list includes Azure App Service and Azure Functions, virtual machines and their scale sets, and Azure Kubernetes Service. It also covers Container Apps and Container Instances, Logic Apps, Data Factory, Event Hubs, Service Bus, Azure SQL, and storage accounts, among many others. If you run almost anything in Azure, chances are good it can carry a managed identity.</p>\n\n<p>The rule behind that list is simple: managed identities work with services that accept Microsoft Entra sign-in. As more services adopt it, the list keeps growing, so check the current documentation for whatever you are using.</p>\n\n<p>There is also a bonus beginners tend to miss: the reach extends beyond Microsoft services. Your own application can be the target too, as long as it accepts Microsoft Entra tokens. That means your internal API can trust a managed identity just as it would a user sign-in, without you building a separate password system. It also means you don't have to hand shared passwords to other teams, which is one less secret in your organization.</p>\n\n<h2>Common Pitfalls and Limitations</h2>\n\n<p>Nothing comes without trade-offs, and managed identities have a few rough edges worth knowing before you rely on them.</p>\n\n<h3>The resource is the security boundary</h3>\n\n<p>In Microsoft's words, any code running on a virtual machine can request tokens for any managed identity on that machine. So if someone can run their own code on your resource, they can act as that identity with all its permissions. This is not a bug but the design. It does mean the identity is only as secure as the resource it lives on.</p>\n\n<h3>The escalation path</h3>\n\n<p>If you let someone run code on a resource with a managed identity, you have effectively given them access to everything that identity can reach. Microsoft gives a clear example: a managed identity with read and write access to a storage account is attached to a Logic App. Now anyone who can run code in that Logic App can read and write the storage account, even if they never had direct access to it. Be careful who may execute code.</p>\n\n<h3>Permission changes take time</h3>\n\n<p>Azure caches tokens for about 24 hours. If you change a role assignment, it can take hours before the change actually takes effect, and you cannot force a refresh. A fix may therefore only show up later, which is confusing if you don't know about it, and it sends people hunting for errors that don't exist.</p>\n\n<h3>Tenants, cleanup, and other limits</h3>\n\n<ul>\n<li>Managed identities do not work across tenants or directories, so you cannot use one to reach resources in a foreign tenant. If you move a subscription to a new directory, the identities do not come along. You must recreate them and grant access again.</li>\n<li>Deleting a managed identity does not remove its role assignments. You will see orphaned entries reporting that the identity was not found, and these must be removed manually.</li>\n<li>Deleting an identity also does not instantly invalidate tokens already issued. They remain valid until they expire, usually about an hour, so keep that window in mind.</li>\n<li>Managed identities are not available for apps in Azure Arc, and the older Azure Cloud Services Classic platform does not support them at all.</li>\n</ul>\n\n<p>None of this should put you off. These are details you learn once and build into your deployment, and that is far cheaper than a leaked key.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Replace stored secrets with a managed identity so there is nothing to leak, screenshot, or forget to rotate.</li>\n<li>Choose system-assigned when the identity should be tied to one resource, and user-assigned when you want to share and manage it separately. Start with user-assigned unless you have a specific reason not to.</li>\n<li>Always add a role assignment: the token proves identity, the role grants permission, and without it requests are rejected.</li>\n<li>Pick the smallest role that does the job, and avoid broad roles such as contributor on a whole subscription to keep the blast radius small.</li>\n<li>Remember that anyone who can run code on a resource can act as its managed identity.</li>\n<li>Expect role changes to take hours to apply, and clean up orphaned role assignments by hand after deleting an identity.</li>\n<li>Check the current documentation to confirm your service supports managed identities.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>A managed identity replaces a stored secret with an identity that Azure creates and manages for you. You choose system-assigned when the identity should belong to one resource and user-assigned when you want to share and manage it separately, grant access through a role assignment, and your app then asks a local endpoint for a short-lived token it never stores. The real win is removing the secret rather than hiding it better: nothing can leak, nobody can take a screenshot of it, and nobody can forget to rotate it. So ask yourself: if your app never had to store a password again, what would you stop worrying about first?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Azure Managed Identities in Four Steps",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Create the identity",
+     "text": "Choose system-assigned or user-assigned; Azure creates the identity in Microsoft Entra ID."
+    },
+    {
+     "kopf": "Attach to resource",
+     "text": "Link a user-assigned identity to the web app, virtual machine, or other resource that needs it."
+    },
+    {
+     "kopf": "Assign a role",
+     "text": "Grant the smallest role needed on the target resource; without it, requests are rejected."
+    },
+    {
+     "kopf": "App requests token",
+     "text": "The app asks a local endpoint for a short-lived token, using a library; no password involved."
+    },
+    {
+     "kopf": "Access the service",
+     "text": "With token and matching role, the app reads secrets from Key Vault or other services."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is a managed identity in Azure?",
+    "a": "A managed identity lets an Azure resource, such as a virtual machine or web app, sign in to other services without a password. Azure creates the identity in Microsoft Entra ID, handles and rotates the credentials, and you grant access through role assignments."
+   },
+   {
+    "q": "What is the difference between system-assigned and user-assigned managed identities?",
+    "a": "A system-assigned identity is created with a resource, can only be used by it, and is deleted along with it. A user-assigned identity is a standalone object with its own lifecycle that you can attach to several resources. Microsoft recommends user-assigned in most cases."
+   },
+   {
+    "q": "Why does my managed identity get rejected by Key Vault even though I have a valid token?",
+    "a": "A token only proves who the app is, not what it may do. Key Vault rejects calls from identities that have no role assignment on that vault. You must grant the identity an appropriate role, and permission changes can take hours to apply."
+   },
+   {
+    "q": "How does an app get a token from a managed identity?",
+    "a": "The app requests a token from a local endpoint, such as the Azure Instance Metadata Service on a virtual machine. Azure replies with a bearer token that expires after roughly an hour. Libraries like the Azure Identity library handle this automatically, so no password is ever involved."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "System-Assigned vs. User-Assigned Identities",
+    "typ": "vergleich",
+    "links": {
+     "titel": "System-assigned",
+     "punkte": [
+      "Created with the resource and deleted automatically along with it",
+      "Usable by only that one resource",
+      "Each resource carries its own identity, so logs show who acted",
+      "Permissions vanish the moment the resource is deleted"
+     ]
+    },
+    "rechts": {
+     "titel": "User-assigned",
+     "punkte": [
+      "Created as an independent object with its own lifecycle",
+      "Can be attached to one or more resources",
+      "Fewer role assignments: one shared identity instead of one per machine",
+      "Exists before the resource, so access can be granted in advance"
+     ]
+    }
+   },
+   {
+    "titel": "Managed Identity Key Facts",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "29 million",
+      "text": "new hardcoded secrets were published on public GitHub in a single year"
+     },
+     {
+      "wert": "~1 hour",
+      "text": "is how long a bearer token lasts before it expires"
+     },
+     {
+      "wert": "90 / 45 days",
+      "text": "Azure-managed certificate expires after 90 days and is renewed after 45"
+     },
+     {
+      "wert": "~24 hours",
+      "text": "Azure caches tokens, so role changes can take hours to apply"
+     },
+     {
+      "wert": "Free",
+      "text": "Managed identities cost nothing and work with any Entra sign-in service"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the main difference between system-assigned and user-assigned managed identities?",
+    "opts": [
+     "System-assigned identities cost money, while user-assigned identities are free",
+     "System-assigned identities are tied to one resource's lifecycle; user-assigned exist independently",
+     "User-assigned identities can only be used with virtual machines",
+     "System-assigned identities work across tenants, user-assigned ones do not"
+    ],
+    "a": 1,
+    "why": "A system-assigned identity is created and deleted with its resource, while a user-assigned identity is a standalone object attachable to several resources."
+   },
+   {
+    "q": "Why can an app with a valid token still be rejected by Key Vault?",
+    "opts": [
+     "The token has expired after exactly 24 hours",
+     "Key Vault only accepts tokens requested through the Azure portal",
+     "The identity has not been granted a role assignment on that vault",
+     "The app did not include a password with its request"
+    ],
+    "a": 2,
+    "why": "A token only proves identity. Key Vault also requires the identity to hold a role assignment granting access to that specific vault."
+   },
+   {
+    "q": "Why does Microsoft recommend user-assigned identities in many situations?",
+    "opts": [
+     "They need fewer role assignments when several resources share the same access",
+     "They automatically rotate credentials, which system-assigned identities cannot do",
+     "They give each resource a unique name for audit logs",
+     "They are the only type that works with Microsoft Entra ID"
+    ],
+    "a": 0,
+    "why": "Sharing one user-assigned identity across resources cuts administrative effort, such as four VMs needing two role assignments instead of eight."
+   },
+   {
+    "q": "What security risk arises when someone can run code on a resource with a managed identity?",
+    "opts": [
+     "They can read the identity's stored password from the configuration file",
+     "They can convert the identity into an app registration",
+     "They can move the identity to a different tenant",
+     "They can request tokens and act with all permissions of that identity"
+    ],
+    "a": 3,
+    "why": "Any code running on the resource can request tokens for its managed identities, so it effectively inherits everything that identity can access."
+   }
+  ],
+  "h": "6e9c43d9899d7dce"
+ }
+}

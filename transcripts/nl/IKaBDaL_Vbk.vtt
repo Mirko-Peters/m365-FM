@@ -1,0 +1,691 @@
+WEBVTT
+
+00:00:08.060 --> 00:00:11.660
+Je hebt vandaag twee keer ingelogd zonder ook maar één wachtwoord in te typen.
+
+00:00:11.820 --> 00:00:16.500
+Een lak in vervangt de tientallen accounts waarmee je vroeger moest jong leren en dit gebeurt in bijna elk bedrijf.
+
+00:00:16.620 --> 00:00:20.600
+Je denkt misschien dat Single Sign-On betekent dat elke app je wachtwoord deelt, maar dat is helemaal niet zo.
+
+00:00:20.780 --> 00:00:24.740
+De apps zien je wachtwoord nooit. Ze vertrouwen er gewoon op dat één service voor je in staat.
+
+00:00:24.980 --> 00:00:31.180
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:31.380 --> 00:00:37.780
+Vandaag leggen we Single Sign-On in eenvoudige bewoordingen uit en aan het einde zul je zien hoe het werkt en waar het risico's met zich meebrengt.
+
+00:00:37.920 --> 00:00:42.540
+Waarom één lak in zo magisch aanvoelt? Denk eens terug aan de laatste keer dat je aan een nieuwe baan begon.
+
+00:00:42.800 --> 00:00:45.640
+Binnen de eerste week kreeg je een lijst met tools waar je op moest inloggen.
+
+00:00:45.860 --> 00:00:50.380
+Die lijst bevatte e-mail, chat, de projecttracker, het omkostensysteem en het hourportaal.
+
+00:00:50.560 --> 00:00:55.980
+Elk van deze tools vereist een eigen gebruikersnaam, een eigen wachtwoord en eigen regels over het aantal hoofdletters en symbolen.
+
+00:00:55.980 --> 00:00:59.880
+Dus deed je wat iedereen doet. Je hergebruikte het wachtwoord dat je je nog kon herinneren,
+
+00:00:59.880 --> 00:01:02.600
+of je schreef de wachtwoorden op of je liet de browser ze allemaal opslaan.
+
+00:01:02.720 --> 00:01:09.120
+Toen kwamen de reset-emails, de geblokkeerde accounts en de tien minuten van je ochtend die je besteedde aan het raden welke versie van je wachtwoord bij welke app hoorde.
+
+00:01:09.340 --> 00:01:14.000
+Geen van die keuzes is dom en bij elke keuze is het een kleine gok dat de verkeerde persoon het wachtwoord nooit vindt.
+
+00:01:14.160 --> 00:01:17.840
+Single Sign-On is er om een einde te maken aan die ellende en het idee erachter is simpel.
+
+00:01:18.040 --> 00:01:23.240
+Je logt één keer in met één set inloggegevens en vervolgens kun je elke app die je mag gebruiken openen zonder opnieuw in te loggen.
+
+00:01:23.240 --> 00:01:28.400
+Het hele idee komt neer op één lak in die toegang geeft tot meerdere apps en alles wat hier verder wordt uitgelegd, bouwt daarop voort.
+
+00:01:28.580 --> 00:01:33.620
+Nu denk je misschien dat dit precies hetzelfde klinkt als de wachtwoordmanager die je browser al heeft, maar het werkt anders.
+
+00:01:33.840 --> 00:01:41.040
+Een wachtwoordmanager onthoudt een ander wachtwoord voor elke website en typt het voor je in, maar de apps bewaren nog steeds elk hun eigen wachtwoord en controleren het zelf.
+
+00:01:41.260 --> 00:01:48.400
+Met Single Sign-On stoppen de apps helemaal met het bewaren van wachtwoorden en geven ze die taak over aan één vertrouwde service, die vervolgens bepaalt of jij het echt bent.
+
+00:01:48.400 --> 00:01:56.780
+De app bewaart je geheim nooit en slaat het ook nooit op. Die ene verandering is de reden waarom Single Sign-On nu in bijna elk bedrijf te vinden is en waarom IT-teams er zoveel waarde aan hechten.
+
+00:01:57.020 --> 00:02:02.040
+Minder rondslingerende wachtwoorden betekent minder resets, minder plakbriefjes en minder tijdverlies elke ochtend.
+
+00:02:02.220 --> 00:02:08.320
+Het betekent ook dat wanneer iemand het bedrijf verlaat, een beheerder de toegang op één plek kan blokkeren in plaats van door twintig verschillende tools te moeten zoeken.
+
+00:02:08.520 --> 00:02:13.620
+Voor de persoon aan de andere kant betekent dit minder wachtwoorden om te onthouden en veel minder telefoontjes naar de helpdesk.
+
+00:02:13.620 --> 00:02:18.620
+Het probleem is dat hetzelfde ontwerp dat Single Sign-On zo soepel maakt, het ook gevaarlijk maakt.
+
+00:02:18.860 --> 00:02:23.060
+Dat is het onderdeel waar we naartoe werken en het zal je kijk op het inlogscherm voorgoed veranderen.
+
+00:02:23.200 --> 00:02:30.440
+De twee spelers in elke login, elke Single Sign-On configuratie, hebben twee hoofdpersonen en zodra je hun namen kent, valt alles op zijn plaats.
+
+00:02:30.680 --> 00:02:34.860
+De eerste is de app die je probeert te openen, wat in de branche de service provider wordt genoemd.
+
+00:02:34.960 --> 00:02:37.560
+Je kunt het gewoon zien als de applicatie waar je toegang toe wilt krijgen.
+
+00:02:37.780 --> 00:02:40.620
+Het tweede onderdeel is de centrale inlogservice, de zogenaamde identiteitsprovider.
+
+00:02:41.040 --> 00:02:43.460
+Dit systeem controleert daadwerkelijk wie je bent.
+
+00:02:43.780 --> 00:02:46.380
+Microsoft Entra ID is een van die identiteitsproviders.
+
+00:02:46.540 --> 00:02:50.640
+Als je Microsoft 365 op je werk gebruikt, bevindt je werkaccount zich in Entra.
+
+00:02:50.840 --> 00:02:53.920
+Dit is de nieuwere naam voor wat voorheen Azure Active Directory heette.
+
+00:02:54.140 --> 00:02:59.500
+Andere bedrijven maken gebruik van identiteitsproviders zoals Okta of OneLogin, maar de basisprincipes blijven hetzelfde.
+
+00:02:59.680 --> 00:03:02.300
+Een service is de plek waar de identiteit wordt gecontroleerd.
+
+00:03:02.500 --> 00:03:06.280
+De relatie tussen de twee is essentieel voor de werking en wordt van tevoren vastgelegd.
+
+00:03:06.460 --> 00:03:11.000
+Deze overeenkomst wordt bekrachtigd met bijvoorbeeld een certificaat, waarmee de app een bericht kan vertrouwen.
+
+00:03:11.000 --> 00:03:15.920
+Wanneer de identiteitsprovider bevestigt dat iemand is wie hij of zij beweert te zijn, controleert de app de handtekening.
+
+00:03:16.160 --> 00:03:20.660
+Deze handtekening bewijst dat het bericht daadwerkelijk afkomstig is van de vertrouwde bron en niet van iemand die zich voordoet als die persoon.
+
+00:03:20.840 --> 00:03:22.500
+Het bericht zelf is wat we een token noemen.
+
+00:03:22.720 --> 00:03:25.580
+Een token is een klein pakketje ondertekende informatie over jou.
+
+00:03:25.760 --> 00:03:29.140
+Het bevat meestal basisgegevens zoals je e-mailadres of gebruikersnaam.
+
+00:03:29.300 --> 00:03:31.920
+Het is niet je wachtwoord en het bevat ook geen wachtwoordgegevens.
+
+00:03:32.160 --> 00:03:36.740
+Het werkt meer als een ondertekende verklaring waarin staat wie je bent en in sommige gevallen welke deuren je mag openen.
+
+00:03:36.740 --> 00:03:38.940
+Dat laatste punt wordt vaak verkeerd begrepen.
+
+00:03:39.160 --> 00:03:42.140
+Single sign-on betekent niet dat elke app hetzelfde wachtwoord gebruikt.
+
+00:03:42.300 --> 00:03:43.740
+De app ziet je wachtwoord helemaal niet.
+
+00:03:43.920 --> 00:03:47.900
+Je wachtwoord gaat alleen naar de identiteitsprovider en de app vertrouwt simpelweg op de informatie van de provider.
+
+00:03:48.120 --> 00:03:50.940
+Dat is de truc en het is een veel betere deal voor alle betrokkenen.
+
+00:03:51.040 --> 00:03:55.680
+Een agenda, een chat-app en een salarissysteem zijn allemaal service providers wanneer je ze op deze manier benadert.
+
+00:03:55.880 --> 00:03:57.760
+Wat gebeurt er als je op aanmelden, klikt?
+
+00:03:57.960 --> 00:04:02.980
+Een single sign-on is makkelijker stap voor stap te volgen dan het klinkt, dus het is de moeite waard om hem van begin tot eind te bekijken.
+
+00:04:02.980 --> 00:04:06.440
+Je opent een app die je nog nooit eerder hebt gebruikt en de app heeft geen idee wie je bent.
+
+00:04:06.580 --> 00:04:10.640
+In plaats van om een wachtwoord te vragen, stuurt de app je door naar de identiteitsprovider met één simpele vraag.
+
+00:04:10.820 --> 00:04:13.440
+De provider wil weten of deze persoon is aangemeld en toegang heeft.
+
+00:04:13.640 --> 00:04:15.260
+De provider controleert eerst iets.
+
+00:04:15.440 --> 00:04:18.220
+Hij kijkt of deze persoon recentelijk al heeft bewezen wie hij of zij is.
+
+00:04:18.400 --> 00:04:22.340
+Als het antwoord ja is, wordt het hele inlogscherm overgeslagen en krijg je direct een token.
+
+00:04:22.620 --> 00:04:28.620
+Daarom openen sommige apps direct en kan inloggen bij één Microsoft 365 app ongemerkte deur openen naar andere apps.
+
+00:04:28.620 --> 00:04:33.100
+In de praktijk wordt die controle meestal uitgevoerd op basis van een inlogsessie in je browser.
+
+00:04:33.420 --> 00:04:35.740
+Deze sessie onthoudt je identiteit tussen apps.
+
+00:04:35.960 --> 00:04:39.900
+Als je die sessie wist, zal de volgende app je vragen om je identiteit opnieuw te verifiëren.
+
+00:04:40.080 --> 00:04:42.800
+Als je dat nog niet hebt gedaan, vraagt de provider je dat te doen.
+
+00:04:43.020 --> 00:04:49.340
+Meestal betekent dat je je wachtwoord moet invoeren, maar tegenwoordig is er vaak ook een tweede stap nodig, zoals een code van je telefoon of een goedkeuringsactie.
+
+00:04:49.560 --> 00:04:53.820
+Deze tweede stap heeft een naam die je waarschijnlijk wel kent, Multifactor Authenticatie of MFA.
+
+00:04:54.060 --> 00:04:56.960
+Het betekent simpelweg dat je op meer dan één manier bewijst wie je bent.
+
+00:04:56.960 --> 00:05:02.400
+Zodra de identiteitsprovider tevreden is, ontvang je een ondertekend token en wordt je teruggestuurd naar de app waarmee je bent begonnen.
+
+00:05:02.600 --> 00:05:07.640
+De app leest dat token, controleert de handtekening aan de hand van de eerder ingestelde overeenkomst en geeft je toegang als alles klopt.
+
+00:05:07.820 --> 00:05:10.840
+Je hebt nooit een wachtwoord in de app ingevoerd en de app heeft er ook nooit een opgeslagen.
+
+00:05:11.080 --> 00:05:12.240
+Open nu een tweede app.
+
+00:05:12.400 --> 00:05:17.760
+Hetzelfde schouwspel begint opnieuw, alleen kent de identiteitsaanbieder je deze keer al, dus je slaat het inlogscherm direct over.
+
+00:05:17.960 --> 00:05:21.020
+Open een derde app en precies hetzelfde gebeurt zonder dat je het merkt.
+
+00:05:21.020 --> 00:05:26.900
+Dit is het moment waarop Single Sign-On zijn naam eer aan doet, want je hebt je één keer aangemeld en daarna kon je gewoon verder.
+
+00:05:27.120 --> 00:05:31.780
+Als er iets niet klopt aan die token, weigert de app de toegang en kom je weer terug bij het inlogscherm.
+
+00:05:32.020 --> 00:05:32.760
+Dat is geen bak.
+
+00:05:32.960 --> 00:05:38.880
+Het systeem werkt precies zoals het bedoeld is, want een token die de controle niet doorstaat, is een token die de app niet kan vertrouwen.
+
+00:05:39.020 --> 00:05:43.940
+Een verlopen token gedraagt zich op dezelfde manier en daarom haalt de app een nieuwe op voordat dat gebeurt.
+
+00:05:43.940 --> 00:05:49.500
+Die workflow vormt de kern van het hele systeem en alles rust op één klein object dat enorm veel werk verricht.
+
+00:05:49.680 --> 00:05:54.980
+Alles wat je net hebt gezien is afhankelijk van de token, dus het is de moeite waard om precies te begrijpen wat erin zit.
+
+00:05:55.300 --> 00:05:58.260
+Tokens. De digitale handtekeningen die bewijzen wie je bent.
+
+00:05:58.480 --> 00:06:02.880
+De handtekening is wat een token betrouwbaar maakt en is het detail dat het meeste werk verricht in het hele systeem.
+
+00:06:03.100 --> 00:06:08.120
+Wanneer de app een token ontvangt, controleert deze de handtekening aan de hand van het vertrouwen dat de app deelt met de identiteitsprovider.
+
+00:06:08.120 --> 00:06:13.660
+Als iemand zou proberen een eigen noot te schrijven die zich voordoet als jou, zou de handtekening niet overeenkomen en zou de app deze afwijzen.
+
+00:06:13.660 --> 00:06:15.880
+Dat is een schending van de eerste verdedigingslinie.
+
+00:06:16.100 --> 00:06:21.300
+Wanneer je inlogt met een modern protocol, ontvang je meestal meer dan één token en elk token heeft een andere functie.
+
+00:06:21.480 --> 00:06:24.520
+Het eerste is het ID token dat dient om te bewijzen wie je bent.
+
+00:06:24.820 --> 00:06:28.620
+Microsoft vergelijkt het met een naambatch op een conferentie en dat is een treffende vergelijking.
+
+00:06:28.820 --> 00:06:35.340
+Het bevat basisinformatie over jou, zoals je naam of e-mailadres, en is bedoeld om door de app te worden gelezen, niet om andere services aan te roepen.
+
+00:06:35.500 --> 00:06:39.400
+Het tweede is het toegangstoken dat meer over toestemming dan over identiteit gaat.
+
+00:06:39.400 --> 00:06:44.380
+Het ID token beantwoordt de vraag wie je bent en het toegangstoken beantwoordt de vraag wat de app mag opvragen.
+
+00:06:44.620 --> 00:06:51.920
+Het is het pad dat een app gebruikt wanneer deze uw gegevens van een andere service moet ophalen en het is het onderdeel dat ervoor zorgt dat uw toegang beperkt blijft tot wat u daadwerkelijk hebt goedgekeurd.
+
+00:06:52.120 --> 00:06:56.480
+Die beperking is belangrijk omdat een app alleen de toegang zou moeten krijgen die daadwerkelijk nodig is en niets meer.
+
+00:06:56.660 --> 00:07:01.440
+Het derde onderdeel is de refresh token die ervoor zorgt dat u ingelogd blijft zonder dat u er steeds mee lastigvallen wordt.
+
+00:07:01.640 --> 00:07:04.340
+Access tokens en ID tokens zijn bewust kort geldig.
+
+00:07:04.340 --> 00:07:10.980
+Een ID token is standaard ongeveer een uur geldig en wanneer deze verloopt gebruikt de app de refresh token om op de achtergrond een nieuwe te verkrijgen.
+
+00:07:11.140 --> 00:07:15.620
+Refresh tokens zijn veel langer geldig waardoor u niet elke 60 minuten opnieuw hoeft in te loggen.
+
+00:07:15.780 --> 00:07:19.700
+Er is nog een belangrijk onderscheid dat de moeite waard is om te onthouden omdat mensen hier constant overstruikelen.
+
+00:07:19.900 --> 00:07:24.140
+OAuth 2.0 dat u naast OpenID Connect zult zien staan is geen inlogsysteem.
+
+00:07:24.320 --> 00:07:28.000
+OAuth gaat over toegang wat betekent dat het bepaalt waartoe een app namens uw toegang heeft.
+
+00:07:28.220 --> 00:07:30.900
+OpenID Connect is de laag die de daadwerkelijke aanmelding afhandelt.
+
+00:07:30.900 --> 00:07:35.920
+De vraag, wie bent u? Ze werken samen en het verwarren van de tweelicht en grondslag aan veel slechte documentatie.
+
+00:07:36.120 --> 00:07:37.900
+Dat brengt ons bij het ongemakkelijke punt.
+
+00:07:38.120 --> 00:07:43.520
+Al dit vertrouwen is gebaseerd op tokens, wat betekent dat het meest waardevolle dat een dief kan stelen niet altijd je wachtwoord is.
+
+00:07:43.700 --> 00:07:47.120
+Het is een geldig token, want een geldig token kan zo de deur uitlopen.
+
+00:07:47.660 --> 00:07:49.520
+SAML versus OpenID Connect.
+
+00:07:49.740 --> 00:07:54.360
+Twee systemen kunnen alleen communiceren als ze dezelfde taal spreken en Single Sign-On kent twee belangrijke talen.
+
+00:07:54.520 --> 00:07:58.360
+De oudere taal is SAML, wat staat voor Security Assertion Markup Language.
+
+00:07:58.360 --> 00:08:04.180
+Het is al meer dan tien jaar de standaard voor bedrijfsaanmeldingen en verpakt zijn berichten in een omvangrijk formaat genaamd XML.
+
+00:08:04.720 --> 00:08:11.200
+SAML is goed in het overbrengen van veel details over een gebruiker, precies wat grote bedrijven wilden toen ze hun systemen eromheen bouwden.
+
+00:08:11.400 --> 00:08:15.360
+Die details kunnen de afdeling, de functietitel of de groepen waartoe iemand behoort omvatten...
+
+00:08:15.940 --> 00:08:19.060
+...en sommige apps gebruiken die details om te bepalen wat ze moeten weergeven.
+
+00:08:19.400 --> 00:08:24.640
+OIDC draagt hetzelfde soort informatie over, maar verpakt deze als claims in een token in plaats van XML.
+
+00:08:24.640 --> 00:08:28.540
+De nieuwere taal is OpenID Connect, vaak afgekort tot OIDC.
+
+00:08:28.780 --> 00:08:33.280
+Deze is gebouwd op OAuth 2.0 en gebruikt een compact formaat genaamd JSON in plaats van XML.
+
+00:08:33.700 --> 00:08:38.280
+Daardoor is het lichter en gemakkelijker voor ontwikkelaars om mee te werken en past het bij de manier waarop moderne apps worden gebouwd.
+
+00:08:38.460 --> 00:08:43.280
+Webapps, mobiele apps en single-page apps die aanvoelen als desktop software werken allemaal prima met OIDC.
+
+00:08:43.480 --> 00:08:45.820
+De afweging komt neer op de leeftijd en de geschiktheid.
+
+00:08:46.060 --> 00:08:51.620
+SAML is alomtegenwoordig in oudere bedrijfssoftware en is nog steeds de standaard die veel grote organisaties gebruiken.
+
+00:08:51.620 --> 00:08:56.200
+OIDC is eenvoudiger om mee te bouwen en is veel natuurlijker voor mobiele en moderne app ontwerpen.
+
+00:08:56.340 --> 00:08:59.980
+Om met je voor te stellen, SAML is als een formele brief vol officiële postzegels,
+
+00:09:00.200 --> 00:09:04.220
+terwijl OIDC als een kort SMS bericht is dat gemakkelijker te versturen en te lezen is.
+
+00:09:04.360 --> 00:09:07.220
+Je hoeft dit allemaal niet te onthouden, de korte versie is voldoende.
+
+00:09:07.440 --> 00:09:11.700
+De twee talen bestaan omdat twee verschillende software tijdperken hetzelfde probleem moesten oplossen
+
+00:09:11.700 --> 00:09:15.780
+en weten welke taal jouw bedrijf gebruikt, zegt veel over hoe modern de infrastructuur is.
+
+00:09:15.960 --> 00:09:19.000
+De richtlijnen van Microsoft zelf zijn duidelijk als u de keuze moet maken.
+
+00:09:19.000 --> 00:09:22.560
+Beide protocollen zijn veilig en EntraID ondersteunt ze allebei volledig.
+
+00:09:22.720 --> 00:09:25.800
+Voor groetnieuwe cloudapps is het standaardadvies om voor OpenID Connect te kiezen,
+
+00:09:25.960 --> 00:09:29.780
+omdat dit aansluit bij moderne ontwikkeling en de manier waarop bedrijven tegenwoordig software aanschaffen.
+
+00:09:30.000 --> 00:09:33.300
+SAML wordt vaak gebruikt wanneer een ouder systeem alleen SAML ondersteunt
+
+00:09:33.300 --> 00:09:35.660
+of wanneer een compliance regel of een inkoopcontract dit vereist.
+
+00:09:35.900 --> 00:09:40.840
+Daarom hoor je soms twee engineers discussiëren over SAML versus OIDC alsof een van hen het gewoon mis heeft.
+
+00:09:41.020 --> 00:09:45.520
+In de praktijk hangt het juiste antwoord meestal af van wat de app al ondersteunt en wat de klant nodig heeft.
+
+00:09:45.520 --> 00:09:49.980
+Veel bedrijven gebruiken uiteindelijk beide protocollen tegelijk, wat volkomen normaal is.
+
+00:09:50.180 --> 00:09:53.640
+Niemand hoeft de discussie te verliezen om beide systemen naast elkaar te laten werken.
+
+00:09:53.860 --> 00:09:55.700
+Dat is dus de theorie achter de twee talen.
+
+00:09:55.880 --> 00:09:59.760
+Nu is het tijd om dit terug te koppelen naar het systeem waar de meeste van u zochtens daadwerkelijk op inloggen,
+
+00:09:59.900 --> 00:10:01.080
+want dan houdt het op abstract te zijn.
+
+00:10:01.460 --> 00:10:03.220
+Microsoft Entra SSO in actie
+
+00:10:03.220 --> 00:10:08.360
+Microsoft EntraID is de identiteitsprovider van Microsoft en het is de plek waar uw werk- of schoolaccount zich bevindt.
+
+00:10:08.360 --> 00:10:12.920
+Wanneer WAN Microsoft 365 gebruikt, is Entra het systeem achter het inlogscherm.
+
+00:10:13.100 --> 00:10:18.260
+Het is ook de nieuwere naam voor Azure Active Directory, dus als je die oudere term kent, verwijst het naar hetzelfde idee.
+
+00:10:18.520 --> 00:10:21.120
+Wat Entra zo praktisch maakt, is de applicatiegalerij.
+
+00:10:21.300 --> 00:10:24.280
+In plaats van handmatig een verbinding te maken met elke tool die een bedrijf gebruikt,
+
+00:10:24.440 --> 00:10:27.840
+beheert Microsoft een catalogus met vooraf geconfigureerde verbindingen voor duizenden apps,
+
+00:10:28.020 --> 00:10:29.800
+en IT kan er binnen enkele minuten een toevoegen.
+
+00:10:29.980 --> 00:10:32.960
+Je vindt de galerij onder Enterprise Apps in het Entra-beheercentrum,
+
+00:10:33.120 --> 00:10:35.720
+maar als gewone gebruiker zie je meestal alleen het resultaat van dat werk.
+
+00:10:35.720 --> 00:10:38.920
+Vanuit het perspectief van de gebruiker verschijnt dat resultaat vaak in één portaal
+
+00:10:38.920 --> 00:10:41.780
+waar alle apps in je lijst bij elkaar staan, klaar om met één klik te openen.
+
+00:10:41.880 --> 00:10:45.220
+Vanuit jouw perspectief is de ervaring bijna saai, en dat is precies de bedoeling.
+
+00:10:45.400 --> 00:10:48.400
+Je bedrijf koppelt een app, deze verschijnt in je lijst met beschikbare apps
+
+00:10:48.400 --> 00:10:50.460
+en je opent hem zonder je wachtwoord opnieuw in te voeren.
+
+00:10:50.640 --> 00:10:52.640
+Je merkt misschien niet eens dat Single Sign-On actief is,
+
+00:10:52.740 --> 00:10:54.920
+omdat de goede versie ervan naar de achtergrond verdwijnt.
+
+00:10:55.120 --> 00:10:58.480
+Niet elke app maakt op dezelfde manier verbinding, en het is belangrijk om het verschil te kennen.
+
+00:10:58.660 --> 00:11:01.880
+De meeste moderne cloud-apps maken verbinding via SAML of OpenID Connect,
+
+00:11:01.880 --> 00:11:03.480
+de tweetalen die we zojuist hebben besproken.
+
+00:11:05.720 --> 00:11:09.140
+En een wachtwoord, dus Entra biedt een fallback waarbij deze gegevens veilig worden opgeslagen
+
+00:11:09.140 --> 00:11:10.200
+en u namens u wordt aangemeld.
+
+00:11:10.340 --> 00:11:12.740
+Er is ook een instelling genaamd, gekoppelde aanmelding,
+
+00:11:12.880 --> 00:11:15.140
+maar die is eigenlijk alleen een bladwijzer tijdens een migratie
+
+00:11:15.140 --> 00:11:16.760
+en is helemaal geen echte Single Sign-On.
+
+00:11:16.920 --> 00:11:19.980
+Entra biedt IT ook een manier om de veiligheid van een app te beoordelen.
+
+00:11:20.180 --> 00:11:22.760
+Elke app in de galerij krijgt een risicoscore van 1 tot 10,
+
+00:11:22.940 --> 00:11:25.220
+waarbij 1 het meest risicovol is en 10 het veiligst,
+
+00:11:25.340 --> 00:11:27.520
+en die score is gebaseerd op meer dan 90 factoren.
+
+00:11:27.760 --> 00:11:30.440
+Deze factoren variëren van hoe de app omgaat met encryptie
+
+00:11:30.440 --> 00:11:32.800
+tot of deze multifactor authenticatie ondersteunt.
+
+00:11:32.800 --> 00:11:35.960
+De score is geen garantie, maar het geeft een beheerder iets concreets
+
+00:11:35.960 --> 00:11:38.020
+om naar te kijken in plaats van een onderbuikgevoel.
+
+00:11:38.160 --> 00:11:39.920
+Elk voordeel dat we zojuist hebben beschreven,
+
+00:11:40.120 --> 00:11:41.220
+komt voort uit dezelfde bron,
+
+00:11:41.420 --> 00:11:44.120
+en diezelfde bron is tevens de grootste zwakte in het hele ontwerp.
+
+00:11:44.260 --> 00:11:46.520
+Daar gaan we nu naartoe, de eerlijke risico's.
+
+00:11:46.680 --> 00:11:48.260
+Alles wat Single Sign-On zo handig maakt,
+
+00:11:48.380 --> 00:11:50.900
+komt voort uit het feit dat alle toegang via 1 lag in verloopt,
+
+00:11:51.060 --> 00:11:52.720
+en dat is precies wat het risico volmaakt.
+
+00:11:53.440 --> 00:11:55.180
+Beveiligingsdeskundigen noemen dit een single point of failure,
+
+00:11:55.380 --> 00:11:57.240
+wat een simpele omschrijving is van een reëel probleem.
+
+00:11:57.240 --> 00:11:58.980
+Als de identiteitsprovider uitvalt,
+
+00:11:58.980 --> 00:12:01.800
+kunnen gebruikers in één klap de toegang tot alle gekoppelde apps verliezen.
+
+00:12:02.000 --> 00:12:04.560
+Bij een inbreuk kan een indringer zich door verschillende systemen bewegen
+
+00:12:04.560 --> 00:12:06.200
+in plaats van vast te zitten bij één ingang.
+
+00:12:06.320 --> 00:12:07.960
+De grootste bedreiging is tokeniefstal,
+
+00:12:08.160 --> 00:12:10.320
+en het is belangrijk om te begrijpen waarom dit van belang is.
+
+00:12:10.500 --> 00:12:13.500
+Een gestolen token geeft een indringer toegang zonder wachtwoord.
+
+00:12:13.780 --> 00:12:16.380
+Aanvallers weten dit, dus in plaats van wachtwoorden te raden,
+
+00:12:16.440 --> 00:12:18.880
+richten ze zich op de token zelf via phishingpagina's,
+
+00:12:19.100 --> 00:12:21.440
+kwaadaardige browser-extensies of malware op een computer.
+
+00:12:21.440 --> 00:12:23.760
+In sommige gevallen kan een dief met een gestolen token
+
+00:12:23.760 --> 00:12:25.940
+de multifactor-authenticatie volledig omzeilen,
+
+00:12:25.940 --> 00:12:28.560
+omdat de app een ondertekende notitie ziet en deze vertrouwt.
+
+00:12:28.660 --> 00:12:29.940
+Er is ook een subtieler risico,
+
+00:12:30.140 --> 00:12:32.780
+dat meer te maken heeft met de configuratie dan met de technologie zelf.
+
+00:12:32.960 --> 00:12:35.620
+Een verkeerd geconfigureerde verbinding kan een kwetsbaarheid creëren
+
+00:12:35.620 --> 00:12:37.320
+waar gemakkelijk misbruik van kan worden gemaakt,
+
+00:12:37.520 --> 00:12:40.220
+en een app die iemand zonder toestemming van de IT-afdeling heeft ingelogd,
+
+00:12:40.300 --> 00:12:41.700
+valt buiten alle strenge controles.
+
+00:12:41.980 --> 00:12:43.880
+Beide problemen komen voort uit dezelfde bron,
+
+00:12:44.000 --> 00:12:46.480
+de kloof tussen hoe een systeem geconfigureerd zou moeten zijn
+
+00:12:46.480 --> 00:12:47.920
+en hoe het in de praktijk functioneert.
+
+00:12:47.920 --> 00:12:50.520
+Dit betekent niet dat single sign-on een slecht idee is.
+
+00:12:50.680 --> 00:12:53.460
+Het betekent dat hetzelfde ontwerp zowel gebruiksgemak als kwetsbaarheid biedt,
+
+00:12:53.460 --> 00:12:55.740
+en dat je het ene niet kunt accepteren zonder het andere te beheren.
+
+00:12:55.840 --> 00:12:58.340
+De oplossingen zijn bekend en komen grotendeels neer op één idee,
+
+00:12:58.520 --> 00:13:00.060
+maak de toegangspoort moeilijker te omzeilen,
+
+00:13:00.280 --> 00:13:01.760
+verrijs multifactor authenticatie
+
+00:13:01.760 --> 00:13:03.080
+en kies waar mogelijk voor de sterkste,
+
+00:13:03.240 --> 00:13:04.760
+fraudebestendige authenticatie methode.
+
+00:13:04.940 --> 00:13:07.520
+Hou de inloglogboeken in de gaten voor verdachte activiteiten,
+
+00:13:07.740 --> 00:13:10.320
+beperk de toegang van elke gebruiker tot wat hun functie vereist
+
+00:13:10.320 --> 00:13:12.120
+en blokkeer de toegang zodra iemand vertrekt.
+
+00:13:12.360 --> 00:13:13.960
+Veel bedrijven voegen ook regels toe
+
+00:13:13.960 --> 00:13:15.720
+die alleen inloggen vanaf een beheerd apparaat
+
+00:13:15.720 --> 00:13:17.180
+of een vertrouwde locatie toestaan,
+
+00:13:17.300 --> 00:13:19.200
+waardoor de mogelijkheden voor een dief worden beperkt.
+
+00:13:19.200 --> 00:13:22.300
+Uiteindelijk komt het erop neer dat de kracht van de single sign-on
+
+00:13:22.300 --> 00:13:24.780
+van een bedrijf afhangt van de zwakst geconfigureerde app.
+
+00:13:24.880 --> 00:13:27.480
+Een slordige verbinding kan al het zorgvuldige werk tenie doen
+
+00:13:27.480 --> 00:13:30.540
+en dat is de prijs die je betaalt als je alles met één sleutel opent
+
+00:13:30.540 --> 00:13:32.260
+en uiteindelijk met één vraag eindigt.
+
+00:13:32.480 --> 00:13:34.200
+Single sign-on is een vertrouwensrelatie
+
+00:13:34.200 --> 00:13:37.520
+waarbij één identiteitsaanbieder garant staat voor jouw toegang tot talloze apps.
+
+00:13:37.820 --> 00:13:39.500
+Juist datgene wat het zo soepel maakt,
+
+00:13:39.600 --> 00:13:42.140
+één sleutel voor alles maakt het de moeite waard om te beschermen.
+
+00:13:42.140 --> 00:13:45.380
+Het gemak en de kwetsbaarheid zijn twee kanten van dezelfde medaille.
+
+00:13:45.540 --> 00:13:47.560
+Dus hier is de vraag waarmee ik je wil achterlaten
+
+00:13:47.560 --> 00:13:50.520
+als één lakje nu toegang geeft tot alles wat je op je werk gebruikt.
+
+00:13:50.680 --> 00:13:52.740
+Hoeveel weet je dan eigenlijk over wat er achter schuil gaat?

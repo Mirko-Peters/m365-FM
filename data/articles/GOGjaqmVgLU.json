@@ -1,0 +1,153 @@
+{
+ "en": {
+  "html": "<p>Every time you open your inbox, join a video call or place an online order, your request lands on one machine out of many, and you never see which one. The mechanism behind this is called load balancing, and it is the reason a service doesn't collapse when half a company logs in at 9 a.m. It sounds like deep network engineering, but the underlying idea is simple.</p>\n<p>This article explains how load balancing works, which rules decide where traffic goes, how health checks keep failures small, which load balancing services Azure offers and where Microsoft 365 uses the same principles. It also covers the limits that many explanations skip.</p>\n\n<h2>Why the Cloud Is Not One Big Computer</h2>\n<p>Many people picture the cloud as a single enormous computer sitting in a cold room somewhere, quietly holding everything together. That picture is wrong, and correcting it makes the whole topic easier to understand. In reality there are thousands of ordinary machines, each doing a small part of the work, and something has to decide who does what.</p>\n<p>Think of a shop with a single checkout. As soon as three people show up at once, a queue forms, and by the time the tenth customer arrives, the whole store is stuck. Open twelve checkouts and the same crowd flows through without anyone waiting long. Computers face exactly the same problem, and load balancing is the set of twelve checkouts.</p>\n<p>This matters as soon as more than a few people use the same app at the same time. A single machine starts to choke under the load and everyone feels it. Load balancing has been the answer to this problem for decades. Every video you stream, every order you place and every message you send is handed to one machine out of many, in a fraction of a second, thousands of times a day.</p>\n\n<h2>What a Load Balancer Actually Does</h2>\n<p>A load balancer is a traffic director standing in front of a group of computers called servers. Every request arrives at the load balancer first, and the load balancer forwards it to one server in the group. From the outside, it looks like a single address and a single front door. Users never know, or care, which machine did the work.</p>\n<p>A restaurant host is a good comparison. You don't walk in and pick a table yourself. The host sees what is free and assigns you a seat, so no single waiter has to serve the entire room alone.</p>\n<p>Here is the path from start to finish:</p>\n<ol>\n<li>You tap a link and your device sends a request to the load balancer.</li>\n<li>The load balancer picks a working server.</li>\n<li>That server sends the response back to you.</li>\n</ol>\n<p>The whole decision takes a fraction of a second and then happens again for the next request, and the one after that.</p>\n<p>This gives you two benefits. The first is speed, because work is spread out instead of piling up on one machine. The second is resilience: if a server is overloaded or has failed, traffic simply goes elsewhere. It is also why a website can be updated without going offline. You take one server out, update it and put it back, while the others keep serving users. Nobody on the outside notices.</p>\n<p>The word \"load\" simply means work. Balancing the load means making sure no single machine carries more than its fair share. And because the load balancer is the only thing the outside world talks to, the pool behind it stays invisible. Machines can be added or removed without anyone outside noticing.</p>\n\n<h2>Load Balancing Algorithms: How Traffic Gets Distributed</h2>\n<p>When a request arrives, the load balancer needs a rule to choose a server. That rule is called an algorithm, which sounds intimidating but just means a set of steps for making a decision. A recipe is an algorithm, and so is the way your phone picks a route around a traffic jam.</p>\n<h3>Round Robin</h3>\n<p>The simplest rule is Round Robin. The load balancer lets the servers take turns: the first request goes to server 1, the second to server 2, the third to server 3, and then it starts over. It is like dealing cards around a table, and it works well when all servers are roughly equal.</p>\n<h3>Least Connections</h3>\n<p>With Least Connections, the load balancer sends each new request to the server with the fewest active connections. It is the same instinct you use in a supermarket when you choose the shortest line rather than the nearest one.</p>\n<h3>Weighted Variants</h3>\n<p>Some setups use weighted versions of these rules. If a server has more memory or a faster processor, it receives a larger share of the traffic, much like a bigger checkout that handles more shopping per hour.</p>\n<h3>Shortest Response Time</h3>\n<p>Another rule worth mentioning is shortest response time. Instead of counting connections, the load balancer watches how quickly each server answers and sends the next request to the fastest one. It is like the friend who always knows which checkout line is actually moving, rather than just picking the shortest.</p>\n<h3>Static vs. Dynamic Rules</h3>\n<p>These rules fall into two groups, and the difference matters. One group follows a fixed plan without checking how busy the servers really are. It is easy to set up but can cause trouble when the load is uneven. The other group monitors current load and server status and adapts dynamically. That works better in practice but requires more fine-tuning.</p>\n<p>Consider a small business website on three identical servers. Round Robin is perfectly adequate there, and anything fancier would be unnecessary effort. Now consider a video app where one request finishes in a split second while the next takes ten seconds. Least Connections prevents one server from being stuck with all the slow requests while another sits idle.</p>\n\n<h2>Health Checks and Failover Explained</h2>\n<p>All of this only works if the load balancer knows which servers are actually running. A selection rule is useless if some servers are broken, so the load balancer runs health checks. A health check is a small, regular test sent to each server, like knocking on a door to ask whether anyone is home. If the server responds as expected, it stays in rotation. If it doesn't, the load balancer stops sending it new traffic.</p>\n<p>Redirecting traffic from a failed server to a healthy one is called failover. This is the part of load balancing that stops a small defect from turning into a major outage, because a single server should never take down the whole app. Picture a store with four checkouts: a cashier leaves, the register closes and a sign tells people not to queue there. Customers spread across the open registers, and from their point of view nothing changed.</p>\n<p>There is a real trade-off hidden in the details. If the load balancer checks too rarely, a sick server keeps receiving traffic for a while before anyone notices. If it checks too aggressively, a server that is only slightly slow gets pulled from rotation, which can make things worse rather than better.</p>\n<p>Azure shows how this works in practice. The load balancer probes each backend at a fixed interval, five seconds by default in the portal, and requires a certain number of consecutive failures before it marks a server as down. When that happens, new connections go elsewhere while existing ones often continue, so users aren't interrupted mid-task.</p>\n<p>There is a clear limit here, though. A health check only knows what you tell it to check. If it probes the wrong port or only does a superficial test, a server can be sick and still look healthy, so it keeps receiving traffic it cannot handle. The better your health check reflects the real user experience, the better the whole system behaves. Get that one detail right and many other problems disappear on their own.</p>\n\n<h2>Layer 4 vs. Layer 7 Load Balancing</h2>\n<p>Not every load balancer works the same way. The difference lies in how much of your request it inspects. Some only look at the envelope, while others open it and read the letter inside.</p>\n<h3>Layer 4: Fast and Simple</h3>\n<p>The first type works at what is called Layer 4. It looks only at the address and port, like a mail sorting machine reading the postal code, and forwards the request without caring about its content. It is fast, simple and perfectly sufficient for many jobs.</p>\n<h3>Layer 7: Content-Aware</h3>\n<p>The second type works at Layer 7 and actually reads the request. It can tell whether a request is fetching an image or completing a purchase and can send each to a different group of servers. That way a single web address can quietly route visitors to the right place depending on what they want. A request for images goes to the image servers, a request for the checkout goes to the payment servers, all under the same web address. Nobody typing the address suspects that two different teams just handled their request.</p>\n<p>Layer 7 also enables a few things that matter in practice. It manages security certificates centrally instead of on every server, and it can inspect requests and block malicious ones before they reach the app.</p>\n<h3>The Trade-off</h3>\n<p>Layer 4 is the fast, inexpensive baseline option. Layer 7 is smarter but requires slightly more effort for each request. Neither wins every time; the choice depends on how much the balancer needs to understand about what is being requested. Many real systems use both: a Layer 7 load balancer makes the intelligent routing decisions at the front, while a Layer 4 balancer distributes traffic across the machines behind it. Each does the job it handles best.</p>\n\n<h2>Azure Load Balancing Services Compared</h2>\n<p>Azure doesn't offer a single load balancer but a whole family, each built for a different job. Choosing the right one comes down to two simple questions: is it web traffic, and does your application run in one region or worldwide?</p>\n<h3>Azure Load Balancer</h3>\n<p>This is the fast baseline member of the family and works at Layer 4. It distributes network traffic across virtual machines and is designed for huge volumes of data with minimal delay. It also spans availability zones, physically separate locations within a region, so the failure of one zone doesn't bring down the whole system.</p>\n<h3>Application Gateway</h3>\n<p>Application Gateway is the intelligent one. It works at Layer 7, so it can read your URLs, route by path, manage certificates and add a web application firewall. Choose it when your application runs in one region but you want an individual decision for each incoming request.</p>\n<h3>Azure Front Door</h3>\n<p>Azure Front Door is the global option. It directs every user to the nearest healthy entry point into Microsoft's network, handles security at the edge and caches content so repeat visits load quickly. According to Microsoft, the service runs across more than 118 edge locations in around 100 metropolitan areas worldwide.</p>\n<h3>Azure Traffic Manager</h3>\n<p>Traffic Manager works differently from all the others. It doesn't carry your traffic at all. It only answers the question of where your app lives by handing your device the address of a healthy location. Your device then connects directly to that server, and Traffic Manager never sees the traffic. This distinction matters: it keeps things fast, but it also means failover depends on how quickly devices refresh their stored addresses.</p>\n<h3>Combining the Services</h3>\n<p>However different they sound, all four answer the same basic question: which healthy machine should receive the next request? Each checks that a target is still operational before forwarding anything. In practice they are often combined. Imagine a company running a website for customers worldwide. Front Door brings each visitor to the nearest region, Application Gateway routes them by URL within that region, and the load balancer spreads the work across the virtual machines behind it. Three tools, three jobs, one smooth experience for the user.</p>\n\n<h2>How Microsoft 365 Uses Load Balancing</h2>\n<p>You will probably never configure a load balancer in your life, yet you already depend on thousands of them. Every time you open Outlook, join a Teams call or access a file in SharePoint, you use exactly this machinery, completely unnoticed.</p>\n<p>Microsoft 365 runs its services in an active-active design, meaning multiple copies of a service run at the same time in data centers around the world. When you connect, traffic comes in through the Microsoft Front Door service and is routed around any failures to the best-performing copy. You don't choose a data center and you don't know which one answered. Microsoft's systems make that decision thousands of times per second on your behalf, and you only notice when something stops working. Nobody is assigned a fixed server of their own. Every request is placed anew, each time, by systems designed to keep running even if an entire data center goes down.</p>\n<p>There is a second layer of safety when updates are released. Microsoft rolls out changes in rings: first to a small internal group, then to all 140,000 Microsoft employees, then to early adopters and finally to everyone. If something breaks, it breaks first for a small group, where it can be caught before it ever reaches your inbox.</p>\n<p>The individual components are also deliberately separated from one another. A problem with Exchange doesn't knock out the core functions of Teams, and a search problem in SharePoint doesn't stop you from uploading a file. This separation means one broken part cannot drag the rest of the service down with it. It works like a hotel that never runs out of rooms: you ask for one, you get one, and you never learn which floor the other guests ended up on.</p>\n\n<h2>Limits and Common Pitfalls of Load Balancing</h2>\n<p>Load balancing is not a magic fix for everything. It solves one problem very well, and it pays to know where its limits lie so you don't expect more than it can deliver.</p>\n<ul>\n<li><strong>The balancer itself can be a single point of failure.</strong> If you run only one and it goes down, everything behind it becomes unreachable, no matter how healthy the servers are. Real setups use pairs of load balancers or managed services built for redundancy, which is one reason cloud providers take this worry off your hands.</li>\n<li><strong>More servers don't automatically mean more speed.</strong> If your app's data is poorly distributed or the database is the bottleneck, adding machines just spreads the problem around. You can have 20 servers and still be slow because the queue isn't at the front door.</li>\n<li><strong>Health checks are only as smart as what you tell them to check.</strong> If you check the wrong thing, a broken server keeps its place in line. That is more a configuration mistake than a conceptual flaw, but a common one.</li>\n<li><strong>Timing matters with DNS-based balancing.</strong> DNS is the address book that translates a website name into a location, and your device remembers the answer for a while through caching. That memory can make redirection take longer during a failure than with a proxy sitting directly in front of your app.</li>\n</ul>\n<p>The beginner mistake to avoid above all is assuming a load balancer automatically makes you highly available. It is an important piece of the puzzle, not the whole guarantee. The rest is your app, your data and how you set everything up.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Load balancing spreads work across multiple computers so that no single one breaks down.</li>\n<li>A load balancer acts as the traffic director: it picks a server, checks its status and reroutes traffic when problems occur.</li>\n<li>Round Robin suits similar servers; Least Connections helps when requests vary a lot in duration.</li>\n<li>Health checks are only useful if they reflect the real user experience, so check the right port and test meaningfully.</li>\n<li>Layer 4 is fast and simple; Layer 7 reads the request and can route by content. Many systems use both.</li>\n<li>In Azure, pick the service by asking whether it is web traffic and whether your app runs in one region or globally: Azure Load Balancer, Application Gateway, Azure Front Door or Traffic Manager.</li>\n<li>Don't assume a load balancer alone gives you high availability; app design, data and configuration matter just as much.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Load balancing is a simple idea with a big effect: distribute the work so that no single machine collapses, check that every machine is healthy and send traffic only where it can be handled. Azure offers a small family of tools for this, from the fast Layer 4 Azure Load Balancer to the global Azure Front Door, and Microsoft 365 already relies on the same principles every time you open your mailbox or join a call. Understand the rules, the health checks and the limits, and the topic loses its intimidating edge. And it's worth asking yourself: which tool that you use every day relies on load balancing without you ever having noticed?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "How Load Balancing Works",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Request arrives",
+     "text": "Every request hits the load balancer first, which acts as the single front door."
+    },
+    {
+     "kopf": "Pick a server",
+     "text": "An algorithm like Round Robin or Least Connections chooses the target server."
+    },
+    {
+     "kopf": "Check health",
+     "text": "Regular health checks confirm each server responds as expected before it gets traffic."
+    },
+    {
+     "kopf": "Fail over",
+     "text": "Unhealthy servers are skipped and traffic is redirected to healthy ones."
+    },
+    {
+     "kopf": "Choose Azure service",
+     "text": "Load Balancer, Application Gateway, Front Door or Traffic Manager, depending on traffic type and region."
+    },
+    {
+     "kopf": "Know the limits",
+     "text": "A load balancer alone does not guarantee high availability; app and configuration matter too."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is load balancing and why does it matter?",
+    "a": "Load balancing spreads incoming requests across many servers so no single machine is overloaded. A load balancer acts as one front door and forwards each request to a working server. This keeps services fast and resilient when many users connect at once."
+   },
+   {
+    "q": "What is the difference between Layer 4 and Layer 7 load balancing?",
+    "a": "Layer 4 looks only at address and port, making it fast and simple. Layer 7 reads the request itself, so it can route by URL or content, manage certificates centrally and block malicious requests. Layer 7 is smarter but needs slightly more effort per request."
+   },
+   {
+    "q": "What are health checks and failover in load balancing?",
+    "a": "Health checks are small, regular tests the load balancer sends to each server to see whether it responds. If a server fails, the load balancer stops sending it new traffic. Redirecting traffic to healthy servers is called failover and prevents small defects from becoming outages."
+   },
+   {
+    "q": "Which Azure services offer load balancing and how do they differ?",
+    "a": "Azure Load Balancer works at Layer 4 for fast traffic distribution. Application Gateway works at Layer 7 within one region. Azure Front Door routes users globally to the nearest healthy entry point. Traffic Manager only hands out healthy addresses via DNS and never carries traffic."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Layer 4 vs. Layer 7 Load Balancing",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Layer 4",
+     "punkte": [
+      "Looks only at address and port",
+      "Forwards requests without reading their content",
+      "Fast, simple and inexpensive baseline option",
+      "Sufficient for many jobs"
+     ]
+    },
+    "rechts": {
+     "titel": "Layer 7",
+     "punkte": [
+      "Reads the request itself",
+      "Routes images and checkout to different server groups",
+      "Manages security certificates centrally",
+      "Blocks malicious requests before they reach the app",
+      "Smarter but needs slightly more effort per request"
+     ]
+    }
+   },
+   {
+    "titel": "Azure Load Balancing Services at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Layer 4",
+      "text": "Azure Load Balancer: fast baseline, spans availability zones within a region."
+     },
+     {
+      "wert": "Layer 7",
+      "text": "Application Gateway: routes by URL, manages certificates, adds a web application firewall."
+     },
+     {
+      "wert": "118+",
+      "text": "Front Door edge locations worldwide, directing users to the nearest healthy entry point."
+     },
+     {
+      "wert": "DNS only",
+      "text": "Traffic Manager never carries traffic; it just hands out a healthy address."
+     },
+     {
+      "wert": "5 seconds",
+      "text": "Default health probe interval of Azure Load Balancer in the portal."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the main job of a load balancer in front of a group of servers?",
+    "opts": [
+     "It forwards each incoming request to one server in the group",
+     "It stores all user data in a single central database",
+     "It encrypts every file before it reaches the servers",
+     "It replaces failed servers by building new hardware automatically"
+    ],
+    "a": 0,
+    "why": "The load balancer is the single front door that receives every request and passes it to one working server, so users never see which machine answered."
+   },
+   {
+    "q": "Which rule sends each new request to the server with the fewest active connections?",
+    "opts": [
+     "Round Robin",
+     "Least Connections",
+     "Shortest response time",
+     "Weighted distribution"
+    ],
+    "a": 1,
+    "why": "Least Connections works like choosing the shortest supermarket line, which helps when some requests take much longer than others."
+   },
+   {
+    "q": "How does Azure Traffic Manager differ from the other Azure load balancing services?",
+    "opts": [
+     "It only works inside a single availability zone",
+     "It reads URLs and blocks malicious requests at the edge",
+     "It caches content at more than 118 edge locations",
+     "It hands out the address of a healthy location without carrying traffic"
+    ],
+    "a": 3,
+    "why": "Traffic Manager only answers where the app lives; devices then connect directly, so failover depends on how quickly devices refresh stored addresses."
+   },
+   {
+    "q": "What can go wrong if a health check only performs a superficial test?",
+    "opts": [
+     "The load balancer will stop using Layer 7 routing altogether",
+     "A sick server can look healthy and keep receiving traffic",
+     "Healthy servers will be removed from rotation too quickly",
+     "Existing connections will always be cut off mid-task"
+    ],
+    "a": 1,
+    "why": "A health check only knows what it is told to check, so a shallow probe can miss a broken server that still receives requests."
+   }
+  ],
+  "h": "51410a677c0f0aa7"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "en": {
+  "html": "<h2>Microsoft Fabric, OneLake and Direct Lake: How Power BI Gets Its Data Engine</h2>\n\n<p>Power BI has long relied on moving data around: exports, copies, scheduled refreshes that fail at the worst moment. Microsoft Fabric changes that model. With OneLake as a single storage layer and Direct Lake mode on top, Power BI can query data straight from the lake with performance comparable to Import mode.</p>\n\n<p>The result is fewer duplicates, fewer endless exports and less time lost to unstable refresh schedules. This article walks through the building blocks of that setup, from OneLake and the Fabric tenant switch to Dataflows Gen2, pipelines, alerting, semantic models and Direct Lake, and shows how to enable it without putting existing reports at risk.</p>\n\n<h2>OneLake Explained: The \"OneDrive for Your Data\"</h2>\n\n<h3>One shared vault instead of competing silos</h3>\n\n<p>Microsoft describes OneLake as OneDrive for your data. It sounds like marketing, but the mechanics hold up. All Fabric workloads draw on a single cloud-based reservoir, and Power BI, Synapse and Data Factory already live there. Because the lake is built on open formats such as Delta Lake and Parquet, you are not locked into a proprietary vault.</p>\n\n<p>Compare that with the old way of handling data estates. You inherited a lake from a previous project, someone else funded a warehouse, and every department shared exports as if Excel files on SharePoint were the source of truth. Each system came with its own connectors and quirks, and they failed often enough to ruin somebody's weekend. What you ended up with was not a unified data strategy but overlapping silos, where reconciling dashboards cost more energy than using the numbers.</p>\n\n<p>Think of a multiplayer game in which every guild builds its own bank. Some have loose rules and keys for everyone, others triple-lock every chest. You constantly have to remember which guild holds which currency and when the locks reset. Moving loot between them becomes a burden. Departments that each create their own lake end up the same way: they spend their time managing chaos instead of playing the actual game.</p>\n\n<h3>The OneDrive analogy</h3>\n\n<p>With OneDrive you save a file in one logical place and any Microsoft app can open it without manual copying. OneLake applies the same idea to data: store it once, govern it once, and let workloads access it directly instead of creating another copy each time. It is not perfect, but it removes much of the chaos caused by shadow IT teams building incompatible data silos with their own rules.</p>\n\n<h3>The single point of failure concern</h3>\n\n<p>Keeping everything in one place raises a fair question: if the lake goes down, dashboards and reports could be affected immediately. Microsoft tries to offset this risk with built-in resilience tools and governance features. OneLake integrates directly with Microsoft Purview, so lineage, sensitivity labels and permissions are tied to the data from the start. Metadata and compliance tags are added as data is loaded, which lets auditors and administrators trace data flows without bolting on third-party scanners.</p>\n\n<p>Fabric also offers monitoring dashboards, audit logs and control points for administrators. For strict network requirements there are native Azure options such as managed private endpoints or trusted workspace configurations for private access. The right pattern depends on your environment, but you get levers for control rather than an unprotected setup.</p>\n\n<h2>How to Enable Microsoft Fabric Without Breaking Power BI</h2>\n\n<h3>The tenant switch is an extension, not a demolition</h3>\n\n<p>Most administrators hesitate at the switch that enables Fabric in the Power BI tenant, because it looks suspiciously like a self-destruct button. It is closer to building a new wing onto a house than tearing it down. You find the setting in the Power BI admin portal under tenant settings. It is off by default so administrators can plan.</p>\n\n<p>Turning it on does not require rewriting reports or moving datasets. Existing workspaces stay unchanged. The switch simply unlocks additional item types, Lakehouses, pipelines and new features that you can use when you are ready. Think of discovering new skills in a character's skill tree while all the old skills remain intact.</p>\n\n<h3>Roll it out in stages</h3>\n\n<p>Just because the switch breaks nothing does not mean you should rush into production. Microsoft lets you enable Fabric for the whole tenant, but also for specific user groups or even on a per-capacity basis. That is your chance to keep risk low:</p>\n\n<ul>\n<li>Enable Fabric first for a small test group, such as IT or a pilot group, rather than the entire tenant.</li>\n<li>Assign a trial capacity and create a dedicated sandbox workspace for experiments.</li>\n<li>Load one of Microsoft's sample templates, such as the Contoso samples, which provide structured dummy data without exposing real financial or HR data.</li>\n<li>Run it like a stress test: walk through ingestion pipelines, check refresh schedules and watch runtime behavior.</li>\n</ul>\n\n<p>Once Fabric is enabled, new components appear but do not start on their own. Lakehouses show up in menus and pipelines can be created, but nothing is migrated automatically and no classic dataset is touched. At worst, the sandbox fills with half-finished project files. Production dashboards run exactly as they did yesterday.</p>\n\n<h2>Common Mistakes: Capacity Sizing and Skipped Testing</h2>\n\n<p>The real risk does not lie in the switch. It lies in sizing and placing workloads incorrectly. Put a compute-heavy ingestion pipeline on a tiny test instance and even a small query feels like crawling through syrup. Pack everything from three departments into one slot and you will wait for refreshes until next week. These are provisioning mistakes, not Fabric flaws, and Microsoft anticipates them, which is why trial capacities exist. They let you enable Fabric experiences without burdening production compute or storage.</p>\n\n<p>The typical failure pattern is easy to recognize:</p>\n\n<ul>\n<li>Administrators skip the test phase entirely.</li>\n<li>Workloads land directly on undersized production capacities.</li>\n<li>Every team gets squeezed into a single workspace.</li>\n</ul>\n\n<p>Things then slow down or queue endlessly. Users do not see a Fabric configuration problem, only empty dashboards. Staging and testing first avoids all of this. When you eventually move Fabric into production, the transition feels almost boring: reports do not break, users keep their favorite dashboards, and you have simply made new building blocks available in workspaces they already know.</p>\n\n<h2>Dataflows Gen2: Feeding the Lakehouse Reliably</h2>\n\n<p>Lakehouses do not run on air. They need steady input, and that is where Dataflows Gen2 comes in. It is essentially Power Query for Fabric, connected directly to the lake. Instead of dragging files in at will, you get a repeatable, controlled layer that prepares tables and delivers them into a Lakehouse on a schedule rather than on caffeine and copy-paste.</p>\n\n<h3>Replace versus append</h3>\n\n<p>On the surface it looks simple: connect to a source, pick a table, click. But the point is consistency. Every transformation and refresh rule must work the same tomorrow, next quarter and with triple the data volume. One sloppy setup can bring down entire dashboards.</p>\n\n<p>One setting deserves particular attention. Replace means a snapshot; append means historical continuity. If you configure a table like Fact Online Sales with replace, every load wipes the history and leaves only the latest values. Switch it to append and the table grows over time, preserving the traces analysts need for year-over-year comparisons. This choice decides whether your organization remembers its past or only knows what happened this morning.</p>\n\n<h3>What the official tutorial teaches</h3>\n\n<p>The Fabric tutorial uses a Contoso Sales Power Query template to load prepared fact and dimension tables into a Lakehouse, so you see a real star schema rather than a data dump. It shows how to convert date keys into a proper date type, because CFOs do not want to filter by integer codes. Then Fact Online Sales is set to append so every new sales record is captured without erasing the past. Small steps, but they make the pipeline reliable rather than fragile.</p>\n\n<h3>Lakehouse as warehouse-lake hybrid</h3>\n\n<p>A Lakehouse is not a simple storage container. Data flows in prepared, so it behaves like a warehouse in terms of schema and partitioning while keeping the openness of a data lake. The same tables can feed SQL queries, star schemas and dashboards without copies in hidden silos. That balance only holds if the dataflow logic is stable. Wrong types, unconfigured dates or overwritten history break the warehouse side while the lake side drowns everything in noise.</p>\n\n<p>Many new teams stumble because they treat dataflows like desktop imports: files in, done. In Fabric, a dataflow is a promise that the pipeline still runs cleanly in three months, even with 30 times the data. Rely on ad-hoc uploads and the first sign of a broken promise is an empty dashboard on Monday morning.</p>\n\n<h2>Pipeline Automation and Failure Alerts</h2>\n\n<p>Even clean ingestion has a weak spot: pipelines that look perfect at noon can fail silently overnight, with no alarm until someone notices stale numbers. Reliability is no longer just about data but about vigilance. The goal is not to pretend errors do not happen but to make Fabric raise the alarm itself.</p>\n\n<h3>Setting up an email alert</h3>\n\n<p>Pipelines orchestrate the sequence: load a dataflow, transform raw logs, trigger a model refresh, and define what happens when a step fails. Into this flow you can insert an Office 365 Outlook activity that sends an email when the dataflow fails. The mechanics are simple but precision matters:</p>\n\n<ol>\n<li>Chain the dataflow activity first.</li>\n<li>Add a failure path to an email activity.</li>\n<li>Choose a clear subject such as \"Pipeline failure\".</li>\n<li>Fill the body with dynamic details via the expression editor: the pipeline ID, the workspace ID and a UTC timestamp.</li>\n</ol>\n\n<p>That context tells you instantly which run failed and when, so you can focus on troubleshooting instead of searching. It is the core of observability: Fabric supplies the details and you follow the trail.</p>\n\n<h3>Consent and scheduling</h3>\n\n<p>Outlook email activities require proper consent. When you first set this up, Fabric may prompt you to grant permissions. That is not a bug but security work. Many administrators ignore it and later wonder why no alerts arrive. Grant consent right away to avoid a silent failure in which even the safety net stays quiet.</p>\n\n<p>For scheduling, Fabric spares you third-party tools. Set daily or hourly rhythms, let pipelines run autonomously and watch the status outputs. These status logs act as small journals of successes and failures, and over weeks they give you an availability history without extra tooling.</p>\n\n<h3>Beginner pitfalls in alerting</h3>\n\n<ul>\n<li><strong>No clear failure conditions.</strong> Without them, alerts either fire on every small hiccup or stay silent when a step collapses completely.</li>\n<li><strong>Unrelated tasks lumped into one block.</strong> If six activities share one error handler, you know something failed but not what.</li>\n</ul>\n\n<p>The point is clarity: small, focused pipelines deliver meaningful alerts instead of noise.</p>\n\n<h2>Semantic Models: Giving Lakehouse Data Business Meaning</h2>\n\n<p>Raw Lakehouse tables landing in Power BI without shape leave most users staring at cryptic columns. Modeling matters because it turns facts and numbers into a structure people understand without guessing at field names.</p>\n\n<h3>The star schema</h3>\n\n<p>The star schema is not spectacular, but it works. A fact table sits at the center and dimensions are arranged around it like compass points. In the Fabric sales model, FactOnlineSales forms the core, while tables such as Customer, Date and Product anchor the analysis. Pulling a customer name or order date beats explaining what a field like FactOnlineSalesOrderKey means.</p>\n\n<h3>Relationships and filter direction</h3>\n\n<p>In the tutorial, relationships run from the fact table to its dimensions. The key detail is setting cardinality from fact to dimension as many-to-one with a single filter direction. Use both directions only in rare cases where it makes sense, for example when two tables genuinely need to filter each other. This discipline avoids double counting, where totals rise mysteriously or rows vanish because of careless bidirectional filters.</p>\n\n<h3>Measures as a translation layer</h3>\n\n<p>Measures such as total sales amount, a sum over the sales amount column of the fact table, are more than a formula. They translate raw columns into business terms, so a manager who drags the field into a chart gets clear insight without consulting a glossary. That is the semantic layer in action.</p>\n\n<p>Poor modeling destroys trust quickly. A missing relationship, a wrongly set filter or runaway DAX measures mean stakeholders click a slicer and watch the numbers undermine their confidence. Fix the schema, define relationships deliberately and use consistent names that people, not just databases, can understand.</p>\n\n<p>Once the structure exists, Fabric takes the next step seamlessly. You do not need to move the fact table into a separate engine to model it. The Lakehouse itself can host the semantic layer, with relationships and measures sitting right next to the source tables. You can also auto-generate a quick report directly in the workspace, which takes you from raw schema to first visuals without external exports.</p>\n\n<h2>Direct Lake Mode: Import-Level Speed Straight From OneLake</h2>\n\n<p>Direct Lake is the real highlight. Instead of duplicating data into import caches or fighting slow DirectQuery, it delivers comparable performance directly on OneLake. Power BI queries the Lakehouse tables in place at speeds similar to Import mode, with no refresh jobs to juggle and no endless copying into an extra storage cache.</p>\n\n<p>The effect is the instant responsiveness of an in-memory model while still working against the live source. Users do not wait for nightly reloads just to see yesterday's numbers. They filter by date, product or customer and the query runs fast while pulling from the lake. For large datasets this removes the constant conflict between freshness and performance: you get timely data without straining refresh cycles or inflating storage needs.</p>\n\n<p>When everything fits together, semantic models and Direct Lake form an efficient combination. The model provides structure and meaning, and the mode delivers the speed.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Treat OneLake as one governed vault: store data once, govern it once, and let workloads read it directly instead of copying it.</li>\n<li>Use Purview integration, monitoring dashboards, audit logs and private access options to address the single-point-of-failure concern.</li>\n<li>Enable the Fabric tenant switch in the Power BI admin portal; it breaks no existing reports, but roll it out first to a pilot group or a trial capacity.</li>\n<li>Test in a sandbox workspace with Microsoft's Contoso sample templates before touching production.</li>\n<li>Size capacities carefully and avoid cramming every team into one workspace.</li>\n<li>In Dataflows Gen2, choose append over replace for fact tables when history matters, and set proper date types.</li>\n<li>Add an Outlook email activity on failure paths with pipeline ID, workspace ID and UTC timestamp, and grant consent right away.</li>\n<li>Keep pipelines small and focused, with clear failure conditions.</li>\n<li>Model a star schema with many-to-one relationships and single filter direction, and define measures that speak business language.</li>\n<li>Use Direct Lake to query Lakehouse tables with Import-like speed without refresh juggling.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>Microsoft Fabric, OneLake and Direct Lake replace a patchwork of exports, silos and fragile refresh schedules with a single governed data foundation that Power BI can query directly. The switch that enables it is far less dangerous than it looks; the real work lies in careful staging, correct capacity sizing, reliable dataflows, alerting that tells you what failed and when, and a clean semantic model. Get those pieces right and you gain fresh, fast dashboards that users can trust.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "From OneLake to Direct Lake: The Fabric Path",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Enable Fabric safely",
+     "text": "Turn on the tenant switch for a pilot group, using a trial capacity and sandbox workspace."
+    },
+    {
+     "kopf": "Ingest with Dataflows Gen2",
+     "text": "Load tables into the Lakehouse; use append to preserve history instead of replace."
+    },
+    {
+     "kopf": "Orchestrate with pipelines",
+     "text": "Chain activities and add an Outlook email alert on failure with run details."
+    },
+    {
+     "kopf": "Build the semantic model",
+     "text": "Use a star schema, many-to-one relationships, single filter direction and clear measures."
+    },
+    {
+     "kopf": "Query via Direct Lake",
+     "text": "Power BI reads Lakehouse tables in place with Import-like speed and no refresh juggling."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is OneLake in Microsoft Fabric?",
+    "a": "OneLake is Fabric's single cloud-based storage layer, often called \"OneDrive for your data.\" Power BI, Synapse and Data Factory all draw on it. Built on open formats like Delta Lake and Parquet, it lets you store data once and avoid proprietary lock-in."
+   },
+   {
+    "q": "Will enabling Microsoft Fabric break my existing Power BI reports?",
+    "a": "No. Turning on the Fabric tenant switch only unlocks additional item types such as Lakehouses and pipelines. Existing workspaces, reports and datasets stay unchanged, and nothing is migrated automatically. Production dashboards keep running exactly as before."
+   },
+   {
+    "q": "What is the difference between replace and append in Dataflows Gen2?",
+    "a": "Replace overwrites the table on each load, keeping only the latest snapshot. Append adds new records and preserves history. For tables like Fact Online Sales, append is essential if analysts need year-over-year comparisons and historical continuity."
+   },
+   {
+    "q": "What is Direct Lake mode in Power BI?",
+    "a": "Direct Lake lets Power BI query Lakehouse tables directly on OneLake with performance comparable to Import mode. There are no refresh jobs to manage and no duplicate data cache, so users get fast responses without waiting for nightly reloads."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Replace vs. Append in Dataflows Gen2",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Replace",
+     "punkte": [
+      "Every load acts as a fresh snapshot of the source",
+      "Wipes the existing history on each refresh",
+      "Leaves only the latest values in the table",
+      "Organization only knows what happened this morning"
+     ]
+    },
+    "rechts": {
+     "titel": "Append",
+     "punkte": [
+      "Each load adds new records to the existing table",
+      "Preserves historical continuity over time",
+      "Supports year-over-year comparisons for analysts",
+      "Used for Fact Online Sales in the tutorial"
+     ]
+    }
+   },
+   {
+    "titel": "Safe Fabric Rollout Checklist",
+    "typ": "checkliste",
+    "punkte": [
+     "Find the Fabric switch under tenant settings in the Power BI admin portal",
+     "Enable Fabric first for a small pilot group, not the whole tenant",
+     "Assign a trial capacity and create a dedicated sandbox workspace",
+     "Load Microsoft sample templates such as Contoso instead of real data",
+     "Stress-test ingestion pipelines, refresh schedules and runtime behavior",
+     "Size production capacities properly before moving workloads over",
+     "Grant Outlook consent right away so failure alerts actually arrive"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does enabling the Fabric tenant switch in the Power BI admin portal do to existing reports?",
+    "opts": [
+     "It unlocks new item types while existing workspaces and reports stay unchanged.",
+     "It automatically migrates all classic datasets into a new Lakehouse.",
+     "It forces every report to be rewritten for the new engine.",
+     "It disables scheduled refreshes until each dataset is reconfigured."
+    ],
+    "a": 0,
+    "why": "The switch only adds new item types like Lakehouses and pipelines. Nothing is migrated automatically and production dashboards keep running as before."
+   },
+   {
+    "q": "Why does the article recommend configuring Fact Online Sales in Dataflows Gen2 with append instead of replace?",
+    "opts": [
+     "Append makes refreshes faster by skipping all data transformations.",
+     "Append preserves history, while replace wipes it and keeps only the latest values.",
+     "Append automatically converts date keys into proper date types.",
+     "Append removes the need for a Lakehouse to store the data."
+    ],
+    "a": 1,
+    "why": "Replace creates a snapshot that erases history, whereas append keeps accumulating records, enabling year-over-year comparisons."
+   },
+   {
+    "q": "In the star schema model, how should relationships between fact and dimension tables usually be configured?",
+    "opts": [
+     "One-to-one cardinality with filtering allowed in both directions.",
+     "Many-to-many cardinality with bidirectional filtering by default.",
+     "Many-to-one from fact to dimension with a single filter direction.",
+     "No relationships, relying on measures alone to join the tables."
+    ],
+    "a": 2,
+    "why": "Many-to-one with a single filter direction avoids double counting and vanishing rows; both directions are reserved for rare, justified cases."
+   },
+   {
+    "q": "What distinguishes Direct Lake mode from traditional Import and DirectQuery approaches?",
+    "opts": [
+     "It queries OneLake tables in place with Import-like speed, without duplicating data.",
+     "It requires nightly refresh jobs to copy data into a separate cache.",
+     "It runs slower than DirectQuery but guarantees offline availability of data.",
+     "It only works with data stored in proprietary, non-open file formats."
+    ],
+    "a": 0,
+    "why": "Direct Lake reads Lakehouse tables directly at speeds comparable to Import mode, avoiding extra copies and refresh jobs."
+   }
+  ],
+  "h": "e072ad9737131392"
+ }
+}

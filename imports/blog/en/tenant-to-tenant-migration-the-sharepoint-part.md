@@ -1,8 +1,8 @@
 ---
 title: "Tenant-to-tenant migration: the SharePoint part"
 summary: "Moving SharePoint content between two Microsoft 365 tenants is its own workstream inside a tenant-to-tenant migration. Here is how to scope it, what Microsoft documents, and which questions to settle early."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-04
 topics: [tenant-to-tenant-migration, sharepoint-migration]

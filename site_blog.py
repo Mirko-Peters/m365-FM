@@ -1,6 +1,7 @@
 """Blog je Mitglied: oeffentliche Beitragsseiten (BlogPosting) und Verzeichnisse je Sprache. Beitraege kommen freigegeben aus /api/blog/export."""
 import site_ename as EN   # Namen der Entitaeten in der Sprache der Seite (Linktexte Paket 4)
 import json, re
+from html import unescape
 from datetime import datetime, timezone
 from site_i18n import COMM_LANGS, pfx, pfx2, T
 from site_learn import ENTS, esc, _fetch_json, LCSS, WT, wiki_render, wiki_images, WCSS
@@ -112,6 +113,19 @@ def top_block(lang, items, croot, api):
     return (f'{TOPCSS}<section class="bl-top" data-api="{esc(api)}" data-lang="{lang if orig else ""}" data-croot="{croot}" data-oroot="{esc(base)}/"{(" data-tr=" + chr(34) + esc(json.dumps(trk, separators=(",", ":"))) + chr(34)) if trk else ""}><h2>{esc(T(lang, "Most upvoted posts", "Meistgelobte Beiträge"))}</h2>'
             f'<div class="tabs" role="group" aria-label="{esc(T(lang, "Time range", "Zeitraum"))}">{tabs}</div><ol>{li}</ol>'
             f'<p class="bl-top-empty mut"{"" if not ev else " hidden"}>{esc(T(lang, "No upvotes in this period yet.", "In diesem Zeitraum gibt es noch keine Upvotes."))}</p><script>{TOPJS}</script></section>')
+
+
+_MP = re.compile(r'<div class="mp mp-v"[^>]*data-mp="youtube"(?: data-up="(\d{4}-\d{2}-\d{2})")?[^>]*data-src="https://www\.youtube-nocookie\.com/embed/([A-Za-z0-9_-]{11})[^"]*"[^>]*data-title="([^"]*)"')
+
+
+def video_ld(body_html, p, u):
+    """VideoObject je Klick-Player im Beitrag (site_content_blog.video_box). Ohne Upload-Datum (data-up) gilt das Datum des Beitrags."""
+    out = []
+    for up, vid, title in _MP.findall(body_html or ""):
+        out.append({"@context": "https://schema.org", "@type": "VideoObject", "@id": f"{u}#video-{vid}", "name": unescape(title) or p["title"],
+                    "description": p.get("summary") or p["title"], "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                    "uploadDate": up or iso(p["published"]), "embedUrl": f"https://www.youtube.com/embed/{vid}", "url": f"https://www.youtube.com/watch?v={vid}"})
+    return out
 
 
 def iso(ts):
@@ -232,6 +246,7 @@ def build(g, posts, people, api):
                    "publisher": {"@id": f"{BASE}/#org"}}] + _fld + [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [   # T4: Verlag und Brotkrumen
                        {"@type": "ListItem", "position": 1, "name": "M365.FM", "item": f"{BASE}/"}, {"@type": "ListItem", "position": 2, "name": a["name"], "item": au},
                        {"@type": "ListItem", "position": 3, "name": "Blog", "item": f"{croot}u/{a['handle']}/blog/"}, {"@type": "ListItem", "position": 4, "name": p["title"], "item": u}]}]
+            ld += video_ld(body_html, p, u)   # Video aus einem Content-Paket (Kopf video:): VideoObject fuer die Videosuche
             _tbc = TC.breadcrumb(BASE, lang, topics, ENTS, p["title"], u, title=_en_title.get((p["handle"], p["slug"])) if is_translation(p) else None)   # zweite Spur nach dem Hauptthema (nur JSON-LD); Wochenzusammenfassungen (Thema m365fm) bleiben ohne
             if _tbc: ld.append(_tbc)
             if _ig: ld += IG.image_ld(BASE, "blog", p["slug"], lang, u, title=p["title"], date=iso(p["published"]))   # Urheber, Credit und Lizenz der Kopf- und Infografik-Bilder (nur mit Freigabe)

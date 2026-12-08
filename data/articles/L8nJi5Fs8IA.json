@@ -1,0 +1,154 @@
+{
+ "en": {
+  "html": "<p>Imagine your website suddenly receives ten times its usual traffic, but only one virtual machine is available to handle every request. Pages slow down, visitors wait, and some leave before your app even responds. Azure Virtual Machine Scale Sets (VMSS) exist to solve exactly this problem.</p>\n\n<p>Think of an office building with a single reception desk. When a crowd arrives, you don't ask the receptionist to work ten times faster. You open several identical desks and share the queue. This article explains how scale sets do the same with virtual machines, traffic routing, and automatic growth.</p>\n\n<h2>Why a Single Azure Virtual Machine Isn't Enough</h2>\n\n<p>An Azure virtual machine is simply a computer you rent in the Microsoft cloud. You choose its size, install an operating system, deploy your app, and let people connect. For a small internal tool, that works well. The catch is that one VM has fixed limits: a set amount of processor power, memory, and network speed.</p>\n\n<p>Your app may run fine with 20 users at nine in the morning, then stall at noon when thousands arrive after an email campaign or a product launch. When demand exceeds what one machine can deliver, requests queue up. Pages load slowly, APIs return errors, and checkout pages time out exactly when customers want to pay. The application isn't broken. It just can't keep up.</p>\n\n<h3>Vertical Scaling: A Bigger Machine</h3>\n\n<p>The first instinct is to pick a larger VM with more CPU and memory. This is vertical scaling, or scaling up. It helps, but it has real limits:</p>\n\n<ul>\n<li>A VM can only be as large as Azure offers.</li>\n<li>Changing the size requires a restart, which interrupts your app.</li>\n<li>You still depend on a single computer. If it fails, your app stops running.</li>\n<li>You pay for peak capacity around the clock, even at 2 a.m. when the machine is nearly idle.</li>\n</ul>\n\n<h3>Horizontal Scaling: More Machines</h3>\n\n<p>The alternative is horizontal scaling, or scaling out: instead of enlarging one computer, you add more computers running the same app. One VM becomes two, then four, then more as demand rises, and each takes a share of the work while the existing copies keep going.</p>\n\n<p>This works best with a stateless application. The term simply means that each copy of your app can handle a visitor's request without remembering anything locally, so the next request can land on any VM without hurting the experience. Web servers might keep files in shared storage and customer data in a database outside the VM. If one copy fails, the others carry on.</p>\n\n<p>Managing many separate VMs by hand quickly becomes tedious. You need a way to create the same machine repeatedly, keep the setup consistent, and change the number of machines without treating each VM as its own project.</p>\n\n<h2>What Are Azure Virtual Machine Scale Sets?</h2>\n\n<p>A virtual machine scale set gives Azure one shared set of instructions for a group of VMs. Instead of creating each machine individually, you define the starting setup once, and Azure creates VM instances from it as needed.</p>\n\n<p>Picture a bakery. It has one recipe, one ingredient list, and several workstations. Every station follows the same recipe, so customers get the same bread no matter who baked it. In a scale set, the recipe is your VM setup and each workstation is an instance, meaning one virtual machine in the group.</p>\n\n<h3>What the Shared Setup Covers</h3>\n\n<ul>\n<li>The operating system image and the size of each VM, including CPU and memory</li>\n<li>Networking and disks</li>\n<li>The software your app needs</li>\n</ul>\n\n<p>Azure applies this setup every time another instance is added, whether you trigger it manually or an autoscale rule does. Without a scale set, you might create three separate VMs and hope they match. One could have a different disk setting, another might miss an app update, and someone might change a network rule on only one machine without anyone noticing until users hit problems. With a scale set, you manage the whole group through one common set of rules.</p>\n\n<p>That doesn't mean everything is frozen forever. You can update the scale set model, change the image or configuration, and control how those changes reach the instances.</p>\n\n<h3>Images, Cost, and Limits</h3>\n\n<p>You can use Windows or Linux. Azure offers Marketplace images, which are ready-made starting images such as Windows Server or common Linux versions. If your company needs its own approved setup, you can use a custom image stored in Azure Compute Gallery, prepared with your app, your settings, and your approved tools. This matters because you don't want an empty machine arriving during a traffic peak while someone installs software by hand and customers wait.</p>\n\n<p>A scale set itself carries no separate service charge. You pay for what runs underneath: VM compute time, storage, and network usage. When the group grows from 2 to 10 VMs, you pay for more VM capacity. When it shrinks, those running costs drop with the removed instances.</p>\n\n<p>Scale sets support up to 1000 VM instances with a standard Marketplace image or a custom image from Azure Compute Gallery. If the group was created from a managed image, the limit is 600 instances. Most beginner setups won't come near either number.</p>\n\n<h2>Load Balancing and Health Probes: Getting Traffic to Healthy Instances</h2>\n\n<p>A scale set creates the workers, but visitors still have to be routed to them. Think of a receptionist who sends each visitor to a free employee instead of putting everyone in the same room. In Azure, that front desk is usually a load balancer: it receives incoming traffic and sends each new connection to one of the VM instances in the scale set.</p>\n\n<h3>Azure Load Balancer vs. Application Gateway</h3>\n\n<p><strong>Azure Load Balancer</strong> works at the network level. It handles traffic such as TCP or UDP without inspecting the website requests themselves. For many apps, that is exactly what's needed: a request arrives, Azure picks a healthy VM, and the request proceeds.</p>\n\n<p>Some apps need more control. You might want traffic for one website address to reach one app and traffic for another address to reach a different one, or you might want Azure to handle the secure HTTPS connection before traffic reaches your VMs. <strong>Azure Application Gateway</strong> suits these tasks because it understands web traffic, including HTTP and HTTPS, and can apply website rules.</p>\n\n<h3>Health Probes</h3>\n\n<p>Neither tool should send visitors to a VM that can't respond. A health probe regularly checks whether an instance responds as expected. It can test a port or call a simple health page in your application. If an instance fails the check, the load balancer stops sending it new traffic.</p>\n\n<p>This matters because a VM can be powered on while your app has a problem, returning errors or not responding at all. Without a probe, incoming requests might keep reaching that broken machine. With one, Azure detects the failed response and routes new visitors to the healthy instances instead. The unhealthy VM doesn't vanish; you can still investigate or repair it, but customers avoid it until it passes the check again.</p>\n\n<h3>Fault Domains and Availability Zones</h3>\n\n<p>What if a problem affects several VMs at once? Azure runs physical hardware within regions, and not every VM should sit on the same hardware or in the same physical location. A fault domain separates instances so that a hardware failure or planned maintenance event is less likely to affect all copies together.</p>\n\n<p>An availability zone goes further. It is a separate physical location within an Azure region, with its own power, cooling, and networking. If you spread scale set instances across several zones, trouble in one zone can occur while instances in another keep serving traffic. A scale set alone doesn't protect your app from every datacenter outage; the protection comes from how the instances are placed. Flexible orchestration can also spread VMs across multiple fault domains within a region or within one availability zone. The goal is simple: don't put all your working copies in one basket.</p>\n\n<h2>Autoscaling: How Azure Adds and Removes VM Instances</h2>\n\n<p>Autoscaling watches demand in your scale set and changes the number of running instances within limits you set.</p>\n\n<h3>Minimum and Maximum</h3>\n\n<p>You define a minimum, the lowest number of VMs Azure keeps running even at low traffic, and a maximum, a hard ceiling Azure won't exceed no matter how high demand climbs. The minimum ensures your app always has some capacity when a request arrives. The maximum prevents a faulty rule or an unexpected traffic spike from launching more VMs than your budget allows.</p>\n\n<h3>Metric-Based Rules</h3>\n\n<p>A typical rule looks at the average CPU usage across the scale set. You can tell Azure to add VMs when CPU stays above a threshold for a set period. Imagine four VMs serving a busy website; if all run near full capacity for several minutes, adding a fifth or sixth spreads the workload so each machine handles a smaller share. A reverse rule removes instances: if average CPU stays low long enough, Azure scales in and removes VMs you don't need, so you aren't paying for machines that sit idle most of the time.</p>\n\n<p>CPU is only one signal. Autoscale can use host-based metrics such as network traffic, disk reads and writes, and CPU credits for supported VM types. It can also use more detailed data from inside the VM or from the application itself. A web app might react to slow response times, and a message-processing system might react to how many items are waiting in a queue, adding workers before a long delay builds up.</p>\n\n<h3>Schedules and Predictive Autoscale</h3>\n\n<p>Not every peak comes out of nowhere. Employees log in at the start of the workday, a monthly report triggers a rush, and an online shop expects more visitors before a planned sale. Schedule-based autoscaling prepares for these moments: you tell Azure to raise the instance count before the rush, and another schedule brings it back down afterward.</p>\n\n<p>Timing matters because new VMs aren't available instantly. Azure needs time to create the VM, boot the operating system, and start your application. If your app needs a few minutes before it accepts requests, a rule that only reacts once CPU hits its limit may come too late. Use schedules for known patterns, use metrics that give early warning when demand shifts, and then test them.</p>\n\n<p>Azure can also use predictive autoscale, which studies past usage patterns and prepares capacity ahead of expected demand. It doesn't replace your own limits or monitoring, but it helps when traffic follows repeatable patterns.</p>\n\n<h3>Scale Out, Scale In, and Manual Control</h3>\n\n<p>Scaling out means mainly adding instances; scaling in means mainly removing them. Neither changes the size of an existing VM, only the count. New instances start from the same setup you defined, so everything stays predictable. You can also change the instance count yourself, for example by raising it manually before a planned event, or lowering it for testing or maintenance if you understand what that means for your application.</p>\n\n<p>Autoscaling isn't switched on automatically just because you created a scale set. Your team decides whether to use manual scaling, scheduled rules, metric rules, or predictive autoscale, and then monitors the results. A scale set can hold up to 20 autoscale rules, which can get messy quickly. Start with simple rules that match a real problem you understand, and add more only when the data shows you need them.</p>\n\n<h2>Uniform vs. Flexible Orchestration Mode</h2>\n\n<p>Autoscale handles adding and removing machines, but Azure still needs to know how you want to manage the members of the scale set. That choice is called the orchestration mode. You select it when creating the scale set, and it determines how Azure treats every VM in the group. There are two main options.</p>\n\n<h3>Uniform</h3>\n\n<p>Uniform is the classic scale set mode. Azure treats the whole group as one identical fleet: every instance uses the same VM size, image, network setup, and shared configuration. You think about the scale set first, not about individual VMs inside it. This suits a public website with several web servers behind it, where every server runs the same version of the site and connects to the same shared data services. You define the model once, and Azure creates matching instances from it.</p>\n\n<h3>Flexible</h3>\n\n<p>Flexible orchestration gives you more control over individual VMs while still grouping them in a scale set for availability and scaling. You manage VMs more like regular Azure virtual machines instead of strict copies. That leaves room for workloads where machines don't all need to look identical, such as mixing VM sizes, using both regular Azure VMs and Spot VMs, or controlling certain machines more closely. Flexible orchestration can also spread VMs across fault domains in a region or within an availability zone.</p>\n\n<h3>Which One to Choose</h3>\n\n<p>Ask a simple question: am I building a repeatable pool of machines that all do the same job? If yes, a scale set is often a great fit, and Uniform can be a natural choice for a web front end, an API layer, or a group of workers handling the same kind of background task. If a server needs special software, a custom disk layout, or a one-off role that no other machine shares, a standalone VM is the better choice.</p>\n\n<p>Stateless workloads generally fit this model best: a web front end, an API on several matching instances, or batch workers pulling items from a queue. Stateful workloads require thought. If an application keeps important data only on a VM's local disk, removing that VM during scale-in can cut off access to the data. Databases and file servers need a clear plan for data replication and recovery before they go into a scale set. Flexible orchestration can support workloads needing more individual VM control, including stateful applications, but it doesn't remove the need to plan where data lives.</p>\n\n<p>You may already use scale sets without realizing it: Azure Kubernetes Service (AKS) uses them behind the scenes for its worker nodes, and so does Azure Service Fabric.</p>\n\n<h2>Common Pitfalls: Health, Updates, and Stateful Workloads</h2>\n\n<p>Instances still run operating systems, applications, and updates, and things can break. Here is where setups most often go wrong.</p>\n\n<h3>Weak Health Checks</h3>\n\n<p>When a health signal shows a VM is unhealthy, Azure can replace it with a new one based on the scale set configuration, instead of leaving a broken machine in the group until someone notices. But this only works if the signal means something. A powered-on VM doesn't prove the application works. Check a health page for a website or a simple endpoint for an API, so the probe confirms the app can really accept requests.</p>\n\n<h3>Replacing Everything at Once</h3>\n\n<p>A new application version, a security update, or a new image tempts you to replace all VMs simultaneously. That removes all available capacity and defeats the purpose of multiple instances. Rolling upgrades avoid this: Azure updates part of the scale set while the remaining instances keep serving traffic, then moves on once the updated portion looks healthy.</p>\n\n<h3>Inconsistent Images</h3>\n\n<p>When Azure creates a replacement VM or adds capacity during a peak, it must start with the right application version and settings. If half your instances run one version and half another, customers may get different results depending on which one they reach. Use a known image and a reliable setup process, then test that a new instance can start, join the network, pass the health check, and do its job without anyone logging in to fix it manually.</p>\n\n<h3>Scaling Out a Slow App</h3>\n\n<p>A scale set can add capacity but can't fix a slow application. If every VM spends its time waiting on a bad database query or a blocked external service, more copies only add pressure to the same problem. Find the bottleneck before treating scale-out as the fix.</p>\n\n<h3>Putting Stateful Services in a Scale Set</h3>\n\n<p>Don't place a database or file server in a scale set simply because you want more availability. Those workloads need a thought-out plan for where data is stored, how it stays consistent, and what happens when an instance is removed or replaced. Azure can recreate a VM, but it can't guess which local files your application needed to keep.</p>\n\n<h3>No Monitoring</h3>\n\n<p>Placing instances across availability zones reduces shared risk but doesn't replace monitoring. Keep watching CPU usage, response times, error rates, and the number of active instances. After a scaling event, check that the new VMs are healthy and response times improved. After an update, check for errors and confirm updated instances behave like the older ones.</p>\n\n<h2>When to Use a Scale Set</h2>\n\n<p>Choose a scale set when you need several similar VMs handling work that changes over time, running the same kind of app, starting from a repeatable setup, and coming and going safely as demand shifts. Typical fits include:</p>\n\n<ul>\n<li><strong>Public websites:</strong> visitors arrive at varying times, and you can run more web servers as demand rises and fewer as it falls.</li>\n<li><strong>APIs:</strong> usage may spike at lunchtime or after a new feature launches, and a pool of matching API servers absorbs it.</li>\n<li><strong>Queue workers:</strong> as the queue grows, more worker VMs take on the load; as it quiets down, you need fewer.</li>\n<li><strong>Repeatable batch jobs:</strong> processing large sets of files overnight or running month-end reports across several instances, as long as each worker can run its part safely.</li>\n</ul>\n\n<p>A single VM still has its place: a server with a special setup of its own, a small and steady workload, or a machine you must manage separately, such as a development server, a small internal app, or a server with a unique role.</p>\n\n<p>Before deciding, ask four questions:</p>\n\n<ol>\n<li>Can any instance in the group handle a given request or work item?</li>\n<li>Does the workload rise and fall enough to justify adding and removing VMs?</li>\n<li>Can every new instance start from the same standard image and setup?</li>\n<li>Can the important data live somewhere other than a VM's local disk?</li>\n</ol>\n\n<p>If all four answers are yes, you probably have a good scale set workload.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>One VM has fixed limits; horizontal scaling adds copies instead of enlarging a single machine.</li>\n<li>Design for stateless apps: keep shared files in shared storage and business data in a dedicated database.</li>\n<li>Define the VM setup once, using a Marketplace image or a custom image from Azure Compute Gallery, so every new instance starts ready.</li>\n<li>Use Azure Load Balancer for network-level traffic and Azure Application Gateway when you need web-aware rules such as HTTPS handling.</li>\n<li>Configure health probes that test whether the app really responds, not merely whether the VM is on.</li>\n<li>Spread instances across availability zones or fault domains to reduce shared risk.</li>\n<li>Set a minimum to keep the app available and a maximum to protect your budget.</li>\n<li>Combine schedules for known peaks with early-warning metrics, and allow for the time new VMs need to start.</li>\n<li>Start with a few simple autoscale rules and add more only when the data justifies them.</li>\n<li>Use rolling upgrades and a consistent image so updates never remove all capacity.</li>\n<li>Find application bottlenecks before scaling out, and plan data storage carefully for stateful workloads.</li>\n<li>Start small, observe real traffic, and tune your rules based on what your app actually needs.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>An Azure virtual machine scale set turns separate computers into a managed pool where Azure can add, remove, and replace matching VM instances without you rebuilding the group by hand. If you run several identical application servers and must cope with fluctuating demand, a scale set saves time and effort, provided your app is largely stateless, your health checks are meaningful, and your autoscale limits and rules reflect how your workload really behaves.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Azure Virtual Machine Scale Sets at a Glance",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Define one VM setup",
+     "text": "Choose image, VM size, networking, disks, and app software once as the shared recipe for all instances."
+    },
+    {
+     "kopf": "Route traffic",
+     "text": "A load balancer or Application Gateway sends each request to an instance in the scale set."
+    },
+    {
+     "kopf": "Check instance health",
+     "text": "Health probes stop sending traffic to unhealthy instances; Azure can replace them with new ones."
+    },
+    {
+     "kopf": "Set autoscale limits",
+     "text": "Define a minimum and maximum instance count, then add metric-based or scheduled rules."
+    },
+    {
+     "kopf": "Pick orchestration mode",
+     "text": "Uniform suits identical fleets; Flexible offers more control over individual VMs."
+    },
+    {
+     "kopf": "Update and monitor",
+     "text": "Use rolling upgrades and consistent images, and keep watching CPU, response times, and errors."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is an Azure Virtual Machine Scale Set and why use one instead of a single VM?",
+    "a": "A virtual machine scale set manages a group of identical VMs created from one shared setup. Unlike a single VM with fixed CPU, memory, and network limits, a scale set spreads traffic across instances and can add or remove them as demand changes."
+   },
+   {
+    "q": "How does autoscaling work in Azure scale sets?",
+    "a": "Autoscaling adjusts the number of running instances between a minimum and maximum you define. It can follow metric rules like average CPU usage, run on schedules for known peaks, or use predictive autoscale based on past patterns. It isn't enabled automatically."
+   },
+   {
+    "q": "What is the difference between vertical and horizontal scaling in Azure?",
+    "a": "Vertical scaling means moving to a larger VM with more CPU and memory, which requires a restart and still relies on one machine. Horizontal scaling adds more VMs running the same app, sharing the workload and keeping the app available if one fails."
+   },
+   {
+    "q": "What do health probes do in an Azure scale set with a load balancer?",
+    "a": "A health probe regularly checks whether each instance responds, by testing a port or calling a health page. If an instance fails, the load balancer stops sending it new traffic and routes visitors to healthy instances until it passes again."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Vertical vs. Horizontal Scaling",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Vertical Scaling (Scale Up)",
+     "punkte": [
+      "Pick a larger VM with more CPU and memory",
+      "Limited by the largest VM size Azure offers",
+      "Changing size requires a restart that interrupts the app",
+      "Still depends on a single computer that can fail",
+      "You pay for peak capacity around the clock"
+     ]
+    },
+    "rechts": {
+     "titel": "Horizontal Scaling (Scale Out)",
+     "punkte": [
+      "Add more VMs running the same app",
+      "Existing copies keep running while new ones are added",
+      "Works best with stateless applications",
+      "If one copy fails, the others carry on",
+      "Capacity can shrink again when demand drops"
+     ]
+    }
+   },
+   {
+    "titel": "Scale Set Key Facts",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "1000",
+      "text": "Maximum VM instances with a Marketplace or Compute Gallery custom image"
+     },
+     {
+      "wert": "600",
+      "text": "Maximum instances when the group was created from a managed image"
+     },
+     {
+      "wert": "20",
+      "text": "Maximum autoscale rules per scale set, which can get messy quickly"
+     },
+     {
+      "wert": "No extra fee",
+      "text": "The scale set itself is free; you pay for compute, storage, and network"
+     },
+     {
+      "wert": "Min and max",
+      "text": "Autoscale keeps a minimum running and never exceeds your maximum ceiling"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is a key drawback of vertical scaling compared to horizontal scaling?",
+    "opts": [
+     "It depends on a single computer, so a failure stops the app",
+     "It requires the application to be stateless",
+     "It adds a separate service charge for each VM",
+     "It cannot be used with Windows images"
+    ],
+    "a": 0,
+    "why": "Vertical scaling still relies on one machine, so if it fails the app stops. It also needs restarts and has size limits."
+   },
+   {
+    "q": "What does a health probe do in a scale set with a load balancer?",
+    "opts": [
+     "It automatically deletes any VM that fails a check",
+     "It adds new VM instances when CPU usage rises",
+     "It encrypts traffic before it reaches the VM instances",
+     "It stops sending new traffic to instances that fail its check"
+    ],
+    "a": 3,
+    "why": "Failed instances stop receiving new traffic but are not removed, so they can still be investigated or repaired."
+   },
+   {
+    "q": "Why can a rule that only reacts to high CPU usage come too late?",
+    "opts": [
+     "Autoscale rules can only run once per day",
+     "New VMs need time to be created, boot, and start the application",
+     "CPU metrics are only available for Uniform scale sets",
+     "Azure requires manual approval before adding any instance"
+    ],
+    "a": 1,
+    "why": "Creating a VM, booting the operating system, and starting the app takes minutes, so reactive rules may lag behind demand."
+   },
+   {
+    "q": "Which scenario best fits Flexible orchestration rather than Uniform?",
+    "opts": [
+     "Several identical web servers all running the same site version",
+     "A pool of identical workers processing the same queue",
+     "Mixing different VM sizes and combining regular VMs with Spot VMs",
+     "An API layer where every instance uses the same image"
+    ],
+    "a": 2,
+    "why": "Flexible orchestration allows mixed VM sizes and VM types with more individual control; Uniform suits identical fleets."
+   }
+  ],
+  "h": "9bb5694f3af76b1e"
+ }
+}

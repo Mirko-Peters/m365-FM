@@ -1,0 +1,589 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:06.380
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.600 --> 00:00:08.520
+Waarom apps nooit meer om je wachtwoord vragen?
+
+00:00:08.720 --> 00:00:12.980
+Je wachtwoord is de hoofdsleutel tot je account en OAuth 2.0 is de geldige sleutel.
+
+00:00:13.120 --> 00:00:18.180
+Het is de reden waarom je kunt inloggen bij een gloednieuwe app met je Microsoft account zonder ooit je wachtwoord te hoeven opgeven.
+
+00:00:18.380 --> 00:00:22.840
+Je hebt het onbewust al gebruikt telkens wanneer een website je aanbood om in te loggen met Microsoft of Google.
+
+00:00:23.040 --> 00:00:26.540
+Het hele proces is een handdruk tussen vier partijen en jij bent de belangrijkste.
+
+00:00:26.540 --> 00:00:31.580
+Er is één detail in die handdruk dat de meeste mensen verkeerd begrijpen en datzelfde detail creëert echte beveiligingslekken.
+
+00:00:31.740 --> 00:00:38.080
+OAuth staat voor Open Authorization en het is de standaard waarmee de ene app toegang krijgt tot je gegevens in een andere app zonder ooit je wachtwoord te hoeven bewaren.
+
+00:00:38.200 --> 00:00:39.520
+Dat laatste is cruciaal.
+
+00:00:39.760 --> 00:00:48.680
+Voordat deze standaard bestond, gaf je, als je een nieuwe app wilde gebruiken voor je agenda of bestanden, je gebruikersnaam en wachtwoord aan die app en vertrouwde je er vervolgens op dat die zich goed zou gedragen.
+
+00:00:48.920 --> 00:00:52.620
+De app kon alles lezen, alles wijzigen en bewaarde je wachtwoord voor altijd.
+
+00:00:52.840 --> 00:00:55.320
+OAuth is ontwikkeld om een einde te maken aan die situatie.
+
+00:00:55.320 --> 00:01:02.360
+Het verving in 2012 een eerdere versie genaamd OAuth 1.0 en is sindsdien de standaard geworden voor apps om online toestemming te krijgen.
+
+00:01:02.620 --> 00:01:11.300
+Wanneer een website je laat inloggen met Microsoft of Google, wanneer een agenda toe je agenda wil inzien of wanneer een widget je locatie wil weten, zie je OAuth aan het werk.
+
+00:01:11.500 --> 00:01:15.960
+Als je je ooit verloren hebt gevoeld in een gesprek vol afkortingen, is dit er eentje die je zeker moet kennen.
+
+00:01:16.160 --> 00:01:22.120
+OAuth is geen product dat je koopt of een instelling die je aanzet, maar de stille overeenkomst die ten grondslag ligt aan de tools die je dagelijks gebruikt.
+
+00:01:22.120 --> 00:01:25.620
+Daarom duikt het op in zowel persoonlijke projecten als binnen grote bedrijven.
+
+00:01:25.760 --> 00:01:27.520
+Het idee is duidelijk zodra je het ziet.
+
+00:01:27.700 --> 00:01:31.660
+In plaats van je wachtwoord krijgt de app een tijdelijke, beperkte toegangspas waarmee je akkoord gaat.
+
+00:01:31.840 --> 00:01:36.340
+Het is het verschil tussen een parkeerwachter de sleutel van je auto geven en een vreemde de sleutels van je huis geven.
+
+00:01:36.520 --> 00:01:39.160
+De parkeerwachter kan de auto verplaatsen, maar verder niets.
+
+00:01:39.340 --> 00:01:41.680
+Eén ding is belangrijker dan de rest voordat we verder gaan.
+
+00:01:41.680 --> 00:01:47.160
+Je denkt misschien dat OAuth draait om inloggen, maar het gaat eigenlijk om het verlenen van toegang, niet om het verifiëren van je identiteit.
+
+00:01:47.340 --> 00:01:52.800
+Het is heel goed in het aangeven dat een app bepaalde gegevens tijdelijk mag lezen en het is nooit ontworpen om je identiteit te controleren.
+
+00:01:52.980 --> 00:01:57.500
+Mensen halen die twee functies constant door elkaar en die verwarring is waar de meeste fouten ontstaan.
+
+00:01:57.760 --> 00:02:03.240
+De vier spelers in elke OAuth-procedure elke OIDC-aanmelding omvat vier personages en elk heeft een specifieke taak.
+
+00:02:03.400 --> 00:02:05.780
+Maak kennis met ze in de volgorde waarin ze voor jou belangrijk zijn.
+
+00:02:05.960 --> 00:02:10.420
+De belangrijkste speler ben jij, omdat de gegevens van jou zijn en alleen jij kunt bepalen wie er toegang toe heeft.
+
+00:02:10.420 --> 00:02:15.260
+In formele termen ben jij de eigenaar van de bron, wat simpelweg betekent dat jij de eigenaar bent van de gegevens.
+
+00:02:15.460 --> 00:02:19.600
+Wanneer je op goedkeuren tikt op een toestemmingsscherm, doe je iets wat geen enkele app zelf kan doen.
+
+00:02:19.780 --> 00:02:23.100
+De app die je probeert te gebruiken komt daarna en het protocol noemt die de client.
+
+00:02:23.340 --> 00:02:25.600
+Het is de nieuwkomer en die wil iets specifieks.
+
+00:02:25.980 --> 00:02:30.000
+Misschien wil de app je agenda lezen om een vergadering in te plannen en dat kan hij niet zelf.
+
+00:02:30.260 --> 00:02:33.340
+Dan is er de inlogserver, ook wel de autorisatieserver genoemd.
+
+00:02:33.500 --> 00:02:39.300
+Dit is de vertrouwde tussenpersoon, degene die het scherm met de toegangsrechten toont, controleert wie je bent en besluit of er een toegangsbewijs wordt verstrekt.
+
+00:02:39.300 --> 00:02:44.800
+In de wereld van Microsoft is dit de aanmeldpagina die je al duizenden keren hebt gezien en we zullen er zo meteen een officiële naam aan geven.
+
+00:02:44.940 --> 00:02:48.680
+Ten slotte is er de plek waar je gegevens daadwerkelijk worden opgeslagen, de resource-server.
+
+00:02:48.900 --> 00:02:51.900
+Dit is de bestemming, de mailbox, de bestandsopslag, de agenda.
+
+00:02:52.240 --> 00:02:55.400
+Wanneer de app uiteindelijk je gegevens leest, communiceert deze met deze server.
+
+00:02:55.620 --> 00:02:58.820
+Nog een detail over de aanmeldserver, want dit verklaart veel van wat er daarna komt.
+
+00:02:59.000 --> 00:03:00.320
+De server heeft twee ingangen.
+
+00:03:00.520 --> 00:03:03.100
+Eén ingang is voor jou, waar je inlogt en het verzoek goedkeurt.
+
+00:03:03.100 --> 00:03:08.440
+De andere ingang is geautomatiseerd en onzichtbaar en de app gebruikt deze om het toegangsbewijs op te halen zodra je hebt goedgekeurd.
+
+00:03:08.600 --> 00:03:12.480
+Door deze twee ingangen gescheiden te houden, krijgt de app toegang zonder ooit je wachtwoord te zien.
+
+00:03:12.660 --> 00:03:16.020
+De namen klinken formeel, maar de werking is eenvoudig als je je een receptie voorstelt.
+
+00:03:16.240 --> 00:03:23.640
+Jij bent de eigenaar van de kamer, de app is de gast, de inlogserver is de receptionist die de badges controleert en de resource-server is de kamer zelf, waar alles staat waarvoor je gekomen bent.
+
+00:03:23.820 --> 00:03:29.880
+Van deze vier partijen is de inlogserver degene die beginners vaak vergeten, terwijl het juist die server is die het meeste werk achter de schermen verricht.
+
+00:03:29.880 --> 00:03:36.140
+Wat gebeurt er als je op aanmelden met Microsoft klikt? Hieronder leggen we stap voor stap uit wat er gebeurt, in de volgorde waarin het zich afspeelt.
+
+00:03:36.360 --> 00:03:40.920
+Deze reeks heeft de naam, de autorisatie code flow, en dit is de flow die je in de praktijk het vaakst zult tegenkomen.
+
+00:03:41.100 --> 00:03:45.340
+Je begint met klikken op de knop aanmelden met Microsoft. De app meldt je niet zelf aan.
+
+00:03:45.540 --> 00:03:51.020
+In plaats daarvan stuurt de app je browser door naar de inlogserver, samen met een bericht over wat de app wil en waar je daarna naartoe moet worden teruggestuurd.
+
+00:03:51.200 --> 00:03:53.400
+Dat laatste is later belangrijk, dus hou het in gedachte.
+
+00:03:53.580 --> 00:03:58.480
+De inlogserver neemt het vanaf dat moment over. Je ziet het scherm met de machtigingen, waarop staat waar de app om vraagt.
+
+00:03:58.480 --> 00:04:04.240
+De app vraagt om iets specifieks, zoals het lezen van je basisprofiel of het bekijken van je agenda, en jij beslist of je hiermee akkoord gaat.
+
+00:04:04.380 --> 00:04:07.660
+Als je akkoord gaat, heb je je deel gedaan. Nu komt het slimme gedeelte.
+
+00:04:07.840 --> 00:04:11.660
+De inlogserver geeft je wachtwoord niet aan de app en geeft zelfs nog niet de echte toegangscode.
+
+00:04:11.860 --> 00:04:16.740
+In plaats daarvan stuurt de server je browser terug naar de app met een korte, eenmalige code, meer een soort toegangsbewijs dan een sleutel.
+
+00:04:16.860 --> 00:04:23.300
+De app neemt dat ticket en ruilt het stilletjes op zijn eigen beveiligde server in voor de daadwerkelijke toegangscode, een zogenaamd toegangstoken.
+
+00:04:23.300 --> 00:04:32.460
+Die tweestapsoverdracht is de truc. De gevoelige uitwisseling vindt achter de schermen plaats tussen de server van de app en de inlogserver, en niet in je browser waar iemand zou kunnen meekijken.
+
+00:04:32.620 --> 00:04:39.360
+Het ticket is ook eenmalig te gebruiken, dus als het onderweg gestolen zou worden, zou het al verlopen zijn tegen de tijd dat iemand het probeert te gebruiken.
+
+00:04:39.520 --> 00:04:42.700
+Een gestolen ticket is vervelend en een gestolen wachtwoord is een RAM.
+
+00:04:42.700 --> 00:04:49.380
+Er is een nieuwere beveiligingsfunctie die het vermelden waard is, meestal PKCE genoemd, wat staat voor Proof Key for Code Exchange.
+
+00:04:49.620 --> 00:04:54.220
+Simpel gezegd, wanneer de app het inlogproces start, genereert hij een eenmalig geheim en onthoudt dit.
+
+00:04:54.400 --> 00:04:59.620
+Wanneer de app later dat ticket inwisselt, moet deze het geheime sleutel tonen dat bewijst dat het dezelfde app is die de aanmelding heeft gestart.
+
+00:04:59.780 --> 00:05:02.860
+Dit voorkomt dat een aanvaller de code onderschept en probeert deze zelf te cachen.
+
+00:05:03.140 --> 00:05:06.440
+Neem bijvoorbeeld een Agenda-app. Je klikt om je werkagenda te koppelen.
+
+00:05:06.740 --> 00:05:10.900
+Microsoft toont een scherm met de melding dat deze app je agenda wil lezen en je keurt dit goed.
+
+00:05:10.900 --> 00:05:14.440
+De app ziet nu je afspraken zonder ooit je wachtwoord of de rest van je e-mail te zien.
+
+00:05:14.620 --> 00:05:19.780
+De procedure is te scoort. Je klikt, je keurt goed, je ontvangt een ticket en de app wisselt het ticket in voor een token.
+
+00:05:20.000 --> 00:05:24.720
+Je wachtwoord blijft hetzelfde. Dat is één workflow en het is de meest voorkomende, maar het is niet de enige.
+
+00:05:24.940 --> 00:05:30.640
+Waarom is er niet gewoon één o-out workflow? Je vraagt je misschien af waarom dezelfde standaard er zo verschillend uitziet, afhankelijk van de app.
+
+00:05:30.760 --> 00:05:37.000
+Het antwoord is dat een workflow simpelweg de reeks stappen is die een app volgt om toegang te krijgen en verschillende apps hebben inderdaad verschillende stappen nodig.
+
+00:05:37.000 --> 00:05:43.820
+De standaard workflow, die we zojuist hebben besproken, is de autorisatiecode workflow, meestal met de PKCE-beveiligingsfunctie eraan toegevoegd.
+
+00:05:43.880 --> 00:05:49.480
+Je gebruikt het wanneer een echt persoon inlogt, wat geldt voor de meeste webapps, de meeste mobiele apps en alles met een inlogscherm.
+
+00:05:49.720 --> 00:05:52.060
+Stel je nu eens voor dat er helemaal geen persoon bij betrokken is.
+
+00:05:52.300 --> 00:05:56.600
+Stel je voor dat twee services om drie uur ochtends met elkaar communiceren, zonder dat er iemand in de buurt is om ergens op te klikken.
+
+00:05:56.760 --> 00:05:58.240
+Dat is de client credentials flow.
+
+00:05:58.440 --> 00:06:03.120
+De app bewijst zichzelf met behulp van zijn eigen idee en een geheim en krijgt een token zonder tussenkomst van een gebruiker.
+
+00:06:03.120 --> 00:06:06.280
+Er is geen toestemmingsscherm, omdat er geen mens is om toestemming te vragen.
+
+00:06:06.420 --> 00:06:08.840
+De device flow behandelt apparaten die niet kunnen typen.
+
+00:06:09.040 --> 00:06:11.540
+Denk aan een smart tv of een commando regelprogramma.
+
+00:06:11.680 --> 00:06:14.200
+Het apparaat toont je een korte code en een webadres.
+
+00:06:14.400 --> 00:06:21.220
+Je opent dat adres op je telefoon, voert de code in en keurt deze goed, waarna de tv toegang krijgt terwijl je wachtwoord op je telefoon blijft staan.
+
+00:06:21.400 --> 00:06:24.960
+Er is nog één onderdeel dat eigenlijk geen flow is, namelijk het refresh token.
+
+00:06:25.160 --> 00:06:29.460
+Hiermee kan een app later een nieuw wachtwoord ophalen zonder dat je elk uur terug naar een inlogscherm hoeft te gaan.
+
+00:06:29.640 --> 00:06:31.600
+We zullen dit zo meteen uitgebreider bespreken.
+
+00:06:31.600 --> 00:06:36.040
+Er zijn ook twee oudere flows die je bijna moet kennen, vooral zodat je ze als verouderd kunt herkennen.
+
+00:06:36.200 --> 00:06:41.360
+De implicite flow gaf het wachtwoord rechtstreeks via de browser terug, waardoor het gemakkelijk kon uitlekken, dus die is nu verouderd.
+
+00:06:41.480 --> 00:06:47.280
+De wachtwoord grant vroeg je om je wachtwoord rechtstreeks in de app in te typen, wat het hele doel van de standaard teniet doet, dus die is ook verouderd.
+
+00:06:47.400 --> 00:06:50.720
+De huidige richtlijnen zijn hierover heel duidelijk, gebruik ze niet in nieuwe toepassingen.
+
+00:06:50.900 --> 00:06:55.700
+Het is verstandig om te stoppen met het onthouden van flow-namen en in plaats daarvan één simpele vraag te stellen over elke app die je gebruikt.
+
+00:06:55.700 --> 00:07:01.060
+Het komt erop neer of een persoon inlogt of een machine met een andere machine communiceert en of het apparaat überhaupt kan typen.
+
+00:07:01.200 --> 00:07:04.040
+Het antwoord vertelt je welke flow op de achtergrond actief is.
+
+00:07:04.240 --> 00:07:10.060
+Eén standaard dekt dus een persoon die inlogt, een server die met een andere server communiceert en een televisie in je woonkamer.
+
+00:07:10.280 --> 00:07:14.580
+Het onderliggende idee is hetzelfde en de stappen veranderen om bij de situatie te passen.
+
+00:07:14.740 --> 00:07:17.560
+De twee tokens en de scope die ervoor zorgt dat ze betrouwbaar blijven.
+
+00:07:17.740 --> 00:07:21.460
+Elke workflow die we zojuist hebben besproken eindigt op dezelfde manier, de app heeft een token in handen.
+
+00:07:21.460 --> 00:07:24.380
+Het is daarom de moeite waard om even stil te staan bij wat een token precies is.
+
+00:07:24.520 --> 00:07:26.300
+Het toegangstoken is de toegangspas zelf.
+
+00:07:26.480 --> 00:07:32.300
+Het is een stukje data dat aangeeft dat de app gemachtigd is om namens jou een specifieke handeling uit te voeren en het is meestal zo ontworpen dat het na korte tijd verloopt.
+
+00:07:32.480 --> 00:07:35.700
+Wanneer de app je agenda wil opvragen, toont deze het token aan de resource server.
+
+00:07:35.900 --> 00:07:38.780
+De server controleert het token en geeft alleen de toegestaande gegevens door.
+
+00:07:38.960 --> 00:07:41.820
+Als het token ontbreekt of is verlopen, wordt het verzoek niet verwerkt.
+
+00:07:42.020 --> 00:07:47.380
+Dat ene detail, het feit dat de toegangspas verloopt, zorgt voor meer verborgen beveiligingsfuncties dan bijna al het andere in de standaard.
+
+00:07:47.380 --> 00:07:52.260
+Omdat toegangstokens verlopen, hebben apps een manier nodig om te blijven werken zonder je om de paar minuten te onderbreken.
+
+00:07:52.480 --> 00:07:53.600
+Dat is het vernieuwingstoken.
+
+00:07:53.800 --> 00:07:59.040
+Dit is een langer geldige authenticatiecode die de app zorgvuldig bewaart en inwisselt voor nieuwe toegangstokens wanneer de oude verlopen.
+
+00:07:59.240 --> 00:08:06.140
+Als de toegangstoken een dagpas is, is de vernieuwingstoken de lidmaatschapskaart waarmee je een nieuwe dagpas krijgt en dat is precies waarom deze zo goed beveiligd moet worden.
+
+00:08:06.380 --> 00:08:09.040
+Dan is er nog het onderdeel dat alles binnen de scope houdt.
+
+00:08:09.140 --> 00:08:11.960
+Een scope is een label dat precies aangeeft wat de app mag doen.
+
+00:08:12.160 --> 00:08:15.820
+Je agenda lezen is één scope en namens jouw e-mails versturen is een andere.
+
+00:08:15.820 --> 00:08:19.120
+Daarom vraagt een planningsap om je agenda te zien en niet je inbox.
+
+00:08:19.280 --> 00:08:22.100
+Het is niet beleefd, maar het vraagt om een specifieke scope.
+
+00:08:22.240 --> 00:08:25.560
+Dus als er om meer gevraagd zou worden, zou het toestemmingsscherm je meer laten zien.
+
+00:08:25.820 --> 00:08:28.520
+Vergelijk dat met een wachtwoord en het verschil wordt duidelijk.
+
+00:08:28.660 --> 00:08:31.780
+Een wachtwoord is voor altijd je hele account en kan niet worden beperkt.
+
+00:08:31.940 --> 00:08:34.100
+Een token is beperkt tot wat je hebt goedgekeurd.
+
+00:08:34.300 --> 00:08:38.000
+Het verloopt automatisch en je kunt het vaak intrekken zonder je wachtwoord te wijzigen.
+
+00:08:38.180 --> 00:08:40.480
+Je hebt scopes wel eens gezien zonder ooit het woord te kennen.
+
+00:08:40.480 --> 00:08:47.800
+Elke keer dat een toestemmingsscherm aangeeft dat een app je bestanden wil lezen of namens jouw e-mails wil versturen, worden de scopes in duidelijke taal weergegeven, zodat je zelf kunt beslissen.
+
+00:08:47.940 --> 00:08:51.980
+Het probleem is echter dat tokens nog steeds gestolen kunnen worden als een app er onzorgvuldig mee omgaat.
+
+00:08:52.100 --> 00:08:55.000
+En dat is precies waarom het volgende deel van het verhaal zo belangrijk is.
+
+00:08:55.220 --> 00:09:01.300
+Waar OAuth zich bevindt binnen Microsoft 365 en Azure, komt de theorie tot uiting in de tools waarmee je dagelijks werkt.
+
+00:09:01.460 --> 00:09:07.520
+Als je met Microsoft 365 werkt, vertrouw je al jaren op OAuth, vaak zonder het woord ooit hardop uit te spreken.
+
+00:09:07.520 --> 00:09:11.160
+De machtigingsschermen waar je doorheen klikt, vormen de zichtbare kant van dit alles.
+
+00:09:11.400 --> 00:09:13.560
+Begin bij de inlogserver, want die heeft een naam.
+
+00:09:13.720 --> 00:09:19.380
+De versie van Microsoft heet Microsoft Entra ID, die de meeste mensen nog kennen onder de oude naam Azure Active Directory.
+
+00:09:19.660 --> 00:09:24.660
+Microsoft kondigde de naamswijziging aan op 11 juli 2023 en beide namen verwijzen naar dezelfde service.
+
+00:09:24.920 --> 00:09:26.720
+Laat je dus niet in de war brengen door de verandering.
+
+00:09:26.980 --> 00:09:30.640
+Denk vervolgens na over waar je Microsoft 365 gegevens zich bevinden.
+
+00:09:30.640 --> 00:09:37.480
+Je Teams berichten, je SharePoint sites, je OneDrive bestanden en je Outlook mail zijn allemaal toegankelijk via één toegangspoort, Microsoft Graph.
+
+00:09:37.640 --> 00:09:42.520
+Elke keer dat een app namens u iets leest of schrijft achter die toegangspoort, draagt deze een OAuth toegangstoken met zich mee.
+
+00:09:42.760 --> 00:09:46.700
+Dat token is de reden waarom een app toegang kan krijgen tot uw bestanden zonder uw wachtwoord te kennen.
+
+00:09:46.920 --> 00:09:52.780
+Voordat een app zo ver kan komen, moet deze echter geregistreerd worden bij het Microsoft Identity platform en moeten er machtigingen aan worden verleend.
+
+00:09:52.980 --> 00:09:55.840
+Dit is het gedeelte dat u dagelijks ziet als het scherm met machtigingen.
+
+00:09:55.840 --> 00:10:02.060
+Microsoft verdeelt deze machtigingen in twee categorieën die vrijwel alle verwarrende zaken die u ooit bent tegengekomen, verklaren.
+
+00:10:02.240 --> 00:10:04.640
+De eerste categorie heet gedelegeerde machtiging.
+
+00:10:04.800 --> 00:10:08.160
+Hier handelt de app namens u en heeft deze alleen toegang tot datgene waar u al toegang toe hebt.
+
+00:10:08.320 --> 00:10:10.420
+En niets meer, omdat de app tijdelijk uw identiteit gebruikt.
+
+00:10:10.560 --> 00:10:12.860
+Als u een bestand niet kunt zien, kan de app dat ook niet.
+
+00:10:13.060 --> 00:10:16.680
+Dit is de veiligste van de twee en Microsoft raadt deze aan wanneer dat voldoende is.
+
+00:10:16.840 --> 00:10:19.100
+De tweede categorie heet applicatiemachtiging.
+
+00:10:19.100 --> 00:10:22.280
+Hier handelt de app zelfstandig, zonder dat er een gebruiker is aangemeld.
+
+00:10:22.280 --> 00:10:27.280
+Dit maakt de app krachtig, omdat deze toegang heeft tot alles wat onder de machtiging valt, binnen de hele organisatie.
+
+00:10:27.480 --> 00:10:29.960
+Daarom kan alleen een beheerder deze machtigingen goedkeuren.
+
+00:10:30.140 --> 00:10:32.680
+Een gewone gebruiker kan een app goedkeuren voor toegang tot zijn eigen gegevens,
+
+00:10:32.880 --> 00:10:36.060
+terwijl voor applicatierechten iemand met beheerdersrechten over de gehele ten een toestemming nodig is.
+
+00:10:36.200 --> 00:10:39.120
+Je kunt beide soorten toestemmingen herkennen aan de manier waarop apps om toegang vragen.
+
+00:10:39.340 --> 00:10:43.560
+Wanneer een kleine app je persoonlijk vraagt om toestemming te geven voor het lezen van je profiel, is dat gedelegeerd.
+
+00:10:43.760 --> 00:10:46.800
+Wanneer je IT-team een tool uitrolt die alle mailboxen in het bedrijf leest,
+
+00:10:46.800 --> 00:10:49.900
+is dat applicatietoestemming en heeft een beheerder daarvoor toestemming gegeven.
+
+00:10:50.060 --> 00:10:54.100
+Er is een praktische reden waarom dit belangrijk voor je is, zelfs als je nooit een regelcode schrijft.
+
+00:10:54.300 --> 00:10:57.200
+Wanneer er een scherm met toestemmingen verschijnt in Teams of Outlook,
+
+00:10:57.340 --> 00:11:01.840
+ben jij de resource-eigenaar van eerder en bepaal jij hoeveel van je eigen gegevens een app mag gebruiken.
+
+00:11:02.360 --> 00:11:06.400
+Microsoft's eigen richtlijnen blijven terugkomen op één regel, minimale bevoegdheden.
+
+00:11:06.620 --> 00:11:08.780
+Geef de app de kleinste toestemming die nodig is.
+
+00:11:08.960 --> 00:11:13.140
+Als een app alleen je profiel hoeft te lezen, moet deze alleen om lezen vragen en niet om lezen en schrijven.
+
+00:11:13.140 --> 00:11:17.480
+Lezen en schrijven is een grotere toestemming en er is geen reden om niet te verlenen als de kleinere toestemming voldoende is.
+
+00:11:17.660 --> 00:11:19.680
+De fouten en beperkingen die het waard zijn om te kennen.
+
+00:11:19.920 --> 00:11:24.060
+Nu het eerlijke gedeelte, Outlook is veilig als het goed is gebouwd en onbetrouwbaar als dat niet het geval is.
+
+00:11:24.280 --> 00:11:27.860
+Dit is ook waar dat ene detail van het begin van de aflevering eindelijk naar voren komt.
+
+00:11:28.040 --> 00:11:33.060
+De meest voorkomende fout, en het detail waar ik je op waarschuwde, is het behandelen van Outlook als een inlogsysteem.
+
+00:11:33.200 --> 00:11:35.560
+Het verleent toegang, maar het bewijst niet wie je bent.
+
+00:11:35.800 --> 00:11:38.700
+Die twee functies lijken op elkaar, maar ze zijn in werkelijkheid verschillend.
+
+00:11:38.700 --> 00:11:43.420
+Daarom is er een aanvullende standaard, OpenID Connect, bovenop Outlook gebouwd om de identiteit te beheren.
+
+00:11:43.580 --> 00:11:48.280
+Wanneer een ontwikkelaar die laag overslaat, kan hij of zij uiteindelijk een token vertrouwen dat helemaal niet bedoeld was om iets te bewijzen.
+
+00:11:48.440 --> 00:11:50.840
+De tweede fout is slordige afhandeling van redirects.
+
+00:11:50.840 --> 00:11:55.000
+Denk terug aan het bericht dat de app aan het begin verstuurde, het bericht dat aangaf waar je naartoe teruggestuurd moest worden.
+
+00:11:55.220 --> 00:12:02.300
+Dat adres wordt de redirect genoemd, en als er niet zorgvuldig op wordt gelet, kan een aanvaller zijn eigen adres invoeren en de code onderscheppen die bedoeld is voor de echte app.
+
+00:12:02.300 --> 00:12:07.300
+De huidige beste praktijk is exacte matching, dus alleen het precieze, vooraf goedgekeurde adres wordt geaccepteerd.
+
+00:12:07.440 --> 00:12:11.120
+De derde fout is het overslaan van PKCE bij apps die geen geheim kunnen bewaren.
+
+00:12:11.120 --> 00:12:16.780
+Mobiele apps en apps die volledig in de browser draaien, kunnen geen verborgen wachtwoord veilig opslaan, waardoor ze een aantrekkelijk doelwit zijn.
+
+00:12:17.060 --> 00:12:21.100
+PKCE is precies voor deze situatie ontwikkeld en er is geen goede reden om het achterwege te laten.
+
+00:12:21.320 --> 00:12:23.720
+De vierde fout is simpelweg een kwestie van oude gewoonten.
+
+00:12:23.720 --> 00:12:36.320
+De impliciete flow en de wachtwoordverlening worden nog steeds gebruikt in oudere software, ondanks dat de huidige beveiligingsrichtlijnen, gepubliceerd als RFC 9700 in januari 2025, ontwikkelaars adviseren om hiermee te stoppen en in plaats daarvan te vertrouwen op de autorisatiecode flow met PKCE.
+
+00:12:36.520 --> 00:12:38.840
+Er zijn echter ook andere beperkingen dan de fouten zelf.
+
+00:12:39.040 --> 00:12:43.480
+Tokens verlopen, en hoewel dat een veiligheidsmaatregel is, betekent het dat apps de verlenging zorgvuldig moeten afhandelen.
+
+00:12:43.860 --> 00:12:46.680
+Toegangintrekken gebeurt niet altijd direct overal waar deze is verleend.
+
+00:12:46.680 --> 00:12:53.860
+Omdat de standaard flexibel is, kunnen twee implementaties zich anders gedragen, waardoor dezelfde knop aan de ene kant soepel aanvoelt en aan de andere kant stroef.
+
+00:12:53.980 --> 00:12:56.040
+Dit alles betekent niet dat OAuth kwetsbaar is.
+
+00:12:56.220 --> 00:13:00.100
+Het betekent dat de veiligheid voortkomt uit het volgen van de regels, en die regels zijn niet ingewikkeld.
+
+00:13:00.260 --> 00:13:05.680
+Gebruik de moderne flow, voeg PKCE toe, zorg voor een exacte overeenkomst met de redirect en beschouw een token nooit als identiteitsbewijs.
+
+00:13:06.400 --> 00:13:13.520
+De richting die we opgaan is een opgeschoonde versie genaamd OAuth 2.1 die deze best practices integreert, zodat het veilige pad ook het standaard pad is.
+
+00:13:13.520 --> 00:13:15.700
+Voor jou is de praktische conclusie klein.
+
+00:13:15.700 --> 00:13:20.580
+Wanneer je een scherm met machtigingen ziet, lees het dan goed, want het laat je precies zien welke toegang een app vraagt.
+
+00:13:20.760 --> 00:13:22.600
+Wat je moet onthouden en één vraag voor jou.
+
+00:13:22.840 --> 00:13:24.160
+Dit is waar we zijn uitgekomen.
+
+00:13:24.360 --> 00:13:29.900
+OAuth 2.0 is de standaard waarmee een app een beperkt, tijdelijk deel van je toegang kan lenen in plaats van je wachtwoord te bewaren.
+
+00:13:30.000 --> 00:13:35.040
+Het werkt als een handshake tussen vier partijen, jij, de app, de inlogserver en de locatie waar je gegevens worden opgeslagen.
+
+00:13:35.240 --> 00:13:37.860
+Het eindigt met een token met een beperkte rijkwijte dat verloopt.
+
+00:13:37.860 --> 00:13:46.640
+In de wereld van Microsoft verloopt die handshake via Microsoft Entra ID en zo krijgen apps toegang tot je Teams, SharePoint, OneDrive en Outlook gegevens via Microsoft Graph.
+
+00:13:46.800 --> 00:13:50.800
+Het is geen magie en je kunt het allemaal in één adem aan een collega uitleggen.
+
+00:13:50.980 --> 00:13:52.540
+Dat brengt me bij mijn vraag voor jou.
+
+00:13:52.540 --> 00:13:56.640
+Wanneer heb je voor het laatst de machtigingen gelezen die een app vraagt voordat je op, accepteren, klikt.
+
+00:13:56.860 --> 00:14:00.960
+Laat het me weten in de reacties, want ik ben oprecht benieuwd hoeveel van ons de tijd nemen om dat scherm te bekijken.
+
+00:14:00.960 --> 00:14:09.000
+Als dit onderwerp je minder intimiderend lijkt, abonneer je dan op M365FM om de tools en de mindset te leren kennen die de toekomst van werk vormgeven.

@@ -1,0 +1,4813 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:13.860
+Oto problem, który stale obserwuję w produkcji. Zespół przesyła telemetrię z zakładu do Azure za pomocą usługi, która wydawała się właściwa podczas pierwszych warsztatów, by po pół roku odkryć, że ścieżka danych nie obsługuje rzeczywistego działania fabryki.
+
+00:00:14.280 --> 00:00:24.200
+Zarówno i od Hub, jak i Event Hubs mogą odbierać zdarzenia. Tu zaczyna się zamieszanie. Jeden służy do obsługi konkretnego urządzenia w systemie, podczas gdy drugi przesyła duże strumienie danych do wielu odbiorców.
+
+00:00:24.200 --> 00:00:30.420
+Rozdzielmy więc sterowanie urządzeniami od przetwarzania strumieniowego, a następnie połączmy je w architekturę fabryczną, która rzeczywiście się skaluje.
+
+00:00:30.640 --> 00:00:36.900
+Zaczniemy od problemów na hali produkcyjnej, a nie od strony produktu Azure. Zakład, który nie potrafi wyjaśnić własnej ścieżki danych.
+
+00:00:37.140 --> 00:00:40.860
+Wyobraź sobie typowy zakład, a nie pokazowe stanowisko z trzema czujnikami na stole.
+
+00:00:41.140 --> 00:00:52.060
+Masz sterowniki PLC z różnych epok, bramkę brzegową przy każdej linii, system MES śledzący produkcję, system ERP z zamówieniami i danymi materiałowymi, serwer historyczny zaufany przez operatorów oraz raporty Power BI prezentujące wyniki na spotkaniach.
+
+00:00:52.060 --> 00:01:00.540
+Gdzieś poza tym wszystkim jest Azure. Zazwyczaj jest też Data Lake, procesor strumieniowy, być może Microsoft Fabric i kilka aplikacji chmurowych do utrzymania ruchu lub jakości.
+
+00:01:00.740 --> 00:01:03.020
+Każda z tych części może działać poprawnie samodzielnie.
+
+00:01:03.180 --> 00:01:07.200
+Kłopoty zaczynają się, gdy ktoś pyta, jak pojedynczy sygnał maszyny trafił z linii do raportu.
+
+00:01:07.400 --> 00:01:09.640
+Weźmy znacznik temperatury z pieca na czwartej linii.
+
+00:01:09.820 --> 00:01:13.520
+Sterownik PLC go udostępnia, bramka odczytuje, a serwer historyczny może zapisywać go lokalnie.
+
+00:01:13.720 --> 00:01:15.300
+Bramka przesyła go również do Azure.
+
+00:01:15.300 --> 00:01:22.560
+Wtedy jeden pulpit nawigacyjny pokazuje średnią 5-minutową, drugi raport wartość maksymalną, a trzeci system zgłasza alarm na podstawie innej kopii tego samego sygnału.
+
+00:01:22.720 --> 00:01:24.440
+Nikt nie kłamie. To jest gorsze.
+
+00:01:24.660 --> 00:01:30.260
+Każdy zespół wskazuje na dane, ale nie potrafią wskazać jednej uzgodnionej ścieżki, jednego znaczenia i jednego wyraźnego właściciela.
+
+00:01:30.420 --> 00:01:34.040
+Inżynier utrzymania ruchu widzi trend temperatury i pyta, czy czujnik nadal działa.
+
+00:01:34.320 --> 00:01:37.260
+Zespół danych pyta, który punkt końcowy w chmurze odebrał zdarzenie.
+
+00:01:37.500 --> 00:01:40.440
+Dział operacyjny pyta, która wartość decyduje o ocenie jakości.
+
+00:01:40.440 --> 00:01:49.560
+Do tego momentu spotkanie przestało dotyczyć pieca. Dotyczy zaufania. Staje się to szczególnie niezręczne, gdy zakład łączy urządzenia poprzez mieszankę bezpośrednich połączeń i bramek brzegowych.
+
+00:01:49.780 --> 00:01:52.060
+Bramka może reprezentować całą linię produkcyjną.
+
+00:01:52.300 --> 00:01:57.520
+Może zbierać dane z 20 sterowników PLC, normalizować niektóre znaczniki, odrzucać inne i przesyłać podzbiór do chmury.
+
+00:01:57.760 --> 00:02:05.940
+Może to być rozsądny projekt, ale tylko wtedy, gdy ktoś wyjaśni, jakiej tożsamości używa bramka, jakie urządzenia za nią stoją i co się dzieje, gdy sama bramka budzi wątpliwości.
+
+00:02:05.940 --> 00:02:14.420
+Dział operacyjny zazwyczaj zadaje praktyczne pytanie, kto odpowiada za to połączenie z maszyną, zadaje inne, równie słuszne pytanie, kto jest właścicielem poświadczeń.
+
+00:02:14.560 --> 00:02:16.940
+Pytania te powinny prowadzić do tej samej odpowiedzi.
+
+00:02:17.160 --> 00:02:22.820
+W wielu zakładach tak nie jest. Zespół odzna zasób fizyczny, jego lokalizację oraz technika, który może go wymienić.
+
+00:02:23.040 --> 00:02:31.320
+Zespół chmurowy wie, że ciąg połączeniowy istnieje w pliku konfiguracyjnym, choć może nie wiedzieć, czy należy on do bramy liniowej, jednostki testowej, czy czyjejś tymczasowej integracji sprzed roku.
+
+00:02:31.320 --> 00:02:37.380
+Taka konfiguracja działa, dopóki nie przestanie. Wyobraźmy sobie, że brama zaczyna wysyłać błędne dane lub że jej poświadczenia mogły wycieknąć.
+
+00:02:37.580 --> 00:02:41.360
+Zespół do spraw. Bezpieczeństwa chce odciąć to jedno źródło na czas prowadzenia dochodzenia.
+
+00:02:41.620 --> 00:02:49.760
+Zakład chce, aby reszta linii działała. Jednak jedyną opcją może być rotacja wspólnego klucza dostępu używanego przez kilka bram, co odcina więcej niż tylko to jedno sprawdzane urządzenie.
+
+00:02:49.960 --> 00:02:52.880
+W ten sposób problem z tożsamością przekształcił się w problem produkcyjny.
+
+00:02:53.020 --> 00:02:55.220
+Ten problem widać również na pulpitach nawigacyjnych.
+
+00:02:55.400 --> 00:02:59.360
+Raport może wyglądać przejrzyście, odświeżać się na czas, a mimo to opierać się na słabej architekturze.
+
+00:02:59.360 --> 00:03:09.640
+Wizualizacja informuje tylko, że dane dotarły. Nie mówi, czy źródło nadal jest autoryzowane, czy urządzenie może otrzymać zmianę konfiguracji, ani czy inny odbiorca może odtworzyć tę samą telemetrię po zmianie logiki.
+
+00:03:09.820 --> 00:03:14.300
+Pulpit nawigacyjny to tylko końcowy odcinek długiego rurociągu. Nie naprawi on samego rurociągu.
+
+00:03:14.520 --> 00:03:17.540
+Zanim więc porównamy usługi Azure, nazwijmy wyraźnie ten błąd.
+
+00:03:17.600 --> 00:03:20.860
+Zespoły traktują wszystkie przychodzące dane maszynowe jako ten sam rodzaj ruchu.
+
+00:03:21.060 --> 00:03:24.120
+Widzą zdarzenie, wybierają centrum z event w nazwie i przechodzą dalej.
+
+00:03:24.120 --> 00:03:28.340
+Ale odczyt tożsamości urządzenia przez maszynę oraz strumień do analityki są ze sobą powiązane.
+
+00:03:28.340 --> 00:03:30.200
+Nie jest to jednak to samo zadanie.
+
+00:03:30.440 --> 00:03:31.020
+Złe pytanie.
+
+00:03:31.540 --> 00:03:32.740
+Którego centrum użyć?
+
+00:03:32.940 --> 00:03:37.040
+Gdy rozmowa schodzi na Azure, ktoś zazwyczaj pyta, którego centrum powinniśmy użyć?
+
+00:03:37.240 --> 00:03:40.680
+Brzmi to rozsądnie, ale rozpoczyna przegląd architektury od niewłaściwej strony.
+
+00:03:41.000 --> 00:03:42.740
+Zacznij od ruchu, a nie od nazwy usługi.
+
+00:03:43.000 --> 00:03:45.440
+Zakład nie wysyła do chmury tylko jednego rodzaju danych.
+
+00:03:45.680 --> 00:03:51.040
+Wysyła różne rodzaje informacji, które zachowują się odmiennie, niosą inne ryzyko i wymagają innego traktowania po dotarciu.
+
+00:03:51.040 --> 00:03:58.060
+Jeśli potraktujesz wszystko jako ogólną telemetrię, wybierzesz usługę na podstawie listy funkcji, a potem spędzisz kolejny rok na wypełnianiu lub własnym kodem.
+
+00:03:58.220 --> 00:03:59.480
+Najpierw pomyśl o źródle.
+
+00:03:59.640 --> 00:04:04.740
+Czy jest to zarządzane urządzenie polowe, które potrzebuje znanej tożsamości, kontrolowanego połączenia i sposobu na otrzymanie konfiguracji?
+
+00:04:04.820 --> 00:04:09.580
+Czy może zaufana brama liniowa, która już znajduje się wewnątrz Twojej granicy od i wysyła gęsty, znormalizowany strumień?
+
+00:04:09.700 --> 00:04:14.200
+A może jedno i drugie, gdzie brama wymaga zarządzania, ale jej dane wymagają szerokiego przetwarzania strumieniowego?
+
+00:04:14.200 --> 00:04:16.000
+To prowadzi do różnych projektów.
+
+00:04:16.180 --> 00:04:18.080
+Weźmy bramkę przy linii pakującej.
+
+00:04:18.260 --> 00:04:25.780
+Odczytuje ona dane o PCUA z kilku maszyn, stosuje lokalny kontrakt danych i publikuje liczby cykli, alarmy, odczyty energii oraz sygnały jakości.
+
+00:04:26.020 --> 00:04:32.620
+Jeśli musisz wiedzieć, która bramka się połączyła, wyłączyć konkretną bramkę podczas incydentu lub zmienić jej ustawienia raportowania, gdy jest offline,
+
+00:04:32.760 --> 00:04:37.140
+masz potrzebę zarządzania urządzeniami, która nie znika tylko dlatego, że bramka wysyła też dużo danych.
+
+00:04:37.340 --> 00:04:40.440
+Teraz weźmy centralną usługę danych wewnątrz Twojej platformy chmurowej.
+
+00:04:40.440 --> 00:04:45.200
+Otrzymuje ona znormalizowane zdarzenia produkcyjne z kilku zaufanych integracji zakładowych i przesyła je do analityki.
+
+00:04:45.380 --> 00:04:47.600
+Nikt nie musi aktualizować jej oprogramowania układowego.
+
+00:04:47.860 --> 00:04:50.600
+Nikt nie potrzebuje chmurowego zapisu jej pożądanej konfiguracji.
+
+00:04:50.800 --> 00:04:54.740
+Kwestią jest przepustowość, równoległe odczyty, retencja i odzyskiwanie po awarii odbiorcy.
+
+00:04:54.900 --> 00:04:56.180
+To jest problem strumieniowy.
+
+00:04:56.420 --> 00:04:58.580
+Widać, dlaczego słowo CHUB powoduje problemy.
+
+00:04:58.720 --> 00:05:00.400
+Obie usługi przyjmują przychodzące dane.
+
+00:05:00.660 --> 00:05:02.900
+Obie mogą być częścią architektury czasu rzeczywistego.
+
+00:05:03.100 --> 00:05:06.820
+Obie mogą łączyć się z przetwarzaniem końcowym, ale wspólne wejście nie oznacza wspólnej odpowiedzialności.
+
+00:05:06.820 --> 00:05:11.800
+Tak samo jak przełącznik sieciowy i baza danych produkcyjnych nie rozwiązują tego samego problemu tylko dlatego, że przepływają przez nie dane.
+
+00:05:12.020 --> 00:05:14.060
+Nazwa usługi to szczegół implementacyjny.
+
+00:05:14.240 --> 00:05:16.060
+Wzorzec komunikacji jest najważniejszy.
+
+00:05:16.280 --> 00:05:21.540
+Dlatego kiedy oceniam architekturę produkcyjną, proszę zespół o rozdzielenie przepływów, zanim ktokolwiek otworzy portal Azure.
+
+00:05:21.760 --> 00:05:30.980
+Umieść telemetrię w jednej kolumnie, polecenia w drugiej, stan konfiguracji w trzeciej, a komunikaty przepływu pracy biznesowej, gdzie indziej, ponieważ często wymagają one zupełnie innego modelu dostarczania i własności.
+
+00:05:30.980 --> 00:05:38.300
+Telemetria opisuje to, co się stało, zakończony cykl, odczyt wibracji, przekraczający limit, silnik pobrał określoną ilość prądu w danym czasie.
+
+00:05:38.540 --> 00:05:43.320
+Telemetria może napływać często i kilka systemów może potrzebować odczytać ten sam strumień z różnych powodów.
+
+00:05:43.460 --> 00:05:45.200
+Polecenia działają w drugą stronę.
+
+00:05:45.400 --> 00:05:49.740
+Aplikacja w chmurze żąda akcji od urządzenia lub bramki i oczekuje jakiejś formy odpowiedzi.
+
+00:05:49.940 --> 00:05:54.900
+W fabryce takie żądanie nigdy nie powinno omijać modelu bezpieczeństwa zakładu, ani odbierać władzy sterownikowi PLC.
+
+00:05:54.900 --> 00:06:01.900
+Mimo to żądanie odświeżenia połączenia bramki, zebrania diagnostyki lub rozpoczęcia kontrolowanego zadania należy do innej ścieżki niż próbka temperatury.
+
+00:06:02.140 --> 00:06:03.900
+Stan konfiguracji jest jeszcze inny.
+
+00:06:04.120 --> 00:06:10.320
+Załóżmy, że bramka powinna zgłosić zatwierdzoną wersję oprogramowania, użyć zdefiniowanej reguły próbkowania lub zastosować nazwane mapowanie receptur.
+
+00:06:10.480 --> 00:06:14.640
+Chmura może żądać tego stanu, podczas gdy bramka raportuje to, co faktycznie uruchamia.
+
+00:06:14.820 --> 00:06:17.680
+Ta wymiana musi przetrwać tymczasową utratę łączności.
+
+00:06:17.920 --> 00:06:21.060
+To nie jest ciągły strumień zdarzeń, ani natychmiastowe polecenie.
+
+00:06:21.060 --> 00:06:23.320
+Przepływ pracy biznesowej ma własne zasady.
+
+00:06:23.520 --> 00:06:28.040
+Wstrzymanie jakościowe, zlecenie konserwacji czy potwierdzenie produkcji to nie jest kolejne zdarzenie z czujnika.
+
+00:06:28.240 --> 00:06:29.520
+Ktoś odpowiada za tę pracę.
+
+00:06:29.740 --> 00:06:33.300
+System musi śledzić, czy praca została wykonana, nie powiodła się, czy wymaga uwagi.
+
+00:06:33.540 --> 00:06:42.000
+Wysyłanie surowych zmian tagów bezpośrednio do systemu ERP tylko dlatego, że wszystko jest sterowane zdarzeniami to jeden z tych pomysłów, które brzmią nowocześnie, dopóki zduplikowany komunikat nie wywoła prawdziwego chaosu operacyjnego.
+
+00:06:42.220 --> 00:06:45.540
+Dlatego zmapuj źródło, rodzaj informacji, kierunek przepływu i wymagany wynik.
+
+00:06:45.720 --> 00:06:47.480
+Zapytaj, kto jest właścicielem producenta.
+
+00:06:47.480 --> 00:06:50.080
+Zapytaj, kto może odciąć tego producenta, jeśli coś pójdzie nie tak.
+
+00:06:50.240 --> 00:06:52.320
+Zapytaj, czy chmura musi komunikować się zwrotnie.
+
+00:06:52.520 --> 00:06:57.360
+Zapytaj, ile niezależnych systemów musi pobierać te dane i czy muszą one przetwarzać je później z poprawioną logiką.
+
+00:06:57.580 --> 00:07:00.200
+Dopiero po uzyskaniu tych odpowiedzi należy wybrać swoje usługi.
+
+00:07:00.380 --> 00:07:02.020
+To nie spowalnia podejmowania decyzji.
+
+00:07:02.220 --> 00:07:08.600
+Pozwala wcześnie wyeliminować pozorną prostotę, co jest tańsze niż przebudowa odtwarzania tożsamości lub ścieżek sterowania, gdy zakład jest już od nich zależny.
+
+00:07:08.600 --> 00:07:17.000
+Daje to również wszystkim wspólny język na kolejny etap, co dokładnie liczy się jako zdarzenie na hali produkcyjnej, zdarzenia, komunikaty, stan i polecenia.
+
+00:07:17.220 --> 00:07:20.440
+Zanim wybierzesz usługę, nadaj każdemu elementowi ruchu jego prawdziwą nazwę.
+
+00:07:20.620 --> 00:07:24.140
+Brzmi to niemal zbyt podstawowo, ale właśnie w tym miejscu architektury zaczynają się rozmywać.
+
+00:07:24.360 --> 00:07:28.860
+Strumień liczb może wyglądać jak strumień liczb, dopóki ktoś nie spróbuje użyć go do niewłaściwego zadania.
+
+00:07:29.100 --> 00:07:31.380
+Zdarzenie to fakt powiązany z punktem w czasie.
+
+00:07:31.380 --> 00:07:36.660
+Prasa zakończyła cykl o godzinie 10.03. Odczyt wibracji silnika osiągnął określoną wartość.
+
+00:07:36.840 --> 00:07:39.080
+Skaner kodów kreskowych odczytał identyfikator palety.
+
+00:07:39.260 --> 00:07:40.840
+Temperatura pieca przekroczyła limit.
+
+00:07:41.080 --> 00:07:44.880
+Gdy zdarzenie już miało miejsce, nie edytujesz go, aby dopasować je do swojego bieżącego obrazu zakładu.
+
+00:07:45.040 --> 00:07:49.580
+Rejestrujesz je, dodajesz kontekst i pozwalasz systemom niższego rzędu zdecydować, co ono oznacza.
+
+00:07:49.800 --> 00:07:52.580
+Zdarzenia odpowiadają na proste pytanie, co się stało i kiedy.
+
+00:07:52.800 --> 00:07:56.480
+To sformułowanie ma znaczenie, ponieważ zdarzenie nie jest koniecznie prośbą o działanie.
+
+00:07:56.480 --> 00:08:02.280
+Odczyt wibracji może później uruchomić regułę konserwacji, ale sam odczyt jedynie raportuje to, co zaobserwował czujnik.
+
+00:08:02.440 --> 00:08:06.060
+Jeśli zatrzesz te granice, surowe pomiary zaczną zachowywać się jak decyzje biznesowe,
+
+00:08:06.160 --> 00:08:09.880
+a ludzie zaczną tworzyć alarmy, zlecenia pracy i sterowniki na danych bez jasnej umowy.
+
+00:08:10.120 --> 00:08:13.360
+Wyobraź sobie maszynę pakującą, wysyłającą swój licznik cykli co kilka sekund.
+
+00:08:13.520 --> 00:08:14.720
+Każde zliczenie to zdarzenie.
+
+00:08:14.960 --> 00:08:19.620
+Zliczenie to może zasilać obliczenia OEE, tablice linii na żywo oraz magazyn danych do późniejszej analizy.
+
+00:08:19.780 --> 00:08:22.600
+Każdy z tych odbiorców może interpretować zdarzenie na własny użytek,
+
+00:08:22.600 --> 00:08:25.780
+ale żaden z nich nie powinien po cichu zmieniać tego, co zaraportowała maszyna.
+
+00:08:25.880 --> 00:08:27.400
+Polecenie działa w drugą stronę.
+
+00:08:27.580 --> 00:08:30.040
+Nakazuje urządzeniu lub bramie wykonanie jakiejś czynności.
+
+00:08:30.340 --> 00:08:32.300
+Może chmura żąda pakietu diagnostycznego.
+
+00:08:32.580 --> 00:08:36.500
+Może prosi bramę o restart kolektora danych podczas planowanego okna serwisowego.
+
+00:08:36.800 --> 00:08:41.440
+Być może prosi bramkę o sprawdzenie, czy połączenie z serwerem o PCU, a wciąż działa.
+
+00:08:42.100 --> 00:08:45.760
+Polecenie ma swój cel, a nadawca oczekuje działania po stronie urządzenia,
+
+00:08:45.920 --> 00:08:49.080
+odpowiedzi lub przynajmniej jasnego zapisu, że żądanie dotarło.
+
+00:08:49.260 --> 00:08:51.420
+Polecenia wiążą się z odpowiedzialnością.
+
+00:08:51.420 --> 00:08:55.540
+Jeśli polecenie zawiedzie, ktoś musi wiedzieć, czy urządzenie go nie otrzymało, odrzuciło,
+
+00:08:55.620 --> 00:08:58.040
+czy może przekroczono limit czasu lub wystąpił błąd.
+
+00:08:58.160 --> 00:09:02.440
+Dlatego polecenie różni się od zdarzenia z czujnika, które dotarło z opóźnieniem lub wcale.
+
+00:09:02.740 --> 00:09:06.680
+Można tolerować różne rodzaje awarii, ponieważ te dwa strumienie danych znaczą co innego,
+
+00:09:06.800 --> 00:09:08.800
+a w produkcji istnieje tu wyraźna granica.
+
+00:09:09.000 --> 00:09:13.040
+Polecenie z chmury nie staje się sterowaniem maszyną tylko dlatego, że dotarło do bramki brzegowej.
+
+00:09:13.280 --> 00:09:16.460
+Sterownik PLC, systemy bezpieczeństwa i lokalna logika sterowania
+
+00:09:16.460 --> 00:09:19.500
+odpowiadają za wszelkie działania wpływające na ludzi, sprzęt czy produkt.
+
+00:09:19.500 --> 00:09:22.840
+Chmura może zlecić zadanie sterowania, ale warstwa brzegowa musi egzekwować,
+
+00:09:22.940 --> 00:09:24.540
+co to żądanie może, a czego nie może zrobić.
+
+00:09:24.700 --> 00:09:26.200
+Kolejnym zagadnieniem jest stan.
+
+00:09:26.400 --> 00:09:29.680
+Stan opisuje obecny znany parametr obiektu, a nie historię wszystkiego.
+
+00:09:29.820 --> 00:09:30.520
+Co się z nim działo?
+
+00:09:30.680 --> 00:09:33.100
+Pomyśl o bramce z oprogramowaniem w wersji 4.2,
+
+00:09:33.320 --> 00:09:37.140
+która raportuje co 30 sekund i używa zatwierdzonego mapowania dla linii drugiej.
+
+00:09:37.380 --> 00:09:38.600
+To są wartości stanu.
+
+00:09:38.780 --> 00:09:40.660
+Jeśli pytasz, co ta bramka uruchamia teraz,
+
+00:09:40.800 --> 00:09:44.240
+chcesz znać najnowszą odpowiedź, a nie 10 tysięcy poprzednich aktualizacji.
+
+00:09:44.240 --> 00:09:48.600
+Stan zmienia się w czasie, ale nie musisz znać każdej starej wersji, aby zrozumieć obecną.
+
+00:09:48.800 --> 00:09:52.380
+Dzięki temu stan jest przydatny dla ustawień, zdrowia, wersji danych i faktów operacyjnych,
+
+00:09:52.500 --> 00:09:54.520
+które muszą być znane nawet po rozłączeniu urządzenia.
+
+00:09:54.680 --> 00:09:56.960
+Urządzenie może raportować to, co aktualnie widzi.
+
+00:09:57.120 --> 00:09:59.060
+Chmura może zażądać ustawienia docelowego.
+
+00:09:59.340 --> 00:10:04.120
+Gdy urządzenie się połączy, może porównać żądany stan z lokalnym i działać zgodnie z własnymi regułami.
+
+00:10:04.280 --> 00:10:06.120
+Teraz rozważmy komunikat biznesowy.
+
+00:10:06.300 --> 00:10:08.920
+W tym miejscu wiele programów fabrycznych sprawia kłopoty,
+
+00:10:09.040 --> 00:10:11.880
+bo praca biznesowa często trafia do systemu jako telemetria.
+
+00:10:11.880 --> 00:10:15.760
+Komunikat biznesowy informuje system, że pracę trzeba wykonać i monitorować.
+
+00:10:15.960 --> 00:10:18.900
+Stwórz zlecenie konserwacji, wstrzymaj partię z powodów jakościowych,
+
+00:10:19.020 --> 00:10:21.860
+potwierdź, że zlecenie produkcyjne dotarło do konkretnego etapu.
+
+00:10:22.000 --> 00:10:24.600
+To nie są pasywne fakty do odczytania w dowolnym momencie.
+
+00:10:24.880 --> 00:10:27.780
+Tworzą one zobowiązanie, przypisują właściciela i określają status.
+
+00:10:28.020 --> 00:10:29.520
+Ktoś musi taką pracę przetworzyć.
+
+00:10:29.740 --> 00:10:33.000
+Załóżmy, że reguła jakości wykrywa powtarzające się odczyty poza zakresem z pieca.
+
+00:10:33.200 --> 00:10:34.600
+Odczyty pozostają zdarzeniami.
+
+00:10:34.820 --> 00:10:38.020
+Późniejsza instrukcja otwarcia przeglądu jakości staje się pracą biznesową.
+
+00:10:38.020 --> 00:10:42.260
+System MES, system jakości lub platforma konserwacji wymagają zdefiniowanego procesu,
+
+00:10:42.360 --> 00:10:45.640
+w tym ponowień, obsługi duplikatów, odpowiedzialności i potwierdzenia zakończenia.
+
+00:10:45.840 --> 00:10:48.740
+Traktowanie tej pracy jak surowego strumienia telemetrii wywołuje zamieszanie,
+
+00:10:48.860 --> 00:10:51.080
+gdy odbiorca restartuje się i ponownie widzi te same dane.
+
+00:10:51.300 --> 00:10:52.660
+Dlatego używaj słów ostrożnie.
+
+00:10:52.880 --> 00:10:54.580
+Zdarzenia informują o tym, co się wydarzyło.
+
+00:10:54.720 --> 00:10:56.160
+Polecenia żądają wykonania akcji.
+
+00:10:56.400 --> 00:10:58.160
+Stan zapisuje to, co jest aktualnie znane.
+
+00:10:58.320 --> 00:11:00.700
+Komunikaty biznesowe tworzą zadania, które ktoś musi ukończyć.
+
+00:11:00.900 --> 00:11:03.500
+Zarówno i od hub, jak i event hubs mogą odbierać zdarzenia.
+
+00:11:03.500 --> 00:11:08.680
+Wychodzą one jednak od zupełnie innych założeń dotyczących tego, co powinno się dziać przed i po trafieniu zdarzenia do chmury.
+
+00:11:08.840 --> 00:11:12.300
+Pierwszy model myślowy – brama tożsamości kontra autostrada danych.
+
+00:11:12.500 --> 00:11:15.700
+Użyj tego modelu myślowego, zanim porównasz jakąkolwiek funkcję azur.
+
+00:11:15.880 --> 00:11:18.660
+I od hub to kontrolowana brama dla podłączonych urządzeń.
+
+00:11:18.820 --> 00:11:21.000
+Event hubs to autostrada danych za bramą.
+
+00:11:21.200 --> 00:11:23.320
+Kontrolowana brama nie tylko przepuszcza ruch.
+
+00:11:23.540 --> 00:11:28.200
+Sprawdza, kto prosi o wejście, czy to źródło tam pasuje i czy dostęp powinien być kontynuowany.
+
+00:11:28.200 --> 00:11:34.300
+W środowisku przemysłowym tym źródłem może być czujnik komputer brzegowy lub bramka zbierająca dane z grupy sterowników PLC.
+
+00:11:34.520 --> 00:11:39.380
+I od hub traktuje to połączenie jako relację z urządzeniem, a nie tylko ładunek docierający do punktu końcowego.
+
+00:11:39.580 --> 00:11:41.060
+To rozróżnienie zmienia projekt.
+
+00:11:41.320 --> 00:11:45.740
+Gdy bramka łączy się przez i od hub, chmura może traktować ją jako znanego uczestnika systemu.
+
+00:11:45.920 --> 00:11:47.320
+Bramka posiada tożsamość.
+
+00:11:47.520 --> 00:11:48.600
+Może się uwierzytelnić.
+
+00:11:48.780 --> 00:11:52.080
+Dostęp do niej może być zarządzany oddzielnie od innej bramki na innej linii.
+
+00:11:52.080 --> 00:11:57.280
+Chmura może utrzymywać relacje z tym urządzeniem w czasie, zamiast tylko widzieć sekwencję anonimowych komunikatów.
+
+00:11:57.380 --> 00:11:59.840
+Pomyśl o zakładzie z 10 liniami pakującymi.
+
+00:12:00.020 --> 00:12:03.820
+Każda linia ma bramkę brzegową, a każda bramka wysyła dane produkcyjne w górę.
+
+00:12:04.000 --> 00:12:09.000
+Jeśli jedna bramka zaczyna zachowywać się w sposób, któremu nie ufasz, nie chcesz wyłączać całej ścieżki telemetrii dla zakładu.
+
+00:12:09.180 --> 00:12:10.920
+Chcesz zająć się tym jednym połączeniem.
+
+00:12:11.080 --> 00:12:12.180
+To jest problem bramy.
+
+00:12:12.580 --> 00:12:14.440
+Eventhubs zaczyna od innego pytania.
+
+00:12:14.660 --> 00:12:17.120
+Nie pyta o cykl życia tego urządzenia terenowego.
+
+00:12:17.120 --> 00:12:23.880
+Pyta, jak przyjąć wiele przychodzących zdarzeń, utrzymać ich przepływ i pozwolić kilku systemom odczytywać je bez wzajemnego blokowania.
+
+00:12:24.200 --> 00:12:25.600
+To jest problem autostrady.
+
+00:12:25.800 --> 00:12:31.580
+Autostrada nie dba o to, czy pojazd przewozi odczyty temperatury, logi aplikacji, dane o zasilaniu, czy znormalizowane zdarzenia produkcyjne.
+
+00:12:31.720 --> 00:12:36.460
+Potrzebuje pasów ruchu, przepustowości wjazdu i sposobu na zachowanie płynności ruchu, gdy wielu producentów wysyła dane jednocześnie.
+
+00:12:36.760 --> 00:12:38.220
+Eventhubs działa w ten sam sposób.
+
+00:12:38.440 --> 00:12:42.880
+Producenci zapisują zdarzenia w strumieniu, a odbiorcy końcowi odczytują ten strumień zgodnie z własnym harmonogramem.
+
+00:12:42.880 --> 00:12:45.800
+Jeden odbiorca może obliczać o EE niemal w czasie rzeczywistym.
+
+00:12:45.980 --> 00:12:48.480
+Inny może wysyłać wybrane zdarzenia do typu Lake House.
+
+00:12:48.680 --> 00:12:50.620
+Trzeci może szukać wzorców w danych o stanie.
+
+00:12:50.920 --> 00:12:55.620
+Wszyscy potrzebują tych samych faktów operacyjnych, ale nie muszą działać jako jedna aplikacja ani czekać na siebie nawzajem.
+
+00:12:55.820 --> 00:12:57.440
+Strumień zapewnia im to rozdzielenie.
+
+00:12:57.660 --> 00:13:00.800
+Weźmy teraz odczyt z jednego czujnika, np. wartość wibracji silnika.
+
+00:13:01.000 --> 00:13:05.840
+Odczyt ten może przechodzić przez obie usługi w jednej architekturze, lecz każda z nich obsługuje inne zagadnienie.
+
+00:13:05.840 --> 00:13:11.560
+Na granicy i od hub pytanie brzmi, czy brama lub urządzenie wysyłające odczyt ma uprawnienia do połączenia.
+
+00:13:12.880 --> 00:13:19.920
+Pytanie dotyczy tego, czy kilku odbiorców może przetworzyć odczyt na dużą skalę, odzyskać dane po awarii i przejrzeć historię bez spowalniania nadawcy.
+
+00:13:20.120 --> 00:13:21.740
+Ten sam odczyt, inne zadanie.
+
+00:13:21.960 --> 00:13:24.640
+W tym miejscu zespoły często wymuszają fałszywy wybór.
+
+00:13:24.820 --> 00:13:27.960
+Pytają, czy odczyt wibracji powinien trafić do i od hub czy event hubs.
+
+00:13:28.120 --> 00:13:32.640
+Jakby dane mogły istnieć tylko w jednym miejscu, to pytanie pomija ścieżkę, którą pokonują dane.
+
+00:13:32.640 --> 00:13:40.540
+Jeśli źródło wymaga zarządzanej tożsamości w chmurze, kontrolowanej relacji i sposobu na interakcję ze strony chmury i od hub zajmuje miejsce na granicy połączenia.
+
+00:13:40.540 --> 00:13:47.520
+Jeśli telemetria wymaga następnie szerokiej dystrybucji do analityki, raportowania, magazynu i procesów strumieniowych, event hubs zajmuje miejsce w warstwie strumieniowania.
+
+00:13:47.780 --> 00:13:51.500
+Możesz potrzebować obu i nie jest to duplikacja, lecz rozdzielenie odpowiedzialności.
+
+00:13:51.760 --> 00:13:54.660
+Jedna część systemu zarządza zaufaniem na krawędzi chmury.
+
+00:13:54.920 --> 00:13:57.940
+Druga część przesyła dane operacyjne przez szerszą platformę.
+
+00:13:57.940 --> 00:14:07.160
+Próba zmuszenia jednej usługi do wykonania obu zadań może sprawdzić się w małym modelu koncepcyjnym, głównie dlatego, że nikt jeszcze nie zadał trudnych pytań o skalę, reagowanie na incydenty czy drugiego odbiorcę.
+
+00:14:07.420 --> 00:14:09.640
+Systemy produkcyjne w końcu zadają te pytania.
+
+00:14:09.900 --> 00:14:12.280
+W tym modelu zawarte jest też przydatne ostrzeżenie.
+
+00:14:12.520 --> 00:14:18.400
+Wydajna autostrada danych nie staje się platformą zarządzania urządzeniami tylko dlatego, że dołączasz identyfikator urządzenia do każdej wiadomości.
+
+00:14:18.660 --> 00:14:22.360
+Możesz wpisać nazwę zasobu w ładunek danych, ale to nie dowodzi, kto się połączył.
+
+00:14:22.360 --> 00:14:24.800
+Nie zapewnia to relacji ze źródłem po stronie chmury.
+
+00:14:25.060 --> 00:14:28.120
+Daje to jedynie Twojemu kodowi downstream kolejne pole do sprawdzenia.
+
+00:14:28.340 --> 00:14:33.900
+Podobnie kontrolowana brama urządzeń nie staje się automatycznie właściwym miejscem dla każdego strumienia w przedsiębiorstwie.
+
+00:14:34.100 --> 00:14:40.640
+Usługi zaplecza, logi aplikacji i duże zestawy danych mogą wymagać przepustowości strumieniowej bez powiązania z jakimkolwiek urządzeniem.
+
+00:14:40.880 --> 00:14:46.500
+Nazywanie wszystkiego ruchem IOT tylko dlatego, że pochodzi z fabryki sprawia, że jeden punkt końcowy staje się workiem bezwyraźnego właściciela.
+
+00:14:46.660 --> 00:14:48.020
+Zachowaj płaszczyznę graniczną.
+
+00:14:48.020 --> 00:14:50.320
+IOT Hub odpowiada za relacje z urządzeniem.
+
+00:14:50.320 --> 00:14:52.800
+IOT Hub odpowiada za przesył strumienia zdarzeń.
+
+00:14:52.960 --> 00:14:56.300
+Gdy dostrzeżesz ten podział, IOT Hub nabiera większego sensu od strony urządzenia.
+
+00:14:56.460 --> 00:14:59.180
+IOT Hub zaczyna od urządzenia, a nie od ładunku danych.
+
+00:14:59.360 --> 00:15:04.520
+IOT Hub zaczyna od pytania, na które IOT Hub nie próbuje odpowiadać, które urządzenie łączy się w tej chwili.
+
+00:15:04.800 --> 00:15:10.240
+Zanim urządzenie terenowe lub zarządzana bramka będą mogły się połączyć, muszą posiadać wpis w rejestrze tożsamości IOT Hub.
+
+00:15:10.400 --> 00:15:12.660
+Ten wpis nadaje źródł identyfikator urządzenia.
+
+00:15:12.660 --> 00:15:17.220
+Zawiera on również konfigurację uwierzytelniania oraz status kontrolujący, czy dane źródło w ogóle może się połączyć.
+
+00:15:17.220 --> 00:15:20.140
+Danych payload można użyć dopiero po ustanowieniu tej relacji.
+
+00:15:20.320 --> 00:15:22.980
+Pomyśl o bramce liniowej o nazwie BRAMKA402.
+
+00:15:23.220 --> 00:15:29.420
+Identyfikator urządzenia w chmurze nie musi być zgodny z każdą etykietą na fizycznym pudełku, nazwą hosta Windows, czy numerem składnika w systemie CMMS.
+
+00:15:29.620 --> 00:15:33.300
+Wszystkie te identyfikatory mogą istnieć i powinny być powiązane poprzez Twój model danych.
+
+00:15:33.460 --> 00:15:36.280
+Ale identyfikator urządzenia w IOT Hub ma jedno konkretne zadanie.
+
+00:15:36.480 --> 00:15:39.440
+Identyfikuje połączenie, które platforma Azure akceptuje i zarządza.
+
+00:15:39.580 --> 00:15:41.080
+Pamiętaj o tym konkretnym zadaniu.
+
+00:15:41.080 --> 00:15:43.540
+Bramka może reprezentować jedno urządzenie fizyczne.
+
+00:15:43.740 --> 00:15:47.640
+Może również reprezentować komórkę z kilkoma sterownikami PLC, napędami i czujnikami.
+
+00:15:47.840 --> 00:15:52.460
+IOT Hub nie poznaje magicznie każdego składnika pod tą bramką tylko dlatego, że otrzymuje z niej telemetrię.
+
+00:15:52.660 --> 00:15:57.860
+Nadal potrzebujesz właściwego modelu zasobów, który wyjaśnia, które źródło wygenerowało sygnał, gdzie się znajduje i kto jest jego właścicielem.
+
+00:15:58.000 --> 00:16:01.360
+To, co daje Ci IOT Hub, to zarządzana tożsamość w punkcie połączenia.
+
+00:16:01.680 --> 00:16:04.180
+Staje się to bardzo szybko przydatne w rzeczywistym zakładzie.
+
+00:16:04.180 --> 00:16:10.820
+Możesz utworzyć tożsamość dla każdej bramki brzegowej, skonfigurować sposób jej uwierzytelniania i oddzielić każde połączenie od reszty floty.
+
+00:16:11.020 --> 00:16:16.680
+Nowa bramka dołączająca do linii pakującej nie potrzebuje dostępu za pomocą tego samego współdzielonego klucza, co każda inna bramka w obiekcie.
+
+00:16:16.860 --> 00:16:18.580
+Każde połączenie ma swój własny rekord.
+
+00:16:18.780 --> 00:16:22.240
+Rejestr przechowuje również status włączenia lub wyłączenia dla danej tożsamości urządzenia.
+
+00:16:22.420 --> 00:16:24.200
+Na papierze brzmi to jak niewielka kontrola.
+
+00:16:24.420 --> 00:16:26.520
+W razie incydentu zmienia to całkowicie sytuację.
+
+00:16:26.520 --> 00:16:32.960
+Załóżmy, że monitoring wykrywa bramkę, która nagle zaczyna wysyłać błędne komunikaty lub zespół podejrzewa, że jej poświadczenia wyciekły.
+
+00:16:33.160 --> 00:16:37.560
+Nie chcesz, aby reakcją było zmienianie klucza dla całego zakładu i sprawdzanie, co przestanie działać.
+
+00:16:37.700 --> 00:16:44.240
+Takie podejście może chronić punkt końcowy w chmurze, ale stwarza dodatkowy problem dla zakładu, ponieważ niepowiązane bramki również tracą połączenie.
+
+00:16:44.520 --> 00:16:48.680
+Dzięki modelowi skoncentrowanemu na urządzeniu możesz wyłączyć tylko tę jedną tożsamość, która jest sprawdzana.
+
+00:16:48.680 --> 00:16:54.700
+Reszta floty może dalej wysyłać dane, podczas gdy ty badasz urządzenie, wymieniasz jego poświadczenia lub wycofujesz bramkę z eksploatacji.
+
+00:16:54.920 --> 00:17:02.820
+Dział operacyjny odczuwa mniejszy wpływ, bezpieczeństwo zyskuje jasne działanie, a architektura nie zależy od pamiętania, które maszyny używały ciągu znaków z starego skryptu wdrożeniowego.
+
+00:17:03.020 --> 00:17:05.580
+Ten poziom kontroli zyskuje na znaczeniu wraz z rozwojem floty.
+
+00:17:05.780 --> 00:17:09.560
+Projekt pilotażowy często zaczyna się od jednej bramki i jednego ciągu połączeniowego należącego do programisty.
+
+00:17:09.800 --> 00:17:12.520
+Nikt się zbytnio nie martwi, bo wszyscy wiedzą, gdzie znajduje się sprzęt.
+
+00:17:12.520 --> 00:17:16.880
+Następnie pilotaż rozrasta się do czterech linii, dwóch zakładów, kilku zespołów wsparcia i mieszanki sprzętu różnych dostawców.
+
+00:17:17.020 --> 00:17:21.440
+Pierwotna konfiguracja współdzielonego połączenia pozostaje, ponieważ działa, dopóki jakiś incydent nie udowodni, że jest inaczej.
+
+00:17:21.620 --> 00:17:24.840
+IOT Hub traktuje połączenie terenowe jak byt posiadający własne życie w systemie.
+
+00:17:25.060 --> 00:17:29.060
+Można go rejestrować, uwierzytelniać, włączać, wyłączać i zarządzać nim jako odrębnym uczestnikiem.
+
+00:17:29.220 --> 00:17:33.940
+To lepsze rozwiązanie dla sprzętu przemysłowego niż traktowanie każdej przychodzącej wiadomości jako dowodu, że nadawca ma do tego prawo.
+
+00:17:33.940 --> 00:17:37.860
+Ponieważ wiadomość może zawierać dowolną nazwę urządzenia, połączenie musi zostać zweryfikowane.
+
+00:17:38.020 --> 00:17:39.760
+Istnieje tu również praktyczna granica.
+
+00:17:39.980 --> 00:17:45.400
+Nie potrzebujesz tożsamości w IOT Hub dla każdego tagu w sterowniku PLC czy każdej wartości wewnątrz ładunku bramy.
+
+00:17:45.580 --> 00:17:51.300
+Tworzenie tysięcy tożsamości w chmurze dla rzeczy, które nigdy nie łączą się samodzielnie, to tylko kolejny rejestr do utrzymania.
+
+00:17:51.560 --> 00:17:55.340
+Modeluj tożsamość na poziomie, na którym istnieje łączność i odpowiedzialność.
+
+00:17:55.560 --> 00:17:59.040
+Dla niektórych lokalizacji oznacza to jedną tożsamość na zarządzaną bramę brzegową.
+
+00:17:59.040 --> 00:18:06.060
+W innych przypadkach urządzenie połączone bezpośrednio z chmurą może potrzebować własnej tożsamości, ponieważ łączy się uwierzytelnia i odbiera interakcje samodzielnie.
+
+00:18:06.240 --> 00:18:10.160
+Architektura powinna odzwierciedlać rzeczywistą granicę zaufania, a nie tylko schludny schemat.
+
+00:18:10.320 --> 00:18:12.580
+To zmienia również operacje dotyczące całej floty.
+
+00:18:12.860 --> 00:18:19.180
+Gdy możesz nazwać dokładne źródło, które się połączyło, budujesz przejrzystszy proces wdrażania, wsparcia, wymiany i reagowania na incydenty.
+
+00:18:19.460 --> 00:18:21.700
+Zespół chmurowy wie, którą tożsamość sprawdzić.
+
+00:18:21.920 --> 00:18:25.060
+Zespół odwie, do której fizycznej bramy przypisana jest ta tożsamość.
+
+00:18:25.060 --> 00:18:29.760
+Żadna ze stron nie musi zgadywać na podstawie strumienia komunikatów z nazwą linii ukrytą w formacie JSON.
+
+00:18:29.940 --> 00:18:32.760
+Ten wspólny widok pomaga połączyć kropki między IT a OT.
+
+00:18:32.920 --> 00:18:36.220
+IOT-HUB nie eliminuje pracy związanej z aktualizowaniem rejestrów zasobów.
+
+00:18:36.420 --> 00:18:38.360
+Nadaje tej pracy konkretny punkt odniesienia.
+
+00:18:38.620 --> 00:18:45.160
+Jeśli zakład nie potrafi przypisać tożsamości urządzenia w chmurze do fizycznego zasobu, lokalizacji i właściciela, rejestr staje się tylko kolejną listą.
+
+00:18:45.340 --> 00:18:49.680
+Ale gdy te powiązania istnieją, możesz zarządzać flotą bez traktowania każdego źródła jako anonimowego ruchu.
+
+00:18:49.680 --> 00:18:55.720
+A kiedy zaczynasz od tożsamości, dyskusja o bezpieczeństwie staje się znacznie bardziej szczegółowa w odniesieniu do ochrony urządzeń w sieci przemysłowej.
+
+00:18:55.920 --> 00:18:59.600
+Gdy każde połączenie ma tożsamość, możesz wyznaczyć mu własną granicę bezpieczeństwa.
+
+00:18:59.860 --> 00:19:07.260
+Zmienia to sposób obsługi incydentów w zakładzie, ponieważ nie próbujesz już wnioskować o źródle na podstawie tagu wewnątrz ładunku po tym, jak dane trafiły do chmury.
+
+00:19:07.460 --> 00:19:14.840
+IOT-HUB wspiera uwierzytelnianie urządzeń za pomocą tokenów SAS opartych na kluczach symetrycznych lub certyfikatów X509 przez TLS.
+
+00:19:14.840 --> 00:19:21.200
+Oba podejścia działają, ale stawiają różne wymagania urządzeniu o programowaniu bramy i zespołowi odpowiedzialnemu za obsługę floty.
+
+00:19:21.420 --> 00:19:24.220
+W przypadku klucza symetrycznego urządzenie przechowuje sekret.
+
+00:19:24.420 --> 00:19:31.140
+Wykorzystuje ten sekret do stworzenia ograniczonego czasowo tokena SAS, a IOT-HUB sprawdza token, gdy urządzenie łączy się lub wykonuje operację.
+
+00:19:31.400 --> 00:19:36.760
+Może to pasować do ograniczonego sprzętu i bramek, gdzie obsługa certyfikatów wymagałaby więcej pracy niż uzasadnia przypadek użycia.
+
+00:19:36.920 --> 00:19:38.920
+Ale miej jasność co do tego, co chronisz.
+
+00:19:38.920 --> 00:19:46.320
+Jeśli ktoś wyciągnie ten klucz symetryczny z urządzenia terenowego, może tworzyć nowe tokeny SAS, dopóki nie wyłączysz tożsamości urządzenia lub nie zmienisz klucza.
+
+00:19:46.500 --> 00:19:49.500
+Krótki czas życia tokena ogranicza czas działania skradzionego tokena.
+
+00:19:49.680 --> 00:19:51.280
+Nie chroni on jednak bazowego klucza.
+
+00:19:51.540 --> 00:20:00.100
+Sekret nadal wymaga bezpiecznego przechowywania, najlepiej w sprzęcie zaprojektowanym do jego ochrony, a nie w pliku konfiguracyjnym w czystym tekście na komputerze brzekowym, do którego loguje się wiele osób.
+
+00:20:00.260 --> 00:20:02.980
+To rozróżnienie często gubi się na schematach bezpieczeństwa.
+
+00:20:02.980 --> 00:20:08.980
+Token SAS wygasający co kilka godzin brzmi uspokajająco, ale skopiowany klucz urządzenia może wciąż generować nowe tokeny.
+
+00:20:09.160 --> 00:20:16.900
+Nadal potrzebujesz procesu, który zidentyfikuje zainfekowane urządzenie, zablokuje dostęp, wymieni poświadczenia i potwierdzi, że zastępstwo dotyczy właściwego zasobu fizycznego.
+
+00:20:17.240 --> 00:20:18.820
+Bezpieczeństwo to nie format tokena.
+
+00:20:19.020 --> 00:20:23.240
+Bezpieczeństwo obejmuje to, co twój zespół może zrobić o drugiej nad ranem, gdy bramka zaczyna zachowywać się dziwnie.
+
+00:20:23.460 --> 00:20:25.940
+Certyfikaty X509 oferują inny model.
+
+00:20:25.940 --> 00:20:33.240
+Urządzenie potwierdza swoją tożsamość poprzez certyfikat podczas połączenia TLS, a łańcuchy certyfikatów mogą powiązać urządzenie z zaufanym urzędem certyfikacji.
+
+00:20:33.460 --> 00:20:39.280
+Dla większych flot i środowisk o wyższym ryzyku daje to często czystszą ścieżkę zarządzania tożsamością urządzeń i rotacją certyfikatów.
+
+00:20:39.480 --> 00:20:40.620
+Wymaga to również pracy.
+
+00:20:40.860 --> 00:20:49.580
+Potrzebujesz planu wydawania certyfikatów, ochrony kluczy prywatnych, śledzenia wygaśnięcia, rotacji certyfikatów przed ich wygaśnięciem oraz odzyskiwania urządzenia, które pominęło okno rotacji.
+
+00:20:49.580 --> 00:20:51.960
+Certyfikaty nie eliminują zarządzania flotą.
+
+00:20:52.180 --> 00:20:55.220
+Zmuszają one do poważnego podejścia do zarządzania flotą, o co zazwyczaj chodzi.
+
+00:20:55.420 --> 00:20:58.500
+I odhub pozwala ograniczyć zakres poświadczeń do jednej tożsamości urządzenia.
+
+00:20:58.660 --> 00:20:59.740
+Ten zakres ma znaczenie.
+
+00:20:59.980 --> 00:21:05.760
+Bramka na linii czterech może uwierzytelniać się jako bramka linii cztery numer 02, podczas gdy bramka w innym budynku używa własnych poświadczeń.
+
+00:21:05.920 --> 00:21:11.080
+Jeśli pierwsza bramka stanie się podejrzana, możesz wyłączyć tę tożsamość w rejestrze i zatrzymać tylko to jedno połączenie.
+
+00:21:11.320 --> 00:21:13.620
+Nie musisz odcinać całej ścieżki danych w zakładzie.
+
+00:21:13.620 --> 00:21:17.460
+Pomyśl o incydencie, w którym komputer brzegowy został odsłonięty podczas wsparcia dostawcy.
+
+00:21:17.640 --> 00:21:20.660
+Możesz jeszcze nie wiedzieć, czy ktoś uzyskał dostęp do poświadczeń urządzenia.
+
+00:21:20.880 --> 00:21:26.640
+Dzięki dostępowi dla każdego urządzenia z osobna możesz poddać bramkę kwarantannie, podczas gdy zespół odsprawdza wpływ na maszyny, a id weryfikuje system.
+
+00:21:26.840 --> 00:21:28.940
+Pozostałe linie zachowują połączenie z danymi.
+
+00:21:29.180 --> 00:21:32.620
+Reakcja pozostaje ograniczona, ponieważ zakres poświadczeń był ograniczony.
+
+00:21:32.840 --> 00:21:37.020
+Jest to znacznie trudniejsze, gdy wielu producentów współdzieli jeden klucz dostępu do Event Hub.
+
+00:21:37.020 --> 00:21:45.500
+Usługa Event Hubs może chronić strumień danych za pomocą zasad dostępu współdzielonego lub uprawnień Microsoft Entra ID, co sprawdza się w przypadku zaufanych aplikacji i zarządzanych usług chmurowych.
+
+00:21:45.720 --> 00:21:51.080
+Jeśli jednak wiele źródeł terenowych korzysta z tego samego wspólnego klucza producenta, jego rotacja wpłynie na wszystkie z nich.
+
+00:21:51.280 --> 00:21:56.500
+Pojawia się wtedy problem koordynacji dla każdej bramy, która z niego korzysta, a te rzadko są aktualizowane w tym samym tempie.
+
+00:21:56.740 --> 00:21:59.940
+Wspólny klucz jest prosty, dopóki nie stanie się wspólną odpowiedzialnością.
+
+00:22:00.140 --> 00:22:03.740
+Rejestr urządzeń i od Hub zapewnia kontrolę zezwoleń i blokad na poziomie połączenia.
+
+00:22:03.740 --> 00:22:08.020
+Możesz rejestrować tylko te tożsamości, których oczekujesz. Możesz wyłączyć te, którym nie ufasz.
+
+00:22:08.240 --> 00:22:11.140
+Możesz zmieniać poświadczenia jednego urządzenia bez wpływu na pozostałe źródła.
+
+00:22:11.340 --> 00:22:17.860
+Nie gwarantuje to poprawności danych za prawidłową bramą i nie zastępuje segmentacji sieci ochrony punktów końcowych ani kontroli bezpieczeństwa od.
+
+00:22:18.020 --> 00:22:20.320
+Daje to przejrzysty punkt kontrolny po stronie chmury.
+
+00:22:20.580 --> 00:22:22.400
+Bezpieczeństwo transportu również ma znaczenie.
+
+00:22:22.600 --> 00:22:28.160
+Protokół TLS chroni dane podczas przesyłania między urządzeniem a Azure, a obsługa nowszego TLS I 3 poprawia bazowy poziom zabezpieczeń.
+
+00:22:28.160 --> 00:22:36.540
+To dobra zmiana. Nie jest to jednak magiczna tarcza dla starej bramy ze słabą lokalną kontrolą dostępu, niezałatatanym oprogramowaniem czy kluczem prywatnym skopiowanym do trzech folderów zapasowych.
+
+00:22:36.700 --> 00:22:41.460
+Ta sama ostrożność dotyczy nowszych opcji zarządzania certyfikatami i kierunku rozwoju Azure Device Registry.
+
+00:22:41.700 --> 00:22:46.820
+Lepsze narzędzia mogą ograniczyć ręczną pracę przy certyfikatach i pomóc zespołom w bardziej spójnym zarządzaniu większą flotą.
+
+00:22:47.040 --> 00:22:52.200
+Funkcje w wersji zapoznawczej należy traktować jako elementy do starannej oceny, zanim uzależnisz od nich system produkcyjny.
+
+00:22:52.200 --> 00:22:58.520
+Architektura nadal wymaga przypisanego właściciela udokumentowanych kroków wymiany oraz sposobu powiązania tożsamości w chmurze z fizycznym urządzeniem.
+
+00:22:58.720 --> 00:23:02.080
+Bezpieczeństwo staje się użyteczne tylko wtedy, gdy sprawdza się w trakcie codziennych operacji.
+
+00:23:02.260 --> 00:23:06.380
+Urządzenia ulegają awariom, bramy są wymieniane, certyfikaty wygasają, a ludzie zmieniają rolę.
+
+00:23:06.500 --> 00:23:13.060
+Kolejne pytanie brzmi, czy Twój model urządzeń przetrwa to wszystko, nie zmieniając każdej rutynowej czynności w awarię całego zakładu?
+
+00:23:13.420 --> 00:23:16.780
+Cykl życia urządzenia, rejestracja, zmiana, wyłączenie, wymiana.
+
+00:23:16.780 --> 00:23:21.520
+Tożsamość urządzenia pomaga tylko wtedy, gdy pasuje do sposobu, w jaki zmienia się sprzęt na prawdziwej linii produkcyjnej.
+
+00:23:21.660 --> 00:23:24.340
+Pojawiają się nowe bramy, komputery brzegowe ulegają awariom.
+
+00:23:24.580 --> 00:23:27.120
+Dostawca wymienia urządzenie podczas weekendowego przestoju.
+
+00:23:27.320 --> 00:23:32.660
+Niektóry sprzęt jest wycofywany, podczas gdy jego stare połączenie z chmurą nadal próbuje działać, bo nikt nie usunął go z planu integracji.
+
+00:23:32.840 --> 00:23:34.100
+To normalne życie zakładu.
+
+00:23:34.300 --> 00:23:36.680
+Weźmy pod uwagę nową bramę dołączającą do linii czwartej.
+
+00:23:36.680 --> 00:23:43.600
+Zanim wyśle ona jakiekolwiek dane produkcyjne, ktoś powinien wiedzieć, co ona reprezentuje, kto jest jej właścicielem, gdzie działa i jakiej tożsamości chmurowej użyje.
+
+00:23:43.780 --> 00:23:46.720
+Brama uzyskuje zatwierdzony dostęp za pośrednictwem tej tożsamości.
+
+00:23:46.960 --> 00:23:50.400
+Następnie zespół odnotowuje powiązanie między rekordem w chmurze a fizycznym sprzętem.
+
+00:23:50.640 --> 00:23:53.420
+Brzmi to podstawowo, ale zapobiega wielu pracom porządkowym w przyszłości.
+
+00:23:53.660 --> 00:23:57.980
+Bez określonego procesu rejestracji zespoły mają tendencję do kopiowania ustawień z najbliższej działającej bramy.
+
+00:23:57.980 --> 00:24:03.300
+Nowa jednostka dziedziczy stare dane uwierzytelniające starą nazwę, a czasem stare założenia dotyczące tego, jakie maszyny się za nią znajdują.
+
+00:24:03.460 --> 00:24:09.820
+Uruchamia się szybko, co wydaje się postępem, ale później nikt nie jest w stanie stwierdzić, czy problem z danymi dotyczy nowej bramy, czy źródła, z którego skopiowano ustawienia.
+
+00:24:10.040 --> 00:24:14.180
+Właściwa ścieżka rejestracji nadaje nowej bramie własną tożsamość w chmurze od pierwszego dnia.
+
+00:24:14.440 --> 00:24:16.980
+Daje to również zespołowi odwyraźny punkt przekazania.
+
+00:24:16.980 --> 00:24:23.860
+Mogą oni potwierdzić, że sprzęt znajduje się na właściwej linii i odczytuje właściwe źródła, podczas gdy id może potwierdzić, że połączenie ma tylko niezbędny dostęp.
+
+00:24:24.100 --> 00:24:27.040
+Chcesz wykonać obie te kontrole, zanim będzie od nich zależeć praca pierwszej zmiany.
+
+00:24:27.220 --> 00:24:29.620
+Wymiana to moment, w którym ten projekt pokazuje swoją wartość.
+
+00:24:29.800 --> 00:24:32.700
+Wyobraź sobie, że komputer brzegowy ulega awarii po zaniku zasilania.
+
+00:24:32.920 --> 00:24:41.220
+Technik wymienia sprzęt, przywraca oprogramowanie bramy i musi przywrócić przepływ danych bez proszenia każdego zespołu o zmianę raportów, potoków czy mapowań zasobów.
+
+00:24:41.380 --> 00:24:43.040
+Fizyczne urządzenie się zmieniło.
+
+00:24:43.040 --> 00:24:50.720
+Rola produkcyjna nie. Twoja architektura musi zdecydować, która tożsamość przypisana jest do roli, a która należy tylko do konkretnego egzemplarza sprzętu.
+
+00:24:50.920 --> 00:24:52.860
+Nie ma jednej odpowiedzi dla każdego zakładu.
+
+00:24:53.040 --> 00:24:56.120
+Liczy się to, aby proces był przemyślany, udokumentowany i bezpieczny.
+
+00:24:56.300 --> 00:25:02.460
+Na przykład rola bramy dla czwartej linii może pozostać stała w modelu danych, ponieważ pozostaje ona tym samym źródłem telemetrii poziomu linii.
+
+00:25:02.620 --> 00:25:08.020
+Jednak wymieniony sprzęt ma inny numer seryjny, inne lokalne zabezpieczenia i inną historię serwisową.
+
+00:25:08.020 --> 00:25:15.520
+Jeśli nowa jednostka po prostu przejmuje stary identyfikator urządzenia w chmurze, potrzebujesz kontrolowanej zmiany uprawnień i ścieżki audytu rejestrującej wymianę.
+
+00:25:15.700 --> 00:25:22.200
+Jeśli zamiast tego przypiszesz nowy identyfikator urządzenia w chmurze, Twoja integracja musi zachować relacje między starym, a nowym rekordem urządzenia.
+
+00:25:22.400 --> 00:25:27.840
+W przeciwnym razie pulpity nawigacyjne i potoki danych mogą potraktować wymianę sprzętu jako nową linię produkcyjną, która pojawiła się znikąd.
+
+00:25:28.020 --> 00:25:31.360
+Dlatego nazwy mają znaczenie, ale same w sobie nie rozwiązują kwestii tożsamości.
+
+00:25:31.360 --> 00:25:34.240
+Tożsamość zasobu opisuje rolę operacyjną sprzętu.
+
+00:25:34.440 --> 00:25:39.000
+Może identyfikować bramę linii, komórkę pakującą lub konkretną maszynę w Twojej hierarchii zasobów.
+
+00:25:39.160 --> 00:25:42.640
+Fizyczny numer seryjny identyfikuje jednostkę sprzętową zbudowaną przez dostawcę.
+
+00:25:42.840 --> 00:25:46.180
+Identyfikator urządzenia w chmurze określa połączenie rozpoznawane przez Azure.
+
+00:25:46.340 --> 00:25:49.200
+Te trzy wartości mogą wskazywać na to samo przez krótki czas.
+
+00:25:49.420 --> 00:25:50.760
+Z czasem często się rozdzielają.
+
+00:25:51.020 --> 00:25:52.880
+Brama może zostać przeniesiona na inną linię.
+
+00:25:53.040 --> 00:25:54.680
+Uszkodzona jednostka może zostać wymieniona.
+
+00:25:54.900 --> 00:25:56.880
+Jedna brama może zbierać dane z wielu zasobów.
+
+00:25:56.880 --> 00:25:59.940
+Numer seryjny może się zmienić, podczas gdy rola produkcyjna pozostaje taka sama.
+
+00:26:00.140 --> 00:26:02.200
+Jeśli zmusisz jeden identyfikator do wykonywania każdego zadania,
+
+00:26:02.300 --> 00:26:05.320
+stworzysz rekordy, które wyglądają schludnie tylko do pierwszej wymiany lub projektu przebudowy.
+
+00:26:05.520 --> 00:26:07.140
+Zamiast tego zachowaj wyraźne powiązania.
+
+00:26:07.340 --> 00:26:10.540
+To samo dotyczy sytuacji, gdy urządzenie staje się podejrzane lub osiąga kres swojej żywotności.
+
+00:26:10.740 --> 00:26:14.300
+Powinieneś mieć możliwość wyłączenia dostępu do chmury bez zakłócania pracy wszystkich pozostałych linii.
+
+00:26:14.480 --> 00:26:17.380
+Wycofana bramka nie powinna wysyłać przestarzałych wiadomości tylko dlatego,
+
+00:26:17.580 --> 00:26:19.500
+że jej stara konfiguracja przetrwała gdzieś w szafce.
+
+00:26:19.500 --> 00:26:24.400
+Bramka poddana kontroli nie powinna wymuszać resetowania poświadczeń w całym obiekcie tylko po to, by przerwać jedno połączenie.
+
+00:26:24.640 --> 00:26:26.600
+Działanie operacyjne musi pozostać ograniczone.
+
+00:26:26.820 --> 00:26:30.000
+Oznacza to, że proces wycofywania powinien obejmować obie strony tej relacji.
+
+00:26:30.220 --> 00:26:33.620
+Tożsamość w chmurze zostaje wyłączona lub usunięta zgodnie z zasadami retencji i audytu,
+
+00:26:33.700 --> 00:26:37.720
+podczas gdy rekord zasobu pokazuje, że jednostka fizyczna została wycofana z eksploatacji lub przeniesiona.
+
+00:26:37.900 --> 00:26:40.740
+Jeśli wymiana przejmuje rolę, wyraźnie odnotuj to powiązanie.
+
+00:26:40.960 --> 00:26:44.580
+Nie zostawiaj dwóch rekordów, z których każdy twierdzi, że reprezentuje tę samą działającą bramkę.
+
+00:26:44.580 --> 00:26:46.900
+To nie jest papierkowa robota dla samej papierkowej roboty.
+
+00:26:47.120 --> 00:26:51.700
+Gdy inżynier jakości widzi lukę w danych produkcyjnych lub dział bezpieczeństwa pyta, które urządzenie połączyło się w nocy,
+
+00:26:51.840 --> 00:26:53.620
+zespół potrzebuje identyfikowalnej odpowiedzi.
+
+00:26:53.800 --> 00:26:58.440
+Czysty model cyklu życia zmienia wymianę sprzętu w kontrolowaną aktualizację zamiast małej zagadki,
+
+00:26:58.600 --> 00:27:01.000
+która pozostaje ukryta, dopóki nie zepsuje raportu.
+
+00:27:01.260 --> 00:27:05.140
+A kiedy urządzenie może się łączyć, zmieniać, opuszczać i powracać w kontrolowany sposób,
+
+00:27:05.300 --> 00:27:10.660
+potrzebuje także znanego stanu konfiguracji cyfrowych odpowiedników urządzenia, stanu pożądanego i stanu zgłoszonego.
+
+00:27:10.660 --> 00:27:15.960
+Gdy bramka ma stabilną tożsamość i zapis cyklu życia, potrzebujesz sposobu na opisanie jej bieżącego stanu operacyjnego
+
+00:27:15.960 --> 00:27:20.680
+bez zamieniania każdej zmiany ustawień w osobny bilet wsparcia lub niestandardowy przepływ pracy w bazie danych.
+
+00:27:20.900 --> 00:27:23.560
+Do tego właśnie służy cyfrowy odpowiednik urządzenia Device Twin.
+
+00:27:23.800 --> 00:27:26.520
+Jest to trwały dokument w chmurze przypisany do tożsamości urządzenia,
+
+00:27:26.640 --> 00:27:30.780
+przechowujący metadane i najnowszy znany stan, z którym mogą pracować zarówno chmura, jak i urządzenie.
+
+00:27:30.940 --> 00:27:35.880
+Pomyśl o tym jak o współdzielonym rekordzie z dwoma autorami, ale nie tak, że dwie osoby edytują tę samą linię jednocześnie.
+
+00:27:35.880 --> 00:27:40.800
+Chmura zapisuje to, czego oczekuje od urządzenia. Urządzenie zgłasza to, z czego faktycznie korzysta.
+
+00:27:41.080 --> 00:27:46.760
+Są one powiązane, choć muszą pozostać oddzielne, ponieważ żądane ustawienie i zastosowane ustawienie to nie to samo.
+
+00:27:46.960 --> 00:27:52.600
+Iot hub nazywa stronę żądaną przez chmurę właściwościami pożądanymi, a stronę obserwowaną przez urządzenie właściwościami zgłoszonymi.
+
+00:27:52.800 --> 00:27:58.080
+Załóżmy, że zespół inżynierów chce, aby każda linia dla bramki używała nowego interwału próbkowania dla zestawu sygnałów energetycznych.
+
+00:27:58.080 --> 00:28:08.540
+Wpisują docelowy interwał do właściwości pożądanych. Bramka widzi to żądanie, sprawdza, czy zmiana pasuje do jej lokalnych zasad, stosuje ją, jeśli jest dozwolona, a następnie zapisuje swój aktywny interwał jako właściwość zgłoszoną.
+
+00:28:08.780 --> 00:28:11.060
+Możesz teraz zobaczyć obie strony tej komunikacji.
+
+00:28:11.320 --> 00:28:14.740
+Właściwość pożądana może określać próbkowanie sygnału co 10 sekund.
+
+00:28:14.940 --> 00:28:21.540
+Raportowana właściwość może mówić, że próbkowanie odbywa się teraz co 10 sekund, albo może podawać powód, dla którego bramka zachowała poprzednie ustawienie.
+
+00:28:21.760 --> 00:28:24.220
+Może lokalne źródło nie obsługuje takiej częstotliwości.
+
+00:28:24.220 --> 00:28:29.120
+Może bramka wymaga zaplanowanego restartu. Może pakiet konfiguracyjny nie przeszedł walidacji.
+
+00:28:29.280 --> 00:28:31.180
+Ta rozbieżność to przydatna informacja.
+
+00:28:31.440 --> 00:28:38.680
+Bez niej zespół chmurowy może założyć, że ustawienie zostało zmienione, ponieważ narzędzie wdrożeniowe zgłasza sukces, podczas gdy sprzęt na hali pracuje po staremu.
+
+00:28:38.880 --> 00:28:42.040
+Bliźniak cyfrowy pozwala porównać zamierzenia z obserwowanym stanem.
+
+00:28:42.280 --> 00:28:44.120
+Nie zmusza on urządzenia do posłuszeństwa.
+
+00:28:44.360 --> 00:28:45.640
+Czyni on różnicę widoczną.
+
+00:28:45.900 --> 00:28:48.460
+Jest to szczególnie pomocne przy przerywanych połączeniach.
+
+00:28:48.640 --> 00:28:53.400
+Bramka może stracić połączenie z chmurą podczas awarii sieci, okna serwisowego lub lokalnego restartu.
+
+00:28:54.220 --> 00:28:58.400
+Można nadal zapisać żądaną konfigurację w stanie docelowym, podczas gdy bramka pozostaje offline.
+
+00:28:58.620 --> 00:29:03.120
+Gdy bramka odzyska połączenie, odczyta stan docelowy i uzgodni go z tym, co aktualnie uruchamia.
+
+00:29:03.280 --> 00:29:07.880
+To różni się od wysyłania jednorazowej instrukcji do połączenia, które w danej chwili może nie istnieć.
+
+00:29:08.020 --> 00:29:09.560
+Żądany stan zostaje zachowany.
+
+00:29:09.800 --> 00:29:13.100
+Bramka może go przetworzyć po powrocie, a następnie zgłosić, co się wydarzyło.
+
+00:29:13.260 --> 00:29:16.380
+W przypadku rutynowej konfiguracji jest to zazwyczaj pożądane zachowanie.
+
+00:29:16.640 --> 00:29:19.120
+Kilka przykładów z produkcji czyni to bardziej konkretnym.
+
+00:29:19.120 --> 00:29:28.560
+Możesz użyć właściwości pożądanych, aby określić zatwierdzoną wersję oprogramowania brzekowego dla grupy bramek, wersję mapowania receptur dla kolektora danych lub dozwolony interwał próbkowania dla określonego zbioru danych.
+
+00:29:28.780 --> 00:29:39.860
+Właściwości Rapportowain mogą rejestrować faktycznie zainstalowaną wersję, aktualnie aktywne mapowanie receptur, czas ostatniej udanej weryfikacji konfiguracji oraz podsumowanie stanu bramki, takie jak wolne miejsce na dysku czy status lokalnego kolektora.
+
+00:29:39.860 --> 00:29:41.760
+Utrzymuj te wartości praktycznymi.
+
+00:29:42.200 --> 00:29:48.720
+Bliźniak jest przydatny, gdy ktoś musi zapytać, co teraz uruchamia ta bramka, albo czy zastosowała wersję, o którą prosiliśmy.
+
+00:29:48.960 --> 00:29:53.460
+To nie jest miejsce na upychanie każdej wartości z maszyny tylko dlatego, że dokument obsługuje JSON.
+
+00:29:53.700 --> 00:29:56.980
+Nie umieszczaj danych telemetrycznych wysokiej częstotliwości w bliźniaku urządzenia.
+
+00:29:57.160 --> 00:30:04.720
+Próbki temperatury, liczby cykli, odczyty prądu, wartości wibracji i surowe zmiany statusu należą do ścieżki zdarzeń stworzonej dla danych czasowych.
+
+00:30:04.980 --> 00:30:08.760
+Bliźniak potrzebuje tylko obecnego stanu, który pomaga zarządzać urządzeniem.
+
+00:30:08.760 --> 00:30:17.660
+A jeśli aktualizujesz go dla każdego odczytu z czujnika, zamieniasz synchronizację stanu w zaszumiony magazyn metryk, dodajesz zbędne operacje i utrudniasz odczyt aktualnego stanu.
+
+00:30:17.840 --> 00:30:26.140
+Wyobraź sobie bramkę raportującą swój stan w bliźniaku, wersję oprogramowania, ostatnią synchronizację konfiguracji, status pamięci lokalnej oraz to, czy każdy kolektor działa.
+
+00:30:26.300 --> 00:30:27.200
+To jest użyteczne.
+
+00:30:27.380 --> 00:30:31.160
+A teraz wyobraź sobie, że zapisuje nową aktualizację bliźniaka za każdym razem, gdy zmienia się znacznik PLC.
+
+00:30:31.160 --> 00:30:36.720
+Wkrótce cyfrowy bliźniak staje się źle zaprojektowanym archiwizatorem, co jest kosztownym sposobem na przekonanie się, że dokument stanu nie jest bazą danych czasowych.
+
+00:30:36.860 --> 00:30:37.780
+Podział jest prosty.
+
+00:30:37.960 --> 00:30:41.080
+Używaj bliźniaka dla ostatniego znanego stanu i żądanego stanu docelowego.
+
+00:30:41.320 --> 00:30:43.400
+Używaj telemetrii dla strumienia faktów w czasie.
+
+00:30:43.620 --> 00:30:46.640
+To również zapewnia rzetelność pracy z recepturami i konfiguracją.
+
+00:30:46.900 --> 00:30:50.340
+Wersja receptury w chmurze nie dowodzi, że maszyna rzeczywiście ją uruchamia.
+
+00:30:50.340 --> 00:30:57.160
+Zgłoszony stan pozwala bramce potwierdzić, co zostało zastosowane, podczas gdy lokalny system sterowania odpowiada za reguły po stronie maszyny.
+
+00:30:57.380 --> 00:31:01.600
+Stan opisuje to, co powinno być prawdą oraz to, co urządzenie zgłasza jako prawdę w tej chwili.
+
+00:31:01.800 --> 00:31:03.660
+Polecenia rozwiązują inny problem.
+
+00:31:03.880 --> 00:31:06.060
+Proszą one urządzenie o podjęcie działania.
+
+00:31:06.960 --> 00:31:10.040
+Komunikacja dwukierunkowa bez udawania kontroli nad maszyną.
+
+00:31:10.240 --> 00:31:13.780
+Połączona bramka robi więcej niż tylko wysyłanie telemetrii w górę systemu.
+
+00:31:13.780 --> 00:31:18.780
+Może również odbierać wiadomości z chmury, odpowiadać na bezpośrednie metody i uzgadniać zmiany w konfiguracji.
+
+00:31:19.540 --> 00:31:24.100
+Te ścieżki istnieją obok siebie, ale nie powinny być traktowane jako jeden ogólny kanał.
+
+00:31:24.240 --> 00:31:27.400
+Telemetria z urządzenia do chmury raportuje to, co widzi bramka.
+
+00:31:27.620 --> 00:31:32.080
+Komunikacja z chmury do urządzenia prosi bramkę o wykonanie czegoś lub informuje ją o czymś.
+
+00:31:32.220 --> 00:31:35.720
+Kierunek się zmienia, a wraz z nim odpowiedzialność za obsługę wiadomości.
+
+00:31:35.980 --> 00:31:39.920
+Weźmy przypadek wsparcia, w którym bramka przestaje publikować podzbiór sygnałów.
+
+00:31:39.920 --> 00:31:46.060
+Zespół w chmurze może potrzebować zebrania pakietu diagnostycznego, sprawdzenia lokalnej usługi lub raportu stanu połączeń o PCUA.
+
+00:31:46.260 --> 00:31:47.780
+To żądanie nie jest telemetrią.
+
+00:31:47.780 --> 00:31:50.980
+Jest to ukierunkowane zapytanie skierowane do jednego konkretnego urządzenia.
+
+00:31:51.200 --> 00:31:53.520
+Metoda bezpośrednia pasuje do tego rodzaju interakcji.
+
+00:31:53.780 --> 00:31:58.820
+Dzięki metodzie bezpośredniej aplikacja w chmurze wywołuje nazwaną operację na podłączonym urządzeniu i otrzymuje odpowiedź.
+
+00:31:58.940 --> 00:32:03.020
+Urządzenie może zaakceptować żądanie, odrzucić je, zgłosić błąd lub zwrócić wynik.
+
+00:32:03.020 --> 00:32:09.260
+Daje to zespołowi wsparcia bezpośrednią konwersację z bramką zamiast wrzucania żądania do kanału i nadziei, że ktoś je zauważy.
+
+00:32:09.440 --> 00:32:11.940
+To nie oznacza, że sama akcja kończy się natychmiast.
+
+00:32:12.160 --> 00:32:16.980
+Żądanie zebrania plików diagnostycznych może rozpocząć się szybko, podczas gdy samo zbieranie plików potrwa dłużej.
+
+00:32:17.220 --> 00:32:22.800
+Żądanie weryfikacji połączenia może zwrócić podstawowy wynik, podczas gdy głębsze sprawdzanie błędów trwa lokalnie.
+
+00:32:22.800 --> 00:32:29.900
+Odpowiedź metody powinna informować chmurę, co bramka zrobiła z żądaniem, a nie udawać, że każde rzeczywiste zadanie kończy się w jednym cyklu komunikacji.
+
+00:32:30.080 --> 00:32:31.800
+To rozróżnienie zapewnia rzetelność interfejsu.
+
+00:32:32.540 --> 00:32:37.800
+Metody bezpośrednie najlepiej sprawdzają się w działaniach, gdzie urządzenie jest online, a wywołujący potrzebuje niemal natychmiastowej odpowiedzi.
+
+00:32:37.940 --> 00:32:43.200
+Poproś bramkę o przeładowanie bezpiecznego lokalnego mapowania, uruchomienie kontroli stanu lub zwrócenie statusu modułu zbierającego dane.
+
+00:32:43.400 --> 00:32:47.380
+Urządzenie odpowiada za implementację i może egzekwować swoje lokalne reguły, zanim cokolwiek się zmieni.
+
+00:32:47.380 --> 00:32:54.900
+Jeśli bramka jest offline, metoda bezpośrednia nie może się z nią połączyć. To nie jest wada. To po prostu niewłaściwy wzorzec interakcji dla zmian, które muszą zaczekać.
+
+00:32:55.080 --> 00:32:58.860
+Dla ustawień, które muszą przetrwać rozłączenie, należy użyć pożądanych właściwości.
+
+00:32:59.100 --> 00:33:03.880
+Chmura zapisuje zamierzoną konfigurację, a urządzenie sprawdza ją po ponownym połączeniu.
+
+00:33:04.260 --> 00:33:12.000
+Sprawdza się to w przypadku nowej polityki raportowania, zatwierdzonej wersji oprogramowania lub żądania włączenia trybu diagnostycznego podczas następnego okna serwisowego.
+
+00:33:12.220 --> 00:33:15.880
+Chmura określa intencje. Bramka decyduje, jak bezpiecznie ją zastosować.
+
+00:33:15.880 --> 00:33:18.400
+Ten ostatni element ma ogromne znaczenie w produkcji.
+
+00:33:18.580 --> 00:33:23.040
+Ludzie czasami widzą komunikację chmura urządzenie i zakładają, że mogą teraz sterować maszyną z poziomu pulpitu.
+
+00:33:23.240 --> 00:33:25.520
+Technicznie rzecz biorąc, mogą wysłać żądanie.
+
+00:33:26.000 --> 00:33:28.720
+Architektonicznie nie nadaje to chmurze władzy nad procesem.
+
+00:33:28.960 --> 00:33:31.660
+Sterownik PLC pozostaje lokalnym organem kontrolnym.
+
+00:33:31.860 --> 00:33:35.020
+Kontrolery bezpieczeństwa pozostają odpowiedzialne za funkcje bezpieczeństwa.
+
+00:33:35.240 --> 00:33:42.960
+Blokady maszynowe, obwody przewodowe i zatwierdzona logika sterowania nie stają się opcjonalne tylko dlatego, że usługa Azjur może wysłać wiadomość do urządzenia brzekowego.
+
+00:33:42.960 --> 00:33:52.960
+Utrzymuj wyraźną granicę. Aplikacja w chmurze może poprosić bramkę o odświeżenie konfiguracji, zebranie zatwierdzonego zestawu danych lub zlecić lokalnemu systemowi ocenę dozwolonej operacji.
+
+00:33:53.220 --> 00:33:59.160
+Bramka powinna zweryfikować to żądanie pod kątem lokalnych warunków, uprawnień użytkownika i limitów uzgodnionych z działem od.
+
+00:33:59.320 --> 00:34:07.580
+Jeśli linia realizuje krytyczny etap produkcji, bramka może odrzucić żądanie, ustawić je w kolejce na zaplanowane okno lub przekazać do logiki maszyny tylko bezpieczny podzbiór danych.
+
+00:34:07.580 --> 00:34:13.300
+Tak właśnie powinien działać projekt. Wyobraź sobie pulpit serwisowy z przyciskiem Restartuj zbieranie danych.
+
+00:34:13.560 --> 00:34:17.160
+Za tym przyciskiem chmura wysyła żądanie restartu przez zarządzaną bramkę.
+
+00:34:17.420 --> 00:34:25.440
+Bramka sprawdza, czy jej moduł zbierający może się zrestartować bez utraty wymaganych danych, czy proces lokalny na to pozwala i czy technik ustawił system w odpowiednim stanie konserwacji.
+
+00:34:25.640 --> 00:34:28.840
+Przycisk nie sięga do sterownika PLC i nie zaczyna przełączać wyjść.
+
+00:34:28.840 --> 00:34:33.220
+Dobrze, nie powinien. Nie chodzi o to, by ograniczyć użyteczność integracji z chmurą.
+
+00:34:33.440 --> 00:34:37.600
+Chodzi o to, by była ona użyteczna w zakładzie, gdzie liczy się czas pracy, bezpieczeństwo i odpowiedzialność za proces.
+
+00:34:37.800 --> 00:34:41.440
+Komunikacja dwukierunkowa zapewnia kontrolowany sposób zarządzania cyfrową krawędzią.
+
+00:34:41.660 --> 00:34:44.960
+Nie zastępuje ona systemu sterowania, który obsługuje proces fizyczny.
+
+00:34:45.160 --> 00:34:51.540
+Gdy relacja z urządzeniem obsługuje już telemetrię, żądania i trwałą konfigurację, dane muszą jeszcze wyjść poza granicę urządzenia.
+
+00:34:51.760 --> 00:34:54.100
+Przyjmowanie i kierowanie telemetrii w IOT Hub.
+
+00:34:54.100 --> 00:34:58.540
+Gdy bramka wysyła telemetrię, IOT Hub odbiera ją przez punkt końcowy świadomy urządzenia.
+
+00:34:58.540 --> 00:35:03.140
+To sformułowanie ma znaczenie, ponieważ przychodzące zdarzenie pojawia się w kontekście tożsamości urządzenia,
+
+00:35:03.300 --> 00:35:07.440
+które się połączyło, a nie jako pakiet od nieznanego producenta z nazwą wpisaną w ładunek danych.
+
+00:35:07.620 --> 00:35:14.220
+Telemetria może nadal zawierać identyfikator zasobu, identyfikator linii, nazwę sygnału, znacznik czasu źródła, jednostkę oraz status jakości, których potrzebują systemy niższego szczebla.
+
+00:35:14.420 --> 00:35:17.580
+Jednak IOT Hub już wie, które zarejestrowane urządzenie ją przesłało.
+
+00:35:17.800 --> 00:35:21.540
+Daje to przejrzyste połączenie między ścieżką danych, a zarządzanym źródłem na brzegu sieci.
+
+00:35:21.540 --> 00:35:25.440
+Stamtąd routing w IOT Hub decyduje, dokąd powinny trafiać poszczególne komunikaty.
+
+00:35:25.660 --> 00:35:30.660
+Definiujesz reguły, które sprawdzają właściwości wiadomości, właściwości aplikacji i kontekst urządzenia,
+
+00:35:30.780 --> 00:35:36.820
+a następnie wysyłasz każdą kategorię na odpowiednią ścieżkę, zamiast przekazywać każde zdarzenie do jednego wspólnego miejsca.
+
+00:35:37.080 --> 00:35:40.080
+Załóżmy, że brama publikuje znormalizowane zdarzenia z danej linii.
+
+00:35:40.240 --> 00:35:43.220
+Zdarzenie zakończenia cyklu może trafić na ścieżkę przetwarzania strumieniowego.
+
+00:35:43.440 --> 00:35:47.040
+Komunikat diagnostyczny z bramy może trafić na ścieżkę przechowywania w celu weryfikacji przez wsparcie techniczne.
+
+00:35:47.040 --> 00:35:50.160
+Zdarzenie związane z urządzeniem może wywołać oddzielną akcję w systemach niższego szczebla.
+
+00:35:50.320 --> 00:35:53.360
+Celem nie jest tworzenie reguły routingu dla każdej możliwej do wyobrażenia sytuacji.
+
+00:35:53.560 --> 00:35:55.940
+Celem jest sprawienie, aby trasa była widoczna i przemyślana.
+
+00:35:56.160 --> 00:36:00.420
+Bez routingu telemetria często trafia do jednego dużego worka, a każdy odbiorca musi ją później filtrować.
+
+00:36:00.620 --> 00:36:04.540
+Brzmi to elastycznie, ale przenosi odpowiedzialność za interpretację danych z zakładu na każdą aplikację niższego szczebla.
+
+00:36:04.780 --> 00:36:10.040
+Jeden zespół filtruje według linii, inny według typu zasobu, a trzeci zakłada, że brakująca właściwość oznacza coś zupełnie innego.
+
+00:36:10.220 --> 00:36:12.320
+Wkrótce przestajesz mieć umowę dotyczącą danych.
+
+00:36:17.040 --> 00:36:22.900
+Brama wysyła zdarzenie o zdefiniowanym kształcie i odchłup identyfikuje źródło i stosuje politykę routingu.
+
+00:36:23.100 --> 00:36:27.860
+Usługi niższego szczebla otrzymują ruch przeznaczony dla nich wraz z kontekstem niezbędnym do jego interpretacji.
+
+00:36:28.100 --> 00:36:32.660
+Tworzy to czystsze ścieżki do trwałego przechowywania, przetwarzania strumieniowego i odbiorców operacyjnych.
+
+00:36:32.840 --> 00:36:39.720
+W przypadku przechowywania możesz kierować telemetrię do platformy danych, która zachowuje historię zdarzeń wraz z czasem źródła, czasem odbioru i kontekstem sprzętowym.
+
+00:36:39.720 --> 00:36:45.340
+Ścieżka ta wspiera późniejszą analizę, pracę nad identyfikowalnością oraz uzgadnianie danych, gdy pulpit nawigacyjny pokazuje coś nietypowego.
+
+00:36:47.040 --> 00:36:50.580
+Możesz kierować wybrane zdarzenia do przepływu, w którym kilka usług może reagować niezależnie.
+
+00:36:50.780 --> 00:36:53.720
+Jeden odbiorca może obliczać wskaźnik produkcji w czasie niemal rzeczywistym.
+
+00:36:53.900 --> 00:36:55.820
+Inny może sprawdzać dane o stanie technicznym.
+
+00:36:56.020 --> 00:36:58.820
+Trzeci może przygotowywać nadzorowany strumień dla warstwy raportowania.
+
+00:36:59.080 --> 00:37:02.740
+Żaden z tych odbiorców nie powinien potrzebować bezpośredniego dostępu do samego połączenia urządzenia.
+
+00:37:02.920 --> 00:37:06.980
+Ta separacja zapobiega przekształceniu relacji brzegowej w punkt integracyjny dla całego przedsiębiorstwa.
+
+00:37:06.980 --> 00:37:10.580
+Oznacza to również, że wiadomości należy klasyfikować przed ich skierowaniem na odpowiednią trasę.
+
+00:37:10.720 --> 00:37:14.120
+Jeśli brama wysyła każdą wartość jako ogólny kod JSON bez stałych właściwości,
+
+00:37:14.120 --> 00:37:17.620
+trasa może jedynie zgadywać na podstawie pól ładunku, które mogą zmienić się bez ostrzeżenia.
+
+00:37:17.860 --> 00:37:20.880
+Nadaj zdarzeniu wystarczającą strukturę, aby routing działał niezawodnie.
+
+00:37:21.080 --> 00:37:24.400
+Uwzględnij typ wiadomości, kontekst źródła i znacznik jakości.
+
+00:37:24.640 --> 00:37:28.520
+Gdy brama wie, że wartość źródłowa jest przestarzała, zastąpiona lub nieprawidłowa,
+
+00:37:28.640 --> 00:37:30.820
+dane muszą nieść własny kontekst operacyjny.
+
+00:37:30.820 --> 00:37:35.680
+I od Hub udostępnia również punkt końcowy zgodny z Event Hub dla telemetrii przesyłanej z urządzeń do chmury.
+
+00:37:35.920 --> 00:37:39.520
+Może to być mylące, ponieważ odbiorcy w stylu Event Hubs mogą odczytywać telemetrię,
+
+00:37:39.520 --> 00:37:42.340
+korzystając ze znanych wzorców strumieniowania i zestawów SDK.
+
+00:37:42.660 --> 00:37:45.440
+Zespół inżynierii danych może podłączyć odbiorcę i przetwarzać strumień,
+
+00:37:45.520 --> 00:37:48.240
+nawet jeśli urządzenie nigdy nie łączy się bezpośrednio z Event Hubs.
+
+00:37:48.400 --> 00:37:49.280
+To jest użyteczne.
+
+00:37:49.520 --> 00:37:52.500
+Pozwala to stronie obsługującej urządzenia i stronie konsumującej strumienie
+
+00:37:52.500 --> 00:37:54.200
+używać narzędzi dostosowanych do ich pracy.
+
+00:37:54.460 --> 00:37:56.700
+Jednak zgodność nie łączy tych usług w jedno.
+
+00:37:56.800 --> 00:38:00.680
+Urządzenie nadal łączy się przez Iod Hub w ramach modelu tożsamości i komunikacji,
+
+00:38:00.840 --> 00:38:01.920
+który tam skonfigurowano.
+
+00:38:02.100 --> 00:38:06.020
+Odbiorca końcowy odczytuje strumień telemetrii przez interfejs zgodny z Event Hub.
+
+00:38:06.020 --> 00:38:10.400
+Jedna strona zajmuje się relacją z urządzeniem, druga strona zajmuje się konsumpcją zdarzeń.
+
+00:38:10.540 --> 00:38:13.440
+Pomyśl o zapisie produkcyjnym przechodzącym przez kontrolowany proces przekazania.
+
+00:38:13.660 --> 00:38:15.860
+Zespół odbierający może przetwarzać zapis we własnym systemie,
+
+00:38:15.960 --> 00:38:18.460
+ale nie oznacza to, że jest właścicielem maszyny, która go wytworzyła.
+
+00:38:18.640 --> 00:38:22.060
+Interfejs daje dostęp do danych, a nie własność cyklu życia urządzenia.
+
+00:38:22.340 --> 00:38:24.760
+Możesz również kierować telemetrię do instancji Event Hub,
+
+00:38:24.940 --> 00:38:27.400
+gdy szersza platforma wymaga oddzielnej granicy strumienia,
+
+00:38:27.540 --> 00:38:31.620
+własnej konfiguracji odbiorców lub szerszego zestawu producentów poza zarządzanymi urządzeniami.
+
+00:38:31.620 --> 00:38:35.380
+Ten wybór zależy od tego, jak chcesz podzielić platformę, a nie od przekonania,
+
+00:38:35.540 --> 00:38:38.340
+że telemetria musi zmieniać swoją tożsamość w połowie drogi.
+
+00:38:38.520 --> 00:38:42.760
+W tym miejscu wiele zespołów zaczyna zakładać, że Iod Hub i Event Hubs są identyczne.
+
+00:38:42.980 --> 00:38:45.280
+Widzą zdarzenia trafiające do jednej usługi, a następnie widzą,
+
+00:38:45.380 --> 00:38:47.700
+jak te zdarzenia są konsumowane za pomocą wzorców Event Hubs
+
+00:38:47.700 --> 00:38:50.680
+i wyciągają wniosek, że każda z usług wykonałaby tę samą pracę od początku.
+
+00:38:50.960 --> 00:38:51.680
+Nie wykonałaby.
+
+00:38:51.900 --> 00:38:53.540
+Czego więc Iod Hub nie zastępuje?
+
+00:38:53.780 --> 00:38:58.020
+Iod Hub zapewnia zarządzaną granicę urządzeń i czystą ścieżkę dla telemetrii urządzeń.
+
+00:38:58.020 --> 00:39:02.020
+Nie staje się odpowiedzią na każdy problem z danymi, który zaczyna się na hali produkcyjnej.
+
+00:39:02.760 --> 00:39:05.660
+Brzmi to oczywiście, dopóki zakład nie utworzy jednego Iod Hub,
+
+00:39:05.780 --> 00:39:09.440
+nie podłączy kilku bram i nie zacznie przesyłać przez niego każdego dostępnego sygnału,
+
+00:39:09.500 --> 00:39:10.940
+ponieważ ścieżka już istnieje.
+
+00:39:11.100 --> 00:39:13.920
+Wkrótce dane maszynowe, logi bram, rekordy partii, zdarzenia aplikacji,
+
+00:39:14.040 --> 00:39:17.440
+wiadomości testowe i być może kilka tajemniczych ładunków, wszystko trafia w to samo miejsce.
+
+00:39:17.640 --> 00:39:18.800
+Usługa nadal je odbiera.
+
+00:39:19.020 --> 00:39:20.900
+Nie oznacza to, że projekt nadal ma sens.
+
+00:39:21.060 --> 00:39:24.440
+Producent generujący dane z dużą częstotliwością może w ogóle nie potrzebować relacji z urządzeniem.
+
+00:39:24.440 --> 00:39:27.680
+Pomyśl o zaufanej platformie brzegowej, która działa pod lokalną kontrolą
+
+00:39:27.680 --> 00:39:30.740
+i przesyła gęsty strumień znormalizowanych danych do analityki chmurowej.
+
+00:39:30.900 --> 00:39:33.620
+Jeśli nikt nie musi zarządzać tym producentem jako urządzeniem w chmurze,
+
+00:39:33.740 --> 00:39:36.620
+zmieniać jego ustawień przez bliźniaka lub komunikować się z nim Iod Hub,
+
+00:39:36.720 --> 00:39:38.780
+dodaje funkcje, których przepływ może nigdy nie użyć.
+
+00:39:38.900 --> 00:39:42.500
+Nie traktuj przesyłania danych z urządzeń jako domyślnego podatku od każdego strumienia zdarzeń.
+
+00:39:42.720 --> 00:39:45.420
+Staje się to bardziej widoczne, gdy rośnie szybkość przesyłu danych.
+
+00:39:45.640 --> 00:39:49.000
+Niektóre dane powinny pozostać blisko maszyny, ponieważ wspierają lokalne sterowanie,
+
+00:39:49.160 --> 00:39:50.760
+szybką ochronę lub reakcję operatora.
+
+00:39:50.760 --> 00:39:53.220
+Niektóre dane wymagają agregacji na poziomie edge.
+
+00:39:53.360 --> 00:39:56.020
+Niektóre dane powinny opuszczać zakład tylko wtedy, gdy się zmieniają,
+
+00:39:56.100 --> 00:39:58.440
+przekraczają limit lub wspierają określone cele biznesowe.
+
+00:39:58.640 --> 00:40:01.840
+Wysyłanie każdego surowego punktu danych do chmury nie zapewnia wglądu w czasie rzeczywistym.
+
+00:40:02.020 --> 00:40:03.400
+Tworzy to tylko niepotrzebny ruch.
+
+00:40:03.620 --> 00:40:06.020
+Weźmy typowy sterownik PLC z szeroką listą tagów.
+
+00:40:06.220 --> 00:40:09.740
+Możesz mieć wartości bieżące, punkty nastawy, liczniki wewnętrzne, stany pośrednie,
+
+00:40:09.880 --> 00:40:13.420
+znaczniki, heartbeat oraz wartości zmieniające się wielokrotnie podczas cyklu pracy maszyny.
+
+00:40:13.420 --> 00:40:17.360
+Jeśli bramka wysyła wszystko przez cały czas bez zastanowienia nad znaczeniem lub użytecznością,
+
+00:40:17.440 --> 00:40:20.460
+chmura otrzymuje potok rekordów, których potem nikt nie potrafi wyjaśnić.
+
+00:40:20.600 --> 00:40:22.300
+Problem nie leży w przepustowości Azure.
+
+00:40:22.520 --> 00:40:25.580
+Problem polega na tym, że nikt nie określił, do czego służy każdy sygnał.
+
+00:40:25.720 --> 00:40:27.820
+IOT-HOOP to także nie jest Twój historyk danych.
+
+00:40:28.040 --> 00:40:31.200
+Historyk przechowuje przemysłowe dane szeregów czasowych do celów operacyjnych,
+
+00:40:31.300 --> 00:40:36.020
+często z własnymi regułami zbierania, kompresji, kontekstem źródłowym i wzorcami dostępu na hali produkcyjnej.
+
+00:40:36.200 --> 00:40:40.900
+Pełni inną rolę niż usługa połączenia z urządzeniami, nawet jeśli obie obsługują ten sam sygnał temperatury.
+
+00:40:43.420 --> 00:40:50.000
+Nie odpowiada za realizację produkcji instrukcję pracy, genealogię, procesy jakości ani definicję ukończenia zlecenia produkcyjnego.
+
+00:40:50.240 --> 00:40:54.980
+Wysyłanie telemetrii do Azure nie zdejmuje tych odpowiedzialności z systemu MES i nie czyni z niego jeziora danych.
+
+00:40:55.220 --> 00:40:58.900
+Zdarzenie przesyłane z urządzenia do chmury dociera wraz z ładunkiem danych i kontekstem połączenia.
+
+00:40:59.180 --> 00:41:06.600
+Jezioro danych wymaga zarządzanego składowania, obsługi schematów, decyzji o retencji, reguł jakości danych oraz sposobu łączenia danych produkcyjnych z kontekstem biznesowym.
+
+00:41:06.820 --> 00:41:09.980
+Jeśli zatrzymasz się na punkcie pozyskiwania danych, nie zbudowałeś platformy danych.
+
+00:41:09.980 --> 00:41:14.460
+Zbudowałeś po prostu skrzynkę odbiorczą. To samo ostrzeżenie dotyczy terminu cyfrowy bliźniak.
+
+00:41:14.620 --> 00:41:18.300
+Bliźniak urządzenia w IoT Hub śledzi stan urządzenia i żądaną konfigurację.
+
+00:41:18.540 --> 00:41:20.100
+Nie modeluje on całej fabryki.
+
+00:41:20.340 --> 00:41:28.860
+Nie rozumie przepływu produktów partii materiałów, zależności między maszynami ograniczeń procesowych ani znaczenia kategorii strat OEE, dopóki nie zbudujesz tych modeli gdzie indziej.
+
+00:41:29.100 --> 00:41:34.640
+Nazywanie bliźniaka urządzenia cyfrowym bliźniakiem fabryki to szybki sposób na wprowadzenie zamieszania pod droższą nazwą.
+
+00:41:34.640 --> 00:41:38.680
+Warstwa Edge musi więc wykonać realną pracę, zanim dane trafią do chmury.
+
+00:41:38.860 --> 00:41:49.160
+Powinna bezpiecznie odczytać źródło, zastosować jasny kontrakt danych, dołączyć znacznik czasu i status jakości, a następnie zdecydować, czy wysłać surową próbkę, agregat, zdarzenie, czy nic.
+
+00:41:49.300 --> 00:41:51.820
+Ta decyzja powinna wynikać z konkretnego przypadku użycia.
+
+00:41:52.060 --> 00:41:56.880
+Jeśli dział utrzymania ruchu potrzebuje trendu wibracji, określ częstotliwość jednostki i reguły jakości, które ten trend wspierają.
+
+00:41:57.080 --> 00:42:02.180
+Jeśli produkcja potrzebuje liczby cykli do wskaźnika OEE, wyślij dane o cyklach oraz kontekst potrzebny do ich interpretacji.
+
+00:42:02.180 --> 00:42:07.460
+Jeśli sygnał się nie zmienił i nikt nie może zareagować na jego kolejną kopię, wysyłanie go ponownie może nie mieć sensu.
+
+00:42:07.700 --> 00:42:10.980
+Filtrowanie to nie ukrywanie danych, to definiowanie danych użytecznych.
+
+00:42:11.160 --> 00:42:15.720
+Potrzebujesz również kontraktu, który pozostanie stabilny, gdy oprogramowanie bramy i integrację maszyn będą się zmieniać.
+
+00:42:15.900 --> 00:42:27.540
+Zespół końcowy nie powinien musieć inżynierować wstecznie udokumentowanego ładunku JSON, aby dowiedzieć się, czy temperatura jest w Celsjuszach, czy znacznik czasu pochodzi z PLC, czy bramy, albo czy błędna wartość czujnika została już zastąpiona.
+
+00:42:27.540 --> 00:42:33.460
+Te szczegóły decydują o tym, czy zdarzenie może wesprzeć decyzję operacyjną i od hub może wymusić zarządzane połączenie.
+
+00:42:33.700 --> 00:42:37.180
+Nie naprawi jednak słabej konstrukcji, ecz ani nie nada znaczenia strumieniowi tagów.
+
+00:42:37.360 --> 00:42:40.980
+Wciąż potrzebujesz oceny inżynierskiej na granicy między siecią maszyn a chmurą.
+
+00:42:41.200 --> 00:42:46.640
+Gdy ta granica zacznie dostarczać uregulowaną telemetrię, możemy przejść od pojedynczego źródła do kolejnego problemu.
+
+00:42:46.820 --> 00:42:52.160
+Ile niezależnych systemów musi odczytywać ten sam strumień w tym samym czasie, nie czekając na siebie nawzajem?
+
+00:42:52.360 --> 00:42:54.120
+Event hub zaczyna od strumienia.
+
+00:42:54.120 --> 00:42:56.580
+Event hub ma inny punkt ciężkości.
+
+00:42:56.580 --> 00:42:59.900
+Nie zaczynasz od rejestracji urządzenia i opisywania jego stanu.
+
+00:43:00.080 --> 00:43:03.440
+Zaczynasz od strumienia zdarzeń, które producenci muszą publikować w sposób ciągły,
+
+00:43:03.540 --> 00:43:07.500
+podczas gdy inne systemy muszą odczytywać ten strumień, nie łącząc się bezpośrednio z producentem.
+
+00:43:07.620 --> 00:43:09.120
+Ta różnica brzmi na niewielką.
+
+00:43:09.380 --> 00:43:10.080
+Taka nie jest.
+
+00:43:10.320 --> 00:43:13.660
+Producent zapisuje zdarzenia w event hubs w momencie ich wystąpienia.
+
+00:43:13.940 --> 00:43:17.900
+Może to być brama brzegowa wysyłająca znormalizowane dane maszynowe i logi publikacji aplikacji,
+
+00:43:18.020 --> 00:43:22.900
+usługa webowa rejestrująca aktywność użytkownika lub usługa integracyjna emitująca zdarzenia z platformy biznesowej.
+
+00:43:22.900 --> 00:43:26.080
+Event hubs nie wymaga, aby wszyscy ci producenci wyglądali tak samo.
+
+00:43:26.300 --> 00:43:29.800
+Wymaga jedynie, aby umieszczali zdarzenia w strumieniu, które mogą przetwarzać systemy końcowe.
+
+00:43:30.020 --> 00:43:32.060
+Strumień zdarzeń jest typu tylko do dopisywania.
+
+00:43:32.240 --> 00:43:36.220
+Producent wysyła zdarzenie, event hubs je przyjmuje, a czytelnicy pobierają je ze strumienia.
+
+00:43:36.420 --> 00:43:39.520
+Producent nie czeka, aż usługa o EE obliczy wskaźnik.
+
+00:43:39.720 --> 00:43:43.100
+Nie czeka, aż zadanie inżynierii danych zapisze zdarzenie w magazynie.
+
+00:43:43.320 --> 00:43:46.620
+Nie czeka, aż proces monitorowania stanu sprawdzi ten sam odczyt.
+
+00:43:46.780 --> 00:43:48.500
+Każdy odbiorca pracuje niezależnie.
+
+00:43:48.500 --> 00:43:52.480
+Wyobraź sobie bramę zakładową wysyłającą stały strumień znormalizowanych zdarzeń produkcyjnych.
+
+00:43:52.640 --> 00:43:57.760
+Jeden odbiorca czyta strumień w celu uzyskania podglądu operacji na żywo, inny czyta go w celu przygotowania danych do późniejszej analizy.
+
+00:43:57.900 --> 00:43:59.880
+Trzeci obserwuje wzorce w stanie sprzętu.
+
+00:44:00.120 --> 00:44:05.560
+Jeden czytelnik może na chwilę zwolnić, zrestartować się i kontynuować przetwarzanie, podczas gdy pozostali czytelnicy pracują dalej.
+
+00:44:05.760 --> 00:44:06.940
+Oto model strumieniowy.
+
+00:44:07.120 --> 00:44:09.500
+Producent ma jedno zadanie – publikować zdarzenia.
+
+00:44:09.720 --> 00:44:13.420
+Konsument ma własne zadanie – odczytywać zdarzenia i decydować, co z nimi zrobić.
+
+00:44:13.420 --> 00:44:19.180
+Event Hubs rozdziela te zadania, co pomaga, gdy różne zespoły budują różne systemy na podstawie tych samych danych operacyjnych.
+
+00:44:19.360 --> 00:44:26.420
+Nie musisz tworzyć osobnego połączenia producenta dla każdego istotnego przypadku użycia w produkcji, ponieważ jeden fakt produkcyjny często ma wielu konsumentów.
+
+00:44:27.280 --> 00:44:33.500
+Zdarzenie zatrzymania linii może zasilać widok OEE, ścieżkę analizy konserwacji, raport zmianowy oraz długoterminową platformę danych.
+
+00:44:33.700 --> 00:44:38.320
+Ci konsumenci nie zawsze będą działać z tą samą prędkością, wdrażać się w tym samym czasie ani zawodzić w ten sam sposób.
+
+00:44:38.320 --> 00:44:44.480
+Jeśli wszyscy polegają na jednej bezpośredniej integracji, najwolniejszy lub najmniej stabilny konsument zaczyna wpływać na wszystkich pozostałych.
+
+00:44:44.640 --> 00:44:50.140
+Event Hubs unika tego schematu, utrzymując strumień zdarzeń dostępny dla konsumentów, aby mogli odczytywać go według własnego harmonogramu.
+
+00:44:50.300 --> 00:44:52.160
+Został stworzony z myślą o ciągłym ruchu.
+
+00:44:52.320 --> 00:44:56.420
+Telemetria pasuje naturalnie, ponieważ czujniki i bramy stale generują fakty oparte na czasie.
+
+00:44:56.700 --> 00:45:00.140
+Logi pasują, ponieważ aplikacje tworzą stały zapis tego, co widzą i robią.
+
+00:45:00.380 --> 00:45:03.840
+Strumienie kliknięć pasują, ponieważ działania użytkowników napływają jako ciągła sekwencja.
+
+00:45:03.840 --> 00:45:09.760
+Dane wyjściowe bramy pasują, ponieważ warstwa brzegowa może publikować kontrolowany strumień o dużej objętości bez konieczności znać każdego odbiorcy końcowego.
+
+00:45:09.980 --> 00:45:12.580
+Wspólnym punktem nie jest to, że dane pochodzą z urządzenia.
+
+00:45:12.800 --> 00:45:15.600
+Wspólnym punktem jest to, że dane zachowują się jak strumień.
+
+00:45:15.780 --> 00:45:20.260
+Brama może publikować jedno zdarzenie co kilka sekund lub znacznie gęstszy przepływ z grupy maszyn.
+
+00:45:20.440 --> 00:45:23.880
+Aplikacja chmurowa może wysyłać własne zdarzenia do tej samej, szerszej platformy.
+
+00:45:24.060 --> 00:45:28.840
+Event Hubs traktuje je jako ruch producenta, a następnie koncentruje się na przyjęciu wolumenu i udostępnieniu strumienia konsumentom.
+
+00:45:28.840 --> 00:45:31.400
+Nie zmienia strumienia w flotę urządzeń.
+
+00:45:31.520 --> 00:45:40.520
+Oznacza to, że Event Hubs nie śledzi, czy brama wymaga nowej konfiguracji, czy jednostka terenowa została wymieniona, ani czy aplikacja chmurowa powinna utrzymywać dokument stanu raportowanego.
+
+00:45:40.700 --> 00:45:45.240
+Te kwestie mogą istnieć w szerszej architekturze, ale wykraczają poza główne zadanie usługi strumieniowej.
+
+00:45:45.460 --> 00:45:47.320
+To może być dokładnie to, czego potrzebujesz.
+
+00:45:47.540 --> 00:45:52.660
+Załóżmy, że zaufana platforma brzegowa obsługuje już lokalną łączność, lokalne certyfikaty i operacje wewnątrz zakładu.
+
+00:45:52.660 --> 00:45:57.960
+Musi ona przesłać strumień danych o dużej objętości do analizy w chmurze, gdzie kilka zespołów potrzebuje niezależnego dostępu.
+
+00:45:58.160 --> 00:46:04.340
+Dlatego producenta głównym pytaniem może być to, ile ruchu platforma może przyjąć i jak czytelnicy mogą go przetwarzać, nie wchodząc sobie w drogę.
+
+00:46:04.500 --> 00:46:09.120
+Event Hubs dobrze pasuje do tego modelu, ale nie myl szerokiej akceptacji z brakiem dyscypliny.
+
+00:46:09.380 --> 00:46:15.140
+Strumień nadal wymaga typów zdarzeń, kontekstu źródłowego, znaczników czasu i kontraktu danych, któremu zespoły końcowe mogą ufać.
+
+00:46:15.280 --> 00:46:17.140
+Event Hubs przesyła zdarzenia wydajnie.
+
+00:46:17.140 --> 00:46:21.160
+Nie decyduje on, czy stan twojej maszyny oznacza pracę, bezczynność, blokadę czy oczekiwanie na materiał.
+
+00:46:21.320 --> 00:46:24.300
+Producent nadal musi publikować dane, które ludzie mogą wykorzystać.
+
+00:46:24.440 --> 00:46:28.760
+Dlatego, gdy widzisz Event Hubs w architekturze fabrycznej, myśl mniej o urządzeniach, a bardziej o przepływie.
+
+00:46:29.000 --> 00:46:31.220
+Producenci publikują ciągły strumień zdarzeń.
+
+00:46:31.460 --> 00:46:33.640
+Konsumenci odczytują ten strumień niezależnie.
+
+00:46:33.820 --> 00:46:38.860
+Usługa zajmuje się obsługą ruchu danych przez platformę, podczas gdy zespoły decydują, co oznacza każde zdarzenie.
+
+00:46:39.080 --> 00:46:42.720
+Projekt ten zależy od sposobu, w jaki podziały strumienia działają na ścieżkach równoległych.
+
+00:46:42.720 --> 00:46:47.140
+Wyjaśnią to partycje. Partycje, czyli równoległe pasy dla telemetrii fabrycznej.
+
+00:46:47.340 --> 00:46:52.100
+Event Hubs może przyjąć duży strumień, ponieważ nie traktuje go jako jednej uporządkowanej sekwencji.
+
+00:46:52.360 --> 00:46:56.680
+Dzieli strumień na partycje, z których każda zawiera uporządkowaną sekwencję zdarzeń.
+
+00:46:56.860 --> 00:46:59.780
+Pomyśl o partycji jak o jednym pasie ruchu z własną historią.
+
+00:47:00.020 --> 00:47:02.540
+Zdarzenia w obrębie tego pasa zachowują swoją kolejność.
+
+00:47:02.540 --> 00:47:10.640
+Jeśli bramka opublikuje zdarzenie A, a potem zdarzenie B w tej samej partycji, konsument czytający te partycje zobaczy A przed B, ta gwarancja dotyczy tylko partycji.
+
+00:47:10.900 --> 00:47:13.040
+Nie ma ona zastosowania do całego centrum zdarzeń.
+
+00:47:13.240 --> 00:47:16.100
+Jest to pułapka dla osób, które po raz pierwszy projektują strumień fabryczny.
+
+00:47:16.320 --> 00:47:22.120
+Widzą zdarzenie zatrzymania linii drugiej i zdarzenie cyklu linii piątej, zakładając, że system zapewni im dokładną globalną kolejność dla obu.
+
+00:47:22.280 --> 00:47:25.100
+Nie może tego zrobić i w większości przypadków nie powinien próbować.
+
+00:47:25.320 --> 00:47:30.380
+Zdarzenia te pochodzą z oddzielnych źródeł, różnymi ścieżkami sieciowymi, z różnymi zegarami i lokalnymi opóźnieniami.
+
+00:47:30.380 --> 00:47:33.100
+Fabryka nie wytwarza jednej uniwersalnej osi czasu.
+
+00:47:33.340 --> 00:47:37.480
+Nawet w jednym zakładzie znacznik czasu źródła i czas otrzymania zdarzenia przez Azjur mogą się różnić.
+
+00:47:37.600 --> 00:47:40.060
+Bramka może buforować dane podczas krótkiej przerwy w sieci.
+
+00:47:40.280 --> 00:47:42.260
+Zegar sterownika PLC może ulec przesunięciu.
+
+00:47:42.480 --> 00:47:45.220
+Jeden proces brzegowy może opublikować partię kilka sekund po innym.
+
+00:47:45.380 --> 00:47:52.160
+Więc zmuszanie każdego zdarzenia do przejścia przez jedną partycję tylko po to, by uzyskać jedną sekwencję, tworzy wąskie gardło, nie rozwiązując problemu czasu rzeczywistego.
+
+00:47:52.320 --> 00:47:55.020
+Potrzebujesz kolejności tam, gdzie ma ona znaczenie biznesowe.
+
+00:47:55.020 --> 00:47:59.140
+Dla pojedynczej maszyny możesz wybrać identyfikator maszyny lub zasobu jako klucz partycji.
+
+00:47:59.380 --> 00:48:06.300
+Zdarzenia z tej maszyny pozostają wtedy w tej samej partycji, więc konsumenci mogą przetwarzać ich start cyklu, zakończenie, błędy i reset w odpowiedniej kolejności.
+
+00:48:06.580 --> 00:48:09.560
+Dla obliczeń na poziomie linii możesz wybrać identyfikator linii.
+
+00:48:09.740 --> 00:48:16.960
+Utrzymuje to powiązane zdarzenia z tej samej linii razem, co pomaga, gdy konsument oblicza stan dla wielu maszyn należących do jednego przepływu produkcji.
+
+00:48:17.320 --> 00:48:19.260
+Identyfikator bramki również może zadziałać.
+
+00:48:19.440 --> 00:48:24.660
+Sprawdza się to w przypadkach, gdy bramka tworzy znormalizowany strumień i sama odpowiada za kolejność publikowanych przez siebie danych.
+
+00:48:24.880 --> 00:48:28.040
+Wybór zależy od tego, gdzie Twoja umowa dotycząca danych definiuje granice źródła.
+
+00:48:28.200 --> 00:48:31.380
+Nie wybieraj klucza partycji tylko dlatego, że ładnie wygląda w JSOON indoeuropejski.
+
+00:48:31.580 --> 00:48:34.520
+Zastanów się, jaką kolejność faktycznie musi zachować proces końcowy.
+
+00:48:34.720 --> 00:48:40.700
+Jeśli proces OEEE oblicza dostępność dla każdej maszyny, kolejność na poziomie maszyny może być ważniejsza niż w całym zakładzie.
+
+00:48:40.880 --> 00:48:45.020
+Jeśli bramka wysyła agregaty dla całej komórki, to ona może być właściwą granicą.
+
+00:48:45.020 --> 00:48:50.020
+Jeśli proces kontroli jakości śledzi partię na jednej linii, kontekst linii lub partii może być kluczowy przy partycjonowaniu.
+
+00:48:50.820 --> 00:48:52.020
+Każdy wybór wiąże się z kompromisem.
+
+00:48:52.820 --> 00:49:00.080
+Umieść wszystko z jednego obiektu w jednej partycji, a zachowasz kolejność dla tego obiektu, ale ograniczysz możliwości równoległego przetwarzania przez konsumentów.
+
+00:49:00.260 --> 00:49:07.860
+Zbyt szerokie rozproszenie zdarzeń daje konsumentom więcej ścieżek równoległych, ale każda logika wymagająca zachowania kolejności dla powiązanych zdarzeń staje się trudniejsza.
+
+00:49:08.020 --> 00:49:10.840
+Odpowiedzią nie jest maksymalna ani minimalna liczba partycji.
+
+00:49:11.080 --> 00:49:14.120
+Odpowiedź wynika z jednostki pracy, która musi zachować swoją kolejność.
+
+00:49:14.120 --> 00:49:16.760
+Wyobraź sobie linię pakującą z kilkoma maszynami.
+
+00:49:16.920 --> 00:49:21.980
+Nie musisz wymagać, aby odczyt wibracji maszyny kappa dotarł przed wartością energii na pełniarki w całym strumieniu zakładu,
+
+00:49:22.060 --> 00:49:28.720
+ale jeśli obliczasz stan kappi na podstawie zdarzenia uruchomienia, krótkiego zatrzymania i resetu błędu, te zdarzenia wymagają stabilnej kolejności dla tej maszyny.
+
+00:49:28.940 --> 00:49:31.460
+Właśnie tam granica partycji znajduje swoje uzasadnienie.
+
+00:49:31.660 --> 00:49:35.040
+Partycje wyznaczają również praktyczny górny limit równoległości konsumentów.
+
+00:49:35.040 --> 00:49:42.660
+Aplikacja konsumencka może rozdzielać pracę między partycje, ale nie stworzy użytecznych równoległych czytników ponad liczbę dostępnych partycji dla jednej grupy konsumenckiej.
+
+00:49:42.900 --> 00:49:47.740
+Jeśli utworzysz zbyt mało partycji, rosnące obciążenie analityczne osiągnie limit, którego sam kot nie naprawi.
+
+00:49:47.940 --> 00:49:50.480
+Większa moc obliczeniowa nie stworzy więcej uporządkowanych pasów,
+
+00:49:50.640 --> 00:49:53.860
+dlatego planowanie partycji powinno nastąpić na wczesnym etapie przeglądu architektury.
+
+00:49:53.860 --> 00:50:06.040
+Oszacuj wolumen, owszem, ale także zidentyfikuj, jak dzieli się praca, które zasoby generują ruch, które grupy zdarzeń wymagają lokalnej kolejności oraz ile równoległych ścieżek przetwarzania będzie potrzebował najbardziej obciążony konsument, gdy zakład się rozwinie lub do platformy dołączy drugi obiekt.
+
+00:50:06.180 --> 00:50:08.240
+Nie musisz przewidywać każdego przyszłego programu.
+
+00:50:08.440 --> 00:50:12.520
+Musisz jednak unikać projektowania strumienia w oparciu o założenie, że jeden konsument zawsze pozostanie niewielki.
+
+00:50:12.720 --> 00:50:14.980
+Jest jeszcze jeden szczegół, o którym warto pamiętać.
+
+00:50:14.980 --> 00:50:23.300
+Klucz partycji powinien być stabilny, jeśli ta sama maszyna czasami publikuje dane pod identyfikatorem zasobu, czasami pod nazwą bramki, a czasami bez klucza partycji.
+
+00:50:23.300 --> 00:50:25.180
+Tracisz zakładaną logikę kolejności.
+
+00:50:25.400 --> 00:50:29.360
+Kontrakt zdarzeń musi określać, które pole źródłowe determinuje partycjonowanie i dlaczego.
+
+00:50:29.600 --> 00:50:32.220
+To jest kwestia architektury, a nie ustawień transportu.
+
+00:50:32.400 --> 00:50:37.620
+Gdy strumień podzieli się na uporządkowane pasy, każdy czytnik musi śledzić swoje położenie wewnątrz tych pasów.
+
+00:50:37.800 --> 00:50:40.300
+Grupy konsumenckie, punkty kontrolne i odtwarzanie.
+
+00:50:40.500 --> 00:50:43.500
+Partycje decydują o tym, jak strumień dzieli się na uporządkowane pasy.
+
+00:50:43.500 --> 00:50:46.620
+Grupy konsumentów decydują, kto otrzymuje własny wgląd w te strumienie.
+
+00:50:46.760 --> 00:50:49.640
+Pomyśl o tych samych zdarzeniach produkcyjnych opuszczających bramę linii.
+
+00:50:49.640 --> 00:50:53.700
+Usługa OEE potrzebuje ich do obliczenia czasu pracy, przestojów i wielkości produkcji.
+
+00:50:53.880 --> 00:50:57.520
+Usługa monitorowania stanu odczytuje wybrane sygnały dotyczące kondycji sprzętu.
+
+00:50:57.740 --> 00:51:01.020
+Zadanie wprowadzania danych do Jeziora Danych wymaga pełnego, zarządzanego kanału.
+
+00:51:01.220 --> 00:51:05.260
+Analiza jakości może odczytywać ten sam strumień przy użyciu innej logiki i w innym czasie.
+
+00:51:05.460 --> 00:51:08.340
+Te systemy nie powinny rywalizować o jedną pozycję odczytu.
+
+00:51:08.560 --> 00:51:12.660
+Grupa konsumentów nadaje każdej aplikacji podrzędnej własną pozycję w strumieniu zdarzeń.
+
+00:51:12.860 --> 00:51:16.140
+Grupa konsumentów OEE może przetwarzać zdarzenia w miarę ich napłyfania.
+
+00:51:16.140 --> 00:51:18.980
+Grupa konsumentów Jeziora Danych może przetwarzać większe partie.
+
+00:51:19.280 --> 00:51:20.100
+Zespół do spraw.
+
+00:51:20.340 --> 00:51:24.500
+Jakości może zmienić logikę lub wstrzymać zadanie, nie przerywając odczytu obliczeń OEE.
+
+00:51:24.720 --> 00:51:27.020
+Te same dane źródłowe, oddzielna odpowiedzialność.
+
+00:51:27.240 --> 00:51:30.600
+Brzmi to jak drobne ustawienie techniczne, ale zapobiega powszechnemu błędom w projektowaniu.
+
+00:51:30.800 --> 00:51:35.320
+Ktoś tworzy jedną grupę konsumentów, a potem podłącza do niej kilka aplikacji, bo wszystkie potrzebują tych danych.
+
+00:51:35.500 --> 00:51:37.500
+Teraz te aplikacje dzielą wspólny postęp.
+
+00:51:37.760 --> 00:51:42.000
+Jeden proces czyta zdarzenia, inny nic nie znajduje, a zespół spiera się o brakujące dane,
+
+00:51:42.140 --> 00:51:45.020
+podczas gdy architektura po prostu dała im jeden wspólny kursor.
+
+00:51:45.020 --> 00:51:48.400
+To nie jest rozsyłanie danych fan-out, to przypadkowa konkurencja.
+
+00:51:48.700 --> 00:51:52.020
+Nadaj każdej niezależnie zarządzanej ścieżce przetwarzania własną grupę konsumentów.
+
+00:51:52.820 --> 00:51:56.020
+Jeśli obliczenia OEE i proces analizy jakości mają różnych właścicieli,
+
+00:51:56.740 --> 00:52:00.860
+cykle wydawnicze lub potrzeby odzyskiwania nie powinny współdzielić pozycji odczytu.
+
+00:52:01.020 --> 00:52:04.800
+To samo dotyczy pulpitu operacyjnego w zestawieniu ze ścieżką wprowadzania danych.
+
+00:52:05.080 --> 00:52:08.000
+Chcesz, aby awaria na jednej ścieżce pozostała w obrębie tej ścieżki.
+
+00:52:08.220 --> 00:52:10.260
+Każdy konsument musi również śledzić swój postęp.
+
+00:52:10.480 --> 00:52:12.480
+Właśnie do tego służą punkty kontrolne, checkpoints.
+
+00:52:12.480 --> 00:52:16.400
+Punkt kontrolny zapisuje miejsce, w którym konsument bezpiecznie przetworzył zdarzenia w każdej partycji,
+
+00:52:16.520 --> 00:52:18.680
+aby mógł wznowić pracę od znanej pozycji po restarcie.
+
+00:52:18.920 --> 00:52:20.480
+Słowo bezpiecznie ma znaczenie.
+
+00:52:20.720 --> 00:52:23.240
+Nie ustawiaj punktu kontrolnego w momencie nadejścia zdarzenia.
+
+00:52:23.500 --> 00:52:25.840
+Najpierw przetwórz zdarzenie zgodnie z regułami aplikacji,
+
+00:52:25.980 --> 00:52:28.800
+zapisz wynik w odpowiednim miejscu, potwierdź zakończenie pracy,
+
+00:52:28.960 --> 00:52:30.380
+a potem zapisz punkt kontrolny.
+
+00:52:30.600 --> 00:52:32.560
+Jeśli serwer zatrzyma się przed tym punktem,
+
+00:52:32.680 --> 00:52:34.600
+może ponownie odczytać zdarzenie po powrocie.
+
+00:52:34.860 --> 00:52:38.160
+Oznacza to, że systemy podrzędne muszą tolerować powtórne przetwarzanie.
+
+00:52:38.160 --> 00:52:41.800
+Konsument strumienia może widzieć zdarzenie więcej niż raz w okolicach awarii,
+
+00:52:41.880 --> 00:52:46.500
+więc logika OEE, ścieżka zapisu lub proces jakości wymagają podejścia idem potentnego,
+
+00:52:46.660 --> 00:52:50.920
+aby powtórzone zdarzenie nie powodowało fałszywych naliczeń produkcji ani duplikatów rekordów.
+
+00:52:51.040 --> 00:52:53.360
+To normalne przetwarzanie strumieniowe, a nie wada.
+
+00:52:53.600 --> 00:52:56.800
+Wyobraź sobie zadanie analityczne odczytujące zdarzenia z nocnej zmiany.
+
+00:52:56.920 --> 00:52:58.820
+Przetwarza kilka minut danych, zapisuje wyniki,
+
+00:52:58.920 --> 00:53:02.600
+a następnie proces obliczeniowy ulega awarii przed zapisaniem najnowszego punktu kontrolnego.
+
+00:53:02.840 --> 00:53:05.540
+Gdy uruchamia się ponownie, wznawia pracę od wcześniejszego punktu kontrolnego
+
+00:53:05.540 --> 00:53:08.640
+i odczytuje część tego samego okresu, producent nie musi o tym wiedzieć.
+
+00:53:08.900 --> 00:53:10.660
+Bramka nie musi niczego przesyłać ponownie.
+
+00:53:10.840 --> 00:53:13.380
+Odzyskiwanie pozostaje w warstwie konsumenta, tam gdzie jego miejsce.
+
+00:53:13.580 --> 00:53:16.680
+To rozdzielenie staje się bardzo przydatne, gdy zespoły korygują własną logikę.
+
+00:53:16.880 --> 00:53:20.200
+Może zespół do spraw jakości odkryje, że klasyfikacja stanu potraktowała
+
+00:53:20.200 --> 00:53:21.740
+krótkie wstrzymanie maszyny jako awarię.
+
+00:53:21.940 --> 00:53:25.120
+Może obliczenie OEE wymaga poprawionego mapowania dla planowanego przestoju.
+
+00:53:25.320 --> 00:53:27.660
+Jeśli zdarzenia nadal znajdują się w oknie retencji strumienia,
+
+00:53:27.780 --> 00:53:30.960
+zespół może odtworzyć odpowiedni okres z wykorzystaniem zaktualizowanej logiki.
+
+00:53:30.960 --> 00:53:33.980
+Mogą przetestować korektę na podstawie zdarzeń, które faktycznie dotarły,
+
+00:53:34.100 --> 00:53:36.240
+zamiast zgadywać na podstawie zrzutu ekranu z pulpitu.
+
+00:53:36.420 --> 00:53:38.600
+Odtwarzanie nie oznacza nieograniczonej historii.
+
+00:53:38.800 --> 00:53:41.460
+Oznacza to, że strumień przechowuje zdarzenia przez określony czas,
+
+00:53:41.560 --> 00:53:44.080
+a konsumenci mogą cofać się w ramach tego dostępnego okna.
+
+00:53:44.320 --> 00:53:48.480
+Gdy ten okres się kończy, centra zdarzeń przestają działać jako źródło do uzupełniania danych.
+
+00:53:48.700 --> 00:53:51.860
+Projekt Twojego konsumenta musi o tym wiedzieć, zanim ktoś obieca,
+
+00:53:52.020 --> 00:53:54.520
+że każde minione zdarzenie można przeliczyć na żądanie.
+
+00:53:54.720 --> 00:53:57.700
+Retencja wspiera odzyskiwanie i krótkoterminowe przetwarzanie danych.
+
+00:53:57.700 --> 00:54:00.340
+Nie zastępuje ona trwałego rejestru historii produkcji.
+
+00:54:00.560 --> 00:54:03.160
+Istnieje również praktyczna dyscyplina związana z odtwarzaniem.
+
+00:54:03.320 --> 00:54:05.680
+Nie kieruj poprawionego konsumenta na długi zakres czasowy
+
+00:54:05.680 --> 00:54:08.000
+i nie pozwól mu nadpisywać bieżących wyników bez planu.
+
+00:54:08.160 --> 00:54:10.800
+Użyj oddzielnej grupy konsumentów lub kontrolowanej ścieżki przetwarzania,
+
+00:54:10.920 --> 00:54:12.780
+oznacz dane wyjściowe odtwarzania, sprawdź wynik,
+
+00:54:12.860 --> 00:54:15.600
+a następnie zdecyduj, jak powinien on wpłynąć na rejestr operacyjny.
+
+00:54:15.780 --> 00:54:19.340
+W przeciwnym razie poprawka jednej reguły klasyfikacji może po cichu nadpisać liczby,
+
+00:54:19.460 --> 00:54:21.280
+których ludzie już użyli w raportach zmianowych.
+
+00:54:21.280 --> 00:54:25.020
+Grupy konsumentów, punkty kontrolne i odtwarzanie dają każdemu zespołowi przestrzeń
+
+00:54:25.020 --> 00:54:28.360
+do przetwarzania tej samej telemetrii bez uzależniania swojego sukcesu od innych.
+
+00:54:28.500 --> 00:54:31.180
+Ale strumień utrzymuje tę przestrzeń tylko przez ograniczony czas,
+
+00:54:31.320 --> 00:54:32.660
+co prowadzi do kolejnego rozróżnienia.
+
+00:54:32.860 --> 00:54:36.540
+Tymczasowa retencja zdarzeń to nie jest trwałe prowadzenie rejestrów produkcyjnych.
+
+00:54:36.720 --> 00:54:38.280
+Retencja to nie historyk danych.
+
+00:54:38.520 --> 00:54:41.060
+Strumień centrów zdarzeń przechowuje zdarzenia wystarczająco długo,
+
+00:54:41.180 --> 00:54:43.600
+aby konsumenci mogli je przetworzyć, odzyskać po awarii
+
+00:54:43.600 --> 00:54:45.360
+lub odtworzyć okres po poprawieniu logiki.
+
+00:54:45.540 --> 00:54:46.440
+To jest użyteczne.
+
+00:54:46.440 --> 00:54:49.480
+Nie jest to to samo, co przechowywanie rejestru przemysłowego przez lata.
+
+00:54:49.700 --> 00:54:51.340
+Retencja zapewnia okno robocze.
+
+00:54:51.540 --> 00:54:54.920
+Historyk danych zapewnia operacjom zarządzany zapis przetworzonych danych w czasie,
+
+00:54:55.100 --> 00:54:58.460
+często z regułami gromadzenia i wzorcami pobierania dostosowanymi do zakładu.
+
+00:54:58.640 --> 00:55:02.100
+Lakehouse przechowuje dane do szerszej analizy nadzoru i łączenia z innymi źródłami,
+
+00:55:02.220 --> 00:55:04.540
+a system zarządzania produkcją gromadzi fakty wykonawcze,
+
+00:55:04.680 --> 00:55:08.120
+takie jak zrealizowane zlecenia, zużycie materiałów i przyjęcia gotowych produktów.
+
+00:55:08.240 --> 00:55:11.240
+Te zadania nakładają się na siebie na obrzeżach, ale nie są wymienne.
+
+00:55:11.500 --> 00:55:13.560
+Wyobraź sobie inżyniera jakości 6 miesięcy później,
+
+00:55:13.560 --> 00:55:16.260
+próbującego wyjaśnić, dlaczego partia przekroczyła limit procesu.
+
+00:55:16.380 --> 00:55:19.440
+Inżynier potrzebuje czegoś więcej niż tylko odtwarzalnego strumienia zdarzeń.
+
+00:55:19.580 --> 00:55:22.880
+Potrzebują wartości źródłowej, czasów w źródle, stanu jakości tej wartości,
+
+00:55:23.000 --> 00:55:26.440
+zasobu, który ją wygenerował oraz wystarczającego kontekstu produkcyjnego,
+
+00:55:26.580 --> 00:55:28.840
+aby powiązać odczyt z partią i etapem procesu.
+
+00:55:28.980 --> 00:55:31.080
+Jeśli jedyna kopia znajdowała się w pamięci strumienia,
+
+00:55:31.180 --> 00:55:33.640
+to dochodzenie kończy się wraz z wygaśnięciem okresu przechowywania.
+
+00:55:33.880 --> 00:55:37.200
+Zapisuj nadzorowaną telemetrię w trwałym magazynie na wczesnym etapie ścieżki danych.
+
+00:55:37.200 --> 00:55:40.680
+Nie oznacza to zrzucania każdej wiadomości do plików i uznania zadania za wykonane.
+
+00:55:40.820 --> 00:55:43.420
+Przechowywane dane wymagają znanego schematu, reguł wersji i umowy,
+
+00:55:43.540 --> 00:55:45.480
+która poinformuje kolejny zespół, jak je odczytać.
+
+00:55:45.660 --> 00:55:47.300
+Liczba bez kontekstu to tylko liczba.
+
+00:55:47.520 --> 00:55:49.080
+Weźmy pod uwagę odczyt temperatury.
+
+00:55:49.300 --> 00:55:52.160
+Zapisz znacznik czasu źródła ze sterownika PLC lub kolektora brzekowego,
+
+00:55:52.280 --> 00:55:54.400
+ponieważ informuje on, kiedy wystąpił odczyt fizyczny.
+
+00:55:54.600 --> 00:55:56.800
+Zachowaj również czas odbioru w chmurze, ponieważ pokazuje on,
+
+00:55:56.900 --> 00:56:00.280
+kiedy platforma zarejestrowała zdarzenie i pomaga wykryć buforowanie lub przerwy w połączeniu.
+
+00:56:00.280 --> 00:56:04.140
+Przechowuj identyfikator zasobu, który łączy wartość z maszyną lub lokalizacją procesu,
+
+00:56:04.220 --> 00:56:05.820
+a nie tylko z bramką, która ją przesłała.
+
+00:56:05.980 --> 00:56:07.580
+Następnie zachowaj status jakości.
+
+00:56:07.800 --> 00:56:09.240
+Wartość może dotrzeć z opóźnieniem.
+
+00:56:09.460 --> 00:56:11.300
+Może pochodzić ze źródła oznaczonego jako wadliwe.
+
+00:56:11.500 --> 00:56:14.440
+Bramka może podstawić ostatnią znaną wartość po awarii połączenia.
+
+00:56:14.640 --> 00:56:16.680
+To różne warunki i nie powinny znikać tylko dlatego,
+
+00:56:16.880 --> 00:56:19.940
+że wszystkie trzy mogą zmieścić się w polu numerycznym na pulpicie nawigacyjnym.
+
+00:56:20.180 --> 00:56:23.400
+Bez kontekstu jakości płynny wykres może ukryć uszkodzony czujnik.
+
+00:56:23.580 --> 00:56:26.320
+W ten sposób zespoły nieświadomie tworzą bug na danych.
+
+00:56:26.320 --> 00:56:30.100
+Gromadzą dużą ilość telemetrii, trzymają ją w tanim miejscu i zakładają,
+
+00:56:30.260 --> 00:56:32.000
+że przyszła analityka to uporządkuje.
+
+00:56:32.160 --> 00:56:35.200
+Potem ktoś próbuje porównać wydajność linii z zużyciem energii,
+
+00:56:35.300 --> 00:56:38.040
+łączy zdarzenia poprzez niespójną nazwę maszyny i odkrywa,
+
+00:56:38.200 --> 00:56:41.680
+że połowa znaczników czasu oznacza czas odbioru, a druga połowa czas źródła.
+
+00:56:41.860 --> 00:56:42.980
+Platforma nie zawiodła.
+
+00:56:43.180 --> 00:56:45.040
+Umowa dotycząca danych nigdy nie istniała.
+
+00:56:45.240 --> 00:56:48.220
+Niech system Historian skupi się na potrzebach operacyjnych szeregów czasowych.
+
+00:56:48.420 --> 00:56:51.980
+Niech Lakehouse skupi się na nadzorowanych danych długoterminowych i szerszej analizie.
+
+00:56:51.980 --> 00:56:55.560
+Niech MES odpowiada za rejestry wykonawcze i biznesowe znaczenie produkcji.
+
+00:56:55.740 --> 00:56:58.100
+Każdy system może otrzymywać fakty z tego samego zakładu,
+
+00:56:58.200 --> 00:57:00.440
+ale każdy powinien posiadać dane pasujące do jego roli.
+
+00:57:00.640 --> 00:57:03.720
+Nie potrzebujesz jednego gigantycznego systemu, który twierdzi, że wie wszystko.
+
+00:57:03.980 --> 00:57:07.620
+Na przykład strumień zdarzeń może przesyłać fakt zakończenia cyklu do trwałej pamięci,
+
+00:57:07.800 --> 00:57:09.480
+gdzie później wspomoże analizę produkcji.
+
+00:57:09.680 --> 00:57:12.900
+MES może nadal określać, czy ten cykl należy do konkretnego zlecenia pracy
+
+00:57:12.900 --> 00:57:14.740
+i czy liczy się jako zaakceptowana produkcja.
+
+00:57:14.980 --> 00:57:17.480
+System Historian może przechowywać szczegółowe sygnały maszynowe,
+
+00:57:17.580 --> 00:57:20.120
+których operatorzy i inżynierowie potrzebują do przeglądu procesu.
+
+00:57:20.120 --> 00:57:23.880
+Zmuszanie jednej usługi do obsługi wszystkiego tworzy zamieszanie, a nie integrację.
+
+00:57:24.060 --> 00:57:27.540
+Celem projektu jest możliwość śledzenia od zapisanego zdarzenia aż do jego źródła,
+
+00:57:27.680 --> 00:57:28.720
+czasu i stanu jakości.
+
+00:57:28.940 --> 00:57:30.520
+Kiedy ktoś kwestionuje liczbę w Power B,
+
+00:57:30.660 --> 00:57:33.080
+zespół powinien prześledzić ją poprzez trwały zapis danych,
+
+00:57:33.220 --> 00:57:35.960
+kontrakt zdarzenia oraz system źródłowy, który ją wygenerował.
+
+00:57:36.140 --> 00:57:39.040
+To wgląd w czasie rzeczywistym z audytowalną ścieżką w tle.
+
+00:57:39.280 --> 00:57:41.680
+Event Hubs mogą przyjmować ruch od wielu producentów,
+
+00:57:41.800 --> 00:57:44.060
+ale nie wiedzą, która maszyna wysłała dane zdarzenie.
+
+00:57:44.460 --> 00:57:46.960
+Uwierzytelnianie bez tożsamości urządzenia w Event Hubs.
+
+00:57:46.960 --> 00:57:49.740
+Event Hubs potrafią bezpiecznie uwierzytelniać producentów,
+
+00:57:49.860 --> 00:57:52.840
+ale nie traktują każdego z nich jako zarządzanego urządzenia przemysłowego.
+
+00:57:53.020 --> 00:57:55.660
+To rozróżnienie zmienia rodzaj pytań dotyczących bezpieczeństwa,
+
+00:57:55.760 --> 00:57:58.460
+na które można odpowiedzieć, gdy zdarzenie napływa z obiektu,
+
+00:57:58.560 --> 00:58:00.020
+bramy lub systemu back-endowego.
+
+00:58:00.240 --> 00:58:02.940
+Producent może połączyć się poprzez zasady dostępu współdzielonego,
+
+00:58:03.040 --> 00:58:05.140
+często używając sygnatury dostępu współdzielonego
+
+00:58:05.140 --> 00:58:08.300
+lub poprzez Microsoft Entra ID z kontrolą dostępu opartą na rolach.
+
+00:58:08.440 --> 00:58:11.620
+Oba podejścia sprawdzają się, gdy producentem jest zaufana aplikacja,
+
+00:58:11.620 --> 00:58:15.900
+zarządzana platforma bramy lub usługa chmurowa działająca już w ramach tożsamości korporacyjnej.
+
+00:58:16.040 --> 00:58:18.540
+Granica dostępu znajduje się wokół zasobu Event Hub.
+
+00:58:18.780 --> 00:58:21.020
+Zasady dostępu współdzielonego mogą przyznawać uprawnienia,
+
+00:58:21.200 --> 00:58:22.900
+takie jak wysyłanie lub nasłuchiwanie zdarzeń.
+
+00:58:23.100 --> 00:58:25.880
+Zasady te mogą mieć zastosowanie na poziomie przestrzeni nasw Event Hub
+
+00:58:25.880 --> 00:58:28.660
+lub dla konkretnego centrum zdarzeń, w zależności od konfiguracji.
+
+00:58:28.840 --> 00:58:32.940
+Entra ID zapewnia lepsze dopasowanie dla usług korzystających z tożsamości zarządzanych,
+
+00:58:33.040 --> 00:58:36.000
+ponieważ usługa otrzymuje uprawnienia poprzez przypisania ról Azure,
+
+00:58:36.180 --> 00:58:39.300
+zamiast przechowywać szeroki klucz współdzielony w ustawieniach aplikacji.
+
+00:58:39.300 --> 00:58:42.320
+W przypadku systemów backendowych jest to często właściwy model.
+
+00:58:42.560 --> 00:58:46.960
+Załóżmy, że usługa integracji chmurowej publikuje znormalizowane dane produkcyjne do strumienia zdarzeń.
+
+00:58:47.160 --> 00:58:49.140
+Działa ona w Azure, używa tożsamości zarządzanej
+
+00:58:49.140 --> 00:58:52.520
+i potrzebuje uprawnień tylko do wysyłania danych do jednego określonego centrum zdarzeń.
+
+00:58:52.720 --> 00:58:55.520
+Możesz przypisać tę rolę, przeprowadzić audyt tożsamości usługi
+
+00:58:55.520 --> 00:59:00.260
+i usunąć jej dostęp bez konieczności dystrybucji nowego klucza do każdego systemu odczytującego strumień.
+
+00:59:00.380 --> 00:59:02.940
+To rozsądna granica między aplikacją a platformą.
+
+00:59:03.180 --> 00:59:06.560
+Zaufana brama brzegowa również może wysyłać dane bezpośrednio do Event Hubs,
+
+00:59:06.560 --> 00:59:09.800
+gdy obiekt już kontroluje tę bramę w ramach własnego modelu bezpieczeństwa.
+
+00:59:10.020 --> 00:59:12.560
+Być może brama działa pod kontrolą centralnie zarządzanego oprogramowania.
+
+00:59:13.360 --> 00:59:15.680
+Jej ścieżka sieciowa znajduje się w zatwierdzonej strefie,
+
+00:59:15.760 --> 00:59:19.320
+a zespół obiektu odpowiada już za lokalne uwierzytelnianie, obsługę certyfikatów,
+
+00:59:19.400 --> 00:59:21.160
+ich wymianę oraz reagowanie na incydenty.
+
+00:59:21.380 --> 00:59:24.080
+W takim przypadku Event Hubs mogą odbierać strumień telemetryczny
+
+00:59:24.080 --> 00:59:25.980
+bez konieczności przejmowania roli menedżera floty.
+
+00:59:26.220 --> 00:59:28.340
+Jednak model autoryzacji Event Hub nie informuje,
+
+00:59:28.500 --> 00:59:30.960
+które konkretne urządzenie obiektowe znajduje się za tą bramą.
+
+00:59:30.960 --> 00:59:33.500
+Zna on klienta, który uwierzytelnił się w strumieniu.
+
+00:59:33.680 --> 00:59:35.980
+Nie utrzymuje natywnie oddzielnego rekordu rejestracji,
+
+00:59:36.120 --> 00:59:39.200
+stanu włączenia poświadczeń ani ścieżki cyklu życia dla każdego czujnika,
+
+00:59:39.360 --> 00:59:42.620
+łącznika PLC, kolektora lub adaptera maszyny za tym połączeniem.
+
+00:59:42.800 --> 00:59:44.760
+To nie jest brakująca opcja w ustawieniach.
+
+00:59:44.880 --> 00:59:46.620
+To zupełnie inne założenie projektowe.
+
+00:59:46.840 --> 00:59:49.180
+Załóżmy, że 10 bram współdzieli jedną zasadę wysyłania,
+
+00:59:49.300 --> 00:59:51.000
+bo wydawało się to łatwe podczas konfiguracji.
+
+00:59:51.240 --> 00:59:53.960
+Jedna bramka staje się podejrzana po wystąpieniu zagrożenia HPC
+
+00:59:53.960 --> 00:59:56.540
+i musisz zatrzymać tylko to źródło na czas trwania dochodzenia.
+
+00:59:56.540 --> 00:59:59.600
+Przy współdzielonych poświadczeniach nie da się po prostu wyłączyć jednej bramki
+
+00:59:59.600 --> 01:00:01.060
+bezpośrednio w usłudze Event Hubs.
+
+01:00:01.280 --> 01:00:04.200
+Zmiana poświadczeń wpływa na każdą bramkę, która z nich korzysta.
+
+01:00:04.420 --> 01:00:05.580
+Incydent rozszerza się.
+
+01:00:05.820 --> 01:00:07.360
+Musisz rozprowadzić nowe dane logowania,
+
+01:00:07.500 --> 01:00:09.200
+potwierdzić ich odbiór przez każdą bramkę,
+
+01:00:09.340 --> 01:00:11.480
+monitorować nieudane próby połączenia i reagować,
+
+01:00:11.620 --> 01:00:13.900
+gdy zdalna lokalizacja przegapi okno aktualizacji.
+
+01:00:14.280 --> 01:00:17.540
+Pojedyncze podejrzane źródło wymusza szerokie zmiany w wielu ścieżkach produkcyjnych,
+
+01:00:18.360 --> 01:00:22.020
+ponieważ zakres zabezpieczeń nigdy nie pokrywał się z zakresem operacyjnym,
+
+01:00:22.120 --> 01:00:23.940
+tak właśnie działa współdzielony dostęp.
+
+01:00:23.940 --> 01:00:28.260
+Nawet jeśli każda bramka otrzyma własne poświadczenia producenta poza Event Hubs,
+
+01:00:28.420 --> 01:00:30.900
+nadal odpowiadasz za rejestr, zasady rejestracji,
+
+01:00:31.060 --> 01:00:35.120
+proces wyłączania, rotację haseł i powiązanie poświadczeń z konkretnym urządzeniem.
+
+01:00:35.380 --> 01:00:36.900
+Możesz zbudować takie mechanizmy kontroli,
+
+01:00:36.980 --> 01:00:38.880
+a niektóre zespoły platformowe już je posiadają.
+
+01:00:39.040 --> 01:00:41.240
+Tylko nie zakładaj, że zapewnia je Event Hubs tylko dlatego,
+
+01:00:41.400 --> 01:00:42.680
+że przyjmuje uwierzytelnione zdarzenia.
+
+01:00:42.880 --> 01:00:44.860
+Usługa ta nie modeluje floty urządzeń za Ciebie.
+
+01:00:45.060 --> 01:00:47.520
+Microsoft Entra ID może ograniczyć poleganie na współdzielonych kluczach,
+
+01:00:47.640 --> 01:00:49.020
+szczególnie w przypadku zarządzanych obciążeń,
+
+01:00:49.020 --> 01:00:51.340
+które mogą uzyskiwać tokeny za pośrednictwem tożsamości usługi.
+
+01:00:51.540 --> 01:00:53.580
+Działa to bardzo dobrze w przypadku aplikacji chmurowych,
+
+01:00:53.700 --> 01:00:54.960
+usług integracyjnych i bramek,
+
+01:00:55.080 --> 01:00:58.200
+gdzie uwierzytelnianie Entra pasuje do środowiska wykonawczego i projektu sieci.
+
+01:00:58.420 --> 01:01:01.760
+Małe, niezarządzane urządzenia terenowe zazwyczaj nie pasują do tego schematu.
+
+01:01:01.940 --> 01:01:04.960
+Wiele urządzeń przemysłowych nie obsługuje klienta zgodnego z Entra.
+
+01:01:05.180 --> 01:01:08.300
+Niektóre działają w sieciach maszynowych z ograniczoną łącznością wychodzącą.
+
+01:01:08.540 --> 01:01:09.920
+Inne są wymieniane przez techników,
+
+01:01:10.040 --> 01:01:12.400
+którzy potrzebują prostego i kontrolowanego procesu wdrażania.
+
+01:01:12.400 --> 01:01:16.340
+Co ważniejsze, urządzenia te często wymagają odizolowanej kontroli cyklu życia,
+
+01:01:16.520 --> 01:01:19.980
+możliwości zatwierdzenia, zawieszenia lub wymiany pojedynczej jednostki
+
+01:01:19.980 --> 01:01:22.340
+oraz śledzenia, która dokładnie się połączyła.
+
+01:01:22.540 --> 01:01:25.140
+Event Hubs nie zapewnia takiej płaszczyzny sterowania urządzeniami,
+
+01:01:25.280 --> 01:01:27.260
+więc używaj uwierzytelniania Event Hubs do tego,
+
+01:01:27.360 --> 01:01:30.520
+w czym jest dobre zabezpieczania dostępu producentów i konsumentów do strumienia.
+
+01:01:30.680 --> 01:01:32.960
+Korzystaj z zasad dostępu współdzielonego ostrożnie,
+
+01:01:33.060 --> 01:01:35.700
+ograniczaj uprawnienia i preferuj tożsamości zarządzane tam,
+
+01:01:35.840 --> 01:01:36.780
+gdzie producent je wspiera.
+
+01:01:36.980 --> 01:01:38.240
+Następnie zdecyduj oddzielnie,
+
+01:01:38.300 --> 01:01:41.020
+czy producent zdarzeń jest rzeczywiście zaufanym komponentem platformy,
+
+01:01:41.020 --> 01:01:44.060
+czy urządzeniem terenowym wymagającym indywidualnego zarządzania w chmurze.
+
+01:01:44.200 --> 01:01:46.180
+Ta decyzja zazwyczaj zaczyna się od bramki,
+
+01:01:46.420 --> 01:01:49.180
+bezpośrednie urządzenia, bramki brzegowe i granice zaufania.
+
+01:01:49.400 --> 01:01:52.160
+Decyzja dotycząca bramki poprzedza decyzję dotyczącą centrum danych.
+
+01:01:52.380 --> 01:01:55.020
+Najpierw musisz zdecydować, co w ogóle powinno łączyć się z chmurą,
+
+01:01:55.100 --> 01:01:57.920
+ponieważ sterownik PLC, czujnik i przemysłowa bramka brzegowa
+
+01:01:57.920 --> 01:02:01.320
+mają inne możliwości sieciowe, zabezpieczenia i model własności operacyjnej.
+
+01:02:01.500 --> 01:02:04.220
+Bezpośrednie połączenie z chmurą może zadziałać, ale tylko tam,
+
+01:02:04.220 --> 01:02:07.700
+gdzie pozwalają na to urządzenie, sieć, protokół i postawa bezpieczeństwa.
+
+01:02:07.860 --> 01:02:10.200
+Jeśli urządzenie może utrzymać zatwierdzone połączenie wychodzące,
+
+01:02:10.280 --> 01:02:12.660
+chronić swoje dane uwierzytelniające, obsługiwać ponowne łączenia
+
+01:02:12.660 --> 01:02:14.380
+i spełniać zasady bezpieczeństwa od w zakładzie,
+
+01:02:14.460 --> 01:02:16.340
+wówczas bezpośrednia łączność może być uzasadniona.
+
+01:02:16.540 --> 01:02:19.000
+W wielu zakładach jest to wąski zestaw warunków.
+
+01:02:19.200 --> 01:02:22.660
+Weźmy starszą maszynę ze sterownikiem PLC obsługującym Modbus TCP
+
+01:02:22.660 --> 01:02:26.940
+lub komórkę produkcyjną z serwerem OPC u a wewnątrz segmentowanej sieci maszynowej.
+
+01:02:27.180 --> 01:02:30.400
+Systemy te nie zostały zaprojektowane do przechowywania danych uwierzytelniających chmury,
+
+01:02:30.400 --> 01:02:34.220
+zarządzania rotacją, certyfikatów ani bezpośredniego wystawiania się poza granicę zakładu.
+
+01:02:34.340 --> 01:02:36.640
+Próba przekształcenia każdego sterownika w klienta chmury
+
+01:02:36.640 --> 01:02:39.940
+zazwyczaj tworzy problem z obsługą techniczną, którego nikt nie chce przejąć.
+
+01:02:40.120 --> 01:02:42.180
+Maszyna powinna nadal wykonywać swoją pracę.
+
+01:02:42.360 --> 01:02:45.800
+Bramka brzegowa znajduje się blisko sprzętu i radzi sobie z tą lokalną rzeczywistością.
+
+01:02:46.060 --> 01:02:48.220
+Może ona zbierać dane OPC u a z nowszych systemów,
+
+01:02:48.300 --> 01:02:51.840
+pobierać źródła Modbus, odczytywać zatwierdzone interfejsy ze starszych sterowników PLC
+
+01:02:51.840 --> 01:02:54.400
+i wprowadzać te dane do jednego kontrolowanego procesu brzegowego.
+
+01:02:54.400 --> 01:02:57.760
+Nie oznacza to, że bramka powinna stać się kolejnym niekontrolowanym zbieraczem danych.
+
+01:02:57.980 --> 01:03:01.060
+Do jej zadań należy decydowanie o tym, co opuszcza komórkę lub linię produkcyjną.
+
+01:03:01.280 --> 01:03:03.520
+Surowe sygnały maszynowe często zawierają szybkie zmiany,
+
+01:03:03.620 --> 01:03:07.100
+stany wewnętrzne, zduplikowane wartości oraz dane nieprzydatne poza lokalną kontrolą.
+
+01:03:07.280 --> 01:03:10.180
+Bramka może przekształcić te surowe dane wejściowe w zarządzaną telemetrię
+
+01:03:10.180 --> 01:03:14.280
+o znanych nazwach, jednostkach, czasach źródłowych, kodach jakości i jasnym powiązaniu źródłowym.
+
+01:03:14.460 --> 01:03:16.720
+To właśnie tu łączy się kropki między it a od.
+
+01:03:16.720 --> 01:03:20.280
+Załóżmy, że sterownik PLC udostępnia kilka tagów związanych z silnikiem.
+
+01:03:20.460 --> 01:03:23.020
+Jeden tag pokazuje bieżący stan pracy, inny zgłasza kod błędu,
+
+01:03:23.120 --> 01:03:27.900
+kolejny rejestruje licznik czasu pracy, a kilka innych pomaga tylko sterownikowi PLC w realizacji lokalnej logiki.
+
+01:03:28.100 --> 01:03:32.280
+Usługa analityki w chmurze nie potrzebuje każdego wewnętrznego bitu tylko dlatego, że on istnieje.
+
+01:03:32.460 --> 01:03:35.580
+Bramka powinna publikować fakty, które wspierają określoną decyzję.
+
+01:03:35.800 --> 01:03:38.940
+Może wysłać zdarzenie zmiany stanu, gdy silnik przechodzi z pracy do zatrzymania.
+
+01:03:39.220 --> 01:03:41.560
+Może wysłać okresową agregację zużycia energii.
+
+01:03:41.560 --> 01:03:45.420
+Może wysłać zdarzenie awarii wraz z kodem, kontekstem maszyny i czasem źródłowym.
+
+01:03:45.620 --> 01:03:50.080
+Każda wiadomość ma powód istnienia, co sprawia, że dane w dalszej części procesu są bardziej godne zaufania.
+
+01:03:50.280 --> 01:03:52.300
+Tworzy to również wyraźną granicę zaufania.
+
+01:03:52.540 --> 01:03:56.560
+Z jednej strony mamy protokoły maszynowe, strefy zakładu, lokalne zasady sterowania i sprzęt,
+
+01:03:56.660 --> 01:03:58.700
+który może pozostać w eksploatacji przez wiele lat.
+
+01:03:58.900 --> 01:04:02.880
+Z drugiej strony mamy tożsamość w chmurze, przetwarzanie danych i odbiorców korporacyjnych,
+
+01:04:03.020 --> 01:04:05.000
+którzy potrzebują wglądu w czasie rzeczywistym.
+
+01:04:05.200 --> 01:04:07.260
+Bramka to nie tylko konwersja protokołów.
+
+01:04:07.260 --> 01:04:10.900
+Odpowiada ona za przekazanie danych, gdy potrzebuje własnej tożsamości po stronie chmury,
+
+01:04:11.040 --> 01:04:13.480
+zdalnej konfiguracji i relacji z zarządzanym urządzeniem.
+
+01:04:13.620 --> 01:04:15.100
+I od hub pasuje tu naturalnie.
+
+01:04:15.340 --> 01:04:17.400
+Może zaistnieć potrzeba zmiany jej polityki gromadzenia danych,
+
+01:04:17.520 --> 01:04:20.600
+sprawdzenia zgłaszanego stanu oprogramowania lub cofnięcia dostępu podczas incydentu.
+
+01:04:20.720 --> 01:04:24.660
+To potrzeby zarządzania urządzeniami, nawet jeśli bramka reprezentuje całe gniazdo produkcyjne,
+
+01:04:24.740 --> 01:04:25.800
+a nie tylko jeden czujnik.
+
+01:04:26.000 --> 01:04:27.960
+Fizyczne źródło może pozostać za bramką.
+
+01:04:28.200 --> 01:04:30.340
+Bramka staje się zarządzanym urządzeniem w chmurze.
+
+01:04:30.560 --> 01:04:32.120
+Rozważmy teraz inny przypadek.
+
+01:04:32.120 --> 01:04:35.240
+Zakład posiada już zaufaną platformę brzegową pod centralną kontrolą,
+
+01:04:35.360 --> 01:04:39.220
+która generuje gęsty, ujednolicony strumień telemetrii dla kilku zespołów analitycznych.
+
+01:04:39.400 --> 01:04:42.220
+Nikt nie potrzebuje cyfrowego bliźniaka w chmurze dla producenta danych.
+
+01:04:42.420 --> 01:04:46.660
+Nikt nie potrzebuje metod bezpośrednich ani konfiguracji poziomu urządzenia przez połączenie z chmurą.
+
+01:04:46.900 --> 01:04:50.320
+Głównym problemem jest przesyłanie dużego, ciągłego strumienia do analityki.
+
+01:04:50.520 --> 01:04:55.360
+Event Hub spasuje do tej ścieżki, ponieważ producent znajduje się już wewnątrz zaufanej granicy operacyjnej.
+
+01:04:55.580 --> 01:04:57.900
+Może uwierzytelnić się jako platforma bramy lub usługa,
+
+01:04:57.900 --> 01:05:00.900
+a następnie publikować strumień telemetrii dla odbiorców końcowych.
+
+01:05:01.080 --> 01:05:05.340
+Chmura nie musi udawać, że każde źródło za tą bramką łączy się jako niezależne urządzenie Azure.
+
+01:05:05.560 --> 01:05:08.320
+Ten wybór powinien wynikać z odpowiedzialności, a nie z mody.
+
+01:05:08.580 --> 01:05:12.840
+Bezpośrednie połączenie urządzenia ma sens, gdy urządzenie może bezpiecznie zarządzać tą relacją.
+
+01:05:13.080 --> 01:05:17.740
+Bramka brzegowa ma sens, gdy musi chronić i normalizować dane maszynowe, zanim opuszczą one zakład.
+
+01:05:17.920 --> 01:05:20.220
+IOT Hub pasuje do wzorca zarządzanej bramki.
+
+01:05:20.440 --> 01:05:22.800
+Event Hub spasuje do wzorca zaufanego strumieniowania,
+
+01:05:22.960 --> 01:05:26.240
+a w prawdziwym zakładzie często spotyka się oba wzorce w tej samej architekturze.
+
+01:05:26.240 --> 01:05:29.480
+Architektura linii produkcyjnej, która wykorzystuje oba rozwiązania.
+
+01:05:29.660 --> 01:05:34.720
+Weźmy jedną linię produkcyjną z zarządzaną bramką brzegową znajdującą się między siecią maszynową a Azure.
+
+01:05:34.960 --> 01:05:37.320
+Bramka odczytuje zatwierdzone interfejsy maszyn,
+
+01:05:37.420 --> 01:05:42.880
+zamienia te dane wejściowe w zdefiniowany format zdarzeń i łączy się z IOT Hub jako znane urządzenie w chmurze.
+
+01:05:43.160 --> 01:05:47.300
+Ta bramka może reprezentować jedną maszynę, gniazdo produkcyjne lub całą linię.
+
+01:05:47.540 --> 01:05:50.840
+Zakres zależy od tego, jak ją obsługujesz, wymieniasz i wspierasz.
+
+01:05:50.840 --> 01:05:58.120
+Liczy się to, że chmura ma zarządzaną relację z bramką, podczas gdy sterowniki PLC i komponenty maszyn pozostają wewnątrz swojej normalnej granicy od.
+
+01:05:58.280 --> 01:06:06.120
+Tożsamość urządzenia znajduje się w IOT Hub, podobnie jak cyfrowy bliźniak, który rejestruje bieżącą wersję oprogramowania bramki, stan kolektora i aktywną konfigurację.
+
+01:06:06.340 --> 01:06:09.900
+Jeśli inżynieria zmieni zatwierdzone mapowanie lub dostosuje reguły raportowania,
+
+01:06:10.020 --> 01:06:14.120
+żądane ustawienie przechodzi przez bliźniaka, a bramka raportuje, co faktycznie zastosowała.
+
+01:06:14.340 --> 01:06:17.100
+Daje to działom operacyjnym i id wspólny punkt odniesienia.
+
+01:06:17.100 --> 01:06:21.340
+Wyobraźmy sobie linię, w której aktualizacja bramki dodaje nowy licznik produkcji z pakowarki.
+
+01:06:21.460 --> 01:06:24.040
+Chmura rejestruje docelową konfigurację dla tej bramki.
+
+01:06:24.240 --> 01:06:29.640
+Podczas następnej synchronizacji bramka sprawdza mapowanie z lokalnym interfejsem, ładuje je i raportuje aktywną wersję.
+
+01:06:29.860 --> 01:06:34.340
+Jeśli nie może zastosować zmiany, luka pozostaje widoczna, zamiast zniknąć w logach wdrożeniowych.
+
+01:06:34.540 --> 01:06:37.880
+W międzyczasie kontrolowana telemetria płynie z IOT Hub do Event Hubs.
+
+01:06:38.100 --> 01:06:43.540
+Tworzy to oddzielną granicę strumienia dla zespołów danych i odbiorców operacyjnych, którzy muszą przetwarzać te same zdarzenia równolegle.
+
+01:06:43.540 --> 01:06:49.720
+Jeden odbiorca odczytuje stany produkcji, fakty dotyczące cykli i kontekst przestojów, aby obliczyć wskaźnik OEE w czasie zbliżonym do rzeczywistego.
+
+01:06:49.920 --> 01:06:53.580
+Zamienia surowe dane z linii w miary, które można omówić na spotkaniu zmianowym.
+
+01:06:53.920 --> 01:06:57.940
+Dostępność, wydajność i jakość w oparciu o definicje uzgodnione w zakładzie.
+
+01:06:58.180 --> 01:07:01.880
+Inny odbiorca zapisuje nadzorowane zdarzenia w trwałej pamięci analitycznej.
+
+01:07:02.040 --> 01:07:13.080
+Ta ścieżka przechowuje dane telemetryczne do późniejszej analizy, gdzie można je połączyć z zapisami jakości, danymi energetycznymi, historią konserwacji lub planami produkcji, bez obciążania procesu OEE wszystkimi zadaniami naraz.
+
+01:07:13.540 --> 01:07:18.300
+Odbiorcy odczytują te same fakty operacyjne. Nie muszą współdzielić kodu, synchronizacji ani odpowiedzialności.
+
+01:07:18.540 --> 01:07:21.020
+Możesz dodać kolejnych odbiorców, gdy pojawi się realny przypadek użycia.
+
+01:07:21.220 --> 01:07:24.720
+Proces monitorowania stanu może sprawdzać sygnały urządzeń, a zespół do spraw.
+
+01:07:24.960 --> 01:07:30.180
+Energii może korzystać z określonego zestawu zdarzeń z liczników, ale bramka nie wymaga osobnego połączenia dla każdego zespołu,
+
+01:07:30.280 --> 01:07:35.260
+a relacja z urządzeniem w centrum IOT nie staje się bezpośrednim punktem integracji dla każdej aplikacji w przedsiębiorstwie.
+
+01:07:35.480 --> 01:07:38.320
+Systemy korporacyjne powinny otrzymywać inną klasę danych.
+
+01:07:38.320 --> 01:07:42.500
+MES potrzebuje istotnych biznesowo faktów produkcyjnych w nadzorowanej ścieżce integracji,
+
+01:07:42.720 --> 01:07:46.260
+np. potwierdzoną liczbę sztuk, stan maszyny pasujący do modelu operacyjnego zakładu
+
+01:07:46.260 --> 01:07:48.960
+lub identyfikowalne zdarzenie powiązane z odpowiednim zleceniem pracy.
+
+01:07:49.140 --> 01:07:52.240
+ERP potrzebuje jeszcze mniej danych z surowego strumienia z hali produkcyjnej.
+
+01:07:52.460 --> 01:07:56.460
+Może potrzebować danych o zużyciu, ukończeniu, brakach lub przesunięciach magazynowych na poziomie biznesowym.
+
+01:07:56.680 --> 01:08:00.320
+Żaden z systemów nie potrzebuje każdego znacznika PLC napływającego z prędkością chmury.
+
+01:08:00.320 --> 01:08:03.560
+Jeśli przesyłasz surową telemetrię bezpośrednio do MES lub ERP,
+
+01:08:03.700 --> 01:08:07.800
+zmuszasz te systemy do interpretacji szumu maszynowego, do czego nigdy nie zostały zaprojektowane.
+
+01:08:08.020 --> 01:08:10.620
+Wtedy przejściowa zmiana sygnału staje się zdarzeniem biznesowym,
+
+01:08:10.700 --> 01:08:15.060
+a ktoś spędza kolejny tydzień wyjaśniając, dlaczego zlecenie pracy wydaje się być ukończone trzy razy.
+
+01:08:15.200 --> 01:08:16.820
+Niech tłumaczenie będzie jednoznaczne.
+
+01:08:17.020 --> 01:08:19.180
+Bramka brzegowa generuje nadzorowaną telemetrię.
+
+01:08:19.380 --> 01:08:22.300
+Centrum IOT zarządza relacją z bramką i jej konfiguracją.
+
+01:08:22.520 --> 01:08:25.600
+Centra zdarzeń rozdzielają strumień do niezależnych odbiorców.
+
+01:08:25.600 --> 01:08:31.220
+Usługa danych produkcyjnych przekształca wybrane zdarzenia operacyjne w fakty zgodne z regułami MES lub ERP,
+
+01:08:31.380 --> 01:08:35.040
+zapewniając walidację i kontekst, zanim cokolwiek trafi do tych systemów.
+
+01:08:35.160 --> 01:08:37.980
+To jest integracja, która faktycznie działa kompleksowo.
+
+01:08:38.180 --> 01:08:42.660
+Każda warstwa ma określone zadanie i żadna nie musi udawać, że rozumie potrzeby pozostałych.
+
+01:08:42.880 --> 01:08:47.660
+Linia może stosować ten wzorzec bez zmuszania do fałszywego wyboru między centrum IOT a centrami zdarzeń.
+
+01:08:47.880 --> 01:08:50.480
+Bramka wymaga zarządzania, tożsamości i konfiguracji.
+
+01:08:50.740 --> 01:08:54.140
+Szersza platforma potrzebuje strumienia, który może odczytać więcej niż jeden odbiorca.
+
+01:08:54.140 --> 01:08:56.040
+Obie te potrzeby istnieją jednocześnie.
+
+01:08:56.280 --> 01:09:01.100
+Sama szybkość transmisji danych nie decyduje o wyborze usługi, ale wpływa na presję przy każdej decyzji projektowej.
+
+01:09:01.320 --> 01:09:03.940
+Wolumen telemetrii wysyłaj mniej znaczy więcej.
+
+01:09:04.200 --> 01:09:09.440
+Wysoka częstotliwość danych zmienia presję projektową, ale nie decyduje o tym, jakie dane powinny opuścić zakład.
+
+01:09:09.580 --> 01:09:16.260
+Ta decyzja zaczyna się od pytania, którego nikt nie lubi zadawać, kto użyje tego sygnału i co zrobi inaczej po jego otrzymaniu.
+
+01:09:16.480 --> 01:09:18.480
+Nie każdy sygnał należy do tej samej klasy.
+
+01:09:18.740 --> 01:09:22.540
+Szybki sygnał surowy może wspomagać lokalną analizę lub krótkie okno diagnostyczne.
+
+01:09:22.540 --> 01:09:27.120
+Agregat może opisywać zużycie energii, liczbę produkcji lub średnie obciążenie w określonym czasie.
+
+01:09:27.380 --> 01:09:33.300
+Zdarzenie wyjątkowe rejestruje coś, co się zmieniło i wymaga uwagi, jak kod błędu, przekroczenie limitu jakości lub zmiana stanu maszyny.
+
+01:09:33.460 --> 01:09:34.760
+To są różne produkty danych.
+
+01:09:34.960 --> 01:09:36.000
+Traktuj je w ten sposób.
+
+01:09:36.280 --> 01:09:38.100
+Weźmy pod uwagę szybką maszynę pakującą.
+
+01:09:38.360 --> 01:09:42.740
+Sygnał prądowy może zmieniać się wiele razy na sekundę, podczas gdy użyteczne pytanie w chmurze może być znacznie prostsze.
+
+01:09:42.880 --> 01:09:47.920
+Czy obciążenie silnika pozostawało w normalnym zakresie w ciągu ostatniej minuty i czy w którymkolwiek momencie przekroczyło określony limit?
+
+01:09:47.920 --> 01:09:50.480
+Nie potrzebujesz każdej próbki, aby uzyskać odpowiedź.
+
+01:09:50.620 --> 01:09:55.280
+Warstwa brzegowa może obliczyć średnią, minimum, maksimum lub inną uzgodnioną miarę w danym oknie czasowym.
+
+01:09:55.540 --> 01:10:01.600
+Może również wysłać zdarzenie wyjątkowe, gdy sygnał przekroczy limit, zmieni stan lub pozostanie poza zakresem wystarczająco długo, by mieć znaczenie.
+
+01:10:01.860 --> 01:10:08.660
+Daje to odbiorcom końcowym dane, na których mogą działać zamiast strumienia pełnego krótkotrwałych zmian, które mają sens tylko wewnątrz lokalnej pętli sterowania.
+
+01:10:08.860 --> 01:10:11.240
+Próbkowanie wynika z decyzji, a nie z listy tagów.
+
+01:10:11.240 --> 01:10:17.440
+W przypadku monitorowania stanu możesz zachować sygnał o wyższej częstotliwości dla wybranego sprzętu, ponieważ analiza wymaga szczegółów.
+
+01:10:17.620 --> 01:10:20.900
+W przypadku raportowania zmian, okresowy agregat może sprawdzić się znacznie lepiej.
+
+01:10:21.140 --> 01:10:27.300
+W obliczeniach OEE zmiana stanu maszyny i potwierdzony fakt cyklu często niosą więcej znaczenia niż powtarzane skanowanie tego samego bitu pracy.
+
+01:10:27.560 --> 01:10:29.560
+Format wiadomości powinien odpowiadać zadaniu.
+
+01:10:29.720 --> 01:10:32.220
+To właśnie tutaj zakłady przypadkowo tworzą kosztowny szum.
+
+01:10:32.440 --> 01:10:34.920
+Brama wykrywa dużą przestrzeń adresową o PCUA.
+
+01:10:34.920 --> 01:10:41.180
+Ktoś decyduje, że więcej danych musi znaczyć lepiej, a platforma zaczyna przesyłać tysiące niezmienionych wartości w stałych odstępach czasu.
+
+01:10:41.380 --> 01:10:44.720
+Chmura może je przyjąć, pamięć masowa zachować, a pulpit nawigacyjny narysować.
+
+01:10:44.920 --> 01:10:47.240
+Nic z tego nie dowodzi, że dane mają jakiekolwiek zastosowanie.
+
+01:10:47.480 --> 01:10:51.860
+Jeśli tak utrzymuje tę samą wartość przez wiele godzin, wysyłanie go co sekundę nie poprawia widoczności w czasie rzeczywistym.
+
+01:10:52.020 --> 01:10:56.780
+Tworzy to jedynie więcej rekordów do obsługi przez łącza sieciowe usługi przesyłania wiadomości, procesory strumieniowe i ścieżki pamięci.
+
+01:10:56.960 --> 01:10:58.080
+Później zespół do spraw.
+
+01:10:58.080 --> 01:11:01.720
+Danych musi przefiltrować powtarzające się wartości, zanim odnajdzie istotne zmiany.
+
+01:11:01.820 --> 01:11:03.360
+Odpady podróżują wraz z danymi.
+
+01:11:03.560 --> 01:11:08.320
+Reguły pasma nieczułości, wykrywanie zmian, publikowanie oparte na zdarzeniach i rozsądne częstotliwości próbkowania pomagają to zatrzymać.
+
+01:11:08.460 --> 01:11:10.420
+Nie stosuj jednej zasady do każdego sygnału.
+
+01:11:10.620 --> 01:11:16.420
+Poziom w zbiorniku może wymagać martwej strefy, stan maszyny zdarzenia zmiany, a licznik produkcji delty i odpowiedniego czasu źródłowego.
+
+01:11:16.700 --> 01:11:22.260
+Szybki sygnał jakości może wymagać krótkiej serii szczegółowych odczytów tylko wtedy, gdy wystąpi powiązane zdarzenie procesowe.
+
+01:11:22.260 --> 01:11:26.540
+To znacznie bardziej użyteczna rozmowa niż pytanie, czy chmura przyjmie więcej wiadomości.
+
+01:11:26.740 --> 01:11:31.480
+Każde zdarzenie potrzebuje też wystarczającego kontekstu, by przetrwać poza bramą, która je wygenerowała.
+
+01:11:31.700 --> 01:11:37.980
+Dołącz jednostkę do wartości, znacznik czasu źródła i stały identyfikator zasobu, a nie tylko nazwę komputera brzekowego.
+
+01:11:38.240 --> 01:11:42.800
+Dodaj kod jakości, gdy źródło zgłasza błędny, nieaktualny lub zastępczy odczyt.
+
+01:11:42.940 --> 01:11:47.340
+W przeciwnym razie zdarzenie dotrze jako liczba oderwana od sprzętu i warunków, które nadawały mu znaczenie.
+
+01:11:47.580 --> 01:11:50.760
+Wyobraź sobie dwa odczyty temperatury docierające w tym samym strumieniu.
+
+01:11:50.760 --> 01:11:55.320
+Jeden ma czas źródłowy z PLC i status jakości oznaczający błąd po awarii czujnika.
+
+01:11:55.580 --> 01:11:58.040
+Drugi ma tylko czas odbioru przez chmurę i brak jednostki.
+
+01:11:58.240 --> 01:12:00.160
+Oba mogą wyglądać dobrze na prostym wykresie.
+
+01:12:00.340 --> 01:12:02.500
+Tylko jeden pozwala na rzetelną analizę inżynierską.
+
+01:12:02.680 --> 01:12:04.260
+Kontekst jest częścią telemetrii.
+
+01:12:04.380 --> 01:12:07.140
+Usługi o wysokiej przepustowości są stworzone do obsługi wielu zdarzeń.
+
+01:12:07.340 --> 01:12:09.780
+Dobrze, to nie zwalnia z konieczności dyscypliny danych.
+
+01:12:10.020 --> 01:12:14.560
+Zwiększa to koszt jej braku, ponieważ słaby kontrakt zdarzeń rozprzestrzenia się szybciej i dociera do większej liczby odbiorców.
+
+01:12:14.760 --> 01:12:16.980
+Wysyłaj mniej, gdy mniej wystarcza do odpowiedzi na pytanie.
+
+01:12:16.980 --> 01:12:21.300
+Wysyłaj więcej tylko wtedy, gdy przypadek użycia wymaga szczegółów, a kontrakt danych może je wyjaśnić.
+
+01:12:21.460 --> 01:12:25.960
+Gdy zdefiniujesz kształt wiadomości i wzorzec ruchu, model kosztów stanie się łatwiejszy do zrozumienia.
+
+01:12:26.180 --> 01:12:28.980
+Koszt, operacje urządzenia kontra przepustowość.
+
+01:12:29.180 --> 01:12:33.700
+Gdy zdefiniujesz kształt wiadomości i wzorzec ruchu, możesz wycenić projekt bez zgadywania.
+
+01:12:34.000 --> 01:12:39.640
+Błędem jest szukanie prostego porównania cen, ponieważ Iod Hub i Event Hub zmierzą różne rodzaje pracy.
+
+01:12:39.880 --> 01:12:43.500
+Cennik Iod Hub opiera się na operacjach urządzeń i jednostkach wiadomości.
+
+01:12:43.500 --> 01:12:51.340
+W płatnych planach wiadomość z urządzenia do chmury liczona jest w blokach rozmiaru, więc mały ładunek może zużyć jedną jednostkę, a większy więcej niż jedną.
+
+01:12:51.580 --> 01:12:56.680
+Ruch z chmury do urządzenia również się liczy, a dokładny wpływ zależy od planu i używanych operacji.
+
+01:12:56.900 --> 01:12:59.460
+Oznacza to, że projekt ładunku wpływa na rachunek.
+
+01:12:59.660 --> 01:13:07.860
+Brama wysyłająca zwięzłe znaczące zdarzenia zachowuje się inaczej niż ta wysyłająca co kilka sekund duży dokument JSON pełen niezmiennych wartości.
+
+01:13:07.860 --> 01:13:14.440
+Chmura może bez problemu przyjąć oba, ale pierwszy projekt wykorzystuje przepustowość na fakty operacyjne, a drugi na powtórzenia.
+
+01:13:14.660 --> 01:13:17.640
+Iod Hub obsługuje też zadania wykraczające poza telemetrię.
+
+01:13:17.780 --> 01:13:24.820
+Odczyty, zapisy i zapytania dotyczące bliźniaków cyfrowych urządzeń mają własne zasady rozliczania, podobnie jak działania związane z zarządzaniem urządzeniami i komunikacją dwukierunkową.
+
+01:13:25.020 --> 01:13:32.660
+Jeśli Twój zespół odpytuje duże dokumenty bliźniaków w całej flocie, ponieważ wydaje się to łatwiejsze niż aktualizacje sterowane zdarzeniami, ten wybór odbije się na kosztach i obciążeniu.
+
+01:13:32.660 --> 01:13:37.760
+Stan bliźniaka powinien zmieniać się w momencie zmiany stanu urządzenia. Usługa Event Hubs opiera się na innym modelu kosztów.
+
+01:13:37.880 --> 01:13:42.620
+Planowanie opiera się na przepustowości strumienia, wolumenie retencji, danych przychodzących oraz ilości danych odczytywanych przez odbiorców.
+
+01:13:42.820 --> 01:13:47.680
+W standardowych warstwach przepustowość kontroluje, ile danych może wpływać do strumienia i opuszczać go w czasie.
+
+01:13:48.000 --> 01:13:53.700
+Większy wolumen, większa aktywność odbiorców i dłuższa retencja danych zmieniają wymagania wobec platformy.
+
+01:13:53.920 --> 01:13:56.200
+Dlatego sama liczba zdarzeń może być myląca.
+
+01:13:56.200 --> 01:14:04.600
+Milion małych zdarzeń i milion dużych zdarzeń nie tworzy tego samego profilu ruchu, tak jak jeden czytnik nie zachowuje się jak pięć oddzielnych grup odbiorców przetwarzających ten sam strumień.
+
+01:14:04.740 --> 01:14:12.480
+Jeśli usługa OEE, zadanie wprowadzania danych i proces monitorowania stanu niezależnie odczytują tę samą telemetrię, projekt strumienia musi uwzględniać te ścieżki odczytu.
+
+01:14:12.640 --> 01:14:15.480
+Plan wydajności musi najpierw uwzględniać normalną pracę.
+
+01:14:15.680 --> 01:14:21.240
+Zmierz co linia, komórka lub zakład wysyła podczas normalnej zmiany, a następnie przyjrzyj się zdarzeniom, które zmieniają obraz sytuacji.
+
+01:14:21.240 --> 01:14:28.060
+Uruchomienie, odzyskiwanie po przerwie w sieci, ponowne połączenie bramy z zbuforowanymi danymi lub kilka zakładów publikujących dane w tym samym czasie.
+
+01:14:28.320 --> 01:14:30.320
+Średnie obciążenie rzadko wyjaśnia problem.
+
+01:14:30.620 --> 01:14:37.960
+System może wydawać się tani i stabilny w środowisku testowym, ale znajdzie się pod presją, gdy zakład ponownie połączy się i wyśle zaległe dane, a odbiorcy będą musieli je nadrobić.
+
+01:14:38.040 --> 01:14:41.280
+To nie oznacza, że powinieneś przewymiarować każdy strumień na najgorszy możliwy dzień.
+
+01:14:41.280 --> 01:14:45.300
+Oznacza to, że musisz wiedzieć, skąd biorą się skoki obciążenia i co system powinien zrobić, gdy wystąpią.
+
+01:14:45.480 --> 01:14:47.460
+Retencja wymaga równie wnikliwego podejścia.
+
+01:14:47.460 --> 01:14:53.520
+Zachowaj wystarczającą historię zdarzeń do odzyskiwania przez odbiorców i planowanego odtwarzania, ale nie wybieraj okresu retencji tylko dlatego, że ktoś chce jak najwięcej.
+
+01:14:53.720 --> 01:14:55.640
+Zachowane dane strumieniowe mają swoje zadanie.
+
+01:14:55.840 --> 01:15:00.020
+Zdefiniuj to zadanie, a następnie określ wielkość na podstawie okna odzyskiwania i sposobu pracy Twoich zespołów.
+
+01:15:00.160 --> 01:15:04.220
+Argument oparty wyłącznie na cenie zazwyczaj zaczyna się od wykresu porównującego koszty przyjmowania danych.
+
+01:15:04.420 --> 01:15:08.680
+Event Hubs może wydawać się tańszy dla gęstego strumienia telemetrii i czasami jest lepszym wyborem.
+
+01:15:08.680 --> 01:15:16.380
+Jeśli jednak ten sam projekt wymaga rejestracji urządzeń, odizolowanych poświadczeń, kontroli wyłączania, stanu konfiguracji i komunikacji chmura urządzenie,
+
+01:15:16.500 --> 01:15:20.220
+te potrzeby nie znikną tylko dlatego, że punkt końcowy strumienia jest tańszy.
+
+01:15:20.440 --> 01:15:23.240
+Przenoszą się one na poziom własnego kodu i procesów wsparcia.
+
+01:15:23.520 --> 01:15:30.760
+Możesz zbudować rejestr urządzeń, system wydawania tokenów, rotację poświadczeń, zdalną konfigurację, rejestry audytu oraz procedurę incydentalną,
+
+01:15:30.880 --> 01:15:34.700
+która odizoluje jedną zainfekowaną bramę bez zakłócania pracy reszty zakładu.
+
+01:15:34.700 --> 01:15:39.520
+Nic z tego nie pojawia się we wstępnym szacunku dla Event Hubs, a ktoś będzie musiał się tym zająć po wdrożeniu.
+
+01:15:39.680 --> 01:15:44.360
+Koszt to nie tylko comiesięczna faktura za Azure, to także praca operacyjna, którą generujesz wokół usługi.
+
+01:15:44.580 --> 01:15:48.640
+Właściwe porównanie wymaga sprawdzenia, co każda usługa usuwa z twojego własnego backlogu platformy.
+
+01:15:48.780 --> 01:15:52.160
+Iot Hub uzasadnia swój koszt, gdy potrzebujesz funkcji dedykowanych urządzeniom.
+
+01:15:52.340 --> 01:15:57.020
+Event Hubs uzasadnia swój koszt, gdy potrzebujesz stałej przepustowości strumieniowania i niezależnych konsumentów.
+
+01:15:57.180 --> 01:16:01.920
+Mieszana architektura uzasadnia oba rozwiązania, gdy każda warstwa wykonuje pracę, do której została stworzona.
+
+01:16:01.920 --> 01:16:10.640
+Najdroższy etap często następuje po zakupie, gdy zespół odkrywa, jakie brakujące funkcje musi teraz zbudować i utrzymywać samodzielnie oraz jakie są ukryte koszty budowy własnego i odchub.
+
+01:16:10.800 --> 01:16:13.220
+Event Hubs może wydawać się tańszym punktem wyjścia.
+
+01:16:13.420 --> 01:16:18.060
+Tworzysz przestrzeń nazw, nadajesz producentowi uprawnienia do wysyłania, kierujesz bramkę na punkt końcowy i zdarzenia zaczynają płynąć.
+
+01:16:18.240 --> 01:16:20.640
+W przypadku czystego strumienia może to być idealne rozwiązanie.
+
+01:16:20.840 --> 01:16:24.720
+Jeśli jednak ta bramka jest zarządzanym zasobem terenowym, praca, którą pominąłeś, nie zniknęła.
+
+01:16:24.860 --> 01:16:26.660
+Po prostu przejąłeś za nią odpowiedzialność.
+
+01:16:26.660 --> 01:16:28.940
+Teraz potrzebujesz rejestru urządzeń w innym miejscu.
+
+01:16:29.040 --> 01:16:32.240
+Ten rejestr musi odpowiadać na podstawowe pytania dotyczące każdej podłączonej jednostki.
+
+01:16:32.400 --> 01:16:34.420
+Czym jest ta bramka? Kto ją zatwierdził?
+
+01:16:34.540 --> 01:16:36.200
+Do jakiej lokalizacji i linii należy?
+
+01:16:36.460 --> 01:16:37.900
+Jakich poświadczeń może używać?
+
+01:16:38.040 --> 01:16:39.540
+Oraz czy nadal powinna się łączyć?
+
+01:16:39.740 --> 01:16:43.660
+Gdy flota rośnie, arkusz kalkulacyjny i folder z ciągami połączeń przestają być systemem.
+
+01:16:43.840 --> 01:16:46.160
+Wtedy potrzebujesz poświadczeń pasujących do tego rejestru.
+
+01:16:46.380 --> 01:16:48.280
+Może każda bramka otrzymuje własny sekret.
+
+01:16:48.480 --> 01:16:49.800
+Dobrze, ale gdzie go przechowasz?
+
+01:16:50.000 --> 01:16:50.700
+Jak go wydasz?
+
+01:16:50.700 --> 01:16:55.460
+I jak zastępcza bramka pobierze go bez technika kopiującego poświadczenia przez sesję zdalnego pulpitu?
+
+01:16:55.700 --> 01:16:57.180
+Może użyjesz certyfikatów?
+
+01:16:57.280 --> 01:17:06.080
+To poprawia model zaufania, ale nadal potrzebujesz rejestracji odnowień, łańcuchów zaufania, kontroli wygaśnięcia i procesu dla urządzenia, które wraca po długiej awarii z wygasłym certyfikatem.
+
+01:17:06.300 --> 01:17:07.700
+Nic z tego nie jest niemożliwe.
+
+01:17:07.880 --> 01:17:08.840
+To po prostu praca.
+
+01:17:09.060 --> 01:17:13.540
+Ten sam schemat pojawia się, gdy chmura musi komunikować się z powrotem z urządzeniem brzekowym.
+
+01:17:13.540 --> 01:17:23.320
+Punkt końcowy strumienia akceptuje zdarzenia producenta, ale zarządzana bramka może również wymagać zmian konfiguracji, żądań diagnostycznych lub sposobu zgłaszania statusu oprogramowania i kolektora.
+
+01:17:23.520 --> 01:17:32.280
+Jeśli budujesz to tylko w oparciu o Event Hubs, potrzebujesz ścieżki poleceń, sposobu kierowania ich do właściwej bramki oraz potwierdzenia, czy bramka otrzymała lub zastosowała żądanie.
+
+01:17:32.480 --> 01:17:36.480
+Wiadomość opuszczająca chmurę nie jest dowodem na to, że działanie po stronie maszyny zostało wykonane.
+
+01:17:36.480 --> 01:17:38.500
+Potrzebujesz również przechowywania stanu.
+
+01:17:38.620 --> 01:17:46.320
+Ktoś zapyta, jaka wersja kolektora działa na każdej linii, czy bramka zastosowała bieżące mapowanie tagów lub czy jej lokalny bufor zapełnia się po awarii sieci.
+
+01:17:46.560 --> 01:17:52.980
+W tym momencie potrzebujesz magazynu dla stanu docelowego, stanu zgłoszonego, historii wersji oraz zasad rozwiązywania konfliktów między nimi.
+
+01:17:53.240 --> 01:17:55.340
+Strumień sam w sobie nie odpowiada na te pytania.
+
+01:17:55.600 --> 01:17:58.000
+Rejestruje on jedynie zdarzenia wysłane przez producenta.
+
+01:17:58.120 --> 01:18:00.080
+To przekształca się w stałą pracę operacyjną.
+
+01:18:00.320 --> 01:18:03.260
+Rozważmy bramkę, która ulega awarii w środku tygodnia produkcyjnego.
+
+01:18:03.260 --> 01:18:11.260
+Dociera jednostka zamienna, technik ją instaluje, a teraz potrzebuje ona zatwierdzonej tożsamości, poprawnej konfiguracji i dostępu ograniczonego do swojej roli w ścieżce danych.
+
+01:18:11.480 --> 01:18:17.160
+Bez warstwy zarządzania urządzeniami ktoś musi wykonać każdy z tych kroków za pomocą własnych narzędzi lub procedur ręcznych.
+
+01:18:17.360 --> 01:18:22.400
+Jeśli ten proces nie jest niezawodny, wymiana staje się wyzwaniem integracyjnym, a nie zadaniem konserwacyjnym.
+
+01:18:22.600 --> 01:18:25.600
+Incydenty bezpieczeństwa tworzą ten sam problem pod większą presją.
+
+01:18:25.840 --> 01:18:31.100
+Bramka może wykazywać oznaki zagrożenia, a zespół musi odciąć tylko tę jednostkę, pozostawiając resztę witryny w trybie online.
+
+01:18:31.100 --> 01:18:33.620
+Twój niestandardowy rejestr musi wspierać tę decyzję.
+
+01:18:33.800 --> 01:18:35.900
+Twoja konfiguracja poświadczeń musi ją wymuszać.
+
+01:18:36.080 --> 01:18:40.660
+Twój zespół wsparcia musi wiedzieć, jak udowodnić, że bramka straciła dostęp i nie może ponownie połączyć się za pomocą starego tokena.
+
+01:18:40.780 --> 01:18:43.540
+Ten proces wymaga przetestowania przed incydentem, a nie w jego trakcie.
+
+01:18:43.780 --> 01:18:45.900
+Wymogi audytowe rosną wraz z flotą urządzeń.
+
+01:18:46.060 --> 01:18:48.620
+Początkowo ludzie pytają tylko o to, czy dane docierają.
+
+01:18:48.840 --> 01:18:54.120
+Później pytają, która bramka się połączyła, pod jaką tożsamością, z której lokalizacji, z jakimi uprawnieniami
+
+01:18:54.120 --> 01:18:58.600
+i czy zmiana konfiguracji pochodziła z zatwierdzonej usługi, czy z tymczasowego skryptu inżyniera.
+
+01:18:58.780 --> 01:18:59.800
+To zasadne pytania.
+
+01:19:00.020 --> 01:19:04.340
+W systemie produkcyjnym odpowiedź, sądzimy, że pochodziło to z tej bramki, nie jest użyteczna.
+
+01:19:04.580 --> 01:19:06.580
+Możesz samodzielnie zbudować ścieżkę audytu.
+
+01:19:06.800 --> 01:19:10.060
+Możesz łączyć logi połączeń z niestandardowym rejestrem, śledzić wydane poświadczenia,
+
+01:19:10.220 --> 01:19:13.600
+rejestrować zatwierdzenia zmian i zachowywać dowody wymiany oraz unieważnienia urządzeń.
+
+01:19:13.760 --> 01:19:16.300
+Niektóre organizacje prowadzą już taką platformę poza Azure,
+
+01:19:16.400 --> 01:19:19.520
+a jeśli tak event hubs mogą idealnie wpasować się w ich architekturę.
+
+01:19:19.520 --> 01:19:21.220
+To jest warunek, który ma znaczenie.
+
+01:19:21.460 --> 01:19:25.840
+Zaufanie do producenta i cykl życia urządzenia znajdują się już gdzie indziej, pod realną własnością operacyjną.
+
+01:19:26.040 --> 01:19:29.300
+Na przykład centralnie zarządzana platforma brzegowa może już rejestrować bramki,
+
+01:19:29.440 --> 01:19:34.200
+zmieniać poświadczenia, dystrybuować konfiguracje, śledzić wersje oprogramowania i izolować uszkodzony węzeł.
+
+01:19:34.340 --> 01:19:37.120
+Jeśli ta platforma publikuje zarządzany strumień telemetryczny event hubs,
+
+01:19:37.240 --> 01:19:41.200
+mogą przejąć kontrolę na granicy strumieniowania, nie udając, że muszą zarządzać flotą urządzeń brzegowych.
+
+01:19:41.380 --> 01:19:45.300
+Używaj event hubs bezpośrednio, gdy taka płaszczyzna sterowania już istnieje i ludzie potrafią ją obsługiwać.
+
+01:19:45.300 --> 01:19:49.460
+Nie wybieraj ich tylko dlatego, że brakująca płaszczyzna sterowania wygląda na niewidoczną na pierwszym diagramie architektury.
+
+01:19:49.620 --> 01:19:51.180
+Istnieje również odwrotny błąd.
+
+01:19:51.320 --> 01:19:57.020
+Iodhub może stać się złym wyborem, gdy zespoły traktują go jako uniwersalny kanał dla każdego zdarzenia generowanego przez firmę.
+
+01:19:57.160 --> 01:19:59.960
+Ukryty koszt przesyłania każdego strumienia przez Iodhub.
+
+01:20:00.120 --> 01:20:02.420
+Odwrotny błąd powoduje równie wiele kłopotów.
+
+01:20:02.620 --> 01:20:08.620
+Zespół odkrywa, że Iodhub może przyjmować telemetrię, kierować komunikaty dalej i łączyć się z usługami zorientowanymi na urządzenia.
+
+01:20:08.620 --> 01:20:14.420
+Wtedy każdy strumień w firmie zaczyna kierować się do jednego Iodhub, bo wydaje się bezpieczniej mieć jedno główne wejście.
+
+01:20:14.620 --> 01:20:16.620
+To wejście zmienia się w zatłoczoną rampę przeładunkową.
+
+01:20:17.420 --> 01:20:22.920
+Weźmy zaufaną platformę bramy, która już odpowiada za lokalne bezpieczeństwo, wdrażanie oprogramowania i operacje w obiekcie.
+
+01:20:23.120 --> 01:20:28.260
+Publikuje ona gęsty strumień znormalizowanej telemetrii dla modelu stanu lub centralnej platformy danych.
+
+01:20:28.540 --> 01:20:33.620
+Jeśli nikt nie potrzebuje chmury do zarządzania tą bramą przez tożsamość bliźniaka lub ścieżkę poleceń Iodhub,
+
+01:20:33.620 --> 01:20:39.740
+wysyłanie każdego bajtu przez Iodhub zużywa limit komunikatów urządzenia, nie wykorzystując funkcji, które wpłynęły na ten wybór.
+
+01:20:39.920 --> 01:20:41.580
+Ruch z bramy może nadal działać.
+
+01:20:41.680 --> 01:20:42.720
+To nie jest sprawdzian.
+
+01:20:42.880 --> 01:20:48.200
+Pytanie brzmi, czy architektura zyskuje cokolwiek użytecznego w zamian za przesyłanie tego strumienia przez warstwę urządzeń.
+
+01:20:48.360 --> 01:20:51.560
+Jeśli odpowiedź brzmi nie, zamieniłeś problem strumienia w problem komunikatów urządzenia,
+
+01:20:51.660 --> 01:20:55.380
+a potem zapłaciłeś za ten dodatkowy krok tylko dlatego, że nazwa usługi zawierała słowo Iod.
+
+01:20:55.560 --> 01:20:57.780
+Staje się to drogie również w mniej oczywisty sposób.
+
+01:20:58.060 --> 01:21:01.440
+Duży ładunek danych z bramy jest liczony inaczej niż małe, konkretne zdarzenie.
+
+01:21:01.440 --> 01:21:04.780
+Nagły wzrost po awarii obiektu może szybko wyczerpać przepustowość.
+
+01:21:04.940 --> 01:21:09.160
+Jeśli brama wysyła wiele zdarzeń o wysokiej częstotliwości tylko dlatego, że potok wskazuje na Iodhub,
+
+01:21:09.300 --> 01:21:13.120
+zespół może zacząć dostosowywać telemetrię do granic rozliczeniowych zamiast do przypadków użycia.
+
+01:21:13.260 --> 01:21:14.600
+To podejście jest błędne.
+
+01:21:14.800 --> 01:21:17.100
+Logi aplikacji tworzą kolejny rodzaj zamieszania.
+
+01:21:17.300 --> 01:21:19.240
+Usługa chmurowa zapisuje rekord błędu.
+
+01:21:19.380 --> 01:21:21.380
+Potok danych emituje zdarzenie przetwarzania.
+
+01:21:21.600 --> 01:21:24.660
+Usługa integracyjna rejestruje nieudane wywołanie interfejsu MES.
+
+01:21:24.660 --> 01:21:29.240
+Żadne z nich nie jest telemetrią urządzenia, nawet jeśli zdarzenie odnosi się do maszyny lub linii produkcyjnej.
+
+01:21:29.360 --> 01:21:30.640
+Pochodzą one z aplikacji.
+
+01:21:30.820 --> 01:21:32.580
+Traktuj je jako zdarzenia aplikacji.
+
+01:21:32.780 --> 01:21:35.740
+Umieszczanie ich w Iodhub czyni platformę trudniejszą w odczycie.
+
+01:21:35.940 --> 01:21:39.340
+Ktoś patrzący na ruch urządzeń widzi teraz mieszankę rzeczywistej telemetrii bramy,
+
+01:21:39.500 --> 01:21:42.420
+logów wdrożeniowych, awarii back-endu i wewnętrznych zdarzeń usług.
+
+01:21:42.620 --> 01:21:48.080
+Wiadomości mogą docierać do chmury, ale ich źródło, właściciel, model bezpieczeństwa i znaczenie operacyjne różnią się.
+
+01:21:48.080 --> 01:21:51.880
+Jeden zbiorczy worek ukrywa tę różnicę, dopóki ktoś nie musi zbadać awarii.
+
+01:21:52.040 --> 01:21:55.360
+Wyobraź sobie, że pulpit produkcyjny pokazuje brakujące dane z maszyn.
+
+01:21:55.520 --> 01:22:01.260
+Zespół otwiera metryki Iodhub i widzi skok liczby wiadomości, ale wiele z nich pochodziło z fali ponownych prób aplikacji.
+
+01:22:01.460 --> 01:22:04.560
+Kanał bramy może być sprawny, ścieżka danych może być sprawna,
+
+01:22:04.640 --> 01:22:08.380
+a jednak współdzielony hub miesza niepowiązany ruch w jeden sygnał operacyjny,
+
+01:22:08.460 --> 01:22:11.320
+więc nikt nie wie, co wymaga uwagi bez głębszej analizy.
+
+01:22:11.460 --> 01:22:14.220
+To nie jest centralna kontrola, to centralny chaos.
+
+01:22:14.220 --> 01:22:18.660
+Hub staje się również trudny w zarządzaniu, gdy każdy producent używa go z innego powodu.
+
+01:22:18.900 --> 01:22:22.080
+Jeden zespół wysyła telemetrię bramy, drugi przesyła ślady aplikacji,
+
+01:22:22.240 --> 01:22:27.040
+trzeci wysyła zdarzenia integracyjne, ponieważ ich istniejący kod już wie, jak pisać do punktu końcowego.
+
+01:22:27.280 --> 01:22:30.820
+Wkrótce zasady nazewnictwa, schematy i reguły dostępu zaczynają się rozmywać
+
+01:22:30.820 --> 01:22:34.640
+i nikt nie potrafi wyjaśnić, które wiadomości wymagają obsługi na poziomie urządzenia.
+
+01:22:34.840 --> 01:22:37.020
+Hub staje się niejasnym, centralnym workiem na dane.
+
+01:22:37.260 --> 01:22:39.460
+Chcesz granic, które odzwierciedlają strukturę własności.
+
+01:22:39.460 --> 01:22:45.100
+Ruch z zarządzanych urządzeń powinien trafiać tam, gdzie liczy się tożsamość urządzenia, konfiguracja oraz komunikacja między chmurą a brzegiem sieci.
+
+01:22:45.280 --> 01:22:48.700
+Zaufane usługi zaplecza i platformy analityczne powinny publikować własne strumienie tam,
+
+01:22:48.840 --> 01:22:52.060
+gdzie kluczowe są tożsamość aplikacji, przepustowość i niezależna konsumpcja danych.
+
+01:22:52.220 --> 01:22:55.700
+Ta sama platforma fabryczna może używać obu rozwiązań bez powielania wszystkiego.
+
+01:22:55.900 --> 01:23:02.320
+Na przykład brama brzegowa może łączyć się przez iot hub, ponieważ zakład musi znać jej zatwierdzoną konfigurację i aktualny stan oprogramowania.
+
+01:23:02.540 --> 01:23:07.680
+Telemetria operacyjna tej bramy może następnie zasilać odbiorców strumieniowych poprzez zaplanowaną ścieżkę.
+
+01:23:07.680 --> 01:23:14.660
+Jednocześnie usługa integracji chmurowej może zapisywać własne zdarzenia procesowe bezpośrednio w Event Hub z pod własną tożsamością usługi.
+
+01:23:14.840 --> 01:23:17.300
+Ci producenci nie potrzebują tego samego punktu wejścia.
+
+01:23:17.500 --> 01:23:21.260
+Utrzymuj rozdzielność widoczną w nazwach, pregułach dostępu, kontraktach zdarzeń i własności.
+
+01:23:21.520 --> 01:23:22.320
+Zespół do spraw.
+
+01:23:22.500 --> 01:23:24.320
+Bramy powinien wiedzieć, za jaki ruch odpowiada.
+
+01:23:24.540 --> 01:23:25.300
+Zespół do spraw.
+
+01:23:25.480 --> 01:23:27.720
+Platformy danych powinien wiedzieć, które strumienie nadzoruje.
+
+01:23:27.720 --> 01:23:32.860
+Zespół aplikacji nie powinien musieć udawać, że jego logi pochodzą z urządzenia terenowego tylko po to, by dołączyć do platformy.
+
+01:23:33.000 --> 01:23:36.560
+Jasne granice redukują potrzebę dodatkowych wyjaśnień podczas incydentów,
+
+01:23:36.560 --> 01:23:42.200
+więc nie wybieraj i od hub jako uniwersalnej rury, tak jak nie powinieneś zmuszać Event Hubs do stania się platformą zarządzania urządzeniami.
+
+01:23:42.360 --> 01:23:44.820
+Umieszczaj zarządzane urządzenia tam, gdzie liczą się funkcje urządzenia.
+
+01:23:44.980 --> 01:23:48.060
+Umieszczaj zaufanych producentów dużej ilości danych tam, gdzie liczą się funkcje strumieniowe.
+
+01:23:48.240 --> 01:23:51.460
+Następnie porównuj typowe przypadki użycia w fabryce, podejmując decyzje krok po kroku.
+
+01:23:51.660 --> 01:23:54.740
+Decyzje dotyczące przypadków użycia łączności maszyn i zdalnej konfiguracji.
+
+01:23:55.000 --> 01:23:57.640
+Przeanalizujmy te decyzje na rzeczywistym przykładzie operacyjnym.
+
+01:23:57.640 --> 01:24:04.640
+Masz bramę maszynową na linii, która zbiera zatwierdzone dane z urządzeń, publikuje telemetrię i wymaga wsparcia przez cały okres eksploatacji.
+
+01:24:04.800 --> 01:24:07.320
+Ta brama potrzebuje własnej tożsamości w chmurze.
+
+01:24:07.580 --> 01:24:12.260
+Wymaga również ustawień, które można zmieniać bez konieczności stania przy szafie sterowniczej z laptopem.
+
+01:24:12.400 --> 01:24:13.640
+To wskazuje na i od hub.
+
+01:24:13.820 --> 01:24:21.460
+Brama może potrzebować raportowania wersji oprogramowania, aktywnych reguł zbierania danych, wykorzystania dysku lokalnego lub tego, czy nadal ma dostęp do interfejsów maszynowych, od których zależy.
+
+01:24:21.460 --> 01:24:27.720
+Dział inżynierii może potrzebować nowej reguły próbkowania lub zaktualizowanego mapowania tagów, podczas gdy bramka zgłasza, którą wersję faktycznie zastosowała.
+
+01:24:27.860 --> 01:24:30.900
+To nie są kwestie dotyczące strumieni, lecz zarządzania urządzeniami.
+
+01:24:31.080 --> 01:24:33.700
+Pomyśl o wymianie bramki po awarii komputera brzekowego.
+
+01:24:33.920 --> 01:24:39.420
+Urządzenie zastępcze nie powinno przychodzić ze skopiowanym ciągiem połączeniowym ze starej jednostki i niejasnymi notatkami z ręcznej konfiguracji.
+
+01:24:39.640 --> 01:24:46.380
+Powinno zarejestrować się jako zatwierdzony zamiennik, otrzymać właściwą tożsamość i ustawienia, a następnie zgłosić połączenie i zastosowanie przypisanej konfiguracji.
+
+01:24:46.380 --> 01:24:52.460
+Ten proces musi działać nawet w trakcie intensywnego tygodnia produkcyjnego i odhub zapewnia odpowiednie miejsce do zarządzania taką relacją.
+
+01:24:52.640 --> 01:24:58.500
+Chmura może zidentyfikować bramkę, kontrolować możliwość połączenia i zachować zamierzoną konfigurację, gdy urządzenie przechodzi w tryb online.
+
+01:24:58.700 --> 01:25:03.740
+Jeśli sieć lokalna zostanie zerwana, żądana konfiguracja nie zniknie tylko dlatego, że bramka nie odebrała wiadomości.
+
+01:25:03.900 --> 01:25:06.940
+Po ponownym połączeniu może ona zsynchronizować się z aktualnie pożądanym stanem.
+
+01:25:07.140 --> 01:25:09.420
+Dzięki temu okresy pracy w trybie offline są łatwe do opanowania.
+
+01:25:09.640 --> 01:25:11.980
+Rotacja certyfikatów wpisuje się w ten sam wzorzec.
+
+01:25:11.980 --> 01:25:17.800
+Tożsamość bramki nie powinna zależeć od jednego długowiecznego sekretu, który trwa latami, bo jego wymiana wydaje się niewygodna.
+
+01:25:18.020 --> 01:25:25.580
+Dzięki ścieżce zarządzania urządzeniami można zaplanować rotację poświadczeń zgodnie z cyklem życia urządzenia, przetestować ją, monitorować i izolować problemy do konkretnej jednostki.
+
+01:25:25.780 --> 01:25:29.160
+Urządzenie terenowe w końcu będzie wymagało wymiany, naprawy lub kwarantanny.
+
+01:25:29.360 --> 01:25:34.660
+Twoja architektura powinna traktować to jako normalne zadanie, a nie wyjątek wymuszający zmiany w całej platformie telemetrycznej.
+
+01:25:34.880 --> 01:25:37.300
+Zdalna konfiguracja również wymaga jasnych granic.
+
+01:25:37.300 --> 01:25:45.480
+Usługa chmurowa może zażądać od bramki zmiany interwału raportowania, włączenia nowego zatwierdzonego punktu danych lub rozpoczęcia zbierania logów diagnostycznych przez określony czas.
+
+01:25:45.680 --> 01:25:51.060
+Bramka otrzymuje to żądanie, weryfikuje je zgodnie z lokalną polityką i stosuje tylko wtedy, gdy jest ono bezpieczne i poprawne.
+
+01:25:51.260 --> 01:25:53.900
+Bramka pozostaje punktem egzekwowania zasad w pobliżu urządzeń.
+
+01:25:54.080 --> 01:25:57.260
+Ma to największe znaczenie, gdy zaczynają padać słowa takie jak dowodzenie i kontrola.
+
+01:25:57.400 --> 01:25:59.620
+Azure może zażądać wykonania akcji przez bramkę.
+
+01:25:59.620 --> 01:26:06.920
+Nie oznacza to, że przepływ pracy w chmurze powinien omijać logikę bezpieczeństwa zakładu i bezpośrednio nakazywać sterownikowi PLC uruchomienie silnika, zmianę wartości zadanej lub obejście blokady.
+
+01:26:07.140 --> 01:26:10.520
+Sterownik PLC odpowiada za kontrolę maszyn, systemy bezpieczeństwa, za ochronę.
+
+01:26:10.660 --> 01:26:16.460
+Polecenie z chmury powinno przechodzić przez logikę brzegową, która zna stan maszyny, lokalne uprawnienia i zasady dotyczące danej akcji.
+
+01:26:16.700 --> 01:26:19.000
+Żądanie zebrania śladu diagnostycznego to jedno.
+
+01:26:19.220 --> 01:26:24.700
+Żądanie zmieniające zachowanie produkcji wymaga znacznie ściślejszej lokalnej ścieżki zatwierdzania, jeśli ma trafić do narzędzia projektowego.
+
+01:26:24.700 --> 01:26:30.100
+Potrzebujesz identyfikowalnej ścieżki decyzyjnej od zamiaru w chmurze, przez walidację na brzegu sieci, aż po wszelkie skutki uboczne na maszynie.
+
+01:26:30.280 --> 01:26:34.600
+W przeciwnym razie łączysz idz od bez określenia, kto zachowuje władzę, gdy coś pójdzie nie tak.
+
+01:26:34.740 --> 01:26:38.740
+Tymczasem dane telemetryczne bramy nie są więzione w ścieżce zarządzania urządzeniami.
+
+01:26:39.000 --> 01:26:43.840
+Nadal mogą docierać do odbiorców strumienia poprzez routing i od hub lub zgodny punkt końcowy event hub.
+
+01:26:44.040 --> 01:26:46.940
+Proces OEE może odczytywać potrzebne mu fakty dotyczące produkcji.
+
+01:26:47.120 --> 01:26:50.200
+Platforma danych może zapisywać nadzorowany strumień do późniejszej analizy.
+
+01:26:50.200 --> 01:26:54.040
+Usługa monitorowania stanu może przetwarzać wybrane sygnały według własnego harmonogramu.
+
+01:26:54.180 --> 01:26:57.100
+Relacja z urządzeniem i strumień danych mogą być wyraźnie oddzielone.
+
+01:26:57.320 --> 01:26:59.880
+Taki jest wzorzec dla zarządzanej bramy maszynowej.
+
+01:27:00.060 --> 01:27:04.580
+Iod hub odpowiada za tożsamość w chmurze, konfigurację, status i cykl życia urządzenia.
+
+01:27:04.780 --> 01:27:10.480
+Telemetria może następnie przepływać do szerszej warstwy strumieniowania, nie zmuszając każdego odbiorcy do udziału w zarządzaniu urządzeniami.
+
+01:27:10.680 --> 01:27:14.520
+Kolejny przypadek eliminuje większość tych potrzeb związanych z cyklem życia i przenosi obciążenie gdzie indziej.
+
+01:27:14.520 --> 01:27:19.860
+Utrzymanie wolumenu strumienia, decyzje dotyczące przypadków użycia, telemetria i analityka o wysokiej częstotliwości.
+
+01:27:20.060 --> 01:27:22.300
+Teraz przyjrzyjmy się innemu rodzajowi środowiska produkcyjnego.
+
+01:27:22.480 --> 01:27:25.040
+Korzystasz już z zaufanej platformy brzegowej w swojej lokalizacji.
+
+01:27:25.240 --> 01:27:30.700
+Odpowiada ona za lokalne połączenie ze sprzętem, a jej zadaniem jest przesyłanie gęstego, znormalizowanego strumienia do chmury w celu analizy.
+
+01:27:30.800 --> 01:27:32.540
+To wskazuje na usługę EventHubs.
+
+01:27:32.780 --> 01:27:42.980
+Być może platforma łączy dane o PCU a PubSub z kilku linii, stosuje model tagów witryny i wysyła ciągły strumień stanów maszyn, wartości procesowych, alarmów i diagnostyki bramy.
+
+01:27:42.980 --> 01:27:51.740
+A może wysyła również dzienniki aplikacji ze środowiska uruchomieniowego, ponieważ pomagają one zespołowi wsparcia zrozumieć, dlaczego zbieracz danych nie nadążał lub stracił połączenie.
+
+01:27:51.940 --> 01:27:53.420
+To są obciążenia strumieniowe.
+
+01:27:53.620 --> 01:27:55.980
+Producent danych ma już swoje miejsce operacyjne.
+
+01:27:56.200 --> 01:27:58.080
+Działa w ramach znanych kontroli zakładowych.
+
+01:27:58.320 --> 01:28:03.860
+Zespół brzegowy zarządza konfiguracją, a chmura nie musi zarządzać każdym źródłem przez osobny rekord urządzenia.
+
+01:28:04.060 --> 01:28:11.800
+Od platformy Azure potrzebujesz miejsca, gdzie strumień może bezpiecznie docierać, gdzie więcej niż jeden zespół może go czytać i gdzie jeden odbiorca nie spowalnia innych.
+
+01:28:11.800 --> 01:28:14.160
+Event Hubs dobrze radzi sobie z tym wzorcem.
+
+01:28:14.400 --> 01:28:16.520
+Zastanówmy się, co dzieje się po dotarciu danych.
+
+01:28:16.720 --> 01:28:22.140
+Proces monitorowania stanu może odczytywać bardziej szczegółowe dane o drganiach, obciążeniu i temperaturze dla wybranych zasobów.
+
+01:28:22.300 --> 01:28:27.700
+Jego reguły mogą często się zmieniać, ponieważ inżynierowie uczą się, które sygnały mają znaczenie, a które generują fałszywe alarmy.
+
+01:28:27.880 --> 01:28:32.640
+W tym samym czasie usługa OEE może odczytywać zdarzenia stanu produkcji i potwierdzone dane o liczbie sztuk.
+
+01:28:32.640 --> 01:28:41.020
+Nie potrzebuje ona każdej wartości diagnostycznej z platformy brzegowej, ale wymaga stabilnej umowy zdarzeń i wiarygodnego wglądów zdarzenia definiujące czas pracy, przestoje i wydajność.
+
+01:28:41.260 --> 01:28:43.700
+Są to różne wzorce odczytu z tego samego źródła.
+
+01:28:43.920 --> 01:28:50.060
+Proces analizy energii może przetwarzać dane z liczników i kontekst stanu maszyny, aby porównać zużycie energii z pracą linii.
+
+01:28:50.200 --> 01:28:56.440
+Odbiorca pamięci masowej może otrzymywać szerszy, nadzorowany strumień i zapisywać go do późniejszej analizy w architekturze typu Lakehouse lub innym trwałym magazynie danych.
+
+01:28:56.440 --> 01:28:59.980
+Żaden z tych odbiorców nie powinien musieć koordynować swojego tempa pracy z pozostałymi.
+
+01:29:00.160 --> 01:29:02.660
+Model stanu może chwilowo pozostawać w tyle po aktualizacji.
+
+01:29:02.860 --> 01:29:06.440
+Proces OEE może wymagać utrzymania czasu zbliżonego do rzeczywistego podczas każdej zmiany.
+
+01:29:06.680 --> 01:29:08.520
+Magazynowanie może odbywać się w partiach.
+
+01:29:08.700 --> 01:29:15.380
+Event Hubs pozwala tym obciążeniom odczytywać ten sam strumień zdarzeń przez oddzielne grupy odbiorców, z których każda ma własną ścieżkę postępu i odzyskiwania.
+
+01:29:15.560 --> 01:29:21.240
+Takie rozdzielenie pozwala zespołom zmieniać własne przetwarzanie bez zamieniania ścieżki danych całej fabryki we wspólny kalendarz wydań.
+
+01:29:21.240 --> 01:29:24.600
+Każdy, kto próbował zarządzać takim kalendarzem, wie, dlaczego to ma znaczenie.
+
+01:29:24.840 --> 01:29:27.000
+Skalowanie wciąż wymaga odpowiedniego projektu.
+
+01:29:27.160 --> 01:29:32.600
+Event Hubs nie tworzy nieograniczonej pracy równoległej tylko dlatego, że słowo streaming pojawia się na diagramie architektury.
+
+01:29:32.840 --> 01:29:39.260
+Wybierasz partycję jako uporządkowane pasy, które pozwalają producentom i odbiorcom rozłożyć obciążenie, a decyzja ta musi być zgodna ze wzorcem zdarzeń.
+
+01:29:39.440 --> 01:29:44.280
+Na przykład klucz partycji oparty na zasobie lub linii może zachować kolejność powiązanych zdarzeń dla danego źródła.
+
+01:29:44.280 --> 01:29:50.500
+Klucz oparty na bramce może być lepszy, gdy bramka publikuje spójną sekwencję, którą logika niższego rzędu musi odczytać w kolejności.
+
+01:29:50.760 --> 01:29:53.600
+Właściwy wybór zależy od tego, co odbiorcy muszą zrekonstruować.
+
+01:29:53.780 --> 01:29:55.880
+Nie obiecuj kolejności zdarzeń w skali całej fabryki.
+
+01:29:56.080 --> 01:29:56.900
+Taka nie istnieje.
+
+01:29:57.120 --> 01:30:02.740
+Linia produkcyjna może tworzyć zdarzenia w tym samym czasie, co inna linia, a odbiorcy mogą przetwarzać oddzielne partycje równolegle.
+
+01:30:02.960 --> 01:30:07.980
+Jeśli obliczenia wymagają kolejności dla jednego zasobu, zaprojektuj ją w ramach ścieżki partycji tego zasobu.
+
+01:30:07.980 --> 01:30:15.460
+Jeśli wymagana jest jedna całkowita kolejność dla wszystkich maszyn, być może zmuszasz strumień do rozwiązania problemu, który należy do późniejszej warstwy przetwarzania.
+
+01:30:15.680 --> 01:30:17.920
+Odzyskiwanie danych rządzi się tą samą zasadą.
+
+01:30:18.140 --> 01:30:26.280
+Każdy odbiorca potrzebuje logiki punktów kontrolnych rejestrującej wykonaną pracę, aby restart mógł wznowić działanie od właściwego momentu bez zakładania, że każde zdarzenie dotrze do celu dokładnie raz.
+
+01:30:26.480 --> 01:30:32.800
+Jest to szczególnie ważne dla obliczeń magazynowych i produkcyjnych, gdzie ponowne przetwarzanie nie może tworzyć zduplikowanych zliczeń ani rekordów.
+
+01:30:33.000 --> 01:30:35.560
+Systemy strumieniowe nagradzają starannych odbiorców.
+
+01:30:35.560 --> 01:30:43.560
+Event Hubs sprawdza się, gdy źródło już działa jak zaufana platforma publikacji, a trudnym problemem jest ciągła ingestia, równoległe odczyty i kontrolowane odzyskiwanie.
+
+01:30:44.380 --> 01:30:52.060
+Działa dobrze w przypadku gęstej telemetrii, znormalizowanych zdarzeń przemysłowych, logów brzegowych i strumieni danych, których kilka zespołów analitycznych potrzebuje z różną prędkością.
+
+01:30:52.320 --> 01:30:57.600
+Wprowadź i od hub do tej ścieżki tylko wtedy, gdy sam producent wymaga relacji urządzenia zarządzanego w chmurze.
+
+01:30:57.600 --> 01:31:08.420
+Jeśli chmura musi zarejestrować tę bramkę, przechowywać jej pożądaną konfigurację, śledzić zgłoszony stan w izolacji podczas incydentu lub wysłać do niej zarządzane żądanie, wtedy i od hub ma odrębną rolę do spełnienia.
+
+01:31:08.680 --> 01:31:13.000
+W przeciwnym razie nie dodawaj zarządzania urządzeniami tylko dlatego, że strumień pochodzi z pobliża maszyny.
+
+01:31:13.220 --> 01:31:22.700
+Strumień może opisywać, co się wydarzyło, ale gdy zdarzenie wymaga od systemu wykonania śledzonej pracy z odpowiedzialnością i określonym wynikiem, potrzebny jest inny wzorzec przesyłania komunikatów.
+
+01:31:22.700 --> 01:31:30.020
+Jeśli chodzi o rolę Event Grid i Service Bus, strumień może opisywać zaistniałe fakty, ale nie powinien automatycznie uruchamiać procesu biznesowego.
+
+01:31:30.220 --> 01:31:38.580
+Ta granica sprawia, że do gry wkraczają Event Grid i Service Bus, ponieważ zajmują się dwoma różnymi zadaniami, których nie powinny przejmować ani Iod Hub, ani Event Hubs.
+
+01:31:38.760 --> 01:31:43.000
+Event Grid sprawdza się, gdy pojedyncza zmiana wymaga powiadomienia jednego lub wielu systemów.
+
+01:31:43.140 --> 01:31:51.200
+Pomyśl o zakończeniu rejestracji urządzenia, zmianie stanu połączenia lub aktualizacji bliźniaka cyfrowego informującej, że brama zastosowała nową wersję konfiguracji.
+
+01:31:51.200 --> 01:31:56.880
+Nie są to ciągłe strumienie telemetrii. To nazwane zdarzenia, które informują inne systemy o zaistniałej zmianie.
+
+01:31:57.060 --> 01:32:02.520
+Zdarzenie rejestracji może wyzwolić proces zarządzania zasobami, aby sprawdzić, czy nowa brama należy do zatwierdzonej lokalizacji.
+
+01:32:02.760 --> 01:32:09.200
+Zdarzenie zmiany bliźniaka może zaktualizować widok operacyjny, aby zespół wsparcia widział, że kolektor korzysta już z oczekiwanej wersji oprogramowania.
+
+01:32:09.800 --> 01:32:15.280
+Inny subskrybent może otworzyć zadanie weryfikacji, gdy zgłoszona konfiguracja różni się od wymaganej.
+
+01:32:15.280 --> 01:32:22.240
+Zdarzenie mówi – spójrz tutaj. Nie zawiera w sobie całego procesu roboczego. To rozróżnienie utrzymuje architekturę w czystości.
+
+01:32:22.460 --> 01:32:28.160
+Event Grid rozsyła powiadomienia do zainteresowanych subskrybentów. Każdy subskrybent może zareagować w ramach swojej domeny.
+
+01:32:28.340 --> 01:32:34.260
+Platforma urządzeń nie musi wiedzieć, jak narzędzie serwisowe, system zarządzania zasobami czy usługa raportowania przetwarza zmianę po jej otrzymaniu.
+
+01:32:34.460 --> 01:32:36.080
+Rozważmy teraz inną sytuację.
+
+01:32:36.300 --> 01:32:44.380
+Proces kontroli jakości potwierdza, że partia wymaga przeglądu lub integracja MS musi wysłać potwierdzenie produkcji i musi wiedzieć, czy system odbiorczy ukończył pracę.
+
+01:32:44.380 --> 01:32:49.100
+To nie jest tylko powiadomienie. To praca z właścicielem, stanem procesu i istotnym rezultatem.
+
+01:32:49.360 --> 01:32:51.340
+Serwis Bus pasuje do tego rodzaju przepływu.
+
+01:32:51.520 --> 01:32:55.120
+Komunikat Serwis Bus może reprezentować akcję biznesową wymagającą trwałej obsługi.
+
+01:32:55.300 --> 01:32:59.160
+Konsument odbiera go, przetwarza i finalizuje dopiero po zakończeniu zdefiniowanej pracy.
+
+01:32:59.440 --> 01:33:08.180
+Jeśli przetwarzanie się nie powiedzie, komunikat może pozostać dostępny do ponowienia próby lub trafić do kolejki listów niedostarczonych w celu zbadania, zamiast znikać w strumieniu niezwiązanych zdarzeń.
+
+01:33:08.380 --> 01:33:13.260
+Wyobraź sobie przepływ pracy utrzymania ruchu, który otrzymuje potwierdzoną informację o usterce z usługi danych produkcyjnych.
+
+01:33:13.260 --> 01:33:19.200
+Przepływ pracy musi utworzyć zgłoszenie, przypisać je zgodnie z zasadami zakładu i zarejestrować, czy dotarło ono do systemu utrzymania ruchu.
+
+01:33:19.320 --> 01:33:22.400
+Każdy krok może nie powieść się z przyczyny wymagającej interwencji.
+
+01:33:22.620 --> 01:33:28.960
+Niedostępny interfejs, brakujące dane główne zasobów lub konflikt reguł wymagają kolejki zadań, a nie strumienia telemetrii.
+
+01:33:29.080 --> 01:33:31.800
+To samo dotyczy integracji z systemami ERP i MES.
+
+01:33:31.960 --> 01:33:41.080
+Potwierdzone ukończenie produkcji, rejestr zużycia materiałów lub wstrzymanie jakości może wymagać kontrolowanej ścieżki przesyłania wiadomości z korelacją, ponownymi próbami i jasną odpowiedzią na proste pytanie.
+
+01:33:41.080 --> 01:33:44.660
+Czy system docelowy przetworzył to zdarzenie biznesowe? Tak czy nie?
+
+01:33:45.120 --> 01:33:47.620
+Event Hub sam w sobie nie odpowiada na to pytanie.
+
+01:33:47.860 --> 01:33:52.900
+Przechowuje zdarzenia, aby odbiorcy mogli je odczytywać lub odtwarzać, co jest przydatne w analizie i odzyskiwaniu danych.
+
+01:33:53.120 --> 01:33:57.760
+Jednak odbiorca może mieć opóźnienia, restartować się lub przetworzyć zdarzenie więcej niż raz, w zależności od jego projektu.
+
+01:33:57.920 --> 01:33:59.500
+Jest to normalne w przypadku strumienia.
+
+01:33:59.720 --> 01:34:01.320
+Kolejka zadań wymaga innych zasad.
+
+01:34:01.540 --> 01:34:05.360
+To tutaj zespoły tworzą niepożądane powiązania między danymi od a systemami biznesowymi.
+
+01:34:05.360 --> 01:34:12.940
+Kierują MES lub ERP bezpośrednio na surową telemetrię, a następnie traktują każdą zmianę stanu lub powtarzający się sygnał błędu jako polecenie rozpoczęcia pracy biznesowej.
+
+01:34:13.160 --> 01:34:15.180
+Sygnał PLC migocze podczas przejścia.
+
+01:34:15.420 --> 01:34:21.460
+Brama łączy się ponownie i odtwarza zbuforowane zdarzenia, a system utrzymania ruchu nagle otrzymuje kilka zgłoszeń dotyczących tego samego problemu.
+
+01:34:21.640 --> 01:34:22.660
+Dane nie były błędne.
+
+01:34:22.880 --> 01:34:24.460
+Wzorzec wiadomości był niewłaściwy.
+
+01:34:24.680 --> 01:34:29.000
+Surowa telemetria powinna najpierw stać się faktem operacyjnym z walidacją kontekstu i określonym znaczeniem.
+
+01:34:29.000 --> 01:34:33.760
+Warstwa przetwarzania może zdecydować, że utrzymujący się stan awarii spełnia wymogi zakładu dotyczące działań serwisowych.
+
+01:34:33.980 --> 01:34:39.960
+Może utworzyć jedną wiadomość biznesową zawierającą zasób kontekst awarii, czas, ważność i informacje o korelacji wymagane przez przepływ pracy.
+
+01:34:40.160 --> 01:34:42.180
+Wtedy ta wiadomość może trafić do serwis bus.
+
+01:34:42.340 --> 01:34:45.500
+To samo podejście chroni MES i ERP przed szumem na poziomie maszyn.
+
+01:34:45.660 --> 01:34:48.980
+Zwiększenie licznika produkcji nie jest automatycznie równoznaczne z gotowym wyrobem.
+
+01:34:49.140 --> 01:34:52.440
+Krótkie zatrzymanie nie jest automatycznie równoznaczne z przestojem w zleceniu pracy.
+
+01:34:52.440 --> 01:35:00.460
+Systemy odpowiedzialne za realizację biznesową potrzebują faktów przetłumaczonych zgodnie z ustalonymi regułami, a nie bezpośredniego dopływu każdej zmiany elektrycznej lub na poziomie protokołu z hali produkcyjnej.
+
+01:35:00.620 --> 01:35:05.920
+Event Grid, Serwis Bus i Event Hubs mogą występować w tej samej platformie fabrycznej, nie powielając swoich zadań.
+
+01:35:06.060 --> 01:35:08.060
+Event Grid ogłasza dyskretną zmianę.
+
+01:35:08.260 --> 01:35:11.300
+Serwis Bus obsługuje zadania biznesowe, które muszą zostać zakończone.
+
+01:35:11.480 --> 01:35:15.860
+Event Hubs przenosi odtwarzalny przepływ zdarzeń dla odbiorców przetwarzających strumień w czasie.
+
+01:35:16.120 --> 01:35:19.840
+IOT Hub zarządza relacją z urządzeniem, gdy źródło wymaga takiego traktowania.
+
+01:35:19.840 --> 01:35:26.720
+Gdy te obowiązki są jasne, można przestać dobierać usługi według nazw produktów i przekształcić architekturę w praktyczną metodę wyboru.
+
+01:35:26.860 --> 01:35:29.080
+Metoda decyzyjna dla przeglądów architektury.
+
+01:35:29.300 --> 01:35:32.220
+Rozpocznij przegląd architektury od źródła, a nie od usługi Azure.
+
+01:35:32.440 --> 01:35:38.660
+Zapytaj, kto jest właścicielem rzeczy generującej zdarzenie, ponieważ ta odpowiedź zazwyczaj usuwa połowę zamieszania, zanim ktokolwiek otworzy stronę z cennikiem.
+
+01:35:38.800 --> 01:35:42.740
+Czy jest to urządzenie obiektowe, które ktoś instaluje, wymienia i serwisuje na hali produkcyjnej?
+
+01:35:42.860 --> 01:35:45.800
+Czy jest to brama brzegowa reprezentująca komórkę lub linię produkcyjną?
+
+01:35:45.800 --> 01:35:51.760
+Czy jest to aplikacja działająca w strefie zdemilitaryzowanej DMZ zakładu, czy platforma back-endowa działająca już pod tożsamością usługi korporacyjnej?
+
+01:35:51.860 --> 01:35:54.060
+Te źródła niosą ze sobą różne odpowiedzialności.
+
+01:35:54.300 --> 01:36:00.260
+Urządzenie terenowe lub zarządzana bramka wymagają wyznaczonego właściciela dla swojej tożsamości, konfiguracji i procesu wymiany.
+
+01:36:00.420 --> 01:36:05.240
+Producent aplikacji potrzebuje wyznaczonego właściciela dla swojego wdrożenia, uprawnień i kontraktu zdarzeń.
+
+01:36:05.440 --> 01:36:08.960
+Usługa back-endowa może już dziedziczyć swoją tożsamość poprzez platformę chmurową.
+
+01:36:08.960 --> 01:36:14.080
+Jeśli nazwiesz je wszystkie i od, projekt straci granicę określające, jak każdy producent powinien się łączyć.
+
+01:36:14.320 --> 01:36:15.460
+Zapisz rodzaje źródeł.
+
+01:36:15.600 --> 01:36:16.560
+Utrzymuj prostotę.
+
+01:36:16.740 --> 01:36:20.920
+Następnie zapytaj, kto uwierzytelnia każdego producenta i kto może go zatrzymać podczas incydentu.
+
+01:36:21.100 --> 01:36:21.780
+Nie teoretycznie.
+
+01:36:22.140 --> 01:36:27.180
+Zapytaj, kto wykonuje to działanie we wtorek rano, gdy produkcja trwa, a bramka brzegowa wygląda na zainfekowaną.
+
+01:36:27.380 --> 01:36:31.580
+Jeśli odpowiedź brzmi, zmieniamy współdzielony ciąg połączeniowy, nie odizolowałeś źródła.
+
+01:36:31.800 --> 01:36:34.800
+Zaplanowałeś szerszą awarię, nadając jej etykietę bezpieczeństwa.
+
+01:36:34.800 --> 01:36:40.780
+Jeśli jedna bramka musi stracić dostęp bez wpływu na dziewięć innych, zakres uwierzytelnienia musi odpowiadać tej potrzebie operacyjnej.
+
+01:36:40.900 --> 01:36:44.300
+To pytanie często ujawnia lukę między odpowiedzialnością it a ot.
+
+01:36:44.500 --> 01:36:49.140
+Zespół ot może dokładnie wiedzieć, gdzie znajduje się bramka, co odczytuje i kto ma dostęp do szafy sterowniczej.
+
+01:36:49.380 --> 01:36:55.420
+Zespół chmurowy może wiedzieć, która usługa przyjmuje jej komunikaty, ale nie czy poświadczenie należy do jednej bramki, jednej lokalizacji czy całej floty.
+
+01:36:55.600 --> 01:36:58.800
+Oba spojrzenia są niepełne, dopóki nie spotkają się podczas przeglądu architektury.
+
+01:36:59.020 --> 01:37:01.620
+Następnie zapytaj, czy chmura musi komunikować się zwrotnie.
+
+01:37:01.620 --> 01:37:06.740
+To nie znaczy, czy może. Prawie wszystko może wysłać coś gdzieś, jeśli otoczy się to wystarczającą ilością kodu.
+
+01:37:06.980 --> 01:37:14.860
+Zapytaj, czy rozwiązanie wymaga trwałego stanu konfiguracji, żądania diagnostyki, statusu wdrożenia oprogramowania lub kontrolowanej odpowiedzi z brzegu sieci po ponownym połączeniu po awarii.
+
+01:37:15.020 --> 01:37:20.200
+Jeśli odpowiedź brzmi tak, potrzebujesz zarządzanej ścieżki komunikacji z jasnym zachowaniem dla podłączonego i odłączonego sprzętu.
+
+01:37:20.360 --> 01:37:25.800
+Polecenie, które działa tylko wtedy, gdy bramka akurat jest online, rozwiązuje znacznie mniejszy problem niż większość zespołów oczekuje.
+
+01:37:25.800 --> 01:37:30.560
+Pożądana konfiguracja, która czeka na urządzenie i rejestruje zgłoszony wynik, rozwiązuje inny problem.
+
+01:37:30.840 --> 01:37:32.260
+Bądź precyzyjny co do działania.
+
+01:37:32.500 --> 01:37:34.720
+Wysyłanie poleceń do maszyny nie jest wymaganiem.
+
+01:37:34.880 --> 01:37:36.440
+To zazwyczaj sygnał ostrzegawczy.
+
+01:37:36.660 --> 01:37:41.800
+Zdefiniuj, czy chmura żąda raportu, zmienia regułę zbierania danych, czy prosi proces brzegowy o wykonanie lokalnej diagnostyki.
+
+01:37:42.560 --> 01:37:48.320
+Im bardziej żądanie zbliża się do zachowania maszyny, tym bardziej lokalna władza, logika bezpieczeństwa i ścieżka zatwierdzania muszą pozostać widoczne.
+
+01:37:48.320 --> 01:37:50.400
+Następnie przyjrzyj się odbiorcom strumienia.
+
+01:37:50.640 --> 01:37:52.480
+Ile systemów potrzebuje tych samych zdarzeń?
+
+01:37:52.660 --> 01:38:00.000
+Proces OEE może potrzebować ich niemal natychmiast, podczas gdy zadanie analityczne odczytuje je później, a zespół jakości przetwarza zakres czasu po zmianie reguły.
+
+01:38:00.180 --> 01:38:04.660
+Ci czytelnicy nie powinni dzielić tego samego kursora, cyklu wydawniczego ani planu odzyskiwania.
+
+01:38:04.920 --> 01:38:06.740
+Zastanów się, czy odtwarzanie ma znaczenie.
+
+01:38:06.940 --> 01:38:09.580
+Odtwarzanie nie oznacza przechowywania wszystkiego w nieskończoność.
+
+01:38:09.580 --> 01:38:17.860
+Oznacza, że odbiorca może ponownie przejrzeć zachowane zdarzenia po awarii, zmianie kodu lub korekcie danych, a następnie odtworzyć swój widok bez żądania ponownego przesyłania przeszłości z hali produkcyjnej.
+
+01:38:18.020 --> 01:38:24.520
+Jeśli to jest ważne, strumień wymaga retencji, partycji, śledzenia postępów odbiorcy oraz odbiorców, którzy bezpiecznie obsługują powtarzające się zdarzenia.
+
+01:38:24.760 --> 01:38:26.860
+Sam pulpit nawigacyjny nie odpowie na to pytanie.
+
+01:38:27.160 --> 01:38:30.200
+Dowodzi jedynie, że jedna ścieżka odczytu aktualnie generuje obraz.
+
+01:38:30.360 --> 01:38:34.080
+Na koniec zapytaj, gdzie znajduje się trwały zapis po zakończeniu okresu retencji strumienia.
+
+01:38:34.080 --> 01:38:37.220
+Strumień daje odbiorcom czas na przetwarzanie i odzyskiwanie danych.
+
+01:38:37.440 --> 01:38:43.840
+Nie staje się automatycznie Twoim rejestrem produkcyjnym historykiem danych ani miejscem, w którym inżynierowie badają problemy z jakością miesiące później.
+
+01:38:44.120 --> 01:38:49.240
+Zdecyduj, jakie dane trafiają do trwałej pamięci wraz z czasem źródłowym, kontekstem, schematem i informacją o właścicielu.
+
+01:38:49.420 --> 01:38:52.460
+Zdecyduj, co pozostaje jedynie krótkotrwałym sygnałem operacyjnym.
+
+01:38:52.660 --> 01:38:57.700
+Jeśli nikt nie potrafi wskazać systemu zapisu dla tych danych, potok zdarzeń pozostaje tymczasowym buforem z lepszą nazwą.
+
+01:38:57.700 --> 01:38:59.520
+Używaj tych pytań w tej kolejności.
+
+01:38:59.520 --> 01:39:04.300
+Kto wytwarza dane? Kto ufa temu wytwórcy? Czy chmura potrzebuje zarządzanej ścieżki zwrotnej?
+
+01:39:04.460 --> 01:39:09.160
+Kto odczytuje strumień? Czy potrzebują opcji odtwarzania? I gdzie powinno znajdować się trwałe archiwum?
+
+01:39:09.320 --> 01:39:13.240
+Ten przegląd ujawnia tryby awarii, które ciągle pojawiają się w programach zakładowych.
+
+01:39:13.480 --> 01:39:15.160
+Błędy, które wciąż powracają.
+
+01:39:15.360 --> 01:39:20.080
+Te same pomyłki stale się powtarzają, ponieważ zespoły zaczynają od słowa zdarzenie i na tym poprzestają.
+
+01:39:20.080 --> 01:39:29.940
+Odczyt temperatury, próbka wibracji, sygnał zatrzymania linii i dziennik aplikacji mogą docierać jako zdarzenia, ale ten wspólny format nie oznacza, że wymagają tego samego modelu połączeń czy kontroli operacyjnych.
+
+01:39:30.140 --> 01:39:34.140
+Wybór centrów zdarzeń tylko dlatego, że cała telemetria wygląda jak zdarzenia to pierwszy błąd.
+
+01:39:34.280 --> 01:39:36.260
+Widzi się ładunek, ale ignoruje wytwórcę.
+
+01:39:36.480 --> 01:39:45.980
+Jeśli źródłem jest bramka polowa, która wymaga własnej autoryzacji, konfiguracji, ścieżki wymiany i procesu reagowania na incydenty, to sam punkt końcowy o dużej przepustowości pozostawia najtrudniejszą część poza projektem.
+
+01:39:45.980 --> 01:39:53.820
+To nie oznacza, że centra zdarzeń są złym wyborem. Oznacza to, że zespół musi udowodnić, gdzie leży zaufanie do urządzenia, zanim potraktuje bramkę jak kolejnego wytwórcę.
+
+01:39:54.000 --> 01:40:05.760
+Odwrotny błąd wynika z nazywania każdego zasobu połączonego z platformą Azjur mianem IOT, usługa integracji z chmurą publikująca status przetwarzania, platforma brzegowa emitująca logi witryny i zarządzana bramka przy maszynie mogą przetwarzać dane produkcyjne.
+
+01:40:05.960 --> 01:40:12.220
+Mimo to, nie potrzebują one cyfrowych bliźniaków, metod chmura urządzenia ani rejestru tożsamości opartego na cyklu życia urządzenia w terenie.
+
+01:40:12.220 --> 01:40:21.500
+Słowa mogą ukryć błędne granice. Gdy ktoś nazwie źródło IOT, IOT Hub może stać się domyślną odpowiedzią, zanim ktokolwiek zapyta, czy chmura w ogóle musi zarządzać tym źródłem.
+
+01:40:21.700 --> 01:40:26.040
+Usługa backendowa z zarządzaną tożsamością nie staje się urządzeniem tylko dlatego, że obsługuje zlecenie pracy.
+
+01:40:26.280 --> 01:40:30.560
+Zaufana platforma brzegowa nie potrzebuje oddzielnego rekordu urządzenia w chmurze dla każdego uruchomionego procesu wewnętrznego.
+
+01:40:30.780 --> 01:40:33.660
+Nazwij źródło poprawnie, a następnie dopasuj do niego odpowiedni wzorzec połączenia.
+
+01:40:33.660 --> 01:40:36.900
+Kolejny błąd pojawia się niżej, na poziomie listy tagów sterownika PLC.
+
+01:40:37.100 --> 01:40:42.240
+Ktoś eksportuje dostępną przestrzeń adresową, kieruje na nią konektor i traktuje każdą wartość jako dane w chmurze.
+
+01:40:42.440 --> 01:40:48.000
+Tworzy to strumień bez kontraktu, jasnego znaczenia i porozumienia co do tego, co wartość reprezentuje poza siecią maszyn.
+
+01:40:48.160 --> 01:40:52.180
+Nazwa tagu może wydawać się oczywista dla inżyniera automatyka, który stworzył logikę przed laty.
+
+01:40:52.360 --> 01:40:56.960
+Często jednak nie oznacza ona nic dla inżyniera danych, zespołu jakości czy osoby próbującej porównać dwa zakłady.
+
+01:40:56.960 --> 01:41:03.380
+Co gorsza, wartości tagów mogą zmienić znaczenie po aktualizacji PLC, podczas gdy potok chmurowy nadal przyjmuje je bez żadnych zastrzeżeń.
+
+01:41:03.540 --> 01:41:06.000
+Dane nadal płyną, lecz ich znaczenie zostaje utracone.
+
+01:41:06.160 --> 01:41:10.420
+Kontrakt danych brzegowych rozwiązuje ten problem, określając, co opuszcza granice urządzenia i dlaczego.
+
+01:41:10.700 --> 01:41:17.580
+Definiuje stabilne odniesienie do zasobu, czytelny dla człowieka pomiar, jednostkę, źródło, czas, status jakości i regułę zdarzenia, która wywołała publikację.
+
+01:41:17.760 --> 01:41:22.340
+Oddziela on również wewnętrzne mechanizmy maszyn od faktów operacyjnych, które inny system może bezpiecznie przetworzyć.
+
+01:41:22.340 --> 01:41:25.260
+Nie potrzebujesz ogromnego standardu korporacyjnego, zanim zaczniesz.
+
+01:41:25.420 --> 01:41:31.120
+Potrzebujesz wystarczającej dyscypliny, aby liczba produkcji oznaczała to samo jutro i aby odbiorca danych mógł prześledzić ją do zatwierdzonego źródła.
+
+01:41:31.280 --> 01:41:33.760
+Następnie pojawia się problem bliźniaka urządzenia Device Twin.
+
+01:41:34.000 --> 01:41:39.140
+Zespoły widzą dokument JSON przechowujący pożądane i zgłoszone właściwości i zaczynają nazywać go cyfrowym bliźniakiem.
+
+01:41:39.280 --> 01:41:40.260
+To nie jest to samo.
+
+01:41:40.520 --> 01:41:43.820
+Bliźniak urządzenia rejestruje zarządzany stan relacji jednego urządzenia.
+
+01:41:44.080 --> 01:41:47.140
+Może on poinformować, że bramka zgłasza wersję kolektora 4.2.
+
+01:41:47.140 --> 01:41:54.540
+Zastosowała rewizję mapowania 18 i obecnie zgłasza pogorszone połączenie z jednym lokalnym źródłem, co jest użytecznym stanem dla obsługi floty urządzeń.
+
+01:41:54.700 --> 01:41:58.360
+Jednak cyfrowy bliźniak fabryki wymaga relacji wykraczających poza jedno urządzenie.
+
+01:41:58.620 --> 01:42:05.080
+Musi łączyć wyposażenie, linie, materiały, zlecenia pracy, etapy procesów, reguły jakości oraz hierarchię fizyczną lub logiczną.
+
+01:42:05.080 --> 01:42:12.360
+Graf idzie dalej, czyniąc te powiązania zapytalnymi, dzięki czemu możesz sprawdzić, które zasoby, zlecenia i rekordy jakości odnoszą się do danego warunku.
+
+01:42:12.620 --> 01:42:15.720
+Dodawanie kolejnych pól do bliźniaka urządzenia nie tworzy takiego modelu.
+
+01:42:15.720 --> 01:42:20.140
+Tworzy to po prostu większego bliźniaka urządzenia, co jest typowo azurowym sposobem na odkładanie modelowania danych w czasie.
+
+01:42:20.340 --> 01:42:23.200
+Ostatnim błędem jest zbyt wczesne ufanie pulpitom nawigacyjnym.
+
+01:42:23.420 --> 01:42:31.100
+Widok w Power BI może pokazywać stany linii na żywo, trendy przepustowości i alarmy, co wygląda przekonująco, dopóki ktoś nie zapyta, czy spóźnione zdarzenie zmieniło obliczenia,
+
+01:42:31.100 --> 01:42:37.020
+czy ponowne przesłanie danych z bramki spowodowało podwójne zliczenie produkcji lub dlaczego dwa ekrany różnią się w ocenie tej samej zmiany.
+
+01:42:37.160 --> 01:42:40.980
+Pulpit nawigacyjny dowodzi jedynie tego, że zapytanie zwróciło dane, nic więcej.
+
+01:42:40.980 --> 01:42:46.200
+Architektura operacyjna ujawnia się w trakcie awarii, wymiany, odtwarzania, zmiany schematu i audytu.
+
+01:42:46.320 --> 01:42:48.200
+Czy potrafisz prześledzić liczbę aż do jej źródła?
+
+01:42:48.320 --> 01:42:50.740
+Czy potrafisz wyjaśnić, co się dzieje, gdy lokalizacja wznawia połączenie?
+
+01:42:50.900 --> 01:42:54.000
+Czy potrafisz zidentyfikować, która wersja reguły danych wygenerowała konkretny fakt biznesowy?
+
+01:42:54.000 --> 01:42:56.200
+Te odpowiedzi są ważniejsze niż zielony wykres.
+
+01:42:56.400 --> 01:42:58.000
+Dlatego pamiętaj o jednej zasadzie operacyjnej.
+
+01:42:58.700 --> 01:43:07.080
+I od hub jest tam, gdzie producenta należy obsługiwać jako zarządzane urządzenie, a event hubs tam, gdzie dane trzeba traktować jako współdzielony, wielkoskalowy strumień.
+
+01:43:10.980 --> 01:43:16.640
+I od hub odpowiada za zarządzaną relację z urządzeniem lub bramą.
+
+01:43:16.860 --> 01:43:26.480
+Oznacza to zaufanie przy łączeniu, obsługę cyklu życia podczas wymiany i wycofywania, konfigurację, którą urządzenie może uzgodnić oraz dwukierunkową ścieżkę, gdy chmura musi wysłać żądanie do tego punktu końcowego.
+
+01:43:26.700 --> 01:43:30.400
+Event hubs przejmuje strumień, gdy producent przekroczy granicę zaufania.
+
+01:43:30.620 --> 01:43:35.540
+Odbiera ciągły przepływ zdarzeń i pozwala niezależnym odbiorcom przetwarzać go na własnych warunkach.
+
+01:43:35.540 --> 01:43:43.200
+Jeden zespół może tworzyć widok operacyjny, podczas gdy inny gromadzi dane do późniejszej pracy, bez konieczności zarządzania połączeniem bramy czy jej konfiguracją.
+
+01:43:43.380 --> 01:43:47.740
+To odrębne obowiązki, nawet jeśli znajdują się obok siebie na tym samym diagramie Azure.
+
+01:43:47.940 --> 01:43:50.600
+Pomyśl o projekcie w kategoriach dwóch pytań o własność.
+
+01:43:50.780 --> 01:43:55.400
+Kto jest właścicielem urządzenia generującego dane, a kto właścicielem wykorzystania tych danych po ich dotarciu?
+
+01:43:55.640 --> 01:44:03.220
+Gdy brama wymaga rejestracji, wersji oprogramowania, rewizji konfiguracji i sposobu odbierania zatwierdzonych żądań i od hub zapewnia tej relacji określone miejsce.
+
+01:44:03.220 --> 01:44:07.320
+Gdy brama wyśle nadzorowaną telemetrię do szerszej platformy, pytanie się zmienia.
+
+01:44:07.520 --> 01:44:14.620
+Teraz potrzebujesz odbiorców, którzy mogą czytać dane niezależnie, odzyskać sprawność po awarii i przetwarzać strumień bez czynienia operacji na urządzeniach współdzieloną zależnością.
+
+01:44:14.780 --> 01:44:16.620
+To zadanie, którym zajmuje się event hubs.
+
+01:44:16.820 --> 01:44:19.440
+Usługi te łączą się, gdy obie potrzeby występują jednocześnie.
+
+01:44:19.680 --> 01:44:25.280
+Zarządzana brama łączy się z i od hub, ponieważ jej tożsamość, status i konfiguracja mają znaczenie dla osób obsługujących zakład.
+
+01:44:25.280 --> 01:44:34.620
+Jej telemetria może następnie płynąć do event hubs, ponieważ OEE, monitorowanie stanu, analiza energii i trwałe przechowywanie wymagają osobnych sposobów korzystania z tych samych faktów operacyjnych.
+
+01:44:34.820 --> 01:44:37.520
+Nie musisz wybierać jednej strony i zaprzeczać istnieniu drugiej.
+
+01:44:37.720 --> 01:44:40.320
+Ten podział zapobiega również rozmywaniu się odpowiedzialności.
+
+01:44:40.600 --> 01:44:46.020
+Zespół odpowiedzialny za łączność brzegową może zarządzać bramą, nie stając się wsparciem technicznym dla każdego odbiorcy danych.
+
+01:44:46.260 --> 01:44:51.340
+Zespół platformy danych może skalować i nadzorować strumień bez uzyskiwania uprawnień do zmiany ustawień urządzenia.
+
+01:44:51.340 --> 01:44:56.020
+Działy IT i OT mogą łączyć swoje systemy bez udawania, że przejmują nawzajem swoje obowiązki.
+
+01:44:56.160 --> 01:44:58.220
+Ta separacja ma znaczenie, gdy coś zawiedzie.
+
+01:44:58.420 --> 01:45:00.740
+Jeśli odbiorca danych nie nadąża, zespół do spraw.
+
+01:45:00.980 --> 01:45:03.520
+Strumieni może go naprawić bez zmiany konfiguracji bramy.
+
+01:45:03.740 --> 01:45:06.880
+Jeśli brama wymaga izolacji lub zmiany konfiguracji, zespół do spraw.
+
+01:45:07.080 --> 01:45:09.980
+Urządzeń może działać, nie zakłócając pracy innych analityk.
+
+01:45:10.180 --> 01:45:14.720
+Wyraźna granica zmienia awarię w opanowane problemy, zamiast wymagać napraw w całym zakładzie.
+
+01:45:14.920 --> 01:45:17.760
+Jednak usługi Azure nie uratują słabych fundamentów.
+
+01:45:17.760 --> 01:45:21.940
+Model danych decyduje, czy zdarzenie nadal coś oznacza po opuszczeniu sieci maszynowej.
+
+01:45:22.160 --> 01:45:26.560
+Zasady brzegowe decydują, które sygnały wychodzą, kiedy i jaki kontekst im towarzyszy.
+
+01:45:26.800 --> 01:45:32.080
+Granice bezpieczeństwa odokreślają, o co może pytać chmura, a co musi pozostać pod kontrolą lokalnej maszyny.
+
+01:45:32.240 --> 01:45:34.580
+Te decyzje mają większą wagę niż nazwy usług.
+
+01:45:34.820 --> 01:45:37.920
+Możesz podłączyć urządzenie idealnie, a mimo to wysyłać bezużyteczne dane.
+
+01:45:38.180 --> 01:45:41.580
+Możesz zbudować wydajny strumień, a mimo to generować liczby, którym nikt nie ufa.
+
+01:45:41.580 --> 01:45:47.020
+Możesz dodać ścieżkę powrotną do brzegu i nadal stwarzać ryzyko, jeśli nikt nie określi lokalnych kontroli zachowania maszyn.
+
+01:45:47.180 --> 01:45:51.260
+Architektura, która rzeczywiście się skaluje, zaczyna się, zanim pierwsze zdarzenie dotrze do Azure.
+
+01:45:51.480 --> 01:45:55.040
+Użyj i odhub, gdy musisz obsługiwać producenta jako urządzenie zarządzane.
+
+01:45:55.200 --> 01:45:58.660
+Użyj event hubs, gdy musisz operować danymi jako współdzielonym strumieniem.
+
+01:45:58.860 --> 01:46:05.560
+Połącz je, gdy zarządzane urządzenie zasila też szersze potrzeby analityczne, zachowując przy tym kontrakt danych i granice bezpieczeństwa.
+
+01:46:05.560 --> 01:46:08.680
+Następnie musimy zająć się warstwą powyżej strumienia.
+
+01:46:08.920 --> 01:46:17.840
+Jak te zdarzenia operacyjne stają się modelem OEE i danych produkcyjnych, z którego ludzie korzystają bez kłótni o znaczenie liczb, wniosek, wybierz zadanie, a potem usługę.
+
+01:46:18.040 --> 01:46:22.900
+Zarządzanie urządzeniami i przetwarzanie strumieni to odrębne zadania, nawet gdy ta sama telemetria przechodzi przez oba.
+
+01:46:22.900 --> 01:46:29.660
+Jeśli budujesz integrację od IIT oraz pracujesz nad tymi granicami we własnym zakładzie, połączmy się na LinkedIn i wymieńmy spostrzeżeniami.
+
+01:46:29.660 --> 01:46:37.000
+Obejrzyj kolejny odcinek, w którym przekształcam telemetrię w model OEE i danych produkcyjnych, bo dotarcie zdarzenia do Azure to dopiero początek.

@@ -1,0 +1,134 @@
+{
+ "en": {
+  "html": "<h2>Why Data Lineage Matters in Microsoft Fabric</h2>\n<p>If you have ever wondered why numbers suddenly vanish from a report, or who exactly changed the source file behind your monthly dashboard, you are not alone. In many teams, the path data takes through the platform is a blind spot, and that makes troubleshooting, compliance and trust harder than they need to be.</p>\n<p>This article follows data through Microsoft Fabric from ingestion through transformation to analysis. It shows how lineage, permissions, audit logs and the catalog work together so you stay in control and can see every step your data takes and exactly who can access it.</p>\n\n<h2>The Hidden Path Your Data Actually Takes</h2>\n<p>Most people imagine data travelling down a straight road: it leaves the source, passes through a few hands and lands neatly in a report. In reality, it is closer to finding your way through an old building that has been renovated a dozen times. There are corridors that suddenly end at locked doors, side routes you never knew existed, and shortcuts that bypass important rooms entirely.</p>\n<p>The Lakehouse model in Microsoft Fabric feels like a single, unified home for your data, and in many respects it is. Under the hood, though, it is a collection of specialised services working together: a storage layer, an analytics layer, orchestration tools and processing engines. They constantly pass data back and forth. Without tools that record these interactions, you have a maze without a map. You may know how records entered the system and which report they ended up in, but the middle remains a black box.</p>\n<p>That black box becomes a problem during troubleshooting. Imagine a figure in last month's sales report is wrong. The report logic looks fine, and the dataset behind it seems fine too. Somewhere upstream, however, a transformation changed the values and nobody documented it. That invisible step is the needle in the haystack, and the longer a platform is in use, the more of these accumulate.</p>\n\n<h2>Automatic Data Lineage: A Trail Through the Maze</h2>\n<p>Fabric's approach to data lineage works like a trail of breadcrumbs through the labyrinth. Take a simple example: data enters the system through Data Factory. Once the pipeline runs, lineage capture begins without any configuration on your part. Fabric records not only the target table in the Lakehouse but also every source dataset, every transformation step and every table or view created from it. It does not matter whether those downstream objects live in the same workspace or flow into another Fabric service; the connections are captured automatically in the background.</p>\n<p>In practice, when you open the lineage view for a dataset, you see not only where it flows but everything that feeds it, all the way back to the point of ingestion. It is like tracking a parcel and seeing its route from the supplier's warehouse through every distribution centre, truck and sorting facility, rather than just a delivery notification with start and destination.</p>\n\n<h3>Why Automatic Beats Manual Documentation</h3>\n<p>There is a big difference between choosing to document lineage and having the system do it for you. Manual documentation is only as current as its last update, and only if someone remembered to make one. In Fabric, lineage is a side effect of using the platform. The metadata is generated as you create, move and transform data, so it stays current and accurate. This almost entirely removes the human factor, which is the only way to keep lineage maps trustworthy in a large, active environment.</p>\n<p>What Fabric stores is not just a static diagram. This automatically generated metadata is the foundation for further controls that do more than visualise data flow: they actively enforce governance. It provides the scaffolding to connect technical lineage with permissions, audit logs and compliance catalogs. Once that scaffolding is in place, lineage stops being merely an operational troubleshooting tool and becomes a strategic governance instrument. When you know the full path of a dataset, you can make sure control over it stays consistent along that path.</p>\n\n<h2>Permission Inheritance: One Permission, Everywhere It Counts</h2>\n<p>Picture granting someone permission to open a finished, curated report, only to discover they can now also see the raw, unfiltered data behind it. This happens more often than you might think, and the intent is harmless: you want the person to see the insights. But if permissions are not aligned at every stage, you have just opened access to things you never meant to share.</p>\n<p>In the Lakehouse, Microsoft Fabric tackles this with permission inheritance. Instead of treating ingestion, storage and analytics as isolated islands, it treats them like rooms in the same building. If someone has a key to one room and that room opens directly into the next, they do not need a separate key. The access decision follows naturally from the first.</p>\n\n<h3>Workspaces as the Control Point</h3>\n<p>The model uses your workspaces as the control point. Everything inside a workspace, whether a Lakehouse table, a semantic model in Power BI or a pipeline in Data Factory, draws on the same set of permissions unless you deliberately override them.</p>\n<p>In a more siloed environment, permissions are often assigned at each stage by different tools or even different teams. One team manages database roles, another handles storage ACLs, a third looks after report rights. Over time these separate lists drift apart. You lock something down in one place but forget to adjust another, or you remove a user from one system while cached credentials survive in another. This is how security drift creeps in, and what was once a consistent policy slowly becomes a patchwork.</p>\n\n<h3>A Concrete Example</h3>\n<p>Consider a Lakehouse table of sales transactions, secured so that only the finance team can see it. Now you create a Power BI dataset that pulls directly from that table and build a dashboard on top of it. In a traditional setup, you would have to manually ensure the dataset carries the same restrictions as the table. Miss something, and a user with only dashboard access could query the source table and see sensitive details.</p>\n<p>In Fabric, permissions carry over automatically when the Lakehouse and the Power BI workspace sit in the same structure. The finance-only table stays restricted to the finance team even when viewed through Power BI, and you do not need to change a single extra setting. Fabric already knows that the dataset's upstream source is a restricted table, so access to the dataset is not granted without checking the upstream rules first.</p>\n<p>The administrative effort drops sharply, and so does the risk of accidental access. Remove someone from the workspace and their access is withdrawn everywhere the workspace's assets appear. Compare that with a classic warehouse-plus-BI setup, where the same logical data flow may require a database role in SQL Server, a folder permission on a file share and a dataset permission in the reporting tool. Managing these in parallel means triple the work and triple the chance of missing a step. A change at the source is not just reflected but enforced everywhere downstream, which prevents data leaking when reports are shared more widely than planned.</p>\n\n<h2>Audit Logs: A Single Source of Truth</h2>\n<p>Unified permissions are great, but when something goes wrong you want to know exactly who changed what and when. Have you ever tried to find out who broke a dashboard and ended up in a reply-all thread that keeps growing without anyone answering the question? You bounce between the data team, the BI team and sometimes the storage admins, piecing together guesses. Meanwhile, the person who actually made the change probably wonders why the metrics look different today. This is where a technical problem turns into bureaucratic politics.</p>\n<p>Audit logs remove that noise. They act like a flight recorder for your entire Lakehouse environment: every significant action is captured, including who performed it, what was edited and when it happened. It is not just a plain access log. Fabric ties these entries directly to specific objects on the platform, so when a dataset's schema changes, you see the exact user account behind it, along with timestamp and method.</p>\n\n<h3>What Gets Recorded</h3>\n<ul>\n<li>Access events, such as when someone queried a table or opened a report</li>\n<li>The creation and deletion of datasets, pipelines and tables</li>\n<li>Structural changes, such as altering a column type, and procedural ones, such as editing a pipeline activity</li>\n<li>Publishing a new version of a Power BI report, which counts as an event linked to its lineage</li>\n</ul>\n<p>Time, user and object ID are stored in a consistent format, which makes the logs usable for compliance. Regulatory audits do not care about your internal tools; they care that you can prove who accessed sensitive data, with which permissions and what was done with it. If an HR dataset is classified as containing personal data, you can document not just the access list but every interaction with that dataset, down to report exports.</p>\n\n<h3>Combining Audit Logs with Lineage</h3>\n<p>The link to lineage makes the difference. With only a folder of log files, you would need to match IDs and timestamps by hand to assess impact. Because Fabric already maps the data flow, you can open a dataset's lineage, click a node and see exactly which actions were performed on it. A faulty metric can be traced back to the transformation job and to the person or process that ran it.</p>\n<p>Suppose a number in a quarterly report does not match the finance system. Instead of speculating, you go to the report's dataset, pull up the audit history and see that a transformation step was added in a notebook two weeks ago. The person who made the change is in the log. You can check whether it was intentional, test the result and fix the problem without guesswork. That removes the politics from post-incident review: you rely on one objective record rather than memory or conflicting accounts.</p>\n\n<h2>Microsoft Purview: The Enterprise-Wide Data Catalog</h2>\n<p>Knowing lineage within a workspace is useful, but it is like knowing the street plan of your own neighbourhood without seeing the city map. You can navigate locally, but when a delivery van gets lost two districts away, you have no idea why it is late. That is the gap between workspace-level insight and enterprise-wide visibility, and it is where Microsoft Purview comes in.</p>\n<p>Purview over Fabric acts as an index for everything the platform knows about the structure, movement and classification of your data. Instead of searching each workspace individually, you get a single catalog that brings together lineage, definitions and access rules in one place. It aggregates metadata from multiple Fabric environments and from external sources, so your view is not limited by team or project boundaries.</p>\n<p>Without a central catalog, a team's view of lineage ends at its own assets. The BI group may know exactly how its dashboards are built from its datasets, and the data engineering team may know how those datasets were sourced and transformed, but the full picture never exists in one system. Troubleshooting, compliance checks and data discovery slow down because fragments must be pieced together manually. In the Purview catalog, lineage from ingestion to analysis is mapped across every connected Fabric workspace. On a dataset's page you can see the ingestion pipeline in another workspace that feeds it, as well as the cleaned table two steps further upstream. This is not a separate diagram you maintain: it is read directly from Fabric's metadata.</p>\n\n<h3>Search, Classifications and Glossaries</h3>\n<p>One of the most tangible benefits is search. Purview indexes not just object names but also classifications and sensitivity labels. If your compliance officer wants to know where customer phone numbers are stored or processed, they can run a query in the catalog and get every hit across Lakehouse tables, Power BI datasets and Synapse artifacts. Purview stores both technical metadata and the business metadata you add, so a customer phone number can match both a column in a Lakehouse table and a field in a report's data model.</p>\n<p>Glossaries take this further. If you have defined common business terms, you can link them directly to datasets or columns in the catalog. A term like net revenue then is not just a label in a report; it is tied to the actual data source, the transformation logic and every report that uses it. Different teams stop debating definitions in chat threads and point to the same glossary entry, linked directly to the relevant data objects in Fabric.</p>\n<p>The integration with technical assets is broad. Purview understands Power BI datasets, including their tables and column structures, scans Lakehouse tables and the pipelines that feed them, and registers Synapse notebooks, SQL scripts and dataflow artifacts, tracking lineage relationships and classifications for each. Tracing the origin of a KPI in a Power BI report becomes as easy as checking what a transformation notebook does to several downstream tables. A governance policy written at organisational level can be verified against real data flows rather than assumptions or hand-built documentation.</p>\n\n<h2>Lineage Through Every Transformation</h2>\n<p>Every time data passes through a transformation, it is reshaped. Perhaps it is a simple column rename, perhaps a full aggregation. Either way, the original form changes. If the system does not capture that moment, you end up with a number you cannot prove. It looks valid in the report, but ask how it was calculated and you are digging through scripts, emails and memory.</p>\n<p>In Fabric, whether you work with SQL scripts, Spark notebooks or dataflows, every step that alters data keeps its link to the original source. The Lakehouse stores not only the output table but also which datasets or tables went into it and how they relate. These links become part of the lineage graph, so you can move between before and after without guessing or relying on separate documentation.</p>\n<p>The risk without transformation-level lineage is clear: you start trusting aggregates or calculated fields that may be outdated, incomplete or based on faulty joins. The final query tells you nothing about filters or derived columns created three models earlier. That is how well-meaning teams deliver KPIs that contradict each other, each consistent in its own context but not built on the same underlying data path.</p>\n\n<h3>A Simple Scenario</h3>\n<p>You have a transaction table logging individual sales with date, product, region and amount. Management asks for weekly sales per region. In a notebook, you group by week and sum the amounts, producing an aggregated table. In most systems, the connection back to the base table is not tracked beyond the notebook script. In Fabric, the weekly sales table still appears in the lineage graph with a live connection to the source transaction table. Click that node and you see where it comes from, which transformation objects touched it and where it is used downstream in reports. That connection does not disappear after the job completes; it remains part of the metadata until you delete the asset.</p>\n<p>Each transformation appears as a node, whether a dataflow, a notebook or a SQL script, with incoming edges for the source datasets and outgoing edges for the tables, views or datasets it creates. When several outputs come from the same transformation, this is immediately visible. A cleaning script might produce one prepared table for analytics and a separate feed for machine learning; the lineage view shows both paths branching at the same point, so changes to the transformation are visible for both outputs.</p>\n<p>This works regardless of tool. A dataflow transforming a CSV file offers the same upstream and downstream tracking as a Spark notebook joining two Lakehouse tables, because Fabric treats these tools as equals and passes metadata along just as it passes the data itself. Quality assurance teams can review a complete calculation path, not just the last step. Compliance officers can demonstrate that a sensitive field was removed at a specific transformation stage and never reintroduced. Analysts can check whether two KPIs rest on a shared base table before deciding whether they are truly comparable. In a BI environment, trust is fragile, and being able to see and verify every step that shaped an output is what protects it.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use Fabric's automatic lineage capture instead of manual documentation; it stays current because it is generated as a side effect of working on the platform.</li>\n<li>Open the lineage view of a dataset to trace a faulty number upstream to the transformation that changed it.</li>\n<li>Use workspaces as the control point for access, so Lakehouse tables, Power BI semantic models and Data Factory pipelines follow one permission set unless you deliberately override it.</li>\n<li>Rely on permission inheritance to avoid security drift and to keep restricted source tables restricted when viewed through downstream reports.</li>\n<li>Use audit logs to establish who changed what and when, instead of reconstructing events from email threads.</li>\n<li>Link audit entries to lineage nodes to connect human actions with data flows.</li>\n<li>Use the Purview catalog for enterprise-wide search by classification and sensitivity label, and link business glossary terms to the underlying data objects.</li>\n<li>Check transformation-level lineage before comparing KPIs, to confirm they share a common base table.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Microsoft Fabric turns the hidden path of your data into something you can see, verify and govern. Automatic lineage provides the map, permission inheritance keeps access consistent along that map, audit logs record who did what, and Purview extends the view across the whole organisation. Together they replace guesswork with a single, verifiable picture of how data flows from ingestion to analysis, and who can reach it at every step.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Governing Data Flows in Microsoft Fabric",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Automatic lineage",
+     "text": "Fabric records sources, transformations and downstream objects automatically, without any configuration, from ingestion onward."
+    },
+    {
+     "kopf": "Permission inheritance",
+     "text": "Workspaces act as the control point, so restricted source tables stay restricted downstream."
+    },
+    {
+     "kopf": "Audit logs",
+     "text": "Every significant action is recorded with user, object and time, linked to lineage."
+    },
+    {
+     "kopf": "Purview catalog",
+     "text": "One searchable catalog aggregates lineage, classifications and glossaries across workspaces."
+    },
+    {
+     "kopf": "Transformation tracking",
+     "text": "Notebooks, SQL scripts and dataflows keep their links to the original source."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is data lineage in Microsoft Fabric and how is it captured?",
+    "a": "Data lineage in Microsoft Fabric shows the full path data takes, from ingestion through every transformation to the final report. It is captured automatically as a side effect of using the platform, so no manual documentation is needed and it stays current."
+   },
+   {
+    "q": "How does permission inheritance work in Microsoft Fabric?",
+    "a": "Fabric uses workspaces as the control point. Everything inside a workspace, such as Lakehouse tables, Power BI semantic models and pipelines, shares the same permissions unless overridden. A restricted source table stays restricted downstream, and removing a user from the workspace withdraws access everywhere."
+   },
+   {
+    "q": "What do Fabric audit logs record and how do they help with troubleshooting?",
+    "a": "Audit logs record who did what and when: access events, creation and deletion of datasets and pipelines, structural changes and report publishing. Linked to lineage, they let you trace a faulty metric to the exact transformation step and user responsible."
+   },
+   {
+    "q": "What role does Microsoft Purview play in Microsoft Fabric?",
+    "a": "Purview acts as an enterprise-wide data catalog. It aggregates lineage, classifications, sensitivity labels and glossary terms across all connected Fabric workspaces and external sources, enabling cross-team search, compliance checks and end-to-end tracing of data from ingestion to analysis."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Siloed Permissions vs. Fabric Permission Inheritance",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Siloed Environment",
+     "punkte": [
+      "Permissions assigned separately at each stage by different tools or teams",
+      "Database roles, storage ACLs and report rights drift apart over time",
+      "Cached credentials can survive after a user is removed elsewhere",
+      "Dataset must manually carry the same restrictions as the source table"
+     ]
+    },
+    "rechts": {
+     "titel": "Microsoft Fabric",
+     "punkte": [
+      "Workspaces act as the single control point for permissions",
+      "Lakehouse tables, Power BI models and pipelines share one permission set",
+      "Finance-only table stays restricted when viewed through Power BI",
+      "Removing someone from the workspace withdraws access everywhere"
+     ]
+    }
+   },
+   {
+    "titel": "What Fabric Audit Logs Record",
+    "typ": "checkliste",
+    "punkte": [
+     "Access events, such as querying a table or opening a report",
+     "Creation and deletion of datasets, pipelines and tables",
+     "Structural changes, such as altering a column type",
+     "Procedural changes, such as editing a pipeline activity",
+     "Publishing a new Power BI report version, linked to its lineage",
+     "Time, user and object ID in a consistent, compliance-ready format"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How does Microsoft Fabric capture data lineage after a Data Factory pipeline runs?",
+    "opts": [
+     "Automatically in the background, without any configuration by the user",
+     "Only after an administrator manually documents each transformation step",
+     "Through a scheduled nightly scan configured in Purview",
+     "Only for objects located within the same workspace"
+    ],
+    "a": 0,
+    "why": "Lineage is a side effect of using the platform; metadata is generated as data is created, moved and transformed, requiring no configuration."
+   },
+   {
+    "q": "Why do permissions on a finance-only Lakehouse table carry over to a Power BI dataset built on it?",
+    "opts": [
+     "Each dashboard viewer must be manually added to the table's access list",
+     "Fabric knows the upstream source is restricted and checks those rules before granting access",
+     "Power BI copies the table's data into an unrestricted separate storage area",
+     "Permissions are assigned separately by each team and later synchronised nightly"
+    ],
+    "a": 1,
+    "why": "With permission inheritance, Fabric checks upstream rules first, so the restricted table stays restricted even when viewed through Power BI."
+   },
+   {
+    "q": "What makes Fabric's audit logs especially useful for finding the cause of a faulty metric?",
+    "opts": [
+     "They only store failed login attempts across all workspaces",
+     "They are kept in separate files for each team and tool",
+     "They automatically undo any change that alters a report's numbers",
+     "They are tied to specific objects, so lineage nodes show who changed what, when"
+    ],
+    "a": 3,
+    "why": "Because logs are linked to objects and lineage, you can click a node, see actions performed on it and identify the responsible user."
+   },
+   {
+    "q": "What gap does Microsoft Purview fill compared with workspace-level lineage in Fabric?",
+    "opts": [
+     "It replaces workspaces as the control point for permission inheritance",
+     "It provides enterprise-wide visibility by cataloguing lineage, classifications and glossaries across workspaces",
+     "It encrypts Lakehouse tables that contain personal data",
+     "It generates lineage diagrams that teams must maintain manually"
+    ],
+    "a": 1,
+    "why": "Purview aggregates metadata from multiple Fabric environments into one catalog, so lineage is no longer limited by team or project boundaries."
+   }
+  ],
+  "h": "f5e2204cd001fadc"
+ }
+}

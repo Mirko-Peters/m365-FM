@@ -1,0 +1,1723 @@
+WEBVTT
+
+00:00:00.020 --> 00:00:02.120
+Ya sabes cómo funciona tu propia cuenta de trabajo.
+
+00:00:02.660 --> 00:00:04.660
+Inicias sesión con una contraseña o quizás con Windows Hello,
+
+00:00:04.860 --> 00:00:07.420
+aprobas una solicitud de MFA y si olvidas tu contraseña la restableces.
+
+00:00:07.640 --> 00:00:10.160
+Pero el software también necesita acceso y nadie está sentado frente a un teclado
+
+00:00:10.160 --> 00:00:11.740
+para aprobar una solicitud de una aplicación en ejecución.
+
+00:00:12.040 --> 00:00:14.940
+Así que una aplicación lógica podría necesitar leer un buzón a las 2 de la mañana
+
+00:00:14.940 --> 00:00:17.000
+o una aplicación podría necesitar acceder a una base de datos,
+
+00:00:17.100 --> 00:00:18.880
+un trabajo de respaldo, poder de respaldo, poder de respaldo,
+
+00:00:19.000 --> 00:00:19.500
+podría necesitar todo.
+
+00:00:19.680 --> 00:00:20.620
+No sé quién está iniciando sesión.
+
+00:00:20.900 --> 00:00:23.380
+Y eso nos lleva a las identidades de carga de trabajo de Microsoft Entra.
+
+00:00:23.900 --> 00:00:26.920
+Al final de este episodio tendrás un mapa claro de las identidades de usuario,
+
+00:00:26.920 --> 00:00:29.140
+identidades de carga de trabajo, registros de aplicaciones,
+
+00:00:29.140 --> 00:00:31.820
+principios de servicio e identidades administradas.
+
+00:00:32.680 --> 00:00:35.400
+Esto es importante porque las aplicaciones antiguas suelen ocultar contraseñas
+
+00:00:35.400 --> 00:00:36.720
+en el código Archivos de Configuración.
+
+00:00:37.240 --> 00:00:39.780
+Algunas tienen acceso amplio, otras no tienen un propietario claro
+
+00:00:39.780 --> 00:00:41.740
+y la opción más segura suele significar que el desarrollador
+
+00:00:41.740 --> 00:00:43.120
+nunca maneje la contraseña en primer lugar.
+
+00:00:43.820 --> 00:00:45.760
+Comencemos con la identidad que ya usas todos los días
+
+00:00:45.760 --> 00:00:47.760
+y luego compárala con la que utiliza el software.
+
+00:00:48.640 --> 00:00:50.260
+Identidades de usuario e identidad de carga de trabajo.
+
+00:00:50.840 --> 00:00:52.700
+Las personas y el software necesitan acceso,
+
+00:00:52.860 --> 00:00:54.520
+pero prueban quiénes son de maneras muy diferentes.
+
+00:00:54.820 --> 00:00:56.800
+Tu identidad de usuario es tu credencial digital.
+
+00:00:56.800 --> 00:01:00.200
+Se conecta tu nombre, tu cuenta de trabajo, tus grupos y el puesto que desempeñas.
+
+00:01:00.800 --> 00:01:03.560
+Cuando inicias sesión en Outlook, Team SharePoint u otra aplicación de trabajo,
+
+00:01:03.940 --> 00:01:05.280
+Microsoft entra y verifica esa credencial.
+
+00:01:05.640 --> 00:01:08.600
+Puedes usar una contraseña, tu teléfono, una llave de seguridad o Windows Hello.
+
+00:01:09.000 --> 00:01:09.980
+Luego añade otra verificación.
+
+00:01:10.520 --> 00:01:10.940
+Entra y pregunta.
+
+00:01:11.280 --> 00:01:13.220
+¿Es realmente Mirko o alguien fingiendo ser Mirko?
+
+00:01:13.820 --> 00:01:15.400
+Eso funciona porque hay una persona al otro lado
+
+00:01:15.400 --> 00:01:18.460
+que puede escribir un código, presionar, aprobar o usar una huella dactilar o su rostro.
+
+00:01:18.920 --> 00:01:20.100
+Una identidad de carga de trabajo diferente.
+
+00:01:20.540 --> 00:01:21.840
+Es una credencial digital para el software.
+
+00:01:21.840 --> 00:01:24.500
+Ese software podría ser una aplicación que tu equipo creó,
+
+00:01:24.600 --> 00:01:26.340
+una automatización que se ejecuta según un horario,
+
+00:01:26.440 --> 00:01:28.420
+un servicio en segundo plano o incluso un agente de IA
+
+00:01:28.420 --> 00:01:30.460
+que necesita acceso a datos de la empresa para tratar de definirlo.
+
+00:01:30.600 --> 00:01:31.060
+Y hasta el punto.
+
+00:01:31.380 --> 00:01:35.000
+Piensa en Microsoft EntraID como la recepción de un edificio de oficinas moderno.
+
+00:01:35.500 --> 00:01:37.660
+Cuando entras al edificio, muestras tu credencial personal
+
+00:01:37.660 --> 00:01:39.100
+para que la recepción pueda ver quién eres,
+
+00:01:39.240 --> 00:01:40.700
+a qué equipos perteneces y a qué salas.
+
+00:01:41.060 --> 00:01:41.780
+Puedes ingresar.
+
+00:01:42.900 --> 00:01:45.780
+Una carga de trabajo entra con una credencial asignada a su trabajo en una persona.
+
+00:01:45.780 --> 00:01:48.800
+La credencial de la aplicación lógica podría decir
+
+00:01:48.800 --> 00:01:50.300
+envíe una alerta con la solicitud de soporte.
+
+00:01:51.240 --> 00:01:52.900
+La credencial de una máquina virtual podría decir
+
+00:01:52.900 --> 00:01:54.420
+puedo leer un secreto de la bóveda de la empresa.
+
+00:01:55.140 --> 00:01:56.920
+Una credencial de servicio de respaldo podría decir
+
+00:01:56.920 --> 00:01:58.420
+puedo escribir archivos de respaldo en esta ubicación.
+
+00:01:58.740 --> 00:02:00.700
+Y una credencial de canalización de GitHub podría decir
+
+00:02:00.700 --> 00:02:03.580
+puedo implementar esta pieza de código aprobada en este grupo de recursos de ASU.
+
+00:02:04.160 --> 00:02:05.960
+Cada carga de trabajo necesita acceso por una razón.
+
+00:02:06.540 --> 00:02:09.460
+Al darle a cada una su propia identidad, podemos revisar esa razón,
+
+00:02:09.820 --> 00:02:11.820
+registrar sus inicios de sesión y controlar a la que puede acceder.
+
+00:02:12.280 --> 00:02:13.420
+Probablemente haya visto el enfoque entero.
+
+00:02:13.420 --> 00:02:17.000
+Alguien crea una cuenta de usuario normal como Service Account en Company.com.
+
+00:02:17.240 --> 00:02:18.840
+Le asigna una contraseña, tal vez un buzón,
+
+00:02:18.960 --> 00:02:20.960
+permisos amplios y varias aplicaciones la comparten.
+
+00:02:21.420 --> 00:02:22.060
+Eso crea un desastre.
+
+00:02:22.520 --> 00:02:23.740
+¿Qué aplicación usó la cuenta anoche?
+
+00:02:24.060 --> 00:02:25.060
+¿Quién es el dueño de la contraseña?
+
+00:02:25.300 --> 00:02:26.340
+¿Qué se rompe si la deshabilita?
+
+00:02:26.800 --> 00:02:29.780
+Si alguien copia esa contraseña, puede actuar como cada aplicación que la comparte.
+
+00:02:30.000 --> 00:02:31.620
+Una identidad de carga de trabajo soluciona ese mal.
+
+00:02:31.900 --> 00:02:32.920
+No pretende ser una persona.
+
+00:02:33.340 --> 00:02:35.480
+Obtiene sus propios permisos y sus propios registros de inicio.
+
+00:02:35.920 --> 00:02:38.820
+Esa separación le brinda respuesta mucho más clara cuando algo sale mal.
+
+00:02:39.260 --> 00:02:40.980
+Ahora, hay un límite que debe tener en cuenta.
+
+00:02:40.980 --> 00:02:43.580
+Una identidad de carga de trabajo no puede completar un aviso de MFI
+
+00:02:43.580 --> 00:02:45.860
+porque una aplicación o aplicación no puede sacar un teléfono de presión a prueba.
+
+00:02:46.080 --> 00:02:48.760
+Que la protege de otras formas, como controlando a qué puede acceder,
+
+00:02:48.900 --> 00:02:51.400
+cómo prueba su identidad y de dónde provienen sus inicios de sesión.
+
+00:02:51.820 --> 00:02:54.800
+Las personas usan credenciales personales porque trabajan en muchos lugares y toman decisión.
+
+00:02:55.220 --> 00:02:58.900
+El software usa credenciales de trabajo porque debe realizar una tarea específica repetidamente
+
+00:02:58.900 --> 00:03:00.300
+sin tomar prestado a una cuenta humana.
+
+00:03:00.980 --> 00:03:03.280
+Sin embargo, una vez que le das al software su propia credencial,
+
+00:03:03.460 --> 00:03:05.520
+entra y comienza a usar varios nombres que suenan casi idénticos.
+
+00:03:05.760 --> 00:03:07.440
+Y ahí es donde la mayoría de los principiantes atascan.
+
+00:03:07.440 --> 00:03:10.020
+Los tres nombres que confunden a todo.
+
+00:03:10.660 --> 00:03:12.480
+Verá tres nombres en Entra una y otra vez.
+
+00:03:13.140 --> 00:03:16.500
+Registro de aplicación, entidad de servicio, identidad administrada.
+
+00:03:17.000 --> 00:03:18.380
+Todos se conectan, pero no son lo mismo.
+
+00:03:18.960 --> 00:03:20.200
+Comencemos con el registro de la aplicación.
+
+00:03:20.760 --> 00:03:23.720
+Piensa en el registro de una aplicación como el registro maestro de la misma.
+
+00:03:24.280 --> 00:03:26.920
+Es como la hoja de diseño creada antes de que la aplicación ingrese a la empresa.
+
+00:03:27.560 --> 00:03:30.500
+Describe el nombre de la aplicación, a dónde envía a las personas después de iniciar sesión,
+
+00:03:30.640 --> 00:03:32.700
+qué tipo de tokens por tokens puede pedirle a EntrakeMIC.
+
+00:03:32.700 --> 00:03:37.220
+Un token es un pase digital de corta duración que permite que el software solicite acceso a otro servicio.
+
+00:03:37.920 --> 00:03:40.900
+El registro de la aplicación también enumera los permisos que la aplicación pudiera solicitar.
+
+00:03:41.360 --> 00:03:43.800
+Por ejemplo, una aplicación puede pedir leer datos del calendario,
+
+00:03:44.040 --> 00:03:46.040
+llamar a Microsoft Graph o acceder a una API comercial.
+
+00:03:46.720 --> 00:03:48.780
+Microsoft Graph es la puerta de entrada principal de Microsoft
+
+00:03:48.780 --> 00:03:51.580
+para las aplicaciones que necesitan trabajar con los datos y servicios de Microsoft 365.
+
+00:03:51.840 --> 00:03:52.440
+Pero aquí está la clave.
+
+00:03:52.900 --> 00:03:56.440
+El registro no significa que la aplicación obtenga automáticamente todos los permisos que solicita.
+
+00:03:57.160 --> 00:03:59.040
+Solo describe la aplicación y sus posibles solicitudes.
+
+00:03:59.040 --> 00:04:01.880
+Imagina una empresa de software creando una aplicación de reunión.
+
+00:04:02.400 --> 00:04:07.340
+Crean un registro de aplicación para esa app y luego muchas organizaciones clientes pueden elegir si confían en ella
+
+00:04:07.340 --> 00:04:09.400
+y la permiten en su propio directorio de Intra.
+
+00:04:09.800 --> 00:04:11.420
+Un diseño de app puede llegar a muchas empresas,
+
+00:04:11.720 --> 00:04:14.620
+pero cada empresa decide qué puede hacer esa app dentro de sus propios muros.
+
+00:04:15.140 --> 00:04:17.000
+Esa decisión local ocurre a través de la entidad de servicio.
+
+00:04:17.380 --> 00:04:20.800
+Una entidad de servicio es la identidad local de la app dentro de un directorio de Intra.
+
+00:04:21.280 --> 00:04:25.520
+Es el registro que recibe permisos en su empresa e inicia sesión como la app cuando ésta funciona por sí misma.
+
+00:04:26.240 --> 00:04:27.720
+La comparación con un archivador ayuda aquí.
+
+00:04:27.720 --> 00:04:30.200
+El registro de la aplicación es el diseño del formulario en blanco.
+
+00:04:30.840 --> 00:04:33.020
+Enumera los campos y le indica para qué sirve el formulario.
+
+00:04:33.740 --> 00:04:36.780
+La entidad de servicio es la carpeta completada dentro del archivador de su empresa.
+
+00:04:37.480 --> 00:04:39.280
+Los detalles de su empresa residen en esa carpeta.
+
+00:04:40.080 --> 00:04:43.380
+Si la app está permitida, ¿qué permisos recibió y qué roles puede usar?
+
+00:04:44.320 --> 00:04:46.980
+Así que un proveedor puede crear un registro de aplicación para su software
+
+00:04:46.980 --> 00:04:50.000
+mientras su empresa obtiene su propia entidad de servicio para ese software.
+
+00:04:50.680 --> 00:04:52.420
+Otra empresa obtiene una entidad de servicio diferente.
+
+00:04:52.420 --> 00:04:56.020
+Su decisión no le da la app acceso en todas las empresas que la utilicen.
+
+00:04:56.580 --> 00:04:58.420
+Cada organización controla su propia copia local.
+
+00:04:58.660 --> 00:04:59.620
+Esa es la parte que la gente se va a pasar.
+
+00:05:00.520 --> 00:05:03.980
+Supongamos que una app necesita leer un buzón compartido en su directorio de Intra,
+
+00:05:04.060 --> 00:05:05.940
+su entidad de servicio puede recibir permiso para esa tarea.
+
+00:05:06.480 --> 00:05:09.020
+O quizás necesita llamar a Microsoft Graph para leer un conjunto de datos.
+
+00:05:09.300 --> 00:05:12.660
+O tal vez necesita un rol de Azure que le permita leer desde una cuenta de almacenamiento.
+
+00:05:13.360 --> 00:05:15.860
+Sus permisos se adjuntan a la entidad de servicio de su organización.
+
+00:05:16.280 --> 00:05:17.780
+El registro de la app describe la aplicación.
+
+00:05:18.180 --> 00:05:19.740
+La entidad de servicio hace el trabajo localmente.
+
+00:05:20.120 --> 00:05:22.200
+Ahora añadamos el tercer nombre, identidad administrada.
+
+00:05:22.520 --> 00:05:25.440
+Una identidad administrada es un tipo especial de entidad de servicio
+
+00:05:25.440 --> 00:05:28.080
+creada y mantenida por Azure para un recurso de Azure.
+
+00:05:29.000 --> 00:05:31.620
+Ese recurso podría ser una máquina virtual, un servicio de aplicaciones,
+
+00:05:31.760 --> 00:05:33.020
+una función de Azure o una aplicación no.
+
+00:05:33.200 --> 00:05:35.060
+En lugar de que su equipo cree un registro de app,
+
+00:05:35.060 --> 00:05:38.260
+crea un secreto, almacena ese secreto, lo rote más tarde y espere
+
+00:05:38.260 --> 00:05:40.140
+que nadie vaya copiado en un lugar equivocado.
+
+00:05:40.680 --> 00:05:43.080
+Azure gestiona las credenciales de identidad entre bastidores.
+
+00:05:43.080 --> 00:05:45.960
+Su recurso de Azure sigue obteniendo una identidad en Intel.
+
+00:05:46.200 --> 00:05:48.620
+Todavía puede recibir permisos, pero sus desarrolladores no necesitan
+
+00:05:48.620 --> 00:05:49.880
+cargar con una contraseña para ello.
+
+00:05:50.320 --> 00:05:52.000
+Existen dos patrones comunes de identidad administrada.
+
+00:05:52.540 --> 00:05:55.460
+Una identidad administrada asignada por el sistema pertenece a un recurso de Azure.
+
+00:05:56.200 --> 00:05:57.740
+Actívela para una aplicación lógica, por ejemplo,
+
+00:05:57.920 --> 00:06:00.360
+y Azure crea una identidad vinculada a esa aplicación lógica.
+
+00:06:00.780 --> 00:06:03.300
+Elimina la aplicación lógica y Azure eliminará esa identidad con ella.
+
+00:06:03.840 --> 00:06:06.080
+Eso funciona bien cuando un recurso necesita una identidad.
+
+00:06:06.740 --> 00:06:08.480
+Una identidad administrada asignada por el usuario
+
+00:06:08.480 --> 00:06:10.600
+tiene su propia vida fuera de un solo recurso.
+
+00:06:10.600 --> 00:06:14.960
+Usted la crea y luego la adjunta a los recursos de Azure que necesitan usarla.
+
+00:06:15.540 --> 00:06:18.160
+Por ejemplo, varios servicios de aplicaciones podrían estar en el mismo acceso aprobado.
+
+00:06:18.740 --> 00:06:20.940
+En lugar de configurar una identidad separada para cada uno,
+
+00:06:21.300 --> 00:06:23.760
+puede adjuntar la misma identidad administrada asignada por el usuario
+
+00:06:23.760 --> 00:06:24.920
+de sus servicios seleccionados.
+
+00:06:25.460 --> 00:06:26.280
+La diferencia es sencilla.
+
+00:06:26.920 --> 00:06:30.340
+Asignada por el sistema significa un recurso, una identidad, vinculados entre sí.
+
+00:06:30.940 --> 00:06:33.080
+Asignada por el usuario significa una identidad que puede adjuntar
+
+00:06:33.080 --> 00:06:34.480
+a más de un recurso de Azure seleccionado.
+
+00:06:34.840 --> 00:06:36.860
+Así que cuando escuche estos nombres, mantenga este mapa en su cabeza.
+
+00:06:36.860 --> 00:06:39.280
+El registro de la aplicación es el diseño maestro de la aplicación.
+
+00:06:39.860 --> 00:06:42.220
+El principio de servicio es su identidad de trabajo dentro de su empresa.
+
+00:06:42.900 --> 00:06:45.820
+Una identidad administrada es un principio de servicio que Azure crea y cuida
+
+00:06:45.820 --> 00:06:47.000
+para un recurso de Azure.
+
+00:06:47.700 --> 00:06:49.980
+Puede sonar como detalle de nomenclatura inofensivo hasta que una aplicación
+
+00:06:49.980 --> 00:06:51.300
+necesita una contraseña de base de datos.
+
+00:06:51.840 --> 00:06:54.080
+Entonces, estas diferencias deciden si esa contraseña termina
+
+00:06:54.080 --> 00:06:57.040
+con archivo de código, en un ajuste de canalización o en ningún lugar.
+
+00:06:57.680 --> 00:07:00.380
+Sigamos una solicitud normal de una carga de trabajo de Azure
+
+00:07:00.380 --> 00:07:01.840
+que pide acceso al servicio que necesita.
+
+00:07:03.260 --> 00:07:05.220
+Haz una identidad de carga de trabajo durante una solicitud.
+
+00:07:05.220 --> 00:07:07.680
+Imagina una aplicación lógica que se ejecuta cada mañana
+
+00:07:07.680 --> 00:07:09.500
+y necesita una contraseña almacenada en Azure keyboard.
+
+00:07:10.040 --> 00:07:11.880
+Esa contraseña podría pertenecer a una base de datos,
+
+00:07:11.980 --> 00:07:14.420
+un sistema asociado o un servicio antiguo que todavía necesita una contraseña.
+
+00:07:14.640 --> 00:07:16.540
+La aplicación lógica necesita la contraseña para hacer su trabajo.
+
+00:07:16.840 --> 00:07:18.540
+La forma antigua crea un problema incómodo.
+
+00:07:18.620 --> 00:07:21.020
+Te coloca la contraseña de la base de datos dentro del flujo de trabajo
+
+00:07:21.020 --> 00:07:23.020
+de aplicación lógica o en una configuración de conexión.
+
+00:07:23.360 --> 00:07:25.480
+Pero el flujo de trabajo necesita que su propio secreto sea protecto.
+
+00:07:25.660 --> 00:07:28.180
+Alguien tiene que crearlo, copiarlo, almacenarlo, rotarlo y asegurarse
+
+00:07:28.180 --> 00:07:31.020
+de que nunca termine en un repositorio de código o una captura de pantalla.
+
+00:07:31.820 --> 00:07:33.600
+Termina protegiendo una contraseña con otra contraseña.
+
+00:07:35.220 --> 00:07:37.440
+Cambia ese camino. La aplicación lógica inicia y pide
+
+00:07:37.440 --> 00:07:39.580
+a EntraID un token de acceso de corta duración.
+
+00:07:40.000 --> 00:07:40.860
+No escribe ninguna contraseña.
+
+00:07:41.400 --> 00:07:42.440
+No busca ningún secreto de cliente.
+
+00:07:43.000 --> 00:07:45.900
+Azure reconoce la identidad administrada conectada a esa aplicación lógica
+
+00:07:45.900 --> 00:07:47.100
+y maneja la prueba detrás de escena.
+
+00:07:47.640 --> 00:07:48.800
+EntraID entonces verifica dos cosas.
+
+00:07:49.220 --> 00:07:50.360
+Primero, verifica identidad.
+
+00:07:50.700 --> 00:07:53.040
+¿Proviene realmente esta solicitud de la identidad administrada
+
+00:07:53.040 --> 00:07:54.320
+adjunta a esta aplicación lógica?
+
+00:07:55.140 --> 00:07:57.520
+Segundo, verifica que puede solicitar esa identidad.
+
+00:07:57.780 --> 00:07:59.880
+¿Ha recibido la aplicación lógica acceso a Key Vault?
+
+00:08:00.280 --> 00:08:02.000
+Si la solicitud pasa esas verificaciones,
+
+00:08:02.320 --> 00:08:04.300
+entra, emite un token de acceso para Key Vault.
+
+00:08:04.300 --> 00:08:06.860
+Piensa en ese token como un pase de acceso temporal,
+
+00:08:07.240 --> 00:08:10.060
+creado para un destino específico en lugar de un pase general que abre todo.
+
+00:08:10.700 --> 00:08:12.340
+La aplicación lógica envía ese token a Key Vault.
+
+00:08:12.680 --> 00:08:15.000
+Key Vault lee el token y verifica sus propias reglas de acceso.
+
+00:08:15.700 --> 00:08:16.800
+Haz una pregunta más específica.
+
+00:08:17.180 --> 00:08:18.980
+¿Puede esta identidad leer este secreto en particular?
+
+00:08:19.640 --> 00:08:22.220
+Si la respuesta es sí, Key Vault devuelve el secreto.
+
+00:08:22.740 --> 00:08:24.540
+Si la respuesta es no, Key Vault bloquea la solicitud.
+
+00:08:24.960 --> 00:08:26.620
+Esto nos da dos términos que suenan técnicos,
+
+00:08:26.740 --> 00:08:28.160
+pero son fáciles una vez que los separas.
+
+00:08:28.160 --> 00:08:30.580
+¿La autenticación responde quién es?
+
+00:08:31.440 --> 00:08:34.440
+En nuestro ejemplo, la autenticación prueba que la solicitud proviene de la identidad
+
+00:08:34.440 --> 00:08:35.520
+administrada de la lógica app.
+
+00:08:36.020 --> 00:08:37.400
+La autorización responde qué puede hacer.
+
+00:08:38.040 --> 00:08:41.740
+La autorización decide si esa lógica app puede leer ese secreto específico de Key Vault.
+
+00:08:42.260 --> 00:08:44.340
+Esas son comprobaciones separadas y deben permanecer separadas.
+
+00:08:44.560 --> 00:08:46.860
+Una carga de trabajo puede probar su identidad perfectamente
+
+00:08:46.860 --> 00:08:48.300
+y aún así recibir una denegación de acceso.
+
+00:08:48.480 --> 00:08:49.040
+Eso no es un error.
+
+00:08:49.420 --> 00:08:50.520
+Significa que los límites funcionan.
+
+00:08:50.760 --> 00:08:52.600
+Aquí es donde los principiantes suelen confundirse.
+
+00:08:53.100 --> 00:08:54.500
+Activan una identidad administrada,
+
+00:08:54.500 --> 00:08:57.960
+ven que Azure la creó y esperan que la aplicación acceda a cada servicio de inmediato.
+
+00:08:58.440 --> 00:09:00.100
+Pero una identidad por sí sola no otorga acceso.
+
+00:09:00.520 --> 00:09:02.100
+La lógica app aún necesita un rol mismo.
+
+00:09:02.780 --> 00:09:05.300
+Alguien debe permitir que esa identidad lea el secreto necesario,
+
+00:09:05.480 --> 00:09:07.780
+use la API requerida o acceda al recurso necesario.
+
+00:09:08.580 --> 00:09:11.420
+Azure crea la credencial, pero tú decides qué puertas abre esa credencial.
+
+00:09:11.960 --> 00:09:13.080
+Compara eso con la configuración anti.
+
+00:09:13.440 --> 00:09:15.780
+Puedes tener una cadena de conexión que contenga un nombre de servidor,
+
+00:09:15.880 --> 00:09:17.540
+nombre de base de datos, usuario y contraseña.
+
+00:09:18.040 --> 00:09:20.180
+Puedes tener un secreto de cliente copiado en una configuración de aplicación.
+
+00:09:20.480 --> 00:09:22.160
+Puedes tener un certificado almacenado en algún lugar
+
+00:09:22.160 --> 00:09:23.700
+al que una canalización de configuración pueda acceder.
+
+00:09:23.700 --> 00:09:26.640
+Puedes tener la misma contraseña copiada en varios archivos de configuración
+
+00:09:26.640 --> 00:09:27.980
+porque una aplicación se comunica con otra.
+
+00:09:28.300 --> 00:09:30.540
+Cada copia se convierte en otro punto donde perder el control.
+
+00:09:31.560 --> 00:09:34.300
+Alguien cambia la contraseña y un trabajo nocturno deja de funcionar.
+
+00:09:34.800 --> 00:09:37.500
+Alguien deja un secreto en un archivo de prueba y llega al control de fuente.
+
+00:09:38.060 --> 00:09:40.220
+Alguien encuentra una credencial en una canalización antigua
+
+00:09:40.220 --> 00:09:41.560
+y nadie sabe si todavía funciona.
+
+00:09:42.140 --> 00:09:43.200
+Con una identidad administrada,
+
+00:09:43.300 --> 00:09:45.280
+la logic app solicita un token cuando lo necesita.
+
+00:09:45.940 --> 00:09:47.340
+El token expira después de un corto tiempo.
+
+00:09:47.960 --> 00:09:49.980
+La logic app no necesita hacerse pasar por un usuario
+
+00:09:49.980 --> 00:09:52.640
+y el desarrollador una contraseña de larga duración junto al flujo de trabajo.
+
+00:09:52.640 --> 00:09:55.420
+Eso no significa que el token tenga un poder ilimitado.
+
+00:09:55.840 --> 00:09:58.100
+El token solo ayuda a la carga de trabajo a acceder al servicio
+
+00:09:58.100 --> 00:10:01.020
+para el que se emitió y el servicio aún verifica los permisos asignados
+
+00:10:01.020 --> 00:10:02.500
+a esa identidad de entidad.
+
+00:10:03.220 --> 00:10:05.020
+Un pase temporal con un propósito ilimitado
+
+00:10:05.020 --> 00:10:07.320
+es muy diferente entregar una contraseña maestra permanente.
+
+00:10:07.800 --> 00:10:09.900
+Así que el flujo moderno reza un problema muy práctico.
+
+00:10:10.480 --> 00:10:12.380
+El software puede acceder al servicio correcto
+
+00:10:12.380 --> 00:10:13.640
+sin tomar prestado una cuenta humana
+
+00:10:13.640 --> 00:10:15.480
+ni guardar una contraseña en sus propios archivos.
+
+00:10:15.480 --> 00:10:18.020
+Pero ese mismo camino de acceso puede volverse peligroso
+
+00:10:18.020 --> 00:10:19.800
+cuando la identidad tiene demasiados permisos
+
+00:10:19.800 --> 00:10:22.320
+o cuando alguien roba la forma en que prueba quién es.
+
+00:10:23.620 --> 00:10:24.840
+Por eso las identidades de carga de trabajo
+
+00:10:24.840 --> 00:10:26.040
+necesitan sus propias reglas de seguridad.
+
+00:10:26.460 --> 00:10:28.500
+Ahora, los tokens son más limpios que compartir contraseñas,
+
+00:10:28.620 --> 00:10:29.760
+pero una identidad de carga de trabajo
+
+00:10:29.760 --> 00:10:31.000
+aún requiere una protección seria.
+
+00:10:31.640 --> 00:10:33.260
+Piense en ello como un robot que trabaja en su oficina.
+
+00:10:33.740 --> 00:10:35.640
+No puede presionar a probar en un teléfono ni escribir un co.
+
+00:10:36.580 --> 00:10:38.660
+Algunas cargas de trabajo se ejecutan todo el día,
+
+00:10:38.820 --> 00:10:40.740
+llamando a servicios, moviendo archivos, leyendo datos
+
+00:10:40.740 --> 00:10:42.660
+e implementando código mientras nadie mira la pantalla.
+
+00:10:43.080 --> 00:10:45.340
+En algunos casos, una aplicación tiene acceso a más sistemas
+
+00:10:45.340 --> 00:10:46.860
+de los que un empleado necesitaría jamás.
+
+00:10:46.860 --> 00:10:48.740
+Eso crea un tipo de riesgo diferente.
+
+00:10:49.240 --> 00:10:51.400
+Se puede pedirle a una persona que apruebe una solicitud de MFA
+
+00:10:51.400 --> 00:10:52.440
+o que use una llave de seguridad.
+
+00:10:52.800 --> 00:10:54.000
+La aplicación no puede hacer ninguna de eso,
+
+00:10:54.440 --> 00:10:56.140
+así que un atacante no intente engañar a la aplicación
+
+00:10:56.140 --> 00:10:56.940
+para que presione a probar.
+
+00:10:57.080 --> 00:10:58.660
+En su lugar, buscan lo que la aplicación utilice.
+
+00:10:59.000 --> 00:11:00.260
+Eso podría ser un secreto de cliente,
+
+00:11:00.320 --> 00:11:01.480
+un certificado, un token robado,
+
+00:11:01.560 --> 00:11:03.900
+o permisos que eran demasiado amplios desde el principio.
+
+00:11:05.280 --> 00:11:07.480
+Imagina a un desarrollador configurando un nuevo registro de aplicación
+
+00:11:07.480 --> 00:11:08.560
+para una pequeña herramienta interna.
+
+00:11:08.980 --> 00:11:09.940
+Crea un secreto de cliente,
+
+00:11:10.020 --> 00:11:11.120
+lo pega en un archivo de configuración
+
+00:11:11.120 --> 00:11:13.620
+y añade el mismo secreto a una canalización de compilación
+
+00:11:13.620 --> 00:11:15.280
+para que la aplicación se implemente automáticamente.
+
+00:11:15.280 --> 00:11:17.500
+La herramienta funciona y todos sigan adelante.
+
+00:11:18.240 --> 00:11:19.940
+Meses después, ese archivo de configuración
+
+00:11:19.940 --> 00:11:21.440
+termina en un repositorio de código fuente
+
+00:11:21.440 --> 00:11:23.100
+o alguien copia la configuración de la canalización
+
+00:11:23.100 --> 00:11:23.740
+en otro proyecto.
+
+00:11:24.260 --> 00:11:25.460
+Cualquiera que obtenga ese secreto
+
+00:11:25.460 --> 00:11:26.740
+puede iniciar sesión como la aplicación,
+
+00:11:26.860 --> 00:11:27.500
+no como ellos mismos,
+
+00:11:27.700 --> 00:11:29.940
+hasta que el secreto expire o un administrador lo elimine.
+
+00:11:30.360 --> 00:11:31.620
+Entra a ver la solicitud como una aplicación.
+
+00:11:32.060 --> 00:11:33.260
+Es por eso que un secreto de cliente
+
+00:11:33.260 --> 00:11:35.140
+merece el mismo cuidado que una contraseña potente
+
+00:11:35.140 --> 00:11:36.640
+y por qué debería ser la última opción
+
+00:11:36.640 --> 00:11:38.440
+cuando existe un mejor método de inicio de sesión.
+
+00:11:39.080 --> 00:11:41.060
+Para una carga de trabajo que se ejecuta dentro de Azure,
+
+00:11:41.300 --> 00:11:42.800
+comience con una identidad administrada
+
+00:11:42.800 --> 00:11:43.760
+cuando el servicio lo admite.
+
+00:11:43.760 --> 00:11:45.780
+Para el código que se ejecuta fuera de Azure
+
+00:11:45.780 --> 00:11:47.220
+como una canalización de GitHub Actions,
+
+00:11:47.420 --> 00:11:49.340
+considera la Federación de Identidad de Carga de Trabajo.
+
+00:11:49.860 --> 00:11:51.900
+Esa frase suena complicada, pero la idea es sencilla.
+
+00:11:52.700 --> 00:11:54.320
+GitHub puede demostrar qué flujo de trabajo
+
+00:11:54.320 --> 00:11:56.020
+se está ejecutando, de qué repositorio proviene
+
+00:11:56.020 --> 00:11:57.600
+y bajo qué condiciones comenzó.
+
+00:11:58.140 --> 00:12:00.120
+Entra confía en esa prueba para una configuración definida
+
+00:12:00.120 --> 00:12:02.280
+y luego emite un token de corta duración a la canalización.
+
+00:12:02.940 --> 00:12:04.160
+No es necesario que ningún secreto
+
+00:12:04.160 --> 00:12:05.100
+dentro del área de duración
+
+00:12:05.100 --> 00:12:06.620
+permanezca en GitHub esperando ser cumplido.
+
+00:12:07.080 --> 00:12:08.360
+Si ni la identidad administrada
+
+00:12:08.360 --> 00:12:10.460
+ni la federación funcionan para su aplicación,
+
+00:12:10.580 --> 00:12:12.120
+un certificado suele ser una mejor opción
+
+00:12:12.120 --> 00:12:12.980
+que un secreto de cliente.
+
+00:12:13.160 --> 00:12:14.500
+Los certificados aún necesitan
+
+00:12:14.500 --> 00:12:15.520
+un almacenamiento seguro
+
+00:12:15.520 --> 00:12:16.680
+y una renovación planificada,
+
+00:12:16.780 --> 00:12:17.780
+pero son más difíciles de copiar
+
+00:12:17.780 --> 00:12:18.480
+y usar casualmente
+
+00:12:18.480 --> 00:12:19.620
+que un secreto de textos informados.
+
+00:12:19.780 --> 00:12:20.900
+Secretos de cliente aún existen
+
+00:12:20.900 --> 00:12:22.200
+porque algunas aplicaciones antiguas son.
+
+00:12:22.520 --> 00:12:23.440
+Trátelos como una excepción,
+
+00:12:23.500 --> 00:12:24.400
+no como una opción predeterminada.
+
+00:12:24.800 --> 00:12:25.840
+Siguiente control es el permiso.
+
+00:12:26.060 --> 00:12:27.160
+Una identidad debe recibir
+
+00:12:27.160 --> 00:12:28.480
+solo lo que su trabajo requiere.
+
+00:12:29.060 --> 00:12:30.040
+Si una aplicación de informes
+
+00:12:30.040 --> 00:12:31.320
+necesita una carpeta de SharePoint,
+
+00:12:31.400 --> 00:12:32.440
+no le dé acceso a todos los sitios.
+
+00:12:32.860 --> 00:12:33.740
+Si una carga de trabajo
+
+00:12:33.740 --> 00:12:34.860
+necesita un secreto de Key Vault,
+
+00:12:35.000 --> 00:12:35.600
+no le dé permiso
+
+00:12:35.600 --> 00:12:36.660
+para leer todos los secretos.
+
+00:12:36.660 --> 00:12:38.700
+Si una canalización se implementa
+
+00:12:38.700 --> 00:12:39.820
+en un grupo de recursos de Azure,
+
+00:12:39.900 --> 00:12:41.040
+no le otorga exceso de propietario
+
+00:12:41.040 --> 00:12:41.780
+a toda la suscripción.
+
+00:12:42.440 --> 00:12:43.500
+El acceso amplio parece fácil
+
+00:12:43.500 --> 00:12:44.360
+durante la configuración,
+
+00:12:44.500 --> 00:12:45.140
+pero también convierte
+
+00:12:45.140 --> 00:12:45.940
+una identidad robada
+
+00:12:45.940 --> 00:12:46.960
+en un incidente mucho mayor.
+
+00:12:47.680 --> 00:12:48.360
+Microsoft Entra
+
+00:12:48.360 --> 00:12:49.080
+también puede aplicar
+
+00:12:49.080 --> 00:12:49.740
+acceso condicional
+
+00:12:49.740 --> 00:12:50.980
+a las identidades de carga de trabajo.
+
+00:12:51.440 --> 00:12:52.020
+Estas son reglas
+
+00:12:52.020 --> 00:12:52.700
+que Entra verifica
+
+00:12:52.700 --> 00:12:53.560
+cuando emite un toque.
+
+00:12:53.840 --> 00:12:54.240
+Por ejemplo,
+
+00:12:54.600 --> 00:12:55.560
+una política puede limitar
+
+00:12:55.560 --> 00:12:56.200
+una carga de trabajo,
+
+00:12:56.280 --> 00:12:57.060
+ubicaciones esperadas
+
+00:12:57.060 --> 00:12:58.160
+o responder a señales de riesgo.
+
+00:12:58.860 --> 00:12:59.760
+La aplicación no recibirá
+
+00:12:59.760 --> 00:13:00.540
+un mensaje de MFA,
+
+00:13:00.680 --> 00:13:01.620
+pero Entra puede decidir
+
+00:13:01.620 --> 00:13:02.780
+si las condiciones de solicitud
+
+00:13:02.780 --> 00:13:03.680
+parecen aceptables.
+
+00:13:04.480 --> 00:13:05.380
+Los registros también son igual.
+
+00:13:05.380 --> 00:13:07.020
+Revise los inicios de sesión
+
+00:13:07.020 --> 00:13:07.880
+de las cargas de trabajo,
+
+00:13:08.020 --> 00:13:08.880
+busque fallos repetidos,
+
+00:13:09.000 --> 00:13:10.340
+acceso desde una ubicación inesperada,
+
+00:13:10.720 --> 00:13:11.380
+actividad repentina
+
+00:13:11.380 --> 00:13:12.260
+en momentos inusuales
+
+00:13:12.260 --> 00:13:13.040
+o una aplicación
+
+00:13:13.040 --> 00:13:13.620
+que llama servicios
+
+00:13:13.620 --> 00:13:14.820
+que normalmente no toca.
+
+00:13:15.660 --> 00:13:16.820
+Microsoft Entra ID Protection
+
+00:13:16.820 --> 00:13:17.720
+puede ayudar a detectar
+
+00:13:17.720 --> 00:13:18.720
+actividades de carga de trabajo
+
+00:13:18.720 --> 00:13:19.260
+riesgosas,
+
+00:13:19.320 --> 00:13:19.860
+pero una herramienta
+
+00:13:19.860 --> 00:13:20.520
+no puede decidirse
+
+00:13:20.520 --> 00:13:21.260
+si una aplicación antigua
+
+00:13:21.260 --> 00:13:22.260
+todavía tiene un propósito comercial.
+
+00:13:22.380 --> 00:13:23.260
+La persona debe hacerse cargo
+
+00:13:23.260 --> 00:13:23.740
+de esa respuesta.
+
+00:13:24.100 --> 00:13:25.160
+Cada identidad de carga de trabajo
+
+00:13:25.160 --> 00:13:26.240
+necesita un propietario disignado.
+
+00:13:26.500 --> 00:13:27.460
+Ese propietario debe saber
+
+00:13:27.460 --> 00:13:28.060
+por qué existe,
+
+00:13:28.120 --> 00:13:28.700
+a qué puede acceder,
+
+00:13:28.780 --> 00:13:29.400
+cómo inicia sesión
+
+00:13:29.400 --> 00:13:30.820
+y cuándo alguien lo revisará nuevamente.
+
+00:13:31.620 --> 00:13:32.620
+Cuando la aplicación desaparece,
+
+00:13:32.620 --> 00:13:33.600
+su identidad y sus permisos
+
+00:13:33.600 --> 00:13:34.580
+también deberían desaparecer.
+
+00:13:35.060 --> 00:13:35.960
+Muchas empresas tratan
+
+00:13:35.960 --> 00:13:36.880
+la seguridad de las aplicaciones
+
+00:13:36.880 --> 00:13:38.000
+como una tarea de configuración única.
+
+00:13:38.280 --> 00:13:39.220
+Crear la entidad de servicio,
+
+00:13:39.400 --> 00:13:40.040
+otorgar acceso,
+
+00:13:40.220 --> 00:13:41.420
+confirmar que la aplicación funciona
+
+00:13:41.420 --> 00:13:42.280
+y olvidarse de ella.
+
+00:13:42.760 --> 00:13:43.720
+Pero los proyectos antiguos
+
+00:13:43.720 --> 00:13:44.500
+no se limpian solos
+
+00:13:44.500 --> 00:13:45.680
+y una entidad de servicio sin usar
+
+00:13:45.680 --> 00:13:46.980
+puede conservar permisos durante años.
+
+00:13:47.520 --> 00:13:48.360
+Un certificado olvidado
+
+00:13:48.360 --> 00:13:49.240
+puede seguir siendo válido.
+
+00:13:49.940 --> 00:13:50.580
+Un equipo anterior
+
+00:13:50.580 --> 00:13:51.640
+puede dejar automatizaciones
+
+00:13:51.640 --> 00:13:52.500
+que nadie puede explicar
+
+00:13:52.500 --> 00:13:53.580
+pero que nadie quiere desactivar
+
+00:13:53.580 --> 00:13:54.640
+porque algo podría romperse.
+
+00:13:54.940 --> 00:13:56.040
+Esa incertidumbre es el riesgo,
+
+00:13:56.100 --> 00:13:56.700
+así que no necesita
+
+00:13:56.700 --> 00:13:58.060
+memorizar cada configuración de él.
+
+00:13:58.400 --> 00:13:59.440
+Necesita una forma sencilla
+
+00:13:59.440 --> 00:14:00.480
+de elegir el patrón correcto
+
+00:14:00.480 --> 00:14:01.420
+y luego verificar el acceso
+
+00:14:01.420 --> 00:14:02.540
+antes de que una carga de trabajo
+
+00:14:02.540 --> 00:14:03.000
+entre en función.
+
+00:14:03.520 --> 00:14:04.460
+Elegir el patrón correcto
+
+00:14:04.460 --> 00:14:05.140
+sin pensarlo demasiado.
+
+00:14:05.740 --> 00:14:06.840
+No necesita convertir esto
+
+00:14:06.840 --> 00:14:08.080
+en un gran proyecto de arquitectura.
+
+00:14:08.420 --> 00:14:09.120
+Comienza con una pregunta.
+
+00:14:09.580 --> 00:14:10.460
+¿Dónde se ejecuta el trabajo?
+
+00:14:10.840 --> 00:14:12.020
+Si se ejecuta dentro de Azure,
+
+00:14:12.220 --> 00:14:13.060
+en una máquina virtual,
+
+00:14:13.220 --> 00:14:13.940
+servicio de aplicaciones,
+
+00:14:14.060 --> 00:14:15.120
+función o aplicación lógica,
+
+00:14:15.420 --> 00:14:16.020
+comience comprobando
+
+00:14:16.020 --> 00:14:16.820
+una identidad administrada.
+
+00:14:17.680 --> 00:14:18.040
+Actívela
+
+00:14:18.040 --> 00:14:19.020
+y luego de esa identidad
+
+00:14:19.020 --> 00:14:20.200
+el rol o permiso más pequeño
+
+00:14:20.200 --> 00:14:21.160
+que la carga de trabajo necesita.
+
+00:14:22.140 --> 00:14:23.440
+Una función que solo lee blobs
+
+00:14:23.440 --> 00:14:24.520
+de una cuenta de almacenamiento
+
+00:14:24.520 --> 00:14:25.380
+debe obtener acceso
+
+00:14:25.380 --> 00:14:26.460
+a esa cuenta de almacenamiento,
+
+00:14:26.560 --> 00:14:27.460
+no a todas las cuentas
+
+00:14:27.460 --> 00:14:28.620
+de almacenamiento de la suscripción.
+
+00:14:28.620 --> 00:14:30.880
+Una aplicación lógica
+
+00:14:30.880 --> 00:14:32.300
+que necesite un secreto de Key Vault
+
+00:14:32.300 --> 00:14:33.800
+debe recibir acceso a ese secreto,
+
+00:14:33.920 --> 00:14:34.760
+no a todo el almacén.
+
+00:14:35.120 --> 00:14:35.880
+La ubicación del código
+
+00:14:35.880 --> 00:14:36.360
+le dice mucho.
+
+00:14:37.100 --> 00:14:37.940
+Si el código se ejecuta
+
+00:14:37.940 --> 00:14:38.540
+fuera de Azure,
+
+00:14:38.660 --> 00:14:39.640
+quizás en GitHub Actions
+
+00:14:39.640 --> 00:14:40.680
+u otra plataforma en la nube,
+
+00:14:40.920 --> 00:14:41.980
+busque la Federación de Identidades
+
+00:14:41.980 --> 00:14:42.680
+de Carga de Trabajo.
+
+00:14:43.080 --> 00:14:43.960
+La plataforma externa
+
+00:14:43.960 --> 00:14:44.840
+demuestra quién es usando
+
+00:14:44.840 --> 00:14:45.980
+su propio token de confianza.
+
+00:14:46.420 --> 00:14:47.560
+Entra, verifica esa confianza
+
+00:14:47.560 --> 00:14:48.640
+y luego otorga la cara de trabajo
+
+00:14:48.640 --> 00:14:49.380
+a un token de entrada
+
+00:14:49.380 --> 00:14:50.040
+de corta duración,
+
+00:14:50.120 --> 00:14:51.320
+lo que permite que una canalización
+
+00:14:51.320 --> 00:14:52.160
+simplemente sin guardar
+
+00:14:52.160 --> 00:14:53.020
+el secreto de la duración
+
+00:14:53.020 --> 00:14:53.540
+es configuración.
+
+00:14:54.400 --> 00:14:55.020
+La tercera pregunta
+
+00:14:55.020 --> 00:14:56.080
+es aplicaciones personalizadas.
+
+00:14:56.280 --> 00:14:57.100
+La aplicación necesita
+
+00:14:57.100 --> 00:14:58.180
+iniciar sesión por sí misma,
+
+00:14:58.300 --> 00:14:59.460
+trabajar en más de una organización
+
+00:14:59.460 --> 00:15:00.860
+o solicitar permisos de aplicación
+
+00:15:00.860 --> 00:15:01.900
+para Microsoft 365
+
+00:15:01.900 --> 00:15:03.440
+u otro servicio protegido por Entra
+
+00:15:03.440 --> 00:15:05.100
+u otro servicio protegido por Entra.
+
+00:15:05.240 --> 00:15:05.680
+Si es así,
+
+00:15:05.800 --> 00:15:06.740
+normalmente utilizará
+
+00:15:06.740 --> 00:15:07.680
+un registro de aplicación
+
+00:15:07.680 --> 00:15:08.380
+y entidad de servicio.
+
+00:15:08.740 --> 00:15:09.740
+El registro de la aplicación
+
+00:15:09.740 --> 00:15:10.500
+describe la aplicación.
+
+00:15:10.960 --> 00:15:11.680
+La entidad de servicio
+
+00:15:11.680 --> 00:15:12.300
+recibe acceso
+
+00:15:12.300 --> 00:15:13.180
+dentro de cada organización
+
+00:15:13.180 --> 00:15:14.380
+donde se ejecuta la aplicación.
+
+00:15:14.940 --> 00:15:15.600
+Cuando esa aplicación
+
+00:15:15.600 --> 00:15:16.400
+existe una credencial,
+
+00:15:16.560 --> 00:15:17.220
+elija un certificado
+
+00:15:17.220 --> 00:15:17.720
+o un certificado
+
+00:15:17.720 --> 00:15:18.600
+en lugar de un secreto de cliente
+
+00:15:18.600 --> 00:15:19.060
+siempre que pueda.
+
+00:15:19.600 --> 00:15:20.260
+Un certificado
+
+00:15:20.260 --> 00:15:21.420
+requiere un manejo cuidadoso,
+
+00:15:21.540 --> 00:15:22.140
+pero le brinda una opción
+
+00:15:22.140 --> 00:15:22.600
+más sólida
+
+00:15:22.600 --> 00:15:23.640
+que un secreto de texto plano
+
+00:15:23.640 --> 00:15:24.480
+copiado entre personas
+
+00:15:24.480 --> 00:15:25.040
+y sistemas.
+
+00:15:26.080 --> 00:15:26.680
+Piensa en un escenario
+
+00:15:26.680 --> 00:15:27.260
+de archivo simple.
+
+00:15:27.720 --> 00:15:29.040
+Sus archivos de trabajo personales
+
+00:15:29.040 --> 00:15:30.000
+normalmente comienzan en One.
+
+00:15:30.360 --> 00:15:30.960
+Sus archivos del equipo
+
+00:15:30.960 --> 00:15:31.880
+generalmente residen SharePoint.
+
+00:15:32.120 --> 00:15:32.580
+Eso le indica
+
+00:15:32.580 --> 00:15:33.680
+a dónde pertenecen los archivos,
+
+00:15:33.800 --> 00:15:34.260
+pero no otorga
+
+00:15:34.260 --> 00:15:34.940
+una aplicación de acceso
+
+00:15:34.940 --> 00:15:35.760
+en ninguno de los dos lugares.
+
+00:15:36.140 --> 00:15:37.060
+La aplicación aún necesita
+
+00:15:37.060 --> 00:15:37.600
+su propia entidad.
+
+00:15:38.140 --> 00:15:38.960
+Luego usted decide
+
+00:15:38.960 --> 00:15:40.020
+si puede leer una carpeta,
+
+00:15:40.080 --> 00:15:40.680
+cargar un archivo
+
+00:15:40.680 --> 00:15:41.640
+o no hacer nada en absoluto.
+
+00:15:41.940 --> 00:15:42.760
+La ubicación del archivo
+
+00:15:42.760 --> 00:15:43.660
+y el acceso a la aplicación
+
+00:15:43.660 --> 00:15:44.120
+son decisiones.
+
+00:15:44.360 --> 00:15:45.400
+Antes de que cualquier carga
+
+00:15:45.400 --> 00:15:46.500
+de trabajo entre en funcionamiento,
+
+00:15:46.600 --> 00:15:47.160
+haga cinco preguntas.
+
+00:15:47.360 --> 00:15:48.040
+¿Quién es el propietario
+
+00:15:48.040 --> 00:15:48.400
+de este entidad?
+
+00:15:48.540 --> 00:15:49.360
+¿A qué puede acceder?
+
+00:15:49.360 --> 00:15:50.100
+¿Cómo inicias eso?
+
+00:15:50.480 --> 00:15:51.220
+¿Dónde revisará alguien
+
+00:15:51.220 --> 00:15:51.760
+sus registros
+
+00:15:51.760 --> 00:15:53.220
+y cuándo se eliminará su acceso?
+
+00:15:53.580 --> 00:15:54.500
+Esas preguntas funcionan
+
+00:15:54.500 --> 00:15:55.340
+para una aplicación nueva,
+
+00:15:55.500 --> 00:15:56.380
+pero también exponen riesgos
+
+00:15:56.380 --> 00:15:56.920
+en aplicaciones
+
+00:15:56.920 --> 00:15:58.260
+que ya existen en su directorio.
+
+00:15:58.500 --> 00:15:59.320
+Una entidad de servicio
+
+00:15:59.320 --> 00:16:00.340
+antigua sin propietario,
+
+00:16:00.420 --> 00:16:01.140
+un secreto de cliente
+
+00:16:01.140 --> 00:16:01.840
+que nadie recuerda
+
+00:16:01.840 --> 00:16:02.680
+y permisos amplios
+
+00:16:02.680 --> 00:16:03.380
+que nadie puede explicar
+
+00:16:03.380 --> 00:16:04.520
+no deberían permanecer invisibles
+
+00:16:04.520 --> 00:16:05.340
+solo porque la aplicación
+
+00:16:05.340 --> 00:16:05.880
+todavía existe.
+
+00:16:06.240 --> 00:16:07.100
+No necesito una inmersión
+
+00:16:07.100 --> 00:16:07.640
+profunda en mensaje
+
+00:16:07.640 --> 00:16:08.160
+para comenzar.
+
+00:16:08.680 --> 00:16:09.560
+Necesito un inventario
+
+00:16:09.560 --> 00:16:10.620
+y la voluntad de preguntar
+
+00:16:10.620 --> 00:16:11.080
+qué está haciendo
+
+00:16:11.080 --> 00:16:12.000
+cada carga de trabajo.
+
+00:16:12.940 --> 00:16:13.120
+Entonces,
+
+00:16:13.220 --> 00:16:13.680
+¿cómo se realiza
+
+00:16:13.680 --> 00:16:14.200
+una verificación
+
+00:16:14.200 --> 00:16:15.220
+de identidad de carga de trabajo?
+
+00:16:15.660 --> 00:16:16.320
+Comience enumerando
+
+00:16:19.360 --> 00:16:20.600
+luego asigne un propietario
+
+00:16:20.600 --> 00:16:21.440
+real a cada una de ellas.
+
+00:16:21.800 --> 00:16:22.420
+Ese es el primer paso.
+
+00:16:22.760 --> 00:16:23.320
+A continuación,
+
+00:16:23.440 --> 00:16:24.160
+busque secretos de cliente
+
+00:16:24.160 --> 00:16:24.800
+ocultos en código,
+
+00:16:24.980 --> 00:16:25.720
+archivos de configuración
+
+00:16:25.720 --> 00:16:26.640
+y canalizaciones de compilación.
+
+00:16:26.860 --> 00:16:27.720
+Si una carga de trabajo
+
+00:16:27.720 --> 00:16:28.360
+de Azure puede usar
+
+00:16:28.360 --> 00:16:29.180
+una entidad administrada,
+
+00:16:29.280 --> 00:16:30.080
+muevala en esa dirección.
+
+00:16:30.720 --> 00:16:31.760
+Luego, revise los permisos,
+
+00:16:31.920 --> 00:16:32.660
+elimine las identidades
+
+00:16:32.660 --> 00:16:33.160
+que nadie usa
+
+00:16:33.160 --> 00:16:33.980
+y vigile los registros
+
+00:16:33.980 --> 00:16:34.600
+de inicio de sesión
+
+00:16:34.600 --> 00:16:35.420
+para detectar actividades
+
+00:16:35.420 --> 00:16:36.520
+que no coincidan con el trabajo.
+
+00:16:37.080 --> 00:16:38.120
+Una aplicación desatendida
+
+00:16:38.120 --> 00:16:38.960
+aún puede abrir puertas
+
+00:16:38.960 --> 00:16:39.640
+en toda su empresa.
+
+00:16:40.180 --> 00:16:41.140
+Trátela con el mismo cuidado
+
+00:16:41.140 --> 00:16:41.900
+que le daría una cuenta
+
+00:16:41.900 --> 00:16:42.460
+con privilegiación.

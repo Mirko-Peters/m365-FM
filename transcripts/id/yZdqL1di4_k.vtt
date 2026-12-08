@@ -1,0 +1,580 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.220
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang-orang ide dan teknologi, dan teknologi untuk masa depan pekerjaan.
+
+00:00:06.300 --> 00:00:09.720
+Aplikasi Azure Anda mungkin memiliki kata sandi yang tertulis di pengaturannya saat ini.
+
+00:00:10.360 --> 00:00:17.660
+Setiap login basis data, kunci API dan rahasia yang disalin ke dalam file konfigurasi adalah kunci yang dibiarkan terbuka dan jutaan diantaranya bocor setiap tahun.
+
+00:00:18.240 --> 00:00:22.060
+Microsoft membangun cara bagi aplikasi tersebut untuk membuktikan siapa dirinya tanpa menyimpan kredensial sama sekali.
+
+00:00:22.320 --> 00:00:28.220
+Ini disebut identitas terkelola dan berfungsi pada mesin virtual, layanan aplikasi, fungsi, dan daftar panjang layanan Azure lainnya.
+
+00:00:28.220 --> 00:00:35.480
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang-orang ide dan teknologi yang membentuk masa depan pekerjaan.
+
+00:00:35.980 --> 00:00:43.800
+Hari ini kita akan membahas identitas terkelola Azure, dan di akhir Anda akan melihat bagaimana aplikasi Anda mendapatkan token bagaimana perangkas kunci terbuka tanpa kata sandi dan jebakan yang menjebak pemula.
+
+00:00:44.720 --> 00:00:46.300
+Mengapa rahasia dalam kode menjadi masalah?
+
+00:00:46.880 --> 00:00:49.440
+Mulailah dengan pengaturan yang membuat hampir semua orang mendapat masalah.
+
+00:00:49.740 --> 00:00:55.880
+Aplikasi Anda perlu membaca dari basis data, memasukkan berkas ke akun penyimpanan, atau memanggil layan lain sehingga aplikasi harus memuktikan siapa dirinya.
+
+00:00:55.880 --> 00:01:00.480
+Di suatu tempat di sepanjang jalan, kata sandi, kunci atau rangkaan koneksi dibuat dan diserahkan ke aplikasi.
+
+00:01:01.460 --> 00:01:05.120
+Rahasia berakhir di berkas konfigurasi, variabel lingkungan, atau langsung ke dalam kode itu sendiri.
+
+00:01:05.980 --> 00:01:08.940
+Rahasia itu berfungsi dan untuk sementara tidak ada yang mikirkannya, lalu rahasia itu menggigit.
+
+00:01:09.300 --> 00:01:10.900
+Rahasia dalam kode Anda tidak akan tetap ada di kode.
+
+00:01:11.260 --> 00:01:16.020
+Rahasia itu akan dimasukkan ke kontrol sumber, dan bahkan jika Anda menghapusnya di komit berikutnya, rahasia itu akan tetap terkubur.
+
+00:01:16.280 --> 00:01:17.000
+Kit menyimpan semuanya.
+
+00:01:17.560 --> 00:01:22.580
+Rahasia yang sama akan diciplik ke dalam obrolan, ditempel ke tiket, atau dimasukkan ke dalam gambar kontainer secara tidak sengaja.
+
+00:01:22.580 --> 00:01:26.980
+Peneliti keamanan memindih repositori kode publik sepanjang waktu untuk mencari hal ini.
+
+00:01:27.940 --> 00:01:28.940
+Skalanya sulit diabaikan.
+
+00:01:29.600 --> 00:01:38.820
+Laporan penyebaran rahasia negara bagian GitGuardian menemukan bahwa hampir 29 juta rahasia baru yang dikodikan secara permanen didorong ke GitHub publik dalam satu tahun naik sekitar 30% dari tahun sebelumnya.
+
+00:01:40.040 --> 00:01:43.200
+Tim keamanan GitHub sendiri menghitung 39 juta kebocoran rahasia.
+
+00:01:43.420 --> 00:01:48.260
+Pada tahun 2024, satu studi akademis yang meletih lebih dari 80 juta berkas menemukan bahwa sepertiga berisiko.
+
+00:01:48.260 --> 00:01:52.100
+Ini bukanlah kesalahan kecil dan memalukan yang hanya dilakukan oleh orang yang ceroboh.
+
+00:01:52.820 --> 00:01:57.440
+Pelanggaran Capital One melibatkan penjurunan Credential Cloud dan berakhir dengan penyelesaian sebesar 190 juta.
+
+00:01:58.080 --> 00:02:01.140
+Jadi versi jujur dari cerita ini adalah bahwa rahasia adalah titik lemahnya.
+
+00:02:01.700 --> 00:02:07.060
+Anda dapat memindahkannya ke berangkas dan itu lebih baik daripada membiarkannya dalam kode tetapi Anda masih memiliki rahasia untuk diambil, disimpan.
+
+00:02:07.640 --> 00:02:12.880
+Bayangkan sebuah aplikasi yang tidak pernah harus menyimpan kunci sama sekali dan tidak pernah kehilangannya, itulah sebenarnya identitas terkelola.
+
+00:02:12.880 --> 00:02:17.820
+Dan karena identitas terkelola Anda adalah cara bagi sumber daya untuk masuk ke layanan lain tanpa kata sanik.
+
+00:02:18.240 --> 00:02:24.460
+Anda mengaktifkannya untuk sesuatu seperti mesin virtual atau aplikasi web dan Azure membuat identitas untuknya di dalam Microsoft Entra ID,
+
+00:02:25.300 --> 00:02:27.020
+direktori yang sama yang menyimpan akun pengguna Anda.
+
+00:02:27.580 --> 00:02:33.400
+Sejak saat itu, sumber daya tersebut adalah identitas asli di direktori tersebut dan Anda memberikan akses dengan cara yang sama seperti Anda memberikan akses kepada sesuatu.
+
+00:02:33.400 --> 00:02:35.280
+Microsoft menjelaskan manfaatnya dengan istilah yang sederhana.
+
+00:02:35.700 --> 00:02:39.060
+Anda tidak perlu mengelola kredensial dan kredensial tersebut bahkan tidak dapat Anda akses.
+
+00:02:39.340 --> 00:02:43.740
+Bagaimana terakhir itu penting karena rahasia yang tidak dapat Anda lihat adalah rahasia yang tidak dapat Anda tempel secara tidak sengaja ke dalam obrol.
+
+00:02:44.020 --> 00:02:46.080
+Jadi perubahannya mudah diucapkan dan besar dalam prakteknya.
+
+00:02:46.540 --> 00:02:50.220
+Alih aplikasi Anda menyimpan rahasia dan membuktikan bahwa rahasia itu miliknya, aplikasi tersebut menjadi identitas.
+
+00:02:50.820 --> 00:02:54.020
+Akses diberikan ke identitas bukan ke kunci bersama yang dapat disalin siapapun.
+
+00:02:54.660 --> 00:02:55.500
+Beberapa hal penting segera.
+
+00:02:56.240 --> 00:03:00.740
+Identitas terkelola bebas digunakan dan berfungsi dengan apapun yang menerima masuk Microsoft Entra.
+
+00:03:00.740 --> 00:03:06.360
+Di balik layar, Azure menangani kredensial untuk Anda dan merotasinya sesuai jadwal, jadi tidak ada yang perlu Anda ingat atau perbarui.
+
+00:03:06.860 --> 00:03:12.340
+Identitas yang sama, yang membaca rahasia juga dapat membaca baris basis data atau meletakkan file ke dalam penyimpanan selama Anda telah menyimpanan itu.
+
+00:03:12.900 --> 00:03:16.460
+Satu hal yang membingungkan orang adalah bahwa identitas terkewala tidak sama dengan pendaftaran aplikasi.
+
+00:03:16.920 --> 00:03:20.860
+Registrasi aplikasi memiliki dua bagian dalam direktori, objek aplikasi, dan prinsipal layanan,
+
+00:03:21.020 --> 00:03:24.640
+sedangkan identitas terkelola hanya memiliki prinsipal layanan karena tidak ada aplikasi yang didaftarkan.
+
+00:03:25.180 --> 00:03:27.280
+Itu hanyalah identitas yang dibuat Azure untuk sumber dayan.
+
+00:03:27.720 --> 00:03:28.200
+Itulah intinya.
+
+00:03:28.200 --> 00:03:32.800
+Aplikasi Anda memiliki nama dalam direktori dan dapat meminta akses menggunakan nama tersebut, bukan kertasan.
+
+00:03:32.960 --> 00:03:37.020
+Pertanyaan berikutnya adalah jenis identitas apa yang harus diberikan karena ada dua dan keduanya tidak dapat dipertaruh.
+
+00:03:37.480 --> 00:03:38.800
+Ditetapkan sistem dan ditetapkan punggung.
+
+00:03:39.280 --> 00:03:43.280
+Azure memberi Anda dua jenis identitas terkelola dan nama-nama tersebut memberitahu Anda sebagian besar hal yang perlu ada.
+
+00:03:43.680 --> 00:03:46.360
+Identitas yang ditetapkan sistem dibuat sebagai bagian dari sumber daya itu sendiri.
+
+00:03:47.000 --> 00:03:51.420
+Anda mengaktifkannya untuk mesin virtual atau aplikasi dan identitas tersebut lahir bersamanya dan mati bersama.
+
+00:03:51.420 --> 00:03:55.200
+Hapus sumber daya dan Azure akan menghapus identitas tersebut untuk Anda secara otomatik.
+
+00:03:55.640 --> 00:03:59.960
+Masalahnya adalah hanya satu sumber daya yang dapat menggunakannya dan namanya selalu cocok dengan nama sumber daya.
+
+00:03:59.960 --> 00:04:03.420
+Identitas yang ditetapkan pengguna bekerja secara perbeda.
+
+00:04:03.740 --> 00:04:08.460
+Anda membuatnya sendiri sebagai hal yang berdiri sendiri di Azure lalu Anda melampirkannya ke satu atau beberapa sumber daya.
+
+00:04:08.540 --> 00:04:12.980
+Ia memiliki masa pakainya sendiri jadi ia tidak akan hilang saat sumber daya hilang dan Anda menghapusnya sendiri saat selesai menggunakannya.
+
+00:04:13.520 --> 00:04:20.760
+Itu menyisakan pertanyaan tentang mana yang harus dipilih dan Microsoft memiliki rekomendasi yang jelas yaitu identitas yang ditetapkan pengguna lebih efisien dalam banyak situasi
+
+00:04:20.760 --> 00:04:23.060
+dan merupakan jenis yang direkomendasikan untuk layanan Microsoft.
+
+00:04:23.580 --> 00:04:25.660
+Alasannya bergantung pada seberapa banyak pembukuan yang Anda buat.
+
+00:04:26.020 --> 00:04:28.760
+Bayangkan empat mesin virtual yang semua yang perlu mengakses dua akun penyimpan.
+
+00:04:28.760 --> 00:04:33.940
+Jika setiap mesin memiliki identitas yang ditetapkan sistemnya sendiri, Anda akhirnya membuat delapan penetapan peran.
+
+00:04:34.280 --> 00:04:35.640
+Satu untuk setiap mesin di setiap akun.
+
+00:04:36.220 --> 00:04:39.200
+Jika kempannya berbagi satu identitas yang ditetapkan pengguna, Anda membuat dua.
+
+00:04:39.860 --> 00:04:45.180
+Anda mendapatkan akses yang sama untuk seberapa pekerjaan dengan jauh lebih sedikit untuk melacak kapan orang pergi dan mesin dibangun rumah.
+
+00:04:45.540 --> 00:04:47.780
+Ada situasi di mana penetapan pengguna adalah pilihan yang jelas.
+
+00:04:48.460 --> 00:04:51.860
+Jika Anda memutar sumber daya naik dan turun dengan cepat seperti lingkungan pengujian yang berumur pendek,
+
+00:04:51.860 --> 00:04:56.000
+identitas yang ditetapkan sistem dapat menumpuk dan mencapai batas kecepatan dan Azure mulai menolak permintaan.
+
+00:04:56.000 --> 00:04:58.220
+Identitas yang ditetapkan pengguna bersama menghindari.
+
+00:04:58.840 --> 00:05:01.680
+Hal yang sama berlaku untuk sumber daya identik yang memerlukan izin yang sama
+
+00:05:01.680 --> 00:05:06.980
+dan untuk kasus-kasus ketika Anda memerlukan identitas untuk ada sebelum sumber daya tersebut ada sehingga Anda dapat memberikan akses di awal.
+
+00:05:07.660 --> 00:05:08.860
+Sistem Assign menang dalam dua hal.
+
+00:05:09.620 --> 00:05:12.180
+Jika log Anda perlu menunjukkan sumber daya spesifik mana yang melakukan sesuatu,
+
+00:05:12.320 --> 00:05:15.520
+sistem Assign memberikannya kepada Anda karena setiap sumber daya membuat identitasnya sendiri.
+
+00:05:15.900 --> 00:05:20.340
+Dan jika Anda ingin izin menghilang saat sumber daya dihapus, sistem Assign akan menanganinya untuk Anda.
+
+00:05:21.040 --> 00:05:22.580
+Anda juga tidak harus memilih selam.
+
+00:05:23.100 --> 00:05:28.900
+Satu sumber daya dapat membawa identitas yang ditetapkan sistem dan satu atau beberapa identitas yang ditetapkan pengguna pada saat yang sama
+
+00:05:28.900 --> 00:05:34.260
+yang berguna ketika Anda menginginkan identitas bersama untuk pekerjaan umum dan identitas pribadi untuk pekerjaan sitif.
+
+00:05:34.520 --> 00:05:41.580
+Jadi, aturan praktisnya adalah memulai dengan identitas yang ditetapkan pengguna kecuali Anda memiliki alasan khusus untuk menginginkan identitas tersebut hidup dan mati dengan satu sumber daya.
+
+00:05:42.360 --> 00:05:43.340
+Bagaimana aplikasi Anda dapatkan?
+
+00:05:43.340 --> 00:05:49.000
+Identitas tidak melakukan apapun sampai aplikasi Anda menggunakannya dan cara kerjanya memiliki satu hal yang mengejutkan hampir semua orang.
+
+00:05:49.680 --> 00:05:52.160
+Ada empat langkah dan semuanya layak untuk diucapkan dengan langkah.
+
+00:05:52.340 --> 00:05:55.600
+Pertama, Anda membuat identitas, baik yang ditetapkan oleh sistem atau pengguna.
+
+00:05:55.780 --> 00:06:01.040
+Dan kedua, jika ditetapkan oleh pengguna, Anda lampirkan identitas tersebut ke sumber daya yang membutuhkannya seperti aplikasi web atau mesin virtual.
+
+00:06:01.240 --> 00:06:02.300
+Lalu lanjutkan kedua langkah terang.
+
+00:06:02.640 --> 00:06:06.580
+Ketiga, Anda memberikan akses identitas tersebut ke apapun yang perlu dijangkau yang akan dibahas sebentar lagi.
+
+00:06:06.940 --> 00:06:09.520
+Keempat, aplikasi Anda menggunakan identitas dari kode.
+
+00:06:09.520 --> 00:06:13.140
+Dan langkah tersebut adalah langkah yang penting, karena tidak ada kata sandi di dalamnya.
+
+00:06:13.840 --> 00:06:18.300
+Aplikasi Anda meminta token dari titik akhir lokal, dan platform menjawab berdasarkan tempat kode tersebut berjalan.
+
+00:06:18.640 --> 00:06:27.360
+Pada mesin virtual, titik akhir tersebut adalah Azure Instance Metadata Service yang berada di alamat khusus 169.4, 169.4, 169.4.
+
+00:06:28.380 --> 00:06:34.480
+Alamat tersebut hanya dapat dijangkau dari dalam sumber daya, dan permintaan tersebut harus menyertakan header metadata yang membantu blokir permintaan palsu.
+
+00:06:34.480 --> 00:06:38.960
+Di App Service dan Azure Functions, idenya sama, tetapi alamatnya berbeda.
+
+00:06:40.020 --> 00:06:45.300
+Azure memberikan titik akhir token lokal kepada aplikasi, melalui beberapa variabel lingkungan, dan aplikasi tersebut memanggilnya.
+
+00:06:46.240 --> 00:06:49.600
+Alamatnya berubah, tetapi idenya tidak, dan apapun itu, aplikasi tidak akan pernah melihat, kata sandi.
+
+00:06:49.900 --> 00:06:54.740
+Apapun itu, aplikasi mengirimkan permintaan yang menyebutkan layanan yang ingin dijangkau, dan Azure membalas dengan token.
+
+00:06:54.840 --> 00:07:00.660
+Token itu adalah token pembawa, yang berarti siapapun yang memegangi dapat menggunakannya dapat menggunakannya, dan token kedaluarsa dalam waktu sekitar 1 jam.
+
+00:07:00.660 --> 00:07:04.000
+Contoh Microsoft sendiri menunjukkan masa berlaku sekitar 3.600 detik.
+
+00:07:04.720 --> 00:07:06.860
+Sebagian besar pengembang tidak pernah menyentuh semua ini secara memang.
+
+00:07:07.240 --> 00:07:14.100
+Mereka menggunakan pustaka seperti pustaka Azure Identity atau pustaka Microsoft Authentication, dan pustaka itu menangani permintaan, token, dan penyegaran untuk mereka.
+
+00:07:14.680 --> 00:07:18.440
+Pengembang menulis baris kode yang mengatakan gunakan identitas, dan alurnya menghilang.
+
+00:07:19.120 --> 00:07:23.480
+Bagian yang mengejutkan orang adalah bahwa ada kredensial di balik semua ini, dan Anda tidak pernah melihatnya.
+
+00:07:23.860 --> 00:07:28.360
+Azure mengulanya sebagai sertifikat, dan kedaluarsa setiap 90 hari, dan digulirkan setelah 40 hari.
+
+00:07:28.360 --> 00:07:31.400
+Anda tidak menyimpannya, Anda tidak menyalirnya, dan Anda tidak mengutat.
+
+00:07:31.680 --> 00:07:34.460
+Itulah inti dari pemberian akses dengan penetapan peran.
+
+00:07:35.200 --> 00:07:38.940
+Mendapatkan token membuktikan siapa aplikasi Anda, tetapi tidak menentukan aplikasi tersebut.
+
+00:07:39.480 --> 00:07:42.700
+Itulah tugas penetapan peran, dan ini adalah langkah yang paling sering dilewati oleh pemula.
+
+00:07:43.040 --> 00:07:43.900
+Pikirkan dalam dua bagian.
+
+00:07:44.320 --> 00:07:47.040
+Token adalah ID aplikasi, dan penetapan peran adalah slip easy.
+
+00:07:47.540 --> 00:07:52.920
+Anda mengambil identitas dan memberinya peran pada sumber daya tertentu seperti reader pada akun penyimpanan atau peran secrets pada Kivo.
+
+00:07:52.920 --> 00:07:58.800
+Anda juga memilih cakupannya, sehingga peran tersebut dapat berlaku untuk satu sumber daya, seluruh grup sumber daya, atau seluruh langganan.
+
+00:07:59.540 --> 00:08:03.880
+Tanpa slip easy tersebut, aplikasi dapat muncul dengan ID yang sempurna dan tetap ditolak di pintu.
+
+00:08:04.200 --> 00:08:10.160
+Di sinilah banyak orang terjebak karena mereka mengaktifkan identitas terkelola, menjalankan kode mereka-kode mereka, dan melihatnya tidak ada yang rusak.
+
+00:08:10.600 --> 00:08:13.560
+Identitas tersebut belum memiliki akses, jadi Azure menolak permintaan tersebut.
+
+00:08:13.980 --> 00:08:18.100
+Saat Anda memberikan akses tersebut, berikan peran terkecil yang dapat melakukan untuk Microsoft bersikap terus terang tentang hal ini.
+
+00:08:18.100 --> 00:08:22.000
+Jika aplikasi Anda hanya perlu membaca di akun penyimpanan, jangan berikan akses tulis juga.
+
+00:08:22.500 --> 00:08:31.420
+Apapun yang Anda lakukan, jangan jadikan identitas sebagai kontributor pada seluruh langganan, karena setiap izin tambahan akan memperlebar kerusakan jika identitas tersebut dikompromikan.
+
+00:08:31.800 --> 00:08:34.860
+Orang keamanan menyebutnya radius ledakan dan tujuannya adalah untuk membuatnya tetap.
+
+00:08:35.220 --> 00:08:37.580
+Kabar baiknya adalah ini sebagian besar merupakan pekerjaan dukrik.
+
+00:08:37.980 --> 00:08:43.520
+Di portal Azure, Anda membuka sumber daya target, menambahkan penetapan peran, dan memilih identitas yang Anda buat tanpa memerlukan kode.
+
+00:08:43.960 --> 00:08:44.960
+Jadi polanya tetap konsisten.
+
+00:08:44.960 --> 00:08:48.660
+Buat identitas, berikan peran dan baru setelah itu, biarkan aplikasi Anda menggunakannya.
+
+00:08:49.360 --> 00:08:51.160
+Token didahulukan dan izin di kemudian hari.
+
+00:08:52.380 --> 00:08:53.660
+Mencapai keyfault tanpa kata sandi.
+
+00:08:54.360 --> 00:08:57.080
+Contoh yang membuat klik ini bagi kebanyakan orang adalah Azure keyfault.
+
+00:08:57.580 --> 00:09:00.380
+Keyfault adalah tempat tim menyimpan rahasia, kunci, dan sertifikat mereka.
+
+00:09:01.120 --> 00:09:02.160
+Pola yang biasa berjalan seperti itu.
+
+00:09:02.460 --> 00:09:07.440
+Anda menyimpan kata sandi basis data di perangkas yang cerdas, tetapi kemudian aplikasi Anda memerlukan kata sandi untuk masuk ke perang.
+
+00:09:07.700 --> 00:09:11.840
+Anda telah memecahkan satu masalah dan membuat salinan yang lebih kecil, dan sekarang ada rahasia yang menjaga rahasia.
+
+00:09:12.180 --> 00:09:13.500
+Identitas terkelola mutus lingkaran.
+
+00:09:13.500 --> 00:09:15.800
+Tapi, aplikasi Anda meminta token untuk keyfault.
+
+00:09:16.200 --> 00:09:20.000
+Dan karena Anda memberi identitas peran di berangkas itu, aplikasi dapat membaca rahasia itu secara langsung.
+
+00:09:20.320 --> 00:09:23.420
+Tidak ada kata sandi, tidak ada string koneksi, dan tidak ada yang disimpan dalam pengantuan aplikasi.
+
+00:09:23.880 --> 00:09:26.660
+Satu detail membuat orang tersandung di sini, dan itu perlu diulang.
+
+00:09:27.380 --> 00:09:28.620
+Token yang valid saja tidak cukup.
+
+00:09:29.220 --> 00:09:35.680
+Microsoft mengatakan dengan jelas bahwa keyfault menolak panggilan Anda, bahkan ketika Anda menggunakan token yang valid jika identitas belum diberi akses ke berangkas itu.
+
+00:09:36.500 --> 00:09:38.400
+Jadi token dan penetapan peran harus selaras.
+
+00:09:38.860 --> 00:09:41.300
+Dan jika Anda tidak mengingat hal lain tentang akses, ingatlah itu.
+
+00:09:41.300 --> 00:09:44.220
+Setelah selaras, aplikasi membaca rahasianya dan melanjutkan harinya.
+
+00:09:44.360 --> 00:09:46.420
+Dan tidak ada kredensial yang dapat dibucorkan oleh siapapun.
+
+00:09:46.640 --> 00:09:51.840
+Pengembang baru di tim Anda tidak pernah diberi kata sandi basis data, karena kata sandi itu tidak pernah ada di laptop sejak awal.
+
+00:09:52.640 --> 00:09:55.840
+Saat itulah seluruh ide berhenti diabstraksikan di tempat identitas terkelola bekerja.
+
+00:09:55.840 --> 00:09:59.980
+Sekarang Anda mungkin bertanya-tanya apakah ini hanya berfungsi untuk beberapa pengaturan sebelumnya.
+
+00:10:00.060 --> 00:10:03.020
+Tidak karena daftar layanan yang mendukung identitas terkelola sangat panjang.
+
+00:10:03.520 --> 00:10:10.180
+Daftar milik Microsoft sendiri mencakup Azure App Service dan Azure Functions mesin virtual dan set skala mesin virtual dan set skala mesin virtual serta Azure Kubernetes Service.
+
+00:10:10.840 --> 00:10:19.220
+Daftar ini juga mencakup aplikasi container dan instance container, aplikasi logika, pabrik data, hub peristiwa, bus layanan, Azure SQL, dan akun penyimpanan, beserta banyak lainnya.
+
+00:10:19.220 --> 00:10:23.800
+Jika Anda menjalankan hampir semua hal di Azure, kemungkinan besar itu dapat membawa identitas terkelola.
+
+00:10:24.360 --> 00:10:25.440
+Aturan di padaftar itu cerhana.
+
+00:10:26.100 --> 00:10:31.980
+Identitas terkelola berfungsi dengan layanan yang menerima masuknya Microsoft Entra, dan karena semakin banyak layanan yang mengadopsinya, daftarnya terus bertambah.
+
+00:10:32.420 --> 00:10:34.480
+Jadi periksa dokumentasi terkini untuk apapun yang Anda gunakan.
+
+00:10:35.280 --> 00:10:39.980
+Ada bonus di sini yang sering terlewatkan oleh pemula, yaitu bahwa hal itu melampaui jangkauan layanan Microsoft.
+
+00:10:40.580 --> 00:10:44.340
+Aplikasi Anda sendiri juga dapat menjadi target selama menerima token Microsoft Entra.
+
+00:10:44.340 --> 00:10:51.200
+Itu berarti API internal Anda dapat mempercayai identitas terkelola, dengan cara yang sama seperti mempercayai login pengguna tanpa Anda bangun sistem kata sandi terpisah untuk.
+
+00:10:52.060 --> 00:10:57.800
+Ini juga berarti Anda tidak perlu membagikan kata sandi bersama ke tim lain, yang berarti satu rahasia yang beredar di organisasi Anda berkurang.
+
+00:10:58.200 --> 00:10:58.960
+Jadi jangkauannya luas.
+
+00:10:59.520 --> 00:11:04.260
+Mesin virtual, aplikasi web, fungsi container, dan layan data di baliknya semuanya dapat menggunakan ini,
+
+00:11:04.520 --> 00:11:09.420
+yang menjadi alasan mengapa ini menjadi jawaban default tentang bagaimana aplikasi cloud harus membuktikan siapa mereka.
+
+00:11:10.420 --> 00:11:11.500
+Rangkap yang harus diwaspadat.
+
+00:11:11.500 --> 00:11:17.060
+Tidak ada yang bebas dari kompromi dan identitas terkelola memiliki beberapa sisi tajam yang perlu diketahui sebelum Anda mengandalkannya.
+
+00:11:17.540 --> 00:11:20.360
+Yang pertama adalah bahwa batasan keamanan adalah sumber daya itu sendiri.
+
+00:11:20.740 --> 00:11:26.160
+Dalam kata-kata Microsoft, kode apapun yang berjalan pada mesin virtual dapat meminta token untuk identitas terkelola apapun pada mesin tersebut.
+
+00:11:26.400 --> 00:11:31.020
+Jadi, jika seseorang dapat menjalankan kode mereka sendiri pada sumber daya Anda, mereka dapat bertindak sebagai identitas dengan semua izin.
+
+00:11:31.220 --> 00:11:35.400
+Itu sebenarnya bukan cacat, itu desainnya, tetapi itu berarti identitas hanya seaman sumber daya tempatnya berada.
+
+00:11:35.840 --> 00:11:36.140
+Tempatnya.
+
+00:11:36.140 --> 00:11:38.640
+Itu mengarah langsung ke perangkap kedua, yaitu jalur eskalasi.
+
+00:11:38.640 --> 00:11:45.700
+Jika Anda membiarkan seseorang menjalankan kode pada sumber daya yang memiliki identitas terkelola, Anda secara efektif telah menyerahkan semua yang dapat dijangkau identitas itu kepada mereka.
+
+00:11:45.800 --> 00:11:46.960
+Microsoft memberikan contoh angel.
+
+00:11:47.420 --> 00:11:50.840
+Identitas terkelola dengan akses baca dan tulis ke akun penyimpanan dilampirkan ke aplikasi logika.
+
+00:11:51.240 --> 00:11:57.640
+Dan kini siapapun yang dapat menjalankan kode di aplikasi logika tersebut dapat membaca dan menulis akun penyimpanan tersebut dapat membaca dan menulis akun penyimpanan tersebut meskipun mereka tidak pernah memiliki akses langsung ke sana.
+
+00:11:57.760 --> 00:11:59.040
+Dan tiada dengan siapa yang dapat menjalankan dengan kode.
+
+00:11:59.040 --> 00:12:03.940
+Hal ketiga adalah perubahan izin memerlukan waktu dan inilah yang membuat orang mencari bug yang tidak ada.
+
+00:12:04.460 --> 00:12:09.820
+Azure menyimpan token dalam CC selama sekitar 24 jam, jadi jika Anda mengubah penetapan peran, perlu waktu berjam-jam agar penyimpanan sebut benar-benar-benar.
+
+00:12:09.980 --> 00:12:16.020
+Anda tidak dapat memaksa penyegaran, yang berarti perbaikan yang baru saja Anda buat mungkin tidak muncul hingga nanti dan itu membingungkan jika Anda tidak tahu itu akan terjadi.
+
+00:12:16.180 --> 00:12:17.980
+Keempat, identitas terkelola tidak melintasi penyawa.
+
+00:12:17.980 --> 00:12:22.840
+Identitas tersebut tidak berfungsi di berbagai direktori, jadi Anda tidak dapat menggunakannya untuk menjangkau sumber daya di penyawa orang lain.
+
+00:12:23.020 --> 00:12:26.780
+Dan jika Anda memindahkan langganan ke direktori baru, identitas tersebut tidak disertak.
+
+00:12:27.160 --> 00:12:29.080
+Anda harus membuatnya ulang dan memberikan akses lagi.
+
+00:12:29.360 --> 00:12:30.560
+Terakhir, perhatikan pembersihan.
+
+00:12:30.880 --> 00:12:38.100
+Menghapus identitas terkelola tidak menghapus penetapan perannya, jadi Anda akan melihat entry sisa yang menyatakan identitas tidak ditemukan dan entry tersebut harus dihapus secara manual.
+
+00:12:38.560 --> 00:12:44.000
+Menghapus identitas juga tidak serta-merta menghapus token yang telah diberikan karena token tersebut tetap berlaku hingga ke daluarsa.
+
+00:12:44.580 --> 00:12:47.180
+Jangka waktu tersebut biasanya sekitar 1 jam, tetapi perlu diingat.
+
+00:12:47.180 --> 00:12:48.980
+Ada beberapa hal yang perlu diperhatikan juga.
+
+00:12:49.600 --> 00:12:55.440
+Identitas terkelola tidak tersedia untuk aplikasi yang disebarkan di Azure Arc dan platform klasik Azure Cloud Services yang lama tidak mendukungnya sama sekali.
+
+00:12:56.120 --> 00:13:02.480
+Semua ini tidak akan membuat Anda takut karena ini adalah detail yang Anda pelajari sekali dan kemudian Anda tetapkan ke dalam cara Anda menyebarkan dan jauh lebih murah daripada kunjang.
+
+00:13:03.420 --> 00:13:05.080
+Rekap cepat dan satu pertanyaan.
+
+00:13:05.120 --> 00:13:06.520
+Jadi berikut adalah keseluruhannya dalam beberapa.
+
+00:13:07.200 --> 00:13:11.340
+Identitas terkelola menukar rahasia yang tersimpan dengan identitas yang dibuat dan dikelola Azure untuk Anda.
+
+00:13:11.340 --> 00:13:18.520
+Anda memilih sistem yang ditetapkan saat Anda ingin identitas tersebut aktif dan mati dengan satu sumber daya dan ditetapkan pengguna saat Anda ingin membagikannya dan mengelolahnya secara terbisa.
+
+00:13:18.800 --> 00:13:24.780
+Anda memberikan akses dengan penetapan peran dan baru setelah itu aplikasi Anda meminta titik akhir lokal untuk token perumur pendek yang tidak pernah disimpannya.
+
+00:13:25.200 --> 00:13:27.800
+Satu ide yang perlu diingat adalah bahwa kemenangan sebenarnya adalah menghapus rahasia.
+
+00:13:27.800 --> 00:13:33.620
+Bukan menyembunyikannya dengan lebih baik jadi tidak ada yang bocor, tidak ada yang perlu di-screenshot, tidak ada yang perlu di-screenshot, dan tidak ada yang perlu di-screenshot, dan tidak ada yang perlu di-bakan untuk diputang.
+
+00:13:33.700 --> 00:13:34.660
+Sekarang ini adalah pertanyaan saya untuk Anda.
+
+00:13:34.960 --> 00:13:38.680
+Jika berkasih Anda tidak perlu menyimpan kata sandi lagi, apa hal pertama yang tidak akan Anda khawatirkan lagi?
+
+00:13:39.000 --> 00:13:44.500
+Jika Anda ingin lebih banyak topik, Microsoft dijelaskan tanpa jargon, perlangganan M365FM, dan saya akan bertemu Anda di sesi berikut.

@@ -1,0 +1,2029 @@
+WEBVTT
+
+00:00:00.430 --> 00:00:06.750
+Peu pour 12 jours dédiés à Microsoft 365 Copilot, l'IA, Azure et aux personnes qui façonnent, l'avenir du travail.
+
+00:00:07.950 --> 00:00:12.010
+En janvier prochain, M365 Con est de retour et nous voyons encore plus grand.
+
+00:00:13.030 --> 00:00:18.170
+Rejoignez-nous pour des sessions en direct, des démonstrations concrètes et des conseils pratiques d'experts et de MVPs du monde entier.
+
+00:00:18.890 --> 00:00:21.250
+Fini les diapositives génériques et le jargon interminable.
+
+00:00:22.090 --> 00:00:23.150
+Nous nous attaquons aux vrais défis.
+
+00:00:23.910 --> 00:00:28.550
+Copilot Studio, Agent IA, Fabrique, Sécurité, Gouvernance et Automatisation.
+
+00:00:28.550 --> 00:00:34.310
+Que vous soyez professionnel de l'informatique, développeur ou dirigeant d'entreprise, des sessions sont conçues pour vous.
+
+00:00:35.650 --> 00:00:39.870
+Sur 10 jours complets, explorez de multiples technologies et connectez-vous à une communauté mondiale.
+
+00:00:41.010 --> 00:00:44.230
+Suivez le direct et rapportez des perspectives concrètes à votre organisation.
+
+00:00:45.270 --> 00:00:47.790
+Janvier 2027, 10 jours, une seule communauté.
+
+00:00:48.110 --> 00:00:50.990
+Microsoft, les inscriptions sont désormais ouvertes.
+
+00:00:51.890 --> 00:00:55.590
+Rendez-vous sur m365con.net pour réserver votre place dès aujourd'hui.
+
+00:00:55.590 --> 00:00:59.590
+C'est m365con.net à...
+
+00:00:59.590 --> 00:01:04.570
+Scrivez-vous sur m365con.net et rendez-vous en janvier pour le direct.
+
+00:01:05.410 --> 00:01:09.310
+Avez-vous déjà regardé une liste SharePoint en vous demandant si ces données cherchaient à vous nuire ?
+
+00:01:09.310 --> 00:01:10.850
+Des lignes et des colonnes partout ?
+
+00:01:10.850 --> 00:01:14.350
+Et la seule façon d'en tirer quelque chose est de cliquer sur exporter vers Excel pour la 400e fois.
+
+00:01:14.770 --> 00:01:15.730
+Voici ce que nous allons corriger aujourd'hui.
+
+00:01:15.730 --> 00:01:19.470
+Premièrement, comment connecter directement des listes SharePoint à Power BI.
+
+00:01:20.150 --> 00:01:21.910
+Deuxièmement, comment nettoyer tout ça avec Power Query.
+
+00:01:22.730 --> 00:01:27.090
+Et troisièmement, comment publier et intégrer le rapport final directement dans SharePoint pour que les utilisateurs le voient.
+
+00:01:28.210 --> 00:01:31.070
+Il y a une erreur que les gens font presque toujours au moment d'établir cette connexion.
+
+00:01:31.470 --> 00:01:32.210
+Nous y viendrons tout à l'heure.
+
+00:01:32.510 --> 00:01:37.930
+Mais d'abord, parlons de la raison pour laquelle les listes SharePoint semblent correctes jusqu'au moment où vous leur posez une vraie question ou vraie question.
+
+00:01:38.730 --> 00:01:41.730
+Pourquoi les listes SharePoint sont géniales jusqu'au jour où elles ne sont plus ?
+
+00:01:41.730 --> 00:01:44.350
+Travailler avec une liste SharePoint comptant quelques centaines de lignes.
+
+00:01:44.670 --> 00:01:45.850
+A première vue, elle semble inoffensive.
+
+00:01:46.450 --> 00:01:49.630
+Une grille propre des colonnes ordonnées, le genre de choses qui fait croire à un manager que tout va bien.
+
+00:01:50.270 --> 00:01:55.470
+Mais dès que quelqu'un en réunion demande « quels projets sont en retard ? », cette grille calme devient soudainement un piège.
+
+00:01:56.090 --> 00:01:58.290
+Vous commencez à faire défiler, filtrer bidouiller les zones de recherche.
+
+00:01:59.410 --> 00:02:03.210
+Et au lieu d'avoir une vision claire, vous perdez 10 minutes en espérant que votre dernier filtre n'a pas annulé le précédent.
+
+00:02:03.950 --> 00:02:04.810
+Voici la vérité toute simple.
+
+00:02:05.070 --> 00:02:06.470
+Les listes SharePoint excellent dans une chose.
+
+00:02:06.650 --> 00:02:07.650
+Collecter et stocker des éléments.
+
+00:02:08.170 --> 00:02:10.430
+Tâches, problèmes, jalons, risques.
+
+00:02:11.730 --> 00:02:13.650
+Vous pouvez continuer à ajouter des lignes et des colonnes.
+
+00:02:14.070 --> 00:02:15.150
+Cela reste assez convivial.
+
+00:02:15.770 --> 00:02:18.550
+Le problème survient quand vous arrêtez de stocker pour commencer à poser des questions.
+
+00:02:19.570 --> 00:02:26.310
+C'est là que la liste cesse d'être un suivi pratique et ressemble à un tableur glorifié coincé dans SharePoint avec moitié, moins de flexibilité.
+
+00:02:27.010 --> 00:02:28.910
+Alors que Microsoft aime appeler cela de la collaboration,
+
+00:02:29.430 --> 00:02:32.470
+cela signifie en réalité plusieurs personnes qui plissent les yeux devant la même grille interminable
+
+00:02:32.470 --> 00:02:34.810
+en faisant semblant que les menus de filtrage équivalent à du travail d'équipe.
+
+00:02:35.390 --> 00:02:37.850
+Des filtres à 20 clics ne sont pas de la collaboration, ce sont une punition.
+
+00:02:37.850 --> 00:02:41.090
+C'est comme inviter 10 collègues à partager un classeur et à appeler ça de l'ignoration,
+
+00:02:41.270 --> 00:02:43.510
+juste parce que tout le monde est entassé autour du même tiroir.
+
+00:02:44.270 --> 00:02:45.170
+Le modèle est cohérent.
+
+00:02:45.630 --> 00:02:47.530
+Les données ne sont pas le problème, c'est la navigation.
+
+00:02:48.170 --> 00:02:51.390
+L'interface en grille de SharePoint a été conçue pour le stockage, pas pour l'analyse.
+
+00:02:51.990 --> 00:02:55.710
+Trouver de vraies réponses et la version numérique d'une déambulation dans un sous-sol rempli de boîtes sans étiquettes,
+
+00:02:56.350 --> 00:02:56.790
+vous creusez.
+
+00:02:57.070 --> 00:02:58.970
+Mais vous n'êtes jamais totalement certain d'avoir trouvé la bonne.
+
+00:02:59.510 --> 00:03:02.670
+Et comme personne n'a le temps pour ça, les utilisateurs se rabattent sur la béquille universelle.
+
+00:03:03.030 --> 00:03:03.770
+Exportée vers Excel.
+
+00:03:03.770 --> 00:03:05.970
+Mais voici ce qui se passe réellement avec cette manœuvre.
+
+00:03:06.390 --> 00:03:07.990
+Vous venez simplement de déplacer le désordre dans une autre pièce.
+
+00:03:08.270 --> 00:03:11.490
+Voilà maintenant à vous battre avec des tableaux croisés dynamiques, des graphiques maladroits et des fichiers dupliqués.
+
+00:03:11.750 --> 00:03:14.130
+Une personne enregistre une version filtrée par GA en retard à GA,
+
+00:03:14.250 --> 00:03:16.050
+une autre une version filtrée par GA projet X et GA,
+
+00:03:16.170 --> 00:03:19.270
+et trois jours plus tard, personne ne peut s'accorder sur le fichier Excel officiel, officiel.
+
+00:03:20.310 --> 00:03:21.870
+Microsoft se vante d'un travail d'équipe moderne,
+
+00:03:21.930 --> 00:03:24.790
+mais ce que vous avez à la place, c'est un sentiment déjà vu des feuilles de calcul de 2004,
+
+00:03:24.910 --> 00:03:26.510
+désormais piégées dans les fiches de discussion de Teams.
+
+00:03:27.550 --> 00:03:30.670
+Quels sont exactement les problèmes fondamentaux des listes SharePoint pour l'analyse ?
+
+00:03:30.670 --> 00:03:33.210
+Trois choses reviennent sans cesse. Le filtrage, la confiance et l'échelle.
+
+00:03:33.570 --> 00:03:34.630
+Le filtrage est lent et pénible.
+
+00:03:35.030 --> 00:03:36.610
+Perdez un temps fou, rien qu'en essayant de segmenter les données.
+
+00:03:37.230 --> 00:03:40.310
+La confiance en prend un coup, car une fois que chacun a exporté sa propre copie Excel,
+
+00:03:40.410 --> 00:03:41.590
+plus personne ne sait quel chiffre est le bon.
+
+00:03:42.090 --> 00:03:43.610
+Et l'échelle, c'est là que tout s'effondre vraiment.
+
+00:03:44.250 --> 00:03:45.230
+Une liste de 50 lignes, ça va.
+
+00:03:45.990 --> 00:03:47.470
+Une liste de 2000 lignes, c'est de la mélasse.
+
+00:03:48.230 --> 00:03:51.270
+Chaque clic est lent à charger, les filtres saturent, et tout le système vous résiste.
+
+00:03:51.910 --> 00:03:54.030
+Bien que les performances dépendent techniquement des seuils de liste,
+
+00:03:54.030 --> 00:03:56.010
+des types de colonnes et de la configuration du navigateur,
+
+00:03:56.150 --> 00:03:58.130
+personne en plein milieu d'une échéance ne s'en soucie.
+
+00:03:58.550 --> 00:03:59.790
+L'expérience semble cassée.
+
+00:04:00.370 --> 00:04:01.210
+C'est pour ça que les gens abandonnent.
+
+00:04:01.590 --> 00:04:04.170
+Ce n'est pas que leurs données sont mauvaises, c'est que la vue masque l'histoire.
+
+00:04:04.910 --> 00:04:08.550
+Une liste SharePoint vous permettra volontiers de stocker chaque élément que votre équipe a imaginé,
+
+00:04:08.670 --> 00:04:09.970
+mais dès que vous essayez d'en tirer du sens,
+
+00:04:10.730 --> 00:04:13.690
+vous retrouvez à exporter, filtrer, ou vous disputer sur l'exactitude.
+
+00:04:14.510 --> 00:04:15.590
+Vous n'avez pas besoin de plus d'export.
+
+00:04:16.010 --> 00:04:18.470
+Vous avez besoin d'une vue qui raconte l'histoire, et c'est là le point clé.
+
+00:04:18.910 --> 00:04:21.410
+Le problème n'est pas les données, c'est la façon dont nous sommes forcés de les regarder.
+
+00:04:21.750 --> 00:04:24.890
+Et c'est exactement pourquoi, lors de la deuxième étape de notre feuille de route,
+
+00:04:24.890 --> 00:04:27.970
+nous vous montrerons comment Power BI élimine tout ce cauchemar de filtrage manuel
+
+00:04:27.970 --> 00:04:30.130
+pour enfin vous apporter des insights sans le travail fastidieux.
+
+00:04:30.530 --> 00:04:32.790
+Parce que les listes ont leurs limites, et pour qu'elles soient réellement utiles,
+
+00:04:32.970 --> 00:04:35.650
+il vous faut un outil conçu pour la clarté plutôt que pour vous compliquer la vie.
+
+00:04:35.970 --> 00:04:36.230
+La vie.
+
+00:04:36.870 --> 00:04:38.450
+C'est là qu'intervient la pièce suivante du puzzle,
+
+00:04:38.630 --> 00:04:41.510
+l'outil qui fait que les listes SharePoint ressemblent moins à des classeurs numériques
+
+00:04:41.510 --> 00:04:43.590
+et davantage à de vraies réponses à de vraies réponses.
+
+00:04:44.310 --> 00:04:46.770
+La bouée de sauvetage Power BI, avec ses pièges de licence,
+
+00:04:47.430 --> 00:04:48.510
+c'est là que les choses deviennent intéressantes.
+
+00:04:48.850 --> 00:04:51.730
+Power BI est l'outil qui sort enfin votre liste SharePoint du marasme
+
+00:04:51.730 --> 00:04:54.350
+pour en faire quelque chose de réellement lisible, lisible.
+
+00:04:55.170 --> 00:04:56.350
+Connectez la liste à Power BI,
+
+00:04:56.830 --> 00:04:59.290
+et soudainement vous ne faites plus défiler des lignes interminables,
+
+00:04:59.470 --> 00:05:01.990
+vous visualisez des graphiques, des segments et des tableaux de bord
+
+00:05:01.990 --> 00:05:03.450
+qui vous apportent des réponses en quelques secondes
+
+00:05:03.450 --> 00:05:04.650
+plutôt que des mots de tête en quelques minutes.
+
+00:05:05.550 --> 00:05:06.090
+Mais il y a un piège,
+
+00:05:06.550 --> 00:05:07.790
+vous ne pouvez même pas toucher à cette magie
+
+00:05:07.790 --> 00:05:09.890
+avant d'avoir survécu à labyrinthe des licences Microsoft.
+
+00:05:10.490 --> 00:05:12.370
+Et laissez-moi vous dire que les options peuvent sembler aussi claires
+
+00:05:12.370 --> 00:05:14.650
+qu'un formulaire fiscal rédigé en trois langues à la fois.
+
+00:05:15.310 --> 00:05:17.890
+Power BI gratuit, pro, premium, capacité fabrique,
+
+00:05:17.970 --> 00:05:20.630
+c'est un buffet où l'on n'est jamais vraiment sûr de ce qu'on a le droit de manger.
+
+00:05:20.630 --> 00:05:22.310
+Appelons un chat un chat.
+
+00:05:22.690 --> 00:05:25.570
+Au fond, Power BI transforme des tableaux ennuyeux en véritables histoires.
+
+00:05:26.210 --> 00:05:28.730
+Au lieu de cliquer dix fois sur des filtres pour savoir quels projets sont en retard,
+
+00:05:28.810 --> 00:05:30.430
+vous obtenez un visuel avec des barres et des couleurs
+
+00:05:30.430 --> 00:05:31.710
+qui indiquent immédiatement ce qui traîne.
+
+00:05:32.490 --> 00:05:33.870
+Même données SharePoint, perspective différente.
+
+00:05:34.350 --> 00:05:35.410
+Désormais, le sens saute aux yeux
+
+00:05:35.410 --> 00:05:37.270
+plutôt que de se cacher dans la cellule H209.
+
+00:05:37.710 --> 00:05:39.190
+C'est avec les licences que la réalité nous rattrape.
+
+00:05:39.450 --> 00:05:40.990
+En général, la version gratuite est idéale
+
+00:05:40.990 --> 00:05:42.170
+si vous créez des rapports juste pour vous,
+
+00:05:42.250 --> 00:05:44.190
+pour bricoler, tester ou mettre en place des visuels
+
+00:05:44.190 --> 00:05:45.130
+que vous seuls comptez regarder.
+
+00:05:45.850 --> 00:05:47.750
+Mais si vous voulez vraiment partager des rapports avec vos collègues,
+
+00:05:47.750 --> 00:05:51.010
+dans de nombreux tenants, cela signifie que tout le monde doit avoir une licence pro.
+
+00:05:51.610 --> 00:05:54.270
+Le modèle pro par utilisateur est celui que choisissent la plupart des entreprises.
+
+00:05:54.730 --> 00:05:56.310
+Il convient bien aux petites et moyennes structures.
+
+00:05:56.810 --> 00:05:58.510
+Si votre tenant utilise une capacité premium,
+
+00:05:58.630 --> 00:05:59.830
+le partage peut fonctionner différemment.
+
+00:06:00.150 --> 00:06:01.470
+Vous donnez un accès lié à la capacité
+
+00:06:01.470 --> 00:06:02.850
+plutôt qu'à une licence individuelle.
+
+00:06:03.450 --> 00:06:05.190
+L'essentiel est que le bon modèle dépend de votre configuration
+
+00:06:05.190 --> 00:06:06.810
+Microsoft 365 spécifique.
+
+00:06:07.210 --> 00:06:08.990
+La capacité premium, c'est généralement excessif,
+
+00:06:09.090 --> 00:06:10.790
+sauf si votre entreprise opère à très grande échelle.
+
+00:06:11.870 --> 00:06:13.890
+Grand nombre d'utilisateurs, rafraîchissement fréquent,
+
+00:06:14.010 --> 00:06:15.630
+modèles complexes, dans ces environnements vastes
+
+00:06:15.630 --> 00:06:16.690
+que le premium se justifie.
+
+00:06:17.290 --> 00:06:19.030
+Pour les petites structures, le premium ressemble surtout
+
+00:06:19.030 --> 00:06:21.390
+à l'achat d'une voiture de course alors qu'un simple bus urbain suffirait.
+
+00:06:21.910 --> 00:06:24.030
+Quant à fabrique, voyez cela comme la prochaine évolution
+
+00:06:24.030 --> 00:06:24.950
+de l'analyse chez Microsoft.
+
+00:06:25.610 --> 00:06:28.010
+C'est pertinent si votre DSI veut consolider des lacs de données,
+
+00:06:28.210 --> 00:06:30.450
+pas si votre problème immédiat est de nettoyer des tâches SharePoint.
+
+00:06:31.270 --> 00:06:33.050
+Voici une petite vérification rapide que vous pouvez faire demain.
+
+00:06:33.630 --> 00:06:36.030
+Demandez à votre administrateur de licence Microsoft 365
+
+00:06:36.030 --> 00:06:37.670
+comment votre tenant gère le partage Power BI.
+
+00:06:38.130 --> 00:06:40.050
+Est-ce une licence pro par utilisateur ou votre organisation
+
+00:06:40.050 --> 00:06:41.490
+utilise-t-elle une capacité premium ?
+
+00:06:41.490 --> 00:06:43.370
+Cette simple réponse vous évitera des heures d'incertitude.
+
+00:06:43.370 --> 00:06:45.530
+Restons pragmatiques, budgétisez les licences
+
+00:06:45.530 --> 00:06:46.830
+et l'étape où beaucoup d'équipes se font piéger.
+
+00:06:47.330 --> 00:06:48.190
+La règle empirique est simple.
+
+00:06:48.630 --> 00:06:50.570
+Prévoyez le budget pour une licence pro ou son équivalent premium
+
+00:06:50.570 --> 00:06:51.970
+pour ceux qui consomment réellement les rapports.
+
+00:06:52.490 --> 00:06:53.930
+N'achetez pas de licence pour tout le monde par défaut.
+
+00:06:54.330 --> 00:06:55.690
+Si quelqu'un n'ouvre jamais de tableau de bord,
+
+00:06:55.810 --> 00:06:56.590
+il n'a pas besoin de licence.
+
+00:06:57.670 --> 00:06:59.330
+Concentrez vos dépenses là où les utilisateurs tirent d'arrière.
+
+00:06:59.710 --> 00:07:01.390
+Voici un moyen simple de visualiser les licences
+
+00:07:01.390 --> 00:07:02.430
+sans vous noyer dans les métaphores.
+
+00:07:03.490 --> 00:07:05.090
+La version gratuite est comme un pass à usage unique.
+
+00:07:05.790 --> 00:07:06.590
+Vous pouvez parcourir le sentier,
+
+00:07:06.630 --> 00:07:07.690
+mais vous ne pouvez emmener personne avec vous.
+
+00:07:08.310 --> 00:07:09.390
+La version pro est votre pass de cours.
+
+00:07:09.390 --> 00:07:11.370
+Tous ceux qui ont le même ticket peuvent faire la randonnée ensemble.
+
+00:07:12.650 --> 00:07:15.110
+La version premium, c'est louer un bus et un chauffeur pour 1000 personnes,
+
+00:07:15.250 --> 00:07:16.270
+que vous remplissiez les sièges ou non.
+
+00:07:17.070 --> 00:07:17.350
+C'est tout.
+
+00:07:17.810 --> 00:07:19.730
+En résumé, les licences semblent complexes au départ,
+
+00:07:20.210 --> 00:07:21.570
+mais au-delà du marketing officiel,
+
+00:07:21.850 --> 00:07:24.490
+la plupart des organisations finissent par choisir pro ou premium
+
+00:07:24.490 --> 00:07:25.350
+selon leur taille.
+
+00:07:26.050 --> 00:07:27.490
+Tout le reste gratuit, buzzword fabrique,
+
+00:07:27.550 --> 00:07:28.850
+n'est pertinent que dans des cas particuliers.
+
+00:07:29.170 --> 00:07:30.490
+La démarche pratique consiste toujours à vérifier
+
+00:07:30.490 --> 00:07:32.450
+avec votre administrateur des licences avant de supposer quoi que ce soit.
+
+00:07:32.790 --> 00:07:33.410
+Soit dit en passant,
+
+00:07:33.610 --> 00:07:35.870
+si vous voulez une checklist claire détaillant les scénarios de licence
+
+00:07:35.870 --> 00:07:36.890
+et les configurations courantes,
+
+00:07:36.990 --> 00:07:38.850
+récupérez-la gratuitement sur M3665.
+
+00:07:39.390 --> 00:07:41.210
+Nous l'avons créé pour vous éviter de passer 3 jours à fouiller
+
+00:07:41.210 --> 00:07:42.190
+dans la documentation Microsoft,
+
+00:07:42.350 --> 00:07:44.270
+juste pour comprendre quel paramètre correspond à quelle licence.
+
+00:07:44.710 --> 00:07:45.570
+Quelle licence ?
+
+00:07:45.570 --> 00:07:46.450
+Une fois les licences réglées,
+
+00:07:46.510 --> 00:07:48.790
+vous pouvez arrêter de vous soucier des autorisations de partage
+
+00:07:48.790 --> 00:07:50.390
+et vous concentrer sur le vrai projet.
+
+00:07:50.970 --> 00:07:52.950
+Car le prochain obstacle ne concerne pas la paperasse,
+
+00:07:53.050 --> 00:07:55.990
+mais la tâche faussement simple de connexion à une liste SharePoint
+
+00:07:55.990 --> 00:07:57.350
+sans que tout explose.
+
+00:07:57.610 --> 00:07:58.350
+Sans que tout explose.
+
+00:07:59.130 --> 00:08:01.250
+Connecter des listes SharePoint sans tout casser.
+
+00:08:01.890 --> 00:08:04.310
+Connecter des listes SharePoint à Power BI semble simple,
+
+00:08:04.490 --> 00:08:06.910
+mais ceux qui ont essayé savent que c'est plutôt comme résoudre un puzzle
+
+00:08:06.910 --> 00:08:09.250
+à moitié fini laissé sur votre bureau par Microsoft,
+
+00:08:09.390 --> 00:08:12.210
+La bonne nouvelle, c'est qu'il existe une méthode correcte.
+
+00:08:12.990 --> 00:08:16.390
+Si vous la suivez, vous vous épargnerez bien des messages d'erreurs tard le soir.
+
+00:08:17.010 --> 00:08:18.970
+La règle est simple, utilisez Power BI Desktop
+
+00:08:18.970 --> 00:08:20.710
+avec le connecteur de liste SharePoint Online.
+
+00:08:21.550 --> 00:08:23.350
+Ne vous laissez pas distraire par le bouton brillant exporter
+
+00:08:23.350 --> 00:08:25.830
+vers Power BI situé dans les listes SharePoint modernes.
+
+00:08:26.290 --> 00:08:27.230
+D'après notre expérience,
+
+00:08:27.450 --> 00:08:30.310
+ce raccourci fonctionne si vous voulez juste créer un tableau de bord basique pour vous-même,
+
+00:08:30.490 --> 00:08:32.230
+mais dès que vous avez besoin de mises à jour qualifiées,
+
+00:08:32.330 --> 00:08:34.370
+de visuels personnalisés ou de fonctionnalités avancées,
+
+00:08:34.370 --> 00:08:35.150
+tout s'effondre.
+
+00:08:35.610 --> 00:08:38.070
+Voyez cela comme emprunter un vélo pliable pour une traversée du pays.
+
+00:08:38.070 --> 00:08:39.830
+Ça avancera, mais vous le regretterez.
+
+00:08:40.290 --> 00:08:41.750
+Voici la marche à suivre, du début à l'avant.
+
+00:08:42.530 --> 00:08:45.190
+Ouvrez Power BI Desktop, cliquez sur Obtenir les données égues,
+
+00:08:45.550 --> 00:08:47.170
+choisissez Galis SharePoint Online égues
+
+00:08:47.170 --> 00:08:48.430
+et ne collez que l'URL du site,
+
+00:08:48.810 --> 00:08:49.570
+c'est-à-dire quelque chose comme
+
+00:08:49.570 --> 00:08:53.330
+https slash votre-nom.sharpoint.com slash sites slash nom du site.
+
+00:08:54.270 --> 00:08:55.810
+Ne collez pas le lien complet de la vue de liste
+
+00:08:55.810 --> 00:08:58.150
+avec Alitems.spx égues ou toute chaîne de requêtes.
+
+00:08:58.670 --> 00:08:59.430
+C'est un piège classique.
+
+00:09:00.350 --> 00:09:01.670
+Tenez-vous-en à l'adresse propre du site
+
+00:09:01.670 --> 00:09:04.350
+et le connecteur vous permettra de choisir la liste souhaitée à l'étape suivante.
+
+00:09:04.810 --> 00:09:06.690
+L'authentification mérite un avertissement spécifique.
+
+00:09:06.690 --> 00:09:09.330
+Vous serez souvent invité à vous connecter en cours de procédure
+
+00:09:09.330 --> 00:09:10.830
+et si vous utilisez le mauvais type de compte,
+
+00:09:10.930 --> 00:09:12.330
+cela échouera avec des erreurs confuses.
+
+00:09:13.010 --> 00:09:14.730
+Petit conseil, vérifiez que vous connectez bien
+
+00:09:14.730 --> 00:09:17.470
+avec votre compte professionnel et non un compte Microsoft personnel.
+
+00:09:18.310 --> 00:09:20.310
+Si vous voyez une liste de contenu étrange au lieu de vos données,
+
+00:09:20.470 --> 00:09:22.890
+revenez en arrière pour confirmer que vous utilisez l'URL racine du site,
+
+00:09:22.990 --> 00:09:24.210
+pas le lien spécifique de la liste.
+
+00:09:24.370 --> 00:09:25.370
+Pas le lien spécifique de la liste.
+
+00:09:25.490 --> 00:09:28.070
+Ces deux corrections suffisent à lever la plupart des obstacles pour les débutants.
+
+00:09:28.830 --> 00:09:29.950
+Une fois la connexion établie,
+
+00:09:30.310 --> 00:09:33.350
+ne paniquez pas si les données semblent provenir d'une autre planète.
+
+00:09:33.350 --> 00:09:36.070
+Les champs SharePoint qui semblaient propres dans le navigateur
+
+00:09:36.070 --> 00:09:37.450
+apparaissent désormais comme un fouillis cryptique.
+
+00:09:37.950 --> 00:09:39.690
+Les champs de choix ressortent sous forme de table imbriquée.
+
+00:09:40.030 --> 00:09:41.490
+Les champs de type personne gano explosent
+
+00:09:41.490 --> 00:09:42.910
+en enregistrement rempli d'adresses e-mail,
+
+00:09:43.010 --> 00:09:44.750
+de revendications et d'identifiants inutiles.
+
+00:09:46.410 --> 00:09:47.890
+Les colonnes de date arrivent en UTC,
+
+00:09:48.430 --> 00:09:51.430
+la manière dont Microsoft suggère que votre échéance a 5 heures de retard.
+
+00:09:52.630 --> 00:09:53.470
+Quant au champ de recherche,
+
+00:09:53.590 --> 00:09:54.690
+il se déploie en table liée,
+
+00:09:54.910 --> 00:09:57.590
+donnant l'impression d'avoir fusionné 3 bases de données sans rapport.
+
+00:09:58.190 --> 00:09:58.570
+Sans rapport.
+
+00:09:58.890 --> 00:09:59.590
+Tout cela est tout à fait normal.
+
+00:09:59.590 --> 00:10:01.490
+Il ne s'agit ni de corruption ni de données royales.
+
+00:10:01.710 --> 00:10:03.510
+Vous découvrez simplement la logique de stockage de SharePoint
+
+00:10:03.510 --> 00:10:04.470
+dans sa forme la plus brute.
+
+00:10:05.030 --> 00:10:07.110
+Lorsque vous affichez des informations dans l'interface SharePoint,
+
+00:10:07.350 --> 00:10:08.730
+Microsoft masque ces couches pour vous.
+
+00:10:09.170 --> 00:10:10.990
+Lorsque vous les importez via l'API dans Power BI,
+
+00:10:11.130 --> 00:10:12.990
+vous voyez toute la complexité du stockage sous-jacent.
+
+00:10:13.570 --> 00:10:15.070
+Le changement de mentalité nécessaire est le suivant.
+
+00:10:15.530 --> 00:10:16.650
+Ne paniquez pas face au désordre.
+
+00:10:17.010 --> 00:10:17.590
+Ce n'est pas un échec.
+
+00:10:17.990 --> 00:10:19.650
+C'est une entrée brute que vous êtes censé nettoyer.
+
+00:10:20.110 --> 00:10:20.690
+Pour être clair,
+
+00:10:20.810 --> 00:10:22.710
+choisir cette méthode de connexion desktop et payant.
+
+00:10:23.510 --> 00:10:24.810
+Cela demande un peu plus d'effort au départ,
+
+00:10:24.930 --> 00:10:25.590
+mais une fois configuré,
+
+00:10:25.590 --> 00:10:27.650
+vous disposez d'un lien direct qui sera rafraîchi tout seul.
+
+00:10:28.170 --> 00:10:29.490
+Vous n'aurez plus besoin d'exporter des CSV,
+
+00:10:29.570 --> 00:10:30.670
+d'envoyer des fichiers Excel par email
+
+00:10:30.670 --> 00:10:33.010
+ou de vous disputer sur la version la plus récente de la liste.
+
+00:10:33.430 --> 00:10:35.010
+Vous avez construit un pipeline qui n'a pas besoin de surveiller.
+
+00:10:35.690 --> 00:10:37.170
+Dès lors, les actualisations sont automatiques
+
+00:10:37.170 --> 00:10:39.190
+et les tabous de bord restent synchronisés avec SharePoint
+
+00:10:39.190 --> 00:10:40.450
+sans intervention de votre part.
+
+00:10:40.890 --> 00:10:43.010
+Le vrai coup apparaît si vous essayez de négliger ces bonnes pratiques.
+
+00:10:44.410 --> 00:10:46.030
+Cliquer sur le bouton d'exportation rapide
+
+00:10:46.030 --> 00:10:47.710
+peut vous faire gagner 5 minutes le premier jour,
+
+00:10:47.830 --> 00:10:48.950
+mais vous le paierez en heures plus tard
+
+00:10:48.950 --> 00:10:51.090
+lorsque vous découvrirez que vous ne pouvez pas personnaliser le modèle,
+
+00:10:51.270 --> 00:10:52.650
+développer correctement les champs de recherche
+
+00:10:52.650 --> 00:10:55.250
+ou planifier l'actualisation sans problème de licence.
+
+00:10:56.330 --> 00:10:57.090
+Faites l'effort dès le début,
+
+00:10:57.190 --> 00:10:58.150
+choisissez le connecteur de bureau
+
+00:10:58.150 --> 00:10:59.290
+et vous éviterez bien des maux de tête.
+
+00:10:59.850 --> 00:11:01.010
+Vous avez maintenant des données qui circulent,
+
+00:11:01.070 --> 00:11:02.470
+mais ce que vous voyez n'est pas très beau.
+
+00:11:03.110 --> 00:11:03.810
+C'est brut en mêlée
+
+00:11:03.810 --> 00:11:05.590
+et semble souvent plus endommagée qu'il ne l'est réellement.
+
+00:11:06.070 --> 00:11:07.590
+Cela nous amène directement à l'étape suivante,
+
+00:11:07.770 --> 00:11:09.570
+découvrir comment transformer ce many-mélo d'aiguilles,
+
+00:11:09.650 --> 00:11:11.170
+des revendications et de redattage UTC
+
+00:11:11.170 --> 00:11:13.150
+en quelque chose de lisible par un humain.
+
+00:11:14.330 --> 00:11:16.070
+Des colonnes désordonnées à un tableau de bord en or.
+
+00:11:16.830 --> 00:11:18.470
+Lorsque les données arrivent enfin dans Power BI,
+
+00:11:18.470 --> 00:11:21.350
+c'est là que vous découvrez à quel point SharePoint est étrange.
+
+00:11:21.350 --> 00:11:24.210
+Vous espériez des champs propres à exploiter immédiatement,
+
+00:11:24.990 --> 00:11:26.170
+mais vous vous retrouvez face à des guides,
+
+00:11:26.330 --> 00:11:27.230
+des données de revendications
+
+00:11:27.230 --> 00:11:28.390
+et des enregistrements imbriqués
+
+00:11:28.390 --> 00:11:29.950
+qui semblent sortir d'un journal de débogage.
+
+00:11:30.690 --> 00:11:31.050
+C'est normal.
+
+00:11:31.330 --> 00:11:33.350
+Et c'est exactement là que Power Query justifie son existence.
+
+00:11:33.850 --> 00:11:34.870
+C'est la ligne de nettoyage
+
+00:11:34.870 --> 00:11:36.050
+entre le fourre-tout de SharePoint
+
+00:11:36.050 --> 00:11:37.470
+et un tableau de bord compréhensible.
+
+00:11:38.910 --> 00:11:40.510
+Considérez Power Query moins comme de la magie
+
+00:11:40.510 --> 00:11:41.810
+que comme votre kit de survie standard.
+
+00:11:42.710 --> 00:11:44.330
+Les données SharePoint arrivent souvent avec des particulières.
+
+00:11:45.050 --> 00:11:46.410
+Champs de dates stockées en UTC,
+
+00:11:46.410 --> 00:11:48.930
+colonnes de personnes transférées comme identifiants de connexion,
+
+00:11:49.130 --> 00:11:50.990
+champs à choix multiples aplatis en chaînes de textes
+
+00:11:50.990 --> 00:11:52.310
+bizarres et colonnes de recherche
+
+00:11:52.310 --> 00:11:53.910
+qui se déploient en table entière,
+
+00:11:54.090 --> 00:11:54.810
+qui se déploient entière.
+
+00:11:55.770 --> 00:11:57.670
+Si vous essayez de créer des visuels sur ce contenu brut,
+
+00:11:57.790 --> 00:11:59.110
+la seule chose que vous découvrirez
+
+00:11:59.110 --> 00:12:01.450
+est la rapidité avec laquelle votre patience s'épuise.
+
+00:12:01.890 --> 00:12:02.810
+Alors que faire ?
+
+00:12:02.810 --> 00:12:03.510
+Au lieu de paniquer,
+
+00:12:03.910 --> 00:12:05.350
+suivez une série d'actions prévisibles.
+
+00:12:06.570 --> 00:12:07.750
+Appelez cela votre triage en cinq étapes
+
+00:12:07.750 --> 00:12:09.130
+pour le nettoyage de SharePoint vers Power BI.
+
+00:12:09.550 --> 00:12:11.490
+1. Renommer les colonnes cryptiques en langage clair.
+
+00:12:12.190 --> 00:12:14.270
+2. Développer ou aplatisser les enregistrements
+
+00:12:14.270 --> 00:12:15.470
+issus des champs de personnes ou de choix
+
+00:12:15.470 --> 00:12:16.530
+en valeurs uniques et propres.
+
+00:12:17.230 --> 00:12:19.050
+3. Convertissez les valeurs de date UTC
+
+00:12:19.050 --> 00:12:20.570
+dans le fuseau horaire de vos utilisateurs.
+
+00:12:21.270 --> 00:12:22.710
+4. Supprimez les colonnes de métadonnées
+
+00:12:22.710 --> 00:12:23.750
+système SharePoint inutiles.
+
+00:12:24.190 --> 00:12:25.570
+5. Éliminez tout ce dont vous n'avez pas besoin
+
+00:12:25.570 --> 00:12:26.070
+avant le chargement.
+
+00:12:26.370 --> 00:12:27.290
+Cela réduit la taille du fichier
+
+00:12:27.290 --> 00:12:28.030
+et le temps d'actualisation.
+
+00:12:28.390 --> 00:12:29.010
+C'est votre base de travail.
+
+00:12:29.370 --> 00:12:30.350
+Vous utiliserez ces cinq étapes
+
+00:12:30.350 --> 00:12:31.810
+pour presque chaque importation de liste.
+
+00:12:32.330 --> 00:12:33.610
+Le renommage doit être prioritaire,
+
+00:12:33.730 --> 00:12:35.230
+car SharePoint insiste pour fournir des perles
+
+00:12:35.230 --> 00:12:36.050
+comme Modified, etc.
+
+00:12:36.190 --> 00:12:37.110
+qui a eu 0,0 par exemple.
+
+00:12:37.210 --> 00:12:38.550
+Personne ne devrait avoir à expliquer cela
+
+00:12:38.550 --> 00:12:39.250
+à un cadre dirigeant.
+
+00:12:39.730 --> 00:12:41.010
+Transformez-le en dernière modification par eu.
+
+00:12:41.310 --> 00:12:41.790
+Restez humain.
+
+00:12:42.130 --> 00:12:43.170
+L'expansion et l'aplatissement
+
+00:12:43.170 --> 00:12:43.770
+règlent le problème
+
+00:12:43.770 --> 00:12:44.470
+de ces champs de recherche
+
+00:12:44.470 --> 00:12:45.330
+de personnes désordonnées.
+
+00:12:45.990 --> 00:12:46.910
+Ce que veulent les utilisateurs,
+
+00:12:46.990 --> 00:12:47.570
+c'est Jane Doeck,
+
+00:12:47.770 --> 00:12:48.790
+pas un enregistrement objet
+
+00:12:48.790 --> 00:12:49.970
+contenant 14 attributs imbriqués
+
+00:12:49.970 --> 00:12:50.730
+qu'ils ne reconnaissent pas.
+
+00:12:51.690 --> 00:12:52.990
+La gestion du fuseau horaire vient ensuite.
+
+00:12:53.410 --> 00:12:54.350
+SharePoint stocke fréquemment
+
+00:12:54.350 --> 00:12:55.390
+les horodatages en UTC,
+
+00:12:55.530 --> 00:12:56.910
+ce qui signifie que votre échéance de demain
+
+00:12:56.910 --> 00:12:59.110
+peut apparaître comme dépassée depuis hier.
+
+00:12:59.570 --> 00:13:00.770
+Et si les délais locaux vous importent,
+
+00:13:00.830 --> 00:13:01.210
+ce qui est le cas,
+
+00:13:01.430 --> 00:13:02.590
+ajustez-les au bon fuseau horaire.
+
+00:13:03.070 --> 00:13:03.890
+Vient le désencombrement.
+
+00:13:04.550 --> 00:13:05.470
+Une liste type importe
+
+00:13:05.470 --> 00:13:06.410
+plus de 20 colonnes d'arrière-plan
+
+00:13:06.410 --> 00:13:07.230
+suivant le versionnage,
+
+00:13:07.310 --> 00:13:07.910
+le type de contenu
+
+00:13:07.910 --> 00:13:08.770
+ou des métadonnées d'auteur
+
+00:13:08.770 --> 00:13:09.810
+que vous ne représenterez jamais.
+
+00:13:10.470 --> 00:13:11.010
+Si vous les gardez,
+
+00:13:11.090 --> 00:13:11.950
+non seulement vous confondez
+
+00:13:11.950 --> 00:13:12.770
+les utilisateurs finaux
+
+00:13:12.770 --> 00:13:14.070
+mais vous alourdissez votre modèle.
+
+00:13:15.530 --> 00:13:15.930
+Pour Aquery,
+
+00:13:15.990 --> 00:13:16.550
+facilez de la tâche.
+
+00:13:17.230 --> 00:13:18.450
+Éliminez le superflu immédiatement
+
+00:13:18.450 --> 00:13:19.390
+pour que votre jeu de données
+
+00:13:19.390 --> 00:13:20.030
+reste léger,
+
+00:13:20.250 --> 00:13:21.030
+s'actualise plus vite
+
+00:13:21.030 --> 00:13:21.950
+et que vos tableaux de bord
+
+00:13:21.950 --> 00:13:22.830
+restent réactifs.
+
+00:13:23.550 --> 00:13:24.150
+Cette seule étape
+
+00:13:24.150 --> 00:13:24.890
+peut faire la différence
+
+00:13:24.890 --> 00:13:26.470
+entre une expérience utilisateur fluide
+
+00:13:26.470 --> 00:13:27.610
+et quelqu'un cliquant furieusement
+
+00:13:27.610 --> 00:13:28.550
+trois fois sur des segments
+
+00:13:28.550 --> 00:13:30.130
+parce que l'écran a gelé.
+
+00:13:30.650 --> 00:13:31.450
+Voici un flux d'exemples
+
+00:13:31.450 --> 00:13:32.150
+simple que vous répéterez
+
+00:13:32.150 --> 00:13:32.750
+encore et encore.
+
+00:13:33.150 --> 00:13:34.070
+Développez un champ de personnes,
+
+00:13:34.190 --> 00:13:34.890
+extrayez uniquement
+
+00:13:34.890 --> 00:13:35.690
+le nom d'affichage,
+
+00:13:35.690 --> 00:13:37.030
+renommez-le pour plus de clarté,
+
+00:13:37.150 --> 00:13:38.370
+convertissez le fuseau horaire
+
+00:13:38.370 --> 00:13:39.490
+de la date d'échéance correspondante
+
+00:13:39.490 --> 00:13:40.610
+puis supprimez la demi-douzaine
+
+00:13:40.610 --> 00:13:41.030
+de colonnes
+
+00:13:41.030 --> 00:13:42.050
+que SharePoint pensait utiles
+
+00:13:42.050 --> 00:13:42.970
+mais ne le sont pas.
+
+00:13:44.010 --> 00:13:44.170
+Voilà,
+
+00:13:44.270 --> 00:13:45.130
+une routine de 5 minutes
+
+00:13:45.130 --> 00:13:45.890
+qui transforme le chaos
+
+00:13:45.890 --> 00:13:47.350
+en quelque chose de réellement prêt
+
+00:13:47.350 --> 00:13:48.250
+pour un tableau de bord.
+
+00:13:49.030 --> 00:13:49.270
+Bien sûr,
+
+00:13:49.330 --> 00:13:50.110
+il existe des cas particuliers.
+
+00:13:50.910 --> 00:13:51.850
+Les champs à choix multiples.
+
+00:13:53.070 --> 00:13:53.890
+Divisez-les en lignes
+
+00:13:53.890 --> 00:13:54.830
+ou catégories distinctes
+
+00:13:54.830 --> 00:13:55.790
+plutôt que de laisser une seule ligne
+
+00:13:55.790 --> 00:13:56.710
+avec encore deux k-k
+
+00:13:56.710 --> 00:13:58.090
+en attente geek et des recherches.
+
+00:13:59.150 --> 00:13:59.690
+Développez une fois
+
+00:13:59.690 --> 00:14:00.490
+puis réduisez au champ
+
+00:14:00.490 --> 00:14:01.370
+dont vous avez réellement besoin
+
+00:14:01.370 --> 00:14:01.890
+au lieu d'importer
+
+00:14:01.890 --> 00:14:03.070
+toute la table secondaire.
+
+00:14:03.070 --> 00:14:04.630
+La pire erreur ici
+
+00:14:04.630 --> 00:14:05.450
+est de penser que vous devez
+
+00:14:05.450 --> 00:14:06.050
+tout conserver.
+
+00:14:06.590 --> 00:14:06.830
+C'est faux.
+
+00:14:07.330 --> 00:14:08.270
+Moins vous conservez de champs,
+
+00:14:08.290 --> 00:14:09.290
+plus votre modèle est rapide
+
+00:14:09.290 --> 00:14:10.610
+et plus les visuels sont propres.
+
+00:14:11.130 --> 00:14:11.730
+La raison pour laquelle
+
+00:14:11.730 --> 00:14:12.430
+j'insiste sur cette liste
+
+00:14:12.430 --> 00:14:12.930
+de contrôler ça.
+
+00:14:13.250 --> 00:14:14.050
+Chaque fois que vous en sautez une,
+
+00:14:14.110 --> 00:14:15.150
+cela se retourne contre vous plus tard.
+
+00:14:15.650 --> 00:14:16.470
+Oubliez de corriger les dates
+
+00:14:16.470 --> 00:14:17.590
+et si soudainement votre PMO
+
+00:14:17.590 --> 00:14:18.350
+pense que chaque projet
+
+00:14:18.350 --> 00:14:19.030
+est en retard.
+
+00:14:19.850 --> 00:14:20.510
+Négligez d'aplatir
+
+00:14:20.510 --> 00:14:21.050
+les champs de personnes
+
+00:14:21.050 --> 00:14:21.530
+et vous obtiendrez
+
+00:14:21.530 --> 00:14:22.250
+des graphiques étiquetés
+
+00:14:22.250 --> 00:14:22.950
+avec des identifiants
+
+00:14:22.950 --> 00:14:24.050
+ressemblant à des codes cryptiques.
+
+00:14:24.690 --> 00:14:25.390
+Oubliez de supprimer
+
+00:14:25.390 --> 00:14:25.970
+les champs système
+
+00:14:25.970 --> 00:14:26.770
+et les parties prenantes
+
+00:14:26.770 --> 00:14:27.210
+décrocheront
+
+00:14:27.210 --> 00:14:28.110
+car leur liste de filtres
+
+00:14:28.110 --> 00:14:28.870
+étant compris de K
+
+00:14:28.870 --> 00:14:29.630
+est un dossier K
+
+00:14:29.630 --> 00:14:30.490
+est un dossier K
+
+00:14:30.490 --> 00:14:31.710
+ou K a des pièces jointes K.
+
+00:14:32.350 --> 00:14:33.150
+Chaque étape vous protège
+
+00:14:33.150 --> 00:14:34.030
+d'un problème plus important
+
+00:14:34.030 --> 00:14:34.490
+par la suite.
+
+00:14:35.070 --> 00:14:36.070
+Tout cela est un travail ingrat
+
+00:14:36.070 --> 00:14:36.710
+mais c'est aussi
+
+00:14:36.710 --> 00:14:37.570
+le tournant décisif.
+
+00:14:38.010 --> 00:14:38.630
+Une fois les colonnes
+
+00:14:38.630 --> 00:14:39.510
+nettoyées, renommées
+
+00:14:39.510 --> 00:14:40.110
+et réduites
+
+00:14:40.110 --> 00:14:41.150
+les données cessent de ressembler
+
+00:14:41.150 --> 00:14:42.170
+à des restes de développeurs
+
+00:14:42.170 --> 00:14:42.890
+et commencent à être
+
+00:14:42.890 --> 00:14:44.290
+réellement utilisables.
+
+00:14:44.650 --> 00:14:45.190
+Ben oui.
+
+00:14:46.490 --> 00:14:47.330
+C'est ce qui fait briller
+
+00:14:47.330 --> 00:14:48.310
+les données SharePoint.
+
+00:14:48.710 --> 00:14:49.170
+Ce nettoyage
+
+00:14:49.170 --> 00:14:50.030
+n'est pas seulement cosmétique.
+
+00:14:50.550 --> 00:14:51.110
+Prépare le terrain
+
+00:14:51.110 --> 00:14:51.830
+pour répondre aux questions
+
+00:14:51.830 --> 00:14:52.910
+que les gens se posent vraiment.
+
+00:14:52.910 --> 00:14:53.830
+Après cela
+
+00:14:53.830 --> 00:14:54.510
+vous pouvez enfin quitter
+
+00:14:54.510 --> 00:14:55.370
+votre rôle de technicien de survie.
+
+00:14:55.730 --> 00:14:56.010
+Désormais
+
+00:14:56.010 --> 00:14:56.510
+il ne s'agit plus
+
+00:14:56.510 --> 00:14:57.230
+de décoder des champs.
+
+00:14:57.430 --> 00:14:57.950
+Il s'agit de construire
+
+00:14:57.950 --> 00:14:58.510
+des tableaux de bord
+
+00:14:58.510 --> 00:14:59.050
+que les dirigeants
+
+00:14:59.050 --> 00:15:00.290
+peuvent lire en quelques secondes.
+
+00:15:00.350 --> 00:15:00.730
+Ce qui soulève
+
+00:15:00.730 --> 00:15:01.630
+le prochain vrai défi.
+
+00:15:02.210 --> 00:15:03.070
+Vous avez créé vos visuels
+
+00:15:03.070 --> 00:15:04.250
+mais stockés sur votre ordinateur
+
+00:15:04.250 --> 00:15:04.990
+ils n'aident personne.
+
+00:15:05.550 --> 00:15:06.030
+Le vrai défi
+
+00:15:06.030 --> 00:15:06.550
+est de garantir
+
+00:15:06.550 --> 00:15:07.270
+que les utilisateurs
+
+00:15:07.270 --> 00:15:07.850
+puissent y accéder
+
+00:15:07.850 --> 00:15:08.670
+là où ils travaillent déjà.
+
+00:15:09.070 --> 00:15:09.410
+C'est l'étape
+
+00:15:09.410 --> 00:15:10.130
+qui compte désormais.
+
+00:15:11.250 --> 00:15:12.170
+La publier comme un pro
+
+00:15:12.170 --> 00:15:13.430
+et l'intégrer dans SharePoint.
+
+00:15:13.930 --> 00:15:14.590
+Votre tableau de bord
+
+00:15:14.590 --> 00:15:15.110
+n'est pas terminé
+
+00:15:15.110 --> 00:15:15.830
+quand les visuels sont récits.
+
+00:15:23.050 --> 00:15:23.730
+C'est le dernier kilomètre.
+
+00:15:24.130 --> 00:15:24.770
+Faites-les correctement
+
+00:15:24.770 --> 00:15:25.490
+et le tableau de bord
+
+00:15:25.490 --> 00:15:26.550
+devient un outil partagé
+
+00:15:26.550 --> 00:15:27.650
+plutôt qu'un projet personnel.
+
+00:15:28.770 --> 00:15:29.170
+Première étape
+
+00:15:29.170 --> 00:15:30.290
+publie depuis Power BI Desktop
+
+00:15:30.290 --> 00:15:31.190
+vers le service en ligne.
+
+00:15:31.830 --> 00:15:32.270
+Assez simple.
+
+00:15:32.890 --> 00:15:33.530
+Cliquez sur publier
+
+00:15:33.530 --> 00:15:34.490
+choisissez un espace de travail
+
+00:15:34.490 --> 00:15:35.010
+et votre rapport
+
+00:15:35.010 --> 00:15:35.570
+passe dans le cloud.
+
+00:15:36.570 --> 00:15:37.170
+Et voici le piège.
+
+00:15:37.590 --> 00:15:38.230
+Une erreur courante
+
+00:15:38.230 --> 00:15:38.690
+est de le placer
+
+00:15:38.690 --> 00:15:39.230
+dans votre espace
+
+00:15:39.230 --> 00:15:39.950
+de travail personnel.
+
+00:15:40.590 --> 00:15:41.790
+Cet espace est lié à vous seul
+
+00:15:41.790 --> 00:15:42.390
+ce qui signifie
+
+00:15:42.390 --> 00:15:43.250
+que le reste de votre équipe
+
+00:15:43.250 --> 00:15:44.050
+en est exclu.
+
+00:15:45.050 --> 00:15:45.530
+La solution
+
+00:15:45.530 --> 00:15:46.290
+publiez toujours
+
+00:15:46.290 --> 00:15:47.710
+dans un espace de travail partagé
+
+00:15:47.710 --> 00:15:48.670
+dédié à votre projet
+
+00:15:48.670 --> 00:15:49.250
+ou service.
+
+00:15:49.850 --> 00:15:50.810
+Ainsi l'espace de travail
+
+00:15:50.810 --> 00:15:51.670
+devient le conteneur
+
+00:15:51.670 --> 00:15:52.230
+où les permissions
+
+00:15:52.230 --> 00:15:53.390
+sont les plus faciles à gérer.
+
+00:15:54.410 --> 00:15:54.950
+Deuxième étape
+
+00:15:54.950 --> 00:15:55.770
+contrôler l'accès
+
+00:15:55.770 --> 00:15:56.910
+via l'appartenance à un groupe
+
+00:15:56.910 --> 00:15:57.550
+plutôt que de gérer
+
+00:15:57.550 --> 00:15:58.630
+des liens partagés un par un.
+
+00:15:59.150 --> 00:15:59.610
+Vous pouvez techniquement
+
+00:15:59.610 --> 00:16:00.270
+partager un lien
+
+00:16:00.270 --> 00:16:00.770
+vers un rapport
+
+00:16:00.770 --> 00:16:01.450
+avec un utilisateur
+
+00:16:01.450 --> 00:16:02.050
+mais c'est complexe.
+
+00:16:02.490 --> 00:16:03.250
+Les permissions deviennent
+
+00:16:03.250 --> 00:16:03.950
+un jeu sans fin
+
+00:16:03.950 --> 00:16:04.930
+où vous passez votre temps
+
+00:16:04.930 --> 00:16:05.350
+à corriger
+
+00:16:05.350 --> 00:16:06.210
+qui peut voir quoi
+
+00:16:06.210 --> 00:16:07.230
+qui peut voir quoi.
+
+00:16:07.790 --> 00:16:08.410
+Une approche plus propre
+
+00:16:08.410 --> 00:16:08.970
+consiste à ajouter
+
+00:16:08.970 --> 00:16:10.210
+le groupe Microsoft 365
+
+00:16:10.210 --> 00:16:11.130
+le groupe de sécurité
+
+00:16:11.130 --> 00:16:12.170
+approprié à l'espace de travail.
+
+00:16:12.830 --> 00:16:13.410
+Ainsi vous gérez
+
+00:16:13.410 --> 00:16:14.190
+les membres une seule fois
+
+00:16:14.190 --> 00:16:14.930
+et Power BI
+
+00:16:14.930 --> 00:16:15.870
+hérite automatiquement
+
+00:16:15.870 --> 00:16:16.430
+de ces droits.
+
+00:16:16.990 --> 00:16:17.830
+Cela limite les interventions
+
+00:16:17.830 --> 00:16:18.790
+urgentes et facilite la coopération.
+
+00:16:18.970 --> 00:16:19.510
+Troisième étape
+
+00:16:19.510 --> 00:16:20.490
+intégrer le dans SharePoint
+
+00:16:20.490 --> 00:16:21.230
+là où les utilisateurs
+
+00:16:21.230 --> 00:16:21.710
+travaillent déjà.
+
+00:16:22.030 --> 00:16:22.750
+La plupart des équipes
+
+00:16:22.750 --> 00:16:23.410
+utilisent SharePoint
+
+00:16:23.410 --> 00:16:24.070
+pour leurs documents,
+
+00:16:24.410 --> 00:16:25.290
+tâches ou annonces.
+
+00:16:25.670 --> 00:16:26.290
+Ils ne veulent pas ouvrir
+
+00:16:26.290 --> 00:16:27.610
+un onglet Power BI supplémentaire
+
+00:16:27.610 --> 00:16:28.250
+ou mettre en favori
+
+00:16:28.250 --> 00:16:28.870
+une URL inconnue.
+
+00:16:29.210 --> 00:16:29.910
+Le composant Webpart
+
+00:16:29.910 --> 00:16:30.670
+moderne Power BI
+
+00:16:30.670 --> 00:16:31.270
+rend cela simple.
+
+00:16:31.790 --> 00:16:32.850
+Ajoutez-le à une page SharePoint
+
+00:16:32.850 --> 00:16:33.830
+coller le lien du rapport
+
+00:16:33.830 --> 00:16:34.730
+et votre tableau de bord
+
+00:16:34.730 --> 00:16:35.630
+fait partie de l'environnement
+
+00:16:35.630 --> 00:16:36.690
+utilisé par votre équipe
+
+00:16:36.690 --> 00:16:37.450
+à votre équipe.
+
+00:16:38.230 --> 00:16:39.050
+Soudain le tableau de bord
+
+00:16:39.050 --> 00:16:40.090
+est accessible en un clic
+
+00:16:40.090 --> 00:16:40.930
+intégré au site
+
+00:16:40.930 --> 00:16:41.730
+que tout le monde connaît.
+
+00:16:42.230 --> 00:16:42.630
+La sécurité
+
+00:16:42.630 --> 00:16:43.390
+reste primordiale ici.
+
+00:16:43.390 --> 00:16:44.590
+Les rapports intégrés
+
+00:16:44.590 --> 00:16:45.110
+dans SharePoint
+
+00:16:45.110 --> 00:16:45.730
+appliquent les mêmes
+
+00:16:45.730 --> 00:16:46.590
+permissions Power BI
+
+00:16:46.590 --> 00:16:47.330
+que celles définies
+
+00:16:47.330 --> 00:16:48.130
+dans l'espace de travail.
+
+00:16:48.750 --> 00:16:49.610
+L'intégration ne contourne
+
+00:16:49.610 --> 00:16:50.210
+pas les autorisations.
+
+00:16:50.590 --> 00:16:51.250
+Si quelqu'un ne peut pas
+
+00:16:51.250 --> 00:16:51.750
+accéder au rapport
+
+00:16:51.750 --> 00:16:52.650
+dans le service Power BI,
+
+00:16:52.850 --> 00:16:53.350
+il ne le verra pas
+
+00:16:53.350 --> 00:16:54.250
+par magie dans SharePoint.
+
+00:16:54.710 --> 00:16:55.270
+C'est pourquoi vous devez
+
+00:16:55.270 --> 00:16:55.810
+d'abord confirmer
+
+00:16:55.810 --> 00:16:56.470
+votre modèle d'accès
+
+00:16:56.470 --> 00:16:57.050
+à l'espace de travail.
+
+00:16:57.590 --> 00:16:58.150
+Et si vous utilisez
+
+00:16:58.150 --> 00:16:59.150
+la sécurité au niveau des lignes,
+
+00:16:59.250 --> 00:16:59.910
+rappelez-vous qu'elle s'applique
+
+00:16:59.910 --> 00:17:00.490
+aussi ici et ici.
+
+00:17:00.890 --> 00:17:01.690
+Le responsable filtrant
+
+00:17:01.690 --> 00:17:02.330
+pour le projet X
+
+00:17:02.330 --> 00:17:03.050
+ne verra que les données
+
+00:17:03.050 --> 00:17:03.750
+que vous avez autorisées.
+
+00:17:04.750 --> 00:17:05.630
+Considérez tout comme sensible
+
+00:17:05.630 --> 00:17:06.510
+jusqu'à preuve du contraire.
+
+00:17:06.510 --> 00:17:07.910
+Intégrer en toute sécurité
+
+00:17:07.910 --> 00:17:08.890
+en supposant que les permissions
+
+00:17:08.890 --> 00:17:09.970
+doivent toujours être vérifiées.
+
+00:17:10.530 --> 00:17:11.290
+Avant d'annoncer à l'équipe
+
+00:17:11.290 --> 00:17:11.870
+que le tableau de bord
+
+00:17:11.870 --> 00:17:12.290
+est en ligne,
+
+00:17:12.450 --> 00:17:13.670
+effectuez une rapide vérification.
+
+00:17:14.690 --> 00:17:15.630
+1. Vérifiez que le rapport
+
+00:17:15.630 --> 00:17:16.390
+se trouve dans un espace
+
+00:17:16.390 --> 00:17:17.150
+de travail partagé
+
+00:17:17.150 --> 00:17:17.870
+et non personnel.
+
+00:17:18.870 --> 00:17:20.450
+2. Assurez-vous que chaque utilisateur
+
+00:17:20.450 --> 00:17:21.530
+dispose de la licence Power BI
+
+00:17:21.530 --> 00:17:22.410
+appropriée, souvent pro,
+
+00:17:22.510 --> 00:17:23.150
+sauf si votre recataire
+
+00:17:23.150 --> 00:17:24.030
+possède une capacité premium.
+
+00:17:24.590 --> 00:17:25.650
+3. Si vous avez défini
+
+00:17:25.650 --> 00:17:26.710
+une sécurité au niveau des lignes,
+
+00:17:26.810 --> 00:17:27.610
+testez-la avec un compte
+
+00:17:27.610 --> 00:17:28.330
+non-administrateur
+
+00:17:28.330 --> 00:17:29.490
+pour vérifier l'affichage des données.
+
+00:17:30.350 --> 00:17:30.850
+Effectuez d'abord
+
+00:17:30.850 --> 00:17:31.730
+ces trois vérifications
+
+00:17:31.730 --> 00:17:32.670
+pour éviter l'embarras
+
+00:17:32.670 --> 00:17:33.230
+d'un déploiement
+
+00:17:33.230 --> 00:17:33.950
+suivi d'une avalanche
+
+00:17:33.950 --> 00:17:35.070
+d'emails d'accès refusés.
+
+00:17:36.070 --> 00:17:36.710
+Lorsque vous intégrez
+
+00:17:36.710 --> 00:17:37.530
+un rapport dans SharePoint,
+
+00:17:37.650 --> 00:17:38.410
+pensez autant à l'adoption
+
+00:17:38.410 --> 00:17:38.810
+qu'à l'accès.
+
+00:17:39.750 --> 00:17:40.590
+L'emplacement est primordial.
+
+00:17:40.790 --> 00:17:41.610
+Placez le tableau de bord
+
+00:17:41.610 --> 00:17:42.650
+sur la page la plus utilisée
+
+00:17:42.650 --> 00:17:43.010
+par l'équipe.
+
+00:17:43.270 --> 00:17:44.110
+Pensez à la page d'accueil
+
+00:17:44.110 --> 00:17:44.690
+ou au hub de projet
+
+00:17:44.690 --> 00:17:45.510
+ou au site de département.
+
+00:17:45.750 --> 00:17:46.350
+Évitez les profondeurs
+
+00:17:46.350 --> 00:17:46.710
+de navigation.
+
+00:17:47.050 --> 00:17:47.650
+Et ne le publiez pas
+
+00:17:47.650 --> 00:17:48.190
+sans contexte.
+
+00:17:48.630 --> 00:17:49.290
+Ajoutez une courte ligne
+
+00:17:49.290 --> 00:17:49.810
+de texte au-dessus
+
+00:17:49.810 --> 00:17:50.770
+pour en préciser l'objectif.
+
+00:17:51.450 --> 00:17:52.370
+Utilisez ce tableau de bord
+
+00:17:52.370 --> 00:17:53.090
+pour suivre les projets
+
+00:17:53.090 --> 00:17:54.010
+en retard en un coup d'œil.
+
+00:18:02.670 --> 00:18:04.250
+Le résultat est probant
+
+00:18:04.250 --> 00:18:04.990
+lorsque le site passe
+
+00:18:04.990 --> 00:18:05.690
+de liste statique
+
+00:18:05.690 --> 00:18:07.490
+à une interface dynamique.
+
+00:18:08.710 --> 00:18:09.630
+Au lieu de parcourir
+
+00:18:09.630 --> 00:18:10.210
+2000 lignes,
+
+00:18:10.330 --> 00:18:10.930
+vos parties prenantes
+
+00:18:10.930 --> 00:18:11.570
+consultent simplement
+
+00:18:11.570 --> 00:18:11.990
+un graphique
+
+00:18:11.990 --> 00:18:12.770
+sur la page d'accueil.
+
+00:18:14.410 --> 00:18:15.150
+Les filtres répondent
+
+00:18:15.150 --> 00:18:15.730
+instantanément
+
+00:18:15.730 --> 00:18:16.630
+et la prise de décision
+
+00:18:16.630 --> 00:18:17.650
+se fait là où ils travaillent,
+
+00:18:17.710 --> 00:18:18.910
+pas dans un onglet BI séparé
+
+00:18:18.910 --> 00:18:19.970
+qu'ils oublieront d'ouvrir.
+
+00:18:20.890 --> 00:18:21.650
+C'est la courbe d'adoption
+
+00:18:21.650 --> 00:18:22.170
+que vous recherchez.
+
+00:18:22.790 --> 00:18:23.550
+Il ne s'agit pas seulement
+
+00:18:23.550 --> 00:18:24.070
+de déploiement,
+
+00:18:24.190 --> 00:18:24.710
+mais de transformer
+
+00:18:24.710 --> 00:18:26.110
+votre preuve de concept personnel
+
+00:18:26.110 --> 00:18:27.650
+en un outil organisationnel partagé.
+
+00:18:27.830 --> 00:18:28.970
+Publiez dans le bon espace de travail.

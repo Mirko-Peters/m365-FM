@@ -1,0 +1,1012 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.720
+Nehmen wir an, Ihr Unternehmen benötigt ein standardmäßiges Windows-Server-Image.
+
+00:00:03.080 --> 00:00:05.220
+Der alte Weg beginnt üblicherweise mit einer neuen Virtual Machine.
+
+00:00:05.600 --> 00:00:06.700
+Sie installieren Windows-Updates.
+
+00:00:07.320 --> 00:00:08.560
+Sie fügen die erwarteten Anwendungen zu.
+
+00:00:08.920 --> 00:00:15.040
+Sie installieren einen Monitoring-Agent, passen Einstellungen an, wenden Sicherheitsregeln an, testen alles, führen Sysprep aus und erfassen die Maschine als Image.
+
+00:00:15.620 --> 00:00:18.520
+Das kann funktionieren. Hängt aber davon ab, dass jemand jeden einzelnen Schritt im Kopf hat.
+
+00:00:19.660 --> 00:00:21.440
+Einen Monat später tauchen neue Windows-Updates auf.
+
+00:00:21.760 --> 00:00:22.900
+Ein Team fragt eine andere Anwendung.
+
+00:00:23.340 --> 00:00:25.660
+Die Sicherheit möchte eine Registrierungseinstellung geändert haben.
+
+00:00:25.660 --> 00:00:32.440
+Also fängt jemand von vorne an, oft basierend auf Notizen, die veraltet sein könnten, einem Skript, das nur halb funktioniert und Schritten, die in den Kopf eines Administrators existieren.
+
+00:00:33.280 --> 00:00:34.040
+Sie wissen, wie das endet.
+
+00:00:34.620 --> 00:00:37.780
+Zwei Images mit demselben Namen können unterschiedliche Apps, Patches und Einstellungen haben.
+
+00:00:38.580 --> 00:00:41.960
+Eine Person testet vor dem Erfassen, eine andere lässt einen Schritt aus, weil die Zeit drängt.
+
+00:00:42.340 --> 00:00:44.280
+Das ist kein menschliches Problem. Es ist ein Prozessproblem.
+
+00:00:44.340 --> 00:00:50.500
+Ich bin Mirko Peters von M3356CFM und in diesem Wissenshäppchen geht es darum, diese manuelle Routine in einen wiederholbaren Azure-Prozess zu verwandeln.
+
+00:00:50.500 --> 00:00:56.720
+Am Ende wissen Sie, was Azure Image Builder tut, was nicht und warum es Ihnen hilft, jedes Mal den gleichen genehmigten Ausgangspunkt zu schaffen.
+
+00:00:57.420 --> 00:00:58.840
+Was genau ist also Azure Image Builder?
+
+00:00:59.400 --> 00:01:00.920
+Was ist Azure Image Builder eigentlich?
+
+00:01:01.740 --> 00:01:06.720
+Azure Image Builder ist ein Azure-Dienst, der angepasste VM-Images aus einer Reihe von Ihnen definierter Anweisungen erstellt.
+
+00:01:07.380 --> 00:01:08.460
+Das ist die einfache Definition.
+
+00:01:09.640 --> 00:01:12.000
+Denken Sie an einen Firmenlaptop, den die IT bereits vorbereitet hat.
+
+00:01:12.440 --> 00:01:17.220
+Windows ist installiert, die richtigen Sicherheitseinstellungen sind angewendet, genehmigte Tools hinzugefügt und unerwünschte Software entfernt.
+
+00:01:17.700 --> 00:01:18.100
+Entfernt.
+
+00:01:18.100 --> 00:01:22.740
+Statt jeden Laptop von Hand vorzubereiten, erstellen Sie eine Masterkopie, die Sie immer wieder verwenden können.
+
+00:01:23.260 --> 00:01:24.880
+Ein Image für virtuelle Maschinen funktioniert genauso.
+
+00:01:25.160 --> 00:01:27.700
+Es ist eine vorbereitete Startkopie für neue virtuelle Maschinen.
+
+00:01:28.240 --> 00:01:31.240
+Sie können mit einem sauberen Windows- oder Linux-Image aus dem Azure Marketplace beginnen.
+
+00:01:31.880 --> 00:01:35.760
+Das könnte Windows-Server, Windows 11, Ubuntu oder ein anderes unterstütztes Betriebssystem sein.
+
+00:01:36.840 --> 00:01:42.060
+Sie können auch mit einem Image beginnen, das Ihr Unternehmen bereits erstellt hat, wie ein verwaltetes Image oder eines aus der Azure Compute Gallery.
+
+00:01:42.600 --> 00:01:43.940
+Sie müssen also nicht immer bei Null anfangen.
+
+00:01:44.040 --> 00:01:47.260
+Vielleicht hat Ihre Organisation bereits ein sicheres Windows-Server-Basis-Image.
+
+00:01:47.260 --> 00:01:52.880
+Azure Image Builder kann dort ansetzen, die nächsten genehmigten Änderungen anwenden und eine neuere Version erstellen.
+
+00:01:53.380 --> 00:01:58.380
+Oder Sie beginnen mit dem neuesten Windows-11-Image von Microsoft und fügen Ihre Standard-Tools und Einstellungen hinzu.
+
+00:01:58.940 --> 00:02:00.280
+In jedem Fall bleibt die Idee gleich.
+
+00:02:00.680 --> 00:02:01.880
+Sie starten mit einer bekannten Quelle.
+
+00:02:02.220 --> 00:02:03.240
+Sie definieren, was sich ändern soll.
+
+00:02:03.760 --> 00:02:04.640
+Es stellt ein neues Image.
+
+00:02:04.640 --> 00:02:09.580
+Viele Leute hören das Wort Bilder und vermuten, dass er virtuelle Maschinen für Benutzer oder Anwendungen erstellt.
+
+00:02:10.140 --> 00:02:10.900
+So funktioniert es aber nicht.
+
+00:02:11.300 --> 00:02:17.480
+Da Ihr Image Builder zuerst das Image erstellt, erzeugen Sie später eine VM, 10 VMs oder eine viel größere Gruppe aus diesem fertigen Image.
+
+00:02:18.080 --> 00:02:22.940
+Es gehört also früher in den Prozess wie das Vorbereiten einer Master-Kopie, bevor jemand anfängt, Kopien zu verteilen.
+
+00:02:23.260 --> 00:02:23.820
+Äh...
+
+00:02:23.820 --> 00:02:25.320
+Diese Unterscheidung erspart viel Verwirrung.
+
+00:02:26.000 --> 00:02:28.300
+Azure Image Builder verwendet hinter den Kulissen auch Hesikor Pekka.
+
+00:02:29.060 --> 00:02:34.600
+Pekka ist ein Tool zur Automatisierung der Image-Erstellung, aber Azure Image Builder legt eine verwaltete Azure-Schicht um diese Arbeit.
+
+00:02:35.240 --> 00:02:38.300
+Sie müssen keinen eigenen Pekka-Server betreiben und warten, um den Dienst zu nutzen.
+
+00:02:39.020 --> 00:02:43.080
+Azure übernimmt den Großteil der temporären Bildarbeit, während Sie sich auf die Anweisung für Ihr Image konzentrieren.
+
+00:02:43.600 --> 00:02:45.000
+Sie müssen dennoch definieren, was Sie möchten.
+
+00:02:45.240 --> 00:02:51.880
+Sie möchten beispielsweise ein Image mit aktuellen Windows-Updates, einem Browser, einem Monitoring-Agent, einem Sicherheitsagent und einigen Unternehmenseinstellungen.
+
+00:02:52.500 --> 00:02:57.580
+Anstatt sich jeden Monat anzumelden und diese Arbeit manuell zu erledigen, halten Sie diese Anforderungen einmal als Teil des Image Builds fest.
+
+00:02:58.160 --> 00:03:00.400
+Dann werden dieselben Anweisungen beim nächsten Bild erneut ausgeführt.
+
+00:03:00.960 --> 00:03:06.000
+Das bedeutet, dass jede neue VM mit denselben Apps, denselben Patches, denselben Einstellungen und derselben Sicherheitsbasis startet.
+
+00:03:06.720 --> 00:03:11.940
+Wenn sich etwas ändern muss, aktualisieren Sie die Anweisungen und erstellen ein neues Image, anstatt zu hoffen, dass jeder Administrator dieselbe Liste befolgt.
+
+00:03:11.940 --> 00:03:13.980
+Das ist der wahre Grund für die Automatisierung von Images.
+
+00:03:14.240 --> 00:03:15.800
+Sie sparen nicht nur Zeit bei der Einrichtung.
+
+00:03:16.100 --> 00:03:18.940
+Sie ersetzen Gedächtnis und manuelle Arbeit durch einen Prozess, den Sie wiederholen können.
+
+00:03:18.940 --> 00:03:22.560
+Die Definition hilft, aber der nächste Teil macht den gesamten Dienst verständlicher.
+
+00:03:23.280 --> 00:03:26.640
+Ein Image Build hat ein paar einfache Bausteine und jeder hat eine klare Aufgabe.
+
+00:03:27.620 --> 00:03:29.160
+Die fünf Bausteine eines Image Builds?
+
+00:03:29.720 --> 00:03:32.960
+Stellen wir uns ein Image Build wie die Vorbereitung eines neuen Büros vor, bevor ein Team einzieht.
+
+00:03:32.960 --> 00:03:34.660
+Zuerst brauchen Sie das leere Büro.
+
+00:03:35.120 --> 00:03:35.820
+Das ist Ihr Quell-Image.
+
+00:03:36.180 --> 00:03:39.480
+Die Quelle ist der saubere Ausgangspunkt, den der Azure-Image Builder für den Bild verwendet.
+
+00:03:39.880 --> 00:03:41.740
+Vielleicht ist es Windows Server für einen Anwendungs-Server.
+
+00:03:42.100 --> 00:03:45.600
+Vielleicht ist es Windows 11 für eine Desktop-Umgebung oder Ubuntu für eine Linux-Workload.
+
+00:03:46.160 --> 00:03:48.980
+Sie wählen die Quelle basierend auf der Aufgabe, die die zukünftigen VMs erfüllen müssen.
+
+00:03:49.360 --> 00:03:51.460
+Ein Web-Server-Team könnte beispielsweise mit Ubuntu beginnen.
+
+00:03:51.960 --> 00:03:54.120
+Eine Finanzanwendung benötigt meist Windows Server.
+
+00:03:54.640 --> 00:03:57.200
+Und ein Azure Virtual Desktop-Team wird wahrscheinlich Windows 11 wählen.
+
+00:03:57.580 --> 00:03:57.840
+Wählen.
+
+00:03:57.840 --> 00:04:02.180
+Die Quelle liefert Ihnen das Betriebssystem, aber es enthält noch nicht die Einrichtung Ihres Unternehmens.
+
+00:04:02.740 --> 00:04:06.280
+Stellen Sie es sich wie ein leeres Büro vor, in dem Wände, Türen, Strom und Netzwerk bereits vorhanden sind.
+
+00:04:07.120 --> 00:04:08.680
+Der nächste Baustein ist die Anpassung.
+
+00:04:09.100 --> 00:04:10.300
+Hier kommt das Einrichtungsteam ins Spiel.
+
+00:04:10.620 --> 00:04:15.000
+Wir geben dem Azure-Image Builder Skripte und Anweisungen, die beschreiben, was im Büro vorhanden sein muss, bevor die Leute eintreffen.
+
+00:04:15.440 --> 00:04:18.340
+Ein Skript kann eine Anwendung installieren, ein anderes Windows-Updates anwenden.
+
+00:04:18.340 --> 00:04:21.320
+Ein weiteres könnte ein Sprachpaket für Benutzer in einem bestimmten Land hinzufügen.
+
+00:04:21.860 --> 00:04:25.980
+Sie können auch einen Überwachungsagent installieren, damit Ihr Betriebsteam sehen kann, ob die VM einwandfrei funktioniert.
+
+00:04:25.980 --> 00:04:30.340
+Sie könnten einen Sicherheitsagent hinzufügen, der auf Bedrohungen prüft oder Sicherheitseinstellungen vornehmen,
+
+00:04:30.400 --> 00:04:34.220
+wie das Deaktivieren eines alten Protokolls, das Festlegen einer Unternehmenszeitzone, das Entfernen Unternehmenszeitzone,
+
+00:04:34.280 --> 00:04:36.820
+das Entfernen unterwünschter Software oder das Hinzufügen eines erforderlichen Zertifikats.
+
+00:04:36.960 --> 00:04:37.780
+Die Reihenfolge spielt ein Rund.
+
+00:04:37.980 --> 00:04:41.320
+Wenn eine Anwendung ein bestimmtes Windows-Feature benötigt, installieren Sie das Feature zuerst.
+
+00:04:41.680 --> 00:04:45.760
+Wenn eine Sicherheitseinstellung ein Installationsprogramm blockieren würde, fügen Sie die Anwendung hinzu, bevor Sie diese einstellen.
+
+00:04:46.700 --> 00:04:49.860
+Azure Image Builder führt Ihre Anpassung in der von Ihnen definierten Reihenfolge aus.
+
+00:04:49.960 --> 00:04:52.600
+Daher sollten die Image-Anweisungen wie eine sinnvolle Arbeitsliste gelesen werden.
+
+00:04:52.600 --> 00:04:55.900
+Und hier versuchen viele Leute oft alles in ein einziges riesiges Skript zu packen.
+
+00:04:56.360 --> 00:04:58.260
+Das wird meist schwer zu testen und noch schwerer zu reparieren.
+
+00:04:58.820 --> 00:05:01.600
+Kleine Skripte funktionieren besser, da jedes Skript eine klare Aufgabe hat.
+
+00:05:01.900 --> 00:05:05.080
+Eines installiert den Überwachungsagent, ein anderes wendet Sicherheitseinstellungen an,
+
+00:05:05.160 --> 00:05:06.940
+ein drittes prüft, ob eine erforderliche App vorhanden ist.
+
+00:05:07.220 --> 00:05:10.120
+Wenn etwas fehlschlägt, können Sie sehen, welcher Teil Aufmerksamkeit erfordert,
+
+00:05:10.220 --> 00:05:12.180
+ohne hunderte Zeilen von fremdem Code durchlesen zu müssen.
+
+00:05:12.820 --> 00:05:15.040
+Nachdem das Einrichtungsteam fertig ist, benötigen Sie eine Inspektion.
+
+00:05:15.400 --> 00:05:16.060
+Das ist die Validierung.
+
+00:05:16.560 --> 00:05:20.040
+Validierung bedeutet, das fertige Image zu prüfen, bevor andere Teams damit beginnen, es zu verwenden.
+
+00:05:20.040 --> 00:05:24.420
+Vielleicht testen Sie, ob eine Anwendung erfolgreich installiert wurde oder bestätigen, dass ein Dienst startet.
+
+00:05:24.940 --> 00:05:27.500
+Vielleicht überprüfen Sie, ob eine Sicherheitseinstellung den erwarteten wird.
+
+00:05:27.900 --> 00:05:28.560
+Der Punkt ist einfach.
+
+00:05:29.160 --> 00:05:32.140
+Veröffentlichen Sie ein Image nicht nur deshalb, weil die Installation keinen Fehler gemeldet hat.
+
+00:05:32.460 --> 00:05:34.840
+Ein Installer kann fertig werden, während die App sich trotzdem nicht öffnen lässt.
+
+00:05:35.080 --> 00:05:36.400
+Ein Update kann einen Neustart erfordern.
+
+00:05:36.820 --> 00:05:38.840
+Eine Einstellung kann sich anders auswirken als erwartet.
+
+00:05:39.520 --> 00:05:42.840
+Die Validierung gibt Ihnen die Möglichkeit, diese Probleme zu erkennen, solange Sie noch ein Bild haben.
+
+00:05:42.840 --> 00:05:47.660
+Anstatt Sie erst zu entdecken, nachdem viele neue VMs von diesem Image gestartet wurden, stellen Sie sich erneut ein neues Beruf an.
+
+00:05:47.940 --> 00:05:50.900
+Die Möbel stehen an Ihrem Platz, die Computer sind angeschlossen und die Türen schließen ab.
+
+00:05:51.500 --> 00:05:55.180
+Bevor die Mitarbeiter einziehen, prüft jemand das Licht, den Bildschirm im Besprechungsraum und die Zugangskarten.
+
+00:05:55.780 --> 00:05:57.820
+Diese Prüfung vermeidet einen schlechten ersten Tag für Alana.
+
+00:05:58.360 --> 00:06:00.660
+Sobald das Image die Validierung bestanden hat, benötigt es ein Zorn.
+
+00:06:01.480 --> 00:06:02.260
+Das ist die Verteilung.
+
+00:06:03.020 --> 00:06:07.840
+Azure Image Builder kann das fertige Image in der Azure Compute Gallery als verwaltetes Image oder als VHD-Datei veröffentlichen.
+
+00:06:07.840 --> 00:06:13.780
+Eine VHD ist eine virtuelle Festplatten-Datei, nützlich, wenn sie eine Image-Datei für einen anderen unterstützten Zweck wird.
+
+00:06:14.280 --> 00:06:19.140
+Für die meisten Teams, die Images für reguläre Azure-WM-Bereitstellungen erstellen, ist die Azure Compute Gallery das übliche Ziel.
+
+00:06:19.600 --> 00:06:22.640
+Stellen Sie es sich wie das Archiv vor, in dem die genehmigten Büropläne aufbewahrt werden.
+
+00:06:23.140 --> 00:06:25.580
+Man geht nicht einfach hinein und greift sich in eine beliebige Skizze vom Schreibtisch.
+
+00:06:26.020 --> 00:06:27.720
+Man verwendet den genehmigten Plan aus dem Archiv.
+
+00:06:28.240 --> 00:06:30.540
+Ein verwaltetes Image kann für einfachere Fälle ausreichen,
+
+00:06:30.800 --> 00:06:34.100
+aber die Galerie bietet einen besser organisierten Ort für Image-Familien und deren Releases.
+
+00:06:34.100 --> 00:06:39.460
+Wir werden uns in Kürze ausführlicher damit befassen, da dies die Art und Weise verändert, wie Teams Images über Regionen und Workloads hinweg teilen.
+
+00:06:39.600 --> 00:06:40.960
+Der letzte Baustein ist die Versionierung.
+
+00:06:41.360 --> 00:06:43.080
+Jeder neue Bild sollte eine neue Version erzeugen.
+
+00:06:43.280 --> 00:06:45.540
+Das klingt nach wenig, verändert aber grundlegend ihr Risikomanagement.
+
+00:06:45.820 --> 00:06:51.320
+Nehmen wir an, ihr Image vom April enthält Windows-Updates, ein Browser-Update und Version 4.2 eines Firmen-Agents.
+
+00:06:51.940 --> 00:06:55.240
+Ihr My-Image enthält das nächste Patch-Set und Version 4.3 dieses Agents.
+
+00:06:55.900 --> 00:06:59.320
+Mit Versionen können Sie nachvollziehen, aus welchem Release eine VM stammt und wann sie in Betrieb genommen.
+
+00:06:59.760 --> 00:07:01.000
+Zudem behalten Sie eine klare Histörung.
+
+00:07:01.000 --> 00:07:05.980
+Falls ein neues App-Update Probleme verursacht, können Sie während der Untersuchung einfach die frühere genehmigte Version wählen.
+
+00:07:06.300 --> 00:07:10.240
+Ohne Version überschreiben Teams oft ihr einziges Image und haben dann Mühe herauszufinden, was sich geändert hat.
+
+00:07:10.680 --> 00:07:11.940
+Der gesamte Prozess sieht also so aus.
+
+00:07:12.300 --> 00:07:15.460
+Wählen Sie das leere Büro, schicken Sie das Einrichtungsteam los, prüfen Sie den fertigen Raum,
+
+00:07:15.580 --> 00:07:20.240
+archivieren Sie den genehmigten Plan für die Nutzung und kennzeichnen Sie jede genehmigte Revision als wiederholbaren Imagebild.
+
+00:07:20.240 --> 00:07:26.560
+Verfolgen wir als nächstes ein Image von einem sauberen Microsoft-Ausgangspunkt bis hin zu einem Unternehmensstandard, der immer wieder verwendet werden kann.
+
+00:07:27.600 --> 00:07:29.020
+Was passiert dabei hinter den Kulissen?
+
+00:07:29.800 --> 00:07:31.700
+Bisher haben wir uns die Bestandteile eines Imagebilds angesehen.
+
+00:07:32.400 --> 00:07:34.760
+Schauen wir uns nur an, was Azure tatsächlich tut, wenn Sie auf Bild klicken.
+
+00:07:35.100 --> 00:07:36.380
+Alles beginnt mit einer Imagevorlage.
+
+00:07:36.780 --> 00:07:39.340
+Betrachten Sie die Vorlage als das Arbeitsblatt für einen wiederholbaren Auftrag.
+
+00:07:39.340 --> 00:07:45.920
+Sie weist Azure an, wo begonnen werden soll, welche Arbeit zu tun ist, wohin das fertige Image gelangen soll und wer auf die benötigten Ressourcen zugreifen darf.
+
+00:07:46.320 --> 00:07:47.560
+Die Vorlage enthält das Quell-Image.
+
+00:07:48.020 --> 00:07:52.000
+Sie listet auch die Anpassungen auf, wie etwa PowerShell-Skripte für Windows oder Shell-Skripte für Linux.
+
+00:07:52.580 --> 00:07:56.760
+Sie kann Bildeinstellungen wie den Speicherort und das Netzwerk enthalten, die Azure bei der Erstellung des Images nutzen soll.
+
+00:07:57.320 --> 00:08:00.360
+Dann wird das Ziel benannt, beispielsweise eine Azure Compute Gallery Image-Version.
+
+00:08:00.980 --> 00:08:02.940
+Zudem ist der Vorlage eine Identität zugewiesen.
+
+00:08:03.240 --> 00:08:08.020
+Dieser Teil klingt vielleicht technisch, aber die Idee dahinter ist einfach, benötig Berechtigungen, um Arbeiten in Ihrer Umgebung auszuführen.
+
+00:08:08.020 --> 00:08:15.360
+Es muss Dateien aus dem Speicher lesen, temporäre Bildressourcen erstellen, ein von ihnen bereitgestelltes Netzwerk nutzen und das fertige Image an sein Ziel schreiben.
+
+00:08:16.220 --> 00:08:17.860
+Diese Identität steuert genau diese Berechtigung.
+
+00:08:18.160 --> 00:08:21.080
+Stellen Sie sich die verwaltete Identität als den Empfangsschalter für den Bildprozess vor.
+
+00:08:21.620 --> 00:08:26.320
+Eine Person kommt an und möchte ein Gebäude betreten, ein Paket abholen oder einen gesperrten Raum nutzen.
+
+00:08:27.100 --> 00:08:29.220
+Der Empfang prüft, wer die Person ist und wozu sie berechtigt ist.
+
+00:08:29.840 --> 00:08:32.480
+Eine verwaltete Identität übernimmt dieselbe Aufgabe für Azure-Ressourcen.
+
+00:08:32.480 --> 00:08:38.080
+Anstatt Benutzernamen und Kennwörter in Skripte einzubetten, weisen Sie der verwalteten Identität den Zugriff über Azure-Rollen zu.
+
+00:08:38.720 --> 00:08:44.520
+Sie kann benötigte Installationsdateien lesen, temporäre Ressourcen für den Bild erstellen und das Ergebnis in der Galerie veröffentlichen und das Öffentlichen.
+
+00:08:44.820 --> 00:08:46.440
+Sie sollte nur den Zugriff erhalten, den Sie tatsächlich benötigen.
+
+00:08:46.800 --> 00:08:49.740
+Das begrenzt den Schaden, falls ein Skript fehlerhaft ist oder ein Konto missbraucht wird.
+
+00:08:50.300 --> 00:08:53.540
+Der Image-Bild benötigt keine Berechtigung zur Steuerung sämtlicher Ressourcen im Abonnement.
+
+00:08:53.540 --> 00:08:56.380
+Er benötigt nicht ausreichende Berechtigung und die zugewiesene Arbeitsstellung.
+
+00:08:56.680 --> 00:09:00.360
+Nachdem Azure die Vorlage akzeptiert hat, werden temporäre Ressourcen für den Bild erstellt.
+
+00:09:00.820 --> 00:09:02.480
+Eine davon ist eine temporäre virtuelle Maschine.
+
+00:09:02.860 --> 00:09:05.200
+Diese VM ist nicht der Server, den ihre Benutzer später verwenden werden.
+
+00:09:05.700 --> 00:09:07.680
+Sie ist die Werkstatt, in der Azure das Image vorbereitet.
+
+00:09:09.060 --> 00:09:13.700
+Azure erstellt zudem unterstützende Ressourcen wie Datenträger, Netzwerk-Komponenten und Speicher, die während des Bildes genutzt werden.
+
+00:09:14.820 --> 00:09:19.020
+Dass diese Ressourcen in einer Staging-Ressourcen-Gruppe erscheinen, überrascht manche Nutzer beim ersten Mal.
+
+00:09:19.020 --> 00:09:24.960
+Sie erstellen eine Image-Vorlage und sehen plötzlich eine VM, einen Datenträger, Netzwerk-Ressourcen und ein Speicherkonto.
+
+00:09:25.540 --> 00:09:26.280
+Es ist nichts schiefgelaufen.
+
+00:09:26.780 --> 00:09:30.420
+Azure benötigt eine echte VM, um Software zu installieren, Updates auszuführen und ihre Einstellungen an.
+
+00:09:30.720 --> 00:09:34.260
+Die temporäre VM bietet Azure einen Ort für diese Arbeiten, ohne das Quell-Image zu verändern.
+
+00:09:34.720 --> 00:09:36.020
+Dann beginnen die Anweisungen abzulocken.
+
+00:09:36.500 --> 00:09:39.060
+Azure führt ihre Skripte in der Reihenfolge aus, in der sie sie in der Vorlage hinterlegt.
+
+00:09:39.460 --> 00:09:44.940
+Das erste Skript installiert vielleicht einen Firmenbrowser, das nächste einen Sicherheitsagenten und ein weiteres Windows-Update.
+
+00:09:44.940 --> 00:09:51.040
+Ein späteres Skript könnte eine integrierte App entfernen, die nicht gewünscht ist, oder eine Einstellung blockieren, die ein altes Sicherheitsprotokoll nutzt.
+
+00:09:51.520 --> 00:09:52.840
+Die Reihenfolge ist Teil des Designs.
+
+00:09:53.000 --> 00:09:56.260
+Angenommen, ein Sicherheitsagent benötigt das aktuelle Windows-Update, um korrekt installiert zu werden.
+
+00:09:56.580 --> 00:09:59.860
+Ihr Update-Skript muss zuerst ausgeführt werden oder vielleicht erzwingt ein Installer einen Neustart.
+
+00:10:00.340 --> 00:10:04.360
+Ihr nächstes Skript muss warten, bis die Maschine wieder bereit ist und den Abschluss des vorherigen Schritts besteht.
+
+00:10:04.780 --> 00:10:07.320
+Deshalb sollten Image-Skripte vorhersehbar und vollautomatisch sein.
+
+00:10:07.480 --> 00:10:11.980
+Ein Skript, das ein Fenster öffnet und darauf wartet, dass jemand könnte den gesamten Bildvorgang stoppen.
+
+00:10:12.300 --> 00:10:13.940
+Vor der temporären VM sitzt niemand.
+
+00:10:13.940 --> 00:10:18.840
+Wenden Sie Optionen für die Unbeaufsicht, die Installation, warten Sie auf den Abschluss der Befehle und liefern Sie klare Erfolgs- oder Fehlermeldungen.
+
+00:10:18.920 --> 00:10:20.220
+Stellen Sie sich ein einfaches monatliches Bild vor.
+
+00:10:20.580 --> 00:10:22.840
+Sie beginnen mit dem aktuellen Windows-Server-Quell-Image.
+
+00:10:23.540 --> 00:10:29.320
+Der Bild installiert die Windows-Updates des Monats, aktualisiert den genehmigten Browser und installiert oder aktualisiert den Sicherheitsagenten des Unternehmens.
+
+00:10:29.760 --> 00:10:32.340
+Anschließend werden die Unternehmenseinstellungen angewendet, die auf jeden Server gehören.
+
+00:10:32.640 --> 00:10:33.460
+Wir erstellen das Ganze einmal.
+
+00:10:33.880 --> 00:10:37.880
+Danach beginnt jede neue VM, die aus dem Image erstellt wird, mit diesen bereits vorhandenen Änderungen.
+
+00:10:38.400 --> 00:10:40.680
+Sie müssen nicht warten, bis jede VM dieselben Updates herunterrät.
+
+00:10:40.680 --> 00:10:44.380
+Sie müssen die Installation des Sicherheitsagenten nicht 10- oder 100-mal wiederholen.
+
+00:10:44.800 --> 00:10:46.680
+Die Vorbereitung fand statt, bevor die VMs existierten.
+
+00:10:47.380 --> 00:10:50.720
+Sobald die Skripte abgeschlossen sind, bereitet Azure die fertige VM darauf vor, ein Image zu werden.
+
+00:10:51.280 --> 00:10:54.400
+Für Windows umfasst dieser Prozess die Generalisierung, oft als SysPrep bezeichnet.
+
+00:10:54.880 --> 00:10:58.000
+Die Generalisierung entfernt Details, die nur zu dieser einen temporären Maschine gehören.
+
+00:10:58.480 --> 00:11:03.120
+Ein VM-Name, eine maschinenspezifische Identität und ähnliche lokale Details zeugt nicht in jede zukünftige VM kopiert werden.
+
+00:11:03.460 --> 00:11:04.540
+Wir möchten einen sauberen Ausgangspunkt.
+
+00:11:04.540 --> 00:11:08.660
+Andernfalls könnten neue VMs mit Resten der temporären Bildmaschine ankommen, ankommen.
+
+00:11:09.120 --> 00:11:12.140
+Die Generalisierung ermöglicht, dass jeder neuen VM beim Start ihre eigene Identität ist.
+
+00:11:12.720 --> 00:11:17.980
+Wenn diese Arbeit erfolgreich ist, erfasst Azure die vorbereitete VM und veröffentlicht die fertige Kopie am gewählten Zielort.
+
+00:11:18.680 --> 00:11:21.780
+Dann werden die temporäre Bild-VM und die meisten unterstützenden Ressourcen entfernt.
+
+00:11:22.380 --> 00:11:24.640
+Der Bildarbeitsbereich verschwindet, da sie ihn nicht mehr benötigen.
+
+00:11:25.000 --> 00:11:25.780
+Das Image bleibt erhalten.
+
+00:11:26.220 --> 00:11:29.040
+Azure speichert außerdem Bildinformationen, die sie überprüfen können, einschließlich Protokoll.
+
+00:11:29.040 --> 00:11:35.760
+Wenn ein Anwendungsinstaller fehlschlägt oder ein Validierungsschritt ein Problem meldet, zeigen diese Protokolle, wo der Bild stoppte, wo der Bild stoppte und was das Skript berichtet.
+
+00:11:35.980 --> 00:11:41.120
+Das macht die Untersuchung der Image-Erstellung einfacher als bei einem manuellen Prozess, bei dem sich jemand nur daran erinnert, dass es letzten Monat funktioniert.
+
+00:11:41.680 --> 00:11:43.280
+Die Vorlage beschreibt also die Arbeit.
+
+00:11:43.780 --> 00:11:45.340
+Azure erstellt eine temporäre Werkstatt.
+
+00:11:45.800 --> 00:11:48.360
+Die verwaltete Identität öffnet nur die Türen, die für den Bild erforderlich sind.
+
+00:11:48.780 --> 00:11:52.820
+Skripte bereiten die Maschine vor, Azure generalisiert sie und das fertige Image wird veröffentlicht.
+
+00:11:52.820 --> 00:12:00.660
+Doch ein fertiges Image hilft nur, wenn Leute die richtige Version finden, sie in der richtigen Azure-Region nutzen und zu einer früheren Version zurückkehren können, wenn eine neuere Probleme verursacht.
+
+00:12:02.100 --> 00:12:04.140
+Azure Compute Gallery, die Imagebibliothek
+
+00:12:04.140 --> 00:12:07.920
+Sobald der Azure-Image-Bilder seine Arbeit beendet hat, benötigen sie einen Ort, um das Ergebnis aufzubewahren.
+
+00:12:08.320 --> 00:12:09.720
+Dieser Ort ist die Azure Compute Gallery.
+
+00:12:10.400 --> 00:12:14.500
+Nun, viele Leute behandeln sie wie einen Speicherordner für VMs, aber sie ist tatsächlich viel mehr als das.
+
+00:12:15.280 --> 00:12:22.060
+Betrachten Sie sie als eine Unternehmensbibliothek für genehmigte Images, komplett mit Namen, Versionen, regionalen Kopien und einer klaren Historie dessen, was bereitgestellt werden sollte.
+
+00:12:22.060 --> 00:12:26.360
+Sprechen wir über den Unterschied zwischen einem Ordner namens Finale Images und einem richtigen Bibliothekssystem.
+
+00:12:26.880 --> 00:12:32.580
+In einem Ordner finden Sie möglicherweise Dateien mit dem Namen Final, Final 2, Ühe, Final Neu und Wirklich Final Neu und Wirklich Final Neu und Wirklich Finaus.
+
+00:12:33.060 --> 00:12:37.080
+Eine Bibliothek versieht jedes Objekt mit einer klaren Bezeichnung und hält verschiedene Ausgaben zusammen.
+
+00:12:37.180 --> 00:12:39.840
+Die Azure Compute Gallery funktioniert bei Ihren VM-Images genauso.
+
+00:12:40.340 --> 00:12:43.340
+Der erste Teil ist die Image-Definition, die wie der Name einer Image-Familie fungiert.
+
+00:12:43.840 --> 00:12:46.340
+Sie beschreibt den Typ des Images, das Sie verwalten, nicht einen spezifischen Bild.
+
+00:12:47.000 --> 00:12:51.480
+Sie könnten zum Beispiel eine Image-Definition namens genehmigter Windows-11-Desktop erstellen,
+
+00:12:51.480 --> 00:12:54.300
+die den Nutzern sofort zeigt, um welche Art von Image es sich handelt.
+
+00:12:55.200 --> 00:13:00.160
+Sie könnte ein Windows-11-Image für Azure Virtual Desktop oder ein Windows-Server-Image für interne Anwendungsdienste beschreiben.
+
+00:13:00.620 --> 00:13:01.080
+Erster Punkt.
+
+00:13:01.500 --> 00:13:04.640
+Die Definition bleibt über die Zeit bestehen, auch wenn Sie neuere Bilds veröffentlichen.
+
+00:13:05.200 --> 00:13:09.060
+Unter dieser Definition erstellen Sie Image-Versionen, wobei jede Version einer exakten Veröffentlichung entspricht.
+
+00:13:09.900 --> 00:13:15.920
+Ihr April-Bild könnte die Windows-Updates des Monats, die aktuelle Browser-Version und den genehmigten Unternehmensagenten enthalten und wird so zu einer Version.
+
+00:13:17.020 --> 00:13:19.880
+Ihr My-Bild wird dann zu einer weiteren Version unter derselben Image-Definition.
+
+00:13:19.880 --> 00:13:21.660
+Die Definition ist also der Familienname.
+
+00:13:22.100 --> 00:13:23.920
+Die Version ist die spezifische Kopie, die Sie bereitstellen.
+
+00:13:24.340 --> 00:13:26.960
+Diese Trennung sorgt für Klarheit, wenn jemand eine einfache Frage stellt.
+
+00:13:27.420 --> 00:13:28.420
+Welches Image verwenden wir?
+
+00:13:28.920 --> 00:13:32.220
+Sie können mit der Image-Definition der exakten Version antworten, was viel besser ist, als zu sagen,
+
+00:13:32.280 --> 00:13:34.740
+wir haben das Neueste genommen, besonders wenn später ein Problem auftritt.
+
+00:13:35.780 --> 00:13:39.280
+Eine Gallery hilft auch dann, wenn Ihre VOMs in mehr als einer Azure-Region angesiedelt sind.
+
+00:13:40.020 --> 00:13:42.360
+Stellen Sie sich vor, Ihr Hauptteam stellt VOMs in Westeuropa bereit,
+
+00:13:42.360 --> 00:13:45.000
+während ein anderes Team, das ja Bestandard-Image in Nordeuropa bereitstellt.
+
+00:13:45.300 --> 00:13:48.600
+Sie möchten nicht darauf warten müssen, dass ein großes Image im Moment der Bereitstellung zwischen Regionen übertragen.
+
+00:13:48.600 --> 00:13:49.900
+Sie müssen viele VOMs erstellen.
+
+00:13:50.200 --> 00:13:54.280
+Stattdessen kann Ihre Compute-Gallery-Image-Version in die Region replizieren, in denen Sie sie verwenden möchten,
+
+00:13:54.400 --> 00:13:59.760
+was bedeutet, dass Azure-Kopien dieses genehmigten Images näher an den Workloads platziert, näher an den Workloads platziert.
+
+00:14:00.080 --> 00:14:01.900
+Das hilft bei der Geschwindigkeit, aber auch bei der Planung.
+
+00:14:02.340 --> 00:14:05.640
+Wenn Sie wissen, dass in einer anderen Region eine große Bereitstellung ansteht,
+
+00:14:05.700 --> 00:14:08.380
+können Sie sicherstellen, dass die Image-Version dort bereits existiert,
+
+00:14:08.380 --> 00:14:10.420
+damit der Prozess eine lokale Kopie nutzen kann.
+
+00:14:10.420 --> 00:14:12.820
+Auch die Anzahl der Replikate ist wichtig.
+
+00:14:13.220 --> 00:14:16.360
+Ein Replikat ist eine weitere verfügbare Kopie der Image-Version innerhalb einer Region.
+
+00:14:16.900 --> 00:14:21.280
+Wenn Sie viele VOMs gleichzeitig bereitstellen, benötigt Azure genügend Image-Kapazität, um diese zu versorgen.
+
+00:14:21.940 --> 00:14:27.400
+Eine kleine Bereitstellung benötigt nur wenig, aber ein großer Host-Pool, ein Scale-Out oder eine Wiederherstellungsmaßnahme erfordern möglicherweise mehr.
+
+00:14:27.720 --> 00:14:32.180
+Sie wählen die Anzahl der Replikate also basierend darauf, wie viele VOMs Sie gleichzeitig erstellen möchten.
+
+00:14:32.720 --> 00:14:35.840
+Dies ist eines dieser Details, die man erst bemerkt, wenn eine Bereitstellung langsamer wird.
+
+00:14:36.300 --> 00:14:38.600
+Es gibt noch einen weiteren Grund, warum Image-Versionen wichtig sind, das Rollback.
+
+00:14:38.600 --> 00:14:41.320
+Nehmen wir an, Sie veröffentlichen eine neue Image-Version mit einem Browser.
+
+00:14:42.000 --> 00:14:46.200
+Die Tests verliefen gut, aber Nutzer stellen später fest, dass eine Geschäftsanwendung mit dieser Browser-Version nicht mehr funktioniert.
+
+00:14:46.640 --> 00:14:48.680
+Sie müssen das alte Image nicht aus dem Gedächtnis neu erstellen.
+
+00:14:49.060 --> 00:14:53.320
+Sie können die zuvor bekannte, funktionierende Image-Version für die nächste Bereitstellung wählen, während Sie die neue untersuchen.
+
+00:14:53.740 --> 00:14:56.260
+Dies gibt Teams einen kontrollierten Rückweg statt einer überhasteten Reparatur.
+
+00:14:57.160 --> 00:15:00.560
+Ein verwaltetes Image kann für einen einfachen, lokalen Anwendungsfall nützlich sein,
+
+00:15:00.560 --> 00:15:04.560
+aber die Azure Compute Gallery fügt Komponenten hinzu, die mit wachsender Nutzung wichtig werden, Versionen,
+
+00:15:04.560 --> 00:15:09.740
+regionale Replikationen, regionale Replikationen und breitere Wiederverwendbarkeit über Teams und Bereitstellungen hinweg.
+
+00:15:10.620 --> 00:15:14.500
+Es macht aus einem fertigen Image etwas, das Benutzer identifizieren, teilen und mit Zuversicht verwenden können.
+
+00:15:15.220 --> 00:15:19.580
+Der Prozess klingt theoretisch sauber, aber in realen Umgebungen treten Fehler meist bei Berechtigungen,
+
+00:15:19.700 --> 00:15:24.360
+Netzwerken, Richtlinien und Skripten auf und weniger beim Image selbst, das meist die fehleranfälligen Teile sind.
+
+00:15:25.040 --> 00:15:28.440
+Die meisten Probleme mit dem Azure Image Builder entstehen nicht durch das Imagekonzept selbst.
+
+00:15:28.960 --> 00:15:30.340
+Sie entstehen durch die Verbindungen darum herum.
+
+00:15:30.840 --> 00:15:32.340
+Berechtigungen stehen meist ganz oben auf der Liste.
+
+00:15:32.700 --> 00:15:36.740
+Die verwaltete Identität benötigt Berechtigungen, um die temporären Ressourcen für den Bild zu erstellen,
+
+00:15:37.060 --> 00:15:42.200
+sowie Zugriff, um benötigte Dateien zu lesen und das fertige Image am gewählten Ziel zu veröffentlichen und das veröffentlichen.
+
+00:15:42.760 --> 00:15:45.120
+Aber geben Sie ihr keinen umfassenden Zugriff, nur weil ein Bild fehlschlägt.
+
+00:15:45.420 --> 00:15:47.720
+Geben Sie ihr genau den Zugriff, den Sie für Ihre Aufgabe benötigen.
+
+00:15:48.080 --> 00:15:51.600
+Wenn Sie in einer Azure Compute Gallery veröffentlichen muss, geben Sie ihr dort die entsprechenden Rechte.
+
+00:15:51.600 --> 00:15:56.420
+Wenn Sie Installationsprogramme aus einem Storage-Account lesen muss, geben Sie Ihr Lesezugriff auf diesen Speicherort.
+
+00:15:57.180 --> 00:16:00.420
+Eine Bildidentität sollte kein Konto mit uneingeschränktem Zugriff auf Ihr Abonnement.
+
+00:16:01.000 --> 00:16:02.380
+Netzwerkzugriff ist ein weiteres häufiges Problem.
+
+00:16:03.040 --> 00:16:07.060
+Die temporäre Bild-VM muss auf die Ressourcen zugreifen können, von denen Ihre Anweisungen abhängen,
+
+00:16:07.140 --> 00:16:12.920
+wie Skriptspeicherorte, App-Installer, Windows-Update, Linux-Paketquellen oder Azure-Dienste während des Builds.
+
+00:16:13.840 --> 00:16:18.320
+Ein Skript kann theoretisch perfekt aussehen und dennoch scheitern, weil die VM die Adresse nicht erreichen kann.
+
+00:16:18.920 --> 00:16:20.820
+Dies tritt häufig in stark eingeschränkten Angebungen an.
+
+00:16:20.820 --> 00:16:26.420
+Ihre normale Unternehmens-VM verwendet möglicherweise einen Proxy, eine private Route oder eine Firewall-Regel, die die Bild-VM nicht nutzt.
+
+00:16:26.860 --> 00:16:28.480
+Stellen Sie sich also vor dem Start eine einfache Frage.
+
+00:16:29.360 --> 00:16:32.880
+Kann die temporäre VM aus dem Bildnetzwerk jeden Ort erreichen, den dieses Image benötigt?
+
+00:16:33.300 --> 00:16:34.840
+Privater Speicher fordert etwas mehr überlegt.
+
+00:16:35.260 --> 00:16:39.640
+Es ist sinnvoll, Installer, Zertifikate und Skripte in einem privaten Azure-Storage-Account aufzubewahren.
+
+00:16:40.220 --> 00:16:42.720
+Aber der Bild benötigt dennoch einen genehmigten Weg, um diese Dateien zu erreichen.
+
+00:16:43.140 --> 00:16:45.420
+Lösen Sie dies nicht, indem Sie sensible Dateien öffentlich zugänglich machen.
+
+00:16:45.560 --> 00:16:47.400
+Rechten Sie stattdessen den Zugriffspad ordnungsgemäß ein.
+
+00:16:47.400 --> 00:16:53.280
+Die verwaltete Identität benötigt möglicherweise Berechtigungen zum Lesen der Dateien und Ihre Netzwerkeinstellungen müssen im BVM der Zugriff auf der Speicherkontämmel.
+
+00:16:53.640 --> 00:16:54.900
+Privat bedeutet nicht unerreichbar.
+
+00:16:55.500 --> 00:16:58.140
+Es bedeutet nur, dass nur zugelassene Identitäten und Netzwerke Zugriffe erhalten.
+
+00:16:58.840 --> 00:17:01.800
+Sicherheitseinstellungen können ebenfalls zu einer Diskrepanz führen, noch bevor die Anpassung beginnt.
+
+00:17:02.320 --> 00:17:07.080
+Ein Quell-Image kann beispielsweise eine bestimmte Generation oder einen Sicherheitstyp wie Trusted Launch-Unterstützung verwenden.
+
+00:17:07.080 --> 00:17:11.100
+Die Bildeinrichtung und die Einstellung für das Ziel-Image müssen mit dem übereinstimmen, was die Quelle unterstützt.
+
+00:17:11.480 --> 00:17:14.680
+Wenn Sie nicht übereinstimmen, kann Azure anhalten, bevor Ihr erstes Script ausgeführt wird.
+
+00:17:15.180 --> 00:17:19.480
+Wir prüfen Sie daher frühzeitig die Details des Quell-Images, die Image-Definitionen und die Einstellungen der Bildfahrten.
+
+00:17:19.780 --> 00:17:23.420
+Ein sicheres Quell-Image ist weiterhin nutzbar, aber der Rest des Bildes muss denselben Regeln folgen.
+
+00:17:24.040 --> 00:17:28.140
+Dann gibt es noch die Kontrollen außerhalb der Vorlage, da Ihre Richtlinien einen temporären Festplattentyp,
+
+00:17:28.500 --> 00:17:32.080
+eine Netzwerkeinstellung oder eine Speicherwahl blockieren können, die der Azure-Image-Bilder erstellen möchte.
+
+00:17:32.080 --> 00:17:35.760
+Und ein nicht registrierter Dienstanbieter kann ebenfalls Teile des Bildes stoppen.
+
+00:17:36.000 --> 00:17:36.280
+Stoppen!
+
+00:17:36.960 --> 00:17:42.160
+Dies kann verwirrend sein, da Ihre Vorlage korrekt sein mag, der Dienst jedoch einfach eine der benötigten Ressourcen nicht erstellen kann.
+
+00:17:42.840 --> 00:17:47.020
+Bevor Sie Stunden mit der Änderung von Skripten verbringen, prüfen Sie die Richtlinienzuweisungen und bestätigen Sie,
+
+00:17:47.120 --> 00:17:49.720
+dass die benötigten Azure-Ressourcenanbieter im Abonnement registriert sind.
+
+00:17:50.180 --> 00:17:51.500
+Skripte fordern eine eigene Disziplin.
+
+00:17:52.040 --> 00:17:55.060
+Testen Sie jedes Skript auf einer normalen VM, bevor Sie es einem Image-Bild hinzufügen.
+
+00:17:55.500 --> 00:17:59.720
+Stellen Sie sicher, dass Anwendungsinstallationen im Hintergrund laufen und das Skript auf den Abschluss der Installation wartet.
+
+00:17:59.720 --> 00:18:02.740
+Planen Sie neue Starts ein, da Updates und Agenten diese erfordern können.
+
+00:18:03.040 --> 00:18:04.180
+Prüfen Sie außerdem die Exit-Codes.
+
+00:18:04.380 --> 00:18:08.160
+Ein Skript, das Erfolg meldet, obwohl ein Installationsprogramm fehlgeschlagen ist, erstellt die schweigende Fehlerfzehung.
+
+00:18:08.460 --> 00:18:11.960
+Das Skript sollte anhalten und einen Fehler melden, wenn ein erforderlicher Schritt nicht abgeschlossen wird.
+
+00:18:12.200 --> 00:18:16.200
+Wenn ein Bild fehlschlägt, beginnen Sie mit dem letzten Ausführungsstatus, der Ihnen zeigt, wo Azure angehalten hat.
+
+00:18:16.820 --> 00:18:20.060
+Schauen Sie danach in die Protokolle im Pack-Logs-Container des Staging-Speicherkontos.
+
+00:18:20.420 --> 00:18:22.600
+Beginnen Sie mit dem Anpassungsprotokoll, wenn ein Skript fehlgeschlagen ist,
+
+00:18:22.600 --> 00:18:25.020
+und prüfen Sie das Validierungsprotokoll, wenn der Bild seine Änderung abgeschlossen hat,
+
+00:18:25.020 --> 00:18:27.540
+aber eine anschließende Prüfung abgeschlossen hat, aber eine anschließende Prüfung fehlgeschlagen ist.
+
+00:18:28.140 --> 00:18:31.080
+Diese Protokolle verwandeln das gescheiterte Image-Bild in eine konkrete Antwort.
+
+00:18:32.280 --> 00:18:36.100
+Mit einem kleinen Image, einem Quell-Image, ein oder zwei Skripten und einem Ausgabeort.
+
+00:18:37.360 --> 00:18:41.120
+Bestätigen Sie diesen Prozess zuerst und lassen Sie Image-Updates dann Teil des normalen Betriebs werden,
+
+00:18:41.220 --> 00:18:43.120
+statt sie monatlich als Notfallprojekt zu behandeln.
+
+00:18:43.840 --> 00:18:45.400
+Ein einfacher Plan für den ersten Image-Bilder.
+
+00:18:45.760 --> 00:18:48.600
+Was ist also der einfachste Weg, um mit Azure Image-Bilder zu beginnen?
+
+00:18:49.380 --> 00:18:50.340
+Betrachten Sie es wie ein Rezept.
+
+00:18:50.340 --> 00:18:54.800
+Starten Sie mit einem gängigen VM-Typ, einem genehmigten Basis-Image und einer kurzen Liste von Änderungen,
+
+00:18:54.860 --> 00:18:55.680
+die Sie jedes Mal wiederholen.
+
+00:18:56.000 --> 00:18:57.240
+Halten Sie diese erste Vorlage klein.
+
+00:18:57.820 --> 00:19:03.720
+Nur ein Quell-Image, Ihre Anpassungen, eine Validierungsprüfung, die Compute-Gallery als Ziel und eine klare Versionsnummer.
+
+00:19:04.380 --> 00:19:07.020
+Weichern Sie Ihre Installationsdateien und Skripte an einem kontrollierten Ort,
+
+00:19:07.140 --> 00:19:09.360
+nutzen Sie Managed Identity, sofern sinnvoll, um darauf zuzugreifen.
+
+00:19:09.740 --> 00:19:11.440
+Eine Managed Identity ist wie ein sicherer Ausweis.
+
+00:19:11.440 --> 00:19:15.380
+Sie ermöglicht Ihren Skripten den Zugriff auf Ressourcen, ohne Passwörter fest im Kurzen hinterlegen.
+
+00:19:15.380 --> 00:19:22.380
+Wählen Sie einen Familiennamen, der für Ihr Teamsinn ergibt, wie Windows 11 Standard und ein einfaches Versionsschema wie 2067.1.1.
+
+00:19:22.980 --> 00:19:29.500
+Bevor Sie in die Produktion gehen, erstellen Sie eine Test-VM aus der neuen Version und prüfen Sie App, Agent-Updates und Einstellungen in einer echten Umgebung.
+
+00:19:30.380 --> 00:19:33.500
+Sobald das funktioniert, integrieren Sie den Bild in Azure DevOps oder eine andere Pipeline.
+
+00:19:33.980 --> 00:19:38.200
+Führen Sie ihn regelmäßig für monatliche Patches aus und erneut, wann immer ein dringendes Sicherheitsupdate ansteht.
+
+00:19:38.200 --> 00:19:43.360
+Integrieren Sie stabile Grundlagen in das Image, aber stellen Sie sich schnell ändernde Apps separat bereit, wenn dies sinnvoller ist.
+
+00:19:43.980 --> 00:19:48.000
+Ein wiederholbarer Image-Prozess ändert nicht nur den VM-Aufbau, sondern Ihren gesamten Ansatz.
+
+00:19:49.480 --> 00:19:51.040
+Wie setzen Sie diesen Prozess also in die Praxis?
+
+00:19:51.480 --> 00:19:55.560
+Azure Image Builder ersetzt diese manuell erstellten Golden Images durch einen wiederholbaren Azure-Prozess.
+
+00:19:55.860 --> 00:19:56.740
+Ihre nächste Aufgabe ist einfach.
+
+00:19:57.120 --> 00:20:01.120
+Listen Sie jede App, Einstellung, jedes Update und jede Prüfung auf, die Ihr Team bei der VM-Vorbereitung wiederholt.
+
+00:20:01.120 --> 00:20:09.840
+Wählen Sie dann ein Basis-Image, veröffentlichen Sie eine getestete Version in der Azure Compute Gallery und lernen Sie, wie Compute Gallery, Managed Identities und Image Update Pipelines zusammenwirken.

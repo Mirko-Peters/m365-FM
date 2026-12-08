@@ -1,0 +1,664 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.860
+Je tenant krijgt één standaard omgeving en elke gebruiker met een licentie kan daarin bouwen.
+
+00:00:04.060 --> 00:00:07.420
+Dat is ook de omgeving waarin Microsoft adviseert om geen productiewerk uit te voeren.
+
+00:00:07.620 --> 00:00:13.200
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:13.420 --> 00:00:18.240
+Vandaag praten we over power platform omgevingen en waarom de container waarin je bouwt bepaalt wat je app kan doen.
+
+00:00:18.460 --> 00:00:22.240
+Elke omgeving houdt zijn eigen gegevens bij en apps kunnen niet over die grens heen rijken.
+
+00:00:22.440 --> 00:00:25.180
+Aan het einde weet je welke omgeving je moet kiezen en waarom.
+
+00:00:25.920 --> 00:00:27.560
+Wat een omgeving eigenlijk is.
+
+00:00:27.560 --> 00:00:33.560
+Een power platform omgeving is een ruimte waar je bedrijfsgegevens, apps, chatbots en stromen allemaal samenleven.
+
+00:00:33.840 --> 00:00:39.040
+Microsoft heeft het gebouwd als een container en de taak van een container is om dingen gescheiden te houden die niet bij elkaar horen.
+
+00:00:39.240 --> 00:00:45.300
+Alles wat je erin maakt, van een eenvoudige canvas app tot een geautomatiseerde stroom, blijft voor de hele levensduur aan die omgeving verbonden.
+
+00:00:45.560 --> 00:00:48.060
+Denk eens na over hoe jouw bedrijf documenten opslaat.
+
+00:00:48.200 --> 00:00:53.180
+Je zou niet elk bestand van elk team in één gedeelde map gooien en het hele bedrijf dezelfde sleutel geven.
+
+00:00:53.400 --> 00:00:56.780
+Toch is dat precies wat een enkele gedeelde werkruimte met je apps doet.
+
+00:00:56.780 --> 00:01:03.840
+Een omgeving bestaat zodat je nooit op die manier hoeft te werken en het scheid apps die verschillende rollen, beveiligingsbehoeften of doelgroepen hebben.
+
+00:01:04.100 --> 00:01:06.260
+Dit wordt belangrijker naarmate een bedrijf groeit.
+
+00:01:06.460 --> 00:01:09.880
+Eén gedeelde ruimte werkt prima voor een handvol kleine tools, maar daarna niet meer.
+
+00:01:10.040 --> 00:01:12.780
+Een wijziging voor het ene team kan doorwerken in het werk van een ander team.
+
+00:01:12.780 --> 00:01:19.120
+Omgevingen geven je een manier om die werelden bewust gescheiden te houden, zodat een klein experiment in de ene hoek niet stilletjes iets in de andere hoek kapot maakt.
+
+00:01:19.260 --> 00:01:21.680
+Je kunt het idee zien in hoe teams ze daadwerkelijk gebruiken.
+
+00:01:21.840 --> 00:01:27.060
+De ene organisatie geeft elke afdeling een eigen omgeving, zodat marketinggegevens nooit vermengen met financiële gegevens.
+
+00:01:27.060 --> 00:01:33.060
+Een andere organisatie draait een productieomgeving voor de apps die iedereen gebruikt, met een sandbox ernaast voor wijzigingen die niemand nog mag zien.
+
+00:01:33.280 --> 00:01:39.200
+Microsoft suggereert zelfs aparte omgevingen voor verschillende wereldwijde vestigingen van een bedrijf, wat aangeeft hoe centraal dit idee is.
+
+00:01:39.360 --> 00:01:44.740
+Elke omgeving bevindt zich ook in je Microsoft EntraTenant, de map die de gebruikers en groepen van je bedrijf bevat.
+
+00:01:44.940 --> 00:01:49.960
+Alleen mensen binnen die tenant kunnen de bronnen van de omgeving bereiken, dus een buitenstaander kan niet zomaar binnenwandelen.
+
+00:01:49.960 --> 00:01:52.060
+De omgeving is ook gebonden aan een regio.
+
+00:01:52.220 --> 00:01:57.160
+Alles wat je daar bouwt, inclusief verbindingen, gateways en stromen, draait in datacenters in de buurt van die locatie.
+
+00:01:57.300 --> 00:01:59.500
+Er is één regel waar bijna iedereen tegenaan loopt.
+
+00:01:59.660 --> 00:02:02.940
+Een app kan verbinding maken met gegevensbronnen die in dezelfde omgeving staan.
+
+00:02:03.140 --> 00:02:08.160
+Als je een app bouwt in de ene omgeving en de gegevens staan in de andere, kan de app ze niet zien, hoe correct je logica er ook uitziet.
+
+00:02:08.360 --> 00:02:11.040
+Die ene beperking verklaart een hoop frustratie bij beginners.
+
+00:02:11.280 --> 00:02:15.100
+Een verbroken verbinding lijkt vaak op een bak, terwijl het in feite een grens is die zijn werk doet.
+
+00:02:15.100 --> 00:02:18.240
+Het is een echte grens die bepaalt waar je app leeft en wat deze kan bereiken.
+
+00:02:18.440 --> 00:02:20.520
+Het is geen label dat je achteraf aan een project plakt.
+
+00:02:20.760 --> 00:02:24.620
+Zodra dat kwartje valt, voelt de rest van het Power Platform minder willekeurig aan.
+
+00:02:24.800 --> 00:02:27.940
+De volgende vraag is in welk type omgeving je eigenlijk zou moeten zitten.
+
+00:02:28.140 --> 00:02:33.040
+De omgevingstypen, simpel gezegd zijn er een paar soorten omgevingen en het type vertelt je waar de ruimte voor bedoelt.
+
+00:02:33.060 --> 00:02:37.860
+Je hoeft de hele lijst niet uit je hoofd te leren, want je hoeft alleen te herkennen in welke je je bevindt.
+
+00:02:37.940 --> 00:02:39.960
+Aan het eind van dit onderdeel kun je hem benoemen.
+
+00:02:40.140 --> 00:02:42.360
+De eerste die je tegenkomt is de standaardomgeving.
+
+00:02:42.360 --> 00:02:44.020
+Elke tenant krijgt er precies één.
+
+00:02:44.260 --> 00:02:47.380
+Microsoft maakt deze voor je aan en iedereen met een licentie kan daar beginnen met bouwen.
+
+00:02:47.560 --> 00:02:51.240
+Nieuwe gebruikers worden direct in de makersrol geplaatst, zodat ze vanaf dag één apps kunnen maken.
+
+00:02:51.460 --> 00:02:54.840
+Daarom voelt de standaardomgeving uitnodigend aan en daarom raakt hij ook zo snel vol.
+
+00:02:55.060 --> 00:02:56.220
+Dat gemak heeft een prijs.
+
+00:02:56.400 --> 00:02:58.840
+De standaardomgeving wordt gedeeld met je hele bedrijf.
+
+00:02:58.960 --> 00:03:02.140
+Hij kan niet worden verwijderd en Microsoft biedt geen back-up garanties.
+
+00:03:03.060 --> 00:03:06.960
+Heel experimenten en kleine persoonlijke tools, niet voor de apps waar je bedrijf van afhankelijk is.
+
+00:03:06.960 --> 00:03:12.840
+Hij heeft ook een plafond van 1 terabyte en begint met een klein deel daarvan verdeeld over de database, bestanden en logboeken.
+
+00:03:13.020 --> 00:03:17.920
+Onthoud dat gedeelde, geen back-up, standaardinstelling, want dit komt terug in de gewoontes die we aan het eind bespreken.
+
+00:03:18.180 --> 00:03:21.440
+Productie is het tegenovergestelde en dit is de omgeving waar je op vertrouwt.
+
+00:03:21.700 --> 00:03:25.300
+Permanent werk staat daar en de apps die mensen dagelijks gebruiken, horen daar te draaien.
+
+00:03:25.440 --> 00:03:28.420
+Als iets in de lucht moet blijven, hoort het in een productieomgeving thuis.
+
+00:03:28.720 --> 00:03:30.720
+Sandbox-omgevingen zijn de veilige ruimtes.
+
+00:03:30.720 --> 00:03:37.680
+Een sandbox is elke niet-productieomgeving en bevat functies die in productie roekeloos zouden zijn, zoals resetten, kopiëren en verwijderen.
+
+00:03:37.840 --> 00:03:41.700
+Dat is precies het punt, want je wilt dingen kapotmaken in een sandbox en nooit in productie.
+
+00:03:42.700 --> 00:03:43.840
+Ontwikkelaarsomgevingen zijn persoonlijk.
+
+00:03:43.980 --> 00:03:49.680
+Een ontwikkelaarsomgeving is van één persoon en is bedoeld voor bouwen en testen, niet voor het draaien of delen van productie-apps.
+
+00:03:49.840 --> 00:03:54.480
+Elke gebruiker kan één beheerde ontwikkelaarsomgeving hebben en deze telt niet mee voor de capaciteit van je bedrijf.
+
+00:03:54.620 --> 00:03:57.620
+Als je het platform leert kennen, is dit de ruimte waar jij ongestoord kunt knoeien.
+
+00:03:57.620 --> 00:04:00.680
+Proefomgevingen zijn van korte duur. Je krijgt er één per gebruiker.
+
+00:04:00.920 --> 00:04:03.980
+Deze is gemaakt voor snelle tests en proefs of concept en verloopt na 30 dagen.
+
+00:04:04.220 --> 00:04:05.840
+Wanneer hij weg is, is hij ook echt weg.
+
+00:04:06.000 --> 00:04:07.440
+Parkeer er dus niets belangrijks.
+
+00:04:07.640 --> 00:04:09.420
+Eén ding is belangrijk om simpelweg te weten.
+
+00:04:09.660 --> 00:04:14.880
+Het oudere type ontwikkelomgeving, genaamd Unmanaged, wordt uitgefaseerd, evenals de dataverse voor teamsomgeving.
+
+00:04:15.080 --> 00:04:19.080
+Het ontwikkelaar type bestaat nog steeds, maar betekent nu een beheerde Managed Ontwikkelomgeving.
+
+00:04:19.320 --> 00:04:22.280
+Geen reden tot paniek, maar je moet wel weten dat de namen zijn veranderd.
+
+00:04:22.280 --> 00:04:24.380
+Ook is niet elk type voor iedereen toegankelijk.
+
+00:04:24.560 --> 00:04:30.140
+Een beheerder kan beperken wie sandbox, trial en ontwikkelomgevingen mag maken, dus de keuze is niet altijd aan jou.
+
+00:04:30.320 --> 00:04:32.580
+Als een knop grijs is, is dat meestal de reden.
+
+00:04:32.800 --> 00:04:35.380
+De namen zijn minder belangrijk dan het doel achter elk ervan.
+
+00:04:35.560 --> 00:04:39.460
+Je kiest een standaard omgeving om te experimenteren, een ontwikkelomgeving om privé te bouwen,
+
+00:04:39.620 --> 00:04:43.060
+een sandbox om wijzigingen te testen en een productieomgeving voor de mensen die op je vertrouwen.
+
+00:04:43.240 --> 00:04:46.440
+Dat is de hele beslissing en die is kleiner dan het op het eerste gezicht lijkt.
+
+00:04:46.940 --> 00:04:48.940
+Dataverse, één database per omgeving.
+
+00:04:48.940 --> 00:04:52.380
+Elke omgeving kan een database hebben en die database heet dataverse.
+
+00:04:52.600 --> 00:04:54.600
+De regel daaromheen verrast mensen vaak.
+
+00:04:54.780 --> 00:04:58.820
+Een omgeving kan één dataverse database bevatten of helemaal geen, maar nooit twee.
+
+00:04:59.080 --> 00:05:02.440
+Dat is de limiet en er is geen versie van de setup waarin je een tweede krijgt.
+
+00:05:02.680 --> 00:05:05.940
+Vanwege die regel vloeien je gegevens niet zomaar tussen omgevingen.
+
+00:05:06.120 --> 00:05:11.700
+Elke omgeving behoudt zijn eigen database, dus een kopie van een omgeving kan bestaan om te testen zonder ooit de echte gegevens aan te raken.
+
+00:05:11.960 --> 00:05:14.060
+Microsoft laat je zelfs een sandbox kopiëren.
+
+00:05:14.060 --> 00:05:18.840
+Op die manier kun je een wijziging uitproberen met realistische data voordat deze in een live app terecht komt.
+
+00:05:19.300 --> 00:05:23.860
+Dataverse is ook waar je structuur leeft, oftewel je tabellen, je kolommen en de relaties daartussen.
+
+00:05:24.080 --> 00:05:28.040
+Wanneer je een modelgestuurde app bouwt, is die structuur de ruggengraat waarop de app draait.
+
+00:05:28.260 --> 00:05:31.760
+Dat is waarom dataverse en omgevingen zo vaak in één adem worden genoemd.
+
+00:05:31.880 --> 00:05:37.420
+Een canvas app kan veel andere databronnen bereiken, maar een modelgestuurde app leunt sterk op dataverse voor zijn vorm.
+
+00:05:37.660 --> 00:05:40.720
+Zie dataverse dus als het archiefkastje dat bij één kamer hoort.
+
+00:05:40.720 --> 00:05:45.700
+Het bevat de bestanden voor die kamer en niets anders, en het blijft achter als je naar een andere ruimte gaat.
+
+00:05:45.940 --> 00:05:49.020
+Dat beeld is simpel en accuraat genoeg om je uit de problemen te houden.
+
+00:05:49.220 --> 00:05:50.900
+Wie krijgt toegang en waar kunnen ze bij?
+
+00:05:51.240 --> 00:05:55.980
+Omgevingen hebben ingebouwde rollen en de twee die je het meest zult horen zijn omgevingsbeheerder en omgevingsmaker.
+
+00:05:56.200 --> 00:06:00.580
+Een omgevingsbeheerder beheert de omgeving, kan de database aanmaken en stelt de kaders vast.
+
+00:06:00.760 --> 00:06:05.820
+Een omgevingsmaker kan apps, verbindingen en flows maken, maar heeft geen rechten tot de data zelf.
+
+00:06:05.820 --> 00:06:09.580
+Dat laatste punt verwart mensen, dus het is goed om het op een andere manier te zeggen.
+
+00:06:09.580 --> 00:06:15.240
+Toestemming om te bouwen in een omgeving is niet hetzelfde als toestemming om de gegevens te lezen, het zijn twee aparte deuren.
+
+00:06:15.440 --> 00:06:19.200
+Je kunt dus de sleutel van de werkplaats hebben, maar nog steeds niet de sleutel van het archief.
+
+00:06:19.380 --> 00:06:21.060
+Dit is hoe dat in de praktijk uitpakt.
+
+00:06:21.260 --> 00:06:24.920
+Het kan zijn dat je een app kunt openen in de makerportal en toch lege schermen ziet.
+
+00:06:25.120 --> 00:06:28.720
+De app werkt prima, je mist alleen een beveiligingsrol aan de kant van de gegevens.
+
+00:06:28.960 --> 00:06:34.240
+Die discrepantie komt veel voor en is de grootste bron van verwarring als in, bij mijn collega werkt het wel, maar bij mij niet.
+
+00:06:34.240 --> 00:06:37.880
+De regels veranderen ook afhankelijk van of de omgeving een database heeft.
+
+00:06:38.120 --> 00:06:42.240
+Zonder database zijn omgevingsbeheerder en omgevingsmaker de enige twee rollen die ertoe doen.
+
+00:06:42.460 --> 00:06:45.620
+Met een database neemt de rol van systeembeheerder de belangrijkste plek in.
+
+00:06:45.800 --> 00:06:50.380
+De lijst met vooraf gedefinieerde rollen groeit met namen als basisgebruiker en systeemaanpasser,
+
+00:06:50.620 --> 00:06:54.320
+naast app-specifieke rollen die verschijnen bij producten als Dynamics 365.
+
+00:06:54.980 --> 00:06:58.240
+Er zijn ook grotere rollen die boven elke individuele omgeving staan.
+
+00:06:58.600 --> 00:07:03.360
+Tenantbeheerders zoals de power platform beheerder of de globale beheerder beheren de gehele tenant.
+
+00:07:03.360 --> 00:07:07.400
+Zij krijgen niet automatisch toegang tot de gegevens binnen een specifieke omgeving.
+
+00:07:07.600 --> 00:07:11.880
+In een omgeving met een database komt volledige beheerders toegang voort uit de rol van systeembeheerder,
+
+00:07:12.100 --> 00:07:13.500
+niet uit het zijn van een tenantbeheerder.
+
+00:07:13.720 --> 00:07:16.580
+Dat verschil verrast veel mensen en het is met opzet zo geregeld.
+
+00:07:16.800 --> 00:07:21.280
+Vervolgens bepalen dataverse beveiligingsrollen wat iemand kan zien en wijzigen zodra ze binnen zijn.
+
+00:07:21.500 --> 00:07:26.020
+Namen als systeembeheerder, systeemaanpasser en basisgebruiker beschrijven hoeveel bereik iemand heeft.
+
+00:07:26.380 --> 00:07:30.100
+Microsoft's vuistregel is om iedereen de minimale toegang te geven die nodig is voor hun werk.
+
+00:07:30.100 --> 00:07:35.340
+Een maker die tabellen moet bijwerken, heeft meestal de rol van systeemaanpasser nodig naast die van omgevingsmaker.
+
+00:07:35.620 --> 00:07:38.120
+Daarom zijn er soms twee rollen nodig voor één taak.
+
+00:07:38.260 --> 00:07:42.260
+Tot slot bepalen beveiligingsgroepen en licenties wie een omgeving überhaupt kan zien.
+
+00:07:42.520 --> 00:07:46.060
+Daarom kan een collega bij je bedrijf werken en toch niet weten dat je app bestaat,
+
+00:07:46.220 --> 00:07:48.500
+omdat toegang bewust wordt verleend en nooit per ongeluk.
+
+00:07:48.500 --> 00:07:51.660
+Omgevingsgroepen, mappen voor omgevingen.
+
+00:07:51.820 --> 00:07:57.200
+Naarmate een bedrijf groeit, kan het aantal omgevingen in de honderden lopen en werkbeheer per stuk niet meer.
+
+00:07:57.720 --> 00:08:01.740
+Microsoft's antwoord is de omgevingsgroep, die ze omschrijven als een map voor je omgevingen.
+
+00:08:01.880 --> 00:08:06.220
+Een groep verzamelt gerelateerde omgevingen en past dezelfde regels op allemaal tegelijk toe.
+
+00:08:06.420 --> 00:08:08.760
+Alleen beheerde omgevingen kunnen lid worden van een groep.
+
+00:08:08.900 --> 00:08:13.440
+Elke omgeving kan tot slechts één groep behoren en groepen kunnen niet overlappen of in elkaar genest worden.
+
+00:08:13.440 --> 00:08:18.860
+Die beperkingen houden de structuur voorspelbaar, wat precies het doel is wanneer je orde probeert te scheppen in een uitdijende setup.
+
+00:08:19.020 --> 00:08:21.260
+Het nuttige gedeelte is wat een regel daadwerkelijk doet.
+
+00:08:21.520 --> 00:08:25.480
+Wanneer je een regel op groepsniveau publiceert, wordt die instelling in elke lidomgeving vergrendeld.
+
+00:08:25.700 --> 00:08:28.020
+Zo kan een lokale beheerder deze niet stilletjes wijzigen.
+
+00:08:28.200 --> 00:08:31.480
+Verwijder je een omgeving uit de groep, dan behoudt deze de laatst ontvangen instellingen.
+
+00:08:31.640 --> 00:08:34.540
+Die instellingen worden echter ontgrendeld, waardoor iemand ze weer kan beheren.
+
+00:08:34.680 --> 00:08:39.620
+Een groep is ook een natuurlijke plek voor soortgelijke ruimtes en de voorbeelden van Microsoft tonen de variatie.
+
+00:08:39.620 --> 00:08:43.600
+Een bedrijf houdt een persoonlijke productiviteitsgroep aan voor de privéruimte van elke maker.
+
+00:08:43.800 --> 00:08:49.140
+Een ander bouwt een co-pilotgroep, zodat AI-functies in sandboxen getest kunnen worden voordat iemand de productieomgeving aanraakt.
+
+00:08:49.280 --> 00:08:54.080
+Een internationaal bedrijf splitst zijn omgevingen per regio, zodat elke omgeving lokale regels volgt.
+
+00:08:54.240 --> 00:08:58.760
+Een zorgvuldig team houdt een soepele ontwikkelgroep naast een strengere productiegroep.
+
+00:08:58.820 --> 00:09:00.620
+Beheerde omgevingen, de premiumschakelaar.
+
+00:09:01.340 --> 00:09:05.980
+Groepen en regels werken alleen op beheerde omgevingen, dus die term verdient een eenvoudige uitleg.
+
+00:09:05.980 --> 00:09:12.220
+Een omgeving is beheerd of niet, en het inschakelen van de beheerde schakelaar ontgrendelt een reeks premium functies voor beheerders.
+
+00:09:12.560 --> 00:09:17.300
+Microsoft groepeert die functies in drie concepten, meer inzicht, meer controle en minder inspanning.
+
+00:09:17.480 --> 00:09:22.160
+In de praktijk betekent dit gebruiksrapporten die tonen welke apps mensen daadwerkelijk openen en delimieten,
+
+00:09:22.260 --> 00:09:24.520
+zodat de maker een app niet naar het hele bedrijf kan sturen.
+
+00:09:24.720 --> 00:09:30.420
+Het betekent ook oplossingscontrole voordat een wijziging live gaat en uitgebreide backups die van 7 naar 28 dagen gaan.
+
+00:09:30.640 --> 00:09:33.500
+Dit is niets wat een beginner zomaar inschakelt, en dat is prima.
+
+00:09:33.500 --> 00:09:39.200
+De reden waarom dit belangrijk is, is eenvoudiger dan de lijst met functies, omdat het verklaart waarom een instelling die je wilde wijzigen, vergrendeld is.
+
+00:09:39.360 --> 00:09:44.180
+Als een omgeving beheerd is en een regel dekt die instelling, is het antwoord dat iemand op groepsniveau er nu de controle over heeft.
+
+00:09:44.420 --> 00:09:49.300
+Beheerde omgevingen stellen een beheerder ook in staat om nieuwe makers naar een persoonlijke omgeving te leiden en deze automatisch te beheren.
+
+00:09:49.480 --> 00:09:53.940
+Dat is hoe een bedrijf schaalt van een handvol omgevingen naar honderden zonder de controle over één ervan te verliezen.
+
+00:09:54.200 --> 00:09:56.280
+Veilig werk verplaatsen, al mijn oplossingen.
+
+00:09:56.280 --> 00:10:01.280
+Omgevingen bevatten je werk, maar werk moet verplaatst kunnen worden en die verplaatsing is waar het interessant wordt.
+
+00:10:01.560 --> 00:10:08.300
+Het proces van het beheren van een app door ontwikkeling, testen en productie wordt Application Lifecycle Management of Alm genoemd.
+
+00:10:08.300 --> 00:10:13.240
+Omgevingen zijn de containers in dit plaatje en oplossingen zijn de dozen waarin je de onderdelen verplaatst.
+
+00:10:13.400 --> 00:10:17.700
+Een oplossing verpakt je apps en componenten zodat ze van de ene naar de andere omgeving kunnen reizen.
+
+00:10:17.940 --> 00:10:19.300
+Dit is het detail dat ertoe doet.
+
+00:10:19.500 --> 00:10:24.900
+Een oplossing bevat de structuur van je app en niet je bedrijfsgegevens, dus je records blijven achter in hun eigen omgeving.
+
+00:10:25.200 --> 00:10:28.180
+Oplossingen komen in twee varianten en de namen zijn bijna te simpel.
+
+00:10:28.360 --> 00:10:32.320
+Je bewerkt een niet-beheerde oplossing terwijl je aan het bouwen bent en deze leeft in je ontwikkelomgeving.
+
+00:10:32.320 --> 00:10:37.160
+Je verzendt een beheerde oplossing en dat is de versie die thuis hoort in een test, acceptatie of productieomgeving.
+
+00:10:37.160 --> 00:10:44.500
+Het advies van Microsoft is dat productieomgevingen beheerde oplossingen moeten bevatten, bij voorkeur gebouwd via een geautomatiseerd proces in plaats van handmatig samengesteld.
+
+00:10:44.660 --> 00:10:46.500
+Het proces is dan kort en herhaalbaar.
+
+00:10:46.720 --> 00:10:52.200
+Je bouwt in een ontwikkel- of sandboxomgeving, test de wijziging en promoveert vervolgens een beheerde oplossing naar productie.
+
+00:10:52.420 --> 00:10:57.020
+Niemand bewerkt de live app direct en dat is precies hoe je voorkomt dat zaken waar mensen op vertrouwen kapot gaan.
+
+00:10:57.260 --> 00:11:00.380
+Beheerde oplossingen gedragen zich ook netjes wanneer het tijd is voor een update.
+
+00:11:00.580 --> 00:11:05.540
+Je kunt er een upgraden of verwijderen zonder de andere oplossingen die dezelfde omgeving delen te verstoren.
+
+00:11:05.540 --> 00:11:08.840
+Dat is precies wat je wilt wanneer verschillende teams naast elkaar werken.
+
+00:11:09.040 --> 00:11:10.960
+Twee ideeën vormen de basis van dit alles.
+
+00:11:11.180 --> 00:11:16.980
+Het eerste is bronbeheer, waarbij de broncode van elke oplossing wordt opgeslagen en gevolgd, zodat wijzigingen kunnen worden gecontroleerd en ongedaan gemaakt.
+
+00:11:17.140 --> 00:11:23.640
+Het tweede zijn pipelines, een power platform functie die makers een eenvoudig pad biedt om een app van ontwikkeling naar test en vervolgens naar productie te pushen.
+
+00:11:23.820 --> 00:11:27.320
+Dat elimineert de noodzaak om handmatig bestanden tussen omgevingen over te zetten.
+
+00:11:27.540 --> 00:11:29.140
+Data beleid, de vangrails.
+
+00:11:29.140 --> 00:11:33.080
+Er is nog een laag en deze voorkomt dat gegevens lekken naar plekken waar ze niet horen.
+
+00:11:33.240 --> 00:11:39.820
+Een data beleid is een vangrail die het risico verkleint dat iemand per ongeluk bedrijfsgegevens blootstelt en het werkt door connectors te beheersen.
+
+00:11:39.960 --> 00:11:45.160
+Een connector is de brug die je hebt gebruikt om een andere service te bereiken, zoals SharePoint, Outlook of Teams.
+
+00:11:45.380 --> 00:11:49.840
+Een data beleid sorteert connectors in drie groepen, zakelijk, nietzakelijk en geblokkeerd.
+
+00:11:50.040 --> 00:11:51.900
+En de onderliggende regel is elegant.
+
+00:11:52.260 --> 00:11:56.260
+Connectors in dezelfde groep kunnen gegevens delen en connectors in verschillende groepen niet.
+
+00:11:56.260 --> 00:12:00.300
+Dat is wat voorkomt dat een persoonlijk account stilletjes gegevens uit een zakelijk systeem haalt.
+
+00:12:00.520 --> 00:12:06.300
+Sommige connectors kunnen helemaal niet worden geblokkeerd omdat er te veel van afhangt, zoals dataverse, SharePoint, Outlook en Teams.
+
+00:12:06.480 --> 00:12:11.440
+Een wijziging in het beleid is ook niet direct effectief, omdat deze elke omgeving en elke resource daarbinnen moet bereiken.
+
+00:12:11.620 --> 00:12:15.940
+In de meeste gevallen wordt het binnen een uur van kracht en in de meest complexe gevallen kan het tot een dag duren.
+
+00:12:16.120 --> 00:12:17.900
+De standaardinstelling is ook belangrijk.
+
+00:12:18.160 --> 00:12:23.100
+Wanneer een beheerder een nieuw beleid aanmaakt, begint elke connector in de nietzakelijke groep en verplaatst men de connectors die elders thuishoren.
+
+00:12:23.100 --> 00:12:27.940
+Die standaardwaarde is bewust gekozen omdat het veiliger is om een regel bewust te versoepelen dan om te ontdekken dat een regel nooit streng genoeg was.
+
+00:12:28.080 --> 00:12:30.440
+Een databeleid grijpt op twee verschillende momenten in.
+
+00:12:30.600 --> 00:12:35.700
+Tijdens het ontwerpen, wanneer iemand bouwt, kan een geblokkeerde connector simpelweg niet worden opgeslagen in een nieuwe app of flow.
+
+00:12:35.880 --> 00:12:40.380
+Tijdens runtime, wanneer een app draait of een flow op schema wordt uitgevoerd, mislukt een geblokkeerde verbinding.
+
+00:12:40.660 --> 00:12:43.340
+Dit wordt weergegeven als een defecte stap die aandacht vereist.
+
+00:12:43.520 --> 00:12:47.500
+Een beleidswijziging kan een bron die de regels overtreedt zelfs opschorten of in quarantaine plaatsen,
+
+00:12:47.500 --> 00:12:50.440
+en daarom denken beheerders wel twee keer na voordat ze een schakelaar omzetten.
+
+00:12:50.600 --> 00:12:53.000
+Als beginner stel je deze niet in en dat hoeft ook niet.
+
+00:12:53.180 --> 00:12:59.180
+Het gaat erom dat je weet dat ze bestaan, want ze verklaren waarom een connector die gisteren werkte, vandaag geblokkeerd kan zijn.
+
+00:12:59.520 --> 00:13:00.860
+Hoe je kunt zien waar je bent.
+
+00:13:01.100 --> 00:13:03.680
+Dit klinkt allemaal als veel, dus laten we het praktisch maken.
+
+00:13:03.920 --> 00:13:09.040
+Als je beheerder bent, staat de volledige lijst in het Power Platform Beheer Centrum onder Beheren en dan Omgevingen.
+
+00:13:09.200 --> 00:13:11.940
+Elke omgeving toont het type, de regio en de huidige status.
+
+00:13:11.940 --> 00:13:15.980
+Als je een maker bent, moet je de naam weten van de omgeving waarin je werkt voordat je begint met bouwen.
+
+00:13:16.180 --> 00:13:17.600
+Die naam vertelt je het doel ervan.
+
+00:13:17.880 --> 00:13:23.260
+Veel organisaties gebruiken nu omgevingsroetering, wat elke maker stilletjes een persoonlijke ontwikkelomgeving geeft
+
+00:13:23.260 --> 00:13:25.740
+in plaats van iedereen in de standaardomgeving te laten werken.
+
+00:13:25.960 --> 00:13:31.860
+Dat is goed, want het betekent dat je eerste app in een eigen ruimte terechtkomt en niet in de gedeelde ruimte die het hele bedrijf kan zien.
+
+00:13:32.260 --> 00:13:37.820
+Vraag bij twijfel welke omgeving bedoeld is voor je werk, want gokken zorgt ervoor dat projecten op de verkeerde plek belanden.
+
+00:13:38.540 --> 00:13:40.780
+Best practices in eenvoudige bewoordingen.
+
+00:13:40.780 --> 00:13:43.660
+Laat me dit vertalen naar een paar gewoontes die je echt kunt gebruiken.
+
+00:13:43.820 --> 00:13:47.620
+De belangrijkste is om de standaardomgeving niet langer te behandelen als je productieomgeving.
+
+00:13:47.820 --> 00:13:51.900
+Hernoem deze totdat de naam aangeeft wat het is en bewaar het voor snelle persoonlijke experimenten.
+
+00:13:52.120 --> 00:13:57.980
+Bouw vanaf daar in je eigen ontwikkelaars- of sandboxomgeving en verzend naar een productieomgeving waar mensen van afhankelijk zijn.
+
+00:13:58.240 --> 00:14:02.480
+Gebruik je sandbox voor testen, zodat je nooit iets riskant test met live GG-fans.
+
+00:14:02.720 --> 00:14:09.080
+Hou ook de tenant netjes door apps, flows en omgevingen die je niet meer gebruikt te verwijderen en door voorzichtig in plaats van breed te delen.
+
+00:14:09.080 --> 00:14:12.500
+Een schone tenant is voor iedereen makkelijker te vertrouwen, ook voor jou.
+
+00:14:12.700 --> 00:14:15.260
+Er is ook een gewoonte die voor iedereen om je heen voordelig is.
+
+00:14:15.500 --> 00:14:17.800
+Vertel mensen in welke omgeving je hebt gebouwd en waarom.
+
+00:14:17.920 --> 00:14:22.560
+Een strategie die niemand begrijpt, ziet eruit als een beperking en een beperking waar mensen vrok tegen koesteren, zullen ze proberen te omzeilen.
+
+00:14:22.780 --> 00:14:24.800
+Geen van deze gewoontes vereist dat je beheerder bent.
+
+00:14:25.020 --> 00:14:28.080
+Ze zorgen er gewoon voor dat jouw werk niet het opruimwerk van iemand anders wordt.
+
+00:14:28.240 --> 00:14:32.080
+Een omgeving is een container voor je apps, je flows, je data en je verbindingen.
+
+00:14:32.080 --> 00:14:34.460
+Elke omgeving bevat maximaal één database.
+
+00:14:34.860 --> 00:14:38.940
+Het type dat je kiest bepaalt het doel en rollen, groepen en beleid houden het veilig.
+
+00:14:39.100 --> 00:14:40.300
+Hier is mijn vraag aan jou.
+
+00:14:40.540 --> 00:14:45.280
+Weet je de volgende keer dat je Power Platform opent in welke omgeving je bouwt en of dit de juiste is?
+
+00:14:45.500 --> 00:14:50.480
+Abonneer je op M365FM om de tools en de mindset onder de knie te krijgen die de toekomst van werk bepalen.

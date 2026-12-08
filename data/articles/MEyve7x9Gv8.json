@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>Many organizations assume that because their files and emails live on Microsoft servers, they are automatically backed up. That assumption causes real problems. Keeping a service online is a different job from handing you a clean copy of your data as it looked last week, and only one of those jobs happens without you doing anything.</p>\n<p>This article explains what Microsoft 365 Backup is, what it protects, how it is priced, where its limits lie, and how to decide whether it is worth paying for.</p>\n\n<h2>Microsoft 365 Backup vs. Cloud Availability: Why \"Online\" Is Not \"Backed Up\"</h2>\n<p>When you open Outlook or OneDrive, you use a service that Microsoft works hard to keep running. Microsoft operates the platform, replicates your data across buildings and regions, and swaps out faulty data for an intact copy when hardware fails. None of that gives you a clean copy of your data from an earlier point in time.</p>\n<p>Microsoft's position is consistent: it keeps the platform running, while you remain responsible for your data and for your organization's recovery decisions. A simple way to picture it: a live service is a building that is open every day, with the lights on and the doors unlocked. A backup is a photo of that building from last Tuesday, stored somewhere safe in case the original gets damaged. Microsoft is very good at keeping the building open. Keeping the photo has always been the customer's job, unless you pay for a tool that does it.</p>\n<p>Available and recoverable are not the same thing. A service can run flawlessly while a file you deleted three months ago is simply gone, or while an attacker has quietly altered the version you rely on. The recycle bin feels like a safety net, but it has a timer, and once it runs out, the file does not come back. The honest question is not whether Microsoft keeps your email online; it does. The question is what happens on the day you need yesterday's version back.</p>\n\n<h2>What Microsoft 365 Backup Actually Is</h2>\n<p>Microsoft 365 Backup is a paid service built and operated by Microsoft. It creates copies of your data at specific points in time and lets you roll that data back to one of those points when something goes wrong. It is not a third-party tool bolted onto your tenant, and it is not a setting you switch on once and forget. It exists because Microsoft's own recovery tools, useful as they are, were never designed to restore an entire site or mailbox after a serious incident.</p>\n<p>You can manage it directly in the Microsoft 365 admin center, or use a partner application built on the same Microsoft backup platform. Either way, you pay per gigabyte, not per person.</p>\n\n<h3>The three workloads it protects</h3>\n<p>The list of protected areas, called workloads, is shorter than many expect:</p>\n<ul>\n<li><strong>SharePoint sites</strong>, where most team documents and shared libraries live</li>\n<li><strong>OneDrive accounts</strong>, each user's personal storage</li>\n<li><strong>Exchange mailboxes</strong>, covering email, calendars, contacts and tasks</li>\n</ul>\n<p>For mailboxes, user mailboxes and shared mailboxes are supported, while room mailboxes and group mailboxes are not. A <em>restore point</em> is a saved moment in time you can return to, much like a bookmark you jump back to when a page goes wrong.</p>\n\n<h2>Recycle Bins, Version History and Real Backup: What You Already Get for Free</h2>\n<p>Before spending money, it helps to know what is already included. Many people pay for backup without understanding why the free options were not enough.</p>\n<ul>\n<li><strong>Version history</strong> in SharePoint and OneDrive lets you retrieve an older copy of a single file.</li>\n<li><strong>Two recycle bins</strong> hold deleted content, with the second one keeping it for about 93 days.</li>\n<li><strong>File restore</strong> can roll a library back to a point within the last 30 days.</li>\n<li><strong>Exchange</strong> keeps deleted items for 14 days by default, and an administrator can extend this to 30 days.</li>\n</ul>\n<p>For an ordinary mistake, that is plenty. If someone deletes the wrong spreadsheet on a Tuesday afternoon and you restore it from the recycle bin in about five minutes, nobody needs a paid service.</p>\n\n<h3>Where the free tools fall short</h3>\n<p>The trouble starts when the damage is bigger than the tools. Picture ransomware encrypting thousands of documents across dozens of sites overnight. When the job involves a whole site or an entire mailbox, clicking through version history item by item is not workable. Version history can also be exhausted, because administrators can limit how many versions are kept, and every recycle bin has an expiry date. A manager who works on a policy document for a week and then realizes the version they want is six edits back may find it gone. Version history is meant for the last few edits, not for long-term memory.</p>\n<p>Retention policies and legal holds are no substitute either. Retention preserves information because a policy or law demands it, and legal hold exists to preserve data for a legal case. Neither is designed to bring a damaged site back to a working state. Disaster recovery is something else again, since it preserves your data in its current state rather than an older, intact one. In short: the free tools protect you from today's mistake, while a backup protects you from a bigger problem that has already escalated.</p>\n\n<h2>Recovery Windows, Restore Points and Restore Speed</h2>\n<p>The first number to understand is the recovery window, a setting you choose yourself. You can build restore points covering three months, six months, one year or two years. If you change nothing, existing policies default to one year.</p>\n\n<h3>How often restore points are created</h3>\n<p>The second number is frequency, and it is often misunderstood. For SharePoint sites and OneDrive accounts, you get a point roughly every ten minutes over the last two weeks, then weekly snapshots up to one year. For Exchange, points come roughly every ten minutes throughout the year. Microsoft does not create a full image of your mailbox every ten minutes. Instead, changes within a ten-minute window are stored as a new version no matter how many edits occur, and deletions are always captured. The ten-minute figure describes how finely you can restore recent changes, not a fresh copy of everything at a fixed interval.</p>\n\n<h3>How fast restores run</h3>\n<p>A single site smaller than about one terabyte can be restored in under 20 minutes when you use the recommended express restore points. At larger scale, restore rates run at a median of roughly two terabytes per hour. Exchange restores proceed at roughly 100 to 500 items per mailbox per minute. Imagine a finance team losing a shared contracts folder on a Friday morning: with a recommended restore point, they can be working again before lunch.</p>\n<p>Speed depends far more on how many sites you restore at once and which restore point you choose than on the amount of data. Restoring one huge site can be faster than restoring 50 small ones, which runs against intuition. Choose the restore type carefully, too. A full site restore resets everything to the chosen point and overwrites anything changed since. A file version restore rolls back a single file while keeping older versions. Pick the wrong one and you could undo good work along with the bad.</p>\n\n<h2>What Microsoft 365 Backup Costs and How Billing Works</h2>\n<p>The list price is 15 cents per gigabyte per month for protected content, and restores themselves are free. You pay through an Azure subscription on a pay-as-you-go basis, so the bill grows with your data. If you have never used Azure, setup walks you through linking a subscription.</p>\n<p>The catch is what counts as a gigabyte. The bill includes the first-stage recycle bin, the second-stage recycle bin and any online archives attached to mailboxes. Microsoft's own example makes this concrete: protect a 1 GB site with half a gigabyte in its second-stage recycle bin, add a 1 GB mailbox with a 1 GB online archive, and you are billed for 3.5 GB rather than 2.</p>\n<p>Another surprise: once content is protected, you keep paying for the retained copy until the recovery window expires. Delete half of a site and your next bill stays roughly the same, because the backup holds the deleted material for another year. The bill follows your history more than your current size. For a small team protecting 200 GB across sites and mailboxes, the list price comes to about 30 dollars per month, though the figure varies with the size of the protected data and includes deleted items in your recycle bins.</p>\n<p>The good news is that restore point frequency does not significantly affect cost, so there is no reason to back up less often to save money. Microsoft also publishes a pricing calculator and usage reports so you can estimate the bill from real numbers.</p>\n\n<h2>The Coverage Gap: Teams, Identity, Settings and Other Apps</h2>\n<p>Microsoft 365 Backup protects SharePoint sites, OneDrive accounts and Exchange mailboxes, and that is the entire list. Everything else in Microsoft 365 sits outside it.</p>\n\n<h3>Teams chats and channel posts</h3>\n<p>The biggest name on the excluded list is Teams. Chats, channel posts and replies are not backed up. This misunderstanding hits people hardest because Teams feels like the center of work, so assuming it is protected seems natural. Yet Teams conversations often hold the reasoning behind a decision, an approval, or the context of a file. If a channel is deleted by accident, you can get the documents back but lose the story of why they exist.</p>\n<p>There is a small silver lining. A file shared in a channel normally lives on the team's SharePoint site, and a file shared in chat usually sits in the sender's OneDrive. If those underlying locations are protected, the files can be restored. What cannot return is the conversation itself.</p>\n\n<h3>Limits of file and mailbox restores</h3>\n<p>Restoring individual files and folders is now generally available for SharePoint and OneDrive. You can browse a saved point, select exactly the files you need and put them back in place or in a new folder. Files and libraries using Information Rights Management cannot be restored this way, nor can files on locked sites. For Exchange, you can search a mailbox and restore selected items, but each restore is limited to one thousand items, so a broad search must be narrowed first.</p>\n\n<h3>Identity, settings and other apps</h3>\n<p>Backup protects your collaboration data but leaves the controls around that data untouched. Conditional access policies, administrator roles, mail forwarding rules, connectors and tenant-wide settings are not part of a data restore. That matters because an attacker often changes the rules before taking anything, adding a forwarding rule, weakening a sign-in policy or creating a hidden admin account. Restoring your files does not reverse that. These changes need their own plan, usually a mix of exports, documentation and a rebuild checklist.</p>\n<p>Identity is a separate service. Microsoft Entra Backup handles identity objects such as users and groups; it is a different product with its own licensing and is still in preview with a short window of about seven days. Planner, Forms, Power Platform, Loop and Viva are also not automatically protected, even though they may hold work your team depends on. If a Planner board or a Power Automate flow disappears, the backup cannot bring it back.</p>\n\n<h2>Setup, Permissions and Common Pitfalls</h2>\n<p>Setup takes two steps. First, link an Azure subscription for pay-as-you-go billing. Then create backup policies that define which sites, accounts and mailboxes are protected. You do not need to be a global administrator: a SharePoint administrator can set it up, and Microsoft added a dedicated Microsoft 365 Backup administrator role for granting exactly this permission. You need owner or contributor rights on the Azure subscription, so check before you begin.</p>\n<p>You can protect everything or only what matters most. Selective protection keeps costs down but carries a creeping risk, because new sites and mailboxes keep appearing and can fall outside your policy. Someone has to own that list. Comprehensive protection is easier to plan and less error-prone, while selective protection only saves money if your list of important items stays current.</p>\n\n<h3>Mistakes that come up again and again</h3>\n<ul>\n<li>Assuming the service is enabled by default. It is not.</li>\n<li>Expecting hybrid Exchange mailboxes to be covered. Only mailboxes fully hosted in Exchange Online are supported.</li>\n<li>Assuming every SharePoint site is supported. Some older or specialized templates are excluded.</li>\n<li>Switching off pay-as-you-go billing without realizing it starts the deactivation process. There is a 90-day grace period to restore backups after shutdown, and shortening it to seven days requires a second administrator's approval.</li>\n<li>Overlooking the test limit: you can run a restore purely for testing about twice a month per protected item, so test deliberately instead of waiting for an emergency.</li>\n</ul>\n<p>Enable administrator email notifications on day one. Events that should worry you, such as a paused policy or disabled backups, are exactly the ones nobody notices in real time. The notification turns a silent failure into a message in your inbox.</p>\n\n<h2>Who Needs Microsoft 365 Backup, and Who Can Skip It</h2>\n<p>The clearest reason to invest is ransomware, where an attack encrypts whole sites and mailboxes at once and you need a clean restore to the state before the damage. A close second is mass accidental deletion, where thousands of files vanish at once and combing through the recycle bin is hopeless. Another is a departing employee whose mailbox or OneDrive must remain recoverable long after they leave. A regulated site that needs a longer memory than the recycle bin can offer completes the list.</p>\n<p>In narrower cases it can make sense to skip it. If your data volume is small, mistakes are noticed the same day, and the free recycle bins and version history already cover your realistic worst case, a paid tier is more luxury than necessity.</p>\n<p>The deciding factor is not really price. It is two numbers that are rarely written down: how much data you are willing to lose, and how long an outage may last. Answer those honestly and the decision usually follows. Most organizations end up with a mix, and that is not a failure. Free tools handle small mistakes, backups handle large recoveries, and retention policies satisfy legal requirements. Each does a job the others cannot.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Cloud storage is not automatically a backup; Microsoft keeps the platform running, but you own recovery decisions.</li>\n<li>Check what you already have: version history, two recycle bins, and 14 to 30 days of deleted-item retention in Exchange.</li>\n<li>Choose your recovery window deliberately; the default for existing policies is one year.</li>\n<li>Budget by gigabyte, including recycle bins and online archives, and remember the bill follows your history, not just your current size.</li>\n<li>Do not assume Teams chats, channel posts, identity objects, tenant settings, Planner, Forms, Power Platform, Loop or Viva are covered.</li>\n<li>Plan separately for identity and configuration, using exports, documentation and a rebuild checklist.</li>\n<li>Enable administrator email notifications on day one and assign someone to keep your protection list current.</li>\n<li>Test restores on purpose, within the limit of about two per month per protected item.</li>\n<li>Decide based on how much data you can afford to lose and how long you can afford to be down.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Your data in the cloud is not backed up automatically. Microsoft 365 Backup adds a genuine recovery layer for SharePoint, OneDrive and Exchange, with point-in-time restores and per-gigabyte billing, while leaving Teams conversations, identities and other apps outside its scope. The goal is not fear but clarity: know which layers of protection you actually have, so you never rely on one that does not exist. A useful final question: if your recycle bin emptied tonight, which of your files could you no longer recover?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Microsoft 365 Backup at a Glance",
+   "typ": "fakten",
+   "punkte": [
+    {
+     "wert": "3",
+     "text": "Workloads protected: SharePoint sites, OneDrive accounts and Exchange mailboxes"
+    },
+    {
+     "wert": "15 cents",
+     "text": "List price per gigabyte per month; restores are free"
+    },
+    {
+     "wert": "1 year",
+     "text": "Default recovery window; options range from three months to two years"
+    },
+    {
+     "wert": "10 minutes",
+     "text": "Approximate restore point interval for recent changes"
+    },
+    {
+     "wert": "93 days",
+     "text": "Second recycle bin retention, one of the free recovery options"
+    },
+    {
+     "wert": "",
+     "text": "Not covered: Teams chats and channel posts, identity, tenant settings, Planner, Forms, Power Platform, Loop, Viva"
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Is my data automatically backed up if it lives in Microsoft 365?",
+    "a": "No. Microsoft keeps the platform online and replicates data across regions, but that does not give you a clean copy from an earlier point in time. Recycle bins and version history are limited, and real backup is a separate paid service you must enable."
+   },
+   {
+    "q": "What does Microsoft 365 Backup protect, and what is not covered?",
+    "a": "It protects SharePoint sites, OneDrive accounts and Exchange user and shared mailboxes. Teams chats and channel posts, Planner, Forms, Power Platform, Loop, Viva, identity settings, conditional access policies and admin roles are not covered."
+   },
+   {
+    "q": "How much does Microsoft 365 Backup cost?",
+    "a": "List price is 15 cents per gigabyte per month, billed through an Azure subscription pay-as-you-go; restores are free. Billed size includes recycle bins and online archives, and you keep paying for retained copies until the recovery window expires."
+   },
+   {
+    "q": "How long do the free recycle bins and version history keep deleted data?",
+    "a": "The second-stage recycle bin keeps deleted content for about 93 days, and file restore reaches back 30 days. Exchange keeps deleted items 14 days by default, extendable to 30. Paid backup can offer recovery windows from three months up to two years."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Free Tools vs. Microsoft 365 Backup",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Built-in free tools",
+     "punkte": [
+      "Version history recovers older copies of single files",
+      "Recycle bins hold deleted content for about 93 days",
+      "File restore rolls a library back up to 30 days",
+      "Good for everyday mistakes like one deleted spreadsheet"
+     ]
+    },
+    "rechts": {
+     "titel": "Microsoft 365 Backup",
+     "punkte": [
+      "Restores whole sites or mailboxes to a saved point",
+      "Recovery windows from three months up to two years",
+      "Designed for ransomware and mass deletion",
+      "Paid per gigabyte; restores themselves are free"
+     ]
+    }
+   },
+   {
+    "titel": "Setting Up Microsoft 365 Backup",
+    "typ": "schritte",
+    "punkte": [
+     {
+      "kopf": "Check permissions",
+      "text": "Make sure you have owner or contributor rights on the Azure subscription."
+     },
+     {
+      "kopf": "Link Azure subscription",
+      "text": "Connect a subscription to enable pay-as-you-go billing for protected content."
+     },
+     {
+      "kopf": "Create backup policies",
+      "text": "Define which SharePoint sites, OneDrive accounts and Exchange mailboxes are protected."
+     },
+     {
+      "kopf": "Enable notifications",
+      "text": "Turn on administrator emails so paused policies or disabled backups do not go unnoticed."
+     },
+     {
+      "kopf": "Test restores deliberately",
+      "text": "Run test restores about twice a month per item instead of waiting for an emergency."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which three workloads does Microsoft 365 Backup protect?",
+    "opts": [
+     "Teams chats, Planner boards and Exchange mailboxes",
+     "SharePoint sites, OneDrive accounts and Exchange mailboxes",
+     "SharePoint sites, Teams channels and Entra identity objects",
+     "OneDrive accounts, Exchange room mailboxes and Power Platform apps"
+    ],
+    "a": 1,
+    "why": "The article states the protected list is only SharePoint sites, OneDrive accounts and Exchange mailboxes; everything else sits outside coverage."
+   },
+   {
+    "q": "How is Microsoft 365 Backup billed?",
+    "opts": [
+     "A flat monthly fee per user, regardless of data size",
+     "Per gigabyte of protected content, excluding recycle bins and archives",
+     "Per gigabyte of protected content, including recycle bins and online archives",
+     "Per restore operation performed, with storage included free"
+    ],
+    "a": 2,
+    "why": "Billing is 15 cents per GB monthly, and the count includes recycle bins and mailbox online archives; restores themselves are free."
+   },
+   {
+    "q": "Why does deleting half of a protected site not reduce your next bill?",
+    "opts": [
+     "Microsoft charges a fixed minimum fee per protected site",
+     "Deleted content stays in the second-stage recycle bin permanently",
+     "The backup retains the deleted material until the recovery window expires",
+     "Billing is only recalculated once a year at renewal"
+    ],
+    "a": 2,
+    "why": "You keep paying for the retained copy until the recovery window ends, so the bill follows history more than current size."
+   },
+   {
+    "q": "What happens to Teams chats and channel posts under Microsoft 365 Backup?",
+    "opts": [
+     "They are not backed up, though underlying files may be restorable",
+     "They are backed up through the associated Exchange mailbox automatically",
+     "They are backed up only when a channel is deleted by accident",
+     "They are covered if the team's SharePoint site is protected"
+    ],
+    "a": 0,
+    "why": "Chats and channel posts are excluded; files stored in protected SharePoint or OneDrive locations can be restored, but the conversation cannot."
+   }
+  ],
+  "h": "ae10a3232d6a4c52"
+ }
+}

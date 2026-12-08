@@ -1,0 +1,1015 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:07.000
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:07.180 --> 00:00:10.040
+In de inleiding waarom één virtuele machine niet genoeg is.
+
+00:00:10.280 --> 00:00:15.480
+Stel je voor dat je website plotseling tien keer zoveel bezoekers krijgt, maar slechts één virtuele machine alle verzoeken afhandelt.
+
+00:00:15.640 --> 00:00:19.460
+Pagina's laden trager, mensen moeten wachten en sommige vertrekken zelfs voordat je app reageert.
+
+00:00:19.680 --> 00:00:21.920
+Denk aan een kantoorgebouw met één receptiebalie.
+
+00:00:22.080 --> 00:00:25.920
+Als er een menigte aankomt, vraag je niet aan één receptioniste om tien keer sneller te werken.
+
+00:00:26.100 --> 00:00:28.420
+Je opent meer identieke balies en deelt de wachtrij.
+
+00:00:28.420 --> 00:00:36.780
+Aan het einde van deze aflevering begrijp je hoe Azure virtuele machine schaal zet precies dat doen met virtuele machines, verkeersroutering en automatische groei.
+
+00:00:36.980 --> 00:00:39.560
+Het probleem is dat een enkele VM een vaste limiet heeft.
+
+00:00:39.820 --> 00:00:43.820
+Welkom bij een nieuwe aflevering van Microsoft Knowledge Nuggets hier op M365FM.
+
+00:00:43.960 --> 00:00:45.040
+Ik ben Mirko Peters.
+
+00:00:45.320 --> 00:00:48.840
+Voordat we het over schaal zet hebben, laten we eens kijken naar een normale Azure virtuele machine.
+
+00:00:49.060 --> 00:00:51.960
+Een VM is simpelweg een computer die je huurt in de cloud van Microsoft.
+
+00:00:52.220 --> 00:00:56.140
+Je kiest de grote, installeert een besturingssysteem, zet je app erop en laat mensen verbinding maken.
+
+00:00:56.140 --> 00:00:58.100
+Voor een kleine interne tool werkt dat prima.
+
+00:00:58.100 --> 00:00:59.360
+Maar er is een probleem.
+
+00:00:59.580 --> 00:01:01.560
+Die ene virtuele machine heeft een harde limiet.
+
+00:01:01.680 --> 00:01:05.500
+Hij heeft maar een bepaalde hoeveelheid processorkracht, geheugen, schijfsnelheid en netwerkcapaciteit.
+
+00:01:05.660 --> 00:01:08.260
+Je app draait misschien perfect om negen uur ochtends met twintig gebruikers,
+
+00:01:08.420 --> 00:01:12.580
+maar kan het esmiddags moeilijk hebben wanneer er duizenden mensen binnenkomen na een e-mailcampagne of een productlancering.
+
+00:01:12.740 --> 00:01:15.040
+De VM groeit niet mee met de toename van het verkeer.
+
+00:01:15.280 --> 00:01:19.420
+Wanneer de vraag groter wordt dan wat één computer aan kan, beginnen aanvragen in de wachtrij te staan.
+
+00:01:19.860 --> 00:01:25.020
+Webpagina's laden traag, APIs geven fouten en betaalpagina's lopen vast precies op het moment dat klanten willen betalen.
+
+00:01:25.020 --> 00:01:27.540
+De applicatie is niet kapot, maar kan het niet bijbenen.
+
+00:01:27.660 --> 00:01:31.360
+Je zou vanaf het begin een grotere VM kunnen kiezen die één machine meer CPU en geheugen geeft.
+
+00:01:31.540 --> 00:01:33.620
+Dat is verticale schaling, oftewel opschalen.
+
+00:01:33.780 --> 00:01:38.440
+Het is alsof je een kleine receptiebalie vervangt door een veel grotere en de receptioniste een snellere computer geeft.
+
+00:01:38.620 --> 00:01:40.360
+Het helpt, maar het heeft zijn beperkingen.
+
+00:01:40.500 --> 00:01:45.420
+Een VM kan slecht zo groot zijn als Azure toestaat en het wijzigen van de grote vereist een herstart die je app onderbreekt.
+
+00:01:45.660 --> 00:01:48.020
+Belangrijker nog, je bent nog steeds afhankelijk van één computer.
+
+00:01:48.180 --> 00:01:50.360
+Als die computer uitvalt, kan je app nergens heen.
+
+00:01:50.500 --> 00:01:52.040
+Dan is er nog het financiële probleem.
+
+00:01:52.200 --> 00:01:56.820
+Als je genoeg stroom koopt voor je drukste uren, blijft die grotere VM ook tijdens rustige uren draaien.
+
+00:01:56.980 --> 00:02:00.920
+Om twee uur s'nacht staat hij bijna stil, maar je betaalt nog steeds voor de reservecapaciteit.
+
+00:02:01.140 --> 00:02:05.060
+Dus in plaats van één computer groter te maken, voeg je meer computers toe die dezelfde app draaien.
+
+00:02:05.220 --> 00:02:07.180
+Dat is horizontale schaling of uitschalen.
+
+00:02:07.380 --> 00:02:10.540
+Eén VM wordt er twee, dan vier, en dan meer naarmate de vraag toeneemt.
+
+00:02:10.540 --> 00:02:14.540
+Elke VM neemt een deel van het werk over, terwijl de kopieën die al draaien hun werk blijven doen.
+
+00:02:14.700 --> 00:02:16.540
+De beste configuratie is een statelesapplicatie.
+
+00:02:17.300 --> 00:02:18.620
+Laat die term je niet afschrikken.
+
+00:02:18.780 --> 00:02:24.400
+Het betekent gewoon dat elke kopie van je app elk verzoek van een bezoeker kan afhandelen zonder dat er lokaal gegevens hoeven te worden opgeslagen.
+
+00:02:24.640 --> 00:02:29.080
+Het volgende webverzoek van een bezoeker kan elke VM bereiken zonder dat de gebruikerservaring wordt onderbroken.
+
+00:02:29.320 --> 00:02:33.980
+Je webservers kunnen bijvoorbeeld bestanden opslaan in gedeelde opslag en klantgegevens in een database buiten de VM.
+
+00:02:34.280 --> 00:02:36.580
+Vervolgens kan elke server hetzelfde verzoek beantwoorden.
+
+00:02:36.780 --> 00:02:38.960
+Als één kopie uitvalt, gaan de anderen gewoon door.
+
+00:02:38.960 --> 00:02:42.520
+Het handmatig beheren van een paar afzonderlijke VM's wordt al snel vermoeiend.
+
+00:02:42.680 --> 00:02:50.240
+Je hebt een manier nodig om steeds dezelfde machine te maken, de configuratie consistent te houden en het aantal machines te wijzigen zonder elke VM als een apart project te behandelen.
+
+00:02:50.420 --> 00:02:53.380
+Wat is een virtuele machineschaalset, VMSS, precies?
+
+00:02:53.600 --> 00:02:58.260
+Vandaag bespreken we virtuele machineschaalsets, vaak afgekoord tot VMSS.
+
+00:02:58.480 --> 00:02:59.540
+Wat houdt dat precies in?
+
+00:02:59.680 --> 00:03:03.140
+Het geeft Azure één gedeelde set instructies voor een groep virtuele machines.
+
+00:03:03.140 --> 00:03:10.820
+In plaats van elke machine afzonderlijk te bouwen, kies je de startconfiguratie slechts één keer en Azure maakt de VM-instanties op basis van die configuratie aan wanneer dat nodig is.
+
+00:03:10.940 --> 00:03:13.120
+Je kunt het eenvoudig vergelijken met een bakkerij.
+
+00:03:13.300 --> 00:03:17.140
+Een bakkerij heeft één recept voor brood, één lijst met ingrediënten en meerdere werkstations.
+
+00:03:17.940 --> 00:03:22.900
+Elk werkstation volgt hetzelfde recept, zodat klanten hetzelfde brood krijgen, ongeacht welke bakker het maakt.
+
+00:03:23.040 --> 00:03:24.600
+Een schaal set werkt op dezelfde manier.
+
+00:03:24.800 --> 00:03:29.500
+Het recept is je VM-configuratie en elk werkstation is een instantie, oftewel één virtuele machine binnen die groep.
+
+00:03:29.500 --> 00:03:31.740
+Die gedeelde configuratie omvat een heleboel zaken.
+
+00:03:31.900 --> 00:03:36.700
+Je kiest de besturingssysteem-image en de grootte van elke VM, inclusief de hoeveelheid CPU en geheugen die deze krijgt.
+
+00:03:36.820 --> 00:03:39.920
+Je definieert de netwerkinstellingen, schijven en alle software die je app nodig heeft.
+
+00:03:40.120 --> 00:03:45.540
+Azure gebruikt die instellingen vervolgens telkens wanneer er een nieuwe instantie wordt toegevoegd, of je dit nu handmatig activeert of een automatische schaalregel wordt geactiveerd.
+
+00:03:45.680 --> 00:03:47.500
+Dit zorgt ervoor dat de groep consistent blijft.
+
+00:03:47.700 --> 00:03:51.220
+Zonder een schaal set zou je drie afzonderlijke VM's kunnen maken en hopen dat ze allemaal overeenkomen.
+
+00:03:51.420 --> 00:03:54.780
+De ene zou een andere schijfinstelling kunnen hebben, de andere zou een app-update kunnen missen.
+
+00:03:54.780 --> 00:03:59.800
+Iemand zou een netwerkregel op slechts één machine kunnen wijzigen zonder het te beseffen totdat gebruikersproblemen ondervinden.
+
+00:03:59.980 --> 00:04:03.200
+Met een schaal set beheer je de hele groep via één gedeeld regelboek.
+
+00:04:03.340 --> 00:04:06.140
+Dat betekent echter niet dat alles voor altijd bevroren blijft.
+
+00:04:06.280 --> 00:04:14.060
+Je kunt het schaal set model bijwerken, de image of configuratie wijzigen en bepalen hoe die wijzigingen de VM-instanties bereiken, maar het uitgangspunt blijft hetzelfde.
+
+00:04:14.240 --> 00:04:17.680
+Elke nieuwe machine moet klaar zijn om dezelfde taken uit te voeren als de andere.
+
+00:04:17.880 --> 00:04:19.700
+Je kunt Windows of Linux gebruiken.
+
+00:04:19.700 --> 00:04:25.420
+Azure biedt marketplace images aan. Dit zijn kantenklare start images zoals Windows Server of gangbare Linux versies.
+
+00:04:25.620 --> 00:04:30.520
+Als uw bedrijf een eigen goedgekeurde configuratie nodig heeft, kunt u ook een aangepaste image gebruiken die is opgeslagen in Azure Compute Gallery.
+
+00:04:30.720 --> 00:04:36.400
+Hiermee kunt u een image voorbereiden met uw app, instellingen en goedgekeurde tools en deze vervolgens gebruiken als bron voor de gehele schaal set.
+
+00:04:36.560 --> 00:04:39.220
+Dit is belangrijk wanneer een nieuwe VM snel beschikbaar moet zijn.
+
+00:04:39.400 --> 00:04:44.500
+U wilt niet dat er een lege computer verschijnt tijdens een drukke periode terwijl iemand handmatig software installeert en klanten wachten.
+
+00:04:44.500 --> 00:04:50.360
+De nieuwe instantie moet vanaf het moment dat Azure deze aanmaakt, beschikken over het juiste besturingssysteem, de juiste app en de juiste verbindingsinstellingen.
+
+00:04:50.440 --> 00:04:53.280
+Een schaal set zelf brengt geen aparte servicekosten met zich mee.
+
+00:04:53.460 --> 00:04:58.240
+U betaalt nog steeds voor wat eronder draait, inclusief de rekentijd, opslag en netwerkgebruik van de VM.
+
+00:04:58.440 --> 00:05:03.560
+Als de set groeit van 2 naar 10 VM's, betaalt u voor meer VM-capaciteit omdat er meer machines draaien.
+
+00:05:03.760 --> 00:05:07.000
+Wanneer de set weer kleiner wordt, dalen die kosten met de verwijderde instanties.
+
+00:05:07.000 --> 00:05:09.460
+De maximale grootte is afhankelijk van het imagetype.
+
+00:05:09.660 --> 00:05:15.420
+Schaal sets kunnen tot 1000 VM-instanties ondersteunen met een standaard marketplace-image of een aangepaste image uit Azure Compute Gallery.
+
+00:05:15.640 --> 00:05:19.440
+Als je de set hebt gebouwd vanuit een beheerde image, is de limiet 600 instanties.
+
+00:05:19.680 --> 00:05:24.960
+De meeste beginners zullen dit aantal bij lange na niet halen, maar een schaal set kan veel meer dan een paar websurfers aan.
+
+00:05:25.140 --> 00:05:28.960
+Een VM-schaal set geeft Azure dus het recept en laat het de bijbehorende workers creëren.
+
+00:05:29.140 --> 00:05:34.560
+Maar identieke workers helpen niet als inkomende verzoeken bij de verkeerde terechtkomen of steeds bij een worker die niet meer werkt.
+
+00:05:34.560 --> 00:05:36.820
+Hoe bereiken verzoeken dan gezonde instanties?
+
+00:05:37.000 --> 00:05:41.200
+Een schaal set creëert de workers, maar er moet nog steeds iets zijn dat bezoekers naar hen doorverwijst.
+
+00:05:41.360 --> 00:05:43.500
+Denk aan een receptioniste in een druk kantoor.
+
+00:05:43.680 --> 00:05:50.460
+Bezoekers komen aan bijeenbalie en de receptioniste stuurt elke persoon door naar een beschikbare medewerker in plaats van iedereen naar dezelfde ruimte te sturen.
+
+00:05:50.640 --> 00:05:52.980
+In Azure is die balie meestal een load balancer.
+
+00:05:53.220 --> 00:05:58.780
+Een load balancer ontvangt inkomend verkeer en stuurt elke nieuwe verbinding door naar een van de VM-instanties in de schaal set.
+
+00:05:58.780 --> 00:06:03.440
+Voor standaard netwerkverkeer handelt de Azure Load Balancer deze taak op netwerkniveau af,
+
+00:06:03.440 --> 00:06:08.700
+waarbij verkeer zoals TCP of UDP wordt verwerkt zonder de website-aanvraag zelf grondig te analyseren.
+
+00:06:08.900 --> 00:06:10.960
+Voor veel apps is dat precies wat je nodig hebt.
+
+00:06:11.160 --> 00:06:14.920
+Een verzoek komt binnen, Azure kiest een gezonde VM en het verzoek wordt verder verwerkt.
+
+00:06:15.120 --> 00:06:17.200
+Web-applicaties hebben soms meer controle nodig.
+
+00:06:17.460 --> 00:06:22.040
+Misschien wilt u dat verkeer voor één website-adres naar één app gaat, terwijl een ander adres naar een andere app gaat.
+
+00:06:22.040 --> 00:06:27.040
+Of misschien wilt u dat Azure de beveiligde HTTPS-verbinding afhandelt voordat het verkeer uw VM's bereikt.
+
+00:06:27.200 --> 00:06:33.120
+Azure Application Gateway is geschikt voor dit soort taken, omdat het webverkeer begrijpt, inclusief HTTP en HTTPS.
+
+00:06:33.120 --> 00:06:36.640
+Azure Load Balancer fungeert dus meer als een verkeersregelaar voor netwerkverbindingen,
+
+00:06:36.780 --> 00:06:40.040
+terwijl Application Gateway het webverzoek kan lezen en website-regels kan toepassen.
+
+00:06:40.260 --> 00:06:43.380
+Geen van beide tools mag bezoekers naar een VM sturen die niet kan reageren.
+
+00:06:43.520 --> 00:06:44.900
+Dat brengt ons bij Health Probes.
+
+00:06:45.100 --> 00:06:48.560
+Een Health Probe controleert regelmatig of een instantie op de verwachte manier reageert.
+
+00:06:48.560 --> 00:06:52.060
+Het kan een poort testen of een eenvoudige statuspagina in uw applicatie aanroepen.
+
+00:06:52.180 --> 00:06:56.500
+Wanneer een instantie deze controle niet doorstaat, stopt de Load Balancer met het doorsturen van nieuw verkeer naar die instantie.
+
+00:06:56.700 --> 00:06:58.800
+Stel je voor dat een server een probleem heeft met zijn app.
+
+00:06:58.800 --> 00:07:03.460
+De VM is misschien nog steeds ingeschakeld, maar de website kan een foutmelding geven of niet meer reageren.
+
+00:07:03.640 --> 00:07:07.340
+Zonder helpchecks zouden inkomende verzoeken die defecte machine kunnen blijven bereiken.
+
+00:07:07.560 --> 00:07:13.420
+Met een gezondheidscontrole identificeert Azure de mislukte reactie en leidt nieuwe bezoekers in plaats daarvan naar de gezonde instanties.
+
+00:07:13.420 --> 00:07:17.100
+De ongezonde VM verdwijnt niet zomaar omdat er geen verkeer meer naartoe stroomt.
+
+00:07:17.200 --> 00:07:21.580
+U kunt deze nog steeds onderzoeken of repareren, maar klanten vermijden deze zolang de VM zijn werk niet kan doen.
+
+00:07:21.780 --> 00:07:22.920
+Die scheiding is belangrijk.
+
+00:07:22.920 --> 00:07:27.680
+Een machine kan bestaan zonder live verkeer te ontvangen totdat de gezondheidscontrole opnieuw is geslaagd.
+
+00:07:27.840 --> 00:07:29.140
+Er is nog een andere vraag.
+
+00:07:29.380 --> 00:07:31.580
+Wat als het probleem meerdere VM's tegelijk treft?
+
+00:07:31.780 --> 00:07:38.320
+Azure gebruikt fysieke hardware binnen regio's en niet elke VM hoeft zich op dezelfde hardwaregroep of op dezelfde fysieke locatie te bevinden.
+
+00:07:38.320 --> 00:07:45.620
+Een fout domein scheidt instanties, waardoor een hardware storing of gepland onderhoud minder snel alle kopieën tegelijk treft.
+
+00:07:46.380 --> 00:07:48.080
+Beschikbaarheidszones gaan nog een stap verder.
+
+00:07:48.080 --> 00:07:54.900
+Een beschikbaarheidszone is een aparte fysieke locatie binnen een Azure-regio met een eigen stroomvoorziening, koeling en netwerk.
+
+00:07:55.140 --> 00:08:01.360
+Wanneer u schaalset instanties over zones verspreidt, kan de ene zone problemen ondervinden terwijl instanties in een andere zone het verkeer blijven verwerken.
+
+00:08:01.540 --> 00:08:04.660
+Een schaalset alleen beschermt een app niet tegen elke datacenter storing.
+
+00:08:04.660 --> 00:08:07.440
+De bescherming komt van de manier waarop u de instanties plaatst.
+
+00:08:07.580 --> 00:08:11.080
+Als elke kopie zich op één locatie bevindt, delen ze het risico van die locatie.
+
+00:08:11.300 --> 00:08:16.200
+Wanneer Azure virtuele machines over beschikbaarheidszones verdeelt, heeft de applicatie kopieën op verschillende locaties.
+
+00:08:16.200 --> 00:08:21.940
+De flexibele orchestratiemodus kan virtuele machines ook over foutdomeinen in een regio verspreiden, allemaal binnen een beschikbaarheidszone.
+
+00:08:22.100 --> 00:08:25.220
+U hoeft niet alle beheerdetails te onthouden, maar onthoud wel het doel.
+
+00:08:25.440 --> 00:08:29.280
+Stop niet al uw werkende kopieën in één mandje en hoop dat er niets mee gebeurt.
+
+00:08:29.800 --> 00:08:33.660
+Verkeersroutering zorgt ervoor dat de deur open blijft, zelfs als een instantie bezoekers niet kan bedienen.
+
+00:08:33.840 --> 00:08:38.880
+De volgende vraag is hoe Azure bepaalt wanneer het gebouw meer open deuren nodig heeft en wanneer het er een paar kan sluiten.
+
+00:08:39.260 --> 00:08:43.880
+Automatisch schalen voegt VM-instanties toe en verwijdert ze, zodat verkeer een gezonde VM kan bereiken.
+
+00:08:43.880 --> 00:08:46.700
+Maar hoe weet Azure überhaupt wanneer u meer VM's nodig hebt?
+
+00:08:46.900 --> 00:08:49.040
+Dat is waar automatisch schalen om de hoek komt kijken.
+
+00:08:49.240 --> 00:08:53.580
+Het monitort de vraag op uw schaalzet en past het aantal actieve instanties aan binnen de door u ingestelde grenzen.
+
+00:08:53.740 --> 00:08:54.980
+U bepaalt een minimum aantal.
+
+00:08:55.240 --> 00:08:58.520
+Dat is het minimale aantal VM's dat Azure actief houdt, zelfs bij weinig verkeer.
+
+00:08:58.660 --> 00:09:03.400
+U stelt ook een maximum in, een harde bovengrens die Azure niet kan overschrijden, ongeacht hoe hoog de vraag oploopt.
+
+00:09:03.640 --> 00:09:06.060
+Deze twee getallen beschermen u in tegengestelde richtingen.
+
+00:09:06.260 --> 00:09:10.040
+Het minimum zorgt ervoor dat uw app altijd over voldoende capaciteit beschikt wanneer er een aanvraag binnenkomt.
+
+00:09:10.040 --> 00:09:15.320
+Het maximum voorkomt dat een onjuiste regel of een onverwachte verkeersspeaker voorzorgt dat er meer VM's worden opgestart dan uw budget toelaat.
+
+00:09:15.460 --> 00:09:17.400
+Binnen deze limieten volgt Azure regels.
+
+00:09:17.600 --> 00:09:20.940
+Een typische regel kijkt naar het gemiddelde CPU gebruik binnen de schaalzet.
+
+00:09:21.100 --> 00:09:26.160
+U kunt bijvoorbeeld besluiten dat Azure meer VM's toevoegt als het CPU gebruik gedurende een bepaalde tijd boven een bepaald niveau blijft.
+
+00:09:26.340 --> 00:09:28.680
+Stel je voor dat vier VM's een drukke website afhandelen.
+
+00:09:28.860 --> 00:09:34.320
+Als ze allemaal gedurende enkele minuten bijna op volle capaciteit draaien, geeft het toevoegen van een vijfde of zesde VM de werklast wat ademruimte.
+
+00:09:34.480 --> 00:09:37.060
+Elke machine verwerkt een kleiner deel van het inkomende verkeer.
+
+00:09:37.060 --> 00:09:40.720
+Wanneer de drukke periode voorbij is, kan de omgekeerde regelinstanties verwijderen.
+
+00:09:40.840 --> 00:09:44.620
+Als het gemiddelde CPU gebruik bijvoorbeeld lang genoeg laag blijft, schaalt Azure terug.
+
+00:09:44.780 --> 00:09:50.200
+Het verwijdert onnodige VM's, waardoor er voldoende capaciteit overblijft voor het huidige verkeer zonder te betalen voor machines die grotendeels inactief zijn.
+
+00:09:50.420 --> 00:09:51.920
+CPU is slechts één indicator.
+
+00:09:52.240 --> 00:09:58.860
+Azure Autoskill kan hostgebaseerde statistieken gebruiken, zoals netwerkverkeer, schijflees- en schrijfbewerkingen en CPU te goede voor ondersteunde VM-typen.
+
+00:09:59.020 --> 00:10:02.880
+U kunt ook meer gedetailleerde gegevens ophalen vanuit de VM zelf of vanuit de applicatie.
+
+00:10:02.880 --> 00:10:06.240
+Dat betekent dat u kunt schalen op basis van de daadwerkelijke druk die uw gebruikers ervaren.
+
+00:10:06.380 --> 00:10:08.800
+Een webapplicatie kan reageren op trage reactietijden.
+
+00:10:08.960 --> 00:10:12.340
+Een systeem dat berichten verwerkt, kan reageren op het aantal items dat in een wachtrij staat.
+
+00:10:12.520 --> 00:10:18.780
+Als het werk zich sneller opstapelt dan uw huidige VM's aankunnen, zorgt het toevoegen van meer workers ervoor dat de wachtrij wordt leeggehaald voordat er een lange wachttijd ontstaat.
+
+00:10:18.940 --> 00:10:21.380
+Niet elke drukke periode komt zomaar uit de lucht vallen.
+
+00:10:21.600 --> 00:10:22.880
+Veel bedrijven kennen hun patronen.
+
+00:10:22.880 --> 00:10:30.880
+Medewerkers die aan het begin van de werkdag inloggen, een maandelijks rapport dat voor een piek zorgt, een webshop die meer bezoekers verwacht voor een geplande uitverkoop.
+
+00:10:31.680 --> 00:10:34.680
+Automatisch schalen op basis van een schema bereid zich voor op die momenten.
+
+00:10:34.820 --> 00:10:39.420
+In plaats van te wachten tot bestaande VM's het moeilijk hebben, geeft u Azure de opdracht om het aantal instanties te verhogen voor de piek.
+
+00:10:39.600 --> 00:10:42.920
+Later, wanneer de drukke periode voorbij is, kan een ander schema het aantal instanties weer verlagen.
+
+00:10:42.920 --> 00:10:45.380
+Dit is belangrijk omdat nieuwe VM's niet direct beschikbaar zijn.
+
+00:10:45.540 --> 00:10:49.480
+Azure heeft tijd nodig om de VM te maken, het besturingssysteem op te starten en uw applicatie te starten.
+
+00:10:49.480 --> 00:10:55.780
+Als uw app een paar minuten nodig heeft voordat deze verzoeken kan accepteren, kan een regel die pas reageert nadat de CPU zijn limiet heeft bereikt, te laat komen.
+
+00:10:56.000 --> 00:10:57.920
+Geef uw schaalregels voldoende speelruimte.
+
+00:10:58.160 --> 00:10:59.480
+Gebruik schema's voor bekende patronen.
+
+00:11:00.200 --> 00:11:07.840
+Gebruik voor veranderende vraagstatistieken die vroegtijdig waarschuwingen geven en test vervolgens, want een regel die er op papier goed uitziet, kan te traag reageren of meer VM's toevoegen dan de workload daadwerkelijk nodig heeft.
+
+00:11:07.840 --> 00:11:10.560
+Azure kan ook gebruik maken van voorspellende automatische schaling.
+
+00:11:10.820 --> 00:11:14.520
+Deze analyseert gebruikspatronen uit het verleden en bereid capaciteit voor op de verwachte vraag.
+
+00:11:14.520 --> 00:11:19.660
+Het vervangt uw eigen limieten of monitoring niet, maar het is nuttig wanneer het verkeer herhaalbaar patronen volgt die Azure kan herkennen.
+
+00:11:19.800 --> 00:11:23.120
+De terminologie rond schaling kan verwarrend zijn, dus hou deze twee termen goed uit elkaar.
+
+00:11:23.300 --> 00:11:25.340
+Uitschalen betekent het toevoegen van VM-instanties.
+
+00:11:25.540 --> 00:11:27.680
+Inchallen betekent het verwijderen van VM-instanties.
+
+00:11:27.920 --> 00:11:30.560
+Geen van beide verandert de grootte van een bestaande VM, alleen het aantal.
+
+00:11:30.800 --> 00:11:34.560
+Nieuwe instanties starten met dezelfde configuratie die u hebt gedefinieerd, waardoor alles voorspelbaar blijft.
+
+00:11:34.680 --> 00:11:36.580
+U kunt het aantal instanties ook zelf wijzigen.
+
+00:11:36.820 --> 00:11:39.840
+Stel dat een gepland evenement over een uur begint en u nu extra capaciteit nodig hebt.
+
+00:11:39.840 --> 00:11:42.480
+U kunt het aantal instanties in de schaalset handmatig verhogen.
+
+00:11:42.620 --> 00:11:47.060
+Voor testen of onderhoud kunt u het ook verlagen, zolang u maar begrijpt wat dat voor uw toepassing betekent.
+
+00:11:47.400 --> 00:11:50.960
+Automatische schaling wordt niet automatisch ingeschakeld alleen omdat u een schaalset hebt gemaakt.
+
+00:11:51.140 --> 00:11:56.280
+Je team kiest of ze handmatig schalen, geplande regels, metrische regels of voorspellend automatisch schalen willen gebruiken.
+
+00:11:56.480 --> 00:11:58.140
+Vervolgens monitor je de resultaten.
+
+00:11:58.360 --> 00:11:59.340
+Azure biedt je de tools.
+
+00:11:59.660 --> 00:12:02.780
+Jouw instellingen bepalen wat goede prestaties en redelijke kosten inhouden.
+
+00:12:02.960 --> 00:12:05.820
+Een schaalset kan maximaal 20 regels voor automatisch schalen bevatten.
+
+00:12:05.980 --> 00:12:08.260
+Dat klinkt als veel en het kan snel onoverzichtelijk worden.
+
+00:12:08.260 --> 00:12:11.340
+Begin met eenvoudige regels die aansluiten op een reëel probleem dat je begrijpt.
+
+00:12:11.480 --> 00:12:14.660
+Hou de CPU, responstijd, fouten en het aantal instanties in de gaten.
+
+00:12:14.860 --> 00:12:17.440
+Voeg alleen meer regels toe als de gegevens aantonen dat je ze nodig hebt.
+
+00:12:17.580 --> 00:12:19.380
+Het doel is geen doolhof van automatisering.
+
+00:12:19.600 --> 00:12:24.840
+Je wilt voldoende VM's om aan de vraag te voldoen, niet meer dan nodig, en regels die iemand anders over zes maanden nog steeds kan lezen.
+
+00:12:25.040 --> 00:12:27.580
+Uniform en flexibel door het beheermodel te kiezen.
+
+00:12:27.960 --> 00:12:33.880
+Automatisch schalen regelt het toevoegen en verwijderen van machines, maar Azure moet nog steeds weten hoe je de leden van de schaalzet wilt beheren.
+
+00:12:34.060 --> 00:12:35.820
+Die keuze heet de orchestratiemodus.
+
+00:12:35.820 --> 00:12:38.960
+Je kiest deze wanneer je de schaalzet maakt en je kunt deze later niet meer wijzigen.
+
+00:12:39.140 --> 00:12:41.640
+Dit is dus geen klein selectievakje waar je even snel aan voorbij gaat.
+
+00:12:41.780 --> 00:12:44.060
+Het bepaalt hoe Azure elke VM in de groep behandelt.
+
+00:12:44.200 --> 00:12:46.680
+Er zijn twee belangrijke opties, uniform en flexibel.
+
+00:12:46.880 --> 00:12:48.620
+Uniform is het klassieke schaalzetmodel.
+
+00:12:48.860 --> 00:12:51.680
+Bij uniform behandelt Azure de hele groep als één identieke float.
+
+00:12:51.860 --> 00:12:56.940
+Elke instantie gebruikt dezelfde VM-grote, dezelfde image, dezelfde netwerkconfiguratie en dezelfde gedeelde configuratie.
+
+00:12:57.100 --> 00:13:00.220
+Je denkt eerst aan de schaalzet als geheel, niet aan een individuele VM daarin.
+
+00:13:00.400 --> 00:13:03.320
+Dit is ideaal voor een taak waarbij elke machine exact hetzelfde werk moet doen.
+
+00:13:03.320 --> 00:13:06.260
+Stel je een openbare website voor met meerdere webservers erachter.
+
+00:13:06.400 --> 00:13:12.000
+Een bezoeker kan elke server bereiken, omdat elke server dezelfde versie van de website draait en verbinding maakt met dezelfde gedeelde dataservices.
+
+00:13:12.260 --> 00:13:15.720
+Wanneer Azure een nieuwe instantie toevoegt, wordt deze toegevoegd als een andere overeenkomende worker.
+
+00:13:15.900 --> 00:13:17.480
+Uniform houdt die opzet eenvoudig.
+
+00:13:17.660 --> 00:13:21.060
+Je definieert het model één keer en Azure maakt er overeenkomende instanties van.
+
+00:13:21.260 --> 00:13:24.360
+Updates en capaciteitswijzigingen worden toegepast op de schaalzet als groep.
+
+00:13:24.460 --> 00:13:27.000
+Perfect wanneer je veel kopieën nodig hebt die hetzelfde blijven.
+
+00:13:27.000 --> 00:13:28.340
+Flexibel werkt anders.
+
+00:13:28.340 --> 00:13:35.180
+Met flexibele orchestratie geeft Azure je meer controle over individuele VM's, terwijl ze nog steeds gegroepeerd zijn binnen een schaalzet voor beschikbaarheid en schaalbaarheid.
+
+00:13:35.300 --> 00:13:39.780
+Je beheert VM's meer als normale Azure virtuele machines, niet als strikte kopieën met dezelfde limieten.
+
+00:13:40.020 --> 00:13:43.540
+Dat geeft je ruimte voor workloads waarbij machines er niet allemaal identiek uit hoeven te zien.
+
+00:13:43.720 --> 00:13:50.480
+Je wilt bijvoorbeeld misschien verschillende VM-formaten combineren, zowel reguliere Azure VM's als Spot VM's gebruiken, of meer controle over bepaalde machines behouden.
+
+00:13:50.480 --> 00:13:59.100
+Flexibele orchestratie kan VM's verspreiden over foutdomeinen in een regio of binnen een beschikbaarheidszone, waardoor je voorkomt dat alle kopieën op dezelfde onderliggende hardware staan.
+
+00:13:59.280 --> 00:14:00.400
+Dus welke moet je kiezen?
+
+00:14:00.780 --> 00:14:06.660
+Stel jezelf als beginner een simpele vraag, bouw je een herhaalbaar pool van machines die allemaal dezelfde taak uitvoeren.
+
+00:14:06.660 --> 00:14:09.980
+Als het antwoord ja is, is een schaalzet vaak een goede keuze.
+
+00:14:10.480 --> 00:14:17.460
+Uniform kan een logische keuze zijn voor een webfront en, een API-laag of een groep workers die hetzelfde type achtergrondtaak verwerken.
+
+00:14:17.460 --> 00:14:21.200
+Elke instantie start met dezelfde goedgekeurde image en voegt zich bij dezelfde pool.
+
+00:14:21.380 --> 00:14:27.960
+Als een server speciale software, een aangepaste schijfindeling of een unieke rol nodig heeft die geen andere machine deelt, is een stand-alone VM vaak een betere optie.
+
+00:14:28.100 --> 00:14:30.820
+Je hebt geen schaalzet nodig alleen omdat je virtuele machines hebt.
+
+00:14:30.820 --> 00:14:34.800
+Een schaalzet is handig wanneer kopieën moeten groeien, krimpen en dezelfde workload moeten uitvoeren.
+
+00:14:34.960 --> 00:14:37.880
+Het zal niet van elke server een kandidaat voor automatische schaling maken.
+
+00:14:38.080 --> 00:14:40.280
+Stateless workloads passen meestal het beste bij dit model.
+
+00:14:40.460 --> 00:14:43.060
+Een webfrontend kan een verzoek ontvangen op elke beschikbare VM.
+
+00:14:43.280 --> 00:14:45.860
+Een API kan op meerdere overeenkomende instanties draaien.
+
+00:14:45.860 --> 00:14:49.680
+Batch workers halen taken uit een wachtrij, verwerken deze en gaan verder met het volgende item.
+
+00:14:49.900 --> 00:14:54.000
+Bekend rekentaken voegen workers toe wanneer er meer wachtende taken zijn en verwijderen ze wanneer de wachtrij leeg is.
+
+00:14:54.220 --> 00:14:56.640
+Deze workloads kunnen omgaan met het komen en gaan van een VM.
+
+00:14:56.940 --> 00:14:58.780
+Stateful workloads vereisen meer aandacht.
+
+00:14:58.780 --> 00:15:05.760
+Als een applicatie belangrijke gegevens alleen op de lokale schijf van een VM opslaat, kan het verwijderen van die VM tijdens het schaalende toegang tot die gegevens blokkeren.
+
+00:15:05.920 --> 00:15:14.120
+Een database, een bestandsurfer of een applicatie die afhankelijk is van één machine die alles onthoudt, vereist een duidelijk plan voor gegevensreplicatie en herstel voordat u deze in een schaalzet plaatst.
+
+00:15:14.120 --> 00:15:22.820
+Flexibele orchestratie kan workloads ondersteunen die meer individuele VM-controle vereisen, inclusief stateful applicaties, maar het neemt de noodzaak om te plannen waar de gegevens zich bevinden niet weg.
+
+00:15:22.940 --> 00:15:24.420
+De schaalzet beheert de computers.
+
+00:15:24.760 --> 00:15:28.180
+Uw applicatie moet nog steeds de informatie verwerken die die computers gebruiken.
+
+00:15:28.420 --> 00:15:30.820
+Mogelijk gebruikt u al schaalzet zonder het te beseffen.
+
+00:15:31.080 --> 00:15:39.040
+Net zoals uw Kubernetes Service, vaak Axe genoemd, op de achtergrond virtuele machine schaalzets gebruikt voor de worker nodes, doet Azure Service Fabric dat ook.
+
+00:15:39.040 --> 00:15:44.760
+In beide gevallen heeft het grotere platform een pool van machines nodig die het kan beheren en uitbreiden wanneer er meer rekenkracht nodig is.
+
+00:15:44.920 --> 00:15:46.640
+Het basisprincipe is hetzelfde.
+
+00:15:46.800 --> 00:15:52.920
+Een schaalzet geeft Azure een beheerde groep rekenwerkers, terwijl de Service erboven bepaalt welke taken elke werker moet uitvoeren.
+
+00:15:53.140 --> 00:15:56.900
+Zodra u het juiste beheermodel hebt gekozen, volgt al snel een andere vraag.
+
+00:15:57.060 --> 00:16:01.200
+Hoe kunt u de app bijwerken of defecte instanties repareren zonder de hele groep buiten gebruik te stellen?
+
+00:16:01.380 --> 00:16:03.760
+De float gezond houden tijdens storingen en updates.
+
+00:16:04.020 --> 00:16:08.060
+Dus hoe houdt u uw float virtuele machines gezond wanneer er iets misgaat of moet worden bijgewerkt?
+
+00:16:08.060 --> 00:16:09.640
+Laten we het eens nader bekijken.
+
+00:16:09.800 --> 00:16:16.360
+U hebt een schaalzet met meerdere VM-instanties, maar die instanties draaien nog steeds besturingssystemen, applicaties en updates, en er kunnen dingen misgaan.
+
+00:16:16.520 --> 00:16:17.860
+Dat is nu eenmaal de realiteit.
+
+00:16:18.080 --> 00:16:19.300
+Hier komt Azure van pas.
+
+00:16:19.480 --> 00:16:23.500
+U configureert gezondheidscontroles die Azure laten weten wanneer een instantie niet meer goed werkt.
+
+00:16:23.660 --> 00:16:29.260
+Als het gezondheidssignaal aangeeft dat een VM niet gezond is, vervangt Azure deze door een nieuwe VM op basis van de configuratie van de schaalzet.
+
+00:16:29.400 --> 00:16:30.400
+Het idee is simpel.
+
+00:16:30.400 --> 00:16:37.740
+In plaats van een defecte machine in de groep te laten staan totdat iemand het opmerkt, verwijdert Azure de defecte kopie en start een vervangende VM op basis van de goedgekeurde configuratie.
+
+00:16:37.740 --> 00:16:39.320
+Maar er is een addertje onder het gras.
+
+00:16:39.540 --> 00:16:42.240
+Dit werkt alleen als het gezondheidssignaal daadwerkelijk iets nuttigs betekent.
+
+00:16:42.400 --> 00:16:45.440
+Het feit dat een VM wordt ingeschakeld, bewijst niet dat de applicatie werkt.
+
+00:16:45.580 --> 00:16:49.000
+Je hebt een gezondheidscontrole nodig die test of de service daadwerkelijk kan reageren zoals je verwacht.
+
+00:16:49.180 --> 00:16:51.760
+Voor een website kan dat betekenen dat je een gezondheidspagina controleert.
+
+00:16:51.940 --> 00:16:56.240
+Voor een API kan het betekenen dat je een eenvoudig eindpunt controleert dat bevestigt dat de app verzoeken kan accepteren.
+
+00:16:56.400 --> 00:16:59.380
+Beschouw gezondheidscontroles als een echte test, niet zomaar als een vinkje.
+
+00:16:59.560 --> 00:17:01.560
+Updates brengen een vergelijkbaar probleem met zich mee.
+
+00:17:01.560 --> 00:17:05.260
+Misschien heb je een nieuwe applicatieversie, een beveiligingsupdate of een nieuwe image nodig.
+
+00:17:05.440 --> 00:17:09.960
+Als je alle VM's op exact hetzelfde moment vervangt, verwijder je alle beschikbare capaciteit.
+
+00:17:10.200 --> 00:17:12.520
+Dat ondermijnt het hele doel van meerdere instanties.
+
+00:17:12.720 --> 00:17:14.360
+Rolling upgrades voorkomen dit.
+
+00:17:14.520 --> 00:17:18.880
+Azure werkt een deel van de schaalzet bij, terwijl de resterende instanties het verkeer blijven verwerken.
+
+00:17:19.100 --> 00:17:22.760
+Zodra de bijgewerkte groep er gezond uitziet, gaat Azure verder met het volgende deel.
+
+00:17:22.760 --> 00:17:27.120
+De exacte aanpak hangt af van uw configuratie, maar het praktische idee blijft hetzelfde.
+
+00:17:27.320 --> 00:17:29.420
+Wijzig de groep stapsgewijs, niet in één keer.
+
+00:17:29.600 --> 00:17:32.160
+Uw image en configuratie moeten ook consistent blijven.
+
+00:17:32.380 --> 00:17:37.760
+Wanneer Azure een vervangende VM maakt of capaciteit toevoegt tijdens een piep, moet deze beginnen met de juiste applicatieversie en instellingen.
+
+00:17:37.880 --> 00:17:43.320
+Als de helft van de instanties de ene versie gebruikt en de andere helft een andere, kunnen klanten verschillende resultaten zien, afhankelijk van welke VM hun aanvraag afhandelt.
+
+00:17:43.500 --> 00:17:45.500
+Zorg ervoor dat het bouwen van de VM herhaalbaar is.
+
+00:17:45.700 --> 00:17:48.100
+Gebruik een bekende image en een betrouwbaar installatieproces.
+
+00:17:48.100 --> 00:17:54.400
+Test vervolgens of een nieuwe instantie kan starten, verbinding kan maken met het netwerk, de gezondheidscontrole kan doorstaan en zijn werk kan doen zonder dat iemand hoeft in te loggen om het handmatig te herstellen.
+
+00:17:54.660 --> 00:17:56.560
+Storingen doen zich niet alleen voor binnen een VM.
+
+00:17:56.780 --> 00:18:00.480
+Een beschikbaarheidszone biedt u een aparte fysieke locatie binnen een Azure-regio.
+
+00:18:00.720 --> 00:18:05.620
+Wanneer u instanties over zones verdeelt, zorgt een probleem op één locatie er niet voor dat alle applicaties-survers uitvallen.
+
+00:18:05.820 --> 00:18:10.500
+Andere instanties in een andere zone kunnen blijven werken, zolang de rest van uw ontwerp dat ondersteunt.
+
+00:18:10.700 --> 00:18:13.860
+Plaatsing vermindert het gedeelde risico, maar vervangt monitoring niet.
+
+00:18:13.860 --> 00:18:19.720
+U moet nog steeds het CPU gebruik, de reactietijden van applicaties, de foutpercentages en het aantal actieve instanties in de gaten houden.
+
+00:18:19.980 --> 00:18:24.560
+Controleer na een schaalgebeurtenis of de nieuwe VM's gezond zijn geworden en of de reactietijden zijn verbeterd.
+
+00:18:24.820 --> 00:18:29.820
+Controleer na een update of het aantal fouten is toegenomen en of de bijgewerkte instanties zich gedragen zoals de ouderen.
+
+00:18:29.920 --> 00:18:33.480
+Een schaalset kan capaciteit toevoegen, maar kan een trage applicatie niet verhelpen.
+
+00:18:33.660 --> 00:18:40.420
+Als elke VM tijd besteedt aan het wachten op een mislukte database query of een geblokkeerde externe service, kan het toevoegen van meer kopieën alleen maar meer druk op hetzelfde probleem uitoefenen.
+
+00:18:40.420 --> 00:18:43.460
+Zoek de bottleneck voordat u schaalvergroting als oplossing beschouwt.
+
+00:18:43.580 --> 00:18:45.900
+Dezelfde waarschuwing geldt voor opgeslagen gegevens.
+
+00:18:46.060 --> 00:18:50.300
+Plaats een database of bestandsurfer niet zomaar in een schaalset omdat u meer beschikbaarheid wilt.
+
+00:18:50.520 --> 00:18:57.800
+Voor dergelijke workloads is een weloverwogen plan nodig voor waar de gegevens zich bevinden, hoe de consistentie ervan wordt gewaarborgd en wat er gebeurt wanneer een instantie wordt verwijderd of vervangen.
+
+00:18:57.960 --> 00:19:03.080
+Azure kan een VM opnieuw maken, maar kan niet raden welke lokale bestanden uw applicatie moest bewaren.
+
+00:19:04.640 --> 00:19:06.240
+Wanneer moet u een schaalset gebruiken?
+
+00:19:06.460 --> 00:19:09.280
+Wanneer moet u nu eigenlijk kiezen voor een schaalset voor virtuele machines?
+
+00:19:09.280 --> 00:19:10.960
+Laten we dat eens nader bekijken.
+
+00:19:11.160 --> 00:19:15.660
+Gebruik een skillset wanneer u meerdere vergelijkbare virtuele machines nodig hebt om werk af te handelen dat in de loop van de tijd verandert.
+
+00:19:15.800 --> 00:19:20.760
+De machines moeten hetzelfde type applicatie draaien, starten vanuit een herhaalbaar configuratie en veilig in- en uitschakelen naarmate de vraag verandert.
+
+00:19:20.900 --> 00:19:23.080
+Een openbare website is een veel voorkomend voorbeeld.
+
+00:19:23.300 --> 00:19:26.160
+Bezoekers komen op verschillende tijdstippen en het aantal kan snel veranderen.
+
+00:19:26.300 --> 00:19:30.460
+Met een skillset kunt u meer webservers draaien wanneer de vraag toeneemt en vervolgens terugschalen wanneer deze afneemt.
+
+00:19:30.560 --> 00:19:31.940
+Een API is ook geschikt.
+
+00:19:31.940 --> 00:19:37.820
+Stel dat uw mobiele app de hele dag door verzoeken naar een API stuurt, maar het gebruik piekt tijdens launchpauzes of na de lancering van een nieuwe functie.
+
+00:19:37.980 --> 00:19:42.920
+Als elke gezonde instantie het verzoek kan beantwoorden, biedt een skillset u een pool van overeenkomende API-servers.
+
+00:19:43.100 --> 00:19:44.660
+Q-workers zijn ook een goede optie.
+
+00:19:44.880 --> 00:19:48.920
+Stel je voor dat een app bestellingen, bestanden of berichten ontvangt en deze in een wachtrij plaatst.
+
+00:19:49.120 --> 00:19:52.360
+Wanneer de wachtrij groeit, kunnen meer worker-VM's het werk oppakken.
+
+00:19:52.560 --> 00:19:56.060
+Wanneer de wachtrij rustiger wordt, hebt u niet hetzelfde aantal workers nodig.
+
+00:19:56.400 --> 00:19:58.580
+Herhaalbaar batchtaken volgen hetzelfde patroon.
+
+00:19:58.760 --> 00:20:04.500
+Mogelijk moet u s'nachts een grote groep bestanden verwerken, aan het einde van de maandrapporten genereren of gegevens voorbereiden voor een ander systeem.
+
+00:20:04.660 --> 00:20:09.900
+Meer VM-instanties kunnen meer werk tegelijk verwerken, zolang elke worker maar veilig een apart stuk werk kan oppakken.
+
+00:20:10.040 --> 00:20:12.000
+Maar een enkele VM heeft nog steeds zijn nut.
+
+00:20:12.140 --> 00:20:19.320
+Kies er een wanneer de server een eigen, specifieke configuratie nodig heeft, wanneer deze een kleine en stabiele werklast heeft, of wanneer u die machine los van alle andere machines wilt beheren.
+
+00:20:19.420 --> 00:20:24.460
+Een ontwikkelserver, een kleine interne applicatie of een server met een unieke rol heeft mogelijk een schaalzet nodig.
+
+00:20:24.460 --> 00:20:30.320
+Stel u zelf, voordat u een keuze maakt, de volgende vier vragen, kan een verzoek of taak elke instantie in de groep bereiken?
+
+00:20:30.520 --> 00:20:34.320
+Schommelt de hoeveelheid werk voldoende om het toevoegen en verwijderen van VM's te rechtvaardigen?
+
+00:20:34.480 --> 00:20:37.600
+Kan elke nieuwe instantie starten met dezelfde standaard image en configuratie?
+
+00:20:37.740 --> 00:20:41.400
+En kunnen de belangrijke gegevens ergens anders worden opgeslagen dan op de lokale schijf van één VM?
+
+00:20:41.600 --> 00:20:45.100
+Als u deze vragen met ja kunt beantwoorden, is uw schaalzet waarschijnlijk geschikt voor de betreffende werklast.
+
+00:20:45.240 --> 00:20:48.200
+Uw applicatie heeft ook gedeelde services nodig rondom de VM-instanties.
+
+00:20:48.420 --> 00:20:50.740
+Bewaar bedrijfsgegevens in een database die daarvoor is ontworpen.
+
+00:20:50.740 --> 00:20:54.100
+Plaats gedeelde bestanden op een locatie die elke instantie kan bereiken wanneer dat nodig is.
+
+00:20:54.280 --> 00:20:57.540
+Sla applicatieinstellingen en geheimen op een veilige plek op waar de nieuwe VM ze kan ophalen.
+
+00:20:57.720 --> 00:21:01.440
+Op die manier kan een instantie verdwijnen zonder dat de enige kopie van iets belangrijks verloren gaat.
+
+00:21:01.680 --> 00:21:03.200
+Begin klein en gebruik echte data.
+
+00:21:03.520 --> 00:21:05.780
+Stel een minimum aantal in dat de app beschikbaar houdt.
+
+00:21:05.940 --> 00:21:08.660
+Stel een maximum aantal in dat past bij uw budget en verwachte belasting.
+
+00:21:08.920 --> 00:21:10.700
+Observeer wat er gebeurt tijdens normaal verkeer.
+
+00:21:10.880 --> 00:21:12.240
+Drukken periodes en geplande tests.
+
+00:21:12.500 --> 00:21:15.380
+Pas vervolgens de regels aan op basis van wat uw app daadwerkelijk nodig heeft.
+
+00:21:15.380 --> 00:21:21.940
+Een schaalzet voor virtuele machines verandert afzonderlijke computers in een beheerde pool waar Azure de overeenkomende VM-instanties kan toevoegen,
+
+00:21:22.160 --> 00:21:25.100
+verwijderen en vervangen zonder dat u de groep handmatig opnieuw hoeft op te bouwen.
+
+00:21:25.380 --> 00:21:26.600
+Conclusie, volgende tip.
+
+00:21:26.820 --> 00:21:29.400
+Wat is nu precies het idee achter schaalzets voor virtuele machines?
+
+00:21:29.660 --> 00:21:34.760
+Wanneer u een aantal identieke app-survers hebt en te maken hebt met fluctuerende vraag zonder elke VM afzonderlijk te hoeven beheren,
+
+00:21:34.900 --> 00:21:36.100
+bespaart dit uw tijd en kopzorgen.
+
+00:21:36.260 --> 00:21:40.240
+Abonneer u op uw favoriete podcast-platform en bekijk de aflevering over Azure Load Balancer.
+
+00:21:40.240 --> 00:21:44.020
+U ziet hoe één openbaar adresverkeer naar de juiste, gezonde server stuurt.

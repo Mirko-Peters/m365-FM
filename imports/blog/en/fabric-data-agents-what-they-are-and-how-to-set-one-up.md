@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-27
 topics: [fabric-data-agents, fabric, onelake, data-governance]
+video: 2HBIVVU0rjo
+video_title: "How to Build Living Data with Microsoft Fabric Agents"
+video_date: 2026-10-25
 keypoints:
   - "A Fabric data agent turns plain-English questions into SQL, DAX or KQL and returns answers over data in OneLake. It is generally available."
   - "It needs a paid F2 or higher Fabric capacity, or Power BI Premium P1 or higher, plus a tenant setting for cross-geo processing and storing for AI."

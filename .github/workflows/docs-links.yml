@@ -28,4 +28,13 @@ jobs:
           git add data/entities.json data/docs_links_report.json
           if git diff --cached --quiet; then echo "Nichts zu speichern"; exit 0; fi
           git commit -q -m "Entitäten: geprüfte Dokumentations-Links (sameAs)"
-          (git pull --rebase -q -X theirs || git rebase --abort) && git push -q
+          BR="$(git branch --show-current)"   # wie zuvor pull/push ohne Ziel: der ausgecheckte Zweig
+          for i in 1 2 3 4 5; do   # main ist sehr aktiv: pull (nur dieser Zweig) + Pruefung + push bis zu 5 Mal
+            if git pull --rebase --autostash -q -X theirs origin "$BR" && python3 tools/git_sync_check.py; then
+              git push -q origin "HEAD:$BR" && exit 0
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i*5))
+          done
+          echo "::error::Push nach 5 Versuchen abgewiesen: Dokumentations-Links (data/entities.json) liegt NICHT auf $BR"; exit 1

@@ -1,0 +1,154 @@
+{
+ "en": {
+  "html": "<p>Somewhere tonight, a Microsoft Fabric capacity is running that nobody is using, and the meter is still ticking. Fabric does not bill per person. Instead, you buy a pool of compute called a capacity, sold in sizes such as F2, F8 and F64. Those letters and numbers sound technical, but they settle two practical questions: how much your workloads cost, and whether the people who read your reports need a paid license.</p>\n<p>This guide explains how Fabric capacity pricing works, what the common sizes cost, why F64 is such a pivotal threshold, and how to keep your bill under control. By the end, you should be able to read a Fabric price list as easily as a phone bill.</p>\n\n<h2>What Is Microsoft Fabric, and Why Is Its Pricing Different?</h2>\n<p>Microsoft Fabric brings many separate data workloads together in one place. It covers data engineering, data science, real-time analytics, data warehousing and Power BI reporting. All data lives in a single storage layer called OneLake. Instead of buying and configuring a different tool for every task, you get one system whose parts already know how to work together.</p>\n<p>The pricing model is what catches people off guard. Most Microsoft tools charge for each person who signs in. Fabric instead bills you for a pool of compute called a capacity. You rent the pool, and every workload in Fabric draws from it.</p>\n<h3>Capacity, workspaces and the engine analogy</h3>\n<p>Think of the capacity as the engine and the workspace as the car it sits in. A workspace is simply the container that holds your reports, notebooks and pipelines. When you assign a workspace to a capacity, the work running inside it consumes energy from that pool. Every refresh, every query and every training job draws from the same tank.</p>\n<p>There is one small piece of good news: a free Fabric license is handed to you automatically when you first sign in to the portal, so you can look around without buying anything.</p>\n\n<h2>Two Bills, Two Sources: Azure Capacity and Per-User Licenses</h2>\n<p>The capacity carries the cost, and per-person licenses are added on top. The two halves of the bill come from different places, which confuses almost everyone at first. You purchase the capacity in Azure, Microsoft's cloud billing side, and Azure charges you for compute. You purchase per-person licenses such as Power BI Pro in Microsoft 365.</p>\n<p>Because Fabric appears in both places, the costs show up in two locations and look as if they belong to two products. In reality it is always a two-part bill. Fabric is also newer than tools like Excel or Teams, so most pricing material online is written for administrators rather than beginners. Once you see the capacity as a rented pool, the rest follows from that one idea: the sizes, the prices and that odd-sounding F64.</p>\n\n<h2>Understanding Fabric Capacity Units and Sizes (F2 to F64 and Beyond)</h2>\n<p>Capacity is measured in capacity units, abbreviated CUs. The number after the letter F is the CU count: an F2 gives you two capacity units, an F8 gives you eight, and an F64 gives you sixty-four. These units simply measure compute power, and every task in Fabric consumes them. Refreshing a report uses them, running a data pipeline uses them, and training a machine learning model uses them. You are buying a budget of compute, not a number of seats.</p>\n<p>The sizes climb a steady ladder: F2, F4, F8, F16, F32, F64, and above that, larger sizes aimed at the biggest organizations. Each step up roughly doubles the power, so an F8 engine is about twice as strong as an F4. An F2 is like a small car engine: it handles everyday errands without complaint but struggles with anything heavy. An F64 is closer to a truck engine, built for bigger loads and more of them at once. Moving up the ladder does not unlock extra features. You are buying throughput.</p>\n<h3>A bigger capacity won't fix a badly built report</h3>\n<p>If a dashboard takes forever to load because of poor design, moving from F8 to F64 usually just becomes a more expensive way to be slow. Microsoft's own guidance notes that slow performance is often tied to how an item was built and only sometimes to the underlying capacity. That is why the smartest teams size a capacity only after they understand their workload, not before. A capacity is a budget, and like any budget it works best when you know what you are actually spending it on.</p>\n<p>Fabric also includes a capacity metrics app that shows how much of your pool each workload uses, so you can see the truth rather than guess. Administrators can even set up email alerts for when usage crosses a threshold they choose.</p>\n\n<h2>What Does Fabric Capacity Actually Cost?</h2>\n<p>Here are the numbers, with a clear caveat. These are list prices in US dollars for one region, so treat them as an illustration rather than a firm quote. The real figure varies by region and contract. At pay-as-you-go rates, an F2 costs roughly $262 per month and an F4 about $525. An F8 comes to about $1,051 and an F16 about $2,100. The F64 everyone talks about sits at around $8,400 per month. An F128 doubles that to about $16,800, and the next size up climbs past $33,000.</p>\n<p>The pattern is easy to spot: every time you double the capacity units, you roughly double the price. That makes the F2 a cheap entry point and the F64 a serious monthly line item.</p>\n<h3>Reservations can cut the price by about 41 percent</h3>\n<p>Most beginners do not know about this lever. If you commit to a one-year or three-year reservation, the same capacity drops by about 41 percent. An F64 then costs roughly $5,000 per month. Microsoft promotes the reservation with that 41 percent saving, and the math applies across the whole ladder.</p>\n<h3>How the meter works</h3>\n<p>Azure bills capacity by the second, with a one-minute minimum. You pay for the time the capacity is switched on, not a flat monthly fee you can never escape. That detail is exactly why pausing matters so much, as we will see below.</p>\n<p>A few other details are worth knowing:</p>\n<ul>\n<li>Fabric capacity counts as an Azure item, so spending on it can count toward Azure commitments your organization may already have. That does not make it free, but it can mean the cost lands in a pot that would have been filled anyway.</li>\n<li>Region matters more than most people expect. The same capacity can cost different amounts depending on where your data lives, so two teams with the same size can see different bills.</li>\n<li>If you switch on the paid overage feature (covered below), it is billed at the pay-as-you-go rate, so the reservation discount does not apply.</li>\n</ul>\n<p>If you want a head start on the numbers, Microsoft publishes a capacity estimator that sizes a capacity from your workload rather than from a hunch. It is not perfect, but it beats buying an F64 because someone on the internet said so.</p>\n\n<h2>The F64 Threshold: When Viewers Stop Needing Paid Licenses</h2>\n<p>F64 is more than a bigger number, and the reason is a licensing rule most people never hear about. At F64 and above, users who only view Power BI reports do not need a paid license. They need a free Fabric license and a viewer role on the workspace.</p>\n<p>Below F64, the opposite applies. On any capacity smaller than F64, every person who views Power BI content needs a paid license: Power BI Pro at $14 per user per month, or Premium Per User at $24. That changes the real question. It is no longer just what the capacity costs, but what the capacity costs plus the licenses for everyone who needs to read the reports.</p>\n<h3>Worked examples</h3>\n<p>Picture a small team of 30 people on an F8. The pool is cheap, but all 30 viewers need Pro licenses, which adds $420 per month on top of the capacity. Now scale that to 400 viewers. At $14 each, Pro licenses alone would exceed $5,000 per month. At that point F64 starts to look like the cheaper route, because the capacity covers viewing and the per-person cost disappears.</p>\n<p>The catch cuts both ways. The math depends entirely on how many people view the content and how much compute the work actually needs, so there is no universal answer. Publishing Power BI content still requires at least a Power BI Pro license, even on a large capacity. For a small team, jumping to F64 to save on viewer licenses can cost far more than the licenses ever would. Treat F64 as a decision you make with your own numbers, not a rule you copy from a video.</p>\n<p>The F64 rule is about who can read Power BI content, not who can create it. A small team can often run a modest capacity and pay for Pro only where it is genuinely needed. There is also a gradual shift underway: Microsoft is retiring the older Power BI Premium capacity licenses and pointing new customers toward Fabric F SKUs, with F64 as the direction Power BI pricing is heading.</p>\n\n<h2>Bursting, Smoothing and What Happens When You Exceed Capacity</h2>\n<p>A capacity can briefly exceed its own limit, and Fabric builds this in deliberately. When an operation needs more compute than your size allows, it can borrow the extra through bursting. You still get fast results instead of a roadblock.</p>\n<p>Smoothing then spares you the worst of the panic. Rather than punishing every spike, Fabric spreads the cost of a big job across future time, in 30-second slices. Interactive work is spread over a window of roughly five to sixty-four minutes, while background jobs such as a nightly refresh are spread over a full 24 hours. That is why a single heavy job does not spike your bill all at once, and why a busy morning does not turn into a rejected afternoon.</p>\n<h3>The throttling stages</h3>\n<p>Limits do kick in if the overload is large and sustained, and they arrive in stages:</p>\n<ol>\n<li>During the first 10 minutes of borrowed capacity, Fabric protects you and does not throttle at all.</li>\n<li>After 10 minutes, new interactive jobs are delayed by 20 seconds.</li>\n<li>After an hour, interactive jobs are rejected outright.</li>\n<li>Once you have exceeded 24 hours of borrowed capacity, every request is rejected until the pool catches up.</li>\n</ol>\n<p>There is one reassuring safeguard: operations already running when throttling begins are allowed to finish, so a long job is not cut off halfway. This is also why the F64 debate goes beyond licensing. Once a capacity is pushed hard enough, it rejects jobs, and people waiting on a report see an error instead of an answer.</p>\n<h3>Capacity overage as a safety net</h3>\n<p>There is a pay-to-escape option worth understanding before you rely on it. The capacity overage feature lets you pay three times the normal rate for the excess usage, and it is enabled by default with a threshold of around 25 percent. It keeps things running in a busy week, but at triple the price it is a safety net, not a plan.</p>\n<p>If you do hit your limits, the fix is usually simpler than scaling up permanently. Temporarily raising the capacity lets the pool clear the backlog faster. Pausing and then resuming relieves the pressure entirely, because a fresh capacity starts with nothing owed. Knowing the stages helps you tell a real problem from a harmless spike.</p>\n\n<h2>How to Keep Your Fabric Bill Under Control</h2>\n<p>If capacity is the meter, the first lever is simply to switch it off. Fabric lets you pause a capacity when it is not in use, and pausing stops the billing clock. Pause it overnight and on weekends, and a project that only needs power during the working day costs about a third of the month.</p>\n<p>One detail first: when you pause, any remaining smoothed usage from recent jobs is tallied and added to your bill, and content on that capacity goes offline until you resume. Pausing saves money but is not a cure-all, so make sure nobody needs those reports before you do it.</p>\n<h3>Scale up and down</h3>\n<p>The second lever is size, which moves in both directions. Scale up when a big project lands and back down when the rush is over, so you do not pay F64 prices in a quiet month. Switching sizes takes a moment and is far cheaper than carrying a large capacity all year. Note that moving between sizes on opposite sides of the F256 and F512 boundary can make for a slow experience, so big jumps deserve a little planning.</p>\n<h3>Reserve only what runs around the clock</h3>\n<p>The third lever is the reservation. A one- or three-year commitment saves about 41 percent, which is real money on an F64. The trade-off is that you are locked in and lose the freedom to pause and scale. If the capacity is genuinely used around the clock, reserve it. If not, keep the flexibility.</p>\n<h3>Storage and Spark autoscale</h3>\n<p>Storage runs on its own meter and is cheap compared with compute. OneLake storage costs roughly two cents per gigabyte per month for hot data, and less for cool and cold data. Mirroring, which keeps a live copy of another database, includes free storage scaled to the SKU, in terabytes: an F64 includes 64 free terabytes for those replicas.</p>\n<p>A newer option helps with short, heavy bursts. Autoscale Billing for Spark is an optional pay-as-you-go add-on that runs Spark jobs on dedicated resources so they do not eat into your main capacity. You still need a base capacity for everything else, but it is a way to handle unpredictable jobs without buying a bigger pool.</p>\n<h3>Try before you buy</h3>\n<p>If you are not ready to pay at all, the free trial is the safest first step. It runs for 60 days on an F4 or F64 capacity, includes up to a terabyte of data and asks for no credit card. It is built for evaluation, not production, and items you create become inactive when the trial ends.</p>\n\n<h2>Common Mistakes and Pitfalls With Fabric Capacity Pricing</h2>\n<p>Most beginner errors stem from one wrong assumption: that Fabric works like an ordinary Microsoft 365 product priced per person. Plan around a few dollars per user and the capacity bill will surprise you in month one.</p>\n<ul>\n<li><strong>Buying F64 for the license savings without doing the viewer math.</strong> If only a handful of people read your reports, F64 costs far more than the Pro licenses it would replace. You have bought a bigger engine for a very short trip.</li>\n<li><strong>Running capacity around the clock for work that only happens a few hours a day.</strong> It is the easiest way to double a bill without getting anything extra, and the first thing most teams fix once they see the numbers.</li>\n<li><strong>Forgetting the publishing rule.</strong> Even on a large capacity, anyone who publishes Power BI content needs a Pro license. A team can pay for capacity and still be short on licenses.</li>\n<li><strong>Panicking over usage above 100 percent.</strong> It looks alarming but usually is not. Smoothing means short spikes are normal, and only sustained overload leads to throttling.</li>\n<li><strong>Building production work on the free trial.</strong> The trial ends after 60 days, and anything you built there must move to a paid capacity.</li>\n</ul>\n<p>Each of these comes from treating a metered pool like a flat subscription, and each one shows up as a line on the invoice. The capacity model rewards people who watch the numbers and match size to actual work. It punishes those who set it once and never look again.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>A Fabric capacity is a rented pool of compute, sold in sizes from F2 upward and billed by the second while it is switched on.</li>\n<li>Each size up roughly doubles both the power and the price, so size to your real workload, not a guess. Use the capacity estimator and the capacity metrics app.</li>\n<li>A reservation of one or three years cuts the price by about 41 percent, but it removes the freedom to pause and scale.</li>\n<li>F64 is the threshold where people who only view Power BI reports no longer need a paid license; below it, every viewer needs Pro or Premium Per User.</li>\n<li>Calculate capacity cost plus viewer licenses before choosing F64, and remember that publishers always need a Pro license.</li>\n<li>Pause capacities overnight and on weekends, and scale up or down as projects demand.</li>\n<li>Smoothing and bursting make short spikes harmless; throttling only follows sustained overload, and overage billing at three times the normal rate is a safety net, not a plan.</li>\n<li>Use the 60-day free trial to evaluate, never to run production.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Fabric capacity pricing looks confusing mainly because it breaks the per-person habit of most Microsoft tools. Once you see it as a rented pool of compute, the rest falls into place: sizes that roughly double in price with each step, a bill that runs only while the capacity is on, and F64 as the point where viewing Power BI reports no longer requires paid licenses. Pause what you are not using, scale to match the work, and run the numbers for your own team before you commit. Done that way, the meter works for you instead of ticking away unnoticed.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Fabric Capacity Pricing at a Glance",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Rent a compute pool",
+     "text": "Fabric bills a capacity (F2, F8, F64), not per user; every workload draws from it."
+    },
+    {
+     "kopf": "Pick the right size",
+     "text": "Each step up roughly doubles power and price; size to your real workload."
+    },
+    {
+     "kopf": "Check the F64 line",
+     "text": "From F64 up, viewers need no paid license; below it, every viewer does."
+    },
+    {
+     "kopf": "Understand overload limits",
+     "text": "Bursting and smoothing absorb spikes; throttling only follows sustained overload."
+    },
+    {
+     "kopf": "Pause and scale",
+     "text": "Pausing stops the billing clock; scale up for projects, down afterwards."
+    },
+    {
+     "kopf": "Reserve or trial",
+     "text": "Reservations save about 41 percent; the 60-day trial is for evaluation only."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Why is F64 such an important threshold in Microsoft Fabric pricing?",
+    "a": "At F64 and above, people who only view Power BI reports need just a free Fabric license and a viewer role. Below F64, every viewer needs a paid license, such as Power BI Pro at $14 or Premium Per User at $24 per month."
+   },
+   {
+    "q": "How much does a Microsoft Fabric capacity cost per month?",
+    "a": "At pay-as-you-go list prices, an F2 costs about $262 per month, an F8 about $1,051 and an F64 about $8,400. Doubling the capacity units roughly doubles the price. Actual costs vary by region and contract."
+   },
+   {
+    "q": "How can I reduce my Microsoft Fabric bill?",
+    "a": "Pause the capacity when nobody uses it, since billing is per second. Scale down in quiet months and reserve only capacity that runs around the clock. A one- or three-year reservation cuts the price by about 41 percent."
+   },
+   {
+    "q": "What happens when a Fabric capacity is overloaded?",
+    "a": "Fabric first bursts and smooths the load without penalty. After 10 minutes of sustained overload, new interactive jobs are delayed by 20 seconds. After an hour they are rejected, and after 24 hours all requests are rejected. Running jobs may finish."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Below F64 vs. F64 and Above",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Below F64",
+     "punkte": [
+      "Every Power BI viewer needs a paid license",
+      "Power BI Pro costs $14 per user per month",
+      "Premium Per User costs $24 per user per month",
+      "Cheap pool, but per-person costs add up",
+      "Fits small teams with few viewers"
+     ]
+    },
+    "rechts": {
+     "titel": "F64 and above",
+     "punkte": [
+      "Viewers need only a free Fabric license",
+      "Viewers also need a viewer role on the workspace",
+      "Publishing content still requires at least Power BI Pro",
+      "Pays off with hundreds of viewers",
+      "Costs around $8,400 per month at pay-as-you-go"
+     ]
+    }
+   },
+   {
+    "titel": "Fabric Pricing at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "~$262",
+      "text": "Monthly pay-as-you-go list price of an F2 capacity"
+     },
+     {
+      "wert": "~$8,400",
+      "text": "Monthly pay-as-you-go list price of an F64 capacity"
+     },
+     {
+      "wert": "41%",
+      "text": "Approximate saving with a one- or three-year reservation"
+     },
+     {
+      "wert": "3x",
+      "text": "Rate charged for capacity overage beyond your normal limit"
+     },
+     {
+      "wert": "60 days",
+      "text": "Free trial on F4 or F64 capacity, no credit card"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "At which capacity size do viewers of Power BI reports stop needing a paid license?",
+    "opts": [
+     "F8",
+     "F32",
+     "F64",
+     "F2"
+    ],
+    "a": 2,
+    "why": "At F64 and above, viewers only need a free Fabric license and a viewer role on the workspace. Below F64, every viewer needs a paid license."
+   },
+   {
+    "q": "What discount does a one-year or three-year reservation offer on Fabric capacity?",
+    "opts": [
+     "About 15 percent",
+     "About 41 percent",
+     "About 60 percent",
+     "About 25 percent"
+    ],
+    "a": 1,
+    "why": "Committing to a one- or three-year reservation cuts the price by roughly 41 percent, bringing an F64 to about $5,000 per month."
+   },
+   {
+    "q": "What happens to billing when you pause a Fabric capacity?",
+    "opts": [
+     "Billing continues at a reduced flat rate",
+     "The billing clock stops, though content goes offline",
+     "You are charged a monthly pause fee",
+     "Billing stops and all content stays available"
+    ],
+    "a": 1,
+    "why": "Pausing stops the billing clock, but content on that capacity goes offline until you resume, and remaining smoothed usage is added to the bill."
+   },
+   {
+    "q": "What does smoothing do when a heavy job runs on a Fabric capacity?",
+    "opts": [
+     "Spreads the cost of the job over future time slices",
+     "Cancels the job once it exceeds the capacity limit",
+     "Automatically upgrades the capacity to a larger size",
+     "Charges triple the normal rate for the excess usage"
+    ],
+    "a": 0,
+    "why": "Smoothing spreads a job's compute cost across future time, so a single heavy job does not spike usage or cause immediate rejection."
+   }
+  ],
+  "h": "a848dc72cdc923c8"
+ }
+}

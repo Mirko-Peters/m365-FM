@@ -1,0 +1,598 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:06.460
+Welkom bij de M365 FM podcast waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.680 --> 00:00:10.240
+Sommige teams leveren meerdere keren per dag nieuwe code aan gebruikers zonder er wakker van te liggen.
+
+00:00:10.420 --> 00:00:14.080
+Andere teams bereiden zich wekenlang voor op één enkele release en het verschil zit hem niet in het talent.
+
+00:00:14.340 --> 00:00:20.220
+Welkom bij de M365 FM podcast waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:20.400 --> 00:00:26.860
+Het onderwerp is CI, CD, een acroniem dat overal in vacatures opduikt, maar dat bijna niemand in begrijpelijke taal uitlegt.
+
+00:00:26.860 --> 00:00:33.720
+Aan het einde van deze podcast weet je waar elke letter voor staat, wat er in een pipeline gebeurt en waarom vaak uitbrengen eigenlijk veiliger is dan zelden uitbrengen.
+
+00:00:33.860 --> 00:00:35.700
+Wat betekenen CI en CD nu eigenlijk?
+
+00:00:35.920 --> 00:00:38.980
+Laten we beginnen met het woord integratie, want dat omvat de kern van het hele idee.
+
+00:00:39.240 --> 00:00:42.800
+Wanneer mensen samen software ontwikkelen, werkt iedereen aan zijn eigen kopie van de bestanden.
+
+00:00:43.060 --> 00:00:45.400
+Vroeg of laat moeten al die kopieën weer samengevoegd worden.
+
+00:00:45.780 --> 00:00:50.940
+Integratie is dat samenbrengen, en dat is waar het misgaat, want jouw kopie en mijn kopie zijn het zelden overal mee eens.
+
+00:00:51.100 --> 00:00:54.000
+Hoe langer je wacht met het samenvoegen, hoe meer ze van elkaar verschillen.
+
+00:00:54.000 --> 00:00:59.840
+Continu integratie, ofwel CI, is de gewoonte om constant samen te werken in plaats van alles tot het einde uit te stellen.
+
+00:01:00.020 --> 00:01:04.040
+Telkens wanneer iemand een klein stukje werk afrondt, wordt het in de gedeelde versie opgenomen.
+
+00:01:04.280 --> 00:01:07.360
+De machine bouwt vervolgens het hele project en voert de tests erop uit.
+
+00:01:07.540 --> 00:01:12.040
+Als er iets misgaat, kom je daar binnen enkele minuten achter, terwijl de wijziging nog vers in ieders geheugen zit.
+
+00:01:12.220 --> 00:01:15.780
+Die korte tijd tussen het maken van een fout en het horen daarover is de kern van de zaak.
+
+00:01:15.960 --> 00:01:19.320
+Daarom beschrijven teams CI eerder als snelle feedback dan als pure snelheid.
+
+00:01:19.320 --> 00:01:24.540
+Dan is er nog het CD-gedeelte, en dit is waar beginners vaak de mist in gaan, omdat die twee letters twee verschillende dingen kunnen betekenen.
+
+00:01:24.720 --> 00:01:29.680
+Continu levering betekent dat de software altijd in een staat verkeert waarin je zou kunnen releasen, zelfs als je ervoor kiest om dat uit te stellen.
+
+00:01:29.880 --> 00:01:35.720
+Continu implementatie gaat een stap verder, dus elke wijziging die de controles doorstaat, gaat direct naar de echte gebruiker zonder dat iemand op een knop hoeft te drukken.
+
+00:01:35.880 --> 00:01:39.700
+Dezelfde pipeline, dezelfde tests, alleen een andere beslissing over wie het start zijn mag geven.
+
+00:01:39.940 --> 00:01:43.700
+Dat ene verschil is de reden waarom de twee acroniemen zoveel verwarring veroorzaken.
+
+00:01:43.700 --> 00:01:47.540
+Onder beide ligt de pipeline, en dat woord schrikt mensen meer af dan nodig is.
+
+00:01:47.720 --> 00:01:49.900
+De pipeline is een lopende band voor software.
+
+00:01:50.140 --> 00:01:54.520
+Ruwe broncode gaat er aan de ene kant in en een geteste, kant-en-klare versie komt er aan de andere kant uit.
+
+00:01:54.680 --> 00:01:59.520
+Er gebeurt niets mysterieus tussendoor, want het is gewoon een reeks stappen die een computer elke keer op dezelfde manier uitvoert.
+
+00:01:59.680 --> 00:02:02.900
+De waarde zit hem hier in de herhaling zonder vermoeidheid, niet in de slimheid.
+
+00:02:03.080 --> 00:02:04.840
+Het idee is ouder dan je misschien denkt.
+
+00:02:05.080 --> 00:02:08.180
+Brady Boog gebruikte de term continu integratie al in 1991.
+
+00:02:08.180 --> 00:02:14.520
+Extreme programming nam het eind jaren negentig over en in 2001 verscheen een open-source tool genaamd Cruise Control.
+
+00:02:14.740 --> 00:02:20.580
+De praktijk kreeg echt vorm in 2010 toen Jess Humble en David Farley het boek schreven dat continu levering tot een handleiding maakte.
+
+00:02:20.800 --> 00:02:22.020
+Teams volgen het nog steeds.
+
+00:02:22.260 --> 00:02:25.260
+De woordenschat is dus beperkt en de logica erachter nog beperkter.
+
+00:02:25.460 --> 00:02:31.080
+Simpel op papier, en toch hebben teams er jarenlang weerstand tegen geboden, wat aantoont dat het probleem dat het oploste wel degelijk reëel was.
+
+00:02:31.080 --> 00:02:37.800
+De releasedatum die dit oploste, stel je een team van acht mensen voor die allemaal hetzelfde product bouwen en allemaal hun werk opslaan tot het einde van de maand.
+
+00:02:38.080 --> 00:02:45.000
+Ontwikkelaars dwaalden dagen of wekenlang af naar hun eigen branches, waar ze in isolatiefunctionaliteiten bouwden, en niemand zag het gecombineerde resultaat tot het allerlaatste moment.
+
+00:02:45.200 --> 00:02:50.380
+Elke branche was een gok dat de rest van de code stil zou blijven staan terwijl ze weg waren, en die gok ging meestal verloren.
+
+00:02:50.600 --> 00:02:51.780
+Toen kwam de release dag.
+
+00:02:51.960 --> 00:02:57.120
+Iemand moest al het afzonderlijke werk van iedereen samenvoegen, en de samengevoegde versie werkte bijna nooit in één keer.
+
+00:02:57.120 --> 00:03:00.280
+Hoe langer die branches uit elkaar dreven, hoe lelijker de merge werd.
+
+00:03:00.740 --> 00:03:05.580
+Uiteindelijk kon de tijd die nodig was om de chaos te ontwarren langer zijn dan de tijd die nodig was om de code te schrijven.
+
+00:03:05.580 --> 00:03:08.800
+Mensen gaven dat een naam, en die naam zegt alles, merge hell.
+
+00:03:09.300 --> 00:03:11.340
+De rest van het proces was niet veel beter.
+
+00:03:11.640 --> 00:03:16.620
+Beelds werden handmatig uitgevoerd op iemands laptop met een specifieke set tools die niemand had opgeschreven.
+
+00:03:16.800 --> 00:03:22.440
+Dus de beeld werkte op die ene machine, maar liep vast op de server, omdat de laptop en de server nooit helemaal hetzelfde waren.
+
+00:03:22.440 --> 00:03:27.000
+De uitdrukking, het werkt op mijn machine, werd een running joke, en het was alleen grappig omdat het pijn deed.
+
+00:03:27.200 --> 00:03:28.860
+Batch verwerking maakte alles nog erger.
+
+00:03:29.040 --> 00:03:32.880
+Je spaart een maand aan wijzigingen op, brengt ze allemaal tegelijk uit, en er gaat iets mis in productie.
+
+00:03:33.060 --> 00:03:36.760
+Nu zit je met een stapel mogelijke oorzaken zonder enig idee welke de fout heeft veroorzaakt.
+
+00:03:37.020 --> 00:03:42.320
+Terugdraaien betekent dat je goed werk samen met het slechte werk ongedaan maakt, en het wel eens niet te spel begint al voordat iemand de fout heeft gevonden.
+
+00:03:42.500 --> 00:03:45.840
+Hoe groter de batch, hoe meer plekken er zijn waar één enkele fout zich kan verstoppen.
+
+00:03:46.000 --> 00:03:47.860
+Dus de release avond werd een ritueel.
+
+00:03:48.120 --> 00:03:50.220
+Diner bestellen, laat blijven, hopen.
+
+00:03:50.220 --> 00:03:55.940
+De angst was rationeel, want één slechte release kon een werkend product offline halen en het hele team in de schijnwerpers zetten.
+
+00:03:56.140 --> 00:03:58.280
+Niemand in dat team was lui of onzorgvuldig.
+
+00:03:58.440 --> 00:04:04.540
+Het proces bood hen simpelweg geen manier om problemen vroegtijdig op te sporen, dus elk probleem kwam laat, duur en allemaal tegelijk.
+
+00:04:04.700 --> 00:04:09.540
+De oplossing voor al die problemen zou bijna te klein lijken om er toe te doen, en dat is het deel dat de moeite waard is om te begrijpen.
+
+00:04:09.760 --> 00:04:11.080
+Wat gebeurt er binnen een pipeline?
+
+00:04:11.400 --> 00:04:17.420
+De duidelijkste manier om te zien wat een pipeline doet, is door één kleine wijziging te volgen op zijn reis, en de reis is korter dan je zou verwachten.
+
+00:04:17.620 --> 00:04:18.720
+Alles begint met een trigger.
+
+00:04:18.720 --> 00:04:25.100
+Zodra iemand een wijziging heeft voltooid en deze naar de gedeelde repository push of een merge request opent, wordt de pipeline automatisch geactiveerd.
+
+00:04:25.280 --> 00:04:29.780
+Niemand hoeft eraan te denken om de pipeline uit te voeren, wat belangrijk is omdat mensen dingen vergeten en machines niet.
+
+00:04:29.960 --> 00:04:35.480
+Vanaf dat moment kan iedereen de status van de wijziging zien, dus hoeft niemand zich af te vragen of het veilig is om verder te bouwen.
+
+00:04:35.640 --> 00:04:40.020
+De eerste stap is de beeld, waarbij de computer de broncode omzet in uitvoerbare code.
+
+00:04:40.300 --> 00:04:42.140
+Deze stap vond vroeger plaats op een laptop.
+
+00:04:42.460 --> 00:04:46.420
+Nu gebeurt het elke keer op dezelfde manier op een machine die speciaal voor deze taak is gebouwd.
+
+00:04:46.420 --> 00:04:50.700
+Als de beeld mislukt, ziet iedereen dat direct en wordt de wijziging niet verder verwerkt.
+
+00:04:50.860 --> 00:04:55.020
+Een succesvolle beeld produceert de versie die je helemaal tot in productie zult gebruiken.
+
+00:04:55.300 --> 00:04:56.540
+Vervolgens komen de tests.
+
+00:04:57.260 --> 00:05:02.420
+Geautomatiseerde tests zijn kleine scripts die controleren of de software doet wat hij moet doen, en ze worden uitgevoerd zonder dat iemand meekijkt.
+
+00:05:02.620 --> 00:05:08.900
+Unit tests testen één onderdeel afzonderlijk, terwijl integratietests bevestigen dat alle onderdelen nog steeds goed samenwerken.
+
+00:05:08.900 --> 00:05:12.700
+Wanneer een test mislukt, stopt de lijn en bereikt de defecte wijziging niemand.
+
+00:05:12.980 --> 00:05:18.180
+De tests die je schrijft nadat je een bak hebt opgelost, zijn het belangrijkst omdat ze voorkomen dat dezelfde bak maanden later weer opduikt.
+
+00:05:18.340 --> 00:05:23.360
+Als de tests slagen, wordt de wijziging naar de productieomgevingen doorgevoerd, en dit is waar de vier termen die je steeds hoort, van belang worden.
+
+00:05:23.540 --> 00:05:27.700
+Development is de omgeving waar het werk wordt gebouwd, en testen is de omgeving waar het grondiger wordt gecontroleerd.
+
+00:05:27.900 --> 00:05:31.320
+Staging is een oefenomgeving die zoveel mogelijk op de echte omgeving moet lijken.
+
+00:05:31.460 --> 00:05:35.520
+Productie is de omgeving waar de daadwerkelijke gebruikers werken, en dat is de enige omgeving waar zij omgeven.
+
+00:05:35.520 --> 00:05:38.160
+Branches en triggers bepalen wanneer dit alles wordt uitgevoerd.
+
+00:05:38.320 --> 00:05:45.220
+De hoofdbranche bevat de gedeelde, overeengekomen versie van de waarheid, en de meeste pipelines worden geactiveerd wanneer een wijziging daar terechtkomt of wanneer iemand een wijziging voorstelt.
+
+00:05:45.460 --> 00:05:50.740
+Sommige teams plannen ook een testrins nachts in, zodat een lange testsuite de kans krijgt om te worden afgerond zonder dat iemand wordt opgehouden.
+
+00:05:50.920 --> 00:05:53.040
+Nog een belangrijk onderdeel is de feature flag.
+
+00:05:53.160 --> 00:05:59.320
+Met een flag kun je code naar productie verzenden met een nieuwe functie uitgeschakeld, en deze vervolgens naar keuze voor een paar mensen of voor iedereen inschakelen.
+
+00:05:59.320 --> 00:06:05.820
+Het betekent dat het verzenden van de code en het vrijgeven van de functionaliteit niet langer dezelfde gebeurtenis zijn, wat een team enorm veel rust geeft.
+
+00:06:05.980 --> 00:06:09.340
+Als je die elementen combineert, ziet de pipeline er niet langer als magie uit.
+
+00:06:09.520 --> 00:06:15.040
+Je zou kunnen denken dat het om snelheid gaat, maar het draait eigenlijk om vertrouwen, omdat het hele team kan zien wat veilig is en wat niet.
+
+00:06:15.240 --> 00:06:22.100
+In tegenstelling tot continu levering en continu implementatie, gebruiken we vaak de termen continu levering en continu implementatie alsof ze hetzelfde betekenen,
+
+00:06:22.300 --> 00:06:24.980
+en het verschil tussen beiden komt neer op één beslissing, die drukt op de knop.
+
+00:06:24.980 --> 00:06:28.120
+Als je dit verkeerd aanpakt, mis je de helft van wat je team bespreekt.
+
+00:06:28.320 --> 00:06:34.080
+Bij continu levering zorgt de pipeline ervoor dat de software altijd klaar is om te worden uitgebracht, en één persoon kiest het moment om deze vrij te geven.
+
+00:06:34.260 --> 00:06:40.140
+De knop is er nog steeds, en een mens drukt er nog steeds op, meestal om een bepaalde reden, zoals een marketing, lancering of een rustige vrijdagmiddag.
+
+00:06:40.280 --> 00:06:44.540
+Het voorbereiden van een release is verdwenen, maar de beslissing over wanneer deze moet worden uitgebracht blijft.
+
+00:06:44.740 --> 00:06:46.960
+Bij continu implementatie verdwijnt de knop.
+
+00:06:47.100 --> 00:06:52.840
+Elke wijziging die de poorten passeert, wordt automatisch live gezet, en het enige dat een release kan tegenhouden, is een falende test.
+
+00:06:52.840 --> 00:06:59.520
+Dat klinkt roekeloos, totdat je bedenkt dat de pipeline de tests al heeft uitgevoerd, dus een release die iets kapot zou maken, verlaat het gebouw nooit.
+
+00:06:59.680 --> 00:07:02.240
+Een eenvoudige manier om het verschil te begrijpen is als volgt.
+
+00:07:02.400 --> 00:07:05.620
+Levering is een auto die altijd getankt, gewassen en op de weg gericht is.
+
+00:07:06.200 --> 00:07:08.600
+Implementatie is diezelfde auto, alleen rijdt hij nu zelf.
+
+00:07:08.780 --> 00:07:11.020
+Het addertje onder het gras is dat verder gaan meer kost.
+
+00:07:11.220 --> 00:07:17.740
+Bij implementatie staat er geen mens meer aan de poort, dus de tests moeten betrouwbaar zijn, de documentatie moet gelijke tred houden en functionaliteiten moeten beheersbaar blijven.
+
+00:07:17.920 --> 00:07:21.780
+Sla je die stappen over, dan automatiseer je het proces om dingen sneller kapot te maken dan voorheen.
+
+00:07:21.780 --> 00:07:24.240
+Daarom stoppen veel teams bewust bij de levering.
+
+00:07:24.400 --> 00:07:31.140
+Als je software gereguleerd is, via een appstore wordt uitgebracht of een menselijke goedkeuring onderdeel is van de deal, dan is levering het verstandige maximum.
+
+00:07:31.420 --> 00:07:33.420
+Verder gaan is geen ereteken of doel op zich.
+
+00:07:33.600 --> 00:07:36.920
+Het is een afweging die je maakt zodra je testen sterk genoeg zijn om het te verdienen.
+
+00:07:37.120 --> 00:07:41.440
+De nuttige vraag is een praktische vraag en die komt neer op wat je team vandaag de dag veilig kan doen.
+
+00:07:41.620 --> 00:07:44.040
+Hoe brengen teams releases uit zonder dingen kapot te maken?
+
+00:07:44.280 --> 00:07:49.040
+Zelfs met een schone pipeline moet je de nieuwe versie nog steeds bij de echte gebruikers krijgen zonder dat iedereen offline gaat.
+
+00:07:49.040 --> 00:07:51.500
+En er zijn drie patronen die de moeite waard zijn om te kennen.
+
+00:07:51.680 --> 00:07:56.480
+Je hebt vrijwel zeker software gebruik die met alle drie is gebouwd, zonder dat je het merkte, en dat is precies de bedoeling.
+
+00:07:56.660 --> 00:08:02.140
+Een implementatiestrategie is simpelweg het plan voor hoe de overstap plaatsvindt, en elk plan ruilt een beetje kosten in voor een beetje veiligheid.
+
+00:08:02.300 --> 00:08:04.040
+De eenvoudigste is de rolling deployment.
+
+00:08:04.340 --> 00:08:10.160
+Je vervangt je actieve kopieën een paar tegelijk, zodat de app blijft werken terwijl de nieuwe versie naast de oude wordt opgestart.
+
+00:08:10.380 --> 00:08:14.260
+Niets valt uit, hoewel er gedurende een korte periode twee versies tegelijk draaien.
+
+00:08:14.260 --> 00:08:18.800
+Als de nieuwe versie problemen geeft, stop je de uithol en blijven de ongewijzigde kopieën werken.
+
+00:08:19.060 --> 00:08:24.020
+Blue Green Deployment volgt een andere route, en Martin Fowler beschreef dit al in 2010 duidelijk.
+
+00:08:24.140 --> 00:08:29.140
+Je houdt twee productieomgevingen die zo identiek mogelijk zijn, en slechts één daarvan is tegelijk actief.
+
+00:08:29.260 --> 00:08:34.320
+Je implementeert en test de nieuwe versie in de inactieve omgeving en schakelt vervolgens de router om, zodat al het verkeer wordt overgezet.
+
+00:08:34.460 --> 00:08:37.560
+Als er iets misgaat, draai je het terug en is de rollback vrijwel direct.
+
+00:08:37.720 --> 00:08:41.320
+Het derde patroon is de Canary Release, genoemd naar de kanarie in de kolenmijn.
+
+00:08:41.320 --> 00:08:47.280
+In plaats van iedereen in één keer over te schakelen, stuur je een klein deel van het daadwerkelijke verkeer naar de nieuwe versie en kijk je wat er gebeurt.
+
+00:08:47.460 --> 00:08:50.900
+Als het goed werkt, breed je het deel geleidelijk uit totdat iedereen erop zit.
+
+00:08:51.060 --> 00:08:56.300
+De canary is je vroege waarschuwing, en als het misgaat, trek je de rollout terug voordat de meeste gebruikers het merken.
+
+00:08:56.560 --> 00:08:59.080
+Let op wat alle drie gemeen hebben, want dat is de echte lee.
+
+00:08:59.300 --> 00:09:01.580
+Geen van hen belooft dat releases nooit zullen mislukken.
+
+00:09:01.760 --> 00:09:04.420
+Ze gaan ervan uit dat falen normaal is en maken herstel snel.
+
+00:09:04.600 --> 00:09:08.460
+Een mislukte implementatie wordt zo een verhaal van vijf minuten in plaats van een storing van vijf uur.
+
+00:09:08.460 --> 00:09:12.320
+Blue Green heeft wel één aandachtspunt en de boosdoener is meestal de database.
+
+00:09:12.540 --> 00:09:17.140
+Wanneer een nieuwe versie een andere database structuur vereist, kun je niet altijd beide tegelijk overschakelen.
+
+00:09:17.300 --> 00:09:19.500
+Teams verdelen het werk meestal in twee stappen.
+
+00:09:19.700 --> 00:09:23.680
+Eerst zorgen ze ervoor dat de database beide versies ondersteunt en vervolgens upgraden ze de app.
+
+00:09:23.820 --> 00:09:28.120
+Het vergt meer werk vooraf en dat is het verschil tussen een nette terugdraaiing en een puinhoop waar niemand aan wil komen.
+
+00:09:28.300 --> 00:09:32.840
+Je betaalt ook voor twee volledige omgevingen, wat de eerlijke prijs is voor die directe overstap.
+
+00:09:32.840 --> 00:09:36.800
+De vier getallen. Je hebt de onderdelen en nu moet je weten of ze werken.
+
+00:09:37.040 --> 00:09:42.720
+Dat kun je niet alleen op gevoel afleiden, dus heeft een onderzoeksbureau genaamd Dora Teams vier getallen gegeven om in de gaten te houden.
+
+00:09:42.960 --> 00:09:50.400
+Dora voert het Accelerate Staten of DevOps Report uit een enquête onder meer dan 32.000 professionals en de bevindingen zijn al jarenlang relevant.
+
+00:09:50.740 --> 00:09:54.660
+Het eerste getal is de implementatiefrequentie, oftewel hoe vaak je releases uitbrengt.
+
+00:09:54.760 --> 00:09:59.280
+Het tweede is de doorlooptijd voor wijzigingen, de tijd tussen het schrijven van een regelcode en het moment dat deze de gebruikers bereikt.
+
+00:09:59.280 --> 00:10:05.500
+Deze twee meten snelheid en de andere twee meten stabiliteit. Het percentage mislukte wijzigingen is het percentage releases dat een probleem veroorzaakt.
+
+00:10:05.640 --> 00:10:09.840
+De hersteltijd na een mislukte implementatie is hoe lang het duurt om weer normaal te functioneren.
+
+00:10:10.020 --> 00:10:13.780
+En nu wordt het interessant, want de kloof tussen de beste teams en de rest is groot.
+
+00:10:14.000 --> 00:10:20.160
+Aan de top implementeren teams op aanvraag en leveren ze meerdere keren per dag, waarbij ongeveer 5% van hun wijzigingen mislukt.
+
+00:10:20.300 --> 00:10:25.760
+Aan de onderkant implementeren teams wekelijks of maandelijks en mislukt ongeveer 64% van hun wijzigingen.
+
+00:10:25.760 --> 00:10:31.420
+Herstel laat hetzelfde beeld zien, de beste teams zijn binnen een uur weer op de been, terwijl de langzaamste teams er maanden over kunnen doen.
+
+00:10:31.600 --> 00:10:34.140
+Eén waarschuwing is belangrijk om deze cijfers eerlijk te houden.
+
+00:10:34.340 --> 00:10:40.560
+Dora zelf waarschuwt ervoor om ze te gebruiken om teams met elkaar te vergelijken, omdat zodra een meetwaarde een doel wordt, mensen een manier vinden om er mee te sjoemelen.
+
+00:10:40.720 --> 00:10:45.200
+De cijfers zijn een spiegel voor je eigen team over tijd, geen scorebord om het team de afgrond in te storten.
+
+00:10:45.360 --> 00:10:47.260
+De praktische stap is kleiner dan het klinkt.
+
+00:10:47.260 --> 00:10:50.760
+Kies één cijfer, meet het eerlijk gedurende een maand en probeer het te verbeteren.
+
+00:10:50.940 --> 00:10:55.900
+Snelheid en stabiliteit gaan vaak hand in hand, omdat de teams die vaak leveren ook de teams zijn die het snelst herstellen.
+
+00:10:56.120 --> 00:11:03.240
+Je hebt niet alle vier de cijfers op dag één nodig, en door ze allemaal tegelijk naar te streven, gaan teams de cijfers manipuleren in plaats van het werk te verbeteren.
+
+00:11:03.400 --> 00:11:05.280
+Waar CI, RCD de mist in gaat.
+
+00:11:05.480 --> 00:11:09.780
+Alles wat tot nu toe is besproken, doet CI, CD klinken als een opgelost probleem, maar dat is het niet.
+
+00:11:10.000 --> 00:11:14.600
+Niets hiervan wordt automatisch, alleen omdat je een tool hebt gekocht en dezelfde fouten blijven zich steeds herhalen.
+
+00:11:14.600 --> 00:11:19.000
+Neem bijvoorbeeld de onbetrouwbare test, een test die slaagt en faalt op dezelfde code zonder duidelijke reden.
+
+00:11:19.180 --> 00:11:23.720
+Het lijkt onschadelijk totdat mensen erachter komen dat een rode pipeline gewoon betekent dat de test opnieuw moet worden uitgevoerd,
+
+00:11:23.860 --> 00:11:25.900
+en vanaf dat moment is je waarschuwingssysteem achtergrondruis.
+
+00:11:26.040 --> 00:11:30.720
+Een pipeline die niemand vertrouwt, is erger dan geen pipeline, omdat het veiligheid lijkt te bieden terwijl het die niet biedt.
+
+00:11:30.840 --> 00:11:32.860
+Dan is er nog de snelheid, of het gebrek eraan.
+
+00:11:33.000 --> 00:11:38.780
+Als een pipeline run een uur duurt, stoppen mensen met wachten en beginnen ze stiekem wijzigingen aan te brengen, wat het doel stilletjes te niet doet.
+
+00:11:38.940 --> 00:11:41.900
+Een beeld die te lang duurt, is bijna net zo erg als helemaal geen beeld.
+
+00:11:41.900 --> 00:11:45.480
+Het wordt ook vaak trager naarmate een project groeit, tenzij iemand het in de gaten houdt.
+
+00:11:45.540 --> 00:11:47.500
+Een derde valkuil is de misleidende omgeving.
+
+00:11:47.680 --> 00:11:52.340
+Als je testomgeving niet overeenkomt met de productieomgeving, slaagt de repetitie wel, maar gaat het in de praktijk alsnog mis,
+
+00:11:52.520 --> 00:11:54.160
+en heb je betaald voor het vertrouwen zonder het te krijgen.
+
+00:11:54.340 --> 00:11:59.680
+Het grootste probleem is subtieler CI-CD behandelen als iets dat je installeert in plaats van iets dat je toepast.
+
+00:11:59.840 --> 00:12:03.980
+Je kunt een gepolijst platform kopen en toch falen, omdat de gewoontes belangrijker zijn dan de software.
+
+00:12:04.480 --> 00:12:08.820
+Regelmatig mergen, eerlijke tests uitvoeren en wijzigingen klein houden zijn keuzes die een team dagelijks maakt,
+
+00:12:08.820 --> 00:12:11.060
+en geen enkel product op een prijslijst neemt die voor je over.
+
+00:12:11.220 --> 00:12:14.480
+De pipeline zelf vereist onderhoud, net als elke andere gedeelde tool.
+
+00:12:14.660 --> 00:12:17.000
+En er is een menselijke factor die geen enkele tool dekt.
+
+00:12:17.180 --> 00:12:24.540
+Het Dora-rapport uit 2024 toonde aan dat teams met een zwakke basis in continu integratie en geautomatiseerd testen weinig baat hadden bij nieuwe AI-codeertools.
+
+00:12:24.740 --> 00:12:27.000
+Teams met een sterke basis liepen verder vooruit.
+
+00:12:27.500 --> 00:12:33.440
+Documentatie, duidelijke verantwoordelijkheden en een cultuur waarin mensen zich veilig voelen om problemen te melden, blijken net zo belangrijk als de technologie.
+
+00:12:33.440 --> 00:12:37.940
+Automatisering kan een goed proces verbrengen, maar kan net zo goed een gebroken proces voortstuwen.
+
+00:12:38.140 --> 00:12:41.740
+Niets daarvan is zichtbaar in een diagram en het bepaalt of het diagram werkt.
+
+00:12:41.960 --> 00:12:43.440
+Waarom dit voor jou belangrijk is
+
+00:12:43.440 --> 00:12:47.260
+Als je niet voor je werk codeert, is het terecht om je af te vragen waarom dit allemaal jouw probleem is.
+
+00:12:47.420 --> 00:12:49.160
+En daar zijn twee eerlijke antwoorden op.
+
+00:12:49.280 --> 00:12:51.100
+Ten eerste ben je er dichterbij dan je denkt.
+
+00:12:51.300 --> 00:12:55.300
+In de Microsoft-wereld vindt dit werk meestal plaats in Azure Pipelines of GitHub Actions.
+
+00:12:55.300 --> 00:13:02.420
+Als je Power Apps of Power Automate Flows bouwt, heeft Power Platform zijn eigen pipelines voor het verplaatsen van een oplossing van ontwikkeling naar testen naar productie.
+
+00:13:02.580 --> 00:13:07.800
+Het is hetzelfde idee in een ander jasje, en als je het herkent, weet je waar je aan toe bent als iemand het over een implementatie heeft.
+
+00:13:07.960 --> 00:13:11.740
+Het tweede antwoord gaat over de vorm van het idee, want het is veel breder toepasbaar dan alleen software.
+
+00:13:11.960 --> 00:13:19.200
+Kleine wijzigingen, die regelmatig worden gecontroleerd en omkeerbaar blijven, zijn dezelfde stappen die elk project minder angstaanjagend maken, of het nu een rapport, een migratie of een lancering is.
+
+00:13:19.360 --> 00:13:21.880
+De teams die rustig opleveren, zijn niet moediger dan de rest.
+
+00:13:21.880 --> 00:13:24.320
+Ze hebben de stappen gewoon klein genoeg gemaakt om te overleven.
+
+00:13:24.320 --> 00:13:28.240
+Die gewoonte is aan te leren, en het is een van de weinige dingen in de techwereld die je van de ene naar de andere baan kunt meenemen.
+
+00:13:28.400 --> 00:13:32.360
+En als carrièregroei een van de redenen is waarom je hier bent, is deze terminologie nu een basisvereiste.
+
+00:13:32.560 --> 00:13:35.580
+In vacaturebeschrijvingen wordt CI, CD constant genoemd.
+
+00:13:35.760 --> 00:13:41.960
+Weten wat de letters betekenen en waarom de pipeline bestaat, is het verschil tussen knikken tijdens een vergadering en daadwerkelijk het gesprek volgen.
+
+00:13:42.120 --> 00:13:46.600
+Je hoeft geen pipeline te bouwen om er vloeiend in te kunnen praten, en die vloeiendheid opent deuren.
+
+00:13:46.860 --> 00:13:47.820
+Een vraag voor jou.
+
+00:13:48.040 --> 00:13:49.800
+Hier is de korte versie om mee te nemen.
+
+00:13:50.000 --> 00:13:53.460
+Integratie betekent regelmatig samenvoegen, levering betekent altijd klaarstaan,
+
+00:13:53.460 --> 00:14:00.100
+implementatie betekent automatisch verzenden, en de pipeline, in combinatie met een strategie zoals blue, green of canary, zorgt ervoor dat alles veilig blijft.
+
+00:14:00.220 --> 00:14:01.480
+Dus hier is mijn vraag voor jou.
+
+00:14:01.680 --> 00:14:06.380
+Als je één terugkerende taak in je eigen werk aan een pipeline zou kunnen uitbesteden, met of zonder code, welke zou dat dan zijn?
+
+00:14:06.380 --> 00:14:11.240
+Abonneer je op de M365FM podcast en we blijven samen de toekomst van werk vormgeven.

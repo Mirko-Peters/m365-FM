@@ -1,0 +1,141 @@
+{
+ "en": {
+  "html": "<p>If you are still dragging cards across your Microsoft Planner board, you are doing work that software can do for you. Planner is meant to structure your projects, not become one more chore on your list. With Copilot Studio, part of Microsoft's Power Platform, you can build an AI agent that creates, lists and updates tasks from plain-language requests.</p>\n<p>This guide explains how Planner and Copilot Studio fit together, how to build the agent step by step, how to deploy it in Microsoft 365 Copilot, and how to keep it manageable over time.</p>\n\n<h2>Why Microsoft Planner Needs Automation</h2>\n<p>Planner gives you cards, lists and due dates, a neat picture of order. But order that you maintain by hand is still chaos, just alphabetized. Planner was designed to structure human work, not to scale it. The bottleneck is you: every due date and every drag-and-drop needs a click from a person.</p>\n<p>Copilot Studio does not solve this by giving you more buttons to press. It removes the pressing. It acts as a conversational layer that turns human language into automated actions. Ask it to create a task for the prototype test, and the agent works out the context: which project, which plan and where the task belongs on the board.</p>\n\n<h2>Copilot Studio vs. Power Automate: Two Complementary Tools</h2>\n<p>Power Automate handles backend logic, the invisible plumbing of event-driven workflows. It waits for triggers, runs flows and follows rules. Copilot Studio listens, reasons and decides when a connector should be called. Think of Power Automate as the conveyor belt in a warehouse and Copilot Studio as the foreman who decides when it starts moving.</p>\n<p>In short, Power Automate executes rules, while Copilot Studio interprets intent. Together they make the difference between a rigid macro and a responsive assistant.</p>\n\n<h3>How orchestration works under the hood</h3>\n<p>Copilot Studio uses what Microsoft calls orchestration. A large language model (LLM) selects the right tool based on the context of your instruction. Tools are connectors such as Planner, Outlook or SharePoint. When you give a command, the model reads the descriptions of the available tools and picks the one that best matches your intent.</p>\n<p>Say \"list my open tasks for the design project.\" The model recognizes that the Planner tool for listing tasks is needed, fills in parameters such as the plan ID and runs it. The answer is not a guess; it comes from a model that knows when each tool is relevant.</p>\n<p>A useful analogy: Planner is the filing cabinet, and Copilot Studio is the intern who files everything for you, with no salary and no coffee breaks. The key principle is to think first and choose tools second. Teach the agent why a task exists before you teach it how to carry it out. That shifts your work from writing scripts to shaping behavior.</p>\n\n<h2>Building Your Planner Agent in Copilot Studio</h2>\n<p>Open Copilot Studio and click to create a new agent. Give it a sensible name such as \"Task Planner,\" not \"Plannerbot 300\" or \"AI Thing.\" The name determines how easily you will find the agent later.</p>\n\n<h3>Write clear instructions</h3>\n<p>Instructions are the agent's operating philosophy. They define the scope of its reasoning: creating, listing and updating Planner tasks and nothing beyond that. The instruction editor allows full paragraphs of guidance on tone, goals and boundaries. Be precise. A good example is: you are a Planner assistant who can create tasks, list tasks and set due dates using Planner tools; answer concisely and never speculate.</p>\n<p>Clarity here pays off later in better orchestration. Ambiguity confuses language models just as vague meeting invitations confuse people.</p>\n\n<h3>Instructions vs. tools</h3>\n<p>The test pane on the right is tempting, but at this stage the agent has nothing to test. Without tools, it can only recite text, not perform actions. This is the core distinction in Copilot Studio: instructions are the logic, and tools are the execution. Instructions define the agent's character, and tools provide the capability. Many people never make this distinction and then complain that Copilot did not do what they wanted, simply because they never connected the tools that make it possible.</p>\n\n<h3>Choose the right connection</h3>\n<p>The tools panel offers a library of connectors, including Planner, Outlook, Teams and SharePoint. Each connector represents an API endpoint wrapped in plain language. Filter for Planner rather than getting lost in the options.</p>\n<p>Connections require authenticated accounts, usually tied to your Microsoft 365 identity. Use the account that owns or manages the plan you want to automate, or your later test session will fail with an authentication error. Configurations are stored per agent, so if you build several agents, for example one for Planner and one for Teams, you must authorize each one separately.</p>\n\n<h2>Adding the Three Essential Planner Tools</h2>\n<p>Three tools turn your agent from a polite chatbot into a working assistant: create task, list tasks and update task.</p>\n\n<h3>Create task</h3>\n<p>Search for Planner in the tools panel, select the action for creating tasks and add it to your agent. You may be asked to create a connection; approve it with the account that owns the group and plan. Three parameters appear: group ID, plan ID and title.</p>\n<p>By default, the agent tries to fill these in dynamically with AI, but that is not always wise. Group and plan IDs rarely change, and the agent cannot see your organizational structure. Switch both to custom values by selecting the correct Microsoft 365 group and its plan. That way tasks are created where you intend. Leave the title dynamic so the AI can derive it from natural language.</p>\n<p>Do not skip the description field. The model reads these descriptions when deciding which tool fits a request. A description such as \"creates one or more Planner tasks based on the user request; summarize long titles and do not explicitly ask for titles\" prevents the agent from asking for clarification every time. If you say \"create three tasks: review the designs, update the pricing and prepare the demo,\" the model splits them up and runs the action three times without further prompts.</p>\n\n<h3>List tasks</h3>\n<p>Listing tasks is the quiet hero of context management. Without it, the model works blind and cannot tell what is already done or still open. Add the action for listing tasks, configure it with the same group and plan IDs as custom values, and improve the description, for example: \"retrieves all tasks from the specified Planner plan so the agent can reference or validate them in responses.\" That signals that the action also supplies context data for reasoning.</p>\n<p>Now testing is worthwhile. Ask, \"Which tasks do I have in my plan?\" The model retrieves the list and answers conversationally. Those results can feed later requests, such as updating a specific task.</p>\n\n<h3>Update task</h3>\n<p>Update task turns static records into dynamic progress. The task ID should stay dynamic: the AI matches the right one by name using the earlier list action. The due date can also stay dynamic, because people rarely speak dates in ISO 8601 format. The underlying model converts \"tomorrow\" into a correctly formatted timestamp.</p>\n<p>Add a descriptive hint such as \"use this to change the due date or details of an existing task; accept natural dates like next Friday or tomorrow.\" The first time you test, Copilot Studio asks for permission for the Planner connection. Agree, and your plan updates within seconds.</p>\n<p>The trio of create, list and update covers nearly every Planner scenario that saves measurable time. Delete is deliberately left out, since irreversible actions still make people nervous.</p>\n\n<h2>Deploying the Agent to Microsoft 365 Copilot</h2>\n<p>Copilot Studio is the development environment, while Microsoft 365 Copilot is where real work happens: Teams, Outlook and the Microsoft 365 interface itself. Keeping the agent locked in Studio is like training a robot and then shutting it in a classroom.</p>\n<p>Click Publish in the top right corner and look at the channels, which are your deployment endpoints. Choose Microsoft 365 or Teams. The first time, you are asked to authenticate and grant permissions, which tells Microsoft that this agent may access Planner on your behalf. Do not skip the details here: governance teams tend to reject automation requests without documented permissions.</p>\n\n<h3>Test in Teams</h3>\n<p>After publishing, the agent appears as an available Copilot extension. Open Teams, call the agent by name or select it in the Copilot area, and try a command such as \"create two tasks: draft customer report and organize backlog review.\" The tasks appear on your Planner board almost immediately.</p>\n<p>Next, ask which tasks are open in your group plan, then say \"set the backlog review task to next Wednesday.\" The agent finds the correct record by matching the title from the earlier list call, converts the date and performs the update, all without leaving the chat. You can also dictate commands using Windows + H or the microphone icon in Teams.</p>\n\n<h3>Chained requests</h3>\n<p>The orchestration engine can handle a combined request like \"list my pending tasks and set them all to Friday.\" It concludes that it needs both list and update actions, calls them in sequence and refreshes the context. This is where traditional automation reaches its limits: multiple actions triggered by a single natural sentence. When each tool runs for the first time in Microsoft 365, you may need to confirm its connector permission again.</p>\n\n<h2>Common Pitfalls and Limitations</h2>\n<ul>\n<li><strong>Vague descriptions:</strong> The description fields are the prompts the model reads when choosing a tool. Poor descriptions are the main reason agents misbehave.</li>\n<li><strong>Testing too early:</strong> An agent without tools cannot perform actions. Define instructions and connect tools before you test.</li>\n<li><strong>Wrong account:</strong> Connecting with an account that does not own the plan leads to authentication errors.</li>\n<li><strong>Dynamic IDs:</strong> Leaving group and plan IDs dynamic can send tasks to the wrong place. Set them as custom values.</li>\n<li><strong>Context window:</strong> Copilot can process roughly 3,000 words for reasoning. Pasting an entire project history into a chat means the beginning gets forgotten, so keep requests concise, one intent at a time.</li>\n<li><strong>Usage caps:</strong> Teams environments limit use to about 10 Copilot sessions per user every 24 hours unless you have a full enterprise tenant.</li>\n<li><strong>Licensing:</strong> Developer tenants often lack semantic index features, meaning no grounding in SharePoint data. Prototypes may therefore seem less capable than production agents.</li>\n</ul>\n\n<h2>Automation Strategy and Governance</h2>\n<p>Copilot Studio does not replace Power Automate; it complements it. Use Power Automate for deterministic flows, such as creating a task whenever a form response arrives. Use Copilot Studio when you need interpretive flexibility, such as adding all tasks discussed in today's meeting. For complex dependencies, let Copilot gather context in conversation and hand the data to a Power Automate flow that loops through participants to create individual Planner tasks.</p>\n<p>On governance, every connection your agent uses operates under your Microsoft 365 permissions. Do not authorize casually on a personal tenant when the plan belongs to a corporate team, and review connections regularly. The analytics view in Copilot Studio lets you track invocation rates, response latency and tool calls. If an action fails repeatedly, the cause is likely misconfigured credentials or an expired permission: fix it, republish and carry on. Finally, document your setup in a simple table in OneNote or SharePoint: agent name, connector type, authentication owner and date of last publication.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Think first, tools second: define why a task exists before defining how the agent carries it out.</li>\n<li>Give the agent a clear name and precise instructions that limit its scope to creating, listing and updating Planner tasks.</li>\n<li>Set group and plan IDs as custom values, and leave titles, task IDs and dates dynamic.</li>\n<li>Write meaningful descriptions for every tool, because the model uses them to choose actions.</li>\n<li>Connect with the account that owns the plan to avoid authentication errors.</li>\n<li>Publish to Microsoft 365 or Teams and test create, list and update directly in chat.</li>\n<li>Use Power Automate for rule-based flows and Copilot Studio for interpreting intent.</li>\n<li>Monitor analytics, review connections and document your configuration.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Planner does not have to be a place where you spend your day dragging cards. With a Copilot Studio agent that can create, list and update tasks, you describe what you want and the system handles the execution. Clear instructions, well-written tool descriptions and sensible governance are what make that dependable. Let the agent handle the routine, and keep your own attention on judgment, creativity and leadership.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Build Your Planner Agent with Copilot Studio",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Create the agent",
+     "text": "Open Copilot Studio, create a new agent and give it a clear, sensible name."
+    },
+    {
+     "kopf": "Write instructions",
+     "text": "Define scope and tone: create, list and update Planner tasks, and never speculate."
+    },
+    {
+     "kopf": "Add Planner tools",
+     "text": "Connect create task, list tasks and update task using the plan owner's account."
+    },
+    {
+     "kopf": "Configure parameters",
+     "text": "Set group and plan IDs as custom values; keep titles and dates dynamic."
+    },
+    {
+     "kopf": "Publish and test",
+     "text": "Publish to Microsoft 365 or Teams and try commands directly in chat."
+    },
+    {
+     "kopf": "Monitor and document",
+     "text": "Review analytics and connections, and record your configuration."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between Copilot Studio and Power Automate for Microsoft Planner?",
+    "a": "Power Automate executes rule-based, event-driven workflows, like creating a task whenever a form response arrives. Copilot Studio interprets intent from plain language and decides when to call a connector. Power Automate is the conveyor belt; Copilot Studio is the foreman."
+   },
+   {
+    "q": "Which Planner tools should I add to a Copilot Studio agent?",
+    "a": "Three tools cover nearly every time-saving Planner scenario: create task, list tasks and update task. Delete is deliberately left out because irreversible actions make people nervous. Listing tasks also gives the agent the context it needs to update the right task."
+   },
+   {
+    "q": "How do I set up the parameters when adding the Planner create task tool?",
+    "a": "Set group ID and plan ID as custom values by selecting the correct Microsoft 365 group and plan, so tasks land where you intend. Leave the title dynamic so the AI derives it from natural language. Also write a clear tool description."
+   },
+   {
+    "q": "How do I make my Copilot Studio Planner agent available in Teams?",
+    "a": "Click Publish in the top right corner, then choose the Microsoft 365 or Teams channel. On first use you authenticate and grant permissions allowing the agent to access Planner on your behalf. Afterwards it appears as a Copilot extension in Teams."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Power Automate vs. Copilot Studio",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Power Automate",
+     "punkte": [
+      "Handles backend logic and event-driven workflows",
+      "Waits for triggers and follows fixed rules",
+      "Executes rules deterministically",
+      "Like the conveyor belt in a warehouse",
+      "Best for e.g. creating a task per form response"
+     ]
+    },
+    "rechts": {
+     "titel": "Copilot Studio",
+     "punkte": [
+      "Acts as a conversational layer on top",
+      "Listens, reasons and decides when to call a connector",
+      "Interprets intent from plain language",
+      "Like the foreman who starts the conveyor belt",
+      "Best for flexible requests like meeting follow-up tasks"
+     ]
+    }
+   },
+   {
+    "titel": "Common Pitfalls to Avoid",
+    "typ": "checkliste",
+    "punkte": [
+     "Write precise tool descriptions, since the model uses them to choose actions",
+     "Connect tools before testing, because an agent without tools cannot act",
+     "Authenticate with the account that owns the plan",
+     "Set group and plan IDs as custom values, not dynamic",
+     "Keep requests concise, one intent at a time, within the context window",
+     "Watch usage caps of about 10 Copilot sessions per user per 24 hours",
+     "Expect weaker prototypes in developer tenants without semantic index features"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How does Copilot Studio mainly differ from Power Automate according to the article?",
+    "opts": [
+     "Copilot Studio interprets intent, while Power Automate executes predefined rules",
+     "Copilot Studio executes rules, while Power Automate interprets natural language intent",
+     "Copilot Studio replaces Power Automate entirely for all deterministic workflows",
+     "Copilot Studio only works offline, while Power Automate requires a cloud connection"
+    ],
+    "a": 0,
+    "why": "Power Automate is the conveyor belt following rules; Copilot Studio is the foreman interpreting intent and deciding when connectors are called."
+   },
+   {
+    "q": "Which parameters should be set as custom values when configuring the create task tool?",
+    "opts": [
+     "Title and due date, because the AI cannot interpret natural language",
+     "Group ID and plan ID, because the agent cannot see your organizational structure",
+     "Only the plan ID, while the group ID must remain dynamic",
+     "Group ID and title, so every task receives the same name"
+    ],
+    "a": 1,
+    "why": "Group and plan IDs rarely change and the agent can't see your structure, so custom values ensure tasks land correctly; the title stays dynamic."
+   },
+   {
+    "q": "Why is the list tasks action described as the quiet hero of context management?",
+    "opts": [
+     "It automatically deletes completed tasks from the Planner board",
+     "It converts spoken dates into ISO 8601 timestamps for updates",
+     "It lets the agent see what is done or open instead of working blind",
+     "It removes the need to authenticate with a Microsoft 365 account"
+    ],
+    "a": 2,
+    "why": "Without listing tasks the model works blind; the retrieved list supplies context for reasoning and later requests, such as updating a specific task."
+   },
+   {
+    "q": "What is the main reason the article gives for agents misbehaving when choosing tools?",
+    "opts": [
+     "Using too many connectors in a single agent",
+     "Publishing the agent to Teams before testing it in Studio",
+     "Naming the agent with a sensible, easily findable name",
+     "Vague tool descriptions, since the model reads them to choose actions"
+    ],
+    "a": 3,
+    "why": "Description fields act as prompts the model reads when selecting a tool, so poor descriptions are the main cause of agent misbehavior."
+   }
+  ],
+  "h": "51ca67115768ccd4"
+ }
+}

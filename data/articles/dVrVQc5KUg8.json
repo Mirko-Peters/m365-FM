@@ -1,0 +1,141 @@
+{
+ "en": {
+  "html": "<p>Imagine opening a Power BI report and seeing numbers that were never meant for you. Nobody hacked anything. The report itself simply delivered the wrong slice of data. The fix is rarely stricter permissions. It is a setting that is easy to overlook until something goes wrong: row-level security.</p>\n<p>Think of row-level security less like a locked door and more like a pair of glasses. Everyone opens the same report, and the glasses decide which rows appear. This article explains how Power BI decides what each person sees, how to set it up, which mistakes catch most beginners, and where this protection stops working.</p>\n\n<h2>What Is Row-Level Security in Power BI?</h2>\n<p>The problem appears the moment one report has to serve a whole group. Sales wants its own numbers, finance wants the totals, and a regional manager should only see their own region. Giving everyone the same unfiltered view puts private figures on the wrong screen.</p>\n<p>Row-level security, often abbreviated as RLS, solves this inside a single report. Instead of building a separate copy for each audience, you keep one model and let it decide, row by row, what each person may see. The charts, buttons, and layout stay identical, while the underlying data changes from person to person.</p>\n<h3>The three building blocks</h3>\n<ul>\n<li><strong>Role:</strong> the name for a group of people who should see the same thing.</li>\n<li><strong>Filter:</strong> the rule that defines that view, for example showing only rows where the region is West.</li>\n<li><strong>Membership:</strong> the list of people you assign to that role.</li>\n</ul>\n<p>A role called \"Sales West\" therefore contains one rule: the region must be West. Add someone from that region to the role, and Power BI excludes all other regions from their view. They still open exactly the same report as everyone else.</p>\n<p>One point is worth repeating because beginners usually expect the opposite: RLS does not hide columns and does not lock anyone out of the report. It filters rows, and everything else about the report stays exactly where it was.</p>\n\n<h2>How Power BI Decides What You See</h2>\n<p>When you write a rule, you are really writing a test that Power BI runs against every single row. For each row, the test answers a simple question with true or false. If the answer is true, the row appears. If it is false, the row is gone, completely removed rather than greyed out or tucked behind a click.</p>\n<p>That detail matters more than it sounds. A filtered row is not waiting to be revealed. It is simply not part of the data Power BI makes available to that person.</p>\n<p>Consider a sales table with five rows: two for West, two for East, and one for South. A rule saying the region is West turns those five rows into two for anyone holding that role. The East and South rows never reach their screen, so the totals, charts, and drilldowns all show a smaller, safe picture.</p>\n<p>You build all of this in Power BI Desktop before sharing anything. Open the model, create a role, and assign a rule. When you publish, the roles travel with the model, so the security is already active as soon as it lands in the service.</p>\n\n<h2>Security Roles vs. Workspace Roles</h2>\n<p>Power BI has two very different concepts that both use the word \"role\", and confusing them causes real problems. The role you create for security lives inside the model. The role someone holds in a workspace determines who can edit things, and that second kind of role overrides your rules.</p>\n<p>Anyone with the Admin, Member, or Contributor role in a workspace can see every row, no matter which filters you wrote. Only people with the Viewer role are filtered. Once you give a manager Contributor access, you have handed them the entire table.</p>\n<p>This one detail explains many confusing conversations. Someone writes careful rules, shares the report, and then watches a colleague walk right past them. The rules are not broken. The colleague simply has a workspace role that sits above them.</p>\n<p>The same logic explains an empty report. If someone has no security role assigned at all, Power BI still enforces security, but no rule applies to them, so they see nothing. A blank screen usually means a missing or wrong assignment rather than a broken report.</p>\n<p>There is also a quirk to know about: when a row is filtered out, Power BI shows the same message as for a field that was deleted or never existed. To the person sitting in front of it, the report looks broken, which is a hard way to discover that their access has changed.</p>\n\n<h2>Setting Up Row-Level Security Step by Step</h2>\n<p>If the words \"security rules\" make you think of programming, relax. For standard cases, a few mouse clicks are enough. Power BI Desktop offers a point-and-click editor, and you only need formulas for more complex requirements.</p>\n<ol>\n<li>Open your model and find \"Manage roles\" in the ribbon, then create a new role.</li>\n<li>Give it a meaningful name such as \"Sales West\". You will be glad of it in a week.</li>\n<li>Select the table you want to protect and create the rule with the dropdown editor.</li>\n<li>Save it, and the role exists.</li>\n<li>Publish the report to the Power BI service. The roles travel with the model, so your rules are now live in the cloud.</li>\n<li>In the service, open the dataset, find the security page, and add people or groups to the role you created.</li>\n</ol>\n<p>One point often trips people up: you cannot assign people to a role in Desktop. Desktop is where rules are written, and the service is where people are assigned to them.</p>\n<h3>Which groups work for membership</h3>\n<p>You can enter an email address directly or specify a group, which lets you manage membership centrally from then on. Not every group type works, though. Distribution groups, mail-enabled groups, and Microsoft Entra security groups work fine. Microsoft 365 groups do not, which is where many people stumble on their first attempt.</p>\n<h3>Testing your roles</h3>\n<p>Before relying on a role, test it. In Desktop, use \"View as\" to see the report from a role's perspective. In the service, open the role and use \"Test as role\" to check what that person would see. Be careful how far you trust this test, though. \"Test as role\" does not work with live-connection models using single sign-on, it always runs as you, and it cannot show everything another person sees. If a report matters, sign in with a real test account and check it yourself.</p>\n\n<h2>Static vs. Dynamic Row-Level Security</h2>\n<p>Rules come in two flavors, and the difference lies in where the value comes from.</p>\n<h3>Static rules</h3>\n<p>In the simple variant, you fix the value: the region must equal West, and that never changes. You write one such rule per audience, add the right people, and you are done. It is quick, easy to read, and a good choice when you only have a few fixed groups. The catch is maintenance. Every new region, reorganization, or new team means another role and another list to keep current. Do this for 100 salespeople and the work gets out of hand.</p>\n<h3>Dynamic rules</h3>\n<p>The second variant solves this by checking who is signed in. Instead of hard-coding West, the rule looks up the signed-in user's email in a small table that maps each person to their region. That table is your security list, and it can live in a spreadsheet or database, wherever you keep this kind of data.</p>\n<p>The payoff: when a new salesperson joins, you add one row to the table, and the rule filters their data correctly the moment they sign in. No new role, no new assignment, just a single row. This is the version most teams use, because it grows without becoming a chore.</p>\n<p>For this to work, Power BI reads the identity of the signed-in user, usually an email address, and compares it with the value in your table. If the two do not match exactly, the person sees nothing. A stray space or an outdated address can produce an empty report.</p>\n<p>There is also a small trap that often strikes during testing: the value Power BI reads can vary slightly depending on whether you test in Desktop or view the report in the service. A rule that works perfectly on your laptop can fail for everyone else, so check the exact value your users receive before trusting the rule.</p>\n<h3>Roles add up</h3>\n<p>One more thing to know before you build: roles are cumulative. If someone holds two roles, they see the combined rows from both rather than only the more restricted view. Picture one role that shows no salary data and another that shows all of it. Give a person both, and they see everything, because the rules are added together rather than weighed against each other. The familiar idea that a deny beats an allow simply does not apply here.</p>\n\n<h2>Real-World Use Cases</h2>\n<p>These rules prove themselves every day because teams use them in situations you will recognize from your own job.</p>\n<ul>\n<li><strong>Sales:</strong> a regional manager opens the shared dashboard and sees only their territory, while the sales director opens the same dashboard and sees the whole country. Same report, same charts, two different views, and nobody had to ask for a special version.</li>\n<li><strong>Healthcare:</strong> a clinician needs the records of their own patients and should not be able to browse the rest of the hospital just because they have a login. RLS keeps that boundary inside the one system everyone already uses.</li>\n<li><strong>Software companies:</strong> they serve many customers with a single product. Each customer opens the same app and dashboard, and the rules ensure they only ever see their own data. The pressure here is real, because an error in the mapping table can blur the line between two customers.</li>\n<li><strong>Finance:</strong> a cost report is shared with every department. Each department head sees their own budget line, and only finance leadership sees the company total.</li>\n</ul>\n<p>That last case replaces an old habit. Before such rules, keeping people apart usually meant building a second report, then a third, then a folder full of near-identical versions. Each copy was one more thing to update and one more place for a mistake to hide. A single secured model removes most of that work and prevents the moment when the wrong copy goes to the wrong group.</p>\n<p>It works so cleanly because the filter removes rows at the source. A slicer cannot reveal them and a drilldown cannot bring them back. If a row never reaches someone, it is gone from the totals, from every chart, and from every detail view built on it. For the data itself, that is as safe as it sounds. The trouble rarely comes from the rules and almost always from the ordinary steps around them.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<p>Most trouble with row-level security traces back to a short list of mistakes, and each one looks like a bug until you know the cause.</p>\n<ol>\n<li><strong>Wrong workspace role.</strong> Someone gets Admin, Member, or Contributor instead of Viewer and sees everything. If a report leaks data while your rules look perfect, check the workspace role first.</li>\n<li><strong>Forgetting to republish.</strong> Rules are stored in the model, so changes made in Desktop stay on your machine until you publish. Meanwhile the service keeps serving the old version, and you can spend an hour debugging a rule that never actually existed there.</li>\n<li><strong>Identity mismatches.</strong> A nickname, an old address, or an extra space is enough to break the match and leave the person with an empty report. Compare their exact sign-in value with your table before rebuilding anything.</li>\n<li><strong>One role per person.</strong> This works at first, but as the team grows, every hire becomes a small manual project. Groups and mapping tables exist so you never have to work this way.</li>\n<li><strong>Assuming the rules protect more than they do.</strong> They only protect the rows in the model. They do not protect the source file on an employee's laptop, nor a table someone exports and passes on by accident.</li>\n<li><strong>Neglecting the mapping table.</strong> Employees change roles or leave, and old addresses stay in the table long after they are gone. Keep the list current, or your security drifts away from reality.</li>\n<li><strong>Relying only on built-in tests.</strong> \"View as\" and \"Test as role\" are handy for a first pass, but they run under your account and can hide exactly the discrepancy you are looking for. A quick sign-in as a real test user uncovers problems the built-in tools never show.</li>\n</ol>\n<p>None of these are exotic. They are the usual slips that happen when you do everything right except the very last step.</p>\n\n<h2>What Row-Level Security Cannot Do</h2>\n<p>Knowing where a tool reaches its limits separates a relaxed rollout from a nasty surprise. Row-level security filters rows, and that is its only job.</p>\n<ul>\n<li><strong>It cannot hide columns.</strong> If someone can see a row, they see every field in it, including salary or margin figures you would rather keep confidential. Hiding columns is a separate feature called object-level security, so do not mix the two up.</li>\n<li><strong>It cannot show a summary while protecting the detail.</strong> If a person can access the total, they can access the rows that make it up.</li>\n<li><strong>It only follows active relationships.</strong> If a table is not connected to the rule, it is not protected, which is why a well-structured model matters as much as the rules themselves.</li>\n<li><strong>It does not apply to live connections to external models.</strong> When Power BI connects live to a hosted Analysis Services model, that model handles its own security. There is nothing to set up, and the security option does not even appear, which often confuses users who go looking for it.</li>\n<li><strong>It has a performance cost.</strong> Every query now includes the additional filtering, so a heavy report can slow down. The difference is rarely dramatic but it is real, so compare query times with and without rules enabled.</li>\n</ul>\n<p>Some doors also stay open on purpose. Workspace Admins, Members, and Contributors always see everything, and reports accessed through an automated service account are unfiltered as well. Features such as \"publish to web\" remove security entirely, so never use them for protected data.</p>\n<p>Sometimes the honest answer is to skip RLS. If your rules are few and fixed, publishing separate models per audience can be simpler and often faster, provided you accept the extra maintenance of the reports. RLS makes sense when one model has to serve many different audiences.</p>\n<h3>Where RLS fits in the bigger picture</h3>\n<p>Row-level security is one layer in a larger system. It sits alongside object-level security, which hides columns and tables, and workspace permissions, which decide who gets access at all. Together they determine how your data is protected. In Microsoft Fabric, the same concept carries over directly: it works with Fabric semantic models, including the newer Direct Lake variant, so your knowledge still applies as your data moves to Fabric. And because the rules rely on the same Microsoft Entra sign-in as Teams, SharePoint, and the rest of Microsoft 365, one identity follows your people across all surfaces.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Create roles and rules in Power BI Desktop, publish, and then assign people or groups in the service.</li>\n<li>RLS filters rows only. It does not hide columns and does not lock anyone out of the report.</li>\n<li>Give people the Viewer workspace role. Admin, Member, and Contributor bypass every rule.</li>\n<li>Prefer dynamic rules with a mapping table over one role per person, and keep that table up to date.</li>\n<li>Use Microsoft Entra security groups, distribution groups, or mail-enabled groups. Microsoft 365 groups do not work for membership.</li>\n<li>Remember that roles add up: someone with two roles sees the combined rows.</li>\n<li>Test with a real test account, not only with the built-in \"View as\" tools.</li>\n<li>Republish after every change and verify the exact sign-in value your users present.</li>\n<li>Use object-level security if you need to hide columns, and never use \"publish to web\" for protected data.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Row-level security lets one Power BI report show each user a different slice of data, filtering rows through roles you create in Desktop and assign in the service. The setup itself is straightforward. The real challenge is remembering who your rules exclude, who bypasses them through workspace roles, and what they cannot protect, such as columns or exported files. Get those details right, and a single secured model can replace a folder full of report copies while keeping private numbers off the wrong screens.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Setting Up Row-Level Security in Power BI",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Create a role",
+     "text": "In Power BI Desktop, open Manage roles and give the role a meaningful name like Sales West."
+    },
+    {
+     "kopf": "Define the filter",
+     "text": "Choose the table to protect and write the rule with the dropdown editor."
+    },
+    {
+     "kopf": "Publish the report",
+     "text": "Roles travel with the model, so the rules become active in the Power BI service."
+    },
+    {
+     "kopf": "Assign people",
+     "text": "In the service, add people or groups to the role on the dataset's security page."
+    },
+    {
+     "kopf": "Test with a real user",
+     "text": "Check results with a real test account, not only the built-in role tests."
+    },
+    {
+     "kopf": "Keep it maintained",
+     "text": "Use viewer roles, keep the mapping table current, and republish after every change."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is row-level security (RLS) in Power BI?",
+    "a": "Row-level security lets one Power BI report serve many audiences by filtering data row by row. Everyone opens the same report, but a role's filter rule decides which rows each person sees. It does not hide columns or block access to the report."
+   },
+   {
+    "q": "Why can someone still see all data even though I set up row-level security?",
+    "a": "Workspace roles override security rules. Anyone with the Admin, Member, or Contributor role in a workspace sees every row, regardless of your filters. Only people with the Viewer role are filtered, so check workspace roles first when a report leaks data."
+   },
+   {
+    "q": "What is the difference between static and dynamic row-level security?",
+    "a": "Static rules hard-code a value, such as region equals West, and need a new role for each audience. Dynamic rules look up the signed-in user's email in a mapping table, so adding a new person only requires one new table row."
+   },
+   {
+    "q": "Why do users see an empty Power BI report after I apply row-level security?",
+    "a": "An empty report usually means a missing or wrong assignment. If a user has no security role, no rule applies and they see nothing. In dynamic setups, a mismatched email address, such as an old address or stray space, also produces a blank report."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Static vs. Dynamic Row-Level Security",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Static rules",
+     "punkte": [
+      "The filter value is fixed, for example region equals West",
+      "One role per audience, with people added to each",
+      "Quick to build and easy to read",
+      "Good choice when you only have a few fixed groups",
+      "Every reorganization or new team means another role to maintain"
+     ]
+    },
+    "rechts": {
+     "titel": "Dynamic rules",
+     "punkte": [
+      "The rule looks up the signed-in user's email in a mapping table",
+      "A new salesperson needs just one added row",
+      "No new role and no new assignment required",
+      "Grows without becoming a chore, so most teams use it",
+      "A stray space or outdated address leaves the report empty"
+     ]
+    }
+   },
+   {
+    "titel": "Row-Level Security Review Checklist",
+    "typ": "checkliste",
+    "punkte": [
+     "Give report consumers the Viewer role, not Admin, Member, or Contributor",
+     "Republish after every rule change made in Desktop",
+     "Compare the user's exact sign-in value with your mapping table",
+     "Use groups and mapping tables instead of one role per person",
+     "Keep the mapping table current as employees change roles or leave",
+     "Test with a real test account, not only View as or Test as role",
+     "Never use publish to web for protected data"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which workspace roles see every row regardless of the filters defined in row-level security?",
+    "opts": [
+     "Only the Viewer role",
+     "Admin, Member, and Contributor",
+     "Only Admin and Viewer",
+     "Nobody, since filters always apply"
+    ],
+    "a": 1,
+    "why": "Admin, Member, and Contributor workspace roles override RLS rules and see the entire table. Only people with the Viewer role are filtered."
+   },
+   {
+    "q": "Where do you assign people to a security role after writing the rules?",
+    "opts": [
+     "In Power BI Desktop, using Manage roles",
+     "Directly inside the source spreadsheet or database",
+     "In the Power BI service, on the dataset's security page",
+     "In the report's slicer settings before publishing"
+    ],
+    "a": 2,
+    "why": "Desktop is for writing rules; people or groups are assigned to roles in the Power BI service after publishing."
+   },
+   {
+    "q": "A person holds two roles, one hiding salary data and one showing it. What do they see?",
+    "opts": [
+     "Everything, because roles are cumulative and combine their rows",
+     "Nothing, because the conflicting roles cancel each other out",
+     "Only the more restricted view, since deny beats allow",
+     "Only the first role they were assigned"
+    ],
+    "a": 0,
+    "why": "Roles add up rather than being weighed against each other, so the combined rows from both roles are visible; deny does not beat allow."
+   },
+   {
+    "q": "What does row-level security do to a row that fails the filter test?",
+    "opts": [
+     "Greys it out but keeps it clickable",
+     "Hides it behind a drilldown",
+     "Removes it from the data available to that person",
+     "Masks only the sensitive columns in that row"
+    ],
+    "a": 2,
+    "why": "Filtered rows are completely removed from the person's data, not greyed out or hidden behind a click, so totals and drilldowns exclude them."
+   }
+  ],
+  "h": "715679f140a256be"
+ }
+}

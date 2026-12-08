@@ -1,0 +1,589 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:06.200
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.400 --> 00:00:07.900
+Waarom vallen flows geruisloos uit?
+
+00:00:08.080 --> 00:00:11.740
+Een flow die je vorige maand hebt gebouwd, werkt nu al niet meer en je hebt er niets van gemerkt.
+
+00:00:11.940 --> 00:00:16.440
+Dat is het vreemde aan Power Atomate, want als een flow vastloopt, gebeurt dat meestal geruisloos.
+
+00:00:16.580 --> 00:00:21.360
+Een rapport wordt niet meer verzonden, een map wordt niet meer gevuld en de eerste die het merkt, is degene die erop wacht.
+
+00:00:21.840 --> 00:00:27.020
+Foutafhandeling is de manier waarop je een flow laat weten wanneer er iets mis is en hoe je voorkomt dat één foute stap de rest van de workflow platlegt.
+
+00:00:27.020 --> 00:00:33.440
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:33.600 --> 00:00:38.320
+Aan het einde van deze aflevering weet je hoe je dit zelf kunt instellen zonder ook maar één regelcode te schrijven.
+
+00:00:38.540 --> 00:00:40.400
+Wat houdt foutafhandeling nu eigenlijk in?
+
+00:00:40.800 --> 00:00:46.680
+Foutafhandeling klinkt als iets waar ontwikkelaars zich zorgen over maken, maar in Power Atomate is het gewoon een reeks keuzes die je in de ontwerper maakt.
+
+00:00:46.860 --> 00:00:50.860
+Die keuzes bepalen wat je flow doet wanneer een stap mislukt, in plaats van dat hij stopt waar hij is.
+
+00:00:50.860 --> 00:00:52.000
+Dat is het hele idee.
+
+00:00:52.000 --> 00:00:57.000
+Stel je een workflow voor die een Microsoft formulier in de gaten houdt en elk nieuw antwoord naar een SharePoint-lijst kopieert.
+
+00:00:57.160 --> 00:01:02.100
+Je hebt het in 10 minuten gemaakt, het werkte, en dan komt er op een dag een kolom leeg binnen en stopt de workflow abrupt.
+
+00:01:02.340 --> 00:01:06.840
+Niemand krijgt er een e-mail over en je komt er pas achter als iemand vraagt waarom zijn of haar invoer niet is verschenen.
+
+00:01:06.980 --> 00:01:09.840
+Het idee zelf komt rechtstreeks uit de programmeerwereld en heeft een naam.
+
+00:01:09.840 --> 00:01:16.760
+Ontwikkelaars plaatsen hun risicovolle stappen in een accentgraven-try-accentgraven-blok en als er iets misgaat, wordt een accentgraven-catch-accentgraven-blok uitgevoerd in plaats van dat het hele programma vastloopt.
+
+00:01:16.880 --> 00:01:21.480
+Power Atomate kopieert dat patroon met visuele blokken, zodat je de bescherming krijgt zonder code te hoeven typen.
+
+00:01:21.940 --> 00:01:24.160
+Foutafhandeling is dus een plan voor het geval dat er iets misgaat.
+
+00:01:24.280 --> 00:01:27.420
+Het voorkomt niet dat er fouten optreden en het maakt je workflow niet perfect.
+
+00:01:27.640 --> 00:01:33.800
+Wat het wel doet, is bepalen wat de volgende stap is nadat er iets misgaat, en die ene wijziging maakt het verschil tussen een automatisering die verdwijnt en een die wel werkt.
+
+00:01:33.800 --> 00:01:37.760
+Een paar termen zijn belangrijk om te verduidelijken voordat we verder gaan, omdat ze constant terugkomen.
+
+00:01:37.920 --> 00:01:41.700
+Een trigger is de gebeurtenis die een workflow start, zoals een nieuw bestand dat in een map terechtkomt.
+
+00:01:41.800 --> 00:01:45.900
+Een actie is elke afzonderlijke stap die daarop volgt, zoals het verzenden van een e-mail of het bijwerken van een rij.
+
+00:01:46.060 --> 00:01:50.240
+Een scope is een kader dat een groep acties bij elkaar houdt, en je zult zo meteen zien waarom dat belangrijk is.
+
+00:01:50.420 --> 00:01:51.960
+Nog één ding is het vermelden waard.
+
+00:01:52.480 --> 00:01:54.660
+Foutafhandeling is niet hetzelfde als het oplossen van een fout.
+
+00:01:54.880 --> 00:02:01.220
+De workflow kan een hernoemd spreadsheet niet repareren of een lege kolom niet zelf vullen, en de verwachting dat dit wel kan, is waar beginners gefrustreerd raken.
+
+00:02:01.220 --> 00:02:07.720
+Wat de workflow wel kan, is het probleem signaleren, de juiste persoon informeren en voorkomen dat de situatie verergert terwijl het probleem zich voordoet.
+
+00:02:07.900 --> 00:02:09.420
+Wat gebeurt er als een stap mislukt?
+
+00:02:09.680 --> 00:02:12.460
+Standaard stopt een workflow op het moment dat een actie mislukt.
+
+00:02:12.580 --> 00:02:16.020
+Elke actie in de keten wordt alleen uitgevoerd als de voorgaande stap is geslaagd.
+
+00:02:16.140 --> 00:02:18.440
+Dus één mislukte stap beëindigt de uitvoering direct.
+
+00:02:18.680 --> 00:02:20.300
+Niets gaat verder en je krijgt geen melding.
+
+00:02:20.540 --> 00:02:22.760
+Laten we eens bekijken wat er op dat moment precies gebeurt.
+
+00:02:22.920 --> 00:02:29.540
+Een connector probeert een andere service te benaderen en het verzoek loopt vast, of er komt een lege waarde binnen, of de service wordt teruggestuurd omdat er te veel verzoeken tegelijk binnenkomen.
+
+00:02:29.540 --> 00:02:32.220
+Elk van deze situaties stelt als een fout en de uitvoering stopt.
+
+00:02:32.340 --> 00:02:34.240
+Neem bijvoorbeeld de workflow voor het wekelijkse rapport.
+
+00:02:34.500 --> 00:02:38.380
+Deze haalt nieuwe rijen uit een spreadsheet, maakt een samenvatting en e-mailt deze op maandagochtend naar het team.
+
+00:02:38.540 --> 00:02:42.920
+De stap die de rijen ophaalt, mislukt omdat iemand het werkblad heeft hernoemd, waardoor de e-mail nooit wordt verzonden.
+
+00:02:43.100 --> 00:02:46.620
+Het team gaat er vervolgens vanuit dat de cijfers kloppen, omdat niemand anders heeft aangegeven.
+
+00:02:46.820 --> 00:02:49.920
+Voordat je een foutmelding ziet, wordt er een extra stap uitgevoerd, de herhaalpoging.
+
+00:02:50.080 --> 00:02:52.760
+Power Automate probeert de mislukte actie automatisch opnieuw uit te voeren.
+
+00:02:52.980 --> 00:02:55.220
+Daarom duurt het soms even voordat een foutmelding verschijnt.
+
+00:02:55.220 --> 00:02:58.820
+We komen later terug op het exacte aantal pogingen, omdat dit aantal afhankelijk is van je abonnement.
+
+00:02:59.100 --> 00:03:02.540
+Herhaalpogingen zijn echter geen oplossing voor een onjuiste waarde, en dat is een veel voorkomende fout.
+
+00:03:02.700 --> 00:03:05.780
+Als een kolom leeg is, zal een nieuwe poging na 10 minuten deze niet vullen.
+
+00:03:06.220 --> 00:03:11.340
+Herhaalpogingen helpen alleen bij tijdelijke problemen, zoals een kortstondige netwerkstoring of een service die even bezet is.
+
+00:03:11.560 --> 00:03:15.340
+Bij een daadwerkelijke fout is de herhaalpoging dus slechts een uitstel van het slechte nieuws.
+
+00:03:15.520 --> 00:03:19.820
+In de uitvoeringsgeschiedenis wordt dit alles zichtbaar en het is de moeite waard om te weten hoe je die moet interpreteren.
+
+00:03:19.820 --> 00:03:25.640
+Elke uitvoering registreert elke actie en een rode markering naast een actie geeft precies aan waar de workflow is vastgelopen.
+
+00:03:26.300 --> 00:03:32.120
+Voor een beginner verandert die ene weergave mijn workflow in, deze stap is op dit moment om deze reden mislukt.
+
+00:03:32.800 --> 00:03:36.100
+Fouten kunnen verschillende vormen aannemen en het is handig om ze te herkennen.
+
+00:03:36.280 --> 00:03:39.060
+Een timeout betekent dat de service er te lang over deed om te reageren.
+
+00:03:39.200 --> 00:03:41.780
+Een ongeldige waarde betekent dat de gegevens zelf onjuist waren.
+
+00:03:41.960 --> 00:03:44.260
+Een throttle betekent dat je te veel te snel hebt opgevraagd.
+
+00:03:44.360 --> 00:03:46.960
+Een permissieprobleem betekent dat de verbinding de toegang is kwijtgeraakt.
+
+00:03:46.960 --> 00:03:51.340
+De workflow reageert op alle vier op dezelfde manier door te stoppen, maar de oplossing is in elk geval anders.
+
+00:03:51.520 --> 00:03:52.900
+De instelling uitvoeren na.
+
+00:03:53.080 --> 00:03:57.320
+Als de standaardinstelling is om te stoppen en niets te zeggen, kun je dit wijzigen met de instelling uitvoeren na.
+
+00:03:57.480 --> 00:04:04.260
+Elke actie heeft een klein menu achter de drie puntjes waarmee je kunt aangeven waaraan de stap moet voldoen voordat deze actie mag worden uitgevoerd.
+
+00:04:04.420 --> 00:04:06.480
+Je hebt vier mogelijke uitkomsten om op te reageren.
+
+00:04:06.620 --> 00:04:10.000
+De vorige stap is geslaagd, mislukt, overgeslagen of er is een timeout opgetreden.
+
+00:04:10.260 --> 00:04:12.420
+Succesvol is de standaardinstelling waarmee iedereen begint.
+
+00:04:12.420 --> 00:04:16.540
+Mislukt is de optie die je het meest zult gebruiken omdat je hiermee direct een bericht kunt verzenden zodra er iets misgaat.
+
+00:04:16.700 --> 00:04:18.420
+Neem een klein voorbeeld dat je je kunt voorstellen.
+
+00:04:18.640 --> 00:04:20.340
+Je flow werkt een rij in een dataverse tabel.
+
+00:04:20.440 --> 00:04:22.620
+Bij een direct daarna voeg je een actie toe om een e-mail te verzenden.
+
+00:04:22.800 --> 00:04:26.000
+Je opent uitvoeren na voor de e-mail en vinkt alleen het vakje mislukt aan.
+
+00:04:26.220 --> 00:04:30.300
+Nu wordt de e-mail alleen verzonden als de update mislukt en kan de melding iets simpels zijn als de update is mislukt.
+
+00:04:30.640 --> 00:04:31.720
+Controleer de flow uitvoering.
+
+00:04:32.260 --> 00:04:34.360
+Het is belangrijk om dit beeld te onthouden.
+
+00:04:34.360 --> 00:04:39.200
+In plaats van één rechte lijn van stappen teken je een tweede pad dat alleen wordt geopend als er iets misgaat.
+
+00:04:39.320 --> 00:04:42.360
+Het hoofdpad blijft zijn werk doen en het zijpad vangt de problemen op.
+
+00:04:42.640 --> 00:04:46.540
+Overgeslagen is de uitkomst die beginners het vaakst over het hoofd zien, dus het verdient een duidelijke uitleg.
+
+00:04:46.680 --> 00:04:51.380
+Een stap wordt overgeslagen wanneer de flow besluit deze niet uit te voeren, meestal omdat een voorwaarde erboven niet is voldaan.
+
+00:04:51.580 --> 00:04:55.400
+Dat is geen fout, maar het kan je toch verrassen als je ervan uitgaat dat de stap altijd wordt uitgevoerd.
+
+00:04:55.640 --> 00:04:58.660
+Uitvoeren na werkt één actie tegelijk en dat is de grootste zwakte ervan.
+
+00:04:58.660 --> 00:05:04.500
+In een flow met dertig acties is het handmatig aansluiten van een foutpad over al deze acties traag en makkelijk om fouten te maken.
+
+00:05:04.760 --> 00:05:07.560
+Dat is precies het probleem waarvoor scope blokken zijn ontwikkeld.
+
+00:05:07.720 --> 00:05:10.160
+De juiste instelling vinden is eenvoudiger dan het klinkt.
+
+00:05:10.280 --> 00:05:15.380
+Open de flow in de ontwerper, beweeg de muis over de actie die u wilt beveiligen, klik op de drie puntjes en kies uitvoeren na configureren.
+
+00:05:15.520 --> 00:05:17.860
+Er verschijnt een klein paneel met vier selectievakjes.
+
+00:05:18.060 --> 00:05:19.660
+Het vakje geslaagd is al aangevinkt.
+
+00:05:20.440 --> 00:05:23.560
+Van daaruit bepaalt u welke extra uitkomsten de actie moeten activeren.
+
+00:05:23.740 --> 00:05:25.160
+Scopes en het try-catch principe.
+
+00:05:25.160 --> 00:05:30.440
+Een scope groepeert acties en de stille kracht ervan is dat uitvoeren na in één keer voor het hele blok kan worden ingesteld.
+
+00:05:30.640 --> 00:05:33.460
+Dat betekent dat u twaalf stappen als één geheel kunt behandelen.
+
+00:05:33.640 --> 00:05:37.560
+Het bouwen van het try-catch patroon in Power Automate is in ongeveer drie stappen gedaan.
+
+00:05:37.800 --> 00:05:40.320
+Plaats uw eigenlijke werk in een scope en noem deze try.
+
+00:05:40.520 --> 00:05:42.660
+Voeg er een tweede scope ondertoe en noem deze catch.
+
+00:05:42.860 --> 00:05:47.340
+Stel vervolgens uitvoeren na in voor de catch-scope en vink het vakje mislukt aan, zodat de actie alleen wordt uitgevoerd als try-mislukt.
+
+00:05:47.500 --> 00:05:50.760
+Nu heeft de flow een vang met de try-scope, haalt de rijen op en bouwt het rapport op.
+
+00:05:50.760 --> 00:05:54.300
+Als er iets binnen de try-scope mislukt, wordt de catch-scope geactiveerd en neemt het over.
+
+00:05:54.520 --> 00:05:55.880
+Dit alles vereist geen code.
+
+00:05:56.120 --> 00:06:00.300
+De catch-scope is waar het nuttige werk plaatsvindt en twee functies dragen het grootste deel van de last.
+
+00:06:00.480 --> 00:06:06.460
+De resultaatfunctie vraagt een scope wat er binnen die scope is gebeurd en retourneert de uitvoeringsgeschiedenis van elke actie in dat blok.
+
+00:06:06.600 --> 00:06:12.740
+Een filteractie selecteert vervolgens alleen de fouten, zodat je de stapnaam en het foutbericht overhoudt in plaats van een berg aan informatie.
+
+00:06:12.740 --> 00:06:15.200
+De workflow-functie beantwoordt een andere vraag.
+
+00:06:15.440 --> 00:06:21.360
+Deze retourneert details over de huidige uitvoering, inclusief de uitvoeringsidee, en met die details kun je een link rechtstreeks naar de mislukte uitvoering maken,
+
+00:06:21.540 --> 00:06:25.920
+die link in je melding plaatsen, zodat de persoon die de melding leest met één klik naar de betreffende uitvoering kan springen.
+
+00:06:26.120 --> 00:06:30.000
+Microsoft voegt hier een waarschuwing aan toe die het waard is om te herhalen, omdat het gemakkelijk is om te overdrijven.
+
+00:06:30.200 --> 00:06:36.660
+Elke logactie die je toevoegt, maakt de workflow langer en trager, dus een workflow die voor elke kleine gebeurtenis een melding genereert, wordt een eigen probleem.
+
+00:06:36.820 --> 00:06:39.260
+Log alleen de fouten die ertoe doen en laat de rest met rust.
+
+00:06:39.260 --> 00:06:42.460
+Je kunt desgewenst een derde scope toevoegen, genaamd finally.
+
+00:06:42.680 --> 00:06:48.500
+Een finally scope bevat opruimstappen die moeten worden uitgevoerd, ongeacht hoe de try scope is geëindigd, zoals het sluiten van een record of het wissen van een tijdelijk bestand.
+
+00:06:48.640 --> 00:06:53.040
+Het is hetzelfde idee als de catch scope, maar dan gericht op opruimen in plaats van het rapporteren van het probleem.
+
+00:06:53.200 --> 00:06:56.760
+Het patroon is de moeite waard om één keer te bouwen en vervolgens te hergebruiken.
+
+00:06:57.000 --> 00:07:01.560
+Sla het try-catch paar op als schabloon, zodat elke nieuwe flow begint met een vangnet.
+
+00:07:02.140 --> 00:07:07.340
+Die kleine gewoonte betaalt zich uit wanneer een flow op vrijdagmiddag mislukt en je het hoort voordat je gebruikers het weten.
+
+00:07:07.340 --> 00:07:12.040
+Eén detail bepaalt of dit alles je daadwerkelijk helpt en het is het onderdeel dat beginners vaak overslaan.
+
+00:07:12.180 --> 00:07:17.960
+Het verschijnt pas nadat een fout is opgevangen, dus hou het in gedachte terwijl we de instellingen bespreken die herhaalpogingen en timeouts beheren.
+
+00:07:18.260 --> 00:07:20.000
+Beëindig herhaalpogingen en timeouts.
+
+00:07:20.220 --> 00:07:24.400
+Het opvangen van een fout is slechts de helft van het werk, want je moet nog steeds bepalen wat de flow vervolgens doet.
+
+00:07:24.620 --> 00:07:28.080
+Soms is het eerlijkste antwoord om de flow opzettelijk te stoppen en daarvoor is de actie beëindigen.
+
+00:07:28.260 --> 00:07:33.060
+Bedoeld, beëindigen, beëindig de flow en geef deze een status die je kiest, zoals mislukt, plus een bericht dat je schrijft.
+
+00:07:33.060 --> 00:07:40.480
+Stel je een flow voor die een klant factureert. Als de betalingstap mislukt, wil je niet dat de rest van de flow doorgaat en een ontvangstbewijs e-mailt voor geld dat nooit is overgemaakt.
+
+00:07:40.820 --> 00:07:44.800
+Beëindigen, stop de uitvoering netjes en laat een status achter die precies aangeeft wat er is gebeurd.
+
+00:07:45.180 --> 00:07:48.440
+Herhaalpogingen vormen de andere helft en u kunt deze voor elke actie afzonderlijk instellen.
+
+00:07:48.620 --> 00:07:54.340
+Een vast herhaalpogingsbeleid wacht dezelfde tijd tussen pogingen, terwijl een exponentieel beleid na elke poging langer wacht.
+
+00:07:54.340 --> 00:07:59.840
+Microsoft raadt een exponentieel beleid aan omdat dit voorkomt dat u een service die het al moeilijk heeft overbelast en deze de ruimte geeft om te herstellen.
+
+00:08:00.020 --> 00:08:02.980
+De standaardwaarden zijn handig om te weten en zijn afhankelijk van uw abonnement.
+
+00:08:03.180 --> 00:08:08.400
+Bij een standaard Microsoft 365 abonnement staat het standaardbeleid maximaal twee herhaalpogingen toe met steeds langere tussenposen.
+
+00:08:08.400 --> 00:08:10.960
+Bij de duurdere abonnementen loopt dit op tot wel twaalf.
+
+00:08:11.100 --> 00:08:17.000
+Als u uw eigen beleid instelt, zijn de limieten 90 pogingen, een minimale vertraging van 5 seconden en een maximale vertraging van 1 dag.
+
+00:08:17.160 --> 00:08:21.240
+Timeouts zijn het laatste onderdeel en verklaren veel van de momenten waarop mijn workflow vastloopt.
+
+00:08:21.240 --> 00:08:26.800
+Wanneer een stap een verzoek indient en wacht op een antwoord, geeft deze het na 120 seconden, 2 minuten, op.
+
+00:08:26.900 --> 00:08:31.120
+Verzoeken die op de achtergrond worden uitgevoerd, kunnen veel langer worden ingesteld, tot wel 30 dagen.
+
+00:08:31.360 --> 00:08:36.980
+Combineer het aantal herhaalpogingen met de timeout en je begrijpt waarom een vastgelopen workflow soms een tijdje blijft hangen voordat hij de handdoek in de ring gooit.
+
+00:08:37.140 --> 00:08:41.640
+Hij is niet bevroren, hij probeert het opnieuw en elke poging moet een timeout krijgen voordat de volgende begint.
+
+00:08:41.800 --> 00:08:47.260
+Je stelt het herhaalbeleid in de instellingen van de actie zelf in, zodat je bij de ene stap ruimhartig kunt zijn en bij de andere streng.
+
+00:08:47.260 --> 00:08:54.520
+Een stap die een drukke service aanroept, verdient wellicht een geduldig beleid, terwijl een stap die naar een belangrijk record schrijft, snel moet falen zodat een mens ernaar kan kijken.
+
+00:08:54.760 --> 00:08:57.560
+Let wel op herhaalpogingen, want ze kunnen een echt probleem verbergen.
+
+00:08:57.740 --> 00:09:03.520
+Als een stap pas na een herhaalpoging slaagt, is dat een teken dat de service erachter niet goed functioneert en dat de herhaalpoging dit maskeert.
+
+00:09:03.740 --> 00:09:08.520
+Let op dergelijke patronen, want ze manifesteren zich meestal als een trage workflow lang voordat ze als een mislukte workflow worden gezien.
+
+00:09:08.720 --> 00:09:10.460
+Fouten loggen voordat je gebruikers ze ontdekken.
+
+00:09:10.620 --> 00:09:13.480
+Alles wat we tot nu toe hebben besproken, zorgt ervoor dat een workflow een fout opmerkt.
+
+00:09:13.480 --> 00:09:17.020
+Loggen zorgt ervoor dat een gebruiker het opmerkt, en dat is het onderdeel dat het verschil maakt.
+
+00:09:17.160 --> 00:09:21.520
+De eenvoudigste configuratie schrijft de details naar een SharePoint-lijst en stelt vervolgens de eigenaar op de hoogte.
+
+00:09:21.660 --> 00:09:27.560
+Elke mislukte uitvoering voegt een rij toe, en die rij kan de naam van de flow, de mislukte stap, het foutbericht en een link naar de uitvoering bevatten.
+
+00:09:27.680 --> 00:09:30.640
+Als er iets misgaat, heb je een registratie in plaats van een raadsel.
+
+00:09:30.820 --> 00:09:32.240
+Je krijgt hier gratis wat hulp.
+
+00:09:32.360 --> 00:09:38.940
+Power Automate stuurt al e-mails naar flow-eigenaren bij veel voorkomende en kritieke fouten, zoals een verbroken verbinding of een flow die wordt afgeremd.
+
+00:09:38.940 --> 00:09:44.900
+Die e-mails zijn een vangnet, geen volledig plan, omdat ze je niet vertellen dat een stap stilletjes de verkeerde gegevens heeft geretourneerd.
+
+00:09:45.060 --> 00:09:48.260
+Als je veel flows uitvoert, is Application Insights een stap vooruit.
+
+00:09:48.400 --> 00:09:53.760
+Je kunt het koppelen aan je cloudflows en het waarschuwtje wanneer er iets misgaat, wat veel handiger is dan de uitvoeringsgeschiedenis één voor één te lezen.
+
+00:09:53.940 --> 00:09:58.260
+Het detail dat ik zei dat beginners overslaan, is juist het detail dat bepaalt of het opvangen van een fout je daadwerkelijk helpt.
+
+00:09:58.500 --> 00:10:02.300
+Beginners registreren vaak dat er een fout is opgetreden, maar laten het deel weg dat nuttig zou zijn.
+
+00:10:02.460 --> 00:10:05.780
+Een rij met de melding, flow mislukt, vertelt je niets waar je actie op kunt ondernemen.
+
+00:10:05.780 --> 00:10:11.140
+Een regel met de naam van de stap, een citaat van de fout en een link naar de uitvoering maakt van een zoektocht van twee uur een oplossing van vijf minuten.
+
+00:10:11.280 --> 00:10:13.480
+Een waarschuwing voordat je overal meldingen overstuurt.
+
+00:10:13.640 --> 00:10:18.660
+Als elke workflow een e-mail stuurt bij elke hapering, stoppen mensen met het lezen van de e-mails en raakt de belangrijkste melding ook verloren.
+
+00:10:18.960 --> 00:10:22.640
+Selecteer de fouten die daadwerkelijk menselijke tussenkomst vereisen en zwijgen over de rest.
+
+00:10:22.840 --> 00:10:26.760
+Een goede melding is kort, omdat het doel een snelle beslissing is en geen lang rapport.
+
+00:10:26.980 --> 00:10:33.400
+Teams is hiervoor een natuurlijke plek, omdat een bericht in een kanaal gemakkelijker te vinden is dan een e-mail die in een overvolle inbox belandt.
+
+00:10:33.400 --> 00:10:38.260
+Fouten die beginners maken. Zelfs met een goed plan lopen beginners tegen dezelfde valkuilen aan.
+
+00:10:38.460 --> 00:10:41.400
+Door deze van tevoren te kennen, voorkom je een vervelende middag.
+
+00:10:41.560 --> 00:10:44.400
+Een veelgemaakte fout is het onbedekt laten van het kritieke pad.
+
+00:10:44.600 --> 00:10:50.280
+Als de belangrijke stap geen vervolg heeft, wordt een echte fout nooit opgemerkt en stopt de workflow gewoon zoals voorheen.
+
+00:10:50.480 --> 00:10:53.460
+Een andere fout is het opsporen van de fout en er vervolgens niets mee doen.
+
+00:10:53.620 --> 00:10:58.220
+Een catchscope die een lege actie uitvoert of gewoon stilletje stopt, verbergt de fout in plaats van deze aan het licht te brengen.
+
+00:10:58.380 --> 00:11:00.740
+Wat erger is dan helemaal geen plan hebben omdat je denkt dat je gedekt bent.
+
+00:11:00.740 --> 00:11:09.540
+Diep nesten is een derde probleem. Microsoft beperkt de diepte van het nesten van acties tot acht niveaus en een flow die scopes in scopes stapelt, wordt moeilijk leesbaar en lastiger te debuggen.
+
+00:11:09.700 --> 00:11:14.920
+Een platte en duidelijke structuur is altijd beter dan een slimme. Vertrouwen op herhaalpogingen om alles op te lossen is een vierde probleem.
+
+00:11:15.080 --> 00:11:20.840
+Ze helpen alleen bij tijdelijke problemen, dus wanneer een verkeerde waarde na de vertraging opnieuw vaalt, krijgt de tool de schuld van een dataprobleem dat hij niet kan oplossen.
+
+00:11:21.020 --> 00:11:24.740
+Overal waarschuwingen voor genereren is een vijfde probleem en het leert mensen om waarschuwingen te negeren.
+
+00:11:24.740 --> 00:11:37.060
+Het zesde probleem is stiller maar kostbaar. Mislukte acties tellen nog steeds mee voor je aanvraaglimieten, dus een flow die in een lus faalt, verbruikt zijn limiet en een flow die blijft falen, wordt na veertien dagen van aanhoudende fouten uitgeschakeld.
+
+00:11:37.240 --> 00:11:45.100
+Dat laatste is de werkelijke kosten van stille fouten. Een anafgehandelde fout zorgt niet alleen voor een eenmalige run. Als je er niets aan doet, kan het je automatisering stilletjes uitschakelen.
+
+00:11:45.260 --> 00:11:48.580
+Een zevende valkuil is meer een kwestie van mindset en het is de gemakkelijkste om in te trappen.
+
+00:11:48.580 --> 00:11:54.500
+Beginners voegen vaak pas aan het einde foutafhandeling toe, nadat de workflow al is gebouwd en in gebruik is. Dat is de verkeerde aanpak.
+
+00:11:54.680 --> 00:12:00.040
+Het beste moment om een foutafhandeling toe te voegen is tijdens het bouwen van de stap, omdat je dan nog weet wat er mis kan gaan.
+
+00:12:00.260 --> 00:12:07.720
+Waar dit past binnen Microsoft 365 en Azure. Laten we even een stap verder kijken, want de positie van Power Automate verklaart veel over wat het wel en niet kan.
+
+00:12:07.720 --> 00:12:13.880
+Power Automate is geïntegreerd in Microsoft 365 en het Power Platform en is gebouwd op een Azure service genaamd Logic Apps.
+
+00:12:13.880 --> 00:12:24.160
+Dezelfde onderliggende principes, maar een andere doelgroep. Power Automate is gemaakt voor makers en gewone gebruikers die binnen Microsoft 365 werken, terwijl Logic Apps is gemaakt voor IT-professionals en ontwikkelaars die in Azure werken.
+
+00:12:24.380 --> 00:12:28.560
+Beide maken verbinding met honderden services, dus de keuze draait zelden om connectoren.
+
+00:12:29.260 --> 00:12:37.780
+Wat foutafhandeling betreft, biedt Logic Apps meer. Het biedt uitgebreidere controle over herhalingen, geavanceerdere afhandeling en monitoring op bedrijfsniveau via de eigen tools van Azure.
+
+00:12:38.020 --> 00:12:43.820
+Daarom verplaatsen teams hun meest kritieke back-end integraties daarheen. Voor beginners is er een praktisch aspect dat het vermelden waard is.
+
+00:12:44.000 --> 00:12:50.320
+Power Automate is inbegrepen bij veel Microsoft 365 licenties, wat een belangrijke reden is waarom het een logische keuze is om mee te beginnen.
+
+00:12:50.560 --> 00:12:55.940
+Logic Apps draait meestal op een apart Azure abonnement met eigen facturering, wat een andere verantwoordelijkheid met zich meebrengt.
+
+00:12:56.040 --> 00:12:58.400
+Een tweede verschil betreft wie het onderhoud verzorgt.
+
+00:12:58.620 --> 00:13:03.420
+Een Power Automate flow kan beheerd en bewerkt worden door de gebruiker, waardoor het werk binnen het team blijft.
+
+00:13:03.420 --> 00:13:09.380
+Een Logic App bevindt zich meestal bij een ontwikkel- of platformteam, wat extra processen met zich meebrengt en kleine wijzigingen kan vertragen.
+
+00:13:09.540 --> 00:13:15.080
+Hier is het advies voor jouw huidige situatie, blijf Power Automate gebruiken zolang je leert en zolang de flow je team ondersteunt.
+
+00:13:15.300 --> 00:13:21.680
+Wanneer een flow de ruggegraat van een bedrijfsproces wordt en er mensen verantwoordelijk voor zijn als de flow faalt, is dat een teken om naar Logic Apps te kijken.
+
+00:13:21.680 --> 00:13:32.820
+Een belangrijke kanttekening bij die vergelijking, de grens tussen de twee is geen vaste regel van Microsoft en de community-gids die deze grens aangeeft is open source, dus beschouw het als een nuttige inschatting in plaats van een harde grens.
+
+00:13:32.980 --> 00:13:36.720
+De gewoonte die het waard is om aan te leren, hier is de korte versie om mee te nemen.
+
+00:13:37.200 --> 00:13:41.540
+Foutafhandeling komt neer op een plan voor het moment dat een stap mislukt en je bouwt dat plan op uit een paar onderdelen.
+
+00:13:41.720 --> 00:13:44.120
+Run After vertelt de flow wat er vervolgens moet gebeuren.
+
+00:13:44.280 --> 00:13:45.800
+Een scope biedt een try-catch-blok.
+
+00:13:46.100 --> 00:13:47.920
+Terminate beëindigt een run opzettelijk.
+
+00:13:47.920 --> 00:13:52.920
+Het retry-beleid bepaalt hoe geduldig de flow is en logging zorgt ervoor dat iemand op de hoogte wordt gebracht.
+
+00:13:53.140 --> 00:13:55.280
+Het doel was nooit een flow die niet kan mislukken.
+
+00:13:55.460 --> 00:14:00.700
+Het doel is een flow die een foutmelding geeft, zodat je het zelf kunt oplossen in plaats van het te horen van iemand die erop wachtte.
+
+00:14:00.840 --> 00:14:02.760
+Voordat je weggaat, denk eens na over één vraag.
+
+00:14:02.980 --> 00:14:06.320
+Als je nu naar je flows kijkt, welke zou er dan mislukken zonder dat je het ooit te horen krijgt?
+
+00:14:06.480 --> 00:14:13.820
+Als dit het onderwerp minder intimiderend maakt, abonneer je dan op M365FM om de tools en de mindset die de toekomst van werk vormgeven onder de knie te krijgen.

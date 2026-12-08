@@ -1,0 +1,952 @@
+WEBVTT
+
+00:00:00.490 --> 00:00:05.630
+Bienvenidos al podcast M365FM, donde exploramos a las personas y tecnologías que dan forma al futuro del trabajo.
+
+00:00:06.670 --> 00:00:10.630
+Las reglas que nunca ves. Cada correo electrónico en su empresa está siendo verificado por reglas que nunca ha visto.
+
+00:00:10.910 --> 00:00:14.010
+Se llaman reglas de flujo de correo y se sitúan entre el botón de enviar y la bandeja de entrada.
+
+00:00:14.470 --> 00:00:20.450
+Pueden añadir una firma, poner un aviso en el correo externo, bloquear un mensaje concifrado o detenerlo antes de que llegue.
+
+00:00:20.890 --> 00:00:25.470
+Podría pensar que se trata solo de las reglas que crea en Outlook, pero esas solo se ejecutan una vez que el mensaje aterriza.
+
+00:00:25.470 --> 00:00:31.030
+Al final sabrá que es una regla de flujo de correo, cómo decide qué modificar y las limitaciones que también confunden a los administradores experimental.
+
+00:00:31.350 --> 00:00:37.250
+Bienvenidos al podcast M365FM, donde exploramos a las personas, ideas y tecnologías que dan forma al futuro del trabajo.
+
+00:00:38.270 --> 00:00:40.290
+¿Qué es realmente una regla de flujo de correo?
+
+00:00:40.950 --> 00:00:46.050
+Una regla de flujo de correo es una instrucción que vigila su correo mientras se mueve y realiza una acción en los mensajes que coinciden.
+
+00:00:47.430 --> 00:00:50.990
+Microsoft también las llama reglas de transporte, y ese nombre antiguo lo explica un poco mejor,
+
+00:00:50.990 --> 00:00:55.170
+porque actúa sobre el transporte, el viaje que hace un mensaje entre el remitente y el remitente y la bandeja de entrada.
+
+00:00:55.690 --> 00:00:59.770
+Describe la regla una vez, luego se ejecuta por sí misma para cada mensaje que pasa, ya sea saliente o entrante.
+
+00:01:00.210 --> 00:01:04.050
+La forma más rápida de notar la diferencia es compararla con las reglas que usted configura en su propio Outlook.
+
+00:01:04.470 --> 00:01:08.930
+Una regla de bandeja de entrada vive dentro de un buzón y se ejecuta después de que el mensaje ya ha llegado.
+
+00:01:09.470 --> 00:01:13.070
+Una regla de flujo de correo vive a nivel de toda la organización y se ejecuta antes de la entrega,
+
+00:01:13.150 --> 00:01:14.530
+mientras el mensaje aún está en tránsito.
+
+00:01:15.010 --> 00:01:19.470
+Ese tiempo es el punto clave, y es lo que hace que estas dos cosas parezcan similares, pero se comporten de manera muy distinta.
+
+00:01:19.830 --> 00:01:22.550
+Imagina el bala de advertencia que ha visto en correos electrónicos de fuera de su empresa.
+
+00:01:22.550 --> 00:01:27.750
+No puede crear eso con una regla de Outlook, porque para cuando Outlook ve el mensaje, ya está en el buzón.
+
+00:01:28.310 --> 00:01:32.350
+Una regla de flujo de correos se sitúa antes en el camino, por lo que puede interceptar el mensaje de entrar,
+
+00:01:32.550 --> 00:01:34.030
+añadir el banner y enviarlo a su destino.
+
+00:01:34.770 --> 00:01:37.450
+Nadie hace clic en nada y sucede para todos los buzones al mismo tiempo.
+
+00:01:37.930 --> 00:01:40.310
+Ahora piensa en la firma que aparece en todo lo que envía su equipo.
+
+00:01:41.070 --> 00:01:41.470
+Es la mi historia.
+
+00:01:41.470 --> 00:01:48.270
+La configura una vez, y simplemente aparece al final del correo saliente porque la regla está vigilando el viaje en lugar del buzón.
+
+00:01:49.050 --> 00:01:51.370
+Esa consistencia es la verdadera razón por la que existen estas reglas.
+
+00:01:51.850 --> 00:01:56.070
+Una empresa con dos mil personas no puede pedirle a todos que recuerden una regla de formato o una etiqueta de advertencia,
+
+00:01:56.130 --> 00:01:57.890
+y no puede confiar en que las personas lo hagan bien siempre.
+
+00:01:58.710 --> 00:02:03.630
+Una regla de flujo de correo recuerda lo configurado una vez y se aplica igual en un martes tranquilo que en un viernes ajetreado.
+
+00:02:04.110 --> 00:02:05.230
+Así que la versión sencilla es esta.
+
+00:02:05.230 --> 00:02:11.510
+Una regla de flujo de correo es una instrucción en segundo plano que se interpone en el camino de sus mensajes y cambia lo que ocurra a medida que pasan.
+
+00:02:11.990 --> 00:02:18.850
+Se ejecuta en Exchange Online el motor de correo dentro de Microsoft 365 y funciona tanto si usted envía, recibe o hace ambas cosas.
+
+00:02:19.430 --> 00:02:24.430
+Un ajuste en el sistema puede eliminar cada mensaje de su organización si se usa sin cuidado y es fácil de pasar por alto.
+
+00:02:25.070 --> 00:02:25.830
+Llegaremos a eso en un momento.
+
+00:02:26.370 --> 00:02:27.610
+Su plantea la siguiente pregunta obvia.
+
+00:02:27.710 --> 00:02:30.950
+¿Cómo decide una regla? ¿Qué mensajes tocar? ¿Y cuáles dejar tranquilos?
+
+00:02:31.730 --> 00:02:33.250
+Las tres preguntas que toda regla plantea.
+
+00:02:33.250 --> 00:02:36.590
+Cada regla de flujo de correo se construye a partir de tres sencillas indicaciones.
+
+00:02:37.030 --> 00:02:39.550
+La primera es aplicar esta regla sí, que es la condición.
+
+00:02:40.450 --> 00:02:42.650
+La segunda es excepto sí, que es la excepción.
+
+00:02:43.390 --> 00:02:45.690
+La tercera es hacer lo siguiente, que es la acción.
+
+00:02:46.250 --> 00:02:49.710
+Las condiciones y excepciones describen los mensajes y la acción es lo que usted quiere que suceda.
+
+00:02:50.230 --> 00:02:51.110
+Tomemos ejemplos en sí.
+
+00:02:51.350 --> 00:02:56.090
+Suponga que quiere una advertencia en las facturas que llegan fuera de la empresa, pero no quiere molestar a sus socios aprobados.
+
+00:02:56.750 --> 00:03:00.510
+La condición es que el remitente esté fuera de la organización y el asunto contenga la palabra factura.
+
+00:03:00.510 --> 00:03:03.670
+La excepción es que el destinatario esté en su lista de socios aprobado.
+
+00:03:04.110 --> 00:03:06.030
+La acción es añadir un banner de advertencia al mensaje.
+
+00:03:06.430 --> 00:03:10.410
+Exchange comproba la condición, comproba la excepción y, cuando todo coincide, añade el banner.
+
+00:03:11.190 --> 00:03:14.670
+Vale la pena conocer la lógica detrás de esas indicaciones porque es donde los principiantes se sorprenden.
+
+00:03:15.210 --> 00:03:19.170
+Cuando apila varias condiciones, una regla todas deben cumplirse para que la regla se active.
+
+00:03:19.770 --> 00:03:20.890
+Así que es una coincidencia de todo.
+
+00:03:21.290 --> 00:03:24.570
+Cuando una sola condición puede tener varios valores, cualquiera de ellos es suficiente.
+
+00:03:24.570 --> 00:03:27.870
+Y cuando añade varias excepciones, cualquiera de ellas cancela la acción.
+
+00:03:28.430 --> 00:03:29.630
+Las acciones funcionan de manera opuesta.
+
+00:03:30.130 --> 00:03:32.570
+Si una regla enumera más de una acción, todas se ejecutan.
+
+00:03:33.070 --> 00:03:36.610
+Por lo tanto, una sola regla puede añadir un descargo de responsabilidad y copiar a alguien discretamente,
+
+00:03:36.690 --> 00:03:38.370
+siempre que esas dos acciones no entren en conflicto.
+
+00:03:38.630 --> 00:03:39.710
+La parte que merece una advertencia.
+
+00:03:40.150 --> 00:03:45.370
+Si crea una regla sin condiciones y sin ninguna excepción, la acción se aplica a todos los mensajes de la organización.
+
+00:03:45.970 --> 00:03:47.810
+Eso está bien cuando se añade una firma a todo.
+
+00:03:47.810 --> 00:03:53.990
+Es un desastre cuando la acción es eliminar un mensaje porque acaba de decirle Exchange que borre todo su correo entrante y saliente y saliente.
+
+00:03:54.570 --> 00:03:59.650
+Microsoft lo dice claramente en su propia documentación y es la razón por la que cada regla debe comenzar con una condición clara.
+
+00:04:00.070 --> 00:04:05.310
+Así que una regla en flujo de correo es realmente solo tres preguntas seguidas que plantean que coincide, que dejamos fuera y que hacemos al respecto.
+
+00:04:05.810 --> 00:04:09.850
+El orden en que organizas estas reglas importa más de lo que crees y eso es exactamente lo que veremos ahora.
+
+00:04:10.730 --> 00:04:14.030
+Cuando se activa una regla y que sucede esto, las reglas no se activan al azar.
+
+00:04:14.030 --> 00:04:18.070
+Exchange las lee de arriba a abajo y la regla que está en la parte superior de la lista se ejecuta primero.
+
+00:04:18.510 --> 00:04:21.830
+Esa regla superior tiene una prioridad de cero y el número aumenta a medida que desciendes.
+
+00:04:22.730 --> 00:04:25.530
+De forma predeterminada, las reglas más antiguas se sitúan sobre la norma reciente.
+
+00:04:25.870 --> 00:04:28.970
+Así que una regla que escribiste hace dos años puede ejecutarse antes que la ganiste esta mañana.
+
+00:04:29.410 --> 00:04:32.250
+El segundo control que debes conocer se llama dejar de procesar más reglas.
+
+00:04:33.030 --> 00:04:37.610
+Cuando un mensaje coincide con una regla y esa configuración está activada, Exchange omite todas las reglas debajo de ella para ese mensaje.
+
+00:04:38.130 --> 00:04:41.030
+Es una interrupción poderosa que explica muchos comportamientos confusos.
+
+00:04:41.030 --> 00:04:47.890
+Si un mensaje coincide con cinco reglas diferentes, una anterior puede determinar todo el resultado y las cuatro debajo nunca tienen oportunidad de actuar.
+
+00:04:48.530 --> 00:04:50.310
+El orden también decide cómo se acumulan las piezas.
+
+00:04:51.030 --> 00:04:55.530
+Una regla podría rechazar un mensaje que parece una estafa y una regla posterior podría querer añadir un aviso legal a todo.
+
+00:04:56.170 --> 00:05:01.010
+Si la regla de rechazo se ejecuta primero y detiene el procesamiento, el aviso nunca se añade al mensaje, que suele ser lo que deseas.
+
+00:05:01.390 --> 00:05:02.370
+La lección es bastante sencilla.
+
+00:05:02.370 --> 00:05:07.010
+El orden de tus reglas es en sí mismo una decisión y merece el mismo cuidado que las condiciones dentro de ellas.
+
+00:05:07.490 --> 00:05:09.790
+Mueve una regla hacia arriba y cambias qué mensajes captura.
+
+00:05:10.170 --> 00:05:12.390
+Muévela hacia abajo y dejas que las reglas superiores hablen primero.
+
+00:05:12.790 --> 00:05:14.290
+Dos detalles prácticos sorprenden a las personas.
+
+00:05:14.690 --> 00:05:19.870
+El primero es el tiempo, porque después de crear o cambiar una regla puede tardar hasta media hora antes de que empiece a funcionar en correos reales.
+
+00:05:20.290 --> 00:05:22.610
+El mensaje que envíes para probarla de inmediato podría pasar directamente.
+
+00:05:23.150 --> 00:05:28.030
+El segundo es que las reglas nuevas comienzan desactivadas en el centro de administración para que puedas revisarlas antes de encenderlas.
+
+00:05:28.030 --> 00:05:32.550
+También puedes desactivar una regla sin eliminarla, lo cual es útil cuando estás solucionando problemas.
+
+00:05:33.170 --> 00:05:35.130
+Lo último aquí es un punto sobre el que vale la pena ser honesto.
+
+00:05:35.630 --> 00:05:37.170
+Las reglas de flujo de correo no mantienen una historia.
+
+00:05:37.490 --> 00:05:40.470
+No hay un botón de rebobinar y no puedes revertir una regla a como se veía ayer.
+
+00:05:41.010 --> 00:05:42.510
+Una vez que la cambia, la versión anterior desaparece.
+
+00:05:42.950 --> 00:05:45.270
+Así que el hábito seguro es guardar una copia antes de tocar nada.
+
+00:05:45.630 --> 00:05:46.790
+La mecánica es solo la mitad de historia.
+
+00:05:47.250 --> 00:05:49.610
+La otra mitad es para que usen realmente las personas esa regla.
+
+00:05:50.350 --> 00:05:51.690
+Las tareas que la gente realmente les arreglan.
+
+00:05:52.150 --> 00:05:54.170
+La función más común es el aviso legal o la firma.
+
+00:05:54.170 --> 00:05:57.590
+Una regla añade o antepone un bloque de texto a un mensaje.
+
+00:05:57.870 --> 00:06:01.110
+Y si el mensaje está cifrado y no puede editarse, usted decide qué hacer.
+
+00:06:01.970 --> 00:06:04.450
+Esa alternativa puede envolver el mensaje original en uno nuevo.
+
+00:06:04.610 --> 00:06:06.090
+Ignorar la regla o rechazar el mensaje.
+
+00:06:06.230 --> 00:06:08.370
+Saber que esa opción existe ahorra muchos dolores de cabeza.
+
+00:06:09.310 --> 00:06:12.390
+El banner de advertencia externo es el mismo truco aplicado al correo de fuera de su empresa.
+
+00:06:13.170 --> 00:06:18.490
+Usted antepone una línea al asunto o añade una nota al principio del cuerpo para que quien lo lea sepa que el mensaje viene de internet.
+
+00:06:18.990 --> 00:06:20.050
+El cifrado es otro punto importante.
+
+00:06:20.050 --> 00:06:25.890
+Puede ser que una regla aplique cifrado de mensajes o una plantilla de permisos al correo confidencial para que esté protegido antes de salir.
+
+00:06:26.630 --> 00:06:30.010
+Los equipos financieros dependen de esto y ocurre automáticamente para quienes lo necesitan.
+
+00:06:30.750 --> 00:06:32.030
+La aprobación de moderación.
+
+00:06:32.570 --> 00:06:37.110
+Son los siguientes donde una regla retiene un mensaje y lo envía a un moderador o al gerente del remitente antes de entregarlo.
+
+00:06:37.930 --> 00:06:41.410
+Esto convierte que cualquiera puede enviar correos a toda la empresa en alguien lo revisa primero.
+
+00:06:42.070 --> 00:06:43.830
+El bloqueo y el redireccionamiento completa en la lista.
+
+00:06:43.830 --> 00:06:50.050
+Aquí una regla puede rechazar un mensaje y devolver una explicación, eliminarlo sin avisar o redirigirlo a otra parte por completo.
+
+00:06:50.630 --> 00:06:56.670
+También puede añadir destinatarios incluyendo a alguien en el campo para cese o seco sin que el remitente tenga que escribir su nombre.
+
+00:06:57.230 --> 00:06:58.990
+Los escenarios suelen ser más pequeños de lo que parece.
+
+00:06:59.750 --> 00:07:04.450
+Un equipo de soporte podría dirigir cada mensaje que menciona un reembolso a un buzón compartido para que nada quede sin leer.
+
+00:07:05.110 --> 00:07:08.050
+Una escuela podría evitar que una lista de correo de una clase se filtre fuera de lista.
+
+00:07:08.050 --> 00:07:12.690
+La acción es casi siempre sencilla y su valor proviene de que ocurre siempre, sin recordatorios.
+
+00:07:13.470 --> 00:07:17.090
+Punte todo esto y empezará a ver por qué estas reglas gestionan gran parte del correo que maneja.
+
+00:07:17.410 --> 00:07:21.050
+El banner, la firma, el paso de aprobación, el bloqueo de un archivo adjunto sospechoso,
+
+00:07:21.310 --> 00:07:24.950
+todo puede rastrearse hasta una regla de flujo de correo que alguien configuró una vez y olvidó.
+
+00:07:25.490 --> 00:07:26.210
+Ese es el lado útil.
+
+00:07:26.590 --> 00:07:29.190
+Sus obstáculos vienen después, porque estas reglas tienen límites reales.
+
+00:07:30.070 --> 00:07:31.290
+Límites sobre los que nadie le advierte.
+
+00:07:31.790 --> 00:07:33.770
+Comience con los números, porque son más pequeños de lo que imagina.
+
+00:07:33.770 --> 00:07:37.830
+Una organización de Exchange Online puede albergar 300 reglas de flujo de correo,
+
+00:07:37.950 --> 00:07:39.850
+y ese es el límite para toda la empresa, no por persona.
+
+00:07:40.630 --> 00:07:42.490
+Una sola regla puede tener hasta 8 kilobytes,
+
+00:07:42.770 --> 00:07:46.530
+y todas sus reglas juntas comparten un presupuesto de 20 kilobytes para los patrones de texto que utilizan.
+
+00:07:47.010 --> 00:07:49.890
+En un entorno con mucha actividad, sus límites llegan antes de lo que cualquiera espera.
+
+00:07:50.390 --> 00:07:51.290
+Los destinatarios también tienen.
+
+00:07:51.690 --> 00:07:55.150
+Entre todas sus reglas, puede añadir como máximo 100 destinatarios a un mensaje,
+
+00:07:55.570 --> 00:07:58.050
+y una sola regla de redirección solo puede reenviar a 10.
+
+00:07:58.710 --> 00:08:02.230
+En Exchange Online, un mensaje puede ser redirigido una vez por las reglas de transporte,
+
+00:08:02.230 --> 00:08:06.370
+y, si eso crea un bucle, Exchange descarta el mensaje en lugar de procesarlo indefinidamente.
+
+00:08:06.910 --> 00:08:08.850
+El escaneo de archivos adjuntos es más limitado de lo que parece.
+
+00:08:09.190 --> 00:08:12.490
+Cuando una regla lee el contenido de un archivo adjunto, solo inspecciona una parte del texto.
+
+00:08:13.070 --> 00:08:17.130
+Por eso, una regla que busca una frase dentro de un documento puede pasarla por alto si está en lo profundo del archivo.
+
+00:08:17.410 --> 00:08:18.650
+El correo cifrado es una verdadera barra.
+
+00:08:19.190 --> 00:08:21.990
+Las reglas siempre pueden leer el exterior de un mensaje cifrado, el sobre,
+
+00:08:22.150 --> 00:08:26.090
+pero, para ver el interior o cambiar el contenido, necesita que el cifrado de transporte esté activado.
+
+00:08:26.750 --> 00:08:30.150
+Para los mensajes firmados con S-Bash MIM, la regla se limita al sobre y nada más.
+
+00:08:30.590 --> 00:08:32.230
+Algunos mensajes omiten las reglas por completo.
+
+00:08:32.690 --> 00:08:36.070
+Los informes de no entrega propios de Exchange, las notificaciones que van a un buzón de aprobación,
+
+00:08:36.430 --> 00:08:37.930
+los informes de diario nunca se procesan.
+
+00:08:38.790 --> 00:08:41.810
+Esto es deliberado y evita que las reglas interfieran con el propio correo del sistema.
+
+00:08:42.310 --> 00:08:44.570
+Luego está la trampa en la que caen quienes piensan en términos de grupos.
+
+00:08:44.970 --> 00:08:47.970
+Si aplica una condición de destinatario a un grupo de distribución, la regla no coincide.
+
+00:08:48.210 --> 00:08:51.690
+Exchange expande el grupo en sus miembros individuales antes de que se ejecuten las reglas,
+
+00:08:52.030 --> 00:08:53.610
+por lo que no queda un solo grupo que coincida.
+
+00:08:54.070 --> 00:08:57.150
+Para sobre el correo enviado a un grupo, debe usar una condición que examine el campo PARA.
+
+00:08:57.150 --> 00:08:59.690
+La pertenencia a grupos también tiene un retraso.
+
+00:08:59.890 --> 00:09:01.910
+Las reglas almacenan el caché, quién pertenece a qué,
+
+00:09:01.990 --> 00:09:04.370
+y ese caché se actualiza aproximadamente cada tres horas sin garantía.
+
+00:09:04.850 --> 00:09:08.150
+Los grupos dinámicos, dos creados a partir de una consulta, actualizan su membresía una vez al día.
+
+00:09:08.770 --> 00:09:11.710
+Así que agregar a alguien a un grupo puede hacer que la regla lo ignore por un tiempo,
+
+00:09:11.790 --> 00:09:13.050
+lo cual es normal y no es un error.
+
+00:09:13.570 --> 00:09:15.430
+Nada de esto es que las reglas de flujo de correo son de...
+
+00:09:15.430 --> 00:09:17.090
+Solo significa que debe respetarlas.
+
+00:09:17.170 --> 00:09:18.910
+Porque una sola regla con la acción incorrecta
+
+00:09:18.910 --> 00:09:23.410
+puede evitar que facturas, pedidos y pagos reales lleguen a la bandeja de entrada de alguien.
+
+00:09:24.190 --> 00:09:25.730
+Trata cada regla como un cambio en producción.
+
+00:09:26.170 --> 00:09:27.030
+Pruebe y le guarde una copia.
+
+00:09:27.390 --> 00:09:29.510
+Probar es la forma de encontrar esas barreras antes de que ellas le encuentren.
+
+00:09:30.310 --> 00:09:31.690
+Pruebe una regla antes de que acabe ese problema.
+
+00:09:32.370 --> 00:09:34.010
+Exchange le ofrece tres modos para una regla,
+
+00:09:34.390 --> 00:09:36.010
+y la diferencia radica en cuánto se le permite hacer.
+
+00:09:36.410 --> 00:09:38.770
+Aplicar significa que la regla esté activa y cada acción se ejecua.
+
+00:09:39.350 --> 00:09:42.030
+Probar sin sugerencias de directiva significa que la regla está observando,
+
+00:09:42.030 --> 00:09:44.790
+pero solo se ejecuta el informe de incidentes, por lo que la entrega no cambia.
+
+00:09:45.410 --> 00:09:47.730
+Probar con sugerencias de directiva es el punto intermedio
+
+00:09:47.730 --> 00:09:51.330
+donde una pequeña nota llamada sugerencia de directiva puede aparecer al remitente en Outlook,
+
+00:09:51.510 --> 00:09:52.990
+pero la acción de entrega aún se detiene.
+
+00:09:53.830 --> 00:09:55.630
+Ese modo intermedio es el que vale la pena utilizar.
+
+00:09:56.310 --> 00:09:59.870
+Una sugerencia directiva le indica a quien redacta el mensaje que una regla está interesada
+
+00:09:59.870 --> 00:10:02.450
+para que sepa que la regla existe antes de que comience a aplicarse.
+
+00:10:03.210 --> 00:10:05.070
+Puede ejecutar una regla en modo de prueba durante una semana,
+
+00:10:05.170 --> 00:10:07.570
+ver qué habría detectado y solo entonces cambiar la moda de aplicación.
+
+00:10:07.910 --> 00:10:09.430
+Sin embargo, el modo de prueba no es un pasareble,
+
+00:10:09.430 --> 00:10:12.790
+y dice lo que una regla habría hecho, no cómo se comportará en una bandeja de entrada activa.
+
+00:10:13.030 --> 00:10:15.730
+Así que, una vez que la aplique, vigile el informe durante unos días.
+
+00:10:16.490 --> 00:10:18.590
+Una regla que parecía correcta durante una semana tranquila
+
+00:10:18.590 --> 00:10:21.170
+puede comportarse de forma distinta cuando el volumen de mensajes aumenta.
+
+00:10:21.170 --> 00:10:24.170
+Después de que una regla entre en funcionamiento, tiene dos formas de ver lo que hizo.
+
+00:10:24.590 --> 00:10:26.730
+El seguimiento de mensajes sigue a un solo mensaje en su recorrido
+
+00:10:26.730 --> 00:10:29.130
+y muestra si una regla o una directiva de pérdida de datos lo afectó.
+
+00:10:29.530 --> 00:10:32.490
+El informe de reglas de transporte cuenta cuántas veces coincidió cada regla,
+
+00:10:32.590 --> 00:10:35.090
+lo que le ayuda a detectar una regla que se activa mucho más de lo esperado.
+
+00:10:35.730 --> 00:10:37.790
+La mayor parte de esos datos aparecen aproximadamente un día,
+
+00:10:37.910 --> 00:10:39.290
+aunque algunos pueden tardar más en reflejarse.
+
+00:10:39.750 --> 00:10:42.550
+Un hábito sencillo puede salvar su trabajo porque las reglas no guardan historia.
+
+00:10:42.550 --> 00:10:46.150
+Exporte una copia de toda su colección de reglas antes de realizar cambios.
+
+00:10:46.490 --> 00:10:49.770
+En el centro de administración también puede duplicar una sola regla y editar la copia,
+
+00:10:49.870 --> 00:10:52.630
+lo que le permite mantener intacto el comportamiento anterior mientras prueba el nuevo.
+
+00:10:53.290 --> 00:10:56.970
+Cuando algo sale mal, tiene algo a lo que volver en lugar de reconstruir desde cero.
+
+00:10:57.570 --> 00:10:58.490
+Esa es la forma segura de trabajar.
+
+00:10:58.830 --> 00:11:01.450
+El panorama general es donde encaja todo esto en Microsoft 365.
+
+00:11:01.450 --> 00:11:05.010
+Donde encaja esto en Microsoft 365 y Actual,
+
+00:11:05.090 --> 00:11:07.590
+las reglas de flujo de correo residen en Exchange Online,
+
+00:11:07.710 --> 00:11:10.150
+el servicio de correo electrónico dentro de Microsoft 365.
+
+00:11:10.770 --> 00:11:13.030
+Usted las administra desde el centro de administración de Exchange
+
+00:11:13.030 --> 00:11:14.890
+o desde PowerShell si prefiere escribir comandos.
+
+00:11:15.250 --> 00:11:17.730
+Necesita los permisos de flujo de correo adecuados para cambiar algo.
+
+00:11:18.270 --> 00:11:20.610
+La misma idea existe de forma local en Exchange Server,
+
+00:11:20.850 --> 00:11:23.710
+pero los límites son distintos, así que no traslade las cifras de la nube a un servidor.
+
+00:11:24.250 --> 00:11:25.050
+No funcionan solas.
+
+00:11:25.530 --> 00:11:28.470
+El filtrado contra correo no deseado y Defender para Office 365
+
+00:11:28.470 --> 00:11:30.290
+se ocupan de amenazas como el malware y el phishing.
+
+00:11:30.290 --> 00:11:33.670
+La prevención de pérdida de datos de Microsoft Purview vigila información y confianza.
+
+00:11:34.270 --> 00:11:36.770
+Los conectores deciden la ruta que sigue el correo al entrar y salir.
+
+00:11:37.210 --> 00:11:40.010
+Una regla de flujo de correo puede solaparse con cualquiera de ellas.
+
+00:11:40.210 --> 00:11:42.150
+Y cuando ocurre, las piezas se prueban juntas
+
+00:11:42.150 --> 00:11:44.490
+porque dos controles en el mismo mensaje pueden producir un resultado
+
+00:11:44.490 --> 00:11:45.590
+que ninguno daría por sí solo.
+
+00:11:45.670 --> 00:11:47.070
+Ayuda a saber que son herramientas independientes
+
+00:11:47.070 --> 00:11:48.650
+con propietarios distintos en la mayoría de su empresa.
+
+00:11:49.270 --> 00:11:51.590
+El administrador de correo electrónico posee las reglas de flujo,
+
+00:11:51.630 --> 00:11:53.630
+el equipo de seguridad posee las directivas de amenazas
+
+00:11:53.630 --> 00:11:55.850
+y el equipo de cumplimiento posee la prevención de pérdida de datos,
+
+00:11:55.910 --> 00:11:57.430
+que es exactamente la razón por la que deben hablar
+
+00:11:57.430 --> 00:11:59.290
+antes de que no hablar, antes de que no hablar, antes de funcionamiento.
+
+00:11:59.430 --> 00:12:00.970
+Aquí es donde Azure realmente aparece
+
+00:12:00.970 --> 00:12:02.450
+y es en los bordes en lugar del centro.
+
+00:12:03.010 --> 00:12:04.850
+La identidad proviene de Microsoft Enter ID,
+
+00:12:05.030 --> 00:12:06.850
+el servicio que la gente sigue llamando Azure ID,
+
+00:12:06.990 --> 00:12:08.890
+y así es como una regla sabe quién es el gerente de alguien
+
+00:12:08.890 --> 00:12:09.870
+o quién pertenece a un grupo.
+
+00:12:11.150 --> 00:12:12.950
+Las acciones se apoyan en Azure Rights Management
+
+00:12:12.950 --> 00:12:14.170
+y Azure Information Protection,
+
+00:12:14.290 --> 00:12:16.270
+que son los mecanismos detrás de la protección de mensajes.
+
+00:12:16.950 --> 00:12:17.970
+La forma necesita de plantearlo, sí.
+
+00:12:18.410 --> 00:12:19.810
+Esta es una función de correo electrónico
+
+00:12:19.810 --> 00:12:21.950
+dentro de Microsoft 365 en un proyecto de Azure.
+
+00:12:22.090 --> 00:12:24.770
+Azure está cerca porque la identidad y el cifrado viven allí,
+
+00:12:24.770 --> 00:12:26.910
+pero no necesitas entender la infraestructura de Azure
+
+00:12:26.910 --> 00:12:28.390
+para entender qué hace una regla.
+
+00:12:28.950 --> 00:12:29.730
+Con el mapa trazado,
+
+00:12:29.810 --> 00:12:30.930
+los errores que cometen los principiantes
+
+00:12:30.930 --> 00:12:31.830
+son más fáciles de identificar.
+
+00:12:32.810 --> 00:12:33.970
+Los errores que cometen los principiantes.
+
+00:12:34.410 --> 00:12:36.050
+Un error es confundir las reglas de transporte
+
+00:12:36.050 --> 00:12:37.090
+con las reglas de la bandeja dentro.
+
+00:12:37.450 --> 00:12:37.950
+Suenan parecido,
+
+00:12:38.030 --> 00:12:38.930
+realizan trabajos diferentes
+
+00:12:38.930 --> 00:12:40.090
+y residen en lugares distintos.
+
+00:12:40.610 --> 00:12:42.510
+Cuando un usuario dice que su correo está desapareciendo,
+
+00:12:42.790 --> 00:12:43.570
+tienes que revisar ambos,
+
+00:12:43.690 --> 00:12:45.230
+porque un informe de uno no te mostrará el otro.
+
+00:12:45.770 --> 00:12:47.570
+Otra trampa es escribir una regla demasiado amplia.
+
+00:12:47.990 --> 00:12:49.390
+De condición es la palabra factura,
+
+00:12:49.510 --> 00:12:50.830
+detectarás las facturas que querías,
+
+00:12:50.990 --> 00:12:51.850
+pero también los boletines,
+
+00:12:51.850 --> 00:12:52.770
+los tickets de soporte
+
+00:12:52.770 --> 00:12:54.850
+y el pedido de almuerzo de alguien que mencionó la palabra.
+
+00:12:55.670 --> 00:12:58.090
+Las coincidencias amplias parecen inofensivas en las pruebas
+
+00:12:58.090 --> 00:12:59.030
+y causan ruido en producción.
+
+00:12:59.370 --> 00:13:00.230
+También confunde a las personas.
+
+00:13:00.690 --> 00:13:02.230
+Una regla amplia acerca de la parte superior
+
+00:13:02.230 --> 00:13:02.910
+puede prevalecer
+
+00:13:02.910 --> 00:13:04.750
+y la regla cuidadosa que escribiste debajo no que se ejecuta.
+
+00:13:04.930 --> 00:13:06.090
+Antes de cambiar una prioridad,
+
+00:13:06.310 --> 00:13:08.210
+mira las reglas que se encuentran directamente encima
+
+00:13:08.210 --> 00:13:09.170
+y debajo de la que está moviendo.
+
+00:13:09.590 --> 00:13:10.770
+Dejar acciones de prueba olvidadas
+
+00:13:10.770 --> 00:13:11.910
+es otra fácil de pasar por alto.
+
+00:13:12.390 --> 00:13:13.370
+Un informe de incidentes
+
+00:13:13.370 --> 00:13:14.250
+o un destinatario adicional
+
+00:13:14.250 --> 00:13:15.570
+que tenía sentido durante las pruebas
+
+00:13:15.570 --> 00:13:17.250
+se convierte en un flujo de correos internos
+
+00:13:17.250 --> 00:13:18.490
+una vez que la regla entra en vigor.
+
+00:13:18.490 --> 00:13:20.770
+Sí que vuelve a verificar las acciones ante aplicar.
+
+00:13:21.770 --> 00:13:23.410
+Olvidar las excepciones es el último error
+
+00:13:23.410 --> 00:13:25.370
+y es el que más afecta con socios aprobados
+
+00:13:25.370 --> 00:13:26.550
+y remitentes automatizados
+
+00:13:26.550 --> 00:13:28.150
+como escáneres y sistemas de facturación.
+
+00:13:28.970 --> 00:13:29.630
+Una excepción antigua
+
+00:13:29.630 --> 00:13:30.950
+para un proveedor que se fue hace dos años
+
+00:13:30.950 --> 00:13:32.070
+puede convertirse en un problema de entrega
+
+00:13:32.070 --> 00:13:32.530
+que nadie nota.
+
+00:13:32.970 --> 00:13:34.150
+Ninguno de estos errores es extraño.
+
+00:13:34.570 --> 00:13:35.330
+Son las formas comunes
+
+00:13:35.330 --> 00:13:36.310
+en que una buena idea sale mal
+
+00:13:36.310 --> 00:13:37.290
+y cada uno hace solución
+
+00:13:37.290 --> 00:13:38.830
+escribiendo la regla en lenguaje sencillo
+
+00:13:38.830 --> 00:13:40.470
+antes de crearla, antes de crearla.
+
+00:13:40.810 --> 00:13:41.370
+Una buena regla
+
+00:13:41.370 --> 00:13:42.150
+se lee como una oración
+
+00:13:42.150 --> 00:13:43.130
+que podría decir en voz alta,
+
+00:13:43.230 --> 00:13:43.610
+algo como
+
+00:13:43.610 --> 00:13:44.910
+cuando alguien fuera de la empresa
+
+00:13:44.910 --> 00:13:45.610
+envía una factura
+
+00:13:45.610 --> 00:13:46.490
+agrega una advertencia
+
+00:13:46.490 --> 00:13:47.410
+a menos que el destinatario
+
+00:13:47.410 --> 00:13:48.810
+esté en la lista de socios aprobados.
+
+00:13:49.870 --> 00:13:51.250
+Si no puedes decir la regla con esa claridad
+
+00:13:51.250 --> 00:13:51.970
+es probable que la regla
+
+00:13:51.970 --> 00:13:53.090
+tampoco se aclara todavía.
+
+00:13:54.070 --> 00:13:54.890
+Qué recordar.
+
+00:13:55.610 --> 00:13:56.450
+Así que aquí es donde llegamos.
+
+00:13:56.990 --> 00:13:58.010
+Esta instrucción silenciosa
+
+00:13:58.010 --> 00:13:59.230
+se sitúa en la ruta de tu correo.
+
+00:13:59.350 --> 00:14:00.650
+Decide lo que cada mensaje necesita
+
+00:14:00.650 --> 00:14:01.750
+y actúa antes de la entrega
+
+00:14:01.750 --> 00:14:03.230
+construida a partir de tres preguntas
+
+00:14:03.230 --> 00:14:04.050
+sobre qué detectar,
+
+00:14:04.150 --> 00:14:04.830
+qué omitir y qué hacer.
+
+00:14:05.410 --> 00:14:06.410
+Una pregunta antes de irte.
+
+00:14:06.890 --> 00:14:07.870
+Si pudieras establecer
+
+00:14:07.870 --> 00:14:08.850
+una sola regla mañana
+
+00:14:08.850 --> 00:14:10.430
+sería el aviso en correos externos,
+
+00:14:10.550 --> 00:14:12.230
+el cifrado para archivos confidenciales
+
+00:14:12.230 --> 00:14:13.950
+o la regla que detiene un mensaje
+
+00:14:13.950 --> 00:14:15.190
+antes de que llegue.
+
+00:14:16.250 --> 00:14:17.110
+Tu respuesta dice mucho
+
+00:14:17.110 --> 00:14:18.130
+sobre lo que más te preocupa.
+
+00:14:18.630 --> 00:14:19.430
+Si esto hizo que el tema
+
+00:14:19.430 --> 00:14:20.550
+parezca menos intimidante,
+
+00:14:20.690 --> 00:14:22.250
+suscríbete a MD365FM
+
+00:14:22.250 --> 00:14:23.310
+para dominar las herramientas
+
+00:14:23.310 --> 00:14:23.990
+y la mentalidad
+
+00:14:23.990 --> 00:14:25.210
+que dan forma al futuro del trabajo.

@@ -1,0 +1,652 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.900
+Een extern bedrijf kan uw Azure configuratie beheren zonder ooit uw wachtwoord te hoeven bewaren.
+
+00:00:04.040 --> 00:00:07.940
+Dat is wat Azure Lighthouse doet en het is Microsoft's oplossing voor een wekelijks terugkerend probleem.
+
+00:00:08.080 --> 00:00:12.620
+Een bedrijf dat cloudoplossingen beheert voor andere bedrijven had voorheen een aparte login nodig voor elk klantaccount.
+
+00:00:12.860 --> 00:00:17.520
+Lighthouse vervangt dat door één ondertekende toegangspoort die slechts in één richting opent en onder controle van de klant blijft.
+
+00:00:17.700 --> 00:00:23.740
+Welkom bij de M365 FM podcast waarin we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:23.920 --> 00:00:28.960
+Aan het einde van de podcast kunt u het uitleggen, de achterliggende principes en de ene beperking die beginners vaak over het hoofd zien.
+
+00:00:28.960 --> 00:00:30.220
+Het probleem van de tweehuizen
+
+00:00:30.220 --> 00:00:33.780
+Wanneer een bedrijf zich aanmeldt voor de cloud van Microsoft, krijgt het geen gedeelde lobby.
+
+00:00:34.000 --> 00:00:37.200
+Het krijgt zijn eigen privé wereld en Microsoft noemt die wereld een tenant.
+
+00:00:37.460 --> 00:00:41.080
+Zie een tenant als een huis met eigen sloten, eigen kamers en een eigen gastenlijst.
+
+00:00:41.260 --> 00:00:48.720
+Alles wat een bedrijf in Azure of Microsoft 365 draait, bevindt zich binnen die muren en het hele idee achter dat ontwerp is dat geen enkel ander bedrijf zomaar binnen kan komen.
+
+00:00:48.920 --> 00:00:54.080
+Die scheiding is goed voor de beveiliging, maar verschrikkelijk voor iedereen die namens andere cloud services beheert.
+
+00:00:54.080 --> 00:00:59.980
+Stel je de oude situatie voor. Stel, je runt een IT-bedrijf en je beheert de Azure-omgeving voor 40 kleine bedrijven.
+
+00:01:00.120 --> 00:01:03.540
+Om toegang te krijgen tot hun resources, kon je niet zomaar je eigen account gebruiken.
+
+00:01:03.720 --> 00:01:07.580
+Je moest inloggen met een account dat zich daadwerkelijk binnen de tenant van elke klant bevond.
+
+00:01:07.820 --> 00:01:12.420
+Dat betekende dat een beheerder bij elk van die 40 bedrijven een account voor je moest aanmaken,
+
+00:01:12.720 --> 00:01:16.460
+de juiste machtigingen moest toekennen en er later aan moest denken om het weer te verwijderen.
+
+00:01:16.460 --> 00:01:24.220
+Vermenigvuldig dat met elke persoon in je team die toegang nodig heeft en vervolgens met elke klant en je krijgt een spreadsheet die niemand meer overzichtelijk kan houden.
+
+00:01:24.420 --> 00:01:30.200
+De echte spanning hier was dat hoe veiliger Microsoft die muren maakte, hoe moeilijker het werd om legitiem werk daarbuiten te verrichten.
+
+00:01:30.480 --> 00:01:31.800
+Dit was geen klein ongemak.
+
+00:01:32.020 --> 00:01:38.300
+Voor een managed service provider, het externe bedrijf dat een onderneming inhuurt om haar cloud te beheren, was dit de grootste belemmering voor groei.
+
+00:01:38.300 --> 00:01:44.680
+Je kon niet zomaar even een nieuwe klant binnenhalen, want je moest eerst de beheerder opsporen en wachten tot de accounts handmatig waren aangemaakt.
+
+00:01:44.680 --> 00:01:47.700
+Grote bedrijven liepen intern tegen hetzelfde probleem aan.
+
+00:01:47.960 --> 00:01:52.260
+Wanneer een bedrijf een ander bedrijf overneemt, krijgt het vaak twee of drie aparte tenants in plaats van één.
+
+00:01:52.420 --> 00:01:56.720
+Plotseling zit het eigen IT-team vast in hetzelfde onhandige schouwspel binnen de eigen organisatie.
+
+00:01:56.920 --> 00:01:59.560
+Nu we het toch over definities hebben, zullen er nog twee woorden terugkomen.
+
+00:01:59.780 --> 00:02:01.960
+Laten we die dus even in eenvoudige bewoordingen uitleggen.
+
+00:02:01.960 --> 00:02:07.620
+Een abonnement is de facture rings en beheercontainer die een bedrijf gebruikt om zijn Azure resources te organiseren en te betalen.
+
+00:02:07.800 --> 00:02:12.400
+Een resourcegroep is gewoon een map binnen die container die gerelateerde resources bij elkaar houdt.
+
+00:02:12.400 --> 00:02:17.840
+Onthoud deze twee woorden goed, want ze worden later de sleutels die de klant gebruikt om te bepalen wat er precies gedeeld wordt.
+
+00:02:18.020 --> 00:02:19.500
+Het probleem had dus twee kanten.
+
+00:02:19.760 --> 00:02:24.660
+De ene kant was toegang die te moeilijk te verkrijgen was, en de andere kant was toegang die niemand zomaar kon verwijderen.
+
+00:02:24.660 --> 00:02:32.740
+Elke tijdelijke login die u voor een klant aanmaakte, werd weer een item om bij te houden en bleef onopgemerkt in het systeem van iemand anders staan, lang nadat het project was afgerond.
+
+00:02:32.920 --> 00:02:35.600
+Dat is precies het probleem dat Azure Lighthouse moest oplossen.
+
+00:02:35.860 --> 00:02:45.780
+Wat Azure Lighthouse in feite is, met Azure Lighthouse kan een organisatie de Azure resources van een andere organisatie beheren vanuit haar eigen omgeving, zonder dat daarvoor een account in de directory van de andere organisatie nodig is.
+
+00:02:45.960 --> 00:02:47.320
+Dat is de eenvoudige uitleg.
+
+00:02:47.600 --> 00:02:52.300
+Microsoft beschrijft het zelf als het beheren van meerdere tenants tegelijk met meer automatisering en een sterkere governance.
+
+00:02:52.300 --> 00:02:56.400
+Maar die zin kunt u nu even terzijde schuiven. Wat u echt nodig hebt, is het plaatje.
+
+00:02:56.540 --> 00:03:00.600
+Hou de tweehuizen voor ogen. Lighthouse voegt ze niet samen en breekt geen muur af.
+
+00:03:00.740 --> 00:03:04.760
+Het bouwt één deur, en die deur is wat mensen bedoelen met gedelegeerd resourcebeheer.
+
+00:03:04.940 --> 00:03:10.520
+Een gedelegeerde resource is simpelweg een klantresource die de klant heeft overgedragen aan iemand anders om te beheren.
+
+00:03:10.700 --> 00:03:14.080
+Het slimme gedeelte is wat Microsoft een logische projectie noemt.
+
+00:03:14.080 --> 00:03:23.160
+De abonnementen en resourcegroepen van de klant verschijnen in de weergave van de provider alsof ze van de provider zijn, ook al verlaten de resources het huis van de klant nooit.
+
+00:03:23.440 --> 00:03:28.120
+Niets wordt gekopieerd en niets wordt verplaatst. Je kijkt door een deuroepening, niet naar een duplicaat.
+
+00:03:28.340 --> 00:03:31.260
+Stel, een provider beheert de virtuele machines van een klant.
+
+00:03:31.460 --> 00:03:40.320
+Met Lighthouse verschijnen die machines in de portal van de provider, direct naast hun eigen machines, en kan het team van de providers een patchen, backups maken en hun status controleren zonder ooit de deur uit te hoeven.
+
+00:03:40.320 --> 00:03:47.040
+De klant blijft ondertussen eigenaar van elk van die machines, betaalt nog steeds de rekening en bepaalt nog steeds wie er toegang heeft.
+
+00:03:47.240 --> 00:03:50.460
+De richting is in dit geval cruciaal, dus hou die goed in de gaten.
+
+00:03:50.680 --> 00:03:55.260
+De toegang gaat altijd maar één kant op, van de beherende organisatie naar de beheerde organisatie.
+
+00:03:55.460 --> 00:04:01.260
+De klant krijgt nooit toegang tot de omgeving van de provider en de provider kan die toegang niet stiekem doorgeven aan iemand anders.
+
+00:04:01.500 --> 00:04:03.520
+Twee andere feiten maken dit nog prettiger.
+
+00:04:03.700 --> 00:04:09.440
+Er zijn geen extra kosten verbonden aan het gebruik van Azure Lighthouse voor het beheren van Azure resources, en elke Azure klant of partner kan het gebruiken.
+
+00:04:09.440 --> 00:04:16.320
+Het is ook niet gebonden aan één regio, wat betekent dat een provider in één deel van de wereld resources kan beheren die verspreid zijn over vele andere regio's.
+
+00:04:16.500 --> 00:04:20.780
+Wat dit anders maakt dan simpelweg je wachtwoord aan iemand geven, is dat de deur is vastgelegd.
+
+00:04:20.880 --> 00:04:26.360
+Er is een naam, een rijkwijte en een rol aan verbonden, en al deze drie zaken bevinden zich in jouw account in plaats van in dat van de ander.
+
+00:04:26.540 --> 00:04:28.560
+Je vertrouwt er niet op dat iemand zich correct gedraagt.
+
+00:04:28.720 --> 00:04:31.460
+Je vertrouwt op een document dat je kunt lezen en later kunt intrekken.
+
+00:04:31.640 --> 00:04:36.960
+Het concept komt dus neer op één ondertekende deur tussen twee gescheiden werelden, gebouwd voor beheer en gericht in één richting.
+
+00:04:36.960 --> 00:04:40.480
+Er is één eerlijke beperking waar bijna iedereen tegenaan loopt, en daar komen we zo op terug.
+
+00:04:40.640 --> 00:04:44.880
+Maar eerst moet je zien hoe de deur daadwerkelijk is opgebouwd, de handdruk, hoe de deur tot stand komt.
+
+00:04:45.060 --> 00:04:50.040
+De deur is geen magie, en dat is goed nieuws, want hij is opgebouwd uit precies twee kleine onderdelen die je kunt benoemen.
+
+00:04:50.220 --> 00:04:52.700
+Het eerste onderdeel heet een registratiedefinitie.
+
+00:04:52.880 --> 00:04:56.720
+Het is een record dat zich in het account van de klant bevindt en dat twee vragen beantwoordt,
+
+00:04:56.820 --> 00:05:01.960
+welke organisatie wordt vertrouwd om deze resources te beheren, en wat mag die organisatie precies doen.
+
+00:05:01.960 --> 00:05:05.660
+Het tweede onderdeel heeft een vergelijkbare naam, de registratietoewijzing.
+
+00:05:05.840 --> 00:05:09.680
+Als de definitie het contract is, is de toewijzing het adres waarop het van toepassing is.
+
+00:05:09.860 --> 00:05:15.560
+Het koppelt dat contract aan één specifieke locatie, wat een volledig abonnement of een enkele resourcegroep daarbinnen kan zijn.
+
+00:05:15.820 --> 00:05:19.400
+Binnen de definitie bevindt zich hetgeen dat er echt toe doet, een autorisatie.
+
+00:05:19.580 --> 00:05:24.960
+Een autorisatie is één persoon, of vaker één team, of een serviceaccount dat wordt gebruikt voor automatisering,
+
+00:05:25.180 --> 00:05:27.460
+gekoppeld aan één ingebouwde rol die de limiet bepaalt.
+
+00:05:27.620 --> 00:05:31.500
+Een lezer mag alleen lezen, maar niet aanraken, terwijl een bijdrager wijzigingen mag aanbrengen.
+
+00:05:31.500 --> 00:05:35.140
+De rol is de leidraad en de klant bepaalt hoe lang die leidraad geldt.
+
+00:05:35.160 --> 00:05:38.280
+In de praktijk geeft een provider zelden één enkele naam vrij.
+
+00:05:38.540 --> 00:05:40.480
+Ze bouwen een kleine structuur van teams.
+
+00:05:40.700 --> 00:05:45.100
+Een supportgroep krijgt alleen leestoegang, een migratiegroep krijgt toestemming om wijzigingen aan te brengen
+
+00:05:45.100 --> 00:05:47.920
+en een automatiseringsaccount krijgt precies wat een script nodig heeft.
+
+00:05:48.120 --> 00:05:52.200
+Elk team telt als een eigen autorisatie, wat betekent dat de klantenlijst kan lezen
+
+00:05:52.200 --> 00:05:55.580
+en regel voor regel kan zien wie er toegang heeft en hoeveel ze mogen beheren.
+
+00:05:55.740 --> 00:05:58.940
+Wat mensen vaak verrast, is wat er bij elk afzonderlijk verzoek gebeurt.
+
+00:05:58.940 --> 00:06:02.340
+Microsoft vertrouwt er niet op dat de klant eraan denkt om iets aan te vinken.
+
+00:06:02.500 --> 00:06:06.080
+Telkens wanneer een gebruiker van een provider probeert op te treden als uw resource manager,
+
+00:06:06.360 --> 00:06:11.820
+stopt de laag die elke aanvraag in Azure goedkeurt of afwijst en controleert of beide onderdelen aanwezig zijn in het account van de klant.
+
+00:06:12.000 --> 00:06:15.860
+Als de definitie en de toewijzing niet beide aanwezig zijn, mislukt de aanvraag.
+
+00:06:16.020 --> 00:06:19.840
+Dit betekent dat toegang geen eenmalige handdruk is waarvan u hoopt dat die correct is uitgevoerd.
+
+00:06:20.020 --> 00:06:23.500
+Het wordt bij elke actie opnieuw gecontroleerd, zolang de toegang bestaat.
+
+00:06:23.500 --> 00:06:26.520
+Er is ook een documentatie en die bevindt zich aan de klantzijde.
+
+00:06:26.660 --> 00:06:30.760
+Elke actie die de provider uitvoert, wordt vastgelegd in het activiteitenlogboek van de klant,
+
+00:06:30.820 --> 00:06:33.500
+zodat de klant dit kan openen en kan zien wat er is gewijzigd en door wie.
+
+00:06:33.660 --> 00:06:35.740
+De klant is hierin nooit een passieve toeschouwer.
+
+00:06:35.940 --> 00:06:39.480
+Hun eigen beheerder, de persoon met het hoogste machtigingsniveau voor dat abonnement,
+
+00:06:39.700 --> 00:06:42.840
+moet de implementatie uitvoeren die de definitie en de toewijzing aanmaakt.
+
+00:06:43.000 --> 00:06:45.300
+Als die persoon niet handelt, bestaat de toegang niet.
+
+00:06:45.500 --> 00:06:47.940
+Dit kleine detail bespaart mensen later veel verwarring.
+
+00:06:47.940 --> 00:06:54.080
+Wanneer de onboarding wordt uitgevoerd, activeert Microsoft een stukje achterliggende mechaniek genaamd de Managed Services Resource Provider.
+
+00:06:54.240 --> 00:06:57.580
+Het kan tot 15 minuten duren voordat de wijziging in de portal zichtbaar is.
+
+00:06:57.780 --> 00:07:02.180
+Als u de wijziging implementeert en in eerste instantie niets ziet, bent u waarschijnlijk gewoon te vroeg en niet fout.
+
+00:07:02.380 --> 00:07:03.940
+Nog een optie verdient uw aandacht.
+
+00:07:04.200 --> 00:07:07.360
+Wanneer een klant delegeert, hoeft hij niet het hele account over te dragen.
+
+00:07:07.540 --> 00:07:12.460
+Hij kan een enkele resourcegroep aanwijzen, net zoals u iemand een sleutel van één kamer geeft in plaats van de voordeur.
+
+00:07:12.660 --> 00:07:14.420
+De handdruk heeft dus een duidelijke structuur.
+
+00:07:14.420 --> 00:07:22.040
+De provider stelt de voorwaarden voor, de definitie legt ze vast, de toewijzing richt ze op één specifieke locatie en Azure controleert de documentatie bij elke stap.
+
+00:07:22.320 --> 00:07:23.800
+Wie gebruikt het en wie keurt het goed?
+
+00:07:24.060 --> 00:07:28.700
+Drie soorten organisaties maken hier gebruik van en u bent er waarschijnlijk al eens een tegengekomen zonder het te weten.
+
+00:07:28.920 --> 00:07:33.660
+De eerste is de Managed Service Provider, het externe bedrijf dat de cloud beheert voor tal van andere bedrijven.
+
+00:07:33.840 --> 00:07:37.260
+Voor hen transformeert Lighthouse 40 afzonderlijke log-ins in één scherm.
+
+00:07:37.440 --> 00:07:40.900
+De tweede is de grote onderneming die met meerdere accounts is geëindigd.
+
+00:07:40.900 --> 00:07:49.160
+Na een fusie of overname houdt een bedrijf vaak bewust aparte tenants aan, bijvoorbeeld vanwege wettelijke regels of omdat de twee bedrijven daadwerkelijk onafhankelijk van elkaar opereren.
+
+00:07:49.380 --> 00:07:52.420
+Met Lighthouse kan een van die werelden fungeren als beheerder voor de anderen.
+
+00:07:52.660 --> 00:07:58.480
+Dezelfde beleidsregels, dezelfde backups en hetzelfde beveiligingsproces kunnen dan overal worden toegepast zonder een moeizame samenvoeging.
+
+00:07:58.620 --> 00:08:02.240
+De derde partij is de softwareleverancier die een service aan meerdere klanten tegelijk levert.
+
+00:08:02.240 --> 00:08:08.320
+Als u ooit een cloud-product hebt gebruikt dat is gekoppeld aan uw eigen Azure-account, is de kans groot dat Lighthouse onderdeel uitmaakt van de manier waarop het u bereikt.
+
+00:08:08.520 --> 00:08:12.140
+Stel u een provider voor met drie klanten om te begrijpen waarom flexibiliteit belangrijk is.
+
+00:08:12.340 --> 00:08:20.900
+De ene klant wil volledig beheer van één applicatie, de andere wil alleen monitoring en de derde is een gereguleerd bedrijf dat niets meer dan leesrechten voor één resourcegroep toestaat.
+
+00:08:21.680 --> 00:08:27.640
+Met Lighthouse bestaan alle drie de relaties naast elkaar in het portal van de provider, elk met een eigen bereik en rol.
+
+00:08:27.640 --> 00:08:33.900
+De manier waarop een relatie tot stand komt, is het waard om nader te bekijken, omdat er twee manieren zijn om je aan te melden en deze geschikt zijn voor verschillende situaties.
+
+00:08:34.060 --> 00:08:37.300
+De eerste manier is een schabloon dat in het account van de klant wordt geïmplementeerd.
+
+00:08:37.480 --> 00:08:40.300
+De provider bereidt het bestand voor en de klant voert het vervolgens uit.
+
+00:08:40.500 --> 00:08:45.640
+Dit werkt het beste voor een directe, bekende relatie waarbij de twee bedrijven al een contract hebben en alleen de infrastructuur hoeven aan te sluiten.
+
+00:08:45.820 --> 00:08:49.200
+De tweede optie is een beheerde serviceaanbieding in de Microsoft Marketplace.
+
+00:08:49.400 --> 00:08:54.380
+De klant kiest deze, selecteert welke abonnementen hij wil overdragen en de verbinding wordt tijdens de aankoop tot stand gebracht.
+
+00:08:54.380 --> 00:09:00.360
+Dit is ideaal voor een provider die dezelfde service aan een groot aantal klanten verkoopt en een herhaalbaar manier wil om ze te anboorden.
+
+00:09:00.540 --> 00:09:08.280
+In beide gevallen blijft één regel onveranderd, de beheerder van de klant moet de implementatie goedkeuren en die persoon heeft de hoogste machtigingen nodig voor het betreffende abonnement.
+
+00:09:08.440 --> 00:09:12.460
+Er gebeurt niets achter de rug van de klant, want de klant is degene die de beslissingen neemt.
+
+00:09:12.560 --> 00:09:15.460
+Er is nog een belangrijk verschil om te weten, namelijk eerlijkheid.
+
+00:09:15.620 --> 00:09:20.120
+Een openbare aanbieding geeft elke klant die deze koopt exact dezelfde machtigingen, wat simpel maar direct is.
+
+00:09:20.260 --> 00:09:23.320
+Een privé aanbieding is specifiek afgestemd op de behoefte van één klant.
+
+00:09:23.320 --> 00:09:30.580
+Als een provider twee klanten anders wil behandelen, heeft hij privé aanbiedingen of aangepaste schablonen nodig, omdat een openbaar abonnement achteraf niet kan worden aangepast.
+
+00:09:30.780 --> 00:09:33.720
+Zodra alles is verbonden, hebben beide partijen een eigen basis.
+
+00:09:34.020 --> 00:09:40.420
+De klant bekijkt en beheert zijn providers op een pagina in zijn eigen portal en de provider ziet elke klant op een overeenkomstige pagina.
+
+00:09:40.600 --> 00:09:43.400
+Iedereen kan de relatie zien en dat is precies zoals het hoort.
+
+00:09:43.620 --> 00:09:44.320
+Het beveiligingsverhaal.
+
+00:09:45.120 --> 00:09:46.720
+Wie heeft er nu echte sleutels in handen?
+
+00:09:46.880 --> 00:09:49.440
+Laten we de angst direct benoemen, want het is een terechte angst.
+
+00:09:49.640 --> 00:09:52.660
+Deze hele regeling klinkt alsof je een vreemde de vrije hand geeft in je huis.
+
+00:09:52.660 --> 00:09:54.880
+De klant behoudt de controle om een simpele reden.
+
+00:09:55.120 --> 00:09:58.480
+Zij kiezen de rijkwijte, die bepaalt of het om één kamer of het hele gebouw gaat.
+
+00:09:58.660 --> 00:10:02.000
+Ze kiezen de rol, die bepaalt of de provider dingen kan inzien of wijzigen.
+
+00:10:02.220 --> 00:10:03.660
+Die controle stopt niet bij de installatie.
+
+00:10:04.420 --> 00:10:08.300
+Ze kunnen het activiteitenlogboek openen en elke actie die ooit is uitgevoerd controleren,
+
+00:10:08.460 --> 00:10:11.820
+en ze kunnen de toegang op elk moment volledig intrekken zonder toestemming te vragen.
+
+00:10:12.180 --> 00:10:15.780
+Microsoft's eigen richtlijnen voor providers beginnen met het principe van minimale bevoegdheden,
+
+00:10:15.980 --> 00:10:19.220
+wat simpelweg betekent, geeft mensen alleen wat ze daadwerkelijk nodig hebben voor hun werk.
+
+00:10:19.220 --> 00:10:24.000
+In de praktijk betekent dit dat machtigingen worden gekoppeld aan teams- en serviceaccounts in plaats van aan individuen,
+
+00:10:24.200 --> 00:10:27.940
+zodat toegang kan worden toegevoegd of ingetrokken zonder de hele overeenkomst opnieuw op te bouwen.
+
+00:10:28.220 --> 00:10:30.940
+Multifactor-authenticatie wordt sterk aanbevolen aan beide zijden,
+
+00:10:31.140 --> 00:10:33.740
+en er is hier een addertje onder het gras dat beginners goed moeten begrijpen.
+
+00:10:33.900 --> 00:10:37.240
+De eigen aanmeldregels van een klant, die bepalen waar en hoe mensen kunnen inloggen,
+
+00:10:37.440 --> 00:10:38.960
+gelden niet voor de gebruikers van de provider.
+
+00:10:39.180 --> 00:10:42.040
+Alleen de regels van de beherende organisatie zijn op hen van toepassing.
+
+00:10:42.040 --> 00:10:47.120
+Dat is een belangrijk hiëaat en daarom vraagt Microsoft beide partijen om sterkere aanmeldbeveiliging in te schakelen.
+
+00:10:47.280 --> 00:10:49.800
+Er bestaat een slimmere optie voor het toekennen van bevoegdheden.
+
+00:10:49.960 --> 00:10:53.420
+In plaats van een rol permanent toe te kennen, kan een provider deze als beschikbaar aanbieden,
+
+00:10:53.560 --> 00:10:58.080
+wat betekent dat de gebruiker de rol bewust voor een beperkte periode moet activeren voordat deze zichzelf weer uitschakelt.
+
+00:10:58.280 --> 00:11:01.640
+Dit is gebaseerd op een Microsoft-functie genaamd Privileged Identity Management,
+
+00:11:01.840 --> 00:11:04.840
+en hiervoor gelden licentieverreisten, dus het is niet in elk abonnement gratis.
+
+00:11:05.020 --> 00:11:08.820
+Waar het beschikbaar is, vermindert het het aantal mensen dat permanent over bevoegdheden beschikt.
+
+00:11:08.820 --> 00:11:13.700
+Wat betreft de beperkingen die de klant beschermen, de volledige eigenaarsrol wordt niet ondersteund bij delegatie,
+
+00:11:13.880 --> 00:11:16.420
+dus een provider krijgt nooit de volledige controle over alles.
+
+00:11:16.640 --> 00:11:19.720
+Rollen die toegang geven tot de gegevens binnen een service worden ook niet ondersteund,
+
+00:11:19.940 --> 00:11:24.260
+en aangepaste rollen zijn uitgesloten, dus alleen de ingebouwde rollen die Microsoft definieert zijn toegestaan.
+
+00:11:24.420 --> 00:11:26.760
+Nog een veiligheidsmechanisme dat het vermelden waard is.
+
+00:11:26.940 --> 00:11:32.000
+Als de provider een specifieke opschoonrol opneemt in de overeenkomst, kan deze later zelf de toegang intrekken,
+
+00:11:32.200 --> 00:11:33.860
+wat handig is wanneer een contract afloopt.
+
+00:11:34.080 --> 00:11:36.360
+Zonder die rol kan alleen de klant de toegang intrekken.
+
+00:11:36.580 --> 00:11:38.480
+Intrekken is net zo eenvoudig als instellen.
+
+00:11:38.480 --> 00:11:42.800
+Een delegatie kan worden bijgewerkt wanneer een rol verandert of worden verwijderd wanneer de relatie eindigt,
+
+00:11:43.000 --> 00:11:44.760
+en de klant kan zelf beslissen of dit gebeurt.
+
+00:11:44.960 --> 00:11:49.680
+Dat is belangrijk, want het lastigste aan toegang is zelden het verkrijgen ervan, maar bijna altijd het intrekken.
+
+00:11:49.820 --> 00:11:54.780
+Adding is ook geen bijzaak, want het activiteitenlogboek registreert de acties van de provider in de tenant van de klant.
+
+00:11:54.940 --> 00:11:57.820
+Een klant kan de vraag beantwoorden die mensen s'nachts wakker houdt.
+
+00:11:57.980 --> 00:12:01.380
+Ze kunnen zien wie iets heeft aangeraakt, wanneer en wat er is veranderd.
+
+00:12:01.560 --> 00:12:03.140
+Zo blijven de sleutels waar ze horen.
+
+00:12:03.140 --> 00:12:08.380
+De klant is de eigenaar, stelt de gastenlijst samen, houdt de deur in de gaten en kan de sloten vervangen wanneer hij maar wil.
+
+00:12:08.600 --> 00:12:10.040
+Wat Azure Lighthouse niet is.
+
+00:12:10.240 --> 00:12:13.640
+Na al die geruststelling is eerlijkheid belangrijk, dus hier is wat deze tool niet kan.
+
+00:12:13.820 --> 00:12:18.100
+De grootste verwarring die moet worden weggenomen, is dat Lighthouse een beheertool is en geen datatool.
+
+00:12:18.280 --> 00:12:23.700
+Het verwerkt de verzoeken die via Azure Resource Manager lopen, de service die resources bouwt en wijzigt,
+
+00:12:23.980 --> 00:12:26.400
+en het heeft geen toegang tot de gegevens in die resources.
+
+00:12:26.860 --> 00:12:32.100
+Simpel gezegd, het is geen manier om een geheim uit een sleutelkluis te lezen of een bestand in een opslagaccount te openen.
+
+00:12:32.240 --> 00:12:35.420
+Die verzoeken volgen een andere route en Lighthouse maakt daar geen deel van uit.
+
+00:12:35.600 --> 00:12:38.780
+Ten tweede is het belangrijk te vermelden dat er niets wordt verplaatst of gekopieerd.
+
+00:12:38.960 --> 00:12:41.540
+We hebben dit al eerder gezegd en het is goed om het te herhalen, omdat de term,
+
+00:12:41.700 --> 00:12:45.260
+gedelegeerd resourcebeheer, bij sommige mensen de associatie met een eigendomsoverdracht oproept.
+
+00:12:45.400 --> 00:12:48.800
+Er is geen overdracht, alleen een koppeling, en die koppeling werkt maar in één richting.
+
+00:12:48.920 --> 00:12:53.660
+Het derde punt is een belangrijk aandachtspunt, en het is goed om dit te weten voordat u ervan uitgaat dat een vang met een muur is.
+
+00:12:53.660 --> 00:12:57.500
+Als een klant een vergrendeling op zijn resources plaatst om te voorkomen dat er iets wordt gewijzigd of verwijderd,
+
+00:12:57.620 --> 00:13:00.460
+dan voorkomt die vergrendeling niet dat gebruikers van een provideractie ondernemen.
+
+00:13:00.620 --> 00:13:05.080
+Dit is een reële lacune en het verrast mensen die ervan uitgaan dat elke beveiliging voor iedereen geldt.
+
+00:13:05.160 --> 00:13:07.420
+Er is ook een regionale regel die het vermelden waard is.
+
+00:13:07.640 --> 00:13:11.560
+Lighthouse kan vrijelijk regio's overbruggen, maar kan geen verbinding maken tussen een nationale cloud en de publieke cloud,
+
+00:13:11.720 --> 00:13:13.200
+of tussen twee afzonderlijke nationale clouds.
+
+00:13:13.380 --> 00:13:16.900
+Een nationale cloud is een eigen versie van Azure, beheerd door één land volgens eigen regels,
+
+00:13:17.080 --> 00:13:19.120
+en dat is een grens die de deur simpelweg niet kan overschrijden.
+
+00:13:19.120 --> 00:13:22.460
+Nog een beperking betreft de zichtbaarheid, en daar struikel je gemakkelijk over.
+
+00:13:22.660 --> 00:13:26.380
+Voor gebruikers aan de klantzijde tonen de gebruikelijke toegangslijsten in de portal
+
+00:13:26.380 --> 00:13:29.780
+en de standaard opdrachtregeltools niet de rollen die via Lighthouse zijn toegekend.
+
+00:13:29.960 --> 00:13:33.180
+Die toewijzingen staan in plaats daarvan in het Lighthouse gedeelte van de portal.
+
+00:13:33.460 --> 00:13:38.780
+Dat is geen beveiligingslek, maar het betekent wel dat je op de juiste plek moet kijken voordat je concludeert dat niemand toegang heeft.
+
+00:13:38.960 --> 00:13:40.900
+Tot slot is er een NA aangevingsvalkuil.
+
+00:13:41.100 --> 00:13:45.700
+Azure Lighthouse en Microsoft 365 Lighthouse klinken als hetzelfde product, maar dat zijn ze niet.
+
+00:13:45.700 --> 00:13:48.820
+Azure Lighthouse is waar we het over hebben gehad en beheert Azure Resources.
+
+00:13:49.120 --> 00:13:55.520
+Microsoft 365 Lighthouse is een aparte tool die providers helpt bij het aanboorden, monitoren en beheren van Microsoft 365 klanten.
+
+00:13:55.740 --> 00:13:58.340
+Ze delen dezelfde naam, maar ze lossen verschillende problemen op.
+
+00:13:58.740 --> 00:13:59.860
+Samenvatting en één vraag.
+
+00:14:00.120 --> 00:14:01.800
+Laten we de zaken eens op een rijtje zetten.
+
+00:14:02.000 --> 00:14:06.520
+Twee organisaties beheren twee aparte cloudomgevingen en Lighthouse bouwt één toegangspoort ertussen.
+
+00:14:06.720 --> 00:14:09.360
+De verbinding wordt gelegd op basis van een definitie en een toewijzing,
+
+00:14:09.680 --> 00:14:12.720
+gericht op een door de klant gekozen bereik en wordt bij elke actie gecontroleerd.
+
+00:14:12.720 --> 00:14:14.340
+De klant behoudt de sleutels.
+
+00:14:14.580 --> 00:14:19.180
+Ze kunnen alles volgen via het activiteitenlogboek en de toegang op elk gewenst moment intrekken,
+
+00:14:19.400 --> 00:14:20.380
+zonder extra kosten.
+
+00:14:20.600 --> 00:14:23.520
+De echte waarde zit hem in de controle die met de toegang gepaard gaat.
+
+00:14:23.740 --> 00:14:27.360
+Stel je nu eens voor een externe leverancier krijgt precies de juiste hoeveelheid toegang,
+
+00:14:27.520 --> 00:14:30.860
+wordt continu gemonitord en de toegang wordt ingetrokken wanneer het contract afloopt.
+
+00:14:31.060 --> 00:14:34.660
+Waar in jouw werkomgeving wordt toegang nog meer eenmalig verleend en nooit meer ingetrokken,
+
+00:14:34.660 --> 00:14:38.660
+Als Azure Lighthouse je nu duidelijk is, abonneer je dan op M365FM,
+
+00:14:38.780 --> 00:14:42.320
+want de volgende keer bespreken we op dezelfde manier een ander onderdeel van de Microsoft Cloud.

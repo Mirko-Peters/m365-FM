@@ -1,0 +1,592 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:05.920
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:06.540 --> 00:00:11.840
+Azure menjalankan lebih dari 70 wilayah, dan setiap wilayah mendukung zona menyimpan setidaknya 3 bangunan terpisah di dalamnya.
+
+00:00:12.380 --> 00:00:17.520
+Kebanyakan dari kita berasumsi bahwa menempatkan aplikasi di cloud akan membuatnya terus jadi pada bukan begitu cara kerja ini, pada bukan begitu ceritakan.
+
+00:00:17.680 --> 00:00:23.540
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:24.080 --> 00:00:27.880
+Hari ini kami akan mengulas zona ketersediaan Azure untuk memulang dengan penjelasan yang sederhana.
+
+00:00:27.880 --> 00:00:34.640
+Nah, di akhir nanti Anda akan tahu bagaimana zona set ketersediaan dan pasangan wilayah saling berkaitan, dan mengapa waktu aktif adalah pilihan desain yang Anda tahu.
+
+00:00:35.600 --> 00:00:36.680
+Wilayah, gambaran besarnya.
+
+00:00:37.320 --> 00:00:40.500
+Mulai dengan bagian paling sederhana, karena semua hal lain dalam episode ini berada di dalamnya.
+
+00:00:41.200 --> 00:00:46.900
+Wilayah Azure adalah grup pusat data yang terhubung melalui tautan jaringan pribadi cepat, dan biasanya berada di dalam satu area kota besar.
+
+00:00:47.400 --> 00:00:50.160
+Microsoft memiliki lebih dari 70 wilayah ini di seluruh dunia.
+
+00:00:50.160 --> 00:00:55.480
+Masing-masing berada di dalam geografi yang sebenarnya hanyalah batasan residensi data seperti Amerika Serikat atau Eropa.
+
+00:00:56.020 --> 00:00:57.820
+Memilih wilayah menyelesaikan dua hal sekaligus.
+
+00:00:58.100 --> 00:00:58.880
+Dan keduanya sangat tentu.
+
+00:00:59.360 --> 00:01:01.660
+Ini menentukan seberapa dekat Anda dengan orang-orang yang menggunakan aplikasi.
+
+00:01:02.060 --> 00:01:03.040
+Jarak menambah jeda.
+
+00:01:03.500 --> 00:01:06.380
+Dan jeda adalah hal yang membuat aplikasi terasa lambat bagi pengguna yang menunggunya.
+
+00:01:07.100 --> 00:01:10.200
+Ini juga menentukan apakah data Anda diizinkan untuk berada di lokasi tersebut.
+
+00:01:10.720 --> 00:01:13.840
+Banyak organisasi memiliki aturan getah tentang di mana data pelanggan dapat disimpan,
+
+00:01:14.040 --> 00:01:16.300
+dan beberapa wilayah ada hanya untuk memenuhi aturan tersebut.
+
+00:01:16.460 --> 00:01:19.740
+Cara sederhana untuk memahaminya adalah membayangkan wilayah sebagai kota,
+
+00:01:20.000 --> 00:01:21.980
+dan geografi sebagai negara tempat kota tersebut berada.
+
+00:01:22.720 --> 00:01:24.660
+Lokasi memberikan Anda kecepatan dan kepatuhan,
+
+00:01:24.880 --> 00:01:26.940
+dan keduanya sangat bernilai bagi sebuah bisnis.
+
+00:01:27.880 --> 00:01:30.560
+Setiap geografi memiliki setidaknya satu wilayah yang menawarkan zona,
+
+00:01:31.000 --> 00:01:34.680
+itu berarti hampir selalu ada cara untuk mendapatkan perlindungan ini agar dekat dengan orang yang ada lain.
+
+00:01:34.980 --> 00:01:38.940
+Yang tidak dilakukan oleh lokasi adalah menjaga segalanya tetap berjalan saat ada sesuatu di dalam yang usut.
+
+00:01:39.100 --> 00:01:41.480
+Kesenjangan itulah yang akan diisi oleh sisa episode ini.
+
+00:01:42.280 --> 00:01:44.600
+Jadi, saat seseorang bertanya wilayah mana yang harus dipilih,
+
+00:01:44.600 --> 00:01:49.400
+jawaban jujurnya adalah itu bergantung pada pengguna, aturan data, dan fitur yang ditawarkan wilayah tersebut.
+
+00:01:49.880 --> 00:01:52.180
+Penuhi ketiga hal itu dengan tepat dan sisa desain Anda akan menjadi bimu.
+
+00:01:52.620 --> 00:01:54.480
+Anda sudah memilihlah tempat Anda akan membangun.
+
+00:01:54.480 --> 00:01:57.120
+Di dalam sebuah wilayah terdapat zona ketersediaan.
+
+00:01:57.720 --> 00:02:02.320
+Sebuah wilayah bukanlah satu bangunan raksasa, dan fakta tunggal inilah asal mula zona ketersediaan.
+
+00:02:02.820 --> 00:02:07.000
+Azur mengambil sebuah wilayah dan membaginya menjadi kelompok pusat datar pisah yang disebut zona ketersediaan.
+
+00:02:07.720 --> 00:02:10.340
+Setiap zona berjalan dengan daya, pendinginan, dan jaringannya sendiri.
+
+00:02:10.800 --> 00:02:15.300
+Jika satu zona kehilangan daya, zona lain tetap beroperasi karena tidak ada hal penting yang dibagi di antara mereka.
+
+00:02:15.860 --> 00:02:17.960
+Jarak antar zona dipilih dengan sangat cermat.
+
+00:02:17.960 --> 00:02:22.560
+Biasanya zona-zona tersebut berjarak beberapa kilometer dan hampir selalu dalam radius sekitar 100 cm light.
+
+00:02:22.940 --> 00:02:28.620
+Jarak tersebut cukup dekat untuk komunikasi cepat dan cukup jauh agar satu badai atau gangguan lokal tidak berdampak pada dua zona sekaligus.
+
+00:02:29.320 --> 00:02:34.600
+Microsoft menargetkan penundaan jaringan pulang pergi di bawah 2 milidetik antar zona, dan angka itu sangat penting.
+
+00:02:34.600 --> 00:02:39.920
+Ini berarti Anda dapat menjaga salinan data Anda tetap sinkron di berbagai zona tanpa disadari oleh pengguna Anda.
+
+00:02:40.500 --> 00:02:44.680
+Sebagian besar wilayah yang mendukung zona menawarkan tiga zona, dan beberapa lainnya lebih banyak seperti ISUS 2N.
+
+00:02:44.980 --> 00:02:50.020
+Tiga zona ternyata adalah jumlah yang ideal karena Anda bisa kehilangan satu zona dan tetap memiliki dua zona untuk menjaga sinkronisasi.
+
+00:02:50.300 --> 00:02:54.700
+Azur juga menyebarkan pemeliharaannya di seluruh zona, memperbarui satu zona dalam satu waktu jika mungkinkan.
+
+00:02:55.180 --> 00:02:58.160
+Beban kerja Anda tetap berjalan di zona lain saat satu zona sedang dikerjakan.
+
+00:02:58.820 --> 00:03:00.800
+Nah ada detail di sini yang mengejutkan hampir semua orang.
+
+00:03:01.600 --> 00:03:03.440
+Zona satu Anda belum tentu merupakan zona satu saya.
+
+00:03:03.440 --> 00:03:06.060
+Azur memetakan zona fisik ke zona logis untuk setiap langganan.
+
+00:03:06.160 --> 00:03:09.940
+Dan langgan yang berbeda bisa mendapatkan pemetaan yang berbeda, bisa mendapatkan pemetaan yang berbeda.
+
+00:03:10.080 --> 00:03:11.980
+Nomor zona yang Anda lihat bersifat personal untuk akunan Anda.
+
+00:03:12.280 --> 00:03:17.680
+Dua orang yang bekerja di satu wilayah bisa menempatkan sesuatu di tempat yang keduanya sebut zona satu dan berakhir di dua gedung yang benar-benar berbeda.
+
+00:03:18.040 --> 00:03:21.520
+Itulah mengapa Anda jangan pernah berasumsi dua penyebaran berada berdampingan hanya kanan nomor yang sama.
+
+00:03:22.200 --> 00:03:28.120
+Tiga gedung tersebut juga merupakan asal janji uptime yang pernah Anda dengar, dan kita akan membahas apa arti angka-angka itu dalam beberapa menit lagi.
+
+00:03:29.200 --> 00:03:30.560
+Mengapa satu pusat data saja tidak cukup?
+
+00:03:30.560 --> 00:03:34.600
+Satu pusat data adalah titik kegalaan tunggal, dan itulah masalah yang ingin diatasi oleh zona.
+
+00:03:35.400 --> 00:03:39.520
+Segala sesuatu di dalam satu gedung berbagi pasokan daya, pendinginan, dan perangkat jaringan yang sama.
+
+00:03:39.880 --> 00:03:41.760
+Satu peristiwa buruk dapat melumpukan semuanya sekaligus.
+
+00:03:42.160 --> 00:03:46.760
+Membagi wilayah menjadi zona menghilangkan ketergantungan bersama tersebut, dan itulah inti gagasannya dalam satu kalimat.
+
+00:03:47.380 --> 00:03:51.780
+Wilayah dengan tiga zona dibangun agar salah satunya bisa gagal tanpa menyeret zona lainnya ikut gagal.
+
+00:03:52.020 --> 00:03:56.640
+Desain tersebut adalah perbedaan antara gangguan kecil dan pemadaman total bagi orang-orang yang mengandalkannya.
+
+00:03:57.140 --> 00:03:59.260
+Zona melindungi lebih dari sekadar satu gedung yang mati total.
+
+00:03:59.260 --> 00:04:03.920
+Zona juga menyerap kegagalan yang lebih kecil seperti rakserver atau kluster yang rusak di dalam satu zona.
+
+00:04:04.420 --> 00:04:09.520
+Dalam kasus tersebut, aplikasi Anda tetap berjalan dari zona yang sehat, sementara bagian yang terdampak masih berupaya berfungsi.
+
+00:04:09.900 --> 00:04:15.240
+Itu adalah keuntungan besar dan kejadiannya, jauh lebih sering daripada pemadaman total, itulah mengapa hal ini mudah diremehkan.
+
+00:04:15.940 --> 00:04:19.380
+Seringkali kita berasumsi bahwa zona melindungi Anda secara default, dan asumsi itulah jebakannya.
+
+00:04:20.440 --> 00:04:25.260
+Hanya memiliki zona di wilayah Anda tidak melindungi Anda karena Azure tidak secara otomatis menyebarkan sumber daya Anda ke zona-zone tersebut.
+
+00:04:25.260 --> 00:04:31.580
+Secara default, beberapa sumber daya berada di satu zona dan tetap di sana yang berarti kegagalan satu zona masih bisa membuat aplikasi Anda offline.
+
+00:04:32.300 --> 00:04:34.820
+Zona-zona tersebut tersedia sepanjang waktu dan tidak ada yang menggunakannya.
+
+00:04:35.160 --> 00:04:39.800
+Selain itu, zona tidak mencakup pemadaman seluruh wilayah dan tidak akan menyelamatkan Anda dari bug dalam kode Anda sendiri.
+
+00:04:40.240 --> 00:04:43.460
+Zona menyelesaikan satu masalah dengan baik daripada menyelesaikan semua masalah sekurut.
+
+00:04:43.460 --> 00:04:49.280
+Hal ini menimbulkan poin praktis karena zona hanya ada di beberapa wilayah dan banyak beban kerja berjalan di tempat yang tidak memiliki zona.
+
+00:04:49.940 --> 00:04:51.580
+Availability Sets, alat yang lebih lama.
+
+00:04:52.020 --> 00:04:56.480
+Sebelum zona umum digunakan, Azure memiliki jawaban berbeda untuk masalah yang sama dan masih ada hingga hari ini.
+
+00:04:57.340 --> 00:05:03.440
+Availability Set adalah pengelompokan logis mesin virtual di dalam satu pusat data yang diatur agar tidak semuanya gagal secara bersamaan.
+
+00:05:04.400 --> 00:05:07.580
+Azure menetapkan setiap mesin dalam set tersebut ke domain kesalahan dan domain pembaruan.
+
+00:05:07.580 --> 00:05:13.680
+Domain kesalahan adalah server yang berbagi sumber daya listrik dan switch jaringan dan satu set dapat tersebar hingga tiga domain.
+
+00:05:14.480 --> 00:05:19.740
+Domain pembaruan adalah grup yang dimulai ulang bersamaan selama pemeliharaan dan satu set dapat menampung hingga 20 domain.
+
+00:05:20.620 --> 00:05:21.500
+Logikanya cukup sedana.
+
+00:05:22.020 --> 00:05:27.660
+Jika satu domain kesalahan atau domain pembaruan mati, mesin lain tetap melayani permintaan sementara sisa set tetap tidak terpengaruh.
+
+00:05:28.120 --> 00:05:34.700
+Imbalannya adalah janji tertulis uptime 99.2 atau lebih mesin virtual atau lebih mesin virtual di dalam availability set.
+
+00:05:35.260 --> 00:05:36.640
+Set itu sendiri tidak memerlukan biaya tambahan.
+
+00:05:36.640 --> 00:05:38.680
+Anda membayar untuk mesinnya bukan kelompokan.
+
+00:05:39.080 --> 00:05:44.280
+Kelemahannya adalah mesin dalam satu set berada berdekatan sehingga komunikasi antar mesin lebih cepat daripada mesin yang dipisah antar zona.
+
+00:05:44.920 --> 00:05:47.920
+Kecepatan itu sangat membantu untuk beban kerja intensif yang sering mengerimkan data pulak.
+
+00:05:48.280 --> 00:05:49.020
+Risikonya pun nyata.
+
+00:05:49.620 --> 00:05:55.300
+Kegagalan tingkat pusat data seperti pemadaman jaringan untuk seluruh gedung masih bisa membuat semua mesin dalam set mati secara bersamaan.
+
+00:05:55.820 --> 00:05:57.520
+Contoh singkat akan membuat semuanya lebih mudah dipah.
+
+00:05:57.880 --> 00:06:00.120
+Bayangkan dua server web dalam satu availability set.
+
+00:06:00.640 --> 00:06:04.940
+Azure menempatkan mereka di domain kesalahan yang berbeda sehingga masalah daya pada satu rak tidak memengaruhi mesin lainnya.
+
+00:06:04.940 --> 00:06:07.320
+Situs Anda tetap berespon sementara mesin pertama melakukan.
+
+00:06:08.340 --> 00:06:13.860
+Jika Anda ingin gambaran yang jelas, set adalah tata letak rak di dalam satu gedung sedangkan zona adalah bangunan terpisah di lokasi lain.
+
+00:06:14.680 --> 00:06:17.360
+Set masih menjadi jawaban yang tepat di wilayah yang sama sekali tidak menawarkan zona.
+
+00:06:17.640 --> 00:06:20.840
+Itu adalah detail yang sering dilewatkan pemula saat mereka beresumsi set sudah ketinggalan zona.
+
+00:06:21.360 --> 00:06:27.040
+Untuk aplikasi pertama intinya adalah set merupakan alat yang lebih lama dan murah sedangkan zona lebih kuat kapanpun wilayah Anda menyediakannya.
+
+00:06:27.820 --> 00:06:29.420
+Layanan zonal versus redundant zona.
+
+00:06:29.420 --> 00:06:34.840
+Perbedaan berikutnya ini menentukan apakah aplikasi Anda selamat dari kegagalan dan inilah yang paling sering membingungkan orang.
+
+00:06:35.400 --> 00:06:41.880
+Saat menggunakan layanan Azure, layanan yang bisa bersifat redundant zona atau zonal, dan kedua kata tersebut memiliki arti yang sangat berbeda mengenai siapa yang melakukan pekerjaan.
+
+00:06:42.260 --> 00:06:45.300
+Layanan redundant zona menyebarkan sumber daya Anda ke beberapa zona untuk Anda.
+
+00:06:45.860 --> 00:06:51.800
+Azure menyalin data atau mendistribusikan beban kerja memantau zona dan menangani failover secara otomatis jika satu zona mati.
+
+00:06:51.800 --> 00:06:53.780
+Anda mendapatkan ketahanan tanpa harus membangunnya sini.
+
+00:06:53.780 --> 00:06:56.540
+Itulah sebabnya kebanyakan orang memilih opsi redundant zona terlebih dong.
+
+00:06:56.920 --> 00:07:02.640
+Bayangkan penyimpanan yang menyimpan fail Anda di beberapa zona sekaligus sehingga kegagalan di satu zona tidak akan pernah menyentuh salinan yang dibaca penggunaan.
+
+00:07:03.040 --> 00:07:04.500
+Layanan zonal bekerja sebaliknya.
+
+00:07:05.080 --> 00:07:07.720
+Anda memilih satu zona dan sumber daya Anda berada di sana dan hanya di sana.
+
+00:07:08.120 --> 00:07:13.340
+Layanan ini sepenuhnya terisolasi dari kesalahan di zona lain dan bisa menjadi pilihan tercepat untuk beban kerja yang sangat padat.
+
+00:07:13.680 --> 00:07:16.620
+Layanan yang tidak akan bertahan jika zona asalnya mati kecuali-mati kecuali Anda membangun ketahanan.
+
+00:07:16.620 --> 00:07:21.540
+Satu mesin virtual atau alamat IP publik adalah contoh yang bagus karena ia berada tepat di tempat Anda meletakkannya.
+
+00:07:21.980 --> 00:07:25.480
+Jika zona tersebut gagal, sumber daya akan ikut mati dan Anda lah yang harus memindahkannya.
+
+00:07:25.860 --> 00:07:27.320
+Ada kategori ketiga yang perlu diketahui.
+
+00:07:27.560 --> 00:07:28.980
+Beberapa sumber daya bersifat regional.
+
+00:07:29.360 --> 00:07:32.780
+Artinya Azure menempatkannya dimanapun yang diinginkan dan Anda tidak memiliki kendali atas zonanya.
+
+00:07:32.960 --> 00:07:38.220
+Sumber daya tersebut bisa berada di zona manapun di seluruh wilayah sehingga pemadaman di zona tempatnya berada bisa mengejutkan
+
+00:07:38.220 --> 00:07:41.820
+dan kejutan itulah alasan mengapa penting untuk mengetahui sumber daya mana yang bersifat regional.
+
+00:07:42.260 --> 00:07:43.220
+Aturan praktisnya tetap singkat.
+
+00:07:43.220 --> 00:07:46.780
+Sebuah sumber daya dianggap tahan zona begitu ia menggunakan dua zona atau lebih.
+
+00:07:47.340 --> 00:07:51.900
+Panduan dari Microsoft sendiri adalah menyebarkan beban kerja produksi ke berbagai zona kapanpun wilayah tersebut mendukung.
+
+00:07:52.180 --> 00:07:57.840
+Jadi pertanyaan penting tentang setiap layanan yang Anda gunakan adalah apakah layanan tersebut melakukan penyebaran untuk Anda atau apakah Anda harus melakukannya?
+
+00:07:57.980 --> 00:08:01.480
+Jika Anda tidak yakin jenis layanan apa itu, dokumentasinya akan memberitahu Anda dengan jelas.
+
+00:08:01.980 --> 00:08:06.280
+Ada baiknya untuk meriksa sebelum membangun karena ini adalah salah satu pilihan yang sulit untuk diubah setelahnya.
+
+00:08:06.740 --> 00:08:12.340
+Sekarang setelah Anda tahu siapa yang melakukan pekerjaan tersebut, hal berikutnya yang perlu dipastikan adalah apa yang sebenarnya dipastikan ada setiap pengaturan kepada Anda.
+
+00:08:12.340 --> 00:08:14.940
+Jawabannya terletak pada beberapa angka yang mengubah seluruh gambaran.
+
+00:08:15.700 --> 00:08:16.560
+Apa arti SLA sebenarnya?
+
+00:08:17.240 --> 00:08:22.080
+SLA adalah janji tertulis Microsoft mengenai waktu aktif uptime dan setiap pengaturan yang Anda pilih akan mendapatkan janji.
+
+00:08:22.300 --> 00:08:25.380
+Angka-angka ini terdengar seperti pemasaran tetapi diterjemahkan menjadi menit yang nyata.
+
+00:08:25.920 --> 00:08:27.780
+Jadi ada baiknya mengubahnya menjadi sesuatu yang konkret.
+
+00:08:28.340 --> 00:08:32.480
+Jalankan satu mesin virtual dengan disk premium dan Anda mendapatkan janji sebesar 99%.
+
+00:08:32.480 --> 00:08:38.380
+Jalankan dua mesin atau lebih dalam set ketersediaan, availability set, dan janji meningkat menjadi 99%.
+
+00:08:38.380 --> 00:08:42.860
+Sebarkan dua mesin atau lebih di dua zona atau lebih dan Anda mencapai 99%.
+
+00:08:42.860 --> 00:08:47.920
+Menjakan dari 99% ke 99% terlihat kecil di atas kertas namun sebenarnya tidak.
+
+00:08:48.520 --> 00:08:55.880
+Dalam bulan 30 hari, 99% mengizinkan sekitar 4 menit waktu henti, sedangkan 99% mengizinkan sekitar 43 menit.
+
+00:08:56.300 --> 00:08:58.720
+Itulah perbedaan antara gangguan singkat dan kehilangan satu sore.
+
+00:08:59.220 --> 00:09:00.520
+Ada satu hal yang mengejutkan orang-orang.
+
+00:09:00.520 --> 00:09:05.000
+Jika Microsoft melanggar janji tersebut, kompensasi Anda adalah kredit layanan yaitu pengembalian dana.
+
+00:09:05.280 --> 00:09:09.600
+Itu bukan berarti waktu aktif Anda dipulihkan dan tidak akan membawa kembali pelanggan yang pergi saat aplikasi Anda tidak aktif.
+
+00:09:09.780 --> 00:09:12.360
+SLA adalah kebijakan pengembalian dana, bukan jaring pengaman.
+
+00:09:12.480 --> 00:09:16.200
+Dan itulah sebabnya Anda harus merancang ketahanan daripada mengandalkan jaminan untuk menyelamatkan Anda.
+
+00:09:17.800 --> 00:09:20.580
+Angka-angka tersebut juga bergantung pada disk Anda yang merupakan jembatan pemulaan produk.
+
+00:09:20.900 --> 00:09:25.560
+Satu mesin yang berjalan pada disk standar yang lebih murah mendapatkan janji yang lebih rendah daripada mesin yang sama pada disk premium.
+
+00:09:25.560 --> 00:09:28.560
+Penyimpanan yang Anda pilih akan menaikkan atau menurunkan target waktu-waktu.
+
+00:09:29.380 --> 00:09:33.580
+Penting juga untuk diingat bahwa SLA mencapap layanan yang disebutkan dan tidak lebih dari itu.
+
+00:09:34.340 --> 00:09:38.700
+Janji yang kuat pada satu layanan tidak secara otomatis melindungi layanan lain yang telah Anda kaitkan di sekitarnya.
+
+00:09:39.720 --> 00:09:40.600
+Merancang untuk ketahanan.
+
+00:09:41.220 --> 00:09:43.920
+Mengetahui angka-angka adalah satu hal dan memanfaatkannya adalah hal lain.
+
+00:09:44.360 --> 00:09:45.560
+Jadi seperti inilah prakteknya.
+
+00:09:45.900 --> 00:09:52.000
+Jika wilayah Anda mendukung zona, sebarkan beban kerja produksi Anda ke zona tersebut dan gunakan layanan redun dan zona dimanapun tersedia.
+
+00:09:52.000 --> 00:09:56.900
+Letakkan penyimpanan di depan aplikasi Anda agar lalu lintas beralih ke zona yang sehat saat satu zona gangguan.
+
+00:09:57.080 --> 00:10:02.380
+Kombinasi tersebut mencakup kegagalan yang paling umum, yaitu satu zona mati sementara wilayah lainnya baik-baik saja.
+
+00:10:03.100 --> 00:10:05.220
+Untuk hal-hal yang benar-benar penting jangkau lebih dari satu wilayah.
+
+00:10:05.580 --> 00:10:10.480
+Zona melindungi Anda dari kegagalan bangunan atau zona, tetapi tidak melakukan apapun saat seluruh wilayah mengalami masalah.
+
+00:10:10.760 --> 00:10:13.180
+Beban kerja yang sangat penting memerlukan salinan di lebih dari satu wilayah.
+
+00:10:13.180 --> 00:10:16.580
+Pencadangan adalah pekerjaan yang terpisah dari semua ini dan penting untuk membedakan.
+
+00:10:16.860 --> 00:10:22.020
+Redunansi menjaga Anda tetap berjalan, sementara cadangan memungkinkan Anda memulihkan data yang hilang atau terhapus, jadi Anda tetap membutuhkan keduanya.
+
+00:10:22.160 --> 00:10:27.480
+Terakhir, putuskan berapa banyak waktu henti yang bisa Anda toleransi, karena angka itu menentukan seberapa banyak upaya desain dan biaya yang layak dikeluarkan.
+
+00:10:27.940 --> 00:10:34.620
+Proyek hobi dan sistem penggajian tidak memerlukan pengaturan yang sama, dan menganggap sebaliknya hanya membawa uang di satu sisi setelah berisiko menyebabkan kerusakan nyata di sisi lain.
+
+00:10:35.180 --> 00:10:38.300
+Melayang dengan janji layanan yang Anda butuhkan, lalu pilih alat yang dapat mewujudkan.
+
+00:10:38.300 --> 00:10:45.900
+Satu kebiasaan lagi patut dibangun sejak dulu. Ujilah failover Anda sebelum dibutuhkan karena rencana pemulihan yang belum pernah dicoba hanya natebakan yang disamarkan sebagai rencana.
+
+00:10:46.620 --> 00:10:49.180
+Waktu terburu untuk menemukan celah adalah saat terjadi pemadamannya.
+
+00:10:49.880 --> 00:10:50.380
+Pasang wilayah
+
+00:10:50.380 --> 00:10:53.220
+Ada satu lapisan lagi yang dibangun Microsoft dan itu disebut pasangan.
+
+00:10:53.700 --> 00:10:59.300
+Microsoft memasangkan beberapa wilayah dengan wilayah lain biasanya dalam geografi yang sama sehingga Anda sudah memiliki rumah kedua yang dipilihkan untuk Anda.
+
+00:10:59.860 --> 00:11:01.060
+Sebuah pasangan memberikan Anda beberapa.
+
+00:11:01.440 --> 00:11:04.720
+Penyimpanan georodundan dapat menyalin data Anda ke wilayah pasangan secara otomat.
+
+00:11:04.720 --> 00:11:09.960
+Pembaruan terencana diatur secara bertahap di seluruh pasangan sehingga pembaruan yang buruk kemungkinan kecil menyerang-kecil menyerang keduanya sekaligus.
+
+00:11:10.100 --> 00:11:14.020
+Jika seluruh geografi gagal, satu wilayah di setiap pasangan dipioritaskan untuk pemulihan.
+
+00:11:14.480 --> 00:11:17.780
+Itu adalah keuntungan nyata dan semua itu datang tanpa perlu Anda memilih hapap.
+
+00:11:18.140 --> 00:11:18.840
+Namun inilah tipuannya.
+
+00:11:19.280 --> 00:11:24.480
+Wilayah berpasangan bukanlah pemulihan bencana otomatis dan Microsoft menyatakannya secara langsung dalam dokumentasinya sendiri.
+
+00:11:25.100 --> 00:11:27.500
+Menerapkan kepasangan Anda saja tidak membuat Anda tangguh.
+
+00:11:27.500 --> 00:11:32.840
+Dan failover otomatis untuk penyimpanan hanya aktif selama situasi yang benar-benar katastropik setelah upaya gagal berulang kali.
+
+00:11:32.840 --> 00:11:36.220
+Pasangan adalah default yang membantu, tetapi bukan rencana yang bisa Anda andalkan.
+
+00:11:36.740 --> 00:11:39.840
+Perubahan yang lebih besar adalah banyak wilayah Azure yang lebih baru tidak berpasangan sama sekarang.
+
+00:11:40.380 --> 00:11:45.620
+Mereka justru mengandalkan zona ketersediaan sebagai bentuk redundansi utama yang menunjukkan kemana arah seluruh platform ini.
+
+00:11:46.140 --> 00:11:51.140
+Anda dapat membangun desain yang tangguh dengan pasangan tanpa pasangan atau campuran keduanya selama Anda benar-benar merancang.
+
+00:11:51.220 --> 00:11:52.740
+Jadi pelakon pasangan sebagai bonus bukan funnet.
+
+00:11:52.800 --> 00:11:58.480
+Jika wilayah Anda memiliki pasangan, gunakan replikasi penyimpanan yang ditawarkannya dan tetap bangun rencana Anda sendiri untuk hal-hal yang penting.
+
+00:11:58.680 --> 00:12:02.360
+Jika wilayah Anda tidak memiliki pasangan, Anda tidak kehilangan apapun yang tidak bisa dicakup oleh zona tur.
+
+00:12:02.840 --> 00:12:03.860
+Biaya dan kompromi
+
+00:12:03.860 --> 00:12:08.100
+Sekarang untuk pertanyaan yang ada di benak setiap pemula, yaitu berapa biaya semua ini.
+
+00:12:08.540 --> 00:12:09.420
+Ada kabar baik terlebih dahulu.
+
+00:12:09.700 --> 00:12:13.300
+Azure berhenti membebankan biaya untuk data yang berpindah antar zona ketersediaan di wilayah yang sama.
+
+00:12:13.760 --> 00:12:17.880
+Membiarkan zona Anda saling berkomunikasi itu gratis, baik Anda menggunakan alamat pribadi maupun publik.
+
+00:12:18.340 --> 00:12:20.660
+Biaya sebenarnya bukan pada zona itu sendiri, melainkan pada salinan.
+
+00:12:21.060 --> 00:12:26.400
+Menjalankan dua atau tiga dari segalanya lebih mahal daripada menjalankan satu, dan biaya itu bertambah seiring besarnya ketahanan yang Anda butuhkan.
+
+00:12:26.620 --> 00:12:27.580
+Pertukaran yang tetap nyata.
+
+00:12:27.580 --> 00:12:31.900
+Lebih banyak salinan berarti waktu aktif lebih lama dan biaya bulan yang lebih tinggi dan tidak ada cara untuk menghindari penyakit.
+
+00:12:32.000 --> 00:12:33.640
+Ada beberapa pertukaran yang lain yang perlu disebutkan.
+
+00:12:34.120 --> 00:12:39.180
+Zona memang dekat, tetapi tidak instan, jadi beberapa bahan kerja yang sangat intensif lebih suka tetap berada dalam satu zona kecepatan.
+
+00:12:39.500 --> 00:12:46.580
+Layanan redun dan zona lebih mudah karena Microsoft menangani failover sementara layanan zona memberikan kendali kepada Anda dan menyerahkan tugas failover kepada Anda.
+
+00:12:46.580 --> 00:12:55.380
+Cakupan juga tidak universal, karena tidak setiap wilayah memiliki zona, tidak setiap layanan mendukungnya, dan beberapa layanan hanya menawarkan dukungan zona pada tingkat tertentu.
+
+00:12:56.140 --> 00:13:02.840
+Jadi jawaban apakah Anda perlu repot-repot bergantung pada nilai beban kerja tersebut bagi Anda, dan untuk apapun yang benar-benar diandalkan orang, jawabannya biasanya ya.
+
+00:13:03.560 --> 00:13:08.700
+Zona, set, dan pasangan selalu dimaksudkan untuk memberi Anda waktu, dan hanya Anda yang bisa menentukan berapa nilai waktu tersebut.
+
+00:13:08.700 --> 00:13:16.120
+Demo yang tidak digunakan siapapun bisa berada di satu zona selamanya, tetapi sistem yang menjalankan bisnis tidak bisa, dan keahliannya adalah mengetahui perbedaannya sebelum ada yang rusak.
+
+00:13:17.200 --> 00:13:20.260
+Rekap dan satu pertanyaan. Jadi inilah versi singkat untuk dibawa pulang.
+
+00:13:21.240 --> 00:13:29.520
+Wilayah adalah kota. Zona ketersediaan adalah bangunan terpisah di dalamnya. Set ketersediaan menyebarkan mesin Anda dirak-rak dalam satu bangunan, dan pasangan wilayah adalah kota cadangan Anda.
+
+00:13:31.260 --> 00:13:35.480
+Satu ide yang perlu diingat adalah bahwa waktu aktif adalah pilihan desain yang Anda buat, bukan fitur yang Anda perikan secara gratis.
+
+00:13:35.480 --> 00:13:40.740
+Jika Anda ingin analisis lebih lanjut seperti ini, berlanggananlah ke MTK65F. Sebelum Anda pergi, inilah pertanyaan saya untuk Anda.
+
+00:13:41.140 --> 00:13:44.500
+Dari semua yang Anda jalankan saat ini, bagaimana yang benar-benar akan bertahan jika kehilangan satu bangunan?

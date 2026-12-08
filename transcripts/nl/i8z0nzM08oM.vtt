@@ -1,0 +1,5185 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.560
+De telefoonmigratie van een team is geen telefoonproject.
+
+00:00:02.740 --> 00:00:07.080
+Het is een routeringsproject, een identiteitsproject en een noodbeveiligingsproject dat toevallig ook spraak bevat.
+
+00:00:07.260 --> 00:00:08.800
+De meeste plannen zien er niet zo uit.
+
+00:00:09.040 --> 00:00:10.020
+Ze dekken licenties.
+
+00:00:10.260 --> 00:00:11.180
+Ze dekken handsets.
+
+00:00:11.460 --> 00:00:14.480
+Daarna vergeten ze de nummerpoorten, de noodadressen en het contactcenter.
+
+00:00:14.720 --> 00:00:15.760
+Dat is waar het misgaat.
+
+00:00:15.920 --> 00:00:17.440
+De verrassingen komen niet van Microsoft.
+
+00:00:17.800 --> 00:00:20.800
+Ze komen voort uit aannames die je telefooncentrale 15 jaar lang heeft verborgen.
+
+00:00:20.960 --> 00:00:26.320
+Als je deze overstap plant, abonneer je dan nu op de M365FM podcast voor je overstapweekend, niet erna.
+
+00:00:26.320 --> 00:00:29.720
+Maar voordat we iets ontwerpen, moeten we kijken wat het oude model eigenlijk deed.
+
+00:00:30.520 --> 00:00:32.080
+Sponsoringsegment, educatieve plaatsing.
+
+00:00:32.240 --> 00:00:34.320
+Een kort woord van de sponsor van deze aflevering.
+
+00:00:34.500 --> 00:00:35.440
+Ik zal het nuttig houden.
+
+00:00:35.620 --> 00:00:40.200
+De sponsor bouwt migratietools voor Microsoft 365, mailboxen, bestanden en teamsgegevens.
+
+00:00:40.400 --> 00:00:43.360
+De reden dat ik ze hier noem, is de regel achter elke goede migratietool.
+
+00:00:43.580 --> 00:00:45.300
+Dezelfde regel geldt voor telefoonnummers.
+
+00:00:45.540 --> 00:00:46.480
+Eerst inventariseren.
+
+00:00:46.640 --> 00:00:48.500
+Je kunt niet verplaatsen wat je niet in kaart hebt gebracht.
+
+00:00:48.700 --> 00:00:52.460
+Een mailbox migratie mislukt als niemand wist van de gedeelde mailbox met 40 gemachtigden.
+
+00:00:52.460 --> 00:00:56.380
+Een nummer migratie mislukt als niemand wist van de lijn die het alarmpaneel aanstuurt.
+
+00:00:56.580 --> 00:00:58.380
+Zelfde fout, andere werklast.
+
+00:00:58.380 --> 00:01:03.340
+Dus als je een migratietool of partner beoordeelt, stel dan een paar simpele vragen voordat je tekent.
+
+00:01:03.480 --> 00:01:04.840
+Hoe ontdekken ze wat er bestaat?
+
+00:01:05.080 --> 00:01:08.080
+Vertrouwen ze op jouw lijst of toetsen ze die aan werkelijke gebruiksgegevens?
+
+00:01:08.320 --> 00:01:10.260
+Wat gebeurt er met de dingen die ze niet kunnen verplaatsen?
+
+00:01:10.420 --> 00:01:11.380
+Elk project heeft die.
+
+00:01:11.520 --> 00:01:13.260
+Een goede partner vertelt je dat vroegtijdig.
+
+00:01:13.380 --> 00:01:16.400
+Een zwakke partner vertelt je pas bij de overstap wie verantwoordelijk is voor de terugreactie.
+
+00:01:16.540 --> 00:01:17.320
+Niet slechts het idee ervan.
+
+00:01:17.500 --> 00:01:20.520
+De werkelijke stappen, de genoemde persoon, de tijdslimiet.
+
+00:01:20.520 --> 00:01:22.340
+En wat laten ze achter als ze vertrekken?
+
+00:01:22.480 --> 00:01:24.140
+Een tool is alleen nuttig voor een project.
+
+00:01:24.340 --> 00:01:27.180
+Een register van wat je hebt verplaatst en waarom, is jarenlang nuttig.
+
+00:01:27.320 --> 00:01:28.560
+Die vragen gelden voor data.
+
+00:01:28.820 --> 00:01:29.960
+Ze gelden ook voor nummers.
+
+00:01:30.180 --> 00:01:31.560
+Nu terug naar het kernprobleem.
+
+00:01:31.700 --> 00:01:33.660
+En dat begint bij de telefooncentrale zelf.
+
+00:01:33.880 --> 00:01:36.220
+Het oude model, wat een telefooncentrale echt doet.
+
+00:01:36.380 --> 00:01:38.540
+Je telefooncentrale was niet alleen een telefoonsysteem.
+
+00:01:38.680 --> 00:01:39.520
+Het was een gesloten systeem.
+
+00:01:40.240 --> 00:01:42.400
+Lijnen, toestellen, trunks, een kiesplan.
+
+00:01:42.640 --> 00:01:47.320
+Alles zat in één doos, in één kamer en in het hoofd van één team, soms in het hoofd van één persoon.
+
+00:01:47.320 --> 00:01:48.660
+Dat is wat ik het model noem.
+
+00:01:48.860 --> 00:01:53.920
+De aanname dat telefonie een vast bezit is iets wat je bezit, iets dat op locatie staat en blijft waar je het neerzet.
+
+00:01:54.100 --> 00:01:55.860
+Tientallen jaren hield die aanname stand.
+
+00:01:56.060 --> 00:01:59.740
+Een telefoon was een fysiek ding, verbonden met een fysieke poort, gekoppeld aan een fysiek bureau.
+
+00:01:59.980 --> 00:02:03.060
+Verplaats de persoon, verplaats de kabel, voeg een gebruiker toe, voeg een lijnkaart toe.
+
+00:02:03.200 --> 00:02:05.380
+Het hele ontwerp ging ervan uit dat de locatie vast stond.
+
+00:02:05.540 --> 00:02:06.840
+Teams Phone werkt niet op die manier.
+
+00:02:07.040 --> 00:02:08.940
+In Teams is telefonie geen fysiek bezit meer.
+
+00:02:09.120 --> 00:02:13.140
+Het wordt een werklast en die werklast is gekoppeld aan drie zaken, identiteit, beleid en netwerk.
+
+00:02:13.140 --> 00:02:16.080
+Identiteit bepaalt wie de gebruiker is en welk nummer bij hen hoort.
+
+00:02:16.280 --> 00:02:19.000
+Beleid bepaalt wat die gebruiker mag doen en waar hun gesprekken naartoe gaan.
+
+00:02:19.160 --> 00:02:22.300
+En het netwerk bepaalt of het ook daadwerkelijk als een menselijke stem klinkt.
+
+00:02:22.400 --> 00:02:23.440
+Dus de vraag verandert.
+
+00:02:23.640 --> 00:02:26.800
+Het is niet langer waar zit de telefoon ingeplucht, het is wie is deze persoon.
+
+00:02:27.000 --> 00:02:29.780
+Wat mogen zij doen en welk pad volgt hun audio op dit moment?
+
+00:02:30.040 --> 00:02:31.020
+Dat is een ander model.
+
+00:02:31.240 --> 00:02:32.260
+En hier is het probleem.
+
+00:02:32.420 --> 00:02:34.800
+Uw telefooncentrale deed veel werk dat u nooit hebt gedocumenteerd.
+
+00:02:35.020 --> 00:02:36.420
+Denk aan zoekgroepen, handgroups.
+
+00:02:36.420 --> 00:02:39.020
+Iemand heeft er jaren geleden een geconfigureerd, zodat wanneer de verkoopafdeling wordt gebeld,
+
+00:02:39.100 --> 00:02:40.540
+vijf telefoons in een vaste volgorde overgaan.
+
+00:02:40.660 --> 00:02:43.420
+Niemand weet meer waarom die volgorde zo is, maar het bedrijf is ervan afhankelijk.
+
+00:02:43.600 --> 00:02:44.420
+Denk aan nachtstanden.
+
+00:02:44.660 --> 00:02:46.560
+Om zes uur s'avonds schakelt de centrale om.
+
+00:02:46.800 --> 00:02:49.600
+Gesprekken gaan naar een bandenopname, een mobiel of een beveiligingspost.
+
+00:02:49.800 --> 00:02:53.200
+Iemand heeft dat ingesteld, misschien een facilitaire manager die in 2016 vertrok.
+
+00:02:53.400 --> 00:02:54.660
+Denk aan class of service.
+
+00:02:54.880 --> 00:02:58.480
+De centrale bepaalde wie internationaal mocht bellen, wie servicenummers mocht bellen,
+
+00:02:58.680 --> 00:02:59.880
+wie alleen intern kon bellen.
+
+00:03:00.020 --> 00:03:00.840
+Dat was een regel.
+
+00:03:00.840 --> 00:03:04.760
+Het stond in een configuratiebestand en het handhaafde beleid zonder dat iemand het zo noemde.
+
+00:03:04.940 --> 00:03:06.180
+Dan is er nog gespreksopname.
+
+00:03:06.460 --> 00:03:09.040
+Sommige lijnen werden opgenomen omdat een toezichthouder dat eiste.
+
+00:03:09.260 --> 00:03:10.700
+Niemand zette dat op het projectplan.
+
+00:03:10.920 --> 00:03:13.320
+Het gebeurde jarenlang stilletjes op de achtergrond.
+
+00:03:13.520 --> 00:03:16.920
+En omroepinstallaties, mededelingen in een magazijn, een bel in de laadruimte,
+
+00:03:17.060 --> 00:03:19.860
+een zoomer bij de receptie, allemaal aangestuurd door het telefoonsysteem
+
+00:03:19.860 --> 00:03:21.600
+en allemaal onzichtbaar totdat ze ermee stoppen.
+
+00:03:21.780 --> 00:03:22.880
+Dat is het echte probleem.
+
+00:03:23.060 --> 00:03:25.200
+De telefooncentrale verzorgde niet alleen gesprekken.
+
+00:03:25.340 --> 00:03:26.440
+Het verzorgde gedrag.
+
+00:03:26.640 --> 00:03:27.840
+En gedrag staat niet op een licentielijst.
+
+00:03:27.840 --> 00:03:30.360
+Dus zo zou ik deze migratie insteken.
+
+00:03:30.520 --> 00:03:31.740
+U verplaatst geen functies.
+
+00:03:31.920 --> 00:03:33.120
+U vertaalt gedragingen.
+
+00:03:33.280 --> 00:03:35.000
+Een functie is een post op een lijst.
+
+00:03:35.660 --> 00:03:37.620
+Zoekgroep, voicemail, doorschakelen.
+
+00:03:37.940 --> 00:03:40.760
+Die kunt u in een middag vergelijken met de Teams functielijst.
+
+00:03:40.920 --> 00:03:43.460
+Een gedraging is waar het bedrijf daadwerkelijk op vertrouwt.
+
+00:03:43.640 --> 00:03:46.920
+Wanneer de receptie bezet is, gaat het gesprek na vier keer over naar het backoffice.
+
+00:03:47.080 --> 00:03:49.420
+En als niemand opneemt, gaat het naar een mobiele telefoon.
+
+00:03:49.640 --> 00:03:50.540
+Dat is geen functie.
+
+00:03:50.740 --> 00:03:53.260
+Dat is een gewoonte die de organisatie rond de machine heeft opgebouwd.
+
+00:03:53.420 --> 00:03:56.820
+Teams kan de gewoonte meestal naboodsen, maar alleen als iemand het eerst heeft beschreven.
+
+00:03:56.820 --> 00:03:57.980
+Dat is de verschuiving.
+
+00:03:58.180 --> 00:04:00.160
+In het oude model bezat het systeem de kennis.
+
+00:04:00.380 --> 00:04:02.040
+In het nieuwe model moet jij die bezitten.
+
+00:04:02.220 --> 00:04:05.540
+Je moet het vastleggen, een eigenaar toewijzen en beslissen hoe het wordt herbouwd,
+
+00:04:05.720 --> 00:04:08.620
+want Teams doen precies wat je instelt en niets wat je bent vergeten.
+
+00:04:08.760 --> 00:04:10.480
+Je kunt niet vertalen wat je niet hebt geteld,
+
+00:04:10.680 --> 00:04:14.020
+wat betekent dat de eerste echte stap geen ontwerp is, maar inventarisatie.
+
+00:04:14.700 --> 00:04:17.800
+Inventarisatie, het in kaart brengen van de middelen waarvan je niet wist dat je ze had.
+
+00:04:17.980 --> 00:04:21.420
+Begin met alles te tellen, niet alleen de nummers die bekend zijn, maar alles.
+
+00:04:21.420 --> 00:04:28.120
+DIDS-toestellen, analoge lijnen, lifttelefoons, faxapparaten, alarmkiezers, deurintercoms,
+
+00:04:28.340 --> 00:04:31.180
+analoge adapters verborgen achter een kast in een trappenhuis.
+
+00:04:31.380 --> 00:04:34.540
+Elk onderdeel is een afhankelijkheid en elk zal uiteindelijk opduiken.
+
+00:04:34.720 --> 00:04:38.780
+De enige keuze die je hebt is of het nu in een spreadsheet verschijnt of om 7 uur op de dag van de omschakeling.
+
+00:04:38.960 --> 00:04:40.340
+Dus waar haal je de lijst vandaan?
+
+00:04:40.460 --> 00:04:42.760
+Niet van de PBX-beheerder, tenminste niet alleen van hen.
+
+00:04:42.760 --> 00:04:44.520
+De beheerder weet wat er geconfigureerd is.
+
+00:04:44.700 --> 00:04:47.600
+Ze weten niet altijd wat er nog wordt gebruikt en dat zijn twee heel verschillende lijsten.
+
+00:04:47.840 --> 00:04:50.500
+Daarom haal je belgegevens op van tenminste 90 dagen.
+
+00:04:50.740 --> 00:04:53.680
+Elk inkomend gesprek, elk uitgaand gesprek, elke interne verbinding
+
+00:04:53.680 --> 00:04:56.400
+en dan vergelijk je wat het systeem zegt dat bestaat met wat mensen daadwerkelijk bellen.
+
+00:04:56.500 --> 00:05:00.580
+Je zult toestellen vinden met nulgesprekken, telefoons die niemand heeft aangeraakt sinds het team van verdieping wisselde.
+
+00:05:00.720 --> 00:05:03.860
+Maar je zult ook het tegenovergestelde vinden en dat is de nuttigere ontdekking.
+
+00:05:04.020 --> 00:05:06.680
+Een nummer dat doodlijkt met één inkomend gesprek per maand
+
+00:05:06.680 --> 00:05:12.400
+en dat ene gesprek is de leverancier die een betalingsrunt start of de lijn van de toezichthouder of het alarmbedrijf dat incheckt.
+
+00:05:12.400 --> 00:05:16.980
+90 dagen vangt het meeste op, maar gedrag aan het einde van een kwartaal of jaar kan buiten dat venster vallen.
+
+00:05:17.180 --> 00:05:19.700
+Dus vraag het bedrijf wat er slechts één keer per jaar gebeurt.
+
+00:05:19.900 --> 00:05:23.240
+Iemand weet het altijd, nu heb je een lijst met nummers en dit is het probleem.
+
+00:05:23.380 --> 00:05:25.000
+Een nummer op zichzelf vertelt je niets.
+
+00:05:25.220 --> 00:05:29.460
+Elk nummer heeft een reden om te bestaan, een persoon erachter of een proces en velen hebben geen van beide.
+
+00:05:29.680 --> 00:05:30.440
+Het zijn wezen.
+
+00:05:30.640 --> 00:05:34.240
+Iemand stelde ze in, verliet het bedrijf en de lijn bleef actief omdat niemand het durfde uit te schakelen.
+
+00:05:34.400 --> 00:05:35.700
+Dus ga je op zoek naar eigenaren.
+
+00:05:35.940 --> 00:05:37.280
+Stel voor elk nummer één vraag.
+
+00:05:37.280 --> 00:05:39.040
+Wie wordt er benadeeld als dit stopt met werken?
+
+00:05:39.240 --> 00:05:40.520
+Spreek het antwoord hardop uit.
+
+00:05:40.520 --> 00:05:42.320
+Als het een naam is, schrijf de naam op.
+
+00:05:42.460 --> 00:05:44.560
+Als het een afdeling is, zoek dan een persoon daarbinnen.
+
+00:05:44.720 --> 00:05:48.340
+Als het antwoord niemand is, is dat ook een besluit, maar neem het bewust en laat het goedkeuren.
+
+00:05:48.560 --> 00:05:49.460
+Dit deel is traag.
+
+00:05:49.600 --> 00:05:52.260
+Het gaat gepaard met e-mailketens en ongemakkelijke vergaderingen.
+
+00:05:52.400 --> 00:05:54.480
+Het is ook het goedkoopste werk van het hele project.
+
+00:05:54.700 --> 00:05:57.740
+Elke weeslijn die je nu oplost, is één verrassing minder tijdens de overgang.
+
+00:05:58.000 --> 00:06:00.920
+Vervolgens de integraties, want de PBX stond er niet alleen voor.
+
+00:06:01.080 --> 00:06:04.540
+Hij communiceerde met andere systemen en die gesprekken werden nooit gedocumenteerd.
+
+00:06:04.540 --> 00:06:06.100
+Het waren gewoon dingen die werkten.
+
+00:06:06.100 --> 00:06:08.840
+Een CRM opent een klantendossier wanneer er een oproep binnenkomt.
+
+00:06:08.960 --> 00:06:11.180
+Iemand heeft dat jaren geleden gebouwd met een CTI-koppeling.
+
+00:06:11.400 --> 00:06:14.580
+Voicemail belandt als audiobestand in een mailbox en het team vertrouwt daarop.
+
+00:06:14.680 --> 00:06:17.880
+Het omroepsysteem in het magazijn krijgt een trigger vanaf het telefoonplatform.
+
+00:06:18.060 --> 00:06:21.320
+Een apotheek, een kliniek, een hotelreceptie, een beveiligingsspoort.
+
+00:06:21.480 --> 00:06:23.440
+Elk heeft een stille verbinding met de PBX.
+
+00:06:23.700 --> 00:06:28.180
+Vraag het aan drie groepen, de applicatiebeheerders, de facilitaire mensen en de telefonisten.
+
+00:06:28.180 --> 00:06:30.560
+En ze noemen allemaal iets wat de anderen zijn vergeten.
+
+00:06:30.700 --> 00:06:31.860
+Vraag het ook aan de leverancier.
+
+00:06:32.000 --> 00:06:36.880
+Haal de integratielijst uit het PBX-contract en bekijk licentiemodules, addons en alles met een API-sleutel.
+
+00:06:37.020 --> 00:06:38.860
+Als de licentie het vermeldt, gebruikt ITZ.
+
+00:06:39.060 --> 00:06:40.920
+Nu heb je een flinke stapel papier in handen.
+
+00:06:41.060 --> 00:06:44.340
+Nummers, eigenaren, gebruiksgegevens, integraties, vreemde apparaten.
+
+00:06:44.500 --> 00:06:47.200
+Als het verspreid blijft, raakt het tegen week drie kwijt.
+
+00:06:47.360 --> 00:06:53.440
+Maak dus één document, een register van nummers en doelen, één rij per nummer of reeks en een vaste set kolommen.
+
+00:06:53.440 --> 00:07:05.620
+Het nummer, het type, gebruikerslijn, gedeelde lijn, wachtrij, analoog of speciaal, de eigenaar, het doel, belvolumes, gekoppelde integraties en het teamsdoel dat nu nog leeg is.
+
+00:07:05.960 --> 00:07:10.140
+Die laatste kolom is belangrijk, want later eindigt elke ontwerpbeslissing in dit register.
+
+00:07:10.420 --> 00:07:15.220
+Welk model krijgt het nummer, welke locatie port eert ermee, welke golf verhuist wanneer, welke test bewijst de werking.
+
+00:07:15.440 --> 00:07:17.320
+Dit document overleeft het hele project.
+
+00:07:17.320 --> 00:07:24.420
+Het voedt de port eraanvraag, het Q-tover plan en de afmeldlijst voor de buitengebruikstelling als je moet bewijzen dat niets meer van de oude box afhankelijk is.
+
+00:07:24.640 --> 00:07:27.580
+Behandel het dus als de enige bron van waarheid, niet als bijzaak.
+
+00:07:27.660 --> 00:07:30.620
+En een regel, als een nummer niet in het register staat, verhuist het niet.
+
+00:07:30.800 --> 00:07:34.580
+Dat klinkt streng, maar het dwingt je om de vraag vroeg te stellen terwijl er nog tijd is voor een antwoord.
+
+00:07:34.760 --> 00:07:37.160
+Nu de inventaris bekend is, weet je wat je aansluit.
+
+00:07:37.360 --> 00:07:41.600
+Dat brengt ons bij de eerste grote ontwerpkeuze, hoe teams het publieke telefoonnetwerk bereikt.
+
+00:07:41.780 --> 00:07:43.620
+De drie verbindingsmodellen in vogelvlucht.
+
+00:07:43.620 --> 00:07:46.860
+Teams kan niet op eigen kracht een mobiele telefoon bellen, alleen andere teamsgebruikers.
+
+00:07:47.060 --> 00:07:47.680
+Dat is alles.
+
+00:07:47.860 --> 00:07:50.300
+Om het publieke telefoonnetwerk te bereiken, is een brug nodig.
+
+00:07:50.600 --> 00:07:52.480
+Microsoft biedt u drie manieren om dit op te zetten.
+
+00:07:52.640 --> 00:07:54.940
+Calling plans, operator connect en direct routing.
+
+00:07:55.220 --> 00:07:57.740
+Drie namen, drie productpagina's, drie marketingstrategieën.
+
+00:07:57.880 --> 00:08:00.340
+Laten we de productpagina's overslaan en naar de onderliggende structuur kijken.
+
+00:08:00.540 --> 00:08:02.640
+Elk model beantwoordt dezelfde vier vragen op een andere manier.
+
+00:08:02.840 --> 00:08:03.860
+Wie is de eigenaar van het nummer?
+
+00:08:04.020 --> 00:08:05.060
+Wie is de eigenaar van de trunk?
+
+00:08:05.220 --> 00:08:06.280
+Wie is de eigenaar van de SBC?
+
+00:08:06.540 --> 00:08:08.040
+En wie neemt erop wanneer u een support ticket opent?
+
+00:08:08.200 --> 00:08:09.380
+Laten we beginnen met calling plans.
+
+00:08:09.640 --> 00:08:10.680
+Microsoft is de provider.
+
+00:08:13.620 --> 00:08:14.020
+Microsoft.
+
+00:08:14.220 --> 00:08:17.340
+U hoeft geen SBC te beheren, want het hele traject zit in een cloud.
+
+00:08:17.560 --> 00:08:20.320
+Wanneer er iets misgaat, opent u een ticket bij één bedrijf.
+
+00:08:20.460 --> 00:08:21.560
+Nu, operator connect.
+
+00:08:21.760 --> 00:08:23.320
+Een partner provider is hier de carrier.
+
+00:08:23.620 --> 00:08:27.080
+Deze provider is gecertificeerd door Microsoft en u schakelt deze in via Teams admin.
+
+00:08:27.320 --> 00:08:30.000
+Nummers verschijnen in uw tenant, toegewezen en beheert vanuit dezelfde portal.
+
+00:08:30.220 --> 00:08:31.720
+De trunk is eigendom van de provider.
+
+00:08:31.920 --> 00:08:34.260
+De SBC is ook eigendom van de provider en zij beheren deze.
+
+00:08:34.440 --> 00:08:37.140
+U beheert de commerciële relatie en de provider beheert de techniek.
+
+00:08:37.380 --> 00:08:38.420
+Vervolgens direct routing.
+
+00:08:38.420 --> 00:08:42.000
+U kiest de provider, elke gewenste provider op elke gewenste locatie,
+
+00:08:42.000 --> 00:08:47.440
+en u regelt de SBC, de Session Border Controller, het apparaat tussen uw provider en de SIP-proxies van Microsoft.
+
+00:08:47.700 --> 00:08:50.120
+U beheert de routeringslogica en de certificaten.
+
+00:08:50.360 --> 00:08:54.200
+Wanneer een gesprek mislukt, moet u eerst achterhalen bij welke van de vier partijen het probleem ligt.
+
+00:08:54.420 --> 00:08:55.440
+Zet ze nu eens op een rij.
+
+00:08:55.680 --> 00:08:58.840
+Bij calling plans beheert u bijna niets en bent u afhankelijk van één leverancier.
+
+00:08:59.060 --> 00:09:03.240
+Bij operator connect beheert u het contract en het beleid en de provider beheert de infrastructuur.
+
+00:09:03.460 --> 00:09:06.300
+Bij direct routing beheert u het ontwerp, het apparaat en het risico.
+
+00:09:06.300 --> 00:09:08.280
+Dat is de werkelijke essentie van de keuze.
+
+00:09:08.460 --> 00:09:10.120
+Het is geen vergelijking van functies.
+
+00:09:10.320 --> 00:09:14.020
+Als u de marketingtaal weglaat, blijft er een afweging over tussen controle en gemak.
+
+00:09:14.160 --> 00:09:17.040
+Elke stap richting meer controle geeft u meer zaken om in te richten,
+
+00:09:17.260 --> 00:09:19.580
+en elk van die zaken is nu iets wat u draaiende moet houden.
+
+00:09:19.740 --> 00:09:22.940
+De vraag die u moet vasthouden is dus niet, welk model heeft de beste functies.
+
+00:09:23.180 --> 00:09:24.500
+Dat is de verkeerde benadering.
+
+00:09:24.720 --> 00:09:28.000
+De betere vraag is, voor welk deel van de spraakvoorziening wilt u verantwoordelijk zijn?
+
+00:09:28.160 --> 00:09:30.420
+Calling plans neemt de verantwoordelijkheid uit uw handen.
+
+00:09:30.600 --> 00:09:32.980
+Direct routing legt die verantwoordelijkheid juist bij u neer.
+
+00:09:32.980 --> 00:09:36.960
+Operator Connect zit hier tussenin. Het draagt de zware lasten over terwijl u de commerciële controle behoudt.
+
+00:09:37.040 --> 00:09:38.840
+Nog één punt, en dat wordt vaak over het hoofd gezien.
+
+00:09:39.000 --> 00:09:40.500
+U hoeft niet voor slechts één optie te kiezen.
+
+00:09:40.680 --> 00:09:42.440
+Veel tenants gebruiken er twee of meer tegelijkertijd.
+
+00:09:42.660 --> 00:09:44.260
+Dat is geen teken van een rommelig ontwerp.
+
+00:09:44.340 --> 00:09:46.300
+Het is meestal een teken van een eerlijk ontwerp.
+
+00:09:46.420 --> 00:09:50.700
+Denk aan een bedrijf met een hoofdkantoor, enkele nevenvestigingen en activiteiten in zes landen.
+
+00:09:50.700 --> 00:09:56.300
+Calling plans zijn geschikt voor een klein kantoor in een land waar Microsoft nummers verkoopt en waar geen speciale wensen zijn.
+
+00:09:56.520 --> 00:10:00.200
+Operator Connect kan de regio's dekken waar een provider al het contract beheert.
+
+00:10:00.200 --> 00:10:05.340
+Direct routing kan de locatie met verouderde apparatuur dekken of het land waar geen gecertificeerde provider is.
+
+00:10:05.540 --> 00:10:07.940
+Elke regio krijgt het model dat bij de beperkingen past.
+
+00:10:08.160 --> 00:10:11.260
+Dezelfde tenant, dezelfde gebruikers, dezelfde Teams Client op het scherm.
+
+00:10:11.440 --> 00:10:14.300
+Het verschil zit aan de achterkant in hoe het gesprek het pand verlaat.
+
+00:10:14.460 --> 00:10:15.060
+Dat is prima.
+
+00:10:15.320 --> 00:10:17.020
+Teams routeert op basis van beleid.
+
+00:10:17.020 --> 00:10:22.560
+Een gebruiker in het ene land kan het ene model gebruiken en de ander een ander model, zonder dat ze daar iets van merken.
+
+00:10:22.740 --> 00:10:25.140
+Maar combineren kost iets en dat moet je vooraf benoemen.
+
+00:10:25.140 --> 00:10:30.280
+Elk extra model voegt een ondersteuningspad, een set limieten en een plek om te zoeken bij storingen toe.
+
+00:10:30.480 --> 00:10:34.960
+Combineer alleen als de feiten erom vragen, niet omdat elk regionaal team een eigen voorkeur heeft.
+
+00:10:35.200 --> 00:10:36.140
+Dat is het overzicht.
+
+00:10:36.380 --> 00:10:39.460
+Drie modellen, één vraag over eigenaarschap, op vier manieren gesteld.
+
+00:10:39.640 --> 00:10:42.620
+De mogelijkheid om ze te combineren, zolang je kunt uitleggen waarom.
+
+00:10:42.820 --> 00:10:44.440
+Laten we ze nu één voor één doorlopen.
+
+00:10:44.660 --> 00:10:49.120
+We beginnen met de simpelste, omdat de beperkingen daarvan laten zien waarom de andere twee bestaan.
+
+00:10:49.300 --> 00:10:51.700
+Calling plans, eenvoud en waar de grens ligt.
+
+00:10:51.880 --> 00:10:54.040
+Calling plans is het model met het kortste traject.
+
+00:10:54.040 --> 00:10:57.940
+Je koopt een licentie, Microsoft geeft de gebruiker een nummer en een bundel minuten.
+
+00:10:58.180 --> 00:10:59.300
+Dat is het hele ontwerp.
+
+00:10:59.440 --> 00:11:02.540
+Geen SBC, geen contract met een provider, geen certificaten om te vernieuwen.
+
+00:11:02.720 --> 00:11:06.740
+Als een gesprek mislukt, open je één ticket bij één bedrijf en kan niemand naar een andere leverancier wijzen.
+
+00:11:06.900 --> 00:11:08.760
+Voor veel locaties is dat precies wat je wilt.
+
+00:11:08.940 --> 00:11:11.320
+Maar de echte beperking is niet het product, het is de kaart.
+
+00:11:11.620 --> 00:11:14.320
+Microsoft verkoopt calling plans in een beperkt aantal landen.
+
+00:11:14.520 --> 00:11:17.180
+Binnen elk land verkopen ze een beperkt aantal nummertypes.
+
+00:11:17.420 --> 00:11:21.800
+Misschien lokale geografische nummers, op sommige plekken gratis nummers, andere types helemaal niet.
+
+00:11:21.800 --> 00:11:26.560
+Voordat je iets ontwerpt, controleer je twee lijsten, waar Microsoft nummers levert en welke soorten.
+
+00:11:26.680 --> 00:11:30.080
+Als jouw land of nummertype niet op de lijst staat, stopt het gesprek daar.
+
+00:11:30.320 --> 00:11:32.340
+Geen enkele goede planning kan dat verhelpen.
+
+00:11:32.600 --> 00:11:33.760
+Dan zijn er nog de minuten.
+
+00:11:33.940 --> 00:11:37.960
+Calling plans hebben een nationale bundel en in sommige regio's ook een internationale.
+
+00:11:38.120 --> 00:11:41.280
+Die bundels worden gedeeld binnen de tenant en zijn per licentie berekend.
+
+00:11:41.460 --> 00:11:43.320
+Een rustig kantoor bereikt die limiet nooit.
+
+00:11:43.560 --> 00:11:45.400
+Een drug outbound team verbruikt ze snel.
+
+00:11:45.600 --> 00:11:48.800
+Je haalt het gebruik uit je oproepgegevens die je tijdens de inventarisatie hebt verzameld...
+
+00:11:49.320 --> 00:11:50.900
+...en vergelijkt die met wat de licenties je bieden.
+
+00:11:50.900 --> 00:11:54.060
+Als de aantallen niet kloppen, koop je er meer of kies je een ander model.
+
+00:11:54.280 --> 00:11:57.560
+Wat betreft portering, je kunt bestaande nummers meenemen naar belschema's...
+
+00:11:57.560 --> 00:12:00.600
+...maar Microsoft accepteert alleen bepaalde nummertypen en wijst de rest af.
+
+00:12:00.760 --> 00:12:03.900
+Gewone geografische nummers op een schone account worden meestal geaccepteerd.
+
+00:12:04.080 --> 00:12:09.300
+Bij speciale reeksen, ongebruikelijke formaten en nummers met complexe providerafspraken worden aanvragen afgewezen.
+
+00:12:09.640 --> 00:12:10.580
+Controleer het register.
+
+00:12:10.860 --> 00:12:14.940
+Elk nummer heeft een type nodig en elk type heeft een goedkeuring nodig voordat je iemand een datum belooft.
+
+00:12:15.160 --> 00:12:16.240
+Waar past dit model dan?
+
+00:12:16.240 --> 00:12:20.620
+Kleine locaties, een filiaal met 10 personen dat alleen een nummer en keystone nodig heeft.
+
+00:12:20.820 --> 00:12:25.540
+Landen waar je slechts een handjevol gebruikers hebt en geen reden om een lokaal providercontract te tekenen.
+
+00:12:25.740 --> 00:12:29.060
+Greenfield locaties waar geen oude PBX is om mee samen te werken.
+
+00:12:29.340 --> 00:12:31.860
+En pilots omdat je een gebruiker in een middag kunt laten bellen.
+
+00:12:32.120 --> 00:12:37.240
+Wat een snelle manier is om de client, het netwerk en de gebruikerservaring te testen voordat je je aan iets groters verbindt.
+
+00:12:37.380 --> 00:12:39.060
+Dat is ook hoe je ziet waar het misgaat.
+
+00:12:39.200 --> 00:12:42.080
+Het gaat mis wanneer verouderde apparatuur verbonden moet blijven.
+
+00:12:42.080 --> 00:12:46.780
+Een belschema pad heeft geen plek om een analoge gateway of een behouden PBX aan te sluiten.
+
+00:12:46.980 --> 00:12:51.440
+Het gaat mis bij speciale nummers, de korte codes en servicelijnen die alleen een provider kan leveren.
+
+00:12:51.580 --> 00:12:56.000
+Het gaat mis bij vreemde belpatronen, zoals een locatie die elke ochtend op hetzelfde moment een explosie aan oproepen verstuurt.
+
+00:12:56.160 --> 00:13:00.560
+Het gaat mis bij een hoog uitgaand volume, waarbij de minutenbundel niet langer een cijfer op een pagina is, maar een echte rekening wordt.
+
+00:13:00.760 --> 00:13:02.440
+Merk op wat deze situaties gemeen hebben.
+
+00:13:02.660 --> 00:13:06.600
+Elk is een plek waar je het belpad moet vormgeven en belschema's staan niet toe dat je dat vormgeeft.
+
+00:13:06.820 --> 00:13:08.320
+Dat is de prijs voor de eenvoud.
+
+00:13:08.320 --> 00:13:11.080
+Je gaf de controle op en kreeg er één ticket voor terug.
+
+00:13:11.260 --> 00:13:13.520
+Voor veel organisaties is dat een eerlijke ruil.
+
+00:13:13.740 --> 00:13:17.320
+Voor anderen werkt het slechts op bepaalde plekken, wat leidt tot de logische volgende vraag.
+
+00:13:17.480 --> 00:13:21.700
+Als Microsoft niet je provider wordt, kan iemand anders dat dan zijn zonder dat je zelf de infrastructuur hoeft op te bouwen.
+
+00:13:21.900 --> 00:13:23.340
+Daar is Operator Connect voor.
+
+00:13:23.560 --> 00:13:26.000
+Operator Connect is door de provider beheerde integratie.
+
+00:13:26.200 --> 00:13:29.000
+Operator Connect verplaatst de infrastructuur naar iemand die deze al heeft.
+
+00:13:29.260 --> 00:13:29.900
+Zo werkt het.
+
+00:13:30.180 --> 00:13:31.860
+Microsoft certificeert een provider.
+
+00:13:32.120 --> 00:13:34.620
+Die provider verschijnt in een lijst in het Teams beheercentrum.
+
+00:13:34.820 --> 00:13:37.980
+Je kiest ze, accepteert de voorwaarden en de provider doet de rest aan hun kant.
+
+00:13:37.980 --> 00:13:39.620
+Hun nummers verschijnen in je tenant.
+
+00:13:39.820 --> 00:13:43.140
+Je wijst ze toe aan gebruikers vanuit dezelfde portal die je al voor al het andere gebruikt.
+
+00:13:43.340 --> 00:13:46.100
+Geen SIP trunk om te configureren, geen certificaten om te achterhalen.
+
+00:13:46.220 --> 00:13:48.840
+Vanuit het beheerdersaccount lijkt het een functie die je gewoon inschakelt.
+
+00:13:49.000 --> 00:13:50.980
+En achter die schakelaar beheert de provider veel.
+
+00:13:51.220 --> 00:13:52.480
+Zij beheren de SBC's.
+
+00:13:52.660 --> 00:13:56.620
+Zij bouwen de trunks naar Microsoft's cloud en beslissen hoe die verbindingen blijven werken als een link uitvalt.
+
+00:13:56.860 --> 00:14:01.660
+Zij beheren ook de levenscyclus van nummers, bestellen, porteren, vrijgeven en verplaatsen tussen locaties.
+
+00:14:01.880 --> 00:14:07.560
+Vaak beheren ze ook de mediapaden, inclusief bypass, zodat audio een kortere route neemt dan via een centrale hub.
+
+00:14:07.560 --> 00:14:08.720
+Dat is de overdracht.
+
+00:14:08.960 --> 00:14:10.780
+Jij behoudt het beleid en de gebruikers.
+
+00:14:10.980 --> 00:14:12.820
+De provider behoudt de infrastructuur.
+
+00:14:13.040 --> 00:14:15.620
+Nu de commerciële kant, want die is vaak doorslaggevend.
+
+00:14:15.820 --> 00:14:21.860
+De meeste organisaties hebben al een provider, een contract, tarieven, een accountmanager en een jarenlange factuurhistorie.
+
+00:14:22.080 --> 00:14:25.460
+Met Operator Connect behoud je die relatie als je provider gecertificeerd is.
+
+00:14:25.680 --> 00:14:28.860
+Zelfde bedrijf, zelfde commerciële voorwaarden, nieuw integratiepunt.
+
+00:14:28.860 --> 00:14:35.840
+En als je in meerdere landen opereert, kan een provider met lokale aanwezigheid die vaak onder één overeenkomst dekken met lokale nummers en support teams.
+
+00:14:36.100 --> 00:14:37.620
+Dat is belangrijker dan het klinkt.
+
+00:14:37.720 --> 00:14:40.280
+Een lokale provider kent de lokale porteringsregels.
+
+00:14:40.520 --> 00:14:44.120
+Ze weten welke nummerreeksen zich vreemd gedragen en welke toezichthouder welk formulier vereist.
+
+00:14:44.300 --> 00:14:48.200
+Je betaalt evenzeer voor die kennis als voor de minuten, maar er zijn grenzen en die neem je allemaal over.
+
+00:14:48.400 --> 00:14:50.300
+Je bent afhankelijk van het tempo van de provider.
+
+00:14:50.480 --> 00:14:54.460
+Als Microsoft nieuwe belmogelijkheden uitbrengt, moet de provider die ondersteunen voordat jij ze kunt gebruiken.
+
+00:14:54.680 --> 00:14:56.740
+Sommigen doen dat snel, anderen doen er kwartalen over.
+
+00:14:56.740 --> 00:14:58.540
+Je krijgt de functiezet van de provider.
+
+00:14:58.780 --> 00:15:03.940
+Niet elke gecertificeerde provider biedt alle mogelijkheden en de verschillen staan zelden op de eerste pagina van het voorstel.
+
+00:15:04.120 --> 00:15:12.340
+Vraag dus direct welke nummertypes kun je leveren, welke opties voor noodoproepen ondersteun je, hoe ga je om met een uitgevallen trunk, en je krijgt de landenlijst van de provider.
+
+00:15:12.920 --> 00:15:15.040
+Certificering is per provider en dekking is per land.
+
+00:15:15.200 --> 00:15:18.160
+Een aanbieder kan sterk zijn in Europa en afwezig in Zuidoost-Azië.
+
+00:15:18.320 --> 00:15:22.920
+Check dus de kaart tegenover je eigen inventaris, locatie voor locatie, voordat je een plan bouwt rond één naam.
+
+00:15:23.040 --> 00:15:25.680
+Er is ook een kwotumlimiet omdat de provider de SBC beheert.
+
+00:15:25.680 --> 00:15:27.460
+Je kunt het belpad niet zelf vormgeven.
+
+00:15:27.640 --> 00:15:30.100
+Moet je een verouderde telefooncentrale op dezelfde trunk aansluiten?
+
+00:15:30.260 --> 00:15:33.780
+Heb je een ongebruikelijk nummerformaat of een aangepaste roteringsregel voor één specifieke locatie nodig?
+
+00:15:33.960 --> 00:15:36.200
+Dat is meestal waar Operator Connect tekort schiet.
+
+00:15:36.380 --> 00:15:41.900
+Je werkt binnen het ontwerp van de provider en dat is gebouwd voor de meeste klanten, niet specifiek voor die van jou.
+
+00:15:42.100 --> 00:15:43.100
+Dus wanneer wint het?
+
+00:15:43.240 --> 00:15:48.000
+Het wint wanneer je een internationaal netwerk hebt en ondersteuning op carrierniveau wilt zonder een SIP-team aan te nemen.
+
+00:15:48.200 --> 00:15:52.360
+Het wint wanneer u al een gecertificeerde provider vertrouwt en uw behoeftes standaard zijn gebruikers,
+
+00:15:52.360 --> 00:15:55.260
+wachtrijen, automatische receptionisten en standaardnummers.
+
+00:15:55.400 --> 00:16:00.260
+En het wint wanneer de mensen die dagelijks de spraakdiensten beheren Microsoft 365 beheerder zijn, geen telecom-engineers.
+
+00:16:00.420 --> 00:16:01.640
+En dat is een grote groep.
+
+00:16:01.720 --> 00:16:04.400
+Veel organisaties voldoen aan die beschrijving, maar sommigen niet.
+
+00:16:04.620 --> 00:16:07.740
+Sommigen hebben een behouden PBX die twee jaar lang naast Teams moet blijven bestaan.
+
+00:16:07.980 --> 00:16:10.220
+Sommigen bevinden zich in een land zonder gecertificeerde provider.
+
+00:16:10.500 --> 00:16:13.080
+Sommigen hebben roteringsregels die geen enkel standaardproduct kan uitvoeren.
+
+00:16:13.240 --> 00:16:15.320
+Voor hen is het uitbesteden van de techniek geen optie.
+
+00:16:15.320 --> 00:16:17.780
+U moet het zelf in beheer houden, en dat is direct routing.
+
+00:16:18.000 --> 00:16:20.320
+Direct routing, controle, en de prijs van die controle.
+
+00:16:20.540 --> 00:16:22.920
+Direct routing is het model waarbij u zelf eigenaar bent van het pad.
+
+00:16:23.080 --> 00:16:24.100
+Hier is de definitie.
+
+00:16:24.240 --> 00:16:27.440
+U heeft een SBC, u heeft een of meer SIP trunks van een provider naar keuze,
+
+00:16:27.660 --> 00:16:30.280
+en u heeft roteringslogica die bepaalt waar elk gesprek heen gaat.
+
+00:16:30.460 --> 00:16:34.720
+Uw SBC verbindt met de SIP-proxies van Microsoft en Teams stuurt gesprekken over die verbinding.
+
+00:16:35.000 --> 00:16:36.140
+Dat is het hele ontwerp.
+
+00:16:36.280 --> 00:16:38.440
+Drie onderdelen die u beheert, verbonden via SIP.
+
+00:16:38.580 --> 00:16:39.740
+Wat levert die controle u op?
+
+00:16:39.920 --> 00:16:41.460
+Ten eerste, aangepaste routering.
+
+00:16:41.460 --> 00:16:45.420
+U kunt gesprekken naar verschillende providers sturen op basis van bestemming, tijdstip of kosten.
+
+00:16:45.580 --> 00:16:47.120
+Ten tweede, coexistentie.
+
+00:16:47.240 --> 00:16:50.040
+Een behouden PBX kan verbinding maken met dezelfde SBC,
+
+00:16:50.280 --> 00:16:53.700
+wat betekent dat Teams en het oude systeem nummers kunnen delen tijdens een lange migratie.
+
+00:16:53.840 --> 00:16:59.320
+Ten derde, ongebruikelijke nummerformats, speciale servicecodes en afwijkende kiespatronen die geen standaardproduct verwacht.
+
+00:16:59.480 --> 00:17:01.060
+En ten vierde, strikt beleid.
+
+00:17:01.220 --> 00:17:03.900
+U bepaalt wat de grens oversteekt en wat daar wordt geblokkeerd.
+
+00:17:04.080 --> 00:17:07.500
+Al deze punten zijn gebieden waar calling plans en operator connect nee zeggen.
+
+00:17:07.760 --> 00:17:11.120
+Direct routing zegt ja als u het kunt bouwen, en die as is de prijs.
+
+00:17:11.120 --> 00:17:12.580
+Begin met certificaten.
+
+00:17:12.760 --> 00:17:16.180
+De SBC heeft een publiek certificaat nodig van een goedgekeurde instantie,
+
+00:17:16.380 --> 00:17:18.520
+gekoppeld aan een naam die Microsoft kan verifiëren.
+
+00:17:18.660 --> 00:17:21.160
+Het verloopt, iemand moet het vernieuwen, en als niemand dat doet,
+
+00:17:21.420 --> 00:17:24.140
+stoppen gesprekken niet langzaam, maar precies op het moment van verloop.
+
+00:17:24.280 --> 00:17:25.120
+Dan de hardslag.
+
+00:17:25.580 --> 00:17:29.500
+Microsoft's proxies sturen SIP-options-pinks naar uw SBC en uw SBC-antwoord.
+
+00:17:29.660 --> 00:17:33.800
+Als die pinks falen, markeert Teams de route als down en gaan gesprekken elders heen of nergens naartoe.
+
+00:17:33.960 --> 00:17:38.100
+Dus de firewall moet het juiste verkeer van de juiste adressen in beide richtingen toestaan.
+
+00:17:38.100 --> 00:17:42.400
+Een verkeerde regel en de trunk lijkt dood terwijl al het andere prima lijkt, en dan is er nog patching.
+
+00:17:42.560 --> 00:17:45.700
+Een SBC is een beveiligingsgrens die gericht is op het publieke internet.
+
+00:17:45.900 --> 00:17:49.100
+Het heeft firmware-updates nodig en updates vereisen een onderhoudsvenster,
+
+00:17:49.320 --> 00:17:52.880
+en onderhoudsvensters vereisen iemand die weet hoe een mislukte update er om twee uur uitziet.
+
+00:17:53.040 --> 00:17:54.660
+En dat wijst op de werkelijke kosten.
+
+00:17:54.920 --> 00:17:58.860
+Je hebt mensen nodig die SIP begrijpen, geen Teams-beheerders, geen netwerk-generalisten,
+
+00:17:59.040 --> 00:18:04.600
+maar mensen die een SIP-trace kunnen lezen, een foutieve header spotten en aan een provider kunnen uitleggen waarom hun invite wordt afgewezen.
+
+00:18:04.600 --> 00:18:09.340
+Als je die niet hebt, huur je ze in of besteed je het uit, wat leidt tot de keuze die niemand vroeg wil maken,
+
+00:18:09.540 --> 00:18:11.260
+host het SBC of zelfbeheerd.
+
+00:18:11.480 --> 00:18:16.460
+Bij een zelfbeheerde SBC is de box van jou, fysiek of virtueel in jouw datacenter of jouw cloud.
+
+00:18:16.700 --> 00:18:20.780
+Jij beheert de configuratie, de certificaten, het patchen en de capaciteitsplanning.
+
+00:18:20.980 --> 00:18:23.140
+Je krijgt de meeste vrijheid en het meeste werk.
+
+00:18:23.380 --> 00:18:29.420
+Bij een host het SBC beheert een aanbieder het apparaat voor je, vaak in hun cloud, vaak met een managed service eromheen.
+
+00:18:29.420 --> 00:18:35.400
+Jij bepaalt nog steeds de routering en kiest de provider, maar iemand anders vernieuwt het certificaat en voert de patch uit.
+
+00:18:35.640 --> 00:18:37.980
+Dezelfde direct routing, heel andere weekenden.
+
+00:18:38.120 --> 00:18:39.080
+En nu de valkuil.
+
+00:18:39.280 --> 00:18:43.760
+Het heet gedeelde verantwoordelijkheid en het treft Teams die aannemen dat omdat Microsoft het ondersteunt.
+
+00:18:43.940 --> 00:18:45.300
+Het hele traject is afgedekt.
+
+00:18:45.540 --> 00:18:46.220
+Dat is niet zo.
+
+00:18:46.460 --> 00:18:47.620
+Microsoft ondersteunt Teams.
+
+00:18:47.780 --> 00:18:49.540
+Microsoft ondersteunt zijn eigen SIP-proxies.
+
+00:18:49.780 --> 00:18:52.840
+Microsoft ondersteunt jouw SBC niet en ondersteunt jouw provider niet.
+
+00:18:52.980 --> 00:18:54.900
+Dus als een gesprek mislukt, gebeurt het volgende.
+
+00:18:55.080 --> 00:18:58.000
+Je opent een ticket bij Microsoft, zij controleren hun kant en alles is in orde.
+
+00:18:58.000 --> 00:19:00.100
+Ze vertellen je beleefd dat het probleem ergens anders ligt.
+
+00:19:00.240 --> 00:19:02.020
+Je opent een ticket bij de SBC-leverancier.
+
+00:19:02.220 --> 00:19:03.120
+Zij vragen om logs.
+
+00:19:03.340 --> 00:19:04.520
+De logs wijzen naar de provider.
+
+00:19:04.740 --> 00:19:07.380
+De provider zegt dat het gesprek hen nooit in het juiste formaat heeft bereikt.
+
+00:19:07.580 --> 00:19:10.560
+Vier partijen en elk heeft een redelijk antwoord dat eindigt met niet bij ons.
+
+00:19:10.740 --> 00:19:15.780
+Iemand moet het hele traject beheren, een aangewezen team met toegang tot elk loogbestand en de autoriteit om elke leverancier aan te sturen.
+
+00:19:15.960 --> 00:19:19.460
+Als die persoon er op dag één niet is, wordt die wel uitgevonden tijdens de eerste grote storing.
+
+00:19:19.740 --> 00:19:21.380
+Dat is het eerlijke beeld van direct routing.
+
+00:19:21.640 --> 00:19:24.600
+Het is het meest flexibele model en het enige dat in elk afwijkend geval past.
+
+00:19:24.600 --> 00:19:26.400
+Maar flexibiliteit is niet gratis.
+
+00:19:26.540 --> 00:19:28.600
+Je betaalt ervoor met vaardigheden, tooling en verantwoordelijkheid.
+
+00:19:29.280 --> 00:19:32.800
+Je hebt dus drie modellen en drie verschillende antwoorden op wie het risico draagt.
+
+00:19:32.960 --> 00:19:35.420
+De vraag is nu hoe je tussen hen kiest zonder te gokken.
+
+00:19:36.980 --> 00:19:39.080
+Het model kiezen, een beslissingskader.
+
+00:19:39.380 --> 00:19:40.700
+Vier vragen bepalen dit.
+
+00:19:40.940 --> 00:19:42.020
+Stel ze in volgorde.
+
+00:19:42.240 --> 00:19:43.380
+De volgorde doet ertoe.
+
+00:19:43.580 --> 00:19:44.040
+Vraag 1.
+
+00:19:44.160 --> 00:19:45.100
+Waar zijn de gebruikers?
+
+00:19:45.300 --> 00:19:47.980
+Niet waar het hoofdkantoor is, maar waar de mensen zitten, land voor land.
+
+00:19:48.180 --> 00:19:49.800
+Leg je register naast de dekkingslijsten.
+
+00:19:49.980 --> 00:19:51.480
+Kan Microsoft daar nummers leveren?
+
+00:19:51.480 --> 00:19:53.560
+Is daar een gecertificeerde provider actief?
+
+00:19:53.700 --> 00:19:56.280
+Sommige landen hebben beide, sommige hebben er één en een paar hebben er geen.
+
+00:19:56.440 --> 00:19:59.200
+Die enkele controle schrapt opties nog voordat je ergens over hebt gedebatteerd.
+
+00:19:59.360 --> 00:20:02.800
+Een land zonder belplannen en zonder gecertificeerde provider is een direct routing land.
+
+00:20:02.960 --> 00:20:04.140
+De kaart neemt de beslissing.
+
+00:20:04.360 --> 00:20:04.820
+Vraag 2.
+
+00:20:04.940 --> 00:20:05.580
+Wat vervang je?
+
+00:20:05.740 --> 00:20:07.160
+Kijk naar je inventarisatie.
+
+00:20:07.360 --> 00:20:11.200
+Als het bestand bestaat uit gebruikers, wachtrijen en standaardnummers, heb je flexibiliteit.
+
+00:20:11.420 --> 00:20:18.760
+Maar als het analoge apparatuur, een behouden PBX, afwijkende nummerreeksen of een contactcenter platform met een SIP-koppeling bevat, heb je het veld al verkleind.
+
+00:20:18.760 --> 00:20:20.640
+Die dingen hebben een aansluitpunt nodig.
+
+00:20:20.900 --> 00:20:22.160
+Belplannen hebben zo'n plek niet.
+
+00:20:22.380 --> 00:20:25.300
+Operator Connect heeft er alleen een als de provider bereid is die te bouwen.
+
+00:20:25.500 --> 00:20:28.260
+Direct routing is waar ze verbinding maken zonder toestemming te vragen.
+
+00:20:28.460 --> 00:20:28.940
+Vraag 3.
+
+00:20:29.080 --> 00:20:30.620
+Wie beheert de spraakvoorziening dagelijks?
+
+00:20:30.860 --> 00:20:31.740
+Wees hier eerlijk in.
+
+00:20:31.940 --> 00:20:35.740
+Niet wie het zou moeten doen, maar wie het daadwerkelijk doet op dinsdagochtend om 8 uur als een verbinding wegvalt.
+
+00:20:35.940 --> 00:20:40.940
+Als het antwoordje Microsoft 365 beheerders zijn, kunnen zij belplannen en Operator Connect beheren.
+
+00:20:41.100 --> 00:20:45.160
+Als het antwoord een telecomteam is dat voor de lolsip traces leest, past direct routing.
+
+00:20:45.160 --> 00:20:49.740
+En als het antwoord, we kijken wel, is, dan heb je een risico gevonden dat geen enkel model oplost.
+
+00:20:49.940 --> 00:20:50.420
+Vraag 4.
+
+00:20:50.580 --> 00:20:55.140
+Wat moet er integreren met opname platforms, CRM-koppelingen, paging en fraudebestrijding?
+
+00:20:55.340 --> 00:20:58.920
+Elk punt is een vereiste met een eigenaar en elk punt beperkt de opties verder.
+
+00:20:59.200 --> 00:21:02.340
+Sommige werken in elk model, andere alleen waar jij de SBC beheert.
+
+00:21:02.560 --> 00:21:04.260
+Zet de antwoorden nu in de juiste volgorde.
+
+00:21:04.540 --> 00:21:12.780
+Land eerst vanwege de harde grens, apparatuur als tweede vanwege de technische grens, vaardigheden als derde vanwege de menselijke grens, risico als laatste omdat dat overblijft als de rest besproken is.
+
+00:21:12.980 --> 00:21:14.260
+Merk op wat die volgorde doet.
+
+00:21:14.260 --> 00:21:16.360
+Het voorkomt dat de luidste mening wint.
+
+00:21:16.560 --> 00:21:21.460
+Niemand kan roepen dat we direct routing moeten gebruiken omdat het het meest flexibel is, voordat de kaart is gecontroleerd.
+
+00:21:21.660 --> 00:21:23.220
+Laten we een paar patronen doorlopen.
+
+00:21:23.420 --> 00:21:26.860
+Een gereguleerd bedrijf, bijvoorbeeld in de bankensector of zorgopname is verplicht.
+
+00:21:27.140 --> 00:21:28.320
+Datalocatie wordt gecontroleerd.
+
+00:21:28.520 --> 00:21:30.400
+Belpaden moeten mogelijk binnen bepaalde grenzen blijven.
+
+00:21:30.600 --> 00:21:36.220
+Dat stuurt aan op direct routing of op een provider via Operator Connect die dezelfde controle schriftelijk kan aantonen.
+
+00:21:36.500 --> 00:21:40.840
+Belplannen kunnen werken voor gebruikers die geen opname nodig hebben, maar zelden voor iedereen.
+
+00:21:40.840 --> 00:21:48.840
+Een winkelketen, honderden kleine locaties, elk met een analoge lijn voor een betaalautomaat of alarm, plus een handvol hoofdkantoren met standaard kantoorwerkplekken.
+
+00:21:49.560 --> 00:21:50.980
+Hier is de splitsing natuurlijk.
+
+00:21:51.220 --> 00:21:57.260
+Operator Connect of belplannen voor de kantoren, direct routing of een gateway daarachter voor de winkels met de analoge last.
+
+00:21:57.460 --> 00:22:03.600
+Een wereldwijde fabrikant, fabrieken in een dozijn landen, elk met zijn eigen providergeschiedenis, eigen paging en eigen lift telefoons.
+
+00:22:03.600 --> 00:22:05.640
+Geen enkel model dekt de gehele lading.
+
+00:22:05.820 --> 00:22:11.300
+Verwacht een mix met direct routing voor de lastige locaties en een gecertificeerde provider voor de regio's waar standaard bellenvol staat.
+
+00:22:11.520 --> 00:22:13.560
+Nu de insteek voor de directieleden in de zaal.
+
+00:22:13.700 --> 00:22:14.920
+U koopt geen belminuten.
+
+00:22:15.140 --> 00:22:16.980
+Minuten zijn slechts een regel op een factuur.
+
+00:22:17.220 --> 00:22:20.440
+Waar u over beslist, is wie het operationele risico voor spraak draagt.
+
+00:22:20.660 --> 00:22:24.260
+Bij Calling Plans draagt Microsoft het meeste risico en accepteert u hun limieten.
+
+00:22:24.500 --> 00:22:28.400
+Bij Operator Connect draagt de provider de infrastructuur en accepteert u die van hen.
+
+00:22:28.620 --> 00:22:32.160
+Bij direct routing draagt u het zelf en accepteert u de bijbehorende kosten.
+
+00:22:32.160 --> 00:22:37.000
+Leg het zo uit aan het leiderschap en het gesprek verschuift van prijs naar verantwoordelijkheid.
+
+00:22:37.360 --> 00:22:39.320
+Laatste stap, leg de beslissing vast.
+
+00:22:39.580 --> 00:22:41.280
+Welk model voor welke landen en waarom?
+
+00:22:41.480 --> 00:22:42.900
+Schrijf vervolgens het exitplan.
+
+00:22:43.140 --> 00:22:46.140
+Als deze keuze over drie jaar niet meer werkt, hoe ziet een overstap er dan uit?
+
+00:22:46.340 --> 00:22:47.540
+Welke nummers zijn porteerbaar?
+
+00:22:47.740 --> 00:22:49.200
+Welke contracten hebben opzegtermijnen?
+
+00:22:49.380 --> 00:22:51.180
+Welke onderdelen zijn gebonden aan één leverancier?
+
+00:22:51.340 --> 00:22:53.080
+Een beslissing zonder exitplan is een gok.
+
+00:22:53.200 --> 00:22:55.040
+Een beslissing met exitplan is een strategie.
+
+00:22:55.180 --> 00:22:57.760
+En welk model u ook kiest, één ding geldt voor allemaal.
+
+00:22:57.960 --> 00:22:58.440
+Het nummer.
+
+00:22:58.720 --> 00:23:01.680
+Dit is het eerste wat gebruikers merken en waar u de minste controle over heeft.
+
+00:23:01.680 --> 00:23:03.560
+Dus het volgende onderwerp is porteren.
+
+00:23:04.020 --> 00:23:04.460
+Nummerportering.
+
+00:23:04.700 --> 00:23:06.180
+Waarom het het kritieke pad vormt.
+
+00:23:06.300 --> 00:23:07.740
+Elk projectplan heeft een tijdlijn.
+
+00:23:07.920 --> 00:23:09.360
+De portering heeft zijn eigen tijdlijn.
+
+00:23:09.540 --> 00:23:11.100
+Een nummerportering is een wettelijk proces.
+
+00:23:11.320 --> 00:23:14.680
+Het verloopt tussen providers onder regels van nationale toezichthouders en uw projectmanager
+
+00:23:14.680 --> 00:23:15.680
+heeft geen invloed op de planning.
+
+00:23:15.880 --> 00:23:17.040
+U kunt het niet escaleren.
+
+00:23:17.220 --> 00:23:18.440
+U kunt geen middelen toevoegen.
+
+00:23:18.620 --> 00:23:21.760
+U dient de aanvraag in en wacht vervolgens tot twee bedrijven akkoord gaan met de overdracht
+
+00:23:21.760 --> 00:23:22.200
+van een nummer.
+
+00:23:22.420 --> 00:23:24.000
+Dat is het eerste wat u moet accepteren.
+
+00:23:24.140 --> 00:23:27.840
+Portering is onderdeel van het kritieke pad en de enige taak op dat pad waarover u geen controle heeft.
+
+00:23:28.020 --> 00:23:28.980
+Dus hoe lang duurt het?
+
+00:23:28.980 --> 00:23:31.380
+Dit hangt af van het land, de provider en het nummertype.
+
+00:23:31.540 --> 00:23:34.360
+Op sommige plaatsen is een foutloze aanvraag in enkele dagen geregeld.
+
+00:23:34.560 --> 00:23:35.940
+Op andere plekken duurt het weken.
+
+00:23:36.160 --> 00:23:38.280
+En voor bepaalde nummertypen kan het nog langer duren.
+
+00:23:38.480 --> 00:23:42.160
+Maar de vermelde doorlooptijd is zelden de werkelijke tijd, omdat deze uitgaat van een
+
+00:23:42.160 --> 00:23:43.500
+aanvraag die in één keer slaagt.
+
+00:23:43.720 --> 00:23:44.940
+Veel aanvragen slagen niet.
+
+00:23:45.160 --> 00:23:47.020
+Aanvragen lopen uit om dezelfde paar redenen.
+
+00:23:47.140 --> 00:23:49.900
+De accountgegevens komen niet overeen met de administratie van de huidige provider.
+
+00:23:50.100 --> 00:23:51.540
+De machtigingsbrief wordt afgewezen.
+
+00:23:51.700 --> 00:23:53.960
+Een regionale regel voegt een stap toe waar niemand van wist.
+
+00:23:53.960 --> 00:23:57.380
+Elke afwijzing reset de teller en een portering van twee weken wordt stilletjes zes weken.
+
+00:23:57.580 --> 00:24:01.220
+Daarom plant u op basis van de langste realistische doorlooptijd niet de kortste opgegeven tijd.
+
+00:24:01.420 --> 00:24:04.320
+Vraag de provider naar hun echte cijfers, niet de cijfers uit de brochure.
+
+00:24:04.540 --> 00:24:07.020
+Degenen van de afgewezen aanvragen van het afgelopen kwartaal.
+
+00:24:07.180 --> 00:24:08.740
+Wat heeft een aanvraag nu eigenlijk nodig?
+
+00:24:09.000 --> 00:24:10.620
+Vier dingen en alle vier moeten kloppen.
+
+00:24:10.800 --> 00:24:11.700
+Accountgegevens.
+
+00:24:11.920 --> 00:24:15.260
+Het rekeningnummer en eventuele pincode of referentie op de factuur van de huidige provider.
+
+00:24:15.480 --> 00:24:18.640
+De huidige provider controleert deze eerst en een typfout beëindigt het gesprek.
+
+00:24:18.640 --> 00:24:19.660
+Een adresmatch.
+
+00:24:19.840 --> 00:24:24.960
+Het serviceadres op de aanvraag moet overeenkomen met het adres van het bestaande account, niet ongeveer, maar exact.
+
+00:24:25.140 --> 00:24:28.460
+Een ontbrekend toevoegsel op de ene plek en niet op de andere is genoeg voor afwijzing.
+
+00:24:28.620 --> 00:24:29.880
+Een gemachtigde ondertekenaar.
+
+00:24:30.000 --> 00:24:33.860
+Iemand met de juridische bevoegdheid om de overstap goed te keuren, die de machtigingsbrief ondertekent.
+
+00:24:34.020 --> 00:24:39.380
+Als het account is geopend door iemand die in 2014 vertrok, moet u nu op een andere manier de bevoegdheid bewijzen.
+
+00:24:39.540 --> 00:24:40.520
+En een nummerlijst.
+
+00:24:40.680 --> 00:24:44.180
+Elk nummer uitgeschreven of als reeks gekoppeld aan het juiste account.
+
+00:24:44.480 --> 00:24:45.980
+Let op waar die vier vandaan komen.
+
+00:24:45.980 --> 00:24:46.820
+Uw register.
+
+00:24:47.120 --> 00:24:52.160
+Als bij de inventarisatie de eigenaar en het doel van elke lijn zijn vastgelegd, is dit papierwerk een klusje van niks.
+
+00:24:52.400 --> 00:24:54.480
+Zo niet, dan is dit het moment waarop u erachter komt.
+
+00:24:54.700 --> 00:24:56.360
+Dan is er nog de vorm van de poort zelf.
+
+00:24:56.620 --> 00:24:57.740
+Drie types zijn van belang.
+
+00:24:57.940 --> 00:25:00.140
+Een volledige poort verplaatst elk nummer op een account.
+
+00:25:00.560 --> 00:25:01.960
+Eenvoudig, want er blijft niets achter.
+
+00:25:02.180 --> 00:25:05.400
+Een gedeeltelijke poort verplaatst sommige nummers en laat anderen bij de oude provider.
+
+00:25:05.660 --> 00:25:11.080
+Dat is gebruikelijk bij een gefaseerde migratie en daar ontstaan fouten, omdat iemand precies moet bijhouden welke nummers gingen en welke bleven.
+
+00:25:11.080 --> 00:25:15.880
+En een reeks poort verplaatst een blok op in volgende nummers, de dit reeks die uw bedrijf al jaren heeft.
+
+00:25:16.120 --> 00:25:17.740
+Reeksen zien er op papier netjes uit.
+
+00:25:17.920 --> 00:25:19.100
+In de praktijk splitsen ze.
+
+00:25:19.320 --> 00:25:23.600
+Stel dat uw reeks loopt van 100 tot 199 en de eerste 50 behoren tot het kantoor dat deze maand verhuist.
+
+00:25:23.760 --> 00:25:27.020
+De andere 50 bevatten het magazijn en de alarmlijn en die verhuizen later.
+
+00:25:27.260 --> 00:25:32.280
+Dus splitst u de reeks en elk fragment wordt een eigen aanvraag met een eigen datum en eigen risico op afwijzing.
+
+00:25:32.460 --> 00:25:34.600
+Elke splitsing is weer iets om scherp op te blijven.
+
+00:25:34.820 --> 00:25:36.260
+Welk fragment wordt wanneer geporteerd?
+
+00:25:36.460 --> 00:25:37.640
+Welke bevat welke gebruikers?
+
+00:25:37.840 --> 00:25:38.640
+Welke heeft een fallback?
+
+00:25:38.640 --> 00:25:40.560
+Daarom is het register zo belangrijk.
+
+00:25:40.760 --> 00:25:45.680
+Een reeks die in de administratie van de provider als één asset lijkt, heeft in de uwe echt 12 verschillende doelen.
+
+00:25:45.840 --> 00:25:47.380
+Het proces zelf is dus duidelijk.
+
+00:25:47.560 --> 00:25:51.420
+Het is papierwerk dat door providers wordt afgehandeld in een tempo met uw gegevens als invoer.
+
+00:25:51.600 --> 00:25:54.400
+Wat pas duidelijk wordt als u het heeft meegemaakt, is hoe het misgaat.
+
+00:25:54.500 --> 00:25:56.840
+En het gaat mis op een handvol voorspelbare manieren.
+
+00:25:57.140 --> 00:25:59.160
+Porting faalmodi en overzetmomenten.
+
+00:25:59.320 --> 00:26:01.240
+De meeste afwijzingen van porting lijken saai.
+
+00:26:01.420 --> 00:26:02.660
+Dat is nu precies het probleem.
+
+00:26:02.820 --> 00:26:04.820
+De meest voorkomende is een naam- of adresfout.
+
+00:26:04.820 --> 00:26:08.940
+De aanvraag vermeldt Conto So Limited en in het systeem van de provider staat Conto So Limited.
+
+00:26:09.140 --> 00:26:12.200
+Of het adres heeft in het ene systeem wel een verdiepingsnummer en in het andere niet.
+
+00:26:12.480 --> 00:26:13.700
+Daarover valt niet te twisten.
+
+00:26:13.920 --> 00:26:17.080
+Het verzoek komt terug met een korte redencode en de klok begint opnieuw te lopen.
+
+00:26:17.300 --> 00:26:19.380
+Het tweede punt zijn nummers op de verkeerde rekening.
+
+00:26:19.580 --> 00:26:22.940
+Door de jaren heen worden lijnen toegevoegd aan het facturatie-account dat op dat moment uitkwam.
+
+00:26:23.080 --> 00:26:26.940
+Een nummer van een nevenvestiging staat onder een contract dat het financiële team in 2012 heeft geopend.
+
+00:26:27.120 --> 00:26:28.640
+Het verzoek vermeldt het hoofdaccount.
+
+00:26:28.860 --> 00:26:31.400
+De provider kan het nummer daar niet vinden en het verzoek wordt afgewezen.
+
+00:26:31.400 --> 00:26:33.080
+Het derde punt is een lopende order.
+
+00:26:33.280 --> 00:26:37.480
+Als er een wijziging is voor een van die nummers een verhuizing, een extra functie, een opzegging,
+
+00:26:37.560 --> 00:26:41.820
+kan de portering niet doorgaan totdat dit is afgehandeld en niemand herinnert zich die order nog.
+
+00:26:41.920 --> 00:26:43.940
+De stillere mislukking, de vergeten lijn.
+
+00:26:44.080 --> 00:26:46.400
+Je porteert een dit reeks en vermeldt de nummers die je kent,
+
+00:26:46.580 --> 00:26:50.320
+maar de reeks bevat er een paar die je niet kende, een faxlijn, een telefoon voor de achterdeur.
+
+00:26:50.500 --> 00:26:53.600
+Die nummers staan niet in het verzoek, dus ze blijven achter bij de oude provider.
+
+00:26:53.980 --> 00:26:56.280
+Vervolgens stopt de oude dienst en vallen die lijnen dood.
+
+00:26:56.420 --> 00:26:58.880
+Een gedeeltelijke portering die niet als zodanig bedoeld was.
+
+00:26:58.880 --> 00:27:02.680
+Daarom controleer je het verzoek regel voor regel tegen het register voordat je het indient
+
+00:27:02.680 --> 00:27:04.940
+en daarna tegen de eigen administratie van de provider.
+
+00:27:05.140 --> 00:27:07.780
+Als de twee lijsten niet overeen komen, wil je daar nu achter komen.
+
+00:27:08.000 --> 00:27:08.680
+Dan de datum.
+
+00:27:08.900 --> 00:27:11.400
+Zodra de provider een porteringsdatum bevestigt, zet deze vast.
+
+00:27:11.560 --> 00:27:13.040
+Alles in het plan hangt af van die datum.
+
+00:27:13.240 --> 00:27:16.140
+Routering getest, gebruikers geïnstrueerd, ondersteuning ingepland.
+
+00:27:16.340 --> 00:27:18.420
+Wijzig je de datum terloops, dan schuif je alles mee.
+
+00:27:18.620 --> 00:27:22.180
+Als je in golven porteert, plant ze dan zodat niet alles op één datum aankomt.
+
+00:27:22.340 --> 00:27:24.440
+Begin met de simpelste nummers met het laagste risico.
+
+00:27:24.440 --> 00:27:27.760
+Leer hoe die provider reageert op de dag van portering en pak daarna de moeilijkere.
+
+00:27:27.880 --> 00:27:30.120
+En hou voor elke golf een terugdrijplan achter de hand.
+
+00:27:30.300 --> 00:27:32.540
+Weet of de nummers terugverwezen kunnen worden naar de oude provider,
+
+00:27:32.720 --> 00:27:34.100
+hoe lang dat duurt en wie dat moet aanvragen.
+
+00:27:34.320 --> 00:27:35.960
+Nu een vraag die Teams vaak overvalt.
+
+00:27:36.180 --> 00:27:39.240
+Wat gebeurt er met een inkomend gesprek tussen het moment dat de portering voltooid is
+
+00:27:39.240 --> 00:27:40.980
+en het moment dat Teams klaar is om het te beantwoorden?
+
+00:27:41.200 --> 00:27:42.480
+Dit is wat er meestal gebeurt.
+
+00:27:42.680 --> 00:27:45.520
+De portering is geslaagd, het nummer hoort nu bij de nieuwe provider,
+
+00:27:45.700 --> 00:27:47.880
+maar als de rotering niet is geconfigureerd en getest,
+
+00:27:48.020 --> 00:27:51.100
+krijgt de beller stilte, een bezettoon of een opname van het verkeerde systeem.
+
+00:27:51.100 --> 00:27:52.800
+Er is niets mis met de portering zelf.
+
+00:27:52.980 --> 00:27:55.640
+Het is alleen voltooid voordat er een systeem klaar stond om het gesprek te ontvangen.
+
+00:27:55.840 --> 00:27:58.280
+Behandel een voltooide portering dus niet als de eindstreep.
+
+00:27:58.480 --> 00:28:00.580
+Zie het als het moment waarop de vracht wordt overgedragen.
+
+00:28:00.860 --> 00:28:03.380
+Voor die datum moeten gebruikers, spraakroutes, wachtrijen
+
+00:28:03.380 --> 00:28:06.500
+en automatische antwoordapparaten zijn geconfigureerd en getest op de nieuwe nummers.
+
+00:28:06.760 --> 00:28:09.260
+Sommige providers laten je eerst testen met tijdelijke nummers.
+
+00:28:09.540 --> 00:28:10.800
+Maak daar gebruik van als dat kan.
+
+00:28:11.000 --> 00:28:12.880
+De andere helft van het vangnet is doorschakelen.
+
+00:28:13.040 --> 00:28:16.300
+Totdat de portering rond is, kun je gesprekken vanaf de oude PBX doorverbinden
+
+00:28:16.300 --> 00:28:17.300
+naar de nieuwe Teams nummers.
+
+00:28:17.300 --> 00:28:21.180
+Een beller kiest het oude nummer, de PBX stuurt het door en Teams neemt op.
+
+00:28:21.340 --> 00:28:25.260
+Gebruikers kunnen in Teams werken terwijl de portering nog loopt zonder dat buitenstaanders het merken,
+
+00:28:25.440 --> 00:28:27.820
+maar doorschakelen heeft grenzen en die moet je vroegtijdig benoemen.
+
+00:28:28.020 --> 00:28:30.880
+Elk doorgeschakeld gesprek gebruikt twee kanalen op het oude systeem,
+
+00:28:30.980 --> 00:28:32.260
+één inkomend en één uitgaand.
+
+00:28:32.400 --> 00:28:35.760
+Een drukke locatie kan dus sneller de limiet van de trunk capaciteit bereiken dan verwacht.
+
+00:28:36.160 --> 00:28:39.400
+Nummerherkenning kan onderweg veranderen, afhankelijk van hoe de PBX het doorgeeft.
+
+00:28:39.560 --> 00:28:43.060
+En je hebt een afhankelijkheid gecreëerd van de oude centrale die je nu niet kunt uitschakelen.
+
+00:28:43.480 --> 00:28:44.400
+Doorschakelen is een brug.
+
+00:28:44.400 --> 00:28:45.740
+Het is geen eindbestemming.
+
+00:28:45.960 --> 00:28:46.860
+Behandel het ook zo.
+
+00:28:47.100 --> 00:28:48.580
+Stel een einddatum in voor het doorschakelen,
+
+00:28:48.780 --> 00:28:51.900
+koppel die datum aan de portering en wijs iemand aan die verantwoordelijk is voor het verwijderen ervan.
+
+00:28:52.060 --> 00:28:54.940
+Een doorschakelregel waar niemand eigenaar van is, blijft vaak jarenlang bestaan.
+
+00:28:55.140 --> 00:28:57.160
+Dat is dus de werkwijze voor een zorgvuldige portering.
+
+00:28:57.460 --> 00:28:59.080
+Controleer de lijst, leg de datum vast,
+
+00:28:59.320 --> 00:29:02.220
+configureer alles voor de verhuizing en schakel door tot het nummer is overgezet.
+
+00:29:02.400 --> 00:29:06.160
+Nu de nummers zijn geregeld, is er de onderliggende laag waar elk gesprek van afhankelijk is.
+
+00:29:06.340 --> 00:29:09.760
+Het netwerk, de netwerkgereedheid, het onderdeel dat iedereen onderschat.
+
+00:29:09.940 --> 00:29:11.500
+Spraak is een real-time werkbelasting.
+
+00:29:11.500 --> 00:29:13.240
+Je netwerk is gebouwd voor iets anders.
+
+00:29:13.460 --> 00:29:15.020
+E-mail mag een seconde later aankomen.
+
+00:29:15.200 --> 00:29:16.800
+Een bestand kan pauseren en weer hervatten.
+
+00:29:16.940 --> 00:29:19.560
+Een webpagina kan haperen zonder dat er direct een ticket wordt ingeschoten.
+
+00:29:19.740 --> 00:29:23.880
+Maar een spraakpakket dat te laat aankomt, is weg en de beller hoort een stilte waar een woord had moeten zijn.
+
+00:29:24.120 --> 00:29:25.500
+Dat is de basis van de meeste gereedheidsplannen.
+
+00:29:26.240 --> 00:29:27.500
+Men beschouwt het netwerk als een nutsvoorziening.
+
+00:29:28.180 --> 00:29:29.720
+Het is er, het werkt, vink je erbij.
+
+00:29:29.900 --> 00:29:33.480
+Maar het netwerk is ontworpen voor best effort, terwijl spraak iets nodig heeft dat meer op een garantie lijkt.
+
+00:29:33.680 --> 00:29:34.660
+Begin dus bij de basis.
+
+00:29:35.280 --> 00:29:35.640
+Bandbreedte.
+
+00:29:35.800 --> 00:29:37.640
+Een enkel teamsgesprek verbruikt niet veel.
+
+00:29:37.640 --> 00:29:42.880
+Audio alleen zit op enkele tientallen kilobits per seconde en de exacte cijfers kun je opzoeken in de planningshandleiding van Microsoft.
+
+00:29:43.200 --> 00:29:44.700
+Daarom wuiven mensen dit vaak weg.
+
+00:29:44.880 --> 00:29:46.820
+Eén gesprek, klein getal, geen probleem.
+
+00:29:46.960 --> 00:29:48.500
+Maar je plant niet voor één gesprek.
+
+00:29:48.620 --> 00:29:49.820
+Je plant voor piekbelasting.
+
+00:29:50.040 --> 00:29:53.580
+Hoeveel mensen zullen er tegelijkertijd bellen op het drukste moment van de drukste dag?
+
+00:29:53.800 --> 00:29:59.820
+Neem het aantal gesprekken, vermenigvuldig dit met het cijfer per gesprek en voeg video en schermdelen toe die nu over dezelfde verbinding lopen.
+
+00:30:00.040 --> 00:30:02.540
+Toets dit vervolgens aan wat de locatie daadwerkelijk heeft.
+
+00:30:02.720 --> 00:30:05.620
+En dan zul je zien dat sommige locaties in orde zijn en andere niet.
+
+00:30:05.620 --> 00:30:08.740
+Degenen die als eerste pijn lijden, zijn zelden het hoofdkantoor.
+
+00:30:08.860 --> 00:30:15.920
+Het zijn de kleine filialen op een dun lijntje tussen een kaartautomaat, een backuptaak en twintig mensen die net videogesprekken hebben ontdekt.
+
+00:30:16.160 --> 00:30:18.620
+Zoek die locaties in het register en geef ze een plek op de risicolijst.
+
+00:30:19.480 --> 00:30:22.880
+Nu het deel dat geruisloos kapot gaat, poorten, adressen en media onderdelen.
+
+00:30:23.060 --> 00:30:25.260
+Teams heeft specifiek verkeer nodig om door te kunnen komen.
+
+00:30:25.480 --> 00:30:28.640
+Bepaalde IP bereiken, bepaalde UDP en TCP poorten in beide richtingen.
+
+00:30:28.860 --> 00:30:30.980
+Microsoft publiceert de lijst en die verandert constant.
+
+00:30:31.160 --> 00:30:32.820
+En daar zit het probleem met firewalls.
+
+00:30:32.820 --> 00:30:34.260
+Ze melden niet wat ze blokkeren.
+
+00:30:34.440 --> 00:30:39.920
+Een gesprek wordt verbonden omdat signalering een open poort gebruikt, maar vervolgens wordt de audio, die een andere poort gebruikt, gedropt.
+
+00:30:40.080 --> 00:30:44.000
+Het resultaat is een gesprek waarbij de een niets hoort, of een gesprek dat overgaat maar nooit verbindt,
+
+00:30:44.120 --> 00:30:47.640
+of een dat op maandag werkt en niet op donderdag na een regelwijziging die niemand aan spraak koppelde.
+
+00:30:47.760 --> 00:30:49.720
+Het firewall team heeft niets fout gedaan.
+
+00:30:49.980 --> 00:30:54.620
+Ze beschermde het netwerk zoals gevraagd, maar niemand vertelde hen hoe een real-time mediapad eruit ziet,
+
+00:30:54.860 --> 00:30:57.820
+dus verstikte een regel die logisch was voor webverkeersstilletjes de audio.
+
+00:30:57.820 --> 00:31:05.320
+Loop daarom doelbewust het mediapad af, vanaf het apparaat van de gebruiker, door de switch, de firewall, de proxy, indien aanwezig, tot aan de edge van Microsoft.
+
+00:31:05.680 --> 00:31:07.600
+Stel bij elke stap dezelfde vraag.
+
+00:31:08.320 --> 00:31:11.120
+Behandelt iets hier dit verkeer anders dan gewoon webverkeer?
+
+00:31:11.280 --> 00:31:15.220
+Proxies en deep inspection apparaten zijn vaak de boosdoeners omdat ze vertraging toevoegen,
+
+00:31:15.460 --> 00:31:17.800
+en vertraging is het enige wat spraak niet kan opvangen.
+
+00:31:18.040 --> 00:31:19.100
+Niet gokken, testen.
+
+00:31:19.100 --> 00:31:21.780
+Microsoft biedt hiervoor een netwerkbeoordelingsstrol aan.
+
+00:31:21.940 --> 00:31:24.680
+Je draait deze vanaf een machine op de locatie die je gaat migreren.
+
+00:31:24.860 --> 00:31:28.500
+Het simuleert echt gespreksverkeer, meet, pakketverlies, jitter en rondtijd,
+
+00:31:28.760 --> 00:31:30.940
+en vertelt je of het pad voldoet aan de eisen van teams.
+
+00:31:31.200 --> 00:31:32.820
+Voer het op verschillende tijdstippen uit.
+
+00:31:32.980 --> 00:31:36.600
+Een netwerk dat om 6 uur ochtend slaagt, kan om 10 uur ochtend falen zodra iedereen aanwezig is.
+
+00:31:36.760 --> 00:31:37.960
+Ga daarna nog een stap verder.
+
+00:31:38.220 --> 00:31:40.740
+Voordat gebruikers ook maar een toestel aanraken, maak testgesprekken,
+
+00:31:40.740 --> 00:31:44.560
+echte gesprekken vanaf de echte locaties over de echte verbindingen naar echte mobiele telefoons en vaste lijnen.
+
+00:31:44.720 --> 00:31:45.480
+Luister ernaar.
+
+00:31:45.480 --> 00:31:49.600
+Een grafiek kan zeggen dat de cijfers in orde zijn, terwijl een menselijk oor nog steeds een probleem kan horen dat de grafiek miste.
+
+00:31:49.740 --> 00:31:50.980
+Verwerk dat bewijs in het plan.
+
+00:31:51.240 --> 00:31:54.260
+Leg voor elke locatie het gemeten resultaat en de datum vast,
+
+00:31:54.480 --> 00:31:59.100
+want als iemand zegt dat de spraak na de migratie slecht was, wil je direct één vraag kunnen beantwoorden.
+
+00:31:59.300 --> 00:32:00.360
+Was het daarvoor al slecht?
+
+00:32:00.620 --> 00:32:02.100
+Dat is wat gereedheid betekent.
+
+00:32:02.300 --> 00:32:02.440
+Niet.
+
+00:32:02.580 --> 00:32:04.240
+Het netwerk is waarschijnlijk wel in orde.
+
+00:32:04.240 --> 00:32:07.420
+Een gemeten resultaat naast een duidelijke lijst met punten die aandacht behoeven,
+
+00:32:07.600 --> 00:32:10.580
+maar een geslaagde bandbreedtest vertelt je alleen dat de weg breed genoeg is.
+
+00:32:10.580 --> 00:32:14.360
+Het vertelt je niet wat er gebeurt als het druk wordt op de weg of wie er voorrang krijgt.
+
+00:32:14.580 --> 00:32:17.260
+Dat is quality of service en het is een vak apart.
+
+00:32:18.040 --> 00:32:20.940
+Gesprekskwaliteit bij ontwerp, QoS, Wi-Fi en VPN.
+
+00:32:21.300 --> 00:32:23.200
+Quality of service begint met een label.
+
+00:32:23.440 --> 00:32:25.360
+Elk spraakpakket kan een markering dragen.
+
+00:32:25.580 --> 00:32:28.440
+Dit heet DSCP, een kleine waarde in de pakket header die zegt,
+
+00:32:28.600 --> 00:32:29.680
+behandel mij als realtime.
+
+00:32:29.680 --> 00:32:31.880
+Teams laat je die waarden instellen per werklast.
+
+00:32:32.040 --> 00:32:35.400
+Audio krijgt één markering, video krijgt een andere, scherm delen een derde.
+
+00:32:35.540 --> 00:32:36.540
+Het idee is simpel.
+
+00:32:36.800 --> 00:32:40.120
+Wanneer een verbinding overbelast raakt, lees een apparaten het label en krijgt spraakvoorrang.
+
+00:32:40.120 --> 00:32:43.080
+Maar een label werkt alleen als elk apparaat langs het pad het respecteert.
+
+00:32:43.280 --> 00:32:44.600
+Dat is het addertje onder het gras.
+
+00:32:44.820 --> 00:32:46.960
+Je markeert het verkeer bij de bron via beleid.
+
+00:32:47.160 --> 00:32:51.720
+Vervolgens passeert het de toegang switch, de distributielaag, de kern, de wanrand, de firewall
+
+00:32:51.720 --> 00:32:54.320
+en er is maar één tussenstap nodig die de waarde op nul zet.
+
+00:32:54.480 --> 00:32:59.020
+Een switchport met een standaardinstelling, een circuit waar de provider je markeringen niet respecteert.
+
+00:32:59.180 --> 00:33:00.780
+Op dat punt is het label verdwenen.
+
+00:33:00.980 --> 00:33:04.800
+Spraak concurreert met een back-up taak alsof niemand ooit om voorrang heeft gevraagd.
+
+00:33:04.900 --> 00:33:07.480
+Dus traceer je het van begin tot eind, vang een gesprek op bij het bureau,
+
+00:33:07.720 --> 00:33:09.800
+controleer de markering en vang het opnieuw op aan de rand.
+
+00:33:09.800 --> 00:33:12.520
+Als de waarde tussen beiden verandert, heb je de bewuste tussenstap gevonden.
+
+00:33:12.700 --> 00:33:15.960
+Het is meestal één apparaat en meestal een apparaat waar niemand in jaren aan heeft gezeten.
+
+00:33:16.140 --> 00:33:19.360
+Een eerlijke opmerking hier, markeringen helpen alleen op netwerken die je zelf beheert.
+
+00:33:19.560 --> 00:33:22.360
+Zodra het verkeer het internet opgaat, hoeft niemand ze te respecteren.
+
+00:33:22.600 --> 00:33:24.700
+Daarom is het deel binnen je eigen muren zo belangrijk.
+
+00:33:24.980 --> 00:33:26.980
+Het is het enige deel waar je zelf iets te zeggen hebt.
+
+00:33:27.180 --> 00:33:30.860
+Nu wifi, omdat een groot deel van je gesprekken begint via een radiosignaal, niet via een kabel.
+
+00:33:31.040 --> 00:33:32.960
+En een radiosignaal gedraagt zich heel anders.
+
+00:33:33.160 --> 00:33:36.180
+Een laptop aan een vast bureau met een bekabelde verbinding heeft een stabiel pad.
+
+00:33:36.180 --> 00:33:39.620
+Dezelfde laptop op wifi in een vergaderruimte twee verdiepingen lager heeft een gedeeld pad.
+
+00:33:39.800 --> 00:33:42.100
+Andere apparaten op hetzelfde kanaal zijn om beurten aan de beurt.
+
+00:33:42.300 --> 00:33:43.420
+Muren veroorzaken verlies.
+
+00:33:43.620 --> 00:33:47.860
+En wanneer iemand van de ene naar de andere kamer loopt, moet het apparaat het ene toegangspunt loslaten en het volgende opzoeken.
+
+00:33:48.060 --> 00:33:48.680
+Dat is roaming.
+
+00:33:48.940 --> 00:33:50.560
+Voor een datasessie is dit onzichtbaar.
+
+00:33:50.800 --> 00:33:53.620
+Bij een gesprek kan het een halve seconde stilte midden in een zin betekenen.
+
+00:33:53.860 --> 00:33:57.000
+Daarom kan een gesprek dat perfect klinkt aan het bureau, wegvallen op weg naar de lift.
+
+00:33:57.180 --> 00:33:58.080
+Er is niets kapot.
+
+00:33:58.080 --> 00:34:00.280
+De omstandigheden zijn veranderd en spraak heeft dat gemerkt.
+
+00:34:00.420 --> 00:34:01.240
+Ontwerp er dus voor.
+
+00:34:01.500 --> 00:34:04.260
+Controleer de dekking waar mensen echt lopen, niet alleen waar ze zitten.
+
+00:34:04.600 --> 00:34:06.400
+Trappenhuizen, gangen, laatgebieden.
+
+00:34:06.540 --> 00:34:12.300
+Hou kanaalbreed is redelijk, want bredere kanalen lijken sneller in de specificaties, maar laten minder ruimte in een druk gebouw.
+
+00:34:12.460 --> 00:34:15.820
+Gebruik de 5 gigahertz band en 6 gigahertz waar beschikbaar voor spraak.
+
+00:34:15.960 --> 00:34:19.960
+Stel roamingdrempels in zodat apparaten overschakelen voordat het signaal zwak wordt, niet erna.
+
+00:34:20.140 --> 00:34:21.900
+Mobiele gebruikers maken dit lastiger.
+
+00:34:21.900 --> 00:34:26.560
+Iemand die bellend tussen een hotel lobby en een taxi loopt, doorkruist in 10 minuten drie soorten netwerken.
+
+00:34:26.740 --> 00:34:28.120
+Dat pad kun je niet ingenieren.
+
+00:34:28.340 --> 00:34:32.680
+Wat je wel kunt doen, is verwachtingen managen en zorgen dat de client soepel met netwerkwisselingen omgaat.
+
+00:34:32.860 --> 00:34:33.500
+Dan VPN.
+
+00:34:33.860 --> 00:34:35.240
+Hier sterven goede ontwerpen.
+
+00:34:35.480 --> 00:34:36.780
+Dit is wat er meestal gebeurt.
+
+00:34:36.960 --> 00:34:40.960
+Een externe gebruiker verbindt met de bedrijfs VPN voor alles, inclusief teams.
+
+00:34:41.200 --> 00:34:45.720
+Al het verkeer gaat naar een centrale gateway, wordt geïnspecteerd en gaat dan door naar het internet.
+
+00:34:46.000 --> 00:34:50.780
+Audio die rechtstreeks naar Microsoft had gekund, maakt nu een omweg via een datacenter, mogelijk in een ander land.
+
+00:34:50.780 --> 00:34:52.460
+Dat zorgt voor extra latentie.
+
+00:34:52.620 --> 00:34:57.040
+Het voegt een apparaat toe dat pakketjes kan verliezen en plaatst elk gesprek op een gateway die bedoeld was voor e-mail.
+
+00:34:57.240 --> 00:34:58.720
+De oplossing is split tunneling.
+
+00:34:58.900 --> 00:35:03.200
+Teams mediaat verkeers laat de tunnel over en gaat rechtstreeks naar Microsoft via de eigen verbinding van de gebruiker.
+
+00:35:03.380 --> 00:35:05.160
+Al het andere blijft beschermd binnen de tunnel.
+
+00:35:05.520 --> 00:35:09.480
+Microsoft publiceert de specifieke adresbereiken die gemarkeerd zijn om direct te versturen.
+
+00:35:09.700 --> 00:35:11.560
+Die routeer je, de rest laat je met rust.
+
+00:35:12.200 --> 00:35:14.760
+Beveiligingsteams verzetten zich hier soms tegen en die zorg is terecht.
+
+00:35:15.040 --> 00:35:16.900
+Maak de zaak dus duidelijk met specifieke details.
+
+00:35:16.900 --> 00:35:23.420
+Je zet niet het hele internet open, je stuurt een smalle, wel omschreven set adressen direct naar een vertrouwde provider voor verkeer dat al versleuteld is.
+
+00:35:23.620 --> 00:35:24.960
+Nog één ding is het weten waard.
+
+00:35:25.120 --> 00:35:26.160
+Teams past zich aan.
+
+00:35:26.320 --> 00:35:31.300
+Als de verbinding verslechtert, verlaagt de client de bitrate, wisselt van codec en maskeert kleine gaten in de audio.
+
+00:35:31.600 --> 00:35:35.160
+Veel problemen klinken dus als een licht robotische stem in plaats van een verbroken gesprek.
+
+00:35:35.340 --> 00:35:36.040
+Dat is nuttig.
+
+00:35:36.180 --> 00:35:41.560
+Het is ook de reden waarom gebruikers vaak wekenlang met slechte kwaliteit leven voordat iemand een ticket aanmaakt, wat het werkelijke probleem blootlegt.
+
+00:35:41.720 --> 00:35:43.180
+Een ontwerp is slechts een hypothese.
+
+00:35:43.180 --> 00:35:45.260
+Het stelt dat gesprekken goed zouden moeten klinken.
+
+00:35:45.440 --> 00:35:47.500
+Met monitoring ontdek je of dat ook echt zo is.
+
+00:35:47.840 --> 00:35:49.360
+Monitoring en kwaliteitsbeheer.
+
+00:35:49.560 --> 00:35:52.720
+Microsoft biedt hiervoor twee tools die twee verschillende vragen beantwoorden.
+
+00:35:52.880 --> 00:35:54.640
+Call Analytics kijkt naar één gesprek.
+
+00:35:54.780 --> 00:35:57.580
+Een gebruiker zegt mijn gesprek was slecht om twee over tien ochtends.
+
+00:35:57.760 --> 00:36:04.880
+Je opent die gebruiker, vindt het gesprek, ziet wat er gebeurde, welk apparaat, welk netwerk, welk pad of de audio verslechterde en waar dat gebeurde.
+
+00:36:05.020 --> 00:36:07.340
+Het Call Quality Dashboard kijkt naar alles.
+
+00:36:07.620 --> 00:36:11.760
+Duizenden gesprekken gegroepeerd per gebouw, subnet, apparaat type en tijdstip.
+
+00:36:11.760 --> 00:36:14.780
+Het vertelt je niet wat er om twee over tien ochtends met Maria is gebeurd.
+
+00:36:14.920 --> 00:36:18.900
+Het vertelt je dat elk gesprek vanaf de derde verdieping van het hoofdkantoor naar de lunch slechter klinkt.
+
+00:36:19.000 --> 00:36:21.040
+De een is dus een microscoop en de ander een kaart.
+
+00:36:21.180 --> 00:36:26.740
+Je hebt beide nodig, want een enkele klacht kan toeval zijn en een patroon in de gegevens kan verborgen blijven achter een gemiddelde dat er prima uitziet.
+
+00:36:26.940 --> 00:36:28.180
+Welke cijfers zijn nu belangrijk?
+
+00:36:28.540 --> 00:36:29.940
+Drie ervan doen het meeste werk.
+
+00:36:30.140 --> 00:36:31.980
+Jitter, pakketverlies en roundtrip time.
+
+00:36:32.180 --> 00:36:34.380
+Jitter is de mate waarin de aankomst van pakketjes onregelmatig is.
+
+00:36:34.620 --> 00:36:36.800
+Pakketverlies is het aantal pakketjes dat helemaal nooit aankomt.
+
+00:36:36.800 --> 00:36:39.780
+Roundtrip time is de tijd die een pakketje nodig heeft om heen en weer te reizen.
+
+00:36:40.000 --> 00:36:44.680
+Microsoft publiceert streefwaarden voor elk en teams markeert een gesprek als slecht zodra deze worden overschreden.
+
+00:36:44.800 --> 00:36:46.760
+Je hoeft de drempelwaarden niet uit je hoofd te leren.
+
+00:36:46.960 --> 00:36:53.040
+Je moet kijken waar de slechte gesprekken zich groeperen, want dat is het nuttige inzicht, niet het gemiddelde over de hele tenant dat alles aflakt.
+
+00:36:53.200 --> 00:36:54.700
+Het patroon op gebouwniveau.
+
+00:36:54.900 --> 00:36:59.280
+Een locatie waar het verlies elke dag op hetzelfde uur piekt, waarschijnlijk een backup taak.
+
+00:36:59.380 --> 00:37:03.180
+Een subnet met hoge jitter, waarschijnlijk een defecte switchboard of een wifi zone.
+
+00:37:03.180 --> 00:37:06.420
+Een groep gebruikers met een bepaald headset model met klachten over echo.
+
+00:37:06.600 --> 00:37:11.020
+Elke cluster wijst op een oorzaak die je daadwerkelijk kunt verhelpen, maar dat betekent niet zonder een beginpunt.
+
+00:37:11.260 --> 00:37:13.400
+Stel daarom een nulmeting in tijdens de pilotfase.
+
+00:37:13.780 --> 00:37:17.740
+Registreer voor de migratie van een locatie hoe de kwaliteit is voor de pilotgebruikers op dat netwerk.
+
+00:37:17.980 --> 00:37:19.700
+Vergelijk het daarna naar de omschakeling.
+
+00:37:19.980 --> 00:37:23.720
+Zonder dat krijg je opmerkingen als het spraak voelt slechter, zonder dat je het kunt bewijzen.
+
+00:37:23.940 --> 00:37:26.360
+Daarmee weet je of de cijfers zijn veranderd en hoeveel.
+
+00:37:26.600 --> 00:37:31.060
+Soms is het antwoord dat de kwaliteit hetzelfde is als voorheen en de klacht eigenlijk over een ander toestel gaat.
+
+00:37:31.060 --> 00:37:32.820
+Dat is ook de moeite waard om te weten.
+
+00:37:33.100 --> 00:37:36.340
+Stel het triage proces op voor de livegang, niet tijdens de eerste storing.
+
+00:37:36.560 --> 00:37:43.960
+Een slecht gesprek heeft vijf mogelijke verantwoordelijken, het netwerk, de SBC, de provider, het eindpunt of de omgeving van de gebruiker zoals een zwakke thuisverbinding.
+
+00:37:44.180 --> 00:37:47.740
+Elk punt heeft een toegewezen team nodig en elk team moet de volgorde van de vragen kennen.
+
+00:37:47.960 --> 00:37:48.820
+Begin met de omvang.
+
+00:37:49.040 --> 00:37:51.000
+Gaat het om één gebruiker, één locatie of iedereen?
+
+00:37:51.200 --> 00:37:53.280
+Één gebruiker wijst op het eindpunt of dienstverbinding.
+
+00:37:53.480 --> 00:37:55.340
+Één locatie wijst op het lokale netwerk.
+
+00:37:55.540 --> 00:37:58.160
+Iedereen op één nummerreeks wijst op de provider of de SBC.
+
+00:37:58.480 --> 00:38:00.460
+Iedereen overal wijst op iets centraals.
+
+00:38:00.460 --> 00:38:01.840
+Kijk daarna naar de richting.
+
+00:38:02.040 --> 00:38:04.320
+Vaalt de audio in beide richtingen of slechts in één?
+
+00:38:04.480 --> 00:38:07.600
+Audio in één richting is bijna altijd een firewall of mediapad probleem.
+
+00:38:07.740 --> 00:38:10.620
+Tweeweg problemen met robotachtig geluid zijn meestal verlies of jitter.
+
+00:38:10.840 --> 00:38:12.860
+Dan de timing, constant of op bepaalde uren.
+
+00:38:13.040 --> 00:38:15.080
+Constant betekent een configuratie probleem.
+
+00:38:15.280 --> 00:38:16.800
+Bepaalde uren betekent belasting.
+
+00:38:17.080 --> 00:38:20.800
+Schrijf die drie vragen op één pagina en geef die aan wie de eerste ticket beantwoordt.
+
+00:38:20.880 --> 00:38:25.400
+Een Surface Desk die oproepen in twee minuten in de juiste categorie indeelt bespaart iedereen urenwerk,
+
+00:38:25.400 --> 00:38:30.160
+want het alternatief is een ticket dat tussen vier teams heen en weer gaat, waarbij elk team zegt, niet te mijnen.
+
+00:38:30.320 --> 00:38:32.360
+En wijs één eigenaar aan voor het hele traject.
+
+00:38:32.600 --> 00:38:35.700
+Iemand die elk dashboard kan openen en elke leverancier kan opjagen.
+
+00:38:35.960 --> 00:38:42.720
+Bij een direct routing ontwerp is dat het belangrijkst, want de volgende component, waar veel van die tickets eindigen, is van jou, de SBC.
+
+00:38:42.720 --> 00:38:45.380
+SBC ontwerp waar de box echt voor is.
+
+00:38:45.580 --> 00:38:46.640
+Mensen noemen het een box.
+
+00:38:46.880 --> 00:38:47.920
+Het is meer een grens.
+
+00:38:48.120 --> 00:38:53.580
+Een session border controller bevindt zich aan de rand van je spraaknetwerk, tussen je provider, je verouderde systemen en de cloud van Microsoft.
+
+00:38:53.840 --> 00:38:55.260
+Het doet vier taken tegelijk.
+
+00:38:55.440 --> 00:38:57.120
+Ten eerste, signaleringsvertaling.
+
+00:38:57.340 --> 00:38:59.300
+Je provider spreekt ZIP in het ene dialect.
+
+00:38:59.500 --> 00:39:00.700
+Teams spreekt het in een ander.
+
+00:39:00.920 --> 00:39:02.580
+Je oude PBX spreekt een derde.
+
+00:39:02.580 --> 00:39:07.500
+De SBC staat in het midden en herschrijft headers, nummerformaten en codecs, zodat elke kant hoort wat wordt verwacht.
+
+00:39:07.660 --> 00:39:10.640
+Wanneer mensen zeggen dat een trunk gewoon werkt, is dit het werk dat ze niet zien.
+
+00:39:10.800 --> 00:39:12.320
+Ten tweede, media afhandeling.
+
+00:39:12.320 --> 00:39:13.580
+Het verankert de audio.
+
+00:39:13.860 --> 00:39:17.400
+In sommige ontwerpen transcodeert het tussen codecs, wat rekenkracht kost.
+
+00:39:17.560 --> 00:39:18.820
+Ten derde, beveiliging.
+
+00:39:19.000 --> 00:39:25.700
+Het verbergt je interne adressering, weigert misvormd verkeer en blokkeert scans en belfraude die elke SIP-dienst op het openbare internet treffen.
+
+00:39:25.880 --> 00:39:29.000
+Ten vierde, interoperabiliteit met alles wat je weigert te vervangen.
+
+00:39:29.160 --> 00:39:30.300
+De analoge gateway.
+
+00:39:30.580 --> 00:39:31.880
+De behouden PBX.
+
+00:39:32.080 --> 00:39:33.120
+Het opname platform.
+
+00:39:33.480 --> 00:39:37.940
+Dus als iemand vraagt of je een SBC nodig hebt, is de echte vraag hoeveel van die taken jouw ontwerp nodig heeft.
+
+00:39:38.140 --> 00:39:39.560
+Bij direct routing, alle vier.
+
+00:39:39.560 --> 00:39:40.680
+Nu, welke box?
+
+00:39:40.680 --> 00:39:46.120
+Microsoft certificeert SBC's van een korte lijst leveranciers, gekoppeld aan specifieke modellen en softwareversies.
+
+00:39:46.320 --> 00:39:47.900
+Die lijst is belangrijker dan hij lijkt.
+
+00:39:48.080 --> 00:39:53.020
+Een gecertificeerd model op een niet ondersteunde firmwareversie is, voor supportdoeleinden, een ongecertificeerd apparaat.
+
+00:39:53.180 --> 00:39:55.920
+Microsoft zal het niet troubleshooten en de leverancier mogelijk ook niet.
+
+00:39:56.060 --> 00:39:57.260
+En firmware verloopt.
+
+00:39:57.440 --> 00:39:59.840
+Iemand past een update toe voor een ongerelateerde bak.
+
+00:40:00.000 --> 00:40:04.020
+De versie valt van de gecertificeerde lijst en niemand merkt het tot het eerste serieuze ticket.
+
+00:40:04.260 --> 00:40:07.140
+Dan is het antwoord upgraden of downgraden en bel ons dan terug.
+
+00:40:07.140 --> 00:40:11.880
+Noteer dus de gecertificeerde versie in je beelddocumentatie en controleer deze opnieuw voor elke patch.
+
+00:40:11.880 --> 00:40:14.740
+Vervolgens het onderdeel dat meer projecten stopt dan al het andere.
+
+00:40:15.000 --> 00:40:16.180
+Namen en certificaten.
+
+00:40:16.360 --> 00:40:22.860
+Uw SBC heeft een volledig gekwalificeerde domeinnaam nodig en die naam moet onderdeel zijn van een domein dat u heeft geverifieerd in uw Microsoft 365 tenant.
+
+00:40:23.080 --> 00:40:27.140
+Ook is een openbaar certificaat vereist, uitgegeven door een instantie die Microsoft vertrouwt voor die naam.
+
+00:40:27.600 --> 00:40:29.040
+Zelfondertekende certificaten werken niet.
+
+00:40:29.200 --> 00:40:31.340
+Een private interne autoriteit werkt eveneens niet.
+
+00:40:31.500 --> 00:40:33.520
+Teams controleert het certificaat bij elke verbinding.
+
+00:40:33.660 --> 00:40:35.180
+Als dit faalt, blijft de trunk offline.
+
+00:40:35.340 --> 00:40:36.760
+Plan de naamgeving tijdig.
+
+00:40:36.760 --> 00:40:40.480
+Kies tussen één naam per SBC of een gedeelde naam met een wildcard.
+
+00:40:40.680 --> 00:40:45.160
+Zet de vervaldatum in een gedeelde agenda met twee eigenaren en een tijdige herinnering.
+
+00:40:45.360 --> 00:40:54.880
+De meeste certificaatstoringen zijn geen technische fouten, maar agendafouten configureer de SBC om met Microsoft SIP-proxies te praten en zet eindpunten in verschillende regio's.
+
+00:40:55.040 --> 00:40:57.160
+Teams stuurt gesprekken naar de naam van uw SBC.
+
+00:40:57.440 --> 00:40:59.700
+Uw SBC stuurt gesprekken terug naar de proxies.
+
+00:40:59.940 --> 00:41:04.980
+Beide kanten voeren een heartbeat uit, de eerder besproken SIP-opties-uitwisseling en beide kanten moeten succes rapporteren.
+
+00:41:04.980 --> 00:41:10.600
+In Teams registreert u de SBC, bouwt u spraakroutes en koppelt u deze aan beleid via PST en gebruik.
+
+00:41:10.680 --> 00:41:16.800
+Die keten SBC naar route naar gebruik naar beleid naar gebruiker is waar vaak problemen schuilen als alles geconfigureerd lijkt maar niets werkt.
+
+00:41:16.960 --> 00:41:19.360
+Een ontbrekende schakel en het gesprek kan nergens heen.
+
+00:41:19.480 --> 00:41:24.600
+Tot slot, media bypass en lokale media optimalisatie klinken als gratis voordelen, maar beide kunnen venijnig zijn.
+
+00:41:24.840 --> 00:41:33.240
+Media bypass laat audio de media processors van Microsoft overslaan en rechtstreeks tussen de client en uw SBC stromen, wat het pad verkoort en latentie bespaart.
+
+00:41:33.240 --> 00:41:40.940
+Maar dit werkt alleen als de client het media adres van de SBC direct kan bereiken, dus firewall regels, certificaten en netwerklocatie moeten op elkaar zijn afgestemd.
+
+00:41:41.100 --> 00:41:44.540
+Doe één ding fout en gesprekken falen op manieren die ongerelateerd lijken.
+
+00:41:44.760 --> 00:41:49.960
+Lokale media optimalisatie gaat verder voor locaties waar de SBC zich ver van de Microsoft Edge bevindt.
+
+00:41:50.040 --> 00:41:57.100
+Het houdt audio binnen een regio wanneer beide kanten lokaal zijn en verstuurt alleen signalering naar de cloud, nuttig voor grote ontwerpen, verwarrend voor kleine.
+
+00:41:57.100 --> 00:42:02.340
+De regel is dus simpel. Schakel ze pas in als u kunt benoemen welk probleem ze oplossen, niet omdat ze in het menu staan.
+
+00:42:02.520 --> 00:42:05.120
+En dit alles gaat ervan uit dat één SBC perfect werkt.
+
+00:42:05.260 --> 00:42:07.840
+Eén SBC is slecht één storing die op een datum wacht.
+
+00:42:08.120 --> 00:42:09.860
+SBC Resilience en Topologie.
+
+00:42:10.060 --> 00:42:11.940
+Hoeveel SBC's heeft u eigenlijk nodig?
+
+00:42:12.200 --> 00:42:14.300
+Begin bij de eerste beslissing, waar ze staan.
+
+00:42:14.480 --> 00:42:19.400
+Er zijn twee patronen, een paar op elke locatie of een paar in enkele regionale haps die vele locaties bedienen.
+
+00:42:19.580 --> 00:42:21.820
+Een paar op elke locatie houdt audio lokaal.
+
+00:42:21.820 --> 00:42:26.800
+Een filiaal belt uit via de baks in het eigen gebouw, dus het pad is kort en een defect ligt lokaal bellen niet plat.
+
+00:42:26.960 --> 00:42:28.520
+Maar nu heb je een heleboel kastjes.
+
+00:42:28.760 --> 00:42:32.060
+Elk heeft een certificaat nodig, een patchvenster en iemand die de nukken kent.
+
+00:42:32.480 --> 00:42:36.160
+Regionale haps draaien dat om minder apparaten, minder certificaten, minder te patchen.
+
+00:42:36.320 --> 00:42:40.000
+Maar gesprekken vanaf een kleine locatie gaan nu naar de hap en terug en dat geeft vertraging.
+
+00:42:40.220 --> 00:42:43.220
+Bij een hap op een paar honderd kilometer afstand merk je daar nauwelijks iets van.
+
+00:42:43.440 --> 00:42:47.300
+Bij een hap op een ander kant en het merken je gebruikers het wel en de mensen die ze bellen ook.
+
+00:42:47.300 --> 00:42:51.680
+De vraag is dus niet welk patroon beter is, maar hoe ver te ver is voor jouw locaties.
+
+00:42:51.820 --> 00:42:53.440
+Je netwerkmetingen vertellen je dat.
+
+00:42:53.660 --> 00:42:57.600
+Nu, binnen elk paar, een tweede keuze, active-active of active-standby.
+
+00:42:57.840 --> 00:43:01.180
+Bij active-standby draagt één kastje de last terwijl de andere wacht.
+
+00:43:01.460 --> 00:43:07.320
+Eenvoudig te begrijpen, maar je hebt een apparaat gekocht dat niets doet tot de ergste dag en je ontdekt pas of het werkt als je het nodig hebt.
+
+00:43:07.520 --> 00:43:12.000
+Test het, trek tijdens een onderhoudsvenster bewust de stekker eruit en kijk wat er gebeurt.
+
+00:43:12.240 --> 00:43:15.300
+Bij active-active dragen beide kastjes tegelijkertijd gesprekken.
+
+00:43:15.300 --> 00:43:20.320
+Je gebruikt waarvoor je betaalt en bij een storing verlies je de helft van je capaciteit in plaats van al je redundantie.
+
+00:43:20.320 --> 00:43:23.480
+Maar dat werkt alleen als elk kastje de volledige piek alleen aan kan.
+
+00:43:23.660 --> 00:43:28.240
+Als dat niet zo is, heb je een paar gebouwd dat een storing op een rustige dag overleeft, maar op een drukke dag bezwijkt.
+
+00:43:28.400 --> 00:43:29.960
+En dit is het punt dat mensen verrast.
+
+00:43:30.180 --> 00:43:33.960
+Niet het SBC-paar bepaalt waar een gesprek heen gaat als een baks uitvalt, maar Teams.
+
+00:43:34.160 --> 00:43:38.100
+Je definieert spraakroutes en elke route somt SBC's op in volgorde van prioriteit.
+
+00:43:38.340 --> 00:43:41.580
+Wanneer een gesprek naar buiten moet, probeert Teams de eerste SBC in de lijst.
+
+00:43:41.580 --> 00:43:46.020
+Als die down is door een falende heartbeat of omdat de SBC het gesprek weigert, probeert het de volgende.
+
+00:43:46.300 --> 00:43:47.900
+Daarom is de heartbeat zo belangrijk.
+
+00:43:48.160 --> 00:43:49.680
+Zo weet Teams dat een kastje weg is.
+
+00:43:49.860 --> 00:43:52.100
+Dus je routeringsontwerp is je veel over ontwerp.
+
+00:43:52.200 --> 00:43:55.860
+Zet de SBC's in de gewenste volgorde en controleer of elke route een tweede optie heeft.
+
+00:43:56.080 --> 00:44:00.760
+Belangrijk om te weten als Teams naar de volgende SBC gaat en een lopend gesprek op de defecte baks verbreekt,
+
+00:44:00.980 --> 00:44:03.640
+belt de beller opnieuw en loopt het nieuwe gesprek via de andere baks.
+
+00:44:03.880 --> 00:44:06.480
+Veel over beschermt het volgende gesprek, niet het huidige.
+
+00:44:06.480 --> 00:44:09.200
+Beheer die verwachting bij de mensen die de telefonie beheren.
+
+00:44:09.360 --> 00:44:11.260
+Dan de trunks achter de SBC's.
+
+00:44:11.260 --> 00:44:18.900
+Meerdere trunks zijn standaard, maar meerdere trunks van dezelfde provider over dezelfde glasvezel naar dezelfde centrale zijn één trunk met extra papierwerk.
+
+00:44:19.040 --> 00:44:23.840
+Echte providerdiversiteit betekent een tweede provider of op zijn minst een ander fysiek pad en een ander toegangspunt.
+
+00:44:24.040 --> 00:44:26.520
+Vraag jezelf dus af hoe een storing bij een provider er eigenlijk uitziet.
+
+00:44:26.720 --> 00:44:28.780
+Meestal is het geen volledige uitval, maar gedeeltelijk.
+
+00:44:29.020 --> 00:44:30.900
+Sommige bestemmingen falen terwijl anderen wel werken.
+
+00:44:31.060 --> 00:44:33.060
+Gesprekken worden verbonden, maar vallen na een minuut weg.
+
+00:44:33.540 --> 00:44:34.700
+Nummerweergave komt verminkt aan.
+
+00:44:34.860 --> 00:44:37.700
+Een trunkgroep is actief, maar een reeks nummers geeft foutmeldingen.
+
+00:44:37.700 --> 00:44:42.480
+Je routering moet dat opvangen, dus regels gebaseerd op foutcodes, niet alleen op of de verbinding live is.
+
+00:44:42.600 --> 00:44:46.480
+Als de eerste provider een gesprek afwijst, moet de SBC het opnieuw proberen via de tweede.
+
+00:44:46.660 --> 00:44:49.260
+Anders is de eerste aanwijzing voor problemen een klacht van een gebruiker.
+
+00:44:49.460 --> 00:44:50.420
+Dan de capaciteit.
+
+00:44:50.660 --> 00:44:52.920
+Dit is waar ontwerpen stilletjes ondermaats worden gedimensioneerd.
+
+00:44:53.120 --> 00:44:55.920
+Begin met pieken in gelijktijdige gesprekken, niet het totaal aantal gebruikers.
+
+00:44:56.120 --> 00:45:00.660
+Neem het drukste uur uit de gespreksgegevens, voeg groei toe en tel de gesprekken erbij op die overkomen van de oude PBX.
+
+00:45:00.860 --> 00:45:03.700
+Toets vervolgens elk systeem aan dat getal, waarbij er één systeem uitvalt.
+
+00:45:03.700 --> 00:45:05.180
+Vervolgens, transcoding.
+
+00:45:05.420 --> 00:45:10.700
+Als je provider één codec gebruikt en teams een andere, zet de SBC elk gesprek daartussen om en dat kost rekenkracht.
+
+00:45:11.440 --> 00:45:15.680
+Een systeem dat honderden gesprekken zonder transcoding aan kan, verwerkt er met transcoding mogelijk veel minder.
+
+00:45:15.940 --> 00:45:19.700
+Vraag de leverancier om het cijfer met jouw codec mix, niet het hoofdgetal van de datasheet.
+
+00:45:19.880 --> 00:45:20.620
+En licenties.
+
+00:45:20.880 --> 00:45:24.120
+Veel SBC's beperken gelijktijdige sessies op basis van licentie, niet op hardware.
+
+00:45:24.360 --> 00:45:27.680
+Het systeem kan meer, maar de licentie staat het niet toe en het gesprek faalt bij de limiet.
+
+00:45:27.800 --> 00:45:31.920
+Noteer het maximum naast de piek en zet de verlenging in dezelfde agenda als die voor de certificaten.
+
+00:45:31.920 --> 00:45:35.000
+Doe dat allemaal en je hebt een spraakpad dat een slechte dag overleeft.
+
+00:45:35.140 --> 00:45:37.740
+Maar een pad dat gesprekken voert, biedt nog geen garantie.
+
+00:45:37.880 --> 00:45:42.060
+Er is één soort gesprek waarbij een fout juridische gevolgen heeft en dat zijn noodoproepen.
+
+00:45:42.420 --> 00:45:44.660
+Noodoproepen, de laag waarover niet te onderhandelen valt.
+
+00:45:44.900 --> 00:45:47.800
+Elke andere functie in dit project kan falen en iemand raakt geïrriteerd.
+
+00:45:48.020 --> 00:45:49.940
+Bij deze kan het falen en raakt iemand gewond.
+
+00:45:50.180 --> 00:45:51.280
+Begin bij de verplichting.
+
+00:45:51.500 --> 00:45:56.200
+Wanneer iemand een alarmnummer belt, moet het gesprek de juiste hulpverlener bereiken en die moet weten waar de persoon is.
+
+00:45:56.400 --> 00:45:58.600
+Niet ongeveer, maar precies waar de ambulance heen moet.
+
+00:45:58.600 --> 00:46:03.260
+Dat tweede deel, de locatie, is waar de regels om draaien en die regels verschillen per land.
+
+00:46:03.420 --> 00:46:06.380
+Op sommige plaatsen verschillen ze per staat of regio binnen een land.
+
+00:46:06.620 --> 00:46:09.820
+Sommigen vereisen een locatie gekoppeld aan een specifieke verdieping of kamer.
+
+00:46:10.020 --> 00:46:13.760
+Sommigen vereisen dat het gesprek wordt doorverbonden naar de juiste lokale meldkamer, niet de nationale.
+
+00:46:14.040 --> 00:46:17.140
+En sommige landen zijn nog aan het bepalen wat de regels voor cloudtelefonie moeten zijn.
+
+00:46:17.300 --> 00:46:19.180
+Er is dus geen enkele standaard om aan te voldoen.
+
+00:46:19.320 --> 00:46:22.660
+Er is een standaard voor elke plek waar je actief bent en je register heeft daar een kolom voor nodig.
+
+00:46:22.900 --> 00:46:25.380
+Waarom maakt Teams dit ingewikkelder dan een PBX-centrale deed?
+
+00:46:25.380 --> 00:46:30.480
+Omdat de PBX een vast adres had. Een bureautoestel zat in een muuraansluiting in een kamer in een gebouw.
+
+00:46:30.580 --> 00:46:35.200
+Iemand koppelde die poort jaren geleden aan een locatie en elk gesprek vanaf dat toestel gaf hetzelfde antwoord.
+
+00:46:35.360 --> 00:46:37.980
+De telefoon verplaatste nooit, dus de locatie hoefde dat ook niet.
+
+00:46:38.140 --> 00:46:42.060
+Teams verbreekt die link. Het nummer van een gebruiker volgt hun identiteit, niet een wandcontactdoos.
+
+00:46:42.220 --> 00:46:45.420
+Dezelfde persoon kan om 9 uur bellen vanaf een bureau, om 11 uur ochtends vanuit een vergaderruimte,
+
+00:46:45.560 --> 00:46:48.080
+om 2 uur middags vanaf een klantkantoor en om 6 uur avonds aan de keukentafel.
+
+00:46:48.200 --> 00:46:52.040
+Hetzelfde nummer, 4 locaties en de hulpdienst krijgt alleen degene die het systeem als waarheid beschouwt.
+
+00:46:52.160 --> 00:46:53.900
+Dat is het fundament om rekening mee te houden.
+
+00:46:54.080 --> 00:46:56.280
+De vraag was nooit, wat is het adres van de gebruiker?
+
+00:46:56.480 --> 00:46:59.080
+Het is, waar is deze gebruiker op dit moment en hoe weet Teams dat?
+
+00:46:59.240 --> 00:47:01.260
+Teams heeft een paar manieren om dat te beantwoorden.
+
+00:47:01.440 --> 00:47:02.880
+Ten eerste, noodadressen.
+
+00:47:03.080 --> 00:47:05.840
+Dit zijn gevalideerde fysieke adressen die je aanmaakt in Teamsbeheer.
+
+00:47:05.980 --> 00:47:08.400
+Ze kunnen een verdieping of kamer bevatten, naast de straatnaam.
+
+00:47:08.540 --> 00:47:12.100
+Je wijst er een toe aan een gebruiker of een nummer, zodat deze met het gesprek meereist.
+
+00:47:12.280 --> 00:47:14.420
+Ten tweede, netwerkgebaseerde locatie.
+
+00:47:14.420 --> 00:47:20.080
+Je bouwt een kaart van je netwerk met subnets, switches, poorten en draadloze toegangspunten en koppelt elk daarvan aan een adres.
+
+00:47:20.300 --> 00:47:25.660
+Wanneer een client verbinding maakt vanuit een gem-apt subnet, herkent Teams de locatie en gebruikt het bij behorende adres.
+
+00:47:25.900 --> 00:47:30.720
+Ongeacht wiens laptop het is, iemand koppelt in een ander gebouw en de locatie verandert automatisch mee.
+
+00:47:30.900 --> 00:47:33.220
+Ten derde, wat de gebruiker aan de client doorgeeft.
+
+00:47:33.420 --> 00:47:37.720
+Als de client geen match kan vinden, wordt de gebruiker mogelijk gevraagd om de huidige locatie te bevestigen of in te voeren.
+
+00:47:37.920 --> 00:47:41.860
+Dat is de zwakste optie, omdat het afhangt van een persoon die op een slecht moment de juiste handeling moet verrichten.
+
+00:47:41.860 --> 00:47:45.140
+De volgorde van betrouwbaarheid loopt dus van het netwerk tot aan het individu.
+
+00:47:45.260 --> 00:47:48.080
+En het hele ontwerp hangt af van hoe volledig je netwerkkaart is.
+
+00:47:48.240 --> 00:47:51.420
+Een subnet dat niemand in kaart heeft gebracht, is een locatie die niemand kent.
+
+00:47:51.560 --> 00:47:54.820
+Een gast wifi bereik, een nieuw bij kantoor, een VPN poll.
+
+00:47:55.040 --> 00:48:01.900
+Elk daarvan is een plek waar een noodoproep terugvalt op een standaardadres dat onjuist kan zijn, niet ontbrekend, maar onjuist en afgeleverd met volledige stelligheid.
+
+00:48:02.100 --> 00:48:04.320
+Nu het deel dat verandert per connectiviteitsmodel.
+
+00:48:04.540 --> 00:48:06.700
+Hetzelfde gesprek kan zeer verschillende routes afleggen.
+
+00:48:06.860 --> 00:48:09.240
+Bij een belservise plan, calling plan, is Microsoft de provider.
+
+00:48:09.240 --> 00:48:13.680
+Microsoft verzorgt de routering naar de juiste alarmcentrale in de ondersteunde landen en regelt de overdracht van de locatie.
+
+00:48:13.920 --> 00:48:16.600
+Jij configureert de adressen en Microsoft verzorgt het gesprek.
+
+00:48:16.740 --> 00:48:21.980
+Bij Operator Connect doet de provider dat werk, wat betekent dat de kwaliteit van de noodafhandeling afhangt van wat die provider heeft opgezet.
+
+00:48:22.180 --> 00:48:25.760
+Sommigen sturen volledige locatiegegevens naar de hulpverlener, anderen sturen minder.
+
+00:48:26.020 --> 00:48:30.580
+Vraag hen dus om te laten zien hoe een oproep van uw huurder de meldkamer bereikt en welke informatie daarbij aankomt.
+
+00:48:30.740 --> 00:48:32.360
+Zorg dat u dat antwoord schriftelijk krijgt.
+
+00:48:32.560 --> 00:48:34.360
+Met direct routing bent u zelf verantwoordelijk.
+
+00:48:34.360 --> 00:48:39.720
+Uw SBC en Trunks verzorgen het gesprek, wat betekent dat u ook de routering naar de juiste hulpdienst beheert,
+
+00:48:39.960 --> 00:48:43.560
+het formaat van de locatiegegevens en het vermogen van de provider om deze door te geven.
+
+00:48:44.020 --> 00:48:50.060
+Veel direct routing ontwerpen voegen een locatie-informatiedienst of een noodrouteringsprovider toe om dat deel correct uit te voeren.
+
+00:48:50.240 --> 00:48:53.360
+Het is weer iets extra's om aan te schaffen en iets dat up-to-date moet blijven.
+
+00:48:53.620 --> 00:48:54.500
+Let op het patroon.
+
+00:48:54.500 --> 00:48:59.640
+Elk model zorgt ervoor dat de 999 of 112-oproep vanaf dag 1 werkt.
+
+00:48:59.760 --> 00:49:03.160
+Het verschil zit in wat de hulpverlener ziet wanneer de oproep binnenkomt.
+
+00:49:03.240 --> 00:49:07.000
+Dat is wat een noodontwerp dat getest is, onderscheid van een ontwerp waar men enkel van uitgaat.
+
+00:49:07.120 --> 00:49:09.140
+En het wettelijk kader bepaalt alleen het doel.
+
+00:49:09.360 --> 00:49:12.040
+Wat telt is wat u configureert en hoe u bewijst dat het werkt.
+
+00:49:12.280 --> 00:49:13.980
+Ontwerp en testen van noodoproepen.
+
+00:49:14.180 --> 00:49:15.360
+Begin met het noodbeleid.
+
+00:49:15.520 --> 00:49:19.000
+Teams biedt u twee beleidsregels die hiervan belang zijn en ze hebben verschillende taken.
+
+00:49:19.220 --> 00:49:23.600
+Het belbeleid bepaalt wat er gebeurt als iemand een noodnummer belt, wie er wordt gewaarschuwd en hoe.
+
+00:49:23.600 --> 00:49:27.400
+U kunt een beveiligingspost, een specifieke groep of een distributielijst waarschuwen.
+
+00:49:27.620 --> 00:49:30.680
+En u kunt kiezen of deze mensen alleen een bericht krijgen of kunnen meeluisteren.
+
+00:49:30.860 --> 00:49:35.620
+Dat is nuttig op een campus waar de snelste hulp vaak een bewaker in de gang is en niet een team op de weg.
+
+00:49:35.780 --> 00:49:39.920
+Het roteringsbeleid bepaalt waar de oproep naartoe gaat, welke nummers als noodnummer gelden,
+
+00:49:40.220 --> 00:49:43.200
+welke route ze volgen en welke SBC of provider ze afhandelt.
+
+00:49:43.340 --> 00:49:46.680
+En hier is een regel die het waard is om aan elke ingenieur in het project te herhalen.
+
+00:49:46.980 --> 00:49:49.560
+Noodroutes krijgen hun eigen vermelding voor alle anderen.
+
+00:49:49.800 --> 00:49:52.780
+Ze delen nooit een route met een algemene regel die ze zou kunnen overschaduwen.
+
+00:49:52.780 --> 00:49:54.580
+Dan is er nog de dispatchable locatie.
+
+00:49:54.800 --> 00:49:57.100
+Dat betekent een locatie waarop een hulpverlener kan acteren.
+
+00:49:57.260 --> 00:49:59.380
+Een straatadres alleen is niet genoeg in een hoog gebouw.
+
+00:49:59.500 --> 00:50:02.540
+De oproep moet aangeven op welke verdieping een idealiter in welke vleugel deze is.
+
+00:50:02.800 --> 00:50:07.180
+Bouw uw adressen dus op tot dat niveau en beschouw een ontbrekende verdieping als een defect, niet als een luxe.
+
+00:50:07.340 --> 00:50:10.540
+Dan zijn er nog de mensen die niet in uw gebouwen zijn, thuiswerkers.
+
+00:50:10.680 --> 00:50:14.640
+Een thuisgebruiker belt vanuit een keuken en de netwerkkaart weet niets van die keuken.
+
+00:50:14.800 --> 00:50:18.580
+Dus de client valt terug op het adres dat u heeft toegewezen of vraagt het aan de gebruiker.
+
+00:50:18.580 --> 00:50:20.880
+En daar moet het beleid eerlijk over zijn naar hen toe.
+
+00:50:21.060 --> 00:50:25.140
+Vertel hen in duidelijke woorden dat de locatie die het team verstuurt, de locatie is die zij hebben bevestigd.
+
+00:50:25.220 --> 00:50:27.160
+Als ze verhuisd zijn, moeten ze deze bijwerken.
+
+00:50:27.320 --> 00:50:29.080
+Als ze op reis gaan, geldt dezelfde regel.
+
+00:50:29.360 --> 00:50:32.480
+Zet dat in het introductiebericht en nog eens in een korte pop-up die ze echt zullen lezen.
+
+00:50:32.680 --> 00:50:37.060
+Want een werknemer die bij in diensttreding een adres opgaf en daarna verhuisde, heeft een nummer dat naar de verkeerde stad wijst.
+
+00:50:37.260 --> 00:50:38.800
+Sommige organisaties gaan verder.
+
+00:50:39.060 --> 00:50:42.080
+Zij beperken bellen voor gebruikers die hun locatie niet hebben bevestigd.
+
+00:50:42.180 --> 00:50:45.280
+Dat is een legitieme keuze en een ingrijpende, dus een bewuste beslissing.
+
+00:50:45.280 --> 00:50:46.600
+Vervolgens, testen.
+
+00:50:46.600 --> 00:50:49.040
+En dit is waar teams een stille, ernstige fout maken.
+
+00:50:49.200 --> 00:50:51.680
+Je kunt noodoproepen niet testen door het alarmnummer te bellen.
+
+00:50:51.820 --> 00:50:56.180
+Een live gesprek met een echte hulpcentrale houdt een hulpverlener bezig en op veel plaatsen is het wettelijk verboden.
+
+00:50:56.400 --> 00:50:58.460
+Zelfs ophangen kan een inzet van hulpdiensten triggeren.
+
+00:50:58.600 --> 00:50:59.800
+Dus ga niet improviseren.
+
+00:51:00.040 --> 00:51:01.460
+Gebruik in plaats daarvan de provider.
+
+00:51:01.720 --> 00:51:05.120
+De meeste providers en noodrouteringsdiensten bieden een officiële manier om te testen.
+
+00:51:05.340 --> 00:51:07.560
+Sommige geven je een testnummer dat het pad naboodst.
+
+00:51:07.800 --> 00:51:10.980
+Sommige plannen een tijdslot met de meldkamer zodat ze je oproep verwachten.
+
+00:51:10.980 --> 00:51:14.500
+Vraag er vroegtijdig naar, want de doorlooptijd is vaak een week of langer.
+
+00:51:14.640 --> 00:51:21.060
+Test vervolgens vanaf elk type locatie een toegewezen bureau, een vergaderuimte, een gastnetwerk, een VPN-sessie, een thuisadres.
+
+00:51:21.380 --> 00:51:25.600
+Controleer voor elk geval het rapport van de provider, want het bewijs is niet dat de verbinding tot stand kwam.
+
+00:51:25.740 --> 00:51:28.260
+Het bewijs is dat het juiste adres erbij werd doorgegeven.
+
+00:51:28.480 --> 00:51:32.460
+Voer die tests opnieuw uit na elke wijziging in de netwerkkaart, de SBC of de provider.
+
+00:51:32.660 --> 00:51:35.300
+Een noodontwerp dat in maart werkte, zegt niets over juni.
+
+00:51:35.420 --> 00:51:38.040
+En nu het pad dat niemand wil schrijven, het calamiteitenplan.
+
+00:51:38.040 --> 00:51:43.960
+Wat gebeurt er als de SBC plat ligt? Wordt de route omgeleid naar een tweede box, een fallback-belplan, of naar niets?
+
+00:51:44.120 --> 00:51:47.360
+Wat gebeurt er als de provider uitvalt? Wie komt erachter en hoe snel?
+
+00:51:47.540 --> 00:51:51.860
+Wat gebeurt er als de locatie van een gebruiker niet klopt omdat de kaart verouderd is of de persoon deze nooit heeft bijgewerkt?
+
+00:51:52.000 --> 00:51:55.220
+Wie corrigeert dit en hoe komt men erachter dat het fout was voor de dag dat het ertoe doet?
+
+00:51:55.440 --> 00:51:58.580
+Schrijf elk antwoord op met een verantwoordelijke en een manier om hen te alarmeren.
+
+00:51:58.760 --> 00:52:02.380
+Voeg daarna nog één ding toe aan het plan, een eenvoudig noodscenario voor gebruikers.
+
+00:52:02.540 --> 00:52:06.300
+Als teams het gesprek niet kan voeren, gebruik dan de mobiele telefoon, en dit is het nummer.
+
+00:52:06.300 --> 00:52:10.060
+Mensen vergeten dat een toestel in een broekzak nog steeds werkt als al het andere uitvalt.
+
+00:52:10.300 --> 00:52:15.120
+Dat is goed noodontwerp, in kaart gebracht, getest met toestemming en gedocumenteerd voor de ergste dag,
+
+00:52:15.280 --> 00:52:17.460
+wat ons brengt bij wat mensen dagelijks in hun handen hebben.
+
+00:52:17.760 --> 00:52:20.300
+Apparaten, bureautelefoons, headsets en ruimtes.
+
+00:52:20.560 --> 00:52:21.820
+Begin met een simpele vraag.
+
+00:52:22.040 --> 00:52:24.480
+Wat zullen mensen daadwerkelijk in hun handen hebben op maandagochtend?
+
+00:52:24.640 --> 00:52:29.060
+Teams apparaten vallen in vier groepen, bureautelefoons, headsets, speakerphones en ROM-systemen.
+
+00:52:29.060 --> 00:52:32.300
+Elk systeem heeft een lijst met gecertificeerde apparatuur en die lijst is belangrijk.
+
+00:52:32.520 --> 00:52:37.760
+Een gecertificeerd apparaat is getest met Teams, logt in via een code of tik en wordt beheerd vanuit het admincenter.
+
+00:52:37.940 --> 00:52:42.480
+Een niet gecertificeerd toestel kan wel overgaan, maar vertoont vreemd gedrag bij wachtstand, doorverbinden of voicemail.
+
+00:52:42.680 --> 00:52:45.540
+Koop dus van de lijst en controleer het modelnummer, niet alleen het merk.
+
+00:52:45.740 --> 00:52:48.000
+Eerst de bureautelefoons, want daar zit de emotie.
+
+00:52:48.200 --> 00:52:50.200
+Iemand gebruikt al twaalf jaar hetzelfde toestel.
+
+00:52:50.420 --> 00:52:52.540
+Ze weten zonder te kijken waar de doorverbindknop zit.
+
+00:52:52.720 --> 00:52:54.100
+Ze weten wat het lampje betekent.
+
+00:52:54.100 --> 00:52:57.900
+Dan geef je ze een nieuw apparaat met een touchscreen en een andere manier om een gesprek in de wacht te zetten.
+
+00:52:58.060 --> 00:53:00.240
+Er is niets kapot, maar het spiergeheugen is weg.
+
+00:53:00.400 --> 00:53:02.920
+En voor die persoon is het hele project zojuist persoonlijk geworden.
+
+00:53:03.140 --> 00:53:05.720
+Behandel de vervanging van de telefoon dus als een verandering, niet als een ruil.
+
+00:53:05.900 --> 00:53:08.120
+Geef het nieuwe apparaat tijdens de pilot in handen van de gebruiker.
+
+00:53:08.300 --> 00:53:12.280
+Geef ze een kaart van één pagina voor de drie dingen die ze de hele dag doen opnemen, doorverbinden en in de wacht zetten.
+
+00:53:12.500 --> 00:53:13.620
+Leg niet elke knop uit.
+
+00:53:13.860 --> 00:53:15.920
+Behandel wat ze echt gebruiken en laat de rest voor later.
+
+00:53:16.100 --> 00:53:18.420
+En wees eerlijk over wie er überhaupt een bureautelefoon nodig heeft.
+
+00:53:18.640 --> 00:53:19.820
+Veel mensen hebben die niet nodig.
+
+00:53:19.820 --> 00:53:22.240
+Een headset en een laptop volstaan en het kost minder.
+
+00:53:22.420 --> 00:53:28.200
+Maar sommige rollen hebben echt een toestel nodig, receptie, magazijnmedewerkers, iedereen die werkt op plekken waar een laptop niet altijd open staat.
+
+00:53:28.420 --> 00:53:32.480
+Bekijk je belgeschiedenis, kijk wie er echt de hele dag belt en stem de hardware op die groep af.
+
+00:53:32.620 --> 00:53:40.040
+Headshots zijn belangrijker dan de meeste plannen toegeven, want de audiokwaliteit waar gebruikers het hele project op beoordelen hangt net zozeer af van de microfoon als van het netwerk.
+
+00:53:40.160 --> 00:53:43.700
+Een goedkope headset met een slechte microfoon laat een perfecte verbinding slecht klinken.
+
+00:53:43.880 --> 00:53:47.320
+En de ingebouwde microfoon van een laptop in een open kantoor is vragen om klachten.
+
+00:53:47.320 --> 00:53:52.000
+Kies dus een paar gecertificeerde headsets, bedraad en draadloos, en laat mensen uit die shortlist kiezen.
+
+00:53:52.200 --> 00:53:55.020
+Bij teveel modellen kan je helpdesk geen van alle ondersteunen.
+
+00:53:55.200 --> 00:53:56.460
+Dan de gedeelde ruimtes.
+
+00:53:56.760 --> 00:53:59.800
+Dit zijn de apparaten die van niemand zijn en die geruisloos uitvallen.
+
+00:54:00.000 --> 00:54:03.600
+Een telefoon voor algemeen gebruik staat in een gang, een kantine of een lab.
+
+00:54:03.740 --> 00:54:04.500
+Niemand logt in.
+
+00:54:04.660 --> 00:54:09.100
+Het heeft een eigen nummer en een eigen beleid, meestal met strikte limieten voor wat ermee gebeld kan worden.
+
+00:54:09.280 --> 00:54:11.080
+Een receptiebalie is weer heel anders.
+
+00:54:11.300 --> 00:54:15.620
+De receptionist moet zien wie er belt, meerdere gesprekken tegelijk afhandelen en ze snel doorverbinden.
+
+00:54:15.620 --> 00:54:20.640
+In Teams betekent dit vaak een combinatie van delegatie, gesprekswachtrijen en een toestel met een bezet indicator.
+
+00:54:20.980 --> 00:54:23.240
+Bouw die opstelling terwijl de receptionist erbij is.
+
+00:54:23.440 --> 00:54:25.260
+Zij vinden de tekortkomingen binnen 10 minuten.
+
+00:54:25.460 --> 00:54:27.280
+Gedeelde lijnpatronen komen hier ook voor.
+
+00:54:27.460 --> 00:54:30.500
+In de oude wereld namen drie mensen dezelfde lijn op via drie bureaus.
+
+00:54:30.680 --> 00:54:33.480
+Teams doet dit anders en we behandelen hoe in het gedeelte met functies.
+
+00:54:33.700 --> 00:54:35.440
+Voor apparaten is het punt eenvoudiger.
+
+00:54:35.700 --> 00:54:40.200
+Bepaal vroegtijdig welke toestellen persoonlijk zijn en welke gedeeld, want het aanmeldmodel verschilt per type.
+
+00:54:40.680 --> 00:54:42.160
+Vergaderruimtes zijn een aparte categorie.
+
+00:54:42.700 --> 00:54:45.760
+Ruimtesystemen met een scherm, camera en speakerbar zijn gebouwd voor vergaderingen.
+
+00:54:45.920 --> 00:54:49.460
+Ze kunnen bellen, maar de meeste teams willen niet dat mensen vanaf een vergadertafel uitbellen.
+
+00:54:49.620 --> 00:54:53.800
+Beslist dus of ruimteapparaten een telefoonlicentie krijgen en zo ja, wat ze mogen bellen.
+
+00:54:53.960 --> 00:54:56.020
+Nu het onderdeel dat bepaalt of je dit kunt draaien.
+
+00:54:56.160 --> 00:54:56.500
+Beheer.
+
+00:54:56.700 --> 00:54:59.140
+Elk apparaat moet zichtbaar zijn in het Teams beheercentrum.
+
+00:54:59.320 --> 00:55:02.880
+Je ziet het model, de firmware, de aanmeldstatus en of het apparaat gezond is.
+
+00:55:03.080 --> 00:55:04.180
+Firmware vereist een plan.
+
+00:55:04.380 --> 00:55:08.220
+Updates komen volgens het schema van de leverancier en een slechte update kan een hele verdieping platleggen.
+
+00:55:08.360 --> 00:55:12.760
+Update daarom eerst een kleine groep, wacht een paar dagen en rol het dan breder uit, zoals bij elke software.
+
+00:55:13.240 --> 00:55:14.500
+Provisioning vereist ook een plan.
+
+00:55:14.780 --> 00:55:17.400
+Sommige apparaten worden handmatig aangemeld met een code op het scherm.
+
+00:55:17.620 --> 00:55:20.000
+Dat is prima voor 10 telefoons, maar pijnlijk voor 600.
+
+00:55:20.340 --> 00:55:24.460
+Veel leveranciers ondersteunen, zero-touch installatie waarbij het apparaat de tenant vindt bij het opstarten.
+
+00:55:24.660 --> 00:55:28.120
+Vraag ernaar voordat je bestelt, dit geldt voor apparaten die voor Teams zijn gebouwd.
+
+00:55:28.120 --> 00:55:32.700
+Maar veel van wat aan je telefoonsysteem hangt is lang daarvoor gebouwd en spreekt deze taal niet.
+
+00:55:33.240 --> 00:55:35.760
+Analogen, verouderde en speciale apparaten.
+
+00:55:35.960 --> 00:55:38.900
+Elk gebouw heeft wel telefoons die niemand noemt bij de projectstart.
+
+00:55:39.060 --> 00:55:40.720
+Een fax in de financiële afdeling.
+
+00:55:40.960 --> 00:55:42.580
+Een deurintercom die een bureau belt.
+
+00:55:42.760 --> 00:55:44.400
+Een lifttelefoon voor noodgevallen.
+
+00:55:44.580 --> 00:55:47.040
+Een alarminstallatie die een meldkamer belt bij rook.
+
+00:55:47.200 --> 00:55:49.200
+Of omroepinstallaties in het magazijn.
+
+00:55:49.440 --> 00:55:50.720
+Geen van deze is een persoon.
+
+00:55:50.960 --> 00:55:57.420
+Geen van deze heeft een Teams licentie en ze waren jaren voordat het huidige team begon verbonden met de oude PBX via analoge poorten.
+
+00:55:57.420 --> 00:55:59.360
+Ze trekken zich niets aan van je migratie.
+
+00:55:59.560 --> 00:56:00.800
+Ze stoppen gewoon met werken.
+
+00:56:01.000 --> 00:56:02.580
+Wat zijn dan de ondersteunde onderdelen?
+
+00:56:02.580 --> 00:56:05.100
+Ten eerste de analoge telefoonadapter of ATA.
+
+00:56:05.280 --> 00:56:09.440
+Een kastje dat tussen een analoog apparaat en het netwerk zit en aan de andere kant SIP spreekt.
+
+00:56:09.640 --> 00:56:16.540
+Teams ondersteunt bepaalde gecertificeerde ATA's waarbij het apparaat registreert als een analoge extensie gekoppeld aan een Teams account.
+
+00:56:16.820 --> 00:56:20.980
+Dat dekt veel eenvoudige gevallen zoals een basistoestel in het magazijn of een telefoon in een lab.
+
+00:56:21.100 --> 00:56:23.940
+Het tweede is een analoge gateway die gebouwd is voor grotere volumes.
+
+00:56:23.940 --> 00:56:28.500
+In plaats van één poort krijg je er tientallen die je aansluit op je SBC of erachter plaatst.
+
+00:56:28.640 --> 00:56:32.820
+Dat is het gebruikelijke antwoord als je 40 analoge lijnen in een gebouw hebt en liever geen 40 adepters koopt.
+
+00:56:32.960 --> 00:56:35.020
+Maar hier is het voorbehoud en dat is een belangrijke.
+
+00:56:35.220 --> 00:56:36.280
+Analoog is niet één ding.
+
+00:56:36.460 --> 00:56:39.740
+Een faxapparaat verwacht een zuivere, stabiele lijn en een specifiek protocol.
+
+00:56:40.000 --> 00:56:44.100
+Een lifttelefoon verwacht een bepaalde kiestoon en specifiek gedrag wanneer de verbinding wegvalt.
+
+00:56:44.280 --> 00:56:49.980
+Een alarminstallatie verstuurt datatonen en die tonen kunnen verminkt raken door een codec of een netwerkop die prima werkt voor spraak.
+
+00:56:49.980 --> 00:56:52.720
+Spraak overleeft compressie, data tonen vaak niet.
+
+00:56:52.960 --> 00:56:54.860
+Daarom is de fax de klassieke valstrik.
+
+00:56:55.060 --> 00:56:59.960
+Mensen gaan ervan uit dat het werkt via het nieuwe pad omdat de verbinding tot stand komt, maar dan komen pagina's verminkt.
+
+00:57:00.040 --> 00:57:01.400
+Half verzonden of helemaal niet aan.
+
+00:57:01.560 --> 00:57:07.600
+Als je fax moet behouden, test het dan vanaf het echte apparaat op de echte route met een echt document en vraag jezelf af of het de moeite waard is.
+
+00:57:07.820 --> 00:57:12.660
+Veel teams ontdekken dat ze kunnen overstappen op een veilige e-mailgebaseerde dienst en het apparaat volledig kunnen afdanken.
+
+00:57:12.940 --> 00:57:14.840
+Apparaten voor levensveiligheid zijn anders.
+
+00:57:14.840 --> 00:57:21.280
+Een lifttelefoon, een brandalarm, een noodtelefoon, deze hebben regels en vaak een certificaat dat stelt dat het systeem is getest en goedgekeurd.
+
+00:57:21.500 --> 00:57:24.340
+Verander het pad en het certificaat is mogelijk niet meer geldig.
+
+00:57:24.500 --> 00:57:26.160
+Dus verander ze niet op eigen houtje.
+
+00:57:26.380 --> 00:57:33.660
+Betrek het facilitair team, de installateur en degene die verantwoordelijk is voor compliance en spreek eerst het plan met hen af, wat leidt tot een beslissing waar veel teams zich tegen verzetten.
+
+00:57:33.880 --> 00:57:35.700
+Sommige apparaten moeten blijven waar ze zijn.
+
+00:57:35.920 --> 00:57:40.380
+Als een handvol analoge lijnen alarmen en deurbediening ondersteunt, hoef je ze niet door teams te forceren.
+
+00:57:40.380 --> 00:57:44.280
+Je kunt een kleine PBX of een zelfstandige gateway behouden, speciaal daarvoor.
+
+00:57:44.500 --> 00:57:49.800
+Deze verbindt met de provider via eigen lijnen of met je SBC via een SIP trunk en draait rustig in een hoekje.
+
+00:57:50.000 --> 00:57:54.940
+Minder elegant, ja, maar het is goedkoper dan 20 apparaten opnieuw inrichten en veel veiliger dan gissen.
+
+00:57:55.180 --> 00:57:57.480
+Dat is co-existentie en daar is een plan voor nodig.
+
+00:57:57.740 --> 00:58:01.880
+Welke nummers blijven achter, welke baks beheert ze, wie zorgt ervoor en wanneer wordt het geëvalueerd.
+
+00:58:02.040 --> 00:58:07.740
+Anders wordt een tijdelijk overblijfsel een permanent, onbeheerd systeem en vindt iemand over vijf jaar een brommend apparaat in een kast.
+
+00:58:07.740 --> 00:58:10.980
+En dat wijst op de echte regel. Buitenbedrijfstelling vereist discipline.
+
+00:58:11.240 --> 00:58:14.360
+Elk apparaat in je register krijgt drie zaken voordat je iets uitschakelt.
+
+00:58:14.520 --> 00:58:16.680
+Een eigenaar, een vervangend pad en een datum.
+
+00:58:16.900 --> 00:58:19.440
+De eigenaar is de persoon of het team dat merkt als het stopt.
+
+00:58:19.540 --> 00:58:21.600
+Het vervangende pad geeft aan wat het overneemt.
+
+00:58:21.700 --> 00:58:25.720
+Een nieuwe ATA, een gateway port, een andere technologie of een weloverwogen besluit om het te beëindigen.
+
+00:58:25.920 --> 00:58:27.680
+En de datum is wanneer de overstap plaatsvindt.
+
+00:58:27.820 --> 00:58:29.280
+Geen eigenaar, geen afsluiting.
+
+00:58:29.500 --> 00:58:32.180
+Als niemand een lijn claimt, zoek dan uit waarom voordat je deze afsluit.
+
+00:58:32.380 --> 00:58:34.100
+Soms is het antwoord dat niemand hem nodig heeft.
+
+00:58:34.100 --> 00:58:36.500
+Soms is het de lijn waar het hele pand van afhankelijk is.
+
+00:58:36.720 --> 00:58:39.100
+Dat zijn dus de vreemde apparaten die doelbewust worden beheerd.
+
+00:58:39.280 --> 00:58:42.360
+Wat leidt tot gewoontes waar mensen op vertrouwen zonder er ooit bij na te denken.
+
+00:58:42.540 --> 00:58:43.800
+Totdat de knop op een dag weg is.
+
+00:58:44.460 --> 00:58:46.800
+Gespreksfuncties, PBX-gedrag, koppelen aan teams.
+
+00:58:47.020 --> 00:58:49.640
+Niemand heeft ooit een aanvraag ingediend voor het parkeren van gesprekken.
+
+00:58:49.780 --> 00:58:50.660
+Het bestond gewoon.
+
+00:58:50.860 --> 00:58:55.360
+Iemand gebruikte het in 2014, liet het aan een collega zien en nu is de helft van het magazijn ervan afhankelijk.
+
+00:58:55.560 --> 00:58:58.660
+Dat zijn functies in een PBX, gewoontes met een knop eraan vast.
+
+00:58:58.660 --> 00:59:03.040
+De taak is dus geen functielijst, maar voor elke gewoonte vragen, wat doet teams in plaats daarvan.
+
+00:59:03.240 --> 00:59:05.360
+Begin bij de voordeur, menu's en wachtrijen.
+
+00:59:05.520 --> 00:59:11.840
+Op het oude systeem belde een beller het hoofdnummer, hoorde, toets 1 voor verkoop en een wachtrij liet een lijst met telefoons op volgorde overgaan.
+
+00:59:11.980 --> 00:59:13.580
+In teams wordt dat door twee dingen vervangen.
+
+00:59:13.780 --> 00:59:17.000
+De automatische beantwoorder regelt het menu, de begroeting en de openingstijden.
+
+00:59:17.140 --> 00:59:20.020
+De gesprekswachtrij regelt het wachten en bepaalt wie er overgaat en hoe.
+
+00:59:20.180 --> 00:59:22.720
+De automatische beantwoorder is waar je oude nachtstand heen gaat.
+
+00:59:23.140 --> 00:59:25.280
+Openingstijden, sluitingstijden, vakantieschema's.
+
+00:59:25.280 --> 00:59:27.100
+Elk met een eigen begroeting en eigen route.
+
+00:59:27.360 --> 00:59:31.440
+Bouw die schema's op basis van wat de PBX daadwerkelijk deed, niet op basis van wat iemand zich herinnert.
+
+00:59:31.600 --> 00:59:32.860
+Haal de configuratie op.
+
+00:59:33.020 --> 00:59:34.680
+Mensen vergeten de vrijdagmiddagregel.
+
+00:59:34.880 --> 00:59:38.440
+De gesprekswachtrij is de vervanger van de wachtrij en heeft opties die de oude centrale niet had.
+
+00:59:38.600 --> 00:59:41.960
+Laat iedereen tegelijk overgaan, om de beurt of degene die het langst inactief is geweest.
+
+00:59:42.160 --> 00:59:44.780
+Stel een time-out in en bepaal waar het gesprek heen gaat als niemand opneemt.
+
+00:59:45.000 --> 00:59:46.940
+Voicemail, een andere wachtrij, een mobiel nummer.
+
+00:59:47.100 --> 00:59:49.540
+Die laatste wordt vaak overgeslagen en dat is juist wat bellers merken.
+
+00:59:49.540 --> 00:59:54.260
+Maar wacht even, een gesprekswachtrij is gebouwd voor kleine teams die een nummer delen, niet voor een contactcenter.
+
+00:59:54.420 --> 00:59:55.960
+We komen zo op dat verschil terug.
+
+00:59:56.160 --> 00:59:59.020
+Nu het patroon dat elk directiekantoor heeft, baas en assistent.
+
+00:59:59.160 --> 01:00:02.860
+Op de PBX ging de lijn van de baas ook over op de telefoon van de assistent.
+
+01:00:03.000 --> 01:00:06.040
+En de assistent kon opnemen, filteren of bellen namens de baas.
+
+01:00:06.220 --> 01:00:07.580
+In teams heet dat delegatie.
+
+01:00:07.780 --> 01:00:11.560
+De baas wijst de assistent aan, de assistent krijgt toestemming om gesprekken te beantwoorden en te voeren.
+
+01:00:11.680 --> 01:00:12.980
+En de gesprekken gaan bij beiden over.
+
+01:00:13.180 --> 01:00:16.540
+Voeg gelijktijdig overgaan toe voor een mobiel en je hebt het meeste van het oude gedrag.
+
+01:00:16.760 --> 01:00:18.960
+Gedeelde lijnweergave zijn het naaste familielid.
+
+01:00:18.960 --> 01:00:22.500
+Een receptielijn die op drie bureaus verschijnt of een teamlijn die iedereen kan opnemen.
+
+01:00:22.680 --> 01:00:27.440
+Teams ondersteunt een gedeelde lijn voor een kleine groep en een gemachtigde kan deze beantwoorden vanaf zijn eigen apparaat.
+
+01:00:27.560 --> 01:00:30.260
+Het werkt, maar het is niet hetzelfde als een fysieke lijnknop met een lampje.
+
+01:00:30.380 --> 01:00:33.100
+En gebruikers die dat lampje verwachten, zullen dat luid en duidelijk laten merken.
+
+01:00:33.300 --> 01:00:34.460
+Dan de stillere functies.
+
+01:00:34.720 --> 01:00:37.540
+Voicemail gaat naar de cloud en komt als transcriptie in de e-mail terecht.
+
+01:00:37.780 --> 01:00:40.100
+De meeste mensen vinden dat prettig zodra ze het doorhebben.
+
+01:00:40.140 --> 01:00:43.980
+Maar de oude begroeting, de oude pincode, de oude berichten, niets daarvan verhuist zomaar mee.
+
+01:00:43.980 --> 01:00:47.860
+Bepaal wat je migreert en vertel het mensen voordat ze vragen waar hun berichten gebleven zijn.
+
+01:00:48.240 --> 01:00:52.220
+Wachtmuziek is instelbaar en is een goed voorbeeld van iets kleins dat voor veel ophef kan zorgen.
+
+01:00:52.400 --> 01:00:55.800
+Kies een bestand dat je mag afspelen en kies er een die niet klinkt als een gijzelingsvideo.
+
+01:00:56.140 --> 01:00:59.600
+Met Callpark kun je een gesprek in de wacht zetten en kan een collega het met een code overnemen.
+
+01:00:59.820 --> 01:01:00.480
+Teams heeft dit.
+
+01:01:00.620 --> 01:01:03.140
+De code, het bereik en de ophaalmethode verschillen van de PBX.
+
+01:01:03.340 --> 01:01:05.100
+Dus het magazijn heeft een nieuw kaartje aan de muur nodig.
+
+01:01:05.320 --> 01:01:09.140
+Group Call Pickup is de gewoonte om de telefoon van een overgaande collega vanaf je eigen toestel op te nemen.
+
+01:01:09.320 --> 01:01:10.980
+Teams heeft belgroepen en een ophaaloptie.
+
+01:01:13.980 --> 01:01:16.860
+Als jullie op kantoor gewend waren om naar elkaar te roepen, ik neem hem aan,
+
+01:01:17.020 --> 01:01:19.340
+bouw dat dan opnieuw op met echte groepen en test het met het team.
+
+01:01:19.540 --> 01:01:22.360
+Laten we eerlijk zijn, sommige zaken zijn niet één op één te vertalen.
+
+01:01:22.600 --> 01:01:24.820
+Sommige dingen zullen anders aanvoelen of verdwenen zijn.
+
+01:01:25.040 --> 01:01:28.620
+Busy lamp fields, vaste lijnknoppen, bepaalde doorschakelregels met vreemde voorwaarden
+
+01:01:28.620 --> 01:01:32.620
+of een functie die de PBX leverancier in 2009 toevoegde en die niemand bijnaam kan noemen.
+
+01:01:32.820 --> 01:01:34.900
+Voor elk van deze zaken heb je drie antwoorden.
+
+01:01:35.160 --> 01:01:37.680
+Bouw het op een andere manier, vervang het door een betere gewoonte
+
+01:01:37.680 --> 01:01:41.680
+of schaf het af met medeweten van de eigenaar en leg de verandering uit in termen die er voor hen toe doen,
+
+01:01:41.680 --> 01:01:43.500
+niet in teams terminologie of belgroepen.
+
+01:01:43.640 --> 01:01:47.220
+Zeg bijvoorbeeld, als de telefoon van iemand overgaat en je wilt hem aannemen, dan doe je dat nu zo.
+
+01:01:47.420 --> 01:01:49.280
+Laat de actie zien, sla de architectuur over.
+
+01:01:49.500 --> 01:01:50.960
+Nog een punt dat het vermelden waard is.
+
+01:01:51.340 --> 01:01:53.240
+Testfuncties met de mensen die ze dagelijks gebruiken.
+
+01:01:53.400 --> 01:01:55.760
+Het IT-team bevestigt wel dat de wachtrij overgaat.
+
+01:01:55.900 --> 01:01:58.540
+De receptionist vertelt je echter dat het in de verkeerde volgorde gaat
+
+01:01:58.540 --> 01:02:00.260
+en dat brengt ons op het punt waar dit ophoudt.
+
+01:02:00.340 --> 01:02:02.780
+Daar waar gesprekken geen gemak zijn, maar de kern van de bedrijfsvoering.
+
+01:02:02.960 --> 01:02:05.600
+Het contactcenter waar Teamsfoon alleen tekort schiet.
+
+01:02:05.960 --> 01:02:09.460
+Teamsfoon is gebouwd voor de kenniswerker, iemand met een naam, een bureau en een nummer.
+
+01:02:09.460 --> 01:02:11.600
+Zij bellen, nemen gesprekken aan en gaan door.
+
+01:02:11.820 --> 01:02:13.400
+Dat is het ontwerp en daar is het goed in.
+
+01:02:13.540 --> 01:02:15.160
+Een contactcenter is iets heel anders.
+
+01:02:15.420 --> 01:02:17.880
+Het is een groep mensen die duizenden gesprekken per uur afhandelt,
+
+01:02:18.080 --> 01:02:22.360
+waarbij het gesprek zelf het product is en niemand in die ruimte geeft om hoe soepel Teams een gesprek doorverbindt.
+
+01:02:22.480 --> 01:02:24.600
+Ze geven erom of de wachtrij in beweging blijft.
+
+01:02:24.760 --> 01:02:25.600
+Dus dit is de stelling.
+
+01:02:25.800 --> 01:02:27.700
+Teamsfoon op zichzelf is geen contactcenter.
+
+01:02:28.220 --> 01:02:29.600
+Oproepwachtrijen laten een team overgaan.
+
+01:02:29.740 --> 01:02:30.860
+Ze beheren geen werkvloer.
+
+01:02:31.020 --> 01:02:32.080
+Wat heeft een werkvloer nodig?
+
+01:02:32.300 --> 01:02:34.060
+Begin met vaardigheidsgebaseerde routering.
+
+01:02:34.240 --> 01:02:36.720
+Een beller zegt dat hij een factuurgeschil in het Duits wil bespreken.
+
+01:02:36.720 --> 01:02:40.480
+Het systeem moet een medewerker vinden die facturatie afhandelt, Duits spreekt en nu vrij is.
+
+01:02:40.660 --> 01:02:42.520
+Niet de volgende persoon op de lijst, maar de juiste.
+
+01:02:42.680 --> 01:02:44.500
+Een oproepwachtrijen kan een groep laten overgaan.
+
+01:02:44.640 --> 01:02:47.180
+Het kan een oproep niet koppelen aan een vaardigheid en afwegen tegen wachttijd.
+
+01:02:47.400 --> 01:02:48.480
+Dan wachtrijrapportage.
+
+01:02:48.700 --> 01:02:53.240
+Een supervisor moet live zien hoeveel bellers wachten, hoe lang de langste wacht en hoeveel medewerkers vrij zijn.
+
+01:02:53.400 --> 01:02:57.360
+En achteraf de historie, serviceniveaus, uitvalpercentages, gemiddelde afhandeltijd.
+
+01:02:57.600 --> 01:02:58.920
+Dit zijn geen leuke extra's.
+
+01:02:59.060 --> 01:03:01.380
+Zo bewijst een contactcenter dat het aan contracten voldoet.
+
+01:03:01.380 --> 01:03:02.460
+Dan supervisie.
+
+01:03:02.600 --> 01:03:06.760
+Een teamleider moet kunnen meeluisteren, advies fluisteren aan een medewerker of ingrijpen.
+
+01:03:06.980 --> 01:03:09.720
+Zo leren nieuwe medewerkers en worden problemen opgemerkt.
+
+01:03:09.900 --> 01:03:10.560
+Dan opname.
+
+01:03:10.820 --> 01:03:15.160
+Elke oproep opgeslagen, doorzoekbaar, gekoppeld aan het klantendossier, bewaard voor een vaste tijd.
+
+01:03:15.340 --> 01:03:16.360
+En workforce management.
+
+01:03:16.600 --> 01:03:19.500
+Belvolumen voorspellen, roosters maken, bijhouden wie pauze heeft.
+
+01:03:19.700 --> 01:03:23.080
+Dat klinkt saai totdat je op maandag zes mensen tekort komt en niemand het zag aankomen.
+
+01:03:23.260 --> 01:03:24.960
+De PBX heeft je dit nooit verteld.
+
+01:03:25.160 --> 01:03:30.120
+Het oude systeem of vaker een apart contactcenter platform erbovenop regelde dat stilletjes.
+
+01:03:30.120 --> 01:03:32.240
+En nu moet iemand beslissen wat dat vervangt.
+
+01:03:32.320 --> 01:03:33.780
+Je hebt drie algemene opties.
+
+01:03:34.000 --> 01:03:36.840
+De eerste is een Teams gecertificeerde contactcenter oplossing.
+
+01:03:37.120 --> 01:03:41.800
+Deze pluggen in op Teams, zodat medewerkers in hun bekende app werken en het platform routering,
+
+01:03:42.060 --> 01:03:43.620
+rapportage en opname verzorgt.
+
+01:03:43.860 --> 01:03:48.560
+Verschillende leveranciers verkopen deze en ze verschillen sterk, dus vraag om een live demo met jouw belstromen.
+
+01:03:48.700 --> 01:03:49.520
+Geen presentatie.
+
+01:03:49.700 --> 01:03:51.700
+De tweede is een op Dynamics gebaseerde optie.
+
+01:03:51.920 --> 01:03:57.840
+Als je al Dynamics 365 voor klantenservice gebruikt, sluit Microsoft's eigen contactcenter product daar nou op aan.
+
+01:03:57.840 --> 01:04:00.580
+Klanten dossiers, cases en oproepen op één plek.
+
+01:04:00.780 --> 01:04:02.820
+Dat is aantrekkelijk als de data daar al staat.
+
+01:04:03.040 --> 01:04:07.860
+De derde is een extern platform verbonden met je spraakpad via direct routing of operator connect.
+
+01:04:08.100 --> 01:04:11.580
+Dit is de keuze die veel grote organisaties maken omdat ze er al een gebruiken.
+
+01:04:11.760 --> 01:04:14.940
+Het contactcenter blijft zoals het is en de voice trunk verhuist eronder.
+
+01:04:15.240 --> 01:04:18.320
+Minder verandering voor de medewerkers en meer integratiewerk voor jou.
+
+01:04:18.580 --> 01:04:20.300
+Geen van deze is het foute antwoord.
+
+01:04:20.480 --> 01:04:23.500
+Elke optie weegt kosten, verandering en controle anders af.
+
+01:04:23.500 --> 01:04:27.480
+Het belangrijkste is dat je bewust en vroeg kiest, want dit is wat er meestal gebeurt.
+
+01:04:27.640 --> 01:04:32.240
+In de meeste organisaties wordt het contactcenter behandeld als één van de twintig werkstromen.
+
+01:04:32.500 --> 01:04:35.240
+Een regel in het plan die zegt, migreer wachtrijen.
+
+01:04:35.440 --> 01:04:40.040
+Dan vraagt iemand in de vijfde maand naar vaardigheidsgebaseerde routering en blijft het stil in de zaal.
+
+01:04:40.300 --> 01:04:42.900
+Daarom is dit het meest voorkomende struikelblok bij deze migraties.
+
+01:04:43.040 --> 01:04:48.700
+Niet omdat het technisch onmogelijk is, maar vanwege contracten, nalevingsregels en een team van medewerkers wiens dagelijks werk ervan afhangt.
+
+01:04:48.760 --> 01:04:50.880
+Je kunt dit niet zomaar op een rustige zaterdag verhuizen.
+
+01:04:50.880 --> 01:04:54.300
+Een slechte overgang leidt tot onbeantwoorde klantvragen en negatieve publiciteit.
+
+01:04:54.500 --> 01:04:59.180
+Geef het daarom een eigen tijdlijn, een eigen eigenaar en een eigen pilot met echte medewerkers en echte belvolumes.
+
+01:04:59.400 --> 01:05:00.720
+Los van de uitrol voor kenniswerkers.
+
+01:05:00.940 --> 01:05:05.300
+Begin met de selectie van de leverancier voordat het ontwerp definitief is, want inkoop alleen al kan maanden duren.
+
+01:05:05.480 --> 01:05:08.380
+En reken erop dat het contactcenter op een andere datum klaar is dan de rest.
+
+01:05:08.600 --> 01:05:09.640
+Dat is geen vertraging.
+
+01:05:09.880 --> 01:05:10.940
+Dat is het plan dat werkt.
+
+01:05:11.140 --> 01:05:12.500
+Nog één ding om vroeg te regelen.
+
+01:05:12.700 --> 01:05:14.900
+Wie spreekt namens het contactcenter in het programma?
+
+01:05:15.060 --> 01:05:15.540
+Niet IT.
+
+01:05:15.820 --> 01:05:19.400
+Het hoofdklantenservice of degene die verantwoording aflegt als contracten worden geschonden.
+
+01:05:19.400 --> 01:05:22.860
+Als zij niet aan tafel zitten, kan niemand zeggen wat goed is voor hun medewerkers.
+
+01:05:23.020 --> 01:05:25.600
+En welk platform je ook kiest, er horen twee dingen bij.
+
+01:05:25.800 --> 01:05:28.740
+Elk gesprek moet mogelijk worden opgenomen voor regels of voor training.
+
+01:05:28.980 --> 01:05:32.360
+En het platform moet verbinding maken met de systemen die je medewerkers al gebruiken.
+
+01:05:32.620 --> 01:05:34.580
+Beiden brengen hun eigen vereisten met zich mee.
+
+01:05:34.800 --> 01:05:40.300
+Opnemen, naleving en integraties beginnen bij opnemen, omdat dat de vereisten is waar een advocaat bij komt kijken.
+
+01:05:40.620 --> 01:05:42.220
+Sommige rollen moeten worden opgenomen.
+
+01:05:42.220 --> 01:05:47.700
+Handelaren, adviseurs die financieel advies geven, iedereen wiens gesprekken gelden als bewijs van wat er is beloofd.
+
+01:05:47.840 --> 01:05:50.520
+Voor die mensen is de regel niet opnemen wanneer het uitkomt.
+
+01:05:50.640 --> 01:05:55.020
+Het is elk gesprek bewaren voor een bepaalde periode en opvraagbaar wanneer een toezichthouder erom vraagt.
+
+01:05:55.220 --> 01:05:57.080
+Teams heeft een ingebouwde opnamefunctie.
+
+01:05:57.300 --> 01:06:00.860
+Deze is bedoeld voor vergaderingen en trainingen en de persoon die opneemt heeft de controle.
+
+01:06:01.140 --> 01:06:01.960
+Dat is het probleem.
+
+01:06:02.600 --> 01:06:05.140
+Nalevingsopnames mogen niet afhankelijk zijn van iemand die op een knop drukt.
+
+01:06:05.400 --> 01:06:13.260
+Daarom biedt Teams een afzonderlijk model, een beleid toegewezen aan een gebruiker dat een gecertificeerde opnamepartner toevoegt aan elk gesprek dat de gebruiker voert, zonder dat de gebruiker dit kiest.
+
+01:06:13.420 --> 01:06:14.840
+De recorder is er simpelweg.
+
+01:06:15.040 --> 01:06:23.300
+Die partner is een extern product en moet op de lijst van gecertificeerde partners van Microsoft staan, wat betekent een nieuw contract, een nieuwe bot in het belpad en een nieuwe plek waar je meest gevoelige audio wordt opgeslagen.
+
+01:06:23.540 --> 01:06:25.860
+Behandel het als een kernsysteem, niet als een uitbreiding.
+
+01:06:25.860 --> 01:06:27.260
+En dan de bewaarregels.
+
+01:06:27.500 --> 01:06:32.340
+Zeven jaar in de ene sector, vijf in de andere, korter op plekken waar privacywetgeving de andere kant op dwingt.
+
+01:06:32.500 --> 01:06:35.600
+Schrijf de termijn naast elke rol en zet een eigenaar naast de termijn.
+
+01:06:35.800 --> 01:06:41.300
+Iemand moet kunnen zeggen wie een opname mag beluisteren, hoe toegang wordt gelogd en hoe deze wordt verwijderd als de tijd om is.
+
+01:06:41.500 --> 01:06:43.920
+Nu de tweede laag, waar de data daadwerkelijk woont.
+
+01:06:44.380 --> 01:06:47.220
+Gespreksaudio, gespreksmetadata, voicemail, transcripties.
+
+01:06:47.380 --> 01:06:49.680
+Elk heeft een thuis en die huizen staan niet altijd in hetzelfde land.
+
+01:06:49.920 --> 01:06:53.020
+Sommige gereguleerde organisaties moeten spraakdata binnen een regio houden.
+
+01:06:53.020 --> 01:06:55.880
+Anderen hebben te maken met regels over wie er van buitenaf toegang toe heeft.
+
+01:06:56.100 --> 01:06:58.380
+Stel daarom drie vragen bij elk onderdeel in het traject.
+
+01:06:58.620 --> 01:06:59.880
+Waar wordt de data opgeslagen?
+
+01:07:00.100 --> 01:07:00.760
+Wie kan erbij?
+
+01:07:00.940 --> 01:07:03.180
+En kan het worden bewaard in de regio die de regels vereisen?
+
+01:07:03.400 --> 01:07:07.200
+Dat geldt voor de provider, de SBC-LUX en de opnamepartner, niet alleen voor Microsoft.
+
+01:07:07.460 --> 01:07:09.520
+Uw verplichtingen stoppen niet bij de grens van de tenant.
+
+01:07:09.780 --> 01:07:12.100
+Wettelijke interceptie hoort ook in dit gesprek thuis.
+
+01:07:12.320 --> 01:07:16.200
+In sommige landen moeten providers op verzoek gesprekken kunnen overdragen aan autoriteiten.
+
+01:07:16.420 --> 01:07:18.340
+Bij een belplan regelt Microsoft dat.
+
+01:07:18.540 --> 01:07:20.500
+Bij Operator Connect doet de provider dat.
+
+01:07:20.500 --> 01:07:22.640
+Bij direct routing kunt u eigen verplichtingen hebben.
+
+01:07:22.640 --> 01:07:24.040
+Afhankelijk van waar u opereert.
+
+01:07:24.240 --> 01:07:25.240
+Ga nergens van uit.
+
+01:07:25.440 --> 01:07:28.540
+Vraag het aan uw juridische team en uw provider en zorg dat het antwoord wordt vastgelegd.
+
+01:07:28.580 --> 01:07:30.760
+Nu de integraties, degene die niemand op de lijst had gezet.
+
+01:07:30.940 --> 01:07:33.360
+Herinner u het register dat we tijdens de inventarisatie hebben opgebouwd.
+
+01:07:33.520 --> 01:07:34.380
+Dit is waar het loont.
+
+01:07:34.600 --> 01:07:38.240
+Ergens daarin staat een CRM dat een klantrecord opent bij een inkomend gesprek.
+
+01:07:38.400 --> 01:07:40.300
+Een klik om te bellen knop in een ticketsysteem.
+
+01:07:40.420 --> 01:07:42.560
+Een script dat voicemail naar een gedeelde mailbox emailed.
+
+01:07:42.800 --> 01:07:44.940
+Een omroepsysteem geactiveerd door een bepaald toestel.
+
+01:07:45.140 --> 01:07:49.080
+Elk was stilletjes verbonden met de PBX en elk staat op het punt de verbinding te verliezen.
+
+01:07:49.080 --> 01:07:51.280
+U hebt een paar manieren om ze opnieuw op te bouwen.
+
+01:07:51.480 --> 01:07:54.740
+Veel CRMs en bedrijfsapplicaties hebben nu teamsbewuste connectoren.
+
+01:07:54.940 --> 01:07:57.480
+Dus klik om te bellen en schermpop-apps werken via de Teams-client.
+
+01:07:57.640 --> 01:07:59.560
+Anderen hebben een API en een ontwikkelaar nodig.
+
+01:07:59.820 --> 01:08:02.460
+En een paar zijn afhankelijk van het eigen protocol van de PBX.
+
+01:08:02.620 --> 01:08:03.700
+Wat Teams niet ondersteunt.
+
+01:08:03.900 --> 01:08:06.220
+Dus die hebben een brug, vervanging of uitfasering nodig.
+
+01:08:06.460 --> 01:08:08.440
+Stel voor elk ervan dezelfde twee vragen.
+
+01:08:08.640 --> 01:08:10.120
+Heeft het bedrijf dit nog steeds nodig?
+
+01:08:10.300 --> 01:08:12.180
+En zo ja, wat is het ondersteunde pad?
+
+01:08:12.380 --> 01:08:16.020
+Beloof geen herbouw totdat iemand heeft bewezen dat het werkt in een test met echte data.
+
+01:08:16.020 --> 01:08:19.140
+Wat ons brengt bij het punt dat dit alles verbindt, eigenaarschap.
+
+01:08:19.200 --> 01:08:28.180
+Elke eis in dit onderdeel heeft de naam nodig, opnames, bewaartermijn, datalocatie, interceptie, elke integratie, niet een team, een persoon, want het falen hier is zelden technisch.
+
+01:08:28.340 --> 01:08:35.160
+Het is dat niemand zich herinnerde dat de eis bestond tot het weekend van de overgang, wanneer een compliance officer vraagt waar de opnames heen gaan en het stil wordt in de ruimte.
+
+01:08:35.360 --> 01:08:37.860
+Loop daarom het register regel voor regel naar voor de pilot.
+
+01:08:38.160 --> 01:08:42.900
+Wijs een eigenaar toe aan elke eis en vraag elke eigenaar één ding, wat zou je controleren om te weten of het werkt.
+
+01:08:42.900 --> 01:08:48.780
+Dat is het einde van het ontwerpwerk. De componenten zijn gekozen, de risico's hebben namen en het plan staat stevig in zijn schoenen.
+
+01:08:49.000 --> 01:08:53.560
+Wat het nog niet heeft is een vorm en de manier om die te krijgen is bewust klein beginnen met een pilot.
+
+01:08:54.860 --> 01:08:56.760
+Pilot ontwerp, doelgericht leren.
+
+01:08:57.000 --> 01:09:02.060
+Een pilot heeft één taak. Het is er om uit te vinden wat je fout hebt gedaan terwijl het nog goedkoop is om fout te zitten.
+
+01:09:02.320 --> 01:09:06.560
+De meeste teams voeren het uit als iets anders. Een demo, een bewijs dat het project op schema ligt.
+
+01:09:06.560 --> 01:09:12.320
+Dus kiezen ze mensen die ja zeggen, wat meestal neerkomt op het IT-team, een paar vriendelijke managers en iedereen die een goede headset bezit.
+
+01:09:12.600 --> 01:09:15.560
+Gesprekken komen door iedereen glimlacht en de pilot wordt op groen gezet.
+
+01:09:15.780 --> 01:09:20.620
+Dan bereikt de echte uitholen magazijnbalie, een receptielijn en een financieel team dat nog steeds vakst.
+
+01:09:20.840 --> 01:09:22.480
+En de pilot heeft je niets geleerd over hen.
+
+01:09:22.720 --> 01:09:23.500
+Dat is het gebrek.
+
+01:09:23.640 --> 01:09:26.140
+De pilotgroep werd gekozen op basis van gemak, niet op dekking.
+
+01:09:26.340 --> 01:09:27.560
+Kies daarom mensen op basis van belpatroon.
+
+01:09:28.320 --> 01:09:30.960
+Kijk naar de gegevens uit de inventarisatie en vind de patronen.
+
+01:09:31.080 --> 01:09:35.220
+Iemand die veertig korte gesprekken per dag voert, iemand die op een mobiel leeft en zelden zit.
+
+01:09:35.220 --> 01:09:40.340
+Een assistent die voor drie directieleden opneemt, een receptionist, iemand die aan een keukentafel werkt.
+
+01:09:40.460 --> 01:09:45.480
+Ieder belast een ander deel van het ontwerp en je wilt al die delen belast hebben voordat iemand anders er last van krijgt.
+
+01:09:45.660 --> 01:09:49.940
+Streef naar een groep die klein genoeg is om handmatig te ondersteunen en gevarieerd genoeg om je te verrassen.
+
+01:09:50.100 --> 01:09:55.080
+20 tot 50 mensen is een gangbaar bereik, hoewel het juiste aantal afhangt van hoe divers jouw situatie is.
+
+01:09:55.280 --> 01:09:57.660
+Nu, succescriteria en de regel is simpel.
+
+01:09:57.900 --> 01:10:03.540
+Schrijf ze op voordat de pilot begint, want zodra de gesprekken starten, kan elk resultaat beide kanten op worden beargumenteerd.
+
+01:10:03.540 --> 01:10:10.320
+Een paar verbroken verbindingen worden opstartproblemen of een echt defect, afhankelijk van wie er in de vergadering zit en hoe graag ze willen opleveren.
+
+01:10:10.500 --> 01:10:17.540
+Bepaalde lat dus vooraf, een kwaliteitsdoel gemeten met de monitoring tools die we net bespraken, een lijst met functies die moeten werken op basis van je inventarisatie,
+
+01:10:18.300 --> 01:10:25.060
+een sentimentcheck die simpelweg een enquête met twee vragen aan het eind van week 1 en week 3 kan zijn en maakt de criteria waar mogelijk binair.
+
+01:10:25.060 --> 01:10:28.160
+Nootoproepen gaven het juiste adres door ja of nee.
+
+01:10:28.440 --> 01:10:32.100
+Inkomende gesprekken op de overgezette testnummers kwamen aan ja of nee.
+
+01:10:32.600 --> 01:10:35.160
+Wachtrijgedrag kwam overeen met de oude handgroep ja of nee.
+
+01:10:35.340 --> 01:10:38.520
+Een pilot die eindigt in grotendeels prima, is nog niet afgerond.
+
+01:10:38.740 --> 01:10:40.940
+Bouw daarna een paar bewuste valstrikken in de groep in.
+
+01:10:41.080 --> 01:10:47.320
+Ten eerste een locatie met een moeizaam netwerk, de vestiging met een zwakke schakel, de verdieping met de oude switches, het gebouw waar wifi altijd al een gerucht was.
+
+01:10:47.320 --> 01:10:49.860
+Elke andere locatie zal een beter netwerk hebben dan deze.
+
+01:10:50.060 --> 01:10:52.560
+Dus als spraak je stand houdt, heb je iets wezenlijks geleerd.
+
+01:10:52.720 --> 01:10:56.240
+Als dat niet zo is, heb je het nu geleerd met twintig gebruikers en niet later met tweeduizend.
+
+01:10:56.400 --> 01:10:58.340
+Ten tweede, iemand met een vreemde workflow.
+
+01:10:58.600 --> 01:11:03.360
+Iemand die gesprekken naar drie plekken doorschakelt, een lijn deelt met een collega en een script heeft waarvan niemand weet wie het geschreven heeft.
+
+01:11:03.560 --> 01:11:05.880
+Dat is de gebruiker die de functie vindt die niet goed wordt overgezet.
+
+01:11:06.040 --> 01:11:07.080
+Die persoon wil je vinden.
+
+01:11:07.320 --> 01:11:09.500
+Vraag dus na wie in elke afdeling die configuratie heeft.
+
+01:11:09.720 --> 01:11:10.840
+Mensen weten dat meestal wel.
+
+01:11:10.840 --> 01:11:15.520
+Ten derde, een echte no-test uitvoeren volgens de afspraak met je provider die we bespraken, niet uitstellen tot later.
+
+01:11:15.700 --> 01:11:19.460
+De pilotfase is het goedkoopste moment om te ontdekken dat locatiegegevens verkeerd aankomen.
+
+01:11:19.660 --> 01:11:21.220
+Nu, hoe leg je vast wat je leert?
+
+01:11:21.380 --> 01:11:22.740
+Eén register, één plek.
+
+01:11:22.960 --> 01:11:30.340
+Elk probleem, of het nu een weggevallen gesprek is, een ontbrekende knop of een klacht over het toestel, komt in dezelfde lijst met een eigenaar en een status.
+
+01:11:30.580 --> 01:11:38.400
+Geen email threads, geen chatberichten die wegscrollen, maar één gedeeld register dat het hele project kan inzien en wekelijks bespreken met de mensen die dingen echt kunnen oplossen.
+
+01:11:38.400 --> 01:11:42.220
+Netwerk, spraak, helpdesk en de business owner van elk betrokken team.
+
+01:11:42.400 --> 01:11:43.600
+Hou de vergadering kort.
+
+01:11:43.840 --> 01:11:45.620
+Vraag bij elk openstaand punt drie dingen.
+
+01:11:45.820 --> 01:11:47.660
+Is het een defect, een tekortkoming of een gewoonte?
+
+01:11:47.840 --> 01:11:49.800
+Wie is verantwoordelijk voor de oplossing en blokkeert het opschalen?
+
+01:11:49.940 --> 01:11:51.340
+Die laatste vraag is het belangrijkst.
+
+01:11:51.520 --> 01:11:53.360
+Sommige problemen zijn vervelend en sommige zijn blokkerend.
+
+01:11:53.520 --> 01:11:55.340
+Geklaag over de beltoon is geen blokkerend probleem.
+
+01:11:55.480 --> 01:11:57.000
+Een verkeerd gerouteerd noodadres wel.
+
+01:11:57.500 --> 01:12:00.800
+Categoriseer ze eerlijk en hou een korte lijst bij van wat opgelost moet zijn voor de volgende golf.
+
+01:12:00.980 --> 01:12:02.320
+Hou ook de baseline in de gaten.
+
+01:12:02.320 --> 01:12:08.200
+Pilot gebruikers zijn je voor- en na voorbeelden, dus leg hun kwaliteitscijfers vroegtijdig vast zoals afgesproken en vergelijk ze zodra ze zijn overgestapt.
+
+01:12:08.340 --> 01:12:11.520
+Als de data en de verhalen niet overeenkomen, vertrouw dan geen van beide blindelings.
+
+01:12:11.740 --> 01:12:12.840
+Ga bij de gebruiker zitten.
+
+01:12:13.100 --> 01:12:18.860
+Als aan de criteria is voldaan, de lijst is teruggebracht tot items die niet blokkeren en de pilotgroep zegt dat ze niet meer terug willen, dan heb je iets verdiend.
+
+01:12:19.060 --> 01:12:21.940
+Geen toestemming om achterover te leunen, maar toestemming om op te schalen.
+
+01:12:22.120 --> 01:12:25.920
+En opschalen is een beslissing op zich met eigen risico's, of het nu één weekend duurt of langer.
+
+01:12:25.920 --> 01:12:30.100
+Alle nummers tegelijk, in groepen, een harde stop op het oude systeem of een langzame overlap.
+
+01:12:30.300 --> 01:12:32.040
+Die keuze is je overstapstrategie.
+
+01:12:32.580 --> 01:12:37.400
+Overstapstrategie, Big Bang, golven of co-existentie, drie manieren om mensen van een telefoonsysteem af te halen.
+
+01:12:37.540 --> 01:12:39.700
+Al het andere is slechts een variatie op een van deze.
+
+01:12:39.940 --> 01:12:44.900
+Je verplaatst iedereen tegelijk, in groepen, of je verplaatst er een deel en laat de rest bewust waar ze zijn.
+
+01:12:45.140 --> 01:12:47.520
+Begin met de Big Bang, één weekend, één poort.
+
+01:12:47.780 --> 01:12:50.500
+Vrijdagnacht staat de oude telefooncentrale aan en maandagochtend niet meer.
+
+01:12:50.700 --> 01:12:53.740
+Elke gebruiker, elk nummer en elke wachtrij komt tegelijkertijd in teams terecht.
+
+01:12:53.740 --> 01:12:55.460
+De argumenten hiervoor zijn reëel.
+
+01:12:55.600 --> 01:12:59.160
+Je draait heel kort twee systemen, dus je betaalt ook maar heel kort voor twee systemen.
+
+01:12:59.260 --> 01:13:05.440
+Er is geen ongemakkelijke tussenfase waarbij de helft van het bedrijf de andere helft alleen via een verbinding en een gebed kan bellen en het project heeft een finishlijn die mensen kunnen zien.
+
+01:13:05.600 --> 01:13:08.300
+Maar de prijs is het risico en dat concentreert zich op één moment.
+
+01:13:08.500 --> 01:13:10.960
+Als een nummerreeks niet is overgezet, werkt het voor niemand.
+
+01:13:11.260 --> 01:13:18.880
+Als het netwerk hapert op de drukste locatie, is die locatie het hele bedrijf en krijgt de servicedesk alle vragen van elke gebruiker in hetzelfde uur.
+
+01:13:18.880 --> 01:13:24.260
+Big Bang werkt voor kleine bedrijven, enkele locaties en organisaties met een overzichtelijke lijst en een getest ontwerp.
+
+01:13:24.320 --> 01:13:26.140
+Het faalt voor iedereen die nog op hoop leeft.
+
+01:13:26.340 --> 01:13:26.940
+Nu de golven.
+
+01:13:27.120 --> 01:13:29.380
+Je groepeert gebruikers en verplaatst telkens één groep.
+
+01:13:29.540 --> 01:13:32.280
+De groepering is een ontwerpkeuze en er zijn drie gebruikelijke methoden.
+
+01:13:32.400 --> 01:13:34.720
+Op locatie, dus één gebouw verhuisd en de rest wacht.
+
+01:13:34.900 --> 01:13:37.720
+Op afdeling, dus eerst finance, dan sales, dan operations.
+
+01:13:38.080 --> 01:13:42.360
+Of op belpatroon, dus de eenvoudige kenniswerkers eerst en de gedeelde lijnen en wachtrijen als laatst.
+
+01:13:42.540 --> 01:13:44.500
+Golven bieden je iets wat de Big Bang nooit geeft.
+
+01:13:44.680 --> 01:13:46.180
+Je leert ervan tussen de golven door.
+
+01:13:46.180 --> 01:13:50.000
+Golf 1 vindt een probleem, jij lost het op, en Golf 2 heeft er geen last meer van.
+
+01:13:50.180 --> 01:13:56.140
+De ondersteuningslast wordt gespreid en als er iets misgaat, is de schade beperkt, maar golven kennen hun eigen valkuil, de nummerreeksen.
+
+01:13:56.340 --> 01:14:02.120
+Een blok van 100 nummers werd waarschijnlijk per afdeling uitgegeven, niet per locatie, en mensen zijn in de loop der jaren van bureau gewisseld.
+
+01:14:02.200 --> 01:14:05.740
+De persoon in Golf 1 kan dus midden in een reeks zitten die bij Golf 4 hoort.
+
+01:14:05.900 --> 01:14:10.960
+Je kunt niet zomaar een halve reeks porteren, dus splits je de reeksen zorgvuldig met de provider, nummer voor nummer als het moet,
+
+01:14:11.100 --> 01:14:13.960
+en controleer je of de splitsing is toegestaan voordat je data belooft.
+
+01:14:13.960 --> 01:14:16.680
+Hier verdient het register uit de inventarisatie zich terug.
+
+01:14:16.840 --> 01:14:20.360
+Elk nummer heeft een doel en een eigenaar, dus je weet precies wie in welke golf gaat.
+
+01:14:20.520 --> 01:14:23.400
+En dan zijn er nog de kosten voor het middenstuk, voor weken of maanden.
+
+01:14:23.620 --> 01:14:25.920
+Twee systemen ondersteunen hetzelfde bedrijf.
+
+01:14:26.040 --> 01:14:30.680
+Teams gebruikers bellen gebruikers op de oude PBX via een koppeling, en die koppeling moet goed werken,
+
+01:14:30.860 --> 01:14:33.680
+want het eerste wat mensen vergelijken is hoe het voelt om een collega te bellen.
+
+01:14:33.840 --> 01:14:36.200
+Dat brengt ons bij het derde patroon, coexistentie.
+
+01:14:36.360 --> 01:14:38.760
+Hier is de PBX geen tussenstation waar je doorheen reist.
+
+01:14:38.760 --> 01:14:40.180
+Een deel ervan blijft behouden.
+
+01:14:40.340 --> 01:14:44.380
+Een SIP-trunk verbindt de behouden PBX met je SBC en je routeert gesprekken op basis van nummerreeksen.
+
+01:14:44.560 --> 01:14:46.520
+Teams gebruikers nemen de reeksen die zijn verhuisd.
+
+01:14:46.640 --> 01:14:48.640
+De PBX behoudt de reeksen die niet zijn verhuisd.
+
+01:14:48.760 --> 01:14:51.040
+De SBC zit in het midden en bepaalt wie wat krijgt.
+
+01:14:51.240 --> 01:14:54.520
+Zo houden organisaties het contactcenter totdat het eigen project daarvoor klaar is.
+
+01:14:54.740 --> 01:14:57.620
+Zo behouden ze ook de alarmlijnen en de deurintercom waar we het over hadden.
+
+01:14:57.820 --> 01:15:01.800
+Zo voorkomt een bedrijf met nog drie jaar op een PBX-contract dat ze voortijdig moeten afkopen,
+
+01:15:02.020 --> 01:15:05.000
+en kun je het oude systeem in delen uitfaseren zodra elk deel veilig is.
+
+01:15:05.000 --> 01:15:06.660
+Het risico is bestendigheid.
+
+01:15:06.780 --> 01:15:10.520
+Een co-existentieplan zonder einddatum is gewoon een tweede telefoonsysteem dat je vergeten bent een naam te geven.
+
+01:15:10.720 --> 01:15:13.800
+Schrijf dus op wat blijft, wie de eigenaar is en wanneer het wordt geëvalueerd.
+
+01:15:13.960 --> 01:15:14.740
+Dus hoe kies je?
+
+01:15:14.960 --> 01:15:16.080
+Drie dingen bepalen dat.
+
+01:15:16.240 --> 01:15:17.900
+Ten eerste, risicotolerantie.
+
+01:15:18.060 --> 01:15:22.660
+Als een mislukte maandag echt geld of veiligheid zou kosten, groep dan niet met de hele infrastructuur op één weekend.
+
+01:15:22.860 --> 01:15:24.300
+Ten tweede, contractdata.
+
+01:15:24.500 --> 01:15:28.040
+Een PBX-of-provider-contract dat over vier maanden afloopt, dwingt tot snelheid,
+
+01:15:28.180 --> 01:15:30.380
+terwijl een contract dat over drie jaar afloopt je de ruimte geeft.
+
+01:15:30.520 --> 01:15:32.520
+En ten derde, de omvang van de portering.
+
+01:15:32.520 --> 01:15:34.040
+Tien nummers is een kleine klus.
+
+01:15:34.280 --> 01:15:39.320
+Vijfduizend nummers verdeeld over zes providers is een hele operatie en dat past niet in één weekend, hoe dapper het plan ook is.
+
+01:15:39.500 --> 01:15:41.880
+In de praktijk kiest de meeste organisaties voor een mix.
+
+01:15:42.100 --> 01:15:45.960
+Golven voor het grootste deel, co-existentie voor het contactcenter en de speciale apparaten,
+
+01:15:46.220 --> 01:15:49.240
+en een kleine big bang voor één overzichtelijke locatie aan het begin.
+
+01:15:49.480 --> 01:15:53.320
+Welke vorm je ook kiest, schrijf het op met de data, de eigenaren en de volgeorde.
+
+01:15:53.520 --> 01:15:57.120
+Een strategie die mensen niet uit hun hoofd kunnen opzeggen, is nog geen strategie.
+
+01:15:57.120 --> 01:16:03.280
+Dan komt de dag zelf, en op die dag wordt alles wat je hebt opgebouwd stap voor stap hard op voorgelezen door een aangewezen persoon.
+
+01:16:03.460 --> 01:16:05.740
+De dag van de overgang, draaiboek en rollback.
+
+01:16:05.920 --> 01:16:07.780
+Tegen vrijdag zijn de beslissingen al genomen.
+
+01:16:08.000 --> 01:16:10.840
+De overgangsdag is puur uitvoering, die op volgorde wordt voorgelezen.
+
+01:16:11.060 --> 01:16:12.320
+Begin dus voordat de dag begint.
+
+01:16:12.520 --> 01:16:15.140
+De checklist voor de overgang is een harde eis, geen formaliteit.
+
+01:16:15.400 --> 01:16:17.680
+Bij elke regel hoort een ja, een naam en een tijdstip.
+
+01:16:17.780 --> 01:16:20.660
+De poort is schriftelijk bevestigd met de datum en het tijdvenster van de provider.
+
+01:16:20.880 --> 01:16:23.900
+De routering is end-to-end getest met echte gesprekken in beide richtingen.
+
+01:16:23.900 --> 01:16:29.920
+Nootoproepen zijn geverifieerd voor de locaties die vanavond overgaan, inclusief testresultaten van de provider, en het personeel is geïnformeerd.
+
+01:16:30.060 --> 01:16:33.680
+De floorwalkers, de helpdesk, de receptie en iedereen die het contactcenter beantwoordt.
+
+01:16:33.740 --> 01:16:36.600
+Als één regel op nee staat, is het antwoord niet, we kijken het wel aan.
+
+01:16:36.720 --> 01:16:38.180
+Het antwoord is, verzet de datum.
+
+01:16:38.340 --> 01:16:40.380
+Een uitgestelde overgang kost je een agendaafspraak.
+
+01:16:40.480 --> 01:16:42.200
+Een mislukte overgang kost je een hele maandag.
+
+01:16:42.360 --> 01:16:43.100
+Nu het draaiboek.
+
+01:16:43.300 --> 01:16:45.880
+Dit is het document dat iedereen volgt, en het heeft één regel.
+
+01:16:46.120 --> 01:16:47.840
+Geen enkele stap zonder eigenaar.
+
+01:16:48.000 --> 01:16:50.860
+Geen team, maar een persoon met een telefoonnummer naast hun naam.
+
+01:16:50.860 --> 01:16:54.100
+Werk terug vanaf het poortvenster en vul het uur voor uur in.
+
+01:16:54.260 --> 01:16:57.600
+Aan het begin van de avond bevestigt de provider dat de poort op schema ligt.
+
+01:16:57.800 --> 01:17:01.760
+Vervolgens maakt de voice engineer een laatste snapshot van de PBX-configuratie en de SBC.
+
+01:17:02.100 --> 01:17:03.580
+Daarna bevries je alle wijzigingen.
+
+01:17:03.800 --> 01:17:09.780
+Niemand past vanaf dit punt nog een route, wachtrij of beleid aan, want die ene aanpassing van 10 uur s'avonds is wat niemand om middernacht kan verklaren.
+
+01:17:10.000 --> 01:17:11.280
+Dan opent het poortvenster.
+
+01:17:11.460 --> 01:17:16.000
+De provider schakelt de nummers om en de voice engineer houdt de SBC in de gaten terwijl de eerste livegesprekken binnenkomen.
+
+01:17:16.000 --> 01:17:18.640
+Binnen enkele minuten voer je de testgesprekken van je lijst uit.
+
+01:17:18.820 --> 01:17:24.940
+Inkomend naar een geporteerd nummer, uitgaand naar een mobiel, een gesprek naar een wachtrij, een gesprek vanuit teams naar een collega op een behoudenlijn.
+
+01:17:25.100 --> 01:17:27.600
+Een noodoproep gerouteerd via het goedgekeurde testpad.
+
+01:17:27.820 --> 01:17:29.320
+Daarna worden de controles verbreed.
+
+01:17:29.500 --> 01:17:31.340
+Is de beller idee correct bij uitgaande gesprekken?
+
+01:17:31.520 --> 01:17:34.140
+Beantwoorden de auto-attendans met de juiste begroeting voor dit tijdstip?
+
+01:17:34.240 --> 01:17:35.700
+Komt voicemail aan in de juiste mailbox?
+
+01:17:36.020 --> 01:17:38.680
+Elke controle eindigt met iemand die het hardop uitspreekt, bevestigd?
+
+01:17:38.840 --> 01:17:40.660
+En de persoon die het logboek bijhoudt noteert het tijdstip.
+
+01:17:40.660 --> 01:17:42.440
+Dat is het onderdeel dat teams vaak overslaan.
+
+01:17:42.540 --> 01:17:43.220
+Hou een livelogboek bij.
+
+01:17:43.360 --> 01:17:44.880
+Tijd, actie, eigenaar, resultaat.
+
+01:17:45.020 --> 01:17:46.880
+Om negen uur s'avonds lijkt het onnodige ballast.
+
+01:17:47.060 --> 01:17:51.520
+Tegen drie uur s'nachts is het het enige dat een vermoeide groep mensen ervan weerhoudt om ruzie te maken over wat er al is gebeurd.
+
+01:17:51.700 --> 01:17:53.360
+En dan het moeilijke deel, rollback.
+
+01:17:53.540 --> 01:17:55.660
+Dit is de zwakke plek in de meeste overstapplannen.
+
+01:17:55.880 --> 01:18:00.560
+Ze beschrijven uitgebreid hoe je vooruit gaat, maar het terugdraaien in één zin, terugdraaien indien nodig.
+
+01:18:00.800 --> 01:18:02.480
+Wie beslist dat en op basis waarvan?
+
+01:18:02.640 --> 01:18:03.840
+En kun je het überhaupt wel?
+
+01:18:04.080 --> 01:18:07.520
+Regel het daarom vooraf en leg het vast als trigger, een tijdstip en een voorwaarde?
+
+01:18:07.520 --> 01:18:08.260
+Geen gevoel.
+
+01:18:08.460 --> 01:18:12.640
+Bijvoorbeeld, als inkomende gesprekken op de hoofdnummers er tegen een bepaalde tijd niet zijn, draai dan terug.
+
+01:18:12.800 --> 01:18:16.320
+Als noodoproepen bij een test niet op de juiste locatie binnenkomen, draai dan terug.
+
+01:18:16.500 --> 01:18:21.840
+Als het storingspercentage bij uitgaande gesprekken 30 minuten lang boven een afgesproken niveau blijft, draai dan terug.
+
+01:18:22.040 --> 01:18:27.240
+Kies je eigen getallen, maar doe dat nu terwijl iedereen uitgerust is en niemand emotioneel bij de uitkomst betrokken is.
+
+01:18:27.480 --> 01:18:29.260
+Wijs daarna de persoon aan die de knoop doorhakt.
+
+01:18:29.360 --> 01:18:31.920
+Eén persoon, geen commissie en niet degene die het hardst roept.
+
+01:18:32.140 --> 01:18:36.060
+Wanneer de trigger afgaat, beslist die persoon binnen enkele minuten en volgt de rest van de groep.
+
+01:18:36.060 --> 01:18:38.400
+Controleer ook of terugdraaien fysiek mogelijk is.
+
+01:18:38.560 --> 01:18:41.640
+Kan de provider nummers terugporteren of doorverwijzen naar de oude centrale?
+
+01:18:41.800 --> 01:18:42.560
+Hoe lang duurt dat?
+
+01:18:42.700 --> 01:18:45.940
+Het eerlijke antwoord is vaak dat een volledige terugdraaiactie niet snel gaat.
+
+01:18:46.120 --> 01:18:52.020
+Dus je echte rollback is wellicht een doorschakeling van de provider naar het oude systeem of een omleiding op de SBC, terwijl de port zelf behouden blijft.
+
+01:18:52.220 --> 01:18:55.320
+Weet welke optie je hebt voordat de nacht begint en test dit tijdens de repetitie.
+
+01:18:55.480 --> 01:18:57.320
+Over repetities gesproken, oefen het.
+
+01:18:57.520 --> 01:19:00.980
+Draai het hele draaiboek een keer op een kleine groep, al is het maar met een handvol testnummers.
+
+01:19:00.980 --> 01:19:05.540
+De repetitie vindt de ontbrekende stap, de eigenaar die met vakantie is en het nummer dat verkeerd is getypt.
+
+01:19:06.040 --> 01:19:08.620
+Maandagochtend, hypercare begint zodra de mensen binnenkomen.
+
+01:19:08.860 --> 01:19:12.400
+Zet, floorwalkers, in de gebouwen die zichtbaar zijn met een keycord of een gekleurd shirt.
+
+01:19:12.660 --> 01:19:15.080
+Mensen bellen geen helpdesk als hun toestel vreemd doet.
+
+01:19:15.300 --> 01:19:17.220
+Ze wenden zich tot de persoon die naast hen staat.
+
+01:19:17.500 --> 01:19:23.860
+Zet de sterkste mensen bij de receptie, aan de rand van het contactcenter en op de directieverdieping, want daar wordt een klein probleem een groot probleem.
+
+01:19:23.860 --> 01:19:26.480
+En bepaal wie het eerste boze telefoontje aanneemt.
+
+01:19:26.640 --> 01:19:31.860
+Niet bij toeval, maar een aangewezen engineer met bevoegdheid om het op te lossen, die de eerste uren een directe lijn beantwoordt.
+
+01:19:32.480 --> 01:19:37.620
+Iemand die kan zeggen, ik los dit nu op, en dat ook meent, want de overstap zelf eindigt ergens op zondag.
+
+01:19:37.760 --> 01:19:44.100
+Maar de echte test is de eerste persoon die de hoorn oppakt en merkt dat er niets anders lijkt te zijn, en dat bereiken is een heel ander soort werk.
+
+01:19:44.760 --> 01:19:51.940
+Na de overstap, hypercare, adoptie en uitfasering bepalen de eerste twee weken hoe mensen zich dit project herinneren, niet het ontwerp of de portering.
+
+01:19:51.940 --> 01:19:55.880
+De twee weken daarna, wanneer echte mensen echte telefoons gebruiken op echte dinsdagen.
+
+01:19:56.080 --> 01:19:58.760
+Voer hypercare dus uit als een operatie, niet als een goed gebaar.
+
+01:19:58.940 --> 01:20:01.600
+Eén wachtrij voor elk probleem, triage twee keer per dag.
+
+01:20:01.760 --> 01:20:06.440
+Verdeel elk item in een van de drie bakken, kwaliteit, ontbrekende functies en verkeerd gerouteerde nummers.
+
+01:20:07.280 --> 01:20:08.740
+Kwaliteitsproblemen komen binnen als verhalen.
+
+01:20:08.940 --> 01:20:10.900
+Mijn gesprekken klinken alsof ze onder water zijn.
+
+01:20:11.100 --> 01:20:12.160
+Ga niet in op het verhaal.
+
+01:20:12.320 --> 01:20:15.260
+Pak het gesprekslogboek erbij, zoek het gebouw, het toestel en de tijd.
+
+01:20:15.500 --> 01:20:19.740
+Zoals we zagen bij monitoring, is één gebruikersklachtruis, maar drie vanaf dezelfde verdieping is een patroon.
+
+01:20:19.740 --> 01:20:21.880
+Breng dat patroon dezelfde dag nog naar het netwerkteam.
+
+01:20:22.140 --> 01:20:24.200
+Ontbrekende functies komen binnen als een ontbrekende knop.
+
+01:20:24.300 --> 01:20:26.080
+De assistent kan de lijn van de baas niet opnemen.
+
+01:20:26.280 --> 01:20:28.260
+Het magazijn kan een gesprek niet in de wacht zetten.
+
+01:20:28.460 --> 01:20:32.700
+De meeste hiervan zijn mapping gaten die je in een middag dicht, en een paar zijn echte verschillen die je moet uitleggen.
+
+01:20:32.840 --> 01:20:36.680
+Hoe dan ook, reageer snel, want een gat dat een week open blijft, verandert in een gerucht.
+
+01:20:36.920 --> 01:20:40.800
+Verkeerd gerouteerde nummers zijn de stille, een directe lijn die bij de verkeerde persoon overgaat,
+
+01:20:40.880 --> 01:20:43.020
+een beller die tussen de middag een gesloten wachtrij bereikt.
+
+01:20:43.020 --> 01:20:49.140
+Je vindt deze door het nummerregister regel voor regel te vergelijken met live gedrag en door de receptie te vragen waar bellers over klagen.
+
+01:20:49.320 --> 01:20:53.880
+De receptie weet het altijd als eerste, nu adoptie, en hier gaan trainingsplannen meestal de mist in.
+
+01:20:54.100 --> 01:20:58.160
+Ze leren de tool, 40 minuten over elk menu, elke instelling, elke optie.
+
+01:20:58.380 --> 01:21:00.020
+Mensen knikken en onthouden niets.
+
+01:21:00.240 --> 01:21:04.700
+Wat werkt is kleiner, een korte gids voor elke rol, gebouwd rond wat die rol de hele dag doet.
+
+01:21:04.900 --> 01:21:08.460
+De verkoopmedewerker krijgt opnemen, doorverbinden en terugbellen vanuit voicemail.
+
+01:21:08.460 --> 01:21:13.820
+De assistent krijgt delegatie. Het magazijn krijgt de wachtkaart één pagina, misschien een kort clipje,
+
+01:21:14.000 --> 01:21:15.980
+en niets over functies die ze nooit zullen gebruiken.
+
+01:21:16.140 --> 01:21:20.420
+De receptie krijgt de meeste zorg een kaart van één pagina, opgehangen waar de receptionist zit,
+
+01:21:20.600 --> 01:21:23.320
+met wie in welke wachtrij staat, hoe door te verbinden naar een mobiel,
+
+01:21:23.520 --> 01:21:25.800
+wat te doen als een beller boos is en het doorverbinden mislukt,
+
+01:21:25.940 --> 01:21:28.360
+en het nummer van de persoon die de hypercare-lijn beantwoordt.
+
+01:21:28.480 --> 01:21:30.600
+Schrijf het samen met de receptionist, niet voor hen.
+
+01:21:30.800 --> 01:21:33.360
+Ze zullen de helft van wat je hebt opgesteld schrappen en ze zullen gelijk hebben.
+
+01:21:33.500 --> 01:21:34.780
+En een gewoonte die niets kost.
+
+01:21:35.000 --> 01:21:37.460
+Vraag mensen wat ze hadden verwacht dat anders zou zijn en dat niet zo was.
+
+01:21:37.460 --> 01:21:39.560
+Daar vind je de gewoonte die je nooit in kaart had gebracht.
+
+01:21:39.780 --> 01:21:42.400
+Nu het deel dat voelt als een overwinningsronde, maar eigenlijk een risico is.
+
+01:21:42.560 --> 01:21:45.960
+Het uitfaseren van de PBX zet hem niet uit omdat het projectplan zegt dat het vrijdag is.
+
+01:21:46.160 --> 01:21:48.160
+Zet hem uit wanneer het bewijs zegt dat het stil is.
+
+01:21:48.360 --> 01:21:49.220
+Begin met verkeer.
+
+01:21:49.420 --> 01:21:53.540
+Haal de gesprekslaks van de afgelopen 30 dagen uit het oude systeem en kijk of er nog iets gebruik van maakt.
+
+01:21:53.760 --> 01:21:55.760
+Inkomende gesprekken naar een nummer dat niemand heeft geregistreerd,
+
+01:21:55.960 --> 01:21:57.580
+uitgaand verkeer van een apparaat dat niemand bezit,
+
+01:21:57.720 --> 01:21:59.500
+een fax die om 2 uur s'nachts nog probeert te verzenden.
+
+01:21:59.500 --> 01:22:04.180
+Elke lijn met restverkeer is een onbeantwoorde vraag en voor elke lijn is een eigenaar nodig voordat u verder gaat.
+
+01:22:04.380 --> 01:22:05.960
+Voer het afschakelen dan in fasen uit.
+
+01:22:06.180 --> 01:22:09.160
+Isoleer de telefooncentrale eerst van de provider en laat deze ingeschakeld.
+
+01:22:09.320 --> 01:22:12.340
+Als er na een paar weken niets is uitgevallen, schakel hem dan uit maar bewaar hem.
+
+01:22:12.500 --> 01:22:17.460
+Pas na een volledige bedrijfscyclus, inclusief de maandafsluiting en eventuele seizoenspieken, verwijdert u het systeem.
+
+01:22:17.620 --> 01:22:18.540
+Dat klinkt traag.
+
+01:22:18.700 --> 01:22:22.180
+Het is goedkoper dan moeten uitleggen waarom de alarmkiezer in maart stopte met rapporteren.
+
+01:22:22.180 --> 01:22:24.000
+En pas daarna pakt u de contracten aan.
+
+01:22:24.200 --> 01:22:28.640
+Zegt de oude verbindingen, het onderhoudscontract en de supportlijn in die volgorde op en noteer de data.
+
+01:22:28.900 --> 01:22:34.180
+Let op de opzegtermijnen, want sommige contracten worden automatisch verlengd en niemand denkt eraan totdat de factuur op de mat valt.
+
+01:22:34.380 --> 01:22:37.460
+Ga tenslotte terug naar het register dat u tijdens de inventarisatiefase heeft opgesteld.
+
+01:22:37.640 --> 01:22:39.300
+Open het en loop het regel voor regel na.
+
+01:22:39.520 --> 01:22:43.040
+Elk nummer krijgt een eindstatus, geporteerd, beëindigd of bewust behouden.
+
+01:22:43.240 --> 01:22:45.300
+Voor elk apparaat wordt de vervanging bevestigd.
+
+01:22:45.420 --> 01:22:48.860
+Elk openstaandpunt wordt afgesloten of overgedragen aan een aangewezen eigenaar binnen Operations.
+
+01:22:48.860 --> 01:22:51.040
+Dat register begon als een inventarisatie.
+
+01:22:51.040 --> 01:22:54.940
+Nu is het het verslag van wat het oude systeem werkelijk deed en het bewijs dat u het heeft vervangen.
+
+01:22:55.140 --> 01:22:58.440
+Maar een afgesloten project is niet hetzelfde als een systeem dat door iemand wordt beheerd.
+
+01:22:58.580 --> 01:23:00.880
+En in dat gat begint de volgende reeks problemen.
+
+01:23:01.080 --> 01:23:03.620
+Risico en governance, het perspectief van het management.
+
+01:23:03.960 --> 01:23:05.600
+Neem even afstand van de draaiboeken.
+
+01:23:05.840 --> 01:23:07.860
+Bekijk het project zoals een sponsor het bekijkt.
+
+01:23:08.040 --> 01:23:10.120
+Een sponsor geeft niet om DSCP markeringen.
+
+01:23:10.300 --> 01:23:13.820
+Zij geven om wat het bedrijf kan schaden, die verantwoordelijk is en wat het kost om het draaiende te houden.
+
+01:23:14.020 --> 01:23:15.000
+Geef hen dus dat inzicht.
+
+01:23:15.180 --> 01:23:16.460
+Er zijn vijf risicogebieden.
+
+01:23:16.460 --> 01:23:18.600
+Alles wat we hebben besproken valt onder een van deze gebieden.
+
+01:23:18.840 --> 01:23:19.240
+Porteren.
+
+01:23:19.240 --> 01:23:21.860
+Als nummers niet soepel worden overgezet, kunnen klanten u niet bereiken.
+
+01:23:22.020 --> 01:23:25.760
+Het risico is gemiste gesprekken en het is de verantwoordelijkheid van degene die de relatie met de provider beheert.
+
+01:23:26.260 --> 01:23:26.580
+Noodoproepen.
+
+01:23:26.740 --> 01:23:29.380
+Als de locatie onjuist is, krijgt iemand in nood te laat hulp.
+
+01:23:29.600 --> 01:23:31.220
+Dat is een juridisch risico en een menselijk leed.
+
+01:23:31.380 --> 01:23:34.180
+En het vereist een aangewezen eigenaar die kan zeggen wanneer het voor het laatst is getest.
+
+01:23:34.600 --> 01:23:34.960
+Kwaliteit.
+
+01:23:35.180 --> 01:23:38.720
+Als gesprekken slecht klinken, verliezen mensen het vertrouwen in het systeem en grijpen ze terug op hun mobiel.
+
+01:23:38.880 --> 01:23:42.820
+En zodra dat gebeurt, zijn uw opnames, routering en beleidsregels niet langer van toepassing.
+
+01:23:42.820 --> 01:23:43.920
+Het contactcenter.
+
+01:23:44.100 --> 01:23:52.880
+Hier is het risico omzetverlies en contractuele boetes omdat medewerkers niet kunnen werken bij een defecte omgeving en operationeel eigenaarschap wat de minste aandacht krijgt maar de meeste schade aanricht.
+
+01:23:53.100 --> 01:23:54.540
+Denk aan wat de oude telefooncentrale had.
+
+01:23:54.640 --> 01:23:57.520
+Een team, een persoon of een vaste leverancier die verantwoordelijk was voor spraak.
+
+01:23:57.680 --> 01:23:58.940
+Iedereen wist wie ze moesten bellen.
+
+01:23:59.100 --> 01:24:00.840
+Kijk nu eens naar de telefoonvoorziening van een team.
+
+01:24:01.000 --> 01:24:03.440
+De licenties liggen bij de Microsoft 365 beheerders.
+
+01:24:03.600 --> 01:24:04.820
+Het netwerk ligt bij de infrastructuurafdeling.
+
+01:24:05.580 --> 01:24:08.260
+De SBC is van een telecom ingenieur of een beheerdedienst.
+
+01:24:08.460 --> 01:24:10.100
+De provider heeft zijn eigen portaal.
+
+01:24:10.100 --> 01:24:11.960
+Het contactcenter is van de klantenservice.
+
+01:24:12.220 --> 01:24:14.800
+Vijf groepen zijn bij elk gesprek betrokken en niemand is eigenaar van het gesprek.
+
+01:24:14.940 --> 01:24:16.080
+Dat is het eigendomstekort.
+
+01:24:16.260 --> 01:24:18.080
+Het blijft onzichtbaar zolang alles werkt.
+
+01:24:18.280 --> 01:24:22.400
+Dan zegt een gebruiker, mijn gesprekken vallen weg en het ticket stuiter twee dagen tussen vier wachtrijen.
+
+01:24:22.580 --> 01:24:23.760
+Sluit dat gat dus bewust.
+
+01:24:24.020 --> 01:24:27.380
+Wijs één verantwoordelijke eigenaar aan voor voice as a service, geen commissie.
+
+01:24:27.540 --> 01:24:32.020
+Eén persoon of team die eigenaar is van het resultaat kan de rest erbij betrekken en verantwoording afleggen aan de leiding.
+
+01:24:32.280 --> 01:24:36.340
+Geef hen autoriteit over de runbooks, de monitoring en de relaties met de provider en SBC.
+
+01:24:36.340 --> 01:24:40.420
+Als ze geen gesprekken kunnen voeren over die grenzen heen, zijn ze slechts innaameigenaar.
+
+01:24:40.520 --> 01:24:42.820
+Kijk dan naar het budget, want de structuur verrast mensen.
+
+01:24:43.020 --> 01:24:48.320
+De eenmalige kosten zijn duidelijk, apparaten, de SBC of de opstartkosten voor een beheerdedienst een project inzet.
+
+01:24:48.480 --> 01:24:50.740
+Maar de terugkerende kosten zijn waar plannen de mist in gaan.
+
+01:24:50.860 --> 01:24:55.000
+Maandelijkse licenties per gebruiker, belminuten of providerkosten die variëren met het verbruik.
+
+01:24:55.160 --> 01:24:59.740
+De SBC, hetzij als hardware onderhoud en certificaten, hetzij als beheerdeservicevergoeding.
+
+01:25:00.060 --> 01:25:07.080
+Periodieke vervanging van apparatuur en doorlopende monitoring, wat betekent tooling en tijd van personeel gepresenteerd als runkosten per gebruiker, niet als projecttotaal.
+
+01:25:07.200 --> 01:25:10.060
+Een projecttotaal ziet eruit als een bedrag dat je uitgeeft en dan klaar bent.
+
+01:25:10.240 --> 01:25:13.160
+Een bedrag per gebruiker laat zien wat je de komende vijf jaar kwijt bent.
+
+01:25:13.340 --> 01:25:17.740
+En dat is het bedrag dat de oude PBX stilletjes verborg in facilitaire en telecombudgetten.
+
+01:25:17.860 --> 01:25:18.740
+En let op bij besparingsclaims.
+
+01:25:19.560 --> 01:25:21.720
+Het PBX-contract loopt af en dat is echt.
+
+01:25:21.900 --> 01:25:26.140
+Maar een deel van de besparing gaat naar licenties en providerkosten en een deel naar het team dat je nu nodig hebt.
+
+01:25:26.140 --> 01:25:29.860
+Laat beide kanten zien, anders wordt de evaluatie na het eerste jaar een discussie.
+
+01:25:30.000 --> 01:25:32.440
+Hoe rapporteer je dit nu aan de leiding zodra het live is?
+
+01:25:32.620 --> 01:25:35.600
+In resultaten, niet in uitgerolde functies of geporte nummers.
+
+01:25:35.800 --> 01:25:37.520
+Vier maatstaven zijn het belangrijkst.
+
+01:25:38.200 --> 01:25:39.280
+Succespercentage van gesprekken.
+
+01:25:39.440 --> 01:25:42.540
+Van het aantal pogingen om te bellen of gebeld te worden, hoeveel verbindingen kwamen tot stand.
+
+01:25:43.060 --> 01:25:43.460
+Kwaliteitsscores.
+
+01:25:43.620 --> 01:25:46.640
+Het aandeel gesprekken dat aan de basislijn voldeedt, uitgesplitst per locatie.
+
+01:25:47.040 --> 01:25:47.440
+Incidenten.
+
+01:25:47.680 --> 01:25:49.000
+Het aantal voice-incidenten.
+
+01:25:49.300 --> 01:25:52.160
+De duur ervan en of dezelfde oorzaak blijft terugkeren.
+
+01:25:52.160 --> 01:25:58.600
+En kosten per gebruiker, de werkelijke RAM-kosten gedeeld door het aantal gebruikers, vergeleken met wat het oude systeem stilletjes kostte.
+
+01:25:59.040 --> 01:26:03.940
+Voeg één regel toe over noodgereedheid, datum van de laatste test, resultaat en de datum van de volgende.
+
+01:26:04.140 --> 01:26:07.760
+Het is een korte regel en de enige die een bestuurslid onthoudt als er ooit iets misgaat.
+
+01:26:07.880 --> 01:26:10.620
+Hou het rapport op één pagina met trends, geen momentopnames.
+
+01:26:10.860 --> 01:26:12.560
+Een enkele slechte week zegt weinig.
+
+01:26:12.740 --> 01:26:15.300
+Drie maanden waarin een site achteruit gaat, vereist een beslissing.
+
+01:26:15.420 --> 01:26:16.980
+En dit brengt ons terug waar we begonnen.
+
+01:26:16.980 --> 01:26:18.720
+De telefoon was nooit het project.
+
+01:26:18.940 --> 01:26:24.740
+Het project was beslissen wie het risico draagt voor routering, identiteit en veiligheid en vervolgens elke maand bewijzen dat iemand dat doet.
+
+01:26:24.900 --> 01:26:27.700
+Outro van PBX-model naar context gestuurd bellen.
+
+01:26:27.880 --> 01:26:28.920
+Dus hier komt het op neer.
+
+01:26:29.120 --> 01:26:34.460
+Het oude model behandelde de telefoon als een vast actieven, een doos, een setlijnen, een team dat wist waar alles stond.
+
+01:26:34.640 --> 01:26:36.760
+Het nieuwe model behandelt bellen als een workload.
+
+01:26:37.000 --> 01:26:38.080
+Het volgt de gebruiker.
+
+01:26:38.280 --> 01:26:41.860
+Het hangt af van identiteit en beleid en het werkt alleen zo goed als het netwerk eronder.
+
+01:26:42.100 --> 01:26:43.700
+Die verschuiving is het hele project.
+
+01:26:43.900 --> 01:26:45.180
+Al het andere is volgeorde.
+
+01:26:45.180 --> 01:26:51.100
+Eerst inventariseren zodat je weet wat het oude systeem echt deed, dan het connectiviteitsmodel omdat dat bepaalt wie het risico draagt,
+
+01:26:51.260 --> 01:26:55.880
+dan porteren omdat het op een klok loopt die je niet controleert, dan het netwerk, noodoproepen en het contactcenter,
+
+01:26:56.120 --> 01:27:02.720
+dan een pilot om problemen te vinden en een overschakeling met een rollback die je daadwerkelijk in die volgorde kunt uitvoeren omdat elke stap de volgende beschermt.
+
+01:27:02.880 --> 01:27:05.660
+Sla er een over en je komt hem weer tegen op het slechtst mogelijke moment.
+
+01:27:05.860 --> 01:27:07.640
+En merk op hoe een goed resultaat eruit ziet.
+
+01:27:07.880 --> 01:27:08.780
+Niemand viert feest.
+
+01:27:08.960 --> 01:27:10.900
+Niemand stuurt een bericht dat de telefoons geweldig zijn.
+
+01:27:11.120 --> 01:27:13.440
+Mensen pakken maandag gewoon de hoorn op en het gesprek komt tot stand.
+
+01:27:13.440 --> 01:27:16.280
+Een migratie slaagt wanneer niemand merkt dat de telefoon is veranderd.
+
+01:27:16.420 --> 01:27:17.280
+Dat vereist planning.
+
+01:27:17.540 --> 01:27:22.320
+De meeste teams slaan dit over, niet uit onachtzaamheid, maar omdat de telefoon altijd voelde als het enige dat simpelweg werkte.
+
+01:27:22.520 --> 01:27:26.400
+Als dit je een slecht overschakelweekend heeft bespaard, laat dan een beoordeling van de podcast achter.
+
+01:27:26.580 --> 01:27:29.100
+Het helpt meer teams hem te vinden voor de hunne en dat is het punt.
+
+01:27:29.300 --> 01:27:32.640
+En als je verder wilt praten, verbind dan met mij, Mirko Peters, op LinkedIn.
+
+01:27:32.880 --> 01:27:34.500
+Vertel me wat ik als volgende moet behandelen.
+
+01:27:34.500 --> 01:27:40.720
+SBC ontwerp, contact center platforms, noodoproepen in een specifiek land, stuur het in en ik bouw de volgende aflevering eromheen.
+
+01:27:40.960 --> 01:27:42.320
+Nog één laatste opmerking.
+
+01:27:42.640 --> 01:27:45.500
+Alles in deze aflevering komt neer op dezelfde gewoonte.
+
+01:27:46.340 --> 01:27:48.080
+Tel het, bezit het, test het.
+
+01:27:48.740 --> 01:27:52.620
+Dat geldt voor nummers, apparaten, mailboxen en al het andere dat je verplaatst.
+
+01:27:52.620 --> 01:27:59.660
+Als je hulp wilt bij het inbouwen van die discipline in je volgende migratie, kijk dan naar de sponsor van vandaag en stel hen de vragen die we aan het begin behandelden.
+
+01:27:59.840 --> 01:28:00.980
+Bedankt voor het luisteren.
+
+01:28:01.120 --> 01:28:02.120
+Tot de volgende keer.

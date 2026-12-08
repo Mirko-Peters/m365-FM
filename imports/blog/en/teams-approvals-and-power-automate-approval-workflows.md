@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-20
 topics: [teams, power-automate, dataverse, microsoft-forms]
+video: BhyFFmUsOLM
+video_title: "How Power Automate Approvals Work: A Beginner's Guide"
+video_date: 2026-12-04
 keypoints:
   - "The Approvals app is a personal Teams app for all users and is enabled by default. Send a request with New approval request, then check the Sent tab."
   - "Approvals run on Power Automate and are stored in Microsoft Dataverse. The first approval provisions the Approval solution in the default environment."

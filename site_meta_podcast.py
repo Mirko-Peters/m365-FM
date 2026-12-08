@@ -229,10 +229,13 @@ def episode_title(lang, raw, series="", kind="episode", uniq=None):
 
 
 # ---------------------------------------------------------------- Descriptions
-_SENT = re.compile(r"(?<=[.!?。！？])\s+|(?<=[。！？])(?=\S)")
+_SENT = re.compile(r"(?<=[.!?؟。！？])\s+|(?<=[。！？])(?=\S)")   # ؟ = arabisches Fragezeichen
 _LEAD = re.compile(r"^(?:in|on) this (?:episode|show|session)(?: of the m365[ .]?fm podcast)?,\s*", re.I)
 _MARK = re.compile(r"folge|episode|épisode|episodio|episódio|aflevering|odcinek|выпуск|випуск|حلقة|פרק|エピソード|에피소드|podcast|diese|this ", re.I)   # Satz, der die Folge selbst benennt ('Diese Folge zeigt ...')
-_CLAUSE = re.compile(r"; |: | – | — |；|：")   # nur starke Grenzen: Schnitte an Kommas (und vor 'und'/'and') liefern oft grammatisch kaputte Saetze ('... und zeigt.')
+_CLAUSE = re.compile(r"; |: | – | — |；|：|؛ ")   # nur starke Grenzen: Schnitte an Kommas (und vor 'und'/'and') liefern oft grammatisch kaputte Saetze ('... und zeigt.'); ؛ = arabisches Semikolon
+# Arabisch: wo die anderen Fassungen ' – ' oder ': ' setzen, steht in der Uebersetzung meist '، و…' (Komma + 'und'); dort ist die Grenze ebenso stark.
+# Nicht vor einer Aufzaehlung mit Artikel ('، والتدفقات') oder einem Einschub ('، وهو جزء من …'): der Satz davor waere unvollstaendig.
+_CLAUSE_AR = re.compile(_CLAUSE.pattern + r"|، (?=و(?!ال|هو\b|هي\b|هم\b))")
 
 
 def _sentences(t):
@@ -242,12 +245,26 @@ def _sentences(t):
 def _end(lang): return "。" if lang == "ja" else "."
 
 
+def _ar_list(c, rest):
+    """Arabisch: Ist '، و' nach dem Stueck c ein Glied einer Aufzaehlung statt einer Teilsatzgrenze? Ein Schnitt dort liesse eine Liste ohne Praedikat oder
+    Objekt stehen ('في Microsoft Fabric، يحوّل تتبع الأصل التلقائي، والأذونات المرتكزة على مساحات العمل.'). Aufzaehlung, wenn das letzte Stueck vor der Grenze
+    selbst ein Glied mit Artikel ist ('، والأذونات …') oder mit 'و' beginnt und noch ein '، و' folgt ('، وفواتير الموردين، وحركات …'), oder wenn die Liste
+    direkt nach einem Doppelpunkt beginnt und weitergeht ('المدينة: ماسح الحالات (…)، ومراقب المرور (…)، والمشغل …')."""
+    tail = c.rsplit("، ", 1)[-1]; more = "، و" in rest
+    if "، " in c and (tail.startswith("وال") or tail.startswith("و") and more): return True
+    nxt = rest.split("، ", 2)[:2]   # die naechsten beiden Stuecke: kurze Glieder mit 'و' ('وفواتير الموردين، وحركات المخزون') - c waere nur das erste Glied
+    if len(nxt) == 2 and all(x.startswith("و") and len(x.split()) <= 3 for x in nxt): return True
+    return more and ": " in tail
+
+
 def _clause_cut(s, lang, lo=50, hi=DESC_MAX):
     """Zu langen Satz an der letzten Teilsatz-Grenze innerhalb hi kuerzen (Ende mit Punkt); ohne Grenze an der Wortgrenze mit Auslassungszeichen."""
     cut = _cut_to(s, hi - 1)
-    pos = [m.start() for m in _CLAUSE.finditer(cut)]
+    pos = [m.start() for m in (_CLAUSE_AR if lang == "ar" else _CLAUSE).finditer(cut)]
     for p in reversed(pos):
-        c = cut[:p].rstrip(" ,;:–—-、，；：")
+        c = cut[:p].rstrip(" ,;:–—-、，；：،؛")
+        if c.count("(") + c.count("（") > c.count(")") + c.count("）"): continue   # Grenze in einer offenen Klammer ('(مثل إعادة توجيه صناديق البريد، وتفاصيل …)'): die Klammer bliebe offen
+        if lang == "ar" and s.startswith("، ", p) and _ar_list(c, s[p + 2:]): continue
         if wlen(c) >= lo: return c + _end(lang)
     return _word_cut(s, hi)
 
@@ -269,6 +286,15 @@ def episode_desc(lang, text, *, prefer_answer=False, has_video=False, has_transc
             if L < 25: continue   # Wortreste ('.', 'Von') sind keine Aussage
             key = (L >= lo, (bool(_MARK.search(ss[j])), j == n - 1) if prefer_answer else (i == 0, False), L)
             if best is None or key > best[0]: best = (key, s)
+    if prefer_answer and best is not None and best[0][2] < lo:   # zu kurz (z. B. nur ein Schlusssatz 'Und was Sie dagegen tun koennen.'): ein zu langer markierter Satz ('Diese Folge zeigt ...') bis zum letzten ganzen Teilsatz zaehlt mit (ohne Kandidat greift unten der Sonderfall fuer den letzten Satz wie bisher)
+        for j in range(n):
+            if wlen(ss[j]) <= hi or not _MARK.search(ss[j]): continue
+            cands = [_clause_cut(ss[j], lang, hi=hi)]
+            if j > 0 and ss[j - 1][-1] in "?؟？" and wlen(ss[j - 1]) + 31 <= hi:   # Frage davor ('Warum ...?' / '...؟') + markierter Satz bis zum letzten ganzen Teilsatz
+                cands.append(ss[j - 1] + ("" if lang in _NOSPACE else " ") + _clause_cut(ss[j], lang, lo=30, hi=hi - wlen(ss[j - 1]) - 1))
+            for cs in cands:
+                key = (wlen(cs) >= lo, (True, j == n - 1), wlen(cs))
+                if not cs.endswith("…") and (best is None or key > best[0]): best = (key, cs)
     if prefer_answer and (best is None or not best[0][1][1]) and wlen(ss[-1]) > hi:   # die Antwort ist zu lang: bis zum letzten ganzen Teilsatz, nicht nur der Aufhaenger
         cs = _clause_cut(ss[-1], lang, hi=hi)
         if not cs.endswith("…") or best is None: best = ((True, True, wlen(cs)), cs)

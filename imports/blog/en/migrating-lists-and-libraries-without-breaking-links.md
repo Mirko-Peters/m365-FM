@@ -1,8 +1,8 @@
 ---
 title: "Migrating lists and libraries without breaking links"
 summary: "Migrating SharePoint lists and libraries goes more smoothly when you know which links can break, how redirects behave, and how to check links before and after the move."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-03
 topics: [sharepoint-migration, sharepoint-broken-links, sharepoint-essentials-toolkit]

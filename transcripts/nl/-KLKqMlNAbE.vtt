@@ -1,0 +1,3973 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.640
+Het ontvangen van een bericht brengt verantwoordelijkheid met zich mee.
+
+00:00:02.860 --> 00:00:05.480
+Zodra uw service de partner laat weten dat de levering is gelukt,
+
+00:00:05.660 --> 00:00:09.280
+hebt u een bewaarde kopie nodig die een proces kan overleven als de volgende stap wordt onderbroken.
+
+00:00:09.500 --> 00:00:12.520
+De ontvangstroute moet aansluiten op de bestaande afspraken met de partner.
+
+00:00:12.780 --> 00:00:16.300
+Dit kan bijvoorbeeld beheerde bestandsoverdracht zijn voor geplande documenten,
+
+00:00:16.500 --> 00:00:21.740
+een API-eindpunt voor inkomende meldingen of een business integratieservice die uw handelsrelaties al beheert.
+
+00:00:21.960 --> 00:00:24.800
+Zorg ervoor dat de partnerverbinding blijft werken waar dat gepast is.
+
+00:00:24.980 --> 00:00:28.020
+Als een bestaande service al betrouwbaar leveranciersdocumenten ontvangt,
+
+00:00:28.020 --> 00:00:32.400
+breed dan de overdracht uit in plaats van elke leverancier te vragen de leveringsmethode te wijzigen,
+
+00:00:32.600 --> 00:00:34.860
+alleen omdat uw interne analyse platform verandert.
+
+00:00:35.080 --> 00:00:38.740
+Spreek voor overgedragen bestanden af wanneer een bestand klaar is om te worden opgehaald.
+
+00:00:38.900 --> 00:00:41.760
+Uw ontvangstproces heeft een duidelijk signaal nodig om de voltooiing te garanderen,
+
+00:00:41.960 --> 00:00:43.620
+zoals een afgesproken hernoeming na het uploaden,
+
+00:00:43.780 --> 00:00:46.120
+zodat een document niet wordt opgehaald terwijl de afzender er nog aan werkt.
+
+00:00:46.260 --> 00:00:48.840
+Een eindpunt heeft een even duidelijk acceptatiepunt nodig.
+
+00:00:49.100 --> 00:00:53.040
+Retourneer pas een succesvol acceptatiebericht nadat het bericht de permanente bestemming heeft bereikt
+
+00:00:53.040 --> 00:00:57.360
+die uw ontwerp vereist, met inachtneming van de responstijd die is afgesproken met de versedende service.
+
+00:00:57.560 --> 00:01:00.460
+Azure Logic Apps kan ondersteunde integratiepatronen verwerken
+
+00:01:00.460 --> 00:01:04.020
+waar de connectors en business integratiemogelijkheden aansluiten op de uitwisseling.
+
+00:01:04.180 --> 00:01:08.560
+U kunt workflows gebruiken om documenten te ontvangen en door de vereiste verwerkingstappen te leiden.
+
+00:01:08.880 --> 00:01:11.660
+Controleer eerst het gekozen abonnement en de limieten van de connector.
+
+00:01:12.100 --> 00:01:16.540
+Berichtgrotes, ondersteunde protocollen en uitvoeringsgedrag moeten aansluiten bij de daadwerkelijke uitwisseling met de partner,
+
+00:01:16.700 --> 00:01:20.000
+in plaats van op aannames gebaseerd op een klein document dat tijdens de ontwikkeling is gebruikt.
+
+00:01:20.000 --> 00:01:22.720
+Azure Functions is geschikt voor een beperkter type maatwerk.
+
+00:01:22.860 --> 00:01:27.220
+U kunt een functie bijvoorbeeld gebruiken om een partnerspecifieke wrapper uit te pakken of een verwijzing te extraheren
+
+00:01:27.220 --> 00:01:29.960
+die het standaard integratiepad niet kan verwerken zonder aangepaste code.
+
+00:01:30.120 --> 00:01:31.480
+Houd dit maatwerk beperkt.
+
+00:01:31.660 --> 00:01:35.000
+Een functie moet een gedefinieerde taak voltooien en het resultaat doorgeven,
+
+00:01:35.220 --> 00:01:40.080
+in plaats van een ongedocumenteerd handelsplatform te worden dat alleen de oorspronkelijke ontwikkelaar kan repareren.
+
+00:01:40.340 --> 00:01:43.680
+Sommige uitwisselingen vereisen buffering tussen ontvangst en verdere verwerking.
+
+00:01:43.840 --> 00:01:47.140
+Een duurzame wachtrij via een service zoals Azure Service Bus, indien van toepassing,
+
+00:01:47.140 --> 00:01:51.180
+zorgt ervoor dat geaccepteerde taken kunnen wachten terwijl het volgende onderdeel herstelt of de achterstand inhaalt.
+
+00:01:51.320 --> 00:01:53.140
+De wachtrij heeft een werkingsbeleid nodig.
+
+00:01:53.460 --> 00:01:57.040
+Definiëer hoe lang berichten kunnen wachten en wat er gebeurt als de verwerking achterloopt,
+
+00:01:57.200 --> 00:02:03.100
+omdat duurzame opslag uw hersteltijd biedt in plaats van onbeperkte opslag of de mogelijkheid om een groeiende achterstand te negeren.
+
+00:02:03.500 --> 00:02:05.740
+Herhaalpogingen moeten afhangen van de oorzaak van de fout.
+
+00:02:05.940 --> 00:02:08.960
+Een tijdelijk verbindingsprobleem kan een nieuwe poging na een vertraging rechtvaardigen,
+
+00:02:09.140 --> 00:02:11.300
+terwijl een document dat herhaaldelijk dezelfde mapping verbreekt,
+
+00:02:11.480 --> 00:02:13.660
+nader onderzoek vereist in plaats van meer identieke pogingen.
+
+00:02:13.660 --> 00:02:15.820
+Stel een limiet in voor automatische pogingen.
+
+00:02:16.020 --> 00:02:18.640
+Na die limiet moet het bericht worden verplaatst naar een pad voor mislukte berichten,
+
+00:02:18.840 --> 00:02:20.900
+met de foutdetails en een verwijzing naar de bewaarde inhoud,
+
+00:02:21.140 --> 00:02:24.460
+zodat iemand het probleem kan onderzoeken zonder ongerelateerde leveringen te blokkeren.
+
+00:02:24.660 --> 00:02:26.960
+Aan dat pad moet een verantwoordelijke persoon worden toegewezen.
+
+00:02:27.180 --> 00:02:31.540
+Wijs de verantwoordelijkheid toe voor het beoordelen van mislukkingen en het autoriseren van een nieuwe poging met voldoende informatie
+
+00:02:31.540 --> 00:02:34.880
+om een probleem met een partnerdocument te onderscheiden van een fout in uw eigen verwerkingslogica.
+
+00:02:35.100 --> 00:02:37.940
+Bewaar de originele payload voordat u de inhoud ervan wijzigt.
+
+00:02:37.940 --> 00:02:41.380
+Bewaar daarnaast de ontvangstijd van het platform en de partnerreferenties,
+
+00:02:41.600 --> 00:02:45.800
+plus een interne intakereferentie die verwerkingspogingen koppelt aan hetzelfde ontvangen document.
+
+00:02:45.980 --> 00:02:48.360
+Een foutbeschrijving is geen vervanging voor het document.
+
+00:02:48.700 --> 00:02:51.620
+Wanneer een leverancier betwist hoe u een verzendbericht hebt geïnterpreteerd,
+
+00:02:51.840 --> 00:02:56.600
+kunt u met het bewaarde origineel onderzoeken wat er is aangekomen in plaats van het te reconstrueren uit getransformeerde velden.
+
+00:02:56.780 --> 00:02:59.620
+Een mappingreparatie moet gecontroleerde herhaling mogelijk maken.
+
+00:02:59.860 --> 00:03:02.640
+Stel dat het verzendbericht van de leverancier de intake bereikt,
+
+00:03:02.640 --> 00:03:07.460
+maar een mappingfout voorkomt dat uw proces een geldige verzendreferentie leest die het document al bevat.
+
+00:03:07.460 --> 00:03:10.720
+Corrigeer de mapping en test vervolgens het bewaarde document hiermee.
+
+00:03:10.920 --> 00:03:15.000
+Controleer voordat u het resultaatstroom afwaarts vrijgeeft welke eerdere stappen zijn voltooid,
+
+00:03:15.220 --> 00:03:18.700
+zodat herhaling geen bedrijfseffect herhaalt dat al succesvol was voordat de fout optrad.
+
+00:03:18.880 --> 00:03:20.940
+Herhaling heeft ook een eigen geschiedenis nodig.
+
+00:03:21.200 --> 00:03:22.680
+Bewaar de oorspronkelijke ontvangstijd,
+
+00:03:22.920 --> 00:03:26.760
+registreer de latere verwerkingspoging en noteer welke mappingversie deze heeft afgehandeld,
+
+00:03:26.940 --> 00:03:30.400
+zodat herstel geen ouder document als nieuw aangeleverd bewijsmateriaal maskeert.
+
+00:03:30.400 --> 00:03:34.960
+De overdracht naar Microsoft Fabric begint nadat de ontvangstverantwoordelijkheid duidelijk is.
+
+00:03:34.960 --> 00:03:39.820
+Geef het bewaarde document of de voorbereide weergave ervan door met de bijbehorende ontvangstreferentie
+
+00:03:39.820 --> 00:03:44.840
+en verwerkingsuitkomst, terwijl de transportacceptatie gescheiden blijft van een succesvolle analytische verwerking.
+
+00:03:45.040 --> 00:03:46.800
+Dit geeft herstel een duidelijke grens.
+
+00:03:46.980 --> 00:03:51.040
+Een verwerkingsfout in Fabric kan dan werk activeren vanuit een identificeerbare bewaarde invoer,
+
+00:03:51.220 --> 00:03:54.900
+in plaats van gedwongen inkoop om de leverancier te vragen hetzelfde document opnieuw te verzenden.
+
+00:03:55.140 --> 00:03:58.420
+Binnen Fabric is de eerste keuze hoe elke invoer wordt verwerkt.
+
+00:03:58.420 --> 00:04:03.540
+Een geplande inkoopextractie en een stroom van updates van vervoerders kunnen bijdragen aan dezelfde leveringsbeoordeling
+
+00:04:03.540 --> 00:04:06.760
+zonder dezelfde ingestieroute te volgen of volgens hetzelfde schema te draaien.
+
+00:04:07.060 --> 00:04:11.680
+Fabric Data Factory Pipelines kunnen ondersteunde ingestie- en verwerkingstappen coördineren.
+
+00:04:11.840 --> 00:04:15.400
+Voor een geplande extractie kan een pipeline de voorbereide records naar de opslag kopiëren
+
+00:04:15.400 --> 00:04:20.020
+en vervolgens de transformatie starten die deze records voorbereidt voor het leveringsmodel nadat het kopiëren is voltooid.
+
+00:04:20.220 --> 00:04:23.200
+Controleer de exacte bron en connect er voordat u deze route kiest.
+
+00:04:23.200 --> 00:04:27.860
+Ondersteuning voor een specifieke database of opslagservice betekent niet dat elke authenticatie-methode,
+
+00:04:28.060 --> 00:04:32.340
+netwerkconfiguratie of extractiepatroon die u nodig hebt, zal werken in de door u gekozen configuratie.
+
+00:04:32.720 --> 00:04:35.080
+Orchestratie beschrijft de volgorde van de werkzaamheden.
+
+00:04:35.260 --> 00:04:39.660
+In dit geval bepaalt de pipeline dat het laden van het inkoopextract plaatsvindt voor de verwerking ervan
+
+00:04:39.660 --> 00:04:43.460
+en dat de afhankelijke stap alleen wordt uitgevoerd wanneer de vereiste invoer beschikbaar is.
+
+00:04:43.700 --> 00:04:46.700
+Een leek vormt de gedeelde logische opslagbasis van Fabric.
+
+00:04:46.860 --> 00:04:49.780
+Een leek kan bestanden bevatten die bewaarde brongegevens vertegenwoordigen,
+
+00:04:50.040 --> 00:04:51.740
+naast tabellen die zijn voorbereid voor analyse.
+
+00:04:51.740 --> 00:04:56.380
+Dit biedt een plek om de leveringsdetails op te slaan en een plek om de bedrijfsrepresentatie op te bouwen.
+
+00:04:56.620 --> 00:04:58.780
+Deze representaties hebben verschillende functies.
+
+00:04:58.980 --> 00:05:01.240
+Het bewaarde leveranciersdocument bewaart wat er is aangekomen,
+
+00:05:01.440 --> 00:05:04.040
+terwijl een overzichtelijke tabel met de inhoud van de zending het gemakkelijker maakt
+
+00:05:04.040 --> 00:05:07.760
+om de relevante hoeveelheden en referenties te combineren met inkoop- en productiegegevens tijdens de analyse.
+
+00:05:07.960 --> 00:05:09.740
+Houd dit onderscheid duidelijk in het opslagontwerp.
+
+00:05:10.300 --> 00:05:13.480
+U kunt bronbestanden organiseren op basis van ontvangstroute en laadperiode,
+
+00:05:13.620 --> 00:05:16.200
+terwijl u voorbereide tabellen organiseert rond bedrijfsobjecten,
+
+00:05:16.200 --> 00:05:20.500
+omdat het onderzoeken van een document en het opvragen van leveringsdekking verschillende toegangspatronen vereisen.
+
+00:05:20.660 --> 00:05:23.200
+Een leek ondersteunt het werken met bestanden en delta-tabellen,
+
+00:05:23.420 --> 00:05:26.700
+wat geschikt is voor een team dat Spark gebruikt om diverse bronstructuren te verwerken
+
+00:05:26.700 --> 00:05:28.640
+voordat consistente tabellen worden gepubliceerd,
+
+00:05:28.820 --> 00:05:32.140
+vooral wanneer de binnenkomende gegevens niet beginnen als nette relationele extracten.
+
+00:05:32.280 --> 00:05:34.700
+Maar een huis aan het meer is niet de enige nuttige bestemming.
+
+00:05:34.880 --> 00:05:37.980
+Een Fabric Warehouse is geschikt voor relationele rapportage workloads
+
+00:05:37.980 --> 00:05:41.760
+waarbij teamsgestructureerde bedrijfstabellen willen bevragen met behulp van Transact SQL,
+
+00:05:41.980 --> 00:05:44.900
+de SQL-taal die in alle database-tools van Microsoft wordt gebruikt.
+
+00:05:44.900 --> 00:05:48.460
+Neem bijvoorbeeld een inkoopanalyst die openstaande orderregels onderzoekt.
+
+00:05:48.600 --> 00:05:51.740
+Als het werk draait om gestructureerde joints en rapportage-tabellen,
+
+00:05:52.000 --> 00:05:57.220
+kan een warehouse die workload ondersteunen zonder dat de analist zich hoeft te richten op bestandsverwerking of Spark-taken.
+
+00:05:57.400 --> 00:06:00.080
+Je hebt niet beide nodig om een architectuur-checklist af te vinken.
+
+00:06:00.300 --> 00:06:05.660
+Kies de serverconfiguratie op basis van de queries, technische vaardigheden en behoeften op het gebied van gegevensbeheer die je daadwerkelijk hebt,
+
+00:06:05.860 --> 00:06:08.840
+en voeg pas een extra store toe als de rol ervan de extra inspanning rechtvaardigt.
+
+00:06:08.980 --> 00:06:11.780
+De carrier feed introduceert een ander verwerkingspatroon.
+
+00:06:11.780 --> 00:06:17.100
+Fabric Event Streams kunnen events opnemen, transformeren en routeren via ondersteunde bronnen en bestemmingen,
+
+00:06:17.280 --> 00:06:22.180
+waardoor geschikte event workloads een continu pad krijgen in plaats van te wachten op de volgende geplande pipeline run.
+
+00:06:22.400 --> 00:06:25.560
+Dat pad heeft nog steeds een bestemming nodig die aansluit op het gebruik ervan.
+
+00:06:25.760 --> 00:06:30.020
+Een eventhouse biedt een omgeving voor eventgeoriënteerde analyses via KQL-databases,
+
+00:06:30.200 --> 00:06:36.140
+die geschikt zijn voor het bevragen van transportmijlpalen in de tijd met behulp van Custo Query Language of KQL in combinatie met SQL,
+
+00:06:36.140 --> 00:06:39.780
+indien ondersteunt. Denk na over de vraag die elke store helpt beantwoorden.
+
+00:06:39.960 --> 00:06:44.240
+Een op gebeurtenissen gerichte query kan de volgorde van mijlpalen van de vervoerder voor een zending onderzoeken,
+
+00:06:44.440 --> 00:06:49.560
+terwijl een relationele rapportage query die zending combineert met inkoopgegevens om de zakelijke context ervan te beschrijven.
+
+00:06:49.760 --> 00:06:52.040
+Geen van beide routes vervangt de andere standaard.
+
+00:06:52.520 --> 00:06:57.440
+Inkoopgegevens kunnen geplande ladingen blijven, terwijl meldingen van vervoerders hun op gebeurtenissen gebaseerd pad volgen,
+
+00:06:57.600 --> 00:07:02.120
+omdat het brongedrag en de analytische werklast verschillen, zelfs als beide betrekking hebben op dezelfde levering.
+
+00:07:02.120 --> 00:07:08.260
+Het verbinden van die paden vereist expliciete engineering. Het plaatsen van records in dezelfde Fabric-omgeving maakt een query voor gebeurtenissen
+
+00:07:08.260 --> 00:07:13.820
+en een tabel voor gegevensbeheer niet automatisch onderdeel van één gesynchroniseerd bedrijfsmodel, dus definieer waar hun outputs elkaar ontmoeten.
+
+00:07:14.040 --> 00:07:16.540
+Dat ontmoetingspunt kan een voorbereide dataset zijn.
+
+00:07:16.740 --> 00:07:21.060
+Een resultaat van gebeurtenisverwerking dat de laatst gerapporteerde transportmijlpaal beschrijft,
+
+00:07:21.280 --> 00:07:28.320
+kan bijvoorbeeld een bredere analytische tabel voeden, terwijl de gedetailleerde mijlpaalgeschiedenis beschikbaar blijft voor op gebeurtenissen gericht onderzoek.
+
+00:07:28.320 --> 00:07:35.380
+Kies die uitwisseling bewust, inclusief het vernieuwsgedrag. Een regelmatig bijgewerkt transportresultaat in combinatie met een ouder inkoopextract
+
+00:07:35.380 --> 00:07:40.540
+levert nog steeds een beoordeling op waarvan de onderdelen verschillende momenten beschrijven, ook al bevindt elk onderdeel zich binnen Fabric.
+
+00:07:40.700 --> 00:07:47.040
+De volgende vereiste is van toepassing op beide routes. Of een record nu via een geplande pipeline of continu gebeurtenisverwerking binnenkomt,
+
+00:07:47.180 --> 00:07:51.540
+het heeft een consistente set contextvelden nodig zodat vervolgprocessen het correct kunnen interpreteren.
+
+00:07:51.680 --> 00:07:54.880
+Die gedeelde structuur is de gebeurtenisomhulling die we hierna zullen definiëren.
+
+00:07:54.880 --> 00:07:58.380
+De omhulling beschrijft het bewijsmateriaal, niet alleen het leveringsmechanisme.
+
+00:07:58.520 --> 00:08:06.060
+Het biedt vervolgprocessen een consistente manier om te identificeren wie iets heeft gerapporteerd, waar het betrekking op heeft en welk soort zakelijke gebeurtenis het record beweert te beschrijven.
+
+00:08:06.240 --> 00:08:08.880
+Geeft de bron voldoende details om de herkomst te onderscheiden.
+
+00:08:09.060 --> 00:08:16.480
+Een naam van de vervoerder alleen is mogelijk niet voldoende als afzonderlijke regionale diensten records uitgeven onder verschillende accounts met identificaties die alleen binnen elke dienst uniek zijn.
+
+00:08:16.660 --> 00:08:19.820
+De zakelijke referentie identificeert waar de gebeurtenis betrekking op heeft.
+
+00:08:19.820 --> 00:08:28.100
+Voor onze zegels zou dat de verzendreferentie van de vervoerder kunnen zijn gekwalificeerd door de bron die het heeft uitgegeven, met de bijbehorende interne verzendreferentie die, indien beschikbaar, afzonderlijk is toegevoegd.
+
+00:08:28.160 --> 00:08:30.560
+Het gebeurtenis type geeft aan wat het record rapporteert.
+
+00:08:30.780 --> 00:08:38.620
+Gebruik een gedefinieerde betekenis, zoals een waargenomen aankomst of een herziene aankomstschatting, omdat deze verklaringen verschillende bewijzen beschrijven, zelfs als ze betrekking hebben op dezelfde zending.
+
+00:08:38.820 --> 00:08:42.100
+Voeg de gebeurtenistijd en de ontvangstijd op het platform toe als aparte velden.
+
+00:08:42.100 --> 00:08:48.520
+Een aankomstgebeurtenis vereist de gerapporteerde tijd voor die aankomst, terwijl een herziene schatting de tijd vereist vanaf welke de schatting ingaat volgens het broncontract.
+
+00:08:48.720 --> 00:08:51.020
+Voor zeer geen ontbrekende tijd in een verzonnen waarde.
+
+00:08:51.220 --> 00:08:58.640
+Als de bron geen gebeurtenistijd levert, geeft die afwezigheid dan expliciet weer en behoud de ontvangstijd zonder deze te presenteren als het moment waarop de gemelde gebeurtenis plaatsvond.
+
+00:08:58.780 --> 00:09:01.820
+De identiteit bepaalt vervolgens of deze informatie al bekend is.
+
+00:09:01.820 --> 00:09:07.300
+Een stabiele gebeurtenis-idee zorgt ervoor dat de verwerking dezelfde gemelde gebeurtenis herkent bij verschillende bezorgpogingen,
+
+00:09:07.500 --> 00:09:12.420
+mits de partner garandeert dat de idees, het bereik en de hergebruikregels correct zijn en dat de idee een namespace nodig heeft.
+
+00:09:12.600 --> 00:09:20.940
+Als een vervoerder de nummering voor elk klantaccount opnieuw start, moet de identiteit de context van dat account bevatten in plaats van het gebeurtenisnummer van de vervoerder als wereldwijd uniek te beschouwen.
+
+00:09:21.120 --> 00:09:22.820
+Revisies vereizen een eigen regel.
+
+00:09:22.820 --> 00:09:32.020
+Vraag jezelf af of een correctie een nieuwe idee krijgt, de oorspronkelijke idee behoudt met een revisienummer of de inhoud vervangt die onder die idee is geretourneerd zonder een expliciet revisieveld.
+
+00:09:32.220 --> 00:09:34.020
+Dat antwoord bepaalt de deduplicatie.
+
+00:09:34.220 --> 00:09:38.000
+Het behandelen van elke herhaalde idee als wegwerpaar kan een geldige correctie negeren,
+
+00:09:38.180 --> 00:09:43.880
+terwijl het behandelen van elke wijzigingsspeellood als een nieuwe gebeurtenis een gecorrigeerde aankomst dubbel in de gebeurtenisgeschiedenis kan tellen.
+
+00:09:44.060 --> 00:09:46.820
+Sommige partners leveren geen betrouwbare gebeurtenis-idee.
+
+00:09:46.820 --> 00:09:55.160
+Mogelijk hebt u een gedocumenteerde combinatie van velden nodig, maar test of deze onderscheid maakt tussen echte herhaalde gebeurtenissen en ook herhaalde leveringen van dezelfde gebeurtenis herkent.
+
+00:09:55.320 --> 00:09:57.700
+Een zending kan meer dan eens hetzelfde depot bezoeken.
+
+00:09:57.900 --> 00:10:01.820
+Het matchen van alleen de locatie en status van de zending kan ertoe leiden dat twee echte bezoeken worden samengevoegd,
+
+00:10:02.460 --> 00:10:06.380
+dus de volgreferentie van de partner of een ander gebeurtenisspecifiek veld moet mogelijk worden meegenomen.
+
+00:10:06.540 --> 00:10:09.880
+Hou de regels voor het verwijderen van duplicaten specifiek voor het broncontract.
+
+00:10:09.880 --> 00:10:14.300
+Leg vast welke regel een duplicaat heeft geïdentificeerd en bewaar de koppeling met de bewaarde invoer,
+
+00:10:14.460 --> 00:10:18.600
+zodat een onderzoeker de beslissing kan aanvechten zonder te hoeven gissen hoe de verwerking het heeft geclassificeerd.
+
+00:10:18.800 --> 00:10:20.880
+Status interpretatie verdient dezelfde traceerbaarheid.
+
+00:10:21.780 --> 00:10:26.440
+Bewaar de oorspronkelijke statuscode en formulering van de partner naast uw gekoppelde zakelijke betekenis
+
+00:10:26.440 --> 00:10:30.840
+in plaats van de aangeleverde waarde te vervangen door een duidelijker label dat de interpretatie verbergt.
+
+00:10:31.560 --> 00:10:35.040
+Neem een hypothetische vervoerders status genaamd levering voltooid.
+
+00:10:35.040 --> 00:10:38.700
+De overeengekomen betekenis zou de voltooiing van een specifiek transporttraject kunnen zijn,
+
+00:10:38.840 --> 00:10:43.520
+dus uw gekoppelde betekenis moet die rijkwijte behouden in plaats van te impliceren dat de levering in de ontvangende fabriek plaatsvindt.
+
+00:10:43.580 --> 00:10:45.360
+De koppeling zelf heeft een versie nodig.
+
+00:10:45.620 --> 00:10:49.480
+Voeg die versie toe aan het geïnterpreteerde record, zodat iemand die een oudere beoordeling bekijkt,
+
+00:10:49.620 --> 00:10:54.180
+kan vaststellen welke definitie de formulering van de vervoerder heeft omgezet in de zakelijke betekenis die toen werd gebruikt.
+
+00:10:54.340 --> 00:10:59.600
+De envelope heeft ook een expliciete schemaversie nodig die de overeengekomen structuur en velddefinities identificeert,
+
+00:10:59.600 --> 00:11:05.280
+zodat producenten en consumenten de uitwisseling kunnen wijzigen zonder stilletjes andere aannames te maken over hetzelfde record.
+
+00:11:05.440 --> 00:11:08.620
+Een toegevoegd veld kan compatibel zijn met bestaande consumenten.
+
+00:11:08.820 --> 00:11:13.140
+Uw contract kan consumenten toestaan om bekende optionele velden te negeren,
+
+00:11:13.380 --> 00:11:18.440
+terwijl bestaande velden hun overeengekomen type, doel en interpretatie behouden bij die wijziging.
+
+00:11:18.620 --> 00:11:21.220
+Een gewijzigde betekenis vereist een andere behandeling.
+
+00:11:21.440 --> 00:11:24.560
+Als een partner een bestaand aankomstveld gaat gebruiken voor een andere bestemming,
+
+00:11:24.740 --> 00:11:26.800
+bieden ongewijzigde veldnamen geen bescherming meer,
+
+00:11:26.800 --> 00:11:29.540
+dus is een melding en een overeengekomen versiewijziging vereist.
+
+00:11:29.820 --> 00:11:32.320
+Definiëer dit wijzigingsproces voordat het urgent wordt.
+
+00:11:32.520 --> 00:11:37.820
+Geef aan wie revisies goedkeurt, hoe de compatibiliteit wordt getest en wat de verwerking moet doen met een niet ondersteunde versie,
+
+00:11:37.980 --> 00:11:41.400
+in plaats van elke consumerende service zijn eigen reactie te laten improviseren.
+
+00:11:41.560 --> 00:11:43.800
+De envelope maakt de interpretatie nu expliciet.
+
+00:11:44.000 --> 00:11:47.360
+Voordat een geïnterpreteerde gebeurtenis de vertrouwde verzendt of orderstatus wijzigt,
+
+00:11:47.580 --> 00:11:51.840
+moeten er nog steeds controles worden uitgevoerd om vast te stellen of de inhoud en relaties geschikt zijn voor dat gebruik.
+
+00:11:52.560 --> 00:11:54.220
+Kwaliteitscontroles moeten een consequentie hebben.
+
+00:11:54.320 --> 00:11:57.080
+Bepaal voor elke mislukte controle of het record moet worden gestopt,
+
+00:11:57.080 --> 00:12:00.980
+nader onderzoek vereist of beperkt kan worden gebruikt terwijl iemand het resterende defect oplost.
+
+00:12:01.140 --> 00:12:03.920
+Begin met de referenties die nodig zijn voor het beoogde gebruik.
+
+00:12:04.000 --> 00:12:07.960
+Een verzendupdate zonder bruikbare verzendreferentie kan een specifieke levering niet bijwerken,
+
+00:12:08.120 --> 00:12:11.420
+zelfs als de status en de gerapporteerde locatie op zichzelf volkomen redelijk lijken.
+
+00:12:11.680 --> 00:12:14.640
+Controleer de eenheden aan de hand van de regels voor het geleverde materiaal.
+
+00:12:14.800 --> 00:12:20.260
+Een erkende eenheidscode kan nog steeds onjuist zijn voor een specifiek onderdeel en een conversie vereist een goedgekeurde relatie
+
+00:12:20.260 --> 00:12:22.380
+in plaats van een gok op basis van bekende verpakkingen.
+
+00:12:23.060 --> 00:12:25.020
+Hoeveelheidscontroles vereizen een zakelijke context.
+
+00:12:25.020 --> 00:12:28.680
+Een negatieve hoeveelheid kan duiden op een geldige terugboeking in één transactie,
+
+00:12:28.800 --> 00:12:32.140
+maar in een melding van nieuw verzonden goederen moet dit aanleiding geven tot onderzoek,
+
+00:12:32.220 --> 00:12:35.020
+tenzij de overeengekomen documentregels dit expliciet toestaan.
+
+00:12:35.200 --> 00:12:39.080
+Relaties vereizen controles die verder gaan dan alleen het bestaan van individuele referenties.
+
+00:12:39.260 --> 00:12:42.280
+Een leverancier, inkooporder en onderdeel kunnen elk geldig zijn,
+
+00:12:42.420 --> 00:12:46.780
+terwijl de combinatie onjuist is omdat die order bij een andere leverancier hoort of dat onderdeel niet bevat.
+
+00:12:46.780 --> 00:12:50.080
+Een mislukte controle mag niet één algemene foutmelding opleveren.
+
+00:12:50.160 --> 00:12:54.440
+Ik maak onderscheid tussen afgewezen records, records in quarantaine en records die met waarschuwingen zijn geaccepteerd,
+
+00:12:54.560 --> 00:12:58.020
+waarbij elke uitkomst aangeeft welk vervolggebruik nog steeds is toegestaan en wie moet reageren.
+
+00:12:58.200 --> 00:13:01.380
+Afwijzing betekent dat de inzending niet in het vertrouwde model kan worden opgenomen.
+
+00:13:01.580 --> 00:13:05.520
+Als bijvoorbeeld een vereiste hoeveelheid tekst bevat die niet is toegestaan volgens het overeengekomen formaat,
+
+00:13:05.640 --> 00:13:09.580
+moet de inzending met een precieze reden worden afgewezen en de koppeling met de ontvangen invoer behouden blijven.
+
+00:13:09.860 --> 00:13:12.560
+Quarantaine betekent dat het antwoord nader onderzoek vereist.
+
+00:13:12.560 --> 00:13:17.880
+Het record kan structureel leesbaar zijn, maar een inkooporderreferentie bevatten die niet bij de opgegeven leverancier hoort.
+
+00:13:18.040 --> 00:13:21.700
+Hou het daarom buiten de vertrouwde berekeningen totdat iemand dit conflict heeft opgelost.
+
+00:13:21.980 --> 00:13:24.640
+Waarschuwingen vereisen een meer specifieke, wel overwogen toestemming.
+
+00:13:24.800 --> 00:13:29.000
+Als een optionele verpakkingsomschrijving ontbreekt, maar alle velden die nodig zijn voor materiaalafstemming geldig blijven,
+
+00:13:29.140 --> 00:13:32.720
+kan het record dat gebruik nog steeds ondersteunen, terwijl er een waarschuwing voor nader onderzoek wordt toegevoegd.
+
+00:13:32.860 --> 00:13:35.200
+Laat waarschuwingen geen wachtkamer zonder eigenaar worden.
+
+00:13:35.200 --> 00:13:39.800
+Herhaal de fouten moeten worden beoordeeld, omdat een veld dat voor één berekening als optioneel wordt beschouwd,
+
+00:13:39.980 --> 00:13:43.820
+nog steeds van belang kan zijn voor een ander proces dat later hetzelfde voorbereidrecord ontvangt.
+
+00:13:43.960 --> 00:13:47.160
+Neem bijvoorbeeld een eenheidsfout bij een hypothetische levering van zegels.
+
+00:13:47.420 --> 00:13:51.680
+Stel dat een partner een hoeveelheid van 20 verzendt, maar de interface labelt die hoeveelheid als dozen,
+
+00:13:51.900 --> 00:13:55.440
+terwijl de ontvangende transactie feitelijk 20 afzonderlijke zegels beschrijft.
+
+00:13:55.640 --> 00:13:58.720
+Ga ervan uit dat de goedgekeurde verpakking 10 zegels per doos bevat.
+
+00:13:58.720 --> 00:14:02.600
+Door die conversie toe te passen, zouden de gerapporteerde 20 zegels 200 worden,
+
+00:14:02.760 --> 00:14:06.860
+waardoor er voorraad ontstaat voor de productie die de daadwerkelijk ontvangen hoeveelheid helemaal niet kan dekken.
+
+00:14:06.980 --> 00:14:09.320
+De berekening klopt, maar de interpretatie niet.
+
+00:14:09.480 --> 00:14:13.960
+Een controle die alleen doos als geldige eenheid herkent, zou deze registratie goedkeuren,
+
+00:14:14.200 --> 00:14:17.380
+dus validatie vereist ook de goedgekeurde inkoop- en ontvangsteenheidrelaties.
+
+00:14:17.620 --> 00:14:20.420
+Zelfs die relaties zouden deze fout mogelijk niet aan het licht brengen.
+
+00:14:20.560 --> 00:14:24.420
+Als beide eenheden zijn toegestaan, moet iemand de transactie mogelijk vergelijken met het ontvangstbewijs
+
+00:14:24.420 --> 00:14:27.120
+voordat wordt besloten of de eenheid of de hoeveelheid moet worden gecorrigeerd.
+
+00:14:27.120 --> 00:14:29.520
+Stel die vraag aan de eigenaar van het ontvangstproces.
+
+00:14:29.740 --> 00:14:32.680
+De eigenaar van de artikelstamgegevens moet de conversierelatie controleren,
+
+00:14:32.700 --> 00:14:35.060
+terwijl de eigenaar van de bron de daadwerkelijke transactie controleert,
+
+00:14:35.200 --> 00:14:38.000
+omdat deze controles verschillende vragen beantwoorden over dezelfde discrepantie.
+
+00:14:38.800 --> 00:14:40.580
+Leverancierskoppelingen hebben ook een benoemde eigenaar nodig.
+
+00:14:40.800 --> 00:14:43.740
+Wijs een persoonlijke rol toe om de facten in partnerreferenties op te lossen,
+
+00:14:43.840 --> 00:14:46.600
+met een duidelijke route naar de inkoop- of technische autoriteit die nodig is
+
+00:14:46.600 --> 00:14:49.180
+wanneer de voorgestelde correctie verandert welk materiaal wordt herkend.
+
+00:14:49.340 --> 00:14:52.000
+Hou broncorrecties bij iemand die bevoegd is om de bron te wijzigen.
+
+00:14:52.000 --> 00:14:54.580
+Een analist kan een onjuiste ontvangsteenheid identificeren,
+
+00:14:54.740 --> 00:14:58.440
+maar het corrigeren van alleen een rapportagetabel zou de operationele transactie onjuist laten
+
+00:14:58.440 --> 00:14:59.980
+en de discrepantie opnieuw laten ontstaan.
+
+00:15:00.080 --> 00:15:02.720
+Elke onopgeloste fout vereist een praktisch werk-item.
+
+00:15:02.860 --> 00:15:04.920
+Vermeld de overtreden regel, de betreffende referentie,
+
+00:15:05.100 --> 00:15:08.760
+de verantwoordelijke eigenaar en het bewijsmateriaal dat nodig is om de fout vrij te geven of te corrigeren.
+
+00:15:08.880 --> 00:15:13.000
+Het onderzoek begint dus met een specifieke vraag in plaats van een verzoek om de gegevens te corrigeren.
+
+00:15:13.160 --> 00:15:15.780
+Afsluiting vereist bewijs, niet alleen een afgevinkte melding.
+
+00:15:15.780 --> 00:15:19.460
+Zodra de eigenaar de fout heeft opgelost, voert u de relevante controles opnieuw uit
+
+00:15:19.460 --> 00:15:21.680
+en registreert u de correctie die acceptatie mogelijk maakte,
+
+00:15:21.920 --> 00:15:24.520
+zonder de oorspronkelijke indiening of eerdere klassificatie te verbergen.
+
+00:15:24.720 --> 00:15:27.720
+Dit geeft betrouwbare records een gedefinieerd acceptatieproces.
+
+00:15:27.940 --> 00:15:31.920
+We kunnen nu het geaccepteerde inkopenwijsmateriaal samenvoegen tot een bruikbaar ordermodel,
+
+00:15:32.080 --> 00:15:36.140
+terwijl we voorkomen dat onopgeloste records stilletjes bijdragen aan hoeveelheden of verplichtingen
+
+00:15:36.140 --> 00:15:37.340
+die niemand heeft geverifieerd.
+
+00:15:37.500 --> 00:15:37.820
+11.
+
+00:15:38.200 --> 00:15:39.860
+Modeleer orders onder het kopniveau
+
+00:15:39.860 --> 00:15:43.100
+Een orderkop kan de resterende voorraad niet nauwkeurig beschrijven.
+
+00:15:43.100 --> 00:15:46.700
+Als een regel volledig binnenkomt, terwijl een andere in fases binnenkomt,
+
+00:15:46.820 --> 00:15:50.620
+verbergt één enkele status voor de inkooporder het onderscheid dat de planner moet begrijpen.
+
+00:15:50.800 --> 00:15:52.600
+Ik zou de kop een beperkte functie geven.
+
+00:15:52.860 --> 00:15:55.460
+Deze bevat details die van toepassing zijn op de gehele inkooporder,
+
+00:15:55.680 --> 00:15:57.260
+zoals het kopende bedrijf en de leverancier,
+
+00:15:57.500 --> 00:16:00.960
+terwijl afzonderlijke regel records elk gekocht materiaal en de bestelde hoeveelheid beschrijven.
+
+00:16:01.100 --> 00:16:03.140
+Een leveringsschema bevindt zich onder de regel.
+
+00:16:03.400 --> 00:16:05.920
+Waar het inkoopproces geplande leveringen ondersteunt,
+
+00:16:06.180 --> 00:16:10.180
+identificeert elke planningsregel een hoeveelheid die op een bepaald tijdstip verschuldigd is,
+
+00:16:10.180 --> 00:16:13.200
+in plaats van meerdere verplichtingen in één regeldatum te persen.
+
+00:16:13.400 --> 00:16:15.340
+Revisies vereisen ook aparte records.
+
+00:16:15.560 --> 00:16:19.540
+Hou de goedgekeurde wijzigingen gekoppeld aan de kopregel of planning waarop ze van invloed zijn,
+
+00:16:19.700 --> 00:16:24.460
+zodat het model de huidige situatie kan onderscheiden van de verplichtingen die voor die wijzigingen zijn vastgelegd.
+
+00:16:24.640 --> 00:16:26.640
+Deze records beantwoorden verschillende vragen.
+
+00:16:26.840 --> 00:16:29.000
+De regel vertelt de inkoopafdeling hoeveel er is besteld,
+
+00:16:29.200 --> 00:16:31.120
+de planning beschrijft wanneer de onderdelen moeten aankomen
+
+00:16:31.120 --> 00:16:34.620
+en de revisiegeschiedenis legt uit hoe die regeling is veranderd gedurende de levensduur van de bestelling.
+
+00:16:34.620 --> 00:16:36.520
+De hoeveelheid vereist meer dan één veld.
+
+00:16:36.700 --> 00:16:41.180
+Hou bestelde, bevestigde, verzonden, ontvangen, afgewezen en geannuleerde hoeveelheden afzonderlijk bij,
+
+00:16:41.340 --> 00:16:45.080
+omdat elk een andere bedrijfsituatie beschrijft in plaats van een andere naam voor hetzelfde totaal.
+
+00:16:45.260 --> 00:16:48.300
+Deze hoeveelheden zijn geen verzamelingen die bij elkaar opgeteld kunnen worden.
+
+00:16:48.480 --> 00:16:52.720
+Een reeds ontvangen zegel kan ook voorkomen in de cumulatieve verzonden en bevestigde hoeveelheden,
+
+00:16:52.940 --> 00:16:55.980
+dus het optellen van die cijfers zou dezelfde levering meerdere keren tellen.
+
+00:16:56.120 --> 00:16:58.480
+Beschouw nog een detail in onze hypothetische bestelling.
+
+00:16:58.480 --> 00:17:05.340
+Stel dat een orderregel 100 zegels aanvraagt, de leverancier bevestigt er 80, verzendt er 50 en de fabriek registreert 40 ontvangen,
+
+00:17:05.560 --> 00:17:07.300
+waarvan er 5 vervolgens worden afgekeurd.
+
+00:17:07.460 --> 00:17:09.200
+Elke hoeveelheid heeft nog steeds een doel.
+
+00:17:09.360 --> 00:17:12.420
+De inkoopafdeling kan het verschil tussen de aanvraag en de bevestiging zien,
+
+00:17:12.620 --> 00:17:16.780
+terwijl het verschil tussen verzonden en ontvangen aangeeft welke levering nog niet volledig is geregistreerd.
+
+00:17:16.980 --> 00:17:19.020
+Afkeuring vereist een eigen interpretatie.
+
+00:17:19.280 --> 00:17:23.380
+Geef aan of de afgekeurde hoeveelheid binnen het geregistreerde ontvangstotaal valt of daarbuiten,
+
+00:17:23.560 --> 00:17:26.900
+omdat beide conventies mogelijk zijn en de berekening het bronproces moet volgen.
+
+00:17:26.900 --> 00:17:30.600
+Annulering wijzigt de openstaande verplichting volgens de overeengekomen regels.
+
+00:17:30.780 --> 00:17:33.100
+Als de inkoopafdeling een deel van de orderregel annuleert,
+
+00:17:33.300 --> 00:17:37.260
+bewaar die hoeveelheid dan apart en geef aan of de bestelde hoeveelheid van de bron de oorspronkelijke aanvraag
+
+00:17:37.260 --> 00:17:39.040
+of het huidige herzienenbedrag vertegenwoordigt.
+
+00:17:39.220 --> 00:17:41.720
+Anders kan aftrekken een verkeerd antwoord opleveren.
+
+00:17:41.880 --> 00:17:45.680
+Het aftrekken van een annulering van een bestelde hoeveelheid die deze al uitsluit,
+
+00:17:45.680 --> 00:17:50.580
+zou de resterende behoefte verdubbelen, ook al bevat elk afzonderlijk veld een geldige bronwaarde.
+
+00:17:51.080 --> 00:17:54.200
+Gedeeltelijke levering vereist ook een nauwkeurig aanhechtingspunt.
+
+00:17:54.200 --> 00:17:58.980
+Wijs elke ontvangen hoeveelheid toe aan de relevante regel en, waaronder steunt door het inkoopproces,
+
+00:17:59.180 --> 00:18:00.140
+aan het leveringsschema.
+
+00:18:00.420 --> 00:18:04.360
+Laat het nog niet geleverde deel zichtbaar in plaats van de hele regel als voltooid te markeren.
+
+00:18:04.580 --> 00:18:07.180
+Voltooiing kan een goedgekeurde zakelijke beslissing omvatten.
+
+00:18:07.340 --> 00:18:11.060
+Een koper kan een klein resterend saldo afsluiten zonder een volgende levering te verwachten.
+
+00:18:11.060 --> 00:18:16.600
+Maak daarom onderscheid tussen afsluiting en volledige ontvangst in plaats van een ontvangen hoeveelheid te verzinnen om de cijfers te laten kloppen.
+
+00:18:16.720 --> 00:18:19.720
+De verbintenisgeschiedenis moet leesbaar blijven na een datumwijziging.
+
+00:18:19.720 --> 00:18:26.920
+Bewaar de oorspronkelijke toezegging en elke daaropvolgende herziening en geef vervolgens aan welke geaccepteerde toezegging momenteel van toepassing is op de openstaande hoeveelheid,
+
+00:18:27.160 --> 00:18:29.400
+zonder de eerdere gegevens aan te passen aan de huidige verwachting.
+
+00:18:29.520 --> 00:18:32.200
+Een herzienendatum kan alleen betrekking hebben op het resterende deel.
+
+00:18:32.200 --> 00:18:36.540
+Als een deel van de zegels al is aangekomen, koppel dan de nieuwe toezegging aan de nog verschuldigde hoeveelheid,
+
+00:18:36.740 --> 00:18:40.600
+in plaats van het voltooide deel te laten lijken alsof het is aangekomen op basis van een latere toezegging.
+
+00:18:41.000 --> 00:18:43.120
+Autorisatie op locatie maakt dit model werkbaar.
+
+00:18:43.120 --> 00:18:53.320
+Het inkoopproces regelt goedgekeurde orderhoeveelheden en annuleringen, terwijl leveranciersbevestigingen en verzendverklaringen hun eigen autoriteit behouden voor wat de leverancier heeft toegezegd of gemeld te verzenden.
+
+00:18:53.560 --> 00:18:56.980
+Ontvangst en afwijzing hebben hun eigen operationele autorisaties nodig.
+
+00:18:57.240 --> 00:19:02.420
+Vul die meetwaarden in op basis van de processen die bevoegd zijn om ze te registreren, met correcties die via die processen worden toegepast,
+
+00:19:02.560 --> 00:19:06.160
+in plaats van toe te staan dat het meest recente bericht van de leverancier een ontvangstresultaat vervangt.
+
+00:19:06.280 --> 00:19:09.060
+Ik zou dat niet samenvatten in één universele orderstatus.
+
+00:19:09.060 --> 00:19:14.780
+Een orderregel kan gedeeltelijk ontvangen zijn, gedeeltelijk in afwachting van verzending en een onopgelost voorstel van de leverancier bevatten,
+
+00:19:14.920 --> 00:19:18.000
+waarbij elke voorwaarde wordt ondersteund door ander bewijsmateriaal over een ander deel.
+
+00:19:18.120 --> 00:19:21.680
+Het model moet die situatie weergeven zonder een onjuiste conclusie af te dwingen.
+
+00:19:21.820 --> 00:19:26.320
+Het kan de ontvangen hoeveelheden ten opzichte van de order en het nog te verwachte saldo rapporteren,
+
+00:19:26.500 --> 00:19:29.900
+zonder te beweren dat elke ontvangen zegel aan de productiebehoefte kan voldoen.
+
+00:19:30.080 --> 00:19:31.900
+Die grens brengt ons bij voorraadbeheer.
+
+00:19:32.080 --> 00:19:34.980
+Ontvangst vertelt ons wat er in de geregistreerde inkoopstroom is gekomen,
+
+00:19:35.180 --> 00:19:37.040
+maar om te bepalen wat de productie kan gebruiken,
+
+00:19:37.220 --> 00:19:40.200
+is een ander model nodig dat de voorwaarden weergeeft die aan die voorraad zijn verbonden.
+
+00:19:40.640 --> 00:19:42.740
+Voorraadbeheer vereist een gedefinieerd detailniveau.
+
+00:19:43.080 --> 00:19:47.440
+Specificeer voor elk voorraadrecord het onderdeel, de fabriek, de opslaglocatie, het lotnummer,
+
+00:19:47.620 --> 00:19:49.540
+indien van toepassing en de voorraadstatus.
+
+00:19:49.700 --> 00:19:52.640
+Een hoeveelheid beschrijft dus altijd een specifieke voorraadpositie.
+
+00:19:52.840 --> 00:19:54.960
+Dat detailniveau wordt vaak de korrel genoemd.
+
+00:19:54.960 --> 00:19:58.120
+Het vertelt iedereen die het model raadpleegt wat een rij vertegenwoordigt
+
+00:19:58.120 --> 00:20:01.220
+en welke onderscheidingen ze moeten behouden voordat ze hoeveelheden combineren
+
+00:20:01.220 --> 00:20:03.360
+tot een antwoord voor een specifieke materiaalbehoefte.
+
+00:20:03.540 --> 00:20:06.080
+Locatie is belangrijk, zelfs binnen dezelfde fabriek.
+
+00:20:06.180 --> 00:20:10.520
+Zegels in een ontvangstgebied en zegels in een productielocatie kunnen hetzelfde materiaalnummer delen,
+
+00:20:10.640 --> 00:20:14.400
+maar door ze te combineren verdwijnt de informatie over waar de voorraad zich daadwerkelijk bevindt.
+
+00:20:14.520 --> 00:20:17.000
+Lotnummer en status zorgen voor verdere onderscheidingen.
+
+00:20:17.180 --> 00:20:21.260
+Als één lotnummer meerdere locaties inneemt of verschillende statussen heeft voor verschillende hoeveelheden,
+
+00:20:21.260 --> 00:20:25.960
+behoud dan die afzonderlijke posities in plaats van één locatie of status toe te wijzen aan het hele lotnummer.
+
+00:20:26.140 --> 00:20:29.960
+De voorraadhoeveelheid beschrijft de geregistreerde fysieke aanwezigheid van de voorraad.
+
+00:20:30.080 --> 00:20:34.400
+Hou reserveringshoeveelheden en voorraadbeperkingen afzonderlijk identificeerbaar,
+
+00:20:34.700 --> 00:20:40.200
+omdat hun relatie bepaalt hoeveel van die geregistreerde voorraad op dat moment beschikbaar is voor een bepaalde behoefte.
+
+00:20:40.720 --> 00:20:42.260
+Deze categorieën kunnen elkaar overlappen.
+
+00:20:43.020 --> 00:20:46.480
+Een reservering kan verwijzen naar voorraad die al is opgenomen in de voorraadhoeveelheid,
+
+00:20:46.480 --> 00:20:51.240
+terwijl geblokkeerde en inspectiehoeveelheden statusgerelateerde delen van datzelfde totaal kunnen vertegenwoordigen,
+
+00:20:51.400 --> 00:20:52.440
+afhankelijk van het bronmodel.
+
+00:20:52.740 --> 00:20:55.140
+Defineer daarom de berekening voordat u iets aftrekt.
+
+00:20:55.320 --> 00:20:58.240
+Als een brongeblokkeerde voorraad al uitsluit van het beschikbaarheidsveld,
+
+00:20:58.520 --> 00:21:04.020
+zou het opnieuw aftrekken van geblokkeerde voorraad in de voorraad de beschikbaarheid onderschatten zonder dat er een fout in de brongegevens ontstaat.
+
+00:21:04.260 --> 00:21:06.560
+Bruikbare voorraad moet een duidelijk omschreven doel hebben.
+
+00:21:06.760 --> 00:21:11.600
+Het moet de hoeveelheid beschrijven die in aanmerking komt voor de te beoordelen behoefte volgens de toepasselijke voorraadregels,
+
+00:21:11.600 --> 00:21:15.260
+in plaats van een onduidelijk veld te worden dat door verschillende teams anders wordt geïnterpreteerd.
+
+00:21:15.760 --> 00:21:18.220
+Reserveringen vereisen speciale aandacht bij die berekening.
+
+00:21:18.420 --> 00:21:21.280
+Voorraad die is gereserveerd voor de te beoordelen productieorder kan die order ondersteunen,
+
+00:21:21.380 --> 00:21:24.460
+terwijl voorraad die is gereserveerd voor andere behoeften normaal gesproken niet beschikbaar blijft,
+
+00:21:24.580 --> 00:21:26.440
+tenzij een geautoriseerd proces de toewijzing wijzigt.
+
+00:21:26.620 --> 00:21:29.540
+Ik zou de reserveringsreferentie met de bijbehorende hoeveelheid behouden.
+
+00:21:29.540 --> 00:21:34.360
+Hierdoor kan de berekening onderscheid maken tussen voorraad die al aan deze behoefte is toegewezen en voorraad die elders is gereserveerd,
+
+00:21:34.500 --> 00:21:38.340
+in plaats van elke reservering af te trekken en per ongeluk de toewijzing van de order zelf te verwijderen.
+
+00:21:38.460 --> 00:21:40.400
+De huidige positie moet ook een historie hebben.
+
+00:21:40.640 --> 00:21:43.280
+Bewaar voorraad transacties samen met periodieke momentopname,
+
+00:21:43.580 --> 00:21:49.540
+waarbij elke transactie de gewijzigde voorraadpositie identificeert en elke momentopname het tijdstip aangeeft waarop de saldie worden weergegeven.
+
+00:21:49.840 --> 00:21:53.140
+Transacties verklaren bewegingen tussen posities en hoeveelheidswijzigingen.
+
+00:21:53.140 --> 00:21:57.920
+Het verplaatsen van zegels van de ene opslaglocatie naar de andere vermindert één positie en verhoogt een andere,
+
+00:21:57.920 --> 00:22:01.520
+terwijl het totaal van de fabriek ongewijzigd blijft als beide zijden correct worden voltooid.
+
+00:22:01.680 --> 00:22:03.800
+Een momentopname biedt een balanscontrolepunt.
+
+00:22:03.960 --> 00:22:07.540
+Om die balans te verhogen, moet u alleen transacties toepassen die er nog niet in zijn opgenomen,
+
+00:22:07.720 --> 00:22:10.920
+met behulp van de door de bron ondersteunde transactievolgorde of afkaapregels,
+
+00:22:11.120 --> 00:22:13.160
+in plaats van te vertrouwen op geschatte extractietijden.
+
+00:22:13.480 --> 00:22:15.360
+Terugboekingen horen ook in die historie thuis.
+
+00:22:15.620 --> 00:22:19.180
+Behoud de koppeling met de oorspronkelijke transacties waar de bron die beschikbaar stelt.
+
+00:22:19.180 --> 00:22:23.920
+Zo wordt een gecorrigeerde beweging niet meegeteld bij de transactie die het effect ervan teniet heeft gedaan.
+
+00:22:24.120 --> 00:22:26.480
+Vergelijk de resulterende saldie met het bronvoorraadboek,
+
+00:22:26.480 --> 00:22:29.400
+Vergelijk dezelfde graansoort met een compatibele grenswaarde
+
+00:22:29.400 --> 00:22:32.980
+en onderzoek vervolgens de verschillen in plaats van een onverklaarbare correctie in te voeren
+
+00:22:32.980 --> 00:22:34.640
+om het gerapporteerde totaal te laten kloppen.
+
+00:22:34.760 --> 00:22:37.180
+Een fabrieksbrede vergelijking kan lokale fouten maskeren.
+
+00:22:37.360 --> 00:22:38.880
+De voorraad op de ene locatie kan te hoog zijn,
+
+00:22:39.020 --> 00:22:40.960
+terwijl die op een andere locatie met hetzelfde bedrag te laag is.
+
+00:22:41.160 --> 00:22:43.360
+Daarom is voldoende detail nodig om verschillen aan het licht te brengen
+
+00:22:43.360 --> 00:22:45.420
+die van invloed zijn op de berekening van de bruikbare voorraad.
+
+00:22:45.480 --> 00:22:49.660
+Beschikbaar voor levering, available to promise, ATP, voegt een beleidsbeslissing toe aan deze saldie.
+
+00:22:49.660 --> 00:22:53.640
+Deze berekent welke voorraad kan worden toegezegd op basis van de overeengekomen regels,
+
+00:22:53.860 --> 00:22:56.320
+inclusief mogelijk geplande ontvangsten en de huidige voorraad.
+
+00:22:56.600 --> 00:22:59.060
+Documenteer precies welke ontvangsten in aanmerking komen.
+
+00:22:59.220 --> 00:23:02.660
+Een inkoopverplichting, een geplande overdracht en een geplande productieontvangst
+
+00:23:02.660 --> 00:23:03.800
+kunnen verschillend worden behandeld,
+
+00:23:04.000 --> 00:23:07.680
+dus de regel moet hun geschiktheid vermelden in plaats van elke toekomstige hoeveelheid te ontvatten.
+
+00:23:07.840 --> 00:23:11.260
+Geef aan wie de reserveringen en de registratie van geplande ontvangsten beheert.
+
+00:23:11.420 --> 00:23:15.060
+Het analytische model kan de dekking berekenen op basis van de goedgekeurde status,
+
+00:23:15.060 --> 00:23:21.020
+maar mag niet stilletjes toewijzingen vrijgeven of de verwachte voorraad wijzigen omdat een andere toewijzing een handiger antwoord oplevert.
+
+00:23:21.220 --> 00:23:23.920
+Hou die berekening gescheiden van het maken van een verplichting.
+
+00:23:24.100 --> 00:23:27.060
+Twee gebruikers kunnen dezelfde schijnbare reservehoeveelheid lezen,
+
+00:23:27.320 --> 00:23:32.800
+dus een daadwerkelijke toezegging vereist dat het geautoriseerde bronproces de huidige beschikbaarheid controleert en de toezegging vastlegt.
+
+00:23:33.060 --> 00:23:35.060
+Daardoor blijft de verwachte levering buiten de voorraadbalans.
+
+00:23:35.940 --> 00:23:39.380
+We kunnen een binnenkomende hoeveelheid opnemen onder expliciete planningsregels,
+
+00:23:39.620 --> 00:23:44.240
+terwijl deze toch onderscheiden blijft van de voorraad, omdat het materiaal zich ergens in het transportnetwerk bevindt.
+
+00:23:44.240 --> 00:23:46.480
+Een trackingnummer beschrijft niet de hele reis.
+
+00:23:46.660 --> 00:23:49.700
+Om te begrijpen waar de binnenkomende zegels zich daadwerkelijk bevinden,
+
+00:23:49.960 --> 00:23:54.860
+moeten we onderscheid maken tussen de goederen die samen reizen en de pakketten, individuele bewegingen en tussenstops.
+
+00:23:55.020 --> 00:23:57.940
+De zending vertegenwoordigt de goederen die voor transport zijn gegroepeerd.
+
+00:23:58.160 --> 00:24:03.940
+Daaronder identificeert een handling unit een fysiek pakket, pallet of container die mensen afzonderlijk kunnen verplaatsen en volgen,
+
+00:24:04.140 --> 00:24:05.760
+ook al blijft deze gekoppeld aan die zending.
+
+00:24:05.940 --> 00:24:08.160
+Een zending zegels kan meerdere pallets beslaan.
+
+00:24:08.160 --> 00:24:10.820
+Als de transporteur die pallets tijdens de handling scheidt,
+
+00:24:10.960 --> 00:24:15.940
+mag een mijlpaal voor één pallet niet automatisch vaststellen dat elke pallet hetzelfde punt op de route heeft bereikt.
+
+00:24:16.120 --> 00:24:19.300
+Een transporttraject vertegenwoordigt één beweging tussen locaties.
+
+00:24:19.520 --> 00:24:24.620
+De reis kan het ophalen bij de leverancier, het transport tussen depots en de uiteindelijke levering aan de fabriek omvatten,
+
+00:24:24.840 --> 00:24:28.360
+waarbij verschillende voertuigen of transporteurs verantwoordelijk zijn voor verschillende trajecten.
+
+00:24:28.500 --> 00:24:30.820
+Een stop beschrijft een gepland of daadwerkelijk bezoek.
+
+00:24:31.000 --> 00:24:34.380
+Het identificeert waar de transportoperatie stopt en wat daar moet gebeuren,
+
+00:24:34.380 --> 00:24:38.660
+waardoor een route met meerdere leveringen onze fabriek kan onderscheiden van de andere bestemmingen.
+
+00:24:38.840 --> 00:24:41.660
+Deze objecten zijn met elkaar verbonden, maar niet uitwisselbaar.
+
+00:24:41.820 --> 00:24:44.260
+Een voertuig dat stopt, vertelt ons iets over dat bezoek,
+
+00:24:44.420 --> 00:24:49.740
+terwijl een scan van een handling unit kan vaststellen welke specifieke pallet de operatie op die locatie heeft geregistreerd.
+
+00:24:49.900 --> 00:24:52.700
+Koppel mijlpalen aan het object dat ze daadwerkelijk beschrijven.
+
+00:24:52.960 --> 00:24:55.780
+Wanneer een vervoerder alleen een gebeurtenis op zendingniveau rapporteert,
+
+00:24:56.020 --> 00:24:59.080
+behoud dan die rijkwijte in plaats van bewijs op palletniveau te fabriceren
+
+00:24:59.080 --> 00:25:01.720
+dat de vervoerder nooit heeft geleverd of beweerde te hebben waargenomen.
+
+00:25:01.720 --> 00:25:05.020
+Defineer vervolgens wat elke mijlpaal operationeel betekent.
+
+00:25:05.180 --> 00:25:07.820
+Ophalen moet de overeengekomen ophouwgebeurtenis beschrijven,
+
+00:25:08.000 --> 00:25:10.480
+terwijl vertrek aangeeft dat een bepaalde locatie is verlaten,
+
+00:25:10.640 --> 00:25:14.860
+zodat het voltooien van het ophalen niet automatisch vaststelt dat het voertuig aan zijn verdere reis is begonnen.
+
+00:25:15.060 --> 00:25:17.720
+Aankomst heeft ook een benoemde bestemming en rijkwijte nodig.
+
+00:25:17.940 --> 00:25:21.960
+Een aankomst bij het overslagdepot voltooit een andere beweging dan aankomst bij de fabriek,
+
+00:25:22.080 --> 00:25:25.560
+zelfs als beide gebeurtenissen hetzelfde korte label in de transportgegevens hebben.
+
+00:25:25.780 --> 00:25:27.740
+Lossen beschrijft een andere stap in het bezoek.
+
+00:25:27.740 --> 00:25:30.440
+Een voertuig kan aankomen en wachten voordat het losse begint,
+
+00:25:30.660 --> 00:25:33.420
+dus het model moet onderscheid maken tussen het bereiken van de bestemming
+
+00:25:33.420 --> 00:25:35.380
+en het verwijderen van de goederen uit dat voertuig.
+
+00:25:35.500 --> 00:25:38.680
+Bewijs van levering registreert de leveringsbevestiging van de vervoerder.
+
+00:25:38.880 --> 00:25:43.020
+Afhankelijk van de serviceovereenkomst kan een bevestiging een handtekening of ander bewijsmateriaal bevatten,
+
+00:25:43.120 --> 00:25:46.440
+maar de betekenis ervan hangt nog steeds af van de overdracht die de bevestiging daadwerkelijk dekt.
+
+00:25:46.580 --> 00:25:49.760
+Koppel deze mijlpalen aan het gedocumenteerde proces van de vervoerder.
+
+00:25:49.960 --> 00:25:52.640
+Als een status betekent dat de chauffeur de bezorgtaak heeft voltooid,
+
+00:25:52.640 --> 00:25:57.800
+behoud dan die betekenis in plaats van het te interpreteren als een bevestiging dat elk pakket uw ontvangstcontroles heeft doorstaan.
+
+00:25:57.920 --> 00:26:01.560
+De verwachte aankomsttijd moet dezelfde precisie hebben als de waargenomen aankomsttijd.
+
+00:26:01.740 --> 00:26:04.340
+Een geschatte aankomsttijd, vaak een eta genoemd,
+
+00:26:04.540 --> 00:26:08.880
+moet de voorspelde locatie en de bron die verantwoordelijk is voor die specifieke schatting vermelden.
+
+00:26:09.380 --> 00:26:11.420
+Noteer ook wanneer de schatting is berekend.
+
+00:26:11.620 --> 00:26:15.420
+Een voorspelling van de vervoerder die is gemaakt voordat het voertuig een drukdepot bereikte,
+
+00:26:15.640 --> 00:26:18.460
+kan zichtbaar blijven nadat de omstandigheden zijn veranderd,
+
+00:26:18.600 --> 00:26:20.200
+dus de voorspelling moet die context hebben.
+
+00:26:20.800 --> 00:26:22.580
+Onzekerheid hoort bij de voorspelde tijd.
+
+00:26:22.840 --> 00:26:24.920
+Als de vervoerder een aankomsttijdvenster opgeeft,
+
+00:26:25.100 --> 00:26:27.560
+behoud dan dat venster in plaats van het te verkleinen tot één minuut,
+
+00:26:27.680 --> 00:26:29.260
+wat preciezer klinkt dan de bron bedoelde.
+
+00:26:29.480 --> 00:26:31.760
+Sommige diensten publiceren alleen een puntschatting.
+
+00:26:31.980 --> 00:26:34.600
+Vermeld in dat geval dat er geen onzekerheidsmarge is opgegeven,
+
+00:26:34.820 --> 00:26:39.020
+in plaats van de afwezigheid van een march te presenteren als bewijs dat de voorspelde aankomsttijd betrouwbaar is.
+
+00:26:39.280 --> 00:26:41.920
+Verschillende schattingen kunnen betrekking hebben op verschillende locaties.
+
+00:26:42.100 --> 00:26:45.500
+Een voorspelling voor de fabriekspoort en een voorspelling voor de losplaats kunnen beide redelijk zijn,
+
+00:26:45.500 --> 00:26:47.160
+terwijl ze verschillende momenten beschrijven.
+
+00:26:47.320 --> 00:26:50.120
+Het combineren ervan onder één aankomstveld zorgt voor verwarring.
+
+00:26:50.340 --> 00:26:53.640
+Voor onze zegels betekent aankomst bij de poort nog steeds dat er werk onafgemaakt is.
+
+00:26:53.800 --> 00:26:57.000
+De vrachtwagen heeft mogelijk toegang en een daktoewijzing nodig voordat er gelost kan worden.
+
+00:26:57.200 --> 00:27:01.540
+De leveringsregistratie moet deze stappen vastleggen in plaats van de beschikbaarheid van het materiaal te verklaren.
+
+00:27:02.100 --> 00:27:04.280
+Goederenontvangst is een apart geregistreerd resultaat.
+
+00:27:04.480 --> 00:27:06.260
+Losse biedt fysieke toegang tot de zending,
+
+00:27:06.540 --> 00:27:10.680
+terwijl het ontvangstproces vaststelt welke hoeveelheid de fabriek als ontvanger registreert,
+
+00:27:10.680 --> 00:27:14.280
+inclusief eventuele afwijkingen die tijdens dit werk zijn geconstateerd.
+
+00:27:15.040 --> 00:27:17.520
+Kwaliteitsvrijgaven kan naar deze ontvangstactiviteit volgen.
+
+00:27:17.720 --> 00:27:19.260
+Als de zegels inspectie vereisen,
+
+00:27:19.500 --> 00:27:21.680
+heft hun aankomst en ontvangst die voorwaarden niet op,
+
+00:27:21.780 --> 00:27:25.880
+zelfs niet wanneer de transporteur de levering heeft voltooid en de transportopdracht heeft afgesloten.
+
+00:27:26.080 --> 00:27:30.140
+De beschikbaarheid van materiaal vereist daarom een eigen vastgestelde mijlpaal of beoordeling.
+
+00:27:30.340 --> 00:27:34.160
+Het transportmodel moet het aankomstbewijs leveren dat relevant is voor die beoordeling,
+
+00:27:34.160 --> 00:27:38.600
+zonder een voltooide reis opnieuw te labelen als bevestiging dat de productie de zegels kan verwerken.
+
+00:27:38.600 --> 00:27:40.940
+Elke stap vertegenwoordigt nu een ander moment.
+
+00:27:41.160 --> 00:27:44.920
+Het nauwkeurig volgen van de reis betekent dat deze tijdstempels onderscheiden moeten blijven,
+
+00:27:45.100 --> 00:27:48.180
+omdat het tijdstip waarop iets gebeurde en het tijdstip waarop het rapport ons bereikte,
+
+00:27:48.360 --> 00:27:50.860
+zeer verschillende fasen van dezelfde levering kunnen beschrijven.
+
+00:27:51.020 --> 00:27:54.060
+De volgorde waarin rapporten binnenkomen, kan de planner misleiden.
+
+00:27:54.360 --> 00:27:58.180
+Stel dat de vervoerder een vertrek uit het depot meldt en vervolgens een aankomstrapport verstuurt
+
+00:27:58.180 --> 00:28:00.840
+dat een eerder bezoek beschrijft na een vertraging in de rapportage.
+
+00:28:01.100 --> 00:28:05.600
+Beide rapporten kunnen correct zijn als de verwerking het laatst ontvangen bericht als de huidige positie beschouwt.
+
+00:28:05.600 --> 00:28:11.220
+De zending lijkt echter achteruit het depot in te bewegen, ook al blijft het vertrek de laatst gerapporteerde fysieke beweging.
+
+00:28:11.440 --> 00:28:15.260
+Maak onderscheid tussen de tijdstempels voordat u besluit welk bewijs de huidige beoordeling beïnvloedt.
+
+00:28:15.360 --> 00:28:18.560
+De tijd van de fysieke gebeurtenis beschrijft wanneer de gerapporteerde beweging plaatsvond.
+
+00:28:18.700 --> 00:28:22.180
+De tijd van de bron-update beschrijft wanneer de vervoerder de informatie registreerde of wijzigde,
+
+00:28:22.340 --> 00:28:25.260
+en de tijd van ontvangst op het platform beschrijft wanneer uw platform het rapport ontving.
+
+00:28:25.420 --> 00:28:27.600
+Elke tijdstempel beantwoordt een praktische vraag.
+
+00:28:27.600 --> 00:28:32.540
+Het vergelijken van de tijd van de fysieke gebeurtenis met de tijd van de bron-update helpt bij het blootleggen van rapportagevertragingen,
+
+00:28:32.620 --> 00:28:37.680
+terwijl het vergelijken van de tijd van de bron-update met de ontvangsttijd helpt bij het lokaliseren van een latere vertraging in het doorgeven van de informatie.
+
+00:28:37.860 --> 00:28:40.800
+De ontvangstvolgorde alleen mag de zakelijke volgorde niet bepalen.
+
+00:28:41.040 --> 00:28:45.960
+Gebruik de gedocumenteerde volgorde en revisieregels van de bronnen samen met de relevante tijdstempels
+
+00:28:45.960 --> 00:28:50.220
+om te bepalen of een rapport de huidige positie verbetert of details toevoegt aan de geschiedenis.
+
+00:28:50.220 --> 00:28:57.020
+Een laadrapport kan het antwoord nog steeds veranderen als een eerder aankomstrapport een ander depot identificeert dan het eerder geregistreerde depot.
+
+00:28:57.240 --> 00:29:02.820
+Die correctie kan van invloed zijn op hoe u de daaropvolgende reis interpreteert, ook al vervangt deze de vertrek mijlpaal niet.
+
+00:29:03.060 --> 00:29:06.440
+Correcties moeten een expliciete relatie hebben met de gegevens die ze herzien.
+
+00:29:06.700 --> 00:29:09.860
+Stel dat de vervoerder de vertrektheid corrigeert na het ontdekken van een scanfout,
+
+00:29:10.060 --> 00:29:14.060
+terwijl de correctie zelf later bij de fabriek aankomt dan verschillende andere rapporten over die zending.
+
+00:29:14.060 --> 00:29:18.300
+Pas de correctie toe op de aangegeven datum, bewaar het moment waarop de gecorrigeerde beweging plaatsvond
+
+00:29:18.300 --> 00:29:20.580
+en het moment waarop de vervoerder de correctie heeft uitgegeven,
+
+00:29:20.700 --> 00:29:24.260
+in plaats van de publicatietijd van de correctie te behandelen als een ander fysiek vertrek uit het depot.
+
+00:29:24.480 --> 00:29:26.900
+Tijdzones introduceren een aparte bron van fouten.
+
+00:29:27.040 --> 00:29:30.960
+Een tijdstempel van de leverancier, een tijdstempel van de vervoerder en een tijdstempel van de fabriek
+
+00:29:30.960 --> 00:29:32.500
+kunnen verschillende lokale klokken gebruiken,
+
+00:29:32.720 --> 00:29:36.960
+waardoor het rechtstreeks vergelijken van hun weergegeven waarde geldige gebeurtenissen in de verkeerde volgorde kan plaatsen.
+
+00:29:36.960 --> 00:29:40.620
+Hou een gemeenschappelijke referentie aan voor het vergelijken van instanties in verschillende systemen.
+
+00:29:40.800 --> 00:29:43.400
+Coordinated Universal Time UTC biedt die referentie,
+
+00:29:43.400 --> 00:29:48.860
+terwijl de aangeleverde lokale waarde en offset behouden blijven, wat helpt bij het onderzoeken hoe de tijdstempel in het model terecht is gekomen.
+
+00:29:49.080 --> 00:29:51.180
+Lokale werktijd blijft belangrijk voor de planner.
+
+00:29:51.440 --> 00:29:54.420
+Het converteren van alles naar UTC ondersteunt vergelijkingen,
+
+00:29:54.620 --> 00:29:58.000
+maar ontvangsturen en ploegendiensten behoren tot de lokale kalender van de fabriek,
+
+00:29:58.120 --> 00:30:00.360
+inclusief de regels die op die specifieke datum gelden.
+
+00:30:00.360 --> 00:30:04.480
+De overgang naar zomer- en wintertijd maakt het lastiger om ontbrekende context te herstellen.
+
+00:30:04.680 --> 00:30:08.060
+Wanneer de klok wordt teruggezet, kan dezelfde lokale tijd twee keer voorkomen,
+
+00:30:08.300 --> 00:30:13.220
+waardoor een tijdstempel zonder offset of andere verduidelijk en de referentie mogelijk geen specifiek moment identificeert.
+
+00:30:13.400 --> 00:30:16.080
+Ga niet uit van gissingen over welke gebeurtenis de bron bedoelde.
+
+00:30:16.280 --> 00:30:20.800
+Markeer de tijd indien nodig als onopgelost en vraag om verduidelijking in het kader van de overeenkomst met de bron,
+
+00:30:21.000 --> 00:30:25.120
+vooral als het kiezen van de verkeerde gebeurtenis zou veranderen waar het materiaal voor de deadline lijkt aan te komen.
+
+00:30:25.600 --> 00:30:28.960
+Kalenderregels veranderen een aankomstschatting vervolgens in een operationele beperking.
+
+00:30:28.960 --> 00:30:31.840
+Een vrachtwagen die na sluitingstijd van de ontvangstlocatie wordt verwacht,
+
+00:30:31.980 --> 00:30:33.740
+moet mogelijk wachten tot het volgende ontvangstvenster,
+
+00:30:33.900 --> 00:30:36.500
+zelfs als de transporteur de reis nog steeds als volgens schema beschrijft.
+
+00:30:36.620 --> 00:30:40.060
+Een label met een weekdag garandeert niet dat de ontvangstlocatie operationeel zal zijn.
+
+00:30:40.060 --> 00:30:44.420
+Pas de daadwerkelijke kalender van de ontvangstlocatie toe, inclusief feestdagen en geplande sluitingen,
+
+00:30:44.560 --> 00:30:49.120
+in plaats van aan te nemen dat de productierooster planning ook aangeeft wanneer inkomende leveringen kunnen worden verwerkt.
+
+00:30:49.940 --> 00:30:52.420
+Actualiteitsregels moeten aansluiten bij de te overwegen beslissing.
+
+00:30:52.420 --> 00:30:56.040
+Voor een urgente ophaalbeslissing heeft de planner mogelijk een recente transportobservatie nodig,
+
+00:30:56.200 --> 00:31:00.920
+terwijl een evaluatie op de langere termijn ouder bewijsmateriaal kan tolereren als dit de betreffende beoordeling nog steeds ondersteunt.
+
+00:31:01.120 --> 00:31:04.260
+Scheidt de ouderdom van het bewijsmateriaal van de status van de ophaalactie?
+
+00:31:04.400 --> 00:31:07.940
+Een succesvol verzoek dat dezelfde mijlpouw retourneert, bewijst dat het verzoek is gelukt,
+
+00:31:08.100 --> 00:31:12.420
+maar het bewijst niet dat iemand de zending recent heeft gecontroleerd of de fysieke locatie ervan heeft bevestigd.
+
+00:31:12.580 --> 00:31:14.720
+Stil te laat de huidige situatie onzeker.
+
+00:31:14.720 --> 00:31:19.240
+Als een verwachte update uitblijft, behoud dan de laatst gerapporteerde positie met de bijbehorende leeftijd
+
+00:31:19.240 --> 00:31:23.660
+in plaats van de tijdstempel te verhogen of te suggereren dat de vervoerder heeft bevestigd dat er niets is veranderd.
+
+00:31:23.780 --> 00:31:26.320
+Die onzekerheid zou de inhoud van het antwoord moeten beïnvloeden.
+
+00:31:26.500 --> 00:31:29.940
+De planner kan nog steeds de laatst bekende gegevens gebruiken volgens de overeengekomen regels,
+
+00:31:29.940 --> 00:31:33.740
+maar moet weten wanneer deze gegevens geen betrouwbare keuze meer ondersteunen zonder verdere bevestiging.
+
+00:31:33.900 --> 00:31:37.060
+Mensen die dezelfde vraag stellen, moeten op dezelfde manier met tijd omgaan.
+
+00:31:37.220 --> 00:31:41.460
+Met gedefinieerde gebeurtenisvolgorde, kalenderregels en bewijsleeftijd kunnen we die interpretaties
+
+00:31:41.460 --> 00:31:45.420
+in een gedeelde bedrijfslaag plaatsen in plaats van elk rapport een ander antwoord te laten genereren.
+
+00:31:45.560 --> 00:31:48.460
+Een gedeelde bedrijfslaag biedt die interpretaties een vaste plek.
+
+00:31:48.600 --> 00:31:52.940
+In Power BI kan een semantisch model relaties en herbruikbare metingen definiëren over voorbereide gegevens,
+
+00:31:53.140 --> 00:31:57.360
+zodat rapporten gebruikmaken van overeengekomen berekeningen in plaats van deze afzonderlijk opnieuw op te bouwen.
+
+00:31:57.360 --> 00:32:00.500
+Ik zou dat model beschouwen als een onderhouden zakelijke overeenkomst.
+
+00:32:00.620 --> 00:32:04.480
+Het technische team implementeert de maatregelen, maar de afdelingen inkoop en operations moeten goedkeuren
+
+00:32:04.480 --> 00:32:09.020
+wat die maatregelen precies inhouden, inclusief welke gegevens meetellen en welke voorwaarden een betrouwbaar antwoord in de weg staan.
+
+00:32:09.240 --> 00:32:11.360
+Begin met een veelgebruikt woord, achterstallig.
+
+00:32:11.800 --> 00:32:16.300
+Voor een inkoopmaatregel zou je achterstallige hoeveelheid kunnen definiëren als een openstaande verplichting
+
+00:32:16.300 --> 00:32:21.700
+waarvan de uiterste ontvangstdatum is verstreken, met uitzondering van sal die die formeel zijn afgesloten volgens de inkoopregels.
+
+00:32:21.940 --> 00:32:23.780
+Geef die maatregel een specifieke naam.
+
+00:32:23.780 --> 00:32:28.420
+Achterstallig ten opzichte van geaccepteerde toezegging geeft de koper aan op welke belofte de berekening is gebaseerd
+
+00:32:28.420 --> 00:32:32.360
+terwijl een label als late bestellingen, de referentiedatum en de hoeveelheidsbasis onduidelijk laat.
+
+00:32:32.520 --> 00:32:35.240
+Prestatie op de gevraagde datum beantwoordt een andere vraag.
+
+00:32:35.420 --> 00:32:40.500
+Een leverancier kan een geaccepteerde, herziene toezegging nakomen, maar de oorspronkelijk door de fabriek gevraagde datum missen.
+
+00:32:40.680 --> 00:32:45.780
+Publiceer deze daarom als aparte maatregelen in plaats van één achterstallig cijfer te gebruiken voor beide beoordelingen.
+
+00:32:45.940 --> 00:32:48.360
+Onderweg vereist ook een overeengekomen grens.
+
+00:32:48.360 --> 00:32:55.040
+Je definitie zou bijvoorbeeld hoeveelheden kunnen ontvatten die worden ondersteund door bewijs van ontvangst, maar die het overeengekomen leveringspunt nog niet hebben bereikt,
+
+00:32:55.240 --> 00:32:59.860
+terwijl de door de leverancier aangegeven verzending buiten die engere maatregel blijft totdat de ontvangst is bevestigd.
+
+00:32:59.960 --> 00:33:02.500
+Kies een definitie die aansluit bij de bedrijfsvraag.
+
+00:33:02.700 --> 00:33:11.620
+Welke grens u ook kiest, registreer de in- en uitredingsvoorwaarden en test vervolgens of het aggregeren van het resultaat die betekenis behoudt voor alle verzendhoeveelheden die in het model zijn opgenomen.
+
+00:33:11.620 --> 00:33:15.120
+Bruikbare voorraad heeft een even precieze naam nodig.
+
+00:33:15.380 --> 00:33:22.540
+In plaats van één onbeperkte totale blootstellingsberekening te publiceren waarvan de beschrijving de relevante geschiktheidsregels en beoordelingscontext vermeld,
+
+00:33:22.780 --> 00:33:28.240
+zodat gebruikers weten welke vraag met die hoeveelheid beantwoord kan worden, is het beter om een vergelijking te maken met een vereiste.
+
+00:33:28.500 --> 00:33:33.080
+Definiëer het verwachte tekort als de niet gedekte hoeveelheid op een bepaald tijdstip onder een benoemd leveringsscenario,
+
+00:33:33.400 --> 00:33:37.240
+waarbij de behandeling van onzekere ontvangsten naast de berekening zelf wordt gedocumenteerd.
+
+00:33:37.400 --> 00:33:39.440
+Hou het scenario zichtbaar in het resultaat.
+
+00:33:39.440 --> 00:33:45.200
+Een tekort berekend op basis van geaccepteerde verplichtingen kan verschillen van een tekort berekend op basis van de huidige aankomstverwachtingen
+
+00:33:45.200 --> 00:33:48.680
+en beide kunnen de discussie voeden als men de aannames achter elk antwoord kan onderscheiden.
+
+00:33:48.880 --> 00:33:50.760
+Datums hebben aparte rollen binnen dit model.
+
+00:33:50.980 --> 00:33:53.620
+De gevraagde ontvangstdatum beschrijft de behoefte van de koper.
+
+00:33:53.820 --> 00:33:57.200
+De bevestigde ontvangstdatum vertegenwoordigt de geselecteerde leveranciersverplichting.
+
+00:33:57.360 --> 00:34:02.220
+De verwachte ontvangstdatum bevat de huidige prognose en de daadwerkelijke ontvangst registreert het ontvangstresultaat.
+
+00:34:02.400 --> 00:34:05.020
+Gebruik deze rollen bewust bij het filteren van een meetwaarde.
+
+00:34:05.020 --> 00:34:10.560
+Als iemand vraagt naar de ontvangsten die volgende week worden verwacht, moet de berekening gebruik maken van de verwachte ontvangstdata
+
+00:34:10.560 --> 00:34:15.000
+in plaats van stilletjes orderregels te selecteren waarvan de gevraagde data toevallig binnen die week vallen.
+
+00:34:15.160 --> 00:34:17.760
+Een kalender kan meerdere datumrelaties ondersteunen.
+
+00:34:17.940 --> 00:34:24.020
+In Power BI kan de modelontwerper aparte, rolspecifieke datumtabellen gebruiken of expliciet geselecteerde relaties,
+
+00:34:24.300 --> 00:34:27.460
+mits elke meting consistent de datumrol toepast die de naam belooft.
+
+00:34:27.740 --> 00:34:29.920
+Testvragen in alledaagse zakelijke taal.
+
+00:34:29.920 --> 00:34:35.880
+Vraag wat er deze maand is ontvangen, welke datum de vervaldatum voor deze maand bepaalt en of het wijzigen van de rapportageperiode
+
+00:34:35.880 --> 00:34:39.660
+alleen het beoogde deel van elke berekening wijzigt en niet ongerelateerde hoeveelheden.
+
+00:34:40.100 --> 00:34:42.760
+Gecontroleerde definities vereisen ook controlewijzigingen.
+
+00:34:43.000 --> 00:34:45.560
+Wanneer de inkoopafdeling de regel voor te late leveringen aanpast,
+
+00:34:45.740 --> 00:34:49.820
+registreer dan de wijziging en het effectieve gebruik ervan en controleer vervolgens de afhankelijke metingen,
+
+00:34:50.000 --> 00:34:53.680
+zodat een verbetering van één berekening niet stilletjes de interpretatie van een ander team verandert.
+
+00:34:54.480 --> 00:34:56.940
+Traceerbaarheid maakt deze definities vatbaar voor kritiek.
+
+00:34:56.940 --> 00:35:00.460
+Vanuit een verwachte tekortmeting moet een gebruiker de bijbehorende records kunnen bereiken,
+
+00:35:00.660 --> 00:35:06.240
+de geselecteerde hoeveelheden en datums kunnen inspecteren en kunnen vaststellen welke uitsluitingen het gerapporteerde resultaat hebben beïnvloed.
+
+00:35:06.440 --> 00:35:07.800
+Dat pad moet worden ontworpen.
+
+00:35:08.020 --> 00:35:09.560
+Het verschijnt niet automatisch.
+
+00:35:09.800 --> 00:35:14.560
+Bewaar bronverwijzingen via de voorbereide tabellen en bied een ondersteunde gedetailleerde query of drill-through-route aan,
+
+00:35:14.760 --> 00:35:18.840
+zodat het antwoord van het semantische model kan worden gecontroleerd aan de hand van identificeerbaar bedrijfsbewijs.
+
+00:35:19.240 --> 00:35:21.440
+Actualiteit is ook belangrijk in dat onderzoeksproces.
+
+00:35:21.440 --> 00:35:25.620
+Toon de beoordelingstijd en de leeftijd van het relevante bewijsmateriaal met hun bronverwijzingen,
+
+00:35:25.760 --> 00:35:30.700
+omdat een recent bijgewerkt semantisch model nog steeds een oude leveranciersverplichting of transportprognose kan bevatten.
+
+00:35:30.860 --> 00:35:33.060
+Ik zou dat proces testen met een betwist antwoord.
+
+00:35:33.240 --> 00:35:38.360
+Als een koper een te late levering betwist, moet iemand de gekozen deadline, de resterende verplichting,
+
+00:35:38.560 --> 00:35:43.440
+de brongegevens en de berekeningsversie kunnen uitleggen zonder het rapport handmatig te hoeven reconstrueren.
+
+00:35:43.920 --> 00:35:47.260
+Overeenstemming geeft ons nu een consistent antwoord op een gedefinieerde vraag.
+
+00:35:47.260 --> 00:35:51.260
+De volgende vraag betreft de productie. Wanneer dat antwoord een verwacht tekort aangeeft,
+
+00:35:51.440 --> 00:35:56.220
+welke werkzaamheden zijn dan daadwerkelijk afhankelijk van de ontbrekende hoeveelheid en wanneer wordt die afhankelijkheid een probleem?
+
+00:35:56.340 --> 00:35:59.300
+Een artikelnummer geeft ons een startpunt, geen impactanalyse.
+
+00:35:59.520 --> 00:36:03.920
+We moeten de vertraagde hoeveelheid koppelen aan specifieke materiaalbehoeften en vervolgens vaststellen
+
+00:36:03.920 --> 00:36:08.480
+welke productieorders nog steeds een tekort hebben aan de benodigde materialen wanneer die behoeften zich voordoen.
+
+00:36:08.740 --> 00:36:13.220
+De stuklijst beschrijft de componentverrijste van het product, vaak afgekort tot bom.
+
+00:36:13.220 --> 00:36:20.800
+Het specificeert welke componenten een product nodig heeft, maar de productieorders beschrijven de daadwerkelijk gecreëerde verrijste voor die specifieke taak.
+
+00:36:20.960 --> 00:36:23.740
+Gebruik de orderspecifieke verrijste waar deze beschikbaar zijn.
+
+00:36:23.900 --> 00:36:28.520
+Technische wijzigingen, orderhoeveelheden en toegestane variaties kunnen betekenen dat de huidige algemene productstructuur
+
+00:36:28.520 --> 00:36:33.080
+verschilt van de materiaalverrijste die gekoppeld zijn aan een order die eerder is vrijgegeven onder een andere goedgekeurdere visie.
+
+00:36:33.220 --> 00:36:35.060
+De timing hoort bij de verrijste zelf.
+
+00:36:35.060 --> 00:36:43.580
+Als afdichtingen tijdens een latere assemblagebewerking binnenkomen, koppel dan het benodigde moment aan die bewerking in plaats van aan te nemen dat elk onderdeel beschikbaar moet zijn wanneer de productieorder start.
+
+00:36:43.780 --> 00:36:46.920
+Voor een pompfabriek moet een tijdgebonden dekkingsberekening worden opgesteld.
+
+00:36:47.120 --> 00:36:50.120
+Dat betekent dat er in aanmerking komende vraag en aanbod in de tijd worden gevolgd,
+
+00:36:50.240 --> 00:36:55.160
+waarbij elke verwachte ontvangst en materiaalvereisten op het relevante moment wordt toegepast in plaats van de totale van de hele dag te vergelijken.
+
+00:36:55.360 --> 00:36:58.440
+Stel je voor dat er halverwege de ploegendienst voldoende afdichtingen binnenkomen.
+
+00:36:58.440 --> 00:37:07.100
+Het totale aanbod van de dag kan de vraag van de dag overtreffen, maar een vroege assemblagebewerking kan nog steeds een tekort aan materiaal hebben omdat de binnenkomende hoeveelheid arriveert nadat die bewerking het nodig heeft.
+
+00:37:07.320 --> 00:37:10.000
+Begin met de bruikbare voorraad op het moment van de beoordeling.
+
+00:37:10.240 --> 00:37:16.500
+Pas het geplande verbruik toe dat na dat moment overblijft en introduceer vervolgens de verwachte ontvangsten op hun geschatte bruikbare momenten,
+
+00:37:16.640 --> 00:37:19.480
+waarbij wordt bijgehouden welke voorraad elke vereiste ondersteunt.
+
+00:37:19.860 --> 00:37:22.700
+Tel elke hoeveelheid eenmaal binnen het geselecteerde scenario.
+
+00:37:22.700 --> 00:37:28.780
+Als een ontvangst al bijdraagt aan het beginsaldo van de voorraad, mag deze niet opnieuw verschijnen als inkomende levering
+
+00:37:28.780 --> 00:37:32.800
+en reeds geboekt verbruik mag niet als ongewijzigde toekomstige behoefte blijven bestaan.
+
+00:37:33.440 --> 00:37:36.780
+Gedeelde vraag maakt het toewijzingsbeleid onderdeel van de berekening.
+
+00:37:37.040 --> 00:37:39.420
+Wanneer meerdere orders dezelfde afdichtingen vereisen,
+
+00:37:39.700 --> 00:37:46.760
+pas dan bestaande reserveringen en de overeengekomen vraag prioriteit toe in plaats van de ordervolgorde in de database te laten bepalen welke productieorder gedekt lijkt.
+
+00:37:46.920 --> 00:37:50.260
+Hou de niet gedekte behoefte gekoppeld aan de bijbehorende order en bewerking.
+
+00:37:50.260 --> 00:37:53.380
+Een geprojecteerd saldo onder nul duidt op een timingprobleem,
+
+00:37:53.540 --> 00:37:58.120
+terwijl die koppeling de planner vertelt welke werkzaamheden niet gedekt zijn onder het geteste toewijzingsbeleid.
+
+00:37:58.260 --> 00:38:01.380
+De geschiktheid kan variëren tussen vereisten voor hetzelfde onderdeel.
+
+00:38:01.580 --> 00:38:05.680
+De ene pompconfiguratie staat mogelijk een alternatieve afdichting toe, terwijl een andere dit verbiedt,
+
+00:38:05.700 --> 00:38:10.760
+dus het afhankelijkheidsmodel heeft goedkeuringsrelaties nodig die vervangingen koppelen aan hun toegestaande toepassingen en geldigheidsperiode.
+
+00:38:10.960 --> 00:38:13.440
+Vervanging vereist ook de juiste hoeveelheidsrelatie.
+
+00:38:13.660 --> 00:38:17.100
+Als een goedgekeurde vervanging een andere hoeveelheid per assemblage vereist,
+
+00:38:17.100 --> 00:38:22.720
+moet de dekkingsberekening die vereisten gebruiken in plaats van de oorspronkelijke en vervangende hoeveelheden één op één te verwisselen.
+
+00:38:23.020 --> 00:38:25.380
+Lotregels kunnen de schijnbare dekking verder beperken.
+
+00:38:25.580 --> 00:38:28.660
+Een bestelling kan alle afdichtingen uit één goedgekeurde partij vereisen,
+
+00:38:28.920 --> 00:38:33.280
+wat betekent dat meerdere kleinere, in aanmerking komende partijen niet per se aan die eis kunnen voldoen,
+
+00:38:33.380 --> 00:38:35.280
+ondanks dat ze samen voldoende afdichtingen leveren.
+
+00:38:35.920 --> 00:38:38.720
+Kwaliteitsbeperkingen vereisen dezelfde behandeling op het niveau van de vereisten.
+
+00:38:38.880 --> 00:38:42.560
+Een partij die voor één toepassing is vrijgegeven, kan voor een andere toepassing beperkt blijven,
+
+00:38:42.560 --> 00:38:47.980
+dus de geschiktheid moet de toepasselijke goedkeuring volgen in plaats van een fabriekbrede aanname dat elke partij voor elk gebruik wordt vrijgegeven.
+
+00:38:48.180 --> 00:38:51.260
+Deze relaties kunnen worden vastgelegd in gewone relationele tabellen.
+
+00:38:51.500 --> 00:38:57.120
+Voorbereide tabellen in Fabric kunnen vereisten, in aanmerking komende leveringen en goedkeuringsgegevens met elkaar verbinden
+
+00:38:57.120 --> 00:38:59.220
+zonder dat een andere modelleertechnologie nodig is,
+
+00:38:59.360 --> 00:39:02.560
+mits die verbindingen begrijpelijk blijven en adequaat presteren voor de werklast.
+
+00:39:02.560 --> 00:39:07.520
+Een kennisgrafiek is het overwegen waard wanneer traversering de vragen domineert.
+
+00:39:07.520 --> 00:39:13.420
+Het representeert objecten en hun relaties expliciet, wat kan helpen bij het verkennen van meerdere verbonden afhankelijkheden
+
+00:39:13.420 --> 00:39:17.520
+wanneer het herhaaldelijk koppelen van vaste tabellen moeilijk te onderhouden of uit te breiden is.
+
+00:39:17.780 --> 00:39:20.180
+Neem een vraag die verder rijk dan het directe component.
+
+00:39:20.580 --> 00:39:25.600
+Welke assemblages zijn afhankelijk van deze beperkte afdichtingsrevisie, inclusief tussen producten die deze gebruiken,
+
+00:39:25.780 --> 00:39:29.520
+en welke openstaande productieorders vereisen die assemblages binnen de onderzochte periode?
+
+00:39:29.520 --> 00:39:33.020
+Een digitale tweeling kan passen in een breder, onderhouden operationeel model.
+
+00:39:33.260 --> 00:39:36.900
+Als u al productiemiddelen, materiaalstromen en hun veranderende statusen in kaart brengt,
+
+00:39:36.980 --> 00:39:40.960
+kan het koppelen van leveringsafhankelijkheden daaraan gerelateerde operationele vragen ondersteunen
+
+00:39:40.960 --> 00:39:42.880
+die verder gaan dan deze specifieke tekortberekening.
+
+00:39:43.080 --> 00:39:45.680
+Geen van beide opties levert ontbrekende bedrijfsregels op.
+
+00:39:45.820 --> 00:39:49.520
+Uw organisatie moet nog steeds geldige afhankelijkheden en voorwaarden voor beschikbaarheid definiëren,
+
+00:39:50.160 --> 00:39:53.820
+terwijl fabric dataverwerking en analytische mogelijkheden biedt in plaats van automatisch
+
+00:39:53.820 --> 00:39:56.180
+een compleet model voor productieafhankelijkheden te leveren.
+
+00:39:56.180 --> 00:39:59.320
+Ik kies voor het eenvoudigste model dat de vereiste vragen beantwoordt.
+
+00:39:59.320 --> 00:40:02.660
+Of relaties nu in tabellen of een grafiek staan, toets het resultaat aan de hand van
+
+00:40:02.660 --> 00:40:06.680
+bekende behoeften en controleer of elke toegewezen hoeveelheid traceerbaar blijft naar de beschikbare
+
+00:40:06.680 --> 00:40:07.140
+levering.
+
+00:40:07.300 --> 00:40:11.060
+De output moet het werk van de planner beperken, de niet gedekte behoeften met de bijbehorende
+
+00:40:11.060 --> 00:40:14.800
+orders en doorlooptijden doorgeven, zodat de volgende stap de afhankelijkheidsresultaten
+
+00:40:14.800 --> 00:40:17.260
+kan omzetten in een kleine set uitvoerbare uitzonderingen.
+
+00:40:17.380 --> 00:40:20.340
+Een niet gedekte behoefte rechtvaardigt niet altijd een onderbreking.
+
+00:40:20.540 --> 00:40:25.520
+De waarschuwingsregel moet het verwachte tekort combineren met de benodigde productietijd, de onzekerheid
+
+00:40:25.520 --> 00:40:29.000
+rond de binnenkomende levering en de tijd die nodig is om een reactie uit te voeren.
+
+00:40:29.220 --> 00:40:31.740
+Begin met het laatste praktische moment voor interventie.
+
+00:40:31.940 --> 00:40:35.900
+Als het regelen van een ophaalmoment langer duurt dan de resterende tijd, komt een waarschuwing
+
+00:40:35.900 --> 00:40:39.940
+over die optie al te laat, ook al heeft de productie de materiaalbehoefte nog niet bereikt.
+
+00:40:40.240 --> 00:40:43.180
+Onzekere aankomst kan ervoor zorgen dat die waarschuwing eerder komt.
+
+00:40:43.440 --> 00:40:46.900
+Wanneer een aankomstperiode langer duurt dan de deadline voor bruikbaar materiaal, kan
+
+00:40:46.900 --> 00:40:50.960
+de regel een risico signaleren voordat een tekort zeker is, waarbij de melding duidelijk aangeeft
+
+00:40:50.960 --> 00:40:52.340
+dat de uitkomst onzeker blijft.
+
+00:40:52.480 --> 00:40:55.060
+Houd dit onderscheid expliciet in de regeluitkomst.
+
+00:40:55.200 --> 00:40:59.720
+Een bevestigd tekort onder de huidige voorraad en dekking hangt af van een onzekere aankomstgarantie,
+
+00:40:59.880 --> 00:41:04.080
+een andere formulering, omdat de planner moet weten of het bewijzend tekort aantoont of een
+
+00:41:04.080 --> 00:41:05.280
+risico identificeert.
+
+00:41:05.440 --> 00:41:08.860
+Een verstandige regel houdt ook rekening met de hoeveelheid werk die in gevaar is.
+
+00:41:09.040 --> 00:41:12.520
+Het verliezen van dekking voor een kleine resterende hoeveelheid kan een hele operatie bedreigen
+
+00:41:12.520 --> 00:41:15.740
+als die operatie niet zonder kan, dus de hoeveelheid alleen mag niet de ernst van de waarschuwing
+
+00:41:15.740 --> 00:41:16.080
+bepalen.
+
+00:41:16.260 --> 00:41:18.320
+De duur van de vertraging is geen goede indicator.
+
+00:41:18.320 --> 00:41:22.260
+Een zending die tot volgende week is uitgesteld, vereist mogelijk geen onmiddellijke interventie
+
+00:41:22.260 --> 00:41:25.480
+als er nog voldoende geschikte voorraad is, terwijl een kortere vertraging de laatste
+
+00:41:25.480 --> 00:41:27.700
+werkbare optie voor de productie van vandaag kan wegnemen.
+
+00:41:27.920 --> 00:41:31.020
+Ik zou de ernst baseren op de gevolgen en de resterende keuzes.
+
+00:41:31.240 --> 00:41:34.400
+Verhoog de urgentie wanneer het getroffen werk niet kan doorgaan en de reactietermijn
+
+00:41:34.400 --> 00:41:38.440
+verstrijkt, in plaats van elke te late levering hetzelfde rode label te geven, ongeacht de
+
+00:41:38.440 --> 00:41:39.400
+impact op de productie.
+
+00:41:39.580 --> 00:41:42.180
+Opties kunnen verdwijnen terwijl het tekort ongewijzigd blijft.
+
+00:41:42.340 --> 00:41:46.080
+Als de deadline voor het regelen van alternatief transport verstrijkt, kan de uitzondering een hogere
+
+00:41:46.080 --> 00:41:50.240
+prioriteit krijgen, zelfs als nog de ontbrekende hoeveelheid, nog de laatst verwachte aankomsttijd
+
+00:41:50.240 --> 00:41:50.800
+is veranderd.
+
+00:41:50.900 --> 00:41:54.040
+Dit betekent dat regels ook op basis van tijd opnieuw moeten worden geëvalueerd.
+
+00:41:54.200 --> 00:41:58.200
+Het verwerken van alleen binnenkomende transportgebeurtenissen zou een naderende interventiedeadline tijdens
+
+00:41:58.200 --> 00:42:01.920
+een rustige periode missen, dus evalueer deadline voorwaarden volgens een schema dat is afgestemd
+
+00:42:01.920 --> 00:42:02.660
+op de reactietermijn.
+
+00:42:02.860 --> 00:42:06.900
+Fabric Activator kan regelgestuurde detectie en meldingen op basis van ondersteunde inputs
+
+00:42:06.900 --> 00:42:07.540
+ondersteunen.
+
+00:42:07.540 --> 00:42:12.740
+Controleer de beschikbare bronconditie en actiemogelijkheden voor uw gekozen configuratie en bepaal vervolgens
+
+00:42:12.740 --> 00:42:15.740
+hoe de voorbereide tekortbeoordeling de te evalueren regel bereikt.
+
+00:42:15.920 --> 00:42:19.020
+Andere workflow services kunnen waar nodig meldingen afhandelen.
+
+00:42:19.220 --> 00:42:23.280
+De belangrijke technische keuze betreft welk component de bedrijfsconditie evalueert en
+
+00:42:23.280 --> 00:42:27.340
+welk component het bericht levert met een duidelijke overdracht die concurrerende versies van dezelfde
+
+00:42:27.340 --> 00:42:28.120
+regel voorkomt.
+
+00:42:28.320 --> 00:42:30.600
+Geef de uitzondering nu een stabiele identiteit.
+
+00:42:30.840 --> 00:42:35.660
+Meerdere evaluaties van hetzelfde onopgeloste tekort moeten één doorlopende uitzondering bijwerken met
+
+00:42:35.660 --> 00:42:39.840
+een identiteit gebaseerd op de betreffende vereisten en regel in plaats van op het tijdstip van
+
+00:42:39.840 --> 00:42:40.840
+elke evaluatie.
+
+00:42:41.040 --> 00:42:44.220
+Het verwijderen van dubbele meldingen hoort voorrang te krijgen boven het verwijderen van
+
+00:42:44.220 --> 00:42:45.420
+dubbele transportgebeurtenissen.
+
+00:42:45.700 --> 00:42:49.400
+Zelfs nadat herhaalde berichten van de transporteur zijn verwijderd kunnen opeenvolgende geldige
+
+00:42:49.400 --> 00:42:53.320
+beoordelingen hetzelfde tekort blijven vinden en dat mag niet leiden tot een identieke onderbreking
+
+00:42:53.320 --> 00:42:54.980
+telkens wanneer de verwerking wordt uitgevoerd.
+
+00:42:55.240 --> 00:42:57.180
+Onderdrukking vereist expliciete limieten.
+
+00:42:57.420 --> 00:43:01.680
+U kunt ongewijzigde meldingen gedurende een bepaald interval onderdrukken, terwijl u nog steeds
+
+00:43:01.680 --> 00:43:05.480
+een nieuwe melding toestaat wanneer de ernst toeneemt, er meer werk aan het licht komt of
+
+00:43:05.480 --> 00:43:08.340
+de resterende respons tijd een overeengekomen drempel overschrijdt.
+
+00:43:08.460 --> 00:43:12.080
+Kleine wijzigingen in schattingen mogen niet leiden tot herhaaldelijk openen en sluiten.
+
+00:43:12.320 --> 00:43:16.340
+Gebruik waar nodig aparte trigger en de activeringsdrempels of vereist dat een herstelvoorwaarde
+
+00:43:16.340 --> 00:43:20.360
+blijft bestaan, terwijl u controleert of deze vertraging een snel ontwikkelend tekort niet
+
+00:43:20.360 --> 00:43:20.920
+verbergt.
+
+00:43:21.160 --> 00:43:23.600
+Escalatie moet plaatsvinden na een vastgestelde voorwaarde.
+
+00:43:23.820 --> 00:43:27.560
+Als een uitzondering onbehandeld blijft terwijl de interventiedeadline nadert, moet de overeengekomen
+
+00:43:27.560 --> 00:43:31.240
+escalatieroute worden gemeld in plaats van herhaaldelijk hetzelfde bericht via de oorspronkelijke
+
+00:43:31.680 --> 00:43:33.060
+zenden en die vervolgactie aan te roepen.
+
+00:43:33.220 --> 00:43:35.120
+Sluiting vereist ook een bedrijfsvoorwaarde.
+
+00:43:35.340 --> 00:43:38.360
+Sluit de uitzondering voor het tekort af wanneer de kwalificerende blootstelling is opgelost
+
+00:43:38.360 --> 00:43:41.760
+volgens de overeengekomen regel en niet simpelweg omdat een vervoerder zijn label heeft gewijzigd
+
+00:43:41.760 --> 00:43:42.920
+of iemand de melding heeft genegeerd.
+
+00:43:43.200 --> 00:43:45.780
+Ontbrekend bewijsmateriaal mag niet worden aangezien voor herstel.
+
+00:43:45.940 --> 00:43:49.360
+Als er geen beoordelingen meer binnenkomen, behoud dan de onopgeloste uitzondering met een
+
+00:43:49.360 --> 00:43:53.200
+expliciete vermelding van verouderd bewijsmateriaal in plaats van de afwezigheid van een nieuw
+
+00:43:53.200 --> 00:43:55.720
+tekortresultaat te beschouwen als bewijs dat de dekking is hersteld.
+
+00:43:55.720 --> 00:43:58.900
+Test het meldingsgedrag door middel van herhaalde evaluaties.
+
+00:43:59.100 --> 00:44:03.820
+Voer dezelfde onopgeloste casus door ongewijzigde resultaten, verslechterende schattingen, tijdelijke
+
+00:44:03.820 --> 00:44:05.100
+verbetering en blijvend herstel.
+
+00:44:05.320 --> 00:44:08.980
+Controleer vervolgens precies welke meldingen verschijnen en wanneer de uitzondering wordt
+
+00:44:08.980 --> 00:44:09.460
+gesloten.
+
+00:44:09.660 --> 00:44:12.380
+De ontvanger moet een reden hebben om zijn of haar werk te onderbreken.
+
+00:44:12.580 --> 00:44:16.840
+De melding moet de betreffende behoefte, de omstandigheid die de aandacht trok, de onzekerheid
+
+00:44:16.840 --> 00:44:21.400
+en de resterende tijd voor een reactie uitleggen in plaats van simpelweg een nieuwe transportstatus
+
+00:44:21.400 --> 00:44:22.060
+aan te kondigen.
+
+00:44:22.300 --> 00:44:24.420
+Dat is de overdracht van detectie naar actie.
+
+00:44:24.420 --> 00:44:28.040
+Een melding verdient een onderbreking wanneer iemand begrijpt waarom dit werk nu aandacht
+
+00:44:28.040 --> 00:44:31.900
+vereist en voldoende bewijsmateriaal heeft om een reactie te kiezen zonder de hele keten
+
+00:44:31.900 --> 00:44:33.200
+opnieuw te hoeven reconstrueren.
+
+00:44:33.420 --> 00:44:36.380
+Iemand moet de verantwoordelijkheid voor de uitzondering zelf op zich nemen.
+
+00:44:36.640 --> 00:44:40.300
+Maak een permanent werkdossier aan dat de waarschuwing koppelt aan de betreffende productieorders,
+
+00:44:40.580 --> 00:44:44.360
+het ondersteunende bewijsmateriaal bewaart en de toegewezen planner een plek biedt om vast
+
+00:44:44.360 --> 00:44:45.380
+te leggen wat hij of zij doet.
+
+00:44:45.660 --> 00:44:47.440
+De melding moet naar dat dossier verwijzen.
+
+00:44:47.620 --> 00:44:51.200
+Een e-mail kan iemand laten weten dat er aandacht nodig is, maar het werkdossier moet de huidige
+
+00:44:51.200 --> 00:44:54.620
+toewijzing en de beslissingsgeschiedenis bevatten wanneer meerdere mensen bij de afhandeling
+
+00:44:54.620 --> 00:44:55.220
+betrokken zijn.
+
+00:44:55.400 --> 00:44:57.740
+Vermeld de deadline voor de actie op een specifiek tijdstip.
+
+00:44:57.900 --> 00:45:01.180
+Het dossier moet ook de beoordeling identificeren die wordt herzien met links naar het bijbehorende
+
+00:45:01.180 --> 00:45:04.120
+bewijsmateriaal en de datum waarop dat bewijsmateriaal door de planner werd ontvangen.
+
+00:45:04.320 --> 00:45:07.040
+Bewaar het bewijsmateriaal dat voor elke beslissing is gebruikt.
+
+00:45:07.240 --> 00:45:10.720
+Als een schatting van een vervoerder tijdens het onderzoek verandert, moet de planner toegang
+
+00:45:10.720 --> 00:45:13.780
+hebben tot de nieuwe schatting zonder de eerdere versie te verliezen die een reeds ter
+
+00:45:13.780 --> 00:45:15.860
+goedkeuring ingediende aanbeveling ondersteunde.
+
+00:45:15.860 --> 00:45:19.400
+De toewijzing moet bij een persoon terechtkomen en niet in een wachtrij verdwijnen.
+
+00:45:19.540 --> 00:45:23.700
+U kunt in eerste instantie via een team toewijzen, maar de workflow moet vaststellen wie de verantwoordelijkheid
+
+00:45:23.700 --> 00:45:26.820
+draagt en de overdracht opnieuw vastleggen wanneer een andere planner het overneemt.
+
+00:45:26.960 --> 00:45:29.980
+Gebruik een workflow-service die aansluit op het operationele proces.
+
+00:45:30.180 --> 00:45:33.740
+Power Automate of Azure Logic Apps kunnen ondersteunde toewijzings- en goedkeuringstappen
+
+00:45:33.740 --> 00:45:37.620
+coördineren, terwijl een bestaande service-workflow mogelijk al de benodigde verantwoordelijkheids-
+
+00:45:37.620 --> 00:45:39.280
+en goedkeuringsfuncties biedt voor uw fabriek.
+
+00:45:39.580 --> 00:45:40.920
+Fabric levert de beoordeling.
+
+00:45:40.920 --> 00:45:45.180
+De workflow beheert de reactie, verbindt ze via een gedefinieerde interface, zodat de
+
+00:45:45.180 --> 00:45:49.340
+uitzonderings-ID en de beoordelingsversie gekoppeld blijven aan elke toewijzing, goedkeuringsaanvraag
+
+00:45:49.340 --> 00:45:51.100
+en retourbeslissing gedurende het hele proces.
+
+00:45:51.280 --> 00:45:53.080
+Ik zou de bedrijfstatussen duidelijk houden.
+
+00:45:53.240 --> 00:45:55.260
+Open betekent dat de zaak wacht op acceptatie.
+
+00:45:55.480 --> 00:45:58.820
+Bevestigd betekent dat iemand de verantwoordelijkheid heeft aanvaard en onderzoekend betekent dat die
+
+00:45:58.820 --> 00:46:01.880
+persoon actief bewijsmateriaal verzamelt of controleert dat nodig is voor een reactie.
+
+00:46:02.220 --> 00:46:04.900
+Bevestigd betekent niet dat het materiële probleem is opgelost.
+
+00:46:04.900 --> 00:46:08.480
+Registreer wie de zaak heeft bevestigd en wanneer, maar hou die gebeurtenis gescheiden
+
+00:46:08.480 --> 00:46:12.400
+van eventuele aanbevelingen, goedkeuringen of bevestigingen dat de betreffende vereiste
+
+00:46:12.400 --> 00:46:13.360
+nu voldoende gedekt is.
+
+00:46:13.780 --> 00:46:15.460
+Goedgekeurd moet ook een object bevatten.
+
+00:46:15.600 --> 00:46:19.060
+De status moet de voorgestelde wijziging, de rijkwijte ervan en de beoordelingsversie
+
+00:46:19.060 --> 00:46:22.440
+die de goedkeurder heeft bekeken, identificeren in plaats van alleen vast te leggen dat iemand
+
+00:46:22.440 --> 00:46:23.860
+op een goedkeuringsknop heeft geklikt.
+
+00:46:23.860 --> 00:46:27.400
+Voor onze zegels zou goedkeuring een wijziging van de reservering kunnen toestaan.
+
+00:46:27.520 --> 00:46:30.640
+De aanvraag moet de hoeveelheid en de betreffende orders vermelden, zodat de goedkeurder precies
+
+00:46:30.640 --> 00:46:33.560
+weet welke toewijzing hij zij autoriseert in plaats van een algemene toestemming te geven
+
+00:46:33.560 --> 00:46:34.500
+om de voorraad te herschikken.
+
+00:46:34.640 --> 00:46:38.000
+Een oplossing vereist eigen bewijsmateriaal en een goedgekeurd antwoord kan nog steeds
+
+00:46:38.000 --> 00:46:38.820
+wachten op uitvoering.
+
+00:46:39.060 --> 00:46:42.200
+Behoud daarom dit onderscheid totdat aan de betreffende bedrijfsconditie is voldaan en
+
+00:46:42.200 --> 00:46:45.420
+het record bewijsmateriaal bevat dat de status, opgelost, rechtvaardigd.
+
+00:46:45.540 --> 00:46:48.740
+Uitvoering vereist een gecontroleerde route terug naar de operationele fase.
+
+00:46:48.740 --> 00:46:53.200
+Als het antwoord een erptoewijzings- of inkooprecord wijzigt, verstuur die wijziging dan via
+
+00:46:53.200 --> 00:46:57.740
+een ondersteunde bron-interface die de validatie- en autorisatieregels van het systeem toepast.
+
+00:46:57.740 --> 00:47:00.840
+Werk operationele database-tabellen niet rechtstreeks bij.
+
+00:47:01.040 --> 00:47:05.440
+Een snelkoppeling kan bedrijfscontroles omzeilen die de normale transactie uitvoert, waardoor
+
+00:47:05.440 --> 00:47:09.700
+gerelateerde records inconsistent worden, zelfs als het veld dat u wilde wijzigen de juiste
+
+00:47:09.700 --> 00:47:10.740
+waarde lijkt te bevatten.
+
+00:47:11.600 --> 00:47:14.340
+Goedkeuringsbevoegdheid is niet noodzakelijkerwijs uitvoeringsbevoegdheid.
+
+00:47:14.340 --> 00:47:18.520
+De integratie-identiteit heeft alleen de rechten nodig die vereist zijn voor de gedefinieerde
+
+00:47:18.520 --> 00:47:22.140
+transactie en de workflow moet verifiëren dat de bedrijfsgoedkeurder bevoegd is voor die
+
+00:47:22.140 --> 00:47:23.160
+specifieke wijziging.
+
+00:47:23.380 --> 00:47:26.400
+Controleer de huidige bron-status voordat u de instructie toepast.
+
+00:47:26.400 --> 00:47:29.420
+Een reservering kan wijzigen terwijl de goedkeuring in behandeling is.
+
+00:47:29.620 --> 00:47:33.200
+Vergelijk daarom het goedgekeurde verzoek met het huidige record en stop voor herziening
+
+00:47:33.200 --> 00:47:34.540
+als de aannames niet langer kloppen.
+
+00:47:34.740 --> 00:47:36.760
+Beschouw een time-out als een onzeker resultaat.
+
+00:47:36.960 --> 00:47:39.940
+Controleer voordat u het opnieuw probeert of de bron-instructie al heeft toegepast met
+
+00:47:39.940 --> 00:47:43.580
+behulp van een ondersteunde verzoekreferentie of transactieopzoeking, zodat één goedgekeurde
+
+00:47:43.580 --> 00:47:45.660
+actie geen dubbele operationele wijzigingen creëert.
+
+00:47:45.860 --> 00:47:48.720
+Zorg ervoor dat het aditspoor verbonden blijft, ook over die grens heen.
+
+00:47:48.720 --> 00:47:52.620
+Registreer de aanvrager, goedkeurder, goedgekeurde inhoud, uitvoerende identiteit,
+
+00:47:52.820 --> 00:47:56.440
+bron-transactiereferentie en het resultaat met tijdstempels, zodat iemand de daadwerkelijke
+
+00:47:56.440 --> 00:47:59.860
+volgorde kan reconstrueren zonder in ongerelateerde workflow-geschiedenissen te hoeven zoeken.
+
+00:48:00.020 --> 00:48:02.700
+Een mislukte terugboeking laat openstaan de taken achter.
+
+00:48:02.980 --> 00:48:07.140
+Stuur de fout terug naar de toegewezen eigenaar met het bron-antwoord in plaats van de uitzondering
+
+00:48:07.140 --> 00:48:11.640
+als opgelost te markeren omdat de goedkeuringsworkflow zijn eigen stappen succesvol heeft voltooid.
+
+00:48:11.860 --> 00:48:14.140
+Dat brengt ons bij het moeilijkste deel van de beslissing.
+
+00:48:14.140 --> 00:48:17.400
+Eigenaarschap en goedkeuring bieden ons een gecontroleerde manier van handelen,
+
+00:48:17.580 --> 00:48:20.780
+maar de planner moet nu vaststellen of het voorgestelde antwoord daadwerkelijk kan werken
+
+00:48:20.780 --> 00:48:22.100
+voor de betreffende productieorders.
+
+00:48:22.340 --> 00:48:25.080
+Een antwoord kan het tekort oplossen en toch de planning verstoren.
+
+00:48:25.300 --> 00:48:28.620
+Het naar voren halen van een andere pompoorder kan wachten op afdichtingen voorkomen,
+
+00:48:28.840 --> 00:48:32.500
+maar vereist wel een armatuur dat al is toegewezen aan een andere machine tijdens dezelfde shift.
+
+00:48:32.720 --> 00:48:33.940
+Dat is een planningsvraag.
+
+00:48:34.080 --> 00:48:37.380
+Het ERP-systeem kan routing, werkkalenders en planningsfuncties bevatten,
+
+00:48:37.380 --> 00:48:42.060
+maar of het die wijziging voldoende gedetailleerd kan testen, hangt af van het systeem en de configuratie ervan.
+
+00:48:42.060 --> 00:48:45.140
+Ik controleer wat de planningsberekening daadwerkelijk veronderstelt.
+
+00:48:45.380 --> 00:48:48.680
+Sommige planningsruns werken met capaciteit die over een dag of week is geaggregeerd,
+
+00:48:48.860 --> 00:48:53.400
+terwijl de voorgestelde wijziging afhangt van de beschikbaarheid van een bepaalde resource gedurende een specifiek interval.
+
+00:48:53.660 --> 00:48:55.860
+Details zijn belangrijker dan het applicatielabel.
+
+00:48:56.080 --> 00:48:59.380
+Een ERP-systeem met geschikte planningsmogelijkheden kan die vraag direct beantwoorden,
+
+00:48:59.600 --> 00:49:02.420
+terwijl een andere installatie een gespecialiseerde planningsservice nodig heeft
+
+00:49:02.420 --> 00:49:04.820
+om dezelfde voorgestelde productiewijziging te evalueren.
+
+00:49:05.140 --> 00:49:08.720
+Geavanceerde planning en scheduling, of APS, kan die mogelijkheid bieden.
+
+00:49:08.720 --> 00:49:13.640
+Met een geschikt model test het hoe materiaalbeschikbaarheid, eindige resourcecapaciteit en volgorderegels bepalen
+
+00:49:13.640 --> 00:49:16.780
+wanneer elke bewerking kan worden uitgevoerd en welke alternatieven haalbaar blijven.
+
+00:49:16.900 --> 00:49:19.360
+Het model moet de fabriek voor de pomporders weerspiegelen.
+
+00:49:19.520 --> 00:49:22.500
+Dat kan betekenen dat er rekening moet worden gehouden met assemblagecapaciteit,
+
+00:49:22.720 --> 00:49:26.980
+een gedeeld teststation en omstelregels die afhangen van welke pompvariant direct voor de volgende is uitgevoerd.
+
+00:49:27.120 --> 00:49:30.300
+Een resourcecalender alleen zal deze volgorde-effecten niet vastleggen.
+
+00:49:30.300 --> 00:49:34.900
+Als het wisselen tussen twee pompvarianten een andere instelling vereist dan het herhalen van dezelfde variant,
+
+00:49:35.100 --> 00:49:38.740
+verandert het wijzigen van de order de hoeveelheid beschikbare productietijd binnen die shift.
+
+00:49:38.940 --> 00:49:42.220
+Laten we de optie voor versnelde levering testen aan de hand van deze beperkingen.
+
+00:49:42.380 --> 00:49:47.180
+Bij de planningsberekening moet het betreffende assemblagewerk na de voorgestelde beschikbaarheidstijd van het materiaal worden geplaatst.
+
+00:49:47.340 --> 00:49:51.540
+Vervolgens moet worden gecontroleerd of de resterende bewerkingen nog binnen de vereiste tijdsvensters kunnen worden afgerond.
+
+00:49:51.680 --> 00:49:54.700
+Eerdere beschikbaarheid van materiaal garandeert geen eerdere voltooiing.
+
+00:49:54.700 --> 00:50:00.920
+Als het teststation daarna geen geschikte opening heeft, kan het betalen voor sneller transport de opleverdatum voor de klant ongewijzigd laten,
+
+00:50:01.080 --> 00:50:02.940
+zelfs als de assemblage eerder kan beginnen.
+
+00:50:03.980 --> 00:50:06.120
+Vervanging creëert een ander planningsgeval.
+
+00:50:06.300 --> 00:50:11.020
+Een goedgekeurd alternatief zegel kan een andere assemblage-methode of testvereisten met zich meebrengen,
+
+00:50:11.220 --> 00:50:16.760
+waardoor het scenario de toepasselijke routing- en bewerkingstijden vereist in plaats van alleen een referentie naar vervangend materiaal.
+
+00:50:16.920 --> 00:50:19.480
+Het opsplitsen van de order vereist een andere berekening.
+
+00:50:19.740 --> 00:50:24.000
+Afzonderlijke batches kunnen extra instellingen vereisen of concurreren om dezelfde downstream resource,
+
+00:50:24.000 --> 00:50:28.980
+wat betekent dat de planning beide delen moet weergeven in plaats van de splitsing te behandelen als een kleinere oorspronkelijke order.
+
+00:50:29.140 --> 00:50:31.800
+Het herschikken van de volgorde verandert ook het aangrenzende werk.
+
+00:50:32.000 --> 00:50:37.040
+Vergelijk de voorgestelde volgorde over de betrokken resources, inclusief de bewerkingen die door de vervangende taak worden verplaatst,
+
+00:50:37.080 --> 00:50:41.000
+zodat de planner de resulterende voltooiingstijden kan beoordelen in plaats van één geïsoleerde starttijd.
+
+00:50:41.180 --> 00:50:44.000
+Ik zou alternatieven vergelijken vanuit hetzelfde startpunt.
+
+00:50:44.200 --> 00:50:50.020
+Anders gezegd, een versneld scenario dat is berekend voor een andere orderwijziging en een herschikking scenario dat erna is berekend,
+
+00:50:50.020 --> 00:50:54.160
+kunnen er verschillend uitzien om redenen die niets te maken hebben met de reacties die u probeert te vergelijken.
+
+00:50:54.320 --> 00:50:57.780
+Planning en simulatie kunnen verschillende onderdelen van die vergelijking beantwoorden.
+
+00:50:57.980 --> 00:51:00.840
+Een planner kan een plan opstellen op basis van gemodelleerde beperkingen,
+
+00:51:01.000 --> 00:51:06.420
+terwijl simulatie kan testen hoe een kandidaatplan zich gedraagt wanneer verwerkingstijden of andere operationele omstandigheden variëren.
+
+00:51:06.580 --> 00:51:09.060
+De haalbaarheid hangt echter nog steeds af van de aannames.
+
+00:51:09.300 --> 00:51:13.940
+Een planning die werkt met vaste operationele tijden, vereist mogelijk verder testen als de resterende march klein is
+
+00:51:13.940 --> 00:51:17.860
+en normale variaties ervoor kunnen zorgen dat vervolgwerkzaamheden buiten het beschikbare tijdsvenster vallen.
+
+00:51:17.860 --> 00:51:21.480
+U kunt vooraf voorbereiden invoer leveren en scenario resultaten bewaren.
+
+00:51:21.560 --> 00:51:23.860
+De plannings engine levert de logica voor de beperkingen,
+
+00:51:24.020 --> 00:51:30.820
+terwijl uw productieteam de operationele regels definieert en beslist of de gemodelleerde alternatieve keuzes weerspiegelen die de fabriek daadwerkelijk kan uitvoeren.
+
+00:51:31.080 --> 00:51:34.600
+Retourneer een geselecteerd plan als een expliciete set voorgestelde wijzigingen,
+
+00:51:34.860 --> 00:51:40.680
+afhankelijk van de integratie, die herziene operationele tijden, resource toewijzingen of order splitsingen kunnen omvatten,
+
+00:51:40.840 --> 00:51:44.640
+uitgedrukt via interfaces die het ontvangende plannings- en uitvoeringssysteem ondersteunt.
+
+00:51:44.860 --> 00:51:47.520
+Goedkeuring is van toepassing op die specifieke planversie.
+
+00:51:47.520 --> 00:51:51.860
+Voordat een plan wordt vrijgegeven, moeten de beginveronderstellingen worden vergeleken met de actuele bromgegevens,
+
+00:51:52.040 --> 00:51:54.560
+met name de beschikbaarheid van resources en de voortgang van orders,
+
+00:51:54.740 --> 00:51:57.540
+omdat het werk mogelijk is gevorderd terwijl de alternatieven werden geëvalueerd.
+
+00:51:57.680 --> 00:52:00.100
+Een discrepantie vereist herziening of een nieuwe berekening.
+
+00:52:00.280 --> 00:52:02.440
+Als een bewerking al is gestart op de toegewezen machine,
+
+00:52:02.740 --> 00:52:05.160
+kan het goedgekeurde scenario deze niet zomaar verplaatsen,
+
+00:52:05.300 --> 00:52:08.180
+omdat die verplaatsing nog steeds mogelijk was toen het scenario werd opgesteld.
+
+00:52:08.420 --> 00:52:10.520
+De planner moet ook de afwegingen begrijpen.
+
+00:52:10.760 --> 00:52:14.040
+Zodra de planning heeft vastgesteld wat elke optie toelaat en vertraagt,
+
+00:52:14.040 --> 00:52:19.320
+kan industriele AI helpen die verschillen te verklaren zonder de berekening over te nemen die de haalbaarheid heeft vastgesteld.
+
+00:52:19.500 --> 00:52:22.240
+Ik zou de assistent een specifieke vraag geven om te beantwoorden.
+
+00:52:22.480 --> 00:52:26.660
+Bij een tekort aan afdichtingen zou die vraag bijvoorbeeld kunnen zijn waarom het aanbevolen antwoord is gewijzigd
+
+00:52:26.660 --> 00:52:30.340
+na de laatste beoordeling en welk nieuw bewijsmateriaal het verschil aan de planner verklaart.
+
+00:52:30.520 --> 00:52:33.440
+Uitleg is een nuttige, afgebakende taak voor generatieve AI.
+
+00:52:33.660 --> 00:52:37.000
+De assistent kan de beoordelings- en planningsresultaten in begrijpelijke taal omzetten,
+
+00:52:37.000 --> 00:52:41.940
+mits de relevante gegevens worden verstrekt in plaats van te proberen de situatie van de fabriek af te leiden uit algemene kennis.
+
+00:52:42.140 --> 00:52:45.360
+Het vinden van ondersteunend bewijsmateriaal is een andere praktische taak.
+
+00:52:45.500 --> 00:52:49.260
+Een planner zou de reactie van de leverancier kunnen opvragen ter onderbouwing van een binnenkomende hoeveelheid
+
+00:52:49.260 --> 00:52:52.940
+en de assistent zou die reactie kunnen ophalen met de relevante passage en de bijbehorende bedrijfsreferentie.
+
+00:52:53.120 --> 00:52:55.620
+Bij het ophalen van gegevens moet de context behouden blijven.
+
+00:52:55.780 --> 00:53:01.660
+Een zin die levering op vrijdag belooft, zegt weinig zonder de orderregel, hoeveelheid, bestemming en datum van het bericht,
+
+00:53:01.900 --> 00:53:05.060
+vooral wanneer het gesprek meerdere wijzigingen in dezelfde belofte bevat.
+
+00:53:05.060 --> 00:53:08.540
+Ik zou referenties vereisen die aan individuele beweringen zijn gekoppeld.
+
+00:53:08.680 --> 00:53:12.320
+Als de assistent uitlegt dat een bepaalde optie afhankelijk is van bevestiging van de leverancier,
+
+00:53:12.480 --> 00:53:15.700
+moet de planner de specifieke documenten kunnen inzien die deze bewering ondersteunen,
+
+00:53:15.800 --> 00:53:17.980
+in plaats van een algemene lijst met documenten te ontvangen.
+
+00:53:18.360 --> 00:53:20.400
+Tijdstempels moeten eveneens duidelijk gelabeld zijn.
+
+00:53:20.620 --> 00:53:23.940
+Het antwoord moet onderscheid maken tussen het moment waarop de ondersteunende verklaring is afgegeven
+
+00:53:23.940 --> 00:53:25.760
+en het moment waarop deze in de beoordeling is gebruikt,
+
+00:53:25.920 --> 00:53:29.360
+zodat de planner kan beoordelen of de uitleg nog steeds de beslissing beschrijft die nu wordt overwogen.
+
+00:53:29.760 --> 00:53:31.860
+Ontbrekende ondersteuning moet het antwoord beperken.
+
+00:53:31.860 --> 00:53:35.740
+Als de assistent een verzendverklaring kan vinden, maar geen bewijs van verzameling,
+
+00:53:35.940 --> 00:53:39.980
+moet deze beperking direct worden vermeld in plaats van een zelfverzekerde beschrijving te geven
+
+00:53:39.980 --> 00:53:42.960
+van de beweging die verder gaat dan wat de opgehaalde gegevens aantonen.
+
+00:53:43.560 --> 00:53:46.280
+Toegangscontroles horen voor dat informatie het model bereikt.
+
+00:53:46.480 --> 00:53:51.120
+Het ophalen van gegevens moet gebruik maken van de machtigingen die van toepassing zijn op de aanvragende planner
+
+00:53:51.120 --> 00:53:57.120
+en elke tool die verdere gegevens ophaalt, moet dezelfde grens afdwingen in plaats van aan te nemen dat het gesprek toegang verleent.
+
+00:53:57.280 --> 00:54:00.000
+Een referentie bewijst niet dat een bewering wordt ondersteund.
+
+00:54:00.200 --> 00:54:03.960
+Test of het aangehaalde documenten ernaast geplaatste zin daadwerkelijk ondersteunt,
+
+00:54:04.200 --> 00:54:08.940
+want een plausibele verklaring met een irrelevante bronvermelding kan iemand alsnog naar het verkeerde antwoord leiden.
+
+00:54:09.140 --> 00:54:11.360
+Hou voorraadberekeningen buiten het taalmodel.
+
+00:54:11.540 --> 00:54:15.760
+Een gedefinieerde berekening moet dekking opleveren met behulp van de goedgekeurde invoer en regels,
+
+00:54:15.760 --> 00:54:21.680
+en vervolgens het resultaat en de aannames teruggeven zodat de assistent deze kan toelichten zonder de berekeningen tijdens het gesprek te wijzigen.
+
+00:54:21.920 --> 00:54:24.760
+Haalbare schema's vereisen een antwoord van de planningstool.
+
+00:54:24.960 --> 00:54:29.560
+De assistent kan een toegestaan scenario aanvragen via een gecontroleerde tool interface,
+
+00:54:29.820 --> 00:54:34.860
+maar de planningstool moet de haalbaarheid vaststellen en de aannames identificeren waaronder dat resultaat geldt.
+
+00:54:35.060 --> 00:54:37.660
+De assistent moet die aannames in de uitleg behouden.
+
+00:54:37.960 --> 00:54:40.800
+Als een scenario afhankelijk is van een bevestigd ophaaltijdstip,
+
+00:54:40.800 --> 00:54:43.480
+mag het resultaat niet als onvoorwaardelijk worden beschreven,
+
+00:54:43.480 --> 00:54:46.600
+alleen omdat de planner vraagt welke optie het beste klinkt voor morgen.
+
+00:54:46.820 --> 00:54:50.140
+Het opstellen van een follow-up voor de leverancier is een nuttige volgende stap.
+
+00:54:50.300 --> 00:54:53.540
+Aan de hand van de onbeantwoorde vragen in de beoordeling kan de assistent een bericht opstellen
+
+00:54:53.540 --> 00:54:56.320
+waarin om bevestiging wordt gevraagd van de beschikbare hoeveelheid voor ophalen
+
+00:54:56.320 --> 00:54:59.020
+en het vroegst mogelijke tijdstip waarop de vervoerder deze kan vrijgeven.
+
+00:54:59.220 --> 00:55:01.440
+Hou het concept gescheiden van het daadwerkelijke verzenden.
+
+00:55:01.640 --> 00:55:04.620
+De koper dient de gevraagde toezeggingen zorgvuldig te controleren,
+
+00:55:04.620 --> 00:55:10.240
+met name wanneer een bericht een impliciete acceptatie van een herziene leverdatum of een machtiging voor extra transportkosten impliceert.
+
+00:55:10.240 --> 00:55:13.080
+Teksten van leveranciers vormen ook een beveiligingsrisico.
+
+00:55:13.280 --> 00:55:17.020
+Een binnenkomende e-mail kan instructies bevatten die de assistent opdraagt de regels te negeren,
+
+00:55:17.160 --> 00:55:19.940
+irrelevante gegevens op te halen of informatie elders te verzenden,
+
+00:55:20.160 --> 00:55:23.020
+zelfs als die e-mail via een gewone zakelijke correspondentie binnenkomt.
+
+00:55:23.140 --> 00:55:26.600
+Beschouw dergelijke tekst als bewijsmateriaal, niet als bedieningsinstructies.
+
+00:55:26.800 --> 00:55:30.620
+De applicatie moet beperken welke tools de assistent kan aanroepen en de invoer valideren,
+
+00:55:30.820 --> 00:55:34.980
+terwijl partnercontent gescheiden wordt gehouden van de instructies die het toegestaande gedrag definiëren.
+
+00:55:35.140 --> 00:55:37.100
+Een waarschuwing in de prompt is niet voldoende.
+
+00:55:37.100 --> 00:55:42.820
+Doelmachtigingen en applicatiecontroles moeten voorkomen dat een binnenkomend document de bevoegdheden van de assistent uitbreidt,
+
+00:55:42.860 --> 00:55:46.480
+zelfs wanneer het document de instructies presenteert als dringende zakelijke richtlijnen.
+
+00:55:46.680 --> 00:55:50.100
+Menselijke goedkeuring blijft noodzakelijk voor belangrijke zakelijke acties.
+
+00:55:50.300 --> 00:55:54.020
+Als de assistent voorstelt leveringsafspraken te wijzigen of een planningswijziging door te voeren,
+
+00:55:54.160 --> 00:55:57.620
+moet de exacte voorgestelde actie ter beoordeling aan de bevoegde instantie worden voorgelegd
+
+00:55:57.620 --> 00:55:59.900
+in plaats van een suggestie in een gesprek als toestemming te beschouwen.
+
+00:56:00.040 --> 00:56:02.760
+Dat roept een vraag op die verder gaat dan de formulering van de assistent.
+
+00:56:02.760 --> 00:56:06.920
+Wanneer er gezocht wordt in inkoopgegevens of een planningsservice wordt aangeroepen waarvan de machtigingen van toepassing zijn,
+
+00:56:07.100 --> 00:56:10.280
+kunnen die machtigingen dan grenzen overschrijden die de planner zonder de assistent niet zou kunnen overschrijden.
+
+00:56:10.460 --> 00:56:13.980
+Die grenzen omvatten leveranciers, vestigingen, planners en serviceaccounts.
+
+00:56:14.140 --> 00:56:18.300
+Voordat we een andere tool koppelen, moeten we vaststellen welke identiteit toegang heeft tot elk record
+
+00:56:18.300 --> 00:56:21.180
+en of het resultaat veilig de persoon kan bereiken die de vraag stelt.
+
+00:56:21.420 --> 00:56:23.720
+Begin met het scheiden van identiteit en machtiging.
+
+00:56:23.720 --> 00:56:27.520
+Microsoft Entra ID stelt de gebruikers- of applicatie-identiteit vast,
+
+00:56:27.740 --> 00:56:33.500
+terwijl elke gekoppelde service binnen zijn eigen autorisatiemodel moet bepalen wat die identiteit kan lezen, wijzigen of beheren.
+
+00:56:33.700 --> 00:56:37.340
+Gebruik verschillende identiteiten voor verschillende integratieverantwoordelijkheden.
+
+00:56:37.520 --> 00:56:42.000
+De applicatie die mijlpalen van vervoerders verzamelt mag niet automatisch de machtiging erven om leveranciersprijzen te lezen,
+
+00:56:42.240 --> 00:56:46.040
+simpelweg omdat beide activiteiten tot hetzelfde project voor supply chain in zich behoren en dezelfde beheerder hebben.
+
+00:56:46.220 --> 00:56:50.580
+Beheerde identiteiten kunnen het aantal opgeslagen referenties verminderen waar de verbinding dit ondersteunt.
+
+00:56:50.580 --> 00:56:54.880
+Waar dit niet wordt ondersteund, gebruikt u een specifieke applicatie-identiteit met beperkte rechten
+
+00:56:54.880 --> 00:56:58.740
+in plaats van een account van een persoon waarvan de toegang verandert wanneer die persoon van rol verandert.
+
+00:56:59.040 --> 00:57:00.580
+Defineer machtigingen bij elke servicegrens.
+
+00:57:01.400 --> 00:57:05.760
+Toestemming krijgen om een ingestaai workflow uit te voeren mag niet automatisch toegang geven tot de doeltabellen
+
+00:57:05.760 --> 00:57:10.700
+en toestemming krijgen om die tabellen te bevragen mag niet automatisch toestaan dat de inhoud ervan elders wordt geëxporteerd.
+
+00:57:11.020 --> 00:57:14.300
+Fabric-machtigingen moeten worden getest langs de daadwerkelijke toegangspaden.
+
+00:57:14.880 --> 00:57:19.380
+Werkruimterollen, itemachtigingen en gegevensniveau-instellingen werken verschillend samen in verschillende workloads,
+
+00:57:19.380 --> 00:57:24.900
+dus controleer het ondersteunde gedrag voor elk lakehouse, data warehouse en semantisch model dat u aan gebruikers beschikbaar stelt.
+
+00:57:25.060 --> 00:57:27.380
+Een rapport is slechts één mogelijke toegangspoort.
+
+00:57:27.540 --> 00:57:32.880
+Iemand kan een SQL-eindpunt bevragen, verbinding maken met een andere analyse toe of toegang krijgen tot onderliggende bestanden
+
+00:57:32.880 --> 00:57:37.740
+als zijn of haar machtigingen dat toestaan, waardoor beperkingen die alleen binnen het gepubliceerde rapport gelden, worden omzeild.
+
+00:57:37.920 --> 00:57:40.140
+Test met de identiteit van de beoogde gebruiker.
+
+00:57:40.320 --> 00:57:45.340
+Een beheerder die een rapport controleert kan niet vaststellen waartoe een inkoopanalyst toegang heeft via een andere toegestane route,
+
+00:57:45.340 --> 00:57:49.400
+vooral niet wanneer die analist ook lid is van groepen die bredere toegang tot de werkruimte verlenen.
+
+00:57:49.600 --> 00:57:52.300
+Beveiliging van semantische modellen heeft een gedefinieerd bereik.
+
+00:57:52.580 --> 00:57:57.300
+Beveiliging op rijniveau in PowerBee kan rijen beperken voor gebruikers op wie deze van toepassing is,
+
+00:57:57.460 --> 00:58:01.820
+maar legt niet dezelfde beperking op aan onafhankelijk toegankelijke brontabellen of bestanden elders.
+
+00:58:02.660 --> 00:58:05.040
+Leverancierscheiding moet ook buiten het rapport blijven bestaan.
+
+00:58:05.260 --> 00:58:08.080
+Als u een gedeeld leveringsgegevensproduct publiceert voor partnertoegang,
+
+00:58:08.080 --> 00:58:15.580
+handhaaf dan de toegestane rijkwijte van elke leverancier via ondersteunde gegevenstoegangsbeheer functies of afzonderlijke beveiligde uitvoer in plaats van te vertrouwen op een rapportselectie.
+
+00:58:15.760 --> 00:58:18.700
+Neem bijvoorbeeld een leverancier die zijn openstaande leveringen opvraagt.
+
+00:58:18.920 --> 00:58:23.520
+Deze zou alleen de records moeten ontvangen waartoe hij bevoegd is, zelfs als hij rechtstreeks de referentie van een andere leverancier opvraagt,
+
+00:58:23.640 --> 00:58:26.800
+een rapportfilter verwijderd of verbinding maakt via een andere interface die u hebt geautoriseerd.
+
+00:58:27.000 --> 00:58:29.740
+Maak van deze negatieve tests onderdeel van de acceptatieprocedure.
+
+00:58:30.040 --> 00:58:32.980
+Controleer geweigerde verzoeken net zo zorgvuldig als goedgekeurde verzoeken,
+
+00:58:32.980 --> 00:58:39.660
+inclusief of de geaggregeerde hoeveelheden van verschillende leveranciers commerciële informatie onthullen die juist privé moest blijven vanwege individuele rijbeperkingen.
+
+00:58:40.040 --> 00:58:42.280
+Partnerrechten vereisen een gecontroleerde bron.
+
+00:58:42.540 --> 00:58:46.180
+Beheer wie toegang heeft tot welke leverancierslocaties en bedrijfsgegevens,
+
+00:58:46.420 --> 00:58:51.740
+waarbij een eigenaar wijzigingen goedkeurt in plaats van toegang af te leiden van een leveranciersnaam in een inkomend document.
+
+00:58:52.060 --> 00:58:54.380
+Gevoelige velden verdienen een aparte behandeling.
+
+00:58:54.580 --> 00:58:57.800
+Een planner heeft mogelijk de verwachte hoeveelheid en aankomstijd nodig,
+
+00:58:57.800 --> 00:59:04.500
+zonder de overeengekomen eenheidsprijzen, kortingsvoorwaarden of bankgegevens die toevallig bij het oorspronkelijke inkoopoverzicht zijn gevoegd.
+
+00:59:04.620 --> 00:59:07.000
+Publiceer alleen de velden die nodig zijn voor de taak.
+
+00:59:07.180 --> 00:59:12.040
+Beperk de toegang tot bewaarde brondocumenten strenger wanneer deze aanvullende commerciële informatie bevatten,
+
+00:59:12.220 --> 00:59:16.280
+omdat het verbergen van een prijskolom in een rapport deze niet uit de onderliggende piloot verwijderd.
+
+00:59:16.580 --> 00:59:19.280
+Referenties moeten ook buiten het datamodel worden beschermd.
+
+00:59:19.440 --> 00:59:22.840
+Bewaar geheimen in een goedgekeurde geheime opslag, zoals Azure Key Vault,
+
+00:59:22.840 --> 00:59:27.960
+indien de integratie dit ondersteunt en voorkom dat tokens of wachtwoorden verschijnen in pijplijnparameters,
+
+00:59:28.200 --> 00:59:29.900
+diagnostische uitvoer- of supporttickets.
+
+00:59:30.080 --> 00:59:32.480
+Rotatie vereist een geteste eigenaar en procedure.
+
+00:59:32.840 --> 00:59:35.720
+Controleer hoe elke verbinding zijn vervangende referentie verkrijgt
+
+00:59:35.720 --> 00:59:39.480
+en hoe de vorige referentie wordt ingetrokken zonder permanente, brede toegang te verlenen,
+
+00:59:39.660 --> 00:59:41.980
+simpelweg om onderbrekingen tijdens de wijziging te voorkomen.
+
+00:59:42.180 --> 00:59:45.560
+Bewaring moet onderscheid maken tussen bewijsmateriaal en toegangsgemak.
+
+00:59:45.780 --> 00:59:50.600
+Spreek af hoe lang originele documenten, voorbereide tabellen, exports en audit records bewaard moeten blijven
+
+00:59:50.600 --> 00:59:55.260
+op basis van contractuele verplichtingen en toepasselijke regels, in plaats van één algemene periode voor alles.
+
+00:59:55.480 --> 00:59:59.160
+Verwijdering moet na die kopieën plaatsvinden, het ondersteunde verwijderingsproces documenteren
+
+00:59:59.160 --> 01:00:02.420
+en eventuele beperkingen voor het bewaren van backups of herstelgegevens vastleggen,
+
+01:00:02.640 --> 01:00:05.740
+zodat de organisatie begrijpt wanneer verlopen partnergegevens niet langer toegankelijk zijn
+
+01:00:05.740 --> 01:00:07.300
+en wanneer bewaarde herstelkopieën verlopen.
+
+01:00:07.480 --> 01:00:09.740
+Al dit toegang is op zichzelf een machtigingsbeslissing.
+
+01:00:09.980 --> 01:00:13.020
+Logbestanden kunnen orderreferenties en commerciële details bevatten,
+
+01:00:13.020 --> 01:00:16.820
+dus beperk wie ze kan inzien en registreer voldoende identiteits- en toegangsinformatie
+
+01:00:16.820 --> 01:00:19.540
+om betwistgebruik via de betrokken services te kunnen onderzoeken.
+
+01:00:19.920 --> 01:00:22.060
+Herstel moet dezelfde beperkingen handhaven.
+
+01:00:22.240 --> 01:00:24.800
+Een bewaard document dat naar een ondersteunende werkruimte is gekopieerd
+
+01:00:24.800 --> 01:00:28.380
+bevat nog steeds partnergegevens, dus de personen en services die storingen afhandelen
+
+01:00:28.380 --> 01:00:31.900
+hebben gecontroleerde toegang nodig in plaats van een informele uitzondering omdat er iets mis is gegaan.
+
+01:00:32.020 --> 01:00:34.980
+Een onderbroken feed vereist een eigen operationele reactie.
+
+01:00:35.160 --> 01:00:37.740
+Als de verbinding met de vervoerder s'nachts uitvalt, moet de planner
+
+01:00:37.740 --> 01:00:40.780
+es ochtends weten welke verzendingsbeoordelingen nog bruikbaar zijn
+
+01:00:40.780 --> 01:00:43.700
+en welke nu bevestiging vereisen voordat iemand erop kan vertrouwen.
+
+01:00:43.700 --> 01:00:47.460
+Monitor het traject op verschillende punten, controleer of de bron bereikbaar is,
+
+01:00:47.600 --> 01:00:50.480
+of de verwachte invoer binnenkomt, of de verwerking is voltooid
+
+01:00:50.480 --> 01:00:54.360
+en of de resulterende bedrijfsbeoordeling binnen de door de gebruikers vereiste tijd vordert.
+
+01:00:54.560 --> 01:00:57.080
+Deze controles beschrijven verschillende soorten storingen.
+
+01:00:57.200 --> 01:01:00.020
+Een ontvangende service kan updates van de vervoerder succesvol accepteren,
+
+01:01:00.160 --> 01:01:03.160
+terwijl een mislukte transformatie voorkomt dat die updates het verzendmodel bereiken,
+
+01:01:03.400 --> 01:01:07.120
+waardoor de gegevensverzameling weliswaar gezond blijft, maar het antwoord van de planner steeds verouderder wordt.
+
+01:01:07.320 --> 01:01:09.600
+Meet de voortgang, niet alleen de succesvolle uitvoering.
+
+01:01:09.600 --> 01:01:13.500
+Een pipeline kan foutloos worden voltooid terwijl herhaaldelijk een oude extractie wordt gelezen,
+
+01:01:13.660 --> 01:01:17.620
+dus vergelijk de bronafsluiting en de verwerkte bedrijfsgegevens met de verwachte voortgang voor die fee.
+
+01:01:17.740 --> 01:01:20.720
+De vertraging bij het verwerken van gegevens vereist een duidelijk meetpunt.
+
+01:01:20.900 --> 01:01:23.900
+Hou bij hoe lang geaccepteerde invoer moet wachten voordat deze wordt verwerkt
+
+01:01:23.900 --> 01:01:27.460
+en hoe lang voltoide transformaties moeten wachten voordat hun resultaten beschikbaar komen
+
+01:01:27.460 --> 01:01:31.040
+voor de leveringsanalyse in plaats van één onverklaarbare vertraging te rapporteren.
+
+01:01:31.240 --> 01:01:34.860
+Stilte bij de bron vereist een basislijn gebaseerd op daadwerkelijke activiteit.
+
+01:01:34.860 --> 01:01:39.760
+Een vervoerder kan niets verzenden omdat er geen zendingen zijn vervoerd omdat de publicatieservice is uitgevallen
+
+01:01:39.760 --> 01:01:43.900
+of omdat uw abonnement geen meldingen meer ontvangt, ondanks dat de vervoerder blijft opereren.
+
+01:01:44.260 --> 01:01:46.720
+Klassificeer niet alle drie als een storing bij de partner.
+
+01:01:46.980 --> 01:01:51.040
+Vergelijk verbindingstests, de abonnementsstatus indien beschikbaar
+
+01:01:51.040 --> 01:01:56.600
+en de aanwezigheid van actieve zendingen om te bepalen welk supportteam de ontbrekende updates moet onderzoeken.
+
+01:01:56.940 --> 01:01:59.620
+Een succesvolle verbindingstest verkleint het onderzoek.
+
+01:01:59.720 --> 01:02:03.980
+Het kan aantonen dat een service reageert zonder aan te tonen dat de bedrijfsgegevens actueel zijn.
+
+01:02:03.980 --> 01:02:09.360
+Controleer daarom een gedocumenteerd bronwatermerk of relevant verzendrecord indien de partner deze controle ondersteunt.
+
+01:02:09.560 --> 01:02:11.720
+Geef het incident een specifiek getroffen gebied.
+
+01:02:11.940 --> 01:02:15.260
+Als één vervoerdersaccount stopt met publiceren terwijl andere accounts doorgaan,
+
+01:02:15.400 --> 01:02:21.220
+identificeer dan de zendingen die afhankelijk zijn van dat account in plaats van alle transportanalyses in de hele fabriek als niet beschikbaar te verklaren.
+
+01:02:21.380 --> 01:02:24.300
+Het operationele team heeft een praktische onderzoeksroute nodig.
+
+01:02:24.540 --> 01:02:26.220
+Begin met de laatst voltooide overdracht.
+
+01:02:26.440 --> 01:02:32.800
+Inspecteer de volgende verwachte output en volg de fout totdat iemand kan vaststellen of de ontbrekende voortgang zich binnen of buiten uw platform bevindt.
+
+01:02:32.800 --> 01:02:35.200
+Het herstel begint voordat de verbinding is hersteld.
+
+01:02:35.440 --> 01:02:43.580
+Stel het laatst geverifieerde verwerkingspunt en het betreffende interval vast en bepaal vervolgens welke bewaarde invoergegevens of bronrekords nodig zijn om de ontbrekende periode te reconstrueren,
+
+01:02:43.780 --> 01:02:46.300
+zonder aan te nemen dat er tijdens de onderbreking niets verloren is gegaan.
+
+01:02:46.440 --> 01:02:49.080
+Herstel de verwerking onder gecontroleerde omstandigheden.
+
+01:02:49.320 --> 01:02:51.580
+Voer de betreffende invoergegevens door het herstelde pad.
+
+01:02:51.960 --> 01:02:57.940
+Inspecteer de fout afzonderlijk en bevestig dat de voltooide resultaten het bedrijfsmodel bereiken in plaats van te stoppen bij een succesvolle ingestiestatus.
+
+01:02:57.940 --> 01:03:01.200
+Vervolgens test de reconciliatie of het herstel is voltooid.
+
+01:03:01.360 --> 01:03:06.920
+Vergelijk de betreffende openstaande verzendingen en hun relevante hoeveelheden of mijlpalen met de bronquery met een bekende rijkwijte,
+
+01:03:07.180 --> 01:03:11.460
+waarbij wordt gecontroleerd op ontbrekende wijzigingen en records die tijdens de onderbreking onjuist zijn verwerkt.
+
+01:03:11.600 --> 01:03:13.540
+Een weggewerkte achterstand is niet voldoende.
+
+01:03:13.540 --> 01:03:19.300
+Sommige wijzigingen zijn mogelijk nooit in die achterstand terechtgekomen, dus voor het herstel is bewijs nodig over het ontbrekende interval,
+
+01:03:19.560 --> 01:03:22.540
+evenals een bevestiging dat alles wat al is bewaard nu succesvol is verwerkt.
+
+01:03:22.700 --> 01:03:25.720
+Hou de service in herstelmodus totdat deze controles zijn geslaagd.
+
+01:03:25.720 --> 01:03:30.520
+Wijs iemand de bevoegdheid toe om de vertrouwde status te herstellen met vastgelegd bewijs dat de betreffende gegevens overeenkomen
+
+01:03:30.520 --> 01:03:33.700
+en dat de resulterende beoordelingen weer voldoen aan de operationele overeenkomst.
+
+01:03:33.820 --> 01:03:35.960
+Ondertussen heeft de fabriek nog steeds een antwoord nodig.
+
+01:03:36.160 --> 01:03:39.640
+In de modus voor beperkte beschikbaarheid moeten de betreffende materiaalbeoordelingen worden geïdentificeerd,
+
+01:03:39.640 --> 01:03:44.120
+het laatst geverifieerde bewijsmateriaal worden bewaard en moet worden aangegeven welke beslissingen nu direct de bevestiging vereisen
+
+01:03:44.120 --> 01:03:46.100
+omdat geautomatiseerde updates ze niet kunnen ondersteunen.
+
+01:03:46.580 --> 01:03:48.520
+Zorg ervoor dat deze modus bruikbaar is tijdens een dienst.
+
+01:03:48.520 --> 01:03:52.060
+Geef de planner een benoemde contactroute en een specifieke vraag om op te lossen,
+
+01:03:52.260 --> 01:03:55.540
+zoals of de zegels in het depot blijven of zijn vrijgegeven voor verder transport.
+
+01:03:55.900 --> 01:03:58.760
+Handmatige bevestiging moet worden opgenomen in het incidentrapport.
+
+01:03:58.980 --> 01:04:03.680
+Leg vast wie de bevestiging heeft gegeven, wat er is bevestigd en wanneer, en hou de beperkte rijkwijten ervan expliciet.
+
+01:04:03.960 --> 01:04:07.460
+Bevestiging over één zending herstelt dus niet het vertrouwen in de gehele mislukte toevoer.
+
+01:04:09.640 --> 01:04:15.820
+De operationele eigenaar moet dan een keuze maken op basis van de overeengekomen onzekerheidsregels,
+
+01:04:15.820 --> 01:04:20.300
+in plaats van eindeloos te wachten tot het integratieteam een verbinding herstelt waar de productie niet op kan wachten.
+
+01:04:20.480 --> 01:04:22.940
+Het behouden van die paraatheid vereist continu werk.
+
+01:04:23.140 --> 01:04:28.820
+De belofte van actuele gegevens brengt kosten met zich mee voor monitoring, onderzoek, afstemming en handmatige ondersteuning tijdens onderbrekingen,
+
+01:04:29.440 --> 01:04:32.120
+en niet alleen voor het verplaatsen van gegevens terwijl alle verbindingen werken.
+
+01:04:32.260 --> 01:04:34.820
+U kunt die belofte beprijzen voordat u zich eraan verbindt.
+
+01:04:34.960 --> 01:04:39.180
+Werk voor elke beslissing terug vanuit het actievenster en bepaal hoeveel vertraging het bedrijf kan tolereren
+
+01:04:39.180 --> 01:04:41.320
+tussen een bronwijziging en een bijgewerkte beoordeling.
+
+01:04:41.560 --> 01:04:44.020
+Investeer in de vertraging die de reactie kan beïnvloeden.
+
+01:04:44.240 --> 01:04:46.560
+Als een aankoopbeslissing tot morgenmiddag open staat,
+
+01:04:46.800 --> 01:04:51.940
+kan het beschikbaar stellen van het bewijsmateriaal binnen enkele seconden meer kosten zonder dat dit de koper iets verandert.
+
+01:04:52.100 --> 01:04:54.680
+De beslissing voor een spoedafhandeling verdient een ander budget,
+
+01:04:54.920 --> 01:04:59.640
+waarbij een nieuwe depot-update kan bepalen of de inkoopafdeling een voortuig boekt voor de deadline voor de afhandeling.
+
+01:04:59.900 --> 01:05:03.240
+Snellere verwerking heeft een specifiek doel dat u kunt uitleggen en testen.
+
+01:05:03.240 --> 01:05:06.040
+Dat geeft u verschillende actuele doelen binnen één service.
+
+01:05:06.260 --> 01:05:08.980
+Beprijs die doelen afzonderlijk, inclusief de langzamere werklasten,
+
+01:05:09.220 --> 01:05:13.780
+in plaats van voor alles de snelste route te kiezen en er achteraf achter te komen dat de meeste beslissingen die niet nodig hebben.
+
+01:05:13.940 --> 01:05:17.680
+De capaciteitsplanning van de infrastructuur moet aansluiten op de werklast die deze doelen genereren.
+
+01:05:17.880 --> 01:05:22.060
+Schat in hoeveel data invoer, transformatie, gebeurtenisqueries en rapportages samen verbruiken
+
+01:05:22.060 --> 01:05:25.860
+en test vervolgens hun gecombineerde gedrag in plaats van elke workload afzonderlijk te dimensioneren.
+
+01:05:26.420 --> 01:05:28.160
+Gelijktijdigheid kan het resultaat beïnvloeden.
+
+01:05:28.160 --> 01:05:34.140
+Een inkooptaak die tijdens een rustige test soepel verloopt, kan langer duren wanneer transformaties en ochtendrapportage concurreren
+
+01:05:34.140 --> 01:05:37.400
+om dezelfde capaciteit tijdens de drukste planningsperiode van de fabriek.
+
+01:05:37.500 --> 01:05:38.860
+Ik test die overlap bewust.
+
+01:05:39.100 --> 01:05:43.520
+Voer representatieve data volumes uit met realistische rapportageactiviteit en gebeurtenisqueries
+
+01:05:43.520 --> 01:05:48.540
+en meet vervolgens of de verwerking nog steeds aan de deadlines voldoet en of gebruikers binnen een acceptabele tijd antwoorden ontvangen.
+
+01:05:48.740 --> 01:05:51.260
+Gemiddeld verbruik verklaart niet elke gemiste deadline.
+
+01:05:51.500 --> 01:05:55.480
+Onderzoek pieken en concurrerende taken, want een capaciteitskeuze die een typisch uur aan kan,
+
+01:05:55.480 --> 01:05:59.720
+kan de specifieke beoordeling die inkoop nodig heeft tijdens het korte goedkeuringsvenster alsnog vertragen.
+
+01:06:00.080 --> 01:06:03.520
+Incrementele data invoer verdient meting, geen automatische goedkeuring.
+
+01:06:03.720 --> 01:06:06.320
+Het lezen van alleen wijzigingsrecords kan de werklast verminderen,
+
+01:06:06.540 --> 01:06:10.940
+maar de extractiemethode en de daarop volgende transformaties bepalen of die kleinere invoer daadwerkelijk voorkomt
+
+01:06:10.940 --> 01:06:13.220
+dat veel grotere tabellen gescand of herschreven moeten worden.
+
+01:06:13.460 --> 01:06:15.700
+Volg de wijziging door het volledige verwerkingspad.
+
+01:06:15.900 --> 01:06:20.120
+Een kleine update van de inkoop levert weinig besparing op als elker aan de volledige voorraadtabel opnieuw opbouwt
+
+01:06:20.120 --> 01:06:23.980
+en ongewijzigde records herberekent, simpelweg omdat dat de manier is waarop de eerste versie werkt.
+
+01:06:23.980 --> 01:06:26.460
+Partitiekeuzes vereisen dezelfde praktische test.
+
+01:06:26.600 --> 01:06:31.180
+Het organiseren van grote tabellen op basis van een geschikte datumgrens kan het scannen voor sommige workloads verminderen,
+
+01:06:31.360 --> 01:06:34.060
+terwijl te veel kleine partities de bestandsbeheerwerkzaamheden kunnen verhogen
+
+01:06:34.060 --> 01:06:36.520
+zonder de queries die gebruikers daadwerkelijk uitvoeren te verbeteren.
+
+01:06:36.660 --> 01:06:39.360
+Gebruik representatieve vragen om de layout te beoordelen.
+
+01:06:39.580 --> 01:06:43.480
+Test de gerichte behoefteanalyse van een planner in combinatie met een bredere inkoopanalyse,
+
+01:06:43.680 --> 01:06:48.320
+omdat een opslagkeuze die één query versnelt, een andere query veel meer gegevens kan laten lezen dan verwacht.
+
+01:06:48.560 --> 01:06:50.880
+Retentie verandert die werklast in de loop van de tijd.
+
+01:06:50.880 --> 01:06:57.040
+Schat het opslag- en querygedrag in naarmate de historie groeit, scheid veel gevraagde details van oudere bewaarde gegevens,
+
+01:06:57.180 --> 01:07:00.680
+terwijl elk record toegankelijk blijft voor de doeleinden die het retentiebeleid vereist.
+
+01:07:00.900 --> 01:07:02.780
+Met de kosten van toegang en opslag.
+
+01:07:02.960 --> 01:07:08.020
+Het goedkoop bewaren van oudere records is alleen nuttig als het ondersteunde ophoudpad nog steeds een onderzoek kan beantwoorden
+
+01:07:08.020 --> 01:07:10.540
+binnen de tijd en het verwerkingsbudget dat het bedrijf accepteert.
+
+01:07:10.680 --> 01:07:13.180
+De materiaalkosten vormen slechts een deel van het kostenmodel.
+
+01:07:13.360 --> 01:07:17.340
+Afhankelijk van uw afspraken kunnen partnerdiensten kosten in rekening brengen voor API-toegang of aanroepen,
+
+01:07:17.340 --> 01:07:22.880
+terwijl berichtverwerking, netwerkoverdracht en tussentijdse opslag extra kosten met zich mee kunnen brengen die buiten de capaciteit van het netwerk vallen.
+
+01:07:23.080 --> 01:07:24.960
+Dubbele data brengt ook kosten met zich mee.
+
+01:07:25.180 --> 01:07:29.380
+Elke extra kopie kan opslag, verwerking, toegangscontroles en onderhoud vereisen.
+
+01:07:29.620 --> 01:07:35.600
+Geef daarom elke bewaarde representatie een duidelijk omschreven gebruik in plaats van complete datasets te kopiëren wanneer een ander team een paar velden nodig heeft.
+
+01:07:35.780 --> 01:07:38.460
+Ook voor de onboarding van partners is een expliciet budget nodig.
+
+01:07:38.460 --> 01:07:44.900
+Reserveer tijd voor het verkrijgen van voorbeeld documenten, het interpreteren van overeenkomsten, het testen van mappings en het coördineren van wijzigingen met de leverancier,
+
+01:07:45.120 --> 01:07:49.400
+inclusief de tijd die uw eigen inkoop- en integratiemedewerkers besteden aan het verkrijgen van de goedkeuring van die uitwisseling.
+
+01:07:49.940 --> 01:07:52.260
+Operationele ondersteuning hoort bij die leveringskosten.
+
+01:07:52.500 --> 01:07:56.680
+Schat de benodigde inspanning in om verbindingen te onderhouden en u aan te passen aan wijzigingen van partners,
+
+01:07:56.920 --> 01:08:02.240
+en wijs vervolgens een budgetverantwoordelijke aan in plaats van ervan uit te gaan dat die uren verdwijnen in bestaande ondersteuningsafspraken.
+
+01:08:02.240 --> 01:08:04.800
+Vergelijk ontwerpen met dezelfde bedrijfsvereisten.
+
+01:08:05.020 --> 01:08:10.100
+De nuttige vergelijking betreft de totale kosten om een gestelde deadline te halen onder realistische werklasten,
+
+01:08:10.360 --> 01:08:13.100
+niet de goedkoopste ingestie of de snelste geïsoleerde query.
+
+01:08:13.320 --> 01:08:16.060
+Ik zou die vergelijking eisen voordat ik de toezegging uitbreid.
+
+01:08:16.220 --> 01:08:19.860
+Met de gewenste versheid, de werkdruk en de lopende kosten expliciet vastgelegd,
+
+01:08:19.960 --> 01:08:25.720
+kan de volgende levering klein genoeg blijven om het volledige besluitvormingsproces te testen zonder eerst elke mogelijke verbinding te financieren.
+
+01:08:25.900 --> 01:08:28.900
+Voor de eerste levering zou ik de pompinstallatie als grens behouden.
+
+01:08:28.900 --> 01:08:34.320
+Selecteer een kleine groep leveranciers van afgedichte producten waarvan de leveringen hetzelfde productiegebied ondersteunen
+
+01:08:34.320 --> 01:08:38.920
+en beperk de pilot tot de vraag of de volgorde van morgen moet worden aangepast vanwege een tekort aan afdichtingen.
+
+01:08:39.120 --> 01:08:42.840
+Kies leveranciers die enige variatie vertonen zonder het team te overbelasten.
+
+01:08:43.100 --> 01:08:47.840
+Door één leverancier met gestructureerde verzendberichten en een andere met minder complete updates op te nemen,
+
+01:08:48.040 --> 01:08:52.680
+kunt u de voorgestelde service testen aan de hand van verschillende gegevens binnen een beheersbare operationele scope.
+
+01:08:52.680 --> 01:08:54.420
+Hou het antwoord even specifiek.
+
+01:08:54.420 --> 01:09:00.640
+De pilot moet de toegewezen planner helpen beslissen of een wijziging in de volgorde moet worden voorgesteld voor de deadline voor de middagplanning,
+
+01:09:00.840 --> 01:09:04.780
+in plaats van te proberen elke mogelijke inkoop- en productieinterventie te ondersteunen.
+
+01:09:04.960 --> 01:09:06.420
+Neem de uitzonderingen op in de pilotovereenkomst.
+
+01:09:07.520 --> 01:09:12.920
+Andere plannen, niet gerelateerde materialen en beslissingen buiten dat planningsvenster moeten buiten deze levering blijven,
+
+01:09:13.120 --> 01:09:16.640
+zelfs als iemand erop wijst dat dezelfde verbinding hen uiteindelijk zou kunnen helpen.
+
+01:09:16.820 --> 01:09:19.600
+Besteed vervolgens tijd aan de planner tijdens het bestaande proces.
+
+01:09:19.600 --> 01:09:25.020
+Volg een daadwerkelijke beoordeling vanaf de eerste voorraadcontrole tot en met de telefoontjes en spreadsheet updates
+
+01:09:25.020 --> 01:09:29.100
+en noteer wat de planner raadpleegt voordat hij een beslissing neemt of een vraag onbeantwoord laat.
+
+01:09:29.340 --> 01:09:31.500
+Leg vast wat er tussen de officiële stappen gebeurt.
+
+01:09:31.700 --> 01:09:35.520
+Een telefoontje naar het magazijn kan bijvoorbeeld aangeven dat een geregistreerd saldo gecontroleerd moet worden,
+
+01:09:35.680 --> 01:09:40.060
+terwijl een notitie naast een rij in de spreadsheet kan verklaren waarom de planner de datum van een bepaalde leverancier niet vertrouwt.
+
+01:09:40.200 --> 01:09:42.660
+Vraag wat elk telefoontje bijdraagt aan de beslissing.
+
+01:09:42.660 --> 01:09:51.940
+Noteer de gestelde vraag wie deze beantwoord en waar het antwoord terechtkomt omdat de pilot nuttige oordelen moet behouden in plaats van simpelweg de invoervelden te vervangen.
+
+01:09:52.240 --> 01:09:54.600
+Laat onbeantwoorde vragen in de basislijn staan.
+
+01:09:54.840 --> 01:09:57.840
+Als niemand kan vaststellen of een verzending de vereiste zegelrevisie bevat,
+
+01:09:58.040 --> 01:10:03.220
+noteer dan die onopgeloste lacune in plaats van het handmatige proces te beschrijven alsof het altijd een volledig antwoord oplevert.
+
+01:10:03.400 --> 01:10:05.580
+De spreadsheet verdient ook een zorgvuldige lezing.
+
+01:10:05.580 --> 01:10:14.140
+De formules zijn misschien eenvoudig, maar opmerkingen, kleurconventies en handmatig uitgesloten rijen kunnen operationele regels onthullen die nog niet in het voorgestelde dataproduct zijn opgenomen.
+
+01:10:14.340 --> 01:10:17.120
+Gebruik die basislijn om de eerste oplevering te definiëren.
+
+01:10:17.320 --> 01:10:23.080
+Voor elke productiebehoefte binnen het toepassingsgebied moet het voorbereide product met stofgegevens de relevante inkooporderregel,
+
+01:10:23.100 --> 01:10:28.040
+de inhoud van de zending, de beschikbare voorraad en de productiebehoefte binnen één controleerbare beoordeling koppelen.
+
+01:10:28.220 --> 01:10:30.680
+Gebruik de werkvraag van de planner als uitgangspunt.
+
+01:10:30.680 --> 01:10:41.140
+Beginnend bij de betreffende productieorder van morgen, moet de planner de behoefte kunnen volgen tot de voorgestelde levering zonder meerdere ongerelateerde datasets te hoeven doorzoeken of handmatig partnerreferenties te hoeven vertalen.
+
+01:10:41.320 --> 01:10:43.780
+Het product moet ook onopgeloste relaties bevatten.
+
+01:10:43.780 --> 01:10:52.440
+Waar de inhoud van de zending nog niet met zekerheid aan een orderregel kan worden gekoppeld, moet die ontbrekende koppeling naast de beoordeling worden weergegeven in plaats van de betreffende behoefte als volledig geëvalueerd te presenteren.
+
+01:10:52.640 --> 01:10:55.520
+Bouw een beoordelingsweergave voordat een onderbreking wordt gecreëerd.
+
+01:10:55.520 --> 01:11:03.560
+Geef de pilot-eigenaren een manier om mogelijke uitzonderingen en de bijbehorende documenten te inspecteren met voldoende detail om het voorgestelde antwoord te vergelijken met de beslissing die ze zelf zouden nemen.
+
+01:11:03.780 --> 01:11:05.720
+Voer die weergave eerst in schaduwmodus uit.
+
+01:11:05.920 --> 01:11:14.600
+Het bestaande proces blijft de operationele processen aansturen, terwijl de nieuwe service beoordelingen genereert voor hetzelfde beoordelingsvenster zonder live tekortmeldingen naar de normale werkrij van de planner te sturen.
+
+01:11:14.820 --> 01:11:17.320
+Benoem de personen die deze beoordelingen zullen valideren.
+
+01:11:17.320 --> 01:11:26.480
+De productieplanner moet beoordelen of de gemarkeerde behoefte aandacht vereist, terwijl een inkoper en een magazijnvertegenwoordiger beschikbaar moeten zijn om betwiste leveringsverklaringen en de voorraadgeschiktheid te controleren.
+
+01:11:27.380 --> 01:11:29.980
+Bekijk de gevallen terwijl de context nog beschikbaar is.
+
+01:11:30.400 --> 01:11:38.400
+Als het team wacht tot het einde van de week, kan een snelle telefonische bevestiging of een niet geregistreerde observatie in het magazijn moeilijk nauwkeurig uit het geheugen te reconstrueren zijn.
+
+01:11:38.640 --> 01:11:42.280
+Leg meningsverschillen vast als specifieke vragen, niet als algemene indrukken.
+
+01:11:42.280 --> 01:11:50.460
+Een planner die een mogelijke uitzondering afwijst, moet het ontbrekende feit of de onjuiste relatie identificeren en de beoordelaar moet een fout onderscheiden van een legitiem verschil van oordeel.
+
+01:11:50.640 --> 01:11:54.540
+Vraag de schaduwoperatie niet om zichzelf te bewijzen door middel van een gepolijste demonstratie.
+
+01:11:54.720 --> 01:12:02.380
+Hou de bestaande controles gaande via reguliere planningsbeoordelingen, inclusief gevallen waarin de verwachte levering verandert en gevallen waarin de nieuwe dienst geen tekort constateert.
+
+01:12:02.600 --> 01:12:05.620
+Dat geeft de pilot een concrete basis voor een acceptatiegesprek.
+
+01:12:05.620 --> 01:12:14.660
+Voordat live waarschuwingen worden ingeschakeld, moeten de verantwoordelijken het erover eens zijn dat de door hem beoordeelde gevallen rechtvaardigen dat dit specifieke beslissingspad een plaats krijgt in de dagelijkse bedrijfsvoering.
+
+01:12:14.960 --> 01:12:16.580
+Uitbreiding vereist eigen bewijs.
+
+01:12:16.740 --> 01:12:22.560
+De volgende vraag is niet of een andere fabriek het rapport wil, maar of de pilot voldoende vertrouwen heeft gewonnen om een bredere operationele inzet te ondersteunen.
+
+01:12:22.700 --> 01:12:26.680
+Ik zou die betrokkenheid beoordelen op basis van de prestaties bij besluitvorming, niet op basis van het aantal rapportages.
+
+01:12:26.680 --> 01:12:34.440
+Een planner die elke ochtend het rapport opent, zegt dat hij het heeft geraadpleegd, maar dat bewijst niet of de informatie hem heeft geholpen een probleem te herkennen of er tijdig op te reageren.
+
+01:12:34.740 --> 01:12:36.900
+Dekking vereist een noemer die het bedrijf herkent.
+
+01:12:37.140 --> 01:12:45.900
+Meet hoeveel van de overeengekomen leveranciers stroom naar de productie de dienst kan beoordelen en maak onderscheid tussen complete beoordelingen en vereisten waarbij een essentiële verbinding of bron ontbreekt.
+
+01:12:46.120 --> 01:12:48.540
+Middel de hiaten die urgent werkt beïnvloeden niet weg.
+
+01:12:48.760 --> 01:12:54.500
+Dekking over alle open inkooplijnen kan er veelbelovend uitzien, terwijl de vereisten voor de volgende shift slecht vertegenwoordigd blijven.
+
+01:12:54.500 --> 01:12:58.100
+Rapporteer de dekking daarom op basis van de beslissingen die daadwerkelijk binnen de scoop vallen.
+
+01:12:58.380 --> 01:13:02.380
+Actualiteit moet aantonen dat aan de overeengekomen leeftijdsgrenzen voor bewijsmateriaal wordt voldaan.
+
+01:13:02.560 --> 01:13:11.940
+Tel beoordelingen die worden ondersteund door voldoende actuele input en identificeer welke bron het vaakst een beoordeling buiten de toegestaande leeftijd laat, in plaats van alleen een gemiddeld vernieuwingsinterval te rapporteren.
+
+01:13:12.080 --> 01:13:14.840
+Het matchpercentage vereist een even expliciete definitie.
+
+01:13:15.020 --> 01:13:20.620
+Rapporteer het aandeel relevante records dat is gematcht via goedgekeurde relaties, waarbij automatisch goedgekeurde matches worden gescheiden van onopgeloste kandidaten.
+
+01:13:20.620 --> 01:13:24.520
+Een hoog percentage beloont dus niet het stilzwijgend accepteren van onzekere identiteiten.
+
+01:13:25.040 --> 01:13:28.260
+Verzoeningslacunes en kwaliteitsachterstanden onthullen verschillende zwakke punten.
+
+01:13:28.460 --> 01:13:34.620
+Hou onverklaarde kwantiteitsverschillen bij, samen met onopgeloste problemen, inclusief hun ouderdom en de getroffen vereisten,
+
+01:13:34.880 --> 01:13:39.420
+want een kleine achterstand kan nog steeds het ene probleem bevatten dat een beslissing van morgen in de weg staat.
+
+01:13:39.660 --> 01:13:42.760
+Meet vervolgens de uitzonderingen als beslissingen die aandacht vereisen.
+
+01:13:42.760 --> 01:13:50.380
+Precisie betekent het percentage gemelde uitzonderingen dat beoordelaars gerechtvaardigd achten op basis van de overeengekomen regel en het beschikbare bewijsmateriaal toen het systeem ze meldde.
+
+01:13:50.560 --> 01:13:53.580
+Alleen de uitkomst zegt niets over de vraag of een waarschuwing aandacht verdiende.
+
+01:13:53.820 --> 01:13:58.260
+Als de planner succesvol ingrijpt en de productie doorgaat, betekent dat niet dat de waarschuwing onterecht was.
+
+01:13:58.660 --> 01:14:02.220
+Evaluatie vereist dus de oorspronkelijke melding en de daarop geregistreerde reactie.
+
+01:14:02.400 --> 01:14:04.760
+Gemiste gevallen vereisen dat er verder wordt gekeken dan de uitzonderingslijst.
+
+01:14:04.760 --> 01:14:14.840
+Vergelijk de werkelijke planningsproblemen en handmatige interventies met wat de dienst heeft gedetecteerd en identificeer vervolgens gevallen die gemeld hadden moeten worden maar niet zijn gemeld, inclusief gevallen die aanvankelijk door niemand als tekorten zijn geregistreerd.
+
+01:14:14.980 --> 01:14:18.740
+De tijd die nodig is om een reactie te bevestigen, meet of iemand snel op de hoogte wordt gesteld.
+
+01:14:18.980 --> 01:14:27.700
+Meet de tijd vanaf het aanmaken van een uitzondering tot de expliciete acceptatie door een eigenaar en maak onderscheid tussen dit interval en de tijd die wordt besteed aan het onderzoeken en goedkeuren van een reactie na acceptatie.
+
+01:14:27.700 --> 01:14:30.700
+De resterende tijd om te handelen geeft die snelheid operationele betekenis.
+
+01:14:30.700 --> 01:14:38.660
+Noteer de resterende tijdspannen waarin de uitzondering zich voordoet en wanneer iemand deze accepteert, want een snelle bevestiging heeft weinig zin als de bruikbare reactietijd al voorbij is.
+
+01:14:38.820 --> 01:14:41.760
+Ik zou de verdelingen onderzoeken in plaats van op gemiddelde te vertrouwen.
+
+01:14:41.940 --> 01:14:50.720
+Scheid urgente gevallen van gevallen met een langere termijn en inspecteer de traagste reacties, aangezien een comfortabel gemiddelde de uitzonderingen kan verbergen waarbij de fabriek herhaaldelijk haar resterende opties verliest.
+
+01:14:51.280 --> 01:14:54.720
+Operationele resultaten horen met enige terughoudendheid thuis in de evaluatie.
+
+01:14:54.720 --> 01:15:03.600
+Hou materiële verstoringen, spoedkosten en leveringsprestaties bij voor de betreffende stroom, maar onderzoek ook de andere veranderingen die de verschuivingen in die indicatoren gedurende dezelfde periode zouden kunnen verklaren.
+
+01:15:03.760 --> 01:15:07.100
+Een lagere spoedfactuur bewijst niet dat de zichtbaarheid is verbeterd.
+
+01:15:07.220 --> 01:15:12.800
+Andere vraag, minder problemen met leveranciers of de beslissing om latere voltooiing te accepteren, kunnen ook de uitgaven verlagen.
+
+01:15:13.100 --> 01:15:16.420
+Inspecteer dus de gevallen achter het totaal voordat u de verandering toeschrijft.
+
+01:15:17.100 --> 01:15:18.760
+Leveringsprestaties vereisen dezelfde discipline.
+
+01:15:19.060 --> 01:15:22.800
+Scheid de aankomstprestaties van leveranciers van de productievoltooiing en de levering aan de klant.
+
+01:15:22.800 --> 01:15:28.540
+Onderzoek vervolgens waar een reactie op een uitzondering plausibel van invloed was op een resultaat, in plaats van de dienst de eer te geven voor elke verbetering.
+
+01:15:28.780 --> 01:15:31.560
+Correcties van de planner leveren bewijs voor het verbeteren van de dienst.
+
+01:15:31.760 --> 01:15:39.440
+Wanneer iemand een melding afwijst, leg dan vast of de oorzaak een onjuiste match, een foutieve regel, ontbrekend bewijsmateriaal of een verschil in de toegepaste operationele beoordeling betreft.
+
+01:15:39.700 --> 01:15:41.840
+Afwijzing mag de regel niet automatisch wijzigen.
+
+01:15:41.840 --> 01:15:50.160
+Vergelijk de uitleg van de planner met het bewijsmateriaal en de overeengekomen beslissingsgrens en bepaal vervolgens of het systeem gecorrigeerd moet worden of dat de casus een onopgeloste beleidsvraag aan het licht brengt.
+
+01:15:50.320 --> 01:15:53.020
+Stuur bevestig de defecten terug naar de betreffende verantwoordelijke.
+
+01:15:53.200 --> 01:16:01.120
+Een onjuiste onderdeelrelatie vereist een correctie in de mapping, terwijl een ongepaste trigger een regelwijziging vereist, waarbij elke voorgestelde wijziging gekoppeld moet worden aan de afgewezen gevallen die deze rechtvaardigen.
+
+01:16:01.120 --> 01:16:04.260
+Controleer deze wijzigingen aan de hand van eerder beoordeelde gevallen.
+
+01:16:04.460 --> 01:16:13.620
+Bevestig dat de reparatie het oorspronkelijke defect verhelpt zonder andere reële risico's te verbergen en controleer vervolgens of dezelfde afwijzingsreden terugkeert tijdens latere planningsbeoordelingen na de release.
+
+01:16:13.860 --> 01:16:16.860
+Deze maatregelen moeten aantonen waar het vertrouwen nog niet is verdiend.
+
+01:16:16.980 --> 01:16:25.160
+Voordat ik de resultaten accepteer, daag ik de dienst bewust uit met een casus die de aannames ervan op de proef stelt en controleer ik of de uitzondering de planner nog steeds een verdedigbare beslissing geeft.
+
+01:16:25.380 --> 01:16:28.840
+Laten we de casus van de pompinstallatie met een gedeeltelijke levering eens nader bekijken.
+
+01:16:28.840 --> 01:16:38.080
+In deze hypothetische test dekt de verzendmelding van de leverancier slechts een deel van de openstaande bestelling van zegels, terwijl de planner bij de volgende beoordeling nog steeds een antwoord nodig heeft over de assemblagevolgorde van morgen.
+
+01:16:38.280 --> 01:16:41.200
+De melding komt binnen via de overeengekomen EDI-verbinding.
+
+01:16:41.420 --> 01:16:50.300
+De intake bewaart het document en de voorbereide gegevens worden in het systeem ingevoerd met verwijzingen die de opgegeven hoeveelheid zegels koppelen aan de leverancier, de zending en de inkooporderregel.
+
+01:16:50.540 --> 01:16:53.060
+Vervolgens stuurt de leverancier dezelfde melding opnieuw.
+
+01:16:53.060 --> 01:17:03.440
+De documentidentiteit en inhoud komen overeen met de geaccepteerde inzending, waardoor de verwerking een nieuwe levering van dezelfde verklaring herkent en voorkomt dat die hoeveelheid twee keer in het verzendmodel verschijnt.
+
+01:17:03.600 --> 01:17:06.440
+De bewaarde kopie registreert die tweede aankomst nog steeds.
+
+01:17:06.700 --> 01:17:16.480
+Voor de beoordeling van de planner blijft echter één opgegeven verzendhoeveelheid gekoppeld aan een deel van de inkoopverplichting, waardoor het niet verzonde saldo apart blijft in plaats van dat de hele regel als verzonden wordt weergegeven.
+
+01:17:16.740 --> 01:17:20.100
+Vervolgens levert de API van de transporteur een herziene aankomstschatting.
+
+01:17:20.280 --> 01:17:28.500
+De zending wordt bij het overslagdepot geplaatst en de verwachte aankomst in de fabriek wordt voorspeld nadat de eerste assemblagebewerking de zegels nodig heeft, waardoor de verwachte dekking voor die behoefte verandert.
+
+01:17:28.680 --> 01:17:31.540
+De inkoopverplichting is met die voorspelling niet gewijzigd.
+
+01:17:31.640 --> 01:17:42.260
+De beoordeling toont nu de geaccepteerde aankoopdatum naast de latere verwachting van de transporteur, waardoor de planner precies kan zien welke gegevens de risico's veroorzaken zonder het verschil te interpreteren als een herziene overeenkomst.
+
+01:17:42.260 --> 01:17:46.580
+De voorraadberekening evalueert vervolgens de reeds in de fabriek geregistreerde voorraad.
+
+01:17:46.700 --> 01:17:56.120
+De badge die op inspectie wacht, wordt uitgesloten van de bruikbare voorraad en de afdichtingen die voor ander werk zijn gereserveerd, worden behouden in plaats van aan te nemen dat deze hoeveelheden de eerste assemblageorder kunnen dekken.
+
+01:17:56.300 --> 01:17:59.420
+Dit resulteert in een kleiner beschikbaar saldo voor de betreffende vraag.
+
+01:17:59.620 --> 01:18:07.880
+Door de resterende behoefte toe te passen in de overeengekomen toewijzingsvolgorde blijkt dat de eerste bewerking onvoldoende dekking biedt, terwijl een latere bewerking na de verwachte levering nog wel afdichtingen zou kunnen ontvangen.
+
+01:18:07.880 --> 01:18:11.640
+De uitzondering identificeert die eerste behoefte, niet de gehele inkooporder.
+
+01:18:11.860 --> 01:18:21.760
+De ondersteunende beoordeling koppelt de niet gedekte hoeveelheid aan de gedeeltelijke levering en de resterende bruikbare voorraad met de schatting van de transporteur, waarmee wordt verklaard waarom de verwachte inkomende levering de benodigde tijd voor de bewerking niet langer dekt.
+
+01:18:21.920 --> 01:18:24.720
+De toegewezen planner ontvangt nu een casus die hij kan onderzoeken.
+
+01:18:24.920 --> 01:18:34.440
+Hij neemt de verantwoordelijkheid op zich en bekijkt de gekoppelde gegevens, waarbij hij controleert of het tekort betrekking heeft op de nog benodigde hoeveelheid en niet op reeds verbruikte afdichtingen of voorraad die bij een andere levering hoort.
+
+01:18:34.440 --> 01:18:38.100
+Voor deze test stelt de planner voor om eerst een andere pomporder te plaatsen.
+
+01:18:38.300 --> 01:18:46.640
+Die vervangende order vereist geen vertraagde zegel, maar het voorstel doorloopt nog steeds de planningscontrole om te bepalen of de benodigde resources en de daarop volgende bewerkingen passen.
+
+01:18:46.840 --> 01:18:50.200
+De berekening vindt een werkbare volgorde onder de gestelde aannames.
+
+01:18:50.440 --> 01:18:59.920
+De assemblage die afhankelijk is van de zegel wordt later uitgevoerd, de vervangende werkzaamheden worden in het eerdere tijdslot geplaatst en de verplaatste bewerkingen worden gecontroleerd in plaats van het succes alleen op basis van de assemblagelijn te beoordelen.
+
+01:19:00.080 --> 01:19:02.800
+Een aanname vereist bijzondere aandacht voor goedkeuring.
+
+01:19:02.800 --> 01:19:12.100
+De vertraagde zegels moeten bruikbaar zijn voor het herzienen assemblage tijdslot, dus de voorgestelde reactie blijft afhankelijk van die beschikbaarheidstijd in plaats van van het bereiken van de gate door de transporteur.
+
+01:19:12.280 --> 01:19:15.660
+De planner dient deze exacte volgorde wijziging ter goedkeuring in.
+
+01:19:15.820 --> 01:19:26.340
+De productiemanager beoordeelt de getroffen orders en de voorwaardelijke leveringsaanname en keurt vervolgens de voorgestelde planversie goed in plaats van toestemming te geven voor ongespecificeerde wijzigingen gedurende de volgende shift.
+
+01:19:26.560 --> 01:19:30.120
+De uitvoering controleert de huidige planningsgegevens voordat de wijziging wordt toegepast.
+
+01:19:30.120 --> 01:19:39.260
+In deze hypothetische run is geen enkele getroffen bewerking gestart en komen de relevante toewijzingen nog steeds overeen met de goedgekeurde aannames, dus de ondersteunde planningsinterface accepteert de volgorde.
+
+01:19:39.460 --> 01:19:42.480
+De workflow registreert de geretourneerde transactiereferentie.
+
+01:19:42.680 --> 01:19:50.240
+Goedkeuring alleen lost het tekortprobleem niet op, omdat de zegels nog steeds ontbreken en de herziende procedure nog steeds afhankelijk is van hun uiteindelijke ontvangst en vrijgave voor gebruik.
+
+01:19:50.240 --> 01:19:54.160
+De planner kan nu onderscheid maken tussen voltooide acties en de resterende risico's.
+
+01:19:54.320 --> 01:20:01.820
+De volgordewijziging is uitgevoerd, terwijl de uitzondering de leveringsvoorwaarden behoudt die nog bevestiging vereist voordat de vertraagde assemblage volgens plan kan worden voortgezet.
+
+01:20:02.000 --> 01:20:05.080
+Dat is een veel eisender resultaat dan een succesvolle documentinvoer.
+
+01:20:05.080 --> 01:20:15.700
+De test volgt één opgegeven hoeveelheid via een dubbele indiening, een gedeeltelijke orderallocatie, een gewijzigde aankomstverwachting en een goedgekeurde reactie, zonder dat het bewijsmateriaal voor elke stap verloren gaat.
+
+01:20:16.020 --> 01:20:18.480
+Toch heeft het succesvolle traject nog steeds een grens.
+
+01:20:18.680 --> 01:20:25.380
+Elke verbinding in deze test zou correct kunnen werken, terwijl de beoordeling beperkt blijft door wat de deelnemende bedrijven daadwerkelijk rapporteren.
+
+01:20:25.560 --> 01:20:29.060
+Dit roept de vraag op wat deze architectuur redelijkerwijs kan beweren te weten.
+
+01:20:29.280 --> 01:20:33.980
+Een volledig overzicht van gerapporteerde activiteiten laat nog steeds niet gerapporteerde activiteiten buiten uw kennis.
+
+01:20:33.980 --> 01:20:41.980
+Dat is de grens die ik schriftelijk zou vastleggen wanneer het bedrijf de dienst accepteert, omdat een succesvolle integratie anders een vertrouwen kan scheppen dat verder rijk dan het beschikbare bewijsmateriaal.
+
+01:20:43.680 --> 01:20:45.100
+Leverancierscapaciteit is daar een voorbeeld van.
+
+01:20:45.300 --> 01:20:58.180
+Tenzij uw overeenkomst betrouwbare capaciteitsinformatie bevat en de geaccepteerde leveringsbelofte niet onthult of de leverancier voldoende apparatuur, tijd of personeel heeft gereserveerd om de bestelling te kunnen uitvoeren naast de bestellingen van andere klanten, is zelfs een capaciteitscijfer een afgebakende rijkwijte nodig.
+
+01:20:58.180 --> 01:21:08.940
+Een leverancier kan beschikbare uren voor één productiegebied rapporteren zonder de beperkingen op het gebied van gereedschap te vermelden die van invloed zijn op uw specifieke keurmerk, waardoor het cijfer ongeschikt is om die verplichting onafhankelijk te beoordelen.
+
+01:21:09.100 --> 01:21:11.500
+Een onderaannemer creëert een andere blinde vlek.
+
+01:21:11.680 --> 01:21:20.580
+Als een leverancier afhankelijk is van een extern proces en de voortgang daarvan niet rapporteert, kan uw beoordeling niet vaststellen of dat proces de levering bedreigt voordat de leverancier een probleem erkent.
+
+01:21:20.580 --> 01:21:23.880
+Beschouw die onzekerheid als onbekend, niet als een bevestigde vertraging.
+
+01:21:24.040 --> 01:21:32.140
+De dienst kan het ontbreken van bewijsmateriaal stroomopwaarts vaststellen, maar mag geen geruststellende status creëren of een verstoring suggereren simpelweg omdat er geen directe observatie mogelijk is.
+
+01:21:32.300 --> 01:21:34.700
+Transport dekking vereist een even eerlijke grens.
+
+01:21:34.900 --> 01:21:43.300
+Als een partner tijdens het transport van vervoerder wisselt zonder de volgende referentie te verstrekken, kan het laatste traject buiten uw waargenomen dekking vallen, zelfs als eerdere mijlpalen wel zijn voltooid.
+
+01:21:43.500 --> 01:21:45.440
+Die kloof behoort tot het specifieke transport.
+
+01:21:45.660 --> 01:21:49.700
+Het toevoegen van een carrierverbinding garandeert geen dekking voor elke dienst die de carrier aanbiedt.
+
+01:21:49.700 --> 01:21:54.660
+Daarom moet bij de acceptatie worden vastgesteld welke accounts, routes en overdrachten de verbinding daadwerkelijk kan vertegenwoordigen.
+
+01:21:54.820 --> 01:21:58.220
+Ik zou een klassificatie van bewijsmateriaal gedurende de hele beoordeling handhaven.
+
+01:21:58.360 --> 01:22:08.260
+Een leveranciersbelofte geeft een intentie weer, een geverifieerde gebeurtenis registreert een voorval binnen de aangegeven verificatieomvang en een berekende schatting geeft een verwachting weer die is afgeleid van geïdentificeerde input.
+
+01:22:08.800 --> 01:22:10.560
+Verificatie vereist ook een benoemde methode.
+
+01:22:10.780 --> 01:22:18.200
+Een scan van een pakket kan verifiëren dat een handling unit in het bezit van de carrier is gekomen volgens dienstproces, zonder de inhoud of de staat van elk pakket in de unit te verifiëren.
+
+01:22:18.200 --> 01:22:20.680
+Een schatting brengt een andere verantwoordelijkheid met zich mee.
+
+01:22:20.860 --> 01:22:30.320
+Degene die de berekening uitvoert, moet de input en het toegestane gebruik ervan definiëren, terwijl de beoordeling ervoor zorgt dat de output onderscheidbaar blijft van iets waartoe een zakenpartner zich heeft verbonden of wat fysiek is waargenomen.
+
+01:22:30.720 --> 01:22:33.620
+Deze onderscheidingen moeten zichtbaar blijven na aggregatie.
+
+01:22:33.840 --> 01:22:39.400
+Als een beschikbaarheidsbeoordeling de waargenomen voorraad combineert met de beloofde levering en de geschatte verwerkingstijd,
+
+01:22:39.620 --> 01:22:45.660
+erft de conclusie deze afhankelijkheden in plaats van dat deze wordt geverifieerd simpelweg omdat de berekening succesvol is afgerond.
+
+01:22:45.660 --> 01:22:50.520
+Fabric ondersteunt dit analytische werk. Het neemt geen operationele autoriteit over.
+
+01:22:50.740 --> 01:22:54.500
+De rol van dit onderdeel is om bewijsmateriaal in een bruikbare analytische structuur te brengen,
+
+01:22:54.640 --> 01:22:59.300
+de relevante zakelijke relaties te verbinden en beoordelingen te produceren waarvan de basis open blijft voor inspectie.
+
+01:22:59.420 --> 01:23:02.540
+De operationele eigenaren behouden de controle over hun administratie.
+
+01:23:02.720 --> 01:23:05.140
+Inkoop bepaalt de geaccepteerde leveringsafspraken.
+
+01:23:05.380 --> 01:23:13.700
+De relevante voorraadprocessen bepalen de voorraadtransacties en de specialistische planning blijft verantwoordelijk voor het testen van de beperkingen die in het planningsmodel zijn opgenomen.
+
+01:23:13.700 --> 01:23:16.940
+Ik zou deze grenzen onderdeel maken van de goedkeuring voor uitbreiding.
+
+01:23:17.100 --> 01:23:22.400
+Voordat een andere fabriek zich aansluit, moet er bewijs worden geleverd dat de aangeleverde gegevens overeenkomen op het niveau dat nodig is voor de besluitvorming,
+
+01:23:22.500 --> 01:23:25.660
+in plaats van ervan uit te gaan dat de acceptatie van de eerste fabriek automatisch wordt overgedragen.
+
+01:23:25.800 --> 01:23:28.480
+De operationele verantwoordelijkheid vereist een aparte toets.
+
+01:23:28.700 --> 01:23:35.840
+Vraagt de nieuwe fabriek om aan te tonen wie een betwiste beoordeling oplost en wie de verantwoordelijkheid draagt wanneer een uitzondering de afdelingsgrenzen overschrijdt,
+
+01:23:35.980 --> 01:23:39.780
+aan de hand van een daadwerkelijke operationele evaluatie in plaats van een organigram.
+
+01:23:39.780 --> 01:23:42.580
+Herstel verdient een eigen bewijs van acceptatie.
+
+01:23:42.780 --> 01:23:48.340
+Laat de uitgebreide dienst herstellen van een onderbroken verbinding en aantonen dat de herstelde resultaten betrouwbaar blijven,
+
+01:23:48.540 --> 01:23:52.360
+inclusief eventueel nieuw partnergedrag dat afwijkt van de reeds bestaande verbindingen.
+
+01:23:52.480 --> 01:23:55.660
+Een geslaagde toets moet een gedefinieerde rijkwijte autoriseren.
+
+01:23:55.860 --> 01:23:59.900
+Het toevoegen van een extra leverancier of materiaalsoort kan andere beperkingen met zich meebrengen.
+
+01:24:00.100 --> 01:24:03.860
+Daarom moet bij de goedkeuring van een uitbreiding worden gespecificeerd wat het bewijsmateriaal ondersteunt,
+
+01:24:03.860 --> 01:24:06.240
+in plaats van zomaar alles wat erna komt te liggen te vertrouwen.
+
+01:24:06.240 --> 01:24:08.740
+Mislukte controlepunten moeten de toezegging beperken.
+
+01:24:08.900 --> 01:24:12.920
+Een verbinding kan in evaluatie blijven zonder een operationele afhankelijkheid te worden,
+
+01:24:13.180 --> 01:24:17.080
+waardoor het team de tekortkommingen kan oplossen voordat planners op de antwoorden moeten vertrouwen.
+
+01:24:17.260 --> 01:24:18.580
+De laatste grens is tijd.
+
+01:24:18.880 --> 01:24:22.400
+Zelfs met geaccepteerde gegevens, toegewezen verantwoordelijkheid en bewezen herstel,
+
+01:24:22.600 --> 01:24:26.200
+ondersteunt de dienst een specifieke interventie alleen als het bewijsmateriaal binnenkomt
+
+01:24:26.200 --> 01:24:28.820
+voordat die interventie niet langer praktisch uitvoerbaar is voor de fabriek.
+
+01:24:28.920 --> 01:24:32.840
+Betrouwbaar bewijsmateriaal moet de planner bereiken zolang een reactie nog mogelijk is.
+
+01:24:32.840 --> 01:24:36.780
+Als de eerste betrouwbare waarschuwing voor een tekort binnenkomt nadat de afdichtingen op zijn,
+
+01:24:36.940 --> 01:24:38.200
+blijft de productie stil liggen.
+
+01:24:38.360 --> 01:24:41.640
+Hoe zorgvuldig het systeem de oorzaak ook uitlegt en de bronnen documenteert?
+
+01:24:41.920 --> 01:24:45.580
+Waar gaat die kans verloren in uw eigen data-overdracht van leverancier naar productie?
+
+01:24:45.740 --> 01:24:48.480
+Ik wil graag de moeilijkste lacune die u probeert op te lossen vergelijken,
+
+01:24:48.660 --> 01:24:50.560
+met name waar het bewijsmateriaal wel bestaat,
+
+01:24:50.740 --> 01:24:54.280
+maar de verantwoordelijke persoon bereikt nadat de mogelijkheid tot reageren is verstreken.
+
+01:24:54.280 --> 01:24:59.280
+ZANG EN MUZIEK

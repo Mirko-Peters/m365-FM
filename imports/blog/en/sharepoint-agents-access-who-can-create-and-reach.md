@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-11
 topics: [sharepoint-agents, copilot-governance, sharepoint-permissions, agent-sprawl]
+video: Cmf3-Vf1lMs
+video_title: "Why Your SharePoint Agent Leaks Data (And How to Fix It)"
+video_date: 2026-10-26
 keypoints:
   - "Agents in SharePoint are .agent files, and only users who can create or access files on a site can create or access agents there."
   - "Responses depend on each user's access to the data sources, so a user without access to a referenced site gets answers without that content."

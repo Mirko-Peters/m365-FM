@@ -78,7 +78,7 @@ jobs:
           if git diff --cached --quiet; then echo "Nichts Neues zu speichern" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git commit -q -m "Lernpfad-Abschlusstest: Fragen (oeffentlich) und verschluesselte Antwortschluessel"
           for i in 1 2 3 4 5; do
-            if git pull --rebase -q origin "$BRANCH"; then
+            if git pull --rebase --autostash -q origin "$BRANCH" && python3 tools/git_sync_check.py; then
               if git push -q origin "HEAD:$BRANCH"; then echo "Gespeichert auf $BRANCH" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
             else
               git rebase --abort 2>/dev/null || true

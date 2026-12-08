@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-24
 topics: [copilot-studio, dataverse, azure-sql-database]
+video: CmgpXBIFnz8
+video_title: "Microsoft Copilot Studio: Build AI Agents Without Coding"
+video_date: 2026-11-25
 keypoints:
   - "Copilot Studio is a low-code studio at copilotstudio.microsoft.com for building agents and workflows and publishing them to Teams, Microsoft Copilot, websites and mobile apps."
   - "Microsoft's What's new page, last updated 2026-11-12, lists Azure SQL tables (August 2026) and Dataverse tables (September 2026) as knowledge sources."

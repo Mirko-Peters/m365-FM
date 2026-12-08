@@ -1,0 +1,2572 @@
+WEBVTT
+
+00:00:01.230 --> 00:00:03.550
+Ja, willkommen beim Microsoft 65 Podcast.
+
+00:00:04.530 --> 00:00:06.350
+Künstliche Intelligenz verändert dies.
+
+00:00:06.750 --> 00:00:11.110
+Softwareentwicklung mit einer Geschwindigkeit, die wir so selten zuvor erlebt haben.
+
+00:00:11.590 --> 00:00:16.530
+Vier Jahrzehnte lang schrieben Entwickler Anwendungen, indem sie genau definierten, was die Software tun sollte.
+
+00:00:16.690 --> 00:00:21.230
+Eingaben, Geschäftsregeln, APIs, Datenbank-Schnittstellen, Ausgaben, draben.
+
+00:00:22.030 --> 00:00:27.830
+Dann kam generative KI und plötzlich konnten Entwickler Code generieren, unbekannte Systeme erklären,
+
+00:00:27.830 --> 00:00:33.470
+Tests erstellen, Anwendungen debuggen und über natürliche Sprache mit Entwicklungsumgebungen interagieren.
+
+00:00:34.010 --> 00:00:36.290
+Aber das könnte erst der Anfang sein, sein.
+
+00:00:37.710 --> 00:00:44.630
+Wir bewegen uns nun auf eine KI-Agenten-Software zu, die Ziele durch den Einsatz von Tools logisch durchdenken,
+
+00:00:45.010 --> 00:00:49.830
+den Kontext wahren, mit anderen Agenten interagieren und potenziell komplexe Arbeitsabläufe
+
+00:00:49.830 --> 00:00:55.050
+mit viel weniger direkten, menschlichen Anweisungen ausführen kann.
+
+00:00:55.050 --> 00:00:58.190
+Was bedeutet das also für Entwickler?
+
+00:00:59.330 --> 00:01:05.770
+Macht uns die KI einfach nur schneller oder verändert sie grundlegend, was Softwareentwicklung eigentlich ist
+
+00:01:05.770 --> 00:01:13.290
+und wo passen Technologien wie .NET, das Microsoft-Agent-Framework, KI-Modelle, Tools und so weiter,
+
+00:01:13.590 --> 00:01:17.690
+sowie Agenten-Architekturen in diese neue Welt?
+
+00:01:17.690 --> 00:01:20.190
+Heute wird mir André Balteri.
+
+00:01:20.650 --> 00:01:26.530
+Zur Seite stehen Microsoft-MVP und Spezialist für Softwareentwicklung mit mehr als zwei Jahrzehnten Erfahrung in der Entwicklung.
+
+00:01:26.970 --> 00:01:27.310
+Entwicklung.
+
+00:01:28.350 --> 00:01:34.070
+André hat zudem mit Teams in Brasilien, den USA, Indien, England und den Niederlanden zusammengearbeitet
+
+00:01:34.070 --> 00:01:40.690
+und wurde für seine Beiträge zur technischen Community beeindruckende 14 Mal mit dem Microsoft-MVP-Award ausgezeichnet.
+
+00:01:40.690 --> 00:01:48.950
+Zu seinen Fachgebieten gehören künstliche Intelligenz, das Microsoft-Agent-Framework, .NET und Softwareentwicklung.
+
+00:01:49.750 --> 00:01:52.510
+André, willkommen beim Microsoft-65-Podcast.
+
+00:01:53.690 --> 00:01:56.250
+Danke, Mirko. Es ist mir ein Vergnügen, heute hier zu sein.
+
+00:01:57.810 --> 00:01:58.290
+Ich danke dir.
+
+00:01:58.550 --> 00:02:01.590
+Das ist großartig. Also 14 Mal der MVP-Award.
+
+00:02:01.710 --> 00:02:04.490
+Äh, 14 Mal. Das ist eine lange Zeit.
+
+00:02:04.490 --> 00:02:11.270
+Ja. Bevor wir über KI sprechen, nehmen wir uns mit zurück ins Jahr 2003.
+
+00:02:12.070 --> 00:02:15.190
+Wie sah Softwareentwicklung aus, als du angefangen hast?
+
+00:02:16.310 --> 00:02:19.150
+Ja, nun. Das ist schön. Ist das jetzt eine Frage?
+
+00:02:20.870 --> 00:02:24.310
+Denn ich habe 2003 mit .NET angefangen.
+
+00:02:24.990 --> 00:02:26.450
+Quasi seit den Anfängen von .NET.
+
+00:02:27.810 --> 00:02:29.990
+Und die Dinge waren völlig anders.
+
+00:02:29.990 --> 00:02:36.090
+Damals hatten wir nicht so viele Informationen über Softwareentwicklung.
+
+00:02:39.090 --> 00:02:46.650
+Das Internet selbst steckte noch in der Entstehung und es war sehr, sehr schwierig, damals etwas Neues zu lernen.
+
+00:02:50.640 --> 00:02:58.840
+Ich erinnere mich, dass ich offizielle Microsoft-Schulungen kaufen und an Wochenenden in eine andere Stadt reisen musste,
+
+00:02:59.240 --> 00:03:02.360
+um an einer Schulung teilzunehmen, weil es verrückt war.
+
+00:03:02.360 --> 00:03:07.500
+Also, man hatte im Grunde keinen Zugang zu irgendwelchen Informationen.
+
+00:03:10.230 --> 00:03:13.050
+Und dann, ich bin mir nicht sicher, ob du davon wusstest,
+
+00:03:13.050 --> 00:03:21.050
+aber Microsoft hatte ein sehr populäres Schulungszentrum namens MSDN.
+
+00:03:23.610 --> 00:03:27.050
+Microsoft Developer Network.
+
+00:03:30.410 --> 00:03:32.370
+Vor Microsoft war Learn.
+
+00:03:32.370 --> 00:03:37.330
+Der Ort, an dem man ging, wenn man etwas von Microsoft lernen wollte.
+
+00:03:38.710 --> 00:03:39.830
+Das war fantastisch.
+
+00:03:41.530 --> 00:03:42.790
+Also fing dort alles an.
+
+00:03:43.530 --> 00:03:49.210
+Seitdem arbeite ich mit C-Sack-Mats.net und es ist wirklich cool.
+
+00:03:50.810 --> 00:03:51.470
+Es ist meine Leidenschaft.
+
+00:03:51.470 --> 00:03:58.800
+Du hast den Wandel von Desktop-Anwendungen hin zum Web, zu Mobile-Cloud-Containern,
+
+00:03:59.140 --> 00:04:01.860
+Microservices, Serverless und jetzt KI erlebt.
+
+00:04:04.150 --> 00:04:06.850
+Fühlt sich der aktuelle KI-Wandel anders an als die vorherigen?
+
+00:04:10.060 --> 00:04:19.480
+Ja, es fühlt sich wie eine neue Ära an, denn als ich anfing, wechselte ich vom Desktop zum Web.
+
+00:04:19.480 --> 00:04:24.240
+Das war für mich die erste Ära der Software-Entwicklung.
+
+00:04:28.470 --> 00:04:29.370
+Alles war neu.
+
+00:04:29.530 --> 00:04:35.990
+Wir sprachen viel über Linux-Server, genau wie heute.
+
+00:04:38.840 --> 00:04:42.840
+Dann kam der große Trend zur mobilen Entwicklung.
+
+00:04:43.260 --> 00:04:45.300
+Das war das neue Ding.
+
+00:04:45.560 --> 00:04:48.140
+Apps für iPhone und Android zu erstellen.
+
+00:04:48.140 --> 00:04:54.640
+Dann kam die Cloud-Bewegung, der Umzug in die Cloud.
+
+00:04:54.820 --> 00:05:04.780
+Aber nichts war so bedeutend wie der Wechsel zur KI, also diese Ära, in der wir uns heute befinden.
+
+00:05:05.520 --> 00:05:15.520
+Denn für mich ist das die größte Veränderung in der Software-Entwicklung seit Beginn meiner Karriere.
+
+00:05:15.520 --> 00:05:23.980
+Es ist wie eine Sprache, eine neue Art, mit Software zu interagieren.
+
+00:05:24.140 --> 00:05:32.930
+Wir bewegen uns quasi von Assembler oder sehr hardware-nahen Sprachen.
+
+00:05:33.070 --> 00:05:35.450
+Es ist eine völlig neue Art von Sprache.
+
+00:05:38.400 --> 00:05:40.880
+Das ist wirklich ein erstaunlicher Wandel.
+
+00:05:44.790 --> 00:05:49.450
+Sind die heutigen KI-Programmiertools größtenteils nur ausgeklügelte Autovervollständigungen?
+
+00:05:49.670 --> 00:05:50.890
+Oder sind wir schon weiter?
+
+00:05:50.890 --> 00:05:58.550
+Ja, ich denke, wir stecken mitten im Prozess.
+
+00:05:58.690 --> 00:06:03.650
+Denn ich sehe, dass in Sachen KI noch viel mehr auf uns zukommt.
+
+00:06:04.410 --> 00:06:10.650
+Aber KI kann schon heute eine Menge für uns tun.
+
+00:06:12.790 --> 00:06:17.870
+Von einfachen Komponenten bis hin zu hochkomplexen Systemen.
+
+00:06:17.870 --> 00:06:25.550
+Sie entwickeln sich so schnell, denn da wir jetzt Modelle haben, die andere Modelle erstellen können,
+
+00:06:26.170 --> 00:06:28.970
+kann sich KI extrem schnell weiterentwickeln.
+
+00:06:31.940 --> 00:06:36.360
+Aber das bedeutet nicht, dass wir keine Programmierer mehr brauchen.
+
+00:06:38.400 --> 00:06:44.060
+Ich glaube, da herrscht ein Missverständnis, denn KI kann zwar Code für uns generieren,
+
+00:06:44.060 --> 00:06:52.180
+aber wir müssen die Code-Generierung in einer bestimmten Form in Auftrag geben.
+
+00:06:52.980 --> 00:06:58.920
+Wir müssen die Geschäftskonzepte und Geschäftsregeln verstehen, bevor wir mit der KI sprechen.
+
+00:07:01.990 --> 00:07:08.570
+Und wir benötigen weiterhin das technische Wissen und den Hintergrund, um der KI die richtigen Fragen zu stellen.
+
+00:07:08.570 --> 00:07:15.270
+Wir brauchen also immer noch Programmierer, die dazwischen stehen und die KI-Agenten orchestrieren.
+
+00:07:16.850 --> 00:07:24.040
+Aber unsere Arbeit heute hat sich sehr verändert.
+
+00:07:25.280 --> 00:07:33.400
+Denn ich schreibe zum Beispiel bei weitem nicht mehr so viel Code wie früher.
+
+00:07:33.400 --> 00:07:42.260
+In den letzten paar Monaten habe ich zum Beispiel nur noch wenige Zeilen Code von Hand geschrieben.
+
+00:07:43.460 --> 00:07:47.200
+Der Großteil meines Codes wird von KI geschrieben, von Agenten, von Agenten.
+
+00:07:48.300 --> 00:07:55.360
+Und ich kann ganz einfach Python-Skripte erstellen, um meine täglichen langweiligen Aufgaben zu automatisieren.
+
+00:07:55.360 --> 00:08:05.700
+Es ist also verrückt, wie schnell sich das ändert und wie sie Tag für Tag guten Code generiert.
+
+00:08:09.220 --> 00:08:17.780
+Und kannst du, was ich wirklich interessant fand, was ist der Unterschied zwischen einem KI-Coding-Assistenten und KI-Coding-Agenten?
+
+00:08:20.560 --> 00:08:21.600
+Ja, das ist eine gute Frage.
+
+00:08:23.300 --> 00:08:29.920
+Es gibt viele Ansätze, um das Hauptziel bei der Softwareentwicklung zu erreichen.
+
+00:08:31.720 --> 00:08:35.900
+Man kann KI-Assistenten einfach in die IDE integrieren.
+
+00:08:36.980 --> 00:08:40.460
+Ich benutze zum Beispiel Visual Studio von Microsoft.
+
+00:08:41.860 --> 00:08:48.500
+Ich kann also einfach einen Tab in Visual Studio öffnen und fragen, hey, was passiert hier?
+
+00:08:50.750 --> 00:08:54.730
+Was schlägst du vor, um diese Methode umzustrukturieren oder diese Funktion zu implementieren?
+
+00:08:55.250 --> 00:08:58.150
+Na, die kann mir also zur Seite stehen.
+
+00:08:59.050 --> 00:09:02.050
+Sie kann wie ein Senior-Entwickler neben mir fungieren.
+
+00:09:02.050 --> 00:09:10.890
+Und das Gute ist, dass ich der KI sagen kann, hey, konzentrier dich nur auf die Microsoft-Dokumentation.
+
+00:09:12.430 --> 00:09:13.870
+Schau dich nirgendwo anders um.
+
+00:09:15.810 --> 00:09:25.710
+Okay, gib mir nur Antworten aus dieser Quelle, also Microsoft Learn, denn die haben das MCP, das sogenannte Model-Context-Protokoll.
+
+00:09:25.710 --> 00:09:37.640
+Das ist das Protokoll, das es uns ermöglicht, Informationen von der Microsoft-Learn-Website abzurufen.
+
+00:09:37.640 --> 00:09:41.820
+Das ist also eine Möglichkeit, wie die KI uns unterstützen kann.
+
+00:09:43.120 --> 00:09:50.960
+Wir nennen das KI-Assistenz oder KI-gestützte Code-Entwicklung, was meiner Meinung nach heutzutage die gebräuchlichste Funktion ist.
+
+00:09:53.060 --> 00:09:56.920
+Die meisten Leute, die ich programmieren sehe, nutzen diese Art von Assistenten.
+
+00:09:56.920 --> 00:10:03.040
+Wir müssen also nicht mehr auf Websites gehen oder nach einer Antwort suchen.
+
+00:10:03.880 --> 00:10:11.630
+Wir können die KI direkt in unserer IDE fragen und darüber diskutieren.
+
+00:10:13.310 --> 00:10:15.010
+Erklär mir, warum du das sagst.
+
+00:10:17.050 --> 00:10:20.590
+Erklär es mir und zeig mir drei weitere Wege, wie man das machen kann.
+
+00:10:20.590 --> 00:10:22.370
+Das ist also cool.
+
+00:10:22.930 --> 00:10:23.990
+Das ist die KI als Assistent.
+
+00:10:24.610 --> 00:10:32.230
+Die Agentenentwicklung ist ein wenig anders, da man die KI bitten kann, die komplette Aufgabe für einen zu erledigen.
+
+00:10:33.370 --> 00:10:38.150
+Man kann die KI sogar bitten, dies zu planen, bevor man überhaupt anfängt.
+
+00:10:38.150 --> 00:10:44.170
+Man kann also einfach auf dieselbe Weise das Chatfenster öffnen und sagen,
+
+00:10:44.170 --> 00:10:55.220
+Hey, Co-Pilot, ich benutze übrigens Co-Pilot von Microsoft und kann sich mit mehreren KI-Agenten verbinden.
+
+00:10:56.420 --> 00:10:59.240
+Also Cloud oder Codec spielen keine Rolle.
+
+00:11:00.400 --> 00:11:03.640
+Mag es, weil es mit mehreren Agenten kommunizieren kann.
+
+00:11:04.480 --> 00:11:07.640
+Ich sage also, hey Co-Pilot, ich muss diese Aufgaben erledigen.
+
+00:11:09.750 --> 00:11:11.590
+Mein Problem ist folgendes.
+
+00:11:12.670 --> 00:11:13.930
+Was ist dein Plan, um das zu tun?
+
+00:11:13.930 --> 00:11:16.570
+Dann kann er einen Plan schreiben.
+
+00:11:18.690 --> 00:11:19.390
+Zeig mir diesen Plan.
+
+00:11:20.750 --> 00:11:24.110
+Zeig mir, wie er das umsetzen will und dann die Implementierung.
+
+00:11:25.110 --> 00:11:30.850
+Das ist ein anderer Ansatz, weil er im Hintergrund mehrere Agenten auslösen kann.
+
+00:11:32.370 --> 00:11:37.330
+Er unterteilt die Aufgaben in Teilaufgaben, Mikroaufgaben und aktiviert mehrere Agenten.
+
+00:11:39.890 --> 00:11:45.970
+Diese Agenten können auf verschiedenen KIs wie Codex, Clode oder Gimini laufen.
+
+00:11:45.970 --> 00:11:49.550
+Und die Arbeit für mich erledigen.
+
+00:11:50.550 --> 00:11:54.550
+Das ist also bei weitem eine der verrücktesten Methoden.
+
+00:11:56.190 --> 00:12:01.690
+Und es gibt noch eine weitere Methode mit dieser spezifikationsgesteuerten Entwicklung,
+
+00:12:02.250 --> 00:12:04.430
+bei der wir Spezifikationen schreiben,
+
+00:12:05.070 --> 00:12:09.570
+sie in bestimmten Ordnern innerhalb unserer Software ablegen und sagen,
+
+00:12:09.570 --> 00:12:15.690
+hey, basierend auf diesen Spezifikationen, baue das System für mich.
+
+00:12:16.930 --> 00:12:17.930
+Und Entschuldigung.
+
+00:12:19.070 --> 00:12:20.390
+Und er fängt an zu programmieren.
+
+00:12:21.090 --> 00:12:27.050
+Es ist ein bisschen verrückt, aber es macht sehr viel Spaß und er macht seine Sache sehr gut.
+
+00:12:27.050 --> 00:12:34.070
+Und wenn man eine gute Spezifikation und eine gut definierte Architektur hat,
+
+00:12:34.710 --> 00:12:36.910
+kann er einem viel Arbeit abnehmen.
+
+00:12:39.980 --> 00:12:41.540
+Aber kann ich ihn nur per Prompt steuern?
+
+00:12:41.700 --> 00:12:47.200
+Oder gibt es Fähigkeiten, die ein nützlicher Softwareentwicklungsagent tatsächlich braucht?
+
+00:12:47.700 --> 00:12:48.700
+Äh...
+
+00:12:48.700 --> 00:12:49.680
+Wie bitte?
+
+00:12:52.010 --> 00:12:55.250
+Welche Fähigkeiten braucht ein nützlicher Softwareentwicklungsagent eigentlich?
+
+00:12:57.780 --> 00:12:58.820
+Nein, es ist nur Prompting.
+
+00:13:00.120 --> 00:13:01.940
+Man kann einfach prompten und...
+
+00:13:01.940 --> 00:13:02.600
+Äh...
+
+00:13:02.600 --> 00:13:07.490
+Eine natürliche Sprache.
+
+00:13:09.600 --> 00:13:16.980
+Selbst wenn du die Spezifikation nicht selbst hast oder dich im Agentenmodus befindest
+
+00:13:16.980 --> 00:13:24.520
+und bei einer Aufgabe feststeckst, hast du verschiedene Modi, um mit Co-Pilot zu interagieren.
+
+00:13:26.040 --> 00:13:28.220
+Du hast den Agentenmodus und den Fragemodus.
+
+00:13:29.220 --> 00:13:35.360
+Wenn er also gerade eine Aufgabe bearbeitet, kannst du ihn unterbrechen und den Fragemodus nutzen,
+
+00:13:35.460 --> 00:13:36.820
+um zu fragen, hey, was passiert hier gerade?
+
+00:13:38.480 --> 00:13:41.900
+Was implementierst du oder warum implementierst du es auf diese Weise?
+
+00:13:44.650 --> 00:13:47.850
+Wir haben also viel Flexibilität während der Implementierung.
+
+00:13:47.850 --> 00:13:54.420
+Es ist also sehr, sehr ähnlich wie ein Team, das für dich arbeitet.
+
+00:13:56.020 --> 00:13:57.260
+Es versteckt deine Ehe.
+
+00:13:58.700 --> 00:13:59.520
+Das macht also Spaß.
+
+00:14:01.080 --> 00:14:01.880
+Das ist großartig.
+
+00:14:05.010 --> 00:14:06.810
+Und besonders, dass ich nur prompten musste.
+
+00:14:07.230 --> 00:14:12.190
+Das ist cool, dass man keinen Kontext oder irgendetwas anderes braucht.
+
+00:14:12.930 --> 00:14:17.390
+Ja, das klingt wirklich einfach.
+
+00:14:17.390 --> 00:14:24.230
+Aber, ja, ja, Microsoft hat dieses Agentenframework.
+
+00:14:25.190 --> 00:14:28.630
+Kannst du ein wenig sagen, was dieses Microsoft-Agentenframework ist?
+
+00:14:28.630 --> 00:14:31.830
+Das ist nett.
+
+00:14:34.010 --> 00:14:38.190
+Wir haben hier darüber gesprochen, wie wir mit Agenten programmieren können.
+
+00:14:38.330 --> 00:14:41.290
+Wie wir unsere Arbeit an Agenten delegieren können.
+
+00:14:41.990 --> 00:14:42.350
+Richtig.
+
+00:14:42.350 --> 00:14:47.110
+Aber das ist nur ein Teil unserer Arbeit.
+
+00:14:48.550 --> 00:14:51.390
+Der andere Teil ist die Integration von KI in unsere Software.
+
+00:14:52.810 --> 00:14:57.470
+Ich muss meinen Nutzern also Funktionen bieten, um zum Beispiel mit KI zu interagieren
+
+00:14:57.470 --> 00:15:04.210
+oder etwas zu erstellen, das wir RAG nennen, also Retrieval, Augmented Generation,
+
+00:15:04.210 --> 00:15:08.970
+um die Antwortqualität unserer Modelle zu verbessern.
+
+00:15:11.460 --> 00:15:17.240
+In der KI passiert also eine ganze Menge und es ist sehr schwierig für uns, all das zu verwalten,
+
+00:15:17.400 --> 00:15:22.500
+weil wir, wie erwähnt, über RAG und MCP-Server sprechen.
+
+00:15:23.960 --> 00:15:25.280
+Es ist wirklich eine Menge.
+
+00:15:25.280 --> 00:15:32.140
+Das Microsoft-Agent-Framework ist ein Toolset von Microsoft, das uns bereitgestellt wird,
+
+00:15:32.320 --> 00:15:39.480
+um diese Interaktion mit KI in unserer Software zu ermöglichen.
+
+00:15:39.960 --> 00:15:45.300
+Wichs ist, ähm, es ist sehr einfach wie ein Plug-and-Play-Prinzip.
+
+00:15:45.300 --> 00:15:45.860
+Äh.
+
+00:15:47.820 --> 00:15:55.080
+Man kann Microsoft-Agent-AI in seine Software einbinden und sich mit verschiedenen KIs verbinden.
+
+00:15:55.280 --> 00:16:03.600
+Was sehr verbreitet ist, aber auch etwas knifflig, da man mit Codex anders spricht,
+
+00:16:04.200 --> 00:16:05.500
+als zum Beispiel mit Claude.
+
+00:16:07.380 --> 00:16:11.480
+Das Microsoft-Agent-Framework schafft dafür eine einheitliche API.
+
+00:16:12.200 --> 00:16:17.400
+Es erstellt eine Schnittstelle, über die man direkt mit dem Microsoft-Agent-Framework kommuniziert
+
+00:16:17.400 --> 00:16:20.380
+und dieses spricht dann mit Codex oder Claude.
+
+00:16:20.380 --> 00:16:30.440
+Es bietet MCP-Server, es bietet, äh, Zugriff auf RAG, es bietet Dateningestion,
+
+00:16:30.860 --> 00:16:37.080
+was ein weiterer Prozess ist, um all die Informationen, die man im Unternehmen hat, zu erfassen
+
+00:16:37.080 --> 00:16:44.300
+und in die Datenbank zu übertragen, was einfach klingt, aber sehr kompliziert ist.
+
+00:16:44.300 --> 00:16:49.500
+Und das Beste ist, dass es von Microsoft entwickelt wurde.
+
+00:16:50.680 --> 00:16:57.180
+Wenn man zum Beispiel mit .NET arbeitet, stehen einem all diese Dinge sofort kostenlos zur Verfügung.
+
+00:17:00.020 --> 00:17:05.640
+Das ist wahnsinnig gut und man kann seine Entwicklung sowie die KI-Integration in seine Software
+
+00:17:05.640 --> 00:17:07.380
+mit nur einem Klick beschleunigen.
+
+00:17:09.140 --> 00:17:09.840
+Das macht wirklich Spaß.
+
+00:17:09.840 --> 00:17:16.780
+Das ist also der andere Ansatz, den wir haben, um KI in unsere Software zu integrieren,
+
+00:17:16.900 --> 00:17:23.970
+was sehr cool ist, denn ich besitze eine Programmierschule
+
+00:17:23.970 --> 00:17:29.930
+und wir haben unser System seit Januar dieses Jahres umgestaltet
+
+00:17:29.930 --> 00:17:38.110
+und, ähm, alles mit KI integriert, sodass die Leute während der Vorlesung fragen können,
+
+00:17:38.930 --> 00:17:42.410
+hey, ähm, was passiert hier eigentlich?
+
+00:17:44.250 --> 00:17:46.350
+Ich habe dieses Konzept nicht verstanden.
+
+00:17:47.990 --> 00:17:51.650
+All diese Integrationen wurden mit dem Microsoft-Agent-Framework umgesetzt,
+
+00:17:51.770 --> 00:17:53.090
+was wirklich großartig ist.
+
+00:17:53.090 --> 00:17:59.780
+Ich bin kein .NET-Entwickler, aber wenn ich schon dabei bin,
+
+00:17:59.980 --> 00:18:04.500
+was bietet mir das Agent-Framework, was ich nicht schon habe,
+
+00:18:04.920 --> 00:18:09.720
+wenn ich einfach ein KI-Modell über die API aufrufe?
+
+00:18:13.580 --> 00:18:19.100
+Nein, es ist eher wie eine Sammlung von verschiedenen Tools, die dir zur Verfügung stehen.
+
+00:18:19.100 --> 00:18:28.690
+Wenn Sie das von Hand programmieren müssten, hätten Sie eine Menge, äh, eine Menge Arbeit,
+
+00:18:29.230 --> 00:18:32.790
+weil die Art und Weise, wie wir mit Modellen kommunizieren,
+
+00:18:33.150 --> 00:18:35.550
+von Unternehmen zu Unternehmen unterschiedlich ist.
+
+00:18:37.980 --> 00:18:40.800
+Wenn Sie zum Beispiel Azure AI Foundry nutzen,
+
+00:18:41.380 --> 00:18:44.820
+was großartig ist, um all Ihre Modelle zu bündeln,
+
+00:18:44.940 --> 00:18:46.980
+sind Sie schon etwas weiter,
+
+00:18:46.980 --> 00:18:52.380
+da Azure AI Foundry eine API bietet, um diese Modelle anzusprechen
+
+00:18:52.380 --> 00:18:55.820
+und alles über denselben Dienst läuft.
+
+00:18:57.220 --> 00:18:59.900
+Aber sobald Sie versuchen, sich zum Beispiel mit Google zu verbinden,
+
+00:18:59.980 --> 00:19:04.520
+um diese Modelle zu nutzen, müssen Sie eine andere API aufrufen.
+
+00:19:05.560 --> 00:19:07.600
+Sie müssen andere Informationen senden.
+
+00:19:09.080 --> 00:19:13.500
+Sie müssen also mit all diesem Code in Ihrer Code-Basis umgehen.
+
+00:19:14.440 --> 00:19:17.780
+Es ist also eine Menge Code, nur um einfache Aufgaben zu erledigen.
+
+00:19:17.780 --> 00:19:24.260
+Also Semantic-Kernel, wie wir es nennen, äh, es hilft uns bei all diesem Code.
+
+00:19:24.700 --> 00:19:24.780
+Ja.
+
+00:19:27.730 --> 00:19:39.030
+Und, äh, ich frage mich, wie bedeutend ist .NET eigentlich für die neue Generation von KI-Anwendungen?
+
+00:19:39.490 --> 00:19:42.550
+Äh, ist es gut positioniert?
+
+00:19:43.090 --> 00:19:43.910
+Ist es nicht so bedeutend?
+
+00:19:43.910 --> 00:19:47.870
+Wie gut ist .NET als Programmiersprache eigentlich?
+
+00:19:50.370 --> 00:19:51.510
+Das ist eine gute Frage.
+
+00:19:54.150 --> 00:19:59.890
+Weil die meisten Leute denken, dass .NET, da es im Jahr 2000 geschaffen wurde,
+
+00:20:00.290 --> 00:20:02.850
+ein altes Framework ist.
+
+00:20:05.820 --> 00:20:09.160
+.NET ist das Framework, C-Shirt-Tag ist die Sprache, die Programmiersprache.
+
+00:20:09.540 --> 00:20:11.120
+Und sie wurden zusammen entwickelt.
+
+00:20:13.520 --> 00:20:17.240
+Und, äh, die meisten Leute denken, es sei etwas älter.
+
+00:20:17.440 --> 00:20:18.280
+Aber das ist es nicht.
+
+00:20:18.280 --> 00:20:20.600
+C-Shirt entwickelt sich ständig weiter.
+
+00:20:21.300 --> 00:20:25.140
+Wir haben jedes Jahr im November eine große Veröffentlichung von .NET.
+
+00:20:26.560 --> 00:20:27.700
+Es ist verrückt.
+
+00:20:28.380 --> 00:20:31.620
+Denn jedes Jahr bringen sie uns neue Funktionen.
+
+00:20:31.960 --> 00:20:40.530
+Äh, sie bringen uns noch mehr Geschwindigkeit und Sicherheit in .NET, was fantastisch ist.
+
+00:20:42.110 --> 00:20:44.850
+Das Team leistet wirklich sehr, sehr gute Arbeit.
+
+00:20:44.850 --> 00:20:55.360
+Und auf der KI-Seite muss ich zugeben, dass Python der Pionier für KI ist und die erste Wahl bleibt.
+
+00:20:55.460 --> 00:21:00.300
+Weil die meisten Tools, die wir heute verwenden, auf Python basieren.
+
+00:21:01.900 --> 00:21:10.540
+Sie wurden in Python erstellt, was eine sehr gute Sprache ist, besonders für KI, weil es sehr einfach und direkt ist.
+
+00:21:10.540 --> 00:21:24.330
+Aber wir haben uns mit C-Shirt auch sehr weiterentwickelt, dass C-Shirt heutzutage eigentlich genauso einfach zu erlernen ist wie Python.
+
+00:21:25.670 --> 00:21:26.710
+Wir haben eine Menge Funktionen.
+
+00:21:26.710 --> 00:21:39.470
+Und mit dem Microsoft-Agent-Framework zum Beispiel übrigens ist das Microsoft-Agent-Framework eine Zusammenführung zweier früherer Produkte, die Microsoft entwickelt hat, nämlich Semantic-Kernel und Autogen.
+
+00:21:41.070 --> 00:21:45.530
+Semantic-Kernel wurde entwickelt, um mit Modellen so umzugehen, wie ich es ihnen beschrieben habe.
+
+00:21:47.600 --> 00:21:55.920
+Und Autogen war ein Projekt, mit dem man Workflows orchestrieren und Pipelines mit KI erstellen kann.
+
+00:21:55.920 --> 00:22:00.920
+Das Microsoft-Agent-Framework ist also die Kombination dieser beiden Funktionen.
+
+00:22:02.460 --> 00:22:08.400
+Ich würde sagen, wir haben jetzt einen vollständigen Workflow, um mit KI in .NET zu arbeiten.
+
+00:22:08.600 --> 00:22:13.480
+Einen kompletten und modernen Workflow für KI in .NET.
+
+00:22:14.940 --> 00:22:16.500
+Da kommt noch mehr auf uns zu.
+
+00:22:17.820 --> 00:22:21.280
+Es sind weitere Releases für das Microsoft-Agent-Framework geplant.
+
+00:22:21.280 --> 00:22:29.420
+Und ich erwarte zwar nicht, dass es die gleiche Popularität wie das Pandan in Python erreicht.
+
+00:22:31.770 --> 00:22:38.180
+Aber ich vermisse heute keine Funktionen mehr beim Programmieren in .NET.
+
+00:22:38.560 --> 00:22:40.660
+Ich kann meine bestehende Code-Basis nutzen.
+
+00:22:42.300 --> 00:22:46.300
+Übrigens ist .NET ein sehr breites und sehr vollständiges Ökosystem.
+
+00:22:46.300 --> 00:22:53.100
+Wir können mobile Apps, Spiele, Software und KI entwickeln.
+
+00:22:53.660 --> 00:22:54.860
+Alles innerhalb von .NET.
+
+00:22:55.860 --> 00:22:59.260
+Es ist also sehr umfassend und zudem sehr modern.
+
+00:23:01.460 --> 00:23:01.740
+Großer.
+
+00:23:02.440 --> 00:23:10.160
+Aber wie, wenn ein Unternehmen jahrelange Geschäftslogik in .NET-Anwendungen implementiert hat,
+
+00:23:10.260 --> 00:23:15.500
+wie leicht kann diese Funktionalität dann für diese KI-Agenten verfügbar gemacht werden?
+
+00:23:18.200 --> 00:23:18.820
+Gute Frage.
+
+00:23:18.820 --> 00:23:27.140
+Wir beispielsweise haben unsere gesamte Software in .NET aufgebaut.
+
+00:23:28.400 --> 00:23:31.660
+Wir haben also sehr viel Code in C-Shack.
+
+00:23:32.600 --> 00:23:38.140
+Und mit Semantic-Kernel zum Beispiel können wir mit nur einer Zeile Code diese Methode exportieren
+
+00:23:38.140 --> 00:23:43.820
+und Metadaten erstellen, damit die KI mit dieser Methode kommunizieren kann.
+
+00:23:43.820 --> 00:23:51.960
+Ich kann also mit nur einer Zeile Code eine Funktion meines Systems für die KI bereitstellen.
+
+00:23:52.960 --> 00:23:58.200
+Wenn Sie .NET nutzen und heute mit Semantic-Kernel starten,
+
+00:23:58.540 --> 00:24:01.380
+können Sie im Handumdrehen einen MCP-Server erstellen.
+
+00:24:03.000 --> 00:24:05.980
+Es ist sehr einfach, weil C-Shack ist also nativer Code.
+
+00:24:05.980 --> 00:24:20.830
+Das bedeutet also, Unternehmen müssen ihre bestehenden Anwendungen nicht neu aufbauen,
+
+00:24:21.090 --> 00:24:24.710
+um KI-fähig zu werden oder KI-Anwendungen zu nutzen.
+
+00:24:26.860 --> 00:24:31.760
+Nein, Sie können es heute schon tun, indem Sie einfach das Microsoft-Agent-Framework einbinden.
+
+00:24:31.760 --> 00:24:40.570
+Wir haben andere Pakete wie MCP für .NET, die man einfach dem Projekt hinzufügen kann,
+
+00:24:40.910 --> 00:24:43.950
+um mit dem Export von MCP zu beginnen.
+
+00:24:45.410 --> 00:24:46.690
+Man kann heute damit anfangen.
+
+00:24:48.370 --> 00:24:52.210
+Man muss nichts viel Komplizierteres planen.
+
+00:24:53.610 --> 00:24:54.550
+Man kann ganz einfach anfangen.
+
+00:24:56.980 --> 00:25:01.500
+Natürlich ist der Aufbau einer KI-First-Strategie im Unternehmen mit Governance
+
+00:25:01.500 --> 00:25:04.220
+und vielen anderen Dingen verbunden.
+
+00:25:04.220 --> 00:25:10.000
+Aber wenn man einfach nur KI-Modelle integrieren möchte, um die eigene Anwendung zu erweitern,
+
+00:25:10.180 --> 00:25:14.840
+ist das heutzutage sehr einfach und direkt.
+
+00:25:17.200 --> 00:25:19.940
+Gibt es dabei architektonische Änderungen?
+
+00:25:21.480 --> 00:25:27.960
+Wie unterscheidet sich die Entwicklung einer KI-Anwendung von einer herkömmlichen, klassischen Anwendung?
+
+00:25:32.340 --> 00:25:34.900
+Wir neigen dazu, gewisse Dinge zu trennen.
+
+00:25:34.900 --> 00:25:43.400
+Denn ein Punkt, der mir bei der Nutzung von KI große Sorgen bereitet, ist die Sicherheit, oder?
+
+00:25:44.360 --> 00:25:51.420
+Denn wir möchten nichts außerhalb unserer Organisation für unsere Nutzer offenlegen.
+
+00:25:51.420 --> 00:25:57.640
+Und da Sie natürliche Sprache verwenden, ist es schwer vorherzusagen,
+
+00:25:57.820 --> 00:26:02.480
+welche Art von Fragen Sie an unser System richten werden.
+
+00:26:02.480 --> 00:26:08.060
+Daher müssen wir alles doppelt prüfen und eine Vielzahl von Aufgaben erstellen.
+
+00:26:10.400 --> 00:26:15.260
+Aber je nachdem, wie Ihr System aufgebaut ist, wenn Sie kleine Funktionen erstellen,
+
+00:26:15.440 --> 00:26:18.980
+diese Funktionen testen und diese Funktionen bereitstellen,
+
+00:26:23.560 --> 00:26:28.700
+ist es sehr einfach, sie auf die von mir beschriebene Weise in KI zu integrieren,
+
+00:26:31.660 --> 00:26:35.320
+indem man diese Funktionen exportiert oder sie innerhalb der KI kapselt.
+
+00:26:35.320 --> 00:26:40.420
+Normalerweise erstellen wir dazu einfach separate Klassen.
+
+00:26:40.420 --> 00:26:48.640
+Es ist eine bewährte Methode, dies so zu exportieren, um nicht die Kernfunktionen offen zu legen.
+
+00:26:51.460 --> 00:26:55.740
+In manchen Fällen erstellen wir ein eigenes Projekt nur für die KI, um die Dinge zu trennen.
+
+00:26:56.260 --> 00:27:00.960
+Nach dem Motto, alles, was mit KI zu tun hat, kommt in dieses Projekt.
+
+00:27:02.320 --> 00:27:07.220
+An der Architektur selbst müssen Sie jedoch nichts ändern.
+
+00:27:07.220 --> 00:27:09.820
+Sie können dies einfach exportieren.
+
+00:27:11.600 --> 00:27:15.680
+Aber wenn Sie planen, dies zu erweitern oder in Zukunft weiterzuentwickeln,
+
+00:27:15.940 --> 00:27:19.180
+müssen Sie wahrscheinlich Ihre Architektur überdenken.
+
+00:27:19.540 --> 00:27:29.140
+Also, wie Sie KI in Ihre aktuelle Software und Ihr Unternehmen im Allgemeinen einbinden.
+
+00:27:32.580 --> 00:27:35.500
+Ja, außerdem denke ich ein wenig darüber nach,
+
+00:27:35.500 --> 00:27:43.150
+wenn ich von der Architektur ausgehe, sage ich traditionelle Software.
+
+00:27:43.730 --> 00:27:47.950
+Folgt einer Logik wie, nichts ist passiert, dann führe J aus U.
+
+00:27:49.690 --> 00:27:55.100
+Welcher Agent oder mit einem Agenten könnten wir stattdessen sagen,
+
+00:27:55.280 --> 00:27:58.940
+hier ist das Ziel, finde selbst heraus, welche Aktionen notwendig sind.
+
+00:27:58.940 --> 00:28:04.420
+Wie tiefgreifend ist diese architektonische Änderung?
+
+00:28:07.270 --> 00:28:08.650
+Ja, gut, ich verstehe Ihre Frage.
+
+00:28:11.150 --> 00:28:15.270
+Es ist eine Art Paradigmenwechsel, denn in der Softwareentwicklung neigen wir dazu,
+
+00:28:15.630 --> 00:28:17.870
+Dinge sehr streng zu handhaben.
+
+00:28:17.950 --> 00:28:19.410
+Man hat den einen oder anderen Weg.
+
+00:28:19.530 --> 00:28:25.630
+Man muss eine bestimmte Art von Information von A nach B übertragen.
+
+00:28:25.630 --> 00:28:34.640
+Und zum Beispiel das Offenlegen Ihrer Funktionen mittels Microsoft Agent Framework,
+
+00:28:34.740 --> 00:28:39.640
+was ein MCP-Server für Ihren Code erstellt.
+
+00:28:42.170 --> 00:28:45.710
+Sie können diese Funktion der KI zugänglich machen und im Grunde sagen,
+
+00:28:45.790 --> 00:28:48.730
+hey, das ist die Funktion, um das Licht einzuschalten, okay?
+
+00:28:48.730 --> 00:28:52.330
+Das ist die Funktion, um die Kamera einzuschalten.
+
+00:28:53.130 --> 00:28:55.830
+Das ist die Funktion, um einen Podcast aufzunehmen.
+
+00:28:58.220 --> 00:29:03.120
+Dann können wir mit diesen Informationen in natürlicher Sprache damit interagieren.
+
+00:29:03.440 --> 00:29:10.200
+Und das ist das Coole an KI, denn wir interagieren heute mit KI mittels natürlicher Sprache.
+
+00:29:10.200 --> 00:29:15.020
+Aber innerhalb von JGBT, innerhalb von Cloud und ähnlichen Dingen.
+
+00:29:15.020 --> 00:29:22.740
+Also neigen wir dazu, Prompts zu verfassen, um Text oder Code zu schreiben.
+
+00:29:24.140 --> 00:29:34.100
+Aber heutzutage können wir ein Prompt erstellen, um zum Beispiel ein Produkt in Ihrer Datenbank anzulegen.
+
+00:29:35.100 --> 00:29:38.060
+Man kann also einfach sagen, hey, registriere dieses Produkt für mich.
+
+00:29:38.160 --> 00:29:41.980
+Die ID ist eins, der Preis ist dort.
+
+00:29:41.980 --> 00:29:50.940
+Und das ist in Ordnung, wenn wir die Funktion freigeben, um ein Produkt zu registrieren oder ein Produkt zu erstellen,
+
+00:29:51.160 --> 00:29:55.040
+können wir auf diese Weise mit der KI interagieren.
+
+00:29:58.000 --> 00:30:04.580
+Eine weitere coole Sache ist, dass man bei einem multimodalen Modell einfach ein Foto von dem Produkt machen,
+
+00:30:05.040 --> 00:30:10.240
+es an die KI senden und sagen kann, registriere dieses Produkt.
+
+00:30:10.240 --> 00:30:16.140
+Sie kann Informationen für Dich herausfinden und versuchen, dieses Produkt zu registrieren.
+
+00:30:17.720 --> 00:30:26.360
+Also hören wir in einigen Bereichen auf, all die methodischen Wege zu gehen, die wir früher genutzt haben.
+
+00:30:28.990 --> 00:30:32.550
+Wir haben nicht mehr nur die Felder zum Ausfüllen und den ganzen Kram auf dem Bildschirm,
+
+00:30:32.650 --> 00:30:37.030
+sondern können anfangen, mehr mit Prompts in natürlicher Sprache zu interagieren und sagen,
+
+00:30:37.030 --> 00:30:38.610
+hey, erledige das für mich.
+
+00:30:39.870 --> 00:30:48.140
+Und sie wird einen Weg finden, dies zu tun und erteile das in zwei Bereiche.
+
+00:30:51.280 --> 00:30:56.420
+Der erste Teil ist die idempotente Art, die genauso sein muss.
+
+00:30:57.460 --> 00:30:58.020
+Sie kann sich ändern.
+
+00:30:58.600 --> 00:31:01.180
+Man sollte immer das gleiche Ergebnis erwarten.
+
+00:31:02.160 --> 00:31:02.560
+Das ist alles.
+
+00:31:02.560 --> 00:31:11.720
+Und dann haben wir die neue Art, bei der man einfach einen Prompt an die KI senden kann, der dann befolgt wird.
+
+00:31:13.080 --> 00:31:14.080
+So können wir interagieren.
+
+00:31:16.960 --> 00:31:19.160
+Oh, das ist wirklich erstaunlich, was alles möglich ist.
+
+00:31:23.960 --> 00:31:35.150
+Also, ja, was passiert mit den traditionellen Entwurfsmustern in einer Agentenarchitektur?
+
+00:31:35.150 --> 00:31:40.110
+Werden sie erhalten bleiben oder ist alles komplett neu?
+
+00:31:43.560 --> 00:31:48.980
+Nein, ich denke, die guten Praktiken der Softwareentwicklung sind nach wie vor lebendig.
+
+00:31:49.360 --> 00:31:50.400
+Le-Code.
+
+00:31:51.120 --> 00:31:53.360
+Einmal zu schreiben ist sehr einfach.
+
+00:31:54.400 --> 00:31:57.820
+Wartbaren Code zu schreiben ist sehr, sehr schwer, wie Onkel Bob immer sagt.
+
+00:32:00.120 --> 00:32:06.880
+Denn selbst wenn eine KI sich einen chaotischen Code ansieht, wird sie auch chaotischen Code erzeugen, oder?
+
+00:32:06.880 --> 00:32:09.520
+Sie folgen den Mustern.
+
+00:32:10.060 --> 00:32:18.260
+Wenn du also sagst, implementiere das, wird sie sich deine Code-Basis ansehen und sagen, gut, ich implementiere es so, wie es in deiner Code-Basis umgesetzt ist.
+
+00:32:19.640 --> 00:32:22.840
+Wir müssen also weiterhin über Muster nachdenken.
+
+00:32:22.840 --> 00:32:30.660
+Wir müssen weiterhin an Clean-Code denken, worüber wir jeden Tag sprechen.
+
+00:32:32.780 --> 00:32:37.180
+Aber es ist heutzutage viel einfacher, das Mithilfe von KI umzusetzen.
+
+00:32:37.180 --> 00:32:44.760
+Man kann es sogar für einen Moment vergessen, wenn man gerade plant.
+
+00:32:45.760 --> 00:32:50.940
+Wenn ich zum Beispiel plane, lege ich für die KI keine Entwurfsmuster fest.
+
+00:32:51.360 --> 00:32:51.660
+Fest.
+
+00:32:51.660 --> 00:33:00.510
+Ich lasse zumindest zu Beginn eine leere Leinwand und sage, lass uns diesen Plan verfolgen.
+
+00:33:01.710 --> 00:33:03.190
+Sie kommen mit einem Plan auf mich zu.
+
+00:33:03.710 --> 00:33:10.570
+Und wenn die Umsetzung ganz anders ist als gedacht, sage ich, hey, wie wäre es hier mit dem Strategiemuster?
+
+00:33:10.570 --> 00:33:15.130
+Wie wäre es hier, das Prototyp-Entwurfsmuster zu verwenden?
+
+00:33:16.990 --> 00:33:24.710
+Ich kann Ihnen das vorschlagen und diese Art der Umsetzung wählen, weil sie wartbaren Code erzeugt.
+
+00:33:28.030 --> 00:33:32.890
+Zwei Dinge, die man in der Softwareentwicklung erreichen muss, sind testbarer Code.
+
+00:33:32.890 --> 00:33:38.670
+Denn wenn sich alles ändert und alles wird sich ändern, muss man alles testen können.
+
+00:33:38.930 --> 00:33:44.530
+So wie gut aussehender und wartbarer Code, richtig?
+
+00:33:44.530 --> 00:33:48.650
+Diese beiden Dinge sind also nicht verhandelbar.
+
+00:33:50.590 --> 00:33:52.610
+Man muss diese zwei Dinge immer erreichen.
+
+00:33:54.150 --> 00:33:57.130
+Entwurfsmuster und Best Practices sind also nach wie vor präsent.
+
+00:33:59.860 --> 00:34:06.860
+Sie liegen jetzt etwas tiefer, da wir mit KI mehr an der Oberfläche und mit dem Code selbst interagieren.
+
+00:34:06.860 --> 00:34:09.620
+Aber sie müssen vorhanden sein.
+
+00:34:12.650 --> 00:34:13.370
+Man braucht sie immer noch.
+
+00:34:16.630 --> 00:34:24.450
+Ja, ich glaube, einer der größten konzeptionellen Wechsel ist, dass Entwickler an deterministische Systeme gewöhnt sind, während KI-Modelle probabilistisch sind.
+
+00:34:26.990 --> 00:34:40.290
+Wie schwierig ist dieser Übergang, besonders wenn man Software testet und dieselbe Eingabe nicht unbedingt exakt das gleiche Ergebnis liefert?
+
+00:34:40.290 --> 00:34:51.390
+Und wir nennen das stochastisch, weil jede KI-Generierung anders ist als die vorherige.
+
+00:34:55.350 --> 00:35:01.050
+Das ist meiner Meinung nach der schwierigste Teil bei der Arbeit mit KI als Programmierer.
+
+00:35:01.050 --> 00:35:11.050
+Denn die meisten Programmierer, die ich kenne, erwarten das gleiche Ergebnis, weil wir so konditioniert wurden.
+
+00:35:11.050 --> 00:35:20.430
+Wir tun das also, wenn wir das gleiche Ergebnis erwarten, aber das wird bei KI nicht passieren.
+
+00:35:21.970 --> 00:35:30.170
+Selbst bei der Code-Generierung, wenn man innerhalb einer Minute zweimal denselben Code anfordert, werden völlig unterschiedliche Ergebnisse generiert.
+
+00:35:31.110 --> 00:35:35.210
+Das müssen wir also bei der Stellung von Spezifikationen im Hinterkopf behalten.
+
+00:35:35.210 --> 00:35:45.850
+Wir konzentrieren uns also mehr auf Algorithmen und darauf, wie die Dinge funktionieren sollten, anstatt darauf, wie der Code geschrieben ist.
+
+00:35:48.390 --> 00:35:53.810
+Im Grunde versuche ich also zu verstehen, dass es viele Wege gibt, dasselbe zu erreichen.
+
+00:35:53.810 --> 00:36:01.400
+Ich muss es also nicht unbedingt so tun, wie ich es ursprünglich vorhatte.
+
+00:36:02.600 --> 00:36:04.740
+Das kann ich der KI überlassen.
+
+00:36:05.440 --> 00:36:07.720
+Ich muss nur sicherstellen, dass es erledigt wird.
+
+00:36:09.920 --> 00:36:17.660
+Ich versuche also nicht, meinen Code im generierten Code wiederzulesen.
+
+00:36:17.660 --> 00:36:30.600
+Ich überlasse er lieber, der KI meinen Code zu validieren, ob dieser gut ist und ob sie einen guten Ansatz gewählt hat, wie...
+
+00:36:30.600 --> 00:36:32.080
+Mir macht das nichts aus.
+
+00:36:33.000 --> 00:36:34.260
+Also, das ist in Ordnung.
+
+00:36:34.920 --> 00:36:36.280
+Lass uns das auf diese Weise angehen.
+
+00:36:36.780 --> 00:36:40.940
+Es ist, als würde man die Erstellung an eine andere Person delegieren.
+
+00:36:40.940 --> 00:36:47.540
+Es ist kaum möglich, eine andere Person zu finden, die genauso programmiert, wie man selbst.
+
+00:36:48.920 --> 00:36:51.740
+Sie wird also anders programmieren, als du.
+
+00:36:54.180 --> 00:36:58.680
+Beide können zum gleichen Ergebnis gelangen, aber der Ansatz wird ein anderer sein.
+
+00:36:59.940 --> 00:37:01.840
+Die Nutzung der KI funktioniert also genauso.
+
+00:37:02.900 --> 00:37:08.760
+Ich denke, die größte Herausforderung dabei ist eher das Testen der Software.
+
+00:37:08.760 --> 00:37:18.640
+Denn wenn wir mit KI interagieren, haben wir Millionen Möglichkeiten, Dinge zu tun.
+
+00:37:19.740 --> 00:37:28.400
+Wenn man das Millionen von Nutzern zugänglich macht, hat man Millionen Nutzer mit Millionen Wegen dasselbe zu tun.
+
+00:37:29.240 --> 00:37:33.160
+Man muss also sehr gute Leitplanken dafür schaffen.
+
+00:37:33.740 --> 00:37:38.040
+Wir hatten so viele Fälle von Prompt Injection.
+
+00:37:38.040 --> 00:37:46.080
+In einer Technik, um Informationen abzugreifen und das System mit Hilfe der KI zu hacken.
+
+00:37:47.600 --> 00:37:50.760
+Das ist also der besorgniserregendste Teil.
+
+00:37:50.920 --> 00:37:56.780
+Und wie du dir vorstellen kannst, ist es sehr schwer vorherzusagen, was die Leute alles sagen werden.
+
+00:37:56.780 --> 00:38:08.820
+Es gab da einen lustigen Fall, in dem jemand die KI bat, Windows-Keys als Einschlafhilfe vorzusingen.
+
+00:38:08.820 --> 00:38:21.200
+Er erzählte der KI die Geschichte, dass seine Oma ihm früher immer Windows-Keys vorgesungen hat, als er klein war.
+
+00:38:21.200 --> 00:38:26.480
+Und die KI gab ihm tatsächlich echte Windows-Keys.
+
+00:38:28.240 --> 00:38:35.280
+Das war lustig für uns, aber nicht so lustig für das Unternehmen, das die KI betreibt.
+
+00:38:35.280 --> 00:38:52.310
+Aber wir müssen uns dessen bewusst sein, wenn man eine Schnittstelle für Nutzer bereitstellt, über die sie mit dem System interagieren können, sollte man Leitplanken im Hinterkopf haben.
+
+00:38:52.310 --> 00:38:56.990
+Und beim Programmieren ist das genau dasselbe.
+
+00:38:58.690 --> 00:39:05.570
+Wenn du programmierst und die KI bittest, deinen Code zu schreiben, brauchst du Leitplanken, die sagen, hey, mach das nicht.
+
+00:39:07.720 --> 00:39:09.940
+Versuche dieses Muster zu implementieren. Versuche es auf diese Weise.
+
+00:39:09.940 --> 00:39:23.260
+Ja, wenn ich mir Entwicklergruppen oder YouTube ansehe, habe ich das Gefühl, dass der Fokus oft auf dem zu verwendenden Modell liegt.
+
+00:39:24.640 --> 00:39:32.650
+Aber wie wichtig ist der Kontext im Vergleich zur Modellauswahl aus deiner Perspektive?
+
+00:39:36.200 --> 00:39:43.600
+Denke, der Kontext ist bei KI alles und wir müssen diesen Kontext sehr genau verstehen und verwalten.
+
+00:39:43.600 --> 00:39:53.060
+Denn wenn man einen zu simplen Kontext vorgibt, wird die KI die Aufgabe nicht richtig erledigen.
+
+00:39:53.820 --> 00:39:57.360
+Und wenn man einen zu komplexen Kontext vorgibt, verliert sich die KI darin Wörterin.
+
+00:39:58.620 --> 00:40:03.380
+Man muss also versuchen, genau die goldene Mitte zu finden.
+
+00:40:05.820 --> 00:40:11.040
+Das ist manchmal sehr schwierig, weil wir oft glauben, den Kontext zu kennen, obwohl wir es gar nicht tun.
+
+00:40:11.040 --> 00:40:20.260
+Und als Programmierer implementiere ich daher normalerweise erst einmal klare Geschäftsregeln.
+
+00:40:21.260 --> 00:40:25.580
+Denn wenn ich die Geschäftsregeln nicht kenne, wie kann ich die KI dann bitten, sie für mich umzusetzen?
+
+00:40:26.560 --> 00:40:28.080
+Wie könnte ich sie überhaupt selbst umsetzen?
+
+00:40:29.040 --> 00:40:36.120
+Heute müssen wir uns also mehr, denn je intensiv wir dem Geschäft auseinandersetzen,
+
+00:40:36.120 --> 00:40:40.080
+Wir müssen das Unternehmen verstehen und die Bedürfnisse genau kennen.
+
+00:40:42.280 --> 00:40:47.300
+Etwas, das ich meinen Studenten immer sage, ist, man muss Fragen stellen.
+
+00:40:49.160 --> 00:40:55.000
+Man muss seinem Unternehmen gezielte Fragen stellen und wissen, was genau dort eigentlich vor sich geht.
+
+00:40:55.600 --> 00:40:56.580
+Was implementieren wir da eigentlich?
+
+00:40:57.040 --> 00:40:58.800
+Warum implementieren wir das genau an dieser Stelle?
+
+00:40:58.800 --> 00:41:07.780
+Denn mit diesen Fragen im Hinterkopf können wir der KI die richtigen Informationen für einen guten Kontext liefern.
+
+00:41:09.660 --> 00:41:14.800
+Und das ist ehrlich gesagt der schwierigste Teil der Softwareentwicklung.
+
+00:41:15.620 --> 00:41:17.880
+Selbst ist oft recht geradlinig.
+
+00:41:20.210 --> 00:41:25.330
+Man hat bewährte Praktiken, man hat Konzepte, die grundlegenden Prinzipien der Informatik,
+
+00:41:26.170 --> 00:41:32.840
+die schon immer galten und auch heute noch gelten.
+
+00:41:32.840 --> 00:41:36.020
+Aber der Kontext selbst ist kompliziert.
+
+00:41:37.440 --> 00:41:40.960
+Wenn ich mit dir rede, hast du etwas Bestimmtes im Sinn Sinn.
+
+00:41:42.240 --> 00:41:47.540
+Wenn ich mit jemand anderem rede, hat diese Person einen anderen Kontext und einen anderen Blickwinkel.
+
+00:41:49.620 --> 00:41:55.540
+All das zusammenzuführen und der KI mitzuteilen, ist eine wirklich große Herausforderung.
+
+00:41:55.540 --> 00:42:01.400
+Man muss diesen Geschäftskontext mit dem technischen Kontext mischen.
+
+00:42:01.600 --> 00:42:05.640
+Denn die KI braucht auch technische Anweisungen.
+
+00:42:06.640 --> 00:42:10.070
+Welche Architektur nutzen wir?
+
+00:42:10.190 --> 00:42:12.010
+Welcher Stack kommt zum Einsatz?
+
+00:42:12.130 --> 00:42:14.910
+Wie sieht die Zukunft unserer Software aus?
+
+00:42:14.910 --> 00:42:21.630
+All das zusammenzubringen, ist eine sehr große Herausforderung.
+
+00:42:23.370 --> 00:42:28.290
+Wir lernen also noch ständig dazu, denn KI ist ja noch relativ neu.
+
+00:42:30.940 --> 00:42:33.160
+Es gibt sie erst seit ein paar Jahren, sie ist also noch recht neu.
+
+00:42:36.190 --> 00:42:41.210
+Wenn wir über Kontext sprechen, müssen wir auch über Retrieval Augmented Generation sprechen,
+
+00:42:41.210 --> 00:42:43.130
+also unsere Agenten.
+
+00:42:47.250 --> 00:42:53.050
+Im Grunde wandelt sich RAG von Informationen, Abrufen und Antworten hin zu Informationen, Abrufen, Entscheiden und Handeln an.
+
+00:42:54.690 --> 00:42:56.190
+Ja, so in etwa.
+
+00:42:57.630 --> 00:43:00.910
+RAG an sich ist nicht nur für Agenten entwickelt worden.
+
+00:43:03.460 --> 00:43:05.720
+Ich denke, die meisten Unternehmen, die KI als Priorität sehen,
+
+00:43:05.880 --> 00:43:08.600
+empfehle ich als erstes, ein gutes RAG zu erstellen.
+
+00:43:08.600 --> 00:43:18.300
+Denn ein RAG zu erstellen, ist einfach ein gutes RAG zu erstellen, ist etwas anderes, ist etwas komplizierter.
+
+00:43:18.840 --> 00:43:22.580
+Weil es nicht nur darum geht, Informationen hineinzuziehen.
+
+00:43:23.800 --> 00:43:26.540
+Man muss diese Informationen überprüfen.
+
+00:43:27.640 --> 00:43:30.520
+Man muss die Blöcke dieser Informationen zurechtschneiden.
+
+00:43:32.220 --> 00:43:36.100
+Eine große Herausforderung für uns war, dieses Jahr zum Beispiel,
+
+00:43:36.100 --> 00:43:41.840
+alle Lektionen auf unserer Plattform zu nehmen, diese zu transkribieren
+
+00:43:41.840 --> 00:43:47.840
+und für jeden Satz einen Einstiegspunkt in unserem RAG zu schaffen.
+
+00:43:49.100 --> 00:43:54.460
+So kann der Nutzer nach einem bestimmten Wort suchen und direkt zu dieser Stelle im Video
+
+00:43:54.460 --> 00:43:58.300
+oder im jeweiligen Inhalt springen.
+
+00:43:59.740 --> 00:44:02.760
+Es kann also sehr, sehr komplex werden.
+
+00:44:02.760 --> 00:44:09.400
+Andererseits liefert es der KI eine Menge Kontext.
+
+00:44:10.860 --> 00:44:13.300
+Wenn man also eine Eingabeaufforderung stellt,
+
+00:44:13.900 --> 00:44:18.860
+erhält man nur dann eine gute Antwort für den Kunden, wenn man über die Daten verfügt.
+
+00:44:21.090 --> 00:44:23.050
+Der Kern hinter der KI sind die Daten.
+
+00:44:24.050 --> 00:44:27.390
+Die Daten, die man erfasst, die Daten, die man verarbeitet,
+
+00:44:27.470 --> 00:44:31.850
+die Daten, die man in sein RAG-System, seine Datenbank einspeist.
+
+00:44:31.850 --> 00:44:34.810
+Und das ist die wichtigste Sache überhaupt.
+
+00:44:36.370 --> 00:44:42.190
+Und wenn man das alles zusammenfügt, ist RAG der Weg, diese Informationen bereitzustellen.
+
+00:44:44.500 --> 00:44:49.020
+Man muss also die richtigen Schnitte in diesen Daten vornehmen, um diesen Kontext zu erzeugen.
+
+00:44:51.660 --> 00:44:53.480
+Wir alle wissen, dass es ein Kontextfenster gibt.
+
+00:44:54.600 --> 00:44:58.280
+Der Kontext ist also auf eine bestimmte Menge an Token begrenzt.
+
+00:44:58.280 --> 00:45:11.000
+Und wir wissen auch, dass der Sweet-Spot für den Kontext bei 200.000 Token liegt.
+
+00:45:12.900 --> 00:45:15.780
+Selbst wenn das Modell die Kapazität für eine Million Token hat.
+
+00:45:15.780 --> 00:45:22.060
+Wir wissen, dass es anfängt zu halluzinieren, wenn es über 2000 hinausgeht.
+
+00:45:22.060 --> 00:45:27.220
+Wir müssen also die richtigen Schnitte in unseren Daten machen,
+
+00:45:27.940 --> 00:45:32.060
+um bei der Arbeit mit RAG die richtige Datenmenge bereitzustellen.
+
+00:45:33.060 --> 00:45:39.680
+Wenn wir zum Beispiel einen ganzen Artikel mit 2000 Wörtern nehmen,
+
+00:45:40.040 --> 00:45:45.340
+kann es Schaden statt Nützen, diese 2000 Wörter in den Kontext zu geben,
+
+00:45:45.340 --> 00:45:50.760
+da es zu viele unnötige Informationen sind.
+
+00:45:51.260 --> 00:45:57.240
+Deshalb müssen wir diese Daten in Chunks unterteilen und sie zum Beispiel in ein RAG einspeisen.
+
+00:45:59.680 --> 00:46:03.620
+Und wenn der Benutzer nach etwas fragt, können Sie einfach auf Ihr RAG zugreifen,
+
+00:46:04.020 --> 00:46:07.320
+genau diesen Abschnitt auswählen und ihn an die KI zurücksenden.
+
+00:46:09.380 --> 00:46:17.760
+Das ist also die Bedeutung von RAG und so verbessert es den Kontext und die Antwort für unsere Kunden.
+
+00:46:17.760 --> 00:46:25.540
+Ich denke, eine der Herausforderungen bei RAG ist das Gedächtnis.
+
+00:46:25.680 --> 00:46:29.500
+Und da kommen neue Ideen wie WikiLLM oder LLMWiki auf.
+
+00:46:29.620 --> 00:46:30.180
+Ich glaube, das ist es.
+
+00:46:32.220 --> 00:46:35.080
+Was sollten Entwickler zum Thema Gedächtnis wissen?
+
+00:46:37.180 --> 00:46:40.920
+Ja, das Gedächtnis selbst ist der schwierigste Teil.
+
+00:46:40.920 --> 00:46:51.920
+Wenn man vom Kontext spricht, wir reden über das Gedächtnis an sich, wie schon sich.
+
+00:46:55.260 --> 00:46:58.400
+Sie müssen ein wenig verstehen, wie KI funktioniert.
+
+00:46:58.680 --> 00:47:05.080
+Zum Beispiel, denn das sind die Grundlagen der KI.
+
+00:47:05.920 --> 00:47:10.780
+Und das kann Ihnen helfen, bessere Antworten von der KI zu erhalten.
+
+00:47:10.780 --> 00:47:17.380
+Wenn Sie zum Beispiel einen Chat mit Co-Pilot starten und sagen,
+
+00:47:17.500 --> 00:47:20.980
+Hey, Co-Pilot, implementiere das für mich.
+
+00:47:22.280 --> 00:47:25.440
+Okay, er wird versuchen, Ihre Code-Basis zu lesen.
+
+00:47:26.580 --> 00:47:28.300
+Er versucht, Ihren Code zu lesen.
+
+00:47:28.360 --> 00:47:34.460
+Aber ein Großteil Ihres Codes ist vielleicht gar nicht relevant für diese Aktion.
+
+00:47:37.120 --> 00:47:41.440
+Also wird er sein Gedächtnis für diesen Chat mit vielen unnützen Informationen aktualisieren.
+
+00:47:41.440 --> 00:47:49.760
+Stattdessen können Sie sagen, Hey, Co-Pilot, kannst du diesen Code für mich implementieren,
+
+00:47:49.860 --> 00:47:54.240
+basierend auf Möbel und dann diese Datei, jene Datei und so weiter angeben.
+
+00:47:56.250 --> 00:48:02.870
+Damit geben Sie Co-Pilot einen sehr guten Kontext mit Beispielen, mit einfachen und direkten Beispielen,
+
+00:48:02.970 --> 00:48:10.930
+mit guten Beispielen, weil ich annehme, dass Ihre gesamte Code-Basis auf die gleiche Weise geschrieben ist
+
+00:48:10.930 --> 00:48:18.800
+und auf die gleiche Art.
+
+00:48:19.880 --> 00:48:24.200
+Es gibt also Code-Stücke, die Sie mit mehr Sorgfalt geschrieben haben als andere.
+
+00:48:25.460 --> 00:48:28.120
+Darauf können Sie Co-Pilot zum Beispiel hinweisen.
+
+00:48:31.160 --> 00:48:36.100
+Und all diese Informationen fließen beim Start eines Chats in den Arbeitsspeicher, in den Kontext selbst.
+
+00:48:36.220 --> 00:48:37.080
+Und der hat ein Limit.
+
+00:48:37.080 --> 00:48:44.810
+Jeder Chat wird also versuchen, die Konversation zu komprimieren,
+
+00:48:45.310 --> 00:48:50.210
+sobald eine bestimmte Anzahl an Tokens erreicht ist.
+
+00:48:52.510 --> 00:48:57.390
+Und das kann der schwierigste Teil sein, denn wenn Co-Pilot die Konversation selbst komprimiert,
+
+00:48:57.550 --> 00:49:00.370
+führt er einfach eine Standard-Komprimierung durch.
+
+00:49:00.370 --> 00:49:06.570
+Er sagt dann, hey, fasse das für mich zusammen oder komprimiere das für mich.
+
+00:49:07.630 --> 00:49:09.350
+Das ist in Ordnung. Das ist okay.
+
+00:49:09.890 --> 00:49:12.650
+Es kann funktionieren, aber Sie können es auch selbst komprimieren.
+
+00:49:13.150 --> 00:49:17.710
+Wenn die Konversation etwas länger will, sagen Sie einfach, hey, fasse diese Konversation zusammen.
+
+00:49:19.130 --> 00:49:22.530
+Die wichtigsten Punkte hier sind dieser, dieser, dieser und dieser.
+
+00:49:22.530 --> 00:49:29.850
+Man hat also an dem Punkt eine ganz andere Art von Speicheraktualisierung,
+
+00:49:30.010 --> 00:49:35.890
+weil man auf die wichtigen Themen dieses Gesprächs hinweist.
+
+00:49:38.880 --> 00:49:43.360
+Und noch etwas, das ich mache, jedes Mal, wenn ich etwas abschließe,
+
+00:49:43.580 --> 00:49:47.660
+wenn ich das erreicht habe, wonach ich gesucht habe,
+
+00:49:48.300 --> 00:49:52.160
+schließe ich das Gespräch und starte ein neues,
+
+00:49:52.160 --> 00:49:55.960
+weil es mit einem sauberen Kontext beginnt.
+
+00:49:56.380 --> 00:50:00.280
+Wie wir sagen, wir können den Kontext zwar löschen,
+
+00:50:00.680 --> 00:50:04.420
+aber ich ziehe es vor, einen neuen Kontext zu beginnen.
+
+00:50:06.650 --> 00:50:09.450
+Und was den Speicher betrifft, so können wir auch Markdown-Dateien
+
+00:50:09.450 --> 00:50:15.530
+mit den Zusammenfassungen, von denen ich sprach, in unseren Ordnern ablegen.
+
+00:50:18.220 --> 00:50:22.440
+Man kann also sein Gespräch mit seinen Spezifikationen und anderen Dingen
+
+00:50:22.440 --> 00:50:24.740
+in einem Ordner zusammenfassen.
+
+00:50:26.560 --> 00:50:29.360
+Und jedes Mal, wenn Co-Pilot das liest, ich sage Co-Pilot,
+
+00:50:29.680 --> 00:50:33.620
+aber das Verhalten ist bei jeder KI, die man verwendet, gleich.
+
+00:50:35.900 --> 00:50:38.760
+Es greift also auf diese Markdown-Datei im Ordner zu
+
+00:50:38.760 --> 00:50:42.480
+und aktualisiert seinen Speicher mit all diesen Informationen.
+
+00:50:42.480 --> 00:50:50.920
+Das ist zwar cool, aber man muss verstehen, wie ein Modell und wie der Speicher funktioniert,
+
+00:50:51.260 --> 00:50:55.060
+denn das ist heutzutage für jeden Menschen sehr wichtig.
+
+00:50:59.150 --> 00:51:03.390
+Ich denke, ein weiteres Thema, besonders wenn wir über KI sprechen,
+
+00:51:03.710 --> 00:51:06.650
+die Unternehmen sind einerseits sehr begeistert,
+
+00:51:06.750 --> 00:51:09.910
+aber andererseits gibt es den Sicherheitsaspekt.
+
+00:51:09.910 --> 00:51:20.820
+Und ja, ich sehe das auch in vielen Unternehmen, sie sagen,
+
+00:51:21.000 --> 00:51:23.020
+okay, wir machen das und müssen es dann trainieren.
+
+00:51:23.300 --> 00:51:28.440
+Und dann geben sie, ich weiß nicht, Lesezugriff auf die gesamten Exchange-Server und so weiter.
+
+00:51:29.620 --> 00:51:33.420
+Und wir müssen es trainieren und so weiter.
+
+00:51:33.420 --> 00:51:42.770
+Was sollte man deiner Meinung nach für den Anfang tun?
+
+00:51:43.890 --> 00:51:51.190
+Denke, wir sollten Agenten das gleiche Prinzip der geringsten Rechte gewähren wie Menschen.
+
+00:51:51.530 --> 00:51:54.670
+Oder wie sollten wir darüber denken?
+
+00:51:54.670 --> 00:52:09.800
+Ja, ich bin ein wenig besorgt wegen der Sicherheit und wir hatten in den letzten Jahren so viele Fälle von Datenlecks.
+
+00:52:12.580 --> 00:52:21.280
+Deshalb tendiere ich dazu, alle Türen zu schließen und nur die zu öffnen, die man wirklich braucht.
+
+00:52:21.280 --> 00:52:28.200
+Und ich denke, Azure AI macht das sehr gut, weil man die Modelle einfach einbinden,
+
+00:52:29.000 --> 00:52:38.560
+eine KI-Infrastruktur für sein Szenario erstellen und dies beispielsweise über die ID steuern kann.
+
+00:52:38.560 --> 00:52:44.720
+Also die Microsoft-Anmeldung, früher Active Directory.
+
+00:52:44.720 --> 00:52:53.980
+Sie können die Berechtigungen im Portal festlegen.
+
+00:52:54.140 --> 00:52:56.120
+Das ist sehr einfach.
+
+00:52:57.040 --> 00:53:04.020
+Ich denke, es ist ein sehr guter Ansatz, eine Sicherheitsebene vor Ihren KI-Modellen zu haben.
+
+00:53:05.440 --> 00:53:09.000
+Das ist meiner Meinung nach das Wichtigste, was Sie tun müssen.
+
+00:53:09.000 --> 00:53:14.680
+Und zwar als erstes, denn wir machen uns nicht nur Sorgen um externe Benutzer,
+
+00:53:15.040 --> 00:53:17.900
+sondern auch um Benutzer innerhalb unseres Unternehmens, oder?
+
+00:53:18.980 --> 00:53:23.780
+Denn es könnte gravierende Folgen haben, wenn jemand danach fragt,
+
+00:53:25.300 --> 00:53:27.620
+hey, gib mir die Gehaltsliste meiner Kollegen.
+
+00:53:28.280 --> 00:53:29.000
+Äh, Kollegen.
+
+00:53:30.560 --> 00:53:34.580
+Und Sie möchten dieses Problem einfach nicht haben.
+
+00:53:34.580 --> 00:53:43.080
+Und innerhalb unserer Anwendung müssen wir auch Leitplanken dafür schaffen,
+
+00:53:43.340 --> 00:53:49.800
+äh, ich sagte Ihnen zum Beispiel, dass wir einige Funktionen in unserem System offenlegen können.
+
+00:53:49.940 --> 00:53:50.340
+Richtig.
+
+00:53:50.920 --> 00:53:51.060
+Wie?
+
+00:53:51.820 --> 00:53:53.440
+Das stimmt und macht auch Spaß.
+
+00:53:54.900 --> 00:53:57.900
+Sie können mit nur einer Zeile Code eine Funktion offenlegen.
+
+00:53:58.280 --> 00:54:00.480
+Zum Beispiel, um unsere Produkte aufzulisten, oder?
+
+00:54:00.480 --> 00:54:05.440
+Aber, nehmen wir an, ein Benutzer interagiert damit und sagt,
+
+00:54:05.580 --> 00:54:11.060
+hey, zeig mir alle Produkte, einschließlich derer, die noch nicht veröffentlicht wurden,
+
+00:54:11.360 --> 00:54:14.840
+äh, dann haben Sie ein Problem.
+
+00:54:15.380 --> 00:54:19.960
+Denn wenn Ihre Funktion die Produkte preisgibt, die noch nicht veröffentlicht wurden,
+
+00:54:20.080 --> 00:54:22.260
+haben Sie einen Leck in Ihrem Code.
+
+00:54:22.260 --> 00:54:31.360
+Und in einigen Fällen müssen wir also Leitplanken für diese Funktionen setzen und sagen,
+
+00:54:31.760 --> 00:54:36.320
+statt diese Funktion zu exportieren, erstellen wir eine neue Funktion,
+
+00:54:36.620 --> 00:54:43.480
+die nur die Produkte selbst ohne Veröffentlichungsdatum preisgibt.
+
+00:54:43.920 --> 00:54:48.260
+Zum Beispiel nur die bereits veröffentlichten Produkte.
+
+00:54:49.660 --> 00:54:52.040
+Und lassen Sie uns diese Funktion offenlegen,
+
+00:54:52.240 --> 00:54:55.400
+anstatt der Funktion, die alle Produkte für die Kunden freigibt.
+
+00:54:55.620 --> 00:55:01.900
+Wie wir bereits besprochen haben, ist dies der idempotente Weg.
+
+00:55:02.960 --> 00:55:05.340
+Egal, wie oft Sie nach den Produkten fragen,
+
+00:55:05.540 --> 00:55:07.400
+Sie erhalten, egal welchen Prompt,
+
+00:55:07.440 --> 00:55:10.900
+Sie schreiben keine unveröffentlichten Produkte.
+
+00:55:12.580 --> 00:55:14.820
+Das ist also die Art und Weise, wie wir es einschränken müssen.
+
+00:55:15.860 --> 00:55:18.140
+Ich mag es nicht, alles für die KI offen zu legen.
+
+00:55:19.020 --> 00:55:19.640
+Offen zu legen.
+
+00:55:19.640 --> 00:55:26.850
+Und ich bevorzuge es, kleine Funktionen für die vielen Situationen zu erstellen
+
+00:55:26.850 --> 00:55:31.530
+und diese offen zu legen, weil ich so im Code kontrollieren kann,
+
+00:55:31.610 --> 00:55:34.790
+was innerhalb meiner Code-Basis gemacht werden kann.
+
+00:55:34.790 --> 00:55:43.110
+Es ist also das gleiche Prinzip, wenn Sie Dinge miteinander verbinden.
+
+00:55:43.450 --> 00:55:49.660
+Denn ich weiß, dass es sehr viel Spaß macht und sehr einfach ist,
+
+00:55:49.920 --> 00:55:53.920
+Ihre KI zum Beispiel mit einer SQL-Datenbank zu verbinden.
+
+00:55:55.420 --> 00:55:56.640
+Es ist sehr leistungsfähig.
+
+00:55:58.760 --> 00:56:01.480
+Sie gehen hin, verbinden Ihre SQL-Datenbank und sagen,
+
+00:56:01.480 --> 00:56:06.520
+Hey, das ist meine Datenbank und jetzt lass uns etwas Magie wirken.
+
+00:56:07.880 --> 00:56:09.080
+Gebt mir diese Informationen.
+
+00:56:10.420 --> 00:56:11.160
+Das ist in Ordnung.
+
+00:56:11.560 --> 00:56:12.420
+Das ist cool.
+
+00:56:13.700 --> 00:56:17.980
+Wenn man zum Beispiel allein arbeitet, ist das völlig in Ordnung.
+
+00:56:19.460 --> 00:56:25.600
+Aber wenn man mit mehreren Leuten arbeitet, ist das wahrscheinlich wahnsinnig,
+
+00:56:25.980 --> 00:56:30.540
+weil man ihnen Zugriff auf die gesamte Datenbank oder die gesamte Tabelle gibt,
+
+00:56:30.540 --> 00:56:34.500
+damit sie fragen können, was sie wollen.
+
+00:56:35.560 --> 00:56:38.400
+Sie können also fragen, wenn ich daraus ein besseres Produkt bauen
+
+00:56:38.400 --> 00:56:41.860
+und ein neues Unternehmen gründen will, wie sollte ich das anstellen?
+
+00:56:43.560 --> 00:56:45.180
+Okay, man hat Zugriff auf alle Informationen.
+
+00:56:46.780 --> 00:56:47.680
+Daten sind das neue Öl.
+
+00:56:50.610 --> 00:56:55.430
+Ich glaube, was oder das ältere Thema, über das viele Firmen reden,
+
+00:56:55.610 --> 00:56:57.290
+war das Thema Prompt Injection.
+
+00:56:57.290 --> 00:57:04.590
+Aber besonders bei MCPs sind die Rackpull-Angriffe ein neues Thema.
+
+00:57:06.010 --> 00:57:08.770
+Können Sie ein wenig erklären, wie man das verhindert?
+
+00:57:09.430 --> 00:57:12.350
+Und ich glaube, für die Leute, die es nicht verstehen, was ist das eigentlich?
+
+00:57:12.750 --> 00:57:14.170
+Weil, das ist der Unterschied.
+
+00:57:14.170 --> 00:57:22.140
+Prompt Injection ist ein Weg, wie wir, da wir einen Einstiegspunkt haben,
+
+00:57:22.220 --> 00:57:23.900
+über den wir mit KI-Modellen sprechen können.
+
+00:57:24.400 --> 00:57:25.840
+Wir können fragen, was immer wir wollen.
+
+00:57:27.400 --> 00:57:29.180
+Es gibt also keinerlei Einschränkungen dafür.
+
+00:57:32.280 --> 00:57:37.640
+Und da wir keine Einschränkungen haben, sind wir der Kreativität der Leute ausgeliefert.
+
+00:57:37.640 --> 00:57:40.080
+Und die sind sehr kreativ.
+
+00:57:41.760 --> 00:57:43.540
+Sie können alles über ihr System abfragen.
+
+00:57:44.280 --> 00:57:49.320
+Wenn sie also keinerlei Schutzmaßnahmen dafür haben, wird das Daten offenlegen.
+
+00:57:51.000 --> 00:57:54.700
+Es ist sogar noch schlimmer, wenn Leute Daten in ihr System schreiben können.
+
+00:57:54.700 --> 00:58:03.460
+Wir haben also so viele Fälle, in denen Leute Chatbots auf der ganzen Welt genutzt haben,
+
+00:58:03.880 --> 00:58:08.160
+um zum Beispiel Programmierfragen zu lösen.
+
+00:58:11.280 --> 00:58:15.460
+Anstatt für eine Cloud zu bezahlen, um meine Fragen zu stellen,
+
+00:58:15.980 --> 00:58:19.500
+kann ich zu einer bekannten Website da draußen gehen.
+
+00:58:20.680 --> 00:58:23.100
+Ich nenne den Namen nicht wegen des Urheberrechts.
+
+00:58:23.100 --> 00:58:27.080
+Aber ich kann auf die Website gehen, einen Support-Chat starten
+
+00:58:27.080 --> 00:58:28.680
+und dieselbe Frage stellen.
+
+00:58:28.840 --> 00:58:33.280
+Wie kann ich diese Funktion im Python schreiben?
+
+00:58:33.700 --> 00:58:34.080
+Schreiben.
+
+00:58:34.540 --> 00:58:35.920
+Und der Chat wird antworten.
+
+00:58:36.760 --> 00:58:37.960
+Es ist eine sehr einfache Sache.
+
+00:58:39.200 --> 00:58:41.780
+Es ist dasselbe, aber es verbraucht Ihre Tokens.
+
+00:58:42.800 --> 00:58:46.400
+Es kostet also Ihr Unternehmen Geld, diese Frage zu verarbeiten.
+
+00:58:46.400 --> 00:58:52.020
+Die Prompt Injection ist ein bisschen wie früher,
+
+00:58:52.020 --> 00:58:55.600
+als ich in Formulare-Datenbank-Code schreiben konnte
+
+00:58:55.600 --> 00:58:59.860
+und das System ihn übernahm und sagte,
+
+00:59:00.160 --> 00:59:06.820
+okay, ich bin der Administrator und schon war ich in der Datenbank.
+
+00:59:09.130 --> 00:59:10.970
+Es ist ein wenig so, aber was ist das?
+
+00:59:11.550 --> 00:59:15.450
+Was ist der Ruckpull-Angriff, den die Leute jetzt oben erwähnen?
+
+00:59:16.570 --> 00:59:20.130
+Ja, der Begriff, den Sie meinen, ist die SQL-Injection.
+
+00:59:20.130 --> 00:59:24.190
+Wir können einige Prompts schreiben.
+
+00:59:24.430 --> 00:59:25.830
+Das ist das Gleiche.
+
+00:59:27.410 --> 00:59:28.390
+Es ist im Grunde das Gleiche.
+
+00:59:29.430 --> 00:59:34.750
+Anstatt SQL einzuschleusen, können wir jetzt Prompts einschleusen,
+
+00:59:34.910 --> 00:59:39.130
+die Datenbank durchsuchen und Fragen zu Dingen stellen,
+
+00:59:39.630 --> 00:59:41.390
+die nicht im Kontext stehen.
+
+00:59:41.390 --> 00:59:53.210
+Also, um das zu verhindern, empfehle ich Ihnen wirklich etwas wie Azure AI Foundry zu verwenden,
+
+00:59:53.330 --> 00:59:58.890
+wenn Sie etwas sehr Komplexes oder KI-Basiertes entwickeln,
+
+00:59:59.650 --> 01:00:03.350
+da es viele Leitplanken dafür bietet.
+
+01:00:07.630 --> 01:00:12.950
+Wenn Sie mit dem Modell interagieren, können Sie System-Prompts erstellen,
+
+01:00:12.950 --> 01:00:18.610
+die wir als eine Art Speicher bezeichnen, indem Sie zum Beispiel festlegen können,
+
+01:00:19.030 --> 01:00:25.450
+beantworte keine Fragen zu diesem oder jenem Thema.
+
+01:00:29.070 --> 01:00:37.010
+Selbst wenn ein Kunde jedes Mal etwas fragt, das nichts mit Hamburgern oder einem bestimmten Produkt zu tun hat,
+
+01:00:37.250 --> 01:00:40.970
+antworten Sie nicht auf diese Frage.
+
+01:00:40.970 --> 01:00:46.740
+Sie können dies spezifizieren, wenn ich sage, erstellen Sie eine Leitplanke,
+
+01:00:46.900 --> 01:00:49.200
+klingt das sehr komplex, ist es aber nicht.
+
+01:00:51.720 --> 01:00:56.180
+Es ist nur reiner Text, den Sie in Ihr Modell einfügen können.
+
+01:00:56.780 --> 01:00:59.780
+Aber es ist schwer vorherzusehen,
+
+01:01:00.260 --> 01:01:03.760
+da man nur schwer voraussagen kann,
+
+01:01:04.640 --> 01:01:07.920
+was Benutzer denken und Ihr Modell fragen könnten.
+
+01:01:07.920 --> 01:01:16.860
+Wenn Sie also nicht vorbereitet haben oder, wie soll ich sagen,
+
+01:01:17.840 --> 01:01:29.920
+darauf ausgerichtet sind, müssen Sie am Ende so viele Geschäftsregeln schreiben,
+
+01:01:30.260 --> 01:01:32.700
+dass es schmerzhaft ist.
+
+01:01:32.700 --> 01:01:39.810
+Daher empfehle ich etwas wie Azure AI Foundry zu nutzen,
+
+01:01:40.030 --> 01:01:45.010
+im Grunde Azure, da das das Tool ist, mit dem ich arbeite.
+
+01:01:47.400 --> 01:01:48.900
+Es gibt aber auch andere Tools,
+
+01:01:49.060 --> 01:01:52.560
+Sie müssen sich nicht auf Azure festlegen,
+
+01:01:53.020 --> 01:01:54.760
+aber bringen Sie etwas ein,
+
+01:01:55.040 --> 01:01:57.620
+das näher an Ihrem Unternehmen ist,
+
+01:01:57.740 --> 01:02:02.160
+mit Geschäftsregeln oder durch das Blockieren von Kontakten,
+
+01:02:02.160 --> 01:02:04.740
+um dies zu verhindern.
+
+01:02:06.600 --> 01:02:12.230
+Also, wir haben all diese coolen Dinge,
+
+01:02:12.350 --> 01:02:14.250
+die wir jetzt mit KI machen können,
+
+01:02:14.650 --> 01:02:15.730
+besonders beim Programmieren.
+
+01:02:18.220 --> 01:02:19.320
+Aber ich denke,
+
+01:02:20.140 --> 01:02:25.060
+die Token werden meiner Meinung nach tatsächlich günstiger.
+
+01:02:28.220 --> 01:02:34.620
+Sollten sich Entwickler auch auf die Architektur konzentrieren und schauen,
+
+01:02:34.940 --> 01:02:35.740
+besonders bei FinOps,
+
+01:02:35.740 --> 01:02:38.900
+ob wir eine günstigere Lösung finden können.
+
+01:02:40.400 --> 01:02:48.010
+Oder ergibt die investierte Zeit für eine günstigere Lösung überhaupt Sinn?
+
+01:02:48.870 --> 01:02:49.510
+Ich weiß es nicht.
+
+01:02:50.630 --> 01:03:00.280
+Ich kann KI nutzen, um mir ein PDF in ein Dokument umzuwandeln.
+
+01:03:00.420 --> 01:03:03.420
+Oder sollte ich OCR verwenden, weil es günstiger ist?
+
+01:03:03.620 --> 01:03:04.320
+Nur als Beispiel.
+
+01:03:06.550 --> 01:03:07.810
+Was denkst du darüber?
+
+01:03:08.870 --> 01:03:11.110
+Ja, ich denke, was ich hier nutze,
+
+01:03:11.110 --> 01:03:13.630
+ist eine Mischung aus verschiedenen Dingen.
+
+01:03:16.880 --> 01:03:19.740
+KI ist ein breiterer Begriff und gibt es schon seit.
+
+01:03:19.860 --> 01:03:20.860
+1960.
+
+01:03:22.380 --> 01:03:23.640
+Es ist also nichts Neues.
+
+01:03:24.000 --> 01:03:27.320
+Aber was wir hier neu haben, ist die generative KI.
+
+01:03:28.500 --> 01:03:30.220
+Das Wort sagt es ja selbst, generativ.
+
+01:03:30.340 --> 01:03:31.320
+Es geht ums Generieren.
+
+01:03:32.460 --> 01:03:34.340
+Also jedes Mal, wenn ich etwas Neues generieren muss,
+
+01:03:34.440 --> 01:03:36.240
+delegiere ich das an die KI.
+
+01:03:36.920 --> 01:03:37.700
+Das ist für mich klar.
+
+01:03:37.700 --> 01:03:40.220
+Wenn ich eine repetitive Aufgabe erledigen muss,
+
+01:03:40.260 --> 01:03:41.640
+ist das für mich keine KI-Aufgabe.
+
+01:03:43.360 --> 01:03:47.500
+Zum Beispiel muss ich für jedes Video, das ich für YouTube mache,
+
+01:03:47.660 --> 01:03:48.640
+den Ton extrahieren,
+
+01:03:49.080 --> 01:03:51.700
+eine Transkription dieses Audios erstellen,
+
+01:03:52.120 --> 01:03:56.540
+die SRT-Dateien für den Upload auf YouTube generieren
+
+01:03:56.540 --> 01:04:00.920
+und diese SRTs in andere Sprachen übersetzen.
+
+01:04:02.920 --> 01:04:07.300
+So habe ich die Übersetzungen auf YouTube.
+
+01:04:09.540 --> 01:04:11.320
+Das ist also ein Prozess, ein Arbeitsablauf.
+
+01:04:11.320 --> 01:04:17.220
+Ich könnte mein Video zum Beispiel an Claude senden
+
+01:04:17.220 --> 01:04:18.900
+und sagen, hey, mach die Transkription,
+
+01:04:19.300 --> 01:04:21.640
+erstelle die SRT-Dateien auf Portugiesisch,
+
+01:04:21.760 --> 01:04:22.780
+Englisch und Spanisch.
+
+01:04:22.900 --> 01:04:23.360
+Für mich,
+
+01:04:23.440 --> 01:04:28.370
+es würde einen sehr guten Job machen.
+
+01:04:29.070 --> 01:04:30.050
+Das ist alles in Ordnung.
+
+01:04:31.130 --> 01:04:31.870
+Es ist in Ordnung,
+
+01:04:32.010 --> 01:04:33.650
+aber es würde mich viele Token kosten,
+
+01:04:33.650 --> 01:04:35.850
+weil es denselben Prozess durchläuft,
+
+01:04:36.110 --> 01:04:37.490
+den ich auch lokal durchführe.
+
+01:04:39.110 --> 01:04:41.990
+Jedes Mal, wenn ich hier eine Videodatei bekomme,
+
+01:04:42.470 --> 01:04:44.030
+führe ich ein Python-Skript aus,
+
+01:04:44.170 --> 01:04:45.650
+das von Claude erstellt wurde,
+
+01:04:46.770 --> 01:04:50.970
+da ich nicht in Python programmiere.
+
+01:04:52.190 --> 01:04:52.970
+Ich sagte also,
+
+01:04:53.310 --> 01:04:55.010
+hey, erstelle ein Python-Skript für mich,
+
+01:04:55.170 --> 01:04:56.930
+das den Ton aus dem Video extrahiert.
+
+01:04:58.270 --> 01:04:58.690
+Das ist gut so.
+
+01:04:59.030 --> 01:05:00.670
+Wir haben die Wave-Datei extrahiert.
+
+01:05:00.670 --> 01:05:03.770
+Dann habe ich eine weitere Datei,
+
+01:05:03.910 --> 01:05:04.390
+die sagt, hey,
+
+01:05:04.490 --> 01:05:05.910
+transkriviere diese Wave-Datei
+
+01:05:05.910 --> 01:05:07.830
+und erstelle eine SRT.
+
+01:05:09.530 --> 01:05:11.010
+Und dann nutze ich die KI nur,
+
+01:05:11.230 --> 01:05:13.750
+um diese SRT in eine andere Sprache zu übersetzen.
+
+01:05:15.450 --> 01:05:17.410
+Anstatt also viele Token zu verbrauchen,
+
+01:05:17.750 --> 01:05:19.890
+um den gesamten Prozess mit KI durchzuführen,
+
+01:05:20.270 --> 01:05:21.390
+nutze ich nur wenige Token,
+
+01:05:21.530 --> 01:05:24.250
+um die SRT-Dateien zu übersetzen
+
+01:05:24.250 --> 01:05:26.130
+und den Rest des Prozesses
+
+01:05:26.130 --> 01:05:29.010
+kann ich direkt auf meinem Rechner ausführen.
+
+01:05:29.010 --> 01:05:31.730
+Ich denke, diese Mischung zu haben,
+
+01:05:35.830 --> 01:05:38.310
+denn, ja, KI kann alles machen,
+
+01:05:38.510 --> 01:05:39.610
+aber das bedeutet nicht,
+
+01:05:39.730 --> 01:05:41.510
+dass man alles mit KI machen muss.
+
+01:05:44.360 --> 01:05:45.160
+Ja, ja, ja.
+
+01:05:47.130 --> 01:05:48.430
+Ich suche tatsächlich danach.
+
+01:05:48.630 --> 01:05:49.990
+Ich möchte ein Voice-Dub-Tool
+
+01:05:49.990 --> 01:05:51.230
+für meine YouTube-Videos bauen.
+
+01:05:54.550 --> 01:05:55.030
+Ja, das ist gut.
+
+01:05:55.990 --> 01:05:57.670
+Ich habe einige gute Python-Skripte,
+
+01:05:57.870 --> 01:05:59.210
+mit denen wir zum Beispiel...
+
+01:05:59.210 --> 01:06:03.910
+Bei diesem Podcast können wir alle Pausen
+
+01:06:03.910 --> 01:06:05.830
+aus dem Video herausschneiden.
+
+01:06:07.050 --> 01:06:09.370
+Wir können die Audio-Ebenen analysieren
+
+01:06:09.370 --> 01:06:12.350
+und deinen Sprachakzent entfernen.
+
+01:06:15.410 --> 01:06:16.970
+Akzente zum Beispiel, alles in der Art.
+
+01:06:18.530 --> 01:06:22.010
+Und das ist eine systematische Methode.
+
+01:06:23.010 --> 01:06:25.470
+Das muss jedes Mal auf die gleiche Weise geschehen.
+
+01:06:25.470 --> 01:06:27.970
+Das ist für mich Programmierung.
+
+01:06:30.610 --> 01:06:32.310
+Wenn man etwas Neues erzeugen muss,
+
+01:06:32.670 --> 01:06:34.270
+wenn man einen anderen Ansatz braucht,
+
+01:06:34.390 --> 01:06:35.230
+dann ist das KI.
+
+01:06:37.310 --> 01:06:38.910
+Das ist die generative KI.
+
+01:06:40.830 --> 01:06:42.410
+Ja, wir sind etwas über der Zeit,
+
+01:06:42.530 --> 01:06:43.310
+aber wenn es okay ist,
+
+01:06:43.350 --> 01:06:44.710
+habe ich noch eine Blitzfragerunde.
+
+01:06:46.150 --> 01:06:47.270
+Nein, das ist in Ordnung.
+
+01:06:49.470 --> 01:06:50.890
+Single-Agent oder Multi-Agent?
+
+01:06:50.890 --> 01:06:54.850
+Multi-Agent.
+
+01:06:55.130 --> 01:06:58.710
+Ich glaube, für die meisten komplexen Aufgaben
+
+01:06:58.710 --> 01:07:01.510
+sind Multi-Agenten der richtige Weg.
+
+01:07:04.670 --> 01:07:06.310
+Prompt-Engineering oder Context-Engineering?
+
+01:07:08.760 --> 01:07:09.820
+Context-Engineering,
+
+01:07:10.180 --> 01:07:12.020
+weil es viel komplexer ist
+
+01:07:12.020 --> 01:07:15.280
+und mit mehreren Dingen umgehen kann.
+
+01:07:18.330 --> 01:07:18.970
+Wir schleifen die Zukunft.
+
+01:07:24.700 --> 01:07:27.300
+In Bezug darauf, was für die KI ansteht,
+
+01:07:30.930 --> 01:07:32.430
+meinen Sie, was von der KI kommt?
+
+01:07:33.430 --> 01:07:40.060
+Ich denke, wir werden leistungsfähigere,
+
+01:07:40.060 --> 01:07:41.860
+Agenten und Modelle haben,
+
+01:07:42.360 --> 01:07:47.220
+die besseren Code und bessere Designs schreiben,
+
+01:07:47.540 --> 01:07:49.440
+wie zum Beispiel das, das ich verwende.
+
+01:07:50.880 --> 01:07:52.540
+Es wird sich immer weiterentwickeln.
+
+01:07:53.060 --> 01:07:55.940
+Wir stehen am Anfang der generativen KI.
+
+01:07:57.620 --> 01:07:59.440
+Daher können wir noch viel mehr erwarten.
+
+01:08:01.080 --> 01:08:03.140
+Wenn Sie heute von KI beeindruckt sind,
+
+01:08:03.480 --> 01:08:04.620
+werden Sie in den nächsten Jahren
+
+01:08:04.620 --> 01:08:06.840
+doppelt so beeindruckt sein.
+
+01:08:11.090 --> 01:08:12.670
+Angenommen, Satya ruft Sie an und sagt,
+
+01:08:12.670 --> 01:08:14.330
+Sie erhalten das ganze Geld und die Ressourcen,
+
+01:08:14.430 --> 01:08:15.330
+um .NET zu verbessern.
+
+01:08:15.410 --> 01:08:16.530
+Welches Feature würden Sie entwickeln?
+
+01:08:18.030 --> 01:08:18.470
+Wow.
+
+01:08:19.750 --> 01:08:20.110
+Feature.
+
+01:08:23.130 --> 01:08:24.310
+Ich weiß es nicht,
+
+01:08:24.430 --> 01:08:26.570
+denn .NET ist meiner Meinung nach
+
+01:08:26.570 --> 01:08:27.530
+ein sehr gutes Framework.
+
+01:08:27.630 --> 01:08:28.830
+Das Team macht einen sehr guten Job
+
+01:08:28.830 --> 01:08:30.570
+und wir steigern die Leistung
+
+01:08:30.570 --> 01:08:33.670
+und die Sicherheit.
+
+01:08:33.670 --> 01:08:37.550
+es ist ein sehr ausgereiftes Framework.
+
+01:08:38.550 --> 01:08:44.590
+Also, wenn man sich andere Frameworks ansieht,
+
+01:08:44.670 --> 01:08:47.130
+gibt es viele Probleme mit der Sicherheit,
+
+01:08:47.870 --> 01:08:51.970
+während wir diese Art von Dingen im Grunde nicht haben.
+
+01:08:51.970 --> 01:08:59.070
+Also, Sicherheit und Geschwindigkeit sind gut.
+
+01:09:00.010 --> 01:09:01.850
+Also würde ich in Marketing investieren,
+
+01:09:02.370 --> 01:09:05.070
+um der Welt zu zeigen, wie gut .NET ist.
+
+01:09:06.270 --> 01:09:08.430
+Ich würde also viel Geld in die Hand nehmen und sagen,
+
+01:09:08.550 --> 01:09:09.490
+hey, ich möchte,
+
+01:09:10.590 --> 01:09:12.490
+dass die Leute von .NET erfahren und wissen,
+
+01:09:13.190 --> 01:09:16.690
+wie gute Dinge man mit .NET machen kann.
+
+01:09:16.690 --> 01:09:20.610
+Dann lassen Sie uns einige unserer Produkte refactoren,
+
+01:09:21.770 --> 01:09:24.950
+sie in .NET mit Blazor und all unseren Technologien
+
+01:09:24.950 --> 01:09:26.950
+neu schreiben und der Welt zeigen,
+
+01:09:27.150 --> 01:09:28.030
+wie gut es ist.
+
+01:09:31.540 --> 01:09:34.260
+Okay, und meine letzte Blitzfrage ist,
+
+01:09:34.340 --> 01:09:36.500
+wen soll ich als nächsten Gast einladen
+
+01:09:36.500 --> 01:09:38.780
+und welche Frage sollte ich stellen?
+
+01:09:40.860 --> 01:09:41.120
+Wow.
+
+01:09:45.040 --> 01:09:46.520
+Programmierer oder jemand aus der Wirtschaft,
+
+01:09:46.660 --> 01:09:47.160
+es ist egal.
+
+01:09:47.620 --> 01:09:48.780
+Sie können jeden wählen.
+
+01:09:49.200 --> 01:09:56.060
+Nun, ich bin sehr stark mit der Programmierung verbunden.
+
+01:09:56.580 --> 01:09:58.120
+und eine Person,
+
+01:09:58.500 --> 01:10:00.820
+deren Videos ich heutzutage wirklich mag,
+
+01:10:00.960 --> 01:10:01.760
+ist Macbook.
+
+01:10:07.470 --> 01:10:09.870
+Er hat wirklich gute Fähigkeiten entwickelt.
+
+01:10:10.090 --> 01:10:11.650
+Er ist ein KI-Entwickler mit hohem Niveau
+
+01:10:11.650 --> 01:10:14.110
+und spricht viel über KI.
+
+01:10:15.490 --> 01:10:17.230
+Daher ist er die Person,
+
+01:10:17.350 --> 01:10:20.430
+deren Videos ich heutzutage am meisten mag.
+
+01:10:21.910 --> 01:10:24.390
+Ja, danke, dass du bei mir bist
+
+01:10:24.390 --> 01:10:28.610
+und uns von der traditionellen Softwareentwicklung
+
+01:10:28.610 --> 01:10:31.110
+bis hin zu KI-Agenten Microsoft
+
+01:10:31.110 --> 01:10:35.610
+Agent.net und der Zukunft agentenbasierter Software
+
+01:10:35.610 --> 01:10:36.890
+geführt hast.
+
+01:10:37.890 --> 01:10:40.770
+Oh ja, eine Sache ist für mich klar.
+
+01:10:40.990 --> 01:10:43.490
+KI ist nicht einfach nur eine weitere Bibliothek,
+
+01:10:43.570 --> 01:10:45.230
+die Entwickler einer Anwendung hinzufügen.
+
+01:10:45.230 --> 01:10:49.470
+Wir bewegen uns weg von Systemen,
+
+01:10:49.470 --> 01:10:50.370
+bei denen Entwickler
+
+01:10:50.370 --> 01:10:52.170
+jeden Schritt explizit definieren.
+
+01:10:54.400 --> 01:10:56.060
+Wir Entwickler haben mehr Spielraum.
+
+01:10:56.620 --> 01:10:57.520
+Wir definieren Ziele,
+
+01:10:57.720 --> 01:10:58.260
+Werkzeuge,
+
+01:10:58.540 --> 01:10:59.940
+Kontextberechtigung und Grenzen
+
+01:10:59.940 --> 01:11:00.940
+und die KI bestimmt,
+
+01:11:01.180 --> 01:11:02.380
+wie die Aufgabe zu erledigen ist.
+
+01:11:02.380 --> 01:11:05.880
+das verändert,
+
+01:11:06.220 --> 01:11:07.100
+wie wir Software bauen,
+
+01:11:07.320 --> 01:11:08.020
+wie wir sie testen,
+
+01:11:08.080 --> 01:11:08.960
+wie wir sie absichern
+
+01:11:08.960 --> 01:11:10.040
+und grundsätzlich,
+
+01:11:10.300 --> 01:11:12.120
+was es überhaupt bedeutet,
+
+01:11:12.520 --> 01:11:14.020
+ein Softwareentwickler zu sein.
+
+01:11:15.240 --> 01:11:15.580
+Also ja,
+
+01:11:15.640 --> 01:11:16.340
+ich sage allen Gästen,
+
+01:11:16.420 --> 01:11:17.520
+wenn euch das Gespräch gefallen hat,
+
+01:11:17.620 --> 01:11:19.180
+folgt dem MC 65 Podcast
+
+01:11:19.180 --> 01:11:22.460
+und ihr findet alle Infos zu André
+
+01:11:22.460 --> 01:11:23.600
+in den Shownotes.
+
+01:11:23.740 --> 01:11:24.060
+Und ja,
+
+01:11:24.700 --> 01:11:25.040
+danke,
+
+01:11:25.520 --> 01:11:28.360
+dass du über eine Stunde bei mir warst.
+
+01:11:30.780 --> 01:11:31.120
+Vielen Dank.
+
+01:11:31.820 --> 01:11:32.660
+Es war mir ein Vergnügen
+
+01:11:32.660 --> 01:11:34.840
+und Glückwunsch zu deiner...

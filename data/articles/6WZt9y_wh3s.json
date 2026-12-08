@@ -1,0 +1,141 @@
+{
+ "en": {
+  "html": "<p>A supplier invoice lands on your desk. The goods may already be in the warehouse, or the service may already be delivered, but the payment deadline starts running immediately. So what actually happens before money leaves the company?</p>\n\n<p>Accounts payable in Dynamics 365 is far more than a screen where invoices get typed in. It is the finance function that examines every invoice: who sent it, what was agreed, and whether it should be paid at all. This guide walks through the full path, from the vendor record to the final settlement, and explains how Dynamics 365 handles each step.</p>\n\n<h2>What Is Accounts Payable? A Plain-Language Definition</h2>\n\n<p>Accounts payable covers the money your company owes suppliers for goods or services it has already purchased. Picture a payment office in a large building: invoices arrive at reception, are checked against the paperwork, pass through an approval, and only then reach the person who releases the payment. Dynamics 365 calls the final step <em>settlement</em>.</p>\n\n<p>Why does this function exist? Imagine a small business that sells office furniture. It needs desks before it can sell them, plus shipping boxes, cleaning services, internet access, spare parts and perhaps a delivery company. If every supplier had to be paid at the moment of ordering, buying would become very difficult very quickly. Most companies buy first and pay later on agreed terms.</p>\n\n<p>The unpaid amount appears in the books as a liability. The term sounds technical, but the meaning is simple: it is an amount the company owes someone else. This matters because a business can look healthy at the bank while carrying a pile of unpaid invoices. Finance teams need to see both sides: how much cash is in the bank, and how much of it will soon leave.</p>\n\n<h2>Accounts Payable vs. Accounts Receivable</h2>\n\n<p>The two terms sound almost identical but point in opposite directions.</p>\n\n<ul>\n<li><strong>Accounts payable</strong> tracks money leaving your company because you owe suppliers.</li>\n<li><strong>Accounts receivable</strong> tracks money coming into your company because customers owe you.</li>\n</ul>\n\n<p>If your company buys a printer from a supplier, that invoice belongs to accounts payable. If your company sells desks to a customer and issues an invoice, that customer invoice belongs to accounts receivable. Put simply: payables record what you have to pay, receivables record what others have to pay you.</p>\n\n<p>The practical goal of accounts payable is to pay the right vendor the correct amount on the agreed date. Pay too early and the company loses liquidity sooner than necessary. Pay too late and the supplier may chase the payment or withdraw favorable terms. Pay the wrong amount and someone has to fix it later, often with emails, credit notes and plenty of frustration.</p>\n\n<h2>Why a Connected System Beats Paper and Spreadsheets</h2>\n\n<p>Before connected finance systems, this work often turned into paper chaos. An invoice arrived by post, sat on a desk and traveled through internal mail for approval, while another one languished in an email inbox. Someone might type the same invoice into a spreadsheet while another person entered it into the accounting system.</p>\n\n<p>The results are familiar: a manager overlooks an approval email, an invoice is paid late, or a supplier resends the same invoice without anyone noticing it has already reached the finance team. Worse, the invoice might be paid twice because the paper copy and the email copy look like separate invoices.</p>\n\n<p>Dynamics 365 gives the business one central place to track these tasks. It records what the company owes, supports invoice review and creates a clear process from receipt to payment. That does not mean every invoice is processed without human review. The finance team still decides when something looks wrong, but the system supplies the data and rules for that decision, without paper traveling around the building.</p>\n\n<h2>Setting Up Vendors: The Foundation of Accounts Payable</h2>\n\n<p>Before Dynamics 365 can process a single invoice, it needs to know who sent it. That is the job of the vendor record. A vendor may supply physical goods such as paper, laptops or spare parts, or services such as accounting or software support. The product changes, but the role stays the same: this is a party your company may have to pay.</p>\n\n<h3>What a Vendor Record Contains</h3>\n\n<p>Think of the vendor record as the vendor's file in Dynamics 365. It stores the basics: name, address and contact details. It can also hold the currency for invoices and payments, which makes a real difference when you buy from suppliers in different countries. Beyond that, it carries rules that steer later processing:</p>\n\n<ul>\n<li><strong>Payment terms</strong> define the due-date rule. One supplier may allow payment 30 days after the invoice date, another may demand payment within 14 days, and some even offer a discount for early payment. Dynamics 365 uses these terms to calculate each invoice's due date automatically, so nobody has to remember the agreement.</li>\n<li><strong>Payment method</strong> describes how the money reaches the recipient, for example by bank transfer, check or, in some cases, promissory note. You can define your own payment methods and link them to system types where needed.</li>\n</ul>\n\n<p>This creates consistency. If five different people process invoices for the same vendor, all of them follow the same payment rule, and nobody has to dig through old emails or call the purchasing team just to ask when an invoice is due.</p>\n\n<h3>Vendor Groups and Posting Profiles</h3>\n\n<p>A growing company may deal with dozens, hundreds or even thousands of vendors. Creating every setting from scratch for each one would be slow and error-prone. That is why Dynamics 365 uses vendor groups, which bundle vendors that share the same general financial rules. You might group local office-supply vendors in one group and foreign suppliers in another. The group holds shared settings for posting transactions, handling payments and settlements, and reporting. Each vendor still keeps its own record with its own name, address, payment details and history; the group simply provides a common starting point.</p>\n\n<p>Behind the scenes sits the vendor posting profile. Put simply, it is a plan that tells Dynamics 365 where vendor transactions belong in the general ledger, the company's central bookkeeping record. When an invoice is posted, the system must record both what the company owes and where the related cost belongs. The posting profile controls the vendor side of that entry based on the rules you set for the vendor or vendor group. Finance staff do not have to pick ledger accounts from memory each time, which reduces inconsistent postings and gives the finance team a much clearer view of liabilities.</p>\n\n<h3>Preparing the Payment Side</h3>\n\n<p>The payment side is also prepared before invoices arrive. In cash and bank management, you set up the bank accounts from which vendor payments are made. Payment journals give finance staff a workspace to prepare and validate payments using approved methods. In short: the vendor record determines who receives money, the payment terms determine when payment is due, and the payment method and bank account determine how the money leaves the company.</p>\n\n<h2>Invoice Entry and Import: Getting Invoices into Dynamics 365</h2>\n\n<p>When an actual invoice arrives, it can enter the system in two ways. Sometimes an accounts payable clerk enters it manually, typically when an invoice arrives on paper, by email or through a vendor portal. The clerk selects the vendor, enters the invoice number and date, and adds lines, amounts, taxes and the related purchase order reference.</p>\n\n<p>The invoice number deserves special attention. It comes from the vendor, not from your company, and it identifies that specific invoice. Dynamics 365 uses it together with the vendor record to detect duplicates. Attachments belong to the record as well: a PDF invoice, a scanned document or supporting paperwork can be stored directly with the invoice, so the reviewer sees the document behind the numbers without searching a mailbox or filing cabinet.</p>\n\n<p>For larger volumes, invoices can be transferred electronically. Dynamics 365 supports importing invoice data through data entities. Think of a data entity as a standard form that another system can fill out before sending the information to Dynamics 365. An external invoice-capture service, for example, can send the invoice header, lines and document attachments in a single data package.</p>\n\n<ul>\n<li>The <strong>header</strong> carries the key details: vendor, invoice number, dates, currency, total amount and purchase order reference.</li>\n<li>The <strong>lines</strong> explain what is being charged: one line might cover printer paper, another toner, another delivery.</li>\n<li><strong>Tax information</strong> travels with the invoice so the company can post it correctly.</li>\n</ul>\n\n<h2>Common Pitfalls: Duplicates, Errors and Exceptions</h2>\n\n<p>Certain issues stop an invoice from moving forward without review: a missing vendor, an invalid date, a duplicate invoice number or a total that does not match. This interruption protects the company. A vendor invoice policy checks whether the invoice complies with the rules your company has set, and checks look for invoices that seem familiar, such as the same vendor and invoice number already on file.</p>\n\n<p>The goal is not to accuse the vendor of anything. Vendors resend invoices because they are unsure whether the first one arrived, and a clerk might accidentally enter the same PDF twice. Either way, paying an invoice twice creates work nobody wants.</p>\n\n<p>Other invoices fall out as exceptions: the vendor or account is missing, the invoice number already exists, or an imported line contains an error. Dynamics 365 stores these in an import error list, where finance staff can read the error message and fix the problem before a pending invoice is created. An attachment viewer on invoice pages lets them see the invoice image right next to the record they are correcting, with no switching between screens just to confirm whether the vendor charged 6,000 or 8,000.</p>\n\n<h2>Workflow Approvals in Accounts Payable</h2>\n\n<p>Once Dynamics 365 accepts the invoice, the next question is simple: who may approve it? That is where workflow comes in. Instead of emailing a PDF to a manager and hoping for a reply, the system routes the invoice to the person or role your company rules define.</p>\n\n<p>Each organization decides these rules based on how it wants to handle financial decisions:</p>\n\n<ul>\n<li>A small routine invoice may follow a short path.</li>\n<li>An invoice above a certain amount may require a senior manager.</li>\n<li>An invoice tied to a particular department can go to that department's manager.</li>\n<li>Different approval paths can exist for different vendor types, such as goods suppliers, service providers or contractors.</li>\n</ul>\n\n<p>The path follows the rule, not one person's memory. Finance can see whether an invoice is waiting for review, has been approved or needs more information. Some invoices meet all the rules and move on automatically: the vendor is known, the imported details are complete and the invoice passes the policy checks. Nobody has to repeat the same basic checks every time. Automation handles the routine; people handle the questions.</p>\n\n<h2>Invoice Matching: Two-Way and Three-Way Matching</h2>\n\n<p>Approval confirms that the right person agreed to move the invoice forward, but it does not prove that the vendor billed exactly what was ordered or received. That is the job of invoice matching: does the invoice match what the company actually intended to buy?</p>\n\n<h3>The Documents Involved</h3>\n\n<p>A purchase order is the company's order record. It captures the vendor, what was requested, quantity, price and terms, and someone in purchasing creates it before the invoice arrives. For physical goods there is a second key record: when a delivery arrives, the warehouse team registers a product receipt as evidence that the goods reached the company, including the quantity.</p>\n\n<h3>Two-Way vs. Three-Way Matching</h3>\n\n<ul>\n<li><strong>Two-way matching</strong> compares the purchase order with the vendor invoice and checks whether price and quantity agree. It works for purchases where verifying the original order is enough. It catches a vendor charging a higher price or more units than ordered, but it does not check whether the goods actually arrived.</li>\n<li><strong>Three-way matching</strong> adds the product receipt, so the purchase order, receipt and invoice are compared together.</li>\n</ul>\n\n<p>Consider a company that orders ten office chairs. The purchase order lists ten chairs at an agreed price, but when the truck arrives the warehouse counts only eight, because two are still to be delivered. The receiving team posts a receipt for eight chairs. The supplier then sends an invoice for ten, which from their perspective may be correct if they bill the whole order before the last two ship. Now your company has a discrepancy: ten ordered, eight received, ten invoiced. Three-way matching surfaces it and gives the company a reason to hold the invoice instead of letting it run through.</p>\n\n<p>For companies that buy inventory, equipment or large quantities of physical goods, this check strengthens control by avoiding payment for items not received or for more than was delivered.</p>\n\n<h3>Tolerances and Matching Policies</h3>\n\n<p>Small differences happen in everyday business: a price may differ because of rounding, or a vendor may make an acceptable quantity change. If every tiny difference stopped an invoice, finance teams would waste time on harmless issues. Dynamics 365 therefore lets a company set matching policies and tolerance limits. A tolerance is an allowed difference, defined as an amount or percentage the company accepts for price, quantity, totals or charges. Anything within the limit continues under company rules; anything above it is flagged for review.</p>\n\n<p>A company might allow small differences on cheap office supplies but set tighter limits for expensive machinery. The system does not decide what is reasonable; finance and purchasing teams set the rules, and Dynamics 365 applies them consistently. Instead of checking every clean invoice line by line, the team can focus on exceptions such as price changes, missing receipts or quantity deviations.</p>\n\n<p>One point can cause confusion: standard matching in Dynamics 365 supports two-way and three-way matching. If a company needs four-way matching, for example with an additional acceptance record, this is possible through customizations or solutions.</p>\n\n<h2>From Posting to Payment: Proposals, Journals and Settlement</h2>\n\n<p>After an invoice passes the required checks, Dynamics 365 can post it. Posting means the invoice becomes an official financial record and the company recognizes the liability until payment is made. The money does not leave immediately, though. Finance teams decide which invoices are paid in a payment run.</p>\n\n<h3>Payment Proposal and Payment Journal</h3>\n\n<p>A payment proposal reviews due invoices and suggests candidates for the payment run based on company rules. It is a first list that someone still checks: one vendor invoice may be due this week, while another has until the end of the month under its terms. The finance team reviews the proposed invoices, adds or removes items as needed and then creates the payment journal. The journal acts as the worksheet for payment, listing scheduled vendor payments, amounts and payment details, so payments go out as a controlled batch rather than one by one without a shared record.</p>\n\n<h3>Payment Methods and Bank Accounts</h3>\n\n<p>How the money leaves depends on the payment method set up for the vendor and company. Dynamics 365 lets a company create its own payment methods and link them to payment types such as checks, electronic payments or promissory notes. Each method must also point to the right company bank account. This matters because a company may keep separate accounts for different legal entities, and the system must know which account funds a given payment. Otherwise a correct payment could be made from the wrong account.</p>\n\n<p>Timing needs care too. Paying after the due date can lead to reminders, disputes or a damaged vendor relationship, while paying too early drains cash before it has to go. Dynamics 365 keeps the due date visible so finance can schedule payments according to the agreed terms.</p>\n\n<h3>Settlement: Linking Payments to Invoices</h3>\n\n<p>Dynamics 365 must answer one simple question: which invoice did this payment clear? The answer is settlement, which links the payment to the specific vendor invoice or invoices it covers, much like matching a receipt to its invoice.</p>\n\n<ul>\n<li>A full payment settles the entire invoice.</li>\n<li>A partial payment is recorded, and the remaining balance stays open, so finance sees exactly what the vendor can still claim.</li>\n<li>A single payment can cover several invoices, for example five due invoices from the same vendor paid with one electronic payment. Settlement connects that one outgoing amount to each invoice it clears.</li>\n</ul>\n\n<p>This creates a traceable record. You can follow the invoice through approval and matching, see the payment prepared in the journal and see how that payment settled the vendor balance. When someone asks why money left the company, finance does not have to reconstruct events from emails and bank statements.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Set up vendor records carefully: payment terms, payment method and currency drive due dates and payments later.</li>\n<li>Use vendor groups to share common financial rules instead of rebuilding settings for every vendor.</li>\n<li>Rely on the vendor posting profile so liabilities and costs land on the correct ledger accounts consistently.</li>\n<li>Store the invoice document with the record so reviewers always see the original behind the numbers.</li>\n<li>Use the vendor invoice number and invoice policies to catch duplicates before they are paid twice.</li>\n<li>Define approval workflows by amount, department or vendor type so the path follows the rule, not one person's memory.</li>\n<li>Choose two-way or three-way matching depending on whether goods receipt matters for the purchase.</li>\n<li>Set tolerances so finance focuses on real exceptions instead of harmless differences.</li>\n<li>Link every payment to its invoices through settlement, including partial payments and payments covering several invoices.</li>\n<li>Make sure each payment method points to the right bank account.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>Accounts payable in Dynamics 365 is a connected chain: the vendor record supplies the rules, the imported invoice supplies the details and the document, purchasing and warehouse records give matching something real to compare against, workflow routes approvals, and the posting profile books the liability to the correct ledger accounts. Payment proposals, journals, payment methods and bank accounts control how money leaves the company, and settlement ties each payment back to its invoices. Automation takes over the routine checks, but it does not replace the judgment of the finance team, which stays focused on the exceptions that truly need a decision.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Accounts Payable in Dynamics 365",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Set up vendors",
+     "text": "Create vendor records with payment terms, payment method, currency and groups so invoices follow clear rules."
+    },
+    {
+     "kopf": "Enter or import invoices",
+     "text": "Capture invoices manually or electronically, with lines, taxes, attachments and duplicate checks."
+    },
+    {
+     "kopf": "Approve via workflow",
+     "text": "Route each invoice to the right person or role based on company rules."
+    },
+    {
+     "kopf": "Match invoice to records",
+     "text": "Compare invoice with purchase order and product receipt, using tolerances to flag real exceptions."
+    },
+    {
+     "kopf": "Post and prepare payment",
+     "text": "Post the liability, then use payment proposals and journals to prepare controlled payment runs."
+    },
+    {
+     "kopf": "Settle payments",
+     "text": "Link each payment to the invoices it covers, including partial and multi-invoice payments."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is accounts payable in Dynamics 365?",
+    "a": "Accounts payable covers the money a company owes suppliers for goods or services already purchased. In Dynamics 365, it is the finance function that reviews each invoice, checks what was agreed, routes it for approval and finally settles it, leaving the unpaid amount recorded as a liability."
+   },
+   {
+    "q": "What is the difference between accounts payable and accounts receivable?",
+    "a": "Accounts payable tracks money leaving your company because you owe suppliers, such as an invoice for a printer you bought. Accounts receivable tracks money coming in because customers owe you, such as an invoice you issued for desks you sold."
+   },
+   {
+    "q": "What is the difference between two-way and three-way matching?",
+    "a": "Two-way matching compares the purchase order with the vendor invoice, checking price and quantity. Three-way matching adds the product receipt, so order, receipt and invoice are compared together. This catches cases where an invoice bills for more goods than were actually delivered."
+   },
+   {
+    "q": "How does Dynamics 365 prevent duplicate vendor invoices from being paid twice?",
+    "a": "Dynamics 365 uses the vendor-supplied invoice number together with the vendor record to detect duplicates. A vendor invoice policy flags invoices with the same vendor and number already on file, so a clerk can review them before payment instead of paying twice."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Two-Way vs. Three-Way Matching",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Two-Way Matching",
+     "punkte": [
+      "Compares purchase order with vendor invoice",
+      "Checks whether price and quantity agree",
+      "Catches vendors charging higher prices or more units",
+      "Does not check whether goods actually arrived",
+      "Works when verifying the original order is enough"
+     ]
+    },
+    "rechts": {
+     "titel": "Three-Way Matching",
+     "punkte": [
+      "Compares purchase order, product receipt and invoice together",
+      "Surfaces gaps such as ten invoiced but eight received",
+      "Gives a reason to hold the invoice",
+      "Avoids paying for items not received",
+      "Suits inventory, equipment and large goods purchases"
+     ]
+    }
+   },
+   {
+    "titel": "Vendor Setup Checklist",
+    "typ": "checkliste",
+    "punkte": [
+     "Create the vendor record with name, address and contact details",
+     "Set the currency for invoices and payments",
+     "Define payment terms to calculate due dates automatically",
+     "Choose a payment method such as bank transfer or check",
+     "Assign the vendor to a vendor group with shared financial rules",
+     "Check the posting profile that controls general ledger postings",
+     "Set up bank accounts and payment journals for vendor payments"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does three-way matching compare that two-way matching does not?",
+    "opts": [
+     "The vendor invoice, the purchase order, and the product receipt together",
+     "The vendor invoice, the payment journal, and the bank statement",
+     "The purchase order, the vendor record, and the posting profile",
+     "The invoice, the approval workflow, and the tolerance limits"
+    ],
+    "a": 0,
+    "why": "Two-way matching compares purchase order and invoice. Three-way adds the product receipt, confirming goods actually arrived in the quantity invoiced."
+   },
+   {
+    "q": "What is the purpose of a vendor posting profile in Dynamics 365?",
+    "opts": [
+     "It defines the due date by calculating days from the invoice date",
+     "It tells the system where vendor transactions belong in the general ledger",
+     "It stores the supplier's address, contact details, and preferred currency",
+     "It decides which manager must approve each incoming vendor invoice"
+    ],
+    "a": 1,
+    "why": "The posting profile controls the vendor side of ledger entries, so staff need not choose ledger accounts manually and postings stay consistent."
+   },
+   {
+    "q": "What is a tolerance in invoice matching?",
+    "opts": [
+     "A penalty fee charged when a vendor delivers goods late",
+     "A rule requiring every invoice to match exactly before approval",
+     "An allowed difference in price, quantity, or totals before an invoice is flagged",
+     "A discount offered by vendors for paying before the due date"
+    ],
+    "a": 2,
+    "why": "A tolerance is an amount or percentage difference the company accepts. Differences within the limit proceed; larger ones are flagged for review."
+   },
+   {
+    "q": "Why does Dynamics 365 use the vendor's invoice number together with the vendor record?",
+    "opts": [
+     "To calculate the correct payment terms for that supplier",
+     "To select the right bank account for the payment",
+     "To route the invoice to the correct department manager",
+     "To detect duplicate invoices and avoid paying the same one twice"
+    ],
+    "a": 3,
+    "why": "The invoice number comes from the vendor and identifies that specific invoice. Combined with the vendor, it helps catch resent or doubly entered invoices."
+   }
+  ],
+  "h": "9cac5efaf0edfb1c"
+ }
+}

@@ -1,0 +1,1114 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:03.760
+Änderungen an Ihrer Datenbank können bereits 15 Sekunden später ein Microsoft-Fabric lang.
+
+00:00:04.140 --> 00:00:05.800
+Das ist das Versprechen von Fabric Mirroring.
+
+00:00:06.120 --> 00:00:08.260
+Und es ist nicht dasselbe wie das einmalige Kopieren Ihrer Daten.
+
+00:00:09.300 --> 00:00:11.620
+Willkommen beim M3Funk vom 60FM-Podcast,
+
+00:00:11.740 --> 00:00:14.980
+wo wir Menschen, Ideen und Technologien erforschen, die die Zukunft der Arbeit gestalten.
+
+00:00:15.800 --> 00:00:19.360
+Die meisten von uns gehen davon aus, dass Datenbankdaten in Fabric nur über Pipelines landen.
+
+00:00:19.940 --> 00:00:21.140
+Aber Mirroring übernimmt das für Sie.
+
+00:00:21.540 --> 00:00:23.800
+Heute erfahren Sie, wie es funktioniert, was es in OneLake ablegt
+
+00:00:23.800 --> 00:00:26.400
+und wann Sie es anstelle einer Verknüpfung oder Pipeline verwenden sollten.
+
+00:00:27.200 --> 00:00:28.200
+Warum Ihre Daten feststecken.
+
+00:00:28.200 --> 00:00:30.360
+Denken Sie an die Daten, die für Sie wirklich wichtig sind.
+
+00:00:30.940 --> 00:00:33.240
+Sie liegen in einer Datenbank, die für das Tagesgeschäft gebaut wurde,
+
+00:00:33.320 --> 00:00:35.580
+Aufträge entgegen dem Kunden verfolgt und den Betrieb am Laufen hält.
+
+00:00:35.960 --> 00:00:37.560
+Diese Datenbank ist sehr gut in Ihrer Aufgabe,
+
+00:00:37.820 --> 00:00:40.200
+wurde aber nie dafür entwickelt, die Fragen eines Berichts zu beantworten.
+
+00:00:40.960 --> 00:00:44.060
+Denken Sie an Fragen wie, welche Region wächst in diesem Quartal am schnellsten
+
+00:00:44.060 --> 00:00:45.680
+oder welches Produkt wird immer wieder angesehen.
+
+00:00:46.440 --> 00:00:49.220
+Sobald jemand ein Dashboard benötigt, müssen die Daten zuerst woanders hin
+
+00:00:49.220 --> 00:00:51.300
+und genau dieser Prozess kostet die meisten Teams Zeit.
+
+00:00:51.740 --> 00:00:54.000
+Es hilft sich, die beiden Aufgaben als grundlegend verschieden vorzustellen.
+
+00:00:54.000 --> 00:00:56.600
+Ihre operative Datenbank ist auf Geschwindigkeit und Sicherheit
+
+00:00:56.600 --> 00:00:58.440
+bei einer kleinen Anzahl von Zeilen gleichzeitig ausgelegt.
+
+00:00:58.700 --> 00:01:01.220
+Sie kann in einem Wimpernschlag eine Bestellung aufnehmen und eine Zahlung bestätigen.
+
+00:01:01.560 --> 00:01:05.880
+Ein Analyse-System funktioniert umgekehrt und liest riesige Mengen an Historie, um Muster zu finden.
+
+00:01:07.020 --> 00:01:10.600
+Wenn man eine Maschine für beide Aufgaben einsetzt, erhalten die Daten meist ein zweites Zuhause
+
+00:01:10.600 --> 00:01:14.260
+und die Lücke zwischen den Daten und der benötigten Antwort liegt selten an den Daten selbst.
+
+00:01:15.340 --> 00:01:17.600
+Traditionell bedeutet dieses zweite Zuhause den Bau einer Pipeline.
+
+00:01:18.020 --> 00:01:22.440
+Eine Pipeline ist ein technisches Konstrukt, das Daten nach einem Zeitplan von einem Ort zum anderen kopiert.
+
+00:01:22.440 --> 00:01:27.000
+Jemand muss sie bauen, testen, überwachen und jedes Mal reparieren, wenn sich vorgelagert etwas ändert.
+
+00:01:27.560 --> 00:01:31.300
+Es funktioniert zwar, ist aber mit Aufwand verbunden und für viele Teams wird es zum langsamsten Teil auf den Weg zahlen.
+
+00:01:31.780 --> 00:01:36.180
+Eine einfache Dashboard-Anfrage kann zu einem zweiwöchigen Projekt werden, bevor überhaupt eine einzige Zahl betrachtet wurde.
+
+00:01:37.160 --> 00:01:38.520
+Fabric Mirroring schlägt einen anderen Weg ein.
+
+00:01:39.160 --> 00:01:43.640
+Anstatt dass Sie die Daten verschieben, hält Fabric eine Live-Kopie Ihrer externen Datenbank in OneLake bereit
+
+00:01:43.640 --> 00:01:45.460
+und aktualisiert diese Kopie eigenständig.
+
+00:01:46.260 --> 00:01:49.420
+OneLake ist der zentrale Ort, an dem Microsoft Fabric all Ihre Daten speichert.
+
+00:01:49.420 --> 00:01:54.100
+Jedes Fabric-Tool kann dort finden, was es braucht, ohne in separaten Systeme suchen zu müssen.
+
+00:01:55.120 --> 00:01:59.860
+Sie übertragen Ihre Daten auch nicht an Fremde, da die Kopie innerhalb Ihres eigenen Fabric-Tenants verbleibt.
+
+00:02:00.600 --> 00:02:04.200
+Was die Leute oft überrascht ist, dass Mirroring kein einmaliger Export ist, den man startet und dann vergisst.
+
+00:02:04.960 --> 00:02:10.220
+Es ist eine kontinuierlich geführte Kopie, die mit dem Originalschritt hält und nicht sofort abbricht, wenn sich die Quelle ändert.
+
+00:02:10.900 --> 00:02:12.860
+Microsoft betreibt das alles für Sie als verwalteten Dienst.
+
+00:02:13.200 --> 00:02:16.200
+Sie stellen die Verbindung einmal her, wählen aus, was übertragen werden soll
+
+00:02:16.200 --> 00:02:18.700
+und Fabric erledigt den Rest, während Sie Ihrer eigentlichen Arbeit nachgehen.
+
+00:02:18.700 --> 00:02:20.520
+Wie die Kopie tatsächlich dorthin gelang.
+
+00:02:21.020 --> 00:02:24.160
+Die Einrichtung des Mirrorings ist bewusst einfach gehalten, genau diese Einfachheit ist der Punkt.
+
+00:02:24.640 --> 00:02:28.160
+Sie verweisen Fabric auf Ihre Quelldatenbank, melden sich über eine sichere Verbindung an
+
+00:02:28.160 --> 00:02:30.920
+und entscheiden, ob Sie die gesamte Datenbank oder nur einige Tabellen benötigen.
+
+00:02:31.700 --> 00:02:34.960
+Von diesem Moment an hält Fabric die Kopie synchron und Sie müssen nie etwas planen.
+
+00:02:35.240 --> 00:02:37.540
+Kein Server, den man aufsetzen muss, kein Job, den man überwachen muss
+
+00:02:37.540 --> 00:02:39.660
+und kein Skript, das bei einer Spaltenunbenennung angepasst werden muss.
+
+00:02:39.840 --> 00:02:43.940
+Es ist gut zu wissen, dass die allererste Synchronisierung länger dauert als die darauf folgenden.
+
+00:02:44.340 --> 00:02:48.520
+Fabric muss alles kopieren, was bereits existiert und erst danach wechselt es zur Nachverfolgung der Änderung.
+
+00:02:49.040 --> 00:02:51.760
+Eine große Datenbank kann eine Weile brauchen, um aufzuholen, bevor sie live geht,
+
+00:02:51.840 --> 00:02:54.040
+aber nach diesem ersten Durchlauf sind die Updates klein und stetig.
+
+00:02:54.700 --> 00:02:58.400
+Die Mechanismen zu verstehen lohnt sich, da Sie erklären, warum die Kopie aktuell bleibt.
+
+00:02:59.060 --> 00:03:01.260
+Ihre Quelldatenbank verfolgt ihre eigenen Änderungen bereits,
+
+00:03:01.340 --> 00:03:03.260
+denn so weiß sie, was seit ihrem letzten Zugriff passiert ist.
+
+00:03:04.200 --> 00:03:06.840
+Mirroring nutzt diesen Datensatz anstatt jede Zeile immer wieder neu zu lesen.
+
+00:03:06.840 --> 00:03:11.820
+Bei einer SQL-Serverquelle liest die Datenbank-Engine ihr eigenes Transaktionsprotokoll in hoher Frequenz
+
+00:03:11.820 --> 00:03:16.420
+und veröffentlicht die Änderung tabellenweise in einem kleinen Landebereich innerhalb von Fabric, innerhalb von Fabric.
+
+00:03:17.160 --> 00:03:20.400
+Das Lesen dieses Protokolls ist für die Quelle Ressourcen schon, sodass ihr Live-Traffic ist common.
+
+00:03:20.400 --> 00:03:23.620
+Auf der Fabric-Seite läuft ständig eine Replikations-Engine.
+
+00:03:24.320 --> 00:03:27.260
+Sie achtet auf diese neu veröffentlichten Änderungen und führt sie in die Zieltabelle ein,
+
+00:03:27.360 --> 00:03:31.880
+indem sie neue Zeilen hinzufügt, geänderte aktualisiert und gelöschte Zeilen entfernt, entfernt.
+
+00:03:31.880 --> 00:03:35.640
+Microsoft dokumentiert, dass Änderungen im 15-Sekunden-Takt veröffentlicht werden können,
+
+00:03:35.720 --> 00:03:37.840
+weshalb sich die Kopie live anfühlt und nicht wie ein nächtlicher Prozess.
+
+00:03:38.100 --> 00:03:39.840
+Es ist zudem ein intelligentes Drosselungsverfahren integriert.
+
+00:03:40.120 --> 00:03:43.700
+Wenn die Quelle inaktiv wird, fährt das System zurück, um eine Datenbank, die nichts Neues zu melden hat,
+
+00:03:43.760 --> 00:03:44.560
+nicht unnötig zu belasten.
+
+00:03:45.040 --> 00:03:46.740
+Dieses Zurückfahren ist wichtiger, als es klingt.
+
+00:03:47.140 --> 00:03:49.120
+Denn es bedeutet, dass Mirroring ihre Quelldatenbank schont
+
+00:03:49.120 --> 00:03:52.100
+und sie es auch an einem arbeitsreichen Tag einschalten können, ohne den Atem anhalten zu müssen.
+
+00:03:52.520 --> 00:03:54.700
+Was im One-Leg landet, ist kein roher Dump ihrer Tabellen.
+
+00:03:55.800 --> 00:03:58.680
+Fabric konvertiert die Daten in ein offenes Tabellenformat namens Delta,
+
+00:03:58.680 --> 00:04:01.400
+das die gemeinsame Sprache ist, die jeder Teil von Fabric lesen kann.
+
+00:04:01.980 --> 00:04:05.040
+Diese eine Entscheidung sorgt dafür, dass ihre gespiegelten Daten im Power BI,
+
+00:04:05.480 --> 00:04:08.120
+in Spark-Notebooks und in einfachen SQL-Abfragen erscheinen,
+
+00:04:08.200 --> 00:04:09.420
+ohne dass sie mal nur erstellt werden müssen.
+
+00:04:09.820 --> 00:04:12.260
+Ein ehrlicher Vorbehalt, bevor sie ihre Planung auf die Zahl 15 stippen.
+
+00:04:12.980 --> 00:04:15.060
+Echtzeit ist kein Versprechen auf exakt 15 Sekunden.
+
+00:04:15.660 --> 00:04:18.920
+Das tatsächliche Tempo hängt davon ab, wie weit Quelle und Ziel voneinander entfernt sind,
+
+00:04:19.000 --> 00:04:21.540
+wie viele Änderungen anfallen und wie groß die Bandbreite dazwischen ist.
+
+00:04:22.100 --> 00:04:24.500
+Behalten Sie das im Hinterkopf, denn etwas später betrachten wir Quellen,
+
+00:04:24.560 --> 00:04:25.740
+die Ihre Daten gar nicht kopieren.
+
+00:04:27.740 --> 00:04:29.420
+Sobald die Daten in einem Lake liegen,
+
+00:04:29.420 --> 00:04:32.720
+verlieren Sie Ihre Sonderstellung und verhalten sich wie alle anderen Fabric-Daten.
+
+00:04:34.220 --> 00:04:37.180
+Genau das ist der Punkt, denn Sie müssen kein neues Tool erlernen, um sie zu verwenden.
+
+00:04:37.900 --> 00:04:41.600
+Wenn Sie mit SQL vertraut sind, können Sie die gespiegelte Datenbank mit gewöhnlichem TSQL
+
+00:04:41.600 --> 00:04:44.500
+über den sogenannten SQL-Analyse-Endpunkt von Fabric abfragen.
+
+00:04:45.580 --> 00:04:47.880
+Dieser Endpunkt ist ein schreibgeschützter Zugriff auf Ihre Daten
+
+00:04:47.880 --> 00:04:52.000
+und erscheint für bekannte Tools wie das SQL Server Management Studio wie eine normale Datenbank.
+
+00:04:53.040 --> 00:04:54.740
+Für das Reporting ist Direct Lake interessant,
+
+00:04:54.740 --> 00:04:58.740
+da die gespiegelten Daten bereits im Delta-Format vorliegen, das Power BI versteht.
+
+00:04:59.420 --> 00:05:01.080
+Power BI kann diese Dateien direkt lesen.
+
+00:05:01.080 --> 00:05:03.880
+Das bedeutet kein Import einer zweiten Kopie in ein semantisches Modell
+
+00:05:03.880 --> 00:05:05.760
+und kein Warten auf nächtliche Aktualisierungsfenster.
+
+00:05:06.380 --> 00:05:08.100
+Sie können zu dem Quellen in einer einzigen Abfrage kommen.
+
+00:05:08.600 --> 00:05:11.700
+Da alles im selben Lake liegt, können Sie gespiegelte Tabellen mit Tabellen
+
+00:05:11.700 --> 00:05:14.640
+aus einem Warehouse oder Lakehouse über dreiteilige Namen verknüpfen.
+
+00:05:15.400 --> 00:05:16.680
+Das Teilen funktioniert so, wie man es sich wünscht.
+
+00:05:17.020 --> 00:05:19.380
+Sie können jemandem Zugriff nur auf die gespiegelte Datenbank gewähren,
+
+00:05:19.460 --> 00:05:21.240
+ohne den Schlüssel für den gesamten Arbeitsbereich preiszuge.
+
+00:05:21.240 --> 00:05:23.460
+Die üblichen Sicherheitsvorkehrungen gelten weiterhin,
+
+00:05:23.580 --> 00:05:26.320
+wie die Sicherheit auf Zeilenebene, die bestimmte Zeilen vor bestimmten Personen verbirgt.
+
+00:05:26.500 --> 00:05:27.700
+Eine Regel sollten Sie sich merken.
+
+00:05:28.020 --> 00:05:28.840
+Die Kopie ist schreibgeschützt.
+
+00:05:29.460 --> 00:05:31.760
+Wenn sich etwas ändern muss, ändern Sie es im Quellsystem
+
+00:05:31.760 --> 00:05:33.660
+und lassen das Mirroring, das Update übertragen.
+
+00:05:34.400 --> 00:05:35.960
+Das sorgt für eine einzige Quelle der Wahrheit
+
+00:05:35.960 --> 00:05:38.320
+und erspart Diskussionen darüber, welche Kopie korrekt ist.
+
+00:05:38.900 --> 00:05:41.200
+Der wichtigere Gedanke ist, dass gespiegelte Daten keine Sackgasse sind.
+
+00:05:41.200 --> 00:05:45.220
+Sie sind ein Ausgangspunkt, auf dem Sie mit denselben Notebooks, Pipelines und Modellen aufbauen können,
+
+00:05:45.260 --> 00:05:46.720
+die Sie für jede andere Fabrik-Tabelle nutzen.
+
+00:05:46.720 --> 00:05:49.840
+Alles, was Sie bereits zur Datenexploration in Fabrik verwenden,
+
+00:05:49.980 --> 00:05:51.560
+liest die gespiegelte Kopie ohne Probleme,
+
+00:05:51.940 --> 00:05:53.940
+da es letztlich nur eine weitere Delta-Tabelle ist.
+
+00:05:55.080 --> 00:05:56.040
+Welche Quellen können Sie spiegeln?
+
+00:05:56.800 --> 00:05:58.240
+Bevor Sie sich zu sehr an die Idee gewöhnen,
+
+00:05:58.520 --> 00:06:00.240
+wollen Sie wissen, ob Ihre Daten auf der Liste stehen.
+
+00:06:00.660 --> 00:06:03.120
+Die kurze Antwort lautet wahrscheinlich schon und die Liste wächst ständig weiter.
+
+00:06:04.020 --> 00:06:06.960
+Auf der Datenbankseite kann Fabrik Azure SQL Database,
+
+00:06:06.960 --> 00:06:09.320
+SQL Server, Azure SQL Managed Instance,
+
+00:06:09.620 --> 00:06:12.800
+Azure Database for PostgreSQL, MySQL und Oracle spiegeln.
+
+00:06:13.660 --> 00:06:16.700
+Wenn Ihre Daten eher auf einer Datenplattform als in einer einfachen Datenbank liegen,
+
+00:06:16.720 --> 00:06:19.880
+werden auch Snowflake, Azure Databricks, Google BigQuery und SAP unterstützt.
+
+00:06:20.340 --> 00:06:23.080
+Es gibt sogar eine Cosmos DB-Spiegelung für Teams, die mit dieser Art von Speicher arbeiten.
+
+00:06:23.420 --> 00:06:24.760
+Erinnern Sie sich an die Besonderheit, die ich erwähnte,
+
+00:06:24.840 --> 00:06:26.800
+dass einige Quellen überhaupt keine Kopie ihrer Daten erhalten.
+
+00:06:27.140 --> 00:06:29.080
+Der Grund dafür sind drei Varianten der Spiegelung,
+
+00:06:29.240 --> 00:06:31.520
+wobei die Variante bestimmt, was tatsächlich mit ihren Daten geschieht.
+
+00:06:31.840 --> 00:06:33.220
+Die erste ist die Datenbankspiegelung,
+
+00:06:33.360 --> 00:06:37.040
+bei der Fabrik eine echte, kontinuierlich aktualisierte Kopie ihrer Daten innerhalb von OneLake erstellt.
+
+00:06:37.500 --> 00:06:39.060
+Die zweite ist die Metadatenspiegelung,
+
+00:06:39.180 --> 00:06:40.900
+bei der Fabrik nur den Katalog synchronisiert,
+
+00:06:41.180 --> 00:06:43.300
+also die Namen ihrer Datenbanken, Schemas und Tabellen.
+
+00:06:43.300 --> 00:06:47.320
+Anschließend greift es über Verknüpfungen und Shortcuts auf die tatsächlichen Daten an Ihrem Speicherort zu.
+
+00:06:47.940 --> 00:06:49.260
+Die dritte ist die offene Spiegelung,
+
+00:06:49.360 --> 00:06:50.720
+die für Entwickler und Anbieter gedacht ist,
+
+00:06:50.800 --> 00:06:54.140
+die ihre eigenen Änderungsdaten über eine öffentliche Schnittstelle in Fabrik übertragen möchten.
+
+00:06:54.680 --> 00:06:57.120
+Diese Varianten sind nicht zufällig, sondern richten sich nach der Quelle.
+
+00:06:58.220 --> 00:07:00.960
+Datenbanken, die Daten in ihrem eigenen geschlossenen Format speichern,
+
+00:07:01.040 --> 00:07:03.500
+wie Azure SQL, Cosmos DB, PostgreSQL und Oracle,
+
+00:07:03.680 --> 00:07:06.720
+erhalten eine echte Kopie, da Fabrik dieses Format nicht direkt lesen kann.
+
+00:07:07.300 --> 00:07:09.720
+Auf Quellen die Daten bereits in offenen Formaten speichern,
+
+00:07:09.800 --> 00:07:12.260
+wie Snowflake und Azure Databricks wird direkt vor Ort zubegriffen.
+
+00:07:12.260 --> 00:07:14.000
+Die Daten werden nie verschoben,
+
+00:07:14.080 --> 00:07:16.060
+sodass Sie keine zweite Kopie speichern und bezahlen müssen.
+
+00:07:16.160 --> 00:07:17.480
+Ein Detail, das oft darüber entscheidet,
+
+00:07:17.540 --> 00:07:20.000
+welche Quellen für Sie kostengünstig sind, welche kostengünstig sind.
+
+00:07:20.240 --> 00:07:21.960
+Eine einfache Art, sich dies zu merken, ist die Frage,
+
+00:07:22.180 --> 00:07:23.660
+in welcher Form Ihre Daten bereits vorliegen.
+
+00:07:24.100 --> 00:07:25.700
+Wenn Sie in einer Datenbank eingeschlossen sind,
+
+00:07:25.800 --> 00:07:27.500
+die nur von Ihrer eigenen Engine gelesen werden kann,
+
+00:07:27.600 --> 00:07:28.420
+sollten Sie mit einer Kopie rechnen.
+
+00:07:28.660 --> 00:07:30.780
+Wenn Sie bereits offen vorliegen, sollten Sie mit einem Zeiger rechnen.
+
+00:07:31.360 --> 00:07:33.720
+Einige dieser Quellen sind neuer und noch als Vorschau gekennzeichnet,
+
+00:07:33.720 --> 00:07:35.940
+was lediglich bedeutet, dass Sie noch keine fertigen Produkte sind.
+
+00:07:36.400 --> 00:07:38.620
+Betrachten Sie die Liste als etwas, das wächst und nicht als etwas statisches.
+
+00:07:38.620 --> 00:07:41.600
+Für einen Anfänger ist die Variante wichtiger, als es zunächst klingt.
+
+00:07:41.940 --> 00:07:43.800
+Sie bestimmt zwei Dinge, die Sie direkt spüren werden,
+
+00:07:43.880 --> 00:07:45.640
+ob Sie eine Kopie speichern und dafür bezahlen müssen
+
+00:07:45.640 --> 00:07:47.100
+und wie die Daten aktuell gehalten werden.
+
+00:07:47.560 --> 00:07:49.140
+Es gibt noch eine weitere Quelle, die wir leicht übersehen.
+
+00:07:49.500 --> 00:07:52.020
+Wenn Sie eine SQL-Datenbank innerhalb von Fabric selbst erstellen,
+
+00:07:52.280 --> 00:07:53.520
+wird diese automatisch gespiegelt,
+
+00:07:53.700 --> 00:07:56.340
+sodass Sie die Analysefunktion erhalten, ohne etwas einrichten zu müssen.
+
+00:07:57.940 --> 00:07:59.640
+Spiegelung versus Verknüpfung versus Pipeline.
+
+00:07:59.640 --> 00:08:02.220
+Die Frage, die fast jeden Anfänger stolpern lässt,
+
+00:08:02.320 --> 00:08:04.580
+ist der Unterschied zwischen einer Verknüpfung und einer Spiegelung,
+
+00:08:04.700 --> 00:08:07.200
+da die Spiegelung im Hintergrund manchmal Verknüpfungen nutzt.
+
+00:08:08.360 --> 00:08:10.680
+Die Klärung läuft auf den Umfang und darauf hinaus, wer die Arbeit erdeckt.
+
+00:08:11.020 --> 00:08:12.880
+Und sobald Sie das verstehen, werden Sie sie nicht mehr verwechseln.
+
+00:08:13.340 --> 00:08:14.660
+Eine Verknüpfung ist eine Zeigerung.
+
+00:08:14.720 --> 00:08:17.580
+Es fügt einen Verweis auf bestimmte Tabellen, Ordner oder Dateien hinzu
+
+00:08:17.580 --> 00:08:19.620
+und die Daten verlassen nie ihren Speicherort.
+
+00:08:19.980 --> 00:08:23.140
+Sie entscheiden genau, welche Teile in einem Lake erscheinen und wo sie angezeigt werden.
+
+00:08:23.220 --> 00:08:25.660
+Das macht Shortcuts perfekt für das Teilen einer Tabelle zwischen Teams
+
+00:08:25.660 --> 00:08:27.660
+oder das Zusammenführen von Daten aus mehreren Lakes.
+
+00:08:27.660 --> 00:08:31.300
+Der Haken dabei ist, dass Shortcuts nur mit offenen Formaten funktionieren.
+
+00:08:31.860 --> 00:08:34.340
+Wenn Ihre Quelle Daten in einem eigenen geschlossenen Format speichert,
+
+00:08:34.400 --> 00:08:35.640
+hat ein Shortcut keinen Ansatzpunkt.
+
+00:08:36.440 --> 00:08:37.980
+Mirroring funktioniert in einem größeren Maßstab.
+
+00:08:38.160 --> 00:08:41.240
+Es fügt eine ganze externe Datenbank oder einen Katalog als Einheit zu Fabric hinzu
+
+00:08:41.240 --> 00:08:44.000
+und kopiert dann entweder die Daten oder greift je nach Quelle direkt darauf zu.
+
+00:08:44.580 --> 00:08:45.540
+Die Faustrede ist also einfach.
+
+00:08:46.040 --> 00:08:47.660
+Ein Shortcut zeigt auf den Teil, den Sie wählen,
+
+00:08:47.900 --> 00:08:50.420
+während Mirroring die gesamte Datenbank einbindet und Fabric entscheiden lässt,
+
+00:08:50.480 --> 00:08:51.580
+wie man am besten darauf zugreift.
+
+00:08:52.540 --> 00:08:55.660
+Microsoft drückt es in seiner eigenen Dokumentation noch deutlicher aus.
+
+00:08:55.660 --> 00:08:58.460
+Wenn Ihre Quelle Daten in einem proprietären Format speichert,
+
+00:08:58.540 --> 00:08:59.900
+ist Mirroring Ihre einzige Option.
+
+00:09:01.200 --> 00:09:02.380
+Die beiden können sogar zusammenarbeiten.
+
+00:09:02.520 --> 00:09:03.540
+Genau hier zeigt sich das Design wirklich.
+
+00:09:04.340 --> 00:09:07.120
+Sie spiegeln die Quelle einmal und verteilen dann Shortcuts für die Tabellen,
+
+00:09:07.200 --> 00:09:08.220
+die jedes Team benötigt.
+
+00:09:08.660 --> 00:09:10.720
+So versorgt eine einzige Verbindung das gesamte Unternehmen.
+
+00:09:11.320 --> 00:09:14.000
+Pipelines sind etwas völlig anderes und der Unterschied liegt in der Kontrolle.
+
+00:09:14.480 --> 00:09:16.760
+Bei einer Pipeline bauen Sie die Datenbewegung selbst auf.
+
+00:09:16.860 --> 00:09:18.720
+Sie bestimmen also, was bei der Ausführung kopiert wird,
+
+00:09:19.120 --> 00:09:21.080
+wie es unterwegs transformiert wird und wo es landet.
+
+00:09:21.080 --> 00:09:24.220
+Diese Kontrolle ist genau der Grund, warum es Pipelines gibt
+
+00:09:24.220 --> 00:09:27.180
+und auch der Grund, warum Sie bei Erstellung und Wartung echten Aufwand erfordern.
+
+00:09:27.960 --> 00:09:29.360
+Mirroring gibt diese Kontrolle bewusst auf,
+
+00:09:29.420 --> 00:09:30.680
+um fast keinen Einrichtungsaufwand zu haben,
+
+00:09:30.760 --> 00:09:32.460
+ein Tausch, den die meisten Anfänger gerne eingehen werden.
+
+00:09:33.000 --> 00:09:35.240
+Der Fabric Decision Guide macht die Wahl überraschend einfach.
+
+00:09:36.100 --> 00:09:38.000
+Für kuratierte Daten, über die Sie berichten möchten,
+
+00:09:38.380 --> 00:09:41.100
+die Art von sauberen, gebrauchsfertigen Daten, die man Gold nennt,
+
+00:09:41.360 --> 00:09:44.020
+wird Mirroring als der einfachste und kosteneffizienteste Weg beschrieben.
+
+00:09:44.020 --> 00:09:47.220
+Für Rohdaten, die Sie erst noch bereinigen und umformen müssen,
+
+00:09:47.540 --> 00:09:48.700
+passt ein Kopieauftrag mehr ist besser.
+
+00:09:49.220 --> 00:09:51.320
+Für Echtzeitereignisströme benötigen Sie Eventstreams.
+
+00:09:51.860 --> 00:09:54.400
+Für komplexe Orchestrierungen, bei der Sie viele Schritte mit Abhängigkeiten
+
+00:09:54.400 --> 00:09:56.760
+und Fehlerbehandlung koordinieren, benötigen Sie Pipelines.
+
+00:09:57.320 --> 00:09:58.660
+Der Leitfaden zieht eine klare Grenze
+
+00:09:58.660 --> 00:10:00.680
+und Mirroring liegt ganz eindeutig auf der einfachen Seite.
+
+00:10:01.240 --> 00:10:02.460
+Ein kleines Szenario macht es konkret.
+
+00:10:02.920 --> 00:10:06.420
+Ein fünfköpfiges Team speichert seine Verkaufsdaten in einer Azure SQL-Datenbank
+
+00:10:06.420 --> 00:10:07.900
+und möchte ein LivePower BI-Dashboard.
+
+00:10:08.260 --> 00:10:09.420
+Sie benötigen keine Transformation
+
+00:10:09.420 --> 00:10:11.620
+und müssen es nicht nach einem Zeitplan ausführen, den Sie selbst kontrollieren.
+
+00:10:11.620 --> 00:10:13.620
+Für dieses Team ist Mirroring die offensichtliche Antwort
+
+00:10:13.620 --> 00:10:15.120
+und eine Pipeline wäre überdimensioniert.
+
+00:10:15.160 --> 00:10:16.980
+Ändern Sie die Situation und die Antwort ändert sich mit ihr.
+
+00:10:17.360 --> 00:10:19.960
+Dasselbe Team, das nun fünf Quellen in einem strengen nächtlichen Zeitplan
+
+00:10:19.960 --> 00:10:21.700
+seiner neu strukturierten Tabelle zusammenführen muss,
+
+00:10:21.780 --> 00:10:22.900
+greift stattdessen zu einer Pipeline.
+
+00:10:23.640 --> 00:10:25.060
+Das ist kein Versagen des Mirrorings,
+
+00:10:25.240 --> 00:10:28.000
+sondern ein Zeichen dafür, dass Sie das richtige Werkzeug für die Aufgabe gewählt haben,
+
+00:10:28.280 --> 00:10:29.500
+in Bezug auf Kosten und Einschränkungen.
+
+00:10:30.000 --> 00:10:32.100
+Bei den Kosten bereiten sich viele Anfänger auf schlechte Nachrichten vor.
+
+00:10:32.460 --> 00:10:33.540
+Fangen wir also mit dem erfreulichen Teil.
+
+00:10:34.020 --> 00:10:36.340
+Bei Datenbank-Mirroring und Open-Mirroring sind der Speicher
+
+00:10:36.340 --> 00:10:38.440
+und die Hintergrundkopien bis zu einem Limit kostenlos,
+
+00:10:38.440 --> 00:10:40.800
+das an die Größe Ihrer Fabrik-Kapazität gebunden ist.
+
+00:10:41.660 --> 00:10:44.440
+Eine Kapazität ist der Pool an Rechenleistung, den Sie in Fabrik erwerben.
+
+00:10:44.500 --> 00:10:46.880
+Je größer der Pool, desto mehr kostenloser Mirroring-Speicher ist enthalten.
+
+00:10:47.340 --> 00:10:49.080
+Die Formel ist großzügig und leicht zu merken.
+
+00:10:49.480 --> 00:10:51.480
+Sie erhalten einen Terabyte kostenlosen Mirroring-Speicher
+
+00:10:51.480 --> 00:10:52.820
+für jede gekaufte Kapazitätseinheit.
+
+00:10:53.140 --> 00:10:56.400
+Eine F64-Kapazität kommt also mit 64 freien Terabyte,
+
+00:10:56.480 --> 00:10:57.780
+ja ausschließlich für gespiegelte Datenagets.
+
+00:10:58.600 --> 00:11:00.240
+Für einen Anfänger mit einer kleinen Datenbank
+
+00:11:00.240 --> 00:11:01.780
+ist diese Obergrenze noch in weiter Ferne.
+
+00:11:02.380 --> 00:11:03.700
+Ein weiterer Punkt, den viele übersehen.
+
+00:11:03.780 --> 00:11:05.440
+Nicht alles ist kostenlos und es ist gut zu wissen,
+
+00:11:05.440 --> 00:11:06.620
+wo genau die Gebühren anfallen.
+
+00:11:06.620 --> 00:11:08.840
+Das Abfragen Ihrer gespiegelten Daten,
+
+00:11:09.020 --> 00:11:10.980
+egal ob mit SQL, Power BI oder Spark,
+
+00:11:11.060 --> 00:11:12.180
+wird zu normalen Sätzen berechnet,
+
+00:11:12.320 --> 00:11:13.900
+da Sie Ihre Rechenleistung für echte Arbeit nutzen.
+
+00:11:14.600 --> 00:11:15.560
+Sie zahlen auch für Speicher,
+
+00:11:15.620 --> 00:11:17.760
+sobald Sie das kostenlose Mirroring-Limit überschreiten
+
+00:11:17.760 --> 00:11:19.440
+oder Ihre Kapazität pausiert ist,
+
+00:11:19.640 --> 00:11:22.180
+da das Freikontingent nur bei laufender Kapazität gilt.
+
+00:11:22.980 --> 00:11:24.800
+Die Hintergrundreplikation selbst ist kostenlos
+
+00:11:24.800 --> 00:11:26.520
+und verbraucht keinerlei Kapazitätseinheiten,
+
+00:11:26.620 --> 00:11:28.240
+was die Leute am meisten überrascht.
+
+00:11:28.840 --> 00:11:30.280
+Es gibt eine feste Regel, die man einplanen muss.
+
+00:11:30.720 --> 00:11:32.560
+Mirroring benötigt eine laufende Fabrik-Kapazität.
+
+00:11:32.560 --> 00:11:34.840
+Wenn Sie diese Kapazität pausieren oder löschen,
+
+00:11:34.840 --> 00:11:36.840
+stoppt das Mirroring und es wird nichts repliziert,
+
+00:11:36.920 --> 00:11:37.720
+bis sie wieder verfügbar ist.
+
+00:11:38.120 --> 00:11:39.220
+Der Speicher wächst auch nicht unendlich.
+
+00:11:39.940 --> 00:11:41.340
+Das Mirroring bereinigt automatisch
+
+00:11:41.340 --> 00:11:42.800
+alte, nicht mehr benötigte Dateien.
+
+00:11:43.460 --> 00:11:44.440
+Standardmäßig wird für neuere,
+
+00:11:44.520 --> 00:11:45.420
+gespiegelte Datenbanken
+
+00:11:45.420 --> 00:11:46.700
+einen Tag Historie gespeichert,
+
+00:11:46.820 --> 00:11:47.740
+für ältere sieben Tage.
+
+00:11:48.560 --> 00:11:50.220
+Wenn Sie mehr Historie für Zeitreisen wünschen,
+
+00:11:50.300 --> 00:11:50.980
+womit Sie Ihre Daten
+
+00:11:50.980 --> 00:11:52.520
+zu einem früheren Zeitpunkt betrachten können,
+
+00:11:52.600 --> 00:11:53.800
+können Sie diese Einstellung erhöhen.
+
+00:11:54.300 --> 00:11:55.240
+Wenn Sie Platz sparen möchten,
+
+00:11:55.340 --> 00:11:56.000
+können Sie sie verringern.
+
+00:11:57.180 --> 00:11:58.720
+Wenn Mirroring die richtige Wahl ist,
+
+00:11:58.720 --> 00:11:59.900
+komme zum praktischen Teil,
+
+00:12:00.360 --> 00:12:02.300
+wann man tatsächlich zum Mirroring greifen sollte.
+
+00:12:02.300 --> 00:12:04.920
+Der erste und klarste Fall ist eine operative Datenbank,
+
+00:12:05.000 --> 00:12:06.100
+über die Sie Berichte erstellen möchten,
+
+00:12:06.160 --> 00:12:06.860
+ohne sie zu verlangsamen.
+
+00:12:07.240 --> 00:12:09.300
+Ihre Datenbank ist mit der Kundenbedienung ausgelastet.
+
+00:12:09.500 --> 00:12:10.360
+Und das Letzte, was Sie wollen,
+
+00:12:10.440 --> 00:12:11.680
+ist eine komplexe Analyseabfrage,
+
+00:12:11.780 --> 00:12:13.040
+die den Live-Traffic beeinträchtigt.
+
+00:12:13.460 --> 00:12:14.820
+Mirroring bietet Ihnen eine separate,
+
+00:12:14.960 --> 00:12:15.820
+schreibgeschützte Kopie,
+
+00:12:16.000 --> 00:12:17.660
+die für Berichte den ganzen Tag genutzt werden kann,
+
+00:12:17.820 --> 00:12:18.840
+während die ursprüngliche Datenbank
+
+00:12:18.840 --> 00:12:19.560
+Ihre Arbeit fortsetzt.
+
+00:12:19.720 --> 00:12:20.820
+Aber genau das ist das Szenario,
+
+00:12:20.900 --> 00:12:22.520
+das Microsoft als eigenes Beispiel anführt.
+
+00:12:22.740 --> 00:12:24.480
+Ein Finanzmanager möchte Echtzeit-Dashboards,
+
+00:12:24.480 --> 00:12:25.460
+darf aber nicht zulassen,
+
+00:12:25.540 --> 00:12:26.740
+dass Analyseabfragen das System
+
+00:12:26.740 --> 00:12:27.880
+bei der Verarbeitung von tausenden
+
+00:12:27.880 --> 00:12:29.120
+täglichen Transaktionen stören.
+
+00:12:30.140 --> 00:12:31.580
+Der zweite Anwendungsfall ist die Einbindung
+
+00:12:31.580 --> 00:12:33.420
+eines externen Warehouse oder Lakehouse in Fabric,
+
+00:12:33.500 --> 00:12:34.080
+damit Sie es gemeinsam
+
+00:12:34.080 --> 00:12:35.200
+mit allen anderen Daten erfragen können.
+
+00:12:35.780 --> 00:12:37.060
+Wenn Ihr Unternehmen bereits Snowflake
+
+00:12:37.060 --> 00:12:38.220
+oder Azure Databricks nutzt,
+
+00:12:38.500 --> 00:12:39.260
+sorgt Mirroring dafür,
+
+00:12:39.420 --> 00:12:40.360
+dass diese Daten in Fabric
+
+00:12:40.360 --> 00:12:41.580
+neben Ihren anderen Tabellen erscheinen.
+
+00:12:42.220 --> 00:12:43.300
+Der dritte Fall ist die Skalierung
+
+00:12:43.300 --> 00:12:43.900
+über Teams hinweg.
+
+00:12:44.600 --> 00:12:45.320
+Statt dieselbe Quelle
+
+00:12:45.320 --> 00:12:46.640
+für jedes Team einzeln zu spiegeln,
+
+00:12:46.720 --> 00:12:47.300
+spiegeln Sie sie einmal
+
+00:12:47.300 --> 00:12:48.220
+im zentralen Arbeitsbereich
+
+00:12:48.220 --> 00:12:49.080
+und lassen andere Teams
+
+00:12:49.080 --> 00:12:50.340
+über Shortcuts darauf zugreifen.
+
+00:12:50.880 --> 00:12:52.640
+Jeder liest dann dieselben aktuellen Daten
+
+00:12:52.640 --> 00:12:53.720
+über eine einzige Verbindung
+
+00:12:53.720 --> 00:12:55.380
+und niemand muss Duplikate pflegen.
+
+00:12:55.760 --> 00:12:56.760
+Ein weiteres Anzeichen dafür,
+
+00:12:56.760 --> 00:12:58.220
+dass Mirroring passt, ist das Wort Live.
+
+00:12:58.960 --> 00:13:00.260
+Wenn die Empfänger des Berichts
+
+00:13:00.260 --> 00:13:01.620
+Wert auf aktuelle Zahlen legen,
+
+00:13:01.760 --> 00:13:02.540
+was meist der Fall ist,
+
+00:13:02.620 --> 00:13:04.060
+liefert Mirroring diese Frische,
+
+00:13:04.240 --> 00:13:05.420
+ohne dass Sie einem nächtlichen Job
+
+00:13:05.420 --> 00:13:06.000
+vertrauen müssen.
+
+00:13:06.820 --> 00:13:07.860
+Genauso nützlich ist es zu wissen,
+
+00:13:07.920 --> 00:13:08.980
+wann Mirroring das falsche Werkzeug ist.
+
+00:13:09.360 --> 00:13:10.880
+Wenn Sie komplexe Transformationen benötigen,
+
+00:13:10.920 --> 00:13:12.000
+wie das Zusammenführen vieler Quellen
+
+00:13:12.000 --> 00:13:13.040
+oder das Umgestalten von Schemas,
+
+00:13:13.140 --> 00:13:13.940
+hilft Mirroring nicht weiter.
+
+00:13:14.340 --> 00:13:15.520
+Ein benutzerdefinierter Zeitplan
+
+00:13:15.520 --> 00:13:16.440
+ist ebenfalls keine Option,
+
+00:13:16.560 --> 00:13:17.760
+da Mirroring kontinuierlich läuft.
+
+00:13:18.420 --> 00:13:19.140
+Vielleicht müssen Ihre Daten
+
+00:13:19.140 --> 00:13:20.120
+außerhalb von One Lake landen.
+
+00:13:20.160 --> 00:13:21.560
+In diesem Fall benötigen Sie stattdessen
+
+00:13:21.560 --> 00:13:22.720
+eine Pipeline, einen Kopierjob
+
+00:13:22.720 --> 00:13:23.340
+oder einen Eventstream.
+
+00:13:23.920 --> 00:13:25.680
+Mirroring ist ein spezialisiertes Werkzeug,
+
+00:13:25.680 --> 00:13:27.220
+dass diese eine Aufgabe exzellent erfüllt,
+
+00:13:27.340 --> 00:13:28.180
+eine live verfügbare,
+
+00:13:28.280 --> 00:13:29.520
+abfragebereite Kopie Ihrer Daten
+
+00:13:29.520 --> 00:13:30.960
+nah an Ihrem Analyseort bereitzustellen.
+
+00:13:31.960 --> 00:13:32.740
+Zusammenfassung mit einer Frage.
+
+00:13:33.300 --> 00:13:34.080
+Hier sind wir also gelandet.
+
+00:13:34.540 --> 00:13:36.120
+Fabric Mirroring hält eine live verfügbare,
+
+00:13:36.260 --> 00:13:37.740
+analysebereite Kopie Ihrer Datenbank
+
+00:13:37.740 --> 00:13:38.520
+innerhalb von One Lake,
+
+00:13:38.600 --> 00:13:40.100
+ohne dass Sie eine einzige Pipeline bauen müssen.
+
+00:13:40.600 --> 00:13:42.240
+Diese Kopie landet als offene Delta-Tabellen,
+
+00:13:42.320 --> 00:13:43.460
+die jedes Fabric-Tool lesen kann,
+
+00:13:43.660 --> 00:13:44.740
+von Power BI über Spark
+
+00:13:44.740 --> 00:13:45.760
+bis hin zu einfachem SQL.
+
+00:13:46.380 --> 00:13:47.480
+Ein Shortcut referenziert
+
+00:13:47.480 --> 00:13:48.780
+die spezifischen Daten, die Sie wählen,
+
+00:13:48.860 --> 00:13:50.400
+während Mirroring eine ganze Datenbank übernimmt
+
+00:13:50.400 --> 00:13:51.560
+und die Verbindung für Sie verwaltet.
+
+00:13:52.280 --> 00:13:53.200
+Eine Pipeline bauen Sie,
+
+00:13:53.260 --> 00:13:54.240
+wenn Sie volle Kontrolle wollen
+
+00:13:54.240 --> 00:13:55.220
+und die Arbeit nicht scheuen.
+
+00:13:55.740 --> 00:13:56.700
+Mirroring hingegen ist innerhalb
+
+00:13:56.700 --> 00:13:58.560
+eines kapazitätsbasierten Kontingents kostenlos.
+
+00:13:58.940 --> 00:13:59.680
+Hier ist also die Frage,
+
+00:13:59.760 --> 00:14:00.400
+die ich Ihnen mitgeben möchte.
+
+00:14:00.900 --> 00:14:02.040
+Wenn Sie morgen eine Datenbank
+
+00:14:02.040 --> 00:14:03.060
+in Fabric spiegeln könnten,
+
+00:14:03.260 --> 00:14:03.860
+welche wäre das?
+
+00:14:04.340 --> 00:14:05.420
+Schreiben Sie es mir in die Kommentare,
+
+00:14:05.560 --> 00:14:06.340
+denn dort zeigen sich meist
+
+00:14:06.340 --> 00:14:07.220
+die echten Anwendungsfälle.

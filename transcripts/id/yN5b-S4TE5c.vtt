@@ -1,0 +1,1528 @@
+WEBVTT
+
+00:00:00.020 --> 00:00:06.000
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang-orang, ide, dan teknologi yang membentuk masa depan pekerjaan.
+
+00:00:06.840 --> 00:00:08.140
+Pembukaan dinamika momen.
+
+00:00:09.460 --> 00:00:11.660
+360 lebih dibicara 100 kata.
+
+00:00:12.420 --> 00:00:16.620
+Apa yang terjadi tepat saat pesanan pembelian dikonfirmasi atau pembayaran diposting atau persetujuan selesai?
+
+00:00:16.760 --> 00:00:25.380
+Seseorang di luar Dynamics 365 perlu mengetahuinya, tetapi terlalu sering langkah berikutnya bergantung pada seseorang yang memeriksa layar, mengirim email, atau bertanya apakah ini sudah terjadi.
+
+00:00:26.000 --> 00:00:26.540
+Itu cara lama.
+
+00:00:27.140 --> 00:00:28.420
+Peristiwa bisnis mengubahnya sepenuhnya.
+
+00:00:28.420 --> 00:00:32.120
+Anggap saja seperti Dynamics 365 mengangkat tangannya saat pekerjaan berubah.
+
+00:00:32.560 --> 00:00:36.640
+Saya Mirko Peters di M365FM, dan dalam pengetahuan ini kami akan membahas Inggris sederhana.
+
+00:00:37.400 --> 00:00:42.440
+Apa yang memicu suatu peristiwa, kemana pesannya pergi, apa isi pesan itu, dan bagaimana tim atau sistem lain dapat menindaklanjutnya.
+
+00:00:43.300 --> 00:00:44.200
+Mengapa peristiwa bisnis ada?
+
+00:00:45.020 --> 00:00:45.300
+Kata,
+
+00:00:46.220 --> 00:00:48.520
+Bayangkan sebuah sistem gudang menunggu pesanan yang dikonfirmasi.
+
+00:00:49.200 --> 00:00:54.380
+Tanpa peristiwa bisnis, sistem gudang itu mungkin terus menanyakan kepada Dynamics 365 setiap pesanan baru yang dikonfirmasi.
+
+00:00:54.800 --> 00:00:57.260
+Beberapa menit kemudian, sistem akan menanyakan lagi sepanjang hari.
+
+00:00:57.740 --> 00:00:58.300
+Itu disebut polling.
+
+00:00:58.760 --> 00:00:59.580
+Polling tidak selalu salah.
+
+00:01:00.420 --> 00:01:02.920
+Terkadang sistem tidak memiliki cara lain untuk meniksa perubahan.
+
+00:01:03.140 --> 00:01:05.880
+Tetapi sistem akan membuat pecakapan yang sia-sia jika tidak terjadi apal.
+
+00:01:06.300 --> 00:01:08.880
+Satu sistem bertanya, Dynamics 365 menjawab tidak.
+
+00:01:09.280 --> 00:01:10.760
+Beberapa menit berlalu, sistem bertanya lagi.
+
+00:01:11.300 --> 00:01:14.500
+Sementara itu, proses batch berjalan di latar belakang untuk melakukan periksaan tersebut.
+
+00:01:15.040 --> 00:01:18.320
+Seseorang harus menyiapkannya, mengawasinya, dan menyelidiki saat proses rebut pekerjaan.
+
+00:01:18.620 --> 00:01:22.860
+Gudang mungkin menunggu pemeriksaan terjarah berikutnya meskipun konfirmasi pesanan telah terjadi beberapa saat yang lalu.
+
+00:01:22.860 --> 00:01:26.520
+Ini seperti menelpon toko setiap lima menit untuk menanyakan apakah pengiriman Anda telah tiba.
+
+00:01:26.520 --> 00:01:29.220
+Sebagian besar panggilan berakhir dengan jawaban yang sama.
+
+00:01:29.320 --> 00:01:31.620
+Belum, peristiwa bisnis menggunakan pola yang bermin.
+
+00:01:32.120 --> 00:01:37.640
+Alih-alih sistem luar terus-menerus bertanya, Dynamics 36 memberimkan pemberitahuan saat tindakan bisnis benar-benar terjadi.
+
+00:01:38.540 --> 00:01:40.220
+Pesanan dikonfirmasi sehingga pesan terkirim.
+
+00:01:40.600 --> 00:01:42.780
+Persetujuan alur kerja selesai sehingga pesan terkirim.
+
+00:01:43.060 --> 00:01:44.540
+Pembayaran diposting sehingga pesan terkirim.
+
+00:01:45.060 --> 00:01:46.580
+Itulah pekerjaan yang digerakkan oleh peristiwa yang sederhana.
+
+00:01:47.080 --> 00:01:48.560
+Peristiwa adalah tindakan bisnis yang telah selesai.
+
+00:01:48.780 --> 00:01:52.920
+Berfungsi sebagai sinyan yang memberitahu sistem atau proses lain bahwa sistem atau proses tersebut kini dapat menjalankan.
+
+00:01:52.920 --> 00:01:54.040
+Berikut cara mudah untuk menggambarkan.
+
+00:01:54.360 --> 00:01:56.580
+Bayangkan Dynamics 35 sebagai gedung perkantoran besar.
+
+00:01:57.180 --> 00:02:00.380
+Di dalamnya, orang-orang pekerja di bagian pembelian, keuangan, pejualan, dan produksi.
+
+00:02:00.880 --> 00:02:06.620
+Di luar gedung, Anda mungkin memiliki sistem pergudangan, portal pemasok, aplikasi pengiriman, atau alat yang mengirimkan pesan ke tim.
+
+00:02:07.460 --> 00:02:12.300
+Sebelum acara bisnis, cepat kelompok luar mungkin terus berjalan ke meja resepsionis dan menanyakan apakah ada hal baru yang terjadi.
+
+00:02:12.560 --> 00:02:14.060
+Nah, cepat membosankan.
+
+00:02:14.060 --> 00:02:16.700
+Dengan acara bisnis, resepsionis mendapat instruksi yang jelas.
+
+00:02:17.120 --> 00:02:19.340
+Saat pengiriman tiba di gudang, hubungi gudang.
+
+00:02:19.340 --> 00:02:22.460
+Saat dokumen disetujui untuk keuangan, beritahu keuangan.
+
+00:02:22.860 --> 00:02:24.640
+Tidak seorang pun perlu terus kembali hanya untuk meriksa.
+
+00:02:25.000 --> 00:02:27.520
+Pesan hanya keluar dari gedung saat ada sesuatu yang layak dilaporkan.
+
+00:02:27.840 --> 00:02:32.740
+Itu tidak berarti acara bisnis memindahkan setiap bagian data dari Dynamics 365 Sistem lain ke Sistem lain.
+
+00:02:33.180 --> 00:02:37.760
+Acara bisnis tidak menggantikan ekspor data lengkap dan tidak dimaksudkan untuk mengirimkan informasi dalam jumlah pesan.
+
+00:02:38.080 --> 00:02:39.180
+Tugas mereka jauh lebih terfokus.
+
+00:02:39.440 --> 00:02:41.280
+Mereka mengumumkan bahwa tindakan bisnis telah terjadi.
+
+00:02:41.640 --> 00:02:43.440
+Sistem penerima kemudian dapat memutuskan apa yang harus dilakukan.
+
+00:02:43.840 --> 00:02:47.280
+Peristiwa bisnis dapat mengirimkan peringatan, memulai alur kerja, mencari detail lebih lanjut,
+
+00:02:47.280 --> 00:02:48.960
+atau meneruskan pekerjaan ke Sistem bisnis lain.
+
+00:02:49.180 --> 00:02:52.540
+Sekarang, jangan bingung antara peristiwa bisnis dengan pemberitahuan normal di dalam Dynamics 365.
+
+00:02:53.220 --> 00:02:55.900
+Pemberitahuan pengguna ditujukan untuk seseorang yang menggunakan Dynamics 365.
+
+00:02:56.140 --> 00:02:59.400
+Peristiwa bisnis dapat memberitahu Anda bahwa suatu tugas memberitahu Anda bahwa suatu tugas memberikan perhatian
+
+00:02:59.400 --> 00:03:01.160
+atau bahwa item alur kerja telah mencapai antaraan Anda.
+
+00:03:01.700 --> 00:03:04.340
+Peristiwa bisnis muncul di dalam aplikasi atau mungkin sebagai peringatan informasi.
+
+00:03:04.740 --> 00:03:05.840
+Peristiwa bisnis berbicara keluar.
+
+00:03:06.300 --> 00:03:09.940
+Audiensnya adalah layanan eksternal, aplikasi lain, atau proses otomatis.
+
+00:03:10.680 --> 00:03:12.300
+Peristiwa bisnis tidak hanya mencoba menarik perhatian.
+
+00:03:12.300 --> 00:03:15.100
+Peristiwa bisnis memberikan sinyal jelas kepada sistem lain yang dapat ditanggap.
+
+00:03:15.360 --> 00:03:16.800
+Perbedaan itu mengubah pertanyaan yang Anda ajukan.
+
+00:03:17.180 --> 00:03:19.980
+Daripada bertanya, bagaimana cara mengingatkan seseorang untuk meniksa ini?
+
+00:03:20.260 --> 00:03:23.600
+Anda dapat bertanya, apa yang seharusnya terjadi secara otomatis setelah tindakan bisnis ini selesai?
+
+00:03:24.240 --> 00:03:27.680
+Mungkin pesanan pembelian yang dikonfirmasi harus memberitahu gudang untuk mempersiapkan stok yang masuk.
+
+00:03:28.160 --> 00:03:30.720
+Mungkin permintaan yang disetujui harus memulai tugas di sistem lain.
+
+00:03:31.460 --> 00:03:33.880
+Mungkin pembayaran yang diposting harus memberitahu tim layanan pelanggan
+
+00:03:33.880 --> 00:03:37.540
+tanpa ada yang membuka Dynamics 365 dan menyalin detail ke email dan menyalin detail ke email.
+
+00:03:37.540 --> 00:03:39.400
+Pekerjaan manusia tidak hilang begitu saja.
+
+00:03:39.720 --> 00:03:43.040
+Tetapi pengecekan, pengejaran, dan penyerahan manual yang berulang dapat hilang
+
+00:03:43.040 --> 00:03:45.060
+karena sistem mengirimkan pemberitahuan pada saat yang tepat.
+
+00:03:45.360 --> 00:03:49.000
+Jadi, apa sebenarnya yang keluar dari Dynamics 365 saat suatu peristiwa terjadi?
+
+00:03:49.700 --> 00:03:50.540
+Kami akan membahasnya selanjutnya.
+
+00:03:51.100 --> 00:03:52.860
+Apa saja yang sebenarnya terkandung dalam peristiwa bisnis?
+
+00:03:53.440 --> 00:03:55.340
+Jadi, apa sebenarnya yang terkandung dalam peristiwa bisnis?
+
+00:03:55.900 --> 00:03:56.820
+Berikut definisi yang paling sederhana.
+
+00:03:57.300 --> 00:03:59.480
+Peristiwa bisnis adalah pesan terstruktur yang memberitahu sistem lain
+
+00:03:59.480 --> 00:04:01.140
+bahwa tindakan bisnis yang telah selesai telah terjadi.
+
+00:04:01.780 --> 00:04:04.040
+Perasaan tersebut, tindakan bisnis yang telah selesai.
+
+00:04:04.380 --> 00:04:06.280
+Penting karena menjaga makna tetap jelas dan terfokus.
+
+00:04:07.540 --> 00:04:10.660
+Ini akan memberi Anda cerita lengkap tentang proses pembelian keuangan atau produksi Anda.
+
+00:04:10.960 --> 00:04:13.620
+Pesan tersebut hanya melaporkan satu momen tertentu dalam proses tersebut.
+
+00:04:14.120 --> 00:04:16.540
+Persetujuan alur kerja selesai, pesanan pembelian dikonfirmasi,
+
+00:04:17.440 --> 00:04:20.060
+faktur di posting, atau pesanan produksi berubah status.
+
+00:04:21.120 --> 00:04:24.120
+Setiap momen tersebut dapat menjadi peristiwa bisnis saat Dynamics 365 tersebut
+
+00:04:24.120 --> 00:04:27.100
+dan Anda menerima menyertakan peristiwa tersebut dan Anda memilih untuk mengaktifkan.
+
+00:04:27.420 --> 00:04:28.640
+Anggap saja seperti nota peninang singkat.
+
+00:04:29.140 --> 00:04:31.100
+Nota tersebut tidak mengirimkan seluruh isi gudang.
+
+00:04:31.540 --> 00:04:33.700
+Di situ disebutkan pengiriman mana yang tiba, kapan tiba,
+
+00:04:33.700 --> 00:04:36.800
+dan detail yang cukup bagi orang atau sistem yang tepat untuk menemukan catatan terkait.
+
+00:04:37.460 --> 00:04:39.480
+Fokus itulah yang membuat acara bisnis berguna.
+
+00:04:40.080 --> 00:04:42.740
+Jika sistem lain memerlukan salin yang lengkap dari ribuan pesanan, file besar,
+
+00:04:42.880 --> 00:04:45.420
+atau seluruh daftar pelanggan, Anda memerlukan jenis integrasi yang berbeda.
+
+00:04:46.280 --> 00:04:48.500
+Acara bisnis tidak dibuat sebagai alat eksplor data umum.
+
+00:04:49.080 --> 00:04:52.280
+Acara bisnis mengirimkan pesan singkat dan tepat waktu yang mungkinkan proses berikutnya segera dibuat.
+
+00:04:52.280 --> 00:04:56.120
+Sekarang di mana Anda menemukan acara yang sudah diketahui cara pengirimannya oleh Dynamics 365?
+
+00:04:56.760 --> 00:05:00.500
+Anda mulai dikatalog acara bisnis yang dapat Anda temukan di bawah administrasi sistem,
+
+00:05:00.700 --> 00:05:01.920
+lalu penyiapan, lalu acara bisnis.
+
+00:05:02.500 --> 00:05:03.740
+Katalog adalah papan pengumuman Anda.
+
+00:05:04.160 --> 00:05:07.540
+Katalog ini mencantumkan acara bisnis yang tersedia di lingkungan keuangan dan operasi Anda
+
+00:05:07.540 --> 00:05:10.180
+beserta deskripsi dan bidang yang dapat dikirim setiap acara.
+
+00:05:10.600 --> 00:05:15.300
+Anda tidak perlu menebak nama acara karena Anda dapat memfilter katalog berdasarkan kategori ID acara atau nama.
+
+00:05:15.740 --> 00:05:17.540
+Acara alur kerja berada di kategori alur kerja,
+
+00:05:17.940 --> 00:05:21.900
+sementara acara dari bagian lain Dynamics 365 berada di bawah modul terkait.
+
+00:05:21.900 --> 00:05:24.580
+Itu memberi Anda cara praktis untuk mencari saat seseorang bertanya,
+
+00:05:24.700 --> 00:05:26.340
+dapetkah kami mengirim pesan saat ini terjadi?
+
+00:05:27.840 --> 00:05:30.500
+Mulai dengan tindakan bisnis, lalu cari tindakan tersebut di katalog.
+
+00:05:31.060 --> 00:05:34.420
+Peristiwa yang muncul di katalog tidak berarti Dynamics 365 langsung mengirimkannya.
+
+00:05:35.200 --> 00:05:36.500
+Peristiwa tidak aktif secara default.
+
+00:05:37.160 --> 00:05:39.500
+Itu memberi Anda kendali karena sistem Anda tidak boleh mengirim pesan,
+
+00:05:39.660 --> 00:05:41.840
+hanya karena seseorang memperhatikan nama peristiwa yang menarik.
+
+00:05:42.340 --> 00:05:45.300
+Anda memilih peristiwa, lalu mengaktifkannya untuk perusahaan kebanyakan berat.
+
+00:05:46.100 --> 00:05:48.240
+Di bagian keuangan dan operasi Dynamics 365,
+
+00:05:48.620 --> 00:05:51.800
+badan hukum biasanya adalah satu perusahaan di dalam lingkungan Anda.
+
+00:05:52.480 --> 00:05:55.600
+Mungkin perusahaan Inggris Anda memerlukan peristiwa untuk pesanan pembelian yang dikonfirmasi,
+
+00:05:55.720 --> 00:05:57.760
+sementara perusahaan AS Anda mengikuti proses yang berbeda.
+
+00:05:58.380 --> 00:06:00.480
+Anda dapat mengaktifkan peristiwa untuk badan hukum tersebut.
+
+00:06:00.940 --> 00:06:04.640
+Jika setiap perusahaan mengikuti proses yang sama, Anda dapat mengaktifkannya di semua badan hukum.
+
+00:06:05.520 --> 00:06:06.860
+Setelah Anda mengaktifkan suatu peristiwa,
+
+00:06:06.980 --> 00:06:11.600
+Dynamics 365 dapat menyiapkan pesan setiap kali tindakan bisnis tersebut terjadi perusahaan atau beberapa pusatnya dipikirkan.
+
+00:06:11.600 --> 00:06:12.460
+Pesan tersebut muatan.
+
+00:06:12.460 --> 00:06:16.320
+Muatan terdengar teknis tetapi, bayangkan sebuah amplop dengan formulir jarak.
+
+00:06:16.820 --> 00:06:21.700
+Amplop tersebut dikirim ke sistem penerima dan formulir tersebut berisi bidang bernama yang dapat dibaca oleh sistem penerima.
+
+00:06:22.000 --> 00:06:25.680
+Dynamics 365 mengirimkan informasi ini dalam JSON JavaScript Object Notation.
+
+00:06:26.080 --> 00:06:28.380
+Anda tidak perlu menulis JSON secara manual untuk memahami ide.
+
+00:06:28.380 --> 00:06:33.220
+JSON memberi label pada setiap informasi sehingga aplikasi lain dapat membedakan satu nilai dari nilai lainnya.
+
+00:06:33.820 --> 00:06:40.260
+Sebuah pesan mungkin menyertakan nama acara, badan hukum, waktu, referensi pesanan, dan nomor kontrol yang membantu aplikasi penerima menemukan pengiriman duplikat.
+
+00:06:41.240 --> 00:06:45.360
+Kolom yang tepat bergantung pada acara dan itulah sebabnya katalog memungkinkan Anda mengunduh skema JSON.
+
+00:06:45.700 --> 00:06:47.260
+Skema adalah formulir yang disetujui untuk pesan.
+
+00:06:47.640 --> 00:06:51.580
+Skema memberitahu orang yang membangun koneksi luar bidang, mana yang mungkin tiba dan bagaimana pesan itu ditata.
+
+00:06:51.980 --> 00:06:53.260
+Skema menghilangkan banyak juga.
+
+00:06:53.800 --> 00:06:58.040
+Alur power automate aplikasi custom atau proses berbasis Azure dapat menggunakan skema tersebut
+
+00:06:58.040 --> 00:07:02.600
+untuk membaca pesan masuk dengan benar alih-alih berharap nomor pesanan atau ID persetujuan muncul di tempat yang diharapkan.
+
+00:07:03.080 --> 00:07:07.040
+Acara tersebut memberikan fakta dan muatan memberikan detail yang diperlukan untuk melangani fakta tersebut.
+
+00:07:07.560 --> 00:07:09.300
+Sebuah pesan hanya membantu jika mencapai yang tepat.
+
+00:07:10.040 --> 00:07:11.700
+Titik akhir tempat pesan itu dikirim.
+
+00:07:12.800 --> 00:07:14.940
+Titik akhir adalah alamat pengiriman untuk acara bisnis.
+
+00:07:15.360 --> 00:07:19.760
+Dynamics 365 mengetahui tindakan yang terjadi dan menyiapkan pesan tetapi tetap memerlukan tujuan.
+
+00:07:20.340 --> 00:07:23.040
+Titik akhir memberitahu sistem kemana pesan itu harus dikirim,
+
+00:07:23.160 --> 00:07:26.180
+seperti label pengiriman memberitahu kurir pintu mana yang harus menerima paket.
+
+00:07:26.180 --> 00:07:29.580
+Paket tersebut membawa referensi pesanan dan detail acara yang sama,
+
+00:07:29.740 --> 00:07:32.040
+tetapi pintunya berubah berdasarkan siapa yang perlu bertindak.
+
+00:07:32.600 --> 00:07:35.040
+Bagi banyak tim, power automate adalah pintu pertama yang paling mudah.
+
+00:07:35.480 --> 00:07:40.740
+Ini menghubungkan Dynamics 365 ke alat yang sudah digunakan orang seperti Outlook, Teams, SharePoint, dan permintaan persetujuan.
+
+00:07:41.240 --> 00:07:45.260
+Bayangkan pesanan pembelian dikonfirmasi dan manajer pembelian perlu segera mengetahuinya.
+
+00:07:46.060 --> 00:07:49.660
+Alur power automate dapat menerima acara bisnis dan memposting pesan di saluran Teams,
+
+00:07:49.660 --> 00:07:51.700
+mengirim email, membuat tugas, atau memulai persetujuan.
+
+00:07:52.140 --> 00:07:54.460
+Anda tidak perlu membuat aplikasi terpisah untuk setiap serah terima seder.
+
+00:07:54.460 --> 00:07:59.900
+Power automate berfungsi dengan baik saat langkah berikutnya melibatkan orang, alat Microsoft umum, atau aturan langsung.
+
+00:08:00.720 --> 00:08:03.540
+Alur dapat membaca data yang masuk, memutuskan siapa yang harus menerimanya,
+
+00:08:03.840 --> 00:08:05.900
+dan mengirim pesan dengan detail yang dibutuhkan orang tersebut.
+
+00:08:06.260 --> 00:08:07.520
+Alur juga dapat terhubung ke layanan lain.
+
+00:08:07.980 --> 00:08:10.480
+Misalnya, acara alur kerja dapat datang dari Dynamics 365,
+
+00:08:10.760 --> 00:08:13.760
+kemudian power automate dapat mengirim kartu persetujuan ke manajer.
+
+00:08:14.660 --> 00:08:16.280
+Manajer merespons dari Teams atau email,
+
+00:08:16.340 --> 00:08:20.120
+dan proses dapat berlanjut tanpa orang tersebut mencari melalui menu di Dynamics 365.
+
+00:08:20.480 --> 00:08:23.220
+Hal itu membuat serah terima tetap dekat dengan tempat orang melakukan pekerjaan mereka.
+
+00:08:23.220 --> 00:08:25.480
+Beberapa koneksi memerlukan rute pengiriman yang lebih kuat,
+
+00:08:25.560 --> 00:08:27.100
+karena mereka menghubungkan sistem bisnis bukan hanyor.
+
+00:08:27.500 --> 00:08:28.840
+Di sinilah Azure Service Bus hadir.
+
+00:08:29.360 --> 00:08:31.400
+Azure Service Bus memberi Anda antrean dan topik.
+
+00:08:32.060 --> 00:08:35.960
+Antrean berfungsi seperti antrean tunggu-tunggal tempat Dynamics 365 menempatkan pesan,
+
+00:08:36.060 --> 00:08:37.820
+dan aplikasi penerima mengambilnya saat siap.
+
+00:08:38.440 --> 00:08:41.840
+Hal ini membantu saat sistem gudang, portal pemasok, atau aplikasi bisnis lainnya,
+
+00:08:41.980 --> 00:08:44.080
+memerlukan waktu untuk memproses setiap pesan tanpa kehilangan.
+
+00:08:44.540 --> 00:08:48.960
+Aplikasi penerima tidak perlu menjawab tepat pada detik Dynamics 365 mengirimkan acara tersebut.
+
+00:08:49.360 --> 00:08:50.900
+Topik berfungsi secara berbeda,
+
+00:08:50.900 --> 00:08:53.780
+karena mengungkinkan satu pesan masuk menjangkau lebih dari satu penerima yang berminat.
+
+00:08:54.560 --> 00:08:56.320
+Satu sistem dapat mengawasi acara pembelian,
+
+00:08:56.440 --> 00:08:57.980
+sementara yang lain mengawasi acara keuangan,
+
+00:08:58.620 --> 00:09:00.620
+dan masing-masing hanya dapat menerima pesan yang dibutuhkannya.
+
+00:09:01.340 --> 00:09:02.980
+Bayangkan ruang paket di gedung perkantoran besar.
+
+00:09:03.400 --> 00:09:05.720
+Antrean menempatkan satu paket di locker berlabel untuk satu tim,
+
+00:09:05.900 --> 00:09:08.400
+sementara topik menempatkan pemberitahuan pengiriman di papan tempat tim
+
+00:09:08.400 --> 00:09:10.980
+yang berbeda dapat menerima salinan mereka sendiri berdasarkan apa yang mereka sendiri
+
+00:09:10.980 --> 00:09:12.660
+berdasarkan apa yang mereka daftarkan untuk diterima.
+
+00:09:13.080 --> 00:09:15.220
+Azure Service Bus sesuai dengan pekerjaan sistem ke sistem
+
+00:09:15.220 --> 00:09:17.740
+yang mengutamakan pengiriman yang andal dan pemrosesan yang terkontrol.
+
+00:09:17.960 --> 00:09:18.860
+Lalu ada Azure Event Grid.
+
+00:09:19.280 --> 00:09:22.600
+Event Grid membantu mendistribusikan pemberitahuan acara di seluruh layanan yang bereksit.
+
+00:09:22.920 --> 00:09:24.720
+Ia dapat merutekan acara berdasarkan filter,
+
+00:09:24.860 --> 00:09:27.620
+sehingga proses penerimaan hanya melihat pesan yang sesuai dengan aturannya,
+
+00:09:27.920 --> 00:09:29.460
+seperti acara dari badan hukum tertentu,
+
+00:09:29.600 --> 00:09:31.100
+atau jenis acara bisnis tertentu,
+
+00:09:31.260 --> 00:09:32.440
+atau jenis acara bisnis tertentu.
+
+00:09:32.560 --> 00:09:35.820
+Azure Event Hubs memiliki tugas berbeda dalam menangani volume tinggi data acara
+
+00:09:35.820 --> 00:09:38.500
+yang masuk untuk layanan yang perlu membaca aliran pesan.
+
+00:09:39.000 --> 00:09:42.520
+Anda akan melihat ini ketika banyak acara mengalir melalui proses yang terhubung,
+
+00:09:42.520 --> 00:09:45.040
+dan layanan lain perlu menggunakan aliran itu dalam skala besar.
+
+00:09:45.380 --> 00:09:47.440
+Anda tidak memerlukan Event Hubs untuk peringatan Teams,
+
+00:09:47.580 --> 00:09:48.400
+karena Anda memilihnya.
+
+00:09:48.560 --> 00:09:50.020
+Hanya ketika jumlah dan kecepatan pesan,
+
+00:09:50.260 --> 00:09:52.340
+memerlukan layanan yang dibuat untuk jenis lalu lintas tersebut.
+
+00:09:53.140 --> 00:09:54.940
+Titik akhir HTTPS memberi Anda router lain.
+
+00:09:55.560 --> 00:09:58.840
+HTTPS adalah metode alamat web yang dapat digunakan aplikasi custom Anda
+
+00:09:58.840 --> 00:10:00.660
+untuk menerima pesan secara langsung melalui internet.
+
+00:10:01.180 --> 00:10:03.120
+Jika perusahaan Anda memiliki portal pemasok,
+
+00:10:03.240 --> 00:10:05.240
+aplikasi gudang, atau layanan internal sendiri,
+
+00:10:05.360 --> 00:10:08.040
+pengembangnya dapat membuat alamat yang menerima pesan peristiwa bisnis.
+
+00:10:08.720 --> 00:10:11.140
+Dynamics 365 mengirimkan pesan ke alamat tersebut,
+
+00:10:11.140 --> 00:10:14.220
+dan aplikasi custom membacanya serta merespons sesuai dengan aturannya sendiri.
+
+00:10:14.620 --> 00:10:16.580
+Rute ini memberikan fleksibilitas kepada pengembang,
+
+00:10:16.680 --> 00:10:19.320
+tetapi juga berarti aplikasi penerima perlu menangani pesan dengan benar
+
+00:10:19.320 --> 00:10:21.720
+dan tetap tersedia saat Dynamics 365.
+
+00:10:22.020 --> 00:10:24.420
+Satu peristiwa bisnis tidak harus memilih hanya satu pintu,
+
+00:10:24.520 --> 00:10:26.680
+karena peristiwa yang sama dapat masuk ke lebih dari satu tiket.
+
+00:10:27.020 --> 00:10:29.680
+Pesanan pembelian yang dikonfirmasi dapat mengirimkan pemberitahuan Teams
+
+00:10:29.680 --> 00:10:32.960
+melalui Power Automate sekaligus mengirimkan pesan melalui Azure Service Boost ke sitem gudang.
+
+00:10:34.000 --> 00:10:35.720
+Setiap penerima mendapatkan informasi yang dibutuhkan.
+
+00:10:35.720 --> 00:10:39.160
+Secara default, Dynamics 365 mengizinkan hingga 10 titik akhir
+
+00:10:39.160 --> 00:10:41.520
+berlangganan ke peristiwa bisnis yang sama dalam entitas hukum.
+
+00:10:42.060 --> 00:10:44.760
+Batasan tersebut membantu Anda menghubungkan orang dan sistem yang tepat
+
+00:10:44.760 --> 00:10:47.300
+tanpa mengubah satu tindakan bisnis menjadi banjir pesan yang tidak terkendal.
+
+00:10:47.740 --> 00:10:49.460
+Jadi di akhir Anda berdasarkan langkah berikutnya.
+
+00:10:49.840 --> 00:10:51.880
+Gunakan Power Automate saat orang membutuhkan peringatan
+
+00:10:51.880 --> 00:10:54.840
+atau persetujuan Azure Messaging saat sistem bisnis membutuhkan penanganan
+
+00:10:54.840 --> 00:10:58.740
+yang dapat diandalkan dan HTTPS saat aplikasi khusus perlu menerima pesan secara langsung.
+
+00:10:59.680 --> 00:11:02.720
+Sekarang mari kita ikuti satu peristiwa dari tindakan bisnis nyata hingga respons otomatis.
+
+00:11:02.720 --> 00:11:06.640
+Contoh nyata, konfirmasi pesan pembelian hingga tindakan.
+
+00:11:07.160 --> 00:11:08.380
+Mari saya jelaskan skenario nyata.
+
+00:11:09.120 --> 00:11:11.300
+Bayangkan tim pembelian selesai memeriksa pesanan pembelian.
+
+00:11:11.900 --> 00:11:13.320
+Pemasok jumlah harga pengiriman.
+
+00:11:14.340 --> 00:11:15.560
+Dan saat semuanya sudah sesuai,
+
+00:11:15.680 --> 00:11:18.040
+seseorang mengonfirmasinya di dalam Dynamics Degensen Operations.
+
+00:11:18.800 --> 00:11:22.060
+Konfirmasi tersebut mengubah pesan dari draft menjadi sesuatu yang dapat ditindakan JTOLI bisnis.
+
+00:11:22.620 --> 00:11:24.260
+Sekarang tim pembelian mengharapkan barang,
+
+00:11:24.260 --> 00:11:25.760
+gudang perlu merencanakan ruang,
+
+00:11:25.940 --> 00:11:28.100
+dan portal pemasok akan menampilkan pesanan baru.
+
+00:11:28.920 --> 00:11:31.040
+Sebelum peristiwa bisnis, seperti inilah tampilan serat tima tersebut.
+
+00:11:31.040 --> 00:11:32.920
+Pembeli mengonfirmasi pesanan,
+
+00:11:33.140 --> 00:11:34.380
+lalu mengirim email ke gudang.
+
+00:11:34.940 --> 00:11:37.400
+Mungkin menyalim pemasok, mungkin lupa, karena hari itu sibuk.
+
+00:11:38.400 --> 00:11:40.240
+Tim gudang memeriksa Dynamics 365 nanti,
+
+00:11:40.360 --> 00:11:42.540
+atau menunggu pekerjaan terjadwal untuk menemukan pesanan.
+
+00:11:42.700 --> 00:11:45.120
+Tetapi, tidak ada yang mengubah pesanan pembelian itu sendiri.
+
+00:11:45.700 --> 00:11:46.900
+Itu hanya menunda siapa yang mengetahuinya.
+
+00:11:48.020 --> 00:11:51.000
+Jadi dengan peristiwa bisnis yang diaktifkan untuk konfirmasi pesanan pembelian,
+
+00:11:51.000 --> 00:11:53.780
+Dynamics 365 memperhatikan konfirmasi yang telah selesai,
+
+00:11:53.860 --> 00:11:56.400
+dan membuat pesan untuk titik akhir yang terhubung ke peristiwa tersebut.
+
+00:11:57.260 --> 00:11:57.740
+Inilah kuncinya.
+
+00:11:58.160 --> 00:12:00.600
+Dynamics 365 tidak menghentikan pembeli untuk menentang catatan.
+
+00:12:00.600 --> 00:12:01.880
+Pembeli mengonfirmasi pesanan.
+
+00:12:02.280 --> 00:12:04.860
+Di balik layar, Dynamics 365 membuat pesan peristiwa
+
+00:12:04.860 --> 00:12:06.860
+dan mengirimkannya ke tujuan yang Anda konfigurasikan.
+
+00:12:07.140 --> 00:12:08.460
+Ambil contoh perusahaan bernama NotWin4.
+
+00:12:08.860 --> 00:12:11.860
+Seorang pembeli di sana mengonfirmasi pesanan pembelian PO1982
+
+00:12:11.860 --> 00:12:13.500
+untuk pengiriman suhu cadang yang dibutuhkan minggu.
+
+00:12:13.720 --> 00:12:14.680
+Dan pada saat yang tepat itu,
+
+00:12:14.820 --> 00:12:17.140
+peristiwa pesanan pembelian yang dikonfirmasi mengirimkan pemberitahunya.
+
+00:12:17.520 --> 00:12:18.280
+Kemana pemberitahunya dikirim?
+
+00:12:18.280 --> 00:12:21.860
+Salah satu tujuannya mungkin power automate tempat alur menerima peristiwa,
+
+00:12:22.220 --> 00:12:25.060
+membaca detailnya, dan memposting peringatan tim di saluran gudang.
+
+00:12:26.120 --> 00:12:28.560
+Pesanan pembelian PO1982 telah dikonfirmasi.
+
+00:12:29.080 --> 00:12:30.180
+Pengiriman diharapkan minggu depan.
+
+00:12:31.920 --> 00:12:33.860
+Pesan itu memberi tim gudang perintah untuk bertindak
+
+00:12:33.860 --> 00:12:36.320
+tanpa mencari perubahan atau menunggu seseorang mengikuti email.
+
+00:12:37.560 --> 00:12:39.560
+Alur yang sama dapat mulai tugas persetujuan sebagai gantung.
+
+00:12:40.140 --> 00:12:42.540
+Jika pesanan pembelian melewati ambang batas pengeluaran internal,
+
+00:12:42.820 --> 00:12:45.620
+tim keuangan mungkin perlu meninjau konfirmasi sebelum langkah berikutnya.
+
+00:12:45.780 --> 00:12:48.480
+Power automate mengirimkan permintaan persetujuan kepada orang
+
+00:12:48.480 --> 00:12:49.660
+yang tepat menggunakan data peristiwa.
+
+00:12:49.920 --> 00:12:50.860
+Perhatikan apa yang terjadi di sini.
+
+00:12:51.120 --> 00:12:52.940
+Dynamics 365 melaporkan pesanan yang dikirimasi.
+
+00:12:53.400 --> 00:12:55.320
+Power automate memilih tindakan manusia untuk diikuti.
+
+00:12:55.640 --> 00:12:57.700
+Itu adalah pekerjaan yang terpisah dan memisahkannya
+
+00:12:57.700 --> 00:12:59.320
+membuat prosesnya lebih mudah dipahami.
+
+00:13:00.060 --> 00:13:01.260
+Sekarang mari tambahkan tujuan lain.
+
+00:13:01.840 --> 00:13:03.280
+Northwind menggunakan portal pemasok
+
+00:13:03.280 --> 00:13:05.960
+atau mungkin sistem gudang yang berjalan di luar Dynamics 365.
+
+00:13:06.220 --> 00:13:08.760
+Sistem itu juga belum mendengar tentang PO 1.482
+
+00:13:08.760 --> 00:13:11.200
+tetapi tidak memerlukan pesan Teams.
+
+00:13:12.060 --> 00:13:13.540
+Sistem itu memerlukan pesan sistem yang
+
+00:13:13.540 --> 00:13:15.540
+andal yang dapat diproses pada waktunya sendiri.
+
+00:13:15.780 --> 00:13:16.900
+Dan titik akhir perpesanan Azure
+
+00:13:16.900 --> 00:13:19.080
+dapat menerima peristiwa konfirmasi pesanan pembelian yang sama.
+
+00:13:19.900 --> 00:13:21.980
+Jadi sistem eksternal membaca pemberitahuan yang masuk,
+
+00:13:21.980 --> 00:13:23.140
+menemukan PO 1.482,
+
+00:13:23.220 --> 00:13:24.420
+dan menjalankan langkah berikutnya sendiri.
+
+00:13:24.420 --> 00:13:26.920
+Mungkin portal pemasok menunjukkan pesanan baru
+
+00:13:26.920 --> 00:13:28.800
+atau sistem gudang membuat tugas penerimaan
+
+00:13:28.800 --> 00:13:31.700
+tindakannya bergantung pada aturan di dalam sistem itu.
+
+00:13:32.400 --> 00:13:33.020
+Namun begini masalah.
+
+00:13:33.400 --> 00:13:35.360
+Dynamics 365 tidak mendikta aturan tersebut.
+
+00:13:35.900 --> 00:13:37.100
+Sistem itu hanya mengumumkan satu fakta.
+
+00:13:37.500 --> 00:13:38.780
+Pesan pembelian ini telah dikonfirmasi.
+
+00:13:39.240 --> 00:13:41.220
+Pesan tersebut memuat cukup detail bagi sistem penerima
+
+00:13:41.220 --> 00:13:42.900
+untuk mengidentifikasi catatan yang tepat
+
+00:13:42.900 --> 00:13:44.020
+dan merespons dengan aman,
+
+00:13:44.260 --> 00:13:45.560
+seperti referensi pesanan pembelian,
+
+00:13:45.720 --> 00:13:46.160
+badan hukum,
+
+00:13:46.420 --> 00:13:46.920
+jenis peristiwa,
+
+00:13:47.040 --> 00:13:47.220
+waktu,
+
+00:13:47.220 --> 00:13:48.340
+dan nomor kontrol.
+
+00:13:49.020 --> 00:13:50.640
+Pesan tersebut tidak memuat seluruh proses pembelian.
+
+00:13:50.640 --> 00:13:52.140
+Batasan tersebut penting
+
+00:13:52.140 --> 00:13:54.100
+karena peristiwa bisnis bukanlah serinan lengkap
+
+00:13:54.100 --> 00:13:55.060
+dari pesanan pembelian
+
+00:13:55.060 --> 00:13:56.800
+dan bukan perintah yang memberitahu aplikasi lain
+
+00:13:56.800 --> 00:13:57.680
+apa yang harus dilakukan.
+
+00:13:58.200 --> 00:14:00.160
+Jika sistem gudang memerlukan informasi lebih lanjut,
+
+00:14:00.300 --> 00:14:01.720
+sistem dapat menggunakan referensi pesanan
+
+00:14:01.720 --> 00:14:03.260
+untuk mengambilnya melalui koneksi yang dirancang
+
+00:14:03.260 --> 00:14:03.880
+untuk tujuan tersebut.
+
+00:14:04.500 --> 00:14:05.680
+Pesan singkat memulai penyerahan
+
+00:14:05.680 --> 00:14:07.740
+dan sistem penerima memiliki responsnya sendiri.
+
+00:14:08.480 --> 00:14:09.740
+Sistem mungkin memberitahu seseorang
+
+00:14:09.740 --> 00:14:11.820
+membuat tugas mengambil lebih banyak informasi pesanan
+
+00:14:11.820 --> 00:14:13.200
+atau memutuskan bahwa peristiwa tersebut
+
+00:14:13.200 --> 00:14:14.420
+tidak memerlukan tindakan lebih lanjut
+
+00:14:14.420 --> 00:14:15.060
+berdasarkan aturan.
+
+00:14:15.280 --> 00:14:16.760
+Hal ini juga melindungi Anda
+
+00:14:16.760 --> 00:14:17.820
+dari membangun satu proses besar
+
+00:14:17.820 --> 00:14:19.040
+yang tidak dapat dijelaskan oleh siapapun.
+
+00:14:19.520 --> 00:14:20.180
+Inilah gambar yang besar.
+
+00:14:20.700 --> 00:14:21.660
+Dynamics digangkan bisnis,
+
+00:14:21.780 --> 00:14:22.960
+peristiwa bisnis membagikan fakta
+
+00:14:22.960 --> 00:14:23.700
+yang telah diselesaikan
+
+00:14:23.700 --> 00:14:25.340
+dan power automate Azure selesaikan
+
+00:14:25.340 --> 00:14:26.900
+dan power automate Azure services
+
+00:14:26.900 --> 00:14:28.840
+serta aplikasi custom menangani pekerjaan mereka sendiri
+
+00:14:28.840 --> 00:14:29.420
+setelah menerimanya.
+
+00:14:29.780 --> 00:14:30.900
+Bagi orang yang melakukan pekerjaan tersebut,
+
+00:14:31.000 --> 00:14:31.440
+hal itu tersebut.
+
+00:14:31.920 --> 00:14:33.000
+Pembeli tidak mengejar gudang,
+
+00:14:33.140 --> 00:14:34.000
+gudang tidak berulang kali
+
+00:14:34.000 --> 00:14:35.460
+memiksa pesanan yang dikonfirmasi
+
+00:14:35.460 --> 00:14:37.400
+dan portal pemasok tidak menunggu seseorang
+
+00:14:37.400 --> 00:14:38.360
+untuk menyaring detailnya.
+
+00:14:39.280 --> 00:14:40.700
+Tiap tim mempelajari tentang perubahan berdekati
+
+00:14:40.700 --> 00:14:41.260
+saat itu terjadi
+
+00:14:41.260 --> 00:14:42.160
+sehingga penyerahan berikutnya
+
+00:14:42.160 --> 00:14:43.020
+dapat dimulai lebih cepat.
+
+00:14:43.420 --> 00:14:44.200
+Kedengarannya sederhana,
+
+00:14:44.360 --> 00:14:45.940
+tetapi beberapa batasan dan pemeriksaan keamanan
+
+00:14:45.940 --> 00:14:47.100
+membentuk cara kerjanya dalam praktik.
+
+00:14:48.040 --> 00:14:50.320
+Aktivasi, keandalan, dan keamanan
+
+00:14:50.320 --> 00:14:52.280
+mulailah dikatalog peristiwa bisnis,
+
+00:14:52.440 --> 00:14:53.500
+tetapi jangan perlakukan itu
+
+00:14:53.500 --> 00:14:54.980
+seperti daftar hal-hal yang harus diaktifkan.
+
+00:14:55.400 --> 00:14:56.140
+Pilih peristiwa yang terkait
+
+00:14:56.140 --> 00:14:57.200
+dengan kebutuhan bisnis nyata.
+
+00:14:57.840 --> 00:14:58.920
+Seseorang harus dapat menjelaskan
+
+00:14:58.920 --> 00:15:00.500
+kebutuhan tersebut dalam satu kalimatnya.
+
+00:15:01.660 --> 00:15:03.300
+Ketika pesanan produksi berubah,
+
+00:15:03.420 --> 00:15:04.740
+lantai produksi perlu mengetahuinya.
+
+00:15:05.500 --> 00:15:06.560
+Atau ketika laporan siap,
+
+00:15:06.660 --> 00:15:07.580
+manajer menulukan pesan.
+
+00:15:08.160 --> 00:15:09.220
+Jika tidak ada yang dapat menyebutkan
+
+00:15:09.220 --> 00:15:10.540
+nama orang atau sistem yang akan bertindak
+
+00:15:10.540 --> 00:15:11.220
+atas peristiwa tersebut,
+
+00:15:11.320 --> 00:15:11.860
+biarkan tidak aktif.
+
+00:15:12.420 --> 00:15:13.980
+Itu menyelamatkan Anda dari membuat kebisingan
+
+00:15:13.980 --> 00:15:14.720
+yang kemudian diabaikan.
+
+00:15:15.520 --> 00:15:17.360
+Anda juga perlu memikirkan badan hukum,
+
+00:15:17.560 --> 00:15:18.260
+perusahaan terpisah
+
+00:15:18.260 --> 00:15:20.320
+di dalam lingkungan Dynamics 365 Anda.
+
+00:15:20.960 --> 00:15:21.900
+Perusahaan terpisah seringkali
+
+00:15:21.900 --> 00:15:22.920
+mengikuti aturan yang berbeda.
+
+00:15:23.820 --> 00:15:25.040
+Mungkin satu perusahaan
+
+00:15:25.040 --> 00:15:26.180
+mengirimkan pesanan pembelian
+
+00:15:26.180 --> 00:15:27.880
+yang dikonfirmasi ke gudang luar
+
+00:15:27.880 --> 00:15:29.100
+sementara yang lain menangani penerimaan
+
+00:15:29.100 --> 00:15:30.380
+di dalam Dynamics 365-an,
+
+00:15:30.580 --> 00:15:32.100
+di dalam Dynamics 365 eksternal.
+
+00:15:33.180 --> 00:15:34.180
+Namun, jika setiap perusahaan
+
+00:15:34.180 --> 00:15:35.100
+mengikuti proses yang sama,
+
+00:15:35.340 --> 00:15:36.340
+Anda dapat mengaktifkannya
+
+00:15:36.340 --> 00:15:37.160
+di semua badan hukum.
+
+00:15:37.980 --> 00:15:39.200
+Selanjutnya, siapkan tujuan,
+
+00:15:39.400 --> 00:15:40.760
+lalu uji pesan sebelum Anda membangun
+
+00:15:40.760 --> 00:15:42.340
+proses penerimaan yang besar di sekitarnya.
+
+00:15:42.740 --> 00:15:43.500
+Kedengarannya mendasar,
+
+00:15:43.600 --> 00:15:44.640
+tapi ini menghindari kekacauan umum.
+
+00:15:45.160 --> 00:15:46.400
+Aktifkan peristiwa yang sesuai,
+
+00:15:46.740 --> 00:15:47.520
+sambungkan titik akhir,
+
+00:15:47.740 --> 00:15:49.040
+picu tindakan pengujian yang sebenarnya,
+
+00:15:49.300 --> 00:15:50.520
+dan periksa apakah layanan penerima
+
+00:15:50.520 --> 00:15:51.760
+mendapatkan pesan yang Anda harapkan.
+
+00:15:52.160 --> 00:15:52.720
+Baru setelah itu,
+
+00:15:52.820 --> 00:15:53.860
+Anda harus membangun langkah-langkah
+
+00:15:53.860 --> 00:15:55.540
+power automate, logika aplikasi custom,
+
+00:15:55.680 --> 00:15:56.800
+atau proses Azure yang lebih luas
+
+00:15:56.800 --> 00:15:57.460
+yang beresponsenya.
+
+00:15:57.840 --> 00:15:58.640
+Anda menginginkan bukti
+
+00:15:58.640 --> 00:15:59.300
+bahwa pesan tersebut
+
+00:15:59.300 --> 00:16:00.520
+sampai sebelum Anda bergantung pada ini.
+
+00:16:00.980 --> 00:16:01.940
+Sekarang mari kita bahas tentang ganda.
+
+00:16:02.780 --> 00:16:04.420
+Pesan dapat gagal karena alasan biasa.
+
+00:16:05.380 --> 00:16:06.160
+Layanan menjadi offline,
+
+00:16:06.280 --> 00:16:06.820
+izin tidak ada,
+
+00:16:06.940 --> 00:16:08.240
+atau aplikasi penerima menolak pesan
+
+00:16:08.240 --> 00:16:09.540
+karena tidak memahami suatu bidang.
+
+00:16:10.020 --> 00:16:11.620
+Dynamics 365 tidak menyerah
+
+00:16:11.620 --> 00:16:12.860
+setelah satu kali gagal.
+
+00:16:13.340 --> 00:16:13.860
+Secara default,
+
+00:16:14.200 --> 00:16:15.660
+Dynamics 365 mencoba mengirim
+
+00:16:15.660 --> 00:16:16.540
+peristiwa bisnis tiga kali
+
+00:16:16.540 --> 00:16:17.640
+menunggu satu detik di antara pecul.
+
+00:16:17.860 --> 00:16:19.000
+Hal ini memberikan kesempatan
+
+00:16:19.000 --> 00:16:19.700
+bagi masalah jaringan
+
+00:16:19.700 --> 00:16:21.080
+untuk diselesaikan tanpa ada yang turun tangan.
+
+00:16:21.940 --> 00:16:22.600
+Namun, percobaan ulang
+
+00:16:22.600 --> 00:16:23.580
+tidak menyelesaikan setiap masalah.
+
+00:16:24.340 --> 00:16:25.400
+Untuk titik akhir HTTPS,
+
+00:16:25.520 --> 00:16:26.920
+Dynamics 365 menunggu hingga
+
+00:16:26.920 --> 00:16:27.920
+sepuluh detik secara default
+
+00:16:27.920 --> 00:16:29.360
+agar layanan penerima menjawab.
+
+00:16:29.920 --> 00:16:30.920
+Jika aplikasi custom Anda
+
+00:16:30.920 --> 00:16:32.300
+memerlukan waktu lebih lama dari itu,
+
+00:16:32.380 --> 00:16:33.640
+aplikasi tersebut dapat kehabisan waktu
+
+00:16:33.640 --> 00:16:35.140
+meskipun akhirnya menyelesaikan pekerjaannya.
+
+00:16:35.320 --> 00:16:37.400
+Aplikasi penerima perlu menerima pesan dengan cepat,
+
+00:16:37.480 --> 00:16:38.920
+lalu menangani pekerjaan yang lebih lama
+
+00:16:38.920 --> 00:16:39.500
+setelah merespon.
+
+00:16:39.720 --> 00:16:40.980
+Jika semua upaya pengiriman gagal,
+
+00:16:41.160 --> 00:16:42.500
+perlakukan kesalahan tersebut sebagai berguna.
+
+00:16:43.180 --> 00:16:45.220
+Periksa ketersediaan titik akhir,
+
+00:16:45.560 --> 00:16:46.700
+izin dan apakah penerima
+
+00:16:46.700 --> 00:16:47.720
+menerima format pesan
+
+00:16:47.720 --> 00:16:49.180
+dan menangani muatan dengan benar.
+
+00:16:49.900 --> 00:16:52.000
+Dynamics 365 menyimpan kesalahan dalam lognya
+
+00:16:52.000 --> 00:16:53.480
+dan Anda dapat mengirim ulang kesalahan
+
+00:16:53.480 --> 00:16:54.360
+setelah memperbaiki mesat.
+
+00:16:54.980 --> 00:16:56.040
+Anda juga dapat mengunduh muatan
+
+00:16:56.040 --> 00:16:57.320
+untuk meriksa apa yang seharusnya
+
+00:16:57.320 --> 00:16:57.980
+diterima penerima.
+
+00:16:58.340 --> 00:16:59.300
+Itu membuat pemecahan masalah
+
+00:16:59.300 --> 00:17:00.120
+tidak seperti melembang-lembang.
+
+00:17:00.680 --> 00:17:01.760
+Keamanan memerlukan pendekatan
+
+00:17:01.760 --> 00:17:02.500
+yang disengajanya sama.
+
+00:17:03.500 --> 00:17:04.540
+Keamanan berbasis peran
+
+00:17:04.540 --> 00:17:05.560
+untuk acara bisnis ada,
+
+00:17:05.940 --> 00:17:07.480
+tetapi dinonaktifkan secara default.
+
+00:17:08.120 --> 00:17:09.040
+Setelah Anda mengaktifkan
+
+00:17:09.040 --> 00:17:09.980
+dan mengonfigurasinya,
+
+00:17:10.140 --> 00:17:11.840
+Anda mengontrol siapa yang dapat melihat katalog,
+
+00:17:11.940 --> 00:17:12.680
+mengaktifkan acara,
+
+00:17:12.800 --> 00:17:13.520
+mengelola titik akhir,
+
+00:17:13.840 --> 00:17:14.940
+dan berlangganan melalui layanan
+
+00:17:14.940 --> 00:17:15.720
+seperti Power Automate.
+
+00:17:16.420 --> 00:17:17.980
+Tidak semua orang yang menggunakan Dynamics 365
+
+00:17:17.980 --> 00:17:19.640
+harus mengontrol kemenapesan bisnis dikirim.
+
+00:17:23.480 --> 00:17:25.100
+Jelas karena perangkas kunci Anda
+
+00:17:25.100 --> 00:17:27.400
+menyimpan rahasia yang digunakan oleh koneksi tersebut
+
+00:17:27.400 --> 00:17:28.760
+sehingga informasi titik akhir
+
+00:17:28.760 --> 00:17:29.940
+tidak terekspos di bidang pengaturan
+
+00:17:29.940 --> 00:17:30.900
+di tempat yang tidak seharusnya.
+
+00:17:31.700 --> 00:17:32.800
+Sebelum Anda membangun apapun,
+
+00:17:32.900 --> 00:17:34.380
+ada beberapa kesalahan umum yang perlu dihindari.
+
+00:17:35.340 --> 00:17:36.560
+Memilih kasus penggunaan pertama yang tepat.
+
+00:17:37.100 --> 00:17:37.500
+Begini masalah.
+
+00:17:37.920 --> 00:17:39.120
+Anda ingin memulai dengan serah terima
+
+00:17:39.120 --> 00:17:40.280
+yang diulang seseorang setiap hari.
+
+00:17:40.620 --> 00:17:41.040
+Bayangkan ini.
+
+00:17:41.460 --> 00:17:42.560
+Seseorang mengonfirmasi pekerjaan
+
+00:17:42.560 --> 00:17:43.480
+lalu mengirim email ke timur.
+
+00:17:43.480 --> 00:17:44.640
+Seorang manajer terus meriksa
+
+00:17:44.640 --> 00:17:45.500
+apakah laporan sudah siap.
+
+00:17:45.860 --> 00:17:48.200
+Pembaruan produksi berada di Dynamics 365
+
+00:17:48.200 --> 00:17:49.460
+sementara orang-orang di lapangan
+
+00:17:53.480 --> 00:17:55.620
+Disitulah peristiwa bisnis menjadi masuk akal,
+
+00:17:55.740 --> 00:17:56.860
+peringatan persetujuan berfungsi,
+
+00:17:56.960 --> 00:17:58.020
+begitu pula pemberuan produksi
+
+00:17:58.020 --> 00:17:59.000
+dan pemberitahuan siap laporan.
+
+00:17:59.320 --> 00:18:00.020
+Bahkan pemberiksaan kredit
+
+00:18:00.020 --> 00:18:00.900
+yang memerlukan seseorang
+
+00:18:00.900 --> 00:18:01.960
+untuk bertindak sesuai dengan pola.
+
+00:18:02.320 --> 00:18:03.100
+Namun berhati-hati lah.
+
+00:18:03.500 --> 00:18:04.700
+Jangan mengaktifkan suatu peristiwa
+
+00:18:04.700 --> 00:18:05.880
+hanya karena katalog mencantumkan.
+
+00:18:06.160 --> 00:18:07.380
+Mulailah dengan apa yang sebenarnya butuh kan.
+
+00:18:07.920 --> 00:18:08.800
+Hanya akan berdiri Anda sendiri
+
+00:18:08.800 --> 00:18:09.500
+tiga pertanyaan selanjutnya.
+
+00:18:09.840 --> 00:18:10.400
+Apa yang terjadi?
+
+00:18:10.780 --> 00:18:11.340
+Siapa yang perlu lo?
+
+00:18:11.660 --> 00:18:12.380
+Tindakan of trial consent.
+
+00:18:12.920 --> 00:18:13.940
+Jika jawaban tersebut jelas,
+
+00:18:13.940 --> 00:18:14.900
+mulailah dengan power automate.
+
+00:18:15.480 --> 00:18:16.500
+Buat bukti konsep kecil
+
+00:18:16.500 --> 00:18:17.380
+seperti peringatan teams
+
+00:18:17.380 --> 00:18:18.560
+atau permintaan persetujuan.
+
+00:18:18.760 --> 00:18:20.100
+Lalu biarkan orang yang mengerjakannya
+
+00:18:20.100 --> 00:18:21.580
+menguji apakah itu benar-benar membantu.
+
+00:18:21.900 --> 00:18:23.040
+Pertahankan versi pertama yang sempit.
+
+00:18:23.560 --> 00:18:24.420
+Setelah sistem bisnis lain
+
+00:18:24.420 --> 00:18:26.160
+perlu mengambil pesan dan bertindak sendiri,
+
+00:18:26.280 --> 00:18:28.000
+perpesanan Azure menjadi lebih cocok.
+
+00:18:28.660 --> 00:18:29.460
+Langkah itu masuk akal
+
+00:18:29.460 --> 00:18:30.300
+ketika sistem gudang.
+
+00:18:30.800 --> 00:18:32.260
+Portal pemasok atau aplikasi internal
+
+00:18:32.260 --> 00:18:33.580
+memerlukan penyerahan yang andal
+
+00:18:33.580 --> 00:18:34.760
+tanpa ada orang yang menjadi perantara.
+
+00:18:35.980 --> 00:18:37.540
+Peristiwa bisnis tidak menggantikan proses Anda.
+
+00:18:37.600 --> 00:18:38.800
+Peristiwa tersebut membiarkan.
+
+00:18:39.580 --> 00:18:41.580
+Kesimpulan, satu pesan, satu respon sepatu waktu.
+
+00:18:42.060 --> 00:18:44.120
+Peristiwa bisnis mengambil tindakan Dynamics 365
+
+00:18:44.120 --> 00:18:45.680
+yang telah selesai dan mengubahnya
+
+00:18:46.500 --> 00:18:47.680
+ditindaklanjuti oleh orang-orang
+
+00:18:47.680 --> 00:18:48.540
+dan sistem yang terhubung
+
+00:18:48.540 --> 00:18:49.220
+saat pekerjaan beruk.
+
+00:18:49.560 --> 00:18:50.700
+Itu adalah pengetahuan penting untuk hari ini.
+
+00:18:51.200 --> 00:18:53.000
+Perlangganan di platform podcast favorit Anda
+
+00:18:53.000 --> 00:18:55.380
+untuk mendapatkan informasi lebih lanjut dari saya,
+
+00:18:55.680 --> 00:18:57.560
+Mirko Peters, di M365.fm.
+
+00:18:57.680 --> 00:18:58.960
+Bagikan episode ini dengan siapapun
+
+00:18:58.960 --> 00:19:00.200
+yang menghubungkan Dynamics 365
+
+00:19:00.200 --> 00:19:01.300
+ke Power Automate Azure
+
+00:19:01.300 --> 00:19:02.420
+atau sistem bisnis eksternal.
+
+00:19:02.420 --> 00:19:02.760
+Terima kasih.

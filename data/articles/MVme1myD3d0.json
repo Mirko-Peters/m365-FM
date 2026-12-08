@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>Few Azure services intimidate beginners as much as Azure VPN Gateway, and few are as approachable once you see what is actually going on. The name sounds heavier than the concept. At its core, it is an encrypted tunnel between your Azure network and another network, usually your office.</p>\n<p>This article explains what a VPN Gateway does, how Site-to-Site and Point-to-Site connections differ, why the SKU you choose matters more than you might expect, and what to check when a tunnel refuses to come up.</p>\n\n<h2>What Is an Azure VPN Gateway?</h2>\n<p>Azure VPN Gateway creates an encrypted tunnel that carries traffic between your Azure network and another network. The traffic travels over the public internet, but because it is encrypted, anyone in the middle sees only scrambled data. Without that encryption, sending private data across the open internet would mean trusting every network between you and Azure. With it, you get a private path across a public road.</p>\n<p>Why use the public internet at all? Because it is cheap and available everywhere. That makes VPN Gateway the easy starting point for most teams, even though it is not the fastest or most consistent path you can buy.</p>\n<h3>The gateway is not a physical box</h3>\n<p>The word \"gateway\" makes many people picture a device they must order, plug in and mount in a rack. That is not the case here. An Azure VPN Gateway consists of two or more virtual machines that Azure deploys and operates for you, hidden behind a service you never have to patch or restart yourself.</p>\n<p>These machines live in a subnet you create inside your virtual network, and that subnet must be named exactly <strong>GatewaySubnet</strong>. It is reserved for the gateway, so do not place virtual machines, databases or anything else in it. As a quick refresher, a virtual network is your private network in the cloud, and \"on-premises\" means your physical office or data center.</p>\n<p>One practical note: creating a gateway takes 45 minutes or longer. That is normal and does not mean something is broken. Azure is building managed infrastructure for you.</p>\n<p>The same gateway can also connect two Azure virtual networks to each other over the Microsoft backbone network. So the tool is not only about reaching your office; it links everything you own, wherever it lives.</p>\n\n<h2>Site-to-Site vs. Point-to-Site: Who Is Walking Through the Door?</h2>\n<p>If the gateway is a door, the next question is who goes through it. That question is what separates the connection types, and choosing wrong at the start is the mistake that costs beginners a rebuild.</p>\n<h3>Site-to-Site: connecting two networks</h3>\n<p>With Site-to-Site, you build a single encrypted tunnel between the Azure gateway and a VPN device in your office. Once it is up, the two networks behave as one. A server in your building can reach a virtual machine in Azure as if they were on the same floor. You are not connecting a laptop; you are joining two complete networks, so every device on the office side can talk to whatever you have allowed on the Azure side. This is what you need when an entire office or data center should use Azure.</p>\n<h3>Point-to-Site: connecting one person</h3>\n<p>Point-to-Site connects an individual. Someone opens a laptop in a hotel room, signs in and lands in your Azure network as if they had never left the office. It is built for remote workers and for smaller cases where only a handful of people need access. It is also usually quicker to set up, since you do not have to wait for an on-site network team.</p>\n<p>Identity matters here. You can authenticate with certificates, with Microsoft Entra ID or with a RADIUS server. That choice decides whether signing in feels like a normal work login or something more technical, so think about it early.</p>\n<p>Behind the scenes, Point-to-Site runs over one of three protocols:</p>\n<ul>\n<li><strong>OpenVPN:</strong> the flexible, cross-platform choice</li>\n<li><strong>IKEv2:</strong> a solid, standards-based option</li>\n<li><strong>SSTP:</strong> the older, Windows-only way</li>\n</ul>\n<p>You do not need to memorize them, but your choice determines which devices can connect and how users sign in. Point-to-Site also requires a route-based gateway, a term that matters again below.</p>\n<h3>VNet-to-VNet: Azure talking to Azure</h3>\n<p>A third pattern connects two virtual networks with the same kind of encrypted tunnel, so you can link a network in one region to a network in another without configuring every path by hand.</p>\n<p>The decision boils down to this: connecting a site means Site-to-Site, connecting a person means Point-to-Site, and connecting Azure to Azure means VNet-to-VNet.</p>\n\n<h2>Choosing a Gateway SKU: Size, Speed and Tunnels</h2>\n<p>When you create a gateway, Azure asks you to pick a SKU, which is simply the size and speed tier you rent.</p>\n<ul>\n<li><strong>Basic:</strong> the smallest tier, at roughly 100 megabits per second with up to 10 Site-to-Site tunnels. It has no BGP support and is not redundant. It suits a test environment or proof of concept, but not anything you depend on.</li>\n<li><strong>VPN-GW1-AZ:</strong> about 650 megabits per second and up to 30 tunnels.</li>\n<li><strong>VPN-GW2-AZ:</strong> roughly double the speed, around 1.2 gigabits per second.</li>\n<li><strong>VPN-GW5-AZ:</strong> 10 gigabits per second with up to 100 tunnels.</li>\n</ul>\n<p>Each step costs more and buys you speed and headroom. In short: Basic is for learning, VPN-GW1-AZ for small setups, and the higher VPN-GW tiers for organizations with heavy data volumes. You can start small and move up later, because Azure lets you resize a gateway SKU without rebuilding from scratch.</p>\n<h3>What a tunnel is, and the bandwidth catch</h3>\n<p>A tunnel is a single, separate encrypted connection that the gateway holds at the same time. A limit of 30 tunnels means 30 different sites or networks can be connected simultaneously. With one office, you use one and keep the rest as room to grow.</p>\n<p>Here is the part beginners are rarely told: all tunnels share the gateway's total bandwidth. The advertised figure is not a promise for each individual connection. Send 10 tunnels through one gateway and they split the capacity, so a single connection often runs well below the headline speed. Sizing is therefore really a question about sites and traffic. Count your locations, estimate your data volume, and choose a SKU with some breathing room. An upgrade later is possible, but it requires the gateway to be taken offline temporarily.</p>\n<h3>Why \"AZ\" matters</h3>\n<p>Some SKUs carry an AZ suffix, as in VPN-GW1-AZ, which stands for Availability Zone. A zone-redundant gateway keeps working even if an entire datacenter zone in that region fails. For serious projects, pick a current AZ SKU. The older non-AZ SKUs are being phased out, so new gateways should be built on the AZ variants.</p>\n\n<h2>Route-Based vs. Policy-Based Gateways</h2>\n<p>The next decision is how the gateway handles routing. There are two variants: route-based is the modern standard, policy-based is the older design.</p>\n<p>A route-based gateway keeps a routing table and decides where to send traffic based on the destination. In practice, that gives you multiple tunnels, BGP and Point-to-Site support. Route-based delivers nearly everything you expect from a gateway.</p>\n<p>A policy-based gateway matches traffic against a fixed rule set, and that single rule defines the whole connection. It runs only on the Basic SKU, supports only IKEv1 and allows just one Site-to-Site tunnel. There is no room for a second connection and none for Point-to-Site.</p>\n<p>The names explain the behavior. Route-based is like the postal service reading a postcode and sending the letter accordingly. Policy-based is like a doorman checking a single door. One scales; the other does not.</p>\n<p>That is why the standard advice is simply to use route-based. Since late 2023, you can no longer create a policy-based gateway through the Azure portal, and converting one to route-based later is not possible. If you started policy-based and need route-based features, you must delete the gateway and create a new one. The reassuring part: most beginners never need policy-based gateways. They exist for legacy devices that only speak the older protocol, and if you are starting fresh today, Azure creates route-based gateways for you.</p>\n\n<h2>BGP and Active-Active: Keeping the Connection Alive</h2>\n<p>Two more terms, BGP and active-active, are both about keeping things running when something goes wrong.</p>\n<h3>BGP: routing that updates itself</h3>\n<p>BGP is a method by which both ends of the tunnel exchange routing information automatically. Instead of typing in every network range on both sides, the gateway and your office device tell each other what they can reach and refresh that picture as things change. Add a new subnet in Azure and the office side learns about it without anyone touching the configuration. Think of a phone book that updates itself versus one you rewrite by hand for every changed number. BGP is supported on every SKU except Basic, which is another reason to keep Basic in the lab.</p>\n<h3>Active-standby vs. active-active</h3>\n<p>A VPN gateway consists of two instances. By default they run in active-standby mode: one handles traffic while the other waits. If the active instance fails or goes down for maintenance, the standby takes over, and there is a brief interruption. For Point-to-Site users, that means the connection drops and they must reconnect.</p>\n<p>In active-active mode, both instances work at the same time, each with its own public IP address, and traffic can use both tunnels at once. If one instance fails, the other is already carrying traffic, so the interruption is much shorter. Setting it up requires two public IP addresses, both Standard SKU and static, and the gateway must be route-based and not use the Basic SKU. Active-active costs the same as active-standby, so you only need the extra public IP.</p>\n<p>For the most resilient design, combine both ends: run active-active in Azure, add two VPN devices on-premises, and you get four tunnels forming a full mesh. That setup keeps a business connected when hardware fails.</p>\n\n<h2>VPN Gateway or ExpressRoute?</h2>\n<p>Every beginner eventually asks whether VPN Gateway is the right tool or whether to go straight to ExpressRoute. The key difference fits in one sentence: VPN Gateway builds its tunnel over the public internet, while ExpressRoute provides a private, dedicated connection through a connectivity provider. Your traffic over ExpressRoute never touches the open internet.</p>\n<p>That private path brings real benefits: more reliability, faster and more consistent speeds, and stronger security. Bandwidth options range from 50 megabits per second up to 10 gigabits, with ExpressRoute Direct going higher still. If your business depends on predictable performance in Azure, that consistency is the main selling point.</p>\n<p>One detail surprises people: ExpressRoute does not replace your normal internet connection. It adds a second, private lane reserved for the Microsoft cloud, while all other traffic flows as before. The trade-offs are cost and time. ExpressRoute costs more and takes longer to set up because a provider is involved. For a beginner with a small environment, it is usually overkill.</p>\n<p>The sensible recommendation is to start with a VPN Gateway unless you have a compelling need for predictable, high-speed private connectivity. It is cheaper, quicker to set up and covers the large majority of situations. You also do not have to decide forever: ExpressRoute and VPN Gateway can coexist, so a Site-to-Site VPN can serve as a secure failover behind your ExpressRoute circuit.</p>\n\n<h2>Common Pitfalls and Troubleshooting</h2>\n<p>Even the right choice can fail occasionally. The encouraging news is that problems usually come down to a single setting, not a full rebuild.</p>\n<ul>\n<li><strong>GatewaySubnet mistakes:</strong> the subnet must be named exactly GatewaySubnet, and you must not attach custom routes or network security groups to it. Otherwise the gateway may fail to start, and the error message rarely says why.</li>\n<li><strong>BGP route propagation:</strong> make sure it is enabled on that subnet. It sounds like an optional extra, but with it disabled, the gateway does not work.</li>\n<li><strong>Tunnel killers:</strong> a mismatched pre-shared key, or differing IPsec and IKE policies on the two sides, prevents a tunnel from establishing. Both ends must agree on the same rules.</li>\n<li><strong>Overlapping address ranges:</strong> if your Azure network and office network use the same range, routing gets confused and traffic goes nowhere.</li>\n<li><strong>Point-to-Site issues:</strong> expired certificates and client profile problems are the usual suspects. Regenerating the client profile often fixes it.</li>\n</ul>\n<p>A good habit is to troubleshoot in order: confirm the subnet first, then routing, then keys and policies, and finally address ranges. That saves you from hunting for a certificate problem when the real culprit was a subnet name.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Choose by who connects: a whole site needs Site-to-Site, one person needs Point-to-Site, and Azure to Azure needs VNet-to-VNet.</li>\n<li>Name the gateway subnet exactly GatewaySubnet and keep it free of other resources.</li>\n<li>Plan for a gateway creation time of 45 minutes or longer.</li>\n<li>Remember that all tunnels share the gateway's total bandwidth, and size your SKU by sites and traffic with some headroom.</li>\n<li>Build new gateways on current AZ SKUs and use Basic only for learning or testing.</li>\n<li>Use a route-based gateway by default; it enables multiple tunnels, BGP and Point-to-Site.</li>\n<li>Consider active-active for resilience, which needs two Standard, static public IPs and no extra cost.</li>\n<li>Start with VPN Gateway and move to ExpressRoute only if you need predictable private connectivity.</li>\n<li>When troubleshooting, check subnet, route propagation, keys and policies, then address ranges.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Azure VPN Gateway is the encrypted tunnel between your Azure network and another location, running on managed virtual machines in a gateway subnet. Site-to-Site joins entire networks, Point-to-Site connects individual people, and the SKU you pick sets your speed and tunnel count. Route-based is the sensible default because it unlocks BGP, multiple tunnels and Point-to-Site, while active-active keeps you connected if an instance fails. If you eventually need a private, high-bandwidth link, ExpressRoute is the next step. A final question to take away: if you had to connect your world to Azure tomorrow, would you be connecting a site or a person?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Azure VPN Gateway: Choosing the Right Setup",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Decide who connects",
+     "text": "Site-to-Site links whole networks, Point-to-Site links one person, VNet-to-VNet links Azure networks."
+    },
+    {
+     "kopf": "Create GatewaySubnet",
+     "text": "Name it exactly GatewaySubnet, keep it free of other resources, and expect 45+ minutes to build."
+    },
+    {
+     "kopf": "Pick the SKU",
+     "text": "Size by sites and traffic with headroom; all tunnels share the gateway's total bandwidth."
+    },
+    {
+     "kopf": "Go route-based",
+     "text": "Route-based enables multiple tunnels, BGP and Point-to-Site; policy-based allows only one tunnel."
+    },
+    {
+     "kopf": "Add resilience",
+     "text": "Active-active keeps traffic flowing if one instance fails and needs two Standard, static public IPs."
+    },
+    {
+     "kopf": "Troubleshoot in order",
+     "text": "Check subnet, route propagation, keys and policies, then address ranges."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between Site-to-Site and Point-to-Site in Azure VPN Gateway?",
+    "a": "Site-to-Site builds one encrypted tunnel between the Azure gateway and a VPN device in your office, joining two whole networks. Point-to-Site connects an individual user, such as a remote worker's laptop, to your Azure network. Azure-to-Azure links use VNet-to-VNet."
+   },
+   {
+    "q": "How long does it take to create an Azure VPN Gateway?",
+    "a": "Creating a VPN Gateway takes 45 minutes or longer. This is normal and doesn't mean something is broken, because Azure is deploying managed infrastructure for you: two or more virtual machines inside a subnet that must be named exactly GatewaySubnet."
+   },
+   {
+    "q": "Should I use a route-based or policy-based VPN gateway in Azure?",
+    "a": "Use route-based. It supports multiple tunnels, BGP and Point-to-Site. Policy-based gateways run only on the Basic SKU, support IKEv1 and allow one Site-to-Site tunnel. Since late 2023 they can't be created in the portal, and conversion to route-based isn't possible."
+   },
+   {
+    "q": "Should I choose Azure VPN Gateway or ExpressRoute?",
+    "a": "Start with VPN Gateway unless you need predictable, high-speed private connectivity. It runs over the public internet, is cheaper and quicker to set up. ExpressRoute uses a dedicated provider connection that avoids the internet but costs more. The two can also coexist."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Route-Based vs. Policy-Based Gateway",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Route-Based",
+     "punkte": [
+      "Modern standard that decides by destination using a routing table",
+      "Supports multiple tunnels, BGP and Point-to-Site",
+      "Runs on all SKUs, so it scales with your needs",
+      "Created by default for new gateways"
+     ]
+    },
+    "rechts": {
+     "titel": "Policy-Based",
+     "punkte": [
+      "Older design matching traffic against one fixed rule set",
+      "Runs only on the Basic SKU with IKEv1",
+      "Allows just one Site-to-Site tunnel",
+      "No Point-to-Site; cannot be converted to route-based"
+     ]
+    }
+   },
+   {
+    "titel": "Gateway SKUs at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "100 Mbps",
+      "text": "Basic: up to 10 tunnels, no BGP, not redundant; for testing only."
+     },
+     {
+      "wert": "650 Mbps",
+      "text": "VPN-GW1-AZ: up to 30 tunnels, suited to small setups."
+     },
+     {
+      "wert": "1.2 Gbps",
+      "text": "VPN-GW2-AZ: roughly double the speed of the entry AZ tier."
+     },
+     {
+      "wert": "10 Gbps",
+      "text": "VPN-GW5-AZ: up to 100 tunnels for heavy data volumes."
+     },
+     {
+      "wert": "Shared",
+      "text": "All tunnels split the gateway's total bandwidth between them."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which connection type should you choose to connect one remote worker's laptop to Azure?",
+    "opts": [
+     "Site-to-Site",
+     "VNet-to-VNet",
+     "Point-to-Site",
+     "ExpressRoute Direct"
+    ],
+    "a": 2,
+    "why": "Point-to-Site connects an individual, such as a remote worker, while Site-to-Site joins entire networks and VNet-to-VNet links Azure networks."
+   },
+   {
+    "q": "What happens to bandwidth when multiple tunnels run through a single VPN gateway?",
+    "opts": [
+     "Each tunnel gets the full advertised speed",
+     "All tunnels share the gateway's total bandwidth",
+     "Only the first tunnel receives any bandwidth",
+     "Bandwidth doubles with every additional tunnel"
+    ],
+    "a": 1,
+    "why": "The advertised speed is the gateway's total capacity, so several tunnels split it and each often runs below the headline figure."
+   },
+   {
+    "q": "Why is a route-based gateway the standard recommendation over a policy-based one?",
+    "opts": [
+     "It runs only on the Basic SKU",
+     "It supports only a single Site-to-Site tunnel",
+     "It enables multiple tunnels, BGP and Point-to-Site support",
+     "It can later be converted to policy-based"
+    ],
+    "a": 2,
+    "why": "Route-based gateways support multiple tunnels, BGP and Point-to-Site, whereas policy-based gateways allow just one tunnel and cannot be converted."
+   },
+   {
+    "q": "What is required to set up a VPN gateway in active-active mode?",
+    "opts": [
+     "Two Standard, static public IP addresses",
+     "The Basic SKU with one public IP",
+     "A policy-based gateway with IKEv1",
+     "An additional ExpressRoute circuit"
+    ],
+    "a": 0,
+    "why": "Active-active needs two Standard, static public IPs and a route-based, non-Basic gateway; it costs the same as active-standby."
+   }
+  ],
+  "h": "21de4ea08b8f0cf9"
+ }
+}

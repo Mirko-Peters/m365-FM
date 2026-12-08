@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Branching sounds like a minor detail until two people change the same file. Then someone has to work out which version is correct, and that is a branching problem. A branch is simply a safe copy of your project, and a branching strategy is your team's rule for how those copies come back together.</p>\n<p>Three strategies dominate the conversation: GitFlow, GitHub Flow and trunk-based development. Each was designed for a different kind of team. This article explains how they work, where they fit, and which mistakes to avoid.</p>\n\n<h2>What Is a Git Branch?</h2>\n<p>A repository is the project folder together with its entire history, meaning every version of every file back to the first day. A branch is a copy of that project that you can change without touching the real one. Nothing is locked and nothing is deleted when you create a branch. You are essentially saying, \"I want to try something without breaking the version that already works.\" That is why branching feels safe once you have done it a few times.</p>\n<p>The main branch, which some teams call main and others call master, is the copy everyone treats as the working version of the project. Main and master mean the same thing. The switch from one name to the other was a naming choice, not a new feature you need to learn.</p>\n<h3>Why branches in Git are cheap</h3>\n<p>People coming from older tools often find this hard to believe: in Git, creating a branch is instant. Before Git, it was a slow, heavy operation done rarely and carefully. A commit is just a saved checkpoint, a recorded change with a note attached. A branch is a movable label pointing at a series of those checkpoints, which is why switching between branches is so fast. Because of this, modern teams create branches for almost everything.</p>\n<p>This one idea is the foundation. Every strategy, and every argument between developers, comes down to a single question: how are these copies created, and how do they find their way back together?</p>\n\n<h2>Why You Need a Branching Strategy</h2>\n<p>Once a team is larger than one person, rules start to matter. Git makes branching cheap and merging easy, a big difference from older tools where merging was dreaded and rare. Vincent Driessen, the author of GitFlow, made exactly this point: in Git, branching and merging became part of the daily workflow instead of special events planned weeks in advance.</p>\n<p>But cheap branching creates a new problem. If everyone makes copies freely and nobody agrees on how they merge back, work collides. Someone's half-finished change gets mixed with something that was supposed to be done, and now the team cannot release any of it. Picture one developer in the middle of a redesign while a teammate quietly fixes a bug in the same place. The two changes meet unexpectedly.</p>\n<p>A branching strategy is the solution, even if it sounds less glamorous than it is. It is not software you install or a setting you configure once and forget. It is a shared agreement about who works where, how long a branch may live, and how changes are reviewed before they reach the main version. Without that agreement you get two people, one file, two versions of the truth, and nobody sure which is right.</p>\n\n<h2>The Three Building Blocks: Main, Feature and Release Branches</h2>\n<p>Almost every strategy is built from the same three kinds of branches. Once you know them, the models stop sounding like a foreign language.</p>\n<ul>\n<li><strong>Main branch:</strong> the always-working version you release from. It is the only branch that never goes away.</li>\n<li><strong>Feature branch:</strong> where the actual work happens. You create one for a single task, such as adding a login page or fixing a broken button, and name it after the work so everyone can see its purpose at a glance. Feature branches are meant to be temporary and are deleted once the work has been merged.</li>\n<li><strong>Release branch:</strong> only needed if you ship numbered versions. It freezes a snapshot for final checks. You create it when the code is nearly finished, use it for last-minute fixes, and assign a version number before it goes to customers.</li>\n</ul>\n<p>The three big models differ in how much branching they use. GitFlow uses all three, plus a second permanent branch. GitHub Flow mostly uses just main and feature branches. Trunk-based development pushes almost everything straight into main and barely branches at all.</p>\n\n<h2>GitFlow: The Structured Model</h2>\n<p>Vincent Driessen published GitFlow in January 2010 in a post titled \"A Successful Git Branching Model.\" For years it was the default answer whenever someone asked how to use branches.</p>\n<p>GitFlow rests on two permanent branches. Master holds code that is production-ready at any time, and develop holds everything that is finished but not yet released. These two never disappear, and every other branch revolves around them.</p>\n<ul>\n<li>Feature branches split off from develop and are merged back into develop.</li>\n<li>Release branches split off from develop, get their final polish, and are then merged into both develop and master.</li>\n<li>Hotfix branches split off from master to fix something urgent in production, and are merged into both, so the fix is not lost in the next release.</li>\n</ul>\n<p>This structure pays off when you ship versions. Say you support version 2, work on version 3, and a customer on version 1 needs a patch. GitFlow gives you a clear, well-marked place for that work.</p>\n<h3>Driessen's own caveat</h3>\n<p>Here is the twist that surprises almost everyone. In March 2020, ten years after the post, Driessen added a note at the top of his own article. He wrote that GitFlow had been treated like a dogma rather than a choice. It was not designed for web applications that are delivered continuously, he said, and teams working that way should pick something simpler. His closing line is worth remembering: there are no silver bullets, so consider your own context and decide for yourself.</p>\n<p>For the teams it was built for, none of this is a problem. If you build explicitly versioned software or support several customer versions at once, the model fits as well as ever.</p>\n\n<h2>GitHub Flow: The Simple Model</h2>\n<p>GitHub Flow approaches the problem from the opposite direction. Scott Chacon described it in August 2011, and the key point was that GitHub itself did not use GitFlow. The reason was simple: GitHub deploys to production every day, often several times a day, and a release-based process did not match that reality. So the team reduced everything to one hard rule and a short list of steps.</p>\n<p>The rule: anything in the main branch can be deployed. Main is always safe to release and to branch from.</p>\n<ol>\n<li>Create a new branch from main with a clear name, such as \"add login page\" or \"fix broken button.\"</li>\n<li>Push your work to that branch frequently, so it is backed up and everyone can see what you are working on.</li>\n<li>When you want feedback or think the work is done, open a pull request.</li>\n<li>Someone reviews it and the tests run.</li>\n<li>Once approved, merge into main and deploy immediately, because main must stay deployable at all times.</li>\n</ol>\n<p>That is the whole workflow: no develop branch, no release branch, no hotfix branch, just main and short-lived feature branches. At the time, GitHub had 35 employees, with roughly 15 to 20 working on the same project at once. Chacon's post describes six people deploying about 24 times in a single day.</p>\n<p>The trade-off is that you must be able to deploy at any moment and cannot support old versions. For a web application or a small team that is usually fine, and the simplicity is worth a lot, especially at the start. If a branch does live longer than planned, merge the current main into it so it does not drift while you work.</p>\n\n<h2>Trunk-Based Development: The Fast Model</h2>\n<p>If GitHub Flow is simple, trunk-based development is simpler still. Everyone commits small changes to one shared branch, the trunk, which is just another name for main. Branches, if they exist at all, live for hours instead of weeks.</p>\n<p>That short lifespan is the core principle. The longer a branch lives, the further the rest of the project moves on without it, and the messier the merge becomes when it finally returns. Short branches mean small merges, and small merges can be fixed in a minute instead of an entire afternoon.</p>\n<p>Release branches are optional here. They are just snapshots you create when you need to mark a version. If you deploy several times a day, you do not need them, because the trunk itself is always releasable.</p>\n<h3>What the research says</h3>\n<p>The evidence matters because this is more than a matter of taste. DORA, the research program that studies how teams deliver software, analyzed its own data from 2016 and 2017. It found that teams perform better when they keep three or fewer active branches, merge into the trunk at least once a day, and avoid code freezes and separate integration phases. Google is the famous example of working this way, and the practice goes back a long way there, which is one reason the model keeps coming up whenever fast teams are discussed.</p>\n<p>The catch is that it demands more of you than the others do. You must break work into small pieces and trust your automated tests, because there is no long stabilization phase to catch mistakes at the end. That is why trunk-based development works best for teams that ship constantly and have invested in testing. It is also the model that feels most unfamiliar when you are starting out, since there is no long-lived branch to hide unfinished work in.</p>\n\n<h2>Pull Requests, Merge and Rebase</h2>\n<p>All three strategies rely on the same tool to bring work together, and it is one you will use daily. A pull request, usually shortened to PR, is a request to merge one branch into another. It provides a built-in space where people can review the change beforehand. It is less a button than a conversation: reviewers can comment on individual lines, ask questions and request changes. You keep pushing commits to the same branch and the pull request updates continuously, becoming a record of the discussion until everyone is satisfied and the change is ready to merge.</p>\n<p>The value lies in the timing. Review happens before the change reaches main, so mistakes are caught while they are still cheap to fix, rather than after they have shipped to customers. GitHub did not invent code review but popularized the pull request, a feature that dates from around 2008. Today almost every Git host has its own version, though the name varies slightly. There is a social side too: once you open a pull request, others can see the branch and build on it, which quietly makes it a shared thing. Keep that in mind for the rule below.</p>\n<h3>Merge versus rebase</h3>\n<p>Once a pull request is approved, the work has to be integrated into main, and there are two ways to do it. They look similar on the surface but behave very differently underneath.</p>\n<p><strong>Merging</strong> combines your branch with main and adds a merge commit that records both histories. Nothing is rewritten and nothing is lost. You can always see that two lines of work were joined on a particular date, which is useful when you later need to trace what changed and when.</p>\n<p><strong>Rebasing</strong> takes your commits and moves them so they sit cleanly on top of the latest main, creating entirely new commits in the process. The result is a clean, straight line without merge commits, which many teams find much more readable. The trade-off is what beginners often miss: merging preserves the full history exactly as it happened, while rebasing tidies the history but replaces the original commits, so the point at which the work was inserted is lost.</p>\n<p>That leads to the most important rule here: never rebase a branch that other people are working on. Atlassian phrases it as one question to ask before every rebase: is anyone else working on this branch? If the answer is yes, do not rewrite it. A rebase on a shared branch destroys everyone else's copies. Their history no longer matches yours, and the forced push needed to correct it overwrites work they were building on. Save rebase for your own private branch, where it is a great way to clean up messy commits before opening the pull request, and leave shared branches alone.</p>\n\n<h2>How to Choose the Right Branching Strategy</h2>\n<p>The choice depends on a few simple questions about your team, not on which model sounds most professional.</p>\n<ol>\n<li>How often do you release?</li>\n<li>Do you support old versions that people still use?</li>\n<li>How many people work in the same code at once?</li>\n<li>How much do you trust your automated tests?</li>\n</ol>\n<p>These four answers will lead you to a fitting model faster than any comparison table.</p>\n<ul>\n<li><strong>Small team or solo work:</strong> GitHub Flow is usually plenty. One main branch and short feature branches take you far, and you can add structure later if you need it.</li>\n<li><strong>Versioned software or several released versions at once:</strong> the release and hotfix branches of GitFlow are worth the effort. That is the world it was built for, and it still works well there.</li>\n<li><strong>Larger team shipping continuously with real investment in automated tests:</strong> trunk-based development keeps merges small and releases frequent, which is exactly the trade-off it demands.</li>\n</ul>\n<p>Even the author of GitFlow says there is no single right answer. You pick the model that suits your context and change the choice when the context changes. A good starting point is the lightest model that works, adding formality only when something stops working. Teams often choose GitFlow because it looks impressive, then find the extra branches cost more than they save.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<p>Whichever strategy you choose, a handful of mistakes trips up almost everyone in the first year, and none of them is exotic.</p>\n<ul>\n<li><strong>Leaving feature branches open for weeks.</strong> Such a branch drifts so far from main that merging becomes a fight. Keep branches short and merge often.</li>\n<li><strong>Working directly on main without review.</strong> It feels faster until a faulty update reaches users and nothing stands in the way.</li>\n<li><strong>Rewriting a branch while others still use it.</strong> Rebasing or force-pushing over other people's work ruins a teammate's day, because their history no longer matches yours.</li>\n<li><strong>Cramming unrelated changes into one branch or pull request.</strong> Review becomes slow, and if you later need to undo something, you cannot separate the good change from the bad one.</li>\n<li><strong>Copying a large company's structure without its testing and release process.</strong> It is tempting but rarely works, because the model alone is not the magic. The practices around it are.</li>\n<li><strong>Treating the strategy as your personal preference.</strong> If you are the only person following it, it is not a real strategy, just a habit.</li>\n</ul>\n<p>Each of these is a typical way for a team to lose an afternoon, and each has a simple fix.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>A branch is a safe copy of your work; a branching strategy is the team's agreement on how those copies are merged back.</li>\n<li>Know the three building blocks: main, feature and release branches.</li>\n<li>Choose GitFlow for software shipped in numbered versions, GitHub Flow for simple continuous delivery, and trunk-based development if you can commit to small changes and strong tests.</li>\n<li>Pick the lightest model that works and add formality only when something breaks.</li>\n<li>Keep branches short-lived and merge frequently.</li>\n<li>Use pull requests so changes are reviewed before they reach main.</li>\n<li>Merge to preserve history; rebase only your own private branches, never shared ones.</li>\n<li>Ask yourself whether your current strategy was a deliberate decision or just a habit nobody has questioned.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Branching strategies are less about Git commands than about agreement. GitFlow offers structure for versioned releases, GitHub Flow offers simplicity for teams that deploy continuously, and trunk-based development offers speed for teams with small changes and solid automated tests. There is no single right answer: choose the model that fits your context, keep branches short, review before merging, and revisit the decision as your team and product change.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Choosing a Git Branching Strategy",
+   "typ": "vergleich",
+   "links": {
+    "titel": "GitFlow",
+    "punkte": [
+     "Two permanent branches: master and develop",
+     "Release and hotfix branches",
+     "Built for numbered, versioned software",
+     "Supports several released versions at once"
+    ]
+   },
+   "rechts": {
+    "titel": "GitHub Flow / Trunk-Based",
+    "punkte": [
+     "GitHub Flow: main plus short feature branches",
+     "Trunk-based: branches live only hours",
+     "Main is always deployable",
+     "Trunk-based needs small changes and strong tests"
+    ]
+   }
+  },
+  "faq": [
+   {
+    "q": "What is a Git branch and why is it safe to use?",
+    "a": "A Git branch is a copy of your project that you can change without touching the real version. Nothing is locked or deleted when you create one. Technically it is a movable label pointing at a series of commits, which is why creating and switching branches is instant."
+   },
+   {
+    "q": "What is the difference between GitFlow, GitHub Flow and trunk-based development?",
+    "a": "GitFlow uses main, develop, feature, release and hotfix branches and suits versioned software. GitHub Flow uses only main plus short-lived feature branches and deploys continuously. Trunk-based development commits small changes straight to one shared trunk, with branches lasting hours at most."
+   },
+   {
+    "q": "What is the difference between merge and rebase in Git?",
+    "a": "Merging combines your branch with main and adds a merge commit, preserving the full history exactly as it happened. Rebasing moves your commits on top of the latest main, creating new commits and a clean straight line, but the original commits are replaced and the insertion point is lost."
+   },
+   {
+    "q": "How do I choose the right Git branching strategy for my team?",
+    "a": "Consider how often you release, whether you support old versions, how many people work in the same code, and how much you trust your automated tests. Small or solo teams usually fit GitHub Flow, versioned software suits GitFlow, and continuously shipping, well-tested teams suit trunk-based development."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Branching Strategies at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Jan 2010",
+      "text": "Vincent Driessen publishes GitFlow; in March 2020 he adds a note against dogmatic use."
+     },
+     {
+      "wert": "Aug 2011",
+      "text": "Scott Chacon describes GitHub Flow: anything in main can be deployed."
+     },
+     {
+      "wert": "~24 deploys",
+      "text": "Six people at GitHub deployed about 24 times in a single day."
+     },
+     {
+      "wert": "≤ 3 branches",
+      "text": "DORA: high performers keep three or fewer active branches and merge daily."
+     },
+     {
+      "wert": "Hours",
+      "text": "In trunk-based development, branches live for hours instead of weeks."
+     }
+    ]
+   },
+   {
+    "titel": "The GitHub Flow Workflow",
+    "typ": "schritte",
+    "punkte": [
+     {
+      "kopf": "Branch from main",
+      "text": "Create a new branch with a clear name, such as \"add login page\"."
+     },
+     {
+      "kopf": "Push frequently",
+      "text": "Push your work often, so it is backed up and visible to everyone."
+     },
+     {
+      "kopf": "Open a pull request",
+      "text": "Ask for feedback when you want input or think the work is done."
+     },
+     {
+      "kopf": "Review and test",
+      "text": "Someone reviews the change and the automated tests run."
+     },
+     {
+      "kopf": "Merge and deploy",
+      "text": "After approval, merge into main and deploy immediately; main stays deployable."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What did Vincent Driessen add to his GitFlow article in March 2020?",
+    "opts": [
+     "A note saying GitFlow had been treated as dogma and suits continuous delivery poorly",
+     "A statement that GitFlow should replace all other branching strategies",
+     "A new release branch type designed for web applications",
+     "An announcement that GitFlow was being retired in favor of GitHub Flow"
+    ],
+    "a": 0,
+    "why": "Driessen noted GitFlow was treated like dogma, was not designed for continuously delivered web apps, and urged teams to pick something simpler."
+   },
+   {
+    "q": "What is the one hard rule of GitHub Flow?",
+    "opts": [
+     "Every change must first pass through a develop branch",
+     "Anything in the main branch can be deployed",
+     "Release branches must be created before every deployment",
+     "Feature branches must live for at least one week"
+    ],
+    "a": 1,
+    "why": "GitHub Flow reduces everything to one rule: main is always deployable, so it is always safe to release and branch from."
+   },
+   {
+    "q": "According to DORA's research, which practice is linked to better team performance?",
+    "opts": [
+     "Using long-lived branches to isolate unfinished features",
+     "Scheduling code freezes before each release",
+     "Maintaining a separate integration phase before shipping",
+     "Merging into the trunk at least once a day"
+    ],
+    "a": 3,
+    "why": "DORA found better performance with three or fewer active branches, daily trunk merges, and no code freezes or separate integration phases."
+   },
+   {
+    "q": "Why should you never rebase a branch that other people are working on?",
+    "opts": [
+     "Rebasing deletes the main branch's entire history permanently",
+     "Rebasing always creates merge commits that confuse reviewers",
+     "It rewrites commits, so teammates' histories no longer match and their work is overwritten",
+     "Rebasing is only possible on branches that have a pull request"
+    ],
+    "a": 2,
+    "why": "Rebasing replaces original commits; on a shared branch this breaks teammates' copies, and the forced push overwrites work they built on."
+   }
+  ],
+  "h": "cc06515889a91e76"
+ }
+}

@@ -63,4 +63,13 @@ jobs:
           git add data/transcript_fmt data/transcript_fmt_state.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Nichts zu sichern"; exit 0; fi
           git commit -q -m "Transkripte lesbar gesetzt $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5; do (git pull --rebase -q -X theirs && git push -q) && exit 0; sleep 5; done; exit 1
+          BR="$(git branch --show-current)"   # wie zuvor pull/push ohne Ziel: der ausgecheckte Zweig
+          for i in 1 2 3 4 5; do   # main ist sehr aktiv: pull (nur dieser Zweig) + Pruefung + push bis zu 5 Mal
+            if git pull --rebase --autostash -q -X theirs origin "$BR" && python3 tools/git_sync_check.py; then
+              git push -q origin "HEAD:$BR" && exit 0
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i*5))
+          done
+          echo "::error::Push nach 5 Versuchen abgewiesen: gesetzte Transkripte (data/transcript_fmt) liegt NICHT auf $BR"; exit 1

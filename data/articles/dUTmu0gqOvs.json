@@ -135,5 +135,144 @@
     "why": "Ein Planer darf Aufrufe nur vorschlagen; der Agent autorisiert sie, und das Senden von E-Mails verlangt ausdrückliche Benutzerbestätigung."
    }
   ]
+ },
+ "en": {
+  "html": "<p>Many teams build custom AI agents for Microsoft 365 the hard way: they wire up identity, state, channels and orchestration by hand, and then wonder why the agent breaks under load and fails its security review. The prototype works on a laptop, but the moment real users arrive, the cracks show.</p>\n<p>The Microsoft 365 Agent SDK exists to solve exactly this. This article explains why do-it-yourself agents fail, what the SDK provides out of the box, how to implement it step by step, and how it helps you get through security and compliance.</p>\n\n<h2>Why DIY AI Agents Fail in the Microsoft 365 Ecosystem</h2>\n<p>Most custom agents fail for the same handful of reasons. Each one looks harmless in a demo and becomes a serious problem in production.</p>\n<h3>Identity treated as a checkbox</h3>\n<p>In Microsoft 365, access is tied to identity: files, chats, calendars, email. If your agent uses a blanket service principal, it ends up either over-privileged or blocked. When auditors ask who accessed a SharePoint file and why, your logs have no answer. That is guesswork, not governance.</p>\n<h3>Lost conversation state</h3>\n<p>An agent prototyped on a single machine works fine, until you scale to multiple nodes. Without shared conversation and turn state across instances, clarifications vanish, tool outputs drift, and the agent repeats itself like a goldfish with amnesia. Users see missing context and contradictory answers.</p>\n<h3>Channel chaos</h3>\n<p>Teams, web chat, Slack and Outlook each speak a different dialect. Typing indicators, attachments, cards and streaming are not uniform. Custom adapters usually work until Teams expects activity protocol semantics your adapter has never heard of. The result is broken messages, missing streaming and inconsistent behavior that looks unprofessional.</p>\n<h3>Governance as an afterthought</h3>\n<p>Custom bots tend to ignore Purview signals, bypass DLP policies and produce answers nobody can search. If your agent does not respect sensitivity labels, retention periods and legal holds, security will say no, and they will be right. Governance is not a feature you add later. It is the floor you stand on.</p>\n<h3>Orchestrator sprawl, compliance gaps and debugging pain</h3>\n<p>A bit of LangChain here, some Semantic Kernel there, plus custom tools stitched together with HTTP calls: there is no standard execution plan and no unified retry handling. Observability turns into a murder mystery with too many suspects. Swapping a model or planner means rewriting the agent instead of replacing one part.</p>\n<p>Data residency, retention policies and role-based access do not align themselves. External chats can leak internally if routing ignores tenant boundaries. And without a consistent dev tunnel and end-to-end traces, every bug is a ghost. Faking streaming where it does not exist, or withholding it where it would work, undermines trust either way.</p>\n\n<h2>What the Microsoft 365 Agent SDK Actually Provides</h2>\n<p>The SDK supplies the standardized, unglamorous plumbing that keeps the system alive so you can concentrate on cognition. It manages identity correctly, persists state across nodes, speaks the activity protocol through real adapters and respects governance by default. It is also model-agnostic.</p>\n<h3>Authentication done right</h3>\n<p>The SDK builds identity into the activity flow. Your agent can act as the user when needed or fall back to service credentials when appropriate. Sign-in handlers provide a clean consent flow, exchange codes for tokens and tie the turn to user-scoped access to Graph, SharePoint and Outlook. The payoff is permission fidelity, real audit logs and least privilege by default. It also enables approvals and actions that a faceless app could not perform without excessive permissions.</p>\n<h3>Durable conversation state</h3>\n<p>Session and thread state persist across clustered nodes. Turn state, shared memory patterns and consistent correlation IDs keep multi-turn interactions intact even when a load balancer moves you to another instance. Clarifications, tool outputs and short-term memory survive without home-grown sticky-session tricks.</p>\n<h3>The activity protocol and channel adapters</h3>\n<p>Think of the activity protocol as the shared language for agents, with types for messages, events, typing, attachments and Adaptive Cards. The SDK includes adapters for Teams, web chat, Slack and Copilot Studio that translate each channel's dialect into the activity model and back. Entities, file consent flows and live cards are standardized, so your agent feels native in every room it enters.</p>\n<h3>Orchestrator neutrality and streaming awareness</h3>\n<p>You can plug in Semantic Kernel, Azure AI Foundry planners, OpenAI or your own stack behind a clean interface. Prompts and tools live in modular units instead of being scattered across handlers. The SDK does not pick winners; it sets interfaces so you can. The core principle: separate cognition from communication, so upgrades stop being rewrites.</p>\n<p>The SDK also detects channel capabilities automatically. If the client supports token streaming, you stream fast feedback and partial reasoning. If not, it falls back gracefully to typing indicators and chunked messages, without copy-and-paste conditionals in your code.</p>\n<h3>Tooling and cost</h3>\n<p>Visual Studio and VS Code scaffolding start an agent with a working echo. Dev tunnels expose it securely for real channel testing. Diagnostics give you end-to-end traces, request headers, token presence and inbound and outbound activities. A playground simulates multiple channels, and telemetry hooks emit correlation IDs and timestamps so you can spot latency in tools, model calls or channels. The SDK's costs come through the downstream services you choose, such as models, search and storage, so you get enterprise infrastructure without surrendering control of your stack.</p>\n\n<h2>How to Implement the Agent SDK: From Echo to Multichannel Agent</h2>\n<p>Follow these steps in order. Each one builds on a verified foundation.</p>\n<ol>\n<li><strong>Start with the echo agent.</strong> Create a new Microsoft 365 agent project from the echo template. It is your dial tone, a guaranteed signal that channel connections and activity flow are working. Run it locally, open the test environment and send messages. If you get no reply, fix environment variables, app and credentials before adding any intelligence.</li>\n<li><strong>Add route handlers.</strong> Add a join handler to greet users and a message handler for input. Filter by activity type first (message, conversation update, invoke), and by content only afterward. Keep filters declarative and narrow.</li>\n<li><strong>Wire up sign-in.</strong> Use a sign-in handler so the SDK shows consent, exchanges codes for tokens and gives you a user-specific access token for the turn. You can call Microsoft Graph as the user without turning your bot into an over-privileged service principal.</li>\n<li><strong>Plug in the orchestrator.</strong> Register Semantic Kernel, Azure AI Foundry or OpenAI through the SDK's service collection. Keep prompts in files and tools as functions with explicit inputs and outputs, both testable without channels. Wrap model calls behind an interface so tomorrow's planner swap does not touch the agent.</li>\n<li><strong>Manage state.</strong> Use turn state to store chat history, tool outputs and short-term memory. Store correlation IDs to follow a user journey across nodes. Without shared state, a load balancer moving a conversation mid-flow makes your agent stutter.</li>\n<li><strong>Register channels via Azure Bot Service.</strong> Azure Bot Service terminates channel protocols and routes activities to your single endpoint. Point Teams, web chat and Copilot Studio at that endpoint: one endpoint, many channels, consistent semantics.</li>\n<li><strong>Enable streaming.</strong> Turn on streaming responses in the SDK. The agent detects channel capabilities and streams tokens where supported, with typing indicators or chunked sends elsewhere. You can finish with an Adaptive Card without faking anything.</li>\n<li><strong>Turn on diagnostics.</strong> Simulate channels in the playground, inspect headers, confirm tokens when acting as the user and trace activities end to end. Emit correlation IDs from message intake through the model call to the response, so you can prove whether delays come from the model, your tool or the network.</li>\n</ol>\n\n<h2>Connecting a Feature End to End, with Guardrails</h2>\n<p>Once the foundation is stable, wire up one simple capability. Let the message handler pass intent lightly, then call your orchestrator with a system prompt that sets constraints and a user message containing prior state. If the model wants to call a tool, execute it with user-scoped tokens when the action is Graph-bound, or with service credentials when it is external and safe. Write the tool result into turn state, stream partial text where supported and render a final Adaptive Card with the structured output.</p>\n<p>Then add guardrails. Restrict tools by role and data sensitivity. A planner can suggest calls, but your agent authorizes them: check audience, labels and action limits before execution. If a tool wants to send email, require explicit user confirmation. If it retrieves SharePoint data, check sensitivity labels and respect DLP.</p>\n<p>Build this up in small, verified increments:</p>\n<ul>\n<li>Confirm the echo works, then add one tool and one prompt.</li>\n<li>Test in the playground, web chat and Teams via Azure Bot Service.</li>\n<li>Verify streaming behavior, acting-as-user flows and log entries.</li>\n<li>Make these checks part of your definition of done before adding more tools, prompts or complex reasoning.</li>\n<li>Script the repeatable parts: provisioning the Azure Bot Service resource, registering channels, configuring app IDs and setting environment variables. Commit prompt files, state schemas and tool interfaces.</li>\n</ul>\n\n<h2>Security, Compliance and Governance Built In</h2>\n<p>Enterprise security reviews are not passed on gut feeling. They are passed with identity, auditability and enforceable policy. The SDK anchors these in your agent, so instead of negotiating with security you inherit their controls.</p>\n<h3>Entra identity for agents</h3>\n<p>This is not a simple app registration. It is a unified identity model in which the agent has its own identity, can act as the user with explicit consent and leaves an audit trail that maps every action to a principal. Acting as the user preserves permission fidelity: mail, calendar, SharePoint and Teams, exactly what that person can do and nothing more. When compliance asks who accessed a file, under whose authority and when, you have a deterministic answer.</p>\n<h3>Purview integration</h3>\n<p>Prompts and responses are content, and content is subject to labels, retention and legal obligations. With Purview-enforced classification and DLP, AI inputs and outputs can be evaluated in real time, sensitive data leaks blocked and sensitivity labels honored. eDiscovery alignment means your agent's conversations and artifacts can be found, placed on legal hold and exported under the same controls as email and documents. The SDK passes the signals along, so you do not write custom regex filters that break within days.</p>\n<h3>Defender for Cloud and Zero Trust</h3>\n<p>Jailbreaks, prompt injections and data exfiltration are everyday threats. Defender for Cloud offers AI-oriented detections, security recommendations and runtime alerts for agentic systems, surfacing suspicious tool-call patterns, anomalous output spikes and token abuse.</p>\n<p>Zero Trust for agents is an operating mode: identity-bound actions, tools limited by scope, task adherence evaluation in Azure AI Foundry, read-only access where required, explicit confirmation gates for risky operations and hard blocks against crossing tenant or label boundaries. A planner can propose an action, but your policy decides whether the agent may execute it, for whom and with which token.</p>\n<h3>Compliance automation and governance at scale</h3>\n<p>Retention policies apply to conversations, audit logs capture who did what, when and through which channel, and legal hold can freeze relevant interactions without a parallel archive. Central administration gives IT one place to see agents, manage identities, rotate secrets and apply policy. Policy inheritance means your agent adapts when DLP tightens or retention changes, without rebuilding. SDK telemetry correlates channel events, agent steps and model calls centrally and scrubs sensitive data before logs leave the system.</p>\n\n<h2>Common Pitfalls and How to Avoid Them</h2>\n<ul>\n<li><strong>Building custom channel adapters.</strong> The activity protocol already defines messages, events, typing, attachments and cards. Use the SDK adapters for Teams, web chat, Slack and Copilot Studio for consistent semantics and capability detection.</li>\n<li><strong>Treating agents as stateless.</strong> Persist conversation threads and turn state using SDK patterns so clarifications, tool results and correlation IDs survive failover and load balancing.</li>\n<li><strong>Hard-coding logic into handlers.</strong> This couples cognition tightly to transport. Isolate prompts and tools behind interfaces so you can swap Semantic Kernel for an Azure AI Foundry planner, test another provider or A/B test system prompts without touching routing or state code.</li>\n<li><strong>Skipping user authentication.</strong> Running everything as a service principal flattens permissions and destroys auditability. Use sign-in handlers when accessing Graph-bound assets and app tokens for non-user operations.</li>\n<li><strong>Ignoring streaming semantics.</strong> Enable streaming in the SDK so supported channels show real-time progress and others use typing indicators or chunked sends. Do not fake streaming; users notice.</li>\n<li><strong>Bypassing Azure Bot Service.</strong> Direct sockets per channel multiply failure modes. The service is the permanent broker that terminates protocols, normalizes activities and routes many channels to one endpoint.</li>\n<li><strong>Having no governance strategy.</strong> Without one you get shadow agents. Register identities, apply Purview and DLP policies and enable audit logs from day one. If compliance cannot run eDiscovery on conversations or see label enforcement on outputs, your rollout has already failed.</li>\n</ul>\n\n<h2>Advanced Patterns: Scaling and Enterprise Readiness</h2>\n<p>Once the basics hold, a few patterns turn a demo into infrastructure.</p>\n<ul>\n<li><strong>Tool catalogs.</strong> Define tools with scopes, roles and data-sensitivity tiers in a registry. The planner proposes, your policy approves based on audience, label and action. For example, most users can read calendars, only owners can send mail with explicit confirmation, and only administrators can export records.</li>\n<li><strong>Skill composition.</strong> Use planner-guided flows with retries and circuit breakers at the orchestrator edge. External tools fail, so wrap them with idempotent design and exponential backoff. Return a summarized rationale, not raw reasoning.</li>\n<li><strong>Cross-tenant exposure.</strong> For unauthenticated or B2B scenarios, use supervised sessions with rate limiting, content classification and Purview controls on inputs and outputs. Anonymous sessions read public documents, not private email.</li>\n<li><strong>Observability.</strong> Correlate channel events, agent steps, model calls and tool invocations under a single trace ID, and scrub sensitive fragments at the edge. Dashboards should show where time went, where errors arose and who was authorized to do what.</li>\n<li><strong>Migration.</strong> Put your existing bot behind Azure Bot Service, replace custom adapters with SDK adapters step by step, move state into SDK turn-state patterns and shift traffic gradually along parallel routes.</li>\n<li><strong>Cost control.</strong> Cache embeddings, deduplicate retrieval, reuse short-term context across turns, throttle tool calls and cap generations with token budgets per intent. Classify requests early and route FAQ-style prompts to cheaper models.</li>\n<li><strong>Resilience.</strong> Keep state out of process, make tools idempotent with request IDs, use concurrency guards so two turns cannot manipulate the same resource simultaneously, and test for load spikes, partial outages and slow dependencies.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Start with the echo agent and fix environment, app and credentials before adding intelligence.</li>\n<li>Use sign-in handlers so the agent acts as the user for Graph-bound actions, and use app tokens only for non-user operations.</li>\n<li>Persist turn and conversation state outside the process so load balancing and failover do not break multi-turn logic.</li>\n<li>Use the SDK adapters and Azure Bot Service instead of custom per-channel code.</li>\n<li>Keep prompts and tools modular behind interfaces so you can swap models and planners without rewrites.</li>\n<li>Enable streaming and let the SDK detect channel capabilities rather than faking it.</li>\n<li>Integrate Purview, DLP and audit logging from day one, since governance is the entry point to production.</li>\n<li>Emit correlation IDs end to end so you can pinpoint latency and failures.</li>\n<li>Gate risky tool actions with role checks, label checks and explicit user confirmation.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>In Microsoft 365, security, identity fidelity and multichannel behavior are not optional extras. They are the prerequisites for production, and the Microsoft 365 Agent SDK ships them by default. Identity-bound actions, shared state and channel-aware delivery are the quiet killers of DIY agents, and the SDK handles all three. Build your cognition on that foundation rather than on a hunch. Your next step: scaffold an agent, add sign-in handlers for acting as the user, register with Azure Bot Service and enable Teams and Copilot with streaming and state persistence.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Building a Secure Microsoft 365 Agent",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Start with Echo",
+     "text": "Create the echo agent, run it locally and fix environment and credentials before adding intelligence."
+    },
+    {
+     "kopf": "Add Handlers and Sign-In",
+     "text": "Filter by activity type and use sign-in handlers so the agent acts as the user."
+    },
+    {
+     "kopf": "Plug In Orchestrator",
+     "text": "Register your orchestrator, keep prompts and tools modular, and persist turn state across nodes."
+    },
+    {
+     "kopf": "Register via ABS",
+     "text": "Connect Teams, web chat and Copilot Studio to one Azure Bot Service endpoint."
+    },
+    {
+     "kopf": "Stream and Diagnose",
+     "text": "Enable streaming, test in the playground and trace correlation IDs end to end."
+    },
+    {
+     "kopf": "Enforce Governance",
+     "text": "Apply Purview, DLP and audit logs from day one, and gate risky tool actions."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Why do custom AI agents for Microsoft 365 fail in production?",
+    "a": "They usually treat identity as a checkbox, lose conversation state across nodes, use inconsistent channel adapters, add governance too late, and stitch together orchestrators without unified retries or observability. These flaws are invisible in demos but surface under real load and security review."
+   },
+   {
+    "q": "What does the Microsoft 365 Agent SDK provide out of the box?",
+    "a": "It supplies the standardized plumbing: identity handled through the activity flow, durable conversation state across clustered nodes, an activity protocol with adapters for Teams, web chat, Slack and Copilot Studio, orchestrator neutrality, automatic streaming detection, and tooling like scaffolding, dev tunnels and diagnostics."
+   },
+   {
+    "q": "How do I get started building an agent with the Microsoft 365 Agent SDK?",
+    "a": "Start with the echo agent template to confirm channel connections and activity flow work. Then add route handlers, sign-in, an orchestrator such as Semantic Kernel, state management, Azure Bot Service channel registration, streaming, and diagnostics, verifying each step before moving on."
+   },
+   {
+    "q": "How does the Agent SDK help agents pass security and compliance reviews?",
+    "a": "It uses Entra identity so agents act as the user with an audit trail, passes Purview signals for labels, DLP and eDiscovery, and supports Defender for Cloud detections and Zero Trust controls. Retention, legal hold and central administration are inherited rather than custom-built."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "DIY Agents vs. Microsoft 365 Agent SDK",
+    "typ": "vergleich",
+    "links": {
+     "titel": "DIY Agents",
+     "punkte": [
+      "Blanket service principal: over-privileged or blocked",
+      "State lost when scaling to multiple nodes",
+      "Custom adapters break on Teams activity semantics",
+      "Governance bolted on after the fact",
+      "Stitched orchestrators with no unified retry handling"
+     ]
+    },
+    "rechts": {
+     "titel": "Microsoft 365 Agent SDK",
+     "punkte": [
+      "User-scoped identity with real audit logs",
+      "Durable turn state persisted across clustered nodes",
+      "Standard adapters for Teams, web chat, Slack, Copilot Studio",
+      "Purview and DLP signals respected by default",
+      "Orchestrator-neutral interfaces make swaps simple"
+     ]
+    }
+   },
+   {
+    "titel": "Security and Governance Checklist",
+    "typ": "checkliste",
+    "punkte": [
+     "Use sign-in handlers so Graph access stays user-scoped",
+     "Register agent identities and enable audit logs from day one",
+     "Apply Purview classification, DLP and sensitivity labels to prompts and responses",
+     "Keep conversations eDiscovery-searchable and legal-hold ready",
+     "Restrict tools by role and data sensitivity",
+     "Require explicit user confirmation before risky actions like sending email",
+     "Never cross tenant or label boundaries"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why does using a blanket service principal cause problems for Microsoft 365 agents?",
+    "opts": [
+     "It prevents the agent from using any streaming responses",
+     "It makes the agent over-privileged or blocked, and audit logs cannot show who accessed what",
+     "It forces every conversation to be stored only on a single node",
+     "It disables all Adaptive Cards in Teams and web chat"
+    ],
+    "a": 1,
+    "why": "A blanket service principal flattens permissions, leaving the agent over-privileged or blocked and making it impossible to answer auditors' questions about who accessed files and why."
+   },
+   {
+    "q": "What does the activity protocol with channel adapters achieve in the SDK?",
+    "opts": [
+     "It translates each channel's dialect into one shared model so the agent feels native everywhere",
+     "It replaces Azure Bot Service by connecting directly to each channel socket",
+     "It forces all channels to use only typing indicators instead of streaming",
+     "It limits the agent to a single orchestrator such as Semantic Kernel"
+    ],
+    "a": 0,
+    "why": "Adapters for Teams, web chat, Slack and Copilot Studio translate channel-specific behavior into the activity model and back, giving consistent semantics across channels."
+   },
+   {
+    "q": "How does the SDK handle channels that do not support token streaming?",
+    "opts": [
+     "It rejects the request and returns an error to the user",
+     "It fakes streaming by sending one character at a time",
+     "It falls back gracefully to typing indicators and chunked messages",
+     "It switches the conversation automatically to a different channel"
+    ],
+    "a": 2,
+    "why": "The SDK detects channel capabilities and uses typing indicators or chunked sends where streaming is unsupported, without requiring custom conditionals in your code."
+   },
+   {
+    "q": "According to the article, how should an agent treat tool calls proposed by a planner?",
+    "opts": [
+     "Execute every proposed call immediately to keep responses fast",
+     "Let the planner authorize actions since it understands the user's intent best",
+     "Run all tools with service credentials to avoid consent prompts",
+     "Let the agent's policy authorize each call, checking audience, labels and action limits first"
+    ],
+    "a": 3,
+    "why": "A planner can only suggest calls; the agent's policy decides whether to execute, for whom and with which token, including confirmation for risky actions like sending email."
+   }
+  ],
+  "h": "c0688e5bc519b6ff"
  }
 }

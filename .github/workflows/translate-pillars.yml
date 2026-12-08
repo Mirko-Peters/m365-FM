@@ -60,5 +60,14 @@ jobs:
           if [ -n "$(git status --porcelain $PATHS | grep -v 'data/pillars_i18n/stale.json')" ]; then
             git config user.name "m365-site-bot"; git config user.email "actions@users.noreply.github.com"
             git add -A -- $PATHS && git commit -q -m "Pillar-Uebersetzungen (Haiku, Batch)"
-            (git pull --rebase -q -X theirs || git rebase --abort) && git push -q
+            BR="$(git branch --show-current)"   # wie zuvor pull/push ohne Ziel: der ausgecheckte Zweig
+            for i in 1 2 3 4 5; do   # main ist sehr aktiv: pull (nur dieser Zweig) + Pruefung + push bis zu 5 Mal
+              if git pull --rebase --autostash -q -X theirs origin "$BR" && python3 tools/git_sync_check.py; then
+                git push -q origin "HEAD:$BR" && exit 0
+              else
+                git rebase --abort 2>/dev/null || true
+              fi
+              sleep $((i*5))
+            done
+            echo "::error::Push nach 5 Versuchen abgewiesen: Pillar-Uebersetzungen liegt NICHT auf $BR"; exit 1
           fi

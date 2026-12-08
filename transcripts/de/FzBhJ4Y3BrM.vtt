@@ -1,0 +1,1105 @@
+WEBVTT
+
+00:00:00.130 --> 00:00:04.770
+Hallo zusammen und herzlich willkommen zu einer weiteren Folge von Microsoft Knowledge Nuggets hier auf M365FM.
+
+00:00:05.090 --> 00:00:06.350
+Ich bin Ihr Gastgeber, Mirko Peters.
+
+00:00:06.770 --> 00:00:09.110
+Wenn Sie sich vor, jemand fragt, wie lange müssen wir diese E-Mail aufbewahren?
+
+00:00:09.630 --> 00:00:12.970
+Dann stellt jemand anderes dieselbe Frage zu einem Teams-Chat, einer Datei in OneDrive,
+
+00:00:13.070 --> 00:00:15.770
+einem geteilten Dokument in SharePoint und einem unterzeichneten Vertrag.
+
+00:00:16.670 --> 00:00:19.670
+Jahrelang behandelten viele Unternehmen jeden dieser Punkte als separates Problem.
+
+00:00:20.090 --> 00:00:21.270
+Für E-Mails gab es eigene Regeln.
+
+00:00:21.770 --> 00:00:23.010
+Geteilte Dateien folgten an Regeln.
+
+00:00:23.370 --> 00:00:24.710
+Persönliche Dateien blieben woanders.
+
+00:00:25.170 --> 00:00:29.410
+Chats wurden immer umfangreicher und Unterlagen landeten oft in einem Ordner namens endgültig Archive UI.
+
+00:00:30.090 --> 00:00:32.130
+Es fühlt sich sicherer an, alles für immer zu behalten, oder?
+
+00:00:32.770 --> 00:00:34.810
+So kann nichts versehentlich verloren gehen, aber hier ist der Haken.
+
+00:00:35.210 --> 00:00:36.570
+Alles zu behalten schafft ein anderes Problem.
+
+00:00:37.150 --> 00:00:38.170
+Alte Inhalte häufen sich an.
+
+00:00:38.410 --> 00:00:39.950
+Leute haben Schwierigkeiten, die aktuelle Version zu finden.
+
+00:00:40.850 --> 00:00:43.570
+Sensible Informationen bleiben lange erhalten, nachdem sie niemand mehr braucht.
+
+00:00:43.670 --> 00:00:48.410
+Und bei einer rechtlichen Anfrage oder einem Sicherheitsvorfall haben Sie weitaus mehr Daten zu durchsuchen, zu prüfen und zu schützen.
+
+00:00:48.890 --> 00:00:51.630
+Genau hier setzt Microsoft Purview Data Lifecycle Management an.
+
+00:00:52.210 --> 00:00:55.850
+Einfacher ausgedrückt hilft es, Ihrem Unternehmen zu entscheiden, wie lange Inhalte aufbewahrt werden sollen,
+
+00:00:55.850 --> 00:00:59.150
+was passiert, wenn Sie jemand vorzeitig löscht und was geschehen soll, wenn Ihre Lebensdauer endet.
+
+00:00:59.670 --> 00:01:02.150
+Stellen Sie sich Microsoft 365 ein modernes Bürogebäude vor.
+
+00:01:02.590 --> 00:01:05.470
+Exchange Online ist die Poststelle, in der Ihre E-Mails und Kalender zu Hause sind.
+
+00:01:05.830 --> 00:01:07.050
+SharePoint ist das Ablagebüro des Teams.
+
+00:01:07.530 --> 00:01:09.190
+OneDrive ist Ihre persönliche Schreibtischschublade.
+
+00:01:09.490 --> 00:01:12.010
+Teams ist der Konferenzraum, in dem den ganzen Tag lang Unterhaltungen stattfinden.
+
+00:01:12.310 --> 00:01:14.950
+Nun können KI-Interaktionen sogar noch mehr geschäftliche Inhalte generieren.
+
+00:01:15.330 --> 00:01:18.250
+Jede E-Mail, jede Datei, jeder Chat und jeder Datensatz betritt irgendwann dieses Gebäude.
+
+00:01:18.650 --> 00:01:19.250
+Es wird genutzt.
+
+00:01:19.550 --> 00:01:22.190
+Es muss vielleicht eine Weile bleiben, doch irgendwann ist eine klare Entscheidung erforderlich.
+
+00:01:22.590 --> 00:01:23.810
+Behalten, prüfen oder entfernen.
+
+00:01:23.810 --> 00:01:27.590
+Ohne Regeln füllt sich das Gebäude mit Kisten, für die sich niemand verantwortlich fühlt,
+
+00:01:27.630 --> 00:01:28.570
+und Dateien, die niemand versteht.
+
+00:01:28.950 --> 00:01:32.170
+Am Ende dieser Folge werden Sie verstehen, was das Data Lifecycle Management steuert,
+
+00:01:32.590 --> 00:01:36.110
+wo es in Microsoft 365 funktioniert und wie die wichtigsten Teile zusammenpassen.
+
+00:01:36.690 --> 00:01:37.430
+Wir halten es einfach.
+
+00:01:38.050 --> 00:01:40.810
+Zuerst müssen wir die Frage hinter jeder Aufbewahrungsregel beantworten.
+
+00:01:41.210 --> 00:01:42.690
+Wie lange sollte diese Datengrundlage existieren?
+
+00:01:42.690 --> 00:01:46.930
+Baustein 1, der Datenlebenszyklus von der Erstellung bis zur Entsorgung.
+
+00:01:47.330 --> 00:01:50.130
+Data Lifecycle Management klingt nach einem großen Begriff, aber die Idee ist simpel.
+
+00:01:50.610 --> 00:01:53.970
+Es bedeutet, Regeln festzulegen, um Daten für den richtigen Zeitraum aufzubewahren
+
+00:01:53.970 --> 00:01:55.710
+und sie anschließend zu prüfen oder zu löschen.
+
+00:01:56.550 --> 00:01:59.470
+Eine Datei benötigt nicht für immer die gleiche Behandlung, nur weil sie einmal nützlich war.
+
+00:02:00.110 --> 00:02:02.450
+Denken Sie an den normalen Lebensweg eines geschäftlichen Inhalts.
+
+00:02:02.770 --> 00:02:04.170
+Jemand erstellt ihn, Leute nutzen ihn.
+
+00:02:04.650 --> 00:02:08.370
+Das Unternehmen behält ihn, weil es einen geschäftlichen, rechtlichen oder regulatorischen Grund für die Aufbewahrung gibt.
+
+00:02:08.610 --> 00:02:10.930
+Später muss es eventuell jemand überprüfen, bevor es gelöscht wird.
+
+00:02:10.930 --> 00:02:13.790
+Wenn die Organisation zustimmt, wird der Inhalt dann entsorgt.
+
+00:02:14.630 --> 00:02:16.090
+Das ist der Lebenszyklus in aller Kürze.
+
+00:02:16.350 --> 00:02:18.610
+Erstellt, genutzt, aufbewahrt, geprüft und entsorgt.
+
+00:02:19.110 --> 00:02:22.450
+Entsorgt bedeutet hierbei nicht, dass jemand Freitagnachmittags willkürlich einen Ordner aufräumt.
+
+00:02:22.870 --> 00:02:25.290
+Bedeutet, dass die Organisation im Voraus eine Entscheidung getroffen hat.
+
+00:02:25.730 --> 00:02:28.870
+Sie weiß, warum der Inhalt entfernt werden darf, wenn der Moment gekommen ist und wer ihn prüfen muss,
+
+00:02:28.910 --> 00:02:30.690
+falls eine menschliche Entscheidung erforderlich ist.
+
+00:02:31.110 --> 00:02:32.410
+Nehmen wir einen Kundenvertrag als Beispiel.
+
+00:02:33.050 --> 00:02:35.170
+Zu Beginn erstellt jemand einen Entwurf in einem Word-Dokument.
+
+00:02:35.810 --> 00:02:37.690
+Dieser Entwurf wird möglicherweise per E-Mail hin- und hergeschickt.
+
+00:02:37.970 --> 00:02:39.450
+Einige Leute diskutieren Änderungen in Teams.
+
+00:02:39.450 --> 00:02:45.430
+Dann unterzeichnet der Kunde die finale Version und die Organisation speichert diesen Vertrag zusammen mit den restlichen Projektdateien.
+
+00:02:46.350 --> 00:02:48.930
+Diese Dinge hängen zusammen, müssen aber möglicherweise nicht gleich lang existieren.
+
+00:02:49.550 --> 00:02:52.510
+Ein früher Entwurf ist vielleicht nur wichtig, solange über das Geschäft verhandelt wird.
+
+00:02:52.950 --> 00:02:56.490
+Eine beiläufige Teams-Nachricht wie ich habe die aktuelle Preisliste hinzugefügt hat eventuell zu Lebensdauern.
+
+00:02:56.730 --> 00:03:00.430
+Der finale unterzeichnete Vertrag muss deutlich länger aufbewahrt werden, da er überlegt, was beide Seiten vereinbart haben.
+
+00:03:01.070 --> 00:03:03.130
+Deshalb funktioniert einzige Regel für alles selten gut.
+
+00:03:03.810 --> 00:03:06.850
+Purview bietet Ihnen drei grundlegende Auswahlmöglichkeiten für den Umgang mit Inhalten.
+
+00:03:06.850 --> 00:03:12.830
+Die erste Wahl ist nur aufbewahren. Sie behalten den Inhalt für einen festgelegten Zeitraum oder bis jemand eine andere Entscheidung trifft.
+
+00:03:12.930 --> 00:03:14.670
+Der Zweck ist zu verhindern, dass er zu früh verschwindet.
+
+00:03:15.670 --> 00:03:17.110
+Die zweite Wahl ist nur löschen.
+
+00:03:17.670 --> 00:03:21.890
+Inhalte können bleiben, solange sie benötigt werden, aber sobald Sie ein bestimmtes Alter erreichen, löscht Purview sie.
+
+00:03:22.410 --> 00:03:26.870
+Dies eignet sich oft für Inhalte mit kurzer Nutzungsdauer, bei denen die Organisation Sie nicht vor vorzeitiger Löschung schützen muss.
+
+00:03:27.430 --> 00:03:29.210
+Die dritte Wahl ist zuerst aufbewahren und löschen.
+
+00:03:29.210 --> 00:03:32.750
+Dies ist das Muster, das viele Organisationen für normale Geschäftsunterlagen benötigen.
+
+00:03:33.050 --> 00:03:34.890
+Bewahren Sie den Inhalt für den erforderlichen Zeitraum auf.
+
+00:03:35.310 --> 00:03:38.290
+Wenn dieser Zeitraum endet, entfernen Sie ihn automatisch oder senden Sie ihn zur Prüfung.
+
+00:03:38.650 --> 00:03:40.090
+Jede Wahl beantwortet eine andere Frage.
+
+00:03:40.470 --> 00:03:41.850
+Müssen wir garantieren, dass dies erhalten bleibt?
+
+00:03:42.150 --> 00:03:43.930
+Müssen wir sicherstellen, dass dies nicht zu lange gespeichert bleibt?
+
+00:03:44.270 --> 00:03:45.050
+Oder benötigen wir beides?
+
+00:03:45.530 --> 00:03:47.710
+Alles für immer zu behalten, klingt vielleicht nach der sichersten Wahl.
+
+00:03:48.130 --> 00:03:50.630
+Besonders wenn man befürchtet, eine später benötigte Datei zu verlieren.
+
+00:03:51.290 --> 00:03:52.530
+Aber alte Daten bergen Risiken.
+
+00:03:53.130 --> 00:03:55.590
+Alte Kundendaten könnten noch in vergessenen Ordnern existieren.
+
+00:03:55.590 --> 00:03:58.950
+Alte Entwürfe könnten diejenigen verwirren, die nach der tatsächlichen Vereinbarung suchen.
+
+00:03:59.290 --> 00:04:02.030
+Alte Chats und E-Mails können bei einer Untersuchung Teil einer Suche werden,
+
+00:04:02.130 --> 00:04:04.010
+selbst wenn sie jahrelang niemand mehr angesehen hat.
+
+00:04:04.610 --> 00:04:06.550
+Und wenn ein Konto oder Speicherort kompromittiert wird,
+
+00:04:06.630 --> 00:04:08.530
+bedeuten mehr gespeicherte Daten auch mehr preisgegebene Daten.
+
+00:04:08.950 --> 00:04:10.990
+Aufbewahrung bedeutet also nicht nur das Speichern von Inhalten,
+
+00:04:11.090 --> 00:04:14.290
+sondern auch das Entfernen von Inhalten, wenn es keinen Grund gibt, sie zu behalten, wenn es keinen Grund gibt.
+
+00:04:14.390 --> 00:04:15.310
+Hier gibt es einen wichtigen Unterschied.
+
+00:04:15.710 --> 00:04:16.730
+Versehentliches Löschen ist ein Fehler.
+
+00:04:17.290 --> 00:04:18.710
+Ein Benutzer löscht die falsche E-Mail.
+
+00:04:18.890 --> 00:04:20.030
+Jemand überschreibt ein Dokument.
+
+00:04:20.170 --> 00:04:23.050
+Ein Team entfernt einen Ordner, ohne zu wissen, was daran enthalten ist.
+
+00:04:23.050 --> 00:04:24.690
+Die Entsorgung im Lebenszyklus ist interessant.
+
+00:04:25.210 --> 00:04:27.230
+Dies geschieht, weil die Organisation eine Regel vereinbart hat,
+
+00:04:27.310 --> 00:04:31.030
+der Inhalt, das Ende seiner genehmigten Lebensdauer erreicht hat und per view diese Anweisung befolgt hat.
+
+00:04:32.310 --> 00:04:34.330
+Das eine ist ein Fehler, das andere ist geplante Ordnung.
+
+00:04:34.830 --> 00:04:38.250
+Für Sie ist der Ausgangspunkt keine willkürliche Zahl wie drei Jahre, fünf Jahre oder sieben Jahre.
+
+00:04:38.710 --> 00:04:39.510
+Beginnen Sie mit dem Grund.
+
+00:04:39.810 --> 00:04:40.750
+Darum existiert dieser Inhalt?
+
+00:04:41.110 --> 00:04:41.650
+Wer benötigt die?
+
+00:04:41.970 --> 00:04:45.150
+Gibt es einen rechtlichen, regulatorischen, finanziellen oder geschäftlichen Grund, ihn aufzubewahren?
+
+00:04:45.310 --> 00:04:48.670
+Und wenn dieser Grund entfällt, sollte der Inhalt verschwinden oder sollte ihn jemand zuerst überprüfen?
+
+00:04:48.930 --> 00:04:50.410
+Diese Antworten bilden die Grundlage für die Regel.
+
+00:04:50.410 --> 00:04:51.950
+Die Anzahl der Jahre kommt erst danach.
+
+00:04:51.950 --> 00:04:56.630
+Die Entscheidung über die Zeitdauer ist jedoch nur die halbe Arbeiter-Perview auch wissen muss, wo diese Regel hingehört.
+
+00:04:57.590 --> 00:05:00.190
+Baustein 2, Aufbewahrungsrichtlinien, die gebäudeweiten Regeln.
+
+00:05:00.750 --> 00:05:03.570
+Sobald Sie wissen, wie lange Inhalte aufbewahrt werden sollen, ist die nächste Frage einfach.
+
+00:05:03.950 --> 00:05:04.830
+Wo soll diese Regel angewenden?
+
+00:05:05.650 --> 00:05:06.770
+Aufbewahrungsrichtlinien beantworten diese Frage.
+
+00:05:07.190 --> 00:05:11.450
+Eine Aufbewahrungsrichtlinie fungiert als allgemeine Regel für einen ganzen Standort in Microsoft 365.
+
+00:05:11.790 --> 00:05:16.070
+Der Passfächer in Exchange Online, eine SharePoint-Website, OneDrive-Konten oder Teams-Nachrichten umfasst.
+
+00:05:16.070 --> 00:05:20.410
+Stellen Sie es sich wie eine Regel am Eingang einer Etage Ihres Bürogebäudes vor.
+
+00:05:20.750 --> 00:05:23.910
+Jeder auf dieser Etage befolgt dieselbe Regel, da der Raum einen gemeinsamen Zweck hat.
+
+00:05:24.310 --> 00:05:27.630
+Sie müssen nicht verlangen, dass jeder anhält, jede Datei liest und entscheidet, wie lange sie bleiben soll.
+
+00:05:28.010 --> 00:05:30.010
+Die Regel gilt bereits, weil der Inhalt dort gespeichert ist.
+
+00:05:30.530 --> 00:05:31.430
+Es erspart eine Menge Rätselrat.
+
+00:05:31.430 --> 00:05:37.050
+Stellen Sie sich vor, ein Unternehmen möchte alle Teams-Chat-Nachrichten zwei Jahre lang aufbewahren und sie dann nach Ablauf dieser zwei Jahre entfernen.
+
+00:05:37.430 --> 00:05:41.830
+Niemand sollte jede Nachricht markieren oder sich merken müssen, ob ein Chat vom Dienstag zwei Jahre oder zwei Monate benötigt.
+
+00:05:42.170 --> 00:05:48.550
+Die Organisation erstellt eine Aufbewahrungsrichtlinie für Teams-Chat-Nachrichten und Purview wendet diese Regel auf die ausgewählten Personen oder Standorte an.
+
+00:05:49.230 --> 00:05:51.190
+So folgt jede betroffene Nachricht der selben Lebensdauer.
+
+00:05:51.590 --> 00:05:53.350
+Das ist gut geeignet für breite, wiederholbare Inhalte.
+
+00:05:54.430 --> 00:05:56.370
+Teams-Chats haben ein hohes Volumen und sind schnelllebig.
+
+00:05:56.370 --> 00:06:00.430
+Daher halten die meisten Menschen mitten im Gespräch nicht inne, um darüber nachzudenken, zu welcher Datensatzkategorie der Nachricht gehört.
+
+00:06:00.430 --> 00:06:03.390
+Eine gebäudeweite Regel kümmert sich im Hintergrund um diesen allgemeinen Inhalt.
+
+00:06:03.990 --> 00:06:06.230
+Dasselbe Prinzip gilt für eine SharePoint-Website einer Abteilung.
+
+00:06:06.790 --> 00:06:14.330
+Nehmen wir an, das Betriebsteam hat eine SharePoint-Website für seine Arbeitsdokumente mit Besprechungsnotizen, Prozessleitfäden, Planungsdateien und täglichen Teamdokumenten.
+
+00:06:14.850 --> 00:06:19.410
+Wenn für die gesamte Website dieselbe Aufbewahrungsfrist gilt, kann eine Richtlinie die Website und die zugehörigen Dateien abdecken.
+
+00:06:19.790 --> 00:06:24.230
+Mitarbeiter können ihre Arbeitsdateien weiterhin im normalen Betrieb erstellen, bearbeiten, verschieben und löschen,
+
+00:06:24.230 --> 00:06:28.670
+doch wenn eine Richtlinie die Aufbewahrung vorschreibt, beendet das Löschen einer Datei diese Antwort auch nicht zwangsläufig.
+
+00:06:28.670 --> 00:06:32.490
+Purview kann den Inhalt im Hintergrund für den erforderlichen Zeitraum bewahren.
+
+00:06:32.910 --> 00:06:34.130
+Dieser Aspekt überrascht viele Nutzer.
+
+00:06:34.850 --> 00:06:39.330
+Ein Nutzer mag glauben, er hätte eine E-Mail gelöscht oder eine Datei von der Team-Website entfernt aus.
+
+00:06:39.830 --> 00:06:47.430
+Nutzersicht mag dies stimmen, doch aus Sicht der Aufbewahrungsrichtlinien des Unternehmens kann Purview eine Kopie speichern, solange die Frist läuft.
+
+00:06:48.490 --> 00:06:51.710
+Dies bedeutet nicht, dass jede gelöschte Datei für Nutzer dauerhaft sichtbar bleibt.
+
+00:06:52.190 --> 00:06:57.150
+Bedeutet lediglich, dass ein Unternehmen seine festgelegten Regeln einhalten kann, auch wenn Mitarbeiter aufräumen, Fehler machen oder das Unternehmen.
+
+00:06:57.150 --> 00:07:01.410
+Dadurch sind Aufbewahrungsrichtlinien nützlich für Inhalte, bei denen Konsistenz wichtiger ist als individuelle Entscheidungen.
+
+00:07:01.970 --> 00:07:02.970
+E-Mails sind gutes Beispiel dafür.
+
+00:07:03.290 --> 00:07:07.350
+Ein Unternehmen kann entscheiden, dass alle Postfächer einer bestimmten Abteilung dieselbe Regel benötigen,
+
+00:07:07.430 --> 00:07:11.330
+da diese Abteilung die gleiche Art von Arbeit abwickelt, weshalb die Richtlinie für diese Postfächer als Gruppe gilt.
+
+00:07:11.950 --> 00:07:14.770
+Oder das Unternehmen wünscht eine gemeinsame Regel für KI-Interaktionen,
+
+00:07:14.990 --> 00:07:19.910
+da diese in großer Zahl anfallen und Nutzer nicht über die Lebensdauer jedes Prompts oder jeder Antwort entscheiden sollten.
+
+00:07:21.010 --> 00:07:22.650
+Auch das ist eine Aufgabe für eine Richtlinie.
+
+00:07:22.650 --> 00:07:26.350
+Die Regel gilt basierend auf dem Speicherort, nicht weil eine Person für jedes Element eine Entscheidung getroffen hat.
+
+00:07:26.650 --> 00:07:27.450
+Es gibt jedoch eine Einschränkung.
+
+00:07:27.730 --> 00:07:30.570
+Eine Aufbewahrungsrichtlinie betrachtet den Ort, an dem sich Inhalte befinden,
+
+00:07:30.670 --> 00:07:32.950
+nicht die geschäftliche Bedeutung jeder einzelnen Datei an diesem Ort.
+
+00:07:33.290 --> 00:07:36.850
+Eine SharePoint-Website kann einen ersten Vertragsentwurf, einen finalen unterzeichneten Vertrag,
+
+00:07:36.930 --> 00:07:38.670
+eine Tagesordnung und einen Speiseplan enthalten.
+
+00:07:39.430 --> 00:07:42.270
+Eine allgemeine Richtlinie kann eine Basisregel für die Website anwenden,
+
+00:07:42.590 --> 00:07:45.910
+aber sie kann nicht automatisch zwischen einem unterzeichneten Vertrag und einem Entwurf unterscheiden,
+
+00:07:45.910 --> 00:07:47.790
+nur weil beide in derselben Bibliothek liegen.
+
+00:07:47.790 --> 00:07:52.050
+Das wäre so, als würde man jedem Ordner in einem Aktenschrank dasselbe Entsorgungsdatum zuweisen,
+
+00:07:52.150 --> 00:07:54.950
+obwohl manche Ordner nur Notizen und andere bindende Verträge enthalten.
+
+00:07:55.970 --> 00:07:58.330
+Manchmal ist das in Ordnung und oft ist es genau das, was Sie wollen.
+
+00:07:58.770 --> 00:08:03.130
+Verwenden Sie Aufbewahrungsrichtlinien, wenn Sie eine klare, wiederholbare Regel für einen gesamten Standort haben,
+
+00:08:03.230 --> 00:08:06.630
+insbesondere für Inhalte mit hohem Volumen wie Chatnachrichten oder KI-Interaktionen.
+
+00:08:07.270 --> 00:08:09.690
+Sie reduzieren den Aufwand, sorgen für konsistente Ergebnisse
+
+00:08:09.690 --> 00:08:12.450
+und helfen dabei, gemeinsame Inhalte unter einer einheitlichen Regel zu halten.
+
+00:08:12.510 --> 00:08:16.010
+Wenn eine einzelne Datei jedoch eine andere Lebensdauer benötigt als Ihre Umgebung,
+
+00:08:16.010 --> 00:08:17.630
+ist der Container weiter Ansatz zu grob.
+
+00:08:18.490 --> 00:08:21.850
+Baustein 3 Aufbewahrungsbezeichnungen, die persönliche Karteikarte der Datei
+
+00:08:21.850 --> 00:08:25.810
+Eine Aufbewahrungsrichtlinie funktioniert gut, wenn der Speicherort vorgibt, was zu tun ist,
+
+00:08:25.970 --> 00:08:27.610
+doch manchmal verrät der Speicherort fast nichts.
+
+00:08:28.650 --> 00:08:31.370
+Eine SharePoint-Bibliothek kann Entwürfe, endgültige Vereinbarungen,
+
+00:08:31.470 --> 00:08:34.490
+Besprechungsprotokolle, Rechnungen und Dokumente enthalten, die nicht mehr benötigt werden.
+
+00:08:34.990 --> 00:08:37.810
+Und ein Postfach kann neben zwanglosen Unterhaltung auch eine E-Mail enthalten,
+
+00:08:37.890 --> 00:08:39.870
+die eine wichtige geschäftliche Entscheidung bestätigt.
+
+00:08:40.090 --> 00:08:41.930
+Die genau dann helfen Aufbewahrungsbezeichnungen.
+
+00:08:42.250 --> 00:08:44.490
+Eine Aufbewahrungsbezeichnung ist eine Regel auf Elementebene,
+
+00:08:44.490 --> 00:08:47.010
+die an einen bestimmten Inhalt angehängt wird, etwa eine E-Mail oder ein Dokument.
+
+00:08:47.390 --> 00:08:48.270
+Denken Sie an einen Aktenschrank.
+
+00:08:49.730 --> 00:08:53.290
+Jeder Ordner darin hat vorne eine kleine Karte, die verrät, was der Ordner enthält,
+
+00:08:53.370 --> 00:08:56.630
+wie lange er im Schrank bleibt und was nach Ablauf dieser Zeit geschehen soll.
+
+00:08:58.550 --> 00:09:00.570
+Der Schrank selbst kann hunderte von Ordnern enthalten,
+
+00:09:00.950 --> 00:09:02.770
+doch nicht jeder Ordner folgt demselben Zeitplan.
+
+00:09:03.250 --> 00:09:04.810
+Genau diesen Unterschied bewirkt eine Bezeichnung.
+
+00:09:05.070 --> 00:09:07.770
+Die Anweisung ist mit dem Element verknüpft, nicht nur mit dem Ort, an dem es sich befindet.
+
+00:09:08.110 --> 00:09:09.330
+Gehen wir zum Vertragsbeispiel zurück.
+
+00:09:09.330 --> 00:09:11.910
+Während einer Verhandlung erstellt ein Team mehrere Entwürfe,
+
+00:09:12.210 --> 00:09:15.030
+überarbeitet die Formulierungen, vergleicht Versionen und tauscht Kommentare aus.
+
+00:09:15.350 --> 00:09:17.190
+Diese Entwürfe sind wichtig, solange das Geschäft läuft,
+
+00:09:17.450 --> 00:09:20.730
+erfordern aber möglicherweise nicht dieselbe langfristige Behandlung wie die unterzeichnete Vereinbarung.
+
+00:09:21.230 --> 00:09:24.510
+Sobald beide Seiten unterschreiben, wird der endgültige Vertrag zu einer anderen Art von Inhalt,
+
+00:09:24.970 --> 00:09:25.990
+da er die Vereinbarung belegt.
+
+00:09:26.490 --> 00:09:29.950
+Daher könnte das Unternehmen eine Aufbewahrungsbezeichnung für Entwürfe mit kürzerer Lebensdauer
+
+00:09:29.950 --> 00:09:32.590
+und eine andere für unterzeichnete Verträge mit längerer Lebensdauer anwenden.
+
+00:09:33.110 --> 00:09:35.910
+Beide Dateien befinden sich möglicherweise auf derselben SharePoint-Website
+
+00:09:35.910 --> 00:09:38.810
+oder sogar in derselben Dokumentbibliothek, aber ihre Bezeichnungen teilen Purview mit,
+
+00:09:38.910 --> 00:09:40.930
+dass sie unterschiedliche geschäftliche Bedeutungen und Anweisungen haben.
+
+00:09:41.370 --> 00:09:44.670
+Das macht Bezeichnungen nützlich, wenn die Art des Inhalts wichtiger ist als ein Speicherort.
+
+00:09:45.330 --> 00:09:46.570
+Wie gelangt die Bezeichnung auf den Inhalt?
+
+00:09:46.910 --> 00:09:48.510
+Manchmal wendet eine Person sie manuell an.
+
+00:09:48.550 --> 00:09:50.990
+Was funktioniert, wenn jemand die geschäftliche Bedeutung des Elements versteht?
+
+00:09:51.310 --> 00:09:54.570
+Ein Mitglied des Rechtsteams weiß vielleicht, dass eine E-Mail eine endgültige Entscheidung gestätigt
+
+00:09:54.570 --> 00:09:57.610
+oder ein Vertragsmanager weiß, dass Dokument vom Entwurf zur unterzeichneten Vereinbarung wurde
+
+00:09:57.610 --> 00:10:00.290
+und sie wählen die richtige bezeichnete Vereinbarung wurde und sie wählen die richtige Bezeichnung.
+
+00:10:00.290 --> 00:10:03.670
+Dennoch sind die Leute beschäftigt und vergessen vielleicht oder wissen nicht, welche Bezeichnung gilt
+
+00:10:03.670 --> 00:10:07.450
+und manche Organisationen haben viel zu viele Inhalte, als dass Benutzer jedes Element von Hand sortieren könnten.
+
+00:10:08.530 --> 00:10:13.130
+Purview kann Bezeichnungen auch automatisch anwenden, wenn es Inhalte anhand definierter Bedingungen identifizieren kann,
+
+00:10:13.210 --> 00:10:17.390
+wie etwa durch Übereinstimmung mit einer bekannten Informationsart verwendeten Wörtern Informationsart verwendeten Wörtern
+
+00:10:17.390 --> 00:10:18.410
+in einem Dokument oder einem Dokument.
+
+00:10:19.530 --> 00:10:23.010
+Wenn Purview einen Inhaltstyp zuverlässig erkennt, kann es die Bezeichnung anwenden,
+
+00:10:23.270 --> 00:10:24.870
+ohne dass ein Benutzer jede Regel kennen muss.
+
+00:10:25.290 --> 00:10:28.270
+Aber bevor Sie sich auf automatische Bezeichnungen verlassen, testen Sie diese sorgfältig,
+
+00:10:28.270 --> 00:10:30.870
+denn eine Bezeichnung mit der falschen Bedingung kann die falschen Elemente klassifizieren
+
+00:10:30.870 --> 00:10:32.990
+und eine Aufbewahrungsregel kann Inhalte noch lange beeinflussen,
+
+00:10:33.050 --> 00:10:34.670
+nachdem die Gründe für deren Anwendung längst vergessen wurden,
+
+00:10:34.750 --> 00:10:36.390
+nachdem die Gründe für deren Anwendung längst vergessen wurden.
+
+00:10:36.770 --> 00:10:38.090
+Bezeichnung kann auch Datensätze unterstützen.
+
+00:10:38.590 --> 00:10:42.330
+Ein Datensatz benötigt eine stärkere Kontrolle, da das Unternehmen ihn als offizielle Version behandeln muss
+
+00:10:42.330 --> 00:10:43.670
+und nicht nur als eine weitere Arbeitsdatei.
+
+00:10:44.050 --> 00:10:47.430
+Zum Beispiel muss ein finaler, unterzeichneter Vertrag möglicherweise unverändert bleiben
+
+00:10:47.430 --> 00:10:51.050
+und Mitarbeiter sollten ihn nicht einfach bearbeiten, ersetzen oder löschen, nur um einen aufgeräumteren Ordner zu haben.
+
+00:10:51.790 --> 00:10:54.430
+Inhalte als Datensatz zu kennzeichnen, sorgt für diese strengere Behandlung.
+
+00:10:54.430 --> 00:10:57.710
+Es signalisiert dem Unternehmen, dass dieses Element einen Punkt erreicht hat,
+
+00:10:57.770 --> 00:10:59.670
+an dem die normale tägliche Bearbeitung aufhören sollte.
+
+00:10:59.910 --> 00:11:03.370
+Wenn der Aufbewahrungszeitraum einer Bezeichnung abläuft, kann Purview verschiedene Folgeschritte einleiten.
+
+00:11:03.650 --> 00:11:06.730
+Einige Inhalte können automatisch gelöscht werden, weil das Unternehmen bereits festgelegt hat,
+
+00:11:06.790 --> 00:11:09.810
+dass sie nicht mehr benötigt werden, während andere Inhalte zuerst eine menschliche Überprüfung erfordern.
+
+00:11:10.070 --> 00:11:11.470
+Hier kommt die Entsorgungsprüfung ins Spiel.
+
+00:11:12.110 --> 00:11:16.150
+Anstatt das Element sofort zu löschen, kann das System es an die zuständigen Personen zur Überprüfung senden,
+
+00:11:16.150 --> 00:11:19.830
+die dann entscheiden, ob es entfernt werden soll oder ob es einen Grund gibt, es länger aufzubewahren.
+
+00:11:19.830 --> 00:11:22.450
+Die richtige Wahl hängt vom Inhalt ab.
+
+00:11:23.070 --> 00:11:25.070
+Routinemäßige Entwürfe können sicher automatisch gelöscht werden,
+
+00:11:25.150 --> 00:11:28.390
+während ein ehemaliger Datensatz möglicherweise erst von jemandem geprüft werden muss, bevor er gelöscht wird.
+
+00:11:28.630 --> 00:11:31.950
+Verwenden Sie daher Aufbewahrungsbezeichnungen, wenn die Regel dem Inhalt selbst folgen soll,
+
+00:11:32.110 --> 00:11:35.110
+insbesondere wenn zwei Elemente im selben Postfach oder auf derselben SharePoint-Website
+
+00:11:35.110 --> 00:11:38.470
+unterschiedliche Aufgaben, Lebenszyklen oder End-of-Life-Schritte haben, Lebensschritte haben.
+
+00:11:39.770 --> 00:11:40.830
+Eine Komplikation bei Pidu.
+
+00:11:41.290 --> 00:11:45.610
+Ein bezeichnetes Element kann sich auch an einem Ort befinden, der durch eine umfassendere Aufbewahrungsrichtlinie abgedeckt ist.
+
+00:11:45.690 --> 00:11:48.270
+Daher benötigt Purview klare Regeln, um zu entscheiden, welche Anweisung vorangeht.
+
+00:11:48.270 --> 00:11:51.670
+Baustein 4, Bereich und Konfliktregeln, wer erhält welche Regel?
+
+00:11:52.370 --> 00:11:54.770
+Eine Aufbewahrungsregel benötigt auch eine Zielgruppe.
+
+00:11:55.110 --> 00:11:58.310
+Sie wissen vielleicht, dass Finanzinhalte einen anderen Zeitplan benötigen als HR-Inhalte,
+
+00:11:58.470 --> 00:12:02.110
+aber Purview benötigt dennoch eine Möglichkeit, die richtigen Personen, Postfächer und Websites zu identifizieren.
+
+00:12:02.750 --> 00:12:03.870
+Diese Aufgabe wird als Bereich bezahlt.
+
+00:12:04.130 --> 00:12:05.630
+Ein statischer Bereich ist die einfache Option.
+
+00:12:06.230 --> 00:12:11.730
+Wenn Sie die Richtlinie erstellen, wählen Sie namentlich Benutzer, Postfächer, SharePoint-Websites, OneDrive-Konten oder andere Speicherorte aus.
+
+00:12:12.070 --> 00:12:14.610
+Sie legen die Ziele fest und bestimmen, dass diese Regel hier gilt.
+
+00:12:15.270 --> 00:12:17.110
+Das funktioniert gut, wenn sich das Ziel nicht wesentlich ändert.
+
+00:12:17.110 --> 00:12:20.350
+Vielleicht haben Sie eine dedizierte SharePoint-Website für ein Projekt.
+
+00:12:20.910 --> 00:12:23.350
+Vielleicht hat ein kleines Rechtsteam eine bekannte Gruppe von Postfächern
+
+00:12:23.350 --> 00:12:26.270
+oder eine feste Liste von Führungskräftekonten benötigt eine gemeinsame Regel.
+
+00:12:27.070 --> 00:12:28.130
+Der statische Bereich ist direkt.
+
+00:12:28.530 --> 00:12:32.530
+Sie wählen die Ziele aus und die Richtlinie bleibt bei diesen Zielen bestehen, bis ein Administrator sie ändert.
+
+00:12:32.910 --> 00:12:34.190
+Aber Organisationen verändern sich schnell.
+
+00:12:34.590 --> 00:12:37.850
+Mitarbeiter kommen hinzu, wechseln ihre Aufgaben, Abteilungen wachsen, Teams organisieren sich neu.
+
+00:12:37.930 --> 00:12:42.090
+Wenn jemand aus dem Vertrieb in die Finanzabteilung wechselt, möchten Sie dann, dass ein Administrator jede Regel kennt,
+
+00:12:42.150 --> 00:12:44.470
+die nun für die E-Mails, Dateien und Nachrichten dieser Person gelten sollte.
+
+00:12:44.470 --> 00:12:45.590
+Wahrscheinlich nicht.
+
+00:12:46.030 --> 00:12:47.190
+Hier helfen adaptive Bereiche.
+
+00:12:47.730 --> 00:12:52.510
+Ein adaptiver Bereich nutzt Details über Personen, Gruppen oder Websites, um zu entscheiden, wer unter eine Regel fällt.
+
+00:12:53.410 --> 00:12:55.830
+Diese Details können die Abteilung, die Berufsrolle oder den Standort umfassen.
+
+00:12:56.790 --> 00:12:59.110
+Stellen Sie sich EntraID wie den Empfang Ihres digitalen Berufs vor.
+
+00:12:59.490 --> 00:13:02.110
+Wenn jemand ankommt, weiß der Empfang, wer er ist und wohin er gehört.
+
+00:13:02.710 --> 00:13:04.790
+Er kann Details wie die Abteilung oder Berufsbezeichnung sehen.
+
+00:13:05.650 --> 00:13:08.830
+Purview kann diese Details verwenden, um die Person der richtigen Aufbewahrungsregel zuzuordnen.
+
+00:13:09.330 --> 00:13:11.530
+Stellen Sie sich vor, ein Mitarbeiter wechselt in die Finanzabteilung.
+
+00:13:11.530 --> 00:13:14.730
+Das Konto wird so geändert, dass Finanzen als Abteilung angezeigt wird.
+
+00:13:15.250 --> 00:13:20.690
+Ein adaptiver Bereich, der nach Finanzpersonal sucht, erkennt diese Änderung, sodass die Finanzaufbewahrungsrichtlinie dem Konto folgen kann.
+
+00:13:21.130 --> 00:13:24.310
+Niemand muss eine Liste manuell neu erstellen, wenn eine Person die Rolle wechselt.
+
+00:13:24.890 --> 00:13:28.810
+Das macht adaptive Bereiche zu einer guten Wahl für größere Organisationen, in denen sich die Zugehörigkeit häufig ändert.
+
+00:13:29.390 --> 00:13:33.110
+Sie reduzieren den laufenden Verwaltungsaufwand, da die Regel den organisationsinternen Daten folgt.
+
+00:13:33.950 --> 00:13:36.130
+Dennoch ist adaptiv nicht immer automatisch die bessere Wahl.
+
+00:13:36.130 --> 00:13:38.850
+Eine feste Projektwebsite benötigt kein bewegliches Ziel.
+
+00:13:39.290 --> 00:13:42.710
+Eine kurze Liste benannter Postfächer lässt sich als statischer Bereich möglicherweise einfacher verwalten.
+
+00:13:42.990 --> 00:13:45.450
+Verwenden Sie einen statischen Bereich, wenn das Ziel einfach und stabil ist.
+
+00:13:45.850 --> 00:13:49.650
+Verwenden Sie einen adaptiven Bereich, wenn sich das Ziel ändern soll, sobald sich Personengruppen oder Websites ändern.
+
+00:13:50.310 --> 00:13:54.330
+Dann gibt es die schwierigere Frage, was passiert, wenn mehr als eine Regel auf denselben Inhalt zutrifft.
+
+00:13:54.930 --> 00:13:55.950
+Purview hat dafür Konfliktregeln.
+
+00:13:56.450 --> 00:13:57.510
+Beginne mit dem sichersten Prinzip.
+
+00:13:57.510 --> 00:14:04.390
+Wenn eine Regel besagt, dass Inhalt bleiben muss und eine andere Regel besagt, dass Inhalt gelöscht werden soll,
+
+00:14:04.790 --> 00:14:07.370
+löscht Purview den Inhalt nicht, solange die Aufbewahrungspflicht besteht.
+
+00:14:08.450 --> 00:14:12.510
+Wenn zwei Aufbewahrungsregeln für unterschiedlich lange Zeiträume gelten, gewinnt der längere Zeitraum.
+
+00:14:13.190 --> 00:14:17.410
+Wenn eine Richtlinie Inhalte drei Jahre lang aufbewahrt und eine andere sieben Jahre, behält Purview sie sieben Jahre lang.
+
+00:14:17.870 --> 00:14:19.190
+Die stärkere Verpflichtung bleibt bestehen.
+
+00:14:19.970 --> 00:14:22.210
+Bezeichnungen können auch Vorrang von einer allgemeinen Richtlinie haben,
+
+00:14:22.210 --> 00:14:25.610
+da eine Bezeichnung Purview eine spezifischere Anweisung für dieses einzelne Element gibt.
+
+00:14:25.610 --> 00:14:28.170
+Die Website hat möglicherweise eine allgemeine Regel,
+
+00:14:28.330 --> 00:14:31.690
+während ein Dokument auf dieser Website eine eigene Bezeichnung trägt, weil es anders behandelt werden muss.
+
+00:14:32.330 --> 00:14:34.150
+Purview kann dieser Anweisung auf Elementebene folgen.
+
+00:14:34.710 --> 00:14:36.890
+Löschregeln funktionieren anders, wenn nur noch die Löschung verbleibt.
+
+00:14:37.510 --> 00:14:40.890
+Wenn mehrere Löschanweisungen gelten, gewinnt der kürzeste Löschzeitraum.
+
+00:14:41.570 --> 00:14:43.870
+Das klingt zunächst kompliziert, aber das Muster ist sinnvoll.
+
+00:14:44.770 --> 00:14:46.130
+Inhalte behalten, wenn die Regel diese fordern.
+
+00:14:46.430 --> 00:14:48.270
+Sie für den längsten erforderlichen Zeitraum aufbewahren.
+
+00:14:48.390 --> 00:14:52.430
+Sobald keine Aufbewahrungspflicht mehr besteht, nicht länger behalten, als es die Löschregeln erlauben.
+
+00:14:52.770 --> 00:14:55.170
+Genau deshalb erfordern sich überschneidende Regeln eine gute Planung.
+
+00:14:55.530 --> 00:14:58.250
+Erstellen Sie Richtlinien nicht nur, weil eine bestimmte Anzahl an Jahren vernünftig klingt.
+
+00:14:58.750 --> 00:15:04.250
+Notieren Sie, warum die Regel existiert, wen sie betrifft, wo sie gilt, wie lange sie dauert und was am Ende passieren soll.
+
+00:15:05.190 --> 00:15:06.650
+Geben Sie jeder Richtlinie zudem ein Klaren an.
+
+00:15:07.490 --> 00:15:10.510
+Ein Name der Zielgruppe Ort, Dauer und Abschlussaktion verrät,
+
+00:15:10.610 --> 00:15:13.810
+ist weit verständlicher als etwas Vages wie Aufbewahrungsrichtlinie 4.
+
+00:15:14.910 --> 00:15:17.370
+Bevor Sie die Einstellung vornehmen, bilden Sie drei Dinge ab.
+
+00:15:18.150 --> 00:15:20.810
+Erfassen Sie Ihre Mitarbeiter, Ihre Standorte und Ihre Inhaltstypen.
+
+00:15:20.810 --> 00:15:26.630
+Sobald diese Zuordnungen klar sind, wirkt das Lebenszyklusmanagement weniger wie ein Haufen Einstellungen und mehr wie ein verbundenes System.
+
+00:15:27.570 --> 00:15:28.410
+Wie die Teile zusammenhängen.
+
+00:15:28.750 --> 00:15:30.150
+Ein Regelwerk für Ihr digitales Büro.
+
+00:15:30.650 --> 00:15:34.970
+Fügen Sie die Teile zusammen und Sie erhalten ein Regelwerk für Ihre Microsoft 300 Investitionhalte.
+
+00:15:35.630 --> 00:15:37.690
+Richtlinien legen die Standardrägen für breite Bereiche fest.
+
+00:15:38.230 --> 00:15:40.910
+Bezeichnungen kümmern sich um einzelne Elemente, die eine besondere Behandlung erfolgen.
+
+00:15:41.130 --> 00:15:44.230
+Bereiche bestimmen, welche Personen, Websites und Gruppen unter einer Richtlinie fallen.
+
+00:15:44.750 --> 00:15:47.070
+Stellen Sie sich vor, ein Mitarbeiter beginnt einen Vertragsentwurf in OneDrive.
+
+00:15:47.590 --> 00:15:50.190
+Er teilt ihn mit Kollegen über Teams, wo das Team die Änderung bespricht.
+
+00:15:51.150 --> 00:15:54.970
+Später wandert die endgültig unterzeichnete Version auf eine SharePoint-Website, wo die Projektdateien hingehören.
+
+00:15:55.510 --> 00:15:58.370
+Der Entwurf und der finale Vertrag können verschiedene Orte durchlaufen, aber
+
+00:15:58.370 --> 00:16:01.190
+die Organisation kann in jeder Phase klare Anweisungen anwenden.
+
+00:16:01.190 --> 00:16:05.990
+Eine umfassende Aufbewahrungsrichtlinie kann eine Grundlage für den Arbeitsbereich des Mitarbeiters bilden.
+
+00:16:06.050 --> 00:16:10.010
+Diese Grundlage deckt gewöhnliche Inhalte ab, ohne dass der Mitarbeiter bei jedem Speichern
+
+00:16:10.010 --> 00:16:12.410
+einer Datei oder Nachricht eine Archivierungsentscheidung treffen muss.
+
+00:16:12.990 --> 00:16:16.090
+Sobald der Vertrag zur finalen unterzeichneten Version wird, kann eine Aufbewahrungsbezeichnung
+
+00:16:16.090 --> 00:16:17.510
+in diesem einen Dokument der längeren Lebensdauer gehen.
+
+00:16:17.850 --> 00:16:19.130
+Der Speicherort hat seine normale Regel.
+
+00:16:19.510 --> 00:16:21.230
+Das spezielle Dokument hat seine eigene Anweisung.
+
+00:16:21.650 --> 00:16:24.970
+Wenn der Mitarbeiter die Abteilung wechselt oder an einen anderen Standort zieht, kann ein adaptiver
+
+00:16:24.970 --> 00:16:29.030
+Bereich die für sein Konto geltende Basisregel basierend auf den Entra-ID gespeicherten Details aktualisieren.
+
+00:16:29.030 --> 00:16:32.310
+Die Richtlinie folgt der Rolle der Person, anstatt sich auf eine alte Liste zu verlassen,
+
+00:16:32.370 --> 00:16:33.810
+deren Aktualisierung jemand vergessen hat.
+
+00:16:34.310 --> 00:16:37.190
+Aufbewahrung schützt auch erforderliche Inhalte, wenn ein Benutzer sie vorzeitig löscht.
+
+00:16:37.610 --> 00:16:41.670
+Der Benutzer mag eine E-Mail, Datei oder Nachricht aus seiner Sicht entfernen, aber die Aufbewahrungspflicht
+
+00:16:41.670 --> 00:16:43.850
+kann im Hintergrund bestehen bleiben, bis ihre Zeit abläuft.
+
+00:16:45.630 --> 00:16:47.270
+Wiederherstellungstools befassen sich mit anderen Problemen.
+
+00:16:47.330 --> 00:16:50.630
+Sie helfen dabei, Inhalte nach versehentlichem Löschen oder ungewollten Änderungen wiederherzustellen.
+
+00:16:51.470 --> 00:16:55.030
+Versionsverläufe, Papierkörbe und andere Wiederherstellungsoptionen dienen, dazu Arbeit zurückzugewinnen,
+
+00:16:55.070 --> 00:16:56.050
+wenn etwas schiefgegangen ist.
+
+00:16:56.050 --> 00:16:58.630
+Bei der Aufbewahrung geht es darum, eine vereinbarte Lebensdauer einzuhalten.
+
+00:16:58.830 --> 00:17:00.670
+Bei der Wiederherstellung geht es darum, einen Fehler rückgängig zu machen.
+
+00:17:00.830 --> 00:17:03.450
+Es ist auch hilfreich zu wissen, was das Datenlebenszyklusmanagement nicht kontrolliert.
+
+00:17:03.870 --> 00:17:05.730
+Die Aufbewahrung bestimmt, wie lange Inhalte erhalten müssen.
+
+00:17:06.390 --> 00:17:08.010
+Sie bestimmt nicht, wer das Dokument öffnen darf.
+
+00:17:08.470 --> 00:17:10.850
+Es entscheidet nicht, ob jemand es mit einer externen Person teilen darf.
+
+00:17:12.110 --> 00:17:14.490
+Vertraulichkeitsbezeichnungen und Data Loss Prevention, oft DLP genannt,
+
+00:17:14.610 --> 00:17:16.530
+regeln solche Schutz- und Freigabekontrollen.
+
+00:17:17.190 --> 00:17:20.170
+Eine Vertraulichkeitsbezeichnung kann Inhalte kennzeichnen und Schutz anwenden.
+
+00:17:20.690 --> 00:17:22.850
+DLP kann riskante Freigaben überwachen oder blockieren.
+
+00:17:23.410 --> 00:17:25.450
+Das Datenlebenszyklusmanagement kümmert sich um die Zeitfrage.
+
+00:17:26.090 --> 00:17:28.990
+Wie lange bleibt dieser Inhalt und was passiert, wenn diese Zeit abgelaufen ist?
+
+00:17:29.310 --> 00:17:30.130
+Das ist das Gesamtbild.
+
+00:17:30.410 --> 00:17:31.370
+Sie versuchen nicht, alles zu behalten.
+
+00:17:31.710 --> 00:17:32.790
+Sie versuchen nicht, alles zu löschen.
+
+00:17:33.170 --> 00:17:36.650
+Sie entscheiden, was bleiben soll, warum es bleiben soll und wann es gezielt gelöscht werden kann.
+
+00:17:37.170 --> 00:17:39.150
+Von dort aus können Sie einen sicheren ersten Plan erstellen,
+
+00:17:39.370 --> 00:17:41.290
+ohne direkt zu einer umfassenden Löschregel zu springen.
+
+00:17:43.050 --> 00:17:43.970
+Konkrete Harnungsempfehlungen.
+
+00:17:44.310 --> 00:17:46.670
+Beginnen Sie damit aufzuzeichnen, wo Ihre Inhalte tatsächlich gespeichert sind.
+
+00:17:47.350 --> 00:17:51.430
+Exchange Online, SharePoint, OneDrive Teams und sogar KI-Interaktionen, falls Sie diese nutzen.
+
+00:17:52.030 --> 00:17:54.390
+Sobald Sie die Standorte kennen, gehen Sie zu jedem Geschäftsinhaber
+
+00:17:54.390 --> 00:17:55.510
+und stellen vier einfache Fragen.
+
+00:17:55.750 --> 00:17:56.510
+Welche Daten existieren?
+
+00:17:56.930 --> 00:17:57.590
+Warum sollten Sie bleiben?
+
+00:17:57.750 --> 00:17:58.510
+Wie lange sollen Sie bleiben?
+
+00:17:58.850 --> 00:18:00.210
+Und was passiert, wenn diese Zeit abgelaufen ist?
+
+00:18:00.390 --> 00:18:01.070
+Fangen Sie klein an.
+
+00:18:01.610 --> 00:18:03.370
+Wählen Sie eine risikoarme, breite Richtlinie
+
+00:18:03.370 --> 00:18:05.730
+und versuchen Sie nicht, am ersten Tag dutzende Ausnahmen zu erstellen.
+
+00:18:06.170 --> 00:18:07.710
+Hier ist ein kurzer Test, um den Überblick zu behalten.
+
+00:18:08.090 --> 00:18:10.030
+Wenn eine Regel für einen Standort gilt, ist das eine Richtlinie.
+
+00:18:10.350 --> 00:18:12.470
+Wenn sie für ein spezielles Element gilt, ist das eine Bezeichnung.
+
+00:18:13.110 --> 00:18:15.130
+Und wenn Sie sich ändern, Dinge folgen, ist das ein adaptiver Bereich.
+
+00:18:15.910 --> 00:18:17.790
+Dimmen Sie sich immer vor der Aktivierung einer Löschung ab
+
+00:18:17.790 --> 00:18:19.910
+und nutzen Sie Prüfprozesse, bei denen ein Mensch entscheiden muss.
+
+00:18:19.910 --> 00:18:23.030
+Benennen Sie jede Richtlinie klar, testen Sie ältere Inhalte sorgfältig
+
+00:18:23.030 --> 00:18:25.050
+und prüfen Sie Überschneidungen mit Rechtsabteilung, Archivierung,
+
+00:18:25.130 --> 00:18:26.290
+Compliance und den Geschäftsinhabern.
+
+00:18:26.930 --> 00:18:28.270
+Wählen Sie diese Woche einen Inhaltstyp.
+
+00:18:28.510 --> 00:18:30.370
+Definieren Sie dessen Lebensdauer in verständlicher Sprache
+
+00:18:30.370 --> 00:18:31.870
+und erstellen Sie dann die Regel um diese Entscheidung herum.

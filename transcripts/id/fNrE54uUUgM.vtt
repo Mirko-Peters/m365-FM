@@ -1,0 +1,1222 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:06.200
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:06.840 --> 00:00:07.860
+Apa sebenarnya log analytics itu?
+
+00:00:08.460 --> 00:00:11.780
+Log analytics adalah lemari arsip untuk segala sesuatu yang dibisikkan sistem Anda satu sama.
+
+00:00:12.140 --> 00:00:16.340
+Setiap masuk, setiap buka file, dan setiap error menjadi catatan di lemari itu dan sendirian.
+
+00:00:16.620 --> 00:00:18.620
+Satu catatan hampir tidak berguna.
+
+00:00:19.240 --> 00:00:24.300
+Tumpuk jutaan catatan itu bersama-sama, dan pola akan muncul seperti akun yang masuk dari dua negara dalam selisih lima menit.
+
+00:00:24.840 --> 00:00:29.100
+Itulah bagian yang tetap tersembunyi, dan itulah alasan mengapa tim keamanan dan pengembang berakhir di sini.
+
+00:00:29.100 --> 00:00:34.200
+Anda tidak perlu menjadi pengembang untuk mengikuti ini karena ada mode klik untuk orang yang belum pernah menulis query.
+
+00:00:34.760 --> 00:00:40.080
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:40.640 --> 00:00:44.280
+Catatan adalah satu baris yang menyatakan sesuatu terjadi pada momen tertentu dan tidak lebih.
+
+00:00:45.020 --> 00:00:48.880
+Seseorang masuk, seseorang membuka file, dan sebuah halaman membutuhkan 4 detik untuk dimuat.
+
+00:00:49.420 --> 00:00:51.380
+Sebuah layanan melakukan start sendiri pada jam 3 pagi.
+
+00:00:51.880 --> 00:00:55.380
+Setiap baris membosankan jika sendirian, itulah mengapa tidak ada yang membacanya satu per satu.
+
+00:00:55.500 --> 00:00:58.660
+Ada perbedaan yang sering membingungkan orang dan perlu diguruskan sejak awal.
+
+00:00:59.100 --> 00:01:01.140
+Azure Monitor mengawas sistem Anda dengan dua cara.
+
+00:01:01.700 --> 00:01:05.560
+Metric adalah angka di dashboard seperti server yang saat ini menggunakan memori 80%.
+
+00:01:05.560 --> 00:01:11.120
+Lock adalah kisah detail tentang apa yang terjadi, seperti siapa yang masuk, apa yang mereka buka, dan apa yang rusak setelahnya.
+
+00:01:11.480 --> 00:01:13.840
+Metric memberitahu Anda ada yang salah dan lock memberitahu Anda alasan.
+
+00:01:14.520 --> 00:01:15.580
+Sekaliannya patut untuk diperhatikan.
+
+00:01:16.160 --> 00:01:21.940
+Catatan tersebut datang dari mana saja termasuk sumber daya Azure, cloud lain, aplikasi Anda sendiri, dan server di lemari kantor.
+
+00:01:21.940 --> 00:01:27.480
+Satu layanan sibuk bisa menulis ribuan baris per jam dan seluruh perusahaan bisa menghasilkan jutaan per hari.
+
+00:01:28.000 --> 00:01:30.540
+Satu kali gagal masuk adalah kejadian biasa yang tidak akan pernah Anda sedang.
+
+00:01:31.080 --> 00:01:37.600
+10 ribu kegagalan masuk dalam satu jam yang diurutkan berdasarkan negara adalah sebuah cerita yang hanya bisa dibaca jika catatan itu disimpan di satu tempat.
+
+00:01:38.080 --> 00:01:39.300
+Itulah tugas utama dari lock analytics.
+
+00:01:39.720 --> 00:01:43.280
+Ia mengumpulkan catatan yang tersebar dari mana-mana dan menaruhnya di tempat yang bisa Anda cari.
+
+00:01:43.820 --> 00:01:44.740
+Bagian jujurnya adalah ini.
+
+00:01:45.200 --> 00:01:47.200
+Lock hanya berguna sebesar kemampuan Anda mencarinya.
+
+00:01:47.200 --> 00:01:51.180
+Dan lemari penuh catatan yang tidak pernah dibuka hanyalah penyimpanan yang Anda bayar tiap bulan.
+
+00:01:51.540 --> 00:01:57.560
+Biaya itu nyata dan kita akan membahasnya nanti karena berapa banyak data yang Anda kirim dan berapa lama Anda menyimpannya adalah bagian menariknya.
+
+00:01:58.880 --> 00:01:59.840
+Di mana small lock ini berasal?
+
+00:02:00.340 --> 00:02:04.720
+Jika itu adalah bahan mentah, sesuatu harus pergi dan mengumpulkannya karena tidak ada yang datang dengan sendirinya.
+
+00:02:05.280 --> 00:02:08.100
+Di sisi Azure, hal tersebut biasanya adalah agen monitor Azure.
+
+00:02:08.660 --> 00:02:14.000
+Anda menginstallnya di mesin virtual atau cluster container dan ia terhubung kembali ke Azure untuk menanyakan apa yang harus dipantau.
+
+00:02:14.000 --> 00:02:20.080
+Jawabannya berasal dari aturan pengumpulan data, yang sebenarnya hanyalah sekumpulan instruksi yang Anda tulis sekali dan digunakan kembali di banyak mesin.
+
+00:02:20.620 --> 00:02:24.760
+Aturan itu menentukan peristiwa mana yang akan dikumpulkan, bentuk yang seperti apa dan ke tabel mana mereka harus dipanggil.
+
+00:02:25.080 --> 00:02:30.300
+Jika Anda pernah menyiapkan aturan untuk menyortir email ke dalam folder, id-nya sama, hanya ditujukan untuk layanan, bukan pesan.
+
+00:02:31.020 --> 00:02:33.000
+Aturan-aturan tersebut juga dapat merusikan data saat masuk.
+
+00:02:33.360 --> 00:02:37.500
+Aturan itu dapat membuang gangguan yang tidak pernah Anda lihat dan membentuk ulang sisanya agar pas di dalam tabel.
+
+00:02:38.200 --> 00:02:41.760
+Membentukkan ulang itu sendiri ditulis dalam bahasa query yang sama yang akan Anda temui dalam beberapa menit.
+
+00:02:41.760 --> 00:02:45.840
+Ingatlah hal itu karena penyaringan lebih awal adalah tuas terbesar yang Anda miliki untuk mengandalkan tanknya.
+
+00:02:46.200 --> 00:02:48.140
+Tidak semua hal ada di Azure dan itu tidak masalah.
+
+00:02:48.660 --> 00:02:53.860
+Jika Anda membuat aplikasi sendiri, antar muka yang disebut API penyerapan log memungkinkannya mengirim catatan secara langsung.
+
+00:02:54.160 --> 00:02:56.920
+Dan ini, menggantikan metode lama yang sudah dihentikan Microsoft.
+
+00:02:58.500 --> 00:03:02.980
+Agen yang sama dapat menjangkau crowdline dan server lokal, jadi lingkungan campuran bukanlah masalah.
+
+00:03:02.980 --> 00:03:07.940
+Jika dunia Anda adalah Microsoft 365 dan bukan Azure, Anda sudah menghasilkan data ini.
+
+00:03:08.500 --> 00:03:12.860
+Setiap pesan tim, setiap dokumen sharepoint yang Anda buka, dan setiap proses masuk menulis catatan audit ke dalam,
+
+00:03:13.280 --> 00:03:15.300
+apa yang disebut Microsoft sebagai log audit terpadu.
+
+00:03:15.800 --> 00:03:20.480
+Defender menambahkan peristiwa keamanannya sendiri, sehingga catatan tetap ada terlepas dari apakah ada yang mengelolanya atau tidak.
+
+00:03:20.960 --> 00:03:26.600
+Pertanyaan sebenarnya adalah apakah catatan itu mendara di tempat yang bisa Anda gunakan atau menumpuk hingga seseorang mengajukan pertanyaan yang tidak bisa lagi Anda jawab.
+
+00:03:26.600 --> 00:03:32.620
+Di dalam ruang kerja dan tabelnya, semua catatan itu membutuhkan tempat penyimpanan, dan di Azure tempat itu disebut ruang kerja.
+
+00:03:33.000 --> 00:03:39.060
+Bayangkan itu sebagai wadah tempat semuanya mendarat, dan tabel di dalamnya sebagai laci berlabel yang menyertir catatan berdasarkan jenisnya.
+
+00:03:39.560 --> 00:03:43.440
+Catat masuk ada di satu laci, angka kinerja di laci lain, dan kesalahan di laci ketiga.
+
+00:03:43.640 --> 00:03:48.240
+Azure membuat laci yang dibutuhkannya secara otomatis, dan Anda dapat menambahkan laci sendiri untuk data yang belum dikenali.
+
+00:03:48.760 --> 00:03:52.480
+Tabel custom layak disebutkan, karena itulah cara Anda memasukkan data yang belum pernah dilihat Microsoft.
+
+00:03:52.480 --> 00:03:59.160
+Anda menjelaskan bentuk catatan Anda sekali, dan setelah itu apapun yang cocok dapat mengalir masuk dan di-query seperti yang lainnya.
+
+00:03:59.720 --> 00:04:02.720
+Setiap catatan juga membawa stempel waktu, saat yang tepat ketika itu terjadi.
+
+00:04:03.360 --> 00:04:06.680
+Detail tunggal itulah yang membuat pertanyaan seperti apa yang berubah tadi malam dapat dijauh,
+
+00:04:06.780 --> 00:04:09.280
+karena Anda selalu bisa mempersempit pencarian keperiode waktu tertentu.
+
+00:04:09.620 --> 00:04:11.800
+Keputusan kecil bagi pemula di sini bisa berdampak pada uang yang nyat.
+
+00:04:12.460 --> 00:04:16.140
+Setiap tabel diberikan sebuah paket, dan paket tersebut mengontrol seberapa mahal data disimpan,
+
+00:04:16.140 --> 00:04:20.160
+seberapa cepat Anda bisa mencarinya, dan berapa cepat Anda bisa mencarinya, dan berapa lama data itu tersimpan.
+
+00:04:20.160 --> 00:04:22.980
+Analytics adalah untuk data yang Anda pantau dengan cermat dan perlu diakses secara es.
+
+00:04:23.140 --> 00:04:25.540
+Jika Anda hanya memeriksa sesuatu saat terjadi kerusakan, itu adalah basic.
+
+00:04:25.900 --> 00:04:28.760
+Auxiliary adalah untuk data bervolume tinggi yang sebagian besar Anda simpan sebagai catat.
+
+00:04:28.940 --> 00:04:30.560
+Satu ruang kerja bisa mencampurkan ketiganya,
+
+00:04:30.820 --> 00:04:34.400
+yang berarti Anda bisa memperlakukan log yang tidak penting dan log yang kritis secara berbeda di tempat yang sub.
+
+00:04:34.500 --> 00:04:36.880
+Selisih harga antara paket-paket tersebut lebih besar dari yang Anda bayar.
+
+00:04:37.160 --> 00:04:40.120
+Gigabyte data yang sama biayanya, sekitar 2 ke 30 cent di analytics,
+
+00:04:40.120 --> 00:04:42.160
+50 cent di basic, dan 5 cent di auxiliary.
+
+00:04:42.860 --> 00:04:45.280
+Itu sekitar 46 kali lebih murah di level terendah,
+
+00:04:45.280 --> 00:04:48.300
+dan ini adalah jenis selisih yang menentukan apakah sebuah proyek terjangkau atau tidak.
+
+00:04:48.640 --> 00:04:51.240
+Masalahnya adalah Anda tidak bisa begitu saja memasukkan semuanya ke laceng terung.
+
+00:04:51.520 --> 00:04:56.200
+Paket murah lebih lambat untuk dicari dan tidak dirancang untuk deteksi real-time yang diandalkan oleh tim keamanan.
+
+00:04:56.760 --> 00:05:00.440
+Setiap tabel adalah pertukaran antara kecepatan, biaya, dan seberapa sering Anda menambah isinya.
+
+00:05:00.860 --> 00:05:03.600
+Jika salah memilih paket, Anda akan membayar lebih untuk data yang jarang dibuka
+
+00:05:03.600 --> 00:05:05.580
+atau memperlambat query yang Anda jalankan setiap pagi.
+
+00:05:05.580 --> 00:05:08.320
+Mengajukan pertanyaan dengan beberapa baris KQL.
+
+00:05:08.880 --> 00:05:12.600
+Wadah yang penuh catatan hanya berguna jika Anda bisa mengajukan pertanyaan padanya
+
+00:05:12.600 --> 00:05:16.520
+dan bahasa yang digunakan disebut KQL, singkatan dari Kusto Query Language.
+
+00:05:17.360 --> 00:05:20.180
+Jangan biarkan namanya membuat Anda takut karena bahasa ini tidak terlihat seperti pemrograman.
+
+00:05:20.580 --> 00:05:24.120
+Bahasa ini terbaca seperti daftar singkat, langkah-langkah yang akan Anda berikan kepada asisten yang sangat sad.
+
+00:05:24.120 --> 00:05:26.980
+Salah satu langkah tersebut dalam bahasa yang sederhana terlihat seperti ini.
+
+00:05:27.060 --> 00:05:30.920
+Mulai dengan tabel masuk, simpan, hanya yang gagal, dan tunjukkan 10 yang terbaru.
+
+00:05:30.920 --> 00:05:35.260
+Dalam KQL, itu terdiri dari 3 atau 4 baris masing-masing dipisahkan oleh pipe,
+
+00:05:35.420 --> 00:05:37.860
+dan pipe hanya berarti, ambil apa yang Anda miliki dan teruskan.
+
+00:05:38.280 --> 00:05:40.680
+Kata kerja yang paling sering Anda gunakan mudah dikenali begitu Anda melihat.
+
+00:05:40.920 --> 00:05:44.260
+Ada satu untuk memfilter, satu untuk menghitung, satu untuk menghitung, satu untuk menghitung,
+
+00:05:44.400 --> 00:05:45.600
+satu untuk mengelompokkan, dan satu untuk.
+
+00:05:45.740 --> 00:05:49.600
+Gabungkan beberapa di antaranya dan Anda beralih dari sejuta catatan ke segelintir yang benar-benar penting.
+
+00:05:49.600 --> 00:05:52.960
+Jika menulis kode terasa sangat menyulitkan, Microsoft membangun cara kedua.
+
+00:05:53.380 --> 00:05:53.620
+Paduh.
+
+00:05:54.500 --> 00:05:57.720
+Mode sederhana memungkinkan Anda melakukan filter, pengurutan, dan pengelompokan
+
+00:05:57.720 --> 00:06:00.640
+dengan klik tanpa mengetik satu baris pun dan hasilnya diperbarui secara langsung.
+
+00:06:01.560 --> 00:06:03.280
+Editor tingkat lanjut tersedia di sampingnya,
+
+00:06:03.460 --> 00:06:05.180
+agar Anda bisa beralih kapanpun Anda merasa siap.
+
+00:06:05.540 --> 00:06:06.620
+Ada dua hal kecil yang perlu diketahui.
+
+00:06:07.020 --> 00:06:09.380
+KQL memperhatikan huruf kapital pada nama tabel dan kolom,
+
+00:06:09.660 --> 00:06:12.360
+jadi satu huruf kecil saja bisa merusak query tanpa alasan yang jelas.
+
+00:06:13.060 --> 00:06:15.340
+Dan query yang mencari semuanya sekaligus akan berjalan lambat,
+
+00:06:15.340 --> 00:06:19.240
+jadi kebiasaan yang efektif adalah memulai dari tabel yang tepat lalu mempersempit pencarian.
+
+00:06:19.820 --> 00:06:21.840
+Gak berbaiknya keahlian ini dapat diterapkan di mana saja.
+
+00:06:22.320 --> 00:06:25.040
+Bahasa yang sama juga digunakan dalam advance hunting di Microsoft Defender.
+
+00:06:25.040 --> 00:06:28.020
+Jadi setelah Anda bisa mengajukan pertanyaan ke satu alat Microsoft,
+
+00:06:28.180 --> 00:06:30.120
+Anda bisa melakukan hal yang sama ke alat lainnya.
+
+00:06:30.780 --> 00:06:34.040
+Mesin dibaliknya sama, itulah sebabnya ingatan otak Anda akan langsung terbiasa.
+
+00:06:34.920 --> 00:06:37.600
+Jika query akhirnya memberikan hasil yang berguna, Anda tidak perlu menyimpannya sendiri.
+
+00:06:38.260 --> 00:06:39.760
+Anda bisa menyematkan hasilnya ke dashboard,
+
+00:06:40.020 --> 00:06:42.500
+menyimpannya untuk nanti, atau memberikannya kepada rekan kerja sebagai detail.
+
+00:06:42.760 --> 00:06:44.360
+Apa yang sebenarnya dilakukan tim dengan alat ini?
+
+00:06:44.840 --> 00:06:48.200
+Dalam praktiknya, orang menggunakannya untuk menjawab pertanyaan selama ini membuat mereka kurang tim.
+
+00:06:48.540 --> 00:06:51.520
+Misalnya, sebuah situs web melangkasi malam sekitar pukul 2 pagi dan tidak ada yang tahu.
+
+00:06:51.740 --> 00:06:54.660
+Alih menebak-nebak, Anda menarik catatan dari jam tersebut
+
+00:06:54.660 --> 00:06:57.940
+mengelompokkannya berdasarkan hal yang terus gagal dan penyebabnya biasanya akan ditungguan menit.
+
+00:06:58.540 --> 00:07:02.640
+Atau ada file penting yang hilang dari situs bersama dan seseorang perlu tahu siapa yang membukanya dan kapan.
+
+00:07:03.400 --> 00:07:06.900
+Catatan audit menyimpan jawabannya bersama dengan akun, waktu, dan perangkat yang digunakan.
+
+00:07:07.580 --> 00:07:09.840
+Tim keamanan menggunakan data yang sama untuk pertanyaan berbeda.
+
+00:07:10.460 --> 00:07:13.460
+Mereka memantau masuknya akun dari negara yang belum pernah dikunjungi oleh anggota tim
+
+00:07:13.460 --> 00:07:16.180
+atau akun yang tiba-tiba mengunduh data jauh lebih banyak dari biasanya.
+
+00:07:16.940 --> 00:07:20.100
+Microsoft Sentinel, produk keamanan yang dibangun di atas ruang kerja yang sama,
+
+00:07:20.200 --> 00:07:23.680
+memantau pola tersebut sepanjang waktu dan memberikan peringatan jika ada yang mencurigakan.
+
+00:07:24.660 --> 00:07:28.980
+Analis kemudian dapat menelusuri catatan mentah tersebut menggunakan KQL yang baru saja kita bahas.
+
+00:07:29.540 --> 00:07:30.760
+Tim operasional juga mengandalkannya.
+
+00:07:31.280 --> 00:07:33.060
+Mereka ingin tahu apakah layanan terus dimulai ulang,
+
+00:07:33.220 --> 00:07:34.820
+apakah penggunaan memori meningkat setiap minggu,
+
+00:07:34.960 --> 00:07:37.460
+atau apakah penerapan sistem merusak sesuatu pada pukul 4 pagi.
+
+00:07:38.400 --> 00:07:40.840
+Microsoft menyediakan tampilan siap pakai bernama Insights
+
+00:07:40.840 --> 00:07:43.680
+yang menjawab banyak pertanyaan tersebut sebelum Anda menulis satu query pun.
+
+00:07:44.320 --> 00:07:47.500
+Ada juga lapisan yang lebih cerdas untuk kasus yang belum terpikirkan untuk dibuatkan aturan.
+
+00:07:47.500 --> 00:07:51.860
+Deteksi anomali bawaan dapat menandai pola yang terlihat tidak wajar dibandingkan ritme biasanya,
+
+00:07:52.020 --> 00:07:54.420
+sehingga Anda dapat menangkap masalah yang sebelumnya tidak Anda sadari.
+
+00:07:55.100 --> 00:07:56.760
+Jika bisnis Anda bergantung pada dashboard,
+
+00:07:57.000 --> 00:07:58.920
+hasil query dapat diekspor langsung ke Power BI,
+
+00:07:59.120 --> 00:08:01.640
+sehingga mereka yang tidak pernah membuka iZer tetap bisa memantau perkembangan.
+
+00:08:02.340 --> 00:08:03.140
+Ada juga peringatan,
+
+00:08:03.620 --> 00:08:06.080
+yaitu query tersimpan yang memberiksa dirinya sendiri sesuai jadwal
+
+00:08:06.080 --> 00:08:07.620
+dan memberi tahu saat ada pola yang muncul.
+
+00:08:08.180 --> 00:08:09.120
+Setelah imbalannya dan ternyata.
+
+00:08:09.660 --> 00:08:12.560
+Setiap pertanyaan tersebut bergantung pada catatan yang dikumpulkan dan disimpan,
+
+00:08:12.560 --> 00:08:14.340
+yang membawa kita ke bagian yang tidak disukai siapapun,
+
+00:08:14.340 --> 00:08:16.340
+yaitu ke mana uang itu sebenarnya pergi.
+
+00:08:17.120 --> 00:08:18.720
+Analitik log tidak gratis dan berkura-kura,
+
+00:08:18.840 --> 00:08:20.220
+sebaliknya hanya akan membuang waktu Anda.
+
+00:08:20.780 --> 00:08:21.560
+Namun modelnya sederhana.
+
+00:08:22.100 --> 00:08:23.720
+Anda membayar untuk volume data yang dikumpulkan
+
+00:08:23.720 --> 00:08:24.860
+dan berapa lama Anda menyimpannya
+
+00:08:24.860 --> 00:08:26.280
+dan membuat ruang kerja tidak dipungut pihak.
+
+00:08:26.680 --> 00:08:28.620
+Setiap gigabyte yang Anda kirim akan muncul dalam tagihan,
+
+00:08:28.780 --> 00:08:30.320
+terlepas dari apakah ada yang melihatnya atau tidak.
+
+00:08:30.760 --> 00:08:32.080
+Volume itulah tempat kejutan berada.
+
+00:08:32.780 --> 00:08:33.340
+Sumber yang aktif,
+
+00:08:33.440 --> 00:08:34.740
+seperti log aplikasi yang panjang
+
+00:08:34.740 --> 00:08:36.540
+atau agen yang melaporkan setiap detak jantung
+
+00:08:36.540 --> 00:08:38.240
+dapat menghasilkan data dalam jumlah sangat besar
+
+00:08:38.240 --> 00:08:39.080
+tanpa disedari siapapun.
+
+00:08:39.400 --> 00:08:41.060
+Kalikan hal itu dengan beberapa ratus mesin
+
+00:08:41.060 --> 00:08:42.580
+dan tagihannya bisa memegak lebih cepat
+
+00:08:42.580 --> 00:08:43.660
+daripada sistem yang dipandalkan.
+
+00:08:43.940 --> 00:08:45.260
+Dua fakta di sini berlawanan dengan narut.
+
+00:08:45.860 --> 00:08:47.660
+Ukuran yang Anda bayar biasanya lebih kecil
+
+00:08:47.660 --> 00:08:49.560
+sekitar seperempat dari peristiwa mentah
+
+00:08:49.560 --> 00:08:50.360
+yang menghasilkannya
+
+00:08:50.360 --> 00:08:51.860
+karena Microsoft memangkas overhead
+
+00:08:51.860 --> 00:08:52.820
+sebelum menagih Anda.
+
+00:08:54.060 --> 00:08:54.780
+Segelintir tabel,
+
+00:08:54.900 --> 00:08:56.600
+termasuk detak jantung dan aktivitas Azure,
+
+00:08:56.840 --> 00:08:58.020
+juga gratis untuk dikirimi data
+
+00:08:58.020 --> 00:09:00.260
+jadi tidak setiap gigabyte memiliki label harga yang sama.
+
+00:09:00.840 --> 00:09:02.500
+Harga juga ditetapkan berdasarkan wilayah
+
+00:09:02.500 --> 00:09:04.260
+sehingga data yang sama bisa memiliki biaya berbeda
+
+00:09:04.260 --> 00:09:05.420
+tergantung di mana ruang kerja Anda.
+
+00:09:05.620 --> 00:09:07.460
+Itu adalah detail yang layak diperiksa
+
+00:09:07.460 --> 00:09:09.120
+sebelum Anda melakukan peluncuran besar-besar.
+
+00:09:09.120 --> 00:09:10.600
+Jebakannya adalah naluri alam.
+
+00:09:11.020 --> 00:09:12.280
+Ketika sesuatu terasa tidak pasti
+
+00:09:12.280 --> 00:09:14.340
+mengumpulkan lebih banyak data terasa lebih apapun.
+
+00:09:14.420 --> 00:09:15.780
+Namun sebagian besar data yang Anda kumpulkan
+
+00:09:15.780 --> 00:09:16.420
+tidak pernah dilihat
+
+00:09:16.420 --> 00:09:18.180
+dan Anda membayar untuk menyimpan setiap bit dari-nya.
+
+00:09:18.600 --> 00:09:19.640
+Tim yang memperlakukan ruang kerja
+
+00:09:19.640 --> 00:09:20.520
+seperti laci barang bekas
+
+00:09:20.520 --> 00:09:21.580
+akhirnya harus membayar bekas tersebut.
+
+00:09:22.080 --> 00:09:23.740
+Solusi yang tepat adalah yang kita sebutkan sebelumnya
+
+00:09:23.740 --> 00:09:25.880
+yaitu memfilter dan membentuk ulang data sebelum disimpan.
+
+00:09:26.360 --> 00:09:27.400
+Jika baris log hanyalah gangguan,
+
+00:09:27.500 --> 00:09:28.320
+Anda tidak akan pernah menggunakan.
+
+00:09:28.620 --> 00:09:30.220
+Buang saja sejak awal dan jangan pernah bayarnya.
+
+00:09:30.880 --> 00:09:32.460
+Microsoft juga memberi Anda batas harian.
+
+00:09:32.900 --> 00:09:34.440
+Batasan tegas yang menghentikan pengumpulan
+
+00:09:34.440 --> 00:09:35.700
+setelah Anda mencapai ambil batas.
+
+00:09:35.880 --> 00:09:37.760
+Ini terdengar seperti jaring pengaman dan memang benar
+
+00:09:37.760 --> 00:09:39.260
+tetapi pandemi Microsoft sendiri memperingatkan
+
+00:09:39.260 --> 00:09:40.140
+Anda tidak terlalu mengandalkan.
+
+00:09:40.480 --> 00:09:41.440
+Saat batas tercapai,
+
+00:09:41.700 --> 00:09:42.900
+pengumpulan berhenti sepenuhnya
+
+00:09:42.900 --> 00:09:44.960
+dan Anda kehilangan visibilitas ke sistem Anda
+
+00:09:44.960 --> 00:09:45.720
+selama sisa hari itu.
+
+00:09:46.080 --> 00:09:47.540
+Itu hasil yang lebih buruk daripada tagihan
+
+00:09:47.540 --> 00:09:48.960
+jika ada sesuatu yang rusak dalam semangat.
+
+00:09:49.640 --> 00:09:50.880
+Berapa lama data Anda bertahan?
+
+00:09:51.180 --> 00:09:52.380
+Biaya dan waktu saling terkait
+
+00:09:52.380 --> 00:09:53.380
+jadi penting untuk memahami
+
+00:09:53.380 --> 00:09:54.880
+berapa lama catatan benar-benar bertahan.
+
+00:09:55.760 --> 00:09:56.740
+Setiap label memberi Anda
+
+00:09:56.740 --> 00:09:57.860
+jendela retensi interaktif
+
+00:09:57.860 --> 00:09:59.980
+cepat tempat Anda dapat menguri data secara instan.
+
+00:10:00.700 --> 00:10:01.660
+Untuk data analitik,
+
+00:10:01.660 --> 00:10:04.120
+jendela waktunya adalah 31 hari secara bawaan
+
+00:10:04.120 --> 00:10:05.600
+dan bertambah menjadi 90 hari
+
+00:10:05.600 --> 00:10:07.000
+jika Microsoft Sentinel diaktifkan
+
+00:10:07.000 --> 00:10:07.720
+di ruang kerja tersebut.
+
+00:10:08.200 --> 00:10:09.400
+Setelah jendela waktu itu berakhir,
+
+00:10:09.500 --> 00:10:10.800
+data tersebut tidak akan hilang.
+
+00:10:10.860 --> 00:10:12.440
+Data berpindah ke penyimpanan jangka panjang
+
+00:10:12.440 --> 00:10:13.080
+yang biayanya murah
+
+00:10:13.080 --> 00:10:14.220
+dan Anda bisa menariknya kembali
+
+00:10:14.220 --> 00:10:14.920
+hanya saat dibutuhkan.
+
+00:10:15.300 --> 00:10:16.780
+Menjaga data agar tetap dapat diquery
+
+00:10:16.780 --> 00:10:18.920
+menelan biaya sekitar 10 sen per gigabyte per bulan
+
+00:10:18.920 --> 00:10:20.080
+sedangkan penyimpanan jangka panjang
+
+00:10:20.080 --> 00:10:21.420
+sekitar 2 sen per gigabyte per bulan.
+
+00:10:21.840 --> 00:10:23.660
+Anda dapat menyimpan data hingga 12 tahun
+
+00:10:23.660 --> 00:10:24.600
+angka yang sangat berarti
+
+00:10:24.600 --> 00:10:25.860
+jika Anda harus menghadapi auditor.
+
+00:10:26.420 --> 00:10:28.000
+Mengambil kembali data lama tidaklah instan
+
+00:10:28.000 --> 00:10:29.340
+dan itulah komprom yang harus Anda buat.
+
+00:10:29.720 --> 00:10:31.380
+Anda menjalankan tugas pencarian
+
+00:10:31.380 --> 00:10:32.100
+yang menjangkau arsip
+
+00:10:32.100 --> 00:10:33.800
+dan menarik catatan yang diminta ke tabel baru
+
+00:10:33.800 --> 00:10:36.320
+agar bisa diquery seperti data lainnya.
+
+00:10:37.980 --> 00:10:39.300
+Waktu Microsoft tidak akan berbeda.
+
+00:10:40.060 --> 00:10:40.880
+Log audit terpadunya
+
+00:10:40.880 --> 00:10:43.480
+menyimpan catatan selama 180 hari secara default.
+
+00:10:43.940 --> 00:10:44.960
+Dulurasinya 90 hari
+
+00:10:44.960 --> 00:10:46.500
+dan berubah pada bulan Oktober 2021.
+
+00:10:47.760 --> 00:10:48.300
+Sementara itu,
+
+00:10:48.500 --> 00:10:49.920
+fitur Advanced Hunting Garefender
+
+00:10:49.920 --> 00:10:52.120
+hanya mencakup sekitar 30 hari data keamanan mentah.
+
+00:10:52.400 --> 00:10:54.080
+Jadi, Anda bisa memiliki 3 penghitung
+
+00:10:54.080 --> 00:10:55.460
+waktu berbeda yang berjalan sekaligus
+
+00:10:55.460 --> 00:10:56.520
+untuk catatan yang terasa seru.
+
+00:10:56.520 --> 00:10:57.860
+Langkah praktisnya adalah
+
+00:10:57.860 --> 00:10:58.740
+menentukan berapa lama
+
+00:10:58.740 --> 00:11:00.260
+setiap jenis catatan harus bertahan
+
+00:11:00.260 --> 00:11:01.040
+tabel demi tabel.
+
+00:11:01.660 --> 00:11:03.440
+Data kepatuhan mungkin perlu disimpan bertahun-tahun
+
+00:11:03.440 --> 00:11:04.520
+sedangkan log debug yang padat
+
+00:11:04.520 --> 00:11:05.420
+mungkin hanya perlu seminggu.
+
+00:11:05.820 --> 00:11:06.780
+Batasan sebenarnya adalah
+
+00:11:06.780 --> 00:11:08.260
+pengaturan default tidak berlaku selamanya
+
+00:11:08.260 --> 00:11:09.480
+dan mencari sesuatu nanti hanya berhasil
+
+00:11:09.480 --> 00:11:10.180
+jika Anda berhasil
+
+00:11:10.180 --> 00:11:11.660
+jika Anda mengatur atensinya sebelum dibutuhkan.
+
+00:11:12.000 --> 00:11:13.940
+Saat Anda mencari catatan dari 8 bulan lalu,
+
+00:11:14.120 --> 00:11:15.460
+keputusan yang seharusnya menyimpannya
+
+00:11:15.460 --> 00:11:16.340
+sudah lama terlewat.
+
+00:11:17.220 --> 00:11:18.160
+Bagaimana hal ini diterapkan
+
+00:11:18.160 --> 00:11:19.380
+di Microsoft 365 dan Azure?
+
+00:11:19.920 --> 00:11:20.520
+Mari kita lihat
+
+00:11:20.520 --> 00:11:21.700
+gambaran besarnya
+
+00:11:21.700 --> 00:11:22.960
+karena bagian-bagiannya menyatu
+
+00:11:22.960 --> 00:11:24.020
+lebih rapi dari yang terlihat
+
+00:11:24.020 --> 00:11:24.900
+karena monitor Anda adalah
+
+00:11:24.900 --> 00:11:26.520
+payung yang mengawasi semua yang berjalan di Azure
+
+00:11:26.520 --> 00:11:27.840
+dan membagi tugas itu menjadi dua.
+
+00:11:28.320 --> 00:11:29.120
+Setengahnya adalah metrik
+
+00:11:29.120 --> 00:11:29.820
+itu angka-angka yang cepat.
+
+00:11:30.280 --> 00:11:31.020
+Tengah lainnya adalah log
+
+00:11:31.020 --> 00:11:32.400
+yang merupakan log analitik.
+
+00:11:32.940 --> 00:11:34.460
+Jadi ketika seseorang menyebut log analitik
+
+00:11:34.460 --> 00:11:35.800
+mereka sebenarnya merujuk pada bagian log
+
+00:11:35.800 --> 00:11:37.120
+dari sistem pemantauan yang lebih besar.
+
+00:11:37.720 --> 00:11:38.840
+Koneksi yang patut diingat adalah
+
+00:11:38.840 --> 00:11:39.560
+Microsoft Sentinel.
+
+00:11:40.100 --> 00:11:41.420
+Ini terlihat seperti produk terpisah
+
+00:11:41.420 --> 00:11:42.780
+dengan nama dan layarnya sendiri
+
+00:11:42.780 --> 00:11:44.100
+tetapi ruang kerjanya adalah
+
+00:11:44.100 --> 00:11:45.360
+ruang kerja log analitik yang sama
+
+00:11:45.360 --> 00:11:47.100
+hanya diaktifkan untuk keamanan.
+
+00:11:47.960 --> 00:11:48.920
+Tempat yang sama yang menyimpan
+
+00:11:48.920 --> 00:11:49.660
+log aplikasi Anda
+
+00:11:49.660 --> 00:11:51.300
+juga dapat menyimpan sinyal keamanan Anda
+
+00:11:51.300 --> 00:11:52.700
+dan analis mengurik keduanya
+
+00:11:52.700 --> 00:11:53.560
+dengan bahasa yang sama.
+
+00:11:54.300 --> 00:11:56.440
+Microsoft 365 memiliki versinya sendiri
+
+00:11:56.440 --> 00:11:58.200
+yang disebut log audit terpadu.
+
+00:11:58.320 --> 00:11:59.200
+Disitulah aktivitas Teams,
+
+00:11:59.420 --> 00:11:59.780
+SharePoint,
+
+00:11:59.980 --> 00:12:01.020
+dan masuk sign-in Anda berada.
+
+00:12:01.800 --> 00:12:02.740
+Ketika sebuah tim perlu
+
+00:12:02.740 --> 00:12:04.000
+menyimpan data tersebut lebih lama
+
+00:12:04.000 --> 00:12:04.840
+dari jendela default,
+
+00:12:05.120 --> 00:12:06.620
+data dapat disalurkan ke alat keamanan
+
+00:12:06.620 --> 00:12:07.640
+melalui sesuatu yang disebut
+
+00:12:07.640 --> 00:12:09.500
+API Aktivitas Management Office 365.
+
+00:12:10.380 --> 00:12:11.340
+Ada pertukaran yang tersembunyi
+
+00:12:11.340 --> 00:12:11.880
+dalam semua ini.
+
+00:12:12.420 --> 00:12:13.340
+Menempatkan data keamanan
+
+00:12:13.340 --> 00:12:14.180
+di ruang kerja yang sama
+
+00:12:14.180 --> 00:12:15.600
+dengan data lain bisa menghemat biaya
+
+00:12:15.600 --> 00:12:16.580
+karena volume yang lebih besar
+
+00:12:16.580 --> 00:12:17.400
+bisa mendapatkan diskon.
+
+00:12:18.000 --> 00:12:19.260
+Diskon itu disebut tingkat komitmen
+
+00:12:19.260 --> 00:12:20.180
+dan cara kerjanya
+
+00:12:20.180 --> 00:12:21.080
+seperti pembelian grosir.
+
+00:12:21.880 --> 00:12:23.100
+Berkomitmenlah pada jumlah harian
+
+00:12:23.100 --> 00:12:24.180
+mulai dari 100GB
+
+00:12:24.180 --> 00:12:25.460
+dan Microsoft akan memotong
+
+00:12:25.460 --> 00:12:27.600
+harga perGB hingga sekitar 30%.
+
+00:12:27.600 --> 00:12:30.280
+Namun, data yang diaktifkan Sentinel
+
+00:12:30.280 --> 00:12:31.340
+dibuat secara berbeda
+
+00:12:31.340 --> 00:12:32.480
+itulah sebabnya banyak tim
+
+00:12:32.480 --> 00:12:33.820
+akhirnya memisahkan keamanan
+
+00:12:33.820 --> 00:12:34.440
+dan operasional
+
+00:12:34.440 --> 00:12:35.400
+ke ruang kerja yang berbeda.
+
+00:12:35.780 --> 00:12:36.980
+Alasan mengapa semua ini penting adalah
+
+00:12:36.980 --> 00:12:38.340
+karena konsep yang Anda pelajari hari ini
+
+00:12:38.340 --> 00:12:39.420
+tidak terbatas pada satu produksi.
+
+00:12:39.940 --> 00:12:40.640
+Ruang kerja yang sama,
+
+00:12:40.800 --> 00:12:41.340
+tabel yang sama,
+
+00:12:41.480 --> 00:12:42.340
+dan bahasa query yang sama
+
+00:12:42.340 --> 00:12:43.740
+terus muncul di seluruh alat Microsoft
+
+00:12:43.740 --> 00:12:44.700
+dan mempelajarinya sekali
+
+00:12:44.700 --> 00:12:46.140
+akan membuahkan hasil di mana saja.
+
+00:12:46.680 --> 00:12:47.800
+Jadi, saat lain kali
+
+00:12:47.800 --> 00:12:48.880
+alat Microsoft meminta Anda
+
+00:12:48.880 --> 00:12:50.380
+untuk mengarahkan sesuatu ke ruang kerja,
+
+00:12:50.520 --> 00:12:51.660
+Anda akan tahu persis apa yang diminta.
+
+00:12:52.080 --> 00:12:53.120
+Anda tidak sedang mempelajari
+
+00:12:53.120 --> 00:12:53.940
+empat produk terpisah,
+
+00:12:54.020 --> 00:12:54.560
+Anda sedang mempelajari
+
+00:12:54.560 --> 00:12:55.640
+satu ide yang terus muncul kembali.
+
+00:12:56.320 --> 00:12:57.340
+Batasan yang jujur
+
+00:12:57.340 --> 00:12:58.500
+dan satu pertanyaan untuk Anda.
+
+00:12:58.620 --> 00:12:59.340
+Sebelum kita selesai,
+
+00:12:59.540 --> 00:13:00.760
+batasan tersebut perlu diketahui
+
+00:13:00.760 --> 00:13:01.960
+karena memahami batasan alat
+
+00:13:01.960 --> 00:13:02.820
+adalah hal yang membuat Anda
+
+00:13:02.820 --> 00:13:03.600
+terhindar dari masalah.
+
+00:13:04.140 --> 00:13:05.300
+Blog analitik hanya dapat menunjukkan
+
+00:13:05.300 --> 00:13:06.000
+apa yang telah dikumpulkan.
+
+00:13:06.700 --> 00:13:07.420
+Jika suatu sistem
+
+00:13:07.420 --> 00:13:08.700
+tidak pernah mengirimkan catatannya,
+
+00:13:08.840 --> 00:13:10.200
+tidak ada query yang akan menciptakannya
+
+00:13:10.200 --> 00:13:11.080
+dan kecerdikan apapun
+
+00:13:11.080 --> 00:13:11.720
+tidak akan menemukan
+
+00:13:11.720 --> 00:13:12.720
+dengan apa yang tidak pernah dicatat.
+
+00:13:13.420 --> 00:13:14.240
+Ini juga bukan tempat
+
+00:13:14.240 --> 00:13:15.560
+untuk menimbun segalanya secara gratis
+
+00:13:15.560 --> 00:13:16.460
+karena volume dan waktu
+
+00:13:16.460 --> 00:13:17.380
+keduanya memiliki harga.
+
+00:13:17.940 --> 00:13:18.660
+Ini bahkan bisa menunjukkan
+
+00:13:18.660 --> 00:13:19.520
+peristiwa yang sama dua kali
+
+00:13:19.520 --> 00:13:20.820
+karena alur kerja mengambil kembali data
+
+00:13:20.820 --> 00:13:22.040
+untuk memastikan data tiba dengan apa.
+
+00:13:22.400 --> 00:13:23.640
+Duplikat biasanya merupakan
+
+00:13:23.640 --> 00:13:24.440
+sistem yang berhati-hati
+
+00:13:24.440 --> 00:13:25.840
+bukan karena query Anda yang salah.
+
+00:13:26.480 --> 00:13:27.520
+Dua batasan lagi perlu diingat.
+
+00:13:28.200 --> 00:13:29.660
+Mencari di setiap tabel sekaligus itu lambat
+
+00:13:29.660 --> 00:13:30.560
+itulah sebabnya mengetahui
+
+00:13:30.560 --> 00:13:31.420
+dari mana harus mulai adalah
+
+00:13:31.420 --> 00:13:32.080
+keterampilan yang nyata.
+
+00:13:32.520 --> 00:13:33.060
+Sementara itu,
+
+00:13:33.220 --> 00:13:34.020
+beratas harian adalah
+
+00:13:34.020 --> 00:13:34.720
+penghentian mutlak
+
+00:13:34.720 --> 00:13:35.620
+dan bukan jeda yang lembut.
+
+00:13:36.260 --> 00:13:36.840
+Capek batas itu
+
+00:13:36.840 --> 00:13:37.580
+dan pengumpulan data
+
+00:13:37.580 --> 00:13:38.860
+akan berhenti selama sisa hari itu
+
+00:13:38.860 --> 00:13:40.120
+yang berarti masalah yang terjadi semalam
+
+00:13:40.120 --> 00:13:41.160
+bisa sama sekali tidak terlihat.
+
+00:13:41.740 --> 00:13:42.700
+Langkah awal yang baik adalah
+
+00:13:42.700 --> 00:13:43.580
+mulai dengan keterangan.
+
+00:13:43.580 --> 00:13:44.660
+Pilih satu sistem yang penting
+
+00:13:44.660 --> 00:13:45.780
+aktifkan pengumpulan data
+
+00:13:45.780 --> 00:13:46.660
+untuk sistem tersebut
+
+00:13:46.660 --> 00:13:47.940
+dan amati apa yang benar-benar muncul
+
+00:13:47.940 --> 00:13:49.020
+sebelum Anda membuka akses
+
+00:13:49.020 --> 00:13:49.520
+untuk semuanya.
+
+00:13:50.140 --> 00:13:50.860
+Versi singkatnya sudah ada.
+
+00:13:51.280 --> 00:13:52.000
+Log adalah catatan
+
+00:13:52.000 --> 00:13:53.020
+tentang sesuatu yang telah terjadi.
+
+00:13:53.320 --> 00:13:53.920
+Ruang kerja adalah
+
+00:13:53.920 --> 00:13:55.100
+tempat catatan tersebut disimpan
+
+00:13:55.100 --> 00:13:56.400
+dan tabel mengurutkannya berdasarkan.
+
+00:13:56.620 --> 00:13:57.620
+Kakek adalah cara Anda
+
+00:13:57.620 --> 00:13:58.460
+mengajukan pertanyaan
+
+00:13:58.460 --> 00:13:59.420
+dan Anda tidak perlu mengulis kode
+
+00:13:59.420 --> 00:14:00.140
+apapun untuk menggunakan.
+
+00:14:00.140 --> 00:14:01.620
+Dua keputusan yang benar-benar
+
+00:14:01.620 --> 00:14:02.360
+membentuk tagihan
+
+00:14:02.360 --> 00:14:03.280
+dan jaring pengaman Anda
+
+00:14:03.280 --> 00:14:04.240
+adalah apa yang Anda pilih
+
+00:14:04.240 --> 00:14:04.860
+untuk dikumpulkan
+
+00:14:04.860 --> 00:14:05.860
+dan berapa lama Anda memilih
+
+00:14:05.860 --> 00:14:06.360
+untuk menyembah.
+
+00:14:06.600 --> 00:14:07.620
+Itu menyisakan satu pertanyaan
+
+00:14:07.620 --> 00:14:08.460
+yang layak untuk dinumpulkan.
+
+00:14:08.540 --> 00:14:09.600
+Di suatu tempat di dunia Anda
+
+00:14:09.600 --> 00:14:10.580
+sebuah sistem sudah merekam
+
+00:14:10.580 --> 00:14:11.380
+semua yang dilakukannya
+
+00:14:11.380 --> 00:14:12.540
+jadi siapa yang sebenarnya membacanya?
+
+00:14:12.820 --> 00:14:14.000
+Jika ini membuat topik tersebut
+
+00:14:14.000 --> 00:14:15.520
+terasa tidak terlalu mengintimidasi
+
+00:14:15.520 --> 00:14:17.080
+berlanggananlah ke M365FM
+
+00:14:17.080 --> 00:14:18.400
+untuk menguasai alat dan pola pikir
+
+00:14:18.400 --> 00:14:19.500
+yang membentuk masa depan dunia kerja.

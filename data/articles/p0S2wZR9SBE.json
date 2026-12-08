@@ -1,0 +1,139 @@
+{
+ "en": {
+  "html": "<p>Microsoft has retired two administrator modules that PowerShell scripts relied on for years, and the replacement is friendlier than its name suggests. The Microsoft Graph PowerShell SDK gives you a consistent set of commands for real Microsoft 365 and Azure work, built on the same Microsoft Graph layer that sits behind many of the admin tools you already click through.</p>\n<p>You don't need to be a developer to use it, and you don't need to memorize anything up front. This guide explains what the SDK does, how sign-in and permissions work, which tasks it handles best, and which pitfalls trip up almost everyone.</p>\n\n<h2>What Is the Microsoft Graph PowerShell SDK?</h2>\n<p>The Microsoft Graph PowerShell SDK is a large collection of commands you type into a PowerShell window. Those commands do real Microsoft 365 work for you. Microsoft builds it as a wrapper around Microsoft Graph, so the commands act as a friendly layer over an interface you never have to touch by hand.</p>\n<p>One detail makes this wrapper less mysterious: the commands are generated directly from the Microsoft Graph interface. When Microsoft adds something new to the platform, a matching command usually appears quickly. You are not learning a frozen tool, but one that keeps pace with the service behind it.</p>\n\n<h3>Why scripts beat clicking</h3>\n<p>The admin center works well for a single small change. The SDK earns its keep when the same small change has to happen a thousand times, identically, without anyone forgetting a step. Imagine adding 200 new employees next month and clicking through menus every afternoon for each one. A short script does the same job before your coffee gets cold.</p>\n\n<h3>Don't let the name scare you</h3>\n<p>SDK stands for Software Development Kit, which sounds like something for programmers. In this case, the kit is simply commands built on plain verbs such as Get, New, Set and Remove. If you have ever typed a command into a terminal, you already have the core skill.</p>\n<p>It also runs almost anywhere. The same commands work on Windows, macOS and Linux, in modern PowerShell 7 as well as in the older Windows PowerShell 5.1 that ships on many machines. A script you write on your laptop can later run on a server without being rewritten.</p>\n<p>There is a practical reason to care beyond curiosity: Microsoft made this the official replacement for the older tools. Learning it now means learning the language in which Microsoft 365 and Azure are increasingly written, and that is a real plus on a résumé.</p>\n\n<h2>How Microsoft Graph Works: One Door, One Key</h2>\n<p>Under the commands sits Microsoft Graph, and understanding it makes everything else fall into place. Think of it as a single front door with a single key. Instead of learning a different address and a different login for every Microsoft service, you learn one address and one key that opens the whole building.</p>\n<p>Two terms deserve a plain definition:</p>\n<ul>\n<li><strong>Endpoint:</strong> the web address your command sends its requests to.</li>\n<li><strong>Token:</strong> a small, short-lived proof of your permission.</li>\n</ul>\n<p>The SDK handles both for you, so you will rarely see either.</p>\n\n<h3>Predictable command names</h3>\n<p>Because the commands are generated from the interface, they follow a fixed pattern. Get-MgUser reads users, New-MgUser creates one, Set-MgUser changes one and Remove-MgUser deletes one. The \"Mg\" in the middle stands for Microsoft Graph. If you can read one command, you can confidently guess hundreds more.</p>\n\n<h3>Reach across services</h3>\n<p>The same address and key open Entra ID (the new name for Azure AD), SharePoint, Exchange, Outlook and Teams. That is why a single tool can list your users, fetch mail settings and post to a Teams channel without juggling five separate logins.</p>\n<p>For beginners, the payoff is simple. A user's account is one command. A list of accounts that haven't signed in for 90 days is one command plus a filter. The data is the same as in the portal, but now you retrieve it by typing.</p>\n<p>One small trick is worth remembering: you can ask Graph for a near-instant count of an entire collection. The question \"how many users do we have?\" is answered immediately instead of scrolling through pages. It is a minor feature that changes how you think about large lists.</p>\n\n<h2>Signing In and Understanding Permissions</h2>\n<p>Everything starts with a single command, Connect-MgGraph, which does two things at once. It asks which permissions you want and then opens a sign-in page where you approve them. That approval step is called consent, and it is the moment you decide what the session may touch.</p>\n\n<h3>Request only what you need</h3>\n<p>The SDK hands you nothing up front. You ask for exactly what you need. A script built to read user profiles cannot suddenly delete mailboxes, because that permission was never granted. If your only goal is a report on who is in the tenant, request a read-only permission for user profiles and nothing else. Even if something goes wrong in the code later, the worst the script can do is read.</p>\n\n<h3>Delegated versus app-only access</h3>\n<p>There are two ways to sign in, and the difference is worth ten seconds of attention:</p>\n<ul>\n<li><strong>Delegated access:</strong> you sign in as yourself, so the tool can only do what you could already do manually.</li>\n<li><strong>App-only access:</strong> no human sits at the keyboard. This is what you need for a job that runs at two in the morning.</li>\n</ul>\n<p>Powerful permissions usually need administrator approval. The first time you request a new permission, the consent screen appears and someone with the right role clicks yes. In many tenants that means an administrator with privileged roles. After that, the tenant remembers the approval, so you don't repeat it every session.</p>\n\n<h3>Helpful commands for permissions</h3>\n<p>Two helpers are worth knowing early. Find-MgGraphCommand takes any command and tells you which permissions it requires. Find-MgGraphPermission works in reverse: start with a permission and see what it unlocks. Instead of guessing between read and write access, you simply ask the tool.</p>\n<p>The other half of the story is discipline. You stay signed in for the whole session, and a powerful session left open on a shared machine is a loose end. Disconnect-MgGraph ends the session and discards the token. Make that a habit from your very first script.</p>\n\n<h2>Your First Commands: From Listing Users to Posting in Teams</h2>\n<p>Once you are signed in, commands read almost like sentences. Each begins with a familiar verb, then \"Mg\", then the object you are working with. Get reads, New creates, Set changes and Remove deletes. The shape stays consistent no matter what you point it at.</p>\n\n<h3>Start simple, then chain steps</h3>\n<p>Get-MgUser returns the people in your organization. When the list grows long, narrow it with a filter, which is just a plain condition in quotation marks, for example when the user principal name matches a certain email address.</p>\n<p>From there you can walk a chain of relationships, and this is where the real strength shows. Ask for a user, then the teams that user belongs to, then list the channels in one of those teams, then post a message to a channel. Each step reuses the identifier from the previous one, which is how the commands link together. In one short sequence you move from identity to collaboration to communication, all with the same sign-in and the same command style.</p>\n\n<h3>Reads versus writes</h3>\n<p>One distinction saves you trouble, because reading and writing carry different risks. Reading retrieves information and a read permission is enough. Writing creates or changes something and needs a write permission, which usually brings the consent screen back.</p>\n<p>You can also shape the response before it arrives. Request only the columns you need and the answer becomes smaller and faster, which matters a great deal when a list runs into the thousands. When the work is done, Disconnect-MgGraph ends the session cleanly.</p>\n<p>Be aware of limits here. Query options vary from one command to the next, and some filters only work if you add an extra setting that tells Graph to be patient with large datasets. If a filter seems to do nothing, it may be failing silently. Always glance at the actual results.</p>\n\n<h2>Everyday Admin Tasks the SDK Handles Best</h2>\n<p>This is the point where the SDK stops being a curiosity and gives you your afternoons back. These are the tasks where it shines:</p>\n<ul>\n<li><strong>Onboarding:</strong> HR sends a spreadsheet of new hires. Instead of creating each account by hand, a script reads the file and creates them in a loop, handling 200 accounts in one pass without typos from tedious copy and paste.</li>\n<li><strong>Licenses:</strong> Every Microsoft 365 license carries a cost, and most organizations have people holding licenses they no longer use. A short script lists who holds which licenses, and a matching script assigns or removes them in bulk. Results like this tend to come up in conversations about finance.</li>\n<li><strong>Cleanup:</strong> Nobody likes this job. It covers accounts of people who left, shared mailboxes nobody owns and groups with no members. The SDK finds this clutter quickly, since it can filter and count thousands of objects in seconds.</li>\n<li><strong>Teams provisioning:</strong> When a new project starts, someone must create the team, add the right people and set up a few standard channels. A script lays out the same structure every time. That consistency is worth more than the clicks saved, because nobody has to remember the checklist.</li>\n</ul>\n\n<h3>Running unattended</h3>\n<p>You can host a script in Azure Automation and let a managed identity sign in for it, which means there is no password sitting in the file for anyone to find. It runs on a schedule, does its work and leaves results wherever you want them.</p>\n<p>Put together, the pattern is clear: the SDK is at its best when a task repeats, touches many records or has to run on a schedule whether anyone is awake or not.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<p>None of the following is a reason to avoid the SDK, but all of them are reasons to go a little slower at the start.</p>\n\n<h3>Permissions that quietly pile up</h3>\n<p>When you sign in interactively, the SDK uses a Microsoft app called Microsoft Graph Command Line Tools, and every new permission you approve is added to that app for your entire tenant. Nobody ever removes permissions that are no longer needed, so the pile grows month after month. At around 140 permissions, sign-in can fail with an error claiming the user canceled it, even though the real cause is the pile itself. The message points at the browser, but the browser is not the problem.</p>\n<p>The fix is to tidy up before you hit the limit. Remove permissions you no longer need, and treat the approved list like a closet rather than a dump. A short review a few times a year keeps sign-in healthy and your tenant honest.</p>\n\n<h3>The beta module</h3>\n<p>The SDK ships in two variants. One talks to the stable service, the other to a preview service where features change without notice. It is tempting to reach for a shiny preview command to finish a task early, but that trade rarely pays off. Preview features can break your script without warning. Keep them for experiments and do real work on the stable side.</p>\n\n<h3>Pagination</h3>\n<p>A list command doesn't return everything at once. It returns one page, often around 100 rows, and then stops, which makes people think data has gone missing. There is a switch that follows the pages for you, and another setting controls how large each page is, so you can balance speed and load.</p>\n\n<h3>Throttling</h3>\n<p>If you hammer Microsoft Graph with too many calls too quickly, it returns an error that essentially says \"too many requests\", plus a header telling you how long to wait. Retrying immediately makes things worse, because every retry still counts against your limit. The good news is that the SDK already knows how to wait and retry, so most of the time you can simply leave it alone.</p>\n<p>For truly huge jobs, there is a separate bulk service built to extract large volumes of data from Microsoft 365 without the limits of everyday commands. Most beginners will never need it, but it is good to know the door exists.</p>\n\n<h3>Asking for every column</h3>\n<p>When you fetch a large list, trim the response to the properties you actually use. A smaller response transfers faster and reads more clearly. Small habits like this separate a script that works from one that works at scale.</p>\n\n<h2>Why the Old Azure AD Modules Disappeared</h2>\n<p>These retirements make sense once you see the bigger picture. The old modules were not shut down because Microsoft grew tired of them. The platform consolidated into Microsoft Graph, and the old tools reached only a part of it.</p>\n<p>The timeline is already history. Microsoft first named March 2024 as the retirement date, then postponed it because the change was so large. Support ended on March 30, 2025, after which the two modules were switched off step by step. MS-Online stopped working for all tenants at the end of May 2025, and Azure AD PowerShell was shut off shortly after July 1, 2025. Tenants received no personal warning, so many scripts simply stopped without any fuss.</p>\n<p>The names changed along with the tools. Everything that used to say Azure AD or MS-Online now says Mg, so Get-AzureADUser becomes Get-MgUser. Microsoft publishes a mapping from old names to new ones, which is the fastest way to translate a script inherited from someone else. It may look like a cosmetic rename, but the rebuild rests on modern authentication, a security upgrade, and that is the real reason this happened. The old sign-in patterns grew riskier, and the new foundation closes doors that had been left open.</p>\n<p>One more option is worth mentioning. A newer module called Microsoft Entra PowerShell was built specifically for Entra ID tasks and is more than 98% compatible with the old Azure AD commands. It even includes a switch that lets many old scripts keep running. That can be the gentler path if you face a mountain of legacy scripts.</p>\n<p>The practical upshot is simple: a script that still calls the old modules is already living on borrowed time. The sooner it moves to the new names, the less painful the switch will be. The mapping makes translation mechanical for most commands, while the awkward ones are better rewritten by hand anyway.</p>\n\n<h2>SDK, Portal, Graph Explorer and Azure: How They Fit Together</h2>\n<p>The same Graph interface you are learning is also used by many Microsoft tools, so this is a side skill that carries over, closer to the common language of the platform.</p>\n<ul>\n<li><strong>Azure:</strong> Scripts live comfortably in services like Azure Automation or an Azure Function, where a managed identity handles sign-in. That identity is an account Azure creates and manages for you, so there is no stored password, nothing to rotate and nothing to lose. It is the grown-up way to run automation, and it is closer than you might think.</li>\n<li><strong>Graph Explorer:</strong> If you prefer to learn by poking around, open Graph Explorer. It is a free browser tool where you type requests and follow the exact call. It is a safe place to troubleshoot before pointing a script at real users, and you can copy what works back into PowerShell.</li>\n<li><strong>The raw interface:</strong> This is the same service underneath the SDK, but it demands more manual work because you assemble requests yourself. The SDK gives you named commands and tidy objects instead. For beginners, that difference is the whole reason to start here.</li>\n<li><strong>The portal:</strong> The choice between clicking and scripting comes down to repetition. For a one-off change, click, since it is faster and requires no writing. When a task repeats or scales beyond a handful of people, a script wins.</li>\n</ul>\n<p>You don't have to commit to one for good, and most people move between them depending on the task in front of them.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use the Microsoft Graph PowerShell SDK for tasks that repeat, touch many records or must run on a schedule.</li>\n<li>Learn the verb pattern (Get, New, Set, Remove) with the \"Mg\" prefix; it lets you guess many commands.</li>\n<li>Sign in with Connect-MgGraph, request only the permissions you need and end every session with Disconnect-MgGraph.</li>\n<li>Use Find-MgGraphCommand and Find-MgGraphPermission to check what a command requires.</li>\n<li>Review and remove unused permissions a few times a year so sign-in doesn't fail on an overloaded app.</li>\n<li>Do real work on the stable module and keep the beta variant for experiments.</li>\n<li>Use the pagination switch for long lists, trim responses to the columns you need and let the SDK handle throttling retries.</li>\n<li>Migrate scripts that still use the old Azure AD or MS-Online modules using Microsoft's name mapping, or consider Microsoft Entra PowerShell for a gentler transition.</li>\n<li>For unattended jobs, host the script in Azure Automation with a managed identity so no password is stored.</li>\n<li>Practice requests in Graph Explorer before running scripts against real users.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>The Microsoft Graph PowerShell SDK is a set of readable, predictable commands that talk to Microsoft 365 and Azure through Microsoft Graph, and it has replaced the older modules retired in 2025. You sign in once, request only the permissions you need and work with simple verbs you already know. If you keep an eye on the four main hurdles (the permission pile, the temptation of preview features, pagination that hides your data and throttling), you avoid most of the problems new users run into. Pick one repetitive task and try automating it this week.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Getting Started with the Microsoft Graph PowerShell SDK",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Connect to Graph",
+     "text": "Run Connect-MgGraph and approve only the permissions your task actually needs."
+    },
+    {
+     "kopf": "Use simple verbs",
+     "text": "Get, New, Set and Remove with the Mg prefix cover reading, creating, changing and deleting."
+    },
+    {
+     "kopf": "Handle long lists",
+     "text": "Use the pagination switch and request only the columns you need."
+    },
+    {
+     "kopf": "Automate repeat tasks",
+     "text": "Onboarding, licenses, cleanup and Teams setup suit scripts, even unattended in Azure Automation."
+    },
+    {
+     "kopf": "Avoid the pitfalls",
+     "text": "Prune old permissions, stay on the stable module and let the SDK handle throttling."
+    },
+    {
+     "kopf": "Disconnect when done",
+     "text": "Run Disconnect-MgGraph to end the session and discard the token."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the Microsoft Graph PowerShell SDK?",
+    "a": "It is a large collection of PowerShell commands that do real Microsoft 365 and Azure work. Built as a wrapper around Microsoft Graph and generated from its interface, it replaces the retired Azure AD and MS-Online modules and runs on Windows, macOS and Linux."
+   },
+   {
+    "q": "Why did the Azure AD and MS-Online PowerShell modules stop working?",
+    "a": "Microsoft consolidated its platform into Microsoft Graph, and the old modules only reached part of it. Support ended March 30, 2025. MS-Online stopped for all tenants at the end of May 2025, and Azure AD PowerShell was shut off shortly after July 1, 2025."
+   },
+   {
+    "q": "How do I sign in to Microsoft Graph PowerShell and which permissions should I request?",
+    "a": "Run Connect-MgGraph, request only the permissions your task needs, and approve them on the consent page. A read-only report needs just a read permission. Powerful permissions may require administrator approval. End the session with Disconnect-MgGraph."
+   },
+   {
+    "q": "What is the difference between Get-AzureADUser and Get-MgUser?",
+    "a": "Get-MgUser is the Microsoft Graph replacement for Get-AzureADUser. Everything that used to say Azure AD or MS-Online now says Mg. Microsoft publishes a mapping of old to new command names, which helps translate inherited scripts."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Delegated vs. App-Only Access",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Delegated access",
+     "punkte": [
+      "You sign in as yourself",
+      "Tool can only do what you could do manually",
+      "Suited to interactive sessions at the keyboard",
+      "Consent screen appears when you request new permissions"
+     ]
+    },
+    "rechts": {
+     "titel": "App-only access",
+     "punkte": [
+      "No human sits at the keyboard",
+      "Needed for jobs that run at two in the morning",
+      "Can run on a schedule in Azure Automation",
+      "A managed identity avoids storing passwords in the script"
+     ]
+    }
+   },
+   {
+    "titel": "Common Pitfalls to Avoid",
+    "typ": "checkliste",
+    "punkte": [
+     "Review approved permissions regularly; around 140 can break sign-in",
+     "Use the stable module for real work, not the beta preview",
+     "Use the paging switch so lists don't stop at about 100 rows",
+     "Don't retry immediately after a 'too many requests' error",
+     "Request only the properties you actually need",
+     "Check filter results, since some filters fail silently",
+     "Run Disconnect-MgGraph when your session is done"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does the 'Mg' in a command like Get-MgUser stand for?",
+    "opts": [
+     "Managed Group",
+     "Microsoft Graph",
+     "Master Gateway",
+     "Modern Guide"
+    ],
+    "a": 1,
+    "why": "The 'Mg' in the middle of each command name stands for Microsoft Graph, giving all commands a predictable naming pattern."
+   },
+   {
+    "q": "Why should you request only the permissions a script actually needs when signing in?",
+    "opts": [
+     "Extra permissions make sign-in slower on every session",
+     "Even if the code goes wrong, a read-only script can only read",
+     "Microsoft charges a fee for each additional permission requested",
+     "Unused permissions are automatically deleted after thirty days"
+    ],
+    "a": 1,
+    "why": "A script granted only read permission cannot delete mailboxes or change data, which limits the damage if something goes wrong later."
+   },
+   {
+    "q": "What can happen when roughly 140 permissions have piled up on the Microsoft Graph Command Line Tools app?",
+    "opts": [
+     "Sign-in may fail with an error claiming the user canceled it",
+     "All stored tokens are permanently deleted from the tenant",
+     "Every command silently switches to the preview beta service",
+     "Administrator approval is skipped for all new permissions"
+    ],
+    "a": 0,
+    "why": "At around 140 accumulated permissions, sign-in can fail with a misleading 'user canceled' error, even though the pile itself is the real cause."
+   },
+   {
+    "q": "How does Get-AzureADUser translate to the new Microsoft Graph PowerShell SDK?",
+    "opts": [
+     "Find-MgUser",
+     "Get-EntraUser",
+     "Get-MgUser",
+     "Get-MsolUser"
+    ],
+    "a": 2,
+    "why": "Commands that used to say Azure AD or MS-Online now say Mg, so Get-AzureADUser becomes Get-MgUser."
+   }
+  ],
+  "h": "2c373d46f3ee94c1"
+ }
+}

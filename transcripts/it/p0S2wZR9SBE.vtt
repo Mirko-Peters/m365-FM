@@ -1,0 +1,964 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:06.400
+Benvenuti al podcast M365FM, in cui esploriamo le persone, le idee e le tecnologie che stanno plasmando il futuro del lavoro.
+
+00:00:07.520 --> 00:00:09.660
+Cos'è in realtà Microsoft Graph PowerShell SDK?
+
+00:00:10.420 --> 00:00:14.760
+Microsoft ha ritirato due dei moduli di amministrazione su cui si basavano gli script di PowerShell per anni.
+
+00:00:15.840 --> 00:00:17.420
+E il sostituto è più intuitivo di quanto sempre.
+
+00:00:18.820 --> 00:00:26.280
+Tale sostituto è Microsoft Graph PowerShell SDK, lo stesso livello di Microsoft Graph che si trova dietro molti degli strumenti di amministrazione su cui fai già click.
+
+00:00:26.280 --> 00:00:32.880
+Benvenuti al podcast M365FM, in cui esploriamo le persone, le idee e le tecnologie che stanno plasmando il futuro del lavoro.
+
+00:00:33.280 --> 00:00:36.880
+Non devi essere uno sviluppatore per usarlo e non devi memorizzare nulla prima di iniziare.
+
+00:00:37.460 --> 00:00:42.280
+Alla fine saprai cosa fa, dove si inserisce Microsoft 365, azzurre gli errori in cui inciampano quasi tutti.
+
+00:00:43.040 --> 00:00:44.080
+Iniziamo con la versione semplice.
+
+00:00:44.600 --> 00:00:52.380
+Microsoft Graph PowerShell SDK è un ampio set di comandi che digiti in una finestra di PowerShell e che svolgono il vero lavoro di Microsoft 365 per te.
+
+00:00:52.700 --> 00:00:53.360
+Questa è l'idea di base.
+
+00:00:53.360 --> 00:00:56.820
+Microsoft lo sviluppa come un wrapper attorno a qualcosa chiamato Microsoft Graph.
+
+00:00:57.240 --> 00:01:00.360
+I comandi sono un livello intuitivo su un'interfaccia che non devi mai toccare con le mani.
+
+00:01:01.880 --> 00:01:03.360
+Un dettaglio rende questo wrapper meno misterioso.
+
+00:01:04.580 --> 00:01:07.280
+I comandi vengono generati direttamente dall'interfaccia di Microsoft Graph.
+
+00:01:07.940 --> 00:01:12.000
+Quando Microsoft aggiunge qualcosa di nuovo alla piattaforma tende ad apparire rapidamente un comando corrispondente.
+
+00:01:12.260 --> 00:01:13.800
+Non stai imparando a usare uno strumento bloccato.
+
+00:01:14.020 --> 00:01:16.400
+Stai imparando a usarlo in modo da tenere passo con il servizio che lo so può.
+
+00:01:16.640 --> 00:01:20.040
+L'interfaccia di amministrazione è probabilmente ciò che immagini per la gestione di Microsoft 365.
+
+00:01:20.040 --> 00:01:22.200
+Per una singola piccola modifica funziona bene.
+
+00:01:22.600 --> 00:01:28.040
+L'SDK si guadagna il suo posto quando la stessa piccola modifica deve essere eseguita mille volte nello stesso modo senza che nessuno dimentichi un paschetto.
+
+00:01:28.380 --> 00:01:32.620
+Immagina di aggiungere 200 novi utenti il mese prossimo, di cliccare sui menu per ognuno di loro ogni pomeriggio,
+
+00:01:32.980 --> 00:01:35.500
+mentre un breve script completa il lavoro prima che il tuo caffè si raffredda.
+
+00:01:35.980 --> 00:01:38.320
+Il nome è la parte più spaventosa, quindi merita di essere smooth.
+
+00:01:38.320 --> 00:01:40.680
+SDK sta per software development kit.
+
+00:01:41.120 --> 00:01:47.720
+Sembra che appartenga ai programmatori, ma in questo caso il kit è composto solo da comandi con verbi comuni come get, new, set e remove.
+
+00:01:48.080 --> 00:01:51.040
+Se hai mai digitato un comando in un terminale, hai già la stoffa per farlo.
+
+00:01:51.480 --> 00:01:52.520
+Inoltre funziona quasi ovunque.
+
+00:01:52.900 --> 00:02:00.540
+Gli stessi comandi funzionano su Windows, Mac, Linux e vengono eseguiti sia nella moderna PowerShell 7 che nel vecchio Windows PowerShell 5.1 fornito con molti computer.
+
+00:02:00.540 --> 00:02:06.060
+Questa gamma è importante perché è uno script che scrivi sul tuo laptop e può essere eseguito su un server in un secondo momento senza essere riscritto.
+
+00:02:06.440 --> 00:02:08.720
+C'è una ragione pratica per cui interessarsene oltre alla curiosità.
+
+00:02:09.200 --> 00:02:14.160
+Microsoft ha reso questo strumento il sostituto ufficiale dei vecchi strumenti, quindi la direzione in cui si sta muovendo l'intera piattaforma.
+
+00:02:14.700 --> 00:02:20.140
+Imparare l'ora significa imparare il linguaggio in cui Microsoft 375 e Azure sono sempre più scritti e questa è una vera e propria riga sul curriculum.
+
+00:02:21.400 --> 00:02:23.060
+L'unica porta d'ingresso è Microsoft Graph.
+
+00:02:23.220 --> 00:02:24.580
+Sotto i comandi c'è Microsoft Graph.
+
+00:02:25.820 --> 00:02:27.900
+Capirlo fa sì che tutto il resto vada al suo posto.
+
+00:02:28.420 --> 00:02:30.220
+Microsoft Graph è una porta d'ingresso con una chiave.
+
+00:02:31.040 --> 00:02:36.960
+Invece di apprendere un indirizzo e un login diversi per ogni servizio Microsoft, impari un singolo indirizzo e una singola chiave che aprono l'intero edificio.
+
+00:02:37.620 --> 00:02:39.820
+Un paio di queste parole meritano definizioni semplici.
+
+00:02:40.520 --> 00:02:44.580
+L'indirizzo è chiamato endpoint, che è semplicemente la posizione web a cui il tuo comando invia la sua richiesta.
+
+00:02:44.980 --> 00:02:48.360
+La chiave è chiamata token, un piccolo percorso di breve durata che dimostra che si autorecede.
+
+00:02:49.020 --> 00:02:51.740
+L'SDK gestisce entrambi per te, quindi raramente li vedi.
+
+00:02:51.740 --> 00:02:56.440
+I comandi stessi vengono generati da quell'interfaccia, quindi seguono uno schema costante che puoi prevedere.
+
+00:02:56.440 --> 00:03:02.080
+Ottieni utente MG, legge gli utenti, nuovo utente MG ne crea uno, imposto utente MG ne modifica uno e ne modifica uno.
+
+00:03:02.480 --> 00:03:04.660
+La piccola MG al centro è l'abbreviazione di Microsoft Graph.
+
+00:03:05.320 --> 00:03:08.660
+Una volta che riesci a leggere un comando puoi fare una solida ipotesi su centinaia di altri.
+
+00:03:09.300 --> 00:03:10.840
+Ciò che rende Graph speciale è la portata.
+
+00:03:10.840 --> 00:03:17.100
+Quello stesso singolo indirizzo e quella stessa singola chiave aprono l'ID di entrata e il nuovo nome per Azure AD più SharePoint, Exchange, Outlook e Teams.
+
+00:03:17.620 --> 00:03:24.340
+Ecco perché un unico strumento puoi elencare i tuoi utenti, estrarre le loro impostazioni di post e pubblicare in un canale Team senza che tu debba destreggiarti tra 5 accessi separati.
+
+00:03:24.820 --> 00:03:26.840
+Per un principiante la vittoria è più semplice a prima vista.
+
+00:03:27.580 --> 00:03:29.820
+Smetti di cercare nei menu per rispondere a domande di base.
+
+00:03:30.440 --> 00:03:31.880
+L'account di ogni utente è un comando.
+
+00:03:32.580 --> 00:03:36.100
+Un elenco di account che non hanno effettuato l'accesso per 90 giorni è un comando più un filtro.
+
+00:03:36.100 --> 00:03:40.340
+I dati sono gli stessi dati che vedi nel portale, solo che ora puoi accedervi digitando.
+
+00:03:41.080 --> 00:03:43.100
+C'è un piccolo trucco che vale la pena ricordare per quei lavori di conteggio.
+
+00:03:43.820 --> 00:03:52.520
+Puoi chiedere a Graph un conteggio quasi istantaneo di un'intera raccolta, il che trasforma la domanda su quanti utenti abbiamo in una risposta che arriva subito invece di una lenta scorrimento delle pagine.
+
+00:03:52.940 --> 00:03:55.520
+È una piccola funzionalità che cambia il modo in cui pensi ai grandi elenchi.
+
+00:03:56.320 --> 00:04:01.340
+Tieni a mente questa idea perché spiegherà qualcosa di più grande più avanti, il motivo per cui Microsoft ha dovuto chiudere i vecchi moduli in primo luogo.
+
+00:04:02.320 --> 00:04:04.360
+Come accedi e cosa significano realmente le autorizzazioni?
+
+00:04:04.360 --> 00:04:08.640
+Tutto inizia con un singolo comando chiamato ConnectMGraph ed esegue due vilasci contemporaneamente.
+
+00:04:09.040 --> 00:04:12.640
+Ti chiede quali autorizzazioni desideri e poi apre una pagina di accesso in cui puoi approvarle.
+
+00:04:13.200 --> 00:04:14.760
+Dalle fasi di approvazione è denominata con sé.
+
+00:04:15.160 --> 00:04:17.360
+È il momento in cui decidi cosa la sessione può toccare.
+
+00:04:17.980 --> 00:04:21.360
+Le autorizzazioni sono la parte su cui le persone si affalette ad intervenire, sono anche la parte di...
+
+00:04:21.360 --> 00:04:23.580
+Nell'SDK non ti viene dato nulla in anticipo.
+
+00:04:24.040 --> 00:04:28.520
+Richiedi esattamente ciò di cui hai bisogno, il che significa che uno script creato per leggere i profili utente
+
+00:04:28.520 --> 00:04:31.980
+non può tranquillamente eliminare le cassette postali perché non gli è mai stato concesso il diritto di fare.
+
+00:04:32.440 --> 00:04:34.020
+Un esempio concreto rende l'idea più chiara.
+
+00:04:34.360 --> 00:04:39.480
+Se il tuo unico obiettivo ha un report su chi si trova nel tenant, chiedi un'autorizzazione di sola lettura sui profili utente e nient'altro.
+
+00:04:39.960 --> 00:04:44.520
+Quella decisione significa che la cosa peggiore che lo script possa fare è leggere, indipendentemente da cosa vada storto più avanti nel codice.
+
+00:04:45.160 --> 00:04:48.760
+Ci sono due modi per effettuare l'accesso e la differenza merita 10 secondi della tua attenzione.
+
+00:04:49.580 --> 00:04:54.200
+L'accesso delegato significa che accedi come te stesso, quindi lo strumento può fare solo ciò che potresti già fare manualmente.
+
+00:04:54.760 --> 00:04:57.500
+L'accesso solo tramite app significa che non c'è un essere umano o una tastiera,
+
+00:04:57.600 --> 00:05:00.940
+che è esattamente ciò che si desidera per un lavoro che viene eseguito alle 2 del mattino mentre tutti dormono.
+
+00:05:00.940 --> 00:05:04.260
+Le autorizzazioni importanti in genere necessitano dell'approvazione di un amministratore.
+
+00:05:04.400 --> 00:05:09.060
+La prima volta che ne richiedi una nuova, viene visualizzata la schermata di consenso e qualcuno con il ruolo giusto fa clic su.
+
+00:05:09.420 --> 00:05:12.340
+In molti tenant ciò significa un amministratore con ruolo privilegiato.
+
+00:05:12.780 --> 00:05:15.640
+Dopodiché il tenant ricorda l'approvazione in modo da non doverla ripetere a ogni stessi.
+
+00:05:15.880 --> 00:05:17.500
+Vale la pena conoscere in anticipo gli utili strumenti.
+
+00:05:17.760 --> 00:05:21.000
+Il comando find my graph accetta qualsiasi comando e ti indica quali autorizzazioni sono necessarie.
+
+00:05:21.140 --> 00:05:24.400
+Quindi invece di indovinare tra accesso in lettura e accesso in scrittura, chiedi allo strumento.
+
+00:05:24.400 --> 00:05:29.960
+Un comando complementare, find my graph, permission, funziona al contrario partendo da un'autorizzazione mostrandoti cosa sblocca.
+
+00:05:30.800 --> 00:05:34.040
+L'altra metà della storia è la disciplina perché rimani connesso per l'intera sessione.
+
+00:05:34.660 --> 00:05:38.920
+Una sessione potente è lasciata aperta sulla macchina condivisa ad un'estremità libera e per chiuderla è necessario un comando.
+
+00:05:39.460 --> 00:05:43.860
+Disconnect my graph termina la sessione e getta via il token, un'abitudine da sviluppare fin dal primo script.
+
+00:05:43.860 --> 00:05:49.740
+I primi comandi, l'elenco degli utenti e la messaggistica dei team, una volta effettuato l'accesso sembrano quasi delle frasi.
+
+00:05:50.600 --> 00:05:54.540
+Tutti iniziano con un verbo familiare, poi le lettere EMG, quindi l'elemento su cui stai lavorando.
+
+00:05:54.860 --> 00:05:57.320
+Ottieni letture e nuove creazioni, imposta modifiche e rimuove eliminazioni.
+
+00:05:57.800 --> 00:06:00.200
+In questo modo la forma rimane coerente indipendentemente da ciò.
+
+00:06:00.540 --> 00:06:02.760
+Inizia con il comando più semplice per percepire lo schema.
+
+00:06:03.560 --> 00:06:05.940
+Ottieni utente e restituisci le persone nella tua organizzazione.
+
+00:06:06.360 --> 00:06:08.300
+E se quell'elenco è lungo lo restringi con un filtro.
+
+00:06:08.480 --> 00:06:11.660
+Un filtro è semplicemente una semplice condizione scritta, tra virgolette,
+
+00:06:11.660 --> 00:06:14.600
+qualcosa come il nome principale dell'utente che corrisponde all'indirizzo email specifico
+
+00:06:14.600 --> 00:06:16.020
+e il comando restituisce la corrispondenza.
+
+00:06:16.520 --> 00:06:20.540
+Da lì puoi seguire una catena di relazioni ed è qui che si manifesta il vero potere.
+
+00:06:21.320 --> 00:06:23.760
+Chiedi a un utente, quindi chiedi a quali team appartiene,
+
+00:06:23.880 --> 00:06:28.020
+quindi elenca i canali all'interno di uno di quei team e infine pubblica un messaggio in un canale.
+
+00:06:28.680 --> 00:06:30.620
+Ogni passaggio è identificatore del passaggio precedente,
+
+00:06:30.720 --> 00:06:32.580
+quindi i comandi si collegano tra loro in questo modo.
+
+00:06:33.100 --> 00:06:34.360
+L'ultimo esempio mostra intervallo.
+
+00:06:34.920 --> 00:06:38.000
+In una breve sequenza sei passato dall'identità alla collaborazione alla comunicazione,
+
+00:06:38.000 --> 00:06:40.340
+tutto con lo stesso accesso e lo stesso stile di comando.
+
+00:06:41.660 --> 00:06:44.020
+Non è cambiato nulla nella sintassi, nonostante il lavoro.
+
+00:06:44.600 --> 00:06:47.940
+Una distinzione ti tiene fuori dai guai perché le letture e le scritture comportano rischi diversi.
+
+00:06:48.300 --> 00:06:50.720
+Una lettura recupera informazioni e necessita di un'autorizzazione di lettura.
+
+00:06:51.020 --> 00:06:54.220
+Una scrittura crea o modifica qualcosa e necessita di un'autorizzazione di scrittura,
+
+00:06:54.300 --> 00:06:56.920
+che è solitamente il punto in cui viene visualizzata di nuovo la schermata di consenso.
+
+00:06:57.060 --> 00:06:58.500
+Puoi anche modellare la risposta prima che arrivi.
+
+00:06:59.220 --> 00:07:02.580
+Richiedi solo le colonne di cui hai bisogno e la risposta diventa più piccola e più veloce,
+
+00:07:02.920 --> 00:07:05.100
+il che è molto importante quando un elenco monta migliaia.
+
+00:07:05.740 --> 00:07:09.680
+Quando il lavoro è terminato, disconnettati, disconnette e termina la sessione in modo pulito.
+
+00:07:09.680 --> 00:07:10.940
+C'è un limite onesto qui.
+
+00:07:11.460 --> 00:07:14.540
+Le opzioni di cui arrivariano da un comando all'altro e alcuni filtri funzionano solo
+
+00:07:14.540 --> 00:07:18.500
+quando aggiungi un'impostazione extra che indica a graph di essere paziente con grandi quantità di dati.
+
+00:07:19.400 --> 00:07:22.180
+Se un filtro sembra non fare nulla, potrebbe non funzionare in silenzio.
+
+00:07:22.520 --> 00:07:24.300
+Dai sempre un'occhiata a cosa è effettivamente tornato indietro.
+
+00:07:24.760 --> 00:07:26.740
+Sostituisci in silenzio i lavori amministrativi quotidiani.
+
+00:07:27.160 --> 00:07:31.480
+Questo è il punto in cui l'SDK smette di essere una curiosità e inizia a restituirti i tuoi pomeriggi.
+
+00:07:31.820 --> 00:07:33.680
+Lascia che ti spieghi quali sono le attività che gestisci meglio.
+
+00:07:33.960 --> 00:07:35.140
+L'onboarding è quello classico.
+
+00:07:35.140 --> 00:07:38.140
+Qualcuno delle risorse umane ti invia un foglio di calcolo con i nuovi assunti
+
+00:07:38.140 --> 00:07:41.740
+e invece di creare ogni account a mano, uno script legge il file e li crea in un ciclo
+
+00:07:41.740 --> 00:07:42.500
+e li crea in un ciclo.
+
+00:07:42.560 --> 00:07:46.540
+Gestisce 200 account in un'unica esecuzione, senza errori di battitura dovuti a copia e incolla.
+
+00:07:47.140 --> 00:07:49.340
+Le licenze vengono dopo ed è lì che si nascondono i soldi.
+
+00:07:49.800 --> 00:07:51.960
+Ogni licenza di Microsoft 365 ha un costo
+
+00:07:51.960 --> 00:07:55.620
+e la maggior parte delle organizzazioni ha persone in possesso di licenze che non usano più.
+
+00:07:56.140 --> 00:07:57.560
+Un breve script le incacchia a cosa
+
+00:07:57.560 --> 00:08:00.300
+e uno script corrispondente assegna o rimuove le licenze in blocco.
+
+00:08:00.300 --> 00:08:03.180
+Questo è il tipo di risultato che emerge in una conversazione finanziaria.
+
+00:08:03.460 --> 00:08:05.620
+La pulizia è il terzo lavoro ed è quello che tutti evitano.
+
+00:08:06.220 --> 00:08:08.700
+L'elenco include account appartenenti a persone che se ne sono andate,
+
+00:08:08.800 --> 00:08:11.800
+cassette postali condivise di cui nessuno è proprietario e gruppi senza più membri.
+
+00:08:12.160 --> 00:08:14.260
+L'SDK individua rapidamente questo disordine
+
+00:08:14.260 --> 00:08:16.300
+perché può filtrare e contare migliaia di oggetti in pochi secondi.
+
+00:08:17.120 --> 00:08:18.740
+Il provisioning di Teams è un altro dei preferiti.
+
+00:08:19.200 --> 00:08:21.360
+Quando inizia un nuovo progetto qualcuno deve creare il team,
+
+00:08:21.440 --> 00:08:23.780
+aggiungere le persone giuste e impostare alcuni canali standard.
+
+00:08:24.300 --> 00:08:26.180
+Uno script fa ridotto allo stesso modo ogni volta.
+
+00:08:26.180 --> 00:08:30.500
+Questa coerenza vale più dei click risparmiati perché nessuno deve ricordare la checklist.
+
+00:08:31.060 --> 00:08:33.160
+Poi c'è il superpotere di eseguirlo senza intervento dell'utente.
+
+00:08:33.400 --> 00:08:36.640
+Puoi ospitare uno script in aggior automation e consentire a un'identità gestita di accedervi,
+
+00:08:36.740 --> 00:08:39.440
+che significa che non ci sono passi o memorizzate nel file che qualcuno può trovare.
+
+00:08:39.760 --> 00:08:41.180
+Viene eseguito in base a una pianificazione,
+
+00:08:41.300 --> 00:08:43.000
+svolge il suo lavoro e lascia un report over request.
+
+00:08:43.280 --> 00:08:44.800
+Metti insieme tutto questo, apparirà uno schema.
+
+00:08:45.120 --> 00:08:47.380
+L'SDK funziona al meglio quando un'attività è ripetitiva,
+
+00:08:47.800 --> 00:08:50.420
+quando tocca multirecord o quando deve essere eseguita in base a una pianificazione
+
+00:08:50.420 --> 00:08:52.120
+indipendentemente dal fatto che qualcuno sia sveglio meglio.
+
+00:08:52.120 --> 00:08:53.000
+E questo è il vero vantaggio.
+
+00:08:53.320 --> 00:08:56.180
+Il problema è che alcune abitudini si ritorcano contro se siete disattenti
+
+00:08:56.180 --> 00:08:58.300
+e sono esattamente quelle che voglio sottoporvi di seguito.
+
+00:08:59.500 --> 00:09:01.500
+Gli errori e i limiti che colpiscono quasi tutti.
+
+00:09:02.220 --> 00:09:04.760
+Ora la parte onesta perché qui che i principianti si scottano.
+
+00:09:05.500 --> 00:09:07.560
+Nessuna di queste ha una ragione per evitare l'SDK,
+
+00:09:07.660 --> 00:09:09.400
+ma tutte sono ragioni per rallentare all'inizio.
+
+00:09:09.400 --> 00:09:12.440
+La prima trappola è l'accumulo di autorizzazioni senza che nessuno se ne accorghi.
+
+00:09:12.920 --> 00:09:14.340
+Quando accedi in modo interattivo,
+
+00:09:14.540 --> 00:09:18.080
+l'SDK utilizza un'app Microsoft denominata Microsoft Graph Command Line Tools
+
+00:09:18.080 --> 00:09:21.460
+e ogni nuova autorizzazione che approvi viene aggiunta a quell'app per l'intero tenant.
+
+00:09:21.460 --> 00:09:24.540
+Nessuno torna mai indietro per rimuovere le autorizzazioni di cui non ha più bisogno,
+
+00:09:24.620 --> 00:09:26.360
+quindi la pila cresce mese dopo mese.
+
+00:09:26.920 --> 00:09:28.380
+Poi un giorno si interrompe in modo confuso.
+
+00:09:28.960 --> 00:09:30.580
+Intorno alle 140 autorizzazioni,
+
+00:09:30.700 --> 00:09:34.020
+l'accesso può non riuscire con un errore che afferma che l'utente ha annullato l'accesso
+
+00:09:34.020 --> 00:09:35.360
+quando la vera causa è l'accumulo stesso.
+
+00:09:35.840 --> 00:09:38.840
+Il messaggio indica il browser e il problema non riguarda minimamente il browser.
+
+00:09:39.480 --> 00:09:41.060
+Ciò rende il pomeriggio davvero sconcertante.
+
+00:09:41.740 --> 00:09:43.740
+La soluzione è fare pulizia prima di sbattere contro un muro.
+
+00:09:44.060 --> 00:09:45.960
+Puoi rimuovere le autorizzazioni di cui non hai più bisogno
+
+00:09:45.960 --> 00:09:49.020
+e vale la pena trattare quell'elenco approvato come un'armadio anziché come una discarica.
+
+00:09:49.420 --> 00:09:50.980
+Una breve revisione un paio di volte all'anno
+
+00:09:50.980 --> 00:09:53.680
+mantiene l'accesso in buone condizioni e il tuo tenant è onesto.
+
+00:09:54.200 --> 00:09:55.840
+La seconda trappola è la versione beta del modo.
+
+00:09:56.260 --> 00:09:57.960
+L'SDK è disponibile in due versioni,
+
+00:09:58.020 --> 00:09:59.420
+una comunica con il servizio stabile
+
+00:09:59.420 --> 00:10:00.720
+e l'altra con un servizio di anteprima
+
+00:10:00.720 --> 00:10:02.560
+in cui le funzionalità possono cambiare senza preavviso.
+
+00:10:03.040 --> 00:10:04.820
+Alle tante ricorrere al comando di anteprima
+
+00:10:04.820 --> 00:10:06.180
+per completare un lavoro in anticipo,
+
+00:10:06.260 --> 00:10:07.740
+ma raramente questo compromesso ripacca.
+
+00:10:08.140 --> 00:10:10.960
+Le funzionalità di anteprima possono interrompere lo script senza preavviso,
+
+00:10:11.800 --> 00:10:14.560
+conservale per gli esperimenti concentrati sul lavoro vero e proprio sul lato stabile.
+
+00:10:15.060 --> 00:10:16.540
+La terza trappola è la paginazione,
+
+00:10:16.760 --> 00:10:18.140
+che inganna quasi tutti la prima volta.
+
+00:10:18.680 --> 00:10:20.560
+Un comando di elenco non ti consegna tutto in una volta.
+
+00:10:21.120 --> 00:10:23.060
+Ti consegna una pagina, spesso di circa 100 righe,
+
+00:10:23.120 --> 00:10:24.400
+e poi si ferma e che fa pensare
+
+00:10:24.400 --> 00:10:26.360
+alle persone che i loro dati siano andati persi.
+
+00:10:27.380 --> 00:10:29.380
+Esiste uno switch che segue le pagine per te
+
+00:10:29.380 --> 00:10:32.100
+e un'altra impostazione contro la dimensione di ciascuna pagina
+
+00:10:32.100 --> 00:10:33.880
+in modo da poter bilanciare velocità e carico.
+
+00:10:34.760 --> 00:10:36.060
+La quarta trappola è la limitazione,
+
+00:10:36.160 --> 00:10:37.480
+ovvero il servizio che si protegge da solo.
+
+00:10:37.480 --> 00:10:41.040
+Se carichi Microsoft Graph con troppe chiamate troppo rapidamente,
+
+00:10:41.220 --> 00:10:42.780
+risponde con un errore che sostanzialmente dice
+
+00:10:42.780 --> 00:10:45.500
+troppe richieste più un'intestazione che ti dice quanto tempo aspettare,
+
+00:10:46.940 --> 00:10:48.360
+riprovare subito peggiora la situazione
+
+00:10:48.360 --> 00:10:50.660
+perché ogni nuovo tentativo viene comunque conteggiato nel limite.
+
+00:10:51.420 --> 00:10:54.060
+La buona notizia è che l'SdK sa già come attendere e riprovare,
+
+00:10:54.140 --> 00:10:55.660
+quindi in più delle volte lo lasci fare,
+
+00:10:56.340 --> 00:10:58.760
+esiste una versione più soft della stessa lezione per i lavori più grandi.
+
+00:10:59.500 --> 00:11:02.840
+Quando devi estrarre enormi quantità di dati da Microsoft 305
+
+00:11:02.840 --> 00:11:05.020
+esiste un servizio bulk separato proprio per questo
+
+00:11:05.020 --> 00:11:07.940
+e non è soggetto agli stessi limiti dei comandi quotidiani.
+
+00:11:08.660 --> 00:11:10.660
+La maggior parte dei principianti non ne avrà mai bisogno,
+
+00:11:10.740 --> 00:11:11.920
+ma è bene sapere che il limite ha una porta.
+
+00:11:12.360 --> 00:11:14.700
+L'ultima trappola è chiedere ogni colonna quando ne servono due.
+
+00:11:15.120 --> 00:11:16.720
+Quando estrai un elenco di grandi dimensioni,
+
+00:11:16.780 --> 00:11:18.640
+riduci la risposta alle proprietà che usi effettivamente
+
+00:11:18.640 --> 00:11:20.520
+perché è una risposta più piccola, viaggio più velocemente,
+
+00:11:20.580 --> 00:11:21.580
+si regge in modo più chiaro.
+
+00:11:22.000 --> 00:11:23.760
+Piccole abitudini come questa distinguono uno script
+
+00:11:23.760 --> 00:11:25.720
+che funziona da uno script che funziona su larga scala oggi.
+
+00:11:26.540 --> 00:11:28.600
+Perché i vecchi moduli di Azure AD sono andati per sempre.
+
+00:11:29.000 --> 00:11:31.340
+Torniamo da dove siamo partiti perché ora il pensionamento ha senso.
+
+00:11:31.340 --> 00:11:33.240
+Quei vecchi moduli non sono stati pensionati
+
+00:11:33.240 --> 00:11:34.820
+perché Microsoft si è stancata di usarli.
+
+00:11:35.140 --> 00:11:36.940
+Sono stati ritirati perché l'intera piattaforma
+
+00:11:36.940 --> 00:11:38.460
+si è consolidata su Microsoft Graph
+
+00:11:38.460 --> 00:11:40.660
+e i vecchi strumenti ne hanno raggiunto solo una parte.
+
+00:11:41.080 --> 00:11:42.180
+La cronologia è ormai storia.
+
+00:11:42.780 --> 00:11:45.880
+Microsoft ha inizialmente indicato marzo 2024 come data di ritiro,
+
+00:11:45.960 --> 00:11:47.940
+poi l'ha posticipata perché il cambiamento era molto ampio.
+
+00:11:48.660 --> 00:11:50.440
+Il supporto è terminato il 30 marzo 2025,
+
+00:11:50.700 --> 00:11:53.000
+dopodiché i due moduli sono stati ritirati uno alla volta.
+
+00:11:53.420 --> 00:11:55.520
+MS Online ha smesso di funzionare per tutti i tenant
+
+00:11:55.520 --> 00:11:57.060
+entro la fine di maggio 2025,
+
+00:11:57.260 --> 00:11:59.140
+Azure AD PowerShell è stato ritirato poco dopo,
+
+00:11:59.140 --> 00:12:00.340
+in un grado di luglio 2025.
+
+00:12:00.340 --> 00:12:02.120
+In cui i tenant non hanno ricevuto un avviso personale,
+
+00:12:02.200 --> 00:12:03.940
+quindi molti script sono stati semplicemente interrotte.
+
+00:12:04.000 --> 00:12:05.620
+I nomi sono cambiati insieme agli strumenti.
+
+00:12:05.720 --> 00:12:08.040
+Tutto ciò che prima diceva Azure AD o MS Online,
+
+00:12:08.240 --> 00:12:12.680
+ora dice MG, quindi GetAzure AD User diventa GetMG User diventa GetMG User.
+
+00:12:12.860 --> 00:12:15.220
+Microsoft pubblica una mappa dai vecchi nomi a quelli nuovi
+
+00:12:15.220 --> 00:12:17.980
+ed è il modo più rapido per tradurre uno script ereditato da qualcun altro.
+
+00:12:19.040 --> 00:12:21.120
+Potresti pensare che si tratti di una ridenominazione cosmetica,
+
+00:12:21.220 --> 00:12:23.660
+ma la ricostruzione viene eseguita con un'autenticazione moderna
+
+00:12:23.660 --> 00:12:24.800
+che è un aggiornamento della sicurezza,
+
+00:12:24.880 --> 00:12:26.460
+ed è questo il vero motivo per cui è venuto il cambiamento.
+
+00:12:26.460 --> 00:12:28.880
+I vecchi modelli di accesso stavano diventando più rischiosi
+
+00:12:28.880 --> 00:12:31.120
+e la nuova base chiude porte che erano rimaste aperte.
+
+00:12:31.520 --> 00:12:32.900
+C'è un'altra cosa che vale la pena menzionare.
+
+00:12:33.140 --> 00:12:35.700
+Un modulo più recente, chiamato Microsoft Entra PowerShell,
+
+00:12:35.760 --> 00:12:37.700
+è stato creato appositamente per l'attività di lì.
+
+00:12:38.080 --> 00:12:41.400
+Entra ed è compatibile per oltre il 98% con i vecchi comandi di Azure AD.
+
+00:12:41.540 --> 00:12:44.260
+Viene persino fornito con uno switch che consente a molti vecchi script
+
+00:12:44.260 --> 00:12:45.560
+di essere eseguiti quasi invariati,
+
+00:12:45.640 --> 00:12:48.160
+il che può essere la strada più agevole se si sta osservando una pila di lavoro legge.
+
+00:12:48.800 --> 00:12:49.980
+La conclusione pratica è semplice.
+
+00:12:49.980 --> 00:12:52.760
+Se si mantiene uno script che chiama ancora i vecchi moduli,
+
+00:12:52.880 --> 00:12:54.500
+sta già vivendo di tempo preso in prestito
+
+00:12:54.500 --> 00:12:55.800
+e prima passa ai nuovi nomi.
+
+00:12:56.140 --> 00:12:57.400
+Meno doloroso sarà il passaggio.
+
+00:12:58.600 --> 00:13:01.120
+La mappa rende la traduzione meccanica per la maggior parte dei comandi
+
+00:13:01.120 --> 00:13:03.280
+e quelli difficili sono comunque meglio riscritti a mano.
+
+00:13:04.440 --> 00:13:06.800
+Per quanto riguarda Azure, il portale Graph Explorer,
+
+00:13:06.920 --> 00:13:09.200
+allontaniamoci per un momento, osserviamo il quadro generale.
+
+00:13:09.900 --> 00:13:11.860
+La stessa interfaccia grafica che stai imparando
+
+00:13:11.860 --> 00:13:13.640
+è quella utilizzata da molti strumenti in Microsoft,
+
+00:13:13.800 --> 00:13:16.120
+quindi non si tratta di un'abilità secondaria che acquisisce e dimentichi.
+
+00:13:16.700 --> 00:13:18.340
+È più vicina al linguaggio condiviso della piatta.
+
+00:13:18.340 --> 00:13:22.760
+Sul lato Azure, questi script risiedono comodamente in servizi come Azure Automation
+
+00:13:22.760 --> 00:13:25.660
+o una funzione di Azure in cui l'identità gestita gestisce l'accesso.
+
+00:13:26.740 --> 00:13:29.500
+Tale identità è un account che Azure crea e gestisce per te,
+
+00:13:29.600 --> 00:13:32.960
+quindi non ci sono password archiviate, nulla da ruotare o da divulgare.
+
+00:13:33.580 --> 00:13:35.220
+Questo è il modo più maturo di eseguire l'automazione
+
+00:13:35.220 --> 00:13:36.980
+ed è alla tua portata prima di quanto pensi.
+
+00:13:37.680 --> 00:13:39.940
+Se preferisci imparare curiosando, apri Graph Explorer.
+
+00:13:40.820 --> 00:13:43.060
+È uno strumento gratuito per browser in cui digiti una richiesta
+
+00:13:43.060 --> 00:13:44.380
+e osservi l'esatta chiamata in corso
+
+00:13:44.380 --> 00:13:45.940
+ed è un posto sicuro in cui modificare le cose
+
+00:13:45.940 --> 00:13:47.940
+prima di indirizzare uno script ad utenti reali.
+
+00:13:47.940 --> 00:13:50.060
+Puoi copiare ciò che funziona e riportarlo in PowerShell.
+
+00:13:50.740 --> 00:13:52.720
+C'è anche l'interfaccia non elaborata nell'SDK
+
+00:13:52.720 --> 00:13:54.360
+ed è utile sapere che esiste.
+
+00:13:55.120 --> 00:13:56.760
+È lo stesso servizio con più lavoro manuale
+
+00:13:56.760 --> 00:13:58.160
+perché assembli tu stesso la richiesta.
+
+00:13:59.180 --> 00:14:01.740
+L'SDK fornisce comandi denominati e oggetti ordinati
+
+00:14:01.740 --> 00:14:03.960
+e per un principiante questa differenza è il motivo principale
+
+00:14:03.960 --> 00:14:05.360
+per cui iniziare da qui.
+
+00:14:05.920 --> 00:14:08.160
+La scelta tra click e scripting si riduce alla ripetizione.
+
+00:14:08.160 --> 00:14:11.580
+Per una modifica o una tantum fai click perché è più veloce
+
+00:14:11.580 --> 00:14:12.860
+e non c'è motivo di scrivere nulla.
+
+00:14:13.640 --> 00:14:16.780
+Un'attività si ripete o si estende a un numero limitato di persone
+
+00:14:16.780 --> 00:14:18.260
+ed è lì che uno script vince.
+
+00:14:19.080 --> 00:14:21.960
+È utile considerare l'SDK come un modo per accedere a uno spazio molto piano.
+
+00:14:22.420 --> 00:14:23.480
+Portare a un altro modo per entrare.
+
+00:14:23.960 --> 00:14:25.520
+Graph Explorer è un luogo in cui esercitarsi
+
+00:14:25.520 --> 00:14:27.180
+e l'interfaccia non elaborata è la stessa
+
+00:14:27.180 --> 00:14:28.540
+con la rimozione delle maniglie intuitive.
+
+00:14:28.540 --> 00:14:30.180
+Non devi sceglierne una per sempre.
+
+00:14:30.300 --> 00:14:32.020
+La maggior parte delle persone passa da una all'altra
+
+00:14:32.020 --> 00:14:33.540
+a seconda del lavoro che hanno di fronte.
+
+00:14:34.360 --> 00:14:35.500
+Cosa ricordare dove andare dopo?
+
+00:14:36.060 --> 00:14:37.200
+Lascia che tiri insieme il filo di scopo.
+
+00:14:37.780 --> 00:14:39.460
+Microsoft Graph PowerShell SDK
+
+00:14:39.460 --> 00:14:42.120
+ha un set di comandi che comunicano con Microsoft 365
+
+00:14:42.120 --> 00:14:43.760
+e Azure tramite Microsoft Graph
+
+00:14:43.760 --> 00:14:46.540
+e ha sostituito i vecchi moduli che sono stati ritirati nel 2025.
+
+00:14:46.840 --> 00:14:47.680
+Si accede una volta sola,
+
+00:14:47.680 --> 00:14:49.540
+si chiedono solo le autorizzazioni necessarie
+
+00:14:49.540 --> 00:14:51.580
+e si usano verbi comuni che si conoscono già.
+
+00:14:52.640 --> 00:14:54.960
+Gli ostacoli da ricordare sono la pila di autorizzazioni,
+
+00:14:55.240 --> 00:14:57.060
+la tentazione delle funzionalità di anteprima,
+
+00:14:57.060 --> 00:14:58.620
+la paginazione che nasconde i dati
+
+00:14:58.620 --> 00:15:00.340
+e la limitazione che punisce l'impazienza.
+
+00:15:01.320 --> 00:15:02.580
+Tieni a mente questi quattro aspetti
+
+00:15:02.580 --> 00:15:04.060
+ed eviterai la maggior parte delle difficoltà
+
+00:15:04.060 --> 00:15:04.920
+che incontrano i nuovi utenti.
+
+00:15:05.340 --> 00:15:06.380
+Ecco la domanda con cui ti lascio.
+
+00:15:07.080 --> 00:15:08.660
+Se potessi assegnare un'attività ripetitiva
+
+00:15:08.660 --> 00:15:10.700
+di Microsoft 365 e non script domani,
+
+00:15:10.820 --> 00:15:11.340
+quale sarebbe?
+
+00:15:11.960 --> 00:15:13.820
+E cosa ti impedisce di provarci questa settimana?
+
+00:15:14.560 --> 00:15:16.340
+Se questo ha reso l'argomento meno intimidatorio,
+
+00:15:16.340 --> 00:15:17.980
+iscriviti a M365FM
+
+00:15:17.980 --> 00:15:19.640
+per padroneggiare gli strumenti e la mentalità
+
+00:15:19.640 --> 00:15:20.860
+che plasmano il futuro del lavoro.

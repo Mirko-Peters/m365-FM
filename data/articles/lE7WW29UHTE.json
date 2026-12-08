@@ -1,0 +1,135 @@
+{
+ "en": {
+  "html": "<p>When a company moves from one AI chatbot to dozens of AI tools, the picture changes quickly. One team adds a support chatbot. Another uses AI to search company documents. A workflow reads an email, extracts a request and sends it to the right system. Soon there are multiple models, agents that can take actions, and tools that reach into business data.</p>\n\n<p>Often each team connects directly to a different AI provider, with its own keys, limits and security rules. Costs become hard to trace, a key can end up in the wrong place, and when an agent calls a tool, nobody may have a clear view of what it is trying to do. This is the problem the Microsoft AI Gateway is designed to solve.</p>\n\n<h2>What Is the Microsoft AI Gateway?</h2>\n\n<p>The Microsoft AI Gateway is a set of Azure API Management capabilities that gives your AI traffic a central control point. Think of your company's AI infrastructure as a modern office building. The AI models are the rooms where the thinking happens. Agents are employees moving through the building, deciding which approved task comes next. Tools are service doors leading to areas such as HR, finance, customer data and internal files.</p>\n\n<p>The AI Gateway is the reception desk and security team at the main entrance. It checks who is coming in, applies the rules and records where requests are going before they reach the rest of the building. You could leave every side door open and hope they are used correctly, or you could guide everyone through one managed entrance.</p>\n\n<h3>How a request travels</h3>\n\n<p>A request follows a simple path. An app, a copilot or an agent sends a request to the gateway. The gateway checks the rules that apply to that caller and then forwards the request to the approved model, tool, agent or business API. When a response comes back, it passes through the gateway again before it reaches the user.</p>\n\n<p>This single path lets a company manage access limits, security checks and logging centrally, without building those controls into every app individually.</p>\n\n<h3>Who does what</h3>\n\n<p>The gateway also separates two jobs that often get mixed together. Application teams focus on the experience people actually use: the support assistant, the document search or the time-saving workflow. Meanwhile, the platform team manages the shared rules in the background. It decides which services are allowed, which identities they may use, how much traffic a project can send and what gets logged. You do not want every team inventing a new security plan for every chatbot.</p>\n\n<h2>What the AI Gateway Manages and What It Is Not</h2>\n\n<p>The gateway can sit in front of several kinds of AI traffic:</p>\n\n<ul>\n<li>Calls to AI models</li>\n<li>Tool calls through the Model Context Protocol (MCP)</li>\n<li>Agent-to-agent (A2A) traffic</li>\n<li>The business APIs your company already uses, for example for order lookups, HR policies or support tickets</li>\n</ul>\n\n<p>That last point matters, because most companies do not need to discard their existing systems to use AI. They need a safe way for AI to interact with those systems, and a gateway helps control that connection.</p>\n\n<p>It is equally important to understand what the gateway is not. It is not a model and does not write answers itself. It is not an agent builder, so you do not use it to design an HR assistant or teach a finance agent its tasks. And it does not replace Microsoft Foundry, where teams create, test and manage AI projects. Foundry helps you work with models and agents, while the Azure API Management AI Gateway governs the traffic those models, agents and tools generate.</p>\n\n<p>You may already know Azure API Management as a way to manage traditional APIs, which are simply a method for one piece of software to request something from another. The AI Gateway extends that idea to AI applications, because AI requests raise new questions. Who used which model? How many tokens were consumed? May this agent call this tool? Should this prompt reach the model at all? The gateway in the middle is the central place to answer them.</p>\n\n<h2>One Endpoint, Many Models: Routing and Capacity</h2>\n\n<p>The first bottleneck appears when every application picks its own model endpoint. If an app connects directly to a single endpoint, that choice is hard-wired into the code, often tied to one provider, one deployment, one Azure region and fixed limits. That works while a project is small. But imagine your support system runs on a model in one region. Months later the model hits its capacity limit, a better model becomes available at lower cost, or your company must move to another region. Without a shared layer, every app team has to change its code, retest and roll out an update.</p>\n\n<p>The gateway gives your applications a stable front door. Requests go there, and the model choice can change behind the scenes without affecting the app. It works like a central company phone number: callers dial one number, even if the call is routed to a different team or office.</p>\n\n<h3>The Unified Model API</h3>\n\n<p>Microsoft is also pursuing a newer approach called the Unified Model API. In simple terms, it lets an application make OpenAI-style requests while the gateway connects them to different model providers in the background. Depending on your setup, a request can go to an Azure OpenAI deployment, a model in Microsoft Foundry, Anthropic, Google Gemini or Amazon Bedrock. Routing follows rules you define rather than options hard-coded in the application.</p>\n\n<p>Note that Microsoft offers the Unified Model API as a public preview. Preview features can change and may not be ready for every production use. Still, the broader pattern does not depend on this one feature: API Management can already sit in front of model endpoints, apply routing rules and help you manage multiple backends.</p>\n\n<h3>Matching the model to the question</h3>\n\n<p>Consider a customer support assistant. Most questions are simple: where is my order, how do I reset my password. A smaller, cheaper model can answer these quickly without unnecessary cost. When a customer asks a long, unusual question that requires reasoning or product knowledge, the gateway can send it to a more capable model. The support app sends requests the same way every time, so developers do not need separate connections for each option.</p>\n\n<h3>Handling capacity</h3>\n\n<p>Model endpoints have limits on how much traffic they can handle in a given period. If every request hits a single deployment, a peak can slow down or block the whole application. A gateway can spread traffic across several approved deployments, redirect requests to another region under load, or use backup routes if an endpoint fails. This is not random distribution; the rules are yours. Customer traffic might get priority on your main model while internal tests use another path, or one region might serve local users while another acts as a backup.</p>\n\n<p>This matters because AI evolves quickly. A model that works well today may not be the best choice next month. If every app talks to its provider directly, switching models becomes a project for every team. With the gateway, the decision lives in one central place.</p>\n\n<h2>Controlling Agents and Tools</h2>\n\n<p>Choosing the right model is only half the job. A model can answer a question, but an agent can decide to take an action that touches real business systems. An agent is software that can look at a task, choose from approved options and call a tool or service to get the work done. An HR agent might look up a leave policy, a support agent might check an order, and a finance agent might prepare a payment request.</p>\n\n<p>That capability is useful, but it changes the risk profile. A wrong answer from a model confuses someone. An agent that uses the wrong tool can expose data, change a record or trigger a process it should never touch.</p>\n\n<h3>MCP and A2A in plain terms</h3>\n\n<p>MCP, the Model Context Protocol, can be thought of as a standard connector. It gives an agent a known way to find and use a company tool, such as a document search service or an order lookup API. Instead of building a custom connection for every agent and every system, teams get a shared pattern. A2A, Agent2Agent, is a standard way for agents to contact each other. A support agent can ask a shipping agent for delivery details instead of trying to understand the shipping system itself.</p>\n\n<p>On paper this is clean. In practice, an agent chain gets complicated when each connection has different access rules, hidden credentials and unknown tools.</p>\n\n<h3>Narrow tools instead of broad access</h3>\n\n<p>The gateway lets you put controls in front of MCP servers and business APIs. Instead of a direct path from an AI application to a database, you expose a small, controlled tool for a specific job. An agent asks, \"check the status of this order,\" and the tool returns only the status, not every order or the full customer record. The gateway checks who is asking before it allows the call.</p>\n\n<h3>Identity and zero trust</h3>\n\n<p>Identity is central to this setup. With Microsoft Entra ID, apps sign in through managed identities instead of sharing provider keys. A managed identity proves who it is without a developer copying a secret into code. Each agent should have its own identity. That lets you see which agent called a tool, revoke access for one agent without affecting others, and apply different rules. An HR agent should not inherit the permissions of a finance agent just because both use AI.</p>\n\n<p>This follows the zero trust principle: verify every request, grant only the access the current task needs, and assume any prompt or tool response could be unsafe. In practice, an agent might be able to read a leave balance but not download the payroll file, or draft a support ticket but not close a case.</p>\n\n<p>The gateway also applies safety checks to prompts and tool traffic. If a request contains harmful content or data that should not leave the system, a policy stops it before it reaches the backend. No filter catches everything, but checking traffic at a shared point is far safer than hoping every agent developer adds the same protection. API Center adds a private catalog of approved APIs and MCP services, so teams find the right tool without digging through old documents or copying unverified web addresses.</p>\n\n<h2>Common Pitfalls: Over-Broad Access and Untrusted Input</h2>\n\n<p>Two failure patterns show why these controls matter. In the first, a finance agent that answers invoice questions should only use an approved invoice lookup tool. But someone gives it broad access to the finance system because that is faster than defining a limited tool. With too much access, the agent could request unnecessary data or start a workflow that should require human approval.</p>\n\n<p>In the second, a user sends a harmless-looking prompt, but hidden instructions in an attached document push the agent to act in ways it should not. The agent is not malicious. It simply had too much freedom while processing untrusted input.</p>\n\n<p>The remedy is the same in both cases: narrow tools, separate identities, limited permissions and checks at a shared control point.</p>\n\n<h2>Token Costs, Limits and Visibility</h2>\n\n<p>AI costs work differently from a normal software license. The meter runs on tokens, which are small pieces of text. A short word may be one token, while a longer word uses more. The model counts everything you send: your question, added instructions, attached documents and the answer it returns. A simple question uses very little. But an agent that reads a long policy document, asks follow-up questions, calls a tool and then writes a detailed answer can consume far more than you expect.</p>\n\n<p>This is why a single busy agent can drain a shared model surprisingly fast. Picture a team testing a new marketing assistant on a Friday afternoon. Someone feeds it a large set of campaign files and asks it to compare, rewrite and summarize them in a loop. Meanwhile, customer support relies on the same model capacity. If the test workload eats the shared quota, the support assistant may slow down or fail when customers need it. The problem is not only the money spent; the wrong workload took capacity from the one that mattered most.</p>\n\n<h3>Limits and quotas</h3>\n\n<p>The Azure API Management AI Gateway can apply limits before this happens. You can set request limits, token limits and quotas for an app, a team, a project or a user. A quota can cover a short window, such as tokens per minute, or a longer period, such as a daily or monthly budget. The marketing assistant gets a budget that fits its purpose, while customer support gets its own allocation and higher priority. If the marketing assistant hits its limit, the gateway can reject or slow its next requests, and support keeps running.</p>\n\n<h3>Seeing who spent what</h3>\n\n<p>Without a shared view, a finance team may receive a large AI bill and ask who used all of this. The answer is hard to find when teams connect directly to services with shared keys. A gateway can record the caller, the model, token usage, response status and the tool calls linked to a request. You can see whether spending came from an HR assistant, a developer test environment, a customer-facing chatbot or an agent that kept retrying after an error, and you can spot unusual patterns such as an application sending much larger prompts than normal. If your team starts with Microsoft Foundry, projects there can use token limits at the project level while the gateway applies traffic rules around them.</p>\n\n<h3>Semantic caching and cost-aware routing</h3>\n\n<p>Semantic caching can also help. If one employee asks where to find the leave policy and moments later another asks where the business travel policy is, the wording differs but the meaning may be close enough for the gateway to reuse a matching earlier answer instead of calling the model again. This can reduce cost and speed up responses, but only for questions where reuse makes sense. You would not cache a request about a current leave balance or order status, since those answers can change.</p>\n\n<p>Routing can save money too: send suitable tasks to a cheaper model, use already reserved capacity before paying for extra usage, and fall back to a backup path when a limit is reached. Still, a gateway does not replace accountability. Teams need budgets, someone must review model answers, and someone must decide whether an agent should exist at all. The gateway provides the meter, the guardrails and the traffic log; it does not make business decisions for you.</p>\n\n<h2>A Request Journey: The HR Assistant Example</h2>\n\n<p>Imagine an HR assistant. An employee asks, \"How many days of parental leave can I take, and can you start the request for me?\" The goal is a quick, helpful answer and then help with the next approved step. The assistant must not reveal salary data, open all personnel files or carry a model provider key in its code.</p>\n\n<ol>\n<li><strong>Sign-in and checks.</strong> Once the employee signs in, the gateway checks who they are, whether they may use the HR assistant and which limits apply to the app. The employee sees only a simple chat window.</li>\n<li><strong>Getting an answer.</strong> A basic policy question goes to the company-approved model endpoint. If that endpoint is busy or reaches a set limit, the gateway can use an approved backup path, so the employee still gets an answer instead of an error.</li>\n<li><strong>Using a tool.</strong> To start the leave request, the agent asks to use an approved MCP tool for leave management. The gateway checks whether this HR agent may call the tool, whether this employee may start this kind of request and whether the action matches the agent's assigned permissions. The tool returns only what the task needs: the leave entitlement, the applicable policy and confirmation that a draft request was created.</li>\n<li><strong>Safety checks.</strong> If the employee pastes text from an external document containing instructions to ignore rules or request confidential information, the gateway can run safety checks before the input reaches the model or a tool, and the same kind of check can inspect a response before it reaches the employee.</li>\n<li><strong>Logging.</strong> Throughout, the request leaves a trace. The company can attribute the tokens to the HR assistant project and see which model handled the question, whether the tool call succeeded, whether anything was blocked and how long it took.</li>\n</ol>\n\n<p>That trace makes support and review much easier. If HR reports that employees cannot create leave requests, the operations team can look for failed tool calls. If a safety rule blocks valid questions, the team can recognize the pattern and refine the policy. If an agent suddenly consumes far more AI capacity than usual, the change becomes visible. And when the company updates a rule, such as an extra check before certain leave requests, the gateway policy can be changed once, without waiting for code updates in every HR app, chatbot and workflow that uses the same controlled path.</p>\n\n<h2>Where to Start With the AI Gateway</h2>\n\n<p>Start small. A gateway becomes useful as soon as AI traffic becomes shared traffic. Pick a single real workload, perhaps a support assistant that already calls a model, or an agent your team is planning for HR, finance or internal document search. Do not try to tackle every model and tool at once; that quickly leads to chaos.</p>\n\n<p>Instead of handing provider keys directly to each application, place that workload's model endpoint behind the Azure API Management AI Gateway. Then set the basics:</p>\n\n<ul>\n<li>Name a clear owner for the workload.</li>\n<li>Use Entra-based access so only the right people or services can reach it.</li>\n<li>Set a token limit that fits the job, no more and no less.</li>\n<li>Turn on logging so you can see what is happening.</li>\n<li>Add a content safety rule that your team can test and review.</li>\n</ul>\n\n<p>Once the model path and access boundaries work, add approved MCP tools one at a time. Each tool should have a narrow task and a clear reason for the agent to use it, with no unnecessary extras. From there, grow from one controlled workload to shared models, tools and agents.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Treat the AI Gateway as the single front door for models, MCP tools, A2A traffic and business APIs.</li>\n<li>Let application teams build the experience while the platform team owns shared rules for access, limits and logging.</li>\n<li>Give apps one stable endpoint so models, regions and providers can change without code changes in each app.</li>\n<li>Expose narrow, task-specific tools instead of broad access to databases or systems.</li>\n<li>Give every agent its own managed identity and only the permissions its task requires.</li>\n<li>Set token limits and quotas per app, team or project so one workload cannot starve another.</li>\n<li>Log callers, models, token usage and tool calls to make costs and incidents traceable.</li>\n<li>Use semantic caching only for questions where reusing an answer is safe, and remember that the Unified Model API is a public preview.</li>\n<li>Start with one real workload and grow step by step.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>As AI spreads across a company, direct connections between every app and every provider turn into unmanaged paths to business data and an ever-longer AI bill. The Microsoft AI Gateway, built on Azure API Management, replaces that sprawl with one controlled entrance where identity, limits, safety checks and logging are applied consistently. It does not write answers, build agents or replace Microsoft Foundry, and it cannot make business decisions for you. What it does provide is the meter, the guardrails and the traffic log you need to run AI responsibly. Begin with one workload, set the basics, and expand from there.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Getting Started with the Microsoft AI Gateway",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Pick one workload",
+     "text": "Choose a single real workload, such as a support assistant, instead of tackling every model and tool at once."
+    },
+    {
+     "kopf": "Route through gateway",
+     "text": "Place the workload's model endpoint behind the Azure API Management AI Gateway instead of sharing provider keys."
+    },
+    {
+     "kopf": "Set the basics",
+     "text": "Name an owner, use Entra-based access, set a token limit, enable logging, add a content safety rule."
+    },
+    {
+     "kopf": "Add narrow tools",
+     "text": "Add approved MCP tools one at a time, each with a focused task and a clear purpose."
+    },
+    {
+     "kopf": "Scale step by step",
+     "text": "Grow from one controlled workload to shared models, tools and agents under the same rules."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the Microsoft AI Gateway?",
+    "a": "The Microsoft AI Gateway is a set of Azure API Management capabilities that gives a company one central control point for AI traffic. It checks who is calling, applies rules, forwards requests to approved models, tools, agents or business APIs, and logs activity centrally."
+   },
+   {
+    "q": "Is the Microsoft AI Gateway a model or an agent builder?",
+    "a": "No. The gateway does not write answers and is not used to design agents. It also does not replace Microsoft Foundry, where teams build and manage AI projects. Instead, it governs the traffic that models, agents and tools generate."
+   },
+   {
+    "q": "How does the AI Gateway control costs and prevent one app from draining shared model capacity?",
+    "a": "It can apply request limits, token limits and quotas per app, team, project or user, over short windows or longer budgets. It also logs callers, models and token usage, so you can trace spending. If one workload hits its limit, others keep running."
+   },
+   {
+    "q": "How does the AI Gateway keep AI agents and tools secure?",
+    "a": "It puts controls in front of MCP servers and business APIs, exposing narrow tools instead of broad system access. Agents sign in with their own Microsoft Entra ID managed identities, following zero trust principles. The gateway also applies safety checks to prompts and tool traffic."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "AI Gateway: What It Is and Is Not",
+    "typ": "vergleich",
+    "links": {
+     "titel": "What the gateway does",
+     "punkte": [
+      "Governs the traffic that models, agents and tools generate",
+      "Applies access limits, security checks and logging centrally",
+      "Routes requests to approved models, tools, agents and business APIs",
+      "Tracks callers, token usage and tool calls for cost visibility"
+     ]
+    },
+    "rechts": {
+     "titel": "What it is not",
+     "punkte": [
+      "Not a model and does not write answers itself",
+      "Not an agent builder for designing HR or finance assistants",
+      "Not a replacement for Microsoft Foundry",
+      "Not a reason to discard existing business systems"
+     ]
+    }
+   },
+   {
+    "titel": "Safe Agent and Tool Access Checklist",
+    "typ": "checkliste",
+    "punkte": [
+     "Route all AI traffic through one managed entrance",
+     "Give each agent its own managed identity via Entra ID",
+     "Expose narrow tools for specific jobs, not broad system access",
+     "Grant only the access the current task needs (zero trust)",
+     "Apply safety checks to prompts and tool traffic at the gateway",
+     "Set token limits and quotas per app, team, project or user",
+     "Publish approved APIs and MCP services in a private API Center catalog"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the main role of the Microsoft AI Gateway in a company's AI setup?",
+    "opts": [
+     "It acts as a central control point for AI traffic",
+     "It writes answers to user questions as a language model",
+     "It lets teams design and train new AI agents",
+     "It replaces Microsoft Foundry for testing AI projects"
+    ],
+    "a": 0,
+    "why": "The gateway governs traffic to models, tools, agents and APIs. It is not a model, an agent builder, or a replacement for Foundry."
+   },
+   {
+    "q": "Why does the article recommend giving each agent its own identity?",
+    "opts": [
+     "It makes agents respond faster to user prompts",
+     "It lets one agent inherit permissions from another agent",
+     "It allows access to be tracked and revoked per agent",
+     "It removes the need for any security checks"
+    ],
+    "a": 2,
+    "why": "Separate identities show which agent called a tool and allow revoking one agent's access without affecting others."
+   },
+   {
+    "q": "How can the gateway protect customer support when a marketing test consumes lots of tokens?",
+    "opts": [
+     "By deleting the marketing assistant's campaign files",
+     "By applying token limits and quotas per app or team",
+     "By switching off all models during busy periods",
+     "By forcing both teams to share one single budget"
+    ],
+    "a": 1,
+    "why": "Quotas give each workload its own budget, so a limited marketing assistant cannot starve the support assistant."
+   },
+   {
+    "q": "Which kind of request is NOT suitable for semantic caching, according to the article?",
+    "opts": [
+     "Where to find the business travel policy",
+     "How to find the company leave policy",
+     "A question about a current order status",
+     "A general question with a stable answer"
+    ],
+    "a": 2,
+    "why": "Answers like order status or leave balance can change, so reusing an earlier cached answer would be wrong."
+   }
+  ],
+  "h": "d81482352386fc31"
+ }
+}

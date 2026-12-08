@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-25
 topics: [azure-management-group, azure-subscription]
+video: KkTS4edTVQM
+video_title: "Azure Management Groups & Subscriptions: The Ultimate Guide"
+video_date: 2026-12-02
 keypoints:
   - "Portal path: All services > Management + governance > Management Groups > Add management group. The ID is not editable after creation and the display name can change at any time."
   - "A directory supports 10,000 management groups and a tree supports up to six levels of depth, not counting the root or subscription level."

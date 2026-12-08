@@ -1,0 +1,4207 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:01.600
+Authentifizierung klären und veröffentlichen.
+
+00:00:01.920 --> 00:00:04.340
+Es ist nützlich, schnell zu erstellen und beherrscht die Grundlagen gut.
+
+00:00:04.880 --> 00:00:06.860
+Aber SaaS auf Unternehmensebene in echtem Maßstab.
+
+00:00:07.500 --> 00:00:10.180
+Mandantenfähige Workloads über hunderte Kunden hinweg, Millionen von Datensätzen,
+
+00:00:10.280 --> 00:00:12.460
+prüfungssichere Datensätzen, prüfungssichere Datenisolierung.
+
+00:00:12.560 --> 00:00:13.840
+Da greift man normalerweise zur Infrastruktur.
+
+00:00:14.340 --> 00:00:14.960
+Das ist die Annahme.
+
+00:00:15.640 --> 00:00:18.400
+Eine kleine Gruppe von Architekten beweist still und leise das Gegenteil.
+
+00:00:18.900 --> 00:00:22.360
+Sie bauen globale, mandantenfähige SaaS direkt auf Powerpages, nicht als Prototyp,
+
+00:00:22.440 --> 00:00:24.920
+nicht als Proof of Concept, sondern in der Produktion mit zahlenden Kunden
+
+00:00:24.920 --> 00:00:26.900
+und Sicherheitsüberprüfungen auf Unternehmensebene.
+
+00:00:26.900 --> 00:00:30.680
+Die Engine, die dies ermöglicht, ist kein Workaround und kein Hack.
+
+00:00:31.340 --> 00:00:34.400
+Es ist ein Tabellentyp, der seit zwei Jahren in Dataverse integriert ist,
+
+00:00:34.540 --> 00:00:37.860
+auf Azure Cosmos DB basiert und speziell für Skalierungen entwickelt wurde,
+
+00:00:37.940 --> 00:00:40.360
+die alles andere auf der Plattform in die Knie zwingen würden.
+
+00:00:41.300 --> 00:00:43.980
+In den nächsten 100 Minuten erfahren Sie genau, wie diese Architektur funktioniert,
+
+00:00:44.120 --> 00:00:46.160
+wo sie an Grenzen stößt und wie man sie richtig aufbaut.
+
+00:00:46.920 --> 00:00:49.460
+Wenn Sie mehr von dieser Art tiefgehender technischer Strategien wollen,
+
+00:00:50.000 --> 00:00:52.320
+abonnieren Sie den M365FM Podcast.
+
+00:00:53.040 --> 00:00:54.060
+Genau das machen wir in jeder Episode.
+
+00:00:54.060 --> 00:00:57.140
+Warum stoßen Standard-Dataverse-Tabellen bei Skalierungen Grenzen?
+
+00:00:57.600 --> 00:01:00.060
+Bevor wir zur Lösung kommen, müssen wir den Fehlermodus präzise benennen,
+
+00:01:00.260 --> 00:01:03.480
+denn die Aussage, Standard-Dataverse-Tabellen skalieren nicht, ist zu vage, um hilfreich zu sein.
+
+00:01:04.140 --> 00:01:05.520
+Für viele Dinge skalieren sie hervorragend.
+
+00:01:06.060 --> 00:01:06.920
+Das Problem ist spezifisch.
+
+00:01:07.680 --> 00:01:09.600
+Standard-Dataverse-Tabellen basieren auf Azure SQL.
+
+00:01:10.420 --> 00:01:10.880
+Ist keine Schwäche.
+
+00:01:11.580 --> 00:01:14.700
+Es ist eine bewusste Designentscheidung für die Workloads, für die Dataverse entwickelt wurde.
+
+00:01:14.700 --> 00:01:19.260
+Transaktionale, Relationale CRM-Daten, Konten, Kontakte, Verkaufschancen, Fälle, moderate Volumina,
+
+00:01:19.640 --> 00:01:22.480
+komplexe Beziehungen, umfangreiche Geschäftslogik, Modellgestellte, Benutzeroberflächen,
+
+00:01:22.680 --> 00:01:23.760
+Modellgestellte, Benutzeroberflächen.
+
+00:01:24.020 --> 00:01:25.440
+Azure SQL bewältigt das extrem gut.
+
+00:01:25.860 --> 00:01:28.300
+Die Obergrenze wird sichtbar, wenn man es für etwas anderes einsetzt.
+
+00:01:29.020 --> 00:01:33.160
+Wenn man beginnt, Telemetriedaten zu erfassen, Aktivitätsprotokolle pro Benutzer und Sitzung zu speichern
+
+00:01:33.160 --> 00:01:36.940
+und einen Prüfpfad zu erstellen, der für jede relevante Aktion über hunderte Mandanten hinweg einen Datensatz schreibt.
+
+00:01:36.940 --> 00:01:39.280
+Die Abrufoperationen werden langsamer.
+
+00:01:40.300 --> 00:01:44.560
+Massenschreibvorgänge, bei denen tausende Datensätze in einem einzigen Vorgang erstellt oder aktualisiert werden,
+
+00:01:44.660 --> 00:01:47.280
+verteilen sich nicht auf eine horizontale Infrastruktur, weil es keine gibt.
+
+00:01:47.940 --> 00:01:50.140
+Es handelt sich um eine SQL-Instanz, die nach oben skaliert.
+
+00:01:50.700 --> 00:01:51.880
+Nun fügen wir Mandantenfähigkeit hinzu.
+
+00:01:52.960 --> 00:01:55.220
+Hunderte Mandanten, die sich denselben relationalen Speicher teilen,
+
+00:01:55.380 --> 00:01:57.960
+erzeugen das, was Infrastrukturteams als Neusinnäbe-Effekte bezeichnen.
+
+00:01:58.720 --> 00:02:02.980
+Ein Mandant führt einen Bericht aus und die Benutzer eines anderen Mandanten erleben verschlechterte Antwortzeiten.
+
+00:02:03.480 --> 00:02:06.260
+Die Workloads konkurrieren um denselben Pool an SQL-Ressourcen
+
+00:02:06.260 --> 00:02:09.620
+und es gibt keinen partitionssensitiven Mechanismus, um sie auf der Speicherebene zu isolieren.
+
+00:02:10.440 --> 00:02:13.460
+Man kann zwar zeilenbasierte Sicherheit auf der Dataverse-Ebene implementieren.
+
+00:02:13.860 --> 00:02:17.440
+Was man auch sollte, aber das ändert nichts an der zugrunde liegenden Konkurrenz auf Datenbank-Ebene.
+
+00:02:18.160 --> 00:02:18.840
+Hier wird es teuer.
+
+00:02:19.560 --> 00:02:23.820
+Dataverse-Speicher wird nicht wie Azure Blob Storage oder eine herkömmliche verwaltete Datenbank bepreist.
+
+00:02:24.460 --> 00:02:29.820
+Die Datenbank-Kapazität kostet etwa 40 US-Dollar pro Gigabyte und Monat nicht pro Terabyte, sondern pro Gigabyte, sondern pro Gigabyte.
+
+00:02:30.260 --> 00:02:34.500
+Wenn Ihre SaaS-Plattform ein Terabyte an Daten in Standard-Dataverse-Tabellen ansammelt,
+
+00:02:34.500 --> 00:02:40.840
+was für eine Multitenant-Plattform, die Betriebshistorien, Aktivitätsprotokolle und Audit-Ereignisse speichert, keine unrealistische Zahl ist,
+
+00:02:41.000 --> 00:02:46.720
+sind das allein über 40.000 US-Dollar pro Monat für zusätzlichen Speicherplatz, noch vor Rechenleistung, Lizenzen oder anderen Kosten.
+
+00:02:47.860 --> 00:02:49.740
+Diese Zahl beendet Diskussionen meister schnell.
+
+00:02:50.300 --> 00:02:52.800
+Und hier liegt das strukturelle Problem, das dem Kostenproblem zugrunde liegt.
+
+00:02:53.180 --> 00:02:54.940
+Dies ist kein Problem, das man einfach wegoptimieren kann.
+
+00:02:55.300 --> 00:02:59.840
+Sie können Abfragen optimieren, Indizes hinzufügen, alte Datensätze archivieren und Daten auf Bewahrungsrichtlinien implementieren.
+
+00:03:00.240 --> 00:03:01.260
+All das hilft nur am Rande.
+
+00:03:01.260 --> 00:03:03.880
+Aber das grundlegende Missverhältnis ist architektonischer Natur.
+
+00:03:04.340 --> 00:03:06.780
+Azure SQL ist für ein bestimmtes Arbeitslastmuster optimiert.
+
+00:03:06.860 --> 00:03:09.020
+Relational, transaktional, bei moderatem Volumen.
+
+00:03:09.160 --> 00:03:13.560
+Das sich grundlegend von dem unterscheidet, was eine hochvolumige, schreibintensive Multitenant-SaaS-Plattform erzeugt.
+
+00:03:14.540 --> 00:03:18.620
+Die Investionsmuster sind anders, die Abfragemuster sind anders, die Verteilungsanforderungen sind anders.
+
+00:03:19.080 --> 00:03:23.840
+Ebenso die Speichergrenzen, der Leistungsabfall bei Massenvorgängen und die Konkurrenz durch laute Nachbarn zwischen den Mandanten.
+
+00:03:23.840 --> 00:03:31.380
+Das sind keine Fehler in der SQL-Schicht von Dataverse, sondern das korrekte Verhalten einer relationalen Engine, von der etwas verlangt wird, wofür sie nicht konzipiert wurde.
+
+00:03:31.900 --> 00:03:34.060
+Das ist die Diagnose, nicht etwa, dass Dataverse langsam wäre.
+
+00:03:34.900 --> 00:03:44.400
+Genauer gesagt sind Standard-Dataverse-Tabellen die falsche Speicher-Engine für die hochvolumige, operative Datenebene einer Multitenant-SaaS-Lösung und ihre Wahl für diese Arbeitslast schafft Kosten- und Leistungsprobleme, die sich mit der Zeit verschärfen.
+
+00:03:44.400 --> 00:03:47.140
+Die richtige Engine für diese Ebene existiert bereits.
+
+00:03:47.440 --> 00:03:50.460
+Sie befindet sich innerhalb von Dataverse und arbeitet mit einem völlig anderen Speichermodell.
+
+00:03:50.540 --> 00:03:52.880
+Das ist es, was elastische Tabellen eigentlich sind.
+
+00:03:53.800 --> 00:03:54.940
+Was sind elastische Tabellen genau?
+
+00:03:55.480 --> 00:03:56.960
+Der Name deutet auf etwas Vaggis her.
+
+00:03:57.320 --> 00:04:00.780
+Elastisch könnte alles bedeuten, aber die technische Definition ist präzise.
+
+00:04:01.340 --> 00:04:04.360
+Elastische Tabellen sind ein eigenständiger Tabellentyp innerhalb von Dataverse.
+
+00:04:05.200 --> 00:04:07.560
+Von außen sehen sie fast identisch mit Standard-Tabellen aus.
+
+00:04:07.840 --> 00:04:12.560
+Gleiche Web-AP-Endpunkte, gleiches Sicherheitsmodell, gleiche Power-Pages-Integration, gleiche Ord-Date-Abfrage-Syntax.
+
+00:04:12.560 --> 00:04:19.940
+Sie erstellen sie im Power-Apps-Maker-Portal, fügen Spalten hinzu, weisen Sicherheitsrollen zu und stellen sie über Power-Pages-Tabellenberechtigungen bereit.
+
+00:04:20.620 --> 00:04:22.460
+Die Entwicklererfahrung ist bewusst vertraut gehalten.
+
+00:04:23.020 --> 00:04:24.780
+Was völlig anders ist, ist das, was im Hintergrund passiert.
+
+00:04:25.300 --> 00:04:27.980
+Anstelle von Azure SQL ist das Speicher-Backend Azure Cosmos DB.
+
+00:04:29.100 --> 00:04:32.220
+Dieser eine Wechsel der Speicher-Engine erzeugt ein grundlegend anderes Leistungsprofil,
+
+00:04:32.300 --> 00:04:36.640
+nicht weil Cosmos DB allgemein besser als SQL ist, sondern weil es für eine andere Arbeitslast konzipiert wurde.
+
+00:04:38.200 --> 00:04:41.340
+Cosmos DB ist horizontal skalierbar, partitioniert und dokumentorientiert.
+
+00:04:41.340 --> 00:04:45.020
+Daten werden nicht in einer einzigen Datenbank-Instanz konzentriert, die nach oben skaliert.
+
+00:04:45.320 --> 00:04:49.700
+Sie verteilen sich auf Partitionen, wobei jede Partition unabhängig ihren Teil der Gesamtlast verarbeitet.
+
+00:04:50.200 --> 00:04:53.220
+Bei steigendem Datenverkehr skaliert das System durch Hinzufügen von Partitionen,
+
+00:04:53.300 --> 00:04:55.220
+nicht durch Erhöhung der Kapazität eines einzelnen Knotens.
+
+00:04:55.540 --> 00:05:00.580
+Microsoft hat elastische Tabellen speziell für Arbeitslastmuster eingeführt, die SQL-basierte Modelle überfordern.
+
+00:05:01.240 --> 00:05:06.060
+Telemetrierfassung, Anwendungsprotokolle, Event-Streams, Audit-Datensätze, Zeitreindaten und Aktivitäts-Sfeeds.
+
+00:05:06.060 --> 00:05:10.060
+Das anscheinende Merkmal dieser Arbeitslasten ist, dass sie hauptsächlich aus Schreibvorgängen bestehen,
+
+00:05:10.180 --> 00:05:11.740
+meist nur angehängt werden und kontinuierlich wachsen.
+
+00:05:12.300 --> 00:05:15.020
+Sie sehen nicht aus wie CRM-Daten, sondern wie ein betrieblicher Nebenstrom,
+
+00:05:15.240 --> 00:05:19.220
+der ständige Ausstoß eines laufenden Systems statt der sorgfältig gepflegten Datensätze eines Geschäftsprozesses.
+
+00:05:20.000 --> 00:05:22.680
+Die Partition-ID-Spalte ist der Mechanismus, der dies ermöglicht.
+
+00:05:23.400 --> 00:05:26.100
+Jeder Datensatz einer elastischen Tabelle hat ein Partition-ID-Feld.
+
+00:05:26.460 --> 00:05:29.700
+Und dieser Wert bestimmt, welche logische Partition in Cosmos DB den Datensatz enthält.
+
+00:05:30.560 --> 00:05:33.620
+Datensätze mit derselben Partition-ID landen in derselben logischen Partition.
+
+00:05:33.840 --> 00:05:37.100
+Datensätze mit unterschiedlichen Partition-IDs werden auf verschiedene Partitionen verteilt.
+
+00:05:37.620 --> 00:05:39.840
+So erreicht Cosmos DB eine horizontale Verteilung,
+
+00:05:39.960 --> 00:05:43.340
+nicht durch automatischen Lastenausgleich, sondern durch gezielte Zuweisung zum richtigen Zeitpunkt.
+
+00:05:44.640 --> 00:05:46.760
+Der Partitionsschlüssel steuert das Verteilungsmodell,
+
+00:05:47.100 --> 00:05:50.920
+weshalb die korrekte Wahl die wichtigste Entscheidung bei jedem Design einer elastischen Tabelle ist.
+
+00:05:51.640 --> 00:05:52.680
+Darauf kommen wir im Detail zurück.
+
+00:05:53.400 --> 00:05:55.680
+Zwei weitere Merkmale sind wichtig zu verstehen, bevor wir weitermachen.
+
+00:05:55.680 --> 00:05:59.300
+Erstens beinhalten elastische Tabellen eine integrierte TTL-Unterstützung-Time-Tülle.
+
+00:05:59.780 --> 00:06:02.860
+Sie können für jeden Datensatz einen TTL-Wert in Sekunden festlegen
+
+00:06:02.860 --> 00:06:06.420
+und Cosmos DB löscht diesen Datensatz automatisch, sobald die TTL abläuft.
+
+00:06:07.300 --> 00:06:10.580
+Für betriebliche Daten, die nur 30, 60 oder 90 Tage aufbewahrt werden müssen,
+
+00:06:10.660 --> 00:06:12.540
+wie Audit-Logs, Sitzungsereignisse oder Telemetrieproben,
+
+00:06:12.640 --> 00:06:15.480
+bedeutet dies, dass kein manueller Bereinigungsprozess erforderlich ist.
+
+00:06:16.660 --> 00:06:18.460
+Der Speicherbedarf bleibt automatisch begrenzt,
+
+00:06:18.540 --> 00:06:20.800
+was Ihre Speicherkosten im Laufe der Zeit direkt kontrolliert.
+
+00:06:21.340 --> 00:06:23.160
+Zweitens, und das ist wichtig für die Implementierung,
+
+00:06:23.280 --> 00:06:25.620
+ist die Oberfläche der Dataverse Web API identisch.
+
+00:06:26.220 --> 00:06:29.460
+Sie müssen kein neues SDK lernen, keine separate Azure-Ressource konfigurieren
+
+00:06:29.460 --> 00:06:31.380
+und keine Cosmos DB-Verbindungszeichenfolgen verwalten.
+
+00:06:31.740 --> 00:06:34.340
+Die elastische Tabelle befindet sich in Ihrer Dataverse-Umgebung,
+
+00:06:34.580 --> 00:06:36.360
+reagiert auf dieselben REST-API-Aufrufe
+
+00:06:36.360 --> 00:06:39.020
+und nutzt dasselbe Lösungspaketierungs- und Bereitstellungsmodell
+
+00:06:39.020 --> 00:06:40.420
+wie jede andere Dataverse-Tabelle.
+
+00:06:41.160 --> 00:06:43.260
+Die Abstraktion ist sauber, die Komplexität liegt darunter
+
+00:06:43.260 --> 00:06:44.360
+und wird von der Plattform verwaltet.
+
+00:06:45.340 --> 00:06:47.820
+In der Praxis bedeutet dies, dass Sie die Entwicklererfahrung von Dataverse
+
+00:06:47.820 --> 00:06:49.760
+mit den Speichereigenschaften von Cosmos DB erhalten.
+
+00:06:50.480 --> 00:06:53.160
+Diese Kombination macht es lohnenswert, die Architektur zu verstehen,
+
+00:06:53.160 --> 00:06:55.840
+denn der Leistungsunterschied zwischen diesen beiden Speicher-Engines
+
+00:06:55.840 --> 00:06:58.660
+ist bei den richtigen Arbeitslastmustern nicht nur inkrementell.
+
+00:06:59.140 --> 00:07:01.020
+Es ist der Unterschied zwischen einem System, das funktioniert,
+
+00:07:01.140 --> 00:07:01.840
+und einem, das es nicht tut.
+
+00:07:02.700 --> 00:07:05.460
+Die Leistungslücke, elastische Tabellen versus Standard-Tabellen.
+
+00:07:05.460 --> 00:07:08.040
+Zu wissen, worauf elastische Tabellen basieren, ist asa.
+
+00:07:08.640 --> 00:07:10.400
+Zu wissen, wie viel schneller sie tatsächlich laufen
+
+00:07:10.400 --> 00:07:12.240
+und unter welchen Bedingungen entscheidet darüber,
+
+00:07:12.360 --> 00:07:13.920
+ob sie in ihrer Architektur gehören.
+
+00:07:14.820 --> 00:07:17.160
+Die Benchmark-Daten hier sind klar genug, um darauf Entscheidungen zu stützen.
+
+00:07:17.960 --> 00:07:21.220
+Community-Tests, einschließlich detaillierte Arbeiten von Stefano Demigliani,
+
+00:07:21.340 --> 00:07:24.560
+zeigen, dass Massenoperationen zum Erstellen, Aktualisieren und Löschen
+
+00:07:24.560 --> 00:07:26.760
+in elastischen Tabellen zwei bis zehnmal schneller laufen
+
+00:07:26.760 --> 00:07:28.640
+als vergleichbare Operationen in Standard-Tabellen.
+
+00:07:28.640 --> 00:07:33.040
+Demigliani's eigene Messungen ergaben eine acht- bis neunfache Geschwindigkeit
+
+00:07:33.040 --> 00:07:35.200
+bei der Verwendung von Create-Multiple und Update-Multiple.
+
+00:07:35.880 --> 00:07:37.880
+Die Dataverse-IPIs für Massenoperationen,
+
+00:07:37.940 --> 00:07:39.940
+die mehrere Datensätze in einer einzigen Anfrage bündeln,
+
+00:07:40.140 --> 00:07:41.440
+das ist keine marginale Verbesserung.
+
+00:07:41.760 --> 00:07:43.340
+In dieser Größenordnung entscheidet der Unterschied,
+
+00:07:43.460 --> 00:07:45.820
+ob ein Batch-Import-Job in Minuten oder Stunden abgeschlossen ist.
+
+00:07:46.340 --> 00:07:48.780
+Der Mechanismus hinter diesen Zahlen ergibt sich direkt aus der Architektur.
+
+00:07:49.700 --> 00:07:52.420
+Wenn Sie einen Create-Multiple-Aufruf für eine elastische Tabelle absetzen,
+
+00:07:52.760 --> 00:07:56.800
+verteilt Cosmos DB die Schreiboperationen gleichzeitig auf mehrere physische Partitionen.
+
+00:07:56.800 --> 00:08:00.080
+Jede Partition verarbeitet ihren Teil des Batches unabhängig.
+
+00:08:00.640 --> 00:08:03.780
+Es gibt keine einzelne SQL-Instanz, die die Einfügung nacheinander verarbeitet.
+
+00:08:04.080 --> 00:08:06.340
+Die horizontale Verteilung ist der Leistungsvorteil.
+
+00:08:07.080 --> 00:08:10.380
+Dasselbe Designprinzip, das Cloud-Native-Datenbanken bei der Aufnahme schnell macht,
+
+00:08:10.520 --> 00:08:13.480
+erben elastische Tabellen, wenn Cosmos DB die Speicherschicht übernimmt.
+
+00:08:14.500 --> 00:08:17.240
+Aber hier ist, was Sie wissen müssen, bevor Sie mit der Migration aller Daten beginnen.
+
+00:08:18.280 --> 00:08:21.680
+Der Kompromiss ist real und ihn zu ignorieren führt zu schlechten Architekturentscheidungen.
+
+00:08:21.680 --> 00:08:25.160
+Bei Code-Operationen für einzelne Datensätze verlieren elastische Tabellen ihren Vorteil.
+
+00:08:25.160 --> 00:08:28.900
+Einen Datensatz nach dem anderen erstellen, einen Datensatz nach dem anderen aktualisieren,
+
+00:08:28.980 --> 00:08:30.120
+einen Datensatz nach dem anderen löschen.
+
+00:08:30.600 --> 00:08:34.320
+In gemessenen Tests schneiden elastische Tabellen bei diesen Operationen genauso ab wie Standardtabellen
+
+00:08:34.320 --> 00:08:35.460
+oder sind sogar etwas langsamer.
+
+00:08:36.520 --> 00:08:40.320
+Der Overhead der Weiterleitung einer einzelnen Operation durch das Cosmos DB-Partitionsmodell
+
+00:08:40.320 --> 00:08:43.420
+verschwindet nicht nur deshalb, weil die Storage-Engine bei Skalierung leistungsfähiger ist.
+
+00:08:44.260 --> 00:08:47.040
+Bei zeilenweisem Code-D nutzen Sie die verteilte Architektur nicht aus.
+
+00:08:47.440 --> 00:08:48.780
+Sie fügen lediglich eine zusätzliche hinzu.
+
+00:08:48.920 --> 00:08:51.520
+Beim Abrufen von Daten kehrt sich das Verhältnis deutlich um.
+
+00:08:51.520 --> 00:08:56.360
+Standard-U-Data-Abfragen, wie sie für Listenansichten, gefilterte Raster und typische Benutzeranzeigen
+
+00:08:56.360 --> 00:09:00.640
+verwendet werden, laufen auf elastischen Tabellen zwei- bis dreimal langsamer als auf Standardtabellen.
+
+00:09:01.420 --> 00:09:03.480
+Dies ist ebenfalls eine direkte Konsequenz des Speichermodells.
+
+00:09:04.100 --> 00:09:08.160
+Die dokumentorientierte Partitionierung von Cosmos DB ist auf Schreiben und auf partitionsbewusstes
+
+00:09:08.160 --> 00:09:08.700
+Lesen optimiert.
+
+00:09:09.140 --> 00:09:12.660
+Wenn eine Abfrage den Partitionsschlüssel nicht in ihrem Filter enthält, muss Cosmos DB
+
+00:09:12.660 --> 00:09:15.160
+physische Partitionen durchsuchen, um das Ergebnis zusammenzustellen.
+
+00:09:15.740 --> 00:09:18.000
+Dieses Fan-Out ist kostspielig und macht sie in der Tens bemerkt.
+
+00:09:18.940 --> 00:09:23.080
+Standard-SQL-Tabellen mit ihren traditionellen Indexstrukturen verarbeiten diese ad-hoc-relationalen
+
+00:09:23.080 --> 00:09:24.940
+Abfragen bei typischen Geschäftsvolumina schneller.
+
+00:09:25.780 --> 00:09:27.820
+Das Leistungsbild sieht also einfach ausgedrückt so aus.
+
+00:09:28.720 --> 00:09:32.120
+Elastische Tabellen dominieren bei hochfrequenten Schreibvorgängen, großen Batch-Imports,
+
+00:09:32.440 --> 00:09:35.900
+Telemetrie-Pipelines, der Ansammlung von Prüffaden, Aktualisierungen von Aktivitäts-Sfeeds.
+
+00:09:35.900 --> 00:09:40.920
+Standard-Tabellen bieten Vorteile bei komplexen relationalen Abfragen, transaktionaler Integrität
+
+00:09:40.920 --> 00:09:44.560
+über mehrere Entitäten hinweg und der Art von interaktivem CUD, das modellgesteuerte
+
+00:09:44.560 --> 00:09:46.080
+Apps und Portalformulare erzeugen.
+
+00:09:46.900 --> 00:09:50.060
+Dieser nächste Teil ist die architektonische Erkenntnis, die bei den meisten Implementierungen
+
+00:09:50.060 --> 00:09:50.560
+übersehen wird.
+
+00:09:50.900 --> 00:09:54.540
+Die Antwort auf die Frage nach elastischen oder Standard-Tabellen lautet fast nie entweder
+
+00:09:54.540 --> 00:09:54.860
+oder.
+
+00:09:55.780 --> 00:09:58.660
+Die meisten SaaS-Plattformen haben beide Workload-Typen gleichzeitig am Laufen.
+
+00:09:59.300 --> 00:10:03.960
+Es gibt eine Kernschicht für Geschäftseinheiten, Konten, Abonnements, Konfigurationen, Benutzerprofile,
+
+00:10:03.960 --> 00:10:08.620
+Produktkataloge, Produktkataloge, die relational, transaktional und leselastig ist und von SQL-Semantik
+
+00:10:08.620 --> 00:10:09.060
+profitiert.
+
+00:10:09.820 --> 00:10:14.600
+Und um diesen Kern herum gibt es eine operative Datenebene, Protokolle, Ereignisse, Aktivitäts-Sfeeds,
+
+00:10:14.760 --> 00:10:18.500
+Audit-Aufzeichnungen, Telemetrie, die schreiblastig und hochvolumig ist und keine relationalen
+
+00:10:18.500 --> 00:10:19.180
+Joints benötigt.
+
+00:10:19.860 --> 00:10:21.940
+Diese beiden Schichten haben grundterschiedliche Speicheranforderungen.
+
+00:10:22.340 --> 00:10:25.360
+Die Architektur, die funktioniert, nutzt jede Engine für das, worin sie tatsächlich gut ist.
+
+00:10:25.900 --> 00:10:29.520
+Standard-Datenbank-Tabellen für die Kern-Entitätsschicht, elastische Tabellen für die operativen
+
+00:10:29.520 --> 00:10:30.200
+Datenströme.
+
+00:10:31.080 --> 00:10:35.040
+Die beiden Typen koexistieren in derselben Datenbankumgebung, teilen sich dasselbe Sicherheitsmodell
+
+00:10:35.040 --> 00:10:37.260
+und sind beide über dieselbe API-Oberfläche zugänglich.
+
+00:10:37.320 --> 00:10:39.180
+Sie verwalten nicht zwei separate Datenplattformen.
+
+00:10:39.460 --> 00:10:42.520
+Sie treffen bewusste Entscheidungen darüber, welcher Tabellentyp welchem Workload dient.
+
+00:10:43.100 --> 00:10:45.920
+Diese Entscheidung richtig zu treffen, ist die Voraussetzung für alles weitere.
+
+00:10:46.580 --> 00:10:49.740
+Und die mit Abstand wichtigste Designentscheidung in der Schicht der elastischen Tabellen, die
+
+00:10:49.740 --> 00:10:52.740
+bestimmt, ob das gesamte System tatsächlich skaliert, ist der Partitionsschlüssel.
+
+00:10:52.940 --> 00:10:53.780
+Ist der Partitionsschlüssel.
+
+00:10:54.580 --> 00:10:57.420
+Das Design des Partitionsschlüssels ist die Entscheidung, die Sie nicht rückgängig machen können.
+
+00:10:57.420 --> 00:11:00.240
+Der Partitionsschlüssel ist der Punkt, an dem die meisten Implementierungen elastischer
+
+00:11:00.240 --> 00:11:01.820
+Tabellen entweder Erfolg haben oder scheitern.
+
+00:11:02.080 --> 00:11:05.240
+Nicht, weil es technisch kompliziert einzurichten wäre, Sie legen ihn beim Erstellen der Tabelle
+
+00:11:05.240 --> 00:11:05.500
+fest.
+
+00:11:05.880 --> 00:11:09.700
+Er füllt auf jeden Datensatz ein Feld namens Partition-ID aus und die Cosmos-DB-Schicht
+
+00:11:09.700 --> 00:11:10.500
+erledigt den Rest.
+
+00:11:10.980 --> 00:11:12.180
+Das Problem ist, dass er unumkehrbar ist.
+
+00:11:12.920 --> 00:11:16.000
+Sobald ein Cosmos-DB-Container mit einem bestimmten Partitionsschlüssel erstellt wurde,
+
+00:11:16.180 --> 00:11:17.760
+kann dieser Schlüssel nie wieder geändert werden.
+
+00:11:18.500 --> 00:11:21.440
+Der einzige Weg, einen Partitionsschlüssel nachträglich zu ändern, besteht darin, einen neuen
+
+00:11:21.440 --> 00:11:24.300
+Container mit dem richtigen Schlüssel zu erstellen und jeden Datensatz aus dem alten in den
+
+00:11:24.300 --> 00:11:24.740
+neuen zu begreifen.
+
+00:11:24.740 --> 00:11:29.800
+Bei Millionen von Zeilen in einem Live-Produktionssystem ist diese Migration teuer, unterbrechend und
+
+00:11:29.800 --> 00:11:32.620
+bei einer korrekten Entscheidung von vornherein vollständig vermeidbar.
+
+00:11:33.360 --> 00:11:35.000
+Dies ist keine unbedeutende operative Randnotiz.
+
+00:11:35.540 --> 00:11:39.100
+Es ist die folgenschwerste architektonische Entscheidung in jedem Design elastischer Tabellen
+
+00:11:39.100 --> 00:11:40.480
+und sie muss auch so behandelt werden.
+
+00:11:40.960 --> 00:11:44.480
+Nicht als Schema-Detail, das Sie später noch einmal aufgreifen, sondern als eine Einbahnstraße,
+
+00:11:44.540 --> 00:11:45.300
+durch die Sie bewusst gehen.
+
+00:11:45.300 --> 00:11:47.880
+Was macht also einen guten Partitionsschlüssel auf?
+
+00:11:48.220 --> 00:11:50.760
+Drei Anforderungen und alle drei müssen gleichzeitig erfüllt sein.
+
+00:11:51.420 --> 00:11:52.300
+Erstens, hohe Kardinalität.
+
+00:11:52.740 --> 00:11:56.500
+Der Partitionsschlüssel benötigt viele verschiedene Werte, genug, um Ihre Daten über eine sinnvolle
+
+00:11:56.500 --> 00:11:57.960
+Anzahl logischer Partitionen zu verteilen.
+
+00:11:58.560 --> 00:12:02.100
+Ein Schlüssel mit nur wenigen möglichen Werten konzentriert Ihre Daten auf eine kleine Anzahl
+
+00:12:02.100 --> 00:12:06.240
+von Partitionen, was die horizontale Verteilung untergräbt, die elastische Tabellen schnell macht.
+
+00:12:07.040 --> 00:12:09.300
+Denken Sie an mindestens tausende verschiedener Werte, nicht dutzende.
+
+00:12:10.280 --> 00:12:12.600
+Zweitens, gleichmäßige Verteilung von Speicher- und Anforderungseinheiten.
+
+00:12:13.200 --> 00:12:16.940
+Es reicht nicht aus, dass ein Schlüssel eine hohe Kardinalität aufweist, wenn 90% Ihrer
+
+00:12:16.940 --> 00:12:20.380
+Daten und 90% Ihres Traffics auf einer kleinen Teilmenge dieser Werte landen.
+
+00:12:21.060 --> 00:12:25.200
+Der Partitionsschlüssel muss ungefähr ausgeglichene Partitionen erzeugen, mit ähnlichen Datenmengen
+
+00:12:25.200 --> 00:12:27.020
+und ähnlichem RU-Verbrauch pro Partition.
+
+00:12:28.360 --> 00:12:32.100
+Unausgeglichene Partitionen erzeugen Hotspots und eine heiße Partition nimmt eine unverhältnismäßig
+
+00:12:32.100 --> 00:12:34.220
+hohe Last auf, während der Rest des Containers unausgelastet bleibt.
+
+00:12:34.220 --> 00:12:37.220
+Sie zahlen für den vollen bereitgestellten Durchsatz, nutzen aber effektiv nur einen
+
+00:12:37.220 --> 00:12:37.660
+Bruchteil davon.
+
+00:12:38.400 --> 00:12:40.340
+Drittens, Ausrichtung an Ihren häufigsten Abfragemuster.
+
+00:12:41.020 --> 00:12:44.580
+Jede Abfrage, die den Partitionsschlüssel in Ihrem Filter enthält, ist eine Einzelpartition
+
+00:12:44.580 --> 00:12:44.980
+Abfrage.
+
+00:12:45.680 --> 00:12:47.360
+Schnell, kostengünstig und vorhersehbar.
+
+00:12:48.160 --> 00:12:51.520
+Jede Abfrage, die ihn nicht enthält, wird zu einem partitionsübergreifenden Scan, der
+
+00:12:51.520 --> 00:12:54.980
+sich über mehrere physische Partitionen verteilt und RUs proportional zu den berührten
+
+00:12:54.980 --> 00:12:55.820
+Partitionen verbraucht.
+
+00:12:56.560 --> 00:12:59.980
+Ihr Partitionsschlüssel sollte das Feld sein, das am natürlichsten in Ihren am häufigsten ausgeführten
+
+00:12:59.980 --> 00:13:00.560
+Abfragen erscheint.
+
+00:13:00.560 --> 00:13:05.160
+Für ein Multitenant SaaS ist die instinktive Antwort auf alle drei Anforderungen die Mandanten-ID.
+
+00:13:05.480 --> 00:13:06.920
+Und dieser Instinkt ist teilweise richtig.
+
+00:13:07.720 --> 00:13:10.180
+Die Mandanten-ID hat eine hohe Kardinalität, wenn sie viele Mandanten hat.
+
+00:13:10.720 --> 00:13:14.540
+Sie passt perfekt zur Abfragemustern, da praktisch jede sinnvolle Abfrage in einem Multitenant-System
+
+00:13:14.540 --> 00:13:16.120
+auf einen bestimmten Mandanten beschränkt ist.
+
+00:13:16.880 --> 00:13:20.100
+Und für kleine und mittlere Mandanten mit vorhersehbarem Datenvolumen verteilt sie den
+
+00:13:20.100 --> 00:13:21.160
+Speicher einigermaßen gut.
+
+00:13:21.800 --> 00:13:24.600
+Der Fehlerfall tritt ein, wenn ihre Mandantenverteilung nicht gleichmäßig ist.
+
+00:13:25.000 --> 00:13:25.600
+Das ist sie fast nie.
+
+00:13:25.940 --> 00:13:29.120
+Echte SaaS-Plattformen entwickeln das, was die Branche als Elefantenmandanten bezeichnet.
+
+00:13:29.120 --> 00:13:33.520
+Eine kleine Anzahl von Kunden, die einen unverhältnismäßig großen Anteil der Gesamtaktivität generieren.
+
+00:13:34.220 --> 00:13:39.240
+Ein Unternehmenskunde mit 1000 Benutzern generiert pro Tag mehr Ereignisse als 50 kleine Geschäftskunden
+
+00:13:39.240 --> 00:13:39.640
+zusammen.
+
+00:13:40.660 --> 00:13:43.980
+Wenn die Mandanten-ID der Partitionsschlüssel ist und sich die Daten dieses Unternehmenskunden
+
+00:13:43.980 --> 00:13:46.860
+auf einem einzigen Partitionsschlüsselwert ansammeln, erhalten sie eine heiße Partition.
+
+00:13:46.860 --> 00:13:51.120
+Eine logische Partition absorbiert den Großteil ihres RU-Verbrauchs.
+
+00:13:51.620 --> 00:13:52.520
+Die anderen Partitionen bleiben.
+
+00:13:53.080 --> 00:13:57.020
+Und da Cosmos DB Durchsatzgrenzen pro physischer Partition erzwingt, wird diese heiße Partition
+
+00:13:57.020 --> 00:14:01.500
+gedrosselt und gibt 429 Fehler zurück, während der Rest des Containers weit innerhalb seiner
+
+00:14:01.500 --> 00:14:02.340
+Kapazität arbeitet.
+
+00:14:03.440 --> 00:14:05.560
+Es gibt auch eine harte Speicherobergrenze, die das Problem verschärft.
+
+00:14:06.160 --> 00:14:09.820
+Eine einzelne logische Partition in Cosmos DB, also ein einzelner Partitionsschlüsselwert,
+
+00:14:09.940 --> 00:14:12.020
+darf 20 GB an Daten nicht überschreiten.
+
+00:14:12.020 --> 00:14:15.980
+Für einen großen Unternehmensmandanten, der über Monate Millionen von Datensätzen generiert,
+
+00:14:16.260 --> 00:14:18.660
+sind 20 GB eine echte Grenze, keine theoretische.
+
+00:14:18.860 --> 00:14:20.800
+Wenn diese Obergrenze reicht, ist schlagen neue Schreibvorgänge weg.
+
+00:14:21.020 --> 00:14:22.380
+Die Lösung erfordert eine Datenmigration.
+
+00:14:22.740 --> 00:14:23.780
+Es gibt keine direkte Kultur vor Ort.
+
+00:14:24.160 --> 00:14:25.880
+Die Mandanten-ID funktioniert also, bis sie es nicht mehr tun.
+
+00:14:26.180 --> 00:14:27.880
+Die Frage ist nicht, ob man eine Mandanten-ID verwenden soll.
+
+00:14:28.580 --> 00:14:31.840
+Sie sollte das Fundament ihrer Partitionierungsstrategie in jedem Multitenant-System sein.
+
+00:14:32.440 --> 00:14:36.440
+Die Frage ist, ob die Mandanten-ID allein für die Mandantenverteilung ausreicht, die sie erwarten
+
+00:14:36.440 --> 00:14:38.080
+und nicht nur für die, die sie heute haben.
+
+00:14:38.080 --> 00:14:42.820
+Die Planung für dieses Limit vor dem Produktivgang unterscheidet Architekturen, die skalierend
+
+00:14:42.820 --> 00:14:44.180
+von solchen, die neu geschrieben werden müssen.
+
+00:14:45.320 --> 00:14:47.900
+Und Microsoft hat die Antwort auf dieses Problem direkt im Cosmos DB integriert.
+
+00:14:48.960 --> 00:14:51.740
+Hierarchische Partitionsschlüssel lösen das Problem der Elefantenmandanten.
+
+00:14:52.300 --> 00:14:53.820
+Hierarchische Partitionsschlüssel sind die Antwort.
+
+00:14:54.260 --> 00:14:57.440
+Und das Verständnis ihrer Funktionsweise verändert das Designmodell für jede elastische
+
+00:14:57.440 --> 00:14:59.180
+Multitenant-Tabelle, die sie jemals erstellen werden.
+
+00:14:59.640 --> 00:15:01.400
+Das Konzept ist unkompliziert, sobald man es einmal gesehen hat.
+
+00:15:01.400 --> 00:15:05.700
+Statt eines einzelnen Partitionsschlüsselfeldes mit der Mandanten-ID definieren sie eine geordnete
+
+00:15:05.700 --> 00:15:07.000
+Hierarchie aus bis zu drei Feldern.
+
+00:15:07.000 --> 00:15:08.500
+Ebene 1 ist die Mandanten-ID.
+
+00:15:09.020 --> 00:15:11.520
+Ebene 2 ist etwas, das Daten innerhalb eines Mandanten verteilt.
+
+00:15:11.640 --> 00:15:15.080
+Benutzer-ID, Kunden-ID, Projekt-ID, je nachdem, wie ihre Domäne aussieht.
+
+00:15:16.140 --> 00:15:21.460
+Ebene 3 ist noch granularer Sitzungs-ID, Bestell-ID oder in vielen Fällen einfach die eigene
+
+00:15:21.460 --> 00:15:22.520
+ID des Datensatzes.
+
+00:15:23.100 --> 00:15:26.040
+Die logische Partition besteht dann aus der Verkettung aller drei Werte in der richtigen
+
+00:15:26.040 --> 00:15:26.580
+Reihenfolge.
+
+00:15:26.580 --> 00:15:31.700
+Anstatt einer logischen Partition pro Mandant erhält ein großer Mandant automatisch tausende
+
+00:15:31.700 --> 00:15:36.360
+von Unterpartitionen, eine für jede eindeutige Kombination aus Mandanten-ID, Benutzer-ID und
+
+00:15:36.360 --> 00:15:37.500
+Sitzungs- oder Bestellkennung.
+
+00:15:38.660 --> 00:15:40.100
+Das Problem der Elefantenmandanten verschwindet.
+
+00:15:40.800 --> 00:15:44.800
+Dieser Unternehmenskunde, der 80% ihres Datenverkehrs generiert, konzentriert nicht mehr alles auf
+
+00:15:44.800 --> 00:15:46.340
+einen einzigen Partitionsschlüsselwert.
+
+00:15:46.340 --> 00:15:51.180
+Seine Daten verteilen sich auf so viele Unterpartitionen, wie er Benutzern-Sitzungen hat.
+
+00:15:51.900 --> 00:15:55.020
+Die von uns besprochene 20-Gigabyte-Obergrenze gilt nicht für den Mandanten als Ganzes.
+
+00:15:55.660 --> 00:15:59.440
+Sie gilt für jede einzelne logische Partition und keine Sitzungsdaten eines einzelnen Benutzers
+
+00:15:59.440 --> 00:16:00.420
+kommen diesem Limit nahe.
+
+00:16:00.680 --> 00:16:01.040
+Nahe.
+
+00:16:02.560 --> 00:16:06.840
+Das System skaliert automatisch mit dem Wachstum des Mandanten, ohne manuellen Eingriff und ohne
+
+00:16:06.840 --> 00:16:08.440
+Migration in einen dedizierten Container.
+
+00:16:09.180 --> 00:16:13.320
+Das macht hierarchische Partitionsschlüssel HBKs im Vergleich zu alternativen Ansätzen wie synthetischen
+
+00:16:13.320 --> 00:16:14.440
+oder gesalzene Schlüssel in Södigand.
+
+00:16:14.440 --> 00:16:19.100
+Das Abfrage-Routing bleibt intelligent, wenn Ihre Anwendung alle Datensätze eines bestimmten
+
+00:16:19.100 --> 00:16:20.020
+Mandanten abfragt.
+
+00:16:20.440 --> 00:16:25.780
+Das häufigste Abfrage-Muster in jedem Multi-Tenant-System der Cosmos DB weiß, dass Ebene 1 die Mandanten-ID
+
+00:16:25.780 --> 00:16:26.120
+ist.
+
+00:16:26.800 --> 00:16:29.940
+Ein Filter nur auf die Mandanten-ID verteilt die Abfrage nur auf die Unterpartitionen dieses
+
+00:16:29.940 --> 00:16:31.380
+Mandanten, nicht auf den gesamten Container.
+
+00:16:31.780 --> 00:16:34.380
+Sie zahlen nicht die Kosten für einen vollständigen Scan über alle Container hinweg.
+
+00:16:34.740 --> 00:16:37.980
+Die Abfrage betrifft nur die physischen Partitionen, die Daten für diesen Mandanten enthalten,
+
+00:16:38.100 --> 00:16:38.820
+enthalten und nichts anderes.
+
+00:16:39.140 --> 00:16:43.040
+Bei einer Abfrage, die sowohl die Mandanten-ID als auch die Benutzer-ID enthält, verengt sich der
+
+00:16:43.040 --> 00:16:43.540
+Bereich weiter.
+
+00:16:43.540 --> 00:16:47.200
+Nur die Partitionen, die die Daten dieses Benutzers innerhalb des Mandanten enthalten,
+
+00:16:47.320 --> 00:16:47.680
+werden gesprochen.
+
+00:16:48.140 --> 00:16:51.740
+Jede zusätzliche Ebene, die Sie im Filter angeben, reduziert das Fan-Out und senkt die
+
+00:16:51.740 --> 00:16:52.380
+RU-Kosten.
+
+00:16:53.500 --> 00:16:56.380
+Vergleichen Sie das mit einem synthetischen Schlüssel, etwa der Mandanten-ID verkettet
+
+00:16:56.380 --> 00:16:57.420
+mit einem Hash der Datensatz-ID.
+
+00:16:58.280 --> 00:17:00.680
+Sie erhalten eine gute Verteilung, verlieren aber das intelligente Role.
+
+00:17:00.680 --> 00:17:04.920
+Eine Abfrage, die nur nach der Mandanten-ID filtert, kann nicht effizient weitergeleitet
+
+00:17:04.920 --> 00:17:07.660
+werden, da der Partitionsschlüsselwert nicht mehr nur die Mandanten-ID ist.
+
+00:17:08.020 --> 00:17:10.300
+Das System muss umfassender suchen und die übereinstimmenden Daten sind.
+
+00:17:10.800 --> 00:17:13.940
+HBKs bewahren die Routing-Semantik eines einfachen Mandanten-ID-Schlüssels und fügen
+
+00:17:13.940 --> 00:17:16.540
+gleichzeitig die Verteilungseigenschaften eines zusammengesetzten Schlüssels hinzu.
+
+00:17:16.960 --> 00:17:20.240
+Eine Einschränkung, die explizit genannt werden sollte.
+
+00:17:20.640 --> 00:17:22.860
+HBKs müssen bei der Erstellung des Containers konfiguriert werden.
+
+00:17:23.400 --> 00:17:26.700
+Dies bestätigt alles, was im vorherigen Abschnitt über die Unumkehrbarkeit von Partitionsschlüssel-
+
+00:17:26.700 --> 00:17:27.760
+Partitionsschlüsselentscheidungen gesagt wurde.
+
+00:17:28.280 --> 00:17:30.800
+Sie können einem bestehenden Container genauso wenig hierarchische Ebenen hinzufügen,
+
+00:17:30.880 --> 00:17:32.620
+wie Sie den Partitionsschlüssel vollständig ändern können.
+
+00:17:33.580 --> 00:17:36.840
+Wenn Sie bereits eine elastische Tabelle mit einem flachen Mandanten-ID-Partitionsschlüssel
+
+00:17:36.840 --> 00:17:40.080
+bereitgestellt haben und später entscheiden, dass Sie HBK für einen wachsenden Unternehmenskunden
+
+00:17:40.080 --> 00:17:41.360
+benötigen, steht eine Migration an.
+
+00:17:41.740 --> 00:17:43.780
+Deshalb ist die Entscheidung während der Entwurfsphase so wichtig.
+
+00:17:44.420 --> 00:17:47.400
+Sie wählen den Schlüssel nicht nur für die Daten, die Sie heute haben, sondern für das
+
+00:17:47.400 --> 00:17:49.780
+Verteilungsprofil, das Sie in 18 Monaten haben werden.
+
+00:17:50.980 --> 00:17:55.480
+Für eine B2BSRS-Plattform sieht das praktische HBK-Layout, das die meisten Mandanten-Verteilungsszenarien
+
+00:17:55.480 --> 00:17:56.460
+abdeckt, wie folgt aus.
+
+00:17:57.200 --> 00:18:01.140
+Ebene 1 ist die Mandanten-ID, Ebene 2 die Benutzer- oder Kunden-ID, Ebene 3 die eigene
+
+00:18:01.140 --> 00:18:01.920
+ID des Elements.
+
+00:18:02.940 --> 00:18:07.280
+Diese dreistufige Struktur bewältigt heterogene Mandantengrößen ohne Routing-Logik auf Anwendungsebene.
+
+00:18:08.020 --> 00:18:11.000
+Kleine Mandanten mit 10 Benutzern erzeugen eine bescheidene Anzahl an Unterpartitionen.
+
+00:18:11.920 --> 00:18:14.620
+Unternehmensmandanten mit tausenden Benutzern verteilen sich automatisch über tausende
+
+00:18:14.620 --> 00:18:15.360
+Unterpartitionen.
+
+00:18:15.860 --> 00:18:19.740
+Ein weiterer Punkt für Architekten, die ereignisgesteuerte Workflows auf der Speicherschicht planen,
+
+00:18:19.840 --> 00:18:24.080
+der Cosmos DB Change Feed funktioniert weiterhin auf physischer Partitionsebene, völlig unabhängig
+
+00:18:24.080 --> 00:18:26.600
+davon, ob Sie HPKs oder einen flachen Schlüssel verwenden.
+
+00:18:26.700 --> 00:18:31.060
+Wenn Sie Echtzeitverarbeitungspipelines erstellen, die auf Datensatzerstellung oder Aktualisierung
+
+00:18:31.060 --> 00:18:32.960
+reagieren, unterbrechen HPKs dieses Muster nicht.
+
+00:18:33.440 --> 00:18:34.740
+Die Ereignisarchitektur bleibt intakt.
+
+00:18:35.400 --> 00:18:37.220
+Die Speichertektur ist nun auf Skalierbarkeit ausgelegt.
+
+00:18:37.680 --> 00:18:39.520
+Die nächste Frage ist, was der Betrieb tatsächlich kostet.
+
+00:18:39.520 --> 00:18:47.000
+Die Kostenstruktur des Dataverse-Speichers ist eine dieser Sachen, die sich erst real anfühlen, wenn
+
+00:18:47.000 --> 00:18:48.100
+man vor einer Rechnung steht.
+
+00:18:49.100 --> 00:18:49.620
+Datenbankkapazität.
+
+00:18:50.620 --> 00:18:55.220
+Der Speichertyp, der Standard-Dataverse-Tabellen unterstützt, kostet etwa 40 US-Dollar pro Gigabyte
+
+00:18:55.220 --> 00:18:55.740
+und Monat.
+
+00:18:56.480 --> 00:18:58.360
+Diese Zahl haben Sie bereits aus dem ersten Abschnitt im Kopf.
+
+00:18:58.360 --> 00:19:02.620
+Was wir dort nicht untersucht haben, ist, was sich 2025 geändert hat und warum diese Änderung
+
+00:19:02.620 --> 00:19:04.640
+die Wirtschaftlichkeit dieser gesamten Architektur verschiebt.
+
+00:19:05.820 --> 00:19:10.080
+Im Jahr 2025 stellte Microsoft elastische Tabellen von der Datenbankkapazitätsabrechnung
+
+00:19:10.080 --> 00:19:10.240
+um.
+
+00:19:11.540 --> 00:19:13.900
+Protokollkapazität kostet ungefähr 10 US-Dollar pro Gigabyte im Monat.
+
+00:19:14.460 --> 00:19:17.820
+Das entspricht einer Senkung der effektiven Speicherkosten um 75 Prozent für dieselben
+
+00:19:17.820 --> 00:19:19.820
+Daten, nur durch die Wahl des richtigen Tabellentyps.
+
+00:19:20.540 --> 00:19:24.440
+Keine Infrastrukturänderungen, keine architektonischen Kompromisse, keine Migration zu einem externen
+
+00:19:24.440 --> 00:19:24.640
+Dienst.
+
+00:19:25.320 --> 00:19:29.100
+Sie bleiben innerhalb von Dataverse in Ihrer bestehenden Umgebung mit derselben API-Oberfläche
+
+00:19:29.100 --> 00:19:30.400
+und demselben Sicherheitsmodell.
+
+00:19:30.980 --> 00:19:33.640
+Sie zahlen nur einen Bruchteil dessen, was Sie für vergleichbare Daten in Standard-Tabellen
+
+00:19:33.640 --> 00:19:34.020
+zahlen würden.
+
+00:19:34.400 --> 00:19:36.800
+Bei geringen Datenmengen fühlt sich dieser Unterschied nicht dringlich an.
+
+00:19:37.520 --> 00:19:40.780
+Im SaaS-Maßstab entscheidet er darüber, ob die Stückökonomie Ihrer Plattform tragfähig
+
+00:19:40.780 --> 00:19:40.940
+ist.
+
+00:19:41.460 --> 00:19:42.860
+Rechnen wir das in einem konkreten Szenario durch.
+
+00:19:43.280 --> 00:19:48.560
+Eine SaaS-Plattform, die 500 Gigabyte an Telemetrie-Aktivitätsprotokollen und Audit-Ereignissen speichert
+
+00:19:48.560 --> 00:19:52.160
+kein ungewöhnliches Volumen für eine Mehrmandanten-Plattform mit mehreren hundert aktiven Kunden zahlt,
+
+00:19:52.500 --> 00:19:56.280
+bei elastischen Tabellen mit Protokollkapazitätsabrechnung etwa 5.000 US-Dollar pro Monat.
+
+00:19:58.020 --> 00:20:02.460
+Dieselben Daten kosten in der Standard-Dataverse-Datenbank-Kapazität etwa 20.000 US-Dollar pro Monat.
+
+00:20:02.880 --> 00:20:04.800
+Diese monatliche Lücke von 14.000 US-Dollar summiert.
+
+00:20:05.220 --> 00:20:08.820
+Über ein Jahr beträgt der Unterschied fast 180.000 US-Dollar allein bei den Speicherkosten,
+
+00:20:08.900 --> 00:20:11.400
+noch bevor Leistungs- oder Skalierbarkeitsvorteile berücksichtigt werden.
+
+00:20:12.560 --> 00:20:16.240
+Es gibt einen Haken, den man direkt benennen sollte, da ein Ignorieren später zu Problemen führt.
+
+00:20:16.240 --> 00:20:19.900
+Jeder Dataverse-Mandant erhält standardmäßig nur 2 Gigabyte Protokollspeicher,
+
+00:20:20.140 --> 00:20:22.560
+unabhängig davon, wie viele Lizenzen der Umgebung zugewiesen sind.
+
+00:20:23.000 --> 00:20:26.000
+Sobald Sie diesen Standardwert überschreiten, wird die überschüssige Protokollnutzung
+
+00:20:26.000 --> 00:20:28.100
+nicht automatisch mit 10 US-Dollar pro Gigabyte berechnet.
+
+00:20:28.680 --> 00:20:30.660
+Wenn Sie keine Protokollkapazitäts-Add-ons erworben haben,
+
+00:20:30.760 --> 00:20:32.720
+fällt der Preis auf die Datenbankkapazitätsabrechnung zurück.
+
+00:20:33.420 --> 00:20:37.060
+Das bedeutet, der Kostenvorteil entfällt für jeglichen Speicher oberhalb des Standardschwellenwerts,
+
+00:20:37.280 --> 00:20:40.240
+es sei denn, Sie haben explizit die zusätzliche Protokollkapazität erworben.
+
+00:20:41.300 --> 00:20:43.220
+Dies ist keine Falle, die in Kleingedruckten versteckt ist.
+
+00:20:43.220 --> 00:20:46.540
+Es ist einfach Kapazitätsplanung, genau wie bei jeder anderen Cloud-Ressource.
+
+00:20:47.280 --> 00:20:50.140
+Es bedeutet jedoch, dass die Realisierung des vollen Kostenvorteils
+
+00:20:50.140 --> 00:20:52.480
+den Erwerb von Protokollkapazitäts-Add-ons erfordert,
+
+00:20:52.620 --> 00:20:55.020
+die Ihrem erwarteten Datenvolumen elastischer Tabellen entsprechen,
+
+00:20:55.460 --> 00:20:56.780
+bevor sich diese Daten anhäufen.
+
+00:20:57.520 --> 00:21:00.360
+Die TDL-basierte automatische Löschung interagiert so mit dem Kostenmodell,
+
+00:21:00.420 --> 00:21:02.060
+dass sich die Einsparungen über die Zeit vervielfachen.
+
+00:21:02.680 --> 00:21:05.300
+Daten, die automatisch ablaufen, tauchen nie in ihrer Speicherabrechnung auf.
+
+00:21:05.700 --> 00:21:09.180
+Eine Plattform, die Telemetriedaten 90 Tage und Orte der Ereignisse ein Jahr lang aufbewahrt,
+
+00:21:09.180 --> 00:21:11.520
+wobei TDL-Richtlinien diese Aufbewahrungsfenster erzwingen,
+
+00:21:11.820 --> 00:21:14.040
+behält einen vorhersehbaren und begrenzten Speicherbedarf bei.
+
+00:21:14.820 --> 00:21:16.880
+Die alternative manuelle Archivierungsprozesse,
+
+00:21:17.060 --> 00:21:19.140
+geplante Bereinigungsjobs, periodische Massenlöschungen,
+
+00:21:19.260 --> 00:21:21.320
+verbraucht Entwicklungszeit, führt zu Betriebsrisiken
+
+00:21:21.320 --> 00:21:24.960
+und lässt Daten dennoch oft über die beabsichtigten Aufbewahrungsfenster hinaus anwachsen.
+
+00:21:27.140 --> 00:21:28.560
+TDL macht die Durchsetzung der Aufbewahrung
+
+00:21:28.560 --> 00:21:30.760
+zu einer Eigenschaft der Architektur statt einer operativen Disziplin.
+
+00:21:31.580 --> 00:21:34.560
+Das Kostenmodell schafft auch eine Designvorgabe, die als Vorteil fungiert.
+
+00:21:34.560 --> 00:21:36.740
+Es zwingt sie dazu, ihre Daten zu kategorisieren.
+
+00:21:37.120 --> 00:21:38.840
+Nicht alle Daten gehören in dieselbe Speicherebene.
+
+00:21:39.420 --> 00:21:42.020
+Aktuelle Transaktionsdatensätze, aktive Abonnements,
+
+00:21:42.260 --> 00:21:44.880
+aktuelle Benutzerkonfigurationen und aktive Geschäftseinheiten
+
+00:21:44.880 --> 00:21:46.920
+gehören in Standardtabellen, bei denen die Leistung
+
+00:21:46.920 --> 00:21:49.260
+relationale Abfragen die höheren Speicherkosten rechtfertigt.
+
+00:21:50.460 --> 00:21:54.280
+Hochvolumige operative Daten, also Ereignisströme, Protokolle und Telemetriedaten,
+
+00:21:54.340 --> 00:21:56.800
+die Systemaktivitäten dokumentieren, gehören in elastische Tabellen,
+
+00:21:56.920 --> 00:21:59.020
+bei denen das Kosten- und Leistungsprofil zur Arbeitslast passt.
+
+00:21:59.980 --> 00:22:02.840
+Diese Disziplin bei der Kategorisierung führt zu saubereren Architekturen.
+
+00:22:02.840 --> 00:22:06.120
+Sie verhindert den häufigen Fehler, dass alles in derselben Tabellenart landet,
+
+00:22:06.180 --> 00:22:08.380
+weil dies der Standard ist und Probleme bei Kosten und Leistung
+
+00:22:08.380 --> 00:22:10.360
+schleichend mit zunehmender Datenmenge auftreten.
+
+00:22:11.400 --> 00:22:14.440
+Die Wirtschaftlichkeit ist überzeugend, aber niedrigere Kosten und ein höherer Durchsatz
+
+00:22:14.440 --> 00:22:16.460
+spielen keine Rolle, wenn ein Mandant die Daten eines anderen Mandanten.
+
+00:22:17.460 --> 00:22:19.720
+Grundlagen der Mandantenfähigkeit, Isolierung durch Design.
+
+00:22:20.520 --> 00:22:22.440
+Sicherheit in einem mandantenfähigen System ist kein Feature,
+
+00:22:22.520 --> 00:22:24.180
+das man hinzufügt, nach dem die Architektur bereits steht.
+
+00:22:24.620 --> 00:22:27.260
+Es ist eine Anforderung, die jede Designentscheidung von Anfang an prägt.
+
+00:22:27.980 --> 00:22:31.840
+Und im Jahr 2026 kommen Unternehmenskunden mit detaillierten Sicherheitsfragebögen,
+
+00:22:31.840 --> 00:22:33.120
+bevor sie irgendetwas unterzeichnen.
+
+00:22:34.000 --> 00:22:40.000
+SOXE 2, ISO 27-Tüllen 1, DSGVO und die Sicherheitsprüfungsprozesse großer Unternehmenskunden
+
+00:22:40.000 --> 00:22:41.420
+haben alle denselben Fokus.
+
+00:22:42.840 --> 00:22:46.320
+Können Sie nachweisen, dass die Daten eines Mandanten für jeden anderen Mandanten absolut
+
+00:22:46.320 --> 00:22:49.520
+unzugänglich sind, und zwar auf eine Weise, die strukturell belegbar und nicht nur prozedural
+
+00:22:49.520 --> 00:22:50.160
+erzwungen ist?
+
+00:22:51.500 --> 00:22:52.500
+Dieser Unterschied ist entscheidend.
+
+00:22:53.020 --> 00:22:55.360
+Wir glauben, dass die Mandanten isoliert sind, reicht von Ordet nicht aus.
+
+00:22:55.360 --> 00:23:00.480
+Hier ist der technische Mechanismus auf Speicherebene, der mandantenübergreifende Zugriffe architektonisch
+
+00:23:00.480 --> 00:23:00.980
+unmöglich macht.
+
+00:23:01.600 --> 00:23:05.320
+Diese Hürde ist mit dieser Architektur erreichbar, erfordert aber ein Verständnis dafür, wie
+
+00:23:05.320 --> 00:23:08.880
+das Dataverse-Sicherheitsmodell bei elastischen Tabellen funktioniert und wo die Lücken bei
+
+00:23:08.880 --> 00:23:10.400
+einer sorglosen Implementierung liegen.
+
+00:23:11.680 --> 00:23:15.120
+Beginnen Sie mit dem Grundprinzip, auf dem jedes Sicherheitsmodell für mehrere Mandanten
+
+00:23:15.120 --> 00:23:15.480
+beruht.
+
+00:23:16.440 --> 00:23:19.940
+Der Mandantenkontext muss aus der authentifizierten Identität abgeleitet werden, nicht aus einem
+
+00:23:19.940 --> 00:23:23.640
+vom Client gesendeten Abfrageparameter, nicht aus einem Feld im Requestbody, sondern aus
+
+00:23:23.640 --> 00:23:26.420
+dem Identitätstoken, das bei der Authentifizierung des Benutzers ausgestellt wird.
+
+00:23:26.700 --> 00:23:30.300
+Bei einer Powerpages-Implementierung bedeutet das, dass der angemeldete Kontaktdatensatz
+
+00:23:30.300 --> 00:23:33.320
+und die diesem Kontakt zugewiesenen Webrollen die Quelle des Mandantenkontexts sind.
+
+00:23:33.760 --> 00:23:36.760
+Jede Entscheidung über den Datenzugriff, die das Portal trifft, geht von dieser Identität
+
+00:23:36.760 --> 00:23:36.960
+aus.
+
+00:23:37.520 --> 00:23:40.960
+Ein Benutzer kann seinen Mandantenkontext nicht durch Ändern einer URL oder Manipulation eines
+
+00:23:40.960 --> 00:23:41.700
+API-Aufrufs ändern.
+
+00:23:42.500 --> 00:23:44.820
+Das Dataverse-Sicherheitsmodell gilt uneingeschränkt für elastische Tabellen.
+
+00:23:45.260 --> 00:23:49.140
+Jedes Sicherheitsprimitiv, das für Standard-Tabellen funktioniert, Sicherheitsrollen, Geschäftseinheiten,
+
+00:23:49.140 --> 00:23:52.040
+Teammitgliedschaft, Datensatzbesitz funktioniert bei elastischen Tabellen genauso.
+
+00:23:52.040 --> 00:23:56.000
+Dies ist kein vereinfachtes oder reduziertes Sicherheitsmodell für den neuen Tabellentyp.
+
+00:23:56.480 --> 00:23:57.280
+Es ist dasselbe Framework.
+
+00:23:57.640 --> 00:24:00.940
+Beziell für mandantenfähige SaaS ist das auf Geschäftseinheiten basierende Sicherheitsmodell
+
+00:24:00.940 --> 00:24:01.800
+das skalierbare Muster.
+
+00:24:02.540 --> 00:24:04.940
+Jeder Mandant wird einer Geschäftseinheit innerhalb von Dataverse zugeordnet.
+
+00:24:05.380 --> 00:24:07.920
+Benutzer, die zu Mandanten gehören, werden dieser Geschäftseinheit zugewiesen.
+
+00:24:08.880 --> 00:24:11.920
+Sicherheitsrollen gewähren Lesezugriff auf Ebene der Geschäftseinheit für die elastische
+
+00:24:11.920 --> 00:24:15.160
+Tabelle, was bedeutet, dass ein Benutzer nur Datensätze sieht, die seiner Geschäftseinheit
+
+00:24:15.160 --> 00:24:16.440
+gehören und nichts darüber hinaus.
+
+00:24:17.640 --> 00:24:20.200
+Die Abfrageprüfung erfolgt automatisch auf der Dataverse-Ebene.
+
+00:24:20.200 --> 00:24:24.160
+Es gibt keinen Filter auf Anwendungsebene, den ein Entwickler bei jeder Abfrage berücksichtigen
+
+00:24:24.160 --> 00:24:24.360
+muss.
+
+00:24:24.920 --> 00:24:26.120
+Die Plattform erzwingt diese Grenze.
+
+00:24:27.000 --> 00:24:30.860
+Organisationsweite, elastische Tabellen funktionieren anders und sollten direkt angesprochen werden,
+
+00:24:30.980 --> 00:24:34.240
+da sie oft die Standardwahl sind, wenn Entwickler nicht sorgfältig über Isolierung nachdenken.
+
+00:24:35.040 --> 00:24:39.800
+Eine organisationsweite Tabelle gewährt Lesezugriff auf Organisationsebene, was bedeutet, dass
+
+00:24:39.800 --> 00:24:43.220
+jeder Benutzer mit der richtigen Sicherheitsrolle jeden Datensatz in der Tabelle lesen kann,
+
+00:24:43.300 --> 00:24:44.240
+unabhängig vom Mandanten.
+
+00:24:45.440 --> 00:24:47.700
+Für interne administrative Zwecke mag das angemessen sein.
+
+00:24:47.700 --> 00:24:51.680
+Für eine Multi-Tenant-SaaS bei der Mandantenisolierung eine Anforderung ist, ist es das falsche
+
+00:24:51.680 --> 00:24:52.220
+Besitzmodell.
+
+00:24:53.160 --> 00:24:56.820
+Organisationsbesitz bedeutet keine Zeilenebene-Trennung zwischen Mandanten auf Dataverse-Ebene.
+
+00:24:57.660 --> 00:25:00.700
+Benutzer- oder teambasierte Tabellen mit Geschäftseinheiten-Scoping sind die richtige
+
+00:25:00.700 --> 00:25:01.200
+Grundlage.
+
+00:25:02.060 --> 00:25:04.940
+Das Besitzmodell bestimmt, ob eine Isolierung pro Zeile überhaupt möglich ist.
+
+00:25:05.660 --> 00:25:08.260
+Das Scoping der Geschäftseinheit bestimmt die Granularität dieser Isolierung.
+
+00:25:08.820 --> 00:25:12.520
+Eine Funktion verdient besondere Aufmerksamkeit, da sie ein reales betriebliches Problem bei
+
+00:25:12.520 --> 00:25:14.120
+Multi-Tenant-Engestion-Architekturen löst.
+
+00:25:14.120 --> 00:25:19.180
+Die im Power Platform Admin Center unter Umgebungseinstellungen aktivierte Funktion für Datensatzbesitz über
+
+00:25:19.180 --> 00:25:22.900
+Geschäftseinheiten hinweg entkoppelt den Datensatzbesitz von der besitzenden Geschäftseinheit.
+
+00:25:23.540 --> 00:25:27.280
+Ohne diese Funktion wird ein Datensatz, der einem Dienstkonto in der Stammgeschäftseinheit
+
+00:25:27.280 --> 00:25:31.100
+gehört, dieser Einheit zugeordnet, was die Mandantenisolierung aufhebt, wenn das Dienstkonto
+
+00:25:31.100 --> 00:25:33.320
+Daten für alle Mandanten einliest, beeinliest.
+
+00:25:34.320 --> 00:25:38.220
+Mit aktivierter Funktion kann ein zentrales Dienstkonto Datensätze besitzen, da das Feld
+
+00:25:38.220 --> 00:25:40.620
+für die besitzende Geschäftseinheit auf die Geschäftseinheit des korrekten Mandanten
+
+00:25:40.620 --> 00:25:41.080
+gesetzt wird.
+
+00:25:41.900 --> 00:25:45.520
+Benutzer in der Geschäftseinheit von Mandant A sehen die Datensätze von Mandant A, Benutzer
+
+00:25:45.520 --> 00:25:48.180
+in der Geschäftseinheit von Mandant B sehen die Datensätze von Mandant B.
+
+00:25:48.360 --> 00:25:51.520
+Das Dienstkonto, das alle erstellt hat, sieht alles, was ihm durch seine eigene Rollenzuweisung
+
+00:25:51.520 --> 00:25:51.960
+gestattet ist.
+
+00:25:52.280 --> 00:25:54.980
+Die Isolierung bleibt gewahrt, ohne dass Dienstkonten pro Mandant erforderlich sind.
+
+00:25:55.100 --> 00:25:58.760
+Diese Funktion ist für jede Ingestion-Pipeline, die zentral operiert, unerlässlich.
+
+00:25:58.760 --> 00:26:02.960
+Power Automate Flows Azure Functions Plugins, die unter einer gemeinsamen Anwendungsidentität
+
+00:26:02.960 --> 00:26:03.220
+laufen.
+
+00:26:03.800 --> 00:26:07.460
+Ohne sie zwingt die Architektur dazu, zwischen betrieblicher Einfachheit und Sicherheit zu
+
+00:26:07.460 --> 00:26:07.740
+wählen.
+
+00:26:08.620 --> 00:26:09.780
+Mit ihr müssen Sie sich nicht entscheiden.
+
+00:26:10.340 --> 00:26:14.160
+Die Dataverse-Sicherheitsebene ist nun korrekt konfiguriert, aber die Isolierung bei elastischen
+
+00:26:14.160 --> 00:26:18.360
+Tabellen hat eine zweite Dimension, die unter der Plattform-Ebene auf Speicherebene selbst
+
+00:26:18.360 --> 00:26:18.740
+wirkt.
+
+00:26:20.080 --> 00:26:21.240
+Partitionsschlüssel als Sicherheitsgrenze
+
+00:26:21.240 --> 00:26:23.180
+Der Partitionsschlüssel erfüllt zwei Aufgaben.
+
+00:26:23.680 --> 00:26:26.880
+Die erste Aufgabe, die Verteilung von Daten über physische Partition zur Leistungssteigerung,
+
+00:26:26.880 --> 00:26:28.600
+ist das, worauf sich die meisten Architekten konzentrieren.
+
+00:26:29.000 --> 00:26:32.840
+Die zweite Aufgabe wird weniger diskutiert, ist aber in einem Multitenant-Kontext gleichermaßen
+
+00:26:32.840 --> 00:26:33.140
+wichtig.
+
+00:26:33.600 --> 00:26:36.700
+Der Partitionsschlüssel fungiert als logische Sicherheitsgrenze auf Speicherebene.
+
+00:26:37.440 --> 00:26:38.520
+So funktioniert das in der Praxis.
+
+00:26:39.120 --> 00:26:42.820
+Wenn die Mandanten-ID die erste Ebene der Partitionsschlüssel-Hierarchie ist, wird jede
+
+00:26:42.820 --> 00:26:46.560
+Abfrage, die die Mandanten-ID im Filter enthält, von Cosmos DB automatisch an die Partition
+
+00:26:46.560 --> 00:26:47.840
+dieses Mandanten weitergeleitet.
+
+00:26:48.080 --> 00:26:48.480
+Erheitet.
+
+00:26:48.900 --> 00:26:50.700
+Das Routing wird nicht durch Anwendungscode erzwungen.
+
+00:26:51.160 --> 00:26:53.180
+Es wird nicht durch eine Dataverse-Sicherheitsrolle erzwungen.
+
+00:26:53.460 --> 00:26:56.740
+Es ist eine strukturelle Eigenschaft der Art und Weise, wie Cosmos DB Abfragen anhand der
+
+00:26:56.740 --> 00:26:57.640
+Partitionssordnung auflöst.
+
+00:26:58.020 --> 00:27:00.680
+Eine Abfrage mit einem Mandanten-ID-Filter kann die Partition eines anderen Mandanten
+
+00:27:00.680 --> 00:27:01.320
+physisch nicht ergreifen.
+
+00:27:01.600 --> 00:27:03.920
+Es gibt in diesem Partitionsbereich des Mandanten nichts zurückzugeben.
+
+00:27:04.520 --> 00:27:06.360
+Die Speicherebene selbst erzwingt diese Grenze.
+
+00:27:07.240 --> 00:27:11.420
+So sieht nachweislich unumgehbare Isolation auf Speicherebene aus und genau diese Eigenschaft
+
+00:27:11.420 --> 00:27:14.640
+macht diese Architektur in der Lage, die Art von geprüfter Kontrolle zu bestehen, die
+
+00:27:14.640 --> 00:27:17.020
+Unternehmenskunden bei Multitenant-SaaS-Plattformen anwenden.
+
+00:27:17.020 --> 00:27:22.060
+Wenn ein SOC2-Prüfer fragt, wie sie mandantenübergreifenden Datenzugriff verhindern, lautet die Antwort
+
+00:27:22.060 --> 00:27:24.020
+nicht, unsere Anwendung enthält immer einen Mandanten-Filter.
+
+00:27:25.340 --> 00:27:28.780
+Diese Antwort hängt davon ab, dass Entwickler bei jeder Abfrage und in jedem Code-Pfad für
+
+00:27:28.780 --> 00:27:29.700
+immer alles richtig machen.
+
+00:27:30.640 --> 00:27:34.140
+Die Antwort, die akzeptiert wird, lautet, der Partitionsschlüssel ist die Mandanten-ID
+
+00:27:34.140 --> 00:27:37.820
+auf Ebene 1 und Cosmos DB kann für eine Abfrage, die dem Mandanten angibt, keine Daten
+
+00:27:37.820 --> 00:27:39.300
+über Partitionsgrenzen hinweg zurückgeben.
+
+00:27:40.060 --> 00:27:44.600
+Die Kombination aus Dataverse-Geschäftsbereich Sicherheit und HPK mit Mandanten-ID auf Ebene 1 bietet
+
+00:27:44.600 --> 00:27:45.920
+ihn also eine Verteidigung in der Tiefe.
+
+00:27:46.660 --> 00:27:48.920
+Dataverse erzwingt die Mandantengrenze auf der Plattform-Ebene.
+
+00:27:49.580 --> 00:27:52.580
+Ein Benutzer, der als Kontakt von Mandant A authentifiziert ist, kann nicht der Webrolle
+
+00:27:52.580 --> 00:27:55.920
+von Mandant B zugewiesen werden, keine Datensätze von Mandant B besitzen und nicht durch den
+
+00:27:55.920 --> 00:27:58.680
+Geschäftsbereichsumfang auf Zeilen auf Zeilen außerhalb seiner Partition zugreifen.
+
+00:27:59.740 --> 00:28:02.000
+Cosmos DB erzwingt die Mandantengrenze auf der Speicherebene.
+
+00:28:02.440 --> 00:28:05.660
+Abfragen, die auf die Mandanten-ID begrenzt sind, berühren physisch nur die Daten dieses Mandanten.
+
+00:28:06.280 --> 00:28:09.660
+Zwar unabhängige Mechanismen auf verschiedenen Ebenen, die beide dieselbe Grenze erzwingen,
+
+00:28:10.280 --> 00:28:13.200
+lassen Sie uns nun den Fehlermodus benennen, da er häufiger auftritt, als er sollte.
+
+00:28:13.200 --> 00:28:17.180
+Das Risiko der Fehlkonfiguration entsteht, wenn Entwickler elastische Tabellen wie Standard
+
+00:28:17.180 --> 00:28:21.180
+Dataverse-Tabellen behandeln, als Datenspeicher, bei dem man Abfragen basierend auf dem schreibt,
+
+00:28:21.240 --> 00:28:23.940
+was man sehen möchte, ohne explizit über den Partitionsumfang nachzudenken.
+
+00:28:24.920 --> 00:28:28.500
+Bei einer Standard-Tabelle kann eine Abfrage ohne Mandantenfilter dennoch korrekte Ergebnisse
+
+00:28:28.500 --> 00:28:31.900
+liefern, da die rollenbasierte Sicherheit von Dataverse die Ausgabe filtert, bevor sie
+
+00:28:31.900 --> 00:28:32.620
+den Benutzer erreichen.
+
+00:28:33.640 --> 00:28:37.320
+Bei einer elastischen Tabelle wird eine Abfrage, die keine Mandanten-ID im Filter enthält,
+
+00:28:37.440 --> 00:28:38.700
+zu einem Scan über alle Partitionen.
+
+00:28:39.140 --> 00:28:42.300
+Cosmos DB weiß nicht, was Mandanten-Kontext bedeutet, es sei denn, ihre Abfrage drückt
+
+00:28:42.300 --> 00:28:43.660
+dies durch den Partitionsschlüssel aus.
+
+00:28:44.160 --> 00:28:48.100
+Die Abfrage fächert sich über physische Partitionen auf, die RU-Kosten vervielfachen sich, die
+
+00:28:48.100 --> 00:28:51.960
+Leistung sinkt und je nach Konfiguration ihrer Sicherheitsrolle könnten Datensätze
+
+00:28:51.960 --> 00:28:53.880
+mehrerer Mandanten im Ergebnis erscheinen.
+
+00:28:54.760 --> 00:28:58.240
+Das ist keine theoretische Sicherheitslücke, sondern ein praktischer Designfehler, der auftritt,
+
+00:28:58.340 --> 00:29:01.760
+wenn Entwickler ihre erste Funktion für elastische Tabellen erstellen, indem sie Abfragemuster
+
+00:29:01.760 --> 00:29:05.200
+von bestehenden Standard-Tabellen kopieren, ohne zu berücksichtigen, dass das Speichermodell
+
+00:29:05.200 --> 00:29:05.760
+ein anderes ist.
+
+00:29:06.400 --> 00:29:10.740
+Die Sicherheitsrolle erzwingt zwar in vielen Fällen noch die korrekte Ausgabe, aber der Cross-Partition-Scan
+
+00:29:10.740 --> 00:29:14.860
+hat bereits stattgefunden, die RU-Kosten sind bereits angefallen und sie haben ein Abfragemuster
+
+00:29:14.860 --> 00:29:18.040
+eingeführt, das bei einer Änderung der Rollenkonfiguration zu einer Sicherheitslücke werden könnte.
+
+00:29:18.800 --> 00:29:21.180
+Die defensive Vorgehensweise ist einfach, erfordert aber Konsistenz.
+
+00:29:22.260 --> 00:29:25.460
+Jede Abfrage an eine elastische Tabelle muss den Partitionsschlüssel auf der ersten Ebene
+
+00:29:25.460 --> 00:29:26.280
+in ihrem Filter enthalten.
+
+00:29:27.220 --> 00:29:28.640
+Jede Abfrage ohne Ausnahme.
+
+00:29:29.360 --> 00:29:32.960
+Dies ist keine optionale Optimierung, sondern der Mechanismus, der sowohl Leistung als auch
+
+00:29:32.960 --> 00:29:34.060
+Sicherheit korrekt aufrechterhält.
+
+00:29:34.960 --> 00:29:38.400
+Wenn der Filter vorhanden ist, ist die Abfrage schnell, kostengünstig und von sich aus eingegrenzt.
+
+00:29:38.400 --> 00:29:42.280
+Wenn er fehlt, verlassen sie sich allein auf die Plattform-Ebene, um Mandantengrenzen
+
+00:29:42.280 --> 00:29:46.160
+durchzusetzen, was das Defense-In-Depth-Modell untergräbt und zudem teure Abfragen verursacht.
+
+00:29:47.100 --> 00:29:49.560
+Die Architektur setzt darauf, dass beide Ebenen zusammenarbeiten.
+
+00:29:50.280 --> 00:29:53.700
+Die nächste Frage ist, wie man dies auf Zeilenebene über Millionen von Datensätzen und hunderte
+
+00:29:53.700 --> 00:29:55.400
+von Mandanten hinweg tatsächlich implementiert.
+
+00:29:56.880 --> 00:29:58.900
+Implementierung von Sicherheit auf Zeilenebene bei elastischen Tabellen.
+
+00:29:59.500 --> 00:30:02.600
+Sicherheit auf Zeilenebene in Dataverse ist kein einzelner Schalter, den man umlegt, sondern
+
+00:30:02.600 --> 00:30:05.600
+das kombinierte Ergebnis von vier separaten Mechanismen, die gleichzeitig operieren.
+
+00:30:05.600 --> 00:30:10.520
+Datensatzbesitz, Geschäftsbereichs-Hierarchie, Sicherheitsrollenumfänge und Teamzugehörigkeit.
+
+00:30:11.120 --> 00:30:14.440
+Jeder dieser Punkte trägt zu der Zugriffsentscheidung bei, die Dataverse trifft, wenn ein Benutzer
+
+00:30:14.440 --> 00:30:15.200
+eine Tabelle abfragt.
+
+00:30:15.900 --> 00:30:18.020
+Das Verständnis ihres Zusammenspiels bei elastischen Tabellen.
+
+00:30:18.400 --> 00:30:21.300
+Insbesondere bei dem Volumen, das elastische Tabellen erforderlich macht, entscheidet darüber,
+
+00:30:21.420 --> 00:30:23.860
+ob ihre Implementierung unter Produktionslast tatsächlich standhält.
+
+00:30:24.940 --> 00:30:27.040
+Zuerst muss geklärt werden, was bei hoher Skalierung nicht funktioniert.
+
+00:30:27.560 --> 00:30:30.820
+Explizite Freigaben pro Datensatz, bei denen einzelne Datensätze für bestimmte Benutzer
+
+00:30:30.820 --> 00:30:34.140
+oder Teams freigegeben werden, sind ein praktikables Muster für transaktionale Geschäftsdaten
+
+00:30:34.140 --> 00:30:35.220
+mit moderater Datensatzanzahl.
+
+00:30:36.180 --> 00:30:39.320
+Bei elastischen Tabellen, wo Millionen von Zeilen über hunderte von Mandanten hinweg
+
+00:30:39.320 --> 00:30:40.720
+anfallen können, bricht dies völlig zusammen.
+
+00:30:41.540 --> 00:30:44.520
+Der Aufwand für die Verwaltung von Freigabebeziehungen bei diesem Volumen ist untragbar.
+
+00:30:45.320 --> 00:30:47.300
+Jede explizite Freigabe ist ein Datensatz im System.
+
+00:30:47.900 --> 00:30:51.420
+Millionen von Freigaben über Millionen von Zeilen hinweg erzeugen ein eigenes Leistungsproblem,
+
+00:30:51.540 --> 00:30:53.260
+unabhängig von der zugrunde liegenden elastischen Tabelle.
+
+00:30:53.560 --> 00:30:56.420
+Das Teilen über Datensätze hinweg ist nicht der richtige Mechanismus für diese Arbeitsliste.
+
+00:30:56.580 --> 00:30:57.820
+Das Kaliber-Muster sieht anders aus.
+
+00:30:58.220 --> 00:31:01.280
+Die Geschäftsbereichs-Hierarchie leistet die Hauptarbeit und der Schlüssel ist, dass sie zum Zeitpunkt
+
+00:31:01.280 --> 00:31:04.020
+der Abfrage arbeitet, ohne dass eine Konfiguration pro Datensatz erforderlich ist.
+
+00:31:04.480 --> 00:31:07.660
+Wenn eine Sicherheitsrolle-Lesezugriff auf Ebene des Geschäftsbereichs für eine elastische
+
+00:31:07.660 --> 00:31:11.640
+Tabelle gewährt, wird jede Abfrage, die dieser Benutzer ausführt, automatisch auf Datensätze
+
+00:31:11.640 --> 00:31:13.360
+gefiltert, die ihrem Geschäftsbereich gehören.
+
+00:31:14.140 --> 00:31:15.580
+Kein Filter auf Anwendungsebene erforderlich.
+
+00:31:16.080 --> 00:31:18.140
+Kein Berechtigungseintrag pro Datensatz erforderlich.
+
+00:31:18.420 --> 00:31:21.480
+Der Geltungsbereich ist eine Eigenschaft der Rolle, die einheitlich auf jeden Datensatz in
+
+00:31:21.480 --> 00:31:22.400
+der Tabelle angewendet wird.
+
+00:31:22.860 --> 00:31:25.020
+Das ist der Mechanismus, der Millionen von Zeilen handhabbar macht.
+
+00:31:25.600 --> 00:31:28.540
+Die Sicherheitsgrenze wird strukturell durchgesetzt, nicht Datensatz für Datensatz.
+
+00:31:28.540 --> 00:31:31.160
+Die praktische Umsetzung folgt einem einheitlichen Muster.
+
+00:31:31.760 --> 00:31:34.500
+Erstellen Sie eine Geschäftseinheit pro Mandant in Ihrer Dataverse-Umgebung.
+
+00:31:35.200 --> 00:31:38.080
+Weisen Sie alle Benutzer, die zu diesem Mandanten gehören, der entsprechenden Geschäftseinheit
+
+00:31:38.080 --> 00:31:38.280
+zu.
+
+00:31:39.200 --> 00:31:42.400
+Erstellen Sie eine Sicherheitsrolle, die Lesezugriff auf Ebene der Geschäftseinheit für die elastische
+
+00:31:42.400 --> 00:31:42.940
+Tabelle gewährt.
+
+00:31:43.440 --> 00:31:46.560
+Schreib- und Erstellungsrechte, falls Benutzer Datensätze übermitteln müssen, aber Lesen
+
+00:31:46.560 --> 00:31:48.800
+ist immer die entscheidende Zugriffskontrolle für die Isolierung.
+
+00:31:49.740 --> 00:31:52.240
+Weisen Sie diese Rolle dem Benutzer in der Geschäftseinheit jedes Mandantens.
+
+00:31:52.540 --> 00:31:53.800
+Die Isolierung ist nun strukturell.
+
+00:31:54.220 --> 00:31:57.240
+Benutzer in der Geschäftseinheit von Mandant A sehen die Datensätze von Mandant A.
+
+00:31:57.240 --> 00:32:01.440
+Benutzer in der Geschäftseinheit von Mandant B sehen die Datensätze von Mandant B.
+
+00:32:01.520 --> 00:32:02.800
+Keine der Gruppen kann, auf die Daten anzugreifen.
+
+00:32:03.480 --> 00:32:07.080
+Die Investionspipeline ist der Ort, an dem Umsetzungsdisziplin am wichtigsten ist, da
+
+00:32:07.080 --> 00:32:09.220
+hier das Feld für die besitzende Geschäftseinheit festgelegt wird.
+
+00:32:09.560 --> 00:32:12.500
+Ein Fehler zur Laufzeit bedeutet, dass das Sicherheitsmodell nicht korrekt funktioniert.
+
+00:32:15.100 --> 00:32:18.700
+Egal, ob Sie über Power Automate Flows, Azure-Funktionen, die die Dataverse Web API
+
+00:32:18.700 --> 00:32:22.560
+aufrufen oder ein Plugin, das auf der Plattform ausgeführt wird, ingestieren, die Pipeline
+
+00:32:22.560 --> 00:32:26.040
+muss die korrekte Mandantengeschäftseinheit aus dem bei der Authentifizierung festgelegten
+
+00:32:26.040 --> 00:32:29.400
+Mandanten-Kontext ableiten und das Feld für die besitzende Geschäftseinheit bei jedem
+
+00:32:29.400 --> 00:32:31.380
+elastischen Tabellendatensatz vor dem Schreiben setzen.
+
+00:32:31.720 --> 00:32:35.480
+Nicht nachträglich, nicht als Stapelkorrektur, sondern zum Zeitpunkt der Erstellung, da dieses
+
+00:32:35.480 --> 00:32:37.380
+Feld jede nachfolgende Zugriffsentscheidung steuert.
+
+00:32:38.680 --> 00:32:42.360
+Bei Implementierungen übernimmt ein zentrales Dienstkonto die Ingestion für mehrere Mandanten,
+
+00:32:42.660 --> 00:32:46.000
+was das gängige Muster ist, wenn Sie eine einzelne Azure-Funktion oder eingeteilten Power Automate
+
+00:32:46.000 --> 00:32:47.980
+Flow verwenden, um Ereignisse aller Mandanten zu verarbeiten.
+
+00:32:48.520 --> 00:32:51.900
+Die Funktion der Datensatzbesitzerschaft über Geschäftseinheiten hinweg macht dies sauber.
+
+00:32:51.900 --> 00:32:55.780
+Das Dienstkonto besitzt den Datensatz? Das Feld für die besitzende Geschäftseinheit wird
+
+00:32:55.780 --> 00:32:59.240
+auf die Geschäftseinheit des Mandanten gesetzt. Dataverse erzwingt den Zugriff basierend auf der
+
+00:32:59.240 --> 00:33:02.420
+besitzenden Geschäftseinheit, nicht der Geschäftseinheit des Besitzers. Das zentrale
+
+00:33:02.420 --> 00:33:06.280
+Ingestionskonto kann für jeden Mandanten schreiben, ohne eine separate Anwendungsidentität pro
+
+00:33:06.280 --> 00:33:09.120
+Mandant zu benötigen und Benutzer sehen weiterhin nur Datensätze, die auf ihre eigene
+
+00:33:09.120 --> 00:33:12.700
+Geschäftseinheit beschränkt sind. Sicherheit auffällt eben erweitert dieses Modell auf
+
+00:33:12.700 --> 00:33:16.860
+Spaltengarnularität. Bei einer elastischen Tabelle können Sie bestimmte Spalten als gesichert
+
+00:33:16.860 --> 00:33:21.160
+markieren und Feldsicherheitsprofile anwendend die Lese-, Erstellungs- und Aktualisierungszugriffe
+
+00:33:21.160 --> 00:33:24.880
+unabhängig von den Berechtigungen auf Zeilenebene einschränken. Wenn bestimmte
+
+00:33:24.880 --> 00:33:28.340
+Spalten Informationen enthalten, die nur bestimmte Rollen jemals sehen sollten, wie interne
+
+00:33:28.340 --> 00:33:32.300
+Kostendaten, markierte Risikobewertungen oder systemgenerierte Identifikatoren für
+
+00:33:32.300 --> 00:33:36.020
+nachgelagerte Integrationen, können diese Spalten eingeschränkt werden, ohne den Zugriff auf den
+
+00:33:36.020 --> 00:33:39.360
+Rest des Datensatzes zu beeinträchtigen. Die Grenze auf Zeilenebene regelt die
+
+00:33:39.360 --> 00:33:42.880
+Mandantenisolierung. Die Sicherheit auffällt eben regelt die Vertraulichkeit innerhalb der eigenen
+
+00:33:42.880 --> 00:33:46.960
+Daten des Mandanten. Das Sicherheitsmodell wird nur noch der Datenschicht durchgesetzt. Die Architektur
+
+00:33:46.960 --> 00:33:52.800
+benötigt ein Frontend. Powerpages als SaaS-Frontend. Was funktioniert wirklich? Das Sicherheitsmodell
+
+00:33:52.800 --> 00:33:56.760
+wird auf der Datenebene durchgesetzt. Nun benötigt die Architektur ein Frontend und hier stoßen die
+
+00:33:56.760 --> 00:34:00.580
+meisten Implementierungen auf eine Einschränkung, die sie nicht eingeplant hat. Powerpages ist kein
+
+00:34:00.580 --> 00:34:04.900
+Gateway zur Datenaufnahme. Es ist nicht vom Massenschreibvorgänger hochfrequente Telemetrieströme
+
+00:34:04.900 --> 00:34:09.400
+oder aufwendige Backend-Verarbeitung ausgelegt. Wofür es konzipiert ist und was es gut kann, ist
+
+00:34:09.400 --> 00:34:13.020
+authentifizierten Benutzern eine schnelle, sichere und berechtigungsgesteuerte Schnittstelle zu
+
+00:34:13.020 --> 00:34:17.200
+Dataverse-Daten bereitzustellen. Das sind unterschiedliche Aufgaben und ihre Vermischung
+
+00:34:17.200 --> 00:34:21.300
+führt zu Architekturen. Die unterlastet auf eine Weise versagen, die nachträglich nur schwer zu
+
+00:34:21.300 --> 00:34:26.020
+debuggen ist. Hier ist die Einschränkung innerhalb der Arbeit. Authentifizierte Powerpages-Benutzer
+
+00:34:26.020 --> 00:34:30.920
+erhalten etwa 200 bis 400 Dataverse-Anfragen pro Tag als Teil ihres Portal-Kapazitätsanspruchs.
+
+00:34:32.180 --> 00:34:37.620
+Anonyme Benutzer erhalten etwa 80. Diese Zahlen gelten nicht pro Sitzung oder pro Stunde. Sie gelten pro 24
+
+00:34:37.620 --> 00:34:42.080
+Stunden Zeitraum und werden standortweit basierend auf der lizenzierten Kapazität gebucht. Eine Website mit
+
+00:34:42.080 --> 00:34:46.200
+1000 authentifizierten Benutzern verfügt über rund 400.000 Dataverse-Anfragen pro Tag für das
+
+00:34:46.200 --> 00:34:50.400
+gesamte Portal. Jeder Seitenaufruf der Dataverse-Abfrag, jede Formularübermittlung, jeder
+
+00:34:50.400 --> 00:34:54.260
+kleinseitige Web-IP-Aufruf über JavaScript-Alters schöpft aus diesem Pool, das schöpft aus diesem Pool.
+
+00:34:54.820 --> 00:34:58.240
+Dies ist die Einschränkung, die jede Frontend-Design-Entscheidung prägt. Nicht als zu umgehende
+
+00:34:58.240 --> 00:35:01.840
+Hürde, sondern als technische Disziplin, die leistungsfähigere Portale hervorbringt, als sie ohne
+
+00:35:01.840 --> 00:35:07.600
+sie bauen würden. Die Powerpages-Web-API ist das richtige Werkzeug für alles, womit Benutzer direkt
+
+00:35:07.600 --> 00:35:12.200
+interagieren. Wenn ein Benutzer einen Dashboard lädt, ruft die Web-IP seine Datensätze kleinseitig
+
+00:35:12.200 --> 00:35:15.720
+über JavaScript ab und er zwingt dabei automatisch Tabellenberechtigungen und Web-Rollen ohne
+
+00:35:15.720 --> 00:35:20.080
+zusätzliche Sicherheitskonfiguration. Wenn ein Benutzer ein Formular absendet, erstellt oder
+
+00:35:20.080 --> 00:35:23.440
+aktualisiert, die Web-API einen Datensatz und die Berechtigungsprüfung erfolgt auf Plattform-Ebene.
+
+00:35:23.760 --> 00:35:27.480
+Der Entwickler muss keine Autorisierungslogik schreiben. Die Portalaufzeitumgebung übernimmt
+
+00:35:27.480 --> 00:35:31.520
+dies basierend auf den im Sicherheitsmodell festgelegten Web-Rollenzuweisungen. Dies ist die korrekte
+
+00:35:31.520 --> 00:35:35.680
+Verwendung der Web-API. Vom Benutzer initiierte Lese- und Schreibvorgänge beschränken Sie sich auf das,
+
+00:35:35.680 --> 00:35:39.940
+was der authentifizierte Kontakt sehen darf. Für Vorgänge, die Durchsatzkomplexität oder
+
+00:35:39.940 --> 00:35:43.300
+entitätsübergreifende Verarbeitung, Massenschreibvorgänge, tabellenübergreifende
+
+00:35:43.300 --> 00:35:48.020
+Validierungslogik oder Berechnungen zur Aggregation von Mandantendaten erfordern, ist die Web-API die
+
+00:35:48.020 --> 00:35:53.140
+falsche Ebene. Die Power-Page-Server-Logik ist der Ort, an den diese Vorgänge gehören. Die Server-Logik
+
+00:35:53.140 --> 00:35:57.020
+wird innerhalb der Power-Plattform-Infrastruktur näher an Dataverse ausgeführt, ohne den Round-Trip von
+
+00:35:57.020 --> 00:36:02.140
+Browser zu Portal zu Dataverse, der bei jedem kleinseitigen Aufruflatenz verursacht. Architekturleitfäden
+
+00:36:02.140 --> 00:36:06.040
+von Microsoft und erfahrenen Anwendern, die produktive Implementierungen erstellt haben,
+
+00:36:06.180 --> 00:36:09.420
+identifizieren die Server-Logik konsistent als den Pfad mit der geringsten Latenz für
+
+00:36:09.420 --> 00:36:14.620
+Backend-Vorgänge in einer Power-Pages-Lösung. Sie umgehen die Plattform nicht. Sie nutzen den Teil
+
+00:36:14.620 --> 00:36:19.000
+davon, der genau für diesen Zweck entwickelt wurde. Das daraus resultierende Architekturprinzip sollte
+
+00:36:19.000 --> 00:36:23.140
+explizit formuliert werden, da es bestimmt, wie sie Funktionen unterteilen. Alles, was der Benutzer
+
+00:36:23.140 --> 00:36:27.680
+direkt sieht oder womit er interagiert, gehört in die Web-AP-Ebene. Alles, was Backend-Verarbeitung,
+
+00:36:27.680 --> 00:36:31.320
+Warteschlangen oder umfangreiche Datenbewegungen erfordert, gehört in die Server-Logik oder in
+
+00:36:31.320 --> 00:36:35.380
+Dienste, die vollständig außerhalb der Portal-Laufzeit operieren. Dies sind keine konkurrierenden
+
+00:36:35.380 --> 00:36:39.420
+Mustern. Es sind komplementäre Ebenen derselben Architektur, von denen jede das handhabt, wofür sie
+
+00:36:39.420 --> 00:36:43.680
+tatsächlich geeignet ist. Es gibt einen weiteren Kontrollmechanismus, der in jede Produktionsumgebung
+
+00:36:43.680 --> 00:36:47.460
+von Power-Pages gehört, die mit elastischen Tabellendaten arbeitet. Geratenbegrenzung der
+
+00:36:47.460 --> 00:36:53.000
+Web-Application-Firewall am Web-API-Endpunkt. Die WF sitzt vor dem Portal und kann Anforderungslimits
+
+00:36:53.000 --> 00:36:57.420
+pro Client durchsetzen, bevor diese Anfragen Dataverse erreichen. Ohne sie kann ein schlechtgeschriebenes
+
+00:36:57.420 --> 00:37:00.840
+Client-Skript, ein Bot oder ein einzelner Benutzer, der einen automatisierten Prozess
+
+00:37:00.840 --> 00:37:04.300
+ausführt, dass tägliche Anfrage kontingente Website erschöpfen, bevor rechtmäßige Benutzer
+
+00:37:04.300 --> 00:37:08.820
+an der Reihe sind. Mit einer konfigurierten Ratenbegrenzung, zum Beispiel 50 Aufrufe
+
+00:37:08.820 --> 00:37:12.480
+pro Minute und Client, wird dieses Szenario möglich. Wenn eine Regel ausgelöst wird, wird
+
+00:37:12.480 --> 00:37:15.540
+der missbräuchliche Client blockiert und das Anforderungsbudget bleibt für tatsächliche
+
+00:37:15.540 --> 00:37:19.680
+Benutzer verfügbar. Es ist eine unkomplizierte Konfiguration mit einer erheblichen Schutzwirkung.
+
+00:37:19.800 --> 00:37:23.240
+Sie zu ignorieren ist die Art von Versäumnis, die zu Kapazitätsvorfällen in der Produktion führt.
+
+00:37:24.020 --> 00:37:27.380
+Das Anforderungsmodell ist verstanden. Nun stellt sich die Frage, wie man den Datenabruf im
+
+00:37:27.380 --> 00:37:31.020
+Frontend innerhalb dieser Grenzen wirklich schnell gestalten kann. Beim Entwurf von
+
+00:37:31.020 --> 00:37:33.980
+Hochleistungsdatenabrufen aus elastischen Tabellen definiert das Anforderungsmodell
+
+00:37:33.980 --> 00:37:38.180
+Ihr Budget. Wie Sie es einsetzen, bestimmt, ob Benutzer ein schnelles Portal erleben oder
+
+00:37:38.180 --> 00:37:41.940
+ein frustrierendes. Und speziell bei elastischen Tabellen haben die Abrufentscheidungen, die Sie
+
+00:37:41.940 --> 00:37:47.100
+während der Entwurfsphase treffen, kumulative Auswirkungen. Sie bestimmen Latenz, IK-Auslastung
+
+00:37:47.100 --> 00:37:51.480
+und ob die von Ihnen erstellte Partitionsschlüsselarchitektur tatsächlich die Leistung erbringt, zu der
+
+00:37:51.480 --> 00:37:56.840
+sie fähig ist. Beginnen Sie mit der folgenschwersten Wahl. Serverseitiges Rendering mittels Liquid
+
+00:37:56.840 --> 00:38:00.980
+versus asynchrones kleinseitiges Laden über die Web-API. Bei kleinen Datensätzen, paar
+
+00:38:00.980 --> 00:38:05.080
+hundert Datensätzen oder weniger spielt diese Entscheidung kaum eine Rolle. Community-Tests,
+
+00:38:05.220 --> 00:38:09.060
+die Liquid und Web-API auf derselben Powerpages-Seite mit denselben zugrunde liegenden Daten
+
+00:38:09.060 --> 00:38:13.060
+verglichen, ergaben in diesem Umfang etwa eine Sekunde Ladezeit für beide Ansätze. Keiner
+
+00:38:13.060 --> 00:38:16.260
+hat einen nennenswerten Vorteil, wenn das Datenvolumen gering genug ist, dass sich die Seite schnell
+
+00:38:16.260 --> 00:38:20.360
+zusammenfügt, unabhängig davon, wo das Rendering stattfindet. Das Bild ändert sich dramatisch,
+
+00:38:20.400 --> 00:38:25.520
+wenn das Datenvolumen wächst. Bei 10.000 Datensätzen dauert das Liquid-Rendering zwischen 22 und 30
+
+00:38:25.520 --> 00:38:29.440
+Sekunden, bevor die Seite benutzbar wird. Der Benutzer startet auf eine leere oder teilweise
+
+00:38:29.440 --> 00:38:33.520
+geladene Seite und wartet darauf, dass der Server alle Daten abruft, das HTML erstellt und die gesamte
+
+00:38:33.520 --> 00:38:39.620
+gerenderte Antwort zurückgibt. Der Web-API-Pfad lädt die Seitenstruktur fast sofort. Der Benutzer
+
+00:38:39.620 --> 00:38:44.880
+sieht das Layout, die Navigation, die Ladeanzeige und die Daten treffen asynchron in 6 bis 8 Sekunden
+
+00:38:44.880 --> 00:38:49.880
+ein. Die wahrgenommene Leistung ist nicht dasselbe wie die tatsächliche Datenladezeit und der Web-API-Ansatz
+
+00:38:49.880 --> 00:38:54.780
+nutzt diese Lücke bewusst aus. Benutzer tolerieren das Warten auf Inhalte innerhalb einer bereits
+
+00:38:54.780 --> 00:38:58.360
+sichtbaren Seite deutlich besser als das Warten auf eine Seite, die noch gar nicht geladen wurde.
+
+00:38:59.640 --> 00:39:04.260
+Das darauf folgende Architekturmuster ist klar. Rendern Sie die Seitenschale sofort und laden Sie
+
+00:39:04.260 --> 00:39:09.420
+dann die elastischen Tabellendaten asynchron über die Web-API mit einer Ladeanzeige, die dem Benutzer
+
+00:39:09.420 --> 00:39:13.840
+ab dem ersten Moment der Seitenansicht sichtbar ist. Dies ist kein Workaround für eine Leistungsbeschränkung.
+
+00:39:14.540 --> 00:39:19.160
+Es ist die korrekte Architektur für jede datenintensive Portalansicht und stimmt perfekt mit der vorgesehenen
+
+00:39:19.160 --> 00:39:24.560
+Nutzung der Web-API überein, überein. Innerhalb dieses asynchronen Lademusters bestimmt die
+
+00:39:24.560 --> 00:39:27.980
+Abfragedisziplin, ob Sie Ihr Anforderungsbudget effizient oder verschwenderisch einsetzen.
+
+00:39:29.820 --> 00:39:33.820
+Drei Datenabfrageoptionen erledigen den Großteil der Arbeit. Verwenden Sie Select, um nur die Spalten
+
+00:39:33.820 --> 00:39:38.060
+abzurufen, die Ihre UI tatsächlich anzeigt. Keine Star-Selects, keine Starts zurückgeben, die jedes
+
+00:39:38.060 --> 00:39:41.860
+Feld des Datens zurückgeben. Verwenden Sie Filter, um die Ergebnismenge einzugrenzen, bevor Sie den Server
+
+00:39:41.860 --> 00:39:45.280
+verlässt, nicht erst nachdem Sie im Browser eingetroffen sind. Verwenden Sie Top in Kombination mit
+
+00:39:45.280 --> 00:39:48.540
+Paginierung, um Datensätze in überschaubaren Seitengrößen zu laden, anstatt den gesamten
+
+00:39:48.540 --> 00:39:52.700
+Datensatz in einem einzigen Aufruf abzurufen. Diese drei zusammen reduzieren die Nutzlastgröße,
+
+00:39:52.800 --> 00:39:56.240
+verringern die serverseitige Verarbeitung und senken den RU-Verbrauch auf Seiten der Cosmos DB.
+
+00:39:56.560 --> 00:39:59.880
+Jede einzelne für sich hilft bereits. Alle drei zusammen verstärken den Nutzen erheblich.
+
+00:40:00.240 --> 00:40:03.700
+Speziell für elastische Tabellen gibt es eine vierte Anforderung, die alles andere übertrifft.
+
+00:40:04.340 --> 00:40:08.100
+Jede Abfrage muss den Partitionsschlüssel im Filter enthalten. Absolut jeder. Absolut jeder.
+
+00:40:08.760 --> 00:40:13.100
+Das Partitions-ID-Feld oder die Mandanten-ID, die auf Ebene 1 ihrer HBK-Hierarchie verweist,
+
+00:40:13.100 --> 00:40:17.800
+muss in jedem Aufruf im Filterausdruck erscheinen. Ohne sie wird die Abfrage zu einem Cross-Partition
+
+00:40:17.800 --> 00:40:21.460
+scannen. Cosmos DB verteilt die Suche über physische Partitionen, um nach übereinstimmenden
+
+00:40:21.460 --> 00:40:24.900
+Datensätzen zu suchen. Der RU-Verbrauch vervielfacht sich proportional zur Anzahl der vorhandenen
+
+00:40:24.900 --> 00:40:29.080
+Partitionen und die Antwortzeit steigt entsprechend an. Mit ihr leitet die Abfrage direkt zu den
+
+00:40:29.080 --> 00:40:33.280
+relevanten Partitionen, führt in begrenzter Zeit mit vorhersagbaren RU-Kosten aus und antwortet
+
+00:40:33.280 --> 00:40:37.540
+schnell. Dies ist die Disziplin bei Abfragen für elastische Tabellen, die gut funktionierende
+
+00:40:37.540 --> 00:40:41.020
+Implementierungen von solchen unterscheidet, die in der Entwicklung bei kleinen Datenmengen gut
+
+00:40:41.020 --> 00:40:45.200
+aussehen, aber unter Produktionslast zusammenbrechen, wenn sich Daten über viele Mandanten ansammeln.
+
+00:40:47.300 --> 00:40:50.780
+Serverseitiges Caching ist der letzte Hebel, den es sich lohnt, aggressiv zu nutzen. Die Powerpages
+
+00:40:50.780 --> 00:40:54.800
+Web API unterstützt das Caching wiederholter identischer Anfragen auf dem Server, was bedeutet,
+
+00:40:54.920 --> 00:40:59.240
+dass Daten, die viele Benutzer in der gleichen Form anfordern, ein Produktkatalog, eine gemeinsame
+
+00:40:59.240 --> 00:41:03.260
+Konfigurationsansicht, eine Liste verfügbarer Optionen, aus dem Cache bereitgestellt werden können,
+
+00:41:03.360 --> 00:41:07.320
+anstatt bei jeder Benutzersitzung eine neue Dataverse-Abfrage auszulösen. Bei leselastigen
+
+00:41:07.320 --> 00:41:10.640
+Portalansichten, bei denen sich die zugrunde liegenden Daten selten ändern, wandelt Caching das,
+
+00:41:10.640 --> 00:41:13.840
+was sonst Dutzende einzelner Dataverse-Anfragen wären, in eine einzige zwischengespeicherte
+
+00:41:13.840 --> 00:41:18.160
+Antwort um. Bei einem begrenzten täglichen Abfragebudget ist dieser Multiplikator von
+
+00:41:18.160 --> 00:41:22.460
+erheblicher Bedeutung. Eine schnelle Abrufung steuert, was die Benutzer sehen. Die rechte
+
+00:41:22.460 --> 00:41:27.120
+Seite der Architektur arbeitet nach völlig anderen Prinzipien. Die richtige Architektur für die
+
+00:41:27.120 --> 00:41:31.300
+Skalierung von Daten in elastischen Tabellen. Die Abrufarchitektur ist konzipiert, das
+
+00:41:31.300 --> 00:41:35.360
+Sicherheitsmodell wird durchgesetzt. Die Frage ist nun, wie Daten tatsächlich in die elastischen
+
+00:41:35.360 --> 00:41:39.860
+Tabellen gelangen, und zwar einmengen, die deren Nutzung rechtfertigen, da beim Schreibvorgang die
+
+00:41:39.860 --> 00:41:43.420
+häufigsten Architekturfehler unterlaufen, die meist erst unter echter Last sichtbar werden,
+
+00:41:43.560 --> 00:41:47.700
+die meist der Last sichtbar werden. Der Ausgangspunkt ist eine klare Unterscheidung
+
+00:41:47.700 --> 00:41:51.100
+zwischen zwei Kategorien von Schreibvorgängen, die ein SaaS-Portal verarbeitet, da sie grundlegend
+
+00:41:51.100 --> 00:41:54.800
+unterschiedliche architektonische Anforderungen haben. Die erste Kategorie zum Benutzer initiiert
+
+00:41:54.800 --> 00:41:58.680
+Schreibvorgänge. Ein Benutzer sendet ein Formular ab, speichert eine Konfigurationsänderung
+
+00:41:58.680 --> 00:42:02.060
+oder erstellt einen Datensatz durch eine Portalinteraktion. Dies sind synchrone,
+
+00:42:02.180 --> 00:42:05.860
+niederfrequente Einzeldatensatzoperationen, die durch bewusste menschliche Aktionen ausgelöst werden.
+
+00:42:05.860 --> 00:42:10.460
+Die Powerpages Web API verarbeitet diese Kategorie. Ein Post an den Web API Endpunkt erstellt den
+
+00:42:10.460 --> 00:42:13.420
+Datensatz, wobei die Tabellenberechtigungen sicherstellen, dass der Benutzer in diese
+
+00:42:13.420 --> 00:42:16.680
+Tabelle schreiben darf. Die besitzende Geschäftseinheit wird basierend auf dem
+
+00:42:16.680 --> 00:42:21.140
+Mandantenkontext festgelegt und der Vorgang wird abgeschlossen. Dies ist genau die Arbeitslast,
+
+00:42:21.220 --> 00:42:25.120
+für die die Web API konzipiert ist, und sie funktioniert dabei einwandfrei. Die zweite Kategorie
+
+00:42:25.120 --> 00:42:28.660
+ist der Punkt, an dem sich die Architektur unterscheidet, hochvolumige, vom System generierte
+
+00:42:28.660 --> 00:42:33.580
+Schreibvorgänge, Telemetrieereignisse, Clickstream-Datensätze, Prüffarteinträge und Aktivitätsfeed-Updates,
+
+00:42:33.580 --> 00:42:37.720
+die von Hintergrundprozessen erzeugt werden. Diese stammen nicht von Benutzerklicks, sie
+
+00:42:37.720 --> 00:42:41.780
+entstehen durch den Betrieb des Systems selbst, und das Volumenprofil ist völlig anders. Eine
+
+00:42:41.780 --> 00:42:45.420
+einzelne Benutzersitzung kann Dutzende oder Hunderte von Ereignissen generieren. Auf einer
+
+00:42:45.420 --> 00:42:49.100
+Plattform mit tausenden aktiven Benutzern bedeutet das Millionen von Datensätzen pro Tag, die sich
+
+00:42:49.100 --> 00:42:52.220
+in ihren elastischen Tabellen ansammeln. Das Portal ist nicht der Aufnahmepunkt für diese
+
+00:42:52.220 --> 00:42:57.240
+Kategorie. Es ist die Anzahlgeschichte. Der Versuch, hochvolumige Betriebsdaten direkt vom
+
+00:42:57.240 --> 00:43:01.560
+Browser über die Powerpages Web API zu schreiben, verbraucht das im vorherigen Abschnitt beschriebene
+
+00:43:01.560 --> 00:43:07.160
+tägliche Anfragekontingent, erzeugt Konflikte zwischen Aufnahmedatenverkehr und Benutzerinteraktionsdatenverkehr
+
+00:43:07.160 --> 00:43:13.180
+und nutzt nicht die API, die den tatsächlichen Leistungsvorteil bietet. Diese API ist CreateMultiple.
+
+00:43:13.640 --> 00:43:17.380
+CreateMultiple ist der Mechanismus, der die zwei- bis zehnfache Massenleistungssteigerung erst
+
+00:43:17.380 --> 00:43:22.480
+ermöglicht. Es gruppiert mehrere Datensätze in eine einzige Dataverse-Anfrage und Cosmos DB
+
+00:43:22.480 --> 00:43:26.640
+verarbeitet diese Schreibvorgänge mit der horizontalen Verteilung über Partition hinweg, die elastischen
+
+00:43:26.640 --> 00:43:31.200
+Tabellen ihren Durchsatzvorteil verschafft. Einzeldatensatzschreibvorgänge über die Portalweb
+
+00:43:31.200 --> 00:43:35.020
+API nutzen diese Verteilung nicht, da sie nur einen Datensatz pro Roundtrip schreiben, was effektiv
+
+00:43:35.020 --> 00:43:40.260
+das gleiche Durchsatzprofil wie eine Standardtabelle ergibt. CreateMultiple schreibt Dutzende oder
+
+00:43:40.260 --> 00:43:44.520
+Hunderte von Datensätzen mit einem einzigen Aufruf und die Cosmos DB-Speicherebene verteilt diese
+
+00:43:44.520 --> 00:43:48.640
+gleichzeitig auf Partitionen. Hier wird der Leistungsunterschied zu einer praktischen
+
+00:43:48.640 --> 00:43:53.860
+Systemeigenschaft und nicht nur zu einem Benchmarkwert. Die richtige Architektur für Daten mit hohem Volumen
+
+00:43:53.860 --> 00:43:58.520
+sieht wie folgt aus. Benutzeraktionen in Powerpages lösen leichtgewichtige Ereignisse aus. Kleine
+
+00:43:58.520 --> 00:44:01.560
+API-Aufrufe, die den Eingang einer Aktion bestätigen und dieses für die Verarbeitung in eine
+
+00:44:01.560 --> 00:44:05.560
+Warteschlange einreichen. Ein Backend-Dienst, entweder eine Azure-Funktion oder ein Power-Automate-Flow
+
+00:44:05.560 --> 00:44:08.820
+mit Premium-Trigger, zieht Daten aus dieser Warteschlange, stellt Datensätze in Batches
+
+00:44:08.820 --> 00:44:13.760
+zusammen und sendet CreateMultiple-Aufrufe an die elastische Tabelle. Der Backend-Dienst läuft unter
+
+00:44:13.760 --> 00:44:18.080
+einem Service-Principal-Konto, was bedeutet, dass der Dataverse-Anforderungsverbrauch auf Tenentebene und
+
+00:44:18.080 --> 00:44:22.880
+nicht über die Portalberechtigung pro Benutzer abgerechnet wird, wird. Das Portal bleibt für die Benutzer
+
+00:44:22.880 --> 00:44:26.340
+schnell. Die Ingestions-Pipeline arbeitet unabhängig, ohne mit dem Anforderungsbudget zu
+
+00:44:26.340 --> 00:44:30.400
+konkurrieren, zu konkurrieren. Service-Principal-Konten sind einen kurzen Hinweis zur Konfiguration wert.
+
+00:44:31.120 --> 00:44:35.060
+Sie authentifizieren sich gegenüber Dataverse über eine Anwendungsidentität anstelle einer
+
+00:44:35.060 --> 00:44:38.920
+Benutzeridentität, wodurch sie nicht den Obergrenzen von 200 bis 400 täglichen Anforderungen
+
+00:44:38.920 --> 00:44:43.300
+unterliegen, die für Portalbenutzer gelten. Ihr Verbrauch wird auf das Limit der Tenentebene der
+
+00:44:43.300 --> 00:44:48.740
+Umgebung angerechnet, das bei typischen Dynamics 365 oder Power-Apps Lizenzierungen um Größenordnungen höher
+
+00:44:48.740 --> 00:44:53.200
+liegen. Die Isolierung der hochvolumigen Backend-Ingestion hinter einem Service-Principal
+
+00:44:53.200 --> 00:44:56.700
+ist daher sowohl eine Entscheidung für den Durchsatz als auch für das Kapazitätsmanagement.
+
+00:44:57.580 --> 00:45:00.700
+Die Zuweisung des Partitionsschlüssels erfolgt in dieser Backend-Pipeline und kann nicht aber
+
+00:45:00.700 --> 00:45:04.180
+in späteren Schritten übertragen werden. Wenn ein Datensatz in einer elastischen Tabelle
+
+00:45:04.180 --> 00:45:07.600
+erstellt wird, wird die Partitions-ID in diesem Moment festgelegt und ist unveränderlich.
+
+00:45:08.120 --> 00:45:11.600
+Die Ingestions-Pipeline muss den korrekten Partitionsschlüsselwert ableiten, typischerweise
+
+00:45:11.600 --> 00:45:15.980
+die Tenant-ID auf Ebene 1 der HPK-Hierarchie aus dem Tenant-Kontext, der vorgelagert in der
+
+00:45:15.980 --> 00:45:21.000
+Verarbeitungskette festgelegt wurde, bevor der Create-Multiple-Aufruf erfolgt, befolgt. Dies in
+
+00:45:21.000 --> 00:45:24.920
+der Pipeline korrekt umzusetzen bedeutet, dass sowohl das Sicherheitsmodell als auch das Abfrageleistungsmodell
+
+00:45:24.920 --> 00:45:28.500
+ab dem Moment der Erstellung des Datensatzes korrekt funktionieren. Die richtige Architektur basiert
+
+00:45:28.500 --> 00:45:32.120
+auf Batch-Verarbeitung und Backend-Diensten. Doch ein drittes Datenmuster erfordert einen völlig
+
+00:45:32.120 --> 00:45:38.880
+anderen Ansatz. JSON-Spalten, Schema-Flexibilität ohne Schema-Chaos. Jede Dataverse-Spalte, die Sie
+
+00:45:38.880 --> 00:45:43.220
+definieren, ist ein Vertrag. Der Datentyp ist festgelegt, die Feldlänge ist festgelegt. Das Schema ist in
+
+00:45:43.220 --> 00:45:47.460
+Ihrer Lösung fixiert, wird über eine ALM-Pipeline bereitgestellt und für jeden Tenant in der Umgebung
+
+00:45:47.460 --> 00:45:51.660
+freigegeben. Diese Starrheit ist ein Vorteil, wenn Ihr Datenmodell stabil ist und Ihre Tenants
+
+00:45:51.660 --> 00:45:55.380
+homogen sind. Sie wird zur Belastung, wenn verschiedene Kunden unterschiedliche Datenstrukturen
+
+00:45:55.380 --> 00:45:59.500
+benötigen. Und im B2B-SaaS-Bereich ist das fast immer der Fall. Tenant A möchte fünf
+
+00:45:59.500 --> 00:46:03.440
+benutzerdefinierte Attribute in seinen Aktivitätsdatensätzen nachfragen. Tenant B benötigt zwölf
+
+00:46:03.440 --> 00:46:07.100
+andere Attribute, von denen sich keines mit denen von Tenant A überschneidet. Tenant C hat Anforderungen,
+
+00:46:07.180 --> 00:46:11.420
+die erst beim Onboarding-Gespräch im nächsten Monat definiert werden. In einem standardmäßigen
+
+00:46:11.420 --> 00:46:15.140
+Dataverse-Schema bedeutet dies entweder das Hinzufügen dutzender Spalten für jede
+
+00:46:15.140 --> 00:46:20.340
+Kombination pro Mandant, von denen die meisten leer bleiben, oder den Aufbau einer separaten
+
+00:46:20.340 --> 00:46:25.120
+Metadatenschicht für benutzerdefinierte Felder. Beide Ansätze funktionieren, sind aber nicht
+
+00:46:25.120 --> 00:46:29.620
+sauber gelöst. Beide erzeugen einen fortlaufenden Verwaltungsaufwand, der mit der Anzahl der Mandanten
+
+00:46:29.620 --> 00:46:34.820
+zunimmt. Elastische Tabellen bieten eine dritte Option. JSON-formatierte Zeichenfolgenspalten neben
+
+00:46:34.820 --> 00:46:39.360
+typisierten Spalten in derselben Tabelle speichern halbstrukturierte, mandantenspezifische Daten,
+
+00:46:39.360 --> 00:46:44.280
+ohne bei jeder Anforderungsänderung das Schema anpassen zu müssen. Die typisierten Spalten
+
+00:46:44.280 --> 00:46:48.440
+wie Mandanten-ID, Zeitstempel oder Datensatzstatus bleiben als primäre Abfragefelder erstklassiger
+
+00:46:48.440 --> 00:46:52.540
+halten. Die flexiblen, mandantenabhängigen Metadaten liegen in der JSON-Spalte, sind über
+
+00:46:52.540 --> 00:46:56.920
+normale Dataverse-API-Aufrufe lesbar und schreibbar sowie per Cosmos SQL abfragbar, wenn man auf die
+
+00:46:56.920 --> 00:47:01.840
+interne Struktur zugreifen muss. Das Leistungsargument für dieses Muster geht über die Schema-Flexibilität
+
+00:47:01.840 --> 00:47:05.800
+hinaus. Überlegen Sie, was es auf API-Ebene kostet, den Aktivitätsfeed eines Benutzers als
+
+00:47:05.800 --> 00:47:10.620
+Einzeldatensätze oder als einzelnes Dokument zu speichern und abzurufen. Wenn jedes Aktivitätselement
+
+00:47:10.620 --> 00:47:14.620
+eine eigene Zeile in einer elastischen Tabelle ist, erfordert das Lesen der letzten 500 Aktivitäten
+
+00:47:14.620 --> 00:47:20.380
+eine Abfrage, die 500 Datensätze, 500 Elemente im Ergebnissatz und 500 deserialisierte übertragene
+
+00:47:20.380 --> 00:47:24.860
+Zeilen erzeugt. Die Speicherung dieser 500 Elemente als JSON-Array in einer einzigen Zeile
+
+00:47:24.860 --> 00:47:29.020
+bedeutet ein abgerufener Datensatz, ein API-Aufruf, ein Hin- und Rückweg. Die Implementierung von
+
+00:47:29.020 --> 00:47:34.060
+365 on Training demonstriert genau dies. Eine einzelne Zeile in einer elastischen Tabelle enthält den gesamten
+
+00:47:34.060 --> 00:47:37.640
+Aktivitätsfeed als JSON-Array, gespeichert und abgerufen, in einer einzigen Operation,
+
+00:47:38.240 --> 00:47:42.380
+Drive. Bei den in den vorigen Abschnitten beschriebenen Anforderungsbudgets ist der
+
+00:47:42.380 --> 00:47:46.700
+Unterschied zwischen 500 API-Aufrufen und einem einzigen keine Mikrooptimierung. Er entscheidet
+
+00:47:46.700 --> 00:47:50.540
+darüber, ob eine Funktion innerhalb des täglichen Kontingents des Portals realisierbar ist. Die
+
+00:47:50.540 --> 00:47:54.580
+Aktualisierung eines JSON-Dokuments folgt derselben mathematischen Lug. Ein einzelner Schreibvorgang
+
+00:47:54.580 --> 00:47:57.760
+für das Array unabhängig von der Anzahl der Elemente im Vergleich zu einzelnen Zeilen
+
+00:47:57.760 --> 00:48:00.960
+Erstellungen und Aktualisierungen in diesem Volumen führt zu einer deutlichen Senkung des
+
+00:48:00.960 --> 00:48:04.840
+IP-Verbrauchs. Das Sicherheitsrisiko von JSON-anelastischen Tabellen ist jedoch konkret
+
+00:48:04.840 --> 00:48:08.020
+und muss vor der Einführung dieses Musters verstanden werden. Die Spalten-Ebenen-Sicherheit
+
+00:48:08.020 --> 00:48:11.860
+in Dataverse operiert an der Spalten-Grenze. Sie können eine Spalte als gesichert markieren,
+
+00:48:11.980 --> 00:48:15.400
+ein Feldsicherheitsprofil anwenden und einschränken, welche Rollen diese Spalte lesen oder schreiben
+
+00:48:15.400 --> 00:48:19.120
+dürfen. Was Sie nicht tun können, ist diese Einschränkung selektiv auf einzelne Schlüssel
+
+00:48:19.120 --> 00:48:23.840
+innerhalb einer in dieser Spalte gespeicherten JSON-Nutzlast anzuwenden. Das Sicherheitsmodell betrachtet
+
+00:48:23.840 --> 00:48:28.480
+die Spalte als eine einzige Einheit. Ein Benutzer mit Lesezugriff auf die JSON-Spalte sieht den gesamten
+
+00:48:28.480 --> 00:48:32.620
+JSON-Inhalt, jeden Schlüssel, jeden Wert und alles, was in dieser Struktur gespeichert ist. Es gibt
+
+00:48:32.620 --> 00:48:35.960
+in Dataverse keinen Mechanismus, um festzulegen, dass dieser Benutzer den Präferenzschlüssel sehen
+
+00:48:35.960 --> 00:48:40.440
+darf, aber nicht den internen Risikobewertungsschlüssel. Die Spalte ist entweder lesbar oder eben nicht.
+
+00:48:40.900 --> 00:48:44.320
+Das bedeutet, dass die Design-Grenze zwischen typisierten Spalten und JSON-Spalten keine Frage
+
+00:48:44.320 --> 00:48:48.340
+der Vorliebe ist. Es ist eine Sicherheitsanforderung. JSON-Spalten sind für nicht sensible,
+
+00:48:48.500 --> 00:48:53.080
+flexible Metadaten gedacht. Konfigurationspräferenzen, Anzeigeeinstellungen,
+
+00:48:53.240 --> 00:48:57.520
+mandatenspezifische Feature-Flags, optionale Attribute, die je nach Kunde in der Struktur variieren.
+
+00:48:57.520 --> 00:49:01.800
+Alles sensible, Identifikatoren für Compliance, Finanzdaten, persönliche Informationen,
+
+00:49:02.000 --> 00:49:05.420
+alles, was Sicherheitsanforderungen auf Feldebene unterliegt, gehört in erstklassige,
+
+00:49:05.500 --> 00:49:08.220
+typisierte Spalten, wo Spaltensicherheit präzise angewendet werden kann.
+
+00:49:09.240 --> 00:49:13.440
+Die Disziplin, die dies erfordert, ist nicht belastend. Es ist eine einfache Kategorisierungsregel.
+
+00:49:14.000 --> 00:49:17.600
+Wenn Sie einschränken möchten, ist es kein JSON-Kann. Wenn es sich um mandatenspezifische
+
+00:49:17.600 --> 00:49:21.480
+Metadaten handelt, auf die jeder Benutzer dieses Mandanten zugreifen darf, ist JSON der richtige Ort
+
+00:49:21.480 --> 00:49:26.020
+dafür. Diese konsequent durchgesetzte Grenze bietet Ihnen Schema-Flexibilität ohne das
+
+00:49:26.020 --> 00:49:29.680
+Governance-Risiko. Das entsteht, wenn man JSON-Spalten als Allzweckbehälter für alles
+
+00:49:29.680 --> 00:49:33.080
+verwendet, das nicht in das relationale Modell passt, das nicht in das relationale Modell
+
+00:49:33.080 --> 00:49:38.260
+passt. Execute Cosmos SQL Query die analytische Ebene. JSON-Spalten lösen das Problem der
+
+00:49:38.260 --> 00:49:41.620
+Schema-Flexibilität, aber das Speichern. Von Daten in JSON schafft er ein unmittelbares
+
+00:49:41.620 --> 00:49:45.940
+Abfrageproblem. Standard-Dataverse-Abfragen verstehen nicht, was darin enthalten ist. Fetch,
+
+00:49:46.020 --> 00:49:50.640
+XML oder Data, erweiterte Suche. Jeder herkömmliche Dataverse-Abfragemechanismus behandelt
+
+00:49:50.640 --> 00:49:55.360
+eine JSON-Spalte als undurchsichtige Textzeichenfolge. Sie können den Inhalt der Spalte abrufen. Sie
+
+00:49:55.360 --> 00:49:58.800
+können danach filtern, ob die Zeichenfolge null oder nicht null ist. Was Sie nicht tun
+
+00:49:58.800 --> 00:50:01.760
+können, ist nach einer Eigenschaft innerhalb des JSON zu filtern, an einem verschachtelten
+
+00:50:01.760 --> 00:50:05.700
+Wert zu sortieren oder spezifische Schlüssel aus dem Dokument zu projizieren. Die Abfrage-Engine
+
+00:50:05.700 --> 00:50:09.460
+sieht nur Text. Sie hat kein Konzept für die Struktur innerhalb dieses Textes, was bedeutet,
+
+00:50:09.580 --> 00:50:13.780
+dass Sie, wenn Ihre JSON-Spalte den Aktivitätsfeed eines Benutzers enthält und Sie alle Aktivitäten
+
+00:50:13.780 --> 00:50:18.000
+eines bestimmten Typs darin finden möchten, diesen Filter nicht in Standard-Dataverse-Abfragebegriffen
+
+00:50:18.000 --> 00:50:22.320
+ausdrücken können. Sie rufen die gesamte Spalte ab und übertragen sie kleinseitig,
+
+00:50:22.560 --> 00:50:25.620
+was den größten Teil des Leistungsvorteils der Datenspeicherung in JSON zunichte macht.
+
+00:50:26.680 --> 00:50:31.060
+Execute Cosmos SQL Query ist der Mechanismus, der dies löst. Es ist eine Dataverse-Aktion,
+
+00:50:31.300 --> 00:50:35.440
+die Cosmos DB SQL Syntax direkt an die zugrunde liegende Speicherebene weitergibt und Abfragen
+
+00:50:35.440 --> 00:50:39.620
+ermöglicht, die in JSON-Spaltenstrukturen hineinreichen und Ergebnisse basierend auf verschachtelten
+
+00:50:39.620 --> 00:50:45.400
+Eigenschaften im Dokument zurückgeben. Die Syntax ist Cosmos SQL, vertraut jedem, der direkt mit
+
+00:50:45.400 --> 00:50:49.460
+Cosmos DB gearbeitet hat und sie operiert auf dem tatsächlichen Dokumentenmodell, das elastische
+
+00:50:49.460 --> 00:50:53.400
+Tabellen intern verwenden. Eigenschaften innerhalb von JSON-Spalten werden zu abfragbaren Feldern.
+
+00:50:53.960 --> 00:50:57.380
+Arrays können durchlaufen und gefiltert werden. Verschachtelte Objekte können projiziert und
+
+00:50:57.380 --> 00:51:01.140
+verglichen werden. Das Leistungsprofil ändert sich bei Skalierung grundlegend. Community-Tests,
+
+00:51:01.220 --> 00:51:05.120
+die die Ausführung von Cosmos SQL-Abfragen mit dem Standard-Dataverse-Abfrageanbieter für
+
+00:51:05.120 --> 00:51:09.400
+dieselben Daten verglichen, ergaben, dass Cosmos SQL bei 5000 Datensätzen schneller war als der
+
+00:51:09.400 --> 00:51:14.800
+Standardanbieter für denselben Datensatz. Der Standardanbieter ist für relationale Abfragemuster optimiert,
+
+00:51:14.800 --> 00:51:18.880
+die bei SQL-basierten Tabellen gut funktionieren. Cosmos SQL ist für das Dokumentmodell optimiert,
+
+00:51:18.960 --> 00:51:23.120
+dass sie elastische Tabellen tatsächlich verwenden. Mit zunehmender Größe des Datensatzes führt
+
+00:51:23.120 --> 00:51:27.080
+diese Ausrichtung auf die zugrunde liegende Speicher-Engine zu einem bedeutenden Durchsatzvorteil
+
+00:51:27.080 --> 00:51:31.920
+bei analytischen und flexiblen Filterszenarien. Die daraus resultierende Architektur mit zwei
+
+00:51:31.920 --> 00:51:36.300
+Abfragemodi ist explizit und beabsichtigt. Verwenden Sie Standard-Dataverse-Abfragen mit
+
+00:51:36.300 --> 00:51:41.220
+Data über die Web-API, Fetch-XML sowie Flows und Plugins. Für operative Code-Vorgänge und
+
+00:51:41.220 --> 00:51:44.420
+benutzerseitige Filterungen auf typischierten Spalten sind diese Abfragen schnell vertraut
+
+00:51:44.420 --> 00:51:48.280
+und lassen sich nahtlos in jede Dataverse-Tooling-Ebene integrieren. Verwenden Sie
+
+00:51:48.280 --> 00:51:53.000
+Execute-Cosmos SQL-Query für Abfragen, die in JSON-Strukturen eingreifen müssen. Für analytische
+
+00:51:53.000 --> 00:51:57.360
+Abfragen über Dokumentinhalte, flexible Filterung auf mandantenspezifische Attribute sowie
+
+00:51:57.360 --> 00:52:01.120
+Suchen in Array-Elementen innerhalb eines JSON-Feeds. Die beiden Modi stehen Konkurrenz
+
+00:52:01.120 --> 00:52:04.520
+zu ernannt. Sie bedienen unterschiedliche Abfragemuster für dieselbe Tabelle und zu wissen,
+
+00:52:04.620 --> 00:52:07.160
+wann welcher Modus einzusetzen ist, macht das volle Potenzial elastischer
+
+00:52:07.160 --> 00:52:12.140
+Tabellen zugänglich. Eine Einschränkung gilt für Cosmos SQL-Abfragen mit derselben
+
+00:52:12.140 --> 00:52:17.300
+Stränge wie für Standard-Dataverse-Abfragen die Partitionseingrenzung. Eine Cosmos SQL-Abfrage,
+
+00:52:17.520 --> 00:52:20.980
+die die Partitions-ID nicht in ihrer WHERE-Klausel enthält, verteilt sich auf jede physische
+
+00:52:20.980 --> 00:52:24.220
+Partition im Container und verbraucht Anforderungseinheiten proportional zum gesamten
+
+00:52:24.220 --> 00:52:28.700
+Datensatz. Bei kleinen Datenmengen ist das unproblematisch. In der Größenordnung in der
+
+00:52:28.700 --> 00:52:33.160
+Execute-Cosmos SQL-Query wirklich nützlich, wird Millionen von Datensätzen verteilt auf
+
+00:52:33.160 --> 00:52:37.460
+hunderte Mandanten-Partitionen, ist eine nicht eingegrenzte Abfrage so kostspielig,
+
+00:52:37.640 --> 00:52:43.280
+dass sie spürbares Drossen und Latenz verursacht. Der Partitionsfilter gehört in jede Cosmos SQL-Abfrage,
+
+00:52:43.540 --> 00:52:47.420
+genau wie in jede Standardabfrage. Für Workloads, die über das hinausgehen,
+
+00:52:47.500 --> 00:52:51.400
+was portalseitige analytische Abfragen sinnvoll bewältigen können, etwa aggregierte Dashboards
+
+00:52:51.400 --> 00:52:55.420
+über große historische Datensätze, Trendanalysen über Monate an Aktivitätsdaten oder
+
+00:52:55.420 --> 00:52:59.160
+entitätsübergreifende Berichte, die Daten elastischer Tabellen mit Standard-Tabellendatensätzen
+
+00:52:59.160 --> 00:53:03.880
+verknüpfen, ist Power BI Direct Query der empfohlene Weg. Dadurch wird die Abfrageausführung
+
+00:53:03.880 --> 00:53:07.460
+vollständig von der Portallaufzeit entlastet und läuft über den Dataverse Connector gegen die
+
+00:53:07.460 --> 00:53:10.400
+Daten der elastischen Tabelle, ohne die Portalanforderungskontingente zu beanspruchen.
+
+00:53:11.100 --> 00:53:15.140
+Aufwendige analytische Arbeiten gehören außerhalb der Portalebene und Direct Query bietet ihnen einen
+
+00:53:15.140 --> 00:53:19.020
+unterstützten, integrierten Pfad, um dies zu erreichen. Die Abfragearchitektur ist nun sowohl auf der
+
+00:53:19.020 --> 00:53:22.920
+operativen als auch auf der analytischen Seite vollständig. Was bleibt, ist der Entwurf, der alle bisher
+
+00:53:22.920 --> 00:53:29.080
+beschriebenen Komponenten zu einem kohärenten, bereitstellbaren System verbindet. Die Referenzarchitektur
+
+00:53:29.080 --> 00:53:32.660
+alle Komponenten sind verbunden. Alles, was in den vorherigen 14 Abschnitten beschrieben wurde,
+
+00:53:32.700 --> 00:53:36.940
+ist eine Komponente. Dieser Abschnitt ist der Bauplan, der zeigt, wie diese Komponenten zu einem
+
+00:53:36.940 --> 00:53:40.660
+System verbunden werden, das tatsächlich in der Produktion läuft. Die Architektur besteht aus drei
+
+00:53:40.660 --> 00:53:44.160
+verschiedenen Ebenen. Es lohnt sich, diese explizit zu benennen, bevor wir tiefer einsteigen, da die
+
+00:53:44.160 --> 00:53:48.360
+Trennung nicht nur der organisatorischen Bequemlichkeit dient. Sie bildet die Grenze, die festlegt, wofür jede
+
+00:53:48.360 --> 00:53:53.560
+Ebene verantwortlich ist und was sie tun darf. Die Frontend-Experience-Ebene liegt in Power Pages. Die
+
+00:53:53.560 --> 00:53:59.060
+Datenverarbeitungsebene läuft über Serverlogik, Power Automate und Azure Functions. Die Speicherebene teilt sich
+
+00:53:59.080 --> 00:54:02.360
+zwischen standardmäßigen Dataverse-Tabellen und Elastic-Tables auf, wobei jede die für sie
+
+00:54:02.360 --> 00:54:06.520
+geeigneten Daten aufnimmt. Fangen wir oben an. Power Pages verwaltet die authentifizierte
+
+00:54:06.520 --> 00:54:10.520
+Benutzersitzung. Wenn sich ein Kontakt anmeldet, legt seine Identität den Mandanten-Kontext fest.
+
+00:54:11.100 --> 00:54:15.160
+Die dem Kontakt zugewiesenen Web-Rollen bestimmen, welche Tabellen er sehen kann, welche Datensätze
+
+00:54:15.160 --> 00:54:18.100
+innerhalb dieser Tabellen für ihn sichtbar sind und welche Vorgänge er ausführen kann.
+
+00:54:19.860 --> 00:54:22.760
+Tabellenberechtigungen erzwingen die Mandanteneingrenzung auf Portalebene automatisch.
+
+00:54:23.600 --> 00:54:27.000
+Die Web-API bedient benutzerseitige Lese und schreibt Zugriffe über clientseitiges
+
+00:54:27.000 --> 00:54:30.180
+JavaScript, das Dashboards, Feeds und interaktive Komponenten rendert.
+
+00:54:31.460 --> 00:54:34.440
+Jeder Web-API-Aufruf enthält den Mandanten-ID-Filter auf der ersten Ebene der
+
+00:54:34.440 --> 00:54:38.260
+Partitionsschlüssel-Hierarchie, Hierarchie. Das ist die Abfragedisziplin aus Abschnitt 11,
+
+00:54:38.440 --> 00:54:44.830
+die konsistent auf jede Seite im Portal angewendet wird. Die Ratenbegrenzung am IP-Endpunkt steht vor
+
+00:54:44.830 --> 00:54:48.290
+all dem und erzwingt client-spezifische Anfragebeschränkungen, bevor der Datenverkehr
+
+00:54:48.290 --> 00:54:52.190
+die Dataverse-Service-Ebene erreicht, um den täglichen Anfragenpool für berechtigte Benutzer zu schützen.
+
+00:54:53.430 --> 00:54:56.790
+Die Verarbeitungsebene erledigt alles, was Durchsatzorchestrierung oder Logik über
+
+00:54:56.790 --> 00:55:01.490
+Entitäten hinweg erfordert. Serverlogik führt synchrone Operationen aus, die geringe Latenz
+
+00:55:01.490 --> 00:55:04.930
+und enge Plattform-Integration erfordern, wie Validierungsregeln über mehrere Tabellen,
+
+00:55:05.330 --> 00:55:09.110
+Preisberechnungen oder Autorisierungsprüfungen, die über Tabellenberechtigungen hinausgehen.
+
+00:55:10.150 --> 00:55:14.150
+Diese laufen serverseitig, nah an Dataverse, ohne den Overhead des Roundtrips zwischen Browser
+
+00:55:14.150 --> 00:55:18.330
+und Portal, der bei kleinseitigen Aufrufen Latenz erzeugt. Power Automate und Azure Functions
+
+00:55:18.330 --> 00:55:22.210
+übernehmen asynchrone und Batch Workloads, Warteschlangenverarbeitung, Massen, Aufnahmen durch
+
+00:55:22.210 --> 00:55:26.930
+Erstellung mehrerer geplanter Aggregationen sowie ereignisgesteuerte Workflows bei Datensatzänderungen.
+
+00:55:28.770 --> 00:55:32.150
+Dienstprinzipalkonten authentifizieren diese Backend-Dienste gegenüber Dataverse und halten
+
+00:55:32.150 --> 00:55:35.850
+hochvolumigen Schreibverkehr aus dem Portalpool pro Benutzer heraus. Stattdessen wird die Kapazität
+
+00:55:35.850 --> 00:55:40.530
+auf Mandantenebene der Umgebung benutzt. Die Speicherebene spiegelt die in Abschnitt 6 festgelegte
+
+00:55:40.530 --> 00:55:44.890
+Datenklassifizierungsdisziplin wider. Standard-Dataverse-Tabellen enthalten die Kerngeschäftsentitäten,
+
+00:55:45.030 --> 00:55:48.430
+auf denen die Plattform aufbaut. Mandantenkonfigurationsdatensätze,
+
+00:55:48.430 --> 00:55:53.130
+Abonnementdaten, Benutzerprofile, Kontaktdaten, alles, was an relationalen Abfragen teilnimmt,
+
+00:55:53.330 --> 00:55:56.490
+Verweise auf andere Entitäten hat oder die transaktionale Konsistenz erfordert,
+
+00:55:56.550 --> 00:56:01.950
+die SQL-basierter Speicher bietet. Diese Tabellen werden nicht durch Elastic Tables ersetzt,
+
+00:56:02.070 --> 00:56:05.790
+sondern durch sie ergänzt. Elastic Tables speichern die hochvolumigen operativen Daten,
+
+00:56:05.930 --> 00:56:10.170
+die diese Geschäftsentitäten umgeben. Aktivitätsprotokolle, Telemetriestreams,
+
+00:56:10.250 --> 00:56:14.850
+Auditereignisse, Benutzerfeed-Dokumente, Clickstream-Aufzeichnungen. Die beiden Tabellentypen
+
+00:56:14.850 --> 00:56:18.530
+koexistieren in derselben Umgebung, werden über dieselbe API-Schnittstelle aufgerufen,
+
+00:56:18.870 --> 00:56:22.250
+unterliegen demselben Sicherheitsmodell, sind aber für völlig unterschiedliche Workload-Profile
+
+00:56:22.250 --> 00:56:27.050
+optimiert. Die Mandantenisolierung zieht sich konsistent, nachweisbar und schichtweise
+
+00:56:27.050 --> 00:56:31.630
+durch alle drei Ebenen. Der HPK mit Mandanten-ID auf Ebene 1 erzwingt die Abgrenzung auf der
+
+00:56:31.630 --> 00:56:35.770
+Cosmos DB-Speicherschicht. Abfragen, die auf einem Mandanten begrenzt sind, können physisch nicht
+
+00:56:35.770 --> 00:56:38.990
+auf die Partition eines anderen anzugreifen. Die Eigentümerschaft durch Geschäftsbereiche
+
+00:56:38.990 --> 00:56:41.910
+erzwingt die Abgrenzung auf der Dataverse-Plattform immer. Benutzer im Geschäftsbereich
+
+00:56:41.910 --> 00:56:44.790
+von Mandant A können keine Datensätze sehen, die dem Geschäftsbereich von Mandant B gehören.
+
+00:56:45.650 --> 00:56:48.790
+Tabellenberechtigungen, die auf Webrollen basieren, erzwingen die Abgrenzung auf der Portalebene.
+
+00:56:49.590 --> 00:56:52.490
+Authentifizierte Kontakte sehen nur die Daten, die ihre Rollenzuweisungen zulassen.
+
+00:56:53.610 --> 00:56:58.390
+Drei unabhängige Mechanismen auf drei verschiedenen Ebenen, die alle dieselbe Mandantengrenze waren.
+
+00:56:59.190 --> 00:57:01.970
+So sieht schichtweise Isolierung aus, wenn sie in die Architektur integriert und nicht
+
+00:57:01.970 --> 00:57:06.390
+nachträglich aufgesetzt wurde. Der Monitoring-Stack verbindet die betriebliche Realität mit den
+
+00:57:06.390 --> 00:57:10.290
+theoretischen Eigenschaften der Architektur. Das Power-Plattform-Admin-Center zeigt den
+
+00:57:10.290 --> 00:57:15.090
+Anforderungsverbrauch und das Speicherwachstum pro Umgebung an. Der Power-Pages-Monitor-Hub,
+
+00:57:15.470 --> 00:57:21.330
+verfügbar ab der Version 2026 Wave 1, zeigt Seitenladezeiten, Sitzungsdauer, Fehlerraten
+
+00:57:21.330 --> 00:57:25.390
+und die Möglichkeit, API-Drosselungsereignisse auf bestimmte Seiten oder Benutzeraktionen
+
+00:57:25.390 --> 00:57:30.750
+zurückzuführen. Cosmos DB-Metriken zeigen den EU-Verbrauch nach Partitionsschlüsselbereich
+
+00:57:30.750 --> 00:57:34.110
+und markieren Hot-Partitions, wo sie Latenzzeiten verursachen, die den Benutzer erreichen.
+
+00:57:34.110 --> 00:57:39.150
+Jede Komponente dieses Stacks ist seit 2026 allgemein verfügbar. Die Integrationspunkte
+
+00:57:39.150 --> 00:57:42.870
+sind dokumentiert, die APIs sind stabil und die Produktionserfahrung für jedes einzelne
+
+00:57:42.870 --> 00:57:47.910
+Element ist etabliert. Dies ist keine experimentelle Kombination von Preview-Funktion. Es ist eine
+
+00:57:47.910 --> 00:57:51.390
+unterstützte Architektur, die auf ausgereiften Plattformfunktionen basiert. Die Migration von
+
+00:57:51.390 --> 00:57:53.970
+der aktuellen Situation der meisten Organisationen hin zu diesem Modell ist ein ganz anderer
+
+00:57:53.970 --> 00:57:57.890
+aus. Bei der Migration bestehender Portallösung und seiner elastischen Architektur ist der Plan
+
+00:57:57.890 --> 00:58:01.970
+für neue Projekte klar, aber die meisten Organisationen haben bereits etwas in Betrieb.
+
+00:58:03.010 --> 00:58:07.230
+Eine Powerpages-Lösung, die vor sechs Monaten oder zwei Jahren auf Standard Dataverse-Tabellen
+
+00:58:07.230 --> 00:58:11.230
+erstellt wurde, die damals sinnvoll waren. Die Frage ist nicht nur, ob man diese Architektur
+
+00:58:11.230 --> 00:58:14.530
+übernehmen sollte, sondern wie man von der aktuellen Situation dorthin gelangt, ohne die
+
+00:58:14.530 --> 00:58:17.950
+Produktion zu unterbrechen. Die Migration beginnt mit der Klassifizierung, nicht mit den Tools.
+
+00:58:18.470 --> 00:58:21.510
+Bevor Sie eine einzige Tabelle anfassen, benötigen Sie ein vollständiges Inventar dessen, was
+
+00:58:21.510 --> 00:58:25.070
+Ihre bestehende Lösung speichert und wieder aufzugehört. Dies ist der analytische Schritt, der alles
+
+00:58:25.070 --> 00:58:28.450
+weitere bestimmt und ihn zu überspringen, um schneller zu sein, ist der klassische Fehler, der
+
+00:58:28.450 --> 00:58:33.170
+zu Migrationen führt, die man wiederholen muss. Gehen Sie Ihre bestehenden Tabellen durch und
+
+00:58:33.170 --> 00:58:37.130
+ordnen Sie jeder einem von zwei Bereichen zu. Daten mit hohem Volumen und vielen Anhängen, die sich
+
+00:58:37.130 --> 00:58:41.670
+kontinuierlich ansammeln, von Benutzern normalerweise nicht nachträglich geändert werden und linear mit
+
+00:58:41.670 --> 00:58:46.350
+der Plattformnutzung wachsen, gehören in elastische Tabellen. Kernelemente des Geschäfts mit komplexen
+
+00:58:46.350 --> 00:58:49.990
+Beziehungen, aktiven Update-Mustern und relationalen Abhängigkeiten bleiben genau dort, wo Sie sind.
+
+00:58:51.050 --> 00:58:55.050
+Sie migrieren nicht Ihr gesamtes Datenmodell, sondern extrahieren eine spezifische Arbeitslast aus dem
+
+00:58:55.050 --> 00:58:58.390
+relationalen Speicher und übertragen Sie in die Engine, die dafür tatsächlich geeignet ist.
+
+00:58:59.290 --> 00:59:02.710
+Wobei die Klassifizierung abgeschlossen ist, wird die Wahl des Partitionsschlüssels zu entscheidend
+
+00:59:02.710 --> 00:59:07.390
+weiche für die Qualität der Migration. Hier wirkt sich die Unveränderlichkeitsvorgabe aus Abschnitt
+
+00:59:07.390 --> 00:59:11.630
+4 bei einer Migration am stärksten aus, da Sie auf Basis historischer Abfragemuster wählen,
+
+00:59:11.690 --> 00:59:15.970
+die das künftige Abfrageverhalten der neuen elastischen Tabelle möglicherweise nicht perfekt
+
+00:59:15.970 --> 00:59:20.510
+widerspiegeln. Werden Sie Ihre tatsächlichen Nutzungsdaten aus, bevor Sie eine Entscheidung. Prüfen Sie,
+
+00:59:20.590 --> 00:59:24.270
+welche Felder in den Filtern Ihrer bestehenden Abfragen für die zu migrierenden Tabellen am häufigsten
+
+00:59:24.270 --> 00:59:28.490
+vorkommen. Analysieren Sie, welche Mandanten das größte Datenvolumen erzeugen und ob einer davon
+
+00:59:28.490 --> 00:59:31.450
+eine Größenordnung erreicht, die einen einstufigen Mandantenpartitionsschlüssel überlassen wird.
+
+00:59:31.870 --> 00:59:36.010
+Diese Analyse dauert ein paar Stunden und verhindert eine erneute Migration in 18 Monaten,
+
+00:59:36.170 --> 00:59:40.810
+falls ein Elefantenmandant auftaucht. Zwei Migrationsmuster decken den Bereich des Szenarien
+
+00:59:40.810 --> 00:59:45.490
+ab, den Sie in der Praxis begegnen werden. Für Systeme, die keine Ausfallzeiten, Duldenplattformen
+
+00:59:45.490 --> 00:59:49.630
+mit kontinuierlicher Aufnahme, Live-Nutzerverkehr und Integrationen, die rund um die Uhr schreiben,
+
+00:59:49.630 --> 00:59:54.070
+ist das Online-Migrationsmuster mit dem Cosmos DB Change Feed Processor der richtige Ansatz.
+
+00:59:55.250 --> 00:59:59.050
+Erstellen Sie die neue elastische Tabelle parallel zur bestehenden Standardtabelle. Schreiben Sie
+
+00:59:59.050 --> 01:00:03.090
+neue Datensätze simultane bei der Tabelle. Nutzen Sie den Change Feed Processor, um laufende
+
+01:00:03.090 --> 01:00:07.350
+Änderungen von der Quelle zu erfassen und am Ziel zu replizieren. Füllen Sie historische Daten
+
+01:00:07.350 --> 01:00:10.850
+asynchron in die neue Tabelle ein, während das Dual-Write-Verfahren beide auf dem aktuellen
+
+01:00:10.850 --> 01:00:15.270
+Stand hält. Wenn Ihre Validierung bestätigt, dass das Ziel vollständige und korrekte Daten
+
+01:00:15.270 --> 01:00:18.890
+enthält, leiten Sie die Lesezugriffe auf die elastische Tabelle um, stellen Sie die
+
+01:00:18.890 --> 01:00:22.210
+Schreibzugriffe um und legen Sie die Quelle still. Die Plattform müsste keinen Zeitpunkt
+
+01:00:22.210 --> 01:00:27.450
+offline. Die Nutzer bemerken davon nichts. Bei kleineren Datensätzen oder Lösungen mit
+
+01:00:27.450 --> 01:00:31.750
+definiertem Wartungsfenster wie internen Portalen, frühen SaaS-Plattformen oder Umgebungen mit
+
+01:00:31.750 --> 01:00:37.870
+geplanten Ausfallzeiten ist die Offline-Migration einfacher und risikoärmer. Schreibvorgänge
+
+01:00:37.870 --> 01:00:42.170
+pausieren, Daten kopieren, validieren, umschalten. Die betriebliche Komplexität der Dual-Write-Synchronisation
+
+01:00:42.170 --> 01:00:46.510
+birgt Ihre eigenen Fehlerquellen. Wenn Sie sie vermeiden können, sollten Sie es tun. Nach der
+
+01:00:46.510 --> 01:00:49.870
+Umstellung ist nicht die Datenintegrität das häufigste Problem, sondern die Abfragemuster.
+
+01:00:50.770 --> 01:00:54.670
+Entwicklungsteams aktualisieren die Tabellenkonfiguration und Sicherheitsrollen, validieren die Daten,
+
+01:00:54.770 --> 01:00:59.470
+vergessen jedoch jede Abfrage in der Anwendung, um den Partition-ID-Filter zu ergänzen. Die Abfragen,
+
+01:00:59.530 --> 01:01:02.910
+die zuvor auf einer Standard-Tabelle einwandfrei liefen, werden nun als Cross-Partition-Scans auf
+
+01:01:02.910 --> 01:01:07.290
+der elastischen Tabelle ausgeführt. Die Leistung verschlechtert sich. Das Team kann die Ursache nicht
+
+01:01:07.290 --> 01:01:11.610
+sofort identifizieren, da die Daten korrekt und das Sicherheitsmodell intakt sind. Das Problem ist,
+
+01:01:11.610 --> 01:01:16.550
+bei Funktionstests unsichtbar und tritt erst bei Produktionsdatenvolumen auf. Prüfen Sie jeden
+
+01:01:16.550 --> 01:01:20.370
+Abfragepfad in der Anwendungsebene vor der Inbetriebnahme. Machen Sie den Partition-ID-Filter zu einer
+
+01:01:20.370 --> 01:01:23.810
+Voraussetzung für Code-Reviews, nicht zu einem nachträglichen Einfluss. Die Neukonfiguration der
+
+01:01:23.810 --> 01:01:27.730
+Sicherheitsrollen vervollständigt die Migrationschecklist. Geschäftsbereichszuordnungen für alle Datensätze
+
+01:01:27.730 --> 01:01:30.930
+in der migrierten Tabelle müssen überprüft werden. Webrollenzuordnungen müssen mit der
+
+01:01:30.930 --> 01:01:34.890
+Berechtigungskonfiguration der neuen Tabelle abgeglichen werden. Die während der Migrationsnachfüllung
+
+01:01:34.890 --> 01:01:38.490
+gesetzten Eigentümerfelder müssen für jeden Datensatz den korrekten Geschäftsbereich des Mandanten
+
+01:01:38.490 --> 01:01:43.030
+widerspiegeln. Mit der Durchsatzbereitstellung und dem RU-Management ist die Migration abgeschlossen.
+
+01:01:43.430 --> 01:01:47.590
+Die Architektur läuft. Jetzt sind Sie dafür verantwortlich, sie schnell zu halten. Und diese
+
+01:01:47.590 --> 01:01:51.710
+Verantwortung hat eine spezifische Währung innerhalb von Cosmos DB, Request Units. Jeder
+
+01:01:51.710 --> 01:01:56.030
+Vorgang, der eine elastische Tabelle betrifft, verbraucht RUs. Ein Point Read kostet einen Bruchteil
+
+01:01:56.030 --> 01:02:01.110
+einer RU. Ein Schreibvorgang kostet je nach Dokumentgröße mehr. Eine Abfrage kostet proportional zur
+
+01:02:01.110 --> 01:02:06.070
+Anzahl der gescannten Dokumente und der Komplexität des Filterausdrucks. Cosmos DB berechnet nicht nach
+
+01:02:06.070 --> 01:02:10.810
+Zeit oder Verbindungen. Es berechnet nach der Rechenarbeit, die jeder Vorgang erfordert,
+
+01:02:10.990 --> 01:02:17.030
+normalisiert in einer Einheit die CPU, Speicher und IO gleichzeitig berücksichtigt ION. Wenn Sie
+
+01:02:17.030 --> 01:02:21.510
+Durchsatz bereitstellen, reservieren Sie eine RU-Rate, eine Obergrenze für die Arbeit, die das System
+
+01:02:21.510 --> 01:02:26.250
+pro Sekunde leisten kann, bevor es Drosselungsantworten zurückgibt. Durchsatz kann auf zwei Ebenen
+
+01:02:26.250 --> 01:02:30.930
+bereitgestellt werden, pro Container oder Datenbank weit geteilt. Für kritische elastische Tabellen in einem
+
+01:02:30.930 --> 01:02:35.930
+Multitenent SaaS ist die Wahl eindeutig. Geteilter Datenbankdurchsatz ist ein Pool, aus dem alle
+
+01:02:35.930 --> 01:02:41.250
+Container gleichzeitig schöpfen, ohne Garantien für einzelne Tabellen. Wenn ein Container in der
+
+01:02:41.250 --> 01:02:45.530
+Datenbank einen Ausschlag hat, zehrt er aus demselben Pool wie jeder andere Container. Ihre elastische
+
+01:02:45.530 --> 01:02:49.310
+Tabelle erhält, was vom Pool übrig bleibt, was weniger sein kann, als sie benötigt. Durchsatz pro
+
+01:02:49.310 --> 01:02:53.430
+Container beseitigt diese Unklarheit. Die RUs, die Sie für die elastische Tabelle bereitstellen,
+
+01:02:53.530 --> 01:02:57.770
+gehören dieser Tabelle. Andere Datenbankobjekte konkurrieren nicht auch. Für Workloads, bei denen
+
+01:02:57.770 --> 01:03:01.830
+konsistente Leistung zählt, und dass es bei SaaS in Produktion immer der Fall ist, dedizierter
+
+01:03:01.830 --> 01:03:06.590
+Containerdurchsatz das richtige Bereitstellungsmodell. Autoscale ist die Standardempfehlung für SaaS
+
+01:03:06.590 --> 01:03:10.730
+Workloads, da die meisten SaaS-Verkehrsmuster nicht gleichbleibend sind. Die Nutzung erreicht
+
+01:03:10.730 --> 01:03:13.750
+Spitzen während der Geschäftszeiten, sinkt über Nacht und steigt sprunghaft an, wenn neues Feature
+
+01:03:13.750 --> 01:03:17.650
+erscheint oder ein großer Mandant historische Daten importiert. Manuelle Bereitstellung zwingt Sie
+
+01:03:17.650 --> 01:03:21.670
+dazu, den Durchsatz auf den Spitzenwert festzulegen und rund um die Uhr dafür zu zahlen, egal ob das System
+
+01:03:21.670 --> 01:03:27.450
+benötigt oder nicht. Autoscale setzt maximale RUs als Obergrenze für ihren Workload und Cosmos DB
+
+01:03:27.450 --> 01:03:31.130
+skaliert den tatsächlich bereitgestellten Durchsatz als Reaktion auf den tatsächlichen Bedarf zwischen
+
+01:03:31.130 --> 01:03:35.730
+10% dieses Maximums und dem vollen Betrag. Sie zahlen für den höchsten erreichten Wert in jeder
+
+01:03:35.730 --> 01:03:40.670
+stündlichen Abrechnungsperiode. In ruhigen Zeiten sinken die Kosten Automat. Bei Lastspitzen wird die
+
+01:03:40.670 --> 01:03:44.710
+Kapazität ohne manuelles Eingreifen erweitert. First-Kapazität erweitert dieses Modell für
+
+01:03:44.710 --> 01:03:49.210
+Mikrospitzen, die die automatische Skalierung nicht erfassen kann. Jede physische Partition sammelt bis zu
+
+01:03:49.210 --> 01:03:53.730
+5 Minuten ungenutzten Durchsatz, also RU-Kapazität, die während phasengeringer Auslastung nicht
+
+01:03:53.730 --> 01:03:57.550
+verbraucht wurde. Bei einer plötzlichen Spitze greift die physische Partition auf diesen
+
+01:03:57.550 --> 01:04:01.730
+angesammelten Spielraum zurück, anstatt Anfragen sofort zu drosseln, anstatt ins Vortrag. Die Spitze
+
+01:04:01.730 --> 01:04:06.370
+wird absorbiert. Benutzer erhalten keine 429 Fehlermeldungen, die sonst auftreten würden,
+
+01:04:06.470 --> 01:04:11.550
+wenn die kurzzeitige Nachfrage die bereitgestellte Rate übersteigt. Bei Workloads mit kurzen, heftigen
+
+01:04:11.550 --> 01:04:16.390
+Auslastungsspitzen, etwa wenn ein Nutzer einen großen Datensatz exportiert, einen Hintergrundjob,
+
+01:04:16.470 --> 01:04:20.070
+eine Warteschlange verarbeitet oder eine geplante Aggregation zur vollen Stunde startet,
+
+01:04:20.070 --> 01:04:24.030
+sorgt die Burst-Kapazität für eine konsistente Systemreaktion, ohne dass Sie die Basislinie
+
+01:04:24.030 --> 01:04:29.770
+dauerhaft überdimensionieren müssen. Große Datenimporte, das Onboarding eines Mandanten mit
+
+01:04:29.770 --> 01:04:33.570
+historischen Daten oder eine Partnerintegration, die ein Jahr an Datensätzen in einem Job überträgt,
+
+01:04:34.090 --> 01:04:38.770
+profitieren von einem anderen Betriebsmuster. Kalieren Sie die RUs vor dem Batch-Schlaf hoch,
+
+01:04:39.150 --> 01:04:42.950
+führen Sie den Import mit erhöhtem Durchsatz durch und skalieren Sie danach wieder herunter.
+
+01:04:43.910 --> 01:04:48.210
+Cosmos DB unterstützt dies als Standardvorgang. Die Kosten für erhöhte RUs während eines
+
+01:04:48.210 --> 01:04:51.950
+zweistündigen Batch-Fensters sind vernachlässigbar im Vergleich zum dauerhaften Betrieb auf diesem
+
+01:04:51.950 --> 01:04:56.310
+Niveau. Dies ist betrieblich einfach und deutlich schneller als die Drosselung eines großen Imports
+
+01:04:56.310 --> 01:05:02.430
+bei konservativer Basisbereitstellung. Die laufende Überwachung basiert auf drei Kennzahlen. Der
+
+01:05:02.430 --> 01:05:06.730
+normalisierte RU-Verbrauch pro Partitionsschlüsselbereich zeigt, ob der Durchsatz gleichmäßig verteilt ist
+
+01:05:06.730 --> 01:05:11.650
+oder sich auf wenige physische Partitionen konzentriert. Die Datenspeicherung pro physischer
+
+01:05:11.650 --> 01:05:16.330
+Partition zeigt Ihnen, ob Ihre Datenverteilung ausgewogen ist. Gedrosselte Anfragen pro Partitionsbereich zeigen
+
+01:05:16.330 --> 01:05:20.310
+Ihnen, wo das System an seine Grenzen stößt. Wenn diese drei Kennzahlen über längere Zeit eine
+
+01:05:20.310 --> 01:05:24.250
+Konzentration auf wenige Partitionsbereiche zeigen, ist die richtige Reaktion nicht, das RU-Limit
+
+01:05:24.250 --> 01:05:28.970
+unbegrenzt zu erhöhen. Stattdessen muss das Partitionsschlüsseldesign überarbeitet werden,
+
+01:05:29.070 --> 01:05:32.690
+da ein Durchsatzproblem, das von einer Hot-Partition ausgeht, nicht allein durch mehr Durchsatz gelöst
+
+01:05:32.690 --> 01:05:37.650
+werden kann. Dies erfordert dieselbe Migrationsentscheidung wie in Abschnitt 16 angewandt auf die
+
+01:05:37.650 --> 01:05:44.330
+Partitionsstrategie statt auf den Tabellentyp. Governance, Audit, Standards und Compliance-Bereitschaft. Die Architektur
+
+01:05:44.330 --> 01:05:48.430
+ist leistungsfähig, das Sicherheitsmodell ist stabil. Der Durchsatz ist korrig bereitgestellt. Nichts
+
+01:05:48.430 --> 01:05:51.650
+davon zählt für ein Enterprise-Beschaffungsteam, wenn Sie es nicht in einer Form nachweisen können,
+
+01:05:51.750 --> 01:05:57.170
+die ein Audit zufrieden stellt. Enterprise-SaaS-Kunden kommen 2026 nicht mit Offenheit und guten Absichten
+
+01:05:57.170 --> 01:06:01.830
+zu einer Sicherheitsüberprüfung. Sie kommen mit Lern- und Fragebögen, die von Sicherheitsteams
+
+01:06:01.830 --> 01:06:06.110
+erstellt wurden, die genug Multi-Tenant-Vorfälle gesehen haben, um genau zu wissen, wo die Schwachstellen
+
+01:06:06.110 --> 01:06:10.450
+liegen. Die Fragen zur Datenisolierung zählen nicht darauf ab, ob Sie glauben, dass Mandanten
+
+01:06:10.450 --> 01:06:14.910
+getrennt sind. Sie verlangen den technischen Nachweis, dass die Trennung durch die Architektur
+
+01:06:14.910 --> 01:06:19.750
+selbst erzwungen wird. Ein Nachweis, der unabhängig vom korrekten Verhalten der Entwickler existiert.
+
+01:06:21.250 --> 01:06:23.870
+Diese Unterscheidung zwischen Behauptung und Beweis ist die Governance-Lücke an der
+
+01:06:23.870 --> 01:06:28.310
+Geschäftsabschlüsse scheitern. SOC2-Auditoren arbeiten eine definierte Liste von Anforderungen
+
+01:06:28.310 --> 01:06:32.250
+für Mandanten für Gesaßlösung. Logische Zukunftskontrollen, wie Rollen und Berechtigungen
+
+01:06:32.250 --> 01:06:35.370
+strukturiert sind, ob sie mandantenspezifisch sind und ob sie im Zeitverlauf auditiert werden
+
+01:06:35.370 --> 01:06:41.790
+können. Änderungsmanagement, wie Anpassungen an Low-Code-Konfigurationen, Sicherheitsrollen,
+
+01:06:42.030 --> 01:06:45.970
+Tabellenberechtigungen und Web-Rollenzuweisungen, Feuerproduktion geprüft und genehmigt werden.
+
+01:06:47.530 --> 01:06:51.310
+Systembetrieb, ob mandantenübergreifende Zugriffe bei ihrem Auftreten erkennbar sind und welches
+
+01:06:51.310 --> 01:06:56.310
+Monitoring diese Erkennung ermöglicht. Bei Low-Code-Plattformen prüfen, Auditoren verstärkt,
+
+01:06:56.450 --> 01:07:01.510
+ob benutzerdefinierte Abläufe und Integrationen, die vom Anbieter zugesicherten Isolationskontrollen
+
+01:07:01.510 --> 01:07:06.330
+umgehen können. Die in den vorherigen Abschnitten beschriebene Schichtenarchitektur liefert die
+
+01:07:06.330 --> 01:07:09.930
+Antworten auf diese Fragen als strukturelle Eigenschaften und nicht nur als Dokumentationsbehauptungen.
+
+01:07:10.510 --> 01:07:13.990
+HBK mit Mandanten-ID auf der ersten Ebene ist der Nachweis auf Speicherebene. Sie können die
+
+01:07:13.990 --> 01:07:17.610
+Container-Definition abrufen, die Partitionsschlüssel-Hierarchie zeigen und mathematisch
+
+01:07:17.610 --> 01:07:21.990
+belegen, dass eine auf Mandant A begrenzte Abfrage keine Dokumente von Mandant B zurückgeben kann.
+
+01:07:22.550 --> 01:07:25.750
+Das ist kein Richtlinienversprechen, sondern eine in der Speichertopologie fest verankerte Einschränkung.
+
+01:07:26.090 --> 01:07:30.310
+Die Sicherheit auf Geschäftsbereichsebene ist der Nachweis auf Plattform-Ebenen. Sie können die
+
+01:07:30.310 --> 01:07:35.570
+Sicherheitsrollen-Konfigurationen exportieren, den Lesebereich für jede relevante elastische
+
+01:07:35.570 --> 01:07:40.910
+Tabelle auf den Geschäftsbereich setzen und den Zugriffspfad eines Benutzers nachvollziehen.
+
+01:07:42.650 --> 01:07:47.210
+WF-Protokolle sind der Nachweis auf Netzwerke. Ratenbegrenzungsereignisse blockierte Anfragen pro
+
+01:07:47.210 --> 01:07:51.150
+Client-Aufruf, musste alles erfasst mit Zeitstempeln versehen und bestimmten Clients und Endpunkten zuordnen
+
+01:07:51.150 --> 01:07:55.830
+war. Drei unabhängige Nachweisströme, jeder über verschiedene Tools prüfbar, wobei jeder dieselbe
+
+01:07:55.830 --> 01:08:00.790
+Grenze auf einer anderen Ebene erzwingt. So sieht nachweislich unumgehbare Isolation in einem
+
+01:08:00.790 --> 01:08:07.390
+Audit-Paket aus. Jason-Spalten erfordern ein eigenes Governance-Kapitel, da sie die Architektur
+
+01:08:07.390 --> 01:08:12.310
+am anfälligsten für eine Schwächung des Audit-Status machen. Die Sicherheitsregel aus
+
+01:08:12.310 --> 01:08:16.830
+Abschnitt 13 sensible Felder bleiben in typisierten Spalten, Jason enthält nur nicht sensible
+
+01:08:16.830 --> 01:08:25.740
+Metadaten, wird zur formellen Governance-Anforderung. Auditoren, die eine Dataverse-Umgebung mit Jason-Spalten
+
+01:08:25.740 --> 01:08:31.940
+prüfen, Fragen nach Schema-Validierungen, Datensicherheit im Zeitverlauf und Kontrollen
+
+01:08:31.940 --> 01:08:41.100
+gegen das Speichern sensibler Daten in Jason-Feldern, in Jason-Feldern. Die Governance-Antwort besteht
+
+01:08:41.100 --> 01:08:45.520
+aus drei Komponenten. Erstens dokumentieren Sie das Jason-Schema formell. Führen Sie eine
+
+01:08:45.520 --> 01:08:49.000
+schriftliche Spezifikation darüber, welche Schlüssel in jeder Jason-Spalte erlaubt sind,
+
+01:08:49.180 --> 01:08:53.780
+welche Datentypen Sie enthalten und was Sie keinesfalls enthalten dürfen. Zweitens machen Sie
+
+01:08:53.780 --> 01:08:57.100
+dieses Schema zum obligatorischen Prüfpunkt bei der Codebook. Jede Änderung, die neue Schlüssel
+
+01:08:57.100 --> 01:09:00.280
+in eine Jason-Spalte schreibt, erfordert vor der Auslieferung eine Prüfung anhand dieser
+
+01:09:00.280 --> 01:09:04.960
+Spezifikation. Drittens führen Sie regelmäßige Scans von Jason-Payloads in der Produktion durch,
+
+01:09:05.200 --> 01:09:08.860
+exportieren Sie Stichproben, prüfen Sie diese programmgesteuert und validieren Sie, dass kein
+
+01:09:08.860 --> 01:09:12.320
+Schlüsselmuster sensiblen Feldsignaturen entspricht. Dies muss nicht kontinuierlich
+
+01:09:12.320 --> 01:09:15.600
+geschehen, vierteljährlich ist für die meisten Audit-Rahmenwerke ausreichend. Der Punkt ist,
+
+01:09:15.640 --> 01:09:19.280
+dass Sie nachweisen können, dass die Kontrolle existiert und ausgeführt wurde, was ein Auditor benötigt,
+
+01:09:19.280 --> 01:09:22.780
+um das Häkchen zu setzen. Die Löschung von Mandantendaten ist der Bereich, in dem die
+
+01:09:22.780 --> 01:09:26.360
+Compliance-Haltung dieser Architektur eine unerwartete Dividend abwirkt. DSGVO und ähnliche
+
+01:09:26.360 --> 01:09:29.040
+Vorschriften verlangen, dass die Daten eines ausscheidenden Mandanten vollständig und
+
+01:09:29.040 --> 01:09:32.720
+nachweisbar entfernt werden. Bei dieser Architektur hat diese Anforderung eine saubere technische
+
+01:09:32.720 --> 01:09:36.820
+Antwort. TTL-Richtlinien für elastische Tabellen handhaben den automatischen Ablauf für operative
+
+01:09:36.820 --> 01:09:41.780
+Daten. Datensätze, die zeitlich begrenzt sein sollten, sind nach Ablauf ihrer TTL ohne manuelles
+
+01:09:41.780 --> 01:09:45.500
+Eingreifen verschwunden. Die Löschung auf Ebene der Geschäftseinheit entfernt alle
+
+01:09:45.500 --> 01:09:48.240
+Datensätze, die mit der Geschäftseinheit eines ausscheidenden Mandanten verknüpft sind,
+
+01:09:48.240 --> 01:09:52.220
+in einem einzigen administrativen Vorgang. Die Löschung ist prüfbar. Der Geltungsbereich
+
+01:09:52.220 --> 01:09:55.300
+wird durch dieselbe Struktur definiert, die während der aktiven Laufzeit die Isolation
+
+01:09:55.300 --> 01:09:58.420
+erzwang und der Nachweis der Erledigung ist das Fehlen von Datensätzen in einer entsprechenden
+
+01:09:58.420 --> 01:10:01.760
+Abfrage. Die Plattform, der man vertrauen kann, ist die Plattform, die auditiert werden kann.
+
+01:10:03.380 --> 01:10:06.560
+Bei der Skalierung der Architektur von Hunderten auf Tausende von Mandanten funktioniert die
+
+01:10:06.560 --> 01:10:11.080
+Architektur, die für 50 Mandanten geeignet ist, nicht automatisch für 5000. Nicht, weil sich die
+
+01:10:11.080 --> 01:10:15.180
+Komponenten ändern, die HBK-Struktur, das Geschäftseinheitsmodell und die Web-AP-Muster sind
+
+01:10:15.180 --> 01:10:18.800
+weiterhin korrekt, sondern weil die operativen Annahmen, die im kleineren Maßstab galten,
+
+01:10:18.860 --> 01:10:22.100
+nicht mehr greifen, wenn die Mandantenpopulation so stark wächst, dass echte Heterogenität
+
+01:10:22.100 --> 01:10:26.060
+entsteht. Eine Plattform mit 50 Mandanten weiß wahrscheinlich eine relativ gleichmäßige
+
+01:10:26.060 --> 01:10:30.260
+Verteilung auf. Bei 5000 Mandanten ist das so gut wie sicher nicht der Fall. Einige sind winzig,
+
+01:10:30.480 --> 01:10:34.560
+andere sind enorm. Und gelegentlich wird einer, ein Unternehmenskunde, dessen Nutzungsprofil
+
+01:10:34.560 --> 01:10:39.740
+sich kategorisch vom Rest der Basis unterscheidet. Dies ist die Realität, der abgestuften Mandanten mit
+
+01:10:39.740 --> 01:10:43.300
+der ausgereiften SaaS-Plattform schließlich konfrontiert werden und es lohnt sich, dies
+
+01:10:43.300 --> 01:10:46.540
+explizit zu planen, anstatt es unter Druck zu entdecken, wenn ihr größter Kunde beginnt,
+
+01:10:46.580 --> 01:10:51.820
+sich über Latenzzeiten zu beschweren. Für kleine und mittlere Mandanten, die den Großteil ihrer Basis
+
+01:10:51.820 --> 01:10:54.980
+bei jeder realistischen Skalierung ausmachen, funktioniert das Modell mit geteilten Containern
+
+01:10:54.980 --> 01:10:59.780
+und HBK genau wie entworfen. Der Partitionsschlüssel verteilt deren Daten automatisch über logische
+
+01:10:59.780 --> 01:11:05.240
+Unterpartitionen. Ihr kombiniertes Datenvolumen nähert sich bei keiner einzelnen Partitionsschlüsselkombination der
+
+01:11:05.240 --> 01:11:09.920
+20 Gigabyte Obergrenz. Die RU-Verteilung ist natürlich ausgewogen, da kein einzelner kleiner Mandant
+
+01:11:09.920 --> 01:11:13.920
+genug Datenverkehr konzentriert, um eine physische Partition zu sättigen. Sie nehmen sie auf, stellen
+
+01:11:13.920 --> 01:11:18.120
+ihre Geschäftseinheit bereit, weisen ihre Benutzer den richtigen Rollen zu und die Architektur bewältigt
+
+01:11:18.120 --> 01:11:22.440
+ihr Wachstum ohne manuellen Eingriff. Das ist der Vorteil, wenn man das Partizierungsmodell von Anfang an
+
+01:11:22.440 --> 01:11:27.320
+richtig aufbaut. Das System skaliert passiv für den typischen Mandanten und lässt so mehr betriebliche
+
+01:11:27.320 --> 01:11:31.620
+Aufmerksamkeit für die untypischen übrig. Große Unternehmenskunden erfordern eine bewusste Entscheidung.
+
+01:11:31.620 --> 01:11:36.520
+Sobald das Datenvolumen oder Verkehrsmuster eines einzelnen Mandanten einen nennenswerten Teil der
+
+01:11:36.520 --> 01:11:39.780
+Gesamtauslastung des geteilten Containers ausmacht, entsprechen die Wirtschaftlichkeit und die
+
+01:11:39.780 --> 01:11:42.860
+Isolationsgarantien der gemeinsam genutzten Infrastruktur nicht mehr den Erwartungen des
+
+01:11:42.860 --> 01:11:47.160
+Kunden. Dedizierte Container bieten diesem Mandanten einen eigenen Durchsatzpool, unabhängig
+
+01:11:47.160 --> 01:11:52.000
+davon, was alle anderen Mandanten auf der Plattform tun. Dedizierte Cosmos DB-Konten gehen weiter und
+
+01:11:52.000 --> 01:11:55.520
+bieten eine vollständige Infrastrukturtrennung, unabhängige SLA-Garantien sowie die Möglichkeit,
+
+01:11:55.520 --> 01:11:59.360
+die Umgebung dieses Mandanten bereitzustellen, zu skalieren und zu überwachen ohne Interaktion mit der
+
+01:11:59.360 --> 01:12:04.020
+geteilten Mandantenpopulation mit der geteilten Population. Dieses Maß an Isolation eröffnet auch
+
+01:12:04.020 --> 01:12:08.560
+neue kommerzielle Möglichkeiten. Unternehmenskunden zahlen oft explizit für dedizierte Infrastruktur
+
+01:12:08.560 --> 01:12:13.100
+und die Architektur macht diese Ebene kommerziell rentabel, ohne einen grundlegend anderen technischen
+
+01:12:13.100 --> 01:12:17.460
+Ansatz zu erfordern. Der Übergang zwischen den Ebenen ist der Punkt, an dem die meisten Plattformen
+
+01:12:17.460 --> 01:12:22.080
+scheitern und der Stolperstein ist fast immer die Konsistenz der Kennungen. Wenn Ihre Mandantenkennungen
+
+01:12:22.080 --> 01:12:27.220
+stabil und über Ebenen hinweg portabel sind, der gleiche Mandanten-ID-Wert wie im geteilten Container auch im
+
+01:12:27.220 --> 01:12:31.420
+Dedizierten verwendet wird und die gleiche Struktur der Geschäftseinheit gilt, dann ist die Migration
+
+01:12:31.420 --> 01:12:35.760
+eines Mandanten von geteilter auf dediziert ein reiner Datenverschiebungsvorgang. Die API-Oberfläche
+
+01:12:35.760 --> 01:12:39.540
+ändert sich nicht, das Portal ändert sich nicht, das Sicherheitsmodell ändert sich nicht. Benutzer
+
+01:12:39.540 --> 01:12:43.960
+bemerken am Tag des Umzugs ihrer Organisation auf eine dedizierte Ebene keinen Unterschied. Wenn
+
+01:12:43.960 --> 01:12:47.560
+Kennungen pro Ebene unterschiedlich generiert werden oder die Struktur des Partitionsschlüssels zwischen
+
+01:12:47.560 --> 01:12:51.420
+geteilter und dedizierter Infrastruktur variiert, wird die Migration zu einem kompletten Neuschreiben der
+
+01:12:51.420 --> 01:12:57.000
+Anwendung, nicht zu einer Datenmigration. Entwerfen Sie von Anfang an auf Portabilität, denn eine
+
+01:12:57.000 --> 01:13:00.420
+nachträgliche Anpassung. Die Automatisierung der Mandantenbereitstellung ist die betriebliche
+
+01:13:00.420 --> 01:13:04.700
+Schwelle, die bestimmter Wachstum beherrschbar bleibt. Manuelle Bereitstellung, Erstellen von
+
+01:13:04.700 --> 01:13:07.880
+Geschäftseinheiten, Konfigurieren von Sicherheitsrollen und Zuweisen von Partitionsschlüsselwerten
+
+01:13:07.880 --> 01:13:11.920
+funktioniert bei Dutzenden von Mandanten. Es wird fehleranfällig bei Hunderten und regelrecht
+
+01:13:11.920 --> 01:13:16.120
+gefährlich bei Tausenden, wenn eine einzige falsch konfigurierte Zuweisung einer Geschäftseinheit
+
+01:13:16.120 --> 01:13:19.800
+oder ein falsch gesetzter Partitionsschlüsseldatensätze eines Mandanten für einen anderen offenlegen könnte.
+
+01:13:21.420 --> 01:13:24.660
+Die Automatisierungsschwelle, die die meisten Experten identifizieren, liegt bei etwa 1000
+
+01:13:24.660 --> 01:13:28.380
+Mandanten. Sorgen Sie für eine funktionierende automatisierte Bereitstellung, bevor Sie diese
+
+01:13:28.380 --> 01:13:32.240
+Zahl erreichen, nicht erst danach. Das Sicherheitsrisiko eines Bereitstellungsfehlers skaliert mit der
+
+01:13:32.240 --> 01:13:35.560
+Anzahl der Mandanten und der betriebliche Aufwand für die Diagnose und Korrektur manueller
+
+01:13:35.560 --> 01:13:39.400
+Konfigurationsfehler in diesem Umfang ist erheblich. Die Überwachungsarchitektur wächst mit der
+
+01:13:39.400 --> 01:13:43.740
+Mandantenpopulation auf eine Weise, die erwähnenswert ist. Umgebungsbasierte Dashboards im Power Platform Admin Center
+
+01:13:43.740 --> 01:13:49.060
+bieten Ihnen die umgebungsweite Übersicht. Metriken pro Partition in Cosmos DB zeigen Ihnen, welche Mandanten sich den
+
+01:13:49.060 --> 01:13:53.320
+Grenzwerten nähern, bevor diese zu Vorfällen führen. Telemetrie auf Anwendungsebene, die mit der
+
+01:13:53.320 --> 01:13:57.320
+Mandanten-ID markiert ist, liefert Mandanten spezifische Signale, die kein Plattform-Dashboard von
+
+01:13:57.320 --> 01:14:02.960
+allein anzeigt. Alle drei Ebenen werden gleichzeitig benötigt. Jede einzelne für sich hinterlässt einen
+
+01:14:02.960 --> 01:14:07.640
+toten Winkel, der sich im ungünstigsten Moment zeigt. Die Leistung der realen Welt, wie die Zahlen
+
+01:14:07.640 --> 01:14:12.720
+tatsächlich aussehen. Die Architektur wurde anhand von Komponenten und Prinzipien beschrieben. Was sie in der
+
+01:14:12.720 --> 01:14:17.060
+Produktion wirklich leistet, verdient eine direkte Darstellung. Keine Wunschvorstellungen über theoretische
+
+01:14:17.060 --> 01:14:21.440
+Möglichkeiten, sondern ein fundiertes Bild davon, wie die Zahlen bei korrekter Umsetzung aussehen und
+
+01:14:21.440 --> 01:14:26.740
+was passiert, wenn dies nicht der Fall ist. Beginnen wir mit der Leseseite, da dies das ist, was Nutzer
+
+01:14:26.740 --> 01:14:31.260
+direkt erleben. Latenzzeiten unter einer Sekunde für nutzerorientierte Lesezugriffe sind bereit. Nicht
+
+01:14:31.260 --> 01:14:35.740
+als Bestfall unter idealen Bedingungen, sondern als konsistentes Betriebsmerkmal, wenn die drei
+
+01:14:35.740 --> 01:14:41.240
+Anforderungen aus früheren Abschnitten gleichzeitig erfüllt sind. Die Abfrage enthält den Partitionsfilter,
+
+01:14:41.560 --> 01:14:45.840
+die Ergebnismenge wird mit Select und Top geformt und wiederkehrende Daten werden aus dem
+
+01:14:45.840 --> 01:14:50.460
+serverseitigen Web-IP-Cache geladen, anstatt für jede Sitzung eine neue Cosmos DB-Abfrage auszulösen.
+
+01:14:51.180 --> 01:14:54.000
+Wenn diese Bedingungen erfüllt sind, wird die Antwortzeit aus Sicht des Portals durch
+
+01:14:54.000 --> 01:14:57.580
+Netzwerklatenz und Browser-Rendering begrenzt, nicht durch Datenbankverarbeitung, nicht durch
+
+01:14:57.580 --> 01:15:01.320
+Datenbankverarbeitung. So sieht Schnelligkeit auf dieser Ebene aus. Wenn eine dieser Bedingungen
+
+01:15:01.320 --> 01:15:05.960
+nicht erfüllt, ist der Leistungsabfall steil und messbar. Ein partitionsübergreifender Scan auf
+
+01:15:05.960 --> 01:15:09.520
+einer elastischen Tabelle mit 50 Millionen Datensätzen über mehrere hundert Mandanten hinweg liefert
+
+01:15:09.520 --> 01:15:13.820
+kein Ergebnis in ein Sekunden. Er kehrt zurück, wenn Cosmos DB jede physische Partition gescannt hat,
+
+01:15:13.820 --> 01:15:17.160
+was mit der Datensatzgröße skaliert und zu einer Latenz führt, die Nutzer als die Seite
+
+01:15:17.160 --> 01:15:23.100
+lädt nicht void beschreiben. Der Unterschied zwischen einer Abfrage begrenzten und einer
+
+01:15:23.100 --> 01:15:26.060
+unbegrenzten Abfrage ist keine prozentuale Verbesserung. Es ist der Unterschied zwischen
+
+01:15:26.060 --> 01:15:30.400
+einer Antwort unter einer Sekunde und einem Timeout von mehreren Sekunden. Deshalb ist die Abfragedisziplin
+
+01:15:30.400 --> 01:15:34.680
+aus Abschnitt 11 eine architektonische Vorgabe und kein bloßer Performance-Tipp. Die Schreibpipeline
+
+01:15:34.680 --> 01:15:38.620
+verhält sich anders. Die zwei- bis zehnfache Verbesserung des Massendurchsatzes, die elastische Tabellen
+
+01:15:38.620 --> 01:15:42.580
+gegenüber Standardtabellen bieten, ist nicht allein eine Eigenschaft des Tabellentyps. Sie ist das Ergebnis
+
+01:15:42.580 --> 01:15:47.700
+der Kombination aus Tabellentyp und Batching-Disziplin. Einzelne Datensatz-Schreibvorgänge,
+
+01:15:47.840 --> 01:15:51.000
+die nacheinander über die Portal-Web-API erfolgen, erzeugen auf einer elastischen Tabelle im
+
+01:15:51.000 --> 01:15:54.640
+Wesentlichen denselben Durchsatz wie auf einer Standard. Der Verteilungsvorteil der Cosmos DB
+
+01:15:54.640 --> 01:15:58.660
+Speicher-Engine zeigt sich erst, wenn Create multiple genügend Datensätze in einer einzigen
+
+01:15:58.660 --> 01:16:02.680
+Anfrage bündelt, um sie tatsächlich parallel über Partitionen zu verteilen. Und dann. Der
+
+01:16:02.680 --> 01:16:06.340
+Leistungsgewinn ist real. Er fordert dem zwölften Abschnitt beschriebene Backend-Architektur,
+
+01:16:06.340 --> 01:16:10.880
+um wirksam zu werden. Teams, die zu elastischen Tabellen migrieren, ohne ihre Schreibmuster zu
+
+01:16:10.880 --> 01:16:14.440
+ändern, beobachten keine Durchsatzverbesserung und kommen zu dem Schluss, dass die Tabellen nichts
+
+01:16:14.440 --> 01:16:17.680
+gebracht haben. Sie haben einfach den Teil der Architektur nicht geändert, der hätte geändert
+
+01:16:17.680 --> 01:16:22.540
+werden müssen. Der API-Anforderungsverbrauch bleibt die praktische Obergrenze, die jede
+
+01:16:22.540 --> 01:16:27.160
+Designentscheidung in dieser Architektur bestimmt. Ein Portal mit tausender authentifizierten
+
+01:16:27.160 --> 01:16:32.420
+Benutzern operiert mit einem täglichen Anforderungspool von etwa 400.000 Aktionen. Das klingt nach viel,
+
+01:16:32.480 --> 01:16:35.400
+bis man berechnet, was eine einzelne Dashboard-Seite kostet, wenn sie schlecht konzipiert ist.
+
+01:16:35.400 --> 01:16:40.340
+Acht Abfragen beim Laden der Seite, die jeweils vollständige Datensätze ohne Auswahl zurückgeben,
+
+01:16:40.440 --> 01:16:45.220
+keine davon zwischengespeichert, alle bei jedem Besuch ausgeführt. 100 Benutzer, die über einen
+
+01:16:45.220 --> 01:16:48.900
+Arbeitstag auf diese Seite zugreifen, verbrauchen einen erheblichen Teil des täglichen Kontingents,
+
+01:16:49.040 --> 01:16:53.180
+bevor andere Portalfunktionen überhaupt laufen. Diese Arithmetik macht diszipliniertes
+
+01:16:53.180 --> 01:16:57.440
+Seitendesign zu einer geschäftlichen Notwendigkeit, nicht zu einer technischen Vorliebe. Speicherkosten
+
+01:16:57.440 --> 01:17:00.640
+der Größenordnung, für die diese Architektur ausgelegt ist, sollten konkret benannt werden,
+
+01:17:00.700 --> 01:17:04.560
+da die Lücke groß genug ist, um die Science Unit Economics zu beeinflussen. Eine Plattform,
+
+01:17:04.560 --> 01:17:08.400
+die ein Terabyte an elastischen Tabellendaten zum Festkapazitätspreis speichert, zahlt etwa
+
+01:17:08.400 --> 01:17:13.480
+10.000 US-Dollar pro Monat. Derselbe Volumen Standard Dataverse Datenbank-Kapazität würde
+
+01:17:13.480 --> 01:17:18.700
+über 40.000 US-Dollar kosten. Das sind 30.000 US-Dollar pro Monat an strukturellem Kostenunterschied,
+
+01:17:18.880 --> 01:17:22.300
+nicht durch Optimierung, nicht durch Komprimierung oder Bereinigung, sondern nur durch die Wahl des
+
+01:17:22.300 --> 01:17:25.260
+richtigen Tabellentyps und den Erwerb der Festkapazitäts-Add-ons für die entsprechende
+
+01:17:25.260 --> 01:17:30.340
+Preisstufe. Regionsübergreifende Leistung erfordert eine explizite Entscheidung und keine standardmäßige
+
+01:17:30.340 --> 01:17:34.420
+Annahme. Die regionsübergreifende Replikation von Cosmos DB existiert und funktioniert gut,
+
+01:17:34.520 --> 01:17:37.400
+erhöht aber die Kosten, die linear mit der Anzahl der konfigurierten Regionen skalieren.
+
+01:17:37.880 --> 01:17:40.880
+Eine Bereitstellung in drei Regionen kostet etwa das Dreifache der Speicherkosten für eine
+
+01:17:40.880 --> 01:17:44.460
+einzelne Regie. Das ist angemessen, wenn Ihre Mandantenbasis tatsächlich global verteilt ist und
+
+01:17:44.460 --> 01:17:47.660
+die Latenz zu einer entfernten Primärregion die Benutzererfahrung messbar beeinträchtigt.
+
+01:17:48.220 --> 01:17:52.020
+Es ist unnötiger Overhead, wenn Ihre Benutzer in einer Region konzentriert sind und eine zweite Region
+
+01:17:52.020 --> 01:17:57.060
+nur theoretische Ausfallsicherheit bietet, für die niemand wirklich zahlt. Lassen Sie die tatsächliche
+
+01:17:57.060 --> 01:18:00.460
+geografische Lage der Benutzer die Replikationsentscheidung bestimmen, nicht das erstrebenswerte
+
+01:18:00.460 --> 01:18:03.940
+Versprechen globaler Verfügbarkeit in einem Produktbrief. Das ehrliche Leistungsbild sieht
+
+01:18:03.940 --> 01:18:07.900
+so aus. Die Architektur verarbeitet Millionen von Datensätzen über hunderte von Mandanten mit
+
+01:18:07.900 --> 01:18:11.140
+konsistenzschnellen Lesevorgängen und stapelweisen Schreibvorgängen mit hohem Durchsatz, wenn sie
+
+01:18:11.140 --> 01:18:15.580
+spezifikationsgerecht gebaut. Teamfähigkeiten und organisatorische Bereitschaften. Die Architektur
+
+01:18:15.580 --> 01:18:20.280
+ist solide, die Zahlen sind real, das Governance-Konzept hält einer Prüfung stand und dennoch scheitern
+
+01:18:20.280 --> 01:18:25.120
+Teams ständig an der korrekten Umsetzung nicht, weil die Technologie zu komplex ist, sondern weil sie die Art des zu
+
+01:18:25.120 --> 01:18:31.060
+lösenden Problems falsch einstufen und das Personal entsprechend besetzen. Diese Architektur bewegt sich an der
+
+01:18:31.060 --> 01:18:34.860
+Grenze zwischen zwei Disziplinen, die selten in einem Team vereint sind. Low-Code-Plattform-Entwicklung und
+
+01:18:34.860 --> 01:18:39.080
+Cloud-Infrastruktur-Engineering haben unterschiedliche mentale Modelle, unterschiedliche Tooling-Vokabulare
+
+01:18:39.080 --> 01:18:43.640
+und unterschiedliche Instinkte bezüglich der Entstehung von Risiken. Die meisten Organisationen haben Leute, die in
+
+01:18:43.640 --> 01:18:48.780
+einer dieser Disziplin stark sind. Nur sehr wenige haben Leute, die in beiden fließend sind. Genau diese Lücke führt zum
+
+01:18:48.780 --> 01:18:53.400
+Scheitern von Implementierungen und sie explizit zu benennen ist hilfreicher als die Lernkurve zu ignorieren.
+
+01:18:53.400 --> 01:18:59.320
+Power-Plattform-Entwickler, die Dataverse-Datenmodelle erstellen, Sicherheitsrollen konfigurieren,
+
+01:18:59.460 --> 01:19:03.680
+Webrollen und Tabellenberechtigung entwerfen sowie Liquid und Powerfix schreiben, müssen die Prinzipien
+
+01:19:03.680 --> 01:19:07.740
+der Cosmos DB-Partitionierung verinnerlichen, auch wenn sie nie direkt ein Cosmos DB-Blade öffnen
+
+01:19:07.740 --> 01:19:12.920
+werden. Die Partitions-ID, die sie einer elastischen Tabelle zuweisen, verhält sich exakt wie ein
+
+01:19:12.920 --> 01:19:18.240
+Cosmos DB-Partitions-Key, weil sie genau das ist. Die Obergrenze von 20 GB für logische Partitionen,
+
+01:19:18.240 --> 01:19:22.080
+das Fehlerbild der Hot-Partitionen und die Anforderung, dass jede Abfrage ein Partitionsfilter
+
+01:19:22.080 --> 01:19:26.040
+enthalten muss. Dies sind keine Dataverse-Konzepte, die lediglich in eine Neusprache verpackt
+
+01:19:26.040 --> 01:19:29.980
+wird. Es sind Einschränkungen der Cosmos DB, die über die Dataverse-IPI-Schicht durchgereicht
+
+01:19:29.980 --> 01:19:33.560
+werden. Ein Entwickler, der elastische Tabellen lediglich als schnellere Standard-Tabellen
+
+01:19:33.560 --> 01:19:38.260
+versteht, trifft Entscheidungen zum Partitions-Key mit derselben Sorglosigkeit wie bei einem Dataverse-Spalten-Standard
+
+01:19:38.260 --> 01:19:41.000
+und erzeugt eine Architektur, die genau in dem Moment einbricht, in dem Skalierung
+
+01:19:41.000 --> 01:19:44.940
+befragt ist. Cloud-Architekten, die sich dem Thema von der Azure-Infrastrukturseite nähern,
+
+01:19:44.940 --> 01:19:48.420
+stehen vor dem umgekehrten Problem. Sie verstehen Cosmos DB-Partitionierung,
+
+01:19:48.420 --> 01:19:53.540
+RU-Bereitstellung und Multiregion-Replikation intuitiv. Was Sie jedoch konsequent unterschätzen,
+
+01:19:53.660 --> 01:19:58.300
+ist das Power-Plattform-Sicherheitsmodell als eigentlicher Isolationsmechanismus. Geschäftsbereiche
+
+01:19:58.300 --> 01:20:01.960
+sind keine leichtgewichtige Annäherung an Finets. Web-Rollen sind kein behelfsmäßiger Ersatz
+
+01:20:01.960 --> 01:20:06.700
+für ABRC. Dies sind die Konstrukte, die in dieser Architektur Mandantengrenzen durchsetzen. Ein
+
+01:20:06.700 --> 01:20:10.560
+Architekt, der sie umgeht, weil sie ihm fremd vorkommen oder der versucht, ihre Funktionen durch
+
+01:20:10.560 --> 01:20:14.660
+Azure-Native-Zugriffskontrollen außerhalb der Datenbankschicht nachzubilden, erhält ein System,
+
+01:20:14.800 --> 01:20:18.100
+in dem die integrierten Isolationsmechanismen der Plattform und die benutzerdefinierten
+
+01:20:18.100 --> 01:20:23.440
+Mechanismen nicht synchron sind. Genau diese Inkonsistenz führt bei Audits zu Sicherheitslücken.
+
+01:20:24.080 --> 01:20:27.280
+Die Governance-Ebene erfordert eine dritte Fähigkeit, die keines der beiden Entwicklerprofile
+
+01:20:27.280 --> 01:20:33.860
+von Naturs abdeckt. Die Übersetzung von SOXI-2-Anforderungen oder ISO 27-TOL1-Annex-A-Kontrollen.
+
+01:20:33.980 --> 01:20:38.260
+In Dataverse-Sicherheitsrollen-Konfigurationen fällt Sicherheitsprofile und Audit-Nachweispakete,
+
+01:20:38.420 --> 01:20:41.880
+erfordert jemanden, der Compliance-Frameworks liest und die technische Architektur gut genug
+
+01:20:41.880 --> 01:20:46.260
+versteht, um beides miteinander in Einklang zu bringen. Das ist eine selbe Kombination für eine
+
+01:20:46.260 --> 01:20:50.660
+einzelne Person. In den meisten Teams ist dies eine strukturierte Zusammenarbeit. Ein Compliance-Spezialist,
+
+01:20:50.720 --> 01:20:53.720
+der die Framework-Anforderungen verantwortet, arbeitet eng mit dem Power-Plattform-Architekten
+
+01:20:53.720 --> 01:20:56.860
+zusammen, der für die Konfiguration zuständig ist. Diese Zusammenarbeit funktioniert nur,
+
+01:20:56.940 --> 01:21:00.520
+wenn beide Seiten die Sprache der anderen ausreichend verstehen, um ein produktives Gespräch zu führen.
+
+01:21:01.120 --> 01:21:05.200
+Die operative Überwachung befindet sich an genau dieser Schnittstelle. Die relevanten Signale liegen
+
+01:21:05.200 --> 01:21:09.400
+gleichzeitig in zwei Systemen. Im Power-Plattform-Admin-Center für Anforderungsverbrauch und
+
+01:21:09.400 --> 01:21:13.520
+Speichertrends sowie in den Kosmos-DB-Metriken für Durchsatz auf Partitionsebene und Hotspot-Erkennung.
+
+01:21:13.520 --> 01:21:17.960
+Erkennung. Eine Monitoring-Funktion, die nur eines dieser Systeme beobachtet, bleibt blind für
+
+01:21:17.960 --> 01:21:21.340
+Fehlerursachen, die im jeweils anderen System entstehen. Das Team-Modell, das beständig
+
+01:21:21.340 --> 01:21:25.320
+funktioniert, umfasst drei Rollen mit klaren Verantwortungsbereichen. Einen Power-Plattform-
+
+01:21:25.320 --> 01:21:28.660
+Architekten für das Datenmodell und Sicherheitsdesign, einen Cloud-Engineer für
+
+01:21:28.660 --> 01:21:32.600
+Durchsatzbereitstellung und Partition-Monitoring sowie einen Governance-Leiter für Prüfnachweise
+
+01:21:32.600 --> 01:21:37.460
+und Compliance-Dokumentation. In einem kleinen Team können sich die Rollen überschneiden. Was sich jedoch
+
+01:21:37.460 --> 01:21:43.240
+nicht überschneiden darf, ist die Rechenschaft. Die Zukunft von Enterprise Low-Code saß auf Power-Pages. Die Architektur
+
+01:21:43.240 --> 01:21:46.920
+funktioniert bereits heute. Die Frage, die man sich vor dem Abschluss stellen sollte, ist, wohin die
+
+01:21:46.920 --> 01:21:50.820
+Reise geht. Denn die Entwicklung der Plattform bestimmt, wie viel von dem, was sie heute bauen,
+
+01:21:50.900 --> 01:21:57.080
+in drei Jahren noch relevant ist. Das Release 2020 Wave 1 für Power-Pages ist kein kosmetisches
+
+01:21:57.080 --> 01:22:02.580
+Update. Die Server-Logik erweitert sich in Umfang und Funktionsfähigkeit. ALM-Tools reifen heran und der
+
+01:22:02.580 --> 01:22:06.380
+Monitor-Hub bietet Teams Einblick in die Portrait-Performance, wofür früher benutzerdefinierte
+
+01:22:06.380 --> 01:22:11.680
+Instrumentierung nötig war. Jede dieser Änderungen stärkt direkt die Architektur, die in den vorangegangenen
+
+01:22:11.680 --> 01:22:15.780
+Abschnitten beschrieben wurde. Bessere Server-Logik bedeutet, dass mehr Geschäftslogik direkt bei
+
+01:22:15.780 --> 01:22:20.880
+Dataverse laufen kann, ohne Azure Functions als Zwischenschicht zu benötigen. Besseres ALM
+
+01:22:20.880 --> 01:22:24.700
+bedeutet, dass Sicherheitsrollen, Tabellenberechtigung und Partitionsschlüsselentscheidungen, die den
+
+01:22:24.700 --> 01:22:29.080
+Kern dieser Architektur bilden, mit derselben Sorgfalt wie Code durch Umgebungen, wandern können.
+
+01:22:30.240 --> 01:22:33.860
+Besseres Monitoring bedeutet, dass Hot-Partitions und gedrosselte Anfragen schneller erkannt werden,
+
+01:22:33.920 --> 01:22:37.680
+bevor sie zu Produktionsvorfällen werden. Microsofts strategische Richtung ist in diesen Investitionen
+
+01:22:37.680 --> 01:22:41.940
+klar erkennbar. Mehr Funktionen verlagern sich auf die Server-Seite. Mehr Plattform-Intelligenz
+
+01:22:41.940 --> 01:22:47.220
+rückt näher an Dataverse heran. Der Abstand zwischen der Low-Code-Plattform und der Enterprise-Infrastruktur
+
+01:22:47.220 --> 01:22:52.400
+verringert sich gezielt. Diese Architektur ist genau dort positioniert, wohin diese Konvergenz führt.
+
+01:22:53.300 --> 01:22:58.300
+Die KI-Komponente erreicht eine Form, die praxisrelevant statt nur visionär ist. Die Coopilot-Integration
+
+01:22:58.300 --> 01:23:02.940
+in Powerpages entwickelt ein Verständnis für Web-Rollen, Tabellenberechtigungen und Web-AP-Muster.
+
+01:23:03.940 --> 01:23:06.700
+Dies sind die Konfigurationsebenen, die bestimmen, ob diese Architektur korrekt
+
+01:23:06.700 --> 01:23:10.640
+umgesetzt wird. KI-gestützte Konfiguration wird die in dieser Folge beschriebenen
+
+01:23:10.640 --> 01:23:14.540
+Architekturentscheidungen nicht ersetzen. Die korrekte Wahl eines Partitionsschlüssels,
+
+01:23:14.640 --> 01:23:17.400
+die Strukturierung einer Geschäftsbereichshierarchie, passend zum Mandantenmodell,
+
+01:23:17.460 --> 01:23:20.160
+die Entscheidung, welche Daten in JSON und welche in typisierte Spalten gehören.
+
+01:23:20.700 --> 01:23:23.180
+Das bleiben Ermessensentscheidungen, die ein Verständnis der Arbeitslast erfolgen.
+
+01:23:24.420 --> 01:23:27.960
+KI-Unterstützung senkt die Hürde für die Implementierung der Konfiguration, die diese
+
+01:23:27.960 --> 01:23:32.600
+Entscheidungen korrekt umsetzt. Teams, die die Architektur verstehen, aber an Konfigurationsdetails
+
+01:23:32.600 --> 01:23:36.180
+scheitern, kommen schneller zu einer funktionierenden Implementierung, was ändert wer dies bauen kann,
+
+01:23:36.180 --> 01:23:39.840
+auch wenn es nicht ändert, was sie bauen kann. Elastische Tabellen sind vollständig
+
+01:23:39.840 --> 01:23:42.760
+allgemein verfügbar. Das Vorschaurisiko, das vor zwei Jahren noch Zürgen rechtfertigen
+
+01:23:42.760 --> 01:23:46.600
+konnte, ist beseitigt. Produktionsbereitstellung laufen. Das Speicherpreismodell wurde auf eine
+
+01:23:46.600 --> 01:23:49.660
+nutzungsbasierte Abrechnung umgestellt. Die Partitionierungsfunktionen sind stabil und
+
+01:23:49.660 --> 01:23:53.280
+die Ausführung von Cosmos SQL-Abfragen ist dokumentiert und unterstützt. Die Plattform
+
+01:23:53.280 --> 01:23:56.140
+ist bereit für die Arbeitslast, auf die diese Architektur abzielt. Die ehrliche
+
+01:23:56.140 --> 01:23:59.640
+Eingrenzung gehört ebenfalls in diese Diskussion. Diese Architektur ist nicht die richtige
+
+01:23:59.640 --> 01:24:04.760
+Antwort für jedes SaaS-Produkt. Wenn Ihr Datenmodell stark relational ist, mit komplexen
+
+01:24:04.760 --> 01:24:08.620
+Joints über viele Entitäten, hierarchischen Rollups und transaktionalen Workflows, die
+
+01:24:08.620 --> 01:24:13.580
+mehrere Tabellen umfassen und ACID-Garantien für alle erfordern, bleibt das SQL-Standard-Tabellmodell
+
+01:24:13.580 --> 01:24:17.760
+das korrekte Fundament. Wenn Ihre analytischen Workloads
+
+01:24:17.760 --> 01:24:21.920
+OLAP-Abfragemuster für große historische Datensätze erfordern, bleibt ein dediziertes
+
+01:24:21.920 --> 01:24:25.700
+Data Warehouse das richtige Werkzeug. Wenn Ihr Produkt Anpassungen auf Infrastrukturebene
+
+01:24:25.700 --> 01:24:29.500
+erfordert, die die Power-Plattform schlicht nicht bietet, wie benutzerdefiniertes Networking,
+
+01:24:29.580 --> 01:24:33.140
+Container-Orchestrierung oder Workload-Isolierung unterhalb der Plattformabstraktion ist ein individueller
+
+01:24:33.140 --> 01:24:38.000
+Azure Stack die bessere Wahl. Plattformbeschränkungen im Austausch für verwaltete Sicherheit, Compliance
+
+01:24:38.000 --> 01:24:41.620
+und Integration sind ein Kompromiss, der für ein spezifisches Produktprofil sinnvoll ist,
+
+01:24:41.780 --> 01:24:46.480
+nicht universell. Die Chance, die diese Architektur eröffnet, ist spezifisch für SaaS-Produkte,
+
+01:24:46.620 --> 01:24:53.000
+die auf Microsoft-Ökosystemdaten, Dynamics 365 Integration, Microsoft 365 Identität und
+
+01:24:53.000 --> 01:24:57.760
+Power-Plattform-Automatisierung als erstklassige Funktion setzen. Die Obergrenze, von der die meisten
+
+01:24:57.760 --> 01:25:02.680
+Architekten ausging, war nie eine Plattformgrenze. Es war eine Designannahme. Die Werkzeuge, um diese
+
+01:25:02.680 --> 01:25:05.620
+zu überwinden, waren schon lange verfügbar. Die meisten Teams hatten sie nur nicht in der richtigen
+
+01:25:05.620 --> 01:25:09.400
+Reihenfolge zusammengesetzt. Power-Pages mit elastischen Tabellen und hier reichen
+
+01:25:09.400 --> 01:25:13.580
+Partitionsschlüsseln sind eine legitime Enterprise SaaS-Engine. Die Obergrenze war immer nur eine
+
+01:25:13.580 --> 01:25:18.000
+Designannahme, keine Plattformbeschränkung. Hier ist der Ansatz für den Start. Identifizieren Sie eine
+
+01:25:18.000 --> 01:25:22.800
+hochvolumige Tabelle in Ihrer aktuellen Dataverse-Lösung, wie Aktivitätsprotokolle, Audit-Datensätze,
+
+01:25:22.800 --> 01:25:27.060
+Telemetrie oder Clickstream-Events und prüfen Sie, ob diese in eine elastische Tabelle mit einem
+
+01:25:27.060 --> 01:25:31.900
+mandantenfähigen Partitionsschlüssel gehört. Diese eine korrekt getroffene Entscheidung ist der
+
+01:25:31.900 --> 01:25:36.720
+Anfang dieser Architektur. Wenn dies Ihre Sichtweise auf den architektonischen Spielraum der Power-Plattform
+
+01:25:36.720 --> 01:25:42.700
+verändert hat, abonnieren Sie den M345-FM-Podcast. Jede Episode bietet dieses Niveau an technischer Tiefe
+
+01:25:42.700 --> 01:25:47.920
+im gesamten Microsoft-Ökosystem. Vernetzen Sie sich mit mir, Marco Peters, auf LinkedIn. Teilen Sie, woran Sie
+
+01:25:47.920 --> 01:25:51.420
+bauen und helfen Sie mit, die Zukunft zu gestalten. Und wenn Ihnen diese Episode einen Mehrwert geboten hat,
+
+01:25:51.420 --> 01:25:54.120
+hinterlassen Sie eine Bewertung. Das hilft mir Architekten dabei, die Show zu finden.

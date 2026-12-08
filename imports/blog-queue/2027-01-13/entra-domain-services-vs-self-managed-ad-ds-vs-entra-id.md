@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-13
 topics: [entra-domain-services, entra-id, active-directory]
+video: 0CI-mzhWEWE
+video_title: "Entra ID vs. Entra Domain Services: What’s the Difference?"
+video_date: 2026-11-01
 keypoints:
   - "Learn describes three directory options: AD DS, Microsoft Entra ID and Microsoft Entra Domain Services, which share a name and technology but serve different needs."
   - "Entra Domain Services is a managed domain: Microsoft deploys and maintains the domain controllers, and you get Kerberos, NTLM, LDAP, domain join and Group Policy."

@@ -1,0 +1,1240 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:05.620
+Bem-vindos ao podcast M305FM, onde exploramos as pessoas, ideias e tecnologias que estão moldando o futuro do trabalho.
+
+00:00:06.540 --> 00:00:07.820
+O que os fluxos são interrompidos em silêncio?
+
+00:00:08.260 --> 00:00:11.220
+Um fluxo que você criou no mês passado já parou de funcionar e ninguém me avisou.
+
+00:00:11.700 --> 00:00:15.920
+Essa é a parte estranha do Power Automate, porque quando um fluxo é interrompido, ele geralmente é interrompido em silêncio.
+
+00:00:16.380 --> 00:00:21.260
+Um relatório para de ser enviado, uma pasta para de ser preenchida, e a primeira pessoa a perceber é aquela que está esperando por ele.
+
+00:00:21.720 --> 00:00:26.660
+O tratamento de erros é como você faz um fluxo informar quando algo está errado e como você impede que uma etapa ruim interrube as demais.
+
+00:00:26.660 --> 00:00:33.140
+Bem-vindos ao podcast M305FM, onde exploramos as pessoas, ideias e tecnologias que estão moldando o futuro do trabalho.
+
+00:00:33.580 --> 00:00:40.180
+No final, você saberá como configurá-lo sozinho sem escrever uma única linha de código, que realmente significa tratamento de erros.
+
+00:00:40.800 --> 00:00:46.340
+Tratamento de erros parece algo com o que um desenvolvedor se preocupa, mas no Power Automate é apenas um conjunto de escolhas que você faz no design.
+
+00:00:46.820 --> 00:00:50.600
+Essas escolhas decidem o que seu fluxo faz quando uma etapa falha, em vez de parar onde está.
+
+00:00:51.200 --> 00:00:51.640
+Essa é a ideia.
+
+00:00:52.000 --> 00:00:56.440
+Imagine um fluxo que monitora um formulário da Microsoft e copia cada nova resposta em uma lista do SharePoint.
+
+00:00:57.240 --> 00:01:01.460
+Você o criou em 10 minutos, funcionou e, um dia, uma coluna parece vazia e o fluxo para.
+
+00:01:02.240 --> 00:01:06.580
+Ninguém recebe um e-mail sobre isso e você só descobre quando alguém pergunta por que a sua entrada nunca apareceu.
+
+00:01:07.080 --> 00:01:09.400
+A ideia em si vem diretamente da codificação e tem um nome.
+
+00:01:10.060 --> 00:01:16.400
+Os desenvolvedores colocam suas etapas arriscadas em um bloco try e, se algo gerar um erro, um bloco catch será executado em vez de todo o programa ser encerrado.
+
+00:01:16.960 --> 00:01:21.100
+Power Automate copia esse padrão com blocos visuais para que você tenha proteção sem digitar nenhum código.
+
+00:01:21.900 --> 00:01:23.520
+Portanto, o tratamento de erros é um plano para falha.
+
+00:01:24.080 --> 00:01:27.140
+Ele não impedirá que os erros aconteçam e não tornará seu fluxo perfeito.
+
+00:01:27.620 --> 00:01:33.320
+O que ele faz é decidir o próximo passo depois que algo der errado e essa alteração separa uma automação que desaparece de uma que se manifesta.
+
+00:01:34.180 --> 00:01:37.240
+Vale a pena definir algumas palavras antes de prosseguirmos porque elas aparecem constantemente.
+
+00:01:37.240 --> 00:01:41.340
+Um detilho é o evento que inicia um fluxo como um novo arquivo sendo inserido em uma pasta.
+
+00:01:41.940 --> 00:01:45.240
+Uma ação é qualquer etapa única depois disso, como enviar um e-mail ou atualizar uma linha.
+
+00:01:46.080 --> 00:01:49.800
+Um escopo é uma caixa que mantém um grupo de ações unidas, se você verá porque isso é importante em um minuto.
+
+00:01:50.560 --> 00:01:51.820
+Mais uma coisa que vale a pena dizer claramente.
+
+00:01:52.200 --> 00:01:54.160
+O tratamento de erros não é o mesmo que corrigir o erro.
+
+00:01:54.620 --> 00:02:00.700
+O fluxo não pode reparar uma planilha de renomeação ou preencher uma coluna vazia sozinho e esperar que ele faça isso é o que deixa os iniciantes frustrados.
+
+00:02:01.440 --> 00:02:06.700
+Ele pode fazer perceber o problema, avisar a pessoa certa e evitar piorar as coisas enquanto o problema aguarda.
+
+00:02:07.880 --> 00:02:09.100
+O que acontece quando uma etapa falha?
+
+00:02:09.840 --> 00:02:12.020
+Por padrão, um fluxo para no momento e uma ação falha.
+
+00:02:13.040 --> 00:02:15.920
+Cada ação na cadeia é executada somente se a etapa anterior for bem-sucedida.
+
+00:02:16.260 --> 00:02:18.200
+Portanto, uma etapa interrompida encerra a execução de medo.
+
+00:02:18.540 --> 00:02:19.940
+Nada continua e nada informa você.
+
+00:02:20.480 --> 00:02:22.160
+Veja o que realmente acontece naquele momento.
+
+00:02:22.720 --> 00:02:26.780
+Um conector se conecta a outro serviço e a solicitação expira ou um valor chega vazio
+
+00:02:26.780 --> 00:02:29.500
+ou o serviço retorna porque muitas solicitações chegaram de uma vez.
+
+00:02:29.920 --> 00:02:32.120
+Qualquer uma dessas opções conta com uma falha e a execução então.
+
+00:02:32.460 --> 00:02:33.740
+Pegue o fluxo de relatório semanal.
+
+00:02:34.060 --> 00:02:36.620
+Ele extrai novas linhas de uma planilha, cria um resumo e o envia por e-mail
+
+00:02:36.620 --> 00:02:37.880
+para a equipe na segunda-feira de manhã.
+
+00:02:38.380 --> 00:02:41.300
+A etapa que obtém as linhas falha porque alguém renomeou a planilha,
+
+00:02:41.440 --> 00:02:42.780
+então o e-mail nunca é enviado.
+
+00:02:42.940 --> 00:02:45.980
+E a equipe presume que os números estavam corretos porque ninguém disse o contrário.
+
+00:02:46.760 --> 00:02:48.640
+Uma camada executada antes que você veja uma falha.
+
+00:02:48.740 --> 00:02:49.580
+Essa é a nova tentativa.
+
+00:02:50.320 --> 00:02:52.740
+Power Automate tenta uma ação com falha novamente por conta própria
+
+00:02:52.740 --> 00:02:54.600
+e é por isso que algumas falhas demoram pouco para aparecer.
+
+00:02:55.140 --> 00:02:57.600
+Voltaremos a falar sobre quantas tentativas ele obtém exatamente
+
+00:02:57.600 --> 00:02:58.660
+porque o número muda com seu plano.
+
+00:02:59.020 --> 00:03:01.440
+No entanto, as novas tentativas não são uma solução para um valor errado.
+
+00:03:01.520 --> 00:03:02.200
+Isso confunde as pessoas.
+
+00:03:02.200 --> 00:03:05.520
+Se uma coluna estiver vazia, tentar novamente 10 minutos depois não a preencherá.
+
+00:03:06.060 --> 00:03:08.460
+As novas tentativas ajudam apenas com problemas temporários
+
+00:03:08.460 --> 00:03:10.980
+como uma breve falha de rede ou um serviço que fica ocupado por um momento.
+
+00:03:11.440 --> 00:03:12.940
+Portanto, quando você está lidando com um erro real,
+
+00:03:13.080 --> 00:03:14.880
+a nova tentativa está apenas adiando as más notícias.
+
+00:03:15.880 --> 00:03:18.160
+O histórico de execução é onde tudo isso se torna visível
+
+00:03:18.160 --> 00:03:19.280
+e vale a pena saber como lê-lo.
+
+00:03:19.820 --> 00:03:21.520
+Cada execução mantém um registro de cada ação
+
+00:03:21.520 --> 00:03:23.100
+e uma marca vermelha ao lado de uma ação
+
+00:03:23.100 --> 00:03:24.940
+e informa exatamente onde o fluxo desistiu.
+
+00:03:25.720 --> 00:03:29.420
+Para um iniciante, essa visualização única transforma meu fluxo em
+
+00:03:29.420 --> 00:03:31.920
+Esta etapa falhou neste momento por este motivo.
+
+00:03:33.140 --> 00:03:35.940
+As falhas ocorrem em alguns tipos e é útil reconhecê-las.
+
+00:03:36.800 --> 00:03:38.980
+Um tempo limite significa que o serviço demorou muito para responder.
+
+00:03:39.340 --> 00:03:41.320
+Um valor incorreto significa que os dados em si estavam errados.
+
+00:03:41.900 --> 00:03:43.980
+Uma limitação significa que você solicitou muito rápido.
+
+00:03:44.400 --> 00:03:46.180
+Um problema de permissão significa que a conexão perdeu.
+
+00:03:46.560 --> 00:03:49.260
+O fluxo reage da mesma forma a todos os quatro, parando,
+
+00:03:49.340 --> 00:03:50.800
+mas sua correção é diferente em cada caso.
+
+00:03:51.760 --> 00:03:52.700
+Configuração de execução posterior
+
+00:03:52.700 --> 00:03:54.420
+Se o padrão for parar e ficar quieto,
+
+00:03:54.460 --> 00:03:56.540
+a configuração de execução posterior é como você altera.
+
+00:03:56.960 --> 00:03:59.200
+Cada ação tem um pequeno menu atrás de seus três pontos
+
+00:03:59.200 --> 00:04:02.400
+e esse menu permite que você diga o que precisa ser verdadeiro sobre a etapa
+
+00:04:02.400 --> 00:04:03.980
+antes que essa ação possa ser executada.
+
+00:04:04.720 --> 00:04:06.200
+Você obtém quatro resultados para reagir.
+
+00:04:06.600 --> 00:04:09.760
+A etapa anterior foi bem-sucedida, falhou, foi ignorada ou expirou.
+
+00:04:10.400 --> 00:04:12.140
+Bem-sucedida ao padrão com o qual tudo começa.
+
+00:04:12.680 --> 00:04:14.940
+Falha é o que você mais usará porque permite enviar uma mensagem
+
+00:04:14.940 --> 00:04:16.140
+no instante em que algo quebra.
+
+00:04:16.380 --> 00:04:17.940
+Veja um pequeno exemplo que você pode imaginar.
+
+00:04:18.480 --> 00:04:20.460
+Seu fluxo atualiza uma linha, uma tabela do Dataverse
+
+00:04:20.460 --> 00:04:22.460
+e logo depois você adiciona uma ação de envio de meio.
+
+00:04:22.860 --> 00:04:24.360
+Abre a opção Executar depois no e-mail.
+
+00:04:24.480 --> 00:04:25.520
+Marca apenas a caixa com falha.
+
+00:04:26.080 --> 00:04:28.280
+Agora o e-mail é disparado somente quando a atualização falha
+
+00:04:28.280 --> 00:04:30.360
+e pode dizer algo tão simples quanto falha na atualização.
+
+00:04:30.840 --> 00:04:31.920
+Verifique a execução do fluxo.
+
+00:04:32.300 --> 00:04:33.520
+Vale a pena manter a imagem mental.
+
+00:04:34.300 --> 00:04:35.620
+Em vez de uma linha reta de etapas,
+
+00:04:35.700 --> 00:04:38.660
+você está desenhando um segundo caminho que só abre quando algo dá errado.
+
+00:04:39.340 --> 00:04:40.780
+O caminho principal mantém sua função
+
+00:04:40.780 --> 00:04:42.220
+e o caminho lateral cuida da bagunça.
+
+00:04:42.880 --> 00:04:44.660
+Ignorado é o resultado que os iniciantes mais perdem,
+
+00:04:44.660 --> 00:04:46.040
+por isso merece uma palavra simples.
+
+00:04:46.600 --> 00:04:48.820
+Uma etapa é ignorada quando o fluxo decide não executá-la,
+
+00:04:49.060 --> 00:04:51.020
+geralmente porque uma condição acima dela não foi aprovada.
+
+00:04:51.020 --> 00:04:53.400
+Isso não é um erro, mas ainda pode surpreendê-lo
+
+00:04:53.400 --> 00:04:55.120
+se você presumir que a etapa é sempre executada.
+
+00:04:55.560 --> 00:04:57.060
+Executar depois funciona uma ação por vez
+
+00:04:57.060 --> 00:04:58.020
+e essa é a sua principal fraqueza.
+
+00:04:58.860 --> 00:05:00.160
+Em um fluxo com 30 ações,
+
+00:05:00.340 --> 00:05:02.720
+conectar um caminho de falha manualmente em todas elas é lento
+
+00:05:02.720 --> 00:05:03.900
+e fácil de errar.
+
+00:05:04.760 --> 00:05:06.500
+Esse é exatamente o problema que os blocos de escopo
+
+00:05:06.500 --> 00:05:07.480
+foram criados para resolver.
+
+00:05:08.160 --> 00:05:09.740
+Encontrar a configuração é mais fácil do que parei.
+
+00:05:10.100 --> 00:05:11.040
+Abra o fluxo no designer,
+
+00:05:11.180 --> 00:05:12.840
+passe o mouse sobre a ação que deseja proteger,
+
+00:05:12.840 --> 00:05:15.100
+clique nos três pontos e escolha configurar e executar depois.
+
+00:05:15.100 --> 00:05:17.780
+Um pequeno painel é aberto com quatro caixas de seleção
+
+00:05:17.780 --> 00:05:19.540
+e a caixa de sucesso vai estar marcada para você.
+
+00:05:20.460 --> 00:05:22.940
+A partir daí você decide quais resultados extras devem ativar ação.
+
+00:05:23.800 --> 00:05:24.780
+Escopos e ele de TriCap.
+
+00:05:25.340 --> 00:05:27.520
+Um escopo agrupa ações e o superpoder silencioso
+
+00:05:27.520 --> 00:05:30.060
+é que o Run After pode ser definido em todo o bloco de uma vez,
+
+00:05:30.620 --> 00:05:33.000
+o que significa que você pode tratar uma dúzia de etapas como uma única unidade.
+
+00:05:33.560 --> 00:05:35.660
+A criação do padrão Tri Bar Catch no Power Automate
+
+00:05:35.660 --> 00:05:36.840
+leva a cerca de três etapas.
+
+00:05:38.060 --> 00:05:40.260
+Coloque seu trabalho real dentro de um escopo e nomeie o Tri.
+
+00:05:40.640 --> 00:05:42.380
+Adicione o segundo escopo abaixo dele e nomeie o Cat.
+
+00:05:42.380 --> 00:05:44.540
+Em seguida, define executar depois do escopo Cat
+
+00:05:44.540 --> 00:05:47.120
+e marque a caixa com falha para que seja executado somente quando o Tri for interrompido.
+
+00:05:47.240 --> 00:05:48.620
+Agora o fluxo tem uma rede de segurança
+
+00:05:48.620 --> 00:05:50.560
+e o escopo Tri extrai as linhas e cria o relatório
+
+00:05:50.560 --> 00:05:53.240
+e se algo dentro dele falhar, o escopo Cat é ativado e assume o controle.
+
+00:05:53.560 --> 00:05:54.080
+E assume o controle.
+
+00:05:54.460 --> 00:05:55.340
+Nada disso requer colhe.
+
+00:05:55.860 --> 00:05:57.680
+O escopo Cat é onde o trabalho útil acontece
+
+00:05:57.680 --> 00:05:59.600
+e duas funções têm a maior parte do peso.
+
+00:06:00.300 --> 00:06:03.100
+A função Result pergunta um escopo que aconteceu dentro dele,
+
+00:06:03.480 --> 00:06:06.220
+retornando o histórico de execução de cada um naquele bloco.
+
+00:06:06.680 --> 00:06:09.120
+Uma ação de matriz de filtro seleciona então apenas as falhas,
+
+00:06:09.120 --> 00:06:11.060
+então você fica com o nome da etapa e a mensagem de erro
+
+00:06:11.060 --> 00:06:12.280
+em vez de uma parede e ruído.
+
+00:06:12.800 --> 00:06:14.940
+A função de fluxo de trabalho responde uma pergunta diferente.
+
+00:06:15.500 --> 00:06:18.480
+Ela retorna detalhes sobre a execução atual, incluindo a execução,
+
+00:06:18.600 --> 00:06:21.820
+e esses detalhes permitem que você crie um link direto para a execução com falha,
+
+00:06:21.900 --> 00:06:23.180
+coloque esse link em sua notificação
+
+00:06:23.180 --> 00:06:25.760
+e a pessoa que o lê pode pular para a execução exata com um clique.
+
+00:06:26.320 --> 00:06:29.360
+A Microsoft adicionou um aviso aqui que vale a pena repetir porque é fácil exagerar.
+
+00:06:29.960 --> 00:06:32.980
+Cada ação de registro que você adiciona torna o fluxo mais longo e lento,
+
+00:06:33.060 --> 00:06:36.220
+então o fluxo que compõe notifica cada pequeno evento se torna seu próprio problema.
+
+00:06:36.220 --> 00:06:39.060
+Registre as falhas que importam e deixe o resto de lado.
+
+00:06:39.620 --> 00:06:41.980
+Você pode adicionar um terceiro escopo se quiser, ele é chamado Finally.
+
+00:06:42.500 --> 00:06:44.300
+Um escopo Finally contém etapas de limpeza,
+
+00:06:44.360 --> 00:06:46.840
+que devem ser executadas independentemente de como o escopo TRI terminou,
+
+00:06:46.900 --> 00:06:48.400
+como fechar um registro ou limpar um arquivo temporal.
+
+00:06:48.640 --> 00:06:52.540
+É a mesma ideia do CAT, apenas com o objetivo de organizar em vez de relatar o problema.
+
+00:06:53.320 --> 00:06:55.760
+Vale a pena criar o padrão uma vez e depois reutilizá-lo.
+
+00:06:56.520 --> 00:06:58.220
+Salve o par TRI CAT como modelo,
+
+00:06:58.220 --> 00:07:01.680
+e cada novo fluxo começa com uma rede de segurança já implementada.
+
+00:07:01.680 --> 00:07:05.340
+Esse pequeno hábito compensa na primeira vez que um fluxo falha em uma sexta-feira à tarde
+
+00:07:05.340 --> 00:07:07.120
+e você fica sabendo disso antes dos seus usuários?
+
+00:07:07.820 --> 00:07:09.920
+Um detalhe decide se tudo isso realmente ajuda você,
+
+00:07:10.080 --> 00:07:11.540
+e a parte que os iniciantes tendem a pular.
+
+00:07:12.080 --> 00:07:13.800
+Ele só aparece depois que um erro é detectado,
+
+00:07:13.880 --> 00:07:15.860
+então tenha isso em mente enquanto abordamos as configurações
+
+00:07:15.860 --> 00:07:17.400
+que controlam as novas tentativas e os tempos limites.
+
+00:07:18.380 --> 00:07:19.860
+Encerre as novas tentativas e os tempos.
+
+00:07:20.440 --> 00:07:22.080
+Detectar um erro é apenas metade do trabalho,
+
+00:07:22.160 --> 00:07:24.220
+porque você ainda precisa decidir o que o fluxo fará em seguida.
+
+00:07:24.460 --> 00:07:26.560
+Às vezes a resposta mais justa é parar de propósito,
+
+00:07:26.760 --> 00:07:28.060
+e é para isso que serve a ação de encerramento.
+
+00:07:28.600 --> 00:07:31.340
+O encerramento encerra o fluxo e o carimbo com o status escolhido por você,
+
+00:07:31.340 --> 00:07:32.900
+como falha, mais uma mensagem que você escreve.
+
+00:07:33.260 --> 00:07:34.620
+Imagine um fluxo que fatua um cliente.
+
+00:07:34.980 --> 00:07:36.180
+Se a etapa de pagamento falhar,
+
+00:07:36.360 --> 00:07:37.800
+você não quer que o resto do fluxo continue
+
+00:07:37.800 --> 00:07:40.180
+e envie um recibo por e-mail de dinheiro que nunca foi movido.
+
+00:07:40.820 --> 00:07:42.780
+Encerramento interrompe a execução de forma limpa
+
+00:07:42.780 --> 00:07:44.520
+e deixe um status que diz exatamente o que aconteceu.
+
+00:07:45.080 --> 00:07:46.580
+As novas tentativas são outra metade,
+
+00:07:46.660 --> 00:07:47.640
+e você pode ajustá-las em cada.
+
+00:07:48.040 --> 00:07:49.940
+Uma política de novas tentativas fixas
+
+00:07:49.940 --> 00:07:51.540
+aguarda o mesmo tempo entre as tentativas,
+
+00:07:51.700 --> 00:07:54.160
+enquanto uma política exponencial aguarda mais tempo após cada uma.
+
+00:07:54.760 --> 00:07:56.260
+A Microsoft recomenda exponencial,
+
+00:07:56.360 --> 00:07:58.000
+porque ela impede que você sobrecarregue um serviço
+
+00:07:58.000 --> 00:07:59.780
+que já está com dificuldades e dá ele espaço para se recuperar.
+
+00:07:59.780 --> 00:08:01.460
+Vale a pena conhecer os números padrão,
+
+00:08:01.560 --> 00:08:02.400
+pois eles dependem do seu plano.
+
+00:08:03.200 --> 00:08:05.060
+Em um plano típico do Microsoft 365,
+
+00:08:05.280 --> 00:08:07.280
+a política padrão oferece até duas novas tentativas
+
+00:08:07.280 --> 00:08:08.040
+em intervalos crescentes.
+
+00:08:08.400 --> 00:08:09.400
+Nos planos mais altos,
+
+00:08:09.540 --> 00:08:10.660
+esse número pode chegar a 12.
+
+00:08:10.900 --> 00:08:12.400
+Se você definir sua própria política,
+
+00:08:12.480 --> 00:08:13.820
+os limites são de 90 tentativas,
+
+00:08:13.920 --> 00:08:15.200
+um atraso mínimo de 5 segundos
+
+00:08:15.200 --> 00:08:16.400
+e um atraso máximo de um dia.
+
+00:08:17.140 --> 00:08:18.120
+E eles são a última parte,
+
+00:08:18.200 --> 00:08:20.460
+eles explicam muitos dos meus momentos de travamento no fluxo.
+
+00:08:21.400 --> 00:08:22.940
+Quando uma etapa faz uma solicitação
+
+00:08:22.940 --> 00:08:23.780
+e aguarda uma resposta,
+
+00:08:23.880 --> 00:08:25.340
+ela desiste após 120 segundos,
+
+00:08:25.420 --> 00:08:26.380
+o que equivale a 2 minutos.
+
+00:08:27.120 --> 00:08:28.680
+Após solicitações criadas para serem executadas
+
+00:08:28.680 --> 00:08:29.200
+em segundo plano,
+
+00:08:29.300 --> 00:08:30.640
+podem ser configuradas para aguardar muito mais.
+
+00:08:31.200 --> 00:08:33.300
+Coloque os números de repetição junto com o tempo limite
+
+00:08:33.300 --> 00:08:34.700
+e você verá porque um fluxo interrompido
+
+00:08:34.700 --> 00:08:36.760
+às vezes fica parado por um tempo antes de admitir a derrota.
+
+00:08:37.160 --> 00:08:38.000
+Ele não está congelado,
+
+00:08:38.060 --> 00:08:38.860
+está tentando novamente
+
+00:08:38.860 --> 00:08:41.200
+e cada tentativa deve expirar antes que a próxima comece.
+
+00:08:41.820 --> 00:08:43.120
+Você define a política de repetição
+
+00:08:43.120 --> 00:08:44.440
+nas configurações da própria ação,
+
+00:08:44.600 --> 00:08:46.600
+para poder ser generoso em uma etapa e rigoroso em outra.
+
+00:08:47.360 --> 00:08:48.860
+Uma etapa que chama o serviço ocupado
+
+00:08:48.860 --> 00:08:50.440
+pode merecer uma política de paciente,
+
+00:08:50.540 --> 00:08:52.460
+enquanto uma etapa que grava em um registro importante para você
+
+00:08:52.460 --> 00:08:54.260
+deve falhar rapidamente para que o mano possa analisar.
+
+00:08:54.680 --> 00:08:55.660
+Com cuidado com as repetições,
+
+00:08:55.660 --> 00:08:56.940
+pois elas podem esconder um problema.
+
+00:08:57.460 --> 00:08:59.800
+Se uma etapa só for bem sucedida após uma repetição,
+
+00:08:59.940 --> 00:09:02.020
+isso é um sinal de que o serviço por trás dela não está íntegro
+
+00:09:02.020 --> 00:09:03.340
+e a repetição está encobrindo isso.
+
+00:09:03.860 --> 00:09:05.020
+Fique atento a padrões como esse,
+
+00:09:05.100 --> 00:09:06.820
+pois eles geralmente aparecem como um fluxo lento
+
+00:09:06.820 --> 00:09:08.160
+muito antes de aparecerem como um com falha.
+
+00:09:09.120 --> 00:09:10.520
+Registrar erros antes que seus usem conta.
+
+00:09:10.960 --> 00:09:12.800
+Tudo até agora faz com que um fluxo perceba uma falha.
+
+00:09:13.340 --> 00:09:14.920
+O registro é o que faz uma pessoa perceber
+
+00:09:14.920 --> 00:09:16.600
+e essa é a parte que muda a sua semana.
+
+00:09:17.100 --> 00:09:18.700
+A configuração mais simples grava os detalhes
+
+00:09:18.700 --> 00:09:19.620
+em uma lista do SharePoint
+
+00:09:19.620 --> 00:09:21.000
+e em seguida notifica o proprietário.
+
+00:09:21.000 --> 00:09:23.520
+Cada execução com falha adiciona uma linha
+
+00:09:23.520 --> 00:09:24.920
+e a linha pode conter o nome do fluxo,
+
+00:09:24.980 --> 00:09:26.320
+a etapa que falhou, a mensagem de erro
+
+00:09:26.320 --> 00:09:27.400
+e um link de volta para a execução.
+
+00:09:27.840 --> 00:09:29.940
+Quando algo quebra, você tem um registro em vez de um mistério.
+
+00:09:30.640 --> 00:09:31.800
+Você obtém uma pequena ajuda gratuita.
+
+00:09:32.300 --> 00:09:34.840
+Power Automate é enviar e-mails aos proprietários de fluxos
+
+00:09:34.840 --> 00:09:36.060
+sobre falhas comuns e críticas,
+
+00:09:36.180 --> 00:09:37.200
+como uma conexão interrompida
+
+00:09:37.200 --> 00:09:38.480
+ou um fluxo que está sendo limitado.
+
+00:09:38.920 --> 00:09:40.420
+Esses e-mails são uma rede de segurança,
+
+00:09:40.640 --> 00:09:41.520
+não um plano completo,
+
+00:09:41.620 --> 00:09:42.980
+porque eles não informam que uma etapa
+
+00:09:42.980 --> 00:09:44.680
+retornou silenciosamente os dados errados
+
+00:09:44.680 --> 00:09:46.600
+quando se executa muitos fluxos,
+
+00:09:46.660 --> 00:09:47.860
+o Application Insights é o passo a frente.
+
+00:09:47.860 --> 00:09:49.960
+Você pode conectá-lo aos seus fluxos de nuvem,
+
+00:09:50.060 --> 00:09:51.360
+deixá-lo alertá-lo quando algo falhar,
+
+00:09:51.480 --> 00:09:53.480
+que é melhor do que ler os históricos de execução um por um.
+
+00:09:54.000 --> 00:09:55.700
+O detalhe que eu disse que os iniciantes ignoram
+
+00:09:55.700 --> 00:09:57.840
+é aquele que decide se detectar um erro realmente ajuda você.
+
+00:09:58.320 --> 00:09:59.800
+Os iniciantes geralmente registram o fato
+
+00:09:59.800 --> 00:10:00.620
+de que uma falha ocorreu
+
+00:10:00.620 --> 00:10:02.100
+e em seguida deixam de fora a parte que ajudou.
+
+00:10:02.360 --> 00:10:03.880
+Uma linha que diz que o fluxo falhou
+
+00:10:03.880 --> 00:10:05.420
+não informa nada sobre o que você pode fazer.
+
+00:10:05.940 --> 00:10:07.540
+Uma linha que no meia etapa cita o erro
+
+00:10:07.540 --> 00:10:09.680
+e vincula a execução transforma uma busca de duas horas
+
+00:10:09.680 --> 00:10:10.900
+e uma correção de cinco minutos.
+
+00:10:11.540 --> 00:10:12.960
+Um aviso antes de alertar sobre tudo.
+
+00:10:13.500 --> 00:10:15.240
+Todo fluxo envia e-mails sobre cada problema,
+
+00:10:15.340 --> 00:10:16.500
+as pessoas param de ler os e-mails,
+
+00:10:16.500 --> 00:10:18.200
+e então aquele que importa também é enterrado.
+
+00:10:19.020 --> 00:10:20.980
+Selecione as falhas que realmente precisam de um humano
+
+00:10:20.980 --> 00:10:21.620
+e fique em silêncio.
+
+00:10:22.300 --> 00:10:23.780
+Uma boa notificação é curta
+
+00:10:23.780 --> 00:10:25.360
+porque o objetivo é uma decisão rápida
+
+00:10:25.360 --> 00:10:26.540
+e não um relatório longo.
+
+00:10:27.200 --> 00:10:28.160
+É um ar natural para ela,
+
+00:10:28.280 --> 00:10:30.260
+pois uma mensagem de canal é mais fácil detectar
+
+00:10:30.260 --> 00:10:32.340
+do que um e-mail que chega em uma caixa de entrada lotada.
+
+00:10:33.520 --> 00:10:34.500
+Erros que os iniciantes cometem.
+
+00:10:35.200 --> 00:10:36.140
+Mesmo com um bom plano,
+
+00:10:36.280 --> 00:10:38.100
+os iniciantes caem nas mesmas armadilhas.
+
+00:10:38.820 --> 00:10:40.820
+Conhecê-las com antecedência evita uma tarde ruim.
+
+00:10:41.540 --> 00:10:43.600
+Um erro é deixar o caminho crítico descoberto.
+
+00:10:43.980 --> 00:10:46.000
+Se a etapa que importa não tiver uma sequência,
+
+00:10:46.000 --> 00:10:47.560
+uma falha real nunca será detectada
+
+00:10:47.560 --> 00:10:49.260
+e o fluxo simplesmente para do jeito que parava
+
+00:10:49.260 --> 00:10:50.340
+antes de você aprender sobre isso.
+
+00:10:51.100 --> 00:10:52.900
+Detectar o erro e não fazer nada a respeito é outro.
+
+00:10:53.400 --> 00:10:55.400
+Um escopo de captura que executa uma ação vazia
+
+00:10:55.400 --> 00:10:57.400
+ou apenas termina silenciosamente e oculta a falha
+
+00:10:57.400 --> 00:10:58.420
+em vez de trazê-la à tona,
+
+00:10:58.480 --> 00:10:59.440
+o que é pior do que nenhum plano
+
+00:10:59.440 --> 00:11:00.520
+porque você acha que está coberto.
+
+00:11:01.060 --> 00:11:01.800
+O anelamento profundo antes?
+
+00:11:02.200 --> 00:11:03.900
+A Microsoft limita a profundidade
+
+00:11:03.900 --> 00:11:05.460
+com que você pode anelhar ações em oito níveis.
+
+00:11:05.560 --> 00:11:07.860
+E um fluxo que impira escopo dentro de escopo dentro de escopo
+
+00:11:07.860 --> 00:11:09.540
+fica difícil de ler e mais difícil de depurar.
+
+00:11:10.340 --> 00:11:11.960
+Simples e claro é sempre melhor do que inteligente.
+
+00:11:11.960 --> 00:11:14.140
+Confiar em novas tentativas para consertar tudo é um quarto.
+
+00:11:14.640 --> 00:11:16.100
+Elas só ajudam em problemas temporários,
+
+00:11:16.200 --> 00:11:17.760
+então quando o valor errado falha novamente
+
+00:11:17.760 --> 00:11:18.420
+após o atraso,
+
+00:11:18.480 --> 00:11:19.980
+a ferramenta é culpada por um problema de dados
+
+00:11:19.980 --> 00:11:20.740
+que não consegue resolver.
+
+00:11:21.380 --> 00:11:22.440
+Alertar sobretudo é um quinto
+
+00:11:22.440 --> 00:11:24.080
+e treina as pessoas para ignorar alertas.
+
+00:11:24.600 --> 00:11:26.040
+O sexto é mais silencioso, mais caro.
+
+00:11:26.700 --> 00:11:27.900
+Ações com falha ainda contam
+
+00:11:27.900 --> 00:11:29.300
+para seus limites de solicitação,
+
+00:11:29.400 --> 00:11:31.580
+então um fluxo que falha em um loop queima sua cota
+
+00:11:31.580 --> 00:11:33.460
+e um fluxo que continua falhando
+
+00:11:33.460 --> 00:11:36.800
+é desligado após 14 dias de falha contínua.
+
+00:11:36.800 --> 00:11:39.640
+Esse último é o custo real da falha silenciosa.
+
+00:11:40.080 --> 00:11:42.000
+Um erro não tratado não interrompe apenas uma execução.
+
+00:11:42.440 --> 00:11:44.580
+Deixado sozinho, ele pode desligar silenciosamente sua automação.
+
+00:11:45.020 --> 00:11:46.020
+É uma sétima armadilha,
+
+00:11:46.100 --> 00:11:47.360
+é mais uma questão de mentalidade
+
+00:11:47.360 --> 00:11:48.140
+e é mais fácil cair.
+
+00:11:48.740 --> 00:11:50.740
+Os iniciantes geralmente adicionam o tratamento de erros
+
+00:11:50.740 --> 00:11:51.220
+bem no final,
+
+00:11:51.320 --> 00:11:52.860
+depois que o fluxo é criado e já está em uso.
+
+00:11:53.220 --> 00:11:53.760
+Isso é ao contrário.
+
+00:11:54.260 --> 00:11:56.320
+O momento mais limpo para adicionar um caminho de falha
+
+00:11:56.320 --> 00:11:57.480
+é enquanto você está criando a etapa,
+
+00:11:57.480 --> 00:11:59.400
+porque é quando você ainda se lembra do que pode dar errado.
+
+00:12:00.740 --> 00:12:02.940
+Onde isso se encaixa no Microsoft 365 e no web?
+
+00:12:03.420 --> 00:12:04.400
+Afaste o zoom por um segundo,
+
+00:12:04.480 --> 00:12:05.600
+porque a localização do Power Automate
+
+00:12:05.600 --> 00:12:07.120
+explica muito sobre o que ele pode e não pode fazer.
+
+00:12:07.740 --> 00:12:09.920
+O Power Automate reside no Microsoft 365
+
+00:12:09.920 --> 00:12:10.960
+e na Power Platform
+
+00:12:10.960 --> 00:12:12.660
+e é criado em cima de um serviço do Azure
+
+00:12:12.660 --> 00:12:13.600
+chamado Logic Apps.
+
+00:12:14.240 --> 00:12:15.020
+Mesma ideia por baixo,
+
+00:12:15.120 --> 00:12:16.240
+público diferente por cima.
+
+00:12:16.640 --> 00:12:18.040
+O Power Automate é feito para criadores
+
+00:12:18.040 --> 00:12:20.360
+e usuários comuns que trabalham no Microsoft 365,
+
+00:12:20.600 --> 00:12:22.380
+enquanto o Logic Apps é feito para profissionais de TI
+
+00:12:22.380 --> 00:12:23.460
+desenvolvedores que trabalham no Azure.
+
+00:12:24.300 --> 00:12:26.060
+Ambos se conectam a centenas de serviços,
+
+00:12:26.060 --> 00:12:27.900
+então a escolha raramente é sobre conectores.
+
+00:12:29.300 --> 00:12:30.480
+Especificamente no tratamento de erros,
+
+00:12:30.560 --> 00:12:31.660
+o Logic Apps oferece mais.
+
+00:12:32.420 --> 00:12:34.180
+Ele oferece controle de repetição mais profundo,
+
+00:12:34.280 --> 00:12:35.320
+tratamento mais avançado
+
+00:12:35.320 --> 00:12:36.340
+e monitoramento empresarial
+
+00:12:36.340 --> 00:12:37.880
+por meio das próprias ferramentas do Azure,
+
+00:12:38.000 --> 00:12:38.740
+e é por isso que as equipes
+
+00:12:38.740 --> 00:12:40.000
+migram suas integrações de back-end
+
+00:12:40.000 --> 00:12:40.760
+mais críticas para lá.
+
+00:12:41.380 --> 00:12:43.020
+Vale a pena mencionar um lado prático para iniciantes.
+
+00:12:43.820 --> 00:12:44.780
+O Power Automate está incluído
+
+00:12:44.780 --> 00:12:46.680
+em muitas licenças do Microsoft 365,
+
+00:12:47.100 --> 00:12:48.240
+que é uma grande parte do motivo
+
+00:12:48.240 --> 00:12:49.820
+pelo qual ele é o lugar natural para começar.
+
+00:12:50.420 --> 00:12:51.640
+O Logic Apps geralmente é executado
+
+00:12:51.640 --> 00:12:52.960
+em uma assinatura separada do Azure,
+
+00:12:53.040 --> 00:12:53.860
+com sua própria cobrança,
+
+00:12:53.860 --> 00:12:55.620
+portanto ele carrega um tipo diferente de comprometimento.
+
+00:12:55.900 --> 00:12:56.800
+Uma segunda diferença é sobre
+
+00:12:56.800 --> 00:12:57.860
+quem faz a manutenção do recurso.
+
+00:12:58.660 --> 00:12:59.760
+Um fluxo do Power Automate
+
+00:12:59.760 --> 00:13:01.100
+pode ser de propriedade editado
+
+00:13:01.100 --> 00:13:02.020
+pela pessoa que o utiliza,
+
+00:13:02.060 --> 00:13:03.380
+ou que mantém o trabalho próximo da equipe.
+
+00:13:03.380 --> 00:13:04.940
+Um Logic App geralmente fica
+
+00:13:04.940 --> 00:13:05.960
+com uma equipe de desenvolvimento
+
+00:13:05.960 --> 00:13:06.540
+ou plataforma,
+
+00:13:06.620 --> 00:13:07.460
+o que adiciona processo
+
+00:13:07.460 --> 00:13:08.900
+e pode atrasar uma pequena alteração.
+
+00:13:09.420 --> 00:13:10.340
+Aqui estão as orientações
+
+00:13:10.340 --> 00:13:11.120
+para onde você está agora.
+
+00:13:11.560 --> 00:13:12.520
+Continue no Power Automate
+
+00:13:12.520 --> 00:13:13.280
+enquanto estiver aprendendo,
+
+00:13:13.360 --> 00:13:14.860
+enquanto o fluxo oferece suporte à sua equipe.
+
+00:13:15.180 --> 00:13:16.700
+Quando um fluxo se torna a espinha dorsal
+
+00:13:16.700 --> 00:13:17.700
+de um processo de negócios
+
+00:13:17.700 --> 00:13:18.380
+e pessoas reais
+
+00:13:18.380 --> 00:13:19.600
+são responsáveis por ele falhar,
+
+00:13:19.920 --> 00:13:20.780
+esse é o sinal para analisá-lo,
+
+00:13:20.860 --> 00:13:21.240
+o Logic Apps.
+
+00:13:21.620 --> 00:13:23.060
+Uma observação justa sobre essa comparação.
+
+00:13:23.460 --> 00:13:24.680
+A linha divisória entre os dois
+
+00:13:24.680 --> 00:13:26.520
+não é uma regra que a Microsoft impõe,
+
+00:13:26.640 --> 00:13:27.400
+e o guia da comunidade
+
+00:13:27.400 --> 00:13:28.660
+que é uma pede código aberto.
+
+00:13:29.100 --> 00:13:30.800
+Então trate-a como uma decisão útil
+
+00:13:30.800 --> 00:13:32.300
+e não como um limite rígido.
+
+00:13:33.560 --> 00:13:34.600
+Único hábito que vale a pena criar.
+
+00:13:35.120 --> 00:13:36.440
+Aqui está a versão curta para a bagunça.
+
+00:13:37.000 --> 00:13:37.800
+O tratamento de erro
+
+00:13:37.800 --> 00:13:38.600
+se resume a um plano
+
+00:13:38.600 --> 00:13:39.860
+para o momento em que uma etapa falha,
+
+00:13:40.000 --> 00:13:41.380
+e você o constrói a partir de algumas partes.
+
+00:13:42.040 --> 00:13:43.140
+Executar depois informa o fluxo
+
+00:13:43.140 --> 00:13:43.620
+que fazia o seguinte.
+
+00:13:44.220 --> 00:13:45.380
+O escopo oferece uma captura.
+
+00:13:45.920 --> 00:13:46.500
+Encerra e encerra
+
+00:13:46.500 --> 00:13:47.400
+uma execução proposta ao meio.
+
+00:13:47.800 --> 00:13:48.640
+A política de repetição
+
+00:13:48.640 --> 00:13:50.180
+decide o quão paciente o fluxo é,
+
+00:13:50.320 --> 00:13:51.080
+e o registro garante
+
+00:13:51.080 --> 00:13:52.200
+que uma pessoa ouça sobre isso.
+
+00:13:53.340 --> 00:13:54.460
+O objetivo nunca foi um fluxo
+
+00:13:54.460 --> 00:13:55.080
+que não pode falhar.
+
+00:13:55.540 --> 00:13:56.420
+O objetivo é um fluxo
+
+00:13:56.420 --> 00:13:57.220
+que falha em voz alta,
+
+00:13:57.300 --> 00:13:58.600
+então você o corrige em seus termos
+
+00:13:58.600 --> 00:13:59.500
+em vez de descobrir por alguém
+
+00:14:00.800 --> 00:14:01.980
+antes de ir, pense em uma pergunta.
+
+00:14:02.500 --> 00:14:03.800
+Se você olhar seus fluxos agora,
+
+00:14:04.040 --> 00:14:04.720
+qual deles falharia
+
+00:14:04.720 --> 00:14:05.520
+sem nunca lhe dizer?
+
+00:14:06.300 --> 00:14:07.280
+Se isso fez com que o tópico
+
+00:14:07.280 --> 00:14:08.360
+parecesse menos intimidador,
+
+00:14:08.460 --> 00:14:09.720
+inscreva-se no Mi305FM
+
+00:14:09.720 --> 00:14:10.680
+para dominar as ferramentas
+
+00:14:10.680 --> 00:14:11.520
+e a mentalidade que molda
+
+00:14:11.520 --> 00:14:12.320
+o futuro do trabalho.
+
+00:14:12.520 --> 00:14:13.480
+Que molda o futuro do trabalho.

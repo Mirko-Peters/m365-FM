@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-23
 topics: [copilot-pages]
+video: e2tovymugPs
+video_title: "Microsoft Copilot Pages   Simply Explained   Kopie"
+video_date: 2026-11-30
 keypoints:
   - "Copilot Pages is a persistent canvas next to Copilot chat. A response is moved to a page that opens side by side with chat, then edited and shared."
   - "Pages are stored as .page files in a user-owned SharePoint Embedded container shared with Loop My workspace. Storage counts against the SharePoint quota."

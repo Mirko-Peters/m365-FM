@@ -1,0 +1,144 @@
+{
+ "en": {
+  "html": "<p>Every Business Central admin knows the feeling: you don't know whether the system will behave until someone complains. Users report problems only when it hurts, and by then the damage is usually done. Telemetry changes that. It turns invisible pressure into visible patterns, so you can fix problems on your own schedule instead of during an emergency.</p>\n<p>This guide explains what Business Central telemetry captures, which two Power BI apps to choose, how to find the one value that trips up the most admins (the Application ID), and how to read the four standard reports once your live data is flowing.</p>\n\n<h2>Why Business Central Telemetry Matters</h2>\n<p>Business Central already emits telemetry signals. You only need to make use of them. If telemetry is switched off or ignored, you lose more than convenience: you lose sight of how your environment actually behaves. Relying on support tickets alone means working reactively. Telemetry closes the loop by showing performance changes and error patterns while they develop, not after everything has broken down.</p>\n<p>Take deadlocks as an example. On their own they are silent failures, and users rarely notice them until throughput collapses under load. In one real case, telemetry revealed deadlocks that were directly tied to the replication counter update process. Enabling the option to skip the replication counter update solved the problem immediately. Without telemetry, that connection would never have been spotted in time.</p>\n<p>The practical difference is the one between a planned fix on a Tuesday afternoon and a weekend lost to emergency calls. Dashboards let you see problems building up before they turn into outages.</p>\n\n<h3>What telemetry does and does not collect</h3>\n<p>Telemetry is not surveillance. It does not record who typed an invoice line or what customer details exist. It captures behavioral signals only:</p>\n<ul>\n<li>Session starts and ends</li>\n<li>Sign-in sources</li>\n<li>SQL query durations</li>\n<li>Page views</li>\n</ul>\n<p>It covers both environment-wide and extension-specific signals, so you are not limited to a single viewpoint. Think of it as motion detection, not diary reading. The design is privacy by design, aimed at system health rather than business secrets.</p>\n\n<h3>Telemetry versus raw logs</h3>\n<p>Raw error logs are verbose walls of text. Telemetry condenses that chaos into dashboards where trends are visible at a glance: deadlocks line up on charts, SQL delays show up in comparison diagrams, and faulty extensions stand out. Instead of digging through 20 pages of stack traces, you get a simple view of what is going wrong and where. That shifts your role from reacting to pain reports to watching system health live.</p>\n\n<h2>Prerequisites: Application Insights and Power BI Pro</h2>\n<p>All of this data flows into Azure Application Insights, which means two requirements. First, you need an Application Insights resource in your Azure subscription, plus the appropriate read permissions. Without them your reports stay empty and you waste time fixing something that isn't broken, only blocked by access.</p>\n<p>Second, for full live reports you need a Power BI Pro license. Both Power BI apps are free to download, but without a Pro license you are limited to the static sample data. With it, you get live queries that pull data from your Application Insights resource. This license is what moves you from looking at mannequins to fighting real monsters.</p>\n<p>Microsoft already provides the data stream: Business Central can send telemetry to Application Insights out of the box. The Power BI dashboards are what make that stream usable.</p>\n\n<h2>Choosing the Right Power BI App</h2>\n<p>Microsoft offers two free apps through the Power BI AppSource store. They look nearly identical, with the same layout, reports and colors, but they answer different questions. Install the wrong one and you will see charts that don't match the reality you are investigating.</p>\n\n<h3>Environment telemetry: the Dynamics 365 Business Central Usage app</h3>\n<p>This app covers environment-wide telemetry: cross-environment behavior, sign-ins, sessions, client types and overall system performance. It is like viewing the whole city map in a game. Use it when you need the big picture of system behavior.</p>\n\n<h3>Extension telemetry: the Dynamics 365 Business Central App Usage app</h3>\n<p>This app is tied to extension telemetry. It connects through the app.json and focuses on one extension at a time, like inspecting the talent tree of a single character. Use it when you want to find out which custom app causes deadlocks or slow queries, or to judge one extension's reliability and performance.</p>\n<p>These are not competing apps; you will likely want both. One shows patterns across the whole campaign, the other reveals strengths and weaknesses of a single party member.</p>\n\n<h3>What to expect after installation</h3>\n<p>When you first open an app, you will see sample data. That is intentional: it lets you preview the layouts until you connect your real telemetry. The installation also automatically creates a Power BI workspace with the same name as the app, so don't be alarmed when a new workspace appears in your list.</p>\n\n<h2>Finding the Application ID in the Azure Portal</h2>\n<p>To bring the dashboards to life you need the 36-character Application ID from Application Insights. It exists only in Azure, inside the Application Insights resource you originally connected to Business Central telemetry. You will not find it in Business Central or in Power BI. Power BI treats it like a security pass: if it doesn't match what Azure expects, you stay locked out.</p>\n\n<h3>Step by step</h3>\n<ol>\n<li>Sign in to the Azure portal.</li>\n<li>Open the Application Insights resource you created for Business Central telemetry.</li>\n<li>In the left navigation bar, scroll down to <strong>API Access</strong>. This is the target, not Overview, Properties or Keys.</li>\n<li>Copy the Application ID shown there. It looks like a GUID: 36 characters separated by hyphens.</li>\n</ol>\n<p>Precision matters. A missing character or an extra space and the connection fails. Almost right is still wrong.</p>\n\n<h2>Connecting Power BI to Live Telemetry</h2>\n<p>Only two parameters are required to turn the demo into a live system: the Application Insights Application ID and the lookback period. Paste the Application ID into the Power BI setup screen and confirm that OAuth 2 is selected as the authentication method.</p>\n\n<h3>Choosing the lookback period</h3>\n<p>The lookback tells Power BI how many days of telemetry to retrieve. Three days is useful for quick triage of a current ticket. Thirty days gives a better view of adoption and recurring slowdowns. Avoid extremes: a window that is too large makes refreshes very slow, while one that is too short leaves you blind to long-term patterns.</p>\n\n<h3>Optional settings worth your attention</h3>\n<ul>\n<li><strong>Microsoft Entra tenant:</strong> if you manage multiple domains, map your tenant so the dashboards label data correctly across environments.</li>\n<li><strong>Time zone:</strong> Business Central delivers all telemetry in UTC. Until you adjust it, a midnight peak may really be a 5 p.m. local-time peak.</li>\n<li><strong>Refresh schedule:</strong> once connected to live telemetry, you decide how often the dataset refreshes in the Power BI service, from every few hours for near-real-time updates to once daily if you want to conserve resources.</li>\n</ul>\n\n<h3>Two behaviors to know</h3>\n<p>Once you connect the app to an Application Insights resource, sample mode is gone. There is no switch to reset it; if you want the demo back, install a fresh copy. Also, with some configurations, disabling the scheduled refresh can cause the app to forget the Application ID, so you would need to paste it again.</p>\n\n<h2>Common Pitfalls and Troubleshooting</h2>\n<p>Most connection problems come down to a handful of causes. If the dashboard stays empty, work through this checklist before blaming Azure:</p>\n<ol>\n<li><strong>Application ID versus instrumentation key.</strong> Azure shows both side by side. The instrumentation key is legacy and is used to write telemetry into Insights. The Application ID is the modern value used to read telemetry for tools like Power BI. Swap them and Power BI won't throw an obvious error; it simply returns no results, which makes the problem hard to spot.</li>\n<li><strong>Authentication method.</strong> Keep OAuth 2 selected. If you see an error that the OAuth authentication method isn't supported for this data source, the most likely cause is that you pasted the wrong ID. Replace it with the correct Application ID and the error goes away.</li>\n<li><strong>Permissions and tenant.</strong> Even with the perfect ID, you get no data unless your account has read access to the Application Insights resource. Since everything runs under Microsoft Entra tenants, you must be in the same tenant as the Insights instance. For cross-tenant access, you need an alternative such as an API key.</li>\n<li><strong>Dataset refresh.</strong> Trigger a dataset refresh after you change any setting.</li>\n</ol>\n<p>Also keep two settings apart: the Application ID determines which telemetry store you connect to, while the lookback determines how many days of history you retrieve. A wrong lookback gives you only a slice of your history; a wrong Application ID gives you no data at all.</p>\n\n<h2>Reading the Four Reports: Usage, Errors, Performance and Administration</h2>\n<p>Both apps offer the same four report types. The fastest route to answers is matching your problem to the right page.</p>\n\n<h3>Usage</h3>\n<p>Your inventory register and vital signs. It shows who signs in from where, which devices are used, session times and client usage. The page and feature usage views tell you whether a new rollout is actually being used or whether user acceptance testing is just sitting in a queue. Use it to check adoption, manage licenses or confirm that a training group really used a new module.</p>\n\n<h3>Errors</h3>\n<p>When help desk tickets pile up, this report captures both system-level and user-driven failures. Start triage with specific pages, such as sign-in failures, error dialogs, permission errors that block navigation, or database deadlocks that hurt throughput. When the same errors accumulate, the pattern becomes obvious, and you no longer have to treat 50 support tickets as 50 separate puzzles.</p>\n\n<h3>Performance</h3>\n<p>This is where admins prove their value. Instead of vague complaints like \"it's slow today,\" you see the actual operations dragging things down:</p>\n<ul>\n<li>Long-running SQL queries: anything consistently over 750 milliseconds is a warning sign within the app.</li>\n<li>Company open times, which reveal sessions that hang every time someone opens the tenant.</li>\n<li>Database lock timeouts over 15 seconds, which expose where stalls occur.</li>\n<li>Long-running AL methods taking more than 10,000 milliseconds.</li>\n</ul>\n<p>Each metric turns gut feeling into evidence, and shows whether a slowdown is a one-off spike or a growing pattern.</p>\n\n<h3>Administration</h3>\n<p>Unglamorous but crucial, this page logs everything structural: status changes, extension installations, sandbox refreshes, restarts and patches. The all-changes page is often the best starting point. If payroll lags on Friday although it ran fine on Thursday, check the log of installed extensions or applied patches. Linking \"this changed, performance dropped afterwards\" with a timestamped record ends the finger-pointing between IT, developers and business departments.</p>\n\n<h3>Going further with KQL</h3>\n<p>If you want more control, you can export a custom KQL query from Azure Logs as an M query and reuse it in Power BI. This lets you go beyond Microsoft's four standard reports and tailor dashboards to the specific questions of your environment. It is optional, but the door is open if you want to dig deeper later.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Create an Application Insights resource in Azure and make sure you have read permissions on it.</li>\n<li>Get a Power BI Pro license; without it you only see static sample data.</li>\n<li>Use the Usage app for environment-wide telemetry and the App Usage app to isolate a single extension. You will probably want both.</li>\n<li>Copy the Application ID from <strong>API Access</strong> in Application Insights, not the instrumentation key.</li>\n<li>Keep OAuth 2 as the authentication method and confirm you are in the correct Microsoft Entra tenant.</li>\n<li>Set the lookback deliberately: around three days for triage, around 30 days for adoption and recurring trends.</li>\n<li>Adjust the time zone, since Business Central telemetry arrives in UTC.</li>\n<li>Choose a refresh schedule that matches your needs, and trigger a refresh after changing settings.</li>\n<li>Match problems to reports: adoption to Usage, recurring failures to Errors, slowdowns to Performance, and \"what changed?\" to Administration.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Telemetry takes you out of the dark. Business Central already sends the signals, and the two free Power BI apps make them readable, as long as you pick the right app, bring a Power BI Pro license and paste the correct Application ID from the API Access page in Azure. Once the connection is live, the four reports show adoption, failures, bottlenecks and changes in one place. Instead of asking why something failed, you can ask which trends to resolve before they become failures. That is the shift from reactive firefighting to proactive maintenance.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "From Sample Data to Live Business Central Telemetry",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Prepare prerequisites",
+     "text": "Set up an Application Insights resource in Azure, get read permissions and a Power BI Pro license."
+    },
+    {
+     "kopf": "Pick the right app",
+     "text": "Use the Usage app for the whole environment, the App Usage app for single extensions."
+    },
+    {
+     "kopf": "Find the Application ID",
+     "text": "In Azure, open Application Insights, go to API Access and copy the 36-character ID."
+    },
+    {
+     "kopf": "Connect in Power BI",
+     "text": "Paste the ID, keep OAuth 2 selected, and set a sensible lookback period."
+    },
+    {
+     "kopf": "Read the four reports",
+     "text": "Check Usage, Errors, Performance and Administration to spot trends before they become outages."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Where do I find the Application ID for Business Central telemetry in Power BI?",
+    "a": "The 36-character Application ID exists only in Azure. Open your Application Insights resource, scroll the left navigation to API Access, and copy the value shown there. It is not available in Business Central or Power BI, and it must be pasted exactly, without extra spaces."
+   },
+   {
+    "q": "What is the difference between the Business Central Usage app and the App Usage app?",
+    "a": "The Usage app covers environment-wide telemetry such as sign-ins, sessions, client types and overall performance. The App Usage app focuses on a single extension, helping you find which custom app causes deadlocks or slow queries. They complement each other, so you will likely want both."
+   },
+   {
+    "q": "Do I need a Power BI Pro license for Business Central telemetry reports?",
+    "a": "Yes, for live reports. Both Power BI apps are free to download, but without a Pro license you only see static sample data. With Pro, the apps run live queries against your Azure Application Insights resource and show your real telemetry."
+   },
+   {
+    "q": "Why is my Business Central telemetry dashboard in Power BI empty?",
+    "a": "The most common cause is using the instrumentation key instead of the Application ID. Other causes are missing read permissions on the Application Insights resource, being in a different Microsoft Entra tenant, not using OAuth 2, or not triggering a dataset refresh after changing settings."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Two Power BI Apps for Business Central Telemetry",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Usage App (Environment)",
+     "punkte": [
+      "Covers environment-wide telemetry across the whole system",
+      "Shows sign-ins, sessions, client types and overall performance",
+      "Like viewing the whole city map in a game",
+      "Use it when you need the big picture"
+     ]
+    },
+    "rechts": {
+     "titel": "App Usage App (Extension)",
+     "punkte": [
+      "Tied to extension telemetry through the app.json",
+      "Focuses on one extension at a time",
+      "Finds which custom app causes deadlocks or slow queries",
+      "Judges a single extension's reliability and performance"
+     ]
+    }
+   },
+   {
+    "titel": "Performance Report Warning Thresholds",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "> 750 ms",
+      "text": "Long-running SQL queries are a warning sign within the app"
+     },
+     {
+      "wert": "> 15 seconds",
+      "text": "Database lock timeouts expose where stalls occur"
+     },
+     {
+      "wert": "> 10,000 ms",
+      "text": "Long-running AL methods that drag performance down"
+     },
+     {
+      "wert": "Company open times",
+      "text": "Reveal sessions that hang every time someone opens the tenant"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Where in the Azure portal do you find the Application ID needed for Power BI?",
+    "opts": [
+     "Under the Overview page of Application Insights",
+     "Under API Access in the Application Insights resource",
+     "Under Properties in the Business Central admin center",
+     "Under Keys in the Power BI workspace settings"
+    ],
+    "a": 1,
+    "why": "The 36-character Application ID is shown only under API Access in Application Insights, not in Overview, Properties, Keys, Business Central or Power BI."
+   },
+   {
+    "q": "Which Power BI app should you use to investigate one custom extension causing slow queries?",
+    "opts": [
+     "Dynamics 365 Business Central Usage app",
+     "Dynamics 365 Business Central Administration app",
+     "Dynamics 365 Business Central App Usage app",
+     "Dynamics 365 Business Central Performance app"
+    ],
+    "a": 2,
+    "why": "The App Usage app is tied to extension telemetry via app.json and focuses on one extension; the Usage app covers environment-wide behavior."
+   },
+   {
+    "q": "What happens if you paste the instrumentation key instead of the Application ID?",
+    "opts": [
+     "Power BI silently returns no results without an obvious error",
+     "Power BI automatically converts the key into the correct Application ID",
+     "Power BI shows only the static sample data again",
+     "Power BI loads data but only for the last day"
+    ],
+    "a": 0,
+    "why": "The instrumentation key is a legacy write value; swapping it in gives no obvious error, just empty results, making the problem hard to spot."
+   },
+   {
+    "q": "What do you gain from a Power BI Pro license in this telemetry setup?",
+    "opts": [
+     "Telemetry emission from Business Central is enabled for the first time",
+     "Access to a third app that tracks individual user typing",
+     "Live queries against Application Insights instead of static sample data",
+     "Automatic conversion of telemetry timestamps from UTC to local time"
+    ],
+    "a": 2,
+    "why": "Both apps are free, but without Pro you only see static sample data; Pro enables live queries from your Application Insights resource."
+   }
+  ],
+  "h": "532cf1ca150519ad"
+ }
+}

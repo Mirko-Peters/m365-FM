@@ -1,0 +1,1036 @@
+WEBVTT
+
+00:00:00.470 --> 00:00:05.650
+Bienvenue dans le podcast M365FM où nous explorons les personnes, les idées, les technologies qui façonnent l'avenir du travail.
+
+00:00:06.650 --> 00:00:08.790
+Pourquoi les applications ne vous demandent plus jamais votre mot de passe ?
+
+00:00:08.790 --> 00:00:12.710
+Votre mot de passe est la clé principale de votre compte et OS 2.0 est la clé valide.
+
+00:00:13.230 --> 00:00:18.070
+C'est la raison pour laquelle vous pouvez vous connecter à une toute nouvelle application avec votre compte Microsoft sans jamais communiquer votre mot de passe.
+
+00:00:18.430 --> 00:00:22.350
+Vous l'avez utilisé sans le remarquer à chaque fois qu'un site vous a proposé de vous connecter avec Microsoft ou Google.
+
+00:00:23.310 --> 00:00:26.150
+Tout cela est une poignée de main entre 4 acteurs et vous êtes le plus important.
+
+00:00:26.150 --> 00:00:30.890
+Il y a un détail dans cette poignée de main que la plupart des gens ne comprennent pas et c'est ce même détail qui ouvre de véritables failles de sécurité.
+
+00:00:31.870 --> 00:00:37.690
+OAuth signifie autorisation ouverte et c'est la norme qui permet à une application d'accéder à vos données dans une autre application sans jamais détenir votre mot de passe.
+
+00:00:38.070 --> 00:00:39.210
+C'est cette dernière partie qui est importante.
+
+00:00:39.770 --> 00:00:44.190
+Avant l'existence de cette norme, si vous vouliez qu'une nouvelle application fonctionne avec votre calendrier ou vos fichiers,
+
+00:00:44.630 --> 00:00:48.310
+vous lui donniez votre nom d'utilisateur et votre mot de passe puis vous lui faisiez simplement confiance.
+
+00:00:49.230 --> 00:00:52.190
+Elle pouvait tout lire, tout modifier et elle conservait votre mot de passe pour toujours.
+
+00:00:53.130 --> 00:00:54.790
+OAuth a été conçu pour mettre fin à cet arrangement.
+
+00:00:54.790 --> 00:01:01.750
+Il a remplacé une version antérieure appelée OAuth 1.0 en 2012 et est devenu moyen standard pour les applications d'obtenir des autorisations en ligne.
+
+00:01:02.450 --> 00:01:07.530
+Lorsqu'un site vous propose de vous connecter avec Microsoft ou Google, lorsqu'un outil de planification vous demande de consulter votre calendrier,
+
+00:01:07.890 --> 00:01:11.190
+lorsqu'un petit widget veut connaître votre position, vous voyez OAuth faire son travail.
+
+00:01:11.830 --> 00:01:15.590
+Si vous vous êtes déjà senti perdu dans une conversation pleine d'acronymes, celui-ci vaut la peine d'être conservé dans votre poche.
+
+00:01:16.410 --> 00:01:18.910
+OAuth n'est pas un produit que vous achetez ou un paramètre que vous activez,
+
+00:01:19.250 --> 00:01:21.950
+c'est l'accord discret qui se cache sous les outils que vous utilisez tous les jours.
+
+00:01:21.950 --> 00:01:25.350
+C'est pourquoi il apparaît dans les projets personnels comme au sein des grandes entreprises.
+
+00:01:25.970 --> 00:01:27.090
+L'idée fait mouche une fois que vous l'avez vue.
+
+00:01:27.510 --> 00:01:31.110
+Au lieu de votre mot de passe, l'application obtient un laisser-passer temporaire limité que vous acceptez.
+
+00:01:32.130 --> 00:01:35.930
+C'est la différence entre donner la clé de votre voiture à un voiturier et donner les clés de votre maison à un inconnu.
+
+00:01:36.830 --> 00:01:38.410
+Le voiturier peut déplacer la voiture et un autre.
+
+00:01:39.250 --> 00:01:41.150
+Une chose compte plus que tout le reste avant d'aller plus loin.
+
+00:01:42.050 --> 00:01:46.710
+Vous pensez peut-être qu'OAuth sert à vous connecter, mais qu'en réalité, il s'agit d'accorder un accès et non de prouver votre identité.
+
+00:01:46.710 --> 00:01:52.010
+Il est très efficace pour dire que cette application peut lire une seule chose pendant un certain temps et qu'elle n'a jamais été conçue pour vérifier votre identité.
+
+00:01:52.790 --> 00:01:57.050
+Les gens confondent constamment ces deux fonctions, et c'est dans cette confusion que résident les véritables erreurs.
+
+00:01:58.630 --> 00:02:00.310
+Les quatre acteurs de chaque OAS, chaque connexion.
+
+00:02:00.610 --> 00:02:03.110
+OIDC implique quatre personnages, chacun ayant une fonction.
+
+00:02:03.670 --> 00:02:05.310
+Présentez-les dans l'ordre dans lequel ils comptent pour vous.
+
+00:02:05.670 --> 00:02:09.370
+Celui qui compte le plus, c'est vous, car les données vous appartiennent et vous seul pouvez décider qui peut y accéder.
+
+00:02:09.710 --> 00:02:10.270
+Qui peut y accéder.
+
+00:02:10.270 --> 00:02:14.690
+Dans le langage formel, vous êtes le propriétaire de la ressource, qui signifie simplement la personne qui possède les données.
+
+00:02:15.470 --> 00:02:19.050
+Lorsque vous appuyez sur un écran d'autorisation, vous faites quelque chose qu'aucune application ne peut faire elle-même.
+
+00:02:19.750 --> 00:02:22.510
+L'application que vous essayez d'utiliser vient ensuite et le protocole l'appelle le client.
+
+00:02:23.130 --> 00:02:25.410
+C'est le nouveau venu dans la salle et il veut quelque chose de spécifique.
+
+00:02:26.050 --> 00:02:29.910
+Peut-être veut-il lire votre calendrier pour pouvoir planifier une réunion, ce qu'il ne peut pas faire tout seul.
+
+00:02:30.690 --> 00:02:32.810
+Ensuite, il y a le serveur de connexion appelé le serveur d'autorisation.
+
+00:02:33.550 --> 00:02:38.810
+C'est l'intermédiaire de confiance, celui qui vous montre l'écran d'autorisation, vérifie qui vous êtes et décide s'il faut vous délivrer un laissez-passer.
+
+00:02:39.850 --> 00:02:44.010
+Dans le monde de Microsoft, c'est la page de connexion que vous avez vue des milliers de fois et nous allons lui donner un nom approprié dans quelques minutes.
+
+00:02:45.250 --> 00:02:48.250
+Enfin, il y a l'endroit où vos données résident réellement, appelez le serveur de ressources.
+
+00:02:48.850 --> 00:02:51.890
+Il s'agit de la destination, de la boîte aux lettres, du stockage de fichiers et du calendrier.
+
+00:02:52.570 --> 00:02:54.790
+Lorsque l'application l'y va aux données à la fin, elle communique avec celui-ci.
+
+00:02:55.490 --> 00:02:58.750
+Un autre détail sur le serveur de connexion, car il explique une grande partie de ce qui va suivre.
+
+00:02:59.170 --> 00:02:59.930
+Il possède deux portes.
+
+00:02:59.930 --> 00:03:02.690
+L'une d'elles vous permet de vous connecter et d'approuver la demande.
+
+00:03:03.250 --> 00:03:08.130
+L'autre porte est automatisée et invisible, et l'application l'utilise pour récupérer son laissez-passer une fois que vous l'avez approuvé.
+
+00:03:08.610 --> 00:03:12.410
+Le fait de séparer ces deux portes est exactement ce qui permet à l'application d'accéder à votre compte sans jamais voir votre mot de passe.
+
+00:03:12.790 --> 00:03:15.430
+Les noms semblent formels et les dépôts sont simples une fois que vous imaginez une réception.
+
+00:03:15.970 --> 00:03:20.250
+Vous êtes propriétaire de la salle, l'application est l'invité, le serveur de connexion est la réceptionniste qui vérifie les badges,
+
+00:03:20.350 --> 00:03:23.130
+et le serveur de ressources est la salle elle-même qui contient tout ce que vous êtes venu chercher.
+
+00:03:23.890 --> 00:03:27.670
+Parmi ces quatre acteurs, le serveur de connexion et celui que les débutants ont tendance à oublier,
+
+00:03:27.870 --> 00:03:29.670
+et c'est celui qui fait le plus de travail en coulisses.
+
+00:03:30.390 --> 00:03:32.130
+Que se passe-t-il lorsque vous cliquez sur « Se connecter avec Microsoft » ?
+
+00:03:32.790 --> 00:03:35.830
+Voici donc ce qui se passe réellement, étape par étape, dans l'ordre dans lequel cela se déroule.
+
+00:03:36.310 --> 00:03:40.470
+Cette séquence a un nom, le flux de code d'autorisation, et c'est celle que vous rencontrerez le plus souvent dans la nature.
+
+00:03:40.930 --> 00:03:43.130
+Vous commencez par cliquer sur le bouton qui indique « Se connecter avec Microsoft ».
+
+00:03:43.970 --> 00:03:45.430
+L'application ne vous connecte pas elle-même.
+
+00:03:45.550 --> 00:03:50.550
+Au lieu de cela, elle envoie votre navigateur au serveur de connexion avec une note indiquant ce qu'elle veut et où vous renvoyez par la suite.
+
+00:03:50.550 --> 00:03:53.270
+La deuxième partie sera importante plus tard, alors gardez-la à l'esprit.
+
+00:03:53.610 --> 00:03:55.110
+Le serveur de connexion prend le relais à partir de là.
+
+00:03:55.510 --> 00:03:58.050
+Il vous montre l'écran d'autorisation, celui qui répertorise ce que l'application demande.
+
+00:03:58.670 --> 00:04:03.730
+Il vous demande quelque chose de spécifique, comme lire votre profil de base ou voir votre calendrier, et vous pouvez décider si vous êtes à l'aise.
+
+00:04:04.550 --> 00:04:05.810
+Si vous approuvez, vous avez fait votre part.
+
+00:04:06.310 --> 00:04:07.250
+Maintenant, la partie intelligente arrive.
+
+00:04:07.630 --> 00:04:11.790
+Le serveur de connexion ne transmet pas votre mot de passe à l'application, et ne lui transmet même pas encore le véritable laisser-passer.
+
+00:04:12.070 --> 00:04:16.170
+Il renvoie votre navigateur à l'application avec un court code à usage unique qui ressemble davantage à un ticket de réclamation qu'un clé.
+
+00:04:16.170 --> 00:04:22.110
+L'application prend ce ticket, et discrètement sur son propre serveur sécurisé, l'échange contre le véritable laisser-passer appelé jeton d'accès,
+
+00:04:22.610 --> 00:04:24.870
+appelé jeton d'accès, se transfère en deux étapes et l'astupe.
+
+00:04:25.350 --> 00:04:29.490
+L'échange sensible se produit en coulisses entre le serveur de l'application et le serveur de connexion,
+
+00:04:29.590 --> 00:04:31.990
+et non dans votre navigateur où quelqu'un pourrait vous observer.
+
+00:04:32.690 --> 00:04:33.750
+Le ticket est également un usage unique.
+
+00:04:34.290 --> 00:04:38.890
+Par conséquent, s'il était volé en cours de route, il serait déjà dépensé au moment où quelqu'un essaierait de l'utiliser.
+
+00:04:39.470 --> 00:04:42.510
+Un ticket volé est une nuisance, et un mot de passe volé est un désastre.
+
+00:04:42.510 --> 00:04:46.710
+Il existe une nouvelle fonctionnalité de sécurité qu'il est utile de connaître, généralement appelée PKCE,
+
+00:04:47.070 --> 00:04:48.790
+qui signifie Proof Key for Code Exchange.
+
+00:04:49.670 --> 00:04:53.790
+En termes simples, lorsque l'application lance la connexion, elle invente un secret à usage unique et s'en souvient.
+
+00:04:54.630 --> 00:04:59.530
+Lorsque l'application échange ultérieurement ce ticket, elle doit afficher le secret qui prouve qu'il s'agit de la même application qui a commencé la connexion.
+
+00:04:59.990 --> 00:05:02.610
+Cela empêche un attaquant de récupérer le code et d'essayer de le mettre en cache.
+
+00:05:03.030 --> 00:05:04.110
+Imaginez une application de calendrier.
+
+00:05:04.510 --> 00:05:05.990
+Vous cliquez pour connecter votre calendrier profite.
+
+00:05:06.370 --> 00:05:10.750
+Microsoft vous affiche un écran indiquant que cette application souhaite lire votre calendrier, et vous l'approuvez.
+
+00:05:10.750 --> 00:05:14.490
+L'application voit désormais vos réunions sans jamais voir votre mot de passe ni le reste de votre courrier.
+
+00:05:14.970 --> 00:05:15.830
+La séquence est donc courte.
+
+00:05:16.110 --> 00:05:19.570
+Vous cliquez, vous approuvez, un ticket revient, et l'application échange le ticket contre un jeton.
+
+00:05:20.130 --> 00:05:21.010
+Votre mot de passe ne bouge jamais.
+
+00:05:21.530 --> 00:05:24.090
+C'est un flux, et c'est le plus courant, mais ce n'est pas le seul.
+
+00:05:24.890 --> 00:05:26.650
+Pourquoi n'y a-t-il pas un seul flux au haut ?
+
+00:05:26.650 --> 00:05:29.950
+Vous demandez peut-être maintenant pourquoi la même norme semble si différente selon l'application.
+
+00:05:30.190 --> 00:05:34.270
+La réponse est qu'un flux est simplement l'ensemble des étapes qu'une application suit pour obtenir un accès,
+
+00:05:34.510 --> 00:05:36.730
+et que différentes applications nécessitent réellement des étapes différentes.
+
+00:05:36.730 --> 00:05:40.750
+Le flux par défaut est celui que nous venons de parcourir, et le flux de code d'autorisation, généralement,
+
+00:05:41.110 --> 00:05:43.110
+avec cette fonctionnalité de sécurité PKCE ajoutée.
+
+00:05:43.830 --> 00:05:46.650
+Vous l'utilisez chaque fois qu'une personne réelle se connecte, ce qui croule la plupart des applications web,
+
+00:05:47.070 --> 00:05:49.690
+la plupart des applications mobiles, et tout ce qui comporte un écran de connexion.
+
+00:05:50.190 --> 00:05:51.470
+Imaginez maintenant le cas sans personne du tout.
+
+00:05:52.490 --> 00:05:55.930
+Imaginez deux services qui se parlent à 3h du matin sans que personne ne puisse cliquer sur quoi que ce soit.
+
+00:05:56.530 --> 00:05:57.890
+C'est le flux d'informations d'identification du clé.
+
+00:05:58.150 --> 00:06:01.070
+L'application se prouve elle-même, en utilisant son propre identifiant et un secret,
+
+00:06:01.170 --> 00:06:03.130
+et obtient un jeton sans qu'aucun utilisateur ne soit impliqué.
+
+00:06:03.130 --> 00:06:05.790
+Il n'y a pas d'écran d'autorisation, car il n'y a pas d'humain à qui demander.
+
+00:06:06.490 --> 00:06:08.250
+Le flux de l'appareil gère les gadgets qui ne peuvent pas taper.
+
+00:06:09.110 --> 00:06:11.070
+Pensez à une télévision connectée ou à un outil de ligne de commande.
+
+00:06:11.690 --> 00:06:13.550
+L'appareil vous montre un code court et une adresse web.
+
+00:06:14.310 --> 00:06:16.990
+Vous ouvrez cette adresse sur votre téléphone, vous saisissez le code et l'approuvez,
+
+00:06:17.170 --> 00:06:20.630
+et la télévision obtient son accès tandis que votre mot de passe reste sur le téléphone, là où il doit être.
+
+00:06:21.870 --> 00:06:24.650
+Un autre élément n'est pas vraiment un flux, le jeton d'actualisation.
+
+00:06:25.310 --> 00:06:27.770
+Il permet à une application de récupérer un nouveau mot de passe plus tard,
+
+00:06:27.850 --> 00:06:29.730
+sans vous faire revenir à un écran de connexion de toutes les heures,
+
+00:06:29.730 --> 00:06:31.030
+et nous l'aborderons en détail dans un instant.
+
+00:06:31.610 --> 00:06:34.090
+Il existe également deux flux plus anciens que vous devriez connaître par leur nom,
+
+00:06:34.230 --> 00:06:35.810
+principalement pour pouvoir les reconnaître comme hérités.
+
+00:06:36.310 --> 00:06:38.790
+Le flux implicite renvoyait le mot de passe directement via le navigateur,
+
+00:06:38.850 --> 00:06:39.930
+ce qui facilitait les fuites.
+
+00:06:40.010 --> 00:06:40.950
+Il est donc désormais obsolète.
+
+00:06:41.550 --> 00:06:44.190
+L'octro de mot de passe vous demandait de saisir votre mot de passe directement dans l'application,
+
+00:06:44.290 --> 00:06:45.730
+ce qui va à l'encontre de l'objectif même de la norme.
+
+00:06:46.350 --> 00:06:47.190
+Il est donc également obsolète.
+
+00:06:47.650 --> 00:06:49.190
+Les directives actuelles sont directes à leur sujet.
+
+00:06:49.570 --> 00:06:50.590
+Ne les utilisez pas dans quoi que ce soit de nouveau.
+
+00:06:50.930 --> 00:06:52.810
+L'habitude utile est d'arrêter de mémoriser les noms de flux
+
+00:06:52.810 --> 00:06:55.290
+et de poser plutôt une question simple sur toute application que vous utilisez.
+
+00:06:55.290 --> 00:06:57.290
+Cela revient à savoir si une personne se connecte
+
+00:06:57.290 --> 00:06:58.870
+ou si une machine parle à une autre machine
+
+00:06:58.870 --> 00:07:00.450
+et si l'appareil peut même taper.
+
+00:07:01.370 --> 00:07:03.450
+La réponse vous indique quels flux s'exécute en arrière-plan.
+
+00:07:04.170 --> 00:07:05.070
+Une norme couvre ensuite.
+
+00:07:05.410 --> 00:07:06.370
+Une personne qui se connecte,
+
+00:07:06.450 --> 00:07:08.250
+un serveur qui parle à un autre serveur
+
+00:07:08.250 --> 00:07:09.670
+et une télévision dans votre salon.
+
+00:07:10.490 --> 00:07:11.630
+L'idée sous-jacente est la même
+
+00:07:11.630 --> 00:07:13.670
+et les étapes changent en fonction de la situation.
+
+00:07:15.590 --> 00:07:17.410
+Les deux jetons et la portée qui les maintient honnêtes.
+
+00:07:18.030 --> 00:07:19.970
+Tous les flux que nous venons de couvrir se terminent de la même manière,
+
+00:07:20.090 --> 00:07:21.150
+l'application détenant un jeton.
+
+00:07:21.710 --> 00:07:23.850
+Il est donc utile de ralentir pour voir ce qu'est réellement un jeton.
+
+00:07:23.850 --> 00:07:25.790
+Le jeton d'accès est la laissé-passer l'une.
+
+00:07:26.270 --> 00:07:28.250
+Il s'agit d'une donnée qui indique que l'application est autorisée
+
+00:07:28.250 --> 00:07:29.510
+à faire une chose spécifique en votre nom
+
+00:07:29.510 --> 00:07:32.030
+et il est généralement conçu pour expirer après un court laps de temps.
+
+00:07:32.670 --> 00:07:34.230
+Lorsque l'application souhaite votre calendrier,
+
+00:07:34.430 --> 00:07:35.830
+elle montre le jeton au serveur de ressources
+
+00:07:35.830 --> 00:07:38.190
+qui le vérifie et ne transmet que ce qui est autorisé.
+
+00:07:38.930 --> 00:07:40.330
+Si le jeton est manquant ou à expirer,
+
+00:07:40.390 --> 00:07:41.230
+la requête ne mène nulle part.
+
+00:07:42.110 --> 00:07:43.690
+Ce détail, le fait que le laisser-passer expire
+
+00:07:43.690 --> 00:07:45.210
+fait plus de travail de sécurité caché
+
+00:07:45.210 --> 00:07:47.290
+que presque tout autre élément de la norme.
+
+00:07:47.610 --> 00:07:48.810
+Étant donné que les jetons d'accès expirent,
+
+00:07:48.850 --> 00:07:50.770
+les applications ont besoin d'un moyen de continuer à fonctionner
+
+00:07:50.770 --> 00:07:52.050
+sans vous interrompre toutes les quelques minutes,
+
+00:07:52.510 --> 00:07:53.330
+c'est le jeton d'actualisation.
+
+00:07:53.730 --> 00:07:55.390
+Il s'agit d'un identifiant à durée de vie plus longue
+
+00:07:55.390 --> 00:07:56.590
+que l'application stocke soigneusement
+
+00:07:56.590 --> 00:07:58.770
+et échange contre de nouveaux jetons d'accès lorsque les anciens expirent.
+
+00:07:59.070 --> 00:08:00.430
+Si le jeton d'accès est un pas journalier,
+
+00:08:00.770 --> 00:08:02.270
+le jeton d'actualisation est la carte d'abonnement
+
+00:08:02.270 --> 00:08:03.750
+qui vous permet d'obtenir un nouveau pas journalier
+
+00:08:03.750 --> 00:08:05.770
+et c'est exactement pour cela qu'il doit être si étroitement surveillé.
+
+00:08:06.470 --> 00:08:08.410
+Ensuite, il y a l'élément qui maintient tout le périmètre.
+
+00:08:09.170 --> 00:08:12.050
+Un périmètre est une étiquette qui précise exactement ce que l'application peut faire.
+
+00:08:12.450 --> 00:08:13.790
+Lire votre calendrier est un périmètre
+
+00:08:13.790 --> 00:08:15.710
+et envoyer des emails en votre nom en est un autre.
+
+00:08:15.970 --> 00:08:17.610
+C'est pourquoi une application de planification demande
+
+00:08:17.610 --> 00:08:19.150
+d'avoir votre calendrier et non votre boîte de réception.
+
+00:08:19.470 --> 00:08:21.650
+Ce n'est pas poli et cela demande un périmètre spécifique.
+
+00:08:22.490 --> 00:08:24.070
+Donc si elle en demandait plus l'écran d'autorisation,
+
+00:08:24.170 --> 00:08:24.930
+vous en montrerez plus.
+
+00:08:25.630 --> 00:08:26.830
+Placez cela à côté d'un mot de passe
+
+00:08:26.830 --> 00:08:28.110
+et la différence devient évidente.
+
+00:08:28.530 --> 00:08:30.650
+Un mot de passe représente l'intégralité de votre compte pour toujours
+
+00:08:30.650 --> 00:08:31.690
+et il ne peut pas être aidé lui.
+
+00:08:32.190 --> 00:08:33.730
+Un jeton est limité à ce que vous avez approuvé.
+
+00:08:34.350 --> 00:08:35.090
+Il expire de lui-même
+
+00:08:35.090 --> 00:08:37.410
+et vous pouvez souvent le révoquer sans changer votre mot de passe.
+
+00:08:38.210 --> 00:08:40.090
+Vous avez vu des périmètres sans jamais connaître le mot.
+
+00:08:40.090 --> 00:08:43.450
+Chaque fois qu'un écran d'autorisation indique qu'une application souhaite lire vos fichiers
+
+00:08:43.450 --> 00:08:44.730
+ou envoyer des emails en votre nom
+
+00:08:44.730 --> 00:08:47.570
+et répertorie les périmètres en langage clair pour que vous puissiez décider.
+
+00:08:48.110 --> 00:08:49.790
+Le hic c'est que les jetons peuvent toujours être volés
+
+00:08:49.790 --> 00:08:51.590
+lorsqu'une application les manipule sans précaution
+
+00:08:51.590 --> 00:08:53.970
+ce qui explique précisément pourquoi la suite de l'histoire est importante.
+
+00:08:55.630 --> 00:08:57.670
+Là où OOS réside dans Microsoft 365 et Azure,
+
+00:08:57.770 --> 00:09:00.410
+c'est là que la théorie se retrouve dans les outils avec lesquels vous travaillez au quotidien.
+
+00:09:01.250 --> 00:09:03.410
+Si vous travaillez à proximité de Microsoft 365,
+
+00:09:03.830 --> 00:09:05.030
+vous vous fiez à OOS depuis des années,
+
+00:09:05.270 --> 00:09:07.470
+souvent sans jamais prononcer le mot à voix haute
+
+00:09:07.470 --> 00:09:09.490
+et les écrans d'autorisation sur lesquels vous cliquez
+
+00:09:09.490 --> 00:09:10.530
+laissons la partie visible de tout cela.
+
+00:09:11.430 --> 00:09:13.010
+Commencez par le serveur de connexion car il a un nom.
+
+00:09:13.590 --> 00:09:15.550
+La version de Microsoft s'appelle Microsoft EntraID
+
+00:09:15.550 --> 00:09:17.930
+que la plupart des gens connaissent encore sous son ancien nom
+
+00:09:17.930 --> 00:09:19.110
+Azure Active Directory.
+
+00:09:19.950 --> 00:09:22.250
+Microsoft a annoncé le changement de nom le 11 juillet 2023
+
+00:09:22.250 --> 00:09:24.130
+et les deux noms désignent le même service.
+
+00:09:24.770 --> 00:09:26.390
+Ne vous laissez donc pas piéger par ce champ-là.
+
+00:09:27.070 --> 00:09:30.050
+Ensuite, réfléchissez à l'emplacement de vos données Microsoft 365.
+
+00:09:30.990 --> 00:09:33.350
+Vos messages Teams, vos sites SharePoint, vos fichiers OneDrive
+
+00:09:33.350 --> 00:09:35.190
+et votre messagerie Outlook sont tous accessibles
+
+00:09:35.190 --> 00:09:36.850
+via une porte unique appelée Microsoft Graph.
+
+00:09:36.850 --> 00:09:39.650
+Chaque fois qu'une application lit ou écrit quelque chose
+
+00:09:39.650 --> 00:09:40.690
+derrière cette porte en votre nom,
+
+00:09:40.790 --> 00:09:42.230
+elle transporte un jeton d'accès au OOS.
+
+00:09:42.690 --> 00:09:44.270
+Ce jeton est la raison pour laquelle une application
+
+00:09:44.270 --> 00:09:46.430
+peut accéder à vos fichiers sans jamais connaître votre mot de passe.
+
+00:09:47.030 --> 00:09:48.410
+Avant qu'une application n'arrive à ce stade,
+
+00:09:48.510 --> 00:09:50.770
+elle doit être enregistrée auprès de la plateforme Microsoft Identity
+
+00:09:50.770 --> 00:09:52.370
+et des autorisations doivent lui être accordées.
+
+00:09:52.870 --> 00:09:54.330
+C'est la partie qui apparaît dans votre vie quotidienne
+
+00:09:54.330 --> 00:09:55.510
+sous la forme de l'écran d'autorisation.
+
+00:09:56.370 --> 00:09:58.930
+Microsoft divise ses autorisations en deux types
+
+00:09:58.930 --> 00:10:01.010
+qui expliquent presque toutes les choses déroutantes
+
+00:10:01.010 --> 00:10:01.770
+que vous avez pu voir.
+
+00:10:02.530 --> 00:10:04.330
+Le premier type est appelé autorisation déléguée.
+
+00:10:04.330 --> 00:10:06.490
+Dans ce cas, l'application agit à votre place
+
+00:10:06.490 --> 00:10:08.190
+et ne peut accéder qu'à ce que vous pouvez déjà accéder,
+
+00:10:08.270 --> 00:10:10.130
+rien de plus qu'à l'emprunt de votre identité pendant un moment.
+
+00:10:10.690 --> 00:10:12.450
+Si vous ne pouvez pas voir un fichier, l'application non plus.
+
+00:10:12.790 --> 00:10:13.490
+C'est le plus sûr des deux
+
+00:10:13.490 --> 00:10:15.330
+et c'est celui que Microsoft recommande
+
+00:10:15.330 --> 00:10:16.290
+chaque fois que cela suffit.
+
+00:10:17.070 --> 00:10:18.790
+Le deuxième type est appelé autorisation d'application.
+
+00:10:19.290 --> 00:10:20.870
+Dans ce cas, l'application agit seule,
+
+00:10:21.010 --> 00:10:22.250
+sans aucun utilisateur connecté,
+
+00:10:22.390 --> 00:10:23.130
+ce qui la rend puissante
+
+00:10:23.130 --> 00:10:25.130
+car elle peut accéder à tout ce que son autorisation couvre
+
+00:10:25.130 --> 00:10:26.010
+dans toute l'organisation,
+
+00:10:26.130 --> 00:10:26.970
+couvre dans toute l'organisation.
+
+00:10:27.650 --> 00:10:28.690
+C'est également la raison pour laquelle
+
+00:10:28.690 --> 00:10:29.890
+seul un administrateur peut les approuver.
+
+00:10:29.890 --> 00:10:31.950
+Un utilisateur normal peut approuver une application
+
+00:10:31.950 --> 00:10:32.610
+pour ses propres données
+
+00:10:32.610 --> 00:10:33.670
+et les autorisations d'application
+
+00:10:33.670 --> 00:10:35.310
+nécessitent une personne disposant droit d'administrateur
+
+00:10:35.310 --> 00:10:36.070
+sur l'ensemble du locataire.
+
+00:10:36.470 --> 00:10:37.590
+Vous pouvez repérer les deux types de demandes
+
+00:10:37.590 --> 00:10:38.650
+dans la manière dont les applications le sont.
+
+00:10:38.990 --> 00:10:40.830
+Lorsqu'une petite application vous demande personnellement
+
+00:10:40.830 --> 00:10:42.250
+d'approuver la lecture de votre profil,
+
+00:10:42.470 --> 00:10:43.010
+cela est délégué.
+
+00:10:43.830 --> 00:10:45.390
+Lorsque votre équipe informatique déploie un outil
+
+00:10:45.390 --> 00:10:46.910
+qui nie toutes les boîtes OLED de l'entreprise,
+
+00:10:46.990 --> 00:10:48.310
+il s'agit d'une autorisation d'application
+
+00:10:48.310 --> 00:10:49.550
+et un administrateur l'a approuvée.
+
+00:10:50.230 --> 00:10:51.310
+Il y a une raison pratique pour laquelle
+
+00:10:51.310 --> 00:10:52.190
+cela est important pour vous,
+
+00:10:52.330 --> 00:10:53.610
+même si vous n'écrivez jamais une ligne de code.
+
+00:10:54.330 --> 00:10:56.610
+Lorsqu'un écran d'autorisation apparaît dans Teams ou Outlook,
+
+00:10:56.830 --> 00:10:58.350
+vous êtes le propriétaire de la ressource de tout à l'heure
+
+00:10:58.350 --> 00:11:00.230
+et c'est vous qui décidez de la quantité de vos propres données
+
+00:11:00.230 --> 00:11:01.170
+qu'une application peut emprunter.
+
+00:11:02.210 --> 00:11:04.030
+Les propres directives de Microsoft reviennent sans cesse
+
+00:11:04.030 --> 00:11:05.410
+à une règle appelée privilège minimum.
+
+00:11:06.630 --> 00:11:08.230
+Accordez à l'application la plus petite autorisation
+
+00:11:08.230 --> 00:11:08.770
+qui fait le travail.
+
+00:11:09.490 --> 00:11:11.290
+Si une application a uniquement besoin de lire votre profil,
+
+00:11:11.410 --> 00:11:12.970
+elle doit demander à lire et non à lire et écrire.
+
+00:11:13.490 --> 00:11:15.110
+La lecture et l'écriture sont des demandes plus importantes
+
+00:11:15.110 --> 00:11:16.250
+et il n'y a aucune raison de les accorder
+
+00:11:16.250 --> 00:11:17.290
+lorsque la plus petite est suffisante.
+
+00:11:17.810 --> 00:11:19.330
+Les erreurs et les limites valent la peine d'être connues.
+
+00:11:19.330 --> 00:11:20.930
+Passons maintenant à la partie honnête,
+
+00:11:21.130 --> 00:11:23.790
+car OOS est sûr lorsqu'il est bien conçu et instable lorsqu'il ne l'est pas.
+
+00:11:24.130 --> 00:11:26.990
+C'est également là qu'apparaît enfin ce détail du début de l'épisode.
+
+00:11:27.930 --> 00:11:30.010
+L'erreur la plus courante et le seul détail auquel je vous ai dit
+
+00:11:30.010 --> 00:11:32.710
+de faire attention est de considérer OOS comme un système de connexion.
+
+00:11:33.190 --> 00:11:35.570
+Il accorde l'accès et ne prouve pas qui vous êtes.
+
+00:11:36.390 --> 00:11:38.610
+Ces deux fonctions semblent similaires et sont en fait différentes,
+
+00:11:38.810 --> 00:11:41.030
+c'est pourquoi une norme complémentaire appelée OpenID Connect
+
+00:11:41.030 --> 00:11:42.850
+se trouve au-dessus d'OOS pour gérer l'identité.
+
+00:11:43.710 --> 00:11:44.950
+Lorsqu'un développeur ignore cette couche,
+
+00:11:45.010 --> 00:11:46.310
+il peut finir par faire confiance à un jeton
+
+00:11:46.310 --> 00:11:47.930
+qui n'a jamais été censé prouver quoi que ce soit.
+
+00:11:47.930 --> 00:11:50.350
+La deuxième erreur est une gestion bâclée des redirections.
+
+00:11:51.110 --> 00:11:52.770
+Repensez à la note que l'application a envoyée au début,
+
+00:11:52.930 --> 00:11:54.270
+celle qui lui indique où vous renvoyez.
+
+00:11:54.890 --> 00:11:56.170
+Cette adresse est appelée à la redirection
+
+00:11:56.170 --> 00:11:58.170
+et si elle est vérifiée de manière approximative,
+
+00:11:58.330 --> 00:11:59.830
+un attaquant peut remplacer sa propre adresse
+
+00:11:59.830 --> 00:12:01.990
+et intercepter le code destiné à la véritable application.
+
+00:12:02.470 --> 00:12:04.430
+La meilleure pratique actuelle est la correspondance exacte,
+
+00:12:04.470 --> 00:12:06.670
+de sorte que seule l'adresse pré-approuvée précise est acceptée.
+
+00:12:07.330 --> 00:12:09.090
+La troisième erreur consiste à ignorer PKCE
+
+00:12:09.090 --> 00:12:10.690
+sur les applications qui ne peuvent pas garder un secret.
+
+00:12:11.090 --> 00:12:13.770
+Les applications mobiles et celles qui s'exécutent entièrement dans le navigateur
+
+00:12:13.770 --> 00:12:15.710
+ne peuvent pas stocker en toute sécurité un mot de passe caché,
+
+00:12:15.830 --> 00:12:16.730
+ce qui en fait des cibles de choix.
+
+00:12:16.730 --> 00:12:19.050
+PKCE a été inventé exactement pour cette situation
+
+00:12:19.050 --> 00:12:21.010
+et il n'y a qu'une bonne raison de l'ignorer.
+
+00:12:21.430 --> 00:12:23.090
+La quatrième erreur est simplement liée aux vieilles habitudes.
+
+00:12:23.370 --> 00:12:24.730
+Le flux implicite et l'octroi de mots de passe
+
+00:12:24.730 --> 00:12:26.270
+sont toujours présents dans les anciens logiciels,
+
+00:12:26.630 --> 00:12:28.070
+même si les directives de sécurité actuelles
+
+00:12:28.070 --> 00:12:30.490
+publiées sous la forme de la RFC 9700 en janvier 2025
+
+00:12:30.490 --> 00:12:32.530
+indiquent aux développeurs de cesser de les utiliser
+
+00:12:32.530 --> 00:12:35.230
+et de se fier plutôt au flux de code d'autorisation avec PKCE
+
+00:12:35.230 --> 00:12:36.110
+et avec PKCE.
+
+00:12:37.070 --> 00:12:38.750
+Il existe également de réelles limites au-delà des armes.
+
+00:12:39.010 --> 00:12:41.330
+Les jetons expirent et bien qu'il s'agisse d'une fonctionnalité de sécurité,
+
+00:12:41.490 --> 00:12:43.410
+cela signifie que les applications doivent gérer le renouvellement avec précaution.
+
+00:12:43.410 --> 00:12:46.230
+La révocation de l'accès n'est pas toujours instantanée partout où il a été accordé.
+
+00:12:47.210 --> 00:12:48.270
+La norme étant flexible,
+
+00:12:48.590 --> 00:12:50.290
+deux implémentations peuvent se comporter différemment,
+
+00:12:50.370 --> 00:12:52.230
+c'est pourquoi le même bouton peut sembler fluide d'un côté
+
+00:12:52.230 --> 00:12:53.250
+et maladroit de l'autre.
+
+00:12:54.530 --> 00:12:55.810
+Rien de tout cela ne signifie qu'au hôte frage.
+
+00:12:56.150 --> 00:12:58.230
+Cela signifie que la sécurité vient du respect des règles
+
+00:12:58.230 --> 00:12:59.530
+et que les règles ne sont pas compliquées.
+
+00:13:00.250 --> 00:13:01.870
+Utilisez le flux moderne, ajoutez PKCE,
+
+00:13:02.070 --> 00:13:03.510
+faites correspondre exactement la redirection
+
+00:13:03.510 --> 00:13:05.450
+et ne considérez jamais un jeton comme une preuve d'identité.
+
+00:13:06.550 --> 00:13:08.410
+Le sens de déplacement est une version simplifiée appelée
+
+00:13:08.410 --> 00:13:09.390
+OAuth 2.1
+
+00:13:09.390 --> 00:13:10.490
+qui intègre ces bonnes pratiques
+
+00:13:10.490 --> 00:13:12.990
+afin que le chemin sécurisé soit également le chemin par défaut.
+
+00:13:13.870 --> 00:13:15.350
+Pour vous, le point à retenir est simple.
+
+00:13:16.250 --> 00:13:17.910
+Lorsque vous voyez un écran d'autorisation, lisez-le,
+
+00:13:18.030 --> 00:13:20.170
+car il vous indique exactement la portée demandée par une application.
+
+00:13:20.830 --> 00:13:22.310
+Ce qu'il faut retenir est une question pour vous.
+
+00:13:22.850 --> 00:13:23.610
+Voici où nous en sommes.
+
+00:13:24.470 --> 00:13:26.570
+OAuth 2.0 est la norme qui permet à une application
+
+00:13:26.570 --> 00:13:27.690
+d'emprunter une partie temporaire,
+
+00:13:27.770 --> 00:13:29.630
+limitée de votre accès au lieu de conserver votre mode passe.
+
+00:13:30.310 --> 00:13:32.310
+Cela fonctionne comme une poignée de main entre 4 acteurs,
+
+00:13:32.410 --> 00:13:34.030
+vous, l'application, le serveur de connexion
+
+00:13:34.030 --> 00:13:35.190
+et l'emplacement où se trouvent vos données,
+
+00:13:35.350 --> 00:13:37.030
+et cela se termine par un jeton limité qui expire.
+
+00:13:37.030 --> 00:13:38.610
+Dans le monde de Microsoft,
+
+00:13:38.790 --> 00:13:40.530
+cette poignée de main passe par Microsoft Entre-ID
+
+00:13:40.530 --> 00:13:42.450
+et c'est ainsi que les applications accèdent à vos équipes
+
+00:13:42.450 --> 00:13:45.750
+SharePoint, OneDrive et aux données Outlook via Microsoft Graph.
+
+00:13:46.590 --> 00:13:47.670
+Rien de tout cela n'est magique
+
+00:13:47.670 --> 00:13:49.510
+et tout cela est quelque chose que vous pouvez désormais décrire
+
+00:13:49.510 --> 00:13:51.710
+à un collègue d'un 13 qui m'amène à la question que je vous pose.
+
+00:13:52.590 --> 00:13:53.910
+Quand avez-vous lu pour la dernière fois
+
+00:13:53.910 --> 00:13:55.370
+les autorisations demandées par une application
+
+00:13:55.370 --> 00:13:56.810
+avant de cliquer sur Accepteur ?
+
+00:13:56.810 --> 00:13:57.630
+Dites-le-moi dans les commentaires,
+
+00:13:57.970 --> 00:13:58.850
+car je suis vraiment curieux de savoir
+
+00:13:58.850 --> 00:14:00.230
+combien d'entre nous ralentissent pour cet écran.
+
+00:14:01.050 --> 00:14:02.830
+Si cela vous a rendu le sujet moins intimidant,
+
+00:14:02.930 --> 00:14:04.870
+abonnez-vous à M365FM
+
+00:14:04.870 --> 00:14:06.550
+pour maîtriser les outils et l'état d'esprit
+
+00:14:06.550 --> 00:14:08.070
+qui façonnent l'avenir du travail.

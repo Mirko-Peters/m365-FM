@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>Open the Microsoft Defender portal and you will find a view that maps nearly every way into your organization. Most security teams have never opened it. It offers something a flat list of findings cannot: it connects small weaknesses that only become critical in combination. That connection is the route an attacker takes from the front door to the vault, and it is rarely a single clever trick that gets them there.</p>\n<p>This article walks through Microsoft Security Exposure Management, explains the key terms in plain language, and shows what you will see the first time you open it.</p>\n\n<h2>The Real Problem: Alerts Without Priorities</h2>\n<p>Anyone who has worked with security tools knows the feeling. You open a dashboard and hundreds of findings stare back at you. Each one reports a flaw, but none tells you what to do first. You fix the loudest problem, close the tab, and quietly hope you picked the right one.</p>\n<p>The issue is not effort. Security teams today do not lack alerts; they lack a way to tell which alerts matter. A scanner can tell you that a server is missing a patch, which is useful. What it cannot tell you is whether that server sits close to the data an attacker wants.</p>\n<p>Think of a building with hundreds of doors. You cannot stand at all of them at once, and if you treat every door as equally urgent, you will never finish. You need to know which two or three doors lead to the room where the money is kept, and which can wait.</p>\n<p>Here is what surprises many people: a breach is seldom a single brilliant move. It is usually a chain of small, boring things that are harmless on their own and become dangerous once someone links them. An old device, a reused password, and an account with far too many permissions may each look harmless, but together they form a route.</p>\n<p>The industry calls this way of thinking <strong>exposure management</strong>. Instead of asking what is broken, you ask what an attacker could reach.</p>\n\n<h2>What Microsoft Security Exposure Management Actually Is</h2>\n<p>Put simply, Microsoft Security Exposure Management builds a living map of everything you own and then adds security context so you can see where you are exposed. Note what that description leaves out. It is not a scanner you have to install, not a new console you must learn from scratch, and not a separate product to deploy. It is part of the Microsoft Defender portal, in a section called Exposure Management.</p>\n<p>The map covers a wide range of assets:</p>\n<ul>\n<li>Devices such as laptops and servers</li>\n<li>Identities, which is simply another word for user accounts</li>\n<li>Cloud resources, both in the Microsoft cloud and in other clouds</li>\n<li>What the internet can see about you, because that is where attackers start</li>\n</ul>\n<p>To do this, it pulls together signals from tools many organizations already use. Defender for Endpoint watches your devices, Defender for Cloud watches your cloud, and Entra ID manages your identities. Rather than replacing them, Exposure Management evaluates them all and merges the results into one view.</p>\n<p>Behind it is a broader idea: managing risk continuously rather than only once a quarter. The goal is not to run a final scan and hope for the best. The goal is a current, live picture of what an attacker could exploit, one that updates as your environment changes. The product is not another tool for your collection; it is the surface that finally connects the tools you already have.</p>\n\n<h2>Understanding Your Attack Surface</h2>\n<p>Your <strong>attack surface</strong> is every part of your systems that an attacker could try to exploit. Strip away the jargon and that is all it means. It is the number of doors and windows in your building, each a place where someone could try to get in.</p>\n<p>The trouble is that this number keeps growing, and the doors are no longer all in one building. A few years ago, your attack surface was mostly servers in a room at the end of the hallway. Today it includes laptops that leave the office, phones, user accounts, shared files in the cloud, web apps, and even things you do not fully control, such as a third-party system connected to yours.</p>\n<p>This sprawl is exactly why the old approach no longer works. Nobody can keep the picture in their head, because it changes every day. Someone joins the company, someone leaves, a team launches a new cloud service, and the map shifts beneath your feet.</p>\n\n<h3>The Enterprise Exposure Graph</h3>\n<p>Microsoft built the <strong>Enterprise Exposure Graph</strong> to capture that picture. The name sounds heavy, but the concept is simple: a huge family tree of everything you own, where each line is a connection between two things. This account can sign in to that device; this machine can access that storage account; this server trusts that other one.</p>\n<p>Once those connections converge in one place, you can ask useful questions, such as whether a device is connected to the internet through the cloud, or whether a cloud misconfiguration quietly exposes a machine in your own network. Questions like these once took a room full of people and a week of research. Because not everything you own lives in the Microsoft environment, the graph can also ingest information from other tools.</p>\n\n<h3>The Attack Surface Map</h3>\n<p>The graph is the engine behind the scenes. What you see is a visual representation, the Attack Surface Map, in which your assets appear as connected shapes you can explore. This is where the product starts to feel less like a report and more like a guide.</p>\n\n<h2>Critical Assets: Teaching the Map What Matters</h2>\n<p>A map is only useful if you know which places on it deserve the most protection. That is the job of <strong>critical assets</strong>. A critical asset is anything whose loss to the wrong hands would hurt. Not every server deserves the label. The server that controls the office coffee machine and the server that holds your customer database are both servers, but only one of them keeps you up at night.</p>\n<p>You do not have to start from zero, because the product already knows which things are typically worth protecting and flags them automatically:</p>\n<ul>\n<li>File servers, which usually contain sensitive data</li>\n<li>Databases, which often hold the crown jewels</li>\n<li>Domain controllers, the machines that control your network</li>\n<li>Powerful admin roles, meaning accounts that can change the rules for everyone else</li>\n</ul>\n<p>A domain controller deserves a plain explanation because the term appears everywhere in Microsoft security. It is the machine that hands out the keys to your network. It decides who gets access and what that person can touch. If an attacker takes one over, they do not just gain a machine; they gain the keys to everything. Admin accounts are what attackers dream of: an ordinary account reaches little, while an admin account reaches almost everything.</p>\n<p>The automatic tagging is a starting point rather than the full solution, because only your organization knows its most important assets. You can define your own critical assets by creating a rule or marking them manually. A custom finance system that nobody outside your team has heard of may matter more to you than any generic list.</p>\n<p>Once an asset is marked as critical, it appears in the portal with a small crown icon. That sounds like a minor detail, but the crown follows the asset into every other view. Whether you are looking at an attack path, a list of recommendations, or a device inventory, the crowns show you at a glance what counts.</p>\n\n<h2>Attack Paths: From Entry Point to Crown Jewels</h2>\n<p>This is the concept that makes people sit up the first time, so it is worth going through slowly. An <strong>attack path</strong> is a chain of steps an attacker could take from an entry point to an asset marked as critical. Think of it as that chain of small events, written out step by step before anyone has walked it.</p>\n<p>Consider a realistic scenario. An attacker finds a cloud machine that is openly reachable from the internet. That machine happens to store some access keys, and those keys unlock a storage account. The storage account is linked to an identity, an account with permissions that can reach an on-premises domain controller, the machine that controls your network.</p>\n<p>Read that chain again, because no single link looks alarming at the start. An exposed machine is commonplace, stored keys are commonplace, and an account with broad rights is commonplace too. The danger only appears when you see all of those points in a row and that row ends at your most valuable assets.</p>\n<p>That is the gap Exposure Management is built to close. It generates these paths automatically by simulating how an attacker would link weaknesses, based on device, vulnerability, and cloud data. You do not have to draw the diagram yourself; the product does the investigative work and hands you the map.</p>\n\n<h3>Choke Points and Blast Radius</h3>\n<p>Once you can see all the paths, a pattern emerges: many of them run through the same few steps. These shared steps are called <strong>choke points</strong>. Picture a building where every hallway eventually passes one particular door. You do not need to guard every room if you can secure that one door. Fixing a choke point immediately blocks a whole group of routes.</p>\n<p>A complementary concept, <strong>blast radius</strong>, answers a different question. Instead of asking how someone gets in, it asks how far the damage could spread if a particular point falls. Select a choke point to see the paths that radiate from it, and you can tell which action protects the largest area.</p>\n\n<h3>Limits and Endgame Assets</h3>\n<p>This product is not magic. Attack paths depend on data. If a workload is not connected, a license is missing, or you have not yet defined your critical assets, paths may not appear at all. Microsoft is clear about this, and it is good to know before you open the screen and wonder why it stays empty.</p>\n<p>On-premises, paths end automatically at what Microsoft calls endgame assets: domain admins, enterprise admins, and domain controller accounts and machines that grant full control. The product treats these as the finish line, because reaching one effectively means victory for the attacker.</p>\n\n<h2>Insights, Metrics, and Initiatives: Measuring Progress</h2>\n<p>Seeing the route is one thing; acting on it and measuring progress is another. That is where exposure insights come in. Rather than handing you raw data to sort yourself, the product adds context, so a number on the screen tells you what it means for your risk.</p>\n<p><strong>Recommendations</strong> are where the real work happens. These are the to-do items Microsoft collects from various security tools into one catalog, instead of making you check each tool separately. They are grouped by area, so you can look at your devices, cloud, identities, apps, or data depending on the task at hand.</p>\n<p>Recommendations alone can be a very long list, so the product bundles them into <strong>metrics</strong>. A metric summarizes a group of similar recommendations in a single number. It is the difference between watching one gauge and watching a hundred lights. You still fix the individual items, but you track progress with a single measure.</p>\n<p>The largest container is the <strong>initiative</strong>: a themed security project with an associated score, much like a health score for one part of your environment. There are initiatives for protecting endpoints and identities, as well as for specific threats such as ransomware, which bundles steps that make ransomware attacks considerably harder.</p>\n<p>Each initiative shows you several things at once: your current score, a target value you set, and how the score has developed over the last day and the last two weeks. That last part matters more than it sounds, because a single value shows where you stand while a trend shows whether your efforts are working, which is exactly what a manager wants to know. A further feature, events, flags a drop in a score, so a slow slide does not go unnoticed. Something has changed, a new weakness has appeared, and now you know.</p>\n<p>One honest caveat: a score is a signal rather than a verdict. It is a tool for spotting trends and priorities, not a replacement for your own judgment. A perfect score on one initiative does not mean you are safe everywhere, and a low score is not always the emergency it appears to be. Treat it as a direction indicator and it will serve you well.</p>\n\n<h2>How It Fits with Defender XDR</h2>\n<p>With so many product names, it is fair to ask where this fits in the Microsoft security family. The short answer: Exposure Management is part of Defender XDR, Microsoft's central security console and the place where security teams see what is happening in their world. Think of a control room in which Exposure Management is one of the screens.</p>\n<p>The placement shows how Microsoft intends the two areas to work together. Defender XDR is mainly about stopping attacks while they happen; it is the alarm system, the cameras, and the guard who responds. Exposure Management is about the time before, the work of reducing the attack surface by locking doors that lead somewhere. The two complement each other.</p>\n<p>The exposure view tells the detection side what to keep an eye on, because a path an attacker could take should also be monitored. In the other direction, when the detection side sees suspicious activity, it shows you which weaknesses deserve a closer look. You get a closed loop instead of two separate tools.</p>\n<p>It does not replace the tools your team already knows. It builds on them and bundles their information about your security posture: device signals from Defender for Endpoint, identity signals from Entra ID, and cloud signals from Defender for Cloud converge in one place where you can compare them.</p>\n<p>As for cost, most organizations with a security-focused Microsoft plan already have access to these capabilities as part of what they pay for anyway. You are not buying a new product so much as discovering a view you may already own.</p>\n\n<h2>What You See on Day One</h2>\n<p>The main dashboard is built around two actions, which is a relief after so much theory.</p>\n<h3>Resolve Now</h3>\n<p>This is a short, prioritized list of what to do today, sorted into three simple categories:</p>\n<ul>\n<li><strong>Patch:</strong> software you can update to close a known vulnerability, with the most urgent items at the top based on exposure and importance.</li>\n<li><strong>Mitigate:</strong> problems you cannot patch yet, such as a brand-new vulnerability with no fix available. The product suggests an interim measure to minimize risk in the meantime.</li>\n<li><strong>Misconfigurations:</strong> settings that have drifted into risky territory.</li>\n</ul>\n<p>A misconfiguration is a setting that carries risk, not through bad intent but because defaults and quick setups accumulate over time. An open storage bucket or a user account with permissions far beyond its tasks are classic examples. These things stay invisible until someone points them out.</p>\n<h3>Monitor Exposure</h3>\n<p>This is your live view of what the outside world can see. It divides the picture into cloud resources, devices, and shadow assets. Shadow assets are those for which nobody officially feels responsible, the quiet leftovers that appear when a project ends and nobody turns off the lights. They are often the most surprising part of the whole screen.</p>\n<p>Alongside it you will find five simple scores, one for each area of your environment: code, endpoints, cloud, identity, and the software services your team uses. Each score sits next to a target value so you can see the gap at a glance. You do not need to understand every panel, because the top of the screen already tells you where to start.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Stop asking what is broken and start asking what an attacker could reach.</li>\n<li>Open the Exposure Management section in the Defender portal; for many organizations the capability is already part of their security plan.</li>\n<li>Define your critical assets, adding your own rules or manual markings to the automatic tagging, so the product knows what matters to you.</li>\n<li>Use attack paths to find choke points, and fix those first, since one fix blocks a whole group of routes.</li>\n<li>Check that workloads are connected and licenses are in place, otherwise attack paths may not appear.</li>\n<li>Track progress through metrics and initiative scores, and watch the trend rather than a single value.</li>\n<li>Start each day with Resolve Now, and keep an eye on shadow assets under Monitor Exposure.</li>\n<li>Treat scores as signals, not verdicts, and keep applying your own judgment.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Microsoft Security Exposure Management connects the data you already have and shows how someone could reach your most important assets. It maps your attack surface, marks your critical assets, draws the paths between them, and tracks your progress with scores you can follow over time. It lives in the Defender portal you may already use, and it turns a flood of alerts into a short list of meaningful actions. If you could see every route an attacker might take to your most valuable data, which door would you lock first, and would you know today where it is?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "From Alert Flood to Attack Path Focus",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Map attack surface",
+     "text": "Combine devices, identities and cloud resources into one living map using existing Defender and Entra signals."
+    },
+    {
+     "kopf": "Mark critical assets",
+     "text": "Accept automatic tags or define your own; a crown icon follows these assets everywhere."
+    },
+    {
+     "kopf": "Review attack paths",
+     "text": "See simulated chains of small weaknesses leading from an entry point to critical assets."
+    },
+    {
+     "kopf": "Fix choke points",
+     "text": "Secure shared steps first, because one fix blocks a whole group of routes."
+    },
+    {
+     "kopf": "Track progress",
+     "text": "Follow metrics and initiative scores over time and watch the trend, not single values."
+    },
+    {
+     "kopf": "Start with Resolve Now",
+     "text": "Work the prioritized list of patch, mitigate and misconfiguration items every day."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Microsoft Security Exposure Management?",
+    "a": "It is a section of the Microsoft Defender portal that builds a living map of your devices, identities, cloud resources, and internet-facing assets, then adds security context. It merges signals from tools like Defender for Endpoint, Defender for Cloud, and Entra ID rather than replacing them."
+   },
+   {
+    "q": "What is an attack path in Microsoft Exposure Management?",
+    "a": "An attack path is a chain of steps an attacker could take from an entry point to a critical asset. Individual links, like an exposed machine or an over-permissioned account, look harmless alone, but together they form a route. The product generates these paths automatically."
+   },
+   {
+    "q": "What are critical assets and how does Exposure Management identify them?",
+    "a": "Critical assets are things whose loss would seriously hurt, such as file servers, databases, domain controllers, and powerful admin roles. The product tags typical ones automatically, and you can add your own through rules or manual marking. Critical assets appear with a crown icon throughout the portal."
+   },
+   {
+    "q": "What is the difference between a choke point and blast radius?",
+    "a": "A choke point is a shared step that many attack paths run through, so fixing it blocks a whole group of routes at once. Blast radius shows how far damage could spread if a particular point is compromised, helping you pick the action that protects the largest area."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Alert-Centric vs. Exposure Management Thinking",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Traditional Findings List",
+     "punkte": [
+      "Asks what is broken",
+      "Hundreds of findings with no clear priority",
+      "Reports a missing patch without context",
+      "Teams fix the loudest problem and hope"
+     ]
+    },
+    "rechts": {
+     "titel": "Exposure Management",
+     "punkte": [
+      "Asks what an attacker could reach",
+      "Connects small weaknesses into attack paths",
+      "Shows proximity to critical assets",
+      "Live picture that updates as the environment changes"
+     ]
+    }
+   },
+   {
+    "titel": "Key Concepts in Exposure Management",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Attack surface",
+      "text": "Every part of your systems an attacker could try to exploit"
+     },
+     {
+      "wert": "Critical assets",
+      "text": "Anything whose loss would hurt, marked in the portal with a crown icon"
+     },
+     {
+      "wert": "Attack path",
+      "text": "Chain of steps from an entry point to a critical asset"
+     },
+     {
+      "wert": "Choke point",
+      "text": "Shared step many paths run through; fixing it blocks a whole group of routes"
+     },
+     {
+      "wert": "Blast radius",
+      "text": "How far damage could spread if a particular point falls"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does exposure management ask instead of 'what is broken'?",
+    "opts": [
+     "Which tools are missing from our security stack",
+     "What could an attacker actually reach",
+     "How many alerts did we close this quarter",
+     "Which employees pose the greatest insider risk"
+    ],
+    "a": 1,
+    "why": "The article says exposure management shifts the question from what is broken to what an attacker could reach."
+   },
+   {
+    "q": "What is a choke point in the context of attack paths?",
+    "opts": [
+     "A device that blocks all incoming internet traffic",
+     "The final asset an attacker reaches, such as a domain controller",
+     "A shared step many attack paths run through",
+     "An alert threshold that triggers automatic incident response"
+    ],
+    "a": 2,
+    "why": "Choke points are shared steps in many paths; fixing one immediately blocks a whole group of routes."
+   },
+   {
+    "q": "Why is a domain controller considered so critical to protect?",
+    "opts": [
+     "It stores all employee emails and backups",
+     "It hands out the keys to your network and controls access",
+     "It hosts the public website exposed to the internet",
+     "It is the only server that cannot be patched"
+    ],
+    "a": 1,
+    "why": "A domain controller decides who gets access and what they can touch; taking it over means gaining the keys to everything."
+   },
+   {
+    "q": "How does the article describe the meaning of an initiative's score?",
+    "opts": [
+     "A final verdict proving whether your organization is safe",
+     "A signal for spotting trends and priorities, not a verdict",
+     "A legal compliance rating required by Microsoft",
+     "A count of all active attackers in your environment"
+    ],
+    "a": 1,
+    "why": "The article cautions that a score is a signal rather than a verdict, useful for trends and priorities."
+   }
+  ],
+  "h": "a71ca3c8e83d39b2"
+ }
+}

@@ -1,0 +1,1249 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.700
+Selamat datang di podcast M365FM, tempat kami menjelajahi orang-orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:06.080 --> 00:00:09.400
+Azure Event Grid adalah bagian dari Azure yang memberitahu aplikasi Anda apa yang telah terjadi.
+
+00:00:09.840 --> 00:00:15.620
+Sebuah file masuk ke penyimpanan, perangkat terhubung, pesanan datang, dan alih-alih koda Anda bertanya berulang kali, Event Grid langsung menyampaikan beritanya.
+
+00:00:16.340 --> 00:00:21.280
+Banyak orang yang baru mengenalnya, merasa bingung karena Event Grid Service Bus dan Event Hub terdengar seperti hal yang sama.
+
+00:00:21.900 --> 00:00:27.600
+Selamat datang di podcast M365FM, tempat kami menjelajahi orang-orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:27.600 --> 00:00:32.880
+Hari ini kita akan membahas Azure Event Grid dengan bahasa yang sederhana dan menentukan posisinya di antara dua layanan lain.
+
+00:00:33.420 --> 00:00:34.580
+Mengapa pendekatan berbasis peristiwa?
+
+00:00:35.040 --> 00:00:37.560
+Pikirkan bagaimana sebagian besar perangkat lunak pemeriksa perubung.
+
+00:00:37.840 --> 00:00:41.500
+Ia menanyakan pertanyaan yang sama pada pengatur waktu berulang kali menunggu sesuatu berubung.
+
+00:00:41.840 --> 00:00:45.660
+Sebuah layanan terbangun setiap menit, meriksa basis data, tidak menemukan hal baru, lalu kembali tidur.
+
+00:00:46.220 --> 00:00:51.540
+Itu berhasil, tetapi Anda membayar untuk setiap pemeriksaan kosong tersebut, dan aplikasi Anda selalu sedikit tertinggal dari kenyataan.
+
+00:00:52.140 --> 00:00:53.780
+Desain berbasis peristiwa membalikan keadaan itu.
+
+00:00:53.780 --> 00:00:57.620
+Alih-alih bertanya apakah ada yang berubah, aplikasi Anda diberitahu saat itu juga saat hal tersebut.
+
+00:00:57.800 --> 00:00:59.920
+Anda berhenti mengawasi pintu dan mulai mendengarkan ketuk.
+
+00:01:00.500 --> 00:01:02.620
+Dalam sistem yang sibuk, perbedaan itu terlihat cepat.
+
+00:01:03.120 --> 00:01:05.560
+Melakukan polling setiap menit di belasan layanan akan terakumulasi,
+
+00:01:05.760 --> 00:01:07.700
+dan setiap pemeriksaan memakan sedikit biaya dan waktu,
+
+00:01:07.920 --> 00:01:11.220
+sementara perubahan yang sebenarnya Anda pedulikan harus menunggu pemindahan berikutnya untuk disadari.
+
+00:01:11.500 --> 00:01:13.220
+Penting untuk memahami apa yang dianggap sebagai peristiwa.
+
+00:01:13.960 --> 00:01:18.280
+Peristiwa adalah bagian informasi terkecil yang menjelaskan sepenuhnya sesuatu yang terjadi dalam sistem.
+
+00:01:18.280 --> 00:01:22.720
+Setiap peristiwa membawa berapa dasar, seperti dari mana asalnya, kapan terjadinya,
+
+00:01:23.120 --> 00:01:26.280
+dan ID unik bersama dengan detail yang penting untuk hal spesifik tersebut.
+
+00:01:27.420 --> 00:01:32.180
+Di Azure, itu bisa berupa file yang masuk akun penyimpanan yang sebenarnya hanyalah tempat file Anda berada di cloud.
+
+00:01:32.900 --> 00:01:36.740
+Itu bisa berupa perangkat yang terhubung ke IoT Hub atau pesanan yang masuk ke aplikasi yang Anda buat sendiri.
+
+00:01:37.580 --> 00:01:39.820
+Peristiwa itu sendiri kecil, mungkin hanya beberapa baris teks,
+
+00:01:40.000 --> 00:01:42.680
+tetapi cukup untuk memberitahu kode Anda bahwa sesuatu baru saja berubah.
+
+00:01:42.980 --> 00:01:43.900
+Inilah bagian yang perlu diingat.
+
+00:01:43.900 --> 00:01:46.580
+Sebuah peristiwa tidak melakukan pekerjaan apapun yang membawa berita,
+
+00:01:46.680 --> 00:01:49.500
+dan di tempat lain sepotong kode membaca berita tersebut dalam menuruskan apa yang harus dilakukan.
+
+00:01:49.960 --> 00:01:53.080
+Pemisahan itulah yang memungkinkan sistem berbasis peristiwa untuk berkembang
+
+00:01:53.080 --> 00:01:54.440
+karena hal yang mengumumkan perubahan,
+
+00:01:54.560 --> 00:01:57.180
+dan hal yang bereaksi terhadapnya tidak harus berupa perangkat lunak yang sama.
+
+00:01:58.020 --> 00:02:01.100
+Setelah Anda melihat kejadian, dengan cara itu bagian yang hilang menjadi jelas.
+
+00:02:01.320 --> 00:02:04.560
+Sesuatu harus menangkap semua berita ini dan meneruskannya ke tempat yang tepat,
+
+00:02:05.020 --> 00:02:06.680
+dan tugas itu adalah milik Azure Event Grid.
+
+00:02:07.340 --> 00:02:08.620
+Apa sebenarnya Azure Event Grid itu?
+
+00:02:08.620 --> 00:02:12.740
+Tugas itu menangkap kejadian dan meruskannya adalah persis apa yang dilakukan Azure Event Grid.
+
+00:02:12.740 --> 00:02:16.580
+Ini adalah layanan terbit langganan yang dikelola sepenuhnya untuk mendistribusikan pesan,
+
+00:02:16.700 --> 00:02:18.820
+dan Microsoft membangunnya untuk aplikasi berbasis kejadian.
+
+00:02:19.380 --> 00:02:21.340
+Dikelola sepenuhnya berarti Anda tidak perlu menjalankan server.
+
+00:02:21.760 --> 00:02:23.180
+Anda membuat beberapa sumber daya,
+
+00:02:23.360 --> 00:02:25.900
+dan Azure menjaga layanan tetap berjalan dan berskala di balik layan.
+
+00:02:26.460 --> 00:02:28.360
+Jika Anda ingin gambarannya, bayangkan kantor post.
+
+00:02:29.160 --> 00:02:31.680
+Penerbit melitipkan berita, Event Grid menyortirnya,
+
+00:02:32.040 --> 00:02:34.080
+dan pelanggan mendapatkan tepat item yang mereka daftarkan.
+
+00:02:34.400 --> 00:02:38.380
+Tidak ada yang perlu tahu alamat orang lain karena kantor penyortiran yang menangani penyerahan.
+
+00:02:38.860 --> 00:02:40.120
+Kejadian masuk melalui dua pintu.
+
+00:02:40.120 --> 00:02:43.840
+Aplikasi dan layanan biasanya mengirimkannya melalui HTTP yang merupakan bahasa yang sama
+
+00:02:43.840 --> 00:02:46.000
+dengan yang digunakan peramban Anda untuk berbicara dengan situs web.
+
+00:02:46.060 --> 00:02:49.460
+Perangkat seperti sensor di lantai pabrik dapat mengirimkannya melalui MQTT,
+
+00:02:49.760 --> 00:02:52.620
+protokol ringan yang dibuat untuk pesan kecil dan koneksi yang tidak stabil.
+
+00:02:53.400 --> 00:02:56.660
+Untuk pandangan pertama, Anda hanya perlu tahu bahwa kedua pintu mengarah ke kantor penyortirannya.
+
+00:02:57.300 --> 00:02:58.380
+Ada bahasa bersama di baliknya juga.
+
+00:02:59.080 --> 00:03:00.360
+Event Grid mendukung cloud event,
+
+00:03:00.520 --> 00:03:02.360
+standar terbuka untuk mendeskripsikan kejadian,
+
+00:03:02.360 --> 00:03:06.320
+sehingga sistem yang dibangun oleh satu tim dapat menyerahkan kejadian ke sistem yang dibangun oleh tim lain dan memahami.
+
+00:03:06.940 --> 00:03:08.220
+Itu lebih penting daripada kedengarannya.
+
+00:03:08.640 --> 00:03:12.100
+Karena standar adalah hal yang mencegah setiap integrasi berubah menjadi pekerjaan terjemahan custom.
+
+00:03:12.480 --> 00:03:13.960
+Ini juga berskala tanpa Anda perlu mikirkannya.
+
+00:03:14.620 --> 00:03:17.300
+Anda tidak perlu menentukan ukuran server atau menebak kapasitas.
+
+00:03:17.580 --> 00:03:19.880
+Karena layanan menangani itu seiring pertumbuhan kejadian Anda
+
+00:03:19.880 --> 00:03:22.860
+yang merupakan jenis pekerjaan yang baru Anda sadari setelah harus melakukannya secara manual.
+
+00:03:23.300 --> 00:03:25.320
+Takkan bagian ini lebih awal karena akan mencegah kebingungan di kemudian hari.
+
+00:03:25.880 --> 00:03:27.180
+Event Grid adalah layanan pengiriman,
+
+00:03:27.180 --> 00:03:28.920
+bukan tempat di mana logika bisnis Anda berada.
+
+00:03:28.920 --> 00:03:34.420
+Satu-satunya tugasnya adalah membawa kejadian dari sistem yang memproduksinya ke sistem yang mengonsumsinya.
+
+00:03:35.720 --> 00:03:36.540
+Istilah yang Anda perlukan.
+
+00:03:36.980 --> 00:03:38.880
+Untuk menggunakan Event Grid Anda hanya perlu istilah-istilah ini.
+
+00:03:39.300 --> 00:03:42.540
+Setelah ini dipahami, sebagian besar dokumentasi tidak lagi terasa seperti bahasa asing.
+
+00:03:43.080 --> 00:03:44.140
+Yang pertama adalah kita temui.
+
+00:03:44.760 --> 00:03:48.020
+Ini adalah catatan bahwa sesuatu terjadi dengan sumber waktu dan ID unik.
+
+00:03:48.840 --> 00:03:49.820
+Yang kedua adalah penerbit.
+
+00:03:50.340 --> 00:03:52.980
+Penerbit adalah aplikasi yang mengirimkan kejadian ke Event Grid
+
+00:03:52.980 --> 00:03:55.300
+dan sumber kejadian adalah tempat di mana hal itu sebenarnya terjadi.
+
+00:03:55.300 --> 00:03:56.680
+Seringkali mereka ada sistem yang sama.
+
+00:03:56.680 --> 00:03:59.200
+Akun penyimpanan menerbitkan kejadian saat sebuah berkas tiba
+
+00:03:59.200 --> 00:04:01.220
+dan itu juga merupakan sumber dari kejadian tersebut,
+
+00:04:01.340 --> 00:04:02.880
+jadi kedua kata itu merujuk pada hal yang hampir sama.
+
+00:04:03.000 --> 00:04:03.780
+Yang ketiga adalah topik.
+
+00:04:04.180 --> 00:04:08.020
+Topik adalah saluran yang menampung kejadian terkait dan tempat Anda memublikasikannya.
+
+00:04:08.680 --> 00:04:11.140
+Anda biasanya akan membuat satu topik untuk sekelompok kejadian terkait
+
+00:04:11.140 --> 00:04:13.040
+sehingga semua hal tentang pesanan Anda masuk ke satu tempat
+
+00:04:13.040 --> 00:04:14.540
+dan semua tentang file Anda masuk ke tempat lain.
+
+00:04:14.720 --> 00:04:15.700
+Yang keempat adalah lang kejadian.
+
+00:04:15.920 --> 00:04:17.340
+Dan ini adalah bagian yang menjalankan pekerjaan.
+
+00:04:17.580 --> 00:04:19.360
+Langganan adalah instruksi Anda ke Event Grid
+
+00:04:19.360 --> 00:04:21.480
+yang menyatakan kejadian mana pada topik tersebut yang Anda pedulikan
+
+00:04:21.480 --> 00:04:22.540
+dan ke mana harus mengirimkan.
+
+00:04:22.540 --> 00:04:23.940
+Pemfilteran juga ada di sini
+
+00:04:23.940 --> 00:04:27.240
+karena langganan dapat memilih kejadian berdasarkan tipe atau subjek
+
+00:04:27.240 --> 00:04:30.160
+sehingga penanganan untuk faktur hanya dapat mendengarkan file yang masuk ke satu folder.
+
+00:04:30.640 --> 00:04:33.060
+Kemudian ada penanganan yang sederhananya merupakan tempat kejadian yang tersebut.
+
+00:04:33.420 --> 00:04:35.800
+Penanganan bisa berupa webhook yang hanya berupa URL
+
+00:04:35.800 --> 00:04:37.740
+untuk menerima permintaan atau layanan Azure
+
+00:04:37.740 --> 00:04:40.400
+seperti functions, even hub, service bus, atau antrean penyimpanan.
+
+00:04:41.200 --> 00:04:43.080
+Satu contoh menunjukkan bagaimana istilah-istilah yang terhubung.
+
+00:04:43.660 --> 00:04:45.280
+Mari kita ikuti satu file dari awal hingga akhir.
+
+00:04:46.200 --> 00:04:47.720
+Sebuah file tiba di akun penyimpanan
+
+00:04:47.720 --> 00:04:51.060
+sehingga layanan penyimpanan memublikasikan kejadian blob dibuat ke sebuah topik.
+
+00:04:51.060 --> 00:04:54.500
+Langganan pada topik tersebut diatur untuk hanya menerima kejadian blob dibuat
+
+00:04:54.500 --> 00:04:55.800
+sehingga ia mengabaikan yang lainnya.
+
+00:04:56.280 --> 00:04:58.700
+Langganan tersebut mengarah ke fungsi Azure dan fungsi itu aktif
+
+00:04:58.700 --> 00:05:01.840
+membaca kejadian tersebut dan melakukan apapun yang Anda perintahkan terhadap file itu.
+
+00:05:02.040 --> 00:05:03.360
+Itu adalah empat istilah dan satu rantai rap.
+
+00:05:03.700 --> 00:05:05.380
+Perhatikan pemisahan antara topik dan langgan.
+
+00:05:06.000 --> 00:05:07.860
+Satu topik dapat memberimakan banyak langganan
+
+00:05:07.860 --> 00:05:10.160
+sehingga kejadian yang sama dapat mencapai penulis basis data,
+
+00:05:10.280 --> 00:05:12.260
+layanan notifikasi, dan log audit sekaligus.
+
+00:05:12.920 --> 00:05:15.420
+Penerbit tidak perlu tahu berapa banyak hal yang peduli dengan beritanya
+
+00:05:15.420 --> 00:05:18.000
+dan setiap pelanggan dapat memilih apa yang ingin didengarkannya.
+
+00:05:18.000 --> 00:05:20.900
+Istilah-istilah yang sama ini muncul dalam sistem kejadian di luar Azure
+
+00:05:20.900 --> 00:05:23.440
+jadi mempelajarinya di sini dapat diterapkan ke hampir semua alat
+
+00:05:23.440 --> 00:05:24.640
+berbasis kejadian yang Anda gunakan.
+
+00:05:25.300 --> 00:05:27.160
+Sebelum kita lanjut, ada satu hal yang perlu diperhatikan
+
+00:05:27.160 --> 00:05:28.800
+karena ini mengubah cara Anda bekerja dengan semuanya.
+
+00:05:29.840 --> 00:05:30.520
+Tiga jenis topik.
+
+00:05:31.080 --> 00:05:32.080
+Inilah kejutan yang saya sebutkan tadi.
+
+00:05:32.540 --> 00:05:33.920
+Anda tidak selalu membangun topiknya sendiri
+
+00:05:33.920 --> 00:05:36.060
+karena Azure menyediakan beberapa topik yang siap digunakan.
+
+00:05:36.860 --> 00:05:39.240
+Topik sistem adalah topik bawaan yang mewakili kejadian
+
+00:05:39.240 --> 00:05:40.740
+yang dipublikasikan oleh layanan Azure.
+
+00:05:41.560 --> 00:05:44.460
+Jika Anda ingin bereaksi terhadap file di akun penyimpanan
+
+00:05:44.460 --> 00:05:46.520
+pesan di event hubs atau kunci di keyfall
+
+00:05:46.520 --> 00:05:49.660
+topik sistem sudah tahu cara mengumumkan perubahan tersebut.
+
+00:05:50.620 --> 00:05:52.740
+Lebih dari 20 layanan Azure mendukung ini
+
+00:05:52.740 --> 00:05:55.940
+yang mencakup sebagian besar kejadian yang akan diperdulikan oleh pemula.
+
+00:05:56.400 --> 00:05:57.560
+Satu detail sering mengejutkan orang.
+
+00:05:58.080 --> 00:06:00.380
+Hanya layanan Azure yang dapat memublikasikan ke topik sistem
+
+00:06:00.380 --> 00:06:03.660
+jadi tidak ada titik akhir dan tidak ada kunci akses bagi Anda untuk memublikasikan.
+
+00:06:03.980 --> 00:06:05.400
+Anda tidak memublikasikan ke dalam topik sistem.
+
+00:06:05.680 --> 00:06:07.760
+Anda berlangganan topik tersebut dan biarkan Azure yang memberikan beri.
+
+00:06:07.760 --> 00:06:09.760
+Topik sistem juga memiliki bonus kecil
+
+00:06:09.760 --> 00:06:11.180
+karena Azure yang mengelolanya
+
+00:06:11.180 --> 00:06:13.100
+Anda dapat mengatur pementauan dan peringatan
+
+00:06:13.100 --> 00:06:16.300
+jika terjadi ketegalan publikasi atau pengiriman tanpa harus membangunnya sendiri.
+
+00:06:16.900 --> 00:06:19.080
+Topik custom adalah topik yang Anda buat sendiri untuk aplikasi Anda.
+
+00:06:19.600 --> 00:06:22.120
+Topik custom merupakan sumber daya tersendiri dengan titik akhirnya sendiri
+
+00:06:22.120 --> 00:06:24.800
+sehingga aplikasi Anda dan aplikasi Anda dapat memublikasikan peristiwa ke dalamnya
+
+00:06:24.800 --> 00:06:25.800
+dan apapun dapat berlangganan.
+
+00:06:25.960 --> 00:06:29.340
+Jika Anda sedang membangun sesuatu dan ingin bagian lain dari sistem Anda bereaksi terhadapnya
+
+00:06:29.340 --> 00:06:30.380
+inilah pintu yang akan Anda gunak.
+
+00:06:30.580 --> 00:06:31.920
+Topik mitra menangani kasus ketiga
+
+00:06:31.920 --> 00:06:33.860
+yaitu peristiwa yang berasal dari luar Microsoft
+
+00:06:33.860 --> 00:06:35.660
+melalui fitur yang disebut peristiwa mitra.
+
+00:06:37.760 --> 00:06:40.180
+Microsoft Grab dapat memublikasikan peristiwa mereka ke event grid
+
+00:06:40.180 --> 00:06:42.120
+dan Anda dapat berlangganan dengan cara yang sama
+
+00:06:42.120 --> 00:06:43.400
+seperti berlangganan hal lainnya.
+
+00:06:44.620 --> 00:06:45.960
+Di antara ketiganya polanya sederhana.
+
+00:06:46.780 --> 00:06:48.020
+Topik sistem berasal dari Azure
+
+00:06:48.020 --> 00:06:49.760
+Topik custom berasal dari kode Anda
+
+00:06:49.760 --> 00:06:51.940
+dan topik mitra berasal dari penyedia luar.
+
+00:06:52.520 --> 00:06:53.780
+Ketiganya berakhir di tempat yang sama
+
+00:06:53.780 --> 00:06:56.320
+yaitu langganan peristiwa yang menentukan kemana peristiwa tersebut agenik.
+
+00:06:56.540 --> 00:06:58.260
+Dalam prakteknya Anda seringkali tidak perlu membangun.
+
+00:06:58.400 --> 00:07:01.920
+Anda cukup mencari topik sistem yang sudah menyiarkan perubahan yang Anda perlukan
+
+00:07:01.920 --> 00:07:04.100
+arahkan langganan ke penangan Anda lalu selesai
+
+00:07:04.100 --> 00:07:05.380
+dorong atau tarik.
+
+00:07:05.720 --> 00:07:06.840
+Sekarang setelah peristiwa mengalir
+
+00:07:06.840 --> 00:07:09.540
+keputusan berikutnya adalah bagaimana peristiwa tersebut mencapai aplikasi Anda
+
+00:07:09.540 --> 00:07:10.640
+dan event grid memberikan Anda jawab.
+
+00:07:11.040 --> 00:07:12.840
+Pengiriman dorong push adalah cara standar untuk mengikirkan.
+
+00:07:13.400 --> 00:07:15.060
+Anda menentukan tujuan dalam melangganan peristiwa
+
+00:07:15.060 --> 00:07:18.200
+dan event grid akan mengirimkan peristiwa ke tujuan tersebut saat tiba.
+
+00:07:19.080 --> 00:07:20.680
+Ini adalah metode yang biasanya Anda inginkan
+
+00:07:20.680 --> 00:07:22.540
+karena menghilangkan proses polling yang kita bahas sebelumnya.
+
+00:07:22.800 --> 00:07:24.080
+Anda berhenti bertanya dan mulai menerima.
+
+00:07:24.520 --> 00:07:25.840
+Pengiriman tarik pool bekerja sebaliknya.
+
+00:07:26.260 --> 00:07:28.160
+Bukan event grid yang mengirimkan peristiwa kepada Anda
+
+00:07:28.160 --> 00:07:30.240
+melainkan aplikasi Anda yang terhubung ke event grid
+
+00:07:30.240 --> 00:07:31.380
+dan membaca peristiwa saat siap.
+
+00:07:31.700 --> 00:07:32.840
+Aplikasi mengambil sekumpulan data
+
+00:07:32.840 --> 00:07:34.800
+Anda melakukan konfirmasi pada data yang selesai diproses
+
+00:07:34.800 --> 00:07:35.960
+dan dapat merilis sisanya untuk nanti.
+
+00:07:36.220 --> 00:07:38.740
+Ini seperti perbedaan antara surat yang didorong melalui pintu Anda
+
+00:07:38.740 --> 00:07:40.700
+dan kotak surat yang Anda periksa sesuai jadwal Anda sendiri.
+
+00:07:40.960 --> 00:07:42.240
+Jadi setiap mode memiliki kegunaan pasal.
+
+00:07:42.580 --> 00:07:45.360
+Mode dorong adalah pilihan tepat ketika aplikasi Anda dapat menerima permintaan
+
+00:07:45.360 --> 00:07:47.140
+di titik akhir dan Anda ingin menggunakannya begitu ada perubahan.
+
+00:07:47.340 --> 00:07:49.780
+Mode tarik lebih cocok jika aplikasi Anda tidak selalu berjalan,
+
+00:07:49.920 --> 00:07:52.180
+jika Anda hanya ingin memproses peristiwa pada waktu tertentu,
+
+00:07:52.300 --> 00:07:53.680
+atau jika Anda memerlukan jaringan privat.
+
+00:07:53.960 --> 00:07:56.160
+Tautan privat yang menjauhkan lalu lintas dari internet publik
+
+00:07:56.160 --> 00:07:58.040
+dapat digunakan dengan pengiriman tarik tetapi tidak dengan.
+
+00:07:58.360 --> 00:07:59.820
+Pengiriman tarik memiliki satu kegunaan lagi.
+
+00:07:59.940 --> 00:08:01.340
+Karena konsumen terhubung ke event grid,
+
+00:08:01.460 --> 00:08:03.780
+Anda dapat menambahkan lebih banyak konsumen untuk membaca data lebih cepat.
+
+00:08:04.180 --> 00:08:06.960
+Jadi satu langganan bisa melayani satu aplikasi kecil atau seluruh armada.
+
+00:08:07.440 --> 00:08:08.380
+Ada satu hal penting di sini.
+
+00:08:08.920 --> 00:08:11.360
+Pengiriman pool bekerja dengan topik di dalam namespace event grid
+
+00:08:11.360 --> 00:08:13.040
+yang merupakan model sumber daya yang lebih baru,
+
+00:08:13.200 --> 00:08:16.400
+jadi pengaturannya sedikit berbeda dari topik custom dan sistem yang baru saja kita bahas.
+
+00:08:17.520 --> 00:08:20.120
+Jika Anda baru memulai dan aplikasi Anda dapat menampilkan endpoint,
+
+00:08:20.300 --> 00:08:21.720
+post biasa menjadi jalur yang lebih sederhan.
+
+00:08:21.900 --> 00:08:23.220
+Jika Anda tidak yakin, Anda tes cepat.
+
+00:08:23.220 --> 00:08:25.860
+Tanyakan apakah aplikasi Anda dapat menerima permintaan kapan saja.
+
+00:08:26.180 --> 00:08:27.340
+Jika bisa, post adalah pilihannya.
+
+00:08:27.800 --> 00:08:29.540
+Jika tidak bisa atau jika Anda menginginkan kontrol,
+
+00:08:29.660 --> 00:08:30.200
+pool adalah jawaban.
+
+00:08:31.180 --> 00:08:33.740
+Saat pengiriman gagal, ada percobaan ulang dan death lettering.
+
+00:08:34.480 --> 00:08:36.920
+Kekhawatiran yang dimiliki hampir setiap pemula adalah wajar,
+
+00:08:37.100 --> 00:08:40.220
+yaitu tentang apa yang terjadi jika handler mati tepat saat peristiwa muncul.
+
+00:08:40.960 --> 00:08:42.560
+Wajib lu berasumsi bahwa peristiwa tersebut akan hilang.
+
+00:08:43.080 --> 00:08:46.120
+Jawaban singkatnya tidak dan keandalan itulah alasan utama orang memilih event grid.
+
+00:08:46.500 --> 00:08:48.000
+Event grid mengirimkan setidaknya sekali
+
+00:08:48.000 --> 00:08:49.540
+dan terus mencoba saat ada yang tidak berat.
+
+00:08:49.540 --> 00:08:52.120
+Ia menunggu 30 detik untuk respons dari handler Anda.
+
+00:08:52.120 --> 00:08:53.360
+Dan jika tidak ada balasan,
+
+00:08:53.660 --> 00:08:54.900
+ia menganggap pengiriman itu gagal
+
+00:08:54.900 --> 00:08:56.840
+dan mengantarkan peristiwa untuk percobaan berikutnya.
+
+00:08:57.160 --> 00:09:00.320
+Percobaan tersebut melambat seiring waktu
+
+00:09:00.320 --> 00:09:01.780
+seperti ketukan di pintu yang jadanya semuanya.
+
+00:09:02.240 --> 00:09:03.840
+Event grid mencoba lagi setelah 10 detik,
+
+00:09:03.940 --> 00:09:04.720
+lalu 30 detik,
+
+00:09:04.920 --> 00:09:05.600
+lalu 1 menit,
+
+00:09:05.960 --> 00:09:06.620
+lalu 5 menit,
+
+00:09:07.300 --> 00:09:07.680
+lalu 10,
+
+00:09:08.020 --> 00:09:08.740
+lalu 30 menit,
+
+00:09:09.100 --> 00:09:09.740
+lalu 1 jam,
+
+00:09:09.960 --> 00:09:10.440
+lalu 3 jam,
+
+00:09:10.940 --> 00:09:11.300
+lalu 6,
+
+00:09:11.360 --> 00:09:13.180
+dan akhirnya setiap 12 jam hingga 1 hari penuh.
+
+00:09:13.580 --> 00:09:15.060
+Anda dapat menyesuaikan dua pengaturan pada perlagu.
+
+00:09:15.060 --> 00:09:17.140
+Yang pertama adalah jumlah percobaan maksimum
+
+00:09:17.140 --> 00:09:19.220
+yang dapat Anda tetapkan dari 1 hingga 30
+
+00:09:19.220 --> 00:09:20.560
+dan standarnya adalah 30.
+
+00:09:20.560 --> 00:09:22.260
+Yang kedua adalah time to live,
+
+00:09:22.480 --> 00:09:23.700
+yaitu berapa lama suatu peristiwa
+
+00:09:23.700 --> 00:09:25.260
+tetap memenuhi syarat untuk pengiriman
+
+00:09:25.260 --> 00:09:27.380
+diatur antara 1 hingga 1.440 menit
+
+00:09:27.380 --> 00:09:29.020
+dan standarnya juga 24 jam.
+
+00:09:29.880 --> 00:09:31.020
+Batas mana pun yang tercapai lebih dulu
+
+00:09:31.020 --> 00:09:31.960
+akan menghentikan pengiriman.
+
+00:09:32.540 --> 00:09:33.340
+Satu detail penting di sini,
+
+00:09:34.100 --> 00:09:35.460
+hanya serangkaian respons berbatas
+
+00:09:35.460 --> 00:09:36.480
+yang dihitung sebagai sukses,
+
+00:09:36.620 --> 00:09:38.660
+yaitu kode 200 hingga 200 hingga 200.
+
+00:09:39.000 --> 00:09:40.640
+Apapun di luar rentang itu adalah kegagalan
+
+00:09:40.640 --> 00:09:41.540
+dan akan dicoba ulang.
+
+00:09:42.000 --> 00:09:43.600
+Beberapa kegagalan sama sekali tidak layak untuk dicoba.
+
+00:09:44.000 --> 00:09:44.680
+Permintaan buruk,
+
+00:09:44.800 --> 00:09:45.660
+pilot yang terlalu besar
+
+00:09:45.660 --> 00:09:46.560
+atau respons terlarang
+
+00:09:46.560 --> 00:09:47.380
+tidak akan pernah berhasil
+
+00:09:47.380 --> 00:09:48.780
+jadi event grid melewati percobaan ulang
+
+00:09:48.780 --> 00:09:50.180
+dan langsung beralih ke keputusan berikutnya.
+
+00:09:50.500 --> 00:09:51.000
+Secara default,
+
+00:09:51.100 --> 00:09:52.660
+keputusan itu adalah membawa peristiwa tersebut.
+
+00:09:52.780 --> 00:09:53.760
+Itulah mengapa bagian terakhir ini.
+
+00:09:53.920 --> 00:09:55.460
+Dead Ratering adalah jaring pengamannya.
+
+00:09:55.920 --> 00:09:57.520
+Fitur ini mati kecuali Anda mengaktifkannya
+
+00:09:57.520 --> 00:09:58.580
+dan saat Anda mengaktifkannya,
+
+00:09:58.640 --> 00:09:59.820
+Anda mengaktifkannya ke konten penyimpan.
+
+00:10:00.160 --> 00:10:01.680
+Setiap kejadian tidak dapat dikirimkan
+
+00:10:01.680 --> 00:10:03.300
+akan diparkir di sana alih-alih hilang
+
+00:10:03.300 --> 00:10:04.640
+sehingga Anda dapat membukanya nanti
+
+00:10:04.640 --> 00:10:05.480
+melihat apa yang salah
+
+00:10:05.480 --> 00:10:07.540
+dan memutarnya kembali setelah penangan Anda kembali normal.
+
+00:10:07.800 --> 00:10:09.360
+Jaring pengaman itu hadir dengan jadah singkat
+
+00:10:09.360 --> 00:10:10.920
+sekitar 5 menit sebelum kejadian tersebut
+
+00:10:10.920 --> 00:10:11.740
+tersimpan di penyimpanan.
+
+00:10:11.740 --> 00:10:13.580
+Jika konten hilang selama berjam-jam,
+
+00:10:13.680 --> 00:10:14.600
+kejadian tersebut akan dihak.
+
+00:10:15.020 --> 00:10:16.340
+Jadi siapkanlah semuanya mengandalkannya.
+
+00:10:17.000 --> 00:10:18.620
+Terdapat dua peringatan penting terkait pengaturan ini.
+
+00:10:19.320 --> 00:10:21.540
+Event Grid tidak menjanjikan kejadian tiba secara berurutan
+
+00:10:21.540 --> 00:10:22.700
+sehingga kejadian yang lebih baru
+
+00:10:22.700 --> 00:10:23.840
+bisa muncul sebelum yang lebih lama.
+
+00:10:24.200 --> 00:10:25.280
+Dan pengiriman setidaknya sekali
+
+00:10:25.280 --> 00:10:27.300
+berarti penangan Anda mungkin melihat kejadian yang sama dua kali
+
+00:10:27.300 --> 00:10:28.620
+jadi bijaklah membuat penangan yang aman
+
+00:10:28.620 --> 00:10:29.660
+untuk dijalankan lebih dari sekarang.
+
+00:10:29.820 --> 00:10:30.500
+Poin pentingnya sederhana.
+
+00:10:31.000 --> 00:10:32.120
+Anda mendapatkan percobaan ulang secara ini.
+
+00:10:32.500 --> 00:10:33.840
+Anda dapat menambahkan jaring pengaman
+
+00:10:33.840 --> 00:10:34.860
+untuk kegagalan serius
+
+00:10:34.860 --> 00:10:35.900
+dan Anda merancang penangan
+
+00:10:35.900 --> 00:10:37.800
+agar kejadian duplikat tidak merusak apapun.
+
+00:10:38.520 --> 00:10:40.700
+Event Grid versus Service Bus versus Event Hubs.
+
+00:10:41.480 --> 00:10:42.120
+Dengan semua itu,
+
+00:10:42.280 --> 00:10:43.640
+kita akhirnya bisa menjawab pertanyaan
+
+00:10:43.640 --> 00:10:45.020
+yang membuat hampir semua orang bingung
+
+00:10:45.020 --> 00:10:47.420
+karena ketiga layanan ini sering disebutkan bersamaan
+
+00:10:47.420 --> 00:10:48.900
+hingga mulai terlihat samaan.
+
+00:10:50.260 --> 00:10:51.380
+Cara untuk membedakannya adalah
+
+00:10:51.380 --> 00:10:53.580
+dengan berhenti menganggapnya sebagai tiga versi dari satu lain.
+
+00:10:54.220 --> 00:10:55.520
+Ketiganya memiliki tugas berbeda
+
+00:10:55.520 --> 00:10:56.740
+dan masing-masing sangat ahli di bidang.
+
+00:10:57.300 --> 00:10:59.260
+Azure Event Grid menangani perhutian kejadian reaktif.
+
+00:10:59.940 --> 00:11:02.000
+Tujuan utamanya adalah bereaksi terhadap perubahan status
+
+00:11:02.000 --> 00:11:04.520
+dan ia berurusan dengan kejadian yang merupakan notifikasi diskret.
+
+00:11:04.520 --> 00:11:06.900
+Anda memilih Event Grid saat sesuatu terjadi
+
+00:11:06.900 --> 00:11:08.500
+dan Anda ingin kode yang tepat merespons,
+
+00:11:08.580 --> 00:11:09.900
+terutama dalam pengaturan tanpa server
+
+00:11:09.900 --> 00:11:11.180
+di mana Anda tidak ingin mengelola layanan.
+
+00:11:12.300 --> 00:11:13.700
+Azure Event Hubs menangani streaming
+
+00:11:13.700 --> 00:11:14.860
+dan penyerapan data besar.
+
+00:11:15.520 --> 00:11:17.080
+Layanan ini menangani aliran kejadian
+
+00:11:17.080 --> 00:11:19.040
+yang merupakan rangkaian kejadian berurutan waktu
+
+00:11:19.040 --> 00:11:20.980
+dan dirancang untuk menerima jutaan kejadian pertik.
+
+00:11:21.220 --> 00:11:22.220
+Event Hubs sangat berguna
+
+00:11:22.220 --> 00:11:23.920
+saat Anda memiliki aliran log telemetry
+
+00:11:23.920 --> 00:11:26.280
+atau pembacaan sensor yang ingin dianalisis secara real-time
+
+00:11:26.280 --> 00:11:27.260
+atau disimpan untuk nanti.
+
+00:11:28.140 --> 00:11:29.240
+Lalu ada Azure Service Bus
+
+00:11:29.240 --> 00:11:31.300
+yang menangani pengiriman pesan transaksional perusahaan.
+
+00:11:31.720 --> 00:11:33.460
+Layanan ini menangani pesan yang merupakan payload
+
+00:11:33.460 --> 00:11:34.660
+bernilai tinggi dan dirancang
+
+00:11:34.660 --> 00:11:36.300
+untuk pemrosesan pesanan transaksi keuangan
+
+00:11:36.300 --> 00:11:37.560
+dan alur kerja di mana pesan yang hilang
+
+00:11:37.560 --> 00:11:38.140
+tidak dapat diterima.
+
+00:11:38.840 --> 00:11:40.300
+Service Bus adalah alat yang tepat
+
+00:11:40.300 --> 00:11:41.480
+ketika pekerjaan itu sendiri
+
+00:11:41.480 --> 00:11:42.880
+harus diproses secara andal
+
+00:11:42.880 --> 00:11:44.760
+dan notifikasi saja tidak cukup.
+
+00:11:45.220 --> 00:11:46.360
+Perbedaannya terlihat pada detailnya.
+
+00:11:46.800 --> 00:11:48.240
+Event Grid tidak memberikan jaminan urutan
+
+00:11:48.240 --> 00:11:49.620
+dan Service Bus dapat menjaga urutan
+
+00:11:49.620 --> 00:11:50.460
+masuk pertama-keluar pertama
+
+00:11:50.460 --> 00:11:50.960
+menggunakan sesi
+
+00:11:50.960 --> 00:11:52.100
+sementara Event Hubs menggunakan sesi
+
+00:11:52.100 --> 00:11:54.000
+sementara Event Hubs mengurutkan kejadian dalam partisi.
+
+00:11:54.180 --> 00:11:55.320
+Transaksi dan deteksi duplikat
+
+00:11:55.320 --> 00:11:56.300
+adalah fitur Service Bus
+
+00:11:56.300 --> 00:11:58.140
+sedangkan penangkapan dan pemutaran ulang kemampuan
+
+00:11:58.140 --> 00:11:58.880
+untuk memutar kembali
+
+00:11:58.880 --> 00:12:00.640
+dan memproses ulang aliran milik Event Hubs.
+
+00:12:01.240 --> 00:12:02.220
+Penyimpanan pesan gagal
+
+00:12:02.220 --> 00:12:03.920
+data tering ada di Event Grid dan Service Bus
+
+00:12:03.920 --> 00:12:04.700
+tetapi tidak Event Hubs.
+
+00:12:05.180 --> 00:12:06.660
+Mereka bahkan menggunakan bahasa yang berbeda dibanding.
+
+00:12:07.180 --> 00:12:09.240
+Event Grid menggunakan HTTP dan MQTT.
+
+00:12:09.960 --> 00:12:11.680
+Event Hubs menggunakan Kafka dan HTTP.
+
+00:12:12.280 --> 00:12:13.640
+Dan Service Bus juga menggunakan HTTP.
+
+00:12:14.400 --> 00:12:16.340
+Anda jarang memilih layanan berdasarkan protokol
+
+00:12:16.340 --> 00:12:18.100
+tetapi ini menjelaskan mengapa alat yang dibuat
+
+00:12:18.100 --> 00:12:19.360
+untuk Kafka bisa masuk ke Event Hubs
+
+00:12:19.360 --> 00:12:20.060
+dengan begitu mulus.
+
+00:12:20.560 --> 00:12:22.160
+Hal yang paling berguna untuk diketahui adalah
+
+00:12:22.160 --> 00:12:23.440
+bahwa layanan ini bukanlah pesaing.
+
+00:12:23.820 --> 00:12:25.000
+Mereka dirancang untuk berdampingan.
+
+00:12:25.480 --> 00:12:26.960
+Contoh dari Microsoft sendiri adalah
+
+00:12:26.960 --> 00:12:28.700
+toko daringnya menggunakan Service Bus
+
+00:12:28.700 --> 00:12:29.760
+untuk memproses pesanan,
+
+00:12:29.940 --> 00:12:31.540
+Event Hubs untuk menangkap telemetri situs,
+
+00:12:31.620 --> 00:12:33.200
+dan Event Grid untuk bereaksi terhadap peristiwa
+
+00:12:33.200 --> 00:12:34.060
+seperti pengiriman barang.
+
+00:12:34.300 --> 00:12:35.060
+Itu adalah tiga layanan,
+
+00:12:35.180 --> 00:12:36.040
+tiga pekerjaan, dan satu sistem.
+
+00:12:36.380 --> 00:12:37.580
+Layanan lainnya bahkan saling memberi masuk.
+
+00:12:37.960 --> 00:12:39.540
+Sebuah langganan bisa mengirim peristiwa
+
+00:12:39.540 --> 00:12:40.960
+langsung ke Event Hubs atau Service Bus.
+
+00:12:41.260 --> 00:12:42.900
+Jadi Event Grid sering menjadi pintu depan
+
+00:12:42.900 --> 00:12:44.140
+yang menyerahkan pekerjaan ke layanan
+
+00:12:44.140 --> 00:12:45.000
+yang memang dibuat untuk itu.
+
+00:12:45.360 --> 00:12:47.020
+Jadi lain kali seseorang menyebut Event Driven
+
+00:12:47.020 --> 00:12:48.000
+dan mencantumkan ketiganya,
+
+00:12:48.140 --> 00:12:48.920
+Anda bisa memposisikan mereka.
+
+00:12:49.720 --> 00:12:51.520
+Event Grid mengumumumkan aliran Event Hubs
+
+00:12:51.520 --> 00:12:53.160
+dan Service Bus menyampaikan pekerjaan
+
+00:12:53.160 --> 00:12:53.880
+yang harus ditangani.
+
+00:12:54.720 --> 00:12:55.920
+Sebuah gambar sederhana untuk dingin.
+
+00:12:56.260 --> 00:12:57.180
+Berikut ada satu gambaran
+
+00:12:57.180 --> 00:12:57.840
+yang menyatukan semuanya.
+
+00:12:58.240 --> 00:12:59.680
+Sebuah file mendarat di akun penyimpanan
+
+00:12:59.680 --> 00:13:01.480
+dan Azure Storage menerbitkan sebuah peristiwa.
+
+00:13:01.900 --> 00:13:03.340
+Sebuah topik sistem menampung bersebut tersebut.
+
+00:13:03.880 --> 00:13:05.520
+Sebuah langganan memfilter untuk blob created
+
+00:13:05.520 --> 00:13:06.700
+dan Azure Function mengambilnya
+
+00:13:06.700 --> 00:13:08.220
+serta melakukan pekerjaannya.
+
+00:13:08.800 --> 00:13:09.600
+Baca kembali rangkaian itu
+
+00:13:09.600 --> 00:13:10.560
+dan perhatikan apa yang dilakukan
+
+00:13:10.560 --> 00:13:11.360
+dan tidak dilakukan Event.
+
+00:13:11.640 --> 00:13:13.560
+Ia membawa kabar bahwa sesuatu telah terjadi
+
+00:13:13.560 --> 00:13:15.000
+dan ia sama sekali tidak menyentuh file it.
+
+00:13:15.340 --> 00:13:16.200
+Itulah keseluruhan perang.
+
+00:13:16.440 --> 00:13:17.540
+Event Grid memindahkan peristiwa
+
+00:13:17.540 --> 00:13:19.080
+dari tempat kejadian ke tempat yang membutuhkannya
+
+00:13:19.080 --> 00:13:19.920
+lalu ia menyingkir.
+
+00:13:20.460 --> 00:13:22.080
+Rangkaian itu adalah pola yang perlu diingat
+
+00:13:22.080 --> 00:13:23.720
+karena hampir setiap pengaturan Event Grid
+
+00:13:23.720 --> 00:13:25.300
+terlihat seperti versi dari pola tersebut.
+
+00:13:25.800 --> 00:13:27.280
+Namanya berubah dan pendanganannya berubah
+
+00:13:27.280 --> 00:13:28.320
+namun bentuknya tetap sama.
+
+00:13:28.740 --> 00:13:29.540
+Ingat juga perbedaannya.
+
+00:13:30.320 --> 00:13:31.580
+Jika Anda perlu mengirim pekerjaan
+
+00:13:31.580 --> 00:13:32.600
+yang harus diproses dengan andal
+
+00:13:32.600 --> 00:13:33.480
+itu adalah Service Bus.
+
+00:13:33.780 --> 00:13:34.900
+Jika Anda melakukan streaming data
+
+00:13:34.900 --> 00:13:36.260
+bervolume tinggi untuk bianalisis nanti
+
+00:13:36.260 --> 00:13:36.820
+itu adalah Event Hub.
+
+00:13:37.440 --> 00:13:38.940
+Dan jika Anda hanya butuh kode yang tepat
+
+00:13:38.940 --> 00:13:40.320
+untuk bereaksi saat sesuatu berubah
+
+00:13:40.320 --> 00:13:41.320
+itu adalah Event Grid.
+
+00:13:42.980 --> 00:13:44.360
+Ringkasan dan satu pertanyaan.
+
+00:13:44.860 --> 00:13:45.760
+Jadi inilah kesimpulan kita.
+
+00:13:45.760 --> 00:13:47.860
+Azure Event Grid adalah lapisan perlutean
+
+00:13:47.860 --> 00:13:49.100
+yang membawa berita tentang perubahan.
+
+00:13:49.740 --> 00:13:51.320
+Topik menampung peristiwa-peristiwa tersebut
+
+00:13:51.320 --> 00:13:53.000
+langganan memilih mana yang Anda pedulikan
+
+00:13:53.000 --> 00:13:54.300
+dan berangkat melakukan reaksi.
+
+00:13:54.900 --> 00:13:55.720
+Saat pengiriman gagal,
+
+00:13:55.840 --> 00:13:57.100
+percobaan ulang dan death lettering
+
+00:13:57.100 --> 00:13:58.480
+menjaga peristiwa agar tidak hilang.
+
+00:13:58.720 --> 00:13:59.280
+Sebelum Anda pergi,
+
+00:13:59.360 --> 00:14:00.280
+rendungkan satu pertanyaan ini.
+
+00:14:00.580 --> 00:14:02.180
+Lihat pekerjaan yang Anda lakukan hari ini
+
+00:14:02.180 --> 00:14:03.740
+dan temukan satu hal yang terus Anda periksa
+
+00:14:03.740 --> 00:14:04.960
+sesuai jadwal untuk berjaga-jaga
+
+00:14:04.960 --> 00:14:05.620
+jika ada yang berubah.
+
+00:14:05.740 --> 00:14:06.600
+Seperti apa minggu Anda
+
+00:14:06.600 --> 00:14:07.860
+jika sesuatu hanya memberitahu Anda
+
+00:14:07.860 --> 00:14:09.780
+saat itu terjadi alih Anda yang pergi memeriksanya?
+
+00:14:09.780 --> 00:14:11.660
+Jika Anda ingin terus menguasai perangkat
+
+00:14:11.660 --> 00:14:13.620
+dan pola pikir yang membentuk masa depan kerja,
+
+00:14:13.920 --> 00:14:15.780
+berlanggananlah ke M365FM.
+
+00:14:16.240 --> 00:14:17.000
+Terima kasih telah mendengarkan.

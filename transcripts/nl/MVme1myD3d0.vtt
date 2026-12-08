@@ -1,0 +1,589 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.480
+De Azure dienst die beginners het meest afschrikt, blijkt juist de eenvoudigste te zijn.
+
+00:00:03.660 --> 00:00:07.100
+Het heet Azure VP & Gateway en de naam klinkt zwaarder dan het in werkelijkheid is.
+
+00:00:07.320 --> 00:00:13.760
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:13.980 --> 00:00:19.940
+Vandaag ontrafelen we wat Azure VP & Gateway eigenlijk doet en wat het verschil is tussen site-to-site en point-to-site verbindingen.
+
+00:00:20.080 --> 00:00:25.220
+Aan het eind weet je welke gateway bij jouw situatie past en waarom de gekozen grote belangrijker is dan je denkt.
+
+00:00:25.520 --> 00:00:27.660
+Wat is Azure VP & Gateway nu eigenlijk?
+
+00:00:27.660 --> 00:00:31.160
+Laten we beginnen bij de basis, want de basis is eenvoudig.
+
+00:00:31.300 --> 00:00:37.120
+Azure VP & Gateway bouwt een versleutelde tunnel die verkeer vervoert tussen jouw Azure netwerk en een ander netwerk.
+
+00:00:37.320 --> 00:00:39.620
+En meestal is dat andere netwerk je kantoor.
+
+00:00:39.780 --> 00:00:46.260
+Het verkeer reist nog steeds over het openbare internet, maar is versleuteld zodat iedereen die meekijkt slechts ruis ziet in plaats van jouw data.
+
+00:00:46.500 --> 00:00:48.860
+Die versleuteling is de reden dat deze dienst bestaat.
+
+00:00:49.140 --> 00:00:54.580
+Zonder dat zou privéverkeer over het open internet sturen betekenen dat je elk netwerk tussen jou en Azure moet vertrouwen.
+
+00:00:54.580 --> 00:00:59.380
+Met versleuteling krijg je een privépad over een openbare weg en dat is de truc waarop deze dienst is gebouwd.
+
+00:00:59.520 --> 00:01:04.040
+Je vraagt je misschien af waarom het openbare internet er überhaupt toe doet, aangezien versleuteling al het zware werk verricht.
+
+00:01:04.220 --> 00:01:06.780
+Het eerlijke antwoord is dat het internet onvoorspelbaar is.
+
+00:01:06.960 --> 00:01:14.280
+Het is goedkoop en overal aanwezig, daarom is VP & Gateway het makkelijke startpunt voor de meeste teams, ook al is het niet het snelste of meest stabiele pad dat je kunt kopen.
+
+00:01:14.480 --> 00:01:16.720
+Het woord gateway zorgt bij mensen vaak voor verwarring.
+
+00:01:16.960 --> 00:01:20.680
+Het doet denken aan een fysieke box die je bestelt, aansluit en in een rack in een datacenter plaatst.
+
+00:01:20.680 --> 00:01:29.320
+Maar dat is het niet. Een Azure VP & Gateway bestaat uit twee of meer virtuele machines die Azure voor jou implementeert en beheert, verborgen achter een dienst die je nooit handmatig hoeft te patchen of herstarten.
+
+00:01:29.540 --> 00:01:35.660
+Die virtuele machines bevinden zich in een subnet dat je aanmaakt in je virtuele netwerk en dat subnet moet exact gateway subnet heten.
+
+00:01:35.840 --> 00:01:42.600
+Als je nieuw bent in Azure, een virtueel netwerk is jouw eigen privé netwerk in de cloud en on-premises is de afkorting voor je fysieke kantoor of datacenter.
+
+00:01:42.800 --> 00:01:48.060
+Het gateway subnet is gereserveerd voor de gateway, dus je moet daar geen virtuele machines, databases of andere zaken in plaatsen.
+
+00:01:48.060 --> 00:01:51.520
+Er is nog één ding dat je moet weten voordat je er een bouwt en dat draait om geduld.
+
+00:01:51.740 --> 00:01:57.220
+Het aanmaken van de gateway duurt 45 minuten of langer. Dat is geen bak of een teken dat er iets kapot is.
+
+00:01:57.440 --> 00:02:02.960
+Azure is beheerde infrastructuur voor je aan het opzetten en goede netwerkoplossingen zijn zelden binnen een paar seconden klaar.
+
+00:02:03.140 --> 00:02:09.860
+Kortom, zo zit het in elkaar. Je hebt een netwerk in Azure, je hebt een netwerk ergens anders en de gateway is de beveiligde deur daartussen.
+
+00:02:10.100 --> 00:02:13.200
+Het is geen kamer waar je in werkt en het is geen machine die je moet verzorgen.
+
+00:02:13.200 --> 00:02:17.800
+Azure houdt de scharnieren gesmeerd en je krijgt een beschermde verbinding tussen twee plekken die voorheen vreemde waren.
+
+00:02:18.040 --> 00:02:21.860
+Dat laatste idee is het overdenken waard, want het is de reden waarom mensen deze service überhaupt leren.
+
+00:02:22.080 --> 00:02:27.400
+Azure gebruikt dezelfde gateway ook om twee Azure virtuele netwerken met elkaar te verbinden via het eigen netwerk van Microsoft.
+
+00:02:27.720 --> 00:02:32.680
+Dus de tool is niet alleen om je kantoor te bereiken, het is voor alles wat je bezit, waar het zich ook bevindt.
+
+00:02:32.820 --> 00:02:34.800
+Site-to-site versus point-to-site.
+
+00:02:35.040 --> 00:02:37.560
+Nu je weet dat de gateway een deur is, is de volgende vraag.
+
+00:02:37.720 --> 00:02:38.600
+Wie loopt er doorheen?
+
+00:02:38.600 --> 00:02:44.780
+Die vraag is precies wat de twee verbindingstypes scheidt en de verkeerde kiezen is de fout die beginners een volledige herbouw kost.
+
+00:02:45.040 --> 00:02:47.300
+Site-to-site is waar de meeste bedrijven mee beginnen.
+
+00:02:47.540 --> 00:02:54.820
+Je bouwt één versleutelde tunnel tussen de Azure gateway en een VPN apparaat op kantoor en zodra deze staat, gedragen de twee netwerken zich als één.
+
+00:02:55.000 --> 00:03:02.740
+Een server in jouw gebouw kan een virtuele machine in Azure bereiken alsof ze op dezelfde verdieping staan en dat is precies wat je wilt als een heel kantoor of datacenter Azure moet gebruiken.
+
+00:03:02.960 --> 00:03:04.580
+Denk even na over wat dat betekent.
+
+00:03:04.740 --> 00:03:07.880
+Je verbindt niet één laptop, je koppelt twee volledige netwerken aan elkaar.
+
+00:03:07.880 --> 00:03:13.360
+Dus elk apparaat aan de kantoorkant kan praten met alles wat je aan de Azure kant hebt toegestaan met de regels die je al hebt.
+
+00:03:13.540 --> 00:03:15.840
+Een simpele manier om ze uit elkaar te houden is deze.
+
+00:03:16.060 --> 00:03:19.100
+Site-to-site gaat over een locatie en point-to-site gaat over een aanmelding.
+
+00:03:19.280 --> 00:03:23.460
+Als je financiële team de hele dag verbinding met Azure nodig heeft vanaf kantoor, dan is dat site-to-site.
+
+00:03:23.640 --> 00:03:31.160
+Als je ontwikkelaars vanaf een koffieetentje bij een database moeten, dan is dat point-to-site en dat is meestal sneller geregeld omdat je niet op het netwerkteam op kantoor hoeft te wachten.
+
+00:03:31.400 --> 00:03:33.340
+Point-to-site is een totaal andere taak.
+
+00:03:33.500 --> 00:03:36.400
+In plaats van twee netwerken te verbinden, verbindt het één persoon.
+
+00:03:36.400 --> 00:03:42.140
+Iemand opent de laptop in een hotelkamer, logt in en komt op je Azure-netwerk terecht alsof diegene nooit het kantoor heeft verlaten.
+
+00:03:42.320 --> 00:03:47.100
+Het is gemaakt voor thuiswerkers en voor kleinere gevallen waar slechts een handjevol mensen toegang nodig heeft.
+
+00:03:47.320 --> 00:03:50.440
+Point-to-site hecht ook veel waarde aan hoe mensen bewijzen wie ze zijn.
+
+00:03:50.640 --> 00:03:55.120
+Je kunt het instellen met certificaten, met Microsoft, EntraID of met een radioserver.
+
+00:03:55.380 --> 00:04:01.160
+Die keuze bepaalt of inloggen voelt als een normale werklogin of iets technischer, dus het is de moeite waard om daar vroeg over na te denken.
+
+00:04:01.160 --> 00:04:04.460
+Onder de motorkap draait Point-to-site op een van de drie protocollen.
+
+00:04:04.640 --> 00:04:14.200
+Je hebt OpenVPN, de flexibele platform onafhankelijke keuze, dan IKEV2, een solide op standaarden gebaseerde optie en tot slot SSTP, de oudere route die alleen voor Windows is.
+
+00:04:14.340 --> 00:04:21.120
+Je hoeft ze niet uit je hoofd te leren, maar het is handig om te weten dat ze bestaan, omdat je keuze bepaalt welke apparaten verbinding kunnen maken en hoe gebruikers inloggen.
+
+00:04:21.300 --> 00:04:22.880
+Eén detail is het onthouden waard.
+
+00:04:23.080 --> 00:04:28.600
+Point-to-site vereist een op route gebaseerde gateway en dat woord komt over een paar minuten terug omdat het beperkt wat je kunt bouwen.
+
+00:04:28.600 --> 00:04:39.640
+Er is ook een derde patroon, namelijk wanneer je met Azure praat, VNet naar VNet verbindt twee virtuele netwerken met hetzelfde type versleutelde tunnel, zodat je een netwerk in de ene regio kunt koppelen aan een netwerk in de andere zonder elk pad handmatig te configureren.
+
+00:04:39.800 --> 00:04:41.480
+De beslissing komt dus op één ding neer.
+
+00:04:41.660 --> 00:04:44.040
+Als je een locatie verbindt, kies je voor Site-to-site.
+
+00:04:44.220 --> 00:04:46.680
+Als je een persoon verbindt, kies je voor Point-to-site.
+
+00:04:46.860 --> 00:04:50.020
+En als Azure met Azure praat, kies je voor VNet naar VNet.
+
+00:04:50.300 --> 00:04:51.920
+Gateway SKU's en tunnels.
+
+00:04:52.220 --> 00:04:55.820
+Je hebt dus een verbindingstype gekozen en nu moet je bepalen hoe groot de gateway moet zijn.
+
+00:04:55.820 --> 00:05:01.640
+Wanneer je deze aanmaakt, vraagt Azure je om een SKU te kiezen en SKU is gewoon een deftig woord voor de grote en snelheidslaag die je huurt.
+
+00:05:01.840 --> 00:05:05.160
+Dit is waar beginners vaak vastlopen, dus laten we het concreet maken in plaats van eng.
+
+00:05:05.320 --> 00:05:07.020
+De Basic SKU is de kleinste.
+
+00:05:07.260 --> 00:05:13.200
+Deze werkt op ongeveer 100 megabit per seconde, ondersteunt tot 10 site-to-site tunnels en kan geen BGP, waar we zo op terugkomen.
+
+00:05:13.440 --> 00:05:15.120
+Basic is bovendien niet zonder redundant.
+
+00:05:15.420 --> 00:05:19.740
+Het is prima voor een testomgeving of een proof of concept, maar ongeschikt voor alles waar je echt van afhankelijk bent.
+
+00:05:19.980 --> 00:05:23.580
+Boven Basic bevindt zich de VPNGW-familie, die in duidelijke stappen oploopt.
+
+00:05:23.580 --> 00:05:28.080
+VPNGW-1AZ geeft je ongeveer 650 megabit per seconde en tot 30 tunnels.
+
+00:05:28.340 --> 00:05:32.360
+VPNGW-2AZ verdubbelt de snelheid ruwweg naar 1,25 gigabit.
+
+00:05:32.520 --> 00:05:37.340
+Als je verder klimt, bereikt VPNGW-5AZ 10 gigabit per seconde met tot 100 tunnels.
+
+00:05:37.620 --> 00:05:41.420
+Elke stap omhoog kost meer en elke stap omhoog levert snelheid en capaciteit op.
+
+00:05:41.540 --> 00:05:44.040
+Als de cijfers je duizelen, is hier de korte versie.
+
+00:05:44.240 --> 00:05:45.120
+Basic is om te leren.
+
+00:05:45.580 --> 00:05:51.180
+VPNGW-1AZ is voor kleine opstellingen en de hogere VPNGW-lagen zijn voor organisaties met veel verkeer.
+
+00:05:51.180 --> 00:05:57.480
+Je kunt ook klein beginnen en later opschalen, want Azure staat toe dat je een gateway SKU upgradet zonder alles vanaf nul opnieuw op te bouwen.
+
+00:05:57.660 --> 00:05:58.480
+Nu het woord tunnels.
+
+00:05:58.720 --> 00:06:02.120
+Een tunnel is één afzonderlijke, versleutelde verbinding die de gateway tegelijkertijd kan onderhouden.
+
+00:06:02.280 --> 00:06:06.260
+Dus 30 tunnels betekent dat 30 verschillende locaties of netwerken tegelijkertijd verbonden kunnen zijn.
+
+00:06:06.460 --> 00:06:09.840
+Als je één kantoor hebt, gebruik je er één en de rest dient als ruimte om te groeien.
+
+00:06:10.040 --> 00:06:14.060
+Nu het onderdeel waar niemand beginners over vertelt, en het is de belangrijkste regel in dit gedeelte.
+
+00:06:14.220 --> 00:06:19.520
+Al die tunnels delen de totale bandbreedte van de gateway, dus het getal in de kop is geen garantie voor elke individuele verbinding.
+
+00:06:19.520 --> 00:06:26.440
+Als je tien tunnels door een gateway met die klassificatie stuurt, verdelen ze die pool onderling en draait één verbinding vaak ver onder de geadverteerde snelheid.
+
+00:06:26.660 --> 00:06:30.020
+Daarom is de vraag over de omvang eigenlijk een vraag over mensen en verkeer.
+
+00:06:30.180 --> 00:06:36.160
+Tel hoeveel locaties er verbinding maken, schat hoeveel data er tegelijk wordt verplaatst en kies dan de SKU die wat ruimte overlaat,
+
+00:06:36.280 --> 00:06:39.940
+want later opschalen is mogelijk, maar betekent dat de gateway een tijdje offline moet.
+
+00:06:40.140 --> 00:06:41.380
+Nog één ding over de namen.
+
+00:06:41.380 --> 00:06:47.000
+Sommige SKU's bevatten een AZ, zoals VP en GW1 AZ, en dat staat voor Availability Zone.
+
+00:06:47.220 --> 00:06:51.820
+Een zone-redondante gateway blijft werken, zelfs als een heel datacenter in die regio uitvalt.
+
+00:06:52.040 --> 00:06:58.440
+Kies voor serieuze zaken een huidige AZ-SKU en let op dat Microsoft de oudere niet-AZ-SKU's aan het consolideren is,
+
+00:06:58.620 --> 00:07:00.580
+dus bouw nieuwe gateways op de AZ-varianten.
+
+00:07:00.580 --> 00:07:05.820
+En er schuilt een grotere beslissing onder dit alles, en die bepaalt of je sommige van deze functies überhaupt kunt gebruiken.
+
+00:07:06.020 --> 00:07:07.620
+Daar komen we direct naar dit op terug.
+
+00:07:07.860 --> 00:07:09.520
+Route-based versus Policy-based.
+
+00:07:09.520 --> 00:07:13.380
+Die grotere beslissing is hoe de gateway-routing afhandelt, en dat komt in twee smaken.
+
+00:07:13.600 --> 00:07:17.040
+Route-based is de moderne standaard en policy-based is het oudere ontwerp.
+
+00:07:17.160 --> 00:07:20.520
+Zodra je het verschil ziet, zal het advies dat iedereen herhaalt eindelijk logisch zijn.
+
+00:07:20.700 --> 00:07:25.040
+Een route-based gateway houdt een routeringstabel bij en bepaalt waar het verkeer naartoe gaat op basis van de bestemming.
+
+00:07:25.260 --> 00:07:27.380
+Dat klinkt technisch, maar het voordeel is praktisch.
+
+00:07:27.380 --> 00:07:32.140
+Het stelt de gateway in staat meerdere tunnels te bevatten, BGP te draaien en point-to-site te ondersteunen.
+
+00:07:32.280 --> 00:07:36.400
+Met andere woorden, route-based is wat je bijna alles geeft wat je van een gateway verlangt.
+
+00:07:36.500 --> 00:07:38.500
+Een policy-based gateway werkt anders.
+
+00:07:38.500 --> 00:07:42.940
+Het toetst verkeer aan één vaste regel zet en die ene regel vormt de hele verbinding.
+
+00:07:43.180 --> 00:07:48.780
+Policy-based werkt alleen op de Basic SKU, spreekt alleen IKEV1 en ondersteunt slechts één site-to-site tunnel.
+
+00:07:48.980 --> 00:07:52.300
+Er is geen ruimte voor een tweede verbinding en geen ruimte voor point-to-site.
+
+00:07:52.480 --> 00:07:55.060
+De namen vertellen het verhaal zodra je ze op deze manier hoort.
+
+00:07:55.260 --> 00:08:00.300
+Route-based betekent dat de gateway-route is bepaald door naar het bestemmingsadres te kijken, zoals een postdienst een postcode leest.
+
+00:08:00.460 --> 00:08:05.820
+Policy-based betekent dat de gateway-route is bepaald door één vaste regel te matchen, zoals een uitsmijter een lijst bij één deur controleert.
+
+00:08:05.820 --> 00:08:10.780
+Een van die twee schaalt mee en de andere niet. Dit is waarom, gebruik gewoon route-based, het standaard advies is.
+
+00:08:10.920 --> 00:08:15.980
+Het is geen voorkeur. Het is het verschil tussen een gateway die met je mee kan groeien en een die vanaf dag één beperkt is.
+
+00:08:16.140 --> 00:08:18.120
+Er zit hier ook een scherp addertje onder het gras.
+
+00:08:18.360 --> 00:08:24.900
+Sinds eind 2023 kun je niet eens meer een policy-based gateway maken via de Azure Portal en kun je er later geen route-based gateway van maken.
+
+00:08:24.900 --> 00:08:29.760
+Als je bent begonnen met policy-based en je wilt route-based functies, moet je de gateway verwijderen en een nieuwe bouwen.
+
+00:08:29.920 --> 00:08:34.020
+Het geruststellende is dit. Veel beginners hoeven policy-based helemaal nooit te gebruiken.
+
+00:08:34.220 --> 00:08:37.580
+Het bestaat voor oude apparatuur die alleen het oudere protocol ondersteunt.
+
+00:08:37.780 --> 00:08:41.640
+Als je vandaag vers begint, maakt Azure een route-based gateway voor je aan en kun je verder.
+
+00:08:41.860 --> 00:08:44.120
+Als je één ding uit dit deel onthoudt, laat het dan dit zijn.
+
+00:08:44.340 --> 00:08:47.240
+Bij twijfel, kies voor route-based, dan hou je alle opties open.
+
+00:08:47.760 --> 00:08:49.060
+BGP en Active-Active
+
+00:08:49.060 --> 00:08:56.960
+Nu de routing is geregeld, zijn de volgende twee termen die we moeten ontrafelen BGP en Active-Active beide draaien om één ding, de verbinding in de lucht houden als er iets misgaat.
+
+00:08:57.280 --> 00:09:01.300
+BGP is een manier voor beide kanten van de tunnel om automatisch route-informatie uit te wisselen.
+
+00:09:01.420 --> 00:09:09.120
+In plaats van dat je handmatig elk netwerkbereik aan beide kanten invoert, vertellen de gateway en je kantoorapparaat elkaar wat ze kunnen bereiken en werken ze dat beeld bij zodra er iets verandert.
+
+00:09:09.280 --> 00:09:14.260
+Dat betekent dat wanneer je een nieuw subnet in Azure toevoegt, de kantoorkant dit leert zonder dat iemand een configuratie aanpast.
+
+00:09:14.560 --> 00:09:19.020
+BGP wordt ondersteund op elke SK, überhaupt basic, wat nog een reden is om basic in het lab te laten.
+
+00:09:19.180 --> 00:09:23.500
+Als je wilt dat je routing zichzelf regelt, wil je BGP en BGP werkt niet op basic.
+
+00:09:23.780 --> 00:09:28.980
+Stel je het verschil voor tussen een telefoonboek dat zichzelf bijwerkt en een die je met de hand herschrijft telkens wanneer een nummer verandert.
+
+00:09:29.160 --> 00:09:32.140
+In een netwerk dat groeit, wil je de zelf bijwerken en de versie.
+
+00:09:32.340 --> 00:09:34.020
+Nu het gedeelte over in de lucht blijven.
+
+00:09:34.180 --> 00:09:38.700
+Een VPN-gateway is opgebouwd uit twee instanties en standaard draaien ze in Active-Standby-modus.
+
+00:09:38.700 --> 00:09:41.360
+Eén instantie verwerkt het verkeer terwijl de andere wacht.
+
+00:09:41.520 --> 00:09:46.640
+Als de actieve uitvalt voor onderhoud of door een storing, neemt de Standby-instantie het over en is er een korte onderbreking.
+
+00:09:46.640 --> 00:09:50.560
+Voor point-to-side gebruikers betekent dit dat de verbinding verbreekt en ze opnieuw moeten verbinden.
+
+00:09:50.740 --> 00:09:52.700
+Active-Active-modus verandert die rekensom.
+
+00:09:52.880 --> 00:09:58.920
+In die opstelling werken beide instanties tegelijkertijd, elk met een eigen openbaar IP-adres en kan verkeer beide tunnels tegelijk gebruiken.
+
+00:09:59.160 --> 00:10:03.560
+Wanneer één instantie uitvalt, verwerkt de andere al verkeer, dus is de onderbreking veel korter.
+
+00:10:03.760 --> 00:10:06.160
+Er gelden een paar regels als je Active-Active instelt.
+
+00:10:06.160 --> 00:10:10.260
+Je hebt twee openbare IP-adressen nodig, beide van het type, standaard, SKU en statisch.
+
+00:10:10.420 --> 00:10:13.240
+De gateway moet root gebaseerd zijn en het kan niet de standaard SKU zijn.
+
+00:10:13.400 --> 00:10:17.100
+Het voordeel is dat Active-Active hetzelfde kost als Active-Standby, dus de prijs verandert niet.
+
+00:10:17.260 --> 00:10:19.300
+Je hebt alleen het extra openbare IP-adres nodig.
+
+00:10:19.520 --> 00:10:22.240
+Voor het meest veerkrachtige ontwerp dat er is, combineer je beide uiteinden.
+
+00:10:22.460 --> 00:10:27.740
+Gebruik Active-Active in Azure, voeg twee VPN-apparaten on-premises toe en je krijgt vier tunnels die een volledige mesh vormen.
+
+00:10:27.920 --> 00:10:34.500
+Dat is de configuratie die een onderneming verbonden houdt wanneer hardware kuren vertoont en dat is wat een slechte middag onderscheidt van een slechte week.
+
+00:10:34.500 --> 00:10:36.860
+VPN Gateway versus Express Route
+
+00:10:36.860 --> 00:10:41.180
+Alles tot nu toe leidt tot één eerlijke vraag die elke beginner vroeg of laat stelt.
+
+00:10:41.340 --> 00:10:44.800
+Is dit wel de juiste tool of moeten ze direct overstappen op Express Route?
+
+00:10:44.980 --> 00:10:46.940
+Het kernverschil past in één regel.
+
+00:10:47.220 --> 00:10:54.420
+VPN Gateway bouwt zijn tunnel direct over het openbare internet en Express Route bouwt een private, toegewezen verbinding via een connectiviteitsprovider.
+
+00:10:54.600 --> 00:10:58.460
+Je verkeer op Express Route gaat helemaal niet over het open internet en dat is het punt.
+
+00:10:58.700 --> 00:11:00.460
+Dat private-pad levert je echt iets op.
+
+00:11:00.460 --> 00:11:10.520
+Meer betrouwbaarheid, snellere en consistentere snelheden, hogere beveiliging en bandbreedteopties die variëren van 50 megabits per seconde tot 10 gigabit, waarbij Express Route direct zelfs nog hoger gaat.
+
+00:11:10.700 --> 00:11:15.520
+Als je bedrijf afhankelijk is van voorspelbare prestaties naar Azure, dan is die consistentie het verkoopargument.
+
+00:11:15.720 --> 00:11:17.180
+Eén detail verrast mensen hier.
+
+00:11:17.400 --> 00:11:19.860
+Express Route vervangt niet je normale internetverbinding.
+
+00:11:20.100 --> 00:11:26.040
+Het voegt een tweede private rijstrook toe die gereserveerd is voor de Microsoft Cloud, terwijl al het andere nog steeds loopt zoals het altijd deed.
+
+00:11:26.040 --> 00:11:32.980
+Natuurlijk is het niet gratis. Express Route kost meer, duurt langer om te regelen omdat er een provider bij betrokken is en voegt een partner toe aan je plannen.
+
+00:11:33.200 --> 00:11:36.380
+Voor een beginner die een kleine omgeving beheert, is dat meestal overkill.
+
+00:11:36.620 --> 00:11:38.440
+Dus mijn eerlijke aanbeveling is dit.
+
+00:11:38.620 --> 00:11:43.660
+Begin met VP en Gateway, tenzij je een harde noodzaak hebt voor voorspelbare, private verbindingen met hoge bandbreedte.
+
+00:11:43.800 --> 00:11:48.040
+Het is goedkoper, sneller op te zetten en het dekt het overgrote deel van de situaties van mensen.
+
+00:11:48.260 --> 00:11:49.260
+En het mooie is dit.
+
+00:11:49.380 --> 00:11:50.680
+Je hoeft niet voor altijd te kiezen.
+
+00:11:50.680 --> 00:11:58.140
+Express Route en VP en Gateway kunnen naast elkaar bestaan, wat betekent dat je een site-to-site VP en kunt draaien als een veilige veloverroute achter je Express Route circuit.
+
+00:11:58.400 --> 00:12:01.060
+Wanneer de private verbinding problemen heeft, vangt de tunnel je op.
+
+00:12:01.260 --> 00:12:04.520
+Veel voorkomende probleemoplossing, zelfs de juiste keuze kan stuk gaan.
+
+00:12:04.760 --> 00:12:07.880
+Laten we het dus hebben over het handjevol dingen dat het grootste deel van de problemen veroorzaakt.
+
+00:12:08.040 --> 00:12:11.520
+Het bemoedigende is dat dit meestal om één instelling gaat, niet om een volledige herbouw.
+
+00:12:11.640 --> 00:12:14.180
+De meest gemaakte beginnersfout is het Gateway Subnet.
+
+00:12:14.180 --> 00:12:20.540
+Dit moet exact Gateway Subnet heten en je kunt er geen door de gebruiker gedefinieerde routes of netwerkbeveiligingsgroepen aan koppelen.
+
+00:12:20.680 --> 00:12:24.540
+Als je dat doet, kan de Gateway falen en het foutbericht vertelt je zelden waarom.
+
+00:12:24.720 --> 00:12:27.960
+Hou vervolgens BGP-route-propagatie ingeschakeld op dat subnet.
+
+00:12:28.100 --> 00:12:30.220
+Het klinkt als een optionele extra, maar dat is het niet.
+
+00:12:30.360 --> 00:12:32.180
+Als het uitstaat, stopt de Gateway met werken.
+
+00:12:32.380 --> 00:12:34.000
+Dan zijn er de klassieke tunnelkillers.
+
+00:12:34.140 --> 00:12:39.700
+Een niet-overeenkomende, pre-shared key of een mismatch tussen de IPsec en Ike policies aan weerszijde zorgt dat een tunnel nooit opkomt.
+
+00:12:39.840 --> 00:12:41.780
+Beide kanten moeten dezelfde regels hanteren.
+
+00:12:42.320 --> 00:12:44.640
+Overlappende adresreeksen zijn lastiger en vervelender.
+
+00:12:44.820 --> 00:12:50.560
+Als je Azure-netwerk en je kantoornetwerk hetzelfde bereik gebruiken, raakt de routering in de war en gaat het verkeer nergens heen.
+
+00:12:50.680 --> 00:12:55.080
+Voor Point-to-Site zijn de gebruikelijke verdachte verlopen certificaten en problemen met klantprofielen.
+
+00:12:55.320 --> 00:12:57.760
+Meestal lost het opnieuw genereren van het klantprofiel dit op.
+
+00:12:57.900 --> 00:13:00.060
+Een goede gewoonte is om in de juiste volgorde te testen.
+
+00:13:00.240 --> 00:13:04.460
+Bevestig eerst het subnet, dan de routering, dan de sleutels en policies en tenslotte de adresreeksen.
+
+00:13:04.680 --> 00:13:09.480
+Door in die volgorde te werken, voorkom je dat je een certificaatprobleem onderzoekt terwijl het echte probleem een subnetnaam was.
+
+00:13:09.720 --> 00:13:11.660
+Niets hiervan is eng als je weet waar je moet kijken.
+
+00:13:12.000 --> 00:13:18.620
+Controleer de subnetnaam, routepropagatie, sleutels, policies en adresreeksen en je lost het merendeel van de tunnelproblemen op voor de launch.
+
+00:13:18.620 --> 00:13:22.180
+Samenvatting en openvraag. Laten we het dus even op een rijtje zetten.
+
+00:13:22.380 --> 00:13:30.100
+Azure VPN Gateway is de versleutelde tunnel tussen je Azure netwerk en elders, gebouwd op beheerde virtuele machines in een subnet genaamd, Gateway Subnet.
+
+00:13:30.340 --> 00:13:31.980
+Site-to-Site verbindt een heel netwerk.
+
+00:13:32.180 --> 00:13:36.700
+Point-to-Site verbindt één persoon en de gekozen SKU bepaalt je snelheid en het aantal tunnels.
+
+00:13:37.000 --> 00:13:43.780
+Route-based is de standaard omdat het BGP meerdere tunnels en Point-to-Site biedt en Active-Active houdt je verbonden als een instance uitvalt.
+
+00:13:43.780 --> 00:13:48.160
+Als je in plaats daarvan een private verbinding met hoge bandbreedte nodig hebt, is er express route.
+
+00:13:48.360 --> 00:13:52.220
+Ik wil je achterlaten met één vraag en die is het belangrijkst voor je eigen opzet.
+
+00:13:52.400 --> 00:13:56.860
+Als je morgen je wereld met Azure zou moeten verbinden, zou je dan een plek of een persoon verbinden.

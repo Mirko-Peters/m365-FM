@@ -1,0 +1,139 @@
+{
+ "en": {
+  "html": "<p>Today you probably signed in twice and never typed your one true password. A single login replaces the dozens of accounts people once juggled, and that is now normal in almost every company. Many people assume single sign-on means every app shares your password. It doesn't. The apps never see your password at all; they simply trust a service that vouches for you.</p>\n<p>This guide explains how single sign-on (SSO) works in plain English: who the players are, what happens when you click \"Sign in,\" what tokens do, how the common protocols differ, and where the real risks lie.</p>\n\n<h2>Why a Single Login Feels Like Magic</h2>\n<p>Think back to your first week at a new job. Someone handed you a list of tools to sign in to: email, chat, the project tracker, the expense system, the HR portal. Each one wanted its own username, its own password, and its own little rules about capital letters and special characters. So you did what everyone does. You reused the password you could actually remember, wrote passwords down, or let the browser store them all. Then came the reset emails, the lockouts, and the ten minutes of your morning spent guessing which version of your password belonged to which tool.</p>\n<p>None of these choices is stupid, but each one is a small gamble. Single sign-on is meant to end that mess. You sign in once with your credentials, and then you can open every app you're allowed to use without signing in again. One sign-in that works for many apps: everything else builds on that idea.</p>\n\n<h2>SSO vs. a Password Manager: What Is Actually Different?</h2>\n<p>You might think this sounds like the password manager your browser already has. It isn't. A password manager remembers a different password for every website and types it in for you, but each app still stores your password and checks it itself.</p>\n<p>With single sign-on, apps stop storing passwords. They hand that job to a trusted service, which decides whether you really are who you claim to be. The app never receives your secrets and never keeps them.</p>\n<p>That one change explains why SSO is used in almost every company and why IT teams care so much about it:</p>\n<ul>\n<li>Fewer passwords floating around means fewer reset requests, fewer sticky notes, and less lost time.</li>\n<li>An administrator can cut off access from one place when someone leaves, instead of digging through 20 different tools.</li>\n<li>Users have fewer passwords to remember and make far fewer calls to the helpdesk.</li>\n</ul>\n<p>The catch is that the same design that makes SSO so smooth also makes it risky, a point we return to below.</p>\n\n<h2>The Two Players Behind Every Sign-In: Service Provider and Identity Provider</h2>\n<p>Every SSO setup has two main characters. Once you know their names, the whole thing makes sense.</p>\n<h3>The service provider</h3>\n<p>This is the app you want to open. Think of it simply as the thing you're trying to reach. A calendar, a chat app, and a payroll system are all service providers when you reach them through SSO.</p>\n<h3>The identity provider</h3>\n<p>This is the central sign-in service that actually verifies who you are. Microsoft Entra ID is one such identity provider. If you use Microsoft 365 at work, Entra is where your work account lives. It is the newer name for what used to be called Active Directory. Other organizations rely on providers like Okta or OneLogin, but the basic idea never changes: one service becomes the place where identity is checked.</p>\n<h3>How trust works between them</h3>\n<p>The two sides agree on trust in advance, sealing that agreement with something like a certificate. When the identity provider confirms that a person is who they claim to be, the app checks the signature on the message. That signature proves the message really came from the trusted source and not from someone pretending.</p>\n<p>The message itself is called a token: a small package of signed information about you. It usually contains basics such as your email address or username. It is not your password and does not contain your password. It works more like a signed note saying who you are and, in some cases, which doors you may open.</p>\n<p>This is the part people keep getting wrong: your password only ever goes to the identity provider. The app takes the provider's word for it, and that is the whole trick.</p>\n\n<h2>What Happens When You Click \"Sign In\"</h2>\n<p>Following one sign-in step by step shows how simple the flow is.</p>\n<ol>\n<li><strong>You open an app.</strong> It has never seen you before and has no idea who you are.</li>\n<li><strong>The app sends a request to the identity provider.</strong> Instead of asking for a password, it asks whether this person is signed in and allowed in.</li>\n<li><strong>The provider checks for a recent sign-in.</strong> If you've already proven your identity, the sign-in screen is skipped and you're sent straight back with a token.</li>\n<li><strong>If you haven't, the provider asks you to verify.</strong> Today that is usually a password plus a second step, such as a code from your phone or a confirmation tap. This is multi-factor authentication (MFA), which simply means proving your identity in more than one way.</li>\n<li><strong>The provider issues a signed token</strong> and sends you back to the app you started with.</li>\n<li><strong>The app reads the token,</strong> compares the signature with the trust agreement set up earlier, and lets you in if everything checks out.</li>\n</ol>\n<p>You never typed a password into the app, and the app never stored one. Open a second app and the process starts over, except the identity provider now knows you, so you skip the sign-in screen. A third app works the same way without you noticing. That's where single sign-on earns its name.</p>\n<p>In practice, this check usually relies on a sign-in session in your browser, which is what carries you between apps. Clear that session and the next app asks you to prove yourself again.</p>\n<p>If something is wrong with the token, the app refuses entry and you land back on the sign-in screen. That isn't a bug. A token that fails the check is one the app can't trust. An expired token behaves the same way, which is why the app fetches a fresh one before that happens.</p>\n\n<h2>Tokens Explained: ID Token, Access Token, and Refresh Token</h2>\n<p>Everything above depends on the token, a small object that does an enormous amount of work. The signature is what makes a token trustworthy. When an app receives one, it compares the signature against the trust it shares with the identity provider. If someone tried to forge a token and pose as you, the signature wouldn't match and the app would reject it. That's the first line of defense.</p>\n<p>With a modern protocol, you usually receive more than one token, and each has a different job:</p>\n<h3>The ID token</h3>\n<p>Its only purpose is to prove who you are. Microsoft compares it to a name badge at a conference, which fits well. It carries basic information such as your name or email address and is meant to be read by the app, not used to call other services.</p>\n<h3>The access token</h3>\n<p>This one is about authorization, not identity. The ID token says who you are; the access token says what the app is allowed to fetch. It's the path an app uses when it needs your data from another service, and it keeps access limited to what you agreed to. That separation matters because an app should get only the access it genuinely needs, nothing more.</p>\n<h3>The refresh token</h3>\n<p>This keeps you signed in without nagging you. Access and ID tokens are deliberately short-lived; an ID token is valid for about an hour by default. When it runs out, the app uses the refresh token to quietly obtain a new one in the background. Refresh tokens last much longer, which is why you don't have to sign in again every 60 minutes.</p>\n<h3>OAuth 2.0 vs. OpenID Connect</h3>\n<p>One distinction trips people up constantly. OAuth 2.0 is not a sign-in system. It is about access: it decides what an app can reach on your behalf. OpenID Connect is the layer that handles the actual sign-in, answering the question \"who are you?\" They work together, and confusing the two is behind a lot of bad documentation.</p>\n\n<h2>SAML vs. OpenID Connect: Two Languages for the Same Job</h2>\n<p>Two systems can only talk when they share a language, and SSO has two big ones.</p>\n<h3>SAML</h3>\n<p>The older language is SAML, short for Security Assertion Markup Language. It has been the workhorse of enterprise sign-in for more than a decade and wraps its messages in a rich format called XML. SAML is good at carrying many details about a user, such as a person's department, job title, or group memberships, and some apps use these details to decide what to show you. It is widespread in older enterprise software and is still the standard many large organizations already use.</p>\n<h3>OpenID Connect</h3>\n<p>The newer language is OpenID Connect (OIDC). It builds on OAuth 2.0 and uses a compact format called JSON instead of XML. That makes it easier for developers to work with and suits how modern apps are built. Web apps, mobile apps, and single-page apps that feel like desktop software all fit OIDC naturally. It carries the same kind of information, packaged as claims in a token rather than in XML.</p>\n<p>A rough picture: SAML is like a formal letter with official stamps, while OIDC is like a short text message that's easier to send and read. You don't need to memorize more than that.</p>\n<h3>Which should you choose?</h3>\n<p>Microsoft's own guidance is clear: both protocols are secure, and Entra ID fully supports both. For brand-new cloud apps, the default recommendation is OpenID Connect, since it matches modern development and the way companies buy software today. SAML typically appears when an older system only speaks SAML, or when a compliance rule or procurement contract requires it. In practice the right answer depends on what the app already supports and what the customer needs, and many organizations end up running both side by side, which is perfectly normal.</p>\n\n<h2>Microsoft Entra SSO at Work</h2>\n<p>Microsoft Entra ID is Microsoft's identity provider and the place where your work account is stored. When you use Microsoft 365, Entra is the system behind the sign-in box. It is also the newer name for Azure Active Directory, so if you've heard that older term, it points to the same thing.</p>\n<p>The practical highlight is the application gallery. Instead of building a connection to every tool by hand, IT teams can use a Microsoft-maintained catalog of prebuilt connections for thousands of apps and add another within minutes. The gallery lives under Enterprise apps in the Entra admin center. As an ordinary user, you mostly see only the result: often a portal listing all your apps, each one a single click away. The experience is almost boring, and that's the point. Your company connects an app, it shows up in your list, and you open it without typing a password again.</p>\n<p>Not every app connects the same way:</p>\n<ul>\n<li>Most modern cloud apps connect through SAML or OpenID Connect.</li>\n<li>Some older apps only understand a username and a password, so Entra offers a fallback that stores those credentials securely and signs you in on your behalf.</li>\n<li>A setting called linked sign-on is really just a bookmark during a migration, not true single sign-on.</li>\n</ul>\n<p>Entra also helps IT judge how safe an app is. Each app in the gallery gets a risk score from 1 to 10, where 1 is the riskiest and 10 the safest, based on more than 90 factors. These range from how the app handles encryption to whether it supports multi-factor authentication. The score is no guarantee, but it gives an administrator something concrete to look at rather than a gut feeling.</p>\n\n<h2>The Honest Risks: Single Point of Failure and Token Theft</h2>\n<p>Everything that makes SSO convenient comes from tying all access to one login, and that is exactly what makes it riskier. Security people call this a single point of failure. If the identity provider goes down, users can be locked out of every connected app at once. In a breach, an intruder can move across systems instead of being stuck at one door.</p>\n<h3>Token theft</h3>\n<p>The bigger threat is token theft. A stolen token lets an intruder walk through the door without a password. Attackers know this, so rather than guessing passwords they try to steal tokens themselves, using phishing pages, malicious browser extensions, or malware on a machine. In some cases a thief holding a stolen token can bypass multi-factor authentication entirely, because the app sees a signed note and trusts it.</p>\n<h3>Misconfiguration and shadow connections</h3>\n<p>There is also a subtler risk that lives in the setup rather than the technology. A misconfigured connection can open a gap that is easy to walk through, and an app someone connected without telling IT sits outside all the careful controls. Both problems share one origin: the gap between how the system was planned and how it actually runs.</p>\n\n<h2>Common Pitfalls and How to Reduce the Risk</h2>\n<p>None of this means SSO is a bad idea. It means the same design delivers both convenience and exposure, and you can't take one without controlling the other. The fixes are well known, and most come down to one idea: make the front door harder to get through.</p>\n<ul>\n<li>Require multi-factor authentication, and prefer the stronger, phishing-resistant variants where possible.</li>\n<li>Watch for unusual activity in sign-in logs.</li>\n<li>Limit each person's access to what their job actually requires.</li>\n<li>Cut off access the moment someone leaves the company.</li>\n<li>Add rules that only allow sign-in from a managed device or a trusted location, which shrinks the attack surface.</li>\n</ul>\n<p>Keep in mind that the strength of a company's single sign-on is really the strength of its weakest-configured app. One sloppy connection can undo a lot of careful work. That's the trade-off you accept when one key opens every door.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>SSO means one sign-in for many apps, and apps never see or store your password.</li>\n<li>The service provider is the app you want; the identity provider (such as Microsoft Entra ID, Okta, or OneLogin) verifies who you are.</li>\n<li>A token is a signed note about you, not your password, and the app trusts it because of the signature.</li>\n<li>The ID token proves identity, the access token defines what an app may reach, and the refresh token keeps you signed in without repeated prompts.</li>\n<li>OAuth 2.0 handles access; OpenID Connect handles the sign-in itself.</li>\n<li>SAML is the older, XML-based standard common in enterprise software; OpenID Connect is the newer, JSON-based choice for modern cloud apps. Both are secure, and many organizations use both.</li>\n<li>Protect the front door with MFA, monitor sign-in logs, limit access to what's needed, and revoke access promptly when people leave.</li>\n<li>Review how every app is connected, because one poorly configured connection weakens the whole setup.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Single sign-on is a trust relationship in which an identity provider vouches for you across many apps. The very thing that makes it so smooth, one key for all doors, is also what makes it worth protecting. Convenience and exposure are two sides of the same coin. If one login opens everything you use at work, it's worth understanding what stands behind it and making sure that front door is as strong as it can be.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "How Single Sign-On Works",
+   "typ": "prozess",
+   "punkte": [
+    {
+     "kopf": "Open an app",
+     "text": "The app doesn't know you and asks the identity provider instead of requesting a password.",
+     "art": "start"
+    },
+    {
+     "kopf": "Existing session?",
+     "text": "The identity provider checks whether you already proved your identity recently.",
+     "art": "entscheidung"
+    },
+    {
+     "kopf": "Verify yourself",
+     "text": "If not, you sign in with a password plus a second step such as a phone code (MFA).",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Signed token issued",
+     "text": "The provider sends you back to the app with a signed token, never your password.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "App checks signature",
+     "text": "The app validates the token against the agreed trust and lets you in.",
+     "art": "ende"
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "How does single sign-on (SSO) work?",
+    "a": "You sign in once with a central identity provider, such as Microsoft Entra ID. It verifies you, often with multi-factor authentication, then sends the app a signed token. The app checks the signature and lets you in, never seeing or storing your password."
+   },
+   {
+    "q": "Do apps see my password when I use single sign-on?",
+    "a": "No. Your password only goes to the identity provider. The app receives a signed token containing basics like your email or username, not your password. It trusts the identity provider's word, verified through the token's signature."
+   },
+   {
+    "q": "What is the difference between SAML and OpenID Connect?",
+    "a": "SAML is the older protocol, using XML and common in enterprise software. OpenID Connect builds on OAuth 2.0, uses lightweight JSON, and suits modern web and mobile apps. Both are secure, and many organizations run both side by side."
+   },
+   {
+    "q": "What are the main risks of single sign-on?",
+    "a": "SSO creates a single point of failure: if the identity provider goes down, users lose access to every connected app. Stolen tokens can let attackers bypass passwords and sometimes MFA, and misconfigured or unapproved app connections open further gaps."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "SAML vs. OpenID Connect",
+    "typ": "vergleich",
+    "links": {
+     "titel": "SAML",
+     "punkte": [
+      "Older language, workhorse of enterprise sign-in for over a decade",
+      "Wraps messages in a rich XML format",
+      "Carries many user details like department, job title, or groups",
+      "Common in older enterprise software and compliance-driven setups"
+     ]
+    },
+    "rechts": {
+     "titel": "OpenID Connect",
+     "punkte": [
+      "Newer language built on top of OAuth 2.0",
+      "Uses compact JSON instead of XML",
+      "Easier for developers and suits modern apps",
+      "Default recommendation for brand-new cloud apps"
+     ]
+    }
+   },
+   {
+    "titel": "Reducing SSO Risk",
+    "typ": "checkliste",
+    "punkte": [
+     "Require multi-factor authentication, preferring phishing-resistant variants",
+     "Watch sign-in logs for unusual activity",
+     "Limit each person's access to what their job requires",
+     "Cut off access the moment someone leaves the company",
+     "Allow sign-in only from managed devices or trusted locations",
+     "Check every app connection for misconfiguration and unmanaged shadow connections"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does an app receive from the identity provider after a successful single sign-on?",
+    "opts": [
+     "A copy of your password stored securely",
+     "A signed token containing basic information about you",
+     "A temporary password valid for one hour",
+     "A certificate that replaces your account"
+    ],
+    "a": 1,
+    "why": "The app never sees your password. It receives a signed token, and trusts it because the signature matches the agreement with the identity provider."
+   },
+   {
+    "q": "What is the main purpose of the refresh token?",
+    "opts": [
+     "Proving your identity to the app like a name badge",
+     "Listing which other services the app may access",
+     "Quietly obtaining new tokens so you don't sign in hourly",
+     "Encrypting the signature on the ID token"
+    ],
+    "a": 2,
+    "why": "ID and access tokens are short-lived, so the longer-lasting refresh token fetches new ones in the background, sparing you repeated sign-ins."
+   },
+   {
+    "q": "According to the article, when is SAML typically used instead of OpenID Connect?",
+    "opts": [
+     "When building brand-new mobile apps and single-page apps",
+     "When developers want a compact JSON format",
+     "When an app needs OAuth 2.0 to control access",
+     "When an older system only speaks SAML or compliance requires it"
+    ],
+    "a": 3,
+    "why": "SAML usually appears with older enterprise software or compliance and procurement requirements, while OpenID Connect is recommended for new cloud apps."
+   },
+   {
+    "q": "Why is token theft considered a bigger threat than password guessing in SSO setups?",
+    "opts": [
+     "A stolen token can let an intruder in without a password",
+     "Tokens contain the user's password in readable form",
+     "Stolen tokens never expire, unlike passwords",
+     "Identity providers cannot detect forged signatures"
+    ],
+    "a": 0,
+    "why": "The app trusts a signed token, so a thief holding one can walk in without a password and sometimes even bypass multi-factor authentication."
+   }
+  ],
+  "h": "90e869d7198852dc"
+ }
+}

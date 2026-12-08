@@ -1,0 +1,568 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.560
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.720 --> 00:00:08.200
+Wat is log-analyse nu eigenlijk?
+
+00:00:08.440 --> 00:00:12.140
+Log-analyse is een archiefkast voor alles wat je systemen elkaar toe fluisteren.
+
+00:00:12.300 --> 00:00:18.880
+Elke aanmelding, elk geopend bestand en elke fout wordt een record in die kast en op zichzelf is één record bijna waardeloos.
+
+00:00:19.100 --> 00:00:24.640
+Stapel er miljoenen op elkaar en er verschijnen patronen, zoals een account dat zich binnen vijf minuten vanuit twee landen aanmeldt.
+
+00:00:24.760 --> 00:00:29.460
+Dat is het deel dat verborgen blijft en het is de reden waarom zowel beveiligingsteams als ontwikkelaars hier uitkomen.
+
+00:00:29.460 --> 00:00:34.560
+Je hoeft geen ontwikkelaar te zijn om dit te volgen, want er is een klik-en-klaar-modus voor mensen die nog nooit een query hebben geschreven.
+
+00:00:34.760 --> 00:00:40.680
+Welkom bij de M365FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:40.820 --> 00:00:44.560
+Een record is één regel die zegt dat er op een bepaald moment iets is gebeurd en niets meer.
+
+00:00:44.760 --> 00:00:49.080
+Iemand meldde zich aan, iemand opende een bestand en een pagina had vier seconden nodig om te laden.
+
+00:00:49.240 --> 00:00:51.520
+Een service startte zichzelf opnieuw op om drie uur.
+
+00:00:51.700 --> 00:00:55.480
+Elke regel is op zichzelf saai en dat is precies waarom niemand ze één voor één leest.
+
+00:00:55.620 --> 00:00:59.020
+Er is een onderscheid waar mensen vaak over struikelen en het is goed om dat vroeg duidelijk te hebben.
+
+00:00:59.020 --> 00:01:01.640
+Azure Monitor houdt je systemen op twee manieren in de gaten.
+
+00:01:01.860 --> 00:01:06.040
+Metri Eken zijn de getallen op een dashboard, zoals een server die nu op 80% van zijn geheugen zit.
+
+00:01:06.260 --> 00:01:11.180
+Lux zijn het gedetailleerde verhaal van wat er gebeurde, zoals wie zich aanmelde, wat ze openden en wat er daarna direct kapot ging.
+
+00:01:11.380 --> 00:01:14.040
+Metri Eken vertellen je dat er iets mis is en Lux vertellen je waarom.
+
+00:01:14.160 --> 00:01:16.300
+De schaal is de moeite waard om even bij stil te staan.
+
+00:01:16.500 --> 00:01:22.620
+Die records komen overal vandaan, inclusief Azure Resources, andere clouds, je eigen applicaties en servers in een bezemkast op kantoor.
+
+00:01:22.760 --> 00:01:27.880
+Een enkele drukke service kan duizenden regels per uur schrijven en een heel bedrijf kan er miljoenen per dag produceren.
+
+00:01:27.880 --> 00:01:30.800
+Een mislukte aanmelding is een non-event dat je nooit zou opmerken.
+
+00:01:30.960 --> 00:01:37.720
+10.000 mislukte aanmeldingen in één uur, gesorteerd per land, vertellen een verhaal en dat verhaal kun je alleen lezen als die records op één plek worden bewaard.
+
+00:01:37.900 --> 00:01:39.560
+Dat is de hele taak van log-analyse.
+
+00:01:39.740 --> 00:01:43.760
+Het verzamelt verspreide records van overal en plaatst ze op een plek waar je er daadwerkelijk in kunt zoeken.
+
+00:01:43.960 --> 00:01:45.060
+Dit is het eerlijke deel.
+
+00:01:45.220 --> 00:01:51.560
+Een log is slecht zo nuttig als je vermogen om erin te zoeken en een kast vol records die je nooit opent, is alleen maar opslag waar je elke maand voor betaalt.
+
+00:01:51.560 --> 00:01:58.240
+Die kosten zijn reëel en we komen er later op terug, want de hoeveelheid data die je verstuurt en hoelang je die bewaart, is waar het interessant wordt.
+
+00:01:58.800 --> 00:02:00.240
+Waar komen al die logs vandaan?
+
+00:02:00.480 --> 00:02:04.920
+Als dit de grondstoffen zijn, moet iets ze gaan verzamelen, want niets komt vanzelf aan.
+
+00:02:05.140 --> 00:02:08.300
+Aan de Azure-kant is dat iets meestal de Azure Monitor-agent.
+
+00:02:08.460 --> 00:02:14.300
+Je installeert deze op een virtuele machine of een cluster van containers en hij maakt verbinding met Azure om te vragen wat hij moet monitoren.
+
+00:02:14.300 --> 00:02:20.180
+Het antwoord komt van een gegevensverzamelingsregel, wat eigenlijk een set instructies is die je eenmaal schrijft en op veel machines hergebruikt.
+
+00:02:20.400 --> 00:02:24.940
+Deze geeft aan welke gebeurtenissen verzameld moeten worden, welke vorm ze moeten hebben en in welke tabel ze terecht moeten komen.
+
+00:02:25.120 --> 00:02:30.600
+Als je ooit een regel hebt ingesteld om je e-mail in mappen te sorteren, is het idee hetzelfde, alleen gericht op services in plaats van berichten.
+
+00:02:30.840 --> 00:02:33.400
+Die regels kunnen gegevens ook opschonen terwijl ze binnenkomen.
+
+00:02:33.600 --> 00:02:37.780
+Ze kunnen de ruis die je nooit bekijkt verwijderen en de rest zodanig vormen dat het netjes in een tabel past.
+
+00:02:37.960 --> 00:02:41.940
+De herstructurering zelf is geschreven in dezelfde query-taal die je over een paar minuten zult tegenkomen.
+
+00:02:41.940 --> 00:02:46.220
+Hou die gedachten vast, want vroegtijdig filteren is de grootste invloed die je later hebt op de rekening.
+
+00:02:46.440 --> 00:02:48.500
+Niet alles staat in Azure en dat is prima.
+
+00:02:48.720 --> 00:02:54.700
+Als je je eigen applicatie hebt gebouwd, kun je via een interface genaamd de LuxIngestion API Records direct versturen.
+
+00:02:54.900 --> 00:02:58.040
+Dit vervangt een oudere methode die Microsoft inmiddels heeft beëindigd.
+
+00:02:58.240 --> 00:03:03.400
+Dezelfde agent bereikt ook andere clouds en on-premises servers, dus een gemengde omgeving is geen probleem.
+
+00:03:03.580 --> 00:03:08.440
+Als jouw wereld Microsoft 365 is in plaats van Azure, genereer je deze gegevens al.
+
+00:03:08.440 --> 00:03:15.580
+Elk Teams bericht, elk SharePoint document dat je opent en elke aanmelding schrijft een auditrecord naar wat Microsoft het Unified Audit Log noemt.
+
+00:03:15.660 --> 00:03:20.800
+Defender voegt daar nog zijn eigen beveiligingsgebeurtenissen aan toe, dus de records bestaan, of ze nu beheerd worden of niet.
+
+00:03:20.980 --> 00:03:27.200
+De echte vraag is of ze ergens belanden waar je ze kunt gebruiken, of dat ze zich opstapelen totdat iemand een vraag stelt die je niet meer kunt beantwoorden.
+
+00:03:27.440 --> 00:03:32.760
+Binnen een werkruimte en de bijbehorende tabellen hebben al die records een thuis nodig en in Azure heet dat thuis een workspace.
+
+00:03:32.760 --> 00:03:39.140
+Zie het als de container waar alles in terechtkomt en de tabellen daarin als gelabelde lades die records op type sorteren.
+
+00:03:39.280 --> 00:03:43.640
+Aanmeldings records gaan in de ene lade, prestatiecijfers in een andere en fouten in een derde.
+
+00:03:43.820 --> 00:03:48.500
+Azure maakt de benodigde lades automatisch aan en je kunt je eigen lades toevoegen voor gegevens die het nog niet herkent.
+
+00:03:48.740 --> 00:03:53.200
+Aangepaste tabellen zijn het vermelden waard omdat je hiermee gegevens binnenhaalt die Microsoft nog nooit heeft gezien.
+
+00:03:53.400 --> 00:03:59.320
+Je beschrijft de vorm van je records één keer en vanaf dat moment kan alles wat overeenkomt binnenstromen en net als al het andere worden doorzocht.
+
+00:03:59.320 --> 00:04:03.180
+Elk record bevat ook een tijdstempel, het exacte moment waarop het plaatsvond.
+
+00:04:03.380 --> 00:04:09.400
+Dat ene detail maakt een vraag als, wat is er vannacht veranderd, beantwoordbaar, omdat je een zoekopdracht altijd kunt beperken tot een tijdsvenster.
+
+00:04:09.580 --> 00:04:12.420
+Een kleine beslissing van een beginner loopt hierop uit tot echt geld.
+
+00:04:12.640 --> 00:04:19.700
+Aan elke tabel wordt een plan toegewezen en het plan bepaalt hoe duur de gegevens zijn om op te slaan, hoe snel je ze kunt doorzoeken en hoe lang ze bewaard blijven.
+
+00:04:19.900 --> 00:04:23.000
+Analytics is voor gegevens die je nauwgezet volgt en direct terug moet kunnen vinden.
+
+00:04:23.200 --> 00:04:25.780
+Als je alleen in iets duikt wanneer het stuk gaat, dan is dat basic.
+
+00:04:26.000 --> 00:04:29.040
+Auxiliary is voor die grote hoeveelheden gegevens die je vooral bewaart voor het archief.
+
+00:04:29.040 --> 00:04:34.300
+Eén werkruimte kan alle drie combineren, wat betekent dat je een ruislog en een kritieklog heel anders kunt behandelen in hetzelfde gebouw.
+
+00:04:34.420 --> 00:04:37.000
+Het prijsverschil tussen die plannen is groter dan je zou verwachten.
+
+00:04:37.220 --> 00:04:42.780
+Dezelfde gigabyte aan gegevens kost ongeveer 2,30 dollar bij Analytics, 50 cent bij Basic en 5 cent bij Auxiliary.
+
+00:04:43.040 --> 00:04:48.220
+Dat is ongeveer 46 keer goedkoper aan de onderkant en het is het soort verschil dat bepaalt of een project überhaupt betaalbaar is.
+
+00:04:48.380 --> 00:04:51.620
+Het addertje onder het gras is dat je niet alles zomaar in de goedkoopste lade kunt dumpen.
+
+00:04:51.780 --> 00:04:56.520
+De goedkope plannen zijn trager om te doorzoeken en zijn niet gebouwd voor de real-time detectie waar beveiligingsteams op vertrouwen.
+
+00:04:56.520 --> 00:05:00.760
+Elke tabel is een afweging tussen snelheid, kosten en hoe vaak je daadwerkelijk naar de inhoud kijkt.
+
+00:05:00.900 --> 00:05:06.420
+Kies je het verkeerde plan, dan betaal je ofwel te veel voor gegevens die je zelden bekijkt of vertraag je een query die je elke ochtend uitvoert.
+
+00:05:06.620 --> 00:05:08.760
+Vragen stellen met een paar regels KQL.
+
+00:05:09.060 --> 00:05:16.940
+Een container vol records is alleen nuttig als je er vragen aan kunt stellen en de taal waarin je dat doet heet KQL, kort voor Custo Query Language.
+
+00:05:17.240 --> 00:05:20.340
+Laat de naam je niet afschrikken, want het leest niet als programmeren.
+
+00:05:20.340 --> 00:05:24.200
+Het leest als een korte lijst met stappen die je aan een zeer geduldige assistent zou geven.
+
+00:05:24.400 --> 00:05:26.920
+Een van die stappen in begrijpelijke taal ziet er zo uit.
+
+00:05:27.120 --> 00:05:31.560
+Begin met de tabel van Ameldingen, behoud alleen de mislukte pogingen en laat me de 10 nieuws te zien.
+
+00:05:31.740 --> 00:05:36.440
+In KQL zijn dat drie of vier regels, elk gescheiden door een pipe en de pipe betekent simpelweg.
+
+00:05:36.680 --> 00:05:37.720
+Neem wat je had en geef het door.
+
+00:05:37.880 --> 00:05:41.080
+De werkwoorden die je het meest zult gebruiken zijn gemakkelijk te herkennen zodra je ze ziet.
+
+00:05:41.240 --> 00:05:45.900
+Er is er een om te filteren, een om te sorteren, een om te tellen, een om te groeperen en een om te beperken hoeveel er wordt teruggeven.
+
+00:05:46.120 --> 00:05:49.680
+Combineer er een paar en je gaat van een miljoen records naar de handvol die er echt toe doen.
+
+00:05:49.840 --> 00:05:54.040
+Als het schrijven van wat dan ook vreselijk klinkt, heeft Microsoft een tweede manier ingebouwd.
+
+00:05:54.200 --> 00:06:01.060
+Met de eenvoudige modus kun je via aanwijzen en klikken filteren, sorteren en groeperen zonder een enkele regel te typen en de resultaten worden bijgewerkt terwijl je bezig bent.
+
+00:06:01.220 --> 00:06:05.240
+De geavanceerde editor staat direct ernaast, zodat je kunt overstappen wanneer je er klaar voor bent.
+
+00:06:05.420 --> 00:06:07.080
+Twee kleine dingen zijn handig om te weten.
+
+00:06:07.320 --> 00:06:12.880
+KQL is hoofdlettergevoelig bij tabel en kolomnamen, dus een verkeerde kleine letter kan een query om onduidelijke redenen verbreken.
+
+00:06:12.880 --> 00:06:19.320
+En een query die alles tegelijk doorzoekt, werkt bewust traag, dus het is een goede gewoonte om bij de juiste tabel te beginnen en gericht te filteren.
+
+00:06:19.460 --> 00:06:22.140
+Het geruststellende is dat deze vaardigheid breed inzetbaar is.
+
+00:06:22.360 --> 00:06:25.700
+Dezelfde taal kom je tegen in de Advanced Hunting functie van Microsoft Defender.
+
+00:06:25.900 --> 00:06:30.380
+Dus zodra je één Microsoft Tool een vraag kunt stellen, kun je er meerdere op dezelfde manier benaderen.
+
+00:06:30.580 --> 00:06:34.620
+Het is dezelfde engine eronder en daarom is je opgebouwde ervaring zo makkelijk overdraagbaar.
+
+00:06:34.840 --> 00:06:38.200
+Wanneer een query eindelijk iets nuttigs oplevert, hoef je dit niet voor jezelf te houden.
+
+00:06:38.200 --> 00:06:43.040
+Je kunt het resultaat aan een dashboard vastmaken, opslaan voor later of aan een collega geven als startpunt.
+
+00:06:43.240 --> 00:06:44.520
+Wat doen teams er eigenlijk mee?
+
+00:06:44.700 --> 00:06:48.340
+In de praktijk gebruiken mensen het om vragen te beantwoorden die hen uit hun slaap houden.
+
+00:06:48.560 --> 00:06:52.060
+Stel dat een website elke nacht rond twee uur s'nacht traag wordt en niemand weet waarom.
+
+00:06:52.200 --> 00:06:58.360
+In plaats van te gokken, haal je de records van dat uur op, groepeert ze op de foutieve onderdelen en de boosdoener komt meestal binnen enkele minuten naar boven.
+
+00:06:58.500 --> 00:07:03.040
+Of een belangrijk bestand verdwijnt van een gedeelde site en iemand moet weten wie het heeft aangeraakt en wanneer.
+
+00:07:03.200 --> 00:07:07.300
+De audit records bevatten het antwoord, samen met het account, het tijdstip en het apparaat.
+
+00:07:07.300 --> 00:07:10.440
+Security teams gebruiken dezelfde data voor een andere vraag.
+
+00:07:10.680 --> 00:07:16.580
+Zij letten op aanmeldingen uit landen waar niemand van het team ooit is geweest, of accounts die plotseling veel meer downloaden dan normaal.
+
+00:07:16.900 --> 00:07:24.300
+Microsoft Sentinel, het security product dat op dezelfde workspace is gebouwd, houdt die patronen continu in de gaten en geeft een melding als er iets mis is.
+
+00:07:24.300 --> 00:07:29.200
+Analisten kunnen vervolgens zelf door de ruwe records zoeken met dezelfde KQL waar we het net over hadden.
+
+00:07:29.440 --> 00:07:31.200
+Operations teams vertrouwen er ook op.
+
+00:07:31.420 --> 00:07:38.080
+Zij willen weten of een service blijft herstarten, of het geheugengebruik week na week oploopt, of dat een implementatie om vier uur ochtends iets heeft verstoord.
+
+00:07:38.320 --> 00:07:44.140
+Microsoft levert kant een klare weergave, insights genaamd, die veel van die vragen beantwoorden nog voordat je één query schrijft.
+
+00:07:44.300 --> 00:07:47.700
+Er is ook een slimmere laag voor gevallen waar niemand een regel voor heeft bedacht.
+
+00:07:47.700 --> 00:07:54.800
+In gebouwde anomaliedetectie kan patronen markeren die simpelweg afwijken van het normale ritme, zo ontdek je problemen waarvan je niet wist dat je ernaar moest zoeken.
+
+00:07:54.980 --> 00:08:01.940
+Als jouw bedrijf met dashboards werkt, kunnen query resultaten direct naar Power BI worden geëxporteerd, zodat mensen die Azure nooit openen toch kunnen zien wat er speelt.
+
+00:08:02.080 --> 00:08:07.960
+Er zijn ook waarschuwingen, wat simpelweg opgeslagen queries zijn die zichzelf volgens een schema controleren en een melding geven wanneer een patroon verschijnt.
+
+00:08:08.140 --> 00:08:09.600
+Dat is de opbrengst en die is echt.
+
+00:08:09.820 --> 00:08:16.720
+Elk van die vragen is afhankelijk van gegevens die zijn verzameld en bewaard, wat ons bij het deel brengt waar niemand graag aan denkt, waar het geld werkelijk naartoe gaat.
+
+00:08:16.720 --> 00:08:20.440
+Log analyse is niet gratis en doen alsof dat wel zo is, zou tijdverspilling zijn.
+
+00:08:20.620 --> 00:08:21.940
+Het model is echter simpel.
+
+00:08:22.140 --> 00:08:26.580
+Je betaalt voor het volume aan gegevens dat je verzamelt en voor hoelang je het bewaart, en het aanmaken van een werkruimte kost niets.
+
+00:08:26.740 --> 00:08:30.700
+Elke gigabyte die je verstuurt, verschijnt op de rekening of iemand er nu ooit naar kijkt of niet.
+
+00:08:30.900 --> 00:08:32.540
+Dat volume is waar de verrassingen zitten.
+
+00:08:32.740 --> 00:08:39.240
+Een spraakzame bron zoals een uitgebreid applicatielogboek of een agent die elke hartslag rapporteert, kan een enorme hoeveelheid gegevens produceren zonder dat iemand het merkt.
+
+00:08:39.660 --> 00:08:43.740
+Vermenigvuldigd dat met een paar honderd machines en de rekening kan sneller groeien dan de systemen die worden gemonitord.
+
+00:08:43.740 --> 00:08:45.800
+Twee feiten hier gaan in tegen het instinct.
+
+00:08:46.020 --> 00:08:53.620
+De omvang waarvoor je betaalt is meestal ongeveer een kwart kleiner dan de ruwe gebeurtenis die het produceerde, omdat Microsoft de overhead verwijdert voordat ze het in rekening brengen.
+
+00:08:53.740 --> 00:09:00.520
+Een handvol tabellen, waaronder heartbeat en Azure activiteit, zijn ook gratis om gegevens naar te verzenden, dus niet elke gigabyte heeft hetzelfde prijskaartje.
+
+00:09:00.640 --> 00:09:05.800
+Prijzen worden ook per regio vastgesteld, dus dezelfde gegevens kunnen verschillende bedragen kosten, afhankelijk van waar je werkruimte zich bevindt.
+
+00:09:05.900 --> 00:09:09.240
+Dat is een detail dat de moeite waard is om te controleren voordat je kiest voor een grote uitrol.
+
+00:09:09.240 --> 00:09:14.220
+De valkuil is een natuurlijk instinct. Wanneer iets onzeker voelt, voelt het verzamelen van meer gegevens veiliger.
+
+00:09:14.380 --> 00:09:18.340
+Maar het grootste deel van wat je verzamelt wordt nooit bekeken en je betaalt om elk laatste beetje op te slaan.
+
+00:09:18.500 --> 00:09:21.820
+Teams die de werkruimte als een rommela behandelen, eindigen met het betalen voor een rommela.
+
+00:09:22.000 --> 00:09:26.020
+De juiste oplossing is die we eerder noemden, gegevens filteren en opnieuw vormgeven voordat ze worden opgeslagen.
+
+00:09:26.220 --> 00:09:30.800
+Als een logregel ruis is, zul je er nooit een query op uitvoeren. Laat het vallen bij de deur en betaal er nooit voor.
+
+00:09:31.120 --> 00:09:35.820
+Microsoft biedt ook een dagelijkse limiet, een harde grens die de verzameling stopt zodra je een drempelwaarde bereikt.
+
+00:09:35.820 --> 00:09:40.500
+Het klinkt als een vangnet en dat is het ook, maar Microsoft's eigen richtlijnen waarschuwen om er niet op te leunen.
+
+00:09:40.660 --> 00:09:45.860
+Wanneer de limiet wordt bereikt, stopt de verzameling volledig en verlies je de rest van de dag het zicht op je systemen.
+
+00:09:46.020 --> 00:09:49.200
+Dat is een slechter resultaat dan een rekening als er s'nachts iets kapot gaat.
+
+00:09:49.380 --> 00:09:55.480
+Hoe lang je gegevens blijven bestaan, kosten en tijd zijn met elkaar verbonden, dus het is de moeite waard om te begrijpen hoe lang een record daadwerkelijk leeft.
+
+00:09:55.660 --> 00:10:00.320
+Elke tabel geeft je een venster van snelle interactieve retentie waar je direct gegevens kunt opvragen.
+
+00:10:00.320 --> 00:10:07.320
+Bij Analytics gegevens is dat venster standaard 31 dagen en het wordt verlengd naar 90 dagen als Microsoft Sentinel op de werkruimte is ingeschakeld.
+
+00:10:08.140 --> 00:10:10.620
+Nadat dat venster sluit, verdwijnen de gegevens niet.
+
+00:10:10.820 --> 00:10:15.180
+Ze verhuizen naar lange termijnopslag waar ze goedkoop staan en u ze alleen teruggaat wanneer u ze nodig heeft.
+
+00:10:15.400 --> 00:10:21.500
+Gegevens doorzoekbaar houden kost ongeveer 10 cent per gigabyte per maand en lange termijnopslag kost ongeveer 2 cent per gigabyte per maand.
+
+00:10:21.660 --> 00:10:26.240
+U kunt gegevens tot 12 jaar bewaren, wat een cijfer is dat ertoe doet als u verantwoording moet afleggen aan een auditor.
+
+00:10:26.240 --> 00:10:29.840
+Oude gegevens terughalen gaat niet onmiddellijk en dat is de afweging die u maakt.
+
+00:10:30.000 --> 00:10:36.800
+U voert een zoekopdracht uit die in het archief duikt en de opgevraagde records in een nieuwe tabel plaatst waar ze als elk ander record doorzocht kunnen worden.
+
+00:10:37.020 --> 00:10:40.000
+De Microsoft 365 klok werkt anders.
+
+00:10:40.200 --> 00:10:43.500
+Het Unified Audit Log bewaart records standaard 180 dagen.
+
+00:10:43.740 --> 00:10:47.400
+Dat was voorheen 90 dagen en is in oktober 2023 gewijzigd.
+
+00:10:47.520 --> 00:10:52.420
+Advanced Hunting van Defender gaat ondertussen slechts ongeveer 30 dagen terug in onbewerkte beveiligingsgegevens.
+
+00:10:52.420 --> 00:10:56.820
+U kunt dus drie verschillende klokken tegelijk hebben lopen of tikken voor records die hetzelfde lijken.
+
+00:10:56.980 --> 00:11:01.200
+De praktische aanpak is om per tabel te beslissen hoe lang elk soort record moet blijven bestaan.
+
+00:11:01.400 --> 00:11:05.840
+Compliance gegevens hebben wellicht jaren nodig, terwijl een uitgebreid debug logboek misschien maar een week nodig heeft.
+
+00:11:06.020 --> 00:11:11.900
+De eerlijke beperking is dat een standaardinstelling niet voor eeuwig is en iets later terugvinden werkt alleen als u de bewaartermijn instelt voordat u het nodig heeft.
+
+00:11:12.080 --> 00:11:16.740
+Tegen de tijd dat u zoekt naar een record van acht maanden geleden, is het besluit om het te bewaren al lang verstreken.
+
+00:11:16.900 --> 00:11:19.740
+Hoe het past binnen Microsoft 365 en Azure.
+
+00:11:19.740 --> 00:11:23.760
+Kijk even naar het grotere geheel, want de onderdelen passen beter in elkaar dan ze op het eerste gezicht lijken.
+
+00:11:23.960 --> 00:11:27.820
+Aangezien Azure monitor de paraplu is die alles in Azure in de gaten houdt en die taak in tweeën splitst.
+
+00:11:27.980 --> 00:11:30.140
+De ene helft is statistieken, de snelle cijfers.
+
+00:11:30.360 --> 00:11:32.680
+De andere helft zijn logs, oftewel log analytics.
+
+00:11:33.000 --> 00:11:37.360
+Dus wanneer iemand log analytics zegt, benoemen ze eigenlijk de log helft van een groter monitoringsysteem.
+
+00:11:37.500 --> 00:11:40.180
+De verbinding die het onthouden waard is, is Microsoft Sentinel.
+
+00:11:40.460 --> 00:11:47.720
+Het lijkt een apart product met een eigen naam en eigen schermen, maar de werkruimte is dezelfde log analytics werkruimte, alleen ingeschakeld voor beveiliging.
+
+00:11:47.720 --> 00:11:53.840
+Dezelfde plek die uw applicatie laks bevat, kan ook uw beveiligingssignalen bevatten en analisten doorzoeken beide met dezelfde taal.
+
+00:11:54.000 --> 00:11:58.160
+Microsoft 365 heeft zijn eigen versie hiervan, het Unified Addit Log genaamd.
+
+00:11:58.260 --> 00:12:01.800
+Het is de plek waar uw Teams, SharePoint en aanmeldingsactiviteiten zich bevinden.
+
+00:12:02.040 --> 00:12:09.880
+Wanneer een team die gegevens langer moet bewaren dan het standaardvenster, kunnen deze naar een beveiligingstool worden gepust via de Office 365 Management Activity API.
+
+00:12:09.880 --> 00:12:12.160
+Er zit een afweging verborgen in dit alles.
+
+00:12:12.880 --> 00:12:18.140
+Beveiligingsgegevens in dezelfde werkruimte plaatsen als de rest kan geld besparen, omdat een groter volume in aanmerking komt voor korting.
+
+00:12:18.300 --> 00:12:20.880
+Die korting wordt een commitment laag genoemd en werkt als een bulkorting.
+
+00:12:21.680 --> 00:12:28.280
+Verbind je aan een dagelijks bedrag vanaf 100 gigabyte en Microsoft haalt tot wel 30% van de prijs per gigabyte af.
+
+00:12:28.660 --> 00:12:35.180
+Sentinel-gegevens zijn echter anders opgebouwd en daarom splitsen veel teams beveiliging en bewerkingen in aparte werkruimtes.
+
+00:12:35.180 --> 00:12:39.880
+De reden waarom dit alles belangrijk is, is dat het concept dat je vandaag hebt geleerd niet beperkt is tot één product.
+
+00:12:40.140 --> 00:12:46.480
+Dezelfde werkruimte, dezelfde tabellen en dezelfde querytaal komen overal in de tools van Microsoft voor en ze één keer leren loont overal.
+
+00:12:46.660 --> 00:12:51.960
+Dus de volgende keer dat een Microsoft tool je vraagt om iets naar een werkruimte te verwijzen, weet je precies waar die om vraagt.
+
+00:12:52.160 --> 00:12:56.220
+Je leert geen vier afzonderlijke producten, je leert één idee dat steeds weer terugkomt.
+
+00:12:56.320 --> 00:13:03.680
+De eerlijke limieten en een vraag voor jou voordat we afsluiten, de limieten verdienen aandacht, want het begrijpen van de limieten van een tool houdt je uit de problemen.
+
+00:13:03.680 --> 00:13:06.500
+Log Analytics kan je alleen laten zien wat er verzameld is.
+
+00:13:06.680 --> 00:13:13.140
+Als een systeem nooit zijn records heeft verzonden, zal geen enkele query ze uitvinden en geen enkele slimheid zal vinden wat nooit is opgeschreven.
+
+00:13:13.320 --> 00:13:17.420
+Het is ook geen plek om alles gratis te bewaren, want zowel volume als tijd hebben een prijs.
+
+00:13:17.600 --> 00:13:22.400
+Het kan zelfs dezelfde gebeurtenis twee keer laten zien omdat de pijplijn opnieuw ophaalt om er zeker van te zijn dat data veilig aankomt.
+
+00:13:22.500 --> 00:13:26.060
+Een duplicaat is meestal het systeem dat voorzichtig is in plaats van dat je query fout is.
+
+00:13:26.300 --> 00:13:28.120
+Nog twee limieten zijn het waard om te onthouden.
+
+00:13:28.360 --> 00:13:32.460
+Zoeken door elke tabel tegelijk is traag en daarom is weten waar je moet beginnen een echte vaardigheid.
+
+00:13:32.460 --> 00:13:35.960
+De dagelijkse limiet is ondertussen een harde stop en geen zachte pauze.
+
+00:13:36.140 --> 00:13:41.540
+Bereik deze en de verzameling stopt voor de rest van de dag, wat betekent dat een probleem s'nachts volledig onopgemerkt kan blijven.
+
+00:13:41.700 --> 00:13:43.440
+Een goede eerste stap is klein beginnen.
+
+00:13:43.660 --> 00:13:49.640
+Kies één belangrijk systeem, zet de verzameling ervoor aan en kijk wat er werkelijk verschijnt voordat je de sluis en overal elders openzet.
+
+00:13:49.800 --> 00:13:51.120
+De korte versie is simpel.
+
+00:13:51.300 --> 00:13:53.320
+Een logboek is een verslag van iets dat is gebeurd.
+
+00:13:53.520 --> 00:13:56.820
+De werkruimte is waar die gegevens worden bewaard en tabellen sorteren ze optypen.
+
+00:13:56.820 --> 00:14:00.460
+KQL is hoe je vragen stelt en je hoeft geen code te schrijven om het te gebruiken.
+
+00:14:00.640 --> 00:14:06.280
+De twee beslissingen die je factuur en je vang het echt bepalen, zijn wat je kiest om te verzamelen en hoelang je kiest om het te bewaren.
+
+00:14:06.420 --> 00:14:08.580
+Dat laat één vraag over om even bij stil te staan.
+
+00:14:08.800 --> 00:14:12.700
+Ergens in jouw wereld registreert een systeem al alles wat het doet, dus wie leest het eigenlijk?
+
+00:14:12.700 --> 00:14:20.340
+Als dit onderwerp hierdoor minder intimiderend aanvoelt, abonneer je dan op M365FM om de tools en de mindset te beheersen die de toekomst van werk vormgeven.

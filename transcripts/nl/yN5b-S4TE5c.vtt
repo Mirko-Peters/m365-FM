@@ -1,0 +1,907 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:06.820
+Welkom bij de M365FM podcast waarin we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.960 --> 00:00:08.720
+Opening, het moment Dynamics.
+
+00:00:09.980 --> 00:00:12.180
+365 moet zich laten horen, 100 woorden.
+
+00:00:12.440 --> 00:00:17.660
+Wat gebeurt er precies als een inkooporder wordt bevestigd, een betaling wordt verwerkt of een goedkeuring is voltooid?
+
+00:00:17.840 --> 00:00:24.700
+Iemand buiten Dynamics 365 moet dit weten, maar al te vaak hangt de volgende stap af van iemand die een scherm controleert, een e-mail stuurt of vraagt.
+
+00:00:24.800 --> 00:00:26.680
+Is dit al gebeurd? Dat is de oude manier.
+
+00:00:27.460 --> 00:00:28.900
+Bedrijfsevenementen veranderen dat volledig.
+
+00:00:28.900 --> 00:00:32.520
+Zie ze als Dynamics 365 dat zijn vinger opsteekt zodra het werk verandert.
+
+00:00:32.680 --> 00:00:37.400
+Ik ben Mirko Peters van M365FM en in dit kennisfragment bespreken we het in begrijpelijke taal.
+
+00:00:37.460 --> 00:00:42.820
+Wat een gebeurtenis activeert, waar het bericht naartoe gaat, wat dat bericht bevat en hoe een ander team of systeem erop kan reageren.
+
+00:00:43.000 --> 00:00:44.620
+Waarom bestaan bedrijfsevenementen?
+
+00:00:45.260 --> 00:00:46.100
+520 woorden.
+
+00:00:46.360 --> 00:00:49.040
+Stel je een magazijnsysteem voor dat wacht op een bevestigde bestelling.
+
+00:00:49.320 --> 00:00:54.720
+Zonder bedrijfsevenementen zou dat magazijnsysteem Dynamics 365 constant kunnen vragen naar nieuwe bevestigde bestellingen.
+
+00:00:54.840 --> 00:00:57.680
+Het vraagt een paar minuten later opnieuw en daarna de hele dag door.
+
+00:00:57.680 --> 00:00:58.640
+Dat heet polling.
+
+00:00:58.840 --> 00:01:00.120
+Polling is niet altijd fout.
+
+00:01:00.380 --> 00:01:05.800
+Soms heeft een systeem geen andere manier om op wijzigingen te controleren, maar het creëert een zinloze conversatie als er niets is gebeurd.
+
+00:01:05.980 --> 00:01:09.120
+Het ene systeem vraagt Dynamics 365 antwoord nee.
+
+00:01:09.320 --> 00:01:11.300
+Een paar minuten verstrijken, het vraagt opnieuw.
+
+00:01:11.460 --> 00:01:14.840
+Ondertussen draaien batchprocessen op de achtergrond om die controles uit te voeren.
+
+00:01:15.020 --> 00:01:18.400
+Iemand moet ze opzetten, in de gaten houden en onderzoeken wanneer ze stoppen met werken.
+
+00:01:18.580 --> 00:01:23.040
+Het magazijn moet wellicht wachten op de volgende geplande controle, ook al vond de orderbevestiging kort daarvoor plaats.
+
+00:01:23.040 --> 00:01:27.020
+Het is alsof je elke vijf minuten een winkel belt om te vragen of je levering al is aangekomen.
+
+00:01:27.220 --> 00:01:29.860
+De meeste gesprekken eindigen met hetzelfde antwoord, nog niet.
+
+00:01:30.660 --> 00:01:32.220
+Bedrijfsevenementen gebruiken een ander patroon.
+
+00:01:32.360 --> 00:01:38.100
+In plaats van dat het externe systeem constant vraagt, stuurt Dynamics 365 een bericht wanneer de bedrijfsactie daadwerkelijk plaatsvindt.
+
+00:01:38.200 --> 00:01:40.300
+De order is bevestigd, dus er gaat een bericht uit.
+
+00:01:40.460 --> 00:01:42.860
+Een workflow goedkeuring is voltooid, dus er gaat een bericht uit.
+
+00:01:43.020 --> 00:01:44.920
+Een betaling is verwerkt, dus er gaat een bericht uit.
+
+00:01:45.120 --> 00:01:47.200
+Dat is gebeurtenis gestuurd werken in begrijpelijke taal.
+
+00:01:47.320 --> 00:01:49.100
+De gebeurtenis is de voltooide bedrijfsactie.
+
+00:01:49.100 --> 00:01:52.500
+Het fungeert als een signaal dat een ander systeem of proces vertelt dat het nu zijn deel kan doen.
+
+00:01:52.660 --> 00:01:54.440
+Hier is een eenvoudige manier om het je voor te stellen.
+
+00:01:54.660 --> 00:01:57.420
+Zie Dynamics 365 als een groot kantoorgebouw.
+
+00:01:57.560 --> 00:02:00.720
+Binnen werken mensen op inkoop, finance, sales en productie.
+
+00:02:00.940 --> 00:02:07.000
+Buiten het gebouw heb je misschien een magazijnssysteem, een leveranciersportaal, een verzendapp of een tool die berichten naar Teams stuurt.
+
+00:02:07.240 --> 00:02:12.780
+Voor bedrijfsevenementen zou elke externe groep constant naar de receptie kunnen lopen om te vragen of er iets nieuws is gebeurd.
+
+00:02:12.980 --> 00:02:14.100
+Dat gaat snel vervelen.
+
+00:02:14.280 --> 00:02:17.040
+Met zakelijke gebeurtenissen krijgt de receptie een duidelijke instructie.
+
+00:02:17.040 --> 00:02:19.740
+Wanneer een levering voor het magazijn arriveert, bel het magazijn.
+
+00:02:19.900 --> 00:02:22.860
+Wanneer een document voor financiën wordt goedgekeurd, breng financiën op de hoogte.
+
+00:02:23.000 --> 00:02:25.180
+Niemand hoeft telkens terug te komen om te controleren.
+
+00:02:25.300 --> 00:02:27.720
+Het bericht verlaat het gebouw alleen als er iets te melden valt.
+
+00:02:27.940 --> 00:02:33.100
+Dat betekent niet dat zakelijke gebeurtenissen alle gegevens uit Dynamics 365 naar een ander systeem verplaatsen.
+
+00:02:33.260 --> 00:02:37.780
+Ze vervangen geen volledige data-export en zijn niet bedoeld voor het versturen van grote hoeveelheden informatie.
+
+00:02:37.960 --> 00:02:39.240
+Hun taak is veel gerichter.
+
+00:02:39.460 --> 00:02:41.700
+Ze kondigen aan dat een zakelijke actie heeft plaatsgevonden.
+
+00:02:41.880 --> 00:02:43.900
+Een ontvangend systeem kan dan beslissen wat het doet.
+
+00:02:43.900 --> 00:02:49.180
+Het kan een waarschuwing sturen, een workflow starten, meer details opzoeken of het werk doorgeven aan een ander bedrijfssysteem.
+
+00:02:49.340 --> 00:02:53.040
+Verwar een zakelijke gebeurtenis nu niet met een normale melding binnen Dynamics 365.
+
+00:02:53.620 --> 00:02:57.280
+Een gebruikersmelding is bedoeld voor iemand die Dynamics 365 gebruikt.
+
+00:02:57.440 --> 00:03:01.340
+Het kan je vertellen dat een taak aandacht vereist of dat een workflow-item in je wachtrij is beland.
+
+00:03:01.520 --> 00:03:04.060
+Het verschijnt in de app of wellicht als een bekende waarschuwing.
+
+00:03:04.240 --> 00:03:06.300
+Een zakelijke gebeurtenis is naar buiten gericht.
+
+00:03:06.500 --> 00:03:10.240
+De doelgroep is een externe service, een andere applicatie of een geautomatiseerd proces.
+
+00:03:10.240 --> 00:03:15.340
+Het probeert niet alleen iemands aandacht te trekken, het geeft een ander systeem een duidelijk signaal waar het op kan reageren.
+
+00:03:15.520 --> 00:03:17.240
+Dat verschil verandert de vraag die je stelt.
+
+00:03:17.480 --> 00:03:23.900
+In plaats van te vragen hoe herinner ik iemand eraan dit te controleren, kun je vragen wat moet er automatisch gebeuren zodra deze zakelijke actie is voltooid.
+
+00:03:24.120 --> 00:03:28.140
+Misschien moet een bevestigde inkooporder het magazijn vertellen zich voor te bereiden op inkomende voorraad.
+
+00:03:28.320 --> 00:03:31.240
+Misschien moet een goedgekeurd verzoek een taak starten in een ander systeem.
+
+00:03:31.440 --> 00:03:37.680
+Misschien moet een geboekte betaling het klantenservice team informeren zonder dat iemand Dynamics 365 hoeft te openen en details in een e-mail hoeft te kopiëren.
+
+00:03:37.680 --> 00:03:45.140
+Het menselijke werk verdwijnt niet als bij toverslag, maar het herhaaldelijk controleren, erachteraan gaan en handmatig overdragen kan verdwijnen omdat het systeem de melding op het juiste moment verstuurt.
+
+00:03:45.320 --> 00:03:49.500
+Dus, wat reist er precies uit Dynamics 365 wanneer een gebeurtenis wordt geactiveerd?
+
+00:03:49.680 --> 00:03:50.840
+Dat bespreken we hierna.
+
+00:03:51.080 --> 00:03:52.960
+Wat bevat een zakelijke gebeurtenis eigenlijk?
+
+00:03:53.280 --> 00:03:55.460
+Dus, wat bevat een zakelijke gebeurtenis precies?
+
+00:03:55.660 --> 00:03:57.240
+Hier is de eenvoudigste definitie.
+
+00:03:57.400 --> 00:04:01.800
+Een zakelijke gebeurtenis is een gestructureerd bericht dat een ander systeem vertelt dat een voltooide zakelijke actie heeft plaatsgevonden.
+
+00:04:01.800 --> 00:04:06.400
+Die zinsnede, voltooide zakelijke actie is belangrijk omdat het de betekenis helder en gefocust houdt.
+
+00:04:06.480 --> 00:04:10.860
+Het bericht probeert je niet het volledige verhaal van je inkoop, financiële of productieprocessen te geven.
+
+00:04:11.080 --> 00:04:14.000
+Het rapporteert alleen één specifiek moment binnen dat proces.
+
+00:04:14.220 --> 00:04:20.540
+Een workflowgoedkeuring is voltooid, een inkooporder is bevestigd, een factuur is geboekt of een productieorder verandert van status.
+
+00:04:20.820 --> 00:04:27.160
+Al die momenten kunnen een zakelijke gebeurtenis worden wanneer Dynamics 365 die gebeurtenis opneemt en jij ervoor kiest deze in te schakelen.
+
+00:04:27.380 --> 00:04:28.820
+Zie het als een korte afleverbon.
+
+00:04:28.820 --> 00:04:31.440
+De bon bevat niet de volledige inhoud van het magazijn.
+
+00:04:31.580 --> 00:04:37.260
+Er staat in welke levering is aangekomen, wanneer deze is aangekomen en voldoende details zodat de juiste persoon of het juiste systeem de gerelateerde gegevens kan vinden.
+
+00:04:37.440 --> 00:04:39.780
+Die focus is wat zakelijke gebeurtenissen nuttig maakt.
+
+00:04:39.960 --> 00:04:45.720
+Als een ander systeem een volledige kopie van duizenden orders, grote bestanden of een hele klantenlijst nodig heeft, heb je een ander soort integratie nodig.
+
+00:04:45.920 --> 00:04:49.160
+Zakelijke gebeurtenissen zijn niet gebouwd als een algemene tool voor gegevensexport.
+
+00:04:49.360 --> 00:04:52.780
+Ze sturen een klein, tijdig bericht waardoor het volgende proces direct kan beginnen.
+
+00:04:53.040 --> 00:04:56.620
+Waar vind je nu de gebeurtenissen die Dynamics 365 al kan verzenden?
+
+00:04:56.620 --> 00:05:02.240
+Je begint in de catalogus voor zakelijke gebeurtenissen, die je vindt onder systeembeheer, vervolgens instellen, dan zakelijke gebeurtenissen.
+
+00:05:02.400 --> 00:05:04.080
+De catalogus is je mededelingenbord.
+
+00:05:04.280 --> 00:05:10.520
+Hierin staan de zakelijke gebeurtenissen die beschikbaar zijn in je finance- en operationsomgeving, samen met de beschrijving en de velden die elke gebeurtenis kan verzenden.
+
+00:05:10.700 --> 00:05:15.520
+Je hoeft niet te gokken naar namen van gebeurtenissen, want je kunt de catalogus filteren op categorie, gebeurtenis-idee of naam.
+
+00:05:15.720 --> 00:05:22.300
+Workflow-gebeurtenissen vallen onder de workflow-categorie, terwijl gebeurtenissen uit andere delen van Dynamics 365 onder de gerelateerde module staan.
+
+00:05:22.300 --> 00:05:26.980
+Dat biedt een praktische manier om te zoeken wanneer iemand vraagt, kunnen we een bericht sturen als dit gebeurt?
+
+00:05:27.180 --> 00:05:30.520
+Begin bij de zakelijke actie en zoek vervolgens naar die actie in de catalogus.
+
+00:05:30.740 --> 00:05:35.080
+Dat een gebeurtenis in de catalogus verschijnt, betekent niet dat Dynamics 365 deze direct gaat verzenden.
+
+00:05:35.480 --> 00:05:37.040
+Gebeurtenissen zijn standaard inactief.
+
+00:05:37.260 --> 00:05:42.280
+Dat geeft je controle, want je systeem moet niet zomaar berichten sturen omdat iemand een interessante naam voor een gebeurtenis zag.
+
+00:05:42.420 --> 00:05:45.860
+Je kiest de gebeurtenis en activeert deze voor de bedrijven waar deze bij hoort.
+
+00:05:45.860 --> 00:05:52.040
+In Dynamics 365 Finance & Operations is een juridische entiteit meestal één bedrijf binnen je omgeving.
+
+00:05:52.220 --> 00:05:57.820
+Misschien heeft je Britse bedrijf een gebeurtenis nodig voor bevestigde inkooporders, terwijl je Amerikaanse bedrijf een ander proces volgt.
+
+00:05:57.960 --> 00:06:00.920
+Je kunt de gebeurtenis activeren voor geselecteerde juridische entiteiten.
+
+00:06:01.100 --> 00:06:05.260
+Als elk bedrijf hetzelfde proces volgt, kun je deze voor alle juridische entiteiten tegelijk activeren.
+
+00:06:05.440 --> 00:06:11.520
+Zodra je een gebeurtenis activeert, kan Dynamics 365 een bericht voorbereiden telkens wanneer die zakelijke actie plaatsvindt in het geselecteerde bedrijf of de bedrijven.
+
+00:06:11.520 --> 00:06:16.620
+Dat bericht wordt de payload genoemd. Payload klinkt technisch, maar stel je een envelope voor met een formulier erin.
+
+00:06:16.800 --> 00:06:21.640
+De envelope reist naar het ontvangende systeem en het formulier bevat benoemde velden die het ontvangende systeem kan lezen.
+
+00:06:21.860 --> 00:06:26.020
+Dynamics 365 verzendt deze informatie in JSON, JavaScript Object Notation.
+
+00:06:26.220 --> 00:06:28.820
+Je hoeft JSON niet met de hand te schrijven om het idee te begrijpen.
+
+00:06:29.080 --> 00:06:33.420
+JSON labelt elk stukje informatie zodat een andere app het ene waarde van het andere kan onderscheiden.
+
+00:06:33.600 --> 00:06:38.680
+Een bericht kan de naam van de gebeurtenis, de juridische entiteit, een tijdstip, een orderreferentie en een controle nummer bevatten,
+
+00:06:38.900 --> 00:06:40.700
+waarmee de ontvangende app dubbele leveringen kan herkennen.
+
+00:06:40.700 --> 00:06:45.360
+De exacte velden hangen af van de gebeurtenis en daarom kun je in de catalogus een JSON-schema downloaden.
+
+00:06:45.460 --> 00:06:47.620
+Een schema is de afgesproken vorm voor het bericht.
+
+00:06:47.800 --> 00:06:52.260
+Het vertelt degene die de externe verbinding bouwt welke velden er kunnen binnenkomen en hoe het bericht is ingedeeld.
+
+00:06:52.420 --> 00:06:53.680
+Het neemt veel GIS-werk weg.
+
+00:06:53.860 --> 00:06:59.400
+Een Power Automate Flow, aangepaste app of Azure-gebaseerd proces kan dat schema gebruiken om het inkomende bericht correct te lezen,
+
+00:06:59.600 --> 00:07:02.780
+in plaats van te hopen dat een ordernummer of goedkeuringsidee verschijnt waar het wordt verwacht.
+
+00:07:02.920 --> 00:07:07.200
+De gebeurtenis levert het feit en de payload bevat de details die nodig zijn om dat feit af te handelen.
+
+00:07:07.400 --> 00:07:10.000
+Een bericht is alleen nuttig als het op de juiste plek aankomt.
+
+00:07:10.000 --> 00:07:11.980
+Eindpunten waar het bericht naartoe gaat
+
+00:07:11.980 --> 00:07:15.160
+Een eindpunt is het afleveradres voor een zakelijke gebeurtenis.
+
+00:07:15.380 --> 00:07:20.360
+Dynamics 365 weet dat er een actie heeft plaatsgevonden en bereidt het bericht voor, maar er is nog steeds een bestemming nodig.
+
+00:07:20.580 --> 00:07:22.900
+Een eindpunt vertelt het systeem waar dat bericht naartoe moet,
+
+00:07:23.080 --> 00:07:26.620
+net zoals een verzendlabel een courier vertelt bij welke deur een pakket moet worden afgeleverd.
+
+00:07:26.760 --> 00:07:29.800
+Het pakket bevat dezelfde orderreferentie en gebeurtenisdetails,
+
+00:07:30.000 --> 00:07:32.320
+maar de deur verandert afhankelijk van wie actie moet ondernemen.
+
+00:07:32.560 --> 00:07:35.300
+Voor veel teams is Power Automate makkelijkst de eerste deur.
+
+00:07:35.300 --> 00:07:41.340
+Het verbindt Dynamics 365 met tools die mensen al gebruiken, zoals Outlook, Teams, SharePoint en goedkeuringsverzoeken.
+
+00:07:41.560 --> 00:07:45.360
+Stel je voor dat een inkooporder wordt bevestigd en de inkoopmanager dit direct moet weten.
+
+00:07:45.580 --> 00:07:49.420
+Een Power Automate flow kan de zakelijke gebeurtenis ontvangen en een bericht plaatsen in een Teams kanaal,
+
+00:07:49.540 --> 00:07:51.960
+een e-mail sturen, een taak aanmaken of een goedkeuring starten.
+
+00:07:52.100 --> 00:07:54.860
+Je hoeft niet voor elke eenvoudige overdracht een aparte app te bouwen.
+
+00:07:55.000 --> 00:07:57.380
+Power Automate werkt goed wanneer de volgende stap mensen,
+
+00:07:57.600 --> 00:08:00.300
+algemene Microsoft tools of een eenvoudige regel betreft.
+
+00:08:00.300 --> 00:08:05.620
+Een flow kan de inkomende gegevens lezen, beslissen wie ze moet ontvangen en een bericht sturen met de details die die persoon nodig heeft.
+
+00:08:05.800 --> 00:08:07.720
+Het kan ook verbinding maken met andere services.
+
+00:08:07.980 --> 00:08:11.100
+Een workflow-gebeurtenis kan bijvoorbeeld binnenkomen vanuit Dynamics 365.
+
+00:08:11.720 --> 00:08:14.660
+Vervolgens kan Power Automate een goedkeuringskaart naar een manager sturen.
+
+00:08:14.840 --> 00:08:20.840
+De manager reageert vanuit Teams of e-mail en het proces kan doorgaan zonder dat die persoon door menus in Dynamics 365 hoeft te zoeken.
+
+00:08:21.060 --> 00:08:23.180
+Zo blijft de overdracht dicht bij waar mensen hun werk doen.
+
+00:08:23.420 --> 00:08:27.360
+Sommige verbindingen hebben een robustere afleverroute nodig omdat ze bedrijfssystemen koppelen, niet alleen mensen.
+
+00:08:27.360 --> 00:08:29.460
+Dat is waar Azure Service Bus van pas komt.
+
+00:08:29.620 --> 00:08:31.820
+Azure Service Bus biedt wachtrijen en topics.
+
+00:08:32.040 --> 00:08:38.260
+Een wachtrij werkt als een enkele rij waar Dynamics 365 een bericht plaatst en de ontvangende applicatie het ophaalt wanneer deze er klaar voor is.
+
+00:08:38.460 --> 00:08:44.280
+Dit helpt wanneer een magazijnsysteem, leveranciersportal of andere bedrijfsapp tijd nodig heeft om elk bericht te verwerken zonder het te verliezen.
+
+00:08:44.440 --> 00:08:49.220
+De ontvangende app hoeft niet exact op de seconde dat Dynamics 365 de gebeurtenis verstuurt te antwoorden.
+
+00:08:49.420 --> 00:08:54.200
+Een onderwerp werkt anders omdat het toestaat dat één inkomend bericht meer dan één geïnteresseerde ontvanger bereikt.
+
+00:08:54.200 --> 00:09:01.000
+Het ene systeem kan letten op inkoopgebeurtenissen terwijl het andere op financiële gebeurtenissen let en elk kan alleen de berichten ontvangen die het nodig heeft.
+
+00:09:01.240 --> 00:09:03.520
+Denk aan een pakketkamer in een groot kantoorgebouw.
+
+00:09:03.640 --> 00:09:12.480
+Een wachtrij plaatst één pakket in een gelabeld kluisje voor één team terwijl een onderwerp een afleverbericht op een bord plaatst waar verschillende teams hun eigen kopie kunnen ontvangen op basis van waarvoor ze zich hebben aangemeld.
+
+00:09:12.660 --> 00:09:17.660
+Azure Service Bus is geschikt voor systeem naar systeemwerk waarbij betrouwbare afleveringen en gecontroleerde verwerking van belang zijn.
+
+00:09:17.860 --> 00:09:19.240
+Dan is er nog Azure Event Grid.
+
+00:09:19.240 --> 00:09:23.180
+Event Grid helpt bij het verspreiden van gebeurtenismeldingen over services die daarop reageren.
+
+00:09:23.300 --> 00:09:32.280
+Het kan een gebeurtenis routeren op basis van filters, zodat een ontvangend proces alleen berichten ziet die aan zijn regels voldoen, zoals gebeurtenissen van een specifieke juridische entiteit of een bepaald type bedrijfsgebeurtenis.
+
+00:09:32.420 --> 00:09:39.040
+Azure Event Hubs heeft een andere taak, het afhandelen van grote volumes inkomende gebeurtenisgegevens voor services die een stroom aan berichten moeten lezen.
+
+00:09:39.260 --> 00:09:45.160
+Dit is relevant wanneer veel gebeurtenissen door een verbonden proces stromen en andere services die stroom op schaal moeten verwerken.
+
+00:09:45.160 --> 00:09:52.560
+Je hebt Event Hubs niet nodig voor een Teams melding, want je kiest dit alleen als de hoeveelheid en snelheid van berichten vragen om een service die is gebouwd voor dat soort verkeer.
+
+00:09:52.740 --> 00:09:55.240
+Een HTTPS eindpunt biedt je een andere route.
+
+00:09:56.000 --> 00:10:01.020
+HTTPS is de webadresmethode die je aangepaste toepassing kan gebruiken om direct via internet een bericht te ontvangen.
+
+00:10:01.220 --> 00:10:08.540
+Als je bedrijf een eigen leveranciersportal, maga zijn app of interne service heeft, kunnen de ontwikkelaars een adres aanmaken dat het bedrijfsgebeurtenisbericht accepteert.
+
+00:10:08.760 --> 00:10:14.400
+Dynamics 365 verstuurt het bericht naar dat adres en de aangepaste app leest het en reageert volgens zijn eigen regels.
+
+00:10:14.400 --> 00:10:22.020
+Deze route biedt ontwikkelaars flexibiliteit, maar het betekent ook dat de ontvangende app het bericht correct moet afhandelen en beschikbaar moet blijven wanneer Dynamics 365 het verstuurt.
+
+00:10:22.180 --> 00:10:26.880
+Een bedrijfsgebeurtenis hoeft niet slechts één deur te kiezen, omdat dezelfde gebeurtenis naar meer dan één eindpunt kan gaan.
+
+00:10:27.080 --> 00:10:33.480
+Een bevestigde inkooporder kan een Teams melding versturen via Power Automate en tegelijkertijd een bericht via Azure Service Bus naar een magazijn systeem sturen.
+
+00:10:33.640 --> 00:10:35.860
+Elke ontvanger krijgt de informatie die hij nodig heeft.
+
+00:10:36.100 --> 00:10:42.000
+Standaard staat Dynamics 365 toe dat maximaal 10 eindpunten zich abonneren op dezelfde bedrijfsgebeurtenis binnen een juridische entiteit.
+
+00:10:42.000 --> 00:10:47.400
+Die limiet helpt je de juiste mensen en systemen te verbinden zonder van één bedrijfsactie een ongecontroleerde vloed aan berichten te maken.
+
+00:10:47.640 --> 00:10:49.840
+Kies dus je eindpunt op basis van de volgende stap.
+
+00:10:50.060 --> 00:10:53.000
+Gebruik Power Automate wanneer mensen een melding of goedkeuring nodig hebben,
+
+00:10:53.220 --> 00:10:56.140
+Azure Messaging wanneer een bedrijfssysteem betrouwbare afhandeling vereist,
+
+00:10:56.340 --> 00:10:59.180
+en HTTPS wanneer een aangepaste app het bericht direct moet ontvangen.
+
+00:10:59.400 --> 00:11:03.560
+Laten we nu één gebeurtenis volgen van een echte bedrijfsactie naar een geautomatiseerde reactie.
+
+00:11:03.720 --> 00:11:04.620
+Een echt voorbeeld.
+
+00:11:04.620 --> 00:11:06.740
+Bevestiging van inkooporder naar actie
+
+00:11:06.740 --> 00:11:08.660
+Laat me u door een echt scenario leiden.
+
+00:11:08.900 --> 00:11:11.740
+Stel je voor dat een inkoopteam klaar is met het controleren van een inkooporder.
+
+00:11:12.120 --> 00:11:14.200
+Leverancier, aantallen, prijzen, levering.
+
+00:11:14.360 --> 00:11:18.520
+En als alles klopt, bevestigt iemand dit in Dynamics 365 Finance & Operations.
+
+00:11:18.880 --> 00:11:22.620
+Die bevestiging verandert de order van een concept in iets waar het bedrijf actie op kan ondernemen.
+
+00:11:22.860 --> 00:11:28.380
+Nu verwacht het inkoopteam goederen, moet het magazijn ruimte plannen en moet het leveranciersportaal de nieuwe order tonen.
+
+00:11:28.580 --> 00:11:31.340
+Voor bedrijfsevenementen zag die overdracht er als volgt uit.
+
+00:11:31.340 --> 00:11:38.100
+Een inkoper bevestigt de order en stuurt dan een e-mail naar het magazijn, waarbij de leverancier misschien in de cc staat of het wordt vergeten omdat de dag te druk was.
+
+00:11:38.300 --> 00:11:45.320
+Het magazijnteam controleert Dynamics 365 later of wacht op een geplande taak om de order te vinden, maar niets daarvan verandert de inkooporder zelf.
+
+00:11:45.480 --> 00:11:47.800
+Het vertraagt alleen wie ervan op de hoogte wordt gesteld.
+
+00:11:48.020 --> 00:11:56.480
+Dus met een geactiveerd bedrijfsevenement voor inkooporderbevestiging, merkt Dynamics 365 de voltooide bevestiging op en maakt een bericht voor de eindpunten die met dat evenement zijn verbonden.
+
+00:11:56.680 --> 00:11:57.760
+Dit is het belangrijkste.
+
+00:11:57.920 --> 00:12:00.480
+Het onderbreekt de inkoper niet om om een geschreven notitie te vragen.
+
+00:12:00.480 --> 00:12:02.620
+De inkoper bevestigt de order zoals gebruikelijk.
+
+00:12:02.740 --> 00:12:07.040
+Op de achtergrond maakt Dynamics 365 het evenementbericht en stuurt dit naar de door u geconfigureerde bestemmingen.
+
+00:12:07.200 --> 00:12:08.900
+Neem een bedrijf genaamd Northwind Parts.
+
+00:12:09.020 --> 00:12:13.680
+Een inkoper daar bevestigt inkooporder PO10482 voor een levering van onderdelen die deze week nodig zijn.
+
+00:12:13.840 --> 00:12:17.460
+En op dat exacte moment verstuurt het evenement voor de bevestigde inkooporder zijn bericht.
+
+00:12:17.680 --> 00:12:18.660
+Waar gaat dat bericht heen?
+
+00:12:18.820 --> 00:12:25.560
+Een bestemming kan Power Automate zijn, waar de flow het evenement ontvangt, de details leest en een teamsmelding plaatst in het magazijnkanaal.
+
+00:12:25.560 --> 00:12:29.100
+Inkooporder PO10482 is bevestigd.
+
+00:12:29.240 --> 00:12:30.880
+Verwachte levering volgende week.
+
+00:12:31.100 --> 00:12:37.060
+Dat bericht geeft het MAGA zijn team een zetje om actie te ondernemen zonder te zoeken naar wijzigingen of te wachten tot iemand zich een e-mail herinnert.
+
+00:12:37.240 --> 00:12:40.060
+Dezelfde flow zou in plaats daarvan een goedkeuringstaak kunnen starten.
+
+00:12:40.220 --> 00:12:45.800
+Als de inkooporder een interne bestedingsdrempel overschrijdt, moet het financiële team de bevestiging mogelijk beoordelen voor de volgende stap.
+
+00:12:45.900 --> 00:12:49.620
+Power Automate stuurt een goedkeuringsverzoek naar de juiste persoon met behulp van de evenementgegevens.
+
+00:12:49.620 --> 00:12:53.440
+Merk op wat hier gebeurde, Dynamics 365 rapporteerde de bevestigde order.
+
+00:12:53.580 --> 00:12:55.820
+Power Automate koos de menselijke actie die moest volgen.
+
+00:12:56.020 --> 00:12:59.920
+Dat zijn afzonderlijke taken en door ze gescheiden te houden, is het proces gemakkelijker te begrijpen.
+
+00:13:00.120 --> 00:13:01.620
+Laten we nu nog een bestemming toevoegen.
+
+00:13:01.840 --> 00:13:07.040
+Northwind gebruikt een leveranciersportaal of misschien een magazijnsysteem dat buiten Dynamics 365 draait.
+
+00:13:07.240 --> 00:13:12.080
+Dat systeem moet ook op de hoogte worden gebracht van inkooporder 10482, maar niet via een teamsbericht.
+
+00:13:12.260 --> 00:13:15.500
+Het heeft een betrouwbaar systeembericht nodig dat het op eigen tempo kan verwerken,
+
+00:13:15.500 --> 00:13:19.460
+en het Azure berichten-eindpunt kan dezelfde bevestigingsgebeurtenis voor de inkooporder ontvangen.
+
+00:13:19.620 --> 00:13:25.100
+Het externe systeem leest dus de inkomende kennisgeving, vindt inkooporder 10482 en voert de eigen volgende stap uit.
+
+00:13:25.280 --> 00:13:29.440
+Misschien toont het leveranciersportaal een nieuwe order of maakt het magazijnsysteem een ontvangstaak aan.
+
+00:13:29.620 --> 00:13:32.020
+De acties hangen af van de regels binnen dat systeem.
+
+00:13:32.180 --> 00:13:33.000
+Maar hier komt het.
+
+00:13:33.180 --> 00:13:35.760
+Dynamics 365 bepaalt die regels niet.
+
+00:13:35.920 --> 00:13:37.460
+Het meldt simpelweg één feit.
+
+00:13:37.700 --> 00:13:39.360
+Deze inkooporder is bevestigd.
+
+00:13:39.480 --> 00:13:44.180
+Het bericht bevat genoeg details voor het ontvangende systeem om het juiste record te identificeren en veilig te reageren,
+
+00:13:44.180 --> 00:13:48.820
+zoals het inkooporderreferentienummer, de rechtspersoon, het gebeurtenistype, het tijdstip en een controlenummer.
+
+00:13:48.980 --> 00:13:51.020
+Het bevat niet het volledige inkoopproces.
+
+00:13:51.260 --> 00:13:55.200
+Die grens is belangrijk, want een bedrijfsevenement is geen volledige kopie van een inkooporder
+
+00:13:55.200 --> 00:13:57.960
+en geen commando dat een andere app vertelt wat deze precies moet doen.
+
+00:13:58.120 --> 00:14:00.240
+Als het magazijnsysteem meer informatie nodig heeft,
+
+00:14:00.360 --> 00:14:04.060
+kan het de orderreferentie gebruiken om die op te halen via de verbinding die daarvoor is ontworpen.
+
+00:14:04.240 --> 00:14:08.340
+Een kort bericht start de overdracht en het ontvangende systeem is verantwoordelijk voor zijn eigen reactie.
+
+00:14:08.520 --> 00:14:10.760
+Het kan een persoon op de hoogte stellen, een taak aanmaken,
+
+00:14:10.760 --> 00:14:15.440
+meer orderinformatie ophalen of besluiten dat de gebeurtenis geen verdere actie vereist op basis van eigen regels.
+
+00:14:15.640 --> 00:14:19.340
+Dit voorkomt ook dat je één gigantisch proces bouwt dat later niemand meer kan uitleggen.
+
+00:14:19.460 --> 00:14:20.620
+Hier is het totaalplaatje.
+
+00:14:20.860 --> 00:14:25.200
+Dynamics 365 beheert de bedrijfsactie, bedrijfsevenementen delen het voltooide feit,
+
+00:14:25.380 --> 00:14:29.560
+en Power Automate, Azure Services en aangepaste apps handelen hun eigen werk af nadat ze dit hebben ontvangen.
+
+00:14:29.740 --> 00:14:31.800
+Voor de mensen die het werk doen, voelt het eenvoudig.
+
+00:14:31.960 --> 00:14:33.680
+De inkoper hoeft niet achter het magazijn aan te zitten.
+
+00:14:33.800 --> 00:14:36.060
+Het magazijn hoeft niet constant te controleren op bevestigde orders
+
+00:14:36.060 --> 00:14:38.980
+en het leveranciersportaal hoeft niet te wachten tot iemand gegevens handmatig overneemt.
+
+00:14:39.060 --> 00:14:41.540
+Elk team hoort over de wijziging zodra deze plaatsvindt,
+
+00:14:41.580 --> 00:14:43.320
+zodat de volgende overdracht eerder kan beginnen.
+
+00:14:43.560 --> 00:14:47.800
+Dat klinkt simpel, maar een paar limieten en veiligheidscontroles bepalen hoe het in de praktijk werkt.
+
+00:14:48.240 --> 00:14:50.280
+Activering, betrouwbaarheid en beveiliging.
+
+00:14:50.520 --> 00:14:52.380
+Begin in de catalogus met bedrijfsevenementen,
+
+00:14:52.560 --> 00:14:55.100
+maar zie deze niet als een lijst met zaken die je simpelweg inschakelt.
+
+00:14:55.280 --> 00:14:57.980
+Kies gebeurtenissen die gekoppeld zijn aan een echte bedrijfsbehoefte.
+
+00:14:57.980 --> 00:15:01.120
+Iemand zou de behoefte in één duidelijke zin moeten kunnen uitleggen.
+
+00:15:01.660 --> 00:15:04.860
+Wanneer een productieorder wijzigt, moet de werkvloer dat weten.
+
+00:15:05.060 --> 00:15:07.880
+Of wanneer een rapport klaar is, moeten managers een bericht krijgen.
+
+00:15:08.100 --> 00:15:11.360
+Als niemand de persoon of het systeem kan benoemen dat op de gebeurtenis zal reageren,
+
+00:15:11.500 --> 00:15:12.460
+laat deze dan inactief.
+
+00:15:12.640 --> 00:15:15.300
+Dat voorkomt dat je ruis creëert die mensen later negeren.
+
+00:15:15.420 --> 00:15:17.180
+Je moet ook nadenken over rechtspersonen,
+
+00:15:17.340 --> 00:15:20.540
+de afzonderlijke bedrijven binnen je Dynamics 365 omgeving.
+
+00:15:20.880 --> 00:15:23.280
+Afzonderlijke bedrijven hanteren vaak verschillende regels.
+
+00:15:23.280 --> 00:15:26.560
+Het ene bedrijf stuurt misschien bevestigde inkooporders naar een extern magazijn,
+
+00:15:26.760 --> 00:15:29.620
+terwijl een ander de ontvangst binnen Dynamics 365 regelt.
+
+00:15:29.620 --> 00:15:33.120
+Activeer de gebeurtenis alleen voor het bedrijf dat de externe overdracht nodig heeft.
+
+00:15:33.320 --> 00:15:35.240
+Maar als elk bedrijf hetzelfde proces volgt,
+
+00:15:35.380 --> 00:15:37.880
+kun je het voor alle juridische entiteiten tegelijk activeren.
+
+00:15:38.080 --> 00:15:42.440
+Stel vervolgens de bestemming in en test het bericht voordat je er een groot ontvangstproces omheen bouwt.
+
+00:15:42.580 --> 00:15:45.200
+Dat klinkt eenvoudig, maar het voorkomt een hoop romslomp.
+
+00:15:45.400 --> 00:15:47.940
+Activeer een geschikte gebeurtenis, verbind het eindpunt,
+
+00:15:48.120 --> 00:15:51.940
+activeer een echte testactie en controleer of de ontvangende dienst het verwachte bericht krijgt.
+
+00:15:51.940 --> 00:15:53.980
+Pas daarna moet je de Power Automate stappen,
+
+00:15:54.180 --> 00:15:57.680
+aangepaste app Logica of een breder Azure proces bouwen dat hierop reageert.
+
+00:15:57.680 --> 00:16:00.700
+Je wilt bewijs dat het bericht aankomt voordat je erop vertrouwt.
+
+00:16:00.900 --> 00:16:02.620
+Laten we het nu over betrouwbaarheid hebben.
+
+00:16:02.840 --> 00:16:05.000
+Berichten kunnen om alledaagse redenen mislukken.
+
+00:16:05.180 --> 00:16:09.840
+Een dienst gaat offline, een machtiging ontbreekt of een ontvangende app weigert het bericht omdat een veld niet wordt herkend.
+
+00:16:10.080 --> 00:16:13.240
+Dynamics 365 geeft het niet op na één mislukte poging.
+
+00:16:13.480 --> 00:16:17.820
+Standaard probeert het de zakelijke gebeurtenis drie keer te verzenden, met een seconde pauze tussen de pogingen.
+
+00:16:17.820 --> 00:16:21.500
+Dat geeft een netwerkprobleem de kans om te herstellen zonder tussenkomst van iemand.
+
+00:16:21.500 --> 00:16:23.820
+Toch lossen nieuwe pogingen niet elk probleem op.
+
+00:16:24.020 --> 00:16:30.080
+Voor een HTTPS-eindpunt wacht Dynamics 365 standaard maximaal 10 seconden op antwoord van de ontvangende dienst.
+
+00:16:30.240 --> 00:16:34.920
+Als je aangepaste app daar langer over doet, kan deze een time-out krijgen, zelfs als het werk uiteindelijk wordt voltooid.
+
+00:16:35.080 --> 00:16:39.460
+De ontvangende app moet het bericht snel accepteren en daarna het langere werk afhandelen nadat er is geantwoord.
+
+00:16:39.460 --> 00:16:43.180
+Wanneer alle afleverpogingen mislukken, gebruik de fout dan als nuttige informatie.
+
+00:16:43.380 --> 00:16:49.480
+Controleer de beschikbaarheid van het eindpunt, de machtigingen en of de ontvanger de berichtindeling accepteert en de payload correct verwerkt.
+
+00:16:49.480 --> 00:16:54.640
+Dynamics 365 houdt fouten bij in de logboeken en je kunt een fout opnieuw verzenden nadat je het probleem hebt opgelost.
+
+00:16:54.800 --> 00:16:58.100
+Je kunt ook de payload downloaden om te inspecteren wat de ontvanger had moeten ontvangen.
+
+00:16:58.300 --> 00:17:00.680
+Dat maakt probleemoplossing veel minder een kwestie van gokken.
+
+00:17:00.940 --> 00:17:03.180
+Beveiliging vereist dezelfde wel overwogen aanpak.
+
+00:17:03.180 --> 00:17:07.980
+Op rollen gebaseerde beveiliging voor zakelijke gebeurtenissen bestaat, maar is standaard uitgeschakeld.
+
+00:17:08.140 --> 00:17:15.980
+Zodra je dit inschakelt en configureert, bepaal je wie de catalogus kan bekijken, gebeurtenissen kan activeren, eindpunten kan beheren en zich kan abonneren via diensten zoals Power Automate.
+
+00:17:15.980 --> 00:17:20.500
+Niet iedereen die Dynamics 365 gebruikt, zou moeten bepalen waar zakelijke berichten naartoe gaan.
+
+00:17:20.680 --> 00:17:24.360
+Hou bij aangepaste HTTPS-verbindingen gevoelige details uit het zicht.
+
+00:17:24.480 --> 00:17:31.100
+Je sleutelkluis slaat geheimen op die door die verbindingen worden gebruikt, zodat eindpunt informatie niet onbeveiligd in een instellingsveld staat waar het niet hoort.
+
+00:17:31.300 --> 00:17:34.620
+Voordat je iets bouwt, zijn er een paar veel voorkomende fouten die je kunt vermijden.
+
+00:17:34.800 --> 00:17:36.780
+Het kiezen van de juiste eerste use case.
+
+00:17:37.020 --> 00:17:37.660
+Dit is het punt.
+
+00:17:37.920 --> 00:17:40.300
+Begin met een overdracht die iemand elke dag opnieuw uitvoert.
+
+00:17:40.520 --> 00:17:41.320
+Stel je dit eens voor.
+
+00:17:41.520 --> 00:17:43.660
+Iemand bevestigt werk en e-mailt vervolgens een ander team.
+
+00:17:43.660 --> 00:17:46.020
+Een manager controleert telkens of een rapport al klaar is.
+
+00:17:46.180 --> 00:17:51.040
+Een productie-update blijft in Dynamics 365 staan terwijl de werkvloer wacht tot iemand vertelt wat er is veranderd.
+
+00:17:51.140 --> 00:17:53.960
+Precies daar, in die kloof tussen systemen, zie je de vertraging.
+
+00:17:54.160 --> 00:17:59.140
+Dat is waar bedrijfsevenementen nuttig zijn, goedkeuringsmeldingen werken, net als productie-updates en meldingen dat een rapport klaar is.
+
+00:17:59.380 --> 00:18:02.360
+Zelfs een kredietcheck waarvoor actie vereist is, past in dit patroon.
+
+00:18:02.400 --> 00:18:05.920
+Maar pas op, activeer geen gebeurtenis alleen omdat deze in de catalogus staat.
+
+00:18:06.140 --> 00:18:07.900
+Begin met wat mensen daadwerkelijk nodig hebben.
+
+00:18:08.100 --> 00:18:09.700
+Stel jezelf drie eenvoudige vragen.
+
+00:18:09.700 --> 00:18:15.720
+Wat is er gebeurd? Wie moet dit weten? Welke actie moet volgen? Als die antwoorden duidelijk zijn, begin dan met Power Automate.
+
+00:18:15.900 --> 00:18:21.680
+Bouw een klein proof-of-concept, zoals een teamsmelding of goedkeuringsverzoek, en laat de mensen die het werk doen testen of het echt helpt.
+
+00:18:21.860 --> 00:18:23.280
+Hou de eerste versie beperkt.
+
+00:18:23.520 --> 00:18:28.660
+Zodra een ander bedrijfssysteem het bericht moet oppikken om er zelf actie op te ondernemen, is Azure Messaging de betere keuze.
+
+00:18:28.860 --> 00:18:35.240
+Die stap is logisch wanneer een magazijnsysteem, leveranciersportal of interne app een betrouwbare overdracht nodig heeft zonder tussenkomst van een persoon.
+
+00:18:35.240 --> 00:18:39.640
+Bedrijfsevenementen vervangen je proces niet. Ze laten dat proces voor zichzelf spreken.
+
+00:18:39.860 --> 00:18:42.060
+Conclusie, één bericht, één tijdige reactie.
+
+00:18:42.660 --> 00:18:49.520
+Bedrijfsevenementen nemen voltoide Dynamics 365 acties en zetten deze om in berichten waarop mensen en gekoppelde systemen direct kunnen acteren zodra het werk verandert.
+
+00:18:49.720 --> 00:18:50.960
+Dat is de kennis voor vandaag.
+
+00:18:51.220 --> 00:18:55.240
+Abonneer je op je favoriete podcastplatform voor meer van mij, Mirko Peters op m365.fm.
+
+00:18:55.240 --> 00:19:02.520
+Deel deze aflevering met iedereen die Dynamics 365 koppelt aan Power Automate, Azure of een extern bedrijfssysteem.
+
+00:19:02.640 --> 00:19:03.620
+Tot de volgende keer.

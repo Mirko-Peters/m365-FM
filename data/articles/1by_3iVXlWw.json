@@ -1,0 +1,154 @@
+{
+ "en": {
+  "html": "<p>Azure Virtual Desktop sounds like one big product, but it is really a handful of simple parts, each with a clearly defined job. The service runs Windows desktops and apps in the Microsoft cloud instead of on the laptop in front of the user. Employees connect from a laptop, a phone, a tablet or even a web browser, and from their point of view it simply looks like Windows.</p>\n\n<p>What confuses many teams is the money. Access is often already covered by a license you own, while the underlying infrastructure varies with usage. This article walks through each component, shows where user files actually live, explains how the bill works and spells out the real limits before you promise anyone anything.</p>\n\n<h2>What Is Azure Virtual Desktop?</h2>\n\n<p>Azure Virtual Desktop is a service that runs Windows desktops and apps in Azure and streams them to whatever device the user happens to be using. Because the heavy lifting happens in the cloud, the device itself does not need much computing power.</p>\n\n<p>The first thing that trips people up is that this is not a single virtual machine you log into. It is a service built from a few objects with names like host pool and session host. Once you know what each piece does, the whole picture becomes calm and simple.</p>\n\n<p>The service also gives you a choice about what to deliver. You can hand someone a full Windows desktop, or you can publish just the apps they need and leave the rest of Windows out. Behind the scenes you can run Windows 11, Windows 10 or Windows Server, depending on what your apps support. And since everything runs in Azure, you no longer have to manage the gateway and broker servers that older Remote Desktop setups required you to run yourself.</p>\n\n<h2>The Building Blocks: Host Pools, Session Hosts, Application Groups and Workspaces</h2>\n\n<h3>Host pool and session hosts</h3>\n\n<p>A host pool is a group of Azure virtual machines that are registered with Azure Virtual Desktop. The machines inside it are called session hosts. Think of it as a small fleet that all does the same job: if one machine is busy or has to be rebuilt, the others simply pick up the work. Every session host in a pool should come from the same image, so that two users never end up with two different Windows versions.</p>\n\n<p>The session host is the machine itself, the actual virtual desktop a user lands on. The template it is created from is called a golden image, which is simply the clean, approved starting point you copy every new host from.</p>\n\n<h3>Application groups</h3>\n\n<p>An application group decides what people actually see. It can publish a full desktop or a single app, which Microsoft calls a RemoteApp. One detail matters here: RemoteApp only works with pooled host pools, so if you want to deliver individual apps, that choice is already made for you.</p>\n\n<h3>Workspaces</h3>\n\n<p>A workspace bundles application groups so that users can find their resources in the client. It does no work on its own. It is just the place where the published desktops and apps are listed for the people who are allowed to see them.</p>\n\n<h3>Putting it together</h3>\n\n<p>Say your finance team needs a standard desktop with all its tools. You create a host pool from a golden image and add session hosts. Next you create a desktop application group for those hosts and attach a workspace. Then you assign the finance users to that group. From the user's side, they open the client, see a desktop and click in. The interesting part is that the same pool can be set up in two very different ways, and that choice changes almost everything that follows, including where user files live and how big the bill gets.</p>\n\n<h2>Personal vs. Pooled Host Pools</h2>\n\n<p>A host pool comes in two types, and you choose one when you create it. You cannot really change your mind later without rebuilding, so it is worth getting right from the start.</p>\n\n<h3>Personal host pools</h3>\n\n<p>A personal host pool assigns each session host to one person. With ten users you have ten session hosts, and each user always lands on their own machine, like an assigned desk with a name tag. The maximum session limit for a personal pool is one. The advantage is that users can install what they like and keep it, because their changes stay on that machine.</p>\n\n<h3>Pooled host pools</h3>\n\n<p>Pooled host pools work the other way around. You create a group of session hosts, and the service load-balances each user onto whichever machine has room. Several people can be signed in to the same machine at the same time. That is where the cost savings come from: you pay for fewer machines to serve the same number of users.</p>\n\n<p>Pooled pools use a load-balancing method of your choice, either breadth-first or depth-first. The result looks the same to the user, but they may land on a different machine tomorrow than they did today. There is also a configurable maximum session limit. Microsoft notes that the number can be briefly exceeded when many sign-ins arrive at once, which can explain odd performance complaints later.</p>\n\n<h3>Multi-session Windows</h3>\n\n<p>Windows 11 Enterprise multi-session and Windows 10 Enterprise multi-session let many users share a single Windows installation. This edition is available exclusively on Azure Virtual Desktop. Single-session means one user per machine, while multi-session means the machine is built for a group, which is what makes pooled pools so efficient.</p>\n\n<p>The trade-off is clear. Pooled saves money and scales well, but the machine is shared and temporary, so anything a user saves locally can disappear. Personal costs more and gives everyone a fixed machine, which suits users with admin rights or special software.</p>\n\n<h2>FSLogix: Where User Files and Settings Really Live</h2>\n\n<p>This is the question where almost every first deployment fails. If a user can land on a different machine every morning, their files and settings must live somewhere other than on the machine, which they do not own. In a pooled pool the machine is temporary, so you cannot store the user profile on it. The profile has to follow the person, not the machine.</p>\n\n<p>That is exactly what FSLogix does. FSLogix profile containers capture the entire user profile, including desktop documents, settings and app preferences. They package everything into a single container file, usually a virtual hard disk on a file share. When the user signs in, the container is attached to whichever session host they landed on, and the desktop looks exactly as they left it.</p>\n\n<p>Two practical notes:</p>\n\n<ul>\n<li>FSLogix is included at no extra cost in eligible licenses and comes preinstalled on the multi-session images. Someone still has to configure it, though, so it does not switch itself on by magic.</li>\n<li>It is the element that makes a non-persistent desktop feel persistent to the user, even though the machine underneath is brand new to them.</li>\n</ul>\n\n<p>Imagine the finance user signs in on Monday and lands on session host 3, works, then signs out. On Tuesday they land on session host 7. Their wallpaper, shortcuts, browser bookmarks and files are all there, because the container moved with them and the machine did not matter.</p>\n\n<h3>How pooled pools are updated</h3>\n\n<p>This is also why pooled pools are updated the way they are. You do not patch every session host by hand and hope they all stay identical. You build a fresh golden image with the updates included and redeploy the hosts from it, so every machine starts out the same. Personal pools differ: they are updated more like ordinary Windows computers, through Windows Update or your management tools.</p>\n\n<h2>How Users Connect and Why the First Sign-In Can Be Slow</h2>\n\n<p>For the user, connecting is the easy part. They open the Windows App or the Remote Desktop client, which works on Windows, Mac, iOS and Android. There is also a browser option for devices where nothing can be installed. They see the desktop or apps shared with them and click.</p>\n\n<p>Behind the scenes, the connection runs opposite to what you might expect. The user's device does not accept a connection from the internet. It contacts the Azure Virtual Desktop service, and the service brokers the rest. Microsoft calls this a reverse connection. The benefit is that you do not open inbound ports to the internet and do not run a gateway or broker server yourself. That is a real security gain and a major reason this is simpler to set up than classic Remote Desktop.</p>\n\n<h3>Session states</h3>\n\n<p>One more detail explains a common complaint. A session can be active, disconnected or pending, and each means something slightly different:</p>\n\n<ul>\n<li><strong>Active:</strong> the person is working right now.</li>\n<li><strong>Disconnected:</strong> you closed the window without signing out, and when you return, the service sends you straight back to the same session.</li>\n<li><strong>Pending:</strong> a placeholder that reserves your spot while you sign in.</li>\n</ul>\n\n<p>Sign-in can take anywhere from 30 seconds to 5 minutes, depending on the size of the profile. The slow first sign-in people complain about is therefore usually not the network. It is the size of the profile being downloaded and mounted, and that is something you can optimize.</p>\n\n<h2>Azure Virtual Desktop Pricing: Why the Bill Changes Every Month</h2>\n\n<p>Azure Virtual Desktop pricing has two separate parts, and the whole trick is keeping them apart in your head. Part one is user access rights, meaning who is allowed to connect. Part two is the Azure infrastructure, meaning the compute, storage and networking the desktops actually run on. Part one is often already paid for. Part two is the one that varies.</p>\n\n<h3>Access licensing</h3>\n\n<p>Start with access, because this is where many teams discover they already own licenses they did not know about. If your users already have an eligible license, they can access Windows 11 and Windows 10 desktops without an additional service fee. That list includes Microsoft 365 E3 and E5, Microsoft 365 F3 and Business Premium, the education licenses A3 and A5, Windows Enterprise E3 and E5, and Windows VDA per user. For a typical Microsoft 365 organization, the access question is often already settled, which is a pleasant surprise and changes the math before you spend anything on the desktop side.</p>\n\n<p>Two exceptions matter:</p>\n\n<ul>\n<li>If your session hosts run Windows Server instead of a Windows client, you need a Remote Desktop Services client access license with active Software Assurance, or an SPLA subscription license.</li>\n<li>If you serve people outside your own organization, that is a different model called per-user access pricing. It costs 10 dollars per user per month for desktops and apps, or 5.50 dollars for apps only. You pay only for users who actually connect at least once in that month.</li>\n</ul>\n\n<h3>Infrastructure costs</h3>\n\n<p>Then comes the infrastructure, the part that keeps changing. You pay for the virtual machines, the storage for images and profiles, and the networking, all on consumption. One surprise: virtual machines running Windows for Azure Virtual Desktop are billed at Linux compute rates, which keeps compute costs lower than you might expect.</p>\n\n<p>The bill is unpredictable for a specific reason: it follows what you run, not a fixed number of users. Leave hosts switched on overnight with nobody using them and you pay for empty machines. The good news is that you have three levers:</p>\n\n<ul>\n<li>Multi-session puts more users on each machine.</li>\n<li>Autoscaling shuts down or deletes hosts when demand drops.</li>\n<li>A reservation for the compute you need permanently can reduce the pay-as-you-go rate by up to 72 percent.</li>\n</ul>\n\n<p>A word of caution about per-user cost figures you see online. They range from around 10 dollars a month for a shift worker in an autoscaled pool to 170 dollars or more for a dedicated power-user machine. That spread is not an error. It is the same service under completely different workloads. Treat any single number as a starting point for testing, not as a binding quote.</p>\n\n<h2>Common Mistakes and Real Limits</h2>\n\n<p>Most problems in an Azure Virtual Desktop deployment trace back to a short list of repeat offenders. None of them is exotic.</p>\n\n<h3>Common mistakes</h3>\n\n<ul>\n<li><strong>Sizing session hosts by gut feeling instead of measurement.</strong> People assume a given machine size holds a certain number of users and then find out it does not. Microsoft's own guidance is based on workload type, with rough examples such as two users per virtual CPU for standard office work, and the same guidance tells you to validate against your own application. Density is a test result, not a datasheet value.</li>\n<li><strong>Leaving hosts running when nobody is working.</strong> Idle capacity is the classic money leak in this model, and autoscaling is the easiest way to close it.</li>\n<li><strong>Treating pooled session hosts like pets.</strong> Signing in and updating them one by one makes pool configurations slowly drift apart, and two users get different working environments. The fix is the model itself: build changes into the golden image and redeploy, so machines stay interchangeable and identical.</li>\n</ul>\n\n<h3>Limits you cannot talk your way around</h3>\n\n<ul>\n<li>You cannot upgrade an existing Windows Pro or Enterprise machine to Windows Enterprise multi-session, and you cannot convert a deployed multi-session machine to another edition. You redeploy.</li>\n<li>In-place operating system upgrades, such as moving a pooled session host from Windows 10 to Windows 11, are not supported, so that also means a rebuild.</li>\n<li>Windows Enterprise multi-session may not be run in production outside the Azure Virtual Desktop service and cannot be activated through an on-premises Key Management Service. If you plan to move this image onto your own hardware, that plan will not survive the licensing terms.</li>\n<li>Azure Virtual Desktop Classic, the older deployment model, has been retired, and connections to classic resources are now blocked. If parts of your environment still run on Classic, tackle the migration now rather than next quarter.</li>\n</ul>\n\n<h3>Where the platform is heading</h3>\n\n<p>The platform keeps evolving. Microsoft made three features generally available: automated host pools based on a session host configuration, dynamic autoscaling that creates and deletes hosts as needed, and ephemeral OS disks that place the operating system on the machine's local storage. Together they show the direction: pools that build and tear down their own machines and stay identical because the administrator's configuration is the source of truth. Tools already exist that automate much of the operational work, from scaling schedules to image updates, and they are worth a look once you know what you want to automate.</p>\n\n<h2>Azure Virtual Desktop vs. Windows 365 vs. Traditional VDI</h2>\n\n<p>Microsoft offers more than one way to bring Windows to the cloud, and the two names you hear most are Azure Virtual Desktop and Windows 365.</p>\n\n<p>Windows 365 is the simple option with a fixed monthly subscription per user. Everyone gets their own Cloud PC, and Microsoft runs the infrastructure for you. There is no multi-session option, machine sizes come from a fixed list, and the bill is predictable because you buy a seat rather than a workload. For a permanently active single user who just needs a clean Windows desktop, this is often the tidy answer.</p>\n\n<p>Azure Virtual Desktop is the flexible option. It is consumption-based and supports multi-session, so many people can share one machine. It also gives you the full Azure virtual machine catalog and control over images, networking and identity. The trade-off is that you take on more responsibility for operations, since you manage the session hosts and pools yourself.</p>\n\n<p>Compared with the traditional approach of building and running your own VDI or a Remote Desktop Services farm, Azure Virtual Desktop removes the gateway and broker you used to maintain. That is a significant amount of work and a source of risk that simply disappears.</p>\n\n<p>The practical rule: match the workload to the tool. If a user needs a dedicated machine and you want the simplest possible budget, Windows 365 is usually the better fit. If you have a group doing similar tasks, or you need control over the image and the network, Azure Virtual Desktop pays off. Many organizations end up running both, because they meet different needs.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Azure Virtual Desktop delivers Windows desktops and apps from Azure, built from a host pool of session hosts that all come from one golden image.</li>\n<li>Publish either a full desktop or individual apps (RemoteApp, which requires a pooled pool) and choose personal for dedicated machines or pooled for shared, cost-efficient ones.</li>\n<li>Decide on the pool type before you build, because changing it later means rebuilding.</li>\n<li>In pooled pools, use FSLogix profile containers so profiles follow the user, and remember that someone must configure it.</li>\n<li>Update pooled pools by building a fresh golden image and redeploying, not by patching hosts one by one.</li>\n<li>Users connect through a reverse connection, so you open no inbound ports and run no gateway or broker.</li>\n<li>Check your existing licenses first: access is often already covered, and you mainly pay for infrastructure on consumption.</li>\n<li>Control costs with multi-session, autoscaling and reservations, and treat online per-user figures as starting points for testing.</li>\n<li>Size by measuring your own workload, and check whether any Classic resources still need migrating.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>Azure Virtual Desktop becomes easy to reason about once you separate its parts: host pools and session hosts built from a golden image, application groups and workspaces that decide what users see, and FSLogix that keeps profiles independent of the machine. Add the split between access licensing and consumption-based infrastructure, and the monthly bill stops being a mystery. Know the limits, avoid the common mistakes and match the workload to the right tool, whether that is Azure Virtual Desktop or Windows 365, and you can make promises about cloud desktops with confidence.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Azure Virtual Desktop at a Glance",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Build the Pool",
+     "text": "Create a host pool of session hosts, all copied from one golden image."
+    },
+    {
+     "kopf": "Choose Pool Type",
+     "text": "Personal gives one dedicated machine per user; pooled shares machines and saves money."
+    },
+    {
+     "kopf": "Publish Resources",
+     "text": "Application groups publish a full desktop or single apps; a workspace lists them for users."
+    },
+    {
+     "kopf": "Keep Profiles Portable",
+     "text": "FSLogix containers let user files and settings follow the person, not the machine."
+    },
+    {
+     "kopf": "Connect Securely",
+     "text": "Reverse connections mean no inbound ports and no gateway or broker servers to run."
+    },
+    {
+     "kopf": "Control Costs",
+     "text": "Access is often covered by existing licenses; manage infrastructure spend with autoscaling and multi-session."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between personal and pooled host pools in Azure Virtual Desktop?",
+    "a": "A personal host pool assigns one dedicated session host to each user, who can install software and keep changes. A pooled host pool load-balances many users across shared machines, which costs less but is temporary, so local files can disappear."
+   },
+   {
+    "q": "Where are user files and settings stored in Azure Virtual Desktop pooled pools?",
+    "a": "FSLogix profile containers store the entire user profile, including documents, settings and app preferences, in a single virtual hard disk on a file share. At sign-in it attaches to whichever session host the user lands on, so the desktop looks the same every time."
+   },
+   {
+    "q": "How does Azure Virtual Desktop pricing work?",
+    "a": "Pricing has two parts: user access rights and Azure infrastructure. Access is often already covered by licenses like Microsoft 365 E3, E5 or Business Premium. Infrastructure (virtual machines, storage, networking) is billed on consumption, so the monthly bill varies with what you run."
+   },
+   {
+    "q": "Why is the first sign-in to Azure Virtual Desktop slow?",
+    "a": "Sign-in can take from 30 seconds to 5 minutes, depending on profile size. The delay is usually not the network but the time needed to download and mount the user's FSLogix profile container, which you can optimize by reducing profile size."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Personal vs. Pooled Host Pools",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Personal host pool",
+     "punkte": [
+      "Each session host is assigned to one person",
+      "Maximum session limit is one",
+      "Users can install software and keep their changes",
+      "Costs more, with one machine per user",
+      "Suits users with admin rights or special software"
+     ]
+    },
+    "rechts": {
+     "titel": "Pooled host pool",
+     "punkte": [
+      "Users are load-balanced onto any machine with room",
+      "Several people can share the same machine",
+      "Fewer machines serve the same number of users",
+      "Machine is shared and temporary; local files can disappear",
+      "Updated by redeploying hosts from a new golden image"
+     ]
+    }
+   },
+   {
+    "titel": "Azure Virtual Desktop Pricing at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Often $0",
+      "text": "Access is already covered by eligible licenses like Microsoft 365 E3, E5 or Business Premium"
+     },
+     {
+      "wert": "$10 / $5.50",
+      "text": "Per-user access price per month for external users: desktops and apps, or apps only"
+     },
+     {
+      "wert": "Linux rates",
+      "text": "Windows VMs for Azure Virtual Desktop are billed at Linux compute rates"
+     },
+     {
+      "wert": "Up to 72%",
+      "text": "Possible savings on pay-as-you-go compute with a reservation"
+     },
+     {
+      "wert": "$10 to $170+",
+      "text": "Per-user monthly cost range, from autoscaled shift workers to dedicated power users"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which technology lets a user's files and settings follow them across different pooled session hosts?",
+    "opts": [
+     "Golden image",
+     "FSLogix profile containers",
+     "RemoteApp",
+     "Reverse connection"
+    ],
+    "a": 1,
+    "why": "FSLogix packages the entire user profile into a container file on a file share and attaches it to whichever session host the user lands on."
+   },
+   {
+    "q": "Which statement about RemoteApp is correct?",
+    "opts": [
+     "It works only with pooled host pools",
+     "It works only with personal host pools",
+     "It requires Windows Server session hosts",
+     "It replaces the need for workspaces"
+    ],
+    "a": 0,
+    "why": "The article states RemoteApp only works with pooled host pools, so delivering individual apps already dictates the pool type."
+   },
+   {
+    "q": "A Microsoft 365 organization wants to use Azure Virtual Desktop. What is true about access licensing?",
+    "opts": [
+     "Everyone must buy per-user access at 10 dollars monthly",
+     "Access requires a separate Remote Desktop Services license for every user",
+     "Eligible licenses like Microsoft 365 E3 already cover access to Windows desktops",
+     "Access is free, but only for users on mobile devices"
+    ],
+    "a": 2,
+    "why": "Users with eligible licenses such as Microsoft 365 E3/E5 or Business Premium can access Windows 11 and 10 desktops without an additional service fee."
+   },
+   {
+    "q": "Why does the Azure Virtual Desktop bill vary from month to month?",
+    "opts": [
+     "Access licenses are re-priced every month",
+     "Infrastructure costs follow what you run, like VMs left on overnight",
+     "Microsoft charges more for each additional device used",
+     "FSLogix is billed per profile container size"
+    ],
+    "a": 1,
+    "why": "Infrastructure (compute, storage, networking) is consumption-based, so running idle hosts costs money while autoscaling, multi-session and reservations reduce it."
+   }
+  ],
+  "h": "1cdef76b4c67df47"
+ }
+}

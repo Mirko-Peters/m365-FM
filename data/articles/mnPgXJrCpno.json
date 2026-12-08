@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>Most Azure virtual machines run on physical hardware that Azure chooses behind the scenes. That works well for the majority of workloads, but some organizations need to know exactly which physical server their virtual machines run on, and that no other customer shares it. Azure Dedicated Host exists for that situation.</p>\n<p>Think of an office building. A standard Azure VM is a rented office: you work behind a locked door, but other companies rent offices in the same building. With a dedicated host, you reserve an entire floor for your own company. That is comfortable, and it costs more. This article explains what a dedicated host is, how its building blocks fit together, what it changes about maintenance and security, and where the expensive pitfalls lie.</p>\n\n<h2>Why Rent a Whole Physical Server in Azure?</h2>\n<p>With a regular Azure VM, you pick a size, install your app, and Azure deploys the machine onto available hardware in one of its data centers. Virtualization keeps each customer's operating system, files, memory, and network traffic separate. You never see the physical server, and usually you don't need to. Some organizations, however, need more than logical separation.</p>\n<h3>Isolation and compliance</h3>\n<p>A bank, a healthcare provider, a government agency, or any company handling confidential information may be required to demonstrate hardware isolation. The requirement can come from a corporate rule, an industry regulation, or a customer contract. In a security review, you need to show where a workload runs and prove that the host belongs only to your organization.</p>\n<h3>Software licensing</h3>\n<p>Some Windows Server and SQL Server licenses work differently when you license a physical host. If a company already holds eligible licenses, placing many VMs on one dedicated host can change the cost calculation. That does not mean it always saves money. The host itself still costs money, but it creates an option that shared VMs do not offer.</p>\n<h3>Placement control</h3>\n<p>On shared Azure hardware, Azure decides which physical server hosts each VM. That keeps the platform flexible, but you cannot choose which VMs share a machine. With a dedicated host, your organization decides which of its VMs share a physical server. This helps when an app needs consistent access to the memory and storage resources of its host, or when a team wants precise control over where workloads live.</p>\n<p>The difference in short: a normal Azure VM gives you a virtual computer. A dedicated host gives you control over the physical server beneath a group of virtual computers.</p>\n\n<h2>What an Azure Dedicated Host Actually Is</h2>\n<p>An Azure Dedicated Host is a physical server in an Azure data center that Azure reserves for a single subscription. You still create normal Azure virtual machines, and they still run on a virtualization layer. You do not log in to a bare-metal server or install an operating system on the physical machine yourself. Instead, Azure makes a private pool of physical capacity available to your subscription, and no other customer can place VMs on that host.</p>\n<p>Think of it as reserving a private floor rather than owning the building. Azure still owns the building and handles power, cooling, networking, security at the front door, and repairs when hardware fails. Your company reserves the floor and decides which teams use the rooms on it.</p>\n<p>A host can run more than one VM. You might place several application servers, a database server, and a test server on the same dedicated host. As long as the host has enough capacity, these VMs can have different sizes, but they must come from the VM size family that the host supports.</p>\n<h3>Host SKUs and VM families</h3>\n<p>A host SKU, Azure's term for a host type, corresponds to a specific VM family and hardware type. You cannot create a dedicated host and assume every Azure VM size will run on it. It is like a parking garage built for regular cars: you can park compact cars, sedans, and SUVs there, but not a delivery van the garage was never designed for.</p>\n<p>Capacity works the same way. As long as the host has room, you can start another compatible VM. Once it runs out of processor or memory capacity, Azure cannot fit another VM onto it, even if you want to add one. A dedicated host also does not mean a single VM automatically gets all the server's resources. What matters is how you divide the host's capacity among your VMs.</p>\n\n<h2>How Host Groups, Hosts, Zones, and Fault Domains Fit Together</h2>\n<p>Several building blocks work together, and each solves a different part of the problem. The order is simple: first create a host group, then create one or more dedicated hosts inside it, then create compatible VMs and place them on those hosts.</p>\n<h3>Host groups, regions, and availability zones</h3>\n<p>A host group is a container for dedicated hosts. When you create one, you choose an Azure region, and optionally an availability zone. An availability zone is a separate physical location within a region, with its own power, cooling, and networking. A host group belongs to a single zone and cannot span several. If your application needs to run in Zone 1 and Zone 2, you create separate host groups, one per zone, add hosts to each, and spread your VMs across them.</p>\n<h3>Dedicated hosts</h3>\n<p>Each host maps to one physical server in an Azure data center, and Azure reserves that capacity when the host is created. You choose the host type based on the VM family you intend to use. Plan ahead here: once created, a host does not turn into a different hardware type. If your app later needs a different VM family that requires another host type, you will need a new host.</p>\n<h3>VM placement: manual or automatic</h3>\n<p>You can place a VM on a specific host, for example application VM 1 on Host A and application VM 2 on Host B. Alternatively, with automatic placement enabled, you tell Azure which host group to use, and Azure picks an available host with enough capacity. Manual placement gives you a clear view of where each VM runs. Automatic placement reduces effort when you have many hosts and compatible VMs. Either way, the VM must match the type of the reserved server, not just fit into empty space.</p>\n<h3>Fault domains</h3>\n<p>Zones protect you from a larger site problem. Fault domains help with smaller hardware problems. A fault domain separates hosts across different groups of physical racks, so a rack-level issue is less likely to affect every host in your design. When you create a host group, you choose the number of fault domains, and when you create hosts, you assign each one to a fault domain. Your VMs need no fault domain settings of their own, because the host makes that placement decision. Note that fault domains reduce the risk of shared failures. They do not place machines close together.</p>\n<p>A simple example: an internal ordering application runs on two VMs behind a load balancer. You create Host A in fault domain 1 and Host B in fault domain 2, and place one VM on each. If Azure needs to repair hardware affecting Host A, the VM there may be unavailable for a while, but the second VM keeps running on Host B and employees can keep placing orders. You are not buying two hosts for fun. A second copy of an application only makes sense if it does not depend on the same physical machine.</p>\n\n<h2>Isolation, Security, and Maintenance Control</h2>\n<p>VMs on a dedicated host do not share that physical server with other Azure customers' VMs. If your team has rules for single-tenant hardware, you get a clear answer in a security review: these workloads run on capacity reserved for your organization alone.</p>\n<p>Dedicated hardware is not, however, full control over everything beneath it. Azure still runs the data center and the physical platform, including power, cooling, network operations, failed components, and the virtualization layer. Your security duties stay the same as well. You still protect the operating system on each VM, manage identities, network rules, and guest OS updates, and control access to your apps and data. A dedicated host changes where the VM runs. It does not patch unprotected VMs for you.</p>\n<h3>Controlling maintenance timing</h3>\n<p>Azure occasionally updates the platform beneath your VMs to improve reliability, performance, or security. Most maintenance causes little or no disruption, but a trading system, a factory system, or a tightly timed business process might notice even a brief interruption. With Dedicated Host, you gain control over maintenance for the supported platform. You can defer a regular update and apply it when your team wants, within a rolling maintenance window of 35 days. That gives you time to notify users, redirect traffic to another copy of the app, or schedule the work for a quiet period. Maintenance does not disappear: once the window ends, Azure applies the pending maintenance. Think of it as controlled scheduling, not a permanent skip button.</p>\n<h3>No live migration</h3>\n<p>Azure Dedicated Host does not support live migration. In some shared Azure setups, Azure can move a running VM to other hardware with little or no visible interruption. Dedicated hosts work differently. If the underlying host fails, Azure can repair it by moving the host and its VMs to healthy hardware and restarting those VMs, which causes a short downtime. The host returns with the same basic placement settings: region, host group, fault domain, and host type.</p>\n<p>When creating the host, you can also choose whether Azure replaces it automatically after a failure. Teams with strict compliance requirements may decide against automatic replacement because they need a tighter link between their host resource and the underlying machine. That choice brings more responsibility: if the host cannot be recovered, you may have to create another host and move your VMs yourself.</p>\n\n<h2>Pricing, Licensing, and the Capacity Trap</h2>\n<p>With a regular Azure VM, you think in VM prices: pick a size, run it as long as needed, and pay for that VM's compute usage. With a dedicated host, the model flips. You pay for the physical host itself, whether it runs one VM, ten compatible VMs, or none. Azure bills the host as long as it stays allocated, because that physical capacity is reserved for your organization.</p>\n<p>That is the capacity trap. It is like booking a large meeting room for a whole day and having only two people show up: the room costs the same. Empty processor capacity and unused memory do not reduce the host bill. The VMs you place on the host still appear on your Azure bill, but with a compute charge of zero, since you already paid for the host. Do not read that as zero cost: the compute charge has simply moved from each VM to the host, and software licenses can still cost money.</p>\n<h3>Plan capacity before you buy</h3>\n<p>Before creating a host, list the VMs you want to run on it. Check the VM family, the processor requirements, and the total capacity you will use, then compare that plan with the host type available in your Azure region. Each VM you add takes part of the host, and once capacity is used up, no further VM fits. You also cannot resize a dedicated host after creating it. If you later need a different host type or hardware generation, you create a new host and plan the move of your VMs. Choose a host that fits both your current workload and your likely future needs.</p>\n<h3>Where dedicated hosts pay off</h3>\n<p>A dedicated host often suits workloads that run continuously, such as a group of Windows Server VMs running all day every day, or SQL Server workloads that already need fixed capacity. If those VMs can fill most of a host, host-level pricing may be a good fit. If your workload changes weekly or runs only for short periods, a regular Azure VM is probably better, since it lets you scale up and down without the cost of unused physical capacity.</p>\n<h3>Licensing</h3>\n<p>The Azure Hybrid Benefit lets eligible customers use existing Windows Server and SQL Server licenses in Azure. On dedicated hosts, this can reduce the software share of the cost if your licenses qualify under current terms. Eligibility depends on the product edition, the license type, Software Assurance or equivalent subscription rights, and the rules that apply to your organization, so do not assume every old license moves to a dedicated host in the same way.</p>\n<p>For some organizations, Windows Server Datacenter or SQL Server Enterprise licenses with the required rights can provide unlimited virtualization rights on a dedicated host once the host's available physical cores are licensed. Instead of licensing every Windows Server or SQL Server VM individually, you license the host's physical cores and run as many qualifying VMs as the host can physically hold. That can matter a great deal when many such VMs run on one host. Licensing does not create extra capacity, though: the host still only runs VMs that fit within its actual processor and memory limits.</p>\n<h3>Reservations</h3>\n<p>Azure also offers reservations for dedicated hosts: a longer commitment for a matching host type and location. It can lower host costs for steady, long-term needs, but it is a bet that you will keep using that capacity. That makes sense for stable workloads and is risky if the workload may disappear, change VM family, or move regions soon. Use the Azure pricing calculator for your region and host type, check the current dedicated host pricing page, and confirm with your Microsoft licensing contact or partner what your existing licenses allow. Look at the full picture: host price, storage, network usage, backup, software licenses, reserved capacity, and the cost of capacity you pay for but do not use.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<ul>\n<li><strong>Leaving the host mostly empty.</strong> You pay for the entire server regardless of how many VMs run on it. A few small VMs on a large host turn into a very expensive private server.</li>\n<li><strong>Assuming any VM size will fit.</strong> A host supports only the VM family tied to its host type.</li>\n<li><strong>Treating a zero VM compute charge as free.</strong> The cost moved to the host, and software licenses can still apply.</li>\n<li><strong>Expecting to resize the host later.</strong> A host cannot be changed to another hardware type after creation. Plan for future needs up front.</li>\n<li><strong>Assuming every old license transfers.</strong> Eligibility depends on edition, license type, and the rules that apply to your organization.</li>\n<li><strong>Assuming a dedicated host never fails.</strong> There is no live migration, and a host failure means a restart. Isolation does not remove the normal risks of running software.</li>\n<li><strong>Forgetting your own security duties.</strong> Guest operating system patching, identities, and network rules remain your responsibility.</li>\n</ul>\n\n<h2>When a Dedicated Host Makes Sense, and When It Doesn't</h2>\n<p>A dedicated host fits when a company rule or customer contract demands that your servers be physically separate from everyone else's. It is like leasing a whole house instead of an apartment: full control of the building, but you pay for the entire space whether or not you use every room. Licensing can also point you toward a dedicated host if you already own Windows Server or SQL Server licenses and run a steady number of VMs that can fill the server. Otherwise the math does not work out.</p>\n<p>Your application also needs to handle maintenance gracefully. A dedicated host lets you control when the host is updated, but if uptime matters, the app should run on at least two hosts, so that one can be updated while the other keeps serving users.</p>\n<p>It is a poor fit for just one or two small VMs that change often, or for short-term projects that come and go quickly. In those cases, regular Azure VMs are simpler and cheaper, because you pay for the capacity you use rather than for a whole server.</p>\n<p>Ask yourself three questions:</p>\n<ol>\n<li>Do you truly need a physical server dedicated to you alone?</li>\n<li>Can your VMs actually use enough of the host to justify the cost?</li>\n<li>Can your application survive if a host becomes unavailable?</li>\n</ol>\n<p>If the answer to the first question is no, start with regular VMs. If the answer to the second is no, be careful: you may be solving a technical requirement while creating a budget problem.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use a dedicated host when you need hardware isolation, control over VM placement, or a licensing model built around physical hosts.</li>\n<li>Remember the hierarchy: host group, then dedicated hosts, then compatible VMs.</li>\n<li>Choose the host type based on the VM families your workloads actually need, since a host cannot be changed to another hardware type later.</li>\n<li>Use zones for protection against site-level problems and fault domains for rack-level hardware issues, and spread copies of your application across separate hosts.</li>\n<li>Use the maintenance control to schedule updates within the 35-day rolling window, and plan for restarts because live migration is not supported.</li>\n<li>Estimate how much of the host your VMs will really fill before you create it, because you pay for the host whether it is full or empty.</li>\n<li>Verify licensing eligibility, including Azure Hybrid Benefit, with your Microsoft licensing contact or partner.</li>\n<li>Keep handling guest OS patching, identities, network rules, backup, and recovery yourself.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>An Azure Dedicated Host gives you a private physical server in the cloud, with Azure still operating the data center around it. You gain isolation, control over placement and maintenance timing, and licensing options, but you pay for the whole server whether it is full or empty. Match the tool to your workload, not the other way around: choose a dedicated host when isolation, control, or licensing truly require it, and stay with regular VMs when flexibility and paying only for what you use matter more.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Azure Dedicated Host: Setup Steps",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Check the need",
+     "text": "Confirm you need hardware isolation, placement control, or host-based licensing, and that your VMs can fill the host."
+    },
+    {
+     "kopf": "Create host group",
+     "text": "Choose the Azure region, optional availability zone, and the number of fault domains."
+    },
+    {
+     "kopf": "Add dedicated hosts",
+     "text": "Pick the host type matching your VM family, and assign each host to a fault domain."
+    },
+    {
+     "kopf": "Place compatible VMs",
+     "text": "Place VMs manually on specific hosts or let Azure choose via automatic placement."
+    },
+    {
+     "kopf": "Spread for resilience",
+     "text": "Run copies of the app on separate hosts, zones, or fault domains."
+    },
+    {
+     "kopf": "Plan costs and maintenance",
+     "text": "You pay for the host even when empty; schedule updates within the 35-day window."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is an Azure Dedicated Host and how does it differ from a regular Azure VM?",
+    "a": "An Azure Dedicated Host is a physical server in an Azure data center reserved for a single subscription. You still create normal VMs on it, but no other customer can place VMs there. A regular VM runs on hardware Azure chooses and shares."
+   },
+   {
+    "q": "Why would an organization use an Azure Dedicated Host?",
+    "a": "Common reasons are hardware isolation for compliance, since banks, healthcare providers, and agencies may need to prove a host belongs only to them; software licensing options for Windows Server and SQL Server; and control over which of their VMs share a physical server."
+   },
+   {
+    "q": "How is Azure Dedicated Host priced, and what is the capacity trap?",
+    "a": "You pay for the physical host itself while it stays allocated, whether it runs one VM, ten, or none. Unused processor and memory capacity still costs money. VMs on the host show zero compute charge, but licenses can still cost extra."
+   },
+   {
+    "q": "Does Azure Dedicated Host support live migration, and what happens if the host fails?",
+    "a": "No, dedicated hosts do not support live migration. If the host fails, Azure can repair it by moving the host and its VMs to healthy hardware and restarting them, which causes short downtime. You can also choose whether Azure replaces the host automatically."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Standard Azure VM vs. Dedicated Host",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Standard Azure VM",
+     "punkte": [
+      "Azure picks the physical hardware behind the scenes",
+      "Other customers can share the same physical server",
+      "You pay for each VM's compute usage",
+      "Live migration can move VMs during maintenance"
+     ]
+    },
+    "rechts": {
+     "titel": "Azure Dedicated Host",
+     "punkte": [
+      "Physical server reserved for a single subscription",
+      "You decide which of your VMs share the server",
+      "You pay for the host, used or not",
+      "No live migration; failed hosts restart their VMs"
+     ]
+    }
+   },
+   {
+    "titel": "Dedicated Host: Key Facts",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "35 days",
+      "text": "Maximum rolling window for deferring platform maintenance"
+     },
+     {
+      "wert": "1 zone",
+      "text": "A host group belongs to a single availability zone"
+     },
+     {
+      "wert": "No resize",
+      "text": "A created host cannot change its type or size"
+     },
+     {
+      "wert": "Host SKU",
+      "text": "Each host type supports only one specific VM family"
+     },
+     {
+      "wert": "Zero VM charge",
+      "text": "VM compute cost moves to the host; licenses may still apply"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the main purpose of an Azure Dedicated Host?",
+    "opts": [
+     "To give a subscription a physical server that no other customer shares",
+     "To let you install your own operating system on bare-metal hardware",
+     "To make every Azure VM size run faster on any hardware",
+     "To remove all security duties for guest operating systems"
+    ],
+    "a": 0,
+    "why": "A dedicated host is a physical server reserved for one subscription. You still create normal VMs on it and remain responsible for guest OS security."
+   },
+   {
+    "q": "How does Azure bill you when you use a dedicated host?",
+    "opts": [
+     "You pay per VM only, based on the hours each VM runs",
+     "You pay for the host while it is allocated, even if it is empty",
+     "You pay only for the processor and memory your VMs actually use",
+     "You pay nothing for the host if software licenses are already owned"
+    ],
+    "a": 1,
+    "why": "The host itself is billed as long as it stays allocated, regardless of how many VMs run on it. That is the capacity trap."
+   },
+   {
+    "q": "How does maintenance control work on an Azure Dedicated Host?",
+    "opts": [
+     "You can skip platform maintenance permanently without any consequences",
+     "Azure live-migrates your VMs to avoid any interruption during updates",
+     "You can defer updates within a rolling window of 35 days",
+     "Azure applies all updates immediately and notifies you afterwards"
+    ],
+    "a": 2,
+    "why": "Dedicated Host lets you defer regular updates for up to 35 days. After the window ends, Azure applies the pending maintenance."
+   },
+   {
+    "q": "What do fault domains do when you design a dedicated host setup?",
+    "opts": [
+     "They protect your hosts from an outage of an entire availability zone",
+     "They place all your hosts physically close together for faster networking",
+     "They automatically resize hosts when processor capacity runs out",
+     "They separate hosts across physical racks to reduce shared hardware failures"
+    ],
+    "a": 3,
+    "why": "Fault domains spread hosts across different groups of racks, so a rack-level issue is less likely to hit all hosts. Zones cover larger site problems."
+   }
+  ],
+  "h": "5dadc640368eafed"
+ }
+}

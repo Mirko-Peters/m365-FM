@@ -1,0 +1,745 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.300
+Poziom usług wybrany w Azure App Service decyduje o tym, co Twoja aplikacja może w ogóle robić.
+
+00:00:04.460 --> 00:00:09.820
+To zarządzane przez Microsoft miejsce na aplikacje webowe i API, więc dostarczasz kod, a Microsoft obsługuje maszyny w tle.
+
+00:00:10.060 --> 00:00:16.780
+Myślisz, że wybierasz hosting, ale w rzeczywistości wybierasz zestaw funkcji, bo plan obejmuje domenę, sloty stagingowe i możliwość skalowania.
+
+00:00:17.000 --> 00:00:21.540
+Ta jedna decyzja sprawia, że większość projektów początkujących albo wypływa na szerokie wody, albo utyka w miejscu.
+
+00:00:21.720 --> 00:00:28.020
+Witajcie w podcaście M365FM, w którym badamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:28.020 --> 00:00:34.800
+Na końcu dowiesz się, czym jest App Service, jakiego poziomu wymaga projekt początkujący oraz jakie błędy kosztują ludzi czas i pieniądze.
+
+00:00:35.320 --> 00:00:36.420
+Czym to właściwie jest?
+
+00:00:36.580 --> 00:00:43.240
+Azure App Service to zarządzane przez Microsoft miejsce do uruchamiania aplikacji webowych, API i backendów, z którymi komunikują się aplikacje mobilne.
+
+00:00:43.440 --> 00:00:47.980
+Oficjalne stanowisko mówi, że uruchamiasz aplikację nie martwiąc się o infrastrukturę, która znajduje się pod spodem.
+
+00:00:48.080 --> 00:00:52.280
+To stwierdzenie brzmi jak marketing, ale wykonuje tu prawdziwą pracę, bo dokładnie opisuje, co przestajesz robić.
+
+00:00:52.460 --> 00:00:57.420
+Przestajesz łatać system operacyjny, dobierać rozmiar maszyny i utrzymywać zapasowy serwer na wypadek awarii głównego.
+
+00:00:57.420 --> 00:00:59.820
+To, co pozostaje po Twojej stronie, jest najważniejsze.
+
+00:00:59.960 --> 00:01:03.340
+Pisesz kod, wybierasz ustawienia i jesteś właścicielem danych, na których operuje Twoja aplikacja.
+
+00:01:03.500 --> 00:01:05.960
+Microsoft jest właścicielem sprzętu i odpowiada za konserwację.
+
+00:01:06.120 --> 00:01:14.080
+Ten podział to cała idea platformy jako usługi, w skrócie PaaS, dzięki której początkujący może w jedno popołudnie udostępnić działającą aplikację w sieci, nie ucząc się, jak uruchamiać serwer.
+
+00:01:14.280 --> 00:01:16.420
+Dostępne stosy technologiczne są bardzo szerokie.
+
+00:01:16.620 --> 00:01:21.060
+Net, Java, Node, JAS, Python i PHP działają tutaj na systemach Windows lub Linux.
+
+00:01:21.060 --> 00:01:25.340
+A jeśli Twoja aplikacja jest już spakowana jako kontener, możesz wdrożyć właśnie to rozwiązanie.
+
+00:01:25.540 --> 00:01:29.980
+Wybierasz stos podczas tworzenia aplikacji, a później możesz zmienić zdanie, wdrażając coś innego.
+
+00:01:30.240 --> 00:01:33.780
+Słowo zarządzany zasługuje na jeszcze jedno zdanie, ponieważ ma tu ogromne znaczenie.
+
+00:01:34.020 --> 00:01:37.000
+Wdrażając tutaj, nie otrzymujesz maszyny z Twoim nazwiskiem na obudowie.
+
+00:01:37.200 --> 00:01:43.660
+Otrzymujesz usługę, która już wie, jak utrzymać Twoją aplikację online, łatać się sama i przekierować ruch na więcej niż jedną kopię, gdy o to poprosisz.
+
+00:01:43.660 --> 00:01:49.980
+Dlatego pierwsze wdrożenie może wydawać się mało emocjonujące, bo przesyłasz kod, czekasz minutę i Twoja aplikacja po prostu działa.
+
+00:01:50.220 --> 00:01:52.920
+Różnicę względem maszyny wirtualnej łatwo opisać.
+
+00:01:53.100 --> 00:01:58.220
+Maszyna wirtualna to komputer, który wynajmujesz i wszystko na nim jest Twoim problemem, począwszy od systemu operacyjnego w górę.
+
+00:01:58.360 --> 00:02:02.320
+App Service to usługa, którą wynajmujesz, więc system operacyjny nigdy nie jest Twoim problemem.
+
+00:02:02.500 --> 00:02:11.100
+Microsoft oferuje też węższe opcje, takie jak Managed Instance dla starych aplikacji Windows, wymagających głębokiego dostępu do systemu oraz App Service Environment dla zespołów potrzebujących własnej sieci prywatnej.
+
+00:02:11.100 --> 00:02:15.020
+Początkujący nie potrzebuje żadnej z nich. Wszystko do tej pory to ta łatwa część.
+
+00:02:15.280 --> 00:02:21.680
+Decyzja, która kształtuje Twój rachunek i funkcje, które możesz włączyć, znajduje się zupełnie w innym miejscu i właśnie tam teraz zmierzamy.
+
+00:02:22.440 --> 00:02:26.040
+Plan to produkt, a teraz część, która zaskakuje prawie każdego.
+
+00:02:26.280 --> 00:02:31.720
+Zanim zbudujesz cokolwiek w usłudze App Service, tworzysz plan App Service i to właśnie ten plan tak naprawdę kupujesz.
+
+00:02:31.900 --> 00:02:35.640
+Plan to pakiet zasobów obliczeniowych, który wiąże pięć decyzji jednocześnie.
+
+00:02:35.640 --> 00:02:40.520
+System operacyjny region, w którym znajduje się aplikacja, rozmiar maszyn, ich liczba oraz poziom cenowy.
+
+00:02:40.700 --> 00:02:42.620
+Twoja aplikacja działa wewnątrz tego pakietu.
+
+00:02:42.800 --> 00:02:46.000
+Microsoft stawia sprawę jasno, App Service zawsze działa w ramach planu App Service.
+
+00:02:46.240 --> 00:02:48.760
+Więc to, co kupujesz, to nie hosting dla jednej aplikacji.
+
+00:02:48.920 --> 00:02:52.980
+To współdzielona pula maszyn i wszystko, co do niej wrzucisz, korzysta z tych samych zasobów.
+
+00:02:53.160 --> 00:02:56.060
+Dwie aplikacje webowe w jednym planie działają na tych samych maszynach.
+
+00:02:56.260 --> 00:03:01.280
+Podobnie jak sloty wdrożeniowe dla tych aplikacji, kopie zapasowe, logi diagnostyczne i wszelkie dodane zadania w tle.
+
+00:03:01.280 --> 00:03:05.340
+Nic z tego nie jest rozliczane osobno, ponieważ to wszystko tylko Twój plan wykonujący swoją pracę.
+
+00:03:05.460 --> 00:03:09.500
+To współdzielenie ma konsekwencje, która wprawia ludzi w zakłopotanie, o czym Microsoft mówi wprost.
+
+00:03:10.520 --> 00:03:13.420
+Planie skalują się razem, ponieważ współdzielą te same podstawowe maszyny.
+
+00:03:13.640 --> 00:03:17.180
+Gdy skalujesz plan ręcznie lub za pomocą reguły, każda aplikacja w nim reaguje natychmiast.
+
+00:03:17.400 --> 00:03:20.900
+Jedna aplikacja mająca pracowite popołudnie może spowolnić swoich sąsiadów w tym samym planie.
+
+00:03:21.120 --> 00:03:25.420
+Moc obliczeniowa jest dedykowana na poziomie planu, a nie aplikacji i to zdanie warto przeczytać ponownie.
+
+00:03:25.620 --> 00:03:30.160
+Jeśli chcesz, aby jedna aplikacja miała własne zasoby, rozwiązaniem jest drugi plan, a nie ustawienie.
+
+00:03:30.300 --> 00:03:32.160
+Klasyczna wersja tej historii wygląda następująco.
+
+00:03:33.000 --> 00:03:36.260
+Ktoś buduje demo, działa, więc dodaje drugą aplikację, a potem trzecią.
+
+00:03:36.260 --> 00:03:40.700
+Kilka miesięcy później wpływa zgłoszenie do pomocy technicznej, ponieważ pierwsza aplikacja zaczęła przekraczać limity czasu.
+
+00:03:40.900 --> 00:03:43.100
+Nic się nie zepsuło, po prostu wyczerpali limit planu.
+
+00:03:43.220 --> 00:03:47.800
+Plan ma określoną ilość CPU i pamięci, a każda aplikacja wewnątrz niego rywalizuje o ten sam kawałek tortu.
+
+00:03:48.020 --> 00:03:49.600
+Rozliczenia mają ten sam kształt.
+
+00:03:49.720 --> 00:03:51.060
+Poziom darmowy nic nie kosztuje.
+
+00:03:51.300 --> 00:03:55.240
+W poziomie współdzielonym każda aplikacja jest obciążana opłatą za ilość CPU, której może użyć.
+
+00:03:55.360 --> 00:03:59.960
+W poziomach dedykowanych płacisz za maszyny w planie, a nie za liczbę aplikacji, które na nich działają.
+
+00:03:59.960 --> 00:04:07.060
+Własne domeny, certyfikaty, sloty wdrożeniowe i kopie zapasowe to funkcje, a nie osobne pozycje w cenniku, więc nie przekształcą się później w dodatkowe opłaty.
+
+00:04:07.280 --> 00:04:09.400
+Istnieje przybliżony limit aplikacji w jednym planie.
+
+00:04:09.520 --> 00:04:15.340
+Wytyczne Microsoftu to około 8 dla małego planu B1 lub S1, 16 dla średniego i 32 dla dużego.
+
+00:04:15.500 --> 00:04:17.420
+Po przekroczeniu tego limitu dzielisz zasoby.
+
+00:04:17.660 --> 00:04:19.240
+Zapamiętaj jedną rzecz z tej sekcji.
+
+00:04:19.440 --> 00:04:22.440
+Wybrany poziom nie tylko określa rozmiar, do czego wrócimy za chwilę.
+
+00:04:22.600 --> 00:04:24.500
+Aplikacje internetowe i interfejsy API.
+
+00:04:24.740 --> 00:04:27.740
+Zanim przejdziemy do kwestii finansowych, warto wiedzieć, co można tam umieścić.
+
+00:04:27.740 --> 00:04:34.340
+AppService obsługuje aplikacje internetowe, interfejsy REST API i backendy mobilne, a Microsoft określa je wszystkie jako jedną usługę.
+
+00:04:34.480 --> 00:04:38.020
+Portal oferuje dla nich różne szablony, ale mechanizm działania jest ten sam.
+
+00:04:38.220 --> 00:04:47.800
+Aplikacja internetowa serwuje strony do przeglądarki, a API dostarcza dane do czegoś innego, co w Twoim przypadku może być aplikacją mobilną, przepływem Power Automate lub raportem Power BI pobierającym świeże dane.
+
+00:04:48.000 --> 00:04:51.360
+To cała różnica i jest ona mniejsza niż sugerują osobne nazwy.
+
+00:04:51.600 --> 00:04:56.740
+REST API to po prostu interfejs zgodny ze zwykłymi konwencjami sieciowymi dotyczącymi żądania i otrzymywania danych.
+
+00:04:56.740 --> 00:04:59.540
+To, co ludzie tu budują, wynika ze zwykłych zadań.
+
+00:04:59.680 --> 00:05:10.780
+Aplikacje wewnętrzne dla zespołu API wspierające aplikację mobilną, odbiornik Webhook nasłuchujący zdarzeń z innego systemu, strona marketingowa lub gotowy szablon z Azure Marketplace jak WordPress, Django czy Node.
+
+00:05:11.060 --> 00:05:12.460
+Wybierz rozwiązanie startowe.
+
+00:05:12.680 --> 00:05:16.040
+Otrzymujesz również wbudowane funkcje, których początkujący rzadko się spodziewają.
+
+00:05:16.280 --> 00:05:21.160
+Logowanie przez Google, Facebooka, X lub konto Microsoft działa bez konieczności budowania systemu uwierzytelniania.
+
+00:05:21.160 --> 00:05:26.840
+Wdrożenie można połączyć bezpośrednio z GitHubem lub Azure Pipelines, więc wypchnięcie kodu do gałęzi może od razu stać się działającą aplikacją.
+
+00:05:27.060 --> 00:05:33.780
+Jeśli Twoim światem jest Power Platform, potraktuj API jako element, który wywołują Twoje przepływy i raporty, gdy potrzebują danych z czegoś, co sam stworzyłeś.
+
+00:05:33.960 --> 00:05:38.300
+Warto przemyśleć tę ostatnią ideę, ponieważ jedna aplikacja może obsłużyć je wszystkie jednocześnie.
+
+00:05:38.560 --> 00:05:45.020
+Wiele zespołów buduje jedno API, a następnie kieruje do niego raport Power BI, przepływ Power Automatę i małą wewnętrzną stronę internetową.
+
+00:05:45.020 --> 00:05:48.840
+To jedno wdrożenie, trzech odbiorców i brak dodatkowych opłat za hosting.
+
+00:05:49.160 --> 00:05:50.540
+Wyjaśnienie poziomów cenowych.
+
+00:05:50.740 --> 00:05:56.220
+Oto drabina od bezpłatnego i współdzielonego na dole przez podstawowy, standardowy i premium aż po izolowany na szczycie.
+
+00:05:56.420 --> 00:06:00.580
+Dwa pierwsze uruchamiają aplikacje na maszynach współdzielonych z innymi klientami i przydzielają określony limit procesora.
+
+00:06:00.760 --> 00:06:03.800
+Poziom podstawowy i wyższe działają na maszynach dedykowanych dla Twojego planu.
+
+00:06:03.980 --> 00:06:07.520
+Wariant Isolated idzie krok dalej i umieszcza te maszyny w ich własnej sieci prywatnej.
+
+00:06:07.740 --> 00:06:10.340
+Darmowy plan to jazda próbna, a liczby jasno to pokazują.
+
+00:06:10.340 --> 00:06:17.760
+Otrzymujesz jedną aplikację na plan, 1 GB pamięci masowej, 1 GB pamięci operacyjnej, 60 minut procesora dziennie i około 165 MB transferu na dzień.
+
+00:06:17.960 --> 00:06:21.720
+Własne domeny nie są w ogóle dostępne, więc Twoja aplikacja działa pod adresem Microsoftu.
+
+00:06:21.860 --> 00:06:26.940
+60 minut procesora brzmi hojnie, dopóki nie dowiesz się, że to dzienny limit, a ruchliwa strona może go szybko wyczerpać.
+
+00:06:27.080 --> 00:06:29.140
+Plan współdzielony jest niewiele bardziej hojny.
+
+00:06:29.380 --> 00:06:37.160
+Dostajesz 240 minut procesora dziennie, ale nadal korzystasz ze współdzielonych maszyn bez własnej domeny i bez możliwości uruchomienia więcej niż jednej instancji aplikacji.
+
+00:06:37.160 --> 00:06:41.000
+Basic to pierwszy plan, w którym prawdziwy projekt zaczyna wydawać się bezpieczny.
+
+00:06:41.200 --> 00:06:47.840
+Dostajesz dedykowane maszyny, własne domeny, HTTPS, ustawienie Always On, które zapobiega usypianiu aplikacji oraz do trzech instancji.
+
+00:06:48.040 --> 00:06:51.160
+Jeśli budujesz coś dla klienta lub do portfolio, to jest absolutne minimum.
+
+00:06:51.480 --> 00:06:55.840
+Standard to poziom, na którym pojawiają się dwie wyczekiwane funkcje, automatyczne skalowanie oraz sloty wdrożeniowe.
+
+00:06:56.060 --> 00:06:58.980
+Dostajesz też 10 instancji i 50 GB pamięci masowej.
+
+00:06:59.140 --> 00:07:02.800
+Premium zwiększa to do 20 slotów, 30 instancji i 250 GB.
+
+00:07:02.800 --> 00:07:06.000
+Isolated pozwala na 100 instancji i TB pamięci.
+
+00:07:06.160 --> 00:07:07.440
+I teraz robi się ciekawie.
+
+00:07:07.660 --> 00:07:11.120
+Skalowanie w górę nie tylko daje większą maszynę, ale też odblokowuje funkcje.
+
+00:07:11.340 --> 00:07:16.160
+Microsoft twierdzi, że można zacząć testy na darmowym planie i przejść wyżej w momencie dodania własnej domeny.
+
+00:07:16.360 --> 00:07:19.440
+To zdanie mówi nam, że plan jest raczej bramą niż tylko rozmiarem.
+
+00:07:19.700 --> 00:07:23.800
+Liczba własnych domen na aplikację rośnie z zera w darmowym planie do 500 we wszystkich pozostałych.
+
+00:07:24.020 --> 00:07:28.060
+Sloty wdrożeniowe przechodzą od zera do pięciu w planie standard, a potem do 20 w premium i isolated.
+
+00:07:28.060 --> 00:07:31.600
+Automatyczne skalowanie i Always On pojawiają się na różnych szczeblach tej samej drabiny.
+
+00:07:31.780 --> 00:07:35.780
+W tej liście ukryty jest wzorzec, który wyjaśnia, dlaczego początkujący bywają rozczarowani.
+
+00:07:36.000 --> 00:07:39.220
+Funkcje, które sprawiają, że aplikacja wygląda profesjonalnie, czyli prawdziwa domena,
+
+00:07:39.340 --> 00:07:43.920
+kłódka bezpieczeństwa, wersja do przywrócenia i sposób na przetrwanie dużego ruchu są rozproszone pomiędzy trzy różne plany.
+
+00:07:44.140 --> 00:07:45.780
+Rzadko przesuwasz się tylko o jeden szczebel.
+
+00:07:45.980 --> 00:07:47.280
+Większość ludzi przesuwa się o dwa.
+
+00:07:47.500 --> 00:07:49.780
+Istnieje szczegół dotyczący rozliczeń, który wpływa na planowanie.
+
+00:07:49.780 --> 00:07:54.600
+Płacisz za maszyny w ramach planu, a nie za każdą aplikację i ten rachunek rośnie niezależnie od tego, czy ktoś odwiedza stronę.
+
+00:07:54.760 --> 00:07:55.740
+Sloty wdrożeniowe
+
+00:07:55.740 --> 00:07:58.640
+Sloty wdrożeniowe ciągle pojawiają się jako granica między planami.
+
+00:07:58.840 --> 00:07:59.660
+Oto czym one są.
+
+00:07:59.900 --> 00:08:03.220
+Slot to druga, działająca kopia twojej aplikacji z własnym adresem internetowym.
+
+00:08:03.460 --> 00:08:06.760
+Wdrażasz tam nową wersję, testujesz ją, a następnie zamieniasz z wersją produkcyjną.
+
+00:08:06.920 --> 00:08:08.840
+Ta zamiana jest najsprytniejszym elementem.
+
+00:08:09.040 --> 00:08:12.260
+Zanim ruch zostanie przekierowany, usługa aplikacji uruchamia instancje w slocie i rozgrzewa je,
+
+00:08:12.260 --> 00:08:15.300
+dzięki czemu nikt nie doświadcza zimnego startu, a żadne żądania nie zostają przerwane.
+
+00:08:15.440 --> 00:08:20.280
+Jeśli nowa wersja sprawia problemy, zamieniasz te same dwa sloty z powrotem i ostatnia dobra wersja znów działa.
+
+00:08:20.480 --> 00:08:23.180
+Ale jest tu pewien haczyk, na którym wiele osób się potyka.
+
+00:08:23.420 --> 00:08:24.960
+Zamiana przenosi nie tylko kod.
+
+00:08:25.120 --> 00:08:28.020
+Ustawienia aplikacji i parametry połączeń są przenoszone wraz z zamianą,
+
+00:08:28.100 --> 00:08:32.500
+chyba że oznaczysz je jako ustawienia slotu, co bywa przyczyną łączenia produkcyjnej aplikacji z bazą testową.
+
+00:08:32.760 --> 00:08:35.060
+Możesz oznaczyć dowolne ustawienie, aby pozostało w miejscu.
+
+00:08:35.060 --> 00:08:40.300
+Do tych, które zawsze zostają, należą własne nazwy domen, ustawienia skalowania, ograniczenia, IP oraz integracja z siecią.
+
+00:08:40.540 --> 00:08:43.020
+Dwie zasady decydują o tym, czy w ogóle możesz używać slotów.
+
+00:08:43.220 --> 00:08:46.320
+Wymagają one planu standard lub wyższego, przy czym standard ogranicza ich liczbę do pięciu.
+
+00:08:46.480 --> 00:08:50.240
+Jeśli aplikacja używa już więcej niż pięciu slotów, nie możesz później skalować jej w dół do planu standard.
+
+00:08:50.460 --> 00:08:52.460
+Istnieje również łagodniejsza wersja zamiany.
+
+00:08:52.620 --> 00:08:55.320
+Zamiana z podglądem wykonuje pierwszą połowę procesu i zatrzymuje się,
+
+00:08:55.440 --> 00:08:59.060
+dzięki czemu możesz sprawdzić nową wersję działającą z ustawieniami produkcyjnymi, zanim ją zatwierdzisz.
+
+00:08:59.060 --> 00:09:06.380
+A kiedy stresujesz się wdrożeniem, możesz skierować część ruchu do slotu i obserwować reakcję użytkowników, zanim wszyscy otrzymają nową wersję.
+
+00:09:06.580 --> 00:09:09.380
+Kwestia kosztów jest bardziej przystępna niż ludzie oczekują.
+
+00:09:09.640 --> 00:09:14.540
+Microsoft deklaruje brak dodatkowych opłat za używanie slotów wdrożeniowych, więc jedynym kosztem jest wyższa taryfa.
+
+00:09:14.760 --> 00:09:18.020
+Własne wytyczne wdrożeniowe firmy Microsoft wskazują na jeden nawyk, który warto skopiować.
+
+00:09:18.200 --> 00:09:20.580
+Nigdy nie włączaj ciągłego wdrażania dla slotu produkcyjnego.
+
+00:09:20.840 --> 00:09:23.480
+Wysyłaj główną gałąź do slotu i zamieniaj ją, gdy będziesz gotowy.
+
+00:09:23.660 --> 00:09:25.540
+Skalowanie w górę kontra skalowanie w poziomie.
+
+00:09:25.540 --> 00:09:29.780
+Skalowanie usługi aplikacji występuje w dwóch odmianach, a ich mylenie jest źródłem wielu nieporozumień.
+
+00:09:29.940 --> 00:09:32.940
+Skalowanie w górę oznacza przeniesienie na większą maszynę lub wyższą taryfę.
+
+00:09:33.120 --> 00:09:38.140
+Skalowanie w poziomie oznacza uruchamianie większej liczby kopii aplikacji pod tym samym adresem, aby każda obsługiwała część ruchu.
+
+00:09:38.260 --> 00:09:42.420
+Pierwsze daje wydajność i funkcje, a drugie miejsce dla większej liczby użytkowników jednocześnie.
+
+00:09:42.660 --> 00:09:44.180
+Sufity wydajności są sztywne.
+
+00:09:44.340 --> 00:09:49.080
+Plan Basic skaluje się w poziomie do trzech instancji, Standard do 10, Premium do 30, a Isolated do 100.
+
+00:09:49.080 --> 00:09:54.020
+Darmowe i współdzielone taryfy nie skalują się w poziomie wcale, co jest uczciwym powodem, dla którego są to plany testowe, a nie startowe.
+
+00:09:54.220 --> 00:09:58.860
+Skalowanie automatyczne, które dodaje i usuwa instancje na podstawie reguł lub harmonogramu, zaczyna się od planu Standard.
+
+00:09:59.100 --> 00:10:03.020
+Poniżej nadal możesz ręcznie zmieniać liczbę instancji, ale nic nie dzieje się automatycznie.
+
+00:10:03.160 --> 00:10:07.180
+To, co zaskakuje osoby przyzwyczajone do zarządzania własnymi serwerami, to szybkość działania tego rozwiązania.
+
+00:10:07.340 --> 00:10:09.600
+Ustawienia skalowania wprowadzane są w kilka sekund.
+
+00:10:09.800 --> 00:10:13.620
+Wpływają na każdą aplikację w planie i nie wymagają zmian w kodzie ani ponownego wdrażania.
+
+00:10:13.620 --> 00:10:17.000
+Twoja aplikacja nawet tego nie zauważa, po prostu znajduje więcej własnych kopii.
+
+00:10:17.200 --> 00:10:19.320
+Warto też mieć w zanadrzu jeden praktyczny szczegół.
+
+00:10:19.540 --> 00:10:24.600
+Jeśli plan jest obciążony powyżej 90% procesora lub pamięci, nawet wdrożenie może mieć trudności z zakończeniem.
+
+00:10:24.840 --> 00:10:29.540
+Zalecanym obejściem jest dodanie instancji na czas wdrożenia, a następnie ponowne zmniejszenie ich liczby.
+
+00:10:29.840 --> 00:10:33.400
+Firma Microsoft oferuje również nowszą opcję o nazwie Automatyczne skalowanie,
+
+00:10:33.560 --> 00:10:37.900
+która monitoruje przychodzące żądania i dostosowuje liczbę instancji bez konieczności tworzenia reguł.
+
+00:10:38.060 --> 00:10:42.020
+Jeśli reguły i harmonogramy brzmią jak żmudna praca, to jest to ustawienie, którego szukasz.
+
+00:10:42.020 --> 00:10:46.420
+Jedno szczere ostrzeżenie dotyczące skalowania w poziomie za każdą dodaną instancję płacisz.
+
+00:10:46.620 --> 00:10:50.840
+Więc reguła dodająca 5 instancji w porze lunchu pojawi się na rachunku pod koniec miesiąca.
+
+00:10:51.060 --> 00:10:54.360
+Skalowanie to pokrętło z przypisaną ceną, a nie darmowy przełącznik.
+
+00:10:54.580 --> 00:10:55.760
+Domeny i certyfikaty.
+
+00:10:56.000 --> 00:10:58.540
+Pierwszą rzeczą, którą będziesz chciał naprawić jest adres.
+
+00:10:58.740 --> 00:11:02.500
+Każda aplikacja zaczyna działanie pod adresem typu twojanazwa.azurwebsites.net,
+
+00:11:02.580 --> 00:11:04.760
+co działa bez zarzutu, ale wygląda jak projekt testowy.
+
+00:11:04.980 --> 00:11:09.420
+Nadanie własnej nazwy wymaga płatnego planu, ponieważ opcje bezpłatne i współdzielone nie obsługują domen niestandardowych.
+
+00:11:09.420 --> 00:11:12.740
+W planie Basic lub wyższym otrzymujesz 500 slotów domnowych na aplikację,
+
+00:11:12.860 --> 00:11:16.500
+co przekracza potrzeby każdego, a obsługa HTTPS jest prostsza niż się spodziewasz.
+
+00:11:16.680 --> 00:11:17.800
+Masz tutaj dwie ścieżki.
+
+00:11:18.040 --> 00:11:21.840
+Możesz kupić domeny przez Azure, co pozwala trzymać płatności i rekordy DNS w jednym miejscu,
+
+00:11:21.900 --> 00:11:25.200
+albo użyć domeny, którą już posiadasz, i skierować jej rekordy na swoją aplikację.
+
+00:11:25.360 --> 00:11:29.000
+Obie ścieżki prowadzą do tego samego celu, więc wybierz tę, która jest dla ciebie wygodniejsza.
+
+00:11:29.200 --> 00:11:32.220
+Bezpłatny certyfikat zarządzany AppService działa dokładnie tak, jak wskazuje nazwa.
+
+00:11:32.420 --> 00:11:35.200
+Microsoft wystawia go dla twojej domeny, wiąże z nią i automatycznie odnawia,
+
+00:11:35.200 --> 00:11:37.040
+więc nigdy nie musisz nic kupować ani instalować.
+
+00:11:37.220 --> 00:11:39.520
+Wystawcą tych bezpłatnych certyfikatów jest Digicert.
+
+00:11:39.720 --> 00:11:41.300
+Warto od razu poznać jego ograniczenia.
+
+00:11:41.520 --> 00:11:43.220
+Nie ma dostępnych certyfikatów typu Wildcard.
+
+00:11:43.380 --> 00:11:46.140
+Otrzymujesz jeden certyfikat na domenę niestandardową i nie możesz go wyeksportować.
+
+00:11:46.280 --> 00:11:49.540
+Ten ostatni punkt ma znaczenie, jeśli kiedykolwiek zechcesz przenieść certyfikat gdzie indziej.
+
+00:11:49.740 --> 00:11:51.880
+Jeden termin techniczny wymaga szybkiego wyjaśnienia.
+
+00:11:52.060 --> 00:11:54.960
+TLS to nowoczesna nazwa tego, co wszyscy nadal nazywają SSL,
+
+00:11:55.020 --> 00:11:57.340
+i to właśnie ona odpowiada za ikonę kłódki w przeglądarce.
+
+00:11:57.540 --> 00:11:59.940
+Bezpłatny certyfikat sprawdza się w typowych zastosowaniach.
+
+00:11:59.940 --> 00:12:04.680
+Połączenia oparte na IP są rozliczane godzinowo, choć plany standard i wyższe zawierają jedno w cenie.
+
+00:12:04.860 --> 00:12:08.340
+Istnieje szczegół, który sprawia problemy domenom głównym, tym bez przedrostka W.
+
+00:12:08.560 --> 00:12:11.040
+Rekord DNS musi wskazywać na adres IP aplikacji,
+
+00:12:11.120 --> 00:12:13.100
+a aplikacja nie może mieć włączonych ograniczeń IP,
+
+00:12:13.220 --> 00:12:15.460
+ponieważ certyfikat musi dotrzeć do niej, aby się odnowić.
+
+00:12:15.660 --> 00:12:16.940
+Błędy popełniane przez początkujących.
+
+00:12:17.620 --> 00:12:20.000
+Oto lista, którą dałbym każdemu przed pierwszym wdrożeniem,
+
+00:12:20.080 --> 00:12:22.560
+ponieważ każdy jej punkt to decyzja, którą zaraz podejmiesz.
+
+00:12:22.780 --> 00:12:26.600
+Budowanie na darmowym planie i odkrywanie ograniczeń dopiero później to najczęstszy z nich.
+
+00:12:26.600 --> 00:12:31.540
+Własne domeny, HTTPS, sloty wdrożeniowe i skalowanie poziome po prostu tam nie istnieją
+
+00:12:31.540 --> 00:12:32.720
+i czekanie tego nie zmieni.
+
+00:12:32.900 --> 00:12:36.500
+Używaj go do nauki, a potem przejdź wyżej, gdy pojawi się pierwszy prawdziwy użytkownik.
+
+00:12:36.680 --> 00:12:39.420
+Umieszczanie środowiska programistycznego i produkcyjnego w tym samym planie
+
+00:12:39.420 --> 00:12:40.860
+tworzy ten sam problem z innej strony.
+
+00:12:41.120 --> 00:12:42.920
+Dzielą one te same maszyny, skalują się razem,
+
+00:12:43.020 --> 00:12:46.400
+a obciążone środowisko testowe może spowolnić to, z czego korzystają Twoi klienci.
+
+00:12:46.560 --> 00:12:49.180
+Odpowiedź Microsoftu jest prosta, przydziel mu osobny plan.
+
+00:12:49.400 --> 00:12:51.960
+Zakładanie, że każda aplikacja otrzymuje własną część maszyny,
+
+00:12:52.020 --> 00:12:53.200
+to kolejny mit do odrzucenia.
+
+00:12:53.200 --> 00:12:57.040
+Moc obliczeniowa należy do planu, a nie do aplikacji, więc plan działa jak wspólny dom,
+
+00:12:57.140 --> 00:12:58.240
+a nie szereg osobnych domów.
+
+00:12:58.380 --> 00:13:00.560
+Zapomnienie o Always On kosztuje realne sekundy.
+
+00:13:00.800 --> 00:13:03.580
+Bez tego bezczynna aplikacja musi się obudzić, gdy ktoś ją odwiedzi,
+
+00:13:03.680 --> 00:13:06.040
+a pierwszy użytkownik dnia płaci za to czasem oczekiwania.
+
+00:13:06.240 --> 00:13:08.000
+Funkcja Always On dostępna jest od poziomu Basic,
+
+00:13:08.120 --> 00:13:10.460
+co oznacza, że aplikacja na darmowym planie zawsze będzie powoli się budzić.
+
+00:13:10.660 --> 00:13:13.280
+Zamiana slotów bez przypięcia ciągów połączeń i ustawień aplikacji
+
+00:13:13.280 --> 00:13:14.400
+to błąd, który boli najbardziej.
+
+00:13:14.620 --> 00:13:17.640
+To działanie sprawia, że Twoja aplikacja produkcyjna łączy się z bazą testową,
+
+00:13:17.640 --> 00:13:19.620
+a jedno pole wyboru przy ustawieniu temu zapobiega.
+
+00:13:19.760 --> 00:13:22.700
+Włączenie ciągłego wdrażania dla slotu produkcyjnego to kolejny błąd.
+
+00:13:22.760 --> 00:13:25.040
+Wskazówki wdrożeniowe Microsoftu mówią o tym wprost.
+
+00:13:25.160 --> 00:13:26.900
+Twoja gałąź produkcyjna powinna być na slocie,
+
+00:13:26.980 --> 00:13:28.600
+a Ty przenosisz ją dalej, gdy jesteś gotowy.
+
+00:13:28.740 --> 00:13:30.500
+Mylenie skalowania pionowego z poziomem sprawia,
+
+00:13:30.620 --> 00:13:32.660
+że ludzie patrzą na wyszarzony przycisk autostalowalania.
+
+00:13:32.960 --> 00:13:34.360
+Autoskalowanie wymaga planu standard
+
+00:13:34.360 --> 00:13:36.780
+i żadna cierpliwość na niższym poziomie go nie uruchomi.
+
+00:13:36.940 --> 00:13:39.320
+Traktowanie planu jako czegoś stałego to ostatni błąd,
+
+00:13:39.400 --> 00:13:41.400
+który wynika raczej z nastawienia niż z pomyłki.
+
+00:13:41.400 --> 00:13:42.800
+Zmiana planu zajmuje sekundy,
+
+00:13:42.920 --> 00:13:44.260
+możesz przechodzić w górę lub w dół,
+
+00:13:44.360 --> 00:13:45.960
+a aplikacja nie wymaga ponownego wdrożenia.
+
+00:13:46.260 --> 00:13:49.080
+Rozpoczynanie od małych rozwiązań to właściwy ruch, a nie ryzyko.
+
+00:13:49.200 --> 00:13:51.640
+I jeszcze jeden, mniej dramatyczny, ale kosztowny błąd,
+
+00:13:51.720 --> 00:13:53.480
+pozostawienie płatnego planu dla projektu,
+
+00:13:53.540 --> 00:13:54.740
+którego już nikt nie odwiedza.
+
+00:13:54.900 --> 00:13:56.840
+Ponieważ rachunek dotyczy maszyn, a nie ruchu,
+
+00:13:56.940 --> 00:13:59.180
+zapomniany plan nalicza opłaty niezależnie od tego,
+
+00:13:59.280 --> 00:14:02.240
+czy aplikacja jest zajęta, bezczynna, czy całkowicie nieużywana.
+
+00:14:02.460 --> 00:14:03.440
+Wersja skrócona.
+
+00:14:03.820 --> 00:14:04.920
+Tak to właśnie wygląda.
+
+00:14:05.260 --> 00:14:07.060
+Skoro App Service to zarządzane miejsce
+
+00:14:07.060 --> 00:14:08.940
+dla Twoich aplikacji webowych i API,
+
+00:14:09.100 --> 00:14:10.480
+kupujesz plan, a nie serwer,
+
+00:14:10.580 --> 00:14:13.380
+a wybrana warstwa decyduje zarówno o dostępnych funkcjach,
+
+00:14:13.480 --> 00:14:14.780
+jak i o mocy obliczeniowej.
+
+00:14:15.000 --> 00:14:16.400
+Sloty i certyfikaty sprawiają,
+
+00:14:16.600 --> 00:14:18.200
+że wdrażanie przestaje być straszne.
+
+00:14:18.380 --> 00:14:20.500
+Jeśli chcesz więcej takich wyjaśnień prostym językiem,
+
+00:14:20.600 --> 00:14:22.700
+zasubskrybuj M365FM.
+
+00:14:22.820 --> 00:14:24.020
+A teraz pytanie do Ciebie.
+
+00:14:24.240 --> 00:14:25.500
+Skoro wszystko jest już jasne,
+
+00:14:25.580 --> 00:14:27.920
+co faktycznie umieściłbyś w App Service jako pierwsze
+
+00:14:27.920 --> 00:14:29.780
+i od której warstwy szczerze byś zaczął?

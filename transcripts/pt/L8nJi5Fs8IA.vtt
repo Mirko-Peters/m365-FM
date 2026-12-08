@@ -1,0 +1,1123 @@
+WEBVTT
+
+00:00:00.060 --> 00:00:06.800
+Bem-vindos ao podcast M365FM, onde exploramos as pessoas, ideias e tecnologias que estão moldando o futuro do trabalho.
+
+00:00:07.260 --> 00:00:09.600
+Abrindo, porque uma máquina virtual não é suficiente.
+
+00:00:10.220 --> 00:00:15.100
+Imagine que seu site receba de repente 10 vezes mais visitantes, mas apenas uma máquina virtual processa as solicitações.
+
+00:00:15.600 --> 00:00:19.520
+As páginas ficam lentas, as pessoas esperam e algumas podem sair antes mesmo que seu aplicativo responda.
+
+00:00:19.620 --> 00:00:21.640
+Pense em um prédio comercial com uma recepção.
+
+00:00:22.120 --> 00:00:25.500
+Quando uma multidão chega, você não pede para uma recepcionista trabalhar 10 vezes mais rápido.
+
+00:00:25.960 --> 00:00:27.820
+Abre mais mesas idênticas e compartilhe a fila.
+
+00:00:27.820 --> 00:00:35.900
+Ao final deste episódio, você entenderá como os conjuntos de dimensionamento de máquinas virtuais do Azure fazem exatamente isso com máquinas virtuais, roteamento de tráfego e crescimento automático.
+
+00:00:37.300 --> 00:00:39.460
+O problema é que uma única VM tem um limite fixo.
+
+00:00:40.060 --> 00:00:43.400
+Bem-vindos a mais um episódio do Microsoft Knowledge Nuggets aqui na M365FM.
+
+00:00:43.840 --> 00:00:44.740
+Eu sou Mirko Peters.
+
+00:00:45.180 --> 00:00:48.540
+Antes de falarmos sobre conjuntos de dimensionamento, vamos imaginar uma máquina virtual normal do Azure.
+
+00:00:49.020 --> 00:00:51.620
+Uma VM é simplesmente um computador que você aluga na nuvem da Microsoft.
+
+00:00:52.060 --> 00:00:56.060
+Você escolhe seu tamanho, instala um sistema operacional, coloca seu aplicativo nele e permite que as pessoas se conectem.
+
+00:00:56.060 --> 00:00:57.980
+Com uma ferramenta interna pequena, isso funciona bem.
+
+00:00:58.260 --> 00:00:59.060
+Mas aqui está o problema.
+
+00:00:59.580 --> 00:01:01.100
+Essa única VM tem um limite rígido.
+
+00:01:01.480 --> 00:01:04.880
+Ela tem apenas uma certa capacidade de processamento, memória, velocidade de disco e rede.
+
+00:01:05.420 --> 00:01:12.280
+Seu aplicativo pode funcionar perfeitamente às 9 da manhã com 20 pessoas e então ter dificuldades ao meio-dia quando milhares chegam após uma campanha de e-mail ou lançamento de produto.
+
+00:01:12.980 --> 00:01:14.700
+A VM não cresce quando o tráfego aumenta.
+
+00:01:15.120 --> 00:01:19.060
+Quando a demanda excede o que um computador pode processar, as solicitações começam a ficar na fila.
+
+00:01:19.460 --> 00:01:24.880
+As páginas da web carregam lentamente, as APIs retornam erros e as páginas de checkout inspiram exatamente quando os clientes querem pagar.
+
+00:01:24.880 --> 00:01:27.140
+O aplicativo não quebrou, mas não consegue acompanhar.
+
+00:01:27.540 --> 00:01:31.260
+Você pode escolher uma VM maior desde o início que ofereça mais CPU e memória a uma máquina.
+
+00:01:31.580 --> 00:01:33.140
+Isso é dimensionamento vertical ou dimensionamento vertical.
+
+00:01:33.520 --> 00:01:37.720
+É como substituir uma pequena recepção por uma muito maior e dar a recepcionista um computador mais rápido.
+
+00:01:38.700 --> 00:01:39.700
+Ajuda, mas tem limites.
+
+00:01:40.440 --> 00:01:42.380
+Uma VM só pode ter o tamanho oferecido pelo Azui.
+
+00:01:42.900 --> 00:01:45.360
+Alterar o tamanho requer uma reinicialização que interrompe seu aplicativo.
+
+00:01:45.800 --> 00:01:47.560
+Mais importante, você ainda depende de um computador.
+
+00:01:48.020 --> 00:01:50.060
+Se o computador falhar, seu aplicativo não terá pra onde ir.
+
+00:01:50.060 --> 00:01:51.400
+Depois, há o problema financeiro.
+
+00:01:51.820 --> 00:01:56.680
+Se você comprar energia suficiente para o horário de maior movimento, essa VM maior continuará funcionando durante os horários de menor movimento também.
+
+00:01:57.020 --> 00:02:00.700
+Às 2 da manhã, ela fica quase ociosa, mas você ainda paga pela capacidade de reserva.
+
+00:02:01.280 --> 00:02:04.620
+Então, ao invés de aumentar o tamanho de um computador, você adiciona mais computadores executando o mesmo aplicativo.
+
+00:02:04.840 --> 00:02:07.000
+Ou seja, dimensionamento horizontal ou dimensionamento horizontal.
+
+00:02:07.280 --> 00:02:10.200
+Uma VM se torna duas, depois quatro e depois, mas conforme a demanda aumenta.
+
+00:02:10.500 --> 00:02:14.620
+Cada VM assume uma parte do trabalho, enquanto as cópias já em execução continuam fazendo suas tarefas.
+
+00:02:14.840 --> 00:02:16.620
+A melhor configuração é o aplicativo sem estado.
+
+00:02:16.620 --> 00:02:18.380
+Não deixe esse termo assustar você.
+
+00:02:19.040 --> 00:02:24.360
+Significa apenas que qualquer cópia do seu aplicativo pode lidar com qualquer solicitação do visitante sem precisar se lembrar das coisas localmente.
+
+00:02:24.800 --> 00:02:28.700
+Próximo à solicitação da web de um visitante, pode alcançar qualquer VM sem prejudicar a sua experiência.
+
+00:02:29.220 --> 00:02:34.240
+Por exemplo, seus servidores da web podem armazenar arquivos em armazenamento compartilhado e dados do cliente em um banco de dados fora da VM.
+
+00:02:34.520 --> 00:02:36.420
+Assim, cada servidor pode responder à mesma solicitação.
+
+00:02:36.720 --> 00:02:38.540
+Se uma cópia desaparecer, as outras continuarão.
+
+00:02:39.000 --> 00:02:41.900
+Gerenciar algumas VMs separadas manualmente logo se torna cansativo.
+
+00:02:41.900 --> 00:02:49.380
+Você precisa de uma maneira de criar a mesma máquina repetidamente, manter a configuração consistente e alterar o número de máquinas sem tratar cada VM como um projeto separado.
+
+00:02:50.260 --> 00:02:52.940
+Que realmente é um conjunto de dimensionamento de máquinas virtuais.
+
+00:02:53.420 --> 00:02:58.040
+Portanto, o conhecimento básico de hoje é sobre conjuntos de dimensionamento de máquinas virtuais, geralmente abreviados para VMSS.
+
+00:02:58.500 --> 00:02:59.340
+Isso significa exatamente.
+
+00:02:59.760 --> 00:03:03.000
+Ele fornece ao Azure um conjunto compartilhado de instruções para um grupo de máquinas virtuais.
+
+00:03:03.000 --> 00:03:10.240
+Em vez de criar cada máquina individualmente, você escolhe a configuração inicial apenas uma vez, e o Azure cria as instâncias de VM a partir dessa configuração conforme necessário.
+
+00:03:10.640 --> 00:03:12.700
+Aqui está uma maneira simples de pensar sobre isso, como uma padaria.
+
+00:03:13.540 --> 00:03:17.580
+Uma padaria tem uma receita para seu pão, uma lista de ingredientes e várias estações de trabalho.
+
+00:03:18.020 --> 00:03:22.580
+Cada estação de trabalho segue a mesma receita, então os clientes recebem o mesmo pão, não importa qual padeiro prepare.
+
+00:03:23.140 --> 00:03:24.380
+O conjunto de dimensionamento funciona melhor.
+
+00:03:24.720 --> 00:03:29.300
+A receita é sua configuração de VM, cada estação de trabalho é uma instância, ou seja, uma máquina virtual dentro desse grupo.
+
+00:03:29.640 --> 00:03:31.380
+Essa configuração compartilhada abrange algumas coisas.
+
+00:03:31.380 --> 00:03:36.380
+Você escolhe a imagem do sistema operacional e o tamanho de cada VM, incluindo quanta CPU e memória ela recebe.
+
+00:03:36.960 --> 00:03:39.500
+Daí se define a rede, os discos e qualquer software que seu aplicativo precise.
+
+00:03:39.920 --> 00:03:45.260
+Em seguida, o Azure usa essas configurações sempre que adiciona outra instância, seja acionada manualmente, ou uma regra de dimensionamento automático seja ativada.
+
+00:03:45.800 --> 00:03:46.980
+Isso mantém o grupo consistente.
+
+00:03:47.440 --> 00:03:51.100
+Sem um conjunto de dimensionamento, você pode criar três VMs separadas e esperar que todas sejam correspondentes.
+
+00:03:51.320 --> 00:03:54.620
+Uma pode ter uma configuração de disco diferente, outra pode não ter uma atualização de aplicativo.
+
+00:03:54.820 --> 00:03:59.180
+Alguém pode alterar uma regra de rede em apenas uma máquina sem perceber até que os usuários tenham problemas.
+
+00:03:59.180 --> 00:04:03.260
+Com um conjunto de dimensionamento, você gerencia todo o grupo por meio de um livro de regras compartilhadas.
+
+00:04:03.520 --> 00:04:05.460
+Agora, isso não significa que tudo fique congelado para sempre.
+
+00:04:05.900 --> 00:04:12.000
+Você pode atualizar o modelo do conjunto de dimensionamento, alterar a imagem ou a configuração e controlar como essas alterações chegam às instâncias de VM.
+
+00:04:12.280 --> 00:04:13.780
+Mas o ponto de partida permanece claro.
+
+00:04:14.700 --> 00:04:17.460
+Cada nova máquina deve chegar pronta para fazer o mesmo trabalho que as outras.
+
+00:04:17.900 --> 00:04:19.100
+Você pode usar o Windows ou o Linux.
+
+00:04:19.100 --> 00:04:25.200
+O Azure fornece imagens de mercado, que são imagens iniciais prontas, como o Windows Server ou versões comuns do Linux.
+
+00:04:25.980 --> 00:04:31.780
+Se sua empresa precisar de uma configuração aprovada própria, você também poderá usar uma imagem personalizada armazenada na galeria de computação do Azure,
+
+00:04:31.880 --> 00:04:36.300
+que permite preparar uma imagem com seu aplicativo, configurações e ferramentas aprovadas já incluídas e em seguidas em seguidas.
+
+00:04:36.680 --> 00:04:38.780
+Isso é importante quando uma nova VM precisa aparecer rapidamente.
+
+00:04:39.300 --> 00:04:44.320
+Você não quer um computador vazio chegando durante um período de pico, enquanto alguém instala o software manualmente e os clientes esperam.
+
+00:04:44.320 --> 00:04:49.960
+A nova instância precisa do sistema operacional certo, do aplicativo certo e das configurações de conexão certas desde o momento em que o Azure a cria.
+
+00:04:50.180 --> 00:04:53.160
+Um conjunto de dimensionamento em si não adiciona uma taxa de serviço separada.
+
+00:04:53.440 --> 00:04:58.060
+Você ainda paga pelo que é executado nele, incluindo o tempo de computação da VM, o armazenamento e o uso da rede.
+
+00:04:58.500 --> 00:05:03.800
+Se o conjunto aumentar de 2 VMs para 10, você pagará por mais capacidade de VM, porque mais máquinas estarão executadas.
+
+00:05:03.840 --> 00:05:07.100
+Quando ele encolher novamente, esses custos de execução cairão com as instâncias removidas.
+
+00:05:07.340 --> 00:05:08.820
+O limite de tamanho depende do tipo de imagem.
+
+00:05:08.820 --> 00:05:15.340
+Os conjuntos de dimensionamento podem oferecer suporte a até mil instâncias de VM com uma imagem marketplace padrão ou uma imagem personalizada à rede de computação do uso.
+
+00:05:15.620 --> 00:05:19.060
+Se você criou o conjunto a partir de uma imagem gerenciada, o limite será de 600 instâncias.
+
+00:05:19.380 --> 00:05:25.080
+A maioria das configurações para iniciantes não chegará perto de nenhum dos números, mas o conjunto de dimensionamento pode lidar com muito mais do que algum servidor.
+
+00:05:25.180 --> 00:05:29.080
+Portanto, um conjunto de dimensionamento de VM fornece ao Azure a receita e permite que ele crie os workers com esse problema.
+
+00:05:29.120 --> 00:05:34.760
+Mas os workers idênticos não ajudam se as solicitações recebidas forem direcionadas para a instância errada ou continuarem sendo direcionadas para uma que parou de função.
+
+00:05:34.760 --> 00:05:36.500
+Como as solicitações chegam às instâncias ainda.
+
+00:05:36.500 --> 00:05:40.860
+Portanto, um conjunto de dimensionamento cria os workers, mas algo ainda precisa direcionar os visitantes a eles.
+
+00:05:41.260 --> 00:05:43.220
+Pense em uma recepcionista em um escritório movimentado.
+
+00:05:43.500 --> 00:05:49.760
+Os visitantes chegam a uma recepção e a recepcionista encaminha cada pessoa para um membro da equipe disponível e indisponível em vez de enviar todos para a mesma sala.
+
+00:05:50.560 --> 00:05:52.880
+No Azure, essa recepção geralmente é um balanceador de carga.
+
+00:05:53.360 --> 00:05:58.520
+Um balanceador de carga recebe o tráfego de entrada e envia cada nova conexão para uma das instâncias de VM no conjunto de dimensionamento.
+
+00:05:58.520 --> 00:06:07.960
+Para tráfego de rede básico, o balanceador de carga do Azure lida com essa tarefa no nível da rede, processando tráfego como TCP ou UDP sem analisar profundamente a solicitação do site em si.
+
+00:06:08.680 --> 00:06:11.000
+Para muitos aplicativos, é exatamente disso que você precisa.
+
+00:06:11.520 --> 00:06:14.760
+Quando a solicitação chega, o Azure escolhe uma VM íntegra e a solicitação continua.
+
+00:06:14.760 --> 00:06:16.460
+Às vezes, os aplicativos da web precisam.
+
+00:06:16.880 --> 00:06:21.840
+Talvez você queira que o tráfego de um endereço de site chegue a um aplicativo, enquanto outro endereço chegue a um aplicativo diferente.
+
+00:06:22.260 --> 00:06:26.520
+Ou talvez você precise que o Azure lide com a conexão HTTPS segurando que o tráfego chegue às suas VMs.
+
+00:06:27.200 --> 00:06:32.600
+O Azure Application Gateway se encaixa nesse tipo de tarefa porque entende o tráfego da web, incluindo HTTP e HTTPS.
+
+00:06:33.300 --> 00:06:39.800
+Portanto, o Azure Load Balance atua mais como um direcionador de tráfego para conexões de rede, enquanto o Application Gateway pode ler a solicitação da web e aplicar regras do site.
+
+00:06:40.300 --> 00:06:43.060
+Nenhuma das ferramentas deve enviar visitantes para uma VM que não pode responder.
+
+00:06:43.060 --> 00:06:44.700
+Isso nos leva às sondas de integridade.
+
+00:06:45.200 --> 00:06:48.560
+Uma sonda de integridade verifica regularmente se uma instância responde da maneira esperada.
+
+00:06:48.780 --> 00:06:51.820
+Ela pode testar uma porta ou chamar uma página de integridade simples em seu aplicativo.
+
+00:06:52.220 --> 00:06:56.160
+Quando uma instância falha nessa verificação, o Balanceador de Card é para enviar novo tráfego para ela.
+
+00:06:56.620 --> 00:06:58.360
+Imagine que um servidor tem um problema com seu aplicativo.
+
+00:06:58.700 --> 00:07:02.400
+A VM ainda pode estar ligada, mas seu site pode retornar um erro ou parar de responder.
+
+00:07:03.560 --> 00:07:07.160
+Sem verificações de integridade, solicitações recebidas podem continuar chegando àquela máquina que vai.
+
+00:07:07.160 --> 00:07:13.180
+Com uma sonda de integridade, o Azure identifica a resposta com falha e direciona novos visitantes para as instâncias íntegras.
+
+00:07:13.840 --> 00:07:16.640
+A VM com problemas não desaparece só porque o tráfego para de alcançá-la.
+
+00:07:17.180 --> 00:07:21.320
+Você ainda pode investigar ou reparar o problema, mas os clientes o evitam enquanto ele não consegue fazer seu trabalho.
+
+00:07:21.700 --> 00:07:22.560
+Essa separação é importante.
+
+00:07:22.940 --> 00:07:26.700
+Uma máquina pode existir sem receber tráfego ativo até que passe novamente na verificação de integridade.
+
+00:07:26.700 --> 00:07:31.400
+A outra questão, e se o problema afetar mais de uma VM ao mesmo tempo?
+
+00:07:31.820 --> 00:07:37.480
+O Azure executa hardware físico dentro de regiões, e nem todas as VMs devem ficar no mesmo grupo de hardware no mesmo local físico.
+
+00:07:38.380 --> 00:07:45.140
+Um domínio de falha separa as instâncias, portanto é menos provável que uma falha de hardware ou evento de manutenção planejada afete todas as cópias juntas.
+
+00:07:45.940 --> 00:07:47.780
+As zonas de disponibilidade levam a se dar adiante.
+
+00:07:48.260 --> 00:07:54.580
+Uma zona de disponibilidade é um local físico separado dentro de uma região do Azure e com sua própria energia, resfriamento e rede.
+
+00:07:54.580 --> 00:08:01.100
+Quando você distribui instâncias de conjunto de dimensionamento entre zonas, uma zona pode ter problemas, enquanto instâncias em outra zona continuam lidando com trava.
+
+00:08:01.600 --> 00:08:04.740
+Um conjunto de dimensionamento sozinho protege o aplicativo de todas as falhas do datacenter.
+
+00:08:04.960 --> 00:08:06.980
+A proteção vem de como você posiciona as instâncias.
+
+00:08:07.420 --> 00:08:10.560
+Se cada cópia estiver em um local, elas compartilharam o risco desse local.
+
+00:08:11.260 --> 00:08:15.720
+Quando o Azure as distribui entre zonas de disponibilidade, o aplicativo tem cópias em locais separados.
+
+00:08:16.420 --> 00:08:20.980
+O modo de orquestração flexível também pode distribuir VMs em domínios de falha em uma região tudo dentro de uma zona de disponibilidade.
+
+00:08:20.980 --> 00:08:24.740
+Você não precisa memorizar todos os detalhes de gerenciamento, mas lembre-se do objetivo.
+
+00:08:25.260 --> 00:08:29.240
+Não coloque todas as suas cópias de trabalho em uma cesta e espere que nada aconteça com ela.
+
+00:08:29.820 --> 00:08:33.120
+O roteamento de tráfego mantém a porta aberta mesmo quando uma instância não pode atender as visitantes.
+
+00:08:33.680 --> 00:08:38.760
+A próxima questão é como o Azure decide quando o edifício precisa de mais portas abertas e quando pode fechar algumas novamente.
+
+00:08:39.400 --> 00:08:43.460
+Dimensionamento automático adicionando e removendo instâncias de VM para que o tráfego possa alcançar uma VM inteira.
+
+00:08:43.980 --> 00:08:46.620
+Mas como o Azure sabe quando você precisa de mais VMs em primeiro lugar?
+
+00:08:46.620 --> 00:08:48.600
+É aí que entra o dimensionamento automático.
+
+00:08:49.020 --> 00:08:53.500
+Ele observa a demanda em seu conjunto de dimensionamento e altera o número de instâncias em execução dentro dos limites definidos.
+
+00:08:53.920 --> 00:08:54.740
+Você destina uma contagem mínima.
+
+00:08:55.080 --> 00:08:58.040
+Esse é o menor número de VMs que o Azure mantém em execução mesmo quando o tráfego está aberto.
+
+00:08:58.380 --> 00:09:03.380
+Você também define um máximo, um teto rígido que o Azure não pode ultrapassar, não importa o quão alta a demanda suba.
+
+00:09:03.880 --> 00:09:05.960
+Esses dois números protegem você em direções opostas.
+
+00:09:06.320 --> 00:09:09.660
+O mínimo garante que seu aplicativo sempre tenha alguma capacidade de execução quando uma solicitação chega.
+
+00:09:09.660 --> 00:09:14.520
+O máximo impede que uma regra ruim ou um pico de tráfego inesperado acione mais VMs do que seu orçamento permite.
+
+00:09:14.520 --> 00:09:17.080
+Entre esses limites, o Azure segue regras.
+
+00:09:17.560 --> 00:09:20.920
+Uma regra típica analisa o uso médio da CPU em todo o conjunto de dimensionamento.
+
+00:09:21.320 --> 00:09:26.340
+Você pode decidir que se a CPU permanecer acima de um determinado nível por um determinado período de tempo, o Azure adicionará mais VMs.
+
+00:09:26.380 --> 00:09:28.200
+Imagine quatro VMs lidando com o site momental.
+
+00:09:28.620 --> 00:09:34.320
+Se todas elas forem executadas perto da capacidade total por vários minutos, adicionar uma quinta ou sexta dará espaço para a carga de trabalho respirar.
+
+00:09:34.580 --> 00:09:36.620
+Cada máquina lida com uma parcela menor do tráfego de entrada.
+
+00:09:37.140 --> 00:09:40.180
+Quando o período movimentado termina, a regra inversa pode remover instâncias.
+
+00:09:40.180 --> 00:09:44.200
+Por exemplo, se a CPU média permanecer baixa por tempo suficiente, o Azure reduz a escala.
+
+00:09:44.760 --> 00:09:50.140
+Ele remove VMs desnecessárias, deixando capacidade suficiente para o tráfego atual, sem pagar por máquinas que ficam ansiosas na maior parte do tempo.
+
+00:09:50.420 --> 00:09:51.480
+A CPU é apenas um sinal.
+
+00:09:51.940 --> 00:09:58.740
+O dimensionamento automático do ESC pode usar métricas baseadas em host, como tráfego de rede, leituras e gravações de disco e créditos de CPU para tipos de VM com suporte.
+
+00:09:59.120 --> 00:10:02.800
+Você também pode extrair dados mais detalhados de dentro da VM ou do próprio aplicativo.
+
+00:10:03.280 --> 00:10:06.080
+Isso significa que você pode dimensionar com base na pressão real que seu usuário sente.
+
+00:10:06.360 --> 00:10:08.320
+Um aplicativo da web pode reagir a tempos de resposta lenta.
+
+00:10:08.320 --> 00:10:12.100
+Um sistema que processa mensagens pode reagir a quantos itens estão esperando uma fila.
+
+00:10:12.360 --> 00:10:18.280
+Se o trabalho se acumular mais rápido do que suas VMs atuais podem lhe dar, adicionar mais trabalhadores limpa a fila antes que se torne um longo atraso.
+
+00:10:18.920 --> 00:10:20.580
+Nem todo período de pico surge do nada.
+
+00:10:21.140 --> 00:10:22.920
+Muitas empresas conhecem seus padrões.
+
+00:10:23.780 --> 00:10:25.560
+Funcionários entrando no início do dia de trabalho.
+
+00:10:25.780 --> 00:10:27.340
+Um relatório mensal criando uma correria.
+
+00:10:27.780 --> 00:10:30.540
+Uma loja online esperando mais visitantes antes de uma venda planejada.
+
+00:10:31.900 --> 00:10:34.420
+O dimensionamento automático com base em programação e preparação.
+
+00:10:34.420 --> 00:10:39.420
+Em vez de esperar até que as VMs existentes tenham dificuldades, você diz ao Azure para aumentar a contagem de instâncias da correria.
+
+00:10:39.820 --> 00:10:42.700
+Mais tarde, quando o período de pico terminar, outra programação poderá reduzir novamente.
+
+00:10:43.140 --> 00:10:44.800
+Isso é importante porque novas VMs não são instantâneas.
+
+00:10:45.160 --> 00:10:49.020
+O Azure precisa de tempo para criar a VM, inicializar o sistema operacional e iniciar seu aplicativo.
+
+00:10:49.420 --> 00:10:52.480
+Se seu aplicativo precisar de alguns minutos antes de poder aceitar solicitações,
+
+00:10:52.740 --> 00:10:55.760
+uma regra que reaja somente depois que a CPU atingir seu limite pode chegar tarde demais.
+
+00:10:56.000 --> 00:10:57.540
+Dê as suas regras de dimensionamento para a sua eficiência.
+
+00:10:57.840 --> 00:10:59.680
+Para padrões conhecidos, use programações.
+
+00:10:59.680 --> 00:11:04.140
+Para alterar a demanda, use métricas que forneçam alertas antecipados e, em seguida, faça testes,
+
+00:11:04.180 --> 00:11:08.280
+pois uma regra que pareça boa no papel pode reagir muito lentamente ou adicionar mais VMs do que a carga de trabalho realmente precisa.
+
+00:11:08.480 --> 00:11:10.400
+O Azure também pode usar o dimensionamento automático preditivo.
+
+00:11:10.620 --> 00:11:14.060
+Ele estuda padrões de uso anteriores e prepara a capacidade antes da demanda esperada.
+
+00:11:14.500 --> 00:11:16.520
+Ele não substitui seus próprios limites ou monitoramento,
+
+00:11:16.640 --> 00:11:19.640
+mas ajuda quando o tráfego segue padrões repetíveis que o Azure consegue reconhecer.
+
+00:11:19.900 --> 00:11:23.340
+A linguagem em torno do dimensionamento pode ser confusa, portanto, mantém esses dois termos claros.
+
+00:11:23.500 --> 00:11:25.360
+Dimensionar horizontalmente significa adicionar instâncias de boa.
+
+00:11:25.620 --> 00:11:27.620
+Dimensionar horizontalmente significa remover instâncias de boa.
+
+00:11:27.620 --> 00:11:30.500
+Nenhum deles altera o tamanho de uma VM existente, apenas a contagem.
+
+00:11:30.820 --> 00:11:34.220
+Novas instâncias começam na mesma configuração que você definiu, mantendo tudo previsível.
+
+00:11:34.560 --> 00:11:36.380
+Você também pode alterar a contagem de instâncias.
+
+00:11:36.900 --> 00:11:39.700
+Talvez um evento planejado comece em uma hora e você queira capacidade extra agora.
+
+00:11:39.960 --> 00:11:41.920
+Ele pode aumentar manualmente a contagem de um conjunto de dimensionamento.
+
+00:11:42.320 --> 00:11:44.580
+Para testes ou manutenção, você também pode diminui-la,
+
+00:11:44.700 --> 00:11:46.720
+desde que entenda o que isso significa para seu aplicativo.
+
+00:11:47.420 --> 00:11:50.620
+Dimensionamento automático não é ativado automaticamente só porque você criou um conjunto de dimensionamento.
+
+00:11:51.040 --> 00:11:53.020
+Sua equipe escolhe se deseja usar dimensionamento manual,
+
+00:11:53.020 --> 00:11:56.080
+regras agendadas, regras de métricas ou dimensionamento automático preditivo.
+
+00:11:56.080 --> 00:11:57.740
+Em seguida, você monitora os resultados.
+
+00:11:58.120 --> 00:11:59.260
+O Azure fornece as ferramentas.
+
+00:11:59.720 --> 00:12:02.540
+Suas configurações definem o que é um bom desempenho e um custo razoável.
+
+00:12:02.940 --> 00:12:05.460
+Conjunto de dimensionamento pode ter até 20 regras de dimensionamento automático.
+
+00:12:05.980 --> 00:12:07.800
+Isso parece muito e pode ficar confuso rapidamente.
+
+00:12:08.700 --> 00:12:10.900
+Comece com regras simples que correspondam para uma real que você entenda.
+
+00:12:11.220 --> 00:12:14.540
+Observe a CPU, o tempo de resposta, os erros e a contagem de instâncias.
+
+00:12:14.940 --> 00:12:17.260
+Adicione mais regras somente quando os dados mostrarem que você precisa.
+
+00:12:17.460 --> 00:12:18.960
+O objetivo não é um labirinto de automação.
+
+00:12:18.960 --> 00:12:22.140
+Ainda o CQVM suficientes para lidar com a demanda, não mais do que o necessário,
+
+00:12:22.200 --> 00:12:24.140
+e regras que outra pessoa ainda possa ler daqui a 6 meses.
+
+00:12:25.100 --> 00:12:27.300
+Uniforme e flexível, escolhendo o modelo de dimensionamento.
+
+00:12:27.660 --> 00:12:30.360
+O dimensionamento automático lida com a adição e remoção de máquinas,
+
+00:12:30.440 --> 00:12:33.900
+mas o Azure ainda precisa saber como você deseja gerenciar os membros do conjunto de dimensionamento.
+
+00:12:34.140 --> 00:12:35.820
+Essa opção é chamada de modo de orquestração.
+
+00:12:36.160 --> 00:12:38.980
+Você o seleciona ou criou o conjunto de dimensionamento e não pode alterar no posterior.
+
+00:12:39.220 --> 00:12:41.420
+Portanto, esta não é uma pequena caixa de seleção para ignorar.
+
+00:12:41.820 --> 00:12:43.620
+Ela molda como o Azure trata cada VM no grupo.
+
+00:12:44.000 --> 00:12:46.240
+Existem duas opções principais, de uniforme e flexível.
+
+00:12:46.680 --> 00:12:48.420
+Uniforme é um modelo clássico de conjunto de dimensionamento.
+
+00:12:48.420 --> 00:12:51.440
+Uniformemente, o Azure trata todo o grupo como uma frota idêntica.
+
+00:12:51.760 --> 00:12:53.920
+Cada instância usa o mesmo tamanho de VM, mesma imagem,
+
+00:12:54.020 --> 00:12:56.440
+mesma configuração de rede, mesma configuração compartilhada.
+
+00:12:56.960 --> 00:13:00.140
+Você pensa primeiro no conjunto de dimensionamento, não em qualquer VM dentro dele.
+
+00:13:00.480 --> 00:13:03.120
+Isso se encaixa em um trabalho em que cada máquina deve fazer exatamente o mesmo trabalho.
+
+00:13:03.360 --> 00:13:05.860
+Imagine um site público com vários servidores da web por trás dele.
+
+00:13:06.320 --> 00:13:08.040
+Um visitante pode acessar qualquer servidor,
+
+00:13:08.140 --> 00:13:12.080
+porque cada um executa a mesma versão do site e se conecta aos mesmos serviços de dados compartilhados.
+
+00:13:12.520 --> 00:13:15.380
+Quando o Azure adiciona uma nova instância, ela se junta com outro trabalhador correspondente.
+
+00:13:15.740 --> 00:13:17.100
+Uniforme mantém essa configuração simples.
+
+00:13:17.100 --> 00:13:20.880
+Define o modelo uma vez e o Azure cria instâncias correspondentes a partir dele.
+
+00:13:21.360 --> 00:13:24.320
+Atualizações e alterações de capacidade se aplicam ao conjunto de dimensionamento como um grupo,
+
+00:13:24.560 --> 00:13:26.680
+perfeito quando você precisa de muitas cópias que permanecem às mesmas.
+
+00:13:26.900 --> 00:13:28.020
+Flexível funciona de forma diferente.
+
+00:13:28.420 --> 00:13:32.000
+Com a orquestração flexível, o Azure oferece mais controle sobre VMs individuais,
+
+00:13:32.180 --> 00:13:35.340
+ao mesmo tempo em que as agrupa dentro de um conjunto de dimensionamento para disponibilidade de dimensionamento.
+
+00:13:35.440 --> 00:13:37.960
+Você gerencia VMs mais como máquinas virtuais normais do Azure,
+
+00:13:38.060 --> 00:13:39.480
+não como cópias estritas com os mesmos em mim.
+
+00:13:39.480 --> 00:13:43.260
+Isso lhe dá espaço para cargas de trabalho em que as máquinas não precisam ser todas idênticas.
+
+00:13:43.260 --> 00:13:47.980
+Por exemplo, você pode precisar misturar tamanhos de VMs a VMs regulares do Azure e Azure e VMs spot
+
+00:13:47.980 --> 00:13:50.080
+ou manter um controle mais próximo sobre determinadas máquinas.
+
+00:13:50.440 --> 00:13:55.300
+A orquestração flexível pode distribuir VMs em domínios de falha em uma região ou em uma zona de disponibilidade,
+
+00:13:55.440 --> 00:13:58.380
+ajudando a evitar colocar todas as cópias no mesmo hardware subjacente.
+
+00:13:58.980 --> 00:13:59.860
+Então, qual você deve escolher?
+
+00:14:00.360 --> 00:14:02.580
+Para iniciantes, faça a si mesmo uma pergunta simples.
+
+00:14:03.040 --> 00:14:05.960
+Você está criando um pool repetível de máquinas que executam o mesmo trabalho?
+
+00:14:05.960 --> 00:14:09.800
+Se a resposta for sim, um conjunto de dimensionamento geralmente se encaixa muito bem.
+
+00:14:10.660 --> 00:14:13.360
+O uniforme pode ser uma escolha natural para um front-end da web,
+
+00:14:13.580 --> 00:14:17.500
+uma camada de EPI ou um grupo de trabalhadores que processam o mesmo tipo de tarefa em segundo plano.
+
+00:14:17.880 --> 00:14:20.860
+Cada instância começa na mesma imagem aprovada e ingressa no mesmo pool.
+
+00:14:21.260 --> 00:14:24.220
+Se um servidor precisar de software especial, um layout de disco personalizado
+
+00:14:24.220 --> 00:14:26.060
+ou uma função única que nem uma outra máquina compartilha,
+
+00:14:26.140 --> 00:14:27.560
+uma VM autônoma geralmente faz mais sentido.
+
+00:14:28.200 --> 00:14:30.600
+Você não precisa de um conjunto de dimensionamento só porque tem máquinas virtuais.
+
+00:14:31.120 --> 00:14:34.660
+O conjunto de dimensionamento ajuda quando as cópias precisam aumentar, diminuir e executar a mesma carga de trabalho.
+
+00:14:34.660 --> 00:14:37.900
+Ele não transformará todos os servidores em candidatos ao dimensionamento automático.
+
+00:14:38.160 --> 00:14:40.100
+Cargas de trabalho sem estado geralmente se encaixam melhor nesse modelo.
+
+00:14:40.340 --> 00:14:42.920
+Um front-end da web pode receber uma solicitação em qualquer VM disponível.
+
+00:14:43.200 --> 00:14:45.440
+Uma API pode ser executada em várias instâncias correspondentes.
+
+00:14:45.880 --> 00:14:49.300
+Os trabalhadores em lotes traem o trabalho de uma fila, processam e passam para o próximo I.
+
+00:14:49.800 --> 00:14:53.040
+E os trabalhos de computação de back-end adicionam trabalhadores quando há mais trabalho em espera
+
+00:14:53.040 --> 00:14:54.060
+e os removem quando a fila libera.
+
+00:14:54.240 --> 00:14:56.520
+Essas cargas de trabalho podem lidar com uma VM entrando e saindo.
+
+00:14:56.820 --> 00:14:58.280
+As cargas de trabalho com estado precisam ir embora.
+
+00:14:58.600 --> 00:15:01.940
+Se um aplicativo armazena dados importantes somente no disco local de uma VM,
+
+00:15:01.940 --> 00:15:05.420
+a remoção dessa VM durante o dimensionamento pode remover o acesso a esses dados.
+
+00:15:05.820 --> 00:15:08.980
+Um banco de dados, um servidor de arquivos ou um aplicativo que depende de uma máquina,
+
+00:15:09.080 --> 00:15:12.140
+lembrando de tudo, precisa de um plano claro para replicação e recuperação de dados
+
+00:15:12.140 --> 00:15:13.700
+antes de colocá-lo em um conjunto de dimensionamento.
+
+00:15:14.200 --> 00:15:17.060
+A orquestração flexível pode oferecer suporte a cargas de trabalho
+
+00:15:17.060 --> 00:15:20.140
+que precisam de mais controle individual da VM, incluindo aplicativos com estado,
+
+00:15:20.340 --> 00:15:22.560
+mas não elimina a necessidade de planejar onde os dados residam.
+
+00:15:23.040 --> 00:15:24.440
+Conjunto de dimensionamento lida aos computadores.
+
+00:15:24.820 --> 00:15:27.520
+Seu aplicativo ainda precisa lidar com as informações que esses computadores usam.
+
+00:15:27.860 --> 00:15:30.580
+Você pode já usar conjuntos de dimensionamento sem perceber.
+
+00:15:30.580 --> 00:15:33.740
+Assim como seu serviço do Kubernetes, geralmente chamado de AKS,
+
+00:15:33.860 --> 00:15:37.520
+usa conjuntos de dimensionamento de máquinas virtuais nos bastidores para seus nós de trabalho,
+
+00:15:37.840 --> 00:15:39.200
+o Azure Service Fabric também o faz.
+
+00:15:39.440 --> 00:15:42.120
+Em ambos os casos, a plataforma maior precisa de um conjunto de máquinas
+
+00:15:42.120 --> 00:15:44.680
+que ela possa gerenciar e expandir quando mais poder de computação for necessário.
+
+00:15:45.020 --> 00:15:48.320
+Mesma ideia básica, um conjunto de dimensionamento fornece ao Azure
+
+00:15:48.320 --> 00:15:50.220
+um grupo gerenciado de trabalhadores de computação
+
+00:15:50.220 --> 00:15:52.760
+enquanto o serviço superior decide qual trabalho cada trabalhador deve fazer.
+
+00:15:53.180 --> 00:15:56.200
+Depois de escolher o modelo de gerenciamento correto, outra pergunta surge rapidamente.
+
+00:15:56.200 --> 00:16:00.940
+Como atualizar o aplicativo ou reparar instâncias com falhas sem tirar o grupo inteiro de serviço?
+
+00:16:01.480 --> 00:16:03.480
+Mantendo a frota íntegra durante falhas e atualizações.
+
+00:16:04.080 --> 00:16:07.820
+Então, como manter sua frota de máquinas virtuais íntegra quando as coisas quebram ou precisam de atualização?
+
+00:16:08.080 --> 00:16:08.940
+Vamos analisar.
+
+00:16:09.480 --> 00:16:11.780
+Você tem um conjunto de dimensionamento com várias instâncias de VM.
+
+00:16:11.960 --> 00:16:15.260
+Mas essas instâncias ainda executam sistemas operacionais, aplicativos e atualizações.
+
+00:16:15.560 --> 00:16:16.300
+E as coisas podem falhar.
+
+00:16:16.760 --> 00:16:17.340
+Essa é a realidade.
+
+00:16:18.020 --> 00:16:18.920
+É aqui que o Azure ajuda.
+
+00:16:19.300 --> 00:16:23.220
+Você configura verificações de integridade que informam o Azure quando uma instância para de funcionar corretamente.
+
+00:16:23.220 --> 00:16:26.160
+Se o sinal de integridade mostrar que uma VM não está íntegra,
+
+00:16:26.220 --> 00:16:28.940
+eu a substitui por uma nova com base na configuração do conjunto de dimensionamento.
+
+00:16:29.440 --> 00:16:30.120
+A ideia é simples.
+
+00:16:30.560 --> 00:16:33.220
+Em vez de deixar uma máquina quebrada no grupo até que alguém perceba,
+
+00:16:33.720 --> 00:16:37.860
+o Azure remove a cópia com falha e cria uma substituição que começa a partir da configuração aprovada.
+
+00:16:38.320 --> 00:16:38.980
+Mas aqui está o problema.
+
+00:16:39.360 --> 00:16:41.840
+Isso só funciona se o seu sinal de integridade realmente significa algo.
+
+00:16:42.220 --> 00:16:45.040
+Uma VM sendo ativada não prova que o aplicativo funciona.
+
+00:16:45.560 --> 00:16:48.960
+Você precisa de uma verificação de integridade que teste se o seu serviço pode realmente responder e esperar.
+
+00:16:49.200 --> 00:16:51.220
+Para um site, isso pode significar verificar uma página de integridade.
+
+00:16:51.220 --> 00:16:55.940
+Para uma API, pode significar verificar um endpoint simples que confirma se o aplicativo pode aceitar as solicitações.
+
+00:16:56.380 --> 00:16:59.460
+Trate as verificações de integridade com um teste real, não apenas uma caixa para marcar.
+
+00:16:59.520 --> 00:17:01.220
+Agora, as atualizações trazem um problema semelhante.
+
+00:17:01.540 --> 00:17:04.940
+Talvez você precise de uma nova versão do aplicativo, uma atualização de segurança ou uma imagem nova.
+
+00:17:05.180 --> 00:17:09.780
+Se você substituir todas as VMs no mesmo momento exato, removerá toda a sua capacidade disponível.
+
+00:17:10.260 --> 00:17:12.220
+Isso anula todo o propósito de ter várias instâncias.
+
+00:17:12.640 --> 00:17:13.920
+As atualizações continuam exibidas.
+
+00:17:14.320 --> 00:17:18.840
+O Azure atualiza uma parte do conjunto de dimensionamento enquanto as instâncias restantes continuam manipulando o tráfego.
+
+00:17:18.840 --> 00:17:22.160
+Quando o grupo atualizado parece íntegro, o Azure passa para a próxima parte.
+
+00:17:22.800 --> 00:17:26.740
+A abordagem exata depende da sua configuração, mas a ideia prática permanece a mesma.
+
+00:17:27.320 --> 00:17:29.120
+Altere o grupo em etapas, não todas de uma vez.
+
+00:17:29.500 --> 00:17:31.940
+Sua imagem e configuração também precisam permanecer consistentes.
+
+00:17:32.300 --> 00:17:35.440
+Quando o Azure cria uma VM de substituição ou adiciona capacidade durante um pico,
+
+00:17:35.500 --> 00:17:37.820
+ele precisa começar com a versão e as configurações corretas do aplicativo.
+
+00:17:38.040 --> 00:17:40.780
+Se metade das instâncias executar uma versão e a outra metade executar outra,
+
+00:17:40.820 --> 00:17:44.940
+os clientes poderão ver resultados diferentes dependendo de qual VM ele dê consulta antes da compilação da VM repetida.
+
+00:17:45.380 --> 00:17:47.640
+Use uma imagem conhecida e um processo de configuração confiável.
+
+00:17:47.640 --> 00:17:51.560
+Em seguida, teste se uma nova instância pode iniciar, ingressar na rede, passar na verificação de integridade,
+
+00:17:51.660 --> 00:17:54.460
+fazer seu trabalho sem que alguém faça o trabalho sem que alguém faça o login para corrigi-la manualmente.
+
+00:17:54.660 --> 00:17:56.300
+Falhas não acontecem apenas dentro de uma vez.
+
+00:17:56.720 --> 00:18:00.300
+Uma zona de disponibilidade fornece um local físico separado em uma região do Azure.
+
+00:18:00.760 --> 00:18:05.080
+Quando você posiciona instâncias em zonas, um problema em um local não derruba todos os servidores de aplicativos.
+
+00:18:05.740 --> 00:18:10.200
+Outras instâncias em outra zona podem continuar, desde que o restante do seu design suporte esse caminho.
+
+00:18:10.860 --> 00:18:13.660
+Posicionamento reduz o risco compartilhado, mas não substitui o monitoramento.
+
+00:18:13.660 --> 00:18:19.400
+Você ainda precisa observar o nível da CPU, os tempos de resposta do aplicativo, as taxas de erro e o número de instâncias ativas.
+
+00:18:19.780 --> 00:18:24.200
+Após um evento de dimensionamento, verifique se as novas VMs se tornaram íntegras e os tempos de resposta melhoraram.
+
+00:18:24.620 --> 00:18:29.540
+Após uma atualização, verifique se os erros aumentaram e se as instâncias atualizadas se comportam como as mais antigas.
+
+00:18:30.000 --> 00:18:33.220
+O conjunto de dimensionamento pode adicionar capacidade, mas não pode corrigir um aplicativo lento.
+
+00:18:33.560 --> 00:18:37.480
+Cada VM gasta tempo aguardando uma consulta de banco de dados incorreta ou um serviço externo bloqueado.
+
+00:18:37.740 --> 00:18:40.200
+Adicionar mais cópias pode apenas criar mais pressão sobre o mesmo problema.
+
+00:18:40.200 --> 00:18:43.280
+Encontre o gargalo antes de tratar o dimensionamento horizontal com uma resposta.
+
+00:18:43.680 --> 00:18:45.300
+O mesmo aviso se aplica aos dados armazenados.
+
+00:18:45.680 --> 00:18:50.260
+Não coloque um banco de dados, o servidor de arquivos e um conjunto de dimensionamento, simplesmente porque deseja mais disponibilidade.
+
+00:18:50.760 --> 00:18:57.180
+Essas cargas de trabalho precisam de um plano deliberado para onde os dados residem, como eles permanecem consistentes e o que acontece quando uma instância é removida ou substituída.
+
+00:18:57.660 --> 00:19:02.400
+O Azure pode recriar uma VM, mas não consegue adivinhar quais arquivos locais seu aplicativo precisava manter.
+
+00:19:02.400 --> 00:19:06.330
+Quando usar um conjunto de dimensionamento
+
+00:19:06.330 --> 00:19:09.450
+Então, quando você deve realmente escolher um conjunto de dimensionamento de máquina virtual.
+
+00:19:09.770 --> 00:19:10.350
+Vamos analisar.
+
+00:19:10.870 --> 00:19:15.330
+Use uma quando precisar de várias máquinas virtuais semelhantes para lidar com o trabalho que muda ao longo do tempo.
+
+00:19:15.690 --> 00:19:20.930
+As máquinas precisam executar o mesmo tipo de aplicativo, começar a partir de uma configuração repetitiva e entrar e sair com segurança conforme a demanda.
+
+00:19:21.130 --> 00:19:22.510
+Um site público é um exemplo comum.
+
+00:19:23.150 --> 00:19:25.690
+Os visitantes chegam em horários diferentes e o número pode mudar rapidamente.
+
+00:19:26.210 --> 00:19:30.050
+O conjunto de dimensionamento permite executar mais servidores da web quando a demanda aumenta e em seguida reduzir quando ela cai.
+
+00:19:30.050 --> 00:19:31.470
+Uma API também pode ser adequada.
+
+00:19:31.950 --> 00:19:37.650
+Talvez seu aplicativo móvel envie solicitações para uma API o dia todo, mas o uso aumenta durante os intervalos para o almoço ou após o lançamento de novo.
+
+00:19:37.910 --> 00:19:42.830
+Qualquer instância íntegra puder responder a solicitação, conjunto de dimensionamento fornecerá um pool de servidores de API correspondentes.
+
+00:19:43.050 --> 00:19:44.310
+Os trabalhadores de fila são autobups.
+
+00:19:44.770 --> 00:19:48.270
+Imagine que um aplicativo recebe pedidos, arquivos ou mensagens e os coloca em uma fila.
+
+00:19:48.810 --> 00:19:52.030
+Quando a fila aumenta, mais VMs de trabalho podem assumir o trabalho.
+
+00:19:52.550 --> 00:19:55.930
+Quando a fila fica silenciosa, você não precisa do mesmo número de trabalhadores em execução.
+
+00:19:56.230 --> 00:19:58.350
+Os trabalhos em lote repetíveis seguem o mesmo padrão.
+
+00:19:58.350 --> 00:20:03.790
+Pode ser necessário processar um grande grupo de arquivos durante a noite, executar relatórios no final do mês ou preparar dados para outro sistema.
+
+00:20:04.510 --> 00:20:09.910
+Mais instâncias de VM podem processar mais trabalho ao mesmo tempo, desde que cada trabalhador possa executar uma parte separada do trabalho com segurança.
+
+00:20:10.230 --> 00:20:11.490
+Mas uma única VM ainda tem seu lugar.
+
+00:20:11.870 --> 00:20:19.210
+Colha uma quando o servidor precisar de sua própria configuração especial, quando executar uma carga de trabalho pequena e constante ou quando você precisar gerenciar essa máquina separadamente e todas as outras mãos.
+
+00:20:19.310 --> 00:20:24.150
+Um servidor de desenvolvimento, um pequeno aplicativo interno ou um servidor com uma função exclusiva podem precisar de um conjunto de dimensionamento.
+
+00:20:24.470 --> 00:20:27.110
+Agora, antes de escolher, faça a si mesmo estas quatro perguntas.
+
+00:20:27.110 --> 00:20:30.110
+Uma solicitação ou item de trabalho pode alcançar qualquer instância no grupo.
+
+00:20:30.590 --> 00:20:34.070
+Quantidade de trabalho aumenta e diminui o suficiente para justificar a decisão e remoção de VMs.
+
+00:20:34.710 --> 00:20:37.370
+Cada nova instância pode começar a partir da mesma imagem e configuração padrão.
+
+00:20:37.710 --> 00:20:41.030
+E os dados importantes podem residir em algum lugar diferente do disco local de uma VM.
+
+00:20:41.590 --> 00:20:45.050
+Se você puder responder sim a essas perguntas, provavelmente tem uma boa carga de trabalho do conjunto de dimensionamento.
+
+00:20:45.050 --> 00:20:48.090
+Seu aplicativo também precisa de serviços compartilhados em torno das instâncias de VM.
+
+00:20:48.090 --> 00:20:50.510
+Mantenha os dados comerciais em um banco de dados criado para essa tarefa.
+
+00:20:50.810 --> 00:20:53.890
+Coloque arquivos compartilhados em um armazenamento que cada instância possa acessar com danças.
+
+00:20:54.210 --> 00:20:57.470
+Armazene as configurações e os segredos do aplicativo em algum lugar que a nova VM possa recuperá-la.
+
+00:20:57.590 --> 00:21:01.550
+Dessa forma, uma instância pode desaparecer sem levar consigo a única cópia de algo importante.
+
+00:21:01.850 --> 00:21:03.050
+Comece pequeno e use dados reais.
+
+00:21:03.350 --> 00:21:05.590
+Defina uma contagem mínima que mantenha o aplicativo disponível.
+
+00:21:05.910 --> 00:21:08.230
+Defina uma contagem máxima que se ajuste ao seu orçamento e à carga espera.
+
+00:21:08.830 --> 00:21:12.150
+Observe o que acontece durante o tráfego normal, períodos de pico e teste planejados.
+
+00:21:12.150 --> 00:21:14.810
+Em seguida, ajuste as regras com base no que seu aplicativo realmente precisa.
+
+00:21:15.110 --> 00:21:18.310
+Um conjunto de dimensionamento de máquina virtual transforma computadores separados em
+
+00:21:18.310 --> 00:21:21.970
+um pool gerenciado, onde o Azure pode adicionar, remover e substituir as instâncias de VM
+
+00:21:21.970 --> 00:21:24.250
+correspondentes sem solicitar que você recrie o grupo manualmente.
+
+00:21:25.290 --> 00:21:26.630
+Conclusão próxima a pepita de conhecimento.
+
+00:21:27.090 --> 00:21:28.770
+Então qual é a grande ideia com um conjunto de dimensionamento?
+
+00:21:29.130 --> 00:21:32.210
+Portanto, quando você tem vários servidores de aplicativos idênticos e precisa lidar
+
+00:21:32.210 --> 00:21:35.270
+com a demanda flutuante sem gerenciar cada VM individualmente e se economiza tempo
+
+00:21:35.270 --> 00:21:35.850
+e dores de cabeça?
+
+00:21:36.230 --> 00:21:40.050
+Inscreva-se na sua plataforma de podcast favorita e confira o episódio do balanceador de carga do Azure.
+
+00:21:40.050 --> 00:21:43.150
+Você verá como o endereço público envia tráfego para o servidor íntegro certo.

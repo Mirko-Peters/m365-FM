@@ -1,0 +1,135 @@
+{
+ "en": {
+  "html": "<p>If you have ever opened a SharePoint list and wondered whether the data was working against you, you are not alone. Rows and columns everywhere, and the only way to make sense of them is to export to Excel for the 400th time. There is a better way. This article shows how to connect SharePoint lists directly to Power BI, clean up the mess with Power Query, and publish the finished report back into SharePoint so people actually see it.</p>\n<p>There is also one mistake almost everyone makes when setting up this connection. We will get to it, but first it helps to understand why SharePoint lists look fine right up until you ask them a real question.</p>\n\n<h2>Why SharePoint Lists Fall Short for Reporting and Analysis</h2>\n<p>Picture a SharePoint list with a few hundred items. At first glance it looks harmless: a tidy grid, clean columns, everything a manager could want. Then someone in a meeting asks which projects are running late, and that tidy grid suddenly feels like a trap. You start scrolling, filtering and poking at search boxes, and instead of insight you lose ten minutes hoping your filter didn't hide the one item that mattered.</p>\n<p>SharePoint lists are excellent at one thing: collecting and storing information such as tasks, issues, milestones and risks. You can add as many rows and columns as you like, and the experience stays user-friendly. The trouble starts when you stop storing and start asking questions. At that point the list behaves like a glorified spreadsheet with half the flexibility.</p>\n<p>The data is not the problem. The navigation is. The grid interface was built for storage, not analysis, and hunting for real answers in it is like digging through a basement full of unlabeled boxes. Twenty clicks of filtering is not collaboration.</p>\n\n<h3>The Excel Export Trap</h3>\n<p>Because nobody has time for that, users reach for the universal crutch and export to Excel. But this simply moves the chaos into another room. Now you are wrestling with pivot tables, clumsy charts and duplicate files. One person saves a version filtered by overdue items, another saves one filtered by a specific project, and three days later nobody agrees which file is the official one.</p>\n\n<h3>Filtering, Trust and Scale</h3>\n<p>Three problems come up again and again:</p>\n<ul>\n<li><strong>Filtering:</strong> It is slow and tedious, and you waste time just trying to segment the data.</li>\n<li><strong>Trust:</strong> Once everyone exports their own Excel copy, nobody knows which number is correct.</li>\n<li><strong>Scale:</strong> A list with 50 items is fine. A list with 2,000 rows feels like wading through mud, with slow clicks and clogged filters. Performance technically depends on list thresholds, column types and browser setup, but that is little comfort in the middle of a deadline.</li>\n</ul>\n<p>You don't need more exports. You need a view that tells the story. The problem is not your data but the way you are forced to look at it.</p>\n\n<h2>Power BI Licensing: Free, Pro, Premium and Fabric Explained</h2>\n<p>Power BI is the tool that pulls your SharePoint list out of the swamp. Connect the list and you stop scrolling through endless rows. Instead you see charts, slicers and dashboards that deliver answers in seconds. The same SharePoint data suddenly shows what matters through bars and colors, instead of hiding it somewhere in row 209.</p>\n<p>The catch is licensing. The options can feel as clear as a tax form written in three languages at once, so here is a practical way to think about it.</p>\n\n<h3>Free, Pro and Premium in Plain Terms</h3>\n<ul>\n<li><strong>Free</strong> is like a single-use pass. It is fine if you build reports only for yourself, tinker, test or set up visuals that only you will look at. You can run the route, but you can't take anyone with you.</li>\n<li><strong>Pro</strong> is your group pass. In many tenants, sharing reports with colleagues means everyone needs a Pro license. This per-user model is what most companies choose, and it works well for small and mid-sized organizations.</li>\n<li><strong>Premium</strong> capacity works differently: access is tied to the capacity rather than to individual licenses. It is usually overkill unless your organization operates at very large scale, with huge user numbers, frequent refreshes and complex models. For smaller companies, it is like buying a race car when you only need a city bus.</li>\n<li><strong>Fabric</strong> is Microsoft's next stage of analytics. It becomes relevant when your CIO wants to consolidate data lakes, not when your immediate problem is cleaning up SharePoint tasks.</li>\n</ul>\n\n<h3>A Quick Licensing Sanity Check</h3>\n<p>Ask your Microsoft 365 licensing administrator how your tenant handles Power BI sharing. Are users on Pro, or does your organization use Premium capacity? That single answer can save you hours of guesswork.</p>\n<p>The budgeting rule of thumb is simple: plan Pro, or the equivalent under Premium, for the people who will actually consume reports. Don't buy licenses for everyone by default. If someone never opens a dashboard, they don't need one. Concentrate your spending where users get real value.</p>\n\n<h2>How to Connect a SharePoint List to Power BI Desktop</h2>\n<p>Connecting SharePoint lists to Power BI sounds simple, but anyone who has tried knows it can feel like solving a half-finished puzzle. The good news is that there is a right way to do it, and following it spares you many late-night error messages.</p>\n<p>The core rule: use Power BI Desktop with the SharePoint Online List connector. Don't be tempted by the shiny \"Export to Power BI\" button in modern SharePoint lists. That quick export path may be fine for a toy dashboard just for yourself, but it breaks down as soon as you need scheduled refresh, custom visuals or slightly more complex questions.</p>\n\n<h3>The Recommended Steps</h3>\n<ol>\n<li>Open Power BI Desktop and click Get Data.</li>\n<li>Choose SharePoint Online List.</li>\n<li>Paste only the site URL, the clean address of the site.</li>\n<li>Select the list you want in the next step.</li>\n</ol>\n\n<h3>The Mistake Almost Everyone Makes</h3>\n<p>Here is the classic trap: pasting the link to the full list view, such as an .aspx address or a URL with query strings. Stick to the clean site address and let the connector offer you the list in the next step.</p>\n<p>Authentication deserves its own warning. You will often be prompted during the connection, and signing in with the wrong account type produces confusing errors. Make sure you sign in with your organizational account, not a personal Microsoft account. And if you see a strange content listing instead of your actual data, go back and verify that you used the site root URL rather than a specific list link. These two fixes alone solve most beginner problems.</p>\n\n<h3>Why the Data Looks Strange After Connecting</h3>\n<p>Once connected, don't be surprised if the data looks like it came from another planet. Fields that looked clean in the browser now appear as a cryptic mess:</p>\n<ul>\n<li>Choice fields show up as nested tables.</li>\n<li>Person fields become records full of email addresses, claims and IDs nobody asked for.</li>\n<li>Date columns arrive in UTC, as if your deadline were five hours ago.</li>\n<li>Lookup fields turn into linked tables that make it seem you accidentally joined several databases.</li>\n</ul>\n<p>All of this is normal. Nothing is corrupted. You are simply seeing SharePoint's storage logic in its rawest form. The browser interface hides those layers; the API reveals the full complexity. The desktop connector takes slightly more effort up front, but once it is set up you have a live link that refreshes on its own: no more CSV exports, no emailed Excel files, no arguments about who has the latest version.</p>\n\n<h2>Cleaning SharePoint Data with Power Query</h2>\n<p>Power Query is the preparation line between the SharePoint junk drawer and a dashboard people can actually understand. Think of it less as magic and more as your standard survival kit.</p>\n\n<h3>The Five-Step Cleanup Routine</h3>\n<ol>\n<li><strong>Rename cryptic columns</strong> to plain language, since nobody should have to explain an internal field name to an executive.</li>\n<li><strong>Expand or reduce records</strong> from person or choice fields into single, clean values. Users want a name, not an object record with nested attributes.</li>\n<li><strong>Convert UTC times</strong> to the time zone where your users actually live, so tomorrow's deadline doesn't show up as overdue yesterday.</li>\n<li><strong>Remove SharePoint system metadata columns</strong> you don't need, such as versioning and content-type tracking.</li>\n<li><strong>Delete everything else</strong> you don't need before loading, which reduces file size and refresh time.</li>\n</ol>\n<p>You will use these five steps on almost every list import, and the routine takes about five minutes.</p>\n\n<h3>Special Cases: Multi-Value and Lookup Fields</h3>\n<p>For multi-value fields, split them into separate rows or categories rather than leaving a single row with a nested list. For lookups, expand once and reduce to the field you actually need instead of dragging along the whole secondary table. The worst mistake is believing you have to keep everything. The fewer fields you pull forward, the faster your model runs and the cleaner your visuals become.</p>\n\n<h2>Common Mistakes and Pitfalls When Connecting SharePoint to Power BI</h2>\n<p>Skipping any step of the checklist tends to come back to bite you later:</p>\n<ul>\n<li><strong>Forgetting to fix UTC dates:</strong> suddenly your PMO thinks every project is overdue.</li>\n<li><strong>Not simplifying person fields:</strong> your charts show login IDs that look like puzzle codes.</li>\n<li><strong>Leaving system fields in place:</strong> stakeholders lose interest because your slicer list is cluttered with folders and attachments.</li>\n<li><strong>Using the quick export button:</strong> you save five minutes on day one but lose hours later, when you can't adjust the model, expand lookups properly or schedule a refresh without a licensing conflict.</li>\n<li><strong>Pasting the full list view URL:</strong> the connector fails or shows a strange content listing instead of your data.</li>\n<li><strong>Signing in with a personal account:</strong> the connection fails with confusing errors.</li>\n<li><strong>Publishing to your personal workspace:</strong> the report is tied to you alone, and the rest of your team is shut out.</li>\n</ul>\n\n<h2>Publishing Power BI Reports and Embedding Them in SharePoint</h2>\n<p>A dashboard isn't finished when the visuals look good. It counts only when people can actually use it, which means getting it from your desktop into your team's hands.</p>\n\n<h3>Publish to a Shared Workspace</h3>\n<p>Publishing from Power BI Desktop to the online service is straightforward: click Publish, choose a workspace, and your report lands in the cloud. The pitfall is publishing to your personal workspace. Always publish to a shared app workspace set up for your project or department, so the workspace itself becomes the container where permissions are easiest to manage.</p>\n\n<h3>Control Access Through Groups</h3>\n<p>You could share a report link directly with individual users, but that quickly turns into whack-a-mole. A cleaner approach is to add the right Microsoft 365 group or security group to the workspace. You adjust membership once, and Power BI inherits those rights automatically. That means less troubleshooting and fewer access requests.</p>\n\n<h3>Embed the Report Where Users Already Work</h3>\n<p>Most teams already work in SharePoint on documents, tasks or announcements. They don't want another Power BI tab or a mystery URL bookmark. The modern Power BI web part solves this: add it to a SharePoint page, paste the report link, and the dashboard becomes part of the environment your team uses every day.</p>\n<p>Security still matters. Embedded reports enforce the same Power BI permissions you defined in the workspace; embedding does not bypass them. If someone can't access the report in the Power BI service, it won't magically appear for them in SharePoint. And if you use row-level security, it applies here too, so a manager filtered to Project X sees only the data you allowed.</p>\n\n<h3>Pre-Launch Checklist</h3>\n<ol>\n<li>Confirm the report sits in a shared workspace, not your personal one.</li>\n<li>Make sure every viewer has the right Power BI license, usually Pro, or Premium coverage where applicable.</li>\n<li>If you set up row-level security, test it with a non-admin account to verify the data appears correctly.</li>\n</ol>\n<p>Placement matters for adoption, too. Put the dashboard on the page your team already uses most, such as the home page, the project hub or the department site, rather than burying it three clicks deep. Add a short line of context above it, for example: \"Use this dashboard to track overdue projects at a glance.\" That one sentence often separates a dashboard that gathers dust from one that becomes part of daily decisions.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use Power BI Desktop with the SharePoint Online List connector rather than the quick export button.</li>\n<li>Paste only the clean site URL, never the full list view link.</li>\n<li>Sign in with your organizational account, not a personal Microsoft account.</li>\n<li>Expect messy raw fields (person, choice, lookup and UTC dates) and treat them as normal.</li>\n<li>Run the five-step Power Query cleanup: rename, expand, convert time zones, remove system columns, delete the rest.</li>\n<li>Ask your licensing administrator whether your tenant uses Pro or Premium before you plan sharing.</li>\n<li>Buy licenses only for people who will actually open the reports.</li>\n<li>Publish to a shared workspace and manage access through groups.</li>\n<li>Embed the report in SharePoint with the Power BI web part, and test permissions before announcing it.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>SharePoint lists are great for storing information, but they were never built to answer questions. Power BI closes that gap: connect through the desktop connector, tame the raw data with a short Power Query routine, and publish the result to a shared workspace. Embedding the finished report back into SharePoint puts clarity exactly where your team already works, and turns a personal proof of concept into a shared organizational tool.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "From SharePoint Chaos to Power BI Clarity",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Connect the list",
+     "text": "Use Power BI Desktop with the SharePoint Online List connector and paste only the clean site URL."
+    },
+    {
+     "kopf": "Clean with Power Query",
+     "text": "Rename columns, expand records, convert UTC times, remove system columns and delete everything unneeded."
+    },
+    {
+     "kopf": "Check licensing",
+     "text": "Ask your administrator about Pro or Premium, and license only the people who actually view reports."
+    },
+    {
+     "kopf": "Publish to workspace",
+     "text": "Publish to a shared app workspace, not your personal one, and manage access through groups."
+    },
+    {
+     "kopf": "Embed in SharePoint",
+     "text": "Add the Power BI web part to a well-used page, with a short line of context."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "How do I connect a SharePoint list to Power BI Desktop?",
+    "a": "Open Power BI Desktop, click Get Data, choose SharePoint Online List, and paste only the clean site URL. Then select your list in the next step. Sign in with your organizational account, not a personal Microsoft account, to avoid connection errors."
+   },
+   {
+    "q": "Why does my SharePoint data look strange after connecting to Power BI?",
+    "a": "Raw SharePoint data exposes its storage logic: choice fields become nested tables, person fields turn into records with emails and IDs, dates arrive in UTC, and lookups become linked tables. Nothing is corrupted; Power Query lets you clean it up."
+   },
+   {
+    "q": "What are the steps to clean SharePoint data with Power Query?",
+    "a": "Rename cryptic columns, expand or reduce person and choice records to single values, convert UTC times to your local time zone, remove SharePoint system metadata columns, and delete all other unneeded fields before loading. This takes about five minutes per list."
+   },
+   {
+    "q": "Which Power BI license do I need to share reports with colleagues?",
+    "a": "In many tenants, everyone viewing a shared report needs a Pro license, while Free works only for personal use. Premium capacity ties access to the capacity instead of individual licenses. Ask your Microsoft 365 licensing administrator how your tenant handles sharing."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "SharePoint Lists vs. Power BI Reports",
+    "typ": "vergleich",
+    "links": {
+     "titel": "SharePoint Lists",
+     "punkte": [
+      "Built for collecting and storing tasks, issues, milestones and risks",
+      "Filtering is slow and tedious as data grows",
+      "Exported Excel copies leave nobody sure which number is correct",
+      "Feels like wading through mud at 2,000 rows"
+     ]
+    },
+    "rechts": {
+     "titel": "Power BI Reports",
+     "punkte": [
+      "Charts, slicers and dashboards deliver answers in seconds",
+      "Live connection refreshes on its own, no CSV exports",
+      "One shared report replaces competing Excel versions",
+      "Embedded in SharePoint where the team already works"
+     ]
+    }
+   },
+   {
+    "titel": "Common Mistakes When Connecting SharePoint to Power BI",
+    "typ": "checkliste",
+    "punkte": [
+     "Don't paste the full list view URL; use the clean site address",
+     "Sign in with your organizational account, not a personal one",
+     "Fix UTC dates so projects don't appear overdue",
+     "Simplify person fields so charts show names, not login IDs",
+     "Remove system fields to keep slicers uncluttered",
+     "Skip the quick export button; use the Desktop connector",
+     "Publish to a shared workspace, never your personal one"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which URL should you paste when connecting a SharePoint list to Power BI Desktop?",
+    "opts": [
+     "The clean site address, letting the connector offer the lists afterward",
+     "The full list view link ending in .aspx",
+     "Any URL containing query strings copied from the browser",
+     "The direct download link of an exported Excel file"
+    ],
+    "a": 0,
+    "why": "Pasting a full list view or query-string URL is the classic mistake; only the clean site address works reliably."
+   },
+   {
+    "q": "Why should you avoid the quick 'Export to Power BI' button in modern SharePoint lists?",
+    "opts": [
+     "It permanently deletes the original SharePoint list data",
+     "It only works with personal Microsoft accounts",
+     "It limits you when you need scheduled refresh or model adjustments",
+     "It cannot display any charts or visuals at all"
+    ],
+    "a": 2,
+    "why": "The quick export saves time on day one but breaks down for scheduled refresh, custom visuals and more complex questions."
+   },
+   {
+    "q": "What is the main reason to publish a report to a shared workspace?",
+    "opts": [
+     "Shared workspaces remove the need for any Power BI licenses",
+     "A personal workspace ties the report to you and shuts out your team",
+     "Shared workspaces automatically fix UTC date problems in the data",
+     "Only shared workspaces allow reports to contain more than one visual"
+    ],
+    "a": 1,
+    "why": "Publishing to a personal workspace ties the report to you alone; a shared workspace makes permissions manageable for the team."
+   },
+   {
+    "q": "What happens to permissions when a Power BI report is embedded in SharePoint?",
+    "opts": [
+     "Everyone with SharePoint page access can automatically view the report",
+     "Embedding removes row-level security so all users see all data",
+     "Only SharePoint site owners are affected by the Power BI permissions",
+     "The same Power BI permissions still apply; embedding does not bypass them"
+    ],
+    "a": 3,
+    "why": "Embedded reports enforce workspace permissions and row-level security; if you can't access it in Power BI, you won't see it in SharePoint."
+   }
+  ],
+  "h": "4c08ac4e080c78c0"
+ }
+}

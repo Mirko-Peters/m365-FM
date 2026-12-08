@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>Your company's data hasn't disappeared. It's just nearly impossible to find. Most teams store their data across different systems, so when someone needs the right number, they end up asking around instead of searching. Microsoft Purview Unified Catalog is Microsoft's answer: a catalog of your data, written in plain language, that every team member can use.</p>\n\n<p>This article explains what the Unified Catalog is, which problem it solves and who actually uses it. You don't need technical knowledge to follow along.</p>\n\n<h2>The Data Problem: Why Good Data Is So Hard to Find</h2>\n\n<p>Think back to the last time you needed a figure for a meeting. You knew it existed somewhere, but you weren't sure which system held it or whether the version you found was current. So you asked a colleague, who pointed you to someone else, and eventually you got an answer you hoped was correct. That quiet mess is something many organizations wrestle with every day.</p>\n\n<p>Now scale it up to the whole company. Sales stores its numbers in one system, finance keeps its own version, and marketing maintains a third. The same customer shows up three times with three different spellings, reports don't match, and meetings stall because everyone is arguing about whose number is right. Nobody trusts the dashboard enough to act on it, so work slows down exactly when it should be speeding up.</p>\n\n<h2>What Data Governance Really Means</h2>\n\n<p>Microsoft's name for the solution is data governance. The term sounds heavy, but the idea is simple: making sure the data you use in reports and decisions is discoverable, accurate, trustworthy and protected. When it works well, someone who has never met the data's owner can find the right dataset on their own, understand what it means and trust it enough to base a decision on it.</p>\n\n<p>Skipping this has a higher price than it seems. According to Microsoft, data professionals spend most of their time finding, cleaning and organizing data rather than using the clean, trustworthy data they already have. That's a lot of skilled people doing detective work.</p>\n\n<p>Governance used to sound like a lock on a door, and it still protects data. The modern version is also about making data visible to the people who need it. That shift matters more every year, because AI tools and reports are only as good as the data underneath them. Feed a chatbot messy data and it will answer confidently and be wrong. Microsoft traces the urgency to two forces at once: the spread of AI tools and the growing pile of rules about how data must be handled. The easier your data is to find and the safer it is to use, the less these two forces fight each other.</p>\n\n<p>Two groups feel the problem in different ways. The people who need data lose hours searching for it, while the people who own data lose hours answering the same questions again and again. A good catalog relieves both sides at once.</p>\n\n<h2>Data Map and Unified Catalog: What They Do</h2>\n\n<p>Microsoft Purview is the product family Microsoft built for data governance and data security. Two parts do most of the work, and they are easy to confuse: the Data Map and the Unified Catalog.</p>\n\n<h3>The Data Map: Scanning Your Systems</h3>\n\n<p>Think of the Data Map as the surveyor. It connects to your systems, scans them and collects information about your data. That information is called metadata, which is simply data about data. A file name, a column header and the time of the last change to a table are all metadata. Metadata is what makes search possible at all. Without it, finding a dataset means knowing someone who knows someone.</p>\n\n<p>Scans run on a schedule, so when a new table appears, the map learns about it. You can scan everything at once or only what has changed since the last run, which saves real effort with large data estates. Scans can also flag sensitive information, such as fields that may contain personal data.</p>\n\n<h3>The Unified Catalog: Searching and Requesting Access</h3>\n\n<p>If the Data Map is the survey, the Unified Catalog is the searchable result. This is where users browse existing data, understand what it means and request access. It runs as a cloud service and keeps an inventory of your data assets, your metadata and your lineage, which is simply the trail showing where data came from and how it moved. You can search by keyword, business area or data product, or use an AI assistant that understands plain questions.</p>\n\n<p><strong>One point deserves emphasis:</strong> everything in the Data Map and Unified Catalog is metadata, not the actual data. These tools describe where your data lives and what it contains, but they don't move or copy it. The permissions inside them control who can see catalog entries, not who can open the underlying data. This distinction clears up a lot of confusion, because a map describing your data is very different from a place where it is stored.</p>\n\n<h3>A Federated Approach</h3>\n\n<p>Microsoft describes its approach as federated. Put simply, a central team sets the rules and standards, while the people closest to the data handle day-to-day management. Nobody has to wait for an overloaded team to approve everything, which is the difference between a catalog people use and one they avoid.</p>\n\n<h2>Governance Domains: Organizing Data by Business Area</h2>\n\n<p>A catalog that lists all data in one flat list is still too much to handle. A governance domain is a boundary that groups your data by business area, such as marketing or finance. Each domain has a name, a description and owners who look after it.</p>\n\n<p>This also fixes a familiar frustration. IT used to store the data while the business actually used it, creating a gap between those who understood the data and those who cared for it. Domains close that gap by handing ownership to the people who know the data best. In daily use, someone who needs delivery schedules can search only the supply chain domain instead of scanning the entire company's estate.</p>\n\n<h3>Common Types of Domains</h3>\n\n<ul>\n<li>Functional units such as sales and finance</li>\n<li>Business areas built around specific products</li>\n<li>Core entities such as customers or employees</li>\n<li>Regulatory areas tied to privacy rules</li>\n<li>Project domains for cross-team work</li>\n</ul>\n\n<p>Microsoft recommends mixing these, since a single large domain works fine for a small company and falls apart as it grows. Domains can also carry business goals in the form of OKRs, short for Objectives and Key Results: a goal expressed through numbers that show whether it is being met. Linking a goal to a domain tells everyone which data matters most right now. Domains also make governance scale, because a policy can be applied broadly to everything inside one instead of managing each asset individually.</p>\n\n<h2>Data Products: Bundling Data for a Clear Purpose</h2>\n\n<p>Domains organize data, but people rarely want a pile of tables. They want an answer to a question. A data product is a bundle of related data assets, such as tables, files and Power BI reports, packaged for a clear use case. It has owners, a plain-language description and a list of everything inside it. Because the description is written in business language, a newcomer can understand the package's purpose and decide right away whether it fits the task.</p>\n\n<p>The difference is large. Without a data product, someone building a report has to find 15 separate tables and request access to each one. With a data product, all those tables sit under one use case, so the person finds the package and sees the whole picture in one place. A data product lives under a governance domain but can still be discovered by others, which keeps ownership clear without hiding data behind a wall.</p>\n\n<h3>How Access Works</h3>\n\n<p>The user opens the data product, clicks request access, agrees to the terms of use and the right approver signs off. Once approved, the user gets the whole package at once rather than piece by piece. The terms of use matter as much as the approval, because the data arrives with its safeguards instead of a warning buried in a wiki nobody reads. Owners benefit too: when you change a policy on the data product, you update it in one place.</p>\n\n<p>Reuse is another benefit. A data scientist builds a set of assets for a model and wants others to reuse them. They package the assets once, and everyone after them uses the finished set instead of repeating the same research. Because the assets are grouped, the whole product can also be assessed and linked to business goals, so owners can see which data is healthy and which needs attention first.</p>\n\n<h2>Glossary Terms: Giving Data a Shared Meaning</h2>\n\n<p>A package only helps if everyone agrees on what the words inside it mean. Each step so far is really about linking business meaning to technical data, and glossary terms are where that idea becomes concrete. A glossary term is a shared business term with a definition that you attach to your data. Take a table with a technical name nobody outside the database team understands, link it to a term like \"account\", and suddenly a business user knows exactly what they are looking at.</p>\n\n<p>The twist is that terms in the Unified Catalog are active, not just definitions. A term can carry rules and policies, so meaning and handling go hand in hand. Microsoft gives an example: HR flags a term called feedback results as confidential. A review team handles access requests, and the policy linked to the term applies automatically to every data product containing it. A steward sets the rule once and it follows the term everywhere.</p>\n\n<p>Microsoft's main argument here is scalability. Stewards used to apply policies one asset at a time, which can't keep pace with a growing company. With active terms, the steward defines the policy once and it reaches all connected data. Terms are created inside domains, so sales and marketing can use the same word with their own meaning, because the domain keeps the two apart. A term can be attached to a data product, a single data asset, a specific column or a critical data element.</p>\n\n<p>Critical data elements are a close relative. Put simply, they map the same important field across different tables. If one system calls it customer ID and another calls it CID, a critical data element maps both to one customer ID, so the field is governed the same way wherever it appears.</p>\n\n<h2>Data Quality: Can You Trust What You Find?</h2>\n\n<p>One question remains, and it decides whether all this effort pays off: is the data actually good? Data quality in the Unified Catalog answers it with rules and scores. A rule is a check, for example making sure a column is never empty or that every value is unique. You set rules at column level without writing code. There are pre-built rules to choose from, and AI can suggest rules for you.</p>\n\n<p>Microsoft puts so much weight on this because of AI. Its position is blunt: unreliable data undermines trust in AI insights, and when people stop trusting the answers, they stop using the tools at all.</p>\n\n<h3>The Six Quality Dimensions</h3>\n\n<ul>\n<li><strong>Completeness</strong> asks whether values are missing.</li>\n<li><strong>Consistency</strong> asks whether data matches across different places.</li>\n<li><strong>Conformity</strong> asks whether values follow the right format.</li>\n<li><strong>Accuracy</strong> asks whether values are correct.</li>\n<li><strong>Timeliness</strong> asks whether data is current.</li>\n<li><strong>Uniqueness</strong> asks whether duplicates have crept in.</li>\n</ul>\n\n<p>Results roll up. A single rule gets a score, and those scores feed into the data asset, then the data product and finally the whole governance domain, so a leader can see from one number how healthy a business area's data is. Profiling adds another view: the system examines your data and suggests which columns to check, showing a snapshot such as a column's value ranges and how many values are missing.</p>\n\n<p>Alerts complete the picture. When quality drops below a threshold you set, owners and stewards are notified so they can fix the problem before a report or AI tool builds on bad numbers. Catching a bad number early is worth more than explaining it later. Checks can be scheduled hourly or daily, so quality becomes a habit rather than a one-time cleanup. Microsoft also scores your governance through health controls and offers a list of health actions, concrete improvement steps that turn a vague goal like \"get better\" into a checklist you can work through. Microsoft's guidance is that quality is never truly finished, because a one-time cleanup fixes today's problem and the issue quietly returns next quarter.</p>\n\n<h2>Who Uses the Unified Catalog?</h2>\n\n<p>If you pictured a tool for IT administrators, think again. The Unified Catalog is built for several roles, because Microsoft wants your whole team involved and your data matched with the people who know it best.</p>\n\n<ul>\n<li><strong>The central data office</strong> sets the rules, standards and definitions the rest of the organization follows.</li>\n<li><strong>Data owners</strong> register the data, decide who may use it and make sure it meets requirements.</li>\n<li><strong>Data stewards</strong> keep quality high, glossaries current and lineage clear. When something goes wrong, the steward is the one who notices.</li>\n<li><strong>Data consumers</strong> browse the catalog, find a data product, request access and get on with their work. Many work in finance, marketing or operations, and many have never written a query.</li>\n</ul>\n\n<p>A typical day looks like this: a consumer searches for revenue figures and finds a data product. A steward reviews the request, checks the terms and approves it. The consumer gets the data, and the steward keeps the glossary and quality rules ready.</p>\n\n<h3>A Common Mix-Up</h3>\n\n<p>Permissions in the catalog decide who can see a catalog entry, not who can open the data behind it. These are two different kinds of access, and keeping them separate is deliberate, because it lets an organization share knowledge without granting access that hasn't been approved. There are also two weights of roles, reader and owner, so someone who only needs to view data has fewer permissions than someone who manages it.</p>\n\n<p>For beginners, the consumer role is the one you would likely grow into first, and it requires no programming. You search, read and make requests. The broader roles come later if you want them. If you are considering a move into data work, this is a good starting point, because as a consumer you learn how a catalog works from the inside, a natural first step toward the steward and owner roles.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>The Data Map scans your systems and collects metadata, while the Unified Catalog makes that information searchable for everyone.</li>\n<li>Everything in the catalog is metadata. Your actual data is neither moved nor copied, and catalog permissions are separate from access to the underlying data.</li>\n<li>Governance domains group data by business area and put ownership with the people who know the data best.</li>\n<li>Data products bundle the assets people need for a task, with a plain-language description and one access request instead of many.</li>\n<li>Active glossary terms attach meaning and policies to data, so a rule set once follows the term everywhere.</li>\n<li>Data quality rules, scores, profiling and alerts show whether you can trust the data, and they should run continuously rather than as a one-off cleanup.</li>\n<li>Start as a data consumer: searching, reading and requesting access needs no programming.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>The Microsoft Purview Unified Catalog turns scattered, hard-to-find data into something people can search, understand and trust. The Data Map scans your systems and the catalog makes the results searchable. Domains organize the data by business area, data products bundle what people need for a task, glossary terms give the data a shared meaning and data quality shows whether you can rely on it. If you could fix one corner of your organization's data chaos first, which corner would you choose, and would someone on your team agree with your pick?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "How the Purview Unified Catalog Works",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Scan with Data Map",
+     "text": "The Data Map connects to your systems, scans them on a schedule and collects metadata."
+    },
+    {
+     "kopf": "Search in the Catalog",
+     "text": "The Unified Catalog makes metadata searchable so users find data and request access."
+    },
+    {
+     "kopf": "Organize by Domain",
+     "text": "Governance domains group data by business area and assign ownership to the people who know it."
+    },
+    {
+     "kopf": "Bundle Data Products",
+     "text": "Related assets are packaged for one use case, with a plain-language description."
+    },
+    {
+     "kopf": "Define Glossary Terms",
+     "text": "Shared business terms give data meaning and carry policies that apply automatically."
+    },
+    {
+     "kopf": "Check Data Quality",
+     "text": "Rules, scores and alerts show whether data is complete, accurate and current."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between the Data Map and the Unified Catalog in Microsoft Purview?",
+    "a": "The Data Map acts as the surveyor: it scans your systems on a schedule and collects metadata. The Unified Catalog is the searchable result, where users browse data, understand its meaning and request access. Neither stores or copies the actual data."
+   },
+   {
+    "q": "What is a data product in the Microsoft Purview Unified Catalog?",
+    "a": "A data product is a bundle of related data assets, such as tables, files and Power BI reports, packaged for a clear use case. It has owners, a plain-language description and a list of contents, so users request access to the whole package at once."
+   },
+   {
+    "q": "What are the six data quality dimensions in the Unified Catalog?",
+    "a": "The six dimensions are completeness (missing values), consistency (matching across places), conformity (correct format), accuracy (correct values), timeliness (current data) and uniqueness (no duplicates). Rule scores roll up from assets to data products and entire governance domains."
+   },
+   {
+    "q": "Does the Microsoft Purview Unified Catalog store my actual data?",
+    "a": "No. Everything in the Data Map and Unified Catalog is metadata. These tools describe where data lives and what it contains but don't move or copy it. Catalog permissions control who sees catalog entries, not who can open the underlying data."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Data Map vs. Unified Catalog",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Data Map",
+     "punkte": [
+      "Acts as the surveyor of your systems",
+      "Connects to systems and scans them on a schedule",
+      "Collects metadata, which is data about data",
+      "Can flag sensitive fields such as personal data"
+     ]
+    },
+    "rechts": {
+     "titel": "Unified Catalog",
+     "punkte": [
+      "The searchable result of the survey",
+      "Users browse data, understand it and request access",
+      "Search by keyword, business area, data product or AI assistant",
+      "Holds inventory, metadata and lineage, never the actual data"
+     ]
+    }
+   },
+   {
+    "titel": "Six Data Quality Dimensions",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Completeness",
+      "text": "Asks whether values are missing."
+     },
+     {
+      "wert": "Consistency",
+      "text": "Asks whether data matches across different places."
+     },
+     {
+      "wert": "Conformity",
+      "text": "Asks whether values follow the right format."
+     },
+     {
+      "wert": "Accuracy",
+      "text": "Asks whether values are correct."
+     },
+     {
+      "wert": "Timeliness / Uniqueness",
+      "text": "Asks whether data is current and free of duplicates."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does everything stored in the Data Map and Unified Catalog consist of?",
+    "opts": [
+     "Complete copies of the underlying company data for faster searching",
+     "Metadata describing where data lives, not the actual data itself",
+     "Encrypted backups of datasets from sales, finance and marketing",
+     "Only the data that has passed all six quality checks"
+    ],
+    "a": 1,
+    "why": "The tools describe where data lives and what it contains, but they don't move or copy the actual data."
+   },
+   {
+    "q": "What is a data product in the Unified Catalog?",
+    "opts": [
+     "A paid dataset purchased from an external provider",
+     "A security rule applied to every column in a domain",
+     "A bundle of related data assets packaged for a clear use case",
+     "A scheduled scan that collects metadata from connected systems"
+    ],
+    "a": 2,
+    "why": "A data product bundles related assets like tables, files and Power BI reports, with owners and a plain-language description."
+   },
+   {
+    "q": "Why are glossary terms in the Unified Catalog described as \"active\"?",
+    "opts": [
+     "They update their own definitions automatically using AI suggestions",
+     "They can carry rules and policies that apply to all connected data",
+     "They are searched more often than other catalog entries",
+     "They only appear while a steward is logged into the system"
+    ],
+    "a": 1,
+    "why": "A term can carry policies, so a steward defines a rule once and it applies to every data product containing the term."
+   },
+   {
+    "q": "Which quality dimension asks whether duplicates have crept into the data?",
+    "opts": [
+     "Uniqueness",
+     "Conformity",
+     "Timeliness",
+     "Consistency"
+    ],
+    "a": 0,
+    "why": "Uniqueness checks for duplicates. Conformity checks format, timeliness checks currency, and consistency checks whether data matches across places."
+   }
+  ],
+  "h": "5c0d8711236fafe6"
+ }
+}

@@ -1,0 +1,1147 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:03.120
+Haben Sie schon einmal eine Azure-Rechnung geöffnet und unerwartete Kosten gefunden
+
+00:00:03.120 --> 00:00:05.520
+oder festgestellt, dass eine öffentliche App mehr Zugriff hatte, als sie sollte?
+
+00:00:06.500 --> 00:00:09.520
+Vielleicht funktionierte eine App spätabends nicht mehr und niemand wusste, wo man mit der Fehlersuche beginnt.
+
+00:00:09.720 --> 00:00:12.200
+Diese Probleme bedeuten nicht immer, dass Sie den falschen Azure-Dienst gewählt haben.
+
+00:00:12.580 --> 00:00:14.280
+Oft funktioniert der Dienst genau wie geplant.
+
+00:00:14.840 --> 00:00:16.440
+Die Schwierigkeiten entstehen durch die Entscheidung und Runden.
+
+00:00:16.680 --> 00:00:17.840
+Wie viele Kopien benötigen Sie?
+
+00:00:18.080 --> 00:00:19.000
+Wer darf auf die Daten zugreifen?
+
+00:00:19.140 --> 00:00:20.180
+Was passiert, wenn ein Teil ausfällt?
+
+00:00:20.540 --> 00:00:21.200
+Wer prüft die Rechnung?
+
+00:00:21.540 --> 00:00:23.740
+Kann die App damit umgehen, wenn plötzlich viele Nutzer gleichzeitig zugreifen?
+
+00:00:24.040 --> 00:00:26.840
+Das Azure Well-Architected-Framework hilft Ihnen, diese Fragen zu klären,
+
+00:00:26.920 --> 00:00:28.340
+bevor Sie zu teuren Problemen werden.
+
+00:00:28.340 --> 00:00:30.540
+Es ist kein Azure-Produkt, das Sie einfach einschalten.
+
+00:00:30.900 --> 00:00:32.140
+Es ist kein Compliance-Siegel, das Sie erwerben.
+
+00:00:32.500 --> 00:00:36.040
+Es ist ein Entscheidungsrahmen für das Design und den Betrieb einer Workload, die langfristig Bestand hat.
+
+00:00:36.440 --> 00:00:39.400
+Stellen Sie sich eine Workload wie einen Geschäftsbereich in einem modernen Bürogebäude vor.
+
+00:00:39.860 --> 00:00:43.240
+Vielleicht die Kundenbestellannahme oder die Personalabteilung, die Räume, Personal, Schlösser,
+
+00:00:43.380 --> 00:00:45.640
+Stromversorgung, Unterlagen und ein Plan für Ausfälle benötigt.
+
+00:00:46.400 --> 00:00:49.800
+In den nächsten Minuten betrachten wir die fünf Säulen, die Entscheidungen, die Sie erfordern
+
+00:00:49.800 --> 00:00:51.720
+und einen einfachen Weg zur Überprüfung einer Workload.
+
+00:00:52.340 --> 00:00:56.040
+Zuerst müssen wir das gemeinsame Fundament des Gebäudes von der darin arbeitenden Workload trennen.
+
+00:00:56.040 --> 00:00:59.060
+WF versus CAF, die Startbahn und das Flugzeug.
+
+00:00:59.580 --> 00:01:02.120
+Wenn Leute das erste Mal das Azure Well-Architected-Framework kennenlernen,
+
+00:01:02.340 --> 00:01:04.600
+verwechseln Sie es oft mit dem Cloud-Adoption-Framework, gut CAF.
+
+00:01:05.480 --> 00:01:07.320
+Sie arbeiten zusammen, beantworten aber unterschiedliche Fragen.
+
+00:01:07.780 --> 00:01:08.800
+Beginnen wir mit dem Begriff Workload.
+
+00:01:09.200 --> 00:01:11.300
+Eine Workload ist nicht nur eine App oder eine virtuelle Maschine.
+
+00:01:11.680 --> 00:01:13.980
+Es ist alles, was zur Erzielung eines Geschäftsergebnisses erforderlich ist.
+
+00:01:13.980 --> 00:01:20.380
+Für einen Kundenportal könnten das der Website-Code, Kundendaten, Benutzeridentitäten, Azure-Dienste,
+
+00:01:20.560 --> 00:01:23.820
+Monitoring, das Support-Team und der tägliche Betrieb sein.
+
+00:01:25.280 --> 00:01:27.400
+Für einen Kunden mag das Portal wie eine Einheit aussehen.
+
+00:01:27.760 --> 00:01:29.340
+Hinter den Kulissen gibt es jedoch viele Detailungen.
+
+00:01:29.640 --> 00:01:31.940
+Das Cloud-Adoption-Framework betrachtet das Unternehmen zweite Fundament.
+
+00:01:32.280 --> 00:01:35.420
+Es hilft dem Unternehmen, Azure auf viele Workloads vorzubereiten mit gemeinsamen Regeln
+
+00:01:35.420 --> 00:01:38.800
+für Governance, Sicherheit, Netzwerk, Abonnements und Landing-Zones und Landing-Zones.
+
+00:01:38.980 --> 00:01:42.640
+Eine Landing-Zone ist einfach ein vorbereiteter Ort in Azure, an dem Workloads leben können.
+
+00:01:42.640 --> 00:01:47.040
+Denken Sie daran als das gemeinsame Gebäudefundament, das Eingangstor, das Stromnetz, die Gebäudeordnung
+
+00:01:47.040 --> 00:01:48.520
+und den zentralen Sicherheitsdienst.
+
+00:01:49.620 --> 00:01:52.580
+Das Well-Architected-Framework konzentriert sich auf jeweils eine Workload.
+
+00:01:53.120 --> 00:01:57.180
+Es fragt, ob dieses Kundenportal, dieses Bestellsystem oder diese Reporting-App ihre Aufgabe gut erfüllen
+
+00:01:57.180 --> 00:01:57.380
+kann.
+
+00:01:57.840 --> 00:02:01.460
+Es untersucht nicht Ihr gesamtes Azure-Abonnement als einen großen Bestehen- oder Nicht-Bestehen-Test.
+
+00:02:01.820 --> 00:02:03.680
+Ein einfacher Weg, sich den Unterschied zu merken, ist im Flughafen.
+
+00:02:04.020 --> 00:02:05.420
+Das Personal bereitet den Flughafen vor.
+
+00:02:05.500 --> 00:02:09.060
+Es richtet die Landebahn, den Tower, Sicherheitsregeln und gemeinsame Dienste ein.
+
+00:02:09.680 --> 00:02:11.260
+WF unterstützt den Flugzeug dabei sehr zu fliegen.
+
+00:02:11.260 --> 00:02:14.840
+Das Flugzeug ist zwar auf den Flughafen angewiesen, aber das Flugteam muss seine eigene Route,
+
+00:02:15.140 --> 00:02:18.480
+den Treibstoff, die Passagiere, Sicherheitschecks und Wetterumschwünge bedenken.
+
+00:02:19.180 --> 00:02:22.140
+Bevor Sie WF nutzen, notieren Sie, was muss die Arbeitslast leisten.
+
+00:02:22.260 --> 00:02:22.820
+Wer nutzt sie?
+
+00:02:22.940 --> 00:02:24.020
+Enthält sie sensible Daten?
+
+00:02:24.260 --> 00:02:25.560
+Was kostet ein Ausfall des Unternehmens?
+
+00:02:25.880 --> 00:02:27.220
+Wie viel Datenverlust ist verkraftbar?
+
+00:02:27.320 --> 00:02:30.020
+Welches Budget steht zur Verfügung und mit welcher Nachfrage rechnen Sie im nächsten
+
+00:02:30.020 --> 00:02:30.760
+Monat oder Jahr?
+
+00:02:31.960 --> 00:02:33.080
+Diese Antworten bestimmt das Design.
+
+00:02:33.460 --> 00:02:36.880
+Sobald die Arbeitslast einen klaren Zweck hat, werden die fünf Säulen zu fünf praktischen
+
+00:02:36.880 --> 00:02:37.160
+fragen.
+
+00:02:38.160 --> 00:02:38.560
+Zuverlässigkeit.
+
+00:02:39.040 --> 00:02:40.400
+Kann Ihre Arbeitslast Ihr Versprechen halten?
+
+00:02:41.240 --> 00:02:42.860
+Zuverlässigkeit beginnt mit einem einfachen Versprechen.
+
+00:02:43.420 --> 00:02:45.000
+Können die Benutzer die Arbeitslast nutzen, wenn sie sie brauchen?
+
+00:02:45.860 --> 00:02:48.580
+Benutzer werden sich nicht daran erinnern, dass ihr Azure Design auf einem Diagramm ordentlich
+
+00:02:48.580 --> 00:02:48.840
+aussah.
+
+00:02:49.040 --> 00:02:51.640
+Sie erinnern sich an den Moment, in dem eine Bestellung nicht durchging, eine Datei sich
+
+00:02:51.640 --> 00:02:54.080
+nicht öffnen ließ oder eine Zahlung endlos loot oder eine Zahlung endlos.
+
+00:02:54.540 --> 00:02:58.780
+Eine zuverlässige Arbeitslast bleibt verfügbar, erholt sich bei Störungen und schützt
+
+00:02:58.780 --> 00:03:00.240
+Daten während der Wiederherstellung.
+
+00:03:00.880 --> 00:03:02.280
+Denken Sie noch einmal an das Bürogebäude.
+
+00:03:02.880 --> 00:03:05.220
+Zuverlässige Gebäude haben Notstrom, wenn die Hauptversorgung ausfällt.
+
+00:03:05.700 --> 00:03:07.420
+Sie haben Notausgänge, wenn der normale Weg versperrt ist.
+
+00:03:08.120 --> 00:03:10.980
+Sie haben vielleicht mehr als einen Aufzug, damit ein defekter Aufzug nicht verhindert,
+
+00:03:11.020 --> 00:03:12.220
+dass alle ihr Stockwerk erreichen.
+
+00:03:13.060 --> 00:03:14.540
+Sie haben auch einen Plan, den die Menschen geübt haben.
+
+00:03:14.900 --> 00:03:16.400
+Ihre Arbeitslast erfordert die selbe Denkweise.
+
+00:03:16.740 --> 00:03:19.560
+Nicht jeder Fehler lässt sich verhindern, da Netzwerke ausfallen, Dienste langsam werden,
+
+00:03:19.640 --> 00:03:21.260
+Softwarefehler hat und Menschenfehler machen.
+
+00:03:21.700 --> 00:03:22.340
+Menschenfehler machen.
+
+00:03:22.940 --> 00:03:25.560
+Zuverlässigkeit bedeutet, sich auf diese Momente vorzubereiten, anstatt darauf zu hoffen,
+
+00:03:25.620 --> 00:03:26.180
+dass sie nicht eintreten.
+
+00:03:26.500 --> 00:03:28.480
+Beginnen Sie mit dem Geschäftsversprechen, nicht mit dem Azure Dienst.
+
+00:03:28.480 --> 00:03:32.200
+Wie lange darf diese Arbeitslast ausfallen, bevor das Unternehmen echten Schaden erleidet?
+
+00:03:32.620 --> 00:03:33.940
+Das ist Ihre akzeptable Ausfallzeit.
+
+00:03:34.300 --> 00:03:36.160
+Wie viele aktuelle Daten dürfen bei einem Defekt verloren gehen?
+
+00:03:36.460 --> 00:03:38.340
+Vielleicht ist der Verlust von 5 Minuten an Bestellungen verkraftbar?
+
+00:03:38.700 --> 00:03:40.420
+Vielleicht ist der Verlust auch nur als Zahlungssatzes inakzeptabel?
+
+00:03:40.740 --> 00:03:42.400
+Betrachten Sie dann die Benutzerabläufe, die am wichtigsten.
+
+00:03:42.760 --> 00:03:44.840
+Für einen Online-Shop ist das Durchstöbern von Produkten nützlich,
+
+00:03:44.960 --> 00:03:47.220
+aber eine Bestellung aufzugeben und Zahlungen abzuwickeln ist wichtiger.
+
+00:03:47.620 --> 00:03:50.000
+Ihre Zuverlässigkeitsarbeit sollte diese Momente zuerst schützen.
+
+00:03:50.480 --> 00:03:51.700
+Von dort aus wählen Sie die Bausteine aus.
+
+00:03:52.700 --> 00:03:55.540
+Verfügbarkeitszonen können Teile einer Arbeitslast an getrennten physischen Standorten
+
+00:03:55.540 --> 00:03:56.780
+innerhalb einer Azure-Region platzieren.
+
+00:03:56.780 --> 00:03:59.460
+Wenn ein Standort ein Problem hat, können die anderen weiterlaufen.
+
+00:04:00.100 --> 00:04:02.600
+Backups schützen Datenkopien, aber ein Backup hilft nur,
+
+00:04:02.680 --> 00:04:04.160
+wenn Sie es bei Bedarf auch wiederherstellen können.
+
+00:04:05.060 --> 00:04:06.820
+Gesundheitsüberwachung beobachtet die Arbeitslast und meldet Ihnen,
+
+00:04:06.900 --> 00:04:08.260
+wenn ein Dienst nicht mehr einwandfrei funktioniert.
+
+00:04:08.860 --> 00:04:11.160
+Wiederholungsversuche ermöglichen eine App eine kurzzeitig fehlgeschlagende Anfrage.
+
+00:04:11.640 --> 00:04:14.820
+Circuit Breaker verhindern, dass eine App wiederholt eine Abhängigkeit aufruft,
+
+00:04:14.880 --> 00:04:18.480
+die bereits ausfällt, was die Ausbreitung eines Problems auf die restliche Workload stoppen kann.
+
+00:04:19.300 --> 00:04:21.280
+Stellen Sie sich einen verkaufsstarken Tag für einen Händler vor.
+
+00:04:21.580 --> 00:04:24.420
+Das Bestellsystem benötigt einen Versanddienst, um Lieferoptionen anzuzeigen.
+
+00:04:24.420 --> 00:04:26.920
+Dieser Versanddienst beginnt unter hoher Last zu versagen.
+
+00:04:27.480 --> 00:04:29.520
+Ohne einen Plan wartet jede Checkout-Anfrage darauf,
+
+00:04:29.620 --> 00:04:32.000
+gerät in ein Timeout und der gesamte Bestellprozess verlangsamt sich.
+
+00:04:32.440 --> 00:04:35.220
+Mit einem Circuit Breaker und einer Fallback-Option kann die Website vorübergehend
+
+00:04:35.220 --> 00:04:36.660
+eine Standard-Lieferoption anzeigen.
+
+00:04:37.340 --> 00:04:38.280
+Kunden können weiterhin bezahlen.
+
+00:04:38.680 --> 00:04:39.840
+Bestellungen gelangen weiter in das System.
+
+00:04:40.200 --> 00:04:41.820
+Das Team kann die Versandverbindung reparieren,
+
+00:04:41.900 --> 00:04:43.580
+ohne dass ein einzelner Fehler zum Gesamtausfall führt.
+
+00:04:43.840 --> 00:04:44.700
+Das ist ein Graceful Fallback.
+
+00:04:45.100 --> 00:04:47.100
+Die Workload verzichtet auf eine weniger wichtige Funktion,
+
+00:04:47.220 --> 00:04:48.500
+um den Hauptgeschäftsvorgang zu schützen.
+
+00:04:48.920 --> 00:04:50.260
+Doch oft machen Anwender hier zwei Fehler.
+
+00:04:50.620 --> 00:04:53.080
+Erstens erstellen Sie eine Sicherung und gehen davon aus, dass die Aufgabe erledigt ist.
+
+00:04:53.380 --> 00:04:56.240
+Im Ernstfall stellen Sie dann fest, dass niemand den Wiederherstellungsprozess getestet hat,
+
+00:04:56.300 --> 00:04:59.540
+die Sicherung unvollständig ist oder die Wiederherstellung länger dauert als geschäftlich akzeptabel.
+
+00:05:00.580 --> 00:05:02.640
+Zweitens fügen Sie überall zusätzliche Kopien hinzu,
+
+00:05:02.720 --> 00:05:05.660
+was Redundanz sicher klingt, ohne zuvor ein Wiederherstellungsziel festzulegen.
+
+00:05:06.140 --> 00:05:09.360
+Mehr Kopien, mehr Verfügbarkeitszonen und mehr Regionen können die Wiederherstellung verbessern.
+
+00:05:09.720 --> 00:05:12.320
+Sie erhöhen jedoch auch die Azure-Rechnung und bescheren dem Team mehr Systeme,
+
+00:05:12.360 --> 00:05:13.940
+die überwacht, getestet und gewartet werden müssen.
+
+00:05:13.940 --> 00:05:16.720
+Die Frage lautet also nicht, wie viel Zuverlässigkeit können wir kaufen,
+
+00:05:17.420 --> 00:05:21.480
+sondern welches Maß an Zuverlässigkeit benötigt diese Workload und was sind wir bereit zu unterstützen.
+
+00:05:22.500 --> 00:05:24.860
+Die Verfügbarkeit eines Dienstes sicherzustellen ist nur ein Teil des Versprechens.
+
+00:05:25.420 --> 00:05:28.140
+Sie müssen auch entscheiden, wer durch jede Tür und in jeden Raum darf.
+
+00:05:29.640 --> 00:05:31.360
+Sicherheit, wer kommt am Empfang vorbei.
+
+00:05:32.240 --> 00:05:34.720
+Eine Workload kann den ganzen Tag online sein und das Unternehmen dennoch im Stamm.
+
+00:05:35.080 --> 00:05:37.300
+Das passiert, wenn die falsche Person Kundendaten lesen,
+
+00:05:37.800 --> 00:05:38.700
+Zahlungseinstellungen ändern,
+
+00:05:38.920 --> 00:05:41.480
+private Dateien herunterladen oder ein Administrator-Konto übernehmen kann.
+
+00:05:41.480 --> 00:05:45.800
+Sicherheit bedeutet, Identitäten, Daten und Systeme vor Missbrauch und Angriffen zu schützen.
+
+00:05:46.400 --> 00:05:49.000
+Betrachten Sie Entra-ID als den Empfangsschalter Ihres digitalen Gebäudes.
+
+00:05:49.420 --> 00:05:51.260
+Bevor jemand eintritt, wird geprüft, wer diese Person ist.
+
+00:05:51.700 --> 00:05:55.280
+Selbst nach dem Zutritt sollte diese Person nur die Räume erreichen können, die für ihre Arbeit nötig sind.
+
+00:05:55.860 --> 00:05:57.280
+Ein Kunde sieht vielleicht seine eigene Bestellung ein.
+
+00:05:57.620 --> 00:05:59.280
+Ein Support-Mitarbeiter aktualisiert wie für Details.
+
+00:05:59.800 --> 00:06:01.500
+Ein Administrator verwaltet möglicherweise den Dienst.
+
+00:06:01.780 --> 00:06:03.840
+Das sind verschiedene Aufgaben, da benötigen Sie unterschiedliche Berechtigungen.
+
+00:06:04.140 --> 00:06:07.660
+Jedem einen Generalschlüssel zu geben, ist anfangs einfach, schafft später aber ein großes Problem.
+
+00:06:07.960 --> 00:06:09.620
+Dies ist das Grundprinzip hinter Zero Trust.
+
+00:06:09.620 --> 00:06:12.520
+Vertrauen Sie einer Anfrage nicht nur deshalb, weil sie aus Ihrem internen Netzwerk stammen.
+
+00:06:12.840 --> 00:06:15.540
+Überprüfen Sie die Identität und prüfen Sie, was diese Identität zu tun versucht.
+
+00:06:15.840 --> 00:06:18.680
+Gewähren Sie nur das absolut notwendige Maß an Zugriff und gehen Sie davon aus,
+
+00:06:18.740 --> 00:06:20.680
+dass ein Konto oder Gerät irgendwann kompromittiert werden könnte.
+
+00:06:21.100 --> 00:06:22.600
+Fangen Sie als Anfänger mit der Identität an.
+
+00:06:23.020 --> 00:06:27.980
+Nutzen Sie starken Anmeldeschutz durch Microsoft N3-ID, einschließlich Multifaktor-Authentifizierung, wo dies sinnvoll ist.
+
+00:06:28.240 --> 00:06:29.860
+Weisen Sie Benutzer nur die Rollen zu, die Sie wirklich bieten.
+
+00:06:30.140 --> 00:06:31.380
+Dies nennt man das Prinzip der geringsten Regel.
+
+00:06:31.380 --> 00:06:33.160
+Auch Ihre Anwendungen benötigen Identität.
+
+00:06:33.560 --> 00:06:38.720
+Anstatt Passwörter oder langlebige Zugriffsschlüssel in den Code zu schreiben, verwenden Sie, wo immer möglich verwaltete Identitäten.
+
+00:06:39.240 --> 00:06:44.180
+Azure kann einer App dann eine kontrollierte Identität geben, damit sie auf benötigte Ressourcen zugreifen kann, ohne dass ein Geheimnis in einer Datei.
+
+00:06:44.420 --> 00:06:45.460
+Auch Daten benötigen Schutz.
+
+00:06:45.940 --> 00:06:47.620
+Wissen Sie zunächst, welche Daten Ihre Workload enthält.
+
+00:06:48.000 --> 00:06:52.360
+Öffentliche Produktdetails erfordern eine andere Behandlung als Gehaltsabrechnung, Gesundheitsdaten oder Kundenzahlungsinformation.
+
+00:06:52.920 --> 00:06:54.220
+Das ist Datenklassifizierung.
+
+00:06:54.380 --> 00:06:57.220
+Benennen Sie die Sensibilität von Daten, um die richtigen Kontrollen anzuwenden.
+
+00:06:57.220 --> 00:07:00.380
+Verschlüsseln Sie sensible Daten bei der Speicherung und bei der Speicherung.
+
+00:07:00.740 --> 00:07:04.460
+Trennen Sie Netzwerkbereiche, damit eine öffentliche Website nicht ungehindert auf eine private Datenbank zugreifen.
+
+00:07:04.860 --> 00:07:07.940
+Sollte ein Angreifer eine Tür öffnen, kann diese Trennung begrenzen, wie weit er sich bewegen kann.
+
+00:07:08.420 --> 00:07:10.280
+Sicherheit beginnt jedoch nicht erst nach der Erstellung der App.
+
+00:07:10.660 --> 00:07:11.980
+Fragen Sie, vor der Entwicklung es schiefgehen könnte?
+
+00:07:12.440 --> 00:07:14.220
+Könnte ein Benutzer auf die Datensätze seiner Benutzers zugreifen?
+
+00:07:14.940 --> 00:07:16.540
+Könnte ein gestohlenes Konto eine kritische Einstellung?
+
+00:07:17.000 --> 00:07:19.180
+Könnte ein externer Dienst schädliche Daten in die Workload einspeisen?
+
+00:07:19.420 --> 00:07:23.060
+Das ist Threat Modeling. Es verwandelt vage Sorgen in Dinge, gegen die das Team planen kann.
+
+00:07:23.760 --> 00:07:28.120
+Schützen Sie während der Entwicklung den Code, den Bereitstellungsprozess und die Einstellungen, die in Azure einfließen.
+
+00:07:28.620 --> 00:07:33.880
+Achten Sie nach der Veröffentlichung auf ungewöhnliche Aktivitäten, sorgen Sie für nützliche Warnmeldungen und wissen Sie, wer reagiert, wenn etwas verdächtig aussieht.
+
+00:07:34.200 --> 00:07:36.460
+Ein verschlossenes Gebäude benötigt trotzdem jemanden, der das Alarmfeld überfällt.
+
+00:07:37.100 --> 00:07:39.960
+Viele Teams behandeln Sicherheit wie eine Firewall, die Sie erst ganz am Ende hinzufügen.
+
+00:07:40.500 --> 00:07:44.920
+Eine Firewall kann helfen, aber sie repariert keine Workload, bei der jeder Entwickler umfassende Adminrechte hat,
+
+00:07:45.100 --> 00:07:48.260
+oder statische Schlüssel in Skripte, Chatnachrichten und Quellcode kopiert werden.
+
+00:07:49.120 --> 00:07:53.720
+Sicherheit funktioniert am besten, wenn sie Teil jeder Entscheidung ist, von der Anmeldung über die Datenspeicherung bis zum täglichen Mitglied.
+
+00:07:53.860 --> 00:07:54.580
+Es kann ein Kompromiss geben.
+
+00:07:54.960 --> 00:07:56.800
+Zusätzliche Prüfungen können einen weiteren Anmeldeschritt erfolgen.
+
+00:07:57.120 --> 00:07:59.180
+Verschlüsselung und Überprüfung können eine kurze Verzögerung bedeuten.
+
+00:07:59.260 --> 00:08:03.460
+Das sind vertretbare Kosten, wenn die Alternative darin besteht, Daten preiszugeben, deren Verlust sich das Unternehmen nicht leisten kann.
+
+00:08:03.700 --> 00:08:07.920
+Das richtige Gleichgewicht basiert auf dem Risiko der Workload, nicht darauf, jede Aktion so schnell wie möglich zu machen.
+
+00:08:08.540 --> 00:08:11.020
+Und eine sichere Workload kann trotzdem im stillen Geld verschwenden.
+
+00:08:11.520 --> 00:08:13.180
+Ein Dienst läuft vielleicht die ganze Nacht ohne Benutzer.
+
+00:08:13.580 --> 00:08:14.740
+Alter Speicher wächst Umstände immer weiter.
+
+00:08:14.740 --> 00:08:19.040
+Große Ressourcen können größtenteils ungenutzt sein, während niemand weiß, welches Team für die Kosten verantwortlich ist.
+
+00:08:19.680 --> 00:08:21.140
+Die nächste Säule stellt eine direkte Frage.
+
+00:08:21.820 --> 00:08:23.760
+Hat jeder Azure Euro oder Dollar eine klare Aufgabe?
+
+00:08:25.080 --> 00:08:26.500
+Kostenoptimierung geben sie gezielt aus.
+
+00:08:27.320 --> 00:08:29.460
+Cloud-Kosten steigen selten aus einem einzigen dramatischen Grund.
+
+00:08:29.880 --> 00:08:32.460
+Sie wachsen, weil ein Testsystem weiterläuft, nachdem alle nach Hause gegangen sind.
+
+00:08:32.880 --> 00:08:34.780
+Ein Dienst wird für einen Ansturm dimensioniert, der nie eintritt.
+
+00:08:35.400 --> 00:08:37.100
+Alte Dateien verbleiben in teuren Speichern.
+
+00:08:37.560 --> 00:08:40.300
+Und niemand prüft, ob die Workload das, wofür sie zahlt, noch benötigt.
+
+00:08:40.300 --> 00:08:45.240
+Kostenoptimierung bedeutet, das geschäftliche Ergebnis zu erzielen, ohne für Verschwendung zu zahlen.
+
+00:08:45.800 --> 00:08:47.940
+Das bedeutet nicht, jedes Mal die billigste Einstellung zu wählen.
+
+00:08:48.660 --> 00:08:50.080
+Denken Sie an die Anmietung von Büroflächen.
+
+00:08:50.940 --> 00:08:56.700
+Sie brauchen genug Schreibtische für die Mitarbeiter, Strom für die Geräte, Lagerplatz für Unterlagen und vielleicht zusätzlichen Raum für Stoßzeiten.
+
+00:08:57.600 --> 00:09:01.320
+Aber Sie würden nicht das ganze Jahr für drei leere Stockwerke zahlen, nur weil Sie diese vielleicht für einen Nachmittag bräuchten.
+
+00:09:01.940 --> 00:09:02.980
+Azure funktioniert auf ähnliche Weise.
+
+00:09:03.340 --> 00:09:06.800
+Sie zahlen für Rechenleistung, Speicher, Netzwerkverkehr, Backups, Protokolle und andere Dienste.
+
+00:09:07.740 --> 00:09:09.680
+Jedes Element sollte einen klaren Grund für seine Existenz sein.
+
+00:09:10.060 --> 00:09:11.600
+Beginnen Sie damit, Zuständigkeiten sichtbar zu machen.
+
+00:09:11.980 --> 00:09:14.000
+Tag sind Kennzeichnungen, die Sie an Azure-Ressourcen anbringen.
+
+00:09:14.640 --> 00:09:18.620
+Ein Tag verrät Ihnen, welche Workload eine Ressource nutzt, zu welcher Umgebung sie gehört und wer sie verantwortet.
+
+00:09:19.580 --> 00:09:22.400
+Wenn Kosten entstehen, sollte das Team nicht raten müssen, wer sie erklären kann.
+
+00:09:22.940 --> 00:09:26.660
+Weisen Sie jeder Workload einen Besitzer zu, legen Sie ein Budget fest und richten Sie Warnungen ein, bevor der Budget erreicht ist.
+
+00:09:26.920 --> 00:09:30.820
+Eine Warnung stoppt zwar keine Ausgaben, gibt dem Team aber Zeit zur Untersuchung.
+
+00:09:31.440 --> 00:09:35.480
+Eine regelmäßige Kostenüberprüfung macht aus dieser Warnung eine Routine statt einer Überraschung am Monatsende.
+
+00:09:35.480 --> 00:09:37.640
+Untersuchen Sie dann, wie sich die Workloader tatsächlich feiern.
+
+00:09:37.980 --> 00:09:39.620
+Enddienst benötigt möglicherweise eine kleinere Kürze.
+
+00:09:39.840 --> 00:09:41.780
+Er muss bei sinkender Nachfrage eventuell herunterskalieren.
+
+00:09:42.100 --> 00:09:43.820
+Eine Ressource, die niemand nutzt, kann entfernt werden.
+
+00:09:44.200 --> 00:09:49.940
+Alte Dateien können durch Speicherlebenszyklusregeln in eine günstigere Speicherebene verschoben oder gelöscht werden, wenn sie nicht mehr benötigt werden.
+
+00:09:50.380 --> 00:09:51.560
+Backups erfordern dieselbe Überlegung.
+
+00:09:51.820 --> 00:09:54.520
+So wahren Sie Backups so lange auf, wie es das Geschäft oder Regeln erfordern.
+
+00:09:54.660 --> 00:09:57.660
+Aber halten Sie nicht jedes Backup für immer, nur weil eine Standardeinstellung es zulässt.
+
+00:09:58.200 --> 00:10:01.000
+Der Aufbewahrungszeitraum sollte dem Wiederherstellungsversprechen der Workload entsprechen.
+
+00:10:01.000 --> 00:10:04.100
+Sobald Sie die normale Nutzung verstehen, können Sie sich Tarife ansetzen.
+
+00:10:04.580 --> 00:10:06.260
+Einige Workloads laufen täglich über einen Konstanten.
+
+00:10:06.980 --> 00:10:10.120
+Für diese können Reservierungen, Pläne oder Festpreisoptionen die Kosten senken.
+
+00:10:10.540 --> 00:10:13.420
+Aber gehen Sie keine lange Verpflichtung ein, bevor Sie die tatsächliche Nutzung kennen.
+
+00:10:14.600 --> 00:10:17.100
+Ein Rabatt auf den falschen Dienst ist immer noch verschwendetes Geld.
+
+00:10:17.660 --> 00:10:19.600
+Und hier können Teams bei Sparversuchen Schaden anrichten.
+
+00:10:20.000 --> 00:10:25.580
+Sie löschen Kopien wichtiger Daten, verkürzen Backups ohne Prüfung der Wiederherstellungsanforderungen oder schalten Sicherheitskontrollen ab.
+
+00:10:25.580 --> 00:10:28.800
+Die Rechnung mag diesen Monat besser aussehen, aber das Risiko hat sich nur verlagert.
+
+00:10:29.440 --> 00:10:33.440
+Ein billiges Design, das sich im Bedarfsfall nicht wiederherstellen lässt, ist im Fehlerfall teuer, formulieren Sie das Ziel das.
+
+00:10:33.800 --> 00:10:35.580
+Sagen Sie nicht, machen wir die Workload billiger, sondern
+
+00:10:35.580 --> 00:10:39.300
+Beseitigen wir Verschwendung unter Beibehaltung der vereinbarten Wiederherstellungs- und Sicherheitsniveaus.
+
+00:10:39.680 --> 00:10:40.860
+Damit werden die Kosten richtig eingeordnet.
+
+00:10:41.280 --> 00:10:44.880
+Es geht nicht darum, so wenig wie möglich auszugeben, sondern gezielt zu investieren, zu investieren.
+
+00:10:45.240 --> 00:10:47.440
+Sobald die Ausgaben einen Verantwortlichen haben, stellt sich eine weitere Frage.
+
+00:10:47.800 --> 00:10:53.880
+Kann das Team diese Workload an jedem gewöhnlichen Dienstag ausführen, ohne von einer Person abhängig zu sein, die zufällig weiß, wo sich jeder Schalter befindet?
+
+00:10:53.880 --> 00:10:57.140
+Operative Exzellenz kann das Team den Betrieb an einem Dienstag bewältigen.
+
+00:10:57.720 --> 00:11:03.020
+Der Startup bekommt die Aufmerksamkeit, man bereitet die Demo vor, beobachtet die ersten Nutzer und atmet auf, wenn die App funktioniert.
+
+00:11:03.400 --> 00:11:04.840
+Aber der schwierigere Teil kommt danach.
+
+00:11:05.060 --> 00:11:09.760
+Patches müssen eingespielt, Änderungen veröffentlicht, nächtliche Alarme bearbeitet werden und Mitarbeiter wechseln in neue Jobs.
+
+00:11:10.780 --> 00:11:17.240
+Operative Exzellenz bedeutet, tägliche Arbeit wiederholbar zu machen, Änderungen sicher durchzuführen, Probleme klar zu erkennen und aus ihnen zu lernen.
+
+00:11:17.240 --> 00:11:19.820
+Denken Sie an ein gut geführtes Bürogebäude.
+
+00:11:20.220 --> 00:11:24.480
+Es gibt ein Betriebshandbuch, eine Alarmzentrale, ein Wartungsplan und Personal, das seine Aufgaben kennt.
+
+00:11:25.420 --> 00:11:27.780
+Es hängt nicht davon ab, dass eine einzelne Person jedes Detail im Kopf hat.
+
+00:11:28.120 --> 00:11:29.680
+Eine Workload erfordert dieselbe Disziplin.
+
+00:11:30.380 --> 00:11:31.960
+Infrastructure as Code ist ein wichtiger Baustein.
+
+00:11:32.400 --> 00:11:37.460
+Anstatt Ressourcen durch Klicken im Azure-Portal zu erstellen und zu hoffen, dass sich jemand an die Einstellungen erinnert, beschreiben Sie das Setup in Dateien.
+
+00:11:38.240 --> 00:11:43.220
+Das Team kann diese Dateien prüfen, zusammen mit dem Anwendungscode speichern und die Umgebung bei Bedarf identisch wiederherstellen.
+
+00:11:43.820 --> 00:11:45.060
+Deployment Pipelines sind weiterer Teil.
+
+00:11:45.360 --> 00:11:48.020
+Eine Pipeline kann Code und Einstellungen testen, bevor sie in die Produktion gelandet.
+
+00:11:48.300 --> 00:11:50.000
+Sie kann bei jedem Release dieselben Schritte anwenden.
+
+00:11:50.700 --> 00:11:53.600
+Wenn ein Release fehlschlägt, hat das Team einen klareren Weg, es zu stoppen oder rückgängig zu machen.
+
+00:11:54.180 --> 00:11:55.520
+Sie müssen auch sehen, was die Nutzer erleben.
+
+00:11:55.900 --> 00:11:57.420
+Es nennt man Observability, Beobachtbarkeit.
+
+00:11:57.760 --> 00:11:59.120
+Es klingt technisch, aber die Idee ist simpel.
+
+00:11:59.820 --> 00:12:02.320
+Sammeln Sie genügend Signale, um zu beantworten, ist die Workload gesund?
+
+00:12:02.700 --> 00:12:03.720
+Und wenn nicht, wo liegt das Problem?
+
+00:12:04.520 --> 00:12:05.520
+Logs zeichnen Ereignisse auf.
+
+00:12:05.520 --> 00:12:08.780
+Metriken zeigen Kennzahlen im Zeitverlauf, wie etwa Fehler oder Antwortzeiten.
+
+00:12:09.560 --> 00:12:12.520
+Traces verfolgen eine Anfrage, während sie verschiedene Teile der Workload durchleuten.
+
+00:12:13.240 --> 00:12:15.840
+Gesundheitssignale zeigen Ihnen, ob ein wichtiger Dienst eine Aufgabe noch erfüllen kann.
+
+00:12:16.300 --> 00:12:21.080
+Zusammen speisen diese Signale Warnungen und Dashboards, damit das Team Probleme erkennt, bevor ein Kunde sie meldet.
+
+00:12:21.440 --> 00:12:23.420
+Stellen Sie sich ein kleines Team mit einem Kundenportal vor.
+
+00:12:23.820 --> 00:12:26.980
+Ein erfahrener Entwickler kennt eine manuelle Lösung für ein Problem mit einem Hintergrundprozess.
+
+00:12:27.480 --> 00:12:30.600
+Er öffnet das Azure-Portal, ändert eine Einstellung, startet einen Dienst neu und es funktioniert.
+
+00:12:30.940 --> 00:12:32.900
+Niemand notiert die Schritte, weil es sich einfach anfühlt.
+
+00:12:33.320 --> 00:12:35.120
+Monate später kehrt das Problem spät in der Nacht zurück.
+
+00:12:35.120 --> 00:12:36.580
+Dieser Ingenieur ist nicht verfügbar.
+
+00:12:36.840 --> 00:12:41.300
+Die Bereitschaftsperson sieht einen wagen Alarm, durchsucht alte Nachrichten und sorgt sich, die falsche Einstellung zu ändern.
+
+00:12:41.800 --> 00:12:44.780
+Das Problem dauert länger, da das Wissen nur im Gedächtnis einer Person existierte.
+
+00:12:45.240 --> 00:12:46.220
+Ein Runbook hätte das geändert.
+
+00:12:46.540 --> 00:12:49.180
+Ein Runbook ist eine einfache Anleitung für eine bekannte Situation.
+
+00:12:49.760 --> 00:12:53.360
+Es erklärt, was zu prüfen ist, welche Aktionen sicher sind, wer informiert werden muss und wann eskaliert werden soll.
+
+00:12:53.860 --> 00:12:58.900
+Fügen Sie Automatisierung hinzu, wo es sinnvoll ist und das Team muss nicht mehr denselben manuellen fix unter Druck wiederholen, fix unter Druck wiederholen.
+
+00:12:59.140 --> 00:13:02.560
+Der häufige Fehler ist es, das Azure-Portal als den normalen Weg für alles zu betrachten.
+
+00:13:02.560 --> 00:13:05.740
+Das Portal ist nützlich zum Nachsehen, Lernen und Untersuchen.
+
+00:13:06.100 --> 00:13:12.420
+Aber wenn routinemäßige Änderungen von Klicks, Gedächtnis und einer bestimmten Person abhängen, driften Umgebungen auseinander und Fehler werden schwerer erkennbar.
+
+00:13:13.100 --> 00:13:14.300
+Guter Betriebschaft ein Kreislauf.
+
+00:13:14.840 --> 00:13:17.340
+Suchen Sie nach einem Vorfall, nicht zuerst nach jemandem, dem Sie Schuld geben können.
+
+00:13:17.900 --> 00:13:21.700
+Fragen Sie, was passiert ist, was die Signale zeigt und was die Reaktion verlangsamt und was das Team ändern kann.
+
+00:13:22.320 --> 00:13:24.040
+Schreiben Sie die Entscheidung und Ihre Kompromisse auf.
+
+00:13:24.040 --> 00:13:29.420
+Fügen Sie die Verbesserung dem Backlog hinzu und testen Sie sie, damit derselbe Fehler nicht als unerwünschte Überraschung zurückkehrt.
+
+00:13:30.140 --> 00:13:34.140
+Wenn die tägliche Arbeit vorhersehbar wird, wird die Arbeitslast einfacher zu ändern und sicherer zu unterstützen.
+
+00:13:35.140 --> 00:13:36.040
+Das führt zur letzten Frage.
+
+00:13:36.720 --> 00:13:40.580
+Bleibt die Arbeitslast bei steigender Nachfrage in dem Moment reaktionsfähig, in dem die Benutzer sie am meisten brauchen?
+
+00:13:41.800 --> 00:13:42.320
+Leistungseffizienz.
+
+00:13:42.800 --> 00:13:43.960
+Schnell genug, wenn es darauf ankommt.
+
+00:13:44.660 --> 00:13:47.420
+Eine App kann online bleiben und trotzdem jeden Benutzer frustrieren.
+
+00:13:48.100 --> 00:13:49.160
+Eine Seite braucht zum Laden.
+
+00:13:49.640 --> 00:13:50.840
+Eine Zahlungsanfrage wartet lang.
+
+00:13:50.840 --> 00:13:54.820
+Der Kunde klickt zweimal, weil nichts zu passieren scheint und dann schlagen beide Anfragen fehl.
+
+00:13:55.740 --> 00:14:00.560
+Leistungseffizienz bedeutet, die richtigen Azure-Ressourcen und Designentscheidungen zu nutzen, um die tatsächliche Nachfrage bei Ihrem Eintreffen zu erfüllen.
+
+00:14:01.040 --> 00:14:02.520
+Stellen Sie sich ein geschäftiges Büro morgens vor.
+
+00:14:03.020 --> 00:14:08.320
+Sie brauchen genug Aufzüge für die Leute nach oben, genug freie Schreibtische zum Arbeiten und genug Personal am Empfangen, damit die Schlange weitergeht.
+
+00:14:08.780 --> 00:14:09.440
+Damit die Schlange weitergeht.
+
+00:14:09.620 --> 00:14:13.060
+Aber Sie würden nicht jede Etage die ganze Nacht voll besetzt halten, nur weil der Montagmorgen stressig wird.
+
+00:14:13.500 --> 00:14:14.660
+Beginnen Sie mit dem, was Benutzer erwarten.
+
+00:14:15.040 --> 00:14:16.580
+Wie schnell muss die Hauptseite reagieren?
+
+00:14:17.080 --> 00:14:19.800
+Wie viele Bestellungen, Nachrichten oder Anfragen müssen pro Minute verarbeitet werden?
+
+00:14:19.800 --> 00:14:21.660
+Wann treten geschäftige Phasen auf?
+
+00:14:21.920 --> 00:14:23.900
+Welche Transaktion ist bei steigender Nachfrage am wichtigsten?
+
+00:14:24.500 --> 00:14:28.100
+Und wenn die Arbeitslast nächstes Jahr wächst, welcher Teil wird wahrscheinlich zuerst langsamer?
+
+00:14:28.760 --> 00:14:30.660
+Diese Fragen geben Ihnen etwas Nützliches zum Testen.
+
+00:14:31.160 --> 00:14:33.700
+Lasttests erzeugen realistische Nachfrage, bevor Kunden das tun.
+
+00:14:34.300 --> 00:14:37.180
+Autoscaling kann Kapazitäten hinzufügen, wenn die Nachfrage steigt und sie später reduziert.
+
+00:14:37.780 --> 00:14:42.940
+Caching hält häufig angefragte Informationen griffbereit, damit die Arbeitslast nicht immer wieder dieselbe Datenbankabfrage stellen muss.
+
+00:14:43.160 --> 00:14:46.880
+Warteschlangen können arbeitssicher zwischen speichern, wenn ein Teil des Systems Zeit zum Aufholen benötigt.
+
+00:14:46.880 --> 00:14:49.740
+Die richtige Serviceebene bietet Ihnen genügend Kapazität für die jeweilige Aufgabe.
+
+00:14:50.200 --> 00:14:52.800
+Monitoring hilft Ihnen, den tatsächlichen Engpass zu finden, statt nur zu raten.
+
+00:14:53.580 --> 00:14:55.700
+Leistung und Kosten treffen oft bei derselben Entscheidung auf eine Minute.
+
+00:14:56.580 --> 00:15:01.980
+Autoscaling kann Benutzern bei hohem Andrang ein schnelleres Erlebnis bieten und gleichzeitig die Kosten für den Betrieb unter Volllast vermeiden.
+
+00:15:02.460 --> 00:15:05.980
+Funktioniert aber nur, wenn man den Bedarf und die richtigen Signale für die Skalierung kennt.
+
+00:15:06.920 --> 00:15:08.260
+Raten ist der Punkt, an dem viele Teams Fehler machen.
+
+00:15:08.700 --> 00:15:12.680
+Sie kaufen für jeden Teil der Arbeitslast die größte Option, in der Hoffnung, dass mehr Leistung jedes Problem löst.
+
+00:15:12.680 --> 00:15:17.400
+Oder Sie testen dann am ruhigen Nachmittag, sehen, dass alles funktioniert und gehen davon aus, dass das Design fertig ist.
+
+00:15:17.680 --> 00:15:20.780
+Stellen Sie sich ein Team vor, dass ein Bestellsystem mit einem stetigen Strom von Anfragen testet.
+
+00:15:21.220 --> 00:15:22.200
+Zuerst sieht alles gut aus.
+
+00:15:22.720 --> 00:15:26.020
+Doch nach 20 Minuten beginnt eine Warteschlange etwas schneller zu wachsen, als sie geleert wird.
+
+00:15:26.300 --> 00:15:28.880
+Die Website antwortet zwar noch, aber ein Hintergrundprozess kann nicht mehr Schritt halten.
+
+00:15:29.360 --> 00:15:31.980
+Nach ein paar weiteren Stunden würden Bestellungen viel zu lange in der Warteschleife hängen.
+
+00:15:32.300 --> 00:15:34.420
+Der Test fand den wirklichen Engpass, bevor die Kunden es tat.
+
+00:15:34.860 --> 00:15:35.620
+Genau darum geht es.
+
+00:15:35.840 --> 00:15:37.740
+Bei Leistung geht es nicht darum, die größte Maschine zu kaufen.
+
+00:15:37.740 --> 00:15:42.460
+Es geht darum, die Arbeit zu messen, den langsamen Teil zu finden und das Versprechen einzuhalten, wenn es darauf ankommt.
+
+00:15:43.000 --> 00:15:44.620
+Jede Änderung hier betrifft mehr als nur eine Säule.
+
+00:15:45.020 --> 00:15:46.380
+Schnellere Kapazitäten können mehr kosten.
+
+00:15:46.800 --> 00:15:48.540
+Ein Cash kann verändern, wie Daten aktuell gehalten werden.
+
+00:15:48.860 --> 00:15:50.560
+Mehr Skalierung kann dem Team zusätzlich Arbeit bereiten.
+
+00:15:50.800 --> 00:15:53.040
+Die wahre Kunst besteht also darin, diese Entscheidung und Transparenz zu machen.
+
+00:15:53.380 --> 00:15:55.760
+Die fünf Säulen sind keine getrennten Räume mit verschlossenen Türen.
+
+00:15:56.200 --> 00:15:58.280
+Sie teilen sich dasselbe Gebäudebudget und denselben Grundrücken.
+
+00:15:59.300 --> 00:16:00.860
+Abwägungen und die praktische Überprüfung.
+
+00:16:01.300 --> 00:16:03.100
+Keine Arbeitslast erhält in jeder Säule Punktzeit.
+
+00:16:03.640 --> 00:16:05.320
+Ein gutes Design leistet etwas Nützlicheres.
+
+00:16:05.320 --> 00:16:09.120
+Es dokumentiert die Entscheidungen des Teams, die Gründe dafür und was sie im Gegenzug in Kauf genommen haben.
+
+00:16:09.480 --> 00:16:10.360
+Nehme die Kosten als Beispiel.
+
+00:16:10.760 --> 00:16:13.040
+Kosten senken klingt einfach, kann aber zu schlechten Entscheidungen führen.
+
+00:16:13.620 --> 00:16:17.380
+Ein besseres Ziel ist es, Kosten zu senken und dabei die vereinbarten Wiederherstellungs- und Sicherheitsziele einzuhalten.
+
+00:16:17.860 --> 00:16:19.460
+Dieser Satz behält das Geschäftsversprechen im Auge.
+
+00:16:20.020 --> 00:16:24.660
+Kopien in mehreren Regionen können die Wiederherstellung nach einem großen Ausfall verbessern, verursachen aber höhere Betriebs- und Wartungskosten.
+
+00:16:24.860 --> 00:16:29.360
+Stärkere Anmeldeverfahren können eine kleine Verzögerung bedeuten, senken aber das Risiko, dass unbefugte Personen eindringen.
+
+00:16:29.360 --> 00:16:36.340
+Schnelle Releases helfen einem Unternehmen, agil zu bleiben, erfordern aber sichere Test- und Release-Kontrollen, damit Geschwindigkeit nicht zu vermeidbaren Fehlern führt.
+
+00:16:36.680 --> 00:16:38.340
+Das sind keine Fehler, sondern Designentscheidungen.
+
+00:16:38.760 --> 00:16:42.020
+Das Well-Architected-Framework bietet Ihnen zwei nützliche Werkzeuge, um diese zu erörtern.
+
+00:16:42.780 --> 00:16:43.840
+Designprinzipien leiten Ihr Denken.
+
+00:16:44.360 --> 00:16:47.260
+Sie helfen Ihnen, die richtigen Fragen zu stellen, bevor Sie einen Dienst oder ein Muster wählen.
+
+00:16:48.160 --> 00:16:50.160
+Checklisten verwandeln dieses Denken in konkrete Handlungen.
+
+00:16:50.160 --> 00:16:57.240
+Sie helfen dem Team, Lücken zu finden, wie etwa ungetestete Wiederherstellungsprozesse, unklare Kostenverantwortung oder fehlende Alarme für eine stark ausgelastete Anwendung.
+
+00:16:57.600 --> 00:16:58.800
+Halten Sie die erste Überprüfung klar.
+
+00:16:59.300 --> 00:17:03.680
+Beginnen Sie nicht mit jedem Azure-Abonnement, jedem Team und jeder Ressource, die Ihr Unternehmen jemals erstellt hat.
+
+00:17:04.480 --> 00:17:10.620
+Wählen Sie eine Arbeitslast mit einem klaren geschäftlichen Zweck, etwa ein Kundenportal, ein Bestellsystem oder eine interne App, auf die man täglich angewiesen ist.
+
+00:17:11.480 --> 00:17:13.080
+Nutzen Sie dann den Azure Well-Architected-Review.
+
+00:17:13.460 --> 00:17:17.600
+Er stellt etwa 60 Fragen zu den fünf Säulen und gibt Empfehlungen, basierend auf Ihren Antworten.
+
+00:17:17.600 --> 00:17:20.240
+Betrachten Sie ihn als Diskussionsgrundlage, nicht als Prüfung.
+
+00:17:20.540 --> 00:17:21.900
+Sie müssen hier keine Mindestpunktzahl erreichen.
+
+00:17:22.580 --> 00:17:26.440
+Sie wollen Risiken aufdecken, Entscheidungen treffen und Arbeit finden, die das Team tatsächlich umsetzen kann.
+
+00:17:27.140 --> 00:17:29.200
+Verwandeln Sie die Empfehlungen in ein priorisiertes Backlog.
+
+00:17:29.620 --> 00:17:33.820
+Manche Maßnahmen benötigen sofortige Aufmerksamkeit, da sie wichtige Daten schützen oder Wiederherstellungsziele betreffen.
+
+00:17:34.340 --> 00:17:35.960
+Andere können bis zur nächsten Planungsphase warten.
+
+00:17:36.340 --> 00:17:38.980
+Weisen Sie an Verantwortlichen zu, dokumentieren Sie den Grund und halten Sie die Arbeitssicht.
+
+00:17:39.560 --> 00:17:43.440
+Azure Advisor kann Ihnen eine weitere Quelle für Verbesserungsideen aus Ihrer Azure-Umgebung bieten.
+
+00:17:44.300 --> 00:17:46.860
+Seine Hinweise helfen, Bereiche zur Untersuchung aufzuzeigen.
+
+00:17:46.860 --> 00:17:49.140
+Doch das Team entscheidet selbst, was zu seinen Bedürfnissen passt.
+
+00:17:49.720 --> 00:17:53.860
+Wiederholen Sie die Prüfung nach einem großen Release, einer wesentlichen Designänderung oder in regelmäßigen Abständen.
+
+00:17:54.820 --> 00:17:58.960
+Vergleichen Sie Meilensteine über die Zeit, damit Sie Fortschritte sehen, anstatt sich auf Ihr Gedächtnis zu verlassen.
+
+00:17:59.660 --> 00:18:03.960
+Schließen Sie mit einer Arbeitslast eine Überprüfung und einer schriftlichen Liste von Entscheidungen ab, die das Team umsetzen kann.
+
+00:18:05.400 --> 00:18:07.060
+Eine Arbeitslast ein besseres Set an Entscheidungen.
+
+00:18:07.800 --> 00:18:12.560
+Das Azure Well-Architected Framework verwandelt verstreute Azure-Optionen in ausgewogene Entscheidungen für eine Arbeitslast.
+
+00:18:12.560 --> 00:18:15.500
+Zuverlässigkeit hält Versprechen ein, wenn Komponenten ausfallen.
+
+00:18:15.940 --> 00:18:18.200
+Sicherheit steuert, wer Zugriff hat und was erreicht werden kann.
+
+00:18:18.980 --> 00:18:21.380
+Kostenoptimierung beseitigt Verschwendung ohne vereinbarten Schutz zu mindern.
+
+00:18:22.040 --> 00:18:24.200
+Betriebliche Exzellenz macht die tägliche Arbeit wiederholbar.
+
+00:18:24.920 --> 00:18:27.860
+Leistungseffizienz hilft der Arbeitslast, Anforderungen zu erfüllen, wenn Nutzer sie benötigen.
+
+00:18:28.280 --> 00:18:31.040
+Beginnen Sie mit der Arbeitslast, die den größten Einfluss auf Ihr Geschäft hat.
+
+00:18:32.140 --> 00:18:33.280
+Schreiben Sie die Anforderungen auf.
+
+00:18:33.640 --> 00:18:37.540
+Uptime-Ziel, Wiederherstellungsbedarf, gespeicherte Daten, das Budget und die zu erwartende Last.
+
+00:18:38.540 --> 00:18:40.540
+Halten Sie die Antworten einfach, aber schreiben Sie sie auf.
+
+00:18:40.840 --> 00:18:42.340
+Ein Team kann ein schriftliches Versprechen verbessern.
+
+00:18:42.680 --> 00:18:44.900
+Es kann keine Annahmen verbessern, die nur in den Köpfen einzelner Personen.
+
+00:18:45.580 --> 00:18:47.480
+Führen Sie dann den Azure Well-Architected Review durch.
+
+00:18:47.880 --> 00:18:50.040
+Wählen Sie die ersten zehn Maßnahmen aus, die zur Arbeitszeit passen.
+
+00:18:50.380 --> 00:18:51.360
+Geben Sie jeder Maßnahme einfach an.
+
+00:18:51.760 --> 00:18:56.380
+Dokumentieren Sie die Abwägungen, besonders wenn eine Entscheidung kostenspart, den Schutz erhöht oder Wiederherstellungserwartungen ändert.
+
+00:18:56.880 --> 00:19:00.720
+Das gibt Ihrem Team eine Liste, die es abarbeiten kann, statt eines weiteren Dokuments, das in Vergessenheit gerät.
+
+00:19:00.720 --> 00:19:09.460
+Abonnieren Sie M365.fm für den nächsten Wissenshappen, bei dem wir weiterhin die Azure Grundlagen und Cloud-Dienste verknüpfen, aus denen Ihre Microsoft-Plattform besteht.
+
+00:19:09.460 --> 00:19:39.440
+Untertitelung des ZDF für funk, 2017

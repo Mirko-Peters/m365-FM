@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-25
 topics: [copilot-agent-builder, copilot, declarative-agent, copilot-studio]
+video: AYRpMmPiULE
+video_title: "Microsoft Agent Builder: Create AI Agents Without Coding"
+video_date: 2026-10-20
 keypoints:
   - "Select New agent in Microsoft 365 Copilot, then describe the agent in natural language, skip to Configure, or start from a template."
   - "Configure limits: name 30 characters, description 1,000 characters, instructions 8,000 characters."

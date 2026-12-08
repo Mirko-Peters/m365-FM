@@ -1,0 +1,139 @@
+{
+ "en": {
+  "html": "<p>If you have ever assumed your .NET application is secure simply because it runs on the latest framework, the 2025 OWASP update may come as a wake-up call. The changes shift attention away from individual coding mistakes and toward blind spots in architecture and the wider ecosystem, areas many developers never thought to check.</p>\n<p>This article explains which OWASP 2025 themes matter most for .NET teams, what the update leaves out but still matters, which everyday code patterns deserve attention this week, and how to build security into your workflow and measure it against today's threats.</p>\n\n<h2>Why OWASP 2025 Changes How .NET Teams Think About Security</h2>\n<p>For years, many teams assumed that staying on the newest .NET version, enabling the defaults and patching the frameworks was enough. The latest OWASP update challenges that assumption. Even with a hardened runtime, risk can arise from how components are wired together, which dependencies are used and which environments you deploy into.</p>\n<p>The shift is subtle but important. The update seems less concerned with the mistake one developer made in a single controller and more concerned with the architectural decisions entire teams make about dependencies and deployment paths. To protect your apps, you can no longer just zoom in on individual functions. You have to zoom out.</p>\n\n<h2>Software Supply Chain Risk in NuGet Dependencies</h2>\n<p>Imagine a .NET microservice that calls an external API. It sounds simple, but under the surface the service may pull in NuGet packages you never installed directly: transitive dependencies buried three or four levels deep. If one of those libraries is compromised, your code suddenly contains a vulnerability you did not introduce, even if every .NET 8 or 9 patch is installed.</p>\n<p>This is not purely hypothetical. Across different ecosystems, a poisoned update has been seen spreading through thousands of applications overnight. For .NET, NuGet is both a strength and a weakness: it speeds up development, but it also makes manual review of every dependency on every pipeline run impractical.</p>\n<p>Today's breaches often do not originate in your own logic. They come from what you pull in automatically, without full visibility. That is why the conversation is moving toward:</p>\n<ul>\n<li>Software bills of materials (SBOMs)</li>\n<li>Automated dependency checks</li>\n</ul>\n<p>The key point is that your ownership boundary does not end where your code ends.</p>\n\n<h2>Asset Visibility in Containerized .NET Deployments</h2>\n<p>The second blind spot is visibility into assets in containerized deployments. As teams adopt cloud-native patterns, the number of artifacts to track grows quickly. You may have dozens of images spread across registries, each with its own base layers and dependencies, all converging on a cluster.</p>\n<p>The challenge is not writing secure functions. It is knowing exactly which images are running and what is inside them. Without that visibility, you can ship compromised layers for weeks without noticing. The attack surface grows whenever you lose track of what is actually in production.</p>\n<p>Modern frameworks like .NET 8 have made real progress with secure-by-default authentication, input validation and token handling. But attackers do not look at individual features in isolation; they look for the gaps between them:</p>\n<ul>\n<li>A strong identity library does not protect you from an outdated base image in a container.</li>\n<li>A hardened minimal API does not rule out a poisoned NuGet package reaching your microservice.</li>\n</ul>\n<p>Architecture decisions can quickly overshadow coding practices. You can ship clean code and still be exposed.</p>\n\n<h2>What Dropped Down the List: Why Older Risks Still Matter</h2>\n<p>When new categories enter the top ranks, others move down, and teams can easily misjudge their exposure. Some developers conclude that a deprioritized category no longer needs attention. That assumption is risky. A vulnerability that is no longer highlighted among the most common attack types has not disappeared. Many of these known issues are still active in production. They simply appear less often in the data because newer risks such as supply chain and asset visibility now dominate the numbers.</p>\n<p>The ranking reflects frequency and impact across industries in a given period. It is not a checklist to be ticked off line by line.</p>\n\n<h3>Injection</h3>\n<p>Developer training has stressed avoiding unsafe queries for decades, and .NET has introduced stronger defaults such as parameterized queries through Entity Framework. These improvements reduce incidents. Yet attackers can still exploit injection when teams slip back into unsafe habits. A lower ranking does not mean it is gone.</p>\n\n<h3>Outdated components</h3>\n<p>Older libraries and parsers lingering unnoticed cause repeated problems. If an outdated XML parser or serializer runs unmonitored for months, a single abuse path is enough to turn it into a direct breach. Do not deprioritize older components just because they feel old. Attackers often exploit precisely what teams forget to monitor.</p>\n\n<h3>Insecure deserialization</h3>\n<p>It may not rank high at the moment, but it still allows attackers to inject arbitrary code or read private data when developers rely on unsafe defaults. Many teams fall back on familiar JSON libraries and established patterns without applying the protections recommended in newer guidance. A single overlooked deserialization flaw can expose customer data or become a stepping stone to deeper compromise.</p>\n<p>Attackers follow this logic naturally. When a category drops out of focus, code written years ago stays unchanged, reviewed rules are dropped and patching slows. For an attacker, those are easy wins. It takes less effort to go where defenders are not looking: the forgotten injection vector in a reporting module or an unused service endpoint exposing data through an old library. A good defensive posture combines awareness of emerging risks with consistent remediation of so-called legacy vulnerabilities. Both are current; one is simply louder than the other.</p>\n\n<h2>Common Code Patterns That Create Hidden Security Risks</h2>\n<p>Some of the most overlooked risks are not in new frameworks or sophisticated exploits. They sit in code you may have written years ago. Patterns that were once routine are now reinterpreted as security risks, and many still run in production.</p>\n\n<h3>Weak or partial input validation</h3>\n<p>Many projects still rely on client-side checks or simple regex filtering, assuming that is enough before data is passed on. Attackers can bypass such safeguards easily. Add applications that deserialize objects directly from user input without further verification, and an old shortcut becomes a structural weakness. The problem is not a single missed bug but how repeated use of these shortcuts erodes a system's resilience over time.</p>\n\n<h3>Forgotten debug functionality</h3>\n<p>A developer sets up an endpoint during testing, uses it for tracing and forgets about it when the service goes to production. Months later, an attacker uses it to dig deeper into the environment. What once looked like a harmless helper for internal diagnostics becomes an entry point now classed as insecure design.</p>\n\n<h3>An unprotected GET endpoint</h3>\n<p>Consider a simple GET endpoint that retrieves a user by ID, the kind of code you or your colleagues may have written hundreds of times with EF Core or LINQ. On the surface it looks normal, but several pitfalls hide behind it:</p>\n<ul>\n<li>There is no type constraint on the ID parameter.</li>\n<li>There is no check confirming that the caller is authorized to view that specific user.</li>\n<li>There is no traceability: nothing is logged when unauthorized attempts repeat.</li>\n</ul>\n<p>Now imagine this sitting behind an API gateway serving multiple services. An unprotected path can spread through your environment. If a logged-in user simply changes the ID in the request to another value, one careless line of code can expose another person's profile or, worse, records across the whole database. No sophisticated exploit is required.</p>\n<p>Three practical fixes secure the endpoint without rebuilding the app:</p>\n<ol>\n<li><strong>Type and validate input strictly.</strong> Enforce numeric constraints on the route so malicious input does not slip through.</li>\n<li><strong>Enforce an authorization check before returning a record.</strong> Add a resource-based check so the caller only sees their own data.</li>\n<li><strong>Add structured logging.</strong> Capture failed authorization attempts so your team sees abuse patterns before they escalate.</li>\n</ol>\n<p>This reflects a broader change in perspective. Context matters as much as syntax. A method that looks safe in isolation can become a weak point once exposed in a distributed, cloud-hosted environment. Newer .NET versions offer stronger templates and libraries, especially for identity management and routing, but by default these are only tools, not safeguards. You still have to configure authorization checks, enforce validation and apply structured error handling. Running the latest framework does not automatically undo unsafe habits that crept in earlier. Security depends on active engagement, not passive inheritance.</p>\n\n<h2>Building Security Into Your .NET Development Workflow</h2>\n<p>Many teams still treat security as something checked shortly before release. Features are built, merged and deployed, and only afterward do scanners or external penetration tests surface problems. By then your options are limited: patch quickly while users wait, or accept the risk and hope it does not blow up before the next cycle. Release schedules are tight, and anything that does not produce visible features often feels optional. But this delayed approach is no longer adequate.</p>\n<p>Use the OWASP categories as inputs from the start. Supply chain exposure or asset visibility already exists the moment you add a new NuGet dependency or publish a container image. A late scan will not undo it. Embedding security in each phase catches these weaknesses early. Prevention beats cleanup.</p>\n<p>Policies often live in wikis rather than in code. Architects write pages about input validation, parameterized queries or secret management, everyone nods, and then sprint pressure arrives and convenience wins. Rules that are not built into tooling break down quickly. Dependency checks are a good example: many pipelines build and ship software without examining packages before deployment. If a malicious dependency gets through, the warning arrives only after customers are affected.</p>\n<p>Modern DevSecOps approaches move safeguards earlier:</p>\n<ul>\n<li>Automated static analysis integrated into every commit</li>\n<li>Dependency audits that run before image artifacts are packaged</li>\n<li>Merge checks that block pull requests with serious findings</li>\n<li>Automatic dependency checks in the build pipeline plus SBOM generation with each release</li>\n</ul>\n<p>Platform features support this direction. Minimal APIs in .NET 8 encourage secure defaults rather than broad endpoints, and built-in authentication libraries integrate with standard identity providers, so token handling and claims validation need no custom, error-prone code. These are guardrails that reduce both the risk of dangerous shortcuts and the effort of securing everything manually.</p>\n\n<h3>Mapping security measures to development phases</h3>\n<ol>\n<li><strong>Analysis:</strong> inventory components. List all dependencies and assets before adding them to a project.</li>\n<li><strong>Design:</strong> run a simple threat model to surface insecure design decisions while you are still working on diagrams.</li>\n<li><strong>Development:</strong> integrate static analysis and dependency checks directly into CI so issues are flagged before merge.</li>\n<li><strong>Implementation:</strong> configure deployment pipelines to block releases that fail these checks.</li>\n<li><strong>Evaluation:</strong> schedule regular updates of your threat model so it reflects current risks.</li>\n</ol>\n<p>A risky pattern caught during design costs minutes; found during evaluation it costs hours; found in production it can cost months or even reputation. The further left you shift, the more your team saves. The goal is to structure processes so the right decision is also the default one.</p>\n\n<h2>Measuring Your Application Against 2025 Standards</h2>\n<p>Once the workflow is in place, the question is whether it works. Measuring against 2025 standards means changing your yardstick. The question is not whether your pipeline shows a green checkmark, but whether the tools you rely on match the risks developers actually face today. Too many teams still use benchmarks based on yesterday's threats, which creates a dangerous illusion of security. Reassurance is not resilience.</p>\n<p>Many organizations lean on outdated security checklists that carry more weight for compliance than for protection. Some forms still focus on SQL injection or SSL settings from decades ago, while entire categories of modern risk, such as improper authorization flows and supply chain compromise, do not appear at all. Teams who celebrate compliance confuse fulfilling a checklist with being secure.</p>\n\n<h3>Common pitfalls</h3>\n<ul>\n<li><strong>Assuming passing tests means you are protected.</strong> Pipelines may show that all dependencies are fully patched and static analysis found nothing critical, yet the same tools often miss structural flaws.</li>\n<li><strong>Missing broken object-level authorization.</strong> This is a frequent failure, especially in .NET environments. Automated tools may not detect a case where a user changes an ID in a request to retrieve data that does not belong to them. On paper the app looks fine; in reality the gap is wide open.</li>\n</ul>\n\n<h3>Three practical steps</h3>\n<ol>\n<li><strong>Write automated integration tests for object-level authorization.</strong> For example, have a logged-in user attempt to access another user's record and confirm the API rejects it.</li>\n<li><strong>Introduce API-level scanning tools that test authorization and identity flows.</strong> Instead of just looking for outdated libraries, these scanners simulate real requests to see whether role checks and token validation behave as expected.</li>\n<li><strong>Hold quarterly threat modeling workshops.</strong> Bring developers, architects and security owners together to ask \"what if\" questions that span services: what if a container registry entry is outdated, or a message queue leaks data between tenants?</li>\n</ol>\n<p>Manual review still has a place, because design risks cannot be surfaced by scanners alone. Logic flaws often arise from how services fit together, in the gaps between components rather than in the lines of code within them. Workshops that simulate abuse cases are where these issues come to light, and where developers internalize the difference between writing good code and designing secure systems.</p>\n<p>Your checks should be able to answer hard questions: Can your process confirm that only authorized users see their own data? Can it show exactly which dependencies ship in each image? Can it uncover architectural risks that arise when services interact? If the answer is no, your score is incomplete, however good it looks on paper.</p>\n\n<h2>Practical Takeaways for .NET Teams</h2>\n<ul>\n<li>Look beyond your own code: transitive NuGet dependencies are part of your attack surface.</li>\n<li>Track exactly which container images run in production and what is inside them.</li>\n<li>Generate an SBOM with each release and run dependency audits before images are packaged.</li>\n<li>Do not deprioritize injection, outdated components or insecure deserialization just because they rank lower.</li>\n<li>Review familiar code for weak validation, forgotten debug endpoints and missing authorization checks.</li>\n<li>Type and validate input, enforce resource-based authorization and add structured logging for failed attempts.</li>\n<li>Integrate static analysis, dependency checks and blocking merge checks into CI.</li>\n<li>Add automated tests for object-level authorization and use API-level scanners.</li>\n<li>Run quarterly threat modeling workshops that span services.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>The OWASP 2025 update is a reminder that security no longer ends at the edge of your own code. Supply chain exposure through NuGet and poor visibility into containerized deployments are risks that clean code alone cannot remove, while older issues like injection, outdated components and insecure deserialization remain very much alive. Staying on the latest .NET version helps, but it does not replace configured authorization, strict validation and automated checks built into your pipeline. Teams that embed security early and measure it against the risks attackers actually exploit will find the weaknesses of tomorrow before they become the breaches of yesterday.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Securing .NET Apps Against OWASP 2025 Risks",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Inventory components",
+     "text": "List all dependencies and assets, including transitive NuGet packages, before adding them to a project."
+    },
+    {
+     "kopf": "Threat model early",
+     "text": "Run a simple threat model during design to surface insecure architectural decisions."
+    },
+    {
+     "kopf": "Automate checks in CI",
+     "text": "Integrate static analysis, dependency audits and SBOM generation so issues are flagged before merge."
+    },
+    {
+     "kopf": "Block failing releases",
+     "text": "Configure deployment pipelines to stop releases that fail security checks."
+    },
+    {
+     "kopf": "Test authorization",
+     "text": "Add integration tests and API-level scans for object-level authorization and identity flows."
+    },
+    {
+     "kopf": "Review regularly",
+     "text": "Hold quarterly threat modeling workshops and update your threat model to reflect current risks."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Is running the latest .NET version enough to keep my application secure?",
+    "a": "No. Even a hardened runtime can be exposed through how components are wired together, which NuGet dependencies you use, and which environments you deploy into. Architecture and ecosystem decisions can outweigh coding practices, so you can ship clean code and still be vulnerable."
+   },
+   {
+    "q": "How do NuGet transitive dependencies create supply chain risk in .NET?",
+    "a": "A package you install may pull in other libraries three or four levels deep. If one of those is compromised, your application inherits a vulnerability you never introduced, even with all .NET patches applied. SBOMs and automated dependency checks help restore visibility."
+   },
+   {
+    "q": "Do older risks like injection and insecure deserialization still matter if they dropped down the OWASP list?",
+    "a": "Yes. A lower ranking reflects frequency and impact across industries, not disappearance. Attackers target forgotten code, outdated components and unsafe defaults precisely because teams stop watching them. Good defense combines awareness of emerging risks with consistent remediation of legacy vulnerabilities."
+   },
+   {
+    "q": "How can I secure a simple GET endpoint that retrieves a user by ID in .NET?",
+    "a": "Apply three fixes: strictly type and validate input with route constraints, enforce a resource-based authorization check so callers only see their own data, and add structured logging for failed authorization attempts. This prevents users from changing the ID to access other people's records."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Old Risks vs. New Risks: What OWASP 2025 Shifts",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Emerging Risks (Now Louder)",
+     "punkte": [
+      "Supply chain exposure through transitive NuGet dependencies",
+      "Poor asset visibility in containerized deployments",
+      "Architecture and deployment decisions outweigh single coding mistakes",
+      "Gaps between strong features, such as outdated base images"
+     ]
+    },
+    "rechts": {
+     "titel": "Legacy Risks (Still Active)",
+     "punkte": [
+      "Injection returns when teams slip back into unsafe habits",
+      "Outdated components and parsers lingering unmonitored",
+      "Insecure deserialization exposing data or enabling code injection",
+      "Old code stays unchanged and patching slows"
+     ]
+    }
+   },
+   {
+    "titel": "Checklist: Securing a Typical GET Endpoint and Pipeline",
+    "typ": "checkliste",
+    "punkte": [
+     "Enforce numeric type constraints on route ID parameters",
+     "Add a resource-based authorization check before returning any record",
+     "Log failed authorization attempts with structured logging",
+     "Run automated static analysis on every commit",
+     "Audit dependencies before image artifacts are packaged",
+     "Generate an SBOM with each release",
+     "Write integration tests for object-level authorization"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "According to the article, what is the main shift in focus of the OWASP 2025 update?",
+    "opts": [
+     "Away from individual coding mistakes toward architecture and ecosystem blind spots",
+     "Away from cloud deployments toward on-premise application security",
+     "Away from dependency management toward stricter manual code review",
+     "Away from authentication toward encryption of data at rest"
+    ],
+    "a": 0,
+    "why": "The article says the update is less concerned with one developer's controller mistake and more with team-wide architectural decisions about dependencies and deployment."
+   },
+   {
+    "q": "Why do transitive NuGet dependencies pose a risk even on fully patched .NET 8 or 9?",
+    "opts": [
+     "They always run with administrator privileges inside the application process",
+     "A compromised library buried several levels deep adds vulnerabilities you never introduced",
+     "They automatically disable the built-in authentication libraries of the framework",
+     "They cannot be updated once the application has been deployed to production"
+    ],
+    "a": 1,
+    "why": "Packages you never installed directly can be compromised, putting vulnerable code into your service despite all framework patches being applied."
+   },
+   {
+    "q": "Which fix does the article recommend for an unprotected GET endpoint retrieving a user by ID?",
+    "opts": [
+     "Switch the endpoint from GET to POST so IDs are hidden",
+     "Rely on client-side validation to restrict which IDs can be requested",
+     "Enforce a resource-based authorization check before returning the requested record",
+     "Remove logging so attackers cannot learn anything from failed requests"
+    ],
+    "a": 2,
+    "why": "The article lists strict input typing, a resource-based authorization check so callers only see their own data, and structured logging of failed attempts."
+   },
+   {
+    "q": "How does the article explain why categories like injection and deserialization still matter despite lower rankings?",
+    "opts": [
+     "Newer frameworks have made these vulnerabilities impossible to exploit entirely",
+     "Rankings are a mandatory checklist that teams must complete line by line",
+     "Attackers only target these categories when supply chain attacks have failed",
+     "Rankings reflect frequency, not disappearance; neglected legacy code offers attackers easy wins"
+    ],
+    "a": 3,
+    "why": "Lower rankings reflect frequency and impact in a given period. Old code stays unchanged and patching slows, making forgotten vulnerabilities easy targets."
+   }
+  ],
+  "h": "6aa3124c70c32bc5"
+ }
+}

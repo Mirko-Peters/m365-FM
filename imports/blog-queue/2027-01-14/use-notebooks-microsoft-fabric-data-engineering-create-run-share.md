@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-14
 topics: [fabric-notebooks, fabric-lakehouse, fabric]
+video: jjDvKCd3Wm0
+video_title: "Fabric Notebooks Simply Explained"
+video_date: 2026-12-02
 keypoints:
   - "A Fabric notebook is the primary code item for Apache Spark jobs and machine learning experiments, used by data engineers and data scientists."
   - "The identity differs by trigger: you for interactive runs, the pipeline's last modified user for pipeline activities, and the schedule's creator or last updater for scheduled runs."

@@ -1,0 +1,5500 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.120
+Een gebruikerslijst, een domijnlijst, een set mailboxen en migraties veranderen dat allemaal.
+
+00:00:04.320 --> 00:00:08.280
+Een migratie verplaatst MX Records, het wijzigt welke mailboxen in welke tenant bestaan.
+
+00:00:08.460 --> 00:00:12.180
+Het voegt domeinen toe, verwijdert domeinen en laat half afgemaakte mailboxen achter.
+
+00:00:12.440 --> 00:00:15.800
+Elk van die wijzigingen verschuift wat uw beveiligingsbeleid daadwerkelijk dekt.
+
+00:00:15.960 --> 00:00:19.220
+Een beveiligde gebruikerslijst die in maart correct was, kan in juni onjuist zijn,
+
+00:00:19.380 --> 00:00:20.980
+zonder dat iemand het beleid heeft aangepast.
+
+00:00:21.220 --> 00:00:24.900
+Daarom hoort Migratieplanning thuis in hetzelfde gesprek als het afstemmen van de beveiliging.
+
+00:00:25.100 --> 00:00:28.160
+Deze aflevering wordt gesponsord door Stella Migrator for Exchange.
+
+00:00:28.160 --> 00:00:31.460
+Het is een tool voor migraties binnen het Microsoft ecosysteem.
+
+00:00:31.560 --> 00:00:36.660
+Als uw mailboxen tussen tenants verplaatst, consolideert na een overname of een on-premises exchange omgeving
+
+00:00:36.660 --> 00:00:40.200
+integreert in Microsoft 365, dan is het daarvoor ontworpen.
+
+00:00:40.400 --> 00:00:41.920
+Gebruik het of gebruik iets anders.
+
+00:00:42.160 --> 00:00:45.660
+Het punt is dit, plan de migratie zodat uw mailbox en domeinstructuur schoon blijft
+
+00:00:45.660 --> 00:00:47.740
+en controleert daarna uw beveiligingsbereik opnieuw.
+
+00:00:47.900 --> 00:00:49.180
+Nu, naar het model zelf.
+
+00:00:49.360 --> 00:00:51.500
+De aanname die de e-mailbeveiliging ondermijnt.
+
+00:00:51.660 --> 00:00:52.680
+Hier is het oude model.
+
+00:00:52.880 --> 00:00:54.660
+E-mailbeveiliging is een perimeterfilter.
+
+00:00:54.800 --> 00:00:57.440
+E-mails komen binnen, het filter controleert ze, schadelijke content wordt geblokkeerd,
+
+00:00:57.440 --> 00:00:58.360
+goede content komt daardoor.
+
+00:00:58.460 --> 00:01:01.120
+Je stelt het één keer in tijdens de installatie en daarna hoef je er niet meer naar om te kijken.
+
+00:01:01.380 --> 00:01:04.980
+Dat model was logisch toen aanvallen luidruchtig waren, massale spam, overduidelijke malware,
+
+00:01:05.280 --> 00:01:07.600
+dezelfde schadelijke bijlage die naar miljoenen mensen werd gestuurd.
+
+00:01:07.760 --> 00:01:09.440
+Maar in werkelijkheid is die wereld voorbij.
+
+00:01:09.700 --> 00:01:11.920
+Aanvallers passen zich binnen enkele dagen aan je filter aan.
+
+00:01:12.080 --> 00:01:15.240
+Ze sturen een badge, kijken wat wordt geblokkeerd en veranderen de formulering, de afzender,
+
+00:01:15.440 --> 00:01:16.200
+de link of het bestand.
+
+00:01:16.380 --> 00:01:17.460
+Dan sturen ze het opnieuw.
+
+00:01:17.680 --> 00:01:20.460
+Jouw beleid blijft bevroren, terwijl hun methode zich blijft ontwikkelen.
+
+00:01:20.600 --> 00:01:22.980
+Een statisch beleid blijft niet veilig, het vervalt.
+
+00:01:22.980 --> 00:01:25.500
+En nog een stap verder is de aanval zelf veranderd.
+
+00:01:25.620 --> 00:01:29.240
+Phishing begint tegenwoordig niet met malware, maar met context, een naam die je vertrouwt.
+
+00:01:29.380 --> 00:01:32.740
+Een reële dreiging waarmee je al te maken had, een verzoek dat er uitziet als normaal werk,
+
+00:01:33.000 --> 00:01:35.160
+een factuur van een leverancier die je daadwerkelijk betaalt,
+
+00:01:35.320 --> 00:01:37.560
+een bericht van je CFO dat precies klinkt als je CFO.
+
+00:01:37.800 --> 00:01:40.440
+Er is geen virus om op te scannen, er is geen overduidelijk schadelijke link,
+
+00:01:40.600 --> 00:01:42.920
+er is gewoon een geloofwaardig persoon die om iets gele of waardigs vraagt.
+
+00:01:43.080 --> 00:01:44.880
+Dat is waar het perimeter model tekort schiet.
+
+00:01:45.040 --> 00:01:47.440
+Het is ontworpen om de vraag te stellen, is dit bericht slecht?
+
+00:01:47.440 --> 00:01:50.000
+De betere vraag is, is dit bericht wie het beweert te zijn?
+
+00:01:50.180 --> 00:01:53.520
+Wat biedt de vendor voor Office 365 u dan precies om die vraag te beantwoorden?
+
+00:01:53.680 --> 00:01:54.960
+Het is opgebouwd uit lagen.
+
+00:01:55.200 --> 00:01:57.660
+Onderaan staat Exchange Online Protection, oftewel EOP.
+
+00:01:57.960 --> 00:01:59.860
+Elke Exchange Online Mailbox krijgt dit.
+
+00:02:00.000 --> 00:02:03.040
+Het regelt de basisfunctionaliteiten, spam filtering, malware filtering,
+
+00:02:03.260 --> 00:02:05.440
+verbindingsfiltering en de kernfunctionaliteit tegen phishing.
+
+00:02:05.680 --> 00:02:09.300
+Daarbovenop bevindt zich de vendor voor Office 365, verkrijgbaar als abonnement 1 of 2,
+
+00:02:09.440 --> 00:02:11.080
+die elk extra functies bieden bovenop EOP.
+
+00:02:11.320 --> 00:02:14.120
+We zullen in het volgende gedeelte precies uitleggen wat er in elk abonnement zit.
+
+00:02:14.340 --> 00:02:16.640
+Voorlopig is de structuur belangrijker dan de lijst met functies.
+
+00:02:16.640 --> 00:02:18.060
+Lagen betekenen keuzes.
+
+00:02:18.240 --> 00:02:19.480
+Elke laag heeft instellingen.
+
+00:02:19.620 --> 00:02:21.840
+Elke instelling geeft een afweging tussen bescherming tegen verstoringen
+
+00:02:21.840 --> 00:02:23.600
+en iemand moet die afwegingen op de lange termijn maken.
+
+00:02:23.800 --> 00:02:25.460
+Dat is het deel dat de meeste tenants overslaan.
+
+00:02:25.600 --> 00:02:27.740
+Dus hier is de stelling nogmaals, maar dan met meer onderbouwing.
+
+00:02:27.900 --> 00:02:29.360
+Het geleverde product is capabel.
+
+00:02:29.600 --> 00:02:32.060
+Microsoft heeft veel technische expertise in deze lagen gestoken.
+
+00:02:32.280 --> 00:02:34.220
+Maar de resultaten komen niet van het product zelf.
+
+00:02:34.440 --> 00:02:36.320
+Ze komen voort uit de cyclus die je eromheen doorloopt,
+
+00:02:36.420 --> 00:02:39.320
+het beleid instellen, de resultaten meten, de ja te vinden en bijsturen.
+
+00:02:39.480 --> 00:02:41.300
+Een beheerder die die cyclus doorloopt met een bescheiden beleid,
+
+00:02:41.300 --> 00:02:43.780
+zal beter presteren dan een beheerder die een perfect beleid heeft opgesteld
+
+00:02:43.780 --> 00:02:44.860
+en er nooit meer naar heeft gekeken.
+
+00:02:45.000 --> 00:02:48.440
+Maar een cyclus heeft een startpunt nodig en je kunt niet afstemmen wat je niet bezit.
+
+00:02:48.640 --> 00:02:51.180
+Veel tenants betalen voor functies die ze nooit hebben ingeschakeld
+
+00:02:51.180 --> 00:02:53.960
+en anderen gaan uit van bescherming waarvoor ze nooit een licentie hebben gehad.
+
+00:02:54.120 --> 00:02:55.840
+Dus voordat we ook maar één instelling aanpassen,
+
+00:02:56.040 --> 00:02:57.760
+moeten we eerst uitzoeken wat je daadwerkelijk bezit.
+
+00:02:57.880 --> 00:03:00.980
+Plan 1 versus plan 2 en waarvoor je daadwerkelijk een licentie hebt.
+
+00:03:01.240 --> 00:03:02.240
+Begin met wat je al hebt.
+
+00:03:02.460 --> 00:03:05.900
+Exchange Online Protection is standaard inbegrepen bij elke Exchange Online Mailbox.
+
+00:03:05.900 --> 00:03:08.860
+Het filtert spam, scant op bekende malware, controleert de verbinding,
+
+00:03:09.060 --> 00:03:12.040
+de reputatie van de afzender en de resultaten van de basisauthenticatie.
+
+00:03:12.040 --> 00:03:15.160
+Het bevat ook anti-phishing met ingebouwde bescherming tegen spoofing.
+
+00:03:15.340 --> 00:03:17.980
+Dat is een goede basis, maar wel een basis die is gebaseerd op bekende schadelijke zaken,
+
+00:03:18.160 --> 00:03:21.060
+bekende schadelijke afzenders, bekende schadelijke bestanden en bekende schadelijke patronen.
+
+00:03:21.180 --> 00:03:24.760
+Defender voor Office 365 voegt de onderdelen toe die zich bezighouden met onbekende zaken
+
+00:03:24.760 --> 00:03:25.980
+en wordt in twee pakketten aangeboden.
+
+00:03:26.120 --> 00:03:27.640
+Pakket 1 is het preventiepakket.
+
+00:03:27.840 --> 00:03:29.420
+Drie onderdelen zijn hierbij belangrijk.
+
+00:03:29.660 --> 00:03:33.320
+Safe Links controleert URL's wanneer iemand erop klikt, niet alleen wanneer de e-mail binnenkomt.
+
+00:03:33.320 --> 00:03:36.280
+Safe Attachments opent bestanden in een sandbox voordat ze de gebruiker bereiken
+
+00:03:36.280 --> 00:03:38.900
+en het anti-phishingbeleid biedt bescherming tegen identiteitsfraude,
+
+00:03:38.900 --> 00:03:42.060
+wat inhoudt dat wordt gecontroleerd of een afzender daadwerkelijk is wie hij of zij beweert te zijn.
+
+00:03:42.260 --> 00:03:44.260
+Deze drie onderdelen vormen de kern van dit pakket.
+
+00:03:44.440 --> 00:03:46.380
+Ze stoppen de aanval voordat deze kan plaatsvinden.
+
+00:03:46.540 --> 00:03:48.520
+Pakket 2 is het onderzoek- en responspakket.
+
+00:03:48.680 --> 00:03:51.720
+Het omvat alles van pakket 1 en voegt daar nog vier onderdelen aan toe.
+
+00:03:51.880 --> 00:03:54.760
+Threat Explorer laat u real-time detecties in uw tenant doorzoeken.
+
+00:03:55.000 --> 00:03:59.200
+Automated Investigation and Response Air analyseert een waarschuwing en stelt een oplossing voor.
+
+00:03:59.380 --> 00:04:02.580
+Training in aanvalsimulaties laat u nep-phishingberichten naar uw eigen medewerkers sturen.
+
+00:04:02.740 --> 00:04:04.300
+En campagnesgroepeert berichten in één tekst,
+
+00:04:04.400 --> 00:04:06.640
+zodat u één overzicht ziet in plaats van 500 afzonderlijke e-mails.
+
+00:04:06.640 --> 00:04:08.500
+Pakket 1 blokkeert dus alle bedreigingen.
+
+00:04:08.640 --> 00:04:09.940
+Plan 2 laat zien wat er is gebeurd,
+
+00:04:10.080 --> 00:04:12.160
+helpt je het op te ruimen en traint de mensen aan de andere kant.
+
+00:04:12.360 --> 00:04:13.820
+Dit is het patroon dat ik het vaakst zie.
+
+00:04:13.980 --> 00:04:15.600
+Een tenant neemt een licentie voor plan 2.
+
+00:04:15.860 --> 00:04:19.160
+Misschien zat het in een Microsoft 365 E5-overeenkomst.
+
+00:04:19.320 --> 00:04:21.860
+Misschien heeft iemand het gekocht voor een paar managers en een pilotgroep,
+
+00:04:22.040 --> 00:04:24.620
+waarna het team veilige links- en bijlagen configureert en stopt.
+
+00:04:24.780 --> 00:04:26.160
+Niemand opent Threat Explorer.
+
+00:04:26.500 --> 00:04:28.180
+Niemand bekijkt de campagne-overzichten.
+
+00:04:28.360 --> 00:04:31.200
+Air blijft op de standaardinstellingen staan en niemand leest wat het voorstelt.
+
+00:04:31.200 --> 00:04:33.000
+De aanvalsimulatie is nog nooit uitgevoerd,
+
+00:04:33.000 --> 00:04:35.980
+dus de tenant betaalt voor plan 2 en gedraagt zich alsof hij plan 1 heeft gekocht.
+
+00:04:36.180 --> 00:04:38.240
+Dat is de lacune en die is op twee manieren duur.
+
+00:04:38.400 --> 00:04:40.040
+Je betaalt voor tools die geen waarde opleveren
+
+00:04:40.040 --> 00:04:42.660
+en je mist de precieze signalen waarop de afstemmingscyclus is gebaseerd.
+
+00:04:42.840 --> 00:04:44.700
+Herinner je je de cyclus uit het vorige gedeelte nog?
+
+00:04:44.840 --> 00:04:46.800
+Instellen, meten, de lacune vinden, aanpassen.
+
+00:04:47.000 --> 00:04:49.080
+De meetstap zit voornamelijk in de functies van plan 2.
+
+00:04:49.380 --> 00:04:50.760
+Zonder die functies pas je blind aan.
+
+00:04:50.940 --> 00:04:52.560
+Het omgekeerde probleem bestaat ook.
+
+00:04:52.780 --> 00:04:55.860
+Sommige tenants gaan ervan uit dat ze bescherming tegen identiteitsfraude of veilige links hebben,
+
+00:04:55.860 --> 00:04:58.240
+omdat ze erover hebben gelezen in een blogpost of het in een demo hebben gezien.
+
+00:04:58.240 --> 00:05:01.860
+Niemand heeft echter gecontroleerd of die licenties daadwerkelijk aan de juiste gebruikers zijn toegewezen.
+
+00:05:02.020 --> 00:05:05.120
+De basis voor Office 365 licenties is per gebruiker.
+
+00:05:05.300 --> 00:05:08.140
+Als een mailbox geen licentie heeft, is deze niet beschermd door het beleid,
+
+00:05:08.280 --> 00:05:10.640
+zelfs als het beleid bestaat en er perfect uitziet in de portal.
+
+00:05:10.860 --> 00:05:12.140
+En licenties veranderen.
+
+00:05:12.320 --> 00:05:14.280
+Mensen komen in dienst, rollen veranderen.
+
+00:05:14.400 --> 00:05:17.080
+Een freelancer krijgt een mailbox met alleen een EOP-abonnement
+
+00:05:17.080 --> 00:05:18.720
+en die mailbox wordt een kwetsbaar punt.
+
+00:05:18.940 --> 00:05:21.980
+Stap 0 bij elke optimalisatie is daarom een licentie-inventarisatie.
+
+00:05:22.160 --> 00:05:23.280
+Het is eenvoudig werk.
+
+00:05:23.500 --> 00:05:26.900
+Zoek uit welk abonnement elke gebruikersgroep heeft en vergelijk dat met wie wat nodig heeft.
+
+00:05:27.240 --> 00:05:31.140
+Directieleden, de financiële afdeling en IT-beheerders zouden de eerste namen moeten zijn op elke lijst met abonnementen.
+
+00:05:31.300 --> 00:05:34.620
+Controleer vervolgens welke functies van abonnement 2 u 10 momenteel daadwerkelijk gebruikt
+
+00:05:34.620 --> 00:05:36.020
+en noteer de functies die niemand gebruikt.
+
+00:05:36.200 --> 00:05:38.040
+Die ene pagina laat u zien wat u kunt afdwingen,
+
+00:05:38.260 --> 00:05:40.400
+wat u kunt meten en waar u voor betaalt zonder het te gebruiken,
+
+00:05:40.560 --> 00:05:42.580
+want elke beslissing die hierna volgt hangt ervan af.
+
+00:05:42.700 --> 00:05:44.640
+Je kunt geen meetlust bouwen op tools die je niet hebt
+
+00:05:44.640 --> 00:05:48.040
+en je kunt geen bescherming beloven aan gebruikers die er nooit een licentie voor hebben gehad.
+
+00:05:48.220 --> 00:05:49.840
+Dus, nu de licenties duidelijk zijn,
+
+00:05:50.060 --> 00:05:51.700
+is de eerste echte beslissing een structurele,
+
+00:05:51.700 --> 00:05:53.260
+niet zozeer wat de instellingen zijn,
+
+00:05:53.260 --> 00:05:55.400
+maar hoe het beleid überhaupt op mensen wordt toegepast.
+
+00:05:56.040 --> 00:05:57.700
+Voorgeprogrammeerde beveiligingsbeleidsregels
+
+00:05:57.700 --> 00:05:59.940
+Het model waarmee Microsoft je wil laten beginnen.
+
+00:06:00.140 --> 00:06:02.600
+Microsoft weet dat de meeste beheerders dit niet helemaal zelf zullen aanpassen,
+
+00:06:02.780 --> 00:06:03.760
+dus leveren ze daar een model voor.
+
+00:06:04.340 --> 00:06:05.860
+Voorgeprogrammeerde beveiligingsbeleidsregels
+
+00:06:05.860 --> 00:06:07.700
+Er zijn er twee, standaard en strikt.
+
+00:06:07.900 --> 00:06:08.740
+Elk is een pakket.
+
+00:06:08.920 --> 00:06:10.960
+Je schakelt het in, kiest op wie het van toepassing is
+
+00:06:10.960 --> 00:06:13.720
+en er wordt een hele reeks beleidsregels op de achtergrond aangemaakt.
+
+00:06:13.900 --> 00:06:15.880
+Anti-spam, anti-malware, anti-phishing.
+
+00:06:15.880 --> 00:06:19.240
+En als je de licenties hebt, ook veilige links en veilige bijlagen.
+
+00:06:19.480 --> 00:06:21.180
+Standaard is het gebalanceerde profiel.
+
+00:06:21.180 --> 00:06:23.040
+Het is bedoeld voor de meeste gebruikers.
+
+00:06:23.280 --> 00:06:24.560
+Strikt is het strengere profiel.
+
+00:06:24.740 --> 00:06:26.560
+Het treedt eerder in werking, houdt meer e-mails tegen
+
+00:06:26.560 --> 00:06:29.120
+en is bedoeld voor de mensen die het meest in de belangstelling staan van aanvallers.
+
+00:06:29.340 --> 00:06:31.080
+Zo ziet het verschil er in de praktijk uit.
+
+00:06:31.380 --> 00:06:34.560
+Standaard plaatst een zeer betrouwbare phishingaanval in quarantaine
+
+00:06:34.560 --> 00:06:36.780
+en behandelt gewone aanvallen iets minder streng.
+
+00:06:37.020 --> 00:06:38.640
+Strikt plaatst beide in quarantaine.
+
+00:06:38.900 --> 00:06:41.060
+Strikt stelt ook een agressievere phishingdrempel in
+
+00:06:41.060 --> 00:06:43.640
+en verkort de tijd voordat er actie wordt ondernomen tegen bulk mail.
+
+00:06:43.880 --> 00:06:45.180
+Dezelfde engine, andere instellingen.
+
+00:06:45.840 --> 00:06:47.340
+Maar waarom bestaan presets eigenlijk?
+
+00:06:47.600 --> 00:06:49.940
+Omdat Microsoft dingen kan zien die jij niet kunt zien.
+
+00:06:49.940 --> 00:06:52.520
+Jouw tenant ziet jouw e-mail, misschien een paar duizend gebruikers,
+
+00:06:52.760 --> 00:06:54.320
+misschien een paar honderdduizend berichten per maand.
+
+00:06:54.580 --> 00:06:56.080
+Microsoft ziet de hele service.
+
+00:06:56.340 --> 00:06:58.320
+Het houdt bij welke afzenders kwaadaardig worden,
+
+00:06:58.500 --> 00:06:59.920
+welke lokmiddelen worden gerapporteerd
+
+00:06:59.920 --> 00:07:03.100
+en welke instellingen valse positieven genereren in miljoenen mailboxen.
+
+00:07:03.240 --> 00:07:05.360
+De presetwaarden zijn gebaseerd op die telemetrie.
+
+00:07:05.560 --> 00:07:07.440
+Ze worden aangepast naarmate aanvallen veranderen.
+
+00:07:07.600 --> 00:07:08.900
+Dat kun je niet alleen evenaren.
+
+00:07:09.140 --> 00:07:11.560
+Niet met een spreadsheet en niet met een weekend documentatie lezen.
+
+00:07:11.740 --> 00:07:14.480
+Een aangepast beleid is het oordeel van één beheerder toegepast op één tenant.
+
+00:07:14.660 --> 00:07:17.320
+Een preset is een oordeel gebaseerd op alle gegevens van de hele service.
+
+00:07:17.320 --> 00:07:20.400
+Dat is een groot voordeel en het is belangrijk om dat duidelijk te zeggen
+
+00:07:20.400 --> 00:07:22.820
+omdat veel beheerders presets als de beginnersoptie beschouwen.
+
+00:07:23.020 --> 00:07:24.900
+Denk nu eens aan de tenant die helemaal niets heeft gedaan.
+
+00:07:25.120 --> 00:07:26.960
+Geen voorinstellingen, geen aangepast beleid.
+
+00:07:27.120 --> 00:07:28.340
+Is die tenant dan onbeschermd?
+
+00:07:28.500 --> 00:07:29.860
+Nee, er is een basislaag.
+
+00:07:30.040 --> 00:07:31.420
+Die heet ingebouwde bescherming.
+
+00:07:31.620 --> 00:07:33.760
+Wanneer je Defender voor Office 365 hebt,
+
+00:07:33.980 --> 00:07:35.860
+past Microsoft een basislaag van veilige links,
+
+00:07:36.060 --> 00:07:38.280
+veilige bijlagen en bescherming tegen identiteitsfraude toe
+
+00:07:38.280 --> 00:07:40.160
+op elke ontvanger die niet onder een ander beleid valt.
+
+00:07:40.400 --> 00:07:41.780
+Deze bescherming is standaard ingeschakeld
+
+00:07:41.780 --> 00:07:43.320
+en vormt de laatste laag in de beveiligingstapel.
+
+00:07:43.460 --> 00:07:44.700
+Maar kijk eens wat dat betekent.
+
+00:07:44.700 --> 00:07:47.080
+In gebouwde bescherming is een vangnet geen ontwerpkeuze.
+
+00:07:47.220 --> 00:07:48.920
+Het vangt de tenant op die het vergeten is.
+
+00:07:49.080 --> 00:07:51.340
+Het is niet de configuratie die je bewust zou kiezen.
+
+00:07:51.500 --> 00:07:53.080
+En hier begint de echte beslissing.
+
+00:07:53.260 --> 00:07:54.620
+Wanneer je een voorinstelling inschakelt,
+
+00:07:54.760 --> 00:07:56.360
+krijg je consistentie, maar je verliest ook iets.
+
+00:07:56.520 --> 00:07:58.000
+Je kunt de instellingen niet bewerken.
+
+00:07:58.220 --> 00:08:00.840
+Geen enkele de phishingdrempel, de quarantaineacties,
+
+00:08:01.080 --> 00:08:03.540
+de opties voor veilige links, alles is vastgelegd door Microsoft.
+
+00:08:03.800 --> 00:08:06.100
+Wat je wel kunt beheren, is het bereik en de uitzonderingen,
+
+00:08:06.280 --> 00:08:08.600
+wie het beleid krijgt en wie er specifiek van wordt uitgesloten.
+
+00:08:08.800 --> 00:08:10.120
+Dat is de eerlijke afweging.
+
+00:08:10.320 --> 00:08:12.440
+Je geeft controle op en je krijgt consistentie.
+
+00:08:12.660 --> 00:08:15.000
+Sommige beheerders hebben daar een hekel aan en ik begrijp waarom.
+
+00:08:15.100 --> 00:08:17.700
+Je ziet een instelling die je anders wilt doen en het portaal zegt nee.
+
+00:08:17.880 --> 00:08:19.480
+Maar bedenk eens wat controle je kost.
+
+00:08:19.700 --> 00:08:22.360
+Elke instelling die je beheert, is een instelling die je moet controleren.
+
+00:08:22.500 --> 00:08:24.640
+Elke controle is een vergadering, een ticket, een test.
+
+00:08:24.820 --> 00:08:26.280
+En elke instelling die stilletjes verandert,
+
+00:08:26.460 --> 00:08:28.780
+is een gat dat niemand opmerkt totdat een incident het aan het licht brengt.
+
+00:08:29.220 --> 00:08:30.280
+Voorinstellingen nemen die last weg.
+
+00:08:30.480 --> 00:08:33.240
+Microsoft is eigenaar van de instellingen en Microsoft is eigenaar van de updates.
+
+00:08:33.500 --> 00:08:36.000
+Wanneer de aanbevolen waarden veranderen, verandert de voorinstelling mee.
+
+00:08:36.000 --> 00:08:38.200
+Een aangepast beleid wordt nooit automatisch bijgewerkt.
+
+00:08:38.200 --> 00:08:41.080
+Het blijft precies zoals je het hebt achtergelaten, of dat nu een goede plek was of niet.
+
+00:08:41.240 --> 00:08:43.540
+Dus voor de meeste gebruikers is de afweging gunstig.
+
+00:08:43.660 --> 00:08:45.640
+Je verliest de mogelijkheid om instellingen aan te passen,
+
+00:08:45.740 --> 00:08:48.400
+maar je krijgt een beleid dat wordt onderhouden door mensen met meer gegevens dan jij.
+
+00:08:48.580 --> 00:08:51.820
+De kosten zitten hem in twee dingen, je uitzonderlijke gevallen en je documentatie.
+
+00:08:52.000 --> 00:08:54.380
+Als een e-mailstroom in je bedrijf iets ongebruikelijks vereist,
+
+00:08:54.540 --> 00:08:56.320
+kan een voorinstelling daar niet aan worden aangepast.
+
+00:08:56.500 --> 00:08:59.880
+Je lost het op met bereik en uitzonderingen of je stapt over op een aangepast beleid.
+
+00:09:00.040 --> 00:09:02.140
+We komen er later op terug wanneer dat de moeite waard is.
+
+00:09:02.140 --> 00:09:05.160
+Maar voordat we daaraan beginnen, is er een probleem waar bijna elke tenant tegenaan loopt
+
+00:09:05.160 --> 00:09:07.020
+en dat heeft niets te maken met welke instellingen goed zijn.
+
+00:09:07.520 --> 00:09:10.680
+Voorinstellingen klinken compleet, zet ze aan, wijs de gebruikers toe, klaar.
+
+00:09:10.820 --> 00:09:14.560
+Het probleem ontstaat wanneer meer dan één beleid van toepassing kan zijn op dezelfde persoon,
+
+00:09:14.720 --> 00:09:16.200
+omdat het systeem ze niet combineert.
+
+00:09:16.380 --> 00:09:20.220
+Het kiest er één en de volgorde waarin het die keuze maakt, zorgt voor verrassingen bij tenants.
+
+00:09:21.060 --> 00:09:23.780
+Beleidsprioriteit, waarom uw aangepaste beleid niet doet wat u verwacht.
+
+00:09:23.980 --> 00:09:26.560
+Dit is de volgorde, eerst het strikte vooringestelde beleid.
+
+00:09:26.720 --> 00:09:28.720
+Ten tweede het standaard vooringestelde beleid.
+
+00:09:28.720 --> 00:09:30.320
+Ten derde uw aangepaste beleid.
+
+00:09:30.480 --> 00:09:32.260
+En ten slotte de ingebouwde beveiliging.
+
+00:09:32.520 --> 00:09:34.740
+Microsoft evalueert ze in die volgorde, van boven naar beneden,
+
+00:09:34.940 --> 00:09:38.100
+en zodra een ontvanger overeenkomt met een van deze beleidsregels, stopt de evaluatie.
+
+00:09:38.300 --> 00:09:39.560
+Dat is het deel dat mensen verrast.
+
+00:09:39.760 --> 00:09:41.620
+Het systeem combineert geen beleidsregels.
+
+00:09:41.800 --> 00:09:43.760
+Het neemt niet de strengste instelling van elk beleid.
+
+00:09:43.920 --> 00:09:47.100
+Het vindt de eerste overeenkomst, past dat beleid toe en negeert alles daaronder.
+
+00:09:47.340 --> 00:09:49.380
+Denk dus goed na over wat dat betekent voor een aangepast beleid.
+
+00:09:49.500 --> 00:09:50.560
+U stelt het zorgvuldig samen.
+
+00:09:50.720 --> 00:09:52.260
+Je kiest een drempelwaarde voor het detecteren van gebruikers.
+
+00:09:52.380 --> 00:09:53.580
+Je voegt beveiligde gebruikers toe.
+
+00:09:53.580 --> 00:09:55.680
+Je geeft ze een duidelijke naam, wijst een bereik toe en slaat het op.
+
+00:09:55.740 --> 00:09:57.060
+Het ziet er perfect uit in de portal.
+
+00:09:57.280 --> 00:09:59.540
+Maar als een gebruiker zich al binnen een vooraf ingesteld bereik bevindt,
+
+00:09:59.620 --> 00:10:01.020
+bereikt die gebruiker je aangepaste beleid nooit.
+
+00:10:01.220 --> 00:10:03.240
+Niet gedeeltelijk, niet met bepaalde instellingen, nooit.
+
+00:10:03.440 --> 00:10:06.640
+Het vooraf ingestelde bereik heeft ze als eerste gedetecteerd en de rest van de lijst is daar gestopt.
+
+00:10:06.780 --> 00:10:08.160
+En er is nog een tweede probleem.
+
+00:10:08.400 --> 00:10:11.460
+Binnen de aangepaste beleidsregel zelf is er een prioriteitsnummer.
+
+00:10:11.660 --> 00:10:12.740
+Het laagste nummer wint.
+
+00:10:12.960 --> 00:10:15.840
+Als twee aangepaste beleidsregels overeenkomen met dezelfde persoon,
+
+00:10:16.020 --> 00:10:18.580
+wordt die met het laagste nummer toegepast en doet de andere helemaal niets.
+
+00:10:18.820 --> 00:10:22.220
+Combineer die twee feiten en je krijgt wat ik het probleem van de stille overschrijving zou noemen.
+
+00:10:22.360 --> 00:10:25.760
+Er gaat niets mis, er verschijnt geen foutmelding, er wordt geen waarschuwing geactiveerd.
+
+00:10:25.900 --> 00:10:30.260
+De portal toont je aangepaste beleid nog steeds als ingeschakeld met de juiste instellingen voor de juiste groep.
+
+00:10:30.360 --> 00:10:32.660
+Het wordt alleen nooit geactiveerd voor de mensen voor wie je het hebt ingesteld,
+
+00:10:32.800 --> 00:10:34.780
+omdat iets hoger in de volgorde hen als eerste heeft geclaimd.
+
+00:10:34.880 --> 00:10:36.160
+Hoe gebeurt dit in een echte tenant?
+
+00:10:36.400 --> 00:10:41.260
+Wat er doorgaans gebeurt, is dit een beheerder schakelt vroeg in het project de standaard vooraf ingestelde beleidsregel voor iedereen in.
+
+00:10:41.260 --> 00:10:46.560
+Maanden later schrijft iemand een aangepast anti-phishingbeleid voor het financiële team met strengere instellingen voor identiteitsfraude.
+
+00:10:46.720 --> 00:10:48.060
+Niemand legt de link tussen de twee.
+
+00:10:48.240 --> 00:10:52.540
+De gebruikers van de financiële afdeling vallen al binnen het standaardbereik, dus het aangepaste beleid heeft geen ontvangers.
+
+00:10:52.760 --> 00:10:55.040
+De beheerder denkt dat de financiële afdeling beter beschermd is.
+
+00:10:55.220 --> 00:10:59.220
+De gegevens spreken dit echter tegen en de lacune blijft bestaan totdat een poging tot factuurfraude er zonder problemen doorheen glipt.
+
+00:10:59.340 --> 00:11:01.380
+Hoe controleer je dan wat er daadwerkelijk van toepassing is?
+
+00:11:01.520 --> 00:11:03.700
+Vertrouw niet op de beleidspagina, maar op het bewijs.
+
+00:11:03.820 --> 00:11:05.300
+Er zijn twee goede plekken om te kijken.
+
+00:11:05.300 --> 00:11:07.340
+De eerste is de Configuratie Analyse Tool.
+
+00:11:07.560 --> 00:11:10.680
+Deze bevindt zich in de Defender Portal onder het gedeelte e-mail en samenwerking.
+
+00:11:10.920 --> 00:11:15.940
+Deze vergelijkt je beleid met de standaard en strikte aanbevelingen van Microsoft en geeft aan waar je bent afgeweken.
+
+00:11:16.120 --> 00:11:19.820
+Maar nuttiger voor dit probleem is dat het je de beleidsstructuur in één oogopslag laat zien.
+
+00:11:20.020 --> 00:11:24.720
+Je kunt zien welke voorinstellingen zijn ingeschakeld, die binnen het bereik valt en welke aangepaste beleidsregels daaronder vallen.
+
+00:11:24.880 --> 00:11:26.520
+De tweede is geavanceerd opsporen.
+
+00:11:26.700 --> 00:11:29.700
+E-mail gebeurtenissen in de opsporingstabellen registreren wat er met elk bericht is gebeurd,
+
+00:11:29.840 --> 00:11:32.460
+inclusief welke detecties zijn geactiveerd en welke actie het systeem heeft ondernomen.
+
+00:11:32.460 --> 00:11:35.940
+Als u aangepaste beleid bepaalde e-mails voor financiële gebruikers in quarantaine moet plaatsen
+
+00:11:35.940 --> 00:11:39.040
+en u voor die gebruikers een query uitvoert en ziet dat de actie afkomstig is van een ander beleid,
+
+00:11:39.180 --> 00:11:40.320
+dan heeft u binnen een minuut antwoord.
+
+00:11:40.460 --> 00:11:42.300
+Een controle aan de beleidskant helpt ook.
+
+00:11:42.460 --> 00:11:46.360
+Bekijk op de pagina met vooraf ingestelde beleidsregels eerst de rijkwijten van strikt en standaard.
+
+00:11:46.560 --> 00:11:48.540
+Noteer precies wie wel en wie niet is inbegrepen.
+
+00:11:48.780 --> 00:11:52.120
+Vergelijk die lijst vervolgens met de ontvangers van elk aangepast beleid dat u beheert.
+
+00:11:52.300 --> 00:11:55.260
+Elke overlapping is een conflict en het vooraf ingestelde beleid heeft voorrang.
+
+00:11:55.460 --> 00:11:56.920
+Dit is de fout die ik zou willen noteren.
+
+00:11:56.920 --> 00:12:02.060
+Een beheerder besteedt een week aan het afstemmen van een aangepast beleid, drempelwaarde, beveiligde lijsten, acties op maat
+
+00:12:02.060 --> 00:12:05.340
+en vervolgens controleert niemand of een enkele ontvanger er daadwerkelijk aan voldoet.
+
+00:12:05.520 --> 00:12:10.160
+Wekenlang zorgvuldig werk en het effectieve beleid voor al die gebruikers wordt door de beheerder nooit aangepast.
+
+00:12:10.360 --> 00:12:14.780
+Dat is geen instellingsprobleem, maar een verificatieprobleem en het komt rechtstreeks voort uit het model waarmee we zijn begonnen.
+
+00:12:15.040 --> 00:12:16.980
+Stel het één keer in en ga ervan uit dat het werkt.
+
+00:12:17.140 --> 00:12:18.040
+De regel is dus simpel.
+
+00:12:18.180 --> 00:12:21.640
+Controleer na elke beleidswijziging het effectieve beleid voor een steekproef van echte gebruikers.
+
+00:12:21.640 --> 00:12:26.260
+Kies twee of drie personen op wie het beleid van toepassing is en achterhaal wat er daadwerkelijk op hun e-mail van toepassing is,
+
+00:12:26.380 --> 00:12:28.740
+want zodra je de volgorde begrijpt, verandert de volgende vraag.
+
+00:12:28.880 --> 00:12:31.460
+Het is niet langer, hoe pas ik mijn aangepaste beleid aan?
+
+00:12:32.080 --> 00:12:34.600
+Dus wanneer zijn aangepaste beleidsregels nuttig?
+
+00:12:35.360 --> 00:12:37.640
+Voorgeprogrammeerd versus aangepast, een beslissingskader.
+
+00:12:37.880 --> 00:12:40.240
+Begin met standaardinstellingen voor de brede groep gebruikers.
+
+00:12:40.440 --> 00:12:43.400
+Gebruik aangepaste beleidsregels alleen voor uitzonderingen die je kunt rechtvaardigen.
+
+00:12:43.620 --> 00:12:44.400
+Dat is de aanpak.
+
+00:12:44.580 --> 00:12:48.800
+Niet omdat aangepast beleid slecht is, maar omdat het duur is en de meeste gebruikers dat geld uitgeven zonder het te weten.
+
+00:12:48.800 --> 00:12:51.960
+Wat is dan een gerechtvaardigde uitzondering? Drie zaken zijn van belang.
+
+00:12:52.120 --> 00:12:54.680
+Ten eerste, een beveiligde gebruikerslijst die je zelf moet samenstellen.
+
+00:12:55.060 --> 00:12:59.160
+Voorgeprogrammeerde beleidsregels bieden geen mogelijkheid om specifieke managers en goedkeurders te selecteren voor bescherming tegen identiteitsfraude.
+
+00:12:59.300 --> 00:13:03.820
+Als je specifieke namen wilt beschermen met specifieke instellingen, dan is een aangepast anti-phishingbeleid de oplossing.
+
+00:13:04.040 --> 00:13:06.540
+Ten tweede, een e-mailstroom die echt ongebruikelijk is.
+
+00:13:06.760 --> 00:13:11.440
+Misschien ontvangt een bedrijfsonderdeel de hele dag bestanden van externe partijen en verstoort de standaardverwerking hun werk.
+
+00:13:11.620 --> 00:13:14.680
+Misschien verstuurt een intern systeem e-mail die er verdacht uitziet voor elk filter.
+
+00:13:14.680 --> 00:13:19.340
+Een voorgeprogrammeerd beleid kan daar niet op inspelen. Een aangepast beleid met een beperkte rijkwijte kan dat wel.
+
+00:13:19.500 --> 00:13:21.280
+Ten derde, een gateway van een derde partij.
+
+00:13:21.480 --> 00:13:25.920
+Als er een andere filterservice voor Microsoft 365 staat, verandert de manier waarop e-mail binnenkomt.
+
+00:13:26.500 --> 00:13:31.180
+Verbindingsgegevens, reputatie van de afzender, authenticatieresultaten, alles ziet er anders uit tegen de tijd dat de vendor het ziet.
+
+00:13:31.340 --> 00:13:35.160
+Die configuratie vereist vaak een eigen aanpak en een aangepast beleid is daarvoor de oplossing.
+
+00:13:35.440 --> 00:13:39.140
+Let op wat er ontbreekt in die lijst. Ik wil het anders doen, staat er niet op.
+
+00:13:39.320 --> 00:13:43.160
+Evenmin, de standaardinstellingen lijken te mild of ik heb een blogpost gelezen.
+
+00:13:43.160 --> 00:13:47.960
+Dat lijken misschien redenen, maar het zijn voorkeuren en een voorkeur betaalt niet voor het onderhoud dat erop volgt.
+
+00:13:48.160 --> 00:13:51.860
+Dit is wat er volgt. Op het moment dat u een aangepast beleid schrijft, bent u verantwoordelijk voor drie dingen.
+
+00:13:52.020 --> 00:13:56.600
+U bent verantwoordelijk voor de afwijking. Een vooraf ingestelde instelling wordt bijgewerkt wanneer de aanbevelingen van Microsoft veranderen.
+
+00:13:56.720 --> 00:14:01.740
+Uw beleid niet. Het blijft op de waarde die u hebt gekozen, terwijl aanvallen veranderen en de aanbevolen instellingen mee veranderen.
+
+00:14:01.920 --> 00:14:04.080
+Zes maanden later loopt het achter en krijgt u daar geen melding van.
+
+00:14:04.260 --> 00:14:05.980
+U bent verantwoordelijk voor de beoordelingscyclus.
+
+00:14:05.980 --> 00:14:11.140
+Iemand moet dat beleid volgens een vast schema bekijken, de rijkwijten ervan controleren, de lijsten controleren en het vergelijken met de huidige richtlijnen.
+
+00:14:11.260 --> 00:14:15.100
+Als die persoon het team verlaat, verdwijnt de beoordeling met hem of haar mee en ben jij verantwoordelijk voor het incident.
+
+00:14:15.360 --> 00:14:18.880
+Wanneer een hacker een aangepast beleid omzelt, heeft niemand bij Microsoft die instellingen gekozen.
+
+00:14:19.100 --> 00:14:22.600
+Jij hebt dat gedaan. De vraag na het incident draait om een naam en die naam is van jou.
+
+00:14:22.800 --> 00:14:26.260
+Dat zijn de volledige kosten. Het is geen reden om aangepaste beleidsregels te vermijden.
+
+00:14:26.420 --> 00:14:29.800
+Het is juist een reden om elke beleidsregel te behandelen als een klein systeem dat je zelf hebt afgesproken te beheren.
+
+00:14:29.800 --> 00:14:35.660
+Nu de andere kant van de medaille, wie krijgt de strengste bescherming. Daar is de, strikte, instelling voor, niet voor iedereen en niet willekeurig.
+
+00:14:35.760 --> 00:14:41.260
+De mensen die aanvallers betalen, zoals leidinggevenden, omdat hun namengezag uitstralen en hun inboxen gevoelige informatie bevatten.
+
+00:14:41.520 --> 00:14:45.300
+Financieel personeel, met name iedereen die betalingen goedkeurt of bankgegevens wijzigt.
+
+00:14:45.480 --> 00:14:49.560
+IT-beheerders, omdat één gecompromitteerd beheerdersaccount veel meer dan één mailbox kan openen.
+
+00:14:49.700 --> 00:14:53.420
+Hour, omdat zij persoonsgegevens verwerken en de hele dag door bijlagen van onbekenden ontvangen.
+
+00:14:53.600 --> 00:14:57.820
+En iedereen wiens account, als het verloren gaat, een groter probleem veroorzaakt dan dat van één enkele gebruiker.
+
+00:14:57.820 --> 00:15:04.600
+Dit zijn je prioriteitsaccounts. Plaats ze in de, strikte, instelling en je krijgt een strakkere controle, terwijl Microsoft de instellingen blijft beheren.
+
+00:15:04.760 --> 00:15:08.760
+Dat is voor veel huurders een goed antwoord en het maakt aangepaste beleidsregels vaak helemaal overbodig.
+
+00:15:08.900 --> 00:15:12.040
+Er is natuurlijk wel een keerzijde. Strikte regels houden meer post vast.
+
+00:15:12.240 --> 00:15:14.820
+Die gebruikers zullen meer valse positieven zien en dat zullen ze merken.
+
+00:15:15.120 --> 00:15:16.260
+Informeer ze daarom eerst.
+
+00:15:16.460 --> 00:15:23.100
+Een korte notitie waarin wordt uitgelegd waarom hun post iets vaker wordt vastgehouden, kost niets en bespaart je een melding dat de e-mail niet werkt.
+
+00:15:23.400 --> 00:15:26.200
+Nu de discipline die ervoor zorgt dat dit allemaal eerlijk verloopt.
+
+00:15:26.200 --> 00:15:30.140
+Elke afwijking van de standaardinstellingen wordt vastgelegd, absoluut elke afwijking.
+
+00:15:30.280 --> 00:15:37.200
+Een kort verslag met vier velden, wat het aangepaste beleid inhoudt, waarom een standaardbeleid het niet dekt, wie de eigenaar is en een herzieningsdatum.
+
+00:15:37.360 --> 00:15:40.300
+Als je de eigenaar niet kunt invullen, is het beleid nog niet klaar.
+
+00:15:40.440 --> 00:15:43.320
+Als je de reden niet kunt invullen, zou het waarschijnlijk niet moeten bestaan.
+
+00:15:43.500 --> 00:15:48.120
+En als er geen herzieningsdatum is, heb je iets gecreëerd dat langer zal bestaan dan ieders herinnering aan de reden waarom het er is.
+
+00:15:48.280 --> 00:15:51.380
+Dat verslag is ook hoe je de beleidsregels vindt die je nut niet meer verdienen.
+
+00:15:51.380 --> 00:15:55.520
+Loop het bij elke herziening door en stel een simpele vraag, dekt een standaardbeleid dit nu.
+
+00:15:55.700 --> 00:16:00.820
+Soms is het antwoord ja en kunt u het aangepaste beleid verwijderen en zo de onderhoudslast van uw eigen takenlijst halen.
+
+00:16:00.960 --> 00:16:02.260
+De basis is dus gelegd.
+
+00:16:02.600 --> 00:16:08.360
+Voorinstellingen voor de meeste mensen, strikt voor de weinigen met prioriteit en aangepast alleen waar het gerechtvaardigt, gedocumenteerd en beheerd wordt.
+
+00:16:08.520 --> 00:16:10.880
+Maar een basis bepaalt alleen wie welk beleid krijgt.
+
+00:16:11.060 --> 00:16:18.140
+Het vertelt u niet waar tegen het beleid beschermt en er is één aanval die met alleen voorinstellingen niet wordt opgelost, omdat het helemaal niet op een aanval lijkt.
+
+00:16:18.140 --> 00:16:21.500
+Identiteitsfraude. Hoe werken identiteitsfraude aanvallen eigenlijk?
+
+00:16:21.840 --> 00:16:25.060
+Imitatie is niet één truc, maar drie, en ze werken op verschillende manieren.
+
+00:16:25.280 --> 00:16:27.360
+De eerste is het vervalsen van de weergavennaam.
+
+00:16:27.520 --> 00:16:31.540
+De aanvaller maakt een gratis e-mailaccount aan en stelt de weergavennaam in op Sarah Chen CFO.
+
+00:16:31.780 --> 00:16:34.920
+Het adres erachter is een willekeurige reekstekens bij een gratis provider.
+
+00:16:35.140 --> 00:16:38.560
+Maar op een telefoon, in een beperkte inboxweergave, ziet u alleen de naam.
+
+00:16:38.720 --> 00:16:40.800
+Sarah Chen U CFO, dringend.
+
+00:16:40.960 --> 00:16:42.460
+De tweede is het lookalike domein.
+
+00:16:42.460 --> 00:16:49.660
+Hier registreert de aanvaller een domein dat lijkt op het jouwe, met één letter veranderd, een koppelteken toegevoegd en een RN die op het eerste gezicht op een M lijkt.
+
+00:16:49.860 --> 00:16:52.940
+Vervolgens versturen ze e-mails vanaf een echt werkend e-mailadres op dat domein.
+
+00:16:53.080 --> 00:16:57.100
+Het doorstaat alle technische controles omdat de aanvaller de eigenaar is en de records correct heeft ingesteld.
+
+00:16:57.260 --> 00:16:58.960
+De derde is de gecompromitteerde partner.
+
+00:16:59.260 --> 00:17:00.700
+Deze is het moeilijkst te detecteren.
+
+00:17:00.880 --> 00:17:02.520
+Een echte leverancier wordt gehackt.
+
+00:17:02.660 --> 00:17:07.220
+De aanvaller logt in op een echte mailbox, vindt een echt gesprek over een echte factuur en beantwoordt daarin.
+
+00:17:07.360 --> 00:17:10.440
+De afzender is echt, het domein is echt, het gesprek is echt.
+
+00:17:10.440 --> 00:17:12.560
+Alleen de bankgegevens zijn gewijzigd.
+
+00:17:12.640 --> 00:17:14.260
+Kijk nu eens wat deze drie gemeen hebben.
+
+00:17:14.480 --> 00:17:18.220
+Geen malware, geen bijlagen die kunnen worden geactiveerd, geen schadelijke links om te scannen.
+
+00:17:18.420 --> 00:17:21.200
+Vaak staat er niets in de berichttekst behalve een paar simpele zinnen.
+
+00:17:21.380 --> 00:17:24.420
+Kun je onze betaalgegevens bijwerken voor de rit van vrijdag?
+
+00:17:24.600 --> 00:17:26.680
+En daarom glippen ze langs klassieke filters.
+
+00:17:26.920 --> 00:17:32.840
+Een klassiek filter zoekt naar schadelijke inhoud, bekende schadelijke bestanden, bekende schadelijke URL's en een bekende slechte reputatie van de afzender.
+
+00:17:33.000 --> 00:17:34.560
+Maar hier is niets schadelijks te vinden.
+
+00:17:34.760 --> 00:17:36.700
+De tekst is netjes, het verzoek is doorsnee.
+
+00:17:36.700 --> 00:17:40.940
+De enige leugen gaat over wie het verzoek doet en die leugen zit hem in de relatie, niet in het bericht zelf.
+
+00:17:41.100 --> 00:17:42.620
+Dus de inhoudscontrole slaagt.
+
+00:17:42.800 --> 00:17:44.720
+De bijlagecontrole heeft niets te controleren.
+
+00:17:44.880 --> 00:17:48.940
+De linkcontrole heeft niets te scannen en de e-mail komt in de inbox terecht, net als alle andere berichten van die dag.
+
+00:17:49.120 --> 00:17:50.480
+Dan is de uitkomst financieel.
+
+00:17:50.700 --> 00:17:52.840
+Dit is een business e-mail compromise, BEC.
+
+00:17:53.220 --> 00:17:55.620
+De aanvaller is niet uit op een wachtwoord of een toegangspunt.
+
+00:17:55.800 --> 00:17:59.080
+Ze willen geld en ze willen dat het wordt overgemaakt door een mens die gelooft dat het verzoek echt is.
+
+00:17:59.080 --> 00:18:05.740
+Een bankoverschrijving, een gewijzigd bankrekeningnummer in een leveranciersdossier, cadeaubonnen gekocht voor een klant, salarisbetalingen omgeleid naar een nieuwe rekening.
+
+00:18:05.860 --> 00:18:07.140
+Er is geen exploit nodig.
+
+00:18:07.360 --> 00:18:10.760
+Er is één goedkeurder nodig, een drukke middag en een bericht dat geloofwaardig klinkt.
+
+00:18:10.840 --> 00:18:14.380
+En zodra de overschrijving is goedgekeurd, is hersteltraag, onzeker en vaak onmogelijk.
+
+00:18:14.540 --> 00:18:17.180
+Dus hoe beschermt een filter zich tegen iets zonder schadelijke inhoud?
+
+00:18:17.360 --> 00:18:21.860
+Het heeft een ander soort kennis nodig, niet wat er in het bericht staat, maar wie normaal gesproken e-mails naar wie stuurt.
+
+00:18:22.060 --> 00:18:23.740
+Dat is wat Mailbox Intelligence doet.
+
+00:18:23.740 --> 00:18:31.980
+De vendor houdt bij hoe de e-mail van elke gebruiker zich in de loop van de tijd gedraagt, wie ze mailen, wie hen mailt, hoe vaak, welke afzenders een antwoord krijgen en welke worden genegeerd.
+
+00:18:32.140 --> 00:18:35.480
+Op basis daarvan bouwt het een kaart van de echte contacten van elke persoon.
+
+00:18:35.680 --> 00:18:37.300
+Bedenk eens wat die kaart mogelijk maakt.
+
+00:18:37.460 --> 00:18:43.620
+Als Sarah Chan je nog nooit heeft geschreven en je ontvangt een bericht dat zogenaamd van Sarah Chan afkomstig is, maar van een adres waarmee je nog nooit e-mail hebt uitgewisseld, dan klopt er iets niet.
+
+00:18:43.760 --> 00:18:44.660
+De naam is bekend.
+
+00:18:44.820 --> 00:18:45.680
+Het patroon niet.
+
+00:18:45.880 --> 00:18:49.200
+Het systeem ziet de discrepantie omdat het weet wie je daadwerkelijke contacten zijn.
+
+00:18:49.380 --> 00:18:50.620
+Het werkt ook andersom.
+
+00:18:50.620 --> 00:18:57.060
+Als een afzender je echt elke week spreekt, kan de vendor die relatie vertrouwen, waardoor er minder valse positieven zijn voor legitieme e-mails.
+
+00:18:57.300 --> 00:18:59.080
+En dit is de structurele verschuiving.
+
+00:18:59.280 --> 00:19:01.640
+De oude detectievraag was, is dit bericht verdacht?
+
+00:19:02.040 --> 00:19:04.840
+Solliciteer nu op dijgman-carrière.de
+
+00:19:04.840 --> 00:19:12.920
+Klaar voor 10 dagen vol Microsoft 365, Copilot, AI, Azure en de mensen die de toekomst van werk vormgeven.
+
+00:19:13.360 --> 00:19:17.800
+In januari is M365, kom terug en we pakken het groter aan.
+
+00:19:17.800 --> 00:19:24.100
+Doe mee aan live-sessies, praktijkdemonstraties en praktische kennis van MVP's en experts uit de hele wereld.
+
+00:19:24.280 --> 00:19:27.040
+Geen generieke slides, geen eindeloze modewoorden.
+
+00:19:27.280 --> 00:19:28.980
+We gaan de echte uitdagingen aan.
+
+00:19:29.260 --> 00:19:34.460
+Copilot studio, AI agents, fabric, beveiliging, governance en automatisering.
+
+00:19:35.020 --> 00:19:40.420
+Of je nu een IT-professional, ontwikkelaar of bedrijfsleider bent, er zijn sessies speciaal voor jou.
+
+00:19:40.420 --> 00:19:46.040
+Gedurende 10 volle dagen kun je verschillende technologieën verkennen en in contact komen met een wereldwijde community.
+
+00:19:46.320 --> 00:19:49.920
+Kijk live mee en neem praktische inzichten mee terug naar je organisatie.
+
+00:19:50.400 --> 00:19:54.620
+Januari 2027, 10 dagen, 1 Microsoft Community.
+
+00:19:55.120 --> 00:19:56.660
+Registratie is nu geopend.
+
+00:19:57.400 --> 00:20:01.300
+Ga naar m365com.net en verzeker je plek vandaag nog.
+
+00:20:02.120 --> 00:20:04.380
+Dat is m365com.net.
+
+00:20:04.380 --> 00:20:10.280
+Meld je nu aan op m365com.net en we zien je live in januari.
+
+00:20:10.480 --> 00:20:13.060
+Die vraag gaat hier niet op, omdat de boodschap niet slecht is.
+
+00:20:13.240 --> 00:20:13.940
+Hij is helder.
+
+00:20:14.180 --> 00:20:16.720
+De nieuwe vraag is, is deze boodschap wel wie hij beweert te zijn?
+
+00:20:16.900 --> 00:20:18.260
+Komt de naam overeen met het adres?
+
+00:20:18.460 --> 00:20:20.000
+Komt het adres overeen met de geschiedenis?
+
+00:20:20.180 --> 00:20:22.380
+Komt het domein overeen met iets wat een echt contact zou gebruiken?
+
+00:20:22.540 --> 00:20:24.680
+Is deze afzender iemand met wie deze gebruiker ooit heeft gesproken?
+
+00:20:24.880 --> 00:20:26.300
+Dat is identiteit, niet inhoud.
+
+00:20:26.300 --> 00:20:28.940
+En het filter kan daar alleen antwoord op geven als het weet wie er toe doet.
+
+00:20:29.100 --> 00:20:29.920
+Hier zit de crux.
+
+00:20:30.140 --> 00:20:32.960
+Mailbox Intelligence analyseert contactpatronen van al je gebruikers,
+
+00:20:32.960 --> 00:20:36.100
+maar kan niet raden welke 300 namen het meeste moeite waard zijn om te beschermen
+
+00:20:36.100 --> 00:20:38.800
+of van welke partnerdomein je crediteurenadministratie afhankelijk is.
+
+00:20:38.960 --> 00:20:42.680
+Het kan niet weten dat een lookalike van een bepaalde leverancier een echte bedreiging vormt,
+
+00:20:42.760 --> 00:20:46.080
+omdat het niet weet dat die leverancier degene is naar wie je elke maand geld overmaakt.
+
+00:20:46.280 --> 00:20:47.240
+Dat deel komt van jou.
+
+00:20:47.560 --> 00:20:49.740
+Detectie hangt af van wat je het systeem vertelt te beschermen,
+
+00:20:49.920 --> 00:20:51.480
+en dat is de instelling waar we het nu over hebben.
+
+00:20:51.640 --> 00:20:53.420
+De structuur van een anti-phishingbeleid.
+
+00:20:53.420 --> 00:20:56.680
+Open een anti-phishingbeleid in het portaal en je vindt een heleboel schakelaars.
+
+00:20:56.840 --> 00:20:59.700
+Het lijkt op een instellingenpagina, maar je kunt het beter lezen als een plattegrond.
+
+00:20:59.880 --> 00:21:01.900
+Elke instelling is gericht op één specifieke aanval,
+
+00:21:02.100 --> 00:21:04.240
+en als je eenmaal weet welke, worden de keuzes eenvoudiger.
+
+00:21:04.460 --> 00:21:05.860
+Begin met de phishingdrempel.
+
+00:21:06.100 --> 00:21:06.900
+Vier niveaus.
+
+00:21:07.180 --> 00:21:10.000
+Standaard, agressief, agressiever, zeer agressief.
+
+00:21:10.160 --> 00:21:13.180
+Met deze instelling bepaalt u hoe snel Defender een bericht als verdacht beschouwt
+
+00:21:13.180 --> 00:21:14.960
+wanneer de machine learning modellen niet zeker zijn.
+
+00:21:15.200 --> 00:21:17.360
+Standaard wordt er alleen actie ondernomen in duidelijke gevallen.
+
+00:21:17.360 --> 00:21:19.480
+Elke volgende stap gaat verder met zwakker bewijs.
+
+00:21:19.600 --> 00:21:23.100
+Dat vangt meer echte verdachteberichten, maar ook meer legitieme e-mails die er toevallig vreemd uitzien.
+
+00:21:23.260 --> 00:21:26.340
+De afweging is dus bij elke stap hetzelfde, u koopt bescherming tegen valse positieven.
+
+00:21:26.480 --> 00:21:29.120
+We zullen een hele sectie wijden aan hoe u deze instelling veilig kunt aanpassen.
+
+00:21:29.340 --> 00:21:30.920
+Dan de instellingen voor identiteitsfraude.
+
+00:21:31.140 --> 00:21:33.300
+Deze bestaan uit drie onderdelen die verschillende dingen voorkomen.
+
+00:21:33.540 --> 00:21:37.380
+Bescherming tegen gebruikersfraude gebruikt een lijst met name die u kiest en controleert op iedereen die erop lijkt.
+
+00:21:37.640 --> 00:21:40.040
+Dezelfde weergave naam, nauwe varianten van de naam.
+
+00:21:40.220 --> 00:21:42.980
+Dit is uw antwoord op de nep Sarah Chen van een gratis e-mailaccount.
+
+00:21:43.140 --> 00:21:47.240
+Bescherming tegen domeinfraude gebruikt een lijst met domeinen, die van uzelf en anderen, en controleert op gelijkende domeinen.
+
+00:21:47.380 --> 00:21:49.280
+De verwisselde letter, het extra koppelteken.
+
+00:21:49.280 --> 00:21:52.140
+Dit is uw antwoord op een domein dat voor een bepaald doel is geregistreerd.
+
+00:21:52.320 --> 00:21:55.520
+Mailbox Intelligence is het derde onderdeel en maakt de andere twee slimmer.
+
+00:21:55.720 --> 00:21:58.280
+Het maakt gebruik van de contactkaart die we zojuist hebben besproken.
+
+00:21:58.500 --> 00:22:02.820
+Wanneer deze functie is ingeschakeld, kunnen impersonatie uitspraken rekening houden met wie uw gebruikers daadwerkelijk communiceren,
+
+00:22:02.980 --> 00:22:06.440
+zodat een vertrouwd, vast contact niet wordt aangemerkt als verdacht, terwijl een onbekende met een bekende naam dat wel wordt.
+
+00:22:06.560 --> 00:22:09.240
+Er is ook een optie voor mailbox intelligentie die nog verder gaat.
+
+00:22:09.480 --> 00:22:14.860
+Deze voert impersonatiecontroles uit op de afzenders in de contactgeschiedenis van elke gebruiker, niet alleen op uw zelf samengestelde lijst.
+
+00:22:14.860 --> 00:22:19.220
+Dat geeft u een bereik dat verder gaat dan 300 namen, nu de laag die werkt zonder enige lijst.
+
+00:22:19.320 --> 00:22:20.380
+Spoofing Intelligentie
+
+00:22:20.380 --> 00:22:22.500
+Spoofing is iets anders dan impersonatie.
+
+00:22:22.720 --> 00:22:25.440
+Bij impersonatie verstuurt de aanvaller vanaf een nepadres.
+
+00:22:25.660 --> 00:22:28.520
+Bij spoofing vervalst de aanvaller het werkelijke afzenderadres,
+
+00:22:28.760 --> 00:22:33.660
+zodat de e-mail beweert afkomstig te zijn van uw echte domein of dat van een echte partner, zonder daar recht op te hebben.
+
+00:22:33.900 --> 00:22:38.080
+Spoofing Intelligentie controleert of een afzender gemachtigd is om te verzenden voor het domein dat hij claimt.
+
+00:22:38.240 --> 00:22:43.140
+Deze controle is gebaseerd op de onderliggende authenticatie records SPF, DKIM en DMARC.
+
+00:22:43.140 --> 00:22:46.240
+Wanneer deze records zijn gepubliceerd en correct zijn, is de uitkomst duidelijk.
+
+00:22:46.400 --> 00:22:48.940
+Wanneer ze ontbreken of onvolledig zijn, moet de verdediger gissen.
+
+00:22:49.100 --> 00:22:51.600
+We zullen die gegevens in een paar volgende paragrafen uitgebreid bespreken,
+
+00:22:51.780 --> 00:22:54.220
+maar weet nu alvast dat deze instelling alleen zo goed is als de DNS erachter.
+
+00:22:54.400 --> 00:22:56.360
+Dan is er nog het gedeelte dat gebruikers daadwerkelijk zien.
+
+00:22:56.700 --> 00:22:57.100
+Veiligheidstips
+
+00:22:57.100 --> 00:23:02.140
+Veiligheidstips voor het eerste contact verschijnen wanneer iemand e-mail ontvangt van een afzender waarmee zelden of nooit e-mail is uitgewisseld.
+
+00:23:02.220 --> 00:23:03.480
+Een korte banner geeft dit aan.
+
+00:23:03.620 --> 00:23:06.020
+Het lijkt misschien onbelangrijk, maar denk aan de factuurfraude.
+
+00:23:06.020 --> 00:23:08.780
+De aanvaller is een nieuwe afzender die zich voordoet als een bekende.
+
+00:23:09.000 --> 00:23:12.740
+Die banner is de enige zichtbare aanwijzing dat er iets niet klopt met deze persoon.
+
+00:23:12.940 --> 00:23:16.160
+Precies op het moment dat een mens besluit of hij of zij actie moet ondernemen.
+
+00:23:16.640 --> 00:23:19.700
+Indicatoren voor niet-geverifieerde afzenders werken op dezelfde manier.
+
+00:23:19.940 --> 00:23:22.220
+Wanneer een bericht de authenticatiecontrole niet doorstaat,
+
+00:23:22.340 --> 00:23:26.700
+kan Outlook de afzender markeren met een vraagteken op de profielfoto en het werkelijke verzendadres weergeven.
+
+00:23:26.900 --> 00:23:30.400
+Dat helpt bij de truc met de weergave naam, omdat het echte adres dan tevoorschijn komt.
+
+00:23:30.400 --> 00:23:32.320
+Geen van deze functies blokkeert iets.
+
+00:23:32.520 --> 00:23:36.460
+Ze informeren, maar het kost niets om ze in te schakelen en ze zijn direct gericht op het moment van de beslissing.
+
+00:23:36.600 --> 00:23:37.560
+Dus hier is de kaart in het kort.
+
+00:23:37.680 --> 00:23:39.260
+Bescherming tegen vervalste weergave namen.
+
+00:23:39.360 --> 00:23:42.040
+Bescherming tegen gebruikersimitatie en veiligheidstips voor het eerste contact.
+
+00:23:42.280 --> 00:23:43.440
+Domeinen die op elkaar lijken.
+
+00:23:43.580 --> 00:23:44.980
+Bescherming tegen domeinvervalsing.
+
+00:23:45.280 --> 00:23:46.520
+Vervalste afzenderadressen.
+
+00:23:46.740 --> 00:23:48.560
+Detectie van spoofing met authenticatie.
+
+00:23:49.120 --> 00:23:49.840
+Gecompromitteerde partners.
+
+00:23:50.100 --> 00:23:53.900
+Mailbox informatie omdat het relatiepatroon kan veranderen, zelfs als het adres echt is.
+
+00:23:54.080 --> 00:23:56.320
+En grensgevallen zonder duidelijke aanwijzingen.
+
+00:23:56.440 --> 00:23:57.040
+De drempel.
+
+00:23:57.240 --> 00:23:58.440
+Elke instelling heeft een doel.
+
+00:23:58.440 --> 00:24:01.680
+Als je de aanvaller niet kunt identificeren, moet je de instelling waarschijnlijk niet wijzigen.
+
+00:24:01.840 --> 00:24:03.760
+Maar er is één ding dat hieraan ten grondslag ligt.
+
+00:24:04.040 --> 00:24:06.900
+Gebruikers- en domeinbescherming beschermen alleen de namen die je eraan geeft.
+
+00:24:07.060 --> 00:24:09.860
+Een perfect beleid met de verkeerde lijst beschermt de verkeerde mensen.
+
+00:24:10.080 --> 00:24:12.800
+De instellingen werken dus alleen als de beschermde lijsten kloppen.
+
+00:24:12.960 --> 00:24:15.760
+En het correct samenstellen van die lijsten is een eigen beslissing.
+
+00:24:16.080 --> 00:24:17.600
+Beschermde gebruikers en domeinen.
+
+00:24:17.820 --> 00:24:18.900
+Kiezen wie beschermd wordt.
+
+00:24:19.080 --> 00:24:20.320
+Hier is de eerste beperking.
+
+00:24:20.540 --> 00:24:21.800
+Je kunt niet iedereen beschermen.
+
+00:24:21.940 --> 00:24:23.960
+De lijst met gebruikersvervalsing heeft een maximum.
+
+00:24:24.180 --> 00:24:27.480
+In het antifishingbeleid kun je maximaal 350 gebruikers per beleid toevoegen.
+
+00:24:27.480 --> 00:24:29.600
+Dat klinkt als veel, totdat je het probeert te vullen.
+
+00:24:29.740 --> 00:24:33.640
+Een bedrijf met 5000 mensen heeft veel meer dan 350 namen die iemand zou kunnen vervalsen.
+
+00:24:33.760 --> 00:24:35.080
+En dat is het punt van de limiet.
+
+00:24:35.220 --> 00:24:38.680
+Elke naam op de lijst is een naam die de beveiliging controleert bij elk inkomend bericht.
+
+00:24:38.880 --> 00:24:41.440
+Voeg er te veel namen aan toe en de lijst verliest zijn betekenis.
+
+00:24:41.600 --> 00:24:45.620
+Je behandelt iedereen weer als even belangrijk, wat hetzelfde is als niemand als belangrijk beschouwen.
+
+00:24:45.780 --> 00:24:50.420
+Erger nog, je krijgt meer valse positieven bij namen die op elkaar lijken en je team zal de waarschuwingssignalen gaan negeren.
+
+00:24:50.580 --> 00:24:52.020
+De lijst is dus geen adresboek.
+
+00:24:52.020 --> 00:24:56.340
+Het is een korte lijst met namen die een aanvaller het meest zou kunnen gebruiken door te doen alsof ze op de lijst thuishoren.
+
+00:24:56.520 --> 00:25:00.580
+Begin met de directie, de CEO, de CFO, de bestuursleden die daadwerkelijk e-mails versturen.
+
+00:25:00.760 --> 00:25:04.420
+Hun namen stralen autoriteit uit en een verzoek in hun stem wordt snel beantwoord.
+
+00:25:04.620 --> 00:25:10.120
+Dan de financiële goedkeurders, iedereen die een betaling vrijgeeft, de bankgegevens van een leverancier wijzigt of een factuur goedkeurt.
+
+00:25:10.320 --> 00:25:15.260
+Dit zijn de mensen die het valse verzoek ontvangen, maar het zijn ook de namen die aanvallers gebruiken om hun eigen personeel aan te vallen.
+
+00:25:15.260 --> 00:25:20.380
+Auer hoort er ook bij. Wijzigingen in de salarisadministratie en verzoeken om persoonsgegevens zijn favoriete lokmiddelen.
+
+00:25:20.560 --> 00:25:23.400
+En Auer directeur is een titel die mensen zonder meer opvolgen.
+
+00:25:23.620 --> 00:25:24.940
+Dan de IT-beheerders.
+
+00:25:25.140 --> 00:25:29.560
+Een bericht van de helpdesk-medewerker met het verzoek om een wachtwoord te resetten of een goedkeuringsprompt werkt,
+
+00:25:29.680 --> 00:25:31.840
+omdat medewerkers verwachten van die functie iets te horen.
+
+00:25:32.020 --> 00:25:38.680
+En tot slot, iedereen die betalingen of toegang autoriseert, inkoopmanagers, juridisch adviseurs, de assistent die de inbox van de CEO beheert.
+
+00:25:38.820 --> 00:25:43.200
+Als een appversie van die persoon geld zou kunnen overmaken of een deur zou kunnen openen, staat diegene op de lijst.
+
+00:25:43.200 --> 00:25:47.660
+Nu de domeinen. Bescherming tegen domeinvervalsing werkt op dezelfde manier, maar met een andere focus.
+
+00:25:47.900 --> 00:25:49.840
+Uw eigen domeinen komen als eerste aan de beurt.
+
+00:25:50.000 --> 00:25:53.860
+Alles wat u bezit, inclusief de oude domeinen van eerdere overnames en de domeinen die niemand gebruikt voor e-mails.
+
+00:25:54.140 --> 00:25:56.760
+Aanvallers zijn dol op een lookalike van een domein dat u half bent vergeten.
+
+00:25:56.900 --> 00:26:00.340
+Als u de optie hebt toegevoegd om alle domeinen die u bezit in de tenant te beschermen, is dat prima.
+
+00:26:00.560 --> 00:26:02.640
+Maar dat dekt alleen wat op uw naam is geregistreerd.
+
+00:26:02.800 --> 00:26:06.780
+De tweede groep bestaat uit de externe domeinen waar uw bedrijf van afhankelijk is, uw belangrijkste leveranciers,
+
+00:26:06.940 --> 00:26:09.720
+de partners die uw facturen sturen, de bank, de salarisverwerker.
+
+00:26:09.720 --> 00:26:13.700
+Dit zijn de domeinen die een aanvaller zou klonen om uw crediteurenadministratie te bereiken,
+
+00:26:13.900 --> 00:26:15.720
+omdat uw medewerker zal e-mail van hen verwachten.
+
+00:26:15.900 --> 00:26:18.880
+Je kunt een beperkt aantal aangepaste domeinen in het beleid beschermen,
+
+00:26:19.080 --> 00:26:21.200
+dus kies de domeinen waar een nep-account je geld zou kosten.
+
+00:26:21.440 --> 00:26:24.820
+Denk na over waar je betalingen daadwerkelijk naartoe gaan, niet over welke merken je herkent.
+
+00:26:24.980 --> 00:26:26.220
+Hoe maak je dan de juiste keuze?
+
+00:26:26.420 --> 00:26:27.760
+Dit is de fout die ik het vaakst zie.
+
+00:26:27.900 --> 00:26:30.720
+De beheerder opent het organigram, zoekt de top van de hiërarchie op en voegt die namen toe,
+
+00:26:30.860 --> 00:26:32.480
+CEO, vicepresidenten, directeuren.
+
+00:26:32.620 --> 00:26:34.720
+Het lijkt logisch, maar het is onvolledig.
+
+00:26:35.060 --> 00:26:36.380
+Risico's volgen niet het organigram.
+
+00:26:36.620 --> 00:26:39.700
+Een junior medewerker crediteurenadministratie die betalingen kan vrijgeven,
+
+00:26:39.860 --> 00:26:41.740
+is een beter doelwit dan een vicepresident die dat niet kan.
+
+00:26:41.880 --> 00:26:46.060
+Een gedeelde mailbox voor wijzigingen in leveranciersbankgegevens is belangrijker dan de helft van het managementteam.
+
+00:26:46.220 --> 00:26:47.600
+Haal de lijst dus uit echte data.
+
+00:26:47.880 --> 00:26:50.260
+Vraag de financiële afdeling wie daadwerkelijk betalingen vrijgeeft.
+
+00:26:50.460 --> 00:26:52.780
+Vraag de inkoopafdeling welke leveranciers je het meest betaalt.
+
+00:26:52.940 --> 00:26:54.220
+Kijk naar je eigen detecties.
+
+00:26:54.460 --> 00:26:57.860
+Welke namen verschijnen als pogingen tot imitatie in Threat Explorer en de quarantaine?
+
+00:26:57.860 --> 00:27:00.600
+Wie wordt het doelwit van nep-accounts die het geprobeerd hebben en gefaald?
+
+00:27:00.800 --> 00:27:03.180
+Die aanvallers hebben je al verteld wie zij belangrijk vinden.
+
+00:27:03.480 --> 00:27:04.220
+Begrijp de hint.
+
+00:27:04.400 --> 00:27:05.400
+En dan is er nog de tijd.
+
+00:27:05.580 --> 00:27:08.260
+Een lijst die bij de implementatie wordt opgebouwd, begint dezelfde dag nog te verouderen.
+
+00:27:08.400 --> 00:27:09.380
+Mensen veranderen van rol.
+
+00:27:09.580 --> 00:27:11.960
+Iemand gaat naar de financiële afdeling en begint facturen goed te keuren.
+
+00:27:12.120 --> 00:27:14.800
+Een leidinggevende vertrekt en zijn of haar naam blijft twee jaar op de lijst staan.
+
+00:27:14.960 --> 00:27:16.140
+Een leverancier wordt vervangen.
+
+00:27:16.360 --> 00:27:18.040
+Nieuwe domeinen komen er bij na een overname.
+
+00:27:18.340 --> 00:27:19.780
+Controleer de lijst daarom regelmatig.
+
+00:27:19.940 --> 00:27:21.260
+Eens per kwartaal is een goede manier.
+
+00:27:21.520 --> 00:27:22.880
+Controleer wie er nog steeds op de lijst staat,
+
+00:27:22.880 --> 00:27:26.060
+wie er nieuw is in een goedkeuringsrol en via welke partnerdomeinen uw betalingen nu lopen.
+
+00:27:26.220 --> 00:27:29.380
+Het is een klusje van een uur en het maakt het verschil tussen het beschermen van de echte doelen
+
+00:27:29.380 --> 00:27:31.400
+en het verdedigen van het organigram van vorig jaar.
+
+00:27:31.580 --> 00:27:33.980
+Maar zelfs een perfecte lijst is afhankelijk van iets anders.
+
+00:27:34.780 --> 00:27:37.460
+Impersonatiecontroles werken alleen goed als de verdediger de authenticatiegegevens
+
+00:27:37.460 --> 00:27:38.760
+achter elk domein kan vertrouwen.
+
+00:27:38.880 --> 00:27:42.180
+En die gegevens bevinden zich in DNS, een niveau lager dan dit alles.
+
+00:27:43.020 --> 00:27:46.660
+SPF, DKIM, DMARC, de laag onder de laag.
+
+00:27:46.820 --> 00:27:49.020
+Elke impersonatiecontrole begint met één vraag.
+
+00:27:49.160 --> 00:27:51.220
+Kan ik het afzenderadres van dit bericht vertrouwen?
+
+00:27:51.220 --> 00:27:54.000
+Als het antwoord nee is, wordt alles wat erop is gebouwd zwakker.
+
+00:27:54.160 --> 00:27:56.840
+Beveilig de gebruikerslijsten, domijnlijsten, mailboxinformatie,
+
+00:27:57.020 --> 00:27:58.400
+ze zijn allemaal afhankelijk van dat antwoord.
+
+00:27:58.560 --> 00:28:01.440
+De kwaliteit van antifishing hangt dus af van domeinauthenticatie.
+
+00:28:01.620 --> 00:28:05.200
+En authenticatie vindt plaats in DNS, volledig buiten het Defenderportaal.
+
+00:28:05.400 --> 00:28:07.140
+Drie records, elk bewijst iets anders.
+
+00:28:07.400 --> 00:28:10.280
+SPF geeft aan welke servers namens een domein e-mail mogen verzenden.
+
+00:28:10.460 --> 00:28:12.960
+Je publiceert een lijst met goedgekeurde verzendbronnen in DNS.
+
+00:28:13.240 --> 00:28:16.900
+Wanneer een bericht aankomt, controleert de ontvangende partij of de server die het heeft verzonnen op die lijst staat.
+
+00:28:17.120 --> 00:28:18.980
+Dit bewijst dat het verzendpad was toegestaan.
+
+00:28:18.980 --> 00:28:21.900
+Wat het niet bewijst, is de naam die de gebruiker in de van regel ziet.
+
+00:28:22.320 --> 00:28:23.700
+DKIM voegt een handtekening toe.
+
+00:28:23.860 --> 00:28:27.580
+De verse dende server ondertekent elk bericht met een privésleutel en de publieke sleutel staat in DNS.
+
+00:28:27.840 --> 00:28:29.320
+De ontvanger controleert de handtekening.
+
+00:28:29.520 --> 00:28:33.340
+Als deze overeenkomt, is het bericht niet gewijzigd tijdens de verzending en heeft het ondertekenende domein daadwerkelijk geautoriseerd.
+
+00:28:33.680 --> 00:28:35.640
+DKIM bewijst dus de integriteit en de herkomst.
+
+00:28:36.220 --> 00:28:37.300
+DMARC verbindt deze twee.
+
+00:28:37.500 --> 00:28:42.460
+Het controleert of SPF of DKIM geslaagd is en of het geslaagde domein overeenkomt met het van adres dat de gebruiker daadwerkelijk ziet.
+
+00:28:42.640 --> 00:28:44.360
+Die overeenkomst wordt alignment genoemd.
+
+00:28:44.360 --> 00:28:47.480
+Vervolgens vertelt DMARC de ontvangers wat ze moeten doen als de controle mislukt.
+
+00:28:47.640 --> 00:28:49.120
+Niets, quarantaine of weigeren.
+
+00:28:49.280 --> 00:28:50.400
+SPF bewijst dus het pad.
+
+00:28:50.540 --> 00:28:51.980
+DKIM verbetert de handtekening.
+
+00:28:52.380 --> 00:28:55.820
+DMARC bewijst dat de zichtbare afzender overeenkomt met beide en geeft uw beleid voor fouten aan.
+
+00:28:55.960 --> 00:28:57.700
+Maar hoe interpreteert Microsoft dit allemaal?
+
+00:28:57.920 --> 00:29:02.200
+Het combineert de resultaten tot één oordeel, genaamd samengestelde authenticatie of comp-out.
+
+00:29:02.400 --> 00:29:06.100
+Defender kijkt niet alleen naar SPF, DKIM en DMARC afzonderlijk.
+
+00:29:06.100 --> 00:29:10.960
+Het combineert ze met andere signalen, zoals de reputatie en geschiedenis van de afzender, en produceert een geslaagd of mislukt resultaat.
+
+00:29:10.960 --> 00:29:14.600
+U ziet dit in de berichthedders. Een geslaagd betekent dat de afzender is wie hij beweert te zijn.
+
+00:29:14.760 --> 00:29:17.620
+Een mislukt betekent dat dit niet het geval is of dat defender dit niet kan bevestigen.
+
+00:29:17.780 --> 00:29:19.980
+En een mislukt leidt niet altijd tot dezelfde actie.
+
+00:29:20.160 --> 00:29:26.380
+Wat er vervolgens gebeurt hangt af van uw beleid, of het versedende domein een DMARC-beleid publiceert en hoe het domein zich verhoudt tot uw tenant.
+
+00:29:26.580 --> 00:29:29.460
+Een fout van een domein met een afwijzingsbeleid wordt streng behandeld.
+
+00:29:29.460 --> 00:29:33.800
+Een fout van een domein zonder beleid zorgt ervoor dat de vendor minder sterk bewijsmateriaal meeweegt.
+
+00:29:34.020 --> 00:29:35.860
+Daarom zijn uw eigen gegevens zo belangrijk.
+
+00:29:35.860 --> 00:29:42.040
+Als uw domein een zwak of ontbrekend DMARC-beleid heeft, kan een aanvaller uw adres vervalsen en is er op protocolniveau niets dat dit tegenhoudt.
+
+00:29:42.120 --> 00:29:44.060
+De vendor moet terugvallen op zijn eigen modellen.
+
+00:29:44.260 --> 00:29:50.740
+Als u een strikt beleid publiceert, wordt de vervalsde e-mail direct geweigerd en kan iedereen die deze binnen uw bedrijf of bij uw partner ontvangt deze afwijzen.
+
+00:29:50.860 --> 00:29:53.100
+Hoe bereikt u dit zonder uw eigen e-mailverkeer te verstoren?
+
+00:29:53.100 --> 00:29:57.000
+U werkt stapsgewijs. Begin met monitoren wat een DMARC-beleid van geen inhoud.
+
+00:29:57.200 --> 00:30:01.200
+Niets wordt geblokkeerd. U verzamelt alleen rapporten met alle bronnen die e-mail versturen namens uw domein.
+
+00:30:01.200 --> 00:30:06.380
+Daar vindt u het marketingplatform waar IT niets over heeft gehoord, het oude facturatiesysteem, de vergeten applicatieserver.
+
+00:30:06.620 --> 00:30:12.560
+Los deze problemen eerst op, voeg ze toe aan SPF, schakel DKIM-ondertekening voor ze in en hou de rapporten in de gaten totdat het legitieme verkeer wordt doorgelaten.
+
+00:30:12.740 --> 00:30:15.980
+Ga vervolgens over naar quarantaine. E-mail die niet wordt doorgelaten, wordt vastgehouden.
+
+00:30:16.160 --> 00:30:19.640
+Begin met een gedeeltelijke uitrol, een percentage van de e-mail en breed dit uit naarmate de rapporten schoonblijven.
+
+00:30:19.760 --> 00:30:22.720
+Tot slot, weigeren. E-mail die niet wordt doorgelaten, wordt direct geweigerd.
+
+00:30:22.840 --> 00:30:26.960
+Dat is de eindtoestand. Het is ook de plek waar fouten duur uitpakken, dus sla geen stappen over om dit te bereiken.
+
+00:30:26.960 --> 00:30:32.400
+Nu de inkomende kant, want het werkt ook andersom. Uw partners publiceren ook records en velen van hen doen dat slecht.
+
+00:30:32.560 --> 00:30:39.340
+Een leverancier stuurt u legitieme facturen vanuit een systeem dat niet in hun SPF-record staat of zonder DKIM-handtekening, waardoor hun e-mail de authenticatie niet doorstaat.
+
+00:30:39.460 --> 00:30:44.020
+Defender ziet een fout en behandelt deze als verdacht. Aan uw kant verschijnt dit als een vals positief.
+
+00:30:44.160 --> 00:30:49.800
+De factuur komt in quarantaine. De afdeling crediteurenadministratie dient een ticket in en de eerste reactie is om de leverancier op de whitelist te zetten,
+
+00:30:49.940 --> 00:30:53.580
+maar de werkelijke fout zit in de DNS van de leverancier en de betere oplossing is om hen daarover te informeren.
+
+00:30:53.580 --> 00:30:58.900
+Authenticatie geeft het beleid dus een solide basis en hiëten daarin verschijnen als ruis waar u doorheen moet filteren.
+
+00:30:59.060 --> 00:31:05.420
+Dit brengt ons bij de knop die de meeste beheerders liever niet aanraken, omdat het verhogen ervan kosten met zich meebrengt die u zult merken in de wachtrij van uw helpdesk.
+
+00:31:05.500 --> 00:31:09.540
+De phishing-drempel. Phishing-drempels, agressief zonder de e-mail te verstoren.
+
+00:31:09.780 --> 00:31:13.580
+Vier niveaus, standaard, agressief, agressiever, zeer agressief.
+
+00:31:13.720 --> 00:31:17.760
+De instelling staat in het anti-phishing-beleid en de namen geven de richting aan, maar niet te kosten.
+
+00:31:17.760 --> 00:31:19.420
+Laten we het daarom even uitleggen.
+
+00:31:19.600 --> 00:31:22.840
+Standaard is de standaardinstelling. Deze treed in werking wanneer de modellen voldoende zekerheid hebben.
+
+00:31:22.980 --> 00:31:24.300
+Elke stap hoger verlaagt de drempel.
+
+00:31:24.500 --> 00:31:26.160
+Agressief treed in werking bij matig bewijs.
+
+00:31:26.320 --> 00:31:28.140
+Agressiever treed in werking bij zwakker bewijs.
+
+00:31:28.300 --> 00:31:31.060
+Meest agressief treed in werking bij vrijwel elk signaal dat op phishing lijkt.
+
+00:31:31.200 --> 00:31:33.260
+Maar wat betekent in werking treden, hier nu precies?
+
+00:31:33.440 --> 00:31:35.780
+De drempel verandert niet wat het beleid doet met een phishing-signaal.
+
+00:31:35.920 --> 00:31:38.420
+Het verandert hoeveel e-mails überhaupt als phishing worden beschouwd.
+
+00:31:38.540 --> 00:31:41.560
+Een bericht dat bij standaard als twijfelgeval wordt beoordeeld, wordt bezorgd.
+
+00:31:41.560 --> 00:31:44.560
+Hetzelfde bericht wordt bij een hogere drempel behandeld als een phishing-controverse,
+
+00:31:44.780 --> 00:31:49.200
+waarna de bijbehorende actie wordt uitgevoerd, quarantaine, verplaatsen naar spam of wat uw beleid ook voorschrijft.
+
+00:31:49.340 --> 00:31:51.480
+Het verhogen van de drempel vergroot dus het vangnet.
+
+00:31:51.640 --> 00:31:52.880
+U vangt meer echte aanvallen.
+
+00:31:53.040 --> 00:31:55.560
+U vangt ook meer legitieme e-mails die er toevallig op lijken.
+
+00:31:55.720 --> 00:31:59.020
+Een factuur van een leverancier met een vreemde link, een nieuwsbrief met een tracking redirect,
+
+00:31:59.280 --> 00:32:00.540
+een nieuwe afzender van een nieuwe partner.
+
+00:32:00.800 --> 00:32:02.340
+Dat is de ruil en die blijft bestaan.
+
+00:32:02.620 --> 00:32:04.520
+Beveiliging kost geld, maar valse positieven ook.
+
+00:32:04.520 --> 00:32:07.220
+Dus waar begin je? Begin op een niveau dat je kunt verdedigen.
+
+00:32:07.400 --> 00:32:10.420
+Voor de meeste gebruikers is dat de standaardinstelling en die laat je gewoon zo.
+
+00:32:10.640 --> 00:32:12.240
+Dat is immers het doel van de standaardinstelling.
+
+00:32:12.460 --> 00:32:14.740
+Microsoft heeft deze al afgestemd op veel meer e-mails dan die van jou.
+
+00:32:14.960 --> 00:32:16.120
+Meet vervolgens de resultaten.
+
+00:32:16.340 --> 00:32:19.180
+Voordat je iets verandert, bekijk je het percentage valse positieven op het huidige niveau.
+
+00:32:19.400 --> 00:32:21.680
+Hoeveel berichten belanden in quarantaine die daar niet thuishoren?
+
+00:32:21.840 --> 00:32:23.080
+Hoeveel tickets genereert dat?
+
+00:32:23.240 --> 00:32:27.360
+Dat getal is je basislijn en zonder die basislijn kun je niet bepalen of een verandering heeft geholpen of juist heeft geschaat.
+
+00:32:27.360 --> 00:32:30.320
+Pas dan ga je een stap verder en alleen voor de mensen die dat rechtvaardigen.
+
+00:32:30.500 --> 00:32:32.660
+Dit is waar de strikte instelling zijn nut bewijst.
+
+00:32:32.660 --> 00:32:38.060
+Directieleden, financiële goedkeurders en IT-beheerders vallen onder de strikte instelling die al een hogere drempel hanteert.
+
+00:32:38.280 --> 00:32:41.900
+Deze gebruikers worden beter beschermd en dat komt omdat een aanvaller meer betaalt om hen te bereiken.
+
+00:32:42.100 --> 00:32:44.980
+Verhoog de beveiliging stap voor stap, wacht een paar weken en controleer dezelfde cijfers.
+
+00:32:45.180 --> 00:32:48.120
+Als het percentage valse positieve gelijk blijft, heb je gratis extra beveiliging gekregen.
+
+00:32:48.280 --> 00:32:51.520
+Als het bericht over de grens springt, weet je waar de grens voor die groep ligt en kun je een stap terug doen.
+
+00:32:51.520 --> 00:32:54.320
+Hier is een detail dat agressieve instellingen draaglijker maakt.
+
+00:32:54.600 --> 00:32:57.080
+Combineer de drempel met het juiste quarantainebeleid.
+
+00:32:57.260 --> 00:33:00.680
+Een quarantainebeleid bepaalt wat de gebruiker met een vastgehouden bericht kan doen.
+
+00:33:00.920 --> 00:33:06.120
+Bij een lagere betrouwbaarheidsdrempel kun je gebruikers het bericht laten zien en vrijgaven laten aanvragen of het zelf vrijgeven.
+
+00:33:06.320 --> 00:33:12.260
+Dus wanneer een agressieve drempel een legitieme factuur detecteert, lost de medewerker van de krediteurenadministratie dit binnen een minuut op zonder een ticket.
+
+00:33:12.480 --> 00:33:13.780
+Maar die vrijheid heeft een grens.
+
+00:33:14.000 --> 00:33:16.960
+Berichten met een hoge betrouwbaarheidsdrempel mogen alleen door de beheerder worden vrijgegeven.
+
+00:33:16.960 --> 00:33:20.400
+Als het model zeker is, mag geen enkele gebruiker het bericht terug in de inbox klikken.
+
+00:33:20.540 --> 00:33:23.920
+We zullen die instelling later uitgebreid bespreken wanneer we het quarantainebeleid behandelen.
+
+00:33:23.920 --> 00:33:28.200
+Voor nu is het punt simpel, een strengere drempel en een gebruiksvriendelijk vrijgaven pad werken samen.
+
+00:33:28.380 --> 00:33:29.300
+Nog een foute zet.
+
+00:33:29.420 --> 00:33:35.380
+Een beheerder leest dat de meest agressieve instelling meer problemen veroorzaakt, dus opent hij, zei het beleid, stelt het in op meest agressief en past het toe op iedereen.
+
+00:33:35.600 --> 00:33:39.720
+Dezelfde dag, dezelfde tenant, geen baseline, geen pilot, geen waarschuwing aan het bedrijf.
+
+00:33:39.840 --> 00:33:44.920
+Tegen de middag ligt de quarantaine vol met echte post, offertes van klanten, partnercontracten, agenda uitnodigingen van leveranciers.
+
+00:33:45.620 --> 00:33:49.380
+De verkoopafdeling kan haar antwoorden niet zien, de financiële afdeling mist een factuurgoedkeuring.
+
+00:33:49.380 --> 00:33:53.280
+De helpdesk-wachtrij loopt vol met dezelfde zin, ik heb mijn e-mail niet ontvangen.
+
+00:33:53.440 --> 00:33:55.000
+En dan gebeurt er iets ergers.
+
+00:33:55.220 --> 00:33:58.960
+De beheerder, onder druk, begint afzenders op een lijst te zetten om de klachten te stoppen.
+
+00:33:59.120 --> 00:34:01.540
+Elke toegestane afzender is een doorbraak in het beleid.
+
+00:34:01.760 --> 00:34:06.040
+Binnen een maand heeft de huurder een strikte drempelwaarde op papier, maar in de praktijk een stapel uitzonderingen.
+
+00:34:06.200 --> 00:34:07.020
+Dat kost je dubbel.
+
+00:34:07.180 --> 00:34:10.360
+Je verliest het vertrouwen van het bedrijf en je verliest de bescherming die je probeerde te kopen.
+
+00:34:10.540 --> 00:34:12.680
+De discipline wordt daarom bewust langzaam ingevoerd.
+
+00:34:12.680 --> 00:34:17.800
+Eén groep, één niveau, één meetperiode en dan de volgende stap, want de drempelwaarde is slechts een onderdeel van het geheel.
+
+00:34:17.940 --> 00:34:22.820
+Het bepaalt hoe verdacht een bericht eruit ziet en de bescherming tegen identiteitsfraude bepaalt wie het heeft verzonden.
+
+00:34:23.080 --> 00:34:27.960
+Beide zorgen ervoor dat een afzender niet wordt geloofd, maar een afzender is vaak slechts het middel om het bericht te bezorgen.
+
+00:34:28.140 --> 00:34:33.140
+De inhoud die de schade aanricht is vaak een enkele link in het bericht en die link heeft zijn eigen probleem.
+
+00:34:33.400 --> 00:34:35.820
+Veilige links, wat klikbeveiliging nu echt doet.
+
+00:34:36.020 --> 00:34:37.300
+Het oude model is als volgt.
+
+00:34:37.380 --> 00:34:38.140
+Een bericht komt binnen.
+
+00:34:38.380 --> 00:34:39.960
+Het filter scant de URL's erin.
+
+00:34:39.960 --> 00:34:42.960
+Elke URL wordt vergeleken met een lijst van bekende schadelijke sites.
+
+00:34:43.180 --> 00:34:45.160
+Als er geen overeenkomst is, wordt het bericht verzonden.
+
+00:34:45.400 --> 00:34:47.380
+Daarna wordt de link voor altijd als betrouwbaar beschouwd.
+
+00:34:47.520 --> 00:34:50.640
+Die beslissing wordt eenmalig genomen, op het moment van verzending, een momentopname.
+
+00:34:50.840 --> 00:34:52.800
+Maar in werkelijkheid is een link geen vastgegeven.
+
+00:34:52.960 --> 00:34:54.640
+Het is een adres dat ergens naartoe verwijst.
+
+00:34:54.760 --> 00:34:56.360
+En waar het naartoe verwijst, kan veranderen.
+
+00:34:56.560 --> 00:34:57.340
+Aanvallers weten dit.
+
+00:34:57.520 --> 00:34:58.540
+Ze maken er gebruik van.
+
+00:34:58.760 --> 00:35:03.520
+Ze sturen een bericht met een link naar een schone pagina, een onschadelijke landingspagina, een nieuw domein zonder geschiedenis.
+
+00:35:03.660 --> 00:35:05.540
+De scan slaagt, de e-mail komt aan.
+
+00:35:05.540 --> 00:35:09.320
+Een uur later of de volgende ochtend veranderen ze wat er achter dat adres schuil gaat.
+
+00:35:09.500 --> 00:35:13.840
+De pagina wordt een nep Microsoft-aanmeldingspagina of er wordt een schadelijke download aangeboden.
+
+00:35:14.020 --> 00:35:16.000
+Het bericht blijft onaangeroerd in de inbox staan.
+
+00:35:16.200 --> 00:35:20.720
+Het filter heeft zijn oordeel al geveld en de gebruiker klikt op een link die veilig was op het moment van verzending, maar gevaarlijk op het moment van klikken.
+
+00:35:20.900 --> 00:35:22.560
+Soms is de vertraging zelfs nog eenvoudiger.
+
+00:35:22.760 --> 00:35:26.460
+De aanvaller houdt het wapen achter de hand totdat de e-mail op grote schaal is bezorgd en zet dan de knop om.
+
+00:35:26.580 --> 00:35:30.660
+Hoe dan ook, de controle en de klik vinden op verschillende momenten plaats en de aanvaller profiteert van de situatie.
+
+00:35:30.660 --> 00:35:33.180
+Safe Links verplaatst de controle naar het moment dat er echt toe doet.
+
+00:35:33.340 --> 00:35:35.200
+Het werkt door middel van URL-herschrijving.
+
+00:35:35.420 --> 00:35:38.700
+Wanneer een e-mail binnenkomt, neemt de verdediger elke link in het bericht en herschrijft deze.
+
+00:35:38.880 --> 00:35:44.560
+De zichtbare tekst blijft hetzelfde, maar het onderliggende adres verwijst nu eerst naar een Microsoft-service met de oorspronkelijke bestemming eraan gekoppeld.
+
+00:35:44.820 --> 00:35:46.020
+Vervolgens klikt de gebruiker.
+
+00:35:46.260 --> 00:35:49.300
+Voordat ze ergens naartoe gaan, passeert het verzoek de servers van Microsoft.
+
+00:35:49.560 --> 00:35:51.420
+De service controleert op dat moment de bestemming.
+
+00:35:51.640 --> 00:35:53.240
+Staat deze URL op een blokkeerlijst?
+
+00:35:53.380 --> 00:35:54.340
+Is deze gerapporteerd?
+
+00:35:54.540 --> 00:35:56.740
+Gedraagt de pagina zich als phishing of verspreidt deze malware?
+
+00:35:56.740 --> 00:36:00.240
+Als het veilig is, wordt de gebruiker doorgestuurd naar de echte site en merkt hij of zij er weinig van.
+
+00:36:00.420 --> 00:36:03.820
+Als het kwaadaardig is, komt de gebruiker op een waarschuwingspagina terecht in plaats van op de pagina van de aanvaller.
+
+00:36:04.060 --> 00:36:05.780
+Dat is verificatie op het moment van klikken.
+
+00:36:05.960 --> 00:36:07.900
+Het oordeel is geen momentopname van de bezorging.
+
+00:36:08.080 --> 00:36:11.960
+Het is een nieuwe controle op het enige moment waarop een beslissing daadwerkelijk de uitkomst verandert.
+
+00:36:12.120 --> 00:36:13.600
+En het blijft werken naar de bezorging.
+
+00:36:13.780 --> 00:36:16.900
+Een link die maandag nog prima was en dinsdag verdacht bleek wordt dinsdag nog steeds gecontroleerd,
+
+00:36:17.040 --> 00:36:20.500
+omdat de controle plaatsvindt op het moment dat de gebruiker actie onderneemt, niet wanneer de e-mail binnenkomt.
+
+00:36:20.500 --> 00:36:21.840
+Waar is dit voor u van toepassing?
+
+00:36:22.040 --> 00:36:23.720
+E-mail is een voor de hand liggend voorbeeld.
+
+00:36:23.980 --> 00:36:27.980
+Links en berichten in zowel de tekst als de bijlage worden herschreven en gecontroleerd.
+
+00:36:28.120 --> 00:36:30.040
+Maar het werk beperkt zich niet tot de inbox.
+
+00:36:30.320 --> 00:36:34.880
+SafeLinks beschermt ook links die worden gedeeld in Microsoft Teams, in chats, in kanaalberichten en in vergaderingsberichten.
+
+00:36:35.100 --> 00:36:37.360
+Dat is belangrijk omdat aanvallers zich ook daar richten.
+
+00:36:37.480 --> 00:36:41.360
+Een gehackt account plaatst een link in een Teams gesprek en die link wordt vertrouwd door een collega.
+
+00:36:41.580 --> 00:36:43.000
+Het bereikt ook de Office apps.
+
+00:36:43.280 --> 00:36:46.560
+Links in Word, Excel en PowerPoint worden gecontroleerd bij elke klik,
+
+00:36:46.740 --> 00:36:49.320
+zowel in de desktop, web als mobiele versie die dit ondersteunt.
+
+00:36:49.320 --> 00:36:53.580
+Een kwaadaardige link in een gedeeld document krijgt dus dezelfde behandeling als een link in een e-mail.
+
+00:36:53.760 --> 00:36:56.100
+De bescherming volgt de klik, waar die ook plaatsvindt.
+
+00:36:56.180 --> 00:36:59.600
+Maar geen enkele bescherming dekt alles en het is belangrijk om te weten waar de grenzen liggen.
+
+00:36:59.880 --> 00:37:01.760
+SafeLinks kan alleen controleren wat het kan zien.
+
+00:37:01.960 --> 00:37:04.240
+Als een link zich bevindt op een plek die de vendor niet verwerkt,
+
+00:37:04.460 --> 00:37:06.720
+hoeft er niets te worden herschreven en niets te worden geverifieerd.
+
+00:37:06.880 --> 00:37:08.460
+Platte tekst die niet als link wordt herkend,
+
+00:37:08.600 --> 00:37:10.620
+een URL die handmatig in een bericht is getypt,
+
+00:37:10.760 --> 00:37:13.040
+of een URL die als afbeelding of tekst binnenkomt,
+
+00:37:13.160 --> 00:37:16.640
+een link die uit een bericht is gekopieerd en in een browser is geplakt waar de rapper ontbreekt.
+
+00:37:16.640 --> 00:37:19.100
+Apps en clients die niet tot de ondersteunde set behoren.
+
+00:37:19.320 --> 00:37:22.080
+Links in versleutelde of beveiligde inhoud die de vendor niet kan openen.
+
+00:37:22.240 --> 00:37:24.300
+Sommige van deze problemen kunt u niet oplossen met een instelling.
+
+00:37:24.540 --> 00:37:27.940
+Daarom blijft gebruikersgedrag onderdeel van het configuratiescherm en daar komen we later op terug.
+
+00:37:28.100 --> 00:37:30.100
+Maar een deel ervan is wel afhankelijk van de configuratie,
+
+00:37:30.300 --> 00:37:31.840
+omdat SafeLinks geen simpele schakelaar is.
+
+00:37:31.980 --> 00:37:36.700
+Het is een beleid met opties en die opties bepalen of de bescherming daadwerkelijk standhoudt wanneer iemand klikt.
+
+00:37:36.960 --> 00:37:39.120
+Verschillende standaardinstellingen laten echte hiëten achter
+
+00:37:39.120 --> 00:37:40.900
+en daar gaan we het in het volgende gedeelte over hebben.
+
+00:37:41.140 --> 00:37:43.800
+Instellingen voor het SafeLinks beleid die de moeite waard zijn om te wijzigen.
+
+00:37:43.960 --> 00:37:47.080
+Open een SafeLinks beleid en u vindt een korte lijst met selectievakjes.
+
+00:37:47.300 --> 00:37:48.440
+De meeste zijn belangrijk.
+
+00:37:48.660 --> 00:37:50.880
+Een paar ervan bepalen of het hele beleid werkt.
+
+00:37:51.100 --> 00:37:52.900
+Begin met het real-time scannen van URLs.
+
+00:37:53.340 --> 00:37:58.000
+De instelling heet URLs in real-time scannen of iets dergelijks, afhankelijk van de portalversie.
+
+00:37:58.200 --> 00:38:02.760
+Wanneer deze functie is ingeschakeld, controleert de vendor de bestemming bij elke klik wat de essentie van het product is.
+
+00:38:02.960 --> 00:38:06.160
+Schakel deze functie uit en u behoudt de bescherming, maar de controle is weggevallen.
+
+00:38:06.160 --> 00:38:10.480
+Direct ernaast staat een tweede optie, wachten tot de URL-scan is voltooid voordat het bericht wordt verzonden.
+
+00:38:10.700 --> 00:38:13.160
+Deze optie is gemakkelijk over te slaan, maar dat zou u niet moeten doen.
+
+00:38:13.340 --> 00:38:17.160
+Hier is waarom zonder deze optie verzendt de vendor eerst de e-mail en blijft de scan op de achtergrond doorgaan.
+
+00:38:17.340 --> 00:38:21.080
+Dat betekent dat een bericht met een nieuwe link in de inbox kan belanden terwijl het oordeel nog niet vaststaat.
+
+00:38:21.180 --> 00:38:23.680
+Een snelle gebruiker kan klikken voordat de controle is voltooid.
+
+00:38:23.860 --> 00:38:27.320
+Met de wachtfunctie ingeschakeld, wordt de verzending gepauseerd totdat de scan is voltooid.
+
+00:38:27.460 --> 00:38:30.900
+U ruilt een paar minuten vertraging in voor een duidelijk oordeel voordat iemand het bericht ziet.
+
+00:38:30.900 --> 00:38:32.960
+De meeste gebruikers merken de vertraging niet.
+
+00:38:33.120 --> 00:38:36.620
+Degenen die het wel merken, wachten meestal op een eenmalige code, dus informeer hen hier overtijdig.
+
+00:38:36.840 --> 00:38:37.960
+Vervolgens interne berichten.
+
+00:38:38.180 --> 00:38:41.700
+Er is een optie om veilige links toe te passen op e-mails die worden verzonden tussen mensen binnen uw eigen organisatie.
+
+00:38:41.900 --> 00:38:43.660
+Veel beheerders laten deze functie uitgeschakeld.
+
+00:38:43.800 --> 00:38:45.020
+De gedachte erachter is simpel.
+
+00:38:45.220 --> 00:38:47.420
+Interne e-mail komt van collega's, dus die is veilig.
+
+00:38:47.520 --> 00:38:49.200
+Maar bedenk eens wat een gehackt account doet.
+
+00:38:49.380 --> 00:38:53.440
+De aanvaller logt in als een echte medewerker en stuurt vervolgens een link naar de contacten van die persoon.
+
+00:38:53.640 --> 00:38:56.160
+Van binnenuit komt de e-mail nooit buiten uw beveiligingsnetwerk,
+
+00:38:56.160 --> 00:38:59.640
+dus wordt deze nooit gescand zoals externe e-mail en de naam ervan is betrouwbaar.
+
+00:38:59.840 --> 00:39:01.480
+Daarom schakelt u deze functie in.
+
+00:39:01.620 --> 00:39:05.000
+Een gehackt account is een van de meest voorkomende manieren waarop een aanvaller binnendringt
+
+00:39:05.000 --> 00:39:07.060
+en interne e-mail is de route die ze daarvoor gebruiken.
+
+00:39:07.240 --> 00:39:11.340
+Nu, de instelling die het vaakst aan blijft staan, waardoor gebruikers er gewoon doorheen kunnen klikken.
+
+00:39:11.540 --> 00:39:14.880
+Wanneer save links een pagina blokkeert, komt de gebruiker op een waarschuwing terecht.
+
+00:39:15.120 --> 00:39:18.880
+Onder die waarschuwing staat een optie, gebruikers niet laten doorklikken naar de oorspronkelijke URL.
+
+00:39:19.240 --> 00:39:23.040
+Als deze optie is uitgeschakeld, staat er een knop bij de waarschuwing met toch doorgaan en mensen klikken daarop.
+
+00:39:23.040 --> 00:39:27.940
+Natuurlijk doen ze dat. Ze probeerden iets te doen. Een pagina stond in de weg en een knop bood een kortere weg.
+
+00:39:28.120 --> 00:39:30.700
+De waarschuwing wordt een kleine drempel, geen onoverkomelijke hindernis.
+
+00:39:30.920 --> 00:39:33.040
+Schakel die optie in zodra de blokkering is ingesteld.
+
+00:39:33.200 --> 00:39:38.040
+Als een link echt veilig is en per ongeluk is geblokkeerd, wordt de oplossing via de beheerder verwerkt, die deze ter beoordeling kan indienen.
+
+00:39:38.240 --> 00:39:42.460
+Dat is een langzamer proces voor de gebruiker, maar het voorkomt dat de beslissing in handen is van iemand die haast heeft.
+
+00:39:42.680 --> 00:39:44.200
+Dan is er nog het bijhouden van klikken.
+
+00:39:44.380 --> 00:39:47.460
+Save Links kan registreren op welke links gebruikers hebben geklikt en door wie.
+
+00:39:47.460 --> 00:39:53.580
+Die gegevens zijn nuttig. Als er een malafide gebruiker doorheen komt, kunt u precies zien wie op de schadelijke link heeft geklikt en kunt u nog dezelfde dag actie ondernemen.
+
+00:39:53.800 --> 00:39:57.360
+Zonder deze gegevens moet u gissen. Maar het zijn ook gegevens over gebruikersactiviteit.
+
+00:39:57.520 --> 00:40:03.120
+In sommige landen en bij sommige bedrijven met een ondernemingsraad is voor het verzamelen hiervan toestemming, een beleid of een gegevensbeschermingsbeoordeling vereist.
+
+00:40:03.260 --> 00:40:04.460
+Het antwoord is dus niet vanzelfsprekend.
+
+00:40:05.200 --> 00:40:10.200
+Overleg met uw privacy en juridische teams voordat u klikregistratie inschakelt en noteer uw beslissing en de redenen daarachter.
+
+00:40:10.200 --> 00:40:14.860
+De detectiewaarde is hoog, maar de beslissing moet worden gedragen door iemand die niet alleen het beveiligingsteam is.
+
+00:40:15.020 --> 00:40:16.880
+En hoe verhoudt dit alles zich tot presets?
+
+00:40:17.140 --> 00:40:21.040
+Als uw gebruikers zich in de standaard of strikte preset bevinden, zijn deze keuzes al gemaakt.
+
+00:40:21.320 --> 00:40:23.620
+Microsoft heeft ze ingesteld en u kunt ze niet wijzigen.
+
+00:40:23.860 --> 00:40:27.580
+Dat geldt voor real-time scannen, het wachtgedrag na het scannen en het blokkeren van doorklikken.
+
+00:40:27.760 --> 00:40:31.200
+Voor de meeste tenants is dat goed nieuws, omdat de vooraf ingestelde waarden de verstandige zijn.
+
+00:40:31.540 --> 00:40:33.540
+Aangepaste Save Links beleidsregels zijn anders.
+
+00:40:33.780 --> 00:40:38.080
+Elk selectiefakje is van u en de standaardinstellingen in een nieuw aangepast beleid zijn niet altijd de sterkste.
+
+00:40:38.080 --> 00:40:41.320
+Dus als u er een maakt, loopt dan elke instelling zorgvuldig door.
+
+00:40:41.620 --> 00:40:46.060
+Vergelijk deze met de vooraf ingestelde waarden en noteer alle keuzes die u hebt gemaakt.
+
+00:40:46.500 --> 00:40:50.640
+Die vergelijking is ook een snelle test of het aangepaste beleid het waard is om te bestaan.
+
+00:40:50.880 --> 00:40:55.300
+Nog één ding, zelfs als alle vakjes correct zijn aangevinkt, heeft het beleid nog één onderdeel over...
+
+00:40:55.300 --> 00:40:57.640
+...en dat is het onderdeel dat de rest stilletjes ongedaan maakt.
+
+00:40:57.800 --> 00:41:00.040
+Een lijst met links die Save Links niet mag bevatten...
+
+00:41:00.040 --> 00:41:04.340
+...omdat geen enkel beleid compleet is zonder uitzonderingen en uitzonderingen de oorzaak zijn van problemen.
+
+00:41:04.520 --> 00:41:07.140
+Lijsten met niet herschrijven en de bijbehorende uitzonderingen.
+
+00:41:07.140 --> 00:41:11.000
+Elk Save Links beleid heeft een lijst met de naam, herschrijft de volgende URL's niet.
+
+00:41:11.220 --> 00:41:13.040
+Deze begint leeg en blijft zelden leeg.
+
+00:41:13.180 --> 00:41:14.900
+Dus waarom vullen beheerders deze lijst dan in?
+
+00:41:15.040 --> 00:41:17.640
+Drie redenen, en ze klinken allemaal redelijk op het moment zelf.
+
+00:41:17.820 --> 00:41:19.340
+Ten eerste, een tool werkt niet meer.
+
+00:41:19.500 --> 00:41:23.520
+Een interne app verstuurt een e-mail met een link die een token bevat en de herschrijving verstoort die token.
+
+00:41:23.720 --> 00:41:27.640
+De knoop werkt niet meer, iemand opent een ticket en de snelste oplossing is om het domein uit te sluiten.
+
+00:41:27.820 --> 00:41:29.400
+Ten tweede, een ondertekende link.
+
+00:41:29.640 --> 00:41:32.880
+Sommige services ondertekenen hun URL's en de handtekening dekt het exacte adres.
+
+00:41:33.040 --> 00:41:35.460
+Als je dat adres in een wrapper plaatst, werkt de handtekening niet meer.
+
+00:41:35.460 --> 00:41:38.720
+Platforms voor het ondertekenen van documenten doen dit vaak, dus de link komt op de lijst.
+
+00:41:38.840 --> 00:41:40.220
+Ten derde, een partnerportaal.
+
+00:41:40.400 --> 00:41:45.680
+De inlogpagina van een leverancier laat vreemd achter de wrapper of de scan vertraagt de pagina en de partner zegt, sluit ons gewoon uit.
+
+00:41:45.860 --> 00:41:46.480
+Dus dat doe je.
+
+00:41:46.660 --> 00:41:49.900
+Elk verzoek is op zich redelijk, het ticket wordt gesloten, iedereen gaat verder.
+
+00:41:50.100 --> 00:41:51.880
+Maar kijk eens wat die vermelding daadwerkelijk doet.
+
+00:41:52.040 --> 00:41:54.760
+Het vertelt de vendor om te stoppen met het controleren van dat adres bij een klik.
+
+00:41:54.760 --> 00:41:58.100
+Niet af en toe, niet voor één gebruiker, maar voor iedereen die vanaf nu onder het beleid valt.
+
+00:41:58.320 --> 00:41:59.900
+Dat is het deel waar niemand over nadenkt.
+
+00:41:59.900 --> 00:42:04.920
+Een uitsluiting verloopt niet, er is geen herinnering aan verbonden en het maakt niet uit dat de persoon die erom vroeg is vertrokken.
+
+00:42:05.080 --> 00:42:07.460
+Het blijft een gat totdat iemand het bewust verwijdert.
+
+00:42:07.640 --> 00:42:09.580
+En in de meeste gevallen doet niemand dat ooit.
+
+00:42:09.780 --> 00:42:11.820
+Bedenk nu eens hoe die vermeldingen worden ingevoerd.
+
+00:42:12.040 --> 00:42:14.020
+Onder druk grijpen mensen naar wildcards.
+
+00:42:14.220 --> 00:42:17.760
+In plaats van één exact pad typen ze het hele domein met een sterretje ervoor.
+
+00:42:17.760 --> 00:42:21.220
+Dat lost het probleem snel op en dekt ook alle toekomstige problemen af.
+
+00:42:21.400 --> 00:42:22.940
+Dat is waar aanvallers in beeld komen.
+
+00:42:23.120 --> 00:42:26.420
+Een wildcard op een vertrouwd domein vertrouwt alles wat eronder valt.
+
+00:42:26.420 --> 00:42:29.680
+En veel vertrouwde domeinen hosten content die iedereen kan creëren.
+
+00:42:29.880 --> 00:42:34.640
+Sites voor het delen van bestanden, formulierbouwers, documentplatforms, marketingtools.
+
+00:42:34.840 --> 00:42:41.160
+Als je het hele domein van een service uitsluit waar elke klant een pagina kan publiceren, sluit je ook de pagina van de aanvaller uit.
+
+00:42:41.360 --> 00:42:47.460
+Ze melden zich aan voor een gratis account, hosten een nep aanmelding op het vertrouwde domein en sturen je een link die Save Links negeert.
+
+00:42:47.620 --> 00:42:50.080
+De scan die het zou hebben gedetecteerd wordt nooit uitgevoerd.
+
+00:42:50.240 --> 00:42:51.720
+Je hebt de omzeiling zelf gebouwd.
+
+00:42:51.720 --> 00:42:53.460
+Dus hoe voorkom je dat dit zich opstapelt?
+
+00:42:53.620 --> 00:42:56.900
+Beschouw elke uitzondering als een schuld die je vandaag snelheid oplevert en later rente kost.
+
+00:42:57.060 --> 00:42:59.180
+En net als elke schuld zijn er voorwaarden aan verbonden.
+
+00:42:59.380 --> 00:43:01.100
+Drie velden die voor elke vermelding worden ingevuld.
+
+00:43:01.220 --> 00:43:03.720
+Een eigenaar, de persoon die erom heeft gevraagd en de verantwoordelijkheden.
+
+00:43:03.880 --> 00:43:07.460
+Een reden die specifiek genoeg is zodat een vreemde er over een jaar nog steeds een oordeel over kan vellen.
+
+00:43:07.620 --> 00:43:08.640
+En een vervaldatum.
+
+00:43:08.820 --> 00:43:12.080
+Een dag waarop de vermelding ofwel wordt verwijderd ofwel opzettelijk wordt verlengd.
+
+00:43:12.180 --> 00:43:14.620
+Als een vermelding geen eigenaar heeft, kan niemand deze verdedigen.
+
+00:43:14.780 --> 00:43:17.140
+Als er geen reden voor is, zou deze waarschijnlijk niet moeten bestaan.
+
+00:43:17.140 --> 00:43:19.280
+En als er geen vervaldatum is, is deze standaard permanent.
+
+00:43:19.560 --> 00:43:21.380
+En dat is precies hoe er gaten in de beveiliging ontstaan.
+
+00:43:21.500 --> 00:43:22.960
+Plan de beoordeling vervolgens in.
+
+00:43:23.120 --> 00:43:26.760
+Elke vermelding op die lijst wordt bekeken tijdens dezelfde maandelijkse controle waarbij je die tactisch beoordeelt.
+
+00:43:26.960 --> 00:43:28.000
+Bestaat de tool nog steeds?
+
+00:43:28.240 --> 00:43:29.640
+Verstuurt de partner nog steeds e-mails?
+
+00:43:29.880 --> 00:43:31.520
+Is de vermelding nog steeds zo breed als nodig?
+
+00:43:31.780 --> 00:43:33.300
+Verklein de lijst of verwijder de vermelding.
+
+00:43:33.480 --> 00:43:35.860
+Maar het is beter om de uitzondering in de eerste plaats te voorkomen.
+
+00:43:36.080 --> 00:43:39.460
+Wanneer een app vastloopt bij het herschrijven, ligt het probleem niet bij de link, maar bij de app zelf.
+
+00:43:39.460 --> 00:43:44.960
+Een link die niet meer werkt wanneer deze wordt ingepakt, is meestal afhankelijk van iets kwetsbaars, zoals een token in de URL of een strikte handtekeningcontrole.
+
+00:43:45.140 --> 00:43:48.520
+Vaak heeft de leverancier een ondersteunde oplossing of een instelling die werkt via de rapper.
+
+00:43:48.800 --> 00:43:53.340
+Soms is de oplossing om de link op een andere manier te versturen of om de manier waarop de tool de link opbouwt te wijzigen.
+
+00:43:53.560 --> 00:44:01.440
+Dat vereist een gesprek met de eigenaar van de app en duurt langer dan het intypen van een domein, maar het lost het probleem definitief op, terwijl een uitzondering het alleen maar verbergt.
+
+00:44:01.540 --> 00:44:04.800
+En als er echt geen andere optie is, maakt de invoer dan zo specifiek mogelijk.
+
+00:44:04.800 --> 00:44:08.340
+Eén exact pad, één eigenaar, één datum, zodat de links gedekt zijn.
+
+00:44:08.620 --> 00:44:12.280
+Herschrijven, de instellingen scannen en de uitzonderingen die ze stilletjes ongedaan maken.
+
+00:44:12.460 --> 00:44:14.800
+Maar een link is slechts één manier om een mailbox binnen te komen.
+
+00:44:15.000 --> 00:44:18.800
+De andere is het bestand dat aan het bericht is bijgevoegd en bestanden vereisen een andere soort controle.
+
+00:44:19.080 --> 00:44:21.560
+Veilige bijlagen, detonatie in plaats van signature.
+
+00:44:21.820 --> 00:44:23.840
+Oude antivirusprogramma's werken met een lijst.
+
+00:44:24.020 --> 00:44:26.480
+Ze bevatten vingerafdrukken van malware die ze al eerder hebben gezien.
+
+00:44:26.700 --> 00:44:30.700
+Wanneer een bestand binnenkomt, vergelijkt de engine het met de lijst en als er een overeenkomst is, wordt het bestand geblokkeerd.
+
+00:44:30.700 --> 00:44:32.880
+Als er geen overeenkomst is, wordt het bestand doorgelaten.
+
+00:44:32.880 --> 00:44:37.780
+Dat werkt goed bij oude bedreigingen. Het faalt bij nieuwe, omdat een gloednieuw stuk malware nog geen vingerafdruk heeft.
+
+00:44:37.980 --> 00:44:40.200
+Niemand heeft het gezien, dus niemand heeft het opgeschreven.
+
+00:44:40.360 --> 00:44:41.600
+En aanvallers weten dit.
+
+00:44:41.760 --> 00:44:46.720
+Ze veranderen een paar bytes, verpakken het bestand opnieuw, plaatsen het in een nieuw document en de handtekening komt niet meer overeen.
+
+00:44:46.940 --> 00:44:50.280
+Dezelfde payload, maar dan anders verpakt, komt elke keer weer langs de lijst.
+
+00:44:50.480 --> 00:44:53.960
+Save Attachments vraagt dus niet of het het bestand herkent, maar wat het bestand doet.
+
+00:44:54.180 --> 00:44:55.140
+Dat is detonatie.
+
+00:44:55.380 --> 00:45:00.860
+Defender neemt de bijlage en opent deze in een sandbox, een geïsoleerde virtuele machine die geen verbinding heeft met uw tenant.
+
+00:45:00.860 --> 00:45:09.420
+Vervolgens observeert het start het document een verborgen proces, maakt het verbinding met een server die het niet zou moeten benaderen, probeert het het systeem te wijzigen of iets anders te downloaden.
+
+00:45:09.580 --> 00:45:13.560
+Als het gedrag vijandig is, is het oordeel malware, ongeacht wat een handtekeningenlijst zegt.
+
+00:45:13.740 --> 00:45:17.700
+Het bestand bewijst zijn schadelijkheid door zich schadelijk te gedragen, en dat is de structurele verandering.
+
+00:45:17.880 --> 00:45:21.540
+U beoordeelt bestanden niet langer op basis van hun geschiedenis, maar op basis van hun gedrag.
+
+00:45:21.540 --> 00:45:24.320
+Wat gebeurt er nu met het bericht wanneer een bestand schadelijk blijkt te zijn?
+
+00:45:24.520 --> 00:45:26.860
+Dat hangt af van de reactieoptie die u in het beleid kiest.
+
+00:45:27.020 --> 00:45:27.800
+Er zijn er vier.
+
+00:45:28.040 --> 00:45:30.840
+Monitor levert het bericht met de bijlagen en registreert het resultaat.
+
+00:45:31.000 --> 00:45:32.700
+De gebruiker ontvangt het bestand nog steeds.
+
+00:45:32.900 --> 00:45:33.780
+U ontvangt een rapport.
+
+00:45:34.020 --> 00:45:40.520
+Het is handig om te testen, omdat je kunt zien welke veilige bijlagen worden tegengehouden zonder iemands e-mail te wijzigen, maar het biedt geen bescherming, dus het is geen permanente oplossing.
+
+00:45:40.820 --> 00:45:43.120
+Blokkeren houdt het hele bericht vast wanneer malware wordt gevonden.
+
+00:45:43.300 --> 00:45:45.740
+De spijker gaat in quarantaine, inclusief de bijlagen.
+
+00:45:45.740 --> 00:45:48.840
+Dit is de sterkste optie en de beste keuze voor de lange termijn.
+
+00:45:49.140 --> 00:45:55.660
+Dynamische bezorging verzendt het bericht direct met een placeholder waar de bijlagen zou moeten staan en voegt het echte bestand toe zodra de scan is voltooid.
+
+00:45:55.840 --> 00:45:59.600
+Als het bestand schadelijk is, blijft de placeholder staan en komt het bestand nooit aan.
+
+00:45:59.800 --> 00:46:01.680
+Vervangen was de oudere versie van dit idee.
+
+00:46:01.900 --> 00:46:07.120
+Het verwijdert de schadelijke bijlagen, bezorgt de rest van het bericht en voegt een melding toe dat het bestand is verwijderd.
+
+00:46:07.260 --> 00:46:12.480
+Deze optie is verwijderd uit nieuwere beleidsregels, dus je zult hem vooral tegenkomen in oudere tenants die hem nog steeds gebruiken.
+
+00:46:12.480 --> 00:46:13.520
+Dus welke kies je?
+
+00:46:13.520 --> 00:46:18.200
+Voor de meeste mensen is dynamische bezorging de beste optie voor dagelijks gebruik en het is de moeite waard om te weten waarom.
+
+00:46:18.360 --> 00:46:20.440
+Het duurt even voordat malware wordt gedetecteerd.
+
+00:46:20.620 --> 00:46:24.700
+De vendor moet het bestand openen, uitvoeren en kijken wat er gebeurt en dat kan een paar minuten duren.
+
+00:46:24.960 --> 00:46:27.760
+Bij een gewone blokkering wacht het hele bericht tot die scan is voltooid.
+
+00:46:27.940 --> 00:46:29.780
+De gebruiker ziet niets totdat het klaar is.
+
+00:46:30.040 --> 00:46:33.560
+Zelfs een gewone e-mail met een onschuldige notitie en een schone spreadsheet verschijnt te laat.
+
+00:46:33.880 --> 00:46:35.400
+Dynamische levering neemt die last weg.
+
+00:46:35.600 --> 00:46:39.220
+Het bericht komt direct aan, zodat de gebruiker de inhoud kan lezen en kan zien wie het heeft verzonden.
+
+00:46:39.220 --> 00:46:43.000
+De bijlage verschijnt als een placeholder en korte tijd later verschijnt het echte bestand.
+
+00:46:43.180 --> 00:46:45.740
+Mensen kunnen gewoon doorwerken terwijl de scan op de achtergrond draait.
+
+00:46:45.880 --> 00:46:46.840
+Er is nog een voordeel.
+
+00:46:46.980 --> 00:46:50.080
+De vertraging is verborgen, maar de bescherming wordt niet verminderd.
+
+00:46:50.240 --> 00:46:53.540
+De gebruiker kan het bestand niet openen voordat het oordeel is gegeven, omdat het bestand er nog niet is.
+
+00:46:53.680 --> 00:46:54.800
+Toch zul je klachten horen.
+
+00:46:55.080 --> 00:46:58.320
+Sommige gebruikers zullen zeggen dat bijlagen te laat aankomen en ze hebben gelijk.
+
+00:46:58.480 --> 00:46:59.740
+De vraag is hoe je het uitlegt.
+
+00:47:00.000 --> 00:47:01.560
+Beloof niet dat er geen vertraging is.
+
+00:47:01.780 --> 00:47:03.140
+Vertel het bedrijf wat ze kopen.
+
+00:47:03.140 --> 00:47:07.760
+Zeg dat nieuwe bestanden in een veilige omgeving worden geopend voordat ze iemand bereiken en dat dit een paar minuten duurt.
+
+00:47:07.960 --> 00:47:09.320
+Geef ze vervolgens het contrast.
+
+00:47:09.600 --> 00:47:13.020
+Zonder deze beveiliging zou een onbekende een bestand kunnen versturen dat nog nooit eerder is gezien
+
+00:47:13.020 --> 00:47:15.240
+en de enige test zou een lijst zijn die er nog niets van af weet.
+
+00:47:15.420 --> 00:47:19.140
+Voor de paar teams die echt niet kunnen wachten, zoals een verkoopafdeling die wacht op een getekend contract,
+
+00:47:19.320 --> 00:47:20.920
+moet het beleid niet voor iedereen worden versoepeld.
+
+00:47:21.140 --> 00:47:23.480
+Los het specifieke geval op, bespreek hoe die e-mail wordt verzonden
+
+00:47:23.480 --> 00:47:28.580
+of leg de afhandeling voor die groep vast in een gedocumenteerde uitzondering die alleen van toepassing is op bestanden die per e-mail binnenkomen.
+
+00:47:28.580 --> 00:47:31.220
+Maar e-mail is niet de enige plek waar bestanden verschijnen.
+
+00:47:31.420 --> 00:47:35.780
+Mensen delen ze de hele dag door via bibliotheken en chats en niets daarvan komt door het e-mailfilter.
+
+00:47:35.960 --> 00:47:37.940
+En dat is de volgende lacune die moet worden gedicht.
+
+00:47:38.160 --> 00:47:40.640
+Veilige bijlagen voor SharePoint, OneDrive en Teams.
+
+00:47:40.900 --> 00:47:42.900
+Denk na over waar uw bestanden zich daadwerkelijk bevinden.
+
+00:47:43.140 --> 00:47:45.000
+Veel ervan komen nooit in aanraking met e-mail.
+
+00:47:45.160 --> 00:47:47.460
+Iemand uploadt een spreadsheet naar een SharePoint bibliotheek,
+
+00:47:47.540 --> 00:47:49.260
+een partner plaatst een contract in een gedeelde map,
+
+00:47:49.400 --> 00:47:51.140
+een collega plakt een document in een Teams chat.
+
+00:47:51.300 --> 00:47:54.420
+Het bestand gaat van de ene plek naar de andere en geen enkel e-mailfilter ziet het.
+
+00:47:54.560 --> 00:47:55.320
+Dat is de lacune.
+
+00:47:55.320 --> 00:47:59.800
+Alles wat we zojuist hebben besproken, de sandbox, de detonatie, de reactieopties, is van toepassing op e-mail.
+
+00:47:59.980 --> 00:48:02.600
+Een bestand dat via samenwerking binnenkomt, slaat dit allemaal over.
+
+00:48:02.760 --> 00:48:04.580
+En aanvallers maken daar bewust gebruik van.
+
+00:48:04.820 --> 00:48:06.320
+Zodra een account is gecompromitteerd,
+
+00:48:06.500 --> 00:48:09.160
+is het eenvoudig om een besmet bestand te uploaden naar een vertrouwde bibliotheek.
+
+00:48:09.280 --> 00:48:13.240
+Iedereen die het opent, gaat ervan uit dat het veilig is, omdat het zich op een vertrouwde locatie bevindt.
+
+00:48:13.320 --> 00:48:14.900
+Een bestand dat schoon was toen het werd geüpload,
+
+00:48:15.000 --> 00:48:17.680
+kan later alsnog besmet raken wanneer de handtekeningen worden bijgewerkt
+
+00:48:17.680 --> 00:48:19.340
+of wanneer iemand het vervangt door een nieuwe versie.
+
+00:48:19.540 --> 00:48:21.380
+Daarom is er een aparte controle hiervoor.
+
+00:48:21.380 --> 00:48:22.960
+Het is een tenantbrede instelling.
+
+00:48:23.160 --> 00:48:27.460
+In de instellingen voor veilige bijlagen vindt u de optie om Defender voor Office 365 in te schakelen
+
+00:48:27.460 --> 00:48:29.300
+voor SharePoint, OneDrive en Microsoft Teams.
+
+00:48:29.460 --> 00:48:32.200
+Eén schakelaar en het is uitgeschakeld totdat iemand het inschakelt.
+
+00:48:32.380 --> 00:48:33.900
+Dit is wat er gebeurt wanneer het is ingeschakeld.
+
+00:48:34.060 --> 00:48:37.420
+Bestanden op die locaties worden op de achtergrond gescand met dezelfde engine die e-mail controleert.
+
+00:48:37.620 --> 00:48:38.440
+Niemand hoeft te wachten.
+
+00:48:38.660 --> 00:48:40.960
+Er verandert niets aan hoe mensen bestanden uploaden of delen.
+
+00:48:41.040 --> 00:48:42.580
+Maar wanneer een bestand als schadelijk wordt aangemerkt,
+
+00:48:42.720 --> 00:48:44.620
+wordt het als geïnfecteerd gemarkeerd en vergrendelt Microsoft het.
+
+00:48:44.820 --> 00:48:46.300
+Vergrendeld betekent ook echt vergrendeld.
+
+00:48:46.540 --> 00:48:48.740
+Gebruikers kunnen het niet openen, niet downloaden en niet delen.
+
+00:48:48.840 --> 00:48:51.300
+In plaats daarvan zien ze een melding dat het bestand schadelijk is bevonden.
+
+00:48:51.480 --> 00:48:54.000
+En dat is de tweede beslissing die deze instelling aan u overlaat.
+
+00:48:54.200 --> 00:48:57.080
+Standaard kunnen gebruikers een vergrendeld bestand nog steeds downloaden.
+
+00:48:57.220 --> 00:48:59.960
+Als ze dat doen ontstaat hetzelfde probleem als bij veilige links.
+
+00:49:00.180 --> 00:49:02.820
+De waarschuwing verschijnt en iemand die haast heeft negeert deze.
+
+00:49:03.000 --> 00:49:04.460
+Er is een optie om dit te voorkomen.
+
+00:49:04.680 --> 00:49:06.840
+Schakel de optie downloaden van schadelijke bestanden in SharePoint,
+
+00:49:07.020 --> 00:49:08.580
+OneDrive en Microsoft Teams blokkeren in.
+
+00:49:08.720 --> 00:49:10.000
+En de blokkering blijft van kracht.
+
+00:49:10.160 --> 00:49:11.240
+Het bestand wordt gemarkeerd.
+
+00:49:11.440 --> 00:49:13.280
+Ze kunnen de bibliotheek ook niet verlaten zonder het bestand.
+
+00:49:13.280 --> 00:49:15.540
+U hebt de dreiging gedetecteerd en de deur toch op een keer gezet.
+
+00:49:15.780 --> 00:49:16.660
+Schakel de optie in.
+
+00:49:16.820 --> 00:49:19.660
+De kosten zijn vrijwel niet heel, omdat een bestand dat als malware is bevestigd,
+
+00:49:19.780 --> 00:49:21.000
+niets te zoeken heeft op iemands schijf.
+
+00:49:21.120 --> 00:49:24.520
+Als een bestand per ongeluk is gemarkeerd, kan een beheerder het beoordelen en vrijgeven.
+
+00:49:24.700 --> 00:49:27.100
+Nu is er nog een extra beveiligingslaag op het apparaat zelf.
+
+00:49:27.280 --> 00:49:30.040
+Het is belangrijk om dit te weten, omdat het iets dekt wat de cloud niet kan.
+
+00:49:30.420 --> 00:49:33.000
+Beveiligde weergave is een functie van de Office Desktop Apps.
+
+00:49:33.260 --> 00:49:36.840
+Wanneer een bestand van internet, een e-mail bijlage of een onveilige locatie komt,
+
+00:49:37.020 --> 00:49:38.580
+wordt het geopend in de alleenlezenmodus.
+
+00:49:38.840 --> 00:49:40.120
+Macro's zijn uitgeschakeld.
+
+00:49:43.280 --> 00:49:46.980
+Veilige documenten bouwt hierop voort.
+
+00:49:47.120 --> 00:49:50.400
+Wanneer iemand op bewerken inschakelen, klikt voor een bestand dat in de beveiligde weergave is geopend,
+
+00:49:50.500 --> 00:49:54.360
+controleert veilige documenten het bestand aan de hand van de Microsoft Cloud voordat de gebruiker de beveiligde weergave kan verlaten.
+
+00:49:54.500 --> 00:49:57.580
+Als bekend is dat het bestand beschadigd is, kan de gebruiker de beveiligde weergave niet verlaten.
+
+00:49:57.740 --> 00:50:00.820
+De knop die mensen vaak indrukken zonder te lezen, fungeert dus als een controlepunt.
+
+00:50:00.980 --> 00:50:02.960
+Voor deze functie is de juiste licentie vereist.
+
+00:50:03.120 --> 00:50:05.260
+Het is alleen beschikbaar voor ondersteunde Office Clients.
+
+00:50:05.260 --> 00:50:10.140
+Maar waar het beschikbaar is, overbrugt het de kloof tussen een bestand dat er goed uitziet en een gebruiker die klaar is om te klikken.
+
+00:50:10.340 --> 00:50:11.740
+Let op het patroon in dit alles.
+
+00:50:11.960 --> 00:50:13.620
+E-mail bijlagen worden gecontroleerd.
+
+00:50:13.820 --> 00:50:16.360
+Bestanden in samenwerkingsruimtes worden gescand en vergrendeld.
+
+00:50:16.540 --> 00:50:19.480
+Bestanden op het bureaublad worden geopend in een beperkte weergave en geverifieerd.
+
+00:50:19.660 --> 00:50:21.700
+Verschillende locaties, verschillende controles.
+
+00:50:21.900 --> 00:50:24.520
+Eén idee is dat niets zomaar vertrouwd wordt vanwege de locatie.
+
+00:50:24.700 --> 00:50:28.960
+En al die filtering, links, bestanden, impersonatie-drempels, levert één resultaat op.
+
+00:50:29.100 --> 00:50:31.960
+Berichten en bestanden die volgens de beveiliging een persoon niet mogen bereiken.
+
+00:50:31.960 --> 00:50:35.900
+Ze verdwijnen niet. Ze gaan ergens heen. En een mens moet ermee omgaan.
+
+00:50:36.040 --> 00:50:38.700
+De quarantaine. Quarantaine is een product, geen map.
+
+00:50:38.880 --> 00:50:41.200
+De meeste beheerders beschouwen quarantaine als een opslagruimte.
+
+00:50:41.340 --> 00:50:43.180
+Een plek waar ongewenste e-mails terechtkomen.
+
+00:50:43.340 --> 00:50:46.840
+Je opent het als iemand klaagt, scrollt door een lijst, laat één bericht vrij en sluit het tabblad.
+
+00:50:46.960 --> 00:50:48.080
+Maar dat is het verkeerde model.
+
+00:50:48.380 --> 00:50:51.520
+Quarantaine is de plek waar een beveiligingsbeslissing op het bureau van een echt persoon belandt.
+
+00:50:51.600 --> 00:50:53.640
+Alles wat we tot nu toe hebben besproken, eindigt hier.
+
+00:50:53.800 --> 00:50:57.240
+De drempel, de impersonatiecontroles, de sandbox, de linkbeoordelingen.
+
+00:50:57.240 --> 00:51:01.300
+Elk van deze stappen neemt een beslissing over een bericht. En dan moet iemand met die beslissing leven.
+
+00:51:01.480 --> 00:51:04.580
+Een medewerker die op een factuur wacht. Een leidinggevende die een antwoord mist.
+
+00:51:04.740 --> 00:51:07.180
+Een analist die moet zien wat de aanvaller daadwerkelijk heeft verzonden.
+
+00:51:07.540 --> 00:51:12.520
+Quarantaine is het punt waar beleid en werk samenkomen en waar je ontdekt of je aanpassingen mensen helpen of juist blokkeren.
+
+00:51:12.720 --> 00:51:16.080
+Wat komt daar dan precies terecht? Verschillende dingen en die zijn niet hetzelfde.
+
+00:51:16.240 --> 00:51:17.980
+Fish is de meest voorkomende conclusie.
+
+00:51:18.160 --> 00:51:21.460
+De modellen denken dat het bericht een phishingpoging is, maar er is nog ruimte voor twijfel.
+
+00:51:21.640 --> 00:51:24.840
+High confidence fish is dezelfde conclusie, maar dan met bijna geen twijfel.
+
+00:51:24.840 --> 00:51:27.560
+Malware is een bericht met een bestand of link dat schadelijk bleek.
+
+00:51:27.740 --> 00:51:30.220
+Spam is ongewenste e-mail die door het filter is tegengehouden.
+
+00:51:30.420 --> 00:51:34.320
+Bulkmail is e-mail die technisch gezien legitiem is, maar ongewenst, zoals nieuwsbrieven en promoties.
+
+00:51:34.520 --> 00:51:39.500
+En beleidstreffers zijn berichten die door je eigen regels zijn tegengehouden, zoals transportregels of instellingen voor gegevensbescherming.
+
+00:51:39.640 --> 00:51:42.480
+Die mix is belangrijk omdat elk type bericht een andere reactie verdient.
+
+00:51:42.640 --> 00:51:45.160
+Een gebruiker toestaan om zijn eigen nieuwsbrief te publiceren is prima.
+
+00:51:45.380 --> 00:51:48.360
+Maar hen toestaan om high confidence fish te publiceren is hoe data lekker beginnen.
+
+00:51:48.360 --> 00:51:53.500
+Als je alles echter als één grote hoop behandelt, krijg je uiteindelijk één regel voor alles en die zal voor het grootste deel onjuist zijn.
+
+00:51:53.500 --> 00:51:55.120
+Wie kan berichten zien en vrijgeven?
+
+00:51:55.360 --> 00:51:56.460
+Beheerders kunnen alles zien.
+
+00:51:56.680 --> 00:51:58.960
+Zij zitten achter de quarantainepagina in het Defender-portaal.
+
+00:51:59.160 --> 00:52:02.480
+Ze kunnen zoeken, een voorbeeld bekijken, e-mails vrijgeven, verwijderen en rapporteren naar Microsoft.
+
+00:52:02.760 --> 00:52:05.900
+Gebruikers kunnen hun eigen vastgehouden e-mails zien, maar alleen wat het beleid toestaat.
+
+00:52:06.020 --> 00:52:07.760
+En dat is waar de rolverschillen aan het licht komen.
+
+00:52:07.960 --> 00:52:10.220
+Een gebruiker ziet misschien een spambericht, maar geen fishmail.
+
+00:52:10.400 --> 00:52:12.980
+Een andere gebruiker ziet misschien wel het bericht, maar niet de knop om het vrij te geven.
+
+00:52:13.140 --> 00:52:15.840
+Een gedeelde mailbox heeft mogelijk geen eigenaar die deze kan controleren.
+
+00:52:15.840 --> 00:52:18.260
+Dan is er nog de groep daartussenin, uw helpdesk team.
+
+00:52:18.260 --> 00:52:22.240
+Zij krijgen de tickets die ze moeten bekijken en zouden daarvoor geen volledige beheerdersrechten moeten hebben.
+
+00:52:22.440 --> 00:52:25.560
+Zonder een specifieke rol voor hen, krijgt u een van de twee slechte uitkomsten.
+
+00:52:25.720 --> 00:52:30.060
+De helpdesk kan niet helpen of iedereen die de wachtrij aanraakt, wordt per ongeluk een beveiligingsbeheerder.
+
+00:52:30.260 --> 00:52:31.300
+Geen van beide is goed.
+
+00:52:31.560 --> 00:52:33.920
+Denk hierover na voor de eerste klacht binnenkomt, niet erna.
+
+00:52:34.120 --> 00:52:36.780
+Vervolgens de standaardinstellingen versus wat mensen daadwerkelijk nodig hebben.
+
+00:52:37.000 --> 00:52:39.580
+Standaard is de quarantaineervaring ontworpen voor de gemiddelde tenant.
+
+00:52:39.840 --> 00:52:43.020
+Iedereen krijgt hetzelfde gedrag bij hetzelfde oordeel, maar uw tenant is niet gemiddeld.
+
+00:52:43.160 --> 00:52:45.880
+De financiële afdeling moet mogelijk snel vastgehouden facturen kunnen inzien.
+
+00:52:45.880 --> 00:52:48.540
+Een verkoopteam is mogelijk afhankelijk van e-mails van nieuwe afzenders.
+
+00:52:48.720 --> 00:52:51.180
+Een kleine groep kan zich professioneel bezighouden met malware monsters.
+
+00:52:51.400 --> 00:52:54.880
+Een standaardinstelling is niet voldoende voor al die monsters, en als die niet werkt, zoeken mensen naar oplossingen.
+
+00:52:55.060 --> 00:52:56.020
+Ze bellen de helpdesk.
+
+00:52:56.180 --> 00:52:58.600
+Ze vragen een collega om het bericht via een ander kanaal te versturen.
+
+00:52:58.780 --> 00:53:01.220
+Ze vragen de afzender om een persoonlijk e-mailadres te gebruiken.
+
+00:53:01.380 --> 00:53:04.480
+Elke workaround ondermijnt stilletjes de controle die je probeerde op te bouwen.
+
+00:53:04.620 --> 00:53:06.840
+En dan is er nog de onderliggende oorzaak van dit alles.
+
+00:53:07.040 --> 00:53:09.500
+Een quarantaine die niemand controleert, wordt een zwart gat.
+
+00:53:09.640 --> 00:53:11.440
+E-mail gaat erin, maar er komt niets uit.
+
+00:53:11.740 --> 00:53:15.180
+Gebruikers ontdekken dat berichten in quarantaine verdwijnen, dus stoppen ze met controleren.
+
+00:53:15.340 --> 00:53:17.520
+Beheerders kijken niet meer omdat de ticketstroom afneemt.
+
+00:53:17.680 --> 00:53:21.700
+Berichten verlopen volgens een vast schema, meestal na 30 dagen, en daarmee verdwijnt ook het bewijsmateriaal.
+
+00:53:21.820 --> 00:53:24.800
+Een echte factuur die nooit is verstuurd, een echte aanval die je had kunnen onderzoeken,
+
+00:53:24.940 --> 00:53:28.140
+een patroon van valse positieven dat je had kunnen vertellen dat de drempelwaarde verkeerd was.
+
+00:53:28.300 --> 00:53:29.580
+De wachtrij is ook een sensor.
+
+00:53:29.860 --> 00:53:31.580
+Het vertelt je wat je beleid werkelijk doet.
+
+00:53:31.780 --> 00:53:34.200
+Als je het nooit leest, schakel je de feedback uit die je nodig hebt.
+
+00:53:34.360 --> 00:53:36.300
+De ervaring met quarantaine is dus niet opgelost.
+
+00:53:36.300 --> 00:53:39.880
+Het wordt vormgegeven door een reeks instellingen die je kunt wijzigen, één beoordeling tegelijk.
+
+00:53:40.020 --> 00:53:43.480
+Deze instellingen bepalen wie wat ziet, wat gebruikers eraan kunnen doen en hoe ze erachter komen.
+
+00:53:43.700 --> 00:53:47.060
+Deze instellingen worden quarantainebeleid genoemd, en daar gaan we het nu over hebben.
+
+00:53:47.820 --> 00:53:48.860
+Quarantainebeleid en meldingen.
+
+00:53:48.980 --> 00:53:50.760
+Een quarantainebeleid beantwoordt één vraag.
+
+00:53:50.960 --> 00:53:52.940
+Wat kan een gebruiker doen als een bericht wordt vastgehouden?
+
+00:53:53.080 --> 00:53:55.000
+Je stelt dit niet in één keer in voor de hele tenant.
+
+00:53:55.200 --> 00:53:56.700
+Je stelt het in per beoordelingstype.
+
+00:53:56.940 --> 00:53:59.780
+Spam krijgt een beleid, neberichten een ander en malware een eigen beleid.
+
+00:53:59.780 --> 00:54:06.840
+Elke beoordeling verwijst naar een beleid, en dat beleid bepaalt of de gebruiker het bericht überhaupt ziet, of ze het kunnen bekijken en of ze het kunnen vrijgeven of alleen om vrijgaven kunnen vragen.
+
+00:54:07.020 --> 00:54:08.460
+Dat is de structurele verandering.
+
+00:54:08.700 --> 00:54:12.760
+In plaats van één gedrag voor alles wat in de wachtrij terechtkomt, stem je de vrijheid af op het risico.
+
+00:54:12.960 --> 00:54:16.540
+Het portaal benoemt de twee uitersten van de schaal, beperkte toegang en volledige toegang.
+
+00:54:16.800 --> 00:54:18.480
+Beperkte toegang is de voorzichtige instelling.
+
+00:54:18.700 --> 00:54:23.860
+De gebruiker kan zien dat een bericht is vastgehouden, kan het bekijken en kan vrijgaven aanvragen, wat het verzoek naar een beheerder stuurt.
+
+00:54:24.060 --> 00:54:26.460
+Ze kunnen het verwijderen, maar ze kunnen het niet zelf vrijgeven.
+
+00:54:26.460 --> 00:54:29.000
+De beslissing ligt bij iemand wiens taak het is om die beslissing te nemen.
+
+00:54:29.200 --> 00:54:31.140
+Volledige toegang geeft de gebruiker meer mogelijkheden.
+
+00:54:31.360 --> 00:54:34.840
+Ze kunnen het bericht vrijgeven aan hun eigen inbox en in sommige gevallen ook aan iemand anders.
+
+00:54:35.020 --> 00:54:38.640
+Een vastgehouden bericht is dus binnen enkele seconden weer zichtbaar, zonder ticket en zonder wachttijd.
+
+00:54:38.860 --> 00:54:39.880
+Geen van beide is beter.
+
+00:54:40.120 --> 00:54:41.480
+Ze passen bij verschillende criteria.
+
+00:54:41.820 --> 00:54:44.240
+Volledige toegang is geschikt voor de categorieën met een laag risico.
+
+00:54:44.460 --> 00:54:52.200
+Bulkmail, gewone spam, berichten waarbij de ergste uitkomst een irritante nieuwsbrief is en waarbij een onterecht vastgehouden bericht de gebruiker meer kost dan een onterecht vrijgegeven bericht jou.
+
+00:54:52.200 --> 00:54:54.140
+Laat mensen die berichten zelf afhandelen.
+
+00:54:54.140 --> 00:54:57.120
+Dat is sneller voor hen en het houdt routinematige ruis weg van je team.
+
+00:54:57.320 --> 00:55:01.260
+Beperkte toegang is geschikt voor de gemiddelde categorie, de standaardberichten waar het model twijfels over had.
+
+00:55:01.380 --> 00:55:05.380
+Hier kan de gebruiker zien wat is vastgehouden en het terugvragen, waarna een beheerder de beslissing neemt.
+
+00:55:05.520 --> 00:55:14.100
+Dat is ook waar het eerder ontwikkelde drempelwerk zijn vruchten afwerpt, omdat de strengere criteria meer grensgevallen onderscheppen en het aanvraagproces de medewerker met een vastgelopen factuur verder helpt.
+
+00:55:14.260 --> 00:55:19.140
+Nu de twee oordelen waarbij het antwoord anders is, zeer betrouwbare fish en malware, blijven alleen door de beheerder vrijgegeven.
+
+00:55:19.300 --> 00:55:20.740
+Bedenk wat die oordelen betekenen.
+
+00:55:20.740 --> 00:55:23.840
+Bij zeer betrouwbare fish zijn de modellen zo zeker als maar kan.
+
+00:55:24.040 --> 00:55:27.180
+Bij malware heeft het bestand zich al in de sandbox bewezen als schadelijk.
+
+00:55:27.260 --> 00:55:35.820
+Er is geen twijfel meer mogelijk en als een gebruiker een van deze bestanden kan vrijgeven, hangt de controle af van de juiste beslissing die de gebruiker onder druk neemt, precies waar de aanvaller op rekent.
+
+00:55:36.000 --> 00:55:38.940
+De aanval werkt als volgt, een overtuigend bericht wordt onderschept.
+
+00:55:39.140 --> 00:55:41.900
+De gebruiker merkt dat iets wat hij verwachtte niet is aangekomen.
+
+00:55:42.080 --> 00:55:45.460
+Hij vindt het in quarantaine en de afzender lijkt betrouwbaar, dus geeft hij het vrij.
+
+00:55:45.660 --> 00:55:49.560
+Met één klik wordt de hele beslissing van het filter ongedaan gemaakt door de persoon die het beschermde.
+
+00:55:49.560 --> 00:55:50.740
+Sta dit dus niet toe.
+
+00:55:50.980 --> 00:55:55.720
+Gebruik het beperkte beleid voor die twee oordelen waarbij de gebruiker geen vrijgave kan aanvragen.
+
+00:55:55.940 --> 00:56:04.140
+Als een bericht echt per ongeluk is onderschept en de beheerder het beoordeelt en besluit dat het pad trager is dan zou moeten, dan rijst de vraag hoe gebruikers erachter komen dat er iets is vastgehouden.
+
+00:56:04.380 --> 00:56:06.560
+Dat is de taak van quarantainemeldingen voor eindgebruikers.
+
+00:56:07.300 --> 00:56:11.720
+Een melding is een korte samenvattingsmail die een gebruiker vertelt welke berichten voor hem of haar zijn vastgehouden.
+
+00:56:11.880 --> 00:56:15.320
+De e-mail vermeldt de afzender, het onderwerp en een link naar de quarantainepagina.
+
+00:56:15.320 --> 00:56:19.880
+Zonder deze melding is een vastgehouden bericht onzichtbaar en komt de gebruiker er pas achter als er iets kwijt is.
+
+00:56:20.040 --> 00:56:22.100
+Je kunt zelf bepalen hoe vaak de melding wordt verzonden.
+
+00:56:22.360 --> 00:56:27.720
+Standaard wordt er elke vier uur een samenvatting verzonden, maar je kunt de frequentie aanpassen van elke paar uur tot eenmaal per dag of eenmaal per week.
+
+00:56:27.880 --> 00:56:30.760
+Hoe vaker de melding wordt verzonden, hoe sneller een echt bericht wordt teruggevonden.
+
+00:56:30.960 --> 00:56:34.840
+Het betekent echter ook dat er meer e-mail in de inbox terechtkomt en dat mensen de melding dus eerder over het hoofd zien.
+
+00:56:35.080 --> 00:56:37.060
+Meldingen zijn gekoppeld aan het quarantainebeleid.
+
+00:56:37.240 --> 00:56:40.800
+Een beleid dat gebruikers het type beoordeling laat zien, kan hen ook een melding sturen.
+
+00:56:40.960 --> 00:56:43.240
+Een beleid dat de beoordeling verbergt, stuurt geen melding.
+
+00:56:43.400 --> 00:56:47.800
+Dus voor beoordelingen die alleen door de beheerder kunnen worden vrijgegeven, ontvangt de gebruiker helemaal geen melding, wat de juiste werkwijze is.
+
+00:56:48.000 --> 00:56:50.280
+Combineer dit alles en de helpdesk cijfers veranderen.
+
+00:56:50.400 --> 00:56:54.400
+De meeste tickets op dit gebied zeggen hetzelfde, ik wacht op een e-mail, maar die is nooit aangekomen.
+
+00:56:54.560 --> 00:56:59.960
+Als gebruikers de vastgehouden e-mail kunnen zien en een samenvatting ontvangen die ernaar verwijst, worden veel van die tickets nooit ingediend.
+
+00:56:59.960 --> 00:57:06.620
+Ze geven de bulkmail zelf vrij. Ze vragen met één klik de twijfelgevallen aan en de beheerderswachtrij krimpt tot de gevallen die echt beoordeling vereisen.
+
+00:57:06.800 --> 00:57:10.120
+Het risico neemt niet toe, omdat de vrijheid alleen bestaat waar de risico's laag zijn.
+
+00:57:10.300 --> 00:57:13.020
+Maar beleid stelt alleen de regels vast voor wat gebruikers kunnen doen.
+
+00:57:13.220 --> 00:57:16.000
+Het vertelt je niet of de beslissingen achter de wachtrij juist zijn.
+
+00:57:16.220 --> 00:57:20.640
+Elk bericht in de wachtrij is ofwel een goede vangst of een fout, en iemand moet het verschil zien te bepalen.
+
+00:57:20.840 --> 00:57:26.140
+En dat is de dagelijkse werklast, de vicieuze cirkel van valse positieven, het afhandelen van valse positieven en valse negatieven.
+
+00:57:26.140 --> 00:57:29.420
+Elk bericht in quarantaine is een van twee dingen, een goede vangst of een fout.
+
+00:57:29.960 --> 00:57:31.740
+Hetzelfde geldt voor de e-mail die er doorheen is gekomen.
+
+00:57:31.980 --> 00:57:34.960
+Sommige berichten waren in orde, sommige waren een aanval die je hebt gemist.
+
+00:57:35.100 --> 00:57:37.160
+Een vals positief is een goed bericht dat werd geblokkeerd.
+
+00:57:37.300 --> 00:57:39.560
+Een vals negatief is een slecht bericht dat werd bezorgd.
+
+00:57:40.000 --> 00:57:43.160
+Optimalisatie is het werk om beide te verminderen, en je kunt niet verminderen wat je niet rapporteert.
+
+00:57:43.360 --> 00:57:44.900
+Begin dus met het rapportageproces.
+
+00:57:45.120 --> 00:57:47.480
+In de Defender Portal is er een pagina voor inzendingen.
+
+00:57:47.600 --> 00:57:53.000
+Een beheerder kan een bericht, een bestand, een URL of een e-mail bijlage naar Microsoft sturen voor analyse en aangeven wat hij of zij denkt dat het is.
+
+00:57:53.100 --> 00:57:55.000
+Stel, een correcte factuur is geblokkeerd.
+
+00:57:55.000 --> 00:57:59.180
+U dient deze in als zijnde onterecht geblokkeerd, of er is een vis in iemands inbox beland.
+
+00:57:59.320 --> 00:58:01.200
+U dient deze in als zijnde wel geblokkeerd.
+
+00:58:01.420 --> 00:58:03.020
+Deze inzending heeft twee gevolgen.
+
+00:58:03.180 --> 00:58:08.940
+De analisten en modellen van Microsoft bekijken de melding en kunnen hun oordeel aanpassen, zodat de oplossing alle tenants bereikt, niet alleen die van u.
+
+00:58:09.060 --> 00:58:13.180
+En u ontvangt een uitleg van wat het systeem heeft gezien en waarom het tot die conclusie is gekomen.
+
+00:58:13.420 --> 00:58:19.200
+Die uitleg is vaak het nuttigste onderdeel, omdat het aangeeft of het probleem in de detectie van Microsoft of in uw eigen configuratie zit.
+
+00:58:19.200 --> 00:58:22.980
+Wanneer u een vals positief meldt, krijgt u de optie om een toegestaane vermelding toe te voegen.
+
+00:58:23.160 --> 00:58:26.020
+Hiermee wordt een regel aangemaakt in de lijst met toegestaane geblokkeerde items van de tenant.
+
+00:58:26.220 --> 00:58:28.240
+Het is belangrijk dat u begrijpt hoe deze regel werkt.
+
+00:58:28.440 --> 00:58:30.200
+Deze vermeldingen zijn standaard niet permanent.
+
+00:58:30.460 --> 00:58:33.380
+U kiest een vervaldatum en het systeem houdt de vermelding zelf ook in de gaten.
+
+00:58:33.380 --> 00:58:39.060
+Als de filters van Microsoft later vaststellen dat de afzender betrouwbaar is, wordt de toestemming voor het verzenden van een bericht overbodig en automatisch verwijderd.
+
+00:58:39.140 --> 00:58:43.100
+Als de afzender echt onbetrouwbaar is, blijft de toestemming staan tot de vervaldatum en wordt deze vervolgens verwijderd.
+
+00:58:43.220 --> 00:58:44.300
+Dat is een bewuste keuze.
+
+00:58:49.200 --> 00:58:51.720
+Ontworpen dat een overhaaste beslissing geen blijvend probleem wordt.
+
+00:58:51.920 --> 00:58:56.580
+Vergelijk dat met de uitsluitingslijst waar we het eerder over hadden, die nooit verloopt tenzij je deze zelf aanmaakt.
+
+00:58:56.740 --> 00:58:59.200
+Hier neemt het product een deel van die controle voor je over.
+
+00:58:59.480 --> 00:59:03.760
+Dan is er nog de derde bron, en dat is degene die de meeste tenants onder benutten, de gebruikers zelf.
+
+00:59:03.920 --> 00:59:11.240
+Jouw gebruikers zien dingen die jouw tools niet zien, zoals een bericht dat vreemd overkomt, een afzender met een afwijkende toon, een factuur van een leverancier die nooit die toon gebruikt.
+
+00:59:11.380 --> 00:59:15.680
+Als ze een gemakkelijke manier hebben om dit aan te geven, vormen ze een sensornetwerk binnen de hele tenant.
+
+00:59:15.920 --> 00:59:17.060
+Dat is de rapporteerknop.
+
+00:59:17.060 --> 00:59:20.940
+In Outlook kunnen gebruikers een bericht rapporteren als phishing, spam of geen spam.
+
+00:59:21.100 --> 00:59:24.620
+Het is ingebouwd in de client of u kunt de rapportage-ad-in van Microsoft installeren.
+
+00:59:24.780 --> 00:59:30.280
+U kunt die rapporten ook naar uw eigen mailbox, naar Microsoft of naar beide sturen, afhankelijk van hoe u de triage wilt laten werken.
+
+00:59:30.460 --> 00:59:35.360
+Elk rapport komt in de wachtrij voor inzendingen terecht, voorzien van een tag met de afzender, en dat geeft u twee signalen tegelijk.
+
+00:59:35.440 --> 00:59:41.040
+U ziet wat er door het filter is gekomen en u ziet wie er aandacht aan besteedt, waar we later op terugkomen wanneer we de simulatieresultaten bekijken.
+
+00:59:41.040 --> 00:59:46.140
+Nu, de eerste reactie wanneer een goed bericht wordt geblokkeerd is dat iemand klaagt, de e-mail van een leverancier zit vast.
+
+00:59:46.140 --> 00:59:49.280
+De beheerder opent de tenantlijst, typt de afzender in en staat het toe.
+
+00:59:49.400 --> 00:59:50.900
+Ticket gesloten, bedankt allemaal.
+
+00:59:51.200 --> 00:59:52.560
+Maar kijk eens wat er net is gebeurd.
+
+00:59:52.720 --> 00:59:57.300
+U hebt het systeem opdracht gegeven om te stoppen met het controleren van één afzender en u hebt dat gedaan zonder te vragen waarom het bericht werd tegengehouden.
+
+00:59:57.480 --> 01:00:03.580
+Misschien is de SPF van de leverancier defect, misschien ondertekent een DKIM niet, misschien is het de agressieve drempelwaarde van toepassing op een volkomen normale factuur.
+
+01:00:03.780 --> 01:00:06.240
+Door de afzender toe te staan, worden al die oorzaken verhuld.
+
+01:00:06.460 --> 01:00:09.640
+Volgende maand loopt een andere leverancier tegen hetzelfde probleem aan en doet u het opnieuw.
+
+01:00:09.640 --> 01:00:15.500
+Er is nog een tweede probleem, het toestaan van toegang voor een afzender kan er ook voor zorgen dat vervalsde e-mails van diezelfde afzender worden doorgelaten, afhankelijk van de ingestelde scope.
+
+01:00:15.600 --> 01:00:19.740
+Je hebt een hinderlijke factor ingeruild voor een toegangsmogelijkheid, dus de eerste stap moet zijn om te achterhalen wat er mis is gegaan.
+
+01:00:20.100 --> 01:00:25.680
+Controleer de headers, lees het oordeel, zoek uit of het een DNS-probleem, een drempelprobleem of een beleidsprobleem is en lost dat op.
+
+01:00:25.780 --> 01:00:30.400
+Pas daarna kun je overwegen om een tijdelijke toestemming met een vervaldatum in te stellen om het probleem op te lossen.
+
+01:00:30.600 --> 01:00:32.560
+Dat is de gewoonte die de cirkel rondmaakt.
+
+01:00:32.560 --> 01:00:38.880
+Elke fout in beide richtingen moet leiden tot een wijziging van een beleid, een lijst of een record, niet alleen tot het verplaatsen van een bericht uit een map.
+
+01:00:39.020 --> 01:00:44.060
+Vraag jezelf elke keer af wat had dit kunnen voorkomen, verander dat vervolgens, schrijf op waarom en ga verder.
+
+01:00:44.280 --> 01:00:47.840
+Want als dezelfde fout twee keer kan gebeuren, heb je niets geoptimaliseerd.
+
+01:00:48.000 --> 01:00:49.380
+Je hebt alleen maar opgeruimd.
+
+01:00:49.500 --> 01:00:56.300
+Maar om die vragen te kunnen stellen, moet je weten wat er precies met elk bericht is gebeurd, waar het vandaan kwam, wat de filters hebben besloten en wat er na de bezorging is gebeurd.
+
+01:00:56.300 --> 01:00:59.960
+Je kunt niet afstellen wat je niet kunt zien en daarvoor zijn de onderzoekstools er.
+
+01:01:00.360 --> 01:01:02.400
+Threat Explorer en Realtime Detecties
+
+01:01:02.400 --> 01:01:11.240
+Threat Explorer is waar het portaal stopt met samenvatten en je e-mails laat zien, elk bericht in een doorzoekbare lijst, wie het heeft verzonden, wie het heeft ontvangen, wat de vendor heeft besloten en wat er daarna is gebeurd.
+
+01:01:11.400 --> 01:01:19.740
+Als de quarantainepagina het resultaat is van een beslissing, is dit het verslag van hoe die beslissing is genomen en het verhaal is onderverdeeld in drie groepen, bezorgd, het bericht heeft een mailbox bereikt.
+
+01:01:19.980 --> 01:01:24.080
+Geblokkeerd, de vendor heeft het tegengehouden voor bezorging, waardoor het in quarantaine is geplaatst of is geweigerd.
+
+01:01:24.080 --> 01:01:27.640
+En gedetecteerd na bezorging, de groep waarvan de meeste beheerders niet verwachten dat die bestaat.
+
+01:01:27.780 --> 01:01:30.140
+Die laatste groep bestaat omdat een oordeel niet definitief is.
+
+01:01:30.140 --> 01:01:32.960
+Een bericht kan er schoon uitzien wanneer het aankomt en later verdacht blijken.
+
+01:01:33.100 --> 01:01:37.920
+Een link wordt geactiveerd, een afzender wordt gerapporteerd door een andere tenant, een nieuwe handtekening wordt toegevoegd.
+
+01:01:38.020 --> 01:01:42.800
+Het filter dat de e-mail om 9 uur doorliet weet om 11 uur ochtends iets anders en tegen die tijd staat het bericht al in de inbox.
+
+01:01:43.000 --> 01:01:47.360
+Er is dus een tweede kans ingebouwd. Dit heet Zero Hour Auto Purge of Zapi.
+
+01:01:47.620 --> 01:01:52.260
+Zo werkt het. Na de bezorging blijft de vendor de e-mails die al in de inbox staan opnieuw beoordelen.
+
+01:01:52.260 --> 01:01:58.480
+Als het oordeel verandert in Phish, Malware of High Confidence Phish, verwijdert Zapi het bericht.
+
+01:01:58.660 --> 01:02:02.240
+Het wordt verplaatst naar de map, spam of quarantaine, afhankelijk van je beleid.
+
+01:02:02.380 --> 01:02:05.100
+En dit gebeurt ongeacht of de gebruiker het bericht heeft geopend.
+
+01:02:05.280 --> 01:02:10.580
+Eén beperking is hier belangrijk. Als het bericht al is gelezen of al naar een andere map is verplaatst, wordt het lastiger.
+
+01:02:10.820 --> 01:02:15.120
+Zapi handelt alleen op basis van wat het kan bereiken en sommige acties zijn afhankelijk van waar het bericht terecht is gekomen.
+
+01:02:15.300 --> 01:02:19.940
+Het verkleint het tijdsvenster. Het sluit het niet volledig uit, daarom lees je het oordeel, niet alleen het label.
+
+01:02:19.940 --> 01:02:24.260
+Open een bericht in Thread Explorer en bekijk twee velden, bezorgactie en detectietechnologie.
+
+01:02:24.480 --> 01:02:26.100
+Deze beantwoorden verschillende vragen.
+
+01:02:26.280 --> 01:02:31.200
+De actie, bezorging, vertelt je wat er met het bericht is gebeurd, bezorgd, in de spammap geplaatst, geblokkeerd of vervangen.
+
+01:02:31.360 --> 01:02:36.780
+Een gerelateerd veld, bezorglocatie, geeft aan waar het fysiek terecht is gekomen, inbox, spammap, quarantaine of verwijderd.
+
+01:02:37.380 --> 01:02:41.000
+Detectietechnologie, vertelt je waarom, welk onderdeel van de beveiligingstack de melding heeft gemaakt.
+
+01:02:41.180 --> 01:02:46.060
+Het kan bijvoorbeeld phish, spoof, impersonatie, malware of een URL-detonatie zijn.
+
+01:02:46.060 --> 01:02:50.540
+Het kan ook verwijzen naar mailbox-intelligentie, een campagne-match of een reputatieblokkering.
+
+01:02:50.740 --> 01:02:53.880
+Dat veld vertelt je welke controle daadwerkelijk effectief is gebleken.
+
+01:02:54.100 --> 01:02:54.780
+Lees ze samen.
+
+01:02:55.000 --> 01:02:59.060
+Een bericht dat in de inbox is bezorgd met de detectietechnologie, geen is een echte misser.
+
+01:02:59.300 --> 01:03:00.380
+Niets heeft het gemarkeerd.
+
+01:03:00.560 --> 01:03:05.760
+Een bericht dat in de spammap is geplaatst met de tag impersonatie, geeft aan dat het beleid is geactiveerd, maar dat de actie zacht was.
+
+01:03:05.920 --> 01:03:10.480
+En een bericht dat is gemarkeerd als verwijderd door ZEP, geeft aan dat de eerste scan is mislukt en de tweede het heeft gedetecteerd.
+
+01:03:10.480 --> 01:03:12.620
+Elke combinatie wijst op een andere oplossing.
+
+01:03:12.820 --> 01:03:15.620
+Een echte misser verwijst je naar drempelwaarden of beveiligde lijsten.
+
+01:03:15.760 --> 01:03:18.580
+Een zachte actie verwijst je naar de reactie-instellingen van het beleid.
+
+01:03:18.740 --> 01:03:22.680
+Een ZEP-safe geeft aan dat het eerste oordeel te traag was, wat normaal is, maar wel de moeite waard om mee te tellen.
+
+01:03:22.820 --> 01:03:25.360
+Nu komt de gewoonte die de bruikbaarheid van deze tool verandert.
+
+01:03:25.520 --> 01:03:26.960
+Bekijk niet één bericht tegelijk.
+
+01:03:27.140 --> 01:03:28.960
+Een analist krijgt een melding van één verdachte.
+
+01:03:29.220 --> 01:03:31.900
+Ze openen Threat Explorer, zoeken dat bericht op en handelen het af.
+
+01:03:32.100 --> 01:03:34.840
+Verwijderen uit de mailbox, blokkeren van de afzender, klaar.
+
+01:03:34.840 --> 01:03:36.380
+Maar dat bericht was niet het enige.
+
+01:03:36.580 --> 01:03:41.840
+Dezelfde aanvaller stuurde dezelfde lockmail naar veertig mensen vanaf drie verschillende adressen met twee licht verschillende onderwerpregels.
+
+01:03:42.560 --> 01:03:45.600
+Als je alleen de melding opvolgt, blijven er nog 39 over.
+
+01:03:45.880 --> 01:03:47.060
+Filter daarom op campagne.
+
+01:03:47.300 --> 01:03:53.580
+Threat Explorer groepeert berichten met gemeenschappelijke kenmerken, zoals dezelfde afzenderinfrastructuur, dezelfde URL of hetzelfde berichtpatroon, in één campagne.
+
+01:03:53.780 --> 01:03:55.580
+Nu kijk je niet naar een bericht, maar naar een aanval.
+
+01:03:55.760 --> 01:03:56.920
+Hoeveel mensen hebben het ontvangen?
+
+01:03:57.100 --> 01:03:58.260
+Hoeveel mensen hebben het bereikt?
+
+01:03:58.440 --> 01:03:59.720
+Hoeveel mensen hebben erop geklikt?
+
+01:03:59.940 --> 01:04:01.820
+Welke berichten zijn verwijderd en welke wachten nog?
+
+01:04:01.820 --> 01:04:07.460
+Dat is een andere vraag. Niet wat er met deze e-mail is gebeurd, maar wat doet deze aanvaller met ons en hoe ver is hij gekomen?
+
+01:04:07.640 --> 01:04:11.000
+En zodra je een aanval als een geheel kunt zien, opent zich een grotere vraag.
+
+01:04:11.200 --> 01:04:13.640
+Wat zegt het patroon van meerdere aanvallen over uw beleid?
+
+01:04:13.780 --> 01:04:16.000
+Een enkele detectie vertelt u iets over één bericht.
+
+01:04:16.160 --> 01:04:18.660
+Het patroon van meerdere berichten laat zien waar uw zwakke punten liggen.
+
+01:04:18.780 --> 01:04:21.820
+Campagne overzicht, de Air Application Response Index en de responsloop.
+
+01:04:22.020 --> 01:04:25.620
+Open de campagne pagina in de Defender Portal en de manier waarop u te werk gaat veranderd.
+
+01:04:25.740 --> 01:04:28.300
+U leest niet langer een lijst met berichten, maar een verhaal.
+
+01:04:28.460 --> 01:04:30.360
+Elke campagne heeft een begin en een einde.
+
+01:04:30.360 --> 01:04:35.920
+Het eerste bericht dat overeen kwam, het laatste, wie het verstuurde, vanuit welke infrastructuur, met welke lokroep.
+
+01:04:35.980 --> 01:04:38.460
+Dan het belangrijkste deel, hoeveel ontvangers hebben het ontvangen?
+
+01:04:38.600 --> 01:04:41.600
+Hoeveel zijn er geblokkeerd? Hoeveel zijn er in een inbox terechtgekomen?
+
+01:04:41.780 --> 01:04:43.260
+En hoeveel mensen hebben erop geklikt?
+
+01:04:43.440 --> 01:04:46.440
+Het leest als een tijdlijn van één aanval die zich door uw tenant heeft verspreid.
+
+01:04:46.600 --> 01:04:48.200
+Dat verandert de vragen die u stelt.
+
+01:04:48.440 --> 01:04:51.760
+Niet of dit bericht is onderschept, maar wie het doelwit was en waarom juist zij.
+
+01:04:52.060 --> 01:04:56.360
+Als een campagne alleen uw financiële team trof, zegt dat iets over het onderzoek van de aanvaller.
+
+01:04:56.360 --> 01:05:00.720
+Als het de contactpersonen van één leidinggevende trof, zegt dat iets over een gecompromitteerd account.
+
+01:05:00.920 --> 01:05:04.180
+De vorm van de targeting is bewijs en een enkel bericht kan die vorm niet laten zien.
+
+01:05:04.360 --> 01:05:06.240
+Het laat je ook zien waar je beleid is uitgelekt.
+
+01:05:06.440 --> 01:05:09.160
+Stel, een campagne bereikte 60 mensen en 54 werden geblokkeerd.
+
+01:05:09.320 --> 01:05:11.560
+De zes die het bericht wel ontvingen, zijn de interessante gevallen.
+
+01:05:11.740 --> 01:05:12.940
+Onder welk beleid vielen zij?
+
+01:05:13.140 --> 01:05:14.920
+Vielden ze buiten het vooraf ingestelde bereik?
+
+01:05:15.120 --> 01:05:17.440
+Waren ze gedekt door een aangepast beleid met een zachte actie?
+
+01:05:17.560 --> 01:05:19.980
+De campagne geeft je een lijst met precies wie je moet onderzoeken.
+
+01:05:20.180 --> 01:05:22.760
+Het zien van de aanval is één ding, het opruimen ervan is iets anders.
+
+01:05:22.760 --> 01:05:25.540
+En dat is wat geautomatiseerd onderzoek en respons, kortweg R, doet.
+
+01:05:25.680 --> 01:05:28.580
+Het is een tweede lijnsfunctie en het is gemakkelijk om het verkeerd te interpreteren.
+
+01:05:28.700 --> 01:05:32.820
+Het is geen scanner, maar een workflow die start nadat er al iets mis is gegaan of er iets mis lijkt te zijn.
+
+01:05:33.000 --> 01:05:34.120
+Dus wat activeert het?
+
+01:05:34.240 --> 01:05:34.900
+Een paar dingen.
+
+01:05:35.120 --> 01:05:37.420
+Een gebruiker rapporteert een bericht met de rapporteerknop.
+
+01:05:37.580 --> 01:05:40.980
+Er wordt een waarschuwing geactiveerd, bijvoorbeeld omdat een bericht door ZEP na bezorging is verwijderd,
+
+01:05:41.040 --> 01:05:43.400
+of omdat een gebruiker op een link heeft geklikt die schadelijk bleek te zijn,
+
+01:05:43.520 --> 01:05:45.860
+of omdat een beheerder handmatig een onderzoek start vanuit Thread Explorer.
+
+01:05:46.080 --> 01:05:48.440
+Elk van deze acties opent automatisch een onderzoek.
+
+01:05:48.700 --> 01:05:51.640
+Vervolgens doet het systeem het werk dat een mens zou doen, maar dan sneller.
+
+01:05:51.820 --> 01:05:54.140
+Het zoekt naar hetzelfde bericht in andere mailboxen.
+
+01:05:54.320 --> 01:05:57.220
+Het systeem controleert de afzender, de URL's en de bestanden.
+
+01:05:57.400 --> 01:06:01.200
+Het vraagt of iemand op een link heeft geklikt en of een account tekenen van een inbreuk vertoont.
+
+01:06:01.380 --> 01:06:02.880
+Aan het einde stelt het acties voor.
+
+01:06:03.100 --> 01:06:07.240
+Deze berichten tijdelijk verwijderen uit deze mailboxen, de afzender blokkeren, deze URL blokkeren,
+
+01:06:07.420 --> 01:06:10.640
+het doorsturen van e-mail voor dit account uitschakelen of een gebruiker markeren voor beoordeling.
+
+01:06:10.880 --> 01:06:12.080
+Let op het woord voorstellen.
+
+01:06:12.340 --> 01:06:15.800
+Daar wordt de volgende beslissing genomen en dat is waar tenants vaak de fout in gaan.
+
+01:06:16.220 --> 01:06:18.260
+Deze herstelacties kunnen wachten op goedkeuring.
+
+01:06:18.540 --> 01:06:19.920
+Standaard gebeurt dat ook vaak.
+
+01:06:20.100 --> 01:06:24.400
+Ze blijven in het actiecentrum staan als inbehandeling met een duidelijke lijst van wat er moet gebeuren en voor wie.
+
+01:06:24.540 --> 01:06:26.480
+Er gebeurt niets totdat iemand ja zegt.
+
+01:06:26.680 --> 01:06:28.180
+En zo blijven ze ongelezen staan.
+
+01:06:28.400 --> 01:06:30.300
+Het onderzoek was in 20 minuten afgerond.
+
+01:06:30.480 --> 01:06:32.520
+De voorgestelde oplossing heeft 9 dagen gewacht.
+
+01:06:32.700 --> 01:06:37.540
+Ondertussen staan er nog steeds 40 kopieën van het virus in mailboxen en heeft de gebruiker die op de link klikte nog steeds een open sessie.
+
+01:06:37.680 --> 01:06:40.160
+Het systeem heeft zijn werk gedaan, maar de beoordeling stapt niet.
+
+01:06:40.360 --> 01:06:42.760
+Beschouw goedkeuringen daarom als een wachtrij met een verantwoordelijke.
+
+01:06:42.760 --> 01:06:45.140
+Iemand controleert het actiecentrum elke werkdag.
+
+01:06:45.140 --> 01:06:48.700
+Alles wat in behandeling is, krijgt een beslissing, goedkeuren of afwijzen met een reden.
+
+01:06:48.900 --> 01:06:53.080
+Het is prima om een voorstel af te wijzen als het er niet goed uitziet, want dat geeft een signaal over je configuratie.
+
+01:06:53.260 --> 01:06:56.200
+Maar het ongewijzigd laten is juist de oplossing die de aanvaller in de kaart speelt.
+
+01:06:56.440 --> 01:07:01.940
+Sommige teams kiezen ervoor om de goedkeuring te automatiseren voor acties met het laagste risico, zoals het verwijderen van een bevestigde phishing-aanval uit mailboxen.
+
+01:07:02.080 --> 01:07:05.660
+Dat is een legitieme keuze, zolang er maar iemand verantwoordelijk voor is en controleert wat er is gebeurd.
+
+01:07:05.880 --> 01:07:07.600
+Daarnaast is er nog het bredere perspectief.
+
+01:07:07.760 --> 01:07:09.980
+Een e-mail-aanval blijft zelden beperkt tot e-mail.
+
+01:07:10.160 --> 01:07:14.440
+Een aangeklikte link wordt een gestolen aanmelding en een gestolen aanmelding leidt tot activiteit op andere plekken.
+
+01:07:14.620 --> 01:07:17.800
+Daarom worden de bevindingen van Aircraft Information Reporting doorgegeven aan Defender XDR.
+
+01:07:17.980 --> 01:07:22.200
+Het onderzoek wordt gekoppeld aan een incident en het incident verzamelt gerelateerde waarschuwingen van verschillende producten.
+
+01:07:22.320 --> 01:07:28.040
+De phishing-aanval die in Exchange begon staat naast de verdachte aanmelding van Entra en de endpoint waarschuwing van het apparaat dat het bestand opende.
+
+01:07:28.200 --> 01:07:30.500
+Eén incident, één tijdlijn, één verantwoordelijke.
+
+01:07:30.500 --> 01:07:34.360
+Zonder die koppeling bekijken drie teams drie waarschuwingen en komen ze nooit achter hun ene aanval.
+
+01:07:34.580 --> 01:07:36.960
+Zo wordt de reactiecyclus in een duidelijke volgorde gesloten.
+
+01:07:37.180 --> 01:07:40.900
+Bekijk de campagne, laat Air onderzoek doen, keur de oplossing goed en volg deze naar het incident.
+
+01:07:41.180 --> 01:07:44.080
+Maar al die mechanismen komen pas in werking nadat een bericht iemand bereikt.
+
+01:07:44.240 --> 01:07:47.100
+En hoe goed ze ook werken, sommige berichten zullen toch wel ergens op klikken.
+
+01:07:47.280 --> 01:07:49.120
+De andere helft van het verhaal zijn dus de mensen.
+
+01:07:49.420 --> 01:07:50.740
+Waarom faalt technologie alleen?
+
+01:07:50.920 --> 01:07:51.840
+De menselijke factor.
+
+01:07:52.180 --> 01:07:54.160
+Dit is een feit dat geen enkel beleid kan veranderen.
+
+01:07:54.280 --> 01:07:55.840
+Er zullen hoe dan ook berichten binnenkomen.
+
+01:07:55.840 --> 01:08:03.580
+Je kunt alle drempels maximaal instellen, elke manager beschermen, DMARC afdwingen, elk bestand vernietigen, elke link herschrijven en toch belandt er een bericht in iemands inbox.
+
+01:08:03.780 --> 01:08:06.260
+Misschien is het een lokmiddel dat zo nieuw is dat niemand het heeft gezien.
+
+01:08:06.460 --> 01:08:10.280
+Misschien komt het van een echt partneraccount dat een uur geleden is gehackt, waardoor alle controles slagen.
+
+01:08:10.480 --> 01:08:14.020
+Misschien is het gewoon een beleefd verzoek van een naam die er betrouwbaar uitziet, maar niets verdachts bevat.
+
+01:08:14.200 --> 01:08:15.600
+Dat is geen fout in de afstemming.
+
+01:08:15.840 --> 01:08:17.500
+Dat is de grens van wat filtering kan doen.
+
+01:08:17.680 --> 01:08:20.020
+Een filter beoordeelt een bericht op basis van wat het kan meten.
+
+01:08:20.200 --> 01:08:22.200
+Aanvallers schrijven berichten die als veilig worden gemeten.
+
+01:08:22.200 --> 01:08:24.560
+De echte vraag is dus niet hoe je alles kunt tegenhouden.
+
+01:08:24.720 --> 01:08:28.460
+Het is wat er gebeurt in de volgende 10 seconden nadat het bericht is geopend en iemand een beslissing moet nemen.
+
+01:08:28.640 --> 01:08:31.340
+En op dat moment maakt de persoon deel uit van het controleoppervlak.
+
+01:08:31.560 --> 01:08:32.780
+Denk er structureel over na.
+
+01:08:32.960 --> 01:08:37.140
+Je hebt controles die werken op e-mail, beleid, drempelwaarden, sandboxes, linkcontroles.
+
+01:08:37.320 --> 01:08:39.600
+Elk van deze controles beperkt wat de gebruiker bereikt.
+
+01:08:39.800 --> 01:08:43.220
+Dan is er nog één controle in de laatste stap en dat is de enige die context ziet.
+
+01:08:43.380 --> 01:08:45.940
+De medewerker weet dat de financiële afdeling nooit om cadeaubonnen vraagt.
+
+01:08:46.140 --> 01:08:48.600
+Ze weten dat de leverancier normaal gesproken niet op deze manier schrijft.
+
+01:08:48.600 --> 01:08:50.720
+Ze weten dat ze vandaag geen gedeeldbestand verwachten.
+
+01:08:50.720 --> 01:08:52.200
+Een tool kan dat allemaal niet weten.
+
+01:08:52.380 --> 01:08:55.580
+Een persoon kan dat wel als diegene geleerd heeft waar hij of zij op moet letten en wat hij of zij moet doen.
+
+01:08:55.760 --> 01:08:58.420
+Dat betekent dat hun gedrag geen zwakke plek buiten het systeem is.
+
+01:08:58.600 --> 01:09:01.960
+Het is een laag binnen het systeem en kan op dezelfde manier worden bijgesteld als een beleid.
+
+01:09:02.100 --> 01:09:04.460
+Maar de meeste organisaties behandelen het niet op die manier.
+
+01:09:04.660 --> 01:09:09.300
+Wat er doorgaans gebeurt is een jaarlijkse training, een video van misschien 30 minuten met een quiz aan het einde.
+
+01:09:09.500 --> 01:09:11.960
+Iedereen klikt door, slaagt en krijgt een certificaat.
+
+01:09:12.100 --> 01:09:14.360
+Het voltooiingspercentage wordt in een rapport opgenomen.
+
+01:09:14.600 --> 01:09:18.820
+Het vakje wordt aangevinkt en vervolgens verandert er niets omdat dat model aanwezigheid meet, niet gedrag.
+
+01:09:18.820 --> 01:09:20.780
+Het laat zien wie de video heeft bekeken.
+
+01:09:20.980 --> 01:09:27.660
+Het vertelt je niets over wie een nep-inlogpagina zou herkennen op een dinsdagmiddag met een naderende deadline en 40 ongelezen berichten.
+
+01:09:27.940 --> 01:09:30.060
+Mensen vergeten een video binnen een paar weken.
+
+01:09:30.300 --> 01:09:34.560
+Erger nog, delay wordt gegeven in een rustige omgeving, ver verwijderd van het moment waarop delay nodig is.
+
+01:09:34.700 --> 01:09:36.120
+Er is ook een subtieler probleem.
+
+01:09:36.260 --> 01:09:41.340
+Een jaarlijks vinkje geeft mensen de indruk dat beveiliging een jaarlijkse gebeurtenis is, iets wat het bedrijf eenmalig doet en vervolgens loslaat.
+
+01:09:41.460 --> 01:09:43.340
+Dat is hetzelfde oude model waarmee we begonnen zijn.
+
+01:09:43.520 --> 01:09:45.460
+Eenmalig instellen en ervan uitgaan dat het veilig is.
+
+01:09:45.460 --> 01:09:48.800
+Alleen van toepassing op mensen. Het betere model werkt precies andersom.
+
+01:09:48.980 --> 01:09:51.640
+Leg de aanval niet uit. Laat mensen ermee geconfronteerd worden.
+
+01:09:51.860 --> 01:09:55.280
+Stuur ze een realistische lokroep, zoals je huurders die daadwerkelijk ontvangen, en kijk wat ze doen.
+
+01:09:55.440 --> 01:09:58.460
+Als ze het negeren of melden, is dat een goed resultaat en kun je dat zeggen.
+
+01:09:58.640 --> 01:10:01.940
+Als ze erop klikken, krijgen ze direct feedback terwijl het geheugen nog vers is.
+
+01:10:02.080 --> 01:10:06.340
+Een korte, specifieke lay over wat de aanval verraden, gegeven op het exacte moment dat het ertoe doet.
+
+01:10:06.540 --> 01:10:09.260
+Herhaal dit vervolgens met verschillende lokroepen volgens een vast schema.
+
+01:10:09.460 --> 01:10:10.900
+Oefening, feedback, oefening.
+
+01:10:10.900 --> 01:10:15.220
+In de loop van maanden kun je gedragsveranderingen observeren, omdat je meet wat mensen doen, niet wat ze versturen.
+
+01:10:15.420 --> 01:10:17.860
+Dat is een cyclus, dezelfde vorm als alles in deze video.
+
+01:10:18.080 --> 01:10:20.360
+Testen, observeren, aanpassen, opnieuw testen.
+
+01:10:20.500 --> 01:10:23.260
+En Microsoft heeft die werkwijze direct in het product ingebouwd.
+
+01:10:23.420 --> 01:10:29.120
+Het is de tweede stap die dit transformeert van een project voor de trainingsafdeling naar iets dat je vanuit hetzelfde portaal als je beleid kunt beheren.
+
+01:10:29.260 --> 01:10:30.220
+Aanvalsimulatie.
+
+01:10:30.400 --> 01:10:33.060
+Training in aanvalsimulatie en hoe je die correct uitvoert.
+
+01:10:33.620 --> 01:10:37.940
+Aanvalsimulatie is te vinden in het Defender-portaal onder e-mail en samenwerking, op dezelfde plek als je beleid.
+
+01:10:37.940 --> 01:10:44.060
+Dat is belangrijk. Je koopt geen apart trainingsproduct. Je voert tests uit vanuit de console die al je detectiegegevens bevat.
+
+01:10:44.220 --> 01:10:48.300
+Begin met wat het kan simuleren. Elke techniek komt overeen met een reële manier waarop mensen slachtoffer worden.
+
+01:10:48.480 --> 01:10:52.660
+Het stelen van inloggegevens is de klassieker. De gebruiker ontvangt een bericht met een link naar een nep aanmeldpagina.
+
+01:10:52.860 --> 01:10:56.680
+Ze typen een wachtwoord in. Dat is de test en het is een nabootsing van de meest voorkomende aanval op elke tenant.
+
+01:10:56.900 --> 01:10:58.240
+Malware bijlagen zijn de volgende.
+
+01:10:58.440 --> 01:11:01.080
+Er komt een bestand binnen, de gebruiker opent het en er wordt iets uitgevoerd.
+
+01:11:01.240 --> 01:11:04.840
+In een simulatie gebeurt er niets schadelijks. De klik wordt alleen geregistreerd.
+
+01:11:04.840 --> 01:11:09.460
+Een link in een bijlage combineert de twee. Het bericht bevat een document en dat document bevat de link.
+
+01:11:09.620 --> 01:11:12.820
+Dat is belangrijk omdat mensen een link meer vertrouwen als deze zich in een bestand bevindt.
+
+01:11:12.900 --> 01:11:17.800
+Drive by URL is het meest onopvallend. De gebruiker klikt op een link, komt op een pagina terecht en de test is daarmee afgelopen.
+
+01:11:18.000 --> 01:11:21.340
+Geen wachtwoord, geen bestand. Het laat je zien wie links volgt zonder te kijken.
+
+01:11:21.560 --> 01:11:25.760
+Er zijn nog een paar andere methoden, zoals OAuth toestemmingen waarbij een nep app om toestemming vraagt.
+
+01:11:25.900 --> 01:11:27.960
+Maar deze vier dekken het grootste deel van wat je zult zien.
+
+01:11:28.140 --> 01:11:31.060
+De keuze die bepaalt of dit alles iemand iets leert, is de payload.
+
+01:11:31.060 --> 01:11:37.000
+Defender biedt een bibliotheek met kant-en-klare lokmiddelen, zoals een verzendbericht, een waarschuwing voor verlopen wachtwoorden en een verzoek om een gedeeld document.
+
+01:11:37.260 --> 01:11:41.520
+Je kunt ook je eigen lokmiddelen maken. De juiste keuze is er en die lijkt op de e-mails die je medewerkers al ontvangen.
+
+01:11:41.720 --> 01:11:45.080
+Bekijk je echte data. Haal de meest succesvolle campagnes van het afgelopen kwartaal eruit.
+
+01:11:45.260 --> 01:11:46.520
+Welke thema's komen steeds terug?
+
+01:11:46.700 --> 01:11:51.040
+Als aanvallers steeds nepfactuurverzoeken naar de financiële afdeling sturen, test die afdeling dan met een nepfactuurverzoek.
+
+01:11:51.160 --> 01:11:54.400
+Als je medewerkers constant meldingen krijgen over gedeelde bestanden, gebruik er dan een van die nepberichten.
+
+01:11:54.620 --> 01:11:55.460
+Waarom is dit belangrijk?
+
+01:11:55.740 --> 01:11:58.040
+Een lokmiddel dat overduidelijk nep is, leert niets.
+
+01:11:58.260 --> 01:12:01.560
+Mensen hebben het door, voelen zich slim en leren niets over het lokmiddel dat eraan komt.
+
+01:12:01.720 --> 01:12:04.840
+Een lokmiddel dat overeenkomt met de werkelijkheid, wekt precies de reflex op die je nodig hebt.
+
+01:12:05.000 --> 01:12:05.940
+En wie krijgt het te zien?
+
+01:12:06.100 --> 01:12:08.020
+De makkelijke weg is om iedereen tegelijk te bestoken.
+
+01:12:08.180 --> 01:12:09.820
+Eén campagne, één klik, de hele huurder.
+
+01:12:09.820 --> 01:12:11.700
+Het is makkelijk, maar het creëert twee problemen.
+
+01:12:11.760 --> 01:12:13.260
+Ten eerste verspreidt het nieuws zich snel.
+
+01:12:13.480 --> 01:12:15.720
+Zodra een paar mensen de test zien, waarschuwen ze de rest.
+
+01:12:15.880 --> 01:12:19.360
+Tegen de middag weet de helft van het bedrijf ervan en weerspiegelen je cijfers geruchten, geen gedrag.
+
+01:12:19.500 --> 01:12:21.380
+Ten tweede verbergt de massale aanval het patroon.
+
+01:12:21.480 --> 01:12:23.940
+Je krijgt één groot getal, maar geen manier om het te interpreteren.
+
+01:12:24.120 --> 01:12:25.040
+Richt je dus op groepen.
+
+01:12:25.200 --> 01:12:29.160
+Begin met een pilot, een klein team dat er positief tegenover staat, en controleer of alles werkt.
+
+01:12:29.340 --> 01:12:32.640
+Ga vervolgens één voor één verder met afdelingen met lokmiddelen die aansluiten bij hun werk.
+
+01:12:32.860 --> 01:12:34.280
+Spreid de verzendingen over de dagen.
+
+01:12:34.280 --> 01:12:37.420
+Hou sommige groepen buiten de rotatie, zodat je een eerlijke vergelijking hebt.
+
+01:12:37.560 --> 01:12:39.820
+En behandel je prioriteitsklanten als een aparte groep.
+
+01:12:40.080 --> 01:12:43.780
+Directieleden en financiële goedkeurders worden met scherpere aanvallen geconfronteerd, dus zij hebben scherpere tests nodig.
+
+01:12:43.980 --> 01:12:46.700
+Dan komt het moment na de klik, en dat is waar het leerproces plaatsvindt.
+
+01:12:46.820 --> 01:12:49.300
+Elke simulatie kan de gebruiker naar een landingspagina sturen.
+
+01:12:49.540 --> 01:12:52.560
+Daarop wordt direct getoond wat ze zojuist hebben gedaan en wat de valstrik heeft verraden.
+
+01:12:52.680 --> 01:12:55.860
+Het verkeerde afzenderadres, de vreemde link, de druk in de formulering.
+
+01:12:55.860 --> 01:12:59.300
+Het is kort, specifiek en het komt binnen terwijl het geheugen nog vers is.
+
+01:12:59.500 --> 01:13:00.960
+Daarna kunt u training toewijzen.
+
+01:13:01.140 --> 01:13:04.260
+Een korte module die automatisch wordt verzonden, wordt gekoppeld aan de mislukte poging.
+
+01:13:04.440 --> 01:13:06.380
+Kies modules die aansluiten bij de gebruikte techniek.
+
+01:13:06.560 --> 01:13:09.940
+Iemand die in een valstrik met inloggegevens is getrapt, krijgt een lee over aanmeldpagina's.
+
+01:13:09.940 --> 01:13:11.180
+Geen algemeen overzicht van alles.
+
+01:13:11.380 --> 01:13:12.220
+Hou de lessen kort.
+
+01:13:12.460 --> 01:13:15.000
+Iemand die net is betrapt, let ongeveer vijf minuten op.
+
+01:13:15.140 --> 01:13:16.140
+Besteed die tijd goed.
+
+01:13:16.300 --> 01:13:18.280
+Tot slot, wat u nodig hebt voordat u begint.
+
+01:13:18.460 --> 01:13:20.640
+Training in aanvalsimulaties is een functie van plan 2.
+
+01:13:20.760 --> 01:13:26.260
+Dat is de vendor voor Office 365, plan 2 of een Microsoft 365 licentielaag die dit omvat.
+
+01:13:26.400 --> 01:13:27.820
+U hebt ook de juiste rol nodig.
+
+01:13:28.060 --> 01:13:32.780
+De rol aanvalsimulatiebeheerder, dekt dit en zorgt ervoor dat dit werk gescheiden blijft van bredere beveiligingstoegang.
+
+01:13:32.940 --> 01:13:34.940
+En één technisch detail zorgt vaak voor problemen.
+
+01:13:35.340 --> 01:13:37.940
+Simulatiemails moeten in de inbox terechtkomen om een eerlijke test te zijn.
+
+01:13:37.940 --> 01:13:41.380
+Microsoft regelt dat voor zijn eigen simulaties, dus u hoeft niets uit te sluiten.
+
+01:13:41.560 --> 01:13:47.580
+Maar als u een gateway van een derde partij voor Exchange plaatst, controleer dan eerst of deze de testmails niet onderschept, zodat de lancering zelf eenvoudig is.
+
+01:13:47.780 --> 01:13:50.380
+Kies een techniek, kies een payload, kies een groep en druk op start.
+
+01:13:50.580 --> 01:13:51.780
+Iedereen kan het in een uur doen.
+
+01:13:51.980 --> 01:13:57.520
+Maar de resultaten zijn een ander verhaal, want simulaties uitvoeren is makkelijk, maar de interpretatie ervan is het lastige.
+
+01:13:58.380 --> 01:14:00.380
+Simulatieresultaten lezen zonder uzelf voor de gek te houden.
+
+01:14:00.540 --> 01:14:03.120
+Het eerste cijfer waar iedereen naar kijkt, is het klikpercentage.
+
+01:14:03.300 --> 01:14:04.340
+14% klikte.
+
+01:14:04.600 --> 01:14:06.220
+Vorig kwartaal was dat 19%.
+
+01:14:06.220 --> 01:14:09.780
+De presentatie gaat naar de directie en de trendlijn wijst naar beneden, dus iedereen is tevreden.
+
+01:14:09.880 --> 01:14:11.600
+Maar dat cijfer is minder sterk dan het lijkt.
+
+01:14:11.760 --> 01:14:15.340
+Het vertelt u hoeveel mensen op één dag op de link in één bericht hebben geklikt met één lokmiddel.
+
+01:14:15.540 --> 01:14:18.080
+Verander het lokmiddel en het percentage schommelt met 10% punten.
+
+01:14:18.260 --> 01:14:20.940
+Verstuur het om 9 uur op een maandag in plaats van om 4 uur smiddags op een vrijdag.
+
+01:14:21.100 --> 01:14:21.740
+En het schommelt opnieuw.
+
+01:14:21.880 --> 01:14:24.220
+Een klikfrequentie meet de test net zo goed als de mensen.
+
+01:14:24.420 --> 01:14:27.220
+En het telt slechts één soort gedrag, namelijk het slechte gedrag.
+
+01:14:27.380 --> 01:14:30.140
+Het zegt niets over de mensen die het bericht zagen en het juiste deden.
+
+01:14:30.140 --> 01:14:33.400
+Dat is het cijfer waar je je meer zorgen over zou moeten maken, de rapportagefrequentie.
+
+01:14:33.540 --> 01:14:35.560
+Wie zag de lokmelding en drukte op de rapporteerknop?
+
+01:14:35.720 --> 01:14:38.340
+Wie meldde het bij de beveiliging zonder daartoe te worden opgeroepen?
+
+01:14:38.460 --> 01:14:40.480
+Die mensen deden iets meer dan alleen niet klikken.
+
+01:14:40.660 --> 01:14:43.280
+Ze merkten het op, ze stopten en ze staken hun hand op.
+
+01:14:43.360 --> 01:14:46.920
+Elke melding komt in dezelfde wachtrij terecht die we eerder besproken hebben, dus bij een
+
+01:14:46.920 --> 01:14:50.980
+echt aanval zorgt dat gedrag ervoor dat er 40 exemplaren van een lokmelding uit 40 mailboxen
+
+01:14:50.980 --> 01:14:51.920
+worden gehaald voor de lunch.
+
+01:14:52.160 --> 01:14:54.720
+Let op het verschil tussen de twee aantallen in de loop van de tijd.
+
+01:14:54.900 --> 01:14:58.440
+Een tenant waar minder mensen klikken en meer mensen rapporteren, heeft iets concreets opgebouwd.
+
+01:14:58.440 --> 01:15:01.480
+Een tenant waar minder mensen klikken en bijna niemand rapporteert, heeft mensen alleen
+
+01:15:01.480 --> 01:15:03.340
+maar geleerd om e-mails die ze niet vertrouwen te negeren.
+
+01:15:03.440 --> 01:15:05.360
+Dat ziet eruit als vooruitgang op een presentatie.
+
+01:15:05.520 --> 01:15:07.280
+In een echt incident betekent het stilte.
+
+01:15:07.440 --> 01:15:08.680
+Er is ook de tijdsdimensie.
+
+01:15:08.820 --> 01:15:10.200
+Hoe snel kwam de eerste melding binnen?
+
+01:15:10.360 --> 01:15:12.580
+10 minuten is een team dat functioneert als een sensornetwerk.
+
+01:15:12.780 --> 01:15:14.980
+3 dagen betekent dat de aanvaller het hele weekend de tijd had.
+
+01:15:15.140 --> 01:15:16.900
+Laten we nu een stap verder gaan dan alleen de klik.
+
+01:15:16.980 --> 01:15:19.660
+Op een link klikken en een wachtwoord invoeren zijn twee verschillende gebeurtenissen.
+
+01:15:19.900 --> 01:15:23.060
+Veel mensen klikken uit nieuwsgierigheid, zien een inlogpagina en sluiten het tabblad.
+
+01:15:23.060 --> 01:15:25.340
+Anderen typen hun inloggegevens in en drukken op enter.
+
+01:15:25.520 --> 01:15:27.560
+Alleen de tweede groep zou een account kwijt zijn geraakt.
+
+01:15:27.740 --> 01:15:29.540
+Dat is het percentage gecompromitteerde accounts.
+
+01:15:29.720 --> 01:15:32.560
+In een simulatie van het stelen van inloggegevens laat het rapport zien wie gegevens heeft ingevoerd,
+
+01:15:32.700 --> 01:15:34.000
+niet alleen wie op de pagina is terechtgekomen.
+
+01:15:34.200 --> 01:15:36.200
+Dat cijfer komt overeen met de werkelijke schade.
+
+01:15:36.360 --> 01:15:39.820
+Een gestolen wachtwoord is een gestolen identiteit met alles wat daarbij komt kijken.
+
+01:15:40.040 --> 01:15:45.000
+Verdeel je resultaten dus in drie groepen, geklikt en weggegaan, geklikt en inloggegevens ingevoerd en gerapporteerd.
+
+01:15:45.180 --> 01:15:46.820
+Elke groep vereist een andere reactie.
+
+01:15:46.980 --> 01:15:50.000
+De eerste groep heeft een herinnering nodig, de tweede groep heeft echte training nodig en misschien
+
+01:15:50.000 --> 01:15:51.180
+een nadere controle van hun account.
+
+01:15:51.400 --> 01:15:55.360
+De derde groep heeft een bedankje nodig, want positieve feedback zorgt ervoor dat mensen opnieuw rapporteren.
+
+01:15:55.520 --> 01:15:58.340
+Dan is er nog de groep waar niemand het over wil hebben, degene die steeds opnieuw klikken,
+
+01:15:58.480 --> 01:16:00.320
+dezelfde namen die in campagne na campagne opduiken.
+
+01:16:00.460 --> 01:16:04.180
+Het is verleidelijk om een lijst te maken en die naar een manager te sturen en sommige programma's doen precies dat.
+
+01:16:04.360 --> 01:16:04.820
+Doe dat niet.
+
+01:16:05.000 --> 01:16:06.920
+Het aan de schandpaal nagelen van mensen heeft een voorspelbaar effect.
+
+01:16:07.100 --> 01:16:09.100
+Mensen die zich bekeken voelen, stoppen met het melden van fouten.
+
+01:16:09.220 --> 01:16:11.820
+Ze verbergen de klik die wel echt was en dat is nu juist de klik die ertoe had gedaan.
+
+01:16:11.820 --> 01:16:13.960
+Het doel is een cultuur waarin iemand die op een echte nepaanbieding heeft geklikt,
+
+01:16:14.080 --> 01:16:16.560
+dit binnen enkele minuten meldt, in plaats van een cultuur waarin ze zwijgen en hopen op het beste.
+
+01:16:16.720 --> 01:16:18.300
+Kijk dus naar de oorzaak van de herhalingen.
+
+01:16:18.480 --> 01:16:20.180
+Vaak ligt het aan de functie, niet aan de persoon.
+
+01:16:20.360 --> 01:16:22.720
+Iemand op de afdeling crediteurenadministratie opent de hele dag factuurmail,
+
+01:16:22.880 --> 01:16:24.400
+dus een nepfactuur komt altijd bij hem of haar terecht.
+
+01:16:24.580 --> 01:16:27.660
+Iemand die leveranciersaanvragen afhandelt, ontvangt constant onbekende afzenders.
+
+01:16:27.920 --> 01:16:31.540
+Geef deze mensen gerichte training, strengere technische controles en een rustig gesprek,
+
+01:16:31.540 --> 01:16:35.680
+een striktere standaardinstelling voor die groep en een snellere manier om te controleren of een bericht echt is.
+
+01:16:35.840 --> 01:16:38.720
+Het doel is minder succesvolle aanvallen, niet een schonere score.
+
+01:16:38.940 --> 01:16:42.060
+En tot slot, de valkuil die al het bovenstaande teniet doet, makkelijke campagnes.
+
+01:16:42.260 --> 01:16:44.680
+Het is heel gemakkelijk om een nepaanbieding te kiezen die je flatteert.
+
+01:16:44.860 --> 01:16:48.360
+Een slecht gespeld bericht van een overduidelijke onbekende met een link die er niet goed uitziet.
+
+01:16:48.560 --> 01:16:52.620
+Niemand klikt, het conversiepercentage daalt en het programma lijkt een succes, maar je hebt niets gemeten.
+
+01:16:52.800 --> 01:16:55.580
+Je hebt getest of mensen een nepaanval kunnen herkennen waar niemand in zou trappen.
+
+01:16:55.800 --> 01:16:57.620
+Zorg er dus voor dat de moeilijkheidsgraad eerlijk blijft.
+
+01:16:57.620 --> 01:17:01.860
+Wissel de lokmiddelen af, combineer ze met lokmiddelen die overeenkomen met je echt aanvalsgegevens en kies er soms expres een die moeilijk is.
+
+01:17:02.000 --> 01:17:04.480
+Als het succespercentage van een campagne stijgt, verberg dat dan niet.
+
+01:17:04.660 --> 01:17:06.380
+Dat is de test die je iets betrouwbaars laat zien.
+
+01:17:06.600 --> 01:17:13.020
+Vergelijk appels met peren, dezelfde techniek en vergelijkbare moeilijkheidsgraad, anders zegt de trend niets, want een onbetrouwbaar getal is erger dan helemaal geen getal.
+
+01:17:13.160 --> 01:17:19.200
+Je hebt nu dus drie perspectieven op dezelfde huurder, wat het beleid detecteert, wat de quarantaine tegenhoudt en wat mensen doen als er iets doorheen glipt.
+
+01:17:19.200 --> 01:17:25.980
+De volgende stap is om die samen te brengen en te bepalen welke cijfers daadwerkelijk op één pagina thuishoren en welke statistieken aantonen of de afstemming werkt.
+
+01:17:26.120 --> 01:17:27.780
+Een afgestemd beleid is een bewering.
+
+01:17:27.960 --> 01:17:34.140
+Het stelt dat deze instelling ons veiliger maakt en een bewering heeft bewijs nodig, anders is het slechts een overtuiging met een wijzigingsverzoek eraan gekoppeld.
+
+01:17:34.300 --> 01:17:39.120
+Er zijn dus vier plekken om naar bewijs te zoeken, detectie, mensen, operationele processen en de bedrijfsvoering.
+
+01:17:39.340 --> 01:17:42.880
+Elk beantwoordt een andere vraag en elk kan je misleiden als je het los van de rest leest.
+
+01:17:43.080 --> 01:17:44.020
+Begin met detectie.
+
+01:17:44.020 --> 01:17:47.380
+Het eerste getal is het aantal berichten dat in de inbox is bezorgd, niet het aantal geblokkeerde berichten.
+
+01:17:47.620 --> 01:17:50.600
+Geblokkeerde berichten zijn het aantal waar elk rapport dol op is omdat het groot is en alleen maar toeneemt.
+
+01:17:50.740 --> 01:17:53.480
+Bezorgde berichten zijn het aantal dat ertoe doet omdat dat is wat een persoon heeft bereikt.
+
+01:17:53.640 --> 01:17:57.940
+Als je een drempelwaarde aan sharept of een lijst met beveiligde gebruikers aanpast, zou dit het aantal moeten dalen.
+
+01:17:58.100 --> 01:18:01.480
+Zo niet, dan heeft de wijziging niets uitgehaald, hoe goed het ook voelde om niet door te voeren.
+
+01:18:01.820 --> 01:18:03.180
+Vervolgens is het tijd voor herstel.
+
+01:18:03.360 --> 01:18:06.380
+Hoe lang duurt het voordat een slecht bericht uit elke mailbox is verdwenen?
+
+01:18:06.380 --> 01:18:11.140
+Meet de tijd tussen bezorging en verwijdering of dat nu door ZEP een AI-actie of een beheerder is gebeurd.
+
+01:18:11.300 --> 01:18:13.060
+Minuten betekent dat het systeem werkt.
+
+01:18:13.260 --> 01:18:16.620
+Dagen betekent dat er een goedkeuringswachtrij ongelezen blijft staan, waar we het eerder over hadden.
+
+01:18:16.760 --> 01:18:17.880
+Dan het ZEP-percentage.
+
+01:18:18.080 --> 01:18:21.040
+Hoeveel berichten heeft de automatische verwijdering na bezorging teruggehaald?
+
+01:18:21.180 --> 01:18:25.740
+Een stijgend ZEP-percentage klinkt als goed nieuws omdat het van met meer berichten opvangt, maar bekijk het ook eens anders.
+
+01:18:25.980 --> 01:18:28.620
+Elke ZEP-besparing is een bericht dat de eerste scan heeft gemist.
+
+01:18:28.800 --> 01:18:32.180
+Als het aantal blijft stijgen, wordt je voordeur zwakker en verbergt het net het.
+
+01:18:32.340 --> 01:18:33.420
+Nu de menselijke kant.
+
+01:18:33.420 --> 01:18:37.640
+We hebben al besproken hoe je simulatieresultaten moet interpreteren, dus hier gaat het alleen nog maar over welke cijfers op de pagina komen te staan.
+
+01:18:37.820 --> 01:18:40.440
+Drie ervan, rapportage-percentage, klikpercentage en rapportagetijd.
+
+01:18:40.660 --> 01:18:42.360
+Zet het rapportage-percentage bovenaan.
+
+01:18:42.520 --> 01:18:45.280
+Het klikpercentage staat ernaast als context, nooit alleen.
+
+01:18:45.460 --> 01:18:50.180
+En de rapportagetijd laat zien hoe snel je medewerkers een fout of vermoeden omzetten in actie voor je team.
+
+01:18:50.360 --> 01:18:54.860
+Hou alle drie bij per groep, niet alleen voor de hele tenant, zodat een zwakke afdeling zich niet kan verschuilen achter een hoog gemiddelde.
+
+01:18:55.040 --> 01:18:56.500
+Dan de operationele aspecten.
+
+01:18:56.640 --> 01:18:58.440
+Hier komt de prijs van optimalisatie naar voren.
+
+01:18:58.440 --> 01:19:00.600
+Het percentage valse positieve staat bovenaan.
+
+01:19:00.600 --> 01:19:05.380
+Van alles wat in quarantaine is geplaatst, welk deel was legitiem, verhoogt de drempel en dit percentage zal stijgen.
+
+01:19:05.580 --> 01:19:06.400
+Dat is te verwachten.
+
+01:19:06.640 --> 01:19:11.380
+Waar je op moet letten, is of het een beetje of veel stijgt, want een grote sprong betekent dat je de drempel te snel hebt verhoogd.
+
+01:19:11.480 --> 01:19:13.520
+Vervolgens het volume van de quarantaine vrijgaven.
+
+01:19:13.720 --> 01:19:17.440
+Hoeveel berichten hebben gebruikers zelf vrijgegeven en hoeveel hebben beheerders op verzoek vrijgegeven?
+
+01:19:17.600 --> 01:19:21.480
+Een stortvloed aan vrijgaven door beheerders voor één afzender wijst op een vastgelopen patroon aan hun kant.
+
+01:19:21.480 --> 01:19:25.560
+Een stortvloed aan vrijgaven door meerdere afzenders wijst op een beleid dat te streng is voor normale e-mail.
+
+01:19:25.740 --> 01:19:27.260
+En tot slot de helpdesk tickets.
+
+01:19:27.260 --> 01:19:29.820
+Tel de meldingen die beginnen met ik heb geen e-mail ontvangen.
+
+01:19:30.020 --> 01:19:32.900
+Dat is de meest eerlijke manier om te zien hoe de afstemming van buitenaf aanvoelt.
+
+01:19:33.100 --> 01:19:35.980
+Als de detectie verbetert en het aantal meldingen verdubbelt, heb je nog niet gewonnen.
+
+01:19:36.120 --> 01:19:37.940
+Je hebt de kosten afgeschoven op iemand anders.
+
+01:19:38.120 --> 01:19:39.560
+Tot slot, de zakelijke kant.
+
+01:19:39.780 --> 01:19:42.480
+Deze zijn moeilijker te meten en dit zijn de zaken waar het management zich om bekommert.
+
+01:19:42.880 --> 01:19:44.160
+Geblokkeerde BEC pogingen.
+
+01:19:44.440 --> 01:19:49.000
+Niet alle geblokkeerde e-mails, alleen de pogingen tot identiteitsfraude en oplichting gericht op mensen die geld kunnen overmaken.
+
+01:19:49.000 --> 01:19:54.720
+Incidenten aantal, oftewel hoeveel e-mail gerelateerde incidenten dit kwartaal tot een daadwerkelijk onderzoek hebben geleid in vergelijking met het voorrige kwartaal.
+
+01:19:54.820 --> 01:19:57.540
+En de vermede kosten, wat een schatting is, dus noem het als 1.
+
+01:19:57.740 --> 01:20:00.480
+Neem een conservatief bedrag voor wat 1 succesvolle betalingsfraude kost.
+
+01:20:00.840 --> 01:20:03.580
+Vermenigvuldig dit met het aantal pogingen dat je hebt tegengehouden en laat je berekening zien.
+
+01:20:03.720 --> 01:20:07.280
+Een getal met zichtbare aannames is geloofwaardiger dan een groot getal zonder aannames.
+
+01:20:07.520 --> 01:20:09.000
+Waar komen de gegevens dan vandaan?
+
+01:20:09.160 --> 01:20:11.180
+Het grootste deel staat al in het Defender-portaal.
+
+01:20:11.180 --> 01:20:16.040
+Het rapport over de status van de dreigingsbeveiliging laat zien wat er per dreigingstype is gedetecteerd en afgeleverd in de loop van de tijd.
+
+01:20:16.180 --> 01:20:22.280
+Het statusrapport van de e-mailstroom laat zien hoe e-mail door de filtering is gegaan, inclusief wat is geblokkeerd, wat er doorheen is gekomen en waar het terecht is gekomen.
+
+01:20:22.420 --> 01:20:27.140
+En voor alles wat die rapporten niet dekken, kunt u met de geavanceerde zoekfunctie zelf de ruwe e-mailgebeurtenissen opvragen.
+
+01:20:27.380 --> 01:20:32.180
+Verzonden e-mails per ontvangersgroep, tijd tussen bezorging en verwijdering, berichten die de inbox hebben bereikt zonder detectietaak.
+
+01:20:32.880 --> 01:20:36.460
+Een opgeslagen query per statistiek en dezelfde vraag wordt elke keer op dezelfde manier gesteld.
+
+01:20:36.460 --> 01:20:37.700
+Dat laatste is belangrijk.
+
+01:20:37.700 --> 01:20:42.700
+De waarde zit niet in één enkel getal, maar in de vergelijking van deze maand met de vorige maand met behulp van dezelfde methode.
+
+01:20:42.900 --> 01:20:44.920
+Maar een set goede statistieken is nog geen programma.
+
+01:20:45.100 --> 01:20:47.020
+Verzamel ze één keer en u hebt een momentopname.
+
+01:20:47.260 --> 01:20:51.600
+Verzamel ze regelmatig met namen eraan gekoppeld en beslissingen die daarop volgen, en u hebt een cyclus.
+
+01:20:51.860 --> 01:20:55.820
+Zonder dat ritme worden deze cijfers een dashboard dat iedereen bouwt maar niemand opent.
+
+01:20:56.360 --> 01:20:58.540
+De afstemmingscyclus, een kwartaalritme.
+
+01:20:58.720 --> 01:21:00.120
+Een cyclus heeft een klok nodig.
+
+01:21:00.420 --> 01:21:03.440
+Zonder klok blijven de statistieken in een rapport staan en het rapport blijft in een map staan.
+
+01:21:03.440 --> 01:21:06.500
+Geef het programma dus drie snelheden, maandelijks, kwartaal en jaarlijks.
+
+01:21:06.500 --> 01:21:08.120
+Elke snelheid heeft een andere functie.
+
+01:21:08.280 --> 01:21:11.300
+Door ze door elkaar te halen, raak het teams ofwel verdwaald in details, ofwel veranderen ze nooit iets.
+
+01:21:11.520 --> 01:21:13.220
+Maandelijks is de evaluatie van wat er is gebeurd.
+
+01:21:13.420 --> 01:21:15.820
+Haal de belangrijkste detecties van de afgelopen 30 dagen eruit.
+
+01:21:16.020 --> 01:21:19.000
+Welke campagnes hebben je bereikt, wie waren ze gericht, welke controles hebben ze tegengehouden,
+
+01:21:19.160 --> 01:21:21.040
+en bekijk vervolgens de gemiste detecties die er het meest toe doen.
+
+01:21:21.200 --> 01:21:24.740
+Elk bericht dat in een inbox is terechtgekomen zonder detectielabel, roept een vraag op.
+
+01:21:24.880 --> 01:21:26.020
+Wat had dit kunnen voorkomen?
+
+01:21:26.380 --> 01:21:27.640
+Controleer ook de uitzonderingen.
+
+01:21:27.820 --> 01:21:29.440
+Open de lijst met toegestaande blokkeringen voor de tenant,
+
+01:21:29.440 --> 01:21:32.200
+de lijst met niet herschrijvende berichten en eventuele aangepaste bypassregels.
+
+01:21:32.300 --> 01:21:35.660
+Alles wat deze maand is toegevoegd, krijgt een eigenaar en een reden of het wordt verwijderd.
+
+01:21:35.780 --> 01:21:37.240
+Die vergadering zou een uur moeten duren.
+
+01:21:37.440 --> 01:21:39.980
+Als het een dag duurt, ben je dingen aan het oplossen tijdens de evaluatie.
+
+01:21:40.160 --> 01:21:41.380
+De oplossingen horen erna.
+
+01:21:41.620 --> 01:21:43.180
+Drie maandelijks pas je de instellingen aan.
+
+01:21:43.360 --> 01:21:44.760
+Je hebt nu drie maanden aan cijfers.
+
+01:21:45.000 --> 01:21:47.040
+Dat is genoeg om een trend te onderscheiden van een slechte week.
+
+01:21:47.200 --> 01:21:48.240
+Kijk dus naar de drempelwaarde.
+
+01:21:48.440 --> 01:21:51.520
+Als het aantal valse positieve laag is gebleven en het aantal afgeleverde fishberichten stabiel is gebleven,
+
+01:21:51.520 --> 01:21:53.100
+is de prioriteitsgroep misschien klaar voor een strenger niveau.
+
+01:21:53.260 --> 01:21:55.480
+Als het aantal tickets is gestegen, is een stapje terug misschien de juiste aanpak.
+
+01:21:55.640 --> 01:21:57.380
+Bekijk vervolgens de lijsten met beveiligde gebruikers en domeinen.
+
+01:21:57.560 --> 01:21:58.500
+Wie heeft van rol veranderd?
+
+01:21:58.640 --> 01:22:00.020
+Wie is bij de financiële afdeling komen werken?
+
+01:22:00.200 --> 01:22:01.780
+Welke partners zijn je betalingsverzoeken gaan sturen?
+
+01:22:01.920 --> 01:22:04.100
+De lijst die je bij de implementatie hebt gemaakt, is al verouderd.
+
+01:22:04.180 --> 01:22:05.880
+De kwartaalcontrole is het moment om dit bij te werken.
+
+01:22:06.020 --> 01:22:07.220
+Tot slot, het simulatieplan.
+
+01:22:07.480 --> 01:22:08.460
+Welke groepen zijn getest?
+
+01:22:08.660 --> 01:22:09.840
+Welke lokmiddelen werken niet meer?
+
+01:22:10.020 --> 01:22:11.580
+Welke technieken zijn helemaal niet uitgevoerd?
+
+01:22:11.580 --> 01:22:13.960
+Kies de campagnes voor het volgende kwartaal op basis van je echte aanvalsgegevens,
+
+01:22:14.080 --> 01:22:15.380
+niet op basis van wat het makkelijkste lanceren is.
+
+01:22:15.520 --> 01:22:17.340
+De jaarlijkse controle is de structurele vraag.
+
+01:22:17.540 --> 01:22:20.500
+Neem eenmaal per jaar afstand van de instellingen en vraag je af of het model nog steeds past.
+
+01:22:20.700 --> 01:22:22.780
+Welke aangepaste beleidsregels hebben hun plek verdiend?
+
+01:22:22.960 --> 01:22:25.940
+Welke bestaan vanwege een incident van twee jaar geleden dat niemand zich meer herinnert?
+
+01:22:26.160 --> 01:22:28.040
+Zouden ze teruggeplaatst kunnen worden onder standaard of strikt,
+
+01:22:28.220 --> 01:22:30.880
+zodat Microsoft's afstemming het werk doet en je niet langer met de afwijking te maken hebt?
+
+01:22:31.240 --> 01:22:32.560
+Controleer ook de licenties opnieuw.
+
+01:22:32.760 --> 01:22:34.680
+Misschien heeft een groep nu functies van plan 2 nodig.
+
+01:22:34.900 --> 01:22:36.880
+Misschien is een licentie betaald, maar niet gebruikt.
+
+01:22:36.880 --> 01:22:39.300
+Dit is de controle waarbij je dingen mag verwijderen.
+
+01:22:39.440 --> 01:22:41.020
+Dit alles draait niet om goede wil.
+
+01:22:41.200 --> 01:22:42.720
+Iemand moet de verantwoordelijkheid nemen.
+
+01:22:42.900 --> 01:22:44.840
+Eén aangewezen persoon is verantwoordelijk voor het programma,
+
+01:22:45.040 --> 01:22:47.780
+meestal een security lead of een messaging admin die je voor de tijd heeft gekregen.
+
+01:22:47.980 --> 01:22:49.580
+Zij voeren de maandelijkse controle uit.
+
+01:22:49.780 --> 01:22:52.420
+Zij brengen de kwartaalwijzigingen aan en zij keuren elke uitzondering goed.
+
+01:22:52.560 --> 01:22:55.340
+Als vijf mensen de verantwoordelijkheid delen, heeft niemand de volledige verantwoordelijkheid.
+
+01:22:55.520 --> 01:22:58.000
+Bepaal vervolgens wat die verantwoordelijke rapporteert en aan wie.
+
+01:22:58.140 --> 01:23:00.900
+Een korte schriftelijke samenvatting per maand voor de beveiligingsmanager
+
+01:23:00.900 --> 01:23:02.720
+of degene die verantwoordelijk is voor risico's.
+
+01:23:02.720 --> 01:23:06.640
+Vijf of zes cijfers uit de zojuist besproken statistieken, plus wat er is veranderd en waarom.
+
+01:23:06.760 --> 01:23:09.800
+Eens per kwartaal een iets uitgebreidere versie die een niveau hoger gaat.
+
+01:23:09.940 --> 01:23:11.560
+Hou de opmaak elke keer hetzelfde.
+
+01:23:11.800 --> 01:23:14.340
+Zo kunnen mensen vergelijken in plaats van alles opnieuw te moeten lezen.
+
+01:23:14.560 --> 01:23:16.020
+Nog iets, en het bespaart veel moeite.
+
+01:23:16.220 --> 01:23:18.180
+Je hoeft afwijkingen niet uit je geheugen te halen.
+
+01:23:18.400 --> 01:23:23.360
+Microsoft levert een configuratie-analyse tool in de Defender portal onder e-mail en samenwerkingsbeleid.
+
+01:23:23.580 --> 01:23:27.940
+Deze vergelijkt je beleid met de standaard en strikte aanbevelingen, instelling voor instelling.
+
+01:23:28.180 --> 01:23:30.340
+Het geeft een overzicht van alle afwijkingen.
+
+01:23:30.340 --> 01:23:32.360
+Het laat zien wie wat heeft gewijzigd en wanneer.
+
+01:23:32.360 --> 01:23:35.040
+Voer de tool uit aan het begin van elke maandelijkse evaluatie.
+
+01:23:35.200 --> 01:23:38.800
+Als een instelling tijdens een incident is versoepeld en nooit meer is teruggezet, komt dat hier aan het licht.
+
+01:23:38.980 --> 01:23:41.400
+Het biedt je ook een snelle manier om de aanbevolen waarde toe te passen.
+
+01:23:41.560 --> 01:23:43.960
+Een oplossing is dus met één klik op te lossen in plaats van een heel project.
+
+01:23:44.200 --> 01:23:46.780
+Dat is het hele ritme, controleren, aanpassen, opnieuw beoordelen.
+
+01:23:46.980 --> 01:23:49.540
+Dezelfde vragen, dezelfde gegevens en dezelfde naam bij elke stap.
+
+01:23:49.700 --> 01:23:53.300
+Maar de mensen die dit programma financieren, spreken niet in termen van drempels en quarantaine-uitspraken.
+
+01:23:53.500 --> 01:23:57.300
+Ze stellen andere vragen in andere bewoordingen, dus hetzelfde verhaal moet twee keer verteld worden.
+
+01:23:57.300 --> 01:24:00.820
+Het gaat om het perspectief van de directie, de financiering en het beheer van het programma.
+
+01:24:00.940 --> 01:24:03.520
+Een directie financiert geen drempel, maar een resultaat.
+
+01:24:03.680 --> 01:24:08.160
+Minder frauduleuze betalingen, minder overgenomen rekeningen, minder tijd kwijt aan het opruimen van de rommel.
+
+01:24:08.320 --> 01:24:09.760
+De eerste taak is dus vertalen.
+
+01:24:09.960 --> 01:24:15.620
+Elke controle die we hebben besproken, moet worden omgezet in een zin die een leidinggevende kan goedkeuren zonder een verklarende woordenlijst nodig te hebben.
+
+01:24:15.800 --> 01:24:19.340
+We versterken de bescherming voor de twintig mensen die geld kunnen verplaatsen, is een zin.
+
+01:24:19.500 --> 01:24:22.260
+We verhogen de drempel voor phishing naar niveau drie, is dat niet.
+
+01:24:22.560 --> 01:24:24.080
+Dezelfde actie, ander publiek.
+
+01:24:24.180 --> 01:24:26.300
+Begin met wie beschermd wordt en waartegen ze beschermd worden.
+
+01:24:26.520 --> 01:24:28.300
+Bewaar de naam van de instelling voor de bijlagen.
+
+01:24:28.540 --> 01:24:29.480
+Wat moet je nu vragen?
+
+01:24:29.680 --> 01:24:32.620
+Drie dingen, elk daarvan sluit aan op een hiyaat dat we al hebben gezien.
+
+01:24:32.780 --> 01:24:37.160
+Ten eerste, plan 2 dekkingen voor prioriteitsrekeningen, niet voor de hele huurder, tenzij het budget dat toelaat.
+
+01:24:37.640 --> 01:24:41.300
+Directieleden, financiële goedkeurders en IT-beheerders zijn de mensen die aanvallers bestuderen.
+
+01:24:41.300 --> 01:24:45.760
+Plan 2 is waar dreigingsanalyse, geautomatiseerd onderzoek en aanvalsimulatie samenkomen.
+
+01:24:45.920 --> 01:24:48.240
+Vraag de licentie aan waar de targeting het scherpst is.
+
+01:24:48.400 --> 01:24:50.580
+Toon de campagnedata die bewijzen wie het doelwit is.
+
+01:24:50.740 --> 01:24:52.760
+Ten tweede, handhaving van de D-Mark regels.
+
+01:24:52.960 --> 01:24:55.620
+Dit kost bijna niets aan licenties, maar veel aan coördinatie.
+
+01:24:55.780 --> 01:25:00.300
+Het vergt tijd van DNS-beheerders, marketingteams en elke leverancier die e-mail verstuurt namens uw domein.
+
+01:25:00.460 --> 01:25:03.540
+Het gaat dus niet om geld, maar om een mandaat met een specifieke sponsor die kan zeggen,
+
+01:25:03.540 --> 01:25:07.240
+ga voor een bepaalde datum naar quarantaine en zorg dat de andere teams hiervan op de hoogte zijn.
+
+01:25:07.400 --> 01:25:09.120
+Ten derde, een simulatie-kadans.
+
+01:25:09.300 --> 01:25:12.860
+Een vast ritme met groepen, lokmiddelen en vooraf afgesproken vervolgtrainingen.
+
+01:25:12.980 --> 01:25:16.460
+Dat maakt van bewustwording een jaarlijkse activiteit die gefinancierd wordt en regelmatig terugkeert.
+
+01:25:16.680 --> 01:25:18.100
+Let op wat er niet op die lijst staat.
+
+01:25:18.320 --> 01:25:18.920
+Meer tools.
+
+01:25:19.200 --> 01:25:25.680
+Wanneer een programma zwak aanvoelt, is de reflex om een nieuwe gateway, een andere detectielaag of een platform aan te schaffen dat belooft het probleem op te lossen.
+
+01:25:25.800 --> 01:25:27.420
+Maar kijk eens naar wat we al hebben besproken.
+
+01:25:27.420 --> 01:25:32.680
+De meeste huurders hebben hun voorinstellingen niet correct ingesteld, hun uitzonderingen niet gecontroleerd en hun eigen quarantaine regels niet gelezen.
+
+01:25:32.820 --> 01:25:36.480
+Het aanschaffen van nog een product voegt daar nog een reeks standaardinstellingen aan toe die niemand heeft gecontroleerd.
+
+01:25:36.480 --> 01:25:39.560
+Wacht daarom met het verzoek totdat u kunt aantonen dat de huidige tools zijn gemeten.
+
+01:25:39.760 --> 01:25:43.740
+Als de cijfers na het optimaliseren nog steeds een aanzienlijk tekort laten zien, vraag dan om meer.
+
+01:25:43.900 --> 01:25:47.980
+Tot die tijd is het antwoord op de vraag of we meer nodig hebben, dat we niet hebben gebruikt wat we hebben.
+
+01:25:48.400 --> 01:25:49.680
+Vervolgens, hoe rapporteert u?
+
+01:25:49.880 --> 01:25:51.500
+Leiders lezen geen 20 statistieken.
+
+01:25:51.500 --> 01:25:53.360
+Kies drie cijfers die het hele verhaal vertellen.
+
+01:25:53.520 --> 01:25:55.240
+Het aantal visbezorgingen in de inbox daalt.
+
+01:25:55.440 --> 01:25:56.580
+Dat is het technische resultaat.
+
+01:25:56.700 --> 01:25:58.060
+Het rapportage percentage stijgt.
+
+01:25:58.260 --> 01:25:59.360
+Dat is het menselijke resultaat.
+
+01:25:59.500 --> 01:26:01.220
+En de tijd die nodig is om problemen op te lossen daalt.
+
+01:26:01.400 --> 01:26:02.720
+Dat is het resultaat van de respons.
+
+01:26:02.720 --> 01:26:07.200
+Een cijfer uit elke laag, kwartaal op kwartaal weergegeven, met één zin over wat er is veranderd en waarom.
+
+01:26:07.340 --> 01:26:10.360
+Als een cijfer de verkeerde kant op gaat, zeg dat dan en leg uit wat u eraan gaat doen.
+
+01:26:10.540 --> 01:26:12.840
+Dat wekt meer vertrouwen dan een foutloze grafiek ooit zal doen.
+
+01:26:13.000 --> 01:26:16.020
+En dan het onderdeel dat de meeste programma's overslaan, zeg hardop dat het risico niet nul is.
+
+01:26:16.220 --> 01:26:16.820
+Dat kan niet.
+
+01:26:16.820 --> 01:26:19.040
+We hebben vastgesteld dat er hoe dan ook wel wat vissen zullen aankomen.
+
+01:26:19.200 --> 01:26:20.220
+Dus presenteer het direct.
+
+01:26:20.460 --> 01:26:22.220
+Dit is wat we hebben verminderd.
+
+01:26:22.380 --> 01:26:23.440
+Dit is wat er overblijft.
+
+01:26:23.600 --> 01:26:25.180
+Dit zijn de kosten om het verder te verminderen.
+
+01:26:25.320 --> 01:26:27.540
+En dit is waarom we ervoor kiezen om hier te stoppen of niet.
+
+01:26:27.760 --> 01:26:31.380
+Laat het bedrijf dat resterende risico expliciet accepteren, met een verantwoordelijke en een datum om het opnieuw te bekijken.
+
+01:26:31.580 --> 01:26:32.540
+Dat heeft twee voordelen.
+
+01:26:32.740 --> 01:26:35.640
+Het voorkomt dat iemand verrast wordt wanneer er zich daadwerkelijk een incident voordoet.
+
+01:26:35.760 --> 01:26:38.240
+En het verandert de vraag of we wel veilig genoeg zijn in een betere vraag.
+
+01:26:38.420 --> 01:26:40.480
+Zijn we wel veilig genoeg voor wat we bereid zijn te investeren?
+
+01:26:40.480 --> 01:26:44.020
+Een leider die bewust een risico heeft geaccepteerd, zal je steunen wanneer het gebeurt.
+
+01:26:44.160 --> 01:26:46.800
+Iemand die te horen kreeg dat er geen risico was, zal een zondeboek zoeken,
+
+01:26:46.940 --> 01:26:49.900
+wat ons brengt bij de manieren waarop deze hele structuur stilletjes in elkaar stort.
+
+01:26:50.060 --> 01:26:51.620
+De mislukkingen zijn niet exotisch.
+
+01:26:51.820 --> 01:26:54.760
+Ze herhalen zich bij alle huurders in dezelfde volgorde en om dezelfde redenen.
+
+01:26:54.860 --> 01:26:57.340
+En elke mislukking maakt werk ongedaan waarvan je dacht dat het af was.
+
+01:26:57.560 --> 01:26:59.640
+Veel voorkomende faalpatronen en hun oplossingen.
+
+01:26:59.860 --> 01:27:01.120
+Begin met de meest onopvallende.
+
+01:27:01.320 --> 01:27:02.760
+Er wordt een beleid op maat gemaakt.
+
+01:27:02.960 --> 01:27:04.160
+Iemand besteedt er een middag aan.
+
+01:27:04.480 --> 01:27:05.620
+Drempelwaarden worden vastgesteld.
+
+01:27:05.840 --> 01:27:07.200
+Beschermde gebruikers toegevoegd.
+
+01:27:07.320 --> 01:27:08.100
+Acties gekozen.
+
+01:27:08.300 --> 01:27:10.060
+Maar vervolgens bereikt het geen enkele ontvanger.
+
+01:27:10.300 --> 01:27:11.600
+Misschien is het bereik leeg gelaten.
+
+01:27:11.840 --> 01:27:14.100
+Misschien was het bereik ingesteld op een groep die is hernoemd.
+
+01:27:14.180 --> 01:27:16.400
+Of misschien dekt een vooraf ingesteld beleid al iedereen,
+
+01:27:16.400 --> 01:27:18.440
+waardoor het aangepaste beleid nooit aan de beurt komt.
+
+01:27:18.440 --> 01:27:19.620
+Het beleid bestaat.
+
+01:27:19.780 --> 01:27:21.660
+De controle geeft aan dat het geconfigureerd is.
+
+01:27:21.820 --> 01:27:23.160
+En niemand wordt daardoor beschermd.
+
+01:27:23.260 --> 01:27:25.140
+De oplossing is een controle, geen herziening.
+
+01:27:25.300 --> 01:27:27.820
+Vraag voor elk aangepast beleid aan het portaal op wie het van toepassing is
+
+01:27:27.820 --> 01:27:30.200
+en bevestig dat er minstens één daadwerkelijke ontvanger in terechtkomt.
+
+01:27:30.320 --> 01:27:33.200
+Voer dit uit na elke wijziging van het bereik en noteer de naam naast het antwoord.
+
+01:27:33.360 --> 01:27:35.120
+Het tweede patroon begint tijdens een incident.
+
+01:27:35.400 --> 01:27:37.060
+De e-mail van een leverancier zit vast.
+
+01:27:37.240 --> 01:27:38.620
+De CFO vraagt ernaar.
+
+01:27:38.760 --> 01:27:43.300
+Dus voegt iemand een toestaan, regel, een niet herschrijven, uitzondering of een bypassregel
+
+01:27:43.300 --> 01:27:45.180
+toe aan de e-mailstroom en de druk neemt af.
+
+01:27:45.260 --> 01:27:46.280
+Iedereen gaat verder.
+
+01:27:46.540 --> 01:27:47.520
+Niemand komt terug.
+
+01:27:47.780 --> 01:27:52.580
+Zes maanden later is de uitzondering er nog steeds en is het domein van de leverancier in maart gehackt.
+
+01:27:52.680 --> 01:27:54.480
+Sindsdien laat u een e-mail gewoon door.
+
+01:27:54.720 --> 01:27:58.260
+Tijdens incidenten worden uitzonderingen het snelst geschreven en het minst gecontroleerd.
+
+01:27:58.460 --> 01:28:01.020
+Wijzigt de regel dus voor noodgevallen, niet voor de snelheid.
+
+01:28:01.220 --> 01:28:04.580
+Alles wat onder druk wordt toegevoegd, krijgt direct een vervaldatum, zelfs een korte.
+
+01:28:04.760 --> 01:28:08.080
+En de maandelijkse evaluatie die we besproken hebben, leest die lijst elke keer als eerste.
+
+01:28:08.260 --> 01:28:10.080
+Ten derde, de lijst met beveiligde gebruikers.
+
+01:28:10.080 --> 01:28:13.200
+Die werd bij de implementatie samengesteld op basis van het organigram zoals dat er die week uitzag.
+
+01:28:13.320 --> 01:28:14.880
+Twintig zorgvuldig gekozen namen.
+
+01:28:15.020 --> 01:28:19.480
+Toen kwam er een nieuwe financieel directeur, het hoofdinkoop wisselde, iemand werd gepromoveerd tot betalingsgoedkeuring.
+
+01:28:19.680 --> 01:28:22.860
+Geen van hen staat op de lijst en de mensen die vertrokken zijn staan er nog steeds op.
+
+01:28:22.940 --> 01:28:26.140
+De bescherming tegen identiteitsfraude beschermt dus een bedrijf dat niet meer bestaat.
+
+01:28:26.280 --> 01:28:28.720
+En aanvallers gebruiken niet het organigram van vorig jaar.
+
+01:28:28.940 --> 01:28:32.580
+Ze lezen het huidige organigram van LinkedIn, de oplossing zit hem in de kwartaalcontrole,
+
+01:28:32.820 --> 01:28:37.080
+vergelijken de lijst met wie er nu betalingen goedkeurt, wie er nu beheerdersrollen heeft, wie er nu elk team leidt.
+
+01:28:37.080 --> 01:28:39.900
+Voeg toe, verwijder en noteer de datum waarop je het hebt gecontroleerd.
+
+01:28:40.020 --> 01:28:42.780
+Ten vierde, meldingen over in quarantaine geplaatste e-mails uitgeschakeld.
+
+01:28:42.940 --> 01:28:44.340
+Dat gebeurt meestal met een goede reden.
+
+01:28:44.580 --> 01:28:47.560
+Gebruikers klaagden over extra e-mail, dus heeft iemand de samenvatting uitgeschakeld.
+
+01:28:47.700 --> 01:28:49.860
+Rustige inboxen, minder klachten, probleem opgelost.
+
+01:28:50.040 --> 01:28:51.740
+Maar nu zijn geblokkeerde e-mails onzichtbaar.
+
+01:28:51.900 --> 01:28:56.800
+Een echte factuur wordt vastgehouden en de gebruiker komt daar pas achter als een leverancier belt om te vragen waarom niemand betaald heeft.
+
+01:28:56.960 --> 01:29:02.100
+Of erger nog, de gebruiker komt erachter dat er überhaupt een quarantaine bestaat en begint die t te vragen om de filtering te verminderen.
+
+01:29:02.100 --> 01:29:04.920
+Zet de meldingen dus weer aan en los de daadwerkelijke klacht op.
+
+01:29:05.020 --> 01:29:08.620
+Kies voor een rustiger tempo en beperk de samenvatting tot de beslissingen waarop de gebruikeractie mag ondernemen.
+
+01:29:08.760 --> 01:29:11.260
+Onthoud, beheerders publiceren alleen beslissingen, ze versturen niets.
+
+01:29:11.420 --> 01:29:13.240
+De samenvatting is dus al kleiner dan mensen verwachten.
+
+01:29:13.440 --> 01:29:15.320
+En ten vijfde, de simulatie wordt één keer uitgevoerd.
+
+01:29:15.460 --> 01:29:16.680
+De campagne wordt gelanceerd.
+
+01:29:16.840 --> 01:29:18.720
+Het klikpercentage is 11%.
+
+01:29:18.720 --> 01:29:23.220
+Het rapport wordt gepubliceerd met de melding, geslaagd, en het programma wordt als afgerond beschouwd voor het jaar.
+
+01:29:23.400 --> 01:29:25.920
+Maar één run is één lokkertje op één dag voor één groep.
+
+01:29:25.920 --> 01:29:29.880
+Het bewijst niets over het lokkertje van het volgende kwartaal of over de mensen die niet gecentreerd waren.
+
+01:29:30.060 --> 01:29:31.420
+Een enkele test is als een foto.
+
+01:29:31.680 --> 01:29:32.860
+Wat je nodig hebt is de film.
+
+01:29:33.040 --> 01:29:35.960
+Plan de volgende campagne dus in voordat je de resultaten van de vorige presenteert.
+
+01:29:36.140 --> 01:29:38.780
+Wissel technieken af, wissel groepen af en vergelijk appels met peren.
+
+01:29:38.880 --> 01:29:40.860
+En rapporteer de trend, nooit te, geslaagd.
+
+01:29:40.980 --> 01:29:42.220
+Bekijk de vijf punten samen.
+
+01:29:42.400 --> 01:29:43.360
+Een beleid dat niemand aangaat.
+
+01:29:43.460 --> 01:29:44.560
+Een uitzondering die niemand verwijdert.
+
+01:29:44.700 --> 01:29:45.560
+Een lijst die niemand bijwerkt.
+
+01:29:45.640 --> 01:29:46.520
+Een melding die niemand verstuurt.
+
+01:29:46.620 --> 01:29:47.400
+Een test die niemand herhaalt.
+
+01:29:47.680 --> 01:29:48.440
+Verschillende functies.
+
+01:29:48.620 --> 01:29:49.340
+Dezelfde structuur.
+
+01:29:49.340 --> 01:29:52.660
+Elk ervan is een instelling die eenmalig wordt ingesteld en vervolgens wordt vertrouwd.
+
+01:29:53.000 --> 01:29:54.900
+Conclusie van configuratie naar meting.
+
+01:29:55.100 --> 01:29:56.160
+Dus hier is de verschuiving.
+
+01:29:56.380 --> 01:29:58.900
+Het oude model stelt dat e-mailbeveiliging iets is dat je instelt.
+
+01:29:59.100 --> 01:30:02.140
+Kies de beleidsregels, zet de schakelaars om en het product beschermt je vanaf dat moment.
+
+01:30:02.340 --> 01:30:03.240
+Dat klinkt redelijk.
+
+01:30:03.420 --> 01:30:06.560
+Het is ook de reden waarom de meeste ten- en standaardinstellingen gebruiken en dat beveiliging noemen.
+
+01:30:06.740 --> 01:30:11.460
+Het nieuwe model stelt dat het iets is dat je beheert een cyclus van meten, beoordelen en aanpassen met een naam voor elke stap.
+
+01:30:11.600 --> 01:30:13.320
+Het product wordt kant-en-klaar geleverd.
+
+01:30:13.320 --> 01:30:16.080
+Of het voor jou werkt hangt af van de gewoonte die je eromheen ontwikkelt.
+
+01:30:16.260 --> 01:30:18.940
+En de volgorde van de beslissingen is eenvoudig genoeg om te onthouden.
+
+01:30:19.140 --> 01:30:22.760
+Begin met de voorinstellingen en laat Microsoft's afstemming de brede gebruikersgroep dekken.
+
+01:30:23.000 --> 01:30:25.880
+Controleer de rijkwijte, zodat je weet wie elk beleid daadwerkelijk bereikt.
+
+01:30:26.100 --> 01:30:28.940
+Beschouw elke uitzondering als een schuld met een eigenaar en een vervaldatum.
+
+01:30:29.140 --> 01:30:32.700
+Vorm quarantaine, zodat gebruikers kunnen handelen waar de risico's laag zijn en niet waar ze hoog zijn.
+
+01:30:32.880 --> 01:30:36.140
+Test je medewerkers met realistische simulaties en lees de resultaten eerlijk.
+
+01:30:36.140 --> 01:30:39.820
+Meet vervolgens alles regelmatig, zodat de volgende wijziging gebaseerd is op bewijs.
+
+01:30:39.820 --> 01:30:43.260
+Een belangrijk punt om te onthouden, het beleid dat je beschermt, is niet het beleid dat je hebt geïmplementeerd,
+
+01:30:43.380 --> 01:30:45.200
+maar het beleid dat je het afgelopen kwartaal hebt geëvalueerd.
+
+01:30:45.380 --> 01:30:48.260
+Dat is het verschil tussen een tenant met beheermogelijkheden en een tenant met bescherming.
+
+01:30:48.400 --> 01:30:52.680
+Als dit je kijkt op Defender voor Office 365 heeft veranderd, laat dan een recensie achter voor de podcast.
+
+01:30:52.980 --> 01:30:55.560
+Dat helpt andere beheerders en security managers om de podcast te vinden.
+
+01:30:55.740 --> 01:30:58.720
+En als je meer wilt weten, kun je contact met me opnemen via LinkedIn, Mirko Peters.
+
+01:30:58.980 --> 01:31:00.880
+Stuur me de onderwerpen die je graag behandeld wilt zien.
+
+01:31:00.880 --> 01:31:05.140
+Ik lees ze. Deel dit met je team, vooral als je momenteel bezig bent met een beleidsimplementatie.
+
+01:31:05.360 --> 01:31:07.760
+Juist dan is de eerste evaluatiedatum cruciaal.
+
+01:31:09.820 --> 01:31:10.560
+En hou je eraan.

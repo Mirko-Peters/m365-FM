@@ -1,0 +1,640 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Twój dzierżawca otrzymuje jedno środowisko domyślne, w którym każdy licencjonowany użytkownik może tworzyć rozwiązania.
+
+00:00:04.220 --> 00:00:07.580
+Jest to jednak środowisko, w którym Microsoft odradza uruchamianie procesów produkcyjnych.
+
+00:00:07.760 --> 00:00:12.940
+Witamy w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:13.180 --> 00:00:18.280
+Dziś rozmawiamy o środowiskach Power Platform i o tym, dlaczego kontener, w którym budujesz, decyduje o możliwościach aplikacji.
+
+00:00:18.500 --> 00:00:22.200
+Każde środowisko przechowuje własne dane, a aplikacje nie mogą przekraczać tej granicy.
+
+00:00:22.440 --> 00:00:25.300
+Na koniec dowiesz się, po które środowisko sięgnąć i dlaczego.
+
+00:00:25.900 --> 00:00:27.540
+Czym właściwie jest środowisko?
+
+00:00:27.540 --> 00:00:33.600
+Środowisko Power Platform to przestrzeń, w której żyją razem Twoje dane biznesowe, aplikacje, hadboty i przepływy.
+
+00:00:33.820 --> 00:00:38.920
+Microsoft stworzył je jako kontener, a zadaniem kontenera jest oddzielanie rzeczy, które nie powinny być razem.
+
+00:00:39.160 --> 00:00:45.400
+Wszystko, co w nim stworzysz, od prostej aplikacji kanwowej po zautomatyzowany przepływ, pozostaje przypisane do tego środowiska przez cały czas.
+
+00:00:45.560 --> 00:00:48.020
+Pomyśl o tym, jak Twoja firma przechowuje dokumenty.
+
+00:00:48.200 --> 00:00:53.100
+Nie wrzuciłbyś plików każdego zespołu do jednego folderu, dając całej firmie ten sam klucz dostępu.
+
+00:00:53.100 --> 00:00:56.900
+A jednak właśnie to robi wspólna przestrzeń robocza z Twoimi aplikacjami.
+
+00:00:56.900 --> 00:01:03.960
+Środowisko istnieje, abyś nigdy tak nie pracował, separuje ono aplikacje o różnych rolach, potrzebach bezpieczeństwa czy grupach odbiorców.
+
+00:01:04.180 --> 00:01:06.180
+Ma to większe znaczenie w miarę rozwoju firmy.
+
+00:01:06.400 --> 00:01:09.900
+Wspólna przestrzeń działa przy kilku małych narzędziach, ale potem przestaje wystarczać.
+
+00:01:10.140 --> 00:01:12.860
+Zmiana dla jednego zespołu może negatywnie wpłynąć na pracę innego.
+
+00:01:13.080 --> 00:01:15.600
+Środowiska pozwalają celowo utrzymać te światy oddzielnie.
+
+00:01:15.840 --> 00:01:18.800
+Dzięki temu mały eksperyment w jednym koncie nie zepsuje po cichu czegoś w innym.
+
+00:01:18.800 --> 00:01:22.020
+Możesz zobaczyć tę ideę w sposobie, w jaki zespoły faktycznie z nich korzystają.
+
+00:01:22.220 --> 00:01:26.960
+Jedna organizacja przydziela każdemu działowi własne środowisko, by dane marketingu nie mieszały się z finansami.
+
+00:01:27.180 --> 00:01:33.180
+Inna prowadzi środowisko produkcyjne dla aplikacji używanych przez wszystkich oraz środowisko testowe dla zmian, których nikt jeszcze nie powinien widzieć.
+
+00:01:33.400 --> 00:01:38.800
+Microsoft sugeruje nawet osobne środowiska dla różnych oddziałów firmy na świecie, co pokazuje, jak kluczowa jest to idea.
+
+00:01:38.800 --> 00:01:44.860
+Każde środowisko znajduje się wewnątrz Twojego dzierżawcy Microsoft Entra, czyli katalogu zawierającego użytkowników i grupy firmy.
+
+00:01:45.020 --> 00:01:49.780
+Tylko osoby z tego dzierżawcy mogą uzyskać dostęp do zasobów środowiska, więc nikt z zewnątrz nie wejdzie do środka.
+
+00:01:50.000 --> 00:01:52.380
+Środowisko jest również przypisane do konkretnego regionu.
+
+00:01:52.540 --> 00:01:57.020
+Wszystko, co tam zbudujesz, w tym połączenia, bramy i przepływy, działa w centrach danych blisko tej lokalizacji.
+
+00:01:57.240 --> 00:01:59.540
+Istnieje jedna zasada, na której prawie każdy się potyka.
+
+00:01:59.740 --> 00:02:02.960
+Aplikacja może łączyć się ze źródłami danych, które znajdują się w tym samym środowisku.
+
+00:02:02.960 --> 00:02:08.240
+Jeśli zbudujesz aplikację w jednym środowisku, a dane znajdują się w innym, aplikacja ich nie zobaczy, bez względu na to, jak poprawna wydaje się Twoja logika.
+
+00:02:08.400 --> 00:02:11.060
+To jedno ograniczenie wyjaśnia wiele frustracji początkujących.
+
+00:02:11.220 --> 00:02:15.080
+Zerwane połączenie często wygląda jak błąd, podczas gdy w rzeczywistości to granica wykonująca swoje zadanie.
+
+00:02:15.220 --> 00:02:20.660
+To prawdziwa granica, która decyduje o tym, gdzie żyje Twoja aplikacja i do czego ma dostęp, nie jest to etykieta, którą przyklejasz do projektu na końcu.
+
+00:02:20.840 --> 00:02:24.500
+Gdy ta myśl zapadnie w pamięć, reszta Power Platform przestaje wydawać się przypadkowa.
+
+00:02:24.660 --> 00:02:28.020
+Kolejne pytanie brzmi, w jakim rodzaju środowiska powinieneś się właściwie znajdować?
+
+00:02:28.020 --> 00:02:33.320
+Typy środowisk mówiąc prościej, środowiska występują w kilku rodzajach, a typ mówi Ci, do czego służy dane miejsce.
+
+00:02:33.580 --> 00:02:37.640
+Nie musisz uczyć się na pamięć całej listy, wystarczy, że rozpoznasz, w którym z nich się znajdujesz.
+
+00:02:37.800 --> 00:02:39.880
+Pod koniec tej sekcji będziesz w stanie je nazwać.
+
+00:02:40.060 --> 00:02:42.360
+Pierwszym, z którym się spotkasz, jest środowisko domyślne.
+
+00:02:42.540 --> 00:02:44.220
+Każdy dzierżawca otrzymuje dokładnie jedno.
+
+00:02:44.400 --> 00:02:47.480
+Microsoft tworzy je za Ciebie i każdy, kto posiada licencję, może zacząć w nim budować.
+
+00:02:47.700 --> 00:02:51.300
+Nowi użytkownicy trafiają prosto do roli twórcy, więc mogą zacząć tworzyć aplikację od pierwszego dnia.
+
+00:02:51.300 --> 00:02:54.720
+Dlatego środowisko domyślne wydaje się przyjazne i dlatego też zapełnia się tak szybko.
+
+00:02:54.840 --> 00:02:56.040
+Ta wygoda ma swoją cenę.
+
+00:02:56.240 --> 00:02:58.780
+Środowisko domyślne jest współdzielone z całą Twoją firmą.
+
+00:02:58.980 --> 00:03:02.420
+Nie można go usunąć, a Microsoft nie zapewnia dla niego żadnych gwarancji kopii zapasowych.
+
+00:03:02.620 --> 00:03:07.060
+Jest przeznaczone do eksperymentów i małych osobistych narzędzi, a nie do aplikacji, od których zależy Twój biznes.
+
+00:03:07.280 --> 00:03:12.700
+Ma również limit 1TB i zaczyna z małą częścią tego zasobu rozdzieloną między bazę danych, pliki i logii.
+
+00:03:12.860 --> 00:03:18.040
+Pamiętaj o tym współdzielonym, nieobjętym kopiami zapasowymi środowisku, ponieważ powrócimy do tego przy omawianiu dobrych nawyków na końcu.
+
+00:03:18.040 --> 00:03:21.320
+Środowisko produkcyjne jest przeciwieństwem i to właśnie na nim polegasz.
+
+00:03:21.460 --> 00:03:25.260
+Tam żyje stała praca, a aplikacje, z których ludzie korzystają codziennie, powinny działać właśnie tam.
+
+00:03:25.460 --> 00:03:28.520
+Jeśli coś musi nieustannie działać, powinno znaleźć się w środowisku produkcyjnym.
+
+00:03:28.740 --> 00:03:30.740
+Środowiska piaskownicy to bezpieczne pokoje.
+
+00:03:30.980 --> 00:03:37.700
+Piaskownica to każde środowisko nieprodukcyjne, które oferuje możliwości ryzykowne w środowisku produkcyjnym, takie jak resetowanie, kopiowanie czy usuwanie.
+
+00:03:37.960 --> 00:03:41.580
+Właśnie o to chodzi, ponieważ chcesz psuć rzeczy w piaskownicy, a nigdy na produkcji.
+
+00:03:41.820 --> 00:03:43.700
+Środowiska deweloperskie są osobiste.
+
+00:03:43.700 --> 00:03:49.780
+Środowisko deweloperskie należy do jednej osoby i służy do budowania oraz testowania, a nie do uruchamiania czy udostępniania aplikacji produkcyjnych.
+
+00:03:49.940 --> 00:03:54.520
+Każdy użytkownik może mieć jedno zarządzane środowisko deweloperskie, które nie wlicza się do limitów pojemności twojej firmy.
+
+00:03:54.720 --> 00:03:57.600
+Jeśli uczysz się platformy, to jest przestrzeń, którą możesz dowolnie psuć.
+
+00:03:57.760 --> 00:03:59.280
+Środowiska próbne są krótkotrwałe.
+
+00:03:59.280 --> 00:04:00.820
+Otrzymujesz jedno na użytkownika.
+
+00:04:01.040 --> 00:04:04.040
+Są stworzone do szybkich testów i dowodów koncepcji, wygasają po 30 dniach.
+
+00:04:04.160 --> 00:04:07.480
+Kiedy znikną, to przepadły na dobre, więc nie przechowuj tam niczego ważnego.
+
+00:04:07.740 --> 00:04:09.500
+Warto wiedzieć jedną rzecz, mówiąc wprost.
+
+00:04:09.740 --> 00:04:14.920
+Starszy typ środowiska programistycznego, zwany niezarządzanym, jest wycofywany, podobnie jak środowisko Dataverse for Teams.
+
+00:04:15.100 --> 00:04:18.980
+Typ programistyczny nadal istnieje, ale oznacza teraz zarządzane środowisko programistyczne.
+
+00:04:19.160 --> 00:04:22.200
+Nie ma powodu do paniki, trzeba tylko wiedzieć, że nazwy uległy zmianie.
+
+00:04:22.200 --> 00:04:24.340
+Nie każdy typ jest też dostępny dla wszystkich.
+
+00:04:24.340 --> 00:04:30.180
+Administrator może ograniczyć możliwość tworzenia środowisk typu sandbox, próbnych i programistycznych, więc wybór nie zawsze należy do Ciebie.
+
+00:04:30.360 --> 00:04:32.700
+Jeśli przycisk jest wyszarzony, zazwyczaj właśnie dlatego.
+
+00:04:32.940 --> 00:04:35.780
+Nazwy mają mniejsze znaczenie niż cel, jaki stoi za każdym z nich.
+
+00:04:36.000 --> 00:04:42.800
+Wybierasz domyślne do eksperymentów, programistyczne do pracy prywatnej, sandbox do testowania zmian i produkcyjne, by służyć użytkownikom.
+
+00:04:42.940 --> 00:04:46.360
+To cała decyzja i jest ona mniej skomplikowana niż się początkowo wydaje.
+
+00:04:46.760 --> 00:04:48.880
+Dataverse – jedna baza danych na środowisko.
+
+00:04:49.120 --> 00:04:52.320
+Każde środowisko może mieć bazę danych i ta baza nazywa się Dataverse.
+
+00:04:52.320 --> 00:04:54.420
+Zasada z nią związana zaskakuje ludzi.
+
+00:04:54.640 --> 00:04:59.080
+Środowisko może zawierać jedną bazę danych Dataverse lub nie zawierać żadnej, ale nigdy nie może zawierać dwóch.
+
+00:04:59.200 --> 00:05:02.380
+To górna granica i nie ma takiej konfiguracji, w której otrzymasz drugą.
+
+00:05:02.580 --> 00:05:06.180
+Z powodu tej zasady Twoje dane nie przepływają swobodnie między środowiskami.
+
+00:05:06.400 --> 00:05:11.440
+Każde z nich posiada własną bazę, więc kopia środowiska może istnieć do testów, nie naruszając rzeczywistych rekordów.
+
+00:05:11.620 --> 00:05:14.200
+Microsoft pozwala nawet kopiować środowisko typu sandbox.
+
+00:05:14.460 --> 00:05:18.880
+W ten sposób możesz przetestować zmianę na realistycznych danych, zanim trafi ona do działającej aplikacji.
+
+00:05:18.880 --> 00:05:23.680
+W Dataverse przechowywana jest również struktura, czyli Twoje tabele, kolumny i relacje między nimi.
+
+00:05:23.940 --> 00:05:28.340
+Gdy budujesz aplikację opartą na modelu, ta struktura stanowi kręgosłup, na którym działa aplikacja.
+
+00:05:28.560 --> 00:05:31.460
+Dlatego o Dataverse i środowiskach mówi się tak często razem.
+
+00:05:31.720 --> 00:05:37.180
+Aplikacja kanwowa może łączyć się z wieloma źródłami danych, a aplikacja oparta na modelu mocno polega na Dataverse.
+
+00:05:37.360 --> 00:05:41.020
+Pomyśl więc o Dataverse jak o szafce na dokumenty należącej do jednego pokoju.
+
+00:05:41.220 --> 00:05:45.540
+Przechowuje ona tylko dokumenty z tego pokoju i zostaje na miejscu, gdy przechodzisz do innego.
+
+00:05:45.540 --> 00:05:49.000
+Ten obraz jest prosty i na tyle dokładny, by uniknąć kłopotów.
+
+00:05:49.140 --> 00:05:51.000
+Kto ma dostęp i czego może dotykać?
+
+00:05:51.160 --> 00:05:56.100
+Środowiska mają wbudowane role, a dwie najczęściej wspominane to administrator środowiska i twórca środowiska.
+
+00:05:56.440 --> 00:06:00.620
+Administrator środowiska zarządza nim, może stworzyć bazę danych i ustala reguły działania.
+
+00:06:00.800 --> 00:06:05.800
+Twórca środowiska może tworzyć aplikacje, połączenia i przepływy, ale nie ma praw do samych danych.
+
+00:06:06.060 --> 00:06:09.420
+Ta ostatnia część dezorientuje ludzi, więc warto to ująć inaczej.
+
+00:06:09.600 --> 00:06:13.840
+Uprawnienie do tworzenia rozwiązań w środowisku to nie to samo, co uprawnienie do odczytu danych?
+
+00:06:13.840 --> 00:06:19.340
+To dwa zupełnie inne drzwi. Możesz więc posiadać klucz do warsztatu, ale nadal nie mieć klucza do szafki z dokumentami.
+
+00:06:19.540 --> 00:06:21.000
+Oto jak wygląda to w praktyce.
+
+00:06:21.260 --> 00:06:24.740
+Możesz otworzyć aplikację w portalu twórcy i nadal widzieć puste ekrany.
+
+00:06:25.000 --> 00:06:28.900
+Z aplikacją wszystko jest w porządku, po prostu brakuje Ci roli zabezpieczeń dotyczącej danych.
+
+00:06:29.080 --> 00:06:34.100
+To niedopasowanie jest powszechne i stanowi najczęstsze źródło zamieszania typu u kolegi działa, a u mnie nie.
+
+00:06:34.340 --> 00:06:37.960
+Zasady zmieniają się również w zależności od tego, czy środowisko posiada bazę danych.
+
+00:06:38.200 --> 00:06:42.260
+Bez niej rola administratora środowiska i twórcy środowiska to jedyne dwie ważne role.
+
+00:06:42.260 --> 00:06:45.500
+Z bazą danych na czele staje rola administratora systemu.
+
+00:06:45.640 --> 00:06:54.340
+Lista predefiniowanych ról rozszerza się o takie nazwy jak użytkownik podstawowy czy konfigurator systemu wraz z rolami specyficznymi dla aplikacji, które pojawiają się po dodaniu produktu typu Dynamics 365.
+
+00:06:54.880 --> 00:06:58.240
+Istnieją również szersze role, które znajdują się ponad każdym pojedynczym środowiskiem.
+
+00:06:58.520 --> 00:07:03.680
+Administratorzy na poziomie dzierżawy, jak administrator Power Platform lub administrator globalny zarządzają całą dzierżawą.
+
+00:07:03.880 --> 00:07:07.380
+Nie uzyskują oni automatycznie dostępu do danych wewnątrz konkretnego środowiska.
+
+00:07:07.380 --> 00:07:13.600
+W środowisku z bazą danych pełny dostęp administracyjny wynika z roli administratora systemu, a nie z bycia administratorem dzierżawy.
+
+00:07:13.780 --> 00:07:16.400
+Ta luka zaskakuje wiele osób, ale istnieje celowo.
+
+00:07:16.640 --> 00:07:21.240
+Następnie role zabezpieczeń Dataverse decydują o tym, co dana osoba może zobaczyć i zmienić po uzyskaniu dostępu.
+
+00:07:21.400 --> 00:07:26.040
+Nazwy takie jak administrator systemu, konfigurator systemu i użytkownik podstawowy określają zakres uprawnień danej osoby.
+
+00:07:26.280 --> 00:07:30.100
+Zasada Microsoftu mówi, aby nadawać każdej osobie minimalny dostęp niezbędny do wykonywania jej pracy.
+
+00:07:30.100 --> 00:07:35.280
+Twórca, który musi aktualizować tabelę, zazwyczaj potrzebuje roli konfiguratora systemu oprócz roli twórcy środowiska.
+
+00:07:35.540 --> 00:07:38.080
+Dlatego czasem do jednego zadania wymagane są dwie role.
+
+00:07:38.320 --> 00:07:42.180
+Ostatecznie to grupy zabezpieczeń i licencje decydują o tym, kto w ogóle widzi dane środowisko.
+
+00:07:42.440 --> 00:07:48.880
+Dlatego współpracownik może pracować w Twojej firmie i nie mieć pojęcia o istnieniu Twojej aplikacji, ponieważ dostęp jest przyznawany celowo, a nigdy przypadkowo.
+
+00:07:49.280 --> 00:07:51.580
+Grupy środowisk, czyli foldery dla środowisk.
+
+00:07:51.780 --> 00:07:57.200
+W miarę rozwoju firmy liczba środowisk może sięgnąć setek, a zarządzanie nimi pojedynczo przestaje być efektywne.
+
+00:07:57.200 --> 00:08:01.900
+Odpowiedzią Microsoftu jest grupa środowisk określana jako folder dla Twoich środowisk.
+
+00:08:02.040 --> 00:08:06.000
+Grupa zbiera powiązane środowiska i stosuje te same zasady do wszystkich jednocześnie.
+
+00:08:06.200 --> 00:08:08.660
+Tylko zarządzane środowiska mogą dołączyć do grupy.
+
+00:08:08.840 --> 00:08:13.440
+Każde środowisko może należeć tylko do jednej grupy, a grupy nie mogą się nakładać ani być zagnieżdżone jedna w drugiej.
+
+00:08:13.640 --> 00:08:18.780
+Te ograniczenia sprawiają, że struktura jest przewidywalna, o co właśnie chodzi, gdy próbujesz zaprowadzić porządek w rozbudowanej konfiguracji.
+
+00:08:19.000 --> 00:08:21.440
+Najważniejszą kwestią jest to, co faktycznie robi dana reguła.
+
+00:08:21.440 --> 00:08:25.520
+Gdy publikujesz reguły na poziomie grupy, ustawienie to zostaje zablokowane w każdym środowisku członkowskim.
+
+00:08:25.740 --> 00:08:28.160
+Dzięki temu lokalny administrator nie może go po cichu zmienić.
+
+00:08:28.260 --> 00:08:31.360
+Po usunięciu środowiska z grupy zachowuje ono ostatnio otrzymane ustawienia.
+
+00:08:31.540 --> 00:08:34.500
+Ustawienia te jednak się odblokowują, co pozwala ponownie nimi zarządzać.
+
+00:08:34.700 --> 00:08:39.640
+Grupa jest też naturalnym miejscem dla podobnych przestrzeni, a przykłady firmy Microsoft pokazują ich zakres.
+
+00:08:39.860 --> 00:08:43.680
+Jedna z firm utrzymuje grupę produktywności osobistej dla prywatnej przestrzeni każdego twórcy.
+
+00:08:43.680 --> 00:08:49.140
+Inna tworzy grupę pilotażową dla kopilota, aby funkcje, a i można było testować w piaskownicach przed wdrożeniem na produkcję.
+
+00:08:49.340 --> 00:08:53.700
+Globalna firma dzieli swoje środowiska według regionów, aby każde z nich przestrzegało lokalnych zasad.
+
+00:08:53.920 --> 00:08:58.760
+Ostrożny zespół utrzymuje mniej restrykcyjną grupę deweloperską obok bardziej rygorystycznej grupy produkcyjnej.
+
+00:08:58.960 --> 00:09:01.020
+Środowiska zarządzane przełącznik premium.
+
+00:09:01.300 --> 00:09:05.800
+Grupy i reguły działają tylko w środowiskach zarządzanych, więc to pojęcie wymaga prostego wyjaśnienia.
+
+00:09:06.040 --> 00:09:11.680
+Środowisko jest albo zarządzane, albo nie, a włączenie opcji zarządzania odblokowuje zestaw funkcji premium skierowanych do administratorów.
+
+00:09:11.680 --> 00:09:17.420
+Microsoft grupuje te możliwości wokół trzech idei, większej widoczności, lepszej kontroli i mniejszego nakładu pracy.
+
+00:09:17.660 --> 00:09:24.680
+W praktyce oznacza to raporty użycia pokazujące, które aplikacje są faktycznie otwierane oraz limity udostępniania, by twórca nie wysłał aplikacji do całej firmy.
+
+00:09:24.880 --> 00:09:30.180
+Oznacza to również sprawdzanie rozwiązań przed wprowadzeniem zmian oraz wydłużone kopie zapasowe z 7 do 28 dni.
+
+00:09:30.420 --> 00:09:33.760
+Nic z tego nie jest czymś, co włącza początkujący użytkownik i to jest w porządku.
+
+00:09:33.960 --> 00:09:39.180
+Powód, dla którego ma to znaczenie, jest prostszy niż lista funkcji, ponieważ wyjaśnia, dlaczego ustawienie, które chciałeś zmienić, jest zablokowane.
+
+00:09:39.180 --> 00:09:44.300
+Jeśli środowisko jest zarządzane, a reguła obejmuje to ustawienie, oznacza to, że zarządza nim teraz ktoś na poziomie grupy.
+
+00:09:44.480 --> 00:09:49.320
+Środowiska zarządzane pozwalają też administratorowi kierować nowych twórców do środowisk osobistych i automatycznie nimi zarządzać.
+
+00:09:49.500 --> 00:09:53.700
+W ten sposób firma skaluje się z kilku środowisk do setek, nie tracąc nad żadnym z nich kontroli.
+
+00:09:53.900 --> 00:09:56.360
+Bezpieczne przenoszenie pracy, ALM i rozwiązania.
+
+00:09:56.580 --> 00:10:01.320
+Środowiska przechowują Twoją pracę, ale praca musi się przemieszczać i to właśnie ten ruch staje się interesujący.
+
+00:10:01.320 --> 00:10:08.340
+Praktyka zarządzania aplikacją odtworzenia przez testowanie aż po produkcję nazywana jest zarządzaniem cyklem życia aplikacji lub ALM.
+
+00:10:08.540 --> 00:10:13.220
+Środowiska są w tym obrazie kontenerami, a rozwiązania to pudełka, w których przenosisz elementy.
+
+00:10:13.420 --> 00:10:17.640
+Rozwiązanie pakuje Twoje aplikacje i składniki, aby mogły podróżować między środowiskami.
+
+00:10:17.840 --> 00:10:19.320
+Oto szczegół, który ma znaczenie.
+
+00:10:19.580 --> 00:10:24.980
+Rozwiązanie przenosi strukturę Twojej aplikacji, a nie dane biznesowe, więc Twoje rekordy pozostają w swoim środowisku.
+
+00:10:25.200 --> 00:10:28.180
+Istnieją dwa rodzaje rozwiązań, a ich nazwy są niemal zbyt proste.
+
+00:10:28.180 --> 00:10:32.320
+Edytujesz rozwiązanie niezarządzane podczas tworzenia, a znajduje się ono w Twojej przestrzeni deweloperskiej.
+
+00:10:32.500 --> 00:10:37.420
+Dostarczasz rozwiązanie zarządzane i to właśnie ta wersja powinna znaleźć się w środowisku testowym, akceptacyjnym lub produkcyjnym.
+
+00:10:37.620 --> 00:10:44.240
+Według wytycznych Microsoftu środowisko produkcyjne powinno zawierać rozwiązania zarządzane, najlepiej zbudowane automatycznie, a nie składane ręcznie.
+
+00:10:44.500 --> 00:10:46.180
+Dzięki temu proces jest krótki i powtarzalny.
+
+00:10:46.940 --> 00:10:51.980
+Budujesz w środowisku deweloperskim lub testowym, sprawdzasz zmiany i wdrażasz gotowe rozwiązanie do produkcji.
+
+00:10:51.980 --> 00:10:57.000
+Nikt nie edytuje aplikacji bezpośrednio na żywo, co pozwala uniknąć awarii systemów, na których polegają inni.
+
+00:10:57.200 --> 00:10:59.980
+Rozwiązania zarządzane sprawdzają się również, gdy przychodzi czas na aktualizację.
+
+00:11:00.720 --> 00:11:04.980
+Można je aktualizować lub usuwać bez wpływu na inne rozwiązania współdzielące to samo środowisko.
+
+00:11:05.740 --> 00:11:08.900
+To dokładnie to, czego potrzeba, gdy wiele zespołów pracuje równolegle.
+
+00:11:09.080 --> 00:11:10.960
+U podstaw tego wszystkiego leżą dwie idee.
+
+00:11:11.200 --> 00:11:16.900
+Pierwszą jest kontrola źródła, gdzie kod źródłowy każdego rozwiązania jest przechowywany i śledzony, aby zmiany można było przeglądać i cofać.
+
+00:11:16.900 --> 00:11:23.660
+Drugą są potoki Pipelines, funkcja Power Platform, która daje twórcom prostą ścieżkę do przenoszenia aplikacji z fazy rozwoju do testów, a następnie do produkcji.
+
+00:11:23.880 --> 00:11:26.960
+Eliminuje to potrzebę ręcznego przenoszenia plików między środowiskami.
+
+00:11:27.160 --> 00:11:29.380
+Zasady dotyczące danych, czyli bariery ochronne.
+
+00:11:29.560 --> 00:11:33.380
+Istnieje jeszcze jedna warstwa, która zapobiega wyciekom danych tam, gdzie nie powinny się znaleźć.
+
+00:11:33.540 --> 00:11:39.560
+Zasada dotycząca danych to bariera, która zmniejsza ryzyko przypadkowego ujawnienia danych firmowych poprzez kontrolowanie łączników.
+
+00:11:39.800 --> 00:11:45.140
+Łącznik to most, którego aplikacja używa do komunikacji z innymi usługami, takimi jak SharePoint, Outlook czy Teams.
+
+00:11:45.140 --> 00:11:52.260
+Zasada dotycząca danych dzieli łączniki na trzy grupy biznesowe, niebiznesowe oraz zablokowane, a podstawowa zasada jest prosta i elegancka.
+
+00:11:52.500 --> 00:11:56.220
+Łączniki z tej samej grupy mogą wymieniać dane, a łączniki z różnych grup nie mogą.
+
+00:11:56.420 --> 00:12:00.220
+To właśnie powstrzymuje prywatne konto przed cichym pobieraniem informacji z systemu firmowego.
+
+00:12:00.460 --> 00:12:06.280
+Niektórych łączników nie można zablokować, ponieważ wiele od nich zależy, np. Dataverse, a także SharePoint, Outlook i Teams.
+
+00:12:06.520 --> 00:12:11.340
+Zmiana zasad nie jest też natychmiastowa, ponieważ musi dotrzeć do każdego środowiska i wszystkich zasobów wewnątrz nich.
+
+00:12:11.340 --> 00:12:15.980
+W większości przypadków zmiany wchodzą w życie w ciągu godziny, a w skrajnych sytuacjach może to potrwać do doby.
+
+00:12:16.160 --> 00:12:17.940
+Ustawienia domyślne również mają znaczenie.
+
+00:12:18.180 --> 00:12:23.120
+Gdy administrator tworzy nową zasadę, każdy łącznik trafia do grupy niebiznesowej, a następnie przenosi się te, które powinny być gdzie indziej.
+
+00:12:23.240 --> 00:12:27.920
+To domyślne podejście jest celowe, ponieważ bezpieczniej jest świadomie poluzować regułę, niż odkryć, że nigdy nie była wystarczająco szczelna.
+
+00:12:28.100 --> 00:12:30.460
+Zasady dotyczące danych działają w dwóch różnych miejscach.
+
+00:12:30.580 --> 00:12:35.620
+Na etapie projektowania, gdy ktoś tworzy aplikację, zablokowanego łącznika po prostu nie da się zapisać w nowej aplikacji lub przepływie.
+
+00:12:35.620 --> 00:12:40.720
+W czasie wykonywania, gdy aplikacja działa lub przepływ uruchamia się zgodnie z harmonogramem, zablokowane połączenie kończy się niepowodzeniem.
+
+00:12:40.840 --> 00:12:43.320
+Pojawia się to jako uszkodzony krok wymagający uwagi.
+
+00:12:43.560 --> 00:12:50.140
+Zmiana zasad może nawet zawiesić lub poddać kwarantannie zasób, który łamie reguły, dlatego administratorzy dwa razy się zastanowią, zanim coś zmienią.
+
+00:12:50.340 --> 00:12:53.220
+Nie konfigurujesz tego jako początkujący i wcale nie musisz.
+
+00:12:53.440 --> 00:12:58.620
+Liczy się świadomość ich istnienia, bo wyjaśniają, dlaczego łącznik działający wczoraj dziś może być zablokowany.
+
+00:12:59.460 --> 00:13:00.960
+Jak sprawdzić, gdzie jesteś?
+
+00:13:01.040 --> 00:13:03.560
+To wszystko brzmi poważnie, więc przejdźmy do praktyki.
+
+00:13:03.560 --> 00:13:09.180
+Jeśli jesteś administratorem, pełna lista znajduje się w Centrum Administracyjnym Power Platform w zakładce Zarządzaj, a następnie Środowiska.
+
+00:13:09.360 --> 00:13:12.000
+Każde z nich pokazuje swój typ, region i aktualny stan.
+
+00:13:12.220 --> 00:13:15.840
+Jeśli jesteś twórcą, sprawdź nazwę środowiska, w którym pracujesz, zanim zaczniesz budować.
+
+00:13:16.000 --> 00:13:17.760
+Ta nazwa wskazuje na jego przeznaczenie.
+
+00:13:18.020 --> 00:13:25.580
+Wiele organizacji używa teraz routingu środowisk, który po cichu przydziela każdemu twórcy osobiste środowisko programistyczne, zamiast wpuszczać wszystkich do środowiska domyślnego.
+
+00:13:25.740 --> 00:13:31.880
+To dobrze, bo oznacza, że Twoja pierwsza aplikacja trafia do przestrzeni, która jest Twoja, a nie do wspólnego pokoju widocznego dla całej firmy.
+
+00:13:31.880 --> 00:13:38.300
+W razie wątpliwości pytaj, które środowisko jest przeznaczone do Twojej pracy, bo zgadywanie sprawia, że projekty trafiają w niewłaściwe miejsca.
+
+00:13:38.700 --> 00:13:40.560
+Najlepsze praktyki w prostych słowach.
+
+00:13:40.700 --> 00:13:43.700
+Pozwól, że przedstawię kilka nawyków, które faktycznie możesz wykorzystać.
+
+00:13:43.860 --> 00:13:47.760
+Najważniejszym z nich jest przestanie traktowania środowiska domyślnego jako głównego miejsca produkcyjnego.
+
+00:13:48.000 --> 00:13:51.980
+Zmień jego nazwę, aby mówiła sama za siebie i zachowaj je tylko do szybkich eksperymentów.
+
+00:13:52.180 --> 00:13:57.940
+Buduj w swoim środowisku programistycznym lub testowym i wdrażaj do środowiska produkcyjnego, na którym polegają inni.
+
+00:13:57.940 --> 00:14:02.300
+Utrzymuj środowisko testowe, aby nigdy nie ryzykować testowania na rzeczywistych danych.
+
+00:14:02.540 --> 00:14:09.160
+Dbaj również o porządek w tenancie, usuwając nieużywane aplikacje, przepływy i środowiska oraz udostępniając zasoby rozważnie, a nie masowo.
+
+00:14:09.360 --> 00:14:12.440
+Czysty tenant jest bardziej godny zaufania dla każdego, w tym dla Ciebie.
+
+00:14:12.660 --> 00:14:15.460
+Jest też nawyk, który przynosi korzyści wszystkim wokół Ciebie.
+
+00:14:15.680 --> 00:14:17.760
+Mów ludziom, w jakim środowisku tworzysz i dlaczego.
+
+00:14:18.060 --> 00:14:22.440
+Strategia, której nikt nie rozumie, wygląda jak ograniczenie, a ograniczenia, których ludzie nie lubią, będą obchodzić.
+
+00:14:22.440 --> 00:14:24.760
+Żaden z tych nawyków nie wymaga bycia administratorem.
+
+00:14:24.940 --> 00:14:28.180
+Po prostu chronią one Twoją pracę przed koniecznością sprzątania jej przez kogoś innego.
+
+00:14:28.420 --> 00:14:32.060
+Środowisko to kontener dla Twoich aplikacji, przepływów, danych i połączeń.
+
+00:14:32.220 --> 00:14:34.660
+Każde z nich zawiera co najwyżej jedną bazę danych.
+
+00:14:34.900 --> 00:14:38.440
+Wybrany typ określa jego przeznaczenie, a role, grupy i zasady zapewniają bezpieczeństwo.
+
+00:14:39.180 --> 00:14:40.060
+Mam do Ciebie pytanie.
+
+00:14:40.340 --> 00:14:45.440
+Gdy następnym razem otworzysz Power Platform, będziesz wiedzieć, w jakim środowisku budujesz i czy jest ono właściwe?
+
+00:14:45.640 --> 00:14:50.480
+Subskrybuj M365FM, aby opanować narzędzia i sposób myślenia kształtujący przyszłość pracy.

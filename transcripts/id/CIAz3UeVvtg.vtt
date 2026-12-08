@@ -1,0 +1,934 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:07.000
+Siap untuk 13 hari bersama Microsoft 365, Copilot, AI, Azure, dan orang-orang yang membentuk masa depan pekerjaan.
+
+00:00:07.760 --> 00:00:11.940
+Januari ini, M365 Con kembali hadir dan akan lebih besar lagi.
+
+00:00:12.860 --> 00:00:18.200
+Bergabunglah dengan kami untuk sesi langsung demo dunia nyata dan pengetahuan praktis dari MVP dan paket industri di seluruh dunia.
+
+00:00:18.900 --> 00:00:21.200
+Tidak ada selet umum, tidak ada kata kunci yang tak ada habisnya.
+
+00:00:22.000 --> 00:00:23.060
+Kami menangani tantangan nyata.
+
+00:00:23.860 --> 00:00:28.760
+Copilot Studio, IGN AI, Fabrik, Keamanan, Tatak Lola, dan Otomatisasi.
+
+00:00:28.760 --> 00:00:34.420
+Baik Anda seorang profesional TI, pengembang, atau pemimpin bisnis, ada sesi yang dirancang untuk Anda.
+
+00:00:35.580 --> 00:00:40.000
+Dengan 10 hari penuh, Anda dapat menjelajahi berbagai teknologi dan terhubung dengan komunitas global.
+
+00:00:40.900 --> 00:00:44.160
+Tonton langsung dan pahawasan praktis kembali ke organisasi Anda.
+
+00:00:45.240 --> 00:00:48.880
+Januari 2027, 10 hari, satu komunitas Microsoft.
+
+00:00:49.560 --> 00:00:50.500
+Pendapatan sudah dibuka sekarang.
+
+00:00:51.740 --> 00:00:55.380
+Kunjungi m365con.net dan amankan tempat Anda hari ini.
+
+00:00:55.380 --> 00:00:58.720
+Itulah m365con.net
+
+00:00:58.720 --> 00:01:04.580
+Bergabunglah sekarang di m365con.net dan kami akan bertemu Anda secara langsung di bulan Januari.
+
+00:01:04.580 --> 00:01:09.360
+Jika Anda pernah berpikir aplikasi .net Anda aman hanya karena Anda menjalankan framework terbaru,
+
+00:01:09.760 --> 00:01:11.240
+ini mungkin peringatan yang tidak Anda duga.
+
+00:01:11.960 --> 00:01:15.740
+Pemberon OASP mendatang menekankan perubahan yang perlu dipikirkan ulang dalam arsitektur Anda.
+
+00:01:16.380 --> 00:01:19.420
+Dalam video ini, Anda akan melihat kategori OASP 2025,
+
+00:01:19.820 --> 00:01:21.160
+mana yang paling penting untuk .net,
+
+00:01:21.320 --> 00:01:23.260
+tiga hal yang perlu dipindai dalam pipeline Anda hari ini,
+
+00:01:23.360 --> 00:01:25.460
+dan satu pola kode umum yang harus Anda perbaiki minggu ini.
+
+00:01:25.940 --> 00:01:28.800
+Berapa risiko ini berasal dari kebiasaan mengkodensi hari-hari yang menggendalakan Anda.
+
+00:01:28.800 --> 00:01:33.780
+Tetaplah di sini, kami akan mengatakan perubahan tersebut ke dalam langkah-langkah praktis yang dapat digunakan oleh tim .net Anda hari ini.
+
+00:01:34.780 --> 00:01:36.140
+Kategori yang tidak Anda duga akan muncul?
+
+00:01:36.680 --> 00:01:40.700
+Kategori yang tidak Anda duga akan muncul adalah kategori yang memaksa tim untuk mundur dan melihat gambaran yang lebih besar.
+
+00:01:41.400 --> 00:01:44.340
+Pembaruan OASP terbaru tidak hanya mengacak risiko yang sudah dikenal.
+
+00:01:44.980 --> 00:01:50.340
+Pembaruan ini tampaknya mengalihkan perhatian ke titik buta arsitektur dan ekosistem yang tidak pernah terpikirkan oleh sebagian besar pengembang untuk diperiksa.
+
+00:01:50.340 --> 00:01:58.340
+Itu penting, karena selama bertahun-tahun banyak yang berasumsi bahwa tetap menggunakan versi .net terbaru, mengaktifkan default dan menjaga framework tetap ditambal akan cukup.
+
+00:01:59.380 --> 00:02:08.120
+Namun, apa yang kami lihat menunjukkan bahwa bahkan ketika runtime itu sendiri diperkuat, risiko dapat muncul melalui cara komponen terhubung, dependensi yang Anda andalkan dan lingkungan tempat Anda menerapkannya.
+
+00:02:09.320 --> 00:02:10.580
+Pikirkan contoh dunia nyata yang sederhana.
+
+00:02:11.000 --> 00:02:13.840
+Anda membuat layanan mikro di .net yang memanggil API eksternal.
+
+00:02:14.580 --> 00:02:15.100
+Cukup mudah.
+
+00:02:15.100 --> 00:02:21.460
+Namun, di bawah permukaan layanan tersebut dapat menarik paket nugek yang tidak Anda install silah langsung, dependensi bersarang untuk dependensi bersarang yang terkubur tiga.
+
+00:02:21.960 --> 00:02:23.820
+Sekarang bayangkan salah satu pustaka tersebut disusupi.
+
+00:02:24.320 --> 00:02:29.640
+Bahkan jika Anda telah sepenuhnya menambal .net 8 atau 9, kode Anda tiba-tiba membawa kerentanan yang tidak Anda tempatkan di sana.
+
+00:02:30.240 --> 00:02:34.980
+Apa yang terjadi jika pustaka yang banyak digunakan yang Anda andalkan disusupi dan Anda bahkan tidak tahu itu ada dalam versi Anda?
+
+00:02:35.400 --> 00:02:37.360
+Itulah jenis skenario yang diangkat awas bet.
+
+00:02:37.640 --> 00:02:43.560
+Ini bukan tentang query yang gagal dalam kode Anda sendiri, tetapi lebih tentang risiko ekosistem yang menyebar secara diam-diam ke dalam produksi.
+
+00:02:43.560 --> 00:02:46.200
+Masalah rantai pasokan seperti ini bukanlah hipotesis.
+
+00:02:46.820 --> 00:02:51.720
+Kami telah melihat pola di berbagai ekosistem, di mana satu pembaruan yang berbahaya menyebar keribuan aplikasi dalam semalam.
+
+00:02:52.380 --> 00:02:55.160
+Untuk the net, nugeket merupakan kekuatan sekaligus kelemahan dalam hal ini.
+
+00:02:55.840 --> 00:03:01.580
+Nuget mempercepat pengembangan, tetapi juga mempersulit verifikasi setiap dependensi secara manual setiap kali pipeline Anda berjalan.
+
+00:03:02.580 --> 00:03:09.620
+Pergeseran awas bet tampaknya menyadari bahwa pelanggaran saat ini seringkali tidak berasal dari logika Anda, tetapi dari apa yang Anda tarik secara otomatis tanpa visibilitas penuh.
+
+00:03:09.620 --> 00:03:15.220
+Itulah sebabnya percakapan beralih ke pola, seperti tagihan material perangkat lunak dan pemindahan dependensi otomatis.
+
+00:03:16.180 --> 00:03:19.840
+Kami akan membahas pola mitigasi praktis yang dapat Anda adopsi nanti, tetapi intinya untuk saat ini sudah jelas.
+
+00:03:20.460 --> 00:03:22.540
+Katas kepemilikan tidak berhenti di tempat kode Anda berakhir.
+
+00:03:23.740 --> 00:03:27.460
+Titik buta kedua adalah visibilitas aset dalam penerapan dotnet yang dikontenisasi saat ini.
+
+00:03:27.460 --> 00:03:32.180
+Ketika tim mengadopsi pola cloud native, jumlah artefak yang harus dilacak biasanya meningkat dengan cepat.
+
+00:03:32.640 --> 00:03:38.480
+Anda mungkin memiliki lusinan gambar yang tersebar di seluruh registri, masing-masing dengan lapisan dasar dan dependensinya sendiri yang semuanya dijahit menjadi satu kluster.
+
+00:03:39.080 --> 00:03:43.540
+Tantangannya bukanlah menulis fungsi yang aman, tetapi mengetahui dengan pasti gambar mana yang berjalan dan apa yang ada di dalamnya.
+
+00:03:43.960 --> 00:03:47.900
+Tanpa visibilitas tersebut, Anda bisa saja mengirimkan lapisan yang disusupi selama berminggu-minggu sebelum menyadari.
+
+00:03:48.460 --> 00:03:49.920
+Ini bukan sekadar risiko secara teori.
+
+00:03:50.720 --> 00:03:54.460
+Permukaan serangan meluas setiap kali Anda kehilangan jejak apa yang sebenarnya ada dalam produksi.
+
+00:03:54.460 --> 00:04:01.580
+Dengan kata lain, kerangka kerja seperti TetNet 8 telah membuat langkah besar dengan autentikasi aman secara default, validasi input, dan penanganan token.
+
+00:04:02.260 --> 00:04:03.760
+Itu adalah keuntungan nyata bagi pengembang.
+
+00:04:04.120 --> 00:04:08.040
+Tetapi penyerang tidak melihat fungsi individual secara terpisah, mereka mencari celahnya.
+
+00:04:08.460 --> 00:04:12.020
+Pustaka identitas yang kuat tidak melindungi Anda dari citra dasar yang sudah usang dalam sebuah konten.
+
+00:04:12.900 --> 00:04:17.680
+API minimal yang diperkuat tidak menghapus kemungkinan paket Nougat yang beracun mengalir ke layanan mikro Anda.
+
+00:04:18.320 --> 00:04:23.000
+Kategori baru ini menyoroti seberapa cepat keputusan arsitektur dapat membayangi praktek pengkodean yang aman.
+
+00:04:23.000 --> 00:04:30.200
+Jadi ketika kita berbicara tentang kategori yang tidak Anda duga, kita benar-benar menunjuk pada risiko yang ada di atas level fungsi yang juga harus Anda fokuskan hari ini.
+
+00:04:31.240 --> 00:04:35.220
+Paparan rantai pasukan melalui Nougat dan kesenjanganan visibilitas dalam penyebaran kontainer keduanya.
+
+00:04:35.640 --> 00:04:39.340
+Berdampak langsung pada proyek TetNet karena keduanya sangat selaras dengan cara aplikasi model yang dipuat.
+
+00:04:40.040 --> 00:04:43.160
+Anda mungkin mengirimkan kode yang bersih dan tetap saja terekspos jika Anda mengabaikan selesai.
+
+00:04:43.740 --> 00:04:45.160
+Dan inilah perubahan yang membuat ini menarik.
+
+00:04:45.160 --> 00:04:50.280
+Pembaruan OWASP tampaknya tidak terlalu peduli dengan kesalahan apa yang dibuat oleh seorang pengembang dalam pengontrol.
+
+00:04:50.420 --> 00:04:54.660
+Dan lebih peduli dengan keputusan arsitektur apa yang dibuat oleh seluruh tim tentang dependensi dan jalur penerapan.
+
+00:04:55.760 --> 00:04:58.460
+Untuk melindungi aplikasi Anda-Anda tidak bisa hanya memperbesar, Anda harus memperkecil.
+
+00:04:59.060 --> 00:05:02.960
+Sekarang jika kategori muncul di 10 teratas, itu juga menimbulkan pertanyaan sebaliknya.
+
+00:05:03.240 --> 00:05:06.240
+Kategori mana yang telah dihapus dan apakah itu berarti kita dapat berhenti mengkhawatirkannya.
+
+00:05:07.100 --> 00:05:10.320
+Beberapa kejutan terbesar dalam pembaruan bukanlah tentang apa yang ditambahkan sama sekali,
+
+00:05:10.460 --> 00:05:11.760
+melainkan tentang apa yang diam-diam hilang.
+
+00:05:12.660 --> 00:05:14.360
+Apa yang hilang dan mengapa Anda tidak lepas dari masalah?
+
+00:05:14.900 --> 00:05:17.520
+Perubahan itu mengarah langsung ke pertanyaan yang perlu kita bahas sekarang.
+
+00:05:18.020 --> 00:05:21.740
+Apa yang terjadi dengan risiko yang tidak lagi muncul di bagian depan dan tengah dalam daftar OWASP terbaru?
+
+00:05:22.580 --> 00:05:25.220
+Ini adalah bagian yang disebut apa yang hilang dan mengapa Anda tidak lepas dari masalah.
+
+00:05:25.580 --> 00:05:28.440
+Dan itu adalah tempat yang mudah bagi tim untuk salah melihat eksposur mereka.
+
+00:05:28.980 --> 00:05:33.660
+Ketika semua kategori tidak lagi ditekankan, beberapa pengembang berasumsi bahwa mereka dapat berhenti mengkhawatirkannya.
+
+00:05:34.400 --> 00:05:35.100
+Asumsi itu berisiko.
+
+00:05:35.100 --> 00:05:38.800
+Hanya karena kerentanan tidak disorot sebagai salah satu jenis serangan yang paling sering terjadi,
+
+00:05:38.940 --> 00:05:40.640
+bukan berarti kerentanan tersebut telah berhenti ada.
+
+00:05:41.560 --> 00:05:45.180
+Kenyataannya, banyak dari masalah yang sudah diketahui ini masih aktif dalam sistem produksi.
+
+00:05:46.040 --> 00:05:48.860
+Masalah tersebut muncul lebih jarang dalam data penelitian karena risiko yang lebih baru
+
+00:05:48.860 --> 00:05:51.360
+seperti rantai pasokan dan visibilitas aset kini menominasi angkang.
+
+00:05:51.660 --> 00:05:54.000
+Namun, visibilitas yang lebih rendah tidak sama dengan eliminasi.
+
+00:05:54.620 --> 00:05:56.060
+Cacat injeksi menggambarkan hal tersebut.
+
+00:05:56.440 --> 00:06:00.360
+Selama beberapa dekade, pelatihan pengembang telah berupaya keras untuk menghindari query yang tidak aman
+
+00:06:00.360 --> 00:06:04.200
+dan ini telah memperkenalkan default yang lebih kuat seperti query berparameter melalui kerangka kerja entitas.
+
+00:06:04.200 --> 00:06:06.420
+Peningkatan ini menurunkan volume insiden.
+
+00:06:07.140 --> 00:06:10.940
+Namun, penyerang masih dapat dan memang memanfaatkannya ketika tim kembali ke kebiasaan yang tidak aman.
+
+00:06:11.440 --> 00:06:12.640
+Ringkat yang lebih rendah tidak berarti hilang.
+
+00:06:13.020 --> 00:06:14.860
+Itu berarti penyerang masih mengeksploitasi celah yang lebih lama.
+
+00:06:15.580 --> 00:06:17.520
+Komponen lama menawarkan pelajaran serupa.
+
+00:06:18.340 --> 00:06:21.560
+Kami telah berulang kali melihat masalah muncul ketika pustaka atau parser lama tidak diperhatikan.
+
+00:06:22.600 --> 00:06:25.960
+Tim mungkin menurunkan prioritasnya hanya karena tidak lagi muncul dalam kategori utama.
+
+00:06:26.840 --> 00:06:27.700
+Saatnya risikonya meningkat.
+
+00:06:27.700 --> 00:06:32.020
+Jika parser atau serializer XML yang sudah usang telah berjalan dengan tenang selama berbulan-bulan,
+
+00:06:32.100 --> 00:06:34.760
+hanya dibutuhkan satu jalur penyalahgunaan untuk mengubahnya menjadi pelanggan langsung.
+
+00:06:35.280 --> 00:06:36.540
+Hal terpenting yang dapat diambil ada perangkat.
+
+00:06:37.000 --> 00:06:39.560
+Jangan abaikan komponen lama hanya karena terasa lama.
+
+00:06:40.560 --> 00:06:43.200
+Penyerang seringkali mengeksploitasi apa yang lupa dipantau oleh tim.
+
+00:06:44.100 --> 00:06:48.440
+Ilah sebabnya mengapa memperlakukan 10 teratas sebagai daftar periksa yang harus dicentang baris demi baris dalamnya satu.
+
+00:06:48.700 --> 00:06:52.600
+Peringkat tersebut mencerminkan frekuensi dan dampak di seluruh industri selama jangka waktu tertentu.
+
+00:06:52.600 --> 00:06:55.240
+Itu tidak berarti setiap risiko lain telah hilang.
+
+00:06:55.800 --> 00:06:59.740
+Jika ada, kategori yang berada di bawah daftar seharusnya memicu jenis peringatan yang berbeda.
+
+00:07:00.760 --> 00:07:05.840
+Anda harus cukup disiplin untuk mempertahankan diri dari ancaman yang sangat terlihat saat ini dan ancaman yang lebih tenang kemarin.
+
+00:07:07.280 --> 00:07:08.640
+Kaman memerlukan keseimbangan di keduanya.
+
+00:07:09.200 --> 00:07:11.700
+Di sisi jaringan, serialisasi yang tidak aman adalah contoh klasik.
+
+00:07:12.240 --> 00:07:17.020
+Mungkin peringkatnya tidak tinggi saat ini, tetapi batasannya masih memungkinkan penyerang untuk mendorong kode arbitrar
+
+00:07:17.020 --> 00:07:20.000
+atau membaca data pribadi jika pengembang menggunakan default yang tidak aman.
+
+00:07:20.000 --> 00:07:26.300
+Banyak tim menggunakan pustaka Jason atau mengandalkan pola lama tanpa menambahkan pagar pembatas yang direkomendasikan oleh panduan yang lebih baru.
+
+00:07:27.200 --> 00:07:29.600
+Serangan tidak harus kuat dalam volume untuk menghasilkan kerusakan yang kuat.
+
+00:07:30.200 --> 00:07:35.700
+Satu kelemahan deserialisasi yang diabaikan dapat mengekspos catatan pelanggan atau berubah menjadi batu loncatan untuk kompromi yang lebih dalam.
+
+00:07:36.660 --> 00:07:38.100
+Tentu saja para penyerang melacak pola pikir.
+
+00:07:38.940 --> 00:07:43.940
+Mereka menyadari bahwa begitu suatu kategori tidak lagi ditekankan, tim pengembangan cenderung bernapas lega.
+
+00:07:44.560 --> 00:07:46.500
+Kode yang ditulis bertahun-tahun lalu tetap tidak berubah.
+
+00:07:46.860 --> 00:07:48.980
+Aturan yang diaudit dihapus, penambalan menjadi lambat.
+
+00:07:49.680 --> 00:07:51.960
+Bagi penyerang, kondisi ini menciptakan kemenangan yang mudah.
+
+00:07:52.700 --> 00:07:56.360
+Alih-alih bersaing dengan setiap tim keamanan yang berfokus pada alat pemantauan rantai pasokan terbaru,
+
+00:07:56.480 --> 00:08:03.420
+mereka menargetkan faktor injeksi yang terlupakan yang masih mengintai di modul pelaporan atau titik akhir layanan yang tidak digunakan yang mengekspos data melalui pustaka yang sudah usang.
+
+00:08:04.560 --> 00:08:08.120
+Dari sudut pandang mereka, dibutuhkan lebih sedikit upaya untuk pergi ke tempat yang tidak didata oleh perapa.
+
+00:08:08.520 --> 00:08:09.740
+Lajaran praktisnya di sini sederhan.
+
+00:08:09.800 --> 00:08:14.700
+Jika suatu kategori kurang mendapat perhatian, risiko yang mendasarnya seringkali menjadi lebih menarik bagi penyerang, bukan sebaliknya.
+
+00:08:14.700 --> 00:08:21.200
+Apa yang hilang dari pandangan tetap penting dan memperlakukan ketidakhadiran tersebut sebagai lampu hijau untuk menurunkan prioritas adalah pandangan yang sempit.
+
+00:08:21.860 --> 00:08:27.900
+Bagi tim Godnet, sikap defensif harus selalu menggabungkan kuas padaan terhadap risiko yang muncul dengan perhatian yang konsisten terhadap apa yang disebut kelemahan warisan.
+
+00:08:27.900 --> 00:08:30.700
+Keduanya masih ada, yang satu lebih keras daripada yang lain.
+
+00:08:32.020 --> 00:08:37.420
+Selanjutnya, kita akan menempatkan ini sepolah kode internet sehari-hari, yang seringkali dipetakkan langsung ke dalam risiko yang terabaikan ini.
+
+00:08:38.900 --> 00:08:42.360
+Beberapa risiko yang paling terabaikan tidak tersembunyi dalam kerangka kerja baru atau eksploitasi yang rumit.
+
+00:08:42.960 --> 00:08:45.160
+Risiko tersebut berada tepat di dalam kode yang mungkin Anda tulis bertentak.
+
+00:08:46.160 --> 00:08:47.460
+Ini adalah wilayah cebakan.
+
+00:08:47.920 --> 00:08:51.920
+Tersembunyi tempat pola entitas biasa yang dulu terasa rutin kini dibingkai ulang sebagai kewajiban keamanan.
+
+00:08:52.900 --> 00:08:55.700
+Bagian yang meresahkan adalah banyak dari pola ini masih berjalan dalam produksi.
+
+00:08:55.940 --> 00:09:03.180
+Dan meskipun tampak tidak berbahaya pada saat itu, pola tersebut kini dipetakkan langsung ke dalam kategori risiko yang lebih tinggi yang ditetapkan dalam model ancaman saat ini.
+
+00:09:03.460 --> 00:09:06.600
+Salah satu contoh paling jelas adalah validasi input yang lemah atau parsial.
+
+00:09:07.080 --> 00:09:12.540
+Banyak proyek masih mengandalkan pemeriksaan sisi klien atau penyaringan regex ringan dengan asumsi itu cukup sebelum meneruskan data.
+
+00:09:13.240 --> 00:09:16.760
+Kelihatannya aman sampai Anda menyadari penyerang dapat melewati perlindungan tersebut dengan mudah.
+
+00:09:16.760 --> 00:09:27.140
+Ditambah fakta bahwa banyak aplikasi yang masih melakukan diserialisasi objek secara langsung dari masukan pengguna tanpa penyaringan tambahan dan tiba-tiba pintasan kino jelama itu menjadi kelemahan struktural.
+
+00:09:28.260 --> 00:09:29.780
+Kekhawatirannya bukanlah satu bug yang terlewat kah?
+
+00:09:30.180 --> 00:09:34.440
+Namun, cara penggunaan pintasan ini secara berulang-ulang secara diam-diam rusak ketahanan sistem dari waktu ke waktu.
+
+00:09:34.820 --> 00:09:37.380
+Kasus umum lainnya adalah fitur debug yang terlupakan dan dibiarkan terbuka.
+
+00:09:37.700 --> 00:09:42.680
+Pengembang mungkin membuat titik akhir selama pengujian menggunakannya untuk pelacakan lalu melupakan saat layanan beralih ke produksi.
+
+00:09:42.680 --> 00:09:49.040
+Beberapa bulan kemudian, penyerang menemukannya dan menggunakannya untuk masuk lebih dalam ke lingkungan.
+
+00:09:49.880 --> 00:09:55.600
+Apa yang dulu tampak seperti pembantu yang tidak berbahaya untuk diagnostik internal berubah menjadi titik masuk yang saat ini diklasifikasikan sebagai desain yang tidak.
+
+00:09:55.900 --> 00:10:02.700
+Masalahnya adalah kesalahan ini jarang terlihat berbahaya sampai seseorang menghubungkan titik-titik dari bantuan debaging kecil ke titik poros untuk pergerakan lateral.
+
+00:10:02.700 --> 00:10:13.720
+Untuk menggambarkan betapa halusnya risiko ini, bayangkan titik akhir get yang sangat mendasar yang mengambil pengguna berdasarkan ID dan lihat kode saya di postingan blog pertunjukan MTK65 untuk podcast ini.
+
+00:10:14.600 --> 00:10:19.740
+Di permukaan, ini terasa biasa saja, sesuatu yang mungkin telah Anda atau rekan satu tim Anda tulis ratusan kali di EF Core atau Link.
+
+00:10:20.160 --> 00:10:22.160
+Tetapi dibaliknya terungkap beberapa jebakan tersembunyi.
+
+00:10:22.820 --> 00:10:24.400
+Tidak ada batasan tipe pada parameter ID.
+
+00:10:24.400 --> 00:10:28.360
+Tidak ada pemeriksaan untuk mengonfirmasi bahwa pemanggil berwenang untuk melihat pembina ter.
+
+00:10:28.680 --> 00:10:32.800
+Tidak ada pula keterlacakan, tidak ada log yang direkam jika upaya tidak sabar ulang kali dilakukan.
+
+00:10:33.240 --> 00:10:36.140
+Sekarang bayangkan ini terjadi di gerbang API di depan beberapa layanan.
+
+00:10:37.160 --> 00:10:39.460
+Satu jalur yang tidak terlindungi dapat menyebar ke seluruh lingkungan.
+
+00:10:39.980 --> 00:10:41.040
+Berikut skenario yang perlu diingat.
+
+00:10:41.700 --> 00:10:45.180
+Bagaimana jika ada pengguna yang masuk hanya mengubah string ID ke nilai lain dalam permintaan?
+
+00:10:45.860 --> 00:10:49.940
+Tiba-tiba satu baris kode yang ceroboh berarti mengakses profil orang lain atau lebih buruk lagi.
+
+00:10:50.120 --> 00:10:51.840
+Catatan di seluruh basis data.
+
+00:10:51.840 --> 00:10:55.780
+Tidak perlu eksploitasi canggih untuk mengubah kelalaian ini menjadi pelanggaran data.
+
+00:10:56.400 --> 00:10:59.300
+Jadi bagaimana Anda memperketat titik akhir ini tanpa membangun ulang seluruh aplikasi?
+
+00:10:59.580 --> 00:11:00.800
+Tiga perbaikan praktis menonjol.
+
+00:11:01.280 --> 00:11:03.040
+Pertama, ketik dan validasi input dengan kuat.
+
+00:11:03.520 --> 00:11:08.600
+Misalnya, terapkan panduan tentang batasan numerik dalam definisi root sehingga input berbahaya tidak lolos tanpa diperiksa.
+
+00:11:09.480 --> 00:11:12.720
+Kedua, terapkan pemeriksaan otorisasi sebelum mengembalikan rekaman apapun.
+
+00:11:13.520 --> 00:11:18.040
+Tambahkan otorisasi dan terapkan pemeriksaan berbasis sumber daya sehingga pemanggil hanya melihat data mereka sendiri.
+
+00:11:18.040 --> 00:11:25.000
+Ketiga, tambahkan pencatatan terstruktur untuk mencatat upaya otorisasi yang gagal sehingga tim Anda dapat melihat pola penyalahgunaan sebelum meningkat.
+
+00:11:25.740 --> 00:11:30.300
+Langkah-langkah ini memerlukan upaya minimal tetapi menghilangkan titik buta paling berbahaya dalam kode rutin ini.
+
+00:11:30.760 --> 00:11:31.760
+Perubahan perspektif ini penting.
+
+00:11:32.420 --> 00:11:38.180
+Di masa lalu, diskusi seputar kode aman seringkali berarti memperdebatkan apakah satu pernyataan dapat diinjeksi dengan nilai berbahaya atau tidak.
+
+00:11:38.660 --> 00:11:39.540
+Sekarang fokusnya lebih luas.
+
+00:11:39.900 --> 00:11:41.300
+Konteks sama pentingnya dengan sintaksis.
+
+00:11:41.300 --> 00:11:47.560
+Metode yang tampak aman secara terpisah dapat menjadi mata rantai yang lemah setelah terungkap dalam lingkungan terdistribusi yang dihosting di cloud.
+
+00:11:48.340 --> 00:11:50.980
+Permukaan desain, bukan paris kode yang menentukan permukaan serang.
+
+00:11:51.700 --> 00:11:57.400
+Rilis .NET yang lebih baru memang menawarkan pemplat dan pustaka yang lebih kuat yang dapat membantu khususnya seputar manajemen identitas dan perutean.
+
+00:11:57.520 --> 00:11:59.660
+Tetapi itu adalah alat, bukan pengamanan secara default.
+
+00:11:59.660 --> 00:12:04.660
+Anda masih perlu mengonfigurasi pemeriksaan otorisasi, menerapkan validasi, dan menerapkan penanganan kesalahan tersebut.
+
+00:12:04.660 --> 00:12:10.900
+Menjalankan versi kerangka kerja terbaru tidak secara otomatis membatalkan kebiasaan pengkodean yang tidak aman, yang tidak aman, yang menyelinap ke dalam versi sebelum.
+
+00:12:11.440 --> 00:12:15.800
+Pagar pembatas dapat mengurangi hambatan, tetapi keamanan bergantung pada upaya aktif, bukan pewesan pasif.
+
+00:12:16.760 --> 00:12:17.460
+Intinya sederhana.
+
+00:12:18.000 --> 00:12:22.240
+Beberapa pola paling berisi kode dalam aplikasi Anda bukanlah baris kode baru yang akan Anda tulis besok,
+
+00:12:22.240 --> 00:12:24.380
+melainkan rutinitas yang sudah dikenal dan diterapkan hari ini.
+
+00:12:24.900 --> 00:12:27.440
+Mengenali kinyatan tersebut merupakan angka pertama untuk membersihkannya.
+
+00:12:27.900 --> 00:12:29.380
+Hal ini juga menimbulkan pertanyaan yang lebih besar.
+
+00:12:29.380 --> 00:12:34.500
+Jika banyak jebakan ini sudah ada di basis kode Anda, bagaimana Anda mencegahnya muncul kembali selama proyek berikutnya?
+
+00:12:35.160 --> 00:12:37.620
+Disinilah proses dan alur kerja sama pentingnya dengan kode,
+
+00:12:37.840 --> 00:12:42.060
+dan mengapa langkah berikutnya adalah tentang merancang keamanan ke dalam cara Anda membangun perangkat lunak sejak awal,
+
+00:12:42.480 --> 00:12:43.500
+bukan menambahkannya di akhir.
+
+00:12:44.620 --> 00:12:46.700
+Merancang keamanan ke dalam alur jaringan Anda.
+
+00:12:47.220 --> 00:12:51.880
+Sebagian besar tim pengembangan masih terbiasa memperlakukan keamanan sebagai sesuatu yang diperiksa tepat sebelum rilis.
+
+00:12:53.000 --> 00:12:58.300
+Fitur dibuat, digabungkan, diterapkan, dan baru setelah itu pemindai atau uji pena eksternal menandai masalah.
+
+00:12:58.300 --> 00:13:00.340
+Pada titik itu, pilihan Anda terbatas.
+
+00:13:00.900 --> 00:13:05.840
+Anda harus bergegas untuk menambah sementara pengguna menunggu atau Anda menerima risiko dan berharap itu tidak meledak sebelum siklus berikut.
+
+00:13:06.540 --> 00:13:07.800
+Tidak mengerangkan jika pola ini ada.
+
+00:13:08.380 --> 00:13:12.520
+Jadwal rilis sangat ketat dan apapun yang tidak menghasilkan fitur yang terlihat seringkali terasa opsional.
+
+00:13:13.000 --> 00:13:15.160
+Masalahnya adalah pendekatan yang lambat ini tidak lagi berlaku.
+
+00:13:15.820 --> 00:13:21.100
+Perubahan dalam daftar terbaru awas menegaskan bahwa masalah terkait erat dengan cara Anda membangun dan apa yang Anda kodekan.
+
+00:13:21.860 --> 00:13:27.560
+Jika ancaman ada dalam alur kerja itu sendiri, menunggu hingga akhir menjamin Anda akan selalu bereaksi alih-alih mencegahnya.
+
+00:13:28.300 --> 00:13:33.540
+Alih-alih memperlakukan pemeriksaan keamanan seperti pemadaman kebakaran tahap akhir gunakan kategori awas sebagai masukan di awal.
+
+00:13:34.760 --> 00:13:38.680
+Jika masalah seperti visibilitas aset atau papang rantai pasokan disorot sebagai risiko sistemik,
+
+00:13:39.220 --> 00:13:43.240
+maka saat Anda menambahkan dependensi nuget baru atau menerbitkan citra kontainer, risiko itu sudah ada.
+
+00:13:44.720 --> 00:13:45.820
+Memindahannya tidak akan menghapusnya.
+
+00:13:45.820 --> 00:13:51.440
+Menanamkan keamanan ke dalam proses desain di setiap tahap berarti Anda mencegah paparan tersebut sebelum mengeras menjadi produksi.
+
+00:13:52.100 --> 00:13:55.260
+Dan ini tentang menjadikan keamanan sebagai bagian default dari cara kerja alur kerja Anda.
+
+00:13:56.280 --> 00:13:57.740
+Melindungi dengan pencegahan bukan yang manusia.
+
+00:13:58.260 --> 00:14:02.720
+Saat ini banyak tim secara teknis memiliki kebijakan tetapi kebijakan tersebut ada di wiki bukan di kode sebenarnya.
+
+00:14:03.360 --> 00:14:07.820
+Arsitek menulis halaman tentang valiasi input, kue diberparameter, atau cara mengelola rahasia.
+
+00:14:08.720 --> 00:14:11.960
+Semua orang menganggut, tetapi begitu tekanan sprint meningkat, kemudahan menang,
+
+00:14:12.420 --> 00:14:16.220
+permintaan tarik berlalu begitu saja, dan panduan tertulis hampir tidak tercatat dalam kehidupan sehari-hari.
+
+00:14:16.900 --> 00:14:17.740
+Itu bukan niat yang buruk.
+
+00:14:18.300 --> 00:14:20.400
+Itu hanya cara kerja pengiriman perangkat lunak dibawah tekan.
+
+00:14:21.040 --> 00:14:23.320
+Peculaturan tersebut tertanggung dalam alat, aturan tersebut akan cepat.
+
+00:14:23.740 --> 00:14:25.400
+Pemeriksaan dependensi adalah contoh yang bagus.
+
+00:14:25.400 --> 00:14:30.220
+Banyak jaringan pipa yang dengan senang hati membangun dan mengirimkan perangkat lunak tanpa mengaudit paket hingga setelah penerap.
+
+00:14:30.220 --> 00:14:36.580
+Secara lebih langsung, jika dependensi berbahaya berhasil lolos, peringatan hanya akan muncul setelah pelanggan telah membuat kompromi.
+
+00:14:38.300 --> 00:14:40.760
+Intinya adalah bawa pengujian keamanan setelah penerapan terampat.
+
+00:14:41.640 --> 00:14:44.020
+Kami menginginkan peringatan tersebut sebelum rilis meninggalkan CCD.
+
+00:14:44.360 --> 00:14:47.640
+Itulah sebabnya pendekatan operasi keamanan pengembangan jaringan model menanamkan pengamanan bebel.
+
+00:14:48.020 --> 00:14:53.300
+Pikirkan analisis statis otomatis yang terhubung ke setiap komitmen, audit dependensi yang berjalan sebelum artefak doti kemas,
+
+00:14:53.400 --> 00:14:57.080
+dan bahkan pemiksaan gabungan yang memblokir permintaan tarik yang berisi masalah serius.
+
+00:14:57.080 --> 00:15:00.500
+Tidak ada satu pun dari hal ini yang bergantung pada pengembangan yang mengatakan.
+
+00:15:00.740 --> 00:15:02.900
+Aturan-aturan ini beroperasi secara otomatis setiap kali kode berpik.
+
+00:15:03.240 --> 00:15:07.480
+Saat ini, misalnya Anda dapat mengaktifkan audit dependensi otomatis dalam alur pembuatan Anda,
+
+00:15:07.680 --> 00:15:12.300
+dan Anda dapat menambahkan pembuatan daftar material perangkat lunak, SBOM, di setiap rilis.
+
+00:15:13.620 --> 00:15:18.260
+Kedua langkah tersebut secara langsung meningkatkan visibilitas ke dalam apa yang dikirimkan tanpa perlambat pengembang-membang.
+
+00:15:18.260 --> 00:15:20.380
+Fitur platform berkuat arah ini.
+
+00:15:20.980 --> 00:15:24.540
+Api minimal di 1.8 tidak mendorong Anda menuju titik akhir yang terekspos secara luas.
+
+00:15:24.920 --> 00:15:26.000
+Api tersebut mendorong dipikaman.
+
+00:15:26.940 --> 00:15:30.240
+Pustaka autentikasi bawaan terintegrasi dengan penyedia identitas standar,
+
+00:15:30.360 --> 00:15:34.540
+yang berarti penanganan token atau validasi klaim tidak memerlukan kode khusus dan rawan kesalahan.
+
+00:15:35.680 --> 00:15:37.700
+Ini bukan sekadar tambahan, menekan pagar pembatasan.
+
+00:15:37.700 --> 00:15:42.860
+Saat Anda menggunakannya, Anda mengurangi risiko pintasan berbahaya dan overhead pengembang untuk menamankan semuanya secara manual.
+
+00:15:42.860 --> 00:15:46.060
+Cara yang jelas untuk membingkip perketek ini adalah melalui alur kerja adik.
+
+00:15:47.020 --> 00:15:49.160
+Setiap tahap dipetakan dengan rapi ketindakan keaman yang konkret.
+
+00:15:49.700 --> 00:15:51.340
+Dalam analisis inventarisasi komponen Anda.
+
+00:15:52.160 --> 00:15:54.980
+Buat daftar setiap dependensi dan aset sebelum menambahkannya ke proyek.
+
+00:15:55.560 --> 00:16:01.160
+Dalam desain, jalankan model ancaman ringan untuk menyoroti pilihan desain yang tidak aman saat Anda masih mengerjakan diagram.
+
+00:16:01.500 --> 00:16:07.360
+Dalam pengembangan, integrasikan analisis statis dan pemiksaan dependensi langsung ke CI sehingga masalah ditandai sebelum penggabungan selesai.
+
+00:16:08.220 --> 00:16:12.360
+Dalam implementasi, konfigurasikan alur penerapan Anda untuk memblokir rilis yang gagal dalam pemiksaan tersebut.
+
+00:16:12.860 --> 00:16:17.360
+Dan dalam evaluasi, jadwalkan penyegaran berkala model ancaman Anda sehingga selaras dengan resiko terkini.
+
+00:16:17.760 --> 00:16:22.560
+Langkah-langkah konkret ini tidak abstrak, melainkan rekomendasi praktis yang dapat segera diterapkan oleh tim NET.
+
+00:16:23.220 --> 00:16:26.060
+Hasilnya adalah alur kerja yang tidak lagi reaktif dan mulai tangguh.
+
+00:16:27.020 --> 00:16:30.080
+Malah berisiko yang terdeteksi selama desain memperlukan waktu beberapa menit untuk ditanggap.
+
+00:16:30.400 --> 00:16:32.340
+Ditemukan selama evaluasi, memerlukan waktu bercanda.
+
+00:16:32.620 --> 00:16:36.040
+Ditemukan dalam produksi, memerlukan waktu berbulan-bulan atau lebih buruk lagi ke percayaan reputasi.
+
+00:16:36.380 --> 00:16:38.160
+Semakin bergeser ke kiri, semakin banyak tim anemannya.
+
+00:16:38.160 --> 00:16:43.300
+Apa yang awalnya terasa seperti beban keamanan akhirnya memberi Anda prediktabilitas dan lebih sedikit latihan kebakaran di menit terakhir?
+
+00:16:43.780 --> 00:16:47.760
+Singkatnya, merancang keamanan ke dalam alur kerja bukanlah tentang dokumen atau mencentang kotak,
+
+00:16:47.900 --> 00:16:50.660
+melainkan tentang menyusun proses sehingga keputusan yang tepat adalah keputusan yang muka.
+
+00:16:51.080 --> 00:16:53.600
+Dengan begitu, pengembangan tidak bergantung pada memori atau niat.
+
+00:16:54.080 --> 00:16:56.360
+Mereka dipandu oleh pemeriksaan bawaan, dukungan platform.
+
+00:16:56.780 --> 00:16:57.820
+Dan ujian sebenarnya datang berikut.
+
+00:16:58.160 --> 00:17:01.140
+Setelah Anda membangun alur kerja ini, bagaimana Anda mengonfirmasi bahwa alur itu tersebut?
+
+00:17:01.140 --> 00:17:05.900
+Bagaimana Anda mengukur apakah pengamanan yang telah Anda integrasikan benar-benar selesai dengan risiko yang ditandai awas pada saat ini?
+
+00:17:06.120 --> 00:17:07.380
+Itulah tantangan berikutnya yang perlu kita bahas.
+
+00:17:08.340 --> 00:17:10.720
+Mengukur aplikasi Anda terhadap standar 2025
+
+00:17:10.720 --> 00:17:14.560
+Mengukur aplikasi Anda terhadap standar 2025 berarti mengubah tolok ukur Anda.
+
+00:17:15.260 --> 00:17:18.000
+Pertanyaan bukanlah apakah alur kerja Anda menunjukkan tanda centang hijau,
+
+00:17:18.000 --> 00:17:21.580
+melainkan apakah alat yang Anda adakan benar-benar sesuai dengan risiko yang dihadapi pengembang saat ini.
+
+00:17:22.680 --> 00:17:28.240
+Terlalu banyak timi masih menggunakan tolok ukur yang dibuat berdasarkan ancaman kemarin dan kesenjangan itu menciptakan ilusi keamanan yang berbahaya.
+
+00:17:28.240 --> 00:17:32.140
+Lulus pemindahan mungkin meyakinkan tetapi kepastian tidak sama dengan ketahanan.
+
+00:17:32.620 --> 00:17:34.060
+Ini adalah modus kegalaan umum di seluruh industri.
+
+00:17:34.660 --> 00:17:37.780
+Perusahaan mengandalkan daftar periksa keamanan yang sudah ketinggalan zaman menganggapnya tergit.
+
+00:17:38.580 --> 00:17:41.160
+Daftar tersebut seringkali lebih bumbut untuk kepatuhan untuk perlindungan.
+
+00:17:41.960 --> 00:17:46.540
+Anda masih melihat formulir yang berfokus pada injeksi SKL atau pengaturan SSL dari satu dekade lalu,
+
+00:17:46.880 --> 00:17:52.040
+sementara seluruh kategori risiko modern seperti alur otorisasi yang tidak tepat dan kompromi lantai pasokan bahkan tidak masuk dalam halaman.
+
+00:17:53.520 --> 00:17:56.280
+Teket tim merayakan kepatuhan, mereka mengacaukan penyelesaian dengan cekupan.
+
+00:17:56.280 --> 00:17:59.460
+OWASP 2025 memperjelas perbedaannya.
+
+00:17:59.920 --> 00:18:03.280
+Patuhan tidak sama dengan keamanan, dan perbedaannya lebih penting dari sebelumnya.
+
+00:18:04.020 --> 00:18:07.700
+Perangkap sebenarnya muncul dari asumsi bahwa lulus pengujian yang ada berarti Anda terlindungi.
+
+00:18:08.440 --> 00:18:11.180
+Pipeline mungkin menunjukkan bahwa semua dependensi telah ditambah sepenuhnya,
+
+00:18:11.280 --> 00:18:13.000
+dan analisis statis tidak menemukan hal yang kritis,
+
+00:18:13.140 --> 00:18:16.040
+namun alat yang sama tersebut seringkali ma tersebut seringkali melewatkan kekurangan struktural.
+
+00:18:16.200 --> 00:18:20.540
+Modus kegagalan yang umum, khususnya di lingkungan internet, adalah otorisasi tingkat objek yang rusak.
+
+00:18:20.540 --> 00:18:26.560
+Otomatis mungkin tidak dirancang untuk menemukan kasus saat pengguna mengubah ID dalam permintaan untuk menarik data yang bukan miliknya.
+
+00:18:27.060 --> 00:18:28.400
+Di atas kertas, aplikasi terbaik-baik saja.
+
+00:18:28.780 --> 00:18:30.100
+Ternyata hanya kesenjangannya terbuka lebar.
+
+00:18:30.420 --> 00:18:31.360
+Alat-alat tersebut tidak lalek.
+
+00:18:31.680 --> 00:18:33.840
+Mereka hanya tidak mengukur apa yang paling banyak menjadi target penyerah.
+
+00:18:34.460 --> 00:18:36.640
+Untuk menutup kesenjangan itu, evaluasi harus beradaptasi.
+
+00:18:37.120 --> 00:18:38.480
+Ini tidak berarti membuang otomatisasi.
+
+00:18:38.480 --> 00:18:41.680
+Ini berarti melapisinya dengan pemeriksaan yang selaras dengan kategori modern.
+
+00:18:42.260 --> 00:18:45.300
+Tiga langkah praktis menonjol untuk tim manapun.
+
+00:18:45.300 --> 00:18:50.040
+Pertama, rancang pengujian integrasi otomatis yang menegaskan otorisasi tingkat objek.
+
+00:18:50.800 --> 00:18:51.360
+Contoh cepat.
+
+00:18:52.140 --> 00:18:58.580
+Jalankan pengujian yang melibatkan satu pengguna yang masuk untuk mencoba mengakses catatan pengguna lain dan mengonfirmasi respons API dengan aparatus tingga.
+
+00:18:58.700 --> 00:19:01.920
+Kedua, terapkan alat pemindahan level API yang menguji alur otorisasi dan identitas.
+
+00:19:02.420 --> 00:19:09.040
+Alih-alih memperiksa pustaka yang sudah usang, pemindahan ini mensimulasikan permintaan nyata untuk melihat apakah pemeriksaan peran dan validasi token berfungsi sebagaimana mestinya.
+
+00:19:10.220 --> 00:19:14.300
+Ketiga, lengkap yang terlewatkan oleh otomatisasi dengan menjalankan loka karya pemodelan ancaman tribulan.
+
+00:19:14.300 --> 00:19:20.560
+Kumpulkan pengembang, arsitek, dan pimpinan keamanan untuk mengajukan pertanyaan bagaimana jika yang mencakup berbagai layanan.
+
+00:19:21.360 --> 00:19:25.640
+Bagaimana jika entry registri kontainer sudah usang atau bagaimana jika antara pesan membocorkan data antar penyewa.
+
+00:19:26.260 --> 00:19:30.900
+Tidak ada langkah-langkah ini yang sulit untuk diterapkan, tetapi langkah-langkah ini mengubah evaluasi dari pemeriksaan kotak menjadi pemotaris.
+
+00:19:31.440 --> 00:19:34.020
+Poin pentingnya adalah mencocokkan alat Anda dengan model ancaman yang sebenarnya.
+
+00:19:34.480 --> 00:19:38.840
+For alat benar-benar dapat menyesatkan jika alat tersebut tidak selaras dengan kategori yang paling rentan bagi Anda.
+
+00:19:38.840 --> 00:19:44.820
+Dashboard yang dipoles yang menunjukkan nol masalah tidak ada gunanya jika tidak mempertimbangkan kelemahan otorisasi atau dependensi tersembunyi.
+
+00:19:46.160 --> 00:19:48.000
+Alih mengejar 100% secara membabi buta.
+
+00:19:48.380 --> 00:19:51.060
+Fokuslah pada apakah pemeriksaan Anda menjawab pertanyaan sulit yang diajukan.
+
+00:19:52.060 --> 00:19:55.160
+Dapatkah proses Anda mengonfirmasi bahwa hanya pengguna yang berwenang yang melihat data mereka sendiri?
+
+00:19:55.700 --> 00:19:58.400
+Dapatkah proses tersebut menunjukkan dependensi mana yang dikirimkan dalam setiap persen?
+
+00:19:58.400 --> 00:20:01.780
+Dapatkah proses tersebut memunculkan risiko arsitektural yang muncul saat layanan merintang?
+
+00:20:02.140 --> 00:20:05.520
+Jika jawabannya tidak, skor Anda tidak lengkap, tidak peduli seberapa bagus tampilannya di atas kertas.
+
+00:20:06.160 --> 00:20:10.160
+Tinjauan manual tetap mendapat tempat dalam campuran ini karena risiko desain tidak dapat dipindahi secara terbuka.
+
+00:20:10.780 --> 00:20:16.080
+Cata logika seringkali muncul dari cara layanan saling terkait, kesenjangan antara komponen, bukan baris kode di dalamnya.
+
+00:20:16.760 --> 00:20:21.940
+Lokal karya tempat tim simulasikan kasus penyalahgunaan dan mengidentifikasi titik lemah arsitektural adalah tempat munculnya masalah ini.
+
+00:20:22.160 --> 00:20:27.300
+Di sana juga pengembang, menginternalisasi perbedaan antara menulis kode yang baik dan merancang sistem yang aman.
+
+00:20:27.300 --> 00:20:34.200
+Itulah perubahan budaya yang didorong oleh OWASP 2025, dan mengapa pengukuran saat ini harus mencakup pemindahan teknis dan tinjauan manusia.
+
+00:20:35.320 --> 00:20:41.760
+Kembali nanti, Anda berhenti mengukur keberhasilan dengan metrik lama dan mulai mengukur risiko yang sebenarnya dieksploitasi penyerang saat ini.
+
+00:20:42.920 --> 00:20:47.820
+Untuk tim dan net, itu adalah fokus yang lebih tajam pada otorisasi, visibilitas ke dalam dependensi rantai pasokan,
+
+00:20:47.820 --> 00:20:51.280
+dan validasi tentang bagaimana layanan klok netif digabungkan dalam produksi.
+
+00:20:52.160 --> 00:20:55.560
+Memperlakukan evaluasi sebagai siklus yang berkelanjutan dan bukan sebagai gerbang statis,
+
+00:20:55.560 --> 00:20:58.760
+berarti Anda menangkap titik lemah di masa mendatang sebelum menjadi pelanggaran kemarin?
+
+00:20:59.600 --> 00:21:00.660
+Jadi pertanyaan langsung untuk Anda.
+
+00:21:01.240 --> 00:21:04.200
+Jika Anda harus menambahkan hanya satu kontrol keamanan ke jalur CI Anda minggu ini,
+
+00:21:04.340 --> 00:21:06.640
+apakah itu uji otorisasi atau pemeriksaan rantai pasokan?
+
+00:21:07.560 --> 00:21:08.160
+Masuklah menonton!
