@@ -1,0 +1,141 @@
+{
+ "en": {
+  "html": "<h2>Azure Compute Fleet: A Smarter Way to Get Thousands of VMs</h2>\n<p>Picking a virtual machine for a small app is easy: choose a region, a VM size, check the price, and deploy. Now imagine the same app suddenly needs 2,000 VMs overnight, perhaps for simulations, huge data sets, or thousands of short-lived test workers. The simple choice becomes a real headache. The size you wanted may have no capacity left in your region, another size changes the price, and Spot VMs cost far less but can be reclaimed by Azure at any time.</p>\n<p>Azure Compute Fleet is designed to answer one question: why should one exact VM size be able to block an entire large deployment? This article explains what Compute Fleet does, what it does not do, and where it sits next to Virtual Machine Scale Sets.</p>\n\n<h2>What Is Azure Compute Fleet?</h2>\n<p>Compute Fleet is a managed service that gives you a large pool of VM compute capacity. Note the wording: it does not create one specific machine. Instead, you tell Azure what kind of capacity is acceptable, how much you need, where it may run, and whether you want standard VMs, low-cost Spot VMs, or both. Azure then scans those acceptable options for available capacity.</p>\n<p>Think of a modern office building. You don't walk in and demand desk 27 on floor 8, in exactly one room with exactly one window. You tell the building manager you need 500 desks for your team, which floors and layouts are fine, and what your budget is. The manager checks what is free and places everyone. Compute Fleet works the same way.</p>\n\n<h3>Why VM SKUs Cause Trouble</h3>\n<p>A VM SKU is a specific size and type of virtual computer, describing things like CPU, memory, local storage, and processor family. If you request only one SKU, Azure can only search for that exact shape. If that capacity is taken, your deployment waits or fails. With Compute Fleet, you list several acceptable VM sizes, and Azure can place some workers on one size and others on another, as long as your workload runs on both.</p>\n\n<h3>One Request, Up to 10,000 VMs</h3>\n<p>A single deployment can manage up to 10,000 VMs. Instead of creating thousands of machines individually or writing separate scripts for every acceptable size, you submit one fleet request. Azure checks the capacity options you allowed, finds a working mix, and creates the VM groups that make up the fleet.</p>\n\n<h2>What Compute Fleet Does Not Do</h2>\n<p>The fleet's role is deliberately narrow. It helps you acquire and manage a large pool of compute capacity when there is more than one way to reach your goal. You still need to provide the VM image, the network setup, and the software each worker should run.</p>\n<ul>\n<li>It does not understand your business task, whether a worker calculates financial risk, renders a video frame, tests software, or processes a genome sample.</li>\n<li>It does not route web traffic or replace a load balancer.</li>\n<li>It does not fix code inside a VM.</li>\n<li>It does not protect work that exists only inside a single VM.</li>\n</ul>\n\n<h2>Three Choices That Give Azure Room to Work</h2>\n<p>A fleet request is only useful if you decide how much freedom Azure gets. Three choices matter most.</p>\n\n<h3>1. Which VM Sizes Are Acceptable</h3>\n<p>Instead of asking which processor you want, ask what your work actually needs. A risk model that runs thousands of independent calculations needs enough CPU and memory per worker, and it may run equally well on several compute-strong VM families. Allowing several sizes that meet the same practical need gives Azure more capacity options.</p>\n<p>This flexibility has limits. Your software must run correctly on every VM type you allow. If a family needs a special driver, a different processor design, or a particular local disk setup, don't add it just because it is cheaper. A broader list only helps if every entry is a real option.</p>\n\n<h3>2. What Azure Should Prioritize: Capacity or Price</h3>\n<p>Sometimes finishing the work matters more than finding the lowest price, for example a calculation that must complete overnight before the market opens. A capacity-oriented choice tells Azure to favor options most likely to get your workers running. That doesn't mean Azure creates capacity out of thin air; it searches within the sizes, zones, and purchase options you allowed.</p>\n<p>Other jobs are less urgent: test environments, a large simulation that can be retried later, or a file backlog with no fixed deadline. A price-oriented choice favors cheaper capacity, which can lower your bill but may mean waiting longer for enough workers. It's like a cheap flight: perfect when your schedule is flexible, wrong when you must be somewhere tomorrow morning.</p>\n<p>There is also a middle path. A balanced approach lets Azure weigh both price and available capacity within the limits you set. Some jobs need a firm date, some a firm budget, and many need both.</p>\n\n<h3>3. How You Describe the Machines</h3>\n<p>You can list exact SKUs, which works well when you have already tested a small set of sizes. Azure also offers an attribute-based approach, currently in preview, where you describe the shape of the compute you need: a certain amount of CPU, memory, local storage, or an accelerator such as a GPU. Azure then finds matching VM sizes.</p>\n<p>A SKU list says \"use these named models.\" An attribute request says \"find machines with these physical requirements.\" The second approach can reduce the effort of updating your fleet configuration as new VM generations appear, but you still have to test your image and software against the machine types Azure might select. Flexibility doesn't mean handing over every decision: you define the safe boundaries, and Azure chooses within them.</p>\n\n<h2>On-Demand vs. Spot VMs in a Fleet</h2>\n<p>There are two ways to pay for the VMs in a fleet. On-Demand VMs are the stable option: you pay the normal rate while they run, and Azure doesn't take them back because another customer needs the capacity. They suit work that must keep running, such as a job controller, a queue service, or a minimum number of workers that must last the whole night.</p>\n<p>Spot VMs use Azure's unused capacity at a lower price, sometimes far below the normal On-Demand rate. The catch is that Azure can reclaim a Spot VM when the capacity is needed again, even while it is working. That doesn't make Spot unreliable in a bad sense; it means you must use it sensibly. A Spot VM is no place for the only copy of an important database, a single user-facing server, or a job where stopping a worker loses hours of progress.</p>\n\n<h3>Why a Mixed Fleet Often Makes Sense</h3>\n<p>Keep enough On-Demand VMs for work that must continue, then add Spot VMs for extra compute. When Spot capacity is available, the fleet processes much more work for less money. When some Spot workers disappear, the On-Demand base keeps running and secures your minimum throughput. Compute Fleet helps manage this mix using your allocation settings, and it reacts when Spot VMs are evicted. It cannot, however, protect work that exists only inside a VM. That is up to your workload design.</p>\n\n<h3>Designing Workloads That Survive Eviction</h3>\n<p>Picture a rendering job: one worker renders frames 1 to 100, another takes the next group. If a Spot worker vanishes mid-frame, the system marks that frame unfinished and returns it to the queue. The next worker picks it up. The same pattern suits simulations, data extraction and transformation jobs, software builds, automated tests, development environments, and genomics processing where many samples can run separately. To make a workload Spot-friendly:</p>\n<ul>\n<li>Store progress durably outside the worker VM, for example in a storage account or database.</li>\n<li>Use a durable queue so workers fetch tasks and unfinished ones return.</li>\n<li>Save checkpoints during long-running jobs.</li>\n<li>Make every task safe to repeat, so a rerun creates no duplicate results or corrupt data.</li>\n</ul>\n<p>That way, when Azure reclaims a Spot VM, you lose only the small piece being processed, not the whole job.</p>\n\n<h2>Compute Fleet vs. Virtual Machine Scale Sets</h2>\n<p>Azure already has Virtual Machine Scale Sets (VMSS). Both help you run groups of VMs instead of managing each one by hand, but they start from different questions.</p>\n<p>A VMSS starts with your application: a web app, an API, or an internal business service. You create a group of VMs with a similar configuration, place them behind a load balancer, and let the group grow or shrink with demand. VMs usually share the same image and application, and Azure can run health checks and add or remove instances based on CPU load, a schedule, or another metric you choose. It's like a store manager scheduling a regular team: when the shop is busy, more people from the same team are called in.</p>\n<p>Compute Fleet starts elsewhere. Instead of asking how many web servers the app needs right now, it asks how to get a very large amount of acceptable compute capacity for a job. VM sizes may vary between workers, multiple machine families and purchase options can be mixed, and Azure picks a working combination based on your rules. It's like a staffing agency filling thousands of shifts before a deadline: the agency doesn't care whether every worker wears the same shoe size, only whether each can do the job, enough show up on time, and what the whole shift costs.</p>\n\n<h3>When to Choose Which</h3>\n<ul>\n<li><strong>Choose Virtual Machine Scale Sets</strong> for a stable application tier that receives traffic: a customer-facing website, an API, a business application, or application servers behind an Azure Load Balancer or Application Gateway.</li>\n<li><strong>Choose Compute Fleet</strong> when the main challenge is getting a lot of compute for work that can be distributed: high-performance computing, batch processing, large simulations, data processing, and big temporary worker pools.</li>\n<li><strong>Use both</strong> when your architecture needs both: a scale set can run the customer-facing application tier while a fleet supplies temporary workers for heavy background jobs.</li>\n</ul>\n\n<h2>Example: Nightly Risk Calculations Without a Single VM Size</h2>\n<p>Imagine a finance team that runs risk calculations every night. They must process a huge amount of market data, test thousands of scenarios, and deliver results before people arrive in the morning, without paying the normal On-Demand rate for every worker.</p>\n<p>Their first attempt is simple: request a number of workers of one size and start the job. But Azure can't find enough capacity of that exact size in the region at that time. If the whole design depends on that one SKU, the job starts late and fewer results are ready by morning.</p>\n<p>So the team changes the request. They identify several CPU-focused sizes their risk software can use, each with enough memory per task and compatible with the same VM image, and allow multiple availability zones. They choose a group of On-Demand VMs as a reliable base that delivers minimum throughput all night, and they allow Spot VMs on top for extra work. In effect, the request says: give us enough stable workers to guarantee a minimum result, then add as many cheaper workers as possible from this approved list.</p>\n<p>The second half of the design matters just as much. Before the fleet starts, a job system splits the big calculation into small tasks, each placed in a queue. A worker takes a task, processes it, writes the result to durable storage, and asks for the next one. If a Spot VM receives an eviction notice mid-calculation, the unfinished task stays in the queue, and another worker reruns it. The team loses a small piece of work, not the whole night's computation.</p>\n<p>The same pattern fits life sciences: a research team processing a large set of genome samples stores input and output outside the worker VMs, so another worker can continue from the last saved point.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<p>Most mistakes come from treating Compute Fleet as autopilot. The fleet provides VMs, but it does not replace application design. Watch out for these traps:</p>\n<ul>\n<li>Allowing VM sizes your software hasn't been tested on, just because they are cheaper or more available.</li>\n<li>Running state only inside Spot VMs, such as the single copy of a database or software that can't restart cleanly.</li>\n<li>Relying on the fleet instead of a work queue, checkpoints, and tasks that are safe to repeat.</li>\n<li>Making the VM list too narrow, which limits Azure's search, or too broad, which can land your workload on machines that behave differently from those you tested.</li>\n<li>Choosing the cheapest option when a deadline matters, or assuming Spot capacity is always available.</li>\n<li>Starting a large job without a target capacity and a maximum cost limit.</li>\n<li>Watching only the VM count and not the job itself.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Start with workload behavior, not the VM name: if one worker stops, can another take over without manual fixes?</li>\n<li>Check that your work can run without keeping state inside a VM, can restart from saved progress, and can safely repeat a task.</li>\n<li>Decide the minimum capacity that must stay available, back it with On-Demand VMs, and add Spot VMs on top based on your deadline, backlog, and budget.</li>\n<li>List only VM families your software and image are proven to support, or describe CPU, memory, disk, or accelerator needs if the preview feature fits your design.</li>\n<li>Pick a priority per job: capacity for hard deadlines, price for flexible work, or a balance of both.</li>\n<li>Set a target capacity and a maximum cost limit before launch.</li>\n<li>Spread the fleet across availability zones where your workload and region allow it.</li>\n<li>Monitor the capacity the fleet actually received, queue backlog, failed tasks, retries, eviction events, completion rate, and cost.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Azure Compute Fleet shifts large deployments from a rigid shopping list (\"I need a thousand of this exact machine\") to a practical request: \"I need this much compute, and these are the options that work.\" By allowing several VM sizes, mixing On-Demand and Spot capacity, and choosing whether capacity or price comes first, you give Azure the room to find a workable combination of up to 10,000 VMs in a single deployment. The fleet handles the search and management of capacity, while your own design must handle the work itself: queues, checkpoints, retries, and stored results. Use Virtual Machine Scale Sets for steady, traffic-facing applications, Compute Fleet for large, distributable jobs, and both where your architecture needs each.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Planning an Azure Compute Fleet",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Check the workload",
+     "text": "Can another worker take over if one stops, without manual fixes or lost progress?"
+    },
+    {
+     "kopf": "Set the stable base",
+     "text": "Decide the minimum capacity to keep on On-Demand VMs for work that must continue."
+    },
+    {
+     "kopf": "Add Spot capacity",
+     "text": "Add cheaper Spot VMs on top for extra throughput, based on deadline, backlog and budget."
+    },
+    {
+     "kopf": "Define VM options",
+     "text": "List only tested VM sizes, or describe CPU, memory and accelerator needs, and pick capacity or price."
+    },
+    {
+     "kopf": "Set limits",
+     "text": "Define target capacity, a maximum cost limit and availability zones before the job starts."
+    },
+    {
+     "kopf": "Monitor the job",
+     "text": "Track capacity received, queue backlog, failed tasks, evictions, completion rate and cost."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Azure Compute Fleet and how does it work?",
+    "a": "Azure Compute Fleet is a managed service that provides a large pool of VM compute capacity, up to 10,000 VMs per deployment. You specify acceptable VM sizes, quantity, locations, and purchase options (On-Demand, Spot, or both), and Azure searches those options for available capacity."
+   },
+   {
+    "q": "What is the difference between Azure Compute Fleet and Virtual Machine Scale Sets?",
+    "a": "Scale Sets start from an application, such as a web app or API, using similar VMs behind a load balancer that scale with demand. Compute Fleet starts from acquiring large amounts of acceptable compute for distributed jobs, mixing VM sizes and purchase options within your rules."
+   },
+   {
+    "q": "Should I use Spot VMs or On-Demand VMs in a Compute Fleet?",
+    "a": "Often both. On-Demand VMs provide a stable base for work that must keep running, while Spot VMs add cheaper extra capacity but can be reclaimed by Azure at any time. Spot VMs suit workloads designed to survive eviction, not single copies of critical data."
+   },
+   {
+    "q": "How do I make a workload survive Spot VM eviction?",
+    "a": "Store progress durably outside the worker VM, use a durable queue so unfinished tasks return, save checkpoints during long jobs, and make every task safe to repeat. Then an eviction costs only the small piece being processed, not the whole job."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Compute Fleet vs. Virtual Machine Scale Sets",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Compute Fleet",
+     "punkte": [
+      "Starts from: how to get a very large pool of compute",
+      "VM sizes and purchase options can be mixed",
+      "Best for HPC, batch, simulations, temporary worker pools",
+      "Azure picks a working combination based on your rules",
+      "Manages up to 10,000 VMs in one deployment"
+     ]
+    },
+    "rechts": {
+     "titel": "Virtual Machine Scale Sets",
+     "punkte": [
+      "Starts from: the application, such as a web app or API",
+      "VMs usually share the same image and application",
+      "Runs behind a load balancer for traffic",
+      "Scales with CPU load, a schedule, or other metrics",
+      "Best for a stable, customer-facing application tier"
+     ]
+    }
+   },
+   {
+    "titel": "Making Workloads Spot-Friendly",
+    "typ": "checkliste",
+    "punkte": [
+     "Store progress durably outside the worker VM, e.g. storage account or database",
+     "Use a durable queue so unfinished tasks return to the queue",
+     "Save checkpoints during long-running jobs",
+     "Make every task safe to repeat without duplicates or corrupt data",
+     "Keep enough On-Demand VMs for work that must continue",
+     "Set a target capacity and a maximum cost limit before launch",
+     "Monitor queue backlog, retries, eviction events, completion rate, and cost"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the main problem Azure Compute Fleet is designed to solve?",
+    "opts": [
+     "One exact VM size blocking an entire large deployment",
+     "Routing web traffic across many virtual machines",
+     "Fixing application code running inside virtual machines",
+     "Writing the software each worker should execute"
+    ],
+    "a": 0,
+    "why": "Compute Fleet lets you list several acceptable VM sizes, so unavailable capacity of one exact SKU no longer blocks a large deployment."
+   },
+   {
+    "q": "Why does the article recommend a mixed fleet of On-Demand and Spot VMs?",
+    "opts": [
+     "Spot VMs are never reclaimed, so On-Demand VMs are optional extras",
+     "On-Demand VMs keep minimum throughput running while Spot VMs add cheaper extra capacity",
+     "Mixing both purchase options removes the need for a work queue",
+     "On-Demand VMs are required to store the only copy of data"
+    ],
+    "a": 1,
+    "why": "An On-Demand base secures minimum throughput even if Spot VMs are evicted, while Spot adds extra compute at lower cost."
+   },
+   {
+    "q": "Which design makes a workload suitable for Spot VMs that may be evicted?",
+    "opts": [
+     "Keeping all progress inside a single worker VM's local disk",
+     "Running one large task per VM without any checkpoints",
+     "Durable queue, external progress storage, checkpoints, and tasks safe to repeat",
+     "Relying on the fleet to protect work stored inside VMs"
+    ],
+    "a": 2,
+    "why": "Storing progress outside the VM, using durable queues, checkpoints, and repeatable tasks means eviction loses only a small piece of work."
+   },
+   {
+    "q": "When is Compute Fleet a better choice than Virtual Machine Scale Sets?",
+    "opts": [
+     "For a customer-facing website behind an Application Gateway",
+     "For a stable API tier that scales with incoming traffic",
+     "For application servers behind an Azure Load Balancer",
+     "For getting large compute capacity for distributable batch or simulation work"
+    ],
+    "a": 3,
+    "why": "Compute Fleet targets acquiring lots of flexible compute for distributable jobs like HPC and batch processing; scale sets suit traffic-serving application tiers."
+   }
+  ],
+  "h": "775ab060ba12c962"
+ }
+}

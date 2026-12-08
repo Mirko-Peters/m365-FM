@@ -351,12 +351,21 @@ class Wellen(unittest.TestCase):
             flat = [n for x in seq for n in x]
             self.assertEqual(flat, sorted(flat))
             self.assertEqual(len(flat) + len(rel), 195)
-            if rel: self.assertGreater(min(flat), max(a["nr"] for a in rel))
+            if rel and flat: self.assertGreater(min(flat), max(a["nr"] for a in rel))
             recs, errs = SPM.check_structure(json.loads(sp.read_text("utf-8")))
             self.assertEqual(errs, [])
             self.assertEqual(len(next(r for r in recs if r["id"] == "nerdio-partner")["posts"]), 195)
-            first = min(flat)
-            self.assertIn(f"date: {start.isoformat()}\n", (dest / (next(s for s, n in nr.items() if n == first) + ".md")).read_text("utf-8"))
+            if flat:   # Reihe laeuft noch: die erste simulierte Welle traegt das Datum des naechsten Tages
+                first = min(flat)
+                self.assertIn(f"date: {start.isoformat()}\n", (dest / (next(s for s, n in nr.items() if n == first) + ".md")).read_text("utf-8"))
+            else:   # Reihe abgeschlossen (seit 8.12.2026): weitere Naechte aendern nichts, alle Wellen kamen an aufeinanderfolgenden Tagen
+                self.assertEqual(rest, [])
+                self.assertEqual(sorted(a["nr"] for a in rel), sorted(a["nr"] for a in self.inc()))
+                self.assertEqual(json.loads((series / "reihe.json").read_text("utf-8")), cfg)
+                self.assertEqual([d for d in series.iterdir() if d.is_dir()], [])
+                for a in rel:
+                    self.assertIn(f"date: {(date(2026, 11, 19) + timedelta(days=a['welle'] - 1)).isoformat()}\n", where(a).read_text("utf-8"), a["nr"])
+                self.assertEqual(cfg["zuletzt"], (date(2026, 11, 19) + timedelta(days=19)).isoformat())
 
 
 if __name__ == "__main__":

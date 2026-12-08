@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<h2>Microsoft Power Fx Explained: The Formula Language Behind Power Apps</h2>\n\n<p>A formula in Excel can add up a column in seconds. Now imagine a similar formula deciding whether an approval button appears in an app, calculating an expense claim, or changing what a screen shows once someone fills in a form. That is Power Fx, the formula language for the Microsoft Power Platform.</p>\n\n<p>If you have stumbled over the name while exploring Power Apps and wondered whether you need to learn a full programming language first, the answer is: not really. Power Fx brings the familiar spreadsheet principle to app building, so you can define rules for screens, forms, lists, buttons and business data without traditional coding.</p>\n\n<h2>What Is Power Fx?</h2>\n\n<p>Power Fx is Microsoft's Excel-like formula language for Power Platform tools, especially Power Apps. With it, you tell an app what to display, when something should appear, or how a value should change based on the information around it.</p>\n\n<p>A helpful way to picture it: think of a Power Apps app as a modern office building. The screens are the rooms. A form is a room where someone submits a request. A list is a room where a manager reviews those requests. A button is the door you press to move on. Power Fx is the set of small rules working in the background. It decides what a light switch does, when a door stays locked, and which message appears when a request needs more information.</p>\n\n<p>Most users never notice these rules. They simply see an app that responds to them. That matters, because business apps are full of rules:</p>\n\n<ul>\n<li>Someone enters hours and a rate, and the app must show a total.</li>\n<li>Someone picks a request type, and the app may need to reveal additional fields.</li>\n<li>A manager opens a list and only wants to see requests awaiting approval.</li>\n</ul>\n\n<p>Without logic, an app is just boxes, labels and buttons on a screen. Power Fx gives those elements a job to do.</p>\n\n<h2>From Spreadsheet Cells to App Properties</h2>\n\n<p>Many people get nervous at the word \"code.\" But if you have ever typed a formula in Excel, you have already worked with a simple form of logic. You entered values, wrote a formula that used them, and Excel returned a result: a sum, a date, or a message such as \"Budget exceeded.\" Power Fx follows the same basic pattern.</p>\n\n<h3>Controls and properties</h3>\n\n<p>In Excel, a formula lives in a cell. If B2 holds the hours and C2 holds the hourly rate, a formula multiplying them shows the total. Change one number and Excel updates the result.</p>\n\n<p>A Power Apps screen has no grid of cells. It has <strong>controls</strong>: elements on the screen such as a text input, a label, a button, a dropdown, an image or a gallery that shows a list of records. Every control has <strong>properties</strong>, which are settings describing how the control looks or behaves. A label has a Text property. A button also has Text, plus properties such as Visible and Color.</p>\n\n<p>This is where Power Fx comes in. Instead of writing a formula in cell D2, you put a formula in the Text property of a label.</p>\n\n<h3>A simple time-tracking example</h3>\n\n<p>Imagine a basic time-tracking app. You add one input for hours and another for the hourly rate, then a label for the total. Instead of typing a fixed number into that label, you give its Text property a formula that uses the value from the hours input and the value from the rate input. The label becomes your calculated cell. When someone changes the hours from 5 to 8, the total changes. Change the rate, and it changes again. Nobody has to press a \"calculate\" button. The formula keeps the label bound to the values it depends on, much like Excel binds one cell to another.</p>\n\n<h3>Names instead of cell addresses</h3>\n\n<p>One change surprises many Excel users at first. In a spreadsheet you often reference a cell address like B2 or C2. In Power Fx you usually reference a name: an input control and one of its properties, a record from a list, or a column in a table. The question shifts from \"Which cell contains this number?\" to \"Which control, record or column holds this information?\"</p>\n\n<p>That sounds minor, but it changes how you see the screen. It is no longer a picture made of separate parts but a set of connected values. A good starting point is to write formulas that describe what a screen should show: pick a label, pick a value someone can enter, and let the label react to it.</p>\n\n<h2>How Formulas Create App Behavior</h2>\n\n<p>A calculation tells you what a value should be, but an app also has to respond when a person does something. A button with no logic is just a shape with a caption. It may say \"Submit request,\" but without a rule, clicking it does nothing. Power Fx formulas on properties handle two different jobs.</p>\n\n<h3>Formulas that describe the current state</h3>\n\n<p>The first job is continuous. A formula constantly describes the current state of a control. A label's Text property recalculates as the user changes numbers. A Visible property on an approval button checks the status of the request: if it is ready for approval, the button appears; otherwise it stays hidden. You don't tell the app to check this once. In plain terms, the rule reads: if the request status equals \"ready for approval,\" show the button; otherwise, hide it.</p>\n\n<p>The same idea works for button captions and colors. A button might read \"Send for approval\" while a request is being prepared, then show \"Request submitted\" or disappear entirely afterwards. An amount can turn red when it exceeds a budget, or a status label can change color when a request needs attention. The screen reacts to the information instead of showing everyone the same fixed design.</p>\n\n<h3>Formulas that run after an action</h3>\n\n<p>The second job starts when a person acts. In Power Apps, a button has a property called OnSelect, which simply defines what should happen when someone selects that button. Suppose a user enters the details of a request and presses \"Submit request.\" You could set the button's OnSelect to the Notify function with a \"Request submitted\" message, giving the user direct feedback instead of leaving them to guess whether it worked.</p>\n\n<p>OnSelect can also send someone to another screen. In an expense app with a list of existing expenses, a \"New expense\" button can use the Navigate function to open the screen for entering a new one. A user selects an action and Power Fx reacts.</p>\n\n<h3>Think from the result, not the function</h3>\n\n<p>Beginners often learn a function like If or Notify and then wonder where to put it. Start from the outcome instead:</p>\n\n<ul>\n<li>Want a label to change? Select the label and work with Text.</li>\n<li>Want a button to appear only in a certain situation? Select the button and work with Visible.</li>\n<li>Want something specific to happen after a click? Select the button and work with OnSelect.</li>\n</ul>\n\n<p>One control, one property, one clear result. That is a much simpler way to build.</p>\n\n<h2>Working with Business Data: Filter, Sort and Lookup</h2>\n\n<p>A screen can calculate a total, show a message and send someone to another page. But most business apps must work with information beyond a single screen. In an expense app, expenses must be stored somewhere after submission. A manager opens the app tomorrow and sees the same requests. Finance reviews the amount, category, date and employee name.</p>\n\n<h3>Tables, records and columns</h3>\n\n<p>Think of your data source as a filing cabinet. Tables are the drawers: one for expenses, another for employees. Each record is a folder in a drawer, and each column is a label on that folder. An expense record might hold the employee name, date, category, amount and approval status. Three terms are worth keeping straight:</p>\n\n<ul>\n<li>A <strong>table</strong> is a group of related records.</li>\n<li>A <strong>record</strong> is one item in that table, such as a train ticket.</li>\n<li>A <strong>column</strong> is a type of information stored for every record.</li>\n</ul>\n\n<h3>Filter: which records should I see?</h3>\n\n<p>An app doesn't always need to show everything in a drawer. An employee wants only their own claims, a manager wants claims awaiting approval, and finance may want travel costs. That is the job of Filter. A filter formula returns the smaller set of records that match a rule, for example, show expenses where the employee name matches the current user, or only records where the category is Travel.</p>\n\n<p>The result appears in a gallery, the Power Apps control for displaying a repeating list. Instead of building separate screens for each category, you give the gallery a formula that reacts to the user's choice. Choose Travel and the gallery shows travel expenses; choose Equipment and the list changes. The records in the cabinet haven't gone anywhere. The app simply picked the folders the person needs right now.</p>\n\n<h3>Sort: in what order?</h3>\n\n<p>What if the list is correct but in the wrong order? A busy manager wants the newest requests on top, while finance needs the highest amounts first. Sort arranges records before they are displayed. Filter answers \"which records?\" and Sort answers \"in what order?\" You often use both together, for instance filtering for requests pending approval and then sorting by date.</p>\n\n<h3>Lookup: finding one record</h3>\n\n<p>Sometimes you don't need a whole list, just a single matching record. Perhaps an expense request needs an employee's approval limit. The app searches the employee table, finds the person's record and reads the limit. That is the principle behind Lookup: it finds exactly one record that meets the rule you set.</p>\n\n<h3>Reading is only half the job</h3>\n\n<p>Apps also collect information. Someone enters a new expense, a manager changes a status to approved, someone corrects a category. Power Apps can add or update these records. But the app may show a button while the data source controls who may read, add or change information. An expense app shouldn't grant every user identical access just because they can open a screen. Data permissions matter.</p>\n\n<p>Power Apps can connect to places where many companies already store information, such as SharePoint, Excel, SQL and Dataverse. These sources don't all work the same way, and the right choice depends on your app's needs. For beginners, the point is simple: think of your formulas and your data structure together. Unclear columns make formulas harder to write, and unclear questions in a formula produce confusing results. Name your columns clearly, know which record you need, then write the formula that finds, filters, sorts or updates it.</p>\n\n<h2>Variables, Collections and Reusable Functions</h2>\n\n<p>Once a request must appear in more than one place, rules become harder to manage, and an app with several screens needs a way to remember small things as the user moves around.</p>\n\n<h3>Variables</h3>\n\n<p>Imagine someone selects an expense from a list and opens a detail screen. That second screen must know which expense was chosen, even though the list sits on a different screen. A <strong>variable</strong> is like a labeled box holding a value. You put something in, give it a clear name, and use it elsewhere while the app runs. The value might be a selected expense, a category the user picked or a running total.</p>\n\n<p>In the example, the app stores the selected record in a variable and switches to the detail screen, where labels read the amount, date, category and status from that variable. The user sees a smooth flow, while in the background the app remembered the choice.</p>\n\n<p>Variables are not permanent storage, though. If an expense record must be available to finance or a manager tomorrow, it belongs in your connected data source. A variable only helps the app keep track during a running session.</p>\n\n<h3>Collections</h3>\n\n<p>Sometimes the app must hold a small list of values. A <strong>collection</strong> is like a temporary table inside the app, storing several records while the user works on a task. A simple shopping cart is a light example: a person picks three items, the app adds them to a collection, and the cart shows the items, calculates the total and lets the user remove one before submitting. A safety checklist works similarly. A field worker ticks off several items, the app holds those choices in a collection while they work through the form, and when they finish, the result is saved to the proper data source.</p>\n\n<p>Collections suit short-term tasks but don't replace the place where your business data belongs. If a collection holds the only copy of an important request, you have created a problem: the user might close the app, lose their connection or restart, and that temporary list could be gone.</p>\n\n<h3>Reusable Power Fx functions</h3>\n\n<p>As an app grows, the same business rule starts appearing in more than one place. Perhaps an order gets free delivery only if the total reaches a certain value and a discount code is valid. You may need that result on the checkout screen, in the order overview and later in an automated process. Copying the same long formula everywhere fills up quickly, and then the delivery rule changes. Someone updates one copy, forgets the other two, and different parts of the same solution give different results.</p>\n\n<p>Reusable Power Fx functions prevent that mess. You define a function once, give it the inputs it needs, and it returns an answer. In the delivery example, the function receives an order subtotal, checks whether the discount code meets the date rule and returns true or false: true means free delivery applies, false means it doesn't. The app doesn't have to carry the whole rule everywhere; it asks the shared function for the answer. That makes the rule easier to review, easier to change and easier to keep consistent.</p>\n\n<p>Power Fx is most visible in canvas apps, where you work with controls directly in the formula bar, but the same formula language also appears in Dataverse and other Power Platform experiences. You don't need to master every place it shows up before you start. Just understand the direction Microsoft is taking: the same way of writing business rules can extend beyond a single screen in an app.</p>\n\n<h2>How the Pieces Fit Together: An Expense App Walkthrough</h2>\n\n<p>Let's walk through a simple expense app from start to finish.</p>\n\n<ol>\n<li><strong>Filling in the form.</strong> An employee starts a new expense claim, entering an amount, choosing a category, adding a date and writing a short description. Each input control now holds a value that Power Fx can use immediately. A label can calculate a total, a formula can check whether the amount exceeds the employee's normal limit, and another can show a message if the description is empty. The screen changes as the form is filled in.</li>\n<li><strong>Submitting.</strong> The employee presses Submit. The button's action formula saves the request and sends the person to a confirmation screen. The app stores the newly selected record in a variable so the confirmation screen knows which request to show, while the permanent information is written to the connected data source.</li>\n<li><strong>Reviewing.</strong> Later, a manager opens the approval screen. The gallery doesn't need to show every expense in the company. One formula returns only the records waiting for that manager, and another sorts them by date or amount, depending on what the team needs.</li>\n<li><strong>Deciding.</strong> The manager selects a record, and the detail screen reads that selection, shows the full request and checks the relevant approval rule. If the request needs more details, the app shows a different message or sends it back to the employee for more information.</li>\n<li><strong>Sharing rules.</strong> A delivery or discount rule can live in a reusable function, so the app doesn't need to build a new version of the answer on every screen.</li>\n</ol>\n\n<p>This is the part where it usually clicks: Power Fx isn't a separate pile of code sitting next to your app. It applies the rules directly inside the app. Controls use formulas to show the right information, buttons use formulas to react to input, data formulas select and update the records you need, variables and collections hold short-term context, and shared functions keep recurring rules consistent.</p>\n\n<h2>Common Pitfalls and Limits</h2>\n\n<p>Older app projects often spread these tasks across separate scripts, hand-written pages and custom logic written far from the screen where it is used. Power Fx keeps much of the logic close to the control, screen or data step it affects. That can make a small business app easier to read, especially when you name things clearly. Still, watch out for a few stumbling blocks:</p>\n\n<ul>\n<li><strong>Using variables as permanent storage.</strong> A variable only helps during a session. Anything the business needs tomorrow belongs in the data source.</li>\n<li><strong>Treating a collection as the only copy.</strong> If the app closes or the connection drops, a temporary list can be lost.</li>\n<li><strong>Copying the same rule everywhere.</strong> When the rule changes, copies drift apart and produce inconsistent results. Keep shared rules together in a reusable function.</li>\n<li><strong>Assuming the app controls access.</strong> A visible button is not the same as permission. The data source decides who can read, add or change records.</li>\n<li><strong>Unclear columns and vague questions.</strong> Messy data structure makes formulas harder to write and results harder to trust.</li>\n</ul>\n\n<p>Power Fx is also no promise that every app problem stays simple. Large data requirements, strict security rules, complex database changes and the connection of many systems may need help from experienced developers, data teams or other Power Platform tools. That isn't a failure of low-code. It simply reflects the limits of any single tool.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Start with what you know: if you can write an Excel formula, you already understand the core idea of Power Fx.</li>\n<li>Think in controls and properties: put formulas in properties such as Text, Visible, Color and OnSelect.</li>\n<li>Work from the outcome. Decide what should change or happen, then choose the control and property.</li>\n<li>Use Filter to choose which records appear, Sort to set their order and Lookup to find a single record.</li>\n<li>Use variables and collections for short-term context, and your data source for anything that must last.</li>\n<li>Keep shared business rules in one reusable function instead of copying formulas around.</li>\n<li>Name your columns clearly and design formulas and data structure together.</li>\n<li>Remember that data permissions are controlled by the data source, not by the visibility of a button.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>Power Fx turns the spreadsheet thinking you already have into app logic. By placing formulas in the properties of controls, you describe what an app should show and how it should react, while Filter, Sort and Lookup connect it to your business data. Variables, collections and reusable functions keep short-term context and recurring rules under control as an app grows. Start small, let one label react to one input, and build from there. For larger or more demanding scenarios, bring in experienced developers or additional Power Platform tools.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Power Fx: Building App Logic with Formulas",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Start with Excel knowledge",
+     "text": "Formulas you already know form the foundation for Power Fx and its app logic."
+    },
+    {
+     "kopf": "Use control properties",
+     "text": "Put formulas in Text, Visible, Color or OnSelect to control display and behavior."
+    },
+    {
+     "kopf": "Work with business data",
+     "text": "Use Filter, Sort and Lookup to find and arrange the records an app needs."
+    },
+    {
+     "kopf": "Remember short-term context",
+     "text": "Variables and collections hold temporary values; permanent data belongs in the data source."
+    },
+    {
+     "kopf": "Reuse shared rules",
+     "text": "Define a business rule once as a function instead of copying formulas across screens."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Microsoft Power Fx?",
+    "a": "Power Fx is Microsoft's Excel-like formula language for the Power Platform, especially Power Apps. It lets you define what an app displays, when elements appear, and how values change based on user input, without traditional programming."
+   },
+   {
+    "q": "Do I need programming experience to use Power Fx?",
+    "a": "No. Power Fx applies the familiar spreadsheet principle to app building. If you have written Excel formulas, you already understand the basic pattern: values go in, a formula processes them, and a result comes out, such as a calculated total."
+   },
+   {
+    "q": "How is Power Fx different from Excel formulas?",
+    "a": "Instead of placing formulas in cells, you place them in properties of controls, such as a label's Text or a button's Visible. You also reference names, like controls, records or columns, rather than cell addresses like B2."
+   },
+   {
+    "q": "What are Filter, Sort and Lookup used for in Power Fx?",
+    "a": "Filter returns only the records matching a rule, such as one employee's expenses. Sort arranges records in a chosen order, such as newest first. Lookup finds exactly one record that meets a condition, such as an employee's approval limit."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Variables vs. Collections",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Variables",
+     "punkte": [
+      "Like a labeled box holding a single value",
+      "Remember a selected record while moving between screens",
+      "Can store a chosen category or a running total",
+      "Not permanent storage for business data"
+     ]
+    },
+    "rechts": {
+     "titel": "Collections",
+     "punkte": [
+      "Like a temporary table inside the app",
+      "Hold several records while the user works on a task",
+      "Suit shopping carts or safety checklists",
+      "Never the only copy of an important request"
+     ]
+    }
+   },
+   {
+    "titel": "Power Fx Functions for Business Data",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Filter",
+      "text": "Returns only the records that match a rule, such as category Travel."
+     },
+     {
+      "wert": "Sort",
+      "text": "Arranges records before display, for example newest requests on top."
+     },
+     {
+      "wert": "Lookup",
+      "text": "Finds exactly one record that meets the rule you set."
+     },
+     {
+      "wert": "Notify",
+      "text": "Shows the user a message such as \"Request submitted\" after an action."
+     },
+     {
+      "wert": "Navigate",
+      "text": "Opens another screen, for example the form for a new expense."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "In Power Apps, where do you place a Power Fx formula to calculate a total shown in a label?",
+    "opts": [
+     "In the label's Text property",
+     "In a spreadsheet cell next to the label",
+     "In the button's OnSelect property",
+     "In the gallery's Items property only"
+    ],
+    "a": 0,
+    "why": "Instead of a cell, the formula goes into the label's Text property, so the label recalculates whenever the referenced values change."
+   },
+   {
+    "q": "Which property should you use to make a button appear only in certain situations?",
+    "opts": [
+     "OnSelect",
+     "Text",
+     "Color",
+     "Visible"
+    ],
+    "a": 3,
+    "why": "The Visible property continuously checks a rule, such as a request's status, and shows or hides the button accordingly."
+   },
+   {
+    "q": "What is the main difference between Filter and Sort when displaying records in a gallery?",
+    "opts": [
+     "Filter chooses which records appear; Sort decides their display order",
+     "Filter arranges records by date; Sort removes duplicates",
+     "Filter finds exactly one record; Sort finds many records",
+     "Filter updates records; Sort only reads records"
+    ],
+    "a": 0,
+    "why": "Filter answers 'which records?' by returning matches, while Sort answers 'in what order?' They are often combined."
+   },
+   {
+    "q": "Why should an important expense request not be stored only in a collection?",
+    "opts": [
+     "Collections cannot hold more than one record",
+     "Collections are temporary and may be lost when the app closes",
+     "Collections are only readable by finance teams",
+     "Collections automatically delete records after submission"
+    ],
+    "a": 1,
+    "why": "Collections are temporary tables inside the app. If the user closes the app or loses connection, the only copy could disappear."
+   }
+  ],
+  "h": "d919ca9f4b54c416"
+ }
+}

@@ -1,0 +1,541 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.360
+Witamy w podcaście M365FM, w którym badamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:06.620 --> 00:00:09.660
+Dlaczego analityka czasu rzeczywistego brzmi trudniej niż jest w istocie?
+
+00:00:09.820 --> 00:00:14.020
+Analityka czasu rzeczywistego brzmi jak praca dla inżyniera danych, ale leżąca u jej podstaw idea jest prosta.
+
+00:00:14.280 --> 00:00:18.380
+Zamiast czekać na raport następnego dnia rano, Twoje systemy reagują na to, co dzieje się teraz.
+
+00:00:18.620 --> 00:00:23.040
+Microsoft wbudował tę ideę w fabrik jako zestaw narzędzi zwanych Real Time Intelligence,
+
+00:00:23.280 --> 00:00:25.480
+a ich części pasują do siebie jak w sztafecie.
+
+00:00:25.480 --> 00:00:31.380
+Sygnał dociera, coś go czyści, baza danych go przechowuje, pulpit nawigacyjny go pokazuje, a reguła decyduje, co robić dalej.
+
+00:00:31.620 --> 00:00:35.680
+Większość konfiguracji to przeciąganie i upuszczanie, więc nie musisz być programistą, aby nadążyć.
+
+00:00:35.840 --> 00:00:41.460
+Na końcu dowiesz się, co robi każdy element, gdzie pojawia się w rzeczywistej pracy i jaki jest uczciwy koszt, o którym nikt nie mówi na początku.
+
+00:00:41.720 --> 00:00:43.320
+Oba te słowa mają swoją wagę.
+
+00:00:43.320 --> 00:00:50.260
+Czas rzeczywisty sugeruje dane przelatujące szybciej niż zdążysz je przeczytać, a analityka sugeruje pulpity, formuły i kogoś z dyplomem statystyka.
+
+00:00:50.260 --> 00:00:55.260
+Połącz je, a większość z nas założy, że całość należy do zespołów ze specjalistą do spraw danych w składzie.
+
+00:00:55.480 --> 00:00:56.940
+Nazwa skrywa prostą ideę.
+
+00:00:57.100 --> 00:01:02.700
+Zaplanowany raport mówi ci, co już się stało, podczas gdy system czasu rzeczywistego reaguje na zdarzenie, gdy jeszcze możesz coś z nim zrobić.
+
+00:01:02.840 --> 00:01:03.760
+To cała ta zmiana.
+
+00:01:04.020 --> 00:01:07.260
+W Microsoft Fabric ten zbiór narzędzi nosi nazwę Real Time Intelligence.
+
+00:01:08.140 --> 00:01:13.520
+Nadal będziesz widzieć frazę analityka czasu rzeczywistego we wszystkich artykułach i w menu Fabric, a oznacza ona to samo.
+
+00:01:13.520 --> 00:01:22.480
+Microsoft opisuje to jako kompleksowy sposób reagowania na zdarzenia w miarę ich występowania, przetwarzania płynących danych i analizowania logów, więc temat jest mniejszy niż etykieta.
+
+00:01:22.700 --> 00:01:29.160
+Musisz znać garść części i wiedzieć, co robi każda z nich, a reszta zaczyna przypominać hydraulikę, co tak naprawdę oznacza tutaj czas rzeczywisty.
+
+00:01:29.380 --> 00:01:32.720
+Najszybszym sposobem, by to zrozumieć, jest porównanie dwóch wersji tego samego pytania.
+
+00:01:32.960 --> 00:01:35.940
+Wyobraź sobie kierownika sklepu, który chce wiedzieć, jak idzie sprzedaż dzisiaj.
+
+00:01:36.200 --> 00:01:40.420
+Zaplanowany raport odpowie na to o dziewiątej następnego ranka, po tym jak liczby zostaną zebrane w nocy.
+
+00:01:40.420 --> 00:01:46.300
+System czasu rzeczywistego odpowiada na to, gdy sklep jest jeszcze otwarty, więc kierownik może przenieść towar lub zmienić cenę przed końcem dnia.
+
+00:01:46.500 --> 00:01:48.940
+Microsoft zwraca uwagę na coś, co zaskakuje ludzi.
+
+00:01:49.160 --> 00:01:53.020
+Mimo, że narzędzia mają w nazwie czas rzeczywisty, twoje dane nie muszą napływać w powodzi.
+
+00:01:53.280 --> 00:01:56.520
+Liczy się to, że system reaguje na zdarzenia zamiast czekać na harmonogram.
+
+00:01:56.720 --> 00:02:02.600
+Czujnik fabryczny, który wysyła raport raz na kilka minut, jest idealnie dobrym przykładem, ponieważ wartość pochodzi z wyzwalacza, a nie z szybkości.
+
+00:02:02.760 --> 00:02:05.860
+Pozostaje jeszcze pytanie, jak szybki jest w rzeczywistości czas rzeczywisty.
+
+00:02:05.860 --> 00:02:11.640
+W praktyce czas rzeczywisty to zazwyczaj poniżej sekundy, a czas bliski rzeczywistemu to od kilku sekund do kilku minut.
+
+00:02:11.880 --> 00:02:15.760
+W przypadku większości decyzji biznesowych czas bliski rzeczywistemu jest w zupełności wystarczający.
+
+00:02:15.980 --> 00:02:20.540
+Rzadko musisz wiedzieć o problemie w pół sekundy, a prawie zawsze zyskujesz, wiedząc o nim przed końcem dnia.
+
+00:02:20.820 --> 00:02:24.360
+Warto pamiętać o tej różnicy, ponieważ to właśnie tutaj zaczyna się wiele nieporozumień.
+
+00:02:24.540 --> 00:02:30.640
+Ludzie słyszą czas rzeczywisty i wyobrażają sobie giełdę, podczas gdy w rzeczywistości chodzi często o magazyn, trasę dostawy lub maszynę w hali produkcyjnej.
+
+00:02:30.640 --> 00:02:35.060
+Wyzwalacz jest najważniejszy i gdy spojrzysz na to w ten sposób, reszta narzędzi nabiera znacznie więcej sensu.
+
+00:02:35.200 --> 00:02:40.000
+Ta luka między zaplanowaną odpowiedzią a odpowiedzią na żywo jest głównym powodem, dla którego to obciążenie istnieje wewnątrz fabrik.
+
+00:02:40.160 --> 00:02:43.520
+Elementy konstrukcyjne, które zobaczysz w każdej konfiguracji czasu rzeczywistego w fabrik.
+
+00:02:43.740 --> 00:02:48.140
+Warto znać pięć części, które można sobie wyobrazić jako sztafetę, gdzie każda przekazuje coś kolejnej.
+
+00:02:48.300 --> 00:02:50.240
+Pierwszym z nich jest hub czasu rzeczywistego.
+
+00:02:50.400 --> 00:02:55.000
+To katalog danych strumieniowych dla całej twojej organizacji, który pojawia się automatycznie w każdym środowisku fabrik.
+
+00:02:55.000 --> 00:02:57.020
+Nie trzeba niczego włączać ani instalować.
+
+00:02:57.240 --> 00:03:02.080
+Jeśli więc w twojej firmie istnieje jakiś strumień, hub jest miejscem, w którym go znajdziesz i zdecydujesz, co z nim zrobić.
+
+00:03:02.300 --> 00:03:10.300
+Następny jest strumień zdarzeń, który działa jak potok pobierający zdarzenia ze źródła, czyszczący je i wysyłający tam, gdzie powinny trafić, budujesz go, przeciągając pola na kanwę.
+
+00:03:10.520 --> 00:03:15.800
+Możesz filtrować szum, zmieniać nazwy i format pól, grupować zdarzenia w oknach czasowych lub łączyć dwa strumienie.
+
+00:03:16.040 --> 00:03:22.100
+Jeśli wolisz pisać kod, istnieje opcja SQL, a jeśli twój zespół korzysta już z kawki, strumień zdarzeń również potrafi posługiwać się tym językiem.
+
+00:03:22.100 --> 00:03:27.800
+Trzecim elementem jest dom zdarzeń, który przechowuje twoje dane i wewnątrz którego tworzysz tak zwany bazę danych KQL.
+
+00:03:28.120 --> 00:03:36.420
+Według opisu Microsoftu, dom zdarzeń potrafi przeszukiwać miliardy zdarzeń w sekundy, zarządzając tym poprzez automatyczne organizowanie danych według czasu ich dotarcia.
+
+00:03:36.660 --> 00:03:43.400
+Język zapytań to KQL, czyli Kusto Query Language i nie jest to SQL, co początkowo myli użytkowników, zanim się przyzwyczają.
+
+00:03:43.620 --> 00:03:47.140
+Kopilot może napisać dla ciebie pierwsze zapytanie na podstawie prośby w zwykłym języku.
+
+00:03:47.140 --> 00:03:51.660
+Po tym przychodzi czas na ekran, czyli pulpity nawigacyjne czasu rzeczywistego i raporty Power B.
+
+00:03:51.660 --> 00:04:00.360
+Pulpit nawigacyjny czasu rzeczywistego może odświeżać się automatycznie lub na żądanie, dając zespołowi wspólny wgląd w sytuację bez konieczności ciągłej przebudowy arkuszy.
+
+00:04:00.580 --> 00:04:03.680
+Na końcu znajduje się Fabric Activator i to on podejmuje działania.
+
+00:04:03.880 --> 00:04:08.400
+Activator monitoruje twoje dane bez pisania kodu, a gdy określona przez ciebie reguła zostanie spełniona, uruchamia działanie.
+
+00:04:08.580 --> 00:04:12.640
+W przypadku prostych reguł dla strumieniowych danych, Microsoft mierzy opóźnienie w ułamkach sekundy.
+
+00:04:12.900 --> 00:04:16.320
+Może wysłać wiadomość w Teams, e-mail lub uruchomić przepływ Power Automate.
+
+00:04:16.320 --> 00:04:19.680
+Nie wykorzystasz wszystkich pięciu pierwszego dnia i nie musisz ich pamiętać.
+
+00:04:19.900 --> 00:04:25.220
+Chodzi o to, że pasują one do siebie, a kolejna sekcja pokaże, jak odczyt trafia z sensora na twój ekran.
+
+00:04:25.400 --> 00:04:27.980
+Prześledźmy drogę pojedynczego odczytu przez cały system.
+
+00:04:28.200 --> 00:04:34.280
+Przykładem jest transport leków w łańcuchu chłodniczym, gdzie temperatura ma znaczenie, a odczyt pochodzi z sensora wewnątrz opakowania.
+
+00:04:34.540 --> 00:04:35.960
+Odczyt rozpoczyna się w źródle.
+
+00:04:35.960 --> 00:04:43.860
+Może to być strumień Azure Event Hub i od Hub, kanał zmian bazy danych raportujący każdą zmianę wiersza lub własna aplikacja wysyłająca dane do punktu końcowego Fabric.
+
+00:04:44.020 --> 00:04:51.940
+Fabric obsługuje długą listę takich źródeł od klastrów Kafka po Amazon Kinesis, Google Pub, Sub, a nawet dane pogodowe na żywo, a real-time Hub jest miejscem wyboru.
+
+00:04:52.120 --> 00:04:55.060
+Następnie odczyt trafia do strumienia zdarzeń, gdzie jest oczyszczany.
+
+00:04:55.280 --> 00:04:58.200
+Może sensor przesyła pola, których nie potrzebujesz, więc je usuwasz.
+
+00:04:58.360 --> 00:05:01.200
+Może temperatura przechodzi w jednostce, którą chcesz skonwertować.
+
+00:05:01.200 --> 00:05:06.360
+Wykonujesz tę pracę łącząc bloki na płótnie, a strumień zdarzeń kieruje oczyszczony odczyt do miejsca docelowego.
+
+00:05:06.600 --> 00:05:10.980
+Tym miejscem docelowym jest Event House, gdzie odczyt ląduje w tabeli wewnątrz bazy danych KQL.
+
+00:05:11.220 --> 00:05:17.180
+Ponieważ dane w Event House są zorganizowane według czasu dotarcia, zapytania pozostają szybkie nawet gdy tabela rośnie do milionów wierszy.
+
+00:05:17.380 --> 00:05:22.120
+Jeśli ktoś zapyta, jaka była temperatura przesyłki przez ostatnie trzy godziny, odpowiedź pojawia się w mgnieniu oka.
+
+00:05:22.360 --> 00:05:26.860
+Stamtąd odczyt pojawia się na ekranie, na pulpicie nawigacyjnym czasu rzeczywistego lub w raporcie Power BI.
+
+00:05:26.860 --> 00:05:32.160
+To część, którą większość ludzi wyobraża sobie słysząc o analizie w czasie rzeczywistym, a to dopiero przedostatni krok.
+
+00:05:32.320 --> 00:05:34.380
+Ostatni krok to ten, który zmienia wyniki.
+
+00:05:34.620 --> 00:05:41.980
+Activator zawiera regułę monitorującą średnią temperaturę każdej paczki w trzygodzinnym oknie i ostrzega, jeśli średnia przekroczy 8 stopni Celsjusza.
+
+00:05:42.160 --> 00:05:46.820
+Activator sprawdza okres dłuższy niż samo okno, więc spóźniony odczyt jest nadal brany pod uwagę.
+
+00:05:47.120 --> 00:05:52.640
+Gdy reguła się uruchomi, wysyła wiadomość do technika dyżurnego, a przesyłka zostaje sprawdzona, zanim leki się zepsują.
+
+00:05:52.640 --> 00:05:58.800
+Warto wiedzieć, że Activator może pokazać, jak często reguła uruchomiłaby się na danych historycznych przed jej włączeniem.
+
+00:05:59.060 --> 00:06:03.000
+Dzięki temu podglądowi unikniesz zasypywania zespołu alertami, które z czasem zaczęliby ignorować.
+
+00:06:03.160 --> 00:06:04.820
+Pogoda pojawia się w rzeczywistej pracy.
+
+00:06:05.120 --> 00:06:07.240
+Wszystkie te przypadki użycia mają wspólny mianownik.
+
+00:06:07.500 --> 00:06:11.720
+Dzieje się coś, o czym wolisz dowiedzieć się teraz, a nie później, bo opóźnienie wiąże się z realnymi kosztami.
+
+00:06:11.960 --> 00:06:21.380
+W produkcji zespoły stale monitorują temperaturę, wibrację i wydajność maszyn, ponieważ godzina nieplanowanego przestoju linii produkcyjnej to zazwyczaj najbardziej kosztowny punkt w biznesplanie.
+
+00:06:21.380 --> 00:06:25.360
+Reguła, która wcześniej wykryje usterkę, może zwrócić koszty całego systemu.
+
+00:06:25.500 --> 00:06:30.080
+W logistyce warto wiedzieć o opóźnieniu przesyłki w momencie, gdy ono wystąpi, a nie następnego dnia rano.
+
+00:06:30.300 --> 00:06:35.920
+Status, który przestaje być aktualizowany, może uruchomić procedurę wyjaśniającą, zanim klient zadzwoni z pytaniem, gdzie jest jego zamówienie.
+
+00:06:36.080 --> 00:06:40.120
+W usługach finansowych wykrywanie oszustw działa najlepiej w momencie dokonywania transakcji.
+
+00:06:40.300 --> 00:06:44.080
+Przetwarzanie wsadowe uruchamiane pod koniec dnia daje oszustowi cały dzień przewagi.
+
+00:06:44.080 --> 00:06:51.700
+W handlu detalicznym i e-commerce zespoły śledzą sygnały dotyczące kliknięć i zapasów podczas promocji, aby decyzje cenowe i magazynowe zapadały tego samego dnia, a nie po zakończeniu wyprzedaży.
+
+00:06:51.860 --> 00:06:55.440
+Microsoft wskazuje również na nowszy zestaw scenariuszy związanych ze sztuczną inteligencją.
+
+00:06:55.680 --> 00:07:04.900
+Uruchamiając agenta AI lub hotbota możesz przesyłać sygnały bezpieczeństwa i zdarzenia konwersacji do fabrik i monitorować je pod kątem problemów to dalekie od hali fabrycznej, ale opiera się na tej samej idei.
+
+00:07:04.900 --> 00:07:11.100
+Nie potrzebujesz ogromnej operacji, aby zacząć. Wystarczy jeden magazyn, jedna rampa załadunkowa lub jedna linia produkcyjna.
+
+00:07:11.280 --> 00:07:16.960
+Lista scenariuszy Microsoftu obejmuje motoryzację, produkcję IOT, operacje biznesowe oraz wykrywanie anomalii.
+
+00:07:17.160 --> 00:07:19.820
+Zasięg jest więc szerszy niż jakakolwiek pojedyncza branża.
+
+00:07:20.020 --> 00:07:25.120
+Potrzebujesz decyzji, która zmienia się, gdy dowiadujesz się o czymś wcześniej, ponieważ to jedyny test, który naprawdę ma znaczenie.
+
+00:07:25.340 --> 00:07:28.700
+Jak to współgra z Power BI, Microsoft 365 i Azure.
+
+00:07:28.920 --> 00:07:31.820
+Fabrik to jedna platforma i ma to większe znaczenie niż się wydaje.
+
+00:07:31.820 --> 00:07:37.900
+Narzędzia czasu rzeczywistego współdzielą magazyn i zarządzanie z resztą fabrik, więc nie są oddzielną wyspą, którą trzeba łączyć z resztą systemu.
+
+00:07:38.060 --> 00:07:41.620
+Najlepszym przykładem jest OneLake, czyli jednolita warstwa przechowywania danych w fabrik.
+
+00:07:41.860 --> 00:07:48.180
+Możesz udostępnić dane z Event House w OneLake w formacie Delta, co oznacza, że inne silniki fabrik mogą je odczytać bez konieczności kopiowania.
+
+00:07:48.420 --> 00:07:54.880
+Microsoft nazywa to jedną logiczną kopią i właśnie dlatego inżynier danych oraz programista Power BI mogą pracować na tych samych danych.
+
+00:07:55.080 --> 00:07:57.100
+Power BI pozostaje warstwą raportowania.
+
+00:07:57.100 --> 00:08:01.100
+Możesz zbudować raport Power BI w oparciu o dane napływające przez mechanizmy czasu rzeczywistego.
+
+00:08:01.820 --> 00:08:05.760
+Activator może nawet powiadomić Cię, gdy w opublikowanym raporcie pojawi się nowy wiersz.
+
+00:08:05.940 --> 00:08:11.200
+W przypadku wolno zmieniających się danych, które nie ulegają zmianie z godziny na godzinę, odpowiednim narzędziem pozostaje zwykły raport harmonogramowany.
+
+00:08:11.420 --> 00:08:14.840
+Microsoft 365 to miejsce, w którym zazwyczaj podejmuje się działania.
+
+00:08:15.060 --> 00:08:20.260
+Reguła i Aktywator mogą publikować wiadomości na kanale Teams, wysyłać e-maile przez Outlook lub uruchamiać przepływ Power Automate,
+
+00:08:20.380 --> 00:08:24.680
+co oznacza, że osoba, która musi podjąć działanie otrzymuje powiadomienie w aplikacji, którą już ma otwartą.
+
+00:08:24.680 --> 00:08:27.320
+Azure to miejsce, w którym powstaje większość danych.
+
+00:08:27.320 --> 00:08:35.520
+Event Hubs, IOT, Hub i Service Boost to obsługiwane źródła, a Fabric może również sięgać do innych chmur poprzez kawkę Amazon Kinesis i Google Pub Sub.
+
+00:08:35.680 --> 00:08:38.520
+Istnieje tu wyraźne nakładanie się funkcji i warto o tym wspomnieć.
+
+00:08:38.680 --> 00:08:42.340
+Azure oferuje własne usługi przesyłania strumieniowego, które rozwiązują podobny problem.
+
+00:08:42.560 --> 00:08:43.800
+Różnica tkwi w modelu.
+
+00:08:43.940 --> 00:08:47.660
+Azure zapewnia profesjonalnym programistom maksymalną kontrolę na każdym etapie,
+
+00:08:47.660 --> 00:08:54.000
+podczas gdy Fabric łączy tę samą klasę pracy w jedno środowisko, w którym użytkownik biznesowy, analityk i programista mogą brać udział.
+
+00:08:54.300 --> 00:08:55.660
+Błędy popełniane przez początkujących.
+
+00:08:56.460 --> 00:09:02.080
+Większość problemów z projektami czasu rzeczywistego wynika z kilku założeń, a każdego z nich łatwo uniknąć, gdy już się o nich wie.
+
+00:09:02.260 --> 00:09:05.580
+Pierwszym błędem jest założenie, że potrzebujesz ogromnych ilości danych.
+
+00:09:05.800 --> 00:09:12.360
+Microsoft twierdzi w swojej dokumentacji coś przeciwnego, ponieważ dane nie muszą przepływać z dużą szybkością ani w ogromnych ilościach, aby miało to sens.
+
+00:09:12.580 --> 00:09:15.920
+Liczy się to, czy reakcja na zdarzenie jest lepsza niż czekanie na raport.
+
+00:09:15.920 --> 00:09:21.080
+Kolejnym błędem jest traktowanie tego jako szybszego raportu Power B, podczas gdy system jest oparty na zdarzeniach.
+
+00:09:21.200 --> 00:09:23.400
+Pojawia się sygnał i w odpowiedzi coś się dzieje.
+
+00:09:23.580 --> 00:09:29.760
+Jeśli do podjęcia decyzji wystarczy liczba zmieniająca się raz dziennie, zaplanowane odświeżanie nadal sprawdzi się lepiej i będzie tańsze w utrzymaniu.
+
+00:09:29.960 --> 00:09:33.380
+Ludzie zapominają również o zmianie domyślnych ustawień retencji i buforowania.
+
+00:09:33.640 --> 00:09:39.300
+Nowa baza danych KQL domyślnie przechowuje dane przez 3650 dni i buforuje je przez ten sam okres.
+
+00:09:39.460 --> 00:09:44.620
+To hojne ustawienia domyślne, a hojne ustawienia kosztują, więc zdecyduj, jak długo faktycznie potrzebujesz tych danych.
+
+00:09:44.620 --> 00:09:47.700
+Kolejnym częstym pominięciem jest zapominanie o kosztach operacyjnych.
+
+00:09:47.860 --> 00:09:53.360
+Strumienie zdarzeń wymagają co najmniej pojemności F4 Fabric, która jest współdzielona przez wszystkie obciążenia Fabric w Twojej organizacji.
+
+00:09:53.560 --> 00:09:56.800
+Jeden intensywnie działający strumień zdarzeń może wpłynąć na raporty, od których zależą inne zespoły.
+
+00:09:56.980 --> 00:09:58.960
+Wiele zespołów również nadmiernie komplikuje rozwiązania.
+
+00:09:59.160 --> 00:10:03.400
+Jeśli łącznik typu no-code już przesyła Twoje dane, nie musisz stawiać klastrakawka tylko po to, by udowodnić, że traktujesz sprawę poważnie.
+
+00:10:03.560 --> 00:10:05.100
+Istnieje również pułapka alertów.
+
+00:10:05.100 --> 00:10:09.740
+Włączanie powiadomień bez sprawdzenia ich w odniesieniu do historii sprawia, że zespoły kończą ignorując własne alerty.
+
+00:10:09.920 --> 00:10:14.100
+Activator potrafi odtworzyć regułę na podstawie historycznych danych i pokazać, jak uciążliwa by była.
+
+00:10:14.300 --> 00:10:15.960
+Ostatnią jest pułapka słownictwa.
+
+00:10:16.120 --> 00:10:20.520
+KQL to nie SQL, a traktowanie go jak SQL spowolni Twoją pracę, dopóki się nie dostosujesz.
+
+00:10:20.680 --> 00:10:22.680
+Uczciwe limity i rozmowa o kosztach.
+
+00:10:22.840 --> 00:10:27.800
+Każde narzędzie ma swoje ograniczenia, a ich znajomość odróżnia spokojne wdrożenie od stresującego.
+
+00:10:27.980 --> 00:10:31.440
+Pierwszym ograniczeniem jest to, że pojemność Fabric to pula współdzielona.
+
+00:10:31.680 --> 00:10:36.560
+Jednostki pojemności to waluta, a każde obciążenie w ramach tej pojemności korzysta z tego samego konta.
+
+00:10:36.720 --> 00:10:39.420
+Gdy użycie jest wysokie, Event House ogranicza działanie w celu ochrony.
+
+00:10:39.520 --> 00:10:42.460
+Na pierwszym poziomie zapytania zwalniają, podczas gdy pobieranie danych trwa.
+
+00:10:42.640 --> 00:10:46.440
+Na drugim poziomie zarówno pobieranie danych, jak i zapytania zostają wstrzymane, choć żadne dane nie giną.
+
+00:10:46.440 --> 00:10:50.080
+Na najgorszym poziomie dane są przetrzymywane przez pewien czas i ostatecznie mogą zostać utracone.
+
+00:10:50.240 --> 00:10:52.940
+Fabric dodało również ochronę wyszukiwania na poziomie obszaru roboczego.
+
+00:10:52.940 --> 00:10:59.660
+Jeśli jeden obszar roboczy przekroczy próg użycia w kroczącym okresie 24-godzinnym, może zostać automatycznie zablokowany do czasu spadku użycia lub usunięcia blokady.
+
+00:10:59.880 --> 00:11:03.180
+Możesz oznaczyć obszar roboczy jako krytyczny, aby wyłączyć go z tych reguł.
+
+00:11:03.320 --> 00:11:06.040
+Jest też drobniejsze zachowanie, które warto uwzględnić.
+
+00:11:06.140 --> 00:11:13.040
+Event House zawiesza się, gdy nikt z niego nie korzysta, co oszczędza pieniądze, ale pierwsze zapytanie po okresie bezczynności może wymagać kilku sekund na wybudzenie.
+
+00:11:13.280 --> 00:11:17.340
+Jeśli twój proces nie toleruje tej pauzy, istnieje ustawienie, które utrzymuje aktywność.
+
+00:11:17.520 --> 00:11:19.480
+Strumienie zdarzeń mają swoje własne limity.
+
+00:11:19.480 --> 00:11:21.880
+Pojedyncza wiadomość może mieć rozmiar do 1 MB.
+
+00:11:22.240 --> 00:11:28.520
+Dane zdarzeń są przechowywane do 90 dni, a dostarczanie odbywa się co najmniej raz, co jest uprzejmym sposobem na powiedzenie, że możesz zobaczyć to samo zdarzenie dwukrotnie.
+
+00:11:28.700 --> 00:11:31.380
+Zaprojektuj system z uwzględnieniem duplikatów, a wszystko będzie dobrze.
+
+00:11:31.620 --> 00:11:39.400
+Magazyn jest rozliczany oddzielnie od pojemności w ramach szybkiej warstwy pamięci podręcznej i standardowej, a polityka cash decyduje, które dane trafiają do szybkiej warstwy.
+
+00:11:39.620 --> 00:11:43.080
+Wszystko to prowadzi do testu decyzyjnego, który uważam za naprawdę użyteczny.
+
+00:11:43.080 --> 00:11:49.380
+Jeśli nie potrafisz wskazać decyzji, którą ktoś podjąłby inaczej w ciągu najbliższych 5 minut dzięki tym danym, prawdopodobnie jeszcze nie potrzebujesz czasu rzeczywistego.
+
+00:11:49.560 --> 00:11:51.860
+Jak zacząć, nie przytłaczając się nad miarem informacji?
+
+00:11:52.080 --> 00:11:55.700
+Dobra wiadomość jest taka, że możesz wypróbować to wszystko, nie dotykając niczego ważnego.
+
+00:11:55.960 --> 00:12:00.500
+Zacznij od centrum czasu rzeczywistego, ponieważ już istnieje w Twoim dzierżawcy i nie musisz niczego udostępniać.
+
+00:12:00.680 --> 00:12:03.300
+Stamtąd możesz pobrać przykładowe dane i ćwiczyć na nich.
+
+00:12:03.300 --> 00:12:11.000
+Fabrik oferuje kilka gotowych źródeł, w tym dane o wypożyczalniach rowerów, przejazdach taksówkami, cenach akcji i trasach autobusów, które zachowują się jak prawdziwe strumienie.
+
+00:12:11.220 --> 00:12:12.820
+Zbuduj najmniejszą możliwą pętlę.
+
+00:12:13.000 --> 00:12:16.460
+Jeden strumień, jedno miejsce docelowe, jeden pulpit nawigacyjny i jeden alert.
+
+00:12:16.700 --> 00:12:24.680
+Sprawdź, czy pętla działa od początku do końca, zanim dodasz drugie źródło lub skomplikowaną transformację, ponieważ prosta działająca pętla jest cenniejsza niż złożona, która nie działa.
+
+00:12:24.900 --> 00:12:27.720
+Naucz się podstaw KQL i nie przejmuj się zbytnio perfekcją.
+
+00:12:27.720 --> 00:12:32.620
+Kopilot może przekształcić pytanie w zwykłym języku w pierwsze zapytanie, które potem możesz udoskonalić.
+
+00:12:32.740 --> 00:12:37.860
+Ustaw retencję i buforowanie celowo, zamiast akceptować ustawienia domyślne i zapisz, dlaczego je wybrałeś.
+
+00:12:38.000 --> 00:12:41.220
+Ten jeden nawyk zapobiega najczęstszym niespodziankom przy pierwszej budowie.
+
+00:12:41.440 --> 00:12:44.760
+Na koniec dowiedz się, kto zarządza pojemnością fabrik, zanim cokolwiek włączysz.
+
+00:12:44.940 --> 00:12:50.640
+Analiza czasu rzeczywistego działa na tej współdzielonej pojemności, a pięciominutowa rozmowa z właścicielem jest lepsza niż późniejsze problemy z ograniczaniem przepustowości.
+
+00:12:50.860 --> 00:12:53.780
+Zapytaj o koszty działania tej pojemności, zanim cokolwiek przeskalujesz.
+
+00:12:53.780 --> 00:12:56.920
+Możesz rozwijać resztę, gdy będzie od tego zależeć realna decyzja.
+
+00:12:57.080 --> 00:13:04.420
+Jeśli zaplanowane odświeżanie już odpowiada na Twoje pytania, zachowaj je, ponieważ czas rzeczywisty to narzędzie do pilnych decyzji, a nie odznaka dojrzałości.
+
+00:13:04.980 --> 00:13:06.980
+Szybkie podsumowanie i pytanie do Ciebie.
+
+00:13:07.220 --> 00:13:09.200
+Wszystkie wątki łączą się w jedną ideę.
+
+00:13:09.420 --> 00:13:15.680
+Analityka czasu rzeczywistego polega na reagowaniu na zdarzenia zamiast czekania na harmonogram i nie ma nic wspólnego z szybkością przesyłu danych.
+
+00:13:15.680 --> 00:13:23.700
+Fabrik łączy tę ideę w hub do znajdowania strumieni, event stream, do czyszczenia i kierowania nimi oraz event house z bazą KQL do przechowywania i zapytań.
+
+00:13:23.900 --> 00:13:29.640
+Stamtąd dashboard lub raport Power BI pokazuje dane, a Activator reaguje, gdy coś przekroczy wyznaczone granice.
+
+00:13:29.920 --> 00:13:36.120
+Dobrze integruje się z Power BI, Microsoft 365 i Azure, działając na pojemności fabrik, którą warto monitorować.
+
+00:13:36.300 --> 00:13:37.500
+Oto moje pytanie do Ciebie.
+
+00:13:37.720 --> 00:13:43.640
+Gdybyś wiedział o problemie w jednym ze swoich procesów kilka minut po jego wystąpieniu zamiast dzień później, jaką decyzję podjąłbyś inaczej?
+
+00:13:43.640 --> 00:13:51.120
+Jeśli ten temat stał się dzięki temu mniej przytłaczający, zasubskrybuj M365FM, aby opanować narzędzia i sposób myślenia kształtujący przyszłość pracy.

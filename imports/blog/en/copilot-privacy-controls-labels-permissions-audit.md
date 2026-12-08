@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-20
 topics: [copilot, sensitivity-labels, microsoft-purview-audit, dlp]
+video: 6SXvAuY8wJE
+video_title: "Microsoft Copilot Security: What You Must Know Before Deployment"
+video_date: 2026-10-27
 keypoints:
   - "Copilot only surfaces organizational data the user has at least view permissions for. Prompts and responses aren't used to train foundation LLMs."
   - "For labels that encrypt, users need the EXTRACT usage right as well as VIEW before AI apps return the data."

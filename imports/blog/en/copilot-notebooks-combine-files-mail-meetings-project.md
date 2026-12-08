@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-26
 topics: [copilot-notebooks, copilot, onenote, copilot-pages]
+video: DTvI_G9q7oQ
+video_title: "Microsoft Copilot Notebooks: Stop Getting Random AI Answers"
+video_date: 2026-11-29
 keypoints:
   - "A notebook is a scoped workspace. Copilot answers only from the references you add, not from your whole OneDrive, mailbox or Teams chats."
   - "When you create a notebook you can add files, meetings, emails and sites as references, or upload files, pick them from OneDrive or drag them in."

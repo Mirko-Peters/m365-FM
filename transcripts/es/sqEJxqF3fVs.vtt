@@ -1,0 +1,1915 @@
+WEBVTT
+
+00:00:00.330 --> 00:00:06.370
+Toda empresa que usa Windows está atrapada en la misma tarea sin paga, actualizar cientos de equipos cada mes, para siempre.
+
+00:00:08.050 --> 00:00:12.690
+La mayoría de los equipos de TI no se retrasan por descuido, se retrasan porque ese trabajo nunca termina realmente.
+
+00:00:13.050 --> 00:00:17.370
+Uno pensaría que la respuesta es contratar a más personas, pero la respuesta a Microsoft es un servicio en la nube que hace las actualizaciones.
+
+00:00:17.630 --> 00:00:23.790
+Se llama Windows Auto Patch y al final de esto entenderás qué es, cómo mueve las actualizaciones a través de tus dispositivos por oleadas
+
+00:00:23.790 --> 00:00:25.930
+y por qué se integra en una herramienta que quizás ya conozcas.
+
+00:00:25.930 --> 00:00:31.690
+Bienvenidos al podcast M365FM donde exploramos las personas, ideas y tecnologías que dan forma al futuro del trabajo.
+
+00:00:32.450 --> 00:00:33.090
+Lo que es en realidad.
+
+00:00:33.650 --> 00:00:36.430
+Comencemos con la versión sencilla porque el nombre ya te dice casi todo.
+
+00:00:37.010 --> 00:00:39.830
+Windows Auto Patch es un servicio en la nube de Microsoft que mantiene Windows
+
+00:00:39.830 --> 00:00:45.350
+y algunas aplicaciones relacionadas actualizadas en las computadoras de tu empresa sin que un administrador tenga que estar allí haciendo clic en cada paso.
+
+00:00:46.070 --> 00:00:53.310
+Se encarga de Windows de las aplicaciones de Microsoft 365 que incluyen Word, Excel, Outlook y sus compañeros Microsoft Edge y Microsoft Teams.
+
+00:00:53.750 --> 00:00:54.970
+La palabra nube es importante aquí.
+
+00:00:54.970 --> 00:00:59.130
+No es un software que instales en una laptop y no es lo mismo que hacer clic en actualizar en tu propio PC.
+
+00:00:59.790 --> 00:01:03.590
+Funciona del lado de Microsoft y accedes a él a través del centro de administración de Microsoft Intune,
+
+00:01:03.670 --> 00:01:06.570
+el mismo panel web que los administradores ya usan para supervisar los dispositivos.
+
+00:01:07.150 --> 00:01:10.170
+Lo activas para tu organización y comienza a trabajar en segundo plano.
+
+00:01:10.610 --> 00:01:12.910
+Es más parecido a contratar un servicio que a comprar una herramienta.
+
+00:01:13.050 --> 00:01:14.510
+Y eso cambia lo que es tu responsabilidad.
+
+00:01:15.050 --> 00:01:17.910
+Alguien todavía tiene que decidir qué dispositivos reciben las actualizaciones primero,
+
+00:01:18.010 --> 00:01:20.770
+verificar que cada uno está en buen estado para recibirlas y luego demostrar que todo funciona.
+
+00:01:20.770 --> 00:01:22.190
+AutoPatch maneja esas tres.
+
+00:01:22.930 --> 00:01:25.010
+Establece el orden, verifica el estado, reporte los resultados.
+
+00:01:25.870 --> 00:01:29.370
+Esa combinación es toda la idea y el resto de estos son solo los detalles detrás de ella.
+
+00:01:30.090 --> 00:01:31.530
+Una cosa más antes de profundizar.
+
+00:01:31.970 --> 00:01:33.590
+Y es la razón por la que este servicio existe.
+
+00:01:34.390 --> 00:01:37.330
+AutoPatch fue creado para la realidad compleja de una empresa con 100 laptops,
+
+00:01:37.470 --> 00:01:39.050
+no para una sola máquina sobre un escritorio.
+
+00:01:39.050 --> 00:01:44.110
+El momento en que tienes más de un puñado de dispositivos a actualizarlos deja de ser una tarea y se convierte en un proyecto.
+
+00:01:44.570 --> 00:01:47.770
+Y hay una decisión de diseño dentro del servicio que evita que una mala actualización
+
+00:01:47.770 --> 00:01:50.550
+llegue a toda la empresa de una vez, a lo cual volveremos más tarde.
+
+00:01:51.890 --> 00:01:52.530
+El problema que recibe.
+
+00:01:53.110 --> 00:01:54.990
+Las actualizaciones son aburridas hasta que dejan de ser.
+
+00:01:55.470 --> 00:01:57.370
+Un parche de seguridad faltante es una puerta abierta
+
+00:01:57.370 --> 00:02:00.470
+y una empresa con cientos de laptops tiene cientos de puertas que nadie vigila.
+
+00:02:01.530 --> 00:02:02.790
+Microsoft es directo sobre el costo.
+
+00:02:03.310 --> 00:02:07.550
+Mantiene los dispositivos lo suficientemente saludables para recibir y reportar actualizaciones cada mes.
+
+00:02:07.550 --> 00:02:10.010
+Esa es una de las partes más costosas de todo el proceso de actualización.
+
+00:02:10.730 --> 00:02:13.710
+El parche en sí no es la parte costosa, pero es el trabajo ardukelor.
+
+00:02:14.150 --> 00:02:15.330
+Imaginen la antigua forma de hacer esto.
+
+00:02:15.870 --> 00:02:16.830
+Es el segundo martes del mes.
+
+00:02:17.190 --> 00:02:20.870
+Las actualizaciones se envían y un administrador debe determinar qué máquinas tocar primero,
+
+00:02:21.170 --> 00:02:23.570
+enviar las actualizaciones y luego perseguir las que fallaron
+
+00:02:23.570 --> 00:02:25.970
+mientras los usuarios preguntan por qué su laptop quiere reiniciarse.
+
+00:02:26.370 --> 00:02:27.390
+Hazlo una vez y está bien.
+
+00:02:27.790 --> 00:02:29.910
+Hazlo cada mes durante años en cientos de dispositivos
+
+00:02:29.910 --> 00:02:32.130
+y silenciosamente se convierte en un trabajo de tiempo completo.
+
+00:02:32.410 --> 00:02:33.630
+Es el trabajo ardukelor a tres brechas.
+
+00:02:33.970 --> 00:02:34.790
+La primera es la seguridad,
+
+00:02:34.790 --> 00:02:37.590
+porque un Windows desactualizado deja agujeros conocidos abiertos
+
+00:02:37.590 --> 00:02:39.250
+y los atacantes no esperan a que te pongas al día.
+
+00:02:39.710 --> 00:02:40.770
+La segunda es la productividad,
+
+00:02:41.130 --> 00:02:42.470
+ya que las aplicaciones que se quedan atrás
+
+00:02:42.470 --> 00:02:44.790
+privan a las personas de las nuevas funciones que podrán ahorrarles tiempo.
+
+00:02:45.170 --> 00:02:46.710
+La tercera es la que nadie presupuesta
+
+00:02:46.710 --> 00:02:48.450
+y son las horas que tu mejor personal detiene
+
+00:02:48.450 --> 00:02:50.370
+y pierde en supervisar actualizaciones rutinarias
+
+00:02:50.370 --> 00:02:51.890
+en lugar de construir algo útil.
+
+00:02:53.050 --> 00:02:55.090
+Para un equipo pequeño esto puede consumir una semana entera cada mes.
+
+00:02:55.890 --> 00:02:57.650
+Para una gran empresa es un trabajo de tiempo completo,
+
+00:02:57.730 --> 00:02:58.070
+a veces varia.
+
+00:02:58.370 --> 00:02:59.810
+Y hay un número más adelante en este episodio
+
+00:02:59.810 --> 00:03:01.490
+que te dirá si algo de esto realmente funciona,
+
+00:03:01.570 --> 00:03:02.230
+así que tenlo en cuenta.
+
+00:03:02.230 --> 00:03:04.750
+¿Dónde encaja Intune?
+
+00:03:05.330 --> 00:03:07.750
+Podrías pensar que Autopatch es solo un nombre nuevo para Intune,
+
+00:03:07.850 --> 00:03:09.670
+pero en realidad es una capa que se asienta sobre él.
+
+00:03:10.330 --> 00:03:11.790
+Esa diferencia importa más de lo que parece
+
+00:03:11.790 --> 00:03:13.970
+porque es lo primero que la mayoría de los principiantes entienden mal.
+
+00:03:14.310 --> 00:03:16.010
+Intune es la herramienta en la nube de Microsoft
+
+00:03:16.010 --> 00:03:17.050
+para administrar dispositivos.
+
+00:03:17.330 --> 00:03:19.530
+Es la sala de control donde los administradores inscriben laptops,
+
+00:03:19.650 --> 00:03:22.130
+envían configuraciones y deciden cómo deben comportarse las actualizaciones.
+
+00:03:22.570 --> 00:03:24.070
+Autopatch no reemplaza esa sala de control.
+
+00:03:24.410 --> 00:03:25.150
+Funciona dentro de ahí.
+
+00:03:25.470 --> 00:03:26.090
+La regla es simple.
+
+00:03:26.450 --> 00:03:27.990
+Un dispositivo debe estar inscrito en Intune
+
+00:03:27.990 --> 00:03:29.870
+antes de que Autopatch pueda gestionarlo en absoluto.
+
+00:03:29.870 --> 00:03:31.770
+Así que sin Intune hay Autopatch.
+
+00:03:32.250 --> 00:03:33.470
+Una vez que un dispositivo esté inscrito,
+
+00:03:33.530 --> 00:03:34.930
+el servicio se hace cargo de trayectualización.
+
+00:03:35.450 --> 00:03:37.550
+Si ya usas Intune, ya tienes gran parte del camino recorrido.
+
+00:03:38.170 --> 00:03:40.210
+Si no lo haces, Autopatch no es el lugar por donde empezar.
+
+00:03:40.730 --> 00:03:43.970
+Bajo la superficie, Autopatch se comunica con el sistema de identidad de Microsoft,
+
+00:03:44.090 --> 00:03:46.950
+la parte que rastrea quién y qué pertenece a tu organización,
+
+00:03:47.390 --> 00:03:49.030
+y utiliza algo llamado Microsoft Graph,
+
+00:03:49.110 --> 00:03:51.570
+la conexión que permite que los servicios de Microsoft trabajen juntos
+
+00:03:51.570 --> 00:03:54.310
+para crear los grupos correctos y asignar las reglas de actualización.
+
+00:03:54.310 --> 00:03:57.770
+Luego Intune lleva esas reglas a los dispositivos.
+
+00:03:58.610 --> 00:04:01.030
+Obtienes la automatización sin perder la base que la sustenta.
+
+00:04:01.430 --> 00:04:02.730
+La verdadera atención aquí es el control.
+
+00:04:03.010 --> 00:04:04.550
+Intune te entrega los diales manuales
+
+00:04:04.550 --> 00:04:07.150
+para que puedas decidir todo por ti mismo hasta el día y la hora
+
+00:04:07.150 --> 00:04:08.770
+exactos en que llega una actualización.
+
+00:04:09.370 --> 00:04:10.710
+Autopatch es la versión administrada
+
+00:04:10.710 --> 00:04:13.070
+donde Microsoft ajusta la mayoría de sus controles por usted
+
+00:04:13.070 --> 00:04:14.950
+y solo pide su opinión cuando es importante.
+
+00:04:15.470 --> 00:04:16.850
+Ninguna opción es superior en toda la situación.
+
+00:04:17.350 --> 00:04:20.130
+Una organización con requisitos inusuales podría preferir los controles manuales.
+
+00:04:20.550 --> 00:04:22.570
+Una empresa que solo quiere que las actualizaciones se gestionen en su alas.
+
+00:04:22.570 --> 00:04:25.430
+Y una vez que acepta que Autopatch es una capa,
+
+00:04:25.490 --> 00:04:28.190
+la siguiente pregunta obvia es ¿cómo funciona esa capa?
+
+00:04:28.670 --> 00:04:30.110
+La respuesta se reduce a un mecanismo
+
+00:04:30.110 --> 00:04:31.850
+y es la mejor idea de todo el servicio.
+
+00:04:32.750 --> 00:04:33.150
+Los anillos.
+
+00:04:33.610 --> 00:04:35.710
+Ahora llegamos a la parte que hace que Autopatch se siente inteligente.
+
+00:04:36.110 --> 00:04:37.750
+Las actualizaciones no llegan a todas las computadoras.
+
+00:04:37.910 --> 00:04:39.610
+Se envían en oleadas, un grupo a la vez.
+
+00:04:40.090 --> 00:04:41.450
+Así que si un parche llega defectuoso,
+
+00:04:41.550 --> 00:04:43.610
+solo afecta a unas pocas máquinas en lugar de a toda la empresa.
+
+00:04:43.950 --> 00:04:44.730
+Esas oleadas tienen uno.
+
+00:04:44.990 --> 00:04:45.970
+Se llaman anillos de despliegue.
+
+00:04:46.390 --> 00:04:48.870
+Cada grupo de Autopatch comienza con dos anillos ya establecidos.
+
+00:04:49.490 --> 00:04:51.290
+El primero es el anillo de prueba, su piloto,
+
+00:04:51.290 --> 00:04:53.790
+donde un pequeño conjunto de máquinas recibe la actualización primera.
+
+00:04:54.170 --> 00:04:55.150
+El segundo es el anillo final,
+
+00:04:55.410 --> 00:04:57.010
+el grupo amplio que solo recibe la actualización
+
+00:04:57.010 --> 00:04:58.570
+después de que ha superado todas las demás pruebas.
+
+00:04:58.810 --> 00:05:00.490
+No puede eliminar ni renombrar ninguno.
+
+00:05:00.830 --> 00:05:02.130
+Y necesita al menos dos anillos
+
+00:05:02.130 --> 00:05:04.330
+para que un despliegue gradual funcione porque un solo anillo
+
+00:05:04.330 --> 00:05:05.890
+no es gradual por definición.
+
+00:05:06.670 --> 00:05:08.490
+Si dos anillos parecen insuficientes puede crear mal.
+
+00:05:08.870 --> 00:05:11.390
+Un grupo de Autopatch admite hasta 15 anillos de despliegue,
+
+00:05:11.610 --> 00:05:13.670
+lo que deja espacio suficiente para organizar un despliegue
+
+00:05:13.670 --> 00:05:14.830
+en una gran organización.
+
+00:05:15.250 --> 00:05:16.910
+Más anillos significan un avance más lento y seguro.
+
+00:05:17.550 --> 00:05:19.330
+Menos anillos significa una cobertura más rápida
+
+00:05:19.330 --> 00:05:20.910
+con más dispositivos asumiendo riesgo a la vez.
+
+00:05:21.390 --> 00:05:22.390
+Usted decide ese equilibrio.
+
+00:05:22.850 --> 00:05:24.010
+Puede llenar esos anillos de dos maneras.
+
+00:05:24.310 --> 00:05:25.070
+La primera es dinámica,
+
+00:05:25.150 --> 00:05:26.470
+donde establece un porcentaje de servicio
+
+00:05:26.470 --> 00:05:28.570
+y distribuye los dispositivos entre los anillos por usted.
+
+00:05:28.950 --> 00:05:31.230
+Podría colocar el 5% de sus dispositivos en la primera oleada,
+
+00:05:31.350 --> 00:05:33.830
+luego el 15%, después el 30% y dejar el resto para el final.
+
+00:05:34.690 --> 00:05:35.550
+La segunda es asignada,
+
+00:05:35.930 --> 00:05:37.150
+donde coloca un grupo de dispositivos
+
+00:05:37.150 --> 00:05:38.550
+que usted eligió en un anillo específico,
+
+00:05:38.630 --> 00:05:40.050
+lo cual es útil cuando sabe exactamente
+
+00:05:40.050 --> 00:05:41.590
+qué máquinas deben probar una actualización.
+
+00:05:42.310 --> 00:05:43.930
+Puede combinar ambas con una excepción,
+
+00:05:43.930 --> 00:05:45.310
+ya que los anillos de prueba y final
+
+00:05:45.310 --> 00:05:46.650
+solo aceptan el enfoque asignado
+
+00:05:46.650 --> 00:05:48.650
+porque están destinados a ser pequeños y deliberados.
+
+00:05:48.650 --> 00:05:50.150
+Júntelo todo y se verá así.
+
+00:05:50.870 --> 00:05:52.370
+Un puñado de máquinas de prueba van primero,
+
+00:05:52.550 --> 00:05:54.330
+luego un grupo ligeramente mayor de usuarios pioneros,
+
+00:05:54.470 --> 00:05:55.530
+después el resto del departamento
+
+00:05:55.530 --> 00:05:56.370
+y finalmente todos.
+
+00:05:57.230 --> 00:05:58.550
+Si la actualización resulta fallida,
+
+00:05:58.650 --> 00:05:59.990
+lo descubrirán las máquinas de prueba
+
+00:05:59.990 --> 00:06:02.290
+y podrá frenar mucho antes de que llegue al laptop del jefe.
+
+00:06:03.270 --> 00:06:05.370
+Los anillos de grupo deciden el orden de las cosas
+
+00:06:05.370 --> 00:06:06.950
+y los grupos deciden quién forma parte
+
+00:06:06.950 --> 00:06:08.090
+de la conversación en primer lugar.
+
+00:06:08.390 --> 00:06:09.970
+Un grupo de Autopatch es un contenedor
+
+00:06:09.970 --> 00:06:11.770
+que agrupa identidades y reglas de actualización
+
+00:06:11.770 --> 00:06:12.610
+en una sola unidad
+
+00:06:12.610 --> 00:06:14.410
+y existe para que una empresa pueda copiar
+
+00:06:14.410 --> 00:06:15.850
+la forma en que está organizada realmente
+
+00:06:15.850 --> 00:06:18.010
+en lugar de forzar a todos en un mismo bloque.
+
+00:06:18.650 --> 00:06:21.030
+Si su equipo financiero necesita una implementación más lenta
+
+00:06:21.030 --> 00:06:22.930
+y seguramente su sucursal puede avanzar más rápido,
+
+00:06:23.170 --> 00:06:24.690
+le asigna cada uno su propio grupo de Autopatch
+
+00:06:24.690 --> 00:06:25.510
+con su propio ritmo.
+
+00:06:26.130 --> 00:06:27.170
+Sus kioscos en un almacén
+
+00:06:27.170 --> 00:06:28.510
+también podrían tener su propio grupo
+
+00:06:28.510 --> 00:06:29.330
+ya que a nadie le importa
+
+00:06:29.330 --> 00:06:30.730
+si un kiosco se reinicia a la hora de almuerzo.
+
+00:06:31.030 --> 00:06:31.470
+De esa manera,
+
+00:06:31.550 --> 00:06:32.410
+el proceso de actualización
+
+00:06:32.410 --> 00:06:34.090
+coincide con el funcionamiento real del negocio
+
+00:06:34.090 --> 00:06:35.310
+en lugar de obligar a cada departamento
+
+00:06:35.310 --> 00:06:36.050
+a seguir el mismo cronoló.
+
+00:06:36.510 --> 00:06:37.630
+Hay un límite que vale la pena conocer
+
+00:06:37.630 --> 00:06:38.110
+y es generoso.
+
+00:06:38.710 --> 00:06:39.810
+Una organización puede albergar
+
+00:06:39.810 --> 00:06:41.150
+hasta 300 grupos de Autopatch,
+
+00:06:41.350 --> 00:06:43.030
+cada uno ejecutando su propio conjunto de anillos
+
+00:06:43.030 --> 00:06:43.930
+y su propia programación.
+
+00:06:43.930 --> 00:06:45.990
+El punto no es crear 300 de ellos.
+
+00:06:46.590 --> 00:06:47.450
+El punto es que el servicio
+
+00:06:47.450 --> 00:06:48.390
+no le llevará a la contraria
+
+00:06:48.390 --> 00:06:49.590
+cuando su organización se complique,
+
+00:06:49.710 --> 00:06:51.390
+como siempre ocurre en las organizaciones reales.
+
+00:06:51.930 --> 00:06:52.970
+Este es el momento en que Autopatch
+
+00:06:52.970 --> 00:06:54.490
+deja de sentirse como una casilla de verificación
+
+00:06:54.490 --> 00:06:55.670
+y comienza a sentirse como un sistema
+
+00:06:55.670 --> 00:06:56.250
+que puede moldear.
+
+00:06:56.930 --> 00:06:57.830
+Verificaciones de preparación
+
+00:06:57.830 --> 00:06:59.330
+Una actualización solo sirve
+
+00:06:59.330 --> 00:07:01.090
+si el dispositivo realmente puede recibirla
+
+00:07:01.090 --> 00:07:02.730
+y esa es la pregunta que la gente olvida hacer.
+
+00:07:03.310 --> 00:07:04.470
+Una computadora portátil
+
+00:07:04.470 --> 00:07:05.530
+con una configuración enredada
+
+00:07:05.530 --> 00:07:06.750
+o una que no se ha conectado un mes
+
+00:07:06.750 --> 00:07:07.710
+puede ignorar silenciosamente
+
+00:07:07.710 --> 00:07:08.630
+cada parche que le envié.
+
+00:07:09.130 --> 00:07:10.010
+Autopatch maneja esto
+
+00:07:10.010 --> 00:07:11.090
+con verificaciones de preparación
+
+00:07:11.090 --> 00:07:11.770
+y existen dos tipos.
+
+00:07:12.130 --> 00:07:13.170
+El primer tipo se ejecuta
+
+00:07:13.170 --> 00:07:14.370
+antes de que un dispositivo se registre
+
+00:07:14.370 --> 00:07:15.310
+en una especie de examen de ingreso
+
+00:07:15.310 --> 00:07:16.310
+que confirma que la máquina a máquina
+
+00:07:16.310 --> 00:07:17.290
+cumple con requisitos básicos.
+
+00:07:17.430 --> 00:07:18.430
+El segundo tipo se ejecuta
+
+00:07:18.430 --> 00:07:19.650
+continuamente después del registro
+
+00:07:19.650 --> 00:07:20.730
+aproximadamente una vez al día
+
+00:07:20.730 --> 00:07:21.530
+para detectar problemas
+
+00:07:21.530 --> 00:07:22.190
+que surgen más tarde.
+
+00:07:22.530 --> 00:07:23.410
+Las verificaciones buscan
+
+00:07:23.410 --> 00:07:24.390
+un conjunto específico de elementos.
+
+00:07:24.730 --> 00:07:26.010
+Primero viene la versión de Windows
+
+00:07:26.010 --> 00:07:26.730
+y su edición.
+
+00:07:27.310 --> 00:07:27.950
+Luego está la pregunta
+
+00:07:27.950 --> 00:07:29.230
+de si la configuración de actualización
+
+00:07:29.230 --> 00:07:30.210
+se administra limpiamente
+
+00:07:30.210 --> 00:07:30.850
+a través de Intune
+
+00:07:30.850 --> 00:07:31.470
+o si está enredada
+
+00:07:31.470 --> 00:07:32.810
+con la antigua forma de directiva de grupo
+
+00:07:32.810 --> 00:07:35.170
+para bloquear la configuración de Windows
+
+00:07:35.170 --> 00:07:35.930
+lo cual Autopatch no.
+
+00:07:36.510 --> 00:07:37.610
+El dispositivo también debe llegar
+
+00:07:37.610 --> 00:07:38.730
+a los puntos de conexión de red
+
+00:07:38.730 --> 00:07:39.870
+que necesita y debe estar en línea
+
+00:07:39.870 --> 00:07:41.410
+que es la verificación más simple de todas.
+
+00:07:42.030 --> 00:07:43.090
+Cada dispositivo termina
+
+00:07:43.090 --> 00:07:44.090
+en uno de varios estados, claro.
+
+00:07:44.470 --> 00:07:45.310
+Los dispositivos registrados
+
+00:07:45.310 --> 00:07:46.290
+están listos o no listos.
+
+00:07:46.770 --> 00:07:47.990
+Los dispositivos que no superaron
+
+00:07:47.990 --> 00:07:48.710
+el examen de ingreso
+
+00:07:48.710 --> 00:07:50.330
+aparecen como requisitos previos fallidos
+
+00:07:50.330 --> 00:07:51.170
+y cualquier elemento
+
+00:07:51.170 --> 00:07:52.270
+que haya extraído del servicio
+
+00:07:52.270 --> 00:07:53.370
+aparece como excluido.
+
+00:07:53.790 --> 00:07:54.710
+Cuando falla una verificación
+
+00:07:54.710 --> 00:07:55.370
+no se queda débil.
+
+00:07:55.750 --> 00:07:56.510
+El servicio le indica
+
+00:07:56.510 --> 00:07:57.550
+qué falló y qué hacer al respecto.
+
+00:07:58.170 --> 00:07:59.390
+Un dispositivo que se desconecta
+
+00:07:59.390 --> 00:08:00.610
+constantemente de la red, por ejemplo,
+
+00:08:00.690 --> 00:08:01.670
+se marca para que pueda solucionar
+
+00:08:01.670 --> 00:08:03.010
+la conexión en lugar de preguntarse
+
+00:08:03.010 --> 00:08:04.310
+preguntarse por qué nunca se actualiza.
+
+00:08:05.190 --> 00:08:05.730
+Corrige el problema
+
+00:08:05.730 --> 00:08:06.890
+el dispositivo puede tardar hasta un día
+
+00:08:06.890 --> 00:08:07.910
+en aparecer como listo nuevamente.
+
+00:08:07.910 --> 00:08:09.130
+Suena lento,
+
+00:08:09.270 --> 00:08:10.230
+pero es mejor que descubrir
+
+00:08:10.230 --> 00:08:11.290
+meses después que una máquina
+
+00:08:11.290 --> 00:08:12.330
+perdía silenciosamente
+
+00:08:12.330 --> 00:08:12.970
+cada actualización
+
+00:08:12.970 --> 00:08:13.910
+mientras todos asumían
+
+00:08:13.910 --> 00:08:14.510
+que estaba bien.
+
+00:08:15.030 --> 00:08:15.690
+Las reglas de entrada
+
+00:08:15.690 --> 00:08:16.690
+son estrictas a propósito.
+
+00:08:16.970 --> 00:08:18.130
+Un dispositivo ya debe estar en Intune.
+
+00:08:18.550 --> 00:08:19.550
+Debe ser propiedad de la empresa,
+
+00:08:19.770 --> 00:08:20.950
+ya que los dispositivos personales
+
+00:08:20.950 --> 00:08:21.990
+o de los empleados están bloqueados.
+
+00:08:22.290 --> 00:08:23.470
+Debe haberse registrado en Intune
+
+00:08:23.470 --> 00:08:24.670
+en los últimos 28 días
+
+00:08:24.670 --> 00:08:25.910
+y debe estar en línea.
+
+00:08:26.710 --> 00:08:27.070
+Aún así,
+
+00:08:27.430 --> 00:08:28.330
+espere hasta 48 horas
+
+00:08:28.330 --> 00:08:29.830
+antes de que aparezca como registrado
+
+00:08:29.830 --> 00:08:31.310
+los informes.
+
+00:08:31.910 --> 00:08:32.690
+Un sistema de parches
+
+00:08:32.690 --> 00:08:33.310
+que no se puede ver
+
+00:08:33.310 --> 00:08:34.570
+es un sistema que no se puede confiar,
+
+00:08:34.570 --> 00:08:35.670
+por lo que los informes importan
+
+00:08:35.670 --> 00:08:36.810
+tanto como la automatización misma.
+
+00:08:36.810 --> 00:08:38.050
+Autopatch informa
+
+00:08:38.050 --> 00:08:38.930
+sobre las actualizaciones
+
+00:08:38.930 --> 00:08:40.030
+y el estado de sus dispositivos.
+
+00:08:40.230 --> 00:08:40.810
+Obtiene vistas
+
+00:08:40.810 --> 00:08:41.890
+para actualizaciones de calidad,
+
+00:08:42.030 --> 00:08:43.150
+actualizaciones de características,
+
+00:08:43.370 --> 00:08:44.190
+preparación de dispositivos
+
+00:08:44.190 --> 00:08:44.810
+y alertas de dispositivos.
+
+00:08:45.250 --> 00:08:46.170
+Y la vista de atendencia
+
+00:08:46.170 --> 00:08:47.490
+analiza en los últimos 90 días.
+
+00:08:48.050 --> 00:08:48.750
+Esa última parte
+
+00:08:48.750 --> 00:08:49.690
+es lo que le permite detectar
+
+00:08:49.690 --> 00:08:50.470
+una desviación lenta
+
+00:08:50.470 --> 00:08:51.530
+en lugar de sola instantánea.
+
+00:08:51.690 --> 00:08:52.430
+Las palabras de estado
+
+00:08:52.430 --> 00:08:53.030
+hacen gran parte
+
+00:08:53.030 --> 00:08:53.670
+del trabajo pesado.
+
+00:08:54.030 --> 00:08:54.690
+Actualizado significa
+
+00:08:54.690 --> 00:08:55.770
+que el dispositivo tiene actualidad.
+
+00:08:56.050 --> 00:08:56.930
+No actualizado significa
+
+00:08:56.930 --> 00:08:57.570
+que está atrasado
+
+00:08:57.570 --> 00:08:58.430
+o que se pone una actualización
+
+00:08:58.430 --> 00:08:58.990
+y nunca se aplicó.
+
+00:08:59.570 --> 00:09:00.310
+No listo significa
+
+00:09:00.310 --> 00:09:01.190
+que algo en el dispositivo
+
+00:09:01.190 --> 00:09:02.190
+requiere intervención humana
+
+00:09:02.190 --> 00:09:03.090
+antes de ponerse al día.
+
+00:09:03.590 --> 00:09:04.170
+Un administrador
+
+00:09:04.170 --> 00:09:05.050
+que lea estas tres palabras
+
+00:09:05.050 --> 00:09:05.790
+puede saber en segundos
+
+00:09:05.790 --> 00:09:06.730
+si el parque de dispositivos
+
+00:09:06.730 --> 00:09:07.210
+está sano
+
+00:09:07.210 --> 00:09:08.130
+decayendo silenciosamente.
+
+00:09:08.330 --> 00:09:08.910
+Un detalle honesto,
+
+00:09:08.950 --> 00:09:09.830
+los datos no son instantánea.
+
+00:09:10.390 --> 00:09:11.510
+Los dispositivos informan
+
+00:09:11.510 --> 00:09:12.750
+y Microsoft procesa
+
+00:09:12.750 --> 00:09:13.730
+esos informes en lotes,
+
+00:09:13.790 --> 00:09:14.350
+por lo que puede tomar
+
+00:09:14.350 --> 00:09:15.090
+hasta cuatro horas
+
+00:09:15.090 --> 00:09:15.910
+para que lo que ve
+
+00:09:15.910 --> 00:09:17.310
+coincida con la realidad.
+
+00:09:18.330 --> 00:09:18.770
+Es un espejo
+
+00:09:18.770 --> 00:09:19.550
+con un breve retraso,
+
+00:09:19.590 --> 00:09:20.190
+no una señal en vivo.
+
+00:09:20.650 --> 00:09:20.870
+Y ahora,
+
+00:09:20.970 --> 00:09:21.490
+el número que le pedí
+
+00:09:21.490 --> 00:09:22.130
+que tuviera presente.
+
+00:09:22.830 --> 00:09:23.870
+Autopatch tiene como objetivo
+
+00:09:23.870 --> 00:09:24.630
+mantener al menos
+
+00:09:24.630 --> 00:09:25.470
+el 95%
+
+00:09:25.470 --> 00:09:26.730
+de sus dispositivos actualizados
+
+00:09:26.730 --> 00:09:27.530
+con la última actualización
+
+00:09:27.530 --> 00:09:28.230
+de calidad de Windows
+
+00:09:28.230 --> 00:09:29.210
+y al menos el 90%
+
+00:09:29.210 --> 00:09:30.170
+de los dispositivos elegibles
+
+00:09:30.170 --> 00:09:30.990
+con una versión compatible
+
+00:09:30.990 --> 00:09:31.530
+de las aplicaciones
+
+00:09:31.530 --> 00:09:32.310
+de Microsoft 365.
+
+00:09:34.170 --> 00:09:35.130
+Objetivos propios del servicio
+
+00:09:35.130 --> 00:09:35.930
+y le dan algo concreto
+
+00:09:35.930 --> 00:09:36.530
+con lo que medir
+
+00:09:36.530 --> 00:09:37.250
+toda la propuesta.
+
+00:09:37.890 --> 00:09:38.670
+Sería difícil confiar
+
+00:09:38.670 --> 00:09:39.550
+en un servicio de parches
+
+00:09:39.550 --> 00:09:40.310
+que no puede mostrarle
+
+00:09:40.310 --> 00:09:41.090
+su propio marcador
+
+00:09:41.090 --> 00:09:42.610
+que actualiza.
+
+00:09:43.290 --> 00:09:43.850
+Servicio cubre
+
+00:09:43.850 --> 00:09:44.670
+una lista específica
+
+00:09:44.670 --> 00:09:45.030
+de elementos.
+
+00:09:45.650 --> 00:09:46.550
+Comience con las dos cargas
+
+00:09:46.550 --> 00:09:47.310
+de trabajo de Windows
+
+00:09:47.310 --> 00:09:47.790
+porque cubren
+
+00:09:47.790 --> 00:09:48.610
+la mayor parte del ritmo.
+
+00:09:49.070 --> 00:09:50.150
+Las actualizaciones de calidad
+
+00:09:50.150 --> 00:09:50.830
+son las pequeñas
+
+00:09:50.830 --> 00:09:51.750
+correcciones mensuales,
+
+00:09:51.810 --> 00:09:52.630
+los parches de seguridad
+
+00:09:52.630 --> 00:09:53.330
+y confiabilidad
+
+00:09:53.330 --> 00:09:54.670
+que llegan en horario predecible.
+
+00:09:55.410 --> 00:09:56.150
+Las actualizaciones
+
+00:09:56.150 --> 00:09:56.790
+de características
+
+00:09:56.790 --> 00:09:57.730
+son los grandes saltos
+
+00:09:57.730 --> 00:09:58.470
+de versión anuales
+
+00:09:58.470 --> 00:09:59.870
+que agregan capacidades nuevas reales
+
+00:09:59.870 --> 00:10:01.070
+y Autopatch administra ambas,
+
+00:10:01.170 --> 00:10:01.890
+solo que con cronogramas
+
+00:10:01.890 --> 00:10:02.250
+muy diferentes.
+
+00:10:02.250 --> 00:10:03.330
+Luego está el resto
+
+00:10:03.330 --> 00:10:04.190
+del software cotidiano.
+
+00:10:04.830 --> 00:10:05.490
+Los controladores
+
+00:10:05.490 --> 00:10:06.070
+y el firmware
+
+00:10:06.070 --> 00:10:06.670
+que es el software
+
+00:10:06.670 --> 00:10:07.570
+de bajo nivel integrado
+
+00:10:07.570 --> 00:10:08.370
+en el propio dispositivo
+
+00:10:08.370 --> 00:10:08.890
+o las aplicaciones
+
+00:10:08.890 --> 00:10:09.830
+de Microsoft 365,
+
+00:10:10.150 --> 00:10:11.010
+Microsoft Edge y Microsoft
+
+00:10:11.010 --> 00:10:11.850
+Edge y Microsoft Teams,
+
+00:10:11.930 --> 00:10:12.850
+todo esto forma parte del servicio.
+
+00:10:13.590 --> 00:10:14.230
+Los controladores
+
+00:10:14.230 --> 00:10:15.090
+pueden gestionarse
+
+00:10:15.090 --> 00:10:15.970
+automáticamente
+
+00:10:15.970 --> 00:10:16.730
+o retenerse
+
+00:10:16.730 --> 00:10:17.430
+para su revisión
+
+00:10:17.430 --> 00:10:18.010
+y puede aprobar
+
+00:10:18.010 --> 00:10:19.150
+un controlador específico
+
+00:10:19.150 --> 00:10:19.850
+para toda la empresa
+
+00:10:19.850 --> 00:10:20.690
+cuando lo necesite,
+
+00:10:20.990 --> 00:10:21.530
+lo cual es útil
+
+00:10:21.530 --> 00:10:22.730
+cuando un controlador defectuoso
+
+00:10:22.730 --> 00:10:23.450
+podría inutilizar
+
+00:10:23.450 --> 00:10:24.610
+todo un modelo de portátil.
+
+00:10:25.370 --> 00:10:26.210
+El extra destacado
+
+00:10:26.210 --> 00:10:26.990
+se llama Hot Patch
+
+00:10:26.990 --> 00:10:28.230
+que normalmente requiere
+
+00:10:28.230 --> 00:10:29.070
+un reinicio mensual
+
+00:10:29.070 --> 00:10:30.230
+por actualización de seguridad
+
+00:10:30.230 --> 00:10:31.150
+y un reinicio interrumpe
+
+00:10:31.150 --> 00:10:31.450
+la tarde.
+
+00:10:31.950 --> 00:10:32.710
+Hot Patch instala
+
+00:10:32.710 --> 00:10:33.330
+esa actualización
+
+00:10:33.330 --> 00:10:34.090
+de seguridad mensual
+
+00:10:34.090 --> 00:10:34.950
+sin obligar al dispositivo
+
+00:10:34.950 --> 00:10:35.450
+a reiniciarse.
+
+00:10:36.090 --> 00:10:36.490
+Para cualquiera
+
+00:10:36.490 --> 00:10:36.890
+que haya visto
+
+00:10:36.890 --> 00:10:37.990
+una sala llena de portátiles
+
+00:10:37.990 --> 00:10:39.090
+a los que se les pide reiniciar
+
+00:10:39.090 --> 00:10:40.050
+en el por momento posible,
+
+00:10:40.270 --> 00:10:40.950
+ese detalle supone
+
+00:10:40.950 --> 00:10:41.470
+un cambio real
+
+00:10:41.470 --> 00:10:42.350
+en la jornada laboral.
+
+00:10:42.930 --> 00:10:43.430
+Sí que eso cubre
+
+00:10:43.430 --> 00:10:44.050
+el funcionamiento,
+
+00:10:44.230 --> 00:10:44.730
+desde las oleadas
+
+00:10:44.730 --> 00:10:45.330
+de actualizaciones
+
+00:10:45.330 --> 00:10:46.090
+hasta las comprobaciones
+
+00:10:46.090 --> 00:10:46.470
+que mantienen
+
+00:10:46.470 --> 00:10:47.230
+los dispositivos al día.
+
+00:10:47.450 --> 00:10:47.810
+Lo que queda
+
+00:10:47.810 --> 00:10:48.790
+es el aspecto práctico,
+
+00:10:49.110 --> 00:10:49.610
+empezando por
+
+00:10:49.610 --> 00:10:50.230
+¿quién puede utilizar
+
+00:10:50.230 --> 00:10:50.890
+todo esto?
+
+00:10:51.770 --> 00:10:52.330
+¿Quién lo obtiene?
+
+00:10:52.690 --> 00:10:53.130
+Autopatch
+
+00:10:53.130 --> 00:10:53.610
+no se activa
+
+00:10:53.610 --> 00:10:54.330
+de forma gratuita
+
+00:10:54.330 --> 00:10:54.970
+en cualquier máquina
+
+00:10:54.970 --> 00:10:55.310
+con Windows.
+
+00:10:55.630 --> 00:10:56.110
+Viene incluido
+
+00:10:56.110 --> 00:10:56.910
+con ciertas licencias
+
+00:10:56.910 --> 00:10:57.690
+empresariales
+
+00:10:57.690 --> 00:10:58.690
+y esa lista ha crecido
+
+00:10:58.690 --> 00:10:59.270
+desde que se lanzó
+
+00:10:59.270 --> 00:10:59.670
+el servicio.
+
+00:11:00.110 --> 00:11:00.550
+Hoy en día
+
+00:11:00.550 --> 00:11:01.130
+está incluido
+
+00:11:01.130 --> 00:11:02.150
+en Microsoft 365
+
+00:11:02.150 --> 00:11:03.250
+Business Premium
+
+00:11:03.250 --> 00:11:04.310
+con Windows 10 y 11
+
+00:11:04.310 --> 00:11:05.610
+Education A3 o A5
+
+00:11:05.610 --> 00:11:07.110
+y con Windows 10 y 11
+
+00:11:07.110 --> 00:11:08.350
+Enterprise E3 o E5
+
+00:11:08.350 --> 00:11:08.950
+que se incluyen
+
+00:11:08.950 --> 00:11:09.390
+en los planes
+
+00:11:09.390 --> 00:11:10.690
+Microsoft 365
+
+00:11:10.690 --> 00:11:12.510
+F3, E3 o E5.
+
+00:11:13.530 --> 00:11:13.990
+También existe
+
+00:11:13.990 --> 00:11:14.370
+una versión
+
+00:11:14.370 --> 00:11:15.570
+VDA E3 o E5
+
+00:11:15.570 --> 00:11:15.950
+que cubre
+
+00:11:15.950 --> 00:11:16.590
+las configuraciones
+
+00:11:16.590 --> 00:11:17.210
+de escritorio virtual
+
+00:11:17.210 --> 00:11:18.110
+donde el escritorio de Windows
+
+00:11:18.110 --> 00:11:18.930
+se ejecuta en un servidor
+
+00:11:18.930 --> 00:11:19.670
+en lugar de buena física.
+
+00:11:20.130 --> 00:11:20.790
+La historia breve.
+
+00:11:21.230 --> 00:11:21.630
+Autopatch
+
+00:11:21.630 --> 00:11:22.950
+llegó en julio de 2022
+
+00:11:22.950 --> 00:11:24.310
+para Windows Enterprise E3
+
+00:11:24.310 --> 00:11:25.250
+y versiones superiores.
+
+00:11:25.970 --> 00:11:26.210
+Luego,
+
+00:11:26.370 --> 00:11:27.510
+en abril de 2025,
+
+00:11:27.670 --> 00:11:28.310
+Microsoft lo abrió
+
+00:11:28.310 --> 00:11:29.010
+a Business Premium
+
+00:11:29.010 --> 00:11:30.430
+y a A3 y superiores,
+
+00:11:30.810 --> 00:11:31.210
+lo que atrajo
+
+00:11:31.210 --> 00:11:31.650
+a muchas más
+
+00:11:31.650 --> 00:11:32.710
+organizaciones pequeñas.
+
+00:11:33.670 --> 00:11:34.110
+Si su empresa
+
+00:11:34.110 --> 00:11:34.510
+ya paga
+
+00:11:34.510 --> 00:11:35.490
+por una de esas licencias,
+
+00:11:35.590 --> 00:11:35.930
+es posible
+
+00:11:35.930 --> 00:11:36.830
+que haya tenido derecho
+
+00:11:36.830 --> 00:11:37.730
+a esto durante un tiempo
+
+00:11:37.730 --> 00:11:38.330
+sin saberlo.
+
+00:11:38.790 --> 00:11:39.390
+Hay un pequeño detalle
+
+00:11:39.390 --> 00:11:40.150
+que vale la pena conocer.
+
+00:11:40.510 --> 00:11:40.910
+La capacidad
+
+00:11:40.910 --> 00:11:41.410
+de presentar
+
+00:11:41.410 --> 00:11:41.890
+una solicitud
+
+00:11:41.890 --> 00:11:42.250
+de soporte
+
+00:11:42.250 --> 00:11:42.870
+al equipo de servicio
+
+00:11:42.870 --> 00:11:43.270
+de Autopatch
+
+00:11:43.270 --> 00:11:43.810
+está reservada
+
+00:11:43.810 --> 00:11:45.090
+para los niveles E3 y F3.
+
+00:11:45.470 --> 00:11:46.030
+Todos los demás
+
+00:11:46.030 --> 00:11:46.750
+siguen obteniendo
+
+00:11:46.750 --> 00:11:47.430
+la automatización
+
+00:11:47.430 --> 00:11:48.130
+y los informes,
+
+00:11:48.290 --> 00:11:49.430
+solo que sin esa línea directa
+
+00:11:49.430 --> 00:11:50.390
+con los ingenieros de servicio.
+
+00:11:50.890 --> 00:11:51.510
+Los beneficios.
+
+00:11:51.950 --> 00:11:52.930
+Si eliminamos el marketing,
+
+00:11:53.210 --> 00:11:53.710
+los beneficios
+
+00:11:53.710 --> 00:11:54.090
+se resumen
+
+00:11:54.090 --> 00:11:55.210
+en las pocas ventajas reales.
+
+00:11:55.810 --> 00:11:56.190
+La primera
+
+00:11:56.190 --> 00:11:56.750
+es la seguridad,
+
+00:11:57.010 --> 00:11:57.490
+ya que mantener
+
+00:11:57.490 --> 00:11:58.250
+Windows actualizado
+
+00:11:58.250 --> 00:11:59.130
+cierra las vulnerabilidades
+
+00:11:59.130 --> 00:11:59.550
+conocidas
+
+00:11:59.550 --> 00:12:00.070
+y es más difícil
+
+00:12:00.070 --> 00:12:00.890
+entrar por rechazada.
+
+00:12:01.090 --> 00:12:01.410
+La segunda
+
+00:12:01.410 --> 00:12:02.110
+es la productividad,
+
+00:12:02.510 --> 00:12:03.010
+porque las personas
+
+00:12:03.010 --> 00:12:03.890
+obtienen nuevas funciones
+
+00:12:03.890 --> 00:12:04.750
+a medida que se lanzan,
+
+00:12:04.850 --> 00:12:05.650
+en lugar de meses después
+
+00:12:05.650 --> 00:12:06.130
+que los demás.
+
+00:12:06.470 --> 00:12:07.450
+La tercera es el tiempo
+
+00:12:07.450 --> 00:12:08.550
+y es la que más notan
+
+00:12:08.550 --> 00:12:09.330
+los administradores.
+
+00:12:09.690 --> 00:12:10.750
+Las actualizaciones rutinarias
+
+00:12:10.750 --> 00:12:11.730
+dejan de consumir la semana,
+
+00:12:11.830 --> 00:12:12.510
+lo que libera a personas
+
+00:12:12.510 --> 00:12:13.330
+capacitadas para trabajar
+
+00:12:13.330 --> 00:12:13.730
+en las cosas
+
+00:12:13.730 --> 00:12:14.350
+que realmente necesitan.
+
+00:12:14.490 --> 00:12:15.110
+Luego está el aspecto
+
+00:12:15.110 --> 00:12:15.630
+de la infraestructura.
+
+00:12:19.430 --> 00:12:22.930
+Y empezar es más rápido
+
+00:12:22.930 --> 00:12:23.470
+que construir
+
+00:12:23.470 --> 00:12:24.450
+toda la infraestructura
+
+00:12:24.450 --> 00:12:24.990
+a usted mismo.
+
+00:12:25.690 --> 00:12:26.610
+Como las actualizaciones
+
+00:12:26.610 --> 00:12:27.450
+viajan en secuencia
+
+00:12:27.450 --> 00:12:28.050
+con el servicio
+
+00:12:28.050 --> 00:12:28.890
+monitoreando señales
+
+00:12:28.890 --> 00:12:29.430
+de fiabilidad,
+
+00:12:29.530 --> 00:12:30.230
+los usuarios finales
+
+00:12:30.230 --> 00:12:31.470
+tienen menos fallas inesperadas,
+
+00:12:31.570 --> 00:12:32.050
+lo que significa
+
+00:12:32.050 --> 00:12:32.550
+menos tickets
+
+00:12:32.550 --> 00:12:33.590
+de soporte técnico urgente.
+
+00:12:34.230 --> 00:12:34.910
+Nada de su magia.
+
+00:12:35.310 --> 00:12:35.850
+Es el mismo trabajo
+
+00:12:35.850 --> 00:12:36.650
+de aplicación de parches
+
+00:12:36.650 --> 00:12:37.490
+realizado por un servicio
+
+00:12:37.490 --> 00:12:38.310
+que nunca se cansa de hacer.
+
+00:12:39.030 --> 00:12:39.610
+Lo que no hace.
+
+00:12:40.190 --> 00:12:40.690
+Una herramienta
+
+00:12:40.690 --> 00:12:41.170
+que hace de todo
+
+00:12:41.170 --> 00:12:42.230
+generalmente no hace nada bien,
+
+00:12:42.330 --> 00:12:42.990
+así que es justo decir
+
+00:12:42.990 --> 00:12:44.050
+lo que Autopache excluye.
+
+00:12:44.670 --> 00:12:45.190
+No reemplace.
+
+00:12:45.830 --> 00:12:46.870
+Aún necesita Intune
+
+00:12:46.870 --> 00:12:47.370
+como base
+
+00:12:47.370 --> 00:12:48.330
+y los dispositivos
+
+00:12:48.330 --> 00:12:48.970
+deben inscribirse
+
+00:12:48.970 --> 00:12:49.490
+allí primero.
+
+00:12:50.050 --> 00:12:50.450
+Autopache
+
+00:12:50.450 --> 00:12:51.070
+es la automatización
+
+00:12:51.070 --> 00:12:51.710
+sobre esta base,
+
+00:12:51.850 --> 00:12:52.770
+nunca un producto independiente.
+
+00:12:53.090 --> 00:12:54.450
+Su alcance también es específico.
+
+00:12:54.530 --> 00:12:55.510
+Está diseñado para Windows,
+
+00:12:55.610 --> 00:12:56.070
+las aplicaciones
+
+00:12:56.070 --> 00:12:56.910
+en Microsoft 365,
+
+00:12:57.410 --> 00:12:57.850
+Edge y Teams.
+
+00:12:58.110 --> 00:12:58.950
+Otras aplicaciones
+
+00:12:58.950 --> 00:13:00.030
+y otros sistemas operativos
+
+00:13:00.030 --> 00:13:01.050
+quedan fuera de su alcance,
+
+00:13:01.170 --> 00:13:02.310
+por lo que actualizará
+
+00:13:02.310 --> 00:13:03.310
+todo su entorno de software,
+
+00:13:03.430 --> 00:13:04.830
+solo la parte de Microsoft.
+
+00:13:05.450 --> 00:13:06.230
+Si su empresa ejecuta
+
+00:13:06.230 --> 00:13:07.050
+mucho software de terceros,
+
+00:13:07.130 --> 00:13:07.730
+seguirán necesitando
+
+00:13:07.730 --> 00:13:08.270
+otra solución
+
+00:13:08.270 --> 00:13:09.070
+para cubrir esas brechas.
+
+00:13:09.570 --> 00:13:10.110
+También establece
+
+00:13:10.110 --> 00:13:10.570
+límites, claro.
+
+00:13:10.930 --> 00:13:11.810
+Los equipos personales
+
+00:13:11.810 --> 00:13:12.270
+y los traídos
+
+00:13:12.270 --> 00:13:12.810
+por los empleados
+
+00:13:12.810 --> 00:13:13.630
+quedan fuera a propósito,
+
+00:13:13.710 --> 00:13:14.250
+lo que la convierte
+
+00:13:14.250 --> 00:13:14.750
+en una herramienta
+
+00:13:14.750 --> 00:13:15.630
+para dispositivos corporales.
+
+00:13:15.750 --> 00:13:16.410
+Y los informes
+
+00:13:16.410 --> 00:13:17.190
+más detallados
+
+00:13:17.190 --> 00:13:18.190
+junto con las protecciones
+
+00:13:18.190 --> 00:13:19.810
+adaptadas a su población específica
+
+00:13:19.810 --> 00:13:21.150
+dependen de que los dispositivos
+
+00:13:21.150 --> 00:13:21.830
+compartan datos
+
+00:13:21.830 --> 00:13:22.430
+de diagnóstico
+
+00:13:22.430 --> 00:13:23.050
+a nivel requerido.
+
+00:13:23.190 --> 00:13:24.090
+Si esos datos no fluyen,
+
+00:13:24.190 --> 00:13:24.630
+obtendrá menos
+
+00:13:24.630 --> 00:13:25.430
+de su capacidad entera.
+
+00:13:25.730 --> 00:13:26.190
+Por último,
+
+00:13:26.450 --> 00:13:27.010
+esos dos números
+
+00:13:27.010 --> 00:13:28.090
+mencionados anteriormente,
+
+00:13:28.210 --> 00:13:29.930
+el 95% y el 90%,
+
+00:13:29.930 --> 00:13:30.850
+son los objetivos
+
+00:13:30.850 --> 00:13:31.590
+propios del servicio.
+
+00:13:31.950 --> 00:13:32.470
+Son una meta
+
+00:13:32.470 --> 00:13:33.150
+a la que apuntar,
+
+00:13:33.290 --> 00:13:33.810
+no una promesa
+
+00:13:33.810 --> 00:13:34.810
+de que su flota en particular
+
+00:13:34.810 --> 00:13:35.470
+los alcanzará.
+
+00:13:36.210 --> 00:13:36.970
+La versión resumida.
+
+00:13:37.250 --> 00:13:38.190
+Aquí tiene la versión resumida
+
+00:13:38.190 --> 00:13:38.550
+para que...
+
+00:13:38.550 --> 00:13:39.870
+Windows Auto Patch
+
+00:13:39.870 --> 00:13:40.430
+es un servicio
+
+00:13:40.430 --> 00:13:40.830
+en la nube
+
+00:13:40.830 --> 00:13:41.330
+que mantiene
+
+00:13:41.330 --> 00:13:42.410
+actualizados Windows,
+
+00:13:42.550 --> 00:13:43.110
+las aplicaciones
+
+00:13:43.110 --> 00:13:44.210
+de Microsoft 365,
+
+00:13:44.630 --> 00:13:45.230
+Edge y Teams,
+
+00:13:45.230 --> 00:13:46.470
+desplegando esas actualizaciones
+
+00:13:46.470 --> 00:13:46.910
+en anillos
+
+00:13:46.910 --> 00:13:48.090
+para que un parche defectuoso
+
+00:13:48.090 --> 00:13:49.250
+afecte a pocos equipos primero
+
+00:13:49.250 --> 00:13:50.450
+verificando si cada dispositivo
+
+00:13:50.450 --> 00:13:51.430
+es apto para actualizarse
+
+00:13:51.430 --> 00:13:52.050
+e informando
+
+00:13:52.050 --> 00:13:52.490
+para que vea
+
+00:13:52.490 --> 00:13:53.030
+qué sucedió.
+
+00:13:54.050 --> 00:13:54.770
+¿Funciona sobre Intune
+
+00:13:54.770 --> 00:13:55.370
+nunca en su lugar?
+
+00:13:55.850 --> 00:13:56.630
+Solo dejo una pregunta
+
+00:13:56.630 --> 00:13:57.490
+sobre la cual reflexionar.
+
+00:13:58.130 --> 00:13:59.090
+Si la aplicación de parches
+
+00:13:59.090 --> 00:14:00.150
+fuera totalmente automática
+
+00:14:00.150 --> 00:14:00.570
+e invisible,
+
+00:14:00.810 --> 00:14:01.650
+¿qué haría su equipo de TI
+
+00:14:01.650 --> 00:14:02.730
+con el tiempo que recuperaría?
+
+00:14:03.050 --> 00:14:03.790
+Si desea mantener
+
+00:14:03.790 --> 00:14:05.130
+la nube de Microsoft sencilla,
+
+00:14:05.290 --> 00:14:06.810
+suscríbase a M365FM
+
+00:14:06.810 --> 00:14:07.550
+donde damos sentido
+
+00:14:07.550 --> 00:14:08.150
+a las herramientas
+
+00:14:08.150 --> 00:14:08.570
+que definen
+
+00:14:08.570 --> 00:14:09.350
+cómo trabajamos.

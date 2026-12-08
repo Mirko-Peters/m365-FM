@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-28
 topics: [power-bi, copilot-in-power-bi, dax, semantic-model]
+video: ktDZ_8iLMcE
+video_title: "Copilot vs Developer Who Really Wins in Power BI Data Modeling, DAX and Dashboard Design"
+video_date: 2026-10-30
 keypoints:
   - "Microsoft's documentation describes AI as help for authoring, DAX, summaries and chat. It makes no forecast about jobs or replacement."
   - "Copilot works better when model owners prepare the semantic model with AI instructions, verified answers and data schemas, which is human modeling work."

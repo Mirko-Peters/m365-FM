@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-15
 topics: [copilot-control-system, agent-registry, agent-sprawl, shadow-ai]
+video: 9ISwI2RYaAA
+video_title: "How to Manage Microsoft 365 Copilot Agents Like a Pro"
+video_date: 2026-10-28
 keypoints:
   - "The registry is under Agents > All agents > Registry in the Microsoft 365 admin center and lists agents available to your organization."
   - "Start with the summary tiles: Total agents, Agents without owners, Unmanaged agents and Agents at risk."

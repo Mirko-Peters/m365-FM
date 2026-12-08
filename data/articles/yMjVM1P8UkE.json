@@ -1,0 +1,154 @@
+{
+ "en": {
+  "html": "<p>Azure Migrate is free, and it can show you what your own servers really cost you. That sounds simple, but the hard part of a cloud migration usually happens before anyone opens the cloud portal: someone has to document what exists and what is connected to what.</p>\n<p>This guide walks through how Azure Migrate works, from discovery and assessment to dependency mapping, copying methods and wave-based moves, and which mistakes to avoid along the way.</p>\n\n<h2>What Azure Migrate Is and What It Covers</h2>\n<p>Azure Migrate is a free Microsoft service that helps you decide on, plan and carry out a move to Azure. It looks at what you run today and tells you whether any of it is ready for the cloud. It then estimates roughly what the move will cost and helps you carry it out with as little downtime and risk as possible. That last part matters more than it sounds: a migration is more than a copy job, because the systems you move keep serving real people while you work.</p>\n<p>The scope is broader than many expect. Microsoft built it for servers, databases, web apps, virtual desktops and large on-premises data transfers. For the largest data volumes there is a separate product called Azure Data Box. In this context, a server is simply a computer that runs something, and on-premises means machines in your own building or rented space rather than in a Microsoft datacenter.</p>\n<h3>What it costs</h3>\n<p>The Azure Migrate service itself is free to use. You still pay for the Azure resources you eventually consume, since you are renting computing capacity in the cloud, and some integrated third-party tools charge their own fees. But discovery, assessment and planning, the steps that protect you from expensive mistakes, cost nothing.</p>\n<h3>Who it is for</h3>\n<p>The name may suggest software built only for huge enterprises, but the same service that helps a large company plan its exit from a datacenter also supports a small team moving a handful of servers. The work of finding out what you have does not change with size.</p>\n<h3>Three phases</h3>\n<p>The whole journey breaks down into three phases: decide, plan and execute. You decide by discovering your inventory, you plan by assessing readiness, sizing and cost, and you execute with the actual move.</p>\n\n<h2>Discovery: Finding Out What You Actually Own</h2>\n<p>The journey begins with a question that catches almost everyone off guard: what exactly do you own? Most teams believe they know their estate. Then they run a discovery and find servers nobody can name, running things nobody remembers setting up. This is not a failure of the team. Environments grow quietly over years, and the people who built them have often moved on. Discovery is simply the step that replaces memory with real data, so you plan based on facts instead of guesses.</p>\n<h3>The Azure Migrate appliance</h3>\n<p>Microsoft's recommended method is the Azure Migrate appliance. It sounds technical, but it is essentially a small virtual machine that you start in your own datacenter. It collects two things: how each server is configured and how heavily it is used. It sends this information to Azure on its own and keeps it updated, so your picture stays current.</p>\n<p>A single appliance can discover up to 10,000 servers on 10 vCenter servers, 5,000 servers on 300 Hyper-V hosts, or 1,000 physical servers. You do not need to master those platform names; the concept is simply that one small helper can take the inventory of an entire datacenter. It records what each machine is made of, such as processor, memory and disks, and observes how heavily those components are used over time. Each appliance registers with a single project, which keeps reporting tidy, and one project can contain several appliances, so a sprawling infrastructure is not a problem.</p>\n<h3>Alternatives to the appliance</h3>\n<ul>\n<li>If your network is locked down and has no internet connection, the Azure Migrate Collector takes a quick one-time snapshot instead of sending continuous data.</li>\n<li>If you already keep a clean list of your machines, you can import it from a spreadsheet and skip scanning entirely.</li>\n</ul>\n\n<h2>Assessment: Readiness, Sizing and Cost</h2>\n<p>Once you know what you have, the next question is the one that keeps finance teams awake at night: is any of it ready for the cloud, and what will it cost? An assessment answers three questions in a fixed order. First, is the workload ready for Azure? Second, what size should it be? Third, what will it cost per month?</p>\n<p>The order matters. If something fails the readiness check, it is flagged as unsuitable and receives neither a size nor a price. There is no point pricing a machine that cannot move as it is. Assessments come in several variants depending on what you are moving, including simple servers, SQL databases, web apps and a VMware-specific path. The tool picks the right type once it knows what you have. The habit it encourages is what counts: assess first, then move.</p>\n<h3>As-is versus performance-based sizing</h3>\n<p>Sizing is where many beginners stumble, because there are two ways to do it. As-is sizing copies your current setup one to one. That sounds safe, but it also copies your waste: if a server has used only a fraction of its capacity for years, you keep paying for the full amount. Performance-based sizing looks at what the machine actually uses. Microsoft recommends this method, so you do not pay for capacity you will never use.</p>\n<p>The tool samples each server's performance at fine intervals: every 20 seconds for VMware, every 30 seconds for Hyper-V and every 5 minutes for physical servers. It aggregates these samples into data points, keeps them for a month, sorts them and picks a value for sizing. Choose the 95th percentile and you ignore occasional spikes; choose the 99th and they are included.</p>\n<h3>The comfort factor</h3>\n<p>On top of that sits the comfort factor, a buffer for the real world. Say a machine has 10 cores but only ever uses 20 percent of them. On paper, two cores would be enough. Add a comfort factor of two and you get four cores, which leaves room for busy months or future growth. That single number is often the difference between a defensible cloud bill and an indefensible one.</p>\n<h3>Cost options and the business case</h3>\n<p>The assessment lets you specify whether you pay standard pay-as-you-go prices or negotiated terms. It factors in options such as 1- or 3-year reservations and Azure Hybrid Benefit, which lets you reuse existing licenses instead of buying new ones. There is also a broader view called the business case. It compares the total cost of running on-premises with running in Azure, year by year, and shows how you move from upfront hardware spending to monthly charges for actual usage.</p>\n<p>One more point that is easy to miss: an assessment is a snapshot and can go stale almost immediately. Repeat it regularly rather than framing the first report and treating it as final.</p>\n\n<h2>Dependency Analysis: Servers Rarely Live Alone</h2>\n<p>Sizing a single server is straightforward. The trap is that servers are almost never truly alone. Picture a web server that handles sign-in for an entire department. You assess it, it is ready, the size fits, the price is right, so you move it to Azure over the weekend. On Monday morning nobody can log in, because the web server depends on an authentication server that stayed on-premises. Nothing was technically broken; you simply moved one half of a pair.</p>\n<p>Dependency analysis exists to prevent exactly that. It watches which servers talk to each other, so you can see which belong together and move them as a unit instead of separating them by accident.</p>\n<h3>Agentless dependency analysis</h3>\n<p>The version Microsoft recommends is agentless dependency analysis. Despite the complicated name, the idea is simple: no software has to be installed on the servers. It observes incoming and outgoing network connections every five minutes and builds a map from them. These connections are grouped into applications, so instead of a confusing list of machine names, you see how your systems depend on one another.</p>\n<p>The payoff does not show up in any spreadsheet, but it is huge. You avoid unforeseen outages and you avoid discovering hidden connections the hard way, at the worst possible moment, in front of everyone.</p>\n\n<h2>Agentless vs. Agent-Based Migration</h2>\n<p>By now you know what is in your environment, what it will cost and what should move together. The next decision is how the servers get copied, and there are two paths.</p>\n<h3>Agentless</h3>\n<p>Agentless means nothing is installed on the server being moved. For VMware, the same appliance you used for discovery also handles the copying. It uses snapshots, which are a quick image of the system at a point in time, plus change tracking that copies only the parts that changed. For Hyper-V, the work happens on the host, the physical machine your virtual machines run on. This is Microsoft's recommended method for most VMware and Hyper-V cases, precisely because you do not have to touch the servers themselves.</p>\n<h3>Agent-based</h3>\n<p>The second path is agent-based. A small piece of software, an agent, is installed once on each server, together with a separate replication appliance that handles the transfer. It is a bit more work, but it reaches places the agentless path cannot. That is why it is common in mixed environments where old physical servers sit next to newer virtual ones.</p>\n<p>There are four cases where you will need it instead:</p>\n<ol>\n<li>The prerequisites for agentless migration are not met, for example because snapshots or change tracking are unavailable or access is locked down.</li>\n<li>The server runs an operating system that cannot be prepared for the cloud agentlessly.</li>\n<li>There is an unusual disk or boot configuration.</li>\n<li>The server does not run on VMware or Hyper-V at all, which includes physical machines and servers hosted with other cloud providers.</li>\n</ol>\n<p>Think of it as a trade-off. Agentless is the simpler, automated option and fits the standard case. Agent-based reaches everything else and gives you more control per machine, at the cost of installing and maintaining an agent on every server you move. Both are valid; the choice depends on what you actually run.</p>\n\n<h2>Moving in Waves Instead of One Big Bang</h2>\n<p>A wave is simply a group of applications and workloads that you migrate together. Instead of trying to move everything in one stressful weekend, you split the estate into batches. You move one batch, learn from it and apply those lessons to the next. Microsoft's guidance is clear: moving in waves beats trying to plan everything perfectly up front, because each wave teaches you something a plan cannot.</p>\n<h3>Planning a wave in three steps</h3>\n<ol>\n<li><strong>Group</strong> things with shared dependencies or business requirements, so related parts migrate together.</li>\n<li><strong>Sequence</strong> the waves by deciding what goes early and what goes late, depending on how critical and how complex each component is.</li>\n<li><strong>Run independent waves in parallel</strong> where it is safe, so the overall program moves faster without extra risk.</li>\n</ol>\n<h3>Getting the order right</h3>\n<p>The order makes the difference between a calm migration and a chaotic one. A wrong sequence means mistakes land on a production system real users rely on. A sensible approach looks like this:</p>\n<ul>\n<li>Start with simpler, lower-risk workloads so your team gains confidence before anything important is at stake.</li>\n<li>Move development and test environments before production, giving you a safe place to rehearse.</li>\n<li>Schedule your most critical systems for later, once the process is proven.</li>\n<li>Include one or two genuinely complex workloads in early waves, so hard problems surface while the stakes are still low.</li>\n</ul>\n<p>If you would rather not build the plan by hand, Azure Migrate can propose waves for you. It combines your inventory, dependencies and assessment data, then scores each workload from 0 to 100 for migration priority. You get back a recommended sequence with a confidence level and a risk note. You still make the final decision, but you do not start from zero.</p>\n\n<h2>The Azure Migrate Hub and Its Tools</h2>\n<p>Everything lives in one place, called the Azure Migrate hub. Think of it as a single front door, so you do not have to juggle five different ones to complete a task. It is a central portal where you start, run and track the entire journey from the first discovery scan to the last step.</p>\n<p>Underneath, a small set of tools handles specific jobs:</p>\n<ul>\n<li><strong>Discovery &amp; Assessment</strong> covers scanning and reporting, spanning the decide and plan phases.</li>\n<li><strong>Migrate &amp; Modernize</strong> performs the actual server copying and covers execution.</li>\n<li>For databases, there are the Data Migration Assistant and the Azure Database Migration Service.</li>\n<li>For web apps, there is the App Service Migration Assistant.</li>\n<li>For very large data volumes where the internet would be too slow, Azure Data Box ships the data physically.</li>\n</ul>\n<p>You are not limited to Microsoft tools either. A range of partner tools integrates into the same hub, so you can combine what suits your situation. A migration is hard enough without having to learn five unrelated products to manage it, which is why seeing the whole migration on one screen, instead of in a maze, is the core idea.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<p>Whether a migration runs smoothly or painfully usually comes down to a short list of mistakes.</p>\n<ul>\n<li><strong>Migrating blind.</strong> Skipping discovery and assessment and going straight to the move feels faster, but leaves you surprised by costs and outages you could have predicted.</li>\n<li><strong>As-is sizing.</strong> If a machine has been oversized for years, a one-to-one copy carries the waste into the cloud. Performance-based sizing fixes this with a few clicks, not a big project.</li>\n<li><strong>Missing dependencies.</strong> You move half an application and break the other half. Dependency analysis is the most underestimated step for first-timers.</li>\n<li><strong>Assuming agentless always works.</strong> It depends on snapshots and change tracking being available, on a guest operating system the service can prepare, and on unrestricted access. When those conditions are not met, agent-based migration is not a step backward, just the right tool.</li>\n<li><strong>Treating an assessment as final.</strong> It reflects the state at the time it was created. Refresh it during the migration instead of relying on last month's report.</li>\n<li><strong>Big-bang migrations.</strong> They raise risk and wipe out the lessons you gain from working in phases, which are the safety net of the whole approach.</li>\n<li><strong>Ignoring the financial model.</strong> That means the shift from owning hardware to renting the capacity you use, plus the savings from license reuse and reservations.</li>\n<li><strong>Assuming the tool does the thinking.</strong> Azure Migrate delivers numbers, charts and recommendations, but decisions such as migration order or what stays in place remain with your team.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use the free discovery and assessment tools first; they are the steps you should never skip.</li>\n<li>Replace assumptions about your estate with real discovery data from the appliance, the Collector or an imported spreadsheet.</li>\n<li>Prefer performance-based sizing, and add a comfort factor so your cloud bill is realistic without being wasteful.</li>\n<li>Run agentless dependency analysis so related servers move together.</li>\n<li>Choose agentless copying by default, and switch to agent-based where the prerequisites, operating system, disk setup or platform require it.</li>\n<li>Migrate in waves, starting with simple, low-risk workloads and test environments, and schedule critical systems later.</li>\n<li>Repeat assessments regularly, since each one is only a snapshot.</li>\n<li>Keep the final decisions with your team; the tool sharpens the basis for them but does not make them.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Azure Migrate is the free Microsoft service that guides you through a migration in three phases. It discovers what you actually have, assesses what is ready and what it will cost, maps the dependencies that determine what must move together, lets you choose between agentless and agent-based copying, and helps you move everything in waves instead of one risky night. The key lesson is that a migration is a plan, and that plan begins long before the actual move. That is why the free part, discovering and assessing, is the part you should not skip. Before you start, ask yourself one honest question: how much of your own environment do you really know inside out?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Azure Migrate: From Discovery to Cloud Move",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Discover inventory",
+     "text": "Scan servers with the appliance or import a spreadsheet to replace assumptions with real data."
+    },
+    {
+     "kopf": "Assess and size",
+     "text": "Check readiness, use performance-based sizing and estimate monthly costs."
+    },
+    {
+     "kopf": "Map dependencies",
+     "text": "Agentless analysis shows which servers talk to each other and must move together."
+    },
+    {
+     "kopf": "Choose copy method",
+     "text": "Use agentless by default; go agent-based when prerequisites or platforms require it."
+    },
+    {
+     "kopf": "Migrate in waves",
+     "text": "Start with low-risk workloads, learn from each batch, and move critical systems later."
+    },
+    {
+     "kopf": "Reassess regularly",
+     "text": "Assessments are snapshots, so refresh them during the migration."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Is Azure Migrate free to use?",
+    "a": "Yes, the Azure Migrate service itself is free, including discovery, assessment and planning. You still pay for the Azure resources you eventually consume, and some integrated third-party tools charge their own fees. The free steps protect you from expensive migration mistakes."
+   },
+   {
+    "q": "What is the difference between as-is and performance-based sizing in Azure Migrate?",
+    "a": "As-is sizing copies your current server setup one to one, including years of wasted capacity. Performance-based sizing looks at what each machine actually uses and sizes accordingly. Microsoft recommends the performance-based method so you don't pay for capacity you will never need."
+   },
+   {
+    "q": "Why is dependency analysis important before migrating servers to Azure?",
+    "a": "Servers rarely work alone. If you move a web server but leave the authentication server it depends on on-premises, users can't log in afterward. Dependency analysis shows which servers communicate, so you can migrate them together as a unit and avoid unexpected outages."
+   },
+   {
+    "q": "When should I use agent-based instead of agentless migration in Azure Migrate?",
+    "a": "Use agent-based migration when agentless prerequisites aren't met, the operating system can't be prepared agentlessly, the disk or boot configuration is unusual, or the server isn't on VMware or Hyper-V, such as physical machines or servers hosted with other cloud providers."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Agentless vs. Agent-Based Migration",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Agentless",
+     "punkte": [
+      "Nothing is installed on the server being moved",
+      "VMware: the discovery appliance also handles copying",
+      "Uses snapshots plus change tracking to copy only changes",
+      "Recommended for most VMware and Hyper-V cases",
+      "Simpler and automated; fits the standard case"
+     ]
+    },
+    "rechts": {
+     "titel": "Agent-Based",
+     "punkte": [
+      "Agent installed once on each server",
+      "Needs a separate replication appliance for transfer",
+      "Reaches physical servers and other cloud providers",
+      "Handles unusual disk or boot configurations",
+      "More control per machine, but more maintenance"
+     ]
+    }
+   },
+   {
+    "titel": "Azure Migrate Appliance and Assessment Facts",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "10,000",
+      "text": "servers discoverable by one appliance on 10 vCenter servers"
+     },
+     {
+      "wert": "1,000",
+      "text": "physical servers discoverable by a single appliance"
+     },
+     {
+      "wert": "20 s / 30 s / 5 min",
+      "text": "performance sampling for VMware, Hyper-V and physical servers"
+     },
+     {
+      "wert": "95th percentile",
+      "text": "ignores occasional spikes; the 99th includes them in sizing"
+     },
+     {
+      "wert": "0 to 100",
+      "text": "migration priority score per workload in proposed waves"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "In an Azure Migrate assessment, what happens to a server that fails the readiness check?",
+    "opts": [
+     "It is automatically converted so it can be sized and priced",
+     "It is flagged unsuitable and receives neither a size nor a price",
+     "It receives a size but no monthly price estimate",
+     "It is moved to the end of the wave plan automatically"
+    ],
+    "a": 1,
+    "why": "Assessments run in fixed order: readiness, sizing, cost. A failed readiness check means no size or price is produced."
+   },
+   {
+    "q": "Why does Microsoft recommend performance-based sizing over as-is sizing?",
+    "opts": [
+     "It copies the current setup exactly, which guarantees compatibility",
+     "It skips the readiness check to speed up the assessment",
+     "It avoids paying for capacity that the machine never actually uses",
+     "It removes the need for any comfort factor"
+    ],
+    "a": 2,
+    "why": "As-is sizing copies existing waste; performance-based sizing looks at real usage, so you don't pay for unused capacity."
+   },
+   {
+    "q": "What is the main purpose of agentless dependency analysis?",
+    "opts": [
+     "Installing monitoring software on every server to measure CPU load",
+     "Estimating the yearly cost of reserved instances",
+     "Copying server disks to Azure using snapshots",
+     "Observing network connections to show which servers belong together and should move together"
+    ],
+    "a": 3,
+    "why": "It maps incoming and outgoing network connections without installing software, so related servers are moved as a unit."
+   },
+   {
+    "q": "In which situation is agent-based migration needed instead of agentless?",
+    "opts": [
+     "The server is a physical machine or hosted with another cloud provider",
+     "The server runs on VMware and snapshots are available",
+     "The environment contains fewer than 100 servers",
+     "The team wants the simplest and most automated option"
+    ],
+    "a": 0,
+    "why": "Servers not running on VMware or Hyper-V, including physical machines and other clouds, require the agent-based path."
+   }
+  ],
+  "h": "022f5ff0f472fee4"
+ }
+}

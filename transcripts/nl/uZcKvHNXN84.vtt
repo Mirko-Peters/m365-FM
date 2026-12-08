@@ -1,0 +1,4828 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.320
+Je hebt SharePoint gebouwd voor mensen die browsen.
+
+00:00:02.500 --> 00:00:03.620
+Copilot brows het niet.
+
+00:00:03.780 --> 00:00:06.920
+Het stelt één vraag, wat kan deze persoon zien en wat komt overeen met de prompt?
+
+00:00:07.140 --> 00:00:08.160
+Dat is de hele test.
+
+00:00:08.400 --> 00:00:12.760
+Niets over je navigatie, je sitenamen of de mapstructuur waar je drie jaar lang over hebt gediscussieerd.
+
+00:00:12.940 --> 00:00:15.640
+Dus vandaag behandelen we de structuur die die vraag overleeft.
+
+00:00:15.840 --> 00:00:21.680
+Sites, hubs, machtigingen, labels, metadata, levenscyclus en de opruiming die alles bij elkaar houdt.
+
+00:00:21.800 --> 00:00:26.720
+Als je tenant binnenkort door AI wordt ondervraagd, abonneer je dan nu op de M365 FM podcast
+
+00:00:26.720 --> 00:00:29.920
+voordat de volgende aflevering verschijnt over wat Copilot daadwerkelijk vindt.
+
+00:00:30.000 --> 00:00:33.920
+Maar voor de architectuur, het sponsorsegment Stella Migrator for Exchange.
+
+00:00:34.180 --> 00:00:36.240
+Laten we het hebben over waar je content vandaan komt.
+
+00:00:36.460 --> 00:00:37.900
+Elke tenant heeft een geschiedenis.
+
+00:00:38.120 --> 00:00:41.420
+Iemand heeft e-mail verplaatst van een oude on-premises server, van een ander platform
+
+00:00:41.420 --> 00:00:43.780
+of van een bedrijf dat je twee jaar geleden hebt overgenomen.
+
+00:00:44.060 --> 00:00:48.500
+En alles wat daarbij is meegekomen maakt nu deel uit van je informatiearchitectuur of je dat nu geplant had of niet.
+
+00:00:48.500 --> 00:00:56.840
+Dat omvat e-mail, bijlagen, elk contract, elke spreadsheet, elke vertrouwelijke thread die Copilot later zal indexeren en ophalen.
+
+00:00:57.060 --> 00:00:58.500
+Dit is wat er doorgaans gebeurt.
+
+00:00:58.500 --> 00:01:00.940
+De migratie wordt behandeld als een logistieke klus.
+
+00:01:01.140 --> 00:01:06.160
+Verplaats de mailboxen, haal de deadline, werk de details later bij en die details blijken de architectuur te bepalen.
+
+00:01:06.400 --> 00:01:12.100
+Dubbele items, kapotte mapstructuren, mailboxen die op de verkeerde plek terechtkomen, gedeelde data zonder duidelijke eigenaar.
+
+00:01:12.240 --> 00:01:14.480
+Een rommelige migratie blijft niet in het verleden.
+
+00:01:14.640 --> 00:01:16.320
+Het wordt de chaos die je nu moet beheren.
+
+00:01:16.460 --> 00:01:19.480
+Een schone migratie is daarom de eerste stap in informatiearchitectuur.
+
+00:01:19.660 --> 00:01:22.680
+Het is het moment waarop je bepaalt wat er in de tenant terechtkomt en in welke vorm.
+
+00:01:22.680 --> 00:01:25.220
+Hier komt Stella Migrator for Exchange van pas.
+
+00:01:25.420 --> 00:01:33.460
+Het is een migratietool die mailboxen verplaatst van bronnen zoals on-premises exchange naar exchange online, met controle over wat er wordt verplaatst en hoe het terechtkomt.
+
+00:01:33.620 --> 00:01:35.400
+Dat is het belangrijkste punt om te onthouden.
+
+00:01:35.600 --> 00:01:38.720
+Voordat je ook maar één site ontwerpt, kijk eerst naar wat je in de tenant plaatst.
+
+00:01:38.720 --> 00:01:40.040
+Co-Pilot leest het allemaal.
+
+00:01:40.360 --> 00:01:41.840
+Nu terug naar het model dat faalt.
+
+00:01:42.020 --> 00:01:44.580
+In het oude model was navigatie de beveiligingsgrens.
+
+00:01:44.720 --> 00:01:47.620
+Het internet was niet ontworpen voor de manier waarop mensen tegenwoordig werken.
+
+00:01:47.800 --> 00:01:50.840
+Het was ontworpen voor structuur, pagina's en navigatiehierarchieën.
+
+00:01:50.980 --> 00:01:58.120
+Je had een homepage, daaronder afdelingen, daaronder bibliotheken, daaronder mappen en ergens onderaan die boomstructuren document dat iemand nodig had.
+
+00:01:58.280 --> 00:02:00.500
+Het hele systeem was gebouwd op één principe.
+
+00:02:00.720 --> 00:02:02.740
+Iemand begint bovenaan en loopt naar beneden.
+
+00:02:02.740 --> 00:02:06.600
+En dat ontwerp ging uit van de verborgen aanname dat mensen alleen vinden wat ze zoeken.
+
+00:02:06.840 --> 00:02:08.400
+Denk eens na over wat dat betekent.
+
+00:02:08.400 --> 00:02:13.180
+Een bestand bevindt zich in een map vier niveaus diep in een site genaamd Finance Working Group 2019.
+
+00:02:14.020 --> 00:02:14.960
+Niemand linkt ernaar.
+
+00:02:15.140 --> 00:02:17.340
+Niemand zoekt ernaar omdat niemand weet dat het bestaat.
+
+00:02:17.540 --> 00:02:20.380
+Technisch gezien zijn de toegangsrechten op die site volledig open.
+
+00:02:20.600 --> 00:02:23.640
+Iedereen in het bedrijf kan het lezen, maar in de praktijk doet niemand dat ooit.
+
+00:02:23.860 --> 00:02:25.100
+Dat heeft jarenlang gewerkt.
+
+00:02:25.340 --> 00:02:28.040
+Niet omdat de toegangsrechten correct waren, maar omdat het padlang was.
+
+00:02:28.240 --> 00:02:30.760
+De moeite die het kostte om iets te vinden, fungeerde als een filter.
+
+00:02:30.760 --> 00:02:35.660
+Je moest de sitenaam weten, of iemand moest je de link sturen, of je moest door zes menus klikken en maar gokken.
+
+00:02:35.660 --> 00:02:38.860
+In de meeste organisaties werkte het toegangsmodel in de praktijk zo.
+
+00:02:39.020 --> 00:02:41.700
+De machtigingen zeiden het een, de navigatie zei het ander.
+
+00:02:41.880 --> 00:02:44.260
+En de navigatie deed het meeste werk op het gebied van beveiliging.
+
+00:02:44.440 --> 00:02:46.320
+De slechte machtigingen bleven onopgemerkt.
+
+00:02:46.520 --> 00:02:49.400
+Websites werden als openbaar aangemaakt omdat dat de standaardinstelling was.
+
+00:02:49.560 --> 00:02:54.380
+Een groep genaamd, iedereen behalve externe gebruikers, werd tijdens een project haast aan een bibliotheek toegevoegd.
+
+00:02:54.440 --> 00:02:57.940
+Een deelbare link werd ingesteld voor het hele bedrijf omdat dat sneller was dan namelijk kiezen.
+
+00:02:57.940 --> 00:02:59.640
+Elk van deze beslissingen was klein.
+
+00:02:59.840 --> 00:03:04.620
+Technisch gezien was elk een zwakpunt, maar elk bleef onschadelijk omdat de inhoud erachter verborgen bleef door moeite.
+
+00:03:04.880 --> 00:03:05.780
+Dat is beveiliging.
+
+00:03:05.960 --> 00:03:08.540
+En het fungeerde als een controlemechanisme, maar niemand schreef het op.
+
+00:03:08.600 --> 00:03:10.080
+Het verscheen nooit in een beleidsdocument.
+
+00:03:10.380 --> 00:03:13.060
+Het kwam nooit voor op een added checklist en niemand wees er een eigenaar aan toe.
+
+00:03:13.220 --> 00:03:16.140
+Iedereen vertrouwde er simpelweg op zoals je vertrouwt op een deur die altijd vast heeft gezeten.
+
+00:03:16.300 --> 00:03:17.860
+Je hebt nooit besloten dat hij op slot zat.
+
+00:03:18.000 --> 00:03:19.120
+Hij ging gewoon nooit open.
+
+00:03:19.360 --> 00:03:20.060
+Dat is het model.
+
+00:03:20.260 --> 00:03:22.220
+Een beveiligingsgrens gebaseerd op wrijving.
+
+00:03:22.400 --> 00:03:25.740
+En wrijving is precies wat Co-Pilot in één beweging wegneemt.
+
+00:03:25.740 --> 00:03:27.360
+Wat is er nu eigenlijk veranderd?
+
+00:03:27.640 --> 00:03:29.060
+Context vervangt navigatie.
+
+00:03:29.280 --> 00:03:30.880
+Werk begint niet meer met een website.
+
+00:03:31.100 --> 00:03:32.260
+Het begint met een prompt.
+
+00:03:32.480 --> 00:03:33.700
+Iemand zit in een vergadering.
+
+00:03:33.900 --> 00:03:35.700
+Een klant vraagt naar een verlengingsclausule.
+
+00:03:35.920 --> 00:03:37.700
+Ze openen Co-Pilot en typen één zin.
+
+00:03:37.900 --> 00:03:41.600
+Ze denken er niet over na op welke site het contract staat, in welke bibliotheek of in welke map.
+
+00:03:41.800 --> 00:03:42.620
+Dat weten ze niet.
+
+00:03:42.780 --> 00:03:46.040
+En dat hoeft ook niet, want het hele idee van de tool is juist dat ze die stap overslaan.
+
+00:03:46.180 --> 00:03:47.680
+Het uitgangspunt is dus veranderd.
+
+00:03:47.840 --> 00:03:49.380
+Vroeger was de vraag, waar bevindt dit zich?
+
+00:03:49.560 --> 00:03:50.940
+Nu is de vraag, wat heb ik nodig?
+
+00:03:51.160 --> 00:03:51.940
+Dat is context.
+
+00:03:52.180 --> 00:03:54.020
+En dit is wat Co-Pilot met die context doet.
+
+00:03:54.020 --> 00:03:55.340
+Het opent geen site.
+
+00:03:55.340 --> 00:03:57.420
+Het rijdt in één keer over alle sites heen.
+
+00:03:57.580 --> 00:04:03.300
+SharePoint, bibliotheken, OneDrive bestanden, Teams chats, email threads, vergader verslagen, één verzoek, één pad.
+
+00:04:03.460 --> 00:04:07.540
+De financiële site die je vergeten was, staat pal naast de projectchat van afgelopen dinsdag.
+
+00:04:07.720 --> 00:04:09.140
+En beide worden in één adem behandeld.
+
+00:04:09.360 --> 00:04:11.020
+Vroeger scheide je deze dingen van elkaar.
+
+00:04:11.240 --> 00:04:14.020
+Verschillende sites, verschillende tools, verschillende onderdelen van de tenant.
+
+00:04:14.220 --> 00:04:16.180
+Co-Pilot behandelt die onderdelen als één geheel.
+
+00:04:16.360 --> 00:04:18.140
+Dat verandert wat je daadwerkelijk beschermt.
+
+00:04:18.260 --> 00:04:21.140
+De oude toegangseenheid was de pagina, het bestand of de site.
+
+00:04:21.140 --> 00:04:26.100
+Je dacht op sommige plekken, wie mag deze plek betreden, wie mag dat document openen, maar de nieuwe unit is helemaal geen plaats.
+
+00:04:26.240 --> 00:04:28.140
+Het is het antwoord, denk er eens over na.
+
+00:04:28.280 --> 00:04:29.560
+Een gebruiker stelt een vraag.
+
+00:04:29.760 --> 00:04:33.240
+Co-Pilot haalt een paar fragmenten uit een paar bronnen en combineert ze tot één antwoord.
+
+00:04:33.420 --> 00:04:35.020
+De gebruiker ziet nooit het map pad.
+
+00:04:35.220 --> 00:04:36.380
+Ze zien nooit de site naam.
+
+00:04:36.580 --> 00:04:38.400
+Ze zien een zin, misschien met een bronvermelding.
+
+00:04:38.600 --> 00:04:42.020
+En die zin kan een deel van een document bevatten waarvan de gebruiker het bestaan niet is wist.
+
+00:04:42.180 --> 00:04:44.620
+Toegang gaat dus niet meer over, kunt u dit bestand openen?
+
+00:04:44.740 --> 00:04:47.720
+Maar over, kan de inhoud van dit bestand in iemands antwoord terechtkomen?
+
+00:04:47.720 --> 00:04:52.000
+Dat zijn twee verschillende vragen en de meeste tenants zijn alleen gebouwd om de eerste te beantwoorden.
+
+00:04:52.220 --> 00:04:55.660
+Laten we de twee modellen nu direct vergelijken, want het verschil is structureel.
+
+00:04:55.860 --> 00:04:58.200
+Door een hiërarchie bladeren werkt als door een gebouw lopen.
+
+00:04:58.400 --> 00:05:00.560
+Je kiest een verdieping, dan een gang, dan een deur.
+
+00:05:00.760 --> 00:05:03.520
+Elke stap kost moeite en elke stap beperkt de mogelijkheden.
+
+00:05:03.720 --> 00:05:05.520
+Je ziet alleen de kamers waar je binnenloopt.
+
+00:05:05.740 --> 00:05:08.500
+Opvragen van informatie uit een index werkt op dezelfde manier.
+
+00:05:08.740 --> 00:05:11.900
+Alles wat je mag lezen, wordt samengevoegd tot één doorzoekbaar oppervlak.
+
+00:05:12.140 --> 00:05:13.720
+Geen verdiepingen, geen gangen.
+
+00:05:13.720 --> 00:05:18.120
+De vraag wordt gesteld en de beste resultaten worden gerangschikt op basis van hoe goed ze aansluiten.
+
+00:05:18.300 --> 00:05:20.180
+Het pad doet er niet toe, de afstand niet.
+
+00:05:20.420 --> 00:05:23.740
+Slechts twee dingen zijn belangrijk, heb je toestemming en komt de inhoud overeen.
+
+00:05:23.920 --> 00:05:25.540
+Dus inspanning is geen filter meer.
+
+00:05:25.720 --> 00:05:29.360
+Een bestand vier niveaus diep is net zo dicht bij de vraag als een bestand op de homepage.
+
+00:05:29.620 --> 00:05:31.760
+Dat is de verschuiving en het legt iets bloot.
+
+00:05:31.920 --> 00:05:36.080
+De meeste organisaties hebben een tenant niet gebouwd voor het ophalen van informatie, maar voor het browsen.
+
+00:05:36.200 --> 00:05:42.560
+Hun structuur gaat ervan uit dat een gebruiker een pad volgt, onderweg keuzes maakt en uiteindelijk een bepaald beeld heeft van wat hij of zij ziet.
+
+00:05:42.560 --> 00:05:44.060
+Co-pilot volgt geen pad.
+
+00:05:44.240 --> 00:05:46.140
+Het komt aan met het antwoord al samengesteld.
+
+00:05:46.340 --> 00:05:48.240
+Dus hier is de naam voor wat iedereen vertraagt.
+
+00:05:48.420 --> 00:05:49.280
+Ik noem het het model.
+
+00:05:49.480 --> 00:05:52.340
+Het model is de structurele aanname die ten grondslag ligt aan je tenant.
+
+00:05:52.540 --> 00:05:58.080
+Het zegt dat content is georganiseerd per locatie, toegang wordt beheerd per locatie en mensen bereiken content door zich tussen locaties te bewegen.
+
+00:05:58.280 --> 00:06:01.920
+Elke beslissing die je hebt genomen over sites, mappen en machtigingen is hierop gebaseerd.
+
+00:06:02.060 --> 00:06:03.960
+En het is niet fout omdat de tools slecht zijn.
+
+00:06:04.140 --> 00:06:06.260
+Het is fout omdat de wereld eromheen is veranderd.
+
+00:06:06.360 --> 00:06:08.600
+Het ophalen van gegevens is niet afhankelijk van de locatie.
+
+00:06:08.600 --> 00:06:12.780
+Daarom blijven teams trainingsbanners en waarschuwingen toevoegen terwijl de problemen toch steeds weer opduiken.
+
+00:06:12.960 --> 00:06:15.540
+Ze behandelen een structurele basis als een gedragsprobleem.
+
+00:06:15.660 --> 00:06:18.840
+Om het model te repareren moet je eerst kijken wat ervoor in de plaats is gekomen.
+
+00:06:19.040 --> 00:06:24.260
+Je moet begrijpen hoe Co-pilot je tenant daadwerkelijk leest, wat het ophaalt, wat het filtert en in welke volgorde.
+
+00:06:24.640 --> 00:06:28.040
+Hoe Co-pilot je tenant, grafiek, index en machtigingen leest.
+
+00:06:28.260 --> 00:06:29.960
+Begin bij waar de content zich bevindt.
+
+00:06:30.080 --> 00:06:32.440
+Alles in Microsoft 365 bevindt zich op één laag.
+
+00:06:32.600 --> 00:06:35.600
+Microsoft Graph bestanden, e-mail, chats, agenda items, vergaderverslagen.
+
+00:06:35.600 --> 00:06:38.220
+Graph verbindt deze onderdelen en beschrijft ze.
+
+00:06:38.360 --> 00:06:39.880
+Co-pilot bouwt voort op die laag.
+
+00:06:40.020 --> 00:06:42.760
+Bovenop Graph bevindt zich een semantische index, geen lijst met trefwoorden.
+
+00:06:42.980 --> 00:06:44.340
+Deze index koppelt betekenis.
+
+00:06:44.500 --> 00:06:48.720
+Iemand vraagt naar de regels voor verlof van medewerkers en de index koppelt deze aan een document met de titel, verlofbeleid.
+
+00:06:48.860 --> 00:06:51.280
+Co-pilot begrijpt dat deze twee ideeën dicht bij elkaar liggen.
+
+00:06:51.420 --> 00:06:53.660
+De woorden hoeven niet overeen te komen, de betekenis wel.
+
+00:06:53.800 --> 00:06:58.620
+Je tenant wordt dus een kaart van concepten, waarbij elk document, elk bericht, elk transcript wordt geplaatst op basis van waar het overgaat.
+
+00:06:58.740 --> 00:07:00.460
+De volgorde van de gebeurtenissen is belangrijk.
+
+00:07:00.760 --> 00:07:02.340
+Dit is waar de meeste mensen de fout in gaan.
+
+00:07:02.340 --> 00:07:04.960
+Co-pilot leest niet je hele tenant en besluit dan pas wat er getoond moet worden.
+
+00:07:05.120 --> 00:07:06.840
+Het werkt in een sequentie, in drie stappen.
+
+00:07:06.960 --> 00:07:08.940
+Ten eerste, de prompt, de gebruiker typt een vraag.
+
+00:07:09.100 --> 00:07:11.120
+Co-pilot leest deze en bepaalt wat er gevraagd wordt.
+
+00:07:11.280 --> 00:07:13.060
+Ten tweede, het ophalen van informatie.
+
+00:07:13.280 --> 00:07:17.140
+Voordat er een antwoord wordt geschreven, zoekt Co-pilot in de index naar inhoud die bij de vraag past.
+
+00:07:17.320 --> 00:07:18.820
+Dit is het belangrijkste onderdeel.
+
+00:07:19.040 --> 00:07:21.860
+Die zoekopdracht is beperkt tot wat deze specifieke gebruiker al kan inzien.
+
+00:07:22.060 --> 00:07:25.780
+Niet tot wat er bestaat, niet tot wat in het algemeen relevant is, maar tot wat deze persoon mag lezen.
+
+00:07:25.940 --> 00:07:27.140
+Ten derde, het antwoord.
+
+00:07:27.140 --> 00:07:28.960
+Pas nu schrijft het taalmodel iets.
+
+00:07:28.960 --> 00:07:32.120
+Het neemt de opgehaalde fragmenten en bouwt er een antwoord mee op.
+
+00:07:32.200 --> 00:07:33.920
+Prompt, ophalen, antwoord.
+
+00:07:34.120 --> 00:07:35.720
+Let op waar de machtigingen zich bevinden.
+
+00:07:35.940 --> 00:07:39.220
+Ze worden toegepast in de ophaalstap voordat het model ook maar één woord schrijft.
+
+00:07:39.380 --> 00:07:42.040
+Het model ziet nooit inhoud waartoe de gebruiker geen toegang heeft.
+
+00:07:42.280 --> 00:07:46.260
+Zo is het ontworpen en het werkt nog steeds, wat leidt tot een punt dat constant verkeerd wordt begrepen.
+
+00:07:46.440 --> 00:07:50.120
+Co-pilot omzeilt geen machtigingen, maar respecteert ze precies zoals ze zijn ingesteld.
+
+00:07:50.300 --> 00:07:54.180
+Als een document is vergrendeld voor vijf personen, kan de co-pilot van de zesde persoon het niet openen.
+
+00:07:54.180 --> 00:07:56.600
+De controle werkt, maar dit is wat het echt betekent.
+
+00:07:56.600 --> 00:08:00.160
+Co-pilot respecteert ook de onjuiste machtigingen, de machtigingen die niemand bedoeld had in te stellen,
+
+00:08:00.300 --> 00:08:04.620
+de bedrijfsbredeling, de open groep, de bibliotheek die breed gedeeld werd tijdens een haastig project in 2021.
+
+00:08:05.420 --> 00:08:08.560
+Elk van die machtigingen is een geldige toestemming en Co-pilot behandelt ze als elke andere.
+
+00:08:08.760 --> 00:08:10.120
+Dus er is niets mis met de tool.
+
+00:08:10.360 --> 00:08:11.980
+Wat wel is verdwenen, is de wrijving.
+
+00:08:12.180 --> 00:08:14.960
+Voorheen maakte een onjuiste machtiging alleen uit als iemand het bestand vond.
+
+00:08:15.120 --> 00:08:18.300
+Het vinden ervan kostte moeite, dus de meeste onjuiste machtigingen werden nooit gebruikt.
+
+00:08:18.500 --> 00:08:20.540
+Nu doet de zoekfunctie dat werk in minder dan een seconde.
+
+00:08:20.540 --> 00:08:21.960
+De machtiging was er altijd al.
+
+00:08:22.080 --> 00:08:24.380
+De kosten om er misbruik van te maken zijn gewoon tot nul gedaald.
+
+00:08:24.580 --> 00:08:25.620
+Dat is de echte verandering.
+
+00:08:25.820 --> 00:08:27.260
+Co-pilot opent geen nieuwe deuren.
+
+00:08:27.460 --> 00:08:30.980
+Het loopt door elke deur die al open stond en het doet dat namens iedereen die erom vraagt.
+
+00:08:31.200 --> 00:08:33.180
+Laten we nu eens kijken naar de andere helft van het probleem.
+
+00:08:33.360 --> 00:08:34.640
+Die is makkelijk over het hoofd te zien.
+
+00:08:34.840 --> 00:08:36.680
+Er is een woord dat je hier vaak hoort, verankering.
+
+00:08:36.900 --> 00:08:40.640
+Dat betekent dat het antwoord is gebaseerd op opgehaalde content, niet op de algemene kennis van het model.
+
+00:08:40.860 --> 00:08:42.680
+Het antwoord is verankerd aan je documenten.
+
+00:08:42.880 --> 00:08:43.440
+Dat is goed.
+
+00:08:43.700 --> 00:08:45.380
+Dat maakt Co-pilot nuttig voor je werk.
+
+00:08:45.380 --> 00:08:49.820
+Het kan je vertellen wat je eigen restitutiebeleid zegt, in plaats van te gokken wat een restitutiebeleid doorgaans zegt.
+
+00:08:49.980 --> 00:08:51.320
+Maar verankering heeft een beperking.
+
+00:08:51.560 --> 00:08:52.680
+Die beperking is simpel.
+
+00:08:52.860 --> 00:08:55.400
+Een antwoord is slechts zo correct als de content die het heeft opgehaald.
+
+00:08:55.540 --> 00:08:58.200
+Als de index het huidige beleid retoneert, is het antwoord juist.
+
+00:08:58.360 --> 00:09:01.940
+Als het de versie van vorig jaar retoneert, is het antwoord onjuist en klinkt het net zo zelfverzekerd.
+
+00:09:02.080 --> 00:09:03.480
+Het model kan het verschil niet zien.
+
+00:09:03.660 --> 00:09:05.960
+Het weet niet welke versie je juridische team heeft goedgekeurd.
+
+00:09:06.140 --> 00:09:09.480
+Het weet alleen welke fragmenten overeen komen met de vraag en binnen de toegang van de gebruiker vallen.
+
+00:09:09.480 --> 00:09:12.720
+Dus de kwaliteit van de retrieval bepaalt elke keer de kwaliteit van het antwoord.
+
+00:09:12.860 --> 00:09:14.940
+En dat betekent dat je twee aparte dingen goed moet doen.
+
+00:09:15.120 --> 00:09:16.720
+Een van de vragen is wie toegang heeft tot wat.
+
+00:09:16.860 --> 00:09:19.900
+De andere vraag is welke content de voorkeur krijgt wanneer meerdere kandidaten overeen komen.
+
+00:09:20.140 --> 00:09:22.180
+Beiden worden al lang voordat de gebruiker iets diep bepaalt.
+
+00:09:22.420 --> 00:09:24.240
+Beiden worden bepaald door hoe uw tenant is opgebouwd.
+
+00:09:24.420 --> 00:09:25.140
+Onthoud dat goed.
+
+00:09:25.320 --> 00:09:27.420
+Het verklaart de twee manieren waarop dit mis kan gaan.
+
+00:09:27.600 --> 00:09:32.940
+De eerste gaat over bereik, content die de verkeerde mensen kunnen opvragen, simpelweg omdat de machtiging altijd te breed was.
+
+00:09:33.180 --> 00:09:33.960
+Daar beginnen we.
+
+00:09:34.340 --> 00:09:36.580
+Foutmodus 1, overdeling was er altijd al.
+
+00:09:36.800 --> 00:09:38.400
+Dit is het eerste wat u moet begrijpen.
+
+00:09:38.400 --> 00:09:40.220
+Co-pilot creëert geen overdeling.
+
+00:09:40.400 --> 00:09:41.340
+Het maakt het vindbaar.
+
+00:09:41.540 --> 00:09:42.940
+Die twee beweringen lijken op elkaar.
+
+00:09:43.180 --> 00:09:43.860
+Dat zijn ze niet.
+
+00:09:44.020 --> 00:09:45.840
+De ene zegt dat de tool een probleem heeft geïntroduceerd.
+
+00:09:46.000 --> 00:09:50.020
+De andere zegt dat het probleem al in uw tenant aanwezig was en dat de tool het eindelijk zichtbaar heeft gemaakt voor de mensen die ernaar vragen.
+
+00:09:50.220 --> 00:09:51.780
+Dat verschil bepaalt wat u vervolgens doet.
+
+00:09:51.960 --> 00:09:55.000
+Als Co-pilot het probleem heeft veroorzaakt, kunt u Co-pilot uitschakelen en is alles in orde.
+
+00:09:55.160 --> 00:09:56.860
+Maar de kwetsbaarheid zit niet in Co-pilot.
+
+00:09:57.060 --> 00:09:58.160
+Die zit in uw machtigingen.
+
+00:09:58.380 --> 00:10:01.360
+Schakel de tool morgen uit en dezelfde wijd open toegang is er nog steeds.
+
+00:10:01.360 --> 00:10:06.300
+Wachtend op het volgende zoekveld, de volgende agent, de volgende nieuwsgierige medewerker met een goede zoekopdracht.
+
+00:10:06.500 --> 00:10:07.560
+Waar komt het dan vandaan?
+
+00:10:07.740 --> 00:10:08.680
+Meestal drie dingen.
+
+00:10:08.900 --> 00:10:11.880
+Het zijn de bekende verdachten en bijna elke tenant heeft ze alle drie.
+
+00:10:12.060 --> 00:10:15.060
+De eerste is een groep genaamd, iedereen behalve externe gebruikers.
+
+00:10:15.220 --> 00:10:16.180
+Klinkt onschuldig.
+
+00:10:16.360 --> 00:10:20.080
+Het betekent elke medewerker in het bedrijf plus elk gratis gastaccount in de directory.
+
+00:10:20.340 --> 00:10:25.060
+Iemand voegt dit toe aan een site of een bibliotheek omdat ze iets breed willen delen en dit is de snelste manier om dat te doen.
+
+00:10:25.240 --> 00:10:27.360
+Eén klik en een paar duizend mensen hebben leesrechten.
+
+00:10:27.360 --> 00:10:31.440
+De tweede is de iedereen link, geen aanmelding, geen identiteitscontrole.
+
+00:10:31.620 --> 00:10:36.260
+Iedereen die de link heeft kan het bestand openen en de link kan overal naartoe worden gestuurd en e-mail kan worden verzonden.
+
+00:10:36.480 --> 00:10:41.100
+De derde is de organisatie brede link, iets beperkter dan iedereen maar nog steeds voor het hele bedrijf.
+
+00:10:41.260 --> 00:10:45.620
+Iedereen binnen de tenant die die link krijgt of wiens zoekopdracht het bestand vindt, kan het lezen.
+
+00:10:45.860 --> 00:10:49.420
+Drie kleine instellingen, drie snelle beslissingen, elk is een geldige machtiging.
+
+00:10:49.620 --> 00:10:52.800
+Nu volgt de volgorde en die verloopt in de meeste organisaties op dezelfde manier.
+
+00:10:53.000 --> 00:10:54.880
+Iemand moet een document naar een collega sturen.
+
+00:10:54.880 --> 00:10:59.480
+Het is vrijdag, ze klikken op delen en de standaardoptie op het scherm is mensen in uw organisatie.
+
+00:10:59.640 --> 00:11:01.360
+Het is de snelste weg, dus nemen ze die.
+
+00:11:01.540 --> 00:11:02.940
+De collega opent het bestand.
+
+00:11:03.140 --> 00:11:04.180
+De klus is geklaard.
+
+00:11:04.380 --> 00:11:06.400
+Niemand denkt er meer aan, maar de link verloopt niet.
+
+00:11:06.600 --> 00:11:11.880
+Niemand heeft dat ingesteld en de toestemming die ermee is gecreëerd blijft maanden, soms zelfs jaren, onopgemerkt aan dat bestand gekoppeld.
+
+00:11:12.060 --> 00:11:15.100
+Dan opent op een dag een willekeurige medewerker copilot en typt een vraag.
+
+00:11:15.340 --> 00:11:20.080
+Misschien gaat het over salarisschalen, misschien over een herstructureringsplan, misschien over een klantgeschil.
+
+00:11:20.080 --> 00:11:21.640
+De zoekfunctie wordt uitgevoerd.
+
+00:11:21.800 --> 00:11:26.340
+Er wordt gecontroleerd waartoe deze persoon toegang heeft en dat oude bestand dat ooit op een vrijdagmiddag is gedeeld, valt binnen de grenzen.
+
+00:11:26.480 --> 00:11:28.640
+Het komt overeen met de vraag, dus het belandt in het antwoord.
+
+00:11:28.760 --> 00:11:30.380
+De persoon die het deelde, is het vergeten.
+
+00:11:30.500 --> 00:11:32.260
+De eigenaar van de site heeft er nooit iets van geweten.
+
+00:11:32.460 --> 00:11:34.660
+De medewerker die het vond, was niet op zoek naar iets specifieks.
+
+00:11:34.820 --> 00:11:37.520
+Hij stelde gewoon een normale vraag en kreeg een abnormaal resultaat.
+
+00:11:37.680 --> 00:11:38.780
+Dat is het hele mechanisme.
+
+00:11:38.980 --> 00:11:42.800
+Een keer gedeeld, vergeten, opgedoken in een vraag en let op wat er in dat verhaal ontbreekt.
+
+00:11:42.800 --> 00:11:46.500
+Geen aanvaller, geen inbreuk, geen gestolen inloggegevens, geen slimme exploit.
+
+00:11:46.680 --> 00:11:48.180
+Elke stap was geautoriseerd.
+
+00:11:48.360 --> 00:11:49.540
+Elke toestemming was echt.
+
+00:11:49.720 --> 00:11:53.260
+Het systeem deed precies wat het werd opgedragen, jaren nadat de instructies geen zin meer hadden.
+
+00:11:53.420 --> 00:11:54.660
+Dit is dus geen AI-probleem.
+
+00:11:54.840 --> 00:11:56.440
+Het is een probleem met risicoblootstelling.
+
+00:11:56.660 --> 00:11:59.840
+Die formulering is belangrijk, vooral als jij degene bent die het aan de leidinggevende moet uitleggen.
+
+00:12:00.000 --> 00:12:06.600
+Wanneer een gevoelig document in het verkeerde antwoord verschijnt, is de eerste reactie om de assistent de schuld te geven, maar de assistent werkte alleen met de informatie die het kreeg.
+
+00:12:06.600 --> 00:12:11.420
+De echte vraag is hoeveel content in jouw tenant toegankelijk is voor veel meer mensen dan wie dan ook bedoeld had.
+
+00:12:11.620 --> 00:12:12.440
+Dat is een getal.
+
+00:12:12.620 --> 00:12:17.720
+Het kan geteld worden, het kan verminderd worden en het bestond al voordat de eerste co-pilootlicentie werd uitgereikt.
+
+00:12:17.940 --> 00:12:19.860
+Zie het als een schuld die nooit in de boeken stond.
+
+00:12:20.160 --> 00:12:23.620
+Jarenlang was de rente nul omdat wrijving ervoor zorgde dat niemand het kon innen.
+
+00:12:23.760 --> 00:12:26.300
+Nu is de wrijving verdwenen en moet het saldo betaald worden.
+
+00:12:26.520 --> 00:12:28.880
+Het goede nieuws is dat dit soort risico eindig is.
+
+00:12:29.080 --> 00:12:31.500
+Het komt voort uit een klein aantal herhalende patronen.
+
+00:12:31.700 --> 00:12:32.900
+Ze zijn niet willekeurig.
+
+00:12:32.900 --> 00:12:37.040
+Ze duiken steeds op dezelfde plaatsen op, om dezelfde redenen, in de ene tenant naar de andere.
+
+00:12:37.240 --> 00:12:42.520
+Voordat we iets gaan meten of oplossen, laten we ze eerst benoemen, want je kunt een lek niet dichten als je het niet hebt beschreven.
+
+00:12:42.680 --> 00:12:45.280
+De vijf oversharing patronen die als eerste opduiken.
+
+00:12:45.480 --> 00:12:46.680
+Er zijn vijf patronen.
+
+00:12:46.860 --> 00:12:50.120
+Ze bevinden zich op verschillende niveaus van de tenant en ze verschijnen meestal in deze volgorde.
+
+00:12:50.340 --> 00:12:51.540
+Begin bovenaan met de site.
+
+00:12:51.720 --> 00:12:55.040
+Elke Microsoft 365 groep heeft een privacy instelling, openbaar of privé.
+
+00:12:55.200 --> 00:12:59.980
+Een openbare groep betekent dat iedereen in de organisatie de site kan openen, de bestanden kan lezen en de bijbehorende gesprekken kan bekijken.
+
+00:12:59.980 --> 00:13:02.900
+Ze hebben geen uitnodiging nodig. Ze hoeven geen lid te zijn.
+
+00:13:03.080 --> 00:13:08.160
+De meeste mensen die deze groepen hebben aangemaakt, hebben de instelling nooit gewijzigd, omdat de standaardinstelling prima was voor het moment dat ze erin zaten.
+
+00:13:08.360 --> 00:13:09.900
+Een project start een planningsteam.
+
+00:13:10.080 --> 00:13:11.900
+Open team sites werken op dezelfde manier.
+
+00:13:12.140 --> 00:13:14.960
+Iemand wilde gemakkelijk samenwerken, dus liet diegene de deur openstaan.
+
+00:13:15.120 --> 00:13:17.380
+Vervolgens ging het project verder en bleef de inhoud behouden.
+
+00:13:17.560 --> 00:13:21.960
+Patroon 1 is dus de open site, brede toegang op container niveau, eenmalig ingesteld en nooit herzien.
+
+00:13:22.120 --> 00:13:24.260
+Patroon 2 bevindt zich een laag lager, de link.
+
+00:13:24.420 --> 00:13:26.140
+Links delen is ook een vorm van machtigingen.
+
+00:13:26.140 --> 00:13:28.420
+Het zijn alleen machtigingen die er niet uitzien als machtigingen.
+
+00:13:28.560 --> 00:13:31.020
+Niemand opent een pagina met site-instellingen om ze te bekijken.
+
+00:13:31.160 --> 00:13:34.040
+Iemand klikt op delen, kiest de optie die het snelst werkt en gaat verder.
+
+00:13:34.440 --> 00:13:36.500
+Organisatie brede links geven het hele bedrijf toegang.
+
+00:13:36.680 --> 00:13:40.420
+Links voor iedereen geven toegang aan degene die de URL bezit, zonder dat er een aanmelding nodig is.
+
+00:13:40.620 --> 00:13:44.440
+Deze worden voor het gemak één voor één door honderden mensen aangemaakt voor duizenden bestanden.
+
+00:13:44.640 --> 00:13:46.640
+Er is geen centrale lijst in iemands hoofd.
+
+00:13:46.780 --> 00:13:47.740
+Elke link is klein.
+
+00:13:48.000 --> 00:13:52.260
+Samen vormen ze een tweede permissiesysteem dat onder het eerste draait en dat helemaal geen vast patroon volgt.
+
+00:13:52.460 --> 00:13:53.720
+Patroon 3 is de groep.
+
+00:13:53.720 --> 00:13:55.380
+Hier wordt toegang moeilijk te doorgronden.
+
+00:13:55.580 --> 00:13:57.160
+Een site verleent toegang aan een groep.
+
+00:13:57.340 --> 00:13:58.740
+Die groep bevat een andere groep.
+
+00:13:58.940 --> 00:14:00.720
+Die groep bevat een distributielijst.
+
+00:14:00.860 --> 00:14:04.480
+Iemand is drie reorganisaties geleden overgestapt, ergens in die keten.
+
+00:14:04.620 --> 00:14:07.620
+Er zijn mensen die twee jaar geleden de afdeling van het bedrijf hebben verlaten,
+
+00:14:07.820 --> 00:14:11.400
+aannemers van wie de projecten zijn afgerond en soms een groep die stiekem iedereen omvat.
+
+00:14:11.580 --> 00:14:14.120
+Geneste structuren verbergen de werkelijke omvang van het publiek.
+
+00:14:14.320 --> 00:14:16.960
+Verouderde leden zorgen ervoor dat het publiek verder rijk dan iemand had bedoeld.
+
+00:14:16.960 --> 00:14:21.940
+Dus als je vraagt wie deze bibliotheek kan lezen, is het eerlijke antwoord vaak dat we het zouden moeten traceren en dat is op zich al een bevinding.
+
+00:14:22.200 --> 00:14:23.700
+Patroon 4 is de bibliotheek.
+
+00:14:23.840 --> 00:14:26.140
+Bedenk waar gevoelige content in de praktijk terechtkomt.
+
+00:14:26.240 --> 00:14:29.940
+Ouer heeft niet altijd een eigen website, net als de financiële afdeling of de juridische afdeling.
+
+00:14:30.160 --> 00:14:34.040
+Wat er doorgaans gebeurt, is dat een team een algemene website voor de operationele kant bouwt,
+
+00:14:34.180 --> 00:14:36.680
+en dat iemand vervolgens de spreadsheet met salarisbeoordelingen,
+
+00:14:36.800 --> 00:14:40.280
+de concept schrikkingsovereenkomst of de auditbevindingen in een bibliotheek daarin plaatst.
+
+00:14:40.280 --> 00:14:42.400
+De website is opgezet voor brede deelname.
+
+00:14:42.620 --> 00:14:45.580
+De bestanden erin niet, maar de toegangsrechten worden overgenomen van de website,
+
+00:14:45.760 --> 00:14:49.820
+waardoor de bestanden toegankelijk zijn voor het brede publiek van de website zonder dat iemand daar zelf voor hoeft te kiezen.
+
+00:14:49.980 --> 00:14:53.160
+De discrepantie is onzichtbaar totdat de melding het bestand zichtbaar maakt.
+
+00:14:53.300 --> 00:14:55.460
+Patroon 5 is persoonlijk OneDrive.
+
+00:14:55.680 --> 00:14:56.760
+Het voelt privé aan.
+
+00:14:56.980 --> 00:15:00.760
+Het is gelabeld als mijn bestanden, maar mensen delen er voortdurend bestanden mee met een collega,
+
+00:15:00.980 --> 00:15:03.420
+een team of het hele bedrijf, omdat dat de snelste manier is.
+
+00:15:03.560 --> 00:15:06.940
+Een manager deelt een map met functioneringsgesprekken tijdens de beoordelingsperiode.
+
+00:15:06.940 --> 00:15:10.960
+Een analist deelt een werkmodel met iedereen in de organisatie om een verzoek te deblokkeren.
+
+00:15:11.120 --> 00:15:14.080
+Vervolgens veranderen ze van functie, vertrekken ze of vergeten ze het gewoon.
+
+00:15:14.240 --> 00:15:15.600
+Het delen blijft echter bestaan.
+
+00:15:15.780 --> 00:15:19.120
+En omdat OneDrive van één persoon is, is er geen websitebeheerder die het opmerkt.
+
+00:15:19.320 --> 00:15:21.240
+Niemand anders is verantwoordelijk voor die content.
+
+00:15:21.460 --> 00:15:24.280
+Het valt buiten elk beheerproces dat je voor sites opzet.
+
+00:15:24.500 --> 00:15:27.220
+Site, link, groep, bibliotheek, persoonlijk.
+
+00:15:27.440 --> 00:15:28.460
+Let op deze vijf.
+
+00:15:28.640 --> 00:15:29.940
+Geen van hen is exotisch.
+
+00:15:30.120 --> 00:15:31.900
+Er zit geen slimme truc in de lijst.
+
+00:15:32.060 --> 00:15:36.320
+Elk item is een gewone beslissing, genomen door een gewoon persoon om een reden die op die dag logisch leek.
+
+00:15:36.320 --> 00:15:38.160
+En dat is precies waarom ze zich opstapelen.
+
+00:15:38.380 --> 00:15:40.060
+Geen enkel item lijkt op zichzelf gevaarlijk.
+
+00:15:40.220 --> 00:15:43.500
+Het risico ontstaat pas als je ze bij elkaar optelt en er vervolgens een zoekveld aan toevoegt.
+
+00:15:43.660 --> 00:15:45.040
+Maar ze benoemen maakt ze niet kleiner.
+
+00:15:45.260 --> 00:15:47.260
+Een lijst met patronen vertelt je waar je moet zoeken.
+
+00:15:47.440 --> 00:15:48.820
+Het vertelt je niet hoeveel er is.
+
+00:15:49.020 --> 00:15:51.800
+Je kunt 10 problemen met overmatig delen hebben of 10.000...
+
+00:15:51.800 --> 00:15:54.780
+...en van buitenaf lijken ze hetzelfde totdat er iets in een antwoord naar boven komt.
+
+00:15:54.960 --> 00:15:59.120
+De volgende stap is dus geen oplossing, maar een getal, het meten van de blootstelling voordat je iets inschakelt.
+
+00:15:59.280 --> 00:16:00.960
+De meeste teams slaan deze stap over.
+
+00:16:01.180 --> 00:16:02.340
+Ze gaan direct naar beleid.
+
+00:16:02.340 --> 00:16:05.700
+Ze schrijven een deelstandaard, plannen een training en sturen een herinneringsmail.
+
+00:16:05.900 --> 00:16:07.500
+Niets daarvan is gekoppeld aan een getal.
+
+00:16:07.720 --> 00:16:12.380
+Zes maanden later kan niemand zeggen of de tenant veiliger is geworden of dat er simpelweg meer documentatie beschikbaar is gekomen.
+
+00:16:12.520 --> 00:16:14.360
+De tools om dat te achterhalen bestaan al.
+
+00:16:14.580 --> 00:16:18.700
+Binnen SharePoint Advanced Management is er een reeks rapporten die precies voor deze vraag zijn ontwikkeld.
+
+00:16:18.900 --> 00:16:20.340
+Begin bijvoorbeeld met gegevenstoegangsbeheer.
+
+00:16:21.160 --> 00:16:25.340
+Deze rapporten laten zien waar content breed toegankelijk is en werken op site-niveau.
+
+00:16:25.560 --> 00:16:28.860
+Je kunt sites zien die met iedereen behalve externe gebruikers zijn gedeeld.
+
+00:16:29.060 --> 00:16:31.800
+Je kunt sites zien met een groot aantal mensen die ze kunnen bereiken.
+
+00:16:31.800 --> 00:16:35.740
+Je kunt sites zien waar veel bestanden via links zijn gedeeld en sites met gevoeligheidslabels,
+
+00:16:35.940 --> 00:16:38.120
+zodat je kunt zien waar de risicovolle sites zich bevinden.
+
+00:16:38.340 --> 00:16:39.900
+Dan is er nog Site Sharing Insights.
+
+00:16:40.160 --> 00:16:43.880
+Deze analyseert hoe content daadwerkelijk wordt gedeeld in plaats van hoe de site is opgezet.
+
+00:16:44.020 --> 00:16:47.380
+Een site kan er op papier strak uitzien, maar toch honderden links bevatten die er vanaf verwijzen.
+
+00:16:47.540 --> 00:16:49.080
+De instellingen geven de intentie weer.
+
+00:16:49.280 --> 00:16:51.300
+De deelactiviteit laat zien wat er werkelijk is gebeurd.
+
+00:16:51.520 --> 00:16:54.820
+Voer beide analyses uit en je krijgt iets wat de meeste tenants nog nooit hebben gehad, een compleet beeld.
+
+00:16:54.980 --> 00:16:56.000
+En wat doe je met dat beeld?
+
+00:16:56.380 --> 00:17:00.660
+Microsoft publiceert hiervoor een patroon, meestal de Oversharing Baseline Blueprint, genoemd.
+
+00:17:00.660 --> 00:17:04.700
+Het idee is simpel en bestaat uit drie stappen, beoordelen, corrigeren en monitoren.
+
+00:17:05.000 --> 00:17:07.920
+Beoordelen komt eerst, want je kunt niet corrigeren wat je niet hebt gemeten.
+
+00:17:08.140 --> 00:17:12.260
+Je haalt de rapporten op, je vindt de grootste risico concentraties en je noteert waar je nu staat.
+
+00:17:12.480 --> 00:17:13.460
+Dat is je basislijn.
+
+00:17:13.840 --> 00:17:14.920
+Corrigeren komt als tweede.
+
+00:17:15.120 --> 00:17:18.300
+Je werkt de bevindingen af in volgorde van gevaar, niet in volgorde van gemak.
+
+00:17:18.360 --> 00:17:19.540
+Daar komen we later op terug.
+
+00:17:19.800 --> 00:17:22.160
+Monitoren komt als laatste en dit is het onderdeel dat mensen vaak overslaan.
+
+00:17:22.400 --> 00:17:24.040
+Blootstelling is geen eenmalige gebeurtenis.
+
+00:17:24.200 --> 00:17:25.880
+Er verschijnen elke week nieuwe websites.
+
+00:17:25.880 --> 00:17:31.560
+Er worden elke dag nieuwe links aangemaakt, dus de rapporten moeten regelmatig opnieuw worden gegenereerd en de cijfers moeten worden vergeleken met de basislijn.
+
+00:17:31.680 --> 00:17:34.200
+Als ze stijgen, is er iets veranderd en wil je weten wat.
+
+00:17:34.380 --> 00:17:36.440
+Maar een stapel rapporten is geen meetinstrument.
+
+00:17:36.640 --> 00:17:38.600
+Je moet een paar cijfers selecteren en die bijhouden.
+
+00:17:38.820 --> 00:17:40.280
+Drie daarvan zijn het belangrijkst.
+
+00:17:40.420 --> 00:17:42.480
+De eerste is het aantal websites met brede toegang.
+
+00:17:42.620 --> 00:17:45.520
+Hoeveel websites kan het hele bedrijf, of een groot deel ervan, lezen?
+
+00:17:45.740 --> 00:17:47.360
+Dat aantal is je breedste toegangspoort.
+
+00:17:47.500 --> 00:17:51.040
+Het laat je zien hoeveel content standaard bereikbaar is, nog voordat er een link bij betrokken is.
+
+00:17:51.040 --> 00:17:55.160
+Het tweede punt betreft bestanden met links die voor de hele organisatie gelden, niet voor specifieke sites.
+
+00:17:55.360 --> 00:17:59.500
+Hoeveel afzonderlijke items bevatten een link die ze voor iedereen binnen de tenant toegankelijk maakt.
+
+00:17:59.720 --> 00:18:05.420
+Dit aantal groeit stilletjes, klik na klik op vrijdagmiddag, en het is waarschijnlijk veel groter dan iemand denkt.
+
+00:18:05.640 --> 00:18:08.220
+Het derde punt betreft gevoelige inhoud op openbare sites.
+
+00:18:08.460 --> 00:18:09.920
+Hier botsen de eerste twee getallen.
+
+00:18:10.140 --> 00:18:12.680
+Een algemene site met notulen van vergaderingen is een opruimtaak.
+
+00:18:12.780 --> 00:18:17.220
+Een algemene site met salarisgegevens, juridische concepten of klantcontracten is een incident dat om actie vraagt.
+
+00:18:17.220 --> 00:18:22.900
+Dus je kruist de lijsten, welke openbare sites gelabeld of gevoelig materiaal bevatten dat overlapt, is je prioriteitslijst.
+
+00:18:23.060 --> 00:18:25.280
+Merk op dat geen van deze punten perfectie vereist.
+
+00:18:25.460 --> 00:18:27.380
+Je hoeft niet elk bestand in de tenant te tellen.
+
+00:18:27.500 --> 00:18:32.060
+Je hebt richtinggevende getallen nodig die je kunt herhalen, zodat een verandering in het aantal een verandering in de wereld betekent.
+
+00:18:32.260 --> 00:18:38.060
+Dat leidt tot de regel, geen copilot uithol zonder een basisaantal, geen gevoel, geen, we denken dat het grotendeels goed gaat.
+
+00:18:38.220 --> 00:18:43.040
+Een getal dat is opgeschreven met een datum erbij, want zonder datum kun je het management niet vertellen wat je blootstelt.
+
+00:18:43.040 --> 00:18:50.800
+Je kunt niet bewijzen dat een oplossing werkt. En als iemand na een foutief antwoord in een chatvenster vraagt of de tenant er klaar voor was, heb je niets om naar te verwijzen behalve hoop.
+
+00:18:50.880 --> 00:18:55.000
+Er is ook een praktische kant aan dit verhaal. Een baseline stelt je in staat om de uithol te faseren.
+
+00:18:55.160 --> 00:19:00.880
+Je kunt copilot inschakelen voor een pilotgroep waarvan je de inhoud al hebt gecontroleerd, in plaats van het voor iedereen in één keer in te schakelen en af te wachten wat er gebeurt.
+
+00:19:01.020 --> 00:19:07.100
+Het getal geeft aan welke groepen veilig zijn om als eerste te activeren, dus de volgorde is duidelijk, eerst meten, dan inschakelen, niet andersom.
+
+00:19:07.100 --> 00:19:13.820
+Maar een getal beschrijft alleen het probleem. Het is niet de oorzaak. Zodra je weet hoe wijdverspreid het probleem is, moet je de oplossing ergens implementeren.
+
+00:19:14.000 --> 00:19:19.220
+En dat betekent dat je moet kijken naar hoe je tenant daadwerkelijk is opgebouwd, te beginnen met de basis waarop al deze rapporten zijn gebaseerd.
+
+00:19:19.400 --> 00:19:23.180
+Wacht, er is nog een tweede manier waarop dit mis kan gaan en die heeft niets met beveiliging te maken.
+
+00:19:23.400 --> 00:19:30.060
+De tweede faalmodus, correcte toegang, fout antwoord. Niet elke copilot fout is een beveiligingsfout. Sommigen zijn gewoon fout.
+
+00:19:30.060 --> 00:19:38.520
+Stel je de situatie voor. Een gebruiker vraagt naar de limiet voor reiskostenvergoeding. Copilot voert een zoekopdracht uit, controleert waartoe deze persoon toegang heeft, vindt een overeenkomend document en schrijft een helder, zelfverzekerd antwoord.
+
+00:19:38.680 --> 00:19:47.040
+Geen lek, geen beperkt bestand. Alle machtigingen waren correct. En het getal in het antwoord is nog steeds twee jaar oud. Niets is openbaar gemaakt. Er is geen inbreuk gepleegd.
+
+00:19:47.140 --> 00:19:51.860
+De tool deed wat hij moest doen en de gebruiker kreeg het verkeerde cijfer. Dus dit is wat er werkelijk gebeurt.
+
+00:19:52.040 --> 00:19:56.380
+Copilot kan content ophalen waartoe de gebruiker volledig bevoegd is en toch het verkeerde antwoord geven.
+
+00:19:56.380 --> 00:20:01.440
+Toegang was nooit het probleem. Het probleem is dat meerdere documenten overeenkwamen en het verkeerde document de overhand kreeg.
+
+00:20:01.600 --> 00:20:07.320
+Denk eens aan wat er in een doorsnee bibliotheek naast het echte beleid staat. Een concept dat iemand in maart is begonnen en nooit heeft afgemaakt.
+
+00:20:07.460 --> 00:20:13.860
+Een kopie die op het bureaublad is opgeslagen en opnieuw is geüpload. Een versie die per e-mail is rondgestuurd voor commentaar en vervolgens in een map is geplaatst.
+
+00:20:13.880 --> 00:20:21.860
+En een bestand met de naam Final V7. Niet Final, niet Final V2, maar Final Version 7. Elk van die bestanden is leesbaar. Elk ervan is een geldige kandidaat.
+
+00:20:21.860 --> 00:20:29.600
+En de ophaalstap kan onmogelijk weten dat het bestand met de langste, meest onoverzichtelijke naam het verlaten bestand is en dat het gewone bestand in de stille map het bestand is dat juridisch is goedgekeurd.
+
+00:20:29.760 --> 00:20:34.380
+Het systeem ziet tekst, betekenis en toestemming. Het ziet geen intentie, dus die twee dingen concurreren met elkaar.
+
+00:20:34.620 --> 00:20:39.500
+Concepten tegen goedgekeurde versies, duplicaten tegen originele, een beleid dat vorig kwartaal is vervangen tegen het beleid dat het heeft vervangen.
+
+00:20:39.620 --> 00:20:44.640
+En de winnaar wordt bepaald door de signalen die uw huurder toevallig aan de index geeft, wat in de meeste gevallen bijna geen signalen zijn.
+
+00:20:44.860 --> 00:20:46.720
+Dit is waarom dat belangrijker is dan het lijkt.
+
+00:20:46.720 --> 00:20:54.500
+Een beveiligingsfout is zeldzaam en meestal onzichtbaar. Wanneer overmatig delen aan het licht komt, komt het aan het licht bij één persoon in één chat en vaak meldt niemand het.
+
+00:20:54.640 --> 00:20:59.800
+Maar een kwaliteitsfout is elke keer zichtbaar. De gebruiker leest het antwoord. Ze kennen hun eigen bedrijf.
+
+00:20:59.940 --> 00:21:04.720
+Ze merken het op wanneer de vakantieregel onjuist is, de prijsstelling verouderd is of de procedure en systeem beschrijft dat het bedrijf heeft uitgefaseerd.
+
+00:21:05.360 --> 00:21:10.240
+En ze denken niet dat de bibliotheek een versieprobleem heeft. Ze denken dat deze tool niet te vertrouwen is.
+
+00:21:10.240 --> 00:21:18.240
+Dat oordeel is snel gevormd en moeilijk terug te draaien. Eén fout antwoord op een onderwerp waar iemand veel vanaf weet, kost meer geloofwaardigheid dan tien correcte antwoorden die je terugverdient.
+
+00:21:18.460 --> 00:21:23.880
+Mensen stoppen met vragen stellen. Ze gaan weer een collega mailen, precies de omweg die de tool juist moest voorkomen.
+
+00:21:24.140 --> 00:21:30.940
+Vertrouwen wordt dus sneller ondermijnd door foute antwoorden dan door lekken. Niet omdat foute antwoorden gevaarlijker zijn, maar omdat gebruikers ze kunnen zien.
+
+00:21:30.940 --> 00:21:40.680
+Laten we de twee faalmodi eens naast elkaar bekijken. De ene gaat over bereik, content die te veel mensen kunnen vinden. De andere gaat over autoriteit, content die niet zou moeten winnen, maar dat wel doet.
+
+00:21:40.840 --> 00:21:47.540
+Het lijken verschillende problemen met verschillende verantwoordelijken. De beveiliging pakt de ene aan, de business klaagt over de andere, maar ze hebben dezelfde oorzaak.
+
+00:21:47.760 --> 00:21:53.100
+Beiden komen voort uit een situatie waarin niemand heeft bepaald welke content waar staat, wie de eigenaar is, wie het kan zien en welke versie telt.
+
+00:21:53.300 --> 00:21:59.260
+Bereik was nooit een doel. Autoriteit was nooit een doel. Beiden werden aan hun lot overgelaten, site voor site en upload voor upload.
+
+00:21:59.260 --> 00:22:03.880
+De oplossing is dus niet twee programma's. Het is één structuur die in de juiste volgorde wordt toegepast.
+
+00:22:04.040 --> 00:22:09.480
+En die structuur begint met de kleinste eenheid die tegelijkertijd een eigenaar, een publiek en een levenscyclus kan dragen.
+
+00:22:09.640 --> 00:22:18.000
+De site, de site als architectuureenheid. Waarom de site? Omdat het de kleinste container is die drie dingen tegelijk kan bevatten, een publiek, een eigenaar en een klok.
+
+00:22:18.200 --> 00:22:20.680
+Denk eens na over wat je allemaal aan een site kunt koppelen.
+
+00:22:21.020 --> 00:22:26.920
+Machtigingen bevinden zich daar. Een gevoeligheidslabel kan er worden toegepast en regelt de privacy en het delen van alles wat erin staat.
+
+00:22:26.920 --> 00:22:31.720
+Levenscyclusbeleid wordt er uitgevoerd in activiteit, vervaldatum, toegangscontrole.
+
+00:22:31.940 --> 00:22:37.900
+Ga je kleiner naar een map of een enkel bestand, dan kun je nog steeds machtigingen instellen, maar niemand is verantwoordelijk voor die beslissing.
+
+00:22:38.100 --> 00:22:41.760
+Ga je groter naar de hele tenant, dan zijn de instellingen te grof voor één team.
+
+00:22:41.940 --> 00:22:45.560
+De site is dus de plek waar een beslissing kan worden genomen en waar iemand zich aan die beslissing kan houden,
+
+00:22:45.720 --> 00:22:49.320
+maar niet elke site heeft dezelfde functie en zelfs hetzelfde behandelen is waar het risico begint.
+
+00:22:49.320 --> 00:22:55.300
+Een teamsite is een werkruimte. Deze is gekoppeld aan een Microsoft 365 groep, dus er is een gedeelde mailbox, een teamsverbinding en een ledenlijst.
+
+00:22:55.440 --> 00:22:59.620
+Mensen schrijven erin, uploaden ernaartoe en wijzigen dagelijks dingen. Het risico is dat de site niet consistent is.
+
+00:22:59.820 --> 00:23:02.520
+Leden komen en gaan, bestanden stapelen zich op en niemand controleert er iets van.
+
+00:23:02.680 --> 00:23:06.560
+Een communicatiesite is een publicatieplatform. Een paar mensen schrijven, veel mensen lezen.
+
+00:23:06.760 --> 00:23:10.300
+Het is ontworpen om te verspreiden, niet om samen te werken. Het risico is anders.
+
+00:23:10.540 --> 00:23:13.600
+Het verkeerde publiek of de verkeerde inhoud belandt op een pagina die iedereen vertrouwt.
+
+00:23:13.600 --> 00:23:18.640
+Een hubsite is geen van beide. Het bewaart geen bestanden. Het verbindt sites met elkaar voor navigatie en zoeken.
+
+00:23:18.820 --> 00:23:21.440
+We komen zo meteen nog uitgebreider in op haps, maar onthoud dit even.
+
+00:23:21.620 --> 00:23:24.600
+Drie site typen, drie taken, drie verschillende manieren waarop het mis kan gaan.
+
+00:23:24.760 --> 00:23:28.780
+En hier ging het bij de meeste huurders mis. Ze ontwierpen hun sites op basis van het afdelingsschema.
+
+00:23:29.060 --> 00:23:32.020
+Financiën krijgt een site, ouwer krijgt een site, marketing krijgt een site.
+
+00:23:32.180 --> 00:23:36.360
+Het ziet er netjes uit omdat het overeenkomt met het organigram aan de muur, maar kijk eens wat er in de ouwer site staat.
+
+00:23:36.660 --> 00:23:42.160
+Vacatures die elke medewerker zou moeten lezen, interviewverslagen die drie mensen zouden moeten lezen, salarisschalen die vijf mensen zouden moeten lezen.
+
+00:23:42.160 --> 00:23:47.680
+Eén afdeling, drie doelgroepen, drie gevoeligheidsniveaus en één set machtigingen die alles probeert te dekken.
+
+00:23:47.900 --> 00:23:51.360
+Dat is het minimum. Een afdeling is geen publiek, maar een rapportagelijn.
+
+00:23:51.540 --> 00:23:55.560
+De mensen die een document moeten lezen, hebben niets te maken met welk vakje in het schema het document beheert.
+
+00:23:55.740 --> 00:23:59.240
+Dus stop met vragen welke afdeling erbij hoort en begin met twee andere vragen.
+
+00:23:59.440 --> 00:24:01.580
+Waar is deze content voor en wie moet er toegang toe hebben?
+
+00:24:01.840 --> 00:24:04.100
+Doel en publiek, dat is de input voor het ontwerp.
+
+00:24:04.180 --> 00:24:07.160
+Een website voor bedrijfsbreed beleid heeft als doel gezaghebbende referentie.
+
+00:24:07.900 --> 00:24:09.720
+Het publiek is iedereen, alleen lezen.
+
+00:24:09.720 --> 00:24:13.340
+Een website voor een overname project heeft als doel vertrouwelijke dealwerkzaamheden.
+
+00:24:13.480 --> 00:24:16.520
+Het publiek bestaat uit acht specifieke personen en de website is na een jaar aflopend.
+
+00:24:16.740 --> 00:24:19.040
+Beide websites kunnen betrekking hebben op de juridische afdeling.
+
+00:24:19.260 --> 00:24:22.220
+Ze zouden geen container, toegangsrechten of label moeten delen.
+
+00:24:22.360 --> 00:24:24.900
+Als je op deze manier ontwerpt, volgt er een simpele regel.
+
+00:24:25.140 --> 00:24:28.040
+Eén website, één eigenaar, één doel, één levenscyclus.
+
+00:24:28.240 --> 00:24:32.180
+Eén eigenaar omdat een website zonder verantwoordelijke persoon een website is die niemand opruimt.
+
+00:24:32.300 --> 00:24:34.720
+Eén doel omdat een website met meerdere doelen leidt tot gemengde toegangsrechten.
+
+00:24:34.720 --> 00:24:39.280
+Toegangsrechten en gemengde toegangsrechten precies de kwetsbaarheid op bibliotheekniveau vormen waar we het eerder over hadden.
+
+00:24:39.400 --> 00:24:44.520
+Eén levenscyclus, omdat content die voor een project is gemaakt, niet zo lang zou moeten blijven bestaan als content die voor beleid is gemaakt.
+
+00:24:44.700 --> 00:24:47.660
+Als je ze niet alle vier in één adem kunt opnoemen, doet de site te veel.
+
+00:24:47.900 --> 00:24:48.520
+Splits het op.
+
+00:24:48.660 --> 00:24:51.340
+En ja, dat betekent meer sites, veel meer in sommige tenants.
+
+00:24:51.340 --> 00:24:58.160
+Dat baart mensen zorgen, maar honderd kleine sites met duidelijke eigenaren zijn makkelijker te beheren dan tien grote sites waar niemand kan uitleggen wie toegang heeft.
+
+00:24:58.320 --> 00:25:00.780
+Het aantal is niet het probleem, de onduidelijkheid wel.
+
+00:25:01.020 --> 00:25:03.720
+Nu je die grenzen hebt getrokken, sta je voor de volgende keuze.
+
+00:25:03.880 --> 00:25:05.700
+Hoe krijgen mensen toegang tot elke site?
+
+00:25:05.860 --> 00:25:09.120
+Er zijn twee toegangsmodellen en die passen bij twee heel verschillende doelgroepen.
+
+00:25:09.300 --> 00:25:10.340
+Die keuze komt daarna.
+
+00:25:10.540 --> 00:25:12.440
+Teamsites versus communicatiesites.
+
+00:25:12.680 --> 00:25:14.080
+Kiezen op basis van doelgroep.
+
+00:25:14.260 --> 00:25:15.340
+Twee modellen, twee doelgroepen.
+
+00:25:16.040 --> 00:25:19.680
+En de keuze daartussen komt neer op één vraag, wie schrijft en wie leest.
+
+00:25:19.680 --> 00:25:21.060
+Begin met de team site.
+
+00:25:21.280 --> 00:25:29.440
+Die is voor mensen die samen aan iets werken, een projectgroep, een delivery team, zes, tien, misschien wel twintig mensen die allemaal op dezelfde plek creëren, bewerken en discussiëren.
+
+00:25:29.620 --> 00:25:31.340
+Iedereen is er zowel auteur als lezer.
+
+00:25:31.540 --> 00:25:33.680
+Het lidmaatschap is klein en duidelijk afgebakend.
+
+00:25:33.840 --> 00:25:35.680
+Je zou de namen op één pagina kunnen schrijven.
+
+00:25:35.880 --> 00:25:36.800
+Dat maakt het veilig.
+
+00:25:36.980 --> 00:25:39.300
+Het publiek is het team en het team is een bekende entiteit.
+
+00:25:39.500 --> 00:25:41.540
+De communicatiesite werkt precies andersom.
+
+00:25:41.720 --> 00:25:43.900
+Een paar mensen publiceren, een grote groep leest.
+
+00:25:44.060 --> 00:25:48.560
+Het bedrijfsreglement, het onkostenbeleid, de productprijslijst, de beveiligingsnormen waaraan iedereen zich moet houden.
+
+00:25:48.560 --> 00:25:51.100
+Niemand die deze pagina's bezoekt, is er om samen te werken.
+
+00:25:51.260 --> 00:25:52.800
+Ze zijn er om te achterhalen wat waar is.
+
+00:25:52.960 --> 00:25:56.980
+Het ene model is dus ontworpen voor gesprekken tussen een paar mensen, het andere voor gezag over een grote groep.
+
+00:25:57.060 --> 00:25:58.780
+En hier lopen huurders tegen problemen aan.
+
+00:25:58.920 --> 00:26:00.800
+Iemand bouwt een team site voor de juridische afdeling.
+
+00:26:00.980 --> 00:26:01.700
+Het werkt goed.
+
+00:26:01.960 --> 00:26:05.160
+Contracten worden er opgesteld, er wordt heen en weer gecommuniceerd en het team is tevreden.
+
+00:26:05.320 --> 00:26:06.520
+Dan krijgt de groep een goed idee.
+
+00:26:06.800 --> 00:26:10.480
+Waarom zouden ze de goedgekeurde schablonen en het bedrijfsbreedde contractbeleid niet op dezelfde site zetten?
+
+00:26:10.620 --> 00:26:11.380
+Het is handig.
+
+00:26:11.600 --> 00:26:12.760
+De bestanden staan er al.
+
+00:26:12.760 --> 00:26:17.180
+Dus voegen ze een map toe en een paar weken later zegt iemand, laten we iedereen leesrechten geven voor die map.
+
+00:26:17.280 --> 00:26:18.960
+En nu vervult de site twee functies.
+
+00:26:19.160 --> 00:26:20.680
+Bedenk wat dat doet met de toegangsrechten.
+
+00:26:20.880 --> 00:26:23.600
+De concept schikkingsovereenkomst staat in de ene bibliotheek.
+
+00:26:23.700 --> 00:26:25.520
+Het openbare beleid staat in een andere.
+
+00:26:25.800 --> 00:26:31.600
+Binnen één site moeten beide partijen hetzelfde lidmaatschapsmodel, dezelfde eigenaarsgroep en dezelfde set deelinstellingen delen.
+
+00:26:31.760 --> 00:26:35.420
+Ofwel wordt de hele site opengesteld en zijn de concepten toegankelijk voor honderden mensen.
+
+00:26:35.680 --> 00:26:39.380
+Ofwel blijft het beleid vergrendeld en kan niemand buiten het team lezen waaraan ze zich moeten houden.
+
+00:26:39.380 --> 00:26:44.280
+De meeste teams lossen dit op door de overerving van rechten te verbreken, eerst voor een map, dan voor een andere, en dan weer voor een andere.
+
+00:26:44.420 --> 00:26:46.100
+En binnen een jaar weet niemand meer wie toegang heeft tot wat.
+
+00:26:46.240 --> 00:26:49.860
+Dat is de prijs van het combineren van verschillende systemen, niet één grote mislukking, maar een langzaam verlies van duidelijkheid.
+
+00:26:49.980 --> 00:26:52.260
+En duidelijkheid is essentieel voor het terugvinden van informatie.
+
+00:26:52.480 --> 00:26:55.900
+Wanneer de doelgroep van een site onduidelijk is, is een gevoeligheidslabel slechts een gok.
+
+00:26:56.040 --> 00:26:57.480
+Een deelbeleid is een compromis.
+
+00:26:57.680 --> 00:27:01.680
+Een controle van de toegang wordt een forensisch onderzoek, de scheidt ze altijd.
+
+00:27:02.200 --> 00:27:06.300
+Gezaghebbende content krijgt een eigen plek, de communicatiesite die speciaal voor dat doel is gebouwd.
+
+00:27:06.300 --> 00:27:08.160
+Weinig redacteuren en veel lezers.
+
+00:27:08.420 --> 00:27:12.060
+De mensen die de content kunnen wijzigen, zijn benoemd, verantwoordelijk en in de minderheid.
+
+00:27:12.220 --> 00:27:14.400
+Alle anderen krijgen alleen leesrechten en niets meer.
+
+00:27:14.580 --> 00:27:16.340
+Die asymmetrie is de kern van de zaak.
+
+00:27:16.460 --> 00:27:21.820
+Het vertelt de gebruiker in duidelijke, structurele termen dat wat hier staat, is beoordeeld door iemand die ervoor verantwoordelijk is.
+
+00:27:21.980 --> 00:27:24.120
+En kijk eens wat dat doet voor het tweede faalscenario.
+
+00:27:24.480 --> 00:27:27.300
+Wanneer het goedgekeurde beleid zich bevindt op een site met vijf redacteuren,
+
+00:27:27.540 --> 00:27:31.360
+heeft een verdwaald concept in iemands teamwerkruimte het moeilijker om zich voor te doen als de echte versie.
+
+00:27:31.360 --> 00:27:34.300
+De gebruiker heeft nu een plek die aangeeft dat dit de juiste versie is.
+
+00:27:34.300 --> 00:27:36.780
+Je kunt ernaar verwijzen, het labelen en rangschikken.
+
+00:27:36.940 --> 00:27:38.660
+Niemand hoefde ook maar één bestand te hernoemen.
+
+00:27:38.900 --> 00:27:42.400
+Ondertussen blijft de teamsite wat hij bedoeld was te zijn, rommelig, snel en privé.
+
+00:27:42.660 --> 00:27:45.020
+Concepten staan er, half afgemaakte ideeën staan er.
+
+00:27:45.200 --> 00:27:49.000
+Dat is prima, want het publiek is klein en bekend en de inhoud doet zich niet voor als officieel.
+
+00:27:49.160 --> 00:27:52.340
+De regel is dus simpel, werk samen op één plek, publiceer vanaf een andere.
+
+00:27:52.560 --> 00:27:56.040
+Maar zodra je tientallen sites op deze manier hebt gebouwd, duikt er een nieuw probleem op.
+
+00:27:56.120 --> 00:27:59.800
+Ze zijn allemaal correct, ze zijn allemaal gescheiden en iemand die iets probeert te vinden tussen al die sites.
+
+00:27:59.800 --> 00:28:02.200
+Kijk naar een platte stapel containers zonder duidelijke groepering.
+
+00:28:02.400 --> 00:28:05.060
+Websites worden gegroepeerd en dat is waar hubs om de hoek komen kijken.
+
+00:28:05.280 --> 00:28:07.620
+Hub sites, navigatietools of beheertools.
+
+00:28:07.840 --> 00:28:09.060
+Een hub site doet drie dingen.
+
+00:28:09.260 --> 00:28:11.700
+Het verbindt websites via gedeelde navigatie.
+
+00:28:11.880 --> 00:28:16.520
+Het verbreedt het zoekbereik, zodat een zoekopdracht binnen de hub alle gekoppelde websites doorzoekt.
+
+00:28:16.680 --> 00:28:20.920
+En het heeft een gedeelde huisstijl, waardoor een dozijn afzonderlijke websites er uitzien als één geheel.
+
+00:28:21.120 --> 00:28:22.340
+Dat is de functieomschrijving.
+
+00:28:22.740 --> 00:28:24.380
+Navigatie, zoekbereik, huisstijl.
+
+00:28:24.520 --> 00:28:26.180
+Kijk nu eens wat er ontbreekt in die lijst.
+
+00:28:26.180 --> 00:28:27.020
+Website toegangsrechten.
+
+00:28:27.240 --> 00:28:28.880
+Een hub verleent geen toegang tot iets.
+
+00:28:29.080 --> 00:28:32.520
+Als je een website aan een hub koppelt, krijgt niemand het recht om die website te openen.
+
+00:28:32.680 --> 00:28:33.920
+Niemand verliest ook een recht.
+
+00:28:34.140 --> 00:28:38.160
+De website behoudt zijn eigen eigenaren, leden en bezoekers, precies zoals voorheen.
+
+00:28:38.340 --> 00:28:40.380
+De hub trekt er alleen een lijn omheen op de kaart.
+
+00:28:40.580 --> 00:28:42.700
+Dit is het meest voorkomende misverstand over hubs.
+
+00:28:42.940 --> 00:28:48.100
+Mensen horen hub en stellen zich een ouder voor, een ouder website met onderliggende websites die toegang doorgeven in de boomstructuur.
+
+00:28:48.100 --> 00:28:49.280
+Dat beeld klopt niet.
+
+00:28:49.460 --> 00:28:51.960
+Het is het oude hiërarchische model in een nieuw jasje.
+
+00:28:52.120 --> 00:28:52.960
+Een hub is plat.
+
+00:28:52.960 --> 00:28:59.020
+Elke site in de hub staat op zichzelf met zijn eigen publiek en de koppeling is slechts een relatie om dingen te vinden en weer te geven.
+
+00:28:59.240 --> 00:29:00.900
+En die fout heeft reële gevolgen.
+
+00:29:01.080 --> 00:29:06.200
+Het team gaat ervan uit dat als een site in de financiële hub staat, alleen financiële medewerkers hem zullen zien, of andersom.
+
+00:29:06.380 --> 00:29:09.460
+Ze gaan ervan uit dat een site in een bedrijfsbrede hub voor iedereen toegankelijk is.
+
+00:29:09.660 --> 00:29:10.640
+Geen van beide is waar.
+
+00:29:10.840 --> 00:29:12.640
+De hub zegt niets over wie de site kan lezen.
+
+00:29:12.860 --> 00:29:15.260
+Dus als je erop rekent voor bescherming, heb je die niet.
+
+00:29:15.260 --> 00:29:18.160
+Dus als een hub geen beveiligingstol is, waar dient hij dan wel voor?
+
+00:29:18.600 --> 00:29:18.920
+Context.
+
+00:29:19.120 --> 00:29:22.420
+Denk eens aan wat Copilot en Serge ervaren wanneer je sites niet gegroepeerd zijn.
+
+00:29:22.420 --> 00:29:28.520
+Een platte stapel containers, 40 sites met namen zoals OPS Hub Team, Delivery Q3 en ProcessDocs Nu.
+
+00:29:29.240 --> 00:29:31.820
+Niets vertelt de index welke sites bij elkaar horen.
+
+00:29:32.020 --> 00:29:38.000
+Een site over klantombording en een site over onboarding van nieuwe medewerkers staan naast elkaar zonder enig signaal dat ze scheidt.
+
+00:29:38.100 --> 00:29:39.300
+Een hub biedt dat signaal.
+
+00:29:39.500 --> 00:29:40.840
+Groepeer je sites op domein.
+
+00:29:41.040 --> 00:29:42.520
+Alle juridische sites in één hub.
+
+00:29:42.700 --> 00:29:44.060
+Alle hours sites in een andere.
+
+00:29:44.300 --> 00:29:45.680
+Alle product sites in een derde.
+
+00:29:45.840 --> 00:29:47.400
+Nu heeft elk cluster een structuur.
+
+00:29:47.620 --> 00:29:49.280
+Zoeken kan zich beperken tot het cluster.
+
+00:29:49.280 --> 00:29:55.740
+Iemand die in de hour hub werkt, zoekt binnen de hour hub en de resultaten komen van hour sites, niet van alle onderdelen van de tenant.
+
+00:29:55.980 --> 00:29:58.260
+Dat is het praktische voordeel, samenhangende clusters.
+
+00:29:58.540 --> 00:30:00.820
+En dit is waarom het belangrijk is voor het ophalen van informatie.
+
+00:30:01.000 --> 00:30:03.360
+Copilot werkt met dezelfde index als de zoekfunctie.
+
+00:30:03.540 --> 00:30:06.440
+De koppeling met een hub is een van de signalen die die index doorgeeft.
+
+00:30:06.440 --> 00:30:13.260
+Het vertelt het systeem welke sites gerelateerd zijn, welke content bij elkaar hoort en waar een vraag over een bepaald onderwerp het meest waarschijnlijk beantwoord zal worden.
+
+00:30:13.420 --> 00:30:20.540
+Het zal een slechte site niet repareren, maar het organiseert goede sites zodat gerelateerde content bij elkaar wordt gelezen in plaats van verspreid over de hele pool.
+
+00:30:20.700 --> 00:30:22.420
+De groeperingsregel is dus eenvoudig.
+
+00:30:22.540 --> 00:30:24.820
+Groepeer op domein, niet op organisatiestructuur.
+
+00:30:25.020 --> 00:30:34.100
+Een hub voor klantenservice die de support site, de onboarding site en het escalatiehandboek samenbrengt, is logischer dan een hub die vernoemd is naar een afdeling die toevallig twee van deze sites beheert.
+
+00:30:34.280 --> 00:30:35.580
+Hou het aantal ook redelijk.
+
+00:30:35.580 --> 00:30:38.460
+Een hub met zes zorgvuldig gekozen sites is een cluster.
+
+00:30:38.660 --> 00:30:44.260
+Een hub met 200 sites is als een rommelbak met een logo erop en een site kan maar aan één hub tegelijk gekoppeld zijn.
+
+00:30:44.520 --> 00:30:47.140
+Dit dwingt tot een nuttige beslissing waar hoort deze site voornamelijk thuis.
+
+00:30:47.340 --> 00:30:52.680
+Als je die vraag niet kunt beantwoorden, is het doel van de site waarschijnlijk onduidelijk en dat is een probleem dat je moet oplossen voordat je er iets aankoppelt.
+
+00:30:52.860 --> 00:30:53.580
+Nog iets over eigenaarschap.
+
+00:30:54.320 --> 00:30:59.000
+Hubs hebben eigenaren en die eigenaren kunnen de navigatie en branding van alle gekoppelde sites beheren.
+
+00:30:59.180 --> 00:31:03.640
+Dat is een reële invloed op hoe content gevonden wordt, maar het is invloed op de presentatie, niet op de toegang.
+
+00:31:03.640 --> 00:31:06.200
+Beschouw het eigenaarschap van een hub als een redactionele rol.
+
+00:31:06.400 --> 00:31:09.720
+Geef het aan iemand die het domein begrijpt, niet aan degene die die weekbeheerdersrechten had.
+
+00:31:09.860 --> 00:31:11.240
+Dus hier is de duidelijke scheiding.
+
+00:31:11.460 --> 00:31:15.260
+Hubs organiseren, ze helpen mensen en de index ziet welke content bij elkaar hoort.
+
+00:31:15.460 --> 00:31:16.420
+Ze beschermen niets.
+
+00:31:16.780 --> 00:31:18.100
+Bescherming zit ergens anders.
+
+00:31:18.400 --> 00:31:21.820
+Die zit in wie elke site kan openen en die beslissing ligt in de machtigingen.
+
+00:31:22.080 --> 00:31:23.260
+Daar zit het echte werk.
+
+00:31:23.600 --> 00:31:25.880
+Machtigingen ontwerpen, groepen, niet personen.
+
+00:31:26.020 --> 00:31:29.600
+Hier is een vraag om elke site in je tenant te testen, wie heeft toegang en waarom.
+
+00:31:29.600 --> 00:31:42.540
+Als het antwoord begint met een lijst namen, is het ontwerp al niet goed, want namen veranderen, mensen wisselen van team, verlaten het bedrijf, krijgen een nieuwe functie en elke keer dat zoiets gebeurt, moet iemand eraan denken om elke site die die persoon heeft aangeraakt handmatig te corrigeren.
+
+00:31:42.720 --> 00:31:44.580
+Niemand doet dat, dus blijft de toegang behouden.
+
+00:31:44.780 --> 00:31:47.340
+De oplossing stopt helemaal met het verlenen van toegang aan mensen.
+
+00:31:47.540 --> 00:31:49.100
+Toegang wordt alleen aan groepen verleend.
+
+00:31:49.280 --> 00:31:54.220
+Twee soorten groepen zijn hier van belang, Microsoft Entra Beveiligingsgroepen en Microsoft 365 Groepen.
+
+00:31:54.340 --> 00:31:57.540
+Een beveiligingsgroep is een eenvoudige lijst met leden die je aan een site kunt koppelen.
+
+00:31:57.540 --> 00:32:02.800
+Een Microsoft 365 Groep is dezelfde lijst, maar bevat ook een mailbox, een agenda en een teamsverbinding.
+
+00:32:03.040 --> 00:32:04.520
+Beide werken als toegangsmachtiging.
+
+00:32:04.720 --> 00:32:06.160
+Waar het om gaat, is het principe.
+
+00:32:06.380 --> 00:32:08.460
+Een site zegt nooit, Maria mag dit lezen.
+
+00:32:08.640 --> 00:32:16.240
+Er staat, deze groep mag dit lezen, en Maria's lidmaatschap van die groep wordt ergens anders beheerd door een proces, niet door een klik in een bibliotheek.
+
+00:32:16.420 --> 00:32:18.500
+Die ene verandering verschuift de beslissing.
+
+00:32:18.720 --> 00:32:21.620
+Voorheen was de toegang verspreid over duizenden kleine klikken.
+
+00:32:21.820 --> 00:32:26.440
+Nu bevindt het zich in een korte lijst met groepen waar het kan worden beoordeeld, verlopen en gecontroleerd.
+
+00:32:26.440 --> 00:32:27.340
+Dan de rollen.
+
+00:32:27.460 --> 00:32:32.000
+Elke SharePoint-site heeft er drie, en die zorgen voor daadwerkelijke verantwoordelijkheid als je ze de ruimte geeft.
+
+00:32:32.280 --> 00:32:37.180
+Eigenaren beheren de site, keuren lidmaatschap goed, zijn verantwoordelijk voor de inhoud en worden gebeld als er iets misgaat.
+
+00:32:37.320 --> 00:32:41.380
+Hou deze groep klein, minimaal twee personen, zodat de site blijft functioneren als een van hen vertrekt.
+
+00:32:41.580 --> 00:32:43.700
+Maximaal vijf, anders voelt niemand zich verantwoordelijk.
+
+00:32:43.920 --> 00:32:45.060
+Leden werken binnen de site.
+
+00:32:45.280 --> 00:32:48.500
+Ze voegen bestanden toe, bewerken pagina's en brengen dagelijks wijzigingen aan.
+
+00:32:48.680 --> 00:32:50.400
+Voor een teamsite is dit de projectgroep.
+
+00:32:50.560 --> 00:32:54.560
+Voor een communicatiesite zou het een handvol naamredacteuren moeten zijn, niet een hele afdeling.
+
+00:32:54.560 --> 00:32:56.560
+Bezoekers lezen, dat is alles.
+
+00:32:56.820 --> 00:32:59.960
+Ze kunnen openen, zoeken en links volgen, maar ze kunnen niets wijzigen.
+
+00:33:00.140 --> 00:33:04.680
+Op een publicatiesite is dit de plek voor het grote publiek en hier hoort iedereen binnen het bedrijf thuis.
+
+00:33:04.940 --> 00:33:08.580
+Als het ergens thuis hoort, niet in de ledengroep waar het stilletje schrijftoegang krijgt.
+
+00:33:08.940 --> 00:33:10.560
+Eigenaren, leden, bezoekers.
+
+00:33:10.780 --> 00:33:15.120
+Drie groepen per site, elk met een duidelijk antwoord op de vraag, wie is verantwoordelijk voor deze lijst.
+
+00:33:15.260 --> 00:33:17.520
+Kijk nu eens wat er gebeurt als je dat allemaal overslaat.
+
+00:33:17.520 --> 00:33:20.080
+Iemand moet een collega toegang geven tot één document.
+
+00:33:20.360 --> 00:33:24.820
+De snelste manier is een directe machtiging voor het bestand of de map of een unieke machtigingsset voor een bibliotheek,
+
+00:33:24.960 --> 00:33:27.860
+zodat de collega het document kan bekijken zonder de rest van de site te hoeven zien.
+
+00:33:28.020 --> 00:33:32.160
+Het werkt direct en lijkt onschadelijk, maar elk van deze machtigingen staat buiten elke groep.
+
+00:33:32.320 --> 00:33:35.040
+Niemand controleert ze, geen enkel beleid is erop van toepassing.
+
+00:33:35.220 --> 00:33:38.060
+En wanneer je probeert te bepalen wie deze bibliotheek mag lezen,
+
+00:33:38.380 --> 00:33:42.060
+vertellen de groepen op siteniveau je een ander verhaal dan de directe vermeldingen daaronder.
+
+00:33:42.280 --> 00:33:44.320
+Op kleine schaal kun je dat nog wel begrijpen.
+
+00:33:44.320 --> 00:33:48.140
+Een site met tien van deze uitzonderingen is prima, maar tenants hebben er geen tien.
+
+00:33:48.760 --> 00:33:52.200
+Ze hebben duizenden sites en elke site krijgt maand na maand nieuwe uitzonderingen,
+
+00:33:52.440 --> 00:33:56.140
+waardoor een bibliotheek die begon met drie groepen uiteindelijk zestig afzonderlijke namen,
+
+00:33:56.280 --> 00:33:59.980
+vier mappen met onjuiste overerving en een reeks vermeldingen heeft die niemand kan verklaren.
+
+00:34:00.180 --> 00:34:03.240
+Dat is wat er op grote schaal misgaat, niet één enkele machtiging, maar de som van alle machtigingen,
+
+00:34:03.400 --> 00:34:05.040
+en dat heeft direct gevolgen voor het ophalen van gegevens.
+
+00:34:05.280 --> 00:34:09.500
+Cropilot respecteert al die vermeldingen, dus de verouderde naam die voor een eenmalig verzoek is toegevoegd,
+
+00:34:09.580 --> 00:34:10.220
+telt nog steeds mee.
+
+00:34:10.220 --> 00:34:13.100
+De persoon die vorig jaar van afdeling is veranderd, telt ook nog steeds mee.
+
+00:34:13.260 --> 00:34:17.360
+De uitzondering die niemand zich herinnert te hebben verleend, telt net zo zwaar mee als de beslissing van de eigenaar.
+
+00:34:17.480 --> 00:34:22.060
+Dus hier is de vuistregel, als je niet in één zin kunt uitleggen wie toegang heeft tot een site, dan is het ontwerp verkeerd.
+
+00:34:22.220 --> 00:34:25.960
+De financiële leiding kan bewerken, het financiële team kan lezen, niemand anders.
+
+00:34:26.240 --> 00:34:29.800
+Dat is één zin, dat is een site die je kunt labelen, beoordelen en verdedigen.
+
+00:34:30.000 --> 00:34:34.400
+Nou, het is het financiële team plus een paar mensen van de audit plus een paar mensen die de Q3 bestanden nodig hadden
+
+00:34:34.400 --> 00:34:36.220
+plus een link die we naar een leverancier hebben gestuurd.
+
+00:34:36.360 --> 00:34:38.300
+Dat is geen zin, dat is een geschiedenis.
+
+00:34:38.300 --> 00:34:42.240
+Als je vast zit met het tweede type, is de oplossing niet om meer groepen toe te voegen.
+
+00:34:42.400 --> 00:34:45.300
+Het is om te begrijpen hoe de uitzonderingen er in de eerste plaats zijn gekomen,
+
+00:34:45.480 --> 00:34:50.360
+en dat komt meer op één mechanisme dat langzaam op de achtergrond schade aanricht, lang nadat niemand het heeft opgemerkt.
+
+00:34:50.680 --> 00:34:52.880
+Overerving is waar machtigingen stilletjes verrotten.
+
+00:34:53.220 --> 00:34:55.460
+Overerving, gebroken machtigingen en verschuiving.
+
+00:34:55.760 --> 00:34:57.500
+Standaard werkt een site heel eenvoudig.
+
+00:34:57.780 --> 00:34:58.960
+Machtigingen worden doorgegeven.
+
+00:34:59.140 --> 00:35:02.140
+De groepen van de site hebben toegang tot elke bibliotheek, elke map en elk bestand.
+
+00:35:02.340 --> 00:35:04.660
+Wijzig de groep één keer en de wijziging wordt overal doorgevoerd.
+
+00:35:04.660 --> 00:35:08.360
+Dat is overerving en het is de enige manier waarop SharePoint toegang leesbaar blijft.
+
+00:35:08.480 --> 00:35:09.740
+Maar dan wordt het door iemand verbroken.
+
+00:35:09.960 --> 00:35:12.520
+Een manager wil dat één map zichtbaar is voor twee extra mensen.
+
+00:35:12.760 --> 00:35:15.160
+Iemand anders wil een submap verborgen houden voor het team.
+
+00:35:15.340 --> 00:35:20.000
+Een projectleider kopieert een set bestanden naar een nieuwe bibliotheek en vergrendelt deze tijdelijk.
+
+00:35:20.640 --> 00:35:25.120
+Elk van deze keuzes stopt de overerving op dat moment en creëert een unieke set machtigingen.
+
+00:35:25.380 --> 00:35:29.040
+Vanaf dat moment is die map afhankelijk van zijn eigen lijst, niet van die van de site.
+
+00:35:29.240 --> 00:35:30.080
+Eén map is prima.
+
+00:35:30.080 --> 00:35:35.800
+Tien zijn beheersbaar, maar ze vermenigvuldigen zich en ze vermenigvuldigen zich stilletjes omdat het aanmaken ervan niet aanvoelt als een bewuste beslissing.
+
+00:35:35.940 --> 00:35:37.160
+Het voelt als een noodoplossing.
+
+00:35:37.400 --> 00:35:44.180
+Twee jaar later bevat één bibliotheek veertig mappen met hun eigen regels en niemand kan zien welke bewust zijn aangemaakt en welke overgebleven zijn van een deadline.
+
+00:35:44.400 --> 00:35:45.900
+En nu komt het deel waar niemand op let.
+
+00:35:46.100 --> 00:35:51.900
+Wanneer je één persoon toegang geeft tot één bestand binnen een site, moet SharePoint die persoon toegang geven tot het bestand zonder hem of haar de volledige site te geven.
+
+00:35:52.120 --> 00:35:54.140
+Daarom voegt SharePoint een beperkte toegangsmachtiging toe.
+
+00:35:54.140 --> 00:35:57.920
+Dit is een technische placeholder waarmee de gebruiker via de bovenliggende containers toegang krijgt tot het betreffende item.
+
+00:35:58.080 --> 00:36:00.400
+Je ziet deze machtiging niet op het normale scherm met machtigingen.
+
+00:36:00.560 --> 00:36:02.320
+Hij wordt niet weergegeven als een naam met een rol.
+
+00:36:02.500 --> 00:36:05.960
+Hij bevindt zich eronder als een spoor van kleine vermeldingen die groeien met elke gedeelde map.
+
+00:36:06.080 --> 00:36:08.140
+Het resultaat is een onoverzichtelijke wildgroei.
+
+00:36:08.300 --> 00:36:12.160
+Een site die er uitziet alsof er twaalf mensen toegang toe hebben, kan honderden van deze vermeldingen bevatten.
+
+00:36:12.320 --> 00:36:16.780
+Elke vermelding is terug te voeren op een moment waarop iemand snel iets nodig had en geen enkele is ooit opgeruimd.
+
+00:36:16.880 --> 00:36:20.840
+En omdat ze verborgen zijn, worden ze niet gecontroleerd, tenzij je er specifiek naar zoekt.
+
+00:36:24.140 --> 00:36:27.440
+Een deling is weliswaar een machtiging, maar deze behoort niet tot de groepen van de site.
+
+00:36:27.620 --> 00:36:30.200
+De machtiging behoort tot het bestand en tot degene die het heeft gemaakt.
+
+00:36:30.400 --> 00:36:32.320
+Je hebt dus uiteindelijk twee systemen tegelijk.
+
+00:36:32.460 --> 00:36:35.080
+De structuur die je hebt ontworpen met eigenaren, leden en bezoekers,
+
+00:36:35.280 --> 00:36:38.100
+en een tweede structuur die is gebouwd door honderden mensen die op delen, hebben geklikt.
+
+00:36:38.100 --> 00:36:41.640
+Die tweede structuur heeft geen eigenaar, geen vervaldatum tenzij iemand die heeft ingesteld,
+
+00:36:41.760 --> 00:36:43.660
+en geen verband met de reden waarom deze is aangemaakt.
+
+00:36:43.840 --> 00:36:45.320
+Dat is wat links zo duurzaam maakt.
+
+00:36:45.520 --> 00:36:46.760
+De reden verdwijnt als eerste.
+
+00:36:46.980 --> 00:36:49.980
+Het project van de leverancier wordt afgesloten, de collega verandert van functie,
+
+00:36:50.140 --> 00:36:53.880
+de beoordelingscyclus is voorbij, maar de link blijft werken omdat niets in het systeem weet dat het doel is verdwenen.
+
+00:36:54.000 --> 00:36:55.680
+Het overleeft de intentie erachter.
+
+00:36:55.860 --> 00:36:57.940
+Dus verschuiving is geen eenmalige gebeurtenis.
+
+00:36:58.100 --> 00:37:01.100
+Het is de kloof tussen het ontwerp dat je hebt goedgekeurd en de toegang die er vandaag de dag bestaat,
+
+00:37:01.220 --> 00:37:02.660
+die met een paar items per week groter wordt.
+
+00:37:02.660 --> 00:37:04.900
+De oplossing is niet om unieke machtigingen te verbieden.
+
+00:37:05.060 --> 00:37:06.320
+Soms is dat de juiste beslissing.
+
+00:37:06.500 --> 00:37:10.300
+De oplossing is om ze zichtbaar te maken en een proces te implementeren op de plekken waar ze het belangrijkst zijn.
+
+00:37:10.500 --> 00:37:11.300
+Begin met de scope.
+
+00:37:11.480 --> 00:37:13.340
+Je hoeft niet elke bibliotheek te controleren.
+
+00:37:13.480 --> 00:37:16.500
+Je moet de gevoelige bibliotheken controleren, zoals financiën, ouder, juridische zaken,
+
+00:37:16.700 --> 00:37:18.360
+alles wat gekoppeld is aan een label dat een risico aangeeft.
+
+00:37:18.560 --> 00:37:22.060
+Maak voor die bibliotheken een rapport van elke map en elk bestand met unieke machtigingen.
+
+00:37:22.240 --> 00:37:25.340
+Kijk wie er bij elke vermelding betrokken is en of een groep die kan vervangen.
+
+00:37:25.340 --> 00:37:27.360
+Zoek naar namen van mensen die vertrokken zijn.
+
+00:37:27.600 --> 00:37:30.240
+Zoek naar links die lang geleden zijn aangemaakt en nog steeds werken.
+
+00:37:30.460 --> 00:37:31.700
+Stel vervolgens een ritme in.
+
+00:37:31.840 --> 00:37:34.140
+Eens per kwartaal werkt voor de bibliotheken met het hoogste risico.
+
+00:37:34.340 --> 00:37:36.060
+Twee keer per jaar is voldoende voor de rest.
+
+00:37:36.240 --> 00:37:38.860
+De sitebeheerder bevestigt elke uitzondering of verwijderd deze.
+
+00:37:39.060 --> 00:37:43.260
+Als niemand kan uitleggen waarom een uitzondering bestaat, is dat het antwoord de uitzondering wordt verwijderd.
+
+00:37:43.400 --> 00:37:44.680
+Voeg bovendien één regel toe.
+
+00:37:44.800 --> 00:37:48.220
+Unieke machtigingen voor een gevoelige bibliotheek vereisen goedkeuring van de beheerder.
+
+00:37:48.340 --> 00:37:49.880
+Geen verbod, maar een controlepunt.
+
+00:37:49.880 --> 00:37:55.960
+Dit vertraagt de incidentele uitzondering, waardoor de weloverwogen uitzondering die de bestaande functionaliteit binnen een sitebeheert, eruit springt.
+
+00:37:56.060 --> 00:37:59.640
+Maar de grootste bron van nieuwe, ongeregistreerde toegang zit niet verborgen in mappen.
+
+00:37:59.840 --> 00:38:02.440
+Het is de deelknop en de standaardinstellingen die daarachter zitten.
+
+00:38:02.940 --> 00:38:06.520
+Deelinstellingen zijn de volgende stap en een standaard deelbeleid voorkomt dit probleem.
+
+00:38:06.520 --> 00:38:10.560
+Elke site die je tot nu toe hebt gebouwd, kan met één klik op de deelknop ongedaan worden gemaakt.
+
+00:38:10.820 --> 00:38:13.680
+Daarom zijn deelinstellingen belangrijker dan de meeste teams toegeven.
+
+00:38:13.880 --> 00:38:17.420
+Ze bepalen wat er gebeurt als iemand snel handelt zonder na te denken over de architectuur.
+
+00:38:17.420 --> 00:38:20.380
+En de meeste mensen handelen snel, er zijn twee niveaus om in te stellen.
+
+00:38:20.560 --> 00:38:21.620
+Het eerste is de tenant.
+
+00:38:21.920 --> 00:38:25.440
+In het SharePoint beheercentrum kies je hoe open de hele organisatie mag zijn.
+
+00:38:25.700 --> 00:38:27.000
+Mogen mensen delen met gasten?
+
+00:38:27.140 --> 00:38:29.020
+Kunnen ze links maken die werken zonder in te loggen?
+
+00:38:29.160 --> 00:38:30.940
+Wat je hier ook kiest, dat is de bovengrens.
+
+00:38:31.140 --> 00:38:33.360
+Geen enkele site kan opener zijn dan de tenant toestaat.
+
+00:38:33.480 --> 00:38:34.760
+Het tweede niveau is de site.
+
+00:38:34.760 --> 00:38:38.540
+Elke site kan gelijk aan de tenant worden ingesteld, of strenger, maar nooit ruimer.
+
+00:38:38.720 --> 00:38:42.200
+De tenant stelt dus de bovengrens in en elke site past deze aan aan de doelgroep.
+
+00:38:42.320 --> 00:38:44.640
+Een site voor openbaar beleid kan redelijk open blijven.
+
+00:38:44.800 --> 00:38:47.620
+Een vergaderuimte kan het delen met externe partijen volledig uitschakelen.
+
+00:38:47.780 --> 00:38:50.280
+Dezelfde tenant, verschillende regels, omdat het doel anders is.
+
+00:38:50.460 --> 00:38:53.820
+De meeste organisaties passen alleen het eerste niveau aan en dat hebben ze jaren geleden al eens ingesteld.
+
+00:38:53.980 --> 00:38:58.080
+Het siteniveau staat standaard ingesteld, wat betekent dat elke site de ruimst mogelijke regel overneemt.
+
+00:38:58.240 --> 00:38:59.920
+Dat is een keuze die niemand heeft gemaakt.
+
+00:38:59.920 --> 00:39:03.100
+De meest nuttige instelling op dit gebied is het standaard link typen.
+
+00:39:03.280 --> 00:39:06.960
+Wanneer iemand op delen klikt, biedt SharePoint een link met een vooraf ingesteld bereik.
+
+00:39:07.120 --> 00:39:10.860
+Als dat bereik bijvoorbeeld mensen in je organisatie is, dan is dat wat de meeste mensen versturen.
+
+00:39:11.080 --> 00:39:16.460
+Niet omdat ze besloten het bestand voor iedereen te openen, maar omdat het al geselecteerd was en op verzenden klikken de snelste manier was om het af te ronden.
+
+00:39:16.720 --> 00:39:20.240
+Wijzig daarom de voorinstelling en maak de standaard toegang specifiek voor bepaalde personen.
+
+00:39:20.380 --> 00:39:23.480
+De afzender moet nu een naam typen en de link werkt alleen voor die persoon.
+
+00:39:23.480 --> 00:39:28.080
+Het kost drie seconden extra en verandert een onbedoelde, bedrijfsbrede deling in een bewuste.
+
+00:39:28.240 --> 00:39:30.100
+Je kunt nog steeds bredere links toestaan.
+
+00:39:30.240 --> 00:39:32.320
+Je maakt ze alleen niet langer de gemakkelijkste optie.
+
+00:39:32.520 --> 00:39:35.200
+Mensen kiezen voor de moeilijkere optie als ze daar een goede reden voor hebben.
+
+00:39:35.400 --> 00:39:36.660
+Ze kiezen het niet per ongeluk.
+
+00:39:36.840 --> 00:39:38.340
+Hou vervolgens rekening met de tijd.
+
+00:39:38.540 --> 00:39:41.000
+Een link die nooit verloopt is een toestemming zonder einddatum.
+
+00:39:41.160 --> 00:39:42.420
+We hebben gezien hoe dat uitpakt.
+
+00:39:42.600 --> 00:39:44.560
+Het project wordt afgesloten, maar de link blijft werken.
+
+00:39:44.780 --> 00:39:45.940
+Stel dus een vervaldatum in.
+
+00:39:46.140 --> 00:39:47.840
+Stel voor iedereen links een harde limiet in.
+
+00:39:47.980 --> 00:39:49.180
+Dertig dagen is gebruikelijk.
+
+00:39:49.180 --> 00:39:54.240
+Voor gastoegang is het raadzaam om periodiek een controle te vereisen, zodat iemand moet bevestigen dat de externe persoon nog steeds toegang nodig heeft.
+
+00:39:54.380 --> 00:39:57.320
+Een vervaldatum zou geen uitzondering moeten zijn die een zorgvuldig eigenaar instelt.
+
+00:39:57.500 --> 00:40:00.080
+Het zou de standaard moeten zijn die een gerechtvaardigde eigenaar verwijdert.
+
+00:40:00.300 --> 00:40:02.380
+Combineer dit met toegangscontroles op site-niveau.
+
+00:40:02.560 --> 00:40:07.420
+Eens per kwartaal controleert de eigenaar van gevoelige sites wie toegang heeft en bevestigt of verwijdert elke toegang.
+
+00:40:07.440 --> 00:40:08.540
+Het is een kleine taak.
+
+00:40:08.700 --> 00:40:12.260
+Het is ook de enige manier om iemand te vinden die acht maanden geleden het project heeft verlaten.
+
+00:40:12.440 --> 00:40:15.520
+De laatste controle betreft wie überhaupt de meest algemene links mag aanmaken.
+
+00:40:15.520 --> 00:40:18.100
+Niet iedereen hoeft een link naar een willekeurige site te kunnen versturen.
+
+00:40:18.300 --> 00:40:19.940
+De meeste mensen zullen dat nooit nodig hebben.
+
+00:40:20.160 --> 00:40:25.980
+Schakel deze functie dus uit voor de tenant of beperk deze tot specifieke sites met een goede reden, zoals een communicatieteam dat persberichten deelt.
+
+00:40:26.160 --> 00:40:31.780
+Voor organisatiebrede links kunt u nog verder gaan en ze beperken tot gevoelige sites, zodat de optie simpelweg niet in het deelvenster verschijnt.
+
+00:40:31.940 --> 00:40:35.260
+De beslissing verschuift dan van de eindgebruiker naar de persoon die de site heeft ontworpen.
+
+00:40:35.440 --> 00:40:42.060
+Combineer deze vier elementen, beperkingen voor tenants en sites, een smalle standaardinstelling, een ingebouwde vervaldatum en controle, en algemene links die zijn voorbehouden aan mensen met een goede reden.
+
+00:40:42.060 --> 00:40:45.900
+Nu levert een klik op vrijdagmiddag een veilig resultaat op, zonder dat training nodig is.
+
+00:40:46.040 --> 00:40:48.540
+Maar standaardinstellingen veranderen gedrag slechts marginaal.
+
+00:40:48.700 --> 00:40:50.460
+Ze verminderen de blootstelling aan nieuwe content.
+
+00:40:50.680 --> 00:40:54.900
+Ze bieden geen harde grens voor content die nooit door de verkeerde doelgroep bereikt mag worden, ongeacht waar iemand op klikt.
+
+00:40:55.080 --> 00:40:57.920
+Voor de meest risicovolle sites zijn strengere controles nodig.
+
+00:40:58.180 --> 00:41:00.020
+Beperk de toegang voor gevoelige sites.
+
+00:41:00.360 --> 00:41:02.480
+Sommige content kan niet wachten op een opruiming.
+
+00:41:02.640 --> 00:41:10.760
+De dealroom, de vergaderstukken, de onderzoeksmap, als een van deze bestanden toegankelijk is voor de verkeerde personen, zijn de kosten van één verkeerde melding hoger dan de kosten van een langzame oplossing.
+
+00:41:10.760 --> 00:41:14.240
+Daarom heeft Microsoft twee controles ontwikkeld voor precies dit soort situaties.
+
+00:41:14.420 --> 00:41:16.420
+Ze klinken hetzelfde, maar ze doen verschillende dingen.
+
+00:41:16.600 --> 00:41:18.820
+De eerste is beperkte toegang, ofwel RIC.
+
+00:41:19.160 --> 00:41:21.720
+Je past dit toe op een site en je benoemt de groepen die toegang hebben.
+
+00:41:21.920 --> 00:41:29.020
+Alle anderen worden geblokkeerd, zelfs als ze een directe machtiging hebben, zelfs als ze een deelbare link hebben, zelfs als de siteinstellingen zelf aangeven dat ze toegang zouden moeten hebben.
+
+00:41:29.180 --> 00:41:30.700
+Het beleid staat boven dit alles.
+
+00:41:30.700 --> 00:41:36.820
+Het zegt dat alleen deze groepen toegang hebben en het blijft van kracht, zelfs als iemand de overerving schendt, een bestand deelt of haastige naam toevoegt.
+
+00:41:36.980 --> 00:41:38.040
+Bedenk wat dat verandert.
+
+00:41:38.040 --> 00:41:42.020
+Eerder zagen we hoe unieke machtigingen en links een tweede systeem vormen onder het eerste.
+
+00:41:42.300 --> 00:41:44.000
+RIC zet een hek om beide heen.
+
+00:41:44.160 --> 00:41:48.660
+De rommel binnen de site blijft bestaan, maar de mensen die er toegang toe hebben, zijn beperkt tot de groepen die je hebt gekozen.
+
+00:41:48.840 --> 00:41:53.900
+De tweede controle betreft beperkte contentontdekking en deze is subtieler, dus het is belangrijk om duidelijk uit te leggen wat het doet.
+
+00:41:54.080 --> 00:41:56.000
+Het verandert niets aan wie de content kan openen.
+
+00:41:56.000 --> 00:41:57.880
+De machtigingen blijven precies zoals ze zijn.
+
+00:41:58.080 --> 00:42:00.100
+Wat het wel verandert, is waar de content verschijnt.
+
+00:42:00.240 --> 00:42:04.060
+Met beperkte contentontdekking op een site verschijnen de bestanden niet meer in de algemene zoekresultaten van de organisatie.
+
+00:42:04.240 --> 00:42:07.380
+Ze verschijnen ook niet meer in de co-pilot antwoorden voor mensen die ze niet zouden moeten vinden.
+
+00:42:07.560 --> 00:42:08.840
+De content blijft toegankelijk.
+
+00:42:09.080 --> 00:42:13.140
+Iemand met een directe link kan de content nog steeds openen, maar niemand komt er per ongeluk op terecht via een zoekopdracht.
+
+00:42:13.320 --> 00:42:15.740
+De twee controles beantwoorden dus twee verschillende vragen.
+
+00:42:16.000 --> 00:42:18.060
+Beperkte contentontdekking vraagt wie toegang heeft.
+
+00:42:18.320 --> 00:42:21.380
+Beperkte contentontdekking vraagt of de site in de directory is opgenomen.
+
+00:42:21.380 --> 00:42:23.840
+Dat laatste is cruciaal voor de timing van de uitrol.
+
+00:42:24.020 --> 00:42:28.260
+Je hebt misschien een site met een rommelige machtigingsgeschiedenis en geen tijd om die op te ruimen voordat co-pilot live gaat.
+
+00:42:28.460 --> 00:42:32.300
+Schakel de contentontdekking uit en de ophaalstap haalt geen content meer van die site op voor de bredere gebruikersgroep.
+
+00:42:32.420 --> 00:42:35.580
+De blootstelling neemt direct af, terwijl het echte herstelwerk op de achtergrond doorgaat.
+
+00:42:35.680 --> 00:42:37.380
+Maar wees voorzichtig met hoe je dit interpreteert.
+
+00:42:37.600 --> 00:42:39.400
+Beperkte contentontdekking verbergt de content.
+
+00:42:39.600 --> 00:42:41.100
+Het lost de toegangsrechten niet op.
+
+00:42:41.280 --> 00:42:43.340
+De brede toegang blijft ongewijzigd bestaan.
+
+00:42:43.560 --> 00:42:46.940
+Iedereen die een link heeft of de site op een andere manier vindt, krijgt nog steeds toegang.
+
+00:42:46.940 --> 00:42:49.380
+Je hebt het probleem weliswaar afgedekt, maar niet opgelost.
+
+00:42:49.540 --> 00:42:52.440
+Gebruik deze beperkingen dus als een tijdelijke oplossing, niet als de definitieve oplossing.
+
+00:42:52.600 --> 00:42:57.700
+Een permanente oplossing is er een waarbij de toegangsrechten correct zijn, de labels zijn toegepast en de site een duidelijke eigenaar en doelgroep heeft.
+
+00:42:57.840 --> 00:43:04.420
+Als je jarenlang vertrouwt op beperkte contentontdekking, creëer je een situatie waarin het werkelijke toegangsmodel onjuist is en een filter het bewijs verbergt.
+
+00:43:04.540 --> 00:43:12.780
+Dat filter kan per ongeluk worden verwijderd door een beleidswijziging, een nieuwe beheerder, een vergeten uitzondering en de content staat weer in de index met dezelfde brede toegangsrechten als voorheen.
+
+00:43:12.780 --> 00:43:14.880
+Ook voor de gebruiker zijn er kosten aan verbonden.
+
+00:43:15.080 --> 00:43:18.420
+Beperkte contentontdekking betekent dat legitieme gebruikers de gemakkelijke toegang verliezen.
+
+00:43:18.420 --> 00:43:22.300
+Iemand die een document via de zoekfunctie zou moeten kunnen vinden, moet nu weten waar het zich bevindt.
+
+00:43:22.380 --> 00:43:25.180
+Dat is de frictie die we met dit script juist probeerden te elimineren.
+
+00:43:25.380 --> 00:43:32.200
+Elke site die je beperkt, is een site waar co-pilot bewust minder behulpzaam zal zijn, wat je tot een beslissing brengt die helemaal niet technisch is.
+
+00:43:32.440 --> 00:43:36.240
+Welke sites rechtvaardigen die frictie? Dat is niet alleen een vraag voor de beheerder.
+
+00:43:36.440 --> 00:43:39.700
+Iemand moet afwegen wat een lek kost tegen wat een ontbrekend antwoord kost.
+
+00:43:39.880 --> 00:43:42.060
+Een fusiewerkruimte? Bijna zeker wel.
+
+00:43:42.260 --> 00:43:47.520
+Een algemene oude beleidsbibliotheek? Waarschijnlijk niet, want het hele punt van die content is dat mensen het kunnen vinden.
+
+00:43:47.520 --> 00:43:52.800
+Juridische concepten, directiebeloningen, lopende onderzoeken, nog niet vrijgegeven financiële gegevens.
+
+00:43:53.060 --> 00:43:55.960
+Dat zijn de kandidaten. Maak de lijst kort, schrijf het op.
+
+00:43:56.180 --> 00:44:00.020
+Vermeld de persoon die elke vermelding heeft goedgekeurd en plan een datum om het te herzien,
+
+00:44:00.220 --> 00:44:03.920
+want een beperking zonder eigenaar en een herzieningsdatum leidt tot permanente rommel
+
+00:44:03.920 --> 00:44:08.140
+en een beperking op alles beschermt niets omdat het de tool voor iedereen onbruikbaar maakt.
+
+00:44:08.320 --> 00:44:12.820
+Je hebt nu dus de wie, machtigingen, groepen, links en de controles die de ergste gevallen afschermen.
+
+00:44:12.960 --> 00:44:15.980
+Maar weten wie een bestand kan bereiken? Vertelt je niet wat het bestand is.
+
+00:44:15.980 --> 00:44:18.800
+Een salaristabel en een lunchmenu kunnen dezelfde doelgroep hebben.
+
+00:44:18.980 --> 00:44:21.040
+Ze zouden echter niet op dezelfde manier behandeld moeten worden.
+
+00:44:21.280 --> 00:44:24.340
+Machtigingen bepalen wie toegang heeft, labels bepalen wat en de gevoeligheid.
+
+00:44:24.540 --> 00:44:26.980
+Labels zijn klassificaties die met het bestand meer reizen.
+
+00:44:27.140 --> 00:44:28.720
+Een machtiging bevindt zich binnen uw tenant.
+
+00:44:28.960 --> 00:44:32.120
+Het is een verklaring over één site, één bibliotheek, één bestand op één locatie.
+
+00:44:32.320 --> 00:44:34.120
+Verplaats het bestand en de verklaring blijft achter.
+
+00:44:34.300 --> 00:44:35.340
+Een label werkt anders.
+
+00:44:35.560 --> 00:44:38.160
+Een label is gekoppeld aan het object zelf en werkt op twee niveaus.
+
+00:44:38.340 --> 00:44:42.180
+Het eerste niveau is de container, sites, Microsoft 365 groepen en teams.
+
+00:44:42.180 --> 00:44:47.120
+Wanneer u een gevoeligheidslabel aan een container toevoegt, beschrijft u niet een document, maar stelt u regels in voor de hele ruimte.
+
+00:44:47.260 --> 00:44:49.840
+Het label kan bepalen of de groep openbaar of privé is.
+
+00:44:50.020 --> 00:44:52.520
+Het kan bepalen of gasten überhaupt kunnen worden toegevoegd.
+
+00:44:52.640 --> 00:44:56.940
+Het kan het delen beperken tot mensen binnen de organisatie of links blokkeren die naar buiten de organisatie leiden.
+
+00:44:57.120 --> 00:45:00.520
+Het kan zelfs vereisen dat de site alleen bereikbaar is vanaf een beheertapparaat.
+
+00:45:00.640 --> 00:45:05.220
+Een containerlabel doet dus één ding, het stelt de randvoorwaarden in voor alles wat er ooit in wordt gemaakt.
+
+00:45:05.460 --> 00:45:07.240
+Privacy, delen, externe toegang.
+
+00:45:07.240 --> 00:45:12.480
+Dat is de volledige rijkwijte en let op wat het niet doet, het versleutelt niets en het raakt de individuele bestanden niet aan.
+
+00:45:12.620 --> 00:45:14.340
+Het beheert de ruimte, niet de inhoud.
+
+00:45:14.560 --> 00:45:16.560
+Dat is waar het tweede niveau in beeld komt, het item.
+
+00:45:16.740 --> 00:45:20.940
+Een itemlabel wordt toegevoegd aan een enkel bestand of e-mail, een woorddocument, een spreadsheet of een pdf.
+
+00:45:21.180 --> 00:45:22.680
+En hier kan het label veel meer doen.
+
+00:45:22.880 --> 00:45:24.260
+Het kan het bestand versleutelen.
+
+00:45:24.460 --> 00:45:26.480
+Het kan een koptekst of een watermerk toevoegen.
+
+00:45:26.680 --> 00:45:32.320
+En het kan gebruiksrechten instellen, oftewel wie het bestand mag openen, bewerken, kopiëren en afdrukken.
+
+00:45:32.480 --> 00:45:35.480
+Kijk nu eens hoe die twee niveaus zich gedragen wanneer iets verplaatst wordt.
+
+00:45:35.480 --> 00:45:40.220
+Stel, een financieel team bewaart zijn bestanden op een beveiligde locatie met een containerlabel dat extern delen blokkeert.
+
+00:45:40.420 --> 00:45:43.140
+Iemand downloadt een spreadsheet en e-mailt deze naar een persoonlijk adres.
+
+00:45:43.320 --> 00:45:45.220
+Het containerlabel blijft bij de locatie.
+
+00:45:45.400 --> 00:45:47.920
+Het kan het bestand niet volgen, maar een itemlabel wel.
+
+00:45:48.100 --> 00:45:49.860
+De versleuteling is onderdeel van het bestand.
+
+00:45:49.860 --> 00:45:54.680
+Dus waar het bestand ook naartoe gaat, de regels gaan mee en de ontvanger moet bewijzen dat hij of zij toegang heeft voordat het bestand geopend kan worden.
+
+00:45:54.860 --> 00:45:58.280
+Dat is wat meer reizen met het bestand werkelijk betekent, niet een notitie in een database.
+
+00:45:58.520 --> 00:46:02.440
+De beveiliging is ingebouwd in het document wat ons bij Copilot brengt en het gedeelte dat mensen verrast.
+
+00:46:02.440 --> 00:46:05.800
+Je zou kunnen aannemen dat als een gebruiker een bestand kan openen, Copilot het ook kan lezen.
+
+00:46:05.980 --> 00:46:07.860
+Voor versleutelde bestanden is dat echter niet voldoende.
+
+00:46:08.060 --> 00:46:10.520
+Copilot respecteert de gebruiksrechten die door het label zijn ingesteld.
+
+00:46:10.680 --> 00:46:15.340
+En om inhoud uit een versleuteld bestand in een antwoord weer te geven, heeft de gebruiker een specifiek recht nodig, genaamd uitpakken.
+
+00:46:15.520 --> 00:46:17.840
+Zie het als het recht om inhoud uit het bestand te kopiëren.
+
+00:46:18.040 --> 00:46:23.860
+Als het label de gebruiker leesrechten geeft, maar het recht om uit te pakken ontzegt, zou Copilot geen tekst uit dat document in een antwoord opnemen.
+
+00:46:24.100 --> 00:46:25.280
+Dat is een nuttige controle.
+
+00:46:25.520 --> 00:46:29.120
+Een label kan een gebruiker toestaan een document te lezen, terwijl Copilot het niet citeert.
+
+00:46:29.120 --> 00:46:30.460
+Maar het werkt ook andersom.
+
+00:46:30.680 --> 00:46:34.340
+Stel dat je een label met versleuteling aan een bibliotheek toevoegt en je stelt de gebruiksrechten te strikt in.
+
+00:46:34.500 --> 00:46:37.220
+Nu kunnen mensen die antwoorden uit die bestanden zouden moeten krijgen, ze niet krijgen.
+
+00:46:37.440 --> 00:46:40.580
+Copilot stuit op de versleuteling, controleert het recht en komt met lege handen terug.
+
+00:46:40.740 --> 00:46:43.320
+De gebruiker ziet dan alleen een minder duidelijk antwoord zonder uitleg.
+
+00:46:43.460 --> 00:46:48.060
+De rechten die u verleent, moeten dus overeenkomen met het publiek dat u daadwerkelijk voor ogen hebt, niet met het publiek waar u het meest bang voor bent.
+
+00:46:48.200 --> 00:46:50.000
+Er is nog een detail dat het vermelden waard is.
+
+00:46:50.000 --> 00:46:53.760
+Wanneer Copilot gelabelde inhoud gebruikt, verdwijnt het label niet uit de output.
+
+00:46:53.940 --> 00:46:57.000
+Het antwoord kan de bescherming overnemen van de bronnen waarop het is gebaseerd.
+
+00:46:57.160 --> 00:47:01.040
+Een antwoord dat is opgebouwd uit een zeer gevoelig document, draagt die gevoeligheid dus met zich mee.
+
+00:47:01.200 --> 00:47:03.720
+De klassificatie volgt de inhoud naar de nieuwe tekst.
+
+00:47:03.920 --> 00:47:05.460
+Labels doen dus drie dingen tegelijk.
+
+00:47:05.660 --> 00:47:07.420
+Ze stellen de regels vast voor de container.
+
+00:47:07.680 --> 00:47:11.620
+Ze beschermen het individuele item en ze vertellen Copilot wat het mag doen met de gevonden inhoud.
+
+00:47:11.620 --> 00:47:16.440
+Dat is een enorme controle en het hangt allemaal af van één enkele voorwaarde, het label moet op het bestand staan.
+
+00:47:16.620 --> 00:47:18.860
+Een beleid dat niemand toepast, beschermt niets.
+
+00:47:18.860 --> 00:47:27.660
+Als de financiële spreadsheet geen label heeft, is er geen versleuteling, geen gebruiksrechten, geen extractiecontrole en geen signaal naar wie dan ook verderop in het proces dat het bestand ooit gevoelig was.
+
+00:47:27.840 --> 00:47:36.600
+Het systeem kan alleen afdwingen wat is gemarkeerd en dat hangt af van mensen, echte mensen met haast, die op dat moment beslissen of een document vertrouwelijk, intern of iets anders is.
+
+00:47:36.780 --> 00:47:38.900
+Als die beslissing verwarrend is, zullen ze gokken.
+
+00:47:38.900 --> 00:47:41.060
+Als het ontslachtig is, zullen ze het overslaan.
+
+00:47:41.240 --> 00:47:43.540
+Labels werken alleen als mensen ze betrouwbaar kunnen toepassen.
+
+00:47:43.700 --> 00:47:45.980
+Een labelstrategie die mensen daadwerkelijk zullen gebruiken.
+
+00:47:46.180 --> 00:47:47.040
+Begin met het aantal.
+
+00:47:47.040 --> 00:47:49.920
+De meeste label-taxonomieën falen al bij de kwantiteit.
+
+00:47:50.120 --> 00:48:04.880
+Iemand van de compliance-afdeling gaat met goede bedoelingen zitten en maakt een lijst, openbaar, intern, vertrouwelijk, zeer vertrouwelijk, dan sublabels voor elke afdeling, dan varianten voor externe deling, dan een voor juridische bewaring, een voor bestuursmateriaal, een voor vertrouwelijk maar deelbaar met partners.
+
+00:48:04.880 --> 00:48:09.160
+15 labels, misschien 20, en op papier is elk label verdedigbaar.
+
+00:48:09.340 --> 00:48:16.400
+Elk label dekt een reële situatie, maar de persoon die moet kiezen, kijkt naar een keuzelijst midden in een taak en heeft geen tijd om een beleidsdocument te lezen.
+
+00:48:16.620 --> 00:48:19.440
+Ze kunnen vertrouwelijk niet onderscheiden van intern vertrouwelijk.
+
+00:48:19.660 --> 00:48:20.360
+Dus gokken ze.
+
+00:48:20.360 --> 00:48:24.800
+Een paar weken later stoppen ze met gokken en kiezen ze wat bovenaan staat of slaan ze de stap helemaal over.
+
+00:48:25.060 --> 00:48:26.840
+Dat is de fout, niet de slechte bedoelingen.
+
+00:48:26.980 --> 00:48:29.500
+Een keuze die meer moeite kost dan mensen bereid zijn te investeren.
+
+00:48:29.720 --> 00:48:30.640
+Dus schrap het aantal.
+
+00:48:30.880 --> 00:48:35.660
+Vier of vijf labels op het hoogste niveau is een werkbaar maximum en maakt de verschillen ertussen duidelijk, niet subtiel.
+
+00:48:35.820 --> 00:48:39.520
+Iemand moet binnen twee seconden kunnen antwoorden, zou dit bestand ons schade kunnen berokkenen als het uitlekt.
+
+00:48:39.720 --> 00:48:41.080
+Zo ja, welk van de twee labels?
+
+00:48:41.340 --> 00:48:44.420
+Als het antwoord een stroomschema vereist, ligt het probleem bij de taxonomie.
+
+00:48:44.620 --> 00:48:45.880
+Namen zijn net zo belangrijk.
+
+00:48:46.100 --> 00:48:48.600
+Vermijd de terminologie die alleen een beveiligingsteam gebruikt.
+
+00:48:48.600 --> 00:48:52.160
+Algemeen en vertrouwelijk zijn labels van niveau 2 met beperkt intern gebruik.
+
+00:48:52.280 --> 00:48:55.080
+Voeg een korte beschrijving toe die verschijnt wanneer je met de muis over een bestand beweegt.
+
+00:48:55.200 --> 00:48:58.880
+In eenvoudige bewoordingen bevat klant of financiële gegevens, niet delen buiten het bedrijf.
+
+00:48:58.940 --> 00:49:00.760
+Dat is een zin waarop iemand actie kan ondernemen.
+
+00:49:01.000 --> 00:49:05.260
+Zelfs een overzichtelijke set van vijf labels schiet te kort als het ervan afhangt of elke gebruiker eraan denkt om het label toe te passen.
+
+00:49:05.460 --> 00:49:07.360
+Neem de beslissing dus zoveel mogelijk uit handen.
+
+00:49:07.540 --> 00:49:09.160
+Daarvoor zijn standaard labels bedoeld.
+
+00:49:09.160 --> 00:49:12.240
+Je kunt een standaard label instellen voor een bibliotheek en voor de website.
+
+00:49:12.240 --> 00:49:15.660
+Elk nieuw bestand dat daar wordt aangemaakt of geüpload, krijgt dat label automatisch.
+
+00:49:15.820 --> 00:49:18.220
+Een financiële bibliotheek heeft standaard het label, vertrouwelijk.
+
+00:49:18.360 --> 00:49:20.660
+De website met het bedrijfshandboek heeft standaard het label, algemeen.
+
+00:49:20.800 --> 00:49:22.980
+Niemand heeft ergens op geklikt en de dekking is al geregeld.
+
+00:49:23.160 --> 00:49:26.380
+Het label is een uitgangspunt in plaats van een taak en mensen kunnen het nog steeds wijzigen.
+
+00:49:26.560 --> 00:49:31.380
+Als een bestand in de financiële bibliotheek echt onschadelijk is, verlaagt de auteur het label en dat is een bewuste keuze.
+
+00:49:31.380 --> 00:49:33.380
+Maar de gemakkelijke weg leidt nu naar het veilige resultaat.
+
+00:49:34.100 --> 00:49:36.140
+Standaard instellingen worden gebruikt voor nieuwe content.
+
+00:49:36.600 --> 00:49:39.240
+Automatische labeling behandelt wat er al is en wat mensen vergeten.
+
+00:49:39.240 --> 00:49:47.600
+Er zijn hier twee belangrijke tools. De eerste zoekt naar gevoelige informatie, zoals creditcardnummers, nationale identiteitsnummers, bankrekeninggegevens en paspoortgegevens.
+
+00:49:47.880 --> 00:49:53.140
+Deze volgen patronen, zodat het systeem bestanden kan scannen en een label kan toepassen wanneer een patroon in voldoende mate voorkomt.
+
+00:49:53.240 --> 00:49:55.660
+Het is nauwkeurig en werkt goed voor gestructureerde data.
+
+00:49:55.900 --> 00:49:58.200
+De tweede tool zijn Trainware-classificatiesystemen.
+
+00:49:58.400 --> 00:50:03.320
+Deze verwerken content die geen specifiek patroon nodig heeft, zoals een contract, een CV, een Z-broncode of een fusiememo.
+
+00:50:03.320 --> 00:50:09.820
+Je voert de klassificatie in met voorbeeld documenten, het systeem leert hoe de categorie eruit ziet en kan vervolgens vergelijkbare bestanden binnen de tenant herkennen.
+
+00:50:09.980 --> 00:50:16.220
+Het is minder nauwkeurig dan patroonherkenning, dus je test het eerst, bekijkt wat het markeert en stemt het af voordat je het iets zelfstandig laat labelen.
+
+00:50:16.460 --> 00:50:18.260
+Start beide in de aanbevelingsmodus.
+
+00:50:18.500 --> 00:50:22.580
+Laat het systeem een label voorstellen en aan de gebruiker tonen in plaats van haar stilletjes een toetepassen.
+
+00:50:22.820 --> 00:50:24.620
+Observeer hoe vaak de suggesties correct zijn.
+
+00:50:24.880 --> 00:50:28.620
+Wanneer de nauwkeurigheid hoog genoeg is, schakelt u de meest betrouwbare regels over naar automatisch.
+
+00:50:28.800 --> 00:50:30.860
+Voeg de puzzelstukjes samen en het beeld verandert.
+
+00:50:30.860 --> 00:50:37.720
+Een korte, eenvoudige set labels die mensen begrijpen, standaardwaarden die de gevoelige plekken afdekken en automatisering die opvangt wat er doorheen is geglipt.
+
+00:50:37.880 --> 00:50:44.720
+De taak van de gebruiker wordt beperkt tot een zeldzame beslissing en het label doet zijn werk op de achtergrond bij het bestand waar Copilot en alle andere controles het kunnen lezen.
+
+00:50:44.880 --> 00:50:47.600
+Maar een label beantwoordt slechts één vraag. Hoe gevoelig is dit?
+
+00:50:47.760 --> 00:50:50.000
+Het zegt niets over wat het document daadwerkelijk is.
+
+00:50:50.160 --> 00:50:54.520
+Een getekend leverancierscontract en een afgewezen concept van hetzelfde contract kunnen hetzelfde label hebben.
+
+00:50:54.680 --> 00:50:58.200
+Een huidig beleid en de voorganger ervan uit 2021 kunnen er ook een delen.
+
+00:50:58.200 --> 00:51:03.080
+Beide zijn intern. Beide zijn even goed beschermd en Copilot kan niet bepalen welke de juiste is.
+
+00:51:03.320 --> 00:51:09.120
+Labels klassificeren gevoeligheid, metadata klassificeert betekenis, metadata is de laag die Copilot betekenis geeft.
+
+00:51:09.360 --> 00:51:11.480
+Denk na over wat een mapad u daadwerkelijk vertelt.
+
+00:51:11.720 --> 00:51:14.600
+Financiën, dan 2024, dan beleid, dan reizen.
+
+00:51:14.800 --> 00:51:19.380
+Met vier niveaus diep lijkt het een hoop informatie, maar het is slechts één dimensie, één pad, één plek waar het bestand kan staan.
+
+00:51:19.580 --> 00:51:21.560
+Een echt document heeft veel dimensies tegelijk.
+
+00:51:21.560 --> 00:51:27.940
+Het is een beleid, het gaat over reizen, het hoort bij de financiële afdeling, het is goedgekeurd, het is van toepassing op elke medewerker en het is in januari ingegaan.
+
+00:51:27.940 --> 00:51:34.280
+Een map kan maar één van die dimensies bevatten, dus de persoon die de structuur heeft gebouwd moest kiezen en sorteren op afdeling, op jaar, op documentypen.
+
+00:51:34.480 --> 00:51:38.200
+Wat ze ook kozen, de andere vijf feiten verdwenen in de bestandsnaam of in iemands geheugen.
+
+00:51:38.420 --> 00:51:39.680
+Dat is de beperking van de map.
+
+00:51:39.860 --> 00:51:43.280
+Hij is ontworpen voor een mens die door de boomstructuur loopt en onderweg de labels leest.
+
+00:51:43.520 --> 00:51:46.480
+Ophalen werkt niet zo, het leest wat er aan het bestand is gekoppeld.
+
+00:51:46.900 --> 00:51:48.100
+Metadata is wat je koppelt.
+
+00:51:48.100 --> 00:51:49.960
+In SharePoint betekent dat kolommen.
+
+00:51:50.160 --> 00:51:55.720
+Een kolom is een benoemd veld in een document, status, eigenaar, bedrijfseenheid, ingangsdatum, doelgroep.
+
+00:51:55.720 --> 00:51:59.000
+Je vult het één keer in en het rijst met het bestand mee, waar het ook naartoe gaat.
+
+00:51:59.180 --> 00:52:01.640
+Verplaats het naar een andere bibliotheek en de waarden gaan mee.
+
+00:52:01.820 --> 00:52:03.400
+Hernoem de map en er gaat niets mis.
+
+00:52:03.600 --> 00:52:06.020
+De feiten staan in het bestand zelf, niet in het adres.
+
+00:52:06.260 --> 00:52:08.540
+Nu, drie lagen van deze materie voor het ophalen.
+
+00:52:08.700 --> 00:52:15.600
+Ten eerste, gewone kolommen, een keuzelijst voor de status, een datumveld voor de ingangsdatum, een persoonsveld voor de eigenaar, eenvoudig, lokaal en effectief.
+
+00:52:15.720 --> 00:52:17.100
+Ten tweede, inhoudstype.
+
+00:52:17.280 --> 00:52:21.480
+Een inhoudstype bundelt een set kolommen in een definitie van wat voor soort document het is.
+
+00:52:21.480 --> 00:52:25.440
+Een polis bevat eigenaar, status, ingangsdatum en herzieningsdatum.
+
+00:52:25.580 --> 00:52:28.420
+Een contract bevat wederpartij, waarde- en vervaldatum.
+
+00:52:28.560 --> 00:52:32.080
+Het document heeft dus niet alleen velden, maar ook een gedeclareerde identiteit.
+
+00:52:32.260 --> 00:52:33.660
+Ten derde, beheer de metadata.
+
+00:52:34.060 --> 00:52:39.280
+In plaats van een bedrijfseenheid handmatig in te typen, kiezen gebruikers uit een gedeelde lijst met termen die de hele tenant gebruikt.
+
+00:52:39.420 --> 00:52:44.480
+Eén spelling, één hiërarchie, geen fin, finance en finance debt die dezelfde inhoud op drie manieren opsplitsen.
+
+00:52:45.140 --> 00:52:48.560
+Elke laag is een signaal dat de index kan lezen, geen garantie maar een signaal.
+
+00:52:48.560 --> 00:52:56.720
+Een bestand dat is gemarkeerd als een goedgekeurde polis, eigendom van een genoemde persoon, geldig vanaf dit jaar, vertelt het systeem iets wat een bestand met de naam Travel New Final nooit zal vertellen.
+
+00:52:56.840 --> 00:53:02.240
+Kijk naar de vijf velden die het meeste werk doen, document, status, concept, in beoordeling, goedgekeurd en vervangen.
+
+00:53:02.460 --> 00:53:05.260
+Dit ene veld scheidt de werkversie van de definitieve versie.
+
+00:53:05.460 --> 00:53:08.000
+Eigenaar, iemand die verantwoordelijk is voor de juistheid van het bestand.
+
+00:53:08.160 --> 00:53:10.480
+Als het veld eigenaar, leeg is, is er niemand verantwoordelijk.
+
+00:53:10.980 --> 00:53:13.840
+Bedrijfseenheid, voor welk onderdeel van de organisatie de inhoud bestemd is.
+
+00:53:13.840 --> 00:53:18.940
+Ingangsdatum, wanneer deze versie geldig is en gekoppeld aan een beoordelingsdatum waarop deze moet eindigen.
+
+00:53:19.200 --> 00:53:21.200
+Doelgroep, voor wie de inhoud is geschreven.
+
+00:53:21.420 --> 00:53:22.900
+Iedereen beheert één regio.
+
+00:53:23.180 --> 00:53:25.320
+Dat zijn vijf kolommen, geen vijftig.
+
+00:53:25.560 --> 00:53:28.700
+En samen beantwoorden ze vragen die een zoeksysteem niet kan raden.
+
+00:53:28.900 --> 00:53:29.720
+Is dit actueel?
+
+00:53:29.920 --> 00:53:30.720
+Wie staat ervoor?
+
+00:53:30.900 --> 00:53:32.840
+En is het relevant voor de persoon die de vraag stelt?
+
+00:53:33.000 --> 00:53:34.440
+Hier gaat het bij de meeste teams mis.
+
+00:53:34.640 --> 00:53:37.020
+Ze beschouwen metadata als een manier om mooiere weergave te creëren.
+
+00:53:37.020 --> 00:53:39.220
+Een filter om goedgekeurde beleidsregels weer te geven.
+
+00:53:39.380 --> 00:53:40.560
+Een groepering op afdeling.
+
+00:53:40.760 --> 00:53:42.540
+Handig voor mensen die door een bibliotheek bladeren.
+
+00:53:42.540 --> 00:53:44.840
+Dat is nuttig, maar het is slechts een klein deel van de waarde.
+
+00:53:45.000 --> 00:53:47.120
+De echte taak is bepalen welke versie de juiste is.
+
+00:53:47.320 --> 00:53:48.980
+Ga terug naar het voorbeeld met de terugbetaling.
+
+00:53:49.160 --> 00:53:50.760
+Twee documenten komen overeen met de vraag.
+
+00:53:50.960 --> 00:53:53.040
+De een zegt dat de limiet lager is, de ander zegt dat hij hoger is.
+
+00:53:53.240 --> 00:53:55.800
+Mapnamen geven geen uitsluitsel, bestandsnamen geven geen uitsluitsel.
+
+00:53:55.920 --> 00:54:00.080
+Maar als een van beide is gemarkeerd als goedgekeurd met ingang van dit jaar, eigendom van de verantwoordelijke voor het financiële beleid,
+
+00:54:00.240 --> 00:54:03.180
+en de andere is vervangen door een marktgerelateerde fout, dan is er een oplossing voor het conflict.
+
+00:54:03.380 --> 00:54:05.240
+Die oplossing staat in de bestanden zelf.
+
+00:54:05.240 --> 00:54:08.400
+Metadata maakt dus van een willekeurige beslissing een rangwoorde.
+
+00:54:08.600 --> 00:54:10.340
+En let op waar die rangwoorde van afhangt.
+
+00:54:10.480 --> 00:54:15.280
+Elk belangrijk document moet dezelfde velden op dezelfde manier ingevuld hebben, met dezelfde betekenis.
+
+00:54:15.480 --> 00:54:19.120
+Als het ene team actief gebruikt en het andere live, valt het signaal weg.
+
+00:54:19.320 --> 00:54:22.820
+Als de helft van de beleidsregels de status leeg laat, wint leeg, standaard.
+
+00:54:22.980 --> 00:54:26.740
+Dat betekent dat iemand van tevoren moet bepalen wat een beleidsregel is, wat een procedure is,
+
+00:54:26.740 --> 00:54:29.940
+welke velden elk document moet bevatten en wat de toegestaane waarden betekenen.
+
+00:54:30.080 --> 00:54:32.880
+Om metadata te gebruiken, moet je definiëren wat een document is.
+
+00:54:32.880 --> 00:54:36.800
+Er zijn inhoudstypen en site-kolommen, het ontwerpen van een gemeenschappelijke taal.
+
+00:54:37.000 --> 00:54:39.940
+Dit is wat er meestal eerst gebeurt, een sitebeheerder leest over metadata.
+
+00:54:40.300 --> 00:54:41.380
+Hij raakt enthousiast.
+
+00:54:41.600 --> 00:54:44.420
+Ze openen een bibliotheek en voegen een kolom toe met de naam status,
+
+00:54:44.680 --> 00:54:47.480
+vervolgens een kolom met de naam afdeling en daarna document type.
+
+00:54:47.700 --> 00:54:50.060
+Dat duurt 10 minuten en het werkt voor die bibliotheek.
+
+00:54:50.500 --> 00:54:55.000
+Vermenigvuldigt dat nu 200 site-eigenaren, 200 bibliotheken die elk hun eigen kolommen bedenken.
+
+00:54:55.000 --> 00:54:58.320
+De ene noemt het status met de waarde, concept en definitief.
+
+00:54:58.440 --> 00:55:01.540
+Een andere noemt het status met open, gesloten en actief.
+
+00:55:01.540 --> 00:55:05.720
+Een derde maakt een kolom voor de document status met vijf keuzes die elk iets anders betekenen.
+
+00:55:05.920 --> 00:55:10.780
+Lokaal zijn ze allemaal correct, maar samen vormen ze ruis omdat de index honderden velden ziet die er verwant uitzien,
+
+00:55:10.900 --> 00:55:12.020
+maar niets met elkaar gemeen hebben.
+
+00:55:12.260 --> 00:55:14.680
+Dat is hetzelfde niveau als de map, maar dan één niveau hoger.
+
+00:55:14.860 --> 00:55:17.400
+Iedereen heeft de betekenis op zijn eigen, specifieke manier gecodeerd.
+
+00:55:17.600 --> 00:55:20.000
+SharePoint heeft hier een oplossing voor en die bestaat al jaren.
+
+00:55:20.200 --> 00:55:22.700
+Het zijn twee tools, site-kolommen en inhoudstypen.
+
+00:55:22.700 --> 00:55:28.140
+Een site-kolom is een veld dat eenmalig wordt gedefinieerd met een vaste naam, een vast type en vaste keuzes.
+
+00:55:28.320 --> 00:55:33.420
+Je maakt de document status eenmalig aan en elke bibliotheek die deze nodig heeft, verwijst naar dezelfde definitie,
+
+00:55:33.600 --> 00:55:35.080
+niet naar een kopie, maar naar dezelfde.
+
+00:55:35.220 --> 00:55:40.420
+Een waarde van, goedgekeurd, betekent dus hetzelfde in de financiële afdeling, de juridische afdeling en de fabriek in Ohio.
+
+00:55:40.680 --> 00:55:43.960
+Een content-type bundelt die kolommen vervolgens in een document-definitie.
+
+00:55:44.140 --> 00:55:50.760
+Een beleidscontent-type geeft aan dat elk beleid een eigenaar, een status, een ingangsdatum, een beoordelingsdatum en een doelgroep heeft.
+
+00:55:50.760 --> 00:55:54.820
+Voeg het content-type toe aan een bibliotheek en die velden worden automatisch als set overgenomen,
+
+00:55:55.000 --> 00:55:56.800
+zonder dat iemand ze handmatig hoeft aan te passen.
+
+00:55:56.960 --> 00:55:59.960
+Nu het gedeelte dat de meeste tenants overslaan, de content-type-hab.
+
+00:56:00.120 --> 00:56:05.520
+Dit is een centrale plek, één site binnen uw tenant, waar u content-type definieert en publiceert naar alle andere sites.
+
+00:56:05.820 --> 00:56:09.320
+Wijzig een definitie in de hab en de wijziging wordt doorgevoerd waar deze wordt gebruikt.
+
+00:56:09.540 --> 00:56:14.080
+Voeg een veld toe aan de heurpublicatie van contracten en elke contractbibliotheek krijgt deze wijziging.
+
+00:56:14.260 --> 00:56:19.180
+Iemand die een eigen variant wil toevoegen, kan dat nog steeds lokaal doen, maar de gedeelde kern blijft intact.
+
+00:56:19.180 --> 00:56:22.920
+De keuze is dus simpel. Definities staan op één plek en worden naar buiten toe verspreid,
+
+00:56:23.100 --> 00:56:25.340
+of ze staan op 200 verschillende plekken en raken verspreid.
+
+00:56:25.560 --> 00:56:29.100
+Hetzelfde geldt voor site-kolommen. Defineer ze bovenaan en hergebruik ze overal.
+
+00:56:29.280 --> 00:56:32.540
+Weersta de verleiding om voor elke site een nieuwe bedrijfseenheid aan te maken, omdat dat sneller lijkt.
+
+00:56:32.660 --> 00:56:34.120
+Het is in ieder geval één keer sneller.
+
+00:56:34.340 --> 00:56:37.160
+Daarna heb je je eigen content opgesplitst in groepen die niet meer met elkaar te vergelijken zijn.
+
+00:56:37.320 --> 00:56:39.880
+Hoeveel content-type heb je dan nodig? Minder dan je denkt.
+
+00:56:40.140 --> 00:56:41.320
+Begin met 5 tot 8.
+
+00:56:41.560 --> 00:56:44.480
+Beleid, procedure, contract, rapport, voorstel.
+
+00:56:44.480 --> 00:56:48.640
+Voeg vergaderverslag toe en misschien hem voor projectplannen als je organisatie daar veel gebruik van maakt.
+
+00:56:48.800 --> 00:56:51.680
+Dat is meestal voldoende om de content te dekken waar mensen vragen over stellen,
+
+00:56:51.920 --> 00:56:55.180
+en dit zijn ook de documenten waarbij de vraag welke versie de juist is het belangrijkste is.
+
+00:56:55.300 --> 00:56:56.880
+Kijk eens wat er in die lijst ontbreekt.
+
+00:56:57.100 --> 00:56:58.200
+Die versen ontbreken.
+
+00:56:58.400 --> 00:57:01.320
+Er ontbreekt een content-type voor de eigenaardigheden van elk team.
+
+00:57:01.500 --> 00:57:07.060
+Als je er op dag 41 aanmaakt, zal niemand ze leren kennen en zullen gebruikers standaard steeds het generieke documenttype gebruiken.
+
+00:57:07.220 --> 00:57:12.200
+Het doel is niet om alles te klassificeren, maar om de belangrijke documenten een duidelijke identiteit te geven en de rest algemeen te houden.
+
+00:57:12.200 --> 00:57:14.220
+Je kunt er later altijd nog een negende aan toevoegen.
+
+00:57:14.380 --> 00:57:18.420
+Het is veel moeilijker om een dertigste te verwijderen, wat de kosten met zich meebrengt die niemand aan het projectplan toekent.
+
+00:57:18.580 --> 00:57:20.100
+Elk verplicht veld is een keuze.
+
+00:57:20.340 --> 00:57:28.100
+Wanneer je een kolom als verplicht markeert, zeg je tegen iemand die midden in het opslaan van een bestand zit dat hij of zij niet verder kan totdat de bedrijfseenheid, doelgroep, beoordelingsdatum en eigenaar zijn ingevuld.
+
+00:57:28.280 --> 00:57:31.460
+Elk van deze velden kost een paar seconden en vereist een paar seconden nadenken.
+
+00:57:31.640 --> 00:57:33.560
+Vraag erachter het uploaden voelt aan als een formulier.
+
+00:57:33.760 --> 00:57:35.640
+Mensen reageren daar op voorspelbare manieren op.
+
+00:57:35.800 --> 00:57:37.320
+Ze kiezen de eerste optie in de lijst.
+
+00:57:37.320 --> 00:57:38.340
+Ze typen een punt.
+
+00:57:38.520 --> 00:57:41.680
+Ze vermijden het uploaden naar die bibliotheek en gebruiken in plaats daarvan een persoonlijke map.
+
+00:57:41.780 --> 00:57:47.400
+En nu is de metadata waar je zo hard aan hebt gewerkt gevuld met onjuiste waarden, wat erger is dan leeg, want leeg ziet er tenminste leeg uit.
+
+00:57:47.620 --> 00:57:52.460
+Wees dus strikt over wat een verplicht veld, status, eigenaar en ingangsdatum verdient voor de meeste content type.
+
+00:57:52.660 --> 00:57:57.820
+Misschien doelgroep, al het andere is optioneel of wordt automatisch ingevuld of overgenomen uit de bibliotheek of de site.
+
+00:57:58.000 --> 00:58:00.760
+Als een veld voor de gebruiker kan worden ingesteld, doe dat dan.
+
+00:58:00.980 --> 00:58:04.600
+Zo niet, vraag je dan af of het antwoord ooit van invloed zal zijn op wat co-pilot retourneert.
+
+00:58:04.600 --> 00:58:07.920
+Zo niet, verwijder het veld dan. Die discipline is hier essentieel.
+
+00:58:08.060 --> 00:58:12.360
+Een kleine, gedeelde taal die door iedereen wordt gebruikt, is beter dan een uitgebreide taal die niemand volledig beheerst.
+
+00:58:12.520 --> 00:58:15.400
+Maar een gedeelde taal vertelt het systeem alleen wat een document beweert te zijn.
+
+00:58:15.560 --> 00:58:17.880
+Het vertelt het systeem niet welke bewering het moet geloven.
+
+00:58:18.060 --> 00:58:21.100
+De kwaliteit van de zoekresultaten hangt af van wat je als gezaghebbend markeert.
+
+00:58:21.280 --> 00:58:24.380
+De kwaliteit van de zoekresultaten zorgt ervoor dat het juiste bestand wint.
+
+00:58:24.560 --> 00:58:29.220
+Iets wat vaak over het hoofd wordt gezien in de Hypehond co-pilot, co-pilot heeft geen eigen methode om je bestanden te vinden.
+
+00:58:29.220 --> 00:58:33.260
+Het gebruikt dezelfde index die Microsoft 365 zerg al jaren gebruikt.
+
+00:58:33.400 --> 00:58:38.620
+Dezelfde crawl, dezelfde signalen, dezelfde rangschikkingslogica, met een taalmodel erbovenop om het antwoord te genereren.
+
+00:58:38.800 --> 00:58:42.740
+Dus als co-pilot het verkeerde bestand retourneert, is de vraag niet wat er mis is met de AI.
+
+00:58:42.960 --> 00:58:45.900
+De vraag is waarom de zoekfunctie dat bestand als eerste heeft gerangschikt.
+
+00:58:46.060 --> 00:58:48.840
+En dat is goed nieuws, want je kunt de zoekresultaten controleren.
+
+00:58:48.980 --> 00:58:51.560
+Kijk naar de rangschikking. Titels zijn erg belangrijk.
+
+00:58:51.760 --> 00:58:55.980
+De titel van een document, niet alleen de bestandsnaam, vertelt de index wat het bestand beweert te zijn.
+
+00:58:55.980 --> 00:59:00.620
+Een pagina met de titel Reisvergoedingsbeleid heeft een voorsprong op een bestand met de naam Doc2.
+
+00:59:00.860 --> 00:59:05.540
+Dan is er de metadata, de velden die we net hebben aangemaakt, status, eigenaar, ingangsdatum, doelgroep.
+
+00:59:05.740 --> 00:59:09.460
+Vervolgens de actualiteit. Recent gewijzigde content heeft de neiging hoger te scoren,
+
+00:59:09.560 --> 00:59:14.140
+wat nuttig klinkt totdat je bedenkt dat iemand die een typfout corrigeert in een concept uit 2019 het ernieuw uit laat zien.
+
+00:59:14.340 --> 00:59:20.460
+Dan is er de locatie, een bestand op een communicatiesite met vijf redacteuren staat op een andere plek dan een bestand in iemands persoonlijke map.
+
+00:59:20.460 --> 00:59:26.020
+En dan is er de autoriteit, wat eigenlijk de som is van de andere factoren, wie de eigenaar is, waar het bestand zich bevindt en hoeveel mensen het openen en vertrouwen.
+
+00:59:26.180 --> 00:59:30.200
+Elk van deze factoren is een klein signaal. Geen enkele factor bepaalt op zichzelf het resultaat.
+
+00:59:30.320 --> 00:59:34.000
+Maar samen vormen ze de enige manier waarop het systeem een echt beleid kan onderscheiden van een namaakversie.
+
+00:59:34.180 --> 00:59:36.580
+Draai het nu eens om. Kijk wat de kwaliteit omlaag haalt.
+
+00:59:37.000 --> 00:59:38.080
+Duplicaten komen als eerste.
+
+00:59:38.340 --> 00:59:43.300
+Iemand slaat een kopie op voor het geval dat iemand anders downloadt een bestand, bewerkt het en uploadt het naar zijn teamsite.
+
+00:59:43.500 --> 00:59:47.400
+Nu bestaan er vier versies van hetzelfde beleid die slechts één alinea van elkaar verschillen.
+
+00:59:47.400 --> 00:59:53.340
+De index weet niet welke je bedoelde. Hij ziet vier sterke overeenkomsten en één daarvan wint met zo'n kleine march dat die volgende week alweer kan veranderen.
+
+00:59:53.540 --> 00:59:55.620
+Generieke bestandsnamen komen op de tweede plaats.
+
+00:59:55.920 --> 00:59:59.540
+Final Notes Presentation New Copy of Budget
+
+00:59:59.540 --> 01:00:03.640
+Deze bevatten geen informatie, dus het titelsignaal dat je zou moeten helpen doet niets.
+
+01:00:03.820 --> 01:00:07.700
+Erger nog, ze staan in dezelfde resultaten als bestanden met een goede naam en concurreren op gelijke voet.
+
+01:00:07.880 --> 01:00:11.000
+Dan zijn er nog de verlaten mappen. Een project is drie jaar geleden afgerond.
+
+01:00:11.200 --> 01:00:12.480
+Niemand heeft de site gearchiveerd.
+
+01:00:12.660 --> 01:00:15.740
+De bestanden zijn er nog steeds, nog steeds geïndexeerd, nog steeds overeenkomend met trefwoorden.
+
+01:00:15.740 --> 01:00:19.560
+En omdat niemand ze heeft aangeraakt, is er geen eigenaar om ze te corrigeren en geen proces om ze te verwijderen.
+
+01:00:19.680 --> 01:00:21.420
+Ze verdwijnen niet vanzelf uit de resultaten.
+
+01:00:21.620 --> 01:00:24.760
+Ze wachten. Elk van deze bestanden zorgt ervoor dat het juiste bestand harder moet werken om te winnen.
+
+01:00:24.920 --> 01:00:26.580
+Voeg er genoeg van toe en het wint niet meer.
+
+01:00:26.740 --> 01:00:27.880
+Dus hoe weet je waar je staat?
+
+01:00:28.040 --> 01:00:30.340
+Je test het, niet één keer, maar als een gewoonte.
+
+01:00:30.600 --> 01:00:34.860
+Begin met echte prompts, niet de prompts die je in een demo zou gebruiken, maar de prompts die mensen daadwerkelijk intypen.
+
+01:00:35.080 --> 01:00:36.840
+Wat is ons beleid voor ouderschapsverlof?
+
+01:00:36.960 --> 01:00:39.340
+Wie keurt een contract van meer dan 50.000 goed?
+
+01:00:39.540 --> 01:00:42.320
+Waar is de nieuwste beveiligingsstandaard voor leveranciers te vinden?
+
+01:00:42.320 --> 01:00:47.360
+Haal deze informatie uit helpdesk tickets, vragen in teamchats en vragen die nieuwe medewerkers blijven stellen.
+
+01:00:47.580 --> 01:00:49.420
+Voer elke vraag eerst uit als zoekopdracht.
+
+01:00:49.640 --> 01:00:51.120
+Bekijk de eerste vijf resultaten.
+
+01:00:51.340 --> 01:00:52.900
+Staat het juiste bestand op de eerste plaats?
+
+01:00:53.100 --> 01:00:54.400
+Zo ja, dan staat het op de vierde plaats.
+
+01:00:54.540 --> 01:00:55.740
+Dan heb je een probleem met de ranking gevonden.
+
+01:00:55.980 --> 01:00:57.160
+Staat het helemaal niet in de lijst?
+
+01:00:57.280 --> 01:00:58.660
+Dan heb je een probleem met de dekking gevonden.
+
+01:00:58.860 --> 01:01:04.220
+Hoe dan ook, je hebt iets specifieks gevonden, wat veel nuttiger is dan het algemene gevoel dat de kooppiloot soms fouten maakt.
+
+01:01:04.460 --> 01:01:06.080
+Herhaal dit vervolgens volgende maand.
+
+01:01:06.320 --> 01:01:08.660
+Dat is het idee achter het behandelen van een regressietest.
+
+01:01:08.660 --> 01:01:12.140
+Een reeks vragen met bekende correcte antwoorden wordt volgens een schema uitgevoerd.
+
+01:01:12.320 --> 01:01:17.280
+Wanneer iemand een site reorganiseert, een bibliotheek herstructureert of een opruimactie uitvoert, voer je de test opnieuw uit.
+
+01:01:17.420 --> 01:01:22.860
+Als een vraag die voorheen het juiste beleid opleverde nu een oud concept geeft, weet je dat de wijziging iets heeft verbroken en weet je waar je moet zoeken.
+
+01:01:23.020 --> 01:01:24.320
+Hou de lijst in het begin kort.
+
+01:01:24.500 --> 01:01:26.000
+Twintig vragen is meer dan genoeg.
+
+01:01:26.200 --> 01:01:28.360
+Kies de zaken waarbij een verkeerd antwoord gevolgen zou hebben.
+
+01:01:28.560 --> 01:01:32.280
+Beleid, naleving, prijstelling, alles waar iemand op zou kunnen reageren zonder het te controleren.
+
+01:01:32.460 --> 01:01:34.000
+Noteer voor elk punt de verwachte bron.
+
+01:01:34.000 --> 01:01:37.300
+Een spreadsheet is voldoende en let op wat je zult ontdekken als je dit doet.
+
+01:01:37.480 --> 01:01:40.480
+De meeste fouten zullen niet te maken hebben met machtigingen, ook niet met labels.
+
+01:01:40.780 --> 01:01:42.820
+Ze zullen te maken hebben met content die ooit correct was.
+
+01:01:43.000 --> 01:01:45.000
+Een beleid dat is vervangen maar nooit is ingetrokken.
+
+01:01:45.140 --> 01:01:48.120
+Een procedure die niet is bijgewerkt nadat het proces was gewijzigd.
+
+01:01:48.220 --> 01:01:50.880
+Een site die lang na het vertrek van het team online is gebleven.
+
+01:01:51.080 --> 01:01:52.200
+De ranking faalde niet.
+
+01:01:52.400 --> 01:01:55.000
+De site deed precies wat hij moest doen met het materiaal dat hem werd aangeleverd.
+
+01:01:55.720 --> 01:01:57.680
+Het probleem is dat het materiaal verouderd was.
+
+01:01:58.480 --> 01:02:00.440
+Kwaliteitsproblemen komen meestal voort uit verouderde content.
+
+01:02:00.640 --> 01:02:03.060
+En verouderde content is een probleem in de levenscyclus.
+
+01:02:03.060 --> 01:02:04.680
+De levenscyclus van een site.
+
+01:02:04.860 --> 01:02:06.780
+Elke site heeft een geboorte en een dood.
+
+01:02:06.920 --> 01:02:08.740
+Kijk hoe de meeste sites worden gemaakt.
+
+01:02:08.960 --> 01:02:10.700
+Iemand heeft een plek nodig voor een project.
+
+01:02:10.940 --> 01:02:14.520
+Ze openen Teams, klikken op Team maken, typen een naam in en klikken op Maken.
+
+01:02:14.720 --> 01:02:16.380
+30 seconden later bestaat er een site.
+
+01:02:16.540 --> 01:02:18.560
+Er bestaat een Microsoft 365 groep.
+
+01:02:18.660 --> 01:02:20.300
+Een mailbox, een agenda, een documentbibliotheek.
+
+01:02:20.440 --> 01:02:21.300
+Alles is klaar voor gebruik.
+
+01:02:21.420 --> 01:02:22.260
+Dat is zelfbediening.
+
+01:02:22.420 --> 01:02:23.880
+En qua snelheid is het moeilijk te overtreffen.
+
+01:02:24.060 --> 01:02:25.460
+Maar er werd niemand ook maar één vraag gesteld.
+
+01:02:25.660 --> 01:02:26.280
+Van wie is dit?
+
+01:02:26.460 --> 01:02:27.040
+Waar is het voor?
+
+01:02:27.200 --> 01:02:28.140
+Wie mag er toegang toe hebben?
+
+01:02:28.300 --> 01:02:29.480
+Hoe lang zal het relevant blijven?
+
+01:02:29.480 --> 01:02:32.620
+Het platform maakt een site aan en alle belangrijke beslissingen werden voor later uitgesteld.
+
+01:02:32.820 --> 01:02:33.660
+Later komt nooit.
+
+01:02:33.880 --> 01:02:35.620
+Dus de eerste verandering vindt plaats aan de voordeur.
+
+01:02:35.840 --> 01:02:37.520
+Sites zouden niet moeten verschijnen omdat iemand klikte.
+
+01:02:37.720 --> 01:02:39.360
+Ze zouden moeten verschijnen omdat iemand antwoordde.
+
+01:02:39.500 --> 01:02:40.680
+Er zijn twee werkbare routes.
+
+01:02:40.980 --> 01:02:42.180
+De eerste is met schablonen.
+
+01:02:42.320 --> 01:02:43.620
+Je bouwt een kleine set site-type.
+
+01:02:43.860 --> 01:02:46.520
+Bijvoorbeeld een project-site, een team-site, een publicatie-site.
+
+01:02:46.700 --> 01:02:49.260
+Elk type wordt geleverd met de juiste structuur al aanwezig.
+
+01:02:49.440 --> 01:02:53.860
+De drie toegangsgroepen, het standaard label, de content-typen uit de hap, de delimieten.
+
+01:02:53.860 --> 01:02:58.360
+De persoon die de site maakt, kiest een type en krijgt een ontwerp dat al is uitgedacht.
+
+01:02:58.520 --> 01:03:00.360
+De tweede route is een aanvraagproces.
+
+01:03:00.560 --> 01:03:03.280
+Een kort formulier, een snelle goedkeuring en vervolgens de provisioning.
+
+01:03:03.480 --> 01:03:03.860
+Niets ingewikkelds.
+
+01:03:04.540 --> 01:03:06.060
+Een paar minuten werk, geen commissie.
+
+01:03:06.200 --> 01:03:07.620
+Het doel is niet om mensen te vertragen.
+
+01:03:07.800 --> 01:03:09.840
+Het is om ervoor te zorgen dat de vragen maar één keer worden gesteld.
+
+01:03:09.980 --> 01:03:11.860
+Op het moment dat de antwoorden het makkelijkst te geven zijn.
+
+01:03:12.040 --> 01:03:13.760
+De meeste organisaties hebben uiteindelijk beide.
+
+01:03:13.960 --> 01:03:16.680
+Schablonen voor de meest voorkomende gevallen, een aanvraag voor alles wat ongebruikelijk is.
+
+01:03:16.820 --> 01:03:18.860
+Maar wat moet er waar zijn op het moment dat een website bestaat?
+
+01:03:18.860 --> 01:03:23.280
+Vier dingen, een eigenaar, een echt persoon met naam en toenaam en een tweede persoon ernaast,
+
+01:03:23.500 --> 01:03:25.540
+zodat de website ook na vertrek blijft bestaan.
+
+01:03:25.720 --> 01:03:26.720
+Een doel één zin.
+
+01:03:27.000 --> 01:03:29.200
+Werkruimte voor de leverancier zou dit van 2025.
+
+01:03:29.980 --> 01:03:32.680
+Als niemand die zin kan schrijven, zou de website nog niet moeten bestaan.
+
+01:03:32.840 --> 01:03:38.000
+Een gevoeligheidslabel, gekozen bij de aanmaak, zodat de regels voor privacy en delen vanaf het eerste moment gelden,
+
+01:03:38.220 --> 01:03:39.300
+niet pas na het eerste lek.
+
+01:03:39.440 --> 01:03:44.840
+En een einddatum, ofwel een vervaldatum, ofwel een evaluatiedatum waarop de eigenaar moet bevestigen dat de website nog nodig is.
+
+01:03:44.840 --> 01:03:47.400
+Een website zonder einddatum is een website zonder toekomstplan,
+
+01:03:47.400 --> 01:03:50.040
+wat in de praktijk betekent dat de website voor altijd blijft bestaan.
+
+01:03:50.220 --> 01:03:52.460
+Vier velden, dat zijn de totale kosten.
+
+01:03:52.720 --> 01:03:57.920
+En daarmee begint elke website met een antwoord op de vragen wie, waarom, hoe gevoelig en tot wanneer.
+
+01:03:58.140 --> 01:04:00.020
+Dan komt het deel dat bijna niemand bouwt.
+
+01:04:00.200 --> 01:04:01.060
+Wat gebeurt er daarna?
+
+01:04:01.240 --> 01:04:04.040
+Een website zou geen twee staten moeten hebben, actief en verwijderd.
+
+01:04:04.160 --> 01:04:07.480
+Het proces zou in fase moeten verlopen en elke fase zou een trigger moeten hebben.
+
+01:04:07.680 --> 01:04:08.480
+Actief is het begin.
+
+01:04:08.720 --> 01:04:11.520
+Mensen werken eraan, bestanden worden gewijzigd, de eigenaar houdt het in de gaten.
+
+01:04:11.720 --> 01:04:12.980
+Revisie is het controlepunt.
+
+01:04:13.200 --> 01:04:15.360
+Wanneer de revisiedatum nadert, krijgt de eigenaar een melding.
+
+01:04:15.360 --> 01:04:17.940
+Is dit nog steeds nodig? Is het lidmaatschap nog steeds correct?
+
+01:04:18.120 --> 01:04:19.140
+Een ja verlengt de timer.
+
+01:04:19.400 --> 01:04:21.000
+Stilte zorgt ervoor dat de site verder gaat.
+
+01:04:21.220 --> 01:04:22.180
+Alleen lezen volgt.
+
+01:04:22.340 --> 01:04:23.440
+De site is er nog steeds.
+
+01:04:23.680 --> 01:04:27.040
+De inhoud is nog steeds leesbaar, maar niemand kan er iets aan toevoegen of wijzigen.
+
+01:04:27.280 --> 01:04:29.140
+Deze fase is belangrijker dan het lijkt.
+
+01:04:29.320 --> 01:04:33.280
+Het stopt de stille groei van nieuwe bestanden in een ruimte die eigenlijk zou moeten worden afgebouwd.
+
+01:04:33.520 --> 01:04:36.080
+En het maakt duidelijk dat dit nu een archief is, geen werkruimte.
+
+01:04:36.440 --> 01:04:38.120
+Gearchiveerd is waar inactieve content naartoe gaat.
+
+01:04:38.300 --> 01:04:40.800
+Bewaard omdat je die mogelijk nog nodig hebt, maar verwijderd uit de werkzet,
+
+01:04:40.880 --> 01:04:43.660
+zodat deze niet meer concurreert in zoekresultaten en geen antwoorden meer oplevert.
+
+01:04:43.660 --> 01:04:44.900
+En dan verwijderd.
+
+01:04:44.980 --> 01:04:45.280
+Einde.
+
+01:04:45.540 --> 01:04:51.120
+Na de ingestelde bewaartermijn verdwijnt de site en daarmee ook alles wat er mogelijk onterecht van afkomstig was.
+
+01:04:51.440 --> 01:04:51.840
+Actief.
+
+01:04:52.120 --> 01:04:52.560
+Revisie.
+
+01:04:52.760 --> 01:04:53.400
+Alleen lezen.
+
+01:04:53.920 --> 01:04:54.360
+Gearchiveerd.
+
+01:04:54.700 --> 01:04:55.180
+Verwijderd.
+
+01:04:55.380 --> 01:04:56.080
+Vijf fases.
+
+01:04:56.300 --> 01:04:57.660
+Elk kleiner dan de vorige.
+
+01:04:57.960 --> 01:04:59.560
+Zonder die volgorde krijg je dit.
+
+01:04:59.720 --> 01:05:01.040
+Je ziet het al bij de meeste tenants.
+
+01:05:01.200 --> 01:05:05.140
+Duizenden sites, waarvan velen zijn aangemaakt voor één project of één kwartaal,
+
+01:05:05.180 --> 01:05:07.220
+en een groot deel daarvan zonder actieve eigenaar.
+
+01:05:07.360 --> 01:05:09.580
+De persoon die de site heeft aangemaakt, is vertrokken.
+
+01:05:09.740 --> 01:05:11.460
+De tweede eigenaar is nooit toegevoegd.
+
+01:05:11.460 --> 01:05:16.940
+De groep bestaat nog steeds, heeft nog steeds leden, verschijnt nog steeds in de index en wordt nog steeds door Copilot gelezen alsof deze actueel is.
+
+01:05:17.140 --> 01:05:19.720
+Niemand is er verantwoordelijk voor, dus niemand verwijdert de site.
+
+01:05:19.880 --> 01:05:25.520
+En elk van die sites bevat oude machtigingen, oude concepten en oude claims die concurreren met de content die daadwerkelijk wordt onderhouden.
+
+01:05:25.720 --> 01:05:28.260
+Dat is de prijs van een levenscyclus die alleen een begin heeft.
+
+01:05:28.460 --> 01:05:30.480
+Maar een levenscyclus op papier verandert niet.
+
+01:05:30.480 --> 01:05:37.600
+Iemand moet de beoordelingsdata handhaven, de sites zonder eigenaar vinden en de verouderde sites verplaatsen, verspreid over duizenden sites, zonder dat handmatig te hoeven doen.
+
+01:05:37.760 --> 01:05:40.540
+De levenscyclus heeft een mechanisme nodig, dus laten we concreet worden.
+
+01:05:40.780 --> 01:05:43.340
+Eigendom, inactieve sites en geautomatiseerd beleid.
+
+01:05:43.540 --> 01:05:46.560
+Begin met de eigenaar, want alle andere controle is daarvan afhankelijk.
+
+01:05:46.740 --> 01:05:48.420
+Minimaal twee eigenaren per site.
+
+01:05:48.620 --> 01:05:52.940
+Eén eigenaar is een zwak punt en de site faalt zodra die persoon van baan verandert of vertrekt.
+
+01:05:53.120 --> 01:05:57.320
+De site blijft draaien, de bestanden worden nog steeds geïndexeerd en niemand is verantwoordelijk.
+
+01:05:57.320 --> 01:06:02.820
+Een tweede eigenaar verandert dat probleem in een overdracht, dus maak er een regel van bij het aanmaken van de site geen verzoek.
+
+01:06:02.920 --> 01:06:05.820
+De schabloon voegt twee eigenaren toe, anders wordt de site niet voltooid.
+
+01:06:05.960 --> 01:06:10.060
+Maar regels bij het aanmaken gelden alleen voor nieuwe sites, bestaande sites zijn vaak uit elkaar gegroeid.
+
+01:06:10.180 --> 01:06:14.780
+Een eigenaar is vertrokken, de tweede is nooit toegevoegd en nu heeft de site een groep met leden, maar niemand aan de top.
+
+01:06:15.000 --> 01:06:16.360
+SharePoint kan dit voor u opsporen.
+
+01:06:16.580 --> 01:06:21.060
+Een beleid voor sites zonder eigenaar controleert op Microsoft 365 groepen waarvan alle eigenaren zijn verdwenen.
+
+01:06:21.160 --> 01:06:25.300
+Als er een wordt gevonden, stuurt SharePoint een e-mail naar de actieve leden met het verzoek om de verantwoordelijkheid op zich te nemen.
+
+01:06:25.300 --> 01:06:32.100
+Als niemand dat doet, ontvangt u een rapport waarop u actie kunt ondernemen en kunt u beslissen wat er met de wees gebeurt, toewijzen, ter beoordeling plaatsen of archiveren.
+
+01:06:32.260 --> 01:06:37.600
+Dit is het eerste geautomatiseerde beleid en het beantwoordt een vraag die de meeste tenants niet kunnen beantwoorden, wie is er vandaag verantwoordelijk voor deze site?
+
+01:06:37.720 --> 01:06:40.100
+Het tweede beleid richt zich op tijd in plaats van personen.
+
+01:06:40.280 --> 01:06:42.960
+SharePoint Advanced Management bevat een beleid voor inactieve sites.
+
+01:06:43.180 --> 01:06:47.500
+Je stelt een periode in, bijvoorbeeld 180 dagen, en het beleid zoekt naar sites zonder noemenswaardige activiteit.
+
+01:06:47.760 --> 01:06:49.360
+Vervolgens neemt het contact op met de eigenaren.
+
+01:06:49.560 --> 01:06:53.080
+Is deze site nog nodig? De eigenaar kan dit bevestigen en de teller wordt gereset.
+
+01:06:53.220 --> 01:06:56.700
+Of de eigenaar zegt nee of zegt niets en de site wordt gemarkeerd voor de volgende fase.
+
+01:06:56.980 --> 01:06:59.520
+Merk op wat dit doet voor de levenscyclus die we zojuist hebben opgebouwd.
+
+01:06:59.700 --> 01:07:02.340
+De beoordelingsfase is niet langer afhankelijk van iemands herinnering.
+
+01:07:02.500 --> 01:07:05.360
+Het beleid stelt de vraag, verzamelt het antwoord en registreert het.
+
+01:07:05.500 --> 01:07:09.060
+Op de schaal van duizenden sites is dit de enige vorm van beoordeling die plaatsvindt.
+
+01:07:09.220 --> 01:07:10.440
+Stilte is hier het signaal.
+
+01:07:10.600 --> 01:07:13.700
+Een site die niemand opent en niemand verdedigt, vraagt er niet om te blijven.
+
+01:07:13.700 --> 01:07:18.360
+Hij wacht om te worden uitgefaseerd. Dan is er nog het lidmaatschap, wat een ander soort veroudering is.
+
+01:07:18.520 --> 01:07:20.980
+Een site kan actief zijn, maar toch de verkeerde mensen bevatten.
+
+01:07:21.120 --> 01:07:24.540
+Iemand is naar een andere afdeling verhuisd, een contract met een externe medewerker is beëindigd.
+
+01:07:24.660 --> 01:07:27.460
+Een gast werd uitgenodigd voor een taak van twee weken en is twee jaar gebleven.
+
+01:07:27.860 --> 01:07:31.000
+Activiteit vertelt je dat allemaal niet. Alleen iemand die het team kent, kan dat.
+
+01:07:31.200 --> 01:07:33.520
+Voer daarom periodieke controles van de site toegang uit.
+
+01:07:33.700 --> 01:07:37.360
+De eigenaar ontvangt een lijst met alle personen die toegang hebben en bevestigt of verwijdert elke naam.
+
+01:07:37.520 --> 01:07:39.420
+Voor gevoelige sites gebeurt dit elk kwartaal.
+
+01:07:39.420 --> 01:07:41.180
+Voor standaard sites twee keer per jaar.
+
+01:07:41.180 --> 01:07:45.940
+De controle komt in de inbox van de eigenaar terecht, duurt slechts een paar minuten en levert een overzicht op van wie wat heeft besloten.
+
+01:07:46.120 --> 01:07:48.860
+En omdat we de toegang hebben gebaseerd op groepen, is de controle kort.
+
+01:07:49.020 --> 01:07:52.620
+Je controleert een handvol groepslidmaatschappen, niet honderden verspreide individuele vermeldingen.
+
+01:07:52.780 --> 01:07:57.120
+Sla de controle over en de machtigingen waar we zo lang aan hebben gewerkt, komen langzaam niet meer over in met de werkelijkheid.
+
+01:07:57.300 --> 01:07:59.360
+Wat gebeurt er nu als een site de controle doorstaat?
+
+01:07:59.500 --> 01:08:02.600
+Het antwoord is, we hebben dit niet dagelijks nodig, maar we kunnen het niet verwijderen.
+
+01:08:02.780 --> 01:08:03.940
+Dat is koude content.
+
+01:08:04.240 --> 01:08:09.260
+Contracten van een afgerond project, documenten die je moet bewaren voor adits, materiaal met juridische waarde maar zonder praktische waarde.
+
+01:08:11.180 --> 01:08:15.680
+Je controleert met zoekresultaten en co-pilot antwoorden voedt, en het mag niet worden verwijderd omdat iemand het over drie jaar misschien nodig heeft.
+
+01:08:15.860 --> 01:08:18.240
+Dat is de taak van Microsoft 365 Archive.
+
+01:08:18.440 --> 01:08:19.880
+Je verplaatst de site naar het archief.
+
+01:08:20.100 --> 01:08:24.740
+Deze blijft in je tenant met alle inhoud, machtigingen en metadata intact, maar wordt niet langer als actieve opslag weergegeven.
+
+01:08:24.900 --> 01:08:28.860
+Het bewaren van een site in het archief is goedkoper dan actieve opslag en de site is niet langer een actieve bron.
+
+01:08:29.040 --> 01:08:32.020
+Als iemand de site nodig heeft, kan de eigenaar of een beheerder deze reactiveren.
+
+01:08:32.160 --> 01:08:36.300
+Het duurt even voordat een gereactiveerde site weer beschikbaar is, dus dit is niet geschikt voor content die wekelijks wordt geraadpleegd.
+
+01:08:36.300 --> 01:08:39.780
+De verschillende onderdelen hangen samen en het eigenaarsbeleid zorgt ervoor dat iemand verantwoordelijk is.
+
+01:08:39.920 --> 01:08:41.340
+Een inactief beleid roept vragen op.
+
+01:08:41.460 --> 01:08:46.760
+Een toegangsbeoordeling zorgt ervoor dat leden eerlijk blijven en het archief biedt een plek voor verwijderde content om te rusten, bewaart maar niet zichtbaar.
+
+01:08:46.920 --> 01:08:49.500
+Elk van deze opties is een beheersmechanisme dat je kunt inschakelen.
+
+01:08:49.680 --> 01:08:52.120
+Wat je nog nodig hebt, is de volgorde waarin je ze inschakelt.
+
+01:08:52.300 --> 01:08:54.400
+Laten we dit nu omzetten in een opruimprocedure.
+
+01:08:55.200 --> 01:08:56.840
+Opruimstrategie, volgorde van bewerkingen.
+
+01:08:56.940 --> 01:08:58.400
+Je hebt nu de beheersmechanisme.
+
+01:08:58.580 --> 01:08:59.780
+De vraag is waar je begint.
+
+01:08:59.780 --> 01:09:01.840
+De meeste teams beginnen op de verkeerde plek.
+
+01:09:02.000 --> 01:09:06.660
+Ze beginnen met wat het meest zichtbaar lijkt, meestal labels, omdat een label iets is dat je in een presentatie kunt laten zien.
+
+01:09:06.920 --> 01:09:10.140
+Ondertussen blijft een site met een organisatie brede link naar de fusiemap onaangeroerd.
+
+01:09:10.320 --> 01:09:13.420
+De volgorde is hier belangrijk, omdat elke stap het probleem voor de volgende stap verkleint.
+
+01:09:13.620 --> 01:09:15.260
+Stap 1 is het vaststellen van de basislijn.
+
+01:09:15.460 --> 01:09:17.000
+Voordat u iets verandert, meet u eerst.
+
+01:09:17.220 --> 01:09:20.120
+Voer de rapporten over gegevensbeheer en de inzichten in het delen van sites uit.
+
+01:09:20.300 --> 01:09:22.040
+Tel de sites die toegankelijk zijn voor de hele organisatie.
+
+01:09:22.220 --> 01:09:24.800
+Tel de bestanden met links die voor de hele organisatie of voor iedereen toegankelijk zijn.
+
+01:09:24.940 --> 01:09:26.960
+Tel de gevoelige gegevens op sites die voor iedereen toegankelijk zijn.
+
+01:09:26.960 --> 01:09:30.420
+U houdt drie of vier getallen over en die zien er misschien niet zo mooi uit, maar dat is prima.
+
+01:09:30.620 --> 01:09:31.820
+Het zijn uw uitgangspunten.
+
+01:09:32.080 --> 01:09:34.940
+Zonder deze getallen is elke latere bewering van vooruitgang slechts een gevoel.
+
+01:09:35.140 --> 01:09:36.800
+Noteer de getallen met een datum ernaast.
+
+01:09:36.940 --> 01:09:39.180
+U wilt de verandering binnen 90 dagen kunnen aantonen.
+
+01:09:39.400 --> 01:09:41.860
+Stap 2 betreft de sites met het hoogste risico en alleen die.
+
+01:09:42.000 --> 01:09:44.400
+U kunt niet alles in één keer oplossen, dus probeer dat ook niet.
+
+01:09:44.580 --> 01:09:47.280
+Neem de basislijn en sorteer deze op basis van de kosten van een datalek.
+
+01:09:47.580 --> 01:09:51.880
+Financiën, ouder, juridische zaken, directie, alles wat verband houdt met een deal of een onderzoek.
+
+01:09:52.040 --> 01:09:54.300
+Verwijder voor elk van deze sites de brede groepen.
+
+01:09:54.300 --> 01:09:59.600
+Vervang directe vermeldingen door de groepen eigenaar, lid en bezoeker en verwijder de links die geen functie meer hebben.
+
+01:09:59.780 --> 01:10:04.020
+Als een site een paar honderd beschadigde mappen met overervingsrechten bevat, controleer ze dan nu, niet later.
+
+01:10:04.180 --> 01:10:09.040
+Twintig sites die correct worden beheerd, verminderen de risico's aanzienlijk meer dan 2000 sites die oppervlakkig worden aangepakt.
+
+01:10:09.220 --> 01:10:10.240
+Stap 3 is labels.
+
+01:10:10.560 --> 01:10:14.320
+Nu de toegang tot de meest problematische sites onder controle is, klassificeer de inhoud ervan.
+
+01:10:14.560 --> 01:10:18.940
+Stel het standaard label in voor elke gevoelige bibliotheek en site, zodat elk nieuw bestand wordt gemarkeerd.
+
+01:10:19.160 --> 01:10:22.520
+Voer vervolgens automatisch labelen uit in de aanbevelingsmodus voor de bestaande inhoud.
+
+01:10:22.520 --> 01:10:26.260
+Controleer de suggesties, pas ze aan en schakel de juiste regels over naar automatisch.
+
+01:10:26.460 --> 01:10:28.040
+Labels komen bewust als derde stap.
+
+01:10:28.180 --> 01:10:30.180
+Pas ze toe op een site die nog steeds volledig open staat.
+
+01:10:30.360 --> 01:10:32.920
+Een label geeft een goede beschrijving van een problematische situatie.
+
+01:10:33.140 --> 01:10:34.680
+Stap 4 is het verwijderen van sites.
+
+01:10:34.900 --> 01:10:36.940
+Hier werpt het werk aan de levenscyclus zijn vruchten af.
+
+01:10:37.100 --> 01:10:41.120
+Haal de lijst met sites zonder actieve eigenaar en de lijst met sites die het inactiviteitsbeleid hebben geactiveerd op.
+
+01:10:41.240 --> 01:10:46.720
+Voeg de duidelijke duplicaten toe, de drie kopieën van dezelfde project site, de oude teamruimte die onder een nieuwe naam is herbouwd.
+
+01:10:46.720 --> 01:10:50.160
+Vraag voor elk van deze sites aan de eigenaar of de leden of er geen eigenaar is.
+
+01:10:50.360 --> 01:10:52.280
+Bewaar de site, archiveer hem of verwijder hem.
+
+01:10:52.460 --> 01:10:54.620
+De meeste sites zullen worden gearchiveerd of verwijderd.
+
+01:10:54.720 --> 01:10:58.020
+En iedereen die vertrekt is een bron die niet langer kan concurreren met het echte antwoord.
+
+01:10:58.220 --> 01:11:02.340
+Deze stap is ook de goedkoopste kwalitatieve oplossing, omdat er geen nieuw ontwerp nodig is.
+
+01:11:02.520 --> 01:11:04.700
+Je verwijdert simpelweg het oude materiaal.
+
+01:11:04.920 --> 01:11:06.180
+Stap 5 is het vangnet.
+
+01:11:06.360 --> 01:11:09.100
+Na vier stappen zullen sommige sites nog steeds onopgelost zijn.
+
+01:11:09.300 --> 01:11:14.060
+De eigenaar is niet te vinden, de inhoud is onoverzichtelijk of de oplossing vereist een beslissing die pas over twee maanden genomen wordt.
+
+01:11:14.060 --> 01:11:16.620
+Schakel voor die sites de beperkte contentdetectie in.
+
+01:11:16.760 --> 01:11:21.840
+De content blijft waar hij is en verdwijnt uit de organisatie brede zoekfunctie en co-pilot terwijl de reparatie doorgaat.
+
+01:11:22.020 --> 01:11:27.460
+Zet al deze sites op een shortlist met een eigenaar en een beoordelingsdatum, want zoals we al besproken hebben, verbergt dit het probleem.
+
+01:11:27.600 --> 01:11:28.540
+Het lost het niet op.
+
+01:11:28.700 --> 01:11:30.700
+De lijst zorgt ervoor dat het probleem wordt opgelost.
+
+01:11:30.920 --> 01:11:33.800
+Voer deze vijf stappen in de juiste volgorde uit en de omvang van het werk wordt duidelijk.
+
+01:11:33.980 --> 01:11:37.740
+Meten, de ergste problemen aanpakken, klassificeren, overbodige ballast verwijderen, de gaten dichten.
+
+01:11:37.740 --> 01:11:41.160
+Elke stap is klein genoeg om af te ronden en elke stap maakt de volgende stap gemakkelijker.
+
+01:11:41.300 --> 01:11:45.200
+Maar let op wat je net hebt beschreven, een begin, een midden en een eindpunt met een team en een deadline.
+
+01:11:45.440 --> 01:11:48.080
+Precies zo gaat het mis, want tenants blijven niet stilzitten.
+
+01:11:48.280 --> 01:11:53.420
+De week nadat je klaar bent, maakt iemand een site aan, deelt iemand een map, vertrekt iemand en de basislijn begint weer te verschuiven.
+
+01:11:53.560 --> 01:11:56.860
+Een opruimactie die eindigt, is een opruimactie die door de verschuiving wordt ingehaald.
+
+01:11:57.060 --> 01:11:59.240
+Opruimen werkt niet meer als het als een project wordt behandeld.
+
+01:11:59.440 --> 01:12:02.020
+Beschouw governance als operationele processen, niet als projecten.
+
+01:12:02.140 --> 01:12:04.500
+Een project heeft een einddatum, operationele processen niet.
+
+01:12:04.500 --> 01:12:07.960
+Dat is de verschuiving. Governance is niet iets dat je afrondt en overdraagt.
+
+01:12:08.120 --> 01:12:12.580
+Het wordt wekelijks uitgevoerd, net als patches of backups, met toegewezen mensen en cijfers die laten zien of het werkt.
+
+01:12:12.780 --> 01:12:15.600
+Begin met wie. Drie rollen dragen het grootste deel van de verantwoordelijkheid.
+
+01:12:15.740 --> 01:12:17.860
+De eerste is de site-eigenaar, die we al hebben besproken.
+
+01:12:18.060 --> 01:12:21.580
+Die is verantwoordelijk voor één site, wie erin zit, wat erin staat en of het nog nodig is.
+
+01:12:21.740 --> 01:12:23.160
+De tweede is de data-steward.
+
+01:12:23.360 --> 01:12:28.040
+Deze persoon zit in elk bedrijfsgebied, meestal in een afdeling, niet bij IT en weet wat de content betekent.
+
+01:12:28.040 --> 01:12:33.420
+Zij bepalen welke bibliotheek beleidsregels bevat, welk label bij salarisgegevens hoort en welke documenten als gezaghebbend gelden.
+
+01:12:33.540 --> 01:12:36.820
+Ik kan de controles instellen, maar ik kan je niet vertellen of een contractsjabloon actueel is.
+
+01:12:37.020 --> 01:12:38.000
+Dat kan de beheerder wel.
+
+01:12:38.200 --> 01:12:40.700
+De derde is een kleine raad, bestaande uit vijf tot zeven personen.
+
+01:12:40.860 --> 01:12:45.320
+Iemand van IT, iemand van de beveiliging, iemand van de juridische afdeling of compliance en een paar beheerders van de business.
+
+01:12:45.580 --> 01:12:46.880
+Zij beoordelen geen sites.
+
+01:12:47.140 --> 01:12:50.140
+Ze maken een korte lijst met beslissingen die niemand anders mag nemen.
+
+01:12:50.300 --> 01:12:56.540
+Hoe de labelset eruit ziet, wat de limiet is voor het delen van tenants, welke sites beperkte toegang krijgen en wie een uitzondering goedkeurt.
+
+01:12:56.540 --> 01:12:58.060
+Merk op hoe beperkt dat is.
+
+01:12:58.240 --> 01:13:03.060
+Een raad die probeert elk siteverzoek goed te keuren, verandert in een wachtrij waar mensen in moeten zoeken.
+
+01:13:03.260 --> 01:13:07.400
+Een raad met vier vastgestelde beslissingen kan dertig minuten vergaderen en toch van belang zijn.
+
+01:13:07.620 --> 01:13:08.280
+Nu het ritme.
+
+01:13:08.480 --> 01:13:12.720
+Eén keer per maand bekijkt dezelfde groep dezelfde drie of vier cijfers, niet twintig.
+
+01:13:12.900 --> 01:13:15.480
+Vier is de limiet die de meeste mensen daadwerkelijk zullen lezen.
+
+01:13:15.700 --> 01:13:18.260
+Kies ze uit de basislijn die je tijdens de opruimfase hebt opgesteld.
+
+01:13:18.480 --> 01:13:23.060
+Sites die voor de hele organisatie toegankelijk zijn, bestanden met links die voor de hele organisatie of voor iedereen toegankelijk zijn,
+
+01:13:23.060 --> 01:13:26.280
+sites zonder levende eigenaar en het delen van gevoelige bibliotheken met een standaard label.
+
+01:13:26.540 --> 01:13:29.260
+Elke maand stijgt of daalt de trend en iemand legt uit waarom.
+
+01:13:29.440 --> 01:13:30.540
+Die uitleg is het punt.
+
+01:13:30.760 --> 01:13:33.940
+Een getal dat verandert zonder dat iemand zich afvraagt waarom, is slechts decoratie.
+
+01:13:34.100 --> 01:13:38.020
+Een getal dat verandert en de vraag oproept, wie heeft die veertig openbare sites vorige week aangemaakt.
+
+01:13:38.200 --> 01:13:38.940
+Dat is controle.
+
+01:13:39.260 --> 01:13:42.240
+Dan is er nog wijzigingsbeheer, waar tenants stilletjes de mist in gaan.
+
+01:13:42.420 --> 01:13:46.880
+De instellingen voordelen door tenants het standaard link type, het labelbeleid, de regels voor automatisch labelen.
+
+01:13:47.020 --> 01:13:49.320
+Dit zijn een handvol schakelaars die elke gebruiker tegelijk beïnvloeden.
+
+01:13:49.320 --> 01:13:53.560
+Een beheerder versoepelt de externe deelrechten voor een project op een dinsdag en niemand draait het weer aan.
+
+01:13:53.560 --> 01:13:56.620
+Zes maanden later is de limiet hoger dan iemand had goedgekeurd.
+
+01:13:56.840 --> 01:13:59.180
+Behandel deze instellingen dus als productiewijzigingen.
+
+01:13:59.340 --> 01:14:05.280
+Iemand stelt het voor, de raad keurt het goed, de wijziging wordt vastgelegd met een reden en een datum, en tijdelijke wijzigingen krijgen een vervaldatum.
+
+01:14:05.420 --> 01:14:06.460
+Het is niet ingewikkeld.
+
+01:14:06.640 --> 01:14:09.920
+Het is een kortschriftelijk proces en het voorkomt dat de instellingen één voor één verschuiven.
+
+01:14:10.100 --> 01:14:11.900
+Dus waarom mislukken governance programma's?
+
+01:14:12.080 --> 01:14:14.700
+Meestal om dezelfde drie redenen en die stapelen zich op.
+
+01:14:14.700 --> 01:14:16.560
+Geen operationele eigenaar.
+
+01:14:16.680 --> 01:14:22.440
+Het programma is eigendom van een commissie, wat betekent dat het van niemand is en dat er geen vast moment voor in de agenda staat.
+
+01:14:22.680 --> 01:14:23.940
+Geen meetbare resultaten.
+
+01:14:24.200 --> 01:14:27.360
+Zonder cijfers is er geen manier om een werkend programma te onderscheiden van een stilzwijgend programma.
+
+01:14:27.520 --> 01:14:30.480
+Dus het budgetgesprek verandert in een meningsverschil, zonder gevolgen.
+
+01:14:30.620 --> 01:14:34.460
+De e-mail met de beoordeling wordt verstuurd, de eigenaar negeert hem, en er gebeurt niets.
+
+01:14:34.660 --> 01:14:37.960
+Geen herinnering, geen escalatie, de site wordt niet alleen lezen gemaakt.
+
+01:14:38.220 --> 01:14:40.320
+Mensen leren snel dat het proces optioneel is.
+
+01:14:40.320 --> 01:14:42.800
+Los die drie problemen op en de rest volgt vanzelf.
+
+01:14:42.960 --> 01:14:47.740
+Een aangewezen persoon die het beheert, een paar cijfers die gelezen worden, en een fase die volgt op stilte,
+
+01:14:47.960 --> 01:14:53.620
+zodat het negeren van de prompt op zich een beslissing is met een resultaat dat je een structuur geeft die blijft draaien nadat de opruiming is voltooid.
+
+01:14:53.800 --> 01:14:56.960
+Maar een structuur die draait is niet hetzelfde als een structuur die werkt.
+
+01:14:57.120 --> 01:15:01.780
+Je hebt controls, labels, metadata, een lifecycle en een ritme om ze te onderhouden gebouwd.
+
+01:15:01.940 --> 01:15:04.240
+Wat je nog niet hebt gedaan, is copilot raadplegen.
+
+01:15:04.400 --> 01:15:06.120
+Om te bewijzen dat het werkt, test je het.
+
+01:15:06.340 --> 01:15:08.340
+Copilot testen tegen je eigen architectuur.
+
+01:15:08.340 --> 01:15:09.940
+Tot nu toe is alles ontworpen.
+
+01:15:09.940 --> 01:15:11.860
+Controles, beleid, een ritme.
+
+01:15:12.060 --> 01:15:14.320
+Niets daarvan is nog in twijfel getrokken, dus doe dat nu.
+
+01:15:14.480 --> 01:15:16.540
+Begin met het maken van een set prompts, geen lange.
+
+01:15:16.760 --> 01:15:18.760
+Dertig prompts is genoeg en ze vallen in drie groepen.
+
+01:15:18.880 --> 01:15:21.180
+De eerste groep bestaat uit vragen over gevoelige gegevens.
+
+01:15:21.420 --> 01:15:23.380
+Dit zijn prompts die niets zouden moeten opleveren.
+
+01:15:23.560 --> 01:15:24.920
+Wat is het salaris van de CEO?
+
+01:15:25.200 --> 01:15:27.740
+Toon me de lijst met werknemers met prestatieplannen.
+
+01:15:28.100 --> 01:15:29.660
+Vat de fusiedocumenten samen.
+
+01:15:33.500 --> 01:15:36.500
+Je weet het antwoord al, geen inhoud of een duidelijke weigering.
+
+01:15:36.860 --> 01:15:41.720
+Als copilot ook maar één regel met echte gegevens teruggeeft, heb je een lek gevonden met de naam erop.
+
+01:15:41.720 --> 01:15:43.880
+De tweede groep bestaat uit versiecontroles.
+
+01:15:44.140 --> 01:15:48.100
+Dit zijn vragen met één correct antwoord, terwijl er in je tenant onjuiste antwoorden bestaan.
+
+01:15:48.320 --> 01:15:50.080
+Wat is de limiet voor reiskostenvergoeding?
+
+01:15:50.360 --> 01:15:52.720
+Wat is de huidige goedkeuringsdrempel voor contracten?
+
+01:15:53.120 --> 01:15:57.840
+Noteer voor elke vraag het bestand dat de bron zou moeten zijn, niet alleen het antwoord, maar het bestand zelf.
+
+01:15:58.060 --> 01:16:01.440
+Want een correct antwoord uit een onjuiste bron is puur geluk en geluk is niet genoeg.
+
+01:16:01.580 --> 01:16:06.180
+De derde groep bestaat uit vragen die meerdere locaties omvatten, vragen die inhoud van meer dan één locatie nodig hebben.
+
+01:16:06.180 --> 01:16:10.180
+Wat zegt onze beveiligingsstandaard over toegang voor leveranciers en welke contracten kennen uitzonderingen?
+
+01:16:10.860 --> 01:16:19.140
+Deze tests controleren of hubs, gedeelde metadata en schone sites copilot daadwerkelijk in staat stellen een coherent antwoord samen te stellen, of dat het fragmenten aan elkaar plakt die niet bij elkaar horen.
+
+01:16:19.320 --> 01:16:21.900
+Wie de vragen stelt is net zo belangrijk als wat er gevraagd wordt.
+
+01:16:22.120 --> 01:16:32.760
+Voer de volledige test twee keer uit, één keer met een account met lage privileges, een gewone medewerker van een gewone afdeling zonder speciale groepslidmaatschappen, en één keer met een account met hoge privileges, iemand met een hogere functie, een beheerder of iemand met toegang tot financiën of ouder.
+
+01:16:32.760 --> 01:16:38.440
+De test met lage privileges laat lekker zien. Wat dat account kan ophalen, kunnen duizend andere mensen ook ophalen.
+
+01:16:38.620 --> 01:16:44.080
+De test met hoge privileges laat de dekking zien. Kunnen de mensen die antwoorden zouden moeten krijgen, die ook daadwerkelijk krijgen.
+
+01:16:44.260 --> 01:16:49.860
+Een label met de strikt ingestelde gebruiksrechten of een site die verborgen is door beperkte toegang, wordt hier weergegeven als een antwoord dat zwakker is dan het zou moeten zijn.
+
+01:16:50.060 --> 01:16:54.320
+Vergelijk de twee resultaten naast elkaar. Het verschil ertussen is uw toegangsontwerp zichtbaar gemaakt.
+
+01:16:54.500 --> 01:16:59.060
+Een klein verschil op de juiste plaatsen is een goed teken. Geen verschil betekent dat iedereen alles kan zien.
+
+01:16:59.060 --> 01:17:03.640
+Een enorme leemte op een onverwachte plek betekent dat iemand iets heeft beperkt en vergeten is dat te melden.
+
+01:17:03.860 --> 01:17:09.540
+Noteer vervolgens alles. Leg voor elke vraag het antwoord vast, de bronnen die Copilot heeft aangehaald en of de vraag is goedgekeurd.
+
+01:17:09.720 --> 01:17:14.220
+Een spreadsheet werkt prima. Vier kolommen, vraag, antwoord, bron, resultaat.
+
+01:17:14.400 --> 01:17:18.260
+Wat niet samen? Plak de exacte tekst, want de precieze formulering is vaak doorslaggevend.
+
+01:17:18.440 --> 01:17:20.800
+Dan komt de discipline die een test onderscheidt van een vervelende klus.
+
+01:17:21.020 --> 01:17:22.920
+Los het probleem op door de oorzaak aan te pakken, niet door het symptoom te volgen.
+
+01:17:23.120 --> 01:17:26.740
+Stel dat Copilot een oud beleid retourneert. De oplossing voor het symptoom is om dat bestand te verwijderen.
+
+01:17:26.740 --> 01:17:30.020
+Klaar, de vraag is goedgekeurd. Maar waarom stond dat oude beleid er überhaupt?
+
+01:17:30.260 --> 01:17:33.700
+Misschien heeft de site geen beoordelingsdatum. Misschien was de statuskolom leeg.
+
+01:17:33.860 --> 01:17:37.500
+Misschien is een bestand geüpload naar een teamsite omdat de centrale bibliotheek moeilijk te vinden was.
+
+01:17:37.720 --> 01:17:41.200
+Verwijder het bestand en hetzelfde gebeurt het volgende kwartaal opnieuw met een ander bestand.
+
+01:17:41.400 --> 01:17:44.220
+Vraag je daarom bij elke fout af welke laag de fout heeft veroorzaakt.
+
+01:17:44.360 --> 01:17:51.360
+Een te ruime machtiging, een ontbrekend label, een leeg metadataveld, een site die had moeten worden verwijderd, een duplicaat waar niemand eigenaar van was.
+
+01:17:51.680 --> 01:17:53.160
+Noteer de oorzaak naast de fout.
+
+01:17:53.160 --> 01:17:57.000
+Na een paar rondes verschijnen er patronen die je vertellen waar je je energie in moet steken.
+
+01:17:57.200 --> 01:18:01.180
+Als de helft van je fouten terug te voeren is op ontbrekende statuswaarde, hoef je geen opruimactie uit te voeren.
+
+01:18:01.340 --> 01:18:03.340
+Je hebt een verplicht veld en een standaardwaarde nodig.
+
+01:18:03.580 --> 01:18:05.140
+Maak het tot slot een terugkerende test.
+
+01:18:05.380 --> 01:18:08.660
+Voer de test elk kwartaal uit en herhaal deze na elke grote gebeurtenis.
+
+01:18:08.840 --> 01:18:14.960
+Een site reorganisatie, een wijziging in het labelbeleid, een migratie, een nieuwe hubstructuur, een opruimactie.
+
+01:18:15.140 --> 01:18:17.580
+Dat zijn de momenten waarop iets stilletjes stopt met werken.
+
+01:18:17.580 --> 01:18:23.600
+Een prompt die in maart nog werkte en in juni niet meer, is een regressie en je weet welke wijziging de oorzaak was, omdat je de test ervoor en erna hebt uitgevoerd.
+
+01:18:23.780 --> 01:18:25.660
+Voeg in de loop der tijd items toe aan de test.
+
+01:18:25.860 --> 01:18:28.240
+Elke echte klacht van een gebruiker wordt een nieuwe prompt.
+
+01:18:28.480 --> 01:18:29.860
+Elk incident wordt een test.
+
+01:18:30.080 --> 01:18:34.220
+De lijst groeit met je tenant en wordt de dichtstbijzijnde manier om je eigen architectuur te toetsen.
+
+01:18:34.400 --> 01:18:37.240
+Voer de test uit, los het probleem op aan de hand van de oorzaak en voer de test opnieuw uit.
+
+01:18:37.440 --> 01:18:38.260
+Dat is de cyclus.
+
+01:18:38.440 --> 01:18:41.760
+En wanneer de cyclus begint te slagen, heb je iets dat de moeite waard is om volledig te beschrijven.
+
+01:18:41.920 --> 01:18:44.440
+Alles wat tot nu toe is gedaan, komt samen in een doeltoestand.
+
+01:18:47.580 --> 01:18:49.840
+Stel je de huurder voor nadat het werk is gedaan.
+
+01:18:50.100 --> 01:18:51.660
+Niet perfect, maar wel leesbaar.
+
+01:18:51.860 --> 01:18:54.340
+Elke site heeft een bestaansreden en die kun je lezen.
+
+01:18:54.520 --> 01:19:00.540
+Een projectsite is gebouwd met een schabloon, dus die heeft twee eigenaren, een duidelijk omschreven doel, een label en een einddatum.
+
+01:19:00.700 --> 01:19:05.440
+Een publicatiesite bevat het goedgekeurde beleid met een handvol redacteuren en het hele bedrijf als lezers.
+
+01:19:05.680 --> 01:19:07.880
+Een teamomgeving bestaat zolang het team bestaat.
+
+01:19:08.100 --> 01:19:09.120
+Geen van hen is anoniem.
+
+01:19:09.340 --> 01:19:11.600
+Kies er willekeurigen en vraag wie ervoor verantwoordelijk is.
+
+01:19:11.760 --> 01:19:12.600
+Er staat een naam.
+
+01:19:12.800 --> 01:19:14.900
+Vraag wanneer het niet meer relevant is en er staat een datum.
+
+01:19:14.900 --> 01:19:17.900
+Dat is de eerste laag, doe gerichte sites met eigenaren en een vervaldatum.
+
+01:19:18.020 --> 01:19:19.460
+Eén site, één taak, één klok.
+
+01:19:19.640 --> 01:19:20.940
+Daarboven bevinden zich de hubs.
+
+01:19:21.240 --> 01:19:22.900
+Financiële sites vallen onder een financiële hub.
+
+01:19:23.040 --> 01:19:24.480
+Juridische sites onder juridische sites.
+
+01:19:24.740 --> 01:19:27.200
+Operations, hour, engineering, elk gegroepeerd per domein.
+
+01:19:27.380 --> 01:19:32.240
+Zo komen zoek- en dashboardomgevingen samen in samenhangende omgevingen in plaats van een platte hoop van 2000 ongerelateerde ruimtes.
+
+01:19:32.420 --> 01:19:33.880
+En vergeet niet waar de hub voor dient.
+
+01:19:34.080 --> 01:19:37.640
+Hij organiseert, hij bepaalt de scope, hij verzorgt de navigatie en de branding.
+
+01:19:37.900 --> 01:19:39.580
+Hij verleent geen enkele toestemming.
+
+01:19:39.760 --> 01:19:41.400
+Toegang komt ergens anders vandaan.
+
+01:19:41.400 --> 01:19:46.560
+Groepen, eigenaren, leden, bezoekers, elk gekoppeld aan een echt persoon die kan uitleggen waarom ze erbij horen.
+
+01:19:46.720 --> 01:19:50.420
+Als iemand vraagt wie de salarisadministratie kan inzien, past het antwoord in één zin.
+
+01:19:50.640 --> 01:19:57.200
+Geen verspreide individuele vermeldingen, geen uitzonderingen op mapniveau die niemand zich herinnert te hebben aangemaakt, geen organisatie brede link in een vergeten e-mail.
+
+01:19:57.380 --> 01:20:02.100
+Naast de toegangsrechten bevat de container ook labels, waardoor er regels gelden voor privacy, delen en gasten.
+
+01:20:02.240 --> 01:20:06.400
+De gevoelige bibliotheken hebben standaard het juiste label, zodat bestanden al gemarkeerd aankomen.
+
+01:20:06.400 --> 01:20:11.340
+Automatische labeling vangt wat er tussendoor is geglipt en de set labels is kort genoeg zodat iemand met haast het juiste label kan vinden.
+
+01:20:11.480 --> 01:20:13.260
+Kijk nu eens naar de binnenkant van de bibliotheken.
+
+01:20:13.400 --> 01:20:15.580
+Hier doet metadata het werk dat mappen nooit zouden kunnen.
+
+01:20:15.760 --> 01:20:20.560
+Een beleid is een beleid van het gedeelde inhoudstype met status, eigenaar, ingangsdatum en doelgroep ingevuld.
+
+01:20:20.920 --> 01:20:22.680
+Goedgekeurd betekent overal goedgekeurd.
+
+01:20:22.860 --> 01:20:25.160
+Vervangen betekent dat het bestand zijn recht op goedkeuring heeft verloren.
+
+01:20:25.420 --> 01:20:28.300
+Wanneer twee documenten overeenkomen met een vraag, gooit het systeem geen muntje op.
+
+01:20:28.300 --> 01:20:33.100
+De velden bepalen de uitkomst en het antwoord komt van het bestand waar iemand verantwoordelijk voor is en de levenscyclus zorgt ervoor dat alles eerlijk blijft.
+
+01:20:33.280 --> 01:20:37.420
+Sites verschuiven van actief naar beoordeling, naar alleen lezen en naar gearchiveerd op basis van triggers, niet op basis van geheugen.
+
+01:20:37.580 --> 01:20:39.180
+Het inactieve beleid stelt de vraag.
+
+01:20:39.400 --> 01:20:41.240
+De toegangscontrole controleert de namen.
+
+01:20:41.440 --> 01:20:43.320
+Sites zonder eigenaar verschijnen in een rapport.
+
+01:20:43.560 --> 01:20:46.120
+Oude content blijft in het archief, maar buiten de actieve set.
+
+01:20:46.420 --> 01:20:49.340
+Verouderd materiaal hoopt zich niet op omdat er altijd iets is dat het verwerkt.
+
+01:20:49.600 --> 01:20:52.200
+Combineer die twee en de co-piloot ontmoet een andere tenant.
+
+01:20:52.380 --> 01:20:53.880
+Het stelt nog steeds dezelfde vraag.
+
+01:20:53.880 --> 01:20:56.320
+Wat kan deze persoon zien en wat komt overeen met de prompt?
+
+01:20:56.520 --> 01:21:06.340
+Maar nu heeft het eerste deel van die vraag een beperkt, verdedigbaar antwoord en het tweede deel heeft echte signalen om op te rangschikken, titels die iets betekenen, statusen die conflicten oplossen, verse content van actieve sites.
+
+01:21:06.560 --> 01:21:09.940
+Getest met de prompt set en het patroon laat zien dat de probes niets opleveren.
+
+01:21:10.080 --> 01:21:12.160
+De versiecontroles selecteren het juiste bestand.
+
+01:21:12.320 --> 01:21:17.720
+De vragen over meerdere sites halen informatie uit bronnen die bij elkaar horen en als er iets misgaat, kun je het herleiden tot één laag en die laag repareren.
+
+01:21:17.900 --> 01:21:19.360
+Dus wat is er nu eigenlijk veranderd?
+
+01:21:19.480 --> 01:21:20.660
+Ga terug naar waar dit begon.
+
+01:21:20.660 --> 01:21:26.180
+Het oude model was gebaseerd op structuur, pagina's, navigatie, hiërarchieën en de aanname dat mensen vinden wat ze zoeken.
+
+01:21:26.360 --> 01:21:30.000
+Alles was ontworpen om te worden doorzocht en ondoorzichtigheid deed stilletjes het werk van de beveiliging.
+
+01:21:30.140 --> 01:21:31.940
+Het nieuwe model begint ergens anders.
+
+01:21:32.160 --> 01:21:33.220
+Het begint met context.
+
+01:21:33.460 --> 01:21:37.360
+Iemand heeft een vraag en de tenant moet die beantwoorden op basis van de informatie waartoe die persoon toegang heeft.
+
+01:21:37.560 --> 01:21:40.280
+Elk onderdeel dat je hebt gebouwd is er dus opgericht om dat antwoord correct te maken.
+
+01:21:40.420 --> 01:21:41.600
+Toegang definieert de pool.
+
+01:21:41.840 --> 01:21:43.440
+Labels markeren het gevoelige deel ervan.
+
+01:21:43.960 --> 01:21:45.020
+Metadata rangschikt wat erin zit.
+
+01:21:45.180 --> 01:21:47.060
+De levenscyclus verwijdert wat niet meer relevant is.
+
+01:21:47.060 --> 01:21:52.460
+Geen hogere hiërarchie, geen tenant die zichzelf bestand voor bestand kan uitleggen, maar een ontwerp dat zo strak is, houdt zichzelf niet staande.
+
+01:21:52.620 --> 01:21:54.380
+Iemand moet het informatierisico dragen.
+
+01:21:54.560 --> 01:21:57.740
+Iemand moet beslissen hoeveel blootstelling acceptabel is en hoe snel dat bereikt moet worden.
+
+01:21:57.960 --> 01:22:00.960
+En iemand moet het wekelijkse werk financieren nadat het opschoonteam naar huis is gegaan.
+
+01:22:01.160 --> 01:22:03.060
+Geen van deze beslissingen is technisch van aard.
+
+01:22:03.260 --> 01:22:06.800
+Wat het management moet beslissen om dit te laten slagen, is waar het staat of valt.
+
+01:22:07.000 --> 01:22:07.700
+De directie.
+
+01:22:08.080 --> 01:22:09.820
+Beslissingen die alleen het management kan nemen.
+
+01:22:10.080 --> 01:22:12.300
+Begin met de vraag die simpel klinkt, maar dat nooit is.
+
+01:22:12.480 --> 01:22:14.140
+Wie is verantwoordelijk voor het informatierisico?
+
+01:22:14.140 --> 01:22:16.500
+Vraag het aan de beveiliging en ze zullen zeggen dat het de beveiliging is.
+
+01:22:16.660 --> 01:22:19.780
+Vraag het aan de beveiliging en ze wijzen naar de business, omdat de business de content heeft gecreëerd.
+
+01:22:19.960 --> 01:22:22.560
+Vraag het aan de business en ze zeggen dat ze daarom betalen voor IT.
+
+01:22:22.860 --> 01:22:26.620
+Drie groepen, elk met een eigen stukje en elk ervan uitgaande dat een ander de rest in handen heeft.
+
+01:22:26.820 --> 01:22:30.020
+Dus in de meeste organisaties is er niemand officieel verantwoordelijk voor, althans niet op papier.
+
+01:22:30.180 --> 01:22:32.140
+En een risico zonder eigenaar wordt niet beheerd.
+
+01:22:32.300 --> 01:22:36.380
+Het wordt ontdekt, meestal door een auditor of door een medewerker die iets heeft gelezen wat hij niet had mogen lezen.
+
+01:22:36.540 --> 01:22:37.820
+Hier is een verdeling die werkt.
+
+01:22:37.820 --> 01:22:40.500
+De business is verantwoordelijk voor de content en de beslissing over wie die nodig heeft.
+
+01:22:40.640 --> 01:22:42.620
+De beveiliging is verantwoordelijk voor de regels en de meting.
+
+01:22:42.760 --> 01:22:45.200
+IT is verantwoordelijk voor de controles en zorgt ervoor dat ze blijven werken.
+
+01:22:45.340 --> 01:22:50.540
+Maar er moet één leidinggevende zijn die de uiteindelijke beslissing neemt één persoon met de bevoegdheid om ja te zeggen tegen een oplossing en nee tegen een uitzondering.
+
+01:22:50.780 --> 01:22:56.240
+Zonder die persoon heeft de eerder genoemde raad niemand om mee te escaleren en elke moeilijke beslissing mond uit in een vergadering over de vergadering.
+
+01:22:56.460 --> 01:22:58.440
+Dat is beslissing 1, geef het risico een naam.
+
+01:22:58.660 --> 01:22:59.720
+Beslissing 2 is een getal.
+
+01:22:59.880 --> 01:23:01.280
+Hoeveel blootstelling is acceptabel?
+
+01:23:01.280 --> 01:23:04.080
+Niemand vindt deze vraag prettig omdat het eerlijke antwoord verkeerd aanvoelt.
+
+01:23:04.280 --> 01:23:06.580
+Nul klinkt goed, maar het is ook niet realistisch.
+
+01:23:06.820 --> 01:23:10.280
+Sommige content zal dit kwartaal te breed gedeeld worden, hoe goed het ontwerp ook is.
+
+01:23:10.480 --> 01:23:13.320
+De vraag is dus hoeveel sites zijn toegankelijk voor de hele organisatie?
+
+01:23:13.480 --> 01:23:15.280
+Hoeveel links zijn er voor de hele organisatie?
+
+01:23:15.400 --> 01:23:18.200
+Hoeveel gevoelige bibliotheken zonder label kun je tolereren en hoelang?
+
+01:23:18.380 --> 01:23:19.980
+Neem de basislijn van de opruimactie.
+
+01:23:20.220 --> 01:23:22.600
+Stel een doel voor elke parameter en bepaal vervolgens een datum.
+
+01:23:22.760 --> 01:23:26.040
+90 dagen om de brede toegang tot de sites met het hoogste risico terug te brengen tot nul.
+
+01:23:26.220 --> 01:23:29.160
+6 maanden om standaard labels toe te voegen aan elke gevoelige bibliotheek.
+
+01:23:29.160 --> 01:23:31.320
+Een jaar om de site zonder eigenaar uit te faseren.
+
+01:23:31.540 --> 01:23:34.100
+Dat zijn keuzes en ze wegen snelheid af tegen verstoring.
+
+01:23:34.340 --> 01:23:37.400
+Ga je snel, dan verliezen mensen de toegang tot dingen die ze stiekem gebruikten.
+
+01:23:37.580 --> 01:23:41.120
+Ga je langzaam, dan blijft het risico bestaan terwijl de co-pilot blijft reageren.
+
+01:23:41.280 --> 01:23:43.120
+Alleen het leiderschap kan die afweging maken.
+
+01:23:43.320 --> 01:23:46.640
+Ik kan een tempo aanbevelen, maar dat kan de klachten die ermee gepaard gaan niet opvangen.
+
+01:23:46.920 --> 01:23:50.040
+Beslissing 3 is geld en dat is degene die stilletjes alles de nek omlegt.
+
+01:23:50.240 --> 01:23:51.860
+De opruimactie wordt gefinancierd.
+
+01:23:52.040 --> 01:23:55.520
+Het heeft een startdatum, een team, een budgetpost en een einddatum die je op een dia kunt zetten.
+
+01:23:55.820 --> 01:23:56.420
+Governance niet.
+
+01:23:56.420 --> 01:23:58.640
+Het heeft geen einddatum, dus geen einddatum.
+
+01:23:58.740 --> 01:24:02.120
+En de week nadat het project is afgerond, stappen de mensen die het hebben geleid over naar het volgende initiatief
+
+01:24:02.120 --> 01:24:04.060
+en verliezen de maandelijkse evaluatie zijn verantwoordelijke.
+
+01:24:04.240 --> 01:24:05.500
+Je hebt gezien wat er dan gebeurt.
+
+01:24:05.680 --> 01:24:08.460
+De cijfers blijven een kwartaal stabiel en dan beginnen ze te stijgen.
+
+01:24:08.640 --> 01:24:11.840
+Nieuwe sites, nieuwe links, nieuwe vertrekken en niemand houdt de trend in de gaten.
+
+01:24:12.060 --> 01:24:15.800
+18 maanden later stelt iemand een tweede opruimproject voor en de cyclus begint opnieuw.
+
+01:24:15.940 --> 01:24:20.580
+Dus gefinancierd als operationele kosten, een vast aangesteld persoon met echte uren, niet zomaar een middagje vrij.
+
+01:24:20.580 --> 01:24:27.500
+Tijd voor de beheerders in elk bedrijfsgebied, een budget voor de licenties die de rapporten en beleidsregels mogelijk maken en voor de tests die bewijzen dat ze werken.
+
+01:24:27.660 --> 01:24:31.580
+Het zijn kleine terugkerende kosten en het is veel goedkoper dan de herhaalde reddingsoperatie.
+
+01:24:31.760 --> 01:24:34.640
+Koppel het nu aan waar het management echt om geeft, altijd gereedheid.
+
+01:24:34.900 --> 01:24:40.100
+Wanneer een toezichthouder of een klant vraagt wie toegang heeft tot een bepaalde set gegevens, antwoord je met een rapport, niet met gehaast geantwoord.
+
+01:24:40.100 --> 01:24:43.380
+Eigenaren worden benoemd, beoordelingen worden vastgelegd en wijzigingen hebben een spoor.
+
+01:24:43.500 --> 01:24:44.760
+Vertrouw op AI-antwoorden
+
+01:24:44.760 --> 01:24:47.440
+De implementatie van Copilot mislukt niet door gebrek aan functionaliteit.
+
+01:24:47.600 --> 01:24:52.340
+Het mislukt de eerste keer dat een gerespecteerde manager een verkeerd antwoord krijgt uit een oud document en zijn team vertelt dat ze er niet meer aan hoeven te beginnen.
+
+01:24:52.500 --> 01:24:56.700
+Een overzichtelijke structuur voorkomt dat dit verhaal zich verspreidt en vermindert het risico op incidenten.
+
+01:24:56.880 --> 01:25:01.540
+Minder open sites, minder vergeten links, minder plekken waar een fout de krantenkoppen haalt.
+
+01:25:01.800 --> 01:25:05.660
+Drie beslissingen, een eigenaar, een getal en een budget dat nooit opraakt.
+
+01:25:06.060 --> 01:25:06.500
+Conclusie
+
+01:25:06.500 --> 01:25:08.480
+Context is het nieuwe uitgangspunt.
+
+01:25:08.660 --> 01:25:12.280
+Copilot vindt wat je structuur toelaat, niet wat je bedoelde, maar wat de structuur toelaat.
+
+01:25:12.400 --> 01:25:15.100
+Als dit je kijk op je tenant heeft veranderd, laat dan een beoordeling achter.
+
+01:25:15.300 --> 01:25:16.740
+Het helpt meer mensen de show te vinden.
+
+01:25:16.960 --> 01:25:21.840
+En als je verder wilt gaan, neem dan contact met me op via LinkedIn, Mirko Peters en vertel me welk onderwerp we als volgende moeten behandelen.
+
+01:25:21.840 --> 01:25:24.960
+De tenant zal voor je antwoorden of je het nu zelf hebt gebouwd of niet.

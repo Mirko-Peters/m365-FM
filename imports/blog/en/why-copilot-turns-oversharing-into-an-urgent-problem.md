@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-25
 topics: [oversharing, copilot-governance, sharepoint]
+video: "_cl6pY5QCrY"
+video_title: "Why Microsoft Copilot is Your Biggest Security Risk in 2025"
+video_date: 2026-10-21
 faq:
   - q: "Does Copilot bypass Microsoft 365 permissions?"
     a: "Copilot is designed to work within the access a user already has, so it should not show content the person could not open anyway. The issue is that many users have access to more than anyone intended. Check Microsoft Learn for current details on how Copilot handles permissions and data access."

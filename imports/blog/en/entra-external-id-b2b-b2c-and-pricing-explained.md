@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-24
 topics: [entra-external-id, azure-ad-b2c, b2b-collaboration]
+video: IB5PeR850Qw
+video_title: "Microsoft Entra External ID: The Azure AD B2C Replacement"
+video_date: 2026-10-20
 keypoints:
   - "Entra External ID has two tenant configurations: workforce tenants for B2B collaboration with business guests and external tenants for consumer and customer apps."
   - "Basic billing is based on monthly active users (MAU): unique external users who authenticate in a calendar month, counted across the tenants linked to a subscription."

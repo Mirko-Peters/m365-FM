@@ -563,6 +563,13 @@ class Ctx:
         path, frag = m.group(1) or "/", m.group(2) or ""
         pre = lp(lang)
         if re.match(r"/(?:en/)?learn/?$", path): return f"{self.BASE}{pre}/learn/{frag}"   # Lern-Hub
+        mm = re.match(r"/(?:en/)?learn/course/([a-z0-9-]+)/(?:([a-z0-9-]+)/)?$", path)
+        if mm:   # Vorbereitungskurse (site_courses.py): Kursseite in der Sprache der Seite (en/de), Kursleitfaden und Testseite unveraendert
+            import site_courses as CRS
+            c = CRS.by_id(mm.group(1))
+            if not c: self.warn.append(f"Kurs-Adresse unbekannt: {u}"); return None
+            if not mm.group(2): return CRS.course_url(self.BASE, c, lang if lang in CRS.LANGS else "en") + frag
+            return f"{self.BASE}{path}{frag}"
         mm = re.match(r"/(?:en/)?learn/path/([a-z0-9-]+)/?$", path)
         if mm:
             if mm.group(1) == registry()["path"]["id"]: return path_url(self.BASE, lang) + frag
@@ -1143,34 +1150,43 @@ QUIZ_CSS = """<style>
 </style>"""
 
 
-def quiz_page(g, lang, groups, pa, crumbs0, langs):
-    """Testseite (noindex, nicht in der Sitemap): Fragen der Sprache als JSON, Ablauf in assets/learnquiz.js."""
+def quiz_page(g, lang, groups, pa, crumbs0, langs, urls=None, n_groups=None, texts=None):
+    """Testseite (noindex, nicht in der Sitemap): Fragen der Sprache als JSON, Ablauf in assets/learnquiz.js.
+    Fuer weitere Pfade (Video-Vorbereitungskurse, site_courses.py): urls(lang) -> (Testseite, Pfadseite), n_groups = Zahl der Gruppen ohne Fragen,
+    texts = {Schluessel: Text} ersetzt einzelne Texte (z. B. "Leitfaden" -> "Modul")."""
     BASE, api = g["BASE"], g.get("api", "https://api-dub.m365.fm")
-    tu, pu = quiz_url(BASE, lang), path_url(BASE, lang)
+    tu, pu = urls(lang) if urls else (quiz_url(BASE, lang), path_url(BASE, lang))
     title = pa["title"][lang]
-    n, need = quiz_numbers(groups)
-    facts = [qx(lang, "q_free"), qx(lang, "q_login_need"), qx(lang, "q_count", n=n, g=len(groups) or len(order()), k=per_group(len(groups) or len(order()))), qx(lang, "q_pass", pct=PASS_PCT, need=need, n=n),
-             qx(lang, "q_tries", m=MAX_TRIES), qx(lang, "q_certmail")]
+    ng = len(groups) or n_groups or len(order())
+    n, need = quiz_numbers(groups) if groups or not n_groups else (per_group(ng) * ng, -(-per_group(ng) * ng * PASS_PCT // 100))
+    def T(key, **kw):
+        if texts and key in texts:
+            s = texts[key]
+            for a, v in kw.items(): s = s.replace("{" + a + "}", str(v))
+            return s
+        return qx(lang, key, **kw)
+    facts = [T("q_free"), T("q_login_need"), T("q_count", n=n, g=ng, k=per_group(ng)), T("q_pass", pct=PASS_PCT, need=need, n=n),
+             T("q_tries", m=MAX_TRIES), T("q_certmail")]
     crumbs = crumbs0 + [(qx(lang, "q_crumb"), tu)]
     nav = '<nav aria-label="breadcrumb">' + " › ".join(f'<a href="{x}">{esc(t)}</a>' for t, x in crumbs[:-1]) + f" › {esc(crumbs[-1][0])}</nav>"
-    head = (f'{CSS}{QUIZ_CSS}{nav}<h1>{esc(qx(lang, "q_box"))}</h1><p class="pl-meta">{esc(tx(lang, "path"))}: <a href="{pu}">{esc(title)}</a></p>'
+    head = (f'{CSS}{QUIZ_CSS}{nav}<h1>{esc(T("q_box"))}</h1><p class="pl-meta">{esc(T("path") if texts and "path" in texts else tx(lang, "path"))}: <a href="{pu}">{esc(title)}</a></p>'
             f'<ul class="lq-facts">{"".join(f"<li>{esc(x)}</li>" for x in facts)}</ul>')
     if groups:
         priv = f"{BASE}/datenschutz/#lernpfad-zertifikat" if lang == "de" else f"{BASE}/privacy/#learning-path-certificate"
         cfg = {"api": api, "lang": lang, "qlang": "de" if lang == "de" else "en", "path": pa["id"], "privacy": priv, "pathUrl": pu, "max": MAX_TRIES,
-               "t": {k: tx(lang, k) for k in JS_KEYS}}
+               "t": {k: (texts or {}).get(k) or tx(lang, k) for k in JS_KEYS}}
         data = {"path": pa["id"], "lang": cfg["qlang"], "groups": groups}
         js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-        app = (f'<p>{esc(qx(lang, "q_intro"))}</p><p id="lq-status" class="lq-err" role="alert"></p><div id="lq-app"><p class="mut">{esc(qx(lang, "q_loading"))}</p>'
+        app = (f'<p>{esc(T("q_intro"))}</p><p id="lq-status" class="lq-err" role="alert"></p><div id="lq-app"><p class="mut">{esc(qx(lang, "q_loading"))}</p>'
                f'<noscript><p><strong>{esc(qx(lang, "q_nojs"))}</strong></p></noscript></div>'
                f'<script type="application/json" id="lq-data">{js(data)}</script><script>window.M365LQ={js(cfg)}</script>'
                f'<script defer src="{BASE}/assets/learnquiz.js?v={_asset_v("learnquiz.js")}"></script>')
     else:
         app = f'<div class="pl-box"><p><strong>{esc(qx(lang, "q_soon"))}</strong></p></div>'
-    b = _shell(g, lang, head + app + f'<p><a href="{pu}">{esc(qx(lang, "q_back"))}</a></p>')
+    b = _shell(g, lang, head + app + f'<p><a href="{pu}">{esc(T("q_back"))}</a></p>')
     ld = [_crumb_ld(BASE, crumbs)]
-    switch = {l: quiz_url(BASE, l) for l in langs}
-    return g["page"](lang, qx(lang, "q_seo", path=title), qx(lang, "q_desc", path=title, n=n), tu, b, None, ld, og_type="website", noindex=True, switch=switch)
+    switch = {l: (urls(l)[0] if urls else quiz_url(BASE, l)) for l in langs}
+    return g["page"](lang, T("q_seo", path=title), T("q_desc", path=title, n=n), tu, b, None, ld, og_type="website", noindex=True, switch=switch)
 
 
 # ---------- Seiten ----------

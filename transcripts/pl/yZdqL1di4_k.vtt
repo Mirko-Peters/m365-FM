@@ -1,0 +1,538 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.100
+Witamy w podcaście M365FM, w którym zgłębiamy ludzi pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:06.320 --> 00:00:10.120
+Twoja aplikacja Azure prawdopodobnie ma teraz hasło zapisane w ustawieniach.
+
+00:00:10.300 --> 00:00:17.600
+Każdy login do bazy danych, klucz API i sekret skopiowany do pliku konfiguracyjnego to klucz, który pozostaje na widoku, a miliony z nich wyciekają każdego roku.
+
+00:00:17.860 --> 00:00:22.500
+Microsoft stworzył sposób, aby aplikacja mogła udowodnić swoją tożsamość bez żadnych przechowywanych danych uwierzytelniających.
+
+00:00:22.720 --> 00:00:28.860
+Nazywa się to tożsamością zarządzaną i działa na maszynach wirtualnych, w usłudze aplikacji, funkcjach i wielu innych usługach Azure.
+
+00:00:28.860 --> 00:00:35.600
+Witamy w podcaście M365FM, w którym zgłębiamy ludzi pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:35.860 --> 00:00:44.340
+Dzisiaj zagłębimy się w zarządzane tożsamości Azure, a na końcu dowiesz się, jak Twoja aplikacja otrzymuje token, jak otwiera się magazyn kluczy bez hasła i jakie pułapki czyhają na początkujących.
+
+00:00:44.560 --> 00:00:49.740
+Dlaczego sekrety w kodzie stanowią problem? Zacznij od konfiguracji, która przysparza kłopotów prawie każdemu.
+
+00:00:49.900 --> 00:00:56.160
+Twoja aplikacja musi odczytać dane z bazy danych, zapisać plik na koncie magazynu lub wywołać inną usługę, więc musi udowodnić, kim jest.
+
+00:00:56.160 --> 00:01:00.920
+Gdzieś po drodze tworzone jest hasło, klucz lub ciąg połączenia i przekazywane aplikacji.
+
+00:01:01.100 --> 00:01:05.880
+Ten sekret zazwyczaj trafia do pliku konfiguracyjnego, zmiennej środowiskowej lub bezpośrednio do kodu.
+
+00:01:06.140 --> 00:01:08.980
+Działa i przez chwilę nikt o nim nie myśli, a potem Cię gryzie.
+
+00:01:09.240 --> 00:01:11.100
+Sekret w kodzie nie pozostaje w nim na stałe.
+
+00:01:11.320 --> 00:01:16.000
+Zostaje zatwierdzony w systemie kontroli wersji i nawet jeśli usuniesz go w kolejnym zatwierdzeniu, pozostaje ukryty w historii.
+
+00:01:16.220 --> 00:01:17.260
+Bit przechowuje wszystko.
+
+00:01:17.260 --> 00:01:22.440
+Ten sam sekret zostaje przypadkowo zrobiony na zrzucie ekranu w czacie, wklejony do zgłoszenia lub wkomponowany w obraz kontenera.
+
+00:01:22.640 --> 00:01:23.400
+Badacze do spraw.
+
+00:01:23.700 --> 00:01:27.820
+Bezpieczeństwa skanują publiczne repozytoria kodu przez całą dobę w poszukiwaniu właśnie tego.
+
+00:01:28.020 --> 00:01:29.280
+Trudno zignorować skalę.
+
+00:01:29.440 --> 00:01:35.120
+Raport State of Secrets Prol serwisu GitGuardian wykazał, że w ciągu jednego roku do publicznego GitHub'a przesłano blisko 29 milionów nowych,
+
+00:01:35.220 --> 00:01:39.240
+zakodowanych na stałe sekretów, co stanowi wzrost o około 34% w porównaniu z rokiem poprzednim.
+
+00:01:39.460 --> 00:01:40.240
+Zespół do spraw.
+
+00:01:40.240 --> 00:01:43.860
+Bezpieczeństwa GitHub naliczył 39 milionów tajnych wycieków w 2024 roku.
+
+00:01:44.080 --> 00:01:48.720
+Jedno z badań naukowych, które przeanalizowało ponad 80 milionów plików, wykazało, że zagrożona była nawet 1 trzecia projektów.
+
+00:01:48.860 --> 00:01:52.440
+Nie jest to jednak mały, żenujący błąd, który popełniają tylko nieostrożni ludzie.
+
+00:01:52.700 --> 00:01:58.560
+Wyciek danych kapital one dotyczył skradzionych danych uwierzytelniających do chmury i zakończył się ugodą na kwotę 190 milionów dolarów.
+
+00:01:58.740 --> 00:02:01.160
+Prawdę mówiąc, sekret jest słabym punktem.
+
+00:02:01.160 --> 00:02:07.220
+Można go przenieść do sejfu, co jest lepsze niż pozostawienie go w kodzie, ale nadal masz sekret do pobrania, przechowywania i rotacji.
+
+00:02:07.480 --> 00:02:13.160
+Wyobraź sobie aplikację, która nigdy nie musiała posiadać klucza i nigdy nie miała go do zgubienia o to, czym w rzeczywistości jest zarządzana tożsamość.
+
+00:02:13.800 --> 00:02:18.240
+A ponieważ zarządzana tożsamość to sposób, w jaki zasób może logować się do innych usług bez hasła.
+
+00:02:18.400 --> 00:02:27.260
+Włączasz ją np. dla maszyny wirtualnej lub aplikacji internetowej, a Azure tworzy dla niej tożsamość w Microsoft Entra ID, tym samym katalogu, w którym przechowywane są konta użytkowników.
+
+00:02:27.260 --> 00:02:33.100
+Od tego momentu ten zasób jest prawdziwą tożsamością w katalogu, a ty udzielasz dostępu w taki sam sposób, jak udzielasz dostępu osobie.
+
+00:02:33.360 --> 00:02:35.640
+Microsoft opisuje tę korzyść prostymi słowami.
+
+00:02:35.800 --> 00:02:39.080
+Nie musisz zarządzać poświadczeniami, a poświadczenia nie są nawet dla ciebie dostępne.
+
+00:02:39.220 --> 00:02:43.740
+Ta ostatnia część ma znaczenie, ponieważ sekret, którego nie widzisz, to sekret, którego nie możesz przypadkowo wkleić do czatu.
+
+00:02:43.960 --> 00:02:46.320
+Zmiana jest więc łatwa do powiedzenia, a w praktyce znacząca.
+
+00:02:46.540 --> 00:02:50.520
+Zamiast, aby twoja aplikacja przechowywała sekret i udowadniała jego przynależność, to aplikacja staje się tożsamością.
+
+00:02:50.520 --> 00:02:54.500
+Dostęp jest przyznawany tożsamości, a nie współdzielonemu kluczowi, który każdy mógłby skopiować.
+
+00:02:54.660 --> 00:02:56.160
+Kilka rzeczy ma znaczenie od razu.
+
+00:02:56.360 --> 00:03:01.060
+Tożsamości zarządzane są bezpłatne i działają ze wszystkim, co akceptuje logowanie Microsoft Entra.
+
+00:03:01.240 --> 00:03:06.480
+W tle Azure zarządza poświadczeniami i zmienia je zgodnie z harmonogramem, więc nie musisz niczego pamiętać ani odnawiać.
+
+00:03:06.620 --> 00:03:12.880
+Ta sama tożsamość, która odczytuje sekret, może również odczytać wiersz bazy danych lub zapisać plik w pamięci masowej, o ile nadałeś jej odpowiednią rolę.
+
+00:03:13.040 --> 00:03:16.700
+Ludzie mylą to, że zarządzana tożsamość to nie to samo, co rejestracja aplikacji.
+
+00:03:16.700 --> 00:03:24.800
+Rejestracja aplikacji składa się z dwóch części w katalogu obiektu aplikacji i jednostki usługi, podczas gdy tożsamość zarządzana zawiera tylko jednostkę usługi, ponieważ nie ma aplikacji do zarejestrowania.
+
+00:03:24.960 --> 00:03:27.840
+To po prostu tożsamość utworzona przez platformę Azure dla zasobu.
+
+00:03:27.920 --> 00:03:28.640
+To jej sedno.
+
+00:03:28.860 --> 00:03:32.760
+Aplikacja ma nazwę w katalogu i może prosić o dostęp używając tej nazwy zamiast hasła.
+
+00:03:32.940 --> 00:03:38.980
+Kolejnym pytaniem jest, jaki rodzaj tożsamości jej nadać, ponieważ istnieją dwa i nie można ich stosować zamiennie, przypisana przez system i przypisana przez użytkownika.
+
+00:03:38.980 --> 00:03:43.460
+Platforma Azure oferuje dwa rodzaje tożsamości zarządzanych, a ich nazwy zawierają większość potrzebnych informacji.
+
+00:03:43.640 --> 00:03:46.860
+Tożsamość przypisana przez system jest tworzona jako część samego zasobu.
+
+00:03:47.060 --> 00:03:51.720
+Włączasz ją dla maszyny wirtualnej lub aplikacji, a tożsamość powstaje wraz z nią i znika wraz z nią.
+
+00:03:51.940 --> 00:03:55.360
+Usuń zasób, a platforma Azure automatycznie usunie tę tożsamość.
+
+00:03:55.540 --> 00:04:00.820
+Problem polega na tym, że może z niej korzystać tylko jeden zasób, a jej nazwa zawsze jest zgodna z nazwą zasobu.
+
+00:04:00.980 --> 00:04:03.480
+Tożsamość przypisana przez użytkownika działa inaczej.
+
+00:04:03.480 --> 00:04:08.740
+Tworzysz ją samodzielnie jako autonomiczny element w usłudze Azure, a następnie dołączasz ją do jednego lub kilku zasobów.
+
+00:04:08.800 --> 00:04:13.560
+Ma swój własny żywot, więc nie znika wraz z zasobem, a ty nie usuwasz go samodzielnie po zakończeniu pracy.
+
+00:04:13.760 --> 00:04:22.740
+Pozostaje pytanie, którą wybrać, a Microsoft ma jasne zalecenie, że tożsamości przypisane użytkownikowi są bardziej wydajne w wielu sytuacjach i są zalecane dla usług Microsoft.
+
+00:04:23.020 --> 00:04:25.560
+Powód sprowadza się do ilości tworzonych danych księgowych.
+
+00:04:25.820 --> 00:04:29.740
+Wyobraź sobie cztery maszyny wirtualne, z których każda musi mieć dostęp do dwóch kont magazynu.
+
+00:04:29.740 --> 00:04:35.780
+Jeśli każda maszyna ma własną tożsamość przypisaną przez system, tworzysz osiem przypisań ról, po jednym dla każdej maszyny na każdym koncie.
+
+00:04:36.000 --> 00:04:39.780
+Jeśli wszystkie cztery współdzielą jedną tożsamość przypisaną przez użytkownika, tworzysz dwie.
+
+00:04:39.960 --> 00:04:45.180
+Otrzymujesz ten sam dostęp do jednej czwartej pracy, ale znacznie mniej czasu na śledzenie odejść użytkowników i odbudowę maszyn.
+
+00:04:45.320 --> 00:04:48.380
+Są sytuacje, w których przypisanie przez użytkownika jest oczywistym wyborem.
+
+00:04:48.380 --> 00:04:56.060
+Jeśli zasoby są szybko zmieniane, np. w krótkotrwałych środowiskach testowych, tożsamości przypisane przez system mogą się kumulować i osiągać limity przepustowości, a platforma Azure zaczyna odrzucać żądania.
+
+00:04:56.260 --> 00:04:59.200
+Współdzielona tożsamość przypisana przez użytkownika pozwala tego uniknąć.
+
+00:04:59.300 --> 00:05:06.920
+To samo dotyczy identycznych zasobów wymagających tych samych uprawnień, a także przypadków, w których tożsamość musi istnieć przed zasobem, aby można było z góry przyznać dostęp.
+
+00:05:07.140 --> 00:05:09.420
+Przypisanie systemowe wygrywa w dwóch miejscach.
+
+00:05:09.420 --> 00:05:16.060
+Jeśli logi muszą pokazywać, który konkretny zasób coś zrobił, przypisanie systemowe to zapewnia, ponieważ każdy zasób ma swoją własną tożsamość.
+
+00:05:16.180 --> 00:05:21.260
+A jeśli chcesz, aby uprawnienia znikały w momencie usunięcia zasobu, przypisanie systemowe zajmie się tym za Ciebie.
+
+00:05:21.440 --> 00:05:22.920
+Nie musisz też wybierać na zawsze.
+
+00:05:23.160 --> 00:05:34.260
+Pojedynczy zasób może jednocześnie posiadać tożsamość przypisaną przez system i jedną lub więcej tożsamości przypisanych przez użytkownika, co jest przydatne, gdy potrzebujesz wspólnej tożsamości dla zadań wspólnych i prywatnej dla zadań wrażliwych.
+
+00:05:34.260 --> 00:05:41.760
+Dlatego praktyczną zasadą jest rozpoczęcie od tożsamości przypisanej przez użytkownika, chyba że masz konkretny powód, dla którego chcesz, aby tożsamość istniała i zniknęła z jednym zasobem.
+
+00:05:41.900 --> 00:05:43.660
+Jak Twoja aplikacja otrzymuje token?
+
+00:05:43.900 --> 00:05:49.540
+Tożsamość nic nie robi, dopóki Twoja aplikacja jej nie użyje, a sposób jej działania ma jeden szczegół, który zaskakuje prawie wszystkich.
+
+00:05:49.820 --> 00:05:52.120
+Są cztery kroki i warto o nich powiedzieć na głos.
+
+00:05:52.360 --> 00:06:00.620
+Najpierw tworzysz tożsamość przypisaną przez system lub użytkownika, a następnie, jeśli jest przypisana przez użytkownika, dołączasz ją do zasobu, który jej potrzebuje, takiego jak aplikacja internetowa lub maszyna wirtualna.
+
+00:06:00.620 --> 00:06:07.020
+Następnie przechodzą do dwóch ostatnich kroków. Po trzecie, przyznajesz tej tożsamości dostęp do wszystkiego, czego potrzebuje, do czego przejdziemy za chwilę.
+
+00:06:07.020 --> 00:06:13.200
+Po czwarte, Twoja aplikacja używa tożsamości z kodu, a ten krok jest tym, który jest ważny, ponieważ nigdzie w nim nie ma hasła.
+
+00:06:13.400 --> 00:06:18.620
+Twoja aplikacja prosi lokalny punkt końcowy o token, a platforma odpowiada na podstawie miejsca, w którym uruchomiony jest kod.
+
+00:06:18.760 --> 00:06:28.200
+Na maszynie wirtualnej tym punktem końcowym jest usługa metadanych instancji platformy Azure, która znajduje się pod specjalnym adresem 169 254 169 254.
+
+00:06:28.200 --> 00:06:35.000
+Ten adres jest dostępny tylko z poziomu zasobu, a żądanie musi zawierać nagłówek metadanych, który pomaga blokować sfałszowane żądania.
+
+00:06:35.200 --> 00:06:39.520
+W usłudze AppService i Azure Functions idea jest taka sama, ale adres jest inny.
+
+00:06:39.680 --> 00:06:45.720
+Platforma Azure przekazuje aplikacji lokalny punkt końcowy tokena za pośrednictwem kilku zmiennych środowiskowych, a aplikacja go wywołuje.
+
+00:06:45.940 --> 00:06:49.760
+Adres się zmienia, ale idea pozostaje ta sama i tak czy inaczej aplikacja nigdy nie widzi hasła.
+
+00:06:49.940 --> 00:06:54.940
+Tak czy inaczej aplikacja wysyła żądanie, podając nazwę usługi, do której chce się połączyć, a platforma Azure odpowiada tokenem.
+
+00:06:54.940 --> 00:07:00.400
+Ten token jest tokenem okaziciela, co oznacza po prostu, że każdy, kto go posiada, może go używać i wygasa po około godzinie.
+
+00:07:00.540 --> 00:07:04.700
+Przykład firmy Microsoft pokazuje, że jego ważność wynosi około 3600 sekund.
+
+00:07:04.860 --> 00:07:07.160
+Większość programistów nigdy nie dotyka tego ręcznie.
+
+00:07:07.380 --> 00:07:14.380
+Korzystają z biblioteki takiej jak biblioteka Azure Identity lub biblioteka Microsoft Authentication, która obsługuje żądanie token i odświeżanie za nich.
+
+00:07:14.540 --> 00:07:18.660
+Programista pisze linijkę kodu, która mówi użyj tożsamości i cała procedura znika.
+
+00:07:18.900 --> 00:07:23.640
+Część, która zaskakuje użytkowników, to fakt, że za tym wszystkim kryje się poświadczenie, którego nigdy nie widać.
+
+00:07:23.640 --> 00:07:29.100
+Platforma Azure zarządza nim jak certyfikatem, który wygasa co 90 dni i jest przywracany po 45 dniach.
+
+00:07:29.280 --> 00:07:31.440
+Nie przechowuje się go, nie kopiuje ani nie rotuje.
+
+00:07:31.720 --> 00:07:34.720
+Właśnie na tym polega udzielanie dostępu za pomocą przypisań ról.
+
+00:07:34.900 --> 00:07:39.080
+Uzyskanie tokena udowadnia, kim jest twoja aplikacja, ale nie decyduje o jej możliwościach.
+
+00:07:39.160 --> 00:07:42.560
+To zadanie przypisania roli i jest to krok, który początkujący najczęściej pomijają.
+
+00:07:42.820 --> 00:07:44.380
+Wyobraź sobie to w dwóch częściach.
+
+00:07:44.380 --> 00:07:47.860
+Token to identyfikator aplikacji, a przypisanie roli to dokument potwierdzający uprawnienia.
+
+00:07:47.860 --> 00:07:53.300
+Bierzesz tożsamość i nadajesz jej rolę w określonym zasobie, takim jak czytelnik na koncie magazynu lub rola sekrety w Key Vault.
+
+00:07:53.540 --> 00:07:58.980
+Wybierasz również zakres, dzięki czemu rola może dotyczyć pojedynczego zasobu, całej grupy zasobów lub całej subskrypcji.
+
+00:07:59.240 --> 00:08:04.160
+Bez tego dokumentu potwierdzającego uprawnienia aplikacja może pojawić się z idealnym identyfikatorem, a mimo to zostać odrzucona.
+
+00:08:04.340 --> 00:08:09.220
+W tym miejscu wiele osób napotyka problem, ponieważ włączają zarządzaną tożsamość, uruchamiają kod i patrzą, jak się psuje.
+
+00:08:09.420 --> 00:08:10.420
+Nic nie jest zepsute.
+
+00:08:10.620 --> 00:08:13.560
+Tożsamość po prostu nie ma jeszcze dostępu, więc Azure odrzuca żądanie.
+
+00:08:13.560 --> 00:08:16.660
+Przyznając ten dostęp, należy przyznać najmniejszą rolę, która wykonuje zadanie.
+
+00:08:16.800 --> 00:08:18.600
+Microsoft jest w tej kwestii bezpośredni.
+
+00:08:18.760 --> 00:08:22.780
+Jeśli Twoja aplikacja potrzebuje tylko odczytu z konta magazynu, nie udzielaj jej również dostępu do zapisu.
+
+00:08:22.940 --> 00:08:30.800
+I cokolwiek robisz, nie rób z tożsamości współautora całej subskrypcji, ponieważ każde dodatkowe uprawnienie zwiększa szkody w przypadku naruszenia jej bezpieczeństwa.
+
+00:08:31.160 --> 00:08:32.060
+Specjaliści do spraw.
+
+00:08:32.280 --> 00:08:35.180
+Bezpieczeństwa nazywają to promieniem wybuchu i celem jest utrzymanie go na jak najniższym poziomie.
+
+00:08:35.380 --> 00:08:38.260
+Dobra wiadomość jest taka, że jest to w większości przypadków zadanie typu wskaż i kliknij.
+
+00:08:38.260 --> 00:08:43.540
+W Azure Portal otwierasz zasób docelowy, dodajesz przypisanie roli i wybierasz utworzoną tożsamość bez konieczności pisania kodu.
+
+00:08:43.720 --> 00:08:45.480
+W ten sposób schemat pozostaje spójny.
+
+00:08:45.660 --> 00:08:49.420
+Utwórz tożsamość, przypisz jej rolę i dopiero wtedy pozwól aplikacji z niej korzystać.
+
+00:08:49.520 --> 00:08:51.740
+Token jest pierwszy, a uprawnienie drugie.
+
+00:08:52.100 --> 00:08:53.660
+Dostęp do Key Vault bez hasła.
+
+00:08:53.860 --> 00:08:57.260
+Przykładem, który dla większości osób jest kluczem do sukcesu, jest Azure Key Vault.
+
+00:08:57.420 --> 00:09:00.760
+Key Vault to miejsce, w którym zespoły przechowują swoje sekrety, klucze i certyfikaty.
+
+00:09:00.940 --> 00:09:02.600
+Typowy schemat wygląda następująco.
+
+00:09:02.600 --> 00:09:07.540
+Przechowujesz hasło do bazy danych w sejfie, co jest sprytne, ale twoja aplikacja potrzebuje hasła, aby dostać się do sejfu.
+
+00:09:07.740 --> 00:09:12.060
+Rozwiązałeś jeden problem i utworzyłeś jego mniejszą kopię, a teraz istnieje sekret chroniący twoje sekrety.
+
+00:09:12.260 --> 00:09:14.040
+Zarządzana tożsamość przerywa te pętle.
+
+00:09:14.260 --> 00:09:20.100
+Twoja aplikacja prosi o token dla Key Vault, a ponieważ nadałeś tożsamości rolę w tym sejfie, może ona odczytać sekret bezpośrednio.
+
+00:09:20.300 --> 00:09:23.960
+Nie ma hasła, ciągu połączenia ani niczego zapisanego w ustawieniach aplikacji.
+
+00:09:24.200 --> 00:09:26.980
+Jeden szczegół jest tu mylący i warto go powtórzyć.
+
+00:09:26.980 --> 00:09:28.860
+Sam prawidłowy token nie wystarczy.
+
+00:09:29.060 --> 00:09:36.140
+Microsoft jasno stwierdza, że Key Vault odrzuca twoje wywołania, nawet jeśli używasz prawidłowego tokena, jeśli tożsamość nie uzyskała dostępu do tego sejfu.
+
+00:09:36.360 --> 00:09:38.620
+Zatem token i przypisanie roli muszą się zgadzać.
+
+00:09:38.780 --> 00:09:41.580
+I jeśli nie pamiętasz niczego więcej o dostępie, zapamiętaj to.
+
+00:09:41.780 --> 00:09:46.700
+Gdy się zgadzają, aplikacja odczytuje swój sekret i kontynuuje swoje działania, a nikt nie ma możliwości wycieku danych uwierzytelniających.
+
+00:09:46.900 --> 00:09:52.100
+Nowy programista w twoim zespole nigdy nie otrzymuje hasła do bazy danych, ponieważ nigdy nie znajdowało się ono na laptopie.
+
+00:09:52.100 --> 00:09:56.320
+Właśnie w tym momencie cała idea przestaje być abstrakcyjna, gdy działają zarządzane tożsamości.
+
+00:09:56.540 --> 00:10:00.000
+Możesz się teraz zastanawiać, czy to rozwiązanie działa tylko w wąskiej konfiguracji.
+
+00:10:00.240 --> 00:10:03.640
+Nie działa, ponieważ lista usług obsługujących zarządzane tożsamości jest długa.
+
+00:10:03.860 --> 00:10:10.380
+Lista Microsoftu obejmuje Azure App Service i Azure Functions, maszyny wirtualne i zestawy skalowania maszyn wirtualnych oraz Azure Kubernetes Service.
+
+00:10:10.600 --> 00:10:19.220
+Obejmuje ona również aplikacje kontenerowe i instancje kontenerów, aplikacje logiczne, fabrykę danych, centra zdarzeń, magistrale usług, Azure SQL i konta magazynu, a także wiele innych.
+
+00:10:19.220 --> 00:10:24.280
+Jeśli uruchamiasz prawie wszystko na platformie Azure, istnieje duże prawdopodobieństwo, że może ono obsługiwać zarządzaną tożsamość.
+
+00:10:24.480 --> 00:10:25.860
+Zasada pod listą jest prosta.
+
+00:10:26.120 --> 00:10:32.140
+Zarządzane tożsamości działają z usługami akceptującymi logowanie Microsoft Entra, a wraz z rozwojem kolejnych usług lista ta stale się wydłuża.
+
+00:10:32.400 --> 00:10:35.280
+Sprawdź więc aktualną dokumentację dla wszystkiego, czego używasz.
+
+00:10:35.440 --> 00:10:40.240
+Jest tu bonus, który często pomijają początkujący, a mianowicie to, że wykracza to poza usługi Microsoft.
+
+00:10:40.520 --> 00:10:44.640
+Twoja własna aplikacja również może być celem, o ile akceptuje tokeny Microsoft Entra.
+
+00:10:44.640 --> 00:10:51.840
+Oznacza to, że twój wewnętrzny interfejs API może ufać zarządzanej tożsamości w taki sam sposób, w jaki ufałby logowaniu użytkownika, bez konieczności tworzenia dla niego osobnego systemu haseł.
+
+00:10:51.940 --> 00:10:57.940
+Oznacza to również, że nie musisz udostępniać współdzielonych haseł innym zespołom, co oznacza o jeden sekret mniej krążący po organizacji.
+
+00:10:58.180 --> 00:10:59.460
+Zasięg jest więc szeroki.
+
+00:10:59.700 --> 00:11:09.940
+Maszyny wirtualne, aplikacje internetowe, funkcje, kontenery i usługi danych, które za nimi stoją, mogą z tego korzystać, dlatego stało się to domyślną odpowiedzią na pytanie, jak aplikacje chmurowe powinny potwierdzać swoją tożsamość.
+
+00:11:09.940 --> 00:11:17.400
+Pułapki, na które należy uważać. Nic nie jest wolne od kompromisów, a zarządzane tożsamości mają kilka ostrych krawędzi, które warto poznać, zanim się na nie zdecydujesz.
+
+00:11:17.560 --> 00:11:20.640
+Pierwszą z nich jest to, że granicą bezpieczeństwa jest sam zasób.
+
+00:11:20.820 --> 00:11:26.220
+Jak mawia Microsoft, każdy kod działający na maszynie wirtualnej może żądać tokenów dla dowolnej zarządzanej tożsamości na tej maszynie.
+
+00:11:26.220 --> 00:11:31.040
+Zatem jeśli ktoś może uruchomić swój własny kod na twoim zasobie, może działać jako ta tożsamość ze wszystkimi jej uprawnieniami.
+
+00:11:31.160 --> 00:11:36.200
+To nie jest wada, tylko konstrukcja, ale oznacza to, że tożsamość jest bezpieczna tylko tak długo, jak zasób, na którym się znajduje.
+
+00:11:36.200 --> 00:11:45.560
+Prowadzi to prosto do drugiej pułapki, czyli ścieżki eskalacji. Jeśli pozwolisz komuś uruchomić kod w zasobie z zarządzaną tożsamością, w efekcie przekażesz mu wszystko, do czego ta tożsamość może dotrzeć.
+
+00:11:45.740 --> 00:11:51.260
+Microsoft podaje jasny przykład. Zarządzana tożsamość z dostępem do odczytu i zapisu na koncie magazynu jest połączona z aplikacją Logiki,
+
+00:11:51.260 --> 00:11:57.420
+a teraz każdy, kto może uruchamiać kod w tej aplikacji Logiki, może odczytywać i zapisywać dane konto magazynu, nawet jeśli nigdy nie miał do niego bezpośredniego dostępu.
+
+00:11:57.560 --> 00:11:59.320
+Uważaj, kto i gdzie może uruchamiać kod.
+
+00:11:59.320 --> 00:12:04.260
+Trzecią kwestią jest to, że zmiany uprawnień zajmują czas, a to właśnie one sprawiają, że ludzie szukają błędów, których nie ma.
+
+00:12:04.400 --> 00:12:10.020
+Platforma Azjur buforuje tokeny przez około 24 godziny, więc jeśli zmienisz przypisanie roli, zmiana może potrwać godziny, zanim faktycznie zacznie obowiązywać.
+
+00:12:10.180 --> 00:12:15.700
+Nie można wymusić odświeżenia, co oznacza, że wprowadzona poprawka może pojawić się później, a to jest mylące, jeśli nie wiesz, że zostanie wprowadzona.
+
+00:12:15.860 --> 00:12:18.420
+Po czwarte, zarządzane tożsamości nie działają między dzierżawcami.
+
+00:12:18.600 --> 00:12:22.740
+Nie działają w różnych katalogach, więc nie można ich użyć do uzyskania dostępu do zasobów w dzierżawie innej osoby.
+
+00:12:22.740 --> 00:12:26.800
+A jeśli przeniesiesz subskrypcję do nowego katalogu, tożsamości nie zostaną z nim powiązane.
+
+00:12:26.980 --> 00:12:29.260
+Musisz je utworzyć ponownie i ponownie przyznać dostęp.
+
+00:12:29.440 --> 00:12:31.020
+Na koniec obserwuj proces czyszczenia.
+
+00:12:31.240 --> 00:12:38.180
+Usunięcie zarządzanej tożsamości nie powoduje usunięcia przypisań ról, więc zobaczysz pozostałe wpisy informujące, że tożsamość nie została znaleziona i należy je usunąć ręcznie.
+
+00:12:38.360 --> 00:12:44.360
+Usunięcie tożsamości nie powoduje również natychmiastowego usunięcia tokenów, które już zostały przez nią przekazane, ponieważ pozostają one ważne do momentu wygaśnięcia.
+
+00:12:44.500 --> 00:12:47.400
+To okno trwa zazwyczaj około godziny, ale należy o tym pamiętać.
+
+00:12:47.400 --> 00:12:49.460
+Istnieje również kilka drobnych pułapek.
+
+00:12:49.660 --> 00:12:55.880
+Zarządzane tożsamości nie są dostępne dla aplikacji wdrożonych w usłudze Azure Arc, a stara platforma Azure Cloud, Serwisys Classic w ogóle ich nie obsługuje.
+
+00:12:56.080 --> 00:13:03.020
+Nic z tego nie powinno Cię odstraszyć, ponieważ są to szczegóły, których uczysz się raz, a następnie wykorzystujesz je we wdrażaniu i są znacznie tańsze niż wyciek klucza.
+
+00:13:03.160 --> 00:13:04.900
+Krótkie podsumowanie i jedno pytanie.
+
+00:13:05.160 --> 00:13:06.880
+Oto cała sprawa w kilku zdaniach.
+
+00:13:07.020 --> 00:13:11.580
+Tożsamość zarządzana zamienia przechowywany klucz tajny na tożsamość, którą Azure tworzy i utrzymuje dla Ciebie.
+
+00:13:11.580 --> 00:13:18.640
+Wybierasz przypisanie do systemu, gdy chcesz, aby tożsamość działała i była przechowywana w jednym zasobie oraz przypisanie do użytkownika, gdy chcesz ją udostępniać i zarządzać nią osobno.
+
+00:13:18.800 --> 00:13:25.440
+Udzielasz dostępu poprzez przypisanie roli, a dopiero wtedy Twoja aplikacja prosi lokalny punkt końcowy o krótkotrwały token, którego nigdy nie przechowuje.
+
+00:13:25.680 --> 00:13:33.200
+Warto pamiętać, że prawdziwym sukcesem jest usunięcie klucza tajnego, a nie lepsze jego ukrycie, dzięki czemu nie ma czego wyciekać, czego robić zrzut ekranu i czego zapomnieć o wymianie.
+
+00:13:33.360 --> 00:13:34.640
+A oto moje pytanie do Ciebie.
+
+00:13:34.640 --> 00:13:38.840
+Gdyby Twoja aplikacja nigdy więcej nie musiała przechowywać hasła, o co przestałbyś się martwić w pierwszej kolejności?
+
+00:13:39.040 --> 00:13:42.640
+Jeśli chcesz poznać więcej tematów związanych z Microsoftem bez żargonu, zasubskrybuj M365FM.
+
+00:13:43.520 --> 00:13:45.120
+Do zobaczenia w następnym odcinku.

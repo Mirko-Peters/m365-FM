@@ -1,0 +1,763 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.540
+Witamy w podcaście M365FM, gdzie przyglądamy się ludziom, pomysłom i technologiom kształtującym przyszłość pracy.
+
+00:00:06.740 --> 00:00:10.000
+Początkowo dane są gotowe, dopóki ktoś nie musi ich wyczyścić.
+
+00:00:10.160 --> 00:00:13.020
+Twoje raporty nie zawodzą dlatego, że firmie brakuje danych.
+
+00:00:13.280 --> 00:00:21.220
+Zawodzą, bo ktoś wciąż musi otwierać ten eksport z Excela, poprawiać daty, usuwać puste wiersze, zmieniać nazwy kolumn i mieć nadzieję, że nic się nie zmieni przed kolejnym odświeżeniem.
+
+00:00:21.400 --> 00:00:23.860
+Prawdziwy problem nie leży w dostępie, lecz w zaufaniu.
+
+00:00:23.860 --> 00:00:32.360
+Możesz myśleć, że potrzebujesz kolejnego pulpitu nawigacyjnego, ale tak naprawdę potrzebujesz powtarzalnego sposobu na przekształcenie nieuporządkowanych danych w tabele, z których ludzie mogą korzystać bez pytania, która wersja jest poprawna.
+
+00:00:32.560 --> 00:00:38.740
+Witamy w podcaście M365FM, gdzie przyglądamy się ludziom, pomysłom i technologiom kształtującym przyszłość pracy.
+
+00:00:39.000 --> 00:00:46.760
+Data Flows Gen 2 wprowadza znane środowisko Power Query do Microsoft Fabric i zmienia to, kto może przygotowywać dane bez czekania na programistę.
+
+00:00:47.040 --> 00:00:53.160
+To ważne, ponieważ wąskim gardłem w większości organizacji nie jest pulpit nawigacyjny, lecz czyszczenie danych przed jego utworzeniem.
+
+00:00:53.160 --> 00:00:55.600
+Co tak naprawdę robi Data Flows Gen 2?
+
+00:00:55.820 --> 00:01:01.900
+Data Flows Gen 2 to narzędzie low-code w usłudze Fabric, które pobiera dane, czyści je i wysyła wynik tam, gdzie jest potrzebny.
+
+00:01:02.120 --> 00:01:08.460
+Znajduje się ono między systemem źródłowym, a osobami potrzebującymi czystych danych do raportowania, analizy lub innych etapów większego procesu.
+
+00:01:08.580 --> 00:01:10.620
+Oto co zazwyczaj spowalnia pracę zespołu.
+
+00:01:10.620 --> 00:01:23.280
+Eksport sprzedaży trafia do nas z bezużytecznymi kolumnami, datami w formacie tekstowym, pełnymi imionami i nazwiskami do rozdzielenia, kontami testowymi zmieszanymi z rzeczywistymi transakcjami oraz dwiema tabelami do połączenia jedną z transakcjami, a drugą z nazwami produktów.
+
+00:01:23.660 --> 00:01:30.580
+Te zadania nie są trudne dlatego, że logika jest skomplikowana, ale dlatego, że się powtarzają, a ręczne czyszczenie za każdym razem daje nieco inny wynik.
+
+00:01:30.580 --> 00:01:34.060
+Data Flow z Gen 2 przekształca te ręczne operacje w zapisane kroki.
+
+00:01:34.220 --> 00:01:46.720
+Łączysz się ze źródłem, Power Query pokazuje podgląd, a stamtąd możesz usuwać kolumny, filtrować wiersze, zmieniać typy danych, zastępować błędne wartości, dzielić pola, grupować rekordy, łączyć tabele lub zmieniać strukturę danych z szerokiej na wąską.
+
+00:01:46.920 --> 00:01:53.020
+Każda akcja trafia na listę zastosowanych kroków, co jest istotne, ponieważ przepływ danych Data Flow nie czyści tylko dzisiejszego pliku.
+
+00:01:53.280 --> 00:01:57.020
+Zapamiętuje cały proces i uruchamia go ponownie, gdy pojawi się jutrzejszy plik.
+
+00:01:57.020 --> 00:02:02.940
+Pod spodem Power Query zapisuje kod w języku M. Nie musisz go pisać przy typowej pracy, ale jest dostępny, gdy go potrzebujesz.
+
+00:02:03.100 --> 00:02:09.320
+Każde kliknięcie staje się czytelnym krokiem transformacji, co daje wyjście, gdy edytor wizualny nie obsługuje nietypowego przypadku.
+
+00:02:09.660 --> 00:02:13.300
+Zacznij od interfejsu i przejdź do języka M tylko wtedy, gdy wymaga tego zadanie.
+
+00:02:13.500 --> 00:02:22.100
+Fabrik zapewnia przepływom danych Gen 2 dostęp do szerokiej gamy łączników plików baz danych, usług sieciowych, aplikacji biznesowych i API, w tym znanych źródeł, z których ludzie korzystają na co dzień.
+
+00:02:22.100 --> 00:02:27.860
+Excel, SharePoint, SQL Server, Azure, SQL, Dynamics, Salesforce oraz usługi oparte na JSON.
+
+00:02:28.060 --> 00:02:30.060
+Jednak sam łącznik niczego nie rozwiązuje.
+
+00:02:30.240 --> 00:02:33.640
+Podłączenie się do 10 systemów może stworzyć 10 nowych źródeł zamieszania.
+
+00:02:33.800 --> 00:02:39.920
+Prawdziwa wartość pojawia się, gdy zastosujesz jeden przejrzysty zestaw reguł oczyszczania i wyślesz dane tam, gdzie inne obciążenia fabrik mogą z nich skorzystać.
+
+00:02:40.080 --> 00:02:41.600
+Standardowy przepływ jest prosty.
+
+00:02:41.800 --> 00:02:51.040
+Wybierz źródło, zaloguj się, przetwórz dane w Power Query, wybierz miejsce docelowe dla każdego zapytania wyjściowego, opublikuj przepływ danych, uruchom go i ustaw harmonogram odświeżania, aby proces działał bez ręcznej obsługi.
+
+00:02:51.040 --> 00:02:53.880
+Ta sekwencja brzmi podstawowo, bo taka właśnie powinna być.
+
+00:02:54.040 --> 00:03:00.740
+Analityk biznesowy nie powinien musieć tworzyć niestandardowego projektu w Pythonie tylko po to, by usunąć puste rekordy z cotygodniowego pliku i ujednolicić kod produktu.
+
+00:03:00.900 --> 00:03:03.280
+Ale nie myl prostego tworzenia z mało istotną rolą.
+
+00:03:03.540 --> 00:03:09.440
+Dobrze zbudowany przepływ danych zmienia osobistą rutynę w arkuszu kalkulacyjnym w zarządzany proces, na którym może polegać cały zespół.
+
+00:03:09.620 --> 00:03:14.300
+Oczyszczanie staje się widoczne, kroki powtarzalne, a wynik może służyć więcej niż jednej osobie.
+
+00:03:14.460 --> 00:03:16.240
+I to prowadzi nas do kolejnego pytania.
+
+00:03:16.420 --> 00:03:19.480
+Czyste dane pomagają tylko wtedy, gdy trafiają w użyteczne miejsce.
+
+00:03:19.480 --> 00:03:24.480
+Miejsce, w którym Fabrik może traktować je jako dane współdzielone, a nie kolejny prywatny plik na czyimś komputerze.
+
+00:03:25.220 --> 00:03:28.200
+Od nieuporządkowanego źródła do tabeli Fabrik oto toczy się gra.
+
+00:03:28.400 --> 00:03:34.400
+W każdy poniedziałek rano twój zespół finansowy patrzy na ten sam eksport z Excela, z tą różnicą, że plik nigdy nie wygląda tak jak w poprzednim tygodniu.
+
+00:03:34.540 --> 00:03:37.660
+W jednym tygodniu kolumna z datą zawiera właściwe daty, w kolejnym jest tekstem.
+
+00:03:37.860 --> 00:03:39.460
+Na górze pojawiają się puste wiersze.
+
+00:03:39.680 --> 00:03:41.920
+Numer klienta nagle staje się identyfikatorem klienta.
+
+00:03:41.920 --> 00:03:45.160
+Ktoś dodaje notatki w środku arkusza i odświeżanie całego raportu się psuje.
+
+00:03:45.400 --> 00:03:46.940
+Myślisz, że problemem jest plik.
+
+00:03:47.140 --> 00:03:47.540
+Zmyłka?
+
+00:03:47.700 --> 00:03:50.720
+Prawdziwym problemem jest brak procesu, który jest przygotowany na taki nieporządek.
+
+00:03:50.880 --> 00:03:53.000
+Właśnie tutaj przepływ danych gen 2 zyskuje na znaczeniu.
+
+00:03:53.240 --> 00:03:57.640
+Łączysz się ze źródłem raz, a następnie budujesz zestaw kroków, które obsłużą wszystko, co źródło na Ciebie rzuci.
+
+00:03:57.800 --> 00:04:03.480
+Usuwasz puste wiersze, promujesz właściwy wiersz na główka, zmieniasz nazwy przesuwających się kolumn zgodnie z oczekiwaniami modelu,
+
+00:04:03.480 --> 00:04:09.340
+konwertujesz daty, zanim trafią do raportu odfiltrowujesz konta testowe i zostawiasz tylko pola, których biznes faktycznie potrzebuje.
+
+00:04:09.520 --> 00:04:12.720
+Plik wciąż może przychodzić w nieładzie, ale Twój proces nie musi taki być.
+
+00:04:12.920 --> 00:04:17.460
+Każdy krok znajduje się wewnątrz zapytania, więc kolejne odświeżanie przebiega według tych samych reguł.
+
+00:04:17.620 --> 00:04:22.880
+Jeśli kolumna zniknie lub źródło zmieni się w sposób, którego przepływ danych nie obsłuży, odświeżanie zakończy się niepowodzeniem,
+
+00:04:22.880 --> 00:04:25.460
+zamiast po cichu generować liczby, którym nikt nie może ufać.
+
+00:04:25.560 --> 00:04:30.780
+Taka awaria bywa irytująca, ale jest znacznie bezpieczniejsza niż raport, który wygląda poprawnie, a zawiera błędne dane.
+
+00:04:30.960 --> 00:04:34.100
+Oto podsumowanie. Przygotowanie to dopiero połowa sukcesu.
+
+00:04:34.280 --> 00:04:37.580
+Gdy zapytanie wygeneruje czystą tabelę, musisz zdecydować, gdzie ona trafi.
+
+00:04:37.740 --> 00:04:42.020
+Tabela typu Lakehouse zazwyczaj najlepiej sprawdza się, gdy chcesz, aby obciążenia w fabrik współdzieliły te dane.
+
+00:04:42.300 --> 00:04:48.500
+Możesz również wysłać wynik do magazynu danych, takiego jak Azure SQL lub Snowflake, w zależności od tego, gdzie potrzebuje go kolejny zespół lub proces.
+
+00:04:48.500 --> 00:04:52.540
+Ten wybór zmienia ścieżkę po przygotowaniu danych i właśnie to umyka większości ludzi.
+
+00:04:52.780 --> 00:04:57.980
+Lakehouse przechowuje dane w jednym jeziorze, wspólnej warstwie pamięci fabrik, czyli w jednym miejscu dla wszystkich danych,
+
+00:04:57.980 --> 00:05:01.300
+zamiast kopiowania plików przez każdy zespół do różnych zakątków firmy.
+
+00:05:01.540 --> 00:05:09.260
+Gdy przepływ danych Gen2 zapisuje tam tabelę, inne narzędzia fabrik odczytują ją bez konieczności pobierania, zmieniania nazwy i ponownego przesyłania plików w inne miejsce.
+
+00:05:09.560 --> 00:05:11.600
+Wiele tabel Lakehouse korzysta z formatu Delta.
+
+00:05:11.860 --> 00:05:14.540
+Nie musisz zostać inżynierem pamięci masowej, aby z nimi pracować.
+
+00:05:14.540 --> 00:05:22.800
+Dla osób korzystających z tych danych oznacza to, że tabela przestrzega ścisłych reguł dotyczących kolumn i typów, a zmiany odbywają się poprzez operacje na tabelach, zamiast nadpisywania przypadkowych plików w trakcie odświeżania.
+
+00:05:22.960 --> 00:05:29.080
+To zapewnia niezawodne przekazanie danych między osobą przygotowującą je, a osobą tworzącą model, piszącą kod SQL lub uruchamiającą notatnik.
+
+00:05:29.220 --> 00:05:31.240
+Ale może Twój zespół pracuje głównie w SQL?
+
+00:05:31.500 --> 00:05:35.640
+Magazyn danych ma większy sens, gdy potrzebujesz uporządkowanych tabel gotowych do raportowania i zapytań biznesowych.
+
+00:05:35.820 --> 00:05:39.800
+Azure SQL czy Snowflake pasują wtedy, gdy fabrik przygotowuje dane dla systemów spoza fabrik.
+
+00:05:39.800 --> 00:05:45.300
+Wybór odpowiedniego miejsca docelowego nie zależy od tego, która opcja brzmi bardziej zaawansowanie, lecz od tego, kto potrzebuje tabeli i jak z niej skorzysta.
+
+00:05:45.540 --> 00:05:50.260
+Następnie planujesz odświeżanie, może źródło aktualizuje się co godzinę, a może zmienia się dopiero po cotygodniowym eksporcie.
+
+00:05:50.440 --> 00:05:55.780
+Tak czy inaczej, przepływ danych działa zgodnie z tym rytmem, zamiast polegać na tym, że ktoś pamięta o rytuale pracy na arkuszach kalkulacyjnych.
+
+00:05:55.880 --> 00:05:58.780
+To zwalnia czas analityków, ale również tworzy pewne oczekiwania.
+
+00:05:58.960 --> 00:06:03.060
+Tabela ma teraz określony wzorzec odświeżania i ludzie zaczną jej używać jako wspólnego źródła.
+
+00:06:03.060 --> 00:06:06.820
+W przypadku tabel, które stale rosną, odświeżanie przyrostowe redukuje nakład pracy.
+
+00:06:07.060 --> 00:06:14.000
+Zamiast odczytywać każdy rekord historyczny przy każdym uruchomieniu, przepływ danych skupia się na nowych lub zmienionych wierszach, o ile źródło i projekt wspierają ten wzorzec.
+
+00:06:14.120 --> 00:06:19.320
+Tabela sprzedaży z latami transakcji nie musi przetwarzać całej swojej historii tylko dlatego, że dotarły wczorajsze zamówienia.
+
+00:06:19.580 --> 00:06:22.360
+Możesz pomyśleć, że brak kodu oznacza brak decyzji projektowych.
+
+00:06:22.500 --> 00:06:23.120
+To nieprawda.
+
+00:06:23.340 --> 00:06:25.860
+Stają się one po prostu łatwiejsze do podjęcia i łatwiejsze do zauważenia.
+
+00:06:26.140 --> 00:06:28.520
+Miejsce docelowe wpływa na to, kto może korzystać z danych.
+
+00:06:28.520 --> 00:06:31.220
+Plan odświeżania kontroluje aktualność i zużycie pojemności.
+
+00:06:31.460 --> 00:06:34.500
+Wzorzec przyrostowy decyduje o tym, ile danych jest odczytywanych za każdym razem.
+
+00:06:34.700 --> 00:06:38.880
+Przepływy danych, data flows, gen 2 eliminują powtarzalne czyszczenie, ale wymagają doprecyzowania tworzonej tabeli.
+
+00:06:39.080 --> 00:06:40.180
+Gdzie będzie ona przechowywana?
+
+00:06:40.340 --> 00:06:41.460
+Kto będzie z niej korzystał?
+
+00:06:41.580 --> 00:06:42.880
+Jak bardzo aktualna musi być?
+
+00:06:43.000 --> 00:06:48.780
+Te pytania prowadzą bezpośrednio do większej zmiany z gen 1 na gen 2, ponieważ gen 2 zmienia znacznie więcej niż tylko edytor, w którym tworzysz kroki.
+
+00:06:48.980 --> 00:06:51.340
+Gen 1 kontra gen 2 to coś więcej niż nowa nazwa.
+
+00:06:51.580 --> 00:06:53.220
+Zacznę od stawki, o którą toczy się gra.
+
+00:06:53.220 --> 00:06:55.800
+Przepływ danych gen 1 wywodzi się ze świata Power B.
+
+00:06:56.000 --> 00:07:01.440
+Zapewnił zespołom chmurowe środowisko Power Query, które pozwalało przygotować dane raz i używać ich wielokrotnie w Power B.
+
+00:07:01.660 --> 00:07:03.420
+Dla wielu zespołów rozwiązywało to realny problem.
+
+00:07:03.560 --> 00:07:09.220
+Zamiast każdego autora raportu tworzącego te same kroki czyszczenia, mogli współdzielić jeden przepływ danych przygotowujący dane na wcześniejszym etapie.
+
+00:07:09.420 --> 00:07:10.600
+Gen 1 nie zniknął.
+
+00:07:10.640 --> 00:07:14.940
+Istniejące przepływy danych gen 1 nadal działają i sprawdzają się w pracach skoncentrowanych na Power B w niektórych środowiskach.
+
+00:07:15.020 --> 00:07:16.420
+Ale tu pojawia się pewne złudzenie.
+
+00:07:16.420 --> 00:07:19.660
+Myślisz, że gen 2 to tylko nowy edytor z kilkoma dodatkowymi funkcjami?
+
+00:07:19.840 --> 00:07:27.900
+Prawdziwa historia polega na tym, że gen 2 przenosi to samo znane środowisko tworzenia do wnętrza fabrik, gdzie przygotowane dane mogą zasilać znacznie więcej niż tylko model Power B.
+
+00:07:28.060 --> 00:07:30.120
+To całkowicie zmienia rolę przepływu danych.
+
+00:07:30.360 --> 00:07:34.660
+W gen 1 wzorzec koncentrował się na przechowywaniu w Power B i dostępie przez łącznik Dataflow.
+
+00:07:34.860 --> 00:07:38.900
+W gen 2 każde zapytanie wysyła swój wynik do wybranego przez Ciebie miejsca docelowego.
+
+00:07:38.900 --> 00:07:48.920
+Tabela w Fabric Lakehouse, magazyn danych, baza danych Fabric SQL, Azure SQL, Snowflake, Azure Data Explorer, baza danych KQL, Azure Data Lake Storage, Gen 2 lub pliki SharePoint.
+
+00:07:49.100 --> 00:07:51.500
+Więc nie przygotowujesz już danych tylko pod raport.
+
+00:07:51.720 --> 00:07:57.500
+Możesz je przygotować dla analityka SQL, notatnika, potoku danych, obciążenia analitycznego w czasie rzeczywistym lub aplikacji końcowej.
+
+00:07:57.660 --> 00:08:02.120
+Kroki Power Query pozostają znane, podczas gdy dane stają się częścią szerszego procesu w Fabric.
+
+00:08:02.300 --> 00:08:05.840
+Gen 2 wykorzystuje również obliczenia Fabric SQL do przygotowywania danych.
+
+00:08:05.840 --> 00:08:11.500
+Microsoft nazywa to obliczeniami o wysokiej wydajności, które wykorzystują zarządzane elementy typu Lakehouse i Warehouse w obszarze roboczym.
+
+00:08:11.720 --> 00:08:17.460
+Możesz zauważyć, że elementy takie jak Data Flows Staging Lakehouse lub Data Flows Staging Warehouse pojawiają się automatycznie.
+
+00:08:17.680 --> 00:08:18.640
+Zostaw je w spokoju.
+
+00:08:18.860 --> 00:08:21.740
+Fabric tworzy je i zarządza nimi jako częścią działania Gen 2.
+
+00:08:22.020 --> 00:08:24.380
+Środowisko tworzenia wydaje się też mniej delikatne.
+
+00:08:24.580 --> 00:08:28.660
+Gen 2 zapisuje zmiany automatycznie podczas pracy, więc jeśli przeglądarka się zamknie lub połączenie zostanie przerwane,
+
+00:08:28.720 --> 00:08:31.980
+nie utracisz długiego ciągu transformacji przez to, że zapomniałeś zapisać w odpowiednim momencie.
+
+00:08:31.980 --> 00:08:36.260
+Kiedy będziesz gotowy, publikujesz. To zapisuje przepływ danych i uruchamia weryfikację w tle.
+
+00:08:36.420 --> 00:08:38.540
+Koniec z czekaniem na sprawdzenie przed przejściem dalej.
+
+00:08:38.780 --> 00:08:43.420
+Brzmi to jak drobne usprawnienie, ale każdy, kto odtwarzał utracony łańcuch Power Query, wie, dlaczego jest to ważne.
+
+00:08:43.640 --> 00:08:45.180
+Operacje również ulegają poprawie.
+
+00:08:45.400 --> 00:08:48.580
+Gen 2 współpracuje z Centrum Monitorowania Fabric i oferuje pełniejszą historię odświeżania,
+
+00:08:48.700 --> 00:08:50.800
+dzięki czemu wiesz, czy proces się powiódł, nie udał, czy zwolnił.
+
+00:08:50.960 --> 00:08:53.560
+Zaplanowany proces potrzebuje czegoś więcej niż tylko zielonego znacznika.
+
+00:08:53.800 --> 00:08:56.920
+Musisz wiedzieć, które uruchomienie zawiodło, kiedy to się stało i gdzie szukać przyczyny.
+
+00:08:56.920 --> 00:08:58.180
+A oto sedno sprawy.
+
+00:08:58.300 --> 00:09:00.840
+Kopilot w Fabric może również pomóc w tworzeniu zawartości.
+
+00:09:01.020 --> 00:09:06.320
+Opisz przekształcenie prostym językiem, np. zachowanie klientów tylko z danego regionu lub grupowanie pracowników według miast.
+
+00:09:06.440 --> 00:09:09.600
+Kopilot zwraca kartę odpowiedzi i dodaje powiązane zastosowane kroki,
+
+00:09:09.720 --> 00:09:13.360
+abyś mógł sprawdzić wynik przed jego zaakceptowaniem, zachowując ludzki nadzór w pętli.
+
+00:09:13.500 --> 00:09:17.820
+Polecenie może brzmieć jasno, ukrywając jednocześnie zasadę biznesową, co do której nikt nie osiągnął porozumienia.
+
+00:09:18.020 --> 00:09:23.040
+Jeśli ktoś prosi o usunięcie nieaktywnych klientów, musisz wiedzieć, jak źródło definiuje nieaktywność
+
+00:09:23.040 --> 00:09:25.400
+i czy ta zasada pasuje do danego przepływu danych.
+
+00:09:25.400 --> 00:09:29.120
+Wydajność to kolejna część historii Gen2, ale wymaga kontekstu.
+
+00:09:29.280 --> 00:09:33.340
+W niezależnym teście wykorzystującym około 30 milionów przejazdów taksówek w Nowym Jorku,
+
+00:09:33.420 --> 00:09:36.480
+Gen2 osiągnął średnio około 5 minut i 55 sekund.
+
+00:09:36.640 --> 00:09:43.320
+Gen1 osiągnął średnio około 19 minut i 34 sekundy w ramach wydajności Fabric oraz około 14 minut i 54 sekundy w obszarze Roboczym Pro.
+
+00:09:43.480 --> 00:09:46.140
+Te liczby nie są gwarancją dla Twojego konkretnego przepływu danych.
+
+00:09:46.340 --> 00:09:50.360
+Twoje źródło przekształcenia, wydajność, miejsce docelowe i inne obciążenia mają wpływ na czas wykonywania.
+
+00:09:50.360 --> 00:09:52.520
+Mimo to, test wskazuje właściwy kierunek.
+
+00:09:52.680 --> 00:09:54.620
+Gen2 daje nie tylko więcej miejsc docelowych.
+
+00:09:54.620 --> 00:09:58.060
+Działa jako natywny element Fabric zaprojektowany do bardziej rozbudowanych prac integracyjnych.
+
+00:09:58.220 --> 00:10:00.040
+Jedna aktualna zmiana, o której musisz wiedzieć.
+
+00:10:00.260 --> 00:10:07.280
+Od kwietnia 2026 roku Microsoft nie pozwala już tworzyć wcześniejszego typu Gen2 Classic bez wsparcia dla C i CD i integracji z Git.
+
+00:10:07.460 --> 00:10:11.220
+Nowe elementy Gen2 domyślnie korzystają ze ścieżki obsługującej C i CD i Git.
+
+00:10:11.440 --> 00:10:16.000
+Starsze elementy typu Gen2 Classic nadal działają, a Microsoft oferuje ścieżki migracji, takie jak zapisz jako
+
+00:10:16.000 --> 00:10:19.740
+Możesz pomyśleć, że historia aktualizacji kończy się na szybszych odświeżeniach i obsłudze Git.
+
+00:10:19.860 --> 00:10:20.540
+To nie koniec.
+
+00:10:20.760 --> 00:10:26.820
+Szybsze narzędzie nadal może marnować zasoby, tworzyć powolne zadania i dezorientować zespół, jeśli ścieżka obliczeniowa jest niejasna.
+
+00:10:26.980 --> 00:10:30.620
+Ta kwestia, której jeszcze nie poruszyliśmy, jest dokładnie tym, czym zajmiemy się w następnej kolejności.
+
+00:10:30.820 --> 00:10:33.800
+Decyzja dotycząca obliczeń i przemieszczania danych, którą większość zespołów pomija.
+
+00:10:33.800 --> 00:10:38.800
+Pod przyjaznym interfejsem Power Query Data Flow Gen2 musi zdecydować, gdzie uruchomić każde przekształcenie.
+
+00:10:38.940 --> 00:10:43.480
+Ta jedna decyzja sprawia, że większość zespołów po cichu traci czas i wydajność, nawet o tym nie wiedząc.
+
+00:10:43.600 --> 00:10:47.760
+Kiedy przepływ danych wymaga przetwarzania po stronie Fabrik, jest kierowany przez tymczasowy Lakehouse,
+
+00:10:47.920 --> 00:10:51.300
+który w zasadzie zarządza pamięcią podręczną między źródłem a tabelą docelową.
+
+00:10:51.520 --> 00:10:58.040
+Fabrik pobiera dane, wykonuje transformacje, z którymi system źródłowy sobie nie radzi i zapisuje gotowy wynik w wybranym miejscu docelowym.
+
+00:10:58.040 --> 00:11:02.820
+Możesz zauważyć elementy tymczasowe w swoim obszarze roboczym i uznać, że wymagają one wyczyszczenia lub ręcznej optymalizacji.
+
+00:11:03.040 --> 00:11:03.980
+Zostaw je w spokoju.
+
+00:11:04.160 --> 00:11:08.160
+Fabrik zarządza tymi elementami specjalnie po to, by wspierać ścieżkę obliczeniową Twoich przepływów danych.
+
+00:11:08.360 --> 00:11:11.600
+Jednak staging nie zawsze jest automatycznie najszybszą ścieżką dla każdego zapytania.
+
+00:11:11.840 --> 00:11:18.480
+Decyzja często sprowadza się do tak zwanej query folding, czyli sytuacji, gdy Power Query tłumaczy Twoje kroki na operację, które źródło może wykonać samodzielnie.
+
+00:11:18.480 --> 00:11:24.840
+Załóżmy, że źródłem jest SQL Server, a Ty filtrujesz zamówienia z ostatnich 30 dni, usuwasz nieużywane kolumny i wybierasz tylko aktywnych klientów.
+
+00:11:24.980 --> 00:11:30.060
+Jeśli te kroki podlegają foldowaniu, Fabrik zleca te prace serwerowi SQL, zamiast najpierw pobierać każdy wiersz.
+
+00:11:30.220 --> 00:11:34.780
+Zmniejsza to ilość danych przesyłanych przez połączenie i ogranicza zakres przetwarzania, jakie musi wykonać Fabrik.
+
+00:11:34.960 --> 00:11:37.300
+Niektóre źródła nie pozwalają na duży zakres foldowania.
+
+00:11:37.480 --> 00:11:42.640
+Pliki Excel, wiele interfejsów API czy słabo ustrukturyzowane pliki zazwyczaj wymagają więcej pracy po dotarciu danych do Fabrik.
+
+00:11:42.640 --> 00:11:47.960
+Staging pomaga w tym przypadku, ponieważ przepływ danych ma zarządzane miejsce do przechowywania danych podczas stosowania transformacji.
+
+00:11:48.180 --> 00:11:54.540
+Możesz wyłączyć staging dla pojedynczego zapytania, ale traktuj to jako przetestowany wybór projektowy, a nie przełącznik wydajności, który wyłączasz wszędzie.
+
+00:11:54.760 --> 00:12:00.080
+Gdy zapytanie w pełni się folduje lub w pamięci pozostaje niewielka ilość danych, wyłączenie stagingu może przyspieszyć działanie.
+
+00:12:00.300 --> 00:12:05.660
+Jeśli jednak wymusisz wyłączenie stagingu w zapytaniu wymagającym obliczeń Fabrik, uzyskasz wolniejsze i mniej niezawodne odświeżanie.
+
+00:12:05.860 --> 00:12:10.360
+Dlatego przetestuj dokładny wzorzec, który planujesz uruchomić, sprawdzając źródło transformacji oraz miejsce docelowe.
+
+00:12:10.360 --> 00:12:14.720
+Zmiana, która przyspiesza jedno zapytanie, może zaszkodzić innemu, które na ekranie wygląda niemal identycznie.
+
+00:12:14.920 --> 00:12:16.480
+Miejsce docelowe również ma znaczenie.
+
+00:12:16.720 --> 00:12:21.580
+Miejsce docelowe typu Warehouse wymaga stagingu, co oznacza, że Fabrik musi użyć ścieżki tymczasowej przed załadowaniem tabeli.
+
+00:12:21.780 --> 00:12:27.300
+Miejsce docelowe typu Lakehouse może w niektórych przypadkach pominąć staging, zapewniając większą elastyczność, jeśli transformacje i źródło na to pozwalają.
+
+00:12:27.480 --> 00:12:30.840
+Istnieje też zasada dotycząca obszarów roboczych, która zaskakuje użytkowników na późnym etapie budowania.
+
+00:12:30.840 --> 00:12:35.100
+Jeśli twój przepływ danych trafia do magazynu Fabrik, oba elementy muszą znajdować się w tym samym obszarze roboczym.
+
+00:12:35.300 --> 00:12:40.300
+Miejsca docelowe typu Lakehouse dają więcej swobody, ponieważ możesz wybrać Lakehouse z innego obszaru roboczego, o ile masz do niego dostęp.
+
+00:12:40.560 --> 00:12:44.220
+Zaplanuj to, zanim stworzysz tuzin zapytań wokół miejsca docelowego, którego nie możesz użyć.
+
+00:12:44.380 --> 00:12:46.600
+Następnie przyjrzyj się zapytaniom wewnątrz przepływu danych.
+
+00:12:46.780 --> 00:12:49.800
+Powszechnym błędem jest ładowanie każdego pośredniego kroku jako osobnego wyjścia.
+
+00:12:50.000 --> 00:12:54.160
+Tworzy to dodatkową pracę, niepotrzebne tabele i miejsca, w których użytkownicy mogą błędnie zinterpretować dane.
+
+00:12:54.160 --> 00:13:00.320
+Zamiast tego zbuduj jedno zapytanie źródłowe, które odczytuje i oczyszcza współdzielone dane wejściowe, a następnie utwórz z niego odwołania do zapytań dla potrzebnych wyników.
+
+00:13:00.460 --> 00:13:09.160
+Zapytanie podstawowe staje się kontrolowanym punktem wyjścia, a każde odwołanie może filtrować, przekształcać lub wysyłać podzbiór danych do oddzielnego miejsca docelowego bez ponownego odczytywania źródła dla każdej tabeli.
+
+00:13:09.340 --> 00:13:11.420
+Koszty czynią ten wybór projektowy konkretnym.
+
+00:13:11.620 --> 00:13:19.500
+Przepływy danych gen 2 są rozliczane za każde zapytanie wyjściowe według stawki 12 jednostek pojemności na sekundę przez pierwsze 10 minut, a następnie 1,5 jednostki na sekundę.
+
+00:13:19.500 --> 00:13:26.920
+Przepływ danych z wieloma zapytaniami wyjściowymi może zużywać pojemność szybciej niż oczekiwano, zwłaszcza gdy każde z nich powtarza odczyt źródła lub złożone przekształcenie.
+
+00:13:27.100 --> 00:13:30.720
+Nie oznacza to, że etap przejściowy jest zły lub że gen 2 powinno pozostać małe.
+
+00:13:30.900 --> 00:13:34.160
+Oznacza to, że obliczenia podążają za strukturą Twojego projektu.
+
+00:13:34.340 --> 00:13:41.580
+Etapowanie, składanie zapytań, odwołania, miejsca docelowe i liczba wyjść wpływają na to, co fabrik musi zrobić przy każdym odświeżeniu.
+
+00:13:41.800 --> 00:13:44.600
+Gdy to zrozumiesz, kolejna decyzja stanie się bardziej oczywista.
+
+00:13:44.600 --> 00:13:48.540
+Nawet dobrze zaprojektowany przepływ danych nie jest właściwym narzędziem do każdego zadania.
+
+00:13:48.700 --> 00:13:50.580
+Kiedy warto użyć data flow z gen 2?
+
+00:13:50.880 --> 00:13:59.580
+Działają one najlepiej, gdy praca jest powtarzalna, logika przekształceń pozostaje czytelna w Power Query, a osoba najbliżej danych powinna zarządzać tym procesem.
+
+00:13:59.860 --> 00:14:09.260
+Może to być analityk pobierający cotygodniowy plik operacyjny, zespół finansowy standaryzujący dany kont lub zespół raportowy wprowadzający wyciąg z bazy danych do fabrik zgodnie z harmonogramem.
+
+00:14:09.260 --> 00:14:15.100
+Prawdziwym napięciem jest tu skala kontra prostota. Nie wybierasz narzędzia tylko dlatego, że technicznie może wykonać daną pracę.
+
+00:14:15.280 --> 00:14:19.120
+Wybierasz je, ponieważ sprawia, że kolejne 6 miesięcy będzie łatwiejsze do obsługi naprawy i wyjaśnienia.
+
+00:14:19.340 --> 00:14:26.400
+Silny wzorzec gen 2 zaczyna się od współdzielonego źródła, np. jednego pliku Excel w SharePoint zawierającego informacje o produktach, sprzedaży, budżecie i regionach.
+
+00:14:26.400 --> 00:14:34.880
+Zamiast tworzyć oddzielne połączenia czytające ten sam plik, utwórz jedno zapytanie podstawowe, które odczyta i oczyści go raz, a następnie utwórz odwołania dla potrzebnych tabel wyjściowych.
+
+00:14:35.100 --> 00:14:42.200
+Jedno odwołanie może zachować kolumny produktów i ładować tabelę produktów, inne może filtrować sprzedaż z bieżącego roku, a trzecie może przygotować rekordy budżetowe.
+
+00:14:42.380 --> 00:14:46.260
+Odczyt źródła pozostaje kontrolowany, a każde zapytanie wyjściowe ma jasny cel.
+
+00:14:46.520 --> 00:14:55.200
+Działa to szczególnie dobrze w przypadku danych biznesowych w znanych formatach, takich jak eksporty Excela, pliki SharePoint, tabele SQL, wyciągi SAS czy odpowiedzi API.
+
+00:14:55.200 --> 00:14:59.000
+Wymagają one często lekkiego oczyszczenia, zanim staną się użyteczne w fabrik.
+
+00:14:59.140 --> 00:15:04.440
+Przepływ danych zapewnia zespołowi biznesowemu wizualny proces, który można sprawdzić bez przekształcania każdej małej zmiany w zgłoszenie programistyczne.
+
+00:15:04.620 --> 00:15:07.100
+Zaplanowane odświeżanie również naturalnie pasuje do tego modelu.
+
+00:15:07.260 --> 00:15:13.460
+Jeśli eksport z systemu CRM przychodzi co rano lub tabela SQL otrzymuje nowe transakcje co godzinę, Gen2 zadba o aktualność miejsca docelowego.
+
+00:15:13.700 --> 00:15:20.520
+Jeśli źródło na to pozwala, a projekt jest właściwy, wzorzec przyrostowy może skupić się na ostatnich rekordach, zamiast za każdym razem czytać całą historię.
+
+00:15:20.520 --> 00:15:27.700
+Jednak przepływ danych Gen2 nie zastąpi każdego narzędzia fabrik. Używaj potoków fabrik, gdy zadanie staje się łańcuchem powiązanych ze sobą działań.
+
+00:15:27.840 --> 00:15:37.460
+Na przykład kopiowanie pliku, oczekiwanie na jego dotarcie, uruchomienie procedury składowanej, wyzwolenie przepływu danych, uruchomienie notatnika i odświeżenie modelu semantycznego tylko wtedy, gdy każdy wcześniejszy krok się powiedzie.
+
+00:15:37.460 --> 00:15:47.400
+To już nie tylko przygotowanie danych, to orkiestracja. Potok działa jak warstwa kontrolna. Decyduje o kolejności, przekazuje parametry, zarządza zależnościami i rejestruje przebieg wielu działań.
+
+00:15:47.520 --> 00:15:53.020
+Przepływ danych Gen2 może być jednym z działań w tym procesie, ale nie powinien samodzielnie dźwigać całego przepływu pracy.
+
+00:15:53.260 --> 00:16:04.460
+Notatniki przejmują zadania, gdy sama transformacja staje się ciężka lub bardzo niestandardowa, jak złożone złączenia ogromnych tabel, zaawansowane funkcje okienkowe, własna logika Python czy wzorce SQL wymagające precyzyjnej kontroli.
+
+00:16:04.460 --> 00:16:10.180
+To samo dotyczy pracy z wolnozmiennymi wymiarami typu drugiego, gdzie trzeba zachować historię w miarę zmian atrybutów w czasie.
+
+00:16:10.440 --> 00:16:15.600
+Nie wtłaczaj takiej logiki w długi, kruchy łańcuch Power Query tylko dlatego, że pierwsze kilka kroków zadziałało.
+
+00:16:15.780 --> 00:16:23.120
+Wyobraź sobie tabelę faktów z 200 milionami wierszy i kilkoma funkcjami okienkowymi obliczającymi rankingi, sumy kroczące i zmiany względem wcześniejszych rekordów.
+
+00:16:23.260 --> 00:16:29.020
+Przepływ danych Gen2 korzysta z silnika MeshUp, który może mieć problemy, gdy tego typu praca nadmiernie obciąża pamięć i czas wykonania na pojedynczym węźle.
+
+00:16:29.020 --> 00:16:33.920
+Natomiast notatnik Fabric potrafi rozproszyć to przetwarzanie na wiele węzłów, co znacznie lepiej pasuje do tego problemu.
+
+00:16:34.040 --> 00:16:35.320
+Z kosztami jest podobnie.
+
+00:16:35.560 --> 00:16:43.280
+Jeśli masz wiele małych tabel pochodzących z jednego współdzielonego źródła, odwołania do zapytań w Gen2 pozwolą uniknąć wielokrotnego odczytu źródła i utrzymać wydajność procesu.
+
+00:16:43.420 --> 00:16:51.300
+Jeśli musisz przetworzyć ogromne wolumeny danych w wielu powiązanych tabelach, jedna sesja notatnika Spark może kosztować mniej niż uruchamianie dużej liczby oddzielnych zapytań wyjściowych przepływu danych.
+
+00:16:51.300 --> 00:16:54.160
+Dlatego najlepsza architektura często wykorzystuje oba te rozwiązania.
+
+00:16:54.300 --> 00:17:01.020
+Przepływy danych Gen2 mogą wprowadzać surowe dane do warstwy brązowej lub srebrnej, gdzie formaty są czyszczone, kolumny standaryzowane, a dane wejściowe stają się użytecznymi tabelami.
+
+00:17:01.220 --> 00:17:09.620
+Następnie notatnik obsługuje trudną logikę warstwy złotej, gdzie dane zamieniają się w złożone fakty, tabele historyczne lub obliczenia biznesowe wymagające kodu i rozproszonych obliczeń bez kompromisów.
+
+00:17:09.740 --> 00:17:11.020
+To przejrzysty podział pracy.
+
+00:17:11.280 --> 00:17:16.680
+Niech narzędzie no-code zajmuje się powtarzalnym przygotowaniem, a narzędzie oparte na kodzie niech zajmuje się logiką wymagającą programowania.
+
+00:17:16.680 --> 00:17:19.240
+Buduj przepływ danych, któremu ludzie mogą zaufać.
+
+00:17:19.380 --> 00:17:26.320
+Większość zespołów uważa, że musi podłączyć każdy system źródłowy, by ktoś uwierzył w ich liczby, ale prawdziwy problem jest znacznie prostszy i trudniejszy do naprawy.
+
+00:17:26.500 --> 00:17:28.940
+Zaufanie nie rośnie wraz z liczbą podłączonych systemów.
+
+00:17:29.140 --> 00:17:30.940
+Zaczyna się od jednego wąskiego zastosowania.
+
+00:17:31.220 --> 00:17:34.800
+Wybierz jeden powtarzający się problem, który marnuje czas lub powoduje błędy w raportach.
+
+00:17:34.980 --> 00:17:38.560
+Zmień ten proces w przepływ danych, który można przetestować i jesteś na dobrej drodze.
+
+00:17:38.740 --> 00:17:41.900
+Cotygodniowy plik, który ktoś ręcznie poprawia, zazwyczaj wystarczy na początek.
+
+00:17:41.900 --> 00:17:43.900
+Nazwij swoje zapytanie w sposób użyteczny.
+
+00:17:46.680 --> 00:17:49.680
+Czyszczenie danych sprzedaży dokładnie określa źródło danych i ich przeznaczenie.
+
+00:17:49.920 --> 00:17:51.900
+Zadbaj w ten sam sposób o tabele docelowe.
+
+00:17:52.080 --> 00:17:57.360
+Te nazwy pojawiają się w pochodzeniu danych historii odświeżania i codziennych rozmowach, gdy tylko raport przestaje działać.
+
+00:17:57.520 --> 00:18:00.680
+Jeśli możesz, oddziel czyszczenie danych źródłowych od reguł biznesowych.
+
+00:18:00.920 --> 00:18:07.520
+Jedno zapytanie może ustandaryzować daty, usunąć puste wiersze i naprawić typy danych, podczas gdy kolejne nałoży regułę, na przykład
+
+00:18:07.520 --> 00:18:09.500
+Wykluczenie sprzedaży wewnętrznej.
+
+00:18:09.500 --> 00:18:14.800
+Gdy liczby wyglądają na błędne, to rozdzielenie w kilka sekund pokazuje, czy problem leży w źródle, czy w logice.
+
+00:18:14.800 --> 00:18:16.880
+Sprawdzaj typy danych na wczesnym etapie.
+
+00:18:17.080 --> 00:18:19.080
+Daty zapisane jako tekst psują filtry.
+
+00:18:19.320 --> 00:18:21.660
+Liczby zapisane jako tekst dają błędne sumy.
+
+00:18:22.000 --> 00:18:27.480
+Identyfikatory tracą wiodące zera po zamianie na liczby, a wartości NAL po cichu zmieniają wyniki złączeń.
+
+00:18:27.620 --> 00:18:32.580
+To nie są spektakularne problemy, ale właśnie one zamieniają zaufaną tabelę w dwugodzinne dochodzenie.
+
+00:18:32.840 --> 00:18:34.820
+Ład korporacyjny nie musi spowalniać pracy.
+
+00:18:34.820 --> 00:18:38.640
+Używaj ról w obszarze roboczym, aby odpowiednie osoby mogły edytować lub uruchamiać przepływ danych.
+
+00:18:38.840 --> 00:18:41.600
+Sprawdzaj pochodzenie danych, aby zobaczyć, co korzysta z danych wyjściowych.
+
+00:18:41.600 --> 00:18:47.620
+Polegaj na historii odświeżania i centrum monitorowania, aby wyłapać błędy, dłuższe czasy działania i wzorce wymagające uwagi, zanim się nasilą.
+
+00:18:47.800 --> 00:18:50.840
+Zanim ktokolwiek uzna tabelę za współdzielone źródło, zweryfikuj ją.
+
+00:18:51.000 --> 00:18:58.200
+Porównaj liczbę wierszy, sprawdź próbkę rekordów, zweryfikuj znane sumy, a potem obserwuj kilka zaplanowanych uruchomień przed rozszerzeniem wzorca na inne tabele.
+
+00:18:58.440 --> 00:19:02.440
+Brak kodu usuwa barierę programistyczną, ale nie zdejmuje odpowiedzialności za wyniki.
+
+00:19:02.440 --> 00:19:11.020
+Gdy tabela ma jasną własność, nazwy, sprawdzone reguły i historię odświeżania, ludzie przestają traktować ją jako tymczasowy wyciąg, a zaczynają jako produkt danych.
+
+00:19:11.300 --> 00:19:14.240
+Podsumowując, zacznij od jednego powtarzającego się bałaganu.
+
+00:19:14.420 --> 00:19:21.500
+DataFlow z Gen 2 zamienia rutynowe czyszczenie w zarządzalny proces, ale działa najlepiej, gdy transformacja jest czytelna, a cel końcowy przemyślany.
+
+00:19:21.740 --> 00:19:29.740
+Zasubskrybuj M365FM i obejrzyj nasz kolejny odcinek, zanim wybór potoku, notatnika lub przepływu danych uwięzi Twój zespół na miesiące w uniknionej pracy.

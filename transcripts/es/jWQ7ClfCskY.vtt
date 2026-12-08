@@ -1,0 +1,628 @@
+WEBVTT
+
+00:00:00.480 --> 00:00:04.820
+Bienvenidos al podcast M365FM, donde exploramos a las personas, ideas y tecnologías que dan
+
+00:00:04.820 --> 00:00:08.800
+forma al futuro del trabajo. Karner predijo que el 80% de los lagos de datos fracasarían,
+
+00:00:08.880 --> 00:00:10.660
+y el culpable era la falta de etiquetas y catálogos.
+
+00:00:11.500 --> 00:00:14.720
+Esa brecha es parte de la razón por la que surgió una tercera opción, el Data Lakehouse,
+
+00:00:14.800 --> 00:00:18.640
+junto al antiguo almacén de datos y el lago de datos. Un almacén mantiene los datos limpios
+
+00:00:18.640 --> 00:00:22.380
+y organizados antes de que ingresen. Un lago toma todo en bruto y de forma económica para
+
+00:00:22.380 --> 00:00:26.560
+definir su estructura después, y un lakehouse intenta ofrecer ambas cosas. Microsoft ahora
+
+00:00:26.560 --> 00:00:30.340
+ofrece un almacén y un lakehouse integrados en fabric sobre una capa de almacenamiento
+
+00:00:30.340 --> 00:00:35.060
+llamada One Lake. Al final, sabrán cuál se ajusta a su situación y por qué el patrón
+
+00:00:35.060 --> 00:00:39.280
+importa más que el nombre. ¿De dónde provienen todos estos datos?
+
+00:00:40.000 --> 00:00:44.720
+Bienvenidos al podcast M365FM, donde exploramos a las personas, ideas y tecnologías que dan
+
+00:00:44.720 --> 00:00:48.720
+forma al futuro del trabajo. Comencemos con el desorden cotidiano, porque eso es lo que
+
+00:00:48.720 --> 00:00:53.060
+un almacén, un lago y un lakehouse de datos buscan combatir. Imagina una pequeña línea.
+
+00:00:53.060 --> 00:00:57.100
+Los pedidos están en un sistema, los correos de clientes en otro y los clics del sitio web
+
+00:00:57.100 --> 00:01:00.340
+en un tercero. Ninguno de esos tres sistemas se comunica con los otros de forma previa.
+
+00:01:00.960 --> 00:01:04.300
+Ahora, háganle al dueño una pregunta simple. ¿Qué producto realmente genera dinero?
+
+00:01:04.940 --> 00:01:08.280
+Para responder, alguien debe exterr números de los tres lugares, alinearlos manualmente
+
+00:01:08.280 --> 00:01:12.940
+y esperar que los nombres de los clientes coincidan. El mismo cliente suele aparecer de tres formas
+
+00:01:12.940 --> 00:01:18.240
+ligeramente distintas y eso solo puede alterar el total. Así que la primera tarea es llevar los
+
+00:01:18.240 --> 00:01:22.840
+datos a un solo lugar donde puedan compararse y analizarse. Un almacén, un lago y un lakehouse
+
+00:01:22.840 --> 00:01:27.600
+cumplen con esa tarea. Desde lejos, parecen rivales luchando por el mismo espacio. No son
+
+00:01:27.600 --> 00:01:31.760
+rivales y la diferencia real es menor de lo que sugieren sus nombres. Cada uno responde a la misma
+
+00:01:31.760 --> 00:01:36.280
+pregunta. Esa pregunta es cuánta limpieza y organización ocurre antes de guardar los datos
+
+00:01:36.280 --> 00:01:40.800
+y cuánta se deja para después. Esa elección única es lo que crea tres herramientas diferentes.
+
+00:01:41.640 --> 00:01:44.800
+También explica por qué dos equipos de datos inteligentes pueden mirar la misma empresa y
+
+00:01:44.800 --> 00:01:48.740
+discutir sobre cuál es la correcta. Manténgan esa idea presente, porque todo lo demás aquí depende
+
+00:01:48.740 --> 00:01:53.120
+de ella. Esto importa más de lo que parece, porque el patrón que elijan decide qué tan rápido cargan
+
+00:01:53.120 --> 00:01:57.400
+sus informes y cuánto confían en sus cifras. Si se equivocan, un equipo puede pasar un año
+
+00:01:57.400 --> 00:02:01.320
+construyendo algo que nadie puede usar. Si aciertan, el equipo responde preguntas en segundos.
+
+00:02:01.840 --> 00:02:04.900
+Las empresas rara vez eligen uno y se cada uno para siempre. A medida que una empresa crece,
+
+00:02:04.940 --> 00:02:07.980
+a menudo termina operando más de una de estas al mismo tiempo, lo cual es precisamente la razón
+
+00:02:07.980 --> 00:02:12.440
+por la que la confusión es tan común. El almacén de datos, el ordenado. El almacén fue el primero y se
+
+00:02:12.440 --> 00:02:16.980
+comporta como un archivador bien cuidado. Antes de que entre nada, se limpia, se verifica y se le da forma.
+
+00:02:16.980 --> 00:02:21.320
+Y esta regla tiene un nombre, esquema, al escribir. Escribir significa el momento en que se guardan
+
+00:02:21.320 --> 00:02:25.680
+los datos y esquema significa la estructura queda fijada en la entrada. Imagina un almacén de datos
+
+00:02:25.680 --> 00:02:29.200
+por una empresa menorista. Cuando llega a una venta, el almacén se asegura de que tenga una fecha
+
+00:02:29.200 --> 00:02:33.960
+adecuada, un monto real y un número de transacción. Luego, coloca cada valor en la columna correcta de
+
+00:02:33.960 --> 00:02:38.240
+la tabla correcta. Nada descuidado se filtra. Debido a que la forma se fija al entrar, las preguntas
+
+00:02:38.240 --> 00:02:42.460
+se responden rápido y es fácil confiar en los números y es fácil. Es por esto que la inteligencia
+
+00:02:42.460 --> 00:02:46.140
+empresarial, los paneles y reportes con los que opera una compañía, han vivido en almacenes durante
+
+00:02:46.140 --> 00:02:49.380
+décadas. Es también por lo que las habilidades en la escuela siguen abriendo puertas en una
+
+00:02:49.380 --> 00:02:53.380
+carrera de edad. La desventaja es que tienes que decidir la forma desde el principio. Si el negocio
+
+00:02:53.380 --> 00:02:56.720
+cambia, necesitas una nueva columna o una nueva tabla. Alguien tiene que volver atrás y rehacer
+
+00:02:56.720 --> 00:03:01.380
+el trabajo. En un almacén grande, eso puede llevar días de cuidadosa migración. Hay un segundo
+
+00:03:01.380 --> 00:03:06.100
+inconveniente que importa más ahora que antes. Un almacén necesita filas y columnas, así que el texto
+
+00:03:06.100 --> 00:03:10.160
+libre, las imágenes y los archivos de audio no encajan bien. Ese es exactamente el tipo de datos
+
+00:03:10.160 --> 00:03:14.340
+desordenados de las herramientas de actual esquina. Dinero añade una complicación más. Los almacenes
+
+00:03:14.340 --> 00:03:17.420
+tradicionales vinculan el almacenamiento y la potencia de cómputo, por lo que pagas por
+
+00:03:17.420 --> 00:03:20.400
+aumentar ambos a la vez, incluso cuando solo necesitas uno. Sus almacenes también están
+
+00:03:20.400 --> 00:03:24.180
+diseñados para cierto tipo de presupuesto. Recompensan a quien gusta la estructura, a quien
+
+00:03:24.180 --> 00:03:27.840
+piensa en tablas y a quien se siente cómodo escribiendo SQL todo el día, todo el día. Si ese
+
+00:03:27.840 --> 00:03:32.000
+eres tú, el almacén es un hogar cómodo y no irá a ninguna parte. Sí que el almacén es la opción
+
+00:03:32.000 --> 00:03:36.000
+ordenada y confiable, pero también es la que se siente incómoda cuando los datos se niegan a
+
+00:03:36.000 --> 00:03:42.120
+comportarse. El lago de datos, el económico y desordenado. Entonces llegó la inundación. A finales de los 2000 y
+
+00:03:42.120 --> 00:03:45.900
+principios de los 2010, las empresas descubrieron que tenían muchos más datos de los que sus almacenes
+
+00:03:45.900 --> 00:03:49.980
+podían aceptar, y muchos de ellos no estaban en filas ordenadas en absoluto. Fotos, registros de
+
+00:03:49.980 --> 00:03:53.660
+chat, lecturas de sensores y notas de formato libre se acumularon sin un lugar limpio donde
+
+00:03:53.660 --> 00:03:58.180
+ponerlos. Un lago de datos le da la vuelta al almacén. Almacena los datos en bruto tal como
+
+00:03:58.180 --> 00:04:02.460
+llegan y solo les aplica una estructura cuando alguien los lee, una regla llamada skema on read the
+
+00:04:02.460 --> 00:04:07.360
+skema on. Primero vierte los datos y luego los organiza si es que llegas a organizar. El nombre proviene de una
+
+00:04:07.360 --> 00:04:11.820
+entrada de blog, escrita el 14 de octubre de 2010 por James Dixon, director de tecnología en una
+
+00:04:11.820 --> 00:04:17.200
+empresa llamada Pentaho. Él comparaba un data mart con una tienda de agua embotellada, limpia,
+
+00:04:17.460 --> 00:04:21.520
+empaquetada y lista para beber. En su visión, un data lake es un cuerpo de agua natural al que
+
+00:04:21.520 --> 00:04:26.440
+acudes cuando lo necesitas. La versión moderna de esa imagen es un embalse. Acepta cualquier cosa en
+
+00:04:26.440 --> 00:04:30.880
+cualquier formato y en cualquier momento y lo hace de forma económica. Los primeros lagos funcionaban
+
+00:04:30.880 --> 00:04:34.500
+con Hadoop y los modernos suelen estar en almacenamiento en la nube como Azure Blob Storage o
+
+00:04:34.500 --> 00:04:38.740
+Amazon S3. La gran ventaja es que el almacenamiento y la potencia de cálculo están separadas. Puedes guardar
+
+00:04:38.740 --> 00:04:43.180
+montañas de datos sin pagar por procesar cada byte de ellos. Por eso los lagos se convirtieron en el
+
+00:04:43.180 --> 00:04:46.080
+lugar predeterminado para experimentos de aprendizaje automático de archivos a largo plazo.
+
+00:04:46.200 --> 00:04:49.540
+Hay una idea más aquí y es la razón silenciosa por la que los lagos se volvieron populares. En un
+
+00:04:49.540 --> 00:04:53.960
+almacén de datos transforman la información antes de cargarla, lo que los ingenieros llaman ETL. En un
+
+00:04:53.960 --> 00:04:58.500
+lago puedes cargar los datos en bruto primero y transformarlos después, lo que llaman ELT, y ese orden
+
+00:04:58.500 --> 00:05:03.500
+te permite guardar cosas que aún no sabes si necesitarás. Durante un tiempo esto pareció dar respuesta a todo,
+
+00:05:03.500 --> 00:05:08.920
+porque era barato, abierto, ilimitado y... flexible. El almacén de datos de repente parece
+
+00:05:08.920 --> 00:05:13.180
+anticónico. Como un lago se convierte en un pantano. En un embalse sin reglas tiene un lado
+
+00:05:13.180 --> 00:05:17.100
+oscuro que aparece lentamente, lo cual es precisamente lo que lo hace peligroso. Cuando
+
+00:05:17.100 --> 00:05:21.460
+nadie etiqueta los archivos, el lago se llena de duplicados, exportaciones a medio terminal y
+
+00:05:21.460 --> 00:05:26.420
+carpetas llamadas final, final 2 y final de verdad. La industria tiene un apodo para el resultado de un
+
+00:05:26.420 --> 00:05:31.620
+pantano de datos. Garner predijo que hasta 2018 el 80% de los lagos de datos no incluirían una gestión
+
+00:05:31.620 --> 00:05:34.560
+efectiva de metadatos, que es la etiqueta de catalogación que hace que los datos sean
+
+00:05:34.560 --> 00:05:38.940
+localizables y confiables y confiar. Los metadatos son simplemente datos sobre tus datos, las notas
+
+00:05:38.940 --> 00:05:43.320
+que indican qué contiene un archivo, de dónde viene y quién es su dueño. Sin esas notas, un lago es un
+
+00:05:43.320 --> 00:05:47.160
+almacén al que le han arrancado las etiquetas de todas las cajas. El problema más profundo es que
+
+00:05:47.160 --> 00:05:50.860
+posponer el trabajo de organización no lo elimina, solo traslada el trabajo a quien lea los datos más
+
+00:05:50.860 --> 00:05:56.020
+tarde. Ahora esa persona tiene tres versiones de la lista de clientes y ninguna forma de saber cuál es la
+
+00:05:56.020 --> 00:06:01.400
+correcta. Este problema afecta directamente a la IA y ese es donde se vuelve costoso. Un modelo entrenado con
+
+00:06:01.400 --> 00:06:05.540
+datos duplicados y sin etiquetar, aprende lecciones incorrectas y lo hace de tal forma que el pantano
+
+00:06:05.540 --> 00:06:10.220
+ralentiza a las personas y, peor aún, enseña silenciosamente a sus sistemas a equivocarse. Los lagos de
+
+00:06:10.220 --> 00:06:14.000
+datos clásicos también omiten las medidas de seguridad que le vendrán. No hay goberna desintegrada, ni
+
+00:06:14.000 --> 00:06:18.340
+transacciones, ni un lugar natural para controlar quién ve qué filas. Así que los lagos se mantuvieron
+
+00:06:18.340 --> 00:06:22.040
+económicos y abiertos y esa también fue la razón por la que muchos informes dejaron de ser confiables
+
+00:06:22.040 --> 00:06:25.760
+silenciosamente. La promesa de almacenarlo todo se vea convertido en una habitación llena de cajas que nadie
+
+00:06:25.760 --> 00:06:31.300
+cajas que nadie contraron. En el lake house que intenta tener ambos, la solución no vino de elegir un bando, vino
+
+00:06:31.300 --> 00:06:35.280
+de aplicar la disciplina en almacén directamente sobre el almacenamiento económico del lago y esa
+
+00:06:35.280 --> 00:06:39.280
+combinación es el data lake house. El truco es una capa que se asienta sobre archivos comunes y añade
+
+00:06:39.280 --> 00:06:43.440
+las garantías que tiene una base de datos. Delta lake es el formato abierto que usan la mayoría de
+
+00:06:43.440 --> 00:06:48.400
+los lake houses y le otorga tres cosas a los archivos impulsos. Estas tres cosas son todo o nada, derechos y
+
+00:06:48.400 --> 00:06:52.640
+esquemas forzados y un historial de versiones al que puede retroceder. Esa primera garantía merece una
+
+00:06:52.640 --> 00:06:56.300
+explicación sencilla. En un lake house una actualización se aplica por completo o no se aplica en
+
+00:06:56.300 --> 00:07:00.440
+absoluto por lo que nunca termina con datos escritos a medida que dañe el siguiente informe. Los ingenieros
+
+00:07:00.440 --> 00:07:03.560
+llaman a esto AFID y las siglas representan un conjunto de promesas que mantienen los datos
+
+00:07:03.560 --> 00:07:08.740
+consistentes. La segunda garantía significa que lake house puede rechazar datos erróneos al ingresar,
+
+00:07:08.800 --> 00:07:13.280
+tal como lo hace un almacén, en lugar de aceptar cualquier cosa y esperarlo mejor. La tercera
+
+00:07:13.280 --> 00:07:16.820
+significa que puede revisar lo que contenía una tabla la semana pasada, lo cual es un salvavidas
+
+00:07:16.820 --> 00:07:20.900
+cuando alguien pregunta por qué cambió un número. Debido a que los archivos subyacentes permanecen abiertos
+
+00:07:20.900 --> 00:07:24.800
+y legibles por cualquier herramienta, no está limitado el producto de una sola empresa. Puede leer las mismas
+
+00:07:24.800 --> 00:07:30.320
+tablas con SQL, con Python o con una herramienta de informes y todas ellas ven los mismos números. Vale
+
+00:07:30.320 --> 00:07:34.320
+la pena mencionar aquí una pequeña sopareta. Delta Lake y Apache Iceberg son dos formatos de tabla
+
+00:07:34.320 --> 00:07:38.480
+abiertos que hacen un trabajo similar y ambos son bienvenidos en un lake house moderno. El objetivo
+
+00:07:38.480 --> 00:07:42.460
+de la apertura es simple. Los datos permanecen en archivos que cualquiera puede leer, por lo que
+
+00:07:42.460 --> 00:07:45.840
+cambiar de herramientas más adelante no significa empezar de cero. Un lake house también maneja
+
+00:07:45.840 --> 00:07:49.840
+transmisiones en vivo y lotes almacenados en el mismo lugar. Eso es algo que el almacén y el lago
+
+00:07:49.840 --> 00:07:54.680
+clásico tienen dificultades para hacer por su cuenta. La imagen es un embalse que mantiene su propio
+
+00:07:54.680 --> 00:07:59.380
+catálogo con la sala de lectura integrada directamente en él. Obtiene el apetito del lago y el orden del almacén
+
+00:07:59.380 --> 00:08:01.540
+en un solo sistema. Y esa es toda la promesa.
+
+00:08:02.620 --> 00:08:07.140
+Donde esto reside en Microsoft Fabric es exactamente la forma en que Microsoft integró en Fabric su
+
+00:08:07.140 --> 00:08:11.780
+plataforma de análisis que estuvo disponible de forma general en noviembre de 2023. Abra
+
+00:08:11.780 --> 00:08:15.580
+Fabric y podrá crear dos elementos distintos en el mismo espacio de trabajo. Uno se llama
+
+00:08:15.580 --> 00:08:19.840
+almacén warehouse y otro se llama lago de web. Sus nombres son refrescantemente honestos sobre lo
+
+00:08:19.840 --> 00:08:24.180
+que son. El elemento de almacén está diseñado para personas que conocen ese equipo. Admite transacciones
+
+00:08:24.180 --> 00:08:29.200
+completas en varias tablas, junto con vistas, funciones y procedimientos almacenados. Eso lo
+
+00:08:29.200 --> 00:08:31.940
+convierte en el hogar natural para la generación de informes empresarial y equipos de introducción.
+
+00:08:32.260 --> 00:08:35.660
+El elemento de lake house está diseñado para personas que trabajan con código. Ejecuta
+
+00:08:35.660 --> 00:08:40.200
+Apache Spark por lo que puede usar Python, Scala, SQL o R y contiene datos estructurados y no
+
+00:08:40.200 --> 00:08:44.340
+estructurados lado a lado. Eso lo hace más adecuado para la ingeniería de datos y la ciencia de datos
+
+00:08:44.340 --> 00:08:48.520
+donde los datos suelen ser desordenados. La parte sorprendente es una noticia. Ambos elementos
+
+00:08:48.520 --> 00:08:52.600
+almacenan sus tablas en el mismo formato delta y ambos usan el mismo motor SQL en segundo plano.
+
+00:08:53.120 --> 00:08:58.060
+No son dos sistemas rivales unidos con pegamento y esperanza. Cada lake house también obtiene un punto
+
+00:08:58.060 --> 00:09:01.740
+de conexión de análisis SQL gratuito, que es una ventana de SQL de solo lectura a sus tablas.
+
+00:09:02.280 --> 00:09:05.900
+Un analista puede consultar los datos de lake house y conectar Power BI sin crear un almacén
+
+00:09:05.900 --> 00:09:09.680
+primero, lo que ahorra una ronda completa de copiado. Hay un par de otras herramientas que
+
+00:09:09.680 --> 00:09:13.560
+verán el mismo espacio de trabajo. Las canalizaciones mueven datos de un lugar a otro, los flujos
+
+00:09:13.560 --> 00:09:16.720
+de datos ofrecen una forma de bajo código para adlas forma y los cuadernos ofrecen un lugar
+
+00:09:16.720 --> 00:09:20.340
+para escribir código. Ninguna de ellas requiere un profundo conocimiento administrativo
+
+00:09:20.340 --> 00:09:24.360
+para probarlas, lo cual es la parte amigable de Fabric. La propia guía de Microsoft mantiene
+
+00:09:24.360 --> 00:09:28.780
+elige lake house cuando desee Spark, cuando no necesite transacciones en muchas tablas
+
+00:09:28.780 --> 00:09:31.080
+o cuando sus datos sean no estructurados o una mezcla.
+
+00:09:32.220 --> 00:09:34.920
+Elija el almacén cuando desee SQL y sus datos ya estén estructurados.
+
+00:09:36.000 --> 00:09:39.760
+Microsoft también sugiere organizar un lake house en tres capas. La capa bronze contiene
+
+00:09:39.760 --> 00:09:43.460
+las entradas sin procesar, la plata contiene datos limpios y la oro contiene las tablas pulidas
+
+00:09:43.460 --> 00:09:47.520
+que leen los informes. Es la misma idea de orden primero, solo que aplicada dentro del lago.
+
+00:09:48.240 --> 00:09:51.940
+Un lago y una copia única de los datos. Todo ese intercambio funciona gracias a un componente
+
+00:09:51.940 --> 00:09:55.360
+de infraestructura y tiene un nombre. One Lake es la capa de almacenamiento debajo de cada
+
+00:09:55.360 --> 00:09:58.980
+parte de Fabric y cada inquilino de Fabric exactamente uno. No puede eliminarlo ni puede
+
+00:09:58.980 --> 00:10:02.740
+activar un segundo. Esa es una decisión de diseño deliberada en lugar de una limitación.
+
+00:10:03.140 --> 00:10:06.740
+One Lake está construido sobre Azure Data Lake Storage y mantiene las tablas en formatos
+
+00:10:06.740 --> 00:10:10.480
+abiertos como Delta, Parquete, Iceberg. Esos son estándares abiertos, lo que significa
+
+00:10:10.480 --> 00:10:13.960
+que los datos no están atrapados en un formato que solo Microsoft pueda leer. Puedes llevarte
+
+00:10:13.960 --> 00:10:17.280
+los datos si alguna vez. La recompensa es una única copia de datos alimentada a cada
+
+00:10:17.280 --> 00:10:21.400
+mundo. Un ingeniero SQL crea un almacén y un científico de datos puede conectar un cuaderno a Spark
+
+00:10:21.400 --> 00:10:24.360
+que leer esas mismas tablas directamente sin exportar ni sin exportar ni mantener una
+
+00:10:24.360 --> 00:10:28.960
+segunda copia sincronizada. Sus accesos directos extienden esa idea a toda la empresa. Un acceso
+
+00:10:28.960 --> 00:10:32.640
+directo es un puntero a datos que viven en otro lugar, en otro espacio de trabajo, en
+
+00:10:32.640 --> 00:10:36.440
+Azure Blob Storage, en Amazon S3 o incluso en tus propios servidores y parecen locales
+
+00:10:36.440 --> 00:10:40.960
+sin copiar nada. Cuando la fuente cambia, ves el cambio de inmediato lo que elimina por
+
+00:10:40.960 --> 00:10:45.480
+completo el problema de las copias obsoletas. La duplicación mirroring va un paso más allá
+
+00:10:45.480 --> 00:10:48.820
+y mantiene una copia de una base de datos operativa, fluyendo hacia un lago como tablas listas
+
+00:10:48.820 --> 00:10:52.860
+para consultar. Puedes omitir la creación manual de tu propia canalización porque One
+
+00:10:52.860 --> 00:10:56.700
+Lake habla el mismo idioma que Azure Data Lake Storage. Herramientas como Azure Synapse
+
+00:10:56.700 --> 00:11:00.520
+Analytics y Azure Databricks pueden conectarse sin necesidad de reconstrucción. Si tu empresa
+
+00:11:00.520 --> 00:11:04.680
+ya invirtió en esas herramientas de Azure no son dinero perdido, sea un equipo de finanzas
+
+00:11:04.680 --> 00:11:08.140
+y uno de ventas puede mantener espacios de trabajo separados y aún así compartir números
+
+00:11:08.140 --> 00:11:11.980
+mediante un acceso directo, que elimina silenciosamente las copias duplicadas que solían divergir
+
+00:11:11.980 --> 00:11:17.820
+y que hacer conflictos. Direct Lake, Power BI y los límites son estos. Vale la pena conocer
+
+00:11:17.820 --> 00:11:21.420
+una pieza más de Microsoft, especialmente si creas informes de Power BI. Luego llegamos
+
+00:11:21.420 --> 00:11:25.220
+a la parte honesta. Direct Lake es un modo de almacenamiento de Power BI que lee directamente
+
+00:11:25.220 --> 00:11:29.180
+las tablas Delta en One Lake. Su actualización solo copia metadatos, un paso que Microsoft
+
+00:11:29.180 --> 00:11:33.760
+llama framing y puede completarse en segundos. El modo de importación anterior hace algo mucho
+
+00:11:33.760 --> 00:11:36.700
+más pesado porque copia todo el conjunto de datos en el informe antes de que nadie pueda
+
+00:11:36.700 --> 00:11:41.340
+verlo. Microsoft señala a Direct Lake como la opción correcta para la capa oro de esa
+
+00:11:41.340 --> 00:11:44.980
+configuración de bronce, plata y oro. Te brindará velocidad similar a la de un almacén
+
+00:11:44.980 --> 00:11:47.740
+sin necesidad de hacer una copia de datos. Dicho esto, el modo de importación todavía
+
+00:11:47.740 --> 00:11:51.340
+tiene su lugar. Si eres un analista de tu servicio que necesita agregar columnas rápidamente
+
+00:11:51.340 --> 00:11:54.880
+o tus datos viven fuera de Fabric, la importación puede ser el camino más sencillo. Direct Lake
+
+00:11:54.880 --> 00:11:58.220
+no es una regla, es una opción. Ahora hablemos de los límites, porque un principiante merece
+
+00:11:58.220 --> 00:12:01.320
+conocerlos tanto como los beneficios. Los límites comienzan con los parámetros de capacidad.
+
+00:12:01.740 --> 00:12:06.080
+En una capacidad pequeña de Fabric de F2 a F8, un modelo Direct Lake tiene un tope
+
+00:12:06.080 --> 00:12:09.720
+de 3 GB de memoria y 300 millones de filas por tabla. Esos números aumentan a medida
+
+00:12:09.720 --> 00:12:14.360
+que tiene más capacidad. Sí, una capacidad F64 permite 25 GB y 1.500 millones de filas.
+
+00:12:14.760 --> 00:12:16.700
+Tienes que planificarlos en lugar de descubrirlo matando.
+
+00:12:17.300 --> 00:12:21.660
+La licencia añade otra capa. Fabric requiere capacidad de pago, además de licencias por
+
+00:12:21.660 --> 00:12:27.460
+usuario, y tiene un límite en F64. En capacidades menores a F64, cada persona que vea contenido
+
+00:12:27.460 --> 00:12:32.720
+de Power BI necesita una licencia de pago. Solo a partir de F64, las personas con una licencia
+
+00:12:32.720 --> 00:12:36.300
+gratuita y un rol de visor pueden ver. Un límite más sorprende a casi todos los que
+
+00:12:36.300 --> 00:12:40.500
+lo prueban. El punto de conexión de análisis de SQL en un Lake House es de solo lectura.
+
+00:12:40.660 --> 00:12:44.000
+Puede consultar y leer tablas Delta, pero no puede realizar toda la escritura y transformación
+
+00:12:44.000 --> 00:12:48.800
+que hace un almacén real. El último punto es el dinero. Un Lake House puede ser complicado
+
+00:12:48.800 --> 00:12:52.840
+de implementar. Tiene una curva de aprendizaje real, y Lake House es en parte una etiqueta de
+
+00:12:52.840 --> 00:12:56.560
+marketing, por lo que dos proveedores pueden referirse a cosas distintas al usar el término.
+
+00:12:56.660 --> 00:13:00.440
+Por lo tanto, el patrón importa más que no. Un almacén sigue siendo la respuesta correcta y sencilla
+
+00:13:00.440 --> 00:13:04.060
+para informes limpios, estructurados y basados en SQL. Un Lake House se justifica cuando
+
+00:13:04.060 --> 00:13:06.980
+necesitas escala tipos de datos mixtos y trabajo de IA en el mismo sistema.
+
+00:13:08.140 --> 00:13:11.380
+La versión corta de la pregunta, unámoslo todo ahora porque tres términos no deberían
+
+00:13:11.380 --> 00:13:16.160
+llevar toda una noche a descifrarlos. Un almacén de datos guarda datos limpios y estructurados,
+
+00:13:16.400 --> 00:13:19.700
+ofreciendo respuestas rápidas y fiables, lo que lo hace el hogar de los informes clásicos.
+
+00:13:20.620 --> 00:13:23.720
+Un Data Lake guarda datos sin procesar de forma económica en cualquier formato, lo que lo
+
+00:13:23.720 --> 00:13:26.380
+hace flexible y fácil de llenar, pero también fácil de arruinar sin la etiquetana.
+
+00:13:27.340 --> 00:13:30.340
+Un Data Lake House añade las reglas del almacén sobre el lago para obtener
+
+00:13:30.340 --> 00:13:34.320
+flexibilidad y orden en el mismo lugar. En el mundo de Microsoft, un almacén y un
+
+00:13:34.320 --> 00:13:37.820
+Lake House son dos elementos dentro de Fabric y comparten un formato Delta y una capa de
+
+00:13:37.820 --> 00:13:42.000
+almacenamiento llamada One Lake. One Lake contiene una sola copia de los datos y los
+
+00:13:42.000 --> 00:13:45.100
+accesos directos y la duplicación permiten que otros equipos e incluso otras nubes se
+
+00:13:45.100 --> 00:13:49.560
+unan sin crear duplicados. Más importante es que estos no son tres productos rivales en
+
+00:13:49.560 --> 00:13:53.420
+absoluto. Son tres patrones de almacenamiento y el que necesitas depende de tus datos y las
+
+00:13:53.420 --> 00:13:57.640
+habilidades de tu equipo, no de qué proveedor grita más fuerte. Así que aquí está la
+
+00:13:57.640 --> 00:14:01.200
+pregunta con el que digo. Si tu empresa tuviera que empezar con solo uno de los tres mañana,
+
+00:14:01.360 --> 00:14:05.180
+¿cuál sería y qué datos te están inclinando hacia él? Si esto hizo que el tema fuera menos
+
+00:14:05.180 --> 00:14:09.100
+intimidante, suscríbete a M305FM para dominar las herramientas y la mentalidad que dan forma
+
+00:14:09.100 --> 00:14:09.860
+al futuro del trabajo.

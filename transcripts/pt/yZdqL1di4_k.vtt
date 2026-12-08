@@ -1,0 +1,943 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.800
+Bem-vindos ao podcast M365FM, onde exploramos as pessoas, ideias e tecnologias que estão moldando o futuro do trabalho.
+
+00:00:06.240 --> 00:00:09.720
+Esse é o aplicativo do Azure e provavelmente tem uma senha escrita em suas configurações agora mesmo.
+
+00:00:10.300 --> 00:00:14.020
+Cada login de banco de dados, chave de API e segredo copiado em um arquivo de configuração
+
+00:00:14.020 --> 00:00:17.420
+é uma chave deixada de fora e milhões delas vazam todos os anos.
+
+00:00:18.340 --> 00:00:21.880
+A Microsoft criou uma maneira para esse aplicativo provar sua identidade sem nenhuma credencial armazenada.
+
+00:00:22.260 --> 00:00:23.700
+Isso se chama identidade gerenciada.
+
+00:00:23.820 --> 00:00:28.300
+Funciona em máquinas virtuais, serviços de aplicativo, funções e uma longa lista de outros serviços do Azure.
+
+00:00:28.300 --> 00:00:35.360
+Bem-vindos ao podcast M365FM, onde exploramos as pessoas, ideias e tecnologias que estão moldando o futuro do trabalho.
+
+00:00:35.940 --> 00:00:40.720
+Hoje vamos nos aprofundar nas identidades gerenciadas do Azure e no final você verá como seu aplicativo obtém um token
+
+00:00:40.720 --> 00:00:43.760
+como o cofre de chaves abre sem uma senha e as armadilhas que pegam os iniciantes.
+
+00:00:44.780 --> 00:00:46.300
+Por que segredos no código são um problema?
+
+00:00:46.940 --> 00:00:49.280
+Comece com a configuração que coloca quase todo mundo em apuros.
+
+00:00:49.640 --> 00:00:53.060
+Seu aplicativo precisa ler de um banco de dados, soltar um arquivo em uma conta de armazenamento
+
+00:00:53.060 --> 00:00:55.580
+ou chamar o de serviço, então ele precisa provar quem é.
+
+00:00:55.580 --> 00:01:00.220
+Em algum momento, uma senha, uma chave ou uma string de conexão é criada e entra aí o aplicativo.
+
+00:01:01.460 --> 00:01:05.680
+Esse segredo geralmente acaba em um arquivo de configuração, uma variável de ambiente ou diretamente no próprio código.
+
+00:01:06.240 --> 00:01:08.740
+Funciona e por um tempo ninguém pensa a respeito, depois ele te pega.
+
+00:01:09.220 --> 00:01:10.780
+Um segredo no seu código não fica nele.
+
+00:01:11.300 --> 00:01:15.860
+Ele é confirmado no controle de origem e mesmo que você o exclua no próximo comite, ele permanece enterrado no estoque.
+
+00:01:16.240 --> 00:01:16.940
+O git guarda tudo.
+
+00:01:17.520 --> 00:01:22.260
+O mesmo segredo é capturado em um bate-papo colado em um ticket ou incorporado a uma imagem de contêiner por acidente.
+
+00:01:22.260 --> 00:01:27.360
+Pesquisadores de segurança examinam repositórios de código público 24 horas por dia, procurando exatamente por isso.
+
+00:01:27.960 --> 00:01:29.060
+A escala é difícil de ignorar.
+
+00:01:29.520 --> 00:01:34.300
+O relatório sobre o estado da expansão secreta do git guarda descobriu que cerca de 29 milhões de novos segredos codificados
+
+00:01:34.300 --> 00:01:38.700
+foram enviados ao GitHub público em um único ano, um aumento de cerca de 34% em relação ao ano anterior.
+
+00:01:39.980 --> 00:01:44.480
+A própria equipe de segurança do GitHub contabilizou 39 milhões de vazamentos secretos em 2024.
+
+00:01:44.740 --> 00:01:48.440
+Em 2024, descobriu que analisou mais de 80 milhões de arquivos e descobriu que até um texto estava em risco.
+
+00:01:48.440 --> 00:01:51.960
+Este não é um erro pequeno e embaraçoso que apenas pessoas descuidadas cometem.
+
+00:01:52.680 --> 00:01:57.480
+A violação do Capital One envolveu credenciais de nuvens roubadas e resultou em um acordo de US 190 milhões de vezes.
+
+00:01:58.160 --> 00:02:01.120
+Portanto, a versão honesta da história é que o segredo é o ponto fraco.
+
+00:02:01.780 --> 00:02:06.700
+Você pode movê-lo para um cofre e isso é melhor do que deixá-lo em código, mas você ainda tem um segredo para buscar, armazenar e rotacionar.
+
+00:02:07.600 --> 00:02:10.840
+Imagina um aplicativo que nunca precisou manter uma chave e nunca teve uma para perder.
+
+00:02:11.040 --> 00:02:13.100
+É isso que uma identidade gerenciada realmente é.
+
+00:02:13.440 --> 00:02:17.580
+E como sua identidade gerenciada é uma maneira de um recurso fazer login em outro serviço sem uma senha?
+
+00:02:17.580 --> 00:02:26.920
+Você ativa para algo como uma máquina virtual ou um aplicativo da web e o Azure cria uma identidade para ela dentro do Microsoft em 3D, o mesmo diretório que contém suas contas de usuário.
+
+00:02:27.780 --> 00:02:29.940
+A partir de então, esse recurso é uma identidade real no diretório.
+
+00:02:30.060 --> 00:02:32.900
+Você concede acesso da mesma forma que conceder acesso a uma pessoa.
+
+00:02:33.560 --> 00:02:35.240
+A Microsoft descreve o benefício em termos simples.
+
+00:02:35.740 --> 00:02:37.160
+Você não precisa gerenciar credenciais.
+
+00:02:37.160 --> 00:02:38.680
+Elas nem são acessíveis a você.
+
+00:02:39.300 --> 00:02:43.600
+Essa última parte é importante porque um segredo que você não pode ver é um segredo que você não pode colar acidentalmente em um bate-papo.
+
+00:02:44.040 --> 00:02:45.920
+Portanto, a mudança é fácil de dizer e grande na prática.
+
+00:02:45.920 --> 00:02:50.160
+Em vez de seu aplicativo guardar um segredo e provar que ele pertence, o aplicativo se torna identidade.
+
+00:02:50.760 --> 00:02:54.080
+O acesso é concedido à entidade e não há chave compartilhada que qualquer pessoa pode copiar.
+
+00:02:54.680 --> 00:02:55.580
+Algumas coisas imediatamente.
+
+00:02:56.220 --> 00:03:00.560
+As identidades gerenciadas são gratuitas e funcionam com qualquer coisa que aceite o login do Microsoft e entra.
+
+00:03:01.100 --> 00:03:06.320
+Nos bastidores, o Azure lida com a credencial para você e a alterna de acordo com a programação para que não haja nada para você lembrar ou renovar.
+
+00:03:06.760 --> 00:03:10.660
+A mesma identidade que lê um segredo também pode ler uma linha de banco de dados ou soltar um arquivo no armazenamento.
+
+00:03:10.840 --> 00:03:12.320
+Desde que você tenha concedido a ela a função correta.
+
+00:03:12.320 --> 00:03:16.340
+Uma coisa que as pessoas confundem é que uma identidade gerenciada não é a mesma coisa que um registro de aplicativo.
+
+00:03:16.740 --> 00:03:19.020
+Um registro de aplicativo tem duas partes no diretório.
+
+00:03:19.100 --> 00:03:20.760
+Um objeto de aplicativo e uma entidade de serviço.
+
+00:03:21.160 --> 00:03:24.700
+Qual a identidade gerenciada tem apenas a entidade de serviço, pois não há aplicativo para registrar.
+
+00:03:25.160 --> 00:03:27.260
+É apenas uma identidade que o Azure criou para seu recurso.
+
+00:03:27.640 --> 00:03:28.460
+Esse é o Cerno da questão.
+
+00:03:28.960 --> 00:03:32.480
+Seu aplicativo tem um nome no diretório e pode solicitar acesso usando esse nome em vez de uma senha.
+
+00:03:32.960 --> 00:03:36.760
+Próxima pergunta é qual tipo de identidade fornecerá ele, pois existem dois e eles não são intercambiáveis.
+
+00:03:36.760 --> 00:03:43.120
+O Azure oferece dois tipos de identidade gerenciada e os nomes informam a maior parte do que você precisa saber.
+
+00:03:43.540 --> 00:03:46.380
+Uma identidade atribuída pelo sistema é criada como parte do próprio recurso.
+
+00:03:46.980 --> 00:03:51.300
+Você a ativa para uma máquina virtual ou um aplicativo e a identidade nasce com ela e morre com ela.
+
+00:03:51.980 --> 00:03:54.760
+Exclui o recurso e o Azure a excluirá automaticamente.
+
+00:03:55.660 --> 00:03:59.740
+O problema é que apenas um recurso pode usá-lo e seu nome sempre corresponde ao nome do recurso.
+
+00:03:59.740 --> 00:04:03.220
+Uma identidade atribuída pelo usuário funciona diferente.
+
+00:04:03.780 --> 00:04:08.000
+Você a cria sozinha como algo autônomo no Azure e em seguida a anexa a um ou mais recursos.
+
+00:04:08.560 --> 00:04:12.700
+Ela tem vida própria, então não desaparece quando o recurso desaparece e você mesmo a exclui quando termina de usá-la.
+
+00:04:13.380 --> 00:04:14.980
+Isso deixa a questão de qual escolher.
+
+00:04:15.220 --> 00:04:16.920
+E a Microsoft tem uma recomendação clara.
+
+00:04:17.100 --> 00:04:22.460
+As identidades atribuídas pelo usuário são mais eficientes em mais situações e são o tipo recomendado para serviços da Microsoft.
+
+00:04:23.520 --> 00:04:25.460
+O motivo se resume à quantidade de contabilidade que você crie.
+
+00:04:25.920 --> 00:04:28.780
+Imagine quatro máquinas virtuais que precisam acessar duas contas de armazenamento.
+
+00:04:28.780 --> 00:04:34.100
+Se cada máquina tiver sua própria identidade atribuída pelo sistema, você acaba fazendo oito atribuições de função.
+
+00:04:34.440 --> 00:04:35.720
+Uma para cada máquina e em cada compra.
+
+00:04:36.220 --> 00:04:39.240
+Se todas as quatro compartilharem uma única identidade atribuída pelo usuário, você faz uma.
+
+00:04:39.860 --> 00:04:44.780
+Você obtém o mesmo acesso para um quarto do trabalho, com muito menos para controlar quando as pessoas saem e as máquinas são reconstruídas.
+
+00:04:45.560 --> 00:04:47.640
+Há situações em que a atribuição pelo usuário escolhe óbvio.
+
+00:04:48.420 --> 00:04:51.420
+Se você alternar recursos rapidamente, como um ambiente de teste de curta duração,
+
+00:04:51.420 --> 00:04:55.880
+as identidades atribuídas pelo sistema podem se acumular e atingir os emissos de taxa e o Azure começa a rejeitações.
+
+00:04:56.680 --> 00:04:58.420
+Identidade compartilhada atribuída pelo usuário...
+
+00:04:58.420 --> 00:05:01.800
+O mesmo vale para recursos idênticos que precisam das mesmas permissões
+
+00:05:01.800 --> 00:05:05.040
+e para casos em que você precisa que a identidade exista antes do recurso existir
+
+00:05:05.040 --> 00:05:06.660
+para que você possa conceder acesso antecipadamente.
+
+00:05:07.640 --> 00:05:08.980
+A atribuição do sistema vence em dois pontos.
+
+00:05:09.620 --> 00:05:12.240
+Se seus registros precisam mostrar qual recurso específico fez algo,
+
+00:05:12.360 --> 00:05:15.640
+a atribuição do sistema fornece isso a você, porque cada recurso carrega a sua própria identidade.
+
+00:05:16.300 --> 00:05:19.020
+E se você quiser que as permissões desapareçam no momento em que o recurso for excluído,
+
+00:05:19.020 --> 00:05:20.600
+a atribuição do sistema lida com isso para você.
+
+00:05:21.120 --> 00:05:22.520
+Você também não precisa escolher para sempre.
+
+00:05:22.520 --> 00:05:26.180
+Um único recurso pode carregar uma identidade atribuída pelo sistema
+
+00:05:26.180 --> 00:05:29.100
+e uma ou mais identidades atribuídas pelo usuário ao mesmo tempo,
+
+00:05:29.200 --> 00:05:32.420
+o que é útil quando você deseja uma identidade compartilhada para os trabalhos comuns
+
+00:05:32.420 --> 00:05:33.860
+e uma privada para os confidenciais.
+
+00:05:34.620 --> 00:05:37.740
+Portanto, a regra prática é começar com uma identidade atribuída pelo usuário,
+
+00:05:37.820 --> 00:05:41.220
+a menos que você tenha um motivo específico para querer que a identidade vive e morra com um único recurso.
+
+00:05:41.220 --> 00:05:45.920
+Como seu aplicativo obtém um token, uma identidade não faz nada até que seu aplicativo a use,
+
+00:05:46.200 --> 00:05:49.020
+e a maneira como ela funciona tem uma peculiaridade que surpreende quase todo mundo.
+
+00:05:49.680 --> 00:05:51.900
+Existem quatro etapas e vale a pena repeti-las em voz alta.
+
+00:05:52.560 --> 00:05:55.240
+Primeiro, você cria a identidade atribuída pelo sistema ou pelo usuário,
+
+00:05:55.600 --> 00:05:58.340
+e segundo, se for atribuída pelo usuário, você anexa o recurso que precisa dela,
+
+00:05:58.420 --> 00:06:00.540
+como um aplicativo da web ou uma máquina virtual.
+
+00:06:01.180 --> 00:06:02.300
+Em seguida vem as duas últimas etapas.
+
+00:06:02.600 --> 00:06:06.280
+Terceiro, você concede a essa identidade acesso a tudo o que ela precisa alcançar, como veremos em breve.
+
+00:06:07.000 --> 00:06:09.340
+Quarto, seu aplicativo usa a identidade do código,
+
+00:06:09.340 --> 00:06:12.920
+e essa etapa é a que importa porque não há senha em lugar nenhum.
+
+00:06:13.800 --> 00:06:15.820
+Seu aplicativo solicita um token ou um endpoint local,
+
+00:06:16.080 --> 00:06:18.340
+e a plataforma responde com base em onde o código está sendo executado.
+
+00:06:18.640 --> 00:06:22.100
+Em uma máquina virtual, esse endpoint é o serviço de metadados de instância do Azure,
+
+00:06:22.220 --> 00:06:25.140
+que reside em um endereço especial 169U254.
+
+00:06:28.420 --> 00:06:30.920
+Esse endereço só pode ser acessado de dentro do recurso,
+
+00:06:31.000 --> 00:06:34.480
+e a solicitação precisa incluir um cabeçalho de metadados que ajuda a bloquear solicitações forjadas.
+
+00:06:35.640 --> 00:06:37.240
+No serviço de aplicativo e nas funções do Azure.
+
+00:06:37.240 --> 00:06:38.960
+A ideia é a mesma, mas o endereço é diferente.
+
+00:06:40.200 --> 00:06:44.000
+O Azure entrega ao aplicativo um endpoint de token local por meio de algumas variáveis de ambiente,
+
+00:06:44.120 --> 00:06:44.980
+e o aplicativo as chama.
+
+00:06:46.020 --> 00:06:49.300
+O endereço muda, mas a ideia não, e de qualquer forma o aplicativo nunca vê uma senha.
+
+00:06:49.960 --> 00:06:53.260
+De qualquer forma, o aplicativo envia uma solicitação no mesmo serviço que deseja acessar,
+
+00:06:53.280 --> 00:06:54.420
+e o Azure responde com um token.
+
+00:06:55.000 --> 00:06:56.300
+Esse token é um token importador,
+
+00:06:56.480 --> 00:06:58.680
+o que significa simplesmente que quem o possui pode usá-lo,
+
+00:06:58.820 --> 00:07:00.060
+e ele expira em cerca de uma hora.
+
+00:07:00.640 --> 00:07:04.120
+O próprio exemplo da Microsoft mostra uma vida útil de aproximadamente 300 segundos.
+
+00:07:04.680 --> 00:07:06.740
+A maioria dos desenvolvedores nunca toca em nada disso uma noite.
+
+00:07:06.740 --> 00:07:09.520
+Eles usam uma biblioteca como a biblioteca de identidade do Azure,
+
+00:07:09.700 --> 00:07:11.400
+ou a biblioteca de autenticação da Microsoft,
+
+00:07:11.560 --> 00:07:13.980
+e ela lida com a solicitação, o token e a atualização para eles.
+
+00:07:14.540 --> 00:07:17.480
+O desenvolvedor escreve uma linha de código que diz para usar a identidade,
+
+00:07:17.560 --> 00:07:18.520
+e o encanamento desaparece.
+
+00:07:19.320 --> 00:07:22.360
+A parte que pega as pessoas desprevenidas é que há uma credencial por trás de tudo isso,
+
+00:07:22.420 --> 00:07:23.120
+e você nunca vê.
+
+00:07:23.120 --> 00:07:27.080
+O Azure o gerencia como certificado, e ele expira a cada 90 dias,
+
+00:07:27.340 --> 00:07:28.400
+e é revertido após 45.
+
+00:07:28.900 --> 00:07:31.000
+Você não armazena, não copia, e não rotaciona.
+
+00:07:31.620 --> 00:07:34.220
+Esse é o objetivo de conceder acesso com atribuições de função.
+
+00:07:35.240 --> 00:07:37.220
+Obter um token prova quem é esse aplicativo,
+
+00:07:37.400 --> 00:07:38.740
+mas não decide o que ele pode fazer.
+
+00:07:39.460 --> 00:07:40.960
+Essa é a função de uma atribuição de função,
+
+00:07:41.120 --> 00:07:42.540
+e a etapa que os iniciantes mais pulam.
+
+00:07:43.060 --> 00:07:43.900
+Pense nisso em duas partes.
+
+00:07:44.340 --> 00:07:47.020
+O token é a ID do aplicativo, e a atribuição de função é a autorização.
+
+00:07:47.540 --> 00:07:50.220
+Você pega a identidade e atribui a ela uma função em um recurso específico,
+
+00:07:50.220 --> 00:07:52.900
+como o Reader em uma conta de armazenamento, ou uma função Secrets em um que volta.
+
+00:07:53.420 --> 00:07:54.600
+Você também escolhe o escopo,
+
+00:07:54.680 --> 00:07:56.700
+para que a função possa ser aplicada a um único recurso,
+
+00:07:56.720 --> 00:07:58.700
+a um grupo inteiro de recursos, ou uma assinatura inteira.
+
+00:07:59.640 --> 00:08:02.600
+Sem essa autorização, o aplicativo pode aparecer com uma ID perfeita,
+
+00:08:02.660 --> 00:08:03.700
+e ainda assim ser rejeitado.
+
+00:08:04.460 --> 00:08:05.820
+É aqui que muitas pessoas ficam presas,
+
+00:08:05.900 --> 00:08:07.300
+porque ativam a identidade gerenciada,
+
+00:08:07.620 --> 00:08:09.020
+executam o seu código e o vêm falhar.
+
+00:08:09.540 --> 00:08:10.180
+Nada está quebrado.
+
+00:08:10.580 --> 00:08:12.320
+A identidade simplesmente não tem acesso ainda,
+
+00:08:12.400 --> 00:08:13.540
+então o Azure nega a solicitação.
+
+00:08:14.020 --> 00:08:16.480
+Ao distribuir esse acesso, forneça a menor função que faça o trabalho.
+
+00:08:16.900 --> 00:08:17.980
+Microsoft é direto sobre isso.
+
+00:08:17.980 --> 00:08:20.620
+Se seu aplicativo só precisa ler de uma conta de armazenamento,
+
+00:08:20.720 --> 00:08:22.160
+não conceda ele acesso de gravação também.
+
+00:08:22.500 --> 00:08:24.540
+E não importa o que você faça,
+
+00:08:24.620 --> 00:08:27.160
+não torne a identidade um contribuidor em uma assinatura inteira,
+
+00:08:27.220 --> 00:08:31.300
+porque cada permissão extra amplia o dano se essa identidade for comprometida.
+
+00:08:31.800 --> 00:08:33.900
+E os profissionais de segurança chamam isso de raio de explosão,
+
+00:08:33.960 --> 00:08:35.180
+e o objetivo é mantê-lo pequeno.
+
+00:08:35.220 --> 00:08:37.460
+A boa notícia é que isso é basicamente um trabalho de apontar e clicar.
+
+00:08:37.880 --> 00:08:39.560
+No portal do Azure você abre o recurso de destino,
+
+00:08:39.620 --> 00:08:40.660
+adiciona uma atribuição de função,
+
+00:08:40.760 --> 00:08:42.860
+e escolhe a identidade que criou sem a necessidade de código.
+
+00:08:43.040 --> 00:08:43.720
+Sem a necessidade de código.
+
+00:08:43.940 --> 00:08:45.140
+Assim o padrão permanece consistente.
+
+00:08:45.320 --> 00:08:47.300
+Cria a identidade e atribua a ela uma função,
+
+00:08:47.300 --> 00:08:48.880
+e só então deixe seu aplicativo usá-lo.
+
+00:08:49.400 --> 00:08:51.060
+O token vem primeiro e a permissão vem segundo.
+
+00:08:52.340 --> 00:08:53.660
+Acessando o Key Vault sem uma senha.
+
+00:08:54.300 --> 00:08:57.100
+O exemplo que faz isso funcionar para a maioria das pessoas é o Azure Key Vault.
+
+00:08:57.580 --> 00:09:00.460
+O Key Vault é onde as equipes mantêm seus segredos, chaves e certificados.
+
+00:09:01.080 --> 00:09:02.080
+O padrão do usuário é mais ou menos assim.
+
+00:09:02.460 --> 00:09:04.560
+Você armazena sua senha de banco de dados no cofre,
+
+00:09:04.620 --> 00:09:07.240
+o que é inteligente, mas seu aplicativo precisa de uma senha para entrar no cofre.
+
+00:09:07.820 --> 00:09:09.580
+Resolveu um problema e criou uma cópia menor dele,
+
+00:09:09.660 --> 00:09:11.720
+e agora há um segredo protegendo seus segredos.
+
+00:09:12.200 --> 00:09:13.360
+Identidade gerenciada que abre-se.
+
+00:09:13.800 --> 00:09:15.880
+Seu aplicativo solicita um token para o Key Vault.
+
+00:09:15.880 --> 00:09:18.400
+E como você atribuiu uma função à identidade nesse cofre,
+
+00:09:18.560 --> 00:09:19.800
+ele pode ler o segredo diretamente.
+
+00:09:20.320 --> 00:09:23.380
+Não há senha em string de conexão e nada armazenado nas configurações do aplicativo.
+
+00:09:24.040 --> 00:09:26.500
+Um detalhe confunde as pessoas aqui e merece ser repetido.
+
+00:09:27.260 --> 00:09:28.640
+Um token válido por si só não é suficiente.
+
+00:09:29.320 --> 00:09:31.900
+A Microsoft diz claramente que o Key Vault rejeita suas chamadas,
+
+00:09:32.020 --> 00:09:33.400
+mesmo quando você usa um token válido,
+
+00:09:33.460 --> 00:09:35.440
+se a identidade não tiver recebido acesso a esse cofre.
+
+00:09:35.440 --> 00:09:38.480
+Portanto, o token e a atribuição de função precisam estar alinhados.
+
+00:09:38.920 --> 00:09:41.280
+E se você não se lembrar de mais nada sobre acesso, lembre-se disso.
+
+00:09:41.860 --> 00:09:44.580
+Depois que ele se alinha, o aplicativo lê seu segredo e continua seu dia,
+
+00:09:44.660 --> 00:09:45.980
+e não há credencial para ninguém vazar.
+
+00:09:46.540 --> 00:09:49.280
+Um novo desenvolvedor em sua equipe nunca recebe a senha do banco de dados,
+
+00:09:49.360 --> 00:09:51.200
+porque a senha nunca esteve em um laptop para começar.
+
+00:09:51.580 --> 00:09:52.040
+Para começar.
+
+00:09:52.040 --> 00:09:54.360
+É nesse momento que toda a ideia deixa de ser abstrata
+
+00:09:54.360 --> 00:09:56.160
+quando as identidades gerenciadas funcionam.
+
+00:09:56.740 --> 00:09:57.980
+A esta altura você deve estar se perguntando
+
+00:09:57.980 --> 00:09:59.880
+se isso só funciona para algumas configurações limitadas.
+
+00:10:00.140 --> 00:10:02.120
+Não funciona porque é a lista de serviços que oferecem suporte
+
+00:10:02.120 --> 00:10:03.200
+a identidades gerenciadas ao longo.
+
+00:10:03.720 --> 00:10:05.980
+A lista da própria Microsoft inclui o Azure App Service,
+
+00:10:06.100 --> 00:10:08.440
+o Azure Functions, máquinas virtuais e conjuntos de dimensionamento
+
+00:10:08.440 --> 00:10:09.680
+em máquinas virtuais e o Azure Virtuares.
+
+00:10:10.760 --> 00:10:12.920
+Ela também abrange aplicativos e instâncias de container,
+
+00:10:13.120 --> 00:10:15.480
+aplicativos lógicos, fábrica de dados, hubs e eventos,
+
+00:10:15.760 --> 00:10:17.860
+barramento de serviços, usura SQL e contas de armazenamento,
+
+00:10:17.940 --> 00:10:19.080
+além de muitos outros.
+
+00:10:19.820 --> 00:10:21.420
+Se você estiver executando quase tudo no Azure,
+
+00:10:21.420 --> 00:10:23.620
+o Azure é bem provável que ele possa ter uma identidade gerenciada.
+
+00:10:24.280 --> 00:10:25.540
+A regra por trás da lista é simples.
+
+00:10:25.980 --> 00:10:28.100
+As identidades gerenciadas funcionam com serviços
+
+00:10:28.100 --> 00:10:29.180
+que aceitam o login do Microsoft,
+
+00:10:29.640 --> 00:10:31.220
+entra e à medida que mais serviços adotam,
+
+00:10:31.260 --> 00:10:32.200
+a lista continua crescendo.
+
+00:10:32.560 --> 00:10:34.580
+Portanto, verifique a documentação atual do que você está usando.
+
+00:10:35.340 --> 00:10:37.780
+Há um bônus aqui que os iniciantes geralmente não percebem.
+
+00:10:37.960 --> 00:10:39.540
+Ele vai além dos serviços da Microsoft.
+
+00:10:40.600 --> 00:10:42.300
+Seu próprio aplicativo também pode ser o alvo,
+
+00:10:42.400 --> 00:10:44.400
+desde que aceite tokens do Microsoft entra.
+
+00:10:44.880 --> 00:10:47.340
+Isso significa que sua API interna pode confiar em uma identidade
+
+00:10:47.340 --> 00:10:49.700
+gerenciada da mesma forma que confiaria em um login de usuário
+
+00:10:49.700 --> 00:10:51.520
+sem que você criasse um sistema de senhas separado para ele.
+
+00:10:52.080 --> 00:10:54.360
+Isso também significa que você não precisa fornecer senhas
+
+00:10:54.360 --> 00:10:55.600
+compartilhadas para outras equipes,
+
+00:10:55.660 --> 00:10:57.700
+o que é um segredo a menos circulando pela sua organização.
+
+00:10:58.220 --> 00:10:59.060
+Tanto o alcance é amplo.
+
+00:10:59.520 --> 00:11:01.660
+Máquinas virtuais, aplicativos da web,
+
+00:11:01.780 --> 00:11:04.380
+funções containers e os serviços de dados por trás deles
+
+00:11:04.380 --> 00:11:06.800
+podem usar isso e é por isso que se tornou a resposta padrão
+
+00:11:06.800 --> 00:11:09.460
+para como os aplicativos em nuvem devem provar quem são.
+
+00:11:10.460 --> 00:11:11.620
+As armadilhas seriam observadas.
+
+00:11:11.900 --> 00:11:14.340
+Nada vem sem concessões e as identidades gerenciadas
+
+00:11:14.340 --> 00:11:16.920
+têm algumas arestas que vale a pena conhecer antes de abordá-las.
+
+00:11:16.920 --> 00:11:20.160
+A primeira é que o limite de segurança é o próprio recurso.
+
+00:11:20.740 --> 00:11:21.760
+Nas palavras da Microsoft,
+
+00:11:21.880 --> 00:11:23.580
+qualquer código em execução em uma máquina virtual
+
+00:11:23.580 --> 00:11:26.040
+pode solicitar tokens para qualquer identidade gerenciada nessa máquina.
+
+00:11:26.560 --> 00:11:28.480
+Portanto, se alguém puder executar seu próprio código
+
+00:11:28.480 --> 00:11:30.860
+e seu recurso, poderá atuar com a identidade com todas as suas permissões.
+
+00:11:31.240 --> 00:11:32.580
+Não é exatamente uma falha do design,
+
+00:11:32.660 --> 00:11:34.280
+mas significa que a identidade é tão segura
+
+00:11:34.280 --> 00:11:35.600
+quanto o recurso em que ela reside.
+
+00:11:36.380 --> 00:11:37.700
+Isso leva direto à segunda armadilha,
+
+00:11:37.780 --> 00:11:38.580
+que é o caminho de escalonamento.
+
+00:11:39.100 --> 00:11:40.900
+Se você deixar alguém executar código em um recurso
+
+00:11:40.900 --> 00:11:42.060
+que tem uma identidade gerenciada,
+
+00:11:42.140 --> 00:11:43.560
+você efetivamente entregou a essa pessoa
+
+00:11:43.560 --> 00:11:45.200
+tudo o que essa identidade pode alcançar.
+
+00:11:45.200 --> 00:11:46.940
+Microsoft dá um exemplo claro.
+
+00:11:47.560 --> 00:11:49.820
+Uma identidade gerenciada com acesso de leitura e gravação
+
+00:11:49.820 --> 00:11:50.840
+a uma conta de armazenamento
+
+00:11:50.840 --> 00:11:52.120
+é anexada a um aplicativo lógico
+
+00:11:52.120 --> 00:11:54.680
+e agora qualquer pessoa que possa executar código nesse aplicativo lógico
+
+00:11:54.680 --> 00:11:56.400
+pode ler e gravar nessa conta de armazenamento
+
+00:11:56.400 --> 00:11:57.640
+mesmo que nunca tenha tido acesso a ela.
+
+00:11:57.820 --> 00:11:58.960
+Tem cuidado com quem pode executar código.
+
+00:11:59.380 --> 00:12:01.640
+A terceira coisa é que as alterações de permissão levam tempo
+
+00:12:01.640 --> 00:12:03.640
+e é isso que faz com que as pessoas procurem um bug que não existe.
+
+00:12:04.520 --> 00:12:06.800
+O Azure armazena tokens em cache por cerca de 24 horas,
+
+00:12:06.860 --> 00:12:08.060
+então se você alterar uma atribuição de função,
+
+00:12:08.200 --> 00:12:09.860
+pode levar horas para que a alteração realmente entre em vivo.
+
+00:12:09.860 --> 00:12:11.580
+Não é possível forçar uma atualização,
+
+00:12:11.720 --> 00:12:13.420
+o que significa que uma correção que você acabou de fazer
+
+00:12:13.420 --> 00:12:14.500
+pode não aparecer até mais tarde
+
+00:12:14.500 --> 00:12:15.960
+e isso é confuso se você não sabe o que ela está chegando.
+
+00:12:16.160 --> 00:12:18.020
+Quarto, as identidades gerenciadas não cruzam locatário.
+
+00:12:18.380 --> 00:12:19.780
+Elas não funcionam em diretórios diferentes,
+
+00:12:19.900 --> 00:12:21.520
+então você não pode usar uma para acessar um recurso
+
+00:12:21.520 --> 00:12:22.500
+ou um locatário de outra pessoa.
+
+00:12:23.000 --> 00:12:25.020
+E se você mover uma assinatura para um novo diretório,
+
+00:12:25.300 --> 00:12:26.600
+as identidades não virão com ela.
+
+00:12:27.160 --> 00:12:29.020
+Você terá que recriá-las e conceder acesso novamente.
+
+00:12:29.480 --> 00:12:30.460
+Por fim, observe a limpeza.
+
+00:12:30.960 --> 00:12:33.060
+Identidade gerenciada não exclui suas atribuições de função.
+
+00:12:33.620 --> 00:12:35.240
+Portanto, você verá a entrada restante informando
+
+00:12:35.240 --> 00:12:36.420
+que a identidade não foi encontrada
+
+00:12:36.420 --> 00:12:37.880
+e que elas devem ser removidas manualmente.
+
+00:12:38.640 --> 00:12:40.300
+Exclui uma identidade também instantaneamente
+
+00:12:40.300 --> 00:12:41.580
+os tokens que ela já distribuiu,
+
+00:12:41.620 --> 00:12:43.460
+pois eles permanecem válidos até expirarem,
+
+00:12:43.640 --> 00:12:44.320
+até expirarem.
+
+00:12:44.620 --> 00:12:46.140
+Essa janela geralmente é de cerca de uma hora,
+
+00:12:46.460 --> 00:12:47.160
+mas lembre-se disso.
+
+00:12:47.560 --> 00:12:49.040
+Existem também algumas pequenas pegadinhas.
+
+00:12:49.500 --> 00:12:51.260
+As identidades gerenciadas não estão disponíveis
+
+00:12:51.260 --> 00:12:52.880
+para aplicativos implantados no Azure Arc
+
+00:12:52.880 --> 00:12:54.880
+e a antiga plataforma clássica dos serviços de nuvem do Azure
+
+00:12:54.880 --> 00:12:55.500
+não oferece suporte.
+
+00:12:55.880 --> 00:12:57.220
+Nada disso deve assustá-lo,
+
+00:12:57.300 --> 00:12:59.020
+pois esses são detalhes que você aprende uma vez
+
+00:12:59.020 --> 00:13:00.440
+e depois incorpora à sua implantação.
+
+00:13:01.060 --> 00:13:02.440
+Eles são muito mais baratos do que uma chave azar.
+
+00:13:03.500 --> 00:13:04.760
+Uma recapitulação rápida e um apermo.
+
+00:13:04.760 --> 00:13:06.440
+Então aqui está tudo em poucas frases.
+
+00:13:07.260 --> 00:13:09.360
+Uma identidade gerenciada troca um segredo armazenado
+
+00:13:09.360 --> 00:13:11.220
+por uma identidade que o Azure Cree mantém para você.
+
+00:13:11.660 --> 00:13:13.060
+Você escolhe a atribuição do sistema
+
+00:13:13.060 --> 00:13:15.240
+quando deseja que a identidade viva e morra com o recurso
+
+00:13:15.240 --> 00:13:16.320
+e a atribuição do usuário
+
+00:13:16.320 --> 00:13:18.140
+quando deseja compartilhá-la e gerenciá-la separadamente.
+
+00:13:18.800 --> 00:13:20.580
+Você concede acesso com uma atribuição de função
+
+00:13:20.580 --> 00:13:22.880
+e só então o seu aplicativo solicita um endpoint local
+
+00:13:22.880 --> 00:13:24.800
+ou um token de curta duração que ele nunca armazena.
+
+00:13:25.520 --> 00:13:27.120
+A única ideia que vale a pena levar com você
+
+00:13:27.120 --> 00:13:28.920
+é que a verdadeira vitória é remover o segredo.
+
+00:13:29.220 --> 00:13:29.880
+Não escondê-lo melhor,
+
+00:13:29.980 --> 00:13:30.960
+para que não haja nada para vazar,
+
+00:13:31.180 --> 00:13:32.100
+nada para capturar imagens
+
+00:13:32.100 --> 00:13:33.180
+e nada para esquecer de girar.
+
+00:13:33.180 --> 00:13:34.640
+Agora aqui está a minha pergunta para você.
+
+00:13:34.900 --> 00:13:36.700
+Se o aplicativo nunca mais tivesse que manter uma senha,
+
+00:13:37.060 --> 00:13:38.900
+qual seria a primeira coisa com a qual você deixaria de se preocupar?
+
+00:13:39.060 --> 00:13:41.540
+Se quiser mais tópicos da Microsoft explicados sem jargões,
+
+00:13:41.760 --> 00:13:44.100
+inscreva-se no M305FM e nos vemos no próximo.

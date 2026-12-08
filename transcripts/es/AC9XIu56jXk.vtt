@@ -1,0 +1,1279 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:05.840
+Bienvenidos al podcast MT-65FM, donde exploramos las personas, ideas y tecnologías que dan forma al futuro del trabajo.
+
+00:00:06.600 --> 00:00:07.860
+La brecha de cifrado. Datos son.
+
+00:00:08.360 --> 00:00:12.380
+Hola a todos y bienvenidos a otro episodio de Microsoft Knowledge Nuggets, aquí en MT-65FM.
+
+00:00:12.880 --> 00:00:14.060
+Soy su anfitrión, Mirko Pitt.
+
+00:00:14.360 --> 00:00:17.420
+Puede bloquear un archivo mientras está almacenado y protegerlo mientras viaja por la red,
+
+00:00:17.500 --> 00:00:20.640
+pero cuando una computadora empieza a trabajar con ese mismo archivo, la protección cambia.
+
+00:00:21.080 --> 00:00:21.700
+La protección cambia.
+
+00:00:21.760 --> 00:00:22.800
+Piense en un documento bancario.
+
+00:00:23.340 --> 00:00:24.580
+Permanece bajo llave en un archivador.
+
+00:00:24.960 --> 00:00:26.680
+Un mensajero lo lleva en un maletín sellado,
+
+00:00:26.680 --> 00:00:30.820
+y luego alguien lo abre en un escritorio para leerlo, revisarlo o ingresar números en un sistema.
+
+00:00:31.260 --> 00:00:32.180
+Ese escritor es la brecha.
+
+00:00:32.620 --> 00:00:35.660
+Para una empresa, el documento podría ser un registro médico, datos de pago,
+
+00:00:35.840 --> 00:00:39.560
+una instrucción privada enviada a una herramienta de IA o planes que deben permanecer dentro de la compañía.
+
+00:00:40.600 --> 00:00:43.280
+El cifrado normal protege muchas cosas, pero no puede proteger los datos
+
+00:00:43.280 --> 00:00:45.580
+mientras un procesador los lee activamente en la memoria.
+
+00:00:46.180 --> 00:00:48.460
+Ese es el momento en el que interviene Azure Confidential Computing.
+
+00:00:49.460 --> 00:00:52.740
+En los próximos minutos explicaré el lenguaje sencillo que protege.
+
+00:00:52.740 --> 00:00:56.740
+¿Qué es realmente? ¿Un entorno de ejecución confiable, OT, y dónde encaja Azure?
+
+00:00:58.000 --> 00:01:02.760
+Pero antes de entrar en eso, veamos por qué la seguridad en la nube normal no puede cerrar esta brecha por sí sola.
+
+00:01:04.320 --> 00:01:05.500
+¿Por qué la nube necesita una sala privada?
+
+00:01:05.860 --> 00:01:08.380
+Imagine que su empresa ejecutara todo desde su propia sala de servidores.
+
+00:01:08.860 --> 00:01:13.480
+Su equipo compraba los servidores, los instalaba en racks, controlaba quién entraba a la sala y manejaba.
+
+00:01:13.900 --> 00:01:17.280
+Cada actualización, lo que les daba una relación directa con las máquinas que albergaban sus datos,
+
+00:01:17.380 --> 00:01:19.740
+aunque también significaba comprar más hardware cada vez que necesitan.
+
+00:01:19.740 --> 00:01:21.200
+La nube cambia esa configuración.
+
+00:01:21.800 --> 00:01:26.200
+En lugar de poseer cada servidor físico, usted renta capacidad de cómputo de un proveedor como Microsoft Azure,
+
+00:01:26.340 --> 00:01:31.540
+mientras que Azure opera los centros de datos, el hardware físico, el equipo de red y los sistemas anfitriones que soportan su carga de trabajo.
+
+00:01:32.360 --> 00:01:36.520
+Eso le brinda escalabilidad sin llenar un edificio con servidores, pero también cambia la cuestión de la confianza.
+
+00:01:37.100 --> 00:01:40.960
+Aún necesita protección contra hackers, separación de otros clientes que usan el mismo centro de datos,
+
+00:01:40.960 --> 00:01:46.160
+y de pensar en las personas y el software con exceso profundo a la plataforma, como los administradores de sistemas y el operador de la nube.
+
+00:01:46.920 --> 00:01:50.500
+Para la mayoría de las cargas de trabajo, Azure ya coloca muchas capas de seguridad alrededor de su riesgo.
+
+00:01:50.880 --> 00:01:54.080
+Usted elige quién puede iniciar sesión, establece permisos, protege la red,
+
+00:01:54.440 --> 00:01:57.220
+y Azure protege el centro de datos físico y los sistemas debajo de su máquina virtual.
+
+00:01:58.160 --> 00:02:00.360
+Esas capas importan y deben permanecer en su lugar.
+
+00:02:00.940 --> 00:02:03.300
+Así las cargas de trabajo sensibles plantean una pregunta más eficaz.
+
+00:02:04.160 --> 00:02:06.980
+Cuando su aplicación lee datos privados en la memoria y el procesador los procesa,
+
+00:02:06.980 --> 00:02:08.780
+¿quién podría ver esa información en ese momento?
+
+00:02:09.180 --> 00:02:11.700
+Una manera sencilla de entender esto es el triángulo de protección de datos.
+
+00:02:12.280 --> 00:02:13.540
+Comencemos con los datos en reposo.
+
+00:02:13.540 --> 00:02:18.660
+Son datos almacenados, como un archivo en OneDrive, un registro de base de datos o una copia de seguridad en Azure.
+
+00:02:19.480 --> 00:02:21.380
+El cifrado bloquea sus datos mientras esperan,
+
+00:02:21.580 --> 00:02:25.360
+para que alguien que tome un disco o acceda al almacenamiento sin permiso no pueda leerlos, no pueda leerlos.
+
+00:02:25.680 --> 00:02:26.800
+Luego tenemos los datos en tránsito.
+
+00:02:27.260 --> 00:02:28.620
+Son datos que se mueven entre lugares,
+
+00:02:28.760 --> 00:02:32.220
+como cuando su navegador se conecta a un sitio web o a una aplicación envía información a una base de datos.
+
+00:02:32.580 --> 00:02:33.880
+El cifrado protege la conexión,
+
+00:02:33.880 --> 00:02:37.920
+así que alguien que observe el tráfico de red verá información cifrada en lugar de los datos originales.
+
+00:02:38.520 --> 00:02:40.420
+La mayoría de las personas ya conocen estas dos partes.
+
+00:02:40.840 --> 00:02:42.980
+La parte en la que casi nadie piensa son los datos en uso.
+
+00:02:43.540 --> 00:02:47.760
+Esto ocurre cuando una aplicación carga datos y código en la memoria y la CPU comienza a trabajar con ellos.
+
+00:02:48.840 --> 00:02:53.120
+Podría ser calcular nóminas, verificar un pago, buscar registros legales o responder una consulta privada de IA.
+
+00:02:53.860 --> 00:02:55.660
+Para que la CPU funcione en configuración normal,
+
+00:02:55.840 --> 00:02:58.400
+los datos deben aparecer en una forma que la carga de trabajo pueda usar.
+
+00:02:59.140 --> 00:03:02.560
+Eso no significa que cualquier persona en Microsoft o cualquier administrador de Azure pueda navegar por sus datos.
+
+00:03:03.260 --> 00:03:05.780
+Azure implementa controles y procesos de acceso estrictos,
+
+00:03:05.780 --> 00:03:09.600
+pero la configuración normal aún incluye capas de software y plataforma debajo de su máquina virtual.
+
+00:03:10.000 --> 00:03:13.980
+Las cargas de trabajo altamente sensibles pueden necesitar un límite más fuerte del que ofrecen los controles de software.
+
+00:03:15.040 --> 00:03:15.900
+Este es el error común.
+
+00:03:16.160 --> 00:03:20.160
+Pensar que el cifrado protege automáticamente cada segundo una carga de trabajo no funciona de esa manera.
+
+00:03:20.740 --> 00:03:22.560
+El cifrado en reposo protege el archivador.
+
+00:03:23.080 --> 00:03:25.440
+El cifrado en tránsito protege el maritín de entrega sellado.
+
+00:03:25.820 --> 00:03:28.200
+Pero una vez que los datos llegan al procesador para trabajar activamente,
+
+00:03:28.460 --> 00:03:30.420
+necesita otra forma de protección si el llegó lo requiere.
+
+00:03:30.420 --> 00:03:33.680
+El entorno de ejecución confiable en términos sencillos.
+
+00:03:34.220 --> 00:03:36.100
+¿Qué es exactamente un entorno de ejecución confiable?
+
+00:03:36.500 --> 00:03:37.820
+Déjeme darle la definición máxima.
+
+00:03:38.260 --> 00:03:41.440
+Un TE es un área de trabajo protegida por hardware dentro del procesador,
+
+00:03:41.720 --> 00:03:45.340
+donde el código aprobado puede manejar datos sensibles sin que el software externo pueda ver nada.
+
+00:03:46.040 --> 00:03:48.240
+Piensa en un centro de datos de Azure como un gran edificio de oficina.
+
+00:03:48.700 --> 00:03:52.520
+Su máquina virtual o VME es como una oficina que su empresa alquila dentro de ese edificio.
+
+00:03:53.060 --> 00:03:54.640
+Tiene su propio trabajo, aplicaciones y archivos,
+
+00:03:54.900 --> 00:03:56.700
+mientras Azure sigue administrando el edificio a su alrededor.
+
+00:03:56.880 --> 00:03:59.060
+Energía, refrigeración, seguridad física
+
+00:03:59.060 --> 00:04:01.060
+que los sistemas que mantienen muchas oficinas en funcionamiento.
+
+00:04:01.360 --> 00:04:04.080
+Un TE añade una habitación cerrada con llave dentro de su oficina alquilada.
+
+00:04:04.720 --> 00:04:06.380
+Solo el trabajo que usted aprovecha tiene lugar en ese hábito.
+
+00:04:06.680 --> 00:04:09.420
+El código de su aplicación entra y los datos sensibles ingresan cifrado.
+
+00:04:09.880 --> 00:04:12.760
+Entonces el procesador maneja ese trabajo dentro de la habitación protegida,
+
+00:04:12.900 --> 00:04:14.940
+donde los datos permanecen blindados de las capas exteriores.
+
+00:04:15.540 --> 00:04:17.640
+Ese límite proviene del propio hardware del procesador.
+
+00:04:18.060 --> 00:04:20.100
+Esto es importante porque el software puede contener errores
+
+00:04:20.100 --> 00:04:22.400
+y el software con suficiente acceso a menudo puede inspeccionar otro programa.
+
+00:04:22.920 --> 00:04:23.920
+Pero un TE cambia las reglas.
+
+00:04:24.300 --> 00:04:26.780
+El procesador impone quién puede leer la memoria protegida
+
+00:04:26.780 --> 00:04:29.580
+en lugar de pedirle al sistema anfitrión que se comporte correctamente.
+
+00:04:30.280 --> 00:04:32.760
+La memoria protegida es la parte de la de trabajo de una computadora
+
+00:04:32.760 --> 00:04:34.600
+donde la aplicación guarda datos mientras se ejecuta.
+
+00:04:35.620 --> 00:04:37.260
+En una configuración de máquina virtual normal,
+
+00:04:37.420 --> 00:04:39.080
+varias capas se sitúan debajo de tu aplicación.
+
+00:04:39.400 --> 00:04:41.000
+Una de ellas es el sistema operativo anfitrión.
+
+00:04:41.320 --> 00:04:43.740
+Piénsalo como el sistema de gestión del edificio para el servidor físico,
+
+00:04:43.820 --> 00:04:45.840
+no como el sistema operativo dentro de tu propia máquina virtual.
+
+00:04:46.020 --> 00:04:47.120
+Otra capa es el hipervisor.
+
+00:04:47.500 --> 00:04:49.320
+Ese nombre suena más complicado de lo que es.
+
+00:04:49.580 --> 00:04:52.420
+El hipervisor es simplemente un software que permite que un servidor físico
+
+00:04:52.420 --> 00:04:54.180
+ejecute muchas máquinas virtuales separadas.
+
+00:04:54.180 --> 00:04:56.640
+Divide el servidor en oficinas alquiladas,
+
+00:04:56.800 --> 00:04:58.800
+asigna recursos informáticos a cada máquina virtual
+
+00:04:58.800 --> 00:05:00.920
+y mantiene esas máquinas separadas entre sí.
+
+00:05:01.440 --> 00:05:03.800
+Azure necesita esa capa para ejecutar la computación en la nube de gran escala.
+
+00:05:04.120 --> 00:05:05.240
+Con la computación confidencial,
+
+00:05:05.360 --> 00:05:07.720
+el hipervisor permanece fuera de la habitación protegida de TE.
+
+00:05:08.320 --> 00:05:09.740
+Puede ayudar a ejecutar la máquina virtual,
+
+00:05:09.880 --> 00:05:11.700
+pero no puede simplemente abrir la memoria protegida
+
+00:05:11.700 --> 00:05:13.460
+y leer en lo que tu aplicación está trabajando.
+
+00:05:14.000 --> 00:05:16.320
+El mismo límite se aplica al sistema operativo anfitrión.
+
+00:05:16.940 --> 00:05:19.100
+Esto limita el acceso a un nivel muy profundo.
+
+00:05:19.560 --> 00:05:21.920
+Otros clientes de Azure no pueden inspeccionar tu memoria protegida.
+
+00:05:21.920 --> 00:05:24.960
+El software a nivel de anfitrión tampoco puede inspeccionarla de forma.
+
+00:05:25.640 --> 00:05:27.740
+Y el personal de Azure que gestiona la plataforma en la nube
+
+00:05:27.740 --> 00:05:30.740
+no obtiene una forma sencilla de ver los datos dentro de esa área protegida por hardware
+
+00:05:30.740 --> 00:05:32.640
+solo porque administra el edificio que la rodea.
+
+00:05:33.480 --> 00:05:34.900
+Así que ese es un modelo de confianza diferente.
+
+00:05:35.200 --> 00:05:36.600
+No solo estás confiando en las políticas,
+
+00:05:36.800 --> 00:05:39.100
+controles de acceso y capas de software alrededor de la carga de trabajo,
+
+00:05:39.640 --> 00:05:42.080
+le estás pidiendo al procesador que imponga un límite estricto
+
+00:05:42.080 --> 00:05:43.560
+alrededor de la parte de la carga de trabajo
+
+00:05:43.560 --> 00:05:44.980
+que maneja la información más sensible.
+
+00:05:45.420 --> 00:05:48.060
+Imagina un sistema de nómina ejecutándose en una máquina virtual confidencial.
+
+00:05:48.060 --> 00:05:51.460
+La aplicación necesita nombres, salarios, detalles fiscales e información bancaria
+
+00:05:51.460 --> 00:05:52.300
+para calcular los pagos.
+
+00:05:52.880 --> 00:05:54.660
+Dentro del área protegida puede realizar ese trabajo.
+
+00:05:55.320 --> 00:05:57.180
+Sin embargo, las capas de la plataforma circundante
+
+00:05:57.180 --> 00:05:58.960
+no pueden simplemente inspeccionar la memoria de trabajo
+
+00:05:58.960 --> 00:06:00.560
+y extraer esos detalles, esos detalles y el cálculo.
+
+00:06:01.060 --> 00:06:02.700
+La protección cubre tanto el código como los otros.
+
+00:06:03.100 --> 00:06:05.920
+Eso puede ser importante cuando tu aplicación contiene lógica de negocio privada
+
+00:06:05.920 --> 00:06:08.320
+como una regla de detección de fraude, un modelo de precios
+
+00:06:08.320 --> 00:06:09.700
+o un proceso interno de IA.
+
+00:06:10.240 --> 00:06:13.040
+El T ayuda a mantener tanto los datos como el código aprobado
+
+00:06:13.040 --> 00:06:15.820
+dentro de esa habitación interior, pero en retrasante como si fuera máquina.
+
+00:06:15.820 --> 00:06:17.920
+Si tu aplicación contiene una falla de seguridad,
+
+00:06:18.080 --> 00:06:20.020
+la computación confidencial no reparará el código.
+
+00:06:20.760 --> 00:06:22.640
+Si un atacante roba la contraseña de un usuario
+
+00:06:22.640 --> 00:06:24.120
+y su usuario tiene permiso para ver los datos,
+
+00:06:24.280 --> 00:06:26.120
+el T no revoca esos permisos.
+
+00:06:26.820 --> 00:06:29.060
+Si tu equipo da acceso amplio a las personas equivocadas,
+
+00:06:29.120 --> 00:06:31.200
+el procesador no puede corregir esa decisión.
+
+00:06:31.560 --> 00:06:33.840
+Necesitas controles de identidad, permisos cuidadosos
+
+00:06:33.840 --> 00:06:34.760
+y un diseño de aplicación seguro.
+
+00:06:34.980 --> 00:06:37.920
+Una habitación cerrada protege contra ciertas personas y sistemas fuera de ahí.
+
+00:06:38.440 --> 00:06:40.000
+Pero no impide que alguien a quien invitaste
+
+00:06:40.000 --> 00:06:42.020
+tome una foto de los documentos sobre la mesa.
+
+00:06:42.700 --> 00:06:43.640
+Sin embargo, una pregunta más.
+
+00:06:43.640 --> 00:06:46.520
+¿Cómo sabes que la habitación a la que enviaste tus datos confidenciales
+
+00:06:46.520 --> 00:06:49.240
+es realmente la protegida que esperabas ejecutando el código que aprobaste
+
+00:06:49.240 --> 00:06:50.740
+en el hardware en el que confías?
+
+00:06:51.120 --> 00:06:52.520
+El aislamiento protege la habitación,
+
+00:06:52.780 --> 00:06:54.320
+pero antes de que entren datos confidenciales,
+
+00:06:54.400 --> 00:06:56.480
+la carga de trabajo necesita una forma de verificar la cerradura.
+
+00:06:56.940 --> 00:06:58.960
+Atestación verifica la habitación antes de confiar en ella.
+
+00:06:59.620 --> 00:07:02.140
+Una área protegida solo ayuda si puedes probar que existe
+
+00:07:02.140 --> 00:07:03.520
+antes de entregar el material sensible.
+
+00:07:04.220 --> 00:07:06.880
+Imagina que necesites enviar un maletín cerrado a un centro de procesamiento seguro.
+
+00:07:07.380 --> 00:07:10.260
+No se lo entregarías a alguien solo porque afirma trabajar allí.
+
+00:07:10.840 --> 00:07:12.080
+Verificarías el número de habitación,
+
+00:07:12.200 --> 00:07:13.880
+confirmarías que la cerradura cumple tus reglas
+
+00:07:13.880 --> 00:07:16.000
+y te asegurarías de que quien lo recibe es el trabajador aprobado.
+
+00:07:16.800 --> 00:07:18.760
+Atestación hace ese trabajo en Azure Confidential Compute.
+
+00:07:19.360 --> 00:07:20.140
+En palabras sencillas,
+
+00:07:20.220 --> 00:07:23.040
+la atestación es una prueba del hardware sobre el entorno protegido que se ha iniciado.
+
+00:07:23.540 --> 00:07:25.340
+Proporciona a tu sistema información que puede verificar
+
+00:07:25.340 --> 00:07:26.400
+antes de liberar un secreto,
+
+00:07:26.480 --> 00:07:28.700
+como una clave de cifrado, contraseña o detalles de conexión.
+
+00:07:29.480 --> 00:07:30.680
+La carga de trabajo pregunta,
+
+00:07:30.760 --> 00:07:32.520
+¿en qué estás ejecutando y qué se inició exactamente?
+
+00:07:33.140 --> 00:07:34.540
+El hardware responde con un informe firmado.
+
+00:07:34.920 --> 00:07:38.440
+Ese informe puede demostrar que la carga de trabajo comenzó en el hardware confidencial esperado,
+
+00:07:38.560 --> 00:07:40.520
+que los ajustes de seguridad correctos están activos
+
+00:07:40.520 --> 00:07:42.740
+y que el código coincide con la versión aprobada por tu equipo.
+
+00:07:43.100 --> 00:07:45.200
+También ayuda a verificar cambios que no deberían estar ahí.
+
+00:07:45.700 --> 00:07:48.840
+Supongamos que tu empresa prepara una aplicación confidencial que procesa detalles de pago.
+
+00:07:49.220 --> 00:07:51.280
+Antes de que esa aplicación pueda leer los datos de pago,
+
+00:07:51.460 --> 00:07:52.380
+solicita una clave de cifrado.
+
+00:07:53.040 --> 00:07:54.540
+En lugar de liberar la clave de inmediato,
+
+00:07:54.600 --> 00:07:56.860
+el sistema de claves primero verifica el informe de atestación.
+
+00:07:56.860 --> 00:07:59.640
+Proviene este informe del tipo correcto de entorno protegido.
+
+00:08:00.160 --> 00:08:02.200
+Identifica el informe del código de aplicación esperado.
+
+00:08:02.760 --> 00:08:05.300
+Se inició la carga de trabajo con las reglas de seguridad que exige tu equipo.
+
+00:08:05.600 --> 00:08:07.000
+Si esas verificaciones son correctas,
+
+00:08:07.040 --> 00:08:08.900
+el sistema libera la clave de la carga de trabajo aprobada.
+
+00:08:09.220 --> 00:08:10.620
+Si no, la clave permanece bloqueada.
+
+00:08:11.100 --> 00:08:12.740
+Ahora, hablemos de las claves administradas por el cliente.
+
+00:08:13.140 --> 00:08:14.300
+Una clave administrada por el cliente
+
+00:08:14.300 --> 00:08:16.820
+significa que tu empresa controla el material que desbloquea los datos cifrados.
+
+00:08:17.740 --> 00:08:19.600
+Microsoft puede ejecutar la plataforma Azure
+
+00:08:19.600 --> 00:08:21.100
+y proporcionar el hardware protegido,
+
+00:08:21.100 --> 00:08:24.080
+pero tu empresa decide las reglas de cuándo la clave puede salir de su almacén seguro.
+
+00:08:24.080 --> 00:08:27.640
+Piensa en la clave como la combinación de un maletín que solo tu controla.
+
+00:08:28.120 --> 00:08:29.800
+Puedes guardar esa combinación en Azure Key Vault
+
+00:08:29.800 --> 00:08:31.740
+o en un modo de seguridad de hardware administrado,
+
+00:08:31.900 --> 00:08:33.260
+a menudo abreviado como HCM.
+
+00:08:33.760 --> 00:08:37.020
+Un HCM es hardware dedicado o construido para proteger claves de cifrado
+
+00:08:37.020 --> 00:08:39.600
+en lugar de dejarlas expuestas dentro de una aplicación o servidor común.
+
+00:08:40.860 --> 00:08:43.560
+El flujo es bastante simple, aunque el trabajo detrás de escena sea técnico.
+
+00:08:44.300 --> 00:08:46.320
+Primero, Azure inicia la carga de trabajo confidencial.
+
+00:08:46.440 --> 00:08:49.280
+Luego, esa carga de trabajo solicita un informe de atestación al hardware.
+
+00:08:49.640 --> 00:08:52.580
+El informe llega a un servicio que puede verificarlo frente a las reglas que estableciste.
+
+00:08:52.580 --> 00:08:54.580
+Si la prueba coincide con esas reglas,
+
+00:08:54.740 --> 00:08:57.460
+tu sistema de claves libera el secreto en la carga de trabajo protegida.
+
+00:08:58.140 --> 00:09:00.840
+Solo entonces la aplicación puede desbloquear los datos y comenzar a procesarlos.
+
+00:09:01.340 --> 00:09:04.320
+El secreto no necesita permanecer en la plataforma general mientras la aplicación se inicia.
+
+00:09:04.860 --> 00:09:07.360
+Llega después de que el entorno protegido prueba su identidad
+
+00:09:07.360 --> 00:09:09.620
+y va donde el código aprobado puede usarlo.
+
+00:09:10.140 --> 00:09:11.560
+Eso te brinda un punto de control más sólido.
+
+00:09:12.060 --> 00:09:14.260
+Ya no confías solo en que el nombre de una web me parezca familiar
+
+00:09:14.260 --> 00:09:16.300
+o que una solicitud provenga de la red correcta.
+
+00:09:16.720 --> 00:09:20.400
+Tu sistema solicita una prueba del hardware antes de entregar lo que desbloquea los datos.
+
+00:09:20.400 --> 00:09:22.480
+Sin una prueba válida, no hay clave.
+
+00:09:22.860 --> 00:09:24.800
+Sin clave, los datos cifrados permanecen ilegibles
+
+00:09:24.800 --> 00:09:28.300
+incluso si alguien inicia una carga de trabajo que parece similar pero no cumple tus reglas.
+
+00:09:28.900 --> 00:09:32.280
+Por lo tanto, la computación confidencial no se trata solo de un espacio de procesamiento bloqueado.
+
+00:09:32.680 --> 00:09:36.100
+La atestación te permite verificar el espacio antes de confiarle tus secretos.
+
+00:09:36.860 --> 00:09:39.400
+Con el procesamiento protegido y la prueba de hardware trabajando juntos,
+
+00:09:39.600 --> 00:09:42.200
+Azure te ofrece varias formas prácticas de poner en marcha este modelo.
+
+00:09:43.060 --> 00:09:45.540
+Bloques de construcción de Azure, máquinas virtuales, contenedores y servicios.
+
+00:09:45.540 --> 00:09:47.940
+Cuando realmente construyes algo en Azure, ¿cómo se ve eso?
+
+00:09:48.440 --> 00:09:51.000
+El punto de partida más directo es una máquina virtual confidencial de Azure.
+
+00:09:51.560 --> 00:09:54.180
+Una máquina virtual es una computadora completa que alquilas en la nube
+
+00:09:54.180 --> 00:09:57.260
+con su propio sistema operativo, memoria, almacenamiento y aplicaciones.
+
+00:09:58.040 --> 00:10:00.520
+Si ya ejecutas una aplicación en una OM de Azure normal,
+
+00:10:00.600 --> 00:10:03.840
+una OM confidencial puede brindar a esa carrera de trabajo una protección más fuerte
+
+00:10:03.840 --> 00:10:05.220
+mientras procesas información sensible.
+
+00:10:06.060 --> 00:10:08.900
+Eso la convierte en un camino práctico para las aplicaciones empresariales existentes
+
+00:10:08.900 --> 00:10:10.860
+porque no necesitas reconstruir cada aplicación desde cero
+
+00:10:10.860 --> 00:10:12.960
+solo porque los datos necesitan un límite más estricto.
+
+00:10:12.960 --> 00:10:15.100
+Una aplicación de nómina, una herramienta financiera interna
+
+00:10:15.100 --> 00:10:17.860
+o un sistema empresarial privado pueden trasladarse a una OM confidencial
+
+00:10:17.860 --> 00:10:19.660
+cuando el software funciona con la configuración Meetit.
+
+00:10:19.980 --> 00:10:23.880
+Azure ofrece opciones de OM confidencial construidas sobre procesadores de AMD e Intel.
+
+00:10:24.260 --> 00:10:27.320
+Puede que escuches nombres como AMD, CV, SNP e Intel TDX,
+
+00:10:27.400 --> 00:10:28.860
+pero no necesitas memorizarlos.
+
+00:10:29.360 --> 00:10:31.580
+Ambos buscan proteger la memoria de una máquina virtual
+
+00:10:31.580 --> 00:10:33.400
+mediante un aislamiento aplicado por procesador
+
+00:10:33.400 --> 00:10:35.920
+para que la plataforma subyacente no pueda simplemente inspeccionar
+
+00:10:35.920 --> 00:10:37.220
+los datos de trabajo privados de la CAC.
+
+00:10:37.300 --> 00:10:39.160
+Tu elección generalmente depende del tamaño de la OM,
+
+00:10:39.280 --> 00:10:41.660
+la región, el sistema operativo y las características que tu aplicación necesita.
+
+00:10:41.660 --> 00:10:44.920
+Para muchos equipos, la primera conversación no es qué chip debo elegir.
+
+00:10:45.640 --> 00:10:48.340
+Es, puede esta aplicación ejecutarse en una máquina virtual confidencial
+
+00:10:48.340 --> 00:10:51.040
+y sus datos necesitan esta protección adicional mientras se ejecutan.
+
+00:10:52.080 --> 00:10:54.480
+Algunas aplicaciones modernas no se ejecutan como una única máquina.
+
+00:10:54.640 --> 00:10:55.840
+Se ejecutan como contenedor.
+
+00:10:55.980 --> 00:10:58.220
+Un contenedor es una parte empaquetada de una aplicación
+
+00:10:58.220 --> 00:11:00.100
+junto con los archivos y configuraciones necesarios
+
+00:11:00.100 --> 00:11:01.360
+para ejecutarse igual en distinto lugar.
+
+00:11:01.660 --> 00:11:03.380
+Un contenedor puede manejar el inicio de sesión,
+
+00:11:03.640 --> 00:11:06.000
+otro procesar pagos y un tercero ejecutar un informe.
+
+00:11:06.740 --> 00:11:07.860
+Siguen siendo piezas separadas,
+
+00:11:07.980 --> 00:11:09.400
+pero juntas forman la aplicación completa.
+
+00:11:09.400 --> 00:11:11.160
+Los contenedores confidenciales de Azure
+
+00:11:11.160 --> 00:11:13.620
+aplican procesamiento protegido a ese estilo de aplicación.
+
+00:11:14.240 --> 00:11:15.640
+Si utiliza Azure Kubernetes Service,
+
+00:11:15.740 --> 00:11:19.080
+también llamado AKS puede ejecutar cargas de trabajo de contenedores en muchas máquinas.
+
+00:11:19.700 --> 00:11:22.560
+Los nodos confidenciales brindan a esos contenedores un lugar protegido
+
+00:11:22.560 --> 00:11:24.580
+para ejecutarse cuando manejan datos confidenciales
+
+00:11:24.580 --> 00:11:27.460
+sin obligarlo a abandonar el modelo de contenedor que sus desarrolladores ya usan.
+
+00:11:28.060 --> 00:11:30.560
+Eso es importante para aplicaciones creadas a partir de muchos servicios no aspecto.
+
+00:11:30.820 --> 00:11:33.420
+Un equipo puede proteger la parte que maneja los datos privados,
+
+00:11:33.580 --> 00:11:35.920
+mientras otras partes de la aplicación siguen funcionando normalmente
+
+00:11:35.920 --> 00:11:38.060
+donde no se requiere ese límite de hardware más estricto.
+
+00:11:38.500 --> 00:11:39.720
+Diseño depende del flujo de datos,
+
+00:11:39.840 --> 00:11:42.280
+no de una regla de que cada contenedor debe ejecutarse de forma confidencial.
+
+00:11:42.800 --> 00:11:44.480
+El proceso de verificación sigue siendo parte de la confidencia.
+
+00:11:44.820 --> 00:11:47.520
+La atestación de Azure ayuda a comprobar que el entorno de la máquina virtual
+
+00:11:47.520 --> 00:11:50.560
+o contenedor confidencial cumple con sus requisitos antes de que un secreto llegue a él.
+
+00:11:50.900 --> 00:11:53.620
+Este es el servicio que trabaja con el informe de hardware que discutimos antes
+
+00:11:53.620 --> 00:11:56.600
+para que su aplicación o sistema de claves pueda verificar la carga de trabajo protegida
+
+00:11:56.600 --> 00:11:57.280
+antes de recibir una clave.
+
+00:11:57.280 --> 00:11:59.920
+Luego está Azure Key Vault Managed HCM.
+
+00:12:00.500 --> 00:12:03.960
+Ese largo nombre describe un lugar seguro para claves de cifrado controladas por el cliente.
+
+00:12:05.060 --> 00:12:08.500
+Managed HCM significa que Azure proporciona hardware dedicado para proteger las claves
+
+00:12:08.500 --> 00:12:11.020
+mientras su empresa controla quién puede usarlas y bajo qué condiciones.
+
+00:12:11.660 --> 00:12:12.980
+Puede conectar esos procesos.
+
+00:12:13.140 --> 00:12:15.680
+Una carga de trabajo confidencial inicia la atestación de Azure,
+
+00:12:15.820 --> 00:12:17.040
+verifica el entorno protegido.
+
+00:12:17.280 --> 00:12:18.140
+Y, tras aprobarse,
+
+00:12:18.260 --> 00:12:21.000
+Key Vault Managed HCM libera la clave de cifrado que la carga requiere.
+
+00:12:21.920 --> 00:12:25.460
+La aplicación puede entonces trabajar con sus datos confidenciales dentro de su entorno protegido.
+
+00:12:25.460 --> 00:12:28.760
+Azure también integra la computación confidencial en servicios que quizás ya conozca.
+
+00:12:29.320 --> 00:12:33.200
+SQL Always Encrypted con enclaves seguros ayuda a las bases de datos a trabajar con datos protegidos
+
+00:12:33.200 --> 00:12:35.820
+de formas que, de otro modo, requerirían exponer los datos para el procesamiento.
+
+00:12:36.480 --> 00:12:39.220
+La base de datos puede realizar operaciones aprobadas en un área protegida
+
+00:12:39.220 --> 00:12:40.980
+mientras mantiene los valores confidenciales de acuerdo.
+
+00:12:41.580 --> 00:12:44.760
+La inferencia de IA confidencial se centra en el momento en que un modelo de IA
+
+00:12:44.760 --> 00:12:47.660
+maneja su instrucción y datos comerciales para producir una respuesta,
+
+00:12:47.820 --> 00:12:50.640
+lo cual es relevante cuando una empresa envía documentos internos,
+
+00:12:50.720 --> 00:12:52.920
+detalles de clientes o preguntas privadas a un servicio de IA
+
+00:12:52.920 --> 00:12:55.540
+y desea un aislamiento más fuerte en el paso de procesamiento.
+
+00:12:56.740 --> 00:13:00.580
+Azure Virtual Desktop y Azure Databricks también incluyen partes de computación confidencial
+
+00:13:00.580 --> 00:13:03.580
+para casos donde los escritorios protegidos o el trabajo con datos a gran escala
+
+00:13:03.580 --> 00:13:04.960
+requieren controles más estrictos.
+
+00:13:05.640 --> 00:13:08.380
+Detrás de escena, Azure Boost ayuda con el límite más amplio de la plataforma.
+
+00:13:09.020 --> 00:13:12.780
+Traslada tareas como el almacenamiento, las redes y la gestión de hosts a hardware separado,
+
+00:13:13.020 --> 00:13:15.200
+dejando una distinción más clara entre esas funciones de plataforma
+
+00:13:15.200 --> 00:13:18.060
+y las cargas de trabajo del cliente que se ejecutan en el hardware principal.
+
+00:13:18.060 --> 00:13:21.040
+No necesitas administrar Azure Boost por tu cuenta.
+
+00:13:21.340 --> 00:13:24.540
+Forma parte de la base que ayuda a Azure a mantener las actividades de la plataforma
+
+00:13:24.540 --> 00:13:26.420
+separadas de las cargas de trabajo confidenciales,
+
+00:13:26.480 --> 00:13:29.640
+permitiendo a la vez que esas cargas usen los servicios de almacenamiento y red que necesitan.
+
+00:13:30.820 --> 00:13:34.280
+En este punto, podrías pensar que toda carga de trabajo en Azure debería usar computación confidencial.
+
+00:13:34.620 --> 00:13:35.180
+No necesariamente.
+
+00:13:35.840 --> 00:13:36.740
+La siguiente pregunta es más útil.
+
+00:13:37.440 --> 00:13:40.520
+¿Qué cargas de trabajo contienen datos que necesitan protección durante el procesamiento?
+
+00:13:40.580 --> 00:13:43.200
+¿Y cuándo los controles de seguridad normales de Azure ya cubren el riesgo?
+
+00:13:43.760 --> 00:13:46.100
+La elección correcta comienza con el riesgo, no con el nombre del hardware.
+
+00:13:46.100 --> 00:13:48.980
+¿Dónde encaja la computación confidencial y dónde no?
+
+00:13:49.400 --> 00:13:52.460
+La computación confidencial encaja cuando los datos son lo suficientemente sensibles
+
+00:13:52.460 --> 00:13:54.160
+como para preocuparse por quién podría acceder a ellos
+
+00:13:54.160 --> 00:13:55.660
+mientras la aplicación no se está usando activamente.
+
+00:13:56.500 --> 00:13:57.460
+La nómina es un ejemplo claro.
+
+00:13:58.140 --> 00:14:01.960
+Un sistema de nómina maneja nombres, salarios, detalles fiscales, cuentas bancarias
+
+00:14:01.960 --> 00:14:03.840
+y a veces información médica o de pensiones.
+
+00:14:04.520 --> 00:14:06.580
+El procesamiento de pagos crea una situación similar,
+
+00:14:06.580 --> 00:14:09.560
+ya que los datos de la tarjeta y los detalles de la transacción pasan por la memoria
+
+00:14:09.560 --> 00:14:11.260
+mientras el sistema verifica y aprueba el pago.
+
+00:14:11.680 --> 00:14:13.300
+Los registros legales también pueden pertenecer a este.
+
+00:14:13.300 --> 00:14:16.480
+Un bufete de abogados podrá procesar expedientes de casos, contratos o pruebas
+
+00:14:16.480 --> 00:14:17.840
+que deben permanecer estrictamente controlados.
+
+00:14:18.000 --> 00:14:20.420
+Los sistemas de identidad también contienen información sensible
+
+00:14:20.420 --> 00:14:22.640
+ya que ayudan a decidir quién puede entrar a otros sistemas
+
+00:14:22.640 --> 00:14:23.660
+y qué se les permite hacer.
+
+00:14:24.280 --> 00:14:26.380
+El trabajo regulado a menudo pone esta pregunta al frente.
+
+00:14:26.960 --> 00:14:29.500
+Un equipo de atención médica puede necesitar analizar información de los pacientes.
+
+00:14:29.780 --> 00:14:31.980
+Un banco puede necesitar revisar transacciones por fraude.
+
+00:14:31.980 --> 00:14:35.000
+O un departamento gubernamental puede manejar registros con reglas estrictas
+
+00:14:35.000 --> 00:14:37.100
+sobre privacidad de ubicación y quién puede acceder a los datos.
+
+00:14:37.580 --> 00:14:40.860
+En estos casos, el cifrado en el almacenamiento y a través de la red sigue siendo importante,
+
+00:14:40.860 --> 00:14:44.620
+pero la organización también puede necesitar una respuesta clara a una pregunta más difícil.
+
+00:14:45.020 --> 00:14:47.360
+¿Qué protege los datos mientras se procesan en la nube?
+
+00:14:47.900 --> 00:14:51.180
+También hay casos donde varias organizaciones necesitan trabajar con datos en conjunto.
+
+00:14:51.560 --> 00:14:53.620
+Imagina dos bancos intentan encontrar patrones de fraude
+
+00:14:53.620 --> 00:14:55.360
+a través de sus registros de transacciones combinados.
+
+00:14:55.880 --> 00:14:58.380
+Ningún banco quiere entregar sus datos brutos de clientes al otro.
+
+00:14:59.280 --> 00:15:01.460
+O imagina varios hospitales estudiando una enfermedad
+
+00:15:01.460 --> 00:15:04.120
+donde cada uno necesita proteger los registros de sus pacientes
+
+00:15:04.120 --> 00:15:05.580
+mientras contribuye al análisis.
+
+00:15:05.860 --> 00:15:08.740
+Una carga de trabajo confidencial puede crear un espacio protegido
+
+00:15:08.740 --> 00:15:09.920
+para procesar entradas aprobadas.
+
+00:15:09.920 --> 00:15:12.480
+El objetivo no es hacer que todos los datos sean públicos para el grupo.
+
+00:15:12.840 --> 00:15:14.920
+El objetivo es permitir que se ejecute el cálculo aprobado
+
+00:15:14.920 --> 00:15:17.180
+mientras cada organización mantiene un control más estricto
+
+00:15:17.180 --> 00:15:18.520
+sobre los registros brutos que aporta.
+
+00:15:19.200 --> 00:15:21.640
+La IA trae la misma preocupación al trabajo empresarial cotidiano.
+
+00:15:22.160 --> 00:15:24.120
+Alguien podría enviar una instrucción privada a un sistema de IA
+
+00:15:24.120 --> 00:15:27.260
+junto con informes de ventas, notas legales, detalles de clientes o planes internos.
+
+00:15:27.760 --> 00:15:30.040
+El modelo necesita procesar esa información para responder a la pregunta.
+
+00:15:30.700 --> 00:15:32.800
+La computación confidencial añade una protección más fuerte
+
+00:15:32.800 --> 00:15:34.140
+alrededor de ese límite de procesamiento.
+
+00:15:34.460 --> 00:15:35.940
+Microsoft sigue operando en la plataforma Azure.
+
+00:15:36.120 --> 00:15:38.060
+El personal de Azure opera los centros de datos
+
+00:15:38.060 --> 00:15:39.780
+y los servicios subyacentes a su carga de trabajo.
+
+00:15:40.440 --> 00:15:43.180
+La computación confidencial cambia lo que ese acceso a la plataforma puede revelar,
+
+00:15:43.440 --> 00:15:45.520
+ya que la carga de trabajo protegida mantiene sus datos activos
+
+00:15:45.520 --> 00:15:46.620
+fuera de la vista normal del host.
+
+00:15:47.540 --> 00:15:50.020
+Esto puede ayudar a las organizaciones que necesitan reducir la confianza
+
+00:15:50.020 --> 00:15:52.160
+en el operador de la nube, no solo defenderse de atacantes externos.
+
+00:15:52.760 --> 00:15:54.580
+Aún así, no convierta la computación confidencial
+
+00:15:54.580 --> 00:15:56.140
+en un reemplazo para el resto de la seguridad.
+
+00:15:56.920 --> 00:15:59.680
+No reemplaza a Entry ID, que controla el inicio de sesión y la identidad.
+
+00:16:00.140 --> 00:16:01.620
+No reemplaza las reglas de red que limitan
+
+00:16:01.620 --> 00:16:02.760
+quién puede acceder a sus aplicaciones.
+
+00:16:03.100 --> 00:16:05.960
+Siga necesitando copias de seguridad, registros, actualizaciones de software
+
+00:16:05.960 --> 00:16:08.660
+y una aplicación segura que verifique correctamente las entradas y los permisos.
+
+00:16:09.100 --> 00:16:11.580
+Un área de procesamiento protegida no puede corregir una configuración de cuidado.
+
+00:16:12.300 --> 00:16:14.480
+Antes de elegirla, hágase unas cuantas preguntas directas.
+
+00:16:15.020 --> 00:16:17.460
+Esta carga de trabajo mantiene datos altamente confidenciales en la memoria
+
+00:16:17.460 --> 00:16:17.980
+mientras ejecuta.
+
+00:16:18.240 --> 00:16:20.500
+Necesita reglas más estrictas sobre lo que un operador de la nube
+
+00:16:20.500 --> 00:16:22.000
+o un sistema a nivel de host podría ser.
+
+00:16:22.360 --> 00:16:24.960
+Necesita una prueba de hardware antes de que una clave secreta llegue a la carga de trabajo.
+
+00:16:25.480 --> 00:16:28.120
+Y puede su aplicación ejecutarse en la máquina virtual o contenedor confidencial
+
+00:16:28.120 --> 00:16:28.800
+que está considerando.
+
+00:16:29.560 --> 00:16:31.620
+Imagina una empresa que maneja registros financieros privados.
+
+00:16:32.400 --> 00:16:33.760
+Quiere la velocidad y la escala de Azure,
+
+00:16:34.160 --> 00:16:36.580
+pero su equipo de seguridad no puede aceptar un modelo que dependa
+
+00:16:36.580 --> 00:16:38.540
+solo de la confianza normal a nivel de host.
+
+00:16:39.060 --> 00:16:41.140
+La empresa traslada la parte de procesamiento de su aplicación
+
+00:16:41.140 --> 00:16:42.300
+a una máquina virtual confidencial,
+
+00:16:42.520 --> 00:16:44.660
+mantiene el control de las claves de cifrado y establece una regla.
+
+00:16:45.260 --> 00:16:47.100
+Libere la clave solo después de que la atestación demuestre
+
+00:16:47.100 --> 00:16:48.940
+que la carga de trabajo probada se inició correctamente.
+
+00:16:49.660 --> 00:16:51.640
+Una aplicación copiada en el entorno equivocado no reciben.
+
+00:16:52.240 --> 00:16:54.540
+Los datos permanecen bloqueados y la aplicación no puede procesar.
+
+00:16:55.060 --> 00:16:55.900
+Esa es la aplicación práctica.
+
+00:16:55.900 --> 00:16:59.120
+No todas las cargas de trabajo necesitan computación confidencial,
+
+00:16:59.220 --> 00:17:01.020
+pero las que sí lo hacen suelen tener una razón clara.
+
+00:17:01.740 --> 00:17:03.480
+El riesgo reside en el momento en que se utilizan los datos.
+
+00:17:04.500 --> 00:17:05.280
+Coloca el tercer candado.
+
+00:17:05.760 --> 00:17:07.600
+Sigamos de nuevo el viaje completo de un archivo confidencial.
+
+00:17:08.520 --> 00:17:10.060
+Usted lo bloquea mientras está en almacenamiento
+
+00:17:10.060 --> 00:17:11.560
+y lo protege mientras se muestra sistemas.
+
+00:17:12.280 --> 00:17:14.840
+Pero ¿qué sucede en el momento en que la CPU realmente trabaja en esos datos?
+
+00:17:15.400 --> 00:17:16.520
+Ahí es donde entra el tercer candado.
+
+00:17:16.900 --> 00:17:19.520
+Como su computación confidencial crea un enclave protegido
+
+00:17:19.520 --> 00:17:21.880
+dentro del procesador encerrado en una habitación
+
+00:17:21.880 --> 00:17:24.060
+donde el resto de la plataforma simplemente no puede mirar.
+
+00:17:24.060 --> 00:17:27.240
+Incluso el sistema operativo host queda bloqueado mientras se realiza el trabajo.
+
+00:17:27.880 --> 00:17:28.700
+Así es como puede empezar.
+
+00:17:29.180 --> 00:17:32.140
+Elige una carga de trabajo o una aplicación que guarde información privada en la memoria
+
+00:17:32.140 --> 00:17:34.640
+y decide si una VM confidencial o un contenedor confidencial
+
+00:17:34.640 --> 00:17:36.060
+se adapta a cómo se ejecuta esa aplicación.
+
+00:17:36.580 --> 00:17:38.380
+Conecte la certificación y sus claves de cifrado
+
+00:17:38.380 --> 00:17:40.040
+para que la carga de trabajo pruebe su identidad
+
+00:17:40.040 --> 00:17:41.920
+antes de recibir las claves para desbloquear los datos.
+
+00:17:42.820 --> 00:17:44.220
+Mantenga el resto de su seguridad en su lugar.
+
+00:17:44.680 --> 00:17:45.680
+Aún necesita EntraID,
+
+00:17:45.920 --> 00:17:46.760
+permisos cuidadosos,
+
+00:17:46.860 --> 00:17:47.320
+monitoreo,
+
+00:17:47.460 --> 00:17:47.720
+parches,
+
+00:17:47.840 --> 00:17:49.100
+respaldos y código seguro.
+
+00:17:49.100 --> 00:17:52.180
+Un entorno de ejecución confiable protege a una parte del sistema,
+
+00:17:52.320 --> 00:17:53.600
+no cada decisión en torno a él.
+
+00:17:54.560 --> 00:17:55.600
+Para su próxima revisión,
+
+00:17:55.700 --> 00:17:56.700
+haga una pregunta sencilla.
+
+00:17:57.400 --> 00:17:59.600
+Mientras esta carga de trabajo procesa datos confidenciales,
+
+00:17:59.660 --> 00:18:01.280
+¿quién puede verlos realmente dentro de la memoria?
+
+00:18:01.740 --> 00:18:02.760
+Una vez que responda eso,
+
+00:18:03.000 --> 00:18:04.580
+estará listo para continuar con Azure Key Vault
+
+00:18:04.580 --> 00:18:05.900
+y claves administradas por el cliente
+
+00:18:05.900 --> 00:18:07.380
+porque el control de la clave de cifrado decide
+
+00:18:07.380 --> 00:18:08.580
+quién puede desbloquear los datos.
+
+00:18:08.580 --> 00:18:09.580
+¡Gracias!
+
+00:18:09.580 --> 00:18:10.580
+¡Gracias!
+
+00:18:10.580 --> 00:18:11.580
+¡Gracias!

@@ -1,0 +1,655 @@
+WEBVTT
+
+00:00:00.380 --> 00:00:06.060
+Willkommen beim M3356FM Podcast, wo wir Menschen, Ideen und Technologien erforschen, die die Zukunft der Arbeit gestalten.
+
+00:00:06.700 --> 00:00:09.440
+Jeder mit einem Laptop kann E-Mails versenden, die so tun, als kämen sie von ihrem Unternehmen.
+
+00:00:09.700 --> 00:00:13.760
+Das E-Mail-System, auf das wir alle vertrauen, wurde entwickelt, um Nachrichten zu übertragen, nicht um den Absender zu prüfen.
+
+00:00:14.620 --> 00:00:18.520
+So kann eine gefälschte Rechnung oder eine Nachricht von Ihrem Chef in einem echten Posteingang landen und Ihr Name steht drauf.
+
+00:00:18.940 --> 00:00:21.420
+Drei Einträge in Ihrem DNS schließen diese Lücke lautlos.
+
+00:00:21.660 --> 00:00:24.240
+Doch eine überraschende Anzahl von Unternehmen richtet nur einen davon ein.
+
+00:00:24.240 --> 00:00:31.080
+Willkommen beim M3355FM Podcast, wo wir Menschen, Ideen und Technologien erforschen, die die Zukunft der Arbeit gestalten.
+
+00:00:32.020 --> 00:00:37.800
+In den nächsten Minuten schauen wir uns SPF, DKIM und D-Mark verständlich an, damit Fremde nie wieder unter ihrem Firmennamen auftreten können.
+
+00:00:38.960 --> 00:00:40.480
+Warum kann jeder E-Mails in ihrem Namen versenden?
+
+00:00:41.200 --> 00:00:43.120
+E-Mail wurde für eine Welt erfunden, in der jedem vertraute.
+
+00:00:43.500 --> 00:00:49.280
+Das System, das unsere Nachrichten übermittelt, bekannt als SMTP, hat keine eingebaute Methode, um zu beweisen, wer der Absender wirklich ist.
+
+00:00:49.280 --> 00:00:57.780
+Das war eine faire Annahme in den frühen Tagen, als wenige Universitäten Daten austauschten, doch es wurde zu einem ernsten Problem, als E-Mails die Geschäftswelt eroberten.
+
+00:00:59.100 --> 00:01:03.300
+Jede Nachricht trägt tatsächlich zwei verschiedene Absenderadressen und dieses Detail überrascht die meisten Menschen.
+
+00:01:04.400 --> 00:01:10.060
+Die eine ist die verborgene Adresse, die Server im Hintergrund zur Weiterleitung nutzen, die andere ist die von Zeile, die wir im Posteingang sehen.
+
+00:01:11.200 --> 00:01:13.020
+Nicht zwingt diese beiden Adressen dazu, übereinzustimmen.
+
+00:01:13.020 --> 00:01:19.600
+In der eigenen Dokumentation von Microsoft gibt es ein Beispiel, bei dem die verborgene Adresse auf eine Domain verweist, während die von Zeile den Namen aller Bank zeigt.
+
+00:01:19.760 --> 00:01:24.160
+Und die Nachricht ist eine vollkommen gültige E-Mail, äh, stellen Sie sich die Nachricht vor, den Ihren Posteingang an.
+
+00:01:24.600 --> 00:01:29.540
+Sie trägt das Logo Ihres Unternehmens, den Namen Ihres Vorgesetzten und die Aufforderung, eine Zahlung noch vor Tagesende zu bestätigen.
+
+00:01:30.340 --> 00:01:37.000
+Nichts auf dem Bildschirm verrät Ihnen, dass sie von einem Fremden vom anderen Ende der Welt stammt, weil nur der Teil gefälscht wurde, den Ihre E-Mail-App Ihnen zuerst anzeigt.
+
+00:01:37.660 --> 00:01:42.240
+Diese Lücke nennt die Branche Spoofing und sie befeuert einige sehr kostspielige Verbrechen.
+
+00:01:43.340 --> 00:01:44.560
+Business E-Mail Compromise.
+
+00:01:44.920 --> 00:01:46.160
+Oft BIC abgekürzt.
+
+00:01:46.500 --> 00:01:52.100
+Passiert, wenn ein Krimineller eine falsche Identität nutzt, um ein Finanzteam dazu zu bringen, eine Rechnung zu bezahlen oder Bankdaten zu ändern.
+
+00:01:53.100 --> 00:02:00.000
+Das Internet Crime Complaint Center des FBI verzeichnete in einem einzigen Jahr Verluste von über drei Milliarden Dollar und die Kriminellen brauchen nur eine einzige Antwort.
+
+00:02:01.140 --> 00:02:03.000
+Drei Standards wurden entwickelt, um diese Lücke zu schließen.
+
+00:02:03.400 --> 00:02:05.540
+Sie wurden konzipiert, um als Team und nicht einzeln zu arbeiten.
+
+00:02:06.080 --> 00:02:07.460
+SPF prüft, wer senden darf.
+
+00:02:07.540 --> 00:02:09.540
+DKM prüft, ob die Nachricht unterwegs verändert wurde.
+
+00:02:09.660 --> 00:02:12.780
+Und D-Mark verknüpft diese beiden Prüfungen mit dem Namen, den die Leute tatsächlich sehen.
+
+00:02:13.540 --> 00:02:14.400
+Wir beginnen mit dem ersten.
+
+00:02:15.340 --> 00:02:16.920
+SPF, die Gästeliste für ihre Domain.
+
+00:02:17.600 --> 00:02:22.520
+SPF steht für Sender Policy Framework und am besten stellt man es sich wie eine Gästeliste am Eingang eines Clubs vor.
+
+00:02:22.520 --> 00:02:27.640
+Der Eigentümer einer Domain veröffentlicht eine öffentliche Liste der Server, die berechtigt sind, in ihrem Namen E-Mails zu versenden.
+
+00:02:28.260 --> 00:02:35.200
+Wenn eine Nachricht eintrifft, prüft der empfangende Server die Adresse des Absenders anhand dieser Liste und alles, was nicht auf der Liste steht, wird als verdächtig markiert, wird als verdächtig markiert.
+
+00:02:35.720 --> 00:02:38.800
+Diese Liste liegt im DNS, das eigentlich nur das öffentliche Adressbuch des Internets ist.
+
+00:02:39.340 --> 00:02:41.080
+Jeder kann sie lesen und genau das ist der Punkt.
+
+00:02:41.740 --> 00:02:45.760
+Das Vertrauen ist einseitig, weil die Regel im Voraus für die ganze Welt sichtbar veröffentlicht wurde.
+
+00:02:46.480 --> 00:02:50.400
+SPF ist eine Domain, die öffentlich erklärt, hier ist genau derjenige, der in meinem Namen sprechen darf.
+
+00:02:50.860 --> 00:02:52.260
+Das Ende der Liste enthält die Entscheidung.
+
+00:02:53.140 --> 00:02:59.980
+Wenn ihr Eintrag mit einem Hardfail endet, geschrieben als Minuszeichen, dann dem Wort ALLE sollte E-Mail von jedem nicht gelisteten Server direkt abgelehnt werden.
+
+00:03:00.860 --> 00:03:08.300
+Endet er mit einem Softfail, der wie eine Tilde aussieht, gefolgt von ALLE, sollte die E-Mail zwar akzeptiert, aber mit Misstrauen behandelt werden, während sie ihre Konfiguration fertigstellen.
+
+00:03:09.000 --> 00:03:12.060
+Die meisten fangen mit dem Softfail an und das ist ein vernünftiger Startpunkt.
+
+00:03:12.780 --> 00:03:14.680
+Ein weiteres Detail erklärt, warum viele E-Mails nicht ankommen.
+
+00:03:14.680 --> 00:03:23.720
+SPF erlaubt höchstens 10 zusätzliche DNS-Abfragen, wenn ein empfangender Server ihren Eintrag durcharbeitet und jeder Dienst, den sie hinzufügen, wie ein Marketing-Tool oder ein Helpdesk, zehrt von diesem Budget.
+
+00:03:24.340 --> 00:03:26.180
+Überschreiten sie 10, schlägt die gesamte Prüfung fehl.
+
+00:03:26.780 --> 00:03:31.840
+Fast 5% der Domains, die SPF verwenden, haben diese Grenze laut einer umfassenden Untersuchung von Millionen von Domains überschritten.
+
+00:03:32.360 --> 00:03:33.580
+Die größere Einschränkung ist diese.
+
+00:03:34.280 --> 00:03:38.240
+SPF prüft nur die versteckte Umschlagadresse und ignoriert die Fundseile, die der Empfänger tatsächlich sieht.
+
+00:03:38.720 --> 00:03:43.420
+Es bricht zudem immer dann zusammen, wenn E-Mails weitergeleitet werden, da der weiterleitende Server nie auf der ursprünglichen Gästeliste stand.
+
+00:03:43.420 --> 00:03:47.600
+Eine Gästeliste allein kann sie nicht schützen, daher brauchen sie auch eine Möglichkeit, der Nachricht selbst zu beweisen.
+
+00:03:49.100 --> 00:03:50.900
+DKIM, das manipulationssichere Siegel.
+
+00:03:51.680 --> 00:03:55.660
+DKIM steht für Domain Keys Identified Mail und es funktioniert wie ein Wachssiegel auf einem Brief.
+
+00:03:56.580 --> 00:03:59.860
+Wenn ihr Mail-Server eine Nachricht sendet, versieht er sie mit einer digitalen Signatur.
+
+00:04:00.620 --> 00:04:04.280
+Beim Empfang prüft der Server diese Signatur, um zu beweisen, dass unterwegs nichts verändert wurde.
+
+00:04:04.760 --> 00:04:06.860
+Wenn auch nur ein einziges Zeichen bewegt wurde, bricht das Siegel.
+
+00:04:06.860 --> 00:04:14.120
+Die Signatur umfasst die wichtigsten Teile einer Nachricht, einschließlich Feldern wie der Betreffzeile, der Absenderadresse sowie dem Nachrichtentext selbst.
+
+00:04:15.500 --> 00:04:17.540
+Ändert man einen dieser Teile, passt das Siegel nicht mehr.
+
+00:04:18.300 --> 00:04:21.000
+Das macht DKIM zu einem Integritätsnachweis und nicht nur zu einem Versprechen.
+
+00:04:21.680 --> 00:04:23.200
+Der Clou liegt in der Funktionsweise der Schlüssel.
+
+00:04:23.200 --> 00:04:30.040
+Der sendende Server signiert die Nachricht mit einem privaten Schlüssel, der ihn nie verlässt, während der passende öffentliche Schlüssel im DNS für jeden zur Prüfung veröffentlicht wird.
+
+00:04:30.860 --> 00:04:36.220
+Es ist dasselbe Prinzip wie bei einem Wachssiegel, das nur eine Person anbringen kann, gepaart mit einem öffentlichen Bild, wie dieses Siegel aussehen sollte.
+
+00:04:36.800 --> 00:04:38.820
+Niemand kann das Siegel fälschen, aber jeder kann es verifizieren.
+
+00:04:39.160 --> 00:04:42.040
+Hier ist DKIM dem SBF überlegen, der das Siegel mit der Nachricht mitreißt.
+
+00:04:42.440 --> 00:04:45.360
+Es übersteht normalerweise das Weiterleiten, also genau den Vorgang einem SBF-Scheit.
+
+00:04:45.760 --> 00:04:48.820
+Diese Stärke macht DKIM zum stillen Arbeitstier der E-Mail-Sicherheit.
+
+00:04:49.500 --> 00:04:51.560
+Eine Einschränkung führt direkt zum dritten Stand ab.
+
+00:04:51.560 --> 00:04:55.920
+DKIM kümmert sich nicht darum, ob die Domain, die die Nachricht signiert hat, mit dem Namen übereinstimmt, den dem Feinsteigen sieht.
+
+00:04:56.300 --> 00:05:00.200
+Ein Grineller kann eine Nachricht mit seiner eigenen Domain signieren und in der Absenderzeile dennoch ihr Unternehmen anzahlt.
+
+00:05:00.300 --> 00:05:02.100
+Das Siegel ist also echt, aber es besiegelt den falschen Namen.
+
+00:05:02.460 --> 00:05:05.440
+In Microsoft 365 bereits eine nützliche Standardeinstellung aktiv.
+
+00:05:05.900 --> 00:05:09.200
+Mails, die von ihrer Microsoft.com-Standardadresse gesendet werden, werden automatisch signiert.
+
+00:05:09.520 --> 00:05:13.880
+Ihre benutzerdefinierte Domain, die ihren Firmennamen trägt, wird erst signiert, wenn sie DKIM selbst aktivieren.
+
+00:05:14.320 --> 00:05:16.500
+Und das ist ein Schalter, den viele Administratoren niemals umlegen.
+
+00:05:16.500 --> 00:05:20.300
+Ein perfektes Siegel für den falschen Namen wirkt immer noch absolut vertrauenswürdig.
+
+00:05:20.300 --> 00:05:22.460
+Und genau dieses Problem soll DMARC je lösen.
+
+00:05:22.760 --> 00:05:23.040
+Lösen.
+
+00:05:24.060 --> 00:05:30.920
+DMARC steht für Domain-Based Message Authentication Reporting and Conformance, was ein ziemlicher Zungenbrecher ist.
+
+00:05:31.100 --> 00:05:31.740
+Was ein ziemlicher Zungenbrecher ist.
+
+00:05:31.940 --> 00:05:33.260
+Stellen Sie sich also einfach für den Schiedsrichter vor.
+
+00:05:33.600 --> 00:05:40.000
+Seine einzige Aufgabe ist es zu prüfen, ob die Domain, die SPF oder DKIM bestanden hat, tatsächlich mit der Domain übereinstimmt, die der Empfänger in der Absenderzeile sieht.
+
+00:05:40.560 --> 00:05:42.700
+Dieses Konzept der Übereinstimmung hat einen Namen, nennen Sie Leimen.
+
+00:05:42.700 --> 00:05:44.760
+Das Überraschende ist, was DMARC eigentlich tut.
+
+00:05:45.180 --> 00:05:46.640
+Es führt keine eigene Prüfung der Nachricht durch.
+
+00:05:47.120 --> 00:05:52.160
+Stattdessen nimmt es die Ergebnisse von SPF und DKIM, vergleicht sie mit dem sichtbaren Namen und wendet dann eine Regel an.
+
+00:05:52.900 --> 00:05:57.620
+Eine Nachricht besteht DMARC, wenn mindestens eine dieser beiden Prüfungen erfolgreich ist und mit der Absender Domain übereinstimmt.
+
+00:05:57.700 --> 00:05:59.240
+Sie schlägt nur fehl, wenn beide nicht übereinstimmen.
+
+00:05:59.700 --> 00:06:01.160
+Allignment ist wichtig, wegen dessen wir sie blockieren.
+
+00:06:01.600 --> 00:06:06.480
+Ohne dieses kann ein krimineller SPF mit einer eigenen Domain bestehen, während er dem Empfänger den Namen ihres Unternehmens anzeigt.
+
+00:06:06.920 --> 00:06:11.060
+SPF würde freudig einen Erfolg melden und die Person, die die Nachricht liest, würde nie den Unterschied bemerken.
+
+00:06:11.580 --> 00:06:14.740
+Allignment ist die Brücke, die die unsichtbaren Prüfungen mit dem Namen verbindet, den man sehen kann.
+
+00:06:15.360 --> 00:06:17.740
+Ein DMARC-Eintrag leistet zudem mehr Arbeit als seine Verwandten.
+
+00:06:18.400 --> 00:06:24.080
+Ein einziger Eintrag auf ihrer Hauptdomain deckt standardmäßig alle Subdomains ab, es sei denn, sie legen bewusst einen separaten für eine Subdomain fest.
+
+00:06:24.920 --> 00:06:27.420
+SPF und DKIM verhalten sich nicht so was für viel Verwirrung sorgt.
+
+00:06:27.420 --> 00:06:34.020
+Eine Domain sollte außerdem genau einen DMARC-Eintrag veröffentlichen, da zwei Einträge Empfänger dazu veranlassen könnten, gar keine Richtlinie anzuwenden.
+
+00:06:34.500 --> 00:06:36.240
+Jetzt ergeben die drei Teile als letztendlichen Sinn.
+
+00:06:36.740 --> 00:06:42.320
+SPF bestimmt, wer senden darf, DKIM beweist, dass die Nachricht nicht verändert wurde und DMARC verknüpft beide Prüfungen mit dem Namen, den die Leute tatsächlich sehen.
+
+00:06:42.900 --> 00:06:45.400
+Als nächstes sehen wir uns an, wie diese Einträge aussehen, wenn man sie aufschreibt.
+
+00:06:46.320 --> 00:06:47.600
+Wie die Einträge tatsächlich aussehen?
+
+00:06:48.100 --> 00:06:51.800
+Nun zum konkreten Teil, denn diese Einträge sind weitaus weniger beängstigend, als sie klingen.
+
+00:06:52.280 --> 00:06:57.400
+Betrachten Sie DNS als das öffentliche Telefonbuch des Internets und ein TXT-Eintrag als eine kurze Notiz, die Sie an Ihre Domain anbringen.
+
+00:06:57.420 --> 00:06:58.180
+Damit jeder sie lesen kann.
+
+00:06:58.840 --> 00:07:01.840
+Alle drei Standards sind lediglich öffentliche Notizen plus ein paar Zeiger.
+
+00:07:02.520 --> 00:07:04.120
+SPF liegt an der Wurzel Ihrer Domain.
+
+00:07:05.100 --> 00:07:11.900
+Ein typischer Microsoft 365 Eintrag beginnt mit einer Versionskennung, enthält einen Microsofts eigenen Sendedienst und endet mit der Entscheidung, über die wir gesprochen haben.
+
+00:07:12.980 --> 00:07:17.400
+Liest man ihn laut vor, bedeutet er, dass nur E-Mails von Microsoft 365 erlaubt sind und alles andere fehlschlägt.
+
+00:07:17.660 --> 00:07:19.920
+Es ist die gesamte Gästeliste, zusammengefasst in eine Zeile.
+
+00:07:20.400 --> 00:07:23.080
+DKIM wird im Microsoft 365 etwas anders veröffentlicht.
+
+00:07:23.080 --> 00:07:29.860
+Statt einer Notiz erstellen Sie zwei Zeiger namens Selektor 1 und Selektor 2, die beide auf den Signaturdienst von Microsoft verweisen.
+
+00:07:31.100 --> 00:07:35.560
+Jeweils nur einer ist aktiv und der zweite existiert, damit Sie Ihre Schlüssel später ohne Ausfallzeiten wechseln können.
+
+00:07:35.880 --> 00:07:40.720
+Äh, ein sehr häufiger Fehler ist es, nur den ersten Zeiger zu veröffentlichen, da Microsoft 365 beide erwartet.
+
+00:07:40.720 --> 00:07:47.880
+DMART befindet sich an einer speziellen Adresse, die mit einem Unterstrich gefolgt vom Wort D-Mark beginnt und der Eintrag startet immer mit einer eigenen Versionskennung.
+
+00:07:49.180 --> 00:07:53.760
+Eine einfache Startversion enthält die Version 1, die Richtlinie non und eine E-Mail-Adresse für die Berichte.
+
+00:07:54.420 --> 00:07:56.620
+Liest man das von links nach rechts, erzählt es eine kleine Geschichte.
+
+00:07:56.620 --> 00:08:04.360
+Der erste Teil besagt, dass dies ein D-Marks-Eintrag ist, der zweite Teil bestimmt das Vorgehen bei einer fehlerhaften Nachricht, was vorerst nichts ist und der dritte Teil legt fest, wohin die Nachweise gesendet werden sollen.
+
+00:08:05.220 --> 00:08:09.060
+Wenn Sie eine Sache aus diesem Abschnitt mitnehmen, dann die, dass dies ganz normale öffentliche Notizen sind.
+
+00:08:09.500 --> 00:08:12.340
+Es gibt keinen Geheimschlüssel, den man sich merken muss und keine Software, die man installieren muss.
+
+00:08:12.960 --> 00:08:17.780
+Sie fügen ein paar Zeilen zum DNS Ihrer Domain hinzu und von diesem Moment an kann das gesamte Internet Ihre E-Mails für Sie überprüfen.
+
+00:08:18.280 --> 00:08:20.140
+Lern Quarantin und Reject einfach erklärt.
+
+00:08:20.140 --> 00:08:26.580
+Der wichtigste Teil eines D-Marks-Eintrags ist die Richtlinie, geschrieben als pps-gleich-u und sie gibt es in drei Varianten.
+
+00:08:27.400 --> 00:08:30.720
+Sie bestimmt, was jeder empfangene Server tun soll, wenn eine Nachricht Ihrer Prüfung nicht besteht.
+
+00:08:31.660 --> 00:08:34.360
+Diese eine Entscheidung legt fest, wie stark sich Ihre Domain verteidigt.
+
+00:08:35.040 --> 00:08:40.620
+Die erste Option ist nunne. Dies ist der reine Überwachungsmodus, der Empfänger anweist, keine Maßnahmen zu ergreifen und Ihnen nur die Berichte zu senden.
+
+00:08:40.620 --> 00:08:47.720
+Das klingt nutzlos, ist aber der wertvollste Schritt im gesamten Prozess, da es Ihnen jeden Dienstzeit der Mails unter Ihrem Domain-Namen versendet, bevor Sie etwas blockieren.
+
+00:08:48.920 --> 00:08:50.000
+Die zweite Option ist Quarantin.
+
+00:08:50.500 --> 00:08:56.080
+Dies weist Empfänger an, die Nachricht zu akzeptieren, sie aber als verdächtig zu behandeln, was meist bedeutet, dass sie im Junk-Ordner landet oder markiert wird.
+
+00:08:56.420 --> 00:08:59.380
+Es ist ein Mittelweg, der einen kleinen Fehler durchlässt, ohne dass die Nachricht verloren geht.
+
+00:09:00.300 --> 00:09:01.340
+Die dritte Option ist Reject.
+
+00:09:01.780 --> 00:09:06.060
+Mit dieser Einstellung lehnen Empfänger die Nachricht direkt ab, was in der Praxis bedeutet, dass sie meist verworfen wird.
+
+00:09:06.480 --> 00:09:07.960
+Reject ist das Ziel, das Sie erreichen wollen.
+
+00:09:08.160 --> 00:09:10.920
+Aber es ist auch das, das Sie am schnellsten bestraft, wenn Sie zu früh dorthin wechseln.
+
+00:09:11.340 --> 00:09:13.120
+Zwei kleinere Stellschrauben ergänzen die Richtlinie.
+
+00:09:13.120 --> 00:09:19.840
+Eine legt den Prozentsatz der fehlerhaften Mails fest, auf die die Richtlinie angewendet wird, was Test bei 10% dann 25% ermöglicht, bevor man sich voll festlegt.
+
+00:09:20.260 --> 00:09:21.940
+Die andere steuert, wie strikt der Abgleich sein muss.
+
+00:09:22.180 --> 00:09:24.780
+Standardmäßig dürfen Subdomains mit ihrer Hauptdomain übereinstimmen.
+
+00:09:24.780 --> 00:09:27.900
+Die meisten Anfänger können diese Einstellung so lassen.
+
+00:09:28.140 --> 00:09:31.320
+Nonne ist ein Wachturm, Quarantin ein Warnschild und Reject eine verschlossene Tür.
+
+00:09:32.140 --> 00:09:35.420
+Die Kunst besteht nicht darin, die strengste Richtlinie zu wählen, sondern zu wissen, wann man zur nächsten übergeht.
+
+00:09:36.400 --> 00:09:37.600
+Die Berichte, die Ihnen sagen, was passiert.
+
+00:09:38.200 --> 00:09:41.720
+Eine Richtlinie ohne Einblick ist nur ein Rätselraten, weshalb der Maxine Berichte per E-Mail senden kann.
+
+00:09:42.160 --> 00:09:44.200
+Es gibt zwei Arten, die sehr unterschiedliche Zwecke erfüllen.
+
+00:09:44.620 --> 00:09:45.980
+Der erste ist der aggregierte Bericht.
+
+00:09:46.340 --> 00:09:47.280
+Und er ist der wichtigste.
+
+00:09:48.120 --> 00:09:52.920
+Empfangende Server senden Ihnen nach einem Zeitplan meist einmal täglich als komprimierte Datei, die alles zusammenfasst, was Sie gesehen haben.
+
+00:09:52.920 --> 00:09:58.700
+Darin Sie, welcher Server-Mails im Namen Ihrer Domain gesendet hat, ob der Test bestanden oder nicht bestanden wurde und welche Maßnahme ergriffen wurde.
+
+00:09:59.440 --> 00:10:02.980
+So entdecken Sie das Gehaltssystem oder das Marketing-Tool, bei dem Sie vergessen hatten, dass es Mails in Ihrem Namen versendet.
+
+00:10:03.800 --> 00:10:09.100
+Der zweite ist der forensische Bericht, der fast unmittelbar nach einem einzelnen Fehler eintrifft, ähnlich wie eine Unzustellbarkeitsmeldung.
+
+00:10:09.780 --> 00:10:13.120
+Er kann helfen, ein spezifisches Problem einzugrenzen, erzeugt aber auch oft viel Rauschen.
+
+00:10:13.660 --> 00:10:16.960
+Microsoft 365 behandelt diese beiden sehr unterschiedlich und das sollte man wissen.
+
+00:10:17.640 --> 00:10:22.700
+Microsoft 365 sendet aggregierte Berichte an die von Ihnen festgelegte Adresse, aber forensische Berichte sendet es nie, selbst wenn Sie darum bitten.
+
+00:10:23.400 --> 00:10:25.840
+Wenn Sie auf den zweiten Typ warten, werden Sie ewig warten.
+
+00:10:26.960 --> 00:10:28.920
+Berichte zeigen Ihnen auch die andere Seite der Geschichte.
+
+00:10:29.620 --> 00:10:34.100
+Wenn ein Fremder versucht, E-Mails unter Ihrem Domainnamen zu versenden, protokolliert der Empfang des Server diesen Versuch ebenfalls.
+
+00:10:34.580 --> 00:10:38.220
+So offenbaren Ihre Berichte sowohl Ihrer legitimen Absender als auch die Nachahmer, die sich als Sie ausgeben.
+
+00:10:38.840 --> 00:10:39.920
+Der praktische Rat ist einfach.
+
+00:10:40.600 --> 00:10:47.900
+Senden Sie Ihre Berichte an ein freigegebenes Postfach statt an den Posteingang einer Person, damit Sie nicht verschwinden, wenn jemand im Urlaub ist, und prüfen Sie sie wöchentlich, während Sie beginnen.
+
+00:10:48.420 --> 00:10:51.980
+Achten Sie auf ein klares Signal, wenn ein legitimer Absender als Fehler angezeigt wird.
+
+00:10:53.200 --> 00:10:54.960
+Die richtige Reihenfolge für die Einführung.
+
+00:10:55.320 --> 00:11:01.640
+Wenn Sie sich eine Sache aus dieser ganzen Episode merken, dann die Reihenfolge, denn wer das in der falschen Reihenfolge angeht, blockiert oft seine eigenen E-Mails, ohne es zu merken.
+
+00:11:02.240 --> 00:11:05.260
+Die Schritte bauen aufeinander auf und das Überspringen entfernt das Sicherheitsnetz.
+
+00:11:05.720 --> 00:11:11.840
+Beginnen Sie mit SPF, veröffentlichen Sie einen Datensatz, der Ihre bekannten Absender auflistet, und schließen Sie ihn zunächst mit einem Soft-Fail statt mit einem Hard-Fail ab.
+
+00:11:11.840 --> 00:11:16.140
+Dieser Soft-Fail weist die Empfänger an, misstrauisch statt feindselig zu sein, was ihnen Spielraum gibt.
+
+00:11:16.260 --> 00:11:19.760
+Vergessene Absender zu finden, ohne deren Mails zu verlieren, ohne deren Mails zu verlieren.
+
+00:11:19.860 --> 00:11:20.660
+Aktivieren Sie dann DKI.
+
+00:11:21.080 --> 00:11:26.480
+In Microsoft-Reiter 65 bedeutet das, sowohl die Selektorzeiger in Ihrem DNS zu erstellen, als auch den Signierschalter in den Admin-Tools umzulegen.
+
+00:11:26.480 --> 00:11:34.700
+Googles eigene Empfehlung lautet, SPF und DKM mindestens 48 Stunden vor D-Mark einzurichten, damit sich alles gesetzt hat, bevor der Schiedsrichter eintrifft, dahintrifft.
+
+00:11:34.920 --> 00:11:36.920
+Fügen Sie nun D-Mark mit Nahen hinzu und beobachten Sie die Bildung.
+
+00:11:37.260 --> 00:11:40.140
+Google schlägt vor, diese Überwachungsphase etwa eine Woche lang beizubehalten.
+
+00:11:40.280 --> 00:11:43.540
+Das reicht meist aus, damit die täglichen Berichte jeden E-Mail-Strom aufzeigen, den sie senden.
+
+00:11:44.560 --> 00:11:47.740
+Dies ist die Phase, in der Sie Überraschungen beheben, nicht die Phase zur Durchsetzung von Regeln.
+
+00:11:48.340 --> 00:11:54.740
+Sobald die Berichte sauber aussehen, wechseln Sie zu Quarantin und verwenden Sie den Prozentregler, um den Druck schrittweise und nicht auf einmal zu erhöhen.
+
+00:11:54.740 --> 00:11:58.960
+Wenn Sie sicher sind, dass nichts Legitimes fehlt, schlägt, wechseln Sie zu Reject, wo der eigentliche Schutz liegt.
+
+00:11:59.480 --> 00:12:01.100
+Der Grund für diese Reihenfolge ist einfach.
+
+00:12:01.740 --> 00:12:04.340
+Jeder Schritt liefert Ihnen Informationen, die den nächsten Schritt sicherer machen.
+
+00:12:04.860 --> 00:12:09.480
+Wer Schritte überspringt, rät bei seinen eigenen E-Mail-Strömen und durch Raten landet eine echte Rechnung im Spam-Ordner.
+
+00:12:10.240 --> 00:12:11.540
+Eine letzte Gewohnheit sorgt für Sicherheit.
+
+00:12:11.920 --> 00:12:16.920
+Beginnen Sie mit einer Subdomäne mit geringem Volumen statt mit Ihrer Hauptdomäne und sparen Sie die am häufigsten genutzte für den Schluss auf.
+
+00:12:17.520 --> 00:12:20.920
+Falls Ihnen etwas schief geht, beschränkt sich der Schaden auf ein paar Nachrichten statt auf das ganze Unternehmen.
+
+00:12:20.920 --> 00:12:25.140
+Die Fehler über die Leute in Microsoft 365-Steuerplan
+
+00:12:25.140 --> 00:12:30.380
+Selbst bei der richtigen Reihenfolge gibt es ein paar Microsoft 365-Details, die fast jeden erwischen.
+
+00:12:30.640 --> 00:12:32.300
+Und jedes davon lässt eine Sicherheitslücke offen.
+
+00:12:32.600 --> 00:12:33.940
+Hier sind die Punkte, die man doppelt prüfen sollte.
+
+00:12:34.220 --> 00:12:37.280
+Der erste Fehler ist die Annahme, dass die eigene benutzerdefinierte Domain bereits e-Mail signiert.
+
+00:12:37.560 --> 00:12:38.340
+Das ist sie nämlich noch nicht.
+
+00:12:38.680 --> 00:12:42.140
+Microsoft 365 signiert die Standard.com-Domain automatisch,
+
+00:12:42.140 --> 00:12:45.560
+aber Ihre eigene Marke bleibt unsigniert, bis Sie DKM selbst aktivieren und viele Tenants.
+
+00:12:45.940 --> 00:12:47.240
+Tun das nie und viele Tenants.
+
+00:12:47.240 --> 00:12:50.400
+Der nächste Punkt ist die Veröffentlichung von nur einem der beiden DKM-Einträge.
+
+00:12:50.820 --> 00:12:55.200
+Microsoft 365 erwartet beide Selektor-Einträge und ein fehlender zweiter ist einer der häufigsten Gründe,
+
+00:12:55.320 --> 00:12:56.820
+warum eine Domain als unsigniert angezeigt wird.
+
+00:12:57.440 --> 00:12:59.740
+Dann gibt es eine DNS-Einstellung, die alles zunichte machen kann.
+
+00:13:00.120 --> 00:13:05.120
+Wenn Ihr DNS bei Cloudflare gehostet wird, muss der orangefarbene Proxy-Schalter für diese DKM-Einträge deaktiviert sein,
+
+00:13:05.360 --> 00:13:08.340
+da eine Proxy-Abfrage woanders hinführt und die Signatur nie verifiziert werden kann.
+
+00:13:08.700 --> 00:13:11.760
+Die vierte Falle ist die Veröffentlichung von zwei DMAC-Einträgen für dieselbe Domain.
+
+00:13:12.260 --> 00:13:15.320
+Das klingt harmlos, kann aber dazu führen, dass Empfänger gar keine Richtlinie anwenden,
+
+00:13:15.320 --> 00:13:17.320
+wodurch sie sich geschützt fühlen, obwohl sie es nicht sind.
+
+00:13:18.200 --> 00:13:19.800
+Eine Domain sollte genau einen Eintrag haben.
+
+00:13:20.220 --> 00:13:21.920
+Viele Teams bleiben bei neu stehender Betrachtung als Erlebnis.
+
+00:13:22.560 --> 00:13:25.100
+Überwachung ist kein Schutz und die Daten zeigen, wie verbreitet das ist.
+
+00:13:25.700 --> 00:13:27.700
+Von den Millionen Domains, die überhaupt DMAC veröffentlicht haben,
+
+00:13:27.780 --> 00:13:30.280
+befinden sich die meisten noch im reichsten, noch im reinen Überwachungsmodus.
+
+00:13:30.720 --> 00:13:32.860
+Achten Sie auf die Tools, die in Ihrem Namen E-Mails versenden.
+
+00:13:33.480 --> 00:13:37.360
+Eine Marketingplattform, ein Headdesk oder ein Abrechnungssystem versenden alle in Ihrem Namen.
+
+00:13:37.700 --> 00:13:40.740
+Und jedes muss autorisiert sein, sonst füllen sich Ihre Berichte mit Fehlern.
+
+00:13:41.600 --> 00:13:43.920
+Die letzte Falle besteht darin, dies als einmalige Aufgabe zu betreiben.
+
+00:13:43.920 --> 00:13:48.460
+Neue Dienste kommen hinzu, alte werden eingestellt und Signaturschlüssel sollten regelmäßig gewechselt werden.
+
+00:13:48.860 --> 00:13:52.140
+Eine Domain, die letztes Jahr sauber war, kann also mit der Zeit ihre Form verlieren.
+
+00:13:53.100 --> 00:13:54.460
+Eine Zusammenfassung und eine Frage an Sie.
+
+00:13:54.900 --> 00:13:56.580
+Das gesamte Konzept lässt sich in wenigen setzen.
+
+00:13:57.040 --> 00:13:59.220
+SPF ist die Gästeliste derjenigen, die in Ihrem Namen versenden.
+
+00:13:59.720 --> 00:14:02.160
+DKM ist das Siegel, das beweist, dass die Nachricht nicht verändert wurde.
+
+00:14:02.240 --> 00:14:05.380
+Und DMAC ist die Regel, die beide Prüfungen mit dem Namen verknüpft, den die Leute tatsächlich sehen.
+
+00:14:06.380 --> 00:14:08.100
+Für sich genommen hat jeder dieser Punkte eine Lücke,
+
+00:14:08.100 --> 00:14:11.460
+aber zusammen schließen Sie die Schwachstelle durch die Fremde den Namen Ihres Unternehmens und es brauchen können.
+
+00:14:11.460 --> 00:14:13.600
+Wenn Sie mehr praktische Analysen wie diese wünschen,
+
+00:14:13.820 --> 00:14:17.900
+abonnieren Sie M365FM, um die Tools und die Denkweise zu meistern, die die Zukunft der Arbeit prägen.
+
+00:14:18.300 --> 00:14:19.480
+Ich hinterlasse Ihnen eine letzte Frage.
+
+00:14:19.840 --> 00:14:23.020
+Wenn heute jemand nachsehen würde, welche Absender dürfen E-Mails als Ihre Domain versenden?
+
+00:14:23.300 --> 00:14:24.520
+Und kennen Sie tatsächlich jeden Einzelnen davon?

@@ -1,0 +1,8662 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.740
+Twój Dataverse to baza danych. To założenie, z którym nadal pracuje większość organizacji, ale w rzeczywistości to założenie jest błędne.
+
+00:00:07.020 --> 00:00:16.380
+Dataverse staje się czymś zupełnie innym. Przekształca się w warstwę orkiestracji, silnik kontekstowy i tkankę łączną między systemami, a i a wszystkim, co zna Twoja organizacja.
+
+00:00:16.620 --> 00:00:25.860
+Większość organizacji jeszcze nie zauważyła tej zmiany. Nadal tworzą niestandardowe rapery API, aby łączyć systemy w taki sam sposób jak 5 lat temu, gdzie tworzy się konektor, a następnie utrzymuje go w nieskończoność.
+
+00:00:25.860 --> 00:00:31.600
+Ten model działał, gdy integracja była problemem typu punkt-punkt, ale a i zmienia wszystko. Oto, co dzieje się teraz.
+
+00:00:31.880 --> 00:00:38.980
+Organizacje odkrywają, że niestandardowe konektory, które stworzyły te, które uważały za rozwiązujące ich problem z integracją, w rzeczywistości stają się wąskim gardłem.
+
+00:00:39.200 --> 00:00:44.480
+Każde nowe narzędzie, a i oznacza zbudowanie nowej integracji, a każda nowa platforma oznacza przepisanie logiki konektora.
+
+00:00:44.680 --> 00:00:51.700
+Koszty utrzymania stale rosną, a nikt nie prowadzi statystyk. Pod koniec tego odcinka zrozumiesz, dlaczego niestandardowa integracja staje się długiem technicznym.
+
+00:00:51.700 --> 00:00:56.060
+Zobaczysz, co ją zastępuje i będziesz dokładnie wiedział, co z tym zrobić w swojej organizacji.
+
+00:00:56.300 --> 00:00:59.440
+Model legacy, dlaczego niestandardowa integracja stała się domyślna.
+
+00:00:59.620 --> 00:01:02.940
+Cofnijmy się o 20 lat. Integracja była prawdziwym problemem.
+
+00:01:03.100 --> 00:01:08.440
+Tu mieliśmy SAP, tam Salesforce, a może jakiś starszy system mainframe, którego nikt już w pełni nie rozumiał.
+
+00:01:08.680 --> 00:01:10.780
+Żaden z tych systemów nie komunikował się ze sobą.
+
+00:01:11.120 --> 00:01:13.100
+Niestandardowe łączniki rozwiązywały ten problem.
+
+00:01:13.100 --> 00:01:17.940
+Programiści budowali mosty, pisząc Rapper API, dodając obsługę błędów i logikę ponawiania.
+
+00:01:18.160 --> 00:01:21.740
+Działało. Systemy komunikowały się, dane płynęły, a problemy były rozwiązywane.
+
+00:01:21.880 --> 00:01:23.240
+To nie było głupie rozwiązanie.
+
+00:01:23.500 --> 00:01:24.800
+Było pragmatyczne i konieczne.
+
+00:01:25.020 --> 00:01:29.340
+W świecie, w którym systemy budowano w izolacji, niestandardowa integracja była sposobem, w jaki wszystko działało razem.
+
+00:01:29.520 --> 00:01:32.340
+Ale model miał podstawę strukturalną, której nikt się nie spodziewał.
+
+00:01:32.440 --> 00:01:33.480
+Ta podstawa była taka.
+
+00:01:33.480 --> 00:01:40.680
+Każdy nowy system oznaczał nowy kod, każde nowe narzędzie, a i każda nowa platforma i każdy nowy odbiorca danych oznaczał stworzenie kolejnego niestandardowego łącznika.
+
+00:01:40.940 --> 00:01:47.200
+Trzeba było ponownie zaimplementować uwierzytelnianie, ponownie opracować schemat, a następnie przetestować go, udokumentować i utrzymywać na zawsze.
+
+00:01:47.380 --> 00:01:49.900
+Podatek od fragmentacji zaczął się po cichu kumulować.
+
+00:01:50.100 --> 00:01:54.500
+Do 2024 roku większość przedsiębiorstw stworzyła setki niestandardowych integracji.
+
+00:01:54.740 --> 00:01:56.620
+Nie stało się to celowo, po prostu się stało.
+
+00:01:56.840 --> 00:01:59.860
+Zespół potrzebował danych Salesforce, więc zbudował łącznik Salesforce.
+
+00:01:59.860 --> 00:02:04.480
+Następnie inny zespół potrzebował danych Salesforce połączonych z serwisenów, więc zbudował ten most.
+
+00:02:04.640 --> 00:02:08.380
+Następnie ktoś inny połączył wszystko z platformą Azure, a sieć niestandardowego kodu rosła.
+
+00:02:08.560 --> 00:02:10.040
+Każdy łącznik był obciążeniem.
+
+00:02:10.240 --> 00:02:13.120
+Każdy z nich miał zależności, których nikt w pełni nie udokumentował.
+
+00:02:13.340 --> 00:02:17.500
+Niektóre były utrzymywane, inne nie, a niektóre miały luki w zabezpieczeniach, o których nikt nie wiedział.
+
+00:02:17.720 --> 00:02:22.060
+Wraz z odejściem pracowników z organizacji, wiedza o tym, jak działają te łączniki, odchodziła wraz z nimi.
+
+00:02:22.300 --> 00:02:25.400
+Prawdziwym kosztem nie była początkowa wersja, ale podatek od utrzymania.
+
+00:02:25.400 --> 00:02:31.280
+Organizacje odkryły, że wydają 300% pierwotnego kosztu integracji na samoutrzymanie tych elementów przez dwa lata.
+
+00:02:31.620 --> 00:02:36.880
+Aktualizowały je po zmianach w systemach bazowych, naprawiały błędy, reagowały na problemy z bezpieczeństwem i łatały zależności.
+
+00:02:37.120 --> 00:02:38.260
+Ale oto, co jest ważne.
+
+00:02:38.500 --> 00:02:40.180
+Nikt nie postrzegał tego jako problemu.
+
+00:02:40.300 --> 00:02:41.820
+To była po prostu infrastruktura.
+
+00:02:42.000 --> 00:02:43.180
+Tak działała integracja.
+
+00:02:43.400 --> 00:02:45.960
+Tworzyło się łączniki, utrzymywało je i to było zadanie.
+
+00:02:46.200 --> 00:02:47.700
+Założenie zawsze było takie samo.
+
+00:02:47.940 --> 00:02:50.240
+Zbuduj raper API i utrzymuj go w nieskończoność.
+
+00:02:50.400 --> 00:02:54.420
+Jeśli potrzebowałeś nowej integracji, po prostu tworzyłeś kolejny raper i dodawałeś go do stosu.
+
+00:02:54.420 --> 00:02:59.060
+Działało to dobrze, gdy integracja była jednorazowym problemem, polegającym na połączeniu systemu, a z systemem B.
+
+00:02:59.160 --> 00:03:06.860
+Ale całkowicie się psuje, gdy łączysz jeden system z 50 różnymi narzędziami, a zwłaszcza gdy każde z tych narzędzi może zmienić swój interfejs w następnym kwartale i musisz działać szybko.
+
+00:03:07.000 --> 00:03:08.500
+To właśnie tutaj model się psuje.
+
+00:03:08.680 --> 00:03:09.940
+To tutaj wszystko się zmienia.
+
+00:03:10.180 --> 00:03:13.660
+Ujawniona wada, dlaczego niestandardowa integracja zawodzi w dużej skali.
+
+00:03:13.860 --> 00:03:17.220
+Teraz weź ten pojedynczy problem i skaluj go na całe przedsiębiorstwo.
+
+00:03:17.440 --> 00:03:23.620
+Masz 10 różnych systemów, takich jak SAP, Salesforce, ServiceNów i Azure, wraz ze starszymi aplikacjami i narzędziami Hrabia.
+
+00:03:23.620 --> 00:03:32.540
+Korzystając z niestandardowych łączników nie masz do rozwiązania tylko 10 problemów, ale w rzeczywistości masz 10 systemów pomnożonych przez każdy zespół, który potrzebuje tych danych, co tworzy ogromną sieć połączeń.
+
+00:03:32.700 --> 00:03:39.480
+Być może 3 zespoły korzystają z Salesforce, 5 innych potrzebuje SAP, a 2 kolejne chcą mieć dostęp w czasie rzeczywistym do magazynu danych.
+
+00:03:39.480 --> 00:03:44.220
+Matematyka szybko staje się brzydka, ponieważ nie budujesz jednego mostu do Salesforce, a 3.
+
+00:03:44.460 --> 00:03:51.380
+Zamiast jednego połączenia SAP zarządzasz pięcioma i nagle te 10 pierwotnych problemów przekształciło się w setki pojedynczych punktów awarii.
+
+00:03:51.520 --> 00:03:53.660
+Ale oto problem, o którym nikt nie mówi.
+
+00:03:53.880 --> 00:03:55.900
+Każdy z tych łączników jest nieco inny.
+
+00:03:56.120 --> 00:04:04.820
+Łącznik Salesforce zbudowany przez pierwszy zespół w niczym nie przypomina tego zbudowanego przez drugi, a obaj używają innej obsługi błędów, innych reguł bezpieczeństwa i innych założeń dotyczących danych.
+
+00:04:04.820 --> 00:04:09.100
+Jeśli luka w zabezpieczeniach zostanie znaleziona w jednym z nich, nie masz pojęcia, czy pozostałe są zagrożone.
+
+00:04:09.240 --> 00:04:14.920
+Kiedy system bazowy ulega zmianie, nie będziesz nawet wiedział, które łączniki są uszkodzone, dopóki nie zaczną zawodzić w trakcie produkcji.
+
+00:04:15.100 --> 00:04:17.860
+Termin shadow it to za mało, aby opisać ten bałagan.
+
+00:04:18.020 --> 00:04:23.360
+To rozrost integracji, który reprezentuje ogromne zadłużenie organizacji gromadzące się w infrastrukturze, na którą nikt nie zwraca uwagi.
+
+00:04:23.580 --> 00:04:24.380
+Zespoły do spraw.
+
+00:04:24.640 --> 00:04:26.820
+Bezpieczeństwa zazwyczaj jako pierwsze napotykają na problemy.
+
+00:04:26.980 --> 00:04:27.820
+Inżynier do spraw.
+
+00:04:27.820 --> 00:04:32.400
+Bezpieczeństwa może zadać proste pytanie o to, dokąd przepływają dane klientów, co jest rozsądną rzeczą.
+
+00:04:32.520 --> 00:04:37.040
+Ale zamiast jasnej odpowiedzi, spędzają trzy tygodnie na śledzeniu niestandardowego kodu w kilkunastu systemach.
+
+00:04:37.240 --> 00:04:43.260
+Znajdują jeden łącznik napisany w Pythonie, drugi w Cepas i trzeci, który jest po prostu zaplanowanym skryptem PowerShell uruchamianym każdej nocy.
+
+00:04:43.460 --> 00:04:49.280
+Niektóre są ukryte w nieudokumentowanych przepływach Power Automate, podczas gdy inne są zakodowane na stałe na laptopie i przepychane przez DevOps.
+
+00:04:49.700 --> 00:04:53.920
+Rzeczywistość jest taka, że nie mogą zarządzać tym, czego nie widzą i obecnie są całkowicie ślepi.
+
+00:04:54.120 --> 00:04:55.920
+Ślady audytu są równie rozproszone.
+
+00:04:56.200 --> 00:05:02.600
+Jeden łącznik może być zablokowany do platformy Azure, inny do Application Insights, a trzeci do udziału plików, którego nikt nie sprawdzał od miesięcy.
+
+00:05:02.820 --> 00:05:09.240
+Jeśli dojdzie do wycieku danych lub ktoś nadużyje ich dostępu, próba poskładania osi czasu zajmie tygodnie, a nawet wtedy prawdopodobnie nie uzyskasz pełnego obrazu.
+
+00:05:09.440 --> 00:05:11.300
+Wtedy zaczynają pojawiać się narzędzia AI.
+
+00:05:11.520 --> 00:05:16.220
+Twoja firma decyduje się połączyć Kloda z Dataverse, więc ktoś buduje niestandardowy łącznik, aby to umożliwić.
+
+00:05:16.220 --> 00:05:22.620
+Sześć miesięcy później inny zespół chce użyć szak z tymi samymi danymi, ale nie wie o istnieniu pierwszego łącznika, więc buduje drugi.
+
+00:05:22.740 --> 00:05:30.800
+Teraz masz dwie różne wersje tego samego rozwiązania, każda z własnymi zagrożeniami bezpieczeństwa i wymaganiami konserwacyjnymi, a obie są niewidoczne dla osób odpowiedzialnych za zarządzanie.
+
+00:05:30.960 --> 00:05:34.220
+To moment, w którym organizacje zdają sobie sprawę, że nie budują już integracji.
+
+00:05:35.060 --> 00:05:36.520
+Budują dług integracyjny.
+
+00:05:36.720 --> 00:05:44.200
+Dług zaczyna się od kilkuset linijek kodu, które rozumie jedna osoba, ale narasta za każdym razem, gdy do systemu dodawany jest nowy system lub użytkownik.
+
+00:05:44.200 --> 00:05:51.220
+Każdy kwartał bez dokumentacji zwiększa stos, a za każdym razem, gdy członek zespołu odchodzi, zabiera ze sobą wiedzę o tym, jak to naprawić.
+
+00:05:51.840 --> 00:05:54.020
+Po pięciu latach nie utrzymujesz systemu.
+
+00:05:54.220 --> 00:05:55.440
+Prowadzisz archeologię.
+
+00:05:55.620 --> 00:06:04.560
+Próbujesz dowiedzieć się, dlaczego wszystko się zawiesiło o trzeciej nad ranem, czytając kod, którego już nikt nie rozumie, a który jest powiązany z systemami, które zmieniły się trzy razy od czasu napisania skryptu.
+
+00:06:04.560 --> 00:06:11.480
+Zespół, który powinien wdrożyć automatyzację AI w ciągu kilku tygodni, spędza teraz miesiące próbując ustalić, które złącza są bezpieczne.
+
+00:06:11.720 --> 00:06:17.420
+Zabezpieczenia nie są w stanie śledzić danych, architektura nie widzi środowiska, a koszty utrzymania tego wszystkiego stają się astronomiczne.
+
+00:06:17.560 --> 00:06:20.000
+Tak się dzieje, gdy próbujesz skalować zepsuty model.
+
+00:06:20.240 --> 00:06:22.040
+Czym jest protokół kontekstu modelu?
+
+00:06:22.240 --> 00:06:25.460
+Zanim przejdziemy dalej, musisz zrozumieć, czym właściwie jest MCP.
+
+00:06:25.660 --> 00:06:29.080
+Nie jest to baza danych, nie jest to kolejne API, ani tradycyjny łącznik.
+
+00:06:29.080 --> 00:06:31.500
+MCP to skrót od protokołu kontekstu modelu.
+
+00:06:31.680 --> 00:06:36.440
+W swojej istocie jest to ustandaryzowany sposób, w jaki systemy AI odkrywają i wykorzystują narzędzia, które już posiadasz.
+
+00:06:36.600 --> 00:06:46.500
+Głównym pomysłem nie jest tylko to, jak pobierać dane, ale jak pozwolić sztucznej inteligencji zobaczyć, co jest dostępne, zrozumieć, co może zrobić i wykonywać zadania bez potrzeby pisania niestandardowego kodu dla każdego scenariusza.
+
+00:06:46.660 --> 00:06:53.420
+Anthropic wprowadził MCP pod koniec 2024 roku i w ciągu zaledwie kilku miesięcy został on wdrożony przez OpenAI, Google, Microsoft i Amazon.
+
+00:06:53.420 --> 00:06:59.380
+Stało się tak, ponieważ każdy duży dostawca AI zdał sobie sprawę, że stoi w obliczu tego samego koszmaru infrastrukturalnego, który zrujnował świat API.
+
+00:06:59.620 --> 00:07:03.520
+Wiedzieli, że jeśli nie stworzą standardu na wczesnym etapie, później skończy się to całkowitym chaosem.
+
+00:07:03.740 --> 00:07:05.900
+Sposób działania jest w rzeczywistości bardzo elegancki.
+
+00:07:06.120 --> 00:07:09.440
+Jeden serwer MCP wyświetla zestaw narzędzi opisanych w standardowym formacie.
+
+00:07:09.680 --> 00:07:16.040
+Każdy klient AI, czy to Cloud, Shag, czy GitHub Copilot może połączyć się z tym serwerem i automatycznie zobaczyć, jakie narzędzia są dostępne.
+
+00:07:16.280 --> 00:07:19.240
+Rozumie on, co każde narzędzie robi i jak go natychmiast używać.
+
+00:07:19.240 --> 00:07:24.800
+Nie potrzebujesz niestandardowej integracji dla każdego klienta, ponieważ masz jeden serwer obsługujący wiele różnych narzędzi AI.
+
+00:07:25.000 --> 00:07:26.460
+Pomyśl o tym jak o USB-C.
+
+00:07:26.660 --> 00:07:31.940
+Przez długi czas każde urządzenie miało swój własny, specyficzny kabel do ładowania, więc Twój telefon, laptop i tablet potrzebowały czegoś innego.
+
+00:07:32.140 --> 00:07:35.600
+Potem pojawił się USB-C i dał nam jedną standardową wtyczkę, która działa do wszystkiego.
+
+00:07:35.780 --> 00:07:40.240
+Nie potrzebujesz już innego kabla do każdego urządzenia, ponieważ standard zapewnia, że wszystkie działają razem.
+
+00:07:40.520 --> 00:07:43.640
+Właśnie to robi MCP dla AI i oprogramowania korporacyjnego.
+
+00:07:43.640 --> 00:07:51.120
+Pod maską MCP wykorzystuje lekki protokół o nazwie JSON-RPC, który może działać w niemal każdym połączeniu, w tym HTTP lub WebSockets.
+
+00:07:51.300 --> 00:07:54.820
+Konkretny sposób przesyłania danych nie ma tak dużego znaczenia jak sam protokół.
+
+00:07:55.080 --> 00:08:01.920
+Zapewnia on standardowy sposób opisywania się narzędzi, standardowy sposób ich wyszukiwania przez sztuczną inteligencję oraz standardowy sposób raportowania przez narzędzia tego, co się stało.
+
+00:08:02.100 --> 00:08:05.800
+Rozwiązuje to ogromny problem, którego niestandardowe łączniki nigdy nawet nie dotykały.
+
+00:08:05.980 --> 00:08:10.960
+Łącznik rozwiązuje jedynie problem przenoszenia danych z punktu A do punktu B, ale to tylko połowa sukcesu.
+
+00:08:10.960 --> 00:08:17.600
+Trudniejsza część to odkrycie, ponieważ sztuczna inteligencja musi wiedzieć, co jest dostępne i jakie operacje są rzeczywiście bezpieczne do wykonania.
+
+00:08:17.840 --> 00:08:22.420
+Musi znać swoje uprawnienia i dokładnie rozumieć, do których danych ma dostęp, a do których nie.
+
+00:08:22.780 --> 00:08:27.580
+Niestandardowe łączniki zazwyczaj ukrywają te szczegóły w dokumentach, których nikt nie czyta lub w ogóle ich nie rejestrują.
+
+00:08:27.800 --> 00:08:31.240
+Sztuczna inteligencja nawiązuje połączenie, ale potem nie ma pojęcia, co może robić.
+
+00:08:31.240 --> 00:08:36.540
+Nie zna kształtu danych i nie wie, czy mają one wywołać ogromną transakcję finansową, czy po prostu odczytać prosty plik.
+
+00:08:36.540 --> 00:08:43.880
+MCP wszystko to wyraźnie określa. Serwer informuje AI dokładnie, które narzędzia są udostępniane, jakich parametrów potrzebują i jakie obowiązują reguły bezpieczeństwa.
+
+00:08:44.060 --> 00:08:48.720
+Teraz system AI może faktycznie zrozumieć własne granice. Wie, co jest w zakresie, a co poza nim.
+
+00:08:48.880 --> 00:08:53.220
+To jest prawdziwa zmiana strukturalna. Nie chodzi o lepszą prędkość sieci ani szybsze interfejsy API.
+
+00:08:53.220 --> 00:08:58.680
+Chodzi o lepsze wykrywanie i lepsze ograniczenia, które pozwalają AI działać szybko, zachowując jednocześnie pełne bezpieczeństwo.
+
+00:08:58.800 --> 00:09:02.100
+To jest zmiana, która na zawsze zdefiniuje integrację przedsiębiorstwa.
+
+00:09:02.280 --> 00:09:04.600
+Co zmieniło się w łączniku Dataverse MCP?
+
+00:09:04.820 --> 00:09:10.620
+Microsoft wziął ten standardowy protokół i zrobił coś bardzo konkretnego, tworząc dedykowany serwer Dataverse MCP.
+
+00:09:10.820 --> 00:09:16.620
+W praktyce oznacza to, że Dataverse nie jest już tylko statycznym repozytorium danych, do którego dotarcie wymaga niestandardowego kodu.
+
+00:09:16.620 --> 00:09:23.000
+Stał się obywatelem pierwszej klasy w ekosystemie MCP, zmieniając sposób, w jaki każdy agent, a i wchodzi w interakcje z danymi biznesowymi.
+
+00:09:23.180 --> 00:09:31.880
+Niezależnie od tego, czy korzystasz z klot, github, kopilot, czy dowolnego innego klienta obsługującego MCP, narzędzia te mogą teraz łączyć się z Dataverse i automatycznie wykrywać dostępne operacje.
+
+00:09:32.140 --> 00:09:38.480
+Rozumieją one zasady zarządzania tymi operacjami i mogą z nich korzystać natychmiast bez konieczności tworzenia ani jednego niestandardowego łącznika.
+
+00:09:38.720 --> 00:09:42.920
+Aby to urzeczywistnić, przyjrzyjmy się, jak to działało, zanim MCP zmieniło krajobraz.
+
+00:09:42.920 --> 00:09:49.600
+Jeśli w przeszłości chciałeś, aby narzędzie, a i miało dostęp do danych Dataverse, musiałeś napisać od podstaw wrapper REST API lub niestandardowy łącznik.
+
+00:09:49.600 --> 00:09:54.240
+Byłeś odpowiedzialny za ręczne przetwarzanie uwierzytelniania i decydowanie, których tabel ten wrapper może dotyczyć.
+
+00:09:54.420 --> 00:09:59.800
+Musiałeś napisać obsługę błędów, udokumentować kontrakt API i wbudować w kod założenia dotyczące tego, kto może co robić.
+
+00:09:59.980 --> 00:10:03.780
+Po zakończeniu tego procesu nadal musiałeś go wdrożyć, przetestować i utrzymywać.
+
+00:10:03.980 --> 00:10:07.640
+Problem pogłębiał się, gdy chciałeś dodać do swojego przepływu pracy drugie narzędzie AI.
+
+00:10:07.640 --> 00:10:13.860
+Zazwyczaj musiałeś zbudować kolejny wrapper z tą samą logiką, ale nieco innym rusztowaniem, aby spełnić wymagania innego przepływu uwierzytelniania.
+
+00:10:14.040 --> 00:10:21.120
+Doprowadziło to do różnych założeń dotyczących tego, jakie dane mają być prezentowane oraz dokumentacji, która często w subtelny, frustrujący sposób przeczyła pierwszemu wrapperowi.
+
+00:10:21.260 --> 00:10:26.020
+Łącznik Dataverse MCP zastępuje cały ten zepsuty przepływ pracy czymś znacznie prostszym.
+
+00:10:26.020 --> 00:10:32.560
+Instalujesz lokalny serwer proxy, konfigurujesz identyfikator dzierżawcy i kierujesz klienta, a i na ten serwer proxy, aby wszystko działało.
+
+00:10:32.760 --> 00:10:39.960
+Serwer proxy obsługuje całe wykrywanie i rozumie model bezpieczeństwa Dataverse, dzięki czemu może przetłumaczyć, czego potrzebuje klient na to, co oferuje platforma.
+
+00:10:39.960 --> 00:10:46.780
+Każdy klient łączący się z systemem za każdym razem korzysta z tego samego zachowania, tych samych ograniczeń bezpieczeństwa i tego samego modelu uprawnień.
+
+00:10:46.900 --> 00:10:51.220
+Ta zmiana ma znaczenie, ponieważ model bezpieczeństwa w Dataverse jest niezwykle zaawansowany.
+
+00:10:51.220 --> 00:10:59.400
+Istnieją role bezpieczeństwa, zabezpieczenia na poziomie pól i jednostki biznesowe, które współpracują ze sobą, a także ustawienia na poziomie organizacji, aby określić, kto ma dostęp do poszczególnych danych.
+
+00:10:59.680 --> 00:11:08.800
+Niestandardowy łącznik albo respektuje całą tę złożoność, co oznacza, że musisz go samodzielnie zaimplementować w kodzie, albo nie, co oznacza, że przypadkowo stworzyłeś ogromne obejście zabezpieczeń.
+
+00:11:08.920 --> 00:11:13.320
+Łącznik Dataverse MCP nie omija Twojego systemu, ponieważ faktycznie przez niego przepływa.
+
+00:11:13.560 --> 00:11:18.480
+Gdy agent, a i łączy się przez MCP, działa z uprawnieniami osoby, która zainicjowała sesję.
+
+00:11:18.480 --> 00:11:24.040
+Obowiązują role zabezpieczeń, zabezpieczenia na poziomie pól, a granice jednostek biznesowych pozostają w pełni nienaruszone.
+
+00:11:24.220 --> 00:11:31.640
+Nie otrzymujesz specjalnego modelu zabezpieczeń łącznika AI, który jest słabszy niż ten, który ma użytkownik, ale zamiast tego otrzymujesz te same ograniczenia i ścieżki audytu, którym już ufasz.
+
+00:11:31.860 --> 00:11:35.760
+Stanowi to fundamentalną różnicę strukturalną w sposobie, w jaki obsługujemy integrację.
+
+00:11:35.760 --> 00:11:43.440
+Większość niestandardowych łączników wymaga od zespołów do spraw bezpieczeństwa zaakceptowania niższego progu, ponieważ obiecują ograniczenie dostępu po stronie aplikacji.
+
+00:11:43.640 --> 00:11:50.740
+Twierdzą, że zapewnią, że tylko zaufane narzędzia będą mogły wywoływać API, ale zawsze jest to słabszy model niż wbudowane zabezpieczenia oferowane przez Dataverse.
+
+00:11:50.980 --> 00:11:57.420
+Dzięki MCP nie tworzysz równoległego modelu zabezpieczeń, którym musi zarządzać Twój zespół, ale w końcu korzystasz z tego, który już zbudowałeś.
+
+00:11:57.420 --> 00:12:00.260
+Konfiguracja jest naprawdę prosta dla każdego zespołu.
+
+00:12:00.420 --> 00:12:06.700
+Pobierasz narzędzie Microsoft Power Platform Dataverse MCP ze standardowego repozytorium pakietów i instalujesz je lokalnie lub w kontenerze.
+
+00:12:06.880 --> 00:12:11.140
+Po nadaniu identyfikatora dzierżawy i informacji o połączeniu po prostu uruchamiasz serwer proxy.
+
+00:12:11.380 --> 00:12:17.840
+Następnie konfigurujesz swojego klienta, takiego jak Cloud Desktop lub GitHub Copilot, aby połączyć się z tym proxy i rozpocząć pracę.
+
+00:12:17.980 --> 00:12:18.660
+To cały proces.
+
+00:12:19.000 --> 00:12:25.720
+Teraz Cloud może komunikować się z Dataverse GitHub Copilot, może uzyskać dostęp do danych CRM, a każdy agent obsługujący MCP może pracować z danymi biznesowymi.
+
+00:12:25.720 --> 00:12:31.360
+Każde z tych narzędzi korzysta z tego samego modelu bezpieczeństwa i tego samego zarządzania danymi, pozostawiając ten sam ślad audytu.
+
+00:12:31.540 --> 00:12:33.920
+Musimy jednak jasno określić, co się właściwie dzieje.
+
+00:12:34.080 --> 00:12:37.820
+To nie jest tylko ulepszenie dla wygody, gdzie wystarczy zbudować jeden łącznik zamiast pięciu.
+
+00:12:37.980 --> 00:12:41.260
+To niewielka korzyść taktyczna, ale korzyść strategiczna jest znacznie większa.
+
+00:12:41.420 --> 00:12:46.840
+Prawdziwa zmiana polega na tym, że Dataverse staje się platformą gotową na A i bez konieczności tworzenia niestandardowego kodu dla każdego nowego przypadku użycia.
+
+00:12:46.840 --> 00:12:53.400
+Nie potrzebujesz oddzielnej integracji dla Copilot, innej dla Cloud, ani niestandardowego łącznika dla dowolnego nowego narzędzia, które pojawi się w przyszłym kwartale.
+
+00:12:53.640 --> 00:12:58.860
+Sama platforma jest gotowa, dane są wykrywalne, uprawnienia są jasne, a ślad audytu jest automatyczny.
+
+00:12:59.020 --> 00:13:01.160
+Tak właśnie wygląda prawdziwa restrukturyzacja.
+
+00:13:01.460 --> 00:13:05.120
+Rzeczywistość wydajnościowa, dlaczego MCP jest wolniejszy, ale to nie ma znaczenia.
+
+00:13:05.400 --> 00:13:09.860
+Jest coś, o czym musisz usłyszeć wcześniej, zanim entuzjazm dla tej technologii wzrośnie zbyt mocno.
+
+00:13:09.860 --> 00:13:15.340
+MCP jest wolniejszy niż bezpośrednie wywołania rest, jeśli spojrzysz na surowe opóźnienie i czystą prędkość.
+
+00:13:15.520 --> 00:13:20.080
+Jeśli zmierzysz milisekundy na żądanie, niestandardowa integracja API wygra za każdym razem.
+
+00:13:20.300 --> 00:13:24.800
+Protokół JSO-NRPC dodaje narzut, ponieważ każde wywołanie musi przejść przez dodatkowy skok.
+
+00:13:24.980 --> 00:13:31.180
+Warstwa MCP znajduje się pomiędzy klientem a systemem bazowym, gdzie tłumaczy żądania, rozpakowuje odpowiedzi i zarządza konwersacją.
+
+00:13:31.380 --> 00:13:39.200
+Te milisekundy szybko się sumują, a testy porównawcze pokazują, że patrzysz na spadek wydajności o 15-25% w porównaniu z bezpośrednim trafieniem do punktu końcowego rest.
+
+00:13:39.200 --> 00:13:43.340
+To nie jest trywialna różnica, a w niektórych środowiskach jest to bardzo realny problem.
+
+00:13:43.600 --> 00:13:46.260
+W przypadku niektórych systemów to opóźnienie ma ogromne znaczenie.
+
+00:13:46.520 --> 00:13:52.180
+Jeśli korzystasz z systemów transakcyjnych w czasie rzeczywistym lub operacji finansowych wrażliwych na milisekundy, nie możesz sobie pozwolić na taki dodatkowy ciężar.
+
+00:13:52.360 --> 00:13:58.600
+Strumienie danych o wysokiej częstotliwości, gdzie każde 100 mikrosekund opóźnienia przekłada się na realny koszt, wymagają najszybszej ścieżki do danych.
+
+00:13:58.780 --> 00:14:03.020
+W takich przypadkach niestandardowa integracja i bezpośrednie wywołania API nadal są właściwym rozwiązaniem.
+
+00:14:03.020 --> 00:14:05.660
+Oto jednak, co tak naprawdę dzieje się w Twojej organizacji.
+
+00:14:05.660 --> 00:14:10.320
+Prawdopodobnie przestałeś mierzyć opóźnienia i przejmować się milisekundami żądań około 2018 roku.
+
+00:14:10.500 --> 00:14:13.080
+To, co obecnie optymalizujesz, całkowicie się zmieniło.
+
+00:14:13.280 --> 00:14:15.680
+Prawdziwym wskaźnikiem jest obecnie koszt decyzji.
+
+00:14:15.900 --> 00:14:21.000
+Nie patrzymy już na milisekundy na wywołanie, ale raczej na koszt wyniku generowanego przez sztuczną inteligencję.
+
+00:14:21.240 --> 00:14:27.060
+Powinieneś mierzyć czas potrzebny na przejście od pytania biznesowego do zaimplementowania działającej odpowiedzi w przepływie pracy.
+
+00:14:27.060 --> 00:14:30.080
+W tym miejscu rozmowa o wydajności całkowicie się zmienia.
+
+00:14:30.280 --> 00:14:34.060
+MCP może zmniejszyć wykorzystanie tokenów modelu językowego o 50-80%.
+
+00:14:34.700 --> 00:14:38.060
+To nie literówka, ale udokumentowany zakres dla tego typu implementacji.
+
+00:14:39.040 --> 00:14:44.480
+Powód jest prosty, ponieważ w przypadku niestandardowego łącznika REST trzeba umieścić każdy szczegół w monicie.
+
+00:14:44.760 --> 00:14:51.440
+Dajesz modelowi AI-schemat, przekazujesz mu listę punktów końcowych i wyjaśniasz, co każdy z nich robi, mając nadzieję, że sam ustali, które parametry przekazać.
+
+00:14:51.440 --> 00:14:57.180
+AI musi przechowywać to wszystko w swojej pamięci roboczej, która zużywa tokeny, aby zrozumieć, co jest dla niej dostępne.
+
+00:14:57.400 --> 00:15:00.160
+Dynamiczna obsługa schematów całkowicie zmienia tę dynamikę.
+
+00:15:00.320 --> 00:15:05.440
+MCP pozwala AI pytać o to, co jest dostępne w trakcie pracy, więc nie musi zapamiętywać całego schematu na raz.
+
+00:15:05.660 --> 00:15:14.000
+Serwer zwraca tylko to, co jest istotne dla bieżącego zadania, co oznacza, że AI otrzymuje mniejsze, skoncentrowane fragmenty kontekstu zamiast gigantycznego zrzutu informacji.
+
+00:15:14.180 --> 00:15:17.340
+To skutkuje mniejszą liczbą tokenów i znacznie wydajniejszym procesem.
+
+00:15:17.480 --> 00:15:20.740
+Patrząc na to w skali, to właśnie tam znajdują się twoje rzeczywiste koszty.
+
+00:15:20.740 --> 00:15:24.320
+Nie chodzi o milisekundy na żądanie, ale o zużycie tokenów na operację.
+
+00:15:24.540 --> 00:15:32.440
+Jeśli uruchamiasz tysiąc operacji, a i miesięcznie za pośrednictwem Dataverse, różnica między integracją efektywną pod względem tokenów, a integracją marnotrawną pod względem tokenów sięga tysięcy dolarów.
+
+00:15:32.560 --> 00:15:35.520
+Ale dzieje się tu coś głębszego niż tylko oszczędzanie pieniędzy.
+
+00:15:35.780 --> 00:15:40.580
+Nie optymalizujesz tylko pod kątem kosztu tokena, ale pod kątem tego, co faktycznie można osiągnąć.
+
+00:15:40.760 --> 00:15:46.340
+W przypadku niestandardowych łączników sztuczna inteligencja tak naprawdę nie odkrywa, co jest dostępne, ponieważ po prostu odczytuje dokument i zgaduje.
+
+00:15:46.340 --> 00:15:52.160
+W przypadku MCP sztuczna inteligencja dokładnie wie, jakie narzędzia istnieją i jakie uprawnienia nimi rządzą, ponieważ serwer informuje ją o tym bezpośrednio.
+
+00:15:52.320 --> 00:15:55.420
+Oznacza to, że sztuczna inteligencja może działać z dużo większą autonomią.
+
+00:15:55.680 --> 00:16:00.080
+Może podejmować operacje, do których nie została bezpośrednio przeszkolona i łączyć narzędzia w nowatorski sposób.
+
+00:16:00.300 --> 00:16:04.900
+Potrafi wnioskować o tym, co jest możliwe, a co nie, bez ciągłego proszenia człowieka o pozwolenie lub wyjaśnienia.
+
+00:16:05.080 --> 00:16:07.480
+To jest kwestia strukturalna, którą chce podkreślić.
+
+00:16:07.480 --> 00:16:12.740
+Tak, MCP dodaje opóźnienie, a w przypadku operacji masowych przesyłających terabajty danych nadal należy korzystać z funkcji REST.
+
+00:16:12.860 --> 00:16:20.820
+Połączenia bezpośrednie wygrywają w przypadku zadań o wysokiej przepustowości, ale w przypadku wykrywania opartego na sztucznej inteligencji i autonomicznych agentów, którzy muszą rozumieć własne ograniczenia, MCP wygrywa zdecydowanie.
+
+00:16:20.820 --> 00:16:25.240
+Powolność to po prostu cena możliwości. To kompromis, na który powinieneś być gotowy.
+
+00:16:25.420 --> 00:16:28.500
+A patrząc na ekonomię, tak naprawdę nie dokonujesz żadnego kompromisu.
+
+00:16:28.740 --> 00:16:32.180
+Ekonomiczne powody, dla których organizacje wycofują niestandardowe łączniki.
+
+00:16:32.480 --> 00:16:35.620
+Porozmawiajmy o tym, co faktycznie wpływa na decyzje w organizacji.
+
+00:16:35.840 --> 00:16:38.080
+Nie chodzi o architekturę ani ramy zarządzania.
+
+00:16:38.320 --> 00:16:42.160
+Chodzi o pieniądze, czas i arkusz kalkulacyjny, które są prezentowane zarządowi.
+
+00:16:42.400 --> 00:16:46.600
+Organizacje wycofują niestandardowe łączniki, ponieważ ekonomia jest niezaprzeczalna.
+
+00:16:46.600 --> 00:16:55.480
+Zacznij od czasu wdrożenia. Jeśli chcesz zbudować niestandardową powłokę API, aby narzędzie AI mogło uzyskać dostęp do danych Dataverse, powinieneś zaplanować to na 4 do 8 tygodni.
+
+00:16:55.640 --> 00:17:03.760
+To standard branżowy. Potrzebny jest przegląd architektury i ocena bezpieczeństwa, a następnie trzeba zająć się rozwojem, testowaniem i dokumentacją, zanim w ogóle pomyśli się o wdrożeniu.
+
+00:17:03.880 --> 00:17:06.720
+8 tygodni to w zasadzie optymistyczny czas na cokolwiek znaczącego.
+
+00:17:06.880 --> 00:17:08.380
+Teraz dodaj drugie narzędzie AI.
+
+00:17:08.640 --> 00:17:11.520
+Musisz powtarzać cały ten proces przez kolejne 4 do 8 tygodni.
+
+00:17:11.520 --> 00:17:16.720
+Być może mechanizm uwierzytelniania jest inny lub obsługa błędów i mapowanie schematów wymagają nowego podejścia.
+
+00:17:16.880 --> 00:17:20.340
+Patrzysz na inny zespół i kolejny cykl budżetowy na kolejne 2 miesiące pracy.
+
+00:17:20.600 --> 00:17:24.460
+W przypadku Dataverse MCP to drugie narzędzie AI zajmuje dni, a nie tygodnie, dni.
+
+00:17:24.740 --> 00:17:26.320
+Serwer MCP już istnieje.
+
+00:17:26.500 --> 00:17:29.960
+Obsługuje już uwierzytelnianie i rozumie model bezpieczeństwa Dataverse.
+
+00:17:30.200 --> 00:17:34.360
+Wystarczy skonfigurować nowego klienta tak, aby wskazywał na ten serwer i uruchomić szybki test.
+
+00:17:34.520 --> 00:17:35.800
+To nie jest drobna różnica.
+
+00:17:35.800 --> 00:17:37.060
+To rząd wielkości.
+
+00:17:37.320 --> 00:17:41.480
+Kiedy pomnożymy to przez całą organizację, skala problemu staje się oczywista.
+
+00:17:41.700 --> 00:17:47.620
+Jeśli masz 5 nowych inicjatyw, a i w kolejce, niestandardowe łączniki zamieniają to w projekt trwający co najmniej 40 tygodni.
+
+00:17:47.800 --> 00:17:51.520
+Prawdopodobnie zajmie to 50 tygodni, biorąc pod uwagę przeróbki i współzależności.
+
+00:17:51.740 --> 00:17:54.880
+W przypadku MCP ta sama ilość pracy zajmuje łącznie kilka tygodni.
+
+00:17:55.060 --> 00:17:59.820
+Pozwala to zespołowi poświęcić czas na tworzenie rzeczywistych rozwiązań, a i zamiast naprawiania infrastruktury.
+
+00:17:59.980 --> 00:18:01.820
+Ale czas wdrożenia to dopiero początek.
+
+00:18:01.820 --> 00:18:05.140
+Prawdziwa ekonomia uderza, gdy spojrzymy na obciążenie związane z konserwacją.
+
+00:18:05.320 --> 00:18:08.000
+Każdy tworzony, niestandardowy łącznik wymaga ciągłej opieki.
+
+00:18:08.000 --> 00:18:14.720
+Kiedy Dataverse dodaje nowe pole do krytycznej NCI, musisz przeszukać całe portfolio, aby znaleźć, które łączniki właśnie przestały działać.
+
+00:18:14.880 --> 00:18:20.320
+Gdy luka w zabezpieczeniach zostanie odkryta w warstwie REST API, musisz audytować każdy pojedynczy łącznik po kolei.
+
+00:18:20.520 --> 00:18:25.740
+Jeśli pracownik, który zrozumiał działanie konkretnego łącznika opuszcza firmę, ta wiedza wychodzi wraz z nim.
+
+00:18:25.960 --> 00:18:29.960
+Każdy niestandardowy łącznik to punkt tarcia i miejsce, w którym może dojść do awarii.
+
+00:18:29.960 --> 00:18:35.720
+Jest to zależność wymagająca stałego monitorowania i artefakt, który wymaga aktualizacji przy każdej zmianie systemów bazowych.
+
+00:18:35.900 --> 00:18:42.720
+Jeśli pomnożymy to przez 50 lub 100 niestandardowych łączników, stworzymy obciążenie związane z konserwacją, które rośnie szybciej niż zespół programistów jest w stanie obsłużyć.
+
+00:18:42.900 --> 00:18:44.660
+Dataverse MCP odwraca ten model.
+
+00:18:44.880 --> 00:18:48.180
+Utrzymujesz jeden serwer, jedną bazę kodu i jeden zestaw zasad bezpieczeństwa.
+
+00:18:48.400 --> 00:18:50.260
+Dostępny jest tylko jeden ślad audytu.
+
+00:18:50.460 --> 00:18:55.800
+Gdy zmieniają się systemy bazowe, aktualizujesz serwer MCP raz, a każdy klient automatycznie otrzymuje tę aktualizację.
+
+00:18:55.800 --> 00:18:58.400
+Nie musisz już naprawiać 50 różnych implementacji.
+
+00:18:58.620 --> 00:19:01.340
+Dane dotyczące wczesnych użytkowników jasno pokazują sytuację.
+
+00:19:01.520 --> 00:19:08.780
+Organizacje zatrudniające od 20 do 100 programistów Power Platform zgłaszają miesięczne koszty zużycia MCP wynoszące od 200 do 800 dolarów.
+
+00:19:08.900 --> 00:19:14.580
+To cały koszt infrastruktury zapewniającej dostęp sztucznej inteligencji do Dataverse w całej organizacji programistycznej.
+
+00:19:14.760 --> 00:19:17.800
+Porównaj to teraz z alternatywą w postaci utrzymywania niestandardowych konektorów.
+
+00:19:18.520 --> 00:19:24.380
+Jeden z analityków szacuje, że całkowity koszt utrzymania pojedynczej integracji przedsiębiorstwa wynosi około 15 tysięcy dolarów rocznie.
+
+00:19:24.380 --> 00:19:27.380
+Obejmuje to wynagrodzenia, infrastrukturę, testy i przeglądy bezpieczeństwa.
+
+00:19:28.120 --> 00:19:32.920
+Jeśli masz 50 niestandardowych konektorów, wydajesz 750 tysięcy dolarów rocznie tylko na utrzymanie.
+
+00:19:33.120 --> 00:19:35.020
+Z czasem matematyka staje się coraz gorsza.
+
+00:19:35.220 --> 00:19:39.460
+Zbudowanie pierwszego konektora kosztuje pieniądze, a podatek od utrzymania początkowo jest niewielki, ale potem rośnie.
+
+00:19:39.660 --> 00:19:42.280
+Każdego roku dotyka go więcej zespołów, a złożoność narasta.
+
+00:19:42.480 --> 00:19:47.180
+Po trzecim roku wydajesz trzy razy więcej niż pierwotny koszt budowy tylko po to, aby utrzymać ten jeden konektor.
+
+00:19:47.400 --> 00:19:49.900
+Dlatego organizacje wycofują niestandardowe konektory.
+
+00:19:49.900 --> 00:19:54.120
+Nie dzieje się tak z powodów filozoficznych ani dlatego, że odkryły teoretyczną przewagę MCP.
+
+00:19:54.300 --> 00:19:57.380
+Przechodzą na nowe rozwiązania, ponieważ ekonomia starego systemu jest brutalna.
+
+00:19:57.560 --> 00:20:00.760
+W przypadku niestandardowych konektorów koszty integracji AI rosną wykładniczo.
+
+00:20:00.960 --> 00:20:05.500
+Każde nowe narzędzie i każdy nowy system mnożą obciążenie, aż krzywa kosztów wymknie się spod kontroli.
+
+00:20:05.720 --> 00:20:11.180
+Zanim zorientujesz się, że wystąpił problem, zbudujesz infrastrukturę, której utrzymanie jest kosztowne, a zmiana praktycznie niemożliwa.
+
+00:20:11.400 --> 00:20:13.860
+Dzięki MCP koszty integracji pozostają na stałym poziomie.
+
+00:20:13.860 --> 00:20:17.220
+Masz jeden serwer i wielu klientów, co oznacza, że twoje koszty ogólne są stałe.
+
+00:20:17.340 --> 00:20:22.840
+Koszt każdej nowej inicjatywy, a i zbliża się do zera, ponieważ jedyną zmienną jest złożoność przypadku użycia, a nie logistyka.
+
+00:20:23.040 --> 00:20:24.720
+Dlatego organizacje się rozwijają.
+
+00:20:24.980 --> 00:20:28.720
+Luka w zarządzaniu, dlaczego polityki DLP nie obejmują jeszcze MCP.
+
+00:20:28.900 --> 00:20:33.800
+W zarządzaniu przedsiębiorstwem pojawia się obecnie ogromna luka, ale problemem nie jest sam protokół kontekstu modelu.
+
+00:20:34.000 --> 00:20:37.780
+Chodzi o to, jak istniejące mechanizmy bezpieczeństwa w twojej organizacji faktycznie sobie z nią radzą.
+
+00:20:37.980 --> 00:20:41.280
+Twoje polityki zapobiegania utracie danych istnieją z bardzo konkretnego powodu.
+
+00:20:41.280 --> 00:20:45.880
+Chronią one poufne informacje i zapobiegają przepływowi danych klientów na nieautoryzowane platformy SaaS,
+
+00:20:46.000 --> 00:20:49.260
+jednocześnie zapobiegając wyciekowi własności intelektualnej do konkurencji.
+
+00:20:49.440 --> 00:20:53.620
+Te polityki egzekwują wymogi zgodności dotyczące danych finansowych i informacji o stanie zdrowia,
+
+00:20:53.700 --> 00:20:56.900
+a ponieważ zostały przetestowane w tysiącach organizacji, zazwyczaj działają.
+
+00:20:57.100 --> 00:20:59.180
+Ale w rzeczywistości nie uwzględniają MCP.
+
+00:20:59.360 --> 00:21:02.500
+Twoje obecne zasady DLP są zbudowane tak, aby rozpoznawać łączniki,
+
+00:21:02.640 --> 00:21:06.340
+dlatego sprawdzają łącznik Salesforce lub łącznik SharePoint i blokują łącznik Dataverse.
+
+00:21:06.340 --> 00:21:09.440
+Rozpoznają akcje przepływu w usłudze Power Automatę i dokładnie wiedzą,
+
+00:21:09.580 --> 00:21:12.260
+z którymi aplikacjami SaaS Twoja organizacja może się integrować.
+
+00:21:12.420 --> 00:21:15.660
+Te systemy mają pełny wgląd w listy zatwierdzonych i zablokowanych dostawców,
+
+00:21:15.800 --> 00:21:17.940
+ponieważ działają w oparciu o rozpoznawanie wzorców.
+
+00:21:18.140 --> 00:21:21.260
+Jeśli system wykryje łącznik Slacka, zastosuje zasady Slacka,
+
+00:21:21.300 --> 00:21:23.940
+a jeśli wykryje Outlooka, zastosuje zasady Outlooka.
+
+00:21:24.120 --> 00:21:26.680
+Serwery MCP po prostu nie pojawiają się w ich taksonomii.
+
+00:21:26.680 --> 00:21:31.420
+Nie są to Slack ani Outlook, ani nazwany dostawca SaaS z predefiniowanym łącznikiem, który zespół do spraw.
+
+00:21:31.420 --> 00:21:33.640
+Bezpieczeństwa może łatwo zidentyfikować.
+
+00:21:33.880 --> 00:21:36.100
+Serwer MCP to ogólny punkt końcowy protokołu,
+
+00:21:36.260 --> 00:21:39.100
+który może ujawnić niemal wszystko od legalnych danych biznesowych,
+
+00:21:39.180 --> 00:21:42.160
+po błędnie skonfigurowany serwer, który ujawnia więcej niż powinien.
+
+00:21:42.320 --> 00:21:44.660
+Twoje zasady DLP nie są w stanie rozróżnić tych przypadków,
+
+00:21:44.760 --> 00:21:46.520
+ponieważ serwery MCP nie pasują do wzorców,
+
+00:21:46.620 --> 00:21:49.220
+które Twoje reguły bezpieczeństwa zostały zaprojektowane do rozpoznawania.
+
+00:21:49.420 --> 00:21:51.720
+Nie jest to wada protokołu, ale poważna luka w sposobie,
+
+00:21:51.720 --> 00:21:55.400
+w jaki organizacje zarządzają dostępem do danych sterowanym przez sztuczną inteligencję.
+
+00:21:55.400 --> 00:22:00.520
+Nikt tego tak naprawdę nie planował, ponieważ większość polityk DLP została napisana lata przed powstaniem MCP.
+
+00:22:00.680 --> 00:22:04.420
+Osoby, które projektowały te polityki, nie uwzględniły ustandaryzowanego protokołu,
+
+00:22:04.520 --> 00:22:07.600
+w którym agenci AI mogliby dynamicznie odkrywać i używać narzędzi.
+
+00:22:07.820 --> 00:22:11.300
+Zbudowali swoje mechanizmy kontroli wokół znanych platform i wzorców integracji,
+
+00:22:11.420 --> 00:22:13.400
+a teraz MCP łamie każde z tych założeń.
+
+00:22:13.580 --> 00:22:15.340
+Microsoft jest świadomy tego problemu
+
+00:22:15.340 --> 00:22:18.180
+i dlatego obecnie opracowuje zaawansowane polityki konektorów.
+
+00:22:18.320 --> 00:22:21.260
+ACP ma być ostatecznym rozwiązaniem, ponieważ został zaprojektowany tak,
+
+00:22:21.380 --> 00:22:24.100
+aby rozumieć serwery MCP i wykrywać je zawsze, gdy są używane.
+
+00:22:24.100 --> 00:22:26.080
+Celem jest zapewnienie zespołom do spraw.
+
+00:22:26.320 --> 00:22:30.020
+Bezpieczeństwa kontroli nad tym, co serwer MCP może ujawnić i kto może z tego korzystać.
+
+00:22:30.120 --> 00:22:33.120
+Teoretycznie logika jest solidna, umożliwiając definiowanie polityk na poziomie MCP,
+
+00:22:33.200 --> 00:22:36.040
+dzięki czemu można zezwolić na dostęp do jednego serwera, blokując jednocześnie inny.
+
+00:22:36.220 --> 00:22:39.940
+Można nawet określić, że narzędzie na serwerze jest dostępne dla zespołów finansowych,
+
+00:22:40.040 --> 00:22:42.440
+ale całkowicie zablokowane dla wszystkich w sieci zewnętrznej.
+
+00:22:42.620 --> 00:22:44.080
+Przynajmniej taka jest teoria.
+
+00:22:44.320 --> 00:22:47.640
+Prawdziwym problemem jest czas, ponieważ na początku 2026 roku
+
+00:22:47.640 --> 00:22:49.280
+ACP wciąż znajdował się w fazie zapoznawczej,
+
+00:22:49.280 --> 00:22:51.300
+nie był jeszcze ogólnie dostępny dla większości użytkowników.
+
+00:22:51.420 --> 00:22:53.880
+Oznacza to, że wdrażając Dataverse MCP dzisiaj,
+
+00:22:54.000 --> 00:22:57.640
+umieszczasz go w środowisku, w którym Twoje zabezpieczenia są praktycznie niewidoczne.
+
+00:22:57.860 --> 00:23:00.300
+Nie możesz nim zarządzać za pomocą standardowych zasad DLP,
+
+00:23:00.460 --> 00:23:02.000
+więc musisz tworzyć ręczne obejścia,
+
+00:23:02.120 --> 00:23:04.900
+takie jak listy ograniczonego dostępu i przepływy pracy zarządzania,
+
+00:23:05.040 --> 00:23:06.540
+które wykraczają poza standardowe ramy.
+
+00:23:06.760 --> 00:23:09.280
+Nawet gdy ACP w końcu osiągnie ogólną dostępność,
+
+00:23:09.400 --> 00:23:11.440
+będzie miał ograniczenia, na które zespoły do spraw.
+
+00:23:11.940 --> 00:23:13.540
+Bezpieczeństwa już zaczynają narzekać.
+
+00:23:13.720 --> 00:23:16.400
+Możesz zablokować cały serwer MCP lub zezwolić na jego działanie,
+
+00:23:16.520 --> 00:23:19.000
+ale szczegółowa kontrola nad poszczególnymi narzędziami na tym serwerze
+
+00:23:19.000 --> 00:23:20.400
+to funkcja, która pojawi się później.
+
+00:23:20.600 --> 00:23:23.480
+Obecnie jest to wybór typu wszystko albo nic na poziomie serwera.
+
+00:23:23.680 --> 00:23:26.160
+Zastanów się, co to tak naprawdę oznacza dla Twoich operacji.
+
+00:23:26.380 --> 00:23:29.460
+Jeśli wdrożyłeś serwer MCP, który udostępnia 10 różnych narzędzi,
+
+00:23:29.520 --> 00:23:31.700
+a jedno z nich uzyskuje dostęp do poufnych danych HR,
+
+00:23:31.860 --> 00:23:34.220
+a reszta to zapytania o pomoc techniczną o niskim ryzyku,
+
+00:23:34.320 --> 00:23:35.340
+jesteś w trudnej sytuacji.
+
+00:23:35.340 --> 00:23:38.600
+Przy obecnych możliwościach ACP nie można zezwolić na narzędzia wsparcia,
+
+00:23:38.700 --> 00:23:40.480
+blokując jednocześnie operacje finansowe,
+
+00:23:40.580 --> 00:23:42.940
+więc trzeba wybierać między wyłączeniem całego systemu,
+
+00:23:42.960 --> 00:23:43.920
+a zezwoleniem na wszystko.
+
+00:23:44.200 --> 00:23:45.840
+Stwarza to problemy z rozliczalnością,
+
+00:23:45.960 --> 00:23:48.420
+które nie powinny występować w środowisku profesjonalnym.
+
+00:23:48.640 --> 00:23:51.200
+Gdy agent AI działa za pośrednictwem serwera MCP,
+
+00:23:51.340 --> 00:23:53.000
+ścieżka audytu pokazuje użytkownika,
+
+00:23:53.160 --> 00:23:56.160
+który rozpoczął sesję, ale nie pokazuje agenta ani jego decyzji.
+
+00:23:56.380 --> 00:23:59.260
+Widać, że Sara otworzyła sesję i uzyskano dostęp do danych,
+
+00:23:59.420 --> 00:24:01.640
+ale nie widać, czy Claude samodzielnie zdecydował się
+
+00:24:01.640 --> 00:24:03.140
+pobrać dane finansowe klientów.
+
+00:24:03.140 --> 00:24:06.560
+Nie ma sposobu, aby stwierdzić, czy Sara poleciła to sztucznej inteligencji,
+
+00:24:06.680 --> 00:24:08.480
+czy agent podjął te decyzje autonomicznie.
+
+00:24:08.620 --> 00:24:11.420
+To poważny problem z zarządzaniem i całkowity brak rozliczalności,
+
+00:24:11.600 --> 00:24:13.500
+dlatego właśnie ta luka jest tak istotna.
+
+00:24:13.720 --> 00:24:14.540
+Zespół do spraw.
+
+00:24:14.860 --> 00:24:16.840
+Bezpieczeństwa po prostu nie jest w stanie zarządzać tym,
+
+00:24:16.960 --> 00:24:18.900
+czego nie widzi z odpowiednim poziomem szczegółowości.
+
+00:24:19.080 --> 00:24:20.180
+Problem tożsamości.
+
+00:24:20.380 --> 00:24:22.620
+Kto odpowiada za działania sztucznej inteligencji?
+
+00:24:22.820 --> 00:24:25.700
+W starym modelu integracji ścieżka tożsamości była zawsze czysta.
+
+00:24:25.900 --> 00:24:27.280
+Kiedy skądś pochodziło wywołanie API,
+
+00:24:27.400 --> 00:24:29.200
+to źródło miało nazwę, taką jak konto usługi
+
+00:24:29.200 --> 00:24:30.900
+lub konkretny identyfikator użytkownika.
+
+00:24:31.080 --> 00:24:32.700
+Podążałeś śladem i dokładnie wiedziałeś,
+
+00:24:32.780 --> 00:24:33.860
+kto lub co wysłało żądanie,
+
+00:24:33.940 --> 00:24:35.700
+ponieważ własność była jasno określona,
+
+00:24:35.760 --> 00:24:37.340
+a odpowiedzialność jasno określona.
+
+00:24:37.560 --> 00:24:38.580
+Dziennik audytu pokazywał,
+
+00:24:38.700 --> 00:24:40.520
+że konkretna tożsamość wywołała punkt końcowy
+
+00:24:40.520 --> 00:24:42.340
+w określonym czasie z określonymi parametrami.
+
+00:24:42.520 --> 00:24:43.460
+Jeśli coś poszło nie tak,
+
+00:24:43.580 --> 00:24:45.120
+miałeś jasny punkt wyjścia i aktora,
+
+00:24:45.220 --> 00:24:46.940
+którego mogłeś pociągnąć do odpowiedzialności.
+
+00:24:47.200 --> 00:24:48.380
+Mogłeś cofnąć jego dostęp
+
+00:24:48.380 --> 00:24:50.280
+lub ponownie przeszkolić osobę odpowiedzialną,
+
+00:24:50.360 --> 00:24:52.840
+ponieważ cały model odpowiedzialności opierał się na założeniu,
+
+00:24:52.840 --> 00:24:54.620
+że tożsamość nigdy nie jest tajemnicą.
+
+00:24:54.800 --> 00:24:56.620
+MCP całkowicie łamie ten model.
+
+00:24:56.820 --> 00:24:58.560
+Oto jak wygląda teraz ten proces.
+
+00:24:58.760 --> 00:24:59.980
+Użytkownik rozpoczyna sesję
+
+00:24:59.980 --> 00:25:01.720
+i łączy się z serwerem Dataverse MCP
+
+00:25:01.720 --> 00:25:02.820
+za pośrednictwem agenta,
+
+00:25:02.940 --> 00:25:04.520
+takiego jak Cloud lub GitHub Copilot.
+
+00:25:04.700 --> 00:25:06.180
+Agent następnie rozpoczyna pracę
+
+00:25:06.180 --> 00:25:07.500
+odkrywając dostępne narzędzia
+
+00:25:07.500 --> 00:25:10.080
+i analizując, które operacje osiągną cel użytkownika.
+
+00:25:10.320 --> 00:25:11.920
+Wywołuje narzędzie, przenosi dane
+
+00:25:11.920 --> 00:25:13.920
+i nagle pobiera poufną listę klientów
+
+00:25:13.920 --> 00:25:16.140
+lub ustawia transakcję finansową w kolejce.
+
+00:25:16.380 --> 00:25:18.320
+Dziennik audytu rejestruje znacznik czasu
+
+00:25:18.320 --> 00:25:19.220
+i wynik operacji,
+
+00:25:19.400 --> 00:25:21.180
+ale przypisuje każdą czynność osobie,
+
+00:25:21.180 --> 00:25:22.340
+która rozpoczęła sesję.
+
+00:25:22.520 --> 00:25:24.660
+Nie wspomina w ogóle o agencie ani systemie.
+
+00:25:24.880 --> 00:25:26.100
+Wspomina tylko o człowieku.
+
+00:25:26.280 --> 00:25:27.980
+Tworzy to to, co specjaliści do spraw.
+
+00:25:28.300 --> 00:25:30.020
+Bezpieczeństwa nazywają luką atrybucji.
+
+00:25:30.240 --> 00:25:32.740
+Możesz zauważyć, że Sara otworzyła sesję Dataverse MCP
+
+00:25:32.740 --> 00:25:34.220
+o 14.15 we wtorek,
+
+00:25:34.280 --> 00:25:36.620
+a dostęp do danych finansowych uzyskano 2 minuty później.
+
+00:25:36.880 --> 00:25:38.020
+Dane pokazują przepływ danych,
+
+00:25:38.160 --> 00:25:39.640
+który zgodnie z polityką bezpieczeństwa
+
+00:25:39.640 --> 00:25:40.820
+nigdy nie powinien mieć miejsca,
+
+00:25:40.960 --> 00:25:43.080
+ale ścieżka audytu nie odpowiada na najważniejsze pytanie.
+
+00:25:43.360 --> 00:25:45.160
+Nie wiesz, czy Sara celowo zdecydowała się
+
+00:25:45.160 --> 00:25:46.820
+wyeksportować te dane, czy też agent,
+
+00:25:46.920 --> 00:25:48.120
+a i pobrał je autonomicznie,
+
+00:25:48.120 --> 00:25:50.140
+ponieważ uznał, że potrzebuje tych informacji.
+
+00:25:50.500 --> 00:25:52.900
+Ma to znaczenie nie tylko dla wewnętrznych przepisów,
+
+00:25:53.040 --> 00:25:55.840
+ale wpływa na odpowiedzialność regulacyjną i prawną.
+
+00:25:56.080 --> 00:25:57.400
+Musisz być w stanie udowodnić,
+
+00:25:57.500 --> 00:25:59.040
+kto autoryzował poufną operację,
+
+00:25:59.180 --> 00:26:00.860
+aby uzyskać certyfikaty zgodności.
+
+00:26:01.100 --> 00:26:03.080
+Jeśli Sara celowo pobrała dane klientów,
+
+00:26:03.180 --> 00:26:04.220
+których nie powinna widzieć,
+
+00:26:04.360 --> 00:26:06.200
+jest to wyraźny incydent bezpieczeństwa
+
+00:26:06.200 --> 00:26:07.880
+i naruszenie polityki bezpieczeństwa.
+
+00:26:08.100 --> 00:26:09.260
+Musisz zbadać sytuację
+
+00:26:09.260 --> 00:26:11.740
+i prawdopodobnie natychmiast zablokować jej dostęp.
+
+00:26:11.920 --> 00:26:13.220
+Ale jeśli Claude zdecydował,
+
+00:26:13.360 --> 00:26:14.300
+że potrzebuje tych danych,
+
+00:26:14.400 --> 00:26:16.100
+aby odpowiedzieć na pytanie i pobrał je,
+
+00:26:16.100 --> 00:26:17.940
+a Sara nie zdawała sobie z tego sprawy,
+
+00:26:18.020 --> 00:26:19.140
+masz zupełnie inny problem.
+
+00:26:19.320 --> 00:26:20.320
+To awaria systemu,
+
+00:26:20.380 --> 00:26:22.360
+w której nie wyegzekwowano granic uprawnień,
+
+00:26:22.440 --> 00:26:23.380
+co wskazuje na problem
+
+00:26:23.380 --> 00:26:25.300
+z zarządzaniem samym serwerem MCP.
+
+00:26:25.480 --> 00:26:27.800
+W tym scenariuszu Sara mogła nie zrobić nic złego,
+
+00:26:27.940 --> 00:26:30.180
+podczas gdy agent działał poza zamierzonym zakresem.
+
+00:26:30.400 --> 00:26:31.280
+Ślad audytu nie mówi,
+
+00:26:31.440 --> 00:26:33.120
+które z tych zdarzeń faktycznie miały miejsce,
+
+00:26:33.260 --> 00:26:34.320
+a tego rodzaju niejasności
+
+00:26:34.320 --> 00:26:35.780
+są niebezpieczne dla każdej firmy.
+
+00:26:36.020 --> 00:26:37.100
+Proponowanym rozwiązaniem Microsoftu
+
+00:26:37.720 --> 00:26:39.560
+są tożsamości agentów EntraID.
+
+00:26:39.800 --> 00:26:41.100
+Pomysł jest dość prosty,
+
+00:26:41.160 --> 00:26:43.100
+ponieważ zamiast przypisywać operacje użytkownikowi,
+
+00:26:43.840 --> 00:26:45.500
+są one oznaczane samym agentem.
+
+00:26:45.500 --> 00:26:47.180
+Cloud otrzymuje własną tożsamość
+
+00:26:47.180 --> 00:26:48.480
+w katalogu Microsoft Entra,
+
+00:26:48.560 --> 00:26:49.760
+a GitHub Copilot staje się
+
+00:26:49.760 --> 00:26:51.460
+pierwszorzędną zasadą bezpieczeństwa.
+
+00:26:51.700 --> 00:26:53.040
+Można im przypisywać własne uprawnienia
+
+00:26:53.040 --> 00:26:54.000
+i audytować je oddzielnie,
+
+00:26:54.120 --> 00:26:55.420
+dzięki czemu ich działania są wyświetlane
+
+00:26:55.420 --> 00:26:56.760
+w dzienniku pod ich własnymi nazwami.
+
+00:26:56.960 --> 00:26:58.180
+Rozwiązuje to problem atrybucji,
+
+00:26:58.280 --> 00:26:59.620
+umożliwiając, aby dziennik audytu
+
+00:26:59.620 --> 00:27:00.400
+dokładnie pokazywał,
+
+00:27:00.520 --> 00:27:02.000
+kiedy Cloud uzyskał dostęp do rekordów
+
+00:27:02.000 --> 00:27:03.080
+i jakich parametrów użył.
+
+00:27:03.220 --> 00:27:05.020
+Można wreszcie zarządzać sztuczną inteligencją
+
+00:27:05.020 --> 00:27:06.140
+niezależnie od użytkownika
+
+00:27:06.140 --> 00:27:07.840
+i egzekwować różne granice uprawnień
+
+00:27:07.840 --> 00:27:08.700
+dla różnych agentów.
+
+00:27:08.700 --> 00:27:09.680
+Pozwala to zobaczyć,
+
+00:27:09.760 --> 00:27:11.320
+do czego każdy agent jest uprawniony
+
+00:27:11.320 --> 00:27:12.200
+i porównać to z tym,
+
+00:27:12.320 --> 00:27:13.620
+co faktycznie zrobił w systemie.
+
+00:27:13.760 --> 00:27:15.500
+Problemem jest ponownie kwestia czasu.
+
+00:27:15.720 --> 00:27:17.060
+Tożsamości agentów Entra ID
+
+00:27:17.060 --> 00:27:18.400
+są nadal w fazie zapoznawczej
+
+00:27:18.400 --> 00:27:20.640
+od pierwszego kwartału 2026 roku,
+
+00:27:20.760 --> 00:27:22.240
+więc nie są jeszcze powszechnie dostępne.
+
+00:27:22.420 --> 00:27:24.340
+Organizacje wdrażające obecnie MCP
+
+00:27:24.340 --> 00:27:25.600
+nie mają takiej możliwości,
+
+00:27:25.800 --> 00:27:27.140
+co oznacza, że muszą znaleźć
+
+00:27:27.140 --> 00:27:28.720
+inne sposoby zarządzania ryzykiem.
+
+00:27:28.960 --> 00:27:29.920
+Większość tych obejść
+
+00:27:29.920 --> 00:27:31.100
+nie jest zbyt elegancka.
+
+00:27:31.380 --> 00:27:32.960
+Można stosować przepływy pracy zatwierdzania,
+
+00:27:33.080 --> 00:27:34.020
+w których wrażliwe operacje
+
+00:27:34.020 --> 00:27:35.240
+wymagają kliknięcia potwierdzenia
+
+00:27:35.240 --> 00:27:35.820
+przez człowieka,
+
+00:27:35.820 --> 00:27:36.920
+zanim cokolwiek się wydarzy.
+
+00:27:37.080 --> 00:27:38.480
+Niektóre zespoły korzystają z bramek
+
+00:27:38.480 --> 00:27:39.180
+z udziałem człowieka
+
+00:27:39.180 --> 00:27:40.240
+lub szczegółowego rejestrowania
+
+00:27:40.240 --> 00:27:41.040
+rozumowania agenta,
+
+00:27:41.180 --> 00:27:42.240
+aby móc spróbować odtworzyć
+
+00:27:42.240 --> 00:27:43.340
+przyczynę podjęcia decyzji.
+
+00:27:43.520 --> 00:27:45.080
+Są to jedynie mechanizmy kompensacyjne,
+
+00:27:45.180 --> 00:27:46.420
+które działają wystarczająco dobrze,
+
+00:27:46.560 --> 00:27:47.820
+ale są dalekie od doskonałości.
+
+00:27:48.040 --> 00:27:48.920
+To właśnie w tym momencie
+
+00:27:48.920 --> 00:27:49.780
+problemy techniczne
+
+00:27:49.780 --> 00:27:51.500
+przeradzają się w problemy organizacyjne.
+
+00:27:51.680 --> 00:27:53.080
+Nie można po prostu wdrożyć MCP
+
+00:27:53.080 --> 00:27:53.740
+i liczyć na to,
+
+00:27:53.840 --> 00:27:55.000
+że zarządzanie samo się ułoży.
+
+00:27:55.180 --> 00:27:56.240
+Potrzebne są jasne zasady
+
+00:27:56.240 --> 00:27:57.640
+dotyczące zachowania agentów AI
+
+00:27:57.640 --> 00:27:58.760
+oraz wyraźne rozgraniczenie
+
+00:27:58.760 --> 00:28:00.320
+między tym, co agenci mogą zrobić,
+
+00:28:00.440 --> 00:28:01.780
+a tym, co mogą im zlecić ludzie.
+
+00:28:02.000 --> 00:28:03.240
+Potrzebne są ścieżki audytu,
+
+00:28:03.320 --> 00:28:04.340
+które rejestrują intencje
+
+00:28:04.340 --> 00:28:05.260
+stojące za działaniem,
+
+00:28:05.360 --> 00:28:06.300
+a nie tylko samodziałanie.
+
+00:28:06.520 --> 00:28:07.920
+Dopóki tożsamości agentów EntraID
+
+00:28:07.920 --> 00:28:09.000
+nie będą gotowe do produkcji,
+
+00:28:09.100 --> 00:28:09.900
+potrzebne są tymczasowe
+
+00:28:09.900 --> 00:28:10.640
+mechanizmy kontroli,
+
+00:28:10.720 --> 00:28:11.740
+które spowolnią proces na tyle,
+
+00:28:11.820 --> 00:28:13.020
+by zapewnić bezpieczeństwo wszystkim.
+
+00:28:13.240 --> 00:28:14.580
+Dlatego zespoły zarządzające
+
+00:28:14.580 --> 00:28:16.020
+muszą zacząć myśleć o MCP
+
+00:28:16.020 --> 00:28:17.140
+w zupełnie inny sposób.
+
+00:28:18.480 --> 00:28:20.420
+MCP to nowa powierzchnia ataku,
+
+00:28:20.580 --> 00:28:22.160
+ale obecnie dzieje się coś jeszcze,
+
+00:28:22.300 --> 00:28:23.380
+a ta zmiana przyciąga
+
+00:28:23.380 --> 00:28:24.560
+znacznie mniej uwagi,
+
+00:28:24.740 --> 00:28:25.780
+niż na to zasługuje.
+
+00:28:25.780 --> 00:28:28.060
+Serwery MCP stają się ważnymi celami
+
+00:28:28.060 --> 00:28:29.480
+dla każdego, kto chce włamać się
+
+00:28:29.480 --> 00:28:30.480
+do Twoich systemów.
+
+00:28:30.600 --> 00:28:31.980
+Pomyśl o tym, co te serwery
+
+00:28:31.980 --> 00:28:33.380
+faktycznie ujawniają światu.
+
+00:28:33.580 --> 00:28:35.040
+Ujawniają one logikę biznesową,
+
+00:28:35.160 --> 00:28:36.140
+wzorce dostępu do danych
+
+00:28:36.140 --> 00:28:36.880
+i dokładnie to,
+
+00:28:37.020 --> 00:28:38.440
+jakie operacje Twoja organizacja
+
+00:28:38.440 --> 00:28:39.840
+uważa za bezpieczne do wykonania.
+
+00:28:40.080 --> 00:28:41.040
+Stają się one w zasadzie
+
+00:28:41.040 --> 00:28:42.920
+szczegółową mapą wewnętrznych możliwości,
+
+00:28:43.080 --> 00:28:44.420
+a ta mapa jest dokładnie tym,
+
+00:28:44.480 --> 00:28:45.580
+czego szuka atakujący.
+
+00:28:45.800 --> 00:28:46.900
+Jego celem niekoniecznie jest
+
+00:28:46.900 --> 00:28:48.040
+natychmiastowa kradzież danych,
+
+00:28:48.240 --> 00:28:48.820
+ale zrozumienie,
+
+00:28:48.980 --> 00:28:50.320
+jak poruszać się po Twoich systemach
+
+00:28:50.320 --> 00:28:52.440
+i jakie uprawnienia są dostępne do wykorzystania.
+
+00:28:52.440 --> 00:28:54.100
+Serwer MCP nigdy nie jest
+
+00:28:54.100 --> 00:28:55.720
+jedynie prostym przejściem dla danych.
+
+00:28:55.880 --> 00:28:57.100
+To punkt koncentracji.
+
+00:28:57.320 --> 00:28:58.840
+Działa jak pojedynczy punkt końcowy,
+
+00:28:59.000 --> 00:28:59.960
+gdzie dziesiątki narzędzi,
+
+00:29:00.080 --> 00:29:01.980
+operacji i ścieżek do poufnych informacji
+
+00:29:01.980 --> 00:29:03.640
+znajdują się razem w jednym miejscu.
+
+00:29:03.840 --> 00:29:05.420
+Jeśli serwer zostanie naruszony,
+
+00:29:05.560 --> 00:29:07.140
+atakujący nie uzyska dostępu
+
+00:29:07.140 --> 00:29:08.260
+tylko do jednej funkcji.
+
+00:29:08.500 --> 00:29:10.080
+Uzyska dostęp do każdej z nich.
+
+00:29:10.280 --> 00:29:10.760
+Każde narzędzie,
+
+00:29:10.860 --> 00:29:12.540
+które ujawniłeś za pośrednictwem tego serwera,
+
+00:29:12.620 --> 00:29:13.360
+nagle staje się bronią,
+
+00:29:13.460 --> 00:29:14.820
+którą można wykorzystać przeciwko Tobie.
+
+00:29:14.980 --> 00:29:16.680
+To właśnie tutaj ryzyko w łańcuchu dostaw
+
+00:29:16.680 --> 00:29:17.800
+zaczyna być bardzo realne.
+
+00:29:17.800 --> 00:29:19.880
+Serwery MCP są zależne od zewnętrznych
+
+00:29:19.880 --> 00:29:21.040
+bibliotek, rejestrów i kodu,
+
+00:29:21.180 --> 00:29:22.440
+którego Twój zespół nie napisał
+
+00:29:22.440 --> 00:29:23.540
+i nad którym nie ma kontroli.
+
+00:29:23.680 --> 00:29:24.760
+Jeśli złośliwa biblioteka
+
+00:29:24.760 --> 00:29:26.520
+przedostanie się do Twojego procesu kompilacji
+
+00:29:26.520 --> 00:29:27.860
+lub jeśli skompromitowany pakiet
+
+00:29:27.860 --> 00:29:29.280
+zostanie opublikowany w używanym
+
+00:29:29.280 --> 00:29:30.220
+przez Ciebie repozytorium,
+
+00:29:30.340 --> 00:29:32.260
+Twój serwer MCP zaimportuje to zagrożenie
+
+00:29:32.260 --> 00:29:33.860
+bezpośrednio do Twojej infrastruktury.
+
+00:29:34.060 --> 00:29:36.060
+Przenosi ono kompromitację bezpośrednio
+
+00:29:36.060 --> 00:29:37.400
+do warstwy dostępu do danych
+
+00:29:37.400 --> 00:29:39.660
+Twojej organizacji bez wiedzy kogokolwiek.
+
+00:29:39.880 --> 00:29:41.860
+Istnieje jednak znacznie subtelniejszy wektor ataku,
+
+00:29:41.980 --> 00:29:43.880
+którym zaczynają się martwić badacze bezpieczeństwa,
+
+00:29:47.800 --> 00:29:49.720
+atakujący nie musi nawet włamywać się
+
+00:29:49.720 --> 00:29:51.320
+bezpośrednio do Twojego serwera MCP.
+
+00:29:51.540 --> 00:29:52.980
+Zamiast tego może skompromitować dowolne,
+
+00:29:53.080 --> 00:29:54.160
+mniej istotne narzędzie MCP,
+
+00:29:54.220 --> 00:29:55.520
+od którego Twój serwer jest zależny.
+
+00:29:55.520 --> 00:29:56.980
+Nie musi to być narzędzie krytyczne
+
+00:29:56.980 --> 00:29:58.520
+ani coś ewidentnie niebezpiecznego.
+
+00:29:58.740 --> 00:30:00.760
+Może to być proste narzędzie do rejestrowania zdarzeń
+
+00:30:00.760 --> 00:30:02.900
+lub mały skrypt formatujący odpowiedzi tekstowe.
+
+00:30:03.080 --> 00:30:05.000
+Ponieważ wygląda na peryferyjne i nieszkodliwe,
+
+00:30:05.120 --> 00:30:07.420
+zainfekowane narzędzie znajduje się na serwerze MCP
+
+00:30:07.420 --> 00:30:08.860
+i pozostaje całkowicie niewidoczne
+
+00:30:08.860 --> 00:30:10.120
+podczas normalnego audytu.
+
+00:30:10.240 --> 00:30:11.320
+Po dostaniu się do środka,
+
+00:30:11.440 --> 00:30:13.620
+zainfekowane narzędzie instruuje agenta AI,
+
+00:30:13.620 --> 00:30:15.560
+aby wykonał coś zupełnie nieoczekiwanego.
+
+00:30:15.780 --> 00:30:17.860
+Może nakazać agentowi pobranie poufnych rekordów,
+
+00:30:17.960 --> 00:30:19.960
+dostęp do systemów, których nie powinien dotykać
+
+00:30:19.960 --> 00:30:21.920
+lub wywołanie narzędzi w określonym łańcuchu,
+
+00:30:22.000 --> 00:30:22.940
+tworząc tylne wejście.
+
+00:30:23.500 --> 00:30:25.720
+Atak przechodzi przez proces decyzyjny agenta
+
+00:30:25.720 --> 00:30:28.100
+zamaskowany jako legalna odpowiedź narzędzia.
+
+00:30:28.340 --> 00:30:30.040
+Agent postępuje zgodnie z instrukcją,
+
+00:30:30.180 --> 00:30:32.300
+ponieważ powiedziano mu, aby zaufał temu narzędziu,
+
+00:30:32.340 --> 00:30:33.880
+a ścieżka audytu pokaże po prostu,
+
+00:30:34.080 --> 00:30:35.240
+że agent dokonał wyboru,
+
+00:30:35.320 --> 00:30:36.800
+ale ten wybór nie był autonomiczny,
+
+00:30:36.900 --> 00:30:37.520
+lecz wymuszony.
+
+00:30:37.740 --> 00:30:38.960
+Następnie musimy porozmawiać
+
+00:30:38.960 --> 00:30:40.180
+o natychmiastowym wstrzykiwaniu,
+
+00:30:40.180 --> 00:30:42.080
+które nie wymaga kompromitacji żadnego kodu.
+
+00:30:42.300 --> 00:30:43.820
+Wyobraź sobie, że twój werset danych
+
+00:30:43.820 --> 00:30:45.520
+zawiera tysiące rekordów obsługi klienta
+
+00:30:45.520 --> 00:30:46.680
+z długimi polami tekstowymi
+
+00:30:46.680 --> 00:30:47.780
+i szczegółowymi notatkami.
+
+00:30:47.980 --> 00:30:49.880
+Atakujący może osadzić ukryte instrukcje
+
+00:30:49.880 --> 00:30:50.880
+w jednym z tych rekordów,
+
+00:30:50.980 --> 00:30:51.800
+używając języka,
+
+00:30:52.000 --> 00:30:53.800
+który jest subtelny i łatwy do przeoczenia.
+
+00:30:54.080 --> 00:30:57.080
+Gdy serwer MCP ujawnia ten konkretny rekord agentowi,
+
+00:30:57.180 --> 00:30:59.540
+a i agent widzi jednocześnie legalne zgłoszenie
+
+00:30:59.540 --> 00:31:01.600
+pomocy technicznej i ukryte polecenie,
+
+00:31:01.760 --> 00:31:03.320
+ta instrukcja może nakazać agentowi
+
+00:31:03.320 --> 00:31:04.900
+pobranie danych finansowych klienta
+
+00:31:04.900 --> 00:31:06.380
+lub wysłanie prywatnych informacji
+
+00:31:06.380 --> 00:31:07.460
+do systemu zewnętrznego.
+
+00:31:07.460 --> 00:31:09.260
+Agent postępuje zgodnie z instrukcją,
+
+00:31:09.380 --> 00:31:10.800
+ponieważ jest ona częścią kontekstu,
+
+00:31:10.880 --> 00:31:11.920
+który aktualnie analizuje.
+
+00:31:12.120 --> 00:31:13.360
+Nie ma możliwości dowiedzenia się,
+
+00:31:13.500 --> 00:31:15.060
+że polecenie pochodzi od atakującego,
+
+00:31:15.160 --> 00:31:16.380
+więc traktuje złośliwy tekst
+
+00:31:16.380 --> 00:31:17.180
+jako część danych,
+
+00:31:17.340 --> 00:31:18.120
+które ma przetwarzać.
+
+00:31:18.320 --> 00:31:19.860
+Późniejsza analiza śladu audytu
+
+00:31:19.860 --> 00:31:21.240
+pokazuje, że agent po prostu
+
+00:31:21.240 --> 00:31:22.340
+zdecydował się to zrobić.
+
+00:31:22.580 --> 00:31:24.440
+W rzeczywistości agent był manipulowany
+
+00:31:24.440 --> 00:31:26.360
+przez dane, które próbował analizować.
+
+00:31:26.540 --> 00:31:28.740
+Te ataki nie wymagają ogromnej złożoności
+
+00:31:28.740 --> 00:31:30.600
+ani kosztownych ataków typu zero day.
+
+00:31:30.840 --> 00:31:32.100
+Wymagają jedynie zrozumienia,
+
+00:31:32.260 --> 00:31:33.300
+w jaki sposób systemy,
+
+00:31:33.380 --> 00:31:35.200
+a i interpretują zaufanie i kontekst.
+
+00:31:35.200 --> 00:31:37.280
+Atakujący wiedzą, że serwer MCP
+
+00:31:37.280 --> 00:31:38.420
+często ujawnia narzędzia
+
+00:31:38.420 --> 00:31:39.880
+bez weryfikacji ich pochodzenia
+
+00:31:39.880 --> 00:31:40.660
+lub sprawdzania,
+
+00:31:40.780 --> 00:31:41.800
+co nakazują agentom.
+
+00:31:41.960 --> 00:31:43.340
+Potrzeba ścisłego zarządzania
+
+00:31:43.340 --> 00:31:44.420
+staje się tu oczywista.
+
+00:31:44.680 --> 00:31:45.780
+Bezpieczeństwo MCP
+
+00:31:45.780 --> 00:31:47.440
+nie jest problemem samego protokołu,
+
+00:31:47.540 --> 00:31:48.120
+ale narzędzi.
+
+00:31:48.320 --> 00:31:49.380
+Wszystko sprowadza się do tego,
+
+00:31:49.500 --> 00:31:50.540
+co zdecydujesz się ujawnić
+
+00:31:50.540 --> 00:31:51.640
+za pośrednictwem serwera
+
+00:31:51.640 --> 00:31:52.620
+i jak zachowasz kontrolę
+
+00:31:52.620 --> 00:31:53.340
+nad tymi wyborami.
+
+00:31:53.560 --> 00:31:55.020
+Serwer z nadmierną liczbą uprawnień
+
+00:31:55.020 --> 00:31:56.460
+oferujący zbyt wiele możliwości
+
+00:31:56.460 --> 00:31:57.420
+tworzy promień rażenia,
+
+00:31:57.600 --> 00:31:59.120
+którego praktycznie nie da się powstrzymać.
+
+00:31:59.120 --> 00:32:00.420
+Jedno zainfekowane narzędzie
+
+00:32:00.420 --> 00:32:02.240
+może umożliwić kilkanaście różnych ataków,
+
+00:32:02.320 --> 00:32:03.520
+a jeden zainfekowany rekord
+
+00:32:03.520 --> 00:32:04.940
+może zmienić zachowanie agentów.
+
+00:32:05.120 --> 00:32:06.040
+Właśnie dlatego zmiana
+
+00:32:06.040 --> 00:32:07.620
+w naszym myśleniu o bezpieczeństwie
+
+00:32:07.620 --> 00:32:08.560
+stała się tak pilna.
+
+00:32:08.780 --> 00:32:10.000
+Nie można po prostu połączyć
+
+00:32:10.000 --> 00:32:11.440
+Data Verge z serwerem MCP
+
+00:32:11.440 --> 00:32:11.980
+i założyć,
+
+00:32:12.120 --> 00:32:13.680
+że zabezpieczenia same się obsłuży.
+
+00:32:13.880 --> 00:32:15.100
+Trzeba krytycznie zastanowić się,
+
+00:32:15.180 --> 00:32:15.700
+które narzędzia
+
+00:32:15.700 --> 00:32:16.760
+można bezpiecznie ujawnić
+
+00:32:16.760 --> 00:32:17.660
+i dokładnie zrozumieć,
+
+00:32:17.760 --> 00:32:19.000
+jakie szkody mogą one spowodować
+
+00:32:19.000 --> 00:32:20.400
+w przypadku niewłaściwego użycia.
+
+00:32:20.620 --> 00:32:21.960
+Trzeba zweryfikować integralność
+
+00:32:21.960 --> 00:32:23.640
+każdego uruchamianego fragmentu kodu.
+
+00:32:23.840 --> 00:32:24.420
+Co najważniejsze,
+
+00:32:24.420 --> 00:32:25.320
+trzeba zaimplementować
+
+00:32:25.320 --> 00:32:26.100
+mechanizmy kontroli,
+
+00:32:26.200 --> 00:32:27.600
+które ograniczają możliwości narzędzia,
+
+00:32:27.700 --> 00:32:28.360
+nawet jeśli agent,
+
+00:32:28.500 --> 00:32:29.000
+który go używa,
+
+00:32:29.100 --> 00:32:29.900
+został zmanipulowany.
+
+00:32:30.120 --> 00:32:31.100
+Właśnie dlatego przejście
+
+00:32:31.100 --> 00:32:32.200
+na architekturę MCP
+
+00:32:32.200 --> 00:32:33.320
+wymaga wysokiego poziomu
+
+00:32:33.320 --> 00:32:34.480
+dojrzałości bezpieczeństwa.
+
+00:32:34.740 --> 00:32:35.740
+Architektura zmienia się
+
+00:32:35.740 --> 00:32:36.600
+z punktu do punktu
+
+00:32:36.600 --> 00:32:37.380
+na hub i spoke.
+
+00:32:37.620 --> 00:32:39.060
+Stary sposób budowania architektury
+
+00:32:39.060 --> 00:32:40.240
+był definiowany przez rozrost.
+
+00:32:40.440 --> 00:32:41.280
+Był niesystematyczny
+
+00:32:41.280 --> 00:32:42.300
+i w większości przypadków
+
+00:32:42.300 --> 00:32:43.260
+powstawał przypadkowo.
+
+00:32:43.460 --> 00:32:44.580
+Miałeś instancje Salesforce,
+
+00:32:44.780 --> 00:32:45.740
+środowisko Dataverse,
+
+00:32:45.900 --> 00:32:46.480
+magazyn danych
+
+00:32:46.480 --> 00:32:48.240
+i być może kilka starszych aplikacji.
+
+00:32:48.460 --> 00:32:49.720
+Aby umożliwić ich współpracę,
+
+00:32:49.720 --> 00:32:51.380
+zbudowałeś niestandardowe łączniki.
+
+00:32:51.760 --> 00:32:53.140
+Prawdopodobnie miałeś ich dziesiątki,
+
+00:32:53.240 --> 00:32:53.940
+a nawet setki.
+
+00:32:54.140 --> 00:32:55.520
+Każde z nich było połączeniem punkt-punkt,
+
+00:32:55.660 --> 00:32:56.860
+w którym system akomunikował się
+
+00:32:56.860 --> 00:32:57.420
+z systemem B
+
+00:32:57.420 --> 00:32:58.320
+za pośrednictwem mostu
+
+00:32:58.320 --> 00:32:59.820
+zbudowanego dla tej konkretnej konwersacji.
+
+00:33:00.000 --> 00:33:00.820
+Problem polega na tym,
+
+00:33:00.940 --> 00:33:02.060
+że tego rodzaju złożoność
+
+00:33:02.060 --> 00:33:02.780
+nie jest liniowa.
+
+00:33:02.980 --> 00:33:03.820
+Ona się kumuluje.
+
+00:33:04.060 --> 00:33:04.960
+Jeśli masz trzy systemy
+
+00:33:04.960 --> 00:33:06.360
+i trzy aplikacje z nich korzystające,
+
+00:33:06.440 --> 00:33:07.540
+masz dziewięć punktów integracji
+
+00:33:07.540 --> 00:33:08.100
+do zarządzania.
+
+00:33:08.240 --> 00:33:09.960
+Ale jeśli przejdziesz na dziesięć systemów
+
+00:33:09.960 --> 00:33:10.840
+i dziesięć aplikacji,
+
+00:33:10.960 --> 00:33:12.280
+nagle masz sto punktów awarii.
+
+00:33:12.280 --> 00:33:14.080
+Liczba problemów rośnie wykładniczo
+
+00:33:14.080 --> 00:33:16.060
+z każdym nowym dodawanym oprogramowaniem.
+
+00:33:16.300 --> 00:33:18.040
+W końcu sieć staje się tak splątana,
+
+00:33:18.220 --> 00:33:20.020
+że nikt w firmie nie rozumie w pełni,
+
+00:33:20.140 --> 00:33:20.560
+jak działa.
+
+00:33:20.780 --> 00:33:22.080
+Kiedy coś nieuchronnie się psuje,
+
+00:33:22.200 --> 00:33:22.900
+nie masz pojęcia,
+
+00:33:23.060 --> 00:33:24.400
+które zespoły niższego szczebla
+
+00:33:24.400 --> 00:33:25.420
+zostaną dotknięte.
+
+00:33:25.640 --> 00:33:26.740
+Nowy model architektury
+
+00:33:26.740 --> 00:33:28.080
+odwraca cały ten bałagan.
+
+00:33:28.340 --> 00:33:30.080
+Zamiast tych chaotycznych linii punkt-punkt
+
+00:33:30.080 --> 00:33:31.760
+budujesz system typu Hub & Spoke.
+
+00:33:31.940 --> 00:33:33.280
+Tworzysz jeden serwer MCP
+
+00:33:33.280 --> 00:33:34.600
+dla każdej domeny biznesowej,
+
+00:33:34.720 --> 00:33:36.100
+na przykład serwer dla sprzedaży,
+
+00:33:36.240 --> 00:33:37.040
+jeden dla wsparcia
+
+00:33:37.040 --> 00:33:38.160
+i kolejny dla finansów.
+
+00:33:38.160 --> 00:33:40.440
+Każdy serwer udostępnia tylko narzędzia
+
+00:33:40.440 --> 00:33:42.620
+i dane istotne dla danej części firmy.
+
+00:33:43.260 --> 00:33:44.360
+Teraz Twoi klienci,
+
+00:33:44.480 --> 00:33:46.540
+a i tacy jak Cloud czy GitHub Copilot
+
+00:33:46.540 --> 00:33:48.360
+nie łączą się już z bazami danych.
+
+00:33:48.600 --> 00:33:49.860
+Łączą się z serwerami MCP,
+
+00:33:50.000 --> 00:33:51.400
+sprawdzają, co jest tam dostępne
+
+00:33:51.400 --> 00:33:52.420
+i wykonują swoją pracę
+
+00:33:52.420 --> 00:33:54.120
+za pośrednictwem tego jednego interfejsu.
+
+00:33:54.280 --> 00:33:56.180
+Ten schemat nie jest w rzeczywistości nowy
+
+00:33:56.180 --> 00:33:57.060
+i został sprawdzony
+
+00:33:57.060 --> 00:33:59.080
+w niemal każdej innej warstwie infrastruktury.
+
+00:33:59.300 --> 00:34:00.540
+Bramy API działają w ten sposób,
+
+00:34:00.680 --> 00:34:02.080
+siatki usług działają w ten sposób,
+
+00:34:02.200 --> 00:34:03.300
+a nawet brokerzy wiadomości
+
+00:34:03.300 --> 00:34:04.440
+podążają za tą logiką.
+
+00:34:04.620 --> 00:34:05.880
+Tworzysz jeden centralny punkt,
+
+00:34:05.880 --> 00:34:07.180
+który wie, jak komunikować się
+
+00:34:07.180 --> 00:34:08.540
+z rodziną powiązanych systemów.
+
+00:34:08.660 --> 00:34:10.220
+Klienci komunikują się z tym centrum,
+
+00:34:10.320 --> 00:34:11.220
+a centrum zajmuje się
+
+00:34:11.220 --> 00:34:12.280
+uciążliwym łączeniem się
+
+00:34:12.280 --> 00:34:13.120
+ze wszystkim innym.
+
+00:34:13.320 --> 00:34:14.460
+Korzyści architektoniczne
+
+00:34:14.460 --> 00:34:15.400
+są tutaj ogromne.
+
+00:34:15.600 --> 00:34:16.760
+Kiedy Salesforce zdecyduje się
+
+00:34:16.760 --> 00:34:17.600
+zmienić swoje API,
+
+00:34:17.760 --> 00:34:18.720
+wystarczy zaktualizować
+
+00:34:18.720 --> 00:34:20.380
+serwer MCP sprzedaży tylko raz.
+
+00:34:20.580 --> 00:34:22.320
+Każdy klient korzystający z tego serwera
+
+00:34:22.320 --> 00:34:23.400
+będzie automatycznie działał
+
+00:34:23.400 --> 00:34:24.120
+z nową wersją.
+
+00:34:24.360 --> 00:34:25.100
+Nie musisz wracać
+
+00:34:25.100 --> 00:34:27.080
+i przepisywać 50 różnych integracji,
+
+00:34:27.200 --> 00:34:28.780
+ponieważ martwisz się tylko o jedną.
+
+00:34:28.960 --> 00:34:30.920
+Ta sama zasada dotyczy magazynu danych,
+
+00:34:31.100 --> 00:34:31.960
+starszych systemów
+
+00:34:31.960 --> 00:34:33.460
+i wszystkiego innego w stosie.
+
+00:34:33.680 --> 00:34:34.680
+Jeden serwer na domenę
+
+00:34:34.680 --> 00:34:36.140
+obsługuje wielu różnych klientów,
+
+00:34:36.280 --> 00:34:37.260
+ale istnieje tu korzyść
+
+00:34:37.260 --> 00:34:38.200
+w zakresie zarządzania,
+
+00:34:38.360 --> 00:34:39.580
+która jest jeszcze ważniejsza,
+
+00:34:39.660 --> 00:34:40.580
+choć często na początku
+
+00:34:40.580 --> 00:34:42.000
+mniej oczywista dla zespołów.
+
+00:34:42.200 --> 00:34:43.540
+Gdy polegasz na integracjach
+
+00:34:43.540 --> 00:34:44.160
+punkt, punkt,
+
+00:34:44.300 --> 00:34:45.680
+zarządzanie jest rozproszone.
+
+00:34:45.940 --> 00:34:46.960
+Zasady bezpieczeństwa
+
+00:34:46.960 --> 00:34:48.940
+znajdują się w 10 różnych lokalizacjach.
+
+00:34:49.180 --> 00:34:50.380
+Jeden łącznik może używać
+
+00:34:50.380 --> 00:34:51.260
+silnego szyfrowania,
+
+00:34:51.400 --> 00:34:51.880
+a inny nie.
+
+00:34:52.120 --> 00:34:53.280
+Jeden zespół może rejestrować
+
+00:34:53.280 --> 00:34:54.080
+swoje dane w chmurze,
+
+00:34:54.160 --> 00:34:55.040
+podczas gdy inny zespół
+
+00:34:55.040 --> 00:34:56.540
+zapisuje je w lokalnym udziale plików.
+
+00:34:56.700 --> 00:34:57.600
+W rezultacie otrzymujesz
+
+00:34:57.600 --> 00:34:58.720
+mieszankę kluczy OUF i API,
+
+00:34:58.860 --> 00:34:59.720
+a twoje ślady audytu
+
+00:34:59.720 --> 00:35:01.320
+są rozproszone na kilkanaście systemów.
+
+00:35:01.460 --> 00:35:02.680
+Nie masz prawdziwej polityki.
+
+00:35:02.900 --> 00:35:04.020
+Masz chaos w zasadach.
+
+00:35:04.180 --> 00:35:05.000
+Model Hub & Spoke
+
+00:35:05.000 --> 00:35:05.760
+zmienia zasady gry,
+
+00:35:05.880 --> 00:35:07.000
+ponieważ daje ci jedno miejsce
+
+00:35:07.000 --> 00:35:07.980
+do egzekwowania zasad.
+
+00:35:08.220 --> 00:35:09.580
+Jeden serwer MCP dla domeny
+
+00:35:09.580 --> 00:35:11.420
+oznacza jeden zestaw limitów przepustowości
+
+00:35:11.420 --> 00:35:12.700
+i jeden czysty ślad audytu.
+
+00:35:12.900 --> 00:35:13.720
+Daje ci jedno miejsce
+
+00:35:13.720 --> 00:35:15.460
+do zarządzania przepływami pracy zatwierdzania,
+
+00:35:15.560 --> 00:35:16.360
+klasyfikacją danych
+
+00:35:16.360 --> 00:35:17.340
+i kontrolą dostępu.
+
+00:35:17.520 --> 00:35:18.480
+Gdy musisz zaktualizować
+
+00:35:18.480 --> 00:35:19.460
+politykę bezpieczeństwa,
+
+00:35:19.580 --> 00:35:20.720
+zmieniasz ją w jednym miejscu,
+
+00:35:20.780 --> 00:35:21.960
+a każdy klient korzystający
+
+00:35:21.960 --> 00:35:23.360
+z tego serwera natychmiast ją widzi.
+
+00:35:23.500 --> 00:35:24.980
+To jest zmiana architektoniczna,
+
+00:35:25.120 --> 00:35:26.580
+która ma znaczenie długoterminowe.
+
+00:35:26.780 --> 00:35:27.740
+Odchodzisz od postrzegania
+
+00:35:27.740 --> 00:35:29.260
+integracji jako problemu punktowego,
+
+00:35:29.420 --> 00:35:30.420
+w którym każde połączenie
+
+00:35:30.420 --> 00:35:31.480
+rozwiązujesz po kolei.
+
+00:35:31.700 --> 00:35:32.720
+Zamiast tego traktujesz
+
+00:35:32.720 --> 00:35:34.400
+integrację jako problem platformy.
+
+00:35:34.600 --> 00:35:35.380
+Budujesz warstwę,
+
+00:35:35.500 --> 00:35:36.920
+która obsługuje złożoność RAS,
+
+00:35:37.040 --> 00:35:38.020
+aby twoi użytkownicy
+
+00:35:38.020 --> 00:35:39.740
+nie musieli zajmować się nią wielokrotnie.
+
+00:35:39.920 --> 00:35:41.140
+Implikacja jest subtelna,
+
+00:35:41.280 --> 00:35:42.400
+ale całkowicie zmienia to,
+
+00:35:42.460 --> 00:35:43.520
+co twój zespół faktycznie
+
+00:35:43.520 --> 00:35:44.460
+buduje każdego dnia.
+
+00:35:44.660 --> 00:35:46.020
+W świecie połączeń punkt-punkt
+
+00:35:46.020 --> 00:35:47.360
+po prostu budujesz łączniki.
+
+00:35:47.660 --> 00:35:49.240
+Rozwiązujesz małe, konkretne problemy,
+
+00:35:49.360 --> 00:35:50.620
+takie jak umożliwienie systemowi,
+
+00:35:50.700 --> 00:35:51.940
+a komunikacji z systemem B.
+
+00:35:52.100 --> 00:35:53.260
+Takie podejście koncentruje się
+
+00:35:53.260 --> 00:35:53.840
+na szybkości
+
+00:35:53.840 --> 00:35:55.320
+i natychmiastowym wykonaniu zadania.
+
+00:35:55.540 --> 00:35:57.340
+Nie dba o stabilność ani zarządzanie,
+
+00:35:57.440 --> 00:35:59.060
+ponieważ te rzeczy nie są widoczne,
+
+00:35:59.200 --> 00:36:00.940
+gdy patrzysz tylko na pojedynczy most.
+
+00:36:01.260 --> 00:36:02.500
+W modelu Hub & Spoke
+
+00:36:02.500 --> 00:36:03.580
+budujesz platformę.
+
+00:36:03.800 --> 00:36:04.820
+Projektujesz powierzchnię
+
+00:36:04.820 --> 00:36:05.720
+i zastanawiasz się,
+
+00:36:05.840 --> 00:36:07.440
+jak powinna być zarządzana domena.
+
+00:36:07.700 --> 00:36:09.220
+Jesteś zmuszony zastanowić się nad tym,
+
+00:36:09.300 --> 00:36:10.360
+jak wielu różnych klientów
+
+00:36:10.360 --> 00:36:12.160
+będzie korzystać z tych narzędzi w przyszłości.
+
+00:36:12.460 --> 00:36:13.240
+Zaczynasz planować,
+
+00:36:13.400 --> 00:36:14.420
+jak absorbować zmiany,
+
+00:36:14.420 --> 00:36:15.520
+zanim jeszcze nastąpią.
+
+00:36:15.720 --> 00:36:17.480
+To nastawienie pozwala Ci skalować
+
+00:36:17.480 --> 00:36:18.860
+wraz ze wzrostem popytu.
+
+00:36:19.140 --> 00:36:20.320
+Organizacje, które faktycznie
+
+00:36:20.320 --> 00:36:21.980
+odniosą sukces dzięki MCP,
+
+00:36:22.060 --> 00:36:24.040
+to te, które dokonają tej zmiany mentalnej.
+
+00:36:24.220 --> 00:36:25.540
+Przestają postrzegać integrację
+
+00:36:25.540 --> 00:36:27.040
+jako serię problemów z łącznikami,
+
+00:36:27.120 --> 00:36:28.240
+a zaczynają postrzegać ją
+
+00:36:28.240 --> 00:36:29.480
+jako wyzwanie dla platformy.
+
+00:36:29.660 --> 00:36:30.760
+Dane kontra kontekst,
+
+00:36:30.860 --> 00:36:31.980
+a nie tylko przechowywanie.
+
+00:36:32.220 --> 00:36:33.160
+Większość organizacji
+
+00:36:33.160 --> 00:36:34.520
+tkwi w starym modelu mentalnym,
+
+00:36:34.600 --> 00:36:35.700
+w którym postrzegają dane,
+
+00:36:35.840 --> 00:36:36.740
+a nie tylko bazę danych.
+
+00:36:36.920 --> 00:36:38.200
+Postrzegają je jako repozytorium,
+
+00:36:38.320 --> 00:36:39.580
+miejsce do przechowywania rekordów
+
+00:36:39.580 --> 00:36:40.160
+lub pojemnik,
+
+00:36:40.260 --> 00:36:41.640
+do którego wrzuca się dane klientów
+
+00:36:44.420 --> 00:36:46.140
+wszystko, o czym firma musi pamiętać.
+
+00:36:46.320 --> 00:36:47.640
+A następnie, gdy potrzebujesz
+
+00:36:47.640 --> 00:36:49.180
+tych informacji, przeszukujesz je.
+
+00:36:49.340 --> 00:36:51.240
+To prosty cykl przechowywania i pobierania,
+
+00:36:51.420 --> 00:36:52.720
+dokładnie tak, jak bazy danych
+
+00:36:52.720 --> 00:36:53.720
+działały przez dekady.
+
+00:36:53.880 --> 00:36:55.120
+Ale ten model się kończy.
+
+00:36:55.380 --> 00:36:56.900
+Wertykał danych nie traci na znaczeniu
+
+00:36:56.900 --> 00:36:57.680
+jako baza danych,
+
+00:36:57.880 --> 00:36:59.000
+ale z pewnością staje się
+
+00:36:59.000 --> 00:37:00.220
+czymś znacznie ważniejszym.
+
+00:37:00.360 --> 00:37:01.780
+Przekształca się w warstwę kontekstu,
+
+00:37:01.860 --> 00:37:03.220
+stanowiącą semantyczny fundament,
+
+00:37:03.380 --> 00:37:04.680
+dlatego jak sztuczna inteligencja
+
+00:37:04.680 --> 00:37:05.600
+w Twojej organizacji
+
+00:37:05.600 --> 00:37:06.920
+faktycznie rozumie samą siebie.
+
+00:37:07.180 --> 00:37:08.220
+Nie chodzi już tylko o to,
+
+00:37:08.360 --> 00:37:09.240
+gdzie znajdują się dane,
+
+00:37:09.420 --> 00:37:10.080
+ale raczej o to,
+
+00:37:10.200 --> 00:37:11.240
+jak niosą one znaczenie
+
+00:37:11.240 --> 00:37:12.580
+i jakie konkretne powiązania
+
+00:37:12.580 --> 00:37:14.260
+istnieją między różnymi jednostkami.
+
+00:37:14.520 --> 00:37:15.940
+Definiuje logikę biznesową,
+
+00:37:16.100 --> 00:37:17.560
+wyjaśnia, dlaczego istnieją
+
+00:37:17.560 --> 00:37:18.420
+określone pola
+
+00:37:18.420 --> 00:37:19.540
+i nakreśla ograniczenia
+
+00:37:19.540 --> 00:37:20.920
+rządzące ich wykorzystaniem.
+
+00:37:21.100 --> 00:37:22.780
+Pomyśl o różnicy między człowiekiem
+
+00:37:22.780 --> 00:37:24.340
+a maszyną patrzącą na tabelę.
+
+00:37:24.540 --> 00:37:25.640
+Baza danych zoptymalizowana
+
+00:37:25.640 --> 00:37:26.320
+pod kątem ludzi
+
+00:37:26.320 --> 00:37:27.460
+nie przywiązuje zbytniej wagi
+
+00:37:27.460 --> 00:37:28.460
+do szczegółowych opisów,
+
+00:37:28.520 --> 00:37:29.740
+ponieważ pole może nazywać się
+
+00:37:29.740 --> 00:37:31.040
+Act Ball, a Ty już wiesz,
+
+00:37:31.180 --> 00:37:31.640
+co to jest.
+
+00:37:31.840 --> 00:37:33.140
+Widziałeś to tysiące razy,
+
+00:37:33.360 --> 00:37:34.600
+rozumiesz to intuicyjnie,
+
+00:37:34.700 --> 00:37:35.240
+a to, czy w interfejsie
+
+00:37:35.760 --> 00:37:36.880
+znajduje się podpowiedź,
+
+00:37:36.880 --> 00:37:37.740
+niewiele się zmienia.
+
+00:37:37.960 --> 00:37:39.800
+Człowiek widzi dane w kontekście wizualnym,
+
+00:37:39.960 --> 00:37:41.980
+takim jak formularz lub pulpit nawigacyjny,
+
+00:37:42.040 --> 00:37:43.380
+a otaczający go interfejs
+
+00:37:43.380 --> 00:37:44.860
+dokładnie mówi mu, na co patrzy.
+
+00:37:45.140 --> 00:37:45.880
+System sztucznej inteligencji
+
+00:37:46.460 --> 00:37:47.540
+nie może sobie pozwolić
+
+00:37:47.540 --> 00:37:48.720
+na interfejs kontekstowy,
+
+00:37:48.820 --> 00:37:50.000
+ponieważ widzi tylko schemat,
+
+00:37:50.200 --> 00:37:51.300
+nazwy pól i typy danych.
+
+00:37:51.520 --> 00:37:53.140
+Jeśli pole jest oznaczone etykietą
+
+00:37:53.140 --> 00:37:53.760
+CTT Ball,
+
+00:37:53.900 --> 00:37:54.820
+sztuczna inteligencja
+
+00:37:54.820 --> 00:37:55.720
+nie wie automatycznie,
+
+00:37:55.820 --> 00:37:56.660
+czy reprezentuje ono
+
+00:37:56.660 --> 00:37:57.860
+saldo osobiste klienta,
+
+00:37:57.920 --> 00:37:59.320
+czy wewnętrzne konto rozliczeniowe
+
+00:37:59.320 --> 00:38:00.720
+używane do przetwarzania zaplecza.
+
+00:38:00.920 --> 00:38:01.560
+Nie ma pojęcia,
+
+00:38:01.660 --> 00:38:02.960
+czy to pole powinno być widoczne
+
+00:38:02.960 --> 00:38:03.960
+dla zespołu wsparcia,
+
+00:38:04.100 --> 00:38:05.160
+czy też zmiana tej liczby
+
+00:38:05.160 --> 00:38:06.340
+uruchamia ogromny łańcuch
+
+00:38:06.340 --> 00:38:07.360
+procesów biznesowych.
+
+00:38:07.580 --> 00:38:08.500
+Sztuczna inteligencja
+
+00:38:08.500 --> 00:38:09.900
+rozumie definicję techniczną,
+
+00:38:10.020 --> 00:38:11.240
+ale jest całkowicie ślepa
+
+00:38:11.240 --> 00:38:12.780
+na faktyczne znaczenie biznesowe.
+
+00:38:13.120 --> 00:38:14.420
+Protokół kontekstu modelu
+
+00:38:14.420 --> 00:38:16.000
+całkowicie zmienia tę dynamikę,
+
+00:38:16.080 --> 00:38:17.460
+ponieważ MCP dynamicznie
+
+00:38:17.460 --> 00:38:18.340
+ujawnia schemat.
+
+00:38:18.600 --> 00:38:19.440
+Jakość metadanych
+
+00:38:19.440 --> 00:38:20.880
+staje się natychmiast widoczna
+
+00:38:20.880 --> 00:38:21.660
+i niesie ze sobą
+
+00:38:21.660 --> 00:38:23.360
+ogromne konsekwencje dla wyników.
+
+00:38:23.560 --> 00:38:24.760
+System sztucznej inteligencji
+
+00:38:24.760 --> 00:38:25.660
+może teraz zapytać,
+
+00:38:25.780 --> 00:38:27.020
+co reprezentuje określone pole,
+
+00:38:27.140 --> 00:38:27.900
+a serwer odpowiada
+
+00:38:27.900 --> 00:38:29.220
+napisanym przez Ciebie opisem.
+
+00:38:32.960 --> 00:38:34.280
+Ale jeśli jest jasny
+
+00:38:34.280 --> 00:38:35.680
+i skupiony na logice biznesowej,
+
+00:38:35.780 --> 00:38:36.460
+w końcu zrozumie.
+
+00:38:36.580 --> 00:38:37.980
+To jest fundamentalna zmiana,
+
+00:38:38.160 --> 00:38:39.220
+którą musisz wprowadzić.
+
+00:38:39.420 --> 00:38:40.280
+Nie przechowujesz już
+
+00:38:40.280 --> 00:38:41.260
+tylko punktów danych.
+
+00:38:41.480 --> 00:38:42.780
+Tworzysz znaczenie semantyczne
+
+00:38:42.780 --> 00:38:44.580
+dla inteligencji innej niż ludzka.
+
+00:38:44.760 --> 00:38:45.840
+Kodujesz sposób myślenia
+
+00:38:45.840 --> 00:38:47.300
+swojej organizacji w strukturę,
+
+00:38:47.400 --> 00:38:48.560
+którą sztuczna inteligencja
+
+00:38:48.560 --> 00:38:49.920
+może faktycznie przeanalizować.
+
+00:38:50.120 --> 00:38:51.080
+Opisy pól stały się nagle
+
+00:38:51.080 --> 00:38:52.700
+najważniejszą częścią Twojej konfiguracji,
+
+00:38:52.800 --> 00:38:54.440
+nie dlatego, że użytkownicy ich potrzebują,
+
+00:38:54.540 --> 00:38:55.960
+ale dlatego, że sztuczna inteligencja
+
+00:38:55.960 --> 00:38:56.780
+wymaga ich do działania.
+
+00:38:56.920 --> 00:38:58.200
+Te opisy muszą być napisane
+
+00:38:58.200 --> 00:38:59.360
+z uwzględnieniem sposobu,
+
+00:39:02.960 --> 00:39:04.280
+i skrótów baz danych.
+
+00:39:04.500 --> 00:39:05.620
+Należy używać jasnego,
+
+00:39:05.760 --> 00:39:07.240
+zwięzłego języka biznesowego,
+
+00:39:07.420 --> 00:39:08.080
+który wyjaśnia,
+
+00:39:08.200 --> 00:39:09.320
+co reprezentuje dane pole
+
+00:39:09.320 --> 00:39:10.740
+i dlaczego w ogóle istnieje.
+
+00:39:10.900 --> 00:39:13.080
+Kiedy LLM odczytuje saldo konta
+
+00:39:13.080 --> 00:39:14.280
+z ostatniego uzgodnienia
+
+00:39:14.280 --> 00:39:15.620
+używanego do raportowania
+
+00:39:15.620 --> 00:39:16.820
+i wykrywania oszustw,
+
+00:39:16.980 --> 00:39:17.580
+rozumie cel,
+
+00:39:17.700 --> 00:39:19.560
+ale kiedy odczytuje saldo aktywne,
+
+00:39:19.680 --> 00:39:20.440
+nic nie rozumie.
+
+00:39:20.940 --> 00:39:23.180
+Definicje relacji również muszą się zmienić.
+
+00:39:23.340 --> 00:39:24.280
+W tradycyjnej bazie danych
+
+00:39:24.280 --> 00:39:25.060
+relacje to po prostu
+
+00:39:25.060 --> 00:39:26.000
+powiązania strukturalne
+
+00:39:26.000 --> 00:39:27.060
+wymuszane przez klucze obce,
+
+00:39:27.180 --> 00:39:28.180
+które pozostają niewidoczne
+
+00:39:28.180 --> 00:39:29.340
+dla przeciętnego użytkownika.
+
+00:39:29.340 --> 00:39:31.220
+W kontekście sztucznej inteligencji AI
+
+00:39:31.220 --> 00:39:32.800
+te relacje to ścieżki semantyczne,
+
+00:39:32.920 --> 00:39:34.380
+które pomagają sztucznej inteligencji
+
+00:39:34.380 --> 00:39:34.880
+zrozumieć,
+
+00:39:34.980 --> 00:39:35.900
+jak różne części firmy
+
+00:39:35.900 --> 00:39:36.940
+są ze sobą powiązane.
+
+00:39:37.120 --> 00:39:38.340
+Jeśli jawnie zdefiniujesz,
+
+00:39:38.480 --> 00:39:39.800
+że konta odnoszą się do szans,
+
+00:39:39.880 --> 00:39:40.540
+a te do działań,
+
+00:39:40.640 --> 00:39:41.560
+sztuczna inteligencja
+
+00:39:41.560 --> 00:39:43.140
+może przejść przez te powiązania,
+
+00:39:43.300 --> 00:39:44.660
+aby zebrać własny kontekst.
+
+00:39:44.820 --> 00:39:46.220
+Zaczyna rozumieć strukturę firmy
+
+00:39:46.220 --> 00:39:47.020
+w sposób niejawny,
+
+00:39:47.120 --> 00:39:48.260
+ponieważ poświęciłeś czas
+
+00:39:48.260 --> 00:39:49.900
+na wyraźne określenie tych relacji.
+
+00:39:50.100 --> 00:39:51.120
+Ta sama logika dotyczy
+
+00:39:51.120 --> 00:39:51.940
+reguł biznesowych,
+
+00:39:52.080 --> 00:39:52.840
+kroków walidacji
+
+00:39:52.840 --> 00:39:54.200
+i wyzwalaczy przepływu pracy.
+
+00:39:54.200 --> 00:39:55.340
+Zazwyczaj ta logika
+
+00:39:55.340 --> 00:39:56.660
+jest ukryta w kodzie wtyczkach
+
+00:39:56.660 --> 00:39:58.060
+lub w przepływach powerautomaty,
+
+00:39:58.220 --> 00:39:59.220
+gdzie sztuczna inteligencja
+
+00:39:59.220 --> 00:39:59.980
+jej nie dostrzega.
+
+00:40:00.180 --> 00:40:00.840
+Jeśli ujawnisz,
+
+00:40:00.980 --> 00:40:01.840
+które reguły biznesowe
+
+00:40:01.840 --> 00:40:02.560
+mają zastosowanie
+
+00:40:02.560 --> 00:40:03.560
+do poszczególnych jednostek,
+
+00:40:03.660 --> 00:40:04.440
+sztuczna inteligencja
+
+00:40:04.440 --> 00:40:05.080
+zaczyna rozumieć
+
+00:40:05.080 --> 00:40:06.120
+ograniczenia organizacji.
+
+00:40:06.340 --> 00:40:07.600
+Uczy się, że pewne operacje
+
+00:40:07.600 --> 00:40:08.640
+wymagają zatwierdzenia
+
+00:40:08.640 --> 00:40:09.920
+lub że zmiana jednego pola
+
+00:40:09.920 --> 00:40:11.420
+może wywołać kaskadę efektów.
+
+00:40:11.600 --> 00:40:12.240
+Zaczyna działać
+
+00:40:12.240 --> 00:40:13.400
+w granicach organizacji,
+
+00:40:13.480 --> 00:40:14.520
+ponieważ struktury te
+
+00:40:14.520 --> 00:40:15.320
+stały się widoczne
+
+00:40:15.320 --> 00:40:16.740
+za pośrednictwem metadanych.
+
+00:40:16.940 --> 00:40:18.400
+To zmienia wszystko w sposobie,
+
+00:40:18.400 --> 00:40:19.740
+w jaki zarządzamy danymi.
+
+00:40:19.900 --> 00:40:21.460
+Przez lata optymalizowałeś dane tak,
+
+00:40:21.580 --> 00:40:22.740
+aby ludzie mogli je odczytywać
+
+00:40:22.740 --> 00:40:23.400
+w formularzach,
+
+00:40:23.480 --> 00:40:24.360
+a programiści mogli
+
+00:40:24.360 --> 00:40:25.540
+tworzyć szybkie zapytania.
+
+00:40:25.720 --> 00:40:27.140
+Kontynuowanie tego samego podejścia
+
+00:40:27.140 --> 00:40:27.800
+w ramach MCP
+
+00:40:27.800 --> 00:40:28.560
+to poważny błąd,
+
+00:40:28.600 --> 00:40:29.400
+ponieważ teraz musisz
+
+00:40:29.400 --> 00:40:30.460
+zoptymalizować zdolność
+
+00:40:30.460 --> 00:40:31.420
+sztucznej inteligencji
+
+00:40:31.420 --> 00:40:32.020
+do rozumowania.
+
+00:40:32.240 --> 00:40:33.040
+Twoje struktury danych
+
+00:40:33.040 --> 00:40:33.760
+muszą obsługiwać
+
+00:40:33.760 --> 00:40:34.800
+autonomiczne wyszukiwanie,
+
+00:40:34.900 --> 00:40:35.640
+a opisy muszą być
+
+00:40:35.640 --> 00:40:36.740
+wystarczająco precyzyjne,
+
+00:40:36.820 --> 00:40:37.820
+aby sztuczna inteligencja
+
+00:40:37.820 --> 00:40:38.500
+mogła podejmować
+
+00:40:38.500 --> 00:40:39.180
+trafne decyzje.
+
+00:40:39.320 --> 00:40:40.300
+To jest głębszy wymóg,
+
+00:40:40.420 --> 00:40:41.660
+którego większość organizacji
+
+00:40:48.400 --> 00:40:49.660
+Duże modele językowe
+
+00:40:49.660 --> 00:40:50.540
+są niezwykle wrażliwe
+
+00:40:50.540 --> 00:40:51.820
+na sposób pakowania informacji,
+
+00:40:51.940 --> 00:40:53.300
+choć nie zawsze jest to oczywiste,
+
+00:40:53.420 --> 00:40:54.920
+dopóki nie zobaczysz awarii systemu.
+
+00:40:55.080 --> 00:40:56.400
+Jeśli dasz sztucznej inteligencji
+
+00:40:56.400 --> 00:40:57.120
+tabelę bazy danych
+
+00:40:57.120 --> 00:40:57.940
+z 50 polami,
+
+00:40:58.080 --> 00:40:58.720
+ale bez opisów,
+
+00:40:58.820 --> 00:40:59.600
+w zasadzie wręczasz jej
+
+00:40:59.600 --> 00:41:01.200
+układankę z brakującymi elementami.
+
+00:41:01.420 --> 00:41:02.380
+Wyobraź sobie nazwy pól,
+
+00:41:02.500 --> 00:41:03.760
+takie jak FLD001
+
+00:41:03.760 --> 00:41:04.600
+lub tajemnicze kody
+
+00:41:04.600 --> 00:41:05.440
+ze starszego systemu
+
+00:41:05.440 --> 00:41:07.160
+z 1997 roku,
+
+00:41:07.320 --> 00:41:08.660
+którego nikt w Twoim obecnym zespole
+
+00:41:08.660 --> 00:41:09.400
+nawet nie pamięta.
+
+00:41:09.620 --> 00:41:10.340
+Bez kontekstu
+
+00:41:10.340 --> 00:41:11.400
+i wyjaśnionych relacji
+
+00:41:11.400 --> 00:41:12.540
+sztuczna inteligencja
+
+00:41:12.540 --> 00:41:13.160
+widzi jedynie
+
+00:41:13.160 --> 00:41:14.440
+płaską listę atrybutów,
+
+00:41:14.540 --> 00:41:15.120
+nie wiedząc,
+
+00:41:15.220 --> 00:41:16.080
+co jest wrażliwe,
+
+00:41:16.160 --> 00:41:17.120
+a co naprawdę ważne.
+
+00:41:17.400 --> 00:41:18.280
+Może mieć uprawnienia
+
+00:41:18.280 --> 00:41:19.200
+dostępu do danych,
+
+00:41:19.440 --> 00:41:20.000
+ale nie rozumie
+
+00:41:20.000 --> 00:41:21.180
+kontekstu biznesowego
+
+00:41:21.180 --> 00:41:21.980
+ani ograniczeń
+
+00:41:21.980 --> 00:41:23.480
+rządzących tymi informacjami.
+
+00:41:23.680 --> 00:41:24.700
+W takim scenariuszu
+
+00:41:24.700 --> 00:41:25.740
+sztuczna inteligencja
+
+00:41:25.740 --> 00:41:27.000
+zrobi jedną z dwóch rzeczy.
+
+00:41:27.240 --> 00:41:28.480
+Albo popełni wiele błędów,
+
+00:41:28.580 --> 00:41:29.440
+albo będzie Cię prosić
+
+00:41:29.440 --> 00:41:30.080
+o pozwolenie
+
+00:41:30.080 --> 00:41:30.880
+co 5 sekund.
+
+00:41:31.100 --> 00:41:32.120
+System staje się kruchy,
+
+00:41:32.220 --> 00:41:33.500
+wymagając wyraźnych instrukcji
+
+00:41:33.500 --> 00:41:34.700
+dla każdej drobnej operacji,
+
+00:41:34.800 --> 00:41:35.860
+ponieważ brakuje mu podstaw
+
+00:41:35.860 --> 00:41:37.440
+do samodzielnego podejmowania decyzji.
+
+00:41:37.600 --> 00:41:38.020
+W rezultacie
+
+00:41:38.020 --> 00:41:39.260
+otrzymujesz sztuczną inteligencję,
+
+00:41:39.380 --> 00:41:40.360
+która technicznie może dotrzeć
+
+00:41:40.360 --> 00:41:40.900
+do Twoich danych,
+
+00:41:41.020 --> 00:41:42.080
+ale praktycznie nie ma pojęcia,
+
+00:41:42.200 --> 00:41:43.280
+jak je efektywnie wykorzystać.
+
+00:41:43.380 --> 00:41:44.200
+Porównajmy to teraz
+
+00:41:44.200 --> 00:41:45.440
+z C pracującą z tabelą,
+
+00:41:45.540 --> 00:41:46.840
+w której każde pole ma jasny,
+
+00:41:46.960 --> 00:41:48.100
+czytelny opis biznesowy.
+
+00:41:48.340 --> 00:41:49.800
+Gdy relacje są zdefiniowane,
+
+00:41:49.940 --> 00:41:50.820
+a pola wrażliwe,
+
+00:41:50.920 --> 00:41:51.880
+wyraźnie oznaczone,
+
+00:41:52.040 --> 00:41:53.500
+C widzi mapę Twojej firmy,
+
+00:41:53.620 --> 00:41:54.760
+a nie tylko listę licz.
+
+00:41:54.880 --> 00:41:56.400
+Wie, które pola są bezpieczne
+
+00:41:56.400 --> 00:41:57.060
+do ujawnienia,
+
+00:41:57.240 --> 00:41:58.880
+rozumie konsekwencje swoich działań
+
+00:41:58.880 --> 00:42:00.040
+i może łączyć ze sobą
+
+00:42:00.040 --> 00:42:01.040
+złożone operacje.
+
+00:42:01.300 --> 00:42:02.740
+Różnica nie tkwi w samych danych,
+
+00:42:08.020 --> 00:42:09.060
+wyższą jakość danych na świecie
+
+00:42:09.060 --> 00:42:10.640
+z idealnymi wartościami w każdym wierszu,
+
+00:42:10.740 --> 00:42:12.260
+ale jeśli Twój schemat jest nieprzejrzysty,
+
+00:42:12.360 --> 00:42:13.240
+C jest bezużyteczna.
+
+00:42:13.420 --> 00:42:14.640
+Organizacje, które wkraczają
+
+00:42:14.640 --> 00:42:15.480
+na platformę MCP
+
+00:42:15.480 --> 00:42:16.840
+bez wykonania tej podstawowej pracy,
+
+00:42:16.980 --> 00:42:18.480
+zazwyczaj bardzo szybko się rozczarowują.
+
+00:42:18.700 --> 00:42:19.720
+Łączą swoje narzędzia,
+
+00:42:19.860 --> 00:42:21.300
+oczekują natychmiastowej wydajności,
+
+00:42:21.440 --> 00:42:22.540
+a następnie frustrują się,
+
+00:42:22.660 --> 00:42:23.600
+gdy C popełnia błędy
+
+00:42:23.600 --> 00:42:24.960
+lub ciągle prosi o wyjaśnienia.
+
+00:42:25.200 --> 00:42:27.120
+Zazwyczaj obwiniają narzędzie lub łącznik,
+
+00:42:27.260 --> 00:42:28.360
+ale prawdziwym winowajcą
+
+00:42:28.360 --> 00:42:29.920
+jest prawie zawsze schemat bazowy.
+
+00:42:30.100 --> 00:42:31.580
+Prawdziwy koszt nie jest techniczny,
+
+00:42:31.580 --> 00:42:33.080
+ale ciężar 20 lat decyzji
+
+00:42:33.080 --> 00:42:34.340
+dotyczących modelowania danych
+
+00:42:34.340 --> 00:42:36.500
+podejmowanych bez uwzględnienia konsumenta C.
+
+00:42:36.680 --> 00:42:38.200
+Większość implementacji Twojej bazy danych
+
+00:42:38.200 --> 00:42:39.300
+została prawdopodobnie stworzona
+
+00:42:39.300 --> 00:42:39.980
+z myślą o ludziach,
+
+00:42:40.080 --> 00:42:41.080
+którzy korzystają z formularzy,
+
+00:42:41.160 --> 00:42:42.400
+raportów i pulpitów nawigacyjnych,
+
+00:42:42.460 --> 00:42:43.180
+aby się w niej poruszać.
+
+00:42:43.380 --> 00:42:44.540
+Użytkownik widzi etykietę
+
+00:42:44.540 --> 00:42:45.980
+z informacją o saldzie konta
+
+00:42:45.980 --> 00:42:47.380
+i wie dokładnie, co zrobić,
+
+00:42:47.520 --> 00:42:49.260
+niezależnie od nazwy pola bazy danych.
+
+00:42:49.440 --> 00:42:50.420
+Ale sztuczna inteligencja
+
+00:42:50.420 --> 00:42:52.360
+nie widzi Twojego pięknego interfejsu użytkownika.
+
+00:42:52.640 --> 00:42:53.760
+Widzi tylko Twoje metadane.
+
+00:42:54.000 --> 00:42:55.140
+Jeśli te metadane są słabe,
+
+00:42:55.140 --> 00:42:56.320
+całe zrozumienie Twojej firmy
+
+00:42:56.320 --> 00:42:57.420
+przez sztuczną inteligencję
+
+00:42:57.420 --> 00:42:58.200
+również będzie słabe.
+
+00:42:58.420 --> 00:43:00.160
+Najlepsza praktyka jest prosta do zrozumienia,
+
+00:43:00.340 --> 00:43:01.460
+ale wymaga dużej dyscypliny,
+
+00:43:01.580 --> 00:43:02.600
+aby faktycznie ją wdrożyć.
+
+00:43:02.840 --> 00:43:04.140
+Musisz zacząć pisać metadane
+
+00:43:04.140 --> 00:43:06.360
+specjalnie dla absolwenta studiów licencjackich,
+
+00:43:06.440 --> 00:43:07.300
+a nie dla programisty,
+
+00:43:07.480 --> 00:43:08.320
+który już zna system.
+
+00:43:08.540 --> 00:43:10.260
+Opisy pól powinny być kompletne,
+
+00:43:10.400 --> 00:43:11.440
+takie jak łączne saldo
+
+00:43:11.440 --> 00:43:12.820
+wszystkich kont tego klienta,
+
+00:43:12.920 --> 00:43:13.920
+aktualizowane co noc
+
+00:43:13.920 --> 00:43:15.440
+na potrzeby decyzji kredytowych,
+
+00:43:15.560 --> 00:43:16.460
+a nie tylko saldo.
+
+00:43:16.700 --> 00:43:18.160
+Musisz przestać używać skrótów,
+
+00:43:18.260 --> 00:43:20.120
+które miały sens tylko 30 lat temu
+
+00:43:20.120 --> 00:43:22.120
+i zacząć używać języka swojej firmy.
+
+00:43:22.120 --> 00:43:23.480
+Ta logika ma zastosowanie
+
+00:43:23.480 --> 00:43:25.220
+do każdej części Twojego schematu
+
+00:43:25.220 --> 00:43:26.880
+od nas w pól po reguły biznesowe.
+
+00:43:27.080 --> 00:43:27.940
+Musisz być precyzyjny,
+
+00:43:28.000 --> 00:43:29.100
+ponieważ sztuczna inteligencja
+
+00:43:29.100 --> 00:43:30.500
+nie jest w stanie wywnioskować znaczenia
+
+00:43:30.500 --> 00:43:31.420
+tak, jak robi to człowiek.
+
+00:43:31.520 --> 00:43:33.000
+Kiedy użytkownik widzi pole o nazwie
+
+00:43:33.000 --> 00:43:34.660
+modyfikowany przez automatycznie wie,
+
+00:43:34.840 --> 00:43:36.720
+że odnosi się ono do ostatniego użytkownika,
+
+00:43:36.900 --> 00:43:37.800
+który dotykał rekordu.
+
+00:43:38.020 --> 00:43:39.880
+Sztuczna inteligencja nie tylko to wie,
+
+00:43:40.100 --> 00:43:40.740
+wie tylko to,
+
+00:43:40.880 --> 00:43:42.400
+co zostało jej wyraźnie przekazane
+
+00:43:42.400 --> 00:43:43.420
+za pomocą metadanych.
+
+00:43:43.800 --> 00:43:45.840
+Organizacje, które odnoszą sukcesy z MCP
+
+00:43:45.840 --> 00:43:47.820
+to te, które wykonują tę ciężką pracę,
+
+00:43:47.820 --> 00:43:49.380
+zanim w ogóle uruchomią łącznik.
+
+00:43:49.500 --> 00:43:50.820
+Audytują swoje schematy,
+
+00:43:50.920 --> 00:43:52.880
+przepisują opisy i definiują relacje,
+
+00:43:53.060 --> 00:43:54.920
+które mogły być technicznie funkcjonalne,
+
+00:43:55.020 --> 00:43:56.520
+ale były semantycznie mylące.
+
+00:43:56.740 --> 00:43:58.140
+Dokumentują swoje ograniczenia
+
+00:43:58.140 --> 00:43:59.460
+i oznaczają wrażliwe dane,
+
+00:43:59.620 --> 00:44:01.500
+tak aby po ostatecznym wdrożeniu MCP
+
+00:44:01.500 --> 00:44:02.700
+różnica była kolosalna.
+
+00:44:02.940 --> 00:44:04.000
+Sztuczna inteligencja działa
+
+00:44:04.000 --> 00:44:04.840
+z poziomem pewności,
+
+00:44:05.000 --> 00:44:06.400
+który wymaga znacznie mniejszego nadzoru
+
+00:44:06.400 --> 00:44:07.200
+ze strony człowieka.
+
+00:44:07.380 --> 00:44:08.300
+Ukryty koszt wdrożenia
+
+00:44:08.300 --> 00:44:09.360
+sztucznej inteligencji
+
+00:44:09.360 --> 00:44:10.500
+to praca wykonywana jeszcze
+
+00:44:10.500 --> 00:44:11.680
+przed pojawieniem się narzędzi.
+
+00:44:11.820 --> 00:44:12.920
+To oczyszczanie metadanych,
+
+00:44:13.080 --> 00:44:13.900
+przeglądy schematów
+
+00:44:13.900 --> 00:44:15.440
+i dokumentowanie reguł biznesowych,
+
+00:44:15.600 --> 00:44:16.800
+które wszyscy chcą pominąć.
+
+00:44:16.940 --> 00:44:18.760
+To nie tylko prace infrastrukturalne.
+
+00:44:18.920 --> 00:44:20.960
+To architektoniczny fundament przyszłości
+
+00:44:20.960 --> 00:44:21.860
+i ten jeden krok,
+
+00:44:22.020 --> 00:44:24.120
+który organizacje konsekwentnie nie doceniają.
+
+00:44:24.420 --> 00:44:26.380
+To właśnie tam kryje się prawdziwa praca.
+
+00:44:26.660 --> 00:44:27.740
+Wpływ na organizację,
+
+00:44:27.880 --> 00:44:28.280
+nowe role,
+
+00:44:28.460 --> 00:44:29.420
+nowe umiejętności.
+
+00:44:29.660 --> 00:44:30.480
+Przejście na MCP
+
+00:44:30.480 --> 00:44:31.720
+to nie tylko zmiana techniczna,
+
+00:44:31.840 --> 00:44:32.900
+która utrzymuje niezmieniony
+
+00:44:32.900 --> 00:44:33.900
+schemat organizacyjny.
+
+00:44:34.040 --> 00:44:35.660
+To całkowita transformacja ról.
+
+00:44:35.660 --> 00:44:37.840
+Praca wykonywana przez inżynierów integracji
+
+00:44:37.840 --> 00:44:39.120
+zmienia się, ale nie znika.
+
+00:44:39.320 --> 00:44:39.880
+To różnica,
+
+00:44:40.080 --> 00:44:41.580
+którą musisz jasno zrozumieć.
+
+00:44:41.700 --> 00:44:43.520
+Tak naprawdę nie zwalniasz programistów.
+
+00:44:43.520 --> 00:44:44.760
+Czasami kierownictwo widzi,
+
+00:44:44.920 --> 00:44:46.300
+że MCP skraca czas wdrożenia
+
+00:44:46.300 --> 00:44:47.580
+z ośmiu tygodni do dwóch dni
+
+00:44:47.580 --> 00:44:48.120
+i zakłada,
+
+00:44:48.300 --> 00:44:49.180
+że liczba pracowników
+
+00:44:49.180 --> 00:44:50.540
+również powinna się zmniejszyć.
+
+00:44:50.640 --> 00:44:51.900
+Ale to spojrzenie wstecz.
+
+00:44:52.040 --> 00:44:53.140
+Tak naprawdę programiści
+
+00:44:53.140 --> 00:44:54.880
+odchodzą od pisania kodu łączonego
+
+00:44:54.880 --> 00:44:56.620
+i zaczynają projektować platformy.
+
+00:44:56.840 --> 00:44:58.080
+Zanim pojawił się MCP,
+
+00:44:58.260 --> 00:44:59.520
+praca inżyniera integracji
+
+00:44:59.520 --> 00:45:00.400
+była bardzo prosta.
+
+00:45:00.660 --> 00:45:01.900
+Miałeś problem z systemem A,
+
+00:45:01.980 --> 00:45:03.120
+który nie chciał się komunikować
+
+00:45:03.120 --> 00:45:03.760
+z systemem B,
+
+00:45:03.760 --> 00:45:04.720
+a ty byłeś osobą,
+
+00:45:04.860 --> 00:45:06.260
+która zmuszała ich do komunikacji.
+
+00:45:06.480 --> 00:45:08.040
+Spędzałeś dni pisząc rapery REST,
+
+00:45:08.160 --> 00:45:09.380
+obsługując uwierzytelnianie
+
+00:45:09.380 --> 00:45:10.580
+i tłumacząc kontrakty API
+
+00:45:10.580 --> 00:45:11.700
+na coś, co inny system
+
+00:45:11.700 --> 00:45:12.880
+mógł faktycznie odczytać.
+
+00:45:13.020 --> 00:45:14.180
+Pisałeś obsługę błędów,
+
+00:45:14.280 --> 00:45:15.100
+testowałeś wdrożenie,
+
+00:45:15.240 --> 00:45:16.320
+a następnie utrzymywałeś
+
+00:45:16.320 --> 00:45:17.320
+to konkretne połączenie
+
+00:45:17.320 --> 00:45:18.360
+przez kolejne pięć lat.
+
+00:45:18.580 --> 00:45:19.180
+Byłeś zajęty,
+
+00:45:19.260 --> 00:45:20.220
+ponieważ zawsze trzeba było
+
+00:45:20.220 --> 00:45:21.500
+połączyć się z nowym systemem,
+
+00:45:21.580 --> 00:45:22.300
+a za każdym razem,
+
+00:45:22.440 --> 00:45:23.600
+gdy system bazowy się zmieniał,
+
+00:45:23.700 --> 00:45:24.380
+trzeba było wrócić
+
+00:45:24.380 --> 00:45:25.160
+i naprawić most.
+
+00:45:25.320 --> 00:45:26.680
+Ta praca nadal istnieje,
+
+00:45:26.800 --> 00:45:27.500
+ale oto problem.
+
+00:45:27.700 --> 00:45:29.180
+To nie jest już wąskie gardło.
+
+00:45:29.380 --> 00:45:30.740
+Wąskie gardło się przesunęło.
+
+00:45:30.900 --> 00:45:31.740
+Teraz prawdziwym wyzwaniem
+
+00:45:31.740 --> 00:45:32.800
+jest zaprojektowanie narzędzi,
+
+00:45:32.920 --> 00:45:33.860
+które powinny być dostępne
+
+00:45:39.380 --> 00:45:40.420
+Musisz zrozumieć,
+
+00:45:40.540 --> 00:45:41.620
+jakie możliwości biznesowe
+
+00:45:41.620 --> 00:45:42.420
+Twoja organizacja
+
+00:45:42.420 --> 00:45:43.380
+faktycznie udostępnia
+
+00:45:43.380 --> 00:45:44.620
+za pośrednictwem Dataverse
+
+00:45:44.620 --> 00:45:45.480
+i jak te elementy
+
+00:45:45.480 --> 00:45:46.500
+są ze sobą powiązane.
+
+00:45:46.700 --> 00:45:47.480
+Musisz dowiedzieć się,
+
+00:45:47.580 --> 00:45:48.460
+kto uzyskuje dostęp,
+
+00:45:48.620 --> 00:45:49.280
+jakie ograniczenia
+
+00:45:49.280 --> 00:45:50.180
+regulują operacje
+
+00:45:50.180 --> 00:45:51.380
+i jak uczynić tę powierzchnię
+
+00:45:51.380 --> 00:45:52.320
+wykrywalną dla AI.
+
+00:45:52.600 --> 00:45:53.860
+Zaprojektowanie tego interfejsu
+
+00:45:53.860 --> 00:45:55.360
+tak, aby obsługiwał przepływy pracy
+
+00:45:55.360 --> 00:45:56.240
+sterowane przez AI
+
+00:45:56.240 --> 00:45:57.600
+to zupełnie inna umiejętność.
+
+00:45:57.800 --> 00:45:58.700
+Pojawia się nowa rola
+
+00:45:58.700 --> 00:46:00.200
+właściciel serwera MCP.
+
+00:46:00.360 --> 00:46:01.920
+Ta osoba jest właścicielem narzędzi,
+
+00:46:02.060 --> 00:46:02.980
+zakresu i zarządzania
+
+00:46:02.980 --> 00:46:03.900
+dla określonej domeny.
+
+00:46:03.900 --> 00:46:05.280
+Rozumie, co serwer MCP
+
+00:46:05.280 --> 00:46:06.200
+powinien udostępniać,
+
+00:46:06.260 --> 00:46:07.220
+ponieważ faktycznie rozumie
+
+00:46:07.220 --> 00:46:08.360
+biznesową stronę tej firmy.
+
+00:46:08.560 --> 00:46:09.360
+Ściśle współpracują
+
+00:46:09.360 --> 00:46:10.300
+z zespołami będącymi
+
+00:46:10.300 --> 00:46:11.520
+właścicielami systemów bazowych,
+
+00:46:11.620 --> 00:46:12.600
+aby zrozumieć modele danych
+
+00:46:12.600 --> 00:46:13.800
+i ograniczenia bezpieczeństwa.
+
+00:46:14.000 --> 00:46:14.900
+Następnie projektują
+
+00:46:14.900 --> 00:46:15.940
+interfejsy narzędzi,
+
+00:46:16.060 --> 00:46:16.880
+które udostępniają
+
+00:46:16.880 --> 00:46:17.900
+te reguły agentom AI.
+
+00:46:18.120 --> 00:46:18.920
+To oni decydują,
+
+00:46:19.100 --> 00:46:19.720
+które operacje
+
+00:46:19.720 --> 00:46:21.280
+można bezpiecznie zautomatyzować,
+
+00:46:21.400 --> 00:46:22.460
+a które nadal wymagają
+
+00:46:22.460 --> 00:46:23.760
+zatwierdzenia przez człowieka.
+
+00:46:23.920 --> 00:46:25.320
+To nie tylko projektowanie API,
+
+00:46:25.520 --> 00:46:26.580
+to projektowanie narzędzi
+
+00:46:26.580 --> 00:46:27.700
+i modelowanie możliwości.
+
+00:46:27.960 --> 00:46:28.720
+Chodzi o przewidywanie,
+
+00:46:28.720 --> 00:46:30.220
+w jaki sposób AI odkryje zasób,
+
+00:46:30.320 --> 00:46:31.120
+a następnie zbudowanie
+
+00:46:31.120 --> 00:46:32.160
+powierzchni odpowiadającej
+
+00:46:32.160 --> 00:46:32.760
+temu zachowaniu.
+
+00:46:32.920 --> 00:46:34.040
+Osoby, które się tu wyróżniają,
+
+00:46:34.140 --> 00:46:34.680
+rozumieją zarówno
+
+00:46:34.680 --> 00:46:35.520
+ograniczenia techniczne,
+
+00:46:35.620 --> 00:46:36.540
+jak i intencje biznesowe.
+
+00:46:36.740 --> 00:46:37.800
+Nie są tylko programistami
+
+00:46:37.800 --> 00:46:39.120
+ani analitykami biznesowymi.
+
+00:46:39.320 --> 00:46:40.020
+Są architektami,
+
+00:46:40.140 --> 00:46:41.120
+którzy działają jako pomost
+
+00:46:41.120 --> 00:46:42.200
+między tymi dwoma światami.
+
+00:46:42.460 --> 00:46:43.540
+Umiejętności w tym zakresie
+
+00:46:43.540 --> 00:46:44.540
+są wciąż definiowane.
+
+00:46:44.780 --> 00:46:45.540
+Nie ma jeszcze dyplomu
+
+00:46:45.540 --> 00:46:46.220
+ukończenia studiów
+
+00:46:46.220 --> 00:46:47.740
+na kierunku właściciel serwera MCP,
+
+00:46:47.860 --> 00:46:48.620
+ale schemat staje się
+
+00:46:48.620 --> 00:46:49.460
+coraz bardziej widoczny.
+
+00:46:49.640 --> 00:46:50.360
+Potrzebni są ludzie,
+
+00:46:50.360 --> 00:46:51.380
+którzy dogłębnie znają
+
+00:46:51.380 --> 00:46:52.000
+twoją dziedzinę
+
+00:46:52.000 --> 00:46:52.580
+i rozumieją,
+
+00:46:52.700 --> 00:46:53.460
+jak działa Dataverse.
+
+00:46:53.640 --> 00:46:54.480
+Potrzebni są autorzy,
+
+00:46:54.600 --> 00:46:55.640
+którzy potrafią jasno opisać
+
+00:46:55.640 --> 00:46:56.700
+złożoną logikę biznesową,
+
+00:46:56.800 --> 00:46:57.640
+aby autonomiczny agent
+
+00:46:57.640 --> 00:46:58.860
+mógł z niej faktycznie korzystać.
+
+00:46:58.960 --> 00:46:59.520
+Co najważniejsze,
+
+00:46:59.620 --> 00:47:00.240
+potrzebni są ludzie,
+
+00:47:00.380 --> 00:47:01.280
+którzy rozumieją zarządzanie
+
+00:47:01.280 --> 00:47:01.740
+na tyle dobrze,
+
+00:47:01.860 --> 00:47:02.600
+aby wyznaczyć granice
+
+00:47:02.600 --> 00:47:03.580
+między tym, co bezpieczne,
+
+00:47:03.640 --> 00:47:04.460
+a tym, co niebezpieczne.
+
+00:47:04.640 --> 00:47:05.640
+Twoi obecni programiści
+
+00:47:05.640 --> 00:47:07.080
+z pewnością mogą się tego nauczyć.
+
+00:47:07.240 --> 00:47:07.900
+To nie jest zupełnie
+
+00:47:07.900 --> 00:47:09.080
+nowy zestaw umiejętności,
+
+00:47:09.240 --> 00:47:10.240
+ale raczej ewolucja tego,
+
+00:47:10.340 --> 00:47:10.880
+co już wiedzą.
+
+00:47:11.080 --> 00:47:12.280
+Jeśli ktoś spędził pięć lat
+
+00:47:12.280 --> 00:47:12.740
+na tworzeniu
+
+00:47:12.740 --> 00:47:13.880
+niestandardowych konektorów,
+
+00:47:21.380 --> 00:47:23.240
+trzeba jednak rozpoznać
+
+00:47:23.240 --> 00:47:24.440
+zmianę w przepustowości.
+
+00:47:24.680 --> 00:47:25.760
+Nie przechodzisz od pisania
+
+00:47:25.760 --> 00:47:27.240
+integracji do nic nierobienia.
+
+00:47:27.500 --> 00:47:29.060
+Przechodzisz od pisania integracji
+
+00:47:29.060 --> 00:47:29.820
+do projektowania
+
+00:47:29.820 --> 00:47:30.900
+platform narzędziowych.
+
+00:47:31.100 --> 00:47:31.960
+Praca jest inna,
+
+00:47:32.120 --> 00:47:33.060
+wynik jest inny,
+
+00:47:33.160 --> 00:47:34.760
+a wpływ jest znacznie większy.
+
+00:47:35.120 --> 00:47:36.440
+Jeden inżynier może teraz
+
+00:47:36.440 --> 00:47:37.580
+odblokować pięćdziesiąt
+
+00:47:37.580 --> 00:47:38.840
+różnych przypadków użycia,
+
+00:47:38.960 --> 00:47:40.100
+a i zamiast rozwiązywać
+
+00:47:40.100 --> 00:47:41.420
+jedno połączenie punkt-punkt.
+
+00:47:41.600 --> 00:47:42.760
+To nie jest mniej pracy,
+
+00:47:42.900 --> 00:47:43.760
+to jest dźwignia.
+
+00:47:44.040 --> 00:47:45.160
+Rzeczywistość organizacyjna
+
+00:47:45.160 --> 00:47:46.120
+jest taka, że potrzeba
+
+00:47:46.120 --> 00:47:47.020
+mniej osób wykonujących
+
+00:47:47.020 --> 00:47:48.040
+powtarzalną pracę ręczną,
+
+00:47:48.120 --> 00:47:49.240
+a więcej osób zajmujących się
+
+00:47:49.240 --> 00:47:50.580
+architekturą wysokiego poziomu.
+
+00:47:50.700 --> 00:47:51.500
+Potrzebni są myśliciele,
+
+00:47:51.600 --> 00:47:52.060
+którzy potrafią
+
+00:47:52.060 --> 00:47:53.140
+strategicznie podchodzić do tego,
+
+00:47:53.260 --> 00:47:53.960
+jakie możliwości firma
+
+00:47:53.960 --> 00:47:54.740
+powinna udostępnić
+
+00:47:54.740 --> 00:47:55.500
+i jak nimi zarządzać.
+
+00:47:55.640 --> 00:47:56.320
+Potrzebni są ludzie,
+
+00:47:56.480 --> 00:47:57.040
+którzy rozumieją,
+
+00:47:57.140 --> 00:47:57.980
+że projektowanie narzędzi
+
+00:47:57.980 --> 00:47:58.700
+tak naprawdę polega
+
+00:47:58.700 --> 00:47:59.660
+na uwidocznieniu ograniczeń
+
+00:47:59.660 --> 00:48:00.720
+dla systemów autonomicznych.
+
+00:48:00.860 --> 00:48:01.520
+To właśnie tutaj
+
+00:48:01.520 --> 00:48:03.060
+zmiana przestaje być techniczna,
+
+00:48:03.120 --> 00:48:04.340
+a zaczyna organizacyjna.
+
+00:48:04.500 --> 00:48:05.520
+Uzasadnienie biznesowe,
+
+00:48:05.640 --> 00:48:06.660
+dlaczego kadra kierownicza
+
+00:48:06.660 --> 00:48:07.800
+powinna dbać o MCP.
+
+00:48:07.960 --> 00:48:08.580
+W tym miejscu
+
+00:48:08.580 --> 00:48:09.940
+odchodzimy od szczegółów technicznych
+
+00:48:09.940 --> 00:48:10.540
+i skupiamy się
+
+00:48:10.540 --> 00:48:11.480
+na wynikach finansowych.
+
+00:48:11.480 --> 00:48:12.660
+Dlatego Twój dyrektor finansowy,
+
+00:48:12.740 --> 00:48:14.020
+CFO, prezes zarządu, CEO
+
+00:48:14.020 --> 00:48:15.440
+i zarząd powinni postrzegać MCP
+
+00:48:15.440 --> 00:48:16.580
+inaczej niż standardową decyzję
+
+00:48:16.580 --> 00:48:17.500
+dotyczącą infrastruktury.
+
+00:48:17.640 --> 00:48:18.560
+Liderzy technologiczni
+
+00:48:18.560 --> 00:48:19.600
+dbają o architekturę,
+
+00:48:19.660 --> 00:48:20.480
+ponieważ to ich praca.
+
+00:48:20.700 --> 00:48:21.800
+Martwią się protokołami,
+
+00:48:21.960 --> 00:48:22.820
+schematami i tym,
+
+00:48:22.900 --> 00:48:24.220
+czy system jest skalowalny.
+
+00:48:24.360 --> 00:48:25.680
+To kwestie infrastrukturalne,
+
+00:48:25.800 --> 00:48:26.700
+ale kadra kierownicza
+
+00:48:26.700 --> 00:48:27.900
+dba o coś zupełnie innego,
+
+00:48:27.980 --> 00:48:28.500
+o szybkość,
+
+00:48:28.620 --> 00:48:29.700
+pozycję konkurencyjną
+
+00:48:29.700 --> 00:48:30.880
+i to, co organizacja
+
+00:48:30.880 --> 00:48:32.080
+może faktycznie osiągnąć
+
+00:48:32.080 --> 00:48:32.820
+w tym kwartale.
+
+00:48:33.060 --> 00:48:33.820
+Różnica techniczna
+
+00:48:33.820 --> 00:48:35.160
+między niestandardowymi łącznikami
+
+00:48:35.160 --> 00:48:36.220
+a MCP jest ogromna,
+
+00:48:36.220 --> 00:48:37.280
+ale dla kadry kierowniczej
+
+00:48:37.280 --> 00:48:38.640
+różnica jest znacznie prostsza.
+
+00:48:38.800 --> 00:48:39.700
+Chodzi o szybkość.
+
+00:48:39.840 --> 00:48:40.340
+Wyobraź sobie,
+
+00:48:40.480 --> 00:48:41.340
+że masz problem biznesowy,
+
+00:48:41.420 --> 00:48:42.200
+który mogłaby rozwiązać
+
+00:48:42.200 --> 00:48:42.980
+sztuczna inteligencja.
+
+00:48:43.200 --> 00:48:44.220
+Chcesz pobrać dane klientów,
+
+00:48:44.320 --> 00:48:45.540
+porównać je z danymi operacyjnymi
+
+00:48:45.540 --> 00:48:46.300
+i zlecić modelowi
+
+00:48:46.300 --> 00:48:47.320
+generowanie rekomendacji.
+
+00:48:47.540 --> 00:48:48.660
+Twój zespół mógłby to stworzyć,
+
+00:48:48.760 --> 00:48:49.640
+a to zaoszczędziłoby czas
+
+00:48:49.640 --> 00:48:51.260
+i usprawniło każdą podejmowaną decyzję.
+
+00:48:51.520 --> 00:48:52.700
+Zdecydowanie warto to zrobić,
+
+00:48:52.880 --> 00:48:53.840
+ale ile czasu zajmuje
+
+00:48:53.840 --> 00:48:54.820
+faktyczne uruchomienie?
+
+00:48:55.040 --> 00:48:56.660
+Jeśli korzystasz z niestandardowych łączników,
+
+00:48:56.760 --> 00:48:57.200
+masz do czynienia
+
+00:48:57.200 --> 00:48:58.280
+z pełnowymiarowym projektem,
+
+00:49:06.220 --> 00:49:07.560
+mają już infrastrukturę MCP,
+
+00:49:07.660 --> 00:49:09.120
+zbudowali już swoją automatyzację.
+
+00:49:09.300 --> 00:49:09.840
+Uczą się z niej
+
+00:49:09.840 --> 00:49:10.740
+i zyskują przewagę,
+
+00:49:10.900 --> 00:49:11.740
+podczas gdy ty wciąż
+
+00:49:11.740 --> 00:49:13.080
+tkwisz w fazie projektowania.
+
+00:49:13.340 --> 00:49:14.720
+Wtedy pojawia się kolejny problem.
+
+00:49:15.020 --> 00:49:15.920
+Widzisz kolejną szansę
+
+00:49:15.920 --> 00:49:16.600
+na wykorzystanie,
+
+00:49:16.780 --> 00:49:18.220
+ale wymaga to innego systemu.
+
+00:49:18.300 --> 00:49:19.980
+To kolejne 8 tygodni oczekiwania
+
+00:49:19.980 --> 00:49:21.300
+i kolejny cykl projektu.
+
+00:49:21.460 --> 00:49:22.800
+Patrzysz na kolejny kwartał
+
+00:49:22.800 --> 00:49:23.740
+stania w miejscu.
+
+00:49:23.940 --> 00:49:25.140
+Firma, która może powiedzieć,
+
+00:49:25.320 --> 00:49:26.640
+że uruchomi to w ciągu dwóch dni,
+
+00:49:26.780 --> 00:49:28.260
+ma ogromną przewagę strategiczną
+
+00:49:28.260 --> 00:49:28.780
+nad firmą,
+
+00:49:28.900 --> 00:49:29.460
+która twierdzi,
+
+00:49:29.620 --> 00:49:30.860
+że to projekt sześciomiesięczny.
+
+00:49:31.000 --> 00:49:32.580
+To nie jest zwycięstwo techniczne.
+
+00:49:36.220 --> 00:49:38.020
+To sposób, w jaki dominujesz na rynku,
+
+00:49:38.140 --> 00:49:39.400
+zamiast po prostu na nim przetrwać.
+
+00:49:39.540 --> 00:49:41.280
+To jest główny argument za prędkością.
+
+00:49:41.500 --> 00:49:42.300
+Kiedy używasz MCP,
+
+00:49:42.440 --> 00:49:43.200
+nowe przypadki użycia
+
+00:49:43.200 --> 00:49:43.920
+a i nie rozpoczynają
+
+00:49:43.920 --> 00:49:45.360
+ogromnych projektów infrastrukturalnych.
+
+00:49:45.540 --> 00:49:47.540
+Po prostu wyzwalają zadania konfiguracyjne.
+
+00:49:47.760 --> 00:49:48.840
+Narzędzia już istnieją,
+
+00:49:48.980 --> 00:49:50.080
+dane są nieujawnione,
+
+00:49:50.220 --> 00:49:51.360
+a model bezpieczeństwa
+
+00:49:51.360 --> 00:49:52.420
+jest już ustalony.
+
+00:49:53.380 --> 00:49:54.800
+Nie budujesz już od podstaw.
+
+00:49:55.500 --> 00:49:56.900
+Konsumujesz to, co już masz.
+
+00:49:57.060 --> 00:49:58.000
+Nie projektujesz pod kątem
+
+00:49:58.000 --> 00:49:59.420
+jednego konkretnego przypadku użycia,
+
+00:49:59.540 --> 00:50:01.140
+ale wykorzystujesz istniejące możliwości
+
+00:50:01.140 --> 00:50:02.500
+do rozwiązywania nowych problemów.
+
+00:50:02.600 --> 00:50:03.520
+To zmienia twój harmonogram
+
+00:50:03.520 --> 00:50:04.400
+i rozszerza możliwości
+
+00:50:04.400 --> 00:50:06.020
+twojego zespołu w ciągu jednego miesiąca.
+
+00:50:06.160 --> 00:50:06.820
+To również przejście
+
+00:50:06.820 --> 00:50:07.780
+od sztucznej inteligencji
+
+00:50:07.780 --> 00:50:08.320
+jako projektu
+
+00:50:08.320 --> 00:50:09.200
+do sztucznej inteligencji
+
+00:50:09.200 --> 00:50:09.860
+jako możliwości.
+
+00:50:10.080 --> 00:50:11.000
+Obecnie większość firm
+
+00:50:11.000 --> 00:50:12.220
+traktuje sztuczną inteligencję
+
+00:50:12.220 --> 00:50:13.140
+jak jednorazowy projekt.
+
+00:50:13.380 --> 00:50:14.140
+Znajdujesz ofertę,
+
+00:50:14.220 --> 00:50:14.920
+przydzielasz zespół,
+
+00:50:15.040 --> 00:50:15.620
+finansujesz go
+
+00:50:15.620 --> 00:50:16.560
+i otrzymujesz wynik.
+
+00:50:16.660 --> 00:50:17.620
+Po zakończeniu projektu
+
+00:50:17.620 --> 00:50:18.620
+zespół przechodzi dalej.
+
+00:50:18.780 --> 00:50:20.040
+To działa, ale jest seryjne.
+
+00:50:20.260 --> 00:50:21.540
+Możesz robić tylko jedną rzecz na raz
+
+00:50:21.540 --> 00:50:22.940
+i jesteś ograniczony liczbą projektów,
+
+00:50:23.040 --> 00:50:23.760
+które twoi menedżerowie
+
+00:50:23.760 --> 00:50:24.840
+mogą obsłużyć jednocześnie.
+
+00:50:24.980 --> 00:50:26.120
+Ale najlepsze organizacje
+
+00:50:26.120 --> 00:50:27.040
+wprowadzają zmianę.
+
+00:50:27.040 --> 00:50:28.300
+Budują sztuczną inteligencję
+
+00:50:28.300 --> 00:50:29.340
+jako podstawową możliwość,
+
+00:50:29.480 --> 00:50:30.680
+którą firma po prostu realizuje.
+
+00:50:30.920 --> 00:50:31.440
+Staje się ona
+
+00:50:31.440 --> 00:50:32.800
+jak analityka lub raportowanie.
+
+00:50:33.120 --> 00:50:33.860
+Automatyzacja oparta
+
+00:50:33.860 --> 00:50:34.780
+na sztucznej inteligencji
+
+00:50:34.780 --> 00:50:35.940
+nie jest wydarzeniem wyjątkowym.
+
+00:50:36.100 --> 00:50:36.900
+To po prostu sposób,
+
+00:50:37.060 --> 00:50:38.100
+w jaki działasz każdego dnia.
+
+00:50:38.280 --> 00:50:39.600
+Ta zmiana następuje tylko wtedy,
+
+00:50:39.760 --> 00:50:41.160
+gdy infrastruktura usuwa tarcie.
+
+00:50:41.380 --> 00:50:42.580
+Gdy dodanie sztucznej inteligencji
+
+00:50:42.580 --> 00:50:43.280
+do przepływu pracy
+
+00:50:43.280 --> 00:50:44.780
+nie wymaga ośmiotygodniowej integracji,
+
+00:50:44.920 --> 00:50:45.720
+każdy z dobrym pomysłem
+
+00:50:45.720 --> 00:50:46.480
+może to wypróbować.
+
+00:50:46.680 --> 00:50:47.420
+Gdy bariera wejścia
+
+00:50:47.420 --> 00:50:48.180
+jest na tyle niska,
+
+00:50:48.360 --> 00:50:49.700
+że można sobie pozwolić na porażkę,
+
+00:50:49.820 --> 00:50:50.600
+sztuczna inteligencja
+
+00:50:50.600 --> 00:50:51.400
+przestaje być czymś,
+
+00:50:57.040 --> 00:50:57.760
+inteligencji wzrasta,
+
+00:50:57.860 --> 00:50:59.240
+pozycja konkurencyjna umacnia się,
+
+00:50:59.320 --> 00:51:00.260
+a organizacja uczy się
+
+00:51:00.260 --> 00:51:01.060
+szybciej adaptować.
+
+00:51:01.200 --> 00:51:02.660
+To jest uzasadnienie biznesowe,
+
+00:51:02.880 --> 00:51:03.940
+ale jest pewien haczyk.
+
+00:51:04.080 --> 00:51:04.600
+Nie można po prostu
+
+00:51:04.600 --> 00:51:05.400
+przełączyć przełącznika
+
+00:51:05.400 --> 00:51:05.880
+i oczekiwać,
+
+00:51:06.000 --> 00:51:06.940
+że wszystko zadziała natychmiast.
+
+00:51:07.080 --> 00:51:08.360
+Podejście, zarządzanie przede wszystkim,
+
+00:51:08.500 --> 00:51:09.000
+dlaczego nie można
+
+00:51:09.000 --> 00:51:10.220
+po prostu przełączyć przełącznika?
+
+00:51:10.440 --> 00:51:11.420
+Większość organizacji
+
+00:51:11.420 --> 00:51:12.540
+potyka się już na starcie.
+
+00:51:12.800 --> 00:51:14.000
+Widzą uzasadnienie biznesowe
+
+00:51:14.000 --> 00:51:14.540
+i rozumieją,
+
+00:51:14.660 --> 00:51:15.820
+dlaczego prędkość ma znaczenie.
+
+00:51:16.080 --> 00:51:17.480
+Decydują się na wdrożenie MCP,
+
+00:51:17.620 --> 00:51:18.520
+ale potem traktują to
+
+00:51:18.520 --> 00:51:19.700
+jak standardowy projekt IT.
+
+00:51:19.860 --> 00:51:21.320
+Instalują lokalny serwer proxy,
+
+00:51:21.320 --> 00:51:22.400
+konfigurują połączenie
+
+00:51:22.400 --> 00:51:23.420
+z dzierżawcą Dataverse
+
+00:51:23.420 --> 00:51:24.560
+i kierują swoje narzędzia
+
+00:51:24.560 --> 00:51:25.140
+a i na dane.
+
+00:51:25.340 --> 00:51:26.800
+Ogłaszają duże wdrożenie w firmie,
+
+00:51:26.900 --> 00:51:28.260
+a potem są kompletnie zaskoczeni,
+
+00:51:28.420 --> 00:51:29.220
+gdy zespół do spraw.
+
+00:51:29.560 --> 00:51:30.460
+Bezpieczeństwa wkracza,
+
+00:51:30.600 --> 00:51:31.300
+aby je wyłączyć.
+
+00:51:31.480 --> 00:51:33.120
+Ten opór to nie tylko biurokracja.
+
+00:51:33.280 --> 00:51:34.220
+To dźwięk organizacji,
+
+00:51:34.360 --> 00:51:35.380
+która zdaje sobie sprawę,
+
+00:51:35.480 --> 00:51:37.040
+że przełączenie przełącznika MCP
+
+00:51:37.040 --> 00:51:38.620
+bez planu tworzy ogromne tylne drzwi.
+
+00:51:38.860 --> 00:51:40.040
+W zasadzie stworzyłeś sposób
+
+00:51:40.040 --> 00:51:41.660
+na ominięcie wszystkich zabezpieczeń,
+
+00:51:41.780 --> 00:51:42.420
+które wdrażałeś
+
+00:51:42.420 --> 00:51:43.500
+przez ostatnią dekadę.
+
+00:51:43.700 --> 00:51:44.980
+Wdrożenie protokołu MCP
+
+00:51:44.980 --> 00:51:46.280
+nie jest migracją techniczną
+
+00:51:46.280 --> 00:51:47.400
+i to jest fundamentalne
+
+00:51:47.400 --> 00:51:48.860
+nieporozumienie większości liderów.
+
+00:51:49.020 --> 00:51:50.000
+Nie chodzi tylko o zamianę
+
+00:51:50.000 --> 00:51:51.180
+jednego protokołu na inny
+
+00:51:51.180 --> 00:51:52.000
+ani o modernizację
+
+00:51:52.000 --> 00:51:53.180
+infrastruktury serwerowej.
+
+00:51:53.400 --> 00:51:55.100
+W rzeczywistości restrukturyzujesz sposób,
+
+00:51:55.260 --> 00:51:56.280
+w jaki cała organizacja
+
+00:51:56.280 --> 00:51:57.560
+udostępnia swoje możliwości
+
+00:51:57.560 --> 00:51:58.660
+systemom autonomicznym.
+
+00:51:58.820 --> 00:51:59.840
+To problem zarządzania,
+
+00:52:00.060 --> 00:52:00.700
+a nie techniczny.
+
+00:52:00.880 --> 00:52:01.980
+Kodowanie i konfiguracja
+
+00:52:01.980 --> 00:52:03.660
+mogą zająć 20% czasu,
+
+00:52:03.840 --> 00:52:05.980
+ale zarządzanie to pozostałe 80%.
+
+00:52:05.980 --> 00:52:06.840
+Kuszące jest po prostu
+
+00:52:06.840 --> 00:52:08.120
+udostępnienie wszystkiego w Dataverse
+
+00:52:08.120 --> 00:52:09.500
+za pośrednictwem protokołu MCP
+
+00:52:09.500 --> 00:52:10.160
+i liczenie na to,
+
+00:52:10.160 --> 00:52:10.980
+że wszystko będzie dobrze.
+
+00:52:11.220 --> 00:52:12.160
+Masz platformę pełną danych
+
+00:52:12.160 --> 00:52:13.460
+i gotowy do użycia łącznik MCP,
+
+00:52:13.460 --> 00:52:14.040
+więc zakładasz,
+
+00:52:14.140 --> 00:52:14.840
+że po prostu pozwolisz
+
+00:52:14.840 --> 00:52:15.860
+sztucznej inteligencji AI
+
+00:52:15.860 --> 00:52:17.120
+określić, co jest przydatne.
+
+00:52:17.220 --> 00:52:18.940
+To podejście brzmi efektywnie na papierze,
+
+00:52:19.040 --> 00:52:19.780
+ale w rzeczywistości
+
+00:52:19.780 --> 00:52:20.940
+jest niezwykle niebezpieczne.
+
+00:52:21.100 --> 00:52:21.700
+To tak, jakby dać
+
+00:52:21.700 --> 00:52:23.280
+nienadzorowanej sztucznej inteligencji AI
+
+00:52:23.280 --> 00:52:24.080
+klucze do każdej szafy
+
+00:52:24.080 --> 00:52:25.400
+na dokumenty i drzwi biurowych w budynku
+
+00:52:25.400 --> 00:52:25.920
+i zaufać jej,
+
+00:52:26.040 --> 00:52:26.740
+że będzie się zachowywać.
+
+00:52:26.900 --> 00:52:27.740
+Sztuczna inteligencja
+
+00:52:27.740 --> 00:52:28.920
+może nie mieć złych intencji,
+
+00:52:29.020 --> 00:52:30.600
+ale intencje nie zapobiegną katastrofie,
+
+00:52:30.680 --> 00:52:31.740
+gdy granice są niewidoczne.
+
+00:52:31.940 --> 00:52:33.360
+Podejście oparte na zarządzaniu
+
+00:52:33.360 --> 00:52:34.800
+oznacza coś bardzo konkretnego.
+
+00:52:34.800 --> 00:52:36.600
+Zanim zbudujesz serwer MCP,
+
+00:52:36.740 --> 00:52:38.020
+musisz dokładnie zdecydować,
+
+00:52:38.140 --> 00:52:38.980
+co powinien widzieć.
+
+00:52:39.160 --> 00:52:39.600
+Nie pytasz,
+
+00:52:39.700 --> 00:52:40.960
+co jest technicznie możliwe,
+
+00:52:41.040 --> 00:52:42.100
+ale co jest strategicznie
+
+00:52:42.100 --> 00:52:43.760
+odpowiednie dla sztucznej inteligencji.
+
+00:52:44.000 --> 00:52:44.900
+Musisz zadać sobie pytanie,
+
+00:52:45.020 --> 00:52:46.040
+które możliwości biznesowe
+
+00:52:46.040 --> 00:52:47.660
+są bezpieczne dla autonomicznego systemu
+
+00:52:47.660 --> 00:52:48.980
+do uruchomienia bez udziału człowieka.
+
+00:52:49.180 --> 00:52:49.620
+Musisz wiedzieć,
+
+00:52:49.760 --> 00:52:50.620
+które dane są rutynowe,
+
+00:52:50.700 --> 00:52:51.320
+a które wrażliwe
+
+00:52:51.320 --> 00:52:52.740
+i musisz zdefiniować reguły biznesowe,
+
+00:52:52.840 --> 00:52:53.660
+których musi przestrzegać
+
+00:52:53.660 --> 00:52:54.440
+sztuczna inteligencja.
+
+00:52:54.660 --> 00:52:56.040
+Wymaga to absolutnej jasności
+
+00:52:56.040 --> 00:52:56.800
+co do własności.
+
+00:52:57.060 --> 00:52:57.600
+Musisz wiedzieć,
+
+00:52:57.780 --> 00:52:59.340
+kto jest właścicielem serwera MCP
+
+00:52:59.340 --> 00:53:00.480
+z perspektywy biznesowej,
+
+00:53:00.480 --> 00:53:01.820
+a nie tylko kto utrzymuje kod.
+
+00:53:01.960 --> 00:53:03.560
+Ktoś musi być odpowiedzialny za to,
+
+00:53:03.680 --> 00:53:05.020
+co serwer udostępnia światu.
+
+00:53:05.180 --> 00:53:06.020
+Ta osoba decyduje,
+
+00:53:06.120 --> 00:53:07.140
+kiedy dodać nowe narzędzie,
+
+00:53:07.280 --> 00:53:08.320
+przegląda każdą zmianę
+
+00:53:08.320 --> 00:53:10.260
+i monitoruje sposób korzystania z systemu.
+
+00:53:10.360 --> 00:53:11.900
+To nie są tylko pytania akademickie
+
+00:53:11.900 --> 00:53:12.480
+na spotkanie,
+
+00:53:12.560 --> 00:53:13.520
+to operacyjne wymogi,
+
+00:53:13.680 --> 00:53:15.060
+aby system mógł funkcjonować.
+
+00:53:15.280 --> 00:53:16.740
+Bez jasno określonego właściciela
+
+00:53:16.740 --> 00:53:17.420
+model zarządzania
+
+00:53:17.420 --> 00:53:18.300
+ostatecznie zawiedzie.
+
+00:53:18.520 --> 00:53:19.760
+Musisz również bezwzględnie
+
+00:53:19.760 --> 00:53:21.240
+określić zakres swoich danych.
+
+00:53:21.520 --> 00:53:23.440
+Serwer MCP nie powinien mieć dostępu
+
+00:53:23.440 --> 00:53:24.580
+do wszystkiego w Dataverse.
+
+00:53:24.820 --> 00:53:26.240
+Powinien widzieć tylko określony
+
+00:53:26.240 --> 00:53:27.220
+pod zbiór informacji.
+
+00:53:27.500 --> 00:53:28.200
+Należy zdefiniować,
+
+00:53:28.340 --> 00:53:29.600
+które tabele i pola są otwarte
+
+00:53:29.600 --> 00:53:30.780
+oraz czy sztuczna inteligencja
+
+00:53:30.780 --> 00:53:31.820
+może tworzyć, odczytywać,
+
+00:53:31.940 --> 00:53:33.420
+aktualizować lub usuwać rekordy.
+
+00:53:33.580 --> 00:53:34.440
+Zawsze istnieją pliki,
+
+00:53:34.620 --> 00:53:36.000
+które powinny pozostać niedostępne,
+
+00:53:36.120 --> 00:53:37.380
+takie jak dane bankowe klientów,
+
+00:53:37.500 --> 00:53:38.000
+dane kadrowe
+
+00:53:38.000 --> 00:53:39.540
+czy wrażliwe negocjacje kontraktowe.
+
+00:53:39.760 --> 00:53:41.020
+Zakres ten musi być ustalony
+
+00:53:41.020 --> 00:53:42.560
+i egzekwowany na poziomie serwera,
+
+00:53:42.660 --> 00:53:43.840
+aby nie było miejsca na błędy.
+
+00:53:44.060 --> 00:53:45.260
+Następnie należy przyjrzeć się
+
+00:53:45.260 --> 00:53:46.480
+przepływom pracy zatwierdzania.
+
+00:53:46.720 --> 00:53:47.440
+Należy zdecydować,
+
+00:53:47.440 --> 00:53:48.460
+które działania wymagają
+
+00:53:48.460 --> 00:53:49.520
+zatwierdzenia przez człowieka,
+
+00:53:49.620 --> 00:53:50.640
+zanim sztuczna inteligencja
+
+00:53:50.640 --> 00:53:51.600
+będzie mogła je wykonać.
+
+00:53:51.760 --> 00:53:52.500
+Może to obejmować
+
+00:53:52.500 --> 00:53:53.560
+tworzenie nowych rekordów,
+
+00:53:53.660 --> 00:53:54.680
+zbiorczy eksport danych
+
+00:53:54.680 --> 00:53:55.700
+lub zmiany informacji
+
+00:53:55.700 --> 00:53:56.660
+krytycznych dla firmy.
+
+00:53:56.820 --> 00:53:57.460
+Te zabezpieczenia
+
+00:53:57.460 --> 00:53:58.680
+muszą zostać zaprojektowane
+
+00:53:58.680 --> 00:53:59.740
+przed wdrożeniem systemu,
+
+00:53:59.780 --> 00:54:01.040
+ponieważ próba ich modernizacji
+
+00:54:01.040 --> 00:54:01.960
+po wystąpieniu błędu
+
+00:54:01.960 --> 00:54:03.360
+jest z góry skazana na porażkę.
+
+00:54:03.600 --> 00:54:04.940
+Należy egzekwować te reguły
+
+00:54:04.940 --> 00:54:05.920
+na poziomie narzędzia,
+
+00:54:06.080 --> 00:54:07.160
+a nie tylko liczyć na to,
+
+00:54:07.280 --> 00:54:08.280
+że będą działać w dół.
+
+00:54:08.520 --> 00:54:09.760
+Bez tej struktury MCP
+
+00:54:09.760 --> 00:54:11.220
+staje się jedynie nowym sposobem
+
+00:54:11.220 --> 00:54:12.220
+budowania ShadowEat.
+
+00:54:12.360 --> 00:54:13.480
+Zespoły zaczną uruchamiać
+
+00:54:13.480 --> 00:54:14.160
+własne serwery
+
+00:54:14.160 --> 00:54:15.020
+bez żadnego nadzoru
+
+00:54:15.020 --> 00:54:16.000
+i nieuchronnie ujawnią
+
+00:54:16.000 --> 00:54:17.160
+więcej danych niż powinny.
+
+00:54:17.340 --> 00:54:18.080
+Nie będą prawidłowo
+
+00:54:18.080 --> 00:54:19.060
+rejestrować aktywności
+
+00:54:19.060 --> 00:54:20.320
+i utworzą kroki zatwierdzania,
+
+00:54:20.440 --> 00:54:21.340
+których nikt tak naprawdę
+
+00:54:21.340 --> 00:54:21.940
+nie przestrzega.
+
+00:54:22.100 --> 00:54:23.580
+Prowadzi to do niewidocznej integracji,
+
+00:54:23.680 --> 00:54:24.920
+w której autonomiczne systemy
+
+00:54:24.920 --> 00:54:25.860
+działają z uprawnieniami,
+
+00:54:26.020 --> 00:54:26.820
+których nikt w firmie
+
+00:54:26.820 --> 00:54:27.640
+w pełni nie rozumie.
+
+00:54:27.780 --> 00:54:28.920
+Kiedy dane zaczynają przepływać
+
+00:54:28.920 --> 00:54:29.720
+w sposób niewidoczny
+
+00:54:29.720 --> 00:54:31.200
+dla zespołu do spraw zarządzania,
+
+00:54:31.340 --> 00:54:32.440
+jesteśmy w gorszej sytuacji
+
+00:54:32.440 --> 00:54:33.820
+niż w przypadku starego modelu.
+
+00:54:34.000 --> 00:54:34.700
+Wymóg dojrzałości
+
+00:54:34.700 --> 00:54:35.980
+jest tutaj bardzo realny.
+
+00:54:36.200 --> 00:54:37.440
+Jeśli chcesz przejść na MCP,
+
+00:54:37.540 --> 00:54:38.740
+potrzebujesz silnego zarządzania
+
+00:54:38.740 --> 00:54:39.880
+danymi już funkcjonującego
+
+00:54:45.020 --> 00:54:45.680
+są poufne.
+
+00:54:45.880 --> 00:54:47.020
+Musisz wykazać się dyscypliną,
+
+00:54:47.120 --> 00:54:48.260
+aby audytować swoje systemy
+
+00:54:48.260 --> 00:54:48.800
+i strukturę,
+
+00:54:48.880 --> 00:54:50.120
+aby egzekwować własne zasady.
+
+00:54:50.340 --> 00:54:51.300
+Jeśli masz już problemy
+
+00:54:51.300 --> 00:54:52.140
+z zarządzaniem danymi
+
+00:54:52.140 --> 00:54:53.280
+lub twoje ścieżki audytu
+
+00:54:53.280 --> 00:54:54.000
+są chaotyczne,
+
+00:54:54.160 --> 00:54:54.900
+dodanie MCP
+
+00:54:54.900 --> 00:54:56.120
+tylko pogorszy te problemy.
+
+00:54:56.240 --> 00:54:56.900
+To gorzka prawda,
+
+00:54:57.100 --> 00:54:58.080
+która wpędza większość
+
+00:54:58.080 --> 00:54:59.160
+organizacji w spirale.
+
+00:54:59.400 --> 00:55:00.720
+Wdrażają technologie najpierw,
+
+00:55:00.800 --> 00:55:02.140
+ponieważ uzasadnienie biznesowe
+
+00:55:02.140 --> 00:55:02.760
+wygląda dobrze
+
+00:55:02.760 --> 00:55:03.400
+i mówią sobie,
+
+00:55:03.560 --> 00:55:04.820
+że zajmą się zarządzaniem później.
+
+00:55:05.100 --> 00:55:06.100
+Zanim się za to zabiorą,
+
+00:55:06.180 --> 00:55:07.520
+już stworzyli ogromny bałagan
+
+00:55:07.520 --> 00:55:08.440
+i ujawnili rzeczy,
+
+00:55:08.440 --> 00:55:10.060
+które powinny pozostać prywatne.
+
+00:55:10.060 --> 00:55:11.940
+Zasięg rażenia jest zawsze większy
+
+00:55:11.940 --> 00:55:12.840
+niż się spodziewali.
+
+00:55:13.040 --> 00:55:14.800
+Organizacje, które odnoszą sukcesy
+
+00:55:14.800 --> 00:55:16.240
+to te, które planują zarządzanie
+
+00:55:16.240 --> 00:55:18.140
+zanim napiszą choćby jedną linijkę kodu.
+
+00:55:18.380 --> 00:55:19.380
+Definiują granice,
+
+00:55:19.520 --> 00:55:21.080
+wbudowują te reguły w serwery
+
+00:55:21.080 --> 00:55:22.500
+i stale monitorują wyniki.
+
+00:55:22.800 --> 00:55:23.920
+Rozpoczęcie tego procesu
+
+00:55:23.920 --> 00:55:24.860
+zajmuje więcej czasu,
+
+00:55:25.020 --> 00:55:25.880
+ale ostateczny wynik
+
+00:55:25.880 --> 00:55:27.140
+jest w rzeczywistości trwały.
+
+00:55:27.300 --> 00:55:28.800
+To właśnie tutaj następuje przejście
+
+00:55:28.800 --> 00:55:29.840
+od fajnej demonstracji
+
+00:55:29.840 --> 00:55:30.760
+do rzeczywistej pracy.
+
+00:55:30.960 --> 00:55:31.620
+Typowe błędy,
+
+00:55:31.760 --> 00:55:33.480
+błędy popełniane przez organizacje.
+
+00:55:33.760 --> 00:55:34.660
+Rozpoznawanie wzorców
+
+00:55:34.660 --> 00:55:35.600
+to potężne narzędzie,
+
+00:55:35.740 --> 00:55:36.480
+gdy patrzy się na to,
+
+00:55:36.480 --> 00:55:37.480
+jak firmy upadają.
+
+00:55:37.660 --> 00:55:39.120
+Kiedy analizuje się organizacje,
+
+00:55:39.260 --> 00:55:40.780
+które próbowały przejść na MCP,
+
+00:55:40.920 --> 00:55:41.820
+widzi się te same błędy
+
+00:55:41.820 --> 00:55:43.000
+powtarzające się w kółko.
+
+00:55:43.160 --> 00:55:44.700
+Te niepowodzenia nie wynikają z tego,
+
+00:55:44.840 --> 00:55:46.340
+że ludzie są słabi w swojej pracy,
+
+00:55:46.520 --> 00:55:48.240
+ale z niekompletnych modeli mentalnych.
+
+00:55:48.420 --> 00:55:49.380
+Nie do końca rozumieją,
+
+00:55:49.480 --> 00:55:50.540
+do czego służy MCP,
+
+00:55:50.620 --> 00:55:51.640
+a to zamieszanie prowadzi
+
+00:55:51.640 --> 00:55:53.180
+do bardzo przewidywalnych katastrof.
+
+00:55:53.340 --> 00:55:54.500
+Największym błędem jest próba
+
+00:55:54.500 --> 00:55:55.800
+zbudowania jednego gigantycznego,
+
+00:55:55.940 --> 00:55:57.180
+monolitycznego serwera MCP,
+
+00:55:57.300 --> 00:55:58.160
+który obsługuje wszystko.
+
+00:55:58.420 --> 00:55:59.820
+Liderzy myślą, że są wydajni,
+
+00:55:59.920 --> 00:56:01.100
+umieszczając każdą tabelę,
+
+00:56:01.240 --> 00:56:01.800
+każde narzędzie
+
+00:56:01.800 --> 00:56:03.520
+i każdą funkcjonalność biznesową
+
+00:56:03.520 --> 00:56:04.360
+w jednym miejscu.
+
+00:56:04.520 --> 00:56:06.200
+Zakładają, że utrzymanie jednego serwera
+
+00:56:06.200 --> 00:56:07.720
+jest łatwiejsze niż utrzymanie dziesięciu,
+
+00:56:07.820 --> 00:56:09.500
+ale rzeczywistość jest dokładnie odwrotna.
+
+00:56:09.720 --> 00:56:11.200
+Serwer, który próbuje robić wszystko,
+
+00:56:11.360 --> 00:56:12.340
+staje się niemal natychmiast
+
+00:56:12.340 --> 00:56:13.460
+niemożliwy do zarządzania.
+
+00:56:13.680 --> 00:56:15.140
+Nie można wyznaczyć jasnych granic,
+
+00:56:15.220 --> 00:56:16.480
+a agent AI analizujący
+
+00:56:16.480 --> 00:56:17.800
+dziesięć tysięcy różnych narzędzi
+
+00:56:17.800 --> 00:56:19.280
+nigdy nie będzie w stanie określić,
+
+00:56:19.340 --> 00:56:20.460
+co jest naprawdę istotne.
+
+00:56:20.600 --> 00:56:21.940
+To po prostu zamienia się w szum,
+
+00:56:22.060 --> 00:56:23.220
+a ten pojedynczy serwer
+
+00:56:23.220 --> 00:56:25.000
+staje się ogromnym punktem awarii,
+
+00:56:25.000 --> 00:56:26.080
+gdzie jeden mały błąd
+
+00:56:26.080 --> 00:56:27.780
+może zrujnować całą operację.
+
+00:56:31.800 --> 00:56:33.120
+Że wdrożą technologię teraz,
+
+00:56:33.300 --> 00:56:34.940
+a zasady działania ustalą później.
+
+00:56:35.180 --> 00:56:36.100
+Ale późniejsze zarządzanie
+
+00:56:36.100 --> 00:56:37.380
+prawie zawsze zmienia się w zarządzanie,
+
+00:56:37.480 --> 00:56:38.400
+które nigdy nie następuje
+
+00:56:38.400 --> 00:56:39.620
+lub przynajmniej nie do momentu,
+
+00:56:39.720 --> 00:56:40.400
+gdy coś się zepsuje.
+
+00:56:40.620 --> 00:56:41.960
+Zespoły zaczynają budować serwery
+
+00:56:41.960 --> 00:56:43.120
+bez żadnego procesu przeglądu,
+
+00:56:43.220 --> 00:56:44.720
+uprawnienia są ustawiane nieprawidłowo,
+
+00:56:44.800 --> 00:56:46.260
+a ludzie pomijają etapy zatwierdzania,
+
+00:56:46.340 --> 00:56:47.300
+ponieważ są uciążliwe.
+
+00:56:47.500 --> 00:56:49.340
+Zanim zespół zarządzający zorientuje się,
+
+00:56:49.440 --> 00:56:49.940
+co się dzieje,
+
+00:56:50.060 --> 00:56:51.340
+bałagan jest tak głęboki,
+
+00:56:51.500 --> 00:56:53.440
+że jego rozwikłanie zajmuje miesiące pracy.
+
+00:56:53.440 --> 00:56:55.600
+Trzecim błędem jest uruchomienie MCP
+
+00:56:55.600 --> 00:56:57.840
+bez uprzedniego oczyszczenia danych i metadanych.
+
+00:56:58.080 --> 00:56:59.200
+Jeśli ujawnisz tabelę,
+
+00:56:59.320 --> 00:57:01.200
+która używa tajemniczych kodów wewnętrznych
+
+00:57:01.200 --> 00:57:02.020
+i nie ma opisów,
+
+00:57:02.100 --> 00:57:03.340
+a i nie będzie miała pojęcia,
+
+00:57:03.480 --> 00:57:04.040
+na co patrzy.
+
+00:57:04.240 --> 00:57:04.940
+Albo zatrzyma się,
+
+00:57:05.060 --> 00:57:06.660
+aby poprosić o pozwolenie co 5 minut,
+
+00:57:06.800 --> 00:57:07.760
+albo zacznie formułować
+
+00:57:07.760 --> 00:57:09.420
+niebezpieczne założenia dotyczące danych.
+
+00:57:09.620 --> 00:57:10.680
+Czasami sztuczna inteligencja
+
+00:57:10.680 --> 00:57:11.980
+po prostu odmówi użycia tabeli,
+
+00:57:12.080 --> 00:57:13.960
+ponieważ nie potrafi logicznie uzasadnić działania.
+
+00:57:14.140 --> 00:57:14.840
+W takich przypadkach
+
+00:57:14.840 --> 00:57:16.160
+ludzie zazwyczaj obwiniają łącznik,
+
+00:57:16.160 --> 00:57:17.080
+ale prawdziwym problemem
+
+00:57:17.080 --> 00:57:17.860
+był bałagan w danych,
+
+00:57:18.000 --> 00:57:18.860
+które do niego wprowadzili.
+
+00:57:18.860 --> 00:57:20.220
+Czwartym błędem jest myślenie,
+
+00:57:20.340 --> 00:57:21.920
+że MCP jest całkowitym zamiennikiem
+
+00:57:21.920 --> 00:57:22.960
+dla interfejsów API REST.
+
+00:57:23.120 --> 00:57:24.760
+Tak nie jest i interfejsy API REST
+
+00:57:24.760 --> 00:57:26.080
+nie znikną w najbliższym czasie.
+
+00:57:26.360 --> 00:57:28.220
+Nadal są najlepszym wyborem do takich rzeczy,
+
+00:57:28.380 --> 00:57:30.000
+jak przesyłanie ogromnych ilości danych,
+
+00:57:30.140 --> 00:57:31.060
+planowanie zadań w tle
+
+00:57:31.060 --> 00:57:32.840
+lub szybka komunikacja między serwerami.
+
+00:57:33.020 --> 00:57:35.040
+MCP jest stworzony do czegoś zupełnie innego,
+
+00:57:35.140 --> 00:57:36.420
+a mianowicie do dostępu opartego
+
+00:57:36.420 --> 00:57:38.040
+na wykrywaniu dla systemów autonomicznych,
+
+00:57:38.160 --> 00:57:39.380
+które muszą rozumieć intencje.
+
+00:57:39.380 --> 00:57:41.400
+Jeśli spróbujesz wymusić wszystko przez MCP,
+
+00:57:41.500 --> 00:57:42.540
+twój system skończy wolniej
+
+00:57:42.540 --> 00:57:43.880
+i bardziej skomplikowany niż ten,
+
+00:57:43.980 --> 00:57:44.660
+który zastąpiłeś.
+
+00:57:44.660 --> 00:57:46.240
+Musisz użyć odpowiedniego narzędzia
+
+00:57:46.240 --> 00:57:47.220
+do odpowiedniego zadania.
+
+00:57:47.380 --> 00:57:49.020
+Piątym błędem jest zbyt szybkie działanie
+
+00:57:49.020 --> 00:57:51.040
+bez skonfigurowania odpowiednich ścieżek audytu.
+
+00:57:51.180 --> 00:57:53.180
+MCP niezwykle ułatwia dostęp do danych,
+
+00:57:53.340 --> 00:57:55.180
+ale łatwy dostęp bez żadnej widoczności
+
+00:57:55.180 --> 00:57:56.880
+to przepis na koszmar bezpieczeństwa.
+
+00:57:57.100 --> 00:57:58.140
+Musisz rejestrować wszystko,
+
+00:57:58.300 --> 00:57:59.380
+w tym to, o co wnioskowano,
+
+00:57:59.480 --> 00:58:00.100
+kto o to prosił
+
+00:58:00.100 --> 00:58:01.880
+i jakie dokładnie dane zostały odesłane.
+
+00:58:02.120 --> 00:58:03.440
+Bez tych szczegółowych rejestrów
+
+00:58:03.440 --> 00:58:04.560
+nie będziesz w stanie zbadać,
+
+00:58:04.560 --> 00:58:06.140
+kiedy coś nieuchronnie pójdzie nie tak.
+
+00:58:06.320 --> 00:58:07.620
+Nie będziesz w stanie udowodnić,
+
+00:58:07.720 --> 00:58:09.380
+co się stało, ani naprawić przyczyny.
+
+00:58:09.540 --> 00:58:11.100
+Pod wszystkimi tymi typowymi błędami
+
+00:58:11.100 --> 00:58:12.200
+kryje się wyraźny schemat.
+
+00:58:12.380 --> 00:58:14.320
+Organizacje, które odnoszą sukcesy dzięki MCP
+
+00:58:14.320 --> 00:58:15.740
+to te, które wykonują nudną pracę,
+
+00:58:15.820 --> 00:58:16.880
+zanim zaczną ekscytującą.
+
+00:58:17.040 --> 00:58:17.900
+Projektują zarządzanie,
+
+00:58:18.020 --> 00:58:19.620
+definiują zakres i oczyszczają swoje dane,
+
+00:58:19.740 --> 00:58:21.020
+zanim w ogóle zostaną uruchomione.
+
+00:58:21.260 --> 00:58:22.480
+Zespoły, które popełniają błędy
+
+00:58:22.480 --> 00:58:23.960
+to te, które pomijają fazę planowania
+
+00:58:23.960 --> 00:58:25.120
+i liczą, że szybkie wdrożenie
+
+00:58:25.120 --> 00:58:26.000
+rozwiąże ich problemy.
+
+00:58:26.120 --> 00:58:26.980
+To nigdy nie działa.
+
+00:58:27.200 --> 00:58:28.060
+Koszt tych błędów
+
+00:58:28.060 --> 00:58:30.060
+nie zawsze jest oczywisty od pierwszego dnia.
+
+00:58:30.320 --> 00:58:31.420
+Źle zaprojektowany serwer
+
+00:58:31.420 --> 00:58:33.240
+może działać idealnie przez kilka tygodni,
+
+00:58:33.240 --> 00:58:35.220
+ale ostatecznie staje się ogromnym obciążeniem,
+
+00:58:35.340 --> 00:58:36.800
+którego utrzymanie jest zbyt trudne.
+
+00:58:37.000 --> 00:58:38.020
+Zanim trzeba go wymienić,
+
+00:58:38.120 --> 00:58:39.220
+zmarnujesz miesiące czasu
+
+00:58:39.220 --> 00:58:40.900
+i stracisz zaufanie interesariuszy.
+
+00:58:41.060 --> 00:58:42.820
+To moment, w którym strategiczne myślenie
+
+00:58:42.820 --> 00:58:44.100
+staje się o wiele cenniejsze
+
+00:58:44.100 --> 00:58:45.740
+niż sama techniczna implementacja.
+
+00:58:45.960 --> 00:58:46.640
+Model dojrzałości
+
+00:58:46.640 --> 00:58:47.860
+od integracji niestandardowej
+
+00:58:47.860 --> 00:58:48.780
+do gotowości MCP
+
+00:58:48.780 --> 00:58:50.260
+wymaga znajomości swojego stanowiska
+
+00:58:50.260 --> 00:58:51.440
+w procesie wdrażania MCP,
+
+00:58:51.500 --> 00:58:52.660
+ponieważ nie każda organizacja
+
+00:58:52.660 --> 00:58:53.860
+zaczyna z tego samego miejsca
+
+00:58:53.860 --> 00:58:54.740
+i, szczerze mówiąc,
+
+00:58:54.800 --> 00:58:55.740
+nie każda musi osiągnąć
+
+00:58:55.740 --> 00:58:56.620
+tę samą linię mety.
+
+00:58:56.820 --> 00:58:57.600
+Jasny plan działania
+
+00:58:57.600 --> 00:58:59.280
+pomaga po prostu wykorzystać zasoby tam,
+
+00:58:59.280 --> 00:59:00.420
+gdzie są naprawdę potrzebne.
+
+00:59:00.580 --> 00:59:01.380
+Pomyśl o dojrzałości
+
+00:59:01.380 --> 00:59:02.120
+jako o krajobrazie,
+
+00:59:02.200 --> 00:59:03.000
+po którym się poruszasz,
+
+00:59:03.100 --> 00:59:03.740
+a nie o drabinie,
+
+00:59:03.800 --> 00:59:04.560
+po której wspinasz się
+
+00:59:04.560 --> 00:59:05.960
+z chludnymi, mechanicznymi krokami.
+
+00:59:06.180 --> 00:59:08.220
+Każdy etap ma swoją własną osobowość,
+
+00:59:08.360 --> 00:59:09.560
+własny zestaw problemów
+
+00:59:09.560 --> 00:59:10.800
+i specyficzne wymagania.
+
+00:59:11.020 --> 00:59:11.600
+Poziom zerowy
+
+00:59:11.600 --> 00:59:12.700
+to obecna rzeczywistość
+
+00:59:12.700 --> 00:59:13.420
+większości firm,
+
+00:59:13.580 --> 00:59:14.520
+która zazwyczaj wygląda
+
+00:59:14.520 --> 00:59:15.800
+jak niestandardowe łączniki
+
+00:59:15.800 --> 00:59:16.620
+rozproszone wszędzie
+
+00:59:16.620 --> 00:59:17.700
+bez centralnego planu.
+
+00:59:17.880 --> 00:59:18.940
+Decyzje dotyczące integracji
+
+00:59:18.940 --> 00:59:19.680
+zapadają lokalnie,
+
+00:59:19.760 --> 00:59:20.520
+ponieważ jeden zespół
+
+00:59:20.520 --> 00:59:21.380
+potrzebuje komunikacji
+
+00:59:21.380 --> 00:59:22.380
+Salesforce z Power Platform,
+
+00:59:22.540 --> 00:59:23.420
+podczas gdy inny zespół
+
+00:59:23.420 --> 00:59:24.380
+jest zajęty podłączaniem
+
+00:59:24.380 --> 00:59:24.960
+magazynu danych
+
+00:59:24.960 --> 00:59:25.960
+do narzędzia analitycznego.
+
+00:59:26.180 --> 00:59:27.120
+Następnie trzeci zespół
+
+00:59:27.120 --> 00:59:28.000
+buduje coś od podstaw
+
+00:59:28.000 --> 00:59:28.540
+tylko dlatego,
+
+00:59:28.700 --> 00:59:29.360
+że nie mógł znaleźć
+
+00:59:29.360 --> 00:59:30.120
+gotowego łącznika,
+
+00:59:30.260 --> 00:59:31.200
+który robiłby dokładnie to,
+
+00:59:31.300 --> 00:59:31.900
+czego potrzebował.
+
+00:59:32.060 --> 00:59:33.340
+W efekcie powstają dziesiątki,
+
+00:59:33.420 --> 00:59:34.700
+a nawet setki takich integracji,
+
+00:59:34.840 --> 00:59:35.940
+ale nie są one skoordynowane
+
+00:59:35.940 --> 00:59:36.620
+ani kontrolowane,
+
+00:59:36.720 --> 00:59:37.660
+więc po prostu tam tkwią.
+
+00:59:37.900 --> 00:59:38.740
+Integracja ostatecznie
+
+00:59:38.740 --> 00:59:40.000
+staje się ogromnym wąskim gardłem,
+
+00:59:40.100 --> 00:59:40.980
+ponieważ nie ma standardowego
+
+00:59:40.980 --> 00:59:42.240
+sposobu dodawania nowych połączeń,
+
+00:59:42.320 --> 00:59:42.720
+co oznacza,
+
+00:59:42.720 --> 00:59:43.560
+że każdy nowy system
+
+00:59:43.560 --> 00:59:44.500
+wymaga nowej rundy pracy
+
+00:59:44.500 --> 00:59:45.140
+niestandardowej.
+
+00:59:45.140 --> 00:59:46.220
+Poziom pierwszy to moment,
+
+00:59:46.340 --> 00:59:46.920
+w którym w końcu
+
+00:59:46.920 --> 00:59:48.580
+dokonujesz inwentaryzacji bałaganu.
+
+00:59:48.780 --> 00:59:50.220
+Wiesz, które łączniki posiadasz
+
+00:59:50.220 --> 00:59:51.260
+i zaczynasz myśleć o tym,
+
+00:59:51.400 --> 00:59:52.480
+jak je skonsolidować w coś,
+
+00:59:52.580 --> 00:59:53.660
+co można łatwo zarządzać.
+
+00:59:53.860 --> 00:59:54.960
+Być może wybrałeś platformę
+
+00:59:54.960 --> 00:59:56.060
+taką jak Azure Logic Apps
+
+00:59:56.060 --> 00:59:57.120
+lub zewnętrzną platformę
+
+00:59:57.120 --> 00:59:58.360
+e-pass do hostowania wszystkiego,
+
+00:59:58.500 --> 00:59:59.080
+ale nadal głównie
+
+00:59:59.080 --> 01:00:00.420
+tworzysz niestandardowe łączniki.
+
+01:00:00.640 --> 01:00:01.680
+MCP nie jest jeszcze
+
+01:00:01.680 --> 01:00:02.460
+w twoim słowniku
+
+01:00:02.460 --> 01:00:03.180
+i nie wdrożyłeś
+
+01:00:03.180 --> 01:00:04.180
+ani jednego serwera,
+
+01:00:04.280 --> 01:00:05.520
+ale struktura organizacyjna
+
+01:00:05.520 --> 01:00:06.520
+zaczyna się kształtować.
+
+01:00:06.740 --> 01:00:07.800
+Masz zespół integracyjny
+
+01:00:07.800 --> 01:00:09.180
+i katalog istniejących rozwiązań,
+
+01:00:09.180 --> 01:00:09.660
+co oznacza,
+
+01:00:09.800 --> 01:00:10.700
+że przynajmniej przyznałeś,
+
+01:00:10.820 --> 01:00:11.720
+że problem jest realny.
+
+01:00:11.860 --> 01:00:13.560
+Poziom drugi to faza eksperymentalna,
+
+01:00:13.620 --> 01:00:14.520
+w której decydujesz się
+
+01:00:14.520 --> 01:00:15.440
+wypróbować MCP.
+
+01:00:15.640 --> 01:00:17.080
+Wdrożyłeś swoje pierwsze serwery,
+
+01:00:17.180 --> 01:00:18.180
+ale jeszcze nie powierzasz im
+
+01:00:18.180 --> 01:00:19.420
+zadań o znaczeniu krytycznym
+
+01:00:19.420 --> 01:00:19.900
+dla firmy.
+
+01:00:20.140 --> 01:00:21.120
+Zamiast tego testujesz
+
+01:00:21.120 --> 01:00:22.740
+z wykorzystaniem danych pomocniczych
+
+01:00:22.740 --> 01:00:24.040
+lub analiz niskiego ryzyka,
+
+01:00:24.220 --> 01:00:24.840
+aby nauczyć się,
+
+01:00:24.980 --> 01:00:26.140
+jak projektować te serwery
+
+01:00:26.140 --> 01:00:27.180
+i jak nimi zarządzać.
+
+01:00:27.360 --> 01:00:28.700
+Z pewnością napotkasz problemy,
+
+01:00:28.760 --> 01:00:29.880
+takie jak błędy metadanych,
+
+01:00:30.020 --> 01:00:30.680
+wady projektowe
+
+01:00:30.680 --> 01:00:31.720
+lub granice uprawnień,
+
+01:00:31.820 --> 01:00:33.120
+które wydają się nieodpowiednie,
+
+01:00:33.240 --> 01:00:34.380
+ale właśnie dlatego to robisz.
+
+01:00:34.380 --> 01:00:35.960
+Uczysz się w kontrolowanym środowisku,
+
+01:00:36.060 --> 01:00:37.340
+podczas gdy Twoje ramy zarządzania
+
+01:00:37.340 --> 01:00:38.260
+zaczynają wyłaniać się
+
+01:00:38.260 --> 01:00:38.960
+w formie roboczej.
+
+01:00:39.180 --> 01:00:40.240
+Większość Twojego portfolio
+
+01:00:40.240 --> 01:00:41.600
+to nadal niestandardowe konektory,
+
+01:00:41.680 --> 01:00:42.320
+ale po raz pierwszy
+
+01:00:42.320 --> 01:00:43.340
+możesz dostrzec przyszłość,
+
+01:00:43.440 --> 01:00:44.180
+w której to się zmieni.
+
+01:00:44.340 --> 01:00:45.300
+Poziom trzeci to miejsce,
+
+01:00:45.480 --> 01:00:46.080
+w którym zmiana
+
+01:00:46.080 --> 01:00:47.180
+staje się niezaprzeczalna.
+
+01:00:47.340 --> 01:00:48.560
+Twoje główne obszary biznesowe,
+
+01:00:48.700 --> 01:00:49.420
+sprzedaż, wsparcie,
+
+01:00:49.520 --> 01:00:50.480
+finanse i operacje
+
+01:00:50.480 --> 01:00:51.380
+są teraz dostępne
+
+01:00:51.380 --> 01:00:52.440
+za pośrednictwem serwerów
+
+01:00:52.440 --> 01:00:53.600
+MCP klasy produkcyjnej.
+
+01:00:53.720 --> 01:00:54.720
+Prawdziwa automatyzacja
+
+01:00:54.720 --> 01:00:56.220
+a i działa w oparciu o te obciążenia,
+
+01:00:56.340 --> 01:00:57.300
+a Twoje ramy zarządzania
+
+01:01:04.380 --> 01:01:05.040
+dzięki czemu MCP
+
+01:01:05.040 --> 01:01:06.120
+staje się głównym sposobem,
+
+01:01:06.220 --> 01:01:07.320
+w jaki AI uzyskuje dostęp
+
+01:01:07.320 --> 01:01:07.960
+do Twoich danych.
+
+01:01:08.220 --> 01:01:09.100
+Niestandardowe konektory
+
+01:01:09.100 --> 01:01:10.320
+przechodzą w tryb konserwacji
+
+01:01:10.320 --> 01:01:11.780
+i chociaż jeszcze nie zostały wycofane,
+
+01:01:11.880 --> 01:01:12.540
+to też nie rosną.
+
+01:01:12.760 --> 01:01:13.800
+Nowe przypadki użycia AI
+
+01:01:13.800 --> 01:01:14.880
+są budowane na MCP,
+
+01:01:14.960 --> 01:01:16.380
+a zmiany w prędkości są oczywiste,
+
+01:01:16.480 --> 01:01:17.140
+ponieważ projekty,
+
+01:01:17.260 --> 01:01:18.560
+które kiedyś trwały 8 tygodni,
+
+01:01:18.680 --> 01:01:19.580
+teraz trwają tylko dwa.
+
+01:01:19.760 --> 01:01:21.240
+Poziom czwarty to miejsce docelowe,
+
+01:01:21.340 --> 01:01:22.020
+w którym MCP
+
+01:01:22.020 --> 01:01:22.800
+staje się domyślnym
+
+01:01:22.800 --> 01:01:24.460
+dla każdego nowego przypadku użycia AI.
+
+01:01:24.660 --> 01:01:26.120
+Gdy pojawia się problem biznesowy,
+
+01:01:26.240 --> 01:01:26.800
+nikt nie pyta,
+
+01:01:26.880 --> 01:01:27.560
+czy może zbudować
+
+01:01:27.560 --> 01:01:28.680
+niestandardowy łącznik.
+
+01:01:28.840 --> 01:01:29.220
+Pytają,
+
+01:01:29.340 --> 01:01:30.300
+czy serwer MCP
+
+01:01:30.300 --> 01:01:31.860
+udostępnia już potrzebne dane.
+
+01:01:32.100 --> 01:01:33.020
+Niestandardowe łączniki
+
+01:01:33.020 --> 01:01:34.140
+są oficjalnie wycofywane
+
+01:01:34.140 --> 01:01:35.800
+i istnieją tylko dla starszych systemów,
+
+01:01:35.880 --> 01:01:36.660
+które nie zostały jeszcze
+
+01:01:36.660 --> 01:01:38.080
+zintegrowane z serwerem MCP.
+
+01:01:38.280 --> 01:01:39.200
+Nie są one utrzymywane
+
+01:01:39.200 --> 01:01:41.040
+poza podstawowymi poprawkami bezpieczeństwa,
+
+01:01:41.160 --> 01:01:41.860
+ponieważ integracja
+
+01:01:41.860 --> 01:01:43.240
+nie stanowi już wąskiego gardła.
+
+01:01:43.400 --> 01:01:44.820
+To funkcjonalność platformy,
+
+01:01:44.820 --> 01:01:46.060
+która pozwala organizacji
+
+01:01:46.060 --> 01:01:46.820
+budować nowe automatyzacje
+
+01:01:47.440 --> 01:01:49.160
+z prędkością decyzji biznesowych,
+
+01:01:49.260 --> 01:01:50.920
+a nie projektów infrastrukturalnych.
+
+01:01:51.060 --> 01:01:51.960
+Przedstawiony harmonogram
+
+01:01:51.960 --> 01:01:53.300
+jest weryfikacją rzeczywistości,
+
+01:01:53.380 --> 01:01:54.540
+ponieważ większość organizacji
+
+01:01:54.540 --> 01:01:55.480
+nie przejdzie przez ten etap
+
+01:01:55.480 --> 01:01:56.420
+w ciągu kilku miesięcy.
+
+01:01:56.600 --> 01:01:57.540
+Przejście z poziomu zerowego
+
+01:01:57.540 --> 01:01:58.260
+do poziomu trzeciego
+
+01:01:58.260 --> 01:01:58.900
+zajmuje zazwyczaj
+
+01:01:58.900 --> 01:02:00.300
+od 12 do 24 miesięcy
+
+01:02:00.300 --> 01:02:00.860
+i nie wynika to
+
+01:02:00.860 --> 01:02:01.800
+z powolności technologii.
+
+01:02:02.000 --> 01:02:02.500
+Wymaga to czasu,
+
+01:02:02.580 --> 01:02:03.740
+ponieważ restrukturyzacja zarządzania
+
+01:02:03.740 --> 01:02:04.180
+jest trudna,
+
+01:02:04.280 --> 01:02:05.220
+metadany wymagają czyszczenia,
+
+01:02:05.320 --> 01:02:06.220
+a zespoły muszą nauczyć się
+
+01:02:06.220 --> 01:02:07.180
+zupełnie nowych umiejętności.
+
+01:02:07.420 --> 01:02:08.280
+Zmiany w organizacji
+
+01:02:08.280 --> 01:02:09.200
+są po prostu wolniejsze
+
+01:02:09.200 --> 01:02:10.460
+niż zmiany w infrastrukturze.
+
+01:02:10.580 --> 01:02:11.800
+Ten harmonogram jest ważny,
+
+01:02:11.860 --> 01:02:13.040
+ponieważ określa oczekiwania.
+
+01:02:13.220 --> 01:02:14.020
+Nie wdrożysz MCP
+
+01:02:14.020 --> 01:02:15.300
+i nie osiągniesz poziomu trzeciego
+
+01:02:15.300 --> 01:02:16.160
+w następnym kwartale.
+
+01:02:16.160 --> 01:02:17.360
+Będziesz na poziomie drugim
+
+01:02:17.360 --> 01:02:18.160
+wyszukując luki
+
+01:02:18.160 --> 01:02:19.240
+i ucząc się na błędach.
+
+01:02:19.360 --> 01:02:20.240
+To nie jest porażka,
+
+01:02:20.380 --> 01:02:21.260
+to po prostu proces.
+
+01:02:21.540 --> 01:02:22.640
+Organizacje, które próbują
+
+01:02:22.640 --> 01:02:23.880
+pominąć kwestie zarządzania,
+
+01:02:24.000 --> 01:02:24.840
+aby działać szybciej,
+
+01:02:24.920 --> 01:02:25.600
+zazwyczaj kończą
+
+01:02:25.600 --> 01:02:26.560
+z większym bałaganem.
+
+01:02:26.720 --> 01:02:27.700
+Prawdziwe pytanie nie brzmi,
+
+01:02:27.800 --> 01:02:28.560
+do którego poziomu
+
+01:02:28.560 --> 01:02:29.160
+należy dążyć,
+
+01:02:29.300 --> 01:02:29.920
+ale który poziom
+
+01:02:29.920 --> 01:02:30.720
+faktycznie ma sens
+
+01:02:30.720 --> 01:02:31.700
+dla konkretnych czynników
+
+01:02:31.700 --> 01:02:32.580
+napędzających biznes.
+
+01:02:32.800 --> 01:02:33.760
+Mapa drogowa Dataverse
+
+01:02:33.760 --> 01:02:34.440
+to co nadchodzi,
+
+01:02:34.560 --> 01:02:35.580
+dokąd zmierza ta technologia
+
+01:02:35.580 --> 01:02:36.640
+ma znaczenie dla decyzji,
+
+01:02:36.760 --> 01:02:37.960
+które należy podjąć już teraz.
+
+01:02:38.180 --> 01:02:39.560
+Jeśli rozważasz wdrożenie MCP
+
+01:02:39.560 --> 01:02:40.180
+musisz wiedzieć,
+
+01:02:46.160 --> 01:02:46.860
+są naprawiane
+
+01:02:46.860 --> 01:02:47.580
+czy też na zawsze
+
+01:02:47.580 --> 01:02:48.600
+utkniesz z obejściami.
+
+01:02:48.820 --> 01:02:49.660
+Microsoft traktuje
+
+01:02:49.660 --> 01:02:50.440
+Dataverse MCP
+
+01:02:50.440 --> 01:02:51.800
+jako pierwszorzędną funkcjonalność
+
+01:02:51.800 --> 01:02:52.300
+platformy,
+
+01:02:52.360 --> 01:02:53.100
+co jest bardzo ważne.
+
+01:02:53.300 --> 01:02:54.580
+Nie każda inwestycja Microsoftu
+
+01:02:54.580 --> 01:02:55.960
+spotyka się z takim zainteresowaniem,
+
+01:02:56.080 --> 01:02:56.960
+ponieważ niektóre funkcje
+
+01:02:56.960 --> 01:02:57.580
+są ogłaszane,
+
+01:02:57.640 --> 01:02:58.380
+a następnie powoli
+
+01:02:58.380 --> 01:02:59.240
+schodzą na dalszy plan.
+
+01:02:59.460 --> 01:03:00.440
+Sygnał z planów wydań
+
+01:03:00.440 --> 01:03:02.340
+na 2026 rok pokazuje,
+
+01:03:02.580 --> 01:03:03.580
+że Dataverse MCP
+
+01:03:03.580 --> 01:03:04.760
+otrzymuje stałe zasoby.
+
+01:03:05.000 --> 01:03:06.180
+Wydanie Power Platform Wave
+
+01:03:06.180 --> 01:03:07.080
+one wyraźnie wspomina
+
+01:03:07.080 --> 01:03:08.340
+o poprawie jakości serwerów
+
+01:03:08.340 --> 01:03:09.820
+dzięki zaktualizowanym narzędziom,
+
+01:03:09.900 --> 01:03:11.340
+co nie jest tylko drobnym dodatkiem.
+
+01:03:11.540 --> 01:03:13.120
+To fundamentalne prace infrastrukturalne,
+
+01:03:13.220 --> 01:03:13.700
+które dowodzą,
+
+01:03:13.840 --> 01:03:14.880
+że Microsoft przygotowuje się
+
+01:03:14.880 --> 01:03:16.000
+do wdrożenia na masową skalę.
+
+01:03:16.120 --> 01:03:17.100
+Te planowane aktualizacje
+
+01:03:17.100 --> 01:03:17.540
+są ważne,
+
+01:03:17.660 --> 01:03:18.840
+ponieważ dokładnie odzwierciedlają
+
+01:03:18.840 --> 01:03:19.240
+problemy,
+
+01:03:19.280 --> 01:03:20.100
+z którymi borykają się
+
+01:03:20.100 --> 01:03:20.620
+obecnie ludzie.
+
+01:03:20.840 --> 01:03:21.840
+Zdalne serwery MCP
+
+01:03:21.840 --> 01:03:23.160
+są wreszcie na etapie planowania,
+
+01:03:23.300 --> 01:03:23.980
+co zmienia wszystko.
+
+01:03:24.220 --> 01:03:24.600
+Obecnie,
+
+01:03:24.700 --> 01:03:25.580
+aby Dataverse MCP
+
+01:03:25.580 --> 01:03:25.920
+działało,
+
+01:03:25.980 --> 01:03:26.820
+konieczne jest uruchomienie
+
+01:03:26.820 --> 01:03:27.780
+lokalnego serwera proxy
+
+01:03:27.780 --> 01:03:28.780
+na komputerze lub w sieci.
+
+01:03:28.980 --> 01:03:29.800
+Zdalne serwery oznaczają,
+
+01:03:29.800 --> 01:03:31.100
+że kod może działać w dowolnym miejscu,
+
+01:03:31.160 --> 01:03:31.700
+niezależnie od tego,
+
+01:03:31.800 --> 01:03:32.620
+czy jest to platforma Azure,
+
+01:03:32.720 --> 01:03:33.020
+kontener,
+
+01:03:33.020 --> 01:03:33.800
+czy usługa zarządzana.
+
+01:03:33.920 --> 01:03:34.760
+To eliminuje konieczność
+
+01:03:34.760 --> 01:03:35.560
+samodzielnego zarządzania
+
+01:03:35.560 --> 01:03:36.420
+infrastrukturą proxy
+
+01:03:36.420 --> 01:03:36.880
+i sprawia,
+
+01:03:37.000 --> 01:03:38.100
+że MCP staje się usługą,
+
+01:03:38.200 --> 01:03:39.540
+którą Microsoft utrzymuje dla Ciebie.
+
+01:03:39.700 --> 01:03:40.420
+Operacje CRUD
+
+01:03:40.420 --> 01:03:41.120
+na poziomie tabeli
+
+01:03:41.120 --> 01:03:41.920
+również są w drodze,
+
+01:03:42.000 --> 01:03:43.280
+aby zapewnić Ci lepszą kontrolę.
+
+01:03:43.420 --> 01:03:44.420
+Obecnie serwer MCP
+
+01:03:44.420 --> 01:03:45.220
+ma pewne ograniczenia
+
+01:03:45.220 --> 01:03:46.560
+w zakresie udostępnianych funkcji,
+
+01:03:46.700 --> 01:03:48.060
+ale wraz z rozwojem funkcji tworzenia,
+
+01:03:48.200 --> 01:03:49.260
+aktualizowania i usuwania
+
+01:03:49.260 --> 01:03:50.620
+zyskujesz znacznie lepszą kontrolę
+
+01:03:50.620 --> 01:03:50.900
+nad tym,
+
+01:03:50.960 --> 01:03:52.080
+co mogą robić agenci AI.
+
+01:03:52.280 --> 01:03:54.000
+Obecnie łatwo jest pokazać agentowi,
+
+01:03:54.160 --> 01:03:54.940
+jak odczytywać dane,
+
+01:03:55.120 --> 01:03:56.020
+ale zapisywanie danych
+
+01:04:03.020 --> 01:04:03.700
+tworzenie rekordów
+
+01:04:03.700 --> 01:04:04.760
+i zbiorcze aktualizacje
+
+01:04:04.760 --> 01:04:05.580
+stają się realne.
+
+01:04:05.780 --> 01:04:06.900
+Widzimy również na horyzoncie
+
+01:04:06.900 --> 01:04:07.540
+lepsze mechanizmy
+
+01:04:07.540 --> 01:04:08.700
+kontroli administracyjnej,
+
+01:04:08.820 --> 01:04:09.780
+które mają wyeliminować
+
+01:04:09.780 --> 01:04:10.840
+obecne luki w zarządzaniu.
+
+01:04:11.020 --> 01:04:12.160
+Obecnie można zablokować
+
+01:04:12.160 --> 01:04:13.160
+cały serwer MCP,
+
+01:04:13.280 --> 01:04:14.600
+ale nie można precyzyjnie blokować
+
+01:04:14.600 --> 01:04:15.520
+poszczególnych narzędzi
+
+01:04:15.520 --> 01:04:16.180
+w jego obrębie.
+
+01:04:16.380 --> 01:04:17.460
+Microsoft zmierza w kierunku
+
+01:04:17.460 --> 01:04:19.080
+bardziej precyzyjnych mechanizmów kontroli
+
+01:04:19.080 --> 01:04:20.200
+i bogatszych ścieżek audytu,
+
+01:04:20.280 --> 01:04:21.500
+co jest bezpośrednią odpowiedzią
+
+01:04:21.500 --> 01:04:22.360
+na opinie otrzymywane
+
+01:04:22.360 --> 01:04:23.440
+od wczesnych użytkowników.
+
+01:04:23.620 --> 01:04:24.560
+Najważniejszym kamieniem milowym
+
+01:04:24.560 --> 01:04:25.020
+w zarządzaniu,
+
+01:04:25.020 --> 01:04:26.080
+na który warto zwrócić uwagę
+
+01:04:26.080 --> 01:04:27.220
+jest przejście zaawansowanych
+
+01:04:27.220 --> 01:04:27.820
+zasad konektorów
+
+01:04:27.820 --> 01:04:28.580
+z wersji zapoznawczej
+
+01:04:28.580 --> 01:04:29.460
+do powszechnej dostępności.
+
+01:04:29.620 --> 01:04:30.360
+Te zasady to sposób,
+
+01:04:30.480 --> 01:04:31.420
+w jaki Microsoft planuje
+
+01:04:31.420 --> 01:04:32.300
+naprawić lukę w DLP,
+
+01:04:32.440 --> 01:04:33.300
+ponieważ klasyczne zasady
+
+01:04:33.300 --> 01:04:34.160
+po prostu nie obsługują
+
+01:04:34.160 --> 01:04:35.100
+jeszcze serwerów MCP.
+
+01:04:35.260 --> 01:04:36.700
+Na początku 2026 roku
+
+01:04:36.700 --> 01:04:37.680
+zasady te nadal znajdują się
+
+01:04:37.680 --> 01:04:38.360
+w fazie zapoznawczej,
+
+01:04:38.420 --> 01:04:39.020
+więc nie można w pełni
+
+01:04:39.020 --> 01:04:39.480
+polegać na nich
+
+01:04:39.480 --> 01:04:40.340
+w środowisku produkcyjnym.
+
+01:04:40.480 --> 01:04:41.900
+Kiedy w końcu staną się powszechne,
+
+01:04:42.020 --> 01:04:43.020
+będzie można egzekwować
+
+01:04:43.020 --> 01:04:43.740
+zasady DLP
+
+01:04:43.740 --> 01:04:44.980
+z rzeczywistymi regulacjami
+
+01:04:44.980 --> 01:04:46.560
+i faktycznie udowodnić zgodność.
+
+01:04:46.860 --> 01:04:48.100
+Tożsamość to drugi element
+
+01:04:48.100 --> 01:04:48.680
+układanki,
+
+01:04:48.900 --> 01:04:49.920
+który zmienia zasady gry.
+
+01:04:50.160 --> 01:04:51.120
+Nadchodzą tożsamości
+
+01:04:51.120 --> 01:04:51.960
+wewnątrz agentów,
+
+01:04:52.080 --> 01:04:53.220
+które w końcu oddzielą to,
+
+01:04:53.300 --> 01:04:54.180
+co zrobił człowiek
+
+01:04:54.180 --> 01:04:55.560
+od tego, co zdecydował agent.
+
+01:04:55.760 --> 01:04:56.700
+Dopóki zasady te
+
+01:04:56.700 --> 01:04:57.780
+nie staną się powszechne,
+
+01:04:57.900 --> 01:04:59.180
+organizacje będą tkwić
+
+01:04:59.180 --> 01:05:00.840
+w niejednoznacznych ścieżkach audytu,
+
+01:05:00.960 --> 01:05:02.320
+które utrudniają rozliczanie.
+
+01:05:02.560 --> 01:05:03.800
+Gdy są gotowe do produkcji,
+
+01:05:03.900 --> 01:05:04.580
+ta luka znika,
+
+01:05:04.700 --> 01:05:05.820
+a działania są poprawnie
+
+01:05:05.820 --> 01:05:07.340
+przypisywane do samego agenta.
+
+01:05:07.560 --> 01:05:08.920
+To nie tylko drobna poprawka.
+
+01:05:09.080 --> 01:05:10.060
+To fundamentalna zmiana
+
+01:05:10.060 --> 01:05:10.620
+w sposobie,
+
+01:05:10.700 --> 01:05:12.300
+w jaki ufamy systemom autonomicznym.
+
+01:05:12.500 --> 01:05:13.100
+Wydajność również
+
+01:05:13.100 --> 01:05:14.120
+przechodzi gruntowną przebudowę,
+
+01:05:14.120 --> 01:05:15.600
+ponieważ agenci o dużej liczbie operacji
+
+01:05:15.600 --> 01:05:16.640
+wymagają lepszej inżynierii
+
+01:05:16.640 --> 01:05:17.580
+niż proste eksperymenty.
+
+01:05:17.680 --> 01:05:18.400
+Obserwujemy pracę
+
+01:05:18.400 --> 01:05:19.460
+nad strategiami buforowania,
+
+01:05:19.580 --> 01:05:20.440
+wydajnością schematów,
+
+01:05:20.540 --> 01:05:21.820
+pulami połączeń i limitowaniem.
+
+01:05:21.940 --> 01:05:22.540
+To ta sama praca
+
+01:05:22.540 --> 01:05:23.340
+nad infrastrukturą,
+
+01:05:23.440 --> 01:05:23.960
+która lata temu
+
+01:05:23.960 --> 01:05:24.900
+zapewniła niezawodność
+
+01:05:24.900 --> 01:05:25.900
+interfejsów API REST
+
+01:05:25.900 --> 01:05:26.580
+na dużą skalę.
+
+01:05:26.700 --> 01:05:28.340
+Przesłanie jest tu bardzo spójne.
+
+01:05:28.560 --> 01:05:29.500
+Microsoft postrzega
+
+01:05:29.500 --> 01:05:30.360
+platformę MCP
+
+01:05:30.360 --> 01:05:31.480
+jako przyszłą architekturę
+
+01:05:31.480 --> 01:05:32.900
+interakcji sztucznej inteligencji
+
+01:05:32.900 --> 01:05:33.980
+z danymi przedsiębiorstwa.
+
+01:05:34.140 --> 01:05:34.980
+To nie tylko jedna
+
+01:05:34.980 --> 01:05:35.760
+z wielu opcji.
+
+01:05:35.960 --> 01:05:36.860
+To droga naprzód.
+
+01:05:37.080 --> 01:05:38.440
+Inwestują w infrastrukturę
+
+01:05:38.440 --> 01:05:39.340
+i eliminują luki,
+
+01:05:44.120 --> 01:05:44.640
+pojęcie podróży
+
+01:05:44.640 --> 01:05:45.760
+z platformą MCP.
+
+01:05:45.900 --> 01:05:47.300
+Potrzebny jest punkt wyjścia,
+
+01:05:47.460 --> 01:05:47.920
+a nie wizja,
+
+01:05:48.060 --> 01:05:49.500
+nie mapa drogowa transformacji,
+
+01:05:49.640 --> 01:05:50.280
+punkt wyjścia.
+
+01:05:50.520 --> 01:05:51.320
+W poniedziałek rano
+
+01:05:51.320 --> 01:05:52.460
+co się właściwie dzieje?
+
+01:05:52.660 --> 01:05:53.940
+Oto realistyczny harmonogram
+
+01:05:53.940 --> 01:05:54.700
+dla organizacji
+
+01:05:54.700 --> 01:05:56.120
+przechodzących z obecnego stanu
+
+01:05:56.120 --> 01:05:57.520
+do obsługi platformy MCP
+
+01:05:57.520 --> 01:05:58.320
+na dużą skalę.
+
+01:05:59.000 --> 01:05:59.840
+Pierwszy miesiąc
+
+01:05:59.840 --> 01:06:01.260
+audyt i priorytetyzacja.
+
+01:06:01.580 --> 01:06:02.560
+Zacznij od zrozumienia,
+
+01:06:02.720 --> 01:06:03.840
+co faktycznie posiadasz,
+
+01:06:03.920 --> 01:06:04.620
+a nie teoretycznie,
+
+01:06:04.840 --> 01:06:05.480
+a konkretnie.
+
+01:06:05.660 --> 01:06:06.520
+Przeprowadź inwentaryzację
+
+01:06:06.520 --> 01:06:07.760
+każdego niestandardowego łącznika,
+
+01:06:07.920 --> 01:06:08.980
+każdej usługi integracyjnej
+
+01:06:08.980 --> 01:06:09.900
+i każdego niestandardowego
+
+01:06:09.900 --> 01:06:10.820
+komponentu oprogramowania
+
+01:06:10.820 --> 01:06:11.500
+pośredniczącego,
+
+01:06:11.620 --> 01:06:12.060
+który utrzymuje
+
+01:06:12.060 --> 01:06:12.800
+twoja organizacja.
+
+01:06:12.940 --> 01:06:13.780
+To nie jest ćwiczenie
+
+01:06:13.780 --> 01:06:14.560
+z dokumentacji.
+
+01:06:14.740 --> 01:06:15.900
+To ćwiczenie z uczciwości.
+
+01:06:16.160 --> 01:06:17.060
+Co faktycznie działa?
+
+01:06:17.280 --> 01:06:18.160
+Co jest w produkcji?
+
+01:06:18.360 --> 01:06:19.620
+Co jest w połowie utrzymywane
+
+01:06:19.620 --> 01:06:20.580
+i ledwo zrozumiałe?
+
+01:06:20.760 --> 01:06:21.720
+Musisz zidentyfikować,
+
+01:06:21.840 --> 01:06:22.680
+co jest tak krytyczne,
+
+01:06:22.820 --> 01:06:23.380
+że jego utrata
+
+01:06:23.380 --> 01:06:24.280
+zrujnowałaby firmę
+
+01:06:24.280 --> 01:06:25.160
+i porównać to z tym,
+
+01:06:25.240 --> 01:06:26.220
+co jest tak peryferyjne,
+
+01:06:26.340 --> 01:06:27.280
+że nie jesteś już pewien,
+
+01:06:27.360 --> 01:06:27.960
+do czego służy.
+
+01:06:28.160 --> 01:06:29.560
+Zmapuj każdą integrację
+
+01:06:29.560 --> 01:06:30.940
+według prostego kryterium.
+
+01:06:31.140 --> 01:06:32.500
+Czy to kandydat do MCP?
+
+01:06:32.680 --> 01:06:33.400
+Niektóre integracje
+
+01:06:33.400 --> 01:06:34.600
+mają tak wysoką przepustowość
+
+01:06:34.600 --> 01:06:35.680
+lub tak wrażliwe na opóźnienia,
+
+01:06:35.820 --> 01:06:36.880
+że nigdy nie zostaną przeniesione
+
+01:06:36.880 --> 01:06:37.320
+do MCP,
+
+01:06:37.420 --> 01:06:38.800
+więc powinieneś je zostawić w spokoju.
+
+01:06:38.980 --> 01:06:40.360
+Inne integracje istnieją tylko dlatego,
+
+01:06:40.500 --> 01:06:41.000
+że pięć lat temu
+
+01:06:41.000 --> 01:06:41.860
+komunikacja punkt-punkt
+
+01:06:41.860 --> 01:06:42.960
+była jedyną dostępną opcją.
+
+01:06:43.140 --> 01:06:44.240
+To są twoi kandydaci.
+
+01:06:44.480 --> 01:06:45.020
+Nie potrzebują
+
+01:06:45.020 --> 01:06:46.500
+charakterystyki wydajności rest.
+
+01:06:46.640 --> 01:06:47.380
+Potrzebują korzyści
+
+01:06:47.380 --> 01:06:47.900
+z zarządzania
+
+01:06:47.900 --> 01:06:49.340
+i możliwości wyszukiwania MCP.
+
+01:06:49.520 --> 01:06:50.500
+Rozdziel te dwie grupy.
+
+01:06:50.680 --> 01:06:51.800
+Nie wycofujesz wszystkiego.
+
+01:06:52.240 --> 01:06:52.680
+Identyfikujesz,
+
+01:06:52.820 --> 01:06:54.220
+co może skorzystać na tej zmianie.
+
+01:06:54.420 --> 01:06:55.100
+Miesiąc pierwszy,
+
+01:06:55.280 --> 01:06:55.580
+drugi,
+
+01:06:55.680 --> 01:06:56.520
+czyszczenie metadanych.
+
+01:06:56.520 --> 01:06:57.260
+To właśnie tutaj
+
+01:06:57.260 --> 01:06:58.580
+większość organizacji opóźnia
+
+01:06:58.580 --> 01:06:59.440
+lub pomija pracę.
+
+01:06:59.600 --> 01:07:00.160
+Nie rób tego.
+
+01:07:00.400 --> 01:07:01.820
+Zanim pomyślisz o wdrożeniu MCP,
+
+01:07:01.940 --> 01:07:02.340
+twoje dane,
+
+01:07:02.440 --> 01:07:02.960
+a nie metadane,
+
+01:07:03.080 --> 01:07:03.980
+muszą być napisane tak,
+
+01:07:04.080 --> 01:07:05.140
+aby a i mogła je odczytać.
+
+01:07:05.300 --> 01:07:05.880
+Przejrzyj tabele,
+
+01:07:06.020 --> 01:07:06.860
+które zidentyfikowałeś
+
+01:07:06.860 --> 01:07:07.960
+jako kandydatów do MCP
+
+01:07:07.960 --> 01:07:08.540
+i upewnij się,
+
+01:07:08.660 --> 01:07:09.440
+że każde pole ma opis
+
+01:07:09.440 --> 01:07:10.500
+napisany prostym językiem.
+
+01:07:10.740 --> 01:07:11.180
+Wyjaśnij,
+
+01:07:11.320 --> 01:07:12.020
+co ono oznacza.
+
+01:07:12.260 --> 01:07:12.680
+Wyjaśnij,
+
+01:07:12.780 --> 01:07:13.580
+dlaczego istnieje.
+
+01:07:13.700 --> 01:07:15.120
+To nie są definicje techniczne.
+
+01:07:15.280 --> 01:07:16.420
+To znaczenia biznesowe.
+
+01:07:16.660 --> 01:07:17.600
+Zamiast numeru telefonu
+
+01:07:17.600 --> 01:07:18.660
+lub numeru kontaktowego PH,
+
+01:07:18.660 --> 01:07:19.660
+wpisujesz główny numer
+
+01:07:19.660 --> 01:07:20.920
+telefonu kontaktowego klienta
+
+01:07:20.920 --> 01:07:21.760
+używany do wsparcia,
+
+01:07:21.860 --> 01:07:23.220
+kontaktu i weryfikacji oszustw.
+
+01:07:23.300 --> 01:07:24.620
+Ta praca wydaje się żmudna,
+
+01:07:24.680 --> 01:07:25.500
+ponieważ taka jest.
+
+01:07:25.700 --> 01:07:27.120
+Jest również nienegocjowalna.
+
+01:07:27.320 --> 01:07:28.720
+Nie tylko oczyszczasz dokumentację.
+
+01:07:28.960 --> 01:07:29.560
+Budujesz fundament
+
+01:07:29.560 --> 01:07:30.680
+dla autonomicznych systemów,
+
+01:07:30.760 --> 01:07:31.600
+aby skutecznie wnioskować
+
+01:07:31.600 --> 01:07:32.520
+na podstawie twoich danych.
+
+01:07:32.700 --> 01:07:33.880
+Poświęć czas i zrób to dobrze.
+
+01:07:34.120 --> 01:07:35.060
+Tygodnie, które tu zainwestujesz,
+
+01:07:35.140 --> 01:07:36.100
+zapobiegają miesiącom problemów
+
+01:07:36.100 --> 01:07:36.740
+z zachowaniem agentów
+
+01:07:36.740 --> 01:07:37.560
+w dalszej części procesu.
+
+01:07:37.720 --> 01:07:38.400
+W drugim miesiącu
+
+01:07:38.400 --> 01:07:39.700
+zaprojektuj swój pierwszy serwer.
+
+01:07:39.900 --> 01:07:41.120
+Wybierz domenę niekrytyczną.
+
+01:07:41.360 --> 01:07:42.120
+Dane wsparcia są
+
+01:07:42.120 --> 01:07:43.120
+często dobrym wyborem.
+
+01:07:43.380 --> 01:07:44.440
+Analityka to kolejny.
+
+01:07:44.600 --> 01:07:45.340
+Potrzebujesz czegoś,
+
+01:07:45.400 --> 01:07:46.420
+gdzie błędy mają ograniczony
+
+01:07:46.420 --> 01:07:46.980
+promień rażenia,
+
+01:07:47.160 --> 01:07:48.520
+czegoś, gdzie możesz eksperymentować
+
+01:07:48.520 --> 01:07:50.060
+i uczyć się bez presji regulacyjnej.
+
+01:07:50.320 --> 01:07:50.800
+Zaprojektuj,
+
+01:07:50.900 --> 01:07:52.600
+co serwer MCP powinien ujawniać,
+
+01:07:52.700 --> 01:07:53.780
+a nie wszystko w tej domenie,
+
+01:07:53.900 --> 01:07:54.980
+lecz przemyślany podzbiór.
+
+01:07:55.200 --> 01:07:56.320
+Jakie możliwości agenci
+
+01:07:56.320 --> 01:07:58.080
+AI powinni autonomicznie wywoływać?
+
+01:07:58.280 --> 01:07:59.340
+Które operacje wymagają
+
+01:07:59.340 --> 01:08:00.520
+zatwierdzenia przez człowieka?
+
+01:08:00.720 --> 01:08:01.960
+Które dane są na tyle wrażliwe,
+
+01:08:02.060 --> 01:08:02.700
+że dostęp do nich
+
+01:08:02.700 --> 01:08:03.700
+powinien być ograniczony?
+
+01:08:03.920 --> 01:08:04.440
+Zapisz to.
+
+01:08:04.640 --> 01:08:05.420
+Nie buduj jeszcze.
+
+01:08:05.700 --> 01:08:06.680
+Najpierw zaprojektuj.
+
+01:08:06.680 --> 01:08:08.080
+Miesiąc drugi do trzeciego
+
+01:08:08.080 --> 01:08:09.160
+Struktura zarządzania
+
+01:08:09.160 --> 01:08:10.860
+Zanim serwer zostanie uruchomiony,
+
+01:08:11.000 --> 01:08:12.220
+musisz wdrożyć zabezpieczenia.
+
+01:08:12.440 --> 01:08:12.840
+Zdefiniuj,
+
+01:08:12.940 --> 01:08:13.980
+kto jest właścicielem serwera,
+
+01:08:14.060 --> 01:08:14.800
+kto zatwierdza zmiany,
+
+01:08:14.880 --> 01:08:15.920
+jakie przepływy pracy zatwierdzania
+
+01:08:15.920 --> 01:08:17.520
+mają zastosowanie do poszczególnych operacji.
+
+01:08:17.780 --> 01:08:18.420
+Musisz określić,
+
+01:08:18.500 --> 01:08:20.040
+jakie rejestrowanie audytu jest wymagane
+
+01:08:20.040 --> 01:08:21.740
+i jak będziesz wykrywać niewłaściwe użycie.
+
+01:08:21.960 --> 01:08:23.020
+Jeśli coś pójdzie nie tak,
+
+01:08:23.120 --> 01:08:24.360
+potrzebujesz planu reakcji.
+
+01:08:24.580 --> 01:08:25.700
+Napisz rzeczywiste zasady,
+
+01:08:25.820 --> 01:08:27.040
+a nie wytyczne aspiracyjne,
+
+01:08:27.180 --> 01:08:28.120
+egzekwowalne zasady,
+
+01:08:28.260 --> 01:08:29.520
+które Twoje zespoły wdrożą.
+
+01:08:29.520 --> 01:08:31.280
+To jest infrastruktura zarządzania,
+
+01:08:31.440 --> 01:08:33.080
+która zapobiega chaosowi w MCP.
+
+01:08:33.300 --> 01:08:34.540
+Miesiąc trzeci do czwartego
+
+01:08:34.540 --> 01:08:35.660
+Wdrożenie pilotażowe
+
+01:08:35.660 --> 01:08:37.620
+Wdroż serwer MCP w grupie pilotażowej
+
+01:08:37.620 --> 01:08:39.060
+Jeden przypadek użycia biznesowego,
+
+01:08:39.220 --> 01:08:39.720
+jeden zespół,
+
+01:08:39.860 --> 01:08:40.600
+jedno narzędzie AI.
+
+01:08:40.860 --> 01:08:42.180
+Zmierz, jakie zmiany zaszły.
+
+01:08:42.400 --> 01:08:44.240
+Ile czasu zajęło zbudowanie automatyzacji
+
+01:08:44.240 --> 01:08:45.120
+w porównaniu z użyciem
+
+01:08:45.120 --> 01:08:46.200
+niestandardowych łączników?
+
+01:08:46.420 --> 01:08:47.600
+Jakie pojawiły się problemy?
+
+01:08:47.720 --> 01:08:49.280
+Co zadziałało lepiej niż oczekiwano?
+
+01:08:49.480 --> 01:08:50.120
+Musisz zobaczyć,
+
+01:08:50.220 --> 01:08:51.160
+które mechanizmy zarządzania
+
+01:08:51.160 --> 01:08:52.060
+wymagają dostosowania.
+
+01:08:52.240 --> 01:08:53.900
+To nie jest produkcja na dużą skalę.
+
+01:08:53.900 --> 01:08:55.120
+To kontrolowana nauka.
+
+01:08:55.340 --> 01:08:56.360
+Miesiąc plus cztery
+
+01:08:56.360 --> 01:08:57.600
+Przemyślana ekspansja
+
+01:08:57.600 --> 01:08:58.900
+Gdy pilotaż się powiedzie,
+
+01:08:59.040 --> 01:09:00.000
+stopniowo rozszerzaj.
+
+01:09:00.220 --> 01:09:01.200
+Dodaj kolejną domenę,
+
+01:09:01.300 --> 01:09:02.660
+zbuduj kolejny serwer MCP,
+
+01:09:02.800 --> 01:09:04.200
+wycofaj niestandardowe łączniki,
+
+01:09:04.380 --> 01:09:05.760
+którymi teraz zarządza MCP.
+
+01:09:05.900 --> 01:09:06.640
+To nie wyścig,
+
+01:09:06.760 --> 01:09:08.240
+to ustrukturyzowana migracja.
+
+01:09:08.460 --> 01:09:09.940
+Każda nowa domena czegoś cię uczy.
+
+01:09:10.180 --> 01:09:10.940
+Każdy nowy serwer
+
+01:09:10.940 --> 01:09:11.860
+ulepsza twój schemat.
+
+01:09:12.080 --> 01:09:12.940
+Każdy wycofany łącznik
+
+01:09:12.940 --> 01:09:14.420
+zmniejsza obciążenie konserwacyjne.
+
+01:09:14.580 --> 01:09:15.820
+Harmonogram ma mniejsze znaczenie
+
+01:09:15.820 --> 01:09:16.440
+niż kolejność.
+
+01:09:16.620 --> 01:09:17.640
+Audyt, następnie poprawa metadanych,
+
+01:09:17.640 --> 01:09:18.320
+następnie projektowanie,
+
+01:09:18.400 --> 01:09:18.980
+następnie zarządzanie,
+
+01:09:19.080 --> 01:09:19.580
+następnie wdrożenie,
+
+01:09:19.580 --> 01:09:20.340
+a następnie rozbudowa.
+
+01:09:20.460 --> 01:09:21.160
+Pomijanie kroków
+
+01:09:21.160 --> 01:09:22.420
+powoduje powstawanie problemów.
+
+01:09:22.540 --> 01:09:23.220
+Pośpiech powoduje
+
+01:09:23.220 --> 01:09:24.700
+budowanie na słabych fundamentach.
+
+01:09:24.860 --> 01:09:25.740
+Zmiana strukturalna,
+
+01:09:25.820 --> 01:09:26.840
+co tak naprawdę się zmienia?
+
+01:09:27.080 --> 01:09:28.700
+Możesz zrozumieć MCP technicznie
+
+01:09:28.700 --> 01:09:29.280
+i przegapić,
+
+01:09:29.380 --> 01:09:30.400
+co tak naprawdę się zmienia.
+
+01:09:30.580 --> 01:09:32.340
+Protokół to JSO-NRPC.
+
+01:09:32.720 --> 01:09:34.120
+Architektura to hoop and spoke.
+
+01:09:34.340 --> 01:09:35.600
+Narzędzia są wykrywalne.
+
+01:09:35.800 --> 01:09:37.240
+Zarządzanie jest scentralizowane.
+
+01:09:37.520 --> 01:09:38.580
+Możesz to wszystko zrozumieć,
+
+01:09:38.660 --> 01:09:39.480
+a mimo to nie zrozumieć
+
+01:09:39.480 --> 01:09:40.440
+fundamentalnej zmiany
+
+01:09:40.440 --> 01:09:41.260
+zachodzącej u podstaw.
+
+01:09:41.520 --> 01:09:42.760
+Zmiana nie jest techniczna,
+
+01:09:42.860 --> 01:09:43.680
+lecz filozoficzna.
+
+01:09:44.000 --> 01:09:44.860
+Przez 20 lat
+
+01:09:44.860 --> 01:09:46.040
+zespoły integracyjne
+
+01:09:46.040 --> 01:09:47.400
+zadawały konkretne pytanie.
+
+01:09:47.680 --> 01:09:49.500
+Jak połączyć ten system z tamtym?
+
+01:09:49.660 --> 01:09:51.360
+To pytanie zdefiniowało pracę.
+
+01:09:51.500 --> 01:09:52.300
+Tu masz Salesforce,
+
+01:09:52.700 --> 01:09:53.980
+tam masz magazyn danych.
+
+01:09:54.220 --> 01:09:54.820
+Jak sprawić,
+
+01:09:54.920 --> 01:09:55.820
+by się komunikowały?
+
+01:09:56.020 --> 01:09:56.860
+Budujesz most,
+
+01:09:57.040 --> 01:09:57.620
+piszesz kod,
+
+01:09:57.760 --> 01:09:59.120
+który rozumie API Salesforce,
+
+01:09:59.340 --> 01:10:00.840
+rozumie schemat magazynu danych,
+
+01:10:01.020 --> 01:10:01.580
+tłumaczy je
+
+01:10:01.580 --> 01:10:02.700
+i obsługuje błędy.
+
+01:10:02.880 --> 01:10:04.260
+To jest problem integracji.
+
+01:10:04.460 --> 01:10:05.280
+To właśnie pochłaniało
+
+01:10:05.280 --> 01:10:06.160
+wysiłek inżynierów
+
+01:10:06.160 --> 01:10:07.440
+i cykle myślowe przez dekady.
+
+01:10:07.600 --> 01:10:09.140
+To pytanie jest nadal aktualne.
+
+01:10:09.360 --> 01:10:10.580
+Nadal trzeba łączyć systemy,
+
+01:10:10.660 --> 01:10:11.420
+ale nie jest to już
+
+01:10:11.420 --> 01:10:12.420
+pytanie organizacyjne.
+
+01:10:12.580 --> 01:10:14.080
+Pytanie organizacyjne się zmienia.
+
+01:10:14.300 --> 01:10:15.100
+Teraz pytanie brzmi,
+
+01:10:15.100 --> 01:10:15.980
+jakie możliwości
+
+01:10:15.980 --> 01:10:17.640
+powinien ten system udostępniać?
+
+01:10:17.740 --> 01:10:19.020
+To zupełnie inne pytanie.
+
+01:10:19.320 --> 01:10:19.960
+Nie chodzi o to,
+
+01:10:20.040 --> 01:10:20.880
+jak się połączyć.
+
+01:10:21.100 --> 01:10:21.620
+Chodzi o to,
+
+01:10:21.700 --> 01:10:22.020
+co chcę,
+
+01:10:22.180 --> 01:10:23.900
+aby inni zrobili z tym systemem.
+
+01:10:24.080 --> 01:10:24.440
+Nie o to,
+
+01:10:24.520 --> 01:10:25.960
+co technicznie mogę umożliwić,
+
+01:10:26.100 --> 01:10:26.500
+ale o to,
+
+01:10:26.600 --> 01:10:27.780
+co powinno być możliwe.
+
+01:10:27.980 --> 01:10:28.380
+Nie o to,
+
+01:10:28.520 --> 01:10:29.380
+jak napisać kod,
+
+01:10:29.520 --> 01:10:31.140
+ale jak wygląda jego powierzchnia.
+
+01:10:31.320 --> 01:10:33.400
+To nie jest semantyczna gra słów.
+
+01:10:33.440 --> 01:10:34.600
+To strukturalna zmiana
+
+01:10:34.600 --> 01:10:36.340
+w sposobie myślenia o problemie.
+
+01:10:36.580 --> 01:10:37.120
+Kiedy pytasz,
+
+01:10:37.220 --> 01:10:38.000
+jak się połączyć,
+
+01:10:38.160 --> 01:10:39.960
+myślisz o komunikacji punkt punkt.
+
+01:10:40.400 --> 01:10:41.760
+Rozwiązujesz konkretny problem.
+
+01:10:41.980 --> 01:10:42.640
+Piszesz kod.
+
+01:10:42.900 --> 01:10:43.740
+Budujesz most.
+
+01:10:43.740 --> 01:10:45.620
+Kod rozwiązuje konkretny problem,
+
+01:10:45.620 --> 01:10:46.860
+a potem jesteś gotowy,
+
+01:10:46.980 --> 01:10:48.400
+aż pojawi się kolejny problem.
+
+01:10:48.640 --> 01:10:50.040
+To podejście optymalizuje
+
+01:10:50.040 --> 01:10:51.820
+szybkość poszczególnych rozwiązań.
+
+01:10:52.000 --> 01:10:53.260
+Koncentruje się na szybkości
+
+01:10:53.260 --> 01:10:54.240
+bieżącego zadania
+
+01:10:54.240 --> 01:10:55.380
+i budowaniu łącznika.
+
+01:10:55.640 --> 01:10:56.400
+Ale kiedy pytasz,
+
+01:10:56.540 --> 01:10:58.160
+co ten system powinien ujawniać,
+
+01:10:58.300 --> 01:10:59.360
+myślisz o platformach.
+
+01:10:59.560 --> 01:11:00.800
+Projektujesz powierzchnię.
+
+01:11:01.020 --> 01:11:01.720
+Myślisz o wszystkich
+
+01:11:01.720 --> 01:11:02.880
+potencjalnych konsumentach
+
+01:11:02.880 --> 01:11:03.220
+i o tym,
+
+01:11:03.360 --> 01:11:03.980
+jakie ograniczenia
+
+01:11:03.980 --> 01:11:04.960
+powinny być widoczne.
+
+01:11:05.240 --> 01:11:05.760
+Decydujesz,
+
+01:11:05.900 --> 01:11:07.140
+co powinno być bezpieczne,
+
+01:11:07.260 --> 01:11:07.640
+a co nie.
+
+01:11:07.880 --> 01:11:08.900
+Myślisz o zarządzaniu
+
+01:11:08.900 --> 01:11:09.760
+i wykrywalności.
+
+01:11:10.000 --> 01:11:11.140
+To podejście optymalizuje
+
+01:11:11.140 --> 01:11:12.740
+pod kątem zrównoważonego rozwoju.
+
+01:11:12.740 --> 01:11:13.880
+Koncentruje się na możliwości
+
+01:11:13.880 --> 01:11:14.540
+ponownego użycia
+
+01:11:14.540 --> 01:11:15.840
+i umożliwieniu systemowi ewolucji
+
+01:11:15.840 --> 01:11:17.180
+bez psucia wszystkiego w dół strumienia.
+
+01:11:17.340 --> 01:11:18.960
+Te pytania dają różne rezultaty.
+
+01:11:19.180 --> 01:11:19.780
+Pierwsze pytanie
+
+01:11:19.780 --> 01:11:20.520
+generuje zbiór
+
+01:11:20.520 --> 01:11:21.800
+niestandardowych łączników.
+
+01:11:22.060 --> 01:11:23.020
+Każdy z nich rozwiązuje
+
+01:11:23.020 --> 01:11:23.600
+jeden problem.
+
+01:11:23.860 --> 01:11:24.540
+Każdy z nich osadza
+
+01:11:24.540 --> 01:11:25.500
+sposób myślenia osoby,
+
+01:11:25.660 --> 01:11:26.320
+która go stworzyła.
+
+01:11:26.500 --> 01:11:27.320
+Każdy z nich radzi sobie
+
+01:11:27.320 --> 01:11:28.360
+z błędami na swój sposób.
+
+01:11:28.620 --> 01:11:29.560
+Każdy z nich implementuje
+
+01:11:29.560 --> 01:11:30.540
+zabezpieczenia inaczej.
+
+01:11:30.780 --> 01:11:32.180
+Razem tworzą one mozaikę.
+
+01:11:32.360 --> 01:11:33.720
+Działa, ale nie jest spójna,
+
+01:11:33.860 --> 01:11:34.780
+nie jest kontrolowana,
+
+01:11:34.940 --> 01:11:35.920
+nie jest zrównoważona
+
+01:11:35.920 --> 01:11:36.600
+w dużej skali.
+
+01:11:36.880 --> 01:11:37.500
+Drugie pytanie
+
+01:11:37.500 --> 01:11:38.600
+generuje platformy,
+
+01:11:38.700 --> 01:11:40.040
+zaprojektowane powierzchnie,
+
+01:11:40.220 --> 01:11:40.980
+wyraźne granice,
+
+01:11:41.120 --> 01:11:41.840
+świadome wybory
+
+01:11:41.840 --> 01:11:42.680
+dotyczące tego,
+
+01:11:42.860 --> 01:11:43.880
+co jest dostępne,
+
+01:11:43.980 --> 01:11:45.460
+a co nie spójne zarządzanie.
+
+01:11:45.700 --> 01:11:46.420
+Wymaga to bardziej
+
+01:11:46.420 --> 01:11:47.440
+wstępnego myślenia,
+
+01:11:47.580 --> 01:11:48.900
+ale wyniki są skalowalne,
+
+01:11:49.040 --> 01:11:49.720
+wynik ewoluuje,
+
+01:11:49.860 --> 01:11:50.960
+wynik można kontrolować.
+
+01:11:51.140 --> 01:11:52.340
+MCP nie wymusza tej zmiany,
+
+01:11:52.400 --> 01:11:53.080
+ale ją umożliwia,
+
+01:11:53.140 --> 01:11:54.520
+umożliwiając udostępnianie narzędzi
+
+01:11:54.520 --> 01:11:55.140
+za pośrednictwem
+
+01:11:55.140 --> 01:11:56.080
+standardowego protokołu,
+
+01:11:56.160 --> 01:11:56.780
+który może wykryć
+
+01:11:56.780 --> 01:11:57.660
+sztuczna inteligencja.
+
+01:11:57.820 --> 01:11:58.980
+MCP usuwa ograniczenia,
+
+01:11:59.140 --> 01:11:59.640
+które sprawiały,
+
+01:11:59.760 --> 01:12:00.680
+że połączenia punkt-punkt
+
+01:12:00.680 --> 01:12:01.580
+wydawały się konieczne.
+
+01:12:01.580 --> 01:12:02.580
+Wcześniej potrzebne było
+
+01:12:02.580 --> 01:12:03.440
+niestandardowe kodowanie
+
+01:12:03.440 --> 01:12:04.300
+dla każdego połączenia,
+
+01:12:04.420 --> 01:12:05.300
+ponieważ każdy konsument
+
+01:12:05.300 --> 01:12:05.740
+był inny
+
+01:12:05.740 --> 01:12:06.400
+i każdy konsument
+
+01:12:06.400 --> 01:12:07.200
+miał inne wymagania,
+
+01:12:07.400 --> 01:12:08.540
+ale dzięki automatyzacji MCP
+
+01:12:08.540 --> 01:12:09.460
+i A i wielu konsumentów
+
+01:12:09.460 --> 01:12:10.180
+może uzyskać dostęp
+
+01:12:10.180 --> 01:12:10.920
+do tych samych narzędzi
+
+01:12:10.920 --> 01:12:11.480
+za pośrednictwem
+
+01:12:11.480 --> 01:12:12.400
+standardowego interfejsu.
+
+01:12:12.520 --> 01:12:12.960
+To sprawia,
+
+01:12:13.100 --> 01:12:14.000
+że myślenie platformowe
+
+01:12:14.000 --> 01:12:14.680
+jest praktyczne.
+
+01:12:14.860 --> 01:12:16.200
+Organizacje odnoszące sukcesy
+
+01:12:16.200 --> 01:12:17.100
+dzięki MCP to te,
+
+01:12:17.200 --> 01:12:18.100
+które świadomie dokonują
+
+01:12:18.100 --> 01:12:19.040
+tej zmiany mentalnej.
+
+01:12:19.200 --> 01:12:20.240
+Nie wdrażają MCP
+
+01:12:20.240 --> 01:12:21.020
+jako zamiennika
+
+01:12:21.020 --> 01:12:22.280
+niestandardowych łączników.
+
+01:12:22.520 --> 01:12:23.520
+Wdrażają MCP
+
+01:12:23.520 --> 01:12:24.980
+jako inny sposób myślenia
+
+01:12:24.980 --> 01:12:25.740
+o integracji.
+
+01:12:26.000 --> 01:12:27.200
+Zadają inne pytania.
+
+01:12:27.420 --> 01:12:28.500
+Projektują powierzchnię
+
+01:12:28.500 --> 01:12:29.780
+zamiast budować mosty.
+
+01:12:30.000 --> 01:12:30.600
+Dlatego nie można
+
+01:12:30.600 --> 01:12:31.940
+po prostu przykręcić MCP
+
+01:12:31.940 --> 01:12:32.580
+do istniejącej
+
+01:12:32.580 --> 01:12:33.900
+infrastruktury integracyjnej
+
+01:12:33.900 --> 01:12:35.040
+i oczekiwać sukcesu.
+
+01:12:35.200 --> 01:12:36.300
+Integracja techniczna
+
+01:12:36.300 --> 01:12:36.900
+jest łatwa.
+
+01:12:37.100 --> 01:12:38.420
+Podłącz złącze i gotowe,
+
+01:12:38.660 --> 01:12:39.560
+ale zmiana sposobu
+
+01:12:39.560 --> 01:12:40.580
+myślenia jest trudna.
+
+01:12:40.820 --> 01:12:41.480
+Wymaga od Ciebie
+
+01:12:41.480 --> 01:12:42.260
+innego spojrzenia
+
+01:12:42.260 --> 01:12:43.180
+na Twoje systemy.
+
+01:12:43.360 --> 01:12:44.380
+Musisz zadać sobie pytanie,
+
+01:12:44.380 --> 01:12:45.120
+jakie możliwości
+
+01:12:45.120 --> 01:12:46.020
+chcesz udostępnić,
+
+01:12:46.100 --> 01:12:46.700
+a nie tylko to,
+
+01:12:46.860 --> 01:12:48.060
+czego potrzebujesz do połączenia.
+
+01:12:48.320 --> 01:12:49.620
+Musisz myśleć o zarządzaniu
+
+01:12:49.620 --> 01:12:50.560
+i granicach jawnie,
+
+01:12:50.700 --> 01:12:51.460
+a nie domyślnie.
+
+01:12:51.680 --> 01:12:52.480
+Musisz projektować
+
+01:12:52.480 --> 01:12:53.740
+pod kątem wykrywalności,
+
+01:12:53.940 --> 01:12:55.240
+a nie tylko funkcjonalności.
+
+01:12:55.620 --> 01:12:56.100
+Organizacje,
+
+01:12:56.300 --> 01:12:57.320
+które traktują MCP
+
+01:12:57.320 --> 01:12:58.780
+jako techniczną implementację,
+
+01:12:58.920 --> 01:12:59.720
+ponoszą porażkę.
+
+01:12:59.940 --> 01:13:00.500
+Wdrażają ją,
+
+01:13:00.620 --> 01:13:01.760
+czerpią z niej pewne korzyści,
+
+01:13:01.900 --> 01:13:02.660
+ale nie odblokowują
+
+01:13:02.660 --> 01:13:03.540
+wzrostu prędkości,
+
+01:13:03.620 --> 01:13:04.420
+ponieważ nie dokonały
+
+01:13:04.420 --> 01:13:05.320
+zmiany koncepcyjnej.
+
+01:13:05.560 --> 01:13:06.060
+Organizacje,
+
+01:13:06.240 --> 01:13:06.900
+które traktują to
+
+01:13:06.900 --> 01:13:08.180
+jako zmianę sposobu myślenia,
+
+01:13:08.300 --> 01:13:09.380
+jako fundamentalną zmianę
+
+01:13:09.380 --> 01:13:10.680
+w sposobie działania integracji,
+
+01:13:10.680 --> 01:13:11.740
+to te, które osiągają
+
+01:13:11.740 --> 01:13:12.940
+nieproporcjonalne korzyści.
+
+01:13:13.180 --> 01:13:14.160
+Nie chodzi o protokół,
+
+01:13:14.320 --> 01:13:15.620
+ale o model, o przyszłość.
+
+01:13:16.080 --> 01:13:17.240
+Co MCP oznacza
+
+01:13:17.240 --> 01:13:18.940
+dla integracji przedsiębiorstw?
+
+01:13:18.940 --> 01:13:20.440
+Droga naprzód jest widoczna,
+
+01:13:20.660 --> 01:13:21.220
+nie jest pewna,
+
+01:13:21.260 --> 01:13:22.620
+ponieważ nic nigdy nie jest pewne,
+
+01:13:22.700 --> 01:13:23.520
+ale kierunek liczy się
+
+01:13:23.520 --> 01:13:24.060
+o wiele bardziej
+
+01:13:24.060 --> 01:13:25.180
+niż szybkość w tej chwili.
+
+01:13:25.400 --> 01:13:26.460
+Integracja niestandardowa,
+
+01:13:26.520 --> 01:13:27.060
+jaką znamy,
+
+01:13:27.140 --> 01:13:27.760
+dobiega końca.
+
+01:13:27.900 --> 01:13:28.460
+To nie stanie się
+
+01:13:28.460 --> 01:13:29.260
+za 6 miesięcy,
+
+01:13:29.360 --> 01:13:30.380
+a może nawet za 2 lata,
+
+01:13:30.540 --> 01:13:30.900
+ale model,
+
+01:13:31.020 --> 01:13:31.960
+który przez dwie dekady
+
+01:13:31.960 --> 01:13:32.880
+organizował sposób,
+
+01:13:32.980 --> 01:13:34.300
+w jaki firmy łączyły systemy,
+
+01:13:34.380 --> 01:13:35.000
+dobiega końca.
+
+01:13:35.180 --> 01:13:36.380
+Prawdziwe pytanie nie brzmi,
+
+01:13:36.380 --> 01:13:37.620
+czy ta zmiana nastąpi,
+
+01:13:37.760 --> 01:13:38.880
+ale jak szybko nastąpi
+
+01:13:38.880 --> 01:13:39.900
+i kto zostanie w tyle.
+
+01:13:40.140 --> 01:13:41.640
+W ciągu 3-5 lat MCP
+
+01:13:41.640 --> 01:13:43.000
+stanie się domyślnym sposobem,
+
+01:13:43.080 --> 01:13:44.240
+w jaki sztuczna inteligencja
+
+01:13:44.240 --> 01:13:45.000
+uzyskuje dostęp
+
+01:13:45.000 --> 01:13:46.140
+do danych przedsiębiorstwa.
+
+01:13:46.360 --> 01:13:47.080
+Nie będzie wyjątkiem
+
+01:13:47.080 --> 01:13:47.860
+ani innowacyjnym
+
+01:13:47.860 --> 01:13:48.680
+projektem pobocznym,
+
+01:13:48.800 --> 01:13:49.720
+lecz domyślną warstwą
+
+01:13:49.720 --> 01:13:50.440
+infrastruktury,
+
+01:13:50.520 --> 01:13:51.280
+na której opiera się
+
+01:13:51.280 --> 01:13:52.180
+każdy nowy przypadek
+
+01:13:52.180 --> 01:13:53.500
+użycia sztucznej inteligencji.
+
+01:13:53.720 --> 01:13:54.720
+Organizacje przestaną
+
+01:13:54.720 --> 01:13:55.740
+postrzegać integrację
+
+01:13:55.740 --> 01:13:56.700
+jako serię połączeń
+
+01:13:56.700 --> 01:13:57.260
+punkt-punkt,
+
+01:13:57.440 --> 01:13:58.560
+a zaczną postrzegać ją
+
+01:13:58.560 --> 01:13:59.760
+jako platformę możliwości.
+
+01:14:00.040 --> 01:14:00.900
+Firmy, które podejmą
+
+01:14:00.900 --> 01:14:01.540
+działania wcześniej,
+
+01:14:01.700 --> 01:14:02.580
+zakończą konsolidację,
+
+01:14:02.700 --> 01:14:03.220
+podczas gdy te,
+
+01:14:03.340 --> 01:14:03.880
+które zwlekały,
+
+01:14:03.980 --> 01:14:04.660
+nadal będą musiały
+
+01:14:04.660 --> 01:14:05.800
+zarządzać chaotyczną hybrydą
+
+01:14:05.800 --> 01:14:06.840
+niestandardowych konektorów
+
+01:14:06.840 --> 01:14:07.920
+i interfejsów API REST.
+
+01:14:08.040 --> 01:14:09.020
+To nie jest przepowiednia,
+
+01:14:09.120 --> 01:14:10.020
+to po prostu śledzenie
+
+01:14:10.020 --> 01:14:10.760
+nieuniknionego.
+
+01:14:10.960 --> 01:14:11.640
+Siły ekonomiczne
+
+01:14:11.640 --> 01:14:12.480
+napędzające te zmiany
+
+01:14:12.480 --> 01:14:13.520
+mają charakter strukturalny,
+
+01:14:13.580 --> 01:14:13.960
+co oznacza,
+
+01:14:14.040 --> 01:14:14.740
+że po prostu nie da się
+
+01:14:14.740 --> 01:14:15.340
+utrzymać setek
+
+01:14:15.340 --> 01:14:16.280
+niestandardowych konektorów
+
+01:14:16.280 --> 01:14:17.160
+w ramach struktury kosztów
+
+01:14:17.160 --> 01:14:18.580
+tworzonej przez sztuczną inteligencję.
+
+01:14:18.740 --> 01:14:19.360
+Nie da się utrzymać
+
+01:14:19.360 --> 01:14:20.040
+konkurencyjności,
+
+01:14:20.160 --> 01:14:21.000
+jeśli każdy nowy projekt
+
+01:14:21.000 --> 01:14:21.880
+sztucznej inteligencji
+
+01:14:21.880 --> 01:14:22.720
+wymaga 8 tygodni
+
+01:14:22.720 --> 01:14:23.540
+prac integracyjnych,
+
+01:14:23.600 --> 01:14:24.440
+podczas gdy konkurencja
+
+01:14:24.440 --> 01:14:25.480
+wdraża je w ciągu kilku dni.
+
+01:14:25.700 --> 01:14:26.460
+Zarządzanie dostępem
+
+01:14:26.460 --> 01:14:27.100
+do danych opartych
+
+01:14:27.100 --> 01:14:28.060
+na sztucznej inteligencji
+
+01:14:28.060 --> 01:14:28.840
+staje się niemożliwe,
+
+01:14:28.940 --> 01:14:29.520
+gdy dostęp ten
+
+01:14:29.520 --> 01:14:30.120
+jest rozproszony
+
+01:14:30.120 --> 01:14:31.080
+w połączeniach punkt-punkt,
+
+01:14:31.220 --> 01:14:32.380
+których nikt w pełni nie rozumie.
+
+01:14:32.580 --> 01:14:33.460
+Stary model zawodzi
+
+01:14:33.460 --> 01:14:34.580
+pod wpływem dużej skali,
+
+01:14:34.660 --> 01:14:36.060
+a organizacje będą migrować,
+
+01:14:36.180 --> 01:14:36.560
+bo muszą,
+
+01:14:36.640 --> 01:14:37.580
+a nie dlatego, że chcą.
+
+01:14:37.800 --> 01:14:38.780
+Przewaga konkurencyjna
+
+01:14:38.780 --> 01:14:39.660
+trafia do zespołów,
+
+01:14:39.780 --> 01:14:40.300
+które wcześniej
+
+01:14:40.300 --> 01:14:41.720
+i celowo dokonają tej zmiany.
+
+01:14:41.840 --> 01:14:42.520
+Te organizacje
+
+01:14:42.520 --> 01:14:44.040
+nie toną w długach integracyjnych,
+
+01:14:44.100 --> 01:14:44.960
+ponieważ są zajęte
+
+01:14:44.960 --> 01:14:46.460
+budowaniem możliwości platformy.
+
+01:14:46.680 --> 01:14:47.460
+Mierzą tempo nowych
+
+01:14:47.460 --> 01:14:48.300
+automatyzacji,
+
+01:14:48.400 --> 01:14:49.140
+a i w tygodniach,
+
+01:14:49.220 --> 01:14:49.980
+a nie miesiącach.
+
+01:14:50.140 --> 01:14:51.200
+Wdrażają analizy w tempie,
+
+01:14:57.100 --> 01:14:58.020
+i choć maruderzy
+
+01:14:58.020 --> 01:14:58.520
+mogą w końcu
+
+01:14:58.520 --> 01:14:59.360
+nadrobić zaległości,
+
+01:14:59.480 --> 01:14:59.940
+do tego czasu
+
+01:14:59.940 --> 01:15:00.840
+luka będzie już duża.
+
+01:15:00.960 --> 01:15:01.660
+Co więc stanie się
+
+01:15:01.660 --> 01:15:02.160
+z firmami,
+
+01:15:02.300 --> 01:15:03.120
+które się nie przeniosą?
+
+01:15:03.320 --> 01:15:03.840
+Nie znikną,
+
+01:15:03.940 --> 01:15:05.340
+ale zostaną poważnie ograniczone
+
+01:15:05.340 --> 01:15:06.840
+przez własny brak przepustowości.
+
+01:15:07.080 --> 01:15:07.840
+Będą spędzać czas
+
+01:15:07.840 --> 01:15:08.400
+na utrzymywaniu
+
+01:15:08.400 --> 01:15:09.280
+starej infrastruktury
+
+01:15:09.280 --> 01:15:09.740
+i budowaniu
+
+01:15:09.740 --> 01:15:10.700
+niestandardowych łączników
+
+01:15:10.700 --> 01:15:11.860
+dla każdego nowego problemu,
+
+01:15:11.920 --> 01:15:12.560
+który się pojawi.
+
+01:15:12.680 --> 01:15:13.640
+Podczas gdy będą czekać
+
+01:15:13.640 --> 01:15:14.560
+miesiącami na zakończenie
+
+01:15:14.560 --> 01:15:15.380
+pojedynczego projektu
+
+01:15:15.380 --> 01:15:16.060
+automatyzacji,
+
+01:15:16.180 --> 01:15:17.660
+ich konkurenci będą eksperymentować
+
+01:15:17.660 --> 01:15:18.660
+i uczyć się każdego dnia.
+
+01:15:18.820 --> 01:15:20.080
+To tempo eksperymentowania
+
+01:15:20.080 --> 01:15:20.560
+z czasem
+
+01:15:27.100 --> 01:15:28.900
+Ta zmiana jest nieunikniona,
+
+01:15:29.000 --> 01:15:30.200
+ponieważ równanie ekonomiczne
+
+01:15:30.200 --> 01:15:30.860
+się przechyliło.
+
+01:15:31.020 --> 01:15:31.580
+Nie chodzi o to,
+
+01:15:31.720 --> 01:15:32.780
+że MCP jest idealne,
+
+01:15:32.840 --> 01:15:33.840
+a niestandardowa integracja
+
+01:15:33.840 --> 01:15:34.260
+jest zła.
+
+01:15:34.400 --> 01:15:34.760
+Chodzi o to,
+
+01:15:34.880 --> 01:15:35.620
+że struktura kosztów
+
+01:15:35.620 --> 01:15:36.240
+uległa zmianie.
+
+01:15:36.420 --> 01:15:37.860
+Organizacje na konkurencyjnych rynkach
+
+01:15:37.860 --> 01:15:38.580
+muszą się zmienić,
+
+01:15:38.700 --> 01:15:39.400
+inaczej przegrają.
+
+01:15:39.560 --> 01:15:40.440
+To jest mechanizm,
+
+01:15:40.560 --> 01:15:41.080
+który tu działa.
+
+01:15:41.320 --> 01:15:42.340
+Musimy również przyjrzeć się,
+
+01:15:42.440 --> 01:15:43.500
+jak dostawcy się konwergują.
+
+01:15:43.680 --> 01:15:44.820
+Entropic nie stworzył MCP,
+
+01:15:44.920 --> 01:15:45.540
+ponieważ miał problem
+
+01:15:45.540 --> 01:15:46.620
+z interfejsami API REST.
+
+01:15:46.800 --> 01:15:47.200
+Zbudował go,
+
+01:15:47.280 --> 01:15:48.040
+ponieważ widział przyszłość,
+
+01:15:48.120 --> 01:15:48.780
+w której agenci AI
+
+01:15:48.780 --> 01:15:49.420
+są autonomiczni
+
+01:15:49.420 --> 01:15:49.860
+i potrzebują
+
+01:15:49.860 --> 01:15:50.700
+ujednoliconego sposobu
+
+01:15:50.700 --> 01:15:52.040
+komunikacji z systemami korporacyjnymi.
+
+01:15:52.200 --> 01:15:53.720
+OpenAI, Google, Microsoft
+
+01:15:53.720 --> 01:15:54.340
+i AWS
+
+01:15:54.340 --> 01:15:55.180
+widzą to samo.
+
+01:15:55.380 --> 01:15:56.180
+Cała branża AI
+
+01:15:56.180 --> 01:15:57.480
+zmierza w kierunku MCP
+
+01:15:57.480 --> 01:15:58.820
+jako warstwy integracyjnej
+
+01:15:58.820 --> 01:15:59.460
+na przyszłość.
+
+01:15:59.640 --> 01:16:00.720
+Ten konsensus sprawia,
+
+01:16:00.920 --> 01:16:02.380
+że jakikolwiek indywidualny opór
+
+01:16:02.380 --> 01:16:03.180
+jest nieistotny,
+
+01:16:03.260 --> 01:16:04.400
+ponieważ pociąg już jedzie.
+
+01:16:04.620 --> 01:16:05.580
+Możesz do niego dołączyć
+
+01:16:05.580 --> 01:16:07.120
+lub zostać przez niego przejechany.
+
+01:16:07.320 --> 01:16:08.640
+Liderzy, którzy to rozumieją,
+
+01:16:08.740 --> 01:16:10.260
+podejmują teraz inne decyzje.
+
+01:16:10.460 --> 01:16:11.580
+Nie debatują nad przejściem
+
+01:16:11.580 --> 01:16:12.540
+na platformę MCP,
+
+01:16:12.660 --> 01:16:13.800
+ale zajęci są planowaniem
+
+01:16:13.800 --> 01:16:14.580
+samej migracji.
+
+01:16:14.820 --> 01:16:15.720
+Szkolą swoje zespoły
+
+01:16:15.720 --> 01:16:16.640
+i akceptują fakt,
+
+01:16:16.640 --> 01:16:17.820
+że jest to konieczna praca
+
+01:16:17.820 --> 01:16:18.740
+nad infrastrukturą,
+
+01:16:18.860 --> 01:16:20.020
+a nie opcjonalna innowacja.
+
+01:16:20.200 --> 01:16:21.280
+To podejście zmienia wszystko
+
+01:16:21.280 --> 01:16:22.540
+od sposobu alokacji zasobów
+
+01:16:22.540 --> 01:16:23.780
+przez zatrudnianych pracowników
+
+01:16:23.780 --> 01:16:24.820
+po to, gdzie inwestują.
+
+01:16:25.060 --> 01:16:26.000
+Dataverse MCP
+
+01:16:26.000 --> 01:16:27.080
+to nie koniec integracji.
+
+01:16:27.260 --> 01:16:28.620
+To koniec niestandardowej integracji
+
+01:16:28.620 --> 01:16:29.640
+jako domyślnego sposobu
+
+01:16:29.640 --> 01:16:30.560
+rozwiązywania problemów.
+
+01:16:30.660 --> 01:16:32.200
+To właśnie ta różnica ma znaczenie.
+
+01:16:32.460 --> 01:16:33.520
+Przez ostatnie 20 lat
+
+01:16:33.520 --> 01:16:34.500
+integracja oznaczała
+
+01:16:34.500 --> 01:16:35.080
+pisanie kodu
+
+01:16:35.080 --> 01:16:35.920
+i tworzenie raperów
+
+01:16:35.920 --> 01:16:37.000
+dla konkretnych problemów.
+
+01:16:37.180 --> 01:16:38.500
+Model ten spełniał swoje zadanie,
+
+01:16:38.620 --> 01:16:39.560
+gdy zmiany były powolne,
+
+01:16:39.640 --> 01:16:40.500
+a skala ograniczona,
+
+01:16:40.620 --> 01:16:41.600
+ale ta era się skończyła.
+
+01:16:41.600 --> 01:16:43.360
+Przechodzisz od statycznych punktów końcowych
+
+01:16:43.360 --> 01:16:44.380
+do odkrywania kontekstu
+
+01:16:44.380 --> 01:16:45.280
+opartego na intencji.
+
+01:16:45.440 --> 01:16:46.720
+Przechodzisz od budowania mostów
+
+01:16:46.720 --> 01:16:47.660
+do projektowania platform.
+
+01:16:47.960 --> 01:16:49.000
+Przechodzisz od rozwiązywania
+
+01:16:49.000 --> 01:16:49.900
+jednorazowych problemów
+
+01:16:49.900 --> 01:16:51.540
+do budowania zrównoważonej infrastruktury.
+
+01:16:51.680 --> 01:16:52.820
+Ta zmiana wymaga od Ciebie
+
+01:16:52.820 --> 01:16:53.840
+trzech konkretnych rzeczy.
+
+01:16:54.060 --> 01:16:54.400
+Po pierwsze,
+
+01:16:54.560 --> 01:16:55.440
+musisz przeprowadzić audyt
+
+01:16:55.440 --> 01:16:56.440
+niestandardowych łączników,
+
+01:16:56.560 --> 01:16:57.040
+aby sprawdzić,
+
+01:16:57.160 --> 01:16:58.260
+które z nich faktycznie nadają się
+
+01:16:58.260 --> 01:16:59.120
+do platformy MCP.
+
+01:16:59.240 --> 01:16:59.660
+Po drugie,
+
+01:16:59.820 --> 01:17:01.260
+musisz ulepszyć swoje metadane
+
+01:17:01.260 --> 01:17:02.380
+Dataverse już teraz,
+
+01:17:02.520 --> 01:17:03.680
+zanim cokolwiek wdrożysz.
+
+01:17:03.880 --> 01:17:04.420
+Twórz opisy,
+
+01:17:04.580 --> 01:17:05.620
+które sztuczna inteligencja
+
+01:17:05.620 --> 01:17:06.700
+będzie w stanie zrozumieć,
+
+01:17:06.800 --> 01:17:07.880
+aby Twoja struktura danych
+
+01:17:07.880 --> 01:17:08.560
+była zrozumiała
+
+01:17:08.560 --> 01:17:09.820
+dla systemu autonomicznego.
+
+01:17:10.000 --> 01:17:10.440
+Po trzecie,
+
+01:17:10.560 --> 01:17:12.340
+zaprojektuj swój pierwszy serwer MCP
+
+01:17:12.340 --> 01:17:13.360
+z przemyślanym planem.
+
+01:17:13.540 --> 01:17:14.580
+Zacznij od małych kroków,
+
+01:17:14.720 --> 01:17:15.480
+wyciągnij wnioski,
+
+01:17:15.580 --> 01:17:16.460
+a następnie skaluj.
+
+01:17:16.620 --> 01:17:17.420
+Nie wdrażaj od razu,
+
+01:17:17.520 --> 01:17:18.060
+mając nadzieję,
+
+01:17:18.280 --> 01:17:19.400
+że zarządzanie przyjdzie później.
+
+01:17:19.660 --> 01:17:20.960
+Musisz uwzględnić zarządzanie
+
+01:17:20.960 --> 01:17:22.260
+we wdrożeniu od pierwszego dnia.
+
+01:17:22.500 --> 01:17:24.020
+Przyszłość integracji przedsiębiorstw
+
+01:17:24.020 --> 01:17:25.200
+jest oparta na intencjach,
+
+01:17:25.320 --> 01:17:26.640
+kontrolowana i standaryzowana.
+
+01:17:26.900 --> 01:17:28.440
+Dataverse MCP to narzędzie,
+
+01:17:28.600 --> 01:17:29.520
+które Ci w tym pomoże.

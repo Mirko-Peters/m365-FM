@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-18
 topics: [ediscovery, purview]
+video: E4JnKzsY7xA
+video_title: "Microsoft Purview eDiscovery: The Ultimate Beginner's Guide"
+video_date: 2026-11-01
 keypoints:
   - "eDiscovery in Microsoft Purview searches Exchange Online, Teams, Microsoft 365 Groups, OneDrive, SharePoint and Viva Engage, then lets you hold, review and export the content."
   - "Cases are the central unit. A case holds the searches, holds and review sets for one investigation, and its members control who can see them."

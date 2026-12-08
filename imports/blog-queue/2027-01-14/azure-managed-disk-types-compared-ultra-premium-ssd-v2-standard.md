@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-14
 topics: [azure-disk-storage, azure-virtual-machines]
+video: nOcg5GvGlbs
+video_title: "Azure Disk Storage Explained: Choose the Right Tier & Save Money"
+video_date: 2026-10-31
 keypoints:
   - "Azure has five managed disk types: Ultra Disk, Premium SSD v2, Premium SSD, Standard SSD and Standard HDD."
   - "Ultra Disk and Premium SSD v2 cannot be used as OS disks; Premium SSD and Standard SSD can."

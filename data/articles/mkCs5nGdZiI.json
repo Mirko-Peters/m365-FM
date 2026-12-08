@@ -1,0 +1,135 @@
+{
+ "en": {
+  "html": "<p>If you have ever spotted a button labeled \"Skills\" or \"Create skill\" in a Microsoft menu and wondered what it actually does, you are not alone. Is it a chatbot? A template? A kind of automation? The confusion is understandable, because Microsoft uses different names for closely related ideas depending on the product.</p>\n<p>This guide explains what a Copilot Skill is, where you can create one, and how to build your first skill step by step. You will also learn what separates a good skill from a bad one, and how skills relate to instructions and workflows.</p>\n\n<h2>What Is a Copilot Skill?</h2>\n<p>The simplest definition: a Copilot Skill is a <strong>reusable set of instructions for AI</strong>. Think of it as a job description for a temporary helper. You would not just tell a new colleague to \"get some work done.\" You would name the task, the schedule, the expected result, and the rules to follow. A skill does exactly that for Copilot.</p>\n<p>When you create a skill, you give Copilot three things:</p>\n<ol>\n<li><strong>A name</strong> for the skill.</li>\n<li><strong>A description</strong> that tells Copilot when to trigger it, for example \"this task fits this skill.\"</li>\n<li><strong>The instructions</strong> themselves: the step-by-step process the AI should follow.</li>\n</ol>\n<p>A skill is not a chatbot you sit down and talk to. It is a specialist that activates only when needed. You do not switch it on or off. Copilot checks your request, looks for a matching skill, and runs it automatically when it finds one.</p>\n<p>A good analogy is a recipe card: the same ingredients and the same steps produce the same result every time. Write the instructions once, and every time Copilot runs the skill you get a consistent, repeatable, structured output without guesswork.</p>\n\n<h2>Why the Naming Is Confusing: Agents, Skills, and Where They Live</h2>\n<p>Microsoft has placed skills in several locations, and the terminology shifts between them. In Copilot Chat, the concept appears as agents. In Copilot, the term is skills. In Copilot Studio, they are also called skills, but with a slightly different meaning. The underlying concept is the same, only the packaging changes.</p>\n<p>Where you build a skill determines how much control you have and how easy the setup is. There are three places to create and manage skills.</p>\n\n<h3>Copilot Chat (Agent Builder)</h3>\n<p>This is the easiest route. You describe in plain language what you want: name, description, instructions, everything. Copilot builds the skill for you with no code and no Markdown. You simply speak, and it is created.</p>\n\n<h3>Copilot Studio</h3>\n<p>This is the platform for developers who need more direct control. Skills here exist as MD files, which are plain text files with formatting that contain instructions and workflows. You can open and edit them directly and even add Python scripts. It is more powerful, but also more work.</p>\n\n<h3>Copilot Cowork</h3>\n<p>Cowork skills are also MD files, but they live in your OneDrive in a fixed folder structure: Documents, then Cowork, then Skills. You can write a skill as plain text and upload it, or use Cowork's built-in tools. After creation, Cowork even runs a quality check to test whether your instructions are clear enough.</p>\n\n<p>All three environments follow the same core concept: instructions, a trigger, and an output format. In short, Copilot Chat is \"describe and go,\" Copilot Studio is \"build and control,\" and Copilot Cowork is like borrowing a colleague for a specific task: you describe the process once and it runs repeatedly in the background.</p>\n\n<h2>Building Your First Skill in Copilot Chat</h2>\n<p>Start with the simplest option. In Copilot Chat, look for the Agent Builder. Depending on the interface, you may find it under an Agents tab or behind a Create button. Microsoft changes things from time to time, but look for the option that lets you describe what you want.</p>\n\n<h3>A Real Example: Meeting Notes</h3>\n<p>Say you take meeting notes all day: messy bullet points, half sentences, and tasks buried in paragraphs. You want Copilot to turn them into a clean, structured summary. You might type something like this:</p>\n<p><em>Create a skill for meeting notes that turns messy transcripts into structured summaries with tasks and decisions.</em></p>\n<p>That is one sentence. There are no instructions to write and no output format to define. Copilot takes the description and builds the skill, including the name, the description that tells the tool when to use it, and the step-by-step instructions. It then presents everything for review.</p>\n\n<h3>The Four Steps</h3>\n<ol>\n<li>Describe what you want.</li>\n<li>Copilot creates the skill.</li>\n<li>You review and adjust.</li>\n<li>You test with real input.</li>\n</ol>\n<p>In testing, you get a structured summary with sections for meeting title, date, participants, key decisions, tasks, discussion topics, and open questions. You do not need to write a single line of code or Markdown, and you do not even need to know what a Markdown file is. For most beginners, this is all they will ever need. If you later want a Python script or a custom workflow, that is the time to move to Copilot Studio.</p>\n\n<h2>Creating Skills in Copilot Studio</h2>\n<p>Copilot Studio is built for people who want to dig deeper. It helps to know three layers:</p>\n<ul>\n<li><strong>Instructions</strong> are always active. They determine how your agent thinks and responds: its tone, role, and default behavior. They run behind every conversation.</li>\n<li><strong>Skills</strong> are called on demand. They are expert knowledge for specific, repeatable tasks and activate only when the trigger matches.</li>\n<li><strong>Workflows</strong> are step-by-step processes with approvals and conditions. If you need a guaranteed outcome, such as routing something to a manager for approval before sending, that is a workflow.</li>\n</ul>\n\n<h3>Anatomy of a Skill MD File</h3>\n<p>In Studio, skills are packaged as MD (Markdown) files, but they are more than text. A skill can bundle scripts, templates, and examples together. You can combine a Python script for calculations, a Word template for the output, and reference documents in one package.</p>\n<p>A skill file typically contains:</p>\n<ul>\n<li>A <strong>name</strong> at the top, something clear and specific such as \"Expense Calculator.\"</li>\n<li>A <strong>description</strong> stating when the skill should trigger, for example \"use this when a user needs to calculate total expenses from receipt data.\"</li>\n<li>A section on <strong>when to use</strong> the skill and another on <strong>when not to use</strong> it, which prevents activation in the wrong context.</li>\n<li>The <strong>step-by-step instructions</strong>.</li>\n</ul>\n<p>Imagine a skill that runs a Python script to calculate expenses from uploaded receipts. You create the skill file and bundle the script with it. When the skill triggers, it runs the script, processes the data, and returns the result. The skill and the code travel together.</p>\n\n<h3>Skills or Workflows?</h3>\n<p>Use skills for repeatable expertise: tasks where the AI needs to think along and adapt. Use workflows for strict sequences and approval processes where you cannot afford any deviation. Skills are flexible; workflows are rigid.</p>\n\n<h2>Creating Skills in Copilot Cowork</h2>\n<p>Cowork skills are stored as MD files in your OneDrive under Documents, then a folder called Cowork, then the Skills folder. You can open that folder and read every custom skill as plain text.</p>\n<p>There are two ways to create one. You can write it as plain text and upload it into the Skills folder, or you can use the built-in skill management tool in the chat interface. You describe what you want, and Cowork creates the MD file and saves it in the folder automatically.</p>\n\n<h3>The Built-In Quality Check</h3>\n<p>After you create a skill, Cowork tests it in three areas:</p>\n<ul>\n<li><strong>Trigger coverage:</strong> does the skill activate when it should?</li>\n<li><strong>Clarity of instructions:</strong> are your steps precise enough?</li>\n<li><strong>Robustness:</strong> can the skill handle edge cases and special situations?</li>\n</ul>\n<p>You receive a report with the results, so if something is weak, you know exactly where to improve it.</p>\n\n<h3>A Practical Example: Buyer Profile Assistant</h3>\n<p>Imagine you work in real estate. After every first conversation with a buyer, you turn your notes into a structured page: budget range, must-have criteria, exclusion criteria, and next steps. You create a skill called \"Buyer Profile Assistant\" with trigger phrases like \"create buyer profile\" or \"summarize client conversation.\" You instruct it to read the transcript, extract key information, and run a template, and you attach your actual template so the output matches your requirements exactly.</p>\n<p>To test it, you upload a conversation transcript and say \"start the Buyer Profile Assistant.\" Cowork activates the skill, reads the transcript, and produces a summary in the chat. You then ask it to prepare the Word document, and it fills your template with each section, delivering a finished document. The format is the same every time, with no manual formatting or copy-pasting.</p>\n<p>Cowork skills are designed for background delegation. You do not sit and chat with the AI. You describe the process once, attach the templates, define the rules, and Cowork runs it repeatedly. You just supply the input data and collect the results.</p>\n\n<h2>What Makes a Good Skill? Best Practices and Common Pitfalls</h2>\n<p>These rules apply whether you work in Studio or Cowork.</p>\n\n<h3>Choose Precise Names</h3>\n<p>A skill name must be readable for two very different audiences: people and AI. People need to see at a glance what the skill does, and the AI needs to find the right skill when a task fits. \"Meeting Minutes Summary\" is better than \"Note Tool,\" and \"Buyer Profile Assistant\" works better than \"Customer Help.\" Creative names only confuse everyone involved.</p>\n\n<h3>Write Specific Trigger Phrases</h3>\n<p>Triggers tell Copilot when to activate your skill. Do not say \"use for meetings.\" Say \"use when a user uploads meeting minutes and requests a summary.\" The more specific the trigger, the less likely the skill fires in the wrong context, and a skill that activates at the wrong time quickly produces unusable results.</p>\n\n<h3>Keep Instructions Short</h3>\n<p>This is where most people go wrong. Skills are called on demand, and each run consumes AI compute. Keep instructions short and precise. Do not paste in your entire company policy; include only the steps needed for this one task. Shorter instructions mean faster execution and lower resource use.</p>\n\n<h3>Define the Output Format</h3>\n<p>Tell the skill exactly how to structure its output, for example: title, date, participants, key decisions, tasks, open questions. If you have a Word or Excel template, include it. The skill can use it as a reference and follow your existing format precisely.</p>\n\n<h3>Add Rules and Exceptions</h3>\n<p>Rules separate good skills from bad ones. Think about edge cases: always flag unclear points, never remove people's names, and ask for more information if the minutes are too short. These rules prevent the skill from making false assumptions and act as guardrails that keep the output reliable.</p>\n\n<h3>Avoid Ambiguity</h3>\n<p>Do not create two skills with similar names or overlapping triggers. If you have one skill for meeting notes and another for meeting summaries, Copilot does not know which to use, and the AI will guess and sometimes get it wrong. If two skills overlap, merge them, and keep your skill library lean.</p>\n\n<h3>Test and Iterate</h3>\n<p>Run sample inputs through your skill and check the output. If it does not meet your expectations, revise the instructions, add a rule, sharpen the trigger, and test again. Skills improve through iteration, not by being perfect on the first try.</p>\n\n<h2>Skills vs. Instructions vs. Workflows: The Big Picture</h2>\n<p>Instructions, skills, and workflows are not competing concepts. They are three layers that work together, each handling a different part of the job.</p>\n<ul>\n<li><strong>Instructions</strong> are always active and shape how the agent thinks and responds: tone, role, and standards. Think of them as personality and ground rules, such as \"be helpful, use plain language, never invent facts.\" They run in the background of every interaction. Instructions are the guideline.</li>\n<li><strong>Skills</strong> bundle reusable expertise and are called up for specific, repeatable tasks. Where instructions say \"be helpful,\" a skill says \"when someone uploads a meeting transcript, run this exact sequence of steps.\" Skills are the manual.</li>\n<li><strong>Workflows</strong> enforce deterministic processes: approvals, conditions, and guaranteed outcomes. If something must happen in a set order every time, such as extracting data, routing it to a manager, and waiting for approval before sending, that is a workflow. No deviation, no AI improvisation, just execution.</li>\n</ul>\n<p>Picture a team agent. The instructions set the tone: helpful and professional. A skill handles meeting notes, turning messy transcripts into clean summaries. A workflow then routes that summary to the team lead for approval before it is stored. Instructions shape behavior, skills do the work, and workflows enforce the process.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Think of a skill as a reusable job description or recipe card for AI: name, description (trigger), and instructions.</li>\n<li>Start in Copilot Chat's Agent Builder. Describe the task in one sentence and let Copilot build the skill.</li>\n<li>Move to Copilot Studio when you need Python scripts, bundled templates, or workflows.</li>\n<li>Use Copilot Cowork for background delegation, and take advantage of its built-in quality check.</li>\n<li>Use precise, descriptive skill names and specific trigger phrases.</li>\n<li>Keep instructions short, define the output format, and attach templates where you have them.</li>\n<li>Add rules and exceptions as guardrails, and avoid overlapping skills.</li>\n<li>Test with real input and refine step by step.</li>\n<li>Remember the division of labor: skills for flexible expertise, workflows for strict processes, instructions for baseline behavior.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>A Copilot Skill is a reusable, on-demand set of instructions that gives you consistent, structured results without any guesswork. Whether you create it by simply describing the task in Copilot Chat, fine-tune it as an MD file in Copilot Studio, or delegate it to Copilot Cowork, the core idea stays the same: a name, a trigger, and clear instructions. For most beginners, skills alone are enough, since instructions are already built into every agent you create. Start small, test with real input, and improve your skill with each iteration.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Building Your First Copilot Skill",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Describe the task",
+     "text": "Tell Copilot in plain language what the skill should do, for example turning messy meeting notes into summaries."
+    },
+    {
+     "kopf": "Copilot builds it",
+     "text": "Copilot writes the name, the trigger description, and the step-by-step instructions for you."
+    },
+    {
+     "kopf": "Review and adjust",
+     "text": "Read through the result and make changes where needed."
+    },
+    {
+     "kopf": "Test with real input",
+     "text": "Run sample data through the skill and check whether the output meets your expectations."
+    },
+    {
+     "kopf": "Iterate and refine",
+     "text": "Add rules, sharpen triggers, and test again until the skill works reliably."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is a Copilot Skill?",
+    "a": "A Copilot Skill is a reusable set of instructions for AI, like a job description or recipe card. It consists of a name, a description that tells Copilot when to trigger it, and step-by-step instructions. Copilot runs it automatically when your request matches."
+   },
+   {
+    "q": "Where can I create a Copilot Skill?",
+    "a": "There are three places: Copilot Chat (Agent Builder), where you simply describe the skill in plain language; Copilot Studio, where skills are editable MD files that can include Python scripts; and Copilot Cowork, where MD files are stored in OneDrive and quality-checked."
+   },
+   {
+    "q": "What is the difference between Copilot instructions, skills, and workflows?",
+    "a": "Instructions are always active and set tone, role, and baseline behavior. Skills are called on demand for specific, repeatable tasks and stay flexible. Workflows enforce strict, step-by-step processes such as approvals, where no AI improvisation or deviation is allowed."
+   },
+   {
+    "q": "What makes a good Copilot Skill?",
+    "a": "A good skill has a precise, descriptive name, specific trigger phrases, short instructions, and a clearly defined output format. It includes rules for edge cases and avoids overlapping with other skills. Testing with real input and refining it step by step improves results."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Skills vs. Workflows",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Skills",
+     "punkte": [
+      "Bundle reusable expertise for repeatable tasks",
+      "Called on demand when the trigger matches",
+      "Flexible: the AI thinks along and adapts",
+      "Best for tasks like turning transcripts into summaries"
+     ]
+    },
+    "rechts": {
+     "titel": "Workflows",
+     "punkte": [
+      "Enforce strict, deterministic processes",
+      "Include approvals and conditions",
+      "Rigid: no deviation, no AI improvisation",
+      "Best when something must happen in a set order"
+     ]
+    }
+   },
+   {
+    "titel": "Checklist: What Makes a Good Skill",
+    "typ": "checkliste",
+    "punkte": [
+     "Use a precise, descriptive name instead of a creative one",
+     "Write specific trigger phrases that name the exact situation",
+     "Keep instructions short and limited to the needed steps",
+     "Define the output format and attach templates",
+     "Add rules and exceptions as guardrails for edge cases",
+     "Avoid overlapping skills with similar names or triggers",
+     "Test with real input and refine step by step"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which three elements do you give Copilot when you create a skill?",
+    "opts": [
+     "A name, a description that acts as trigger, and the instructions",
+     "A name, a Python script, and an approval chain",
+     "A title, a budget, and a deadline",
+     "A chatbot persona, a tone of voice, and a Word template"
+    ],
+    "a": 0,
+    "why": "A skill consists of a name, a description telling Copilot when to trigger it, and the step-by-step instructions."
+   },
+   {
+    "q": "Where are Copilot Cowork skills stored as Markdown files?",
+    "opts": [
+     "Inside the Copilot Studio developer portal",
+     "In the OneDrive folder path Documents, Cowork, Skills",
+     "In a SharePoint list managed by administrators",
+     "Within the Agent Builder in Copilot Chat"
+    ],
+    "a": 1,
+    "why": "Cowork skills live in your OneDrive under Documents, then Cowork, then the Skills folder, where you can read them as plain text."
+   },
+   {
+    "q": "When should you use a workflow instead of a skill?",
+    "opts": [
+     "When the AI should adapt flexibly to varying requests",
+     "When you only need to set the agent's tone and role",
+     "When a strict sequence with approvals and guaranteed outcomes is required",
+     "When you want to avoid writing any trigger phrases"
+    ],
+    "a": 2,
+    "why": "Workflows enforce deterministic processes like approvals and conditions, while skills are flexible and let the AI think along."
+   },
+   {
+    "q": "Why should you avoid creating two skills with overlapping names or triggers?",
+    "opts": [
+     "Copilot Studio refuses to save duplicate skill files",
+     "Overlapping skills double the compute cost of every request",
+     "Both skills would run simultaneously and overwrite each other's output",
+     "Copilot must guess which skill to use and may choose wrongly"
+    ],
+    "a": 3,
+    "why": "With similar names or overlapping triggers, the AI guesses which skill fits and sometimes gets it wrong, so overlapping skills should be merged."
+   }
+  ],
+  "h": "968bbda363b4a332"
+ }
+}

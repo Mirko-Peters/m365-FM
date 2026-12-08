@@ -1,0 +1,580 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Witamy w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:06.220 --> 00:00:11.380
+Gartner przewidywał, że 80% jezior danych nie spełni oczekiwań, a winne były brakujące etykiety i katalogi.
+
+00:00:11.560 --> 00:00:17.020
+Ta luka to powód, dla którego pojawiła się trzecia opcja – Data Lakehouse, stojąca obok starszych hurtowni i jezior danych.
+
+00:00:17.240 --> 00:00:20.440
+Hurtownia utrzymuje dane w czystości i porządku, zanim jeszcze do niej trafią.
+
+00:00:20.680 --> 00:00:25.660
+Jezioro przyjmuje wszystko w surowej i taniej formie, nadając kształt później, a Lakehouse łączy obie te cechy.
+
+00:00:25.660 --> 00:00:32.100
+Microsoft dostarcza teraz hurtownię i Lakehouse obok siebie wewnątrz fabrik, korzystając z jednej warstwy pamięci o nazwie One Lake.
+
+00:00:32.300 --> 00:00:36.960
+Na końcu dowiesz się, co pasuje do Twojej sytuacji i dlaczego wzorzec liczy się bardziej niż nazwa.
+
+00:00:37.820 --> 00:00:39.520
+Skąd biorą się te wszystkie dane?
+
+00:00:39.800 --> 00:00:46.300
+Witamy w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:46.580 --> 00:00:51.620
+Zacznijmy od codziennego bałaganu, bo to właśnie z nim mają walczyć hurtownie, jeziora i Lakehouse'y danych.
+
+00:00:51.620 --> 00:00:57.980
+Wyobraź sobie mały sklep internetowy. Zamówienia są w jednym systemie e-maile klientów w drugim, a kliknięcia na stronie w trzecim.
+
+00:00:58.180 --> 00:01:00.780
+Żaden z tych trzech systemów domyślnie ze sobą nie rozmawia.
+
+00:01:01.020 --> 00:01:04.760
+Zadaj teraz właścicielowi proste pytanie, który produkt naprawdę przynosi zyski?
+
+00:01:04.940 --> 00:01:11.040
+Aby odpowiedzieć, ktoś musi pobrać liczby z trzech miejsc, zestawić je ręcznie i mieć nadzieję, że nazwiska klientów się zgadzają.
+
+00:01:11.300 --> 00:01:16.080
+Ten sam klient często figuruje w trzech wersjach, co może całkowicie zafałszować sumy.
+
+00:01:16.080 --> 00:01:21.020
+Pierwszym zadaniem jest więc przeniesienie danych w jedno miejsce, gdzie można je porównać i analizować.
+
+00:01:21.020 --> 00:01:23.940
+Hurtownia, jezioro i Lakehouse wykonują to samo zadanie.
+
+00:01:24.160 --> 00:01:27.040
+Z dystansu wyglądają jak rywale walczący o to samo miejsce.
+
+00:01:27.340 --> 00:01:30.700
+Nie są rywalami, a prawdziwa różnica jest mniejsza niż sugerują nazwy.
+
+00:01:30.920 --> 00:01:32.780
+Każde z nich odpowiada na to samo pytanie.
+
+00:01:33.000 --> 00:01:38.200
+Pytanie brzmi, ile czyszczenia i porządkowania wykonuje się przed zapisaniem danych, a ile zostawia na później.
+
+00:01:38.460 --> 00:01:41.260
+Ten jeden wybór sprawia, że powstają trzy różne narzędzia.
+
+00:01:41.400 --> 00:01:46.620
+Wyjaśnia to również, dlaczego dwa bystre zespoły danych mogą patrzeć na tę samą firmę i spierać się, które rozwiązanie jest lepsze.
+
+00:01:46.900 --> 00:01:49.400
+Zapamiętaj tę myśl, bo wszystko inne się na niej opiera.
+
+00:01:49.400 --> 00:01:55.340
+Ma to większe znaczenie niż się wydaje, ponieważ wybrany wzorzec decyduje o szybkości raportów i zaufaniu do zawartych w nich liczb.
+
+00:01:55.380 --> 00:01:58.740
+Jeśli wybierzesz źle, zespół może spędzić rok na budowaniu czegoś, z czego nikt nie skorzysta.
+
+00:01:58.940 --> 00:02:01.580
+Jeśli wybierzesz dobrze, zespół odpowie na pytania w kilka sekund.
+
+00:02:01.780 --> 00:02:04.220
+Firmy rzadko wybierają jedno rozwiązanie i zostają przy nim na zawsze.
+
+00:02:04.460 --> 00:02:09.660
+W miarę rozwoju firmy często korzysta ona z kilku takich rozwiązań jednocześnie, co wyjaśnia, dlaczego zamieszanie wokół nich jest tak powszechne.
+
+00:02:09.840 --> 00:02:13.400
+Hurtownia danych, ta uporządkowana, była pierwsza i działa jak dobrze prowadzona kartoteka.
+
+00:02:13.400 --> 00:02:17.500
+Zanim cokolwiek trafi do środka, musi zostać oczyszczone, sprawdzone i ukształtowane.
+
+00:02:17.600 --> 00:02:19.260
+Ta zasada ma swoją nazwę schema on write.
+
+00:02:19.440 --> 00:02:22.700
+Zapis write oznacza moment zapisu danych, a schemat schema oznacza ich strukturę.
+
+00:02:22.860 --> 00:02:24.800
+Struktura jest ustalana już na etapie wejścia.
+
+00:02:25.020 --> 00:02:27.060
+Wyobraź sobie hurtownię danych dla sieci handlowej.
+
+00:02:27.280 --> 00:02:31.600
+Gdy pojawia się sprzedaż, hurtownia upewnia się, że ma właściwą datę, realną kwotę i numer transakcji.
+
+00:02:31.820 --> 00:02:34.860
+Następnie umieszcza każdą wartość w odpowiedniej kolumnie właściwej tabeli.
+
+00:02:35.100 --> 00:02:36.620
+Nic niechlujnego się nie prześlizgnie.
+
+00:02:36.620 --> 00:02:41.320
+Ponieważ struktura jest ustalona na wejściu, odpowiedzi przychodzą szybko, a liczbom łatwo zaufać.
+
+00:02:41.480 --> 00:02:46.520
+Dlatego analityka biznesowa pulpity nawigacyjne i raporty, na których opiera się firma od dekad, rezyduje w hurtowniach.
+
+00:02:46.620 --> 00:02:50.200
+To również powód, dla którego umiejętność SQL wciąż otwiera drzwi w karierze związanej z danymi.
+
+00:02:50.400 --> 00:02:52.960
+Wadą jest to, że strukturę trzeba zaplanować z wyprzedzeniem.
+
+00:02:53.140 --> 00:02:57.640
+Jeśli biznes się zmienia i potrzebujesz nowej kolumny lub tabeli, ktoś musi wrócić i wykonać pracę od nowa.
+
+00:02:57.800 --> 00:03:00.500
+W dużej hurtowni może to zająć dni starannej migracji.
+
+00:03:00.740 --> 00:03:03.720
+Jest też drugi haczyk, który obecnie ma większe znaczenie niż kiedyś.
+
+00:03:03.720 --> 00:03:08.600
+Hurtownia wymaga wierszy i kolumn, więc tekst swobodny, obrazy czy pliki audio nie pasują tu najlepiej.
+
+00:03:08.780 --> 00:03:11.940
+A to właśnie z tych nieuporządkowanych danych chcą uczyć się dzisiejsze narzędzia AI.
+
+00:03:12.140 --> 00:03:13.960
+Pieniądze stanowią kolejną komplikację.
+
+00:03:14.140 --> 00:03:19.300
+Tradycyjne hurtownie łączą pamięć masową z mocą obliczeniową, więc płacisz za rozwój obu naraz, nawet gdy potrzebujesz tylko jednego.
+
+00:03:19.480 --> 00:03:22.320
+Hurtownie są też tworzone z myślą o konkretnym typie użytkownika.
+
+00:03:22.540 --> 00:03:27.240
+Nagradzają kogoś, kto lubi strukturę myśli tabelami i czuje się swobodnie pisząc SQL przez cały dzień.
+
+00:03:27.240 --> 00:03:30.880
+Jeśli to ty, hurtownia będzie dla ciebie wygodnym domem, który nigdzie się nie wybiera.
+
+00:03:30.880 --> 00:03:37.160
+Zatem hurtownia to uporządkowany, niezawodny wybór, który jednak staje się uciążliwy, gdy dane odmawiają posłuszeństwa.
+
+00:03:37.520 --> 00:03:41.100
+Jezioro danych to tanie i nieuporządkowane, a potem nadeszła powódź.
+
+00:03:41.220 --> 00:03:46.920
+Pod koniec pierwszej i na początku drugiej dekady XXI wieku firmy odkryły, że posiadają znacznie więcej danych niż ich hurtownie mogły pomieścić,
+
+00:03:46.980 --> 00:03:48.880
+a wiele z nich wcale nie mieściło się w schludnych wierszach.
+
+00:03:49.060 --> 00:03:54.140
+Zdjęcia, zapisy czatów, odczyty z czujników i notatki swobodne piętrzyły się, nie mając żadnego czystego miejsca do składowania.
+
+00:03:54.380 --> 00:03:56.760
+Jezioro danych wywraca zasady hurtowni do góry nogami.
+
+00:03:56.760 --> 00:04:03.180
+Przechowuje dane w stanie surowym, w takiej formie, w jakiej dotarły, a strukturę nadaje im dopiero podczas odczytu, co nazywamy zasadą schema on read.
+
+00:04:03.340 --> 00:04:06.460
+Najpierw wrzucasz dane, a organizujesz je później, jeśli w ogóle to robisz.
+
+00:04:06.680 --> 00:04:12.320
+Nazwa pochodzi z wpisu na blogu z 14 października 2010 roku autorstwa Jamesa Dicksona, ówczesnego dyrektora do spraw.
+
+00:04:12.540 --> 00:04:13.960
+Technologii w firmie Pentaho.
+
+00:04:14.160 --> 00:04:18.780
+Porównał on hurtownie danych do sklepu z wodą butelkowaną, oczyszczoną, zapakowaną i gotową do picia.
+
+00:04:18.980 --> 00:04:23.020
+W jego wizji jezioro danych to naturalny zbiornik wodny, do którego przychodzisz, gdy go potrzebujesz.
+
+00:04:23.020 --> 00:04:29.000
+Współczesną wersją tego obrazu jest rezerwuar. Przyjmuje wszystko w dowolnym formacie i czasie, robiąc to tanio.
+
+00:04:29.180 --> 00:04:34.880
+Wczesne jeziora działały na head-opi, a współczesne zazwyczaj opierają się na chmurze, takiej jak Azure Blob Storage czy Amazon S3.
+
+00:04:35.120 --> 00:04:38.360
+Wielką zaletą jest to, że przechowywanie i moc obliczeniowa są od siebie oddzielone.
+
+00:04:38.580 --> 00:04:41.580
+Możesz przechowywać góry danych bez płacenia za przetwarzanie każdego ich bajta.
+
+00:04:41.800 --> 00:04:45.980
+Dlatego jeziora stały się domyślnym miejscem dla eksperymentów z uczeniem maszynowym oraz długoterminowych archiwów.
+
+00:04:45.980 --> 00:04:49.440
+Kryje się tu jeszcze jedna koncepcja i to ona jest cichym powodem popularności jezior.
+
+00:04:49.600 --> 00:04:53.560
+W hurtowni dane przekształca się przed załadowaniem, co inżynierowie nazywają ETL.
+
+00:04:53.740 --> 00:05:01.320
+W jeziorze możesz najpierw załadować surowe dane, a przekształcić je później, co nazywają ELT, a ta kolejność pozwala zachować rzeczy, których jeszcze nie jesteś pewien.
+
+00:05:01.500 --> 00:05:07.080
+Przez pewien czas wyglądało to na odpowiedź na wszystko, bo było tanie, otwarte, nieograniczone i elastyczne.
+
+00:05:07.080 --> 00:05:16.080
+Hurtownia nagle zaczęła wyglądać na przestarzałą, jak jezioro zamienia się w bagno, ale rezerwuar bez zasad ma swoją ciemną stronę, która ujawnia się powoli, co czyni go niebezpiecznym.
+
+00:05:16.960 --> 00:05:24.740
+Gdy nikt nie opisuje plików, jezioro zapełnia się duplikatami, niedokończonymi eksportami i folderami o nazwach Ostateczny, Ostateczny 2 i Ostateczny na serio.
+
+00:05:25.020 --> 00:05:27.140
+Branża ma na to określenie bagno danych.
+
+00:05:27.140 --> 00:05:36.120
+Gartner przewidywał, że do 2018 roku 80% jezior danych nie będzie zawierało skutecznego zarządzania metadanymi, czyli opisywania i katalogowania, które czyni dane dostępnymi i godnymi zaufania.
+
+00:05:36.120 --> 00:05:41.880
+Metadany to po prostu dane o Twoich danych, notatki określające, co zawiera plik, skąd pochodzi i kto jest jego właścicielem.
+
+00:05:42.100 --> 00:05:45.820
+Bez tych notatek jezioro to hurtownia, w której z każdego pudełka zerwano etykietę.
+
+00:05:46.040 --> 00:05:51.840
+Głębszym problemem jest to, że odkładanie porządków ich nie eliminuje, tylko przenosi tę pracę na osobę, która będzie czytać dane później.
+
+00:05:51.840 --> 00:05:56.680
+Teraz ta osoba ma trzy wersje listy klientów i żadnego sposobu, by sprawdzić, która jest poprawna.
+
+00:05:56.840 --> 00:06:00.660
+Ten problem uderza bezpośrednio w sztuczną inteligencję i właśnie tam robi się to kosztowne.
+
+00:06:00.880 --> 00:06:04.980
+Model trenowany na zduplikowanych, nieoznaczonych danych wyciąga błędne wnioski.
+
+00:06:04.980 --> 00:06:09.140
+Bagno spowalnia ludzi, a co gorsza, po cichu uczy systemy błędnego działania.
+
+00:06:09.340 --> 00:06:12.800
+Klasyczne jeziora danych pomijają też zabezpieczenia, które zapewnia magazyn danych.
+
+00:06:13.040 --> 00:06:17.340
+Brak w nich wbudowanego nadzoru, transakcji oraz naturalnego miejsca do kontrolowania, kto widzi poszczególne wiersze.
+
+00:06:17.420 --> 00:06:22.740
+Jeziora pozostały więc tanie i otwarte, co stało się również powodem, dla którego wiele raportów przestało być wiarygodnych.
+
+00:06:22.900 --> 00:06:26.800
+Obietnica przechowywania wszystkiego zmieniła się w pokój pełen pudeł, których nikt nie mógł znaleźć.
+
+00:06:26.940 --> 00:06:31.220
+W architekturze Lake House, która łączy oba podejścia, rozwiązanie nie polegało na opowiedzeniu się po jednej ze stron.
+
+00:06:31.220 --> 00:06:36.660
+Polegało na nałożeniu dyscypliny magazynu danych bezpośrednio na tanią pamięć jeziora, a to połączenie to właśnie Data Lake House.
+
+00:06:36.840 --> 00:06:41.400
+Sztuczka polega na dodaniu warstwy, która nakłada się na zwykłe pliki i zapewnia gwarancje typowe dla bazy danych.
+
+00:06:41.620 --> 00:06:46.100
+Delta Lake to otwarty format używany przez większość Lake House'ów, który nadaje surowym plikom trzy cechy.
+
+00:06:46.280 --> 00:06:51.380
+Tymi trzema rzeczami są transakcje typu wszystko albo nic uprawnienia wraz z wymuszonym schematem oraz historia wersji, do której można wrócić.
+
+00:06:51.520 --> 00:06:53.720
+Pierwsza z tych gwarancji wymaga prostego wyjaśnienia.
+
+00:06:53.720 --> 00:06:59.880
+W Lake House aktualizacja kończy się całkowitym powodzeniem albo wcale, więc nigdy nie kończysz z częściowo zapisanymi danymi, które psują kolejny raport.
+
+00:07:00.080 --> 00:07:04.980
+Inżynierowie nazywają to ACID, a litery te oznaczają zestaw obietnic, które utrzymują spójność danych.
+
+00:07:05.200 --> 00:07:12.560
+Druga gwarancja oznacza, że Lake House potrafi odrzucić złe dane już na wejściu, tak jak magazyn, zamiast akceptować wszystko w nadziei na najlepsze.
+
+00:07:12.760 --> 00:07:18.600
+Trzecia pozwala sprawdzić, co tabela zawierała w zeszłym tygodniu, co ratuje życie, gdy ktoś pyta, dlaczego liczba się zmieniła.
+
+00:07:18.600 --> 00:07:23.920
+Ponieważ pliki poniżej pozostają otwarte i czytelne dla każdego narzędzia, nie jesteś zamknięty w produkcie jednej firmy.
+
+00:07:24.140 --> 00:07:29.800
+Możesz odczytywać te same tabele za pomocą SQL, Pythona czy narzędzi raportowych, a każde z nich widzi te same liczby.
+
+00:07:30.040 --> 00:07:32.140
+Warto tutaj wymienić małą mieszankę skrótów.
+
+00:07:32.320 --> 00:07:38.000
+Delta Lake i Apache Iceberg to dwa otwarte formaty tabel, które wykonują podobną pracę i oba są mile widziane w nowoczesnym Lake House.
+
+00:07:38.200 --> 00:07:39.760
+Cel tej otwartości jest prosty.
+
+00:07:39.940 --> 00:07:44.520
+Twoje dane pozostają w plikach, które każdy może odczytać, więc późniejsza zmiana narzędzi nie oznacza zaczynania od zera.
+
+00:07:44.520 --> 00:07:48.800
+Lake House obsługuje również strumienie na żywo oraz przechowywane partie danych w tym samym miejscu.
+
+00:07:48.900 --> 00:07:52.620
+To coś, z czym magazyn danych i klasyczne jezioro mają osobno trudności.
+
+00:07:52.840 --> 00:07:57.240
+Obrazuje to zbiornik, który prowadzi własny katalog z wbudowaną bezpośrednio czytelnią.
+
+00:07:57.440 --> 00:08:02.040
+Otrzymujesz pojemność jeziora i porządek magazynu w jednym systemie i to jest cała obietnica.
+
+00:08:02.320 --> 00:08:10.940
+Jeśli chodzi o miejsce w Microsoft Fabric, jest to dokładnie struktura, którą Microsoft wbudował w swoją platformę analityczną udostępnioną ogólnie w listopadzie 2023 roku.
+
+00:08:10.940 --> 00:08:14.880
+Otwórz Fabric, a w tym samym obszarze roboczym będziesz mógł utworzyć dwa oddzielne elementy.
+
+00:08:15.020 --> 00:08:17.680
+Jeden nazywa się magazyn danych, warehouse, a drugi lake house.
+
+00:08:17.860 --> 00:08:20.460
+Ich nazwy w odświeżający sposób mówią wprost o tym, czym są.
+
+00:08:20.660 --> 00:08:23.400
+Element warehouse stworzono z myślą o osobach znających SQL.
+
+00:08:23.680 --> 00:08:28.280
+Obsługuje on pełne transakcje w wielu tabelach wraz z widokami, funkcjami i procedurami składowanymi.
+
+00:08:28.500 --> 00:08:32.220
+Dzięki temu jest to naturalne środowisko dla raportowania biznesowego i zespołów pracujących głównie w SQL.
+
+00:08:32.460 --> 00:08:35.160
+Element lake house stworzono z myślą o osobach pracujących z kodem.
+
+00:08:35.160 --> 00:08:41.500
+Uruchamia on Apache Spark, więc możesz korzystać z języków Python, scala SQL lub R i przechowywać dane ustrukturyzowane oraz nieustrukturyzowane obok siebie.
+
+00:08:41.680 --> 00:08:45.840
+To sprawia, że lepiej nadaje się do inżynierii danych i nauki o danych, gdzie dane są często chaotyczne.
+
+00:08:46.240 --> 00:08:47.920
+Zaskakująca część to dobra wiadomość.
+
+00:08:48.080 --> 00:08:53.040
+Oba elementy przechowują swoje tabele w tym samym formacie delta i oba korzystają pod spodem z tego samego silnika SQL.
+
+00:08:53.280 --> 00:08:56.220
+Nie są to dwa rywalizujące ze sobą systemy połączone na siłę.
+
+00:08:56.460 --> 00:09:02.140
+Każdy lake house otrzymuje również darmowy punkt końcowy SQL Analytics, który jest oknem SQL tylko do odczytu dla jego tabel.
+
+00:09:02.140 --> 00:09:08.140
+Analityk może odpytywać dane z lake house i łączyć się z Power BI bez uprzedniego tworzenia magazynu, co oszczędza cały proces kopiowania.
+
+00:09:08.380 --> 00:09:11.140
+W tym samym obszarze roboczym zobaczysz też kilka innych narzędzi.
+
+00:09:11.260 --> 00:09:18.020
+Potoki pipelines przenoszą dane między miejscami, przepływy danych data flows oferują niskokodowy sposób ich kształtowania, a notatniki zapewniają miejsce do pisania kodu.
+
+00:09:18.240 --> 00:09:22.420
+Żadne z nich nie wymaga głębokiej wiedzy administratorskiej, co jest przyjazną stroną fabrik.
+
+00:09:22.580 --> 00:09:25.420
+Wskazówki Microsoftu sprawiają, że wybór pozostaje prosty.
+
+00:09:25.420 --> 00:09:31.580
+Wybierz lake house, gdy potrzebujesz Sparka, gdy nie wymagasz transakcji w wielu tabelach lub gdy twoje dane są nieustrukturyzowane lub mieszane.
+
+00:09:31.580 --> 00:09:35.500
+Wybierz magazyn, gdy chcesz używać SQL, a twoje dane są już ustrukturyzowane.
+
+00:09:35.700 --> 00:09:38.800
+Microsoft sugeruje również organizację lake house w trzech warstwach.
+
+00:09:39.000 --> 00:09:44.520
+Bronze przechowuje surowe dane, silver zawiera dane oczyszczone, a gold mieści dopracowane tabele, z których korzystają raporty.
+
+00:09:44.640 --> 00:09:47.920
+To ta sama idea dbania o porządek zastosowana tym razem wewnątrz jeziora danych.
+
+00:09:48.160 --> 00:09:50.060
+Jedno jezioro One Lake i jedna kopia danych.
+
+00:09:50.260 --> 00:09:53.500
+Całe to udostępnianie działa dzięki jednemu elementowi infrastruktury, który ma swoją nazwę.
+
+00:09:53.620 --> 00:09:57.900
+One Lake to warstwa pamięci masowej pod każdą częścią fabrik, a każdy dzierżawca fabrik otrzymuje dokładnie jedną.
+
+00:09:57.900 --> 00:10:02.920
+Nie możesz jej usunąć, ani utworzyć drugiej. Jest to celowy wybór projektowy, a nie ograniczenie.
+
+00:10:03.120 --> 00:10:08.560
+One Lake zbudowano na Azure Data Lake Storage i przechowuje on tabele w otwartych formatach, takich jak Delta, Parke i Iceberg.
+
+00:10:08.720 --> 00:10:12.960
+To otwarte standardy, co oznacza, że dane nie są uwięzione w formacie, który odczyta tylko Microsoft.
+
+00:10:13.280 --> 00:10:15.340
+Możesz je zabrać, jeśli kiedykolwiek będziesz chciał.
+
+00:10:15.460 --> 00:10:18.120
+Korzyścią jest jedna kopia danych zasilająca każdy silnik.
+
+00:10:18.320 --> 00:10:25.840
+Inżynier SQL tworzy magazyn danych, a analityk może podłączyć notatnik Spark i czytać te same tabele bezpośrednio, bez eksportu i synchronizowania kopii.
+
+00:10:25.840 --> 00:10:28.400
+Skróty rozszerzają tę ideę na całą firmę.
+
+00:10:28.600 --> 00:10:38.080
+Skrót to wskaźnik do danych znajdujących się gdzie indziej w innym obszarze roboczym, w Azure Globe Storage, Amazon S3 lub na własnych serwerach, wyglądający jak lokalny bez kopiowania.
+
+00:10:38.380 --> 00:10:43.460
+Gdy źródło się zmienia, widzisz zmianę natychmiast, co całkowicie eliminuje problem nieaktualnych kopii.
+
+00:10:43.680 --> 00:10:49.680
+Mirroring idzie o krok dalej i przesyła kopię operacyjnej bazy danych do One Lake w formie gotowych do odpytania tabel.
+
+00:10:49.680 --> 00:10:55.360
+Możesz pominąć ręczne budowanie potoków, ponieważ One Lake używa tego samego języka co Azure Data Lake Storage.
+
+00:10:55.540 --> 00:10:59.940
+Narzędzia takie jak Azure Synapse Analytics i Azure Databricks mogą się z nim łączyć bez przebudowy.
+
+00:11:00.160 --> 00:11:03.920
+Jeśli Twoja firma zainwestowała już w te narzędzia Azure, nie są one zmarnowane.
+
+00:11:04.200 --> 00:11:12.940
+Zespół finansowy i sprzedażowy mogą mieć osobne obszary robocze i nadal udostępniać liczby przez skrót, który usuwa zduplikowane kopie powodujące wcześniej rozbieżności.
+
+00:11:13.840 --> 00:11:16.340
+Direct Lake, Power BI i szczere ograniczenia.
+
+00:11:16.340 --> 00:11:20.680
+Warto poznać jeszcze jeden element Microsoftu, szczególnie jeśli tworzysz raporty Power BI.
+
+00:11:20.820 --> 00:11:22.460
+A teraz przejdźmy do szczerej części.
+
+00:11:22.760 --> 00:11:26.840
+Direct Lake to tryb przechowywania Power BI, który czyta dane bezpośrednio z tabel Delta w One Lake.
+
+00:11:27.000 --> 00:11:31.900
+Odświeżanie kopiuje tylko metadane, co Microsoft nazywa framingiem, a ten krok trwa zaledwie sekundy.
+
+00:11:32.160 --> 00:11:37.740
+Starszy tryb importu działa znacznie ciężej, ponieważ kopiuje cały zestaw danych do raportu, zanim ktokolwiek będzie mógł go przejrzeć.
+
+00:11:37.880 --> 00:11:42.980
+Microsoft wskazuje Direct Lake jako właściwy wybór dla warstwy Gold w modelu brąz-srebro-złoto.
+
+00:11:42.980 --> 00:11:46.140
+Daje szybkość magazynu danych bez tworzenia pełnej kopii danych.
+
+00:11:46.340 --> 00:11:48.360
+Mimo to tryb importu nadal ma swoje miejsce.
+
+00:11:48.620 --> 00:11:54.160
+Jeśli jesteś analitykiem samoobsługowym, który musi szybko dodać własne kolumny lub dane znajdują się poza fabrik, import może być prostszą drogą.
+
+00:11:54.360 --> 00:11:56.160
+Direct Lake to nie zasada, lecz opcja.
+
+00:11:56.380 --> 00:11:59.600
+Teraz o ograniczeniach, bo początkujący zasługuje na nie tak samo jak na korzyści.
+
+00:11:59.840 --> 00:12:01.920
+Ograniczenia zaczynają się od limitów pojemności.
+
+00:12:02.140 --> 00:12:08.380
+W małej pojemności fabrik od F2 do F8 model Direct Lake jest ograniczony do 3 GB pamięci i 300 milionów wierszy na tabelę.
+
+00:12:08.380 --> 00:12:10.640
+Te liczby rosną wraz z zakupem większej pojemności.
+
+00:12:10.640 --> 00:12:14.580
+Pojemność F64 pozwala więc na 25 GB i 1,5 mld wierszy.
+
+00:12:14.780 --> 00:12:16.960
+Musisz je zaplanować, zamiast odkrywać je później.
+
+00:12:17.200 --> 00:12:19.060
+Licencjonowanie dodaje kolejną warstwę.
+
+00:12:19.240 --> 00:12:23.940
+Fabrik wymaga płatnej pojemności oraz licencji na użytkownika i posiada granice na poziomie F64.
+
+00:12:24.340 --> 00:12:29.700
+Przy pojemnościach mniejszych niż F64, każda osoba przeglądająca zawartość Power BI potrzebuje płatnej licencji.
+
+00:12:29.940 --> 00:12:34.420
+Dopiero od F64 wzwyż osoby z darmową licencją i rolą przeglądającego mogą ją zobaczyć.
+
+00:12:34.580 --> 00:12:37.360
+Jeszcze jedno ograniczenie zaskakuje niemal każdego, kto próbuje.
+
+00:12:37.360 --> 00:12:42.260
+Punkt końcowy analizy SQL w Lakehouse jest tylko do odczytu, więc może odpytywać i czytać tabelę Delta,
+
+00:12:42.460 --> 00:12:45.340
+ale nie pozwala na pełny zapis i przekształcenia jak prawdziwy magazyn danych.
+
+00:12:45.540 --> 00:12:47.540
+Ostatnią kwestią jest wysiłek i pieniądze.
+
+00:12:47.720 --> 00:12:49.660
+Postawienie Lakehouse może być skomplikowane.
+
+00:12:49.920 --> 00:12:53.680
+Wiąże się to z realną krzywą uczenia się, a Lakehouse to po części etykieta marketingowa,
+
+00:12:53.780 --> 00:12:56.460
+więc dwaj dostawcy mogą rozumieć co innego używając tego terminu.
+
+00:12:56.580 --> 00:12:58.260
+Więc wzorzec znaczy więcej niż nazwa.
+
+00:12:58.460 --> 00:13:02.700
+Magazyn danych jest nadal najprostszą słuszną odpowiedzią dla czystego, ustrukturyzowanego raportowania opartego na SQL.
+
+00:13:02.700 --> 00:13:07.980
+Lakehouse znajduje swoje zastosowanie, gdy potrzebujesz skali mieszanych typów danych i pracy ze sztuczną inteligencją w tym samym systemie.
+
+00:13:08.140 --> 00:13:13.460
+Wersja skrócona i pytanie, podsumujmy to teraz, ponieważ wyjaśnienie trzech pojęć nie powinno zajmować całego wieczoru.
+
+00:13:13.700 --> 00:13:20.100
+Magazyn danych przechowuje czyste, ustrukturyzowane dane i daje szybkie, wiarygodne odpowiedzi, co czyni go domem dla klasycznego raportowania.
+
+00:13:20.380 --> 00:13:24.520
+Data Lake przechowuje surowe dane tanio w dowolnym formacie, co czyni go elastycznym i łatwym do zapełnienia,
+
+00:13:24.640 --> 00:13:26.960
+ale też łatwym do zrujnowania, jeśli nikt niczego nie oznacza.
+
+00:13:26.960 --> 00:13:32.360
+Data Lakehouse dodaje zasady magazynu danych na wierzchu jeziora, dzięki czemu otrzymujesz elastyczność i porządek w jednym miejscu.
+
+00:13:32.480 --> 00:13:35.980
+W świecie Microsoftu magazyn danych i Lakehouse to dwa elementy wewnątrz fabrik,
+
+00:13:36.180 --> 00:13:39.600
+które współdzielą jeden format delta i jedną warstwę pamięci zwaną OneLake.
+
+00:13:39.740 --> 00:13:45.960
+OneLake przechowuje jedną kopię danych, a skróty i mirrorowanie pozwalają innym zespołom, a nawet innym chmurom, korzystać z nich bez tworzenia duplikatów.
+
+00:13:46.680 --> 00:13:50.120
+Ważniejsze jest to, że wcale nie są to trzy rywalizujące ze sobą produkty.
+
+00:13:50.120 --> 00:13:56.720
+To trzy wzorce przechowywania, a ten, którego potrzebujesz, wynika z Twoich danych i umiejętności Twojego zespołu, a nie z tego, który sprzedawca krzyczał najgłośniej.
+
+00:13:56.900 --> 00:13:58.580
+Oto pytanie, z którym Cię zostawiam.
+
+00:13:58.800 --> 00:14:03.820
+Gdyby Twoja firma musiała jutro zacząć od tylko jednego z tych trzech, który by to był i jakie dane kierują Cię w jego stronę?
+
+00:14:03.980 --> 00:14:11.380
+Jeśli dzięki temu temat wydaje się mniej onieśmielający, zasubskrybuj M365FM, aby opanować narzędzia i sposób myślenia kształtujący przyszłość pracy.

@@ -1,0 +1,628 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:05.700
+Bienvenidos al podcast M365FM, donde exploramos las personas, ideas y tecnologías que dan forma al futuro del trabajo.
+
+00:00:06.520 --> 00:00:07.820
+El inicio de sesión en el que piensas.
+
+00:00:08.100 --> 00:00:11.860
+¿Has usado OpenEddy Connect más veces esta semana de las que crees y nunca supiste su nombre?
+
+00:00:12.600 --> 00:00:15.060
+Responde a una pregunta sencilla que toda aplicación debe hacer.
+
+00:00:15.300 --> 00:00:16.280
+¿Quién es esta persona?
+
+00:00:17.180 --> 00:00:21.200
+Se encuentra detrás de los inicios de sesión de Microsoft que haces cada mañana y ha estado allí durante años.
+
+00:00:22.220 --> 00:00:27.580
+Este es el podcast M365FM, donde exploramos las personas, ideas y tecnologías que dan forma al futuro del trabajo.
+
+00:00:27.580 --> 00:00:34.660
+Al final, verás el flujo completo de inicio de sesión, el lenguaje claro, donde aparecen Microsoft 365 y Azure y los límites reales con los que la gente tropieza.
+
+00:00:35.620 --> 00:00:40.180
+OpenEddy Connect es un conjunto compartido de reglas que permite que una aplicación confíe en otra para confirmar tu identidad.
+
+00:00:40.580 --> 00:00:42.200
+Esa es la idea principal y todo lo demás son detalles.
+
+00:00:42.760 --> 00:00:48.440
+Cuando un sitio web te muestra un botón de iniciar sesión con Microsoft, le está transfiriendo esa tarea a Microsoft en lugar de pedirte que inventes otra contraseña.
+
+00:00:49.080 --> 00:00:53.040
+La aplicación nunca conoce tu contraseña y nunca lo necesita porque Microsoft responde por ti.
+
+00:00:53.040 --> 00:00:57.540
+Un estándar en este contexto es simplemente un acuerdo que muchas empresas deciden seguir.
+
+00:00:58.240 --> 00:01:03.240
+Es la misma idea que todos los cables de teléfono compartiendo la misma forma de enchufe, para no necesitar un cable distinto por cada dispositivo.
+
+00:01:03.760 --> 00:01:09.000
+Cuando todos acuerdan las reglas de identidad, una aplicación creada por un equipo puede confiar en un inicio de sesión manejado por otro.
+
+00:01:09.500 --> 00:01:13.280
+Esa confianza es lo que permite que todo funcione en escala que ninguna empresa podría manejar sola.
+
+00:01:13.840 --> 00:01:16.680
+Hay una sola oración que hace que el resto de este episodio sea más fácil de seguir.
+
+00:01:17.320 --> 00:01:21.440
+OAuth 2.0 maneja lo que tienes permitido hacer y OpenEddy Connect maneja quien eres.
+
+00:01:21.440 --> 00:01:27.760
+La mayor parte de la confusión sobre la identidad viene de mezclar ambas tareas así que manténlas separadas y el resto encajará.
+
+00:01:28.440 --> 00:01:31.900
+Probablemente hayas escuchado antes la frase inicio de sesión único y de ahí es de donde proviene.
+
+00:01:32.860 --> 00:01:36.100
+Un solo acceso puede llevarte a muchas aplicaciones sin que se te pida la contraseña repetidamente.
+
+00:01:36.780 --> 00:01:38.520
+Vale la pena conocer dos nombres antes de seguir adelante.
+
+00:01:39.620 --> 00:01:44.880
+El servicio que verifica tu identidad se llama Proveedor de Identidad y la aplicación que confía en esa verificación se llama Parte Dependiente.
+
+00:01:44.880 --> 00:01:50.240
+En el mundo de Microsoft el Proveedor de Identidad es Microsoft y la parte dependiente es cualquier aplicación a la que estés iniciando sesión.
+
+00:01:50.860 --> 00:01:55.400
+Sus dos roles aparecen en cada conversación sobre este tema así que valen los 10 segundos que toma aprenderlos.
+
+00:01:56.200 --> 00:01:58.220
+Imagina una herramienta de proyectos que tu equipo adoptó en el espacio.
+
+00:01:58.640 --> 00:02:01.600
+En lugar de crear otro inicio de sesión, haces clic en iniciar sesión con Microsoft's List.
+
+00:02:02.100 --> 00:02:08.680
+Nadie te envía un correo de confirmación, nadie te pide elegir una contraseña con un número y un símbolo y nadie guarda una copia de tus credenciales.
+
+00:02:08.680 --> 00:02:13.620
+Esa pequeña comodidad es la superficie de una máquina mucho más grande, y vale la pena entender esa máquina.
+
+00:02:14.320 --> 00:02:17.260
+La historia de por qué existe comienza con un estándar diferente que apareció primero.
+
+00:02:18.120 --> 00:02:19.800
+¿Por qué OAuth 2.0 no era suficiente por sí?
+
+00:02:20.300 --> 00:02:23.940
+OAuth 2.0 llegó primero y su función nunca tuvo que ver con la identidad.
+
+00:02:24.360 --> 00:02:29.760
+Permitía que una aplicación accediera a tus datos sin tener tu contraseña y lo hacía, mediante algo llamado token de acceso.
+
+00:02:30.500 --> 00:02:34.140
+Puedes ver ese token como un permiso con fecha de vencimiento y nada más, y nada más.
+
+00:02:35.020 --> 00:02:37.620
+Especifica lo que la aplicación puede hacer, pero no dice nada sobre quién eres.
+
+00:02:37.620 --> 00:02:41.280
+Esa brecha se convirtió en un problema real una vez que las aplicaciones comenzaron a multiplicarse.
+
+00:02:41.540 --> 00:02:47.740
+Cada empresa que quería conocer tu identidad añadió su propia versión a OAuth y esas versiones rara vez coincidían entre sí.
+
+00:02:48.600 --> 00:02:54.180
+Moverse entre herramientas significaba iniciar sesión una y otra vez, y cada nueva aplicación implicaba otra contraseña que recordar y eventualmente olvidar.
+
+00:02:54.760 --> 00:02:59.660
+La gente terminaba reutilizando la misma contraseña débil en todas partes, que es exactamente el hábito que hace que una sola filtración se renda en mí.
+
+00:03:00.100 --> 00:03:04.380
+OpenID Connect solucionó eso al añadir un segundo token al intercambio y este tiene un propósito único.
+
+00:03:04.380 --> 00:03:09.820
+El token de ID existe para probar tu identidad, mientras que el token de acceso sigue llevando lo que tienes permitido hacer.
+
+00:03:10.440 --> 00:03:14.160
+Separar esas dos funciones es lo que hizo que el inicio de sesión único funcionara en muchas aplicaciones.
+
+00:03:14.660 --> 00:03:19.060
+Una aplicación finalmente podía conocer tu identidad sin pretender que un permiso fuera un documento de identidad.
+
+00:03:19.840 --> 00:03:22.400
+También resolvió las partes que OAuth había dejado a criterio de cada empresa.
+
+00:03:23.300 --> 00:03:27.380
+Los alcances, scopes, que describen lo que una aplicación solicita se volvieron consistentes entre proveedores.
+
+00:03:28.040 --> 00:03:32.180
+Descubrimiento, que permite en la aplicación encontrar las direcciones de un proveedor por sí misma, también se volvió consistente.
+
+00:03:32.740 --> 00:03:37.720
+Cuando todos siguen las mismas reglas, un desarrollador puede moverse entre proveedores sin tener que reaprender lo básico cada vez.
+
+00:03:38.340 --> 00:03:39.560
+Nada de esto fue un pequeño ajuste.
+
+00:03:40.020 --> 00:03:44.980
+Antes del estándar, la identidad se unía a aplicación por aplicación y cada unión era un lugar donde algo podía fallar.
+
+00:03:45.780 --> 00:03:48.780
+La nueva capa dio a todos una forma compartida de hacer la misma pregunta simple.
+
+00:03:49.060 --> 00:03:51.940
+Y esa consistencia es lo que hizo que el inicio de sesión moderno se sienta sencillo.
+
+00:03:52.080 --> 00:03:55.960
+La recompensa para ti como usuario llega en un solo momento, y es el momento en que haces clic en iniciar sesión.
+
+00:03:55.960 --> 00:03:58.720
+Eso se da realmente cuando haces clic en iniciar sesión.
+
+00:03:59.140 --> 00:04:02.260
+El clic toma alrededor de un segundo, pero una cantidad sorprendente de cosas sucede dentro.
+
+00:04:02.700 --> 00:04:05.360
+Sigue el viaje una vez y todo el estándar deja de sentirse abstracto.
+
+00:04:05.940 --> 00:04:10.800
+Tu aplicación te envía al proveedor de identidad con un pequeño marcador adjunto, y ese marcador es la palabra OpenID.
+
+00:04:11.520 --> 00:04:17.340
+Es la señal que indica que esta aplicación necesita saber quién es esta persona, no solo a qué puede acceder Microsoft o MyControlReport.
+
+00:04:17.900 --> 00:04:20.900
+Escribes tu contraseña en la página de Microsoft en lugar de la aplicación.
+
+00:04:21.400 --> 00:04:24.800
+Y si tu organización requiere un segundo factor, esa verificación también ocurre aquí.
+
+00:04:24.800 --> 00:04:26.020
+La aplicación nunca ve nada.
+
+00:04:26.500 --> 00:04:30.760
+Cuando terminas, Microsoft te envía de vuelta la aplicación con un código de corta duración en lugar de tu escredencial.
+
+00:04:31.200 --> 00:04:33.440
+La aplicación intercambia ese código por tokens de bambalín.
+
+00:04:33.980 --> 00:04:37.240
+Así es como terminar teniendo una prueba de tu identidad sin siquiera tocar tu contraseña.
+
+00:04:38.360 --> 00:04:40.800
+Dos valores pequeños acompañan el proceso para mantener el intercambio.
+
+00:04:41.360 --> 00:04:44.560
+Uno es una cadena aleatoria llamada NONCE, y el otro se llama STATE.
+
+00:04:45.160 --> 00:04:47.800
+Ambos actúan como un número de recibo que debe coincidir al regresar.
+
+00:04:48.120 --> 00:04:53.500
+Cuando los números no coinciden, la aplicación rechaza la respuesta porque esa discrepancia es exactamente lo que parece un ataque de repetición.
+
+00:04:53.500 --> 00:04:58.340
+Este diseño es la razón por la que una brecha en un sitio web no puede entregar tu contraseña de Microsoft.
+
+00:04:59.240 --> 00:05:05.380
+La aplicación guarda tokens y los tokens pueden ser revocados, lo cual es una posición mucho mejor que una contraseña robada que abre todo a la vez.
+
+00:05:06.240 --> 00:05:09.860
+La versión recomendada del flujo añade una salvaguarda más llamada PKCE.
+
+00:05:10.580 --> 00:05:15.880
+Utiliza un valor aleatorio que la aplicación guarda y luego presenta más tarde, por lo que un código robado es inútil para cualquiera que lo obtenga.
+
+00:05:15.880 --> 00:05:18.280
+Hay una comodidad silenciosa más que vale la pena mencionar.
+
+00:05:18.760 --> 00:05:24.640
+El proveedor publica una lista pública de sus propias direcciones, y una aplicación puede leer esa lista en lugar de codificar algo fijo en su programa.
+
+00:05:25.160 --> 00:05:29.780
+Esa lista es la razón por la que un desarrollador puede apuntar una aplicación a Microsoft y dejar que el resto de la infraestructura se configure solo.
+
+00:05:30.000 --> 00:05:33.140
+También es la razón por la que cambiar de proveedor más adelante es menos doloroso de lo que parece.
+
+00:05:33.560 --> 00:05:41.860
+Si Microsoft rota sus claves de firma, lo cual hace periódicamente, la aplicación puede obtener las nuevas de esa misma lista sin que nadie edite el código.
+
+00:05:41.860 --> 00:05:45.420
+Un detalle es fácil de pasar por alto y explica mucho de lo que ves en pantalla.
+
+00:05:46.140 --> 00:05:49.860
+Todo esto ocurre mediante redireccionamientos, lo que significa que abandonas brevemente la aplicación y vuelves a él.
+
+00:05:50.000 --> 00:05:53.620
+Ese pequeño salto es la razón por la que el inicio de sesión a veces muestra la página de Microsoft por un momento.
+
+00:05:54.040 --> 00:05:58.600
+También es la razón por la que la aplicación necesita una dirección de retorno registrada para que tus credenciales no se envíen al lugar equivocado.
+
+00:05:58.880 --> 00:06:02.940
+La prueba regresa como un token, así que el siguiente paso es abrirlo y ver qué hay realmente dentro.
+
+00:06:03.900 --> 00:06:04.920
+¿Qué hay dentro del token de ID?
+
+00:06:05.360 --> 00:06:10.320
+El token de ID es un pequeño paquete de datos sobre ti, y su formato tiene un nombre que suena más difícil de lo que es.
+
+00:06:10.320 --> 00:06:15.160
+Se llama JSON Web Token, usualmente abreviado como J-W-T y pronunciado Y-O-Y-O-T.
+
+00:06:15.660 --> 00:06:19.180
+Lo que ves es una larga cadena de letras y puntos, razón por la cual a la gente le resulta intimidante.
+
+00:06:19.500 --> 00:06:20.600
+El contenido es sencillo y escaso.
+
+00:06:21.040 --> 00:06:22.740
+Un proveedor firma el paquete con una clave privada.
+
+00:06:23.180 --> 00:06:27.060
+Cualquier aplicación puede verificar esa firma con la clave pública correspondiente antes de confiar en una sola pada.
+
+00:06:27.600 --> 00:06:31.620
+Dentro encontrarás un puñado de entradas estándar, y cada una responde a una pregunta básica.
+
+00:06:32.120 --> 00:06:35.100
+Una entrada nombra al emisor, que es el proveedor que creó el token en primer lugar.
+
+00:06:35.100 --> 00:06:42.060
+Otra entrada llamada SUB es un identificador único para ti, y deliberadamente no es tu correo electrónico ni tu nombre, ni tu nombre.
+
+00:06:42.320 --> 00:06:44.660
+Otra nombre a la audiencia, que es la aplicación para la cual se creó el token.
+
+00:06:44.940 --> 00:06:47.680
+Un token destinado a una aplicación no puede ser reutilizado discretamente por otro diferente.
+
+00:06:48.000 --> 00:06:50.000
+Esa última entrada es un detalle pequeño con una gran función.
+
+00:06:50.340 --> 00:06:52.840
+Evita que un token válido sea utilizado en un lugar que nunca se destinó.
+
+00:06:53.440 --> 00:06:54.460
+El resto solo tiempo que un texto.
+
+00:06:55.300 --> 00:07:00.040
+Una entrada indica cuándo expiré el token, otra cuándo se emitió, y otra cuándo iniciaste sesión realmente.
+
+00:07:00.680 --> 00:07:02.140
+En once de hace un momento aparece aquí también.
+
+00:07:02.600 --> 00:07:06.180
+Es como la aplicación confirma que este token pertenece al inicio de sesión que comenzó y no a otro.
+
+00:07:06.880 --> 00:07:08.760
+A una aplicación que verifica todo esto está de un trabajo real.
+
+00:07:09.480 --> 00:07:11.780
+Desde tu lado de la pantalla parece que no pasó nada en absoluto.
+
+00:07:12.220 --> 00:07:14.180
+Firmar es lo que convierte esto de una nota en una prueba.
+
+00:07:14.700 --> 00:07:18.060
+Sin una firma, un token de identidad sería un papel que cualquiera podría escribir.
+
+00:07:18.680 --> 00:07:21.260
+La aplicación no tendría forma de distinguir uno real de uno falso.
+
+00:07:21.840 --> 00:07:23.920
+La parte honesta es que la aplicación tiene que verificarlo de todos.
+
+00:07:24.500 --> 00:07:28.480
+Un token que llegue y se confía en él, sin esa verificación, no es más que una cadena con apariencia segura.
+
+00:07:28.720 --> 00:07:29.400
+Con apariencia segura.
+
+00:07:29.400 --> 00:07:32.360
+Ese error aparece en sistemas reales con mucho más frecuencia de lo que esperaría.
+
+00:07:32.940 --> 00:07:36.140
+Es una de las razones por las que los equipos de seguridad se ponen nerviosos con el código de iniciación.
+
+00:07:36.580 --> 00:07:39.280
+Hay un límite que vale la pena mencionar aquí porque mantiene las expectativas claras.
+
+00:07:39.620 --> 00:07:41.460
+Un token de identidad le dice a una aplicación quién eres.
+
+00:07:41.820 --> 00:07:44.920
+No tiene opinión sobre si deberías ver un registro en particular o hacer clic en un botón especial.
+
+00:07:45.600 --> 00:07:50.380
+La aplicación aún tiene que tomar esas decisiones por sí misma usando la identidad que recibió como punto de partida.
+
+00:07:51.080 --> 00:07:54.080
+Aquí es donde las herramientas de Microsoft que ya abres cada día entran en escena.
+
+00:07:54.080 --> 00:08:00.460
+Donde esto aparece en Microsoft 365 y Azure, el servicio de identidad de Microsoft, se llama Microsoft Entry.id.
+
+00:08:00.860 --> 00:08:03.860
+La mayoría de la gente aún lo conoce por su antiguo nombre, Azure Active Directory.
+
+00:08:05.360 --> 00:08:11.040
+Microsoft anunció ese cambio de nombre el 11 de julio de 2023 y el nombre cambió mientras el comportamiento subyacente permaneció igual.
+
+00:08:11.040 --> 00:08:14.640
+Si su inicio de sesión funcionaba antes de esa fecha, funcionó de la misma manera.
+
+00:08:15.060 --> 00:08:18.520
+Es por eso que el nombre antiguo todavía aparece en artículos y oferta de trabajo más antiguo.
+
+00:08:19.100 --> 00:08:23.260
+El servicio detrás de Entry.id utiliza OpenID Connect y esta es la conexión que vale la pena recordar.
+
+00:08:23.820 --> 00:08:27.780
+Significa que el mismo mecanismo impulsa el botón de iniciar sesión con Microsoft en cualquier sitio web.
+
+00:08:28.600 --> 00:08:32.020
+Ese mismo mecanismo le permite iniciar sesión en Teams, SharePoint y OneDrive.
+
+00:08:32.700 --> 00:08:36.840
+Entonces inicia sesión una vez por la mañana y cada una de esas herramientas acepta ese inicio de sesión único el resto del día.
+
+00:08:37.580 --> 00:08:42.980
+Desde su perspectiva, parece que las aplicaciones ya le conocen y detrás de esa sensación, este estándar hace su trabajo silenciosamente.
+
+00:08:43.480 --> 00:08:47.580
+Eso es el inicio de sesión único y funciona porque el proveedor puede reutilizar una sesión en la que ya confía.
+
+00:08:48.300 --> 00:08:53.920
+Su organización también obtiene una parte privada de este sistema llamada inquilino que decide quién puede pasar por la puerta principal.
+
+00:08:54.480 --> 00:09:00.440
+Una aplicación puede dirigirse solo a su organización, a cualquier organización o a cuentas personales de Microsoft, dependiendo de para quién fue creada.
+
+00:09:01.100 --> 00:09:04.480
+Esa configuración es la razón por la que una aplicación de trabajo puede mantener fuera a los extraños,
+
+00:09:04.480 --> 00:09:07.240
+mientras que una aplicación de consumo puede dar la bienvenida a cualquiera con una cuenta Microsoft.
+
+00:09:07.340 --> 00:09:10.260
+Esto va más allá de las páginas de inicio de sesión y los principiantes rara vez oyen hablar.
+
+00:09:10.740 --> 00:09:16.200
+Si construye un sitio de Power Pages, puede integrar OpenID Connect con EntraID y permitir que los visitantes usen sus credenciales de trabajo.
+
+00:09:17.220 --> 00:09:22.940
+Los conectores personalizados funcionan de la misma manera, por lo que una aplicación que usted cree puede confiar en la identidad de su organización sin escribir código de identidad.
+
+00:09:23.780 --> 00:09:26.760
+Para un creador que nunca ha manejado de autenticación, ese es un verdadero atajo.
+
+00:09:27.320 --> 00:09:30.160
+La parte más difícil de construir una aplicación suele ser la parte que demuestra Kindle.
+
+00:09:30.160 --> 00:09:34.220
+Nada de esto requiere que usted sea un desarrollador y nada de esto le pide que gestione nada.
+
+00:09:34.780 --> 00:09:37.160
+Ya está funcionando y lo más útil que puede hacer es reconocerlo.
+
+00:09:38.640 --> 00:09:43.300
+Una vez que puede identificarlo, la próxima vez que un inicio de sesión se comporte de forma extraña, al menos habrá que capa revisar.
+
+00:09:43.720 --> 00:09:44.920
+Una nota honesta antes de continuar.
+
+00:09:45.280 --> 00:09:49.620
+OpenID Connect es una capa dentro de un inicio de sesión de Microsoft y hay muchas otras piezas a su alrededor,
+
+00:09:50.160 --> 00:09:52.740
+incluyendo avisos multifactor, reglas de dispositivos y licencias.
+
+00:09:53.380 --> 00:09:59.260
+Este estándar maneja la identidad y no todo lo demás, así que considérelo como una parte importante en lugar de toda la máquina.
+
+00:09:59.960 --> 00:10:02.260
+Debido a que esto está en todas partes, los errores también están en todas partes.
+
+00:10:02.860 --> 00:10:04.820
+Los errores que comete la gente y las limitaciones son estas.
+
+00:10:05.420 --> 00:10:07.960
+El primer error es tratar el token de ID como una llave.
+
+00:10:08.320 --> 00:10:13.820
+Demuestra quién es usted y no le otorga nada, por lo que una aplicación que dependa de él para obtener permisos ha confundido ambos tokens.
+
+00:10:14.320 --> 00:10:17.540
+El token de acceso abre puertas mientras que el token de ID es el que dice su nombre.
+
+00:10:18.440 --> 00:10:22.460
+Confundirlos parece inofensivo una demo rápida, pero se vuelve un agujero real cuando la aplicación se expone a internet.
+
+00:10:22.680 --> 00:10:25.060
+El segundo error es aceptar un token de ID sin verificarlo.
+
+00:10:25.060 --> 00:10:28.760
+Es como dejar entrar a alguien en un edificio porque te entrega una nota que dice que trabaja ahí.
+
+00:10:29.500 --> 00:10:34.880
+La firma y las entradas estándar son verificables y omitir ese paso convierte una garantía sólida en una simple suposición.
+
+00:10:35.620 --> 00:10:39.180
+Muchas aplicaciones reciben un token y lo aceptan sin más porque la librería hace que todo parezca automático.
+
+00:10:39.700 --> 00:10:41.200
+La verificación faltaba silenciosamente tú.
+
+00:10:41.760 --> 00:10:44.580
+El tercer error es usar OpenID Connect donde no hay ninguna persona involucrada.
+
+00:10:45.140 --> 00:10:49.520
+Cuando dos servidores necesitan comunicarse sin presencia humana, OpenID Connect es la herramienta incorrecta.
+
+00:10:49.520 --> 00:10:52.220
+La correcta es el flujo de credenciales de cliente de OU.
+
+00:10:52.600 --> 00:10:56.080
+Es una confusión común porque ambos protocolos se ven casi idénticos en la superficie.
+
+00:10:57.020 --> 00:10:59.620
+La diferencia solo aparece cuando preguntas ¿Quién está iniciando sesión?
+
+00:11:00.500 --> 00:11:03.700
+Si la respuesta honesta es nadie, entonces estás buscando el estándar equivocado.
+
+00:11:04.360 --> 00:11:08.100
+El cuarto error es recurrir a un flujo antiguo que el mundo moderno ya ha superado.
+
+00:11:09.000 --> 00:11:12.600
+El flujo implícito existe principalmente para casos que no pueden usar la ruta recomendada.
+
+00:11:13.240 --> 00:11:17.020
+Esa ruta es el flujo de código de autorización con un complemento de seguridad llamado PKCE.
+
+00:11:17.020 --> 00:11:20.820
+Un tutorial que todavía enseña la forma antigua suele ser señal de que está desactualizado.
+
+00:11:21.360 --> 00:11:23.400
+Seguirlo puede dejar una aplicación más vulnerable de lo necesario.
+
+00:11:23.760 --> 00:11:26.140
+Luego están las limitaciones reales y estas importan más que los horrores.
+
+00:11:26.680 --> 00:11:31.660
+OpenID Connect no decide qué puedes hacer una vez dentro y no le dice a nadie cómo debes probar tu identidad.
+
+00:11:32.460 --> 00:11:37.180
+Transporta una identidad entre sistemas y la reglaje o bien en el acceso residen en otro lugar completamente distinto.
+
+00:11:37.920 --> 00:11:42.300
+Esperar que este estándar maneje los permisos es como esperar que un pasaporte abra todas las puertas del país.
+
+00:11:42.760 --> 00:11:44.380
+Tampoco es magia porque es un acuerdo.
+
+00:11:44.380 --> 00:11:47.200
+Un acuerdo solo funciona cuando ambas partes lo cumplen.
+
+00:11:47.720 --> 00:11:52.580
+Un proveedor que firma descuidadamente o una aplicación que no verifica nada puede convertir un buen estándar en una puerta débil.
+
+00:11:53.100 --> 00:11:56.840
+Ningún protocolo puede reparar eso desde adentro, por eso los detalles importan más que el nombre.
+
+00:11:57.320 --> 00:12:02.480
+El estándar te entrega una base sólida, pero el edificio depende de qué tan cuidadosamente construya cada parte sobre él.
+
+00:12:02.840 --> 00:12:07.320
+Una vez que ves esos límites, es más fácil entender por qué el estándar ganó frente a la forma antigua de hacer lo mismo.
+
+00:12:08.260 --> 00:12:09.580
+¿Cómo se compara frente a la forma antigua?
+
+00:12:09.580 --> 00:12:13.760
+La forma antigua es XAML, que persigue el mismo objetivo con un conjunto de herramientas muy diferente.
+
+00:12:14.260 --> 00:12:19.300
+También delega el inicio de sesión a un proveedor confiable y permite que un login te lleve a través de muchas aplicaciones.
+
+00:12:19.780 --> 00:12:20.820
+La diferencia es el empaquetado.
+
+00:12:21.220 --> 00:12:23.380
+XAML está escrito en XML, que es más pesado para trabajar.
+
+00:12:24.000 --> 00:12:28.080
+Fue creado principalmente para páginas web, en una era antes de que los teléfonos y las aplicaciones dominan.
+
+00:12:28.920 --> 00:12:34.040
+OpenID Connect es más ligero y está basado en JSON, un formato que es más fácil de leer y escribir para el software moderno.
+
+00:12:34.040 --> 00:12:38.860
+Por eso funciona igual de bien en una aplicación móvil o una herramienta de escritorio que en un navegador.
+
+00:12:39.340 --> 00:12:44.900
+También devuelve un token de acceso junto con la prueba de identidad, por lo que un solo intercambio cubre tanto tu identidad como lo que puedes alcanzar.
+
+00:12:45.580 --> 00:12:47.260
+XAML nunca fue diseñado para esa segunda tarea.
+
+00:12:47.580 --> 00:12:51.260
+Esa es parte de la razón por la que empezó a sentirse como algo fuera de lugar cuando las APIs se convirtieron en el centro de todo.
+
+00:12:51.480 --> 00:12:55.160
+XAML no ha desaparecido y muchas grandes organizaciones todavía lo ejecutan para sistemas más antiguos.
+
+00:12:55.560 --> 00:13:00.020
+OpenID Connect es el estándar más nuevo y es el que es más probable que encuentres en cualquier cosa construida esta década.
+
+00:13:00.280 --> 00:13:03.600
+Conocer ambos nombres ayuda porque te encontrarás con cada uno dependiendo de dónde trabajes.
+
+00:13:04.040 --> 00:13:08.400
+Si cambias de empresa podrías encontrar una que ejecute XAML por dentro y OpenID Connect en los bordes.
+
+00:13:08.480 --> 00:13:10.180
+Esa mezcla es completamente normal.
+
+00:13:10.620 --> 00:13:11.580
+El punto práctico es simple.
+
+00:13:12.320 --> 00:13:17.600
+Cuando ves XAML estás viendo el pasado que perdura y cuando ves OpenID Connect estás viendo el estándar para lo que viene después.
+
+00:13:18.180 --> 00:13:21.780
+Así que volvamos a tu día a día y a lo que esto realmente significa, lo que esto significa para tu propio trabajo.
+
+00:13:22.340 --> 00:13:24.400
+No tienes que construir nada de esto para beneficiarte de ello.
+
+00:13:24.680 --> 00:13:26.360
+Y esa es la parte más liberadora de toda la historia.
+
+00:13:26.880 --> 00:13:32.300
+OpenID Connect ya se está ejecutando debajo de los inicios de sesión que usas cada mañana y ahora puedes reconocerlo mientras trabaja.
+
+00:13:32.300 --> 00:13:36.300
+Cuando un inicio de sesión se siente completamente invisible, esa suele ser la señal de que estás haciendo su trabajo.
+
+00:13:36.620 --> 00:13:37.840
+El objetivo principal es no ir en tu camino.
+
+00:13:38.320 --> 00:13:40.040
+Vale la pena llevar contigo a la versión corta.
+
+00:13:40.720 --> 00:13:41.700
+Una pregunta que es quién eres.
+
+00:13:42.340 --> 00:13:44.300
+Y un token, el token de ID que la responde.
+
+00:13:44.740 --> 00:13:49.440
+Un flujo lleva esa respuesta entre sistemas y un lugar donde vive en tu mundo que es Microsoft Entra ID.
+
+00:13:49.440 --> 00:13:54.740
+Si no recuerdas nada más, recuerda que el estándar es una forma de responder a una pregunta simple de manera segura.
+
+00:13:55.460 --> 00:13:57.700
+Lo hace una y otra vez entre sistemas que aún no se conocen.
+
+00:13:58.100 --> 00:14:03.300
+Eso importa más de lo que parece, porque entregamos nuestra identidad al software docenas de veces al día sin pensarlo dos veces.
+
+00:14:03.940 --> 00:14:06.960
+Una vez que puedes ver la maquinaria, empiezas a notar dónde es sólida y dónde es débil.
+
+00:14:07.620 --> 00:14:09.700
+Esa conciencia es donde comienza la verdadera comprensión.
+
+00:14:10.180 --> 00:14:15.020
+No necesitas ser un experto en identidad para hacer una mejor pregunta la próxima vez que algo en un inicio de sesión parezca extraño.
+
+00:14:15.360 --> 00:14:15.960
+Y tienes una pregunta.
+
+00:14:15.960 --> 00:14:28.890
+¿En tu propio trabajo has confiado a la iniciación?

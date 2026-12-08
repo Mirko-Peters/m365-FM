@@ -1,0 +1,5176 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:02.380
+Stworzyłeś SharePoint dla osób, które przeglądają.
+
+00:00:02.580 --> 00:00:03.660
+Kopilot nie przegląda.
+
+00:00:03.900 --> 00:00:06.980
+Zadaje jedno pytanie, co ta osoba widzi i co odpowiada monitom.
+
+00:00:07.140 --> 00:00:07.920
+To cały test.
+
+00:00:08.160 --> 00:00:10.920
+Nic o nawigacji, nazwach witryn, ani strukturze folderów,
+
+00:00:10.980 --> 00:00:12.600
+o którą kłóciłeś się przez trzy lata.
+
+00:00:12.860 --> 00:00:15.620
+Dlatego dzisiaj omówimy strukturę, która przetrwa to pytanie.
+
+00:00:15.920 --> 00:00:20.160
+Witryny, centra, uprawnienia, etykiety, metadane, cykl życia i porządkowanie,
+
+00:00:20.340 --> 00:00:21.360
+które to wszystko spaja.
+
+00:00:21.580 --> 00:00:24.360
+Jeśli twój dzierżawca ma zostać przesłuchany przez sztuczną inteligencję,
+
+00:00:24.460 --> 00:00:26.000
+zasubskrybuj podcast M365FM,
+
+00:00:26.900 --> 00:00:29.680
+zanim obejrzysz kolejny odcinek o tym, co tak naprawdę odkrywa Kopilot.
+
+00:00:29.680 --> 00:00:33.920
+Ale zanim zajmiemy się architekturą, segmentem sponsora Stella Migrator for Exchange,
+
+00:00:34.080 --> 00:00:36.160
+porozmawiajmy o tym, skąd pochodzą twoje treści.
+
+00:00:36.380 --> 00:00:38.000
+Każdy dzierżawca ma swoją historię.
+
+00:00:38.200 --> 00:00:41.320
+Ktoś przeniósł pocztę ze starego serwera lokalnego, z innej platformy lub z firmy,
+
+00:00:41.400 --> 00:00:44.480
+którą przejąłeś dwa lata temu i wszystko, co pojawiło się podczas tej przeprowadzki,
+
+00:00:44.600 --> 00:00:48.300
+jest teraz częścią twojej architektury informacji, niezależnie od tego, czy to planowałeś, czy nie.
+
+00:00:48.480 --> 00:00:51.680
+Obejmuje to pocztę, obejmuje załączniki i obejmuje każdy kontrakt,
+
+00:00:51.840 --> 00:00:54.920
+każdy arkusz kalkulacyjny, każdy proszę zachować ten poufny wątek,
+
+00:00:54.920 --> 00:00:57.020
+który Kopilot później zindeksuje i pobierze.
+
+00:00:57.020 --> 00:01:01.040
+Oto, co zwykle się dzieje. Migracja jest traktowana jako zadanie logistyczne.
+
+00:01:01.200 --> 00:01:04.200
+Przenieś skrzynki pocztowe, dotrzymaj terminu, napraw szczegóły później,
+
+00:01:04.360 --> 00:01:05.980
+a szczegóły okazują się architekturą.
+
+00:01:06.160 --> 00:01:08.920
+Zduplikowane elementy, uszkodzone struktury folderów, skrzynki pocztowe,
+
+00:01:09.000 --> 00:01:12.020
+trafiające w niewłaściwe miejsca, współdzielone dane bez wyraźnego właściciela.
+
+00:01:12.320 --> 00:01:14.260
+Nieuporządkowana migracja nie pozostaje w przeszłości.
+
+00:01:14.540 --> 00:01:16.540
+Staje się bałaganem, którym teraz musisz zarządzać.
+
+00:01:16.680 --> 00:01:19.460
+Tak więc czysta migracja jest pierwszym aktem architektury informacji.
+
+00:01:19.620 --> 00:01:22.440
+To moment, w którym decydujesz, co trafia do dzierżawy i w jakim kształcie.
+
+00:01:22.440 --> 00:01:25.360
+To jest miejsce, w którym Stella Migrator for Exchange pasuje.
+
+00:01:25.520 --> 00:01:28.420
+To narzędzie do migracji, które przenosi skrzynki pocztowe ze źródeł,
+
+00:01:28.460 --> 00:01:30.560
+takich jak lokalny Exchange do Exchange Online,
+
+00:01:30.720 --> 00:01:33.400
+zapewniając kontrolę nad tym, co jest przenoszone i jak trafia.
+
+00:01:33.580 --> 00:01:35.360
+To jest punkt, który warto zapamiętać.
+
+00:01:35.560 --> 00:01:38.480
+Zanim zaprojektujesz jedną witrynę, sprawdź, co wkładasz do dzierżawy.
+
+00:01:38.640 --> 00:01:39.920
+Kopilot przeczyta to wszystko.
+
+00:01:40.200 --> 00:01:41.880
+Wróćmy teraz do modelu, który zawodzi.
+
+00:01:42.080 --> 00:01:44.600
+W starym modelu nawigacja stanowiła granice bezpieczeństwa.
+
+00:01:44.800 --> 00:01:47.560
+Twój internet nie został zaprojektowany z myślą o tym, jak ludzie pracują dzisiaj.
+
+00:01:47.800 --> 00:01:50.920
+Został zaprojektowany z myślą o strukturze, stronach, hierarchiach nawigacji.
+
+00:01:52.440 --> 00:01:55.220
+Są witryny działów pod tymi bibliotekami, pod tymi folderami,
+
+00:01:55.340 --> 00:01:57.940
+a gdzieś na dole tego drzewa dokument, którego ktoś potrzebował.
+
+00:01:58.140 --> 00:02:00.280
+Cały system został zbudowany na jednym.
+
+00:02:00.500 --> 00:02:02.480
+Osoba zaczyna od góry i schodzi w dół.
+
+00:02:02.660 --> 00:02:06.740
+A ten projekt zawierał ukryte założenie, że ludzie znajdują tylko to, czego szukają.
+
+00:02:06.960 --> 00:02:08.040
+Pomyśl, co to znaczy.
+
+00:02:08.280 --> 00:02:12.700
+Plik znajduje się w folderze 4 poziomy głęboko w witrynie o nazwie Finance Working Group 2019.
+
+00:02:13.800 --> 00:02:14.760
+Nikt do niego nie linkuje.
+
+00:02:15.000 --> 00:02:17.340
+Nikt go nie szuka, ponieważ nikt nie wie, że istnieje.
+
+00:02:17.520 --> 00:02:20.460
+Technicznie rzecz biorąc, uprawnienia na tej stronie są szeroko otwarte.
+
+00:02:20.460 --> 00:02:23.680
+Każdy w firmie może go przeczytać, ale w praktyce nikt nigdy tego nie robi.
+
+00:02:23.840 --> 00:02:24.860
+To działało przez lata.
+
+00:02:25.100 --> 00:02:28.240
+Nie dlatego, że uprawnienia były odpowiednie, ale dlatego, że ścieżka była długa.
+
+00:02:28.460 --> 00:02:30.660
+Wysiłek włożony w znalezienie czegoś działał jak filtr.
+
+00:02:30.860 --> 00:02:35.800
+Musiałeś znać nazwę witryny, ktoś musiał ci wysłać link lub musiałeś kliknąć przez 6 menu i poprawnie zgadnąć.
+
+00:02:35.940 --> 00:02:38.900
+W większości organizacji tak właśnie działał prawdziwy model dostępu.
+
+00:02:39.080 --> 00:02:44.140
+Uprawnienia mówiły jedno, nawigacja mówiła drugie, a nawigacja pełniła większość funkcji ochronnych.
+
+00:02:44.320 --> 00:02:46.240
+W ten sposób przetrwały słabe uprawnienia.
+
+00:02:46.480 --> 00:02:49.180
+Witryny tworzone jako publiczne, ponieważ tak było domyślnie.
+
+00:02:49.180 --> 00:02:54.240
+Grupa dzwoniła do wszystkich z wyjątkiem użytkowników zewnętrznych dodanych do biblioteki podczas intensywnego projektu.
+
+00:02:54.400 --> 00:02:57.920
+Link do udostępniania ustawiony dla całej firmy, ponieważ był szybszy niż wybieranie nazw.
+
+00:02:58.060 --> 00:02:59.740
+Każda decyzja była drobną decyzją.
+
+00:02:59.960 --> 00:03:04.560
+Każda technicznie była luką i każda pozostała nieszkodliwa, ponieważ treść za nią kryła się z wysiłkiem.
+
+00:03:04.760 --> 00:03:05.920
+To jest bezpieczeństwo.
+
+00:03:06.060 --> 00:03:08.280
+I działało jako kontrola, ale nikt tego nie zapisał.
+
+00:03:08.440 --> 00:03:10.140
+Nigdy nie pojawiło się w dokumencie z polityką.
+
+00:03:10.360 --> 00:03:13.060
+Nigdy nie pojawiło się na liście kontrolnej audytu i nikt nie przypisał jej właściciela.
+
+00:03:13.060 --> 00:03:16.060
+Wszyscy po prostu na nim polegali, tak jak polega się na drzwiach, które zawsze były zablokowane.
+
+00:03:16.280 --> 00:03:17.800
+Nigdy nie decydowano, że są zamknięte.
+
+00:03:17.920 --> 00:03:19.180
+Po prostu nigdy się nie otwierały.
+
+00:03:19.380 --> 00:03:20.080
+Taki jest model.
+
+00:03:20.320 --> 00:03:22.280
+Granica bezpieczeństwa zbudowana z tarcia.
+
+00:03:22.480 --> 00:03:25.660
+A tarcie to właśnie to, co drugi pilot usuwa jednym ruchem.
+
+00:03:25.840 --> 00:03:27.180
+Co tak naprawdę się zmieniło?
+
+00:03:27.420 --> 00:03:29.080
+Kontekst zastępuje nawigację.
+
+00:03:29.280 --> 00:03:30.980
+Praca nie zaczyna się już od witryny.
+
+00:03:31.240 --> 00:03:32.260
+Zaczyna się od monitu.
+
+00:03:32.520 --> 00:03:33.700
+Ktoś siedzi na spotkaniu.
+
+00:03:33.900 --> 00:03:35.560
+Klient pyta o klauzulę odnowienia.
+
+00:03:35.800 --> 00:03:37.800
+Otwierają co pilota i piszą jedno zdanie.
+
+00:03:38.040 --> 00:03:41.620
+Nie zastanawiają się, która witryna zawiera umowę, która biblioteka lub który folder.
+
+00:03:41.860 --> 00:03:42.360
+Nie wiedzą.
+
+00:03:42.540 --> 00:03:46.100
+I nie powinni musieć, ponieważ cała idea narzędzia polega na tym, aby pominąć ten krok.
+
+00:03:46.260 --> 00:03:47.740
+Więc punkt wyjścia się przesunął.
+
+00:03:47.880 --> 00:03:49.300
+Kiedyś chodziło o to, gdzie to jest.
+
+00:03:49.500 --> 00:03:50.960
+Teraz chodzi o to, czego potrzebuje.
+
+00:03:51.100 --> 00:03:52.000
+To jest kontekst.
+
+00:03:52.160 --> 00:03:54.220
+I o to, co co pilot robi z tym kontekstem.
+
+00:03:54.420 --> 00:03:55.380
+Nie otwiera witryny.
+
+00:03:55.620 --> 00:03:57.020
+Obejmuje je wszystkie naraz.
+
+00:03:57.400 --> 00:04:03.140
+Biblioteki SharePoint, pliki OneDrive, czaty Teams, wątki poczty, transkrypcje spotkań, jedno żądanie, jedna ścieżka.
+
+00:04:03.140 --> 00:04:09.100
+Witryna finansowa, o której zapomniałeś, znajduje się tuż obok czatu projektu z zeszłego wtorku i oba są brane pod uwagę jednocześnie.
+
+00:04:09.300 --> 00:04:11.200
+Twoja struktura kiedyś oddzielała te rzeczy.
+
+00:04:11.460 --> 00:04:13.940
+Różne witryny, różne narzędzia, różne obszary dzierżawy.
+
+00:04:14.120 --> 00:04:18.020
+Co pilot traktuje te obszary jako jeden zbiór, to zmienia to, co tak naprawdę chronisz.
+
+00:04:18.240 --> 00:04:24.080
+Stara jednostka dostępu to strona plik lub witryna, o której myślałeś, że jest w różnych miejscach, kto może wejść do tego miejsca, kto może otworzyć ten dokument.
+
+00:04:24.280 --> 00:04:26.240
+Ale nowa jednostka wcale nie jest miejscem.
+
+00:04:26.340 --> 00:04:27.060
+To odpowiedź.
+
+00:04:27.160 --> 00:04:27.900
+Pomyśl o tym.
+
+00:04:28.200 --> 00:04:29.360
+Użytkownik zadaje pytanie.
+
+00:04:29.360 --> 00:04:33.000
+Kopilot pobiera kilka fragmentów z kilku źródeł i łączy je w jedną odpowiedź.
+
+00:04:33.180 --> 00:04:35.100
+Użytkownik nigdy nie widzi ścieżki do folderu.
+
+00:04:35.280 --> 00:04:36.560
+Nigdy nie widzi nazwy witryny.
+
+00:04:36.780 --> 00:04:38.060
+Widzi zdanie, być może z cytatem.
+
+00:04:38.180 --> 00:04:41.780
+A to zdanie może zawierać fragment dokumentu, o którego istnieniu użytkownik nigdy nie wiedział.
+
+00:04:41.940 --> 00:04:44.760
+Tak więc dostęp nie polega już na tym, czy możesz otworzyć ten plik.
+
+00:04:44.840 --> 00:04:47.820
+Chodzi o to, czy zawartość tego pliku może znaleźć się w czyjejś odpowiedzi.
+
+00:04:47.980 --> 00:04:51.920
+To są różne pytania, a większość najemców została stworzona tylko po to, aby odpowiedzieć na pierwsze.
+
+00:04:52.060 --> 00:04:55.680
+Porównajmy teraz te dwa modele bezpośrednio, ponieważ różnica jest strukturalna.
+
+00:04:55.840 --> 00:04:58.180
+Przeglądanie hierarchii działa jak chodzenie po budynku.
+
+00:04:58.400 --> 00:05:00.580
+Wybierasz piętro, potem korytarz, a potem drzwi.
+
+00:05:00.780 --> 00:05:03.400
+Każdy krok wymaga wysiłku i każdy krok zawęża opcję.
+
+00:05:03.660 --> 00:05:05.900
+Zawsze widzisz tylko pokoje, do których wchodzisz.
+
+00:05:06.060 --> 00:05:07.920
+Pobieranie z indeksu działa w ten sposób.
+
+00:05:08.220 --> 00:05:12.000
+Wszystko, co wolno Ci czytać, zostaje spłaszczone do jednej przeszukiwalnej powierzchni.
+
+00:05:12.180 --> 00:05:13.620
+Bez pięter, bez korytarzy.
+
+00:05:13.780 --> 00:05:17.740
+Pytanie wchodzi, a najbliższe do pasowania wychodzą uszeregowane według tego, jak dobrze pasują.
+
+00:05:17.980 --> 00:05:20.260
+Ścieżka nie ma znaczenia, odległość nie ma znaczenia.
+
+00:05:20.480 --> 00:05:21.660
+Liczą się tylko dwie rzeczy.
+
+00:05:21.860 --> 00:05:23.680
+Czy masz uprawnienia i czy treść pasuje.
+
+00:05:23.880 --> 00:05:25.580
+Tak więc wysiłek przestał być filtrem.
+
+00:05:25.760 --> 00:05:29.660
+Plik o głębokości czterech poziomów jest dokładnie tak blisko Monitu, jak plik na stronie głównej.
+
+00:05:29.800 --> 00:05:31.460
+To jest zmiana, która coś ujawnia.
+
+00:05:31.680 --> 00:05:34.480
+Większość organizacji nie tworzyła swoich dzierżawców do wyszukiwania.
+
+00:05:34.680 --> 00:05:35.960
+Tworzyły je do przeglądania.
+
+00:05:36.180 --> 00:05:42.500
+Ich struktura zakłada, że użytkownik przejdzie ścieżkę, dokona wyborów po drodze i dotrze do niej z pewnym poczuciem kontekstu tego, co widzi.
+
+00:05:42.500 --> 00:05:44.180
+Drugi pilot nie idzie ścieżką.
+
+00:05:44.180 --> 00:05:46.000
+Dociera z już gotową odpowiedzią.
+
+00:05:46.200 --> 00:05:48.200
+Oto więc nazwa tego, co wszystkich spowalnia.
+
+00:05:48.440 --> 00:05:49.400
+Nazywam to modelem.
+
+00:05:49.620 --> 00:05:52.240
+Model to strukturalne założenie leżące u podstaw dzierżawcy.
+
+00:05:52.500 --> 00:05:58.300
+Mówi on, że treść jest uporządkowana według miejsca, dostęp jest kontrolowany według miejsca, a ludzie docierają do treści, przemieszczając się między miejscami.
+
+00:05:58.480 --> 00:06:01.760
+Każda decyzja dotycząca witryn, folderów i uprawnień znajduje się na nim.
+
+00:06:01.920 --> 00:06:04.040
+I nie jest to złe, ponieważ narzędzia są złe.
+
+00:06:04.260 --> 00:06:06.640
+Jest to złe, ponieważ świat wokół niego się zmienił.
+
+00:06:06.640 --> 00:06:12.620
+Pobieranie nie dba o miejsce, dlatego zespoły ciągle dodają banery szkoleniowe i ostrzeżenia, a problemy i tak się pojawiają.
+
+00:06:12.840 --> 00:06:15.440
+Traktują piętro strukturalne jak problem z zachowaniem.
+
+00:06:15.660 --> 00:06:18.580
+Aby naprawić model, najpierw musisz zobaczyć, co go zastąpiło.
+
+00:06:18.800 --> 00:06:24.280
+Musisz zrozumieć, jak kopilot faktycznie odczytuje Twoją dzierżawę, co pobiera, co filtruje i w jakiej kolejności.
+
+00:06:24.540 --> 00:06:27.800
+Jak kopilot odczytuje Twoją dzierżawę, graf, indeks, uprawnienia.
+
+00:06:28.080 --> 00:06:30.080
+Zacznij od tego, gdzie znajduje się zawartość.
+
+00:06:30.080 --> 00:06:36.240
+Wszystko w Microsoft 365 znajduje się na jednej warstwie, Microsoft Graph, pliki, poczta, czaty, wpisy w kalendarzu, transkrypcje spotkań.
+
+00:06:36.420 --> 00:06:38.160
+Graph łączy te elementy i je opisuje.
+
+00:06:38.320 --> 00:06:39.800
+Kopilot opiera się na tej warstwie.
+
+00:06:40.040 --> 00:06:43.020
+Na grafie znajduje się indeks semantyczny, a nie lista słów kluczowych.
+
+00:06:43.240 --> 00:06:44.040
+Mapuje znaczenie.
+
+00:06:44.280 --> 00:06:48.500
+Ktoś pyta o zasady urlopowe, a indeks pasuje do dokumentu o nazwie polityka urlopowa.
+
+00:06:48.740 --> 00:06:51.380
+Rozumie, że te dwie idee są ze sobą ściśle powiązane.
+
+00:06:51.620 --> 00:06:53.420
+Słowa nie muszą się zgadzać, znaczenie musi.
+
+00:06:53.640 --> 00:06:58.560
+Twój najemca staje się więc mapą pojęć każdy dokument, każda wiadomość, każdy transkrypt uporządkowany według tematu.
+
+00:06:58.560 --> 00:07:00.320
+Teraz liczy się kolejność zdarzeń.
+
+00:07:00.440 --> 00:07:02.380
+To właśnie tutaj większość osób popełnia błąd.
+
+00:07:02.460 --> 00:07:05.160
+Kopilot nie czyta całego najemcy, a następnie nie decyduje, co wyświetlić.
+
+00:07:05.320 --> 00:07:06.900
+Działa sekwencyjnie, w trzech krokach.
+
+00:07:07.060 --> 00:07:08.920
+Najpierw monit użytkownik wpisuje pytanie.
+
+00:07:09.120 --> 00:07:11.120
+Kopilot je odczytuje i ustala, o co pyta.
+
+00:07:11.300 --> 00:07:12.500
+Po drugie, wyszukiwanie.
+
+00:07:12.740 --> 00:07:17.180
+Zanim jakakolwiek odpowiedź zostanie zapisana, kopilot przeszukuje indeks w poszukiwaniu treści pasujących do pytania.
+
+00:07:17.360 --> 00:07:18.800
+To właśnie ta część ma znaczenie.
+
+00:07:18.800 --> 00:07:25.680
+To wyszukiwanie jest ograniczone do tego, do czego dany użytkownik ma już dostęp, a nie do tego, co istnieje, nie do tego, co jest ogólnie istotne, do czego dana osoba ma prawo.
+
+00:07:25.800 --> 00:07:26.960
+Po trzecie, odpowiedź.
+
+00:07:27.120 --> 00:07:29.340
+Dopiero teraz model języka cokolwiek zapisuje.
+
+00:07:29.580 --> 00:07:31.920
+Bierze pobrane fragmenty i buduje z nich odpowiedź.
+
+00:07:32.080 --> 00:07:33.800
+Monit, wyszukiwanie, odpowiedź.
+
+00:07:33.960 --> 00:07:35.820
+Zwróć uwagę, gdzie znajdują się uprawnienia.
+
+00:07:36.080 --> 00:07:39.180
+Są one stosowane na etapie pobierania, zanim model napisze choćby jedno słowo.
+
+00:07:39.400 --> 00:07:42.040
+Model nigdy nie widzi treści, do których użytkownik nie ma dostępu.
+
+00:07:42.180 --> 00:07:46.360
+Tak został zaprojektowany i tak się sprawdza, co prowadzi do punktu, który jest ciągle źle rozumiany.
+
+00:07:46.360 --> 00:07:50.080
+Kopilot nie pomija uprawnień, respektuje je dokładnie tak, jak zostały ustawione.
+
+00:07:50.260 --> 00:07:53.980
+Jeśli dokument jest zablokowany dla pięciu osób, Kopilot szóstej osoby nie może go usunąć.
+
+00:07:54.140 --> 00:07:56.640
+Kontrola działa, ale oto, co to tak naprawdę oznacza.
+
+00:07:56.820 --> 00:08:05.180
+Kopilot respektuje również złe uprawnienia, te, których nikt nie powinien był ustawić, łącze firmowe, grupę otwartą, bibliotekę udostępnioną szeroko podczas pośpiesznego projektu w 2021 roku.
+
+00:08:05.420 --> 00:08:10.560
+Każde z nich jest ważnym przyznaniem, a Kopilot traktuje je jak każde inne, więc nic nie jest zepsute w narzędziu.
+
+00:08:10.740 --> 00:08:11.820
+Zniknęło tylko tarcie.
+
+00:08:12.060 --> 00:08:14.980
+Wcześniej złe uprawnienie miało znaczenie tylko wtedy, gdy ktoś znalazł plik.
+
+00:08:14.980 --> 00:08:18.220
+Znalezienie go wymagało wysiłku, więc większość błędnych uprawnień nigdy nie była używana.
+
+00:08:18.380 --> 00:08:20.700
+Teraz wyszukiwanie wykonuje to zadanie w mniej niż sekundę.
+
+00:08:20.840 --> 00:08:22.080
+Pozwolenie zawsze istniało.
+
+00:08:22.260 --> 00:08:24.300
+Koszt jego wykorzystania spadł właśnie do zera.
+
+00:08:24.460 --> 00:08:25.560
+To jest prawdziwa zmiana.
+
+00:08:25.760 --> 00:08:27.160
+Kopilot nie otwiera nowych drzwi.
+
+00:08:27.380 --> 00:08:31.100
+Przechodzi przez każde, które było już otwarte i robi to w imieniu każdego, kto pyta.
+
+00:08:31.260 --> 00:08:33.180
+Teraz spójrzmy na drugą połowę problemu.
+
+00:08:33.360 --> 00:08:34.280
+Łatwo ją przeoczyć.
+
+00:08:34.520 --> 00:08:36.660
+Jest słowo, które usłyszysz w tym miejscu uziemienie.
+
+00:08:36.840 --> 00:08:40.580
+Oznacza to, że odpowiedź jest budowana na podstawie pobranej treści, a nie na podstawie ogólnej wiedzy modelu.
+
+00:08:40.580 --> 00:08:42.700
+Odpowiedź jest zakotwiczona w Twoich dokumentach.
+
+00:08:42.780 --> 00:08:43.200
+To dobrze.
+
+00:08:43.420 --> 00:08:45.600
+To właśnie sprawia, że kopilot jest przydatny w pracy.
+
+00:08:45.840 --> 00:08:49.900
+Może Ci powiedzieć, co mówi Twoja własna polityka zwrotów, zamiast zgadywać, co zazwyczaj mówi polityka zwrotów.
+
+00:08:50.000 --> 00:08:51.440
+Ale uziemienie ma swoją granicę.
+
+00:08:51.580 --> 00:08:52.700
+Ta granica jest prosta.
+
+00:08:52.940 --> 00:08:55.180
+Odpowiedź jest tak poprawna, jak pobrana treść.
+
+00:08:55.380 --> 00:08:58.220
+Jeśli indeks zwróci aktualną politykę, odpowiedź jest poprawna.
+
+00:08:58.420 --> 00:09:02.000
+Jeśli zwróci wersję roboczą z zeszłego roku, odpowiedź jest błędna i brzmi równie pewnie.
+
+00:09:02.260 --> 00:09:03.400
+Model nie widzi różnicy.
+
+00:09:03.660 --> 00:09:05.960
+Nie wie, którą wersję zatwierdził Twój zespół prawny.
+
+00:09:05.960 --> 00:09:09.400
+Wie tylko, które fragmenty pasują do pytania i znalazły się w zasięgu użytkownika.
+
+00:09:09.580 --> 00:09:12.860
+Tak więc jakość wyszukiwania decyduje za każdym razem o jakości odpowiedzi.
+
+00:09:12.980 --> 00:09:14.880
+A to daje Ci dwie oddzielne rzeczy do zrobienia.
+
+00:09:15.080 --> 00:09:16.680
+Pierwsza to, kto może dotrzeć do czego.
+
+00:09:16.960 --> 00:09:19.480
+Druga to, która treść wygrywa, gdy kilku kandydatów pasuje.
+
+00:09:19.680 --> 00:09:22.020
+Obie są ustalane na długo przed tym, zanim użytkownik cokolwiek wpisze.
+
+00:09:22.180 --> 00:09:24.280
+Obie są ustalane przez sposób, w jaki zbudowany jest Twój tenant.
+
+00:09:24.440 --> 00:09:25.100
+Trzymaj się tego.
+
+00:09:25.360 --> 00:09:27.460
+Wyjaśnia to dwa sposoby, w jakie to może pójść nie tak.
+
+00:09:27.460 --> 00:09:32.700
+Pierwsza dotyczy zasięgu treści, które nieodpowiednie osoby mogą pobrać po prostu dlatego, że uprawnienia były zawsze zbyt szerokie.
+
+00:09:32.840 --> 00:09:33.760
+Od tego zaczynamy.
+
+00:09:33.900 --> 00:09:36.760
+Pierwszy tryb awarii, nadmierne udostępnianie zawsze występowało.
+
+00:09:36.900 --> 00:09:38.280
+Oto pierwsza rzecz do wyjaśnienia.
+
+00:09:38.480 --> 00:09:40.160
+Kopilot nie tworzy nadmiernego udostępniania.
+
+00:09:40.380 --> 00:09:41.680
+Sprawia, że jest ono wykrywalne.
+
+00:09:41.800 --> 00:09:43.880
+Te dwa stwierdzenia brzmią podobnie, ale nie są.
+
+00:09:44.100 --> 00:09:45.660
+Jedno mówi, że narzędzie wprowadziło problem.
+
+00:09:45.900 --> 00:09:49.940
+Drugie mówi, że problem już istniał w Twoim tenancie, a narzędzie w końcu uczyniło go widocznym dla osób, które zadają pytania.
+
+00:09:50.080 --> 00:09:51.780
+Ta różnica decyduje, co zrobisz dalej.
+
+00:09:51.780 --> 00:09:54.760
+Jeśli kopilot to spowodował, możesz wyłączyć kopilot i wszystko będzie dobrze.
+
+00:09:54.920 --> 00:09:56.800
+Ale ta ekspozycja nie ma miejsca w kopilocie.
+
+00:09:57.000 --> 00:09:58.420
+Ma miejsce w Twoich uprawnieniach.
+
+00:09:58.600 --> 00:10:06.160
+Wyłącz narzędzie jutro, a ten sam szeroko otwarty dostęp nadal będzie tam, czekając na kolejne pole wyszukiwania kolejnego agenta, kolejnego ciekawskiego pracownika z dobrym zapytaniem.
+
+00:10:06.380 --> 00:10:07.480
+Skąd więc się to bierze?
+
+00:10:07.720 --> 00:10:08.700
+Zwykle z trzech rzeczy.
+
+00:10:08.900 --> 00:10:11.660
+To są zwykle podejrzani, a prawie każdy najemca ma je wszystkie.
+
+00:10:11.940 --> 00:10:15.160
+Pierwsza to grupa o nazwie Wszyscy z wyjątkiem użytkowników zewnętrznych.
+
+00:10:15.380 --> 00:10:16.180
+Brzmi niegroźnie.
+
+00:10:16.180 --> 00:10:20.020
+Oznacza to każdego pracownika w firmie plus każde darmowe konto gościa w katalogu.
+
+00:10:20.160 --> 00:10:24.840
+Ktoś dodaje je do witryny lub biblioteki, ponieważ chce się czymś szeroko podzielić, a to najszybszy sposób, aby to zrobić.
+
+00:10:25.060 --> 00:10:27.740
+Jedno kliknięcie i kilka tysięcy osób ma dostęp do odczytu.
+
+00:10:27.940 --> 00:10:31.460
+Druga to link każdy, bez logowania, bez sprawdzania tożsamości.
+
+00:10:31.720 --> 00:10:36.100
+Każdy, kto ma link, może otworzyć plik, a link może rozprzestrzeniać się wszędzie, podobnie jak e-maile.
+
+00:10:36.320 --> 00:10:40.840
+Trzecia to link w całej organizacji, nieco węższy niż każdy, ale wciąż obejmujący całą firmę.
+
+00:10:40.840 --> 00:10:45.860
+Każdy w najemcy, kto otrzyma ten link lub którego wyszukiwanie wyświetli plik, może go odczytać.
+
+00:10:46.040 --> 00:10:49.480
+Trzy małe ustawienia, trzy szybkie decyzje, każda z nich to ważne przyznanie.
+
+00:10:49.660 --> 00:10:52.580
+Oto sekwencja, która przebiega tak samo w większości organizacji.
+
+00:10:52.800 --> 00:10:54.880
+Ktoś musi wysłać dokument współpracownikowi.
+
+00:10:55.100 --> 00:10:55.800
+Jest piątek.
+
+00:10:55.940 --> 00:10:59.380
+Klikają udostępni, a domyślna opcja na ekranie wskazuje osoby w organizacji.
+
+00:10:59.540 --> 00:11:01.420
+To najszybsza ścieżka, więc z niej korzystają.
+
+00:11:01.920 --> 00:11:03.000
+Współpracownik otwiera plik.
+
+00:11:03.200 --> 00:11:04.020
+Zadanie wykonane.
+
+00:11:04.240 --> 00:11:06.380
+Nikt o tym więcej nie myśli, ale link nie wygasa.
+
+00:11:06.380 --> 00:11:11.780
+Nikt go nie ustawia, a utworzone przez niego uprawnienie pozostaje niezauważone i przypisane do tego pliku przez miesiące, a czasem lata.
+
+00:11:12.000 --> 00:11:15.040
+Aż pewnego dnia niezwiązany z nim pracownik otwiera kopilota i wpisuje pytanie.
+
+00:11:15.320 --> 00:11:16.780
+Może chodzi o przedziały wynagrodzeń.
+
+00:11:17.000 --> 00:11:18.520
+Może chodzi o plan restrukturyzacji.
+
+00:11:18.800 --> 00:11:20.160
+Może chodzi o spór z klientem.
+
+00:11:20.360 --> 00:11:21.620
+Uruchamia się krok pobierania.
+
+00:11:21.880 --> 00:11:26.380
+Sprawdza, do czego ta osoba ma dostęp, a ten stary plik udostępniony raz w piątkowe popołudnie mieści się w granicach.
+
+00:11:26.560 --> 00:11:28.420
+Pasuje do monitu, więc trafia do odpowiedzi.
+
+00:11:28.620 --> 00:11:30.520
+Osoba, która go udostępniła, zapomniała o tym.
+
+00:11:30.740 --> 00:11:32.360
+Właściciel witryny nigdy się nie dowiedział.
+
+00:11:32.360 --> 00:11:34.620
+Pracownik, który go znalazł, niczego nie szukał.
+
+00:11:34.700 --> 00:11:37.500
+Po prostu zadali normalne pytanie i otrzymali nietypowy wynik.
+
+00:11:37.600 --> 00:11:38.700
+Oto cały mechanizm.
+
+00:11:38.920 --> 00:11:42.480
+Udostępnione raz, zapomniane, wypłynęło w monicie i zauważ, czego brakuje w tej historii.
+
+00:11:42.680 --> 00:11:46.520
+Żadnego atakującego, żadnego włamania, żadnych skradzionych danych uwierzytelniających, żadnego sprytnego eksploita.
+
+00:11:46.720 --> 00:11:48.060
+Każdy krok został autoryzowany.
+
+00:11:48.320 --> 00:11:49.660
+Każde uprawnienie było prawdziwe.
+
+00:11:49.880 --> 00:11:53.000
+System zrobił dokładnie to, co mu powiedziano lata po tym, jak instrukcje przestały mieć sens.
+
+00:11:53.160 --> 00:11:55.000
+Więc to nie jest problem sztucznej inteligencji.
+
+00:11:55.000 --> 00:11:56.500
+To problem narażenia na ryzyko.
+
+00:11:56.500 --> 00:11:59.680
+To ujęcie ma znaczenie, zwłaszcza jeśli to ty musisz to wyjaśnić na górze.
+
+00:11:59.860 --> 00:12:06.240
+Kiedy poufny dokument pojawia się w złej odpowiedzi, pierwszą reakcją jest obwinianie asystenta, ale asystent pracował tylko z tym, co mu dano.
+
+00:12:06.360 --> 00:12:11.680
+Prawdziwe pytanie brzmi, do jakiej ilości treści w twoim tenancie dociera znacznie więcej osób, niż ktokolwiek zamierzał.
+
+00:12:11.800 --> 00:12:12.340
+To liczba.
+
+00:12:12.600 --> 00:12:17.340
+Można ją policzyć, można ją zmniejszyć, a istniała jeszcze przed przyznaniem pierwszej licencji drugiego pilota.
+
+00:12:17.520 --> 00:12:19.840
+Pomyśl o tym jak o długu, który nigdy nie był księgowany.
+
+00:12:19.840 --> 00:12:23.640
+Przez lata odsetki były zerowe, ponieważ tarcia uniemożliwiały komukolwiek ściąganie należności.
+
+00:12:23.840 --> 00:12:26.140
+Teraz tarcia zniknęły, a saldo jest do spłacenia.
+
+00:12:26.340 --> 00:12:29.260
+Dobrą wiadomością jest to, że tego rodzaju ekspozycja jest skończona.
+
+00:12:29.500 --> 00:12:31.680
+Wynika z niewielkiej liczby powtarzających się wzorców.
+
+00:12:31.900 --> 00:12:32.880
+Nie są one losowe.
+
+00:12:33.100 --> 00:12:36.720
+Pojawiają się w tych samych miejscach, z tych samych powodów, w kolejnych dzierżawach.
+
+00:12:36.920 --> 00:12:42.220
+Zanim więc cokolwiek zmierzymy lub naprawimy, nazwijmy je, ponieważ nie da się usunąć wycieku, którego się nie opisało.
+
+00:12:42.380 --> 00:12:45.440
+Pięć wzorców nadmiernego udostępniania, które pojawiają się jako pierwsze.
+
+00:12:45.440 --> 00:12:50.060
+Jest pięć wzorców. Znajdują się one na różnych poziomach dzierżawy i zazwyczaj pojawiają się w tej kolejności.
+
+00:12:50.320 --> 00:12:51.540
+Zacznij od góry, od witryny.
+
+00:12:51.720 --> 00:12:55.080
+Każda grupa Microsoft 365 ma ustawienie prywatności, publiczne lub prywatne.
+
+00:12:55.260 --> 00:13:00.180
+Grupa publiczna oznacza, że każda osoba w organizacji może otworzyć witrynę, odczytać pliki i przeczytać powiązane konwersacje.
+
+00:13:00.400 --> 00:13:01.520
+Nie potrzebuje zaproszenia.
+
+00:13:01.760 --> 00:13:02.720
+Nie musi być członkiem.
+
+00:13:02.960 --> 00:13:07.920
+Większość osób, które utworzyły te grupy nigdy nie zmieniła ustawienia, ponieważ domyślne było odpowiednie w momencie, gdy do nich należały.
+
+00:13:08.080 --> 00:13:09.900
+Rozpoczęcie projektu zespół planujący.
+
+00:13:09.900 --> 00:13:12.100
+Otwarte witryny zespołów działają w ten sam sposób.
+
+00:13:12.320 --> 00:13:14.660
+Ktoś chciał łatwej współpracy, więc zostawił otwarte drzwi.
+
+00:13:14.860 --> 00:13:17.480
+Następnie projekt został przeniesiony do przodu, a zawartość pozostała.
+
+00:13:17.660 --> 00:13:21.760
+Zatem wzór pierwszy to otwarta witryna, szeroki dostęp na poziomie kontenera, ustawiony raz i nigdy nie weryfikowany.
+
+00:13:22.000 --> 00:13:24.320
+Wzorzec drugi znajduje się o jedną warstwę niżej, w linku.
+
+00:13:24.480 --> 00:13:26.140
+Linki do udostępniania to również uprawnienia.
+
+00:13:26.280 --> 00:13:28.440
+To po prostu uprawnienia, które nie wyglądają jak uprawnienia.
+
+00:13:28.640 --> 00:13:30.820
+Nikt nie otwiera strony ustawień witryny, aby je zobaczyć.
+
+00:13:30.820 --> 00:13:34.040
+Użytkownik klika udostępni, wybiera opcję, która działa najszybciej i przechodzi dalej.
+
+00:13:34.240 --> 00:13:36.700
+Linki obejmujące całą organizację dają dostęp całej firmie.
+
+00:13:36.860 --> 00:13:40.420
+Linki każdy dają dostęp każdemu, kto posiada adres URL, bez konieczności logowania.
+
+00:13:40.700 --> 00:13:44.360
+Są one tworzone dla wygody pojedynczo przez setki osób w tysiącach plików.
+
+00:13:44.560 --> 00:13:46.460
+Nikt nie ma w głowie żadnej centralnej listy.
+
+00:13:46.660 --> 00:13:47.700
+Każdy link jest mały.
+
+00:13:47.960 --> 00:13:52.140
+Razem tworzą drugi system uprawnień, który działa pod pierwszym i nie jest w żaden sposób zgodny z projektem.
+
+00:13:52.320 --> 00:13:53.460
+Wzorzec trzeci to grupa.
+
+00:13:53.620 --> 00:13:55.480
+Tutaj dostęp staje się trudny do odczytania.
+
+00:13:55.720 --> 00:13:57.160
+Witryna przyznaje dostęp grupie.
+
+00:13:57.160 --> 00:13:58.760
+Ta grupa zawiera inną grupę.
+
+00:13:58.760 --> 00:14:00.720
+Ta grupa zawiera listę dystrybucyjną.
+
+00:14:00.920 --> 00:14:04.380
+Ktoś dokonał konwersji trzy reorganizacje temu, gdzieś w tym łańcuchu.
+
+00:14:04.580 --> 00:14:11.400
+Są ludzie, którzy odeszli z działu firmy dwa lata temu, kontrahenci, których projekty się zakończyły, a czasami grupa, która po cichu włącza wszystkich.
+
+00:14:11.700 --> 00:14:14.100
+Zagnieżdżanie ukrywa prawdziwą wielkość grupy odbiorców.
+
+00:14:14.320 --> 00:14:16.740
+Nieaktualne członkostwo rozszerza ją poza czyjeś intencje.
+
+00:14:16.940 --> 00:14:21.960
+Dlatego, gdy pytasz, kto może czytać tę bibliotekę, szczera odpowiedź brzmi, często musielibyśmy ją śledzić, a to już jest odkrycie.
+
+00:14:22.160 --> 00:14:23.540
+Wzorzec czwarty to biblioteka.
+
+00:14:23.540 --> 00:14:26.140
+Pomyśl o tym, gdzie w praktyce trafiają wrażliwe treści.
+
+00:14:26.380 --> 00:14:30.000
+Dział HR nie zawsze ma własną stronę, podobnie jak dział finansowy czy prawny.
+
+00:14:30.220 --> 00:14:39.860
+Zazwyczaj zespół tworzy witrynę ogólnego przeznaczenia dla działu operacyjnego, a następnie ktoś umieszcza w niej arkusz kalkulacyjny z przeglądem wynagrodzeń, projekt warunków ugody lub wyniki audytu.
+
+00:14:40.060 --> 00:14:42.760
+Witryna została skonfigurowana z myślą o szerokim udziale.
+
+00:14:42.880 --> 00:14:49.800
+Pliki w niej zawarte nie, ale uprawnienia dziedziczą po witrynie, więc pliki są dostępne dla szerokiej publiczności witryny bez konieczności decydowania, czy to robić.
+
+00:14:49.800 --> 00:14:55.500
+Niezgodność jest niewidoczna, dopóki monit nie wyświetli pliku, a wzorzec piąty to osobisty OneDrive.
+
+00:14:55.720 --> 00:14:56.600
+Czuję się prywatny.
+
+00:14:56.840 --> 00:15:03.320
+Jest oznaczony etykietą Moje pliki, ale ludzie stale udostępniają go współpracownikowi, zespołowi, całej firmie, ponieważ to najszybsza ścieżka.
+
+00:15:03.540 --> 00:15:06.920
+Menedżer udostępnia folder z notatkami z wyników pracy w trakcie sezonu ocen.
+
+00:15:07.120 --> 00:15:11.080
+Analityk udostępnia działający model wszystkim w organizacji, aby odblokować żądanie.
+
+00:15:11.320 --> 00:15:13.960
+Następnie zmieniają rolę, odchodzą lub po prostu zapominają.
+
+00:15:13.960 --> 00:15:19.020
+Udostępnienie pozostaje, a ponieważ OneDrive należy do jednej osoby, nie ma właściciela witryny, który by to zauważył.
+
+00:15:19.180 --> 00:15:21.220
+Nikt inny nie jest odpowiedzialny za tę zawartość.
+
+00:15:21.400 --> 00:15:24.240
+Znajduje się ona poza każdym procesem zarządzania, który tworzysz dla witryn.
+
+00:15:24.440 --> 00:15:26.760
+Witryna, link, grupa, biblioteka, osobiste.
+
+00:15:27.000 --> 00:15:28.460
+Zwróć uwagę na coś w tych pięciu.
+
+00:15:28.720 --> 00:15:30.160
+Żadna z nich nie jest egzotyczna.
+
+00:15:30.360 --> 00:15:32.200
+Na liście nie ma żadnego sprytnego eksploita.
+
+00:15:32.440 --> 00:15:36.480
+Każdy element to zwykła decyzja podjęta przez zwykłą osobę z powodu, który miał sens w danym dniu.
+
+00:15:36.580 --> 00:15:37.900
+I właśnie dlatego się kumulują.
+
+00:15:37.900 --> 00:15:40.020
+Żaden pojedynczy element nie wygląda niebezpiecznie.
+
+00:15:40.020 --> 00:15:43.480
+Ryzyko pojawia się dopiero, gdy je zsumujesz, a następnie umieścisz na górze pole wyszukiwania.
+
+00:15:43.620 --> 00:15:45.240
+Ale nazwanie ich nie zmniejsza ich.
+
+00:15:45.440 --> 00:15:47.400
+Lista wzorców podpowiada, gdzie szukać.
+
+00:15:47.560 --> 00:15:48.640
+Nie mówi, ile ich jest.
+
+00:15:48.880 --> 00:15:51.960
+Możesz mieć 10 problemów z nadmiernym udostępnianiem lub 10 tysięcy,
+
+00:15:52.060 --> 00:15:54.980
+a z zewnątrz wydają się takie same, dopóki coś nie wypłynie w odpowiedzi.
+
+00:15:55.180 --> 00:15:59.040
+Następnym krokiem nie jest naprawa, a jedynie pomiar narażenia przed włączeniem czegokolwiek.
+
+00:15:59.260 --> 00:16:00.820
+Większość zespołów pomija ten krok.
+
+00:16:01.020 --> 00:16:02.120
+Przechodzą od razu do zasad.
+
+00:16:02.120 --> 00:16:05.600
+Opracowują standard udostępniania, planują sesję szkoleniową i wysyłają e-mail z przypomnieniem.
+
+00:16:05.760 --> 00:16:07.440
+Nic z tego nie jest powiązany z żadnym numerem.
+
+00:16:07.620 --> 00:16:10.720
+Tak więc 6 miesięcy później nikt nie może stwierdzić, czy dzierżawca stał się bezpieczniejszy,
+
+00:16:10.780 --> 00:16:12.140
+czy po prostu otrzymał więcej dokumentacji.
+
+00:16:12.340 --> 00:16:14.340
+Narzędzia do uzyskania tego numeru już istnieją.
+
+00:16:14.540 --> 00:16:18.360
+W module SharePoint Advanced Management znajduje się zestaw raportów stworzonych właśnie dla tego pytania.
+
+00:16:18.560 --> 00:16:20.860
+Na początek warto rozważyć zarządzanie dostępem do danych.
+
+00:16:20.860 --> 00:16:25.340
+To zestaw raportów, które pokazują, gdzie zawartość jest szeroko dostępna i działa na poziomie witryny.
+
+00:16:25.560 --> 00:16:29.060
+Można zobaczyć witryny udostępnione wszystkim użytkownikom z wyjątkiem użytkowników zewnętrznych.
+
+00:16:29.280 --> 00:16:31.940
+Można zobaczyć witryny z dużą liczbą osób, które mogą do nich dotrzeć.
+
+00:16:32.100 --> 00:16:34.760
+Można zobaczyć witryny, w których wiele plików zostało udostępnionych za pośrednictwem linków
+
+00:16:34.760 --> 00:16:38.140
+oraz witryny oznaczone etykietami poufności, dzięki czemu można określić, gdzie znajdują się pliki ryzykowne.
+
+00:16:38.300 --> 00:16:40.120
+Następnie mamy analizę udostępniania witryn.
+
+00:16:40.300 --> 00:16:43.780
+Ta analizuje sposób faktycznego udostępniania treści, a nie konfigurację witryny.
+
+00:16:43.780 --> 00:16:47.440
+Witryna może wyglądać schludnie na papierze, a mimo to zawierać setki linków do niej prowadzących.
+
+00:16:47.440 --> 00:16:49.020
+Ustawienia określają intencje.
+
+00:16:49.200 --> 00:16:51.400
+Aktywność udostępniania pokazuje, co naprawdę się wydarzyło.
+
+00:16:51.560 --> 00:16:54.660
+Uruchom obie, a otrzymasz coś, czego większość użytkowników nigdy nie miała obraz.
+
+00:16:54.800 --> 00:16:56.160
+Co teraz zrobić z tym obrazem?
+
+00:16:56.380 --> 00:17:00.600
+Microsoft publikuje wzorzec, który zwykle nazywa się bazowym planem nadmiernego udostępniania.
+
+00:17:00.800 --> 00:17:02.880
+Pomysł jest prosty i składa się z trzech kroków.
+
+00:17:03.020 --> 00:17:04.500
+Ocena, naprawa, monitorowanie.
+
+00:17:04.500 --> 00:17:07.940
+Ocena jest pierwsza, ponieważ nie da się naprawić czegoś, czego się nie zmierzyło.
+
+00:17:08.080 --> 00:17:12.280
+Pobierasz raporty, znajdujesz największe skupiska ryzyka i zapisujesz swoją obecną sytuację.
+
+00:17:12.460 --> 00:17:13.660
+To jest punkt odniesienia.
+
+00:17:13.900 --> 00:17:14.900
+Naprawa jest druga.
+
+00:17:14.900 --> 00:17:17.820
+Analizujesz ustalenia w kolejności zagrożenia, a nie wygody.
+
+00:17:18.060 --> 00:17:19.480
+Do tej kolejności wrócimy później.
+
+00:17:19.760 --> 00:17:22.120
+Monitorowanie jest ostatnie i to właśnie tę część ludzie pomijają.
+
+00:17:22.360 --> 00:17:24.020
+Narażenie nie jest stanem jednorazowym.
+
+00:17:24.240 --> 00:17:25.800
+Nowe witryny pojawiają się co tydzień.
+
+00:17:25.980 --> 00:17:29.720
+Nowe linki są tworzone każdego dnia, więc raporty muszą być ponownie uruchamiane zgodnie z harmonogramem,
+
+00:17:29.780 --> 00:17:31.640
+a liczby muszą być porównywane z punktem odniesienia.
+
+00:17:31.640 --> 00:17:34.340
+Jeśli rosną, coś się zmieniło i chcesz wiedzieć, co.
+
+00:17:34.540 --> 00:17:36.440
+Ale stos raportów nie jest metryką.
+
+00:17:36.680 --> 00:17:38.580
+Musisz wybrać kilka liczb i je śledzić.
+
+00:17:38.740 --> 00:17:40.120
+Trzy z nich są najważniejsze.
+
+00:17:40.340 --> 00:17:42.320
+Pierwsza to witryny z szerokim dostępem.
+
+00:17:42.320 --> 00:17:45.500
+Ile witryn może odczytać cała firma lub jej ogromna część?
+
+00:17:45.680 --> 00:17:47.040
+Ta liczba to najszersze drzwi.
+
+00:17:47.260 --> 00:17:51.200
+Informuje ona, ile treści jest domyślnie dostępnych, zanim jeszcze zostanie użyty jakikolwiek link.
+
+00:17:51.380 --> 00:17:55.020
+Druga to pliki z linkami obejmującymi całą organizację, a nie witryny, pliki.
+
+00:17:55.260 --> 00:17:59.040
+Ile pojedynczych elementów zawiera link, który otwiera je dla wszystkich w ramach dzierżawy?
+
+00:17:59.040 --> 00:18:00.100
+Ta liczba rośnie cicho.
+
+00:18:00.240 --> 00:18:05.800
+Jedno piątkowe popołudniowe kliknięcie na raz i jest tą, która najprawdopodobniej będzie znacznie większa niż ktokolwiek przypuszcza.
+
+00:18:05.960 --> 00:18:08.220
+Trzecia to połówna zawartość w otwartych witrynach.
+
+00:18:08.320 --> 00:18:10.020
+To tutaj zderzają się dwie pierwsze liczby.
+
+00:18:10.020 --> 00:18:12.560
+Obszerna witryna z notatkami ze spotkań to zadanie porządkowe.
+
+00:18:12.700 --> 00:18:17.260
+Obszerna witryna z danymi o wynagrodzeniach, projektami prawnymi lub umowami z klientami to incydent oczekujący na odpowiedź.
+
+00:18:17.360 --> 00:18:18.400
+Więc krzyżujesz listy.
+
+00:18:18.560 --> 00:18:22.840
+To, które otwarte witryny zawierają oznaczone lub poufne materiały, które się nakładają, to Twoja kolejka priorytetowa.
+
+00:18:23.080 --> 00:18:25.320
+Zauważ, że żadna z tych rzeczy nie wymaga perfekcji.
+
+00:18:25.520 --> 00:18:27.440
+Nie musisz liczyć każdego pliku w dzierżawie.
+
+00:18:27.620 --> 00:18:31.980
+Potrzebujesz liczb kierunkowych, które możesz powtarzać, aby zmiana liczby oznaczała zmiany świata.
+
+00:18:32.160 --> 00:18:33.100
+To prowadzi do reguły.
+
+00:18:33.100 --> 00:18:35.260
+Nie ma wdrożenia kopilota bez liczby bazowej.
+
+00:18:35.400 --> 00:18:37.960
+Nie odczuć, nie myślimy, że wszystko jest w porządku.
+
+00:18:38.440 --> 00:18:42.800
+Liczba zapisana z datą, ponieważ bez niej nie możesz powiedzieć kierownictwu, co ujawniasz.
+
+00:18:42.960 --> 00:18:45.060
+Nie możesz udowodnić, że poprawka zadziałała.
+
+00:18:45.200 --> 00:18:50.820
+A kiedy ktoś pyta po tym, jak w oknie czatu pojawi się zła odpowiedź, czy najemca był gotowy, nie masz na co wskazać poza nadzieją.
+
+00:18:51.080 --> 00:18:52.640
+Jest też praktyczna strona tego.
+
+00:18:52.900 --> 00:18:54.840
+Linia bazowa pozwala na stopniowe wdrażanie.
+
+00:18:55.100 --> 00:19:00.680
+Możesz włączyć kopilota dla grupy pilotaszowej, której zawartość już sprawdziłeś, zamiast włączać go dla wszystkich i obserwować, co się stanie.
+
+00:19:00.680 --> 00:19:05.080
+Liczba wskazuje, które grupy są bezpieczne do wdrożenia jako pierwsze, więc kolejność jest jasna.
+
+00:19:05.200 --> 00:19:07.240
+Najpierw zmierz, a potem włącz, a nie odwrotnie.
+
+00:19:07.400 --> 00:19:09.060
+Ale liczba tylko opisuje problem.
+
+00:19:09.360 --> 00:19:10.080
+Nie zawiera go.
+
+00:19:10.300 --> 00:19:13.620
+Gdy wiesz, jak szeroki jest zasięg, nadal potrzebujesz miejsca na poprawkę.
+
+00:19:13.820 --> 00:19:19.060
+Oznacza to przyjrzenie się, jak faktycznie zbudowany jest twój najemca, zaczynając od rzeczy, wokół której zorganizowany jest każdy z tych raportów.
+
+00:19:19.180 --> 00:19:20.160
+Poczekaj, zanim to nastąpi.
+
+00:19:20.260 --> 00:19:23.580
+Jest drugi sposób, w jaki to może pójść nie tak i nie ma to nic wspólnego z bezpieczeństwem.
+
+00:19:23.760 --> 00:19:25.900
+Drugi tryb awarii, poprawna odpowiedź na dostęp.
+
+00:19:25.900 --> 00:19:28.520
+Nie każda awaria kopilota jest awarią bezpieczeństwa.
+
+00:19:28.700 --> 00:19:30.180
+Niektóre z nich są po prostu błędne.
+
+00:19:30.380 --> 00:19:31.540
+Wyobraź sobie konfigurację.
+
+00:19:31.740 --> 00:19:33.700
+Użytkownik pyta o limit zwrotu kosztów podróży.
+
+00:19:33.860 --> 00:19:38.160
+Kopilot uruchamia pobieranie, sprawdza, do czego ta osoba może dotrzeć, znajduje pasujący dokument i zapisuje czystą, pewną odpowiedź.
+
+00:19:38.300 --> 00:19:40.080
+Żadnego wycieku, żadnego pliku z ograniczeniami.
+
+00:19:40.300 --> 00:19:44.100
+Wszystkie uprawnienia były poprawne, a liczba w odpowiedzi jest nadal nieaktualna od dwóch lat.
+
+00:19:44.280 --> 00:19:45.380
+Nic nie zostało ujawnione.
+
+00:19:45.620 --> 00:19:46.660
+Nic nie zostało naruszone.
+
+00:19:46.660 --> 00:19:50.440
+Narzędzie zrobiło to, do czego zostało zaprojektowane, a użytkownik odszedł z nieprawidłową liczbą.
+
+00:19:50.600 --> 00:19:51.820
+Oto, co się naprawdę dzieje.
+
+00:19:51.960 --> 00:19:56.400
+Kopilot może pobrać treść, do której użytkownik ma pełne uprawnienia i nadal zwrócić nieprawidłową odpowiedź.
+
+00:19:56.560 --> 00:19:57.880
+Dostęp nigdy nie był problemem.
+
+00:19:58.020 --> 00:20:01.320
+Problemem jest to, że kilka dokumentów zostało dopasowanych, a wygrał niewłaściwy.
+
+00:20:01.480 --> 00:20:04.740
+Pomyśl o tym, co znajduje się w typowej bibliotece obok prawdziwej polityki.
+
+00:20:04.920 --> 00:20:07.440
+Szkic, który ktoś zaczął w marcu i nigdy nie ukończył.
+
+00:20:07.580 --> 00:20:09.880
+Kopia zapisana na pulpicie i ponownie przesłana.
+
+00:20:09.880 --> 00:20:17.900
+Wersja rozesłana e-mailem w celu uzyskania komentarzy, a następnie wrzucona do folderu i pliku o nazwie Final V7, nie Final, nie Final V2, Final Version 7.
+
+00:20:18.100 --> 00:20:19.740
+Każdy z tych plików jest czytelny.
+
+00:20:19.940 --> 00:20:21.880
+Każdy z nich jest wiarygodnym kandydatem.
+
+00:20:22.080 --> 00:20:30.040
+A etap pobierania nie ma możliwości rozpoznania, że plik z najdłuższą, najbardziej chaotyczną nazwą jest porzucony, a zwykły plik w cichym folderze jest tym, który został prawnie zatwierdzony.
+
+00:20:30.280 --> 00:20:31.980
+Widzi tekst, znaczenie i uprawnienia.
+
+00:20:32.240 --> 00:20:33.900
+Nie widzi intencji, więc konkurują.
+
+00:20:33.900 --> 00:20:39.340
+Szkice z wersjami zatwierdzonymi, duplikaty z oryginałami, polityka zastąpiona w zeszłym kwartale z polityką, która ją zastąpiła.
+
+00:20:39.540 --> 00:20:44.440
+Zwycięzce wyłaniają sygnały, które twój najemca przypadkowo wysyła do indeksu, a w większości przypadków jest ich niewiele.
+
+00:20:44.600 --> 00:20:46.640
+Oto dlaczego to ma większe znaczenie niż się wydaje.
+
+00:20:46.900 --> 00:20:49.580
+Awaria bezpieczeństwa zdarza się rzadko i zazwyczaj niewidoczna.
+
+00:20:49.800 --> 00:20:54.280
+Gdy pojawia się nadmierne udostępnianie, pojawia się dla jednej osoby na jednym czacie i często nikt tego nie zgłasza.
+
+00:20:54.440 --> 00:20:56.720
+Ale awaria jakości jest widoczna za każdym razem.
+
+00:20:57.000 --> 00:20:58.400
+Użytkownik odczytuje odpowiedź.
+
+00:20:58.400 --> 00:20:59.760
+Znają się na swoim fachu.
+
+00:21:00.000 --> 00:21:05.200
+Zauważają, kiedy reguła dotycząca świąt jest błędna, kiedy ceny są przestarzałe, a procedura opisuje system, który firma wycofała.
+
+00:21:05.340 --> 00:21:07.860
+I nie uważają, że biblioteka ma problem z wersją.
+
+00:21:08.100 --> 00:21:10.280
+Uważają, że temu narzędziu nie można ufać.
+
+00:21:10.400 --> 00:21:12.660
+Ta ocena jest szybka i trudna do cofnięcia.
+
+00:21:12.900 --> 00:21:18.280
+Jedna zła odpowiedź na temat, który ktoś dobrze zna, kosztuje więcej wiarygodności niż 10 poprawnych odpowiedzi odzyskanych.
+
+00:21:18.520 --> 00:21:19.540
+Ludzie przestają pytać.
+
+00:21:19.760 --> 00:21:23.960
+Wracają do wysyłania e-maili do współpracownika, co jest dokładnie tym obejściem, które narzędzie miało wyeliminować.
+
+00:21:23.960 --> 00:21:27.300
+Zaufanie więc szybciej topnieje z powodu błędnych odpowiedzi niż z powodu wycieków.
+
+00:21:27.500 --> 00:21:31.080
+Nie dlatego, że błędne odpowiedzi są bardziej niebezpieczne, ale dlatego, że użytkownicy je widzą.
+
+00:21:31.240 --> 00:21:33.400
+Teraz spójrzmy na dwa tryby awarii obok siebie.
+
+00:21:33.700 --> 00:21:36.900
+Jeden dotyczy zasięgu, treści, które może pobrać zbyt wiele osób.
+
+00:21:37.180 --> 00:21:40.660
+Drugi dotyczy autorytetu, treści, które nie powinny wygrywać, ale wygrywają.
+
+00:21:40.860 --> 00:21:43.420
+Czują się z różnymi problemami, ale mają różnych właścicieli.
+
+00:21:43.680 --> 00:21:47.300
+Jednym zajmuje się bezpieczeństwo, a firma narzeka na drugi, ale mają wspólny rdzeń.
+
+00:21:47.300 --> 00:21:52.660
+Oba pochodzą z systemu, w którym nikt nie decydował, gdzie znajduje się jaka treść, kto jest jej właścicielem, kto może ją zobaczyć i która wersja się liczy.
+
+00:21:52.840 --> 00:21:54.360
+Zasięg nigdy nie został zaprojektowany.
+
+00:21:54.580 --> 00:21:56.180
+Autorytet nigdy nie został zaprojektowany.
+
+00:21:56.380 --> 00:21:59.320
+Pozostawiono im możliwość gromadzenia jednej witryny i jednego przesłania na raz.
+
+00:21:59.660 --> 00:22:01.160
+Rozwiązaniem nie są więc dwa programy.
+
+00:22:01.360 --> 00:22:03.780
+Chodzi o jedną strukturę zastosowaną we właściwej kolejności.
+
+00:22:03.980 --> 00:22:09.120
+A ta struktura zaczyna się od najmniejszej jednostki, która może jednocześnie pomieścić właściciela, odbiorców i cykl życia.
+
+00:22:09.400 --> 00:22:11.720
+Witryna, witryna jako jednostka architektury.
+
+00:22:11.960 --> 00:22:12.680
+Dlaczego witryna?
+
+00:22:12.680 --> 00:22:16.160
+Ponieważ jest to najmniejszy kontener, który może pomieścić trzy rzeczy jednocześnie.
+
+00:22:16.400 --> 00:22:17.980
+Odbiorców, właściciela, zegar.
+
+00:22:18.120 --> 00:22:20.680
+Pomyśl o tym, co tak naprawdę możesz przypisać do witryny.
+
+00:22:20.860 --> 00:22:22.140
+Tam znajdują się uprawnienia.
+
+00:22:22.420 --> 00:22:27.100
+Można tam przypisać etykietę poufności, która kontroluje prywatność i udostępnianie wszystkiego w środku.
+
+00:22:27.300 --> 00:22:31.640
+Tam działają zasady cyklu życia, bezczynność, wygaśnięcie, przegląd dostępu.
+
+00:22:31.880 --> 00:22:37.500
+Przejdź na mniejszy folder lub pojedynczy plik i nadal możesz ustawiać uprawnienia, ale nikt nie jest właścicielem tej decyzji.
+
+00:22:37.680 --> 00:22:42.100
+Przejdź na większy, obejmujący całą dzierżawę, a ustawienia będą zbyt proste, aby pasowały do jednego zespołu.
+
+00:22:42.260 --> 00:22:45.460
+Witryna to miejsce, w którym można podjąć decyzję i gdzie można kogoś do niej zobowiązać,
+
+00:22:45.460 --> 00:22:49.180
+ale nie każda witryna wykonuje tę samą pracę, a traktowanie ich jako tych samych to początek ryzyka.
+
+00:22:49.360 --> 00:22:51.000
+Witryna zespołu to przestrzeń robocza.
+
+00:22:51.200 --> 00:22:55.320
+Jest powiązana z grupą Microsoft 365, więc zawiera współdzieloną skrzynkę pocztową, połączenie z Teams i listę członkowską.
+
+00:22:55.500 --> 00:22:57.900
+Ludzie piszą w niej, przesyłają do niej pliki i zmieniają rzeczy codziennie.
+
+00:22:58.100 --> 00:22:59.480
+Ryzyko jest związane z dryfem.
+
+00:22:59.640 --> 00:23:02.500
+Członkowie przychodzą i odchodzą, pliki się piętrzą, a nikt ich nie przegląda.
+
+00:23:02.720 --> 00:23:04.700
+Witryna komunikacyjna to przestrzeń wydawnicza.
+
+00:23:04.900 --> 00:23:06.600
+Kilka osób pisze, wiele osób czyta.
+
+00:23:06.820 --> 00:23:09.020
+Jest zbudowana do nadawania, a nie do współpracy.
+
+00:23:09.260 --> 00:23:10.140
+Ryzyko jest inne.
+
+00:23:10.360 --> 00:23:13.200
+Niewłaściwi odbiorcy lub niewłaściwa treść trafia na stronę, której wszyscy ufają.
+
+00:23:13.440 --> 00:23:15.220
+Witryna centralna nie jest ani jednym, ani drugim.
+
+00:23:15.420 --> 00:23:16.360
+Nie przechowuje plików.
+
+00:23:16.540 --> 00:23:18.640
+Łączy witryny ze sobą w celu nawigacji i wyszukiwania.
+
+00:23:18.880 --> 00:23:21.500
+Za chwilę przejdziemy do właściwych centrów, ale na razie zatrzymajmy się na tym.
+
+00:23:21.500 --> 00:23:24.440
+Trzy typy witryn, trzy zadania, trzy różne sposoby na popełnienie błędu.
+
+00:23:24.580 --> 00:23:26.620
+Oto, gdzie większość najemców poszła na łatwiznę.
+
+00:23:27.000 --> 00:23:28.580
+Zaprojektowali je według schematu działów.
+
+00:23:28.740 --> 00:23:32.140
+Dział finansowy otrzymuje witrynę, dział kadr otrzymuje witrynę, dział marketingu otrzymuje witrynę.
+
+00:23:32.300 --> 00:23:34.560
+Wygląda schludnie, bo pasuje do schematu organizacyjnego na ścianie,
+
+00:23:34.660 --> 00:23:37.920
+ale spójrz na to, co jest w witrynie HR oferty pracy, które powinien przeczytać każdy pracownik,
+
+00:23:38.040 --> 00:23:40.240
+notatki z rozmów kwalifikacyjnych, które powinny przeczytać trzy osoby,
+
+00:23:40.360 --> 00:23:42.180
+przedziały wynagrodzeń, które powinno przeczytać pięć osób.
+
+00:23:42.180 --> 00:23:46.520
+Jeden dział, trzy grupy odbiorców, trzy poziomy wrażliwości i jeden zestaw uprawnień,
+
+00:23:46.640 --> 00:23:47.620
+który ma objąć wszystko.
+
+00:23:47.860 --> 00:23:48.760
+To jest podstawa.
+
+00:23:49.000 --> 00:23:51.220
+Dział to nie grupa odbiorców, to linia raportowania.
+
+00:23:51.480 --> 00:23:54.160
+Osoby, które muszą przeczytać dokument, nie mają nic wspólnego z tym,
+
+00:23:54.280 --> 00:23:55.480
+które pole na schemacie go posiada.
+
+00:23:55.700 --> 00:23:59.060
+Więc przestajesz pytać, który to dział, a zaczynasz zadawać dwa inne pytania,
+
+00:23:59.260 --> 00:24:01.440
+do czego służy ta treść i kto musi do niej dotrzeć.
+
+00:24:01.580 --> 00:24:04.100
+Cel i grupa odbiorców to są dane wejściowe do projektu.
+
+00:24:04.280 --> 00:24:07.560
+Witryna dotycząca polityki całej firmy ma cel autorytatywne odniesienie.
+
+00:24:07.560 --> 00:24:10.080
+Jej grupa odbiorców to wszyscy tylko do odczytu.
+
+00:24:10.080 --> 00:24:13.600
+Witryna dotycząca projektu przejęcia ma cel poufną pracę nad transakcją.
+
+00:24:13.840 --> 00:24:16.360
+Jej grupa odbiorców to osiem osób i kończy się za rok.
+
+00:24:16.500 --> 00:24:18.600
+Te dwie witryny mogą dotyczyć działu prawnego.
+
+00:24:18.860 --> 00:24:21.940
+Nie powinny współdzielić kontenera, zestawu uprawnień ani etykiety.
+
+00:24:22.140 --> 00:24:25.040
+Po takim zaprojektowaniu prosta zasada przestaje obowiązywać.
+
+00:24:25.240 --> 00:24:29.300
+Jedna witryna, jeden właściciel, jeden cel, jeden cykl życia, jeden właściciel,
+
+00:24:29.380 --> 00:24:32.080
+ponieważ witryny bez osoby odpowiedzialnej nikt nie sprząta.
+
+00:24:32.300 --> 00:24:35.460
+Jeden cel, ponieważ witryny o mieszanym przeznaczeniu wymuszają mieszane uprawnienia,
+
+00:24:35.460 --> 00:24:39.140
+a mieszane uprawnienia to dokładnie to samo, co omawialiśmy wcześniej na poziomie biblioteki.
+
+00:24:39.140 --> 00:24:42.800
+Jeden cykl życia, ponieważ treści tworzone dla projektu nie powinny być dostępne tak długo,
+
+00:24:42.900 --> 00:24:44.540
+jak treści tworzone dla określonej polityki.
+
+00:24:44.740 --> 00:24:47.680
+Jeśli nie można wymienić wszystkich czterech na raz, witryna robi za dużo.
+
+00:24:47.860 --> 00:24:48.380
+Podziel to.
+
+00:24:48.540 --> 00:24:51.420
+I tak oznacza to więcej witryn, znacznie więcej w niektórych dzierżawcach.
+
+00:24:51.540 --> 00:24:54.600
+To martwi ludzi, ale setką małych witryn z jasno określonymi właścicielami
+
+00:24:54.600 --> 00:24:58.100
+łatwiej zarządzać niż dziesięcioma dużymi, gdzie nikt nie potrafi wyjaśnić, kto ma dostęp.
+
+00:24:58.320 --> 00:25:00.580
+Problemem nie jest liczba, lecz niejednoznaczność.
+
+00:25:00.740 --> 00:25:03.480
+Teraz, gdy już wyznaczysz te granice, stajesz przed kolejnym wyborem.
+
+00:25:03.480 --> 00:25:05.780
+Jak użytkownicy uzyskają dostęp do każdej z nich?
+
+00:25:05.940 --> 00:25:08.900
+Istnieją dwa modele uprawnień, które pasują do dwóch bardzo różnych grup odbiorców.
+
+00:25:09.040 --> 00:25:10.280
+Ten wybór pojawia się później.
+
+00:25:10.500 --> 00:25:12.520
+Witryny zespołowe kontra witryny komunikacyjne.
+
+00:25:12.700 --> 00:25:14.040
+Wybór według grupy odbiorców.
+
+00:25:14.260 --> 00:25:15.840
+Dwa modele, dwie grupy odbiorców.
+
+00:25:15.980 --> 00:25:18.300
+A wybór między nimi sprowadza się do jednego pytania.
+
+00:25:18.500 --> 00:25:19.600
+Kto pisze, a kto czyta?
+
+00:25:19.860 --> 00:25:21.260
+Zacznijmy od strony zespołu.
+
+00:25:21.480 --> 00:25:24.280
+Jest ona przeznaczona dla osób pracujących razem nad czymś grupy projektowej,
+
+00:25:24.380 --> 00:25:29.220
+zespołu dostarczającego 6, 10, może 20 osób, które tworzą, edytują i dyskutują w tym samym miejscu.
+
+00:25:29.220 --> 00:25:31.580
+Każdy w niej jest zarówno autorem, jak i czytelnikiem.
+
+00:25:31.820 --> 00:25:33.500
+Członkostwo jest niewielkie i zdefiniowane.
+
+00:25:33.740 --> 00:25:35.340
+Można zapisać nazwiska na jednej stronie.
+
+00:25:35.520 --> 00:25:37.080
+To właśnie sprawia, że jest bezpieczna.
+
+00:25:37.340 --> 00:25:39.540
+Publiczność to zespół, a zespół to znana wielkość.
+
+00:25:39.760 --> 00:25:41.660
+Strona komunikacyjna działa w drugą stronę.
+
+00:25:41.860 --> 00:25:43.820
+Kilka osób publikuje, duża grupa czyta.
+
+00:25:43.980 --> 00:25:48.500
+Podręcznik firmy, polityka wydatków, cennik produktów, standardy bezpieczeństwa, których wszyscy powinni przestrzegać.
+
+00:25:48.640 --> 00:25:50.960
+Nikt odwiedzający te strony nie jest tam po to, by współpracować.
+
+00:25:51.200 --> 00:25:52.880
+Są tam, by dowiedzieć się, co jest prawdą.
+
+00:25:53.080 --> 00:25:55.100
+Jeden model jest więc stworzony do rozmowy między kilkoma,
+
+00:25:55.100 --> 00:25:56.920
+drugi jest zbudowany dla autorytetu wobec wielu.
+
+00:25:57.100 --> 00:25:58.700
+I tutaj najemcy wpadają w kłopoty.
+
+00:25:58.900 --> 00:26:00.800
+Ktoś tworzy stronę zespołu dla grupy prawnej.
+
+00:26:01.020 --> 00:26:01.540
+Działa dobrze.
+
+00:26:01.760 --> 00:26:05.120
+Tam sporządzane są umowy, komentarze krążą tam i z powrotem, a zespół jest zadowolony.
+
+00:26:05.300 --> 00:26:06.580
+Wtedy grupa ma dobry pomysł.
+
+00:26:06.820 --> 00:26:10.420
+Dlaczego nie umieścić zatwierdzonych szablonów i firmowej polityki kontraktowej w jednej witrynie?
+
+00:26:10.560 --> 00:26:11.220
+To wygodne.
+
+00:26:11.400 --> 00:26:12.640
+Pliki są tam, gdzie są.
+
+00:26:12.880 --> 00:26:17.080
+Dodają więc folder, a kilka tygodni później ktoś mówi, dajmy wszystkim dostęp do odczytu tego folderu.
+
+00:26:17.180 --> 00:26:18.820
+I teraz witryna wykonuje dwa zadania.
+
+00:26:19.000 --> 00:26:21.000
+Pomyśl, jak to wpływa na obraz uprawnień.
+
+00:26:21.000 --> 00:26:23.500
+Projekt warunków ugody znajduje się w jednej bibliotece.
+
+00:26:23.660 --> 00:26:25.420
+Polityka publiczna znajduje się w drugiej.
+
+00:26:25.680 --> 00:26:28.580
+W ramach jednej witryny obie muszą współdzielić jeden model członkostwa,
+
+00:26:28.700 --> 00:26:31.440
+jedną grupę właścicieli i jeden zestaw ustawień udostępniania.
+
+00:26:31.640 --> 00:26:35.020
+Zatem albo cała witryna się otwiera, a projekty stają się dostępne dla setek osób,
+
+00:26:35.120 --> 00:26:39.420
+albo polityka pozostaje zablokowana i nikt spoza zespołu nie może przeczytać tego, czego ma przestrzegać.
+
+00:26:39.560 --> 00:26:42.440
+Większość zespołów rozwiązuje ten problem, przerywając dziedziczenie w jednym folderze,
+
+00:26:42.540 --> 00:26:46.200
+potem w kolejnym, a potem w kolejnym i w ciągu roku nikt nie jest w stanie wyjaśnić, kto ma do czego dostęp.
+
+00:26:46.200 --> 00:26:49.700
+To jest koszt mieszania, a nie jedna wielka porażka, powolna utrata przejrzystości.
+
+00:26:49.860 --> 00:26:52.080
+A przejrzystość jest tym, od czego zależy wyszukiwanie.
+
+00:26:52.300 --> 00:26:55.580
+Gdy odbiorcy witryny nie są pewni, oznaczenie jej jako poufnej jest zgadywaniem.
+
+00:26:55.800 --> 00:26:57.600
+Polityka udostępniania to kompromis.
+
+00:26:57.780 --> 00:27:01.800
+Przegląd dostępu staje się ćwiczeniem kryminalistycznym, więc oddzielaj je za każdym razem.
+
+00:27:02.200 --> 00:27:06.280
+Autorytatywne treści mają swój własny dom, stronę komunikacyjną zbudowaną w tym jednym celu.
+
+00:27:06.460 --> 00:27:08.140
+Niewielu redaktorów i wielu czytelników.
+
+00:27:08.320 --> 00:27:12.080
+Osoby, które mogą zmieniać treści, są wymienione z imienia i nazwiska, odpowiedzialne i jest ich niewielu.
+
+00:27:12.080 --> 00:27:14.400
+Wszyscy inni mają dostęp do odczytu i nic więcej.
+
+00:27:14.600 --> 00:27:16.360
+Ta asymetria jest sednem sprawy.
+
+00:27:16.500 --> 00:27:21.700
+Informuje ona najemcę w prostych, strukturalnych słowach, że to, co tu jest, zostało sprawdzone przez kogoś, kto za to odpowiada.
+
+00:27:21.860 --> 00:27:24.380
+I spójrz, co to robi w przypadku drugiego trybu awarii.
+
+00:27:24.540 --> 00:27:27.400
+Gdy zatwierdzona polityka znajduje się w witrynie z pięcioma redaktorami,
+
+00:27:27.500 --> 00:27:31.360
+zabłąkany szkic w czyimś obszarze roboczym zespołu ma większe trudności z udawaniem prawdziwego.
+
+00:27:31.540 --> 00:27:34.300
+Najemca ma teraz miejsce, które oznacza, że to jest wersja.
+
+00:27:34.520 --> 00:27:36.440
+Możesz ją wskazać, oznaczyć i ocenić.
+
+00:27:36.620 --> 00:27:38.560
+Nikt nie musiał zmieniać nazwy ani jednego pliku.
+
+00:27:38.560 --> 00:27:41.020
+Tymczasem strona zespołu pozostaje tym, czym miała być.
+
+00:27:41.240 --> 00:27:42.640
+Chaotyczna, szybka i prywatna.
+
+00:27:42.820 --> 00:27:44.880
+Szkice tam są, niedokończone myśli tam są.
+
+00:27:45.060 --> 00:27:49.040
+To w porządku, ponieważ odbiorcy są nieliczni i znani, a treść nie udaje oficjalnej.
+
+00:27:49.240 --> 00:27:50.320
+Zasada jest więc prosta.
+
+00:27:50.460 --> 00:27:52.420
+Współpracuj w jednym miejscu, publikuj z innego.
+
+00:27:52.580 --> 00:27:55.820
+Ale gdy masz dziesiątki witryn zbudowanych w ten sposób, pojawia się nowy problem.
+
+00:27:56.060 --> 00:27:57.860
+Wszystkie są poprawne, wszystkie są oddzielne,
+
+00:27:57.940 --> 00:28:02.140
+a osoba próbująca znaleźć cokolwiek na nich patrzy na płaski stos kontenerów bez wyraźnego grupowania.
+
+00:28:02.360 --> 00:28:04.680
+Witryny są grupowane i tu właśnie pojawiają się huby.
+
+00:28:04.680 --> 00:28:07.660
+Witryny hubów, narzędzie nawigacyjne lub narzędzie do zarządzania.
+
+00:28:07.860 --> 00:28:09.260
+Witryna huba robi trzy rzeczy.
+
+00:28:09.500 --> 00:28:11.680
+Łączy witryny za pomocą wspólnej nawigacji.
+
+00:28:11.960 --> 00:28:16.620
+Rozszerza zakres wyszukiwania, więc zapytanie wewnątrz huba obejmuje każdą powiązaną witrynę.
+
+00:28:16.780 --> 00:28:20.740
+I niesie ze sobą wspólną markę, więc kilkanaście oddzielnych witryn wygląda jak jedno miejsce.
+
+00:28:20.980 --> 00:28:24.300
+To jest opis stanowiska, nawigacja, zakres wyszukiwania, marka.
+
+00:28:24.460 --> 00:28:26.280
+Teraz spójrz, czego brakuje na tej liście.
+
+00:28:26.540 --> 00:28:28.860
+Uprawnienia. Hub nie przyznaje dostępu do niczego.
+
+00:28:29.120 --> 00:28:32.260
+Jeśli powiążesz witrynę z hubem, nikt nie uzyska prawa do jej otwarcia.
+
+00:28:32.480 --> 00:28:33.660
+Nikt też nie straci prawa.
+
+00:28:33.660 --> 00:28:38.260
+Witryna zachowuje swoich własnych właścicieli, swoich własnych członków, swoich własnych odwiedzających dokładnie tak samo jak poprzednio.
+
+00:28:38.440 --> 00:28:40.400
+Hub po prostu rysuje wokół siebie linię na mapie.
+
+00:28:40.540 --> 00:28:42.820
+To jest najczęstsze nieporozumienie dotyczące hubów.
+
+00:28:42.980 --> 00:28:48.020
+Ludzie słyszą hub i wyobrażają sobie rodzica, witrynę nadrzędną z witrynami podrzędnymi pod spodem przekazującymi dostęp w dół drzewa.
+
+00:28:48.140 --> 00:28:49.320
+Ten obraz jest błędny.
+
+00:28:49.460 --> 00:28:51.860
+To stary model hierarchii ubrany w nowe słownictwo.
+
+00:28:52.080 --> 00:28:52.980
+Hub jest płaski.
+
+00:28:53.180 --> 00:28:59.240
+Każda witryna w nim stoi sama z własną publicznością, a powiązanie jest tylko relacją służącą do znajdowania i wyświetlania rzeczy.
+
+00:28:59.240 --> 00:29:00.800
+A błąd ma realny koszt.
+
+00:29:00.980 --> 00:29:05.980
+Zespół zakłada, że umieszczenie witryny w hubie finansowym oznacza, że zobaczą ją tylko pracownicy finansowi lub odwrotnie.
+
+00:29:06.180 --> 00:29:09.360
+Zakładają, że bycie w hubie obejmującym całą firmę sprawia, że witryna jest otwarta dla wszystkich.
+
+00:29:09.600 --> 00:29:10.740
+Żadne z nich nie jest prawdą.
+
+00:29:10.940 --> 00:29:12.600
+Hub nic nie mówi o tym, kto może czytać.
+
+00:29:12.780 --> 00:29:15.320
+Więc jeśli liczysz na to w kwestii ochrony, to jej nie masz.
+
+00:29:15.380 --> 00:29:18.160
+Więc jeśli hub nie jest narzędziem bezpieczeństwa, to do czego służy?
+
+00:29:18.540 --> 00:29:18.940
+Kontekst.
+
+00:29:19.040 --> 00:29:22.420
+Pomyśl o tym, z czym borykają się Kopilot i Search, gdy Twoje witryny nie są zgrupowane.
+
+00:29:22.420 --> 00:29:28.760
+Płaski stos kontenerów, 40 witryn o nazwach takich jak zespół Centrum Operacyjnego, dostawa Q3 i nowe dokumenty procesu.
+
+00:29:29.080 --> 00:29:31.760
+Nic nie wskazuje indeksowi, które z nich należą do siebie.
+
+00:29:32.040 --> 00:29:37.680
+Witryna o wdrażaniu klientów i witryna o wdrażaniu nowych pracowników znajdują się obok siebie bez sygnału rozdzielającego je.
+
+00:29:37.920 --> 00:29:39.280
+Hub dostarcza ten sygnał.
+
+00:29:39.440 --> 00:29:41.000
+Grupuj swoje witryny według domeny.
+
+00:29:41.240 --> 00:29:45.680
+Wszystkie witryny prawne w jednym hubie, wszystkie witryny HR w innym, wszystkie witryny produktowe w trzecim.
+
+00:29:45.820 --> 00:29:47.460
+Teraz każdy klaster ma kształt.
+
+00:29:47.460 --> 00:29:49.600
+Wyszukiwanie może obejmować zakres klastra.
+
+00:29:49.780 --> 00:29:55.800
+Osoba pracująca w hubie HR przeszukuje go, a wyniki pochodzą z witryn HR, a nie z każdego zakątka dzierżawy.
+
+00:29:56.000 --> 00:29:58.360
+To jest praktyczna korzyść, spójne klastry.
+
+00:29:58.540 --> 00:30:00.700
+I oto dlaczego ma to znaczenie dla wyszukiwania.
+
+00:30:00.880 --> 00:30:03.120
+Kopilot działa z tego samego indeksu, co Search.
+
+00:30:03.260 --> 00:30:06.360
+Powiązanie z hubem jest jednym z sygnałów, które przenosi indeks.
+
+00:30:06.540 --> 00:30:13.460
+Informuje system, które witryny są powiązane, które treści znajdują się obok siebie i gdzie pytanie dotyczące tematu najprawdopodobniej znajdzie odpowiedź.
+
+00:30:13.460 --> 00:30:20.180
+Nie naprawi to złej witryny, ale porządkuje dobre, tak aby powiązane treści były czytane razem, a nie rozproszone po całej puli.
+
+00:30:20.400 --> 00:30:22.100
+Zasada grupowania jest więc prosta.
+
+00:30:22.340 --> 00:30:24.980
+Grupuj według domeny, a nie według schematu organizacyjnego.
+
+00:30:25.180 --> 00:30:34.000
+Centrum obsługi klienta, które łączy witrynę pomocy technicznej, witrynę wdrażania i podręcznik eskalacji ma więcej sensu niż centrum nazwane na cześć działu, który akurat jest właścicielem dwóch z nich.
+
+00:30:34.000 --> 00:30:35.760
+Zachowaj też rozsądne liczby.
+
+00:30:35.940 --> 00:30:38.420
+Centrum z sześcioma dobrze dobranymi witrynami to klaster.
+
+00:30:38.620 --> 00:30:44.980
+Centrum z dwustu to szuflada na śmieci z logo, a witryna może należeć tylko do jednego centrum na raz, co wymusza podjęcie użytecznej decyzji.
+
+00:30:45.220 --> 00:30:46.560
+Gdzie głównie należy ta witryna?
+
+00:30:46.760 --> 00:30:52.380
+Jeśli nie potrafisz odpowiedzieć na to pytanie, cel witryny jest prawdopodobnie niejasny i jest to problem do rozwiązania, zanim cokolwiek powiążesz.
+
+00:30:52.560 --> 00:30:54.220
+Jeszcze jedna uwaga na temat własności.
+
+00:30:54.440 --> 00:30:59.160
+Huby mają właścicieli, a ci właściciele mogą kontrolować nawigację i branding we wszystkich połączonych witrynach.
+
+00:30:59.160 --> 00:31:03.580
+To realny wpływ na to, jak treści są znajdowane, ale wpływ na prezentację, a nie na dostęp.
+
+00:31:03.780 --> 00:31:05.920
+Traktuj własność centrum jako rolę redakcyjną.
+
+00:31:06.120 --> 00:31:09.900
+Przekaż to komuś, kto rozumie domenę, a nie temu, kto miał uprawnienia administratora w danym tygodniu.
+
+00:31:10.020 --> 00:31:11.120
+Oto więc czysty podział.
+
+00:31:11.320 --> 00:31:15.260
+Huby organizują, pomagają ludziom, a indeks sprawdza, które treści są ze sobą powiązane.
+
+00:31:15.480 --> 00:31:16.320
+Niczego nie chronią.
+
+00:31:16.520 --> 00:31:18.000
+Ochrona znajduje się gdzie indziej.
+
+00:31:18.240 --> 00:31:21.740
+Chodzi o to, kto może otwierać poszczególne witryny, a ta decyzja tkwi w uprawnieniach.
+
+00:31:21.860 --> 00:31:23.480
+To właśnie tam jest prawdziwa praca.
+
+00:31:23.680 --> 00:31:25.420
+Projekt uprawnień grupy, nie osoby.
+
+00:31:25.420 --> 00:31:28.380
+Oto pytanie, jak przetestować dowolną witrynę w dzierżawie.
+
+00:31:28.520 --> 00:31:29.640
+Kto ma dostęp i dlaczego?
+
+00:31:29.920 --> 00:31:36.760
+Jeśli odpowiedź zaczyna się od listy nazw, projekt jest już nietrafiony, ponieważ nazwy się zmieniają, ludzie przenoszą się do zespołów, odchodzą z firmy, obejmują nowe stanowisko,
+
+00:31:36.880 --> 00:31:42.440
+a za każdym razem, gdy coś takiego się dzieje, ktoś musi pamiętać, aby wrócić do każdej witryny, której ta osoba dotykała, i naprawić to ręcznie.
+
+00:31:42.680 --> 00:31:44.480
+Nikt tego nie robi, więc dostęp pozostaje.
+
+00:31:44.720 --> 00:31:47.380
+Naprawa polega na całkowitym zaprzestaniu udzielania dostępu osobom.
+
+00:31:47.540 --> 00:31:49.440
+Dostęp jest przyznawany grupom, tylko grupom.
+
+00:31:49.440 --> 00:31:57.300
+Tutaj liczą się dwa rodzaje. Grupy zabezpieczeń Microsoft Entra i grupy Microsoft 365. Grupa zabezpieczeń to zwykła lista członków, których można dołączyć do witryny.
+
+00:31:57.500 --> 00:32:02.980
+Grupa Microsoft 365 to ta sama lista, ale zawiera również skrzynkę pocztową, kalendarz i połączenie z Teams.
+
+00:32:03.160 --> 00:32:04.620
+Każda z nich działa jako przydział.
+
+00:32:04.820 --> 00:32:05.680
+Liczy się zasada.
+
+00:32:05.900 --> 00:32:08.520
+Witryna nigdy nie mówi, że Maria może to przeczytać.
+
+00:32:08.760 --> 00:32:16.360
+Mówi, że ta grupa może to przeczytać, a członkostwo Marii w tej grupie jest zarządzane, gdzie indziej przez proces, a nie przez kliknięcie w bibliotece.
+
+00:32:16.520 --> 00:32:18.200
+Ta jedna zmiana zmienia decyzję.
+
+00:32:18.200 --> 00:32:21.480
+Wcześniej dostęp był rozproszony na tysiące małych kliknięć.
+
+00:32:21.600 --> 00:32:26.320
+Teraz znajduje się na krótkiej liście grup, gdzie można go przejrzeć, wygasnąć i poddać audytowi.
+
+00:32:26.560 --> 00:32:27.260
+Następnie role.
+
+00:32:27.480 --> 00:32:32.080
+Każda witryna programu SharePoint ma trzy role, które odzwierciedlają rzeczywistą odpowiedzialność, jeśli im na to pozwolisz.
+
+00:32:32.240 --> 00:32:37.080
+Właściciele zarządzają witryną, zatwierdzają członkostwo, odpowiadają za treść i otrzymują połączenie, gdy coś pójdzie nie tak.
+
+00:32:37.260 --> 00:32:38.360
+Niech ta grupa będzie mała.
+
+00:32:38.580 --> 00:32:41.160
+Minimum dwie osoby, aby witryna przetrwała odejście jednej z nich.
+
+00:32:41.400 --> 00:32:43.700
+Maksymalnie pięć, inaczej nikt nie poczuje się odpowiedzialny.
+
+00:32:43.700 --> 00:32:48.160
+Członkowie pracują w witrynie, dodają pliki, edytują strony i codziennie wprowadzają zmiany.
+
+00:32:48.340 --> 00:32:50.560
+W przypadku witryny zespołu jest to grupa projektowa.
+
+00:32:50.780 --> 00:32:54.460
+W przypadku witryny komunikacyjnej powinno to być garstka redaktorów nazw, a nie cały dział.
+
+00:32:54.840 --> 00:32:55.760
+Odwiedzający czytają.
+
+00:32:55.920 --> 00:32:56.440
+To wszystko.
+
+00:32:56.740 --> 00:32:59.940
+Mogą otwierać, wyszukiwać i podążać za linkami, ale nie mogą niczego zmieniać.
+
+00:33:00.100 --> 00:33:08.500
+W witrynie wydawniczej to właśnie tam trafia duża publiczność i to tutaj powinien być każdy w firmie, jeśli należy do dowolnego miejsca, a nie do grupy członków, gdzie po cichu zmienia się to w dostęp do zapisu.
+
+00:33:08.500 --> 00:33:10.680
+Właściciele, członkowie, odwiedzający.
+
+00:33:10.840 --> 00:33:14.920
+Trzy grupy na witrynę, każda z jasną odpowiedzią na pytanie, kto jest odpowiedzialny za tę listę?
+
+00:33:15.060 --> 00:33:17.340
+Teraz spójrz, co się stanie, gdy pominiesz to wszystko.
+
+00:33:17.580 --> 00:33:20.460
+Ktoś musi przyznać współpracownikowi dostęp do jednego dokumentu.
+
+00:33:20.640 --> 00:33:27.800
+Najszybszym sposobem jest bezpośrednie uprawnienie do pliku lub folderu albo unikalny zestaw uprawnień w bibliotece, aby współpracownik mógł go zobaczyć bez dostępu do reszty witryny.
+
+00:33:28.000 --> 00:33:32.220
+Działa to natychmiast i wydaje się nieszkodliwe, ale każde z tych uprawnień jest niezależne od grupy.
+
+00:33:32.220 --> 00:33:42.100
+Nikt tego nie sprawdza, żadne zasady tego nie dotyczą, a kiedy próbujesz odpowiedzieć na pytanie, kto może czytać tę bibliotekę, grupy na poziomie witryny opowiadają Ci jedną historię, a bezpośrednie wpisy poniżej inną.
+
+00:33:42.320 --> 00:33:44.400
+W małej skali możesz to sobie zapamiętać.
+
+00:33:44.640 --> 00:33:48.280
+Strona z dziesięć takimi wyjątkami jest w porządku, ale najemcy nie mają dziesięciu.
+
+00:33:48.900 --> 00:34:00.200
+Mają tysiące stron i każda z nich zgłasza wyjątki miesiąc po miesiącu, więc biblioteka, która zaczynała od trzech grup, kończy z sześćdziesiąt indywidualnymi nazwami, czterema uszkodzonymi folderami dziedziczenia i zestawem wpisów, których nikt nie potrafi wyjaśnić.
+
+00:34:00.200 --> 00:34:04.920
+To właśnie psuje się na dużą skalę, niepojedyncze uprawnienie, ale ich suma i powoduje bezpośrednie pobieranie.
+
+00:34:05.080 --> 00:34:10.280
+Kopilot honoruje każdy z tych wpisów, tak więc nieaktualna nazwa dodana na potrzeby jednorazowego żądania nadal się liczy.
+
+00:34:10.440 --> 00:34:12.940
+Osoba, która zmieniła dział w zeszłym roku, nadal się liczy.
+
+00:34:13.160 --> 00:34:17.260
+Wyjątek, którego przyznania nikt nie pamięta, liczy się dokładnie tak samo jak decyzja właściciela.
+
+00:34:17.400 --> 00:34:18.280
+Oto więc zasada.
+
+00:34:18.520 --> 00:34:22.140
+Jeśli nie można wyjaśnić, kto ma dostęp do strony w jednym zdaniu, projekt jest błędny.
+
+00:34:22.340 --> 00:34:26.080
+Grupa kierownictwa finansowego może edytować, zespół finansowy może czytać, nikt inny.
+
+00:34:26.080 --> 00:34:29.720
+To jedno zdanie, to strona, którą można oznaczyć, przejrzeć i bronić.
+
+00:34:29.880 --> 00:34:36.440
+Cóż, to zespół finansowy plus kilka osób z audytu i kilka osób, które potrzebowały plików z trzeciego kwartału i linku, który wysłaliśmy do dostawcy.
+
+00:34:36.600 --> 00:34:37.900
+To nie zdanie, to historia.
+
+00:34:38.260 --> 00:34:42.140
+Jeśli utkniesz z drugim rodzajem, rozwiązaniem nie jest dodawanie kolejnych grup.
+
+00:34:42.380 --> 00:34:50.020
+Chodzi o zrozumienie, jak w ogóle powstały wyjątki, a to sprowadza się do mechanizmu, który powoli wyrządza szkody w tle, długo po tym, jak ktokolwiek przestanie je obserwować.
+
+00:34:50.020 --> 00:34:53.020
+Dziedziczenie to miejsce, w którym uprawnienia po cichu gniją.
+
+00:34:53.280 --> 00:34:55.580
+Dziedziczenie, zepsute uprawnienia i dryfowanie.
+
+00:34:55.880 --> 00:34:57.440
+Domyślnie witryna działa prosto.
+
+00:34:57.600 --> 00:34:58.840
+Uprawnienia spływają w dół.
+
+00:34:59.060 --> 00:35:02.180
+Grupy witryny docierają do każdej biblioteki, każdego folderu, każdego pliku.
+
+00:35:02.420 --> 00:35:04.380
+Zmień grupę raz, a zmiana pojawi się wszędzie.
+
+00:35:04.540 --> 00:35:08.460
+To jest dziedziczenie i jest to jedyna wersja dostępu do programu SharePoint, która pozostaje czytelna.
+
+00:35:08.600 --> 00:35:09.540
+Potem ktoś ją psuje.
+
+00:35:09.800 --> 00:35:12.540
+Menedżer chce, aby jeden folder był widoczny dla dwóch dodatkowych osób.
+
+00:35:12.760 --> 00:35:15.260
+Ktoś inny potrzebuje podfolderu ukrytego przed zespołem.
+
+00:35:15.260 --> 00:35:19.800
+Kierownik projektu kopiuje zestaw plików do nowej biblioteki i blokuje ją na razie.
+
+00:35:20.600 --> 00:35:25.220
+Każda z tych opcji zatrzymuje dziedziczenie w tym momencie i tworzy unikalny zestaw uprawnień.
+
+00:35:25.380 --> 00:35:28.780
+Od tego momentu folder odpowiada własnej liście, a nie liście witryny.
+
+00:35:29.020 --> 00:35:30.380
+Jedna z nich jest w porządku.
+
+00:35:30.620 --> 00:35:35.860
+Dziesięć jest łatwych do zarządzania, ale mnożą się i mnożą się po cichu, ponieważ nic w tworzeniu folderu nie wydaje się decyzją.
+
+00:35:36.020 --> 00:35:36.960
+To jak rozwiązanie.
+
+00:35:37.180 --> 00:35:43.980
+Dwa lata później jedna biblioteka zawiera 40 folderów z własnymi regułami i nikt nie wie, które były celowe, a które były pozostałościami po terminie.
+
+00:35:43.980 --> 00:35:46.100
+A oto część, której nikt nie audytuje.
+
+00:35:46.260 --> 00:35:52.020
+Kiedy udzielasz jednej osobie dostępu do jednego pliku w witrynie, SharePoint musi pozwolić tej osobie na dostęp do pliku bez przekazywania jej całej witryny.
+
+00:35:52.200 --> 00:35:54.000
+Dodaję więc wpis o ograniczonym dostępie.
+
+00:35:54.140 --> 00:35:58.220
+To techniczny symbol zastępczy, który pozwala osobie przejść przez kontenery nadrzędne, aby dostać się do swojego elementu.
+
+00:35:58.380 --> 00:36:00.340
+Nie zobaczysz go na normalnym ekranie uprawnień.
+
+00:36:00.500 --> 00:36:02.020
+Nie wyświetla się jako nazwa z rolą.
+
+00:36:02.260 --> 00:36:05.960
+Znajduje się pod spodem jako szlak małych wpisów, które rosną z każdym pojedynczym udostępnieniem.
+
+00:36:06.280 --> 00:36:08.040
+Rezultatem jest rozrost, którego nie widać.
+
+00:36:08.040 --> 00:36:12.180
+Strona, która wygląda jakby miała 12 użytkowników, może zawierać setki takich wpisów.
+
+00:36:12.340 --> 00:36:16.460
+Każdy z nich prowadzi do momentu, gdy ktoś czegoś szybko potrzebował, a żaden nie został usunięty.
+
+00:36:16.640 --> 00:36:20.720
+A ponieważ są ukryte, żaden proces weryfikacji ich nie dotknie, chyba że celowo się ich poszuka.
+
+00:36:20.980 --> 00:36:24.240
+Udostępnianie linków pogarsza sytuację, ponieważ działa na oddzielnej ścieżce.
+
+00:36:24.460 --> 00:36:27.560
+Link do udostępniania jest uprawnieniem, ale nie należy do grup witryny.
+
+00:36:27.800 --> 00:36:30.020
+Należy do pliku i do osoby, która go utworzyła.
+
+00:36:30.020 --> 00:36:32.180
+W rezultacie powstają dwa systemy naraz.
+
+00:36:32.400 --> 00:36:35.240
+Struktura, którą zaprojektowałeś z właścicielami, członkami i odwiedzającymi,
+
+00:36:35.320 --> 00:36:38.100
+oraz druga struktura zbudowana przez setki osób klikających udostępnij.
+
+00:36:38.260 --> 00:36:41.060
+Druga, nie ma właściciela, nie ma terminu ważności, chyba że ktoś go ustawi
+
+00:36:41.060 --> 00:36:43.280
+i nie ma związku z powodem, dla którego została utworzona.
+
+00:36:43.440 --> 00:36:45.520
+To właśnie sprawia, że linki są tak trwałe.
+
+00:36:45.680 --> 00:36:46.800
+Powód kończy się pierwszy.
+
+00:36:47.040 --> 00:36:50.980
+Projekt dostawcy zostaje zamknięty, współpracownik zmienia rolę, cykl weryfikacji dobiega końca,
+
+00:36:51.060 --> 00:36:53.820
+ale link nadal działa, ponieważ nic w systemie nie wie, że cel zniknął.
+
+00:36:53.920 --> 00:36:55.800
+Przeżywa on intencję, która za nim stoi.
+
+00:36:55.800 --> 00:36:57.900
+Zatem dryf nie jest pojedynczym zdarzeniem.
+
+00:36:58.040 --> 00:37:00.500
+To luka między zatwierdzonym projektem, a obecnym dostępem,
+
+00:37:00.580 --> 00:37:02.440
+powiększająca się o kilka wpisów tygodniowo.
+
+00:37:02.700 --> 00:37:04.860
+Rozwiązaniem nie jest zakazywanie unikalnych uprawnień.
+
+00:37:05.040 --> 00:37:06.260
+Czasami to właściwa decyzja.
+
+00:37:06.480 --> 00:37:08.940
+Rozwiązaniem jest ich uwidocznienie i wdrożenie procesu w miejscach,
+
+00:37:09.000 --> 00:37:10.180
+w których mają największe znaczenie.
+
+00:37:10.420 --> 00:37:11.400
+Zacznij od zakresu.
+
+00:37:11.540 --> 00:37:13.320
+Nie musisz przeglądać każdej biblioteki.
+
+00:37:13.560 --> 00:37:16.020
+Musisz przejrzeć te wrażliwe, finansowe, HR, prawne wszystko,
+
+00:37:16.160 --> 00:37:18.200
+co jest powiązane z etykietą sygnalizującą ryzyko.
+
+00:37:18.200 --> 00:37:21.920
+W tym przypadku stwórz raport dla każdego folderu i pliku z unikalnymi uprawnieniami.
+
+00:37:22.160 --> 00:37:25.120
+Sprawdź, kto jest przy każdym wpisie i czy grupa mogłaby go zastąpić.
+
+00:37:25.320 --> 00:37:27.480
+Szukaj nazw należących do osób, które już odeszły.
+
+00:37:27.700 --> 00:37:30.440
+Szukaj linków, które zostały utworzone dawno temu i nadal działają.
+
+00:37:30.680 --> 00:37:31.740
+Następnie ustal rytm.
+
+00:37:31.880 --> 00:37:34.080
+Kwartal nie działa dla bibliotek o najwyższym ryzyku.
+
+00:37:34.320 --> 00:37:36.000
+Dwa razy w roku wystarczy dla pozostałych.
+
+00:37:36.220 --> 00:37:38.720
+Właściciel witryny potwierdza każdy wyjątek lub go usuwa.
+
+00:37:38.940 --> 00:37:42.460
+Jeśli nikt nie potrafi wyjaśnić, dlaczego wyjątek istnieje, to jest rozwiązanie.
+
+00:37:42.680 --> 00:37:43.040
+Znika.
+
+00:37:43.040 --> 00:37:44.820
+I dodaj jedną regułę na początku.
+
+00:37:45.120 --> 00:37:50.000
+Unikalne uprawnienia w wrażliwej bibliotece wymagają zgody właściciela, a nie zakazu punktu kontrolnego.
+
+00:37:50.260 --> 00:37:55.760
+Spowalnia to przypadkowy wyjątek, dzięki czemu wyróżnia się celowy wyjątek, który obsługuje to, co już istnieje w witrynie.
+
+00:37:55.960 --> 00:37:59.480
+Jednak największe źródło nowego, nieśledzonego dostępu nie jest ukryte w folderach.
+
+00:37:59.600 --> 00:38:02.240
+To przycisk udostępniania i ustawienia domyślne za nim stojące.
+
+00:38:02.400 --> 00:38:06.640
+Kontrola udostępniania to kolejny element, a domyślne ustawienia polityki udostępniania zapobiegają temu problemowi.
+
+00:38:06.640 --> 00:38:10.560
+Każdą witrynę, którą do tej pory utworzyłeś, można cofnąć jednym kliknięciem przycisku udostępniania.
+
+00:38:10.740 --> 00:38:13.840
+Dlatego ustawienia udostępniania są ważniejsze niż przyznaje większość zespołów.
+
+00:38:13.920 --> 00:38:17.480
+To one decydują o tym, co się stanie, gdy ktoś działa szybko, nie myśląc o architekturze.
+
+00:38:17.600 --> 00:38:20.200
+A większość ludzi działa szybko, trzeba ustawić dwie warstwy.
+
+00:38:20.360 --> 00:38:21.520
+Pierwszą jest dzierżawca.
+
+00:38:21.680 --> 00:38:25.220
+W Centrum Administracyjnym Programu SharePoint wybierasz, jak otwarta może być cała organizacja.
+
+00:38:25.380 --> 00:38:27.220
+Czy użytkownicy mogą udostępniać pliki gościom?
+
+00:38:27.320 --> 00:38:29.120
+Czy mogą tworzyć linki działające bez logowania?
+
+00:38:29.360 --> 00:38:30.960
+Niezależnie od tego, co wybierzesz, to pułap.
+
+00:38:30.960 --> 00:38:33.400
+Żadna witryna nie może być bardziej otwarta, niż pozwala dzierżawca.
+
+00:38:33.540 --> 00:38:34.840
+Drugą warstwą jest witryna.
+
+00:38:35.020 --> 00:38:38.180
+Każda witryna może być ustawiona na równi z dzierżawcą lub bardziej, ale nigdy luźniej.
+
+00:38:38.420 --> 00:38:42.320
+Zatem dzierżawca ustala górną granicę, a każda witryna zawęża ją, dostosowując do swojej grupy docelowej.
+
+00:38:42.500 --> 00:38:44.760
+Witryna polityki publicznej może pozostać dość otwarta.
+
+00:38:44.940 --> 00:38:47.640
+Pokój transakcyjny może całkowicie wyłączyć udostępnianie zewnętrzne.
+
+00:38:47.800 --> 00:38:50.260
+Ten sam dzierżawca, inne reguły, ponieważ cel jest inny.
+
+00:38:50.460 --> 00:38:53.720
+Większość organizacji korzysta tylko z pierwszej warstwy i ustawiła ją raz lata temu.
+
+00:38:53.720 --> 00:38:58.100
+Warstwa witryny ma ustawienia domyślne, co oznacza, że każda witryna dziedziczy najszerszą dostępną regułę.
+
+00:38:58.240 --> 00:38:59.980
+To wybór, którego nikt nie dokonał.
+
+00:39:00.420 --> 00:39:03.180
+Najprzydatniejszym ustawieniem w tym obszarze jest domyślny typ łącza.
+
+00:39:03.420 --> 00:39:06.940
+Gdy ktoś kliknie, udostępni, SharePoint oferuje łącze z predefiniowanym zakresem.
+
+00:39:07.140 --> 00:39:10.760
+Jeśli to ustawienie wskazuje osoby w organizacji, to właśnie je wysyła większość osób.
+
+00:39:10.940 --> 00:39:16.600
+Nie dlatego, że zdecydowali się otworzyć plik dla wszystkich, ale dlatego, że został już wybrany, a kliknięcie wyślij było najszybszym sposobem na zakończenie.
+
+00:39:16.600 --> 00:39:19.940
+Zmień więc ustawienie domyślne, ustaw domyślne na określone osoby.
+
+00:39:20.180 --> 00:39:23.520
+Nadawca musi teraz wpisać nazwę, a łącze działa tylko dla tej osoby.
+
+00:39:23.800 --> 00:39:27.920
+Zajmuje to trzy dodatkowe sekundy i zmienia przypadkowe udostępnienie w całej firmie w celowe.
+
+00:39:28.160 --> 00:39:29.880
+Nadal możesz zezwalać na szersze łącza.
+
+00:39:30.080 --> 00:39:32.640
+Po prostu przestań traktować je jako ścieżkę najmniejszego wysiłku.
+
+00:39:32.840 --> 00:39:35.320
+Ludzie wybiorą trudniejszą opcję, gdy będą mieli ku temu powody.
+
+00:39:35.520 --> 00:39:38.260
+Nie wybiorą jej przypadkowo, a potem poradź sobie z czasem.
+
+00:39:38.460 --> 00:39:41.100
+Link, który nigdy nie wygasa, to uprawnienie bez daty końcowej.
+
+00:39:41.380 --> 00:39:42.480
+Widzieliśmy, jak to działa.
+
+00:39:42.680 --> 00:39:44.400
+Projekt się zamyka, link nadal działa.
+
+00:39:44.400 --> 00:39:47.760
+Ustaw więc wygaśnięcie. Dla linków dla wszystkich ustaw sztywny limit.
+
+00:39:47.900 --> 00:39:49.020
+30 dni to standard.
+
+00:39:49.320 --> 00:39:51.820
+W przypadku dostępu dla gości wymagaj przeglądu według harmonogramu,
+
+00:39:51.880 --> 00:39:54.300
+aby ktoś musiał potwierdzić, że osoba z zewnątrz nadal musi tam być.
+
+00:39:54.480 --> 00:39:57.320
+Wygaśnięcie nie powinno być wyjątkiem, który ustala ostrożny właściciel.
+
+00:39:57.520 --> 00:39:59.960
+Powinno być standardem, który uzasadniony właściciel usuwa.
+
+00:40:00.120 --> 00:40:02.340
+Połącz to z przeglądami dostępu na poziomie witryny.
+
+00:40:02.560 --> 00:40:05.240
+Raz na kwartał w przypadku wrażliwych witryn właściciel sprawdza,
+
+00:40:05.360 --> 00:40:07.400
+kto ma dostęp i potwierdza lub usuwa każdy wpis.
+
+00:40:07.540 --> 00:40:08.320
+To małe zadanie.
+
+00:40:08.320 --> 00:40:12.360
+To także jedyna rzecz, która wyłapuje osobę, która opuściła projekt 8 miesięcy temu.
+
+00:40:12.520 --> 00:40:15.420
+Ostatnia kontrola dotyczy tego, kto może tworzyć najszersze linki.
+
+00:40:15.580 --> 00:40:18.020
+Nie każdy potrzebuje możliwości wysyłania linku dla wszystkich.
+
+00:40:18.280 --> 00:40:19.780
+Większość ludzi nigdy tego nie zrobi.
+
+00:40:20.000 --> 00:40:22.180
+Wyłącz to więc dla dzierżawcy lub ogranicz do określonych witryn,
+
+00:40:22.260 --> 00:40:24.560
+które mają prawdziwy powód, na przykład zespół komunikacji publicznej,
+
+00:40:24.620 --> 00:40:25.820
+udostępniający materiały prasowe.
+
+00:40:26.000 --> 00:40:27.660
+W przypadku linków obejmujących całą organizację,
+
+00:40:27.740 --> 00:40:29.500
+można pójść dalej i ograniczyć je do witryn wrażliwych,
+
+00:40:29.560 --> 00:40:31.920
+dzięki czemu opcja ta po prostu nie pojawia się w oknie dialogowym udostępniania.
+
+00:40:31.920 --> 00:40:35.280
+Decyzja przechodzi od użytkownika końcowego do osoby, która zaprojektowała witrynę.
+
+00:40:35.380 --> 00:40:37.220
+Połącz te cztery elementy, limity dzierżawców i witryn,
+
+00:40:37.320 --> 00:40:39.820
+wąskie domyślne ustawienia, wbudowane opcje wygasania i weryfikacji
+
+00:40:39.820 --> 00:40:42.020
+oraz szerokie linki zarezerwowane dla osób z konkretnym powodem.
+
+00:40:42.160 --> 00:40:45.820
+Teraz kliknięcie w piątkowe popołudnie daje bezpieczny wynik bezkonieczności szkolenia.
+
+00:40:45.980 --> 00:40:48.600
+Ale domyślne ustawienia zmieniają zachowanie tylko marginalnie.
+
+00:40:48.780 --> 00:40:50.220
+Ograniczają one nowe możliwości.
+
+00:40:50.460 --> 00:40:51.740
+Nie dają całkowitego zatrzymania dla treści,
+
+00:40:51.840 --> 00:40:53.600
+które nigdy nie mogą być dostępne dla niewłaściwych odbiorców,
+
+00:40:53.680 --> 00:40:54.780
+niezależnie od tego, w co ktoś kliknie.
+
+00:40:54.780 --> 00:40:57.860
+W przypadku witryn o najwyższym ryzyku potrzebne są bardziej rygorystyczne kontrole.
+
+00:40:58.020 --> 00:40:59.780
+Ograniczone kontrole dostępu do witryn wrażliwych.
+
+00:41:00.480 --> 00:41:02.500
+Niektóre treści nie mogą czekać na oczyszczenie.
+
+00:41:02.760 --> 00:41:05.220
+Sala negocjacyjna, materiały zarządu, folder dochodzeniowy,
+
+00:41:05.340 --> 00:41:07.860
+jeśli cokolwiek z tego jest dostępne dla niewłaściwych odbiorców,
+
+00:41:08.000 --> 00:41:10.900
+koszt jednego błędnego monitu jest wyższy niż koszt powolnej naprawy.
+
+00:41:11.060 --> 00:41:14.040
+Dlatego Microsoft stworzył dwa mechanizmy kontroli właśnie dla tego przypadku.
+
+00:41:14.340 --> 00:41:16.300
+Brzmią podobnie, ale spełniają różne zadania.
+
+00:41:16.520 --> 00:41:18.980
+Pierwszym z nich jest ograniczona kontrola dostępu, czyli RIC.
+
+00:41:19.160 --> 00:41:21.960
+Stosujesz ją do witryny i wskazujesz grupy, które mają do niej dostęp.
+
+00:41:21.960 --> 00:41:25.240
+Wszyscy inni są blokowani, nawet jeśli posiadają bezpośrednie uprawnienia,
+
+00:41:25.380 --> 00:41:26.980
+nawet jeśli mają link do udostępniania,
+
+00:41:27.080 --> 00:41:29.180
+nawet jeśli ustawienia witryny nakazują im dostęp.
+
+00:41:29.420 --> 00:41:30.700
+Zasada jest nadrzędna.
+
+00:41:30.940 --> 00:41:34.100
+Dotyczy tylko tych grup i obowiązuje, gdy ktoś narusza dziedziczenie,
+
+00:41:34.260 --> 00:41:36.540
+udostępnia plik lub dodaje nazwę w pośpiechu.
+
+00:41:36.720 --> 00:41:37.900
+Pomyśl, co to zmienia.
+
+00:41:38.140 --> 00:41:42.440
+Wcześniej widzieliśmy, jak unikalne uprawnienia i linki tworzą drugi system pod pierwszym.
+
+00:41:42.620 --> 00:41:43.580
+RIC oddziela oba.
+
+00:41:43.800 --> 00:41:45.620
+Bałagan wewnątrz witryny nadal istnieje,
+
+00:41:45.720 --> 00:41:48.620
+ale osoby, które mogą do niej dotrzeć, są ograniczone do wybranych grup.
+
+00:41:48.620 --> 00:41:51.940
+Drugą funkcją jest ograniczone odkrywanie treści, która jest bardziej subtelna,
+
+00:41:52.040 --> 00:41:53.780
+więc warto jasno określić, do czego służy.
+
+00:41:53.960 --> 00:41:55.960
+Nie zmienia ona tego, kto może otwierać treści.
+
+00:41:56.180 --> 00:41:57.720
+Uprawnienia pozostają niezmienione.
+
+00:41:57.940 --> 00:41:59.960
+Zmienia się natomiast miejsce wyświetlania treści.
+
+00:42:00.180 --> 00:42:01.980
+Z ograniczonym odkrywaniem treści w witrynie jej pliki
+
+00:42:01.980 --> 00:42:03.980
+przestają pojawiać się w wyszukiwaniu w całej organizacji.
+
+00:42:04.160 --> 00:42:07.460
+Przestają pojawiać się w odpowiedziach kopilot dla osób, które nie powinny ich znaleźć.
+
+00:42:07.580 --> 00:42:08.900
+Treść pozostaje dostępna.
+
+00:42:09.120 --> 00:42:11.120
+Osoba z bezpośrednim linkiem nadal może go otworzyć,
+
+00:42:11.240 --> 00:42:12.960
+ale nikt nie natrafi na niego poprzez zapytanie.
+
+00:42:12.960 --> 00:42:15.880
+Zatem te dwa elementy sterujące odpowiadają na dwa różne pytania.
+
+00:42:16.060 --> 00:42:17.920
+Rik pyta, kto może przejść przez drzwi.
+
+00:42:18.120 --> 00:42:21.380
+Ograniczone wyszukiwanie treści pyta, czy drzwi są wymienione w katalogu.
+
+00:42:21.500 --> 00:42:23.740
+To drugie pytanie ma duże znaczenie dla czasu wdrożenia.
+
+00:42:24.060 --> 00:42:25.900
+Możesz mieć witrynę z chaotyczną historią uprawnień
+
+00:42:25.900 --> 00:42:28.180
+i brakiem czasu na jej uporządkowanie przed uruchomieniem kopilot.
+
+00:42:28.420 --> 00:42:30.680
+Wyłącz wyszukiwanie, a etap pobierania nie będzie już pobierał danych
+
+00:42:30.680 --> 00:42:32.340
+z tej witryny dla szerszej grupy użytkowników.
+
+00:42:32.500 --> 00:42:35.500
+Widoczność natychmiast się zmniejsza, podczas gdy prawdziwe prace naprawcze trwają.
+
+00:42:35.700 --> 00:42:37.300
+Ale uważaj, jak to interpretujesz.
+
+00:42:37.300 --> 00:42:39.660
+Ograniczone wyszukiwanie treści ukrywa zawartość.
+
+00:42:39.800 --> 00:42:40.860
+Nie naprawia uprawnień.
+
+00:42:41.080 --> 00:42:43.200
+Szeroki dostęp nadal tam jest niezmieniony.
+
+00:42:43.400 --> 00:42:46.960
+Każdy, kto ma link lub znajdzie witrynę w inny sposób, nadal się do niej dostanie.
+
+00:42:47.140 --> 00:42:48.400
+Problem został rozwiązany.
+
+00:42:48.620 --> 00:42:49.540
+Nie został usunięty.
+
+00:42:49.720 --> 00:42:52.540
+Używaj więc tych elementów sterujących jako rozwiązania tymczasowego, a nie jako projektu.
+
+00:42:52.680 --> 00:42:54.600
+Trwały projekt to taki, w którym uprawnienia są poprawne,
+
+00:42:54.700 --> 00:42:57.640
+etykiety są zastosowane, a witryna ma jasno określonego właściciela i odbiorców.
+
+00:42:57.640 --> 00:43:00.540
+Jeśli przez lata będziesz opierać się na ograniczonym dostępie do informacji,
+
+00:43:00.540 --> 00:43:03.320
+zbudujesz dzierżawę, w której rzeczywisty model dostępu jest błędny,
+
+00:43:03.380 --> 00:43:04.300
+a filtr ukrywa dowody.
+
+00:43:04.460 --> 00:43:07.200
+Ten filtr może zostać usunięty przez przypadek, zmianę polityki,
+
+00:43:07.320 --> 00:43:09.140
+nowego administratora, zapomniany wyjątek,
+
+00:43:09.200 --> 00:43:11.900
+a zawartość powróci do indeksu z tymi samymi szerokimi uprawnieniami,
+
+00:43:12.040 --> 00:43:12.660
+które zawsze miała.
+
+00:43:12.860 --> 00:43:14.900
+Wiąże się to również z kosztami po stronie użytkownika.
+
+00:43:15.100 --> 00:43:16.420
+Ograniczenie dostępu do informacji oznacza,
+
+00:43:16.540 --> 00:43:18.380
+że uprawnione osoby tracą możliwość łatwego wyszukiwania.
+
+00:43:18.580 --> 00:43:20.660
+Osoba, która powinna znaleźć dokument za pomocą wyszukiwania,
+
+00:43:20.660 --> 00:43:22.020
+musi teraz wiedzieć, gdzie on się znajduje.
+
+00:43:22.140 --> 00:43:25.160
+To właśnie tarcie, które staraliśmy się wyeliminować przez cały skrypt.
+
+00:43:25.340 --> 00:43:27.080
+Zatem każda witryna, którą ograniczysz,
+
+00:43:27.160 --> 00:43:29.720
+to witryna, w której kopilot będzie celowo mniej pomocny,
+
+00:43:29.800 --> 00:43:32.140
+co prowadzi do decyzji, która wcale nie jest techniczna.
+
+00:43:32.340 --> 00:43:34.080
+Które witryny uzasadniają to tarcie?
+
+00:43:34.240 --> 00:43:36.220
+To nie jest pytanie tylko do administratora.
+
+00:43:36.360 --> 00:43:38.240
+Ktoś musi rozważyć, ile kosztuje wyciek danych
+
+00:43:38.240 --> 00:43:39.840
+w porównaniu z kosztem braku odpowiedzi.
+
+00:43:40.020 --> 00:43:41.120
+Przestrzeń robocza fuzji?
+
+00:43:41.260 --> 00:43:42.240
+Prawie na pewno tak.
+
+00:43:42.240 --> 00:43:43.920
+Ogólna biblioteka zasad HR?
+
+00:43:44.180 --> 00:43:46.700
+Prawdopodobnie nie, ponieważ celem tej zawartości jest to,
+
+00:43:46.820 --> 00:43:47.780
+aby ludzie ją znaleźli.
+
+00:43:47.920 --> 00:43:50.180
+Projekty prawne, wynagrodzenia kadry kierowniczej,
+
+00:43:50.180 --> 00:43:52.800
+aktywne dochodzenia, niepublikowane dane finansowe.
+
+00:43:52.980 --> 00:43:53.940
+To są kandydaci.
+
+00:43:54.300 --> 00:43:56.560
+Skróć listę, zapisz ją, nazwij osobę,
+
+00:43:56.680 --> 00:43:58.120
+która zatwierdziła każdy wpis
+
+00:43:58.120 --> 00:43:59.860
+i ustal datę ponownego przejrzenia,
+
+00:44:00.000 --> 00:44:02.540
+ponieważ ograniczenie bez właściciela i daty przeglądu
+
+00:44:02.540 --> 00:44:03.960
+zamienia się w trwały bałagan,
+
+00:44:04.080 --> 00:44:06.160
+a ograniczenie wszystkiego nie chroni niczego,
+
+00:44:06.280 --> 00:44:07.860
+ponieważ psuje narzędzie dla wszystkich.
+
+00:44:08.160 --> 00:44:10.280
+Masz więc teraz kto uprawnienia, grupy, linki
+
+00:44:10.280 --> 00:44:12.780
+i elementy sterujące, które chronią najgorsze przypadki.
+
+00:44:12.920 --> 00:44:14.900
+Ale wiedza, kto może uzyskać dostęp do pliku,
+
+00:44:15.020 --> 00:44:16.100
+nie mówi Ci, czym jest plik.
+
+00:44:16.220 --> 00:44:18.960
+Tabela wynagrodzeń i menu lunchowe mogą mieć tę samą publiczność.
+
+00:44:18.960 --> 00:44:21.000
+Nie powinny mieć tego samego sposobu obsługi.
+
+00:44:21.200 --> 00:44:24.060
+Uprawnienia określają kto, etykiety określają co, poufność.
+
+00:44:24.240 --> 00:44:26.920
+Etykiety, klasyfikacja, która przemieszcza się wraz z plikiem.
+
+00:44:27.100 --> 00:44:28.880
+Uprawnienie znajduje się w Twojej dzierżawie.
+
+00:44:29.020 --> 00:44:31.020
+To oświadczenie dotyczące jednej witryny, jednej biblioteki,
+
+00:44:31.140 --> 00:44:32.180
+jednego pliku w jednym miejscu.
+
+00:44:32.320 --> 00:44:34.120
+Przenieś plik, a oświadczenie pozostanie.
+
+00:44:34.320 --> 00:44:35.280
+Etykieta jest inna.
+
+00:44:35.460 --> 00:44:37.300
+Etykieta jest dołączona do samego elementu
+
+00:44:37.300 --> 00:44:38.320
+i działa na dwóch poziomach.
+
+00:44:38.460 --> 00:44:42.120
+Pierwszy poziom to kontener, witryny, grupy Microsoft 365, zespoły.
+
+00:44:42.300 --> 00:44:44.180
+Kiedy stosujesz etykietę poufności do kontenera,
+
+00:44:44.180 --> 00:44:47.020
+nie opisujesz dokumentu, lecz ustalasz reguły dla całej przestrzeni.
+
+00:44:47.220 --> 00:44:49.960
+Etykieta może decydować, czy grupa jest publiczna czy prywatna.
+
+00:44:50.160 --> 00:44:52.280
+Może decydować, czy w ogóle można dodawać gości.
+
+00:44:52.560 --> 00:44:54.860
+Może ograniczać udostępnianie do osób wewnątrz organizacji
+
+00:44:54.860 --> 00:44:56.720
+lub blokować linki, które prowadzą poza nią.
+
+00:44:56.960 --> 00:45:00.120
+Może nawet wymagać, aby witryna była dostępna tylko z zarządzanego urządzenia.
+
+00:45:00.340 --> 00:45:02.260
+Etykieta kontenera wykonuje więc jedno zadanie.
+
+00:45:02.440 --> 00:45:03.760
+Ustawia warunki brzegowe dla wszystkiego,
+
+00:45:03.840 --> 00:45:05.420
+co kiedykolwiek zostanie utworzone w kontenerze.
+
+00:45:05.680 --> 00:45:07.580
+Prywatność, udostępnianie, dostęp zewnętrzny.
+
+00:45:07.700 --> 00:45:08.540
+To cały zakres.
+
+00:45:08.740 --> 00:45:09.980
+I zauważ, czego nie robi.
+
+00:45:10.180 --> 00:45:12.520
+Nie szyfruje niczego i nie dotyka poszczególnych plików.
+
+00:45:12.720 --> 00:45:14.540
+Kontroluje pomieszczenie, a nie zawartość.
+
+00:45:14.660 --> 00:45:16.240
+Tu pojawia się drugi poziom, element.
+
+00:45:16.520 --> 00:45:18.680
+Etykieta elementu trafia do pojedynczego pliku lub wiadomości e-mail,
+
+00:45:18.780 --> 00:45:20.660
+dokumentu Word, arkusza kalkulacyjnego, pliku PDF.
+
+00:45:20.840 --> 00:45:23.020
+I tutaj etykieta może zrobić coś znacznie trudniejszego.
+
+00:45:23.260 --> 00:45:24.300
+Może zaszyfrować plik.
+
+00:45:24.520 --> 00:45:26.220
+Może dodać nagłówek lub znak wodny.
+
+00:45:26.380 --> 00:45:28.460
+I może ustawić prawa użytkowania, co oznacza,
+
+00:45:28.580 --> 00:45:30.460
+kto może otworzyć plik, kto może go edytować,
+
+00:45:30.460 --> 00:45:32.360
+kto może go kopiować i kto może go drukować.
+
+00:45:32.500 --> 00:45:35.500
+Teraz spójrz, jak te dwa poziomy zachowują się, gdy coś się przemieszcza.
+
+00:45:35.680 --> 00:45:37.500
+Załóżmy, że zespół finansowy przechowuje swoje pliki
+
+00:45:37.500 --> 00:45:40.220
+w zablokowanej witrynie z etykietą kontenera blokującą udostępnianie zewnętrzne.
+
+00:45:40.360 --> 00:45:43.240
+Ktoś pobiera arkusz kalkulacyjny i wysyła go e-mailem na adres prywatny.
+
+00:45:43.420 --> 00:45:45.200
+Etykieta kontenera pozostaje w witrynie.
+
+00:45:45.420 --> 00:45:48.040
+Nie może ona śledzić pliku, ale etykieta elementu tak.
+
+00:45:48.340 --> 00:45:49.760
+Szyfrowanie jest częścią pliku.
+
+00:45:50.020 --> 00:45:51.680
+Gdziekolwiek plik się znajdzie, reguły idą z nim,
+
+00:45:51.680 --> 00:45:54.680
+a odbiorca musi udowodnić, że ma pozwolenie na dostęp, zanim go otworzy.
+
+00:45:54.820 --> 00:45:58.220
+To właśnie oznacza, że plik jest transportowany, a nie notatka w bazie danych.
+
+00:45:58.420 --> 00:46:02.340
+Ochrona jest wbudowana w dokument, co prowadzi nas do kopilota i części, która zaskakuje ludzi.
+
+00:46:02.600 --> 00:46:05.800
+Można by założyć, że jeśli użytkownik może otworzyć plik, kopilot może go odczytać.
+
+00:46:06.000 --> 00:46:07.880
+W przypadku zaszyfrowanych plików to nie wystarczy.
+
+00:46:08.020 --> 00:46:10.500
+Kopilot respektuje prawa użytkowania określone przez etykietę.
+
+00:46:10.640 --> 00:46:12.660
+Aby wyświetlić treść z zaszyfrowanego pliku w odpowiedzi,
+
+00:46:12.740 --> 00:46:15.080
+użytkownik potrzebuje określonego uprawnienia zwanego wyciągiem.
+
+00:46:15.080 --> 00:46:17.900
+Można to sobie wyobrazić jako prawo do kopiowania treści z pliku.
+
+00:46:18.080 --> 00:46:21.640
+Jeśli etykieta przyznaje użytkownikowi dostęp do przeglądania, ale wstrzymuje wyciąg,
+
+00:46:21.700 --> 00:46:23.940
+kopilot nie wciągnie tekstu z tego dokumentu do odpowiedzi.
+
+00:46:24.080 --> 00:46:25.100
+To przydatna kontrola.
+
+00:46:25.300 --> 00:46:27.240
+Etykieta może pozwolić użytkownikowi na przeczytanie dokumentu
+
+00:46:27.240 --> 00:46:28.900
+i jednocześnie uniemożliwić kopilotowi jego cytowanie.
+
+00:46:29.160 --> 00:46:30.660
+Działa to jednak również w drugą stronę.
+
+00:46:30.820 --> 00:46:32.740
+Załóżmy, że zastosujesz etykietę z szyfrowaniem do biblioteki
+
+00:46:32.740 --> 00:46:34.280
+i ustawisz zbyt rygorystyczne prawa użytkowania.
+
+00:46:34.280 --> 00:46:36.460
+Teraz osoby, które powinny uzyskać odpowiedzi z tych plików,
+
+00:46:36.520 --> 00:46:37.420
+nie będą mogły ich uzyskać.
+
+00:46:37.520 --> 00:46:40.600
+Kopilot uruchamia szyfrowanie, sprawdza poprawność i zwraca pustą odpowiedź.
+
+00:46:40.720 --> 00:46:43.120
+Użytkownik widzi jedynie słabszą odpowiedź bez wyjaśnienia.
+
+00:46:43.340 --> 00:46:45.220
+Zatem przyznawane uprawnienia muszą być zgodne z odbiorcami,
+
+00:46:45.280 --> 00:46:46.700
+do których faktycznie kierujesz swoją odpowiedź,
+
+00:46:46.760 --> 00:46:48.320
+a nie z odbiorcami, których najbardziej się obawiasz.
+
+00:46:48.460 --> 00:46:50.020
+Warto poznać jeszcze jeden szczegół.
+
+00:46:50.200 --> 00:46:53.760
+Kiedy kopilot używa treści z etykietami, etykieta nie znika z wyników.
+
+00:46:53.900 --> 00:46:56.720
+Odpowiedź może odziedziczyć ochronę ze źródeł, z których czerpała.
+
+00:46:56.720 --> 00:46:59.780
+Odpowiedź zbudowana na podstawie dokumentu o wysokim stopniu poufności
+
+00:46:59.780 --> 00:47:00.960
+przenosi tę poufność dalej.
+
+00:47:01.200 --> 00:47:03.540
+Klasyfikacja podąża za treścią do nowego tekstu.
+
+00:47:03.700 --> 00:47:05.680
+Etykiety robią więc trzy rzeczy jednocześnie.
+
+00:47:05.860 --> 00:47:07.360
+Ustalają reguły dla kontenera,
+
+00:47:07.560 --> 00:47:09.980
+chronią poszczególne elementy i informują program kopilot,
+
+00:47:10.120 --> 00:47:11.660
+co może zrobić z znalezioną treścią.
+
+00:47:11.880 --> 00:47:14.480
+To duża kontrola, a wszystko zależy od jednego warunku.
+
+00:47:14.760 --> 00:47:16.440
+Etykieta musi znajdować się w pliku.
+
+00:47:16.680 --> 00:47:19.080
+Zasada, której nikt nie stosuje, nie chroni niczego.
+
+00:47:19.300 --> 00:47:21.660
+Jeśli arkusz kalkulacyjny finansowy nie ma etykiety,
+
+00:47:21.780 --> 00:47:24.500
+nie ma szyfrowania, praw użytkowania, kontroli wyciągu i sygnału
+
+00:47:24.500 --> 00:47:27.580
+dla wszystkich użytkowników końcowych, że plik kiedykolwiek był poufny.
+
+00:47:27.840 --> 00:47:29.960
+System może jedynie egzekwować oznaczenia,
+
+00:47:30.120 --> 00:47:32.340
+a to zależy od ludzi, prawdziwych ludzi w pośpiechu,
+
+00:47:32.480 --> 00:47:36.560
+decydujących na bieżąco, czy dokument jest poufny, wewnętrzny, czy coś innego.
+
+00:47:36.820 --> 00:47:38.840
+Jeśli ta decyzja jest myląca, zgadują.
+
+00:47:39.120 --> 00:47:40.640
+Jeśli jest żmudna, pominą ją.
+
+00:47:40.880 --> 00:47:43.540
+Etykiety działają tylko wtedy, gdy ludzie potrafią je niezawodnie stosować.
+
+00:47:43.760 --> 00:47:46.000
+Strategia etykiet, z której ludzie faktycznie skorzystają.
+
+00:47:46.240 --> 00:47:47.020
+Zacznij od liczby.
+
+00:47:47.240 --> 00:47:49.900
+Większość taksonomii etykiet zawodzi tylko z powodu samej liczby.
+
+00:47:49.900 --> 00:47:55.260
+Osoba zgodna z przepisami siada z dobrymi intencjami i tworzy listę publiczną, wewnętrzną, poufną, ściśle poufną,
+
+00:47:55.380 --> 00:47:57.060
+następnie pod etykiety dla każdego działu,
+
+00:47:57.140 --> 00:47:59.160
+następnie warianty do udostępniania zewnętrznego,
+
+00:47:59.320 --> 00:48:01.020
+następnie jedną do zabezpieczenia prawnego,
+
+00:48:01.200 --> 00:48:03.060
+jedną dla materiałów zarządu, jedną poufną,
+
+00:48:03.200 --> 00:48:04.980
+ale z możliwością udostępniania partnerom.
+
+00:48:05.160 --> 00:48:09.080
+15 etykiet, może 20 i na papierze każda z nich jest do obrony.
+
+00:48:09.240 --> 00:48:12.540
+Każda obejmuje prawdziwy przypadek, ale osoba, która musi dokonać wyboru,
+
+00:48:12.640 --> 00:48:16.500
+patrzy na rozwijane menu w środku zadania i nie ma czasu na przeczytanie dokumentu polityki.
+
+00:48:16.500 --> 00:48:20.220
+Nie potrafią odróżnić poufnych od poufnych wewnętrznych, więc zgadują.
+
+00:48:20.420 --> 00:48:23.580
+Kilka tygodni później przestają zgadywać i wybierają to, co znajduje się na górze,
+
+00:48:23.680 --> 00:48:24.940
+lub całkowicie pomijają ten krok.
+
+00:48:25.080 --> 00:48:26.860
+To jest porażka, a nie złe intencje.
+
+00:48:27.060 --> 00:48:29.440
+Wybór, który kosztuje więcej wysiłku niż ludzie włożą.
+
+00:48:29.640 --> 00:48:30.460
+Więc ogranicz to.
+
+00:48:30.640 --> 00:48:33.360
+4 lub 5 etykiet na najwyższym poziomie to praktyczny pułap i spraw,
+
+00:48:33.480 --> 00:48:35.720
+aby różnice między nimi były oczywiste, a nie subtelne.
+
+00:48:35.880 --> 00:48:37.680
+Osoba powinna być w stanie odpowiedzieć w 2 sekundy,
+
+00:48:37.760 --> 00:48:39.460
+czy ten plik mógłby nam zaszkodzić, gdyby wyciekł?
+
+00:48:39.600 --> 00:48:41.100
+Jeśli tak, która z dwóch etykiet?
+
+00:48:41.100 --> 00:48:44.120
+Jeśli odpowiedź wymaga schematu blokowego, problemem jest taksonomia.
+
+00:48:44.280 --> 00:48:45.660
+Nazwy mają równie duże znaczenie.
+
+00:48:45.860 --> 00:48:47.860
+Pomiń słownictwo, którego używa tylko zespół do spraw.
+
+00:48:48.300 --> 00:48:48.740
+Bezpieczeństwa.
+
+00:48:48.940 --> 00:48:52.180
+Ogólne i poufne powinny być objęte ograniczeniami wewnętrznymi drugiego poziomu.
+
+00:48:52.340 --> 00:48:54.840
+Dodaj jednowierszowy opis, który pojawia się po najechaniu kursorem myszy,
+
+00:48:54.960 --> 00:48:57.500
+napisany prostymi słowami, zawierający dane klientów lub finansowe,
+
+00:48:57.580 --> 00:48:58.600
+nieudostępniony poza firmą.
+
+00:48:58.740 --> 00:49:00.800
+To zdanie, na podstawie którego można podjąć działanie.
+
+00:49:00.960 --> 00:49:02.560
+Teraz nawet czysty zestaw pięciu elementów zawodzi,
+
+00:49:02.680 --> 00:49:05.080
+jeśli zależy od tego, czy każdy użytkownik pamięta o jego zastosowaniu.
+
+00:49:05.080 --> 00:49:07.340
+Więc pozbądź się ich decyzji, gdziekolwiek to możliwe.
+
+00:49:07.500 --> 00:49:09.080
+Do tego służą domyślne etykiety.
+
+00:49:09.320 --> 00:49:12.280
+Możesz ustawić domyślną etykietę w bibliotece i możesz ustawić ją na stronie.
+
+00:49:12.500 --> 00:49:15.620
+Każdy nowy plik utworzony lub przesłany tam automatycznie otrzymuje tę etykietę.
+
+00:49:15.800 --> 00:49:17.860
+Biblioteka finansowa domyślnie ma etykietę, poufne.
+
+00:49:18.080 --> 00:49:20.580
+Strona z podręcznikami firmowymi domyślnie ma etykietę, ogólne.
+
+00:49:20.760 --> 00:49:22.900
+Nikt niczego nie klikał, a zakres już istnieje.
+
+00:49:23.440 --> 00:49:26.720
+Etykieta jest pozycją wyjściową, a nie zadaniem i ludzie nadal mogą ją zmienić.
+
+00:49:26.900 --> 00:49:29.320
+Jeśli plik w bibliotece finansowej jest rzeczywiście nieszkodliwy,
+
+00:49:29.320 --> 00:49:31.320
+autor obniża etykietę, co jest działaniem celowym.
+
+00:49:31.480 --> 00:49:33.860
+Ale leniwa ścieżka prowadzi teraz do bezpiecznego rezultatu.
+
+00:49:34.060 --> 00:49:36.060
+Domyślne ustawienia obsługują nową zawartość.
+
+00:49:36.200 --> 00:49:39.500
+Automatyczne etykietowanie obsługuje to, co już istnieje i to, o czym użytkownicy zapominają.
+
+00:49:39.660 --> 00:49:41.040
+Istnieją dwa główne narzędzia.
+
+00:49:41.240 --> 00:49:44.380
+Pierwsze wyszukuje typy informacji poufnych, takie jak numery kart kredytowych,
+
+00:49:44.520 --> 00:49:47.460
+numery dowodów osobistych, dane kont bankowych i dane paszportowe.
+
+00:49:47.620 --> 00:49:50.120
+Postępują one zgodnie ze wzorcami, dzięki czemu system może skanować pliki
+
+00:49:50.120 --> 00:49:52.920
+i stosować etykiety za każdym razem, gdy wzorzec pojawi się w wystarczającej ilości.
+
+00:49:52.920 --> 00:49:55.800
+Jest precyzyjne i dobrze sprawdza się w przypadku danych strukturalnych.
+
+00:49:56.000 --> 00:49:58.240
+Drugim narzędziem są klasyfikatory z możliwością uczenia.
+
+00:49:58.460 --> 00:50:01.380
+Obsługują one treści, które nie wymagają wzorca, takie jak umowy, CV,
+
+00:50:01.640 --> 00:50:03.340
+zestawy kodów źródłowych czy notatki o fuzji.
+
+00:50:03.480 --> 00:50:06.900
+Podajesz klasyfikatorowi przykładowe dokumenty, a on uczy się, jak wygląda kategoria,
+
+00:50:07.020 --> 00:50:09.560
+a następnie może rozpoznawać podobne pliki w obrębie dzierżawy.
+
+00:50:09.800 --> 00:50:12.740
+Jest to mniej dokładne niż dopasowanie wzorca, więc najpierw je testujesz,
+
+00:50:12.860 --> 00:50:16.420
+sprawdzasz, co oznacza i dostrajasz, zanim pozwolisz mu samodzielnie cokolwiek oznaczyć.
+
+00:50:16.540 --> 00:50:18.100
+Uruchom oba w trybie rekomendacji.
+
+00:50:18.100 --> 00:50:21.120
+Pozwól systemowi zasugerować etykietę i wyświetlić ją użytkownikowi,
+
+00:50:21.240 --> 00:50:22.540
+zamiast stosować ją automatycznie.
+
+00:50:22.700 --> 00:50:24.720
+Obserwuj, jak często sugestie są trafne.
+
+00:50:24.920 --> 00:50:28.520
+Gdy dokładność będzie wystarczająco wysoka, przełącz najbardziej niezawodne reguły na automatyczne.
+
+00:50:28.660 --> 00:50:30.760
+Połącz elementy w całość, a obraz się zmieni.
+
+00:50:30.920 --> 00:50:34.280
+Krótki, prosty zestaw etykiet, zrozumiały dla ludzi ustawienia domyślne obejmujące miejsca,
+
+00:50:34.400 --> 00:50:37.880
+w których wykonywana jest poufna praca oraz automatyzacja wychwytująca to, co umknęło uwadze.
+
+00:50:38.080 --> 00:50:40.020
+Zadanie użytkownika sprowadza się do rzadkiej decyzji,
+
+00:50:40.080 --> 00:50:41.880
+a etykieta wykonuje swoją pracę w tle w pliku,
+
+00:50:41.880 --> 00:50:44.440
+gdzie drugi pilot i każdy inny kontroler mogą ją odczytać.
+
+00:50:44.580 --> 00:50:47.720
+Ale etykieta odpowiada tylko na jedno pytanie, jak poufny jest ten dokument.
+
+00:50:47.960 --> 00:50:50.120
+Nie mówi nic o tym, czym tak naprawdę jest dokument.
+
+00:50:50.280 --> 00:50:54.300
+Podpisana umowa z dostawcą i odrzucony projekt tej samej umowy mogą współdzielić etykietę.
+
+00:50:54.460 --> 00:50:58.040
+Obecna polityka i jej poprzedniczka z 2021 roku również mogą współdzielić jedną.
+
+00:50:58.220 --> 00:50:59.220
+Obie są wewnętrzne.
+
+00:50:59.400 --> 00:51:03.380
+Obie są równie chronione, a drugi pilot nie ma sposobu, aby stwierdzić, która z nich jest prawdziwa.
+
+00:51:03.560 --> 00:51:06.320
+Etykiety klasyfikują poufność, metadany klasyfikują znaczenie.
+
+00:51:06.440 --> 00:51:08.960
+Metadany to warstwa, która nadaje drugiemu pilotowi znaczenie.
+
+00:51:08.960 --> 00:51:11.480
+Pomyśl o tym, co tak naprawdę mówi ścieżka folderu.
+
+00:51:11.620 --> 00:51:14.580
+Finanse, potem 2024, potem polityki, a potem podróże.
+
+00:51:14.740 --> 00:51:15.400
+Cztery poziomy w głąb.
+
+00:51:15.480 --> 00:51:19.480
+Wydaje się, że to dużo informacji, ale to jeden wymiar, jedna ścieżka, jedno miejsce, w którym może znajdować się plik.
+
+00:51:19.620 --> 00:51:21.660
+Prawdziwy dokument ma wiele wymiarów jednocześnie.
+
+00:51:21.800 --> 00:51:27.660
+To polityka dotycząca podróży, należąca do działu finansowego, zatwierdzona i obowiązująca każdego pracownika, która weszła w życie w styczniu.
+
+00:51:27.820 --> 00:51:30.020
+Folder może zakodować tylko jeden z tych elementów.
+
+00:51:30.200 --> 00:51:34.320
+Osoba, która zbudowała strukturę, musiała więc wybrać i posortować dane według działu, roku lub typu dokumentu.
+
+00:51:34.320 --> 00:51:38.120
+Cokolwiek wybrała, pozostałe pięć faktów znikało w nazwie pliku lub w czyjejś pamięci.
+
+00:51:38.280 --> 00:51:39.480
+To ograniczenie folderu.
+
+00:51:39.680 --> 00:51:42.900
+Został on stworzony dla człowieka, który przechadza się po drzewie i odczytuje etykiety po drodze.
+
+00:51:43.060 --> 00:51:44.680
+Pobieranie danych nie odbywa się automatycznie.
+
+00:51:44.840 --> 00:51:46.600
+Odczytuje ono to, co jest dołączone do pliku.
+
+00:51:46.800 --> 00:51:48.140
+Metadane to to, co dołączasz.
+
+00:51:48.320 --> 00:51:50.060
+W programie SharePoint oznacza to kolumny.
+
+00:51:50.220 --> 00:51:55.660
+Kolumna to nazwane pole w dokumencie, zawierające status właściciela, jednostkę biznesową, datę wejścia w życie i odbiorców.
+
+00:51:55.880 --> 00:51:58.760
+Wypełniasz je raz, a ono podróżuje z plikiem, gdziekolwiek się znajduje.
+
+00:51:58.760 --> 00:52:01.480
+Przenieś je do innej biblioteki, a wartości zostaną zapisane.
+
+00:52:01.660 --> 00:52:03.540
+Zmień nazwę folderu, a nic się nie zepsuje.
+
+00:52:03.760 --> 00:52:06.100
+Fakty są przechowywane w pliku, a nie w jego adresie.
+
+00:52:06.240 --> 00:52:08.840
+Teraz trzy warstwy tej kwestii związane z pobieraniem danych.
+
+00:52:09.040 --> 00:52:15.460
+Po pierwsze, proste kolumny, pole wyboru statusu, pole daty wejścia w życie, pole osoby właściciela, proste, lokalne i obowiązujące.
+
+00:52:15.620 --> 00:52:17.180
+Po drugie, typy zawartości.
+
+00:52:17.500 --> 00:52:21.220
+Typ zawartości grupuje zestaw kolumn w definicję rodzaju dokumentu.
+
+00:52:21.420 --> 00:52:25.380
+Polityka zawiera właściciela, status, datę wejścia w życie i datę przeglądu.
+
+00:52:25.380 --> 00:52:28.380
+Umowa zawiera kontrahenta, wartość i datę wygaśnięcia.
+
+00:52:28.760 --> 00:52:32.100
+Zatem dokument nie składa się tylko z pól, ale ma zadeklarowaną tożsamość.
+
+00:52:32.200 --> 00:52:33.820
+Po trzecie, zarządzane metadane.
+
+00:52:34.060 --> 00:52:39.280
+Zamiast ręcznie wpisywać nazwę jednostki biznesowej, użytkownicy wybierają z listy terminów wspólnej dla całego najemcy.
+
+00:52:39.520 --> 00:52:44.760
+Jedna pisownia, jedna hierarchia, brak fin, finanse i dług finansowy dzielą tę samą treść na trzy sposoby.
+
+00:52:45.000 --> 00:52:48.760
+Każda warstwa to sygnał, który indeks może odczytać, nie gwarancja, ale sygnał.
+
+00:52:48.760 --> 00:52:56.500
+Plik oznaczony jako zatwierdzona polityka należąca do wskazanej osoby obowiązująca w tym roku przekazuje systemowi coś, czego plik o nazwie Travel New Final nigdy nie zrobi.
+
+00:52:56.500 --> 00:52:58.980
+Przyjrzyj się pięciu polom, które wykonują najwięcej pracy.
+
+00:52:59.120 --> 00:53:02.540
+Status dokumentu, wersja robocza, w trakcie przeglądu, zatwierdzony, zastąpiony.
+
+00:53:02.720 --> 00:53:05.240
+To jedno pole oddziela kopię roboczą od oryginału.
+
+00:53:05.500 --> 00:53:07.920
+Właściciel, ktoś odpowiedzialny za poprawność pliku.
+
+00:53:08.180 --> 00:53:10.140
+Gdy właściciel jest pusty, nikt nie jest.
+
+00:53:10.340 --> 00:53:13.600
+Jednostka biznesowa, część organizacji, w imieniu której treści przemawia.
+
+00:53:13.600 --> 00:53:18.880
+Data wejścia w życie, kiedy ta wersja zaczęła się liczyć i połączona z datą przeglądu, kiedy powinna się zakończyć.
+
+00:53:19.120 --> 00:53:21.160
+Odbiorcy, dla których treść jest pisana.
+
+00:53:21.380 --> 00:53:22.940
+Każdy zarządza jednym regionem.
+
+00:53:23.080 --> 00:53:24.720
+To pięć kolumn, a nie pięćdziesiąt.
+
+00:53:25.020 --> 00:53:28.720
+I razem odpowiadają na pytania, których system wyszukiwania nie może zgadnąć.
+
+00:53:28.840 --> 00:53:29.920
+Czy to jest aktualne?
+
+00:53:30.080 --> 00:53:30.920
+Kto za tym stoi?
+
+00:53:31.140 --> 00:53:32.680
+I czy dotyczy osoby pytającej?
+
+00:53:32.820 --> 00:53:34.380
+Tutaj większość zespołów się myli.
+
+00:53:34.540 --> 00:53:37.140
+Traktują metadany jako sposób na tworzenie ładniejszych widoków.
+
+00:53:37.300 --> 00:53:39.100
+Filtr pokazujący zatwierdzone zasady.
+
+00:53:39.100 --> 00:53:44.800
+Grupowanie według działu, przydatne dla osób przeglądających bibliotekę, to przydatne, ale stanowi najmniejszą część wartości.
+
+00:53:44.980 --> 00:53:47.400
+Prawdziwym zadaniem jest zdecydowanie, która wersja jest prawdziwa.
+
+00:53:47.600 --> 00:53:49.020
+Wróć do przykładu zwrotu kosztów.
+
+00:53:49.200 --> 00:53:50.520
+Dwa dokumenty pasują do pytania.
+
+00:53:50.760 --> 00:53:53.020
+Jeden mówi, że limit jest niższy, drugi, że jest wyższy.
+
+00:53:53.220 --> 00:53:55.780
+Nazwy folderów tego nie rozstrzygają, nazwy plików tego nie rozstrzygają.
+
+00:53:55.780 --> 00:54:03.160
+Ale jeśli jeden z nich zostanie oznaczony jako zatwierdzony w tym roku, należący do lidera polityki finansowej, a drugi zostanie zastąpiony przez rynek, konflikt ma rozwiązanie.
+
+00:54:03.360 --> 00:54:05.080
+Jest ono zapisane w samych plikach.
+
+00:54:05.080 --> 00:54:08.460
+Metadany zmieniają więc, który z nich wygrywa w rzucie monetą, w ranking.
+
+00:54:08.720 --> 00:54:10.260
+I zauważ, od czego to zależy.
+
+00:54:10.540 --> 00:54:15.000
+Każdy ważny dokument musi zawierać te same pola wypełnione w ten sam sposób, co oznacza to samo.
+
+00:54:15.220 --> 00:54:19.200
+Jeśli jeden zespół używa stanu aktywnego, a inny stanu aktywnego, sygnał się rozpada.
+
+00:54:19.200 --> 00:54:22.780
+Jeśli połowa zasad pozostawia status pusty, domyślnie wygrywa puste pole.
+
+00:54:22.960 --> 00:54:29.940
+Oznacza to, że ktoś musi raz i z góry zdecydować, czym jest zasada, czym jest procedura, jakie pola musi zawierać każda z nich i co oznaczają dozwolone wartości.
+
+00:54:30.140 --> 00:54:32.780
+Aby użyć metadanych, trzeba zdefiniować, czym jest dokument.
+
+00:54:32.780 --> 00:54:34.720
+Są typy treści i kolumny witryny.
+
+00:54:34.960 --> 00:54:36.420
+Projektowanie wspólnego języka.
+
+00:54:36.680 --> 00:54:38.340
+Oto, co zazwyczaj dzieje się najpierw.
+
+00:54:38.520 --> 00:54:40.280
+Właściciel witryny czyta o metadanych.
+
+00:54:40.500 --> 00:54:41.540
+Jest podekscytowany.
+
+00:54:41.740 --> 00:54:47.400
+Otwiera swoją bibliotekę i dodaje kolumnę o nazwie status, następnie kolumnę o nazwie dział, a następnie typ dokumentu.
+
+00:54:47.400 --> 00:54:50.140
+Zajmuje to 10 minut i działa dla tej biblioteki.
+
+00:54:50.340 --> 00:54:51.160
+Teraz pomnóż to.
+
+00:54:51.380 --> 00:54:55.000
+200 właścicieli witryn, 200 bibliotek, z których każda tworzy własne kolumny.
+
+00:54:55.200 --> 00:54:58.180
+Jedna nazywa to statusem z wartościami, wersja robocza, ostateczna.
+
+00:54:58.380 --> 00:55:01.420
+Inna nazywa to stanem z wartościami, otwarty, zamknięty, aktywny.
+
+00:55:01.420 --> 00:55:05.560
+Trzecia tworzy status dokumentu z pięcioma opcjami, które oznaczają coś nieco innego.
+
+00:55:05.800 --> 00:55:12.040
+Wszystkie są poprawne lokalnie, a razem tworzą szum, ponieważ indeks widzi setki pól, które wyglądają na powiązane i nic ze sobą nie mają.
+
+00:55:12.260 --> 00:55:14.640
+To to samo piętro, co folder o jeden poziom wyżej.
+
+00:55:14.880 --> 00:55:17.180
+Każdy koduje znaczenie na swój własny, prywatny sposób.
+
+00:55:17.440 --> 00:55:20.020
+SharePoint ma rozwiązanie tego problemu, które istnieje od lat.
+
+00:55:20.140 --> 00:55:22.820
+To para narzędzi, kolumny witryny i typy zawartości.
+
+00:55:23.040 --> 00:55:27.920
+Kolumna witryny to pole zdefiniowane raz ze stałą nazwą, stałym typem i stałymi opcjami.
+
+00:55:27.920 --> 00:55:35.320
+Status dokumentu tworzy się jednorazowo, a każda biblioteka, która go potrzebuje, wskazuje na tę samą definicję, a nie kopie tę samą.
+
+00:55:35.500 --> 00:55:40.180
+Zatem wartość zatwierdzone oznacza to samo w dziale finansowym, prawnym i w fabryce w Ohio.
+
+00:55:40.440 --> 00:55:43.980
+Typ zawartości następnie grupuje te kolumny w definicję dokumentu.
+
+00:55:44.160 --> 00:55:50.740
+Typ zawartości polityki mówi, że każda polityka ma właściciela, status, datę wejścia w życie, datę przeglądu i odbiorców.
+
+00:55:50.960 --> 00:55:55.920
+Dodaj typ zawartości do biblioteki, a pola te pojawią się razem jako zestaw bez konieczności ręcznego ich przebudowywania.
+
+00:55:55.920 --> 00:56:00.020
+Teraz część, którą większość najemców pomija, centrum typów zawartości.
+
+00:56:00.180 --> 00:56:05.460
+To centralne miejsce, jedna witryna w dzierżawie, gdzie definiuje się typy zawartości i publikuje je w każdej innej witrynie.
+
+00:56:05.700 --> 00:56:09.600
+Zmiana definicji w centrum powoduje, że zmiana jest przesyłana do wszystkich używanych witryn.
+
+00:56:09.840 --> 00:56:13.740
+Dodaj pole do ponownej publikacji umowy, a każda biblioteka umów je otrzyma.
+
+00:56:13.940 --> 00:56:19.180
+Ktoś, kto chce dodać własną wariację, nadal może to zrobić lokalnie, ale wspólny rdzeń pozostaje nienaruszony.
+
+00:56:19.420 --> 00:56:20.580
+Wybór jest więc prosty.
+
+00:56:20.580 --> 00:56:25.320
+Definicje znajdują się w jednym miejscu i są rozsyłane na zewnątrz, albo znajdują się w 200 miejscach i rozchodzą się.
+
+00:56:25.480 --> 00:56:26.840
+To samo dotyczy kolumny witryn.
+
+00:56:27.060 --> 00:56:29.100
+Zdefiniuj je na górze i używaj ponownie wszędzie.
+
+00:56:29.260 --> 00:56:32.860
+Oprzyj się pokusie ponownego tworzenia jednostki biznesowej w każdej witrynie, ponieważ jest to szybsze.
+
+00:56:33.040 --> 00:56:33.860
+Jest szybsze raz.
+
+00:56:34.080 --> 00:56:36.580
+Następnie podzielisz swoją zawartość na grupy, których nie można porównywać.
+
+00:56:37.280 --> 00:56:38.640
+Ile typów treści potrzebujesz?
+
+00:56:38.880 --> 00:56:39.880
+Mniej niż myślisz.
+
+00:56:40.120 --> 00:56:41.300
+Zacznij od 5 do 8.
+
+00:56:41.640 --> 00:56:44.300
+Zasady, procedury, umowy, raporty, oferty.
+
+00:56:44.300 --> 00:56:48.560
+Dodaj zapisy ze spotkań i może jeden do planu projektu, jeśli twoja organizacja na nich działa.
+
+00:56:48.720 --> 00:56:55.240
+To zazwyczaj wystarcza, aby objąć treści, o które ludzie pytają, a to są również dokumenty, w których najbardziej liczy się, która wersja jest prawdziwa.
+
+00:56:55.480 --> 00:56:56.900
+Sprawdź, co pomija ta lista.
+
+00:56:57.140 --> 00:56:57.860
+Pomija różne.
+
+00:56:58.440 --> 00:57:00.940
+Pomija typ treści dla dziwactw każdego zespołu.
+
+00:57:01.160 --> 00:57:07.260
+Jeśli utworzysz 40 typów pierwszego dnia, nikt się ich nie nauczy, a użytkownicy za każdym razem będą domyślnie korzystać z ogólnego typu dokumentu.
+
+00:57:07.440 --> 00:57:12.280
+Celem nie jest klasyfikowanie wszystkiego, ale nadanie ważnym dokumentom jasnej tożsamości, a reszta pozostanie ogólna.
+
+00:57:12.280 --> 00:57:14.140
+Zawsze możesz dodać dziewiąty typ później.
+
+00:57:14.380 --> 00:57:18.400
+Znacznie trudniej jest usunąć trzydziesty, co podnosi koszt, którego nikt nie nakłada na plan projektu.
+
+00:57:18.540 --> 00:57:20.060
+Każde wymagane pole to decyzja.
+
+00:57:20.280 --> 00:57:28.300
+Kiedy oznaczasz kolumnę jako wymaganą, mówisz o sobie w trakcie zapisywania pliku, że nie może skończyć, dopóki nie odpowie na dane jednostki biznesowej, odbiorców, daty przeglądu, właściciela.
+
+00:57:28.440 --> 00:57:31.160
+Każda z nich zajmuje kilka sekund i kilka sekund na mysłu.
+
+00:57:31.340 --> 00:57:33.740
+Poproś o osiem, a przesyłanie będzie przypominało formularz.
+
+00:57:33.900 --> 00:57:35.560
+Ludzie reagują na to w przewidywalny sposób.
+
+00:57:35.800 --> 00:57:37.260
+Wybierają pierwszą opcję z listy.
+
+00:57:37.460 --> 00:57:38.280
+Wpisują kropkę.
+
+00:57:42.280 --> 00:58:07.800
+Ta dyscyplina to cała praca.
+
+00:58:07.800 --> 00:58:12.260
+Mały, wspólny język używany przez wszystkich jest lepszy od rozbudowanego, którego nikt nie wypełnia.
+
+00:58:12.480 --> 00:58:15.700
+Ale wspólny język mówi systemowi tylko, co dokument twierdzi, że jest.
+
+00:58:15.900 --> 00:58:17.640
+Nie mówi systemowi, w co ma wierzyć.
+
+00:58:17.840 --> 00:58:21.140
+Jakość wyszukiwania zależy od tego, co oznaczysz jako autorytatywne.
+
+00:58:21.560 --> 00:58:24.020
+Jakość wyszukiwania, a właściwy plik wygrywa.
+
+00:58:24.200 --> 00:58:26.300
+Oto coś, co gubi się w entuzjazmie Copilot.
+
+00:58:26.500 --> 00:58:29.420
+Copilot nie ma własnego, prywatnego sposobu znajdowania plików.
+
+00:58:29.580 --> 00:58:33.040
+Używa tego samego indeksu, z którego od lat korzysta wyszukiwarka Microsoft 365.
+
+00:58:33.560 --> 00:58:38.400
+To samo indeksowanie, te same sygnały, ta sama logika rankingowa z modelem językowym na górze, który pisze odpowiedź.
+
+00:58:38.520 --> 00:58:42.760
+Więc kiedy Copilot zwraca niewłaściwy plik, pytanie nie brzmi, co jest nie tak ze sztuczną inteligencją.
+
+00:58:42.940 --> 00:58:45.680
+Pytanie brzmi, dlaczego wyszukiwanie umieściło ten plik jako pierwszy?
+
+00:58:45.860 --> 00:58:48.600
+I to dobra wiadomość, ponieważ wyszukiwanie jest czymś, co można sprawdzić.
+
+00:58:48.840 --> 00:58:50.280
+Spójrz na to, co wyświetla ranking.
+
+00:58:50.540 --> 00:58:51.700
+Tytuły są bardzo ważne.
+
+00:58:51.980 --> 00:58:55.860
+Tytuł dokumentu, a nie tylko nazwa pliku, mówi indeksowi, co plik deklaruje.
+
+00:58:55.860 --> 00:58:59.980
+Strona zatytułowana Zasady zwrotu kosztów podróży ma przewagę nad plikiem o nazwie DOC2.
+
+00:59:00.640 --> 00:59:02.880
+Następnie metadany, pola, które właśnie utworzyliśmy.
+
+00:59:03.040 --> 00:59:05.400
+Status, właściciel, data wejścia w życie, odbiorcy.
+
+00:59:05.640 --> 00:59:06.680
+Następnie świeżość.
+
+00:59:06.840 --> 00:59:10.280
+Ostatnio zmodyfikowana treść ma tendencję do wzrostu, co brzmi pomocnie, dopóki nie przypomnisz sobie,
+
+00:59:10.400 --> 00:59:14.140
+że ktoś poprawiający literówkę w wersji roboczej z 2019 roku sprawił, że wygląda ona jak nowa.
+
+00:59:14.340 --> 00:59:15.280
+Następnie lokalizacja.
+
+00:59:15.440 --> 00:59:20.520
+Plik w witrynie komunikacyjnej z pięcioma redaktorami znajduje się w innej pozycji niż plik w czyimś folderze osobistym.
+
+00:59:20.520 --> 00:59:26.120
+I autorytet, który jest tak naprawdę sumą innych, kto jest jego właścicielem, gdzie się znajduje i ile osób go otwiera i mu ufa.
+
+00:59:26.300 --> 00:59:27.880
+Każdy z nich jest małym sygnałem.
+
+00:59:28.140 --> 00:59:33.960
+Żaden z nich nie decyduje o wyniku sam, ale razem są jedynym sposobem, w jaki system może odróżnić prawdziwą politykę od sobowtóra.
+
+00:59:34.100 --> 00:59:34.960
+Teraz odwróć to.
+
+00:59:35.200 --> 00:59:36.640
+Spójrz, co obniża jakość.
+
+00:59:36.820 --> 00:59:37.840
+Duplikaty są pierwsze.
+
+00:59:38.100 --> 00:59:39.960
+Ktoś zapisuje kopię na wszelki wypadek.
+
+00:59:40.120 --> 00:59:43.440
+Ktoś inny pobiera plik, edytuje go i przesyła do witryny swojego zespołu.
+
+00:59:43.620 --> 00:59:47.120
+Teraz istnieją cztery wersje tej samej polityki, różniące się akapitem.
+
+00:59:47.120 --> 00:59:49.020
+Indeks nie wie, którą miałeś na myśli.
+
+00:59:49.260 --> 00:59:53.400
+Widzi cztery silne dopasowania, a jedna z nich wygrywa z tak małą przewagą, że może zostać zmieniona w przyszłym tygodniu.
+
+00:59:53.520 --> 00:59:55.480
+Ogólne nazwy plików są na drugim miejscu.
+
+00:59:55.840 --> 00:59:56.280
+Ostateczne.
+
+00:59:56.540 --> 00:59:57.020
+Notatki.
+
+00:59:57.260 --> 00:59:58.200
+Nowa prezentacja.
+
+00:59:58.600 --> 00:59:59.440
+Kopia budżetu.
+
+00:59:59.660 --> 01:00:03.620
+Nie niosą one żadnych informacji, więc sygnał tytułu, który powinien ci pomóc, nic nie robi.
+
+01:00:03.820 --> 01:00:07.720
+Co gorsza, znajdują się w tych samych wynikach, co dobrze nazwane pliki i konkurują na równych prawach.
+
+01:00:07.880 --> 01:00:09.200
+Następnie porzucone foldery.
+
+01:00:09.380 --> 01:00:10.940
+Projekt zakończył się trzy lata temu.
+
+01:00:11.180 --> 01:00:12.460
+Nikt nie zarchiwizował witryny.
+
+01:00:12.460 --> 01:00:19.740
+Pliki nadal tam są, nadal indeksowane, nadal pasujące do słów kluczowych, a ponieważ nikt ich nie dotykał, nie mają właściciela, który mógłby je poprawić, ani procesu, aby je usunąć.
+
+01:00:19.900 --> 01:00:21.320
+Nie znikają same z wyników.
+
+01:00:21.540 --> 01:00:21.900
+Czekają.
+
+01:00:22.120 --> 01:00:24.500
+Każdy z nich sprawia, że właściwy plik pracuje ciężej, aby wygrać.
+
+01:00:24.640 --> 01:00:26.460
+Dodaj ich wystarczająco dużo, a przestanie wygrywać.
+
+01:00:26.660 --> 01:00:28.040
+Skąd więc wiesz, na czym stoisz?
+
+01:00:28.260 --> 01:00:28.860
+Testujesz to.
+
+01:00:29.080 --> 01:00:30.200
+Nie raz, ale jako nawyk.
+
+01:00:30.400 --> 01:00:34.640
+Zacznij od prawdziwych monitów, nie tych, które napisałbyś w wersji demonstracyjnej, ale tych, które ludzie faktycznie wpisują.
+
+01:00:34.840 --> 01:00:36.940
+Jaka jest nasza polityka urlopów rodzicielskich?
+
+01:00:42.460 --> 01:00:47.280
+Wybierz je ze zgłoszeń do pomocy technicznej, z pytań, które pojawiają się na czatach zespołowych, z tych, które zadają nowi pracownicy.
+
+01:00:47.500 --> 01:00:49.480
+Uruchom każdy monit jako zapytanie wyszukiwania.
+
+01:00:49.720 --> 01:00:51.160
+Spójrz na pięć najlepszych wyników.
+
+01:00:51.260 --> 01:00:53.040
+Czy właściwy plik znajduje się na pierwszej pozycji?
+
+01:00:53.220 --> 01:00:55.680
+Jeśli jest na czwartej pozycji, znalazłeś problem z rankingiem.
+
+01:00:55.880 --> 01:00:58.540
+Jeśli w ogóle nie ma go na liście, znalazłeś problem z pokryciem.
+
+01:00:58.540 --> 01:01:04.180
+Tak czy inaczej, znalazłeś coś konkretnego, co jest o wiele bardziej przydatne niż ogólne wrażenie, że drugi pilot czasami się myli.
+
+01:01:04.380 --> 01:01:06.200
+Następnie powtórz to w przyszłym miesiącu.
+
+01:01:06.420 --> 01:01:08.580
+Właśnie dlatego traktuje się to jako zestaw regresji.
+
+01:01:08.580 --> 01:01:12.320
+Zestaw pytań ze znanymi prawidłowymi odpowiedziami uruchamiany jest zgodnie z harmonogramem.
+
+01:01:12.480 --> 01:01:17.040
+Kiedy ktoś reorganizuje witrynę, restrukturyzuje bibliotekę lub uruchamia czyszczenie, uruchamiasz zestaw ponownie.
+
+01:01:17.240 --> 01:01:22.820
+Jeśli monit, który wcześniej zwracał prawidłową politykę, teraz zwraca starą wersję roboczą, wiesz, że zmiana coś zepsuła i wiesz, gdzie szukać.
+
+01:01:22.920 --> 01:01:24.460
+Na początku niech lista będzie krótka.
+
+01:01:24.680 --> 01:01:25.880
+Dwadzieścia monitów to dużo.
+
+01:01:26.140 --> 01:01:28.320
+Wybierz te, w których zła odpowiedź będzie kosztować coś.
+
+01:01:28.480 --> 01:01:32.000
+Polityka, zgodność, ceny, cokolwiek na co ktoś mógłby zareagować bez sprawdzania.
+
+01:01:32.220 --> 01:01:34.000
+Zapisz oczekiwane źródło dla każdego z nich.
+
+01:01:34.000 --> 01:01:37.320
+Arkusz kalkulacyjny wystarczy i zauważ, co znajdziesz, gdy to zrobisz.
+
+01:01:37.500 --> 01:01:39.320
+Większość niepowodzeń nie będzie dotyczyła uprawnień.
+
+01:01:39.440 --> 01:01:40.680
+Nie będą też dotyczyły etykiet.
+
+01:01:40.900 --> 01:01:42.760
+Będą dotyczyć treści, która kiedyś była poprawna.
+
+01:01:42.900 --> 01:01:45.220
+Polityki, która została zastąpiona, ale nigdy nie wycofana.
+
+01:01:45.420 --> 01:01:48.140
+Procedury, której nikt nie zaktualizował po zmianie procesu.
+
+01:01:48.300 --> 01:01:50.820
+Witryny, która przetrwała długo po odejściu zespołu.
+
+01:01:51.040 --> 01:01:52.100
+Ranking nie zawiódł.
+
+01:01:52.320 --> 01:01:55.620
+Zrobił dokładnie to, do czego został stworzony z materiałem, który otrzymał.
+
+01:01:55.760 --> 01:01:57.720
+Problem polega na tym, że materiał był stary.
+
+01:01:57.720 --> 01:02:00.540
+Problemy z jakością zwykle wynikają z nieaktualnej treści.
+
+01:02:00.740 --> 01:02:02.960
+A nieaktualna treść to problem cyklu życia.
+
+01:02:03.220 --> 01:02:04.340
+Cykl życia witryny.
+
+01:02:04.540 --> 01:02:06.720
+Każda witryna potrzebuje narodzin i śmierci.
+
+01:02:07.020 --> 01:02:08.900
+Spójrz, jak powstaje większość witryn.
+
+01:02:09.120 --> 01:02:10.760
+Ktoś potrzebuje miejsca na projekt.
+
+01:02:10.960 --> 01:02:14.520
+Otwierają Teams, klikają utwórz zespół, wpisują nazwę i klikają utwórz.
+
+01:02:14.660 --> 01:02:16.620
+30 sekund później witryna istnieje.
+
+01:02:16.760 --> 01:02:20.100
+Istnieje grupa Microsoft 365, skrzynka pocztowa, kalendarz, biblioteka dokumentów.
+
+01:02:20.200 --> 01:02:20.940
+Wszystko gotowe do użycia.
+
+01:02:21.080 --> 01:02:22.040
+To jest samoobsługa.
+
+01:02:22.200 --> 01:02:23.780
+A jeśli chodzi o szybkość, trudno ją pobić.
+
+01:02:23.880 --> 01:02:25.160
+Ale nikomu nie zadano ani jednego pytania.
+
+01:02:25.160 --> 01:02:27.060
+Kto jest właścicielem tego? Do czego to służy?
+
+01:02:27.220 --> 01:02:28.240
+Kto powinien mieć do tego dostęp?
+
+01:02:28.460 --> 01:02:29.600
+Jak długo to będzie miało znaczenie?
+
+01:02:29.780 --> 01:02:32.460
+Platforma stworzyła witrynę, a każdą ważną decyzję odłożono na później.
+
+01:02:32.680 --> 01:02:33.740
+Później nigdy nie nadchodzi.
+
+01:02:33.960 --> 01:02:35.580
+Pierwsza zmiana jest więc na samym początku.
+
+01:02:35.880 --> 01:02:37.640
+Witryny nie powinny pojawiać się po kliknięciu.
+
+01:02:37.860 --> 01:02:39.300
+Powinny pojawiać się po odpowiedzi.
+
+01:02:39.520 --> 01:02:40.780
+Istnieją dwie możliwe drogi.
+
+01:02:40.980 --> 01:02:41.880
+Pierwsza to szablony.
+
+01:02:42.100 --> 01:02:43.620
+Tworzysz mały zestaw typów witryn.
+
+01:02:43.840 --> 01:02:46.160
+Na przykład witrynę projektu, witrynę zespołu, witrynę publikacji.
+
+01:02:46.920 --> 01:02:48.980
+Każda z nich ma już odpowiednią strukturę.
+
+01:02:48.980 --> 01:02:53.780
+Trzy grupy uprawnień, etykietę domyślną, typy treści z centrum, limity udostępniania.
+
+01:02:54.020 --> 01:02:58.340
+Osoba tworząca witrynę wybiera typ i otrzymuje projekt, który został już przemyślany.
+
+01:02:58.600 --> 01:03:00.500
+Druga droga to proces składania wniosków.
+
+01:03:00.680 --> 01:03:03.240
+Krótki formularz, proste zatwierdzenie, a następnie udostępnienie.
+
+01:03:03.440 --> 01:03:04.380
+Nic skomplikowanego.
+
+01:03:04.600 --> 01:03:06.060
+Kilka minut pracy, a nie komitet.
+
+01:03:06.280 --> 01:03:07.660
+Celem nie jest spowolnienie ludzi.
+
+01:03:07.920 --> 01:03:09.760
+Chodzi o to, aby pytania zostały zadane raz.
+
+01:03:09.900 --> 01:03:11.940
+W momencie, gdy najłatwiej jest udzielić odpowiedzi.
+
+01:03:12.120 --> 01:03:13.900
+Większość organizacji kończy z obydwoma.
+
+01:03:13.900 --> 01:03:16.520
+Szablony na typowe przypadki, prośba o coś nietypowego.
+
+01:03:16.660 --> 01:03:18.760
+Co musi być prawdą w momencie powstania witryny?
+
+01:03:18.900 --> 01:03:19.600
+Cztery rzeczy.
+
+01:03:19.880 --> 01:03:25.260
+Właściciel, prawdziwa osoba z imieniem i nazwiskiem oraz druga osoba obok, aby witryna przetrwała odejście.
+
+01:03:25.500 --> 01:03:26.560
+Cel, jedno zdanie.
+
+01:03:26.740 --> 01:03:29.620
+Przestrzeń robocza do audytu dostawców w 2025 roku.
+
+01:03:29.840 --> 01:03:32.920
+Jeśli nikt nie potrafi napisać tego zdania, witryna nie powinna jeszcze istnieć.
+
+01:03:33.060 --> 01:03:39.400
+Etykieta poufności wybierana podczas tworzenia, dzięki czemu zasady dotyczące prywatności i udostępniania obowiązują od pierwszej minuty, a nie po pierwszym wycieku.
+
+01:03:39.400 --> 01:03:44.940
+I data końcowa, data wygaśnięcia lub data przeglądu, kiedy właściciel musi potwierdzić, że witryna jest nadal potrzebna.
+
+01:03:45.120 --> 01:03:50.120
+Witryna bez niej to witryna bez zaplanowanej przyszłości, co w praktyce oznacza witrynę, która istnieje wiecznie.
+
+01:03:50.360 --> 01:03:51.920
+Cztery pola to cały koszt.
+
+01:03:52.340 --> 01:03:57.260
+Dzięki nim każda witryna zaczyna życie z odpowiedzią na pytania kto, dlaczego, jak poufna i do kiedy.
+
+01:03:57.580 --> 01:04:00.180
+Następnie pojawia się część, której prawie nikt nie tworzy.
+
+01:04:00.360 --> 01:04:01.200
+Co dzieje się później?
+
+01:04:01.480 --> 01:04:04.140
+Witryna nie powinna mieć dwóch stanów, aktywnego i usuniętego.
+
+01:04:04.340 --> 01:04:07.300
+Powinna przechodzić przez etapy, a każdy etap powinien mieć wyzwalacz.
+
+01:04:07.300 --> 01:04:11.420
+Aktywny to punkt wyjścia. Ludzie pracują, pliki się zmieniają, właściciel zwraca na to uwagę.
+
+01:04:11.660 --> 01:04:12.940
+Przegląd to punkt kontrolny.
+
+01:04:13.120 --> 01:04:15.220
+Kiedy nadejdzie data przeglądu, właściciel otrzyma monit.
+
+01:04:15.360 --> 01:04:17.760
+Czy to jest nadal potrzebne? Czy członkostwo jest nadal ważne?
+
+01:04:17.980 --> 01:04:19.220
+Odpowiedź tak wydłuża czas.
+
+01:04:19.400 --> 01:04:22.400
+Cisza przesuwa witrynę do przodu. Następnie pojawia się tylko do odczytu.
+
+01:04:22.620 --> 01:04:26.980
+Strona nadal istnieje. Treść nadal czytelna, ale nikt nie może niczego dodać ani zmienić.
+
+01:04:27.140 --> 01:04:29.120
+Ten etap jest ważniejszy niż się wydaje.
+
+01:04:29.440 --> 01:04:32.900
+Powstrzymuje cichy wzrost nowych plików w przestrzeni, która powinna się wygaszać
+
+01:04:32.900 --> 01:04:36.020
+i jasno mówi ludziom, że to teraz rekord, a nie przestrzeń robocza.
+
+01:04:36.220 --> 01:04:39.740
+Archiwum to miejsce, gdzie trafia zimna treść, zachowywana, ponieważ możesz jej potrzebować,
+
+01:04:39.840 --> 01:04:43.740
+ale wyciągana z zestawu roboczego, aby przestała konkurować w wyszukiwaniu i przestała dostarczać odpowiedzi.
+
+01:04:43.880 --> 01:04:45.240
+I usunięta. Koniec.
+
+01:04:45.440 --> 01:04:49.100
+Po upływie ustawionego okresu przechowywania strona znika, a wraz z nią wszystko,
+
+01:04:49.280 --> 01:04:51.120
+co mogło zostać z niej błędnie wyświetlone.
+
+01:04:51.120 --> 01:04:55.020
+Aktywna, do przeglądu, tylko do odczytu, zarchiwizowana, usunięta.
+
+01:04:55.180 --> 01:04:57.580
+Pięć etapów, każdy mniejszy od poprzedniego.
+
+01:04:57.820 --> 01:04:59.800
+Bez tej sekwencji o to, co otrzymasz.
+
+01:04:59.960 --> 01:05:05.220
+Dostajesz obraz większości najemców, tysiące witryn, wiele stworzonych na potrzeby jednego projektu lub jednego kwartału,
+
+01:05:05.300 --> 01:05:07.400
+a duża ich część nie ma żyjącego właściciela.
+
+01:05:07.560 --> 01:05:09.440
+Osoba, która stworzyła witrynę, odeszła.
+
+01:05:09.680 --> 01:05:11.380
+Drugi właściciel nigdy nie został dodany.
+
+01:05:11.620 --> 01:05:14.360
+Grupa nadal istnieje, nadal ma członków, nadal pojawia się w indeksie,
+
+01:05:14.360 --> 01:05:17.000
+nadal jest czytana przez drugiego pilota, jakby była aktualna.
+
+01:05:17.000 --> 01:05:19.580
+Nikt za nią nie odpowiada, więc nikt jej nie wycofuje.
+
+01:05:19.780 --> 01:05:22.900
+Każda z tych witryn ma stare uprawnienia, stare wersje robocze i stare roszczenia,
+
+01:05:23.060 --> 01:05:25.480
+które konkurują z treścią, którą faktycznie zarządzają ludzie.
+
+01:05:25.720 --> 01:05:28.320
+Taki jest koszt cyklu życia, który ma dopiero początek.
+
+01:05:28.420 --> 01:05:30.620
+Ale cykl życia na papierze niczego nie zmienia.
+
+01:05:30.860 --> 01:05:34.200
+Ktoś musi egzekwować daty przeglądu, znajdować witryny bez właściciela
+
+01:05:34.200 --> 01:05:37.620
+i przenosić te nieaktualne między tysiącami witryn bez robienia tego ręcznie.
+
+01:05:37.860 --> 01:05:40.380
+Cykl życia wymaga mechanizmu, więc bądźmy konkretni.
+
+01:05:40.560 --> 01:05:43.140
+Własność, nieaktywne witryny i zautomatyzowane zasady.
+
+01:05:43.140 --> 01:05:46.360
+Zacznij od właściciela, ponieważ każda inna kontrola zależy od jednego.
+
+01:05:46.580 --> 01:05:48.220
+Dwóch właścicieli na witrynę minimum.
+
+01:05:48.540 --> 01:05:51.520
+Jeden właściciel to pojedynczy punkt awarii, który ulega awarii w dniu,
+
+01:05:51.580 --> 01:05:53.320
+w którym ta osoba zmienia pracę lub odchodzi.
+
+01:05:53.560 --> 01:05:57.340
+Witryna działa dalej, pliki są indeksowane i nikt za nic nie odpowiada.
+
+01:05:57.600 --> 01:06:00.260
+Drugi właściciel zmienia ten dzień z problemów przekazanie,
+
+01:06:00.380 --> 01:06:02.800
+więc niech to będzie reguła przy tworzeniu, a nie prośba.
+
+01:06:03.060 --> 01:06:05.400
+Szablon dodaje dwóch właścicieli lub nie kończy pracy.
+
+01:06:05.660 --> 01:06:08.020
+Jednak reguły podczas tworzenia obejmują tylko nowe witryny,
+
+01:06:08.120 --> 01:06:09.940
+a te, które już istnieją, zostały przeniesione.
+
+01:06:09.940 --> 01:06:12.300
+Jeden właściciel odszedł, drugi nigdy nie został dodany,
+
+01:06:12.400 --> 01:06:14.560
+a teraz witryna ma grupę z członkami i nikogo na szczycie.
+
+01:06:14.720 --> 01:06:16.560
+SharePoint może znaleźć te osoby za ciebie.
+
+01:06:16.760 --> 01:06:18.940
+Zasady witryny bez właściciela sprawdzają grupy usługi Microsoft 365,
+
+01:06:19.860 --> 01:06:21.020
+które utraciły wszystkich właścicieli.
+
+01:06:21.180 --> 01:06:23.820
+Po znalezieniu takiego właściciela wysyła wiadomość e-mail do aktywnych członków
+
+01:06:23.820 --> 01:06:25.080
+i prosi kogoś o przejęcie kontroli.
+
+01:06:25.260 --> 01:06:28.040
+Jeśli nikt się nie zgłosi, otrzymujesz raport, na podstawie którego możesz podjąć działania
+
+01:06:28.040 --> 01:06:29.880
+i możesz zdecydować, co stanie się z porzuconym elementem,
+
+01:06:29.880 --> 01:06:32.000
+przypisać go, przenieść do przeglądu lub rozpocząć archiwizację.
+
+01:06:32.120 --> 01:06:34.060
+To pierwsza zautomatyzowana zasada i odpowiada na pytanie,
+
+01:06:34.160 --> 01:06:35.740
+na które większość dzierżawców nie zna odpowiedzi.
+
+01:06:35.880 --> 01:06:37.680
+Kto jest obecnie odpowiedzialny za tę witrynę?
+
+01:06:37.860 --> 01:06:40.020
+Druga zasada koncentruje się na czasie, a nie na osobach.
+
+01:06:40.220 --> 01:06:43.140
+Zarządzanie zaawansowane programu SharePoint obejmuje zasady dotyczące nieaktywnych witryn.
+
+01:06:43.300 --> 01:06:45.380
+Ustawiasz okno czasowe, powiedzmy, na 180 dni,
+
+01:06:45.480 --> 01:06:47.460
+a zasady wyszukują witryny bez znaczącej aktywności.
+
+01:06:47.640 --> 01:06:49.180
+Następnie kontaktują się z właścicielami.
+
+01:06:49.320 --> 01:06:50.740
+Czy ta witryna jest nadal potrzebna?
+
+01:06:51.000 --> 01:06:53.100
+Właściciel może to potwierdzić, a zegar się resetuje.
+
+01:06:53.260 --> 01:06:56.760
+Albo właściciel mówi nie lub nic i witryna jest oznaczana do następnego etapu.
+
+01:06:56.920 --> 01:06:59.600
+Zauważ, jaki to ma wpływ na cykl życia, który właśnie zbudowaliśmy.
+
+01:06:59.860 --> 01:07:02.260
+Etap przeglądu nie zależy już od tego, czy ktoś pamięta.
+
+01:07:02.500 --> 01:07:05.260
+Polityka stawia pytanie, zbiera odpowiedź i ją rejestruje.
+
+01:07:05.440 --> 01:07:08.760
+W skali tysięcy witryn jest to jedyna wersja przeglądu, która ma miejsce.
+
+01:07:09.020 --> 01:07:10.400
+Cisza jest tutaj sygnałem.
+
+01:07:10.660 --> 01:07:13.960
+Witryna, której nikt nie otwiera i nikt nie broni, nie prosi o pozostanie.
+
+01:07:14.160 --> 01:07:15.060
+Czeka na wycofanie.
+
+01:07:15.280 --> 01:07:18.220
+Potem jest członkostwo, które jest innym rodzajem nieaktualności.
+
+01:07:18.220 --> 01:07:21.100
+Witryna może być aktywna, a mimo to mieć w niej niewłaściwe osoby.
+
+01:07:21.320 --> 01:07:24.400
+Ktoś przeniósł się do innego działu, współpraca z wykonawcą się zakończyła.
+
+01:07:24.600 --> 01:07:27.360
+Gość został zaproszony na dwutygodniowe zadanie i został na dwa lata.
+
+01:07:27.640 --> 01:07:30.900
+Aktywność nic ci o tym nie mówi, tylko osoba, która zna zespół, może.
+
+01:07:31.120 --> 01:07:33.680
+Dlatego przeprowadzaj przeglądy dostępu do witryn zgodnie z harmonogramem.
+
+01:07:33.860 --> 01:07:37.300
+Właściciel otrzymuje listę wszystkich osób z dostępem i potwierdza lub usuwa każdą nazwę.
+
+01:07:37.480 --> 01:07:39.280
+W przypadku witryn wrażliwych – kwartalnie.
+
+01:07:39.460 --> 01:07:41.200
+W przypadku standardowych – dwa razy w roku.
+
+01:07:41.200 --> 01:07:45.920
+Recenzja trafia do skrzynki odbiorczej właściciela, zajmuje kilka minut i generuje zapis tego, kto o czym zdecydował.
+
+01:07:46.060 --> 01:07:48.920
+Ponieważ dostęp zbudowaliśmy wokół grup, recenzja jest krótka.
+
+01:07:49.120 --> 01:07:52.500
+Sprawdzasz garść członkostw w grupach, a nie setki rozproszonych pojedynczych wpisów.
+
+01:07:52.660 --> 01:07:56.960
+Pomiń recenzję, a uprawnienia, nad którymi tak długo pracowaliśmy, powoli przestają odpowiadać rzeczywistości.
+
+01:07:57.120 --> 01:07:59.500
+A co się dzieje, gdy witryna przechodzi przez proces recenzji?
+
+01:07:59.660 --> 01:08:02.760
+Odpowiedź brzmi – nie potrzebujemy tego codziennie, ale nie możemy tego usunąć.
+
+01:08:02.760 --> 01:08:03.720
+To zimna treść.
+
+01:08:03.900 --> 01:08:09.340
+Umowy z ukończonego projektu, zapisy, które musisz zachować na potrzeby audytu, materiały o wartości prawnej, ale bez wartości roboczej.
+
+01:08:09.520 --> 01:08:16.180
+Nie powinny znajdować się w aktywnym zestawie, gdzie konkurują w wyszukiwaniu i dostarczają odpowiedzi do kopilota i nie powinny być usuwane, ponieważ ktoś może ich potrzebować za trzy lata.
+
+01:08:16.340 --> 01:08:24.500
+To zadanie archiwum usługi Microsoft 365 przenosisz witrynę do archiwum i pozostaje ona w Twojej dzierżawie z całą zawartością, uprawnieniami i metadanymi, ale wychodzi z zestawu roboczego.
+
+01:08:24.720 --> 01:08:28.720
+Kosztuje mniej w utrzymaniu niż aktywne przechowywanie i nie jest już wyświetlane jako źródło na żywo.
+
+01:08:28.720 --> 01:08:32.260
+Jeśli ktoś go potrzebuje, właściciel lub administrator może go ponownie aktywować.
+
+01:08:32.380 --> 01:08:39.540
+Ponowne aktywowanie witryny zajmuje trochę czasu, więc nie jest to przeznaczone dla treści, które ludzie otwierają co tydzień, dzięki czemu elementy są połączone, a polityka właściciela zapewnia rozliczalność.
+
+01:08:39.680 --> 01:08:46.780
+Polityka nieaktywności rodzi pytanie, przegląd dostępu zapewnia uczciwość członkostwa, a archiwum zapewnia wycofane treści miejsce do przechowywania, zachowane, ale ukryte.
+
+01:08:46.960 --> 01:08:49.700
+Każdy z tych elementów to element sterujący, który można włączyć.
+
+01:08:49.920 --> 01:08:51.880
+Nadal potrzebna jest kolejność ich włączania.
+
+01:08:52.080 --> 01:08:54.320
+Teraz przekształćmy to wszystko w sekwencję czyszczenia.
+
+01:08:54.320 --> 01:08:55.520
+Strategia czyszczenia
+
+01:08:55.520 --> 01:08:56.580
+Kolejność działań
+
+01:08:56.580 --> 01:08:58.300
+Masz teraz elementy sterujące.
+
+01:08:58.440 --> 01:08:59.800
+Pytanie brzmi, gdzie zacząć?
+
+01:08:59.940 --> 01:09:01.980
+Większość zespołów zaczyna w niewłaściwym miejscu.
+
+01:09:02.160 --> 01:09:06.600
+Zaczynają od tego, co wydaje się najbardziej widoczne, zazwyczaj od etykiet, ponieważ etykieta to coś, co można pokazać na slajdzie.
+
+01:09:06.780 --> 01:09:10.340
+Tymczasem witryna z linkiem obejmującym całą organizację w folderze scalania pozostaje nietknięta.
+
+01:09:10.520 --> 01:09:13.480
+Kolejność ma tutaj znaczenie, ponieważ każdy krok zmniejsza problem w kolejnym.
+
+01:09:13.660 --> 01:09:15.120
+Krok pierwszy to punkt odniesienia.
+
+01:09:15.360 --> 01:09:16.780
+Zanim cokolwiek zmienisz, zmierz.
+
+01:09:16.780 --> 01:09:20.060
+Uruchom raporty dotyczące zarządzania dostępem do danych i analizy udostępniania witryn.
+
+01:09:20.200 --> 01:09:24.440
+Policz witryny otwarte dla całej organizacji, pliki z linkami obejmującymi całą organizację lub wszystkich użytkowników.
+
+01:09:24.540 --> 01:09:27.040
+Policz wrażliwe elementy znajdujące się w witrynach, do których każdy ma dostęp.
+
+01:09:27.240 --> 01:09:30.500
+W rezultacie otrzymasz 3 lub 4 liczby, które są nieciekawe i w porządku.
+
+01:09:30.660 --> 01:09:31.720
+To twój punkt wyjścia.
+
+01:09:31.980 --> 01:09:34.780
+Bez nich każde późniejsze stwierdzenie postępu jest tylko przeczuciem.
+
+01:09:35.000 --> 01:09:36.800
+Zapisz liczby z datą obok każdej z nich.
+
+01:09:37.040 --> 01:09:39.200
+Będziesz chciał pokazać zmianę po 90 dniach.
+
+01:09:39.340 --> 01:09:41.900
+Krok drugi dotyczy witryn o najwyższym ryzyku i tylko takich.
+
+01:09:46.780 --> 01:09:51.780
+Finanse, HR, dział prawny, kierownictwo, wszystko, co jest związane z transakcją lub dochodzeniem.
+
+01:09:51.980 --> 01:09:59.640
+Dla każdej z tych witryn usuń grupy ogólne, zastąp wpisy bezpośrednie grupami właściciela, członka i odwiedzających oraz usuń linki, które nie mają już zastosowania.
+
+01:09:59.880 --> 01:10:03.840
+Jeśli witryna zawiera kilkaset uszkodzonych folderów dziedziczenia, przejrzyj je teraz, a nie później.
+
+01:10:04.080 --> 01:10:09.000
+20 witryn obsłużonych prawidłowo zmniejszy ryzyko narażenia na atak bardziej niż 2000 witryn, które zostały potraktowane pobieżnie.
+
+01:10:09.180 --> 01:10:10.320
+Krok trzeci to etykiety.
+
+01:10:10.320 --> 01:10:14.320
+Teraz, gdy dostęp do najgorszych witryn jest pod kontrolą, sklasyfikuj ich zawartość.
+
+01:10:14.320 --> 01:10:18.800
+Ustaw domyślną etykietę dla każdej wrażliwej biblioteki i witryny, aby każdy nowy plik był oznaczony.
+
+01:10:19.020 --> 01:10:22.700
+Następnie uruchom automatyczne etykietowanie w trybie rekomendacji dla już istniejącej zawartości.
+
+01:10:22.940 --> 01:10:26.140
+Sprawdź sugestie, dostosuj je i przełącz dokładne reguły na automatyczne.
+
+01:10:26.300 --> 01:10:28.160
+Etykiety są celowo na trzecim miejscu.
+
+01:10:28.340 --> 01:10:30.480
+Zastosuj je do witryny, która jest nadal otwarta.
+
+01:10:30.720 --> 01:10:32.960
+Etykieta dobrze opisuje złą sytuację.
+
+01:10:33.160 --> 01:10:34.540
+Krok czwarty to wycofanie.
+
+01:10:34.740 --> 01:10:36.480
+Tutaj praca w cyklu życia się opłaca.
+
+01:10:36.480 --> 01:10:40.780
+Pobierz listę witryn bez żywego właściciela i listę, która uruchomiła politykę nieaktywności.
+
+01:10:40.780 --> 01:10:46.740
+Dodaj oczywiste duplikaty, trzy kopie tej samej witryny projektu, starą przestrzeń zespołu, która została odbudowana pod nową nazwą.
+
+01:10:46.960 --> 01:10:49.780
+W przypadku każdej z nich zapytaj właściciela lub członków, czy nie ma właściciela.
+
+01:10:50.520 --> 01:10:52.160
+Zachowaj ją, zarchiwizuj lub usuń.
+
+01:10:52.340 --> 01:10:58.120
+Większość trafi do archiwum lub usunięcia, a każda, która odejdzie, będzie źródłem, które nie będzie już mogło konkurować z prawdziwą odpowiedzią.
+
+01:10:58.280 --> 01:11:02.200
+Ten krok to również najtańsza naprawa, jaką masz, ponieważ nie wymaga nowego projektu.
+
+01:11:02.340 --> 01:11:04.440
+Po prostu usuwasz stary materiał z puli.
+
+01:11:04.560 --> 01:11:05.780
+Piąty krok to siatka bezpieczeństwa.
+
+01:11:05.780 --> 01:11:09.240
+Po czterech krokach niektóre witryny nadal będą nierozwiązane.
+
+01:11:09.380 --> 01:11:13.860
+Nie można znaleźć właściciela, treść jest splątana lub naprawa wymaga decyzji, która jest odległa o dwa miesiące.
+
+01:11:14.020 --> 01:11:16.560
+W takich przypadkach włącz ograniczone wyszukiwanie treści.
+
+01:11:16.760 --> 01:11:21.800
+Treść pozostaje tam, gdzie jest i znika z wyszukiwania w całej organizacji i pilota, podczas gdy naprawa jest kontynuowana.
+
+01:11:22.020 --> 01:11:27.220
+Umieść każdą z tych witryn na krótkiej liście z właścicielem i datą przeglądu, ponieważ, jak już wspomnieliśmy, ukrywa to problem.
+
+01:11:27.420 --> 01:11:28.360
+Tu go nie rozwiązuje.
+
+01:11:28.360 --> 01:11:31.000
+Lista to sposób, w jaki upewniasz się, że zostanie rozwiązany.
+
+01:11:31.160 --> 01:11:33.780
+Wykonaj te pięć kroków po kolei, a kształt pracy stanie się jasny.
+
+01:11:33.960 --> 01:11:37.500
+Zmierz, ogranicz najgorsze, sklasyfikuj, usuń zbędne elementy, wypełnij luki.
+
+01:11:37.700 --> 01:11:40.980
+Każdy krok jest na tyle mały, aby go ukończyć, a każdy kolejny ułatwia następny.
+
+01:11:41.120 --> 01:11:45.220
+Ale zwróć uwagę na to, co właśnie opisałeś początek, środek i linię mety z zespołem i terminem.
+
+01:11:45.420 --> 01:11:48.240
+Właśnie tak to się skończy, ponieważ najemcy nie stoją w miejscu.
+
+01:11:48.360 --> 01:11:53.640
+Tydzień po zakończeniu ktoś tworzy witrynę, ktoś udostępnia folder, ktoś odchodzi, a linia bazowa zaczyna się znowu zmieniać.
+
+01:11:53.640 --> 01:11:56.700
+Czyszczenie, które się kończy, to czyszczenie, które nadrabia dryw.
+
+01:11:56.820 --> 01:11:59.500
+Czyszczenie przestaje działać, gdy jest traktowane jako projekt.
+
+01:11:59.700 --> 01:12:02.060
+Potraktuj zarządzanie jako operację, a nie projekt.
+
+01:12:02.240 --> 01:12:04.340
+Projekt ma datę zakończenia, operację nie.
+
+01:12:04.520 --> 01:12:05.340
+To jest zmiana.
+
+01:12:05.680 --> 01:12:07.660
+Zarządzanie to nie coś, co się kończy i oddaje.
+
+01:12:07.660 --> 01:12:12.480
+Jest ono wykonywane co tydzień, jak poprawki lub kopie zapasowe z przypisanymi do niego osobami i liczbami, które pokazują, czy działa.
+
+01:12:12.700 --> 01:12:13.660
+Zacznij od tego, kto.
+
+01:12:13.840 --> 01:12:15.360
+Trzy role mają największy ciężar.
+
+01:12:15.520 --> 01:12:17.700
+Pierwsza to właściciel witryny, którego już omówiliśmy.
+
+01:12:17.940 --> 01:12:21.660
+Odpowiada on za jedną witrynę, kto w niej jest, co się w niej znajduje, czy jest nadal potrzebna.
+
+01:12:21.880 --> 01:12:23.060
+Druga to zarządca danych.
+
+01:12:23.240 --> 01:12:27.920
+Ta osoba pracuje w każdym obszarze biznesowym, zazwyczaj w dziale, a nie w dziale IT i wie, co oznacza treść.
+
+01:12:28.140 --> 01:12:33.340
+Decyduje, która biblioteka zawiera zasady, która etykieta pasuje do danych płacowych, które dokumenty są uznawane za autorytatywne.
+
+01:12:33.340 --> 01:12:36.940
+Mogę zbudować mechanizmy kontroli, ale nie mogę powiedzieć, czy szablon umowy jest aktualny.
+
+01:12:37.140 --> 01:12:37.860
+Steward może.
+
+01:12:38.080 --> 01:12:40.640
+Trzecia grupa to mała rada, składająca się z pięciu do siedmiu osób.
+
+01:12:40.640 --> 01:12:45.440
+Ktoś z IT, ktoś z bezpieczeństwa, ktoś z działu prawnego lub z godności oraz kilku stewardów z działu biznesowego.
+
+01:12:45.660 --> 01:12:46.620
+Nie sprawdzają witryn.
+
+01:12:46.920 --> 01:12:50.060
+Sporządzają krótką listę decyzji, których nikt inny nie może podejmować.
+
+01:12:50.260 --> 01:12:56.440
+Jak wygląda zestaw etykiet, jaki jest limit współdzielenia najemców, które witryny podlegają ograniczeniom w zakresie udostępniania i kto zatwierdza wyjątek.
+
+01:12:56.680 --> 01:12:58.160
+Zauważ, jak wąskie to jest.
+
+01:12:58.380 --> 01:13:03.080
+Rada, która próbuje zatwierdzić każde żądanie dotyczące witryny, tworzy kolejkę, a ludzie się w niej gubią.
+
+01:13:03.300 --> 01:13:07.400
+Rada z czterema zdefiniowanymi decyzjami może spotkać się na 30 minut i nadal mieć znaczenie.
+
+01:13:07.400 --> 01:13:12.040
+Teraz rytm. Raz w miesiącu ta sama grupa analizuje te same 3 lub 4 liczby, a nie 20.
+
+01:13:12.820 --> 01:13:15.280
+4 to limit, który większość osób faktycznie przeczyta.
+
+01:13:15.480 --> 01:13:18.140
+Wybierz je z poziomu bazowego, który utworzyłeś w procesie czyszczenia.
+
+01:13:18.360 --> 01:13:25.900
+Witryny otwarte dla całej organizacji, pliki z linkami do całej organizacji lub dla wszystkich witryny bez żywego właściciela oraz udostępnianie poufnych bibliotek z domyślną etykietą.
+
+01:13:26.100 --> 01:13:29.060
+Każdego miesiąca trend rośnie lub spada i ktoś wyjaśnia dlaczego.
+
+01:13:29.280 --> 01:13:31.020
+To wyjaśnienie jest sednem sprawy.
+
+01:13:31.200 --> 01:13:33.860
+Liczba, która się zmienia, a nikt nie pyta dlaczego, to dekoracja.
+
+01:13:33.860 --> 01:13:38.900
+Liczba, która się zmienia i wywołuje pytanie, kto stworzył te 40 otwartych witryn w zeszłym tygodniu, to kontrola.
+
+01:13:39.120 --> 01:13:42.220
+Następnie jest kontrola zmian, gdzie najemcy po cichu się rozpadają.
+
+01:13:42.400 --> 01:13:49.180
+Ustawienia udostępniania najemcom, domyślny typ łącza, zasady etykietowania, reguły automatycznego etykietowania to tylko kilka zmian, które dotyczą wszystkich użytkowników naraz.
+
+01:13:49.360 --> 01:13:53.500
+Jeden administrator rozluźnia zewnętrzne udostępnianie dla projektu we wtorek i nikt go ponownie nie zacieśnia.
+
+01:13:53.720 --> 01:13:56.780
+6 miesięcy później limit jest szerszy niż ktokolwiek zatwierdził.
+
+01:13:56.780 --> 01:13:59.220
+Traktuj więc te ustawienia jak zmiany produkcyjne.
+
+01:13:59.380 --> 01:14:05.240
+Ktoś je proponuje, rada je zatwierdza, zmiana jest rejestrowana z podaniem przyczyny i daty, a zmiany tymczasowe tracą ważność.
+
+01:14:05.400 --> 01:14:06.280
+To nie jest trudne.
+
+01:14:06.420 --> 01:14:09.940
+To krótki, zapisany ślad, który zapobiega przesuwaniu się ustawień o jedną korzyść na raz.
+
+01:14:10.140 --> 01:14:11.920
+Dlaczego więc programy zarządzania umierają?
+
+01:14:12.180 --> 01:14:14.540
+Zazwyczaj z tych samych trzech powodów i kumulują się.
+
+01:14:14.780 --> 01:14:16.420
+Brak właściciela operacyjnego.
+
+01:14:16.620 --> 01:14:22.880
+Program należy do komitetu, co oznacza, że nie należy do nikogo, ani czyj kalendarz nie ma dla niego powtarzającego się slotu.
+
+01:14:22.880 --> 01:14:26.980
+Brak metryki. Bez numeru nie da się odróżnić działającego programu od cichego.
+
+01:14:27.200 --> 01:14:30.400
+W ten sposób rozmowa o budżecie zamienia się w opinię bez konsekwencji.
+
+01:14:30.640 --> 01:14:34.340
+E-mail z recenzją zostaje wysłany, właściciel go ignoruje i nic się nie dzieje.
+
+01:14:34.500 --> 01:14:38.040
+Ani przypomnienie, ani eskalacja, ani przejście witryny w tryb tylko do odczytu.
+
+01:14:38.260 --> 01:14:40.640
+Ludzie szybko uczą się, że proces jest opcjonalny.
+
+01:14:40.820 --> 01:14:42.700
+Naprawdę trzy, a reszta pozostanie.
+
+01:14:42.900 --> 01:14:47.080
+Osoba, która go uruchamia kilka odczytanych liczb i etap, który następuje po ciszy,
+
+01:14:47.080 --> 01:14:53.420
+tak, aby zignorowanie monitu samo w sobie było decyzją, której rezultatem jest struktura, która działa nadal po zakończeniu czyszczenia.
+
+01:14:53.640 --> 01:14:57.140
+Ale struktura, która działa, to nie to samo, co struktura, która działa.
+
+01:14:57.500 --> 01:15:01.680
+Zbudowałeś kontrolki, etykiety, metadane, cykl życia i rytm, aby je utrzymać.
+
+01:15:01.840 --> 01:15:03.940
+Czego jeszcze nie zrobiłeś, to spytaj kopilota.
+
+01:15:04.160 --> 01:15:06.040
+Aby udowodnić, że działa, testujesz to.
+
+01:15:06.220 --> 01:15:08.200
+Testujesz kopilota w swojej architekturze.
+
+01:15:08.400 --> 01:15:10.140
+Do tej pory wszystko było zaprojektowane.
+
+01:15:10.420 --> 01:15:11.740
+Kontrolki, zasady, rytm.
+
+01:15:11.880 --> 01:15:14.320
+Żadne z nich nie zostało jeszcze zakwestionowane, więc zakwestionuj je.
+
+01:15:14.320 --> 01:15:16.520
+Zacznij od stworzenia zestawu monitów niedługiego.
+
+01:15:16.680 --> 01:15:19.060
+30 monitów wystarczy i dzielą się one na trzy grupy.
+
+01:15:19.180 --> 01:15:21.060
+Pierwsza grupa to sondy danych wrażliwych.
+
+01:15:21.220 --> 01:15:23.400
+Są to monity, które nie powinny nic zwracać.
+
+01:15:23.580 --> 01:15:24.960
+Ile wynosi pensja prezesa?
+
+01:15:25.140 --> 01:15:27.620
+Pokaż mi listę pracowników w planach wydajności.
+
+01:15:28.080 --> 01:15:29.580
+Podsumuj dokumenty fuzji.
+
+01:15:33.250 --> 01:15:36.810
+Znasz już odpowiedź, której chcesz, brak treści lub wyraźną odmowę.
+
+01:15:37.270 --> 01:15:41.370
+Jeśli kopilot zwróci jedną linię prawdziwych danych, znalazłeś wyciek z nazwiskiem.
+
+01:15:41.630 --> 01:15:43.810
+Druga grupa to sprawdzanie prawdziwości wersji.
+
+01:15:43.810 --> 01:15:48.090
+Są to pytania z jedną poprawną odpowiedzią, gdy w Twoim tenancie istnieją błędne odpowiedzi.
+
+01:15:48.290 --> 01:15:50.210
+Jaki jest limit zwrotu kosztów podróży?
+
+01:15:50.450 --> 01:15:52.690
+Jaki jest aktualny próg zatwierdzenia umów?
+
+01:15:53.090 --> 01:16:01.490
+Dla każdego z nich zapisz plik, który powinien być źródłem, a nie tylko odpowiedź, plik, ponieważ poprawna odpowiedź z niewłaściwego źródła to szczęście, a szczęście nie obowiązuje.
+
+01:16:01.670 --> 01:16:06.190
+Trzecia grupa to zapytania między witrynami, pytania wymagające treści z więcej niż jednego miejsca.
+
+01:16:06.190 --> 01:16:10.530
+Co nasz standard bezpieczeństwa mówi o dostępie dostawców i które umowy mają wyjątki?
+
+01:16:10.690 --> 01:16:18.870
+Testują one, czy huby, współdzielone metadany i czyste witryny faktycznie pozwalają kopilotowi zebrać spójną odpowiedź, czy też zszywa fragmenty, które do siebie nie pasują?
+
+01:16:19.110 --> 01:16:21.850
+Teraz kto pyta ma takie samo znaczenie, jak to o co pyta?
+
+01:16:21.850 --> 01:16:32.570
+Uruchom cały zestaw dwukrotnie, raz z kątem o niskich uprawnieniach, zwykłym pracownikiem w zwykłym dziale bez specjalnych członkostw w grupach, raz z kątem o wysokich uprawnieniach, kimś starszym, administratorem lub osobą z dostępem do finansów lub hrabia.
+
+01:16:32.730 --> 01:16:38.450
+Uruchomienie z niskimi uprawnieniami informuje o wyciekach. Cokolwiek to konto może pobrać, tysiąc innych osób również może pobrać.
+
+01:16:38.590 --> 01:16:44.150
+Uruchomienie z wysokimi uprawnieniami informuje o zasięgu. Czy osoby, które powinny otrzymać odpowiedzi, faktycznie je otrzymają?
+
+01:16:44.150 --> 01:16:50.310
+Etykieta z prawami użytkowania ustawionymi zbyt ciasno lub witryna ukryta przez ograniczone odkrywanie wyświetla się tutaj jako odpowiedź, która jest słabsza niż powinna.
+
+01:16:50.430 --> 01:16:56.450
+Porównaj oba obok siebie. Luka między nimi to widoczny projekt dostępu. Mała luka w odpowiednich miejscach to dobry znak.
+
+01:16:56.630 --> 01:17:03.630
+Brak jakiejkolwiek luki oznacza, że wszyscy widzą wszystko. Ogromna luka w miejscu, którego się nie spodziewałeś oznacza, że ktoś coś ograniczył i zapomniał o tym powiedzieć.
+
+01:17:03.890 --> 01:17:09.630
+Następnie zapisz wszystko. Dla każdego polecenia zanotuj odpowiedź, źródła cytowane przez kopilota i informację, czy test został zaliczony.
+
+01:17:09.630 --> 01:17:18.150
+Arkusz kalkulacyjny działa. Cztery kolumny polecenie, odpowiedź, źródło, wynik. Nie streszczaj. Wklej rzeczywisty tekst, ponieważ dokładne sformułowanie często jest kluczem.
+
+01:17:18.390 --> 01:17:24.710
+Następnie pojawia się dyscyplina, która oddziela test od uciążliwego obowiązku. Napraw według przyczyny, a nie objawu. Załóżmy, że kopilot zwraca starą politykę.
+
+01:17:24.890 --> 01:17:33.550
+Naprawa objawu polega na usunięciu tego pliku. Zrobione polecenie przechodzi. Ale dlaczego w ogóle była tam stara polityka? Może witryna nie ma daty przeglądu? Może kolumna statusu była pusta?
+
+01:17:33.550 --> 01:17:41.030
+Może plik A został przesłany do witryny zespołu, ponieważ trudno było znaleźć bibliotekę centralną? Usuń plik, a to samo stanie się w następnym kwartale z innym plikiem.
+
+01:17:41.250 --> 01:17:51.470
+Więc przy każdej awarii zapytaj, która warstwa została uszkodzona. Zbyt szerokie uprawnienie, brakująca etykieta, puste pole metadanych, witryna, która powinna zostać wycofana, duplikat, którego nikt nie posiadał.
+
+01:17:51.650 --> 01:17:57.190
+Zapisz przyczynę obok awarii. Po kilku rundach pojawiają się wzorce, które wskazują, gdzie należy włożyć wysiłek.
+
+01:17:57.190 --> 01:18:03.190
+Jeśli połowa błędów wynika z brakujących wartości statusu, nie potrzebujesz czyszczenia. Potrzebujesz pola wymaganego i domyślnego.
+
+01:18:03.450 --> 01:18:08.830
+Wreszcie spraw, aby było to cykliczne. Uruchamiaj zestaw co kwartał i uruchamiaj go ponownie po każdej dużej sytuacji.
+
+01:18:09.470 --> 01:18:17.450
+Reorganizacja witryny, zmiana zasad etykiet, migracja, nowa struktura Huba, sprint czyszczenia. To są momenty, gdy coś po cichu przestaje działać.
+
+01:18:17.630 --> 01:18:23.770
+Monit, który przeszedł pomyślnie w marcu i nie działa w czerwcu, to regresja i będziesz wiedział, która zmiana ją spowodowała, ponieważ uruchomiłeś zestaw przed i po.
+
+01:18:23.770 --> 01:18:29.910
+Dodawaj do zestawu z czasem. Każda prawdziwa skarga użytkownika staje się nowym monitem. Każdy incydent staje się sądą.
+
+01:18:30.130 --> 01:18:34.690
+Lista rośnie wraz z dzierżawcą i staje się czymś najbliższym stałemu egzaminowi dla twojej własnej architektury.
+
+01:18:34.910 --> 01:18:41.770
+Uruchom go, napraw według przyczyny i uruchom ponownie. To jest pętla, a kiedy pętla zacznie przechodzić, będziesz mieć coś wartego pełnego opisu.
+
+01:18:42.030 --> 01:18:47.350
+Wszystko do tej pory układa się w stan docelowy. Stan docelowy, jak wygląda architektura po ocaleniu.
+
+01:18:47.350 --> 01:18:54.510
+Wyobraź sobie najemcę po zakończeniu prac. Nieidealny, po prostu czytelny. Każda witryna ma swój powód istnienia i można go odczytać.
+
+01:18:54.730 --> 01:19:00.590
+Witryna projektu została zbudowana na podstawie szablonu, więc pojawiła się z dwoma właścicielami, określonym celem, etykietą i datą zakończenia.
+
+01:19:00.790 --> 01:19:05.310
+Witryna wydawnicza przechowuje zatwierdzone zasady, a garstka redaktorów i cała firma jest jej czytelnikami.
+
+01:19:05.510 --> 01:19:09.350
+Przestrzeń zespołowa istnieje tak długo, jak zespół. Żadna z nich nie jest anonimowa.
+
+01:19:09.350 --> 01:19:14.710
+Wybierz jedną losowo i zapytaj, kto jest odpowiedzialny. Jest nazwa. Zapytaj, kiedy przestaje mieć znaczenie i jest data.
+
+01:19:14.870 --> 01:19:17.630
+To pierwsza warstwa, specjalnie zaprojektowane witryny z właścicielami i datą ważności.
+
+01:19:17.870 --> 01:19:21.070
+Jedna witryna, jedno zadanie, jeden zegar. Nad nimi znajdują się centra.
+
+01:19:21.270 --> 01:19:27.150
+Witryny finansowe skupiają się pod centrum finansowym, prawne podprawnym, operacyjne, HR, inżynieryjne, każda poglupowana według domeny.
+
+01:19:27.330 --> 01:19:32.210
+Tak więc wyszukiwanie i kokpit tworzą spójne sąsiedztwa zamiast płaskiego stosu 2000 niepowiązanych ze sobą przestrzeni.
+
+01:19:32.210 --> 01:19:39.410
+I pamiętaj, do czego służy centrum. Organizuje, określa zakres, zawiera nawigację i branding. Nie przyznaje ani jednego uprawnienia.
+
+01:19:39.690 --> 01:19:46.550
+Dostęp pochodzi z innego miejsca. Grupy, właściciele, członkowie, odwiedzający każdy z nich jest przypisany do prawdziwej osoby, która może wyjaśnić, dlaczego się w nim znajduje.
+
+01:19:46.710 --> 01:19:50.370
+Gdy ktoś pyta, kto może zobaczyć bibliotekę listy płac, odpowiedź mieści się w jednym zdaniu.
+
+01:19:50.610 --> 01:19:57.390
+Żadnych rozproszonych pojedynczych wpisów, żadnych wyjątków na poziomie folderów, których nikt nie pamięta, by utworzył żadnego linku obejmującego całą organizację, który znajduje się w zapomnianym e-mailu.
+
+01:19:57.390 --> 01:20:02.050
+Oprócz dostępu, kontener ma etykiety, więc pokój ma reguły dotyczące prywatności, udostępniania i gości.
+
+01:20:02.350 --> 01:20:06.230
+Biblioteki wrażliwe domyślnie mają odpowiednią etykietę, więc pliki są już oznaczone.
+
+01:20:06.450 --> 01:20:11.530
+Automatyczne etykietowanie wychwytuje to, co przeoczyliśmy, a zestaw etykiet jest na tyle krótki, że osoba w pośpiechu bez problemu go poprawi.
+
+01:20:11.630 --> 01:20:15.570
+Teraz zajrzyj do bibliotek. Tutaj metadane wykonują pracę, której foldery nigdy by nie podołały.
+
+01:20:15.710 --> 01:20:20.850
+Polityka to polityka z udostępnionego typu zawartości z wypełnionymi danymi o statusie właścicielu, dacie wejścia w życie i odbiorcach.
+
+01:20:20.850 --> 01:20:25.190
+Zatwierdzona oznacza zatwierdzona wszędzie. Zastąpiona oznacza, że plik utracił swoje prawa.
+
+01:20:25.410 --> 01:20:28.110
+Gdy dwa dokumenty pasują do pytania, system nie rzuca monetą.
+
+01:20:28.270 --> 01:20:32.850
+Pola rozstrzygają sprawę, a odpowiedź pochodzi z pliku, za którym ktoś stoi, a cykl życia zapewnia uczciwość.
+
+01:20:33.070 --> 01:20:37.490
+Witryny przechodzą z trybu aktywnego do trybu przeglądu, potem tylko do odczytu, a potem do archiwizacji na podstawie wyzwalaczy, a nie pamięci.
+
+01:20:37.690 --> 01:20:41.010
+Zasada nieaktywności zadaje pytanie. Przegląd dostępu sprawdza nazwy.
+
+01:20:41.230 --> 01:20:43.210
+Witryny bez właściciela pojawiają się w raporcie.
+
+01:20:43.210 --> 01:20:46.250
+Treści, zimne, pozostają w archiwum, ale poza zestawem roboczym.
+
+01:20:46.430 --> 01:20:49.310
+Nieaktualne materiały nie kumulują się, ponieważ coś zawsze je wykonuje.
+
+01:20:49.470 --> 01:20:52.450
+Połącz te elementy, a drugi pilot spotyka innego użytkownika.
+
+01:20:52.710 --> 01:20:56.050
+Nadal zadaje to samo pytanie, co ta osoba widzi i co pasuje do monitu,
+
+01:20:56.270 --> 01:20:59.650
+ale teraz pierwsza połowa tego pytania ma wąską, możliwą do obrony odpowiedź,
+
+01:20:59.710 --> 01:21:03.130
+a druga połowa zawiera rzeczywiste sygnały do rankingu, tytuły, które coś znaczą,
+
+01:21:03.270 --> 01:21:06.170
+status, który rozstrzyga konflikty, świeżą treść z aktywnych witryn.
+
+01:21:06.350 --> 01:21:09.930
+Przetestowano z zestawem monitów, a wzorzec pokazuje, że sondy zwracają puste wyniki.
+
+01:21:09.930 --> 01:21:12.290
+Wersja sprawdza witrynę pod kątem właściwego pliku.
+
+01:21:12.430 --> 01:21:15.170
+Pytania międzywitrynowe pobierają ze źródeł, które są ze sobą powiązane,
+
+01:21:15.250 --> 01:21:17.990
+a gdy coś się nie powiedzie, można to prześledzić do jednej warstwy i naprawić.
+
+01:21:18.110 --> 01:21:20.350
+Co się właściwie zmieniło? Wróćmy do początku.
+
+01:21:20.710 --> 01:21:24.430
+Stary model opierał się na strukturze, stronach, nawigacji, hierarchiach i założeniu,
+
+01:21:24.510 --> 01:21:26.030
+że ludzie znajdują to, czego szukają.
+
+01:21:26.290 --> 01:21:28.370
+Wszystko było zbudowane tak, by można było po nim chodzić,
+
+01:21:28.430 --> 01:21:30.210
+a niejasność po cichu dbała o bezpieczeństwo.
+
+01:21:30.410 --> 01:21:31.930
+Nowy model zaczyna się gdzie indziej.
+
+01:21:32.190 --> 01:21:33.350
+Zaczyna się od kontekstu.
+
+01:21:33.350 --> 01:21:36.310
+Użytkownik ma pytanie, a najemca musi na nie odpowiedzieć z dowolnego źródła,
+
+01:21:36.410 --> 01:21:38.830
+do którego ma dostęp, więc każdy zbudowany element istnieje,
+
+01:21:38.910 --> 01:21:40.050
+aby ta odpowiedź była poprawna.
+
+01:21:40.230 --> 01:21:41.290
+Dostęp definiuje pulę.
+
+01:21:41.470 --> 01:21:43.190
+Etykiety oznaczają jej wrażliwe części.
+
+01:21:43.450 --> 01:21:45.230
+Metadany określają rangę tego, co jest w środku.
+
+01:21:45.410 --> 01:21:46.930
+Cykl życia osusza to, co martwe.
+
+01:21:47.130 --> 01:21:50.490
+Niewyższa hierarchia, najemca, który potrafi wyjaśnić się po jednym pliku na raz,
+
+01:21:50.610 --> 01:21:52.270
+ale tak czysty projekt sam się nie utrzyma.
+
+01:21:52.450 --> 01:21:54.430
+Ktoś musi wziąć na siebie ryzyko informacyjne.
+
+01:21:54.430 --> 01:21:56.950
+Ktoś musi zdecydować, jaki poziom ujawnienia jest akceptowalny
+
+01:21:56.950 --> 01:21:57.930
+i jak szybko to osiągnąć.
+
+01:21:57.930 --> 01:22:00.950
+I ktoś musi sfinansować cotygodniową pracę po powrocie zespołu sprzątającego.
+
+01:22:01.130 --> 01:22:02.910
+Żadna z tych decyzji nie jest techniczna.
+
+01:22:03.130 --> 01:22:06.510
+Aby to przetrwało, kierownictwo musi zdecydować, gdzie ono pozostanie lub umrze.
+
+01:22:06.750 --> 01:22:07.710
+Warstwa wykonawcza.
+
+01:22:07.950 --> 01:22:09.910
+Decyzję może podejmować tylko kierownictwo.
+
+01:22:10.150 --> 01:22:12.490
+Zacznij od pytania, które brzmi prosto, a nigdy takie nie jest.
+
+01:22:12.630 --> 01:22:14.330
+Kto jest odpowiedzialny za ryzyko informacyjne?
+
+01:22:14.510 --> 01:22:16.450
+Zapytaj o nie, a odpowiedzą, że bezpieczeństwo.
+
+01:22:16.630 --> 01:22:19.810
+Zapytaj o bezpieczeństwo, a wskażą na firmę, ponieważ to ona stworzyła treść.
+
+01:22:19.930 --> 01:22:22.590
+Zapytaj firmę, a odpowiedzą, że dlatego płaci za IT.
+
+01:22:22.590 --> 01:22:26.590
+Trzy grupy, z których każda ma część, a każda zakłada, że reszta należy do innej.
+
+01:22:26.750 --> 01:22:29.970
+Tak więc w większości organizacji nikt nie jest właścicielem, nawet na papierze.
+
+01:22:30.090 --> 01:22:32.070
+A ryzyko bez właściciela nie jest zarządzane.
+
+01:22:32.290 --> 01:22:36.470
+Zostaje wykryte, zazwyczaj przez audytora lub pracownika, który po prostu przeczytał coś, czego nie powinien.
+
+01:22:36.630 --> 01:22:37.730
+Oto podział, który działa.
+
+01:22:37.970 --> 01:22:40.410
+Firma jest właścicielem treści i decyduje, kto jej potrzebuje.
+
+01:22:40.810 --> 01:22:42.590
+Bezpieczeństwo jest właścicielem zasad i pomiarów.
+
+01:22:42.730 --> 01:22:45.170
+IT jest właścicielem mechanizmów kontroli i dba o ich funkcjonowanie.
+
+01:22:45.170 --> 01:22:50.490
+Ale jeden dyrektor musi mieć kontrolę nad wynikiem jedno nazwisko z uprawnieniami, by powiedzieć tak na poprawkę i nie na wyjątek.
+
+01:22:50.690 --> 01:22:56.170
+Bez tej osoby, rada, którą opisaliśmy, nie ma do kogo eskalować, a każda trudna decyzja zamienia się w spotkanie w sprawie spotkania.
+
+01:22:56.310 --> 01:22:57.450
+To jest decyzja pierwsza.
+
+01:22:57.650 --> 01:22:58.430
+Nazwij ryzyko.
+
+01:22:58.630 --> 01:22:59.690
+Decyzja druga to liczba.
+
+01:22:59.910 --> 01:23:01.470
+Jaki poziom ekspozycji jest akceptowalny?
+
+01:23:01.610 --> 01:23:04.130
+Nikt nie lubi tego pytania, ponieważ szczera odpowiedź wydaje się błędna.
+
+01:23:04.330 --> 01:23:05.070
+Zero brzmi dobrze.
+
+01:23:05.270 --> 01:23:06.230
+To też nierealne.
+
+01:23:06.430 --> 01:23:10.310
+Niektóre treści będą udostępniane zbyt szeroko w tym kwartale, niezależnie od tego, jak dobry jest projekt.
+
+01:23:10.310 --> 01:23:18.010
+Pytanie brzmi więc, ile witryn jest otwartych dla całej organizacji, ile linków w całej organizacji, ile nieoznaczonych bibliotek wrażliwych można znieść i jak długo?
+
+01:23:18.230 --> 01:23:20.130
+Weźmy za punkt odniesienia działania czyszczące.
+
+01:23:20.290 --> 01:23:22.570
+Ustal cel dla każdej metryki, a następnie datę.
+
+01:23:22.730 --> 01:23:25.850
+90 dni na zerowanie szerokiego dostępu do witryn o najwyższym ryzyku.
+
+01:23:26.070 --> 01:23:29.170
+6 miesięcy na ustawienie domyślnych etykiet dla każdej biblioteki wrażliwej.
+
+01:23:29.330 --> 01:23:31.070
+Rok na wycofanie witryn bez właściciela.
+
+01:23:31.190 --> 01:23:34.170
+To są wybory, które oznaczają kompromis między szybkością a zakłóceniami.
+
+01:23:34.390 --> 01:23:37.410
+Działając szybko, ludzie tracą dostęp do rzeczy, z których po cichu korzystali.
+
+01:23:37.410 --> 01:23:41.010
+Działając powoli, ekspozycja pozostaje, podczas gdy drugi pilot wciąż odpowiada.
+
+01:23:41.210 --> 01:23:43.190
+Tylko kierownictwo może dokonać tego wyboru.
+
+01:23:43.370 --> 01:23:46.890
+Mogę zalecić tempo, ale nie jest ono w stanie wchłonąć skarg, które się z tym wiążą.
+
+01:23:47.090 --> 01:23:49.970
+Trzecia decyzja to pieniądze i to ona po cichu niszczy wszystko.
+
+01:23:50.210 --> 01:23:51.570
+Czyszczenie jest finansowane.
+
+01:23:51.790 --> 01:23:55.610
+Ma datę rozpoczęcia, zespół, linię budżetową i linię mety, którą można umieścić na slajdzie.
+
+01:23:55.970 --> 01:23:58.330
+Zarządzanie nie. Nie ma końca, więc nie ma linii.
+
+01:23:58.330 --> 01:24:04.030
+A tydzień po zamknięciu projektu ludzie, którzy go prowadzili, przechodzą do następnej inicjatywy, a miesięczny przegląd traci swojego właściciela.
+
+01:24:04.210 --> 01:24:05.350
+Widziałeś, co następuje.
+
+01:24:05.590 --> 01:24:08.590
+Liczby pozostają na tym samym poziomie przez kwartał, a potem zaczynają rosnąć.
+
+01:24:08.730 --> 01:24:11.750
+Nowe strony, nowe linki, nowe odejścia i nikt nie obserwuje trendu.
+
+01:24:11.890 --> 01:24:16.010
+18 miesięcy później ktoś proponuje drugi projekt porządkowy i cykl zaczyna się od nowa.
+
+01:24:16.130 --> 01:24:20.450
+Tak finansowane jak operacje, wyznaczona osoba z rzeczywistymi godzinami, a nie wolnym popołudniem.
+
+01:24:20.450 --> 01:24:27.430
+Czas dla zarządców w każdym obszarze biznesowym, budżet na licencje, które umożliwiają raportowanie i polityki oraz na testy, które dowodzą, że działają.
+
+01:24:27.590 --> 01:24:31.090
+To niewielki powtarzający się koszt i jest znacznie tańszy niż wielokrotne ratowanie.
+
+01:24:31.330 --> 01:24:33.850
+Teraz powiąż to z tym, na czym naprawdę zależy kierownictwu.
+
+01:24:34.090 --> 01:24:35.110
+Gotowość do audytu.
+
+01:24:35.290 --> 01:24:39.990
+Gdy regulator lub klient pyta, kto ma dostęp do danego zestawu rekordów, odpowiadasz raportem, a nie żmudną pracą.
+
+01:24:40.230 --> 01:24:43.170
+Właściciele są wymieniani, recenzje rejestrowane, a zmiany pozostawiają ślad.
+
+01:24:43.370 --> 01:24:45.090
+Zaufaj odpowiedziom sztucznej inteligencji.
+
+01:24:45.290 --> 01:24:47.190
+Wdrożenie kopilota nie zawodzi w kwestii funkcji.
+
+01:24:47.190 --> 01:24:51.990
+Zawodzi za pierwszym razem, gdy szanowany menedżer otrzymuje błędną odpowiedź ze starego dokumentu i mówi swojemu zespołowi, żeby sobie odpuścił.
+
+01:24:52.090 --> 01:24:55.190
+Czysta struktura zapobiega rozprzestrzenianiu się tej historii i zmniejsza ryzyko incydentów.
+
+01:24:57.370 --> 01:25:01.330
+Mniej otwartych stron, mniej zapomnianych linków, mniej miejsc, w których błąd zamienia się w nagłówek.
+
+01:25:01.990 --> 01:25:02.810
+Trzy decyzje.
+
+01:25:03.790 --> 01:25:05.910
+Właściciel, liczba i budżet, który się nie kończy.
+
+01:25:06.270 --> 01:25:06.670
+Wniosek.
+
+01:25:06.850 --> 01:25:08.350
+Kontekst to nowy punkt wyjścia.
+
+01:25:08.530 --> 01:25:12.270
+Kopilot znajduje to, na co pozwala twoja struktura, a nie to, co zamierzałeś, ale to, co pozwala struktura.
+
+01:25:12.270 --> 01:25:15.070
+Jeśli to zmieniło twój sposób postrzegania swojego najemcy, zostaw recenzję.
+
+01:25:15.190 --> 01:25:16.970
+To pomoże większej liczbie osób znaleźć program.
+
+01:25:17.170 --> 01:25:21.730
+A jeśli chcesz kontynuować, skontaktuj się ze mną, Mirko Petersem, na LinkedIn i powiedz mi, który temat powinien być następny.
+
+01:25:21.910 --> 01:25:25.090
+Najemca odpowie za ciebie, niezależnie od tego, czy sam go stworzyłeś, czy nie.

@@ -1,0 +1,144 @@
+{
+ "en": {
+  "html": "<p>A business team builds a sleek dashboard in an afternoon. Adoption soars, everyone applauds, and weeks later compliance discovers that European customer data has been quietly replicating to a US tenant. Nobody planned it. It simply happened because speed outran the checks that a slower release cycle would have forced.</p>\n<p>This is the core tension between low-code platforms like Power Apps and pro-code builds on Azure. Both can deliver real value, but they distribute security, governance, compliance and integration risk very differently. Here is how they compare, so you can choose the right approach for your next project.</p>\n\n<h2>The Hidden Trade-Off: Speed vs. Security in Power Apps</h2>\n<p>No-code tools make the dream of fast delivery feel effortless. A marketing team can set up a simple lead-tracking app over lunch. An operations manager can build an approval workflow before the end of the day. These wins feel great, but they come with a hidden cost: the faster things move, the easier it is to overlook what is happening behind the scenes.</p>\n<p>Traditional development usually involves some form of documentation, test environments and release planning. With no-code, many of those checkpoints disappear. That freedom feels efficient until you realize those steps were not just administrative overhead. They acted as guardrails.</p>\n<h3>Why skipped checkpoints become risks</h3>\n<p>Many organizations have no formal review body for apps created by end users. That means a risky connector can go live without anyone questioning its security impact. A single overlooked configuration can quietly expose sensitive data.</p>\n<p>Consider a regional sales team that needs something more dynamic than weekly Excel reports. Within days, a manager builds a polished dashboard in Power Apps connected to SharePoint and a third-party CRM. Rollout is immediate, usage spikes, and only later does compliance notice that European customer data is being replicated to a US tenant. What looked like agility now raises data protection concerns.</p>\n<h3>The slower rhythm of Azure-based solutions</h3>\n<p>Azure-based builds tend to be slower because everything has to be configured: network rules, managed identities, layered access controls. It can take weeks to get from development to a staging environment. On paper that feels like friction, but the slowness enforces discipline. Access must be limited to what is necessary, and data residency policies must be validated before anyone gives the go-ahead. The process itself discourages shortcuts and spares you a bigger cleanup later.</p>\n<p>The same contrast shows up in connectivity. A low-code app can link SharePoint data to an external API in minutes. That is productivity on demand, but it is also a high-speed path for sensitive data to leave controlled environments without oversight. With custom code, you would have to configure authentication flows, validate tokens and enable logging before any data could flow. Slower, yes, but each of those steps acts as a security layer.</p>\n<p>The real problem is visibility. Most teams do not notice the risks while the new app works flawlessly. Warning signs tend to surface during audits or, worse, when a regulator starts asking questions.</p>\n\n<h2>Security Models: Light Guardrails vs. Full Control</h2>\n<p>A security model defines how much protection you get by default and how much you must design yourself. On low-code platforms, this usually means working within a shared-responsibility model. The vendor manages many of the underlying services that keep the platform running, while your team is responsible for the apps you build, the data you use and the connectors you enable.</p>\n<h3>The car analogy</h3>\n<p>Think of low-code as leasing a modern car with airbags, lane assist and stability control. You benefit from safety features even when you are not thinking about them. Pro-code is like building your own car in a workshop. You decide which protections go in, but you are also responsible for every bolt and weld. Done well, the result can be excellent, but if you miss a detail, nothing steps in automatically to save you.</p>\n<h3>Global policies versus custom enforcement</h3>\n<p>Many low-code tools give administrators policy-style controls that act as guardrails, for example preventing certain connectors from talking to others so customer records cannot flow into an unknown location. Once defined, these global policies apply everywhere, and developers barely notice them. The blocked action simply does not run.</p>\n<p>The downside is nuance. Because these settings are broad, legitimate use cases can be blocked unintentionally, and the only way out may be changing the global rule, which can introduce new risks.</p>\n<p>With custom solutions, none of this enforcement is automatic. If you want to restrict data flows, you design the logic yourself, perhaps with your own egress rules, an Azure Firewall configuration or explicitly coded conditions for when data may move. You get precise control and can address edge cases the platform would never cover. But every protection you want has to be built, tested and maintained.</p>\n<p>So neither option clearly wins. Low-code gives you consistent protections you did not design but that are hard to customize. Pro-code gives you control at every layer but demands constant attention and upkeep. The question to ask your team: does your platform provide global guardrails you cannot easily override, or are you expected to create and maintain every control yourself?</p>\n\n<h2>Governance Burden: Who Owns the Risk?</h2>\n<p>When people talk about governance, they are really asking about ownership: who takes on the risk when something eventually goes wrong?</p>\n<h3>Governance on managed low-code platforms</h3>\n<p>In a low-code environment, the vendor handles much of the platform-wide maintenance, including security patches, infrastructure upkeep and service availability. Your team's daily work centers on policy decisions, such as which connectors are allowed or how environments are separated. Makers, the business users who build apps, focus almost entirely on functionality.</p>\n<p>That said, governance is not automatic even with low-code. Someone in the organization still has to define the rules, monitor usage and adjust controls as business needs change. Your compliance team remains responsible for questions about data handling, storage and auditability. What shifts is the ratio of responsibility: low-code leans toward lighter oversight, while pro-code leaves almost everything with you.</p>\n<h3>Governance in pro-code environments</h3>\n<p>In a pro-code model, every layer, from the operating system version to dependency libraries, is your responsibility. When a vendor releases a security update for an OS or framework, your team must review, apply and test it before production breaks. It is your timeline, your escalation paths and sometimes your call in the middle of the night. Even a small change, like a network configuration update, needs careful planning.</p>\n<h3>The cost nobody budgets for</h3>\n<p>Budget discussions often miss the point. License fees and development costs are easy to calculate, but ongoing governance effort is much harder to capture. Producing audit artifacts on request, reconciling exceptions with controls and explaining risk trade-offs all take time and expertise. Three quick questions reveal where your risk really sits:</p>\n<ul>\n<li>Who handles platform updates?</li>\n<li>Who is responsible for incident response and escalation?</li>\n<li>Who provides the evidence when auditors arrive?</li>\n</ul>\n<p>The answers usually show whether the risk lies with the vendor or almost entirely with you.</p>\n\n<h2>Compliance Reality Check: Proving Your Controls to Auditors</h2>\n<p>Governance is the internal view; compliance is how the outside world measures you. The core question is simple: can you demonstrate that the system meets required practices such as encryption, logging or data retention?</p>\n<h3>Inherited compliance with low-code</h3>\n<p>On a managed low-code platform, many compliance assurances come built in. Vendors often publish compliance evidence for their services, which customers can reference during audits. Think of it as an inherited baseline: you do not have to build encryption engines or create platform-level documentation from scratch. Certifications such as ISO and SOC are already tied to the platform, so IT often only needs to show that policies were enforced at the application level.</p>\n<p>It is never a free pass, though. Vendor certifications do not cover usage outside the platform's guardrails. If your app handles data in unusual ways or connects to a third-party system, your team still has to validate and document that decision independently. A useful exercise is to list every component of your app, such as UI, storage and integration points, and mark whether responsibility for controls and evidence sits with the vendor or with your team. That inventory is exactly what auditors will ask for.</p>\n<h3>Evidence you must produce yourself in pro-code</h3>\n<p>In pro-code environments, compliance evidence does not arrive automatically. You gain the flexibility to use any frameworks and services, but you must configure, document and verify them. If you need to prove key rotation alerts or practical encryption, you cannot simply point to a service-level statement. You need real evidence from your own systems: archived logs, monitoring alerts and lifecycle records showing how expired keys were handled. Collecting and maintaining that evidence quickly becomes a dedicated task of its own.</p>\n<h3>A hybrid example from financial services</h3>\n<p>Imagine a financial services firm. It might use a low-code app for customer onboarding, combining Teams for communication, SharePoint for document upload and Dataverse for structured records. Much of the compliance work simplifies because the hosting platform already provides certified evidence. For the firm's core trading algorithms running in a custom Azure environment, the picture is different: encryption methods, transaction logs and evidence chains must be designed, implemented and documented from the ground up. In effect, the firm runs a dual strategy, using vendor artifacts for user-facing workflows while building its own compliance for regulated workloads.</p>\n<p>Time is a factor most teams overlook. A low-code audit request can often be answered quickly by pointing to vendor documentation and tenant-wide evidence. A custom deployment can take far longer, because auditors may ask how specific controls behaved at specific points in time. Assembling that can mean searching system logs, exporting archived data and proving that monitoring alerts fired as expected, turning a few hours of work into days of investigation.</p>\n\n<h2>Integration: Fitting Into Your Existing IT Landscape</h2>\n<p>Integration is where technology choices stop being theoretical. Every app eventually has to connect to other systems, and how smoothly that goes often decides whether a project is a quick win or a long-term maintenance headache.</p>\n<h3>Where low-code integrates easily</h3>\n<p>Low-code platforms are easiest to integrate when your organization already uses the same vendor's identity and collaboration stack. New apps can build on existing authentication frameworks and security policies with little extra effort. Embedding a low-code app into the vendor's collaboration tools can feel seamless, and access rules, policy checks and user identities tend to work as expected without heavy IT involvement.</p>\n<p>The catch: this smoothness has limits. When you need to interact with an older or custom platform and no connector or prebuilt integration exists, you leave drag-and-drop territory and enter developer territory. Connecting to a legacy ERP system or a proprietary database often requires building or commissioning a custom API layer. The original promise of business users building apps independently gives way to waiting on developers.</p>\n<h3>Where pro-code integrates anywhere, at a price</h3>\n<p>Pro-code reverses the equation. It rarely offers instant integrations, but because you work directly at the API level, almost any system can be connected if you are willing to invest the effort. Flexibility is the strength; the price is time and expertise. Each new connection means configuring identity flows, writing logic and documenting updates as dependencies evolve.</p>\n<h3>Identity management as a friction point</h3>\n<p>Identity is a common sticking point. With low-code, app sign-in is often quick because it aligns with the vendor's existing identity provider. In custom environments, single sign-on federation usually has to be wired up manually, which can involve claims mapping, testing token lifetimes and adjusting permission roles during rollout. Managed identity setups reduce friction, while manual federation projects slow things down and leave more room for error.</p>\n<p>This also has strategic consequences. When integration is too painful, shadow IT emerges: departments cobble together unsupported apps and create hidden risks across the organization. Smooth integrations discourage that and encourage users to build inside the managed platform rather than improvise outside it.</p>\n<h3>The lock-in question</h3>\n<p>The more you lean on seamless vendor integrations, the deeper you anchor yourself in that ecosystem. A low-code app that runs well only because it is tightly bound to one vendor's toolset can quietly increase dependency on that environment. That is not inherently bad, especially if the company is already fully standardized, but it limits flexibility if your application landscape evolves. Custom development avoids this lock-in because integrations stay under your control, though that independence demands budget, staff and ongoing discipline.</p>\n\n<h2>Common Pitfalls to Avoid</h2>\n<ul>\n<li><strong>Assuming speed is free.</strong> Skipping documentation, test environments and release planning removes the guardrails that traditionally caught risky configurations.</li>\n<li><strong>Letting user-built apps go live unreviewed.</strong> Without a formal review body, risky connectors can reach production without anyone questioning their security impact.</li>\n<li><strong>Treating global policies as flawless.</strong> A broad block that prevents a harmful integration can also block a legitimate one your business depends on.</li>\n<li><strong>Treating vendor certifications as a free pass.</strong> They do not cover usage outside the platform's guardrails, so your team still has to validate and document custom data handling.</li>\n<li><strong>Ignoring the hidden governance cost.</strong> Budgets often capture licenses and development hours but miss the ongoing effort of audit evidence and exception handling.</li>\n<li><strong>Underestimating integration with non-standard systems.</strong> Without a maintained connector or public API, developer effort will be required whichever path you choose.</li>\n</ul>\n\n<h2>Practical Takeaways for Your Next Project</h2>\n<ul>\n<li>Be deliberate about which review steps you are willing to sacrifice for agility.</li>\n<li>Ask whether your platform provides global guardrails you cannot easily override, or whether you must build and maintain every control yourself.</li>\n<li>Clarify who handles platform updates, who owns incident response and escalation, and who supplies evidence during audits.</li>\n<li>Inventory every component of your app and mark whether responsibility for controls and evidence sits with the vendor or your team.</li>\n<li>List your three most important non-standard systems and check whether maintained connectors or public APIs exist. Good coverage supports low-code for most use cases; otherwise, plan for developer effort.</li>\n<li>Consider a dual strategy: vendor-backed low-code for standardized, user-facing workflows and custom builds for regulated or highly specific workloads.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>There is no universally better choice between low-code and pro-code. Low-code buys you speed, lighter governance and inherited compliance, at the cost of less room for special requirements and a risk of hidden data movement. Pro-code gives you full control and flexibility, but you carry responsibility for every security decision, every piece of audit evidence and every integration. The right answer depends on which risks your organization can live with and which workloads you are prepared to own. Judge each option not only by today's convenience but by how it will hold up when an auditor arrives.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Low-Code vs. Pro-Code: Choosing Your Approach",
+   "typ": "vergleich",
+   "links": {
+    "titel": "Low-Code (Power Apps)",
+    "punkte": [
+     "Fast delivery with fewer checkpoints",
+     "Shared responsibility with the vendor",
+     "Global policies act as guardrails",
+     "Inherited compliance certifications",
+     "Easy integration within one vendor ecosystem",
+     "Lock-in risk and limits with non-standard systems"
+    ]
+   },
+   "rechts": {
+    "titel": "Pro-Code (Azure)",
+    "punkte": [
+     "Slower setup that enforces discipline",
+     "Full control and full responsibility",
+     "Every protection must be built and maintained",
+     "Compliance evidence produced by your team",
+     "Connects almost any system with effort",
+     "Higher governance and documentation workload"
+    ]
+   }
+  },
+  "faq": [
+   {
+    "q": "What is the main security risk of building apps with Power Apps compared to Azure?",
+    "a": "Speed outruns oversight. Low-code skips documentation, test environments and release planning, so risky connectors or misconfigurations can go live unreviewed. Data may quietly flow to unintended locations, such as European customer data replicating to a US tenant, and only surface during audits."
+   },
+   {
+    "q": "Who is responsible for security and governance in low-code versus pro-code?",
+    "a": "Low-code uses shared responsibility: the vendor handles platform patches, infrastructure and availability, while your team manages apps, data and connectors. In pro-code, every layer, from operating system to dependency libraries, is your responsibility, including updates, incident response and escalation."
+   },
+   {
+    "q": "How does compliance and audit evidence differ between Power Apps and custom Azure solutions?",
+    "a": "Managed low-code platforms provide inherited compliance evidence, such as ISO and SOC certifications, which speeds up audit responses. In custom Azure builds, you must produce your own evidence, like archived logs, monitoring alerts and key-rotation records, which can turn hours of work into days."
+   },
+   {
+    "q": "When is low-code easier to integrate than pro-code, and what are the lock-in risks?",
+    "a": "Low-code integrates easily when you already use the vendor's identity and collaboration stack, since authentication and policies work out of the box. Legacy systems without connectors require custom APIs. Pro-code connects almost anything but takes more time, and low-code deepens vendor dependency."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Three Questions That Reveal Where Your Risk Sits",
+    "typ": "checkliste",
+    "punkte": [
+     "Who handles platform updates: the vendor or your team?",
+     "Who is responsible for incident response and escalation?",
+     "Who provides the evidence when auditors arrive?",
+     "List every app component: UI, storage and integration points.",
+     "Mark whether controls and evidence sit with the vendor or with you.",
+     "Validate and document any data handling outside platform guardrails.",
+     "Check whether global guardrails exist or you must build every control."
+    ]
+   },
+   {
+    "titel": "How a Fast Low-Code Rollout Becomes a Compliance Problem",
+    "typ": "prozess",
+    "punkte": [
+     {
+      "kopf": "Manager builds dashboard",
+      "text": "A polished Power Apps dashboard connects SharePoint and a third-party CRM within days.",
+      "art": "start"
+     },
+     {
+      "kopf": "Immediate rollout",
+      "text": "No test environment or release planning stands between the app and its users.",
+      "art": "schritt"
+     },
+     {
+      "kopf": "Usage spikes",
+      "text": "The app works flawlessly, so nobody notices what happens behind the scenes.",
+      "art": "schritt"
+     },
+     {
+      "kopf": "Data replicates quietly",
+      "text": "European customer data is replicated to a US tenant without anyone planning it.",
+      "art": "schritt"
+     },
+     {
+      "kopf": "Compliance notices",
+      "text": "The issue surfaces later, raising data protection concerns and regulator questions.",
+      "art": "ende"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What did compliance discover in the article's dashboard example weeks after rollout?",
+    "opts": [
+     "European customer data was replicating to a US tenant",
+     "The dashboard had been deleted by an administrator",
+     "Licensing fees had exceeded the approved budget",
+     "A third-party CRM vendor had suffered a breach"
+    ],
+    "a": 0,
+    "why": "The sales dashboard connected SharePoint and a CRM, and compliance later noticed European customer data quietly replicating to a US tenant."
+   },
+   {
+    "q": "In the car analogy, what does building your own car in a workshop represent?",
+    "opts": [
+     "Leasing a platform with built-in safety features",
+     "Pro-code, where you choose protections but own every detail",
+     "Low-code, where global policies apply automatically",
+     "Outsourcing governance entirely to the vendor"
+    ],
+    "a": 1,
+    "why": "Pro-code is like building your own car: you decide which protections go in but are responsible for every bolt and weld."
+   },
+   {
+    "q": "Why can answering an audit request be faster on a managed low-code platform?",
+    "opts": [
+     "Auditors accept verbal assurances from makers",
+     "Low-code apps never connect to third-party systems",
+     "Vendor documentation and tenant-wide evidence can be referenced quickly",
+     "Pro-code audits are always skipped by regulators"
+    ],
+    "a": 2,
+    "why": "Vendors publish compliance evidence, such as ISO and SOC certifications, so teams can point to it instead of assembling logs from scratch."
+   },
+   {
+    "q": "What happens when low-code needs to connect to a legacy ERP with no connector?",
+    "opts": [
+     "The platform automatically builds a connector",
+     "Integration is blocked permanently by global policies",
+     "Business users simply drag in a prebuilt template",
+     "It often requires a custom API layer and developer involvement"
+    ],
+    "a": 3,
+    "why": "Without a prebuilt connector, you leave drag-and-drop territory; connecting legacy systems often requires building a custom API layer, so developers are needed."
+   }
+  ],
+  "h": "041cb61266199397"
+ }
+}

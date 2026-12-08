@@ -55,7 +55,16 @@ jobs:
           for f in data/r2_alt_state.json data/r2_alt.json.gz; do [ -f "$f" ] && git add "$f"; done   # einzeln: fehlt eine Datei, wird die andere trotzdem gesichert
           if git diff --cached --quiet; then echo "Nichts zu sichern"; exit 0; fi
           git commit -q -m "Alt-Texte: Batch gesendet $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5; do (git pull --rebase -q -X theirs && git push -q) && exit 0; sleep 5; done; exit 1
+          BR="$(git branch --show-current)"   # wie zuvor pull/push ohne Ziel: der ausgecheckte Zweig
+          for i in 1 2 3 4 5; do   # main ist sehr aktiv: pull (nur dieser Zweig) + Pruefung + push bis zu 5 Mal
+            if git pull --rebase --autostash -q -X theirs origin "$BR" && python3 tools/git_sync_check.py; then
+              git push -q origin "HEAD:$BR" && exit 0
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i*5))
+          done
+          echo "::error::Push nach 5 Versuchen abgewiesen: Alt-Texte-Stand (data/r2_alt_state.json) liegt NICHT auf $BR"; exit 1
       - name: Einsammeln
         if: inputs.mode != 'plan'
         env:
@@ -68,4 +77,13 @@ jobs:
           for f in data/r2_alt_state.json data/r2_alt.json.gz; do [ -f "$f" ] && git add "$f"; done   # einzeln: fehlt eine Datei, wird die andere trotzdem gesichert
           if git diff --cached --quiet; then echo "Nichts zu speichern"; exit 0; fi
           git commit -q -m "Alt-Texte: Ergebnisse per Haiku $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5; do (git pull --rebase -q -X theirs && git push -q) && exit 0; sleep 5; done; exit 1
+          BR="$(git branch --show-current)"   # wie zuvor pull/push ohne Ziel: der ausgecheckte Zweig
+          for i in 1 2 3 4 5; do   # main ist sehr aktiv: pull (nur dieser Zweig) + Pruefung + push bis zu 5 Mal
+            if git pull --rebase --autostash -q -X theirs origin "$BR" && python3 tools/git_sync_check.py; then
+              git push -q origin "HEAD:$BR" && exit 0
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i*5))
+          done
+          echo "::error::Push nach 5 Versuchen abgewiesen: Alt-Texte-Stand (data/r2_alt_state.json) liegt NICHT auf $BR"; exit 1

@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-29
 topics: [sensitivity-labels, oversharing, copilot-governance]
+video: 65epJ4cQxig
+video_title: "Your Sensitivity Labels Are A Lie: The Collaborative AI Silo Crisis"
+video_date: 2026-10-20
 faq:
   - q: "Do sensitivity labels fix oversharing on their own?"
     a: "Not by themselves. A label can add encryption, markings and access restrictions to a file, but it only helps where files are actually labeled. Content that is unlabeled and shared too broadly stays exposed. Labels and permission cleanup address different layers, so most tenants need both."

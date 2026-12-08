@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["worker/**", ".github/workflows/worker.yml", "data/pillar_quiz_keys.enc"]
+    paths: ["worker/**", ".github/workflows/worker.yml", "data/pillar_quiz_keys.enc", "data/course_quiz_keys.enc"]
 concurrency: { group: worker, cancel-in-progress: false }
 permissions:
   contents: write
@@ -29,7 +29,16 @@ jobs:
           if [ -n "$(git status --porcelain data/spreaker_auth.enc)" ]; then
             git config user.name "m365-site-bot"; git config user.email "actions@users.noreply.github.com"
             git add data/spreaker_auth.enc && git commit -q -m "Spreaker-Token erneuert (verschlüsselt) [skip ci]"
-            (git pull --rebase -q -X theirs || git rebase --abort) && git push -q
+            BR="$(git branch --show-current)"   # wie zuvor pull/push ohne Ziel: der ausgecheckte Zweig
+            for i in 1 2 3 4 5; do   # main ist sehr aktiv: pull (nur dieser Zweig) + Pruefung + push bis zu 5 Mal
+              if git pull --rebase --autostash -q -X theirs origin "$BR" && python3 tools/git_sync_check.py; then
+                git push -q origin "HEAD:$BR" && exit 0
+              else
+                git rebase --abort 2>/dev/null || true
+              fi
+              sleep $((i*5))
+            done
+            echo "::error::Push nach 5 Versuchen abgewiesen: erneuerter Spreaker-Token (data/spreaker_auth.enc) liegt NICHT auf $BR"; exit 1
           fi
       - name: Zugangsdaten prüfen
         run: |
@@ -115,6 +124,12 @@ jobs:
             pip install -q cryptography && python3 tools/pillar_quiz.py push
           else
             echo "Kein Lernpfad-Schluessel einzuspielen (Werkzeug, data/pillar_quiz_keys.enc oder CRON_KEY fehlt)."
+          fi
+          # Vorbereitungskurse (tools/course_quiz.py, ein Lernpfad je Kurs)
+          if [ -f tools/course_quiz.py ] && [ -f data/course_quiz_keys.enc ] && [ -n "$CRON_KEY" ]; then
+            pip install -q cryptography && python3 tools/course_quiz.py push
+          else
+            echo "Kein Kurs-Schluessel einzuspielen (data/course_quiz_keys.enc oder CRON_KEY fehlt)."
           fi
       # Das Repo ist oeffentlich: Artefakte kann jeder angemeldete GitHub-Nutzer laden. Die D1-Sicherung enthaelt personenbezogene Daten
       # (Konten, Mail-Adressen, Nachrichten, Sponsor-Anfragen) und wird deshalb nur verschluesselt hochgeladen (Secret D1_BACKUP_KEY,

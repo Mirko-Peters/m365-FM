@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-17
 topics: [power-automate, teams, power-platform]
+video: df92vMteMAs
+video_title: "Power Automate for Beginners: Stop Doing Busy Work in Teams"
+video_date: 2026-12-04
 keypoints:
   - "The Workflows app in Teams creates and manages automated workflows. Microsoft's documentation shows these flows are Power Automate flows and can also be managed in the Power Automate portal."
   - "Create one from a template or from scratch. In both cases you set a trigger and an action, fill in the required fields and select Save."

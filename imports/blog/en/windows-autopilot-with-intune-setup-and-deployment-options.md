@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-29
 topics: [windows-autopilot, intune, windows-autopilot-device-preparation, enrollment-status-page]
+video: iq_AaRW40Fg
+video_title: "Windows Autopilot Explained: Zero-Touch Deployment Guide"
+video_date: 2026-11-28
 keypoints:
   - "Autopilot transforms the OEM-installed Windows into a business-ready state, so IT does not maintain custom images and drivers per model."
   - "It needs Microsoft Entra automatic MDM enrollment, which requires Entra ID P1 or P2, plus Intune licenses assigned to users."

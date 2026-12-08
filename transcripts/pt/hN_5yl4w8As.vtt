@@ -1,0 +1,2425 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:05.580
+Bem-vindo ao podcast M365FM, onde exploramos as pessoas, ideias e tecnologias que moldam o futuro do trabalho.
+
+00:00:06.360 --> 00:00:07.840
+Uma política de conformidade realmente verifica.
+
+00:00:08.480 --> 00:00:11.540
+É segunda-feira de manhã, e o Intune bloqueou o acesso do seu notebook ao trabalho.
+
+00:00:11.960 --> 00:00:14.300
+Você não recebe nenhum aviso, apenas uma caixa de login que continua dizendo
+
+00:00:14.300 --> 00:00:17.400
+Esse guardião é a política de conformidade do Microsoft Intune,
+
+00:00:17.740 --> 00:00:21.360
+e a lista de verificação que seu dispositivo precisa passar antes que sua empresa confie dados a ele.
+
+00:00:22.000 --> 00:00:25.560
+A lista de verificação em si nunca o bloqueia, pois uma camada separada faz o bloqueio.
+
+00:00:25.560 --> 00:00:30.240
+Ao final, você saberá o que uma política de conformidade verifica, o que acontece quando um dispositivo falha,
+
+00:00:30.420 --> 00:00:31.600
+e onde o sistema todo pode errar.
+
+00:00:32.040 --> 00:00:34.960
+Esta é a versão simples, sem jargões e sem tour pelo console de administração.
+
+00:00:35.620 --> 00:00:39.180
+Uma política de conformidade é um conjunto de regras que um dispositivo precisa satisfazer,
+
+00:00:39.280 --> 00:00:40.900
+e o Intune é o serviço que faz as perguntas.
+
+00:00:41.620 --> 00:00:43.740
+Ele só as faz sobre dispositivos que gerenciam,
+
+00:00:43.780 --> 00:00:47.920
+o que significa apenas dispositivos que foram inscritos ou conectados e registrados na empresa.
+
+00:00:48.660 --> 00:00:52.020
+Para você, isso geralmente significa fazer login no aplicativo portal da empresa uma vez,
+
+00:00:52.020 --> 00:00:54.980
+ou responder a uma solicitação ou abrir o Outlook pela primeira vez em um novo telefone.
+
+00:00:55.180 --> 00:00:57.860
+Depois disso, o dispositivo entra na lista e o Intune pode começar a perguntar.
+
+00:00:58.300 --> 00:01:01.660
+O Intune verifica se o sistema operacional tem as atualizações mais recentes,
+
+00:01:01.720 --> 00:01:04.040
+se a unidade está criptografada, se há um PIN ou senha,
+
+00:01:04.540 --> 00:01:07.940
+e se alguém adulterou o dispositivo de uma forma que o fabricante nunca pretendeu.
+
+00:01:08.880 --> 00:01:10.840
+Cada resposta se transforma em um único veredito,
+
+00:01:11.060 --> 00:01:13.160
+e esse veredito é compatível ou não compatível.
+
+00:01:13.800 --> 00:01:17.220
+Esse veredito decide se seu notebook ou telefone tem permissão para acessar e-mails,
+
+00:01:17.400 --> 00:01:18.380
+teams e arquivos da empresa.
+
+00:01:18.660 --> 00:01:20.440
+Então, quando um dispositivo não atende aos requisitos,
+
+00:01:20.480 --> 00:01:22.120
+a primeira coisa que você percebe é uma lista de regras.
+
+00:01:22.480 --> 00:01:24.100
+Você percebe que sua caixa de entrada não carrega,
+
+00:01:24.100 --> 00:01:25.580
+e o Teams continua pedindo para você entrar novamente.
+
+00:01:25.880 --> 00:01:27.900
+A regra permanece invisível, mas a consequência não.
+
+00:01:28.240 --> 00:01:29.520
+As empresas não fazem isso para dificultar.
+
+00:01:30.160 --> 00:01:32.620
+Um único notebook perdido com uma unidade não criptografada
+
+00:01:32.620 --> 00:01:34.040
+pode expor registros de clientes.
+
+00:01:34.180 --> 00:01:36.500
+Uma política de conformidade é a maneira mais barata de garantir
+
+00:01:36.500 --> 00:01:38.860
+que esse notebook estava protegido antes mesmo de sair pela porta.
+
+00:01:39.480 --> 00:01:41.920
+Há uma configuração oculta no Intune que confia em dispositivos
+
+00:01:41.920 --> 00:01:43.160
+para os quais ninguém definiu uma política,
+
+00:01:43.340 --> 00:01:44.420
+e ela vem ativada por padrão.
+
+00:01:44.880 --> 00:01:45.880
+Voltaremos a isso mais tarde,
+
+00:01:45.960 --> 00:01:48.300
+pois explica grande parte da confusão que os iniciantes enfrentam.
+
+00:01:48.300 --> 00:01:50.460
+As duas metades da conformidade vindo.
+
+00:01:51.120 --> 00:01:53.840
+A primeira surpresa é que a conformidade do Intune não é uma lista única,
+
+00:01:53.980 --> 00:01:55.480
+são duas listas que compartilham o mesmo nome,
+
+00:01:55.560 --> 00:01:57.320
+e confundi-las é a maneira mais rápida de se perder.
+
+00:01:58.160 --> 00:01:59.460
+A primeira lista é de todo o tenant,
+
+00:01:59.640 --> 00:02:01.460
+e você pode pensar nela como uma regra da casa
+
+00:02:01.460 --> 00:02:02.500
+que se aplica a todos os convidados,
+
+00:02:02.580 --> 00:02:04.260
+independentemente de você ter entregue um folheto impresso aí.
+
+00:02:04.560 --> 00:02:06.040
+Duas configurações vivem lá em ambas, impõe.
+
+00:02:06.440 --> 00:02:09.120
+Uma define por quanto tempo um dispositivo pode ficar sem se reportar
+
+00:02:09.120 --> 00:02:10.500
+antes que o Intune pare de confiar nele,
+
+00:02:10.500 --> 00:02:11.880
+e o padrão é de 30 dias.
+
+00:02:12.560 --> 00:02:14.500
+A outra decide o que acontece com um dispositivo
+
+00:02:14.500 --> 00:02:15.940
+que não tem nenhuma política atribuída.
+
+00:02:16.740 --> 00:02:18.240
+Aquele padrão de um minuto atrás
+
+00:02:18.240 --> 00:02:20.300
+vive exatamente aqui nesta primeira lista,
+
+00:02:20.580 --> 00:02:22.380
+e é o que causa mais confusão.
+
+00:02:22.940 --> 00:02:24.060
+A segunda lista é que você constrói.
+
+00:02:24.380 --> 00:02:26.260
+Essas são as políticas específicas da plataforma
+
+00:02:26.260 --> 00:02:28.080
+que você atribui a grupos de pessoas ao dispositivo.
+
+00:02:28.420 --> 00:02:29.520
+O Windows tem sua própria política,
+
+00:02:30.140 --> 00:02:31.280
+iPhones e iPads têm as suas,
+
+00:02:31.940 --> 00:02:32.920
+o Android tem as suas,
+
+00:02:33.060 --> 00:02:34.620
+e macOS e Linux têm cada uma as suas.
+
+00:02:35.420 --> 00:02:36.580
+É aí que vivem as regras reais,
+
+00:02:36.580 --> 00:02:37.760
+como exigir criptografia,
+
+00:02:37.860 --> 00:02:39.720
+ou definir uma versão mínima do sistema operacional.
+
+00:02:40.280 --> 00:02:41.460
+Há também uma política integrada
+
+00:02:41.460 --> 00:02:43.140
+que todo dispositivo registrado recebe,
+
+00:02:43.140 --> 00:02:45.620
+e ela nunca aparece na sua lista de políticas personalizadas.
+
+00:02:45.940 --> 00:02:47.260
+Ela verifica silenciosamente três coisas.
+
+00:02:47.540 --> 00:02:49.700
+Primeiro, o dispositivo tem uma política de conformidade atribuída.
+
+00:02:50.140 --> 00:02:51.720
+Depois, o dispositivo tem que estar ativo
+
+00:02:51.720 --> 00:02:52.560
+e em contato com o Intune.
+
+00:02:52.960 --> 00:02:54.560
+Por fim, o usuário registrado tem que existir
+
+00:02:54.560 --> 00:02:55.440
+com uma licença válida.
+
+00:02:56.140 --> 00:02:57.440
+Essa base existe para que um dispositivo
+
+00:02:57.440 --> 00:02:58.680
+não possa ser completamente invisível.
+
+00:02:59.300 --> 00:03:00.600
+Mesmo quando ninguém cria uma política
+
+00:03:00.600 --> 00:03:02.060
+personalizada por um tablet novo,
+
+00:03:02.420 --> 00:03:03.880
+a verificação integrada ainda pergunta
+
+00:03:03.880 --> 00:03:04.580
+se ele está online,
+
+00:03:04.580 --> 00:03:06.340
+se a pessoa que o usa tem uma licença válida.
+
+00:03:07.000 --> 00:03:09.380
+Um dispositivo tem que passar nesta verificação integrada
+
+00:03:09.380 --> 00:03:11.380
+em cada política personalizada que você atribui a ele
+
+00:03:11.380 --> 00:03:12.500
+e falhar em qualquer uma delas
+
+00:03:12.500 --> 00:03:13.620
+se torna o resultado não compatível.
+
+00:03:13.940 --> 00:03:15.580
+São duas listas, mas uma base que ninguém vê,
+
+00:03:15.780 --> 00:03:16.700
+todas alimentando o veredito.
+
+00:03:17.420 --> 00:03:18.920
+Como a política pode realmente analisar?
+
+00:03:19.360 --> 00:03:20.440
+Ora, quanto às regras em si,
+
+00:03:20.480 --> 00:03:22.340
+a maioria delas parece mais técnica do que realmente é.
+
+00:03:22.580 --> 00:03:23.720
+Veja a regra do sistema operacional.
+
+00:03:24.100 --> 00:03:24.940
+Você está dizendo ao Intune,
+
+00:03:25.000 --> 00:03:26.140
+a versão mais antiga que aceitará.
+
+00:03:26.200 --> 00:03:27.300
+Então, o telefone que perdeu meses
+
+00:03:27.300 --> 00:03:28.620
+de correções de segurança é sinalizado.
+
+00:03:28.880 --> 00:03:30.300
+Existe também uma regra de jailbreak
+
+00:03:30.300 --> 00:03:31.680
+que detecta telefones e tablets
+
+00:03:31.680 --> 00:03:32.400
+que alguém desbloqueou
+
+00:03:32.400 --> 00:03:34.080
+para instalar software que o fabricante bloqueia.
+
+00:03:34.680 --> 00:03:36.300
+No Android, a mesma ideia é chamada de routing.
+
+00:03:36.820 --> 00:03:38.420
+Depois, você tem a regra de criptografia,
+
+00:03:38.520 --> 00:03:39.840
+que verifica se os dados no dispositivo
+
+00:03:39.840 --> 00:03:40.520
+estão embaralhados
+
+00:03:40.520 --> 00:03:41.880
+para que um laptop é perdido ou roubado
+
+00:03:41.880 --> 00:03:42.900
+não entregue tudo o que está nele.
+
+00:03:43.360 --> 00:03:44.360
+Uma regra de senha garante
+
+00:03:44.360 --> 00:03:46.060
+que um dispositivo não possa ficar desbloqueado
+
+00:03:46.060 --> 00:03:46.520
+sem um PIN.
+
+00:03:47.280 --> 00:03:48.380
+Se sua empresa usa software
+
+00:03:48.380 --> 00:03:49.400
+de detecção de ameaças,
+
+00:03:49.500 --> 00:03:50.680
+uma política também pode verificar
+
+00:03:50.680 --> 00:03:51.280
+o nível de risco
+
+00:03:51.280 --> 00:03:52.340
+que o telefone está reportando
+
+00:03:52.340 --> 00:03:53.240
+e um aplicativo de segurança
+
+00:03:53.240 --> 00:03:54.600
+separado do dispositivo faz o relato.
+
+00:03:54.900 --> 00:03:56.100
+Esse aplicativo encontra malware,
+
+00:03:56.200 --> 00:03:57.280
+o relatório pode mudar o veredito
+
+00:03:57.280 --> 00:03:57.760
+por conta própria.
+
+00:03:58.180 --> 00:04:00.100
+Positivos Windows possuem uma lista mais longa
+
+00:04:00.100 --> 00:04:01.200
+e vale a pena aprender os nomes,
+
+00:04:01.280 --> 00:04:02.780
+pois eles aparecem nas mensagens de erro.
+
+00:04:03.380 --> 00:04:05.020
+É a criptografia de unidade da Microsoft
+
+00:04:05.020 --> 00:04:06.660
+e uma política pode exigi-lo.
+
+00:04:06.660 --> 00:04:08.540
+A inicialização segura garante
+
+00:04:08.540 --> 00:04:09.480
+que a máquina seja iniciada
+
+00:04:09.480 --> 00:04:10.240
+em um estado confiável
+
+00:04:10.240 --> 00:04:11.120
+para que qualquer processo
+
+00:04:11.120 --> 00:04:12.160
+de inicialização adulterado
+
+00:04:12.160 --> 00:04:12.820
+seja detectado.
+
+00:04:13.300 --> 00:04:14.260
+A integridade de código
+
+00:04:14.260 --> 00:04:15.520
+confirma se os drivers e arquivos
+
+00:04:15.520 --> 00:04:16.640
+e sistema carregados na memória
+
+00:04:16.640 --> 00:04:17.580
+são autênticos e assinados.
+
+00:04:18.060 --> 00:04:18.840
+Há também um módulo
+
+00:04:18.840 --> 00:04:19.900
+de plataforma confiável,
+
+00:04:19.980 --> 00:04:20.620
+um pequeno chip
+
+00:04:20.620 --> 00:04:21.500
+que armazena as chaves
+
+00:04:21.500 --> 00:04:22.640
+que protegem o dispositivo,
+
+00:04:22.700 --> 00:04:23.400
+além de verificações
+
+00:04:23.400 --> 00:04:24.540
+de firewall ou antivírus
+
+00:04:24.540 --> 00:04:25.520
+e a pontuação de risco
+
+00:04:25.520 --> 00:04:27.000
+do dispositivo do Microsoft Defender
+
+00:04:27.000 --> 00:04:27.940
+para ponto de extremidade.
+
+00:04:28.820 --> 00:04:29.740
+Criar uma dessas políticas
+
+00:04:29.740 --> 00:04:30.820
+parece menos com programação
+
+00:04:30.820 --> 00:04:31.600
+e mais com preenchimento
+
+00:04:31.600 --> 00:04:32.160
+do formulário.
+
+00:04:32.420 --> 00:04:33.500
+Você escolhe uma plataforma
+
+00:04:33.500 --> 00:04:34.400
+e expande uma categoria
+
+00:04:34.400 --> 00:04:35.160
+e alterna uma chave
+
+00:04:35.160 --> 00:04:35.960
+para exigir ou ignorar
+
+00:04:35.960 --> 00:04:36.540
+cada configuração.
+
+00:04:36.720 --> 00:04:37.360
+Nada fica escondido
+
+00:04:37.360 --> 00:04:38.160
+atrás de uma linha de computador.
+
+00:04:38.380 --> 00:04:39.140
+A ideia principal é que
+
+00:04:39.140 --> 00:04:39.760
+nada disso funciona
+
+00:04:39.760 --> 00:04:40.780
+como um único interruptor gigante.
+
+00:04:41.140 --> 00:04:41.860
+Cada plataforma tem
+
+00:04:41.860 --> 00:04:42.540
+sua própria política
+
+00:04:42.540 --> 00:04:43.480
+e você seleciona as diretrizes
+
+00:04:43.480 --> 00:04:44.380
+que se adequam à sua organização.
+
+00:04:44.920 --> 00:04:45.820
+Tablet da recepção
+
+00:04:45.820 --> 00:04:46.800
+que nunca sai do prédio
+
+00:04:46.800 --> 00:04:48.080
+pode precisar de menos regras
+
+00:04:48.080 --> 00:04:49.180
+do que um notebook de vendas
+
+00:04:49.180 --> 00:04:50.420
+que viaja o país toda semana.
+
+00:04:51.320 --> 00:04:52.460
+Falhar em uma dessas verificações
+
+00:04:52.460 --> 00:04:53.220
+não é algo que acontece
+
+00:04:53.220 --> 00:04:53.840
+sem consequência.
+
+00:04:54.200 --> 00:04:55.020
+E essa resposta é a parte
+
+00:04:55.020 --> 00:04:56.120
+que as pessoas realmente sentem.
+
+00:04:56.440 --> 00:04:57.480
+E é...
+
+00:04:57.480 --> 00:04:58.140
+O que acontece
+
+00:04:58.140 --> 00:04:59.120
+quando um dispositivo falha?
+
+00:04:59.840 --> 00:05:00.900
+Toda política de conformidade
+
+00:05:00.900 --> 00:05:01.940
+vem com uma ação integrada
+
+00:05:01.940 --> 00:05:03.100
+que não pode ser removida.
+
+00:05:03.100 --> 00:05:04.840
+No momento em que o Intune decide
+
+00:05:04.840 --> 00:05:05.460
+que um dispositivo
+
+00:05:05.460 --> 00:05:06.260
+não está em conformidade
+
+00:05:06.260 --> 00:05:07.180
+ele marca o dispositivo
+
+00:05:07.180 --> 00:05:08.000
+como não compatível.
+
+00:05:08.460 --> 00:05:09.020
+Esse é o padrão
+
+00:05:09.020 --> 00:05:10.120
+e ele é acionado imediatamente
+
+00:05:10.120 --> 00:05:10.660
+em zero dias.
+
+00:05:11.300 --> 00:05:12.060
+Todo o resto é opcional
+
+00:05:12.060 --> 00:05:12.820
+e é aqui que você pode ser
+
+00:05:12.820 --> 00:05:13.880
+mais flexível ou mais rigoroso.
+
+00:05:14.460 --> 00:05:15.380
+Você pode enviar um e-mail
+
+00:05:15.380 --> 00:05:16.500
+ao usuário explicando o problema
+
+00:05:16.500 --> 00:05:17.840
+e o Intune pode continuar enviando
+
+00:05:17.840 --> 00:05:18.540
+conforme uma agenda
+
+00:05:18.540 --> 00:05:19.580
+até que tudo seja corrigido.
+
+00:05:20.120 --> 00:05:21.200
+Você pode enviar uma notificação
+
+00:05:21.200 --> 00:05:21.880
+para o dispositivo
+
+00:05:21.880 --> 00:05:23.040
+por meio do aplicativo do portal da empresa.
+
+00:05:23.340 --> 00:05:24.120
+Você pode até bloquear
+
+00:05:24.120 --> 00:05:25.100
+o dispositivo remotamente
+
+00:05:25.100 --> 00:05:25.960
+o que for seu uso de um pin
+
+00:05:25.960 --> 00:05:26.220
+ou 100
+
+00:05:26.220 --> 00:05:27.420
+antes que alguém possa usá-lo novamente.
+
+00:05:27.920 --> 00:05:28.820
+Esse e-mail é mais importante
+
+00:05:28.820 --> 00:05:29.180
+do que parece.
+
+00:05:29.180 --> 00:05:30.460
+Pessoas bloqueadas
+
+00:05:30.460 --> 00:05:31.160
+sem explicação
+
+00:05:31.160 --> 00:05:31.960
+pensam o pior
+
+00:05:31.960 --> 00:05:33.320
+e uma mensagem curta
+
+00:05:33.320 --> 00:05:34.340
+que aponta o problema exato
+
+00:05:34.340 --> 00:05:35.560
+transforma um chamado de suporte
+
+00:05:35.560 --> 00:05:36.660
+em uma correção de dois minutos.
+
+00:05:37.180 --> 00:05:38.580
+Depois há a ferramenta mais drástica
+
+00:05:38.580 --> 00:05:39.900
+e ela merece uma explicação cuidadosa.
+
+00:05:40.200 --> 00:05:41.000
+Uma política para adicionar
+
+00:05:41.000 --> 00:05:41.460
+um dispositivo
+
+00:05:41.460 --> 00:05:42.120
+a uma lista de exclusão.
+
+00:05:42.660 --> 00:05:43.360
+Excluir, retire
+
+00:05:43.360 --> 00:05:44.100
+parece dramático
+
+00:05:44.100 --> 00:05:44.680
+e é porque remove
+
+00:05:44.680 --> 00:05:45.640
+todos os dados da empresa
+
+00:05:45.640 --> 00:05:46.240
+do dispositivo
+
+00:05:46.240 --> 00:05:46.960
+e remove totalmente
+
+00:05:46.960 --> 00:05:48.000
+o dispositivo do gerenciamento
+
+00:05:48.000 --> 00:05:48.380
+do Intune.
+
+00:05:49.020 --> 00:05:49.620
+Ponto positivo
+
+00:05:49.620 --> 00:05:50.360
+é que isso nunca acontece
+
+00:05:50.360 --> 00:05:51.000
+por conta própria.
+
+00:05:51.440 --> 00:05:52.060
+Um administrador
+
+00:05:52.060 --> 00:05:52.940
+precisa abrir essa lista
+
+00:05:52.940 --> 00:05:53.940
+e confirmar a exclusão
+
+00:05:53.940 --> 00:05:55.080
+seja de um dispositivo
+
+00:05:55.080 --> 00:05:55.680
+ou de todos eles
+
+00:05:55.680 --> 00:05:56.900
+antes que qualquer coisa seja pagada.
+
+00:05:57.320 --> 00:05:58.160
+A parte mais amigável
+
+00:05:58.160 --> 00:05:58.940
+é o período de carinho.
+
+00:05:59.500 --> 00:06:00.640
+Cada ação pode ser agendada
+
+00:06:00.640 --> 00:06:01.460
+por um número de dias
+
+00:06:01.460 --> 00:06:02.820
+após a falha do dispositivo
+
+00:06:02.820 --> 00:06:03.700
+e esse número pode variar
+
+00:06:03.700 --> 00:06:06.500
+de zero até...
+
+00:06:06.500 --> 00:06:07.240
+Se você definiu o e-mail
+
+00:06:07.240 --> 00:06:07.740
+para o dia 2
+
+00:06:07.740 --> 00:06:08.620
+e o bloqueio para o dia 7
+
+00:06:08.620 --> 00:06:09.760
+as pessoas têm uma chance real
+
+00:06:09.760 --> 00:06:10.480
+de resolver o problema
+
+00:06:10.480 --> 00:06:11.420
+antes que algo aconteça.
+
+00:06:12.400 --> 00:06:13.500
+Portanto, a lista de verificação
+
+00:06:13.500 --> 00:06:14.100
+faz a pergunta
+
+00:06:14.100 --> 00:06:15.080
+e essas ações decidem
+
+00:06:15.080 --> 00:06:15.980
+o impacto da resposta.
+
+00:06:17.160 --> 00:06:18.080
+A política não bloqueia ninguém.
+
+00:06:19.020 --> 00:06:20.180
+Agora, a reviravolta
+
+00:06:20.180 --> 00:06:21.380
+que confunde quase todo iniciante.
+
+00:06:21.940 --> 00:06:22.940
+Uma política de conformidade
+
+00:06:22.940 --> 00:06:23.800
+nunca bloqueia seu acesso
+
+00:06:23.800 --> 00:06:24.340
+por conta própria.
+
+00:06:24.900 --> 00:06:25.800
+Ela produz um veredito
+
+00:06:25.800 --> 00:06:26.680
+e outra coisa age
+
+00:06:26.680 --> 00:06:27.520
+com base nesse veredito.
+
+00:06:27.940 --> 00:06:28.580
+Esse algo é chamado
+
+00:06:28.580 --> 00:06:29.460
+de acesso condicional.
+
+00:06:30.120 --> 00:06:30.720
+Imagine um prédio
+
+00:06:30.720 --> 00:06:31.600
+com uma lista de verificação
+
+00:06:31.600 --> 00:06:32.080
+na recepção
+
+00:06:32.080 --> 00:06:32.820
+e segurança na porta.
+
+00:06:33.420 --> 00:06:34.120
+Intune cria a lista
+
+00:06:34.120 --> 00:06:35.160
+de verificação e analisa
+
+00:06:35.160 --> 00:06:35.920
+e o acesso condicional
+
+00:06:35.920 --> 00:06:36.420
+à segurança.
+
+00:06:36.940 --> 00:06:38.160
+O segurança analisa o veredito
+
+00:06:38.160 --> 00:06:38.900
+e decide se permite
+
+00:06:38.900 --> 00:06:39.560
+que o dispositivo
+
+00:06:39.560 --> 00:06:40.220
+acesse e-mail,
+
+00:06:40.380 --> 00:06:41.100
+Teams, SharePoint
+
+00:06:41.100 --> 00:06:42.000
+e o restante
+
+00:06:42.000 --> 00:06:42.940
+dos recursos da empresa.
+
+00:06:43.400 --> 00:06:44.180
+A lista de verificação
+
+00:06:44.180 --> 00:06:45.080
+sozinha não pode impedir
+
+00:06:45.080 --> 00:06:45.440
+sua entrada
+
+00:06:45.440 --> 00:06:46.180
+e o segurança sozinha
+
+00:06:46.180 --> 00:06:46.960
+não tem nada para verificar
+
+00:06:46.960 --> 00:06:47.440
+então você precisa
+
+00:06:47.440 --> 00:06:48.340
+de ambos para o sistema funcionar.
+
+00:06:48.700 --> 00:06:49.700
+Há um detalhe de licenciamento
+
+00:06:49.700 --> 00:06:50.440
+que vale a pena conhecer
+
+00:06:50.440 --> 00:06:51.120
+pois ele costuma pegar
+
+00:06:51.120 --> 00:06:51.800
+as pessoas de surpresa.
+
+00:06:52.320 --> 00:06:53.080
+O acesso condicional
+
+00:06:53.080 --> 00:06:54.200
+é um recurso do Microsoft
+
+00:06:54.200 --> 00:06:54.660
+EntraID
+
+00:06:54.660 --> 00:06:55.540
+que é o serviço de nuvem
+
+00:06:55.540 --> 00:06:56.740
+da Microsoft para a identidade
+
+00:06:56.740 --> 00:06:58.140
+e o salo requer uma licença
+
+00:06:58.140 --> 00:06:59.420
+EntraID P1 ou P2.
+
+00:07:00.660 --> 00:07:01.420
+Conformidade do Intune
+
+00:07:01.420 --> 00:07:02.520
+por si só não requer
+
+00:07:02.520 --> 00:07:03.220
+o EntraID.
+
+00:07:03.900 --> 00:07:04.420
+Isso significa
+
+00:07:04.420 --> 00:07:05.440
+que é perfeitamente possível
+
+00:07:05.440 --> 00:07:06.480
+criar um conjunto cuidadoso
+
+00:07:06.480 --> 00:07:07.480
+de políticas de conformidade
+
+00:07:07.480 --> 00:07:08.420
+e não ter nada que as aplique
+
+00:07:08.420 --> 00:07:08.880
+porque o segurança
+
+00:07:08.880 --> 00:07:09.660
+nunca foi contratado.
+
+00:07:10.080 --> 00:07:10.840
+Sem um acesso condicional
+
+00:07:10.840 --> 00:07:11.840
+a uma política de conformidade
+
+00:07:11.840 --> 00:07:12.340
+é na verdade
+
+00:07:12.340 --> 00:07:13.580
+apenas um boletim informativo.
+
+00:07:14.060 --> 00:07:15.200
+Ela indica quais dispositivos
+
+00:07:15.200 --> 00:07:15.780
+estão íntegros
+
+00:07:15.780 --> 00:07:16.400
+e quais não estão
+
+00:07:16.400 --> 00:07:17.360
+e pode enviar e-mails
+
+00:07:17.360 --> 00:07:18.400
+para quem precisa corrigir algo
+
+00:07:18.400 --> 00:07:19.080
+mas não pode impedir
+
+00:07:19.080 --> 00:07:20.060
+que um dispositivo com problemas
+
+00:07:20.060 --> 00:07:21.040
+abra sua caixa de entrada.
+
+00:07:21.040 --> 00:07:22.560
+É por isso que duas equipes
+
+00:07:22.560 --> 00:07:23.540
+podem criar políticas
+
+00:07:23.540 --> 00:07:24.240
+quase idênticas
+
+00:07:24.240 --> 00:07:24.920
+e obter resultados
+
+00:07:24.920 --> 00:07:25.820
+completamente diferentes.
+
+00:07:26.500 --> 00:07:26.860
+Uma delas
+
+00:07:26.860 --> 00:07:27.580
+contratou o segurança
+
+00:07:27.580 --> 00:07:27.940
+e a outra
+
+00:07:27.940 --> 00:07:28.780
+apenas escreve a verificação.
+
+00:07:29.360 --> 00:07:30.220
+Existe um segundo estilo
+
+00:07:30.220 --> 00:07:30.920
+de acesso condicional
+
+00:07:30.920 --> 00:07:31.760
+que vale a pena conhecer.
+
+00:07:32.240 --> 00:07:33.160
+As verificações baseadas
+
+00:07:33.160 --> 00:07:33.740
+em dispositivo
+
+00:07:33.740 --> 00:07:34.880
+pressupõem que todo dispositivo
+
+00:07:34.880 --> 00:07:35.380
+é gerenciado
+
+00:07:35.380 --> 00:07:35.880
+o que funciona bem
+
+00:07:35.880 --> 00:07:36.200
+para o laptop.
+
+00:07:36.660 --> 00:07:37.640
+As verificações baseadas
+
+00:07:37.640 --> 00:07:38.100
+em aplicativo
+
+00:07:38.100 --> 00:07:39.160
+protegem apenas o aplicativo
+
+00:07:39.160 --> 00:07:39.740
+que é como as empresas
+
+00:07:39.740 --> 00:07:40.760
+lidam com telefones pessoais
+
+00:07:40.760 --> 00:07:41.420
+que as pessoas não querem
+
+00:07:41.420 --> 00:07:42.300
+que sejam totalmente gerenciados.
+
+00:07:42.560 --> 00:07:43.240
+É o mesmo segurança
+
+00:07:43.240 --> 00:07:44.360
+posicionado em uma porta diferente.
+
+00:07:44.860 --> 00:07:45.940
+Quando os dois trabalham juntos
+
+00:07:45.940 --> 00:07:46.720
+o fluxo é simples.
+
+00:07:47.360 --> 00:07:48.260
+O dispositivo relata
+
+00:07:48.260 --> 00:07:48.960
+sua integridade
+
+00:07:48.960 --> 00:07:49.340
+é o Intune
+
+00:07:49.340 --> 00:07:50.020
+e o Intune repassa
+
+00:07:50.020 --> 00:07:50.440
+esse status
+
+00:07:50.440 --> 00:07:50.940
+para o EntraID.
+
+00:07:51.700 --> 00:07:52.660
+Se a política de acesso
+
+00:07:52.660 --> 00:07:53.260
+condicional diz
+
+00:07:53.260 --> 00:07:53.840
+que um dispositivo
+
+00:07:53.840 --> 00:07:54.460
+deve ser marcado
+
+00:07:54.460 --> 00:07:55.100
+como compatível
+
+00:07:55.100 --> 00:07:55.720
+então o dispositivo
+
+00:07:55.720 --> 00:07:56.300
+IntegroEntra
+
+00:07:56.300 --> 00:07:56.780
+e um dispositivo
+
+00:07:56.780 --> 00:07:57.620
+com problemas é impedido.
+
+00:07:58.020 --> 00:07:58.840
+O mesmo dispositivo
+
+00:07:58.840 --> 00:07:59.380
+é a mesma pessoa
+
+00:07:59.380 --> 00:08:00.220
+e a mesma caixa de entrada
+
+00:08:00.220 --> 00:08:01.000
+e a única coisa
+
+00:08:01.000 --> 00:08:01.260
+que mudou
+
+00:08:01.260 --> 00:08:01.960
+foi o veredito.
+
+00:08:02.660 --> 00:08:03.320
+Esse é o verdadeiro
+
+00:08:03.320 --> 00:08:04.040
+ponto de controle
+
+00:08:04.040 --> 00:08:04.640
+e ele vive
+
+00:08:04.640 --> 00:08:05.520
+a um passo da política
+
+00:08:05.520 --> 00:08:06.540
+da qual todos falam.
+
+00:08:08.120 --> 00:08:08.740
+Uma manhã comum
+
+00:08:08.740 --> 00:08:09.360
+para um notebook
+
+00:08:09.360 --> 00:08:10.160
+e não conformidade.
+
+00:08:10.620 --> 00:08:11.360
+Não tornar isso concreto
+
+00:08:11.360 --> 00:08:12.420
+porque é na versão abstrata
+
+00:08:12.420 --> 00:08:13.580
+que as pessoas se perdem.
+
+00:08:14.240 --> 00:08:14.880
+Imagine uma gerente
+
+00:08:14.880 --> 00:08:15.240
+de marketing
+
+00:08:15.240 --> 00:08:15.760
+chamada Dana.
+
+00:08:15.760 --> 00:08:17.120
+Dana abre seu notebook
+
+00:08:17.120 --> 00:08:17.520
+de trabalho
+
+00:08:17.520 --> 00:08:18.220
+em uma terça-feira
+
+00:08:18.220 --> 00:08:18.660
+e o Outlook
+
+00:08:18.660 --> 00:08:19.460
+se recusa a conectar.
+
+00:08:19.800 --> 00:08:20.400
+O Teams apresenta
+
+00:08:20.400 --> 00:08:20.940
+o meu bloqueio.
+
+00:08:21.420 --> 00:08:22.360
+O notebook funciona bem
+
+00:08:22.360 --> 00:08:23.040
+para tudo o resto
+
+00:08:23.040 --> 00:08:24.480
+o que torna tudo mais confuso
+
+00:08:24.480 --> 00:08:25.040
+não menos.
+
+00:08:25.920 --> 00:08:26.620
+Dana assume que a rede
+
+00:08:26.620 --> 00:08:27.200
+está fora do ar
+
+00:08:27.200 --> 00:08:28.320
+mas a rede está funcionando bem.
+
+00:08:29.100 --> 00:08:29.900
+O que aconteceu de fato
+
+00:08:29.900 --> 00:08:30.480
+é que uma atualização
+
+00:08:30.480 --> 00:08:30.980
+de segurança
+
+00:08:30.980 --> 00:08:31.900
+na política de conformidade
+
+00:08:31.900 --> 00:08:32.720
+chegou durante a noite.
+
+00:08:33.380 --> 00:08:33.980
+O notebook dela
+
+00:08:33.980 --> 00:08:34.500
+ainda executava
+
+00:08:34.500 --> 00:08:35.480
+uma versão antiga do Windows
+
+00:08:35.480 --> 00:08:36.480
+então agora ele não atinge
+
+00:08:36.480 --> 00:08:37.160
+o requisito mínimo.
+
+00:08:38.160 --> 00:08:38.860
+O veredito mudou
+
+00:08:38.860 --> 00:08:39.700
+para não conforme
+
+00:08:39.700 --> 00:08:40.560
+e o acesso condicional
+
+00:08:40.560 --> 00:08:41.280
+fez seu trabalho.
+
+00:08:41.960 --> 00:08:42.380
+Sem e-mail,
+
+00:08:42.480 --> 00:08:42.860
+sem Teams
+
+00:08:42.860 --> 00:08:43.400
+e sem arquivos
+
+00:08:43.400 --> 00:08:44.060
+até que o dispositivo
+
+00:08:44.060 --> 00:08:45.060
+esteja saudável novamente.
+
+00:08:45.760 --> 00:08:46.440
+silenciosa que o problema.
+
+00:08:47.000 --> 00:08:47.940
+Dana abre o aplicativo
+
+00:08:47.940 --> 00:08:48.680
+do portal da empresa
+
+00:08:48.680 --> 00:08:49.880
+aquele pequeno aplicativo auxiliar
+
+00:08:49.880 --> 00:08:50.760
+que conecta o dispositivo
+
+00:08:50.760 --> 00:08:51.260
+dela acompanha.
+
+00:08:51.720 --> 00:08:52.380
+Ele explica porque
+
+00:08:52.380 --> 00:08:52.940
+ela está bloqueada
+
+00:08:52.940 --> 00:08:53.700
+em linguagem simples
+
+00:08:53.700 --> 00:08:54.580
+e indica a atualização.
+
+00:08:55.160 --> 00:08:55.720
+Ela instala
+
+00:08:55.720 --> 00:08:56.460
+o notebook que faz
+
+00:08:56.460 --> 00:08:57.200
+o check-in com o Intune
+
+00:08:57.200 --> 00:08:58.480
+e o acesso retorna.
+
+00:08:59.520 --> 00:09:00.400
+O detalhe honesto
+
+00:09:00.400 --> 00:09:00.880
+é que o check-in
+
+00:09:00.880 --> 00:09:01.760
+não acontece no instante
+
+00:09:01.760 --> 00:09:02.700
+em que ela clica em atualizar.
+
+00:09:03.220 --> 00:09:03.940
+O Intune reconhece
+
+00:09:03.940 --> 00:09:04.780
+o estado do dispositivo
+
+00:09:04.780 --> 00:09:05.560
+quando ele faz o check-in
+
+00:09:05.560 --> 00:09:06.560
+e o relatório que o administrador
+
+00:09:06.560 --> 00:09:07.580
+vê reflete o último check-in
+
+00:09:07.580 --> 00:09:08.200
+no momento atual.
+
+00:09:08.940 --> 00:09:09.800
+A Microsoft observa
+
+00:09:09.800 --> 00:09:10.540
+que quando um dispositivo
+
+00:09:10.540 --> 00:09:10.940
+está online
+
+00:09:10.940 --> 00:09:12.080
+pode levar até 24 horas
+
+00:09:12.080 --> 00:09:12.460
+para aparecer
+
+00:09:12.460 --> 00:09:13.380
+em um relatório de política.
+
+00:09:13.880 --> 00:09:14.300
+Na prática
+
+00:09:14.300 --> 00:09:15.140
+geralmente é mais rápido
+
+00:09:15.140 --> 00:09:16.140
+mas o ponto permanece.
+
+00:09:16.560 --> 00:09:17.420
+Conformidade é um retrato
+
+00:09:17.420 --> 00:09:18.340
+não uma transmissão ao vivo.
+
+00:09:18.660 --> 00:09:19.360
+Existe um segundo detalhe
+
+00:09:19.360 --> 00:09:20.220
+em máquinas compartilhadas.
+
+00:09:20.560 --> 00:09:21.440
+Um relatório mostra
+
+00:09:21.440 --> 00:09:22.340
+o estado de conformidade
+
+00:09:22.340 --> 00:09:23.100
+do último usuário
+
+00:09:23.100 --> 00:09:23.700
+que fez check-in
+
+00:09:23.700 --> 00:09:25.020
+então um notebook compartilhado
+
+00:09:25.020 --> 00:09:25.900
+pode reportar o status
+
+00:09:25.900 --> 00:09:26.340
+de uma pessoa
+
+00:09:26.340 --> 00:09:27.420
+enquanto outra o utiliza.
+
+00:09:27.880 --> 00:09:28.340
+Se você já viu
+
+00:09:28.340 --> 00:09:28.860
+um dispositivo
+
+00:09:28.860 --> 00:09:29.800
+que parece estar bem para você
+
+00:09:29.800 --> 00:09:31.080
+mas incorreto para ter esse
+
+00:09:31.080 --> 00:09:31.880
+costuma ser o motivo.
+
+00:09:32.900 --> 00:09:33.520
+Os erros que as pessoas
+
+00:09:33.520 --> 00:09:34.080
+cometem primeiro.
+
+00:09:34.600 --> 00:09:35.440
+Quase todos cometem
+
+00:09:35.440 --> 00:09:36.340
+a mesma lista de erros
+
+00:09:36.340 --> 00:09:37.400
+com a conformidade do Intune
+
+00:09:37.400 --> 00:09:38.640
+por isso vale a pena nomeá-los
+
+00:09:38.640 --> 00:09:39.760
+antes que você tropece em um.
+
+00:09:39.760 --> 00:09:41.440
+É aquela configuração padrão
+
+00:09:41.440 --> 00:09:42.400
+que destacamos anteriormente.
+
+00:09:42.860 --> 00:09:43.280
+Por padrão
+
+00:09:43.280 --> 00:09:44.360
+Intune marca dispositivos
+
+00:09:44.360 --> 00:09:45.480
+sem política de conformidade
+
+00:09:45.480 --> 00:09:46.900
+atribuída como conforme.
+
+00:09:46.980 --> 00:09:47.800
+Isso funciona ao contrário
+
+00:09:47.800 --> 00:09:48.780
+do que a maioria das pessoas assume
+
+00:09:48.780 --> 00:09:49.740
+então vale a pena ler duas vezes.
+
+00:09:50.220 --> 00:09:50.780
+Um dispositivo
+
+00:09:50.780 --> 00:09:51.500
+para o qual ninguém definiu
+
+00:09:51.500 --> 00:09:52.120
+uma única regra
+
+00:09:52.120 --> 00:09:53.060
+é tratado como se estivesse tudo.
+
+00:09:53.680 --> 00:09:54.640
+A Microsoft recomenda
+
+00:09:54.640 --> 00:09:55.680
+alterar essa configuração
+
+00:09:55.680 --> 00:09:56.380
+para não conforme
+
+00:09:56.380 --> 00:09:57.160
+ao usar acesso condicional
+
+00:09:57.160 --> 00:09:57.980
+para que dispositivos
+
+00:09:57.980 --> 00:09:58.620
+não gerenciados
+
+00:09:58.620 --> 00:09:59.400
+não entrem livremente.
+
+00:10:00.120 --> 00:10:00.700
+O segundo erro
+
+00:10:00.700 --> 00:10:01.600
+é tratar uma pontuação
+
+00:10:01.600 --> 00:10:02.440
+provada como prova
+
+00:10:02.440 --> 00:10:03.460
+de que um dispositivo está seguro.
+
+00:10:03.960 --> 00:10:04.900
+Uma política de conformidade
+
+00:10:04.900 --> 00:10:05.800
+é uma lista de verificação
+
+00:10:05.800 --> 00:10:06.540
+e uma lista de verificação
+
+00:10:06.540 --> 00:10:07.340
+só conhece as perguntas
+
+00:10:07.340 --> 00:10:07.720
+que você fez.
+
+00:10:07.720 --> 00:10:09.080
+Um dispositivo pode atender
+
+00:10:09.080 --> 00:10:09.960
+a todos os requisitos
+
+00:10:09.960 --> 00:10:10.860
+sem ainda estar comprometido
+
+00:10:10.860 --> 00:10:11.560
+de formas que a política
+
+00:10:11.560 --> 00:10:12.240
+nunca prevê ficar.
+
+00:10:12.480 --> 00:10:13.640
+A conformidade reduz o risco
+
+00:10:13.640 --> 00:10:14.140
+não o elimina
+
+00:10:14.140 --> 00:10:14.960
+e acredita no contrário
+
+00:10:14.960 --> 00:10:16.120
+que gera surpresas agradáveis.
+
+00:10:16.620 --> 00:10:17.180
+O terceiro erro
+
+00:10:17.180 --> 00:10:17.800
+é ir longe demais
+
+00:10:17.800 --> 00:10:18.800
+em qualquer uma das direções.
+
+00:10:19.440 --> 00:10:20.260
+Se você define regras
+
+00:10:20.260 --> 00:10:20.980
+muito flexíveis
+
+00:10:20.980 --> 00:10:21.880
+que não te ato de segurança
+
+00:10:21.880 --> 00:10:22.760
+que não impede nada.
+
+00:10:23.480 --> 00:10:24.640
+Se as define rígidas demais
+
+00:10:24.640 --> 00:10:25.800
+você bloqueia metade da empresa
+
+00:10:25.800 --> 00:10:26.500
+em uma segunda-feira
+
+00:10:26.500 --> 00:10:27.360
+o que é um caminho rápido
+
+00:10:27.360 --> 00:10:28.280
+para perder a confiança
+
+00:10:28.280 --> 00:10:29.080
+que tenta proteger.
+
+00:10:29.900 --> 00:10:30.620
+Boas políticas começam
+
+00:10:30.620 --> 00:10:31.300
+pequenas e crescem.
+
+00:10:31.820 --> 00:10:32.120
+O último
+
+00:10:32.120 --> 00:10:33.140
+é uma armadilha silenciosa
+
+00:10:33.140 --> 00:10:33.800
+com nome entediante.
+
+00:10:34.320 --> 00:10:35.580
+Quando uma política de conformidade
+
+00:10:35.580 --> 00:10:36.660
+e uma política de configuração
+
+00:10:36.660 --> 00:10:37.800
+de dispositivo discordam
+
+00:10:37.800 --> 00:10:38.740
+a de conformidade vence
+
+00:10:38.740 --> 00:10:39.380
+mesmo que a outra
+
+00:10:39.380 --> 00:10:40.220
+seja mais rigorosa.
+
+00:10:40.700 --> 00:10:41.000
+Portanto,
+
+00:10:41.080 --> 00:10:41.580
+uma regra antiga
+
+00:10:41.580 --> 00:10:42.640
+na sua política de conformidade
+
+00:10:42.640 --> 00:10:43.540
+pode silenciosamente
+
+00:10:43.540 --> 00:10:44.540
+substituir uma configuração
+
+00:10:44.540 --> 00:10:45.100
+nova mais rígida
+
+00:10:45.100 --> 00:10:45.460
+em outro lugar.
+
+00:10:45.720 --> 00:10:46.520
+Se algo se recusa
+
+00:10:46.520 --> 00:10:47.100
+a se comportar
+
+00:10:47.100 --> 00:10:47.960
+como você configurou
+
+00:10:47.960 --> 00:10:48.660
+esse conflito
+
+00:10:48.660 --> 00:10:49.140
+é um bom lugar
+
+00:10:49.140 --> 00:10:49.860
+para começar a procurar.
+
+00:10:50.240 --> 00:10:50.840
+Há mais um erro
+
+00:10:50.840 --> 00:10:51.320
+que ataca
+
+00:10:51.320 --> 00:10:52.500
+no pior momento possível.
+
+00:10:53.320 --> 00:10:53.820
+Se toda a conta
+
+00:10:53.820 --> 00:10:54.400
+de administradores
+
+00:10:54.400 --> 00:10:54.940
+estiver coberta
+
+00:10:54.940 --> 00:10:55.940
+pela política mais rígida
+
+00:10:55.940 --> 00:10:56.600
+e algo der errado
+
+00:10:56.600 --> 00:10:57.260
+com a própria política
+
+00:10:57.260 --> 00:10:57.880
+ninguém conseguirá
+
+00:10:57.880 --> 00:10:58.740
+acessar para corrigir
+
+00:10:58.740 --> 00:11:00.120
+a maioria das equipes
+
+00:11:00.120 --> 00:11:00.680
+mantém uma conta
+
+00:11:00.680 --> 00:11:01.200
+de emergência
+
+00:11:01.200 --> 00:11:01.960
+fora das regras
+
+00:11:01.960 --> 00:11:02.860
+e atesta o propósito.
+
+00:11:03.720 --> 00:11:04.020
+Os limites
+
+00:11:04.020 --> 00:11:04.560
+que ninguém menciona.
+
+00:11:05.120 --> 00:11:05.980
+Políticas de conformidade
+
+00:11:05.980 --> 00:11:06.480
+fazem muito
+
+00:11:06.480 --> 00:11:06.840
+e é justo
+
+00:11:06.840 --> 00:11:07.220
+se honesto
+
+00:11:07.220 --> 00:11:07.780
+sobre onde elas paga.
+
+00:11:08.260 --> 00:11:08.780
+O maior limite
+
+00:11:08.780 --> 00:11:09.100
+é o tempo.
+
+00:11:09.660 --> 00:11:10.400
+Nada aqui é instantâneo.
+
+00:11:10.820 --> 00:11:11.900
+O status de um dispositivo
+
+00:11:11.900 --> 00:11:12.380
+é o que o Intune
+
+00:11:12.380 --> 00:11:13.020
+ouviu por último
+
+00:11:13.020 --> 00:11:13.660
+e um relatório
+
+00:11:13.660 --> 00:11:14.200
+pode estar horas
+
+00:11:14.200 --> 00:11:14.620
+atrasado
+
+00:11:14.620 --> 00:11:15.340
+em relação à realidade.
+
+00:11:16.080 --> 00:11:16.680
+Essa lacuna
+
+00:11:16.680 --> 00:11:17.160
+é o motivo
+
+00:11:17.160 --> 00:11:17.960
+pelo qual um usuário
+
+00:11:17.960 --> 00:11:18.600
+pode consertar
+
+00:11:18.600 --> 00:11:19.060
+seu laptop
+
+00:11:19.060 --> 00:11:19.840
+e ainda ficar bloqueado
+
+00:11:19.840 --> 00:11:20.240
+por um tempo
+
+00:11:20.240 --> 00:11:21.040
+e porque um administrador
+
+00:11:21.040 --> 00:11:21.860
+pode ver um dispositivo
+
+00:11:21.860 --> 00:11:22.240
+como ok
+
+00:11:22.240 --> 00:11:22.900
+quando ele não está mais.
+
+00:11:23.580 --> 00:11:24.760
+Se você espera tempo real
+
+00:11:24.760 --> 00:11:25.820
+gastará muita energia
+
+00:11:25.820 --> 00:11:26.580
+ficando frustrado.
+
+00:11:27.120 --> 00:11:27.660
+O segundo limite
+
+00:11:27.660 --> 00:11:28.540
+é uma válvula de segurança
+
+00:11:28.540 --> 00:11:29.520
+que se torna um ponto cego.
+
+00:11:30.100 --> 00:11:30.920
+Quando uma configuração
+
+00:11:30.920 --> 00:11:32.020
+não pode ser avaliada
+
+00:11:32.020 --> 00:11:32.880
+e relata um erro
+
+00:11:32.880 --> 00:11:33.520
+o Intune mantém
+
+00:11:33.520 --> 00:11:34.360
+o estado de conformidade
+
+00:11:34.360 --> 00:11:35.340
+anterior do dispositivo
+
+00:11:35.340 --> 00:11:36.080
+por até sete dias
+
+00:11:36.080 --> 00:11:36.520
+antes de mudar
+
+00:11:36.520 --> 00:11:37.180
+para não conforme.
+
+00:11:37.300 --> 00:11:38.120
+Isso serve para proteger
+
+00:11:38.120 --> 00:11:39.000
+as pessoas de alarmes falsas
+
+00:11:39.000 --> 00:11:39.520
+durante uma folha T.
+
+00:11:40.040 --> 00:11:40.620
+Também significa
+
+00:11:40.620 --> 00:11:41.180
+que um dispositivo
+
+00:11:41.180 --> 00:11:41.960
+pode manter um veredito
+
+00:11:41.960 --> 00:11:42.480
+de saúde e saúde
+
+00:11:42.480 --> 00:11:43.120
+defasado por não.
+
+00:11:43.720 --> 00:11:44.380
+O terceiro limite
+
+00:11:44.380 --> 00:11:45.020
+aparece no momento
+
+00:11:45.020 --> 00:11:45.920
+em que você deseja verificar
+
+00:11:45.920 --> 00:11:46.420
+algo que o Intune
+
+00:11:46.420 --> 00:11:47.300
+oferece nativamente.
+
+00:11:47.980 --> 00:11:48.640
+Você pode escrever
+
+00:11:48.640 --> 00:11:49.760
+regras personalizadas
+
+00:11:49.760 --> 00:11:50.360
+mas isso significa
+
+00:11:50.360 --> 00:11:51.240
+um arquivo de regras
+
+00:11:51.240 --> 00:11:52.260
+e um script de detecção
+
+00:11:52.260 --> 00:11:53.020
+e a saída do script
+
+00:11:53.020 --> 00:11:53.840
+é limitado do script
+
+00:11:53.840 --> 00:11:54.280
+e é limitado
+
+00:11:54.280 --> 00:11:55.460
+a 2.048 caracteres.
+
+00:11:56.320 --> 00:11:57.180
+Se você acumular
+
+00:11:57.180 --> 00:11:58.460
+muitas regras personalizadas
+
+00:11:58.460 --> 00:11:59.440
+a saída é cortada
+
+00:11:59.440 --> 00:12:00.180
+o que interrompe
+
+00:12:00.180 --> 00:12:01.060
+toda a avaliação.
+
+00:12:01.540 --> 00:12:01.960
+O último limite
+
+00:12:01.960 --> 00:12:02.540
+é um alvo em movimento.
+
+00:12:03.020 --> 00:12:03.580
+Uma das opções
+
+00:12:03.580 --> 00:12:04.140
+mais antigas
+
+00:12:04.140 --> 00:12:05.000
+de gerenciamento Android
+
+00:12:05.000 --> 00:12:05.940
+chamada administrador
+
+00:12:05.940 --> 00:12:06.520
+dispositivo
+
+00:12:06.520 --> 00:12:07.220
+foi descontinuada
+
+00:12:07.220 --> 00:12:08.060
+e não está mais disponível
+
+00:12:08.060 --> 00:12:08.580
+em dispositivos
+
+00:12:08.580 --> 00:12:08.960
+com acesso
+
+00:12:08.960 --> 00:12:09.680
+aos serviços móveis
+
+00:12:09.680 --> 00:12:10.040
+do Google.
+
+00:12:10.640 --> 00:12:11.460
+Muitos guias antigos
+
+00:12:11.460 --> 00:12:11.900
+ainda orientam
+
+00:12:11.900 --> 00:12:12.640
+os iniciantes sobre ele.
+
+00:12:13.340 --> 00:12:14.240
+Se você seguir um deles
+
+00:12:14.240 --> 00:12:15.160
+passará a tarde atrás
+
+00:12:15.160 --> 00:12:16.520
+de algo que não existe mais.
+
+00:12:17.140 --> 00:12:17.700
+Há mais uma lacuna
+
+00:12:17.700 --> 00:12:18.380
+que vale a pena mencionar.
+
+00:12:18.700 --> 00:12:19.240
+A conformidade
+
+00:12:19.240 --> 00:12:20.140
+só alcança dispositivos
+
+00:12:20.140 --> 00:12:20.800
+gerenciados pelo link.
+
+00:12:21.280 --> 00:12:22.020
+Um celular pessoal
+
+00:12:22.020 --> 00:12:22.800
+usado para verificar
+
+00:12:22.800 --> 00:12:23.440
+e-mails de trabalho
+
+00:12:23.440 --> 00:12:24.080
+pelo navegador
+
+00:12:24.080 --> 00:12:25.000
+sem nunca se registrar
+
+00:12:25.000 --> 00:12:25.780
+pode ficar totalmente
+
+00:12:25.780 --> 00:12:26.680
+fora desse sistema.
+
+00:12:27.540 --> 00:12:28.100
+É exatamente por isso
+
+00:12:28.100 --> 00:12:28.860
+que as proteções baseadas
+
+00:12:28.860 --> 00:12:29.380
+em aplicativos
+
+00:12:29.380 --> 00:12:30.300
+existem como uma segunda linha.
+
+00:12:30.760 --> 00:12:31.360
+Nada disso torna
+
+00:12:31.360 --> 00:12:32.260
+as políticas de conformidade
+
+00:12:32.260 --> 00:12:32.620
+uma má ideia.
+
+00:12:32.940 --> 00:12:33.520
+Significa apenas
+
+00:12:33.520 --> 00:12:33.940
+que o sistema
+
+00:12:33.940 --> 00:12:34.860
+é uma ferramenta com limites.
+
+00:12:34.980 --> 00:12:35.840
+Conhecê-los é como você
+
+00:12:35.840 --> 00:12:36.380
+utiliza bem.
+
+00:12:37.260 --> 00:12:38.140
+Onde isso se encaixa
+
+00:12:38.140 --> 00:12:40.120
+no Microsoft 365 e Azure
+
+00:12:40.120 --> 00:12:41.360
+tudo vive no seu mundo
+
+00:12:41.360 --> 00:12:41.800
+Microsoft
+
+00:12:41.800 --> 00:12:42.860
+de uma forma mais simples
+
+00:12:42.860 --> 00:12:44.160
+do que a sopa de letrinhas sugere.
+
+00:12:45.100 --> 00:12:45.440
+O Intune
+
+00:12:45.440 --> 00:12:46.380
+é a peça de gerenciamento
+
+00:12:46.380 --> 00:12:46.960
+de dispositivos
+
+00:12:46.960 --> 00:12:47.900
+Microsoft 365.
+
+00:12:48.220 --> 00:12:49.080
+Ele cuida de laptops,
+
+00:12:49.080 --> 00:12:50.060
+celulares e tablets
+
+00:12:50.060 --> 00:12:51.120
+e geralmente vem incluído
+
+00:12:51.120 --> 00:12:51.560
+em pacotes
+
+00:12:51.560 --> 00:12:52.200
+em vez de ser comprado
+
+00:12:52.200 --> 00:12:52.680
+separadamente.
+
+00:12:53.320 --> 00:12:54.000
+O plano básico
+
+00:12:54.000 --> 00:12:54.900
+chamado Intune Plano 1
+
+00:12:54.900 --> 00:12:56.980
+vem com o Microsoft 365 E3
+
+00:12:56.980 --> 00:12:58.260
+E5, F1 e F3
+
+00:12:58.260 --> 00:12:59.080
+com o Business Premium
+
+00:12:59.080 --> 00:12:59.960
+e com os pacotes
+
+00:12:59.960 --> 00:13:00.940
+Enterprise Mobility
+
+00:13:00.940 --> 00:13:01.580
+e Security.
+
+00:13:02.640 --> 00:13:03.780
+Existem níveis superiores também
+
+00:13:03.780 --> 00:13:04.480
+mas para um iniciante
+
+00:13:04.480 --> 00:13:05.380
+a ideia principal é simples.
+
+00:13:06.000 --> 00:13:06.700
+Muitas organizações
+
+00:13:06.700 --> 00:13:07.520
+já possuem o Intune
+
+00:13:07.520 --> 00:13:08.140
+e não percebem.
+
+00:13:09.020 --> 00:13:09.720
+A metade da história
+
+00:13:09.720 --> 00:13:10.340
+sobre identidade
+
+00:13:10.340 --> 00:13:11.060
+vive no Microsoft
+
+00:13:11.060 --> 00:13:11.520
+e entra a ID
+
+00:13:11.520 --> 00:13:12.460
+o serviço da Microsoft
+
+00:13:12.460 --> 00:13:12.960
+que gerencia
+
+00:13:12.960 --> 00:13:13.620
+quem são as pessoas
+
+00:13:13.620 --> 00:13:14.540
+e o que elas podem acessar.
+
+00:13:14.880 --> 00:13:15.480
+É lá que reside
+
+00:13:15.480 --> 00:13:16.260
+o acesso condicional
+
+00:13:16.260 --> 00:13:17.540
+e é lá que a decisão real
+
+00:13:17.540 --> 00:13:18.500
+de sim ou não acontece.
+
+00:13:19.080 --> 00:13:20.220
+o Intune relata
+
+00:13:20.220 --> 00:13:20.980
+sobre o dispositivo
+
+00:13:20.980 --> 00:13:21.480
+ou entra a ID
+
+00:13:21.480 --> 00:13:22.460
+e decide sobre o acesso
+
+00:13:22.460 --> 00:13:23.880
+e juntos eles produzem
+
+00:13:23.880 --> 00:13:24.360
+um resultado.
+
+00:13:24.920 --> 00:13:25.460
+Há um caso especial
+
+00:13:25.460 --> 00:13:26.020
+que merece destaque.
+
+00:13:26.400 --> 00:13:27.840
+Para dispositivos compartilhados
+
+00:13:27.840 --> 00:13:28.400
+como quiosques
+
+00:13:28.400 --> 00:13:29.340
+e tablets de recepção
+
+00:13:29.340 --> 00:13:29.840
+que não pertencem
+
+00:13:29.840 --> 00:13:30.380
+a uma pessoa só
+
+00:13:30.380 --> 00:13:31.040
+existe uma licença
+
+00:13:31.040 --> 00:13:31.820
+apenas para os dispositivos.
+
+00:13:32.060 --> 00:13:32.660
+Ela custa menos
+
+00:13:32.660 --> 00:13:33.480
+e vem com uma compensação.
+
+00:13:33.860 --> 00:13:34.680
+Esses dispositivos
+
+00:13:34.680 --> 00:13:36.040
+não suportam acesso condicional
+
+00:13:36.040 --> 00:13:37.000
+políticas de proteção
+
+00:13:37.000 --> 00:13:37.580
+de aplicativos
+
+00:13:37.580 --> 00:13:38.800
+ou recursos baseados no usuário.
+
+00:13:39.140 --> 00:13:40.100
+Você ainda pode gerenciar
+
+00:13:40.100 --> 00:13:41.040
+um tablet de recepção
+
+00:13:41.040 --> 00:13:42.000
+ou um scanner de depósito
+
+00:13:42.000 --> 00:13:42.500
+compartilhado
+
+00:13:42.500 --> 00:13:43.220
+mas não pode colocá-lo
+
+00:13:43.220 --> 00:13:44.100
+sob as mesmas verificações
+
+00:13:44.100 --> 00:13:45.160
+de acesso do usuário.
+
+00:13:45.240 --> 00:13:45.840
+Isso não acontece
+
+00:13:45.840 --> 00:13:46.460
+dentro do Azure
+
+00:13:46.460 --> 00:13:47.920
+da forma como as pessoas imaginam.
+
+00:13:47.980 --> 00:13:48.980
+Os dispositivos reportam
+
+00:13:48.980 --> 00:13:49.360
+o Intune
+
+00:13:49.360 --> 00:13:50.280
+e as decisões de identidade
+
+00:13:50.280 --> 00:13:51.120
+ocorrem no Entry ID
+
+00:13:51.120 --> 00:13:52.160
+e o Azure é onde os serviços
+
+00:13:52.160 --> 00:13:52.900
+de nuvens subjacentes
+
+00:13:52.900 --> 00:13:53.440
+são executados.
+
+00:13:54.160 --> 00:13:54.740
+Para um iniciante
+
+00:13:54.740 --> 00:13:55.180
+a parte útil
+
+00:13:55.180 --> 00:13:55.820
+é simplesmente saber
+
+00:13:55.820 --> 00:13:56.840
+qual serviço faz qual trabalho.
+
+00:13:57.840 --> 00:13:58.980
+Aquela configuração padrão
+
+00:13:58.980 --> 00:13:59.900
+do início deste episódio
+
+00:13:59.900 --> 00:14:00.840
+que confia em dispositivos
+
+00:14:00.840 --> 00:14:01.360
+sem política
+
+00:14:01.360 --> 00:14:02.160
+é a razão pela qual
+
+00:14:02.160 --> 00:14:02.780
+o cenário todo
+
+00:14:02.780 --> 00:14:03.920
+pode parecer mais protegido
+
+00:14:03.920 --> 00:14:04.760
+do que realmente está.
+
+00:14:05.840 --> 00:14:06.460
+Se você alterar
+
+00:14:06.460 --> 00:14:07.060
+para um conforme
+
+00:14:07.060 --> 00:14:07.800
+a lacuna é fechada.
+
+00:14:09.040 --> 00:14:09.840
+A versão resumida
+
+00:14:09.840 --> 00:14:10.660
+é uma pergunta para você.
+
+00:14:11.260 --> 00:14:11.740
+Vamos resumir.
+
+00:14:12.000 --> 00:14:13.280
+Uma política de conformidade
+
+00:14:13.280 --> 00:14:14.200
+do Microsoft Intune
+
+00:14:14.200 --> 00:14:15.160
+é uma lista de verificação
+
+00:14:15.160 --> 00:14:15.800
+que seu dispositivo
+
+00:14:15.800 --> 00:14:16.320
+deve passar
+
+00:14:16.320 --> 00:14:17.140
+dividido em duas partes
+
+00:14:17.140 --> 00:14:18.140
+as regras para todo o Tenant
+
+00:14:18.140 --> 00:14:19.100
+e as políticas de plataforma
+
+00:14:19.100 --> 00:14:19.580
+que você cria.
+
+00:14:20.340 --> 00:14:21.460
+Quando um dispositivo falha
+
+00:14:21.460 --> 00:14:22.280
+um conjunto de ações
+
+00:14:22.280 --> 00:14:23.220
+decide o que acontece
+
+00:14:23.220 --> 00:14:24.020
+e um período de carência
+
+00:14:24.020 --> 00:14:24.620
+decide quando.
+
+00:14:24.960 --> 00:14:25.880
+A lista de verificação
+
+00:14:25.880 --> 00:14:26.580
+nunca bloqueia ninguém
+
+00:14:26.580 --> 00:14:27.320
+por conta própria
+
+00:14:27.320 --> 00:14:28.200
+pois o acesso condicional
+
+00:14:28.200 --> 00:14:29.280
+é o guarda que atua no veredito.
+
+00:14:29.440 --> 00:14:30.480
+Todo sistema é instantâneo
+
+00:14:30.480 --> 00:14:31.200
+não um feed ao vivo.
+
+00:14:31.800 --> 00:14:32.720
+Minha pergunta para você é simples.
+
+00:14:33.380 --> 00:14:34.340
+Qual dispositivo na sua vida
+
+00:14:34.340 --> 00:14:35.060
+contém o trabalho
+
+00:14:35.060 --> 00:14:36.200
+que você mais odiaria perder?
+
+00:14:36.400 --> 00:14:37.000
+Será que ele passaria
+
+00:14:37.000 --> 00:14:37.900
+nesta lista de verificação?
+
+00:14:38.260 --> 00:14:39.080
+Conte-me nos comentários
+
+00:14:39.080 --> 00:14:39.920
+porque eu leio todos eles.
+
+00:14:40.320 --> 00:14:41.160
+Se isso tornou o tópico
+
+00:14:41.160 --> 00:14:41.880
+menos intimidador
+
+00:14:41.880 --> 00:14:43.780
+inscreva-se no M365 FM
+
+00:14:43.780 --> 00:14:44.700
+para dominar as ferramentas
+
+00:14:44.700 --> 00:14:45.180
+e a mentalidade
+
+00:14:45.180 --> 00:14:46.160
+que molda o futuro dos trabalhos.

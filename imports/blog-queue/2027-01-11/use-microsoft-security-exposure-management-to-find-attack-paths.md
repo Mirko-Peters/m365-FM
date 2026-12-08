@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-11
 topics: [microsoft-security-exposure-management, defender]
+video: Sm007my99RM
+video_title: "Microsoft Security Exposure Management: Stop Every Attack Path"
+video_date: 2026-11-30
 keypoints:
   - "Security Exposure Management gives a unified view of security posture across endpoints, cloud resources and external attack surfaces. It is available in public cloud only."
   - "Attack paths simulate attack scenarios and show how an attacker could breach the attack surface, including hybrid paths. You can focus on choke points and use recommendations."

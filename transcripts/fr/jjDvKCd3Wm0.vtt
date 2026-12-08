@@ -1,0 +1,1441 @@
+WEBVTT
+
+00:00:00.370 --> 00:00:05.390
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:06.250 --> 00:00:08.510
+Franchir la barrière du code n'est pas le vrai problème.
+
+00:00:09.210 --> 00:00:14.990
+Imaginez ouvrir un notebook fabrique pour la première fois et voir du code, des données, des erreurs étranges et des termes que vous n'avez jamais utilisés auparavant.
+
+00:00:15.450 --> 00:00:20.150
+Vous avez l'impression d'être entré dans une pièce réservée aux développeurs, alors que votre seul but est d'obtenir des données fiables.
+
+00:00:20.850 --> 00:00:24.630
+Mais vos rapports et vos outils d'IA ne peuvent pas faire confiance aux données, simplement parce qu'elles ont intérile en fabrique.
+
+00:00:24.910 --> 00:00:29.790
+Quelqu'un doit les inspecter, identifier les erreurs, les reformater et laisser derrière lui quelque chose d'exploitable.
+
+00:00:30.410 --> 00:00:32.890
+Vous pourrez penser que l'obstacle est l'apprentissage de Python, mais ce n'est généralement pas le cas.
+
+00:00:33.270 --> 00:00:35.230
+La vraie difficulté ici, c'est de ne pas connaître le flux de travail.
+
+00:00:35.810 --> 00:00:41.290
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:42.010 --> 00:00:47.970
+Aujourd'hui, nous parlons des notebooks Spark dans Fabrique et de la manière dont les non-développeurs peuvent les utiliser sans transformer le travail sur les données en un jeu de devinette.
+
+00:00:48.970 --> 00:00:50.330
+Nous utiliserons une boucle reproductible.
+
+00:00:50.770 --> 00:00:53.510
+Connecté, inspecté, transformé, enregistré, automatisé.
+
+00:00:55.050 --> 00:00:57.830
+Ce qu'est réellement un notebook Fabrique Spark ?
+
+00:00:57.830 --> 00:01:02.050
+Un notebook Fabrique Spark est un espace de travail web où vous écrivez des petits morceaux de code, ajoutez des notes.
+
+00:01:02.210 --> 00:01:05.630
+En langage clair, exécutez le code et voyez le résultat juste en dessous.
+
+00:01:06.610 --> 00:01:11.190
+Ce résultat peut être un tableau, un message, une erreur ou un graphique rapide indiquant qu'une donnée semble incorrecte.
+
+00:01:11.790 --> 00:01:14.170
+C'est un document de travail pour les données, pas un rapport finalisé.
+
+00:01:14.670 --> 00:01:18.370
+Vous pouvez charger un fichier, poser une question à son sujet, tester une règle de nettoyage et voir immédiatement si elle a fonctionné.
+
+00:01:18.370 --> 00:01:26.390
+Le notebook conserve la question, le code et la réponse au même endroit, ce qui est utile pour comprendre les données avant de construire quoi que ce soit par-dessus.
+
+00:01:26.390 --> 00:01:34.450
+Les notebooks Spark s'intègrent au travail d'ingénierie et de sciences des données de fabrique conçus pour l'exploration, la préparation, la transformation et l'apprentissage automatique.
+
+00:01:35.290 --> 00:01:42.330
+Vous pouvez lire des fichiers CSV, JSON parqué, des tables Delta, préparer des données pour un modèle Power BI ou tester des données pour un modèle d'IA si votre travail l'exige.
+
+00:01:43.390 --> 00:01:45.490
+C'est Spark qui confère au notebook sa puissance de traitement.
+
+00:01:45.490 --> 00:01:54.130
+Plutôt qu'un seul ordinateur gérant chaque ligne d'un jeu de données énorme, Spark répartit le travail entre plusieurs noeuds, traite les blocs en parallèle, puis rassemble les résultats.
+
+00:01:55.230 --> 00:02:00.790
+Pour un petit fichier, cela ne change pas grand-chose, mais pour une tâche importante, cela change radicalement le volume de données que vous pouvez traiter.
+
+00:02:01.470 --> 00:02:05.970
+Vous n'avez pas besoin de devenir un ingénieur Spark avant d'utiliser un notebook, mais vous devez comprendre pourquoi Spark est présent.
+
+00:02:06.470 --> 00:02:09.310
+L'illusion est la suivante. Il ne s'agit pas de maîtriser l'informatique distribuée.
+
+00:02:09.710 --> 00:02:13.610
+Il s'agit de laisser Fabrique traiter les données à grande échelle tout en travaillant selon un modèle familier.
+
+00:02:13.610 --> 00:02:17.690
+Chargez les données, les inspectez, les modifiez, puis vérifiez le résultat.
+
+00:02:18.130 --> 00:02:25.790
+Un tableur est idéal pour examiner manuellement de petites quantités de données, mais il devient fragile lorsque les règles de nettoyage doivent être exécutées la semaine suivante, le mois suivant ou sur des millions de lignes.
+
+00:02:26.550 --> 00:02:28.410
+Un notebook transforme ces règles en étapes répétables.
+
+00:02:29.370 --> 00:02:34.070
+Lorsque votre travail suit un chemin visuel clair, connectez-vous à une source, appliquez des étapes de nettoyage standards et chargez le résultat.
+
+00:02:35.130 --> 00:02:38.050
+Power Query et les flux de données, DataFlow Gen 2 sont souvent un meilleur premier choix.
+
+00:02:38.330 --> 00:02:42.370
+Ils sont plus simples pour un travail basé sur des connecteurs, car vous pouvez voir chaque étape sans écrire beaucoup de code.
+
+00:02:42.370 --> 00:02:44.830
+Un pipeline de données a un rôle différent.
+
+00:02:45.290 --> 00:02:50.090
+Il coordonne le travail en copiant les données, en exécutant des notebooks, en attendant les processus et en gérant les succès ou les échecs.
+
+00:02:50.750 --> 00:02:54.570
+Le pipeline contrôle la séquence et le notebook effectue le travail de données personnalisées au sein de cette séquence.
+
+00:02:55.610 --> 00:03:00.690
+L'Evapor Power BI répond aux questions métiers une fois les données prêtes, mais un notebook aide à préparer ces données en amont.
+
+00:03:01.170 --> 00:03:02.830
+Ils fonctionnent ensemble, mais résolvent des problèmes différents.
+
+00:03:03.210 --> 00:03:05.650
+Vous tournez vers un notebook lorsque les outils visuels commencent à vous limiter.
+
+00:03:05.650 --> 00:03:16.090
+Cela arrive quand des fichiers CSV arrivent avec des colonnes incohérentes, qu'une API nécessite une logique personnalisée, que des données JSON sont imbriquées sur plusieurs niveaux, ou que vous avez besoin d'une règle trop spécifique pour être exprimé par de simples clics.
+
+00:03:17.150 --> 00:03:18.250
+Cette flexibilité a un coût.
+
+00:03:19.190 --> 00:03:21.130
+Un notebook exige quelques compétences en programmation et de la discipline.
+
+00:03:21.130 --> 00:03:26.490
+Si un flux de données peut accomplir la tâche clairement avec des connecteurs intégrés et des étapes visibles, utilisez le flux de données.
+
+00:03:26.750 --> 00:03:28.310
+N'écrivez pas de code juste pour prouver que vous en êtes capable.
+
+00:03:28.730 --> 00:03:35.310
+Le notebook devient beaucoup moins intimidant dès que vous cessez de le voir comme un bloc de code géant pour le considérer comme une série de petites décisions, chacune avec un résultat visible.
+
+00:03:35.570 --> 00:03:36.390
+Chacune avec un résultat visible.
+
+00:03:37.350 --> 00:03:44.030
+Cette boucle répétable par laquelle nous avons commencé, connecté, inspecté, transformé, enregistré, automatisé, est exactement le modèle que vous suivrez dans le notebook.
+
+00:03:44.030 --> 00:03:49.950
+Les 5 parties de l'écran du notebook, nous sommes tous passés par là, à fixer une page vide en nous demandant par où commencer.
+
+00:03:51.170 --> 00:03:51.910
+Les enjeux sont simples.
+
+00:03:52.410 --> 00:03:54.490
+Écrivez une seule ligne de code erronée et tout s'effondre.
+
+00:03:55.230 --> 00:03:56.030
+Mais voici l'astuce.
+
+00:03:56.530 --> 00:03:57.730
+Vous n'êtes pas obligé de tout écrire d'un seul coup.
+
+00:03:58.050 --> 00:04:00.590
+Les cellules sont la plus petite unité de travail et elles dissipent la plupart des craintes.
+
+00:04:00.910 --> 00:04:03.150
+Une cellule est une petite étape que vous pouvez exécuter de manière autonome.
+
+00:04:03.590 --> 00:04:08.230
+Au lieu d'écrire un long script en espérant qu'il fonctionne du début à la fin, vous divisez le travail en plusieurs parties.
+
+00:04:08.830 --> 00:04:12.250
+Une cellule y a un fichier, la suivante vérifie les noms des colonnes et une autre test, une règle de nettoyage.
+
+00:04:12.250 --> 00:04:14.710
+Si quelque chose échoue, vous savez exactement où l'erreur s'est produit.
+
+00:04:15.170 --> 00:04:16.190
+Cela change votre façon de travail.
+
+00:04:16.430 --> 00:04:18.630
+Vous n'essayez pas d'écrire un code parfait avant de cliquer sur exécuter.
+
+00:04:19.150 --> 00:04:21.350
+Posez une question claire à la fois puis vous examinez la réponse.
+
+00:04:22.150 --> 00:04:23.690
+La plupart des cellules sont des cellules de code.
+
+00:04:24.050 --> 00:04:28.030
+Là où vous vous dites à Fabrique de lire des données, filtrer des lignes, modifier une colonne ou enregistrer une table.
+
+00:04:29.150 --> 00:04:30.610
+Mais vous pouvez ajouter des cellules Markdown entre elles.
+
+00:04:31.050 --> 00:04:32.890
+Le Markdown est du texte simple à l'intérieur du notebook.
+
+00:04:33.750 --> 00:04:38.490
+Utilisez-le pour indiquer la source des données, pourquoi vous avez supprimé une colonne ou ce qu'une cellule ultérieure doit recevoir.
+
+00:04:38.490 --> 00:04:43.030
+Quand quelqu'un ouvre le notebook trois mois plus tard, le Markdown lui évite de deviner ce que vous pensiez.
+
+00:04:43.750 --> 00:04:47.210
+Il offre à la personne suivante un volet clair au lieu d'une traînée de code inexpliquée.
+
+00:04:47.930 --> 00:04:49.630
+Derrière tout cela se trouve une session Spark.
+
+00:04:50.130 --> 00:04:52.530
+C'est la puissance de calcul que Fabrique démarre pour que votre notebook puisse réellement...
+
+00:04:52.530 --> 00:04:55.150
+Tant que cette session n'est pas lancée, le code n'est que du texte sur l'écran.
+
+00:04:55.890 --> 00:04:59.110
+La première cellule que vous exécutez peut prendre plus de temps car Fabrique doit démarrer ce calcul.
+
+00:04:59.950 --> 00:05:02.190
+Cette pause surprend beaucoup d'entre nous, mais rien n'est cassé.
+
+00:05:02.490 --> 00:05:05.130
+Mais Fabrique prépare le moteur qui traitera vos données.
+
+00:05:05.130 --> 00:05:08.390
+Une fois la session active, les cellules suivantes s'exécutent plus rapidement.
+
+00:05:08.910 --> 00:05:13.190
+Vous pouvez aussi arrêter la session une fois terminée, car le calcul Spark utilise la capacité Fabrique pendant son exécution.
+
+00:05:13.950 --> 00:05:15.790
+En haut du notebook, vous choisissez un langage par défaut.
+
+00:05:16.650 --> 00:05:19.870
+Les notebooks Spark prennent en charge PySpark, Spark SQL, Scala et Spark R.
+
+00:05:20.290 --> 00:05:26.190
+PySpark est Python utilisé avec Spark et c'est la base par laquelle beaucoup d'utilisateurs de Fabrique commencent car il offre un large éventail d'outils.
+
+00:05:26.990 --> 00:05:29.930
+Spark SQL vous permet d'interroger et de structurer des données avec la syntaxe SQL.
+
+00:05:29.930 --> 00:05:34.790
+Pour un débutant, ce sont les deux plus importants, puis Spark est utile lorsque vous avez besoin d'une logique de programmation.
+
+00:05:35.090 --> 00:05:38.470
+Spark SQL est utile quand vous pensez déjà en Select, Wear, Join et Group By.
+
+00:05:38.970 --> 00:05:40.170
+Vous n'êtes pas obligé d'en choisir un pour toujours.
+
+00:05:40.570 --> 00:05:44.130
+Un notebook peut utiliser un langage par défaut, puis basculer pour une seule cellule avec une commande magique.
+
+00:05:45.090 --> 00:05:49.790
+Vous pourriez charger et préparer des données en PySpark, puis utiliser une cellule SQL pour vérifier un résultat d'une manière plus familière.
+
+00:05:50.510 --> 00:05:53.090
+Le notebook permet à chaque partie du travail d'utiliser l'outil le plus adapté.
+
+00:05:53.090 --> 00:05:58.490
+A gauche, vous pouvez attacher un Lake House qui donne un notebook un chemin direct vers vos fichiers Lake House et table Delta.
+
+00:05:59.450 --> 00:06:05.190
+Au lieu de chercher de longs chemins de stockage à chaque fois, vous pouvez parcourir les fichiers et les tables depuis le notebook et les intégrer à votre travail.
+
+00:06:05.770 --> 00:06:09.670
+Si vous changez le Lake House par défaut, redémarrez la session Spark pour que le notebook utilise la nouvelle connexion.
+
+00:06:10.070 --> 00:06:11.490
+Ensuite, il y a la sortie sous chaque cellule.
+
+00:06:12.030 --> 00:06:14.430
+C'est ici que le notebook commence à vous montrer ce que font les données.
+
+00:06:14.430 --> 00:06:20.910
+Une cellule peut renvoyer un tableau de lignes, un nombre de lignes, un message confirmant la fin d'une tâche ou une erreur, vous indiquant où votre hypothèse a échoué.
+
+00:06:21.650 --> 00:06:24.270
+Vous pouvez également créer des graphiques rapides pour repérer les tendances pendant votre exploration.
+
+00:06:24.790 --> 00:06:26.450
+Il ne s'agit pas de visual Power BI élaboré.
+
+00:06:26.970 --> 00:06:31.750
+Ce sont des vérifications rapides pour déceler un pic inattendu, une catégorie vide ou une valeur aberrante avant qu'elle n'atteigne un rapport.
+
+00:06:32.830 --> 00:06:35.430
+Une fois que vous savez lire ces cinq éléments, l'écran ne ressemble plus à du code.
+
+00:06:36.770 --> 00:06:38.470
+Le véritable flux de travail commence par une seule question.
+
+00:06:38.830 --> 00:06:40.430
+Que contiennent réellement ces données ?
+
+00:06:41.070 --> 00:06:42.810
+Le flux de travail pour les non-développeurs.
+
+00:06:43.150 --> 00:06:44.150
+Explorer avant de transformer.
+
+00:06:44.830 --> 00:06:47.190
+Le moyen le plus rapide de corrompre un rapport est de sauter les tables d'exploration.
+
+00:06:47.670 --> 00:06:48.510
+L'enjeu ?
+
+00:06:48.510 --> 00:06:51.570
+Si vous transformez des données que vous ne comprenez pas, les erreurs se multiplieront en aval.
+
+00:06:52.270 --> 00:06:52.930
+Mais voici le piège.
+
+00:06:53.390 --> 00:06:54.950
+Vous n'avez pas besoin d'être développeur pour explorer.
+
+00:06:55.670 --> 00:06:59.790
+Commencez par un petit fichier CSV ou une table de lake house dont vous comprenez déjà le sens métier.
+
+00:07:00.790 --> 00:07:05.070
+Vous avez besoin d'un environnement sûr pour poser des questions, faire des erreurs et voir ce que chaque ligne de code modifie.
+
+00:07:05.690 --> 00:07:08.270
+Un petit extrait de vente, une liste de clients ou un fichier produit suffit.
+
+00:07:08.590 --> 00:07:10.870
+Votre première tâche consiste à lire cette source dans un data frame.
+
+00:07:11.610 --> 00:07:14.150
+Un data frame est la version de travail de vos données au sein de Spark.
+
+00:07:15.130 --> 00:07:17.270
+Cela ressemble à un tableau, avec des lignes et des colonnes.
+
+00:07:17.490 --> 00:07:23.110
+Mais vous pouvez le filtrer, le remodeler, le tester et en créer de nouvelles versions sans ouvrir Excel ni modifier le fichier source brute.
+
+00:07:23.870 --> 00:07:24.770
+Donnez un nom clair à vos data frame.
+
+00:07:25.270 --> 00:07:27.830
+Si vous avez chargé des données clients, appelez-le par exemple Cautomers and Ration.
+
+00:07:27.830 --> 00:07:34.230
+Ce nom indique deux choses à vous et à toute personne ouvrant ce notebook plus tard, qu'il contient des données clients et que personne ne les a encore nettoyées.
+
+00:07:34.790 --> 00:07:36.170
+Ensuite inspectez avant de changer quoi que ce soit.
+
+00:07:36.950 --> 00:07:43.450
+Vérifiez les noms des colonnes et les types de données, examinez des exemples de lignes, comptez les enregistrements, repérez les vides et cherchez les catégories qui devraient correspondre, mais ne le font pas.
+
+00:07:43.450 --> 00:07:47.250
+Cette étape semble lente jusqu'au moment où elle vous évite un mauvais rapport.
+
+00:07:47.850 --> 00:07:50.450
+Utilisez la sortie display avec eux pour visualiser les données sous forme de tableau.
+
+00:07:50.710 --> 00:07:53.190
+Vous n'essayez pas de lire chaque ligne ou chercher des indices.
+
+00:07:53.470 --> 00:07:58.190
+L'identifiant client ressemble-t-il à un identifiant ou Spark l'a-t-il lu comme un nombre en supprimant les zéros non significatifs ?
+
+00:07:58.190 --> 00:08:00.470
+Une date ressemble-t-elle à une date ou n'est-ce que du texte ?
+
+00:08:00.470 --> 00:08:04.630
+Les prix sont-ils des nombres ou contiennent-ils des symboles monétaires et des virgules qui bloquent les calculs ?
+
+00:08:04.630 --> 00:08:05.570
+Les graphiques rapides sont également.
+
+00:08:06.070 --> 00:08:07.190
+Ils ne sont pas là pour remplacer Power BI.
+
+00:08:07.650 --> 00:08:10.150
+Ils vous aident à repérer des tendances pendant que les données sont encore sous la loupe.
+
+00:08:10.770 --> 00:08:13.550
+Un simple graphique en barre peut révéler 10 versions du même nom de région.
+
+00:08:13.550 --> 00:08:16.510
+Un comptage peut montrer une catégorie avec beaucoup plus de lignes que prévu.
+
+00:08:17.070 --> 00:08:18.470
+C'est suffisant pour savoir où enquêter.
+
+00:08:19.130 --> 00:08:21.050
+Imaginez un fichier client qui semble propre au premier abord.
+
+00:08:21.910 --> 00:08:24.410
+Il y contient des noms, des identifiants clients, des dates d'inscription et des régions.
+
+00:08:25.030 --> 00:08:27.350
+Vous le chargez, affichez quelques lignes et tout semble correct.
+
+00:08:27.710 --> 00:08:30.690
+Mais ensuite vous inspectez les types de données et découvrez que la date d'inscription est en texte.
+
+00:08:31.030 --> 00:08:31.710
+Cela pose un problème.
+
+00:08:32.390 --> 00:08:37.490
+Un texte qui ressemble à une date ne permet pas de filtrer, d'analyser les tendances ou de calculer sans une conversion appropriée.
+
+00:08:38.250 --> 00:08:39.470
+Ensuite vous vérifiez les valeurs de région.
+
+00:08:39.810 --> 00:08:40.750
+Vous attendiez 4 régions.
+
+00:08:40.750 --> 00:08:44.750
+Au lieu de cela, vous trouvez Norpeu, Norpeu, donc Norpeu, avec un espace à la fin.
+
+00:08:45.290 --> 00:08:46.750
+Pour un ordinateur, ce sont 4 valeurs distinctes.
+
+00:08:47.450 --> 00:08:51.610
+Votre rapport diviserait une région en 4 groupes et personne ne s'en apercevrait avant que les chiffres ne correspondent plus.
+
+00:08:51.950 --> 00:08:53.150
+C'est pourquoi l'exploration est la priorité.
+
+00:08:53.530 --> 00:08:57.330
+Vous ne vérifiez pas seulement si le fichier est chargé, vous vérifiez si les données signifient ce que vous pensez.
+
+00:08:58.110 --> 00:09:00.930
+Si SQL vous semble plus naturel, créez une vue temporaire à partir du DataFrame.
+
+00:09:01.510 --> 00:09:05.430
+Cela donne au DataFrame un nom que SparkSQL peut interroger durant votre session actuelle.
+
+00:09:06.330 --> 00:09:08.910
+Vous pouvez alors écrire une cellule SQL et poser des questions directes.
+
+00:09:08.910 --> 00:09:12.470
+Quelles valeurs de région existent ? Combien y a-t-il de dates vides ?
+
+00:09:12.470 --> 00:09:14.470
+Ou quels enregistrements apparaissent plus d'une fois ?
+
+00:09:14.470 --> 00:09:15.930
+La vue temporaire n'est pas une table permanente.
+
+00:09:16.390 --> 00:09:18.730
+C'est un moyen éphémère d'inspecter vos données de travail avec SQL.
+
+00:09:19.170 --> 00:09:21.170
+Lorsque la session Spark se termine, la vue disparaît.
+
+00:09:21.410 --> 00:09:24.430
+C'est normal car sa fonction est l'investigation, pas le stockage, pas le stockage.
+
+00:09:24.650 --> 00:09:26.370
+Faites en sorte que chaque cellule se concentre sur une seule question.
+
+00:09:26.850 --> 00:09:27.990
+Une cellule charge le fichier.
+
+00:09:28.230 --> 00:09:29.130
+Une autre vérifie le schéma.
+
+00:09:29.390 --> 00:09:30.370
+Une autre compte les valeurs vides.
+
+00:09:30.450 --> 00:09:33.150
+Une autre teste si la suppression des espaces résout le problème de région.
+
+00:09:33.850 --> 00:09:34.890
+Ensuite vous vérifiez le résultat.
+
+00:09:34.890 --> 00:09:38.230
+Chargez le fichier, l'inspectez, testez vos hypothèses et validez le résultat.
+
+00:09:39.250 --> 00:09:41.790
+Utilisez du markdown entre ces étapes pour noter ce que vous avez trouvé.
+
+00:09:41.950 --> 00:09:43.050
+D'où vient le fichier ?
+
+00:09:43.050 --> 00:09:44.430
+Quand vous l'avez reçu, ce que vous attendiez ?
+
+00:09:44.430 --> 00:09:45.310
+Et quelles règles ?
+
+00:09:45.310 --> 00:09:46.890
+Vous avez choisi ?
+
+00:09:46.890 --> 00:09:50.110
+Par exemple, les valeurs de région contiennent des cases incohérentes et des espaces inutiles.
+
+00:09:51.010 --> 00:09:51.990
+Standardisez avant de faire votre apport.
+
+00:09:53.350 --> 00:09:56.790
+Cette petite note peut éviter des heures de confusion si quelqu'un d'autre reprend votre notebook.
+
+00:09:57.430 --> 00:09:59.570
+L'exploration identifie le problème et ne corrige pas les données.
+
+00:10:00.350 --> 00:10:03.250
+L'étape suivante détermine si ces dates incohérentes et régions dupliquées
+
+00:10:03.250 --> 00:10:05.310
+deviennent une table fiable ou si elles se propagent en aval,
+
+00:10:05.430 --> 00:10:07.350
+créant un problème plus grave, créant un problème plus grave.
+
+00:10:08.410 --> 00:10:10.830
+Transformer les données sans transformer le notebook en mystère.
+
+00:10:11.350 --> 00:10:12.070
+Vous avez trouvé les problèmes.
+
+00:10:12.610 --> 00:10:15.390
+Il est maintenant temps de transformer cette inspection en données exploitables par d'autres
+
+00:10:15.390 --> 00:10:16.770
+sans qu'ils aient à les corriger manuellement.
+
+00:10:17.330 --> 00:10:18.090
+Voici le point crucial.
+
+00:10:18.490 --> 00:10:20.170
+L'objectif n'est pas d'écrire du code ingénieux.
+
+00:10:20.470 --> 00:10:22.910
+L'objectif est de construire une table qu'un modèle de rapport ou un collègue
+
+00:10:22.910 --> 00:10:24.430
+pourra utiliser en toute confiance la semaine prochaine.
+
+00:10:24.790 --> 00:10:26.510
+Commencez par les changements qui éliminent toute confusion.
+
+00:10:27.030 --> 00:10:28.730
+Renommez les colonnes pour suivre un modèle clair.
+
+00:10:29.130 --> 00:10:30.770
+Sélectionnez uniquement les champs dont vous avez réellement besoin.
+
+00:10:30.770 --> 00:10:34.430
+Filtrez les lignes invalides, comme les enregistrements sans ID client
+
+00:10:34.430 --> 00:10:36.590
+ou à montant négatif ou à montant négatif.
+
+00:10:36.990 --> 00:10:39.690
+Standardisez le texte en supprimant les espaces et en harmonisant la casse.
+
+00:10:40.690 --> 00:10:43.570
+Convertissez les chaînes de texte en date, nombre ou valeur boule n réelle.
+
+00:10:44.250 --> 00:10:45.350
+Supprimez ensuite les doublons,
+
+00:10:45.610 --> 00:10:47.930
+mais seulement après avoir défini ce qui constitue un doublon.
+
+00:10:48.790 --> 00:10:49.970
+La question des doublons est un piège,
+
+00:10:50.070 --> 00:10:51.810
+car deux lignes peuvent se ressembler sans être identiques.
+
+00:10:52.590 --> 00:10:54.790
+Ne supprimez donc pas simplement parce qu'une ligne semble répétitive.
+
+00:10:55.230 --> 00:10:57.290
+Définissez les champs identifiant un enregistrement unique.
+
+00:10:57.790 --> 00:10:58.670
+Vérifiez le résultat.
+
+00:10:58.670 --> 00:11:00.070
+Et gardez cette règle visible.
+
+00:11:00.630 --> 00:11:02.050
+Gardez vos données brutes complètement séparées.
+
+00:11:02.410 --> 00:11:04.350
+Ce fichier est la preuve de ce qui est arrivé depuis la source.
+
+00:11:04.770 --> 00:11:05.210
+Laissez-le intact.
+
+00:11:05.790 --> 00:11:08.650
+Créez un nouveau data frame pour chaque étape avec des noms explicites.
+
+00:11:09.350 --> 00:11:11.410
+Client brut, client nettoyé, client prêt.
+
+00:11:11.810 --> 00:11:13.390
+Cette séparation vous offre une traçabilité.
+
+00:11:13.850 --> 00:11:16.370
+Si un utilisateur métier demande pourquoi une ligne a disparu,
+
+00:11:16.570 --> 00:11:18.550
+comparez la donnée nettoyée à la source.
+
+00:11:19.050 --> 00:11:22.210
+Sans cela, un nettoyage précipité peut effacer la seule trace du problème initial.
+
+00:11:22.210 --> 00:11:25.590
+Vous pouvez effectuer ces changements via PaySpark
+
+00:11:25.590 --> 00:11:28.070
+ou utiliser Spark SQL pour une requête plus lisible.
+
+00:11:28.970 --> 00:11:30.270
+Aucun choix ne rapporte de points bonus.
+
+00:11:30.750 --> 00:11:32.490
+Utilisez ce que votre équipe peut lire et maintien facilement.
+
+00:11:33.090 --> 00:11:34.710
+Sélectionnez des champs, renommez des colonnes
+
+00:11:34.710 --> 00:11:37.570
+ou enchaînez des modifications et naturelles en data frame.
+
+00:11:38.070 --> 00:11:40.730
+Un filtre, une jointure ou un regroupement est souvent plus clair en SQL.
+
+00:11:41.470 --> 00:11:43.950
+Si une cellule SQL permet à votre équipe de comprendre la règle métier,
+
+00:11:44.210 --> 00:11:44.850
+utilisez SQL.
+
+00:11:45.390 --> 00:11:47.130
+Si PaySpark facilite les tests, utilisez PaySpark.
+
+00:11:47.130 --> 00:11:49.390
+Vous construisez un processus reproductible,
+
+00:11:49.550 --> 00:11:50.850
+vous ne les défendez pas, un langage.
+
+00:11:52.250 --> 00:11:53.110
+Le schéma de travail est simple.
+
+00:11:53.850 --> 00:11:56.110
+Changez une règle, exécutez la cellule et inspectez le résultat.
+
+00:11:57.010 --> 00:11:59.450
+Confirmez que le résultat correspond à vos attentes, puis continuez.
+
+00:11:59.930 --> 00:12:01.650
+Supposons que vous nettoyez et standardisez la colonne région.
+
+00:12:01.850 --> 00:12:03.310
+N'empilez pas 5 autres changements en dessous.
+
+00:12:03.770 --> 00:12:05.510
+Exécutez la cellule et vérifiez à nouveau la liste des régions.
+
+00:12:06.290 --> 00:12:08.250
+Si n'aucune, n'aucune, n'aucune n'aucune n'apparaisse plus qu'une seule fois,
+
+00:12:08.350 --> 00:12:09.250
+vous avez réglé le problème.
+
+00:12:10.090 --> 00:12:12.330
+Si une valeur étrange persiste, vous avez identifié le souci
+
+00:12:12.330 --> 00:12:13.570
+avant qu'il n'atteigne la table finale.
+
+00:12:13.570 --> 00:12:17.310
+Ces petites vérifications semblent lentes,
+
+00:12:17.610 --> 00:12:20.930
+mais sont plus rapides que de déboguer 10 changements à la fois.
+
+00:12:22.170 --> 00:12:23.150
+Une fois les données nettoyées,
+
+00:12:23.410 --> 00:12:25.070
+enregistrez-les dans votre Lighthouse en tant que table Delta.
+
+00:12:25.590 --> 00:12:27.690
+Delta est le format utilisé par Fabric,
+
+00:12:27.990 --> 00:12:30.210
+offrant une base table pour vos autres outils.
+
+00:12:31.210 --> 00:12:32.590
+Utilisez un schéma et un nom de table claire.
+
+00:12:32.930 --> 00:12:35.410
+Un nom comme SalesUndersCustomer, UndersCleanHug, indique clairement.
+
+00:12:35.710 --> 00:12:37.650
+Un nom comme FinalDescoreNews, UndersCleanHug, et tout ce qu'il y a rien.
+
+00:12:38.530 --> 00:12:40.850
+Avant d'écrire, décidez ce qu'il advient si la table existe déjà.
+
+00:12:41.250 --> 00:12:43.290
+Le mode à CoverWrite remplace la cible par le nouveau résultat.
+
+00:12:43.950 --> 00:12:46.070
+Utile lorsque chaque exécution reconstruit la table complète.
+
+00:12:46.730 --> 00:12:47.990
+Le mode Append qu'ajoute de nouvelles lignes.
+
+00:12:48.370 --> 00:12:50.190
+Utile quand chaque exécution apporte un nouveau lot
+
+00:12:50.190 --> 00:12:52.090
+et que vous avez vérifié que ces lignes n'existent pas déjà.
+
+00:12:52.610 --> 00:12:53.410
+Ces choix sont cruciaux,
+
+00:12:53.510 --> 00:12:55.930
+Overwrite que peut effacer l'historique si vous n'avez chargé qu'un jour,
+
+00:12:56.110 --> 00:12:57.070
+et Append que peut dupliquer.
+
+00:12:57.450 --> 00:12:59.750
+Des lignes si vous relancez le même fichier.
+
+00:13:00.650 --> 00:13:02.270
+Le mode d'écriture fait partie des règles métiers.
+
+00:13:02.690 --> 00:13:03.430
+Documenté en Markdown,
+
+00:13:03.750 --> 00:13:06.590
+testez-le sur un échantillon avant d'agir sur une table utilisée par d'autres.
+
+00:13:06.950 --> 00:13:09.250
+Un autre problème que les débutants découvrent souvent trop tard,
+
+00:13:09.350 --> 00:13:09.990
+la dérive de schéma.
+
+00:13:09.990 --> 00:13:12.090
+C'est lorsqu'un fichier source change de forme,
+
+00:13:12.210 --> 00:13:12.870
+une colonne apparaît,
+
+00:13:13.250 --> 00:13:14.050
+une autre disparaît,
+
+00:13:14.270 --> 00:13:16.230
+ou un champ numérique devient du texte.
+
+00:13:16.610 --> 00:13:18.450
+Une nouvelle colonne source peut faire échouer l'écriture
+
+00:13:18.450 --> 00:13:21.530
+ou s'insérer dans la cible de manière inattendue pour les processus en aval.
+
+00:13:22.290 --> 00:13:24.330
+Décidez à l'avance quelle colonne votre processus doit accepter.
+
+00:13:24.990 --> 00:13:26.990
+Vous pouvez sélectionner uniquement les colonnes approuvées
+
+00:13:26.990 --> 00:13:28.590
+ou définir un schéma attendu.
+
+00:13:29.430 --> 00:13:30.570
+Le bon choix dépend de la tâche,
+
+00:13:30.690 --> 00:13:32.390
+mais la décision doit être explicite.
+
+00:13:32.390 --> 00:13:34.750
+On pourrait croire que plus de code offre plus de contrôle,
+
+00:13:34.830 --> 00:13:35.450
+mais ce sont les cellules,
+
+00:13:35.630 --> 00:13:36.530
+lisibles, les non clairs,
+
+00:13:36.790 --> 00:13:38.590
+les notes Markdown et les vérifications visibles
+
+00:13:38.590 --> 00:13:39.530
+qui vous en donnent vraiment.
+
+00:13:40.270 --> 00:13:42.710
+Le code n'est qu'une partie d'un notebook auquel les utilisateurs peuvent se fier.
+
+00:13:42.990 --> 00:13:45.310
+Un notebook peut transformer les données brutes en une table propre.
+
+00:13:45.950 --> 00:13:47.730
+Le défi suivant est de sécuriser ce processus
+
+00:13:47.730 --> 00:13:48.910
+en ce qu'il s'exécute sans surveillance.
+
+00:13:50.130 --> 00:13:52.750
+D'une expérimentation personnelle à un processus fabrique reproductible,
+
+00:13:52.870 --> 00:13:54.190
+un notebook commence comme un bac à sable.
+
+00:13:55.050 --> 00:13:55.930
+Vous exécutez les cellules,
+
+00:13:56.010 --> 00:13:56.550
+vérifiez les sorties,
+
+00:13:56.650 --> 00:13:57.070
+modifiez une règle,
+
+00:13:57.210 --> 00:13:57.670
+relancez le tout,
+
+00:13:57.770 --> 00:13:58.330
+restez en mode manuel,
+
+00:13:58.490 --> 00:13:59.570
+tant vous validez la logique.
+
+00:13:59.570 --> 00:14:02.310
+C'est là que vous détectez les mauvaises hypothèses
+
+00:14:02.310 --> 00:14:04.790
+avant qu'elles ne deviennent un problème automatisé à 2h du matin.
+
+00:14:05.890 --> 00:14:06.870
+Une fois le résultat fiable,
+
+00:14:07.090 --> 00:14:07.570
+programmez-le
+
+00:14:07.570 --> 00:14:09.470
+ou utilisez un pipeline de données fabrique.
+
+00:14:10.130 --> 00:14:12.250
+Un planning convient à un notebook s'exécutant à heure fixe.
+
+00:14:12.630 --> 00:14:15.110
+Un pipeline est adapté lorsque le notebook fait partie d'un processus plus large.
+
+00:14:15.490 --> 00:14:16.830
+Le pipeline contrôle le flux d'exécution.
+
+00:14:17.790 --> 00:14:18.610
+Il peut copier un fichier,
+
+00:14:18.730 --> 00:14:19.830
+lancer le notebook après la copie,
+
+00:14:19.950 --> 00:14:20.630
+vérifier une condition,
+
+00:14:20.810 --> 00:14:21.670
+déclencher une autre tâche
+
+00:14:21.670 --> 00:14:22.830
+ou gérer les échecs en cas d'erreur.
+
+00:14:23.890 --> 00:14:25.890
+Le notebook gère le travail personnalisé sur les données
+
+00:14:25.890 --> 00:14:27.270
+et le pipeline décide quoi lancer,
+
+00:14:27.390 --> 00:14:28.210
+quand et quoi faire ensuite.
+
+00:14:28.210 --> 00:14:31.030
+Ne créez pas 10 copies du même notebook pour 10 fichiers.
+
+00:14:31.450 --> 00:14:32.310
+Utilisez une cellule de paramètres.
+
+00:14:32.610 --> 00:14:34.410
+Un paramètre est une entrée qui change à chaque exécution.
+
+00:14:34.810 --> 00:14:36.490
+Votre notebook peut ainsi accepter un nom de fichier,
+
+00:14:36.750 --> 00:14:37.130
+une date,
+
+00:14:37.290 --> 00:14:37.970
+un emplacement source
+
+00:14:37.970 --> 00:14:38.770
+ou un nom de table cible.
+
+00:14:39.150 --> 00:14:40.250
+La logique reste au même endroit
+
+00:14:40.250 --> 00:14:41.830
+tandis que le pipeline transmet la valeur
+
+00:14:41.830 --> 00:14:43.230
+pour cette exécution spécifique.
+
+00:14:44.490 --> 00:14:46.830
+Cela transforme un notebook en un processus réutilisable.
+
+00:14:47.430 --> 00:14:48.710
+Aujourd'hui, il traite les données de janvier,
+
+00:14:48.910 --> 00:14:49.670
+demain, celle de février,
+
+00:14:49.790 --> 00:14:50.530
+avec le même notebook
+
+00:14:50.530 --> 00:14:51.910
+et un paramètre différent.
+
+00:14:51.910 --> 00:14:54.170
+A la fin, le notebook peut renvoyer
+
+00:14:54.170 --> 00:14:55.290
+une valeur de sortie au pipeline
+
+00:14:55.290 --> 00:14:56.410
+un bref message de statut.
+
+00:14:57.310 --> 00:14:58.710
+Il peut confirmer le chargement d'une table,
+
+00:14:58.870 --> 00:14:59.770
+signaler le nombre de lignes
+
+00:14:59.770 --> 00:15:00.910
+ou indiquer un chemin différent.
+
+00:15:01.570 --> 00:15:02.670
+Le pipeline lit ce résultat
+
+00:15:02.670 --> 00:15:03.630
+et décide de la suite à donner.
+
+00:15:04.270 --> 00:15:05.830
+L'automatisation soulève une question de sécurité
+
+00:15:05.830 --> 00:15:06.690
+que la plupart des gens ignant.
+
+00:15:07.070 --> 00:15:08.130
+Lorsque vous exécutez un notebook,
+
+00:15:08.230 --> 00:15:08.710
+il lutte identité.
+
+00:15:09.050 --> 00:15:10.050
+Lorsqu'un pipeline l'exécute,
+
+00:15:10.290 --> 00:15:11.870
+il utilise l'identité de la dernière personne
+
+00:15:11.870 --> 00:15:12.990
+ayant modifié ce pipeline.
+
+00:15:13.990 --> 00:15:15.130
+Lorsqu'un planning l'exécute,
+
+00:15:15.230 --> 00:15:16.530
+il utilise l'identité de la personne
+
+00:15:16.530 --> 00:15:17.830
+ayant créé ou mis à jour le planning.
+
+00:15:17.830 --> 00:15:20.130
+Cette identité contrôle ce à quoi
+
+00:15:20.130 --> 00:15:21.010
+le notebook peut accéder.
+
+00:15:21.350 --> 00:15:22.810
+Ainsi, si une exécution manuelle réussie
+
+00:15:22.810 --> 00:15:24.070
+mais qu'une exécution planifiée échoue,
+
+00:15:24.170 --> 00:15:25.330
+ne supposez pas que le code a changé.
+
+00:15:26.170 --> 00:15:27.050
+Vérifiez qu'il exécute
+
+00:15:27.050 --> 00:15:28.190
+et s'ils ont accès au lake house,
+
+00:15:28.270 --> 00:15:30.010
+au système source, au secret ou à l'API.
+
+00:15:30.850 --> 00:15:31.870
+A mesure que le travail augmente,
+
+00:15:31.970 --> 00:15:32.950
+ne surchargez pas chaque fonction
+
+00:15:32.950 --> 00:15:33.810
+dans un seul énorme notebook.
+
+00:15:34.410 --> 00:15:35.190
+Gardez les tâches courantes
+
+00:15:35.190 --> 00:15:36.230
+dans des notebooks auxiliaires partagés.
+
+00:15:36.790 --> 00:15:38.050
+Utilisez des extraits de code fabrique
+
+00:15:38.050 --> 00:15:39.070
+comme point de départ sécurisé.
+
+00:15:39.450 --> 00:15:40.290
+Les utilitaires de notebooks
+
+00:15:40.290 --> 00:15:41.550
+peuvent gérer les actions sur les fichiers,
+
+00:15:41.650 --> 00:15:43.030
+lire les secrets et exécuter d'autres notebooks.
+
+00:15:43.470 --> 00:15:44.110
+Ces outils réduisent
+
+00:15:44.110 --> 00:15:45.310
+les configurations répétitives,
+
+00:15:45.510 --> 00:15:46.370
+mais n'éliminent pas le besoin
+
+00:15:46.370 --> 00:15:47.330
+de comprendre le processus
+
+00:15:47.330 --> 00:15:48.030
+que vous construisez.
+
+00:15:48.410 --> 00:15:48.990
+Votre future équipe
+
+00:15:48.990 --> 00:15:49.810
+a besoin de la même intention.
+
+00:15:50.490 --> 00:15:51.830
+Utilisez Markdown pour l'intention,
+
+00:15:52.070 --> 00:15:53.670
+des commentaires pour les choix inhabituels,
+
+00:15:53.890 --> 00:15:54.650
+des noix explicites
+
+00:15:54.650 --> 00:15:55.850
+et le contrôle de version
+
+00:15:55.850 --> 00:15:56.990
+pour éviter les pertes.
+
+00:15:57.870 --> 00:15:58.630
+Les notebooks plus petits
+
+00:15:58.630 --> 00:15:59.370
+avec une tâche claire
+
+00:15:59.370 --> 00:16:00.370
+sont plus faciles à tester,
+
+00:16:00.570 --> 00:16:01.990
+examiner et réparer.
+
+00:16:02.590 --> 00:16:03.090
+Les sessions Spark
+
+00:16:03.090 --> 00:16:03.850
+consomment de la capacité
+
+00:16:03.850 --> 00:16:04.510
+pendant leur exécution.
+
+00:16:04.830 --> 00:16:05.950
+N'utilisez pas une configuration massive
+
+00:16:05.950 --> 00:16:06.530
+pour un petit fichier
+
+00:16:06.530 --> 00:16:07.290
+juste parce que vous le pouvez.
+
+00:16:08.150 --> 00:16:08.830
+Adaptez la session
+
+00:16:08.830 --> 00:16:09.850
+et le traitement à la taille des données
+
+00:16:09.850 --> 00:16:10.590
+et arrêtez les sessions
+
+00:16:10.590 --> 00:16:11.650
+une fois le travail terminé.
+
+00:16:11.650 --> 00:16:13.430
+La question finale n'est pas de savoir
+
+00:16:13.430 --> 00:16:14.270
+si les notebooks remplacent
+
+00:16:14.270 --> 00:16:15.010
+tous les outils fabriques.
+
+00:16:15.650 --> 00:16:15.930
+C'est de savoir
+
+00:16:15.930 --> 00:16:17.170
+où un notebook élimine des frictions
+
+00:16:17.170 --> 00:16:17.810
+que d'autres outils
+
+00:16:17.810 --> 00:16:18.890
+ne peuvent pas supprimer proprement.
+
+00:16:20.130 --> 00:16:21.150
+Quand devriez-vous utiliser un notebook
+
+00:16:21.150 --> 00:16:22.510
+et quand ne devriez-vous pas le faire ?
+
+00:16:22.510 --> 00:16:23.790
+Le problème est que la plupart des équipes
+
+00:16:23.790 --> 00:16:24.890
+utilisent par défaut les notebooks
+
+00:16:24.890 --> 00:16:25.650
+pour chaque tâche de données.
+
+00:16:26.250 --> 00:16:26.750
+Voici le piège.
+
+00:16:27.190 --> 00:16:28.010
+Les notebooks sont puissants
+
+00:16:28.010 --> 00:16:28.670
+mais ils ne sont pas toujours
+
+00:16:28.670 --> 00:16:29.350
+l'outil approprié.
+
+00:16:30.190 --> 00:16:30.850
+Utilisez un notebook
+
+00:16:30.850 --> 00:16:31.850
+lorsque le travail sur les données
+
+00:16:31.850 --> 00:16:33.110
+exige une logique personnalisée,
+
+00:16:33.230 --> 00:16:34.070
+un CSV complexe,
+
+00:16:34.130 --> 00:16:34.810
+un JSON imbriqué,
+
+00:16:35.250 --> 00:16:36.070
+une API spécifique
+
+00:16:36.070 --> 00:16:37.150
+ou un gros travail de traitement
+
+00:16:37.150 --> 00:16:37.930
+où vous devez explorer
+
+00:16:37.930 --> 00:16:39.290
+avant de définir la forme finale.
+
+00:16:39.790 --> 00:16:40.090
+Pas à même.
+
+00:16:41.290 --> 00:16:42.330
+Spark vous donne de la marge
+
+00:16:42.330 --> 00:16:43.870
+quand la source n'est pas une table propre
+
+00:16:43.870 --> 00:16:44.830
+mais ne transformez pas
+
+00:16:44.830 --> 00:16:45.910
+chaque tâche en code.
+
+00:16:46.630 --> 00:16:47.350
+Si Dataflow Gen 2
+
+00:16:47.350 --> 00:16:48.370
+vous offre le connecteur nécessaire
+
+00:16:48.370 --> 00:16:49.250
+avec les étapes Power Query
+
+00:16:49.250 --> 00:16:50.170
+gère le nettoyage clairement,
+
+00:16:50.330 --> 00:16:51.390
+utilisez plutôt le flux de données.
+
+00:16:51.810 --> 00:16:52.010
+Données.
+
+00:16:52.610 --> 00:16:53.470
+Un processus visuel
+
+00:16:53.470 --> 00:16:54.590
+que toute votre équipe peut comprendre
+
+00:16:54.590 --> 00:16:55.450
+est souvent préférable
+
+00:16:55.450 --> 00:16:56.730
+car il rend la complexité visible.
+
+00:16:56.930 --> 00:16:57.190
+Visible.
+
+00:16:57.710 --> 00:16:58.910
+Un pipeline a son propre rôle
+
+00:16:58.910 --> 00:16:59.910
+coordonner les tâches,
+
+00:17:00.170 --> 00:17:00.730
+les dépendances,
+
+00:17:00.830 --> 00:17:01.270
+les conditions
+
+00:17:01.270 --> 00:17:02.330
+et la gestion des échecs.
+
+00:17:03.010 --> 00:17:03.770
+Ne le forcez pas à devenir
+
+00:17:03.770 --> 00:17:04.510
+l'endroit où s'effectue
+
+00:17:04.510 --> 00:17:05.610
+le nettoyage détaillé des données.
+
+00:17:06.470 --> 00:17:07.630
+Laissez-le contrôler le processus
+
+00:17:07.630 --> 00:17:08.550
+puis appelez un notebook
+
+00:17:08.550 --> 00:17:09.170
+ou un Dataflow
+
+00:17:09.170 --> 00:17:10.350
+pour effectuer la transformation.
+
+00:17:11.210 --> 00:17:12.150
+C'est ainsi que chaque outil
+
+00:17:12.150 --> 00:17:12.850
+fait ce qu'il fait de mieux.
+
+00:17:13.430 --> 00:17:14.450
+Pour le travail SQL direct
+
+00:17:14.450 --> 00:17:15.190
+qui ne nécessite pas
+
+00:17:15.190 --> 00:17:15.970
+la puissance de Spark,
+
+00:17:16.090 --> 00:17:17.290
+utilisez un point de terminaison SQL
+
+00:17:17.290 --> 00:17:18.250
+ou l'expérience d'entrepôt.
+
+00:17:18.850 --> 00:17:19.390
+Vous pourriez seulement
+
+00:17:19.390 --> 00:17:20.330
+avoir besoin d'interroger,
+
+00:17:20.530 --> 00:17:20.950
+d'inspecter
+
+00:17:20.950 --> 00:17:22.270
+ou de modéliser des tables relationnelles.
+
+00:17:23.150 --> 00:17:24.190
+Un notebook ajoute du calcul
+
+00:17:24.190 --> 00:17:24.610
+et du code
+
+00:17:24.610 --> 00:17:25.570
+là où le SQL suffit
+
+00:17:25.570 --> 00:17:26.730
+et ce surcoût n'est pas gratuit.
+
+00:17:27.430 --> 00:17:27.990
+Si vous débutez,
+
+00:17:28.070 --> 00:17:28.390
+faites en sorte
+
+00:17:28.390 --> 00:17:29.470
+que votre premier notebook soit presque
+
+00:17:29.470 --> 00:17:29.570
+en.
+
+00:17:29.790 --> 00:17:30.670
+Commencez par un Lake House,
+
+00:17:30.750 --> 00:17:31.210
+un petit fichier,
+
+00:17:31.210 --> 00:17:31.850
+un Dataframe.
+
+00:17:32.850 --> 00:17:33.490
+Inspectez les colonnes
+
+00:17:33.490 --> 00:17:34.110
+et les types de données
+
+00:17:34.110 --> 00:17:34.930
+puis cherchez les vides
+
+00:17:34.930 --> 00:17:35.910
+ou les valeurs étranges.
+
+00:17:36.730 --> 00:17:37.010
+Ensuite,
+
+00:17:37.130 --> 00:17:38.270
+créez une table Delta nettoyée.
+
+00:17:38.850 --> 00:17:39.310
+C'est suffisant
+
+00:17:39.310 --> 00:17:39.870
+pour prendre l'habitude.
+
+00:17:40.210 --> 00:17:41.050
+La confiance ne vient pas
+
+00:17:41.050 --> 00:17:41.690
+de la mémorisation
+
+00:17:41.690 --> 00:17:42.850
+de chaque commande PySpark.
+
+00:17:43.510 --> 00:17:44.430
+Elle vient de la répétition
+
+00:17:44.430 --> 00:17:45.230
+du même flux de travail
+
+00:17:45.230 --> 00:17:46.370
+jusqu'à ce que le notebook
+
+00:17:46.370 --> 00:17:47.270
+devienne familier.
+
+00:17:49.480 --> 00:17:50.340
+Commencez par une seule question,
+
+00:17:50.420 --> 00:17:51.160
+pas par un développement massif.
+
+00:17:51.740 --> 00:17:52.520
+Les notebooks fabriquent
+
+00:17:52.520 --> 00:17:53.180
+transforment le code
+
+00:17:53.180 --> 00:17:54.140
+en un flux de travail visible
+
+00:17:54.140 --> 00:17:55.000
+et testable pour trouver
+
+00:17:55.000 --> 00:17:56.200
+et remodeler les données
+
+00:17:56.200 --> 00:17:56.980
+auxquelles votre entreprise
+
+00:17:56.980 --> 00:17:57.460
+doit se fier.
+
+00:17:57.460 --> 00:17:58.900
+Mais la vraie victoire
+
+00:17:58.900 --> 00:17:59.920
+n'est pas le notebook lui-même.
+
+00:18:00.660 --> 00:18:01.660
+C'est savoir quand l'utiliser
+
+00:18:01.660 --> 00:18:02.340
+et quand opter
+
+00:18:02.340 --> 00:18:03.320
+pour quelque chose de plus simple.
+
+00:18:03.940 --> 00:18:05.560
+Abonnez-vous à M365FM
+
+00:18:05.560 --> 00:18:06.380
+puis regardez le prochain
+
+00:18:06.380 --> 00:18:07.300
+guide fabrique sur les outils
+
+00:18:07.300 --> 00:18:07.840
+et l'état d'esprit
+
+00:18:07.840 --> 00:18:08.980
+qui façonnent le futur du travail
+
+00:18:08.980 --> 00:18:10.140
+car le prochain rapport erroné
+
+00:18:10.140 --> 00:18:11.100
+commence souvent par une règle
+
+00:18:11.100 --> 00:18:12.280
+de données que personne n'a écrite.

@@ -1,0 +1,1141 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:06.340
+Bienvenido al podcast de M365FM, donde exploramos las personas, las ideas y las tecnologías que están dando forma al futuro de trabajo.
+
+00:00:06.740 --> 00:00:08.520
+¿Qué es en realidad una aprobación automatizada?
+
+00:00:09.000 --> 00:00:13.220
+En el lugar de tu empresa ahora mismo, un informe de arastos está en una bandeja de entrada esperando a que alguien diga que sí.
+
+00:00:13.860 --> 00:00:16.600
+Se espera exactamente lo que elimina las aprobaciones de Power Automate.
+
+00:00:17.060 --> 00:00:21.880
+Tu flujo comienza, solicita una decisión de una persona real y luego continúa ejecutándose en función de lo que dijo esa persona.
+
+00:00:22.400 --> 00:00:28.000
+No escribes código ni creas una aplicación, porque todo es un paso que configuras con un título, algunos detalles y un nombre.
+
+00:00:28.000 --> 00:00:34.160
+La persona que aprueba ni siquiera necesita aprender una nueva herramienta, ya que la mayoría de las personas solo hacen clic en un botón o correo electrónico que ya saben leer.
+
+00:00:34.620 --> 00:00:39.660
+Parece simple, y la idea central es realmente simple, pero existen límites honestos que sorprenden a las personas y vamos a ir directamente a ellos.
+
+00:00:40.520 --> 00:00:41.760
+Así que comencemos con la versión simple.
+
+00:00:42.340 --> 00:00:47.920
+Una aprobación es una decisión que tu flujo solicita a una persona real que tome, y el flujo se detiene y espera hasta que esa persona responda.
+
+00:00:48.680 --> 00:00:56.880
+Microsoft describe las aprobaciones como una forma de automatizar las solicitudes de aprobación y combinar la toma de decisiones humanas en un flujo de trabajo, y los ejemplos que utiliza son los que ya conoce.
+
+00:00:56.880 --> 00:01:01.300
+Las vacaciones, los documentos que necesitan aprobación y los informes de gasto, todos aparecen en esa lista.
+
+00:01:01.780 --> 00:01:04.000
+Un flujo es la primera vez que lo hace simplemente una receta automática.
+
+00:01:04.400 --> 00:01:08.380
+Ocurre algo, como rellenar un formulario, y ese evento pone en marcha la receta.
+
+00:01:08.920 --> 00:01:14.660
+Lo que la inicia se denomina desencadenador y cada paso posterior es una acción, que es una pequeña tarea que el flujo realiza en su nombre.
+
+00:01:15.280 --> 00:01:19.200
+Una aprobación es una de esas acciones, que se encuentran en medio de la receta como cualquier otro paso.
+
+00:01:19.200 --> 00:01:23.880
+La acción que realiza el trabajo tiene un nombre que verá mucho, y se llama Iniciar y Esperar una aprobación.
+
+00:01:24.380 --> 00:01:28.440
+Le da un título, algunos detalles y nombra a la persona o personas que deben decidir.
+
+00:01:29.100 --> 00:01:32.220
+Entonces el flujo espera de verdad, a veces durante días, hasta que llegue una respuesta.
+
+00:01:32.660 --> 00:01:34.980
+Esa es la idea y es más pequeño de lo que la mayoría de la gente espera.
+
+00:01:35.240 --> 00:01:37.000
+No está creando una aplicación ni escribiendo código.
+
+00:01:37.360 --> 00:01:40.900
+Estás añadiendo un paso que pausa tu automatización y le hace una pregunta a un humano,
+
+00:01:41.000 --> 00:01:44.260
+lo cual es algo muy diferente del proyecto que la mayoría de los principiantes imaginan.
+
+00:01:44.260 --> 00:01:48.000
+Las aprobaciones importan porque el trabajo que las rodea es invisible hasta que es tarde.
+
+00:01:48.540 --> 00:01:50.080
+Se rellena un formulario y luego espera.
+
+00:01:50.620 --> 00:01:54.700
+Alguien tiene que acordarse de perseguirlo, alguien tiene que encontrar a la persona adecuada a la que preguntar
+
+00:01:54.700 --> 00:01:56.600
+y todos están con un ser humano que está ocupado con otra cosa.
+
+00:01:57.320 --> 00:02:00.860
+Automatizar la petición no elimina la decisión humana y no debería hacerlo porque la decisión es el objetivo.
+
+00:02:01.280 --> 00:02:02.420
+Lo que elimina es la persecución.
+
+00:02:02.940 --> 00:02:05.320
+Sin embargo, hay una trampa y es una que casi nadie debe venir.
+
+00:02:05.600 --> 00:02:09.560
+El flujo no puede esperar eternamente y cuando finalmente se alcanza ese límite, la aprobación no desaparece educada.
+
+00:02:09.880 --> 00:02:12.080
+Mantén esa idea en mente porque volveremos a lo que ocurre exactamente.
+
+00:02:12.680 --> 00:02:14.140
+¿Cómo un flujo pide una decisión a alguien?
+
+00:02:14.800 --> 00:02:17.320
+Ahora veamos qué ocurre por debajo, siempre en términos sencillos.
+
+00:02:17.660 --> 00:02:18.960
+Un flujo se mueve en línea recta.
+
+00:02:19.480 --> 00:02:24.340
+Primero ocurre algo, ese es el disparador, y luego cada paso se ejecuta en orden hasta que el flujo llega al final de la receta.
+
+00:02:25.060 --> 00:02:28.700
+Cuando el flujo llega al paso de aprobación, hay tres cosas que deciden lo que ve el aprobador.
+
+00:02:29.320 --> 00:02:31.260
+Hay un título, que es el resumen de una línea de la solicitud.
+
+00:02:31.680 --> 00:02:34.900
+Están los detalles, que son el cuerpo de la solicitud, y está el campo asignado a,
+
+00:02:35.060 --> 00:02:37.740
+donde se colocan las direcciones de correo electrónico de las personas a las que se preguntan.
+
+00:02:37.860 --> 00:02:41.800
+Puedes dar formato a sus detalles para que la solicitud parezca una nota en blanco en lugar de un bloque de texto,
+
+00:02:42.240 --> 00:02:43.540
+y eso es más importante de lo que parece.
+
+00:02:44.260 --> 00:02:47.560
+Un gerente que puede ver el importe, la fecha, el motivo, un vistazo, responde rápido.
+
+00:02:48.060 --> 00:02:51.280
+Un gerente que mira fijamente en el voltijo de campo, cierra la pestaña y promete volver más tarde.
+
+00:02:51.600 --> 00:02:55.940
+Una vez que la persona responde, la respuesta aterriza en un campo llamado resultado,
+
+00:02:56.180 --> 00:02:58.920
+y desde allí el flujo la lee y determina qué hacer a continuación.
+
+00:02:59.920 --> 00:03:03.020
+El patrón habitual es una condición simple, y se lee casi como una frase.
+
+00:03:03.620 --> 00:03:06.440
+Si se aprueba el resultado es una cosa, si se rechaza es otra.
+
+00:03:06.440 --> 00:03:09.360
+El flujo no toma la decisión y no tiene opinión al respecto.
+
+00:03:10.620 --> 00:03:13.300
+Transmite la decisión de una persona al resto del proceso que es todo el trabajo,
+
+00:03:13.540 --> 00:03:14.460
+y vale la pena recordarlo.
+
+00:03:14.840 --> 00:03:18.000
+La próxima vez que a alguien le preocupe que la automatización se esté apoderando de las decisiones,
+
+00:03:18.740 --> 00:03:22.440
+hay otro detalle que importa si te preocupa que las cosas salgan mal discretamente.
+
+00:03:22.700 --> 00:03:26.000
+Las respuestas básicas de aprobación y rechazo distinguen entre mayúsculas y minúsculas,
+
+00:03:26.060 --> 00:03:28.980
+por lo que un flujo que busque la palabra aprobar no reconocerá una aprobación en minúscula,
+
+00:03:29.220 --> 00:03:31.300
+y eso hace que las personas que escriben sus propias condiciones se gustan.
+
+00:03:31.300 --> 00:03:33.660
+El generador de condiciones integrados se encarga de ello por ti,
+
+00:03:33.700 --> 00:03:34.920
+lo que es una razón más para empezar por ahí.
+
+00:03:35.960 --> 00:03:37.520
+La diferente forma es de solicitar una aprobación.
+
+00:03:37.960 --> 00:03:39.800
+No todas las aprobaciones funcionan de la misma manera,
+
+00:03:40.060 --> 00:03:42.480
+y elegir el estilo correcto es la primera decisión real que tomarás.
+
+00:03:43.560 --> 00:03:45.620
+Power Automate ofrece varios patrones estándar,
+
+00:03:45.760 --> 00:03:48.760
+y cada uno responde a una pregunta ligeramente diferente sobre quién decide.
+
+00:03:49.280 --> 00:03:50.600
+La primera es que todos deben aprobar.
+
+00:03:51.340 --> 00:03:54.260
+Cada aprobador tiene los mismos dos botones, aprobar o rechazar,
+
+00:03:54.580 --> 00:03:57.300
+y el flujo solo continúa una vez que todas las personas han respondido.
+
+00:03:57.980 --> 00:04:00.560
+Un rechazo finaliza todo, incluso si todos los demás dijeron que sí.
+
+00:04:01.300 --> 00:04:04.100
+Esta opción se utiliza cuando una decisión requiere que todo grupo la apruebe,
+
+00:04:04.180 --> 00:04:05.400
+como un comité que apruebe una política.
+
+00:04:05.760 --> 00:04:06.780
+La segunda es la primera en responder.
+
+00:04:07.520 --> 00:04:10.500
+Cualquiera que apruebe la respuesta completa a la solicitud y hace que el flujo avance,
+
+00:04:10.860 --> 00:04:12.240
+y el resto del grupo no tiene que hacer nada.
+
+00:04:13.080 --> 00:04:16.920
+Esta es la que la gente necesita la mayoría de las veces porque por lo general se quiere que alguien la apruebe, no todos.
+
+00:04:17.360 --> 00:04:22.440
+Luego están las respuestas personalizadas que te permiten reemplazar los botones simples de aprobar y rechazar con tu propia lista de opciones.
+
+00:04:22.980 --> 00:04:27.780
+El propio ejemplo de Microsoft es un informe de gastos en el que el aprobador puede elegir aceptar, rechazar o necesitar más información.
+
+00:04:27.780 --> 00:04:31.900
+Puedes establecer respuestas personalizadas para esperar una respuesta o para esperar a todas,
+
+00:04:32.180 --> 00:04:35.820
+de modo que mantienes el mismo control sobre quién decide el tiempo que cambias lo que se les permite decir.
+
+00:04:36.680 --> 00:04:40.420
+Las respuestas personalizadas se ganan su lugar cuando un simple sí o no no puede captar la decisión real.
+
+00:04:40.800 --> 00:04:46.660
+Imagina una solicitud de descuento en la que el aprobador elige hasta un 5%, hasta un 10%, hasta un 15% denegado, hasta un 15% denegado.
+
+00:04:46.660 --> 00:04:52.180
+Ese es un paso de aprobación que hace el trabajo de una pequeña negociación y la persona que pregunta obtiene una respuesta clara en lugar de un vago quizás.
+
+00:04:52.920 --> 00:04:56.520
+También existe un patrón secuencial en el que se solicita la aprobación de un orden establecido.
+
+00:04:56.880 --> 00:05:02.280
+Cada persona debe responder antes de que la solicitud pase el siguiente nombre de la lista, que es como la mayoría de las empresas escalan las decisiones.
+
+00:05:02.600 --> 00:05:07.780
+Una versión común es una pequeña aprobación breve antes de que el departamento de finanzas dé el visto bueno final a cualquier cosa que supone una cantidad de términos.
+
+00:05:07.780 --> 00:05:12.460
+Estos patrones existen como opciones independientes en lugar de como un entorno flexible, y hay una razón para ello.
+
+00:05:12.720 --> 00:05:14.340
+Cada uno codifica una política del mundo real.
+
+00:05:14.780 --> 00:05:22.080
+Todos deben aprobar lo que evita que una sola persona autorice algo, mientras que ser el primero en responder evita que la decisión se estanque porque un aprobador no está disponible.
+
+00:05:23.000 --> 00:05:27.060
+Elegir el patrón consiste en elegir qué riesgo te molesta más cuando la persona hace clic en aprobar.
+
+00:05:27.780 --> 00:05:31.980
+La pregunta que decide si tu aprobación funciona en el mundo real es cuando la aprobadora hace clic en el botón.
+
+00:05:32.640 --> 00:05:35.660
+Si te equivocas, el flujo más inteligente de la empresa seguirá ahí esperando.
+
+00:05:35.660 --> 00:05:40.020
+Los aprobadores tienen tres lugares para responder y el primero es el que casi todo el mundo utiliza.
+
+00:05:40.700 --> 00:05:48.160
+La aprobación llega como un correo electrónico Outlook con botones funcionales integrados para que tu gerente lea la solicitud, haga clic en aprobar o rechazar, y vuelva a su día.
+
+00:05:49.120 --> 00:05:54.020
+Las otras dos son una tarjeta de Microsoft Teams y el Centro de Actividades de Power Automate, y ambas realizan la misma tarea.
+
+00:05:54.660 --> 00:05:58.420
+Teams tiene su propia aplicación de aprobaciones nativa y vale la pena conocerla porque cambia tu punto de partida.
+
+00:05:58.940 --> 00:06:03.360
+Puedes iniciar una aprobación desde el mismo lugar en el que envías un mensaje de chat o de canal sin crear ningún flujo,
+
+00:06:03.360 --> 00:06:06.860
+y estas solicitudes ejecutan directamente la infraestructura de Power Automate en segundo plano.
+
+00:06:07.560 --> 00:06:11.900
+Si más adelante quieres añadir algo antes o después de la aprobación, puedes crear un flujo a su alrededor.
+
+00:06:12.700 --> 00:06:15.040
+Dos pequeñas ventajas facilitan la vida de los equipos reales.
+
+00:06:15.740 --> 00:06:19.640
+Si recibes una aprobación y no eres la persona indicada para decidir, puedes reasignarla a otra persona.
+
+00:06:20.000 --> 00:06:23.040
+Si envías una y sigues sin respuesta, puedes cancelarla desde la pestaña de enviado.
+
+00:06:23.680 --> 00:06:26.900
+La conclusión práctica es hacer coincidir el canal con el lugar donde ya viven tus aprobadores.
+
+00:06:26.900 --> 00:06:32.340
+Si tu equipo funciona en Teams, la tarjeta se ve en minutos, y si tu cultura es el correo electrónico, la bandeja de entrada es la vía más rápida.
+
+00:06:32.400 --> 00:06:35.980
+De forma predeterminada, la solicitud llega al correo electrónico y puedes añadir la tarjeta del equipo junto a él.
+
+00:06:36.180 --> 00:06:37.860
+Junto a todo eso hay un detalle importante.
+
+00:06:38.420 --> 00:06:42.920
+La persona que cree el flujo siempre aparece en los detalles de aprobación del correo electrónico y de cada cliente,
+
+00:06:42.980 --> 00:06:46.920
+y Microsoft lo hace a propósito para evitar que alguien suplante al remitente al remitente.
+
+00:06:47.620 --> 00:06:50.280
+Una aprobación no puede fingir disimuladamente que proviene de tu jefe.
+
+00:06:50.380 --> 00:06:52.300
+Es algo pequeño que importa mucho en una empresa.
+
+00:06:53.540 --> 00:06:54.860
+Un pequeño ejemplo de principio a fin.
+
+00:06:54.860 --> 00:06:57.960
+Vamos a leer las piezas con un ejemplo que podrías crear esta tarde.
+
+00:06:58.800 --> 00:07:01.260
+Un empleado rellena un informe de gastos en una lista de SharePoint,
+
+00:07:01.360 --> 00:07:03.200
+y ese nuevo elemento de la lista es el desencadenante.
+
+00:07:03.580 --> 00:07:06.640
+En el momento en que se guarda el elemento, tu flujo se activa y empieza a ejecutarse.
+
+00:07:07.140 --> 00:07:10.540
+El flujo llega al paso de aprobación, establece un título como informe de gastos para aprobación,
+
+00:07:11.000 --> 00:07:13.660
+introduce los detalles de la reclamación y se le asigna al responsable del empleado.
+
+00:07:14.100 --> 00:07:17.720
+A continuación, el flujo espera el responsable recibe un correo electrónico con la solicitud y un par de voto.
+
+00:07:18.020 --> 00:07:19.180
+El responsable lo lea a ese clic.
+
+00:07:19.740 --> 00:07:22.260
+Supongamos que el IG necesita más información en lugar de un simple símbolo.
+
+00:07:22.260 --> 00:07:25.720
+El flujo lea a ese resultado, se ramifica por la ruta de coincidencia
+
+00:07:25.720 --> 00:07:28.280
+y envía al empleado una breve nota solicitando el recibo faltante.
+
+00:07:28.840 --> 00:07:32.400
+Si el gerente lo aprueba, el flujo envía a Contabilidad una nota para reembolsar la reclamación.
+
+00:07:32.840 --> 00:07:34.900
+Si lo rechazan, el flujo se lo dice al empleado
+
+00:07:34.900 --> 00:07:37.620
+y usted puede transmitir los motivos para que nadie se quede con la duda.
+
+00:07:38.120 --> 00:07:39.280
+De un paso atrás y observe la forma.
+
+00:07:39.540 --> 00:07:43.720
+Algo activa el flujo, el flujo pregunta, el flujo espera y luego el flujo actúa en función de la respuesta.
+
+00:07:43.720 --> 00:07:47.040
+Cada aprobación que cree es una variación de esos cuatro movimientos,
+
+00:07:47.180 --> 00:07:49.740
+sin importar lo complicado que parezca el proceso empresarial desde afuera.
+
+00:07:50.680 --> 00:07:53.640
+Lo que hace que este ejemplo sea útil para recordar lo poco que hay de personalizado.
+
+00:07:54.320 --> 00:07:58.440
+No inventó una base de datos, no diseñó una interfaz y no creó un formulario desde cero.
+
+00:07:59.220 --> 00:08:01.040
+Apuntó un flujo a una lista que ya existía,
+
+00:08:01.180 --> 00:08:03.840
+agregó un paso de aprobación y conectó dos o tres ramas simples.
+
+00:08:04.840 --> 00:08:07.180
+¿Cómo encaja esto en Microsoft 365 y Azure?
+
+00:08:07.540 --> 00:08:09.040
+Las aprobaciones no viven en vacío,
+
+00:08:09.240 --> 00:08:11.760
+por lo que vale la pena ver dónde se ubica en el panorama general de Microsoft.
+
+00:08:11.760 --> 00:08:14.460
+Tras bambalinas, tus aprobaciones se almacenan en Dataverse,
+
+00:08:14.540 --> 00:08:16.880
+que es el servicio de datos de Microsoft para aplicaciones empresariales.
+
+00:08:17.340 --> 00:08:19.820
+Por eso, una base de datos de Dataverse es un requisito previo,
+
+00:08:20.020 --> 00:08:22.300
+y es la razón por la que la primera aprobación en un entorno nuevo
+
+00:08:22.300 --> 00:08:24.520
+puede requerir que un administrador la configure una vez.
+
+00:08:25.300 --> 00:08:26.980
+Ahora, la parte tranquilizadora sobre el costo.
+
+00:08:27.700 --> 00:08:29.700
+El conector de aprobaciones es un conector estándar,
+
+00:08:29.840 --> 00:08:31.640
+en lugar de uno premium, y un conector en este mundo
+
+00:08:31.640 --> 00:08:34.640
+es simplemente la pieza que permite que un flujo se comunique con otro servicio.
+
+00:08:35.660 --> 00:08:38.500
+En la práctica, eso significa que una licencia normal de Power Automate,
+
+00:08:38.500 --> 00:08:41.340
+una licencia de Office 365 o una licencia elegible de Dynamics 365
+
+00:08:41.340 --> 00:08:42.680
+es suficiente para crear flujos de aprobación.
+
+00:08:43.320 --> 00:08:45.760
+No compras un complemento especial solo para hacer una pregunta algo.
+
+00:08:46.060 --> 00:08:48.540
+La misma acción de aprobación aparece en todas las herramientas de Microsoft.
+
+00:08:49.260 --> 00:08:52.780
+La encontrarás en Power Automate, Power Apps, Copilot Studio y Microsoft Teams,
+
+00:08:52.940 --> 00:08:55.080
+por lo que puedes encontrarla donde quiera que trabajes.
+
+00:08:55.640 --> 00:08:56.920
+Vale la pena señalar una limitación.
+
+00:08:57.360 --> 00:08:58.900
+Las aprobaciones iniciadas dentro de Teams
+
+00:08:58.900 --> 00:09:01.780
+atalizan todas en el entorno predeterminado de tu organización hoy en día,
+
+00:09:01.900 --> 00:09:04.680
+lo cual es importante si tu equipo mantiene su trabajo en un lugar específico.
+
+00:09:04.680 --> 00:09:06.700
+La conexión con Azure es más sencilla de lo que parece.
+
+00:09:07.220 --> 00:09:09.200
+Power Automate se ejecuta en la nube de Microsoft
+
+00:09:09.200 --> 00:09:12.920
+y, si trabajas en Azure, Logic Apps aborda el mismo tipo de trabajo a su manera.
+
+00:09:13.240 --> 00:09:16.200
+Envíe un correo electrónico de aprobación a través del conector de Outlook de Office 365
+
+00:09:16.200 --> 00:09:18.080
+y, a continuación, compruebe la respuesta con una condición,
+
+00:09:18.180 --> 00:09:19.260
+de modo que la forma sigue siendo familiar,
+
+00:09:19.320 --> 00:09:20.220
+aunque la forma sigue siendo familiar,
+
+00:09:20.260 --> 00:09:21.600
+aunque la herramienta subyacente sea diferente.
+
+00:09:22.400 --> 00:09:25.140
+Azure no ofrece el mismo conector de aprobaciones que Power Automate
+
+00:09:25.140 --> 00:09:27.380
+y es útil saberlo antes de empezar a buscarlo.
+
+00:09:27.760 --> 00:09:28.900
+También hay un límite que hay que tener claro.
+
+00:09:29.660 --> 00:09:31.780
+Las aprobaciones no usan herramientas de gobernanza o cumplimiento
+
+00:09:31.780 --> 00:09:33.280
+y no aplicarán una política por sí solas.
+
+00:09:33.760 --> 00:09:35.220
+Arraigan una decisión y la registran,
+
+00:09:35.360 --> 00:09:37.580
+lo que constituye una descripción más limitada y honesta del trabajo.
+
+00:09:38.400 --> 00:09:41.480
+Si necesitas un registro de auditoría con reglas de retención y controles formales,
+
+00:09:41.580 --> 00:09:43.340
+es una conversación diferente y mucho más amplia.
+
+00:09:44.300 --> 00:09:46.120
+Vale la pena conocer los límites antes de crear.
+
+00:09:46.700 --> 00:09:48.000
+Recuerda la trampa que prometí al principio.
+
+00:09:48.660 --> 00:09:49.020
+Aquí está.
+
+00:09:49.460 --> 00:09:51.880
+Un flujo que espera una aprobación puede esperar 28 días
+
+00:09:51.880 --> 00:09:54.220
+y, si la espera se prolonga más, el flujo falla.
+
+00:09:54.800 --> 00:09:57.040
+La aprobación en sí no desaparece cuando eso ocurre
+
+00:09:57.040 --> 00:09:58.620
+y esa es la parte que sorprende a la gente.
+
+00:09:59.160 --> 00:10:01.400
+Permanece en el centro de acción sin ningún flujo esperándola,
+
+00:10:01.400 --> 00:10:03.200
+por lo que permanece allí hasta que el solicitante
+
+00:10:03.200 --> 00:10:05.260
+o un administrador del entorno la elimina manualmente.
+
+00:10:05.760 --> 00:10:07.700
+Los creadores las llaman a aprobaciones abandonadas
+
+00:10:07.700 --> 00:10:10.300
+y se acumulan silenciosamente en las organizaciones que crean muchas de ellas.
+
+00:10:10.720 --> 00:10:12.300
+Ayuda a entender por qué existe el límite.
+
+00:10:13.420 --> 00:10:15.880
+Una ejecución de flujo es un proceso que reside en un servidor
+
+00:10:15.880 --> 00:10:18.440
+y los servidores no mantienen los procesos abiertos indefinidamente
+
+00:10:18.440 --> 00:10:20.640
+por si acaso alguien responde un correo electrónico seis semanas después.
+
+00:10:21.200 --> 00:10:22.980
+El límite es una elección de diseño más que un descuido
+
+00:10:22.980 --> 00:10:25.180
+y saberlo hace que sea más fácil planificar en torno a él
+
+00:10:25.180 --> 00:10:27.120
+en lugar de luchar contra él en lugar de luchar contra él.
+
+00:10:27.300 --> 00:10:29.320
+Existe una solución alternativa en la que se apoya la comunidad,
+
+00:10:29.320 --> 00:10:31.480
+aunque es una solución alternativa más que una configuración mágica.
+
+00:10:31.720 --> 00:10:33.940
+Divides el trabajo en dos flujos, uno que crea la aprobación
+
+00:10:33.940 --> 00:10:35.100
+y otro que espera el resultado,
+
+00:10:35.260 --> 00:10:36.840
+lo que permite que el peso se extienda mucho más
+
+00:10:36.840 --> 00:10:38.620
+de lo que permite una única ejecución de flujo.
+
+00:10:39.460 --> 00:10:40.580
+Es un patrón bien conocido
+
+00:10:40.580 --> 00:10:42.600
+y la buena noticia es que no necesita una licencia premium.
+
+00:10:42.880 --> 00:10:44.200
+Los usuarios invitados tienen su propio arno.
+
+00:10:44.600 --> 00:10:45.840
+Si asignas una aprobación de invitado,
+
+00:10:45.960 --> 00:10:47.620
+éste no podrá verla ni realizar ninguna acción
+
+00:10:47.620 --> 00:10:48.920
+en consecuencia de forma predeterminada
+
+00:10:48.920 --> 00:10:50.160
+a menos que tenga una licencia variatomía.
+
+00:10:50.820 --> 00:10:52.620
+Los invitados que nunca aceptaron su invitación
+
+00:10:52.620 --> 00:10:54.340
+se eliminan por completo de la lista de aprobación.
+
+00:10:54.640 --> 00:10:56.820
+Si todos los que aparecen en esa lista son invitados pendientes,
+
+00:10:56.820 --> 00:10:58.200
+la aprobación no se crea en absoluto.
+
+00:10:58.460 --> 00:10:59.900
+La tarjeta de Teams también tiene su propia especulidad.
+
+00:11:00.320 --> 00:11:01.620
+El correo electrónico y la tarjeta de Teams
+
+00:11:01.620 --> 00:11:02.720
+son dos canales independientes,
+
+00:11:02.800 --> 00:11:04.260
+por lo que si la aprobación responde por correo electrónico,
+
+00:11:04.320 --> 00:11:05.220
+es posible que la tarjeta de Teams
+
+00:11:05.220 --> 00:11:06.080
+siga mostrándole hasta dónde.
+
+00:11:06.180 --> 00:11:07.600
+La solución de Microsoft es desactivar
+
+00:11:07.600 --> 00:11:09.240
+el correo electrónico de notificación predeterminado
+
+00:11:09.240 --> 00:11:10.320
+cuando se confía en la tarjeta,
+
+00:11:10.380 --> 00:11:11.620
+de modo que solo haya un lugar donde buscar.
+
+00:11:11.820 --> 00:11:13.060
+Algunas más pequeñas que completan éste.
+
+00:11:13.380 --> 00:11:14.180
+Solo se puede hacer clic
+
+00:11:14.180 --> 00:11:15.660
+en las cinco primeras respuestas personalizadas
+
+00:11:15.660 --> 00:11:16.580
+en el correo electrónico dado.
+
+00:11:16.760 --> 00:11:18.760
+Las marcas de tiempo siempre se muestran en UTC
+
+00:11:18.760 --> 00:11:19.660
+y no se pueden cambiar,
+
+00:11:19.660 --> 00:11:21.940
+y los nombres de los archivos adjuntos deben ser únicos
+
+00:11:21.940 --> 00:11:23.280
+o la notificación no se enviará.
+
+00:11:24.080 --> 00:11:25.820
+Los errores que cometen los principiantes,
+
+00:11:26.080 --> 00:11:27.840
+esos límites se convierten en un puñado de errores
+
+00:11:27.840 --> 00:11:28.660
+muy predecibles
+
+00:11:28.660 --> 00:11:31.300
+y puedes esquivarlos todos una vez que sabes que existen.
+
+00:11:32.060 --> 00:11:33.020
+Pedir a todos que aprueben
+
+00:11:33.020 --> 00:11:34.560
+cuando en realidad querías responder primero
+
+00:11:34.560 --> 00:11:35.760
+es el primer error clásico.
+
+00:11:36.760 --> 00:11:38.240
+Parece más seguro incluir a todo el grupo,
+
+00:11:38.540 --> 00:11:39.260
+así que la gente lo hace
+
+00:11:39.260 --> 00:11:41.240
+y luego el flujo se estanca durante días
+
+00:11:41.240 --> 00:11:42.240
+porque una persona está ausente
+
+00:11:42.240 --> 00:11:43.460
+y nadie quiere decidir sin ella.
+
+00:11:44.760 --> 00:11:46.240
+Luego está la aprobación creada sin un plan
+
+00:11:46.240 --> 00:11:47.260
+para la rama de rechazo.
+
+00:11:47.260 --> 00:11:49.180
+Llega uno, no se le asigna nada
+
+00:11:49.180 --> 00:11:50.720
+y el proceso simplemente se detiene.
+
+00:11:51.520 --> 00:11:52.520
+Dale a no un lugar al que ir,
+
+00:11:52.860 --> 00:11:54.600
+incluso si ese lugar es solo un correo electrónico
+
+00:11:54.600 --> 00:11:55.480
+explicando lo sucedido.
+
+00:11:55.900 --> 00:11:57.300
+Poner la aprobación donde nadie mira
+
+00:11:57.300 --> 00:11:59.700
+provoca un tipo de error más lento y silencioso.
+
+00:12:00.440 --> 00:12:01.820
+Si tus aprobadores viven en Teams
+
+00:12:01.820 --> 00:12:03.680
+y la solicitud solo llega por correo electrónico
+
+00:12:03.680 --> 00:12:04.120
+o al revés,
+
+00:12:04.380 --> 00:12:05.560
+has creado un retraso en el proceso
+
+00:12:05.560 --> 00:12:07.220
+y luego has culpado a la herramienta por ser lenta.
+
+00:12:07.880 --> 00:12:08.980
+Las respuestas personalizadas
+
+00:12:08.980 --> 00:12:10.220
+también pueden ser perjudiciales
+
+00:12:10.220 --> 00:12:11.360
+cuando se encuentran con un grupo grande
+
+00:12:11.360 --> 00:12:12.320
+y el tipo todos deben aprobar.
+
+00:12:12.840 --> 00:12:14.880
+Microsoft advierte que esa combinación puede fallar
+
+00:12:14.880 --> 00:12:15.780
+porque el campo de resultados
+
+00:12:15.780 --> 00:12:17.240
+alcanza un límite de tamaño de datos.
+
+00:12:17.260 --> 00:12:18.820
+Así que mantén el grupo pequeño
+
+00:12:18.820 --> 00:12:19.880
+o cambia primero en responder.
+
+00:12:20.900 --> 00:12:22.140
+Un bucle a ser hasta
+
+00:12:22.140 --> 00:12:24.060
+envuelto en una aprobación es otra trampa
+
+00:12:24.060 --> 00:12:25.180
+porque un bucle que no maneja
+
+00:12:25.180 --> 00:12:26.200
+todos los resultados posibles
+
+00:12:26.200 --> 00:12:27.320
+puede girar eternamente.
+
+00:12:28.060 --> 00:12:29.760
+Una condición simple o una sentencia de cambio
+
+00:12:29.760 --> 00:12:30.560
+es una opción más segura
+
+00:12:30.560 --> 00:12:31.480
+para este tipo de trabajo
+
+00:12:31.480 --> 00:12:33.240
+y la más engañosa es codificar
+
+00:12:33.240 --> 00:12:34.420
+el nombre de una sola persona
+
+00:12:34.420 --> 00:12:35.060
+en lugar de un grupo.
+
+00:12:35.540 --> 00:12:36.740
+El día que esa persona cambia de rol,
+
+00:12:36.820 --> 00:12:38.280
+tu proceso cuidadosamente construido
+
+00:12:38.280 --> 00:12:39.360
+se rompe silenciosamente
+
+00:12:39.360 --> 00:12:40.220
+y nadie se da cuenta
+
+00:12:40.220 --> 00:12:41.480
+hasta que algo importante se atasca.
+
+00:12:42.080 --> 00:12:43.300
+Observa el patrón que se repite
+
+00:12:43.300 --> 00:12:44.120
+en estos seis casos.
+
+00:12:44.720 --> 00:12:46.220
+Casi todo el mundo trata una aprobación
+
+00:12:46.220 --> 00:12:47.300
+como una casilla de verificación
+
+00:12:47.300 --> 00:12:48.960
+en lugar de como una conversación
+
+00:12:48.960 --> 00:12:50.680
+con una persona que tiene su propio horario,
+
+00:12:50.940 --> 00:12:51.700
+sus propias prioridades
+
+00:12:51.700 --> 00:12:53.480
+y su propiedad de solicitud.
+
+00:12:55.140 --> 00:12:56.680
+¿Cómo empezar sin agobiarse?
+
+00:12:57.320 --> 00:12:58.960
+El truco es tener que empezar poco a poco.
+
+00:12:59.580 --> 00:13:00.520
+Elige un proceso aburrido
+
+00:13:00.520 --> 00:13:01.660
+que se repita en un cronograma
+
+00:13:01.660 --> 00:13:02.580
+y los informes de gastos,
+
+00:13:02.660 --> 00:13:03.100
+el tiempo libre
+
+00:13:03.100 --> 00:13:04.120
+o la aprobación de un documento
+
+00:13:04.120 --> 00:13:05.360
+son los primeros candidatos clásicos.
+
+00:13:05.880 --> 00:13:07.260
+¿Quieres algo en lo que el problema sea obvio
+
+00:13:07.260 --> 00:13:08.760
+y los pasos ya estén claros en tu cabeza?
+
+00:13:09.700 --> 00:13:10.620
+Elige el tipo de aprobación
+
+00:13:10.620 --> 00:13:11.400
+más simple para empezar.
+
+00:13:11.960 --> 00:13:12.780
+Ser el primero en responder
+
+00:13:12.780 --> 00:13:13.700
+con un solo aprobador
+
+00:13:13.700 --> 00:13:15.040
+es suficiente para demostrar la idea
+
+00:13:15.040 --> 00:13:16.360
+y siempre puedes agregar personas
+
+00:13:16.360 --> 00:13:17.340
+una vez que esté funcionando.
+
+00:13:18.020 --> 00:13:18.700
+Si un lienzo en blanco
+
+00:13:18.700 --> 00:13:19.440
+te parece intimidante,
+
+00:13:19.540 --> 00:13:20.280
+empieza por una de las plantillas
+
+00:13:20.280 --> 00:13:21.120
+de aprobación de Microsoft
+
+00:13:21.120 --> 00:13:21.700
+y modificada
+
+00:13:21.700 --> 00:13:22.360
+porque para eso sirven
+
+00:13:22.360 --> 00:13:23.340
+exactamente las plantillas.
+
+00:13:23.920 --> 00:13:24.780
+Haz que la solicitud se aleje.
+
+00:13:25.500 --> 00:13:26.180
+Un título claro
+
+00:13:26.180 --> 00:13:27.560
+y algunos detalles bien formateados
+
+00:13:27.560 --> 00:13:28.420
+permiten que tu aprobador
+
+00:13:28.420 --> 00:13:29.100
+decida en segundos
+
+00:13:29.100 --> 00:13:29.700
+qué es el objetivo
+
+00:13:29.700 --> 00:13:30.440
+de automatizar esto
+
+00:13:30.440 --> 00:13:31.000
+en primer lugar.
+
+00:13:31.940 --> 00:13:32.360
+¿Qué era la rama?
+
+00:13:32.420 --> 00:13:32.740
+¿De qué pasa?
+
+00:13:32.800 --> 00:13:33.320
+Si dicen que no,
+
+00:13:33.600 --> 00:13:34.920
+el primer día en lugar de más tarde
+
+00:13:34.920 --> 00:13:35.540
+porque esa es la rama
+
+00:13:35.540 --> 00:13:36.100
+que la gente olvida.
+
+00:13:36.100 --> 00:13:37.420
+Y cuando una solicitud
+
+00:13:37.420 --> 00:13:38.460
+sea realmente urgente,
+
+00:13:38.880 --> 00:13:39.700
+envía un recordatorio
+
+00:13:39.700 --> 00:13:40.380
+a través del canal
+
+00:13:40.380 --> 00:13:41.260
+que tu aprobador ya ve
+
+00:13:41.260 --> 00:13:42.040
+en lugar de introducir
+
+00:13:42.040 --> 00:13:42.900
+una segunda herramienta
+
+00:13:42.900 --> 00:13:43.540
+para que la revise.
+
+00:13:44.500 --> 00:13:45.300
+Hay otro hábito
+
+00:13:45.300 --> 00:13:46.340
+que vale la pena desarrollar.
+
+00:13:46.700 --> 00:13:47.540
+Prueba el flujo tú mismo
+
+00:13:47.540 --> 00:13:48.680
+antes de soltárselo a un colega
+
+00:13:48.680 --> 00:13:49.760
+y escribe tu propia dirección
+
+00:13:49.760 --> 00:13:51.380
+en el campo asignado a
+
+00:13:51.380 --> 00:13:53.140
+Detectarás el título confuso
+
+00:13:53.140 --> 00:13:53.920
+del detalle que falta
+
+00:13:53.920 --> 00:13:55.140
+y la rama rota en cinco minutos
+
+00:13:55.140 --> 00:13:56.340
+en lugar de tener que escucharlos
+
+00:13:56.340 --> 00:13:57.140
+más tarde de un gerente
+
+00:13:57.140 --> 00:13:57.920
+que ya está molesto.
+
+00:13:59.120 --> 00:13:59.680
+Un resumen rápido
+
+00:13:59.680 --> 00:14:00.440
+y una pregunta para ti.
+
+00:14:00.880 --> 00:14:01.760
+Así que esta es la versión corta
+
+00:14:01.760 --> 00:14:02.320
+de todo lo que ocurre.
+
+00:14:02.820 --> 00:14:03.660
+Una aprobación
+
+00:14:03.660 --> 00:14:04.380
+es solo un flujo,
+
+00:14:04.440 --> 00:14:04.840
+una pausa
+
+00:14:04.840 --> 00:14:06.040
+para hacerle una pregunta a un humano
+
+00:14:06.040 --> 00:14:06.980
+y la acción que hay detrás
+
+00:14:06.980 --> 00:14:07.820
+se llama iniciar
+
+00:14:07.820 --> 00:14:08.880
+y esperar una aprobación.
+
+00:14:09.500 --> 00:14:10.580
+Tú eliges a quién se le pregunta
+
+00:14:10.580 --> 00:14:11.220
+y qué opciones ve
+
+00:14:11.220 --> 00:14:12.620
+y responde desde un correo electrónico
+
+00:14:12.620 --> 00:14:13.360
+o una tarjeta de Teams
+
+00:14:13.360 --> 00:14:14.040
+o el centro de acción.
+
+00:14:14.600 --> 00:14:15.120
+Puedes empezar
+
+00:14:15.120 --> 00:14:15.960
+con un simple paso
+
+00:14:15.960 --> 00:14:17.100
+y los límites honestos
+
+00:14:17.100 --> 00:14:17.780
+que debes recordar
+
+00:14:17.780 --> 00:14:18.200
+son la espera
+
+00:14:18.200 --> 00:14:19.060
+de aproximadamente un mes,
+
+00:14:19.380 --> 00:14:20.320
+las reglas de usuario invitado
+
+00:14:20.320 --> 00:14:21.380
+y la tarjeta de Teams
+
+00:14:21.380 --> 00:14:22.340
+que puede sincronizarse.
+
+00:14:22.760 --> 00:14:23.540
+Esta es mi pregunta para ti.
+
+00:14:23.920 --> 00:14:24.660
+¿Cuál es la aprobación
+
+00:14:24.660 --> 00:14:25.180
+en tu trabajo
+
+00:14:25.180 --> 00:14:26.040
+que más tiempo consume
+
+00:14:26.040 --> 00:14:26.540
+cada semana?
+
+00:14:26.980 --> 00:14:27.560
+Se lo entregarías
+
+00:14:27.560 --> 00:14:28.160
+a un flujo mañana.
+
+00:14:28.640 --> 00:14:29.360
+Si esto hace que el tema
+
+00:14:29.360 --> 00:14:30.500
+te resulte menos intimidante,
+
+00:14:30.500 --> 00:14:32.220
+suscríbete a M365FM
+
+00:14:32.220 --> 00:14:33.200
+para dominar las herramientas
+
+00:14:33.200 --> 00:14:33.740
+y la mentalidad
+
+00:14:33.740 --> 00:14:34.460
+que están dando forma
+
+00:14:34.460 --> 00:14:35.120
+al futuro del trabajo.

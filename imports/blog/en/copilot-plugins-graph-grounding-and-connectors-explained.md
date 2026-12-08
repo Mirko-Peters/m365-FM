@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-17
 topics: [copilot, copilot-connectors, api-plugins, copilot-studio, copilot-grounding]
+video: t5vJsZacwqY
+video_title: "Copilot Extensibility for Microsoft 365 Developers How to Use Graph Connectors and Plugins"
+video_date: 2026-10-30
 keypoints:
   - "Microsoft now uses plugin for an installable package that can bundle a declarative agent, a skill, a Copilot connector and an MCP integration."
   - "MCP and API plugins are custom actions for declarative agents. They are not enabled as standalone experiences in Microsoft 365 Copilot."

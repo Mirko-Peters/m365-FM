@@ -1,0 +1,913 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:06.000
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.200 --> 00:00:08.360
+Wat een compliance beleid nu eigenlijk controleert.
+
+00:00:08.560 --> 00:00:11.460
+Het is maandagochtend en Intune heeft je eigen laptop geblokkeerd.
+
+00:00:11.640 --> 00:00:14.880
+Je krijgt geen waarschuwing, alleen een aanmeldvenster dat steeds, nee, zegt.
+
+00:00:15.080 --> 00:00:18.140
+Die poortwachter is een compliance beleid van Microsoft Intune...
+
+00:00:18.140 --> 00:00:21.680
+...en het is de checklist waaraan je apparaat moet voldoen voordat je bedrijf het vertrouwt met gegevens.
+
+00:00:21.880 --> 00:00:25.700
+De checklist zelf blokkeert je nooit, omdat een aparte laag de blokkering uitvoert.
+
+00:00:25.880 --> 00:00:28.900
+Aan het einde van deze podcast weet je wat een compliance beleid controleert...
+
+00:00:28.900 --> 00:00:31.760
+...wat er gebeurt als een apparaat uitvalt en waar het hele systeem de mist in gaat.
+
+00:00:31.920 --> 00:00:35.640
+Dit is de eenvoudige uitleg zonder jargon en zonder rondleiding door de beheerdersconsole.
+
+00:00:35.820 --> 00:00:39.360
+Een compliance beleid is een reeks regels waaraan een apparaat moet voldoen...
+
+00:00:39.360 --> 00:00:41.220
+...en Intune is de service die de vragen stelt.
+
+00:00:41.400 --> 00:00:44.280
+Het stelt deze vragen alleen over apparaten die het beheert...
+
+00:00:44.280 --> 00:00:48.520
+...wat betekent dat apparaten zijn ingeschreven of aangemeld en geregistreerd bij het bedrijf.
+
+00:00:48.660 --> 00:00:52.260
+Voor jou betekent dat meestal eenmalig inloggen op de bedrijfsportal-app of een prompt...
+
+00:00:52.260 --> 00:00:54.840
+...beantwoorden wanneer je Outlook voor het eerst opent op een nieuwe telefoon.
+
+00:00:54.840 --> 00:00:58.340
+Daarna staat het apparaat op de lijst en kan Intune beginnen met het stellen van vragen.
+
+00:00:58.500 --> 00:01:01.540
+Intune controleert of het besturingssysteem de nieuwste updates heeft...
+
+00:01:01.540 --> 00:01:04.980
+...of de schijf versleuteld is, of er een pincode of wachtwoord is ingesteld...
+
+00:01:04.980 --> 00:01:08.540
+...en of iemand het apparaat heeft gemanipuleerd op een manier die de fabrikant niet bedoeld heeft.
+
+00:01:08.680 --> 00:01:11.140
+Elk antwoord wordt samengevoegd tot één oordeel...
+
+00:01:11.140 --> 00:01:13.520
+...en dat oordeel is ofwel conform ofwel niet conform.
+
+00:01:13.760 --> 00:01:18.360
+Dat oordeel bepaalt of uw laptop of telefoon toegang heeft tot bedrijfsmail, teams en bestanden.
+
+00:01:18.540 --> 00:01:20.540
+Dus wanneer een apparaat niet aan de eisen voldoet...
+
+00:01:20.540 --> 00:01:22.420
+...is het eerste wat u opvalt niet een lijst met regels.
+
+00:01:22.420 --> 00:01:25.720
+U merkt dat uw inbox niet laat en dat teams u steeds vraagt om opnieuw in te loggen.
+
+00:01:25.840 --> 00:01:28.320
+De regel blijft onzichtbaar, maar de consequentie niet.
+
+00:01:28.580 --> 00:01:30.120
+Bedrijven doen dit niet om moeilijk te doen.
+
+00:01:30.280 --> 00:01:33.420
+Een verloren laptop met een onversleutelde schijf kan klantgegevens blootleggen...
+
+00:01:34.040 --> 00:01:36.980
+...en een compliancebeleid is de goedkoopste manier om ervoor te zorgen...
+
+00:01:36.980 --> 00:01:39.080
+...dat die laptop beschermd was voordat hij de deur uitging.
+
+00:01:39.240 --> 00:01:43.260
+Er is een instelling in Intune die apparaten vertrouwt waarvoor nooit een beleid is ingesteld...
+
+00:01:43.260 --> 00:01:44.680
+...en deze is standaard ingeschakeld.
+
+00:01:44.840 --> 00:01:48.800
+We komen hier later op terug, want het verklaart veel van de verwarring waar beginners tegenaan lopen.
+
+00:01:48.800 --> 00:01:50.860
+De twee helften van Intune Compliance.
+
+00:01:50.860 --> 00:01:55.260
+De eerste verrassing is dat Intune Compliance geen enkele lijst is, maar twee lijsten met dezelfde naam...
+
+00:01:55.260 --> 00:01:57.940
+...en het door elkaar halen ervan is de snelste manier om in de war te raken.
+
+00:01:58.120 --> 00:02:02.120
+De eerste lijst is tenantbreed en je kunt het zien als een huisregel die voor elke gast geldt...
+
+00:02:02.120 --> 00:02:04.100
+...omgeacht of je ze een geprint blaadje hebt gegeven.
+
+00:02:04.260 --> 00:02:06.480
+Er staan twee instellingen in die beide belangrijk zijn.
+
+00:02:06.700 --> 00:02:10.980
+De ene bepaalt hoe lang een apparaat zonder rapportage mag blijven voordat Intune het niet meer vertrouwt...
+
+00:02:10.980 --> 00:02:12.380
+...en de standaardwaarde is 30 dagen.
+
+00:02:12.600 --> 00:02:16.600
+De andere bepaalt wat er gebeurt met een apparaat waaraan helemaal geen beleid is toegewezen.
+
+00:02:16.600 --> 00:02:22.040
+Die standaardwaarde van daarnet staat hier in deze eerste lijst en is degene die de meeste verwarring veroorzaakt.
+
+00:02:22.200 --> 00:02:24.380
+De tweede lijst is degene die je zelf samenstelt.
+
+00:02:24.600 --> 00:02:28.160
+Dit zijn de platform-specifieke beleidsregels die je toewijst aan groepen mensen of apparaten.
+
+00:02:28.320 --> 00:02:29.800
+Windows krijgt zijn eigen beleid.
+
+00:02:29.960 --> 00:02:31.960
+iPhones en iPads krijgen hun eigen beleid.
+
+00:02:32.100 --> 00:02:35.360
+Android krijgt zijn eigen beleid en macOS en Linux krijgen elk hun eigen beleid.
+
+00:02:35.540 --> 00:02:40.160
+Daar bevinden zich de echte regels, zoals het vereisen van encryptie of het instellen van een minimale besturingssysteemversie.
+
+00:02:40.160 --> 00:02:45.580
+Er is ook een ingebouwd beleid dat elk geregistreerd apparaat ontvangt en dat nooit in uw lijst met aangepaste beleidsregels verschijnt.
+
+00:02:45.700 --> 00:02:47.280
+Het controleert stilletjes drie dingen.
+
+00:02:47.480 --> 00:02:50.040
+Ten eerste moet er een nalevingsbeleid aan het apparaat zijn toegewezen.
+
+00:02:50.240 --> 00:02:52.740
+Vervolgens moet het apparaat actief zijn en contact hebben met Intune.
+
+00:02:52.920 --> 00:02:55.920
+Ten slotte moet de geregistreerde gebruiker bestaan met een geldige licentie.
+
+00:02:56.120 --> 00:02:59.280
+Deze basiscontrole bestaat zodat een apparaat niet volledig onzichtbaar kan zijn.
+
+00:02:59.540 --> 00:03:02.160
+Zelfs wanneer niemand een aangepast beleid maakt voor een groetnieuwe tablet,
+
+00:03:02.420 --> 00:03:06.480
+vraagt de ingebouwde controle nog steeds of het apparaat online is en of de gebruiker een geldige licentie heeft.
+
+00:03:06.480 --> 00:03:10.500
+Een apparaat moet slagen voor deze ingebouwde controle en voor elk aangepast beleid dat u eraan toewijst.
+
+00:03:10.640 --> 00:03:13.680
+Als er aan één van deze controles niet wordt voldaan, leidt dit tot een niet-conforme status.
+
+00:03:13.940 --> 00:03:17.340
+Dat zijn twee lijsten plus een basiscontrole die niemand ziet, die allemaal leiden tot één oordeel.
+
+00:03:17.500 --> 00:03:19.240
+Waar een beleid daadwerkelijk naar kan kijken.
+
+00:03:19.500 --> 00:03:22.160
+Nu de regels zelf en de meeste klinken technischer dan ze zijn.
+
+00:03:22.380 --> 00:03:24.320
+Neem bijvoorbeeld de regel voor het besturingssysteem.
+
+00:03:24.340 --> 00:03:26.100
+Je geeft Intune de oudste versie op die je accepteert,
+
+00:03:26.240 --> 00:03:28.840
+dus een telefoon die maandenlang geen beveiligingsupdates heeft ontvangen, wordt gemarkeerd.
+
+00:03:28.980 --> 00:03:32.680
+Er is ook een jailbreak regel, die telefoons en tablets detecteert die door iemand zijn ontgrendeld
+
+00:03:32.680 --> 00:03:34.840
+om software te installeren die door de fabrikant wordt geblokkeerd.
+
+00:03:34.960 --> 00:03:39.480
+Op Android heet dit rote, dan is er de encryptieregel die controleert of de gegevens op het apparaat
+
+00:03:39.480 --> 00:03:43.080
+versleuteld zijn, zodat een verloren of gestolen laptop niet zomaar alles prijs geeft.
+
+00:03:43.240 --> 00:03:46.580
+Een toegangscode regel zorgt ervoor dat een apparaat niet ontgrendeld kan blijven zonder
+
+00:03:46.580 --> 00:03:47.060
+pincode.
+
+00:03:47.260 --> 00:03:50.660
+Als je bedrijf software voor dreigingsdetectie gebruikt, kan een beleid ook het risiconiveau
+
+00:03:50.660 --> 00:03:54.040
+controleren dat de telefoon rapporteert en een aparte beveiligingsap op het apparaat doet
+
+00:03:54.040 --> 00:03:54.620
+de rapportage.
+
+00:03:54.780 --> 00:03:58.020
+Als die app malware detecteert, kan het rapport de beoordeling automatisch aanpassen.
+
+00:03:58.020 --> 00:04:01.560
+Windows-apparaten hebben een langere lijst en het is de moeite waard om de namen te leren,
+
+00:04:01.700 --> 00:04:03.180
+omdat ze in foutmeldingen voorkomen.
+
+00:04:03.400 --> 00:04:07.140
+BitLocker is de schijversleuteling van Microsoft en een beleid kan dit vereisen.
+
+00:04:07.560 --> 00:04:11.360
+SecureBoat zorgt ervoor dat de machine in een vertrouwde staat opstart, zodat een gemanipuleerd
+
+00:04:11.360 --> 00:04:12.820
+opstartproces wordt gedetecteerd.
+
+00:04:12.980 --> 00:04:16.200
+Code Integriteit bevestigt dat de stuurprogramma's en systeembestanden die in het geheugen worden
+
+00:04:16.200 --> 00:04:18.240
+geladen, de authentieke, ondertekende versies zijn.
+
+00:04:18.440 --> 00:04:22.380
+Daarnaast is er de Trusted Platform Module, TPM, een kleine chip die de sleutels opslaat die het
+
+00:04:22.380 --> 00:04:26.100
+apparaat beschermen, samen met controles voor de firewall, antivirus en de risicoscoren van
+
+00:04:26.100 --> 00:04:28.140
+het apparaat van Microsoft Defender 4 Endpoint.
+
+00:04:28.280 --> 00:04:31.320
+Het opstellen van een dergelijk beleid voelt minder aan als programmeren en meer als het
+
+00:04:31.320 --> 00:04:32.280
+invullen van een formulier.
+
+00:04:32.440 --> 00:04:35.480
+Je kiest een platform, vouwt een categorie uit en zet een schakelaar om elke instelling
+
+00:04:35.480 --> 00:04:36.460
+te vereisen of te negeren.
+
+00:04:36.620 --> 00:04:38.440
+Niets zit verborgen achter een commando-regel.
+
+00:04:38.620 --> 00:04:40.940
+Het belangrijkste is dat dit geen grote schakelaar is.
+
+00:04:41.140 --> 00:04:44.740
+Elk platform krijgt zijn eigen beleid en je kiest de regels die bij je organisatie passen.
+
+00:04:44.840 --> 00:04:48.200
+Een tablet op de receptie die het gebouw nooit verlaat, heeft mogelijk minder regels
+
+00:04:48.200 --> 00:04:51.000
+nodig dan een laptop van de verkoopafdeling die wekelijks door het land reist.
+
+00:04:51.160 --> 00:04:53.900
+Het niet slagen voor een van deze controles heeft geen gevolgen.
+
+00:04:53.900 --> 00:04:57.580
+Het activeert een reactie en die reactie is wat mensen daadwerkelijk merken.
+
+00:04:57.780 --> 00:04:59.520
+Wat gebeurt er als een apparaat uitvalt?
+
+00:04:59.720 --> 00:05:03.440
+Elk compliance-beleid heeft een ingebouwde actie die niet kan worden verwijderd.
+
+00:05:03.600 --> 00:05:07.200
+Zodra in toen vaststelt dat een apparaat niet voldoet aan de vereisten, wordt het apparaat
+
+00:05:07.200 --> 00:05:08.280
+gemarkeerd als niet conform.
+
+00:05:08.560 --> 00:05:10.980
+Dat is de standaardinstelling en wordt direct geactiveerd.
+
+00:05:11.160 --> 00:05:14.200
+Al het andere is optioneel en hier kunt u mild of streng optreden.
+
+00:05:14.340 --> 00:05:17.540
+U kunt de gebruiker een e-mail sturen met een uitleg van het probleem en in toen kan deze
+
+00:05:17.540 --> 00:05:20.080
+e-mail volgens een schema blijven versturen totdat het probleem is opgelost.
+
+00:05:20.080 --> 00:05:23.080
+U kunt een melding naar het apparaat sturen via de bedrijfsportal-app.
+
+00:05:23.080 --> 00:05:26.540
+U kunt het apparaat zelfs op afstand vergrendelen, waardoor een pincode of toegangscode vereist
+
+00:05:26.540 --> 00:05:27.820
+is voordat iemand het weer kan gebruiken.
+
+00:05:28.000 --> 00:05:29.580
+Die e-mail is belangrijker dan het lijkt.
+
+00:05:29.800 --> 00:05:32.720
+Mensen die zonder uitleg worden geblokkeerd, gaan uit van het ergste en een kort bericht
+
+00:05:32.720 --> 00:05:35.520
+waarin het exacte probleem wordt benoemd, maakt van een support ticket een probleem dat
+
+00:05:35.520 --> 00:05:36.720
+binnen twee minuten is opgelost.
+
+00:05:36.900 --> 00:05:39.780
+Dan is er nog de meest effectieve tool en die verdient een zorgvuldige uitleg.
+
+00:05:39.920 --> 00:05:42.540
+Een beleid kan een apparaat toevoegen aan een lijst met apparaten die buiten gebruik worden
+
+00:05:42.540 --> 00:05:42.840
+gesteld.
+
+00:05:43.040 --> 00:05:46.620
+Buiten gebruik stellen klinkt dramatisch en dat is het ook omdat alle bedrijfsgegevens van het apparaat
+
+00:05:46.620 --> 00:05:48.960
+worden verwijderd en het apparaat volledig uit het intoenbeheer wordt gehaald.
+
+00:05:49.100 --> 00:05:51.320
+Het goede nieuws is dat dit nooit automatisch gebeurt.
+
+00:05:51.480 --> 00:05:55.640
+Een beheerder moet die lijst openen en de uitfasering bevestigen voor één of alle apparaten
+
+00:05:55.640 --> 00:05:56.880
+voordat er iets wordt gewist.
+
+00:05:57.060 --> 00:05:59.580
+Het meest gebruiksvriendelijke aspect is de respiteperiode.
+
+00:05:59.840 --> 00:06:04.060
+Elke actie kan worden geplant voor een aantal dagen nadat het apparaat uitvalt en dat aantal
+
+00:06:04.060 --> 00:06:06.040
+kan variëren van nul tot een bepaalde tijd.
+
+00:06:06.040 --> 00:06:10.280
+Als je de e-mail voor dag 2 instelt en de vergrendeling voor dag 7, krijgen mensen de kans
+
+00:06:10.280 --> 00:06:12.360
+om het probleem op te lossen voordat er problemen ontstaan.
+
+00:06:12.360 --> 00:06:16.460
+De checklist stelt dus de vraag en deze acties bepalen hoe duidelijk het antwoord is.
+
+00:06:17.060 --> 00:06:18.420
+Het beleid blokkeert niemand.
+
+00:06:18.860 --> 00:06:21.620
+Nu komt de valkuil die bijna elke beginner in de weg zit.
+
+00:06:21.780 --> 00:06:24.660
+Een compliancebeleid blokkeert je toegang nooit automatisch.
+
+00:06:24.860 --> 00:06:27.720
+Het geeft een oordeel en iets anders handelt naar dat oordeel.
+
+00:06:27.980 --> 00:06:29.740
+Dat iets heet voorwaardelijke toegang.
+
+00:06:29.960 --> 00:06:33.140
+Stel je een gebouw voor met een checklist bij de receptie en een bewaker bij de deur.
+
+00:06:33.140 --> 00:06:36.980
+Intune stelt de checklist op en controleert deze en voorwaardelijke toegang is de bewaker.
+
+00:06:37.180 --> 00:06:40.720
+De bewaker bekijkt het oordeel en besluit of het apparaat toegang krijgt tot e-mail,
+
+00:06:40.720 --> 00:06:43.000
+Teams, SharePoint en de rest van de bedrijfsbronnen.
+
+00:06:43.200 --> 00:06:46.140
+De checklist alleen is niet voldoende om toegang te voorkomen en de bewaker alleen hoeft niets
+
+00:06:46.140 --> 00:06:48.500
+te controleren, dus je hebt beide nodig om het systeem te laten werken.
+
+00:06:48.640 --> 00:06:51.680
+Er is een licentiedetail dat de moeite waard is om te weten, omdat het mensen vaak in de
+
+00:06:51.680 --> 00:06:52.320
+problemen brengt.
+
+00:06:52.580 --> 00:06:56.260
+Voorwaardelijke toegang is een functie van Microsoft Entra ID, de cloud service van Microsoft
+
+00:06:56.260 --> 00:07:00.520
+voor identiteitsbeheer en voor het gebruik ervan is een Entra ID P1 of P2 licentie vereist.
+
+00:07:00.520 --> 00:07:03.160
+Intune compliance vereist helemaal geen Entra ID.
+
+00:07:03.480 --> 00:07:07.240
+Dat betekent dat het heel goed mogelijk is om een zorgvuldige set compliancebeleidsregels op te stellen,
+
+00:07:07.240 --> 00:07:10.000
+maar dat er niets is dat ze afdwingt omdat de bewaker nooit is ingeschakeld.
+
+00:07:10.200 --> 00:07:13.780
+Zonder voorwaardelijke toegang is een compliancebeleid eigenlijk niet meer dan een rapport.
+
+00:07:14.020 --> 00:07:17.580
+Het vertelt je welke apparaten gezond zijn en welke niet en het kan mensen e-mailen die
+
+00:07:17.580 --> 00:07:21.160
+iets moeten repareren, maar het kan niet voorkomen dat een defect apparaat je inbox opent.
+
+00:07:21.380 --> 00:07:25.500
+Daarom kunnen twee teams bijna identieke beleidsregels opstellen en toch totaal verschillende resultaten
+
+00:07:25.500 --> 00:07:25.820
+krijgen.
+
+00:07:25.820 --> 00:07:29.280
+Het ene team heeft de bewaker ingeschakeld en het andere team heeft alleen de checklist opgesteld.
+
+00:07:29.420 --> 00:07:32.200
+Er is nog een tweede type voorwaardelijke toegang dat de moeite waard is om te kennen.
+
+00:07:32.780 --> 00:07:35.760
+Apparaatgebaseerde controles gaan ervan uit dat het hele apparaat wordt beheerd, wat goed werkt voor
+
+00:07:35.760 --> 00:07:36.620
+laptops van het bedrijf.
+
+00:07:36.920 --> 00:07:40.220
+Appgebaseerde controles beschermen alleen de app zelf en zo beheren bedrijven ook persoonlijke
+
+00:07:40.220 --> 00:07:42.260
+telefoons die gebruikers niet volledig willen laten beheren.
+
+00:07:42.400 --> 00:07:44.600
+Het is dezelfde bewaker, maar dan voor een andere deur.
+
+00:07:44.860 --> 00:07:47.380
+Wanneer de twee samenwerken, is het proces eenvoudig.
+
+00:07:47.520 --> 00:07:51.320
+Het apparaat rapporteert zijn status aan Intune en Intune geeft die status door aan Entra ID.
+
+00:07:51.320 --> 00:07:54.240
+Als het beleid voor voorwaardelijke toegang voorschrijft dat een apparaat als conform moet
+
+00:07:54.240 --> 00:07:56.780
+worden gemarkeerd, krijgt een apparaat dat aan de eisen voldoet toegang en wordt een apparaat
+
+00:07:56.780 --> 00:07:57.900
+dat niet aan de eisen voldoet geblokkeerd.
+
+00:07:58.040 --> 00:08:01.940
+Het is hetzelfde apparaat, dezelfde persoon en dezelfde inbox en het enige dat is veranderd
+
+00:08:01.940 --> 00:08:02.620
+is het oordeel.
+
+00:08:02.800 --> 00:08:06.340
+Dat is het echte controlepunt en het ligt slechts één stap verwijderd van het beleid waar
+
+00:08:06.340 --> 00:08:07.320
+iedereen het over heeft.
+
+00:08:07.620 --> 00:08:10.140
+Een doodgewone ochtend voor een niet-conforme laptop.
+
+00:08:10.380 --> 00:08:14.040
+Laten we dit concreet maken, want de abstracte versie is waar mensen de draad kwijtraken.
+
+00:08:14.040 --> 00:08:16.060
+Stel je een marketingmanager voor, Dana.
+
+00:08:16.280 --> 00:08:19.600
+Dana opent haar werklaptop op een dinsdag en Outlook weigert in te loggen.
+
+00:08:19.760 --> 00:08:21.220
+Teams geeft hetzelfde probleem.
+
+00:08:21.400 --> 00:08:25.520
+De laptop werkt verder prima voor al het andere, wat de hele situatie alleen maar verwarender maakt.
+
+00:08:25.520 --> 00:08:28.880
+Dana gaat ervan uit dat het netwerk is uitgevallen, maar het netwerk werkt gewoon.
+
+00:08:29.080 --> 00:08:32.540
+Wat er daadwerkelijk gebeurde, is dat er s'nachts een beveiligingsupdate voor het nalevingsbeleid
+
+00:08:32.540 --> 00:08:33.140
+werd uitgebracht.
+
+00:08:33.320 --> 00:08:36.720
+Haar laptop draaide nog steeds een oudere versie van Windows, waardoor deze niet meer voldeed
+
+00:08:36.720 --> 00:08:37.820
+aan de minimale versie eisen.
+
+00:08:38.040 --> 00:08:41.620
+Het oordeel veranderde in niet-conform en de voorwaardelijke toegang deed zijn werk.
+
+00:08:41.620 --> 00:08:45.080
+Er is geen e-mail, geen Teams en geen bestanden totdat het apparaat weer in orde is.
+
+00:08:45.200 --> 00:08:46.860
+De oplossing is stiller dan het probleem zelf.
+
+00:08:47.080 --> 00:08:51.460
+Dana opent de bedrijfsportal-app, de kleine helper-app die haar apparaat met het bedrijf verbindt.
+
+00:08:51.460 --> 00:08:55.100
+Deze legt in begrijpelijke taal uit waarom ze geblokkeerd is en verwijst haar naar de update.
+
+00:08:55.280 --> 00:08:59.040
+Ze installeert de update, de laptop maakt verbinding met Intune en de toegang is terug.
+
+00:08:59.220 --> 00:09:03.000
+Het probleem is echter dat de verbinding niet direct tot stand komt wanneer ze op update klikt.
+
+00:09:03.180 --> 00:09:06.080
+Intune leert de status van een apparaat kennen wanneer het apparaat verbinding maakt en
+
+00:09:06.080 --> 00:09:08.680
+het rapport dat een beheerder ziet, toont de laatste verbinding, niet de tweede.
+
+00:09:08.980 --> 00:09:12.360
+Microsoft merkt op dat het tot 24 uur kan duren voordat een apparaat online is en in
+
+00:09:12.360 --> 00:09:13.440
+een beleidsrapport verschijnt.
+
+00:09:13.580 --> 00:09:16.200
+In de praktijk gaat het vaak sneller, maar het principe blijft hetzelfde.
+
+00:09:16.400 --> 00:09:18.660
+Compliance is een momentopname, geen real-time weergaven.
+
+00:09:18.660 --> 00:09:20.740
+Er is nog een complicatie bij gedeelde apparaten.
+
+00:09:20.900 --> 00:09:23.840
+Een rapport toont de compliance-status van de laatste gebruiker die zich heeft aangemeld,
+
+00:09:24.000 --> 00:09:26.940
+dus een gedeelde laptop kan de status van één persoon weergeven terwijl iemand anders
+
+00:09:26.940 --> 00:09:27.660
+er al mee bezig is.
+
+00:09:27.820 --> 00:09:31.200
+Als u ooit een apparaat hebt gezien dat er voor u prima uitziet, maar voor IT niet,
+
+00:09:31.380 --> 00:09:32.320
+dan is dat meestal de reden.
+
+00:09:32.560 --> 00:09:34.540
+Laten we eerst de veelgemaakte fouten bekijken.
+
+00:09:34.780 --> 00:09:38.320
+Bijna iedereen maakt dezelfde paar fouten met Intune Compliance, dus het is de moeite waard
+
+00:09:38.320 --> 00:09:40.200
+om ze te benoemen voordat u er zelf een tegenkomt.
+
+00:09:40.340 --> 00:09:42.700
+De eerste is de standaardinstelling die we eerder noemden.
+
+00:09:42.900 --> 00:09:46.380
+Intune markeert apparaten zonder toegewezen compliance-beleid standaard als compliant.
+
+00:09:48.660 --> 00:09:50.200
+Dus het is belangrijk om dit nog eens goed te lezen.
+
+00:09:50.360 --> 00:09:53.560
+Een apparaat waaraan niemand een regel heeft toegewezen, wordt als prima, beschouwd.
+
+00:09:53.760 --> 00:09:57.140
+Microsoft raadt aan om die instelling te wijzigen naar niet-compliant wanneer u voorwaardelijke
+
+00:09:57.140 --> 00:09:59.840
+toegang gebruikt, zodat niet-beheerde apparaten niet zomaar worden goedgekeurd.
+
+00:10:00.020 --> 00:10:03.860
+De tweede fout is het beschouwen van een voldoende score als bewijs dat een apparaat veilig is.
+
+00:10:04.040 --> 00:10:07.360
+Een compliance-beleid is een checklist en een checklist kent alleen de vragen die u hebt
+
+00:10:07.360 --> 00:10:07.740
+gesteld.
+
+00:10:07.940 --> 00:10:11.260
+Een apparaat kan aan alle eisen voldoen en toch op manieren gecompromitteerd worden die het
+
+00:10:11.260 --> 00:10:12.180
+beleid nooit heeft voorzien.
+
+00:10:12.420 --> 00:10:15.580
+Compliance verlaagt het risico, maar elimineert het niet en het tegendeel geloven leidt tot
+
+00:10:15.580 --> 00:10:16.520
+onaangename verrassingen.
+
+00:10:16.680 --> 00:10:19.320
+De derde fout is te ver gaan in de ene of de andere richting.
+
+00:10:19.500 --> 00:10:23.260
+Als je de regels te los opstelt, creëer je een schijnbeveiliging die niets tegenhoudt.
+
+00:10:23.360 --> 00:10:27.080
+Als je ze te streng opstelt, sluit je de helft van het bedrijf op maandag buiten, wat een
+
+00:10:27.080 --> 00:10:29.740
+snelle manier is om het vertrouwen te verliezen dat je probeert te beschermen.
+
+00:10:29.900 --> 00:10:31.620
+Goed beleid begint klein en groeit.
+
+00:10:31.800 --> 00:10:34.080
+De laatste is een stille valkuil met een saaie naam.
+
+00:10:34.300 --> 00:10:39.000
+Wanneer een compliance-beleid en een apparaatconfiguratiebeleid het niet met elkaar eens zijn, wint het compliance-beleid,
+
+00:10:42.180 --> 00:10:45.380
+kan de stilletjes een nieuwere, strengere instelling elders overschrijven.
+
+00:10:45.540 --> 00:10:49.000
+Als iets weigert zich te gedragen zoals je het hebt ingesteld, is dat conflict een goede
+
+00:10:49.000 --> 00:10:50.120
+plek om eerst te onderzoeken.
+
+00:10:50.280 --> 00:10:53.060
+Er is nog een fout die op het slechtst mogelijke moment toeslaat.
+
+00:10:53.220 --> 00:10:57.340
+Als elk beheerdersaccount onder het strengste beleid valt en er gaat iets mis met het beleid
+
+00:10:57.340 --> 00:10:58.940
+zelf, kan niemand het oplossen.
+
+00:10:59.200 --> 00:11:02.920
+De meeste teams houden één noodaccount buiten de regels om en testen dat bewust.
+
+00:11:03.120 --> 00:11:04.920
+De beperkingen worden door niemand genoemd.
+
+00:11:05.060 --> 00:11:07.940
+Compliance-beleid doet veel en het is eerlijk om te zijn over waar het stopt.
+
+00:11:08.040 --> 00:11:09.660
+De grootste beperking is de timing.
+
+00:11:09.960 --> 00:11:10.800
+Niets is hier direct.
+
+00:11:10.800 --> 00:11:14.280
+De status van een apparaat is wat Intune als laatste heeft geregistreerd en een rapport
+
+00:11:14.280 --> 00:11:15.920
+kan uren achterlopen op de werkelijkheid.
+
+00:11:16.100 --> 00:11:19.500
+Die vertraging is de reden waarom een gebruiker zijn laptop kan repareren en toch nog een tijdje
+
+00:11:19.500 --> 00:11:22.520
+geblokkeerd kan zijn en waarom een beheerder een apparaat als in orde kan zien terwijl dat
+
+00:11:22.520 --> 00:11:23.320
+niet meer het geval is.
+
+00:11:23.500 --> 00:11:26.880
+Als je real-time verwacht, zul je veel energie verspillen aan frustratie.
+
+00:11:27.040 --> 00:11:29.960
+De tweede beperking is een veiligheidsklep die een blinde vlek wordt.
+
+00:11:30.220 --> 00:11:33.740
+Wanneer een instelling niet kan worden geëvalueerd en een fout rapporteert, bewaart Intune de vorige
+
+00:11:33.740 --> 00:11:36.860
+compliance-status van het apparaat tot zeven dagen voordat deze verandert in niet-conform.
+
+00:11:36.860 --> 00:11:39.820
+Dit is bedoeld om mensen te beschermen tegen valse alarmen tijdens een storing.
+
+00:11:40.040 --> 00:11:43.340
+Het betekent ook dat een apparaat een week lang een verouderde, gezonde beoordeling kan
+
+00:11:43.340 --> 00:11:43.700
+behouden.
+
+00:11:43.860 --> 00:11:47.360
+De derde beperking dient zich aan op het moment dat je iets wilt controleren wat Intune niet
+
+00:11:47.360 --> 00:11:48.060
+standaard biedt.
+
+00:11:48.120 --> 00:11:52.260
+Je kunt aangepaste regels schrijven, maar dat betekent een regelsbestand en een detectiescript
+
+00:11:52.260 --> 00:11:55.840
+en de uitvoer van het script is beperkt tot 2048 tekens.
+
+00:11:56.180 --> 00:12:00.580
+Als je teveel aangepaste regels toevoegt, wordt de uitvoer afgekapt waardoor de hele evaluatie
+
+00:12:00.580 --> 00:12:01.040
+mislukt.
+
+00:12:01.040 --> 00:12:02.980
+De laatste limiet is een veranderlijke factor.
+
+00:12:03.280 --> 00:12:07.440
+Een van de oudere Android-beheeropties, genaamd apparaatbeheerder, is verouderd en niet langer
+
+00:12:07.440 --> 00:12:10.200
+beschikbaar op apparaten met toegang tot de mobiele services van Google.
+
+00:12:10.440 --> 00:12:13.200
+Veel oudere handleidingen leiden beginners er nog steeds doorheen.
+
+00:12:13.380 --> 00:12:16.520
+Als je er een volgt, ben je een middag kwijt aan iets dat niet meer bestaat.
+
+00:12:16.680 --> 00:12:18.440
+Er is nog een hiaat dat het vermelden waard is.
+
+00:12:18.700 --> 00:12:21.420
+Compliance is alleen van toepassing op apparaten die door Intune worden beheerd.
+
+00:12:21.560 --> 00:12:24.700
+Een persoonlijke telefoon die iemand gebruikt om werkmail via de browser te controleren zonder
+
+00:12:24.700 --> 00:12:27.040
+zich ooit aan te melden, kan volledig buiten dit systeem vallen.
+
+00:12:27.040 --> 00:12:30.320
+Dat is precies de reden waarom app-gebaseerde beveiligingen als tweede verdedigingslinie
+
+00:12:30.320 --> 00:12:30.660
+bestaan.
+
+00:12:30.800 --> 00:12:32.780
+Dit alles maakt compliancebeleid geen slecht idee.
+
+00:12:32.980 --> 00:12:35.960
+Het betekent alleen dat het systeem een tool met beperkingen is en dat je die beperkingen
+
+00:12:35.960 --> 00:12:37.300
+kent om het systeem goed te kunnen gebruiken.
+
+00:12:37.500 --> 00:12:42.440
+Intune is het onderdeel apparaatbeheer van Microsoft 365 en Azure en dat is in uw Microsoft
+
+00:12:42.440 --> 00:12:44.720
+omgeving eenvoudiger dan de afkortingen doen vermoeden.
+
+00:12:44.920 --> 00:12:48.280
+Intune is het onderdeel apparaatbeheer van Microsoft 365.
+
+00:12:48.600 --> 00:12:52.940
+Het beheert laptops, telefoons en tablets en wordt meestal meegeleverd in plaats van apart aangeschaft.
+
+00:12:52.940 --> 00:12:59.820
+Het basisabonnement Intune Plan 1 is inbegrepen bij Microsoft 365 E3, E5, F1 en F3 met Business
+
+00:12:59.820 --> 00:13:02.280
+Premium en de Enterprise Mobility & Security bundels.
+
+00:13:02.440 --> 00:13:05.720
+Er zijn ook hogere abonnementen, maar voor een beginner is de kern eenvoudig.
+
+00:13:05.920 --> 00:13:08.740
+Veel organisaties hebben Intune al in gebruik zonder het te beseffen.
+
+00:13:08.940 --> 00:13:13.500
+Het identiteitsbeheer wordt verzorgd door Microsoft Entra ID, de Microsoft Service die beheert wie
+
+00:13:13.500 --> 00:13:14.940
+mensen zijn en waartoe ze toegang hebben.
+
+00:13:15.140 --> 00:13:18.920
+Daar vindt u de voorwaardelijke toegang en daar wordt de uiteindelijke beslissing genomen.
+
+00:13:18.920 --> 00:13:23.660
+Intune rapporteert over het apparaat, Entra ID bepaalt de toegang en samen leveren ze één
+
+00:13:23.660 --> 00:13:24.400
+resultaat op.
+
+00:13:24.460 --> 00:13:26.520
+Er is een speciaal geval dat het vermelde waard is.
+
+00:13:26.720 --> 00:13:29.860
+Voor gedeelde apparaten zoals kiosken en tablets bij de receptie die niet van één persoon
+
+00:13:29.860 --> 00:13:31.860
+zijn, is er een licentie die alleen voor het apparaat geldt.
+
+00:13:31.980 --> 00:13:33.880
+Deze is goedkoper, maar er is wel een nadeel.
+
+00:13:34.100 --> 00:13:38.520
+Deze apparaten ondersteunen geen voorwaardelijke toegang, appbeveiligingsbeleid of gebruikersgebaseerde
+
+00:13:38.520 --> 00:13:38.900
+functies.
+
+00:13:39.080 --> 00:13:42.360
+Je kunt nog steeds een tablet in de lobby of een gedeelde scanner in een magazijn beheren, maar
+
+00:13:42.360 --> 00:13:45.280
+je kunt deze niet onder dezelfde toegangscontroles plaatsen als alle andere apparaten.
+
+00:13:45.280 --> 00:13:47.540
+Dit werkt in Azure anders dan veel mensen denken.
+
+00:13:47.720 --> 00:13:52.420
+De apparaten rapporteren aan Intune, de identiteitsbeslissingen worden genomen in Entra ID en Azure is de plek
+
+00:13:52.420 --> 00:13:54.000
+waar de onderliggende cloud-services draaien.
+
+00:13:54.140 --> 00:13:57.420
+Voor een beginner is het handig om te weten welke service welke taak uitvoert.
+
+00:13:57.580 --> 00:14:02.040
+De standaardinstelling aan het begin van deze aflevering, die apparaten zonder beleid vertrouwt,
+
+00:14:02.180 --> 00:14:05.320
+is de reden waarom het geheel er veiliger uit kan zien dan het in werkelijkheid is.
+
+00:14:05.500 --> 00:14:08.720
+Als je deze instelling wijzigt naar niet-conform, verdwijnt het verschil.
+
+00:14:08.900 --> 00:14:10.820
+De korte versie en één vraag voor jou.
+
+00:14:11.080 --> 00:14:12.200
+Laten we het samenvatten.
+
+00:14:12.200 --> 00:14:16.100
+Een Microsoft-in-toen-conformiteitsbeleid is een checklist waaraan je apparaat moet voldoen
+
+00:14:16.100 --> 00:14:19.900
+en bestaat uit twee delen, de ten een brede regels en het platformbeleid dat je zelf opstelt.
+
+00:14:20.120 --> 00:14:23.960
+Wanneer een apparaat uitvalt, bepaalt een reeks acties wat er gebeurt en een respijtperiode
+
+00:14:23.960 --> 00:14:24.620
+bepaalt wanneer.
+
+00:14:24.760 --> 00:14:28.060
+De checklist blokkeert nooit iemand op zichzelf, omdat voor waardelijke toegang de beveiliging
+
+00:14:28.060 --> 00:14:31.280
+is die handelt op basis van het oordeel en het hele systeem is een momentopname, geen
+
+00:14:31.280 --> 00:14:31.680
+live feed.
+
+00:14:31.800 --> 00:14:33.120
+Mijn vraag aan jou is simpel.
+
+00:14:33.320 --> 00:14:36.340
+Op welk apparaat in je leven staat het werk dat je het liefst niet kwijt wilt raken en zou
+
+00:14:36.340 --> 00:14:38.080
+dat apparaat vandaag de dag deze checklist doorstaan?
+
+00:14:38.080 --> 00:14:40.340
+Laat het me weten in de reacties, want ik lees ze allemaal.
+
+00:14:40.580 --> 00:14:44.800
+Als dit onderwerp je minder intimiderend heeft gemaakt, abonneer je dan op M365FM om de tools
+
+00:14:44.800 --> 00:14:47.060
+en de mindset te leren kennen die de toekomst van werk vormgeven.
