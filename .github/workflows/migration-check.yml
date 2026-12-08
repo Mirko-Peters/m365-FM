@@ -37,4 +37,13 @@ jobs:
           git add reports/migration-check.md reports/migration-check.json $(ls reports/entity-drift.md reports/entity-drift.json 2>/dev/null)
           if git diff --cached --quiet; then echo "Bericht unverändert"; exit 0; fi
           git commit -q -m "Prüfbericht Podpage-Migration $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
-          (git pull --rebase -q -X theirs || git rebase --abort) && git push -q
+          BR="$(git branch --show-current)"   # wie zuvor pull/push ohne Ziel: der ausgecheckte Zweig
+          for i in 1 2 3 4 5; do   # main ist sehr aktiv: pull (nur dieser Zweig) + Pruefung + push bis zu 5 Mal
+            if git pull --rebase --autostash -q -X theirs origin "$BR" && python3 tools/git_sync_check.py; then
+              git push -q origin "HEAD:$BR" && exit 0
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i*5))
+          done
+          echo "::error::Push nach 5 Versuchen abgewiesen: Pruefbericht (reports/migration-check.*) liegt NICHT auf $BR"; exit 1

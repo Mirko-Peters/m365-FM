@@ -72,4 +72,13 @@ jobs:
           git add data/video_seo data/video_seo_state.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Nichts zu sichern"; exit 0; fi
           git commit -q -m "Video-SEO-Texte aktualisiert $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5; do (git pull --rebase -q -X theirs && git push -q) && exit 0; sleep 5; done; exit 1
+          BR="$(git branch --show-current)"   # wie zuvor pull/push ohne Ziel: der ausgecheckte Zweig
+          for i in 1 2 3 4 5; do   # main ist sehr aktiv: pull (nur dieser Zweig) + Pruefung + push bis zu 5 Mal
+            if git pull --rebase --autostash -q -X theirs origin "$BR" && python3 tools/git_sync_check.py; then
+              git push -q origin "HEAD:$BR" && exit 0
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i*5))
+          done
+          echo "::error::Push nach 5 Versuchen abgewiesen: Video-SEO-Texte (data/video_seo) liegt NICHT auf $BR"; exit 1
