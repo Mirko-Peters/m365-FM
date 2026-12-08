@@ -118,6 +118,39 @@ class UnitTest(unittest.TestCase):
             self.assertTrue(d.startswith(core), d)
             self.assertTrue(100 <= M.wlen(d) <= 155 and not d.endswith("…"), d)
 
+    def test_desc_arabic_question_mark_ends_sentence(self):
+        # episodes/Un5r4dw7Q_E.json (ar): '؟' trennte keine Saetze, Frage + Kernsatz galten als ein Satz ueber DESC_MAX; uebrig blieb nur der Schlusssatz (68 Zeichen)
+        text = ("لماذا تصل تحديثات Windows دائمًا في أسوأ توقيت؟ تعرض هذه الحلقة كيف يتيح لك Windows Update for Business أن تقرر ما الذي يُثبَّت ومتى، "
+                "دون خادم تحديثات خاص ودون تكلفة إضافية. وهكذا يتحول التصحيح من مقامرة إلى روتين مخطط.")
+        self.assertEqual(len(M._sentences(text)), 3)
+        d = M.episode_desc("ar", text, prefer_answer=True, has_video=True)
+        self.assertTrue(d.startswith("تعرض هذه الحلقة كيف يتيح لك Windows Update for Business"), d)
+        self.assertTrue(120 <= M.wlen(d) <= 155 and not d.endswith("…"), d)
+        # episodes/mAg-uTC27LU.json (ar): Frage + zu langer Kernsatz; bisher (ohne Trennung) 'Frage؟ Kernsatz bis zum Doppelpunkt.', das bleibt so
+        q = "هل وصلت إلى حدود تطبيقات Canvas: لا CSS مخصص، ولا مكتبات JavaScript، وتقريبًا لا رسوم متحركة؟"
+        text = (f"{q} تشرح هذه الحلقة ما هي Code Apps في Power Apps: تطبيقات تكتبها بلغة JavaScript وReact في Visual Studio Code، "
+                "ومع ذلك تستضيفها Power Platform وتتولى مصادقتها وحوكمتها.")
+        self.assertEqual(M.episode_desc("ar", text, prefer_answer=True, has_video=True), f"{q} تشرح هذه الحلقة ما هي Code Apps في Power Apps.")
+
+    def test_desc_arabic_comma_wa_is_clause_boundary(self):
+        # episodes/4EtOVPmWRF8.json (ar): wo de ' – ' / ', und wie' hat, steht '، وكيف'; ohne diese Grenze blieb nur der Aufhaenger + Zusatz (92 Zeichen)
+        hook = "سيتوقف Project Online نهاية سبتمبر، وبعدها تصبح البيانات للقراءة فقط."
+        ans = ("يشرح Joe Griffin، خبير Microsoft MVP والرئيس التنفيذي لشركة ProMX UK، لماذا يُعد Dynamics 365 Project Operations البديل الأفضل "
+               "لكثير من الشركات، وكيف يغيّر وكلاء الذكاء الاصطناعي طريقة تنفيذ المشاريع.")
+        d = M.episode_desc("ar", f"{hook} {ans}", prefer_answer=True, has_video=True)
+        self.assertEqual(d, "يشرح Joe Griffin، خبير Microsoft MVP والرئيس التنفيذي لشركة ProMX UK، لماذا يُعد Dynamics 365 Project Operations البديل الأفضل لكثير من الشركات.")
+        self.assertTrue(120 <= M.wlen(d) <= 155, d)
+        # nicht vor einem Einschub ('، وهو جزء من …') oder einer Aufzaehlung mit Artikel ('، والتدفقات'): der Rest waere kein ganzer Satz
+        app = ("تشرح هذه الحلقة كيف يجمع Dynamics 365 Asset Management، وهو جزء من Dynamics 365 Supply Chain Management، "
+               "المعدات والصيانة والتكاليف وسجل الخدمة في مكان واحد ومن دون أي جداول بيانات إضافية أو رسائل بريد متفرقة بين الفرق.")
+        self.assertNotEqual(M._clause_cut(app, "ar"), "تشرح هذه الحلقة كيف يجمع Dynamics 365 Asset Management.")
+        lst = ("تعرض هذه الحلقة ما تقدمه أدوات الإدارة في Microsoft 365 لفرق تقنية المعلومات الصغيرة: لوحة المعلومات المركزية، والتقارير، "
+               "والتنبيهات، والسياسات، والتراخيص، والأذونات، والنسخ الاحتياطي.")
+        self.assertGreater(M.wlen(lst), 155)
+        self.assertEqual(M._clause_cut(lst, "ar"), "تعرض هذه الحلقة ما تقدمه أدوات الإدارة في Microsoft 365 لفرق تقنية المعلومات الصغيرة.")   # an ': ', nicht mitten in der Aufzaehlung
+        # die Grenze gilt nur fuer Arabisch
+        self.assertEqual(M._CLAUSE.search("، وكيف"), None)
+
     def test_desc_boilerplate_and_emoji_removed(self):
         d = M.episode_desc("en", "In this episode of the m365.fm podcast, we look at Copilot adoption 😵‍💫 in large tenants and what to measure first.")
         self.assertFalse(d.lower().startswith("in this episode"))
